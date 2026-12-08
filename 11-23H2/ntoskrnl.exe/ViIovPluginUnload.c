@@ -9,12 +9,12 @@
  *     VfMajorInit
  */
 
-__int64 __fastcall ViIovPluginUnload(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 ViIovPluginUnload()
 {
   __int64 result; // rax
 
   LODWORD(VfRuleClasses) = VfRuleClasses | 0xFFFFFFEF;
-  IopUpdateFunctionPointers(1, 0LL, 0LL, a4);
+  IopUpdateFunctionPointers(1, 0, 0);
   _InterlockedExchange(&IovpDisabledWithoutReboot, 1);
   IovUtilUninitialize();
   result = (__int64)VfMajorInit();

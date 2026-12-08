@@ -13,63 +13,62 @@
  *     ?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ
  */
 
-__int64 __fastcall HasCaptionIcon(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall HasCaptionIcon(__int64 a1)
 {
-  __int64 v4; // rdx
-  unsigned int v5; // ebx
+  __int64 v1; // rdx
+  unsigned int v2; // ebx
+  char v4; // r8
+  __int64 v5; // rdi
+  __int64 v6; // rdi
   __int64 v7; // rdi
-  __int64 v8; // rdi
+  struct tagTHREADINFO *v8; // rax
   __int64 v9; // rdi
-  struct tagTHREADINFO *v10; // rax
-  __int64 v11; // rdi
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 UserSessionState; // rax
-  bool v17; // zf
-  __int64 *v19; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v20; // [rsp+28h] [rbp-10h] BYREF
+  bool v13; // zf
+  __int64 *v15; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v16; // [rsp+28h] [rbp-10h] BYREF
 
-  v4 = *(_QWORD *)(a1 + 40);
-  v5 = 0;
-  LOBYTE(a3) = *(_BYTE *)(v4 + 24);
-  if ( (a3 & 0x80u) != 0LL )
+  v1 = *(_QWORD *)(a1 + 40);
+  v2 = 0;
+  v4 = *(_BYTE *)(v1 + 24);
+  if ( v4 < 0 )
   {
     return 0LL;
   }
-  if ( (*(_BYTE *)(v4 + 30) & 0xC0) != 0x40 && (a3 & 1) == 0 )
+  if ( (*(_BYTE *)(v1 + 30) & 0xC0) != 0x40 && (v4 & 1) == 0 )
   {
     return 1LL;
   }
-  v7 = *(_QWORD *)(v4 + 264);
-  if ( v7 )
+  v5 = *(_QWORD *)(v1 + 264);
+  if ( v5 )
   {
-    v17 = v7 == *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, v4, a3, a4) + 21040) + 6968LL);
+    v13 = v5 == *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, v1) + 21040) + 6968LL);
     goto LABEL_10;
   }
-  v8 = *(_QWORD *)(v4 + 272);
-  if ( !v8 || v8 == *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, v4, a3, a4) + 21040) + 6976LL) )
+  v6 = *(_QWORD *)(v1 + 272);
+  if ( !v6 || v6 == *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, v1) + 21040) + 6976LL) )
   {
-    v9 = *(_QWORD *)(a1 + 136);
-    v10 = PtiCurrent();
-    v19 = (__int64 *)gSmartObjNullRef;
-    if ( v9 )
+    v7 = *(_QWORD *)(a1 + 136);
+    v8 = PtiCurrent();
+    v15 = (__int64 *)gSmartObjNullRef;
+    if ( v7 )
     {
-      v19 = *(__int64 **)(v9 + 128);
-      ++*(_DWORD *)(*(_QWORD *)(v9 + 128) + 8LL);
+      v15 = *(__int64 **)(v7 + 128);
+      ++*(_DWORD *)(*(_QWORD *)(v7 + 128) + 8LL);
     }
-    v20 = *((_QWORD *)v10 + 216);
-    *((_QWORD *)v10 + 216) = &v20;
-    v11 = *v19;
-    SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)&v19, (__int64)v10);
-    if ( *(_QWORD *)(v11 + 112) )
+    v16 = *((_QWORD *)v8 + 216);
+    *((_QWORD *)v8 + 216) = &v16;
+    v9 = *v15;
+    SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)&v15, (__int64)v8);
+    if ( *(_QWORD *)(v9 + 112) )
     {
-      UserSessionState = W32GetUserSessionState(v13, v12, v14, v15);
-      v17 = *(_QWORD *)(v11 + 112) == _HMObjectFromHandle(*(_QWORD *)(*(_QWORD *)(UserSessionState + 21040) + 6968LL));
+      UserSessionState = W32GetUserSessionState(v11, v10);
+      v13 = *(_QWORD *)(v9 + 112) == _HMObjectFromHandle(*(_QWORD *)(*(_QWORD *)(UserSessionState + 21040) + 6968LL));
 LABEL_10:
-      LOBYTE(v5) = !v17;
-      return v5;
+      LOBYTE(v2) = !v13;
+      return v2;
     }
     return 0LL;
   }

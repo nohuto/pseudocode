@@ -16,57 +16,51 @@
 void __fastcall CRecalcProp::s_xxxOnWindowBecomingVisible(struct tagWND *a1, struct tagWINDOWPOS *a2)
 {
   __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
   struct CRecalcProp *RecalcProperty; // rax
-  __int64 v8; // r9
-  CRecalcProp *v9; // rsi
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  HWND v13; // rcx
-  int v14; // edx
+  CRecalcProp *v6; // rsi
+  HWND v7; // rcx
+  int v8; // edx
   UINT flags; // ecx
-  int v16; // r9d
-  int v17; // r10d
-  __int64 v18; // [rsp+20h] [rbp-40h] BYREF
-  char v19; // [rsp+28h] [rbp-38h]
-  __int64 v20; // [rsp+2Ch] [rbp-34h]
-  __int128 *v21; // [rsp+38h] [rbp-28h]
-  int v22; // [rsp+40h] [rbp-20h]
-  __int128 v23; // [rsp+48h] [rbp-18h] BYREF
+  int v10; // r9d
+  int v11; // r10d
+  __int64 v12; // [rsp+20h] [rbp-40h] BYREF
+  char v13; // [rsp+28h] [rbp-38h]
+  __int64 v14; // [rsp+2Ch] [rbp-34h]
+  __int128 *v15; // [rsp+38h] [rbp-28h]
+  int v16; // [rsp+40h] [rbp-20h]
+  __int128 v17; // [rsp+48h] [rbp-18h] BYREF
 
   if ( (a2->flags & 0x40) != 0
     && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x10) == 0
     && IsTopLevelWindow((__int64)a1)
     && (*((_DWORD *)a1 + 96) & 0x10) == 0 )
   {
-    RecalcProperty = CRecalcProp::GetRecalcProperty(a1, v4, v5, v6);
-    v9 = RecalcProperty;
+    RecalcProperty = CRecalcProp::GetRecalcProperty(a1, v4);
+    v6 = RecalcProperty;
     if ( RecalcProperty )
     {
       if ( *((_DWORD *)RecalcProperty + 6) == 2
-        && !CRecalcState::ShouldDeferRecalc(*((_QWORD *)RecalcProperty + 4), (__int64)a1, 3LL, v8) )
+        && !CRecalcState::ShouldDeferRecalc(*((_QWORD *)RecalcProperty + 4), (__int64)a1, 3) )
       {
         if ( (a2->flags & 3) != 3 || (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 1) != 0 || IsArranged(a1) )
         {
-          CRecalcProp::SetPendingStateToProcessed(v9, v10, v11, v12);
+          CRecalcProp::SetPendingStateToProcessed(v6);
         }
         else
         {
-          v13 = *(HWND *)a1;
-          v19 = 0;
-          v18 = 0LL;
-          v21 = &v23;
-          v23 = 0LL;
-          v20 = 0LL;
-          v22 = 4;
-          CRecalcProp::s_xxxProcessTopologyChange(v13, (struct CRecalcContext *)&v18);
+          v7 = *(HWND *)a1;
+          v13 = 0;
+          v12 = 0LL;
+          v15 = &v17;
+          v17 = 0LL;
+          v14 = 0LL;
+          v16 = 4;
+          CRecalcProp::s_xxxProcessTopologyChange(v7, (struct CRecalcContext *)&v12);
           if ( !(unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline()
-            && (_DWORD)v18 == 4 )
+            && (_DWORD)v12 == 4 )
           {
-            v14 = DWORD1(v23);
-            if ( (_QWORD)v23 == *(_QWORD *)&a2->x )
+            v8 = DWORD1(v17);
+            if ( (_QWORD)v17 == *(_QWORD *)&a2->x )
             {
               flags = a2->flags;
             }
@@ -74,17 +68,17 @@ void __fastcall CRecalcProp::s_xxxOnWindowBecomingVisible(struct tagWND *a1, str
             {
               flags = a2->flags & 0xFFFFFFFD;
             }
-            v16 = HIDWORD(v23);
-            v17 = DWORD2(v23) - v23;
-            if ( __PAIR64__(HIDWORD(v23) - DWORD1(v23), DWORD2(v23) - (int)v23) != *(_QWORD *)&a2->cx )
+            v10 = HIDWORD(v17);
+            v11 = DWORD2(v17) - v17;
+            if ( __PAIR64__(HIDWORD(v17) - DWORD1(v17), DWORD2(v17) - (int)v17) != *(_QWORD *)&a2->cx )
             {
               flags &= ~1u;
             }
-            a2->x = v23;
+            a2->x = v17;
             a2->flags = flags | 0x80000;
-            a2->cy = v16 - v14;
-            a2->y = v14;
-            a2->cx = v17;
+            a2->cy = v10 - v8;
+            a2->y = v8;
+            a2->cx = v11;
           }
         }
       }

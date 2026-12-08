@@ -33,7 +33,7 @@ void __fastcall NtfsTeardownFromLcb(__int64 a1, __int64 a2, __int64 a3, __int64 
   __int64 v12; // r15
   int v13; // r11d
   __int64 v14; // rcx
-  __int64 v15; // rdx
+  int v15; // edx
   bool v16; // al
   __int64 v17; // rbx
   __int64 v18; // rbx
@@ -107,7 +107,7 @@ void __fastcall NtfsTeardownFromLcb(__int64 a1, __int64 a2, __int64 a3, __int64 
   char v86; // [rsp+54h] [rbp-C4h]
   char v87; // [rsp+55h] [rbp-C3h]
   char v88; // [rsp+56h] [rbp-C2h]
-  unsigned int v89; // [rsp+58h] [rbp-C0h]
+  int v89; // [rsp+58h] [rbp-C0h]
   unsigned int v90; // [rsp+5Ch] [rbp-BCh]
   int v91; // [rsp+60h] [rbp-B8h]
   _DWORD *v92; // [rsp+68h] [rbp-B0h]
@@ -152,7 +152,7 @@ void __fastcall NtfsTeardownFromLcb(__int64 a1, __int64 a2, __int64 a3, __int64 
     v14 = 0LL;
     v84 = 0LL;
     v97 = 0LL;
-    v15 = 0LL;
+    v15 = 0;
     v89 = 0;
     LOBYTE(a4) = 0;
     v85 = a4;
@@ -182,7 +182,7 @@ void __fastcall NtfsTeardownFromLcb(__int64 a1, __int64 a2, __int64 a3, __int64 
       {
         goto LABEL_12;
       }
-      MatchingLcbPair = (unsigned int *)NtfsFindMatchingLcbPair((_QWORD *)v18, v15, a3, a4);
+      MatchingLcbPair = (unsigned int *)NtfsFindMatchingLcbPair((_QWORD *)v18);
       if ( MatchingLcbPair )
       {
         SetFlagInterlocked(MatchingLcbPair + 1, 1u);
@@ -206,7 +206,7 @@ void __fastcall NtfsTeardownFromLcb(__int64 a1, __int64 a2, __int64 a3, __int64 
       v14 = v84;
 LABEL_207:
       LOBYTE(a4) = v85;
-      LODWORD(v15) = v89;
+      v15 = v89;
 LABEL_12:
       v19 = *(_QWORD *)(v18 + 24);
       v95 = v19;
@@ -409,7 +409,7 @@ LABEL_135:
       }
       v14 = v84;
       v15 = v89;
-      a4 = v85;
+      LODWORD(a4) = v85;
       v8 = v109;
       v13 = 1;
     }

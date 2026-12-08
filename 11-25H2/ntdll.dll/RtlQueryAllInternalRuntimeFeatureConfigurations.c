@@ -17,34 +17,33 @@ NTSTATUS RtlQueryAllInternalRuntimeFeatureConfigurations(
         PRTL_FEATURE_CONFIGURATION Configurations,
         PSIZE_T ConfigurationCount)
 {
-  __int64 v7; // r15
-  _QWORD *v8; // rsi
+  __int64 v6; // r15
+  _QWORD *v7; // rsi
   NTSTATUS AllInternalFeatureConfigurationsFromBufferSet; // ebx
   NTSTATUS AllGovernedFeaturesFromBufferSet; // eax
-  __int64 v12; // [rsp+20h] [rbp-18h] BYREF
-  unsigned __int64 v13; // [rsp+28h] [rbp-10h] BYREF
+  __int64 v11; // [rsp+20h] [rbp-18h] BYREF
+  unsigned __int64 v12; // [rsp+28h] [rbp-10h] BYREF
 
-  v13 = 0LL;
   v12 = 0LL;
-  v7 = *(_QWORD *)&ConfigurationType;
-  v8 = *(_QWORD **)&FeatureId;
+  v11 = 0LL;
+  v6 = *(_QWORD *)&ConfigurationType;
+  v7 = *(_QWORD **)&FeatureId;
   AllInternalFeatureConfigurationsFromBufferSet = RtlpFcReferenceFeatureConfigurationBuffers(
                                                     *(__int64 *)&FeatureId,
                                                     1,
-                                                    &v13,
-                                                    &v12);
+                                                    &v12,
+                                                    &v11);
   if ( AllInternalFeatureConfigurationsFromBufferSet >= 0 )
   {
     AllInternalFeatureConfigurationsFromBufferSet = RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet(
-                                                      v12,
+                                                      v11,
                                                       1u,
-                                                      v7,
-                                                      (__int64)ChangeStamp);
+                                                      v6);
     if ( (int)(AllInternalFeatureConfigurationsFromBufferSet + 0x80000000) < 0
       || AllInternalFeatureConfigurationsFromBufferSet == STATUS_BUFFER_OVERFLOW )
     {
       AllGovernedFeaturesFromBufferSet = RtlpFcQueryAllGovernedFeaturesFromBufferSet(
-                                           v12,
+                                           v11,
                                            Configurations,
                                            ConfigurationCount);
       if ( ((AllGovernedFeaturesFromBufferSet + 0x80000000) & 0x80000000) != 0
@@ -57,9 +56,9 @@ NTSTATUS RtlQueryAllInternalRuntimeFeatureConfigurations(
         }
         else
         {
-          if ( v8 )
+          if ( v7 )
           {
-            *v8 = v13;
+            *v7 = v12;
           }
           AllInternalFeatureConfigurationsFromBufferSet = 0;
         }
@@ -70,9 +69,9 @@ NTSTATUS RtlQueryAllInternalRuntimeFeatureConfigurations(
       }
     }
   }
-  if ( v12 )
+  if ( v11 )
   {
-    RtlpFcBufferManagerDereferenceBuffers((unsigned __int64 *)&xmmword_1801D8CA8, v12);
+    RtlpFcBufferManagerDereferenceBuffers((unsigned __int64 *)&xmmword_1801D8CA8, v11);
   }
   return AllInternalFeatureConfigurationsFromBufferSet;
 }

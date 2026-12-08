@@ -56,7 +56,7 @@ char __fastcall IopDumpCallRemovePagesCallbacks(int a1)
             v4 = v5;
             if ( v5 < 0 )
             {
-              IopLogCallbackError(0x1060001u, v5, v3);
+              IopLogCallbackError(17170433, v5, v3);
             }
           }
         }

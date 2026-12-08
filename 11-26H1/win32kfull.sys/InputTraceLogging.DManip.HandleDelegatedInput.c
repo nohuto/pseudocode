@@ -10,62 +10,62 @@
  *     IsPointerInputMessage
  */
 
-void __fastcall InputTraceLogging::DManip::HandleDelegatedInput(const struct tagQMSG *a1, __int64 a2)
+void __fastcall InputTraceLogging::DManip::HandleDelegatedInput(const struct tagQMSG *a1)
 {
-  int v2; // ecx
+  int v1; // ecx
+  int v2; // r10d
   int v3; // r10d
-  int v4; // r10d
-  __int64 v5; // r9
-  __int64 v6; // r8
-  __int64 v7; // r9
-  __int64 v8; // r8
-  const char *v9; // [rsp+50h] [rbp-20h] BYREF
-  __int64 v10; // [rsp+58h] [rbp-18h] BYREF
-  __int64 v11; // [rsp+60h] [rbp-10h] BYREF
-  int v12; // [rsp+80h] [rbp+10h] BYREF
-  const char *v13; // [rsp+90h] [rbp+20h] BYREF
-  __int64 v14; // [rsp+98h] [rbp+28h] BYREF
+  __int64 v4; // r9
+  __int64 v5; // r8
+  __int64 v6; // r9
+  __int64 v7; // r8
+  const char *v8; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v9; // [rsp+58h] [rbp-18h] BYREF
+  __int64 v10; // [rsp+60h] [rbp-10h] BYREF
+  int v11; // [rsp+80h] [rbp+10h] BYREF
+  const char *v12; // [rsp+90h] [rbp+20h] BYREF
+  __int64 v13; // [rsp+98h] [rbp+28h] BYREF
 
-  if ( IsPointerInputMessage(*((_DWORD *)a1 + 6), a2, *((unsigned int *)a1 + 6), a1) )
+  if ( IsPointerInputMessage(*((_DWORD *)a1 + 6)) )
   {
     if ( (unsigned int)dword_1403B0AC0 > 4
       && (qword_1403B0AD0 & 0x1000) != 0
       && (qword_1403B0AD8 & 0x1000) == qword_1403B0AD8 )
     {
-      v9 = InputTraceLogging::DelegationResponseToString(v3);
-      LODWORD(v14) = *(unsigned __int16 *)(v7 + 34);
-      v10 = *(_QWORD *)(v7 + 40);
-      LOWORD(v12) = *(_WORD *)(v7 + 32);
-      v11 = *(_QWORD *)(v7 + 160);
-      LODWORD(v13) = v8;
+      v8 = InputTraceLogging::DelegationResponseToString(v2);
+      LODWORD(v13) = *(unsigned __int16 *)(v6 + 34);
+      v9 = *(_QWORD *)(v6 + 40);
+      LOWORD(v11) = *(_WORD *)(v6 + 32);
+      v10 = *(_QWORD *)(v6 + 160);
+      LODWORD(v12) = v7;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<2>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<char>>(
         (__int64)&dword_1403B0AC0,
         byte_14037A8A1,
-        v8,
         v7,
-        (__int64)&v11,
-        (__int64)&v12,
+        v6,
         (__int64)&v10,
-        (__int64)&v14,
+        (__int64)&v11,
+        (__int64)&v9,
         (__int64)&v13,
-        &v9);
+        (__int64)&v12,
+        &v8);
     }
   }
-  else if ( InputTraceLogging::IsMouseInputMessage(v2)
+  else if ( InputTraceLogging::IsMouseInputMessage(v1)
          && (unsigned int)dword_1403B0AC0 > 4
          && (qword_1403B0AD0 & 0x1000) != 0
          && (qword_1403B0AD8 & 0x1000) == qword_1403B0AD8 )
   {
-    v13 = InputTraceLogging::DelegationResponseToString(v4);
-    v14 = *(_QWORD *)(v5 + 160);
-    v12 = v6;
+    v12 = InputTraceLogging::DelegationResponseToString(v3);
+    v13 = *(_QWORD *)(v4 + 160);
+    v11 = v5;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>>(
       (__int64)&dword_1403B0AC0,
       byte_14037A852,
-      v6,
       v5,
-      (__int64)&v14,
-      (__int64)&v12,
-      &v13);
+      v4,
+      (__int64)&v13,
+      (__int64)&v11,
+      &v12);
   }
 }

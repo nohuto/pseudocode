@@ -52,7 +52,7 @@ void __fastcall IPSecSetAleIPSecInboundSecurityState(__int64 a1, __int64 a2, __i
       }
       if ( !v9 && (a4[12] & 0x100000) == 0 )
       {
-        WfpAleIpsecForceInboundReauth((__int64)a4, v10, 0, 0LL);
+        WfpAleIpsecForceInboundReauth((__int64)a4, v10, 0);
       }
     }
     if ( (unsigned int)IPsecIsResponderImpersonationSa(*(_QWORD *)(a1 + 8) + 224LL) && (a4[12] & 0x100000) == 0 )

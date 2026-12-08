@@ -14,7 +14,7 @@ __int64 __fastcall HalpLoadSfsUpdateEx(__int64 a1)
   __int64 result; // rax
   _DWORD *v3; // [rsp+30h] [rbp-10h] BYREF
   unsigned int v4; // [rsp+50h] [rbp+10h] BYREF
-  unsigned int v5; // [rsp+58h] [rbp+18h] BYREF
+  int v5; // [rsp+58h] [rbp+18h] BYREF
   __int64 v6; // [rsp+60h] [rbp+20h] BYREF
   unsigned __int64 v7; // [rsp+68h] [rbp+28h] BYREF
 

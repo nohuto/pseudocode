@@ -18,7 +18,6 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   __int64 v6; // rbx
   _QWORD *v7; // r8
   unsigned int CanCastTo; // r9d
-  __int64 v9; // r8
 
   if ( InlineIsEqualGUID(a2, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
@@ -28,7 +27,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   else
   {
     v6 = a1 + 8;
-    if ( InlineIsEqualGUID(v4, &GUID_91adc416_4c36_457e_9bab_7e545e723826, v5, 0LL) )
+    if ( InlineIsEqualGUID(v4, &GUID_91adc416_4c36_457e_9bab_7e545e723826) )
     {
       *v7 = v6;
     }
@@ -41,8 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
       {
         return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource>::CanCastTo(
                                v6 + 320,
-                               a2,
-                               v9);
+                               a2);
       }
     }
     return CanCastTo;

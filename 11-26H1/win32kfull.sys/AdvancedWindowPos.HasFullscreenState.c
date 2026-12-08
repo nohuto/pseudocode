@@ -8,33 +8,28 @@
  *     _GetProp
  */
 
-char __fastcall AdvancedWindowPos::HasFullscreenState(
-        AdvancedWindowPos *this,
-        const struct tagWND *a2,
-        __int64 a3,
-        __int64 a4)
+char __fastcall AdvancedWindowPos::HasFullscreenState(AdvancedWindowPos *this, const struct tagWND *a2)
 {
-  __int64 v4; // rdx
+  __int64 v2; // rdx
   __int64 UserSessionState; // rax
-  char v8; // bl
-  __int64 v9; // r9
+  char v6; // bl
   __int64 Prop; // rax
 
-  v4 = *((_QWORD *)this + 5);
-  if ( (*(_BYTE *)(v4 + 20) & 0x40) != 0 )
+  v2 = *((_QWORD *)this + 5);
+  if ( (*(_BYTE *)(v2 + 20) & 0x40) != 0 )
   {
     return 1;
   }
-  if ( (*(_BYTE *)(v4 + 31) & 0x20) == 0 )
+  if ( (*(_BYTE *)(v2 + 31) & 0x20) == 0 )
   {
     return 0;
   }
-  UserSessionState = W32GetUserSessionState(this, v4, a3, a4);
-  v8 = 1;
-  Prop = GetProp((__int64)this, *(unsigned __int16 *)(UserSessionState + 42518), 1LL, v9);
+  UserSessionState = W32GetUserSessionState(this, v2);
+  v6 = 1;
+  Prop = GetProp((__int64)this, *(unsigned __int16 *)(UserSessionState + 42518), 1u);
   if ( !Prop || (*(_DWORD *)(Prop + 16) & 0x40) == 0 )
   {
     return 0;
   }
-  return v8;
+  return v6;
 }

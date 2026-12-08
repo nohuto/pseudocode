@@ -81,7 +81,7 @@ NTSTATUS __stdcall NtSetInformationThread(
         ULONG ThreadInformationLength)
 {
   SIZE_T v4; // rsi
-  unsigned int v7; // edi
+  int v7; // edi
   struct _KTHREAD *CurrentThread; // r8
   char PreviousMode; // r15
   NTSTATUS result; // eax
@@ -350,7 +350,7 @@ LABEL_2:
           {
             result = ObpReferenceObjectByHandleWithTag(
                        BugCheckParameter1,
-                       0x20u,
+                       32,
                        (__int64)PsThreadType,
                        PreviousMode,
                        'yQsP',
@@ -390,7 +390,7 @@ LABEL_2:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      BugCheckParameter1,
-                     0x20u,
+                     32,
                      (__int64)PsThreadType,
                      PreviousMode,
                      'yQsP',
@@ -421,7 +421,7 @@ LABEL_2:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      0xFFFFFFFFFFFFFFFEuLL,
-                     0x20u,
+                     32,
                      (__int64)PsThreadType,
                      PreviousMode,
                      'yQsP',
@@ -486,7 +486,7 @@ LABEL_2:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      BugCheckParameter1,
-                     0x20u,
+                     32,
                      (__int64)PsThreadType,
                      PreviousMode,
                      'yQsP',
@@ -516,7 +516,7 @@ LABEL_2:
             {
               result = ObpReferenceObjectByHandleWithTag(
                          BugCheckParameter1,
-                         0x10u,
+                         16,
                          (__int64)PsThreadType,
                          PreviousMode,
                          'yQsP',
@@ -560,7 +560,7 @@ LABEL_2:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      BugCheckParameter1,
-                     0x400u,
+                     1024,
                      (__int64)PsThreadType,
                      PreviousMode,
                      'yQsP',
@@ -612,7 +612,7 @@ LABEL_2:
         }
         result = ObpReferenceObjectByHandleWithTag(
                    BugCheckParameter1,
-                   0x20u,
+                   32,
                    (__int64)PsThreadType,
                    PreviousMode,
                    'yQsP',
@@ -644,7 +644,7 @@ LABEL_2:
           v168 = v48;
           result = ObpReferenceObjectByHandleWithTag(
                      BugCheckParameter1,
-                     0x400u,
+                     1024,
                      (__int64)PsThreadType,
                      PreviousMode,
                      'yQsP',
@@ -681,7 +681,7 @@ LABEL_2:
             v162 = v42;
             result = ObpReferenceObjectByHandleWithTag(
                        BugCheckParameter1,
-                       0x400u,
+                       1024,
                        (__int64)PsThreadType,
                        PreviousMode,
                        'yQsP',
@@ -734,7 +734,7 @@ LABEL_2:
               v173 = v16;
               result = ObpReferenceObjectByHandleWithTag(
                          BugCheckParameter1,
-                         0x80u,
+                         128,
                          (__int64)PsThreadType,
                          PreviousMode,
                          'yQsP',
@@ -768,7 +768,7 @@ LABEL_39:
               v152 = UCharFromUser;
               result = ObpReferenceObjectByHandleWithTag(
                          BugCheckParameter1,
-                         0x20u,
+                         32,
                          (__int64)PsThreadType,
                          PreviousMode,
                          'yQsP',
@@ -813,7 +813,7 @@ LABEL_39:
               v155 = v72;
               result = ObpReferenceObjectByHandleWithTag(
                          BugCheckParameter1,
-                         0x20u,
+                         32,
                          (__int64)PsThreadType,
                          PreviousMode,
                          'yQsP',
@@ -971,7 +971,7 @@ LABEL_306:
             }
             result = ObpReferenceObjectByHandleWithTag(
                        BugCheckParameter1,
-                       0x20u,
+                       32,
                        (__int64)PsThreadType,
                        PreviousMode,
                        'yQsP',
@@ -1010,7 +1010,7 @@ LABEL_41:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      BugCheckParameter1,
-                     0x400u,
+                     1024,
                      (__int64)PsThreadType,
                      PreviousMode,
                      'yQsP',
@@ -1065,7 +1065,7 @@ LABEL_103:
         }
         result = ObpReferenceObjectByHandleWithTag(
                    BugCheckParameter1,
-                   0x400u,
+                   1024,
                    (__int64)PsThreadType,
                    PreviousMode,
                    'yQsP',
@@ -1106,7 +1106,7 @@ LABEL_157:
     }
     result = ObpReferenceObjectByHandleWithTag(
                BugCheckParameter1,
-               0x20u,
+               32,
                (__int64)PsThreadType,
                PreviousMode,
                'yQsP',
@@ -1185,7 +1185,7 @@ LABEL_258:
       v167 = v127;
       result = ObpReferenceObjectByHandleWithTag(
                  BugCheckParameter1,
-                 0x20u,
+                 32,
                  (__int64)PsThreadType,
                  PreviousMode,
                  'yQsP',
@@ -1236,15 +1236,7 @@ LABEL_258:
         {
           return STATUS_INVALID_PARAMETER;
         }
-        result = ObpReferenceObjectByHandleWithTag(
-                   v130,
-                   0x20u,
-                   (__int64)PsJobType,
-                   PreviousMode,
-                   'mIsP',
-                   &Buf2,
-                   0LL,
-                   0LL);
+        result = ObpReferenceObjectByHandleWithTag(v130, 32, (__int64)PsJobType, PreviousMode, 'mIsP', &Buf2, 0LL, 0LL);
         if ( result < 0 )
         {
           return result;
@@ -1335,7 +1327,7 @@ LABEL_258:
           {
             v37 = ObpReferenceObjectByHandleWithTag(
                     BugCheckParameter1,
-                    0x20u,
+                    32,
                     (__int64)PsThreadType,
                     PreviousMode,
                     'yQsP',
@@ -1382,7 +1374,7 @@ LABEL_258:
         }
         v37 = ObpReferenceObjectByHandleWithTag(
                 BugCheckParameter1,
-                0x20u,
+                32,
                 (__int64)PsThreadType,
                 PreviousMode,
                 'yQsP',
@@ -1425,7 +1417,7 @@ LABEL_171:
         {
           v37 = ObpReferenceObjectByHandleWithTag(
                   *((ULONG_PTR *)&Buf2 + 1),
-                  1u,
+                  1,
                   (__int64)PspSchedulerSharedDataType,
                   PreviousMode,
                   'yQsP',
@@ -1464,7 +1456,7 @@ LABEL_171:
       }
       result = ObpReferenceObjectByHandleWithTag(
                  0xFFFFFFFFFFFFFFFEuLL,
-                 0x20u,
+                 32,
                  (__int64)PsThreadType,
                  PreviousMode,
                  'yQsP',
@@ -1507,7 +1499,7 @@ LABEL_171:
     }
     result = ObpReferenceObjectByHandleWithTag(
                BugCheckParameter1,
-               0x20u,
+               32,
                (__int64)PsThreadType,
                PreviousMode,
                'yQsP',
@@ -1554,7 +1546,7 @@ LABEL_171:
           {
             result = ObpReferenceObjectByHandleWithTag(
                        v129,
-                       2u,
+                       2,
                        (__int64)MmSessionObjectType,
                        PreviousMode,
                        'yQsP',
@@ -1605,7 +1597,7 @@ LABEL_171:
             {
               v37 = ObpReferenceObjectByHandleWithTag(
                       BugCheckParameter1,
-                      0x400u,
+                      1024,
                       (__int64)PsThreadType,
                       PreviousMode,
                       'yQsP',
@@ -1719,7 +1711,7 @@ LABEL_127:
 LABEL_221:
                   result = ObpReferenceObjectByHandleWithTag(
                              BugCheckParameter1,
-                             0x20u,
+                             32,
                              (__int64)PsThreadType,
                              PreviousMode,
                              'yQsP',
@@ -1806,7 +1798,7 @@ LABEL_221:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      BugCheckParameter1,
-                     0x400u,
+                     1024,
                      (__int64)PsThreadType,
                      PreviousMode,
                      'yQsP',
@@ -1836,7 +1828,7 @@ LABEL_221:
       }
       result = ObpReferenceObjectByHandleWithTag(
                  BugCheckParameter1,
-                 0x20u,
+                 32,
                  (__int64)PsThreadType,
                  PreviousMode,
                  'yQsP',
@@ -1878,7 +1870,7 @@ LABEL_221:
       ProbeForWrite(Address, 0x1C0uLL, 4u);
       result = ObpReferenceObjectByHandleWithTag(
                  BugCheckParameter1,
-                 0x20u,
+                 32,
                  (__int64)PsThreadType,
                  PreviousMode,
                  'yQsP',
@@ -1932,7 +1924,7 @@ LABEL_89:
   }
   result = ObpReferenceObjectByHandleWithTag(
              0xFFFFFFFFFFFFFFFEuLL,
-             0x400u,
+             1024,
              (__int64)PsThreadType,
              PreviousMode,
              'yQsP',

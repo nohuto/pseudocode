@@ -64,7 +64,7 @@ __int64 __fastcall ndisNicQuietCheckRef(struct _NDIS_MINIPORT_BLOCK *a1)
       v6 = ndisSubmitIdleRequest(a1, 1u);
       if ( v6 != 259 )
       {
-        NdisUnexpectedAoAcError(a1, 3LL, 0LL);
+        NdisUnexpectedAoAcError(a1, 3);
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
           WPP_RECORDER_SF_Lq(

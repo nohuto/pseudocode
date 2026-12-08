@@ -72,7 +72,7 @@ char __fastcall ExpShutdownWorkerFactory(ULONG_PTR BugCheckParameter2)
   }
   else
   {
-    result = KeCancelTimer2(v8, 0LL);
+    result = KeCancelTimer2(v8);
   }
   if ( v6 )
   {

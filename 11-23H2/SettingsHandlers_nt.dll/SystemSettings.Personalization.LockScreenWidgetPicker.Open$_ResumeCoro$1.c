@@ -138,10 +138,10 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetPicker::Open__R
       }
       Block[56] = 0;
       *((_QWORD *)Block + 8) = Block + 56;
-      if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(Block + 64) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
 LABEL_20:
-        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ((__int64)(Block + 64));
+        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
         v10 = (const unsigned __int16 **)(Block + 72);
         *((_QWORD *)Block + 9) = 0LL;
         v11 = *(__int64 (__fastcall **)(_QWORD, _QWORD, __int64))(**((_QWORD **)Block + 6) + 24LL);

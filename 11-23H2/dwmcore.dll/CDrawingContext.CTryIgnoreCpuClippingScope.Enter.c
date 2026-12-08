@@ -44,7 +44,7 @@ __int64 __fastcall CDrawingContext::CTryIgnoreCpuClippingScope::Enter(
   {
     v15 = 0LL;
     v11 = CMatrixStack::GetTopByReference(v5);
-    v12 = CDrawingContext::PushClippingScope(a2, 0LL, 1, 1, v11, (__int64)&v15);
+    v12 = CDrawingContext::PushClippingScope(a2, 0LL, 1, 1, v11);
     v6 = v12;
     if ( v12 < 0 )
     {

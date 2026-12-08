@@ -104,7 +104,7 @@ __int64 __fastcall EtwpGetLoggerInfoFromContext(__int64 a1, __int64 a2)
   *(_DWORD *)(a1 + 40) = *(_DWORD *)(a2 + 200);
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   v9 = (volatile signed __int64 *)(a2 + 688);
-  v10 = KeAbPreAcquire(a2 + 688, 0LL, 0LL);
+  v10 = KeAbPreAcquire(a2 + 688, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 688), 0LL) )
   {

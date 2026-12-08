@@ -117,7 +117,7 @@ LABEL_20:
   if ( v11 )
   {
     SmmAssignDomain(a1, (__int64)v1, 1);
-    SmmIommuDeleteDomain(v11);
+    SmmIommuDeleteDomain();
   }
   return (unsigned int)v7;
 }

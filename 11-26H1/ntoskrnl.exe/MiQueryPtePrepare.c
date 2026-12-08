@@ -51,7 +51,7 @@ __int64 __fastcall MiQueryPtePrepare(__int64 a1, __int64 a2, int a3)
   if ( v5 >> 4 > 8 )
   {
     v17[1] = 0LL;
-    CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = (struct _MDL *)ExAllocatePoolMm(
                               64LL,
                               8 * ((v13 != 0) + 7LL + (v5 >> 12)),

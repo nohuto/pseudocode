@@ -27,40 +27,39 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSin
   int DesktopApps; // eax
   unsigned int v6; // ebx
   __int64 result; // rax
-  __int64 v8; // r9
-  const char *v9; // r9
-  __int64 *v10; // rax
-  __int64 v11; // r14
-  __int64 *v12; // rax
+  const char *v8; // r9
+  __int64 *v9; // rax
+  __int64 v10; // r14
+  __int64 *v11; // rax
+  _QWORD *v12; // rax
   _QWORD *v13; // rax
-  _QWORD *v14; // rax
-  __int64 *v15; // rax
+  __int64 *v14; // rax
+  _QWORD *v15; // rax
   _QWORD *v16; // rax
-  _QWORD *v17; // rax
   __int64 i; // rbx
-  __int64 v19; // rcx
-  __int64 v20; // [rsp+30h] [rbp-88h] BYREF
-  __int128 v21; // [rsp+38h] [rbp-80h] BYREF
-  __int64 v22; // [rsp+48h] [rbp-70h]
-  int v23; // [rsp+50h] [rbp-68h] BYREF
-  __int64 *v24; // [rsp+58h] [rbp-60h]
-  _QWORD *v25; // [rsp+60h] [rbp-58h]
-  __int64 v26; // [rsp+68h] [rbp-50h]
-  _QWORD *v27; // [rsp+70h] [rbp-48h]
-  __int64 v28; // [rsp+78h] [rbp-40h]
-  bool v29; // [rsp+80h] [rbp-38h]
-  int v30; // [rsp+84h] [rbp-34h]
+  __int64 v18; // rcx
+  __int64 v19; // [rsp+30h] [rbp-88h] BYREF
+  __int128 v20; // [rsp+38h] [rbp-80h] BYREF
+  __int64 v21; // [rsp+48h] [rbp-70h]
+  int v22; // [rsp+50h] [rbp-68h] BYREF
+  __int64 *v23; // [rsp+58h] [rbp-60h]
+  _QWORD *v24; // [rsp+60h] [rbp-58h]
+  __int64 v25; // [rsp+68h] [rbp-50h]
+  _QWORD *v26; // [rsp+70h] [rbp-48h]
+  __int64 v27; // [rsp+78h] [rbp-40h]
+  bool v28; // [rsp+80h] [rbp-38h]
+  int v29; // [rsp+84h] [rbp-34h]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
-  __int64 *v32; // [rsp+C0h] [rbp+8h] BYREF
-  RTL_SRWLOCK *v33; // [rsp+D0h] [rbp+18h] BYREF
-  __int64 v34; // [rsp+D8h] [rbp+20h] BYREF
+  __int64 *v31; // [rsp+C0h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v32; // [rsp+D0h] [rbp+18h] BYREF
+  __int64 v33; // [rsp+D8h] [rbp+20h] BYREF
 
   InputDial::InputDialTraceProvider::Info(
     "shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
     "na",
     418,
     "EnumerateAvailableApps");
-  wil::AcquireSRWLockExclusive(&v33, (RTL_SRWLOCK *)(a1 + 424));
+  wil::AcquireSRWLockExclusive(&v32, (RTL_SRWLOCK *)(a1 + 424));
   v4 = *(_QWORD **)(a1 + 432);
   std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::wstring const,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>,void *>>>(
     a1 + 432,
@@ -82,113 +81,112 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSin
       425,
       "EnumerateAvailableApps: appsCount=%d",
       *(_QWORD *)(a1 + 440));
+    v20 = 0LL;
     v21 = 0LL;
-    v22 = 0LL;
     try
     {
       std::_Copy_unchecked<std::_Tree_unchecked_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>>>,std::back_insert_iterator<std::vector<std::pair<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>>>(
-        &v32,
+        &v31,
         **(__int64 ***)(a1 + 432),
         *(__int64 **)(a1 + 432),
-        (__int64 *)&v21);
-      LOBYTE(v8) = (_BYTE)v32;
+        (__int64 *)&v20);
       std::_Sort_unchecked_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____SystemSettings::RadialControllerSettings::RadialControllerAppListInfo_____lambda_28566dbc19d193539d2faaeb3452d97d___(
-        (__int128 *)v21,
-        *((__int128 **)&v21 + 1),
-        0xF0F0F0F0F0F0F0F1uLL * ((__int64)(*((_QWORD *)&v21 + 1) - v21) >> 3),
-        v8);
-      v19 = v21;
-      for ( i = v21; i != *((_QWORD *)&v21 + 1); i += 136LL )
+        (__int128 *)v20,
+        *((__int128 **)&v20 + 1),
+        0xF0F0F0F0F0F0F0F1uLL * ((__int64)(*((_QWORD *)&v20 + 1) - v20) >> 3),
+        (char)v31);
+      v18 = v20;
+      for ( i = v20; i != *((_QWORD *)&v20 + 1); i += 136LL )
       {
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_SettingsRejuv_Wheels_37282754>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_SettingsRejuv_Wheels_37282754>::GetImpl'::`2'::impl) )
         {
-          v10 = std::_Tree<std::_Tmap_traits<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>,0>>::find(
-                  (__int64 *)(a1 + 288),
-                  (__int64 *)&v32,
-                  (__int64 **)i);
-          v11 = *(_QWORD *)(a1 + 288);
-          if ( *v10 == v11 )
+          v9 = std::_Tree<std::_Tmap_traits<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>,0>>::find(
+                 (__int64 *)(a1 + 288),
+                 (__int64 *)&v31,
+                 (__int64 **)i);
+          v10 = *(_QWORD *)(a1 + 288);
+          if ( *v9 == v10 )
           {
-            v26 = 0LL;
-            v28 = 0LL;
-            v30 = 0;
-            v23 = 2;
-            v12 = (__int64 *)i;
+            v25 = 0LL;
+            v27 = 0LL;
+            v29 = 0;
+            v22 = 2;
+            v11 = (__int64 *)i;
             if ( *(_QWORD *)(i + 24) >= 8uLL )
             {
-              v12 = *(__int64 **)i;
+              v11 = *(__int64 **)i;
+            }
+            v23 = v11;
+            v12 = (_QWORD *)(i + 96);
+            if ( *(_QWORD *)(i + 120) >= 8uLL )
+            {
+              v12 = (_QWORD *)*v12;
             }
             v24 = v12;
-            v13 = (_QWORD *)(i + 96);
-            if ( *(_QWORD *)(i + 120) >= 8uLL )
+            v13 = (_QWORD *)(i + 64);
+            if ( *(_QWORD *)(i + 88) >= 8uLL )
             {
               v13 = (_QWORD *)*v13;
             }
-            v25 = v13;
-            v14 = (_QWORD *)(i + 64);
-            if ( *(_QWORD *)(i + 88) >= 8uLL )
-            {
-              v14 = (_QWORD *)*v14;
-            }
-            v27 = v14;
-            v29 = *std::_Tree<std::_Tmap_traits<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>,0>>::find(
+            v26 = v13;
+            v28 = *std::_Tree<std::_Tmap_traits<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>,0>>::find(
                      (__int64 *)(a1 + 288),
-                     &v34,
-                     (__int64 **)i) == v11;
-            (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 8LL))(a2, &v23);
+                     &v33,
+                     (__int64 **)i) == v10;
+            (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 8LL))(a2, &v22);
           }
         }
         else
         {
-          v26 = 0LL;
-          v28 = 0LL;
-          v30 = 0;
-          v23 = 2;
-          v15 = (__int64 *)i;
+          v25 = 0LL;
+          v27 = 0LL;
+          v29 = 0;
+          v22 = 2;
+          v14 = (__int64 *)i;
           if ( *(_QWORD *)(i + 24) >= 8uLL )
           {
-            v15 = *(__int64 **)i;
+            v14 = *(__int64 **)i;
+          }
+          v23 = v14;
+          v15 = (_QWORD *)(i + 96);
+          if ( *(_QWORD *)(i + 120) >= 8uLL )
+          {
+            v15 = (_QWORD *)*v15;
           }
           v24 = v15;
-          v16 = (_QWORD *)(i + 96);
-          if ( *(_QWORD *)(i + 120) >= 8uLL )
+          v16 = (_QWORD *)(i + 64);
+          if ( *(_QWORD *)(i + 88) >= 8uLL )
           {
             v16 = (_QWORD *)*v16;
           }
-          v25 = v16;
-          v17 = (_QWORD *)(i + 64);
-          if ( *(_QWORD *)(i + 88) >= 8uLL )
-          {
-            v17 = (_QWORD *)*v17;
-          }
-          v27 = v17;
-          v29 = *std::_Tree<std::_Tmap_traits<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>,0>>::find(
+          v26 = v16;
+          v28 = *std::_Tree<std::_Tmap_traits<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>,0>>::find(
                    (__int64 *)(a1 + 288),
-                   &v20,
+                   &v19,
                    (__int64 **)i) == *(_QWORD *)(a1 + 288);
-          (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 8LL))(a2, &v23);
+          (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 8LL))(a2, &v22);
         }
-        v19 = v21;
+        v18 = v20;
       }
-      if ( v19 )
+      if ( v18 )
       {
         std::_Destroy_range<std::allocator<std::pair<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>>>(
-          v19,
-          *((__int64 *)&v21 + 1));
-        std::_Deallocate<16,0>((void *)v21, 8 * ((v22 - (__int64)v21) >> 3));
+          v18,
+          *((__int64 *)&v20 + 1));
+        std::_Deallocate<16,0>((void *)v20, 8 * ((v21 - (__int64)v20) >> 3));
       }
-      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v33);
+      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v32);
       result = 0LL;
     }
     catch ( ... )
     {
-      LODWORD(v32) = wil::details::in1diag3::Return_CaughtException(
+      LODWORD(v31) = wil::details::in1diag3::Return_CaughtException(
                        retaddr,
                        (void *)0x1D5,
                        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
-                       v9);
-      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v33);
-      return (unsigned int)v32;
+                       v8);
+      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v32);
+      return (unsigned int)v31;
     }
   }
   else
@@ -198,7 +196,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSin
       423LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
       (const char *)(unsigned int)DesktopApps);
-    wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v33);
+    wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v32);
     return v6;
   }
   return result;

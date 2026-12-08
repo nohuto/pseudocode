@@ -31,7 +31,7 @@ volatile void *__fastcall xxxClientMonitorEnumProc(__int64 a1, __int64 a2, __int
   v13 = *a3;
   v14 = a4;
   v15 = a5;
-  LODWORD(Destination) = GET_USERCRIT_DISPOSITION(a1, a2);
+  LODWORD(Destination) = GET_USERCRIT_DISPOSITION();
   HIDWORD(Destination) = 1;
   if ( (_DWORD)Destination )
   {

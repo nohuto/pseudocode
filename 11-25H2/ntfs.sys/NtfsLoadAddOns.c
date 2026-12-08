@@ -10,17 +10,16 @@
 
 void __fastcall NtfsLoadAddOns(_DRIVER_OBJECT *DriverObject, PVOID Context, ULONG Count)
 {
-  unsigned int v3; // eax
-  __int64 v4; // rcx
+  signed int v3; // edx
 
   v3 = EfsInitialization();
-  if ( (v3 & 0x80000000) != 0 )
+  if ( v3 < 0 )
   {
     if ( NtfsStatusDebugFlags
-      && v3 < 0xFFFFFFED
+      && (unsigned int)v3 < 0xFFFFFFED
       && v3 != -1073741802
       && v3 != -1073741807
-      && v3 + 2147483643 > 1
+      && (unsigned int)(v3 + 2147483643) > 1
       && v3 != -1073741608 )
     {
       NtfsStatusTraceAndDebugInternal(0LL, v3, 0x3D0065u);
@@ -28,6 +27,6 @@ void __fastcall NtfsLoadAddOns(_DRIVER_OBJECT *DriverObject, PVOID Context, ULON
   }
   else
   {
-    NtfsInitializeEdpWnfSubscriptions(v4, v3);
+    NtfsInitializeEdpWnfSubscriptions();
   }
 }

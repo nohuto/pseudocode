@@ -20,19 +20,18 @@ void __fastcall ndisPowerSuspendRequestComplete(
         PIO_STATUS_BLOCK IoStatus)
 {
   struct _NDIS_SELECTIVE_SUSPEND *SelectiveSuspend; // rdi
-  __int64 v7; // r8
-  KIRQL v8; // si
-  bool v9; // zf
-  unsigned int v10; // ecx
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  KIRQL v13; // al
-  KIRQL v14; // bl
+  KIRQL v7; // si
+  bool v8; // zf
+  unsigned int v9; // ecx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  KIRQL v12; // al
+  KIRQL v13; // bl
   LPGUID MessageGuid; // [rsp+20h] [rbp-28h]
-  char v16[8]; // [rsp+28h] [rbp-20h]
-  __int64 v17; // [rsp+30h] [rbp-18h]
+  char v15[8]; // [rsp+28h] [rbp-20h]
+  __int64 v16; // [rsp+30h] [rbp-18h]
   int Status; // [rsp+30h] [rbp-18h]
-  __int64 v19; // [rsp+38h] [rbp-10h]
+  __int64 v18; // [rsp+38h] [rbp-10h]
 
   SelectiveSuspend = Context->SelectiveSuspend;
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -48,57 +47,56 @@ void __fastcall ndisPowerSuspendRequestComplete(
       Status);
   }
   ndisLogMiniportEvent(Context, 0xFu);
-  v7 = (unsigned int)IoStatus->Status;
-  if ( (int)v7 >= 0 )
+  if ( IoStatus->Status >= 0 )
   {
-    v8 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SelectiveSuspend);
+    v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SelectiveSuspend);
     *((_DWORD *)SelectiveSuspend + 126) = *((_DWORD *)SelectiveSuspend + 126) & 0xFFFFFFE7 | 0x10;
     KeClearEvent((PRKEVENT)((char *)SelectiveSuspend + 248));
     KeSetEvent((PRKEVENT)((char *)SelectiveSuspend + 176), 0, 0);
     ++*((_DWORD *)SelectiveSuspend + 161);
-    v9 = *((_DWORD *)SelectiveSuspend + 157) == 0;
+    v8 = *((_DWORD *)SelectiveSuspend + 157) == 0;
     *((_QWORD *)SelectiveSuspend + 81) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
-    if ( !v9 )
+    if ( !v8 )
     {
-      v10 = *((_DWORD *)SelectiveSuspend + 157);
-      if ( v10 <= 0xF )
+      v9 = *((_DWORD *)SelectiveSuspend + 157);
+      if ( v9 <= 0xF )
       {
         goto LABEL_8;
       }
-      if ( v10 - 33 <= 0x20 )
+      if ( v9 - 33 <= 0x20 )
       {
-        v10 -= 17;
+        v9 -= 17;
 LABEL_8:
-        if ( v10 <= 0x30 )
+        if ( v9 <= 0x30 )
         {
-          *((_QWORD *)SelectiveSuspend + 2 * (int)v10 + 93) += (*(_QWORD *)&SharedUserData.SystemTime.LowPart
-                                                              - *((_QWORD *)SelectiveSuspend + 82))
-                                                             / 10000LL;
+          *((_QWORD *)SelectiveSuspend + 2 * (int)v9 + 93) += (*(_QWORD *)&SharedUserData.SystemTime.LowPart
+                                                             - *((_QWORD *)SelectiveSuspend + 82))
+                                                            / 10000LL;
         }
       }
     }
-    KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v8);
+    KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v7);
     NDIS_COUNT_POWER_TRANSITION(Context, *((_DWORD *)SelectiveSuspend + 174));
     if ( (byte_140123041 & 8) != 0 )
     {
-      LODWORD(v19) = *((_DWORD *)SelectiveSuspend + 174);
-      LODWORD(v17) = 1;
+      LODWORD(v18) = *((_DWORD *)SelectiveSuspend + 174);
+      LODWORD(v16) = 1;
       LODWORD(MessageGuid) = Context->IfIndex;
       McTemplateK0jqxqq_EtwWriteTransfer(
-        v12,
+        v11,
         &DevicePowerStateChange,
         &Context->InterfaceGuid,
         (__int64)&Context->InterfaceGuid,
         (__int64)MessageGuid,
         Context->NetLuid.Value,
-        v17,
-        v19);
+        v16,
+        v18);
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_qZ(
         WPP_GLOBAL_Control->AutoLogContext,
-        v11,
+        v10,
         9u,
         0x16u,
         (LPGUID)&WPP_63e371e5a248373aa5c809d99c379eef_Traceguids,
@@ -107,22 +105,22 @@ LABEL_8:
     }
     return;
   }
-  NdisUnexpectedSsError(Context, 5LL, v7);
+  NdisUnexpectedSsError(Context, 5);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    *(_DWORD *)v16 = IoStatus->Status;
+    *(_DWORD *)v15 = IoStatus->Status;
     WPP_RECORDER_SF_dq(
       WPP_GLOBAL_Control->AutoLogContext,
       2u,
       0xFu,
       0x17u,
       (LPGUID)&WPP_63e371e5a248373aa5c809d99c379eef_Traceguids,
-      *(_QWORD *)v16,
+      *(_QWORD *)v15,
       Context);
   }
-  v13 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SelectiveSuspend);
+  v12 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SelectiveSuspend);
   *((_DWORD *)SelectiveSuspend + 126) &= ~8u;
-  v14 = v13;
+  v13 = v12;
   KeSetEvent((PRKEVENT)((char *)SelectiveSuspend + 176), 0, 0);
-  KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v14);
+  KeReleaseSpinLock((PKSPIN_LOCK)SelectiveSuspend, v13);
 }

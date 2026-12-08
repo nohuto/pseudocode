@@ -54,7 +54,7 @@ __int64 __fastcall PspTerminateProcess(
     {
       v11 = a4;
     }
-    v14 = KeAbPreAcquire((__int64)(SystemArgument1 + 114), 0LL, 0LL);
+    v14 = KeAbPreAcquire((__int64)(SystemArgument1 + 114), 0LL);
     v15 = v14;
     if ( _interlockedbittestandset64(v13, 0LL) )
     {

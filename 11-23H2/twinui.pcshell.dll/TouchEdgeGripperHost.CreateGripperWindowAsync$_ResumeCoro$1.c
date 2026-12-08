@@ -68,7 +68,7 @@ void __fastcall TouchEdgeGripperHost::CreateGripperWindowAsync__ResumeCoro_1(uns
           (_QWORD *)(a1 + 16));
         *(_BYTE *)(a1 + 24) = 0;
         *(_QWORD *)(a1 + 32) = a1 + 24;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 32) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -107,7 +107,7 @@ LABEL_10:
           *(_QWORD *)(a1 + 120) = v4 + 72;
           *(_DWORD *)(a1 + 128) = 0;
           *(_BYTE *)(a1 + 132) = 0;
-          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(a1 + 120) )
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
           {
             *(_WORD *)(a1 + 8) = 8;
             if ( winrt::impl::notify_awaiter<winrt::Windows::System::DispatcherQueue &>::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,TouchEdgeGripperHost *,bool>::promise_type>(

@@ -34,13 +34,12 @@ _SLIST_ENTRY *__fastcall IopBuildDeviceIoControlRequest(
   int v17; // r15d
   SIZE_T v18; // rdx
   PVOID Pool2; // rax
-  __int64 v20; // rdx
   int BaseIoPriorityThread; // edx
-  __int64 v22; // r8
-  PVOID v24; // rax
-  int v25; // eax
+  __int64 v21; // r8
+  PVOID v23; // rax
+  int v24; // eax
   struct _MDL *Mdl; // rax
-  __int64 v27; // rdx
+  __int64 v26; // rdx
 
   v10 = a4;
   Irp = IopAllocateIrpExReturn(a2, *(_BYTE *)(a2 + 76), 0);
@@ -94,22 +93,22 @@ _SLIST_ENTRY *__fastcall IopBuildDeviceIoControlRequest(
   }
   if ( a3 )
   {
-    v24 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_CACHE_ALIGNED|POOL_FLAG_NON_PAGED, v10, 'BSoI');
-    *((_QWORD *)&v15[1].Next + 1) = v24;
-    if ( !v24 )
+    v23 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_CACHE_ALIGNED|POOL_FLAG_NON_PAGED, v10, 'BSoI');
+    *((_QWORD *)&v15[1].Next + 1) = v23;
+    if ( !v23 )
     {
 LABEL_20:
       IoFreeIrp((PIRP)v15);
       return 0LL;
     }
-    memmove(v24, a3, v10);
-    v25 = 48;
+    memmove(v23, a3, v10);
+    v24 = 48;
   }
   else
   {
-    v25 = 0;
+    v24 = 0;
   }
-  LODWORD(v15[1].Next) = v25;
+  LODWORD(v15[1].Next) = v24;
   if ( a5 )
   {
     Mdl = (struct _MDL *)IopAllocateMdl(a5, NumberOfBytes, 0, v14, 0LL, 0);
@@ -118,7 +117,7 @@ LABEL_20:
     {
       goto LABEL_18;
     }
-    if ( IopProbeAndLockPages(Mdl, v27, v17 != 1, (struct _LIST_ENTRY *)a2, *(unsigned __int8 *)(v16 - 72)) < 0 )
+    if ( IopProbeAndLockPages(Mdl, v26, v17 != 1, (struct _LIST_ENTRY *)a2, *(unsigned __int8 *)(v16 - 72)) < 0 )
     {
       IoFreeMdl(*((PMDL *)&v15->Next + 1));
 LABEL_18:
@@ -134,10 +133,10 @@ LABEL_11:
   v15[5].Next = a8;
   *((_QWORD *)&v15[9].Next + 1) = KeGetCurrentThread();
   IopQueueThreadIrp(v15);
-  BaseIoPriorityThread = PsGetBaseIoPriorityThread(*((_QWORD *)&v15[9].Next + 1), v20);
-  if ( BaseIoPriorityThread < 2 && (struct _KTHREAD *)v22 == KeGetCurrentThread() )
+  BaseIoPriorityThread = PsGetBaseIoPriorityThread(*((_QWORD *)&v15[9].Next + 1));
+  if ( BaseIoPriorityThread < 2 && (struct _KTHREAD *)v21 == KeGetCurrentThread() )
   {
-    if ( *(_DWORD *)(v22 + 1504) )
+    if ( *(_DWORD *)(v21 + 1504) )
     {
       BaseIoPriorityThread = 2;
     }

@@ -41,8 +41,7 @@ __int64 __fastcall XamlAltTabViewHost_CreateInstance(
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CMultitaskingViewHostBase<IAltTabViewHost>>,IXamlAltTabViewHostInternal>::CanCastTo(
                     (__int64)v10,
-                    v4,
-                    (__int64)a3);
+                    v4);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);

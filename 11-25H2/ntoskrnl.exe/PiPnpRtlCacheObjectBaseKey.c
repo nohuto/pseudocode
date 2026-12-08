@@ -78,7 +78,7 @@ __int64 __fastcall PiPnpRtlCacheObjectBaseKey(__int64 a1, unsigned __int16 *a2, 
     i = (__int64 *)*i;
   }
   ExReleaseResourceLite(&PiPnpRtlActiveOperationsLock);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( !v9 )
   {
     return 3221226021LL;
@@ -250,6 +250,6 @@ LABEL_38:
   }
 LABEL_40:
   ExReleaseResourceLite(&PiPnpRtlRemoveOperationDispatchLock);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return (unsigned int)v13;
 }

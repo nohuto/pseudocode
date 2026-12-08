@@ -75,7 +75,7 @@ LABEL_8:
         LODWORD(v7[12].Next) = v8 | ((EffectivePagePriorityThread & 7 | (8 * (v12 & 7))) << 11);
         if ( (a1 & 2) != 0 )
         {
-          v13 = KeAbPreAcquire((__int64)v7, 0LL, 0LL);
+          v13 = KeAbPreAcquire((__int64)v7, 0LL);
           if ( v13 )
           {
             *((_BYTE *)v13 + 10) = 1;

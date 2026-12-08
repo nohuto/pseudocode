@@ -14,7 +14,7 @@ __int64 __fastcall PpmIdleGetPackageIdleIntervalStats(int a1, __int64 a2, ULONGL
   __int64 v4; // rdi
   int v5; // r12d
   ULONGLONG *v6; // r14
-  unsigned __int16 v7; // bx
+  __int16 v7; // bx
   __int64 ParkNode; // rax
   __int64 v9; // rsi
   __int64 v10; // rbx

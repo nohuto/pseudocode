@@ -16,15 +16,14 @@ _BYTE *__fastcall palette_formula::_anonymous_namespace_::labToRgb(_BYTE *a1, do
   double v6; // xmm0_8
   double v7; // xmm6_8
   __int64 v8; // rcx
-  __int64 v9; // r8
-  double v11[4]; // [rsp+20h] [rbp-38h] BYREF
+  double v10[4]; // [rsp+20h] [rbp-38h] BYREF
 
   v4 = (*a2 + 16.0) / 116.0;
-  v11[0] = lambda_e743c1d3e222b88303a0ca89899e3970_::operator()((__int64)a1, a2[1] / 500.0 + v4) * 95.047;
+  v10[0] = lambda_e743c1d3e222b88303a0ca89899e3970_::operator()((__int64)a1, a2[1] / 500.0 + v4) * 95.047;
   v6 = lambda_e743c1d3e222b88303a0ca89899e3970_::operator()(v5, v4);
   v7 = v4 - a2[2] / 200.0;
-  v11[1] = v6 * 100.0;
-  v11[2] = lambda_e743c1d3e222b88303a0ca89899e3970_::operator()(v8, v7) * 108.883;
-  palette_formula::_anonymous_namespace_::xyzToRgb(a1, v11, v9);
+  v10[1] = v6 * 100.0;
+  v10[2] = lambda_e743c1d3e222b88303a0ca89899e3970_::operator()(v8, v7) * 108.883;
+  palette_formula::_anonymous_namespace_::xyzToRgb(a1, v10);
   return a1;
 }

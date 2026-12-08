@@ -40,197 +40,191 @@ __int64 __fastcall EndpointInfo::AddExtendedTopologyInfo(
   __int64 v9; // rax
   __int64 v10; // rdx
   unsigned __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // rax
-  __int64 v14; // rdx
-  unsigned __int64 v15; // r8
-  __int64 v16; // rax
-  wchar_t **v17; // r11
-  __int64 v18; // r12
-  __int64 v19; // r8
-  __int64 v20; // rax
-  unsigned __int16 *v21; // rdx
-  int v22; // r10d
-  __int64 v23; // r11
-  __int64 v24; // r8
-  __int64 v25; // rax
-  wchar_t *v26; // rdx
-  __int64 v27; // r8
-  char *v28; // rbx
+  __int64 v12; // rax
+  __int64 v13; // rdx
+  unsigned __int64 v14; // r8
+  __int64 v15; // rax
+  wchar_t **v16; // r11
+  __int64 v17; // r12
+  __int64 v18; // r8
+  __int64 v19; // rax
+  unsigned __int16 *v20; // rdx
+  int v21; // r10d
+  __int64 v22; // r11
+  __int64 v23; // r8
+  __int64 v24; // rax
+  wchar_t *v25; // rdx
+  __int64 v26; // r8
+  char *v27; // rbx
+  char *v29; // rbx
   char *v30; // rbx
-  char *v31; // rbx
-  unsigned int v32; // edi
-  char *v33; // rbx
-  __int64 v34; // [rsp+20h] [rbp-1C8h] BYREF
-  char *v35; // [rsp+28h] [rbp-1C0h]
-  __int128 v36; // [rsp+30h] [rbp-1B8h] BYREF
-  __int64 v37; // [rsp+40h] [rbp-1A8h]
-  const PROPVARIANT *v38; // [rsp+48h] [rbp-1A0h]
-  const PROPVARIANT *v39; // [rsp+50h] [rbp-198h]
-  _TopologyInfo ***v40; // [rsp+58h] [rbp-190h]
-  __int64 v41[32]; // [rsp+60h] [rbp-188h] BYREF
-  __int128 v42; // [rsp+160h] [rbp-88h] BYREF
-  unsigned __int64 v43; // [rsp+170h] [rbp-78h]
-  __int64 v44; // [rsp+178h] [rbp-70h]
-  __int128 v45; // [rsp+180h] [rbp-68h] BYREF
-  __int64 v46; // [rsp+190h] [rbp-58h]
-  __int64 v47; // [rsp+198h] [rbp-50h]
+  unsigned int v31; // edi
+  char *v32; // rbx
+  __int64 v33; // [rsp+20h] [rbp-1C8h] BYREF
+  char *v34; // [rsp+28h] [rbp-1C0h]
+  __int128 v35; // [rsp+30h] [rbp-1B8h] BYREF
+  __int64 v36; // [rsp+40h] [rbp-1A8h]
+  const PROPVARIANT *v37; // [rsp+48h] [rbp-1A0h]
+  const PROPVARIANT *v38; // [rsp+50h] [rbp-198h]
+  _TopologyInfo ***v39; // [rsp+58h] [rbp-190h]
+  __int64 v40[32]; // [rsp+60h] [rbp-188h] BYREF
+  __int128 v41; // [rsp+160h] [rbp-88h] BYREF
+  unsigned __int64 v42; // [rsp+170h] [rbp-78h]
+  __int64 v43; // [rsp+178h] [rbp-70h]
+  __int128 v44; // [rsp+180h] [rbp-68h] BYREF
+  __int64 v45; // [rsp+190h] [rbp-58h]
+  __int64 v46; // [rsp+198h] [rbp-50h]
   wil::details::in1diag3 *retaddr; // [rsp+1E8h] [rbp+0h]
 
-  v38 = a4;
-  v39 = a3;
-  v40 = a1;
+  v37 = a4;
+  v38 = a3;
+  v39 = a1;
   v5 = 0;
-  LODWORD(v35) = 0;
+  LODWORD(v34) = 0;
   if ( *(_WORD *)a2 != 4127 || !*(_DWORD *)(a2 + 8) )
   {
     return 0LL;
   }
-  v36 = 0LL;
+  v35 = 0LL;
   v6 = 0LL;
-  v37 = 0LL;
+  v36 = 0LL;
   for ( i = 0; i < *(_DWORD *)(a2 + 8); ++i )
   {
-    std::make_unique<_ConnectorInfo,,0>(&v34);
-    v8 = v34;
-    if ( !v34 )
+    std::make_unique<_ConnectorInfo,,0>(&v33);
+    v8 = v33;
+    if ( !v33 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         210LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\constraintmodel\\lib\\ConstraintModelTypes.h",
         (const char *)0x8007000ELL);
-      std::unique_ptr<_ConnectorInfo>::~unique_ptr<_ConnectorInfo>(&v34);
-      v31 = (char *)v36;
-      if ( (_QWORD)v36 )
+      std::unique_ptr<_ConnectorInfo>::~unique_ptr<_ConnectorInfo>(&v33);
+      v30 = (char *)v35;
+      if ( (_QWORD)v35 )
       {
-        std::_Destroy_range<std::allocator<std::unique_ptr<_ConnectorInfo>>>((__int64 *)v36, *((__int64 **)&v36 + 1));
-        std::_Deallocate<16,0>(v31, (const struct std::nothrow_t *)((v6 - (_QWORD)v31) & 0xFFFFFFFFFFFFFFF8uLL));
+        std::_Destroy_range<std::allocator<std::unique_ptr<_ConnectorInfo>>>((__int64 *)v35, *((__int64 **)&v35 + 1));
+        std::_Deallocate<16,0>(v30, (const struct std::nothrow_t *)((v6 - (_QWORD)v30) & 0xFFFFFFFFFFFFFFF8uLL));
       }
       return 2147942414LL;
     }
-    std::wstring::wstring((__int64)&v45, *(_WORD **)(*(_QWORD *)(a2 + 16) + 8LL * i));
+    std::wstring::wstring((__int64)&v44, *(_WORD **)(*(_QWORD *)(a2 + 16) + 8LL * i));
     std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
-      v41,
-      (__int64)&v45);
-    std::wstring::_Tidy_deallocate((__int64)&v45);
+      v40,
+      (__int64)&v44);
+    std::wstring::_Tidy_deallocate((__int64)&v44);
+    v41 = 0LL;
     v42 = 0LL;
-    v43 = 0LL;
-    v44 = 7LL;
-    LOWORD(v42) = 0;
+    v43 = 7LL;
+    LOWORD(v41) = 0;
     v9 = std::getline<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
-           v41,
-           (__int64)&v42);
+           v40,
+           (__int64)&v41);
     if ( (unsigned __int8)std::ios_base::operator!(v9 + *(int *)(*(_QWORD *)v9 + 4LL)) )
     {
       v10 = 219LL;
-LABEL_22:
+LABEL_20:
       wil::details::in1diag3::Return_Hr(
         retaddr,
         v10,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\constraintmodel\\lib\\ConstraintModelTypes.h",
         (const char *)0x80070057LL);
-      std::wstring::_Tidy_deallocate((__int64)&v42);
-      std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v41);
-      std::unique_ptr<_ConnectorInfo>::~unique_ptr<_ConnectorInfo>(&v34);
-      v28 = (char *)v36;
-      if ( (_QWORD)v36 )
+      std::wstring::_Tidy_deallocate((__int64)&v41);
+      std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v40);
+      std::unique_ptr<_ConnectorInfo>::~unique_ptr<_ConnectorInfo>(&v33);
+      v27 = (char *)v35;
+      if ( (_QWORD)v35 )
       {
-        std::_Destroy_range<std::allocator<std::unique_ptr<_ConnectorInfo>>>((__int64 *)v36, *((__int64 **)&v36 + 1));
-        std::_Deallocate<16,0>(v28, (const struct std::nothrow_t *)((v6 - (_QWORD)v28) & 0xFFFFFFFFFFFFFFF8uLL));
+        std::_Destroy_range<std::allocator<std::unique_ptr<_ConnectorInfo>>>((__int64 *)v35, *((__int64 **)&v35 + 1));
+        std::_Deallocate<16,0>(v27, (const struct std::nothrow_t *)((v6 - (_QWORD)v27) & 0xFFFFFFFFFFFFFFF8uLL));
       }
       return 2147942487LL;
     }
-    std::wstring::operator=(v8, (__int64)&v42);
-    v11 = std::wstring::rfind((__int64)&v42) + 1;
+    std::wstring::operator=(v8, (__int64)&v41);
+    v11 = std::wstring::rfind((__int64)&v41) + 1;
+    v44 = 0LL;
     v45 = 0LL;
     v46 = 0LL;
-    v47 = 0LL;
-    if ( v43 < v11 )
+    if ( v42 < v11 )
     {
       std::_String_val<std::_Simple_types<unsigned short>>::_Xran();
       JUMPOUT(0x18015AFD9LL);
     }
-    v12 = -1LL;
-    if ( v43 - v11 != -1LL )
-    {
-      v12 = v43 - v11;
-    }
-    v13 = std::wstring::c_str((__int64)&v42, v11, v12);
-    std::wstring::_Construct<1,unsigned short const *>((char **)&v45, (const void *)(v13 + 2 * v14), v15);
+    v12 = std::wstring::c_str((__int64)&v41);
+    std::wstring::_Construct<1,unsigned short const *>((char **)&v44, (const void *)(v12 + 2 * v13), v14);
     v5 |= 1u;
-    std::wstring::operator=((_OWORD *)(v8 + 32), (__int64)&v45);
-    std::wstring::_Tidy_deallocate((__int64)&v45);
-    v16 = std::getline<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
-            v41,
-            (__int64)&v42);
-    if ( (unsigned __int8)std::ios_base::operator!(v16 + *(int *)(*(_QWORD *)v16 + 4LL)) )
+    std::wstring::operator=((_OWORD *)(v8 + 32), (__int64)&v44);
+    std::wstring::_Tidy_deallocate((__int64)&v44);
+    v15 = std::getline<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
+            v40,
+            (__int64)&v41);
+    if ( (unsigned __int8)std::ios_base::operator!(v15 + *(int *)(*(_QWORD *)v15 + 4LL)) )
     {
       v10 = 230LL;
-      goto LABEL_22;
+      goto LABEL_20;
     }
-    v17 = off_180183C38;
-    v18 = v43;
+    v16 = off_180183C38;
+    v17 = v42;
     do
     {
-      v19 = -1LL;
+      v18 = -1LL;
       do
       {
-        ++v19;
+        ++v18;
       }
-      while ( (*v17)[v19] );
-      v20 = std::wstring::c_str((__int64)&v42);
-      if ( v18 == v24 && !(unsigned int)std::_WChar_traits<unsigned short>::compare(v20, v21, v18) )
+      while ( (*v16)[v18] );
+      v19 = std::wstring::c_str((__int64)&v41);
+      if ( v17 == v23 && !(unsigned int)std::_WChar_traits<unsigned short>::compare(v19, v20, v17) )
       {
-        *(_DWORD *)(v8 + 64) = v22;
-        v18 = v43;
+        *(_DWORD *)(v8 + 64) = v21;
+        v17 = v42;
       }
-      v17 = (wchar_t **)(v23 + 8);
+      v16 = (wchar_t **)(v22 + 8);
     }
-    while ( (unsigned int)(v22 + 1) < 6 );
-    v25 = std::getline<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
-            v41,
-            (__int64)&v42);
-    if ( (unsigned __int8)std::ios_base::operator!(v25 + *(int *)(*(_QWORD *)v25 + 4LL)) )
+    while ( (unsigned int)(v21 + 1) < 6 );
+    v24 = std::getline<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
+            v40,
+            (__int64)&v41);
+    if ( (unsigned __int8)std::ios_base::operator!(v24 + *(int *)(*(_QWORD *)v24 + 4LL)) )
     {
       v10 = 241LL;
-      goto LABEL_22;
+      goto LABEL_20;
     }
     try
     {
-      *(_DWORD *)(v8 + 68) = std::stoul((__int64)&v42, v26, v27);
+      *(_DWORD *)(v8 + 68) = std::stoul((__int64)&v41, v25, v26);
     }
     catch ( std::exception )
     {
-      LODWORD(v35) = -2147418113;
+      LODWORD(v34) = -2147418113;
       wil::details::in1diag3::Return_Hr(
         retaddr,
         243LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\constraintmodel\\lib\\ConstraintModelTypes.h",
-        (const char *)(unsigned int)v35);
-      std::wstring::_Tidy_deallocate((__int64)&v42);
-      std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v41);
-      std::unique_ptr<_ConnectorInfo>::~unique_ptr<_ConnectorInfo>(&v34);
-      v30 = (char *)v36;
-      if ( (_QWORD)v36 )
+        (const char *)(unsigned int)v34);
+      std::wstring::_Tidy_deallocate((__int64)&v41);
+      std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v40);
+      std::unique_ptr<_ConnectorInfo>::~unique_ptr<_ConnectorInfo>(&v33);
+      v29 = (char *)v35;
+      if ( (_QWORD)v35 )
       {
-        std::_Destroy_range<std::allocator<std::unique_ptr<_ConnectorInfo>>>((__int64 *)v36, *((__int64 **)&v36 + 1));
-        std::_Deallocate<16,0>(v30, (const struct std::nothrow_t *)((v37 - (_QWORD)v30) & 0xFFFFFFFFFFFFFFF8uLL));
+        std::_Destroy_range<std::allocator<std::unique_ptr<_ConnectorInfo>>>((__int64 *)v35, *((__int64 **)&v35 + 1));
+        std::_Deallocate<16,0>(v29, (const struct std::nothrow_t *)((v36 - (_QWORD)v29) & 0xFFFFFFFFFFFFFFF8uLL));
       }
-      return (unsigned int)v35;
+      return (unsigned int)v34;
     }
-    std::vector<std::unique_ptr<_ConnectorInfo>>::push_back((__int64 **)&v36, &v34);
-    std::wstring::_Tidy_deallocate((__int64)&v42);
-    std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v41);
-    std::unique_ptr<_ConnectorInfo>::~unique_ptr<_ConnectorInfo>(&v34);
-    v6 = v37;
+    std::vector<std::unique_ptr<_ConnectorInfo>>::push_back((__int64 **)&v35, &v33);
+    std::wstring::_Tidy_deallocate((__int64)&v41);
+    std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v40);
+    std::unique_ptr<_ConnectorInfo>::~unique_ptr<_ConnectorInfo>(&v33);
+    v6 = v36;
   }
-  v32 = EndpointInfo::AddExtendedTopologyInfo(v40, (__int64 **)&v36, v39, v38);
-  v33 = (char *)v36;
-  if ( (_QWORD)v36 )
+  v31 = EndpointInfo::AddExtendedTopologyInfo(v39, (__int64 **)&v35, v38, v37);
+  v32 = (char *)v35;
+  if ( (_QWORD)v35 )
   {
-    std::_Destroy_range<std::allocator<std::unique_ptr<_ConnectorInfo>>>((__int64 *)v36, *((__int64 **)&v36 + 1));
-    std::_Deallocate<16,0>(v33, (const struct std::nothrow_t *)((v37 - (_QWORD)v33) & 0xFFFFFFFFFFFFFFF8uLL));
+    std::_Destroy_range<std::allocator<std::unique_ptr<_ConnectorInfo>>>((__int64 *)v35, *((__int64 **)&v35 + 1));
+    std::_Deallocate<16,0>(v32, (const struct std::nothrow_t *)((v36 - (_QWORD)v32) & 0xFFFFFFFFFFFFFFF8uLL));
   }
-  return v32;
+  return v31;
 }

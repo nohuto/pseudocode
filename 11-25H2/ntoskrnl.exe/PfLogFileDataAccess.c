@@ -11,7 +11,7 @@
 __int64 __fastcall PfLogFileDataAccess(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5)
 {
   _QWORD *v5; // rdi
-  _QWORD *v7; // rbx
+  __int64 v7; // rbx
   signed __int64 v8; // rax
   signed __int64 v9; // rtt
   __int64 v10; // r10
@@ -30,10 +30,10 @@ __int64 __fastcall PfLogFileDataAccess(__int64 a1, __int64 a2, __int64 a3, __int
   v5 = *(_QWORD **)(a2 + 544);
   v22 = 0LL;
   *(_OWORD *)v20 = 0LL;
-  v7 = (_QWORD *)v5[235];
+  v7 = v5[235];
   v21 = 0LL;
-  _m_prefetchw(v7 + 5);
-  v8 = v7[5];
+  _m_prefetchw((const void *)(v7 + 40));
+  v8 = *(_QWORD *)(v7 + 40);
   do
   {
     if ( (unsigned __int64)(v8 + 1) <= 1 )
@@ -46,13 +46,13 @@ __int64 __fastcall PfLogFileDataAccess(__int64 a1, __int64 a2, __int64 a3, __int
       goto LABEL_5;
     }
     v9 = v8;
-    v8 = _InterlockedCompareExchange64(v7 + 5, v8 + 1, v8);
+    v8 = _InterlockedCompareExchange64((volatile signed __int64 *)(v7 + 40), v8 + 1, v8);
   }
   while ( v9 != v8 );
-  v10 = v7[4];
+  v10 = *(_QWORD *)(v7 + 32);
   if ( v7 && v10 && *(_DWORD *)(v10 + 608) < *(_DWORD *)(v10 + 612) )
   {
-    PagePriorityThread = PsGetPagePriorityThread(a2, *(unsigned int *)(*v7 + 17456LL));
+    PagePriorityThread = PsGetPagePriorityThread(a2);
     if ( PagePriorityThread < v17 )
     {
       v11 = 0;
@@ -85,6 +85,6 @@ LABEL_5:
     return v11;
   }
 LABEL_6:
-  PsDereferencePartition((__int64)v7, 1951426128LL);
+  PsDereferencePartition(v7);
   return v11;
 }

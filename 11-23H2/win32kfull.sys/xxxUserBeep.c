@@ -15,15 +15,14 @@ __int64 __fastcall xxxUserBeep(unsigned int a1, int a2, char a3)
   unsigned int v3; // ebx
   __int64 v4; // rdi
   NTSTATUS v7; // eax
-  __int64 v8; // rdx
-  NTSTATUS v10; // r14d
+  NTSTATUS v9; // r14d
   HANDLE FileHandle; // [rsp+68h] [rbp-29h] BYREF
   unsigned __int64 InputBuffer; // [rsp+70h] [rbp-21h] BYREF
   LARGE_INTEGER Interval; // [rsp+78h] [rbp-19h] BYREF
   UNICODE_STRING DestinationString; // [rsp+80h] [rbp-11h] BYREF
   _IO_STATUS_BLOCK IoStatusBlock; // [rsp+90h] [rbp-1h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+A0h] [rbp+Fh] BYREF
-  char v17; // [rsp+110h] [rbp+7Fh] BYREF
+  char v16; // [rsp+110h] [rbp+7Fh] BYREF
 
   v3 = 0;
   v4 = a2;
@@ -68,23 +67,23 @@ __int64 __fastcall xxxUserBeep(unsigned int a1, int a2, char a3)
   }
   if ( (a1 || (_DWORD)v4) && a1 - 37 > 0x7FDA )
   {
-    v10 = STATUS_INVALID_PARAMETER;
+    v9 = STATUS_INVALID_PARAMETER;
   }
   else
   {
     InputBuffer = __PAIR64__(v4, a1);
-    v10 = ZwDeviceIoControlFile(FileHandle, 0LL, 0LL, 0LL, &IoStatusBlock, 0x10000u, &InputBuffer, 8u, 0LL, 0);
+    v9 = ZwDeviceIoControlFile(FileHandle, 0LL, 0LL, 0LL, &IoStatusBlock, 0x10000u, &InputBuffer, 8u, 0LL, 0);
   }
   if ( a3 )
   {
-    ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v17, v8);
+    ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v16);
     xxxSoundSentry();
-    if ( !v17 )
+    if ( !v16 )
     {
       UserSessionSwitchLeaveCrit();
     }
   }
-  if ( v10 >= 0 )
+  if ( v9 >= 0 )
   {
     if ( (_DWORD)v4 != -1 && (a1 || (_DWORD)v4) )
     {

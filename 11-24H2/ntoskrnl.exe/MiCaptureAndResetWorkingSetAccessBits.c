@@ -60,7 +60,7 @@ LABEL_6:
     v9 = 1;
   }
   HIDWORD(v11[1]) = v9;
-  LODWORD(v11[1]) = MiVmAccessLoggingEnabled(a1, 1LL);
+  LODWORD(v11[1]) = MiVmAccessLoggingEnabled(a1);
   v19 = &v11[1];
   MiWalkPageTables((__int64)v13);
   return MiDrainSystemAccessLog(a1);

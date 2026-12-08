@@ -68,42 +68,44 @@ __int64 __fastcall KiSetFeatureBits(__int64 a1)
   int v72; // ebx
   unsigned __int64 v78; // rdx
   __int64 v79; // rcx
+  __int64 v80; // rdx
   unsigned __int64 v81; // rax
   unsigned __int64 v82; // rax
   char v83; // r9
-  __int64 v92; // r8
-  __int64 v93; // r10
-  __int64 v94; // rsi
-  __int64 v99; // rbx
-  unsigned __int64 v100; // rax
-  unsigned __int64 v101; // rax
-  unsigned __int64 v112; // rax
-  unsigned __int64 v117; // rax
-  int v122; // ecx
-  __int64 v123; // rcx
+  __int64 v94; // r8
+  __int64 v95; // r10
+  __int64 v96; // rsi
+  __int64 v102; // rbx
+  unsigned __int64 v103; // rax
+  unsigned __int64 v104; // rax
+  unsigned __int64 v115; // rax
+  unsigned __int64 v121; // rax
+  __int64 v127; // rdx
+  int v128; // ecx
+  __int64 v129; // rcx
   __int64 result; // rax
-  unsigned int v125; // [rsp+38h] [rbp-59h]
-  unsigned int v126; // [rsp+3Ch] [rbp-55h]
-  __int128 v127; // [rsp+40h] [rbp-51h] BYREF
-  __int64 v128; // [rsp+50h] [rbp-41h]
-  int v129; // [rsp+58h] [rbp-39h]
-  BOOL v130; // [rsp+60h] [rbp-31h]
-  __int128 v131; // [rsp+68h] [rbp-29h] BYREF
-  __int128 v132; // [rsp+78h] [rbp-19h] BYREF
-  __int128 v133; // [rsp+88h] [rbp-9h]
-  __int128 v134; // [rsp+98h] [rbp+7h]
-  __int128 v135; // [rsp+A8h] [rbp+17h]
+  unsigned int v131; // [rsp+38h] [rbp-59h]
+  unsigned int v132; // [rsp+3Ch] [rbp-55h]
+  __int128 v133; // [rsp+40h] [rbp-51h] BYREF
+  __int64 v134; // [rsp+50h] [rbp-41h]
+  int v135; // [rsp+58h] [rbp-39h]
+  BOOL v136; // [rsp+60h] [rbp-31h]
+  __int128 v137; // [rsp+68h] [rbp-29h] BYREF
+  __int128 v138; // [rsp+78h] [rbp-19h] BYREF
+  __int128 v139; // [rsp+88h] [rbp-9h]
+  __int128 v140; // [rsp+98h] [rbp+7h]
+  __int128 v141; // [rsp+A8h] [rbp+17h]
 
   v1 = *(_BYTE *)(a1 + 64);
-  v128 = 0LL;
-  v129 = 0;
+  v134 = 0LL;
+  v135 = 0;
   v3 = *(unsigned __int8 *)(a1 + 67);
   v4 = *(_BYTE *)(a1 + 141);
+  v139 = 0LL;
+  v136 = (unsigned __int8)(v4 - 1) <= 1u;
+  v140 = 0LL;
+  v141 = 0LL;
   v133 = 0LL;
-  v130 = (unsigned __int8)(v4 - 1) <= 1u;
-  v134 = 0LL;
-  v135 = 0LL;
-  v127 = 0LL;
   if ( *(_DWORD *)(a1 + 36) )
   {
     ProcessorSignature = KiGetProcessorSignature(0LL, 0LL, 0LL, 0LL);
@@ -257,16 +259,16 @@ LABEL_39:
   v23 = *(_BYTE *)(a1 + 141);
   _RAX = 0LL;
   __asm { cpuid }
-  v126 = _RAX;
-  *(_QWORD *)&v133 = __PAIR64__(_RBX, _RAX);
-  *((_QWORD *)&v133 + 1) = __PAIR64__(_RDX, _RCX);
+  v132 = _RAX;
+  *(_QWORD *)&v139 = __PAIR64__(_RBX, _RAX);
+  *((_QWORD *)&v139 + 1) = __PAIR64__(_RDX, _RCX);
   if ( v23 == 2 )
   {
     __writemsr(0x8Bu, 0LL);
     _RAX = 1LL;
     __asm { cpuid }
-    *(_QWORD *)&v133 = __PAIR64__(_RBX, _RAX);
-    *((_QWORD *)&v133 + 1) = __PAIR64__(_RDX, _RCX);
+    *(_QWORD *)&v139 = __PAIR64__(_RBX, _RAX);
+    *((_QWORD *)&v139 + 1) = __PAIR64__(_RDX, _RCX);
   }
   else if ( v23 != 1 )
   {
@@ -277,21 +279,21 @@ LABEL_43:
   _RAX = 1LL;
   __asm { cpuid }
   v39 = _RCX;
-  LODWORD(v135) = _RAX;
+  LODWORD(v141) = _RAX;
   v40 = _RBX;
   v41 = (unsigned int)_RDX;
-  *(_QWORD *)((char *)&v135 + 4) = __PAIR64__(_RCX, _RBX);
+  *(_QWORD *)((char *)&v141 + 4) = __PAIR64__(_RCX, _RBX);
   _RAX = 0x80000000LL;
   __asm { cpuid }
-  v125 = _RAX;
+  v131 = _RAX;
   _RAX = 2147483649LL;
-  HIDWORD(v135) = v41;
+  HIDWORD(v141) = v41;
   __asm { cpuid }
   v52 = _RDX;
   v53 = (unsigned int)_RCX;
-  LODWORD(v134) = _RAX;
-  *(_QWORD *)((char *)&v134 + 4) = __PAIR64__(_RCX, _RBX);
-  HIDWORD(v134) = _RDX;
+  LODWORD(v140) = _RAX;
+  *(_QWORD *)((char *)&v140 + 4) = __PAIR64__(_RCX, _RBX);
+  HIDWORD(v140) = _RDX;
   if ( !*(_DWORD *)(a1 + 36) )
   {
     if ( v23 == 1 )
@@ -339,7 +341,7 @@ LABEL_43:
   if ( *(_BYTE *)(a1 + 141) == 1 )
   {
     v52 |= 0x100000u;
-    HIDWORD(v134) = v52;
+    HIDWORD(v140) = v52;
   }
   *(_DWORD *)(a1 + 212) = HIBYTE(v40);
   *(_DWORD *)(a1 + 232) = (v40 >> 5) & 0x7F8;
@@ -368,38 +370,38 @@ LABEL_43:
   {
     __writemsr(0xC0000080, __readmsr(0xC0000080) | 0x4000);
   }
-  v62 = v135;
-  v63 = v134;
+  v62 = v141;
+  v63 = v140;
   v64 = *(unsigned __int8 *)(a1 + 141);
   *(_DWORD *)(a1 + 160) = 1;
   *(_DWORD *)(a1 + 164) = 1;
   *(_DWORD *)(a1 + 38344) = 1;
   *(_DWORD *)(a1 + 38348) = 1;
-  v131 = v62;
-  v132 = v63;
-  KiComputeTopologyConstants(v64, v126, v125, (__int64)&v132, (unsigned int *)&v131, (int *)&v127);
-  v65 = v127;
-  if ( (v127 & 0x10) != 0 )
+  v137 = v62;
+  v138 = v63;
+  KiComputeTopologyConstants(v64, v132, v131, (__int64)&v138, (unsigned int *)&v137, (int *)&v133);
+  v65 = v133;
+  if ( (v133 & 0x10) != 0 )
   {
-    *(_DWORD *)(a1 + 212) = v129;
+    *(_DWORD *)(a1 + 212) = v135;
   }
   if ( (v65 & 1) != 0 )
   {
-    *(_DWORD *)(a1 + 164) = DWORD2(v127);
+    *(_DWORD *)(a1 + 164) = DWORD2(v133);
   }
   if ( (v65 & 8) != 0 )
   {
-    *(_DWORD *)(a1 + 38348) = HIDWORD(v128);
+    *(_DWORD *)(a1 + 38348) = HIDWORD(v134);
   }
   if ( (v65 & 2) != 0 )
   {
-    *(_DWORD *)(a1 + 160) = HIDWORD(v127);
+    *(_DWORD *)(a1 + 160) = HIDWORD(v133);
   }
   if ( (v65 & 4) != 0 )
   {
-    *(_DWORD *)(a1 + 38344) = v128;
+    *(_DWORD *)(a1 + 38344) = v134;
   }
-  v66 = BYTE4(v127);
+  v66 = BYTE4(v133);
   *(_BYTE *)(a1 + 143) = *(_BYTE *)(a1 + 164);
   *(_BYTE *)(a1 + 142) = *(_BYTE *)(a1 + 160);
   v67 = (2 * (v66 & 1) + 1) | 4;
@@ -436,7 +438,7 @@ LABEL_43:
   *(_DWORD *)(a1 + 220) = -v72;
   if ( (unsigned __int8)(v70 - 1) <= 2u )
   {
-    if ( v125 < 0x80000008 )
+    if ( v131 < 0x80000008 )
     {
       if ( v70 == 1 )
       {
@@ -447,7 +449,7 @@ LABEL_43:
     {
       _RAX = 2147483656LL;
       __asm { cpuid }
-      LODWORD(v133) = _RAX;
+      LODWORD(v139) = _RAX;
       KiMtrrMaxRangeShift = _RAX;
     }
   }
@@ -467,15 +469,15 @@ LABEL_43:
   {
     v79 |= 0x200000uLL;
   }
-  _RDX = v79 | 0x800;
+  v80 = v79 | 0x800;
   if ( (KeFeatureBits2 & 4) == 0 )
   {
-    _RDX = v79;
+    v80 = v79;
   }
-  v81 = _RDX;
+  v81 = v80;
   if ( v71 && (v61 & 0x40000000000LL) != 0 && KiFlushPcid )
   {
-    v81 = _RDX | 0x20000;
+    v81 = v80 | 0x20000;
   }
   __writecr4(v81);
   if ( KeSmapEnabled )
@@ -488,7 +490,7 @@ LABEL_43:
     __writecr3(v82 | 2);
   }
   v83 = *(_BYTE *)(a1 + 141);
-  if ( v83 == 2 && v126 >= 7 )
+  if ( v83 == 2 && v132 >= 7 )
   {
     _RAX = 7LL;
     __asm { cpuid }
@@ -502,48 +504,47 @@ LABEL_43:
       }
     }
   }
-  v92 = v61 | 0x20000;
-  v93 = 0x10000000000LL;
-  if ( !v130 )
+  v94 = v61 | 0x20000;
+  v95 = 0x10000000000LL;
+  if ( !v136 )
   {
-    v92 = v61;
+    v94 = v61;
   }
-  v94 = v92;
+  v96 = v94;
   if ( v83 == 2 )
   {
     _RAX = 1LL;
     __asm { cpuid }
     if ( (_RCX & 0x20) != 0 )
     {
-      v99 = v92;
+      v102 = v94;
       if ( (__readmsr(0x482u) & 0x8000000000000000uLL) != 0LL )
       {
-        v100 = __readmsr(0x48Bu);
-        if ( (v100 & 0x200000000LL) != 0 )
+        v103 = __readmsr(0x48Bu);
+        if ( (v103 & 0x200000000LL) != 0 )
         {
-          v99 = v92 | 0x4000000;
+          v102 = v94 | 0x4000000;
         }
-        if ( (v99 & 1) != 0 && (v100 & 0x40000000000000LL) != 0 )
+        if ( (v102 & 1) != 0 && (v103 & 0x40000000000000LL) != 0 )
         {
           HvlSetHardwareMbecAvailable();
         }
-        if ( (v100 & v93) != 0 )
+        if ( (v103 & v95) != 0 )
         {
           HvlSetApicVirtualizationAvailable();
         }
       }
-      v101 = __readmsr(0x3Au);
-      _RDX = (unsigned __int64)HIDWORD(v101) << 32;
-      v94 = v99 | 0x8000000;
-      if ( (v101 & 5) != 5 )
+      v104 = __readmsr(0x3Au);
+      v96 = v102 | 0x8000000;
+      if ( (v104 & 5) != 5 )
       {
-        v94 = v99;
+        v96 = v102;
       }
-      if ( (v101 & 4) != 0 )
+      if ( (v104 & 4) != 0 )
       {
         KiVirtFlags |= 1u;
       }
-      if ( (v101 & 1) != 0 )
+      if ( (v104 & 1) != 0 )
       {
         KiVirtFlags |= 2u;
       }
@@ -559,7 +560,7 @@ LABEL_43:
       __asm { cpuid }
       if ( (_RDX & 1) != 0 )
       {
-        v94 = v92 | 0x4000000;
+        v96 = v94 | 0x4000000;
       }
       if ( (_RDX & 0x20000) != 0 )
       {
@@ -570,11 +571,10 @@ LABEL_43:
         HvlSetApicVirtualizationAvailable();
       }
     }
-    v112 = __readmsr(0xC0010114);
-    _RDX = (unsigned __int64)HIDWORD(v112) << 32;
-    if ( (v112 & 0x10) == 0 )
+    v115 = __readmsr(0xC0010114);
+    if ( (v115 & 0x10) == 0 )
     {
-      v94 |= 0x8000000uLL;
+      v96 |= 0x8000000uLL;
       KiVirtFlags |= 1u;
     }
   }
@@ -584,30 +584,29 @@ LABEL_43:
     __asm { cpuid }
     if ( (_RBX & 4) != 0 )
     {
-      v117 = __readmsr(0x3Au);
-      _RDX = (unsigned __int64)HIDWORD(v117) << 32;
-      if ( (v117 & 0x40001) == 0x40001 )
+      v121 = __readmsr(0x3Au);
+      if ( (v121 & 0x40001) == 0x40001 )
       {
         _RAX = 18LL;
         __asm { cpuid }
         if ( (_RAX & 1) != 0 )
         {
-          _RDX = MmWriteableSharedUserData;
-          v94 |= v93;
-          v122 = *(_DWORD *)(MmWriteableSharedUserData + 876) | 2;
-          *(_DWORD *)(MmWriteableSharedUserData + 876) = v122;
+          v127 = MmWriteableSharedUserData;
+          v96 |= v95;
+          v128 = *(_DWORD *)(MmWriteableSharedUserData + 876) | 2;
+          *(_DWORD *)(MmWriteableSharedUserData + 876) = v128;
           if ( (_RAX & 2) != 0 )
           {
-            v94 |= 0x80000000000uLL;
-            *(_DWORD *)(_RDX + 876) = v122 | 4;
+            v96 |= 0x80000000000uLL;
+            *(_DWORD *)(v127 + 876) = v128 | 4;
           }
         }
       }
     }
   }
-  KiApplyProcessorErrata(a1, _RDX);
-  KiInitializeHgsPlusWorkloadClasses(v123, *(_DWORD *)(a1 + 36));
+  KiApplyProcessorErrata((_BYTE *)a1);
+  KiInitializeHgsPlusWorkloadClasses(v129, *(_DWORD *)(a1 + 36));
   result = KiInitializeHresetSupport(*(unsigned int *)(a1 + 36));
-  *(_QWORD *)(a1 + 35232) = v94;
+  *(_QWORD *)(a1 + 35232) = v96;
   return result;
 }

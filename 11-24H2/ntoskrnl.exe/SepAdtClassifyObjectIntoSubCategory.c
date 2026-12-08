@@ -39,14 +39,14 @@ __int16 __fastcall SepAdtClassifyObjectIntoSubCategory(__int64 a1, unsigned __in
     if ( v5 != IoFileObjectType )
     {
       if ( v5 == (POBJECT_TYPE *)IoDeviceObjectType
-        && SepAuditingEnabledForSubcategory(129, a3, a4, 129LL)
+        && SepAuditingEnabledForSubcategory(129, a3, a4)
         && SepIsRemovableStorageDevice(v19) )
       {
         return v20;
       }
       return 119;
     }
-    if ( SepAuditingEnabledForSubcategory(129, a3, a4, 129LL) && SepIsRemovableStorageDevice(*(_QWORD *)(v18 + 8)) )
+    if ( SepAuditingEnabledForSubcategory(129, a3, a4) && SepIsRemovableStorageDevice(*(_QWORD *)(v18 + 8)) )
     {
       return v21;
     }

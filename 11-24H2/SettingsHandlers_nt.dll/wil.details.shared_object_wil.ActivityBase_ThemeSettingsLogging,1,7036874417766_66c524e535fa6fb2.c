@@ -19,7 +19,6 @@ _QWORD *__fastcall wil::details::shared_object<wil::ActivityBase<ThemeSettingsLo
   void *v5; // rbx
   HANDLE v6; // rax
   const struct _tlgProvider_t *v7; // rax
-  __int64 v8; // r8
 
   v2 = (volatile signed __int32 *)Block[30];
   if ( v2 )
@@ -45,7 +44,7 @@ _QWORD *__fastcall wil::details::shared_object<wil::ActivityBase<ThemeSettingsLo
   {
     *((_DWORD *)Block + 2) = 2;
     v7 = ThemeSettingsLogging::Provider();
-    _tlgWriteActivityAutoStop<70368744177664,5>(v7, (__int64)(Block + 2), v8);
+    _tlgWriteActivityAutoStop<70368744177664,5>(v7, (__int64)(Block + 2));
   }
   *((_DWORD *)Block + 2) = 3;
   operator delete(Block);

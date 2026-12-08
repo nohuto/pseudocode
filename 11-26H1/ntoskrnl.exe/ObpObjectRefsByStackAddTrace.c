@@ -119,7 +119,7 @@ __int64 __fastcall ObpObjectRefsByStackAddTrace(__int64 a1, __int16 a2, unsigned
         {
           v27 = 4LL;
         }
-        v28 = (char *)ObpStackDbAllocRoutine(8LL * (unsigned int)v27, 0LL);
+        v28 = (char *)ObpStackDbAllocRoutine(8LL * (unsigned int)v27);
         if ( v28 )
         {
           if ( (((_DWORD)v27 - 1) & (unsigned int)v27) != 0 )
@@ -188,7 +188,7 @@ __int64 __fastcall ObpObjectRefsByStackAddTrace(__int64 a1, __int16 a2, unsigned
           *(_DWORD *)(v8 + 36) = (32 * v27) | *(_DWORD *)(v8 + 36) & 0x1F;
           if ( v36 )
           {
-            ObpStackDbFreeRoutine(v36, 0LL);
+            ObpStackDbFreeRoutine(v36);
           }
         }
         else if ( *(_DWORD *)(v8 + 36) < 0x20u )
@@ -292,7 +292,7 @@ LABEL_14:
       {
         v37 = 4LL;
       }
-      v38 = (char *)ObpStackDbAllocRoutine(8LL * (unsigned int)v37, 0LL);
+      v38 = (char *)ObpStackDbAllocRoutine(8LL * (unsigned int)v37);
       if ( v38 )
       {
         if ( (((_DWORD)v37 - 1) & (unsigned int)v37) != 0 )
@@ -360,7 +360,7 @@ LABEL_14:
         *(_DWORD *)(v8 + 52) = (32 * v37) | *(_DWORD *)(v8 + 52) & 0x1F;
         if ( v23 )
         {
-          ObpStackDbFreeRoutine(v23, 0LL);
+          ObpStackDbFreeRoutine(v23);
         }
         goto LABEL_21;
       }

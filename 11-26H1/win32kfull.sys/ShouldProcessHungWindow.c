@@ -16,27 +16,20 @@ struct tagWND *__fastcall ShouldProcessHungWindow(struct tagWND *a1)
 {
   const struct tagTHREADINFO **TopLevelWindow; // rax
   __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // rbx
-  const struct tagWND *v6; // rdi
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
+  __int64 v3; // rbx
+  const struct tagWND *v4; // rdi
+  __int64 v6; // rdx
 
   TopLevelWindow = (const struct tagTHREADINFO **)GetTopLevelWindow((__int64)a1);
-  v5 = 0LL;
-  v6 = (const struct tagWND *)TopLevelWindow;
-  if ( !TopLevelWindow
-    || !IsHungWindow(TopLevelWindow, v2, v3, v4)
-    || !_ShouldGhostWindow(v6)
-    || GetGhostProp(v6, v8, v9, v10) )
+  v3 = 0LL;
+  v4 = (const struct tagWND *)TopLevelWindow;
+  if ( !TopLevelWindow || !IsHungWindow(TopLevelWindow, v2) || !_ShouldGhostWindow(v4) || GetGhostProp(v4, v6) )
   {
     return 0LL;
   }
-  if ( !IsWindowCloaked(v6) )
+  if ( !IsWindowCloaked(v4) )
   {
-    return v6;
+    return v4;
   }
-  return (struct tagWND *)v5;
+  return (struct tagWND *)v3;
 }

@@ -157,7 +157,7 @@ void __fastcall Icmpv4SendRouterAdvertisementOnSubInterface(__int64 a1, __int64 
         v16 = v4;
       }
     }
-    v17 = IppTicksToSeconds(v16, 0LL);
+    v17 = IppTicksToSeconds(v16);
     v18 = v17;
     if ( v17 > 0xFFFF )
     {

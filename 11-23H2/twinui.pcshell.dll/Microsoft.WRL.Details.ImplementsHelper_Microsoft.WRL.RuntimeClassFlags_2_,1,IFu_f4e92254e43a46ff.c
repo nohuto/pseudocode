@@ -35,7 +35,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     IsEqualGUID = InlineIsEqualGUID(a2, &GUID_ff561019_e9bf_4cb5_8e4a_cb42e23ce7a2);
     v8 = 0;
     if ( IsEqualGUID
-      || InlineIsEqualGUID(v5, &GUID_fe917f8f_4e14_41a5_83ba_a9f9de203a07, 0LL)
+      || InlineIsEqualGUID(v5, &GUID_fe917f8f_4e14_41a5_83ba_a9f9de203a07)
       || (v7 += 8LL, *v10 == -1811144131)
       && v10[1] == *(_DWORD *)&GUID_940c223d_5bdc_49db_968c_e4f3ef9b9270.Data2
       && v10[2] == *(_DWORD *)GUID_940c223d_5bdc_49db_968c_e4f3ef9b9270.Data4

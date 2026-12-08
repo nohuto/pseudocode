@@ -16,7 +16,7 @@ __int64 __fastcall KiIntSteerCallbackRecordTriageCallbackInterruptRoot(__int64 *
   __int64 *v8; // rbp
   __int64 v9; // rbp
 
-  if ( MmIsAddressValidEx(a2, 0LL) )
+  if ( MmIsAddressValidEx(a2) )
   {
     v4 = (__int64 *)(a2 + 16);
     for ( i = *v4; ; i = *(_QWORD *)i )
@@ -25,7 +25,7 @@ __int64 __fastcall KiIntSteerCallbackRecordTriageCallbackInterruptRoot(__int64 *
       {
         return 1LL;
       }
-      if ( !MmIsAddressValidEx(i, 0LL) )
+      if ( !MmIsAddressValidEx(i) )
       {
         return 0LL;
       }
@@ -49,12 +49,12 @@ LABEL_11:
     while ( 1 )
     {
       v8 = (__int64 *)(*(_QWORD *)(i + 32) + 8 * v7);
-      if ( !MmIsAddressValidEx((__int64)v8, 0LL) )
+      if ( !MmIsAddressValidEx((__int64)v8) )
       {
         break;
       }
       v9 = *v8;
-      if ( !MmIsAddressValidEx(v9, 0LL) || !(unsigned int)KiIntSteerCallbackRecordTriageCallbackInterruptObject(a1, v9) )
+      if ( !MmIsAddressValidEx(v9) || !(unsigned int)KiIntSteerCallbackRecordTriageCallbackInterruptObject(a1, v9) )
       {
         break;
       }

@@ -41,7 +41,7 @@ char __fastcall SynthesizeTouchInputContainer(struct RIMCOMPLETEFRAME *a1, __int
   {
     v9 = W32GetUserSessionState(v7, v6);
     v10 = HMValidateHandleNoSecure(*(_QWORD *)(v9 + 20512), 19);
-    InputTraceLogging::RIM::InjectInput(v10, 0LL, 1LL);
+    InputTraceLogging::RIM::InjectInput(v10, 0LL);
     v13 = W32GetUserSessionState(v12, v11);
     v14 = 0LL;
     *((_QWORD *)a1 + 4) = *(_QWORD *)(v13 + 20472);

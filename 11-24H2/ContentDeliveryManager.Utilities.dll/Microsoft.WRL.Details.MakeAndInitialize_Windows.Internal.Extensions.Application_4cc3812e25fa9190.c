@@ -67,8 +67,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource,Windows::Internal::Extensions::ApplicationModel::IInternalAppInfo,Microsoft::WRL::FtmBase>::CanCastTo(
                       (__int64)v7 + 8,
-                      v12,
-                      (__int64)a1);
+                      v12);
         if ( CanCastTo < 0 )
         {
           goto LABEL_11;

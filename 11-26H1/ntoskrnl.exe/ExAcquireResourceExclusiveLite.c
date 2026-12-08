@@ -176,7 +176,7 @@ BOOLEAN __stdcall ExAcquireResourceExclusiveLite(PERESOURCE Resource, BOOLEAN Wa
 {
   UCHAR ReservedLowFlags; // cl
   unsigned __int8 v5; // r8
-  struct _KTHREAD *v7; // r13
+  LegacyAutoBoost *v7; // r13
   int v8; // r14d
   unsigned __int8 v9; // si
   _QWORD *v10; // rdx
@@ -232,7 +232,7 @@ BOOLEAN __stdcall ExAcquireResourceExclusiveLite(PERESOURCE Resource, BOOLEAN Wa
   v23 = 0LL;
   v24 = 0LL;
   v25 = 0LL;
-  v7 = KeGetCurrentThread();
+  v7 = (LegacyAutoBoost *)KeGetCurrentThread();
   v8 = DWORD1(PerfGlobalGroupMask) & 0x20000;
   __incgsdword(0x9138u);
   LockHandle.LockQueue.Lock = &Resource->SpinLock;
@@ -277,7 +277,7 @@ BOOLEAN __stdcall ExAcquireResourceExclusiveLite(PERESOURCE Resource, BOOLEAN Wa
     }
     return v12;
   }
-  if ( v11 < 0 && (struct _KTHREAD *)Resource->OwnerEntry.OwnerThread == v7 )
+  if ( v11 < 0 && (LegacyAutoBoost *)Resource->OwnerEntry.OwnerThread == v7 )
   {
     v18 = Resource->OwnerEntry.TableSize & 7 | ((Resource->OwnerEntry.TableSize & 0xFFFFFFF8) + 8);
     Resource->OwnerEntry.TableSize = v18;
@@ -336,7 +336,7 @@ LABEL_46:
   }
   ExpApplyPrewaitBoost((__int64)Resource);
   ExpWaitForResource(Resource, (__int64)&v22, 0x10224u);
-  ExpBoostIoAfterAcquire((__int64)Resource, (__int64)v7, 0);
+  ExpBoostIoAfterAcquire((__int64)Resource, v7, 0);
   __incgsdword(0x913Cu);
   __incgsdword(0x9124u);
   if ( v8 )

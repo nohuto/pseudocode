@@ -47,7 +47,7 @@ __int64 __fastcall MiUpdateOldPte(__int64 a1, unsigned __int64 a2, int a3)
     }
     else
     {
-      MiUpdateOldPteWorker(v5, a2, v6, *(_QWORD *)(a1 + 168));
+      MiUpdateOldPteWorker(v5, a2, v6);
     }
   }
   return ++*(_QWORD *)(v8 + 16) >= *(_QWORD *)(v8 + 8) ? 4 : 0;

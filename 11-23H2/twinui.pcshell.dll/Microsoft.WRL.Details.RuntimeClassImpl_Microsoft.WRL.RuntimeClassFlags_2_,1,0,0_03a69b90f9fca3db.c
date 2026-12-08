@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
 
   v3 = 0;
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1)
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v4, &GUID_ec14b3b3_3cd8_428a_a455_490250210fd2)
     || InlineIsEqualGUID(v7, &GUID_c343e0c0_9666_444b_898f_cc498c7e521a) )
   {

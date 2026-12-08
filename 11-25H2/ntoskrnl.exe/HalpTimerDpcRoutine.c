@@ -62,9 +62,9 @@ BOOLEAN HalpTimerDpcRoutine()
         {
           v8 = *(_QWORD *)(v0 + 200);
           v9 = HalpTimerGetInternalData(v0);
-          if ( *(__int64 (**)(__int64))(v0 + 112) == HalpHpetQueryCounter )
+          if ( *(__int64 (**)())(v0 + 112) == HalpHpetQueryCounter )
           {
-            v10 = HalpHpetQueryCounter(v9);
+            v10 = HalpHpetQueryCounter();
           }
           else
           {

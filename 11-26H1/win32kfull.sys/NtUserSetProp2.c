@@ -17,44 +17,42 @@ __int64 __fastcall NtUserSetProp2(__int64 a1, struct _UNICODE_STRING *a2, __int6
 {
   int v6; // edi
   __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // r14
-  __int64 v11; // rax
-  struct _RTL_ATOM_TABLE *v12; // rbx
-  NTSTATUS v13; // eax
-  ULONG v14; // ecx
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v18; // [rsp+20h] [rbp-258h] BYREF
-  __int64 v19[3]; // [rsp+28h] [rbp-250h] BYREF
-  unsigned __int16 v20[256]; // [rsp+40h] [rbp-238h] BYREF
+  __int64 v8; // r14
+  __int64 v9; // rax
+  struct _RTL_ATOM_TABLE *v10; // rbx
+  NTSTATUS v11; // eax
+  ULONG v12; // ecx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v16; // [rsp+20h] [rbp-258h] BYREF
+  __int64 v17[3]; // [rsp+28h] [rbp-250h] BYREF
+  unsigned __int16 v18[256]; // [rsp+40h] [rbp-238h] BYREF
 
   v6 = 0;
-  EnterLeaveCritShared::EnterLeaveCritShared(v19, 0LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v19, v7, v8, v9);
-  v10 = ValidatePropWindow(a1, 3);
-  if ( v10 && (unsigned int)CaptureAtomName(a2, v20) )
+  EnterLeaveCritShared::EnterLeaveCritShared(v17, 0LL);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v17, v7);
+  v8 = ValidatePropWindow(a1, 3);
+  if ( v8 && (unsigned int)CaptureAtomName(a2, v18) )
   {
-    v11 = UserGlobalAtomTableCallout();
-    v12 = (struct _RTL_ATOM_TABLE *)v11;
-    if ( !v11 )
+    v9 = UserGlobalAtomTableCallout();
+    v10 = (struct _RTL_ATOM_TABLE *)v9;
+    if ( !v9 )
     {
-      v14 = 5;
+      v12 = 5;
       goto LABEL_9;
     }
-    LOWORD(v18) = 0;
-    v13 = RtlAddAtomToAtomTableEx(v11, (__int64)v20, (__int64)&v18, 0LL, v18);
-    if ( v13 < 0
-      || (v6 = InternalSetProp(v10, (unsigned __int16)v18, a3, 2LL)) == 0
-      && (v13 = RtlDeleteAtomFromAtomTable(v12, v18), v13 < 0) )
+    LOWORD(v16) = 0;
+    v11 = RtlAddAtomToAtomTableEx(v9, (__int64)v18, (__int64)&v16, 0LL, v16);
+    if ( v11 < 0
+      || (v6 = InternalSetProp(v8, (unsigned __int16)v16, a3, 2u)) == 0
+      && (v11 = RtlDeleteAtomFromAtomTable(v10, v16), v11 < 0) )
     {
-      v14 = RtlNtStatusToDosError(v13);
+      v12 = RtlNtStatusToDosError(v11);
 LABEL_9:
-      UserSetLastError(v14);
+      UserSetLastError(v12);
     }
   }
-  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v19);
-  UserSessionSwitchLeaveCrit(v16, v15);
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v17);
+  UserSessionSwitchLeaveCrit(v14, v13);
   return v6;
 }

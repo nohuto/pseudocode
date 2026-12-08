@@ -58,7 +58,7 @@ __int64 __fastcall CMouseProcessor::HandleMouseInterceptWorker(CMouseProcessor *
   v11 = 0LL;
   v10 = 0LL;
   v9 = CMouseProcessor::MouseInterceptState::CallInterceptor(v3, (const struct _MouseInterceptorData *)v12, (int *)&v10);
-  InputTraceLogging::Mouse::HandleInterception(a2[7], v9, (__int64)&v10);
+  InputTraceLogging::Mouse::HandleInterception(a2[7], v9);
   if ( v9 == 2 )
   {
     HIDWORD(v11) = BYTE4(v11) & 0x76;

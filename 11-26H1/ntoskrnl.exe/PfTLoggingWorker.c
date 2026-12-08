@@ -18,16 +18,14 @@ LONG __fastcall PfTLoggingWorker(__int64 a1)
   NTSTATUS v2; // eax
   int v3; // ebx
   LONG result; // eax
-  __int64 v5; // rdx
+  int v5; // ebx
   int v6; // ebx
   int v7; // ebx
-  int v8; // ebx
-  char v9; // bl
-  int v10; // eax
-  __int64 v11; // rdx
+  char v8; // bl
+  int v9; // eax
   unsigned int i; // ebx
-  char v13; // si
-  int v14; // eax
+  char v11; // si
+  int v12; // eax
   LARGE_INTEGER Interval; // [rsp+40h] [rbp-C0h] BYREF
   LARGE_INTEGER Timeout; // [rsp+48h] [rbp-B8h] BYREF
   PVOID Object[4]; // [rsp+50h] [rbp-B0h] BYREF
@@ -72,23 +70,23 @@ LABEL_4:
     }
     else
     {
-      v6 = v3 - 1;
-      if ( v6 )
+      v5 = v3 - 1;
+      if ( v5 )
       {
-        v7 = v6 - 1;
-        if ( v7 )
+        v6 = v5 - 1;
+        if ( v6 )
         {
-          if ( v7 == 1 )
+          if ( v6 == 1 )
           {
-            v8 = 0;
-            while ( !PfpFlushBuffers((_SLIST_HEADER *)a1, v5) )
+            v7 = 0;
+            while ( !PfpFlushBuffers((_SLIST_HEADER *)a1) )
             {
               if ( (unsigned int)PfTGenerateTrace(a1) == -1073741670 )
               {
                 KeDelayExecutionThread(0, 0, &Interval);
                 break;
               }
-              if ( (unsigned int)++v8 >= 0x3E8 )
+              if ( (unsigned int)++v7 >= 0x3E8 )
               {
                 break;
               }
@@ -103,33 +101,33 @@ LABEL_4:
         }
         else
         {
-          v9 = PfpFlushBuffers((_SLIST_HEADER *)a1, v5);
-          v10 = PfTGenerateTrace(a1);
-          if ( !v9 )
+          v8 = PfpFlushBuffers((_SLIST_HEADER *)a1);
+          v9 = PfTGenerateTrace(a1);
+          if ( !v8 )
           {
-            if ( v10 == -1073741670 )
+            if ( v9 == -1073741670 )
             {
               KeDelayExecutionThread(0, 0, &Interval);
             }
-            PfpFlushBuffers((_SLIST_HEADER *)a1, v11);
+            PfpFlushBuffers((_SLIST_HEADER *)a1);
           }
         }
       }
       else
       {
-        for ( i = 0; i < 0x2710; i += v14 )
+        for ( i = 0; i < 0x2710; i += v12 )
         {
-          v13 = PfpFlushBuffers((_SLIST_HEADER *)a1, v5);
-          if ( (!v13 || *(_DWORD *)(a1 + 248)) && (unsigned int)PfTGenerateTrace(a1) == -1073741670 )
+          v11 = PfpFlushBuffers((_SLIST_HEADER *)a1);
+          if ( (!v11 || *(_DWORD *)(a1 + 248)) && (unsigned int)PfTGenerateTrace(a1) == -1073741670 )
           {
             KeDelayExecutionThread(0, 0, &Interval);
-            v14 = 1000;
+            v12 = 1000;
           }
           else
           {
-            v14 = 1;
+            v12 = 1;
           }
-          if ( v13 )
+          if ( v11 )
           {
             break;
           }

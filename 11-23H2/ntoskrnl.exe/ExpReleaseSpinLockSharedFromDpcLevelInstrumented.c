@@ -31,5 +31,5 @@ __int64 __fastcall ExpReleaseSpinLockSharedFromDpcLevelInstrumented(volatile sig
 {
   _InterlockedAnd(a1, 0xBFFFFFFF);
   _InterlockedDecrement(a1);
-  return PerfLogSpinLockRelease((__int64)a1, a2, __rdtsc(), a2);
+  return PerfLogSpinLockRelease((__int64)a1, a2, __rdtsc());
 }

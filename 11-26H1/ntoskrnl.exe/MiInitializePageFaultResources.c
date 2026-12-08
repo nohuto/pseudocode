@@ -19,7 +19,7 @@ __int64 MiInitializePageFaultResources()
   int v5; // eax
   int v6; // ecx
   unsigned int v7; // eax
-  unsigned __int64 v8; // rax
+  __int64 v8; // rax
 
   for ( i = 0; i < 2; ++i )
   {

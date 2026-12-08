@@ -36,32 +36,30 @@ __int64 __fastcall NtUserSetClipboardData(unsigned int a1, char *a2, ULONG64 a3)
   struct tagTHREADINFO *v22; // rdi
   __int64 v23; // rcx
   __int64 v24; // r14
-  int v25; // edx
-  __int64 v26; // r8
-  __int64 v27; // r8
-  __int64 v28; // rax
+  __int64 v25; // rdx
+  __int64 v26; // rax
+  __int64 v27; // rcx
+  __int64 v28; // r8
   __int64 v29; // rcx
   __int64 v30; // r8
-  __int64 v31; // rcx
+  __int64 *v31; // rax
   __int64 v32; // r8
-  __int64 *v33; // rax
-  __int64 v34; // r8
   int LastError; // eax
+  int v34; // eax
+  bool v35; // sf
   int v36; // eax
-  bool v37; // sf
-  int v38; // eax
-  __int64 v39; // rcx
-  __int64 v40; // r8
-  __int64 v41; // r9
+  __int64 v37; // rcx
+  __int64 v38; // r8
+  __int64 v39; // r9
   LONGLONG TimeQuadPart; // [rsp+50h] [rbp-58h] BYREF
-  __int64 v44; // [rsp+58h] [rbp-50h] BYREF
-  const char *v45; // [rsp+60h] [rbp-48h] BYREF
-  __int64 v46; // [rsp+68h] [rbp-40h] BYREF
-  __int64 v48; // [rsp+C8h] [rbp+20h] BYREF
+  __int64 v42; // [rsp+58h] [rbp-50h] BYREF
+  const char *v43; // [rsp+60h] [rbp-48h] BYREF
+  __int64 v44; // [rsp+68h] [rbp-40h] BYREF
+  __int64 v46; // [rsp+C8h] [rbp+20h] BYREF
 
   v5 = EnterCrit(0LL, 0LL);
   v6 = (const wchar_t *)(*((_QWORD *)PtiCurrent() + 57) + 968LL);
-  v44 = (__int64)v6;
+  v42 = (__int64)v6;
   v7 = *(_DWORD *)(*((_QWORD *)PtiCurrent() + 57) + 56LL);
   v8 = PtiCurrent();
   TimeQuadPart = PsGetProcessCreateTimeQuadPart(**((PEPROCESS **)v8 + 57));
@@ -71,19 +69,19 @@ __int64 __fastcall NtUserSetClipboardData(unsigned int a1, char *a2, ULONG64 a3)
     EtwTraceUiLimitWriteClipboard(v7, (__int64)&TimeQuadPart);
     if ( (unsigned int)dword_1403B0A88 > 5 && tlgKeywordOn((__int64)&dword_1403B0A88, 0x400000000000LL) )
     {
-      v44 = (__int64)v6;
-      LODWORD(v48) = -2147024891;
+      v42 = (__int64)v6;
+      LODWORD(v46) = -2147024891;
       v12 = "RestrictedThread";
-      v45 = "RestrictedThread";
-      v46 = 1LL;
+      v43 = "RestrictedThread";
+      v44 = 1LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteAgg(_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),void const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
         v10,
         byte_14037BB7F,
         v11,
+        (__int64)&v44,
+        &v43,
         (__int64)&v46,
-        &v45,
-        (__int64)&v48,
-        (const wchar_t **)&v44);
+        (const wchar_t **)&v42);
     }
     else
     {
@@ -95,17 +93,17 @@ __int64 __fastcall NtUserSetClipboardData(unsigned int a1, char *a2, ULONG64 a3)
     }
     v16 = (unsigned __int8 *)&unk_14037BB3F;
 LABEL_9:
-    LODWORD(v48) = -2147024891;
-    v45 = v12;
-    v46 = (__int64)v6;
+    LODWORD(v46) = -2147024891;
+    v43 = v12;
+    v44 = (__int64)v6;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
       v13,
       v16,
       v14,
       v15,
-      &v45,
-      (__int64)&v48,
-      (const wchar_t **)&v46);
+      &v43,
+      (__int64)&v46,
+      (const wchar_t **)&v44);
 LABEL_10:
     v17 = 0;
     UserSetLastError(5);
@@ -126,28 +124,27 @@ LABEL_10:
     v22 = PtiCurrent();
     v23 = *((_QWORD *)v22 + 61);
     v24 = *(_QWORD *)(v23 + 40);
-    if ( (!*(_QWORD *)(W32GetUserSessionState(v23, v25, v26) + 20056)
-       || !(unsigned int)ForegroundInputOwnerMatch(v22, 1, v27))
+    if ( (!*(_QWORD *)(W32GetUserSessionState(v23, v25) + 20056) || !(unsigned int)ForegroundInputOwnerMatch(v22, 1LL))
       && v22 != *(struct tagTHREADINFO **)(v24 + 48) )
     {
-      v28 = *(_QWORD *)(v24 + 80);
-      if ( !v28 || *(struct tagTHREADINFO **)(v28 + 16) != v22 )
+      v26 = *(_QWORD *)(v24 + 80);
+      if ( !v26 || *(struct tagTHREADINFO **)(v26 + 16) != v22 )
       {
         if ( (unsigned int)dword_1403B0A88 > 5 && tlgKeywordOn((__int64)&dword_1403B0A88, 0x400000000000LL) )
         {
-          v46 = (__int64)v6;
-          LODWORD(v48) = -2147024891;
+          v44 = (__int64)v6;
+          LODWORD(v46) = -2147024891;
           v12 = "NoForeground";
-          v45 = "NoForeground";
-          v44 = 1LL;
+          v43 = "NoForeground";
+          v42 = 1LL;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteAgg(_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),void const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-            v29,
+            v27,
             byte_14037BBCB,
-            v30,
-            (__int64)&v44,
-            &v45,
-            (__int64)&v48,
-            (const wchar_t **)&v46);
+            v28,
+            (__int64)&v42,
+            &v43,
+            (__int64)&v46,
+            (const wchar_t **)&v44);
         }
         else
         {
@@ -165,19 +162,19 @@ LABEL_10:
     {
       if ( (unsigned int)dword_1403B0A88 > 5 && tlgKeywordOn((__int64)&dword_1403B0A88, 0x400000000000LL) )
       {
-        v46 = (__int64)v6;
-        LODWORD(v48) = -2147024891;
+        v44 = (__int64)v6;
+        LODWORD(v46) = -2147024891;
         v12 = "UnsupportedFormatForLowBoxApp";
-        v45 = "UnsupportedFormatForLowBoxApp";
-        v44 = 1LL;
+        v43 = "UnsupportedFormatForLowBoxApp";
+        v42 = 1LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteAgg(_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),void const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-          v31,
+          v29,
           byte_14037BA27,
-          v32,
-          (__int64)&v44,
-          &v45,
-          (__int64)&v48,
-          (const wchar_t **)&v46);
+          v30,
+          (__int64)&v42,
+          &v43,
+          (__int64)&v46,
+          (const wchar_t **)&v44);
       }
       else
       {
@@ -191,16 +188,16 @@ LABEL_10:
       goto LABEL_9;
     }
   }
-  v33 = (__int64 *)MmUserProbeAddress;
+  v31 = (__int64 *)MmUserProbeAddress;
   if ( a3 < MmUserProbeAddress )
   {
-    v33 = (__int64 *)a3;
+    v31 = (__int64 *)a3;
   }
-  v48 = *v33;
-  v17 = SetClipboardData(a1, a2, v48 != 0, HIDWORD(v48) != 0);
+  v46 = *v31;
+  v17 = SetClipboardData(a1, a2, v46 != 0, HIDWORD(v46) != 0);
   if ( (unsigned int)dword_1403B0A88 > 5 && tlgKeywordOn((__int64)&dword_1403B0A88, 0x400000000000LL) )
   {
-    v46 = (__int64)v6;
+    v44 = (__int64)v6;
     if ( v17 )
     {
       LastError = 0;
@@ -213,44 +210,44 @@ LABEL_10:
         LastError = (unsigned __int16)LastError | 0x80070000;
       }
     }
-    LODWORD(v48) = LastError;
-    v45 = "FunctionExit";
-    v44 = 1LL;
+    LODWORD(v46) = LastError;
+    v43 = "FunctionExit";
+    v42 = 1LL;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteAgg(_tlgProvider_t const *,void const *,void const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),void const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
       v19,
       byte_14037B95B,
-      v34,
-      (__int64)&v44,
-      &v45,
-      (__int64)&v48,
-      (const wchar_t **)&v46);
+      v32,
+      (__int64)&v42,
+      &v43,
+      (__int64)&v46,
+      (const wchar_t **)&v44);
   }
   if ( !v17 )
   {
-    v36 = UserGetLastError();
-    v37 = v36 < 0;
-    if ( v36 > 0 )
+    v34 = UserGetLastError();
+    v35 = v34 < 0;
+    if ( v34 > 0 )
     {
-      v37 = 1;
+      v35 = 1;
     }
-    if ( v37 && (unsigned int)dword_1403B0AF8 > 5 && tlgKeywordOn((__int64)&dword_1403B0AF8, 1LL) )
+    if ( v35 && (unsigned int)dword_1403B0AF8 > 5 && tlgKeywordOn((__int64)&dword_1403B0AF8, 1LL) )
     {
-      v46 = (__int64)v6;
-      v38 = UserGetLastError();
-      if ( v38 > 0 )
+      v44 = (__int64)v6;
+      v36 = UserGetLastError();
+      if ( v36 > 0 )
       {
-        v38 = (unsigned __int16)v38 | 0x80070000;
+        v36 = (unsigned __int16)v36 | 0x80070000;
       }
-      LODWORD(v48) = v38;
-      v45 = "FunctionExit";
+      LODWORD(v46) = v36;
+      v43 = "FunctionExit";
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-        v39,
+        v37,
         byte_14037B9E7,
-        v40,
-        v41,
-        &v45,
-        (__int64)&v48,
-        (const wchar_t **)&v46);
+        v38,
+        v39,
+        &v43,
+        (__int64)&v46,
+        (const wchar_t **)&v44);
     }
   }
 LABEL_55:

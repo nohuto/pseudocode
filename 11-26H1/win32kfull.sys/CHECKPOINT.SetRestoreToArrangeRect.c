@@ -42,7 +42,7 @@ void __fastcall CHECKPOINT::SetRestoreToArrangeRect(
     }
     if ( v5 || v4 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, v3);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_qdddddd(
         WPP_GLOBAL_Control->Logger,
         v5,

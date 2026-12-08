@@ -32,16 +32,14 @@ __int64 __fastcall MiActOnTransitionPte(__int64 a1)
   int v13; // r10d
   __int64 v14; // rax
   __int64 PteShadow; // rax
-  __int64 v16; // r8
-  __int64 v17; // r9
-  unsigned int v18; // edx
-  ULONG_PTR v19; // rcx
-  int v20; // edi
-  int v21; // r8d
-  char v22; // al
-  __int64 v23; // rax
+  unsigned int v16; // edx
+  ULONG_PTR v17; // rcx
+  int v18; // edi
+  int v19; // r8d
+  char v20; // al
+  __int64 v21; // rax
   _DWORD *SubsectionFromPte; // rax
-  _QWORD v25[3]; // [rsp+30h] [rbp-18h] BYREF
+  _QWORD v23[3]; // [rsp+30h] [rbp-18h] BYREF
 
   v1 = *(unsigned __int64 **)(a1 + 32);
   v2 = *(_DWORD *)(a1 + 56);
@@ -53,7 +51,7 @@ __int64 __fastcall MiActOnTransitionPte(__int64 a1)
   }
   else
   {
-    v5 = MiLockTransitionLeafPageEx(*(_QWORD *)(a1 + 24), 0LL, 0LL);
+    v5 = MiLockTransitionLeafPageEx(*(_QWORD *)(a1 + 24), 0LL, 0);
   }
   v6 = v5;
   if ( !v5 )
@@ -92,12 +90,12 @@ __int64 __fastcall MiActOnTransitionPte(__int64 a1)
             *(_QWORD *)(a1 + 8) = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v6 + 40) >> 43) & 0x3FFLL));
           }
           updated = MiUpdatePageFileHighInPte(*(_QWORD *)(v6 + 16), 1u);
-          v25[0] = updated;
-          if ( (unsigned __int64)v25 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v25 <= 0xFFFFF6FB7DBED7F8uLL )
+          v23[0] = updated;
+          if ( (unsigned __int64)v23 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v23 <= 0xFFFFF6FB7DBED7F8uLL )
           {
-            updated = MiReadPteShadow((unsigned __int64)v25, updated);
+            updated = MiReadPteShadow((unsigned __int64)v23, updated);
           }
-          v25[0] = updated & 0xFFFFFFFFFFFFFFFBuLL;
+          v23[0] = updated & 0xFFFFFFFFFFFFFFFBuLL;
           *(_QWORD *)(v6 + 16) = updated & 0xFFFFFFFFFFFFFFFBuLL;
         }
         goto LABEL_15;
@@ -112,8 +110,8 @@ __int64 __fastcall MiActOnTransitionPte(__int64 a1)
       }
       if ( (*(_DWORD *)(v6 + 16) & 8LL) == 0 )
       {
-        v20 = *(_DWORD *)(v6 + 32);
-        v21 = 1024;
+        v18 = *(_DWORD *)(v6 + 32);
+        v19 = 1024;
         if ( *(__int64 *)(v6 + 40) < 0 && (*(_QWORD *)(v6 + 16) & 0x400000000000400LL) == 0x400 )
         {
           SubsectionFromPte = (_DWORD *)MiGetSubsectionFromPte(*(_QWORD *)(v6 + 16));
@@ -124,35 +122,35 @@ __int64 __fastcall MiActOnTransitionPte(__int64 a1)
           }
         }
         if ( *(__int64 *)(v6 + 40) < 0
-          && (*(_DWORD *)(v6 + 16) & v21) != 0
+          && (*(_DWORD *)(v6 + 16) & v19) != 0
           && (*(_QWORD *)(v6 + 24) & 0x4000000000000000LL) == 0 )
         {
-          v23 = MiGetSubsectionFromPte(*(_QWORD *)(v6 + 16));
-          if ( (*(_DWORD *)(*(_QWORD *)v23 + 56LL) & 0x20) == 0 && (*(_DWORD *)(v23 + 152) & 1) == 0 )
+          v21 = MiGetSubsectionFromPte(*(_QWORD *)(v6 + 16));
+          if ( (*(_DWORD *)(*(_QWORD *)v21 + 56LL) & 0x20) == 0 && (*(_DWORD *)(v21 + 152) & 1) == 0 )
           {
-            MiSetSubsectionModified((__int64 *)v23, 0);
+            MiSetSubsectionModified((__int64 *)v21, 0);
           }
         }
-        if ( (v20 & 0x80000) != 0
+        if ( (v18 & 0x80000) != 0
           && MiCanPfnOriginalPteBeLost(v6)
-          && (v20 & 0x100000) == 0
+          && (v18 & 0x100000) == 0
           && (*(_BYTE *)(v6 + 16) & 8) != 0 )
         {
           *(_QWORD *)(v6 + 16) &= ~8uLL;
         }
-        *(_DWORD *)(v6 + 32) = v20 | 0x100000;
+        *(_DWORD *)(v6 + 32) = v18 | 0x100000;
         if ( (unsigned __int16)*(_DWORD *)(v6 + 32) )
         {
           *(_DWORD *)(v6 + 32) = *(_DWORD *)(v6 + 32) & 0xFFF8FFFF | 0x30000;
           goto LABEL_15;
         }
-        v22 = MiUnlinkPageFromListEx(v6, 0);
-        v19 = v6;
-        if ( (v22 & 3) == 0 )
+        v20 = MiUnlinkPageFromListEx(v6, 0);
+        v17 = v6;
+        if ( (v20 & 3) == 0 )
         {
-          v18 = 8;
+          v16 = 8;
 LABEL_36:
-          MiInsertPageInList(v19, v18, v16, v17);
+          MiInsertPageInList(v17, v16);
           goto LABEL_15;
         }
         MiDiscardTransitionPfnEx(v6, 0);
@@ -199,19 +197,19 @@ LABEL_36:
           *(_QWORD *)(a1 + 8) = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v6 + 40) >> 43) & 0x3FFLL));
         }
         PteShadow = MiUpdatePageFileHighInPte(*(_QWORD *)(v6 + 16), 1u);
-        v25[0] = PteShadow;
-        if ( (unsigned __int64)v25 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v25 <= 0xFFFFF6FB7DBED7F8uLL )
+        v23[0] = PteShadow;
+        if ( (unsigned __int64)v23 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v23 <= 0xFFFFF6FB7DBED7F8uLL )
         {
-          PteShadow = MiReadPteShadow((unsigned __int64)v25, PteShadow);
+          PteShadow = MiReadPteShadow((unsigned __int64)v23, PteShadow);
         }
-        v25[0] = PteShadow & 0xFFFFFFFFFFFFFFFBuLL;
+        v23[0] = PteShadow & 0xFFFFFFFFFFFFFFFBuLL;
         *(_QWORD *)(v6 + 16) = PteShadow & 0xFFFFFFFFFFFFFFFBuLL;
         if ( (unsigned __int16)*(_DWORD *)(v6 + 32) )
         {
           goto LABEL_15;
         }
-        v18 = 4;
-        v19 = v6;
+        v16 = 4;
+        v17 = v6;
         goto LABEL_36;
       }
 LABEL_54:

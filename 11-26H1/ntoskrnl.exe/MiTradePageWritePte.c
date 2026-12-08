@@ -28,9 +28,9 @@ __int64 __fastcall MiTradePageWritePte(__int64 a1)
   int v13; // eax
   unsigned __int64 *v14; // r8
   unsigned __int64 v15; // r9
-  __int64 v16; // rdx
+  unsigned __int64 v16; // rdx
   int v17; // ecx
-  __int64 *v18; // r10
+  unsigned __int64 *v18; // r10
   __int64 v19; // rdi
   signed __int64 v20; // rax
   char v21; // cl
@@ -98,7 +98,7 @@ __int64 __fastcall MiTradePageWritePte(__int64 a1)
         v26 = v2;
         if ( (unsigned __int64)v5 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v5 <= 0xFFFFF6FB7DBED7F8uLL )
         {
-          v23 = MiSanitizeShadowPxe(0LL, (__int64)&v26);
+          v23 = MiSanitizeShadowPxe();
           v2 = v26;
           v6 = v23;
         }
@@ -154,18 +154,18 @@ __int64 __fastcall MiTradePageWritePte(__int64 a1)
             MiFlushSingleTbEntry(*(_QWORD *)(a1 + 176), *(_DWORD *)(a1 + 208), 1);
             v16 = *(_QWORD *)(a1 + 280);
             v17 = 0;
-            v18 = *(__int64 **)(a1 + 192);
+            v18 = *(unsigned __int64 **)(a1 + 192);
             v26 = v16;
             if ( (unsigned __int64)v18 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v18 <= 0xFFFFF6FB7DBED7F8uLL )
             {
-              v24 = MiSanitizeShadowPxe(0LL, (__int64)&v26);
+              v24 = MiSanitizeShadowPxe();
               v16 = v26;
               v17 = v24;
             }
             *v18 = v16;
             if ( v17 )
             {
-              MiWritePteShadow((__int64)v18, v16);
+              MiWritePteShadow((__int64)v18);
             }
           }
           *(_DWORD *)a1 |= 1u;

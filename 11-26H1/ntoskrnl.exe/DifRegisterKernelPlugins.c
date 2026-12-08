@@ -27,7 +27,7 @@ void DifRegisterKernelPlugins()
   int v12; // [rsp+60h] [rbp-A0h]
   __int64 (__fastcall *v13)(); // [rsp+68h] [rbp-98h]
   int v14; // [rsp+70h] [rbp-90h]
-  __int64 (__fastcall *v15)(__int64, __int64); // [rsp+78h] [rbp-88h]
+  __int64 (*v15)(); // [rsp+78h] [rbp-88h]
   int v16; // [rsp+80h] [rbp-80h]
   __int64 (__fastcall *v17)(); // [rsp+88h] [rbp-78h]
   int v18; // [rsp+90h] [rbp-70h]

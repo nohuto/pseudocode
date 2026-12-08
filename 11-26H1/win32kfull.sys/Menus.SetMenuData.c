@@ -14,7 +14,7 @@ char __fastcall Menus::SetMenuData(__int64 a1, __int64 a2)
   char v6; // di
   __int64 UserSessionState; // rax
   __int64 v8; // rax
-  int v9; // edx
+  __int64 v9; // rdx
   __int64 v10; // r8
   char v11; // di
   __int64 v12; // rax
@@ -36,7 +36,7 @@ char __fastcall Menus::SetMenuData(__int64 a1, __int64 a2)
   }
   if ( v5 || v6 )
   {
-    UserSessionState = W32GetUserSessionState(a1, a2, WPP_GLOBAL_Control);
+    UserSessionState = W32GetUserSessionState(a1, a2);
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,
       v5,
@@ -79,7 +79,7 @@ char __fastcall Menus::SetMenuData(__int64 a1, __int64 a2)
     v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v12 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v9, 0LL);
+      v12 = W32GetUserSessionState(WPP_GLOBAL_Control, v9);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
         v4,

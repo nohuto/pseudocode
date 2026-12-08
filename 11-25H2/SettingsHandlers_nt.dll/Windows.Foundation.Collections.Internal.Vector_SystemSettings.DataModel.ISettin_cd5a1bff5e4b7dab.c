@@ -71,37 +71,36 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
   unsigned int v17; // eax
   RTL_SRWLOCK *v18; // rcx
   __int64 v19; // rax
-  __int64 v20; // r9
-  __int64 v21; // r8
-  unsigned int v22; // edx
-  __int64 v23; // rax
-  __int64 v24; // r8
-  void *v25; // rbx
-  __int64 v27; // [rsp+30h] [rbp-50h] BYREF
+  unsigned int v20; // r9d
+  int v21; // edx
+  __int64 v22; // rax
+  __int64 v23; // r8
+  void *v24; // rbx
+  __int64 v26; // [rsp+30h] [rbp-50h] BYREF
   void *Block[2]; // [rsp+38h] [rbp-48h]
-  unsigned int v29; // [rsp+48h] [rbp-38h] BYREF
-  _DWORD *v30; // [rsp+50h] [rbp-30h]
-  _BYTE v31[24]; // [rsp+58h] [rbp-28h] BYREF
-  __int128 v32; // [rsp+70h] [rbp-10h]
-  volatile signed __int32 *v33; // [rsp+C0h] [rbp+40h]
+  unsigned int v28; // [rsp+48h] [rbp-38h] BYREF
+  _DWORD *v29; // [rsp+50h] [rbp-30h]
+  _BYTE v30[24]; // [rsp+58h] [rbp-28h] BYREF
+  __int128 v31; // [rsp+70h] [rbp-10h]
+  volatile signed __int32 *v32; // [rsp+C0h] [rbp+40h]
 
-  v29 = -2147483627;
+  v28 = -2147483627;
   v8 = 0;
-  v30 = 0LL;
+  v29 = 0LL;
   v9 = 0LL;
   Block[0] = 0LL;
   v10 = 0;
   LOBYTE(Block[1]) = 0;
   if ( a3 )
   {
-    v27 = 0LL;
+    v26 = 0LL;
     if ( (**(int (__fastcall ***)(void *, GUID *, __int64 *))a3)(
            (void *)a3,
            &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
-           &v27) < 0 )
+           &v26) < 0 )
     {
       v12 = (volatile signed __int32 *)operator new(8LL, (const struct std::nothrow_t *)&std::nothrow);
-      v33 = v12;
+      v32 = v12;
       if ( v12 )
       {
         *v12 = 1;
@@ -113,16 +112,16 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
                  qword_180432A10,
                  a3,
                  &GUID_40c037cc_d8bf_489e_8697_d66baa3221bf,
-                 v33 + 1);
+                 v32 + 1);
         }
         if ( v8 < 0 )
         {
-          XWinRT::detail::GitStorageType<SystemSettings::DataModel::ISettingItem>::ReferencedGitCookie::Release(v33);
+          XWinRT::detail::GitStorageType<SystemSettings::DataModel::ISettingItem>::ReferencedGitCookie::Release(v32);
         }
         else
         {
-          v9 = v33;
-          Block[0] = (void *)v33;
+          v9 = v32;
+          Block[0] = (void *)v32;
           v10 = 1;
           LOBYTE(Block[1]) = 1;
         }
@@ -131,17 +130,17 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
       {
         v8 = -2147024882;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v26);
     }
     else
     {
       v9 = a3;
       Block[0] = (void *)a3;
       (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)a3 + 8LL))(a3);
-      v11 = v27;
-      if ( v27 )
+      v11 = v26;
+      if ( v26 )
       {
-        v27 = 0LL;
+        v26 = 0LL;
         (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
       }
     }
@@ -187,29 +186,26 @@ LABEL_26:
   if ( v17 < 0x7FFFFFFF )
   {
     v19 = XWinRT::detail::ReentrancyGuard<1>::ReentrancyGuard<1>(
-            (__int64)v31,
+            (__int64)v30,
             *(_DWORD *)(a1 + 176),
             (_DWORD *)(a1 + 180));
-    XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v29, v19);
-    v8 = XWinRT::detail::ReentrancyGuard<1>::hr(&v29);
+    XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v28, v19);
+    v8 = XWinRT::detail::ReentrancyGuard<1>::hr(&v28);
     if ( v8 < 0 )
     {
       goto LABEL_27;
     }
-    v20 = *(unsigned int *)(a1 + 100);
-    if ( *v16 + 1 > (unsigned int)v20 )
+    v20 = *(_DWORD *)(a1 + 100);
+    if ( *v16 + 1 > v20 )
     {
-      v21 = (unsigned int)v20 >> 1;
-      v22 = 1;
-      if ( (int)v20 + 1 <= (unsigned int)(v21 + v20) )
+      v21 = 1;
+      if ( v20 + 1 <= (v20 >> 1) + v20 )
       {
-        v22 = (unsigned int)v20 >> 1;
+        v21 = v20 >> 1;
       }
       v8 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::ResizeStorage(
              a1,
-             (unsigned int)v20 + v22,
-             v21,
-             v20);
+             v20 + v21);
       if ( v8 < 0 )
       {
         goto LABEL_27;
@@ -229,9 +225,9 @@ LABEL_26:
       LOBYTE(Block[1]) = 0;
       ++*(_DWORD *)(a1 + 96);
       ++*(_DWORD *)(a1 + 144);
-      v23 = *(_QWORD *)(a1 + 112);
-      v32 = *(_OWORD *)(v23 + 16LL * a2);
-      if ( (unsigned __int8)*(_DWORD *)(v23 + 16LL * a2 + 8) )
+      v22 = *(_QWORD *)(a1 + 112);
+      v31 = *(_OWORD *)(v22 + 16LL * a2);
+      if ( (unsigned __int8)*(_DWORD *)(v22 + 16LL * a2 + 8) )
       {
         ++*(_DWORD *)(a1 + 104);
       }
@@ -256,15 +252,15 @@ LABEL_27:
   }
   if ( v8 >= 0 )
   {
-    v24 = a1 + 16;
+    v23 = a1 + 16;
     if ( !a1 )
     {
-      v24 = 0LL;
+      v23 = 0LL;
     }
     v8 = Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>::RaiseEvent(
-           (__int64)&v29,
+           (__int64)&v28,
            (RTL_SRWLOCK *)(a1 + 152),
-           v24,
+           v23,
            1,
            a2);
   }
@@ -273,14 +269,14 @@ LABEL_45:
   {
     if ( _InterlockedExchangeAdd(v9, 0xFFFFFFFF) == 1 )
     {
-      v25 = Block[0];
+      v24 = Block[0];
       if ( Block[0] )
       {
         if ( *((_DWORD *)Block[0] + 1) )
         {
           (*(void (__fastcall **)(__int64))(*(_QWORD *)qword_180432A10 + 32LL))(qword_180432A10);
         }
-        operator delete(v25);
+        operator delete(v24);
       }
     }
   }
@@ -288,9 +284,9 @@ LABEL_45:
   {
     (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v9 + 16LL))(v9);
   }
-  if ( v30 )
+  if ( v29 )
   {
-    *v30 = 0;
+    *v29 = 0;
   }
   return (unsigned int)v8;
 }

@@ -97,7 +97,7 @@ PVOID __fastcall MmEnumerateAddressSpaceAndReferenceImages(PRKPROCESS PROCESS, c
   {
     if ( (unsigned __int64)&Blink->Flink + 1 <= 0x555555555555555LL )
     {
-      CurrentProcessorColor = MmGetCurrentProcessorColor(0x555555555555555LL);
+      CurrentProcessorColor = MmGetCurrentProcessorColor();
       PoolMm = ExAllocatePoolMm(256LL, 48LL * (_QWORD)Blink + 48, 808546381LL, CurrentProcessorColor | 0x80000000);
       v43 = PoolMm;
       v4 = PoolMm;

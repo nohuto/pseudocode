@@ -12,110 +12,98 @@
  *     zzzEnableDwmPointerSupport
  */
 
-__int64 __fastcall PowerOnGdi(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall PowerOnGdi(__int64 a1, __int64 a2, unsigned int a3)
 {
-  unsigned int v3; // ebp
+  int v4; // esi
   __int64 UserSessionState; // rax
-  int v7; // edx
+  __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  unsigned int v10; // edi
+  unsigned int v9; // edi
   __int64 UserGdiSessionState; // rax
-  __int64 v12; // rcx
-  int v13; // edx
-  int v14; // ecx
-  __int64 v15; // r8
-  __int64 v16; // rax
-  int v17; // edx
-  int v18; // ecx
-  __int64 v19; // r8
-  unsigned int v20; // esi
-  int v21; // edx
-  int v22; // ecx
-  __int64 v23; // r8
-  __int64 v24; // rax
-  int v25; // ecx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  int v28; // edx
-  int v29; // edx
+  __int64 v11; // rcx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // rax
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  unsigned int v17; // esi
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rax
+  __int64 v21; // rcx
+  __int64 v22; // rdx
+  __int64 v23; // rdx
   int CursorSuppressionConfig; // ebx
-  int v31; // edx
-  int v32; // ecx
-  __int64 v33; // r8
-  int v34; // edx
-  int v35; // ecx
-  __int64 v36; // r8
-  __int64 v37; // rdx
-  __int64 v38; // r8
-  __int64 v39; // r9
-  int v40; // edx
-  int v41; // ecx
-  __int64 v42; // r8
-  __int64 v43; // rax
-  __int64 v44; // rax
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // rdx
+  __int64 v28; // rcx
+  __int64 v29; // rdx
+  __int64 v30; // rcx
+  __int64 v31; // rax
+  __int64 v32; // rax
 
-  v3 = a3;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  v10 = 0;
+  v4 = a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v9 = 0;
   if ( !(unsigned int)DrvQueryMDEVPowerState(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 16LL)) )
   {
     UserGdiSessionState = W32GetUserGdiSessionState(v8);
     DrvDxgkLogCodePointPacket(11LL, 0LL, *(unsigned int *)(UserGdiSessionState + 16), 0LL);
-    EtwTracePowerOnGdiBegin(v3);
-    *(_DWORD *)(W32GetUserGdiSessionState(v12) + 28) = 1;
+    EtwTracePowerOnGdiBegin(a3);
+    *(_DWORD *)(W32GetUserGdiSessionState(v11) + 28) = 1;
     SafeEnableMDEV(2LL);
-    v16 = W32GetUserSessionState(v14, v13, v15);
-    DrvSetMDEVPowerState(*(_QWORD *)(*(_QWORD *)(v16 + 58104) + 16LL), 1LL);
+    v14 = W32GetUserSessionState(v13, v12);
+    DrvSetMDEVPowerState(*(_QWORD *)(*(_QWORD *)(v14 + 58104) + 16LL), 1LL);
     DispBrokerAsyncSessionStateChanged(a1);
-    xxxUserResetDisplayDevice(v18, v17, v19);
-    if ( a2 )
+    xxxUserResetDisplayDevice(v16, v15);
+    if ( v4 )
     {
       ProcessDelayedSdc(a1);
     }
   }
-  v20 = *(_DWORD *)(W32GetUserSessionState(v8, v7, v9) + 37516);
-  v24 = W32GetUserSessionState(v22, v21, v23);
-  v28 = *(_DWORD *)(v24 + 37516) - 1;
-  if ( *(_DWORD *)(v24 + 37516) == 1 )
+  v17 = *(_DWORD *)(W32GetUserSessionState(v8, v7) + 37516);
+  v20 = W32GetUserSessionState(v19, v18);
+  v22 = (unsigned int)(*(_DWORD *)(v20 + 37516) - 1);
+  if ( *(_DWORD *)(v20 + 37516) == 1 )
   {
     goto LABEL_14;
   }
-  v28 = *(_DWORD *)(v24 + 37516) - 2;
-  if ( *(_DWORD *)(v24 + 37516) == 2 )
+  v22 = (unsigned int)(*(_DWORD *)(v20 + 37516) - 2);
+  if ( *(_DWORD *)(v20 + 37516) == 2 )
   {
     goto LABEL_14;
   }
-  v28 = *(_DWORD *)(v24 + 37516) - 3;
-  if ( *(_DWORD *)(v24 + 37516) == 3 )
+  v22 = (unsigned int)(*(_DWORD *)(v20 + 37516) - 3);
+  if ( *(_DWORD *)(v20 + 37516) == 3 )
   {
     goto LABEL_14;
   }
-  v28 = *(_DWORD *)(v24 + 37516) - 4;
-  if ( *(_DWORD *)(v24 + 37516) == 4 )
+  v22 = (unsigned int)(*(_DWORD *)(v20 + 37516) - 4);
+  if ( *(_DWORD *)(v20 + 37516) == 4 )
   {
     goto LABEL_14;
   }
-  if ( *(_DWORD *)(v24 + 37516) == 5
-    || *(_DWORD *)(v24 + 37516) == 6
-    || (v29 = *(_DWORD *)(v24 + 37516) - 8, *(_DWORD *)(v24 + 37516) == 8) )
+  if ( *(_DWORD *)(v20 + 37516) == 5
+    || *(_DWORD *)(v20 + 37516) == 6
+    || (v23 = (unsigned int)(*(_DWORD *)(v20 + 37516) - 8), *(_DWORD *)(v20 + 37516) == 8) )
   {
-    zzzEnableDwmPointerSupport(0LL, 1LL, v26, v27);
-    v43 = W32GetUserSessionState(v41, v40, v42);
-    CursorApiRouter::HidePointer(*(CursorApiRouter **)(v43 + 37480), 1u);
+    zzzEnableDwmPointerSupport(0LL, 1LL);
+    v31 = W32GetUserSessionState(v30, v29);
+    CursorApiRouter::HidePointer(*(CursorApiRouter **)(v31 + 37480), 1u);
 LABEL_14:
-    *(_DWORD *)(W32GetUserSessionState(v25, v28, v26) + 37516) = 2;
+    *(_DWORD *)(W32GetUserSessionState(v21, v22) + 37516) = 2;
     goto LABEL_15;
   }
-  if ( *(_DWORD *)(v24 + 37516) == 9 )
+  if ( *(_DWORD *)(v20 + 37516) == 9 )
   {
     CursorSuppressionConfig = ReadCursorSuppressionConfig();
-    *(_DWORD *)(W32GetUserSessionState(v32, v31, v33) + 37516) = CursorSuppressionConfig;
-    LOBYTE(v10) = *(_DWORD *)(W32GetUserSessionState(v35, v34, v36) + 37516) == 0;
-    SetPointerMetaVisibility(v10, v37, v38, v39);
+    *(_DWORD *)(W32GetUserSessionState(v26, v25) + 37516) = CursorSuppressionConfig;
+    LOBYTE(v9) = *(_DWORD *)(W32GetUserSessionState(v28, v27) + 37516) == 0;
+    SetPointerMetaVisibility(v9);
   }
 LABEL_15:
-  v44 = W32GetUserSessionState(v25, v29, v26);
-  InputTraceLogging::Cursor::SetCursorSuppression(v20, 2LL, *(_DWORD *)(v44 + 37516));
-  return EtwTracePowerOnGdiEnd(v3);
+  v32 = W32GetUserSessionState(v21, v23);
+  InputTraceLogging::Cursor::SetCursorSuppression(v17, 2LL, *(_DWORD *)(v32 + 37516));
+  return EtwTracePowerOnGdiEnd(a3);
 }

@@ -16,7 +16,7 @@ __int64 __fastcall DirectComposition::CFilterEffectMarshaler::SetReferenceProper
         bool *a5)
 {
   int v5; // r11d
-  __int64 v9; // r8
+  unsigned int v9; // r8d
   unsigned int v10; // r9d
   __int64 v11; // r11
   __int64 v12; // rdi
@@ -26,21 +26,19 @@ __int64 __fastcall DirectComposition::CFilterEffectMarshaler::SetReferenceProper
   v5 = a3;
   v9 = (a3 & 0xC0000000) != 0x40000000 ? 0xC000000D : 0;
   if ( a4
-    && !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 59, v9)
+    && !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 59)
     && !DirectComposition::CResourceMarshaler::IsDerivedResourceType(v10, 41) )
   {
-    goto LABEL_11;
+    return (unsigned int)-1073741811;
   }
-  if ( (int)v9 < 0 )
+  if ( (v9 & 0x80000000) != 0 )
   {
-    return (unsigned int)v9;
+    return v9;
   }
   v11 = v5 & 0x3FFFFFFF;
   if ( (unsigned int)v11 >= *((_DWORD *)this + 18) )
   {
-LABEL_11:
-    LODWORD(v9) = -1073741811;
-    return (unsigned int)v9;
+    return (unsigned int)-1073741811;
   }
   v12 = (unsigned int)v11;
   v13 = *(DirectComposition::CResourceMarshaler **)(*((_QWORD *)this + 10) + 8 * v11);
@@ -55,7 +53,7 @@ LABEL_11:
     DirectComposition::CResourceMarshaler::AddRef(v14);
   }
   *((_DWORD *)this + 26) = 0;
-  LODWORD(v9) = 0;
+  v9 = 0;
   *a5 = 1;
-  return (unsigned int)v9;
+  return v9;
 }

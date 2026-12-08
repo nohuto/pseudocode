@@ -45,7 +45,7 @@ __int64 __fastcall GetColorFromColorString(_QWORD *a1)
   {
     while ( 1 )
     {
-      v5 = std::wstring::find((__int64)a1, (__int64)L",", v3);
+      v5 = std::wstring::find((__int64)a1, (__int64)L",");
       *(_OWORD *)String = 0LL;
       v19 = 0LL;
       if ( v5 == -1 )

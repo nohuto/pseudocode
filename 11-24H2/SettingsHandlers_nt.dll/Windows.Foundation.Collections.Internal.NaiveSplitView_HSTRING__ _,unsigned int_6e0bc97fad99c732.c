@@ -31,20 +31,18 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<HS
   int v6; // edi
   __int64 v7; // rdi
   void *v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
+  __int64 v9; // rax
+  volatile int *v10; // rdx
   __int64 v11; // rax
-  volatile int *v12; // rdx
-  __int64 v13; // rax
-  int v14; // r15d
-  __int64 v15; // r14
-  signed __int64 v16; // rax
-  signed __int64 v17; // rtt
-  __int64 v18; // rcx
-  __int64 v20; // [rsp+70h] [rbp+48h] BYREF
-  void *v21; // [rsp+78h] [rbp+50h] BYREF
-  __int64 v22; // [rsp+80h] [rbp+58h] BYREF
-  __int64 v23; // [rsp+88h] [rbp+60h] BYREF
+  int v12; // r15d
+  __int64 v13; // r14
+  signed __int64 v14; // rax
+  signed __int64 v15; // rtt
+  __int64 v16; // rcx
+  __int64 v18; // [rsp+70h] [rbp+48h] BYREF
+  void *v19; // [rsp+78h] [rbp+50h] BYREF
+  __int64 v20; // [rsp+80h] [rbp+58h] BYREF
+  __int64 v21; // [rsp+88h] [rbp+60h] BYREF
 
   v2 = (RTL_SRWLOCK *)(a1 + 40);
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 40));
@@ -52,86 +50,83 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<HS
   if ( *(_QWORD *)(a1 + 64) )
   {
     Microsoft::WRL::Details::Make<Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>::ChunkView,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *> &>(
-      &v22,
+      &v20,
       v3);
-    v5 = v22;
-    if ( v22 )
+    v5 = v20;
+    if ( v20 )
     {
       v6 = Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>::ChunkView::Initialize(
-             v22,
+             v20,
              *v4);
       if ( v6 >= 0 )
       {
         v7 = 0LL;
-        v20 = 0LL;
+        v18 = 0LL;
         v8 = operator new(80LL, (const struct std::nothrow_t *)&std::nothrow);
-        v21 = v8;
+        v19 = v8;
         if ( v8 )
         {
-          v11 = Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>(
-                  (__int64)v8,
-                  v9,
-                  v10);
+          v9 = Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>((__int64)v8);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>>::Attach(
-            &v20,
-            v11);
-          v21 = 0LL;
-          v7 = v20;
+            &v18,
+            v9);
+          v19 = 0LL;
+          v7 = v18;
         }
-        Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v21);
+        Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v19);
         if ( v7 )
         {
-          v13 = *(_QWORD *)(v5 + 40);
-          v14 = *(_DWORD *)(a1 + 72) - *(_DWORD *)(v13 + 12);
-          if ( *(_DWORD *)(v13 + 12) && v14 )
+          v11 = *(_QWORD *)(v5 + 40);
+          v12 = *(_DWORD *)(a1 + 72) - *(_DWORD *)(v11 + 12);
+          if ( *(_DWORD *)(v11 + 12) && v12 )
           {
-            v15 = *v4;
+            v13 = *v4;
             if ( *(_QWORD *)(v7 + 64) != *v4 )
             {
-              if ( v15 )
+              if ( v13 )
               {
-                (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 8LL))(*v4);
+                (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 8LL))(*v4);
               }
-              v23 = *(_QWORD *)(v7 + 64);
-              *(_QWORD *)(v7 + 64) = v15;
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+              v21 = *(_QWORD *)(v7 + 64);
+              *(_QWORD *)(v7 + 64) = v13;
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
             }
-            *(_DWORD *)(v7 + 72) = v14;
+            *(_DWORD *)(v7 + 72) = v12;
             *(_BYTE *)(v7 + 77) = 1;
           }
           else
           {
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>>::InternalRelease(&v20);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>>::InternalRelease(&v18);
           }
           if ( *(_QWORD *)(a1 + 48) != v5 )
           {
-            v16 = *(_QWORD *)(v5 + 32);
-            while ( v16 >= 0 )
+            v14 = *(_QWORD *)(v5 + 32);
+            while ( v14 >= 0 )
             {
-              if ( (_DWORD)v16 != 0x7FFFFFFF )
+              if ( (_DWORD)v14 != 0x7FFFFFFF )
               {
-                v17 = v16;
-                v16 = _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 32), v16 + 1, v16);
-                if ( v17 != v16 )
+                v15 = v14;
+                v14 = _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 32), v14 + 1, v14);
+                if ( v15 != v14 )
                 {
                   continue;
                 }
               }
               goto LABEL_22;
             }
-            Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(2 * v16 + 16), v12);
+            Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(2 * v14 + 16), v10);
 LABEL_22:
-            v18 = *(_QWORD *)(a1 + 48);
-            v5 = v22;
-            *(_QWORD *)(a1 + 48) = v22;
-            if ( v18 )
+            v16 = *(_QWORD *)(a1 + 48);
+            v5 = v20;
+            *(_QWORD *)(a1 + 48) = v20;
+            if ( v16 )
             {
-              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IMapView<HSTRING__ *,unsigned int>,Windows::Foundation::Collections::IIterable<Windows::Foundation::Collections::IKeyValuePair<HSTRING__ *,unsigned int> *>>::Release(v18);
+              Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IMapView<HSTRING__ *,unsigned int>,Windows::Foundation::Collections::IIterable<Windows::Foundation::Collections::IKeyValuePair<HSTRING__ *,unsigned int> *>>::Release(v16);
             }
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>>::operator=(
             (__int64 *)(a1 + 56),
-            &v20);
+            &v18);
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 64));
           v6 = 0;
         }
@@ -139,7 +134,7 @@ LABEL_22:
         {
           v6 = -2147024882;
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>>::InternalRelease(&v20);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>>::InternalRelease(&v18);
       }
     }
     else

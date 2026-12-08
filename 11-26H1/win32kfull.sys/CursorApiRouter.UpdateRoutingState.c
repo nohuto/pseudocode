@@ -11,41 +11,34 @@
 
 void __fastcall CursorApiRouter::UpdateRoutingState(
         CursorApiRouter *this,
-        struct CursorApiRouter::RoutingStateChange *a2,
-        __int64 a3,
-        __int64 a4)
+        struct CursorApiRouter::RoutingStateChange *a2)
 {
-  int v4; // ebp
-  int v7; // esi
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  bool v12; // zf
-  int v13; // eax
-  int v14; // eax
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  int v18; // eax
+  int v2; // ebp
+  int v5; // esi
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  bool v8; // zf
+  int v9; // eax
+  int v10; // eax
+  int v11; // eax
 
-  v4 = *((_DWORD *)this + 10);
-  v7 = 0;
-  if ( !*(_DWORD *)(W32GetUserSessionState(this, a2, a3, a4) + 20264)
-    || (v12 = (unsigned __int8)IsInputProcessingActivated() == 0, v13 = 1, v12) )
+  v2 = *((_DWORD *)this + 10);
+  v5 = 0;
+  if ( !*(_DWORD *)(W32GetUserSessionState(this, a2) + 20264)
+    || (v8 = (unsigned __int8)IsInputProcessingActivated() == 0, v9 = 1, v8) )
   {
-    v13 = 2;
+    v9 = 2;
   }
-  *((_DWORD *)this + 10) = v13;
-  v14 = CursorApiRouter::CalcCursorSynchronization(v9, v8, v10, v11);
-  if ( *((_DWORD *)this + 3) != v14 )
+  *((_DWORD *)this + 10) = v9;
+  v10 = CursorApiRouter::CalcCursorSynchronization(v7, v6);
+  if ( *((_DWORD *)this + 3) != v10 )
   {
-    *((_DWORD *)this + 3) = v14;
-    InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode(v14 >= 1, v15, v16, v17);
-    v7 = 1;
+    *((_DWORD *)this + 3) = v10;
+    InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode();
+    v5 = 1;
   }
-  *(_DWORD *)a2 = v4;
-  v18 = *((_DWORD *)this + 10);
-  *((_DWORD *)a2 + 2) = v7;
-  *((_DWORD *)a2 + 1) = v18;
+  *(_DWORD *)a2 = v2;
+  v11 = *((_DWORD *)this + 10);
+  *((_DWORD *)a2 + 2) = v5;
+  *((_DWORD *)a2 + 1) = v11;
 }

@@ -58,16 +58,8 @@ void __fastcall CopilotHotkeyManager::UpdateTargetAppDetailsCacheIfNecessary(Cop
   __int64 v34; // [rsp+1C8h] [rbp+C0h]
   __int64 v35; // [rsp+1D0h] [rbp+C8h]
 
-  wil::reg::try_get_value<std::wstring>(
-    (__int64)v8,
-    HKEY_CURRENT_USER,
-    (__int64)L"Software\\Microsoft\\Windows\\Shell\\BrandedKey",
-    (__int64)L"BrandedKeyChoiceType");
-  wil::reg::try_get_value<std::wstring>(
-    (__int64)v6,
-    HKEY_CURRENT_USER,
-    (__int64)L"Software\\Microsoft\\Windows\\Shell\\BrandedKey",
-    (__int64)L"AppAumid");
+  wil::reg::try_get_value<std::wstring>((__int64)v8, HKEY_CURRENT_USER);
+  wil::reg::try_get_value<std::wstring>((__int64)v6, HKEY_CURRENT_USER);
   if ( v7
     && v9
     && (std::wstring::_Equal((__int64)v8, (__int64)L"App")

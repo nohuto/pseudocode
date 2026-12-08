@@ -21,7 +21,7 @@ NTSTATUS NtOpenKeyEx(
   __int64 v10[3]; // [rsp+30h] [rbp-18h] BYREF
 
   *(_OWORD *)v10 = 0LL;
-  CmpInitializeThreadInfo((__int64)v10, DesiredAccess, ObjectAttributes, OpenOptions);
+  CmpInitializeThreadInfo((__int64)v10);
   CmOpenKey(KeyHandle, v7, v5, v6, 0LL, KeGetCurrentThread()->PreviousMode);
   CmCleanupThreadInfo(v10);
   return v8;

@@ -10,7 +10,7 @@
  *     IppTranslateTransmitToReceiveOOBs
  */
 
-char __fastcall IppCreateLoopbackSplitList(__int64 a1, char a2, __int64 a3, __int64 a4)
+char __fastcall IppCreateLoopbackSplitList(__int64 a1, char a2, int *a3, __int64 a4)
 {
   __int64 v4; // rbp
   _QWORD *v8; // r15
@@ -63,7 +63,7 @@ char __fastcall IppCreateLoopbackSplitList(__int64 a1, char a2, __int64 a3, __in
       if ( *(_QWORD *)a4 )
       {
         LOBYTE(v15) = 0;
-        IppLbLogAndDropPackets(a3, *(_QWORD **)a4, 264, -536854209, v15);
+        IppLbLogAndDropPackets((int)a3, *(_QWORD **)a4, 264, -536854209, v15);
         *(_QWORD *)a4 = 0LL;
         *(_QWORD *)(a4 + 8) = a4;
       }
@@ -82,7 +82,7 @@ char __fastcall IppCreateLoopbackSplitList(__int64 a1, char a2, __int64 a3, __in
     else
     {
       LOBYTE(v15) = 0;
-      IppLbLogAndDropPackets(a3, (_QWORD *)a1, 264, -536854210, v15);
+      IppLbLogAndDropPackets((int)a3, (_QWORD *)a1, 264, -536854210, v15);
     }
     return 0;
   }

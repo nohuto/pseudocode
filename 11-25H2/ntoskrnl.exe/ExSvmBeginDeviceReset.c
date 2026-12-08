@@ -24,7 +24,7 @@ __int64 __fastcall ExSvmBeginDeviceReset(PVOID a1, __int64 a2)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v5 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL);
   v6 = _interlockedbittestandset64((volatile signed __int32 *)&ExpAtsSvmDeviceListLock, 0LL);
   v7 = v5;
   if ( v6 )

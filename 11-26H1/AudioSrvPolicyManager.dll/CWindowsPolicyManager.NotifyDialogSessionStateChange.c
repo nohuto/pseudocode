@@ -21,65 +21,64 @@ __int64 __fastcall CWindowsPolicyManager::NotifyDialogSessionStateChange(
   int v3; // ebx
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
-  __int64 v6; // r8
-  __int64 v7; // r9
-  int v8; // ebx
-  volatile signed __int32 *v10; // [rsp+40h] [rbp-19h] BYREF
-  int v11; // [rsp+48h] [rbp-11h] BYREF
-  int v12[2]; // [rsp+50h] [rbp-9h] BYREF
-  char v13; // [rsp+58h] [rbp-1h]
-  __int64 v14; // [rsp+60h] [rbp+7h] BYREF
-  _QWORD v15[2]; // [rsp+68h] [rbp+Fh] BYREF
-  char v16; // [rsp+78h] [rbp+1Fh]
-  _QWORD *v17; // [rsp+A0h] [rbp+47h]
+  __int64 v6; // r9
+  int v7; // ebx
+  volatile signed __int32 *v9; // [rsp+40h] [rbp-19h] BYREF
+  int v10; // [rsp+48h] [rbp-11h] BYREF
+  int v11[2]; // [rsp+50h] [rbp-9h] BYREF
+  char v12; // [rsp+58h] [rbp-1h]
+  __int64 v13; // [rsp+60h] [rbp+7h] BYREF
+  _QWORD v14[2]; // [rsp+68h] [rbp+Fh] BYREF
+  char v15; // [rsp+78h] [rbp+1Fh]
+  _QWORD *v16; // [rsp+A0h] [rbp+47h]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+5Fh]
-  int v19; // [rsp+D8h] [rbp+7Fh] BYREF
+  int v18; // [rsp+D8h] [rbp+7Fh] BYREF
 
   v3 = a3;
   if ( g_ApplicationManager )
   {
     wil::com_ptr_t<CProcess,wil::err_returncode_policy>::com_ptr_t<CProcess,wil::err_returncode_policy>(
-      &v10,
+      &v9,
       (__int64)a2);
     v4 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-    if ( *(_DWORD *)v4 > 4u && tlgKeywordOn((__int64)v4, 0x8000LL, v5, v4) )
+    if ( *(_DWORD *)v4 > 4u && tlgKeywordOn((__int64)v4, 0x8000LL) )
     {
-      v19 = v3;
-      v11 = *((_DWORD *)v10 + 40);
-      v14 = *((_QWORD *)v10 + 26);
-      *(_QWORD *)v12 = *((_QWORD *)v10 + 22);
+      v18 = v3;
+      v10 = *((_DWORD *)v9 + 40);
+      v13 = *((_QWORD *)v9 + 26);
+      *(_QWORD *)v11 = *((_QWORD *)v9 + 22);
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v7,
-        byte_18005C681,
         v6,
-        v7,
-        (_BYTE **)v12,
-        (__int64)&v14,
-        (__int64)&v11,
-        (__int64)&v19);
+        byte_18005C681,
+        v5,
+        v6,
+        (_BYTE **)v11,
+        (__int64)&v13,
+        (__int64)&v10,
+        (__int64)&v18);
     }
     wil::com_ptr_t<CProcess,wil::err_returncode_policy>::com_ptr_t<CProcess,wil::err_returncode_policy>(
-      (__int64 *)v12,
-      (__int64 *)&v10);
-    v13 = v3;
-    v15[0] = off_180054F20;
-    v15[1] = *(_QWORD *)v12;
-    v17 = v15;
-    *(_QWORD *)v12 = 0LL;
-    v16 = v3;
-    v8 = QueueGenericWorkItem((__int64)v15);
-    wil::com_ptr_t<CProcess,wil::err_returncode_policy>::~com_ptr_t<CProcess,wil::err_returncode_policy>((volatile signed __int32 **)v12);
-    if ( v8 < 0 )
+      (__int64 *)v11,
+      (__int64 *)&v9);
+    v12 = v3;
+    v14[0] = off_180054F20;
+    v14[1] = *(_QWORD *)v11;
+    v16 = v14;
+    *(_QWORD *)v11 = 0LL;
+    v15 = v3;
+    v7 = QueueGenericWorkItem((__int64)v14);
+    wil::com_ptr_t<CProcess,wil::err_returncode_policy>::~com_ptr_t<CProcess,wil::err_returncode_policy>((volatile signed __int32 **)v11);
+    if ( v7 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         770LL,
         (__int64)"clientcore\\multimedia\\audiocore\\server\\audiosrv\\windowspolicymanager\\windowspolicymanager.cpp",
-        (const char *)(unsigned int)v8);
-      wil::com_ptr_t<CProcess,wil::err_returncode_policy>::~com_ptr_t<CProcess,wil::err_returncode_policy>(&v10);
-      return (unsigned int)v8;
+        (const char *)(unsigned int)v7);
+      wil::com_ptr_t<CProcess,wil::err_returncode_policy>::~com_ptr_t<CProcess,wil::err_returncode_policy>(&v9);
+      return (unsigned int)v7;
     }
-    wil::com_ptr_t<CProcess,wil::err_returncode_policy>::~com_ptr_t<CProcess,wil::err_returncode_policy>(&v10);
+    wil::com_ptr_t<CProcess,wil::err_returncode_policy>::~com_ptr_t<CProcess,wil::err_returncode_policy>(&v9);
   }
   return 0LL;
 }

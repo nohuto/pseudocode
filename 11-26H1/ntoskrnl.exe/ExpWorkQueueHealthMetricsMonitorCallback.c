@@ -49,7 +49,7 @@ void ExpWorkQueueHealthMetricsMonitorCallback()
       v1 = *(_DWORD *)(ExpWorkQueueHealthMetricsLogBuffer + 4);
       v2 = *(_WORD **)(ExpWorkQueueHealthMetricsLogBuffer + 8);
       v3 = *(struct _EVENT_DATA_DESCRIPTOR **)(ExpWorkQueueHealthMetricsLogBuffer + 16);
-      IsNodeInitialized = KeIsNodeInitialized(0, *((_QWORD *)PspSystemPartition + 2));
+      IsNodeInitialized = KeIsNodeInitialized(0);
       v17[0] = v5;
       v17[1] = 1LL;
       v21 = 0LL;

@@ -35,7 +35,7 @@
  *     <none>
  */
 
-_BOOL8 IsRemoteConnection()
+_BOOL8 __fastcall IsRemoteConnection(__int64 a1, __int64 a2)
 {
-  return *(_WORD *)(W32GetUserSessionState() + 56328) != 0;
+  return *(_WORD *)(W32GetUserSessionState(a1, a2) + 56328) != 0;
 }

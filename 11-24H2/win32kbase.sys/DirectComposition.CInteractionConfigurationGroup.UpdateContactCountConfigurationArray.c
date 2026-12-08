@@ -57,7 +57,7 @@ __int64 __fastcall DirectComposition::CInteractionConfigurationGroup::UpdateCont
   __int64 v45; // xmm0_8
   int v46; // ecx
   int v47; // eax
-  __int64 v48; // r8
+  unsigned int v48; // r8d
   int v49; // eax
   __int64 v50; // r13
   _DWORD *v51; // rax
@@ -87,7 +87,7 @@ LABEL_19:
           v5 = CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
                  a4,
                  (__int64)&v54,
-                 *(unsigned int *)(a4 + 8));
+                 *(_DWORD *)(a4 + 8));
           if ( v5 >= 0 )
           {
             *a5 = 1;
@@ -127,7 +127,7 @@ LABEL_19:
         v5 = CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
                a4,
                (__int64)&v52,
-               (unsigned int)v9);
+               v9);
         if ( v5 >= 0 )
         {
           *a5 = 1;
@@ -160,7 +160,7 @@ LABEL_19:
             v5 = CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
                    a4,
                    (__int64)&v52,
-                   (unsigned int)v9);
+                   v9);
             if ( v5 >= 0 )
             {
               *a5 = 1;
@@ -232,10 +232,10 @@ LABEL_19:
           v5 = CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
                  a4,
                  (__int64)&v52,
-                 (unsigned int)(v9 + 1));
+                 (int)v9 + 1);
           if ( v5 >= 0 )
           {
-            v48 = (unsigned int)(v9 + 2);
+            v48 = v9 + 2;
             *a5 = 1;
             LODWORD(v9) = v9 + 1;
             v5 = CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
@@ -266,7 +266,7 @@ LABEL_19:
           v5 = CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
                  a4,
                  (__int64)&v52,
-                 (unsigned int)(v9 + 1));
+                 (int)v9 + 1);
           if ( v5 >= 0 )
           {
             *a5 = 1;
@@ -333,7 +333,7 @@ LABEL_18:
     return (unsigned int)CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
                            a4,
                            a3,
-                           0LL);
+                           0);
   }
   return (unsigned int)v5;
 }

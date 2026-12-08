@@ -36,7 +36,7 @@ void TxfUndoTempBitChangeFile(_LIST_ENTRY *a1, __int64 a2, __int64 a3, ...)
   LOBYTE(v18) = 0;
   if ( *(_DWORD *)(a3 + 64) < 0x70u )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   if ( (*(_DWORD *)(a2 + 16) & 0x1000) == 0 )
   {

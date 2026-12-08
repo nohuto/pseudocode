@@ -13,32 +13,29 @@
 
 PVOID *PopProcessDeviceWakeSource()
 {
-  __int64 v0; // rdx
-  __int64 v1; // r8
-  __int64 v2; // r9
-  struct _DEVICE_OBJECT **v3; // rdi
-  int v4; // ebx
-  __int64 v5; // rcx
-  __int64 v6; // rdx
-  __int64 **v7; // r8
-  __int64 *v8; // rax
-  PVOID **v9; // rax
-  PVOID *v10; // rdx
-  PVOID **v11; // r8
-  PVOID *v12; // rcx
-  struct _DEVICE_OBJECT *v13; // rcx
-  PVOID *v14; // rax
-  _DWORD *v15; // rcx
+  struct _DEVICE_OBJECT **v0; // rdi
+  int v1; // ebx
+  __int64 v2; // rcx
+  __int64 v3; // rdx
+  __int64 **v4; // r8
+  __int64 *v5; // rax
+  PVOID **v6; // rax
+  PVOID *v7; // rdx
+  PVOID **v8; // r8
+  PVOID *v9; // rcx
+  struct _DEVICE_OBJECT *v10; // rcx
+  PVOID *v11; // rax
+  _DWORD *v12; // rcx
   PVOID *result; // rax
-  __int64 v17; // rax
+  __int64 v14; // rax
   PVOID P; // [rsp+20h] [rbp-30h] BYREF
   PVOID *p_P; // [rsp+28h] [rbp-28h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
-  __int64 *v21; // [rsp+60h] [rbp+10h] BYREF
-  PVOID **v22; // [rsp+68h] [rbp+18h] BYREF
+  __int64 *v18; // [rsp+60h] [rbp+10h] BYREF
+  PVOID **v19; // [rsp+68h] [rbp+18h] BYREF
 
-  v22 = 0LL;
-  v21 = 0LL;
+  v19 = 0LL;
+  v18 = 0LL;
   p_P = &P;
   P = &P;
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -46,68 +43,68 @@ PVOID *PopProcessDeviceWakeSource()
   PopWakeSourceWorkState = 1;
   while ( 1 )
   {
-    v3 = (struct _DEVICE_OBJECT **)PopWakeSourceWorkList;
+    v0 = (struct _DEVICE_OBJECT **)PopWakeSourceWorkList;
     if ( PopWakeSourceWorkList == &PopWakeSourceWorkList )
     {
       break;
     }
     ++*(_DWORD *)(PopCurrentWakeInfo + 84);
-    PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle, v0, v1, v2);
-    v4 = PopProcessWakeSourceWork(v3[2], &v21, &v22);
-    ObfDereferenceObjectWithTag(v3[2], 'gDoP');
+    PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
+    v1 = PopProcessWakeSourceWork(v0[2], &v18, &v19);
+    ObfDereferenceObjectWithTag(v0[2], 'gDoP');
     PopAcquireWakeSourceSpinLock(&LockHandle);
-    if ( v4 >= 0 )
+    if ( v1 >= 0 )
     {
-      v5 = PopCurrentWakeInfo;
-      v6 = PopCurrentWakeInfo + 24;
-      v7 = *(__int64 ***)(PopCurrentWakeInfo + 32);
-      if ( *v7 != (__int64 *)(PopCurrentWakeInfo + 24) )
+      v2 = PopCurrentWakeInfo;
+      v3 = PopCurrentWakeInfo + 24;
+      v4 = *(__int64 ***)(PopCurrentWakeInfo + 32);
+      if ( *v4 != (__int64 *)(PopCurrentWakeInfo + 24) )
       {
         goto LABEL_18;
       }
-      v8 = v21;
-      v21 = 0LL;
-      *v8 = v6;
-      v8[1] = (__int64)v7;
-      *v7 = v8;
-      *(_QWORD *)(v6 + 8) = v8;
-      ++*(_DWORD *)(v5 + 40);
-      v9 = v22;
-      if ( v22 )
+      v5 = v18;
+      v18 = 0LL;
+      *v5 = v3;
+      v5[1] = (__int64)v4;
+      *v4 = v5;
+      *(_QWORD *)(v3 + 8) = v5;
+      ++*(_DWORD *)(v2 + 40);
+      v6 = v19;
+      if ( v19 )
       {
-        v10 = *v22;
-        if ( (*v22)[1] != v22
-          || (v11 = (PVOID **)v22[1], *v11 != (PVOID *)v22)
-          || (*v11 = v10, v10[1] = v11, --*(_DWORD *)(v5 + 40), --*(_DWORD *)(v5 + 84), v12 = p_P, *p_P != &P) )
+        v7 = *v19;
+        if ( (*v19)[1] != v19
+          || (v8 = (PVOID **)v19[1], *v8 != (PVOID *)v19)
+          || (*v8 = v7, v7[1] = v8, --*(_DWORD *)(v2 + 40), --*(_DWORD *)(v2 + 84), v9 = p_P, *p_P != &P) )
         {
 LABEL_18:
           __fastfail(3u);
         }
-        v9[1] = p_P;
-        *v9 = &P;
-        *v12 = v9;
-        p_P = (PVOID *)v9;
+        v6[1] = p_P;
+        *v6 = &P;
+        *v9 = v6;
+        p_P = (PVOID *)v6;
       }
     }
-    v13 = *v3;
-    if ( (struct _DEVICE_OBJECT **)(*v3)->DriverObject != v3 )
+    v10 = *v0;
+    if ( (struct _DEVICE_OBJECT **)(*v0)->DriverObject != v0 )
     {
       goto LABEL_18;
     }
-    v14 = (PVOID *)v3[1];
-    if ( *v14 != v3 )
+    v11 = (PVOID *)v0[1];
+    if ( *v11 != v0 )
     {
       goto LABEL_18;
     }
-    *v14 = v13;
-    v13->DriverObject = (struct _DRIVER_OBJECT *)v14;
-    ExFreePoolWithTag(v3, ' meM');
+    *v11 = v10;
+    v10->DriverObject = (struct _DRIVER_OBJECT *)v11;
+    ExFreePoolWithTag(v0, ' meM');
   }
   PopWakeSourceWorkState = 2;
-  PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle, v0, v1, v2);
+  PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
   while ( 1 )
   {
-    v15 = P;
+    v12 = P;
     result = &P;
     if ( P == &P )
     {
@@ -117,13 +114,13 @@ LABEL_18:
     {
       goto LABEL_18;
     }
-    v17 = *(_QWORD *)P;
+    v14 = *(_QWORD *)P;
     if ( *(PVOID *)(*(_QWORD *)P + 8LL) != P )
     {
       goto LABEL_18;
     }
     P = *(PVOID *)P;
-    *(_QWORD *)(v17 + 8) = &P;
-    PopFreeWakeSource(v15);
+    *(_QWORD *)(v14 + 8) = &P;
+    PopFreeWakeSource(v12);
   }
 }

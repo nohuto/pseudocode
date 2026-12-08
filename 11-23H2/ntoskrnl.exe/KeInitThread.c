@@ -33,34 +33,33 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   __int64 v14; // rdx
   _QWORD *v15; // r13
   ULONG_PTR *v16; // r12
-  __int64 v17; // r8
-  int v18; // ebx
-  ULONG_PTR v19; // r15
-  int v21; // edx
-  unsigned int v22; // ecx
-  int v23; // eax
+  int v17; // ebx
+  ULONG_PTR v18; // r15
+  int v20; // edx
+  unsigned int v21; // ecx
+  int v22; // eax
+  __int64 v23; // rax
   __int64 v24; // rax
-  __int64 v25; // rax
   __int64 KernelStack; // rcx
-  size_t v27; // r8
-  void *v28; // rcx
-  unsigned __int16 v29; // [rsp+40h] [rbp-78h]
-  ULONG_PTR v30; // [rsp+48h] [rbp-70h]
-  __int64 v31; // [rsp+50h] [rbp-68h] BYREF
-  __int64 v32; // [rsp+58h] [rbp-60h] BYREF
-  unsigned __int64 v33; // [rsp+60h] [rbp-58h]
-  __int64 v34; // [rsp+68h] [rbp-50h]
-  __int64 v35; // [rsp+70h] [rbp-48h]
-  char v36; // [rsp+C8h] [rbp+10h]
-  char v37; // [rsp+D0h] [rbp+18h]
-  char v38; // [rsp+D8h] [rbp+20h]
+  size_t v26; // r8
+  void *v27; // rcx
+  unsigned __int16 v28; // [rsp+40h] [rbp-78h]
+  ULONG_PTR v29; // [rsp+48h] [rbp-70h]
+  __int64 v30; // [rsp+50h] [rbp-68h] BYREF
+  __int64 v31; // [rsp+58h] [rbp-60h] BYREF
+  unsigned __int64 v32; // [rsp+60h] [rbp-58h]
+  __int64 v33; // [rsp+68h] [rbp-50h]
+  __int64 v34; // [rsp+70h] [rbp-48h]
+  char v35; // [rsp+C8h] [rbp+10h]
+  char v36; // [rsp+D0h] [rbp+18h]
+  char v37; // [rsp+D8h] [rbp+20h]
 
-  v31 = 0LL;
-  v32 = 0LL;
-  v37 = 0;
-  v4 = 5;
   v30 = 0LL;
+  v31 = 0LL;
   v36 = 0;
+  v4 = 5;
+  v29 = 0LL;
+  v35 = 0;
   *(_QWORD *)(a1 + 16) = a1 + 8;
   *(_QWORD *)(a1 + 8) = a1 + 8;
   *(_QWORD *)(a1 + 784) = a1 + 776;
@@ -94,13 +93,13 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   {
     if ( (*(_DWORD *)(a2 + 60) & 0x10) != 0 )
     {
-      v21 = v7 | 0x100;
+      v20 = v7 | 0x100;
     }
     else
     {
-      v21 = v7 | 0x400;
+      v20 = v7 | 0x400;
     }
-    *(_DWORD *)(a1 + 116) = v21;
+    *(_DWORD *)(a1 + 116) = v20;
   }
   KeInitializeApc(
     a1 + 648,
@@ -137,57 +136,57 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   {
     v12 = *(_WORD *)(*(_QWORD *)(a2 + 48) + 2 * AffinityPrimaryGroup + 772);
   }
-  v29 = v12;
+  v28 = v12;
   v13 = 0LL;
   if ( (*(_DWORD *)(a2 + 60) & 2) == 0 )
   {
     v13 = a1;
   }
-  v33 = v13;
-  v38 = 0;
+  v32 = v13;
+  v37 = 0;
   v14 = *(_QWORD *)a2;
   if ( *(_QWORD *)a2 )
   {
 LABEL_14:
     v15 = (_QWORD *)(a1 + 40);
-    v34 = a1 + 40;
+    v33 = a1 + 40;
     *(_QWORD *)(a1 + 40) = v14;
     v16 = (ULONG_PTR *)(a1 + 56);
-    v35 = a1 + 56;
+    v34 = a1 + 56;
     *(_QWORD *)(a1 + 56) = v14;
     *(_QWORD *)(a1 + 48) = v14 - (unsigned int)KeKernelStackSize;
     if ( (_BYTE)KiKernelCetEnabled )
     {
-      v22 = *(_DWORD *)(a1 + 116);
-      *(_DWORD *)(a1 + 116) = v22 | 0x400000;
-      v23 = *(_DWORD *)(a2 + 60);
-      if ( (v23 & 1) == 0 )
+      v21 = *(_DWORD *)(a1 + 116);
+      *(_DWORD *)(a1 + 116) = v21 | 0x400000;
+      v22 = *(_DWORD *)(a2 + 60);
+      if ( (v22 & 1) == 0 )
       {
-        if ( (v23 & 8) != 0 )
+        if ( (v22 & 8) != 0 )
         {
           v4 = 2;
         }
-        else if ( (v22 & 0x400) != 0 )
+        else if ( (v21 & 0x400) != 0 )
         {
           v4 = 1;
         }
         else
         {
-          v4 = (v22 >> 8) & 1;
+          v4 = (v21 >> 8) & 1;
         }
-        v18 = KiCreateKernelShadowStack(v13, v4, 0, v12, &v32, &v31);
-        if ( v18 < 0 )
+        v17 = KiCreateKernelShadowStack(v13, v4, 0, v12, &v31, &v30);
+        if ( v17 < 0 )
         {
-          v19 = 0LL;
+          v18 = 0LL;
           goto LABEL_21;
         }
-        v37 = 1;
+        v36 = 1;
+        v23 = v30;
+        *(_QWORD *)(a1 + 1032) = v30;
+        *(_QWORD *)(a1 + 1040) = v23 + 8;
         v24 = v31;
-        *(_QWORD *)(a1 + 1032) = v31;
-        *(_QWORD *)(a1 + 1040) = v24 + 8;
-        v25 = v32;
-        *(_QWORD *)(a1 + 1048) = v32;
-        *(_QWORD *)(a1 + 1056) = v4 | *(_DWORD *)(a1 + 1056) & 0xFF8 | (v25 - 12288) & 0xFFFFFFFFFFFFF000uLL;
+        *(_QWORD *)(a1 + 1048) = v31;
+        *(_QWORD *)(a1 + 1056) = v4 | *(_DWORD *)(a1 + 1056) & 0xFF8 | (v24 - 12288) & 0xFFFFFFFFFFFFF000uLL;
       }
     }
     *(_BYTE *)(a1 + 126) = *(_BYTE *)(a1 + 126) & 0x80 | 8;
@@ -207,61 +206,61 @@ LABEL_14:
       }
       if ( *(_QWORD *)(a2 + 64) )
       {
-        KernelStack = MmCreateKernelStack(0x20u, v29, v33);
-        v30 = KernelStack;
+        KernelStack = MmCreateKernelStack(32, v28, v32);
+        v29 = KernelStack;
         if ( !KernelStack )
         {
-          v18 = -1073741670;
-          v19 = 0LL;
+          v17 = -1073741670;
+          v18 = 0LL;
           goto LABEL_30;
         }
-        v27 = (unsigned int)KeDecoupledStateSaveAreaLength;
-        v28 = (void *)(KernelStack - (unsigned int)KeDecoupledStateSaveAreaLength);
-        *(_QWORD *)(a1 + 96) = v28;
+        v26 = (unsigned int)KeDecoupledStateSaveAreaLength;
+        v27 = (void *)(KernelStack - (unsigned int)KeDecoupledStateSaveAreaLength);
+        *(_QWORD *)(a1 + 96) = v27;
         *(_DWORD *)(a1 + 116) |= 0x800000u;
-        memset(v28, 0, v27);
-        v36 = 1;
+        memset(v27, 0, v26);
+        v35 = 1;
       }
     }
     if ( (*(_DWORD *)(a2 + 60) & 4) == 0 )
     {
-      KiInitializeContextThread(a1, a2, v17);
+      KiInitializeContextThread(a1, a2);
     }
-    v18 = 0;
-    v19 = v30;
+    v17 = 0;
+    v18 = v29;
 LABEL_21:
-    if ( v18 >= 0 )
+    if ( v17 >= 0 )
     {
-      return (unsigned int)v18;
+      return (unsigned int)v17;
     }
     goto LABEL_30;
   }
-  v14 = MmCreateKernelStack(8u, v12, v13);
+  v14 = MmCreateKernelStack(8, v12, v13);
   if ( v14 )
   {
-    v38 = 1;
-    v13 = v33;
+    v37 = 1;
+    v13 = v32;
     goto LABEL_14;
   }
-  v18 = -1073741670;
+  v17 = -1073741670;
   v16 = (ULONG_PTR *)(a1 + 56);
   v15 = (_QWORD *)(a1 + 40);
-  v19 = 0LL;
+  v18 = 0LL;
 LABEL_30:
-  if ( v38 )
+  if ( v37 )
   {
     MmDeleteKernelStackEx(*v16, 2, a1);
     *v15 = 0LL;
   }
-  if ( v36 )
+  if ( v35 )
   {
-    MmDeleteKernelStackEx(v19, 8, a1);
+    MmDeleteKernelStackEx(v18, 8, a1);
     *(_QWORD *)(a1 + 96) = 0LL;
   }
-  if ( v37 )
+  if ( v36 )
   {
     KiDeleteKernelShadowStack(*(_QWORD *)(a1 + 1048), v4, 0, *(_QWORD *)(a1 + 1032));
     *(_QWORD *)(a1 + 1032) = 0LL;
   }
-  return (unsigned int)v18;
+  return (unsigned int)v17;
 }

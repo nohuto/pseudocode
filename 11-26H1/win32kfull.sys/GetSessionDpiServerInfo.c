@@ -10,7 +10,7 @@
  *     <none>
  */
 
-__int64 __fastcall GetSessionDpiServerInfo(int a1, int a2, __int64 a3)
+__int64 __fastcall GetSessionDpiServerInfo(__int64 a1, __int64 a2)
 {
-  return *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 21040) + 5096LL;
+  return *(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040) + 5096LL;
 }

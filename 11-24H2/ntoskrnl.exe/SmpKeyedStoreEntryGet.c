@@ -56,7 +56,7 @@ __int64 __fastcall SmpKeyedStoreEntryGet(ULONG_PTR BugCheckParameter2, _QWORD *a
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v13 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v13 = KeAbPreAcquire(BugCheckParameter2, 0LL);
     v14 = v13;
     if ( a3 > 0 )
     {
@@ -300,7 +300,7 @@ LABEL_5:
       ExfReleasePushLockShared(BugCheckParameter2);
     }
     KeAbPostRelease(BugCheckParameter2);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   return v8;
 }

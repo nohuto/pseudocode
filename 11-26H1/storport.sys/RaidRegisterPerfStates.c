@@ -185,7 +185,7 @@ LABEL_31:
     {
       goto LABEL_74;
     }
-    RaidAdapter = GetRaidAdapter(v9, v9, a3, RaidAdapterPerfStateCallback);
+    RaidAdapter = GetRaidAdapter(v9);
   }
   v32 = (a3 >> 7) & 1;
   if ( v13 )

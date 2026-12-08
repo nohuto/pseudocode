@@ -25,20 +25,19 @@ __int64 __fastcall MiFreeContiguousPages(unsigned __int64 a1, unsigned __int64 a
 {
   unsigned __int64 v3; // r14
   unsigned __int64 v4; // rbx
-  unsigned __int64 v5; // rsi
+  __int64 v5; // rsi
   unsigned __int64 v6; // r12
   __int64 v7; // rdi
   unsigned __int8 v8; // al
   __int16 v9; // cx
   unsigned __int64 v10; // r15
-  __int64 v11; // r8
-  __int64 SchedulerAssist; // r9
   __int64 result; // rax
-  struct _KPRCB *v14; // r8
+  struct _KPRCB *v12; // r8
   __int64 CachedResidentAvailable; // rdx
-  bool v16; // zf
-  unsigned int v17; // edx
+  bool v14; // zf
+  unsigned int v15; // edx
   struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *SchedulerAssist; // r9
 
   v3 = a1;
   v4 = 0LL;
@@ -82,12 +81,11 @@ __int64 __fastcall MiFreeContiguousPages(unsigned __int64 a1, unsigned __int64 a
           && (unsigned __int8)result >= 2u )
         {
           CurrentPrcb = KeGetCurrentPrcb();
-          SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
+          SchedulerAssist = CurrentPrcb->SchedulerAssist;
           result = ~(unsigned __int16)(-1LL << ((unsigned __int8)v10 + 1));
-          v16 = ((unsigned int)result & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-          v11 = (unsigned int)result & *(_DWORD *)(SchedulerAssist + 20);
-          *(_DWORD *)(SchedulerAssist + 20) = v11;
-          if ( v16 )
+          v14 = ((unsigned int)result & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= result;
+          if ( v14 )
           {
             result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
           }
@@ -104,7 +102,7 @@ __int64 __fastcall MiFreeContiguousPages(unsigned __int64 a1, unsigned __int64 a
       {
         v5 = *(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(v7 + 40) >> 43) & 0x3FFLL));
       }
-      result = MiFreeLargePageMemory(v3, v17, 6u);
+      result = MiFreeLargePageMemory(v3, v15, 6u);
       v3 += 512LL;
       v7 += 24576LL;
       a2 -= 512LL;
@@ -113,14 +111,14 @@ __int64 __fastcall MiFreeContiguousPages(unsigned __int64 a1, unsigned __int64 a
   while ( a2 );
   if ( v4 )
   {
-    MiReturnCommit(v5, v4, v11, SchedulerAssist);
+    MiReturnCommit(v5, v4);
     result = (__int64)&MiSystemPartition;
     if ( (_UNKNOWN *)v5 != &MiSystemPartition )
     {
       goto LABEL_40;
     }
-    v14 = KeGetCurrentPrcb();
-    CachedResidentAvailable = (int)v14->CachedResidentAvailable;
+    v12 = KeGetCurrentPrcb();
+    CachedResidentAvailable = (int)v12->CachedResidentAvailable;
     if ( (_DWORD)CachedResidentAvailable == -1 )
     {
       goto LABEL_40;
@@ -132,12 +130,12 @@ __int64 __fastcall MiFreeContiguousPages(unsigned __int64 a1, unsigned __int64 a
         break;
       }
       result = (unsigned int)_InterlockedCompareExchange(
-                               (volatile signed __int32 *)&v14->CachedResidentAvailable,
+                               (volatile signed __int32 *)&v12->CachedResidentAvailable,
                                CachedResidentAvailable + v4,
                                CachedResidentAvailable);
-      v16 = (_DWORD)CachedResidentAvailable == (_DWORD)result;
+      v14 = (_DWORD)CachedResidentAvailable == (_DWORD)result;
       CachedResidentAvailable = (int)result;
-      if ( v16 )
+      if ( v14 )
       {
         return result;
       }
@@ -149,7 +147,7 @@ __int64 __fastcall MiFreeContiguousPages(unsigned __int64 a1, unsigned __int64 a
     if ( (int)CachedResidentAvailable > 192 )
     {
       result = (unsigned int)_InterlockedCompareExchange(
-                               (volatile signed __int32 *)&v14->CachedResidentAvailable,
+                               (volatile signed __int32 *)&v12->CachedResidentAvailable,
                                192,
                                CachedResidentAvailable);
       if ( (_DWORD)CachedResidentAvailable == (_DWORD)result )

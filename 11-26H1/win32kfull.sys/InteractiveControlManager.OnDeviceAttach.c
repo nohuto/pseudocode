@@ -95,7 +95,7 @@ LABEL_13:
           v16 = *((_QWORD *)a2 + 49);
           RIMUnlockExclusive(v16 + 104);
           InteractiveControlDevice::SetBackgroundAccessor(v11, *((struct tagWND **)this + 2), *((_DWORD *)this + 6));
-          InteractiveControlDevice::SetFocus((__int64)v11, *(struct tagWND **)this, *((unsigned int *)this + 2), 1LL);
+          InteractiveControlDevice::SetFocus((__int64)v11, *(struct tagWND **)this, *((_DWORD *)this + 2), 1);
           if ( !*((_DWORD *)this + 2) )
           {
             v17 = InteractiveControlDevice::SetComponentResolution(

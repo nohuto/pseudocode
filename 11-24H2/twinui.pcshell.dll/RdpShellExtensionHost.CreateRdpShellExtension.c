@@ -27,15 +27,12 @@ __int64 __fastcall RdpShellExtensionHost::CreateRdpShellExtension(__int64 a1, _Q
   unsigned int LastError; // ebx
   __int64 *v11; // rdx
   __int64 v12; // rcx
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  const struct _tlgProvider_t *v15; // r9
-  __int64 v16; // r9
-  const char *v17; // r9
-  const WCHAR *v18; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v13; // r9
+  const char *v14; // r9
+  const WCHAR *v15; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   PVOID pv; // [rsp+60h] [rbp+18h] BYREF
-  _TP_WORK *v21; // [rsp+68h] [rbp+20h] BYREF
+  _TP_WORK *v18; // [rsp+68h] [rbp+20h] BYREF
 
   pv = 0LL;
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&pv);
@@ -53,7 +50,7 @@ __int64 __fastcall RdpShellExtensionHost::CreateRdpShellExtension(__int64 a1, _Q
                        (PTP_WORK_CALLBACK)lambda_60eafd7a19afe8909bb8fbc758680c8d_::_lambda_invoker_cdecl_,
                        pv,
                        (PTP_CALLBACK_ENVIRON)(a1 + 104));
-    v21 = ThreadpoolWork;
+    v18 = ThreadpoolWork;
     if ( ThreadpoolWork )
     {
       SubmitThreadpoolWork(ThreadpoolWork);
@@ -78,19 +75,18 @@ __int64 __fastcall RdpShellExtensionHost::CreateRdpShellExtension(__int64 a1, _Q
         }
         std::vector<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_TP_WORK *,void (*)(_TP_WORK *),&public: static void wil::details::DestroyThreadPoolWork<2>::Destroy(_TP_WORK *),wistd::integral_constant<unsigned __int64,0>,_TP_WORK *,_TP_WORK *,0,std::nullptr_t>>>>::push_back(
           a1 + 200,
-          &v21);
-        v15 = RdpShellExtensionHostTelemetry::Provider(v12);
-        if ( *(_DWORD *)v15 > 4u )
+          &v18);
+        if ( *(_DWORD *)RdpShellExtensionHostTelemetry::Provider(v12) > 4u )
         {
-          v18 = (const WCHAR *)std::wstring::c_str(a2, v13, v14, v15);
+          v15 = (const WCHAR *)std::wstring::c_str(a2);
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
-            v16,
+            v13,
             byte_18088CCBB,
             0LL,
-            v16,
-            &v18);
+            v13,
+            &v15);
         }
-        wil::details::unique_storage<wil::details::resource_policy<_TP_WORK *,void (*)(_TP_WORK *),&public: static void wil::details::DestroyThreadPoolWork<2>::Destroy(_TP_WORK *),wistd::integral_constant<unsigned __int64,0>,_TP_WORK *,_TP_WORK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_TP_WORK *,void (*)(_TP_WORK *),&public: static void wil::details::DestroyThreadPoolWork<2>::Destroy(_TP_WORK *),wistd::integral_constant<unsigned __int64,0>,_TP_WORK *,_TP_WORK *,0,std::nullptr_t>>(&v21);
+        wil::details::unique_storage<wil::details::resource_policy<_TP_WORK *,void (*)(_TP_WORK *),&public: static void wil::details::DestroyThreadPoolWork<2>::Destroy(_TP_WORK *),wistd::integral_constant<unsigned __int64,0>,_TP_WORK *,_TP_WORK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_TP_WORK *,void (*)(_TP_WORK *),&public: static void wil::details::DestroyThreadPoolWork<2>::Destroy(_TP_WORK *),wistd::integral_constant<unsigned __int64,0>,_TP_WORK *,_TP_WORK *,0,std::nullptr_t>>(&v18);
         Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&pv);
         result = 0LL;
       }
@@ -100,7 +96,7 @@ __int64 __fastcall RdpShellExtensionHost::CreateRdpShellExtension(__int64 a1, _Q
                                retaddr,
                                (void *)0x9C,
                                (__int64)"pcshell\\twinui\\rdpshellextensionhost\\lib\\rdpshellextensionhost.cpp",
-                               v17);
+                               v14);
       }
     }
     else
@@ -110,7 +106,7 @@ __int64 __fastcall RdpShellExtensionHost::CreateRdpShellExtension(__int64 a1, _Q
                     (void *)0x8F,
                     (__int64)"pcshell\\twinui\\rdpshellextensionhost\\lib\\rdpshellextensionhost.cpp",
                     v9);
-      wil::details::unique_storage<wil::details::resource_policy<_TP_WORK *,void (*)(_TP_WORK *),&public: static void wil::details::DestroyThreadPoolWork<2>::Destroy(_TP_WORK *),wistd::integral_constant<unsigned __int64,0>,_TP_WORK *,_TP_WORK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_TP_WORK *,void (*)(_TP_WORK *),&public: static void wil::details::DestroyThreadPoolWork<2>::Destroy(_TP_WORK *),wistd::integral_constant<unsigned __int64,0>,_TP_WORK *,_TP_WORK *,0,std::nullptr_t>>(&v21);
+      wil::details::unique_storage<wil::details::resource_policy<_TP_WORK *,void (*)(_TP_WORK *),&public: static void wil::details::DestroyThreadPoolWork<2>::Destroy(_TP_WORK *),wistd::integral_constant<unsigned __int64,0>,_TP_WORK *,_TP_WORK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_TP_WORK *,void (*)(_TP_WORK *),&public: static void wil::details::DestroyThreadPoolWork<2>::Destroy(_TP_WORK *),wistd::integral_constant<unsigned __int64,0>,_TP_WORK *,_TP_WORK *,0,std::nullptr_t>>(&v18);
       Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)&pv);
       return LastError;
     }

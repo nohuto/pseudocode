@@ -141,7 +141,7 @@ LABEL_16:
   }
   if ( v15 == 1 )
   {
-    MiReleaseWriteInProgressCharges(v7, v2, 1LL, v7);
+    MiReleaseWriteInProgressCharges(v7, v2, 1);
     goto LABEL_16;
   }
 LABEL_17:

@@ -17,40 +17,37 @@ void __fastcall ExpCenturyDpcRoutine(
         unsigned __int64 SystemArgument1,
         unsigned __int64 SystemArgument2)
 {
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  _QWORD *v11; // rdi
-  __int64 v12; // rdi
-  _DWORD v13[80]; // [rsp+0h] [rbp-158h] BYREF
-  _DWORD *v14; // [rsp+140h] [rbp-18h]
+  _QWORD *v8; // rdi
+  __int64 v9; // rdi
+  _DWORD v10[80]; // [rsp+0h] [rbp-158h] BYREF
+  _DWORD *v11; // [rsp+140h] [rbp-18h]
 
-  v14 = v13;
-  memset(&v13[32], 0, 0x62uLL);
+  v11 = v10;
+  memset(&v10[32], 0, 0x62uLL);
   if ( (__int64)DeferredContext >> 47 != -1 && (__int64)DeferredContext >> 47 != 0 )
   {
-    v13[12] = 0;
+    v10[12] = 0;
     Dpc->Type = 0;
     Dpc->DeferredContext = (PVOID)(SystemArgument2 >> 8);
-    *(_QWORD *)((char *)&v13[54] + 2) = SystemArgument1;
-    *(_QWORD *)((char *)&v13[52] + 2) = __ROL8__(DeferredContext, SystemArgument1);
-    *(_QWORD *)((char *)&v13[34] + 2) = __ROR8__(Dpc, SystemArgument1);
+    *(_QWORD *)((char *)&v10[54] + 2) = SystemArgument1;
+    *(_QWORD *)((char *)&v10[52] + 2) = __ROL8__(DeferredContext, SystemArgument1);
+    *(_QWORD *)((char *)&v10[34] + 2) = __ROR8__(Dpc, SystemArgument1);
     Dpc->SystemArgument1 = (PVOID)((unsigned __int64)Dpc->SystemArgument1 ^ SystemArgument2);
     Dpc->SystemArgument2 = (PVOID)((unsigned __int64)Dpc->SystemArgument2 ^ SystemArgument1);
-    KiCustomAccessRoutine9((unsigned int *)DeferredContext, v8, v9, v10);
+    KiCustomAccessRoutine9((unsigned int *)DeferredContext);
   }
-  v11 = &PspHostSiloGlobals;
+  v8 = &PspHostSiloGlobals;
   if ( DeferredContext )
   {
-    v11 = (_QWORD *)*((_QWORD *)DeferredContext + 186);
+    v8 = (_QWORD *)*((_QWORD *)DeferredContext + 186);
   }
-  v12 = v11[157];
-  if ( _InterlockedIncrement((volatile signed __int32 *)(v12 + 928)) == 1 )
+  v9 = v8[157];
+  if ( _InterlockedIncrement((volatile signed __int32 *)(v9 + 928)) == 1 )
   {
     if ( DeferredContext )
     {
       ObfReferenceObjectWithTag(DeferredContext, 'SpxE');
     }
-    ExQueueWorkItem((PWORK_QUEUE_ITEM)(v12 + 736), DelayedWorkQueue);
+    ExQueueWorkItem((PWORK_QUEUE_ITEM)(v9 + 736), DelayedWorkQueue);
   }
 }

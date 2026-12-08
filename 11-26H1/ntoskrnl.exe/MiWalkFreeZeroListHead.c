@@ -62,14 +62,15 @@ __int64 __fastcall MiWalkFreeZeroListHead(__int64 a1, unsigned __int64 a2, __int
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
         }
         v14 = *(_QWORD *)(a1 - 8LL * (v13 != 0) + 14112);
-        a2 = (v14 + 1) ^ (v14 ^ (v14 + 1)) & 0xFFFFFFFFFFFF0000uLL;
         v16 = v14;
-        v15 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 - 8LL * (v13 != 0) + 14112), a2, v14);
+        v15 = _InterlockedCompareExchange64(
+                (volatile signed __int64 *)(a1 - 8LL * (v13 != 0) + 14112),
+                (v14 + 1) ^ (v14 ^ (v14 + 1)) & 0xFFFFFFFFFFFF0000uLL,
+                v14);
         if ( v16 != v15 )
         {
           do
           {
-            a2 = v15 + 1;
             v17 = v15;
             v15 = _InterlockedCompareExchange64(
                     (volatile signed __int64 *)(a1 - 8LL * (v13 != 0) + 14112),
@@ -79,7 +80,7 @@ __int64 __fastcall MiWalkFreeZeroListHead(__int64 a1, unsigned __int64 a2, __int
           while ( v15 != v17 );
         }
       }
-      if ( MiSafeLockPageAtDpc(v4, a2) != 17 )
+      if ( MiSafeLockPageAtDpc(v4) != 17 )
       {
         v18 = 48 * v4 - 0x220000000000LL;
         if ( (*(_BYTE *)(v18 + 34) & 7) == v8

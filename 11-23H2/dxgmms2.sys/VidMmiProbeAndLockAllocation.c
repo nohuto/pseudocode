@@ -41,42 +41,38 @@ struct _VIDMM_MDL *__fastcall VidMmiProbeAndLockAllocation(
   __int64 v18; // r8
   __int64 v19; // rcx
   __int64 v20; // r8
-  __int64 v22; // r15
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  const wchar_t *v25; // r9
-  PVOID *v26; // r14
-  void *v27[3]; // [rsp+58h] [rbp-60h] BYREF
-  _QWORD *v28; // [rsp+70h] [rbp-48h]
-  int v29; // [rsp+78h] [rbp-40h] BYREF
-  __int64 v30; // [rsp+80h] [rbp-38h]
-  char v31; // [rsp+88h] [rbp-30h]
+  __int64 v22; // rcx
+  __int64 v23; // r8
+  PVOID *v24; // r14
+  void *v25[3]; // [rsp+58h] [rbp-60h] BYREF
+  _QWORD *v26; // [rsp+70h] [rbp-48h]
+  int v27; // [rsp+78h] [rbp-40h] BYREF
+  __int64 v28; // [rsp+80h] [rbp-38h]
+  char v29; // [rsp+88h] [rbp-30h]
 
   v8 = a6;
   if ( !a6 )
   {
     v8 = (struct _VIDMM_LOCAL_ALLOC *)*((_QWORD *)a1 + 11);
   }
-  v27[1] = v8;
+  v25[1] = v8;
   v9 = 0;
   v10 = 0;
   v11 = operator new(0x18uLL, 0x35336956u, POOL_FLAG_PAGED);
   v12 = v11;
-  v27[2] = v11;
-  v28 = v11;
+  v25[2] = v11;
+  v26 = v11;
   if ( !v11 )
   {
     _InterlockedIncrement(&dword_1C0076874);
-    v22 = 1248LL;
     WdLogSingleEntry1(6LL, 1248LL);
-    v25 = L"Failed to allocate memory for MDL descriptio.\n";
 LABEL_14:
-    DxgkLogInternalTriageEvent(v23, 262145LL, v24, (__int64)v25, v22, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v22, 262145LL, v23);
     goto LABEL_15;
   }
   v11[1] = 0LL;
-  v27[0] = 0LL;
-  v13 = VidMmMapViewOfAllocation(v8, a2, a3, v27, 0);
+  v25[0] = 0LL;
+  v13 = VidMmMapViewOfAllocation(v8, a2, a3, v25, 0);
   if ( !v13 )
   {
     if ( bTracingEnabled && (byte_1C0076A41 & 1) != 0 )
@@ -84,9 +80,7 @@ LABEL_14:
       McTemplateK0q_EtwWriteTransfer(v14, &EventPerformanceWarning, v15, 14);
     }
     _InterlockedIncrement(&dword_1C00768A4);
-    v22 = 1263LL;
     WdLogSingleEntry1(6LL, 1263LL);
-    v25 = L"Failed to map a view of allocation";
     goto LABEL_14;
   }
   v9 = 1;
@@ -96,17 +90,15 @@ LABEL_14:
   if ( !Mdl )
   {
     _InterlockedIncrement((volatile signed __int32 *)&gVidMmLowResourceAccumulated);
-    v22 = 1277LL;
     WdLogSingleEntry1(6LL, 1277LL);
-    v25 = L"Failed to allocate memory for Mdl.\n";
     goto LABEL_14;
   }
-  v29 = -1;
-  v30 = 0LL;
+  v27 = -1;
+  v28 = 0LL;
   if ( (qword_1C0076010 & 2) != 0 )
   {
-    v31 = 1;
-    v29 = 8000;
+    v29 = 1;
+    v27 = 8000;
     if ( byte_1C0076A41 < 0 )
     {
       McTemplateK0q_EtwWriteTransfer(v17, &EventProfilerEnter, v18, 8000);
@@ -114,42 +106,42 @@ LABEL_14:
   }
   else
   {
-    v31 = 0;
+    v29 = 0;
   }
-  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v29, 8000LL);
+  DXGETWPROFILER_BASE::PushProfilerEntry();
   MmProbeAndLockPages((PMDL)v12[1], 0, a4);
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v29);
-  if ( v31 && byte_1C0076A41 < 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v27);
+  if ( v29 && byte_1C0076A41 < 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v19, &EventProfilerExit, v20, v29);
+    McTemplateK0q_EtwWriteTransfer(v19, &EventProfilerExit, v20, v27);
   }
   v10 = 1;
   if ( !a5 || VIDMM_SEGMENT::TrackAndValidatePagesOnLock(a5, (struct _VIDMM_MDL *)v12, v20, a1) )
   {
-    VidMmUnmapViewOfAllocation(v8, v27[0]);
+    VidMmUnmapViewOfAllocation(v8, v25[0]);
     return (struct _VIDMM_MDL *)v12;
   }
 LABEL_15:
   if ( v10 )
   {
-    v26 = (PVOID *)(v12 + 1);
+    v24 = (PVOID *)(v12 + 1);
     MmUnlockPages((PMDL)v12[1]);
   }
   else
   {
-    v26 = (PVOID *)(v28 + 1);
+    v24 = (PVOID *)(v26 + 1);
   }
   if ( v12 )
   {
-    if ( *v26 )
+    if ( *v24 )
     {
-      ExFreePoolWithTag(*v26, 0);
+      ExFreePoolWithTag(*v24, 0);
     }
     operator delete(v12);
   }
   if ( v9 )
   {
-    VidMmUnmapViewOfAllocation(v8, v27[0]);
+    VidMmUnmapViewOfAllocation(v8, v25[0]);
   }
   return 0LL;
 }

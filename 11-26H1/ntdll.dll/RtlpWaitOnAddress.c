@@ -89,7 +89,7 @@ __int64 __fastcall RtlpWaitOnAddress(
   }
   if ( (((unsigned __int8)v16 ^ (unsigned __int8)i) & 2) != 0 )
   {
-    RtlpOptimizeWaitOnAddressWaitList((volatile signed __int64 *)v13 + 116, (__int64)p_Address);
+    RtlpOptimizeWaitOnAddressWaitList((volatile signed __int64 *)v13 + 116);
   }
   v18 = a3 - 1;
   if ( v18 )

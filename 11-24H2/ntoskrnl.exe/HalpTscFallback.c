@@ -14,12 +14,8 @@
 __int64 __fastcall HalpTscFallback(ULONG_PTR Argument)
 {
   bool v2; // di
-  LARGE_INTEGER v3; // rdx
-  LARGE_INTEGER v4; // rcx
-  LARGE_INTEGER v5; // r8
-  LARGE_INTEGER v6; // r9
   __int64 result; // rax
-  signed __int32 v8[8]; // [rsp+0h] [rbp-38h] BYREF
+  signed __int32 v4[8]; // [rsp+0h] [rbp-38h] BYREF
   char Buffer; // [rsp+48h] [rbp+10h] BYREF
 
   Buffer = 0;
@@ -39,11 +35,7 @@ __int64 __fastcall HalpTscFallback(ULONG_PTR Argument)
     HalpPerformanceCounter = HalpFallbackPerformanceCounter;
     if ( HalpAlwaysOnCounter )
     {
-      HalpTimerMaximumAllowableDrift = HalpTimerCalculateMaximumAllowableDrift(
-                                         v4.QuadPart,
-                                         v3.QuadPart,
-                                         v5.QuadPart,
-                                         v6.QuadPart);
+      HalpTimerMaximumAllowableDrift = HalpTimerCalculateMaximumAllowableDrift();
     }
     RtlSetSystemGlobalData(GlobalDataIdQpcBypassEnabled, &Buffer, 1u);
     _InterlockedDecrement((volatile signed __int32 *)Argument);
@@ -55,7 +47,7 @@ __int64 __fastcall HalpTscFallback(ULONG_PTR Argument)
       _mm_pause();
     }
     while ( *(_DWORD *)Argument != -1 );
-    _InterlockedOr(v8, 0);
+    _InterlockedOr(v4, 0);
   }
   result = HalCalibratePerformanceCounter((volatile signed __int32 *)(Argument + 4), *(_QWORD *)(Argument + 8));
   if ( v2 )

@@ -295,7 +295,7 @@ LABEL_16:
       ++v28;
     }
 LABEL_38:
-    BitBltSysBmp((__int64)a1, v21, 2u, v28, 1);
+    BitBltSysBmp((__int64)a1, v21, 2, v28, 1);
 LABEL_100:
     v35 = v115;
     goto LABEL_101;
@@ -519,7 +519,7 @@ LABEL_57:
     v34 = a4 - 2;
   }
   v36 = W32GetUserSessionState(v31, v30);
-  DrawIconEx(a1, v9 + 4, 1u, (__int64)WindowSmIcon, v34, v33, 0, *(_QWORD *)(*(_QWORD *)(v36 + 21056) + 4728LL), 19);
+  DrawIconEx(a1, v9 + 4, 1, (__int64)WindowSmIcon, v34, v33, 0, *(_QWORD *)(*(_QWORD *)(v36 + 21056) + 4728LL), 19);
 LABEL_101:
   if ( v122 )
   {

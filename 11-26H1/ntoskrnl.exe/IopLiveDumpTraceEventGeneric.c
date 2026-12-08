@@ -62,7 +62,7 @@ char __fastcall IopLiveDumpTraceEventGeneric(const wchar_t *a1, unsigned int a2,
       v17[v15 + 1] = 8LL;
     }
     while ( (unsigned int)v9 < 8 );
-    return IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_GENERIC, v10, (__int64)v17);
+    return IopLiveDumpTrace();
   }
   return result;
 }

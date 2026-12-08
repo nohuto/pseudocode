@@ -90,7 +90,7 @@ LABEL_13:
   if ( v23 )
   {
     v22 = *a3;
-    RtlpHpFreeVA(&v23, &v19, 0x8000LL, &v22);
+    RtlpHpFreeVA(&v23, &v19, 0x8000, &v22);
   }
   return v15;
 }

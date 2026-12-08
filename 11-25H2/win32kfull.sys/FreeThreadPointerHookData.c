@@ -6,11 +6,11 @@
  *     <none>
  */
 
-void __fastcall FreeThreadPointerHookData(struct tagTHREADPOINTERDATA *a1)
+void __fastcall FreeThreadPointerHookData(struct tagTHREADPOINTERDATA *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
 
-  UserSessionState = W32GetUserSessionState();
+  UserSessionState = W32GetUserSessionState(a1, a2);
   CTouchProcessor::UnreferenceMsgDataExternal(
     *(_QWORD *)(UserSessionState + 3256),
     *((_QWORD *)a1 + 3),

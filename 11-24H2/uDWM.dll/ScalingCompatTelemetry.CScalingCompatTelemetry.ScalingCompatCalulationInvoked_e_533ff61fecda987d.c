@@ -14,22 +14,20 @@ char __fastcall ScalingCompatTelemetry::CScalingCompatTelemetry::ScalingCompatCa
         int *a3)
 {
   __int64 *v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
   char result; // al
-  __int64 v10; // rcx
-  __int64 v11; // rcx
+  __int64 v8; // rcx
+  __int64 v9; // rcx
 
   v6 = wil::details::static_lazy<ScalingCompatTelemetry::CScalingCompatTelemetry>::get(
          (__int64)a1,
          (void (__cdecl *)())_lambda_7c6f95392d1fa211f578d6d8eb47d107_::_lambda_invoker_cdecl_);
-  result = wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v6, v7, v8);
+  result = wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v6);
   if ( result )
   {
     wil::details::static_lazy<ScalingCompatTelemetry::CScalingCompatTelemetry>::get(
-      v10,
+      v8,
       (void (__cdecl *)())_lambda_7c6f95392d1fa211f578d6d8eb47d107_::_lambda_invoker_cdecl_);
-    return ScalingCompatTelemetry::CScalingCompatTelemetry::ScalingCompatCalulationInvoked_(v11, *a1, *a2, *a3);
+    return ScalingCompatTelemetry::CScalingCompatTelemetry::ScalingCompatCalulationInvoked_(v9, *a1, *a2, *a3);
   }
   return result;
 }

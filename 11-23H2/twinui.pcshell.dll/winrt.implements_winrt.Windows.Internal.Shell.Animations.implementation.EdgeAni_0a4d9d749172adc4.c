@@ -16,8 +16,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::Animations
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::Animations::IEdgeAnimationRelationshipManager>,
-         a1);
+         winrt::impl::guid_v<winrt::Windows::Internal::Shell::Animations::IEdgeAnimationRelationshipManager>);
   v4 = 0LL;
   if ( v2 )
   {

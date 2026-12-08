@@ -16,7 +16,7 @@ bool __fastcall PsIsProcessInAppSilo(__int64 a1)
   v2 = 0;
   if ( ProcessSilo )
   {
-    return !PsIsServerSilo(ProcessSilo, 0LL);
+    return !PsIsServerSilo(ProcessSilo);
   }
   return v2;
 }

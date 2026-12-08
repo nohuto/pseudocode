@@ -253,16 +253,14 @@ LABEL_38:
   }
   if ( PteAddress )
   {
-    v28 = MiGetPteAddress(
-            ((v15 & ((unsigned __int64)v9
-                   + v12
-                   + (unsigned int)(*((_DWORD *)v17 + 3)
-                                  + *(_DWORD *)((char *)v17
-                                              + (-(__int64)(*((_DWORD *)v17 + 4) < *((_DWORD *)v17 + 2)) & 0xFFFFFFFFFFFFFFF8uLL)
-                                              + 16))
-                   - 1))
-           + 4095) & 0xFFFFFFFFFFFFF000uLL,
-            v10)
+    v28 = MiGetPteAddress(((v15 & ((unsigned __int64)v9
+                                 + v12
+                                 + (unsigned int)(*((_DWORD *)v17 + 3)
+                                                + *(_DWORD *)((char *)v17
+                                                            + (-(__int64)(*((_DWORD *)v17 + 4) < *((_DWORD *)v17 + 2)) & 0xFFFFFFFFFFFFFFF8uLL)
+                                                            + 16))
+                                 - 1))
+                         + 4095) & 0xFFFFFFFFFFFFF000uLL)
         - 8;
     if ( PteAddress <= v28 )
     {

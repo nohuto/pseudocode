@@ -14,11 +14,10 @@
  *     HalpWheaReadMsrMisc
  */
 
-void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6)
+void __fastcall HalpMcaPopulateErrorData(__int64 a1, int a2, __int64 a3, __int64 a4, __int64 a5, int a6)
 {
   __int64 v6; // rbp
-  unsigned int v9; // r15d
-  char CpuVendor; // dl
+  unsigned __int8 CpuVendor; // dl
   int v12; // eax
   int v13; // eax
   __int64 v14; // rdx
@@ -29,7 +28,6 @@ void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __i
   __int128 v19; // [rsp+38h] [rbp-40h] BYREF
 
   v6 = 0LL;
-  v9 = a2;
   if ( a6 )
   {
     HalpMcaPopulateErrorDataEx(a1, a2, a3, a5, a6 - 1);
@@ -37,7 +35,7 @@ void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __i
   else
   {
     *(_DWORD *)a5 = 4;
-    CpuVendor = HalpGetCpuVendor(a1, a2);
+    CpuVendor = HalpGetCpuVendor();
     if ( CpuVendor == 2 )
     {
       *(_DWORD *)(a5 + 4) = 1;
@@ -55,15 +53,15 @@ void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __i
     *(_DWORD *)(a5 + 16) = a1;
     *(_DWORD *)(a5 + 68) = HalpWheaGetApicId(a1);
     v18 = guard_dispatch_icall_no_overrides(a1, 378LL, 0LL);
-    *(_DWORD *)(a5 + 36) = v9;
+    *(_DWORD *)(a5 + 36) = a2;
     *(_QWORD *)(a5 + 40) = a3;
     if ( (a3 & 0x400000000000000LL) != 0 )
     {
-      *(_QWORD *)(a5 + 48) = HalpWheaReadMsrAddress(a1, v9);
+      *(_QWORD *)(a5 + 48) = HalpWheaReadMsrAddress(a1);
     }
     if ( (a3 & 0x800000000000000LL) != 0 && HalpMcaMiscImplemented )
     {
-      *(_QWORD *)(a5 + 56) = HalpWheaReadMsrMisc(a1, v9);
+      *(_QWORD *)(a5 + 56) = HalpWheaReadMsrMisc(a1);
     }
     v13 = guard_dispatch_icall_no_overrides(a1, 377LL, 0LL);
     v15 = *(unsigned int *)(a5 + 4);
@@ -73,7 +71,7 @@ void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __i
     }
     else if ( (_DWORD)v15 == 2 )
     {
-      HalpReadExtendedMcaRegistersAMD(v15, v9, a1, a5);
+      HalpReadExtendedMcaRegistersAMD(v15, a2, a1, a5);
     }
     v16 = v18;
     if ( (v18 & 4) != 0 )
@@ -92,7 +90,7 @@ void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __i
       {
         *(_QWORD *)(a5 + 28) = *(_QWORD *)(a4 + 360);
       }
-      if ( (unsigned __int8)HalpGetCpuVendor(v15, v14) == 2 )
+      if ( HalpGetCpuVendor() == 2 )
       {
         v6 = guard_dispatch_icall_no_overrides(a1, 377LL, 0LL);
       }

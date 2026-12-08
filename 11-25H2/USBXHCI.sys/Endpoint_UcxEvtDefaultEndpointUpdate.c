@@ -141,7 +141,7 @@ LABEL_7:
   v15 = v14 + ((*(_DWORD *)(v10 + 104) & 4) != 0 ? 128LL : 64LL);
   if ( (*(_QWORD *)(*(_QWORD *)v6 + 744LL) & 0x20000000LL) != 0 )
   {
-    DeviceSpeed = UsbDevice_GetDeviceSpeedEx(*v9, (*(_DWORD *)(v10 + 104) & 4) != 0 ? 0x20 : 0);
+    DeviceSpeed = UsbDevice_GetDeviceSpeedEx(*v9);
     if ( DeviceSpeed )
     {
       v19 = DeviceSpeed - 1;

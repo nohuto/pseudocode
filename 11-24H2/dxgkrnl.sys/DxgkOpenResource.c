@@ -54,7 +54,7 @@ __int64 __fastcall DxgkOpenResource(ULONG64 a1, __int64 a2, __int64 a3)
   {
     v5 = *(_DWORD *)(a1 + 4);
   }
-  v6 = OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCE>(a1, v5, 0LL, 0LL);
+  v6 = OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCE>(a1, v5);
   DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v10);
   if ( v12 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {

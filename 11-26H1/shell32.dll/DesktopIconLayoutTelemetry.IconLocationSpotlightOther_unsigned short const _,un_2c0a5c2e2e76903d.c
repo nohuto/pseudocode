@@ -23,7 +23,7 @@ char __fastcall DesktopIconLayoutTelemetry::IconLocationSpotlightOther<unsigned 
   v4 = DesktopIconLayoutLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL);
     if ( (_BYTE)v4 )
     {
       v7 = *a2;

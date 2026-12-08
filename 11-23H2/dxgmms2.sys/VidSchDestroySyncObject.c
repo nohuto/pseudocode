@@ -103,7 +103,7 @@ LABEL_15:
               {
 LABEL_42:
                 WdLogSingleEntry1(1LL, 1053LL);
-                DxgkLogInternalTriageEvent(v24, 262146LL, v25, (__int64)L"FALSE", 1053LL, 0LL, 0LL, 0LL);
+                DxgkLogInternalTriageEvent(v24, 262146LL, v25);
                 goto LABEL_15;
               }
               if ( (byte_1C0076A41 & 1) == 0 )
@@ -298,14 +298,6 @@ LABEL_52:
     goto LABEL_15;
   }
   WdLogSingleEntry1(1LL, -1073741811LL);
-  DxgkLogInternalTriageEvent(
-    v14,
-    0x40000LL,
-    v15,
-    (__int64)L"NULL pointer in pVidSchSyncObject, returning 0x%I64x",
-    -1073741811LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v14, 0x40000LL, v15);
   return 3221225485LL;
 }

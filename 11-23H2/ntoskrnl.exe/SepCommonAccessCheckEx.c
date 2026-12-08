@@ -58,222 +58,224 @@ bool __fastcall SepCommonAccessCheckEx(
   int *v23; // rax
   _QWORD *ClientToken; // rsi
   __int64 v25; // rcx
-  int v26; // eax
-  int v27; // ebx
-  __int64 v28; // rdx
-  _DWORD *v29; // rbx
-  int v30; // eax
-  char v31; // r14
-  char v32; // cl
-  int v33; // eax
-  _DWORD *v34; // r8
-  char v35; // cl
+  int *v26; // r8
+  int v27; // eax
+  int v28; // ebx
+  __int64 v29; // rdx
+  _DWORD *v30; // rbx
+  int v31; // eax
+  char v32; // r14
+  char v33; // r8
+  char v34; // cl
+  int v35; // eax
+  _DWORD *v36; // r8
+  char v37; // cl
   bool IsOwner; // al
-  int v37; // edx
-  int v38; // r9d
-  bool v39; // cl
-  char v40; // r8
-  unsigned int v41; // edx
-  __int64 v42; // rcx
-  PACCESS_TOKEN v43; // r9
+  int v39; // edx
+  int v40; // r9d
+  bool v41; // cl
+  char v42; // r8
+  unsigned int v43; // edx
+  __int64 v44; // rcx
+  PACCESS_TOKEN v45; // r9
   PACCESS_TOKEN PrimaryToken; // r8
-  char v45; // r13
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v46; // r14
-  int v47; // r14d
-  int v48; // edx
-  char *v49; // r8
-  int v50; // r13d
-  int *v51; // rcx
-  _DWORD *v52; // r8
-  int v53; // edx
-  int *v54; // r8
-  int *v55; // r9
-  int v56; // ecx
-  int v57; // edx
+  char v47; // r13
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v48; // r14
+  int v49; // r14d
+  int v50; // edx
+  char *v51; // r8
+  int v52; // r13d
+  int *v53; // rcx
+  _DWORD *v54; // r8
+  int v55; // edx
+  int *v56; // r8
+  int *v57; // r9
   int v58; // ecx
-  bool v60; // zf
-  bool v61; // r14
-  __int64 v62; // rax
-  __int64 v63; // r8
-  __int16 v64; // ax
-  __int64 v65; // rax
-  __int64 v66; // rax
-  int v67; // ecx
-  int v68; // edx
-  int v69; // r13d
-  __int64 v70; // r9
-  int v71; // ecx
-  int v72; // ecx
-  _QWORD *v73; // rax
-  int v74; // r14d
-  __int64 v75; // rsi
+  int v59; // edx
+  int v60; // ecx
+  bool v62; // zf
+  bool v63; // r14
+  __int64 v64; // rax
+  __int64 v65; // r8
+  __int16 v66; // ax
+  __int64 v67; // rax
+  __int64 v68; // rax
+  int v69; // ecx
+  int v70; // edx
+  int v71; // r13d
+  __int64 v72; // r9
+  int v73; // ecx
+  int v74; // ecx
+  _QWORD *v75; // rax
+  int v76; // r14d
+  __int64 v77; // rsi
   ULONGLONG TokenTrustLevel; // rax
-  __int64 v77; // rax
-  int v78; // ecx
-  __int64 v79; // rcx
-  __int16 v80; // dx
-  __int64 v81; // rax
-  ACL *v82; // rax
+  __int64 v79; // rax
+  int v80; // ecx
+  __int64 v81; // rcx
+  __int16 v82; // dx
+  __int64 v83; // rax
+  ACL *v84; // rax
   _BYTE *ScopedPolicySid; // rax
   int Cap; // eax
-  _RTL_DYNAMIC_HASH_TABLE_ENTRY *v85; // rdx
-  int v86; // r10d
-  int v87; // r9d
-  unsigned int **v88; // rcx
-  unsigned int *v89; // rcx
-  unsigned int v90; // eax
-  _DWORD *v91; // rcx
-  __int64 v92; // r8
+  _RTL_DYNAMIC_HASH_TABLE_ENTRY *v87; // rdx
+  int v88; // r10d
+  int v89; // r9d
+  unsigned int **v90; // rcx
+  unsigned int *v91; // rcx
+  unsigned int v92; // eax
+  _DWORD *v93; // rcx
+  __int64 v94; // r8
   PVOID Pool2; // rax
-  __int64 v94; // rcx
+  __int64 v96; // rcx
   unsigned int Blink_high; // r8d
-  __int64 v96; // r11
-  __int64 v97; // rax
-  char v98; // r13
-  __int64 v99; // rcx
-  PVOID v100; // r8
-  int v101; // eax
-  int v102; // ecx
-  _QWORD *v103; // rax
-  void *v104; // r9
-  __int64 v105; // rdx
-  __int64 v106; // r10
-  int v107; // eax
-  int v108; // ecx
-  _QWORD *v109; // rax
-  void *v110; // r9
-  __int64 v111; // rcx
-  __int64 v112; // rdx
-  __int64 v113; // r8
-  int *v114; // rcx
-  int v115; // r9d
-  int v116; // r10d
-  int v117; // ecx
-  int v118; // edx
-  PACCESS_TOKEN v119; // r9
-  PACCESS_TOKEN v120; // r8
-  char v121; // al
-  int v122; // r8d
-  int v123; // ecx
-  int v124; // edx
+  __int64 v98; // r11
+  __int64 v99; // rax
+  char v100; // r13
+  __int64 v101; // rcx
+  PVOID v102; // r8
+  int v103; // eax
+  int v104; // ecx
+  _QWORD *v105; // rax
+  void *v106; // r9
+  __int64 v107; // rdx
+  __int64 v108; // r10
+  int v109; // eax
+  int v110; // ecx
+  _QWORD *v111; // rax
+  void *v112; // r9
+  __int64 v113; // rcx
+  __int64 v114; // rdx
+  __int64 v115; // r8
+  int *v116; // rcx
+  int v117; // r9d
+  int v118; // r10d
+  int v119; // ecx
+  int v120; // edx
+  PACCESS_TOKEN v121; // r9
+  PACCESS_TOKEN v122; // r8
+  char v123; // al
+  int v124; // r8d
   int v125; // ecx
-  int v126; // eax
+  int v126; // edx
   int v127; // ecx
-  unsigned __int8 *v128; // rdx
-  unsigned int v129; // ecx
-  int v130; // edx
-  PACCESS_TOKEN v131; // r9
-  PACCESS_TOKEN v132; // r8
-  __int64 v133; // rdx
-  int v134; // r9d
-  int v135; // eax
-  __int64 v136; // rdx
-  int v137; // r9d
-  struct _LIST_ENTRY *v138; // rcx
-  int v139; // ecx
+  int v128; // eax
+  int v129; // ecx
+  unsigned __int8 *v130; // rdx
+  unsigned int v131; // ecx
+  int v132; // edx
+  PACCESS_TOKEN v133; // r9
+  PACCESS_TOKEN v134; // r8
+  __int64 v135; // rdx
+  int v136; // r9d
+  int v137; // eax
+  __int64 v138; // rdx
+  int v139; // r9d
   struct _LIST_ENTRY *v140; // rcx
-  int v141; // edx
-  int *v142; // rbx
-  int v143; // esi
+  int v141; // ecx
+  struct _LIST_ENTRY *v142; // rcx
+  int v143; // edx
+  int *v144; // rbx
+  int v145; // esi
   unsigned int i; // r13d
-  int v145; // ecx
-  int v146; // r8d
-  int v147; // eax
-  int v148; // eax
-  int v149; // ecx
-  bool v150; // cl
-  _DWORD *v151; // rax
-  _DWORD *v152; // rax
-  __int64 v153; // r9
-  int v154; // r9d
-  int v155; // r10d
-  int v156; // esi
-  __int64 v157; // rbx
-  char v158; // r14
-  ULONGLONG v159; // rax
+  int v147; // ecx
+  int v148; // r8d
+  int v149; // eax
+  int v150; // eax
+  int v151; // ecx
+  bool v152; // cl
+  _DWORD *v153; // rax
+  _DWORD *v154; // rax
+  __int64 v155; // r9
+  int v156; // r9d
+  int v157; // r10d
+  int v158; // esi
+  __int64 v159; // rbx
+  char v160; // r14
+  ULONGLONG v161; // rax
   struct _LIST_ENTRY *Blink; // rcx
-  _DWORD *v161; // [rsp+38h] [rbp-F8h]
-  _DWORD *v162; // [rsp+38h] [rbp-F8h]
   _DWORD *v163; // [rsp+38h] [rbp-F8h]
-  int v164; // [rsp+40h] [rbp-F0h]
-  int *v165; // [rsp+50h] [rbp-E0h]
-  LUID **v166; // [rsp+58h] [rbp-D8h]
-  int *v167; // [rsp+60h] [rbp-D0h]
-  __int64 v168; // [rsp+68h] [rbp-C8h]
-  int v169; // [rsp+70h] [rbp-C0h]
-  int v170; // [rsp+70h] [rbp-C0h]
-  char v171; // [rsp+78h] [rbp-B8h]
-  bool v173; // [rsp+B1h] [rbp-7Fh] BYREF
-  char v174; // [rsp+B2h] [rbp-7Eh]
-  char v175; // [rsp+B3h] [rbp-7Dh]
-  char v176; // [rsp+B4h] [rbp-7Ch]
-  char v177; // [rsp+B5h] [rbp-7Bh]
-  char v178; // [rsp+B6h] [rbp-7Ah]
-  int v179; // [rsp+B8h] [rbp-78h]
-  int v180; // [rsp+BCh] [rbp-74h]
-  char v181; // [rsp+C0h] [rbp-70h]
-  char v182; // [rsp+C1h] [rbp-6Fh]
-  int v183; // [rsp+C4h] [rbp-6Ch]
-  int v184; // [rsp+C8h] [rbp-68h]
-  int v185; // [rsp+CCh] [rbp-64h]
-  bool v186; // [rsp+D0h] [rbp-60h] BYREF
-  int v187; // [rsp+D4h] [rbp-5Ch]
-  int v188; // [rsp+D8h] [rbp-58h]
-  PVOID v189; // [rsp+E0h] [rbp-50h] BYREF
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v190; // [rsp+E8h] [rbp-48h] BYREF
-  int v191; // [rsp+F0h] [rbp-40h] BYREF
-  int v192; // [rsp+F4h] [rbp-3Ch]
+  _DWORD *v164; // [rsp+38h] [rbp-F8h]
+  _DWORD *v165; // [rsp+38h] [rbp-F8h]
+  int v166; // [rsp+40h] [rbp-F0h]
+  int *v167; // [rsp+50h] [rbp-E0h]
+  LUID **v168; // [rsp+58h] [rbp-D8h]
+  int *v169; // [rsp+60h] [rbp-D0h]
+  __int64 v170; // [rsp+68h] [rbp-C8h]
+  int v171; // [rsp+70h] [rbp-C0h]
+  int v172; // [rsp+70h] [rbp-C0h]
+  char v173; // [rsp+78h] [rbp-B8h]
+  bool v175; // [rsp+B1h] [rbp-7Fh] BYREF
+  char v176; // [rsp+B2h] [rbp-7Eh]
+  char v177; // [rsp+B3h] [rbp-7Dh]
+  char v178; // [rsp+B4h] [rbp-7Ch]
+  char v179; // [rsp+B5h] [rbp-7Bh]
+  char v180; // [rsp+B6h] [rbp-7Ah]
+  int v181; // [rsp+B8h] [rbp-78h]
+  int v182; // [rsp+BCh] [rbp-74h]
+  char v183; // [rsp+C0h] [rbp-70h]
+  char v184; // [rsp+C1h] [rbp-6Fh]
+  int v185; // [rsp+C4h] [rbp-6Ch]
+  int v186; // [rsp+C8h] [rbp-68h]
+  int v187; // [rsp+CCh] [rbp-64h]
+  bool v188; // [rsp+D0h] [rbp-60h] BYREF
+  int v189; // [rsp+D4h] [rbp-5Ch]
+  int v190; // [rsp+D8h] [rbp-58h]
+  PVOID v191; // [rsp+E0h] [rbp-50h] BYREF
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v192; // [rsp+E8h] [rbp-48h] BYREF
+  int v193; // [rsp+F0h] [rbp-40h] BYREF
+  int v194; // [rsp+F4h] [rbp-3Ch]
   PVOID P; // [rsp+F8h] [rbp-38h]
-  int v194; // [rsp+100h] [rbp-30h] BYREF
-  int v195; // [rsp+104h] [rbp-2Ch]
-  __int64 v196; // [rsp+108h] [rbp-28h]
-  int v197; // [rsp+110h] [rbp-20h] BYREF
-  int v198; // [rsp+114h] [rbp-1Ch] BYREF
-  ACL *v199; // [rsp+118h] [rbp-18h]
-  int v200; // [rsp+120h] [rbp-10h] BYREF
+  int v196; // [rsp+100h] [rbp-30h] BYREF
+  int v197; // [rsp+104h] [rbp-2Ch]
+  __int64 v198; // [rsp+108h] [rbp-28h]
+  int v199; // [rsp+110h] [rbp-20h] BYREF
+  int v200; // [rsp+114h] [rbp-1Ch] BYREF
+  ACL *v201; // [rsp+118h] [rbp-18h]
+  int v202; // [rsp+120h] [rbp-10h] BYREF
   PVOID Object; // [rsp+128h] [rbp-8h]
-  int v202; // [rsp+130h] [rbp+0h] BYREF
-  int v203; // [rsp+138h] [rbp+8h] BYREF
-  _DWORD *v204; // [rsp+140h] [rbp+10h]
-  __int128 v205; // [rsp+148h] [rbp+18h] BYREF
-  __int64 v206; // [rsp+158h] [rbp+28h]
+  int v204; // [rsp+130h] [rbp+0h] BYREF
+  int v205; // [rsp+138h] [rbp+8h] BYREF
+  _DWORD *v206; // [rsp+140h] [rbp+10h]
+  __int128 v207; // [rsp+148h] [rbp+18h] BYREF
+  __int64 v208; // [rsp+158h] [rbp+28h]
   _OWORD SecurityDescriptor[2]; // [rsp+160h] [rbp+30h] BYREF
-  __int64 v208; // [rsp+180h] [rbp+50h]
-  _OWORD v209[2]; // [rsp+188h] [rbp+58h] BYREF
-  __int64 v210; // [rsp+1A8h] [rbp+78h]
-  int v211; // [rsp+1B0h] [rbp+80h] BYREF
-  __int128 v212; // [rsp+1B4h] [rbp+84h]
-  __int64 v213; // [rsp+1C4h] [rbp+94h]
-  __int128 v214; // [rsp+1D0h] [rbp+A0h] BYREF
-  __int128 v215; // [rsp+1E0h] [rbp+B0h]
-  __int128 v216; // [rsp+1F0h] [rbp+C0h]
-  _DWORD v217[32]; // [rsp+200h] [rbp+D0h] BYREF
-  _BYTE v218[128]; // [rsp+280h] [rbp+150h] BYREF
-  _BYTE v219[128]; // [rsp+300h] [rbp+1D0h] BYREF
+  __int64 v210; // [rsp+180h] [rbp+50h]
+  _OWORD v211[2]; // [rsp+188h] [rbp+58h] BYREF
+  __int64 v212; // [rsp+1A8h] [rbp+78h]
+  int v213; // [rsp+1B0h] [rbp+80h] BYREF
+  __int128 v214; // [rsp+1B4h] [rbp+84h]
+  __int64 v215; // [rsp+1C4h] [rbp+94h]
+  __int128 v216; // [rsp+1D0h] [rbp+A0h] BYREF
+  __int128 v217; // [rsp+1E0h] [rbp+B0h]
+  __int128 v218; // [rsp+1F0h] [rbp+C0h]
+  _DWORD v219[32]; // [rsp+200h] [rbp+D0h] BYREF
+  _BYTE v220[128]; // [rsp+280h] [rbp+150h] BYREF
+  _BYTE v221[128]; // [rsp+300h] [rbp+1D0h] BYREF
 
-  v213 = 0LL;
-  v199 = 0LL;
-  v197 = 0;
-  v208 = 0LL;
+  v215 = 0LL;
+  v201 = 0LL;
+  v199 = 0;
   v210 = 0LL;
-  v202 = 0;
-  v190 = 0LL;
-  v176 = 0;
-  v189 = 0LL;
-  v205 = 0LL;
-  v194 = 0;
   v212 = 0LL;
-  v173 = 0;
-  memset(SecurityDescriptor, 0, sizeof(SecurityDescriptor));
-  v186 = 0;
-  memset(v209, 0, sizeof(v209));
-  memset(v217, 0, sizeof(v217));
-  memset(v218, 0, sizeof(v218));
-  memset(v219, 0, sizeof(v219));
-  v177 = 0;
+  v204 = 0;
+  v192 = 0LL;
   v178 = 0;
-  v198 = -1;
-  v203 = -1;
+  v191 = 0LL;
+  v207 = 0LL;
+  v196 = 0;
+  v214 = 0LL;
+  v175 = 0;
+  memset(SecurityDescriptor, 0, sizeof(SecurityDescriptor));
+  v188 = 0;
+  memset(v211, 0, sizeof(v211));
+  memset(v219, 0, sizeof(v219));
+  memset(v220, 0, sizeof(v220));
+  memset(v221, 0, sizeof(v221));
+  v179 = 0;
+  v180 = 0;
+  v200 = -1;
+  v205 = -1;
   if ( !a4 )
   {
     return 0;
@@ -300,8 +302,8 @@ bool __fastcall SepCommonAccessCheckEx(
   *v12 = 0;
   **(_DWORD **)(a4 + 16) = -1073741790;
   v14 = *(_QWORD **)(a4 + 32);
-  v191 = 0;
-  v200 = -1073741790;
+  v193 = 0;
+  v202 = -1073741790;
   if ( v14 )
   {
     *v14 = 0LL;
@@ -310,8 +312,8 @@ bool __fastcall SepCommonAccessCheckEx(
   AuthzBasepSetAccessReasons(v15, 0, 0, *(_QWORD *)(a4 + 24), 1);
   if ( a6 == (_BYTE)v16 )
   {
-    v71 = *(_DWORD *)(a3 + 16);
-    if ( (v71 & 0x2000000) != 0 )
+    v73 = *(_DWORD *)(a3 + 16);
+    if ( (v73 & 0x2000000) != 0 )
     {
       **(_DWORD **)(a4 + 8) = *(_DWORD *)(*(_QWORD *)(a3 + 32) + 12LL);
       **(_DWORD **)(a4 + 8) |= *(_DWORD *)(a3 + 16) & 0xFDFFFFFF;
@@ -319,7 +321,7 @@ bool __fastcall SepCommonAccessCheckEx(
     }
     else
     {
-      **(_DWORD **)(a4 + 8) = *(_DWORD *)(a3 + 20) | v71;
+      **(_DWORD **)(a4 + 8) = *(_DWORD *)(a3 + 20) | v73;
     }
     **(_DWORD **)(a4 + 16) = 0;
     return 1;
@@ -336,15 +338,15 @@ bool __fastcall SepCommonAccessCheckEx(
   }
   if ( *(_DWORD *)(a3 + 16) == (_DWORD)v16 )
   {
-    v72 = *(_DWORD *)(a3 + 20);
-    if ( v72 )
+    v74 = *(_DWORD *)(a3 + 20);
+    if ( v74 )
     {
-      **(_DWORD **)(a4 + 8) = v72;
+      **(_DWORD **)(a4 + 8) = v74;
       **(_DWORD **)(a4 + 16) = 0;
-      v73 = *(_QWORD **)(a4 + 32);
-      if ( v73 )
+      v75 = *(_QWORD **)(a4 + 32);
+      if ( v75 )
       {
-        *v73 = 0LL;
+        *v75 = 0LL;
       }
       return 1;
     }
@@ -369,7 +371,7 @@ LABEL_106:
                              0LL,
                              0LL,
                              0,
-                             &v198);
+                             &v200);
   v20 = *(int **)(a4 + 16);
   if ( *v20 < 0 )
   {
@@ -380,8 +382,8 @@ LABEL_106:
     return 0;
   }
   v21 = -1073741790;
-  v22 = v198;
-  if ( (v198 & *(_DWORD *)(a3 + 16) & 0xFDFFFFFF) == (*(_DWORD *)(a3 + 16) & 0xFDFFFFFF) )
+  v22 = v200;
+  if ( (v200 & *(_DWORD *)(a3 + 16) & 0xFDFFFFFF) == (*(_DWORD *)(a3 + 16) & 0xFDFFFFFF) )
   {
     v21 = 0;
   }
@@ -395,10 +397,10 @@ LABEL_106:
     {
       Object = SubjectContext->PrimaryToken;
     }
-    v74 = *(_DWORD *)(a3 + 20) | *(_DWORD *)(a3 + 16);
-    v75 = *(_QWORD *)(a3 + 8);
+    v76 = *(_DWORD *)(a3 + 20) | *(_DWORD *)(a3 + 16);
+    v77 = *(_QWORD *)(a3 + 8);
     TokenTrustLevel = SepLocateTokenTrustLevel((__int64 *)SubjectContext);
-    SeLogAccessFailure((char *)Object, 0LL, 0LL, TokenTrustLevel, *(_QWORD *)(v75 + 8), v74, 0);
+    SeLogAccessFailure((char *)Object, 0LL, 0LL, TokenTrustLevel, *(_QWORD *)(v77 + 8), v76, 0);
     if ( !a2 )
     {
       SeUnlockSubjectContext(SubjectContext);
@@ -414,19 +416,19 @@ LABEL_106:
   Object = ClientToken;
   if ( (*(_DWORD *)(v25 + 4) & 4) == 0 )
   {
-    **(_DWORD **)(a4 + 16) = SepFilterCheck(*(_QWORD *)(v25 + 8), &v189, (__int64)ClientToken, 0, &v203);
-    v20 = *(int **)(a4 + 16);
-    if ( *v20 < 0 )
+    **(_DWORD **)(a4 + 16) = SepFilterCheck(*(_QWORD *)(v25 + 8), &v191, (__int64)ClientToken, 0, &v205);
+    v26 = *(int **)(a4 + 16);
+    if ( *v26 < 0 )
     {
       goto LABEL_124;
     }
-    v26 = -1073741790;
-    v27 = v203;
-    if ( (v203 & *(_DWORD *)(a3 + 16) & 0xFDFFFFFF) == (*(_DWORD *)(a3 + 16) & 0xFDFFFFFF) )
+    v27 = -1073741790;
+    v28 = v205;
+    if ( (v205 & *(_DWORD *)(a3 + 16) & 0xFDFFFFFF) == (*(_DWORD *)(a3 + 16) & 0xFDFFFFFF) )
     {
-      v26 = 0;
+      v27 = 0;
     }
-    *v20 = v26;
+    *v26 = v27;
     if ( **(int **)(a4 + 16) < 0 )
     {
       SeLogAccessFailure(
@@ -441,39 +443,39 @@ LABEL_106:
       {
         SeUnlockSubjectContext(SubjectContext);
       }
-      AuthzBasepSetAccessReasons(v15 & v27, 10485760, 0, *(_QWORD *)(a4 + 24), 0);
+      AuthzBasepSetAccessReasons(v15 & v28, 10485760, 0, *(_QWORD *)(a4 + 24), 0);
       return 0;
     }
   }
-  v28 = *(_QWORD *)(a3 + 8);
-  v29 = ClientToken + 25;
-  v30 = *(_DWORD *)(v28 + 4);
-  v31 = v30 & 1;
-  if ( (v30 & 2) != 0 )
+  v29 = *(_QWORD *)(a3 + 8);
+  v30 = ClientToken + 25;
+  v31 = *(_DWORD *)(v29 + 4);
+  v32 = v31 & 1;
+  if ( (v31 & 2) != 0 )
   {
-    v60 = (*v29 & 0x2000) == 0;
-    LOBYTE(v20) = 1;
-    v204 = ClientToken + 25;
-    if ( !v60 )
+    v62 = (*v30 & 0x2000) == 0;
+    v33 = 1;
+    v206 = ClientToken + 25;
+    if ( !v62 )
     {
-      v32 = 1;
+      v34 = 1;
       goto LABEL_38;
     }
   }
   else
   {
-    LOBYTE(v20) = 0;
+    v33 = 0;
   }
-  v32 = 0;
-  v204 = ClientToken + 25;
+  v34 = 0;
+  v206 = ClientToken + 25;
 LABEL_38:
-  v182 = v32;
-  if ( !SepAllowAccessUponLogoff && (*v29 & 0x20) == 0 )
+  v184 = v34;
+  if ( !SepAllowAccessUponLogoff && (*v30 & 0x20) == 0 )
   {
-    v77 = ClientToken[27];
-    if ( v77 )
+    v79 = ClientToken[27];
+    if ( v79 )
     {
-      if ( (*(_DWORD *)(v77 + 32) & 0x20) != 0 )
+      if ( (*(_DWORD *)(v79 + 32) & 0x20) != 0 )
       {
         **(_DWORD **)(a4 + 8) = 0;
         **(_DWORD **)(a4 + 16) = -1073741790;
@@ -486,191 +488,191 @@ LABEL_124:
       }
     }
   }
-  LOBYTE(v192) = 0;
-  if ( !v32 )
+  LOBYTE(v194) = 0;
+  if ( !v34 )
   {
     **(_DWORD **)(a4 + 16) = SepMandatoryIntegrityCheck(
                                *(_DWORD **)(a3 + 32),
-                               *(_QWORD *)(v28 + 8),
-                               (__int64)v20,
+                               *(_QWORD *)(v29 + 8),
+                               v33,
                                (__int64)ClientToken,
                                0,
-                               (__int64)&v205);
+                               (__int64)&v207);
     if ( **(int **)(a4 + 16) < 0 )
     {
       goto LABEL_124;
     }
-    v33 = SepMandatoryToDiscretionary(&v205, *(_DWORD *)(a3 + 16));
-    *v34 = v33;
+    v35 = SepMandatoryToDiscretionary(&v207, *(_DWORD *)(a3 + 16));
+    *v36 = v35;
     if ( **(int **)(a4 + 16) < 0 )
     {
-      if ( (*v29 & 0x4000) == 0 || HIDWORD(v205) > 0x2000 )
+      if ( (*v30 & 0x4000) == 0 || HIDWORD(v207) > 0x2000 )
       {
         if ( !a2 )
         {
           SeUnlockSubjectContext(SubjectContext);
         }
-        AuthzBasepSetAccessReasons(v15 & ~(_DWORD)v205, 3145728, 0, *(_QWORD *)(a4 + 24), 0);
+        AuthzBasepSetAccessReasons(v15 & ~(_DWORD)v207, 3145728, 0, *(_QWORD *)(a4 + 24), 0);
         return 0;
       }
-      LOBYTE(v192) = 1;
+      LOBYTE(v194) = 1;
     }
-    else if ( (*(_DWORD *)(a3 + 16) & 0x2000000) != 0 && (*v29 & 0x4000) != 0 )
+    else if ( (*(_DWORD *)(a3 + 16) & 0x2000000) != 0 && (*v30 & 0x4000) != 0 )
     {
-      v78 = (unsigned __int8)v192;
-      if ( HIDWORD(v205) <= 0x2000 )
+      v80 = (unsigned __int8)v194;
+      if ( HIDWORD(v207) <= 0x2000 )
       {
-        v78 = 1;
+        v80 = 1;
       }
-      v192 = v78;
+      v194 = v80;
     }
   }
   if ( !SepRmEnforceCap )
   {
     goto LABEL_45;
   }
-  v79 = *(_QWORD *)(*(_QWORD *)(a3 + 8) + 8LL);
-  v80 = *(_WORD *)(v79 + 2);
-  if ( (v80 & 0x10) == 0 || KeGetCurrentIrql() >= 2u )
+  v81 = *(_QWORD *)(*(_QWORD *)(a3 + 8) + 8LL);
+  v82 = *(_WORD *)(v81 + 2);
+  if ( (v82 & 0x10) == 0 || KeGetCurrentIrql() >= 2u )
   {
     goto LABEL_45;
   }
-  if ( v80 >= 0 )
+  if ( v82 >= 0 )
   {
-    v82 = *(ACL **)(v79 + 24);
+    v84 = *(ACL **)(v81 + 24);
   }
   else
   {
-    v81 = *(unsigned int *)(v79 + 12);
-    if ( !(_DWORD)v81 )
+    v83 = *(unsigned int *)(v81 + 12);
+    if ( !(_DWORD)v83 )
     {
-      v199 = 0LL;
+      v201 = 0LL;
 LABEL_45:
-      v35 = 0;
+      v37 = 0;
       goto LABEL_46;
     }
-    v82 = (ACL *)(v79 + v81);
+    v84 = (ACL *)(v81 + v83);
   }
-  v199 = v82;
-  if ( !v82 )
+  v201 = v84;
+  if ( !v84 )
   {
     goto LABEL_45;
   }
-  ScopedPolicySid = SepGetScopedPolicySid(v82);
+  ScopedPolicySid = SepGetScopedPolicySid(v84);
   if ( !ScopedPolicySid )
   {
     goto LABEL_45;
   }
-  Cap = SepRmReferenceFindCap(ScopedPolicySid, &v190);
-  v85 = v190;
-  v35 = 1;
+  Cap = SepRmReferenceFindCap(ScopedPolicySid, &v192);
+  v87 = v192;
+  v37 = 1;
   if ( Cap < 0 )
   {
-    v85 = (_RTL_DYNAMIC_HASH_TABLE_ENTRY *)SepRmDefaultCap;
+    v87 = (_RTL_DYNAMIC_HASH_TABLE_ENTRY *)SepRmDefaultCap;
   }
-  v190 = v85;
-  v176 = 1;
+  v192 = v87;
+  v178 = 1;
 LABEL_46:
-  if ( v31 && (*(_DWORD *)(a3 + 16) & 0x2060000) == 0 && !v35 )
+  if ( v32 && (*(_DWORD *)(a3 + 16) & 0x2060000) == 0 && !v37 )
   {
-    v40 = 0;
-    v38 = *(_DWORD *)(a3 + 16);
-    v174 = 0;
+    v42 = 0;
+    v40 = *(_DWORD *)(a3 + 16);
+    v176 = 0;
     goto LABEL_49;
   }
   IsOwner = SepTokenIsOwner(ClientToken, *(_QWORD *)(*(_QWORD *)(a3 + 8) + 8LL));
-  v37 = *(_DWORD *)(a3 + 16);
-  v38 = v37;
-  v174 = IsOwner;
-  v39 = IsOwner;
-  v40 = IsOwner;
+  v39 = *(_DWORD *)(a3 + 16);
+  v40 = v39;
+  v176 = IsOwner;
+  v41 = IsOwner;
+  v42 = IsOwner;
   if ( !IsOwner )
   {
     goto LABEL_48;
   }
-  v174 = IsOwner;
-  if ( (v37 & 0x2060000) == 0 )
+  v176 = IsOwner;
+  if ( (v39 & 0x2060000) == 0 )
   {
     goto LABEL_48;
   }
-  v60 = v31 == 0;
-  v61 = IsOwner;
-  if ( v60 )
+  v62 = v32 == 0;
+  v63 = IsOwner;
+  if ( v62 )
   {
-    v62 = *(_QWORD *)(a3 + 8);
-    v174 = v39;
-    v63 = *(_QWORD *)(v62 + 8);
-    v64 = *(_WORD *)(v63 + 2);
-    if ( (v64 & 4) != 0 )
+    v64 = *(_QWORD *)(a3 + 8);
+    v176 = v41;
+    v65 = *(_QWORD *)(v64 + 8);
+    v66 = *(_WORD *)(v65 + 2);
+    if ( (v66 & 4) != 0 )
     {
-      if ( v64 >= 0 )
+      if ( v66 >= 0 )
       {
-        v66 = *(_QWORD *)(v63 + 32);
-        v174 = v39;
+        v68 = *(_QWORD *)(v65 + 32);
+        v176 = v41;
       }
       else
       {
-        v65 = *(unsigned int *)(v63 + 16);
-        if ( (_DWORD)v65 )
+        v67 = *(unsigned int *)(v65 + 16);
+        if ( (_DWORD)v67 )
         {
-          v66 = v63 + v65;
+          v68 = v65 + v67;
         }
         else
         {
-          v66 = 0LL;
+          v68 = 0LL;
         }
       }
     }
     else
     {
-      v66 = 0LL;
+      v68 = 0LL;
     }
-    v183 = v37;
-    v179 = v37;
-    if ( !RtlpOwnerAcesPresent(0, v66) )
+    v185 = v39;
+    v181 = v39;
+    if ( !RtlpOwnerAcesPresent(0, v68) )
     {
-      v37 = v183;
+      v39 = v185;
       goto LABEL_83;
     }
-    v40 = v174;
-    v38 = v179;
+    v42 = v176;
+    v40 = v181;
 LABEL_48:
-    v35 = v176;
+    v37 = v178;
     goto LABEL_49;
   }
 LABEL_83:
-  v67 = *(_DWORD *)(a3 + 20);
-  v174 = v61;
-  if ( (v37 & 0x2000000) != 0 )
+  v69 = *(_DWORD *)(a3 + 20);
+  v176 = v63;
+  if ( (v39 & 0x2000000) != 0 )
   {
-    v68 = 393216;
-    v69 = 393216;
-    *(_DWORD *)(a3 + 20) = v67 | 0x60000;
+    v70 = 393216;
+    v71 = 393216;
+    *(_DWORD *)(a3 + 20) = v69 | 0x60000;
   }
   else
   {
-    v68 = v37 & 0x60000;
-    v174 = v61;
-    *(_DWORD *)(a3 + 20) = v67 | v68;
-    v69 = v15 & 0x60000;
+    v70 = v39 & 0x60000;
+    v176 = v63;
+    *(_DWORD *)(a3 + 20) = v69 | v70;
+    v71 = v15 & 0x60000;
   }
-  v70 = *(_QWORD *)(a4 + 24);
-  v179 = v68;
-  AuthzBasepSetAccessReasons(v69, 0x400000, 0, v70, 0);
-  v35 = v176;
+  v72 = *(_QWORD *)(a4 + 24);
+  v181 = v70;
+  AuthzBasepSetAccessReasons(v71, 0x400000, 0, v72, 0);
+  v37 = v178;
   *(_DWORD *)(a3 + 16) &= 0xFFF9FFFF;
-  if ( v35 )
+  if ( v37 )
   {
-    v40 = v174;
+    v42 = v176;
   }
   else
   {
-    v174 = v40;
+    v176 = v42;
   }
-  v38 = v179;
+  v40 = v181;
 LABEL_49:
-  v41 = *(_DWORD *)(a3 + 16);
-  if ( !v41 && !v35 && ((*v29 & 0x2000) != 0 || !v38) )
+  v43 = *(_DWORD *)(a3 + 16);
+  if ( !v43 && !v37 && ((*v30 & 0x2000) != 0 || !v40) )
   {
     if ( !a2 )
     {
@@ -680,160 +682,160 @@ LABEL_49:
     **(_DWORD **)(a4 + 16) = 0;
     return 1;
   }
-  v42 = *(_QWORD *)(a3 + 8);
-  v211 = v38;
-  v43 = SubjectContext->ClientToken;
-  v171 = v40;
+  v44 = *(_QWORD *)(a3 + 8);
+  v213 = v40;
+  v45 = SubjectContext->ClientToken;
+  v173 = v42;
   PrimaryToken = SubjectContext->PrimaryToken;
-  LOBYTE(v169) = 0;
-  v168 = *(_QWORD *)(a4 + 24);
-  v167 = *(int **)(a4 + 16);
-  v166 = *(LUID ***)(a4 + 32);
-  v165 = *(int **)(a4 + 8);
-  v164 = *(_DWORD *)(a3 + 20);
-  v161 = *(_DWORD **)(a3 + 32);
-  v212 = 0LL;
-  v213 = 0LL;
-  v45 = SepAccessCheckEx(
-          *(_QWORD *)(v42 + 8),
+  LOBYTE(v171) = 0;
+  v170 = *(_QWORD *)(a4 + 24);
+  v169 = *(int **)(a4 + 16);
+  v168 = *(LUID ***)(a4 + 32);
+  v167 = *(int **)(a4 + 8);
+  v166 = *(_DWORD *)(a3 + 20);
+  v163 = *(_DWORD **)(a3 + 32);
+  v214 = 0LL;
+  v215 = 0LL;
+  v47 = SepAccessCheckEx(
+          *(_QWORD *)(v44 + 8),
           0LL,
           (__int64)PrimaryToken,
-          (__int64)v43,
-          v41,
+          (__int64)v45,
+          v43,
           0LL,
           0,
-          v161,
-          v164,
-          a6,
-          v165,
+          v163,
           v166,
+          a6,
           v167,
           v168,
           v169,
+          v170,
           v171,
+          v173,
           a7,
-          (__int64)&v211,
-          &v189,
-          &v173);
-  v46 = v190;
-  v175 = v45;
-  if ( !SepRmEnforceCap || (v195 = **(_DWORD **)(a4 + 16), v195 < 0) || !v176 )
+          (__int64)&v213,
+          &v191,
+          &v175);
+  v48 = v192;
+  v177 = v47;
+  if ( !SepRmEnforceCap || (v197 = **(_DWORD **)(a4 + 16), v197 < 0) || !v178 )
   {
-    v47 = -1073741790;
+    v49 = -1073741790;
 LABEL_52:
-    if ( v182 || (v48 = *(_DWORD *)(a3 + 16), (v48 & 0x2000000) == 0) )
+    if ( v184 || (v50 = *(_DWORD *)(a3 + 16), (v50 & 0x2000000) == 0) )
     {
-      if ( (_BYTE)v192 && !*(_WORD *)((char *)&v213 + 1) )
+      if ( (_BYTE)v194 && !*(_WORD *)((char *)&v215 + 1) )
       {
-        if ( (*v29 & 0x3000000) != 0x3000000 || DWORD2(v212) )
+        if ( (*v30 & 0x3000000) != 0x3000000 || DWORD2(v214) )
         {
           **(_DWORD **)(a4 + 16) = -1073741790;
           **(_DWORD **)(a4 + 8) = 0;
-          v152 = *(_DWORD **)(a4 + 8);
-          v153 = *(_QWORD *)(a4 + 24);
-          v173 = 0;
-          AuthzBasepSetAccessReasons(~*v152, 3145728, 0, v153, 0);
+          v154 = *(_DWORD **)(a4 + 8);
+          v155 = *(_QWORD *)(a4 + 24);
+          v175 = 0;
+          AuthzBasepSetAccessReasons(~*v154, 3145728, 0, v155, 0);
         }
         else
         {
-          v151 = *(_DWORD **)(a4 + 16);
-          BYTE3(v213) = 1;
-          *v151 = 0;
+          v153 = *(_DWORD **)(a4 + 16);
+          BYTE3(v215) = 1;
+          *v153 = 0;
           **(_DWORD **)(a4 + 8) = *(_DWORD *)(a3 + 16);
-          v173 = 1;
+          v175 = 1;
         }
       }
     }
     else
     {
-      v49 = *(char **)(a4 + 8);
-      v50 = *(_DWORD *)v49;
-      if ( !(_BYTE)v192 || !*(_WORD *)((char *)&v213 + 1) && (*v29 & 0x3000000) != 0x3000000 )
+      v51 = *(char **)(a4 + 8);
+      v52 = *(_DWORD *)v51;
+      if ( !(_BYTE)v194 || !*(_WORD *)((char *)&v215 + 1) && (*v30 & 0x3000000) != 0x3000000 )
       {
-        SepConstrainByMandatory((__int64)&v205, v48, v49, *(char **)(a4 + 16), &v173, 0);
-        AuthzBasepSetAccessReasons(v50 & ~**(_DWORD **)(a4 + 8), 3145728, 0, *(_QWORD *)(a4 + 24), 0);
+        SepConstrainByMandatory((__int64)&v207, v50, v51, *(char **)(a4 + 16), &v175, 0);
+        AuthzBasepSetAccessReasons(v52 & ~**(_DWORD **)(a4 + 8), 3145728, 0, *(_QWORD *)(a4 + 24), 0);
       }
-      v45 = v175;
+      v47 = v177;
     }
     if ( (*(_DWORD *)(a3 + 16) & 0x2000000) != 0 )
     {
-      v51 = *(int **)(a4 + 8);
-      v52 = *(_DWORD **)(a4 + 16);
-      v177 = 0;
-      v53 = *v51;
-      if ( v198 != -1 )
+      v53 = *(int **)(a4 + 8);
+      v54 = *(_DWORD **)(a4 + 16);
+      v179 = 0;
+      v55 = *v53;
+      if ( v200 != -1 )
       {
-        v154 = v198 & v53;
-        if ( (v198 & v53) != v53 )
+        v156 = v200 & v55;
+        if ( (v200 & v55) != v55 )
         {
-          v177 = 1;
-          *v51 = v154;
-          if ( v154 )
+          v179 = 1;
+          *v53 = v156;
+          if ( v156 )
           {
-            *v52 = 0;
-            v173 = 1;
+            *v54 = 0;
+            v175 = 1;
           }
           else
           {
-            *v52 = -1073741790;
-            v173 = 0;
+            *v54 = -1073741790;
+            v175 = 0;
           }
         }
       }
-      AuthzBasepSetAccessReasons(v53 & ~**(_DWORD **)(a4 + 8), 9437184, 0, *(_QWORD *)(a4 + 24), 0);
-      v54 = *(int **)(a4 + 8);
-      v55 = *(int **)(a4 + 16);
-      v56 = *(_DWORD *)(a3 + 16);
-      v57 = *v54;
-      v178 = 0;
-      if ( v203 != -1 )
+      AuthzBasepSetAccessReasons(v55 & ~**(_DWORD **)(a4 + 8), 9437184, 0, *(_QWORD *)(a4 + 24), 0);
+      v56 = *(int **)(a4 + 8);
+      v57 = *(int **)(a4 + 16);
+      v58 = *(_DWORD *)(a3 + 16);
+      v59 = *v56;
+      v180 = 0;
+      if ( v205 != -1 )
       {
-        v155 = v203 & v57;
-        if ( (v203 & v57) != v57 )
+        v157 = v205 & v59;
+        if ( (v205 & v59) != v59 )
         {
-          v178 = 1;
-          *v54 = v155;
-          if ( (v56 & 0x2000000) != 0 )
+          v180 = 1;
+          *v56 = v157;
+          if ( (v58 & 0x2000000) != 0 )
           {
-            if ( v155 )
+            if ( v157 )
             {
-              v47 = 0;
+              v49 = 0;
             }
-            *v55 = v47;
-            v173 = v155 != 0;
+            *v57 = v49;
+            v175 = v157 != 0;
           }
           else
           {
-            *v55 = -1073741790;
-            v173 = *v54 != 0;
+            *v57 = -1073741790;
+            v175 = *v56 != 0;
           }
         }
       }
-      AuthzBasepSetAccessReasons(v57 & ~**(_DWORD **)(a4 + 8), 10485760, 0, *(_QWORD *)(a4 + 24), 0);
+      AuthzBasepSetAccessReasons(v59 & ~**(_DWORD **)(a4 + 8), 10485760, 0, *(_QWORD *)(a4 + 24), 0);
     }
     if ( ClientToken )
     {
-      if ( v177 || v178 || (v58 = DWORD2(v212)) == 0 && (*v29 & 0x4000) != 0 && (**(int **)(a4 + 16) < 0 || BYTE3(v213)) )
+      if ( v179 || v180 || (v60 = DWORD2(v214)) == 0 && (*v30 & 0x4000) != 0 && (**(int **)(a4 + 16) < 0 || BYTE3(v215)) )
       {
-        v156 = *(_DWORD *)(a3 + 20) | *(_DWORD *)(a3 + 16);
-        v157 = *(_QWORD *)(a3 + 8);
-        v158 = **(_DWORD **)(a4 + 16) >= 0;
-        v159 = SepLocateTokenTrustLevel((__int64 *)SubjectContext);
-        SeLogAccessFailure((char *)Object, 0LL, 0LL, v159, *(_QWORD *)(v157 + 8), v156, v158);
-        v58 = DWORD2(v212);
-        v29 = v204;
+        v158 = *(_DWORD *)(a3 + 20) | *(_DWORD *)(a3 + 16);
+        v159 = *(_QWORD *)(a3 + 8);
+        v160 = **(_DWORD **)(a4 + 16) >= 0;
+        v161 = SepLocateTokenTrustLevel((__int64 *)SubjectContext);
+        SeLogAccessFailure((char *)Object, 0LL, 0LL, v161, *(_QWORD *)(v159 + 8), v158, v160);
+        v60 = DWORD2(v214);
+        v30 = v206;
       }
       if ( **(int **)(a4 + 16) < 0
-        && !v58
-        && (*v29 & 0x4000) != 0
-        && SepLpacCausedAccessFailure((__int64)&v211, *(_DWORD *)(a3 + 16)) )
+        && !v60
+        && (*v30 & 0x4000) != 0
+        && SepLpacCausedAccessFailure((__int64)&v213, *(_DWORD *)(a3 + 16)) )
       {
         SepLogLpacAccessFailure();
       }
     }
-    if ( v176 )
+    if ( v178 )
     {
-      Blink = v190[1].Linkage.Blink;
+      Blink = v192[1].Linkage.Blink;
       if ( Blink )
       {
         SepRmDereferenceCapTable((__int64)Blink);
@@ -843,53 +845,53 @@ LABEL_52:
     {
       SeUnlockSubjectContext(SubjectContext);
     }
-    SepFreeResourceInfo(v189);
-    return v45 && v173;
+    SepFreeResourceInfo(v191);
+    return v47 && v175;
   }
-  v86 = **(_DWORD **)(a4 + 8);
+  v88 = **(_DWORD **)(a4 + 8);
   P = 0LL;
-  v87 = 0;
-  LOBYTE(v187) = 0;
-  v183 = 0;
-  v88 = *(unsigned int ***)(a4 + 32);
-  v185 = v86;
-  v179 = v86;
-  if ( v88 )
+  v89 = 0;
+  LOBYTE(v189) = 0;
+  v185 = 0;
+  v90 = *(unsigned int ***)(a4 + 32);
+  v187 = v88;
+  v181 = v88;
+  if ( v90 )
   {
-    v89 = *v88;
-    if ( v89 )
+    v91 = *v90;
+    if ( v91 )
     {
-      v90 = *v89;
-      if ( *v89 )
+      v92 = *v91;
+      if ( *v91 )
       {
-        v91 = v89 + 3;
-        v92 = v90;
+        v93 = v91 + 3;
+        v94 = v92;
         do
         {
-          if ( (int)v91[1] < 0 )
+          if ( (int)v93[1] < 0 )
           {
-            if ( *(v91 - 1) == SeSecurityPrivilege.LowPart && *v91 == SeSecurityPrivilege.HighPart )
+            if ( *(v93 - 1) == SeSecurityPrivilege.LowPart && *v93 == SeSecurityPrivilege.HighPart )
             {
-              v87 |= 0x1000000u;
+              v89 |= 0x1000000u;
             }
-            else if ( *(_QWORD *)(v91 - 1) == SeTakeOwnershipPrivilege || *(_QWORD *)(v91 - 1) == SeRelabelPrivilege )
+            else if ( *(_QWORD *)(v93 - 1) == SeTakeOwnershipPrivilege || *(_QWORD *)(v93 - 1) == SeRelabelPrivilege )
             {
-              v87 |= 0x80000u;
+              v89 |= 0x80000u;
             }
           }
-          v91 += 3;
-          --v92;
+          v93 += 3;
+          --v94;
         }
-        while ( v92 );
-        v183 = v87;
+        while ( v94 );
+        v185 = v89;
       }
     }
   }
-  v188 = v86;
-  v181 = SepAdtAuditThisEventWithContext(0x82u, 1, 1, SubjectContext);
-  if ( v181 )
+  v190 = v88;
+  v183 = SepAdtAuditThisEventWithContext(0x82u, 1, 1, SubjectContext);
+  if ( v183 )
   {
-    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8LL * HIDWORD(v46[2].Linkage.Blink), 'ASeS');
+    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8LL * HIDWORD(v48[2].Linkage.Blink), 'ASeS');
     P = Pool2;
     if ( !Pool2 )
     {
@@ -897,158 +899,158 @@ LABEL_52:
       {
         SeUnlockSubjectContext(SubjectContext);
       }
-      v94 = (__int64)v46[1].Linkage.Blink;
-      if ( v94 )
+      v96 = (__int64)v48[1].Linkage.Blink;
+      if ( v96 )
       {
-        SepRmDereferenceCapTable(v94);
+        SepRmDereferenceCapTable(v96);
       }
       **(_DWORD **)(a4 + 8) = 0;
       **(_DWORD **)(a4 + 16) = -1073741801;
-      SepFreeResourceInfo(v189);
+      SepFreeResourceInfo(v191);
       return 0;
     }
-    memset(Pool2, 0, 8LL * HIDWORD(v46[2].Linkage.Blink));
+    memset(Pool2, 0, 8LL * HIDWORD(v48[2].Linkage.Blink));
   }
-  Blink_high = HIDWORD(v46[2].Linkage.Blink);
-  v96 = 0LL;
-  v97 = 0LL;
-  v47 = -1073741790;
-  v184 = 0;
-  v180 = Blink_high;
+  Blink_high = HIDWORD(v48[2].Linkage.Blink);
+  v98 = 0LL;
+  v99 = 0LL;
+  v49 = -1073741790;
+  v186 = 0;
+  v182 = Blink_high;
   if ( !Blink_high )
   {
-    v115 = v179;
-    v116 = v179;
-    v114 = (int *)P;
+    v117 = v181;
+    v118 = v181;
+    v116 = (int *)P;
 LABEL_248:
-    if ( v181 )
+    if ( v183 )
     {
-      if ( v115 != v116 )
+      if ( v117 != v118 )
       {
-        v141 = v116 & (v116 ^ v115);
-        v188 = v141;
+        v143 = v118 & (v118 ^ v117);
+        v190 = v143;
         if ( Blink_high )
         {
-          v142 = v114;
-          v143 = v115 & (v116 ^ v115);
+          v144 = v116;
+          v145 = v117 & (v118 ^ v117);
           for ( i = 0; i < Blink_high; ++i )
           {
-            if ( !v143 && !v141 )
+            if ( !v145 && !v143 )
             {
               break;
             }
-            if ( *((_BYTE *)v142 + 4) )
+            if ( *((_BYTE *)v144 + 4) )
             {
-              v145 = *v142;
-              v146 = i << 24;
-              v147 = v141 ^ *v142;
-              v184 = *v142;
-              v148 = v141 & v147;
-              v187 = v148;
-              if ( v148 )
+              v147 = *v144;
+              v148 = i << 24;
+              v149 = v143 ^ *v144;
+              v186 = *v144;
+              v150 = v143 & v149;
+              v189 = v150;
+              if ( v150 )
               {
-                AuthzBasepSetAccessReasons(v148, 0x80000000, v146, (__int64)v218, 0);
-                v148 = v187;
-                v145 = v184;
-                v141 = v188;
+                AuthzBasepSetAccessReasons(v150, 0x80000000, v148, (__int64)v220, 0);
+                v150 = v189;
+                v147 = v186;
+                v143 = v190;
               }
-              v149 = v143 & v145;
-              v188 = ~v148 & v141;
-              v184 = v149;
-              if ( v149 )
+              v151 = v145 & v147;
+              v190 = ~v150 & v143;
+              v186 = v151;
+              if ( v151 )
               {
-                AuthzBasepSetAccessReasons(v149, 0x80000000, v146, (__int64)v218, 0);
-                v149 = v184;
+                AuthzBasepSetAccessReasons(v151, 0x80000000, v148, (__int64)v220, 0);
+                v151 = v186;
               }
-              v143 &= ~v149;
-              AuthzBasepMergeAccessReasons(v217, (__int64)v218, -16777216);
-              v141 = v188;
-              Blink_high = v180;
+              v145 &= ~v151;
+              AuthzBasepMergeAccessReasons(v219, (__int64)v220, -16777216);
+              v143 = v190;
+              Blink_high = v182;
             }
-            v142 += 2;
+            v144 += 2;
           }
           ClientToken = Object;
-          v29 = v204;
-          v45 = v175;
-          v114 = (int *)P;
-          v116 = v185;
+          v30 = v206;
+          v47 = v177;
+          v116 = (int *)P;
+          v118 = v187;
         }
       }
     }
-    if ( v114 )
+    if ( v116 )
     {
-      ExFreePoolWithTag(v114, 0);
-      v116 = v185;
+      ExFreePoolWithTag(v116, 0);
+      v118 = v187;
     }
-    **(_DWORD **)(a4 + 16) = v195;
-    **(_DWORD **)(a4 + 8) &= v116;
-    v150 = v173;
+    **(_DWORD **)(a4 + 16) = v197;
+    **(_DWORD **)(a4 + 8) &= v118;
+    v152 = v175;
     if ( **(int **)(a4 + 16) < 0 )
     {
-      v150 = 0;
+      v152 = 0;
     }
-    v173 = v150;
-    AuthzBasepMergeAccessReasons(*(_DWORD **)(a4 + 24), (__int64)v217, 0);
-    AuthzBasepMergeAccessReasons(*(_DWORD **)(a4 + 24), (__int64)v217, -16777216);
+    v175 = v152;
+    AuthzBasepMergeAccessReasons(*(_DWORD **)(a4 + 24), (__int64)v219, 0);
+    AuthzBasepMergeAccessReasons(*(_DWORD **)(a4 + 24), (__int64)v219, -16777216);
     goto LABEL_52;
   }
-  v98 = v174;
+  v100 = v176;
   while ( 1 )
   {
-    v214 = 0LL;
-    v206 = v97;
-    v215 = 0LL;
     v216 = 0LL;
-    v99 = *(&v190[2].Signature + v97);
-    v196 = v99;
-    if ( *(_QWORD *)(v99 + 24) )
+    v208 = v99;
+    v217 = 0LL;
+    v218 = 0LL;
+    v101 = *(&v192[2].Signature + v99);
+    v198 = v101;
+    if ( *(_QWORD *)(v101 + 24) )
     {
-      v100 = v189;
-      if ( !v189 )
+      v102 = v191;
+      if ( !v191 )
       {
-        v101 = AuthzBasepInitializeResourceClaimsFromSacl((__int64)v199, (__int64)&v189);
-        v100 = v189;
-        v102 = (unsigned __int8)v187;
-        if ( v101 < 0 )
+        v103 = AuthzBasepInitializeResourceClaimsFromSacl((__int64)v201, (__int64)&v191);
+        v102 = v191;
+        v104 = (unsigned __int8)v189;
+        if ( v103 < 0 )
         {
-          v102 = 1;
+          v104 = 1;
         }
-        v96 = 0LL;
-        v187 = v102;
-        v99 = v196;
+        v98 = 0LL;
+        v189 = v104;
+        v101 = v198;
       }
-      v103 = (_QWORD *)ClientToken[137];
-      if ( v103 )
+      v105 = (_QWORD *)ClientToken[137];
+      if ( v105 )
       {
-        v104 = (void *)v103[72];
-        v105 = v103[74];
-        v106 = v103[73];
-        v96 = v103[75];
+        v106 = (void *)v105[72];
+        v107 = v105[74];
+        v108 = v105[73];
+        v98 = v105[75];
       }
       else
       {
-        v104 = 0LL;
-        v105 = 0LL;
         v106 = 0LL;
+        v107 = 0LL;
+        v108 = 0LL;
       }
-      v107 = AuthzBasepEvaluateAceCondition(
+      v109 = AuthzBasepEvaluateAceCondition(
                (__int64)ClientToken,
                ClientToken[97],
-               v100,
-               v104,
-               v105,
+               v102,
                v106,
-               v96,
-               *(_DWORD **)(v99 + 24),
-               *(_DWORD *)(v99 + 16),
+               v107,
+               v108,
+               v98,
+               *(_DWORD **)(v101 + 24),
+               *(_DWORD *)(v101 + 16),
                1,
                0,
-               &v194);
-      v108 = v194;
-      v180 = v107;
-      if ( v194 != 1 )
+               &v196);
+      v110 = v196;
+      v182 = v109;
+      if ( v196 != 1 )
       {
-        if ( v107 < 0 )
+        if ( v109 < 0 )
         {
           if ( !a2 )
           {
@@ -1056,48 +1058,48 @@ LABEL_230:
             SeUnlockSubjectContext(SubjectContext);
           }
 LABEL_231:
-          v138 = v190[1].Linkage.Blink;
-          if ( v138 )
+          v140 = v192[1].Linkage.Blink;
+          if ( v140 )
           {
 LABEL_238:
-            SepRmDereferenceCapTable((__int64)v138);
+            SepRmDereferenceCapTable((__int64)v140);
           }
 LABEL_239:
           **(_DWORD **)(a4 + 8) = 0;
-          v139 = v180;
+          v141 = v182;
           goto LABEL_241;
         }
-        if ( (*v29 & 0x10) != 0 )
+        if ( (*v30 & 0x10) != 0 )
         {
-          v109 = (_QWORD *)ClientToken[137];
-          if ( v109 )
+          v111 = (_QWORD *)ClientToken[137];
+          if ( v111 )
           {
-            v110 = (void *)v109[72];
-            v111 = v109[74];
-            v112 = v109[73];
-            v113 = v109[75];
+            v112 = (void *)v111[72];
+            v113 = v111[74];
+            v114 = v111[73];
+            v115 = v111[75];
           }
           else
           {
-            v110 = 0LL;
-            v111 = 0LL;
             v112 = 0LL;
             v113 = 0LL;
+            v114 = 0LL;
+            v115 = 0LL;
           }
-          v180 = AuthzBasepEvaluateAceCondition(
+          v182 = AuthzBasepEvaluateAceCondition(
                    (__int64)ClientToken,
                    ClientToken[97],
-                   v189,
-                   v110,
-                   v111,
+                   v191,
                    v112,
                    v113,
-                   *(_DWORD **)(v196 + 24),
-                   *(_DWORD *)(v196 + 16),
+                   v114,
+                   v115,
+                   *(_DWORD **)(v198 + 24),
+                   *(_DWORD *)(v198 + 16),
                    1,
                    1,
-                   &v194);
-          if ( v180 < 0 )
+                   &v196);
+          if ( v182 < 0 )
           {
             if ( !a2 )
             {
@@ -1105,184 +1107,184 @@ LABEL_239:
             }
             goto LABEL_231;
           }
-          v108 = v194;
+          v110 = v196;
         }
-        if ( !(_BYTE)v187 && v108 != 1 )
+        if ( !(_BYTE)v189 && v110 != 1 )
         {
-          v114 = (int *)P;
-          v115 = v179;
+          v116 = (int *)P;
+          v117 = v181;
           goto LABEL_202;
         }
       }
-      v99 = v196;
+      v101 = v198;
     }
-    v195 = SepBuildCapeSecurityDescriptor(SecurityDescriptor, *(unsigned __int8 **)(v99 + 32), v199);
-    if ( v195 < 0 )
+    v197 = SepBuildCapeSecurityDescriptor(SecurityDescriptor, *(unsigned __int8 **)(v101 + 32), v201);
+    if ( v197 < 0 )
     {
       break;
     }
-    v117 = *(_DWORD *)(a3 + 16);
-    if ( (*(_DWORD *)(v196 + 48) & 1) != 0 )
+    v119 = *(_DWORD *)(a3 + 16);
+    if ( (*(_DWORD *)(v198 + 48) & 1) != 0 )
     {
-      if ( (v117 & 0x2000000) == 0 )
+      if ( (v119 & 0x2000000) == 0 )
       {
-        v117 |= *(_DWORD *)(a3 + 20);
+        v119 |= *(_DWORD *)(a3 + 20);
       }
-      v118 = 0;
+      v120 = 0;
     }
     else
     {
-      v118 = *(_DWORD *)(a3 + 20);
+      v120 = *(_DWORD *)(a3 + 20);
     }
-    v119 = SubjectContext->ClientToken;
-    v180 = v118;
-    LOBYTE(v170) = 0;
-    v120 = SubjectContext->PrimaryToken;
-    v162 = *(_DWORD **)(a3 + 32);
-    v214 = 0LL;
-    v215 = 0LL;
+    v121 = SubjectContext->ClientToken;
+    v182 = v120;
+    LOBYTE(v172) = 0;
+    v122 = SubjectContext->PrimaryToken;
+    v164 = *(_DWORD **)(a3 + 32);
     v216 = 0LL;
-    v121 = SepAccessCheckEx(
+    v217 = 0LL;
+    v218 = 0LL;
+    v123 = SepAccessCheckEx(
              (__int64)SecurityDescriptor,
              0LL,
-             (__int64)v120,
-             (__int64)v119,
-             v117 | 0x2000000,
-             &v214,
+             (__int64)v122,
+             (__int64)v121,
+             v119 | 0x2000000,
+             &v216,
              1,
-             v162,
-             v118,
+             v164,
+             v120,
              a6,
-             &v191,
+             &v193,
              0LL,
-             &v200,
-             (__int64)v219,
-             v170,
-             v98,
+             &v202,
+             (__int64)v221,
+             v172,
+             v100,
              a7,
-             (__int64)&v211,
-             &v189,
-             &v173);
-    v122 = v183;
-    v123 = v183 | HIDWORD(v215);
-    v175 = v121;
-    v124 = v191 & (**(_DWORD **)(a4 + 8) | v180);
-    v191 = v124;
-    if ( v98 )
+             (__int64)&v213,
+             &v191,
+             &v175);
+    v124 = v185;
+    v125 = v185 | HIDWORD(v217);
+    v177 = v123;
+    v126 = v193 & (**(_DWORD **)(a4 + 8) | v182);
+    v193 = v126;
+    if ( v100 )
     {
-      v123 |= v124 & 0x60000;
+      v125 |= v126 & 0x60000;
     }
-    v125 = ~(_DWORD)v216 & v123;
-    v126 = v200;
-    v60 = (v124 & v185) == 0;
-    v116 = v124 & v185;
-    v180 = v125;
-    v185 &= v124;
-    if ( v60 )
+    v127 = ~(_DWORD)v218 & v125;
+    v128 = v202;
+    v62 = (v126 & v187) == 0;
+    v118 = v126 & v187;
+    v182 = v127;
+    v187 &= v126;
+    if ( v62 )
     {
-      v126 = -1073741790;
+      v128 = -1073741790;
     }
-    v195 = v126;
-    v127 = v188 & (v188 ^ v125);
-    if ( v127 )
+    v197 = v128;
+    v129 = v190 & (v190 ^ v127);
+    if ( v129 )
     {
-      AuthzBasepSetAccessReasons(v127, 327680, v184, (__int64)v217, 0);
-      v122 = v183;
-      v188 &= v180;
-      v116 = v185;
+      AuthzBasepSetAccessReasons(v129, 327680, v186, (__int64)v219, 0);
+      v124 = v185;
+      v190 &= v182;
+      v118 = v187;
     }
-    if ( !v181 )
+    if ( !v183 )
     {
-      v114 = (int *)P;
-      v115 = v179;
+      v116 = (int *)P;
+      v117 = v181;
       goto LABEL_203;
     }
-    v128 = *(unsigned __int8 **)(v196 + 40);
-    if ( !v128 )
+    v130 = *(unsigned __int8 **)(v198 + 40);
+    if ( !v130 )
     {
-      v114 = (int *)P;
-      v136 = v206;
-      v137 = v179;
-      *((_BYTE *)P + 8 * v206 + 4) = 1;
-      v114[2 * v136] = v191 | v122;
-      v115 = v191 & v137;
-      v179 = v115;
+      v116 = (int *)P;
+      v138 = v208;
+      v139 = v181;
+      *((_BYTE *)P + 8 * v208 + 4) = 1;
+      v116[2 * v138] = v193 | v124;
+      v117 = v193 & v139;
+      v181 = v117;
       goto LABEL_203;
     }
-    v180 = SepBuildCapeSecurityDescriptor(v209, v128, v199);
-    if ( v180 < 0 )
+    v182 = SepBuildCapeSecurityDescriptor(v211, v130, v201);
+    if ( v182 < 0 )
     {
       if ( !a2 )
       {
         SeUnlockSubjectContext(SubjectContext);
       }
-      v138 = v190[1].Linkage.Blink;
-      if ( v138 )
+      v140 = v192[1].Linkage.Blink;
+      if ( v140 )
       {
         goto LABEL_238;
       }
       goto LABEL_239;
     }
-    v129 = *(_DWORD *)(a3 + 16);
-    if ( (*(_DWORD *)(v196 + 48) & 0x100) != 0 )
+    v131 = *(_DWORD *)(a3 + 16);
+    if ( (*(_DWORD *)(v198 + 48) & 0x100) != 0 )
     {
-      if ( (v129 & 0x2000000) == 0 )
+      if ( (v131 & 0x2000000) == 0 )
       {
-        v129 |= *(_DWORD *)(a3 + 20);
+        v131 |= *(_DWORD *)(a3 + 20);
       }
-      v130 = 0;
+      v132 = 0;
     }
     else
     {
-      v130 = *(_DWORD *)(a3 + 20);
+      v132 = *(_DWORD *)(a3 + 20);
     }
-    v131 = SubjectContext->ClientToken;
-    LOBYTE(v170) = 0;
-    v163 = *(_DWORD **)(a3 + 32);
-    v132 = SubjectContext->PrimaryToken;
-    v214 = 0LL;
-    v215 = 0LL;
+    v133 = SubjectContext->ClientToken;
+    LOBYTE(v172) = 0;
+    v165 = *(_DWORD **)(a3 + 32);
+    v134 = SubjectContext->PrimaryToken;
     v216 = 0LL;
+    v217 = 0LL;
+    v218 = 0LL;
     SepAccessCheckEx(
-      (__int64)v209,
+      (__int64)v211,
       0LL,
-      (__int64)v132,
-      (__int64)v131,
-      v129,
+      (__int64)v134,
+      (__int64)v133,
+      v131,
       0LL,
       0,
-      v163,
-      v130,
+      v165,
+      v132,
       a6,
-      &v197,
+      &v199,
       0LL,
-      &v202,
-      (__int64)v219,
-      v170,
-      v98,
+      &v204,
+      (__int64)v221,
+      v172,
+      v100,
       a7,
-      (__int64)&v211,
-      &v189,
-      &v186);
-    v114 = (int *)P;
-    v133 = v206;
-    v134 = v179;
-    v135 = v183;
-    *((_BYTE *)P + 8 * v206 + 4) = 1;
-    v114[2 * v133] = v197 | v135;
-    v115 = v197 & v134;
-    v179 = v115;
+      (__int64)&v213,
+      &v191,
+      &v188);
+    v116 = (int *)P;
+    v135 = v208;
+    v136 = v181;
+    v137 = v185;
+    *((_BYTE *)P + 8 * v208 + 4) = 1;
+    v116[2 * v135] = v199 | v137;
+    v117 = v199 & v136;
+    v181 = v117;
 LABEL_202:
-    v116 = v185;
+    v118 = v187;
 LABEL_203:
-    v96 = 0LL;
-    v97 = (unsigned int)(v184 + 1);
-    v184 = v97;
-    Blink_high = HIDWORD(v190[2].Linkage.Blink);
-    v180 = Blink_high;
-    if ( (unsigned int)v97 >= Blink_high )
+    v98 = 0LL;
+    v99 = (unsigned int)(v186 + 1);
+    v186 = v99;
+    Blink_high = HIDWORD(v192[2].Linkage.Blink);
+    v182 = Blink_high;
+    if ( (unsigned int)v99 >= Blink_high )
     {
-      v45 = v175;
+      v47 = v177;
       goto LABEL_248;
     }
   }
@@ -1290,16 +1292,16 @@ LABEL_203:
   {
     SeUnlockSubjectContext(SubjectContext);
   }
-  v140 = v190[1].Linkage.Blink;
-  if ( v140 )
+  v142 = v192[1].Linkage.Blink;
+  if ( v142 )
   {
-    SepRmDereferenceCapTable((__int64)v140);
+    SepRmDereferenceCapTable((__int64)v142);
   }
   **(_DWORD **)(a4 + 8) = 0;
-  v139 = v195;
+  v141 = v197;
 LABEL_241:
-  **(_DWORD **)(a4 + 16) = v139;
-  SepFreeResourceInfo(v189);
+  **(_DWORD **)(a4 + 16) = v141;
+  SepFreeResourceInfo(v191);
   if ( P )
   {
     ExFreePoolWithTag(P, 0);

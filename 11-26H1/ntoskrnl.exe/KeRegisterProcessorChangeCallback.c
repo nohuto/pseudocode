@@ -33,7 +33,7 @@ PVOID __stdcall KeRegisterProcessorChangeCallback(
   UNICODE_STRING DestinationString; // [rsp+30h] [rbp-29h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-19h] BYREF
   __int128 v18; // [rsp+70h] [rbp+17h] BYREF
-  int v19; // [rsp+80h] [rbp+27h] BYREF
+  int v19; // [rsp+80h] [rbp+27h]
 
   *(_QWORD *)&ObjectAttributes.Length = 48LL;
   *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
@@ -67,7 +67,7 @@ PVOID __stdcall KeRegisterProcessorChangeCallback(
         v10 = KiProcessorBlock[v9];
         WORD6(v18) = *(unsigned __int8 *)(v10 + 208);
         BYTE14(v18) = *(_BYTE *)(v10 + 209);
-        HalGetProcessorIdByNtNumber(v9, (__int64)&v19);
+        HalGetProcessorIdByNtNumber(v9);
         LODWORD(v18) = 0;
         v14 = 0;
         guard_dispatch_icall_no_overrides((__int64)CallbackContext, &v18, &v14);
@@ -104,7 +104,7 @@ LABEL_13:
       v13 = KiProcessorBlock[i];
       WORD6(v18) = *(unsigned __int8 *)(v13 + 208);
       BYTE14(v18) = *(_BYTE *)(v13 + 209);
-      HalGetProcessorIdByNtNumber(i, (__int64)&v19);
+      HalGetProcessorIdByNtNumber(i);
       guard_dispatch_icall_no_overrides((__int64)CallbackContext, &v18, &v14);
     }
   }

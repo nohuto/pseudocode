@@ -13,16 +13,9 @@ __int64 __fastcall tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTip
         __int64 a2)
 {
   __int64 v4; // r8
-  __int128 v6; // [rsp+20h] [rbp-60h]
-  _OWORD v7[3]; // [rsp+50h] [rbp-30h] BYREF
 
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *(_QWORD *)&v6 = 0x40150293F75ELL;
-  *((_QWORD *)&v6 + 1) = "LaunchRemoteSystemSettingsTipTest";
-  v7[0] = v6;
-  v7[1] = 0x101uLL;
-  v7[2] = 0uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v7);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   _tip_LaunchRemoteSystemSettingsTipTest::_tip_LaunchRemoteSystemSettingsTipTest((_tip_LaunchRemoteSystemSettingsTipTest *)(a1 + 256));
   *(_QWORD *)a1 = &tip2::details::merged_data<_tip_LaunchRemoteSystemSettingsTipTest,_tip_LaunchRemoteSystemSettingsTipTest>::`vftable';
   *(_DWORD *)(a1 + 344) = 1;

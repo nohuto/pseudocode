@@ -25,9 +25,8 @@ __int64 __fastcall VfThunkApplyDriverAddedThunks(ULONG_PTR BugCheckParameter2)
   __int64 v10; // rdx
   __int64 v11; // r15
   __int64 DriverImportEntry; // rdx
-  __int64 v13; // r9
-  int v14; // r11d
-  __int64 v15; // rcx
+  int v13; // r11d
+  __int64 v14; // rcx
   ULONG Size; // [rsp+78h] [rbp+10h] BYREF
 
   Size = 0;
@@ -67,11 +66,11 @@ LABEL_10:
       }
 LABEL_12:
       ++v4;
-      if ( v14 + 1 >= v5 )
+      if ( v13 + 1 >= v5 )
       {
         if ( (_DWORD)v6 )
         {
-          v7 = MmApplyVerifierToRunningImage(BugCheckParameter2, Pool2, (unsigned int)v6, v13);
+          v7 = MmApplyVerifierToRunningImage(BugCheckParameter2, Pool2, v6);
         }
 LABEL_15:
         if ( AllSpecialTables )
@@ -100,10 +99,10 @@ LABEL_15:
       }
     }
 LABEL_11:
-    v15 = 3 * v6;
+    v14 = 3 * v6;
     v6 = (unsigned int)(v6 + 1);
-    *((_DWORD *)&Pool2->Next + 2 * v15) = v14;
-    *((_QWORD *)&Pool2->Size + v15) = DriverImportEntry;
+    *((_DWORD *)&Pool2->Next + 2 * v14) = v13;
+    *((_QWORD *)&Pool2->Size + v14) = DriverImportEntry;
     goto LABEL_12;
   }
   return result;

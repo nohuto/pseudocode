@@ -26,7 +26,7 @@ char __fastcall MmPurgeSection(__int64 *a1, unsigned __int64 *a2, __int64 a3, ch
   ULONG_PTR v12; // rdi
   int v13; // eax
   _DWORD *v14; // rcx
-  __int64 v16; // rax
+  unsigned __int64 v16; // rax
   KIRQL v17; // si
   ULONG_PTR v18; // rbx
   ULONG_PTR v19; // r14
@@ -37,7 +37,7 @@ char __fastcall MmPurgeSection(__int64 *a1, unsigned __int64 *a2, __int64 a3, ch
   __int64 v24; // rax
   unsigned __int64 v25; // r12
   __int64 v26; // rbx
-  __int64 v27; // [rsp+30h] [rbp-41h]
+  unsigned __int64 v27; // [rsp+30h] [rbp-41h]
   _OWORD v28[2]; // [rsp+38h] [rbp-39h] BYREF
   __int64 v29; // [rsp+58h] [rbp-19h]
   __int128 v30; // [rsp+60h] [rbp-11h] BYREF
@@ -144,7 +144,7 @@ LABEL_25:
     }
     v35 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v12 + 72));
     v17 = v35;
-    MiDecrementSubsectionViewCount((__int64 *)v18, 0LL);
+    MiDecrementSubsectionViewCount((__int64 *)v18, 0);
     if ( !*(_QWORD *)(v18 + 80) )
     {
       if ( (*(_DWORD *)(v18 + 32) & 0x10000) == 0 )

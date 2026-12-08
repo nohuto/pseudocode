@@ -62,7 +62,7 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, int a2, int a3, unsigned int a
   __int128 *v37; // rdx
   __int128 *v38; // rcx
   unsigned __int64 v39; // rax
-  __int64 v40; // r8
+  int v40; // r8d
   WPP_TRACE_CONTROL_BLOCK *v41; // rcx
   __int64 v42; // rdx
   char v43; // al
@@ -122,7 +122,7 @@ void __fastcall xxxSBTrackInit(struct tagWND *a1, int a2, int a3, unsigned int a
   __int64 v97; // [rsp+48h] [rbp-D8h]
   char v98; // [rsp+A0h] [rbp-80h]
   char v99; // [rsp+A0h] [rbp-80h]
-  unsigned int v101; // [rsp+A4h] [rbp-7Ch]
+  int v101; // [rsp+A4h] [rbp-7Ch]
   char v102; // [rsp+A8h] [rbp-78h]
   char v103; // [rsp+A8h] [rbp-78h]
   __int64 v104; // [rsp+B0h] [rbp-70h]
@@ -340,7 +340,7 @@ LABEL_162:
     v38 = (__int128 *)((char *)&v111 + 4);
     LOWORD(v39) = v30;
   }
-  v40 = (unsigned int)(__int16)v39;
+  v40 = (__int16)v39;
   *(_DWORD *)v38 = v32[6];
   *(_DWORD *)v37 = v32[4];
   *((_DWORD *)v38 + 2) = v32[7];
@@ -376,9 +376,9 @@ LABEL_162:
     v10 = 1;
   }
   *(_DWORD *)(v26 + 56) = -1;
-  if ( (int)v40 >= v32[9] )
+  if ( v40 >= v32[9] )
   {
-    if ( (int)v40 >= v32[10] )
+    if ( v40 >= v32[10] )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
@@ -440,9 +440,9 @@ LABEL_162:
       }
       goto LABEL_160;
     }
-    if ( (int)v40 >= v32[13] )
+    if ( v40 >= v32[13] )
     {
-      if ( (int)v40 < v32[12] )
+      if ( v40 < v32[12] )
       {
         goto LABEL_121;
       }
@@ -692,7 +692,7 @@ LABEL_141:
   v103 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v74 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    ScrollbarTypeString = GetScrollbarTypeString(*(_DWORD *)(v26 + 88), v42, v40, 0LL);
+    ScrollbarTypeString = GetScrollbarTypeString(*(_DWORD *)(v26 + 88));
     v77 = *(_DWORD *)(v26 + 84);
     v78 = *(_DWORD *)(v26 + 80);
     v79 = *(_DWORD *)(v26 + 76);

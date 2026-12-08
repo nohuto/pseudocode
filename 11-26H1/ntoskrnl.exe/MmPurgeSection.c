@@ -135,7 +135,7 @@ LABEL_22:
   }
   if ( !*(_DWORD *)(v13 + 108) )
   {
-    MiIncrementSubsectionViewCount((__int64 *)v13, 512LL);
+    MiIncrementSubsectionViewCount((__int64 *)v13, 0);
     v17 = (LONG *)(v11 + 72);
     *(_DWORD *)(v13 + 32) |= 1u;
     if ( v10 == 17 )

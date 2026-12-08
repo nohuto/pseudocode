@@ -291,7 +291,7 @@ LABEL_9:
   }
   if ( v14 )
   {
-    PsDereferencePartition(v14, 1632857421LL);
+    PsDereferencePartition(v14);
     v14 = 0LL;
   }
   v26 = &v75[3 * ((*(unsigned __int16 *)(a1 + 136) >> 3) & 3)];
@@ -448,7 +448,7 @@ LABEL_102:
   }
   if ( v14 )
   {
-    PsDereferencePartition(v14, 1632857421LL);
+    PsDereferencePartition(v14);
   }
   if ( (_DWORD)v59 )
   {

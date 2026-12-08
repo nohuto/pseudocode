@@ -15,15 +15,13 @@ __int64 __fastcall RIMAddInputOfType(char *a1, int a2)
   char v4; // dl
   int v5; // edi
   PVOID v6; // rsi
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  int v9; // eax
-  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
-  char v11; // dl
-  char v12; // r8
-  USHORT v13; // ax
-  char v14; // dl
-  char v15; // dl
+  int v7; // eax
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
+  char v9; // dl
+  char v10; // r8
+  USHORT v11; // ax
+  char v12; // dl
+  char v13; // dl
   PVOID Object; // [rsp+80h] [rbp+18h] BYREF
 
   Object = 0LL;
@@ -50,30 +48,30 @@ __int64 __fastcall RIMAddInputOfType(char *a1, int a2)
     if ( *((_BYTE *)v6 + 81) || *((_BYTE *)v6 + 82) )
     {
       v5 = -1073741637;
-      v10 = WPP_GLOBAL_Control;
-      v11 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-         && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
-         && WPP_GLOBAL_Control->Level >= 3u;
-      v12 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-      if ( !v11 && WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      v8 = WPP_GLOBAL_Control;
+      v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 3u;
+      v10 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      if ( !v9 && WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         goto LABEL_42;
       }
-      v13 = 29;
+      v11 = 29;
     }
     else
     {
       if ( !a2 || ((a2 - 1) & a2) != 0 && (a2 & 0x1C) == 0 )
       {
         v5 = -1073741811;
-        v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        v12 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
            && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
            && WPP_GLOBAL_Control->Level >= 3u;
-        if ( v14 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        if ( v12 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
-            v14,
+            v12,
             WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED,
             gRimLog,
             3u,
@@ -83,11 +81,11 @@ __int64 __fastcall RIMAddInputOfType(char *a1, int a2)
         }
         goto LABEL_42;
       }
-      v9 = *((_DWORD *)v6 + 21);
-      if ( (v9 & a2) == 0 )
+      v7 = *((_DWORD *)v6 + 21);
+      if ( (v7 & a2) == 0 )
       {
-        *((_DWORD *)v6 + 21) = a2 | v9;
-        RIMDiscoverDevicesOfInputType((_DRIVER_OBJECT **)v6, v7, v8);
+        *((_DWORD *)v6 + 21) = a2 | v7;
+        RIMDiscoverDevicesOfInputType((_DRIVER_OBJECT **)v6);
 LABEL_42:
         *((_QWORD *)v6 + 14) = 0LL;
         ExReleasePushLockExclusiveEx((PULONG_PTR)v6 + 13, 0);
@@ -96,37 +94,37 @@ LABEL_42:
         goto LABEL_43;
       }
       v5 = -1073741637;
-      v10 = WPP_GLOBAL_Control;
-      v11 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-         && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
-         && WPP_GLOBAL_Control->Level >= 3u;
-      v12 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
-      if ( !v11 && WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      v8 = WPP_GLOBAL_Control;
+      v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
+        && WPP_GLOBAL_Control->Level >= 3u;
+      v10 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      if ( !v9 && WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         goto LABEL_42;
       }
-      v13 = 27;
+      v11 = 27;
     }
     WPP_RECORDER_AND_TRACE_SF_(
-      v10->Logger,
-      v11,
-      v12,
+      v8->Logger,
+      v9,
+      v10,
       gRimLog,
       3u,
       1u,
-      v13,
+      v11,
       (GUID *)&WPP_f9e9c6706b933e49bdb016a372583459_Traceguids);
     goto LABEL_42;
   }
 LABEL_43:
-  v15 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v13 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
      && WPP_GLOBAL_Control->Level >= 4u;
-  if ( v15 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  if ( v13 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     WPP_RECORDER_AND_TRACE_SF_d(
       WPP_GLOBAL_Control->Logger,
-      v15,
+      v13,
       WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED,
       gRimLog,
       4u,

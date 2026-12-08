@@ -16,7 +16,7 @@ NTSTATUS RtlGenerate8dot3Name(
         PGENERATE_NAME_CONTEXT Context,
         PUNICODE_STRING Name8dot3)
 {
-  char IsUtf8Process; // al
+  bool IsUtf8Process; // al
   __int64 v8; // r8
   ULONG v9; // r10d
   bool v10; // al
@@ -71,7 +71,7 @@ NTSTATUS RtlGenerate8dot3Name(
 
   v57 = Name8dot3;
   v53 = 1;
-  IsUtf8Process = RtlpIsUtf8Process((_BYTE)Name);
+  IsUtf8Process = RtlpIsUtf8Process();
   LOBYTE(v9) = 0;
   if ( IsUtf8Process )
   {

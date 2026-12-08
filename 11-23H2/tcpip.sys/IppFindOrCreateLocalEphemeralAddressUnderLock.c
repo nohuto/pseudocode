@@ -84,7 +84,7 @@ __int64 __fastcall IppFindOrCreateLocalEphemeralAddressUnderLock(char *a1, unsig
       v8[12] = 1;
       v8[11] = v15;
     }
-    IppEphemeralLoopbackAddressSetStartOrContinueTimer(v8, v15, 1LL);
+    IppEphemeralLoopbackAddressSetStartOrContinueTimer(v8, v15);
   }
   CarAcquireCacheAwareReference(*((_QWORD *)v12 + 4), 1);
   result = 0LL;

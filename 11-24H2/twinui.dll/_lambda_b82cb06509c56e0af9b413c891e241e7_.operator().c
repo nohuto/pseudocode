@@ -15,49 +15,46 @@
 void __fastcall lambda_b82cb06509c56e0af9b413c891e241e7_::operator()(__int64 *a1)
 {
   __int64 v1; // r8
-  __int64 v2; // r8
-  volatile signed __int32 **v3; // rax
-  __int64 v4; // rbx
-  volatile signed __int32 *v5; // rcx
+  volatile signed __int32 **v2; // rax
+  __int64 v3; // rbx
+  volatile signed __int32 *v4; // rcx
   DWORD CurrentThreadId; // eax
-  int v7; // edi
-  __int64 v8; // [rsp+30h] [rbp-18h] BYREF
-  int v9; // [rsp+38h] [rbp-10h]
+  int v6; // edi
+  __int64 v7; // [rsp+30h] [rbp-18h] BYREF
+  int v8; // [rsp+38h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  volatile signed __int32 *v11; // [rsp+50h] [rbp+8h] BYREF
+  volatile signed __int32 *v10; // [rsp+50h] [rbp+8h] BYREF
 
-  v8 = *a1;
-  Microsoft::WRL::ComPtr<HostedApplicationExperienceManager>::InternalAddRef(&v8);
-  v2 = *(unsigned int *)(v1 + 8);
-  v9 = v2;
-  v3 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b63925d4d31f77afa66b48859e9441c5_____lambda_b63925d4d31f77afa66b48859e9441c5___(
-         &v11,
-         (__int64)&v8,
-         v2);
-  v4 = (__int64)*v3;
-  *v3 = 0LL;
-  v5 = v11;
-  if ( v11 )
+  v7 = *a1;
+  Microsoft::WRL::ComPtr<HostedApplicationExperienceManager>::InternalAddRef(&v7);
+  v8 = *(_DWORD *)(v1 + 8);
+  v2 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b63925d4d31f77afa66b48859e9441c5_____lambda_b63925d4d31f77afa66b48859e9441c5___(
+         &v10,
+         (__int64)&v7);
+  v3 = (__int64)*v2;
+  *v2 = 0LL;
+  v4 = v10;
+  if ( v10 )
   {
-    v11 = 0LL;
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Windows::Internal::IComPoolTask>::Release(v5);
+    v10 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Windows::Internal::IComPoolTask>::Release(v4);
   }
   CurrentThreadId = GetCurrentThreadId();
-  v7 = SHTaskPoolQueueTask(3LL, 0LL, CurrentThreadId, 0LL, v4, 0LL);
-  if ( v4 )
+  v6 = SHTaskPoolQueueTask(3LL, 0LL, CurrentThreadId, 0LL, v3, 0LL);
+  if ( v3 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
   }
-  if ( v8 )
+  if ( v7 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithGITSite,IHostedApplicationExperienceManager,IImmersiveWindowMessageNotification,IHostedApplicationExperienceRecoveryInterop,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>::Release(v8);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithGITSite,IHostedApplicationExperienceManager,IImmersiveWindowMessageNotification,IHostedApplicationExperienceRecoveryInterop,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>::Release(v7);
   }
-  if ( v7 < 0 )
+  if ( v6 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
       retaddr,
       624LL,
       (__int64)"shell\\twinui\\applicationhost\\hostedapplicationexperiencemanager.cpp",
-      (const char *)(unsigned int)v7);
+      (const char *)(unsigned int)v6);
   }
 }

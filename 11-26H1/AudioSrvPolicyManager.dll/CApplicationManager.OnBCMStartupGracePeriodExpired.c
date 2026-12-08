@@ -29,7 +29,7 @@ __int64 __fastcall CApplicationManager::OnBCMStartupGracePeriodExpired(
   v4 = (_RTL_CRITICAL_SECTION *)((char *)g_ApplicationManager + 32);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)g_ApplicationManager + 32));
   v5 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-  if ( *(_DWORD *)v5 > 4u && tlgKeywordOn((__int64)v5, 0x8000LL, v5) )
+  if ( *(_DWORD *)v5 > 4u && tlgKeywordOn((__int64)v5, 0x8000LL) )
   {
     LODWORD(v9) = *((_DWORD *)a2 + 53);
     v10 = *((_QWORD *)a2 + 87);

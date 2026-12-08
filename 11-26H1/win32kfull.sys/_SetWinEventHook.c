@@ -14,8 +14,8 @@
  */
 
 __int64 __fastcall SetWinEventHook(
-        unsigned int a1,
-        unsigned int a2,
+        __int64 a1,
+        __int64 a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
@@ -23,36 +23,36 @@ __int64 __fastcall SetWinEventHook(
         unsigned int a7,
         char a8)
 {
-  __int64 v9; // r15
+  unsigned int v10; // r13d
+  unsigned int v11; // ebp
   __int64 UserSessionState; // rax
   struct tagTHREADINFO *v13; // rdi
   int HmodTableIndex; // ebx
   __int64 v15; // r8
   __int64 v16; // rax
-  __int64 v17; // r8
-  int v18; // edx
-  __int64 v19; // rdi
-  unsigned int v20; // eax
-  unsigned int v21; // ecx
-  __int64 v22; // rcx
-  int v23; // edx
-  __int64 v24; // r8
-  int v25; // edx
-  int v26; // ecx
-  __int64 v27; // r8
-  int v28; // ebx
-  int v29; // edx
-  int v30; // ecx
-  __int64 v31; // r8
-  __int64 v32; // rcx
-  __int64 v34; // rax
-  int v35; // ecx
-  tagDomLock *v37; // [rsp+28h] [rbp-60h] BYREF
-  char v38; // [rsp+30h] [rbp-58h]
-  char v39; // [rsp+50h] [rbp-38h]
+  __int64 v17; // rdx
+  __int64 v18; // rdi
+  unsigned int v19; // eax
+  __int64 v20; // rcx
+  __int64 v21; // rcx
+  __int64 v22; // rdx
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  int v25; // ebx
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  __int64 v28; // rcx
+  __int64 v30; // rax
+  int v31; // ecx
+  unsigned int v32; // [rsp+20h] [rbp-68h]
+  tagDomLock *v33; // [rsp+28h] [rbp-60h] BYREF
+  char v34; // [rsp+30h] [rbp-58h]
+  char v35; // [rsp+50h] [rbp-38h]
 
-  v9 = a3;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  v32 = a1;
+  v10 = a2;
+  v11 = a1;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( ExIsResourceAcquiredExclusiveLite(*(PERESOURCE *)(UserSessionState + 43488)) != 1 )
   {
     __int2c();
@@ -64,95 +64,95 @@ __int64 __fastcall SetWinEventHook(
   }
   if ( !a5 )
   {
-    v35 = 1427;
+    v31 = 1427;
     goto LABEL_23;
   }
-  if ( a1 > a2 )
+  if ( v11 > v10 )
   {
-    v35 = 1426;
+    v31 = 1426;
     goto LABEL_23;
   }
   if ( (a8 & 4) != 0 )
   {
-    if ( !v9 )
+    if ( !a3 )
     {
-      v35 = 1428;
+      v31 = 1428;
       goto LABEL_23;
     }
     if ( !a4 )
     {
-      v35 = 1157;
+      v31 = 1157;
       goto LABEL_23;
     }
     HmodTableIndex = GetHmodTableIndex(a4);
     if ( HmodTableIndex == -1 )
     {
-      v35 = 126;
+      v31 = 126;
       goto LABEL_23;
     }
   }
   else
   {
     HmodTableIndex = -1;
-    v9 = 0LL;
+    a3 = 0LL;
   }
   if ( a7 )
   {
-    v34 = PtiFromThreadId(a7);
-    if ( !v34 || (_InterlockedCompareExchange((volatile signed __int32 *)(v34 + 520), 0, 0) & 0x1000000) == 0 )
+    v30 = PtiFromThreadId(a7);
+    if ( !v30 || (_InterlockedCompareExchange((volatile signed __int32 *)(v30 + 520), 0, 0) & 0x1000000) == 0 )
     {
-      v35 = 1444;
+      v31 = 1444;
 LABEL_23:
-      UserSetLastError(v35);
+      UserSetLastError(v31);
       return 0LL;
     }
   }
-  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v37);
-  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)&v37);
+  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v33);
+  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)&v33);
   LOBYTE(v15) = 15;
   v16 = HMAllocObject((__int64)v13, 0LL, v15, 80LL);
-  v18 = 0;
-  v19 = v16;
-  if ( v39 )
+  v17 = 0LL;
+  v18 = v16;
+  if ( v35 )
   {
-    if ( v37 )
+    if ( v33 )
     {
-      if ( v38 )
+      if ( v34 )
       {
-        tagDomLock::UnLockExclusive(v37);
+        tagDomLock::UnLockExclusive(v33);
       }
       else
       {
-        tagDomLock::UnLockShared(v37);
+        tagDomLock::UnLockShared(v33);
       }
-      v18 = 0;
+      v17 = 0LL;
     }
-    v39 = 0;
+    v35 = 0;
   }
-  if ( !v19 )
+  if ( !v18 )
   {
     return 0LL;
   }
-  *(_DWORD *)(v19 + 32) = a1;
-  v20 = *(_DWORD *)(v19 + 40) & 0xFFFFFFFD;
-  *(_DWORD *)(v19 + 36) = a2;
-  *(_DWORD *)(v19 + 56) = a7;
-  *(_DWORD *)(v19 + 72) = HmodTableIndex;
-  *(_QWORD *)(v19 + 48) = a6;
-  v21 = (2 * (a8 & 0xA)) | ((a8 & 4) != 0 ? 8 : 0) | (v20 ^ (2 * (a8 & 1))) & 0xFFFFFFE2;
-  *(_DWORD *)(v19 + 40) = v21;
+  *(_DWORD *)(v18 + 32) = v32;
+  v19 = *(_DWORD *)(v18 + 40) & 0xFFFFFFFD;
+  *(_DWORD *)(v18 + 36) = v10;
+  *(_DWORD *)(v18 + 56) = a7;
+  *(_DWORD *)(v18 + 72) = HmodTableIndex;
+  *(_QWORD *)(v18 + 48) = a6;
+  v20 = (2 * (a8 & 0xA)) | ((a8 & 4) != 0 ? 8 : 0) | (v19 ^ (2 * (a8 & 1))) & 0xFFFFFFE2;
+  *(_DWORD *)(v18 + 40) = v20;
   if ( HmodTableIndex >= 0 )
   {
     AddHmodDependency(HmodTableIndex);
   }
-  *(_QWORD *)(v19 + 64) = a5 - v9;
-  v22 = *(_QWORD *)(W32GetUserSessionState(v21, v18, v17) + 71864);
-  *(_QWORD *)(v19 + 24) = v22;
-  *(_QWORD *)(W32GetUserSessionState(v22, v23, v24) + 71864) = v19;
-  W32GetUserSessionState(v26, v25, v27);
-  v28 = CategoryMaskFromEventRange(a1, a2);
-  v32 = *(_QWORD *)(W32GetUserSessionState(v30, v29, v31) + 21040);
-  *(_DWORD *)(v32 + 1892) |= v28;
-  *(_DWORD *)(v19 + 76) = W32GetCurrentThreadDpiAwarenessContext(v32);
-  return v19;
+  *(_QWORD *)(v18 + 64) = a5 - a3;
+  v21 = *(_QWORD *)(W32GetUserSessionState(v20, v17) + 71864);
+  *(_QWORD *)(v18 + 24) = v21;
+  *(_QWORD *)(W32GetUserSessionState(v21, v22) + 71864) = v18;
+  W32GetUserSessionState(v24, v23);
+  v25 = CategoryMaskFromEventRange(v32, v10);
+  v28 = *(_QWORD *)(W32GetUserSessionState(v27, v26) + 21040);
+  *(_DWORD *)(v28 + 1892) |= v25;
+  *(_DWORD *)(v18 + 76) = W32GetCurrentThreadDpiAwarenessContext(v28);
+  return v18;
 }

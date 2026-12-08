@@ -23,7 +23,7 @@ __int64 __fastcall RtlpHpLargeAllocationDestroy(unsigned __int64 a1, __int128 *a
      - (((1LL << ((unsigned __int8)v4 >> 2)) - 1) & (v5 + (1LL << ((unsigned __int8)v4 >> 2)) - 1))
      + v5
      - 1;
-  RtlpHpFreeVA(&v9, (ULONG_PTR *)&v8, 0x8000LL, &v7);
+  RtlpHpFreeVA(&v9, (ULONG_PTR *)&v8, 0x8000, &v7);
   v7 = *a2;
   return RtlpHpMetadataFree(a1, &v7);
 }

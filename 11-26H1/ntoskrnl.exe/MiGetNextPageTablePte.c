@@ -18,7 +18,7 @@
  *     MmAccessFault
  */
 
-__int64 __fastcall MiGetNextPageTablePte(__int64 a1, unsigned __int64 a2, unsigned __int64 a3, unsigned int a4)
+__int64 __fastcall MiGetNextPageTablePte(__int64 a1, unsigned __int64 *a2, int a3, unsigned int a4)
 {
   unsigned __int64 v4; // r10
   __int64 v5; // rsi
@@ -44,15 +44,16 @@ __int64 __fastcall MiGetNextPageTablePte(__int64 a1, unsigned __int64 a2, unsign
   __int64 v27; // rcx
   _KPROCESS *v28; // rax
   unsigned __int64 KernelWaitTime; // rcx
-  __int16 v30; // r10
-  __int64 v31; // rdx
+  __int64 v30; // rdx
+  __int16 v31; // r10
+  __int64 v32; // rdx
 
-  v4 = *(_QWORD *)a2;
-  v5 = (int)a3;
-  v7 = a2;
-  if ( (_DWORD)a3 == 3
-    && a2 >= 0xFFFFF6FB7DBED000uLL
-    && a2 <= 0xFFFFF6FB7DBED7F8uLL
+  v4 = *a2;
+  v5 = a3;
+  v7 = (unsigned __int64)a2;
+  if ( a3 == 3
+    && (unsigned __int64)a2 >= 0xFFFFF6FB7DBED000uLL
+    && (unsigned __int64)a2 <= 0xFFFFF6FB7DBED7F8uLL
     && (v4 & 1) != 0
     && ((v4 & 0x20) == 0 || (v4 & 0x42) == 0) )
   {
@@ -62,12 +63,12 @@ __int64 __fastcall MiGetNextPageTablePte(__int64 a1, unsigned __int64 a2, unsign
       KernelWaitTime = v28[2].KernelWaitTime;
       if ( KernelWaitTime )
       {
-        a2 = *(_QWORD *)(KernelWaitTime + 8LL * (((unsigned int)v7 >> 3) & 0x1FF));
-        if ( (a2 & 0x20) != 0 )
+        v30 = *(_QWORD *)(KernelWaitTime + 8LL * (((unsigned int)v7 >> 3) & 0x1FF));
+        if ( (v30 & 0x20) != 0 )
         {
           v4 |= 0x20uLL;
         }
-        if ( (a2 & 0x42) != 0 )
+        if ( (v30 & 0x42) != 0 )
         {
           v4 |= 0x42uLL;
         }
@@ -76,7 +77,7 @@ __int64 __fastcall MiGetNextPageTablePte(__int64 a1, unsigned __int64 a2, unsign
   }
   if ( !v4 )
   {
-    if ( !(_DWORD)a3 && (*(_DWORD *)a1 & 1) != 0 )
+    if ( !a3 && (*(_DWORD *)a1 & 1) != 0 )
     {
       return 2LL;
     }
@@ -86,13 +87,13 @@ __int64 __fastcall MiGetNextPageTablePte(__int64 a1, unsigned __int64 a2, unsign
   {
     if ( (int)v5 < 1 )
     {
-      if ( (_DWORD)a3 )
+      if ( a3 )
       {
         goto LABEL_6;
       }
       return 2LL;
     }
-    if ( MiIsPdeOrAboveAccessible((unsigned __int64 *)v7, a2, a3) )
+    if ( MiIsPdeOrAboveAccessible((unsigned __int64 *)v7) )
     {
 LABEL_6:
       if ( (*(_DWORD *)a1 & 0x40) == 0 )
@@ -225,7 +226,7 @@ LABEL_35:
       }
       return 1LL;
     }
-    if ( MiIsLazyStampedPte(v30) )
+    if ( MiIsLazyStampedPte(v31) )
     {
       return 2LL;
     }
@@ -242,8 +243,8 @@ LABEL_80:
     {
       return 2LL;
     }
-    v31 = *(_QWORD *)(a1 + 184);
-    for ( *(_DWORD *)v31 = v5; (_DWORD)v5; LODWORD(v5) = v5 - 1 )
+    v32 = *(_QWORD *)(a1 + 184);
+    for ( *(_DWORD *)v32 = v5; (_DWORD)v5; LODWORD(v5) = v5 - 1 )
     {
       v7 = (__int64)(v7 << 25) >> 16;
     }
@@ -252,7 +253,7 @@ LABEL_80:
     {
       v7 = ((*(_QWORD *)(a1 + 40) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     }
-    *(_QWORD *)(v31 + 8) = v7;
+    *(_QWORD *)(v32 + 8) = v7;
     return result;
   }
   v21 = *(_DWORD *)a1;

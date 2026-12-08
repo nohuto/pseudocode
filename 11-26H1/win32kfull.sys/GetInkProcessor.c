@@ -10,11 +10,11 @@
  *     <none>
  */
 
-__int64 __fastcall GetInkProcessor(struct InkProcessor **a1, int a2, __int64 a3)
+__int64 __fastcall GetInkProcessor(struct InkProcessor **a1, __int64 a2)
 {
-  struct InkProcessor *v4; // rdx
+  struct InkProcessor *v3; // rdx
 
-  v4 = *(struct InkProcessor **)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 3264);
-  *a1 = v4;
-  return v4 == 0LL ? 0xC0000001 : 0;
+  v3 = *(struct InkProcessor **)(W32GetUserSessionState(a1, a2) + 3264);
+  *a1 = v3;
+  return v3 == 0LL ? 0xC0000001 : 0;
 }

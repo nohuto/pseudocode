@@ -59,10 +59,7 @@ void __fastcall PpmEventTraceProfiles(char a1)
       v3 = PpmCurrentProfile;
       v4 = 0;
       v15 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-      PpmEndProfileAccumulation(
-        PpmCurrentProfile,
-        *(__int64 *)&SharedUserData.InterruptTime.LowPart,
-        (__int64)PpmDefaultProfile);
+      PpmEndProfileAccumulation(PpmCurrentProfile, *(__int64 *)&SharedUserData.InterruptTime.LowPart);
       while ( 1 )
       {
         v6 = *v5;

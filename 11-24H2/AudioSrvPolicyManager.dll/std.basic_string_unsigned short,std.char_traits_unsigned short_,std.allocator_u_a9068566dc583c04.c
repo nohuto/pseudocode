@@ -30,7 +30,7 @@ __int64 __fastcall std::wstring::find(__int64 a1)
     ++v1;
   }
   while ( aP[v1] );
-  v2 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(a1, *(_QWORD *)(a1 + 16));
+  v2 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(a1);
   v6 = v2;
   if ( v5 > v3 )
   {

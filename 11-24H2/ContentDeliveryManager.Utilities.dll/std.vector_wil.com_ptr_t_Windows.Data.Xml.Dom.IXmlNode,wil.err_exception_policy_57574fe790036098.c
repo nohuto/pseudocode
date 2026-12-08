@@ -39,8 +39,7 @@ __int64 __fastcall std::vector<wil::com_ptr_t<Windows::Data::Xml::Dom::IXmlNode,
     }
     return (__int64)std::vector<wil::com_ptr_t<Windows::Data::Xml::Dom::IXmlNode,wil::err_exception_policy>>::_Reallocate(
                       (__int64)a1,
-                      v5,
-                      (__int64)a1);
+                      v5);
   }
   return result;
 }

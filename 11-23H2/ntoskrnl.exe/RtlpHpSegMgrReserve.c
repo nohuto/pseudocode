@@ -66,7 +66,7 @@ LABEL_3:
   if ( v12 )
   {
     v18 = *(_OWORD *)(a1 + 40);
-    RtlpHpFreeVA(&v19, v17, 0x8000LL, &v18);
+    RtlpHpFreeVA(&v19, v17, 0x8000, &v18);
   }
   return (unsigned int)v13;
 }

@@ -70,9 +70,11 @@ void __fastcall wil::details_abi::RecordWnfUsageIndex(
   int v51; // [rsp+C4h] [rbp-3Ch]
   unsigned __int16 v52; // [rsp+C8h] [rbp-38h]
   __int128 v53; // [rsp+D0h] [rbp-30h]
-  _QWORD v54[4]; // [rsp+E0h] [rbp-20h] BYREF
-  _BYTE v55[128]; // [rsp+100h] [rbp+0h] BYREF
-  _WORD v56[2048]; // [rsp+180h] [rbp+80h] BYREF
+  __int64 *v54; // [rsp+E0h] [rbp-20h]
+  __int64 *v55; // [rsp+E8h] [rbp-18h]
+  _WORD *v56; // [rsp+F0h] [rbp-10h]
+  _BYTE v57[128]; // [rsp+100h] [rbp+0h] BYREF
+  _WORD v58[2048]; // [rsp+180h] [rbp+80h] BYREF
 
   v4 = (wil::details_abi *)((char *)this + 8 * (_QWORD)a2);
   v5 = 0LL;
@@ -110,7 +112,7 @@ void __fastcall wil::details_abi::RecordWnfUsageIndex(
     lpMem = 0LL;
     v41 = 0;
     LODWORD(v30) = 4096;
-    WnfStateData = wil_details_NtQueryWnfStateData((__int64)v7, v8, a3, (__int64)&v31, (__int64)v56, (__int64)&v30);
+    WnfStateData = wil_details_NtQueryWnfStateData((__int64)v7, v8, a3, (__int64)&v31, (__int64)v58, (__int64)&v30);
     wil::details::NtStatusToHr((wil::details *)WnfStateData);
     if ( WnfStateData )
     {
@@ -122,18 +124,16 @@ void __fastcall wil::details_abi::RecordWnfUsageIndex(
     {
       v12 = (unsigned int)v30;
     }
-    wil::details_abi::RawUsageIndex::SetBuffer((wil::details_abi::RawUsageIndex *)v32, v56, v12, (const char *)0x1000);
+    wil::details_abi::RawUsageIndex::SetBuffer((wil::details_abi::RawUsageIndex *)v32, v58, v12, (const char *)0x1000);
     if ( HIBYTE(v40) )
     {
       break;
     }
     v42 = 0LL;
-    v54[0] = &v42;
-    v54[1] = &v43;
-    v54[2] = v32;
-    v13 = wistd::function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>::function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>(
-            (__int64)v55,
-            (__int64)v54);
+    v54 = &v42;
+    v55 = &v43;
+    v56 = v32;
+    v13 = wistd::function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>::function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>((__int64)v57);
     v14 = *(unsigned __int8 **)(a3 + 32);
     v30 = (unsigned __int8 *)(*(_QWORD *)(a3 + 24) + 10LL);
     v15 = v13;

@@ -27,8 +27,8 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(
   unsigned __int8 v10; // r8
   unsigned __int8 v11; // al
   int Priority; // r13d
-  unsigned int v13; // eax
-  unsigned int v14; // r14d
+  int v13; // eax
+  int v14; // r14d
   int BamQosLevelFromAssistPage; // ecx
   _DWORD *SchedulerAssist; // rdx
   volatile unsigned __int8 v17; // di
@@ -99,7 +99,7 @@ void __fastcall KiUpdateVpBackingThreadPriorityFromTopLevel(
   v14 = v13;
   if ( v13 != Priority )
   {
-    KiSetPriorityThread((unsigned __int64)a1, a2, (unsigned __int64 *)v13);
+    KiSetPriorityThread((unsigned __int64)a1, a2, v13);
   }
   BamQosLevelFromAssistPage = a1->BamQosLevelFromAssistPage;
   if ( !(_BYTE)BamQosLevelFromAssistPage )

@@ -82,7 +82,7 @@ __int64 __fastcall RtlpFlsSetValueSlot(__int64 a1, __int64 a2, unsigned int a3, 
   {
     if ( a4 )
     {
-      v15 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+      v15 = KeAbPreAcquire((__int64)v10, 0LL);
       v16 = v15;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
       {
@@ -111,7 +111,7 @@ LABEL_19:
   }
   else if ( !a4 )
   {
-    v21 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+    v21 = KeAbPreAcquire((__int64)v10, 0LL);
     v22 = v21;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
     {

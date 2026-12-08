@@ -18,7 +18,6 @@ void __fastcall TcpDeleteTcbWithSource(_LIST_ENTRY *a1, char a2, char a3)
   __int64 v11; // rbx
   _LIST_ENTRY *Blink; // rax
   PKSPIN_LOCK v13; // rsi
-  __int64 v14; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-40h] BYREF
   _RTL_DYNAMIC_HASH_TABLE_ENUMERATOR Enumerator; // [rsp+38h] [rbp-28h] BYREF
 
@@ -54,7 +53,7 @@ void __fastcall TcpDeleteTcbWithSource(_LIST_ENTRY *a1, char a2, char a3)
         {
           ;
         }
-        TcpDereferenceTcb(v11, v14);
+        TcpDereferenceTcb(v11);
       }
     }
     RtlEndEnumerationHashTable(v8[1], &Enumerator);

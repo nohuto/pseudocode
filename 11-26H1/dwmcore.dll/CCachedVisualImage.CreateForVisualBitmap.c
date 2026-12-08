@@ -30,7 +30,7 @@ __int64 __fastcall CCachedVisualImage::CreateForVisualBitmap(
   v6 = (__int64)DefaultHeap::AllocClear(0x638uLL);
   if ( v6 )
   {
-    v6 = CCachedVisualImage::CCachedVisualImage(v6, (__int64)a1, 1LL);
+    v6 = CCachedVisualImage::CCachedVisualImage(v6, (__int64)a1);
   }
   wil::com_ptr_t<CCachedTexture,wil::err_returncode_policy>::com_ptr_t<CCachedTexture,wil::err_returncode_policy>(
     &v14,

@@ -9,17 +9,17 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall COperationStatusTile::OnError(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnError(COperationStatusTile *this)
 {
-  OperationTileElement **v2; // rbx
-  char *v3; // [rsp+30h] [rbp+8h] BYREF
+  OperationTileElement **v1; // rbx
+  char *v2; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = (OperationTileElement **)((char *)this - 56);
-  v3 = (char *)this - 56;
+  v1 = (OperationTileElement **)((char *)this - 56);
+  v2 = (char *)this - 56;
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v3, a2, 6LL) )
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v2) )
   {
-    COperationStatusTile::_SetProgressToError(v2);
+    COperationStatusTile::_SetProgressToError(v1);
   }
-  COperationStatusTile::Release((COperationStatusTile *)v2);
+  COperationStatusTile::Release((COperationStatusTile *)v1);
 }

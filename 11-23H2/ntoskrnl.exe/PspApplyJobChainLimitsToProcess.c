@@ -18,7 +18,7 @@ __int64 __fastcall PspApplyJobChainLimitsToProcess(__int64 a1, __int64 a2, unsig
   char v6; // al
   __int64 v7; // rcx
   char v8; // r8
-  unsigned int v9; // edx
+  __int64 v9; // rdx
 
   PspApplyJobLimitsToProcess(a3, 0);
   if ( *(_QWORD *)(a1 + 1232) )
@@ -33,13 +33,13 @@ __int64 __fastcall PspApplyJobChainLimitsToProcess(__int64 a1, __int64 a2, unsig
   PspRequestProcessExecutionState(a3, v6, 0);
   if ( a2 )
   {
-    v9 = *(_DWORD *)(a2 + 1068);
+    v9 = *(unsigned int *)(a2 + 1068);
   }
   else
   {
-    v9 = 5;
+    v9 = 5LL;
   }
-  if ( v9 != *(_DWORD *)(a1 + 1068) )
+  if ( (_DWORD)v9 != *(_DWORD *)(a1 + 1068) )
   {
     PspNotifyProcessEffectiveIoLimitChanged(v7, v9, v8);
   }

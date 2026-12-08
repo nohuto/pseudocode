@@ -27,7 +27,7 @@ __int64 __fastcall CmpQueryKeySecurity(
 {
   char v5; // si
   PSECURITY_DESCRIPTOR v9; // r15
-  char v10; // r14
+  BOOLEAN v10; // r14
   __int64 v11; // rbp
   int started; // ebx
   __int128 v14; // [rsp+20h] [rbp-48h] BYREF
@@ -39,7 +39,7 @@ __int64 __fastcall CmpQueryKeySecurity(
   ObjectsSecurityDescriptor = 0LL;
   v15 = 0LL;
   WORD1(v14) = -1;
-  v10 = CmpAcquireShutdownRundown(a1, a2, a3);
+  v10 = CmpAcquireShutdownRundown();
   if ( v10 )
   {
     CmpLockRegistry();

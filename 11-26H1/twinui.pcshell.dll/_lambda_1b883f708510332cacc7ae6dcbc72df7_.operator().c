@@ -35,65 +35,63 @@ void __fastcall lambda_1b883f708510332cacc7ae6dcbc72df7_::operator()(__int64 a1,
   volatile signed __int32 *v8; // r8
   unsigned __int64 *v9; // rax
   winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v10; // rbx
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  volatile signed __int32 *v13; // rbx
-  volatile signed __int32 *v14; // rbx
+  volatile signed __int32 *v11; // rbx
+  volatile signed __int32 *v12; // rbx
   FARPROC ProcAddress; // rax
   HMODULE KernelBaseModuleHandle; // rax
-  _BYTE v17[56]; // [rsp+20h] [rbp-40h] BYREF
-  volatile signed __int32 *v18; // [rsp+58h] [rbp-8h]
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v19; // [rsp+70h] [rbp+10h] BYREF
-  volatile signed __int32 *v20; // [rsp+78h] [rbp+18h] BYREF
+  _BYTE v15[56]; // [rsp+20h] [rbp-40h] BYREF
+  volatile signed __int32 *v16; // [rsp+58h] [rbp-8h]
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v17; // [rsp+70h] [rbp+10h] BYREF
+  volatile signed __int32 *v18; // [rsp+78h] [rbp+18h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_Engineering_Improvements>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_W365Boot_Engineering_Improvements>::GetImpl'::`2'::impl,
     1u,
     a3);
   CorrelationId = winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCorrelationId(
-                    (winrt::hstring *)&v20,
+                    (winrt::hstring *)&v18,
                     (__int64 *)&c_bootSystemId);
-  v19 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *)winrt::hstring::c_str(CorrelationId);
-  CloudPCTelemetryCore::LogonTasksCompleted<unsigned short const *>((const WCHAR **)&v19);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v20);
+  v17 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *)winrt::hstring::c_str(CorrelationId);
+  CloudPCTelemetryCore::LogonTasksCompleted<unsigned short const *>((const WCHAR **)&v17);
+  winrt::handle_type<winrt::impl::hstring_traits>::close(&v18);
   tip2::open_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>>(
-    (struct wil::details::IFailureCallback *)v17,
+    (struct wil::details::IFailureCallback *)v15,
     v5);
-  if ( tip2::details::shared_data<1,0,0>::is_running((__int64)(v18 + 2)) )
+  if ( tip2::details::shared_data<1,0,0>::is_running((__int64)(v16 + 2)) )
   {
-    v6 = v18;
-    v19 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *)v18;
-    if ( v18 )
+    v6 = v16;
+    v17 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *)v16;
+    if ( v16 )
     {
-      _InterlockedIncrement(v18 + 92);
+      _InterlockedIncrement(v16 + 92);
     }
     tip2::details::shared_data<1,0,0>::begin_update((__int64)(v6 + 2));
     std::wstring::operator=((void **)v6 + 36, L"CloudPCComponent::SubscribeToLogon, Winlogon Complete");
-    tip2::test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((volatile signed __int32 **)&v19);
+    tip2::test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((volatile signed __int32 **)&v17);
   }
   if ( winrt::impl::consume_Windows_Internal_Shell_IRemoteSessionWindowManager<winrt::Windows::Internal::Shell::IRemoteSessionWindowManager>::IsAnyProviderActive((__int64 *)(*(_QWORD *)a1 + 104LL)) )
   {
-    if ( tip2::details::shared_data<1,0,0>::is_running((__int64)(v18 + 2)) )
+    if ( tip2::details::shared_data<1,0,0>::is_running((__int64)(v16 + 2)) )
     {
-      v13 = v18;
-      v19 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *)v18;
-      if ( v18 )
+      v11 = v16;
+      v17 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *)v16;
+      if ( v16 )
       {
-        _InterlockedIncrement(v18 + 92);
+        _InterlockedIncrement(v16 + 92);
       }
-      tip2::details::shared_data<1,0,0>::begin_update((__int64)(v13 + 2));
-      std::wstring::operator=((void **)v13 + 36, L"CloudPCComponent::SubscribeToLogon, Provider App Already Activated");
-      tip2::test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((volatile signed __int32 **)&v19);
-      v14 = v18;
-      v19 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *)v18;
-      if ( v18 )
+      tip2::details::shared_data<1,0,0>::begin_update((__int64)(v11 + 2));
+      std::wstring::operator=((void **)v11 + 36, L"CloudPCComponent::SubscribeToLogon, Provider App Already Activated");
+      tip2::test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((volatile signed __int32 **)&v17);
+      v12 = v16;
+      v17 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *)v16;
+      if ( v16 )
       {
-        _InterlockedIncrement(v18 + 92);
+        _InterlockedIncrement(v16 + 92);
       }
-      tip2::details::shared_data<1,0,0>::begin_update((__int64)(v14 + 2));
-      *((_BYTE *)v14 + 274) = 1;
-      tip2::test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((volatile signed __int32 **)&v19);
-      tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)(v18 + 2));
+      tip2::details::shared_data<1,0,0>::begin_update((__int64)(v12 + 2));
+      *((_BYTE *)v12 + 274) = 1;
+      tip2::test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_data_control<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((volatile signed __int32 **)&v17);
+      tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)(v16 + 2));
       ProcAddress = (FARPROC)`TestControlReporting'::`2'::s_pfnTestControlReporting;
       if ( `TestControlReporting'::`2'::s_pfnTestControlReporting
         || (KernelBaseModuleHandle = tip_details_GetKernelBaseModuleHandle(),
@@ -107,24 +105,21 @@ void __fastcall lambda_1b883f708510332cacc7ae6dcbc72df7_::operator()(__int64 a1,
   else
   {
     winrt::impl::as<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
-      (__int64 *)&v19,
+      (__int64 *)&v17,
       *(__int64 (__fastcall ****)(_QWORD, __int128 *, __int64 *))(*(_QWORD *)a1 + 104LL));
     v9 = winrt::make<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::hstring const &,unsigned short const (&)[1]>(
-           (unsigned __int64 *)&v20,
+           (unsigned __int64 *)&v18,
            v7,
            v8);
-    v10 = v19;
+    v10 = v17;
     winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::ActivateRemoteDesktopProvider(
-      v19,
+      v17,
       (const struct winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo *)v9);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v18);
     if ( v10 )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        (_QWORD **)&v19,
-        v11,
-        v12);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)&v17);
     }
   }
-  tip2::test_watcher<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_watcher<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((__int64)v17);
+  tip2::test_watcher<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>::~test_watcher<tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>>((__int64)v15);
 }

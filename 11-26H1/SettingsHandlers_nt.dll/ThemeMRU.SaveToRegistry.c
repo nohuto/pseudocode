@@ -24,34 +24,33 @@ void __fastcall ThemeMRU::SaveToRegistry(ThemeMRU *this)
   int v5; // eax
   const char *v6; // r9
   __int64 v7; // rax
-  __int64 v8; // r8
-  int v9[2]; // [rsp+20h] [rbp-68h] BYREF
-  __int64 v10; // [rsp+28h] [rbp-60h]
-  _QWORD v11[4]; // [rsp+30h] [rbp-58h] BYREF
-  _QWORD v12[4]; // [rsp+50h] [rbp-38h] BYREF
+  int v8[2]; // [rsp+20h] [rbp-68h] BYREF
+  __int64 v9; // [rsp+28h] [rbp-60h]
+  _QWORD v10[4]; // [rsp+30h] [rbp-58h] BYREF
+  _QWORD v11[4]; // [rsp+50h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
 
-  std::wstring::wstring(v11);
+  std::wstring::wstring(v10);
   v2 = *((_QWORD *)this + 3);
-  *(_QWORD *)v9 = this;
+  *(_QWORD *)v8 = this;
   v3 = v2 + *((_QWORD *)this + 4);
   try
   {
     while ( 1 )
     {
-      v10 = v2;
+      v9 = v2;
       if ( v2 == v3 )
       {
         break;
       }
-      v7 = std::_Deque_unchecked_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource>>>>::operator*((__int64 *)v9);
-      std::wstring::wstring(v12, v7);
-      std::wstring::append((__int64)v11, (__int64)v12, v8);
-      std::wstring::append((__int64)v11, (__int64)L";");
-      std::wstring::_Tidy_deallocate((__int64)v12);
+      v7 = std::_Deque_unchecked_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource>>>>::operator*((__int64 *)v8);
+      std::wstring::wstring(v11, v7);
+      std::wstring::append((__int64)v10, (__int64)v11);
+      std::wstring::append((__int64)v10, (__int64)L";");
+      std::wstring::_Tidy_deallocate((__int64)v11);
       ++v2;
     }
-    v4 = (BYTE *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v11);
+    v4 = (BYTE *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v10);
     v5 = SHRegSetString(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes", L"ThemeMRU", v4);
     if ( v5 < 0 )
     {
@@ -60,9 +59,9 @@ void __fastcall ThemeMRU::SaveToRegistry(ThemeMRU *this)
         71LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\thememru.cpp",
         (const char *)(unsigned int)v5,
-        v9[0]);
+        v8[0]);
     }
-    std::wstring::_Tidy_deallocate((__int64)v11);
+    std::wstring::_Tidy_deallocate((__int64)v10);
   }
   catch ( ... )
   {

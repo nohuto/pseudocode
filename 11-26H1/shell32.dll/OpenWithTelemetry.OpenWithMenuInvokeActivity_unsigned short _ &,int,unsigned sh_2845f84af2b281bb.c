@@ -28,7 +28,7 @@ char __fastcall OpenWithTelemetry::OpenWithMenuInvokeActivity<unsigned short * &
   v7 = OpenWithLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v7 > 5u )
   {
-    LOBYTE(v7) = tlgKeywordOn((__int64)v7, 0x400000000000LL, v7);
+    LOBYTE(v7) = tlgKeywordOn((__int64)v7, 0x400000000000LL);
     if ( (_BYTE)v7 )
     {
       v10 = *a4;

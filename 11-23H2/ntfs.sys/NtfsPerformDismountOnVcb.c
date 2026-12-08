@@ -328,7 +328,7 @@ LABEL_85:
   {
     ClearFlagInterlocked(v85, 1);
     _InterlockedOr(v66, 0);
-    NtfsUpdateCorruptionHandlingVolumeSetting((__int64)Context1, a2, 0LL);
+    NtfsUpdateCorruptionHandlingVolumeSetting((__int64)Context1, a2);
   }
   RestartKey = 0LL;
   do

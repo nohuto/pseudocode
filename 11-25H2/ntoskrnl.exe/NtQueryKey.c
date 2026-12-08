@@ -42,89 +42,86 @@ NTSTATUS NtQueryKey(
         PULONG ResultLength)
 {
   size_t v5; // r12
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  KPROCESSOR_MODE v12; // cl
-  unsigned __int64 v13; // rax
-  unsigned __int64 v14; // rdx
-  __int64 v15; // r8
-  unsigned __int64 v16; // rdx
-  BOOL v17; // r13d
+  KPROCESSOR_MODE v9; // cl
+  unsigned __int64 v10; // rax
+  unsigned __int64 v11; // rdx
+  __int64 v12; // r8
+  unsigned __int64 v13; // rdx
+  BOOL v14; // r13d
   int Key; // ebx
-  _QWORD *v19; // rax
+  _QWORD *v16; // rax
   struct _KTHREAD *CurrentThread; // rax
-  int v21; // r9d
-  unsigned __int16 *v22; // r14
-  int v23; // eax
-  __int64 v25; // rcx
-  __int64 v26; // r8
+  int v18; // r9d
+  unsigned __int16 *v19; // r14
+  int v20; // eax
+  __int64 v22; // rcx
+  __int64 v23; // r8
   char *TransientPoolWithQuota; // rax
-  unsigned int v28; // eax
-  PVOID v29; // rax
-  unsigned int v31; // edx
-  char v32; // cl
+  unsigned int v25; // eax
+  PVOID v26; // rax
+  unsigned int v28; // edx
+  char v29; // cl
   KPROCESSOR_MODE PreviousMode; // r9
-  __int64 v34; // rcx
-  int v35; // [rsp+40h] [rbp-228h]
-  char v36; // [rsp+44h] [rbp-224h]
-  char v37; // [rsp+45h] [rbp-223h]
-  char v38; // [rsp+46h] [rbp-222h]
-  char v39; // [rsp+47h] [rbp-221h] BYREF
-  char v40; // [rsp+48h] [rbp-220h]
-  KEY_INFORMATION_CLASS v41; // [rsp+50h] [rbp-218h]
-  PVOID v42; // [rsp+58h] [rbp-210h] BYREF
-  unsigned int v43; // [rsp+60h] [rbp-208h] BYREF
+  __int64 v31; // rcx
+  int v32; // [rsp+40h] [rbp-228h]
+  char v33; // [rsp+44h] [rbp-224h]
+  char v34; // [rsp+45h] [rbp-223h]
+  char v35; // [rsp+46h] [rbp-222h]
+  char v36; // [rsp+47h] [rbp-221h] BYREF
+  BOOLEAN v37; // [rsp+48h] [rbp-220h]
+  KEY_INFORMATION_CLASS v38; // [rsp+50h] [rbp-218h]
+  PVOID v39; // [rsp+58h] [rbp-210h] BYREF
+  unsigned int v40; // [rsp+60h] [rbp-208h] BYREF
   PVOID Object; // [rsp+68h] [rbp-200h] BYREF
-  PVOID v45; // [rsp+70h] [rbp-1F8h] BYREF
-  __int64 v46; // [rsp+78h] [rbp-1F0h]
-  PVOID v47; // [rsp+80h] [rbp-1E8h] BYREF
-  _QWORD v48[2]; // [rsp+88h] [rbp-1E0h] BYREF
+  PVOID v42; // [rsp+70h] [rbp-1F8h] BYREF
+  __int64 v43; // [rsp+78h] [rbp-1F0h]
+  PVOID v44; // [rsp+80h] [rbp-1E8h] BYREF
+  _QWORD v45[2]; // [rsp+88h] [rbp-1E0h] BYREF
   struct _OBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+98h] [rbp-1D0h] BYREF
-  __int64 v50; // [rsp+A0h] [rbp-1C8h] BYREF
-  __int64 v51; // [rsp+A8h] [rbp-1C0h] BYREF
-  PVOID v52; // [rsp+B0h] [rbp-1B8h] BYREF
-  int v53; // [rsp+B8h] [rbp-1B0h]
-  int v54; // [rsp+BCh] [rbp-1ACh]
-  __int128 *v55; // [rsp+C0h] [rbp-1A8h]
-  int v56; // [rsp+C8h] [rbp-1A0h]
-  __int128 v57; // [rsp+CCh] [rbp-19Ch]
-  __int64 v58; // [rsp+DCh] [rbp-18Ch]
-  int v59; // [rsp+E4h] [rbp-184h]
-  __int128 v60; // [rsp+F0h] [rbp-178h] BYREF
-  __int128 v61; // [rsp+100h] [rbp-168h]
-  __int128 v62; // [rsp+110h] [rbp-158h]
-  __int128 v63; // [rsp+120h] [rbp-148h]
-  _KAFFINITY_EX v64; // [rsp+130h] [rbp-138h] BYREF
+  __int64 v47; // [rsp+A0h] [rbp-1C8h] BYREF
+  __int64 v48; // [rsp+A8h] [rbp-1C0h] BYREF
+  PVOID v49; // [rsp+B0h] [rbp-1B8h] BYREF
+  int v50; // [rsp+B8h] [rbp-1B0h]
+  int v51; // [rsp+BCh] [rbp-1ACh]
+  __int128 *v52; // [rsp+C0h] [rbp-1A8h]
+  int v53; // [rsp+C8h] [rbp-1A0h]
+  __int128 v54; // [rsp+CCh] [rbp-19Ch]
+  __int64 v55; // [rsp+DCh] [rbp-18Ch]
+  int v56; // [rsp+E4h] [rbp-184h]
+  __int128 v57; // [rsp+F0h] [rbp-178h] BYREF
+  __int128 v58; // [rsp+100h] [rbp-168h]
+  __int128 v59; // [rsp+110h] [rbp-158h]
+  __int128 v60; // [rsp+120h] [rbp-148h]
+  _KAFFINITY_EX v61; // [rsp+130h] [rbp-138h] BYREF
 
   v5 = Length;
-  v42 = ResultLength;
-  v41 = KeyInformationClass;
-  memset(&v64, 0, 24);
+  v39 = ResultLength;
+  v38 = KeyInformationClass;
+  memset(&v61, 0, 24);
   HandleInformation = 0LL;
   LODWORD(Object) = 0;
-  v43 = 0;
-  memset((char *)&v64.StaticBitmap[5] + 1, 0, 71);
-  memset(&v64.StaticBitmap[15], 0, 32);
-  v46 = 0LL;
+  v40 = 0;
+  memset((char *)&v61.StaticBitmap[5] + 1, 0, 71);
+  memset(&v61.StaticBitmap[15], 0, 32);
+  v43 = 0LL;
   if ( CmpTraceRoutine )
   {
-    EtwGetKernelTraceTimestamp((LARGE_INTEGER *)&v64.StaticBitmap[15], 0x20000u);
+    EtwGetKernelTraceTimestamp((LARGE_INTEGER *)&v61.StaticBitmap[15], 0x20000u);
   }
-  v37 = 0;
-  v38 = 0;
-  v45 = 0LL;
+  v34 = 0;
+  v35 = 0;
+  v42 = 0LL;
+  v57 = 0LL;
+  v58 = 0LL;
+  v59 = 0LL;
   v60 = 0LL;
-  v61 = 0LL;
-  v62 = 0LL;
-  v63 = 0LL;
-  memset(&v64.StaticBitmap[3], 0, 17);
-  v48[1] = v48;
-  v48[0] = v48;
-  CmpInitializeThreadInfo(&v64);
-  v47 = 0LL;
-  v40 = CmpAcquireShutdownRundown(v10, v9, v11);
-  if ( !v40 )
+  memset(&v61.StaticBitmap[3], 0, 17);
+  v45[1] = v45;
+  v45[0] = v45;
+  CmpInitializeThreadInfo(&v61);
+  v44 = 0LL;
+  v37 = CmpAcquireShutdownRundown();
+  if ( !v37 )
   {
     Key = -1073741431;
     goto LABEL_34;
@@ -136,58 +133,58 @@ NTSTATUS NtQueryKey(
       if ( KeyHandle )
       {
         PreviousMode = KeGetCurrentThread()->PreviousMode;
-        v42 = 0LL;
-        if ( ObReferenceObjectByHandle(KeyHandle, 0, (POBJECT_TYPE)CmKeyObjectType, PreviousMode, &v42, 0LL) >= 0 )
+        v39 = 0LL;
+        if ( ObReferenceObjectByHandle(KeyHandle, 0, (POBJECT_TYPE)CmKeyObjectType, PreviousMode, &v39, 0LL) >= 0 )
         {
-          v46 = *((_QWORD *)v42 + 1);
-          ObfDereferenceObject(v42);
+          v43 = *((_QWORD *)v39 + 1);
+          ObfDereferenceObject(v39);
         }
       }
     }
     Key = -1073741811;
     goto LABEL_34;
   }
-  v12 = KeGetCurrentThread()->PreviousMode;
-  v36 = v12;
-  if ( v12 == 1 )
+  v9 = KeGetCurrentThread()->PreviousMode;
+  v33 = v9;
+  if ( v9 == 1 )
   {
     if ( (_DWORD)v5 )
     {
-      v13 = (unsigned __int64)KeyInformation;
+      v10 = (unsigned __int64)KeyInformation;
       if ( ((unsigned __int8)KeyInformation & 3) != 0 )
       {
         ExRaiseDatatypeMisalignment();
       }
-      v14 = (unsigned __int64)KeyInformation + v5 - 1;
-      if ( (unsigned __int64)KeyInformation > v14 || (v15 = 0x7FFFFFFF0000LL, v14 >= 0x7FFFFFFF0000LL) )
+      v11 = (unsigned __int64)KeyInformation + v5 - 1;
+      if ( (unsigned __int64)KeyInformation > v11 || (v12 = 0x7FFFFFFF0000LL, v11 >= 0x7FFFFFFF0000LL) )
       {
         ExRaiseAccessViolation();
       }
-      v16 = (v14 & 0xFFFFFFFFFFFFF000uLL) + 4096;
+      v13 = (v11 & 0xFFFFFFFFFFFFF000uLL) + 4096;
       do
       {
-        *(_BYTE *)v13 = *(_BYTE *)v13;
-        v13 = (v13 & 0xFFFFFFFFFFFFF000uLL) + 4096;
+        *(_BYTE *)v10 = *(_BYTE *)v10;
+        v10 = (v10 & 0xFFFFFFFFFFFFF000uLL) + 4096;
       }
-      while ( v13 != v16 );
+      while ( v10 != v13 );
     }
     else
     {
-      v15 = 0x7FFFFFFF0000LL;
+      v12 = 0x7FFFFFFF0000LL;
     }
     if ( (unsigned __int64)ResultLength < 0x7FFFFFFF0000LL )
     {
-      v15 = (__int64)ResultLength;
+      v12 = (__int64)ResultLength;
     }
-    *(_DWORD *)v15 = *(_DWORD *)v15;
-    v12 = 1;
+    *(_DWORD *)v12 = *(_DWORD *)v12;
+    v9 = 1;
   }
-  v17 = ((KeyInformationClass - 3) & 0xFFFFFFFB) != 0;
+  v14 = ((KeyInformationClass - 3) & 0xFFFFFFFB) != 0;
   Object = 0LL;
-  Key = ObReferenceObjectByHandle(KeyHandle, v17, (POBJECT_TYPE)CmKeyObjectType, v12, &Object, &HandleInformation);
-  v19 = Object;
-  v45 = Object;
-  v35 = Key;
+  Key = ObReferenceObjectByHandle(KeyHandle, v14, (POBJECT_TYPE)CmKeyObjectType, v9, &Object, &HandleInformation);
+  v16 = Object;
+  v42 = Object;
+  v32 = Key;
   if ( Key < 0 )
   {
     goto LABEL_35;
@@ -203,18 +200,18 @@ NTSTATUS NtQueryKey(
     if ( (unsigned int)v5 < 0x28 )
     {
       Key = -1073741789;
-      v35 = -1073741789;
+      v32 = -1073741789;
       goto LABEL_35;
     }
     *(_OWORD *)KeyInformation = 0LL;
     *((_OWORD *)KeyInformation + 1) = 0LL;
     *((_QWORD *)KeyInformation + 4) = 0LL;
-    *((_DWORD *)KeyInformation + 5) = *(_DWORD *)(v19[1] + 96LL);
+    *((_DWORD *)KeyInformation + 5) = *(_DWORD *)(v16[1] + 96LL);
     goto LABEL_33;
   }
   if ( CmpTraceRoutine )
   {
-    v46 = *((_QWORD *)Object + 1);
+    v43 = *((_QWORD *)Object + 1);
   }
   if ( ((KeyInformationClass - 3) & 0xFFFFFFFB) == 0 && !HandleInformation.GrantedAccess )
   {
@@ -223,136 +220,136 @@ NTSTATUS NtQueryKey(
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v38 = 1;
+  v35 = 1;
   if ( CmpCallBackCount && !CmpIsRegistryLockAcquired() )
   {
-    v22 = (unsigned __int16 *)Object;
-    *(_QWORD *)&v60 = Object;
-    DWORD2(v60) = KeyInformationClass;
-    *(_QWORD *)&v61 = KeyInformation;
-    DWORD2(v61) = v5;
-    *(_QWORD *)&v62 = v42;
-    LOBYTE(v21) = 1;
-    v23 = CmpCallCallBacksEx(7, (unsigned int)&v60, 0, v21, 22, (__int64)Object, (__int64)v48);
-    Key = v23;
-    v35 = v23;
-    if ( v23 >= 0 )
+    v19 = (unsigned __int16 *)Object;
+    *(_QWORD *)&v57 = Object;
+    DWORD2(v57) = KeyInformationClass;
+    *(_QWORD *)&v58 = KeyInformation;
+    DWORD2(v58) = v5;
+    *(_QWORD *)&v59 = v39;
+    LOBYTE(v18) = 1;
+    v20 = CmpCallCallBacksEx(7, (unsigned int)&v57, 0, v18, 22, (__int64)Object, (__int64)v45);
+    Key = v20;
+    v32 = v20;
+    if ( v20 >= 0 )
     {
-      v37 = 1;
+      v34 = 1;
       goto LABEL_29;
     }
-    if ( v23 != -1073740541 )
+    if ( v20 != -1073740541 )
     {
       goto LABEL_35;
     }
 LABEL_33:
     Key = 0;
 LABEL_34:
-    v35 = Key;
+    v32 = Key;
     goto LABEL_35;
   }
-  v22 = (unsigned __int16 *)Object;
+  v19 = (unsigned __int16 *)Object;
 LABEL_29:
   if ( KeyInformationClass == KeyHandleTagsInformation )
   {
-    *(_DWORD *)v42 = 4;
+    *(_DWORD *)v39 = 4;
     if ( (unsigned int)v5 < 4 )
     {
       Key = -1073741789;
-      v35 = -1073741789;
+      v32 = -1073741789;
       goto LABEL_35;
     }
-    *(_DWORD *)KeyInformation = v22[25];
+    *(_DWORD *)KeyInformation = v19[25];
     goto LABEL_33;
   }
-  Key = CmKeyBodyRemapToVirtualForEnum((__int64 *)&v45, v36, v17, &v47);
-  v35 = Key;
+  Key = CmKeyBodyRemapToVirtualForEnum((__int64 *)&v42, v33, v14, &v44);
+  v32 = Key;
   if ( Key >= 0 )
   {
-    v64.StaticBitmap[3] = (unsigned __int64)KeyInformation;
+    v61.StaticBitmap[3] = (unsigned __int64)KeyInformation;
     if ( !(_DWORD)v5 )
     {
-      v64.StaticBitmap[4] = 0LL;
+      v61.StaticBitmap[4] = 0LL;
       goto LABEL_64;
     }
-    if ( !*((_QWORD *)&CmpRegistryProcess + 1) || !v36 && (unsigned __int64)KeyInformation > 0x7FFFFFFEFFFFLL )
+    if ( !*((_QWORD *)&CmpRegistryProcess + 1) || !v33 && (unsigned __int64)KeyInformation > 0x7FFFFFFEFFFFLL )
     {
       goto LABEL_77;
     }
     if ( (unsigned int)dword_140E09FD8 > 5 && (qword_140E09FE8 & 4) != 0 && (qword_140E09FF0 & 4) == qword_140E09FF0 )
     {
-      v50 = 1LL;
-      v64.StaticBitmap[23] = (unsigned __int64)&v50;
-      v64.StaticBitmap[24] = 8LL;
-      v39 = 2;
-      v64.StaticBitmap[25] = (unsigned __int64)&v39;
-      v64.StaticBitmap[26] = 1LL;
-      v31 = v5;
+      v47 = 1LL;
+      v61.StaticBitmap[23] = (unsigned __int64)&v47;
+      v61.StaticBitmap[24] = 8LL;
+      v36 = 2;
+      v61.StaticBitmap[25] = (unsigned __int64)&v36;
+      v61.StaticBitmap[26] = 1LL;
+      v28 = v5;
       if ( (((_DWORD)v5 - 1) & (unsigned int)v5) != 0 )
       {
-        v32 = -1;
+        v29 = -1;
         do
         {
-          ++v32;
-          v31 >>= 1;
+          ++v29;
+          v28 >>= 1;
         }
-        while ( v31 );
-        v31 = 1 << (v32 + 1);
+        while ( v28 );
+        v28 = 1 << (v29 + 1);
       }
-      v51 = v31;
-      v64.StaticBitmap[27] = (unsigned __int64)&v51;
-      v64.StaticBitmap[28] = 8LL;
+      v48 = v28;
+      v61.StaticBitmap[27] = (unsigned __int64)&v48;
+      v61.StaticBitmap[28] = 8LL;
       tlgWriteAgg(
         (__int64)&dword_140E09FD8,
         (unsigned __int8 *)byte_1400566A7,
-        v26,
+        v23,
         5u,
-        (struct _EVENT_DATA_DESCRIPTOR *)&v64.StaticBitmap[19]);
+        (struct _EVENT_DATA_DESCRIPTOR *)&v61.StaticBitmap[19]);
     }
     if ( v5 > 0x40 )
     {
       if ( v5 <= 0x1000 )
       {
-        v29 = ExAllocateFromLookasideListEx(&CmpBounceBufferLookaside);
-        KeyInformation = v29;
-        if ( v29 )
+        v26 = ExAllocateFromLookasideListEx(&CmpBounceBufferLookaside);
+        KeyInformation = v26;
+        if ( v26 )
         {
-          memset_0(v29, 0, v5);
-          LOBYTE(v64.StaticBitmap[5]) |= 1u;
+          memset_0(v26, 0, v5);
+          LOBYTE(v61.StaticBitmap[5]) |= 1u;
 LABEL_77:
-          v64.StaticBitmap[4] = (unsigned __int64)KeyInformation;
+          v61.StaticBitmap[4] = (unsigned __int64)KeyInformation;
           goto LABEL_64;
         }
       }
-      TransientPoolWithQuota = (char *)CmpAllocateTransientPoolWithQuota(v25, v5, 0x42424D43u);
+      TransientPoolWithQuota = (char *)CmpAllocateTransientPoolWithQuota(v22, v5, 0x42424D43u);
       if ( !TransientPoolWithQuota )
       {
         Key = -1073741670;
 LABEL_65:
-        v35 = Key;
+        v32 = Key;
         if ( Key >= 0 )
         {
           Key = CmQueryKey(
-                  (__int64)v45,
-                  (__int64)v47,
+                  (__int64)v42,
+                  (__int64)v44,
                   KeyInformationClass,
-                  (unsigned int *)v64.StaticBitmap[4],
+                  (unsigned int *)v61.StaticBitmap[4],
                   v5,
-                  (__int64)&v43);
-          v35 = Key;
+                  (__int64)&v40);
+          v32 = Key;
           if ( Key >= 0 || Key == -2147483643 || Key == -1073741789 )
           {
-            v28 = v43;
-            *(_DWORD *)v42 = v43;
+            v25 = v40;
+            *(_DWORD *)v39 = v40;
             if ( Key != -1073741789 )
             {
-              if ( (unsigned int)v5 >= v28 )
+              if ( (unsigned int)v5 >= v25 )
               {
-                LODWORD(v5) = v28;
+                LODWORD(v5) = v25;
               }
-              if ( v64.StaticBitmap[3] != v64.StaticBitmap[4] )
+              if ( v61.StaticBitmap[3] != v61.StaticBitmap[4] )
               {
-                memmove((void *)v64.StaticBitmap[3], (const void *)v64.StaticBitmap[4], (unsigned int)v5);
+                memmove((void *)v61.StaticBitmap[3], (const void *)v61.StaticBitmap[4], (unsigned int)v5);
               }
             }
           }
@@ -362,81 +359,81 @@ LABEL_65:
     }
     else
     {
-      memset_0((char *)&v64.StaticBitmap[5] + 1, 0, v5);
-      TransientPoolWithQuota = (char *)&v64.StaticBitmap[5] + 1;
+      memset_0((char *)&v61.StaticBitmap[5] + 1, 0, v5);
+      TransientPoolWithQuota = (char *)&v61.StaticBitmap[5] + 1;
     }
-    v64.StaticBitmap[4] = (unsigned __int64)TransientPoolWithQuota;
+    v61.StaticBitmap[4] = (unsigned __int64)TransientPoolWithQuota;
 LABEL_64:
     Key = 0;
     goto LABEL_65;
   }
 LABEL_35:
-  if ( v47 )
+  if ( v44 )
   {
-    ObfDereferenceObject(v47);
+    ObfDereferenceObject(v44);
   }
-  if ( v37 )
+  if ( v34 )
   {
-    if ( CmpCallBackCount && !CmpIsRegistryLockAcquired() && (_QWORD *)v48[0] != v48 )
+    if ( CmpCallBackCount && !CmpIsRegistryLockAcquired() && (_QWORD *)v45[0] != v45 )
     {
-      v54 = 0;
-      v57 = 0LL;
-      v58 = 0LL;
-      v59 = 0;
-      v52 = v45;
+      v51 = 0;
+      v54 = 0LL;
+      v55 = 0LL;
+      v56 = 0;
+      v49 = v42;
+      v50 = Key;
       v53 = Key;
-      v56 = Key;
-      v55 = &v60;
-      CmpCallCallBacksEx(22, (unsigned int)&v52, 0, 0, 22, (__int64)v45, (__int64)v48);
-      Key = v56;
+      v52 = &v57;
+      CmpCallCallBacksEx(22, (unsigned int)&v49, 0, 0, 22, (__int64)v42, (__int64)v45);
+      Key = v53;
     }
-    v35 = Key;
+    v32 = Key;
   }
-  if ( v38 )
+  if ( v35 )
   {
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-    Key = v35;
+    KeLeaveCriticalRegionThread();
+    Key = v32;
   }
-  if ( v45 )
+  if ( v42 )
   {
-    ObfDereferenceObject(v45);
+    ObfDereferenceObject(v42);
   }
-  if ( v64.StaticBitmap[4]
-    && v64.StaticBitmap[4] != v64.StaticBitmap[3]
-    && (_KAFFINITY_EX *)v64.StaticBitmap[4] != (_KAFFINITY_EX *)((char *)&v64.StaticBitmap[5] + 1) )
+  if ( v61.StaticBitmap[4]
+    && v61.StaticBitmap[4] != v61.StaticBitmap[3]
+    && (_KAFFINITY_EX *)v61.StaticBitmap[4] != (_KAFFINITY_EX *)((char *)&v61.StaticBitmap[5] + 1) )
   {
-    if ( (v64.StaticBitmap[5] & 1) != 0 )
+    if ( (v61.StaticBitmap[5] & 1) != 0 )
     {
-      ExFreeToLookasideListEx(&CmpBounceBufferLookaside, (PVOID)v64.StaticBitmap[4]);
+      ExFreeToLookasideListEx(&CmpBounceBufferLookaside, (PVOID)v61.StaticBitmap[4]);
     }
     else
     {
-      CmSiFreeMemory((PPRIVILEGE_SET)v64.StaticBitmap[4]);
+      CmSiFreeMemory((PPRIVILEGE_SET)v61.StaticBitmap[4]);
     }
   }
   if ( CmpTraceRoutine )
   {
     if ( (void (__fastcall *)(unsigned __int8, __int64, int, int, __int64, __int64))CmpTraceRoutine == EtwpTraceRegistry )
     {
-      EtwpTraceRegistry(0xDu, (__int64)&v64.StaticBitmap[15], Key, KeyInformationClass, v46, 0LL);
+      EtwpTraceRegistry(0xDu, (__int64)&v61.StaticBitmap[15], Key, KeyInformationClass, v43, 0LL);
     }
     else
     {
-      v34 = v46;
-      LOBYTE(v34) = 13;
+      v31 = v43;
+      LOBYTE(v31) = 13;
       guard_dispatch_icall_no_overrides(
-        v34,
-        &v64.StaticBitmap[15],
+        v31,
+        &v61.StaticBitmap[15],
         (unsigned int)Key,
         (unsigned int)KeyInformationClass,
-        v46,
+        v43,
         0LL);
     }
   }
-  if ( v40 )
+  if ( v37 )
   {
     CmpReleaseShutdownRundown();
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v64);
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v61);
   return Key;
 }

@@ -52,7 +52,7 @@ char __fastcall CCrossProcessClientInputEndpoint<StaticControlData_V2,VolatileCo
     {
       McTemplateU0p_EventWriteTransfer(v8, a2, *(_QWORD *)(a1 - 384));
     }
-    AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags", 0x62u, 2147500037LL);
+    AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags");
     _InterlockedAnd((volatile signed __int32 *)(v9 + 164), 0xFFFFFFFE);
     if ( (byte_1400E5EC1 & 4) != 0 )
     {

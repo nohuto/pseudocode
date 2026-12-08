@@ -97,7 +97,7 @@ void __fastcall rimHandleAnyPnpRemovePendingDevices(__int64 a1)
         RIMLockExclusive(v2);
         *(_DWORD *)(a1 + 1076) |= 2u;
       }
-      rimDoRimDevChange(a1, i, 3LL);
+      rimDoRimDevChange(a1, i, 3);
       RIMFreeDev(a1, i);
       if ( v3 )
       {

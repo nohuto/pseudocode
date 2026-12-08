@@ -23,7 +23,7 @@ char *__fastcall VrpLockJobContextExclusive(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   v2 = (unsigned __int64 *)(a1 + 16);
   --CurrentThread->KernelApcDisable;
-  result = (char *)KeAbPreAcquire(a1 + 16, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire(a1 + 16, 0LL);
   v4 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

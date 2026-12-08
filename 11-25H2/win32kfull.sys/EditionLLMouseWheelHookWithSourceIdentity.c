@@ -53,7 +53,7 @@ __int64 __fastcall EditionLLMouseWheelHookWithSourceIdentity(__int64 a1, unsigne
   {
     v15 = (__int64)v9;
   }
-  Valid = PhkFirstValid(v15, 14);
+  Valid = PhkFirstValid(v15, 14LL);
   if ( Valid )
   {
     InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(
@@ -65,7 +65,7 @@ __int64 __fastcall EditionLLMouseWheelHookWithSourceIdentity(__int64 a1, unsigne
     {
       LLHookDispatchUIPIState::SetInjector((__int64)v9 + 1616, a3);
     }
-    if ( xxxCallHook2WithTimeoutKind(Valid, 0LL, v6, (unsigned int *)a1, 1u, 0) )
+    if ( xxxCallHook2WithTimeoutKind(Valid, 0LL, v6, (unsigned int *)a1, 1, 0) )
     {
       v19 = v28;
       *v28 = v29;

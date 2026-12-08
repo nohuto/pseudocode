@@ -21,9 +21,5 @@ char __fastcall _tip_AppPrelaunchBackgroundTask::serialize<tson::output_archive>
   v6 = "hr";
   v7 = 2;
   v8 = a1 + 16;
-  return tson::output_archive::process<tson::nvp<long &>,tson::nvp<std::wstring &>>(
-           a2,
-           (__int64 *)&v6,
-           (__int64)&v3,
-           a2);
+  return tson::output_archive::process<tson::nvp<long &>,tson::nvp<std::wstring &>>(a2, (__int64 *)&v6, (__int64)&v3);
 }

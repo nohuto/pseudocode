@@ -45,23 +45,22 @@
 void __fastcall Util::TryOpenFileMappingAsStreamForWindowAsync__ResumeCoro_1(__int64 a1)
 {
   _WORD *v2; // r14
-  _QWORD *v3; // rax
-  __int64 v4; // rcx
-  void *v5; // rcx
-  LPVOID v6; // rax
-  const void *v7; // r12
+  __int64 v3; // rcx
+  void *v4; // rcx
+  LPVOID v5; // rax
+  const void *v6; // r12
   signed int Error; // eax
-  winrt *v9; // rcx
-  _QWORD *v10; // rax
-  signed int v11; // eax
-  _QWORD *v12; // rax
-  __int64 v13; // rbx
-  __int64 v14; // r15
-  _QWORD *v15; // rax
-  __int64 v16; // rbx
-  __int64 *v17; // rax
-  __int64 v18; // rdx
-  unsigned int v19; // [rsp+60h] [rbp-98h]
+  winrt *v8; // rcx
+  _QWORD *v9; // rax
+  signed int v10; // eax
+  _QWORD *v11; // rax
+  __int64 v12; // rbx
+  __int64 v13; // r15
+  _QWORD *v14; // rax
+  __int64 v15; // rbx
+  __int64 *v16; // rax
+  __int64 v17; // rdx
+  unsigned int v18; // [rsp+60h] [rbp-98h]
 
   v2 = (_WORD *)(a1 + 8);
   switch ( *(_WORD *)(a1 + 8) )
@@ -74,18 +73,17 @@ void __fastcall Util::TryOpenFileMappingAsStreamForWindowAsync__ResumeCoro_1(__i
     case 2:
       *(_BYTE *)(a1 + 16) = 0;
       *(_QWORD *)(a1 + 304) = a1 - 112;
-      v3 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt___JUhstring_4__experimental_std__U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
-             a1 - 112,
-             (_QWORD *)(a1 + 24),
-             a1 + 16);
-      *(_QWORD *)(a1 + 256) = v3;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)v3) )
+      *(_QWORD *)(a1 + 256) = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt___JUhstring_4__experimental_std__U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
+                                a1 - 112,
+                                (_QWORD *)(a1 + 24),
+                                a1 + 16);
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_4;
       }
       *v2 = 4;
       ___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std___experimental_std___Z(
-        v4,
+        v3,
         (void *)a1);
       return;
     case 4:
@@ -95,13 +93,13 @@ LABEL_4:
         (struct winrt::impl::shared_hstring_header *)(a1 + 32),
         *(UserAwareWindowIdentity **)(a1 + 321),
         (__int64 *)(a1 + 329));
-      v5 = *(void **)(a1 + 32);
-      if ( !v5 || v5 == (void *)-1LL )
+      v4 = *(void **)(a1 + 32);
+      if ( !v4 || v4 == (void *)-1LL )
       {
         *(_QWORD *)(a1 + 40) = 0LL;
-        v14 = *(_QWORD *)(a1 + 304);
+        v13 = *(_QWORD *)(a1 + 304);
         std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type::return_value(
-          v14,
+          v13,
           (winrt::Windows::Foundation::IUnknown *)(a1 + 40));
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 40));
         wil::unique_any_t<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>::~unique_any_t<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>((void **)(a1 + 32));
@@ -110,10 +108,10 @@ LABEL_4:
       {
         *(_QWORD *)(a1 + 48) = UnmapViewOfFile;
         *(_QWORD *)(a1 + 56) = 0LL;
-        v6 = MapViewOfFile(v5, 4u, 0, 0, 0LL);
-        std::unique_ptr<void,int (*)(void const *)>::reset(a1 + 48, (__int64)v6);
-        v7 = *(const void **)(a1 + 56);
-        if ( v7 )
+        v5 = MapViewOfFile(v4, 4u, 0, 0, 0LL);
+        std::unique_ptr<void,int (*)(void const *)>::reset(a1 + 48, (__int64)v5);
+        v6 = *(const void **)(a1 + 56);
+        if ( v6 )
         {
           Error = 0;
         }
@@ -122,37 +120,35 @@ LABEL_4:
           Error = ResultFromKnownLastError();
         }
         winrt::check_hresult((signed int *)(a1 + 64), Error);
-        if ( !VirtualQuery(v7, (PMEMORY_BASIC_INFORMATION)(a1 + 72), 0x30uLL) )
+        if ( !VirtualQuery(v6, (PMEMORY_BASIC_INFORMATION)(a1 + 72), 0x30uLL) )
         {
-          winrt::throw_last_error(v9);
+          winrt::throw_last_error(v8);
         }
-        v19 = *(_DWORD *)(a1 + 96);
-        winrt::Windows::Storage::Streams::Buffer::Buffer((winrt::Windows::Storage::Streams::Buffer *)(a1 + 120), v19);
-        winrt::impl::consume_Windows_Storage_Streams_IBuffer<winrt::Windows::Storage::Streams::IBuffer>::Length(
-          (_QWORD *)(a1 + 120),
-          v19);
-        v10 = winrt::Windows::Foundation::IUnknown::as<Windows::Storage::Streams::IBufferByteAccess>(
-                (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 120),
-                (_QWORD *)(a1 + 128));
-        v11 = (*(__int64 (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v10 + 24LL))(*v10, a1 + 136);
-        winrt::check_hresult((signed int *)(a1 + 144), v11);
+        v18 = *(_DWORD *)(a1 + 96);
+        winrt::Windows::Storage::Streams::Buffer::Buffer((winrt::Windows::Storage::Streams::Buffer *)(a1 + 120), v18);
+        winrt::impl::consume_Windows_Storage_Streams_IBuffer<winrt::Windows::Storage::Streams::IBuffer>::Length((_QWORD *)(a1 + 120));
+        v9 = winrt::Windows::Foundation::IUnknown::as<Windows::Storage::Streams::IBufferByteAccess>(
+               (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 120),
+               (_QWORD *)(a1 + 128));
+        v10 = (*(__int64 (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v9 + 24LL))(*v9, a1 + 136);
+        winrt::check_hresult((signed int *)(a1 + 144), v10);
         winrt::com_ptr<JointResize>::release_ref((__int64 *)(a1 + 128));
-        memcpy_0(*(void **)(a1 + 136), v7, v19);
+        memcpy_0(*(void **)(a1 + 136), v6, v18);
         winrt::Windows::Storage::Streams::InMemoryRandomAccessStream::InMemoryRandomAccessStream((winrt::Windows::Storage::Streams::InMemoryRandomAccessStream *)(a1 + 152));
-        v12 = winrt::impl::consume_Windows_Storage_Streams_IOutputStream<winrt::Windows::Storage::Streams::IRandomAccessStream>::WriteAsync(
+        v11 = winrt::impl::consume_Windows_Storage_Streams_IOutputStream<winrt::Windows::Storage::Streams::IRandomAccessStream>::WriteAsync(
                 (__int64 *)(a1 + 152),
                 (_QWORD *)(a1 + 160),
                 (_QWORD *)(a1 + 120));
-        v13 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,void>::await_transform<winrt::Windows::Foundation::IAsyncOperationWithProgress<unsigned int,unsigned int>>(
+        v12 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,void>::await_transform<winrt::Windows::Foundation::IAsyncOperationWithProgress<unsigned int,unsigned int>>(
                 *(_QWORD *)(a1 + 304),
                 a1 + 168,
-                (__int64)v12);
-        *(_QWORD *)(a1 + 272) = v13;
-        if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v13) )
+                (__int64)v11);
+        *(_QWORD *)(a1 + 272) = v12;
+        if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           *v2 = 6;
           winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<unsigned int,unsigned int>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type>(
-            v13,
+            v12,
             (void (__fastcall **)(_QWORD))a1);
           return;
         }
@@ -160,19 +156,19 @@ LABEL_15:
         winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<unsigned int,unsigned int>>::await_resume(*(_QWORD *)(a1 + 272));
         winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncAction>::~notify_awaiter<winrt::Windows::Foundation::IAsyncAction>((volatile __int64 **)(a1 + 168));
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 160));
-        v15 = winrt::impl::consume_Windows_Storage_Streams_IOutputStream<winrt::Windows::Storage::Streams::IRandomAccessStream>::FlushAsync(
+        v14 = winrt::impl::consume_Windows_Storage_Streams_IOutputStream<winrt::Windows::Storage::Streams::IRandomAccessStream>::FlushAsync(
                 (__int64 *)(a1 + 152),
                 (_QWORD *)(a1 + 200));
-        v16 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint const &>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::await_transform<winrt::Windows::Foundation::IAsyncOperation<bool>>(
+        v15 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint const &>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::await_transform<winrt::Windows::Foundation::IAsyncOperation<bool>>(
                 *(_QWORD *)(a1 + 304),
                 a1 + 208,
-                (__int64)v15);
-        *(_QWORD *)(a1 + 288) = v16;
-        if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v16) )
+                (__int64)v14);
+        *(_QWORD *)(a1 + 288) = v15;
+        if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           *v2 = 8;
           winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<bool>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,CopilotHotkeyManager *>::promise_type>(
-            v16,
+            v15,
             (void (__fastcall **)(_QWORD))a1);
           return;
         }
@@ -181,23 +177,23 @@ LABEL_18:
         winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncAction>::~notify_awaiter<winrt::Windows::Foundation::IAsyncAction>((volatile __int64 **)(a1 + 208));
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 200));
         winrt::impl::consume_Windows_Storage_Streams_IRandomAccessStream<winrt::Windows::Storage::Streams::IRandomAccessStream>::Seek((_QWORD *)(a1 + 152));
-        v14 = *(_QWORD *)(a1 + 304);
+        v13 = *(_QWORD *)(a1 + 304);
         std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type::return_value(
-          v14,
+          v13,
           (winrt::Windows::Foundation::IUnknown *)(a1 + 152));
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 152));
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 120));
         std::unique_ptr<void,int (*)(void const *)>::~unique_ptr<void,int (*)(void const *)>(a1 + 48);
         wil::unique_any_t<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>::~unique_any_t<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>((void **)(a1 + 32));
       }
-      v17 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
-              v14,
+      v16 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
+              v13,
               (_QWORD *)(a1 + 248));
-      *(_QWORD *)(a1 + 240) = v17;
+      *(_QWORD *)(a1 + 240) = v16;
       *v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,void>::final_suspend_awaiter::await_suspend(
-              v17,
-              v18) )
+              v16,
+              v17) )
       {
 LABEL_20:
         *(_QWORD *)(a1 + 304) = a1 - 112;

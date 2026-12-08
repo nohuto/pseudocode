@@ -25,7 +25,7 @@ __int64 __fastcall ExSweepHandleTable(_KPROCESS *a1, __int64 a2, unsigned __int8
   unsigned __int64 v7; // rbx
   int v8; // r12d
   __int64 *v9; // rsi
-  __int64 v10; // r9
+  char v10; // r9
   __int64 v11; // r8
   int v12; // eax
   __int64 *v13; // rax
@@ -63,7 +63,7 @@ __int64 __fastcall ExSweepHandleTable(_KPROCESS *a1, __int64 a2, unsigned __int8
         if ( v11 )
         {
           ExpBlockOnLockedHandleEntry(a2, v9, v11);
-          v10 = 1LL;
+          v10 = 1;
         }
         else
         {
@@ -73,7 +73,7 @@ LABEL_8:
           if ( (v7 & 0x3FF) == 0 )
           {
             v7 += 4LL;
-            v9 = (__int64 *)ExpLookupHandleTableEntry((unsigned int *)a2, v7, v11, v10);
+            v9 = (__int64 *)ExpLookupHandleTableEntry((unsigned int *)a2, v7);
             if ( !v9 )
             {
               v3 = v16;
@@ -86,7 +86,7 @@ LABEL_8:
       {
         v12 = ObCloseHandleTableEntry(a2, v9, a1, v7, a3, v10);
         --CurrentThread->KernelApcDisable;
-        v10 = 1LL;
+        v10 = 1;
         if ( v12 >= 0 )
         {
           ++v8;
@@ -96,7 +96,7 @@ LABEL_8:
     }
   }
 LABEL_11:
-  v13 = KeAbPreAcquire(a2 + 64, 0LL, 0LL);
+  v13 = KeAbPreAcquire(a2 + 64, 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 64), 0LL) )
   {
@@ -113,7 +113,7 @@ LABEL_11:
   }
   KeAbPostRelease(a2 + 64);
   *(_BYTE *)(a2 + 44) |= 4u;
-  result = KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  result = KeLeaveCriticalRegionThread();
   if ( v3 == 1 )
   {
     return KiUnstackDetachProcess((__int64)&ApcState, 0);

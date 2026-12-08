@@ -63,7 +63,7 @@ __int64 __fastcall MiInjectThreadForHotPatch(UNICODE_STRING *Argument, unsigned 
     {
       v12 = ObpReferenceObjectByHandleWithTag(
               (ULONG_PTR)ThreadHandle,
-              0x1FFFFFu,
+              0x1FFFFF,
               (__int64)PsThreadType,
               0,
               'pHmM',

@@ -24,7 +24,7 @@ NTSTATUS MmMapMdl(PMDL MemoryDescriptorList, ULONG Protection, PMM_MDL_ROUTINE D
   unsigned __int64 v10; // r14
   unsigned int v11; // ebx
   __int64 *v12; // rcx
-  __int64 v13; // rdi
+  unsigned __int64 v13; // rdi
   PSLIST_ENTRY UltraMdlContext; // rax
   unsigned __int8 CurrentIrql; // cl
   char v16; // r9
@@ -98,7 +98,7 @@ LABEL_20:
       v19 = MiFillSystemPtes((_QWORD *)v13, v10, (__int64)&MemoryDescriptorList[1], v7, 0, v23);
       if ( v19 >= 0 )
       {
-        v20 = ByteOffset + (v13 << 25 >> 16);
+        v20 = ByteOffset + ((__int64)(v13 << 25) >> 16);
         v21 = v23[0] & 1;
         if ( (v23[0] & 1) != 0 )
         {

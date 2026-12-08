@@ -28,8 +28,7 @@ void __fastcall tip::details::test_merged_data<MeetAndChatManagerTip::_tip_Publi
     cereal::JSONOutputArchive::startNode(*(cereal::JSONOutputArchive **)(v7 + 32));
     MeetAndChatManagerTip::_tip_PublisherValidationTest::serialize<cereal::JSONOutputArchive>(
       (_BYTE *)((a1 + 176) & -(__int64)(a1 != 0)),
-      *(_QWORD *)(*(_QWORD *)(v7 + 32) + 32LL),
-      a1 + 176);
+      *(_QWORD *)(*(_QWORD *)(v7 + 32) + 32LL));
     cereal::JSONOutputArchive::finishNode(*(cereal::JSONOutputArchive **)(v7 + 32));
   }
   if ( (a3 & 2) != 0 )

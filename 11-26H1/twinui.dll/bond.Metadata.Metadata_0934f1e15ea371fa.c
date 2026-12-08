@@ -12,15 +12,15 @@
 // Hidden C++ exception states: #wind=4
 bond::Metadata *__fastcall bond::Metadata::Metadata(bond::Metadata *this, const struct bond::Metadata *a2)
 {
-  std::string::string(this, (__int64)a2);
-  std::string::string((_QWORD *)this + 4, (__int64)a2 + 32);
+  std::string::string(this);
+  std::string::string((_QWORD *)this + 4);
   std::map<std::string,std::string>::map<std::string,std::string>((__int64 *)this + 8, (_QWORD *)a2 + 8);
   *((_DWORD *)this + 20) = *((_DWORD *)a2 + 20);
   *((_QWORD *)this + 11) = *((_QWORD *)a2 + 11);
   *((_QWORD *)this + 12) = *((_QWORD *)a2 + 12);
   *((_QWORD *)this + 13) = *((_QWORD *)a2 + 13);
-  std::string::string((_QWORD *)this + 14, (__int64)a2 + 112);
-  std::wstring::wstring((_QWORD *)this + 18, (__int64)a2 + 144);
+  std::string::string((_QWORD *)this + 14);
+  std::wstring::wstring((_QWORD *)this + 18);
   *((_BYTE *)this + 176) = *((_BYTE *)a2 + 176);
   return this;
 }

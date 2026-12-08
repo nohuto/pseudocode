@@ -19,7 +19,7 @@ void HviEnterKernelAperture()
   {
     if ( byte_140098C02 )
     {
-      HvipApertureVmfuncSwitchEptp(1LL);
+      HvipApertureVmfuncSwitchEptp();
     }
     else
     {

@@ -16,16 +16,16 @@
  *     _tlgKeywordOn
  */
 
-char __fastcall wil::TraceLoggingProvider::IsEnabled_(wil::TraceLoggingProvider *this, unsigned __int8 a2, __int64 a3)
+char __fastcall wil::TraceLoggingProvider::IsEnabled_(wil::TraceLoggingProvider *this, unsigned __int8 a2)
 {
-  _DWORD *v3; // rcx
-  char v4; // r9
+  _DWORD *v2; // rcx
+  char v3; // r9
 
-  v3 = (_DWORD *)*((_QWORD *)this + 1);
-  v4 = 0;
-  if ( v3 && (unsigned int)a2 < *v3 )
+  v2 = (_DWORD *)*((_QWORD *)this + 1);
+  v3 = 0;
+  if ( v2 && (unsigned int)a2 < *v2 )
   {
-    return tlgKeywordOn((__int64)v3, 0LL, a3, 0LL) != 0;
+    return tlgKeywordOn((__int64)v2, 0LL) != 0;
   }
-  return v4;
+  return v3;
 }

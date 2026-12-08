@@ -31,58 +31,57 @@ char __fastcall HalpAcpiPostSleep(unsigned int a1)
   __int64 v3; // rdx
   __int64 v4; // rcx
   __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  REGHANDLE v9; // rdi
-  __int64 v10; // rcx
-  _WORD v12[2]; // [rsp+30h] [rbp-50h] BYREF
-  _WORD v13[2]; // [rsp+34h] [rbp-4Ch] BYREF
-  int v14; // [rsp+38h] [rbp-48h] BYREF
-  int v15; // [rsp+3Ch] [rbp-44h] BYREF
-  int v16; // [rsp+40h] [rbp-40h] BYREF
+  __int64 v6; // rdx
+  __int64 v7; // r8
+  REGHANDLE v8; // rdi
+  __int64 v9; // rcx
+  _WORD v11[2]; // [rsp+30h] [rbp-50h] BYREF
+  _WORD v12[2]; // [rsp+34h] [rbp-4Ch] BYREF
+  int v13; // [rsp+38h] [rbp-48h] BYREF
+  int v14; // [rsp+3Ch] [rbp-44h] BYREF
+  int v15; // [rsp+40h] [rbp-40h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+48h] [rbp-38h] BYREF
-  int *v18; // [rsp+58h] [rbp-28h]
-  __int64 v19; // [rsp+60h] [rbp-20h]
-  int *v20; // [rsp+68h] [rbp-18h]
-  __int64 v21; // [rsp+70h] [rbp-10h]
+  int *v17; // [rsp+58h] [rbp-28h]
+  __int64 v18; // [rsp+60h] [rbp-20h]
+  int *v19; // [rsp+68h] [rbp-18h]
+  __int64 v20; // [rsp+70h] [rbp-10h]
 
-  v15 = 0;
-  v16 = 0;
   v14 = 0;
+  v15 = 0;
+  v13 = 0;
+  v11[0] = 0;
   v12[0] = 0;
-  v13[0] = 0;
   if ( (HalpPlatformFlags & 1) != 0 )
   {
     HalpCheckFixedWakeSources();
     if ( (int)HalpAcpiPmRegisterAvailable(0) >= 0 )
     {
-      HalpAcpiPmRegisterRead(0, (unsigned __int8)byte_140C62138 >> 1, (__int64)v13, 2u, 0LL);
-      v2 = v13[0];
-      v12[0] = v13[0];
+      HalpAcpiPmRegisterRead(0, (unsigned __int8)byte_140C62138 >> 1, (__int64)v12, 2u, 0LL);
+      v2 = v12[0];
+      v11[0] = v12[0];
       if ( (int)HalpAcpiPmRegisterAvailable(3) >= 0 )
       {
-        HalpAcpiPmRegisterRead(3, (unsigned __int8)byte_140C62138 >> 1, (__int64)v13, 2u, 0LL);
-        v2 = v12[0] | v13[0];
+        HalpAcpiPmRegisterRead(3, (unsigned __int8)byte_140C62138 >> 1, (__int64)v12, 2u, 0LL);
+        v2 = v11[0] | v12[0];
       }
-      v12[0] = v2 & 0xFBFF;
-      HalpAcpiPmRegisterWrite(0, (unsigned __int8)byte_140C62138 >> 1, (__int64)v12, 2u, 0LL);
+      v11[0] = v2 & 0xFBFF;
+      HalpAcpiPmRegisterWrite(0, (unsigned __int8)byte_140C62138 >> 1, (__int64)v11, 2u, 0LL);
       if ( (int)HalpAcpiPmRegisterAvailable(3) >= 0 )
       {
-        HalpAcpiPmRegisterWrite(3, (unsigned __int8)byte_140C62138 >> 1, (__int64)v12, 2u, 0LL);
+        HalpAcpiPmRegisterWrite(3, (unsigned __int8)byte_140C62138 >> 1, (__int64)v11, 2u, 0LL);
       }
     }
   }
-  HalpCheckLowMemoryPostSleep(&v15, &v16, &v14);
+  HalpCheckLowMemoryPostSleep(&v14, &v15, &v13);
   if ( (HalpPlatformFlags & 4) != 0 )
   {
-    HalpSetClockAfterSleep(v4, v3, v5, v6);
+    HalpSetClockAfterSleep(v4, v3, v5);
   }
   HalpTimerRestorePerformanceCounter();
   HalpTimerSwitchStallSource(0);
   HIBYTE(HalpWakeupState) = 0;
   *(_DWORD *)HalpWakeVector = 0;
-  HalpInterruptReinitialize(a1, v7, v8);
+  HalpInterruptReinitialize(a1, v6, v7);
   if ( !HalpResumeFromHibernate )
   {
     ((void (__fastcall *)(_QWORD))off_140C01BD0)(((a1 >> 8) & 0xF) + 1);
@@ -91,20 +90,20 @@ char __fastcall HalpAcpiPostSleep(unsigned int a1)
       HalpHvNotifyDebugDeviceAvailable();
     }
   }
-  if ( v14 )
+  if ( v13 )
   {
     if ( HalpDiagnosticEventsRegistered )
     {
-      v9 = HalpDiagnosticEventHandle;
+      v8 = HalpDiagnosticEventHandle;
       if ( EtwEventEnabled(HalpDiagnosticEventHandle, &HAL_ETW_EVENT_FIRMWARE_SLEEP_CORRUPTION) )
       {
         *(_QWORD *)&UserData.Size = 4LL;
-        UserData.Ptr = (ULONGLONG)&v14;
-        v19 = 4LL;
-        v18 = &v15;
-        v21 = 4LL;
-        v20 = &v16;
-        EtwWrite(v9, &HAL_ETW_EVENT_FIRMWARE_SLEEP_CORRUPTION, 0LL, 3u, &UserData);
+        UserData.Ptr = (ULONGLONG)&v13;
+        v18 = 4LL;
+        v17 = &v14;
+        v20 = 4LL;
+        v19 = &v15;
+        EtwWrite(v8, &HAL_ETW_EVENT_FIRMWARE_SLEEP_CORRUPTION, 0LL, 3u, &UserData);
       }
     }
   }
@@ -123,9 +122,9 @@ char __fastcall HalpAcpiPostSleep(unsigned int a1)
   {
     ((void (__fastcall *)(_QWORD))off_140C01AD0[0])(((a1 >> 8) & 0xF) + 1);
   }
-  v10 = PmAcpiDispatchTable;
-  LOBYTE(v10) = 1;
-  (*(void (__fastcall **)(__int64))(PmAcpiDispatchTable + 8))(v10);
+  v9 = PmAcpiDispatchTable;
+  LOBYTE(v9) = 1;
+  (*(void (__fastcall **)(__int64))(PmAcpiDispatchTable + 8))(v9);
   HalpRestoreNvsArea();
   HalpResetSBF();
   return 1;

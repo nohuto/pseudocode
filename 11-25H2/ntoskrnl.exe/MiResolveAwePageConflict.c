@@ -44,7 +44,7 @@ __int64 __fastcall MiResolveAwePageConflict(__int64 a1, unsigned __int64 a2, int
     }
     else if ( *(_QWORD *)(a1 + 16) == 1LL )
     {
-      MiChangePageAttribute(a2, a3, 1LL);
+      MiChangePageAttribute(a2, a3);
       return 0LL;
     }
     else

@@ -124,7 +124,7 @@ LABEL_26:
       *a2 = ValidPte;
       if ( v28 )
       {
-        MiWritePteShadow((__int64)a2, ValidPte);
+        MiWritePteShadow((__int64)a2);
       }
       v5 = a1;
       ++a2;
@@ -158,7 +158,7 @@ LABEL_5:
       *a2 = v16;
       if ( v13 )
       {
-        MiWritePteShadow((__int64)a2, v16);
+        MiWritePteShadow((__int64)a2);
       }
       goto LABEL_7;
     }

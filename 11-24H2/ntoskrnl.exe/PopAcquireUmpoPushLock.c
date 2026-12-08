@@ -19,7 +19,7 @@ char *__fastcall PopAcquireUmpoPushLock(char a1)
   --CurrentThread->KernelApcDisable;
   if ( a1 )
   {
-    result = (char *)KeAbPreAcquire((__int64)&PopUmpoPushLock, 0LL, 0LL);
+    result = (char *)KeAbPreAcquire((__int64)&PopUmpoPushLock, 0LL);
     v2 = (__int64 *)result;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&PopUmpoPushLock, 0LL) )
     {
@@ -28,7 +28,7 @@ char *__fastcall PopAcquireUmpoPushLock(char a1)
   }
   else
   {
-    v2 = KeAbPreAcquire((__int64)&PopUmpoPushLock, 0LL, 0LL);
+    v2 = KeAbPreAcquire((__int64)&PopUmpoPushLock, 0LL);
     result = (char *)_InterlockedCompareExchange64((volatile signed __int64 *)&PopUmpoPushLock, 17LL, 0LL);
     if ( result )
     {

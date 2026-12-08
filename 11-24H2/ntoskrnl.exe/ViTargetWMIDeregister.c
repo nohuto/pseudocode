@@ -9,29 +9,29 @@
  *     VfAvlLookupTreeNode
  */
 
-__int64 __fastcall ViTargetWMIDeregister(__int64 a1, __int64 a2)
+__int64 __fastcall ViTargetWMIDeregister(__int64 a1)
 {
-  int v3; // edx
-  unsigned __int64 v4; // r8
-  _QWORD *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  __int64 v8; // rax
-  __int128 v10; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v11; // [rsp+30h] [rbp-18h]
+  int v2; // edx
+  unsigned __int64 v3; // r8
+  _QWORD *v4; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rax
+  __int128 v9; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v10; // [rsp+30h] [rbp-18h]
 
-  v11 = 0LL;
   v10 = 0LL;
-  VfAvlInitializeLockContext((__int64)&v10, 0, a2);
-  v5 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v10, v4, (unsigned int)(v3 + 1));
-  if ( v5 && (v8 = v5[8]) != 0 && *(_QWORD *)(v8 + 8) == a1 )
+  v9 = 0LL;
+  VfAvlInitializeLockContext((__int64)&v9, 0);
+  v4 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v9, v3, (unsigned int)(v2 + 1));
+  if ( v4 && (v7 = v4[8]) != 0 && *(_QWORD *)(v7 + 8) == a1 )
   {
-    *(_QWORD *)(v8 + 8) = 0LL;
+    *(_QWORD *)(v7 + 8) = 0LL;
   }
   else
   {
     ++ViTargetWMIRegistrationMismatches;
-    VfAvlEnumerateNodes(v7, (__int64)&v10, (__int64)ViTargetWMIDeregisterCallback, a1);
+    VfAvlEnumerateNodes(v6, (__int64)&v9, (__int64)ViTargetWMIDeregisterCallback, a1);
   }
-  return VfAvlCleanupLockContext((__int64)&v10, v6);
+  return VfAvlCleanupLockContext((__int64)&v9, v5);
 }

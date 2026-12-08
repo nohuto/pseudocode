@@ -14,9 +14,7 @@ int __fastcall std::_Associated_state<SystemSettings::Personalization::DesktopWa
   _Mtx_t v3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   std::unique_lock<std::mutex>::unique_lock<std::mutex>((__int64)v3, (std::_Mutex_base *)(a1 + 40));
-  std::_Associated_state<SystemSettings::Personalization::DesktopWallpaperHelper>::_Maybe_run_deferred_function(
-    (__int64 *)a1,
-    (__int64)v3);
+  std::_Associated_state<SystemSettings::Personalization::DesktopWallpaperHelper>::_Maybe_run_deferred_function((__int64 *)a1);
   while ( !*(_DWORD *)(a1 + 196) )
   {
     _Cnd_wait((_Cnd_t)(a1 + 120), v3[0]);

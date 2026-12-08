@@ -50,7 +50,7 @@ __int64 __fastcall EtwpCreateUmReplyObject(ULONG_PTR BugCheckParameter2, PHANDLE
                  0,
                  EtwpRegistrationObjectType,
                  (__int64)v16,
-                 1u,
+                 1,
                  (__int64)NewObject,
                  112,
                  0,

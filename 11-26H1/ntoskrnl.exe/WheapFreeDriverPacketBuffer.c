@@ -18,9 +18,7 @@ char __fastcall WheapFreeDriverPacketBuffer(_DWORD *P)
   __int64 v6; // rcx
 
   ErrorSource = WheapGetErrorSource((__int64)&WheapErrorSourceTable, P[3]);
-  result = WheapErrDescIsDeviceDriver(
-             (unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL),
-             -(__int64)ErrorSource);
+  result = WheapErrDescIsDeviceDriver((unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL));
   if ( result )
   {
     v4 = *((_BYTE *)P + 48) == 0;

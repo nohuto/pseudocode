@@ -23,7 +23,7 @@ __int64 __fastcall CAudioEndpointId::ToString(char **a1, const void **a2)
   {
     if ( *((int *)v5 + 4) >= 0 && *(_QWORD *)v4 == *(_QWORD *)v5 )
     {
-      v6 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v4, (__int64)v3);
+      v6 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v4);
       if ( _InterlockedExchangeAdd(v5 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v5 + 8LL))(*(_QWORD *)v5, v5);

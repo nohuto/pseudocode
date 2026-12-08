@@ -13,7 +13,7 @@ void __fastcall Bbr2OnCWndEvent(unsigned int *a1)
   unsigned int v2; // eax
   int v3; // eax
   unsigned int v4; // ecx
-  __int64 v5; // rdx
+  unsigned int v5; // edx
 
   if ( a1[271] )
   {
@@ -30,11 +30,11 @@ void __fastcall Bbr2OnCWndEvent(unsigned int *a1)
       {
         v4 = a1[74];
       }
-      if ( v4 < (unsigned int)v5 )
+      if ( v4 < v5 )
       {
         v5 = v4;
       }
-      bbr_set_pacing_rate(a1, v5, 256LL);
+      bbr_set_pacing_rate(a1, v5, 256);
     }
     else if ( v3 == 3 )
     {

@@ -11,26 +11,30 @@
 
 __int64 __fastcall winrt::impl::find_iid<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  __int64 v3; // rdx
-  _QWORD *v4; // rcx
-  __int64 v5; // r9
-  __int64 v6; // r8
-  __int64 v9; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v2; // rdx
+  _QWORD *v3; // rcx
+  __int64 v4; // r9
+  __int64 v5; // r8
+  __int64 v8; // [rsp+20h] [rbp-18h] BYREF
+  _QWORD *v9; // [rsp+28h] [rbp-10h]
 
-  if ( winrt::is_guid_of<winrt::Udwm::Transitions::ITopLevelWindow3DWrapper>(a2, (__int64)a2, a3, a1, a1, (__int64)a2) )
+  v8 = a1;
+  v9 = a2;
+  if ( winrt::is_guid_of<winrt::Udwm::Transitions::ITopLevelWindow3DWrapper>(a2) )
   {
     return winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>(
-             (v5 + 8) & -(__int64)(v5 != 0),
-             v3,
+             (v4 + 8) & -(__int64)(v4 != 0),
+             v2,
              0LL,
-             -v5);
+             -v4,
+             v8,
+             v9);
   }
-  if ( winrt::is_guid_of<ITransitionAnimationVisualNative>(v4, v3, 0LL) )
+  if ( winrt::is_guid_of<ITransitionAnimationVisualNative>(v3) )
   {
-    return winrt::impl::find_iid_traits<winrt::Udwm::Transitions::implementation::UserResizeVisual>::found<IUserResizeVisualNative>(&v9);
+    return winrt::impl::find_iid_traits<winrt::Udwm::Transitions::implementation::UserResizeVisual>::found<IUserResizeVisualNative>(&v8);
   }
-  return v6;
+  return v5;
 }

@@ -100,7 +100,7 @@ __int64 __fastcall HvpMarkCellDirty(ULONG_PTR BugCheckParameter3, ULONG_PTR BugC
   }
   if ( !a3 )
   {
-    v10 = KeAbPreAcquire(BugCheckParameter3 + 80, 0LL, 0LL);
+    v10 = KeAbPreAcquire(BugCheckParameter3 + 80, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter3 + 80), 0LL) )
     {

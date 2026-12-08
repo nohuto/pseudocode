@@ -10,7 +10,7 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall NtUserRegisterPointerDeviceNotifications(__int64 a1, int a2)
+__int64 __fastcall NtUserRegisterPointerDeviceNotifications(__int64 a1, unsigned int a2)
 {
   __int64 v4; // rax
   __int64 v5; // rdx
@@ -18,12 +18,11 @@ __int64 __fastcall NtUserRegisterPointerDeviceNotifications(__int64 a1, int a2)
   int v7; // ebx
   __int64 v8; // rdi
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v10; // r8
-  struct tagTHREADINFO *v11; // rax
-  char v12; // al
+  struct tagTHREADINFO *v10; // rax
+  char v11; // al
+  struct tagTHREADINFO *v12; // rax
   struct tagTHREADINFO *v13; // rax
-  struct tagTHREADINFO *v14; // rax
-  _DWORD v16[4]; // [rsp+20h] [rbp-28h] BYREF
+  _DWORD v15[4]; // [rsp+20h] [rbp-28h] BYREF
 
   EnterCrit(0LL, 0LL);
   v4 = ValidateHwnd(a1);
@@ -42,23 +41,23 @@ __int64 __fastcall NtUserRegisterPointerDeviceNotifications(__int64 a1, int a2)
     {
       if ( !a2
         || (!(unsigned int)Feature_UIPIModernization__private_IsEnabledDeviceUsageNoInline()
-          ? (v16[0] = 0x2000,
-             v16[2] = 0,
-             v16[1] = -1,
-             v14 = PtiCurrent(),
-             v12 = UIPrivilegeIsolation::CheckAccess(*((_QWORD *)v14 + 57) + 304LL, (__int64)v16, 0LL))
-          : (v11 = PtiCurrent(),
-             v12 = UIPrivilegeIsolation::MeetsUIPIThreshold(
-                     (*((_QWORD *)v11 + 57) + 304LL) & -(__int64)(*((_QWORD *)v11 + 57) != 0LL),
+          ? (v15[0] = 0x2000,
+             v15[2] = 0,
+             v15[1] = -1,
+             v13 = PtiCurrent(),
+             v11 = UIPrivilegeIsolation::CheckAccess(*((_QWORD *)v13 + 57) + 304LL, (__int64)v15, 0LL))
+          : (v10 = PtiCurrent(),
+             v11 = UIPrivilegeIsolation::MeetsUIPIThreshold(
+                     (*((_QWORD *)v10 + 57) + 304LL) & -(__int64)(*((_QWORD *)v10 + 57) != 0LL),
                      0x2000LL)),
-            v12) )
+            v11) )
       {
-        v7 = RegisterPointerDeviceNotifications(v8, a2, v10);
+        v7 = RegisterPointerDeviceNotifications(v8, a2);
       }
       else
       {
-        v13 = PtiCurrent();
-        EtwTraceUIPISystemError(*((_QWORD *)v13 + 57), 0LL, 9LL);
+        v12 = PtiCurrent();
+        EtwTraceUIPISystemError(*((_QWORD *)v12 + 57), 0LL, 9LL);
         UserSetLastError(5);
       }
     }

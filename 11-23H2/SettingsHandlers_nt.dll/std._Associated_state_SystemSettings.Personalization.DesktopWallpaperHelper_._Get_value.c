@@ -35,9 +35,7 @@ __int64 __fastcall std::_Associated_state<SystemSettings::Personalization::Deskt
     __debugbreak();
   }
   *(_BYTE *)(a1 + 192) = 1;
-  std::_Associated_state<SystemSettings::Personalization::DesktopWallpaperHelper>::_Maybe_run_deferred_function(
-    (__int64 *)a1,
-    (__int64)v8);
+  std::_Associated_state<SystemSettings::Personalization::DesktopWallpaperHelper>::_Maybe_run_deferred_function((__int64 *)a1);
   while ( !*(_DWORD *)(a1 + 196) )
   {
     _Cnd_wait((_Cnd_t)(a1 + 120), v8[0]);

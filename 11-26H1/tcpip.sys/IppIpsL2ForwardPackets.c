@@ -20,111 +20,100 @@ void __fastcall IppIpsL2ForwardPackets(__int64 a1, _QWORD *a2, __int64 a3, char 
   int *v8; // rbp
   int v9; // r13d
   _QWORD *CompartmentById; // rax
-  __int64 v12; // r8
-  PVOID v13; // r15
+  PVOID v12; // r15
   _QWORD *InterfaceByIndex; // rbx
-  __int64 v15; // r8
-  char v16; // r14
+  char v14; // r14
   void *AnySubInterfaceOnInterface; // rbp
-  char v18; // r15
-  _QWORD *v19; // r12
-  _QWORD *v20; // rax
-  __int64 v21; // r8
-  _QWORD *v22; // rax
-  __int64 v23; // r9
-  int v24; // [rsp+20h] [rbp-78h]
-  _DWORD *v25; // [rsp+30h] [rbp-68h]
-  _QWORD *v26; // [rsp+40h] [rbp-58h] BYREF
-  _QWORD *v27; // [rsp+48h] [rbp-50h] BYREF
+  char v16; // r15
+  _QWORD *v17; // r12
+  _QWORD *v18; // rax
+  _QWORD *v19; // rax
+  _QWORD *v20; // [rsp+40h] [rbp-58h] BYREF
+  _QWORD *v21; // [rsp+48h] [rbp-50h] BYREF
   PVOID Context; // [rsp+50h] [rbp-48h]
-  __int64 v29; // [rsp+A0h] [rbp+8h] BYREF
-  char v30; // [rsp+B8h] [rbp+20h]
+  __int64 v23; // [rsp+A0h] [rbp+8h] BYREF
+  char v24; // [rsp+B8h] [rbp+20h]
 
-  v30 = a4;
-  v29 = a1;
+  v24 = a4;
+  v23 = a1;
   v6 = a6;
   v8 = a5;
   v9 = 0;
-  v27 = 0LL;
+  v21 = 0LL;
   CompartmentById = IppFindCompartmentById((__int64)a5, *a6);
   Context = CompartmentById;
-  v13 = CompartmentById;
+  v12 = CompartmentById;
   if ( CompartmentById )
   {
     InterfaceByIndex = IppFindInterfaceByIndex((__int64)CompartmentById, v6[1]);
-    if ( !InterfaceByIndex )
+    if ( InterfaceByIndex )
     {
-      LOBYTE(v15) = v8 == &Ipv4Global;
-      IppIpsDropFailedClientChain(a2, a3, v15, 935LL, -536854192, 0, 0LL);
-      goto LABEL_11;
-    }
-    v16 = v8 == &Ipv4Global;
-    if ( (InterfaceByIndex[49] & 1) != 0 )
-    {
-      v25 = InterfaceByIndex;
-      v23 = 937LL;
-      v24 = -536854191;
+      v14 = v8 == &Ipv4Global;
+      if ( (InterfaceByIndex[49] & 1) != 0 )
+      {
+        IppIpsDropFailedClientChain(a2, a3, v14, 937, -536854191, 0, InterfaceByIndex);
+      }
+      else
+      {
+        AnySubInterfaceOnInterface = (void *)IppFindAnySubInterfaceOnInterface((__int64)InterfaceByIndex);
+        if ( AnySubInterfaceOnInterface )
+        {
+          v16 = v24;
+          v17 = &v21;
+          do
+          {
+            v18 = a2;
+            v20 = a2;
+            a2 = (_QWORD *)*a2;
+            LODWORD(v23) = 0;
+            *v18 = 0LL;
+            if ( IppIpsPrepareNblForL2Forward(
+                   (__int64 *)&v20,
+                   (__int64)InterfaceByIndex,
+                   (__int64)AnySubInterfaceOnInterface,
+                   v14,
+                   v16,
+                   (*(_BYTE *)(a3 + 40) & 4) != 0,
+                   *(_DWORD *)(a3 + 44),
+                   &v23,
+                   (__int64)v20) )
+            {
+              v19 = v20;
+              ++v9;
+              *v17 = v20;
+              v17 = v19;
+            }
+            else
+            {
+              IppIpsDropFailedClientChain(v20, a3, v14, v23, -536854189, 0, InterfaceByIndex);
+            }
+          }
+          while ( a2 );
+          IppIpsBatchL2ForwardNbls(
+            v21,
+            (__int64)InterfaceByIndex,
+            (__int64)AnySubInterfaceOnInterface,
+            v9,
+            v24,
+            (__int64)a6);
+          IppDereferenceSubInterface(AnySubInterfaceOnInterface);
+          v12 = Context;
+        }
+        else
+        {
+          IppIpsDropFailedClientChain(a2, a3, v14, 936, -536854190, 0, InterfaceByIndex);
+        }
+      }
+      IppDereferenceInterface(InterfaceByIndex);
     }
     else
     {
-      AnySubInterfaceOnInterface = (void *)IppFindAnySubInterfaceOnInterface((__int64)InterfaceByIndex);
-      if ( AnySubInterfaceOnInterface )
-      {
-        v18 = v30;
-        v19 = &v27;
-        do
-        {
-          v20 = a2;
-          v26 = a2;
-          a2 = (_QWORD *)*a2;
-          LODWORD(v29) = 0;
-          *v20 = 0LL;
-          if ( IppIpsPrepareNblForL2Forward(
-                 (__int64 *)&v26,
-                 (__int64)InterfaceByIndex,
-                 (__int64)AnySubInterfaceOnInterface,
-                 v16,
-                 v18,
-                 (*(_BYTE *)(a3 + 40) & 4) != 0,
-                 *(_DWORD *)(a3 + 44),
-                 &v29,
-                 (__int64)v26) )
-          {
-            v22 = v26;
-            ++v9;
-            *v19 = v26;
-            v19 = v22;
-          }
-          else
-          {
-            LOBYTE(v21) = v16;
-            IppIpsDropFailedClientChain(v26, a3, v21, (unsigned int)v29, -536854189, 0, InterfaceByIndex);
-          }
-        }
-        while ( a2 );
-        IppIpsBatchL2ForwardNbls(
-          v27,
-          (__int64)InterfaceByIndex,
-          (__int64)AnySubInterfaceOnInterface,
-          v9,
-          v30,
-          (__int64)a6);
-        IppDereferenceSubInterface(AnySubInterfaceOnInterface);
-        v13 = Context;
-        goto LABEL_10;
-      }
-      v25 = InterfaceByIndex;
-      v23 = 936LL;
-      v24 = -536854190;
+      IppIpsDropFailedClientChain(a2, a3, v8 == &Ipv4Global, 935, -536854192, 0, 0LL);
     }
-    LOBYTE(v15) = v16;
-    IppIpsDropFailedClientChain(a2, a3, v15, v23, v24, 0, v25);
-LABEL_10:
-    IppDereferenceInterface(InterfaceByIndex);
-LABEL_11:
-    IppDereferenceCompartment(v13);
-    return;
+    IppDereferenceCompartment(v12);
   }
-  LOBYTE(v12) = v8 == &Ipv4Global;
-  IppIpsDropFailedClientChain(a2, a3, v12, 934LL, -536854193, 0, 0LL);
+  else
+  {
+    IppIpsDropFailedClientChain(a2, a3, v8 == &Ipv4Global, 934, -536854193, 0, 0LL);
+  }
 }

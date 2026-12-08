@@ -26,10 +26,10 @@ void __fastcall FreeHidProcessRequest(struct tagPROCESS_HID_REQUEST *a1, int a2,
       DerefIncludeRequest(a1, a3, v6, 1);
       break;
     case 2:
-      DerefPageOnlyRequest(a1, a3, 1LL);
+      DerefPageOnlyRequest(a1, a3, 1);
       break;
     case 3:
-      DerefExcludeRequest(a1, v6, 1LL);
+      DerefExcludeRequest(a1, v6, 1);
       break;
   }
   v7 = *(_QWORD *)a1;

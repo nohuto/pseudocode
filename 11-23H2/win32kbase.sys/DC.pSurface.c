@@ -24,8 +24,7 @@ void __fastcall DC::pSurface(DC *this, struct SURFACE *a2)
   {
     DC::vSetDpiScaling(
       v3,
-      _mm_unpacklo_ps((__m128)*(unsigned int *)(v2 + 660), (__m128)*(unsigned int *)(v2 + 664)).m128_i64[0],
-      0LL);
+      _mm_unpacklo_ps((__m128)*(unsigned int *)(v2 + 660), (__m128)*(unsigned int *)(v2 + 664)).m128_i64[0]);
   }
   else
   {

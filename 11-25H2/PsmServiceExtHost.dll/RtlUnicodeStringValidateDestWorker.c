@@ -21,7 +21,7 @@ __int64 __fastcall RtlUnicodeStringValidateDestWorker(__int64 a1, _QWORD *a2, un
   {
     *a4 = 0LL;
   }
-  v9 = RtlUnicodeStringValidateWorker(a1, (__int64)a2, (__int64)a3, (__int64)a4);
+  v9 = RtlUnicodeStringValidateWorker(a1);
   if ( v9 >= 0 )
   {
     if ( v8 )

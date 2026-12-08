@@ -10,7 +10,7 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-char __fastcall LegacyWindowWrapper::SendVisibilityToWindow(__int64 a1, unsigned int a2)
+char __fastcall LegacyWindowWrapper::SendVisibilityToWindow(__int64 a1, int a2)
 {
   char result; // al
   __int64 v5; // rsi
@@ -29,8 +29,8 @@ char __fastcall LegacyWindowWrapper::SendVisibilityToWindow(__int64 a1, unsigned
     LOBYTE(v6) = a2 == 1;
     (*(void (__fastcall **)(_QWORD, __int64, _QWORD, _QWORD, __int64))(*(_QWORD *)*v7 + 24LL))(*v7, v5, 0LL, 0LL, v6);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v8);
-    WindowReadyState::VisibilityChanged((WindowReadyState *)(a1 + 368), 0LL, a2);
-    return WindowReadyState::VisibilityChanged((WindowReadyState *)(a1 + 368), 1LL, a2);
+    WindowReadyState::VisibilityChanged((WindowReadyState *)(a1 + 368));
+    return WindowReadyState::VisibilityChanged((WindowReadyState *)(a1 + 368));
   }
   return result;
 }

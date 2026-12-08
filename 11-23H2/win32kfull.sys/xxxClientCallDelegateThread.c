@@ -36,7 +36,7 @@ __int64 __fastcall xxxClientCallDelegateThread(__int64 a1, __int64 a2, __int64 a
   v10 = *(_QWORD *)(a2 + 24);
   v11 = *(_DWORD *)(a2 + 32);
   v12 = *(_QWORD *)(a2 + 36);
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v14, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v14);
   EtwTraceBeginCallback(50LL);
   v3 = KeUserModeCallback(50LL, (__int64)v6, 64LL, (__int64)&v16, (__int64)&v15);
   EtwTraceEndCallback(50LL);

@@ -17,34 +17,33 @@ __int64 *__fastcall Microsoft::WRL::Details::Make<ViewEventArgsForWindowingSetti
         _QWORD *a2,
         int *a3)
 {
-  __int64 v6; // rcx
-  void *v7; // rdi
-  int v8; // ebx
-  __int64 v9; // rbx
-  __int64 v11[5]; // [rsp+38h] [rbp-28h] BYREF
-  char v12; // [rsp+80h] [rbp+20h]
+  void *v6; // rdi
+  int v7; // ebx
+  __int64 v8; // rbx
+  __int64 v10[5]; // [rsp+38h] [rbp-28h] BYREF
+  char v11; // [rsp+80h] [rbp+20h]
 
-  v12 = (char)a1;
+  v11 = (char)a1;
   *a1 = 0LL;
-  v7 = operator new(136LL, (const struct std::nothrow_t *)&std::nothrow);
-  if ( v7 )
+  v6 = operator new(136LL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v6 )
   {
-    v8 = *a3;
-    v11[0] = 0LL;
-    v11[1] = 0LL;
-    v11[2] = (__int64)v11;
-    v11[3] = (__int64)v11;
-    v11[0] = (__int64)std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>::_Buyheadnode<std::allocator<std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>>>(v6);
+    v7 = *a3;
+    v10[0] = 0LL;
+    v10[1] = 0LL;
+    v10[2] = (__int64)v10;
+    v10[3] = (__int64)v10;
+    v10[0] = (__int64)std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>::_Buyheadnode<std::allocator<std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>>>();
     std::_Tree<std::_Tmap_traits<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>,std::less<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>>,std::allocator<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>>,0>>::_Copy<std::_Tree<std::_Tmap_traits<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>,std::less<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>>,std::allocator<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>>,0>>::_Copy_tag>(
-      v11,
+      v10,
       a2,
-      v12);
-    v9 = ViewEventArgsForWindowingSettings::ViewEventArgsForWindowingSettings((__int64)v7, v11, v8);
+      v11);
+    v8 = ViewEventArgsForWindowingSettings::ViewEventArgsForWindowingSettings((__int64)v6, v10, v7);
     if ( *a1 )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewHostItemEventArgsBase,Windows::Internal::Shell::Holographic::IViewHostItemPropertyChangedArgs>::Release(*a1);
     }
-    *a1 = v9;
+    *a1 = v8;
   }
   return a1;
 }

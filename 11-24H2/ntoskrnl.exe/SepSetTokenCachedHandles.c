@@ -64,7 +64,7 @@ __int64 __fastcall SepSetTokenCachedHandles(_QWORD *a1, PSID *a2, unsigned int a
   v13 = a1[27] + 96LL;
   v21 = v4;
   --CurrentThread->KernelApcDisable;
-  v14 = KeAbPreAcquire(v13, 0LL, 0LL);
+  v14 = KeAbPreAcquire(v13, 0LL);
   v15 = v14;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v13, 0LL) )
   {

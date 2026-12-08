@@ -911,7 +911,7 @@ LABEL_14:
 LABEL_22:
     if ( a2 )
     {
-      a2 = (char *)KeAbPreAcquire(a3, (__int64)a2, 0LL);
+      a2 = (char *)KeAbPreAcquire(a3, (__int64)a2);
     }
   }
   result = _InterlockedCompareExchange64((volatile signed __int64 *)a1, v7 + 1, v7);

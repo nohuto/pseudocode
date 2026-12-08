@@ -10,7 +10,7 @@
 PVOID __stdcall HalAllocateCrashDumpRegisters(PADAPTER_OBJECT AdapterObject, PULONG NumberOfMapRegisters)
 {
   __int64 v3; // rax
-  unsigned int *v4; // rdx
+  int *v4; // rdx
   ULONG v5; // edi
   __int64 v6; // rbx
   int v7; // edx
@@ -38,7 +38,7 @@ PVOID __stdcall HalAllocateCrashDumpRegisters(PADAPTER_OBJECT AdapterObject, PUL
       HalpDmaHibernatePhase1RegisterSetIndex = v7 + 1;
       return result;
     }
-    if ( *v4 > *(_DWORD *)(v3 + 232) )
+    if ( (unsigned int)*v4 > *(_DWORD *)(v3 + 232) )
     {
       *(_DWORD *)(v3 + 248) = 0;
       result = 0LL;

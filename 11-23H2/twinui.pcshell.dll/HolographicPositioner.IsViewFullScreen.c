@@ -24,7 +24,7 @@ __int64 __fastcall HolographicPositioner::IsViewFullScreen(
   __int64 v12; // [rsp+40h] [rbp+18h] BYREF
 
   *a3 = 0;
-  HolographicPositioner::_FindViewHostItem((__int64)this - 128, &v12, (__int64)a2);
+  HolographicPositioner::_FindViewHostItem((__int64)this - 128, &v12);
   if ( !v12 )
   {
     v4 = -2147024809;

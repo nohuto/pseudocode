@@ -48,7 +48,7 @@ __int64 __fastcall RtlpHpLfhPrivateSlotShutdown(__int64 a1, __int64 a2, __int64 
   v6 = (unsigned __int8 *)(a1 + (v4 << 6));
   v28 = (__int64 *)&v28;
   v7 = a3;
-  RtlpHpLfhSlotActiveSubsegmentReset(a2, a2);
+  RtlpHpLfhSlotActiveSubsegmentReset(a2);
   RtlpHpLfhOwnerRunMaintenance((__int64 *)a1, a2, (unsigned __int64 *)&v28, 2);
   v10 = 0;
   v11 = *(__int64 **)(a2 + 40);

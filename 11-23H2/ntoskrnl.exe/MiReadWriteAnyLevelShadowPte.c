@@ -73,7 +73,7 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
     {
       if ( v9 != 17 )
       {
-        MiUnmapPageInHyperSpaceWorker(Flink, v9, 0x80000000LL);
+        MiUnmapPageInHyperSpaceWorker(Flink, v9);
       }
       v14 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v19);
       v15 = MiMapPageInHyperSpaceWorker((v14 >> 12) & 0xFFFFFFFFFFLL, &v23, 0x80000000);
@@ -139,12 +139,12 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
   *v12 = a4;
   if ( HasShadow )
   {
-    MiWritePteShadow((__int64)v12, a4);
+    MiWritePteShadow((__int64)v12);
   }
 LABEL_14:
   if ( v9 != 17 )
   {
-    MiUnmapPageInHyperSpaceWorker(Flink, v9, 0x80000000LL);
+    MiUnmapPageInHyperSpaceWorker(Flink, v9);
   }
   return v11;
 }

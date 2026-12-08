@@ -11,47 +11,43 @@
  *     HMValidateHandleNoSecure
  */
 
-__int64 __fastcall xxxHandleDestroyGhostWindow(struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall xxxHandleDestroyGhostWindow(struct tagWND *a1, __int64 a2)
 {
-  int v5; // esi
+  int v3; // esi
+  __int64 v4; // rax
+  __int64 v5; // rdx
   __int64 v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // rax
-  struct tagWND *v11; // rbx
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  __int64 v15; // rdx
+  struct tagWND *v7; // rbx
+  __int64 v8; // rdx
+  __int64 v9; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v5 = 0;
-  v6 = RemoveGhostProp(a1, a2, a3, a4);
-  if ( !v6 )
+  v3 = 0;
+  v4 = RemoveGhostProp(a1, a2);
+  if ( !v4 )
   {
-    v6 = RemoveFrostProp(a1, v7, v8, v9);
-    if ( !v6 )
+    v4 = RemoveFrostProp(a1, v5);
+    if ( !v4 )
     {
       return 0LL;
     }
-    v5 = 1;
+    v3 = 1;
   }
-  v10 = HMValidateHandleNoSecure(v6, 1);
-  v11 = (struct tagWND *)v10;
-  if ( v10 )
+  v6 = HMValidateHandleNoSecure(v4, 1);
+  v7 = (struct tagWND *)v6;
+  if ( v6 )
   {
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v10);
-    if ( v5 )
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v6);
+    if ( v3 )
     {
-      RemoveFrostProp(v11, v12, v13, v14);
+      RemoveFrostProp(v7, v8);
     }
     else
     {
-      RemoveGhostProp(v11, v12, v13, v14);
+      RemoveGhostProp(v7, v8);
     }
-    xxxHideGhostWindow(a1, v11);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
+    xxxHideGhostWindow(a1, v7);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v9);
   }
   return 0LL;
 }

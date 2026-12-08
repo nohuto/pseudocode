@@ -10,12 +10,10 @@
 
 __int64 __fastcall CBaseTrayFlyoutExperienceManager::SetBorderAccent(CBaseTrayFlyoutExperienceManager *this, int a2)
 {
-  unsigned int v2; // r11d
-  CBaseTrayFlyoutExperienceManager *v3; // r10
+  CBaseTrayFlyoutExperienceManager *v2; // r10
   unsigned int BorderFlagFromStuckEdge; // eax
 
-  v2 = 0;
-  v3 = this;
+  v2 = this;
   if ( a2 )
   {
     BorderFlagFromStuckEdge = CBaseTrayFlyoutExperienceManager::GetBorderFlagFromStuckEdge(this, *((_DWORD *)this + 92));
@@ -24,6 +22,6 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::SetBorderAccent(CBaseTrayFl
   {
     BorderFlagFromStuckEdge = 0;
   }
-  CSingleViewShellExperience::ShowBorder((__int64)v3 + 72, BorderFlagFromStuckEdge, v2, 0LL, 0LL);
+  CSingleViewShellExperience::ShowBorder((__int64)v2 + 72, BorderFlagFromStuckEdge);
   return 0LL;
 }

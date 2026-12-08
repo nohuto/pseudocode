@@ -19,17 +19,15 @@ __int64 __fastcall InitializeTouchInjectionWorker(unsigned int a1, int a2, __int
   __int64 v9; // rdi
   __int64 PseudoDigitizerDevice; // r15
   __int64 v11; // rax
-  int v12; // edx
-  int v13; // ecx
-  __int64 v14; // r8
-  _QWORD *v15; // r14
-  __int64 v16; // rcx
-  int v17; // edx
-  __int64 v18; // r8
-  __int64 v19; // rsi
-  __int128 v20; // xmm0
-  __int64 v21; // rax
-  _QWORD v23[5]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  _QWORD *v14; // r14
+  __int64 v15; // rcx
+  __int64 v16; // rdx
+  __int64 v17; // rsi
+  __int128 v18; // xmm0
+  __int64 v19; // rax
+  _QWORD v21[5]; // [rsp+20h] [rbp-28h] BYREF
 
   v4 = 0LL;
   v5 = a1;
@@ -53,7 +51,7 @@ __int64 __fastcall InitializeTouchInjectionWorker(unsigned int a1, int a2, __int
   if ( !*(_QWORD *)(a3 + 872) )
   {
     v11 = Win32AllocPoolWithQuotaZInit(16LL, 1953067861LL);
-    v15 = (_QWORD *)v11;
+    v14 = (_QWORD *)v11;
     if ( !v11 )
     {
 LABEL_12:
@@ -61,34 +59,34 @@ LABEL_12:
       return 0LL;
     }
     *(_QWORD *)(v11 + 8) = a3;
-    v16 = *(_QWORD *)(W32GetUserSessionState(v13, v12, v14) + 20432);
-    *v15 = v16;
-    *(_QWORD *)(W32GetUserSessionState(v16, v17, v18) + 20432) = v15;
+    v15 = *(_QWORD *)(W32GetUserSessionState(v13, v12) + 20432);
+    *v14 = v15;
+    *(_QWORD *)(W32GetUserSessionState(v15, v16) + 20432) = v14;
   }
   *(_QWORD *)(a3 + 872) = v9;
-  v23[0] = v9 + 16;
-  v23[1] = PseudoDigitizerDevice;
-  HMAssignmentLock((__int64)v23, 0LL);
-  v19 = v5;
-  v20 = *(_OWORD *)(*(_QWORD *)(PseudoDigitizerDevice + 480) + 160LL);
+  v21[0] = v9 + 16;
+  v21[1] = PseudoDigitizerDevice;
+  HMAssignmentLock((__int64)v21, 0LL);
+  v17 = v5;
+  v18 = *(_OWORD *)(*(_QWORD *)(PseudoDigitizerDevice + 480) + 160LL);
   *(_DWORD *)(v9 + 24) = a2;
   *(_DWORD *)(v9 + 28) = v5;
-  *(_OWORD *)v9 = v20;
-  v21 = Win32AllocPoolWithQuotaZInit(12 * v5, 1953067861LL);
-  if ( !v21 )
+  *(_OWORD *)v9 = v18;
+  v19 = Win32AllocPoolWithQuotaZInit(12 * v5, 1953067861LL);
+  if ( !v19 )
   {
     goto LABEL_12;
   }
-  *(_QWORD *)(v9 + 80) = v21;
+  *(_QWORD *)(v9 + 80) = v19;
   if ( (_DWORD)v5 )
   {
     do
     {
       v4 += 12LL;
       *(_DWORD *)(*(_QWORD *)(v9 + 80) + v4 - 4) = 0x40000;
-      --v19;
+      --v17;
     }
-    while ( v19 );
+    while ( v17 );
   }
   return 1LL;
 }

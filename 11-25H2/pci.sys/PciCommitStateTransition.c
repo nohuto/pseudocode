@@ -38,7 +38,7 @@ __int64 __fastcall PciCommitStateTransition(__int64 a1, int a2)
   {
     Default = imp_WppRecorderLogGetDefault(WPP_GLOBAL_Control);
   }
-  PciEtwLogPnpStateChange(a1, a2, 1, 0LL);
+  PciEtwLogPnpStateChange(a1, a2, 1);
   PciGetDeviceExtensionIdentifier(a1, v5, v10);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing )
   {

@@ -40,85 +40,84 @@ void __fastcall CMonitorManager::DoHandleDefaultDeviceChanged(
   unsigned __int64 v6; // rsi
   unsigned __int16 *v7; // rax
   __int64 *Next; // rax
-  __int64 v9; // rdx
-  _UNKNOWN **v10; // r10
-  __int64 v11; // rbx
-  const wchar_t *v12; // rax
-  __int64 v13; // r10
-  const wchar_t *v14; // r8
-  bool v15; // zf
+  _UNKNOWN **v9; // r10
+  __int64 v10; // rbx
+  const wchar_t *v11; // rax
+  __int64 v12; // r10
+  const wchar_t *v13; // r8
+  bool v14; // zf
   unsigned __int64 i; // rbx
-  int v17; // esi
+  int v16; // esi
   unsigned int j; // ebx
+  int v18; // eax
   int v19; // eax
-  int v20; // eax
   int MonitorForCaptureDeviceIfAppropriate; // eax
-  unsigned __int16 *v22; // rcx
-  char *v23; // rbx
-  CMonitorManager *v24; // rcx
-  const char *v25; // r9
-  ATL::CAtlException *v26; // rbx
-  _QWORD *v27; // [rsp+30h] [rbp-B8h] BYREF
-  struct IMMDevice *v28; // [rsp+38h] [rbp-B0h] BYREF
-  unsigned int v29; // [rsp+40h] [rbp-A8h] BYREF
-  __int64 v30; // [rsp+48h] [rbp-A0h] BYREF
-  unsigned __int16 *v31; // [rsp+50h] [rbp-98h] BYREF
-  struct IMMDevice *v32; // [rsp+58h] [rbp-90h] BYREF
+  unsigned __int16 *v21; // rcx
+  char *v22; // rbx
+  CMonitorManager *v23; // rcx
+  const char *v24; // r9
+  ATL::CAtlException *v25; // rbx
+  __int64 v26; // [rsp+30h] [rbp-B8h] BYREF
+  struct IMMDevice *v27; // [rsp+38h] [rbp-B0h] BYREF
+  unsigned int v28; // [rsp+40h] [rbp-A8h] BYREF
+  __int64 v29; // [rsp+48h] [rbp-A0h] BYREF
+  unsigned __int16 *v30; // [rsp+50h] [rbp-98h] BYREF
+  struct IMMDevice *v31; // [rsp+58h] [rbp-90h] BYREF
   LPCRITICAL_SECTION lpCriticalSection; // [rsp+60h] [rbp-88h] BYREF
-  char v34; // [rsp+68h] [rbp-80h]
-  __int64 v35; // [rsp+70h] [rbp-78h] BYREF
-  unsigned __int64 v36; // [rsp+78h] [rbp-70h]
-  __int64 v37; // [rsp+80h] [rbp-68h]
-  int v38; // [rsp+88h] [rbp-60h]
-  LPCRITICAL_SECTION v39; // [rsp+90h] [rbp-58h] BYREF
-  char v40; // [rsp+98h] [rbp-50h]
-  ATL::CAtlException *v41; // [rsp+A0h] [rbp-48h] BYREF
-  CMonitorManager::CaptureMonitor *v42; // [rsp+F0h] [rbp+8h] BYREF
-  enum __MIDL___MIDL_itf_mmdeviceapi_0000_0000_0001 v43; // [rsp+F8h] [rbp+10h]
-  const unsigned __int16 *v44; // [rsp+100h] [rbp+18h]
-  __int64 v45; // [rsp+108h] [rbp+20h] BYREF
+  char v33; // [rsp+68h] [rbp-80h]
+  __int64 v34; // [rsp+70h] [rbp-78h] BYREF
+  unsigned __int64 v35; // [rsp+78h] [rbp-70h]
+  __int64 v36; // [rsp+80h] [rbp-68h]
+  int v37; // [rsp+88h] [rbp-60h]
+  LPCRITICAL_SECTION v38; // [rsp+90h] [rbp-58h] BYREF
+  char v39; // [rsp+98h] [rbp-50h]
+  ATL::CAtlException *v40; // [rsp+A0h] [rbp-48h] BYREF
+  CMonitorManager::CaptureMonitor *v41; // [rsp+F0h] [rbp+8h] BYREF
+  enum __MIDL___MIDL_itf_mmdeviceapi_0000_0000_0001 v42; // [rsp+F8h] [rbp+10h]
+  const unsigned __int16 *v43; // [rsp+100h] [rbp+18h]
+  __int64 v44; // [rsp+108h] [rbp+20h] BYREF
 
-  v44 = a3;
-  v43 = a2;
-  v42 = this;
+  v43 = a3;
+  v42 = a2;
+  v41 = this;
   v3 = a2;
   v4 = this;
-  v39 = (LPCRITICAL_SECTION)((char *)this + 16);
-  v40 = 0;
-  ATL::CCritSecLock::Lock(&v39);
+  v38 = (LPCRITICAL_SECTION)((char *)this + 16);
+  v39 = 0;
+  ATL::CCritSecLock::Lock(&v38);
   if ( *((_DWORD *)v4 + 14) != 1 )
   {
     goto LABEL_85;
   }
   lpCriticalSection = (LPCRITICAL_SECTION)((char *)v4 + 72);
-  v34 = 0;
+  v33 = 0;
   ATL::CCritSecLock::Lock(&lpCriticalSection);
-  v30 = 0LL;
-  v32 = 0LL;
-  v35 = 0LL;
+  v29 = 0LL;
+  v31 = 0LL;
+  v34 = 0LL;
   v6 = 0LL;
+  v35 = 0LL;
   v36 = 0LL;
-  v37 = 0LL;
-  v38 = 0;
+  v37 = 0;
   v7 = (unsigned __int16 *)*((_QWORD *)v4 + 14);
-  v31 = v7;
+  v30 = v7;
   while ( v7 )
   {
-    Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(v5, (_QWORD **)&v31);
-    ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v27, *Next);
-    v10 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    Next = ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::GetNext(v5, (_QWORD **)&v30);
+    ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(&v26, *Next);
+    v9 = (_UNKNOWN **)WPP_GLOBAL_Control;
     if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control
       || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) == 0
       || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
     {
-      v11 = (__int64)v27;
+      v10 = v26;
     }
     else
     {
-      v11 = (__int64)v27;
-      v12 = (const wchar_t *)std::wstring::c_str((__int64)(v27 + 17), v9, *(_QWORD *)(v27[26] + 96LL));
-      WPP_SF_SS(*(_QWORD *)(v13 + 16), 0x1Eu, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v12, v14);
-      v10 = (_UNKNOWN **)WPP_GLOBAL_Control;
+      v10 = v26;
+      v11 = (const wchar_t *)std::wstring::c_str(v26 + 136);
+      WPP_SF_SS(*(_QWORD *)(v12 + 16), 0x1Eu, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v11, v13);
+      v9 = (_UNKNOWN **)WPP_GLOBAL_Control;
     }
     if ( v3 )
     {
@@ -126,120 +125,120 @@ void __fastcall CMonitorManager::DoHandleDefaultDeviceChanged(
       {
         goto LABEL_21;
       }
-      v15 = *(_QWORD *)(v11 + 72) == 0LL;
+      v14 = *(_QWORD *)(v10 + 72) == 0LL;
     }
     else
     {
-      v15 = *(_QWORD *)(v11 + 104) == 0LL;
+      v14 = *(_QWORD *)(v10 + 104) == 0LL;
     }
-    if ( v15 )
+    if ( v14 )
     {
-      if ( v10 != &WPP_GLOBAL_Control && (*((_DWORD *)v10 + 7) & 0x800000) != 0 && *((_BYTE *)v10 + 25) >= 4u )
+      if ( v9 != &WPP_GLOBAL_Control && (*((_DWORD *)v9 + 7) & 0x800000) != 0 && *((_BYTE *)v9 + 25) >= 4u )
       {
-        WPP_SF_((__int64)v10[2], 0x1Fu, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids);
+        WPP_SF_((__int64)v9[2], 0x1Fu, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids);
       }
       try
       {
         ATL::CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::Add(
-          &v35,
-          v11);
+          &v34,
+          v10);
       }
-      catch ( ATL::CAtlException *v41 )
+      catch ( ATL::CAtlException *v40 )
       {
-        v26 = v41;
-        if ( *(_DWORD *)v41 == -1073741571 )
+        v25 = v40;
+        if ( *(_DWORD *)v40 == -1073741571 )
         {
           _o__resetstkoflw();
         }
-        LODWORD(v45) = *(_DWORD *)v26;
-        if ( (int)v45 < 0 )
+        LODWORD(v44) = *(_DWORD *)v25;
+        if ( (int)v44 < 0 )
         {
-          v4 = v42;
-          v3 = v43;
-          v6 = v36;
+          v4 = v41;
+          v3 = v42;
+          v6 = v35;
           goto LABEL_21;
         }
-        v4 = v42;
-        v3 = v43;
+        v4 = v41;
+        v3 = v42;
       }
-      v6 = v36;
+      v6 = v35;
     }
 LABEL_21:
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v27);
-    v7 = v31;
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v26);
+    v7 = v30;
   }
   for ( i = 0LL; i < v6; ++i )
   {
     ATL::CComPtrBase<CMonitorManager::CaptureMonitor>::CComPtrBase<CMonitorManager::CaptureMonitor>(
-      &v42,
-      *(_QWORD *)(v35 + 8 * i));
-    v45 = 0LL;
+      &v41,
+      *(_QWORD *)(v34 + 8 * i));
+    v44 = 0LL;
     if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
       && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
       && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
     {
       WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x20u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids);
     }
-    if ( *((_BYTE *)v42 + 49) )
+    if ( *((_BYTE *)v41 + 49) )
     {
-      CMonitorManager::CaptureMonitor::HandleDefaultDeviceChanges(v42);
+      CMonitorManager::CaptureMonitor::HandleDefaultDeviceChanges(v41);
     }
     else
     {
-      CMonitorManager::RemoveMonitor(v4, v42, 1);
+      CMonitorManager::RemoveMonitor(v4, v41, 1);
     }
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v45);
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v42);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v44);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v41);
   }
-  v17 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64, __int64 *))(**((_QWORD **)v4 + 8) + 24LL))(
+  v16 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64, __int64 *))(**((_QWORD **)v4 + 8) + 24LL))(
           *((_QWORD *)v4 + 8),
           2LL,
           1LL,
-          &v30);
-  if ( v17 < 0
-    || (v29 = 0, v17 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v30 + 24LL))(v30, &v29), v17 < 0) )
+          &v29);
+  if ( v16 < 0
+    || (v28 = 0, v16 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v29 + 24LL))(v29, &v28), v16 < 0) )
   {
-    ATL::CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::~CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>((__int64)&v35);
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v32);
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v30);
+    ATL::CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::~CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>((__int64)&v34);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v31);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v29);
     ATL::CCritSecLock::~CCritSecLock(&lpCriticalSection);
     goto LABEL_81;
   }
-  for ( j = 0; j < v29; ++j )
+  for ( j = 0; j < v28; ++j )
   {
-    v28 = 0LL;
     v27 = 0LL;
-    v31 = 0LL;
-    LOBYTE(v42) = 0;
-    LODWORD(v45) = 0;
-    if ( (*(int (__fastcall **)(__int64, _QWORD, struct IMMDevice **))(*(_QWORD *)v30 + 32LL))(v30, j, &v28) < 0 )
+    v26 = 0LL;
+    v30 = 0LL;
+    LOBYTE(v41) = 0;
+    LODWORD(v44) = 0;
+    if ( (*(int (__fastcall **)(__int64, _QWORD, struct IMMDevice **))(*(_QWORD *)v29 + 32LL))(v29, j, &v27) < 0 )
     {
       CoTaskMemFree(0LL);
-      if ( v27 )
+      if ( v26 )
       {
-        (*(void (__fastcall **)(_QWORD *))(*v27 + 16LL))(v27);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v26 + 16LL))(v26);
       }
 LABEL_50:
-      if ( v28 )
+      if ( v27 )
       {
-        ((void (__fastcall *)(struct IMMDevice *))v28->lpVtbl->Release)(v28);
+        ((void (__fastcall *)(struct IMMDevice *))v27->lpVtbl->Release)(v27);
       }
       continue;
     }
-    if ( ((__int64 (__fastcall *)(struct IMMDevice *, GUID *, _QWORD **))v28->lpVtbl->QueryInterface)(
-           v28,
+    if ( ((__int64 (__fastcall *)(struct IMMDevice *, GUID *, __int64 *))v27->lpVtbl->QueryInterface)(
+           v27,
            &GUID_1be09788_6894_4089_8586_9a2a6c265ac5,
-           &v27) < 0
-      || (*(int (__fastcall **)(_QWORD *, __int64 *))(*v27 + 24LL))(v27, &v45) < 0 )
+           &v26) < 0
+      || (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v26 + 24LL))(v26, &v44) < 0 )
     {
-      v22 = 0LL;
+      v21 = 0LL;
       goto LABEL_67;
     }
-    v19 = v45;
-    if ( !(_DWORD)v45 )
+    v18 = v44;
+    if ( !(_DWORD)v44 )
     {
-      v20 = CMonitorManager::EnableAudioMirroringOnEndpointIfAppropriate(v4, v28, *((unsigned __int16 **)v4 + 42));
-      if ( v20 < 0 )
+      v19 = CMonitorManager::EnableAudioMirroringOnEndpointIfAppropriate(v4, v27, *((unsigned __int16 **)v4 + 42));
+      if ( v19 < 0 )
       {
         if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
           && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
@@ -249,23 +248,23 @@ LABEL_50:
             *((_QWORD *)WPP_GLOBAL_Control + 2),
             0x21u,
             (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-            v20);
+            v19);
         }
         CoTaskMemFree(0LL);
-        if ( v27 )
+        if ( v26 )
         {
-          (*(void (__fastcall **)(_QWORD *))(*v27 + 16LL))(v27);
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v26 + 16LL))(v26);
         }
         goto LABEL_50;
       }
-      v19 = v45;
+      v18 = v44;
     }
-    if ( v19 == 1 )
+    if ( v18 == 1 )
     {
-      if ( CMonitor::IsCaptureMonitorEnabled(v28, &v31, (bool *)&v42) && (_BYTE)v42 )
+      if ( CMonitor::IsCaptureMonitorEnabled(v27, &v30, (bool *)&v41) && (_BYTE)v41 )
       {
 LABEL_60:
-        MonitorForCaptureDeviceIfAppropriate = CMonitorManager::CreateMonitorForCaptureDeviceIfAppropriate(v4, v28);
+        MonitorForCaptureDeviceIfAppropriate = CMonitorManager::CreateMonitorForCaptureDeviceIfAppropriate(v4, v27);
         if ( MonitorForCaptureDeviceIfAppropriate < 0
           && WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
           && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
@@ -279,62 +278,62 @@ LABEL_60:
         }
         goto LABEL_65;
       }
-      v19 = v45;
+      v18 = v44;
     }
-    if ( !v19 && CMonitorManager::IsRenderMirrorEnabled(v4, v28, &v31) )
+    if ( !v18 && CMonitorManager::IsRenderMirrorEnabled(v4, v27, &v30) )
     {
       goto LABEL_60;
     }
 LABEL_65:
-    v22 = v31;
+    v21 = v30;
 LABEL_67:
-    CoTaskMemFree(v22);
+    CoTaskMemFree(v21);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v26);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v27);
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v28);
   }
-  v23 = (char *)v44;
-  v17 = (*(__int64 (__fastcall **)(_QWORD, const unsigned __int16 *, struct IMMDevice **))(**((_QWORD **)v4 + 8) + 40LL))(
+  v22 = (char *)v43;
+  v16 = (*(__int64 (__fastcall **)(_QWORD, const unsigned __int16 *, struct IMMDevice **))(**((_QWORD **)v4 + 8) + 40LL))(
           *((_QWORD *)v4 + 8),
-          v44,
-          &v32);
-  if ( v17 < 0 )
+          v43,
+          &v31);
+  if ( v16 < 0 )
   {
-    ATL::CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::~CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>((__int64)&v35);
-    if ( v32 )
+    ATL::CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::~CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>((__int64)&v34);
+    if ( v31 )
     {
-      ((void (__fastcall *)(struct IMMDevice *))v32->lpVtbl->Release)(v32);
+      ((void (__fastcall *)(struct IMMDevice *))v31->lpVtbl->Release)(v31);
     }
-    if ( v30 )
+    if ( v29 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v30 + 16LL))(v30);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v29 + 16LL))(v29);
     }
-    if ( v34 )
+    if ( v33 )
     {
       LeaveCriticalSection(lpCriticalSection);
     }
     goto LABEL_81;
   }
-  if ( v3 == eRender && !CMonitorManager::IsMonitorMirrorEligible(v24, v32) )
+  if ( v3 == eRender && !CMonitorManager::IsMonitorMirrorEligible(v23, v31) )
   {
     wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
-      &v42,
-      v23,
+      &v41,
+      v22,
       0xFFFFFFFFFFFFFFFFuLL,
-      v25);
+      v24);
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::operator=(
       (void **)v4 + 42,
-      (void **)&v42);
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v42);
+      (void **)&v41);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v41);
     if ( !*((_QWORD *)v4 + 42) )
     {
-      v17 = -2147024882;
+      v16 = -2147024882;
     }
   }
-  ATL::CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::~CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>((__int64)&v35);
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v32);
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v30);
+  ATL::CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>::~CAtlArray<ATL::CComQIPtr<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>,ATL::CComQIPtrElementTraits<CMonitorManager::CaptureMonitor,&_GUID const IID_IUnknown>>((__int64)&v34);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v31);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v29);
   ATL::CCritSecLock::~CCritSecLock(&lpCriticalSection);
-  if ( v17 < 0 )
+  if ( v16 < 0 )
   {
 LABEL_81:
     if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
@@ -345,12 +344,12 @@ LABEL_81:
         *((_QWORD *)WPP_GLOBAL_Control + 2),
         0x23u,
         (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-        v17);
+        v16);
     }
   }
 LABEL_85:
-  if ( v40 )
+  if ( v39 )
   {
-    LeaveCriticalSection(v39);
+    LeaveCriticalSection(v38);
   }
 }

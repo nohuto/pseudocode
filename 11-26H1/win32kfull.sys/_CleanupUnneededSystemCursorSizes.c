@@ -7,47 +7,45 @@
  *     ?FindDPICursor@@YAPEAUtagCURSOR@@PEAU1@I@Z
  */
 
-void __fastcall _CleanupUnneededSystemCursorSizes(struct tagCURSOR *a1, int a2, __int64 a3)
+void __fastcall _CleanupUnneededSystemCursorSizes(struct tagCURSOR *a1, __int64 a2)
 {
-  __int64 v3; // rbx
-  int v4; // ebp
-  __int64 v5; // rsi
+  __int64 v2; // rbx
+  int v3; // ebp
+  __int64 v4; // rsi
   struct tagCURSOR *DPICursor; // rax
-  struct tagCURSOR *v7; // rdi
+  struct tagCURSOR *v6; // rdi
   __int64 UserGdiSessionState; // rax
   __int64 ProcessWin32Process; // rax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
+  __int64 v9; // rdx
 
-  v3 = 0LL;
-  v4 = (int)a1;
-  v5 = 19LL;
+  v2 = 0LL;
+  v3 = (int)a1;
+  v4 = 19LL;
   do
   {
-    a1 = *(struct tagCURSOR **)(W32GetUserSessionState((_DWORD)a1, a2, a3) + v3 + 23048);
+    a1 = *(struct tagCURSOR **)(W32GetUserSessionState(a1, a2) + v2 + 23048);
     if ( a1 )
     {
-      DPICursor = FindDPICursor(a1, v4);
-      v7 = DPICursor;
+      DPICursor = FindDPICursor(a1, v3);
+      v6 = DPICursor;
       if ( DPICursor )
       {
         if ( DPICursor != a1 )
         {
           UserGdiSessionState = W32GetUserGdiSessionState(a1);
           ProcessWin32Process = PsGetProcessWin32Process(*(_QWORD *)(UserGdiSessionState + 40));
-          v10 = ProcessWin32Process;
+          v9 = ProcessWin32Process;
           if ( ProcessWin32Process )
           {
-            v10 = -(__int64)(*(_QWORD *)ProcessWin32Process != 0LL) & ProcessWin32Process;
+            v9 = -(__int64)(*(_QWORD *)ProcessWin32Process != 0LL) & ProcessWin32Process;
           }
-          FixupGlobalCursor((__int64)v7, v10);
-          _DestroyCursor(v7, 0LL, v11, v12);
+          FixupGlobalCursor((__int64)v6, v9);
+          _DestroyCursor(v6, 0LL);
         }
       }
     }
-    v3 += 552LL;
-    --v5;
+    v2 += 552LL;
+    --v4;
   }
-  while ( v5 );
+  while ( v4 );
 }

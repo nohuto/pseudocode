@@ -19,7 +19,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuI
   unsigned int v6; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v2 = (SystemSettings::DataModel *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 216, a2);
+  v2 = (SystemSettings::DataModel *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 216);
   String = SystemSettings::DataModel::WindowsCreateString(v2, v3, v4);
   v6 = String;
   if ( String >= 0 )

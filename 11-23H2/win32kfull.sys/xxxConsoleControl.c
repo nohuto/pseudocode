@@ -139,7 +139,7 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, i
       }
       else
       {
-        v32 = DesktopAlloc(*v31, *((_DWORD *)v30 + 50), 0LL);
+        v32 = DesktopAlloc(*v31, *((_DWORD *)v30 + 50));
         if ( !v32 )
         {
           v5 = -1073741801;

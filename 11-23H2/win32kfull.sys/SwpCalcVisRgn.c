@@ -15,7 +15,7 @@ __int64 __fastcall SwpCalcVisRgn(struct tagWND *a1, HRGN a2)
   char v4; // cl
   struct tagWND *v6; // rdi
   int v7; // ebx
-  __int64 v8; // rcx
+  int v8; // ecx
   __int64 v9; // rax
   __int64 v10; // rax
   int v11; // r9d
@@ -47,7 +47,7 @@ __int64 __fastcall SwpCalcVisRgn(struct tagWND *a1, HRGN a2)
   v7 = (4 * (v4 & 4)) | 1;
   do
   {
-    v8 = *(unsigned int *)(*((_QWORD *)v6 + 5) + 24LL);
+    v8 = *(_DWORD *)(*((_QWORD *)v6 + 5) + 24LL);
     if ( (v8 & 0x80000) != 0 )
     {
       break;
@@ -92,7 +92,7 @@ __int64 __fastcall SwpCalcVisRgn(struct tagWND *a1, HRGN a2)
   v21 = *v12;
   v27 = 0;
   v22 = v14;
-  v15 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v8, a2);
+  v15 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
   if ( ExIsResourceAcquiredExclusiveLite(*v15) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
   {
     v27 = 1;

@@ -64,168 +64,165 @@ __int64 __fastcall IppPacketizeDatagrams(__int64 a1, char a2)
   unsigned __int16 v15; // ax
   int v16; // r14d
   unsigned int v17; // r13d
-  __int64 v18; // r8
-  __int64 v19; // r9
   _NET_BUFFER *Alignment; // rcx
-  _NET_BUFFER *v21; // r10
-  unsigned int v22; // ecx
-  unsigned __int8 v23; // r13
-  __int64 v24; // r15
-  ULONG v25; // ecx
-  __int64 (__fastcall *v26)(_QWORD, _QWORD, _QWORD, _QWORD); // rax
-  _NET_BUFFER *v27; // r13
-  int v28; // eax
-  int v29; // r15d
-  int v30; // r12d
+  _NET_BUFFER *v19; // r10
+  unsigned int v20; // ecx
+  unsigned __int8 v21; // r13
+  __int64 v22; // r15
+  ULONG v23; // ecx
+  __int64 (__fastcall *v24)(_QWORD, _QWORD, _QWORD, _QWORD); // rax
+  _NET_BUFFER *v25; // r13
+  int v26; // eax
+  int v27; // r15d
+  int v28; // r12d
+  void *v29; // rcx
+  void *v30; // rcx
   void *v31; // rcx
   void *v32; // rcx
   void *v33; // rcx
   void *v34; // rcx
-  void *v35; // rcx
-  void *v36; // rcx
-  __int64 v37; // r8
-  _QWORD *v38; // rdx
+  __int64 v35; // r8
+  _QWORD *v36; // rdx
   int k; // eax
-  __int64 v40; // r8
+  unsigned __int64 v38; // r8
   __int64 result; // rax
-  int v42; // ecx
-  int v43; // ecx
-  void *v44; // r14
-  __int64 (__fastcall *v45)(__int64, __int64, __int64); // rax
-  __int64 v46; // rax
-  int v47; // eax
-  _DWORD *v48; // rcx
-  unsigned int v49; // edx
-  __int64 v50; // r8
-  __int64 *v51; // r13
-  __int64 v52; // r10
-  char v53; // r9
-  __int64 v54; // r11
-  unsigned __int16 v55; // r8
-  _DWORD *v56; // rcx
-  void *v57; // r14
-  __int64 (__fastcall *v58)(__int64, __int64, _NET_BUFFER *, __int64, char); // rax
-  __int64 v59; // rax
-  __int64 v60; // r8
+  int v40; // ecx
+  int v41; // ecx
+  void *v42; // r14
+  __int64 (__fastcall *v43)(__int64, __int64, __int64); // rax
+  __int64 v44; // rax
+  int v45; // eax
+  _DWORD *v46; // rcx
+  unsigned int v47; // edx
+  __int64 v48; // r8
+  __int64 *v49; // r13
+  __int64 v50; // r10
+  char v51; // r9
+  __int64 v52; // r11
+  unsigned __int16 v53; // r8
+  _DWORD *v54; // rcx
+  void *v55; // r14
+  __int64 (__fastcall *v56)(__int64, __int64, _NET_BUFFER *, __int64, char); // rax
+  __int64 v57; // rax
+  __int64 v58; // r8
   unsigned int MtuFromNextHop; // eax
-  __int64 v62; // rax
-  _QWORD *v63; // rax
-  _DWORD *v64; // rdx
+  __int64 v60; // rax
+  _QWORD *v61; // rax
+  _DWORD *v62; // rdx
   __int64 SaFromOutboundContext; // rax
-  __int64 v66; // rdx
-  __int64 v67; // rcx
+  __int64 v64; // rdx
+  __int64 v65; // rcx
   int OverheadEstimateFromSessionAndHeaderInfo; // eax
-  int MaxPacketLengthFromNBL; // eax
-  int v70; // r9d
-  __int64 v71; // rdx
-  unsigned int v72; // r8d
-  unsigned __int64 v73; // rcx
-  unsigned int v74; // eax
-  int v75; // eax
+  unsigned int v67; // r8d
+  unsigned __int64 v68; // rcx
+  unsigned int v69; // eax
+  int v70; // eax
   ULONG CurrentMdlOffset; // r8d
-  ULONG v77; // edx
-  _DWORD *v78; // rax
-  ULONG v79; // ecx
-  __int64 v80; // rdx
-  __int64 (__fastcall *v81)(); // rax
-  int v82; // eax
-  __int64 v83; // r14
-  int v84; // r15d
+  ULONG v72; // edx
+  _DWORD *v73; // rax
+  ULONG v74; // ecx
+  __int64 v75; // rdx
+  __int64 (__fastcall *v76)(); // rax
+  int v77; // eax
+  __int64 v78; // r14
+  int v79; // r15d
   _DWORD *IPHeaderFromNetBufferList; // rax
-  int v86; // r13d
-  __int64 v87; // rdi
-  __int64 v88; // rcx
+  int v81; // r13d
+  __int64 v82; // rdi
+  __int64 v83; // rcx
   _DWORD *SecurityContext; // rax
-  _DWORD *v90; // rax
-  __int64 v91; // rax
-  __int64 v92; // r11
-  __m128i v93; // xmm7
-  __m128i v94; // xmm4
-  __m128i v95; // xmm6
-  __m128i v96; // xmm5
-  int v97; // r14d
-  __int64 v98; // r9
-  __m128i v99; // xmm3
-  __m128i v100; // xmm0
-  __int64 v101; // rax
-  __int64 v102; // r8
-  __m128i v103; // xmm2
-  __m128i v104; // xmm3
-  __m128i v105; // xmm3
-  __m128i v106; // xmm5
-  __m128i v107; // xmm6
-  __m128i v108; // xmm5
-  __m128i v109; // xmm6
-  int v110; // edx
-  int v111; // ecx
-  int *v112; // r8
-  __int64 v113; // r9
-  int v114; // eax
-  __int64 v115; // r8
-  __int64 v116; // rax
-  __int64 v117; // rax
+  __int64 v85; // r9
+  _DWORD *v86; // rax
+  __int64 v87; // rax
+  __int64 v88; // r11
+  __m128i v89; // xmm7
+  __m128i v90; // xmm4
+  __m128i v91; // xmm6
+  __m128i v92; // xmm5
+  int v93; // r14d
+  __int64 v94; // r9
+  __m128i v95; // xmm3
+  __m128i v96; // xmm0
+  __int64 v97; // rax
+  __int64 v98; // r8
+  __m128i v99; // xmm2
+  __m128i v100; // xmm3
+  __m128i v101; // xmm3
+  __m128i v102; // xmm5
+  __m128i v103; // xmm6
+  __m128i v104; // xmm5
+  __m128i v105; // xmm6
+  int v106; // edx
+  int v107; // ecx
+  int *v108; // r8
+  __int64 v109; // r9
+  int v110; // eax
+  __int64 v111; // r8
+  __int64 v112; // rax
+  __int64 v113; // rax
   _NET_BUFFER *j; // rax
-  MDL *v119; // rax
-  unsigned __int64 v120; // rcx
-  __int64 v121; // rax
-  __int64 v122; // r11
-  int v123; // r10d
-  _DWORD *v124; // rdx
-  _QWORD *v125; // r9
-  __int64 v126; // rax
-  unsigned int v127; // r8d
-  unsigned __int64 v128; // rcx
-  unsigned __int64 v129; // r8
+  MDL *v115; // rax
+  unsigned __int64 v116; // rcx
+  __int64 v117; // r8
+  __int64 v118; // rax
+  __int64 v119; // r11
+  int v120; // r10d
+  _DWORD *v121; // rdx
+  _QWORD *v122; // r9
+  __int64 v123; // rax
+  unsigned int v124; // r8d
+  unsigned __int64 v125; // rcx
+  unsigned __int64 v126; // r8
   int PacketCount; // eax
-  __int64 v131; // r9
-  __int64 v132; // rcx
-  __int64 v133; // [rsp+20h] [rbp-E0h]
-  int v134; // [rsp+20h] [rbp-E0h]
-  char v135; // [rsp+20h] [rbp-E0h]
+  __int64 v128; // r9
+  __int64 v129; // rcx
+  __int64 v130; // [rsp+20h] [rbp-E0h]
+  int v131; // [rsp+20h] [rbp-E0h]
+  char v132; // [rsp+20h] [rbp-E0h]
   __int64 DataOffsetDelta; // [rsp+28h] [rbp-D8h]
-  int v137; // [rsp+30h] [rbp-D0h]
-  int v138; // [rsp+60h] [rbp-A0h]
-  unsigned __int8 v139; // [rsp+64h] [rbp-9Ch]
-  int v140; // [rsp+68h] [rbp-98h]
-  unsigned int v141; // [rsp+68h] [rbp-98h]
-  int v142; // [rsp+6Ch] [rbp-94h]
-  int v143; // [rsp+6Ch] [rbp-94h]
-  char v144; // [rsp+6Ch] [rbp-94h]
-  unsigned int v146; // [rsp+74h] [rbp-8Ch] BYREF
-  char v147; // [rsp+78h] [rbp-88h]
-  int v148[2]; // [rsp+80h] [rbp-80h] BYREF
-  _NET_BUFFER *v149; // [rsp+88h] [rbp-78h]
-  __int64 v150; // [rsp+90h] [rbp-70h]
-  int v151; // [rsp+98h] [rbp-68h]
-  _DWORD *v152; // [rsp+A0h] [rbp-60h]
-  __int64 v153; // [rsp+A8h] [rbp-58h]
+  int v134; // [rsp+30h] [rbp-D0h]
+  int v135; // [rsp+60h] [rbp-A0h]
+  unsigned __int8 v136; // [rsp+64h] [rbp-9Ch]
+  int v137; // [rsp+68h] [rbp-98h]
+  unsigned int v138; // [rsp+68h] [rbp-98h]
+  int v139; // [rsp+6Ch] [rbp-94h]
+  int v140; // [rsp+6Ch] [rbp-94h]
+  char v141; // [rsp+6Ch] [rbp-94h]
+  unsigned int v143; // [rsp+74h] [rbp-8Ch] BYREF
+  char v144; // [rsp+78h] [rbp-88h]
+  int v145[2]; // [rsp+80h] [rbp-80h] BYREF
+  _NET_BUFFER *v146; // [rsp+88h] [rbp-78h]
+  __int64 v147; // [rsp+90h] [rbp-70h]
+  int v148; // [rsp+98h] [rbp-68h]
+  _DWORD *v149; // [rsp+A0h] [rbp-60h]
+  __int64 v150; // [rsp+A8h] [rbp-58h]
   __int64 i; // [rsp+B0h] [rbp-50h]
-  unsigned int v155; // [rsp+B8h] [rbp-48h] BYREF
-  void *v156; // [rsp+C0h] [rbp-40h] BYREF
+  unsigned int v152; // [rsp+B8h] [rbp-48h] BYREF
+  void *v153; // [rsp+C0h] [rbp-40h] BYREF
   void *Src; // [rsp+C8h] [rbp-38h] BYREF
-  __int64 v158; // [rsp+D0h] [rbp-30h]
-  __int128 v159; // [rsp+D8h] [rbp-28h] BYREF
+  __int64 v155; // [rsp+D0h] [rbp-30h]
+  __int128 v156; // [rsp+D8h] [rbp-28h] BYREF
   ULONG BufferSize; // [rsp+E8h] [rbp-18h] BYREF
-  unsigned int v161; // [rsp+ECh] [rbp-14h]
-  unsigned __int16 *v162; // [rsp+F0h] [rbp-10h]
-  void *v163; // [rsp+F8h] [rbp-8h] BYREF
-  _QWORD *v164; // [rsp+100h] [rbp+0h]
-  __int128 v165; // [rsp+108h] [rbp+8h] BYREF
-  __int128 v166; // [rsp+118h] [rbp+18h]
-  _BYTE v167[16]; // [rsp+128h] [rbp+28h] BYREF
-  __int128 v168; // [rsp+138h] [rbp+38h] BYREF
-  __int128 v169; // [rsp+148h] [rbp+48h]
-  __int64 v170; // [rsp+158h] [rbp+58h]
-  int v171; // [rsp+160h] [rbp+60h]
-  _OWORD v172[2]; // [rsp+168h] [rbp+68h] BYREF
-  __int64 v173; // [rsp+188h] [rbp+88h]
-  _BYTE v174[40]; // [rsp+190h] [rbp+90h] BYREF
+  unsigned int v158; // [rsp+ECh] [rbp-14h]
+  unsigned __int16 *v159; // [rsp+F0h] [rbp-10h]
+  void *v160; // [rsp+F8h] [rbp-8h] BYREF
+  _QWORD *v161; // [rsp+100h] [rbp+0h]
+  __int128 v162; // [rsp+108h] [rbp+8h] BYREF
+  __int128 v163; // [rsp+118h] [rbp+18h]
+  _BYTE v164[16]; // [rsp+128h] [rbp+28h] BYREF
+  __int128 v165; // [rsp+138h] [rbp+38h] BYREF
+  __int128 v166; // [rsp+148h] [rbp+48h]
+  __int64 v167; // [rsp+158h] [rbp+58h]
+  int v168; // [rsp+160h] [rbp+60h]
+  _OWORD v169[2]; // [rsp+168h] [rbp+68h] BYREF
+  __int64 v170; // [rsp+188h] [rbp+88h]
+  _BYTE v171[40]; // [rsp+190h] [rbp+90h] BYREF
 
   v2 = *(_QWORD *)(a1 + 8);
   v3 = 0LL;
   v5 = *(_QWORD **)(v2 + 8);
-  v162 = *(unsigned __int16 **)(*(_QWORD *)(a1 + 216) + 8LL);
-  v6 = *(_QWORD *)(*(_QWORD *)v162 + 40LL);
+  v159 = *(unsigned __int16 **)(*(_QWORD *)(a1 + 216) + 8LL);
+  v6 = *(_QWORD *)(*(_QWORD *)v159 + 40LL);
   if ( *(_DWORD *)(v2 + 160) || *(_DWORD *)(v2 + 320) )
   {
     SegmentationOffloadPacketCount = IppGetSegmentationOffloadPacketCount(v2);
@@ -239,103 +236,103 @@ __int64 __fastcall IppPacketizeDatagrams(__int64 a1, char a2)
   }
   v8 = *(_DWORD *)(a1 + 32);
   v9 = *(_DWORD *)(v2 + 136) & 0x400000;
-  *(_QWORD *)v148 = v3;
+  *(_QWORD *)v145 = v3;
   Src = v3;
   if ( v8 != 6 )
   {
-    v42 = v8 - 1;
-    if ( v42 )
+    v40 = v8 - 1;
+    if ( v40 )
     {
-      v43 = v42 - 16;
-      if ( !v43 )
+      v41 = v40 - 16;
+      if ( !v41 )
       {
-        v138 = 6;
+        v135 = 6;
         goto LABEL_7;
       }
-      if ( v43 != 41 )
+      if ( v41 != 41 )
       {
-        v138 = (int)v3;
+        v135 = (int)v3;
         goto LABEL_7;
       }
     }
-    v138 = 8;
+    v135 = 8;
     goto LABEL_7;
   }
-  v138 = 5;
+  v135 = 5;
 LABEL_7:
-  v151 = (int)v3;
+  v148 = (int)v3;
   v10 = (*(_BYTE *)(a1 + 187) & 2) == 0;
   v11 = (int)v3;
-  v142 = (int)v3;
+  v139 = (int)v3;
   v12 = (int)v3;
-  v146 = (unsigned int)v3;
-  v140 = (int)v3;
-  v168 = 0LL;
-  v170 = 0LL;
-  v169 = 0LL;
-  v171 = 0;
-  v139 = 0;
+  v143 = (unsigned int)v3;
+  v137 = (int)v3;
+  v165 = 0LL;
+  v167 = 0LL;
+  v166 = 0LL;
+  v168 = 0;
+  v136 = 0;
   if ( !v10 && *(_DWORD *)(v2 + 320) )
   {
-    v74 = *(unsigned __int16 *)(v6 + 40);
-    v159 = 0LL;
-    v151 = (int)v3;
-    if ( *(_DWORD *)(a1 + 44) > v74
-      || (__int64 *)v6 == &Ipv6Global && (v126 = *(_QWORD *)(a1 + 208)) != 0 && (*(_DWORD *)(v126 + 40) & 0x10) != 0
+    v69 = *(unsigned __int16 *)(v6 + 40);
+    v156 = 0LL;
+    v148 = (int)v3;
+    if ( *(_DWORD *)(a1 + 44) > v69
+      || (__int64 *)v6 == &Ipv6Global && (v123 = *(_QWORD *)(a1 + 208)) != 0 && (*(_DWORD *)(v123 + 40) & 0x10) != 0
       || *(_WORD *)(a1 + 50) != (_WORD)v3
       || *(_WORD *)(a1 + 48) != (_WORD)v3 )
     {
       LOBYTE(v11) = 1;
     }
-    IppQueryUso(*(_QWORD *)(a1 + 216), v11, *(_DWORD *)(v2 + 320) & 0xFFFFF, &v159);
-    v75 = HIDWORD(v159);
-    if ( !HIDWORD(v159) )
+    IppQueryUso(*(_QWORD *)(a1 + 216), v11, *(_DWORD *)(v2 + 320) & 0xFFFFF, &v156);
+    v70 = HIDWORD(v156);
+    if ( !HIDWORD(v156) )
     {
-      v127 = *(_DWORD *)(v2 + 320);
-      v128 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL) + 24LL) - ((v127 >> 20) & 0x3FF) - 8LL;
-      if ( v128 <= DWORD1(v159) )
+      v124 = *(_DWORD *)(v2 + 320);
+      v125 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL) + 24LL) - ((v124 >> 20) & 0x3FF) - 8LL;
+      if ( v125 <= DWORD1(v156) )
       {
-        if ( BYTE8(v159) == (_BYTE)v12 && (v129 = v127 & 0xFFFFF, v128 > v129) && v128 >= v128 % v129 )
+        if ( BYTE8(v156) == (_BYTE)v12 && (v126 = v124 & 0xFFFFF, v125 > v126) && v125 >= v125 % v126 )
         {
-          v75 = 9;
+          v70 = 9;
         }
         else
         {
-          if ( v128 >= (unsigned int)v159 )
+          if ( v125 >= (unsigned int)v156 )
           {
-            v139 = 1;
+            v136 = 1;
             goto LABEL_107;
           }
-          v75 = 8;
+          v70 = 8;
         }
       }
       else
       {
-        v75 = 7;
+        v70 = 7;
       }
-      HIDWORD(v159) = v75;
+      HIDWORD(v156) = v70;
     }
-    v151 = v75;
-    v139 = v12;
+    v148 = v70;
+    v136 = v12;
 LABEL_107:
     v11 = v12;
   }
   if ( v9 )
   {
-    v46 = *(_QWORD *)(a1 + 216);
+    v44 = *(_QWORD *)(a1 + 216);
     *(_BYTE *)(a1 + 89) |= 2u;
     result = IpSecGetSessionInformation(
                *(_QWORD *)(a1 + 8),
                a1,
                *(_DWORD *)(a1 + 32),
-               *(_DWORD *)v46 == 1634496585,
-               v133,
-               *(_QWORD *)(v46 + 8),
-               v137,
-               v46,
-               (__int64)&v168,
-               &v146,
-               (__int64)v174);
+               *(_DWORD *)v44 == 1634496585,
+               v130,
+               *(_QWORD *)(v44 + 8),
+               v134,
+               v44,
+               (__int64)&v165,
+               &v143,
+               (__int64)v171);
     v16 = result;
     if ( (_DWORD)result == 259 )
     {
@@ -343,82 +340,82 @@ LABEL_107:
     }
     if ( (int)result < 0 )
     {
-      v29 = 262;
-      v30 = -536854184;
-      v120 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8;
-      ++*(_DWORD *)(v120 + *(_QWORD *)(v6 + 20264) + 216);
+      v27 = 262;
+      v28 = -536854184;
+      v116 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8;
+      ++*(_DWORD *)(v116 + *(_QWORD *)(v6 + 20264) + 216);
       goto LABEL_37;
     }
-    v92 = 0LL;
-    if ( v146 )
+    v88 = 0LL;
+    if ( v143 )
     {
-      if ( v146 < 8 )
+      if ( v143 < 8 )
       {
-        v111 = v142;
-        v110 = 0;
+        v107 = v139;
+        v106 = 0;
       }
       else
       {
-        v93 = 0LL;
-        v94 = 0LL;
-        v95 = 0LL;
-        v96 = 0LL;
-        v97 = 2;
+        v89 = 0LL;
+        v90 = 0LL;
+        v91 = 0LL;
+        v92 = 0LL;
+        v93 = 2;
         do
         {
-          v98 = (unsigned int)(v97 + 5);
+          v94 = (unsigned int)(v93 + 5);
+          v95 = _mm_unpacklo_epi32(
+                  _mm_cvtsi32_si128(*(_DWORD *)&v171[8 * v88 + 4]),
+                  _mm_cvtsi32_si128(*(_DWORD *)&v171[8 * (v93 - 1) + 4]));
+          v96 = _mm_cvtsi32_si128(*(_DWORD *)&v171[8 * (v93 + 3) + 4]);
+          v97 = (unsigned int)(v93 + 2);
+          v88 = (unsigned int)(v88 + 8);
+          v98 = (unsigned int)(v93 + 4);
           v99 = _mm_unpacklo_epi32(
-                  _mm_cvtsi32_si128(*(_DWORD *)&v174[8 * v92 + 4]),
-                  _mm_cvtsi32_si128(*(_DWORD *)&v174[8 * (v97 - 1) + 4]));
-          v100 = _mm_cvtsi32_si128(*(_DWORD *)&v174[8 * (v97 + 3) + 4]);
-          v101 = (unsigned int)(v97 + 2);
-          v92 = (unsigned int)(v92 + 8);
-          v102 = (unsigned int)(v97 + 4);
-          v103 = _mm_unpacklo_epi32(
-                   _mm_cvtsi32_si128(*(_DWORD *)&v174[8 * v97 + 4]),
-                   _mm_cvtsi32_si128(*(_DWORD *)&v174[8 * (v97 + 1) + 4]));
-          v97 += 8;
-          v104 = _mm_unpacklo_epi64(v99, v103);
-          v94 = _mm_add_epi32(v94, v104);
-          v93 = _mm_add_epi32(v93, v104);
-          v105 = _mm_unpacklo_epi64(
-                   _mm_unpacklo_epi32(_mm_cvtsi32_si128(*(_DWORD *)&v174[8 * v101 + 4]), v100),
+                  _mm_cvtsi32_si128(*(_DWORD *)&v171[8 * v93 + 4]),
+                  _mm_cvtsi32_si128(*(_DWORD *)&v171[8 * (v93 + 1) + 4]));
+          v93 += 8;
+          v100 = _mm_unpacklo_epi64(v95, v99);
+          v90 = _mm_add_epi32(v90, v100);
+          v89 = _mm_add_epi32(v89, v100);
+          v101 = _mm_unpacklo_epi64(
+                   _mm_unpacklo_epi32(_mm_cvtsi32_si128(*(_DWORD *)&v171[8 * v97 + 4]), v96),
                    _mm_unpacklo_epi32(
-                     _mm_cvtsi32_si128(*(_DWORD *)&v174[8 * v102 + 4]),
-                     _mm_cvtsi32_si128(*(_DWORD *)&v174[8 * v98 + 4])));
-          v95 = _mm_add_epi32(v95, v105);
-          v96 = _mm_add_epi32(v96, v105);
+                     _mm_cvtsi32_si128(*(_DWORD *)&v171[8 * v98 + 4]),
+                     _mm_cvtsi32_si128(*(_DWORD *)&v171[8 * v94 + 4])));
+          v91 = _mm_add_epi32(v91, v101);
+          v92 = _mm_add_epi32(v92, v101);
         }
-        while ( (unsigned int)v92 < (v146 & 0xFFFFFFF8) );
-        v106 = _mm_add_epi32(v96, v93);
-        v107 = _mm_add_epi32(v95, v94);
-        v108 = _mm_add_epi32(v106, _mm_srli_si128(v106, 8));
-        v109 = _mm_add_epi32(v107, _mm_srli_si128(v107, 8));
-        v110 = _mm_cvtsi128_si32(_mm_add_epi32(v108, _mm_srli_si128(v108, 4)));
-        v140 = v110;
-        v111 = _mm_cvtsi128_si32(_mm_add_epi32(v109, _mm_srli_si128(v109, 4)));
-        v142 = v111;
+        while ( (unsigned int)v88 < (v143 & 0xFFFFFFF8) );
+        v102 = _mm_add_epi32(v92, v89);
+        v103 = _mm_add_epi32(v91, v90);
+        v104 = _mm_add_epi32(v102, _mm_srli_si128(v102, 8));
+        v105 = _mm_add_epi32(v103, _mm_srli_si128(v103, 8));
+        v106 = _mm_cvtsi128_si32(_mm_add_epi32(v104, _mm_srli_si128(v104, 4)));
+        v137 = v106;
+        v107 = _mm_cvtsi128_si32(_mm_add_epi32(v105, _mm_srli_si128(v105, 4)));
+        v139 = v107;
       }
-      if ( (unsigned int)v92 < v146 )
+      if ( (unsigned int)v88 < v143 )
       {
-        v112 = (int *)&v174[8 * v92 + 4];
-        v113 = v146 - (unsigned int)v92;
+        v108 = (int *)&v171[8 * v88 + 4];
+        v109 = v143 - (unsigned int)v88;
         do
         {
-          v114 = *v112;
-          v112 += 2;
-          v111 += v114;
-          v110 += v114;
-          --v113;
+          v110 = *v108;
+          v108 += 2;
+          v107 += v110;
+          v106 += v110;
+          --v109;
         }
-        while ( v113 );
-        v140 = v110;
-        v142 = v111;
+        while ( v109 );
+        v137 = v106;
+        v139 = v107;
       }
     }
-    v11 = v140;
-    v12 = v142;
-    *(_DWORD *)(a1 + 56) = v140;
+    v11 = v137;
+    v12 = v139;
+    *(_DWORD *)(a1 + 56) = v137;
   }
   v13 = *(_QWORD *)(v6 + 20264) + ((unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8);
   *(_QWORD *)(v13 + 32) += SegmentationOffloadPacketCount;
@@ -429,92 +426,92 @@ LABEL_107:
     {
       v14 += (*(unsigned __int16 *)(a1 + 50) + *(unsigned __int16 *)(a1 + 48) + 3) & 0xFFFFFFFC;
 LABEL_12:
-      v11 = v140;
+      v11 = v137;
       goto LABEL_13;
     }
     if ( *(_QWORD *)(a1 + 80) )
     {
-      v47 = *(unsigned __int16 *)(a1 + 50);
-      v48 = &v174[8 * v146];
-      v49 = v146 + 1;
-      *v48 = 43;
-      v12 += v47;
-      v146 = v49;
-      v142 = v12;
-      v48[1] = v47;
+      v45 = *(unsigned __int16 *)(a1 + 50);
+      v46 = &v171[8 * v143];
+      v47 = v143 + 1;
+      *v46 = 43;
+      v12 += v45;
+      v143 = v47;
+      v139 = v12;
+      v46[1] = v45;
     }
     else
     {
-      v49 = v146;
+      v47 = v143;
     }
-    v50 = *(_QWORD *)(a1 + 8);
-    v51 = *(__int64 **)(v50 + 8);
-    v52 = (unsigned int)*(_QWORD *)(v50 + 160);
-    if ( !(unsigned int)*(_QWORD *)(v50 + 160)
-      && *(_DWORD *)(v50 + 320) == (_DWORD)v52
-      && (unsigned int)(v12 + *((_DWORD *)v51 + 6)) > 0xFFFF )
+    v48 = *(_QWORD *)(a1 + 8);
+    v49 = *(__int64 **)(v48 + 8);
+    v50 = (unsigned int)*(_QWORD *)(v48 + 160);
+    if ( !(unsigned int)*(_QWORD *)(v48 + 160)
+      && *(_DWORD *)(v48 + 320) == (_DWORD)v50
+      && (unsigned int)(v12 + *((_DWORD *)v49 + 6)) > 0xFFFF )
     {
       if ( (unsigned int)IppGetMtuFromNextHop(*(_QWORD *)(a1 + 216)) <= 0xFFFF )
       {
         goto LABEL_84;
       }
-      v53 = 1;
+      v51 = 1;
     }
     else
     {
-      v53 = 0;
+      v51 = 0;
     }
-    v54 = *(_QWORD *)(a1 + 72);
-    if ( !v54 )
+    v52 = *(_QWORD *)(a1 + 72);
+    if ( !v52 )
     {
-      if ( !v53 )
+      if ( !v51 )
       {
         goto LABEL_12;
       }
 LABEL_71:
-      if ( !v52 || !*(_DWORD *)(v50 + 320) )
+      if ( !v50 || !*(_DWORD *)(v48 + 320) )
       {
         while ( 1 )
         {
-          v51 = (__int64 *)*v51;
-          if ( !v51 )
+          v49 = (__int64 *)*v49;
+          if ( !v49 )
           {
             break;
           }
-          if ( (unsigned int)(v12 + *((_DWORD *)v51 + 6)) > 0xFFFF != v53 )
+          if ( (unsigned int)(v12 + *((_DWORD *)v49 + 6)) > 0xFFFF != v51 )
           {
             goto LABEL_84;
           }
         }
       }
-      if ( v54 )
+      if ( v52 )
       {
-        v55 = *(_WORD *)(a1 + 48);
+        v53 = *(_WORD *)(a1 + 48);
       }
       else
       {
-        v55 = 8;
+        v53 = 8;
       }
-      if ( v53 )
+      if ( v51 )
       {
-        *(_WORD *)(a1 + 52) += v55;
+        *(_WORD *)(a1 + 52) += v53;
       }
-      v56 = &v174[8 * v49];
-      *v56 = 0;
-      v12 += v55;
-      v146 = v49 + 1;
-      v142 = v12;
-      v56[1] = v55;
+      v54 = &v171[8 * v47];
+      *v54 = 0;
+      v12 += v53;
+      v143 = v47 + 1;
+      v139 = v12;
+      v54[1] = v53;
       goto LABEL_12;
     }
-    if ( !v53 )
+    if ( !v51 )
     {
       goto LABEL_71;
     }
 LABEL_84:
     v16 = -1073741285;
-    v29 = 263;
-    v30 = -536854183;
+    v27 = 263;
+    v28 = -536854183;
     goto LABEL_37;
   }
   v14 = *(_DWORD *)(a1 + 44);
@@ -522,101 +519,97 @@ LABEL_13:
   v15 = v12 + v14;
   v16 = 0;
   *(_WORD *)(a1 + 60) = v15;
-  v17 = v162[65] + v15;
-  v161 = v17;
+  v17 = v159[65] + v15;
+  v158 = v17;
   if ( !v9 )
   {
     IppPreparePacketChecksum(v6, a1);
-    v138 = 0;
+    v135 = 0;
     goto LABEL_15;
   }
-  v59 = *(_QWORD *)(a1 + 208);
-  v60 = *(_QWORD *)(a1 + 8);
-  i = v60;
-  if ( v59 )
+  v57 = *(_QWORD *)(a1 + 208);
+  v58 = *(_QWORD *)(a1 + 8);
+  i = v58;
+  if ( v57 )
   {
-    MtuFromNextHop = *(_DWORD *)(v59 + 112);
+    MtuFromNextHop = *(_DWORD *)(v57 + 112);
   }
   else
   {
     MtuFromNextHop = IppGetMtuFromNextHop(*(_QWORD *)(a1 + 216));
   }
-  v141 = MtuFromNextHop;
-  v147 = *(_BYTE *)(a1 + 88);
-  v62 = *(_QWORD *)(a1 + 216);
-  v143 = v142 - v11;
-  v165 = 0LL;
-  v155 = 0;
-  v164 = (_QWORD *)(*(_QWORD *)(v62 + 8) + 16LL);
-  LODWORD(v150) = *(_DWORD *)(v6 + 24);
-  LODWORD(v153) = *(_DWORD *)(a1 + 32);
-  LODWORD(v149) = v14 + v143;
-  v173 = 0LL;
-  v166 = 0LL;
-  memset(v172, 0, sizeof(v172));
-  v63 = (_QWORD *)WfpNblInfoGet(v60);
-  if ( v63 && v63 != MmBadPointer )
+  v138 = MtuFromNextHop;
+  v144 = *(_BYTE *)(a1 + 88);
+  v60 = *(_QWORD *)(a1 + 216);
+  v140 = v139 - v11;
+  v162 = 0LL;
+  v152 = 0;
+  v161 = (_QWORD *)(*(_QWORD *)(v60 + 8) + 16LL);
+  LODWORD(v147) = *(_DWORD *)(v6 + 24);
+  LODWORD(v150) = *(_DWORD *)(a1 + 32);
+  LODWORD(v146) = v14 + v140;
+  v170 = 0LL;
+  v163 = 0LL;
+  memset(v169, 0, sizeof(v169));
+  v61 = (_QWORD *)WfpNblInfoGet(v58);
+  if ( v61 && v61 != MmBadPointer )
   {
-    v64 = (_DWORD *)v63[3];
-    v152 = v64;
-    if ( v64 )
+    v62 = (_DWORD *)v61[3];
+    v149 = v62;
+    if ( v62 )
     {
-      SaFromOutboundContext = IPSecGetSaFromOutboundContext((__int64)v64);
-      v158 = SaFromOutboundContext;
+      SaFromOutboundContext = IPSecGetSaFromOutboundContext((__int64)v62);
+      v155 = SaFromOutboundContext;
       if ( SaFromOutboundContext )
       {
         v16 = IPSecOffloadSendSetupIndication(
                 i,
                 SaFromOutboundContext,
-                v150,
-                v164,
-                v141,
+                v147,
+                v161,
+                v138,
                 v14,
+                v140,
+                v150,
+                *(_QWORD *)(v64 + 96),
                 v143,
-                v153,
-                *(_QWORD *)(v66 + 96),
-                v146,
-                (__int64)v174);
+                (__int64)v171);
         if ( v16 >= 0 )
         {
-          if ( (unsigned int)IPSecIsSaTunnelMode(v158) )
+          if ( (unsigned int)IPSecIsSaTunnelMode(v155) )
           {
-            IPSecGetSessionInformationFromSa(v150, v67, (__int64)&v165, &v155, (__int64)v167);
-            if ( v155 )
+            IPSecGetSessionInformationFromSa(v147, v65, (__int64)&v162, &v152, (__int64)v164);
+            if ( v152 )
             {
               OverheadEstimateFromSessionAndHeaderInfo = IPSecGetOverheadEstimateFromSessionAndHeaderInfo(
-                                                           (__int64)&v165,
-                                                           v155,
-                                                           (__int64)v167);
-              LODWORD(v149) = (_DWORD)v149 + OverheadEstimateFromSessionAndHeaderInfo;
-              MaxPacketLengthFromNBL = IPSecGetMaxPacketLengthFromNBL(i);
-              if ( (unsigned int)IPSecIsOutboundContextBatchingEnabled(
-                                   v152,
-                                   v71,
-                                   (unsigned int)(v70 + MaxPacketLengthFromNBL))
-                && IppMaxBatchSize )
+                                                           (__int64)&v162,
+                                                           v152,
+                                                           (__int64)v164);
+              LODWORD(v146) = (_DWORD)v146 + OverheadEstimateFromSessionAndHeaderInfo;
+              IPSecGetMaxPacketLengthFromNBL(i);
+              if ( (unsigned int)IPSecIsOutboundContextBatchingEnabled(v149) && IppMaxBatchSize )
               {
-                v72 -= v166;
+                v67 -= v163;
               }
-              if ( v72 > v141 && (v147 & 4) != 0 )
+              if ( v67 > v138 && (v144 & 4) != 0 )
               {
-                v83 = i;
+                v78 = i;
                 IPSecCleanupOutboundPacketState(i);
-                v84 = v150;
-                IPHeaderFromNetBufferList = IPSecGetIPHeaderFromNetBufferList(v83, v172, v150);
-                v152 = IPHeaderFromNetBufferList;
+                v79 = v147;
+                IPHeaderFromNetBufferList = IPSecGetIPHeaderFromNetBufferList(v78, v169, v147);
+                v149 = IPHeaderFromNetBufferList;
                 if ( IPHeaderFromNetBufferList )
                 {
-                  v86 = (int)v149;
-                  if ( v141 > (unsigned int)v149 )
+                  v81 = (int)v146;
+                  if ( v138 > (unsigned int)v146 )
                   {
-                    v87 = v158;
+                    v82 = v155;
                     if ( !(unsigned int)IPsecAreTunnelEndpointsSameAsIPHeader(
                                           (__int64)IPHeaderFromNetBufferList,
-                                          v84,
-                                          v158) )
+                                          v79,
+                                          v155) )
                     {
-                      IPSecNlSendTunnelIcmpError(v83, v87, (__int64)v152, v84, v141 - v86);
+                      IPSecNlSendTunnelIcmpError(v78, v82, (__int64)v149, v79, v138 - v81);
                     }
                   }
                 }
@@ -631,142 +624,141 @@ LABEL_13:
     if ( v16 < 0 )
     {
 LABEL_97:
-      v29 = 262;
-      v30 = -536854182;
-      v73 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8;
-      ++*(_DWORD *)(v73 + *(_QWORD *)(v6 + 20264) + 216);
+      v27 = 262;
+      v28 = -536854182;
+      v68 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8;
+      ++*(_DWORD *)(v68 + *(_QWORD *)(v6 + 20264) + 216);
       goto LABEL_37;
     }
   }
   IppPreparePacketChecksum(v6, a1);
-  v88 = *(_QWORD *)(a1 + 8);
-  v138 = 0;
-  v153 = v88;
-  if ( (_DWORD)v169 )
+  v83 = *(_QWORD *)(a1 + 8);
+  v135 = 0;
+  v150 = v83;
+  if ( (_DWORD)v166 )
   {
-    if ( BYTE5(v168) )
+    if ( BYTE5(v165) )
     {
-      SecurityContext = (_DWORD *)IpSecGetSecurityContext(v88);
+      SecurityContext = (_DWORD *)IpSecGetSecurityContext(v83);
       if ( !SecurityContext || !(unsigned int)IPSecIsInboundContextCryptoBypass(SecurityContext) )
       {
         if ( !a2 )
         {
-          LOBYTE(v19) = 1;
+          LOBYTE(v85) = 1;
           LOBYTE(DataOffsetDelta) = 0;
-          LOBYTE(v133) = 1;
-          v90 = (_DWORD *)NetioAllocateAndReferenceVacantNetBufferList(
-                            v153,
+          LOBYTE(v130) = 1;
+          v86 = (_DWORD *)NetioAllocateAndReferenceVacantNetBufferList(
+                            v150,
                             v17,
-                            (unsigned int)v169,
-                            v19,
-                            v133,
+                            (unsigned int)v166,
+                            v85,
+                            v130,
                             DataOffsetDelta);
-          v152 = v90;
-          if ( !v90 )
+          v149 = v86;
+          if ( !v86 )
           {
             v16 = -1073741285;
-            v29 = 264;
-            v30 = -536854181;
+            v27 = 264;
+            v28 = -536854181;
             goto LABEL_37;
           }
-          IppCopyNetBufferListInfo((__int64)v90, v153);
-          NetioDereferenceNetBufferList(v153, 0LL);
-          *(_QWORD *)(a1 + 8) = v152;
+          IppCopyNetBufferListInfo((__int64)v86, v150);
+          NetioDereferenceNetBufferList(v150, 0LL);
+          *(_QWORD *)(a1 + 8) = v149;
         }
         goto LABEL_139;
       }
-      v88 = v153;
+      v83 = v150;
     }
-    v116 = *(_QWORD *)(a1 + 208);
-    v138 = 0;
-    if ( v116 )
+    v112 = *(_QWORD *)(a1 + 208);
+    v135 = 0;
+    if ( v112 )
     {
-      *(_BYTE *)(v116 + 40) |= 0x80u;
-      v18 = *(_QWORD *)(v88 + 8);
-      v121 = v18;
-      for ( i = v18; ; i = v18 )
+      *(_BYTE *)(v112 + 40) |= 0x80u;
+      v117 = *(_QWORD *)(v83 + 8);
+      v118 = v117;
+      for ( i = v117; ; i = v117 )
       {
-        v158 = v18;
-        v122 = v18;
-        *(_QWORD *)v148 = v18;
-        v19 = v18;
-        if ( !v18 )
+        v155 = v117;
+        v119 = v117;
+        *(_QWORD *)v145 = v117;
+        if ( !v117 )
         {
           break;
         }
-        v123 = v169;
-        v124 = (_DWORD *)(v121 + 88);
-        if ( (*(_DWORD *)(v121 + 92) & 0x80u) == 0 || (v122 = v158, *v124 < (unsigned int)v169) )
+        v120 = v166;
+        v121 = (_DWORD *)(v118 + 88);
+        if ( (*(_DWORD *)(v118 + 92) & 0x80u) == 0 || (v119 = v155, *v121 < (unsigned int)v166) )
         {
-          v125 = *(_QWORD **)(v88 + 8);
-          if ( v125 != (_QWORD *)v122 )
+          v122 = *(_QWORD **)(v83 + 8);
+          if ( v122 != (_QWORD *)v119 )
           {
             while ( 1 )
             {
-              *(_DWORD *)(v18 + 24) -= v123;
-              *v124 += v169;
-              v125 = (_QWORD *)*v125;
-              if ( v125 == (_QWORD *)v18 )
+              *(_DWORD *)(v117 + 24) -= v120;
+              *v121 += v166;
+              v122 = (_QWORD *)*v122;
+              if ( v122 == (_QWORD *)v117 )
               {
                 break;
               }
-              v123 = v169;
+              v120 = v166;
             }
           }
           goto LABEL_173;
         }
-        *(_DWORD *)(i + 24) += v169;
-        *v124 -= v169;
-        v18 = *(_QWORD *)v18;
-        v121 = v18;
+        *(_DWORD *)(i + 24) += v166;
+        *v121 -= v166;
+        v117 = *(_QWORD *)v117;
+        v118 = v117;
       }
     }
     else
     {
 LABEL_173:
-      v117 = NetioAllocateAndReferenceCloneNetBufferListEx(v88, NetioCompleteCloneNetBufferListChain, 0LL, 0LL);
-      v150 = v117;
-      if ( !v117 )
+      v113 = NetioAllocateAndReferenceCloneNetBufferListEx(v83, NetioCompleteCloneNetBufferListChain, 0LL, 0LL);
+      v147 = v113;
+      if ( !v113 )
       {
         v16 = -1073741285;
-        v29 = 264;
-        v30 = -536854180;
+        v27 = 264;
+        v28 = -536854180;
         goto LABEL_37;
       }
-      for ( j = *(_NET_BUFFER **)(v117 + 8); ; j = (_NET_BUFFER *)v149->Link.Alignment )
+      for ( j = *(_NET_BUFFER **)(v113 + 8); ; j = (_NET_BUFFER *)v146->Link.Alignment )
       {
-        v149 = j;
+        v146 = j;
         if ( !j )
         {
           break;
         }
-        BufferSize = v169;
-        v119 = NetioAllocateMdl(&BufferSize);
-        if ( !v119 )
+        BufferSize = v166;
+        v115 = NetioAllocateMdl(&BufferSize);
+        if ( !v115 )
         {
-          NetioUpdateNetBufferListContext(v150, (__int64)IppFreeCloneNetBufferListWithTrailer, (__int64)v149);
-          NetioDereferenceNetBufferList(v150, 0LL);
+          NetioUpdateNetBufferListContext(v147, (__int64)IppFreeCloneNetBufferListWithTrailer, (__int64)v146);
+          NetioDereferenceNetBufferList(v147, 0LL);
           v16 = -1073741285;
-          v29 = 264;
-          v30 = -536854179;
+          v27 = 264;
+          v28 = -536854179;
           goto LABEL_37;
         }
-        v119->ByteCount = v169;
-        NetioExpandNetBuffer((__int64)v149, (__int64)v119, (unsigned int)v169);
-        NetioUpdateNetBufferListContext(v150, (__int64)IppFreeCloneNetBufferListWithTrailer, 0LL);
+        v115->ByteCount = v166;
+        NetioExpandNetBuffer((__int64)v146, (__int64)v115, (unsigned int)v166);
+        NetioUpdateNetBufferListContext(v147, (__int64)IppFreeCloneNetBufferListWithTrailer, 0LL);
       }
-      IppCopyNetBufferListInfo(v150, v153);
-      NetioDereferenceNetBufferList(v153, 0LL);
-      *(_QWORD *)(a1 + 8) = v150;
+      IppCopyNetBufferListInfo(v147, v150);
+      NetioDereferenceNetBufferList(v150, 0LL);
+      *(_QWORD *)(a1 + 8) = v147;
     }
   }
 LABEL_139:
-  if ( BYTE12(v169) )
+  if ( BYTE12(v166) )
   {
-    v91 = *(_QWORD *)(a1 + 208);
-    if ( v91 )
+    v87 = *(_QWORD *)(a1 + 208);
+    if ( v87 )
     {
-      *(_QWORD *)(*(_QWORD *)(a1 + 8) + 208LL) = *(unsigned int *)(v91 + 12);
+      *(_QWORD *)(*(_QWORD *)(a1 + 8) + 208LL) = *(unsigned int *)(v87 + 12);
       *(_DWORD *)(a1 + 100) = *(_DWORD *)(*(_QWORD *)(a1 + 208) + 124LL);
     }
     else
@@ -778,107 +770,107 @@ LABEL_139:
 LABEL_15:
   Alignment = *(_NET_BUFFER **)(*(_QWORD *)(a1 + 8) + 8LL);
 LABEL_16:
-  v149 = Alignment;
-  v21 = Alignment;
-  *(_QWORD *)v148 = Alignment;
+  v146 = Alignment;
+  v19 = Alignment;
+  *(_QWORD *)v145 = Alignment;
   if ( !Alignment )
   {
     if ( (*(_BYTE *)(a1 + 187) & 2) != 0 )
     {
       if ( *(_DWORD *)(*(_QWORD *)(a1 + 8) + 320LL) )
       {
-        if ( !v139 )
+        if ( !v136 )
         {
-          IppLogHwUsoFailure((int *)v6, a1, v151);
+          IppLogHwUsoFailure((int *)v6, a1, v148);
           v16 = IppSegmentUsoPacket((int *)v6, a1);
           if ( v16 < 0 )
           {
-            v29 = 293;
-            v30 = -536853938;
+            v27 = 293;
+            v28 = -536853938;
             goto LABEL_37;
           }
         }
       }
     }
-    v31 = *(void **)(a1 + 64);
+    v29 = *(void **)(a1 + 64);
+    if ( v29 )
+    {
+      ExFreePoolWithTag(v29, 0);
+      *(_QWORD *)(a1 + 64) = 0LL;
+    }
+    v30 = *(void **)(a1 + 72);
+    if ( v30 )
+    {
+      ExFreePoolWithTag(v30, 0);
+      *(_QWORD *)(a1 + 72) = 0LL;
+    }
+    v31 = *(void **)(a1 + 80);
     if ( v31 )
     {
       ExFreePoolWithTag(v31, 0);
-      *(_QWORD *)(a1 + 64) = 0LL;
-    }
-    v32 = *(void **)(a1 + 72);
-    if ( v32 )
-    {
-      ExFreePoolWithTag(v32, 0);
-      *(_QWORD *)(a1 + 72) = 0LL;
-    }
-    v33 = *(void **)(a1 + 80);
-    if ( v33 )
-    {
-      ExFreePoolWithTag(v33, 0);
       *(_QWORD *)(a1 + 80) = 0LL;
     }
     if ( !a2 )
     {
-      IppDispatchSendPacketHelper(v6, a1, v18, v19);
+      IppDispatchSendPacketHelper(v6, (__int64 *)a1);
     }
     return (unsigned int)v16;
   }
-  v22 = v17;
-  v23 = *(_BYTE *)(a1 + 32);
-  LODWORD(v150) = v22;
-  if ( v9 && (_DWORD)v169 )
+  v20 = v17;
+  v21 = *(_BYTE *)(a1 + 32);
+  LODWORD(v147) = v20;
+  if ( v9 && (_DWORD)v166 )
   {
-    IppTruncateTrailer(*(_QWORD *)(a1 + 8), (__int64)v21, (__int64)&v168);
-    v21 = v149;
-    v22 = v150;
+    IppTruncateTrailer(*(_QWORD *)(a1 + 8), (__int64)v19, (__int64)&v165);
+    v19 = v146;
+    v20 = v147;
   }
-  v24 = 0LL;
+  v22 = 0LL;
   while ( 1 )
   {
-    if ( (unsigned int)v24 >= v146 )
+    if ( (unsigned int)v22 >= v143 )
     {
-      v25 = v162[65];
+      v23 = v159[65];
       if ( Src )
       {
-        v163 = 0LL;
+        v160 = 0LL;
         v16 = IppEnsureContiguousHeaders(
                 (__int64 *)v6,
                 a1,
-                (_NET_BUFFER **)v148,
+                (_NET_BUFFER **)v145,
                 v14,
                 0,
-                v25,
-                (char **)&v163,
+                v23,
+                (char **)&v160,
                 (char **)&Src);
         if ( v16 < 0 )
         {
           goto LABEL_26;
         }
-        v44 = v163;
-        memmove(v163, Src, v14);
-        v45 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(v6 + 256);
-        v27 = *(_NET_BUFFER **)v148;
-        if ( v45 == Ipv4pUpdateProtocolHeader )
+        v42 = v160;
+        memmove(v160, Src, v14);
+        v43 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(v6 + 256);
+        v25 = *(_NET_BUFFER **)v145;
+        if ( v43 == Ipv4pUpdateProtocolHeader )
         {
-          Ipv4pUpdateProtocolHeader(a1, (__int64)v44, *(__int64 *)v148);
+          Ipv4pUpdateProtocolHeader(a1, (__int64)v42, *(__int64 *)v145);
         }
         else
         {
-          v45(a1, (__int64)v44, *(_QWORD *)v148);
+          v43(a1, (__int64)v42, *(_QWORD *)v145);
         }
         v16 = 0;
         goto LABEL_58;
       }
-      v156 = 0LL;
+      v153 = 0LL;
       v16 = IppEnsureContiguousHeaders(
               (__int64 *)v6,
               a1,
-              (_NET_BUFFER **)v148,
+              (_NET_BUFFER **)v145,
               v14,
-              8 * (unsigned int)v139,
-              v25,
-              (char **)&v156,
+              8 * (unsigned int)v136,
+              v23,
+              (char **)&v153,
               (char **)&Src);
       if ( v16 < 0 )
       {
@@ -886,191 +878,191 @@ LABEL_16:
       }
       if ( (*(_BYTE *)(a1 + 184) & 2) == 0 )
       {
-        v26 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD))(v6 + 248);
-        v135 = v23;
-        v27 = *(_NET_BUFFER **)v148;
-        if ( (char *)v26 == (char *)Ipv4pFillProtocolHeader )
+        v24 = *(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD))(v6 + 248);
+        v132 = v21;
+        v25 = *(_NET_BUFFER **)v145;
+        if ( (char *)v24 == (char *)Ipv4pFillProtocolHeader )
         {
-          v28 = Ipv4pFillProtocolHeader(a1, (__int64)v156, *(__int64 *)v148, v14, v135);
+          v26 = Ipv4pFillProtocolHeader(a1, (__int64)v153, *(__int64 *)v145, v14, v132);
         }
-        else if ( (char *)v26 == (char *)Ipv6pFillProtocolHeader )
+        else if ( (char *)v24 == (char *)Ipv6pFillProtocolHeader )
         {
-          v28 = Ipv6pFillProtocolHeader(a1, (__int64)v156, *(__int64 *)v148, v14, v135);
+          v26 = Ipv6pFillProtocolHeader(a1, (__int64)v153, *(__int64 *)v145, v14, v132);
         }
         else
         {
-          v28 = v26(a1, v156, *(_QWORD *)v148, v14);
+          v26 = v24(a1, v153, *(_QWORD *)v145, v14);
         }
-        v16 = v28;
-        if ( v28 < 0 )
+        v16 = v26;
+        if ( v26 < 0 )
         {
 LABEL_26:
-          v29 = 264;
-          v30 = -536854178;
+          v27 = 264;
+          v28 = -536854178;
           goto LABEL_37;
         }
         v16 = 0;
         goto LABEL_58;
       }
-      v57 = v156;
-      memmove(v156, *(const void **)(a1 + 64), v14);
-      v58 = *(__int64 (__fastcall **)(__int64, __int64, _NET_BUFFER *, __int64, char))(v6 + 240);
-      LOBYTE(v134) = v23;
-      v27 = *(_NET_BUFFER **)v148;
-      if ( (char *)v58 == (char *)Ipv4pFillHeaderIncludeProtocolHeader )
+      v55 = v153;
+      memmove(v153, *(const void **)(a1 + 64), v14);
+      v56 = *(__int64 (__fastcall **)(__int64, __int64, _NET_BUFFER *, __int64, char))(v6 + 240);
+      LOBYTE(v131) = v21;
+      v25 = *(_NET_BUFFER **)v145;
+      if ( (char *)v56 == (char *)Ipv4pFillHeaderIncludeProtocolHeader )
       {
-        Ipv4pFillHeaderIncludeProtocolHeader(a1, (__int64)v57, *(__int64 *)v148, v14, v134);
+        Ipv4pFillHeaderIncludeProtocolHeader(a1, (__int64)v55, *(__int64 *)v145, v14, v131);
       }
       else
       {
-        if ( v58 == Ipv6pFillHeaderIncludeProtocolHeader )
+        if ( v56 == Ipv6pFillHeaderIncludeProtocolHeader )
         {
-          Ipv6pFillHeaderIncludeProtocolHeader(a1, (__int64)v57, *(_NET_BUFFER **)v148, v14, v134);
-          Src = v57;
+          Ipv6pFillHeaderIncludeProtocolHeader(a1, (__int64)v55, *(_NET_BUFFER **)v145, v14, v131);
+          Src = v55;
           v16 = 0;
 LABEL_58:
           if ( v9 )
           {
-            if ( (_BYTE)v171 )
+            if ( (_BYTE)v168 )
             {
-              v16 = IppAuthenticatePacket(v6, a1, v27, (ULONG *)&v168);
+              v16 = IppAuthenticatePacket(v6, a1, v25, (ULONG *)&v165);
               if ( v16 < 0 )
               {
-                v29 = 262;
-                v30 = -536854177;
+                v27 = 262;
+                v28 = -536854177;
                 goto LABEL_37;
               }
             }
           }
-          Alignment = (_NET_BUFFER *)v27->Link.Alignment;
-          v17 = v161;
+          Alignment = (_NET_BUFFER *)v25->Link.Alignment;
+          v17 = v158;
           goto LABEL_16;
         }
-        v58(a1, (__int64)v57, *(_NET_BUFFER **)v148, v14, v134);
+        v56(a1, (__int64)v55, *(_NET_BUFFER **)v145, v14, v131);
       }
-      Src = v57;
+      Src = v55;
       v16 = 0;
       goto LABEL_58;
     }
-    CurrentMdlOffset = v21->CurrentMdlOffset;
-    v77 = *(_DWORD *)&v174[8 * v24 + 4];
-    v78 = &v174[8 * v24];
-    v79 = v22 - v77;
-    v152 = v78;
-    LODWORD(v150) = v79;
-    if ( CurrentMdlOffset >= v77 )
+    CurrentMdlOffset = v19->CurrentMdlOffset;
+    v72 = *(_DWORD *)&v171[8 * v22 + 4];
+    v73 = &v171[8 * v22];
+    v74 = v20 - v72;
+    v149 = v73;
+    LODWORD(v147) = v74;
+    if ( CurrentMdlOffset >= v72 )
     {
-      v21->DataOffset -= v77;
-      v21->DataLength += v77;
-      v21->CurrentMdlOffset = CurrentMdlOffset - v77;
+      v19->DataOffset -= v72;
+      v19->DataLength += v72;
+      v19->CurrentMdlOffset = CurrentMdlOffset - v72;
       goto LABEL_115;
     }
-    v16 = NdisRetreatNetBufferDataStart(v21, v77, v79, NetioAllocateMdl);
+    v16 = NdisRetreatNetBufferDataStart(v19, v72, v74, NetioAllocateMdl);
     if ( v16 < 0 )
     {
       break;
     }
-    v21 = v149;
-    v78 = v152;
+    v19 = v146;
+    v73 = v149;
 LABEL_115:
-    v80 = (int)*v78;
-    v144 = *v78;
-    if ( (_DWORD)v80 == 17 )
+    v75 = (int)*v73;
+    v141 = *v73;
+    if ( (_DWORD)v75 == 17 )
     {
-      v81 = off_14021A928;
-      v144 = 17;
+      v76 = off_14021A928;
+      v141 = 17;
     }
     else
     {
-      v81 = *(__int64 (__fastcall **)())(v6 + 72 * v80 + 544);
+      v76 = *(__int64 (__fastcall **)())(v6 + 72 * v75 + 544);
     }
-    if ( (char *)v81 == (char *)IppAddUdpEspHeader )
+    if ( (char *)v76 == (char *)IppAddUdpEspHeader )
     {
-      v82 = IppAddUdpEspHeader(a1, v6, (__int64)v21, v23, (__int64)&v168);
+      v77 = IppAddUdpEspHeader(a1, v6, (__int64)v19);
     }
-    else if ( (char *)v81 == (char *)IppAddEspHeader )
+    else if ( (char *)v76 == (char *)IppAddEspHeader )
     {
-      v82 = IppAddEspHeader(a1, v6, (__int64)v21, v23, (__int64)&v168);
+      v77 = IppAddEspHeader(a1, v6, (__int64)v19, v21, (__int64)&v165);
     }
-    else if ( (char *)v81 == (char *)Ipv6pAddHopByHopOptionsHeader )
+    else if ( (char *)v76 == (char *)Ipv6pAddHopByHopOptionsHeader )
     {
-      v82 = Ipv6pAddHopByHopOptionsHeader(a1, v6, (__int64)v21, v23);
+      v77 = Ipv6pAddHopByHopOptionsHeader(a1, v6, (__int64)v19, v21);
     }
     else
     {
-      v82 = ((__int64 (__fastcall *)(__int64, __int64, _NET_BUFFER *, _QWORD, __int128 *))v81)(a1, v6, v21, v23, &v168);
+      v77 = ((__int64 (__fastcall *)(__int64, __int64, _NET_BUFFER *, _QWORD, __int128 *))v76)(a1, v6, v19, v21, &v165);
     }
-    v16 = v82;
-    if ( v82 < 0 )
+    v16 = v77;
+    if ( v77 < 0 )
     {
       goto LABEL_167;
     }
-    v23 = v144;
-    v24 = (unsigned int)(v24 + 1);
-    v21 = v149;
-    v22 = v150;
+    v21 = v141;
+    v22 = (unsigned int)(v22 + 1);
+    v19 = v146;
+    v20 = v147;
   }
   if ( unk_1402338A3 < 0 )
   {
     McTemplateK0z_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &TCPIP_MEMORY_FAILURES,
-      v115,
+      v111,
       L"retreat extension header (IPNG)");
   }
 LABEL_167:
-  v29 = 264;
-  v30 = -536853950;
+  v27 = 264;
+  v28 = -536853950;
 LABEL_37:
   *(_DWORD *)(*(_QWORD *)(a1 + 8) + 140LL) = v16;
-  v34 = *(void **)(a1 + 64);
+  v32 = *(void **)(a1 + 64);
+  if ( v32 )
+  {
+    ExFreePoolWithTag(v32, 0);
+    *(_QWORD *)(a1 + 64) = 0LL;
+  }
+  v33 = *(void **)(a1 + 72);
+  if ( v33 )
+  {
+    ExFreePoolWithTag(v33, 0);
+    *(_QWORD *)(a1 + 72) = 0LL;
+  }
+  v34 = *(void **)(a1 + 80);
   if ( v34 )
   {
     ExFreePoolWithTag(v34, 0);
-    *(_QWORD *)(a1 + 64) = 0LL;
-  }
-  v35 = *(void **)(a1 + 72);
-  if ( v35 )
-  {
-    ExFreePoolWithTag(v35, 0);
-    *(_QWORD *)(a1 + 72) = 0LL;
-  }
-  v36 = *(void **)(a1 + 80);
-  if ( v36 )
-  {
-    ExFreePoolWithTag(v36, 0);
     *(_QWORD *)(a1 + 80) = 0LL;
   }
-  v37 = *(_QWORD *)(a1 + 8);
-  v38 = *(_QWORD **)(v37 + 8);
-  if ( *(_DWORD *)(v37 + 160) || *(_DWORD *)(v37 + 320) )
+  v35 = *(_QWORD *)(a1 + 8);
+  v36 = *(_QWORD **)(v35 + 8);
+  if ( *(_DWORD *)(v35 + 160) || *(_DWORD *)(v35 + 320) )
   {
     k = IppGetSegmentationOffloadPacketCount(*(_QWORD *)(a1 + 8));
   }
   else
   {
-    for ( k = 0; v38; ++k )
+    for ( k = 0; v36; ++k )
     {
-      v38 = (_QWORD *)*v38;
+      v36 = (_QWORD *)*v36;
     }
   }
-  v40 = *(_QWORD *)(v6 + 20264) + ((unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8);
-  *(_DWORD *)(v40 + 168) += k;
+  v38 = *(_QWORD *)(v6 + 20264) + ((unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8);
+  *(_DWORD *)(v38 + 168) += k;
   if ( unk_1402338A6 < 0 || byte_14022EB20 )
   {
-    PacketCount = IppGetPacketCount(*(_QWORD *)(a1 + 8), (__int64)v38, v40, *(_QWORD *)(a1 + 224));
+    PacketCount = IppGetPacketCount(*(_QWORD *)(a1 + 8));
     IppLogPacketDiscard(
       *(_WORD *)(v6 + 28),
       *(unsigned __int16 *)(a1 + 104),
       *(unsigned int **)(a1 + 264),
       *(unsigned int **)(a1 + 248),
-      v29,
+      v27,
       PacketCount,
       0,
-      v132,
-      *(_DWORD **)(v131 + 8),
-      v138,
-      v30);
+      v129,
+      *(_DWORD **)(v128 + 8),
+      v135,
+      v28);
   }
   IppCompleteAndFreePacketList((_QWORD *)a1, 0);
   return (unsigned int)v16;

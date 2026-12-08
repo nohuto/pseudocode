@@ -21,7 +21,7 @@ __int64 __fastcall MiInitializeEnclavePfn(__int64 a1, __int64 a2, char a3, int a
   _KPROCESS *Process; // rsi
   __int64 v8; // rbx
   unsigned __int8 CurrentIrql; // di
-  __int64 v10; // r8
+  int v10; // r8d
   int v11; // esi
   __int64 v12; // rdx
   __int64 result; // rax
@@ -68,32 +68,26 @@ __int64 __fastcall MiInitializeEnclavePfn(__int64 a1, __int64 a2, char a3, int a
       while ( *(__int64 *)(v8 + 24) < 0 );
     }
   }
-  v10 = 1024LL;
+  v10 = 1024;
   *(_QWORD *)v8 = ((unsigned __int64)Process >> 3) ^ (*(_QWORD *)v8 ^ ((unsigned __int64)Process >> 3)) & 0xFFFFF00000000001uLL;
   *(_DWORD *)(v8 + 32) = *(_DWORD *)(v8 + 32) & 0xFFF8FFFF | 0x60000;
   *(_QWORD *)(v8 + 24) = *(_QWORD *)(v8 + 24) & 0xC000000000000000uLL | 1;
   *(_DWORD *)(v8 + 32) = *(_DWORD *)(v8 + 32) & 0xFFFF0000 | 1;
   v11 = *(_DWORD *)(v8 + 32);
-  if ( *(__int64 *)(v8 + 40) < 0 )
+  if ( *(__int64 *)(v8 + 40) < 0 && (*(_QWORD *)(v8 + 16) & 0x400000000000400LL) == 0x400 )
   {
-    a2 = 0x400000000000400LL;
-    if ( (*(_QWORD *)(v8 + 16) & 0x400000000000400LL) == 0x400 )
+    SubsectionFromPte = (_DWORD *)MiGetSubsectionFromPte(*(_QWORD *)(v8 + 16));
+    if ( (*(_DWORD *)(*(_QWORD *)SubsectionFromPte + 56LL) & 0x820) == 0x20 && (SubsectionFromPte[8] & 0x20000) == 0 )
     {
-      SubsectionFromPte = (_DWORD *)MiGetSubsectionFromPte(*(_QWORD *)(v8 + 16));
-      a2 = *(_DWORD *)(*(_QWORD *)SubsectionFromPte + 56LL) & 0x820;
-      if ( (_DWORD)a2 == 32 && (SubsectionFromPte[8] & 0x20000) == 0 )
-      {
-        KeBugCheckEx(0x1Au, 0x8840uLL, v8, 0LL, 1uLL);
-      }
+      KeBugCheckEx(0x1Au, 0x8840uLL, v8, 0LL, 1uLL);
     }
   }
   if ( *(__int64 *)(v8 + 40) < 0
-    && (*(_DWORD *)(v8 + 16) & (unsigned int)v10) != 0
+    && (*(_DWORD *)(v8 + 16) & v10) != 0
     && (*(_QWORD *)(v8 + 24) & 0x4000000000000000LL) == 0 )
   {
     v14 = MiGetSubsectionFromPte(*(_QWORD *)(v8 + 16));
-    a2 = *(unsigned int *)(*(_QWORD *)v14 + 56LL);
-    if ( (a2 & 0x20) == 0 && (*(_DWORD *)(v14 + 152) & 1) == 0 )
+    if ( (*(_DWORD *)(*(_QWORD *)v14 + 56LL) & 0x20) == 0 && (*(_DWORD *)(v14 + 152) & 1) == 0 )
     {
       MiSetSubsectionModified((__int64 *)v14, 0);
     }
@@ -107,7 +101,7 @@ __int64 __fastcall MiInitializeEnclavePfn(__int64 a1, __int64 a2, char a3, int a
   }
   *(_DWORD *)(v8 + 32) = v11 | 0x100000;
   *(_QWORD *)((v5 | 8) - 0x220000000000LL) = v6;
-  *(_QWORD *)(v8 + 16) = MiMakeDemandZeroPte(a3, a2, v10);
+  *(_QWORD *)(v8 + 16) = MiMakeDemandZeroPte(a3);
   result = 0x7FFFFFFFFFFFFFFFLL;
   _InterlockedAnd64((volatile signed __int64 *)(v8 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( CurrentIrql < 2u )

@@ -20,109 +20,104 @@ __int64 __fastcall Windows::Services::TargetedContent::Internal::TargetedContent
 {
   int v4; // ebx
   void *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // rdi
-  unsigned __int64 v9; // r9
-  __int64 v10; // rdx
+  __int64 v6; // rdi
+  unsigned __int64 v7; // r9
+  __int64 v8; // rdx
   int Size; // eax
   unsigned int i; // edi
-  __int64 v13; // rbx
-  int v14; // eax
-  __int64 v15; // rdx
-  __int64 v16; // rax
+  __int64 v11; // rbx
+  int v12; // eax
+  __int64 v13; // rdx
+  __int64 v14; // rax
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+28h]
-  __int64 v19; // [rsp+58h] [rbp+38h] BYREF
-  __int64 v20; // [rsp+60h] [rbp+40h] BYREF
-  void *v21; // [rsp+68h] [rbp+48h] BYREF
+  __int64 v17; // [rsp+58h] [rbp+38h] BYREF
+  __int64 v18; // [rsp+60h] [rbp+40h] BYREF
+  void *v19; // [rsp+68h] [rbp+48h] BYREF
 
   *a2 = 0LL;
-  v20 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v20);
-  v20 = 0LL;
+  v18 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
+  v18 = 0LL;
   v4 = 0;
-  v19 = 0LL;
+  v17 = 0LL;
   v5 = operator new(0x68uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v21 = v5;
-  v8 = 0LL;
+  v19 = v5;
+  v6 = 0LL;
   if ( v5 )
   {
-    v8 = Windows::Foundation::Collections::Internal::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>>::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>>(
-           (__int64)v5,
-           v6,
-           v7);
-    v19 = v8;
-    v21 = 0LL;
-  }
-  Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>((__int64 *)&v21);
-  if ( v8 )
-  {
+    v6 = Windows::Foundation::Collections::Internal::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>>::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>>((__int64)v5);
+    v17 = v6;
     v19 = 0LL;
-    v20 = v8;
+  }
+  Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>((__int64 *)&v19);
+  if ( v6 )
+  {
+    v17 = 0LL;
+    v18 = v6;
   }
   else
   {
     v4 = -2147024882;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v19);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v17);
   if ( v4 < 0 )
   {
-    v9 = (unsigned int)v4;
-    v10 = 261LL;
+    v7 = (unsigned int)v4;
+    v8 = 261LL;
 LABEL_10:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v10,
+      v8,
       (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
-      (const char *)v9);
+      (const char *)v7);
     goto LABEL_20;
   }
   Size = Windows::Foundation::Collections::Internal::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerInternal *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerInternal *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerInternal *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerInternal *,0,1,0>>::get_Size(
            *(_QWORD *)(a1 + 192),
-           &v19);
+           &v17);
   v4 = Size;
   if ( Size < 0 )
   {
-    v9 = (unsigned int)Size;
-    v10 = 263LL;
+    v7 = (unsigned int)Size;
+    v8 = 263LL;
     goto LABEL_10;
   }
-  for ( i = 0; i < (unsigned int)v19; ++i )
+  for ( i = 0; i < (unsigned int)v17; ++i )
   {
-    v21 = 0LL;
-    v13 = *(_QWORD *)(a1 + 192);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
-    v14 = Windows::Foundation::Collections::Internal::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,0,1,0>>::GetAt(
-            v13,
+    v19 = 0LL;
+    v11 = *(_QWORD *)(a1 + 192);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v19);
+    v12 = Windows::Foundation::Collections::Internal::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,0,1,0>>::GetAt(
+            v11,
             i,
-            (__int64 *)&v21);
-    v4 = v14;
-    if ( v14 < 0 )
+            (__int64 *)&v19);
+    v4 = v12;
+    if ( v12 < 0 )
     {
-      v15 = 267LL;
+      v13 = 267LL;
       goto LABEL_18;
     }
-    v14 = (*(__int64 (__fastcall **)(__int64, void *))(*(_QWORD *)v20 + 104LL))(v20, v21);
-    v4 = v14;
-    if ( v14 < 0 )
+    v12 = (*(__int64 (__fastcall **)(__int64, void *))(*(_QWORD *)v18 + 104LL))(v18, v19);
+    v4 = v12;
+    if ( v12 < 0 )
     {
-      v15 = 268LL;
+      v13 = 268LL;
 LABEL_18:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v15,
+        v13,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
-        (const char *)(unsigned int)v14);
-      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
+        (const char *)(unsigned int)v12);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v19);
       goto LABEL_20;
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v19);
   }
-  v16 = v20;
-  v20 = 0LL;
-  *a2 = v16;
+  v14 = v18;
+  v18 = 0LL;
+  *a2 = v14;
   v4 = 0;
 LABEL_20:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v20);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v18);
   return (unsigned int)v4;
 }

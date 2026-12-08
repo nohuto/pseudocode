@@ -24,28 +24,27 @@ __int64 __fastcall EditionUpdateInputTransformFromHitTest(
   __int64 v9; // rbp
   unsigned int v10; // r15d
   char v11; // si
-  int v12; // edx
-  __int64 v13; // r8
+  __int64 v12; // rdx
   struct tagINPUTTRANSFORMLIST *inited; // rax
-  int v15; // edx
-  __int64 v16; // r8
-  _QWORD *v17; // rbx
-  __int64 v18; // rcx
-  char v20; // bp
-  __int64 v21; // rax
-  char v22; // bl
+  __int64 v14; // rdx
+  __int64 v15; // r8
+  _QWORD *v16; // rbx
+  __int64 v17; // rcx
+  char v19; // bp
+  __int64 v20; // rax
+  char v21; // bl
   __int64 UserSessionState; // rax
-  __int64 v24; // [rsp+20h] [rbp-68h]
-  __int64 v25; // [rsp+28h] [rbp-60h]
-  __int64 v26; // [rsp+30h] [rbp-58h]
-  __int64 v27; // [rsp+38h] [rbp-50h]
+  __int64 v23; // [rsp+20h] [rbp-68h]
+  __int64 v24; // [rsp+28h] [rbp-60h]
+  __int64 v25; // [rsp+30h] [rbp-58h]
+  __int64 v26; // [rsp+38h] [rbp-50h]
 
   v6 = *(struct tagWND **)(a1 + 80);
   v7 = 0LL;
   v8 = (int)a4;
   v9 = a3;
   v10 = 0;
-  if ( (!a2 || SetCompositionInputWindowUIOwner(*(struct tagWND **)(a1 + 80), a2, a3, (__int64)a4)) && !v8 )
+  if ( (!a2 || SetCompositionInputWindowUIOwner(*(struct tagWND **)(a1 + 80), a2)) && !v8 )
   {
     v11 = 1;
     v10 = 1;
@@ -56,15 +55,15 @@ __int64 __fastcall EditionUpdateInputTransformFromHitTest(
       {
         goto LABEL_23;
       }
-      v17 = (_QWORD *)((char *)inited + 96);
-      v18 = *((_QWORD *)inited + 12);
-      if ( v18 )
+      v16 = (_QWORD *)((char *)inited + 96);
+      v17 = *((_QWORD *)inited + 12);
+      if ( v17 )
       {
-        CompositionObject::Release(v18);
-        *v17 = 0LL;
+        CompositionObject::Release(v17);
+        *v16 = 0LL;
       }
-      LOBYTE(v16) = 1;
-      if ( (int)CompositionInputObject::ResolveHandle(v9, 1LL, v16, (__int64)v17) < 0 )
+      LOBYTE(v15) = 1;
+      if ( (int)CompositionInputObject::ResolveHandle(v9, 1LL, v15, (__int64)v16) < 0 )
       {
 LABEL_23:
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -73,14 +72,14 @@ LABEL_23:
         {
           v11 = 0;
         }
-        v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v11 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v15, v16);
+          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v14);
           WPP_RECORDER_AND_TRACE_SF_qq(
             WPP_GLOBAL_Control->Logger,
             v11,
-            v22,
+            v21,
             *(void **)(UserSessionState + 70528),
             4u,
             0x14u,
@@ -100,11 +99,11 @@ LABEL_23:
       {
         v11 = 0;
       }
-      v20 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      v19 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v11 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v21 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v12, v13);
-        WPP_RECORDER_AND_TRACE_SF_qqi(WPP_GLOBAL_Control->Logger, v11, v20, *(void **)(v21 + 70528), v24, v25, v26, v27);
+        v20 = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
+        WPP_RECORDER_AND_TRACE_SF_qqi(WPP_GLOBAL_Control->Logger, v11, v19, *(void **)(v20 + 70528), v23, v24, v25, v26);
       }
       v9 = a3;
     }

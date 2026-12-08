@@ -28,7 +28,7 @@ void __fastcall TppCallbackCheckThreadBeforeCallback(__int64 a1)
         {
           *(_DWORD *)(a1 + 104) = v2 | 4;
         }
-        if ( TppCheckForTransactions(a1) )
+        if ( TppCheckForTransactions() )
         {
           v3 |= 0x10u;
           *(_DWORD *)(v4 + 104) = v3;

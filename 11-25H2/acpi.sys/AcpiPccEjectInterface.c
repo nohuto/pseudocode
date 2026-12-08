@@ -159,7 +159,7 @@ LABEL_30:
       *(_QWORD *)(v13 + 112) = AcpiPccExecuteCommandAsync;
       *(_DWORD *)(v13 + 84) = v21;
       *(_QWORD *)(v13 + 120) = AcpiPccReleaseSubspace;
-      AcpiInterfaceDereference(0LL);
+      AcpiInterfaceDereference();
       v12 = 0;
       v11 = 0;
       goto LABEL_36;

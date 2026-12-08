@@ -64,7 +64,7 @@ __int64 __fastcall VrpHandleIoctlInitializeJobForVreg(
   }
   RootKeyObjectForSilo = 0LL;
   v9 = 0LL;
-  v10 = ObCreateObjectEx(0, (_DWORD *)VrpJobContextType, 0LL, 1u, Tag, 96, 0, 0, &Object, 0LL);
+  v10 = ObCreateObjectEx(0, (_DWORD *)VrpJobContextType, 0LL, 1, Tag, 96, 0, 0, &Object, 0LL);
   v11 = Object;
   JobSilo = v10;
   if ( v10 >= 0 )
@@ -90,7 +90,7 @@ __int64 __fastcall VrpHandleIoctlInitializeJobForVreg(
         if ( JobSilo >= 0 )
         {
           *((_DWORD *)v11 + 22) = 1;
-          v14 = ObpReferenceObjectByHandleWithTag(*a1, 6u, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
+          v14 = ObpReferenceObjectByHandleWithTag(*a1, 6, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
           v6 = Job;
           JobSilo = v14;
           if ( v14 >= 0 )
@@ -118,13 +118,13 @@ __int64 __fastcall VrpHandleIoctlInitializeJobForVreg(
                   v9[1].Length = 0;
                   v9[1].MaximumLength = CmRegistryRootName.Length;
                   RtlUnicodeStringCopy(v9 + 1, &CmRegistryRootName);
-                  JobSilo = CmInitSiloNamespace((__int64)v15);
+                  JobSilo = CmInitSiloNamespace();
                   if ( JobSilo >= 0 )
                   {
                     JobSilo = PsInsertSiloContext(v15, VrpSiloContextSlot, v11);
                     if ( JobSilo >= 0 )
                     {
-                      RootKeyObjectForSilo = (void *)CmGetRootKeyObjectForSilo((__int64)v15);
+                      RootKeyObjectForSilo = (void *)CmGetRootKeyObjectForSilo();
                       JobSilo = CmSetCallbackObjectContext(RootKeyObjectForSilo, &VrpCallbackCookie, v9, 0LL);
                       if ( JobSilo < 0 )
                       {

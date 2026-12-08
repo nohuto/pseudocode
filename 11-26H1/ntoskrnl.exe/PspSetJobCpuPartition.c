@@ -15,7 +15,7 @@ __int64 __fastcall PspSetJobCpuPartition(__int64 a1, char a2, ULONG_PTR a3)
   PVOID Object; // [rsp+58h] [rbp+20h] BYREF
 
   Object = 0LL;
-  v4 = PspReferenceCpuPartitionByHandle(a3, 4u, a2, 0x624A7350u, &Object);
+  v4 = PspReferenceCpuPartitionByHandle(a3, 4, a2, 0x624A7350u, &Object);
   if ( v4 >= 0 )
   {
     ExAcquireFastResourceExclusive(a1 + 56, 0LL, 1);

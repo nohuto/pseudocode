@@ -174,7 +174,7 @@ LABEL_3:
             KiCheckForKernelApcDelivery();
           }
           --CurrentThread->SpecialApcDisable;
-          v24 = KeAbPreAcquire(v11 + 40, 0LL, 0LL);
+          v24 = KeAbPreAcquire(v11 + 40, 0LL);
           v25 = v24;
           if ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 40), 0LL) )
           {

@@ -65,8 +65,7 @@ LABEL_7:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,ICompositeSystemEffect,IAudioProcessingObject,IAudioSystemEffects2,IAudioProcessingObjectInternal,IAudioSystemEffectsCustomFormats,IApoAcousticEchoCancellation,IApoAuxiliaryInputConfiguration>::CanCastTo(
                   (__int64)this,
-                  a2,
-                  (__int64)a3);
+                  a2);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);

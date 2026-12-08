@@ -37,25 +37,24 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
         __int64 a1)
 {
   _WORD *v2; // rbx
-  _QWORD *v3; // rax
-  __int64 v4; // rcx
+  __int64 v3; // rcx
   HWND WindowW; // rax
-  HWND v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  int *v9; // r9
-  __int64 v10; // r13
-  unsigned int v11; // edx
+  HWND v5; // rax
+  __int64 v6; // rdx
+  __int64 v7; // r8
+  int *v8; // r9
+  __int64 v9; // r13
+  unsigned int v10; // edx
   winrt::Windows::Foundation::IUnknown *DashboardExtension; // rax
-  winrt::Windows::Foundation::IUnknown *v13; // rcx
-  __int64 *v14; // rax
-  winrt::Windows::Foundation::IUnknown *v15; // rax
-  __int64 v16; // rbx
-  __int64 *v17; // rax
-  _WORD *v18; // [rsp+D8h] [rbp+20h]
+  winrt::Windows::Foundation::IUnknown *v12; // rcx
+  __int64 *v13; // rax
+  winrt::Windows::Foundation::IUnknown *v14; // rax
+  __int64 v15; // rbx
+  __int64 *v16; // rax
+  _WORD *v17; // [rsp+D8h] [rbp+20h]
 
   v2 = (_WORD *)(a1 + 8);
-  v18 = (_WORD *)(a1 + 8);
+  v17 = (_WORD *)(a1 + 8);
   switch ( *(_WORD *)(a1 + 8) )
   {
     case 0xFFFF:
@@ -69,18 +68,17 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
         *(_QWORD *)(a1 + 225),
         (_QWORD *)(a1 + 16));
       *(_BYTE *)(a1 + 24) = 0;
-      v3 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
-             a1 - 96,
-             (_QWORD *)(a1 + 32),
-             a1 + 24);
-      *(_QWORD *)(a1 + 192) = v3;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)v3) )
+      *(_QWORD *)(a1 + 192) = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
+                                a1 - 96,
+                                (_QWORD *)(a1 + 32),
+                                a1 + 24);
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_5;
       }
       *v2 = 6;
       ___await_suspend_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std___experimental_std___Z(
-        v4,
+        v3,
         (void *)a1);
       return;
     case 6:
@@ -140,59 +138,56 @@ LABEL_5:
     WindowW = FindWindowW(L"Shell_TrayWnd", 0LL);
     if ( WindowW && !GetPropW(WindowW, L"IsExplorerShuttingDown") )
     {
-      v6 = FindWindowW(L"WindowsDashboard", 0LL);
-      v10 = *(_QWORD *)(a1 + 225);
-      if ( v6 )
+      v5 = FindWindowW(L"WindowsDashboard", 0LL);
+      v9 = *(_QWORD *)(a1 + 225);
+      if ( v5 )
       {
-        if ( *(_DWORD *)(v10 + 116) )
+        if ( *(_DWORD *)(v9 + 116) )
         {
-          v11 = *(_DWORD *)(v10 + 112) + 1;
-          *(_DWORD *)(v10 + 112) = v11;
-          if ( v11 >= *(_DWORD *)(a1 + 52) )
+          v10 = *(_DWORD *)(v9 + 112) + 1;
+          *(_DWORD *)(v9 + 112) = v10;
+          if ( v10 >= *(_DWORD *)(a1 + 52) )
           {
-            *(_QWORD *)(v10 + 112) = 0LL;
+            *(_QWORD *)(v9 + 112) = 0LL;
           }
         }
       }
       else
       {
-        ++*(_DWORD *)(v10 + 116);
-        *(_DWORD *)(v10 + 112) = 0;
+        ++*(_DWORD *)(v9 + 116);
+        *(_DWORD *)(v9 + 112) = 0;
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_DashboardManagerAppExtensionAVCrash>::__private_IsEnabled(
                `wil::Feature<__WilFeatureTraits_Feature_Servicing_DashboardManagerAppExtensionAVCrash>::GetImpl'::`2'::impl,
+               v6,
                v7,
-               v8,
-               v9) )
+               v8) )
         {
           *(_QWORD *)(a1 + 120) = 0LL;
           DashboardExtension = winrt::Windows::Internal::Shell::implementation::DashboardManager::GetDashboardExtension(
-                                 (RTL_SRWLOCK *)v10,
+                                 (RTL_SRWLOCK *)v9,
                                  (winrt::Windows::Foundation::IUnknown *)(a1 + 144));
           *(_BYTE *)(a1 + 112) = winrt::Windows::Foundation::operator!=(
                                    (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))DashboardExtension,
                                    (_QWORD *)(a1 + 120));
           DashboardManagerTelemetry::WidgetsOverwatchTriggered<bool,unsigned long &>(
             (char *)(a1 + 112),
-            (int *)(v10 + 116));
+            (int *)(v9 + 116));
           winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>::~TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>((winrt::Windows::Foundation::IUnknown *)(a1 + 144));
-          v13 = (winrt::Windows::Foundation::IUnknown *)(a1 + 120);
+          v12 = (winrt::Windows::Foundation::IUnknown *)(a1 + 120);
         }
         else
         {
           *(_QWORD *)(a1 + 160) = 0LL;
           *(_BYTE *)(a1 + 152) = winrt::Windows::Foundation::operator!=(
-                                   (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(v10 + 136),
+                                   (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(v9 + 136),
                                    (_QWORD *)(a1 + 160));
           DashboardManagerTelemetry::WidgetsOverwatchTriggered<bool,unsigned long &>(
             (char *)(a1 + 152),
-            (int *)(v10 + 116));
-          v13 = (winrt::Windows::Foundation::IUnknown *)(a1 + 160);
+            (int *)(v9 + 116));
+          v12 = (winrt::Windows::Foundation::IUnknown *)(a1 + 160);
         }
-        winrt::Windows::Foundation::IUnknown::release_ref(v13);
-        winrt::Windows::Internal::Shell::implementation::DashboardManager::RaiseStartUpEvent(
-          v10,
-          (_BYTE *)(a1 + 168),
-          0);
+        winrt::Windows::Foundation::IUnknown::release_ref(v12);
+        winrt::Windows::Internal::Shell::implementation::DashboardManager::RaiseStartUpEvent(v9, (_BYTE *)(a1 + 168), 0);
       }
     }
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::DashboardManager>::release_ref((__int64 *)(a1 + 104));
@@ -202,23 +197,23 @@ LABEL_22:
     {
       goto LABEL_27;
     }
-    v14 = std::chrono::duration<__int64,std::ratio<1,1000>>::duration<__int64,std::ratio<1,1000>>(
+    v13 = std::chrono::duration<__int64,std::ratio<1,1000>>::duration<__int64,std::ratio<1,1000>>(
             (_QWORD *)(a1 + 56),
             (int *)&unk_18082B9A8);
-    v15 = winrt::Windows::Internal::Shell::implementation::WaitConfigurableDurationAsync(
+    v14 = winrt::Windows::Internal::Shell::implementation::WaitConfigurableDurationAsync(
             (winrt::Windows::Foundation::IUnknown *)(a1 + 64),
             (__int64)L"OverwatchIntervalMs",
-            *v14);
-    v16 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::DashboardManager *>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::await_transform<winrt::Windows::Foundation::IAsyncAction>(
+            *v13);
+    v15 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::DashboardManager *>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::await_transform<winrt::Windows::Foundation::IAsyncAction>(
             *(_QWORD *)(a1 + 128),
             a1 + 72,
-            (__int64)v15);
-    *(_QWORD *)(a1 + 208) = v16;
-    if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v16) )
+            (__int64)v14);
+    *(_QWORD *)(a1 + 208) = v15;
+    if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
     {
-      *v18 = 8;
+      *v17 = 8;
       winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncAction>::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::implementation::DashboardManager *>::promise_type>(
-        v16,
+        v15,
         (void (__fastcall **)(_QWORD))a1);
       return;
     }
@@ -226,14 +221,14 @@ LABEL_22:
   winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::DashboardManager>::release_ref((__int64 *)(a1 + 104));
 LABEL_27:
   winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>::~weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>((__int64 *)(a1 + 16));
-  v17 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,LockScreenWidgetPackageHelperBase *,winrt::hstring,winrt::hstring,winrt::Windows::ApplicationModel::PackageVersion,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::final_suspend(
+  v16 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,LockScreenWidgetPackageHelperBase *,winrt::hstring,winrt::hstring,winrt::Windows::ApplicationModel::PackageVersion,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::final_suspend(
           *(_QWORD *)(a1 + 128),
           (_QWORD *)(a1 + 184));
-  *(_QWORD *)(a1 + 176) = v17;
-  *v18 = 0;
+  *(_QWORD *)(a1 + 176) = v16;
+  *v17 = 0;
   if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::DashboardManager *>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::final_suspend_awaiter::await_suspend(
-          v17,
-          (__int64)v18) )
+          v16,
+          (__int64)v17) )
   {
 LABEL_28:
     winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HWND__ *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,void>::~promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HWND__ *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,void>(a1 - 96);

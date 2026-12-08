@@ -578,9 +578,9 @@ __int64 VfMiscPluginEntry()
   if ( v0 >= 0 )
   {
     v1 = VfAvlInitializeTree(
-           (__int64 *)&ViLookasideAvl,
+           ViLookasideAvl,
            96LL,
-           0LL,
+           0,
            (void (__cdecl *)(_RTL_AVL_TABLE *, PVOID))ViRemLockDelayFreeAvlNode);
     v2 = &ViLookasideInitialized;
     if ( v1 < 0 )
@@ -591,7 +591,7 @@ __int64 VfMiscPluginEntry()
     v3 = VfAvlInitializeTree(
            &ViResourceAvl,
            104LL,
-           0LL,
+           0,
            (void (__cdecl *)(_RTL_AVL_TABLE *, PVOID))ViRemLockDelayFreeAvlNode);
     v4 = &ViResourceInitialized;
     if ( v3 < 0 )

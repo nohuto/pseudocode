@@ -199,7 +199,7 @@ __int64 __fastcall LinkShader(__int64 *a1, __int64 a2, __int64 *a3, __int64 a4, 
   ExpectedVertexShaderDesc = GetExpectedVertexShaderDesc(v69[0], &v75, a2, v11, v23);
   v26 = (VertexShaderDesc *)v81[0];
   *(_QWORD *)v81[0] = ExpectedVertexShaderDesc;
-  v27 = InitializeShaderLinkingInput(&v72, *((_BYTE *)v24 + 46), v26, v11);
+  v27 = InitializeShaderLinkingInput(&v72, *((_BYTE *)v24 + 46), v26);
   v28 = v27;
   if ( v27 < 0 )
   {

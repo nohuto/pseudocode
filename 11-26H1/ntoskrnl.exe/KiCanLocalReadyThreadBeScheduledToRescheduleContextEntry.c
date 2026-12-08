@@ -52,7 +52,7 @@ unsigned __int8 __fastcall KiCanLocalReadyThreadBeScheduledToRescheduleContextEn
     v11 = *(unsigned __int8 **)(a2 + 1616);
     if ( v11 )
     {
-      if ( !KiWobQosResponseRequired(v11[516], *(unsigned __int8 *)(a2 + 516), (__int64)a3, v11[516]) )
+      if ( !KiWobQosResponseRequired(v11[516], *(unsigned __int8 *)(a2 + 516)) )
       {
         v12 = v17;
       }

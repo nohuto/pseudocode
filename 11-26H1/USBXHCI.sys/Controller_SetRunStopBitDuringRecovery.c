@@ -20,17 +20,14 @@ void __fastcall Controller_SetRunStopBitDuringRecovery(__int64 a1)
   unsigned int *v3; // rsi
   unsigned int v4; // edx
   const char *v5; // r9
-  char v6; // r8
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  __int64 v9; // r11
+  __int64 v6; // r11
   bool ExtendedTBCTRBStatusEnable; // al
-  int v11; // r9d
-  unsigned int v12; // edi
-  __int64 v13; // r11
-  int v14; // [rsp+28h] [rbp-20h]
-  int v15; // [rsp+30h] [rbp-18h]
-  int v16; // [rsp+38h] [rbp-10h]
+  int v8; // r9d
+  unsigned int v9; // edi
+  __int64 v10; // r11
+  int v11; // [rsp+28h] [rbp-20h]
+  int v12; // [rsp+30h] [rbp-18h]
+  int v13; // [rsp+38h] [rbp-10h]
 
   v2 = *(_QWORD *)(a1 + 88);
   v3 = *(unsigned int **)(v2 + 32);
@@ -38,24 +35,23 @@ void __fastcall Controller_SetRunStopBitDuringRecovery(__int64 a1)
   {
     XilRegister_ReadUlong(*(_QWORD *)(a1 + 88), v3);
     Register_GetExtendedTBCEnable(*(_QWORD *)(a1 + 88));
-    LOBYTE(v7) = -v6;
-    ExtendedTBCTRBStatusEnable = Register_GetExtendedTBCTRBStatusEnable(v9, v8, v7);
-    v12 = v11 & 0xFFFF7FFF | (ExtendedTBCTRBStatusEnable ? 0x8000 : 0);
-    XilRegister_WriteUlong(v13, v3, v12);
+    ExtendedTBCTRBStatusEnable = Register_GetExtendedTBCTRBStatusEnable(v6);
+    v9 = v8 & 0xFFFF7FFF | (ExtendedTBCTRBStatusEnable ? 0x8000 : 0);
+    XilRegister_WriteUlong(v10, v3, v9);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v16 = (v12 >> 15) & 1;
-      v15 = (v12 >> 14) & 1;
-      v14 = (v12 >> 13) & 1;
+      v13 = (v9 >> 15) & 1;
+      v12 = (v9 >> 14) & 1;
+      v11 = (v9 >> 13) & 1;
       WPP_RECORDER_SF_ddL(
         *(PVOID *)(a1 + 72),
         4u,
         4u,
         0x8Au,
         (LPGUID)&WPP_718a992ea4b836d485a9fdb068624f6e_Traceguids,
-        v14,
-        v15,
-        v16);
+        v11,
+        v12,
+        v13);
     }
     if ( *(_DWORD *)(a1 + 644) == 1 )
     {

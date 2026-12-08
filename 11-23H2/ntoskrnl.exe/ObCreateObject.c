@@ -14,16 +14,7 @@
  *     ObCreateObjectEx
  */
 
-__int64 __fastcall ObCreateObject(
-        char a1,
-        _DWORD *a2,
-        __int64 a3,
-        unsigned __int8 a4,
-        int a5,
-        int a6,
-        int a7,
-        int a8,
-        _QWORD *a9)
+__int64 __fastcall ObCreateObject(char a1, _DWORD *a2, __int64 a3, char a4, int a5, int a6, int a7, int a8, _QWORD *a9)
 {
   __int64 v10; // [rsp+20h] [rbp-38h]
 

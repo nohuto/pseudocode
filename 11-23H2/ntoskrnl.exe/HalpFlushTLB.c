@@ -8,9 +8,9 @@
  *     KeFlushCurrentTbImmediately
  */
 
-__int64 HalpFlushTLB()
+unsigned __int64 HalpFlushTLB()
 {
-  __int64 result; // rax
+  unsigned __int64 result; // rax
   __int16 v1; // [rsp+20h] [rbp-8h]
 
   _disable();

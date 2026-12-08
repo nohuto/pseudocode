@@ -39,33 +39,34 @@ __int64 __fastcall RaidAdapterSetMaxOperationalPower(__int64 a1, unsigned __int6
   __int64 v29; // [rsp+68h] [rbp-98h] BYREF
   __int64 v30; // [rsp+70h] [rbp-90h] BYREF
   __int64 v31; // [rsp+78h] [rbp-88h] BYREF
-  _DWORD v32[2]; // [rsp+80h] [rbp-80h] BYREF
-  unsigned __int64 v33; // [rsp+88h] [rbp-78h]
-  _EVENT_DATA_DESCRIPTOR v34; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v35; // [rsp+B0h] [rbp-50h]
-  __int64 v36; // [rsp+B8h] [rbp-48h]
-  int *v37; // [rsp+C0h] [rbp-40h]
-  __int64 v38; // [rsp+C8h] [rbp-38h]
-  char *v39; // [rsp+D0h] [rbp-30h]
-  __int64 v40; // [rsp+D8h] [rbp-28h]
-  __int64 *v41; // [rsp+E0h] [rbp-20h]
-  __int64 v42; // [rsp+E8h] [rbp-18h]
-  unsigned __int64 *v43; // [rsp+F0h] [rbp-10h]
-  __int64 v44; // [rsp+F8h] [rbp-8h]
-  __int64 *v45; // [rsp+100h] [rbp+0h]
-  __int64 v46; // [rsp+108h] [rbp+8h]
-  __int64 *v47; // [rsp+110h] [rbp+10h]
-  __int64 v48; // [rsp+118h] [rbp+18h]
-  __int64 *v49; // [rsp+120h] [rbp+20h]
-  __int64 v50; // [rsp+128h] [rbp+28h]
-  unsigned int *v51; // [rsp+130h] [rbp+30h]
-  __int64 v52; // [rsp+138h] [rbp+38h]
-  unsigned __int64 *v53; // [rsp+140h] [rbp+40h]
-  __int64 v54; // [rsp+148h] [rbp+48h]
-  unsigned __int64 *v55; // [rsp+150h] [rbp+50h]
-  __int64 v56; // [rsp+158h] [rbp+58h]
-  __int64 *v57; // [rsp+160h] [rbp+60h]
-  __int64 v58; // [rsp+168h] [rbp+68h]
+  int v32; // [rsp+80h] [rbp-80h]
+  int v33; // [rsp+84h] [rbp-7Ch]
+  unsigned __int64 v34; // [rsp+88h] [rbp-78h]
+  _EVENT_DATA_DESCRIPTOR v35; // [rsp+90h] [rbp-70h] BYREF
+  __int64 v36; // [rsp+B0h] [rbp-50h]
+  __int64 v37; // [rsp+B8h] [rbp-48h]
+  int *v38; // [rsp+C0h] [rbp-40h]
+  __int64 v39; // [rsp+C8h] [rbp-38h]
+  char *v40; // [rsp+D0h] [rbp-30h]
+  __int64 v41; // [rsp+D8h] [rbp-28h]
+  __int64 *v42; // [rsp+E0h] [rbp-20h]
+  __int64 v43; // [rsp+E8h] [rbp-18h]
+  unsigned __int64 *v44; // [rsp+F0h] [rbp-10h]
+  __int64 v45; // [rsp+F8h] [rbp-8h]
+  __int64 *v46; // [rsp+100h] [rbp+0h]
+  __int64 v47; // [rsp+108h] [rbp+8h]
+  __int64 *v48; // [rsp+110h] [rbp+10h]
+  __int64 v49; // [rsp+118h] [rbp+18h]
+  __int64 *v50; // [rsp+120h] [rbp+20h]
+  __int64 v51; // [rsp+128h] [rbp+28h]
+  unsigned int *v52; // [rsp+130h] [rbp+30h]
+  __int64 v53; // [rsp+138h] [rbp+38h]
+  unsigned __int64 *v54; // [rsp+140h] [rbp+40h]
+  __int64 v55; // [rsp+148h] [rbp+48h]
+  unsigned __int64 *v56; // [rsp+150h] [rbp+50h]
+  __int64 v57; // [rsp+158h] [rbp+58h]
+  __int64 *v58; // [rsp+160h] [rbp+60h]
+  __int64 v59; // [rsp+168h] [rbp+68h]
 
   v4 = *(_QWORD **)(a1 + 4896);
   v6 = *a2;
@@ -113,66 +114,66 @@ LABEL_11:
   v13 = RaidAdapterEffectiveMaxOperationalPower((__int64)v4);
   v4[v8 + 6] = v6;
   v25 = v13;
-  v32[0] = 1;
-  v32[1] = 16;
+  v32 = 1;
+  v33 = 16;
   v26 = RaidAdapterEffectiveMaxOperationalPower((__int64)v4);
-  v33 = v26;
-  v15 = RaCallMiniportAdapterControl(a1 + 336, 14LL, (__int64)v32);
+  v34 = v26;
+  v15 = RaCallMiniportAdapterControl(a1 + 336);
   if ( v15 >= 0 )
   {
     if ( a3 )
     {
       v14 = v4[4];
       v16 = v4[5];
-      if ( v14 > v16 && v33 >= v16 && v33 <= v14 )
+      if ( v14 > v16 && v34 >= v16 && v34 <= v14 )
       {
         v14 -= v16;
-        v11 = 100 * (v33 - v16) / v14;
+        v11 = 100 * (v34 - v16) / v14;
       }
       *a2 = v11;
     }
     else
     {
-      *a2 = v33;
+      *a2 = v34;
     }
   }
   if ( (unsigned int)dword_1C00930C8 > 5 )
   {
     if ( tlgKeywordOn(v14, 0x400000000000LL) )
     {
-      v36 = 16LL;
-      v35 = a1 + 5000;
+      v37 = 16LL;
+      v36 = a1 + 5000;
       v23 = *(_DWORD *)(a1 + 56);
-      v37 = &v23;
+      v38 = &v23;
       v21 = v22;
-      v39 = &v21;
-      v41 = &v24;
-      v43 = &v27;
+      v40 = &v21;
+      v42 = &v24;
+      v44 = &v27;
       v28 = v4[6];
-      v45 = &v28;
+      v46 = &v28;
       v29 = v4[7];
-      v47 = &v29;
+      v48 = &v29;
       v30 = v4[8];
-      v49 = &v30;
-      v51 = &v22;
-      v53 = &v25;
-      v55 = &v26;
-      v57 = &v31;
-      v38 = 4LL;
-      v40 = 1LL;
-      v42 = 8LL;
+      v50 = &v30;
+      v52 = &v22;
+      v54 = &v25;
+      v56 = &v26;
+      v58 = &v31;
+      v39 = 4LL;
+      v41 = 1LL;
+      v43 = 8LL;
       v27 = v6;
-      v44 = 8LL;
-      v46 = 8LL;
-      v48 = 8LL;
-      v50 = 8LL;
+      v45 = 8LL;
+      v47 = 8LL;
+      v49 = 8LL;
+      v51 = 8LL;
       v22 = v15;
-      v52 = 4LL;
-      v54 = 8LL;
-      v56 = 8LL;
+      v53 = 4LL;
+      v55 = 8LL;
+      v57 = 8LL;
       v31 = v19;
-      v58 = 8LL;
-      tlgWriteTransfer_EtwWriteTransfer(v17, (unsigned __int8 *)dword_1C0084C50, v18, v19, 0xEu, &v34);
+      v59 = 8LL;
+      tlgWriteTransfer_EtwWriteTransfer(v17, (unsigned __int8 *)dword_1C0084C50, v18, v19, 0xEu, &v35);
     }
   }
   return (unsigned int)v15;

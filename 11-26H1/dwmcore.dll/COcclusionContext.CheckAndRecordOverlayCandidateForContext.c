@@ -349,7 +349,7 @@ __int64 __fastcall COcclusionContext::CheckAndRecordOverlayCandidateForContext(
               v66 = 0LL;
               v67 = 0LL;
               v68 = 0LL;
-              COccluderClipStack::GetCornerRects(v11 + 144, (__int64)&v48, (__int64)v65);
+              COccluderClipStack::GetCornerRects(v11 + 144, (__int64)&v48);
               v43 = (*(__int64 (__fastcall **)(struct ISwapChainRealization *))(*(_QWORD *)a5 + 200LL))(a5);
               v44 = v49;
               if ( v43 )

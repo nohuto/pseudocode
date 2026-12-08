@@ -41,11 +41,7 @@ _QWORD *__fastcall bond::const_enumerator<std::map<unsigned __int64,bool>>::next
     }
     else
     {
-      v4 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min(
-             (_QWORD *)v3,
-             0LL,
-             v1,
-             v2);
+      v4 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min((_QWORD *)v3);
     }
     *v2 = v4;
   }

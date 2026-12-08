@@ -300,15 +300,7 @@ LABEL_14:
   if ( Type == D3DKMT_VIDMMESCAPETYPE_SETFAULT )
   {
     WdLogSingleEntry1(1LL, 19721LL);
-    DxgkLogInternalTriageEvent(
-      v16,
-      0x40000LL,
-      v17,
-      (__int64)L"Application should no longer use the SETFAULT command. Instead, use the new process/adapter verifier config",
-      19721LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v16, 0x40000LL, v17);
     return (unsigned int)-1073741823;
   }
   v11 = Type - 1;

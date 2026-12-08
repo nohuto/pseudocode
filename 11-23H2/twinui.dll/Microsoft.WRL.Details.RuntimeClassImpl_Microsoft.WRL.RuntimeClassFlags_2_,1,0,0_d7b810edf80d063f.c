@@ -47,7 +47,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
       v14 = 0;
       goto LABEL_17;
     }
-    IsEqualGUID = InlineIsEqualGUID(v4, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4, v7 + 24);
+    IsEqualGUID = InlineIsEqualGUID(v4, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4);
     v12 = -2147467262;
     if ( IsEqualGUID )
     {

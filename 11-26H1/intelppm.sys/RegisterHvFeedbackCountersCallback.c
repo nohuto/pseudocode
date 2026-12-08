@@ -25,28 +25,27 @@ __int64 __fastcall RegisterHvFeedbackCountersCallback(__int64 a1)
   __int64 v14; // rdx
   __int64 v15; // r9
   __int64 v16; // r11
-  __int64 v17; // r8
-  __int64 v18; // r8
-  __int64 v19; // r11
-  bool v20; // al
-  bool v21; // zf
+  _DWORD *v17; // r8
+  __int64 v18; // r11
+  bool v19; // al
+  bool v20; // zf
   int LpIndexFromProcessorIndex; // eax
   unsigned int j; // ecx
-  __int64 v24; // rax
-  __int64 v26; // [rsp+30h] [rbp-38h]
-  _QWORD *v27; // [rsp+38h] [rbp-30h]
+  __int64 v23; // rax
+  __int64 v25; // [rsp+30h] [rbp-38h]
+  _QWORD *v26; // [rsp+38h] [rbp-30h]
   _DWORD *P; // [rsp+40h] [rbp-28h]
-  __int128 v29; // [rsp+48h] [rbp-20h] BYREF
-  __int64 v30; // [rsp+58h] [rbp-10h]
-  int v31; // [rsp+B0h] [rbp+48h]
-  __int64 v32; // [rsp+B8h] [rbp+50h]
-  __int64 v33; // [rsp+C0h] [rbp+58h]
-  _DWORD *v34; // [rsp+C8h] [rbp+60h]
+  __int128 v28; // [rsp+48h] [rbp-20h] BYREF
+  __int64 v29; // [rsp+58h] [rbp-10h]
+  int v30; // [rsp+B0h] [rbp+48h]
+  __int64 v31; // [rsp+B8h] [rbp+50h]
+  __int64 v32; // [rsp+C0h] [rbp+58h]
+  _DWORD *v33; // [rsp+C8h] [rbp+60h]
 
   v1 = *(_DWORD *)(a1 + 36);
   v2 = 0;
-  LODWORD(v30) = 0;
-  v29 = 0LL;
+  LODWORD(v29) = 0;
+  v28 = 0LL;
   if ( v1 )
   {
     v4 = *(_QWORD *)(a1 + 568);
@@ -73,10 +72,10 @@ __int64 __fastcall RegisterHvFeedbackCountersCallback(__int64 a1)
         v11 = *(_QWORD *)(a1 + 576);
         v12 = Pool2;
         v13 = 0;
-        v27 = v10;
-        v26 = v11;
-        v34 = P;
-        v31 = 0;
+        v26 = v10;
+        v25 = v11;
+        v33 = P;
+        v30 = 0;
         while ( v13 < *(_DWORD *)(a1 + 16) )
         {
           *v12 = 0;
@@ -86,57 +85,57 @@ __int64 __fastcall RegisterHvFeedbackCountersCallback(__int64 a1)
             if ( *(_BYTE *)(v14 + 24LL * v2 + 17) && *(_BYTE *)(v14 + 24LL * v2 + 16) )
             {
               v15 = *v10;
-              v33 = v15;
+              v32 = v15;
               v16 = 3LL * (unsigned int)*v12;
-              v17 = (__int64)&v12[6 * *v12];
+              v17 = &v12[6 * *v12];
               if ( *(unsigned __int64 (__fastcall **)(__int64, __int64, unsigned __int64 *, unsigned __int64 *))(v15 + 48) == GetCpcDifferentialFeedback )
               {
-                v32 = *(_QWORD *)(v15 + 56);
-                v8 = DecodeGenAddressToHvPerfReg((unsigned __int8 *)(v32 + 296), v17 + 16, v17);
+                v31 = *(_QWORD *)(v15 + 56);
+                v8 = DecodeGenAddressToHvPerfReg((unsigned __int8 *)(v31 + 296), (__int64)(v17 + 4));
                 if ( v8 < 0 )
                 {
                   goto LABEL_45;
                 }
-                v8 = DecodeGenAddressToHvPerfReg((unsigned __int8 *)(v32 + 272), (__int64)&v12[2 * v19 + 2], v18);
+                v8 = DecodeGenAddressToHvPerfReg((unsigned __int8 *)(v31 + 272), (__int64)&v12[2 * v18 + 2]);
                 if ( v8 < 0 )
                 {
                   goto LABEL_45;
                 }
-                v7 = v34;
-                v20 = 0;
+                v7 = v33;
+                v19 = 0;
               }
               else
               {
-                v21 = *(_QWORD *)(v14 + 24LL * v2) == (_QWORD)PerfReadWrappingCounter;
-                *(_QWORD *)(v17 + 16) = 0x100040000000E8LL;
-                v20 = !v21;
+                v20 = *(_QWORD *)(v14 + 24LL * v2) == (_QWORD)PerfReadWrappingCounter;
+                *((_QWORD *)v17 + 2) = 0x100040000000E8LL;
+                v19 = !v20;
                 *(_QWORD *)&v12[2 * v16 + 2] = 0x100040000000E7LL;
               }
-              v11 = v26;
-              LOBYTE(v12[2 * v16 + 6]) = v20;
-              if ( *(_DWORD *)(v26 + 32LL * v13 + 28) )
+              v11 = v25;
+              LOBYTE(v12[2 * v16 + 6]) = v19;
+              if ( *(_DWORD *)(v25 + 32LL * v13 + 28) )
               {
                 v7[1] = -1;
-                LpIndexFromProcessorIndex = *(_DWORD *)(v26 + 32LL * v13);
+                LpIndexFromProcessorIndex = *(_DWORD *)(v25 + 32LL * v13);
               }
               else
               {
-                v7[1] = *(_DWORD *)(v26 + 32LL * v13);
+                v7[1] = *(_DWORD *)(v25 + 32LL * v13);
                 LpIndexFromProcessorIndex = HvlGetLpIndexFromProcessorIndex();
-                v13 = v31;
-                v11 = v26;
+                v13 = v30;
+                v11 = v25;
               }
-              v10 = v27;
+              v10 = v26;
               v7[2] = LpIndexFromProcessorIndex;
               *v7 = *v12;
-              *(_QWORD *)(v33 + 56) = v7;
-              *(_QWORD *)(v33 + 48) = PerfHvReadFeedback;
+              *(_QWORD *)(v32 + 56) = v7;
+              *(_QWORD *)(v32 + 48) = PerfHvReadFeedback;
               ++*v12;
               v7 += 8;
-              v34 = v7;
+              v33 = v7;
             }
             ++v2;
-            v27 = ++v10;
+            v26 = ++v10;
           }
           v2 = 0;
           if ( *(_BYTE *)(a1 + 13) && qword_140019580 )
@@ -147,28 +146,28 @@ __int64 __fastcall RegisterHvFeedbackCountersCallback(__int64 a1)
               *(_BYTE *)(a1 + 13) = 0;
               goto LABEL_45;
             }
-            v13 = v31;
-            v7 = v34;
-            v11 = v26;
-            v10 = v27;
+            v13 = v30;
+            v7 = v33;
+            v11 = v25;
+            v10 = v26;
           }
           v12 += 26;
-          v31 = ++v13;
+          v30 = ++v13;
         }
         for ( j = 0; j < *(_DWORD *)(a1 + 36); ++j )
         {
-          v24 = *(_QWORD *)(a1 + 568);
-          if ( *(_BYTE *)(v24 + 24LL * j + 17) && *(_BYTE *)(v24 + 24LL * j + 16) )
+          v23 = *(_QWORD *)(a1 + 568);
+          if ( *(_BYTE *)(v23 + 24LL * j + 17) && *(_BYTE *)(v23 + 24LL * j + 16) )
           {
-            *(_BYTE *)(v24 + 24LL * j + 16) = 0;
+            *(_BYTE *)(v23 + 24LL * j + 16) = 0;
           }
         }
-        LODWORD(v29) = 87;
-        *((_QWORD *)&v29 + 1) = Pool2;
-        v30 = a1;
+        LODWORD(v28) = 87;
+        *((_QWORD *)&v28 + 1) = Pool2;
+        v29 = a1;
         if ( qword_140019688 )
         {
-          v8 = qword_140019688(&v29);
+          v8 = qword_140019688(&v28);
           if ( v8 >= 0 )
           {
             goto LABEL_46;
@@ -204,12 +203,12 @@ LABEL_46:
       return (unsigned int)v8;
     }
   }
-  LODWORD(v29) = 87;
-  *((_QWORD *)&v29 + 1) = 0LL;
-  v30 = a1;
+  LODWORD(v28) = 87;
+  *((_QWORD *)&v28 + 1) = 0LL;
+  v29 = a1;
   if ( qword_140019688 )
   {
-    v8 = qword_140019688(&v29);
+    v8 = qword_140019688(&v28);
     if ( v8 >= 0 )
     {
       return (unsigned int)v8;

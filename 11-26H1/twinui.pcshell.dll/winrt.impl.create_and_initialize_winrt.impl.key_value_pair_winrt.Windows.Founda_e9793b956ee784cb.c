@@ -12,38 +12,29 @@
 
 // Hidden C++ exception states: #wind=1
 volatile signed __int32 *__fastcall winrt::impl::create_and_initialize<winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>,unsigned int const &,winrt::hstring const &>(
-        unsigned int *a1,
+        __int64 a1,
         const struct winrt::hstring *a2)
 {
-  volatile signed __int32 *v4; // rsi
-  volatile signed __int32 **v5; // rbx
-  __int64 v6; // r8
-  volatile signed __int32 *v7; // r9
-  __int64 v8; // rdx
-  int v9; // r8d
-  __int64 v10; // r9
-  char v12; // [rsp+50h] [rbp+18h] BYREF
-  volatile signed __int32 *v13; // [rsp+58h] [rbp+20h] BYREF
+  volatile signed __int32 *v3; // rsi
+  volatile signed __int32 **v4; // rbx
+  int v5; // r8d
+  __int64 v6; // r9
+  char v8; // [rsp+50h] [rbp+18h] BYREF
+  volatile signed __int32 *v9; // [rsp+58h] [rbp+20h] BYREF
 
-  v4 = (volatile signed __int32 *)operator new(40LL);
-  v13 = v4;
-  v5 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v12, a2);
-  v6 = *a1;
-  v7 = *v5;
-  *v5 = 0LL;
-  winrt::impl::producers_base<winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>,std::tuple<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>>::producers_base<winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>,std::tuple<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>>(
-    (_QWORD *)v4 + 2,
-    v8,
-    v6,
-    (__int64)v7);
+  v3 = (volatile signed __int32 *)operator new(40LL);
+  v9 = v3;
+  v4 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)&v8, a2);
+  *v4 = 0LL;
+  winrt::impl::producers_base<winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>,std::tuple<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>>::producers_base<winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>,std::tuple<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>>((_QWORD *)v3 + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)v4 + 1, 1LL);
-  *(_QWORD *)v4 = &winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>::`vftable';
-  *((_DWORD *)v4 + 6) = v9;
-  v13 = 0LL;
-  *((_QWORD *)v4 + 4) = v10;
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
-  *(_QWORD *)v4 = &winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>::`vftable';
-  winrt::handle_type<winrt::impl::hstring_traits>::close(v5);
-  return v4;
+  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)v3 + 1, 1LL);
+  *(_QWORD *)v3 = &winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>::`vftable';
+  *((_DWORD *)v3 + 6) = v5;
+  v9 = 0LL;
+  *((_QWORD *)v3 + 4) = v6;
+  winrt::handle_type<winrt::impl::hstring_traits>::close(&v9);
+  *(_QWORD *)v3 = &winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned int,winrt::hstring>>::`vftable';
+  winrt::handle_type<winrt::impl::hstring_traits>::close(v4);
+  return v3;
 }

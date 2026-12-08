@@ -20,8 +20,6 @@ __int64 __fastcall JsonGameMruManager::JsonGameMruManager(
 {
   winrt::Windows::Foundation::IUnknown *v6; // rcx
   char v7; // dl
-  __int64 v8; // r8
-  __int64 v9; // r9
 
   *(_BYTE *)a1 = 12;
   v6 = (winrt::Windows::Foundation::IUnknown *)(a1 + 8);
@@ -34,7 +32,7 @@ __int64 __fastcall JsonGameMruManager::JsonGameMruManager(
   *(_QWORD *)(a1 + 72) = 0LL;
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 48));
   JsonGameMruManager::DeserializeFromJsonFile(a1);
-  JsonGameMruManager::SortNewestToOldest(a1, v7, v8, v9);
+  JsonGameMruManager::SortNewestToOldest(a1, v7);
   JsonGameMruManager::TrimItemsToMaxSize((unsigned __int8 *)a1);
   if ( a1 != -48 )
   {

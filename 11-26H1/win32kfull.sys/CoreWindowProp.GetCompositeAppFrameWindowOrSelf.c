@@ -15,63 +15,54 @@
  *     ?IsComponent@CoreWindowProp@@SAHPEBUtagWND@@@Z
  */
 
-struct tagWND *__fastcall CoreWindowProp::GetCompositeAppFrameWindowOrSelf(
-        const struct tagWND *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+struct tagWND *__fastcall CoreWindowProp::GetCompositeAppFrameWindowOrSelf(const struct tagWND *a1, __int64 a2)
 {
-  const struct tagWND *v5; // rbx
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v10; // rax
-  __int64 v11; // rcx
-  __int64 v12; // rdx
-  struct tagWND *Host; // rax
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
+  const struct tagWND *v3; // rbx
+  __int64 v5; // rax
+  __int64 v6; // rcx
+  __int64 v7; // rdx
+  const struct tagWND *Host; // rax
+  __int64 v9; // rdx
 
-  v5 = 0LL;
-  if ( (unsigned int)CoreWindowProp::IsComponent(a1, a2, a3, a4) )
+  v3 = 0LL;
+  if ( (unsigned int)CoreWindowProp::IsComponent(a1, a2) )
   {
-    v5 = a1;
+    v3 = a1;
     do
     {
-      Host = CoreWindowProp::GetHost(v5, v6, v7, v8);
-      v5 = Host;
+      Host = CoreWindowProp::GetHost(v3);
+      v3 = Host;
     }
-    while ( Host && (unsigned int)CoreWindowProp::IsComponent(Host, v14, v15, v16) );
+    while ( Host && (unsigned int)CoreWindowProp::IsComponent(Host, v9) );
   }
-  if ( !v5 )
+  if ( !v3 )
   {
     return a1;
   }
   do
   {
-    v10 = *((_QWORD *)v5 + 13);
-    if ( v10 )
+    v5 = *((_QWORD *)v3 + 13);
+    if ( v5 )
     {
-      v11 = *((_QWORD *)v5 + 3);
-      if ( v11 )
+      v6 = *((_QWORD *)v3 + 3);
+      if ( v6 )
       {
-        v12 = *(_QWORD *)(v11 + 8);
-        if ( v12 )
+        v7 = *(_QWORD *)(v6 + 8);
+        if ( v7 )
         {
-          if ( v10 == *(_QWORD *)(v12 + 24) )
+          if ( v5 == *(_QWORD *)(v7 + 24) )
           {
             break;
           }
         }
       }
     }
-    v5 = (const struct tagWND *)*((_QWORD *)v5 + 13);
+    v3 = (const struct tagWND *)*((_QWORD *)v3 + 13);
   }
-  while ( v10 );
-  if ( !v5 )
+  while ( v5 );
+  if ( !v3 )
   {
     return a1;
   }
-  return v5;
+  return v3;
 }

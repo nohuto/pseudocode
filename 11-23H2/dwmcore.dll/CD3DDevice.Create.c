@@ -25,7 +25,7 @@ __int64 __fastcall CD3DDevice::Create(struct IDXGIAdapter *a1, struct CD3DDevice
   unsigned int v12; // [rsp+20h] [rbp-20h]
   CD3DDevice *v13; // [rsp+30h] [rbp-10h] BYREF
   union _LARGE_INTEGER v14; // [rsp+38h] [rbp-8h] BYREF
-  unsigned int v15; // [rsp+68h] [rbp+28h] BYREF
+  int v15; // [rsp+68h] [rbp+28h] BYREF
   enum D3D_FEATURE_LEVEL v16; // [rsp+70h] [rbp+30h] BYREF
   struct ID3D11Device1 *v17; // [rsp+78h] [rbp+38h] BYREF
 
@@ -44,7 +44,7 @@ LABEL_13:
   v7 = (__int64)DefaultHeap::AllocClear(0x8E0uLL);
   if ( v7 )
   {
-    v7 = CD3DDevice::CD3DDevice(v7, (unsigned int)v16, v15, v14.QuadPart);
+    v7 = CD3DDevice::CD3DDevice(v7, (unsigned int)v16);
   }
   wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::operator=(&v13, v7);
   v2 = v13;

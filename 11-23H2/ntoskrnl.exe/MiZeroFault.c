@@ -277,7 +277,7 @@ LABEL_16:
 LABEL_49:
     if ( (*(_DWORD *)(v20 + 48) & 0x70) == 0x20 && (*(_DWORD *)(v20 + 64) & 0x10000000) != 0 )
     {
-      LockedVadEvent = MiLocateLockedVadEvent(v20, 32, v19, 1LL);
+      LockedVadEvent = MiLocateLockedVadEvent(v20, 32);
       if ( LockedVadEvent )
       {
         if ( *(struct _KTHREAD **)(LockedVadEvent + 8) != KeGetCurrentThread() )

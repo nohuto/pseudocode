@@ -21,7 +21,7 @@ NTSTATUS __stdcall NtDeviceIoControlFile(
   return IopXxxControlFile(
            FileHandle,
            (IRP *)Event,
-           (__int64)ApcRoutine,
+           (LARGE_INTEGER)ApcRoutine,
            (__int64)ApcContext,
            IoStatusBlock,
            IoControlCode,

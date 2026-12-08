@@ -24,41 +24,37 @@ __int64 __fastcall Windows::Internal::Shell::Chaining::ChainLink<ObjectWithSrwLo
         struct IUnknown *a2)
 {
   unsigned int v4; // esi
-  __int64 *v5; // rax
-  _QWORD *v6; // rcx
-  struct IUnknown ***v7; // rax
-  struct IUnknown **v8; // r8
-  struct IUnknown ***v9; // rax
-  __int64 v10; // rcx
-  __int64 v11; // rdi
-  struct IUnknown **v12; // rbx
-  __int64 v14; // [rsp+20h] [rbp-10h] BYREF
+  _QWORD *v5; // rcx
+  struct IUnknown ***v6; // rax
+  struct IUnknown **v7; // r8
+  struct IUnknown ***v8; // rax
+  __int64 v9; // rcx
+  __int64 v10; // rdi
+  struct IUnknown **v11; // rbx
+  __int64 v13; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
-  RTL_SRWLOCK *v16; // [rsp+60h] [rbp+30h] BYREF
-  __int64 v17; // [rsp+68h] [rbp+38h] BYREF
-  struct IUnknown **v18; // [rsp+70h] [rbp+40h] BYREF
-  __int64 v19; // [rsp+78h] [rbp+48h] BYREF
+  RTL_SRWLOCK *v15; // [rsp+60h] [rbp+30h] BYREF
+  __int64 v16; // [rsp+68h] [rbp+38h] BYREF
+  struct IUnknown **v17; // [rsp+70h] [rbp+40h] BYREF
+  __int64 v18; // [rsp+78h] [rbp+48h] BYREF
 
   ObjectWithSrwLock::AssertLockNotHeld((PSRWLOCK)(*(int *)(*(_QWORD *)(a1 + 16) + 4LL) + a1 + 16));
   v4 = 0;
-  v17 = 0LL;
-  ObjectWithSrwLock::LockExclusive((RTL_SRWLOCK *)(*(int *)(*(_QWORD *)(a1 + 16) + 4LL) + a1 + 16), &v16);
-  v5 = (__int64 *)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cend(
-                    a1 + 32,
-                    &v19);
-  v7 = (struct IUnknown ***)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cbegin(
-                              v6,
-                              &v14,
-                              *v5);
+  v16 = 0LL;
+  ObjectWithSrwLock::LockExclusive((RTL_SRWLOCK *)(*(int *)(*(_QWORD *)(a1 + 16) + 4LL) + a1 + 16), &v15);
+  std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cend(a1 + 32, &v18);
+  v6 = (struct IUnknown ***)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cbegin(
+                              v5,
+                              &v13);
   std::find_if<std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>>>,_lambda_e9e6afb30221d1a2a5eb32859c78cdbd_>(
-    &v18,
-    *v7,
-    v8,
+    &v17,
+    *v6,
+    v7,
     a2);
-  v9 = (struct IUnknown ***)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cend(
+  v8 = (struct IUnknown ***)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cend(
                               a1 + 32,
-                              &v19);
-  if ( v18 == *v9 )
+                              &v18);
+  if ( v17 == *v8 )
   {
     v4 = -2147483636;
     wil::details::in1diag3::Return_Hr(
@@ -66,25 +62,25 @@ __int64 __fastcall Windows::Internal::Shell::Chaining::ChainLink<ObjectWithSrwLo
       590LL,
       (__int64)"onecoreuap\\internal\\shell\\inc\\chaininghelpers.h",
       (const char *)0x8000000CLL);
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v16);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v15);
   }
   else
   {
-    std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::erase(v10, &v18, (__int64)v18);
-    Microsoft::WRL::ComPtr<IDCompositionVisual2>::operator=(&v17, (_QWORD *)(a1 + 56));
+    std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::erase(v9, &v17, (__int64)v17);
+    Microsoft::WRL::ComPtr<IDCompositionVisual2>::operator=(&v16, (_QWORD *)(a1 + 56));
     ++*(_DWORD *)(a1 + 64);
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v16);
-    v11 = v17;
-    if ( v17 )
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v15);
+    v10 = v16;
+    if ( v16 )
     {
-      LODWORD(v16) = 2;
+      LODWORD(v15) = 2;
       Microsoft::WRL::Details::Make<Windows::Internal::Shell::Chaining::ChainLinkEventArgs,enum Windows::Internal::Shell::Chaining::ChainLinkEventType>(
-        (__int64 *)&v18,
-        (int *)&v16);
-      v12 = v18;
-      if ( v18 )
+        (__int64 *)&v17,
+        (int *)&v15);
+      v11 = v17;
+      if ( v17 )
       {
-        (*(void (__fastcall **)(__int64, __int64, struct IUnknown **))(*(_QWORD *)v11 + 80LL))(v11, a1, v18);
+        (*(void (__fastcall **)(__int64, __int64, struct IUnknown **))(*(_QWORD *)v10 + 80LL))(v10, a1, v17);
       }
       else
       {
@@ -94,12 +90,12 @@ __int64 __fastcall Windows::Internal::Shell::Chaining::ChainLink<ObjectWithSrwLo
           (__int64)"onecoreuap\\internal\\shell\\inc\\chaininghelpers.h",
           (const char *)0x8007000ELL);
       }
-      if ( v12 )
+      if ( v11 )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,wil::details::IEventInvocationContext,Microsoft::WRL::FtmBase>::Release((__int64)v12);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,wil::details::IEventInvocationContext,Microsoft::WRL::FtmBase>::Release((__int64)v11);
       }
     }
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
   return v4;
 }

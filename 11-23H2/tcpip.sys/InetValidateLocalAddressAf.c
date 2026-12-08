@@ -12,7 +12,7 @@
 __int64 __fastcall InetValidateLocalAddressAf(__int64 a1, __int64 a2)
 {
   __int64 v2; // rax
-  __int64 (__fastcall *v3)(__int64 *); // rax
+  char (__fastcall *v3)(__int64 *); // rax
   char v4; // al
   __int64 v6; // [rsp+20h] [rbp-38h] BYREF
   __int128 v7; // [rsp+28h] [rbp-30h]
@@ -24,10 +24,10 @@ __int64 __fastcall InetValidateLocalAddressAf(__int64 a1, __int64 a2)
   v7 = 0LL;
   v8 = a2;
   v9 = 0LL;
-  v3 = *(__int64 (__fastcall **)(__int64 *))(v2 + 160);
-  if ( (char *)v3 == (char *)IpNlpValidateLocalAddress )
+  v3 = *(char (__fastcall **)(__int64 *))(v2 + 160);
+  if ( v3 == IpNlpValidateLocalAddress )
   {
-    v4 = IpNlpValidateLocalAddress(&v6, a2);
+    v4 = IpNlpValidateLocalAddress(&v6);
   }
   else
   {

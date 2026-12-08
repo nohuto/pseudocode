@@ -26,7 +26,7 @@ __int64 __fastcall detail::vector_facade<CPreComputeSubTreeContext,detail::buffe
   CPreComputeSubTreeContext **v2; // r14
   unsigned __int64 v3; // rsi
   CPreComputeSubTreeContext *v4; // r15
-  __int64 v5; // rbx
+  CPreComputeSubTreeContext *v5; // rbx
   __int64 v6; // rdi
   unsigned __int64 v7; // r13
   __int64 v8; // r8
@@ -36,7 +36,7 @@ __int64 __fastcall detail::vector_facade<CPreComputeSubTreeContext,detail::buffe
   CPreComputeSubTreeContext *v12; // rdi
   __int64 v13; // rcx
   __int64 result; // rax
-  __int64 v15; // r14
+  CPreComputeSubTreeContext *v15; // r14
   CBspPreComputeHelper *v16; // rax
   unsigned __int64 v17; // rdi
   CPreComputeSubTreeContext *v18; // rbx
@@ -91,9 +91,9 @@ __int64 __fastcall detail::vector_facade<CPreComputeSubTreeContext,detail::buffe
     std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>(&v30);
   }
   v4 = *v2;
-  v5 = (__int64)v2[1];
-  v6 = 0x2E8BA2E8BA2E8BA3LL * ((v5 - (__int64)*v2) >> 5);
-  v7 = (unsigned __int64)*v2 + 32 * ((v5 - (__int64)*v2) >> 5);
+  v5 = v2[1];
+  v6 = 0x2E8BA2E8BA2E8BA3LL * ((v5 - *v2) >> 5);
+  v7 = (unsigned __int64)*v2 + 32 * ((v5 - *v2) >> 5);
   stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v25, v7, 1LL);
   v23 = v25;
   v24 = v26;
@@ -106,15 +106,15 @@ __int64 __fastcall detail::vector_facade<CPreComputeSubTreeContext,detail::buffe
   }
   v26 = v24;
   v10 = 352 * v9;
-  if ( v5 != v5 - v10 )
+  if ( v5 != (CPreComputeSubTreeContext *)((char *)v5 - v10) )
   {
-    v15 = v5 - v10;
+    v15 = (CPreComputeSubTreeContext *)((char *)v5 - v10);
     do
     {
-      v5 -= 352LL;
+      v5 = (CPreComputeSubTreeContext *)((char *)v5 - 352);
       stdext::checked_array_iterator<CScopedClipStack::ClippingScopeState *>::operator--(&v25);
       v16 = (CBspPreComputeHelper *)stdext::checked_array_iterator<CPreComputeSubTreeContext *>::operator->(&v25);
-      CPreComputeSubTreeContext::CPreComputeSubTreeContext(v16, v5);
+      CPreComputeSubTreeContext::CPreComputeSubTreeContext(v16);
     }
     while ( v5 != v15 );
     v2 = (CPreComputeSubTreeContext **)a1;

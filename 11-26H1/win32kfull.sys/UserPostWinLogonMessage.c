@@ -7,11 +7,14 @@
  *     <none>
  */
 
-__int64 __fastcall UserPostWinLogonMessage(unsigned int a1, __int64 a2)
+__int64 __fastcall UserPostWinLogonMessage(__int64 a1, __int64 a2)
 {
-  if ( *(_QWORD *)(W32GetUserSessionState() + 64672) )
+  unsigned int v3; // edi
+
+  v3 = a1;
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 64672) )
   {
-    return PostWinlogonMessage(a1, a2);
+    return PostWinlogonMessage(v3, a2);
   }
   else
   {

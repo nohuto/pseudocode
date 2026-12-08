@@ -8,11 +8,11 @@
  *     _GetParent
  */
 
-bool __fastcall IsPwndComponentWebview(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+bool __fastcall IsPwndComponentWebview(const struct tagWND *a1)
 {
   struct tagWND *Host; // rax
   __int64 Parent; // rax
 
-  Host = CoreWindowProp::GetHost(a1, a2, a3, a4);
+  Host = CoreWindowProp::GetHost(a1);
   return Host && (Parent = GetParent(Host)) != 0 && (*(_BYTE *)(*(_QWORD *)(Parent + 40) + 233LL) & 8) != 0;
 }

@@ -14,20 +14,18 @@
 
 __int64 __fastcall PaintBatch::ApplyMonitorBrush_::_1_::catch_134(wil *a1, __int64 a2)
 {
-  unsigned int v3; // eax
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  const char *v6; // r9
+  int v3; // eax
+  const char *v4; // r9
 
   v3 = wil::ResultFromCaughtException(a1);
   *(_DWORD *)(a2 + 64) = v3;
-  if ( !anonymous_namespace_::IsExpectedDirectDeviceError(v3, v4, v5, v3) )
+  if ( !anonymous_namespace_::IsExpectedDirectDeviceError(v3) )
   {
     wil::details::in1diag3::Log_Hr(
       *(wil::details::in1diag3 **)(a2 + 360),
       438LL,
       (__int64)"shell\\shell32\\unicpp\\wallpaper2.cpp",
-      v6);
+      v4);
     throw;
   }
   DesktopWallpaperTelemetry::InvalidDeviceDetected<long const &>((int *)(a2 + 64));

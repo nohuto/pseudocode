@@ -36,7 +36,7 @@ __int64 __fastcall MiRevertRelocatedImagePfn(
   v12 = result;
   if ( result )
   {
-    KeCopyPageNoOverride(result, BugCheckParameter3, 1LL);
+    KeCopyPageNoOverride(result, BugCheckParameter3);
     v13 = v12;
     if ( (a5 & 2) != 0 )
     {

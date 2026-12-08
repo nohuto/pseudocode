@@ -45,7 +45,7 @@ unsigned __int64 __fastcall MiAllocateContiguousMemory(
   int v18; // r8d
   __int64 v19; // r10
   __int64 v20; // r11
-  unsigned int v21; // r15d
+  int v21; // r15d
   unsigned __int16 v22; // r9
   unsigned int v23; // r9d
   unsigned int v24; // ebx
@@ -83,7 +83,7 @@ unsigned __int64 __fastcall MiAllocateContiguousMemory(
   unsigned __int64 v59; // [rsp+A0h] [rbp-60h]
   unsigned int *v60; // [rsp+A8h] [rbp-58h]
   unsigned int v61; // [rsp+B0h] [rbp-50h]
-  unsigned int v62; // [rsp+B4h] [rbp-4Ch]
+  int v62; // [rsp+B4h] [rbp-4Ch]
   BOOL v63; // [rsp+B8h] [rbp-48h]
   unsigned __int64 v64; // [rsp+C0h] [rbp-40h]
   _QWORD v65[7]; // [rsp+D0h] [rbp-30h] BYREF
@@ -121,7 +121,7 @@ unsigned __int64 __fastcall MiAllocateContiguousMemory(
   {
     goto LABEL_46;
   }
-  v21 = MiProtectionToCacheAttribute(v10, 0LL, MmProtectFreedNonPagedPool != 0, 1LL);
+  v21 = MiProtectionToCacheAttribute(v10);
   v62 = v21;
   if ( (unsigned __int16)KeNumberNodes > v22 )
   {

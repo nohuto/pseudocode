@@ -149,7 +149,7 @@ LABEL_30:
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
         return v8;
       }
-      v9 = SystemSettings::Personalization::DesktopWallpaperHelper::SetPosition((__int64 *)&phkResult, 4LL);
+      v9 = SystemSettings::Personalization::DesktopWallpaperHelper::SetPosition((__int64 *)&phkResult);
       v11 = v9;
       if ( v9 < 0 )
       {
@@ -220,7 +220,7 @@ LABEL_30:
   v3 = v15;
   if ( v15 >= 0 )
   {
-    v15 = SystemSettings::Personalization::DesktopWallpaperHelper::SetPosition((__int64 *)&phkResult, 4LL);
+    v15 = SystemSettings::Personalization::DesktopWallpaperHelper::SetPosition((__int64 *)&phkResult);
     v3 = v15;
     if ( v15 < 0 )
     {

@@ -16,6 +16,6 @@ bool __fastcall EtwpBuffersFlushRequired(__int64 a1)
   {
     return 1;
   }
-  UsedProcessorCount = EtwpQueryUsedProcessorCount(a1, a1);
+  UsedProcessorCount = EtwpQueryUsedProcessorCount(a1);
   return v3[58] - UsedProcessorCount - v3[57] >= v3[53];
 }

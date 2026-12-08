@@ -18,7 +18,7 @@ __int64 __fastcall EQoSQueryQoSFlowQuotaHistory(__int64 a1, _QWORD *a2, _DWORD *
 
   v12 = 0LL;
   v11 = 0LL;
-  if ( RoReferenceEx(&dword_140233020, a2, a1) )
+  if ( RoReferenceEx(&dword_140233020) )
   {
     v8 = *(_QWORD *)(qword_140233018 + 8);
     *(_QWORD *)&v11 = v7;

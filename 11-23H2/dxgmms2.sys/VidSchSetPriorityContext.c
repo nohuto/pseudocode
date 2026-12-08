@@ -22,15 +22,7 @@ __int64 __fastcall VidSchSetPriorityContext(struct _VIDSCH_CONTEXT *a1, int a2, 
   {
     v9 = -1073741811;
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v10,
-      0x40000LL,
-      v11,
-      (__int64)L"NULL pointer in pVidSchContext, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v10, 0x40000LL, v11);
     return v9;
   }
   v6 = *((_QWORD *)a1 + 13);

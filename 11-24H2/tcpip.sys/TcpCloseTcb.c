@@ -20,18 +20,18 @@
  *     TcpShutdownTcb
  */
 
-PVOID __fastcall TcpCloseTcb(unsigned __int16 *SpinLock, KSPIN_LOCK *a2)
+PVOID __fastcall TcpCloseTcb(PKSPIN_LOCK SpinLock, KSPIN_LOCK *a2)
 {
   KIRQL v4; // al
   int v5; // r10d
   KIRQL v6; // r14
-  __int64 v7; // rdx
-  _QWORD *v8; // rax
+  _QWORD *v7; // rax
+  __int16 v8; // dx
   void (__fastcall *v9)(_QWORD, GUID *, __int64, _QWORD); // rdi
   int *v10; // r14
   unsigned int v11; // esi
-  unsigned __int16 v12; // r12
-  unsigned __int16 v13; // r13
+  __int16 v12; // r12
+  __int16 v13; // r13
   int *v14; // r15
   _KPROCESS *v15; // rcx
   int v16; // ecx
@@ -50,27 +50,27 @@ PVOID __fastcall TcpCloseTcb(unsigned __int16 *SpinLock, KSPIN_LOCK *a2)
   UCHAR v30; // al
   __int64 v31; // rdx
   GUID v32; // [rsp+68h] [rbp-29h] BYREF
-  unsigned __int16 v33; // [rsp+78h] [rbp-19h]
-  unsigned __int16 v34; // [rsp+7Ah] [rbp-17h]
+  __int16 v33; // [rsp+78h] [rbp-19h]
+  __int16 v34; // [rsp+7Ah] [rbp-17h]
   __int64 v35; // [rsp+7Ch] [rbp-15h]
   _DWORD v36[10]; // [rsp+88h] [rbp-9h] BYREF
-  unsigned __int16 v37; // [rsp+B0h] [rbp+1Fh]
-  unsigned __int16 v38; // [rsp+B2h] [rbp+21h]
+  __int16 v37; // [rsp+B0h] [rbp+1Fh]
+  __int16 v38; // [rsp+B2h] [rbp+21h]
   __int64 v39; // [rsp+B4h] [rbp+23h]
 
-  v4 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SpinLock);
+  v4 = KeAcquireSpinLockRaiseToDpc(SpinLock);
   v5 = *((_DWORD *)SpinLock + 30);
   v6 = v4;
   *((_DWORD *)SpinLock + 30) = v5 | 0x4000000;
   if ( a2 )
   {
-    *((_QWORD *)SpinLock + 83) = *a2;
-    *((_QWORD *)SpinLock + 84) = a2[1];
+    SpinLock[83] = *a2;
+    SpinLock[84] = a2[1];
     if ( dword_140229424 )
     {
       if ( (!TcpipTraceFiltersExist || *((char *)SpinLock + 804) < 0) && (unk_1402339C1 & 0x10) != 0 )
       {
-        v22 = *((_QWORD *)SpinLock + 3);
+        v22 = SpinLock[3];
         v23 = v5 & 8;
         if ( v23 )
         {
@@ -88,18 +88,14 @@ PVOID __fastcall TcpCloseTcb(unsigned __int16 *SpinLock, KSPIN_LOCK *a2)
                 *(_WORD *)(v22 + 24),
                 v23 != 0,
                 1,
-                *(const IN_ADDR **)(*((_QWORD *)SpinLock + 4) + 16LL),
-                *(SCOPE_ID *)(*((_QWORD *)SpinLock + 4) + 8LL),
-                SpinLock[59]);
+                *(const IN_ADDR **)(SpinLock[4] + 16),
+                *(SCOPE_ID *)(SpinLock[4] + 8),
+                *((_WORD *)SpinLock + 59));
         *(_QWORD *)v32.Data4 = 0LL;
         v28 = (__int64)v27;
         *(_QWORD *)&v32.Data1 = SpinLock;
         v29 = SOCKADDR_SIZE(v24);
-        InetFormatLocalSockAddrAtDispatchLevel(
-          *((_QWORD *)SpinLock + 3),
-          v25,
-          **((_QWORD **)SpinLock + 4),
-          SpinLock[58]);
+        InetFormatLocalSockAddrAtDispatchLevel(SpinLock[3], v25, *(_QWORD *)SpinLock[4], *((_WORD *)SpinLock + 58));
         v30 = SOCKADDR_SIZE(v26);
         McTemplateK0qbr0qbr2qqqpx_EtwWriteTransfer(
           MICROSOFT_TCPIP_PROVIDER_Context,
@@ -119,25 +115,25 @@ PVOID __fastcall TcpCloseTcb(unsigned __int16 *SpinLock, KSPIN_LOCK *a2)
   }
   if ( (*((_DWORD *)SpinLock + 31) & 2) == 0 )
   {
-    TcpShutdownTcb((PKSPIN_LOCK)SpinLock, -1073741247, 0, 0xEu);
+    TcpShutdownTcb(SpinLock, -1073741247, 0, 0xEu);
   }
-  KeReleaseSpinLock((PKSPIN_LOCK)SpinLock, v6);
-  v8 = (_QWORD *)*((_QWORD *)SpinLock + 4);
-  if ( v8 )
+  KeReleaseSpinLock(SpinLock, v6);
+  v7 = (_QWORD *)SpinLock[4];
+  if ( v7 )
   {
-    v7 = SpinLock[409];
-    if ( (_WORD)v7 )
+    v8 = *((_WORD *)SpinLock + 409);
+    if ( v8 )
     {
       v9 = (void (__fastcall *)(_QWORD, GUID *, __int64, _QWORD))qword_1402335C0;
       if ( qword_1402335C0 )
       {
-        v10 = (int *)v8[2];
+        v10 = (int *)v7[2];
         v11 = 1549;
-        v12 = SpinLock[59];
-        v13 = SpinLock[58];
-        v14 = **(int ***)(*v8 + 16LL);
-        v15 = (_KPROCESS *)*((_QWORD *)SpinLock + 106);
-        if ( (_WORD)v7 == 2 )
+        v12 = *((_WORD *)SpinLock + 59);
+        v13 = *((_WORD *)SpinLock + 58);
+        v14 = **(int ***)(*v7 + 16LL);
+        v15 = (_KPROCESS *)SpinLock[106];
+        if ( v8 == 2 )
         {
           if ( v15 )
           {
@@ -192,10 +188,10 @@ PVOID __fastcall TcpCloseTcb(unsigned __int16 *SpinLock, KSPIN_LOCK *a2)
       }
     }
   }
-  if ( (*((_DWORD *)SpinLock + 30) & 1) != 0 && KeGetCurrentIrql() )
+  if ( (SpinLock[15] & 1) != 0 && KeGetCurrentIrql() )
   {
-    return (PVOID)NetioInsertWorkQueue((__int64)&TcpCloseTcbWorkQueue, (__int64)(SpinLock + 348));
+    return (PVOID)NetioInsertWorkQueue((__int64)&TcpCloseTcbWorkQueue, (__int64)(SpinLock + 87));
   }
-  *((_QWORD *)SpinLock + 87) = 0LL;
-  return TcpCloseTcbWorkQueueRoutine((_QWORD *)SpinLock + 87, v7);
+  SpinLock[87] = 0LL;
+  return TcpCloseTcbWorkQueueRoutine(SpinLock + 87);
 }

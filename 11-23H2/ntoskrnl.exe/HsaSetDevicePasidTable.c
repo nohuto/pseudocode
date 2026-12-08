@@ -7,7 +7,7 @@
  *     memset
  */
 
-__int64 *__fastcall HsaSetDevicePasidTable(__int64 a1, int a2, __int64 a3, char a4)
+__int64 *__fastcall HsaSetDevicePasidTable(KSPIN_LOCK a1, int a2, __int64 a3, char a4)
 {
   _DWORD *v7; // rax
   __int64 *result; // rax
@@ -50,5 +50,5 @@ __int64 *__fastcall HsaSetDevicePasidTable(__int64 a1, int a2, __int64 a3, char 
     }
     v7 = v11;
   }
-  return HsaUpdateDeviceTableEntry(a1, &v12, a3, 0LL, (__int64)v7, 0, 0, v9, v10, 0LL);
+  return HsaUpdateDeviceTableEntry(a1, &v12, a3, 0, (__int64)v7, 0, 0, v9, v10, 0LL);
 }

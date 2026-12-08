@@ -54,54 +54,52 @@ void __fastcall Ipv4pReceiveRoutingHeader(__int64 a1)
   int v21; // eax
   __int64 RouteFromPath; // rax
   int v23; // eax
-  __int64 v24; // rdx
-  __int64 v25; // r8
-  int v26; // eax
-  __int64 v27; // rax
-  __int64 v28; // r14
-  unsigned __int64 v29; // r12
-  __int64 v30; // rax
-  char *v31; // r13
-  __int64 v32; // rdx
-  char *v33; // r8
-  const UCHAR *v34; // r12
-  _OWORD *v35; // rax
-  __int64 v36; // rbx
-  NL_ADDRESS_TYPE v37; // eax
-  __int64 v38; // rdx
-  int v39; // r14d
-  __int64 v40; // rcx
-  __int16 v41; // cx
-  int v42; // eax
+  int v24; // eax
+  __int64 v25; // rax
+  __int64 v26; // r14
+  unsigned __int64 v27; // r12
+  __int64 v28; // rax
+  char *v29; // r13
+  __int64 v30; // rdx
+  char *v31; // r8
+  const UCHAR *v32; // r12
+  _OWORD *v33; // rax
+  __int64 v34; // rbx
+  NL_ADDRESS_TYPE v35; // eax
+  __int64 v36; // rdx
+  int v37; // r14d
+  __int64 v38; // rcx
+  __int16 v39; // cx
+  int v40; // eax
   int IsEnabledDeviceUsageNoInline; // eax
   int PacketCount; // eax
-  __int64 v45; // r9
-  __int64 v46; // r10
-  __int16 v47; // cx
-  int v48; // eax
-  int v49; // eax
-  _QWORD *v50; // [rsp+58h] [rbp-49h] BYREF
-  unsigned int v51; // [rsp+60h] [rbp-41h]
-  int v52; // [rsp+64h] [rbp-3Dh] BYREF
-  int v53; // [rsp+68h] [rbp-39h] BYREF
-  int v54; // [rsp+6Ch] [rbp-35h]
-  unsigned __int8 *v55; // [rsp+70h] [rbp-31h]
-  unsigned __int64 v56; // [rsp+78h] [rbp-29h] BYREF
-  __int64 v57; // [rsp+80h] [rbp-21h]
-  __int64 v58; // [rsp+88h] [rbp-19h]
+  __int64 v43; // r9
+  __int64 v44; // r10
+  __int16 v45; // cx
+  int v46; // eax
+  int v47; // eax
+  _QWORD *v48; // [rsp+58h] [rbp-49h] BYREF
+  unsigned int v49; // [rsp+60h] [rbp-41h]
+  int v50; // [rsp+64h] [rbp-3Dh] BYREF
+  int v51; // [rsp+68h] [rbp-39h] BYREF
+  int v52; // [rsp+6Ch] [rbp-35h]
+  unsigned __int8 *v53; // [rsp+70h] [rbp-31h]
+  unsigned __int64 v54; // [rsp+78h] [rbp-29h] BYREF
+  __int64 v55; // [rsp+80h] [rbp-21h]
+  __int64 v56; // [rsp+88h] [rbp-19h]
   ULONG *p_S_addr; // [rsp+98h] [rbp-9h]
   _OWORD Storage[2]; // [rsp+A0h] [rbp-1h] BYREF
-  __int64 v61; // [rsp+C0h] [rbp+1Fh]
+  __int64 v59; // [rsp+C0h] [rbp+1Fh]
 
-  v58 = *(_QWORD *)(a1 + 200);
-  v50 = 0LL;
-  v56 = 0LL;
-  v61 = 0LL;
+  v56 = *(_QWORD *)(a1 + 200);
+  v48 = 0LL;
+  v54 = 0LL;
+  v59 = 0LL;
   v1 = a1;
   v2 = 0LL;
-  v52 = 0;
+  v50 = 0;
   v3 = 0LL;
-  v53 = 0;
+  v51 = 0;
   memset(Storage, 0, sizeof(Storage));
   do
   {
@@ -137,32 +135,32 @@ void __fastcall Ipv4pReceiveRoutingHeader(__int64 a1)
     v9 = v7 - *(unsigned __int8 *)(v1 + 312);
     NetioRetreatNetBufferList(*(_QWORD *)(v1 + 8), v9, 0LL);
     DataBuffer = (unsigned __int8 *)NdisGetDataBuffer(v8, *(_DWORD *)(v1 + 316), Storage, 1u, 0);
-    v55 = DataBuffer;
+    v53 = DataBuffer;
     NetioAdvanceNetBufferList(v4, v9);
     v11 = DataBuffer[1];
     v12 = *(unsigned __int8 *)(v1 + 312);
     v13 = DataBuffer[2] - 1;
-    v54 = v12;
-    v51 = v13;
+    v52 = v12;
+    v49 = v13;
     if ( (unsigned __int8)v11 < 7u || v13 > (unsigned __int64)(v11 - 4) )
     {
-      v47 = *(_WORD *)(v6 + 6);
-      if ( (__ROR2__(v47 & 0xFF1F, 8) & 0x1FFF) != 0 || (v47 & 0x20) != 0 )
+      v45 = *(_WORD *)(v6 + 6);
+      if ( (__ROR2__(v45 & 0xFF1F, 8) & 0x1FFF) != 0 || (v45 & 0x20) != 0 )
       {
-        v48 = 44;
+        v46 = 44;
       }
       else
       {
-        v48 = *(unsigned __int8 *)(v6 + 9);
+        v46 = *(unsigned __int8 *)(v6 + 9);
       }
-      *(_DWORD *)(v1 + 44) = v48;
+      *(_DWORD *)(v1 + 44) = v46;
       goto LABEL_98;
     }
     if ( *(_DWORD *)(v1 + 256) != 1 )
     {
       goto LABEL_47;
     }
-    v14 = (IN_ADDR *)&v55[v13];
+    v14 = (IN_ADDR *)&v53[v13];
     p_S_addr = &v14->S_un.S_addr;
     if ( IppIsInvalidSourceAddressStrict((__int64)&Ipv4Global, v14)
       || (Ipv4UnicastAddressScope(*(const UCHAR **)(v1 + 248)),
@@ -176,12 +174,12 @@ void __fastcall Ipv4pReceiveRoutingHeader(__int64 a1)
     v2 = 0LL;
     v18 = *(_QWORD *)(v17 + 8);
     v19 = *(_DWORD *)(v17 + 24) == 1;
-    v57 = v18;
+    v55 = v18;
     if ( !v19 )
     {
       v17 = 0LL;
     }
-    if ( (int)IppRouteToDestinationInternal(v58, v14, (_DWORD *)v18, v17, (__int64)&v50) < 0 )
+    if ( (int)IppRouteToDestinationInternal(v56, v14, (_DWORD *)v18, v17, (__int64)&v48) < 0 )
     {
       if ( (Feature_4046438713__private_featureState & 0x10) != 0 )
       {
@@ -193,14 +191,14 @@ void __fastcall Ipv4pReceiveRoutingHeader(__int64 a1)
       }
       if ( IsEnabledDeviceUsageNoInline )
       {
-        v50 = 0LL;
+        v48 = 0LL;
         v3 = 0LL;
       }
 LABEL_79:
       IppSendError(0, (__int64)&Ipv4Global, v1, 3, 5, 0, 0);
       goto LABEL_80;
     }
-    NextHopFromPath = (_DWORD *)IppGetNextHopFromPath(v50);
+    NextHopFromPath = (_DWORD *)IppGetNextHopFromPath(v48);
     if ( (Feature_4046438713__private_featureState & 0x10) != 0 )
     {
       v21 = Feature_4046438713__private_featureState & 1;
@@ -211,7 +209,7 @@ LABEL_79:
     }
     if ( !v21 )
     {
-      IppDereferencePath((__int64)v50);
+      IppDereferencePath((__int64)v48);
     }
     v2 = (__int64)NextHopFromPath;
     if ( !NextHopFromPath )
@@ -225,7 +223,7 @@ LABEL_79:
     v2 = (__int64)NextHopFromPath;
     if ( (*(_BYTE *)(v1 + 185) & 0x10) != 0 )
     {
-      RouteFromPath = IppGetRouteFromPath(v50);
+      RouteFromPath = IppGetRouteFromPath(v48);
       v3 = (volatile signed __int64 *)RouteFromPath;
       if ( RouteFromPath && !*(_QWORD *)(RouteFromPath + 160) )
       {
@@ -247,73 +245,73 @@ LABEL_79:
       IppSendError(0, (__int64)&Ipv4Global, v1, 3, 5, 0, 0);
       if ( (Feature_4046438713__private_featureState & 0x10) != 0 )
       {
-        v26 = Feature_4046438713__private_featureState & 1;
+        v24 = Feature_4046438713__private_featureState & 1;
       }
       else
       {
-        v26 = Feature_4046438713__private_IsEnabledDeviceUsageNoInline();
+        v24 = Feature_4046438713__private_IsEnabledDeviceUsageNoInline();
       }
       v2 = (__int64)NextHopFromPath;
-      if ( !v26 && v3 )
+      if ( !v24 && v3 )
       {
         IppDereferenceRoute(v3);
       }
 LABEL_80:
-      PacketCount = IppGetPacketCount(v4, v24, v25, qword_14021F8C8);
-      *(_DWORD *)(v46 + v45 + 116) += PacketCount;
+      PacketCount = IppGetPacketCount(v4);
+      *(_DWORD *)(v44 + v43 + 116) += PacketCount;
       goto LABEL_47;
     }
 LABEL_33:
     if ( (*(_BYTE *)(v18 + 392) & 0x10) == 0
-      && (v18 != *(_QWORD *)(v2 + 8) || v55[1] - v51 != 4 || v14->S_un.S_addr != **(_DWORD **)(v1 + 264)) )
+      && (v18 != *(_QWORD *)(v2 + 8) || v53[1] - v49 != 4 || v14->S_un.S_addr != **(_DWORD **)(v1 + 264)) )
     {
       IppSendError(0, (__int64)&Ipv4Global, v1, 3, 5, 0, 0);
       goto LABEL_47;
     }
-    v27 = NetioAllocateAndReferenceCloneNetBufferList(v4, 0LL);
-    v28 = v27;
-    if ( !v27 )
+    v25 = NetioAllocateAndReferenceCloneNetBufferList(v4, 0LL);
+    v26 = v25;
+    if ( !v25 )
     {
       goto LABEL_47;
     }
-    IppCopyNetBufferListInfo(v27, v4);
-    v29 = *(unsigned int *)(v1 + 48);
-    if ( (int)NetioRetreatNetBufferList(v28, v29, *(unsigned __int16 *)(v57 + 130)) < 0 )
+    IppCopyNetBufferListInfo(v25, v4);
+    v27 = *(unsigned int *)(v1 + 48);
+    if ( (int)NetioRetreatNetBufferList(v26, v27, *(unsigned __int16 *)(v55 + 130)) < 0 )
     {
       goto LABEL_46;
     }
-    NetioRetreatNetBufferList(v4, (unsigned int)v29, 0LL);
+    NetioRetreatNetBufferList(v4, (unsigned int)v27, 0LL);
     *(_DWORD *)(v1 + 48) = 0;
     RtlCopyMdlToMdl(
       *(_QWORD *)(*(_QWORD *)(v4 + 8) + 8LL),
       *(unsigned int *)(*(_QWORD *)(v4 + 8) + 16LL),
-      *(_QWORD *)(*(_QWORD *)(v28 + 8) + 8LL),
-      *(unsigned int *)(*(_QWORD *)(v28 + 8) + 16LL),
-      v29,
-      (__int64)&v56);
-    if ( v56 < v29 )
+      *(_QWORD *)(*(_QWORD *)(v26 + 8) + 8LL),
+      *(unsigned int *)(*(_QWORD *)(v26 + 8) + 16LL),
+      v27,
+      (__int64)&v54);
+    if ( v54 < v27 )
     {
       goto LABEL_46;
     }
-    v31 = (char *)NdisGetDataBuffer(*(PNET_BUFFER *)(v28 + 8), v29, 0LL, 4u, 0);
-    v32 = v51;
-    v33 = &v31[(unsigned __int8)v54];
-    v34 = (const UCHAR *)(v31 + 16);
-    *((_DWORD *)v31 + 4) = *p_S_addr;
-    *(_DWORD *)&v33[v32] = **(_DWORD **)(v1 + 248);
-    v33[2] += 4;
-    v35 = IppCopyPacket(v1);
-    v36 = (__int64)v35;
-    if ( !v35 )
+    v29 = (char *)NdisGetDataBuffer(*(PNET_BUFFER *)(v26 + 8), v27, 0LL, 4u, 0);
+    v30 = v49;
+    v31 = &v29[(unsigned __int8)v52];
+    v32 = (const UCHAR *)(v29 + 16);
+    *((_DWORD *)v29 + 4) = *p_S_addr;
+    *(_DWORD *)&v31[v30] = **(_DWORD **)(v1 + 248);
+    v31[2] += 4;
+    v33 = IppCopyPacket(v1);
+    v34 = (__int64)v33;
+    if ( !v33 )
     {
 LABEL_46:
-      NetioDereferenceNetBufferList(v28, 0LL);
+      NetioDereferenceNetBufferList(v26, 0LL);
       goto LABEL_47;
     }
-    *((_BYTE *)v35 + 312) = *(_BYTE *)(v1 + 312);
-    *((_BYTE *)v35 + 185) ^= (*(_BYTE *)(v1 + 185) ^ *((_BYTE *)v35 + 185)) & 0x10;
-    IppDereferenceLocalAddress(*((_QWORD *)v35 + 27));
-    *(_QWORD *)(v36 + 216) = v2;
+    *((_BYTE *)v33 + 312) = *(_BYTE *)(v1 + 312);
+    *((_BYTE *)v33 + 185) ^= (*(_BYTE *)(v1 + 185) ^ *((_BYTE *)v33 + 185)) & 0x10;
+    IppDereferenceLocalAddress(*((_QWORD *)v33 + 27));
+    *(_QWORD *)(v34 + 216) = v2;
     if ( *(_DWORD *)v2 == 1634496585 )
     {
       CarAcquireCacheAwareReference(*(_QWORD *)(v2 + 32), 1);
@@ -322,27 +320,27 @@ LABEL_46:
     {
       IppReferenceNeighborEx(v2, 1);
     }
-    *(_QWORD *)(v36 + 248) = v34;
-    v37 = Ipv4AddressType(v34);
-    v38 = v57;
-    *(_DWORD *)(v36 + 256) = v37;
-    LOBYTE(v37) = *(_BYTE *)(v36 + 185);
-    *(_QWORD *)(v36 + 8) = v28;
-    *(_QWORD *)(v36 + 280) = v31;
-    if ( !IppForwardPackets((__int64)&Ipv4Global, v38, *(_QWORD *)(v2 + 8), v36, v2, 1u, (v37 & 0x10) != 0, &v52, &v53) )
+    *(_QWORD *)(v34 + 248) = v32;
+    v35 = Ipv4AddressType(v32);
+    v36 = v55;
+    *(_DWORD *)(v34 + 256) = v35;
+    LOBYTE(v35) = *(_BYTE *)(v34 + 185);
+    *(_QWORD *)(v34 + 8) = v26;
+    *(_QWORD *)(v34 + 280) = v29;
+    if ( !IppForwardPackets((__int64)&Ipv4Global, v36, *(_QWORD *)(v2 + 8), v34, v2, 1, (v35 & 0x10) != 0, &v50, &v51) )
     {
-      v39 = v52;
-      if ( v52 != 257 && !(unsigned int)IppDiscardReceivedPackets((__int64)&Ipv4Global, v52, v36, 0LL, 0LL, 3, v53) )
+      v37 = v50;
+      if ( v50 != 257 && !(unsigned int)IppDiscardReceivedPackets((__int64)&Ipv4Global, v50, v34, 0LL, 0LL, 3, v51) )
       {
-        IppSendErrorForDiscardReason(v40, &Ipv4Global, v36, v39, 0);
+        IppSendErrorForDiscardReason(v38, &Ipv4Global, v34, v37, 0);
       }
-      IppCompleteAndFreePacketList((_QWORD *)v36, 0);
+      IppCompleteAndFreePacketList((_QWORD *)v34, 0);
 LABEL_47:
       *(_DWORD *)(v1 + 44) = 59;
-      v30 = *(_QWORD *)(v1 + 8);
-      if ( v30 )
+      v28 = *(_QWORD *)(v1 + 8);
+      if ( v28 )
       {
-        *(_DWORD *)(v30 + 140) = -1073741285;
+        *(_DWORD *)(v28 + 140) = -1073741285;
       }
       if ( !v2 )
       {
@@ -353,26 +351,26 @@ LABEL_47:
     *(_BYTE *)(v1 + 16) |= 2u;
     if ( *(_DWORD *)v2 != 1634496585 )
     {
-      IppFragmentPackets((__int64)&Ipv4Global, (_QWORD *)v36);
+      IppFragmentPackets((__int64)&Ipv4Global, (_QWORD *)v34);
       goto LABEL_47;
     }
-    v41 = *((_WORD *)v31 + 3);
-    if ( (__ROR2__(v41 & 0xFF1F, 8) & 0x1FFF) == 0 && (v41 & 0x20) == 0 )
+    v39 = *((_WORD *)v29 + 3);
+    if ( (__ROR2__(v39 & 0xFF1F, 8) & 0x1FFF) == 0 && (v39 & 0x20) == 0 )
     {
-      IppReceiveHeaders((__int64)&Ipv4Global, (_QWORD *)v36);
+      IppReceiveHeaders((__int64)&Ipv4Global, (_QWORD *)v34);
       goto LABEL_47;
     }
     *(_DWORD *)(v1 + 44) = 44;
-    IppCompleteAndFreePacketList((_QWORD *)v36, 0);
+    IppCompleteAndFreePacketList((_QWORD *)v34, 0);
     if ( (Feature_4046438713__private_featureState & 0x10) != 0 )
     {
-      v42 = Feature_4046438713__private_featureState & 1;
+      v40 = Feature_4046438713__private_featureState & 1;
     }
     else
     {
-      v42 = Feature_4046438713__private_IsEnabledDeviceUsageNoInline();
+      v40 = Feature_4046438713__private_IsEnabledDeviceUsageNoInline();
     }
-    if ( !v42 )
+    if ( !v40 )
     {
       goto LABEL_98;
     }
@@ -389,18 +387,18 @@ LABEL_50:
 LABEL_89:
     if ( (Feature_4046438713__private_featureState & 0x10) != 0 )
     {
-      v49 = Feature_4046438713__private_featureState & 1;
+      v47 = Feature_4046438713__private_featureState & 1;
     }
     else
     {
-      v49 = Feature_4046438713__private_IsEnabledDeviceUsageNoInline();
+      v47 = Feature_4046438713__private_IsEnabledDeviceUsageNoInline();
     }
-    if ( v49 )
+    if ( v47 )
     {
-      if ( v50 )
+      if ( v48 )
       {
-        IppDereferencePath((__int64)v50);
-        v50 = 0LL;
+        IppDereferencePath((__int64)v48);
+        v48 = 0LL;
       }
       if ( v3 )
       {

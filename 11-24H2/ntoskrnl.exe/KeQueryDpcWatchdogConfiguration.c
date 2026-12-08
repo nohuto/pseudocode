@@ -48,7 +48,7 @@ __int64 __fastcall KeQueryDpcWatchdogConfiguration(void *a1, size_t Size, int a3
 LABEL_9:
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire((__int64)&KiDpcWatchdogConfigurationLock, 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)&KiDpcWatchdogConfigurationLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&KiDpcWatchdogConfigurationLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(

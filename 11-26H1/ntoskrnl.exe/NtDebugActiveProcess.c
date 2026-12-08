@@ -41,7 +41,7 @@ NTSTATUS NtDebugActiveProcess(HANDLE ProcessHandle, HANDLE DebugObjectHandle)
   v15 = 0LL;
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ProcessHandle,
-             0x800u,
+             2048,
              (__int64)PsProcessType,
              PreviousMode,
              'OgbD',

@@ -100,7 +100,7 @@ __int64 __fastcall CAudioSessionInstanceId::Initialize(CAudioSessionInstanceId *
   {
     if ( *((int *)v9 + 4) >= 0 && *(_QWORD *)v8 == *(_QWORD *)v9 )
     {
-      v10 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v8, (__int64)v7);
+      v10 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v8);
       if ( _InterlockedExchangeAdd(v9 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v9 + 8LL))(*(_QWORD *)v9, v9);
@@ -128,7 +128,7 @@ __int64 __fastcall CAudioSessionInstanceId::Initialize(CAudioSessionInstanceId *
   {
     if ( *((int *)v14 + 4) >= 0 && *(_QWORD *)v13 == *(_QWORD *)v14 )
     {
-      v15 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v13, (__int64)v12);
+      v15 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v13);
       if ( _InterlockedExchangeAdd(v14 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v14 + 8LL))(*(_QWORD *)v14, v14);

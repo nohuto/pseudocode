@@ -30,7 +30,10 @@ __int64 __fastcall CExternalLayer::CalcDeviceTransformDelta(
   unsigned int v19; // [rsp+84h] [rbp+1Bh]
   int v20; // [rsp+88h] [rbp+1Fh]
   int v21; // [rsp+8Ch] [rbp+23h]
-  float v22[4]; // [rsp+90h] [rbp+27h] BYREF
+  float v22; // [rsp+90h] [rbp+27h]
+  __int32 v23; // [rsp+94h] [rbp+2Bh]
+  float v24; // [rsp+98h] [rbp+2Fh]
+  float v25; // [rsp+9Ch] [rbp+33h]
 
   v17 = 0;
   v5 = CDrawingContext::ComputeExternalLayerOffsetAndBounds(a2, (struct MilPointAndSizeL *)&v18);
@@ -45,16 +48,16 @@ __int64 __fastcall CExternalLayer::CalcDeviceTransformDelta(
     v9 = _mm_cvtsi32_si128(v19);
     v18 = 0;
     v19 = 0;
-    v22[0] = _mm_cvtepi32_ps(v8).m128_f32[0];
+    v22 = _mm_cvtepi32_ps(v8).m128_f32[0];
     *(float *)v9.m128i_i32 = _mm_cvtepi32_ps(v9).m128_f32[0];
-    v22[2] = (float)v20 + v22[0];
+    v24 = (float)v20 + v22;
     *(float *)&v10 = (float)*((int *)this + 7);
-    v22[3] = (float)v21 + *(float *)v9.m128i_i32;
+    v25 = (float)v21 + *(float *)v9.m128i_i32;
     *(float *)v8.m128i_i32 = (float)*((int *)this + 6);
-    v22[1] = *(float *)v9.m128i_i32;
+    v23 = v9.m128i_i32[0];
     v20 = v8.m128i_i32[0];
     v21 = v10;
-    CMILMatrix::InferAffineMatrix((CMILMatrix *)v16, (__int64)v22, (__int64)&v18);
+    CMILMatrix::InferAffineMatrix((CMILMatrix *)v16);
     v11 = v16[1];
     v12 = v16[2];
     v13 = v17;

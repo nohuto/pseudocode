@@ -25,7 +25,7 @@ void KiScanBugCheckCallbackList()
       v2 = v0;
       for ( i = 0; i < 0x40; ++i )
       {
-        if ( !MmIsAddressValidEx(v2, 0LL) )
+        if ( !MmIsAddressValidEx(v2) )
         {
           return;
         }

@@ -35,7 +35,7 @@ char __fastcall tson::input_archive::read_string_buffer<tson::string_buffer_tag>
   if ( (_BYTE)v5 )
   {
     LOBYTE(v6) = 24;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v6, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v6);
     v7 = *(_QWORD *)this;
     v19 = 0;
     tson::read_buffer::consume<unsigned char>(v7, &v19);

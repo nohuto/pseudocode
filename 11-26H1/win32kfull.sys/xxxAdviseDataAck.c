@@ -18,7 +18,7 @@ __int64 __fastcall xxxAdviseDataAck(unsigned int *a1, __int64 *a2, struct tagDDE
   unsigned int v6; // edi
   __int64 v7; // r9
   int v8; // r8d
-  __int64 v9; // rdx
+  unsigned int v9; // edx
   struct tagINTDDEINFO *v10; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = *a1 == 996;

@@ -44,6 +44,6 @@ LABEL_6:
     ExReleaseResourceLite(&TtmpSessionLock);
     KeLeaveCriticalRegion();
   }
-  TtmiLogSessionMonitorControl(a1, a2, a3, v8);
+  TtmiLogSessionMonitorControl(a1, a2, a3);
   return v8;
 }

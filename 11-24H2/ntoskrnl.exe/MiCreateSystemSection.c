@@ -44,30 +44,28 @@ __int64 __fastcall MiCreateSystemSection(
   struct _FILE_OBJECT *v26; // rbx
   _KPROCESS *Process; // rcx
   PACCESS_TOKEN v28; // rax
-  __int64 v29; // rdx
-  __int64 v30; // rcx
-  char v31; // si
-  bool v32; // zf
-  __int64 v34; // [rsp+C8h] [rbp+20h] BYREF
+  __int64 v29; // rcx
+  char v30; // si
+  bool v31; // zf
+  __int64 v33; // [rsp+C8h] [rbp+20h] BYREF
 
-  v34 = 0LL;
+  v33 = 0LL;
   v13 = a3;
   if ( a12 )
   {
     Process = KeGetCurrentThread()->ApcState.Process;
     v15 = BYTE1(Process[3].ActiveGroupsMask.Masks[1]);
     v28 = PsReferencePrimaryToken(Process);
-    v31 = a13;
+    v30 = a13;
     v16 = v28;
     if ( a13 )
     {
-      LOBYTE(v29) = a13;
-      LOBYTE(v30) = v15;
-      v32 = (unsigned int)SeCompareSigningLevels(v30, v29) == 0;
+      LOBYTE(v29) = v15;
+      v31 = (unsigned int)SeCompareSigningLevels(v29) == 0;
       v13 = a3;
-      if ( v32 )
+      if ( v31 )
       {
-        v15 = v31 & 0xF | v15 & 0x30;
+        v15 = v30 & 0xF | v15 & 0x30;
       }
     }
     else
@@ -86,15 +84,15 @@ __int64 __fastcall MiCreateSystemSection(
   v20 = a6;
   while ( 1 )
   {
-    v21 = MiCreateSection(&v34, v13, 0LL, a5, v20, v19, (__int64)v16, v15, v18, 0LL, 0, v17, 0LL);
+    v21 = MiCreateSection(&v33, v13, 0LL, a5, v20, v19, (__int64)v16, v15, v18, 0LL, 0, v17, 0LL);
     if ( v21 >= 0 )
     {
       if ( v16 )
       {
         ObfDereferenceObjectWithTag(v16, 'tlfD');
       }
-      v22 = v34;
-      *a1 = v34;
+      v22 = v33;
+      *a1 = v33;
       v23 = MiSectionControlArea(v22);
       if ( v23 )
       {

@@ -10,9 +10,8 @@
  *     MmGetCurrentProcessorColor
  */
 
-ULONG ****__fastcall MiAcceptNewAccelerators(ULONG ****a1)
+ULONG ****__fastcall MiAcceptNewAccelerators(__int64 a1)
 {
-  ULONG ****v1; // rsi
   __int64 v2; // rdi
   int CurrentProcessorColor; // eax
   _QWORD *PoolMm; // rbx
@@ -26,23 +25,22 @@ ULONG ****__fastcall MiAcceptNewAccelerators(ULONG ****a1)
 
   v11 = 0LL;
   v9 = &v8;
-  v1 = a1;
   v10 = 0;
   v8 = (ULONG ***)&v8;
   v2 = 0LL;
   while ( 1 )
   {
-    if ( (unsigned int)v2 >= *((_DWORD *)v1 + 2) )
+    if ( (unsigned int)v2 >= *(_DWORD *)(a1 + 8) )
     {
       goto LABEL_13;
     }
-    CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, 56LL, 1632135501LL, CurrentProcessorColor | 0x80000000);
     if ( !PoolMm )
     {
       break;
     }
-    v5 = (__int64)v1[2][v2];
+    v5 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 8 * v2);
     if ( (int)MiQueryAcceleratorHandle(v5, &v10, &v11) < 0 )
     {
       byte_140E368C6 = 1;
@@ -64,7 +62,6 @@ LABEL_11:
       __fastfail(3u);
     }
     PoolMm[1] = v9;
-    a1 = &v8;
     *PoolMm = &v8;
     v2 = (unsigned int)(v2 + 1);
     *v6 = (ULONG ***)PoolMm;

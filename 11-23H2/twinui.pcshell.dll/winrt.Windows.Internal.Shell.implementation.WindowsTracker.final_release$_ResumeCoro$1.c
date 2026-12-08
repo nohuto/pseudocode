@@ -37,7 +37,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker:
       case 2:
         *(_BYTE *)(a1 + 16) = 0;
         *(_QWORD *)(a1 + 24) = a1 + 16;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 24) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_5;
         }
@@ -57,7 +57,7 @@ LABEL_5:
                a1 + 48,
                (__int64)v2);
         *(_QWORD *)(a1 + 32) = v4;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v4) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_8;
         }

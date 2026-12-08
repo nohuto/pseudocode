@@ -20,7 +20,7 @@ NTSTATUS RtlDnsHostNameToComputerName(
   NTSTATUS v3; // ebx
   BOOLEAN v4; // si
   _UNICODE_STRING *v5; // r14
-  __int64 v6; // rcx
+  unsigned int v6; // ecx
   UNICODE_STRING v7; // xmm0
   unsigned __int16 v8; // dx
   unsigned int v9; // edi
@@ -59,27 +59,26 @@ NTSTATUS RtlDnsHostNameToComputerName(
   v32 = 0;
   SourceString = 0LL;
   v5 = ComputerNameString;
-  v6 = 0LL;
+  v6 = 0;
   v7 = *DnsHostNameString;
   v8 = _mm_cvtsi128_si32(*(__m128i *)DnsHostNameString);
   v33 = v7;
-  while ( (unsigned int)v6 < v8 >> 1 )
+  while ( v6 < v8 >> 1 )
   {
-    if ( v7.Buffer[(unsigned int)v6] == 46 )
+    if ( v7.Buffer[v6] == 46 )
     {
-      LOWORD(v6) = 2 * v6;
-      v8 = v6;
-      v33.Length = v6;
+      v8 = 2 * v6;
+      v33.Length = 2 * v6;
       break;
     }
-    v6 = (unsigned int)(v6 + 1);
+    ++v6;
   }
   if ( v8 < 2u )
   {
     return STATUS_INVALID_COMPUTER_NAME;
   }
   v9 = v8 >> 1;
-  if ( (unsigned __int8)RtlpIsUtf8Process(v6) )
+  if ( RtlpIsUtf8Process() )
   {
     result = UpcaseUnicodeToUTF8NHelper(UTF8StringDestination, 0xFu, &v32, v11, v9);
   }

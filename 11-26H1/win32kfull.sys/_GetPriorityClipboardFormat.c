@@ -25,19 +25,17 @@ __int64 __fastcall GetPriorityClipboardFormat(unsigned int *a1, int a2)
   __int64 v15; // xmm0_8
   int v16; // eax
   __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // rcx
-  __int64 v21; // xmm0_8
-  int v22; // esi
-  __int64 v23; // rax
-  __int64 v24; // rdx
-  __int64 v25; // [rsp+20h] [rbp-48h] BYREF
-  int v26; // [rsp+28h] [rbp-40h]
-  __int64 v27; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v28; // [rsp+38h] [rbp-30h]
-  __int64 v29; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v30; // [rsp+48h] [rbp-20h]
+  __int64 v18; // rcx
+  __int64 v19; // xmm0_8
+  int v20; // esi
+  __int64 v21; // rax
+  __int64 v22; // rdx
+  __int64 v23; // [rsp+20h] [rbp-48h] BYREF
+  int v24; // [rsp+28h] [rbp-40h]
+  __int64 v25; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v26; // [rsp+38h] [rbp-30h]
+  __int64 v27; // [rsp+40h] [rbp-28h] BYREF
+  __int64 v28; // [rsp+48h] [rbp-20h]
 
   v4 = CheckClipboardAccess();
   v6 = v4;
@@ -83,29 +81,29 @@ __int64 __fastcall GetPriorityClipboardFormat(unsigned int *a1, int a2)
       else
       {
         v14 = *(_DWORD *)(v12 + 8);
-        v25 = *(_QWORD *)v12;
+        v23 = *(_QWORD *)v12;
         v15 = *(_QWORD *)v13;
-        v26 = v14;
+        v24 = v14;
         v16 = *((_DWORD *)v13 + 2);
-        v27 = v15;
-        LODWORD(v28) = v16;
-        if ( (unsigned int)CheckClipboardAccessForIntegrityLevel(&v27, (__int64)&v25)
-          || !(unsigned int)IsFmtBlocked(v8, v17, v18, v19) )
+        v25 = v15;
+        LODWORD(v26) = v16;
+        if ( (unsigned int)CheckClipboardAccessForIntegrityLevel(&v25, (__int64)&v23)
+          || !(unsigned int)IsFmtBlocked(v8, v17) )
         {
           return v8;
         }
       }
-      v21 = *(_QWORD *)v13;
-      v22 = *((_DWORD *)v13 + 2);
-      v23 = PsGetCurrentProcessWin32Process(v20);
-      v24 = v23;
-      if ( v23 )
+      v19 = *(_QWORD *)v13;
+      v20 = *((_DWORD *)v13 + 2);
+      v21 = PsGetCurrentProcessWin32Process(v18);
+      v22 = v21;
+      if ( v21 )
       {
-        v24 = -(__int64)(*(_QWORD *)v23 != 0LL) & v23;
+        v22 = -(__int64)(*(_QWORD *)v21 != 0LL) & v21;
       }
-      v29 = v21;
-      LODWORD(v30) = v22;
-      EtwTraceUIPIClipboardError(0LL, v24, v8, (__int64)&v29);
+      v27 = v19;
+      LODWORD(v28) = v20;
+      EtwTraceUIPIClipboardError(0LL, v22, v8, (__int64)&v27);
     }
 LABEL_21:
     ++a1;

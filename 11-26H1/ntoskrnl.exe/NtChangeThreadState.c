@@ -30,7 +30,7 @@ NTSTATUS NtChangeThreadState(
   int v12; // eax
   char *v13; // rsi
   NTSTATUS v14; // ebx
-  unsigned int v15; // edx
+  int v15; // edx
   int v16; // eax
   struct _KLOCK_ENTRIES *v17; // r9
   struct _KTHREAD *v18; // r13
@@ -95,7 +95,7 @@ LABEL_3:
 LABEL_6:
   v12 = ObpReferenceObjectByHandleWithTag(
           (ULONG_PTR)ThreadStateChangeHandle,
-          1u,
+          1,
           PspThreadStateChangeType,
           PreviousMode,
           'cTsP',

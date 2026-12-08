@@ -26,7 +26,7 @@ __int64 __fastcall ExpSetBootLoaderMetadata(void *Src, size_t Size)
   v2 = (unsigned int)Size;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire((__int64)&ExBootLoaderMetadataLock, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&ExBootLoaderMetadataLock, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExBootLoaderMetadataLock, 0LL) )
   {

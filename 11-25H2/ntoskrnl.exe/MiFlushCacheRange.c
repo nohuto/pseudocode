@@ -10,7 +10,7 @@
  *     MiFlushCacheForAttributeChange
  */
 
-__int64 __fastcall MiFlushCacheRange(_QWORD *a1, unsigned __int64 a2)
+__int64 __fastcall MiFlushCacheRange(__int64 a1, unsigned __int64 a2)
 {
   unsigned __int8 CurrentIrql; // bl
   __int64 v6; // rdx
@@ -23,7 +23,7 @@ __int64 __fastcall MiFlushCacheRange(_QWORD *a1, unsigned __int64 a2)
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    MiFlushCacheForAttributeChange(a1, a2, 3uLL, 0LL);
+    MiFlushCacheForAttributeChange(a1, a2, 3, 0LL);
     if ( KiIrqlFlags )
     {
       LOBYTE(v6) = CurrentIrql;

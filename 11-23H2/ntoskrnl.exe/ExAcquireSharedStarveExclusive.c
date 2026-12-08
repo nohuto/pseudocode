@@ -12,28 +12,28 @@
 
 BOOLEAN __stdcall ExAcquireSharedStarveExclusive(PERESOURCE Resource, BOOLEAN Wait)
 {
-  __int64 v2; // r9
-  __int64 Flag; // r8
+  USHORT Flag; // r8
+  unsigned __int8 v4; // r9
   unsigned __int8 CurrentIrql; // dl
   struct _KTHREAD *CurrentThread; // r8
   unsigned __int8 v7; // dl
   struct _KTHREAD *v8; // r8
 
   Flag = Resource->Flag;
-  LOBYTE(v2) = 2 - (Wait != 0);
+  v4 = 2 - (Wait != 0);
   if ( FeatureFastResource2 )
   {
     if ( (Flag & 0x41) != 1 )
     {
       if ( (Flag & 1) == 0 )
       {
-        return ExpAcquireSharedStarveExclusive((__int64)Resource, Wait, Flag, v2);
+        return ExpAcquireSharedStarveExclusive((__int64)Resource, Wait);
       }
       CurrentIrql = KeGetCurrentIrql();
       CurrentThread = KeGetCurrentThread();
-      if ( CurrentIrql > (unsigned __int8)v2 )
+      if ( CurrentIrql > v4 )
       {
-        KeBugCheckEx(0x1C6u, 0LL, CurrentIrql, (unsigned __int8)v2, 0LL);
+        KeBugCheckEx(0x1C6u, 0LL, CurrentIrql, v4, 0LL);
       }
       if ( CurrentIrql < 2u || (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) == 0 )
       {
@@ -60,14 +60,13 @@ LABEL_26:
   {
     goto LABEL_26;
   }
-  Flag = (unsigned __int16)Flag;
   if ( (Flag & 1) != 0 )
   {
     v7 = KeGetCurrentIrql();
     v8 = KeGetCurrentThread();
-    if ( v7 > (unsigned __int8)v2 )
+    if ( v7 > v4 )
     {
-      KeBugCheckEx(0x1C6u, 0LL, v7, (unsigned __int8)v2, 0LL);
+      KeBugCheckEx(0x1C6u, 0LL, v7, v4, 0LL);
     }
     if ( v7 >= 2u && (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) != 0 )
     {
@@ -81,12 +80,12 @@ LABEL_26:
     {
       goto LABEL_30;
     }
-    Flag = Resource->Flag;
+    LOBYTE(Flag) = Resource->Flag;
   }
 LABEL_22:
   if ( (Flag & 1) != 0 )
   {
     return ExpFastResourceLegacyAcquireSharedStarveExclusive(Resource, Wait);
   }
-  return ExpAcquireSharedStarveExclusive((__int64)Resource, Wait, Flag, v2);
+  return ExpAcquireSharedStarveExclusive((__int64)Resource, Wait);
 }

@@ -11,7 +11,7 @@
 __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned int,WindowManagementEventsTelemetry::InputCount,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,WindowManagementEventsTelemetry::InputCount>>,0>>::insert<std::pair<unsigned int,WindowManagementEventsTelemetry::InputCount>>(
         __int64 *a1,
         __int64 *a2,
-        _QWORD *a3,
+        __int64 a3,
         __int64 a4)
 {
   unsigned int *v7; // rax

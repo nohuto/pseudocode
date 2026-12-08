@@ -8,7 +8,7 @@
  *     CcIsCacheMapACursorInPrivateVCM
  */
 
-char __fastcall CcShouldLazyWriteCacheMap(__int64 a1, __int64 a2, __int64 a3, __int64 a4, unsigned __int64 a5, int a6)
+char __fastcall CcShouldLazyWriteCacheMap(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6)
 {
   __int64 v6; // r10
   bool IsCacheMapACursorInPrivateVCM; // al
@@ -72,7 +72,7 @@ char __fastcall CcShouldLazyWriteCacheMap(__int64 a1, __int64 a2, __int64 a3, __
       }
       else if ( (*(_DWORD *)(a5 + 80) & 0x8000) != 0
              && v9
-             && CcCanIWriteStreamEx(*(_QWORD *)(v6 + 536), *(_QWORD *)(v6 + 600), a5, 0x1000000LL, 0, 8u, 0LL) )
+             && CcCanIWriteStreamEx(*(_QWORD *)(v6 + 536), *(_QWORD *)(v6 + 600), a5, 0x1000000u, 0, 8, 0LL) )
       {
         return 0;
       }

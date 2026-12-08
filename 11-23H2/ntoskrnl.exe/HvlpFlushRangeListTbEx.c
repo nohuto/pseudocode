@@ -11,39 +11,39 @@
 void __fastcall HvlpFlushRangeListTbEx(
         PHYSICAL_ADDRESS a1,
         __int64 a2,
-        __int64 a3,
+        char a3,
         __int64 a4,
         char a5,
         unsigned int a6,
         __int64 *a7)
 {
-  PHYSICAL_ADDRESS v8; // rax
-  unsigned int v9; // edx
-  char v10; // r9
-  unsigned int v11; // r10d
-  char v12; // r11
-  PHYSICAL_ADDRESS v13[5]; // [rsp+40h] [rbp-28h] BYREF
+  unsigned int v8; // r8d
+  PHYSICAL_ADDRESS v9; // rax
+  unsigned int v10; // edx
+  char v11; // r9
+  unsigned int v12; // r10d
+  char v13; // r11
+  PHYSICAL_ADDRESS v14[5]; // [rsp+40h] [rbp-28h] BYREF
 
-  LOBYTE(a4) = a5;
-  memset(v13, 0, 32);
+  memset(v14, 0, 32);
   if ( a5 )
   {
-    v13[0] = a1;
-    a3 = (_BYTE)a3 == 0 ? 4 : 0;
-    v8.QuadPart = (unsigned int)a3 | 2;
+    v14[0] = a1;
+    v8 = a3 == 0 ? 4 : 0;
+    v9.QuadPart = v8 | 2;
     if ( a1.QuadPart )
     {
-      v8.QuadPart = (unsigned int)a3;
+      v9.QuadPart = v8;
     }
-    v13[1] = v8;
+    v14[1] = v9;
   }
-  v9 = HvlpCountFlushVaList(a6, a7, a3, a4);
-  if ( v9 + ((HvlpFlags >> 8) & 0xF) + 5 > 0xE || (HvlEnlightenments & 0x80u) == 0 || v12 && v11 + 1 > 0xC )
+  v10 = HvlpCountFlushVaList(a6, a7);
+  if ( v10 + ((HvlpFlags >> 8) & 0xF) + 5 > 0xE || (HvlEnlightenments & 0x80u) == 0 || v13 && v12 + 1 > 0xC )
   {
-    HvlpSlowFlushListTbEx(v13, a2, v12, v10, v11, a7, v9);
+    HvlpSlowFlushListTbEx(v14, a2, v13, v11, v12, a7, v10);
   }
   else
   {
-    HvlpFastFlushListTbEx((__int64 *)v13, a2, v12, v10, v11, a7, v9);
+    HvlpFastFlushListTbEx((__int64 *)v14, a2, v13, v11, v12, a7, v10);
   }
 }

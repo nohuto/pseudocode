@@ -7,15 +7,15 @@
  *     EditionDoPointerDPITransforms
  */
 
-__int64 (*__fastcall ApiSetEditionDoPointerDPITransforms(_OWORD *a1, __int64 a2, __int64 a3))(void)
+__int64 (*__fastcall ApiSetEditionDoPointerDPITransforms(_OWORD *a1))(void)
 {
   __int64 (*result)(void); // rax
+  __int128 v3; // xmm1
+  __int128 v4; // xmm0
+  __int128 v5; // xmm1
+  __int128 v6; // xmm0
   __int128 v7; // xmm1
-  __int128 v8; // xmm0
-  __int128 v9; // xmm1
-  __int128 v10; // xmm0
-  __int128 v11; // xmm1
-  _OWORD v12[7]; // [rsp+20h] [rbp-78h] BYREF
+  _OWORD v8[7]; // [rsp+20h] [rbp-78h] BYREF
 
   result = qword_1C028E9F0;
   if ( qword_1C028E9F0 )
@@ -23,19 +23,19 @@ __int64 (*__fastcall ApiSetEditionDoPointerDPITransforms(_OWORD *a1, __int64 a2,
     result = (__int64 (*)(void))qword_1C028E9F0();
     if ( (int)result >= 0 )
     {
-      v7 = a1[1];
-      v12[0] = *a1;
-      v12[2] = a1[2];
-      v8 = a1[4];
-      v12[1] = v7;
-      v9 = a1[3];
-      v12[4] = v8;
-      v10 = a1[6];
-      v12[3] = v9;
-      v11 = a1[5];
-      v12[6] = v10;
-      v12[5] = v11;
-      return (__int64 (*)(void))EditionDoPointerDPITransforms(v12, a2, a3);
+      v3 = a1[1];
+      v8[0] = *a1;
+      v8[2] = a1[2];
+      v4 = a1[4];
+      v8[1] = v3;
+      v5 = a1[3];
+      v8[4] = v4;
+      v6 = a1[6];
+      v8[3] = v5;
+      v7 = a1[5];
+      v8[6] = v6;
+      v8[5] = v7;
+      return (__int64 (*)(void))EditionDoPointerDPITransforms(v8);
     }
   }
   return result;

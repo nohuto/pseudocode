@@ -118,7 +118,7 @@ LABEL_54:
   v14 = *(_QWORD *)(v9 + 184);
   if ( v14 )
   {
-    v21 = KeAbPreAcquire(v14, 0LL, 0LL);
+    v21 = KeAbPreAcquire(v14, 0LL);
     v10 = (ULONG_PTR)v21;
     v15 = v13;
     if ( v21 )
@@ -134,7 +134,7 @@ LABEL_54:
   KeWaitForSingleObject((PVOID)(v9 + 24), WrPageIn, 0, 0, 0LL);
   if ( v10 )
   {
-    KeAbPreAcquire(*(_QWORD *)(v9 + 184), v10, 0LL);
+    KeAbPreAcquire(*(_QWORD *)(v9 + 184), v10);
     KeAbPostReleaseEx(*(_QWORD *)(v9 + 184), v10);
   }
   MiFreeInPageSupportBlock((PSLIST_ENTRY)(v9 - 32));

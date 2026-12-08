@@ -19,16 +19,16 @@
  *     <none>
  */
 
-__int64 __fastcall MNIsUAHMenu(struct tagMENU *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall MNIsUAHMenu(struct tagMENU *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  unsigned int v6; // edx
+  unsigned int v4; // edx
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  v6 = 0;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v4 = 0;
   if ( *(int *)(UserSessionState + 65344) >= 0 )
   {
     return (*(_DWORD *)(*((_QWORD *)a1 + 5) + 40LL) & 0x800) != 0;
   }
-  return v6;
+  return v4;
 }

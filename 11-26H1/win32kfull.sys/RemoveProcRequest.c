@@ -28,12 +28,12 @@ void __fastcall RemoveProcRequest(
     {
       if ( v9 == 1 )
       {
-        DerefExcludeRequest(a2, a4, 0LL);
+        DerefExcludeRequest(a2, a4, 0);
       }
     }
     else
     {
-      DerefPageOnlyRequest(a2, a1[103], 0LL);
+      DerefPageOnlyRequest(a2, a1[103], 0);
     }
   }
   else

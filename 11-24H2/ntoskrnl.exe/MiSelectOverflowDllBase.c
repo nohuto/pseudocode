@@ -55,7 +55,7 @@ __int64 __fastcall MiSelectOverflowDllBase(__int64 a1, unsigned __int64 a2)
     CurrentThread = KeGetCurrentThread();
     v12 = v7 + v9;
     --CurrentThread->SpecialApcDisable;
-    v13 = KeAbPreAcquire((__int64)&qword_140E2D7A8, 0LL, 0LL);
+    v13 = KeAbPreAcquire((__int64)&qword_140E2D7A8, 0LL);
     v14 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2D7A8, 0LL);
     v15 = v13;
     if ( v14 )

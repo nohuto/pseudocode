@@ -91,9 +91,7 @@ void __fastcall MiInitializeNewPfns(
     {
       v12 = (__int64)a6;
       v39 = **a6;
-      v13 = MiSwizzleInvalidPte(
-              (16 * ((*a6)[4] & 0x3E | 0x40)) | ((((_QWORD)*a6 - qword_140E37F50) << 9) + 4096) & 0x3FFFFFFFFFF000LL,
-              0x3FFFFFFFFFF000LL);
+      v13 = MiSwizzleInvalidPte((16 * ((*a6)[4] & 0x3E | 0x40)) | ((((_QWORD)*a6 - qword_140E37F50) << 9) + 4096) & 0x3FFFFFFFFFF000LL);
       v33 = v13;
       a5 = *(_BYTE *)(v14 + 34) & 7;
       if ( a5 == 2 && (unsigned int)MiDetermineNewPfnHeatState(0, 1u, 0LL) )

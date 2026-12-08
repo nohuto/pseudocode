@@ -79,7 +79,7 @@ __int64 __fastcall ObCreateObjectEx(
         char a1,
         _DWORD *a2,
         volatile void *a3,
-        unsigned __int8 a4,
+        char a4,
         int a5,
         int a6,
         int a7,
@@ -88,7 +88,7 @@ __int64 __fastcall ObCreateObjectEx(
         _BYTE *a10)
 {
   struct _KPRCB *CurrentPrcb; // rbx
-  unsigned __int8 v12; // r13
+  char v12; // r13
   _GENERAL_LOOKASIDE *P; // rsi
   _DWORD *v15; // r15
   __int64 v16; // rdi

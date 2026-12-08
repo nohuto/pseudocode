@@ -85,7 +85,7 @@ __int64 __fastcall input_l(FILE *Stream, unsigned __int8 *a2, __int64 a3, __int6
   v6 = 0;
   if ( !a2 || !Stream )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
   v7 = *a2;

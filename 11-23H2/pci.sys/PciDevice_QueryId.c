@@ -19,14 +19,14 @@ NTSTATUS __fastcall PciDevice_QueryId(__int64 a1, __int64 a2, __int64 a3)
   PVOID Pool2; // rax
   PVOID v9; // rbx
   int v10; // r8d
-  SIZE_T NumberOfBytes[2]; // [rsp+20h] [rbp-228h] BYREF
+  unsigned int NumberOfBytes[4]; // [rsp+20h] [rbp-228h] BYREF
   wchar_t Src[256]; // [rsp+30h] [rbp-218h] BYREF
 
-  LODWORD(NumberOfBytes[0]) = 512;
+  NumberOfBytes[0] = 512;
   v4 = *(_DWORD *)(a2 + 8);
   if ( v4 == 1 )
   {
-    result = PciQueryHardwareIDs(a3, Src, NumberOfBytes, a3, NumberOfBytes[0]);
+    result = PciQueryHardwareIDs(a3, Src, NumberOfBytes);
   }
   else if ( v4 )
   {
@@ -56,7 +56,7 @@ LABEL_11:
     return result;
   }
   v7 = NumberOfBytes[0];
-  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, LODWORD(NumberOfBytes[0]), 'BicP');
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, NumberOfBytes[0], 'BicP');
   v9 = Pool2;
   if ( !Pool2 )
   {

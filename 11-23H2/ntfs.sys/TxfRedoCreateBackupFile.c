@@ -73,7 +73,7 @@ void __fastcall TxfRedoCreateBackupFile(_LIST_ENTRY *a1, __int64 a2, __int64 a3,
   v38 = 0LL;
   if ( *(_DWORD *)(a3 + 64) < 0x68u )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   ExAcquireFastMutex((PFAST_MUTEX)(v7[3] + 472));
   v32 = (__int64 *)(a3 + 80);

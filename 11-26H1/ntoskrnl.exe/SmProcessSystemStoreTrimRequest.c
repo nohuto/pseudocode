@@ -68,7 +68,7 @@ __int64 __fastcall SmProcessSystemStoreTrimRequest(char *Source, SIZE_T Length, 
     }
     if ( v15[0] )
     {
-      v6 = PsReferencePartitionByHandle(v15[0], 2u, a3, 'RTmS', &v16);
+      v6 = PsReferencePartitionByHandle(v15[0], 2, a3, 'RTmS', &v16);
       if ( v6 < 0 )
       {
         goto LABEL_8;

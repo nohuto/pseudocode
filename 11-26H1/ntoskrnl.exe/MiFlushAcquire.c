@@ -35,8 +35,8 @@ __int64 __fastcall MiFlushAcquire(__int64 a1, __int64 *a2, __int64 *a3)
   {
     if ( a2 )
     {
-      MiReferenceSubsection(a2, 0LL);
-      MiReferenceSubsection(a3, 0LL);
+      MiReferenceSubsection(a2, 0);
+      MiReferenceSubsection(a3, 0);
     }
     ++*(_QWORD *)(a1 + 40);
     if ( v8 == 17 )

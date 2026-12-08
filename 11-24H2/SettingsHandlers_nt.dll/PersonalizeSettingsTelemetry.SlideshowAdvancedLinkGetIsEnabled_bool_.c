@@ -11,23 +11,22 @@
 char __fastcall PersonalizeSettingsTelemetry::SlideshowAdvancedLinkGetIsEnabled<bool>(char *a1)
 {
   const struct _tlgProvider_t *v2; // rax
-  __int64 v3; // r8
-  __int64 v4; // r9
-  char v6; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v3; // r9
+  char v5; // [rsp+48h] [rbp+10h] BYREF
 
   v2 = PersonalizeSettingsLogging::Provider();
   if ( *(_DWORD *)v2 > 5u )
   {
-    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x200000000000LL, v3, v2);
+    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x200000000000LL);
     if ( (_BYTE)v2 )
     {
-      v6 = *a1;
+      v5 = *a1;
       LOBYTE(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>>(
-                     v4,
+                     v3,
                      byte_1803A5A84,
                      0LL,
-                     v4,
-                     (__int64)&v6);
+                     v3,
+                     (__int64)&v5);
     }
   }
   return (char)v2;

@@ -17,8 +17,6 @@ void __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int6
   _QWORD *v3; // rdi
   _QWORD *v6; // rcx
   void *v7; // rbx
-  __int64 v8; // rdx
-  __int64 v9; // r8
 
   v3 = (_QWORD *)a3;
   if ( !*(_BYTE *)(a3 + 25) )
@@ -32,10 +30,7 @@ void __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int6
       v6 = v3;
       v7 = v3;
       v3 = (_QWORD *)*v3;
-      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-        (_QWORD **)v6 + 5,
-        v8,
-        v9);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)v6 + 5);
       std::_Deallocate<16>(v7, (struct std::nothrow_t *)0x30);
     }
     while ( !*((_BYTE *)v3 + 25) );

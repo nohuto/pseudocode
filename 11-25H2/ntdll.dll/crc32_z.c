@@ -64,7 +64,7 @@ __int64 __fastcall crc32_z(unsigned int a1, __int64 a2, unsigned __int64 a3)
     if ( x86_cpu_enable_avx512 && a3 >= 0x100 )
     {
       v29 = a3 & 0xFFFFFFFFFFFFFFC0uLL;
-      v5 = ~(unsigned int)crc32_avx512_simd_(a2, a3 & 0xFFFFFFFFFFFFFFC0uLL, ~a1, ~a1);
+      v5 = ~(unsigned int)crc32_avx512_simd_(a2, a3 & 0xFFFFFFFFFFFFFFC0uLL, ~a1);
       v3 = v31 - v29;
       if ( !v3 )
       {
@@ -77,7 +77,7 @@ __int64 __fastcall crc32_z(unsigned int a1, __int64 a2, unsigned __int64 a3)
       goto LABEL_4;
     }
     v26 = v3 & 0xFFFFFFFFFFFFFFF0uLL;
-    v5 = ~(unsigned int)crc32_sse42_simd_(v4, v3 & 0xFFFFFFFFFFFFFFF0uLL, ~v5, ~v5);
+    v5 = ~(unsigned int)crc32_sse42_simd_(v4, v3 & 0xFFFFFFFFFFFFFFF0uLL, ~v5);
     v3 = v28 - v26;
     if ( v3 )
     {

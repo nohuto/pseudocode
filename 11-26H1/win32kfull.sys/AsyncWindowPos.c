@@ -70,7 +70,7 @@ void __fastcall AsyncWindowPos(struct tagSMWP *a1)
           }
           v11 += 21;
         }
-        if ( !(unsigned int)PostEventMessageEx((struct tagTHREADINFO *)v4, v4[58], 3LL, 0LL, 0, v9, (__int64)v4, 0LL) )
+        if ( !(unsigned int)PostEventMessageEx((struct tagTHREADINFO *)v4, v4[58], 3u, 0LL, 0, v9, (__int64)v4, 0LL) )
         {
           Win32FreePool(v10);
         }

@@ -197,183 +197,181 @@ __int64 StorPortExtendedFunction(unsigned int a1, __int64 a2, ...)
   unsigned __int64 v89; // rsi
   __int64 v90; // rbx
   __int64 v91; // rax
-  __int64 v92; // r8
-  ULONG v93; // esi
-  ULONG v94; // ebx
-  unsigned int v95; // edi
-  unsigned int v96; // r12d
-  void *v97; // r13
-  KIRQL v98; // r8
-  __int64 v99; // rdx
-  unsigned int v100; // ecx
-  _MDL *v101; // rdi
-  _QWORD *v102; // rbx
-  _DWORD *v103; // rsi
-  char *v104; // rdi
-  _MDL *v105; // rbx
-  __int64 *v106; // rax
-  _DEVICE_OBJECT *v107; // rcx
-  __int64 v108; // rdi
-  unsigned int v109; // esi
-  __int64 v110; // rbx
-  _MDL *v111; // rcx
-  int v112; // eax
+  ULONG v92; // esi
+  ULONG v93; // ebx
+  unsigned int v94; // edi
+  unsigned int v95; // r12d
+  void *v96; // r13
+  KIRQL v97; // r8
+  __int64 v98; // rdx
+  unsigned int v99; // ecx
+  _MDL *v100; // rdi
+  _QWORD *v101; // rbx
+  _DWORD *v102; // rsi
+  char *v103; // rdi
+  _MDL *v104; // rbx
+  __int64 *v105; // rax
+  _DEVICE_OBJECT *v106; // rcx
+  __int64 v107; // rdi
+  unsigned int v108; // esi
+  __int64 v109; // rbx
+  _MDL *v110; // rcx
+  int v111; // eax
+  PLIST_ENTRY *v112; // rbx
   PLIST_ENTRY *v113; // rbx
   PLIST_ENTRY *v114; // rbx
-  PLIST_ENTRY *v115; // rbx
-  _MDL *v116; // rbx
-  PHYSICAL_ADDRESS v117; // rbx
+  _MDL *v115; // rbx
+  PHYSICAL_ADDRESS v116; // rbx
   __int64 AssociatedXrb; // rax
-  int *v119; // rbx
-  _MDL *v120; // rdi
-  unsigned int v121; // eax
-  int *v122; // rcx
-  int v123; // r9d
-  unsigned int v124; // esi
-  unsigned int v125; // eax
+  int *v118; // rbx
+  _MDL *v119; // rdi
+  unsigned int v120; // eax
+  int *v121; // rcx
+  int v122; // r9d
+  unsigned int v123; // esi
+  unsigned int v124; // eax
+  int v125; // ebx
   int v126; // ebx
-  int v127; // ebx
-  unsigned int v128; // edi
-  PHYSICAL_ADDRESS *v129; // rdx
-  HANDLE v130; // r8
-  _MDL *v131; // r12
-  PHYSICAL_ADDRESS v132; // rbx
-  PHYSICAL_ADDRESS v133; // rdi
-  PHYSICAL_ADDRESS v134; // rsi
-  unsigned int v135; // eax
-  unsigned int v136; // r13d
-  _MDL *v137; // rdi
-  PHYSICAL_ADDRESS v138; // rsi
-  MEMORY_CACHING_TYPE v139; // r12d
-  __int64 v140; // rbx
-  PEX_TIMER *v141; // rbx
+  unsigned int v127; // edi
+  PHYSICAL_ADDRESS *v128; // rdx
+  HANDLE v129; // r8
+  _MDL *v130; // r12
+  PHYSICAL_ADDRESS v131; // rbx
+  PHYSICAL_ADDRESS v132; // rdi
+  PHYSICAL_ADDRESS v133; // rsi
+  unsigned int v134; // eax
+  unsigned int v135; // r13d
+  _MDL *v136; // rdi
+  PHYSICAL_ADDRESS v137; // rsi
+  MEMORY_CACHING_TYPE v138; // r12d
+  __int64 v139; // rbx
+  PEX_TIMER *v140; // rbx
   PEX_TIMER Timer; // rax
+  BOOLEAN *v142; // rbx
   BOOLEAN *v143; // rbx
-  BOOLEAN *v144; // rbx
-  BOOLEAN v145; // al
+  BOOLEAN v144; // al
+  BOOLEAN *v145; // rbx
   BOOLEAN *v146; // rbx
-  BOOLEAN *v147; // rbx
-  bool *v148; // rbx
-  int v149; // eax
-  LARGE_INTEGER *v150; // rbx
-  _MDL *v151; // rdi
-  BOOLEAN v152; // si
-  _KEVENT *v153; // rbx
-  const void *v154; // rdi
-  unsigned int v155; // ebx
-  int *v156; // rcx
-  __int64 v157; // rdi
-  _MDL *v158; // rbx
-  int v159; // eax
-  int *v160; // rdx
-  _MDL *v161; // r14
-  unsigned int v162; // r12d
-  int v163; // r8d
-  unsigned __int8 v164; // r9
-  unsigned int v165; // r13d
-  __int64 v166; // rbx
-  int v167; // esi
-  unsigned int *v168; // rdi
-  _KDPC_WATCHDOG_INFORMATION *v169; // rdi
-  KIRQL v170; // bl
-  NTSTATUS v171; // edi
+  bool *v147; // rbx
+  int v148; // eax
+  LARGE_INTEGER *v149; // rbx
+  _MDL *v150; // rdi
+  BOOLEAN v151; // si
+  _KEVENT *v152; // rbx
+  const void *v153; // rdi
+  unsigned int v154; // ebx
+  int *v155; // rcx
+  __int64 v156; // rdi
+  _MDL *v157; // rbx
+  int v158; // eax
+  int *v159; // rdx
+  _MDL *v160; // r14
+  unsigned int v161; // r12d
+  int v162; // r8d
+  unsigned __int8 v163; // r9
+  unsigned int v164; // r13d
+  __int64 v165; // rbx
+  int v166; // esi
+  unsigned int *v167; // rdi
+  _KDPC_WATCHDOG_INFORMATION *v168; // rdi
+  KIRQL v169; // bl
+  NTSTATUS v170; // edi
   NTSTATUS DpcWatchdogInformation; // eax
-  unsigned int v173; // ebx
-  char v174; // di
-  int v175; // eax
-  _MDL *v176; // rbx
-  KSTART_ROUTINE *v177; // rbx
-  void *v178; // r14
-  int *v179; // rdi
-  HANDLE *v180; // rsi
-  unsigned int v181; // r8d
-  NTSTATUS v182; // ebx
-  HANDLE v183; // rcx
-  NTSTATUS v184; // ebx
-  _MDL *v185; // rdi
-  unsigned int v186; // ebx
-  NTSTATUS v187; // edi
-  _GROUP_AFFINITY *v188; // rbx
-  _GROUP_AFFINITY *v189; // rdi
-  _GROUP_AFFINITY *v190; // rbx
-  int v191; // eax
-  _MDL *v192; // rbx
-  __int64 v193; // rdi
-  unsigned int v194; // esi
-  PHYSICAL_ADDRESS v195; // r12
-  unsigned int *v196; // rbx
-  ULONG v197; // r12d
-  unsigned __int64 v198; // r14
-  unsigned int *v199; // rbx
-  __int64 v200; // rdi
-  __int64 *v201; // rsi
-  __int64 v202; // rax
-  unsigned int v203; // ebx
-  __int64 v204; // r8
-  _MDL *v205; // rdi
-  unsigned int v206; // esi
-  unsigned int v207; // r14d
-  _QWORD *v208; // r15
-  __int64 v209; // r12
-  __int64 v210; // r13
-  __int64 v211; // rax
-  __int64 v212; // rbx
-  _MDL *v213; // rbx
-  __int64 v214; // rdi
-  ULONG_PTR v215; // r12
-  unsigned int v216; // r15d
-  unsigned int v217; // r14d
-  __int64 *v218; // rsi
-  __int64 v219; // rdi
-  unsigned int *v220; // rbx
-  __int64 v221; // r13
-  __int64 v222; // rbx
-  int v223; // edi
-  unsigned __int8 v224; // si
-  PVOID **v225; // rbx
-  unsigned int v226; // edi
-  PHYSICAL_ADDRESS v227; // rbx
-  __int64 v228; // rax
-  unsigned int v229; // edi
-  int v230; // ebx
-  _QWORD *v231; // rdi
-  _MDL *v232; // rbx
+  unsigned int v172; // ebx
+  char v173; // di
+  int v174; // eax
+  _MDL *v175; // rbx
+  KSTART_ROUTINE *v176; // rbx
+  void *v177; // r14
+  int *v178; // rdi
+  HANDLE *v179; // rsi
+  unsigned int v180; // r8d
+  NTSTATUS v181; // ebx
+  HANDLE v182; // rcx
+  NTSTATUS v183; // ebx
+  _MDL *v184; // rdi
+  unsigned int v185; // ebx
+  NTSTATUS v186; // edi
+  _GROUP_AFFINITY *v187; // rbx
+  _GROUP_AFFINITY *v188; // rdi
+  _GROUP_AFFINITY *v189; // rbx
+  int v190; // eax
+  _MDL *v191; // rbx
+  __int64 v192; // rdi
+  unsigned int v193; // esi
+  PHYSICAL_ADDRESS v194; // r12
+  unsigned int *v195; // rbx
+  ULONG v196; // r12d
+  unsigned __int64 v197; // r14
+  unsigned int *v198; // rbx
+  __int64 v199; // rdi
+  __int64 *v200; // rsi
+  __int64 v201; // rax
+  unsigned int v202; // ebx
+  _MDL *v203; // rdi
+  unsigned int v204; // esi
+  unsigned int v205; // r14d
+  _QWORD *v206; // r15
+  __int64 v207; // r12
+  __int64 v208; // r13
+  __int64 v209; // rax
+  __int64 v210; // rbx
+  _MDL *v211; // rbx
+  __int64 v212; // rdi
+  ULONG_PTR v213; // r12
+  unsigned int v214; // r15d
+  unsigned int v215; // r14d
+  __int64 *v216; // rsi
+  __int64 v217; // rdi
+  unsigned int *v218; // rbx
+  __int64 v219; // r13
+  __int64 v220; // rbx
+  int v221; // edi
+  unsigned __int8 v222; // si
+  PVOID **v223; // rbx
+  unsigned int v224; // edi
+  PHYSICAL_ADDRESS v225; // rbx
+  __int64 v226; // rax
+  unsigned int v227; // edi
+  int v228; // ebx
+  _QWORD *v229; // rdi
+  _MDL *v230; // rbx
   ULONG Protect[2]; // [rsp+20h] [rbp-79h]
-  int *v234; // [rsp+50h] [rbp-49h] BYREF
+  int *v232; // [rsp+50h] [rbp-49h] BYREF
   _PROCESSOR_NUMBER ProcNumber; // [rsp+58h] [rbp-41h] BYREF
-  int *v236; // [rsp+60h] [rbp-39h] BYREF
+  int *v234; // [rsp+60h] [rbp-39h] BYREF
   SIZE_T OutBufferSize; // [rsp+68h] [rbp-31h] BYREF
-  PHYSICAL_ADDRESS *v238; // [rsp+70h] [rbp-29h] BYREF
+  PHYSICAL_ADDRESS *v236; // [rsp+70h] [rbp-29h] BYREF
   HANDLE ThreadHandle; // [rsp+78h] [rbp-21h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+80h] [rbp-19h] BYREF
-  _MDL *v243; // [rsp+110h] [rbp+77h] BYREF
+  _MDL *v241; // [rsp+110h] [rbp+77h] BYREF
   va_list va; // [rsp+110h] [rbp+77h]
-  PHYSICAL_ADDRESS v245; // [rsp+118h] [rbp+7Fh]
-  PHYSICAL_ADDRESS v246; // [rsp+120h] [rbp+87h]
-  PHYSICAL_ADDRESS v247; // [rsp+128h] [rbp+8Fh]
-  PHYSICAL_ADDRESS v248; // [rsp+130h] [rbp+97h]
+  PHYSICAL_ADDRESS v243; // [rsp+118h] [rbp+7Fh]
+  PHYSICAL_ADDRESS v244; // [rsp+120h] [rbp+87h]
+  PHYSICAL_ADDRESS v245; // [rsp+128h] [rbp+8Fh]
+  PHYSICAL_ADDRESS v246; // [rsp+130h] [rbp+97h]
   PHYSICAL_ADDRESS PreferredNode; // [rsp+138h] [rbp+9Fh]
-  PHYSICAL_ADDRESS *v250; // [rsp+140h] [rbp+A7h]
-  void *v251; // [rsp+148h] [rbp+AFh]
-  unsigned int *v252; // [rsp+150h] [rbp+B7h]
+  PHYSICAL_ADDRESS *v248; // [rsp+140h] [rbp+A7h]
+  void *v249; // [rsp+148h] [rbp+AFh]
+  unsigned int *v250; // [rsp+150h] [rbp+B7h]
   va_list va1; // [rsp+158h] [rbp+BFh] BYREF
 
   va_start(va1, a2);
   va_start(va, a2);
-  v243 = va_arg(va1, _MDL *);
-  v2 = v243;
+  v241 = va_arg(va1, _MDL *);
+  v2 = v241;
+  v243.QuadPart = va_arg(va1, _QWORD);
+  v244.QuadPart = va_arg(va1, _QWORD);
   v245.QuadPart = va_arg(va1, _QWORD);
   v246.QuadPart = va_arg(va1, _QWORD);
-  v247.QuadPart = va_arg(va1, _QWORD);
-  v248.QuadPart = va_arg(va1, _QWORD);
   PreferredNode.QuadPart = va_arg(va1, _QWORD);
-  v250 = va_arg(va1, PHYSICAL_ADDRESS *);
-  v251 = va_arg(va1, void *);
-  v252 = va_arg(va1, unsigned int *);
+  v248 = va_arg(va1, PHYSICAL_ADDRESS *);
+  v249 = va_arg(va1, void *);
+  v250 = va_arg(va1, unsigned int *);
   v4 = a2;
   OutBufferSize = 0LL;
+  v232 = 0LL;
   v234 = 0LL;
-  v236 = 0LL;
   Pool = -1056964606;
   v6 = 0LL;
   v7 = 0LL;
@@ -396,7 +394,7 @@ LABEL_5:
     && WPP_GLOBAL_Control->Level >= 4u )
   {
     WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x52u, (__int64)&WPP_9421f46af58431e573987b12f13e52f0_Traceguids, a1);
-    v6 = v236;
+    v6 = v234;
     v4 = a2;
   }
   if ( !StorpControl )
@@ -406,10 +404,10 @@ LABEL_5:
   if ( !v4 )
   {
 LABEL_17:
-    if ( StorpControl && v234 )
+    if ( StorpControl && v232 )
     {
-      ExtensionExtendedFuncPre((__int64)&dword_1401751E8, a1, (__int64)v234, (__int64)va);
-      v6 = v236;
+      ExtensionExtendedFuncPre((__int64)&dword_1401751E8, a1, (__int64)v232, (__int64)va);
+      v6 = v234;
       v4 = a2;
       OutBufferSize = 0LL;
     }
@@ -418,51 +416,51 @@ LABEL_20:
     switch ( a1 )
     {
       case 0u:
-        Pool = StorpAllocatePool(v4, (unsigned int)v243, v245.LowPart, (PHYSICAL_ADDRESS)v246.QuadPart);
+        Pool = StorpAllocatePool(v4, (unsigned int)v241, v243.LowPart, (PHYSICAL_ADDRESS)v244.QuadPart);
         goto LABEL_814;
       case 1u:
-        Pool = StorpFreePool(v4, v243);
+        Pool = StorpFreePool(v4, v241);
         goto LABEL_814;
       case 2u:
-        Pool = StorpAllocateMdl(v4, v243, v245.LowPart, (PMDL *)v246.QuadPart);
+        Pool = StorpAllocateMdl(v4, v241, v243.LowPart, (PMDL *)v244.QuadPart);
         goto LABEL_814;
       case 3u:
-        Pool = StorpFreeMdl(v4, v243);
+        Pool = StorpFreeMdl(v4, v241);
         goto LABEL_814;
       case 4u:
-        Pool = StorpBuildMdlForNonPagedPool(v4, v243);
+        Pool = StorpBuildMdlForNonPagedPool(v4, v241);
         goto LABEL_814;
       case 5u:
-        Pool = StorpGetSystemAddress(v4, (__int64)v243, 0, (PHYSICAL_ADDRESS)v245.QuadPart);
+        Pool = StorpGetSystemAddress(v4, (__int64)v241, 0, (PHYSICAL_ADDRESS)v243.QuadPart);
         goto LABEL_814;
       case 6u:
-        Pool = StorpGetOriginalMdl(v4, (__int64)v243, 0, (PHYSICAL_ADDRESS)v245.QuadPart);
+        Pool = StorpGetOriginalMdl(v4, (__int64)v241, 0, (PHYSICAL_ADDRESS)v243.QuadPart);
         goto LABEL_814;
       case 7u:
-        Pool = StorpCompleteServiceIrp(v4, (__int64)v243);
+        Pool = StorpCompleteServiceIrp(v4, (__int64)v241);
         goto LABEL_814;
       case 8u:
-        Pool = StorpGetDeviceObjects(v4, v243, (PHYSICAL_ADDRESS)v245.QuadPart, (PHYSICAL_ADDRESS)v246.QuadPart);
+        Pool = StorpGetDeviceObjects(v4, v241, (PHYSICAL_ADDRESS)v243.QuadPart, (PHYSICAL_ADDRESS)v244.QuadPart);
         goto LABEL_814;
       case 9u:
         Pool = StorBuildScatterGatherListProxy(v4, (__int64)va);
         goto LABEL_814;
       case 0xAu:
-        Pool = StorpPutScatterGatherList(v4, (__int64)v243, v245.QuadPart);
+        Pool = StorpPutScatterGatherList(v4, (__int64)v241, v243.QuadPart);
         goto LABEL_814;
       case 0xBu:
-        Pool = StorpAcquireMSISpinLock(v4, (unsigned int)v243, (PHYSICAL_ADDRESS)v245.QuadPart);
+        Pool = StorpAcquireMSISpinLock(v4, (unsigned int)v241, (PHYSICAL_ADDRESS)v243.QuadPart);
         goto LABEL_814;
       case 0xCu:
-        Pool = StorpReleaseMSISpinLock(v4, (unsigned int)v243, v245.LowPart);
+        Pool = StorpReleaseMSISpinLock(v4, (unsigned int)v241, v243.LowPart);
         goto LABEL_814;
       case 0xDu:
-        Pool = StorpGetMSIInfo(v4, (unsigned int)v243, v245.QuadPart);
+        Pool = StorpGetMSIInfo(v4, (unsigned int)v241, v243.QuadPart);
         goto LABEL_814;
       case 0xEu:
-        v11 = (char)v243;
-        QuadPart = (int *)v245.QuadPart;
-        if ( v234 )
+        v11 = (char)v241;
+        QuadPart = (int *)v243.QuadPart;
+        if ( v232 )
         {
           goto LABEL_41;
         }
@@ -470,16 +468,16 @@ LABEL_20:
         {
           goto LABEL_40;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        if ( v234 )
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        if ( v232 )
         {
 LABEL_41:
-          Pool = RaidInitializePerfOpts((__int64)v234, v11, (__int64)QuadPart);
+          Pool = RaidInitializePerfOpts((__int64)v232, v11, (__int64)QuadPart);
         }
         else
         {
-          v6 = v236;
-          if ( !v236 )
+          v6 = v234;
+          if ( !v234 )
           {
             goto LABEL_39;
           }
@@ -488,9 +486,9 @@ LABEL_40:
         }
         goto LABEL_814;
       case 0xFu:
-        v15 = v243;
-        v16 = (_DWORD *)v245.QuadPart;
-        if ( v234 )
+        v15 = v241;
+        v16 = (_DWORD *)v243.QuadPart;
+        if ( v232 )
         {
           goto LABEL_54;
         }
@@ -498,16 +496,16 @@ LABEL_40:
         {
           goto LABEL_53;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        if ( v234 )
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        if ( v232 )
         {
 LABEL_54:
-          Pool = RaidGetStartIoPerfParams((__int64)v234, (__int64)v15, v16);
+          Pool = RaidGetStartIoPerfParams((__int64)v232, (__int64)v15, v16);
         }
         else
         {
-          v6 = v236;
-          if ( v236 )
+          v6 = v234;
+          if ( v234 )
           {
 LABEL_53:
             Pool = RaidGetStartIoPerfParams((__int64)v6, (__int64)v15, v16);
@@ -519,12 +517,12 @@ LABEL_53:
         }
         goto LABEL_814;
       case 0x10u:
-        Pool = StorpLogSystemEvent(v4, (__int64)v243, (PHYSICAL_ADDRESS)v245.QuadPart);
+        Pool = StorpLogSystemEvent(v4, (__int64)v241, (PHYSICAL_ADDRESS)v243.QuadPart);
         goto LABEL_814;
       case 0x11u:
-        if ( v243 )
+        if ( v241 )
         {
-          KeGetCurrentProcessorNumberEx((PPROCESSOR_NUMBER)v243);
+          KeGetCurrentProcessorNumberEx((PPROCESSOR_NUMBER)v241);
           Pool = 0;
         }
         else
@@ -533,8 +531,8 @@ LABEL_53:
         }
         goto LABEL_814;
       case 0x12u:
-        v19 = v243;
-        if ( v243 )
+        v19 = v241;
+        if ( v241 )
         {
           LOWORD(v19->Next) = KeQueryActiveGroupCount();
           Pool = 0;
@@ -545,9 +543,9 @@ LABEL_53:
         }
         goto LABEL_814;
       case 0x13u:
-        v17 = (KAFFINITY *)v245.QuadPart;
-        v18 = (unsigned __int16)v243;
-        if ( v245.QuadPart )
+        v17 = (KAFFINITY *)v243.QuadPart;
+        v18 = (unsigned __int16)v241;
+        if ( v243.QuadPart )
         {
           if ( v18 <= KeQueryActiveGroupCount() )
           {
@@ -565,14 +563,14 @@ LABEL_53:
         }
         goto LABEL_814;
       case 0x14u:
-        Pool = StorpGetActiveNodeCount(v4, v243);
+        Pool = StorpGetActiveNodeCount(v4, v241);
         goto LABEL_814;
       case 0x15u:
-        if ( v245.QuadPart )
+        if ( v243.QuadPart )
         {
-          if ( (unsigned int)v243 <= 0xFFFF )
+          if ( (unsigned int)v241 <= 0xFFFF )
           {
-            KeQueryNodeActiveAffinity((USHORT)v243, (PGROUP_AFFINITY)v245.QuadPart, 0LL);
+            KeQueryNodeActiveAffinity((USHORT)v241, (PGROUP_AFFINITY)v243.QuadPart, 0LL);
             Pool = 0;
           }
           else
@@ -586,8 +584,8 @@ LABEL_53:
         }
         goto LABEL_814;
       case 0x16u:
-        v20 = v243;
-        if ( v243 )
+        v20 = v241;
+        if ( v241 )
         {
           LODWORD(v20->Next) = KeQueryHighestNodeNumber();
           Pool = 0;
@@ -599,10 +597,10 @@ LABEL_53:
         goto LABEL_814;
       case 0x17u:
         LogicalProcessorRelationship = KeQueryLogicalProcessorRelationship(
-                                         (PPROCESSOR_NUMBER)v243,
-                                         (LOGICAL_PROCESSOR_RELATIONSHIP)v245.LowPart,
-                                         (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX)v246.QuadPart,
-                                         (PULONG)v247.QuadPart);
+                                         (PPROCESSOR_NUMBER)v241,
+                                         (LOGICAL_PROCESSOR_RELATIONSHIP)v243.LowPart,
+                                         (PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX)v244.QuadPart,
+                                         (PULONG)v245.QuadPart);
         if ( LogicalProcessorRelationship != -1073741820 )
         {
           if ( LogicalProcessorRelationship == -1073741811 )
@@ -615,20 +613,20 @@ LABEL_53:
         goto LABEL_814;
       case 0x18u:
         v28 = 4;
-        v29 = v250;
-        if ( v248.LowPart != 1 )
+        v29 = v248;
+        if ( v246.LowPart != 1 )
         {
           v28 = 516;
-          if ( v248.LowPart == 2 )
+          if ( v246.LowPart == 2 )
           {
             v28 = 1028;
           }
         }
         ContiguousNodeMemory = MmAllocateContiguousNodeMemory(
-                                 (SIZE_T)v243,
+                                 (SIZE_T)v241,
+                                 v243,
+                                 v244,
                                  v245,
-                                 v246,
-                                 v247,
                                  v28,
                                  PreferredNode.LowPart);
         v29->QuadPart = (__int64)ContiguousNodeMemory;
@@ -639,80 +637,80 @@ LABEL_53:
         }
         goto LABEL_814;
       case 0x19u:
-        MmFreeContiguousMemorySpecifyCache(v243, v245.QuadPart, (MEMORY_CACHING_TYPE)v246.LowPart);
+        MmFreeContiguousMemorySpecifyCache(v241, v243.QuadPart, (MEMORY_CACHING_TYPE)v244.LowPart);
         Pool = 0;
         goto LABEL_814;
       case 0x1Au:
-        Pool = StorPortpSetPowerSettingNotificationGuids(v4, (unsigned int)v243, v245.QuadPart);
+        Pool = StorPortpSetPowerSettingNotificationGuids(v4, (unsigned int)v241, v243.QuadPart);
         goto LABEL_814;
       case 0x1Bu:
         Pool = StorPortpInvokeAcpiMethod(
                  v4,
-                 (__int64)v243,
+                 (__int64)v241,
+                 v243.LowPart,
+                 (void *)v244.QuadPart,
                  v245.LowPart,
-                 (void *)v246.QuadPart,
-                 v247.LowPart,
-                 (LARGE_INTEGER *)v248.QuadPart,
+                 (LARGE_INTEGER *)v246.QuadPart,
                  PreferredNode.LowPart,
-                 v250);
+                 v248);
         goto LABEL_814;
       case 0x1Cu:
-        Pool = StorpGetRequestInfo(v4, (__int64)v243, (__int16 *)v245.QuadPart);
+        Pool = StorpGetRequestInfo(v4, (__int64)v241, (__int16 *)v243.QuadPart);
         goto LABEL_814;
       case 0x1Du:
-        Pool = StorpInitializeWorkItem(v4, v243);
+        Pool = StorpInitializeWorkItem(v4, v241);
         goto LABEL_814;
       case 0x1Eu:
         p_ProcNumber = 0LL;
         goto LABEL_132;
       case 0x1Fu:
-        Pool = StorpFreeWorkItem(v4, (__int64)v243);
+        Pool = StorpFreeWorkItem(v4, (__int64)v241);
         goto LABEL_814;
       case 0x20u:
-        Pool = StorpInitializeTimer(v4, (int ***)v243);
+        Pool = StorpInitializeTimer(v4, (int ***)v241);
         goto LABEL_814;
       case 0x21u:
-        Pool = StorpRequestTimer(v4, (__int64)v243, v245.QuadPart, v246.QuadPart, v247.QuadPart, v248.QuadPart);
+        Pool = StorpRequestTimer(v4, (__int64)v241, v243.QuadPart, v244.QuadPart, v245.QuadPart, v246.QuadPart);
         goto LABEL_814;
       case 0x22u:
-        Pool = StorpFreeTimer(v4, (__int64)v243);
+        Pool = StorpFreeTimer(v4, (__int64)v241);
         goto LABEL_814;
       case 0x23u:
-        InitializeSListHead((PSLIST_HEADER)v243);
+        InitializeSListHead((PSLIST_HEADER)v241);
         Pool = 0;
         goto LABEL_814;
       case 0x24u:
-        v33 = (PSLIST_ENTRY *)v245.QuadPart;
-        *v33 = ExpInterlockedFlushSList((PSLIST_HEADER)v243);
+        v33 = (PSLIST_ENTRY *)v243.QuadPart;
+        *v33 = ExpInterlockedFlushSList((PSLIST_HEADER)v241);
         Pool = 0;
         goto LABEL_814;
       case 0x25u:
-        v34 = (PSLIST_ENTRY *)v245.QuadPart;
-        *v34 = ExpInterlockedPopEntrySList((PSLIST_HEADER)v243);
+        v34 = (PSLIST_ENTRY *)v243.QuadPart;
+        *v34 = ExpInterlockedPopEntrySList((PSLIST_HEADER)v241);
         Pool = 0;
         goto LABEL_814;
       case 0x26u:
-        v35 = (PSLIST_ENTRY *)v246.QuadPart;
-        *v35 = ExpInterlockedPushEntrySList((PSLIST_HEADER)v243, (PSLIST_ENTRY)v245.QuadPart);
+        v35 = (PSLIST_ENTRY *)v244.QuadPart;
+        *v35 = ExpInterlockedPushEntrySList((PSLIST_HEADER)v241, (PSLIST_ENTRY)v243.QuadPart);
         Pool = 0;
         goto LABEL_814;
       case 0x27u:
-        v36 = (USHORT *)v245.QuadPart;
-        *v36 = ExQueryDepthSList((PSLIST_HEADER)v243);
+        v36 = (USHORT *)v243.QuadPart;
+        *v36 = ExQueryDepthSList((PSLIST_HEADER)v241);
         Pool = 0;
         goto LABEL_814;
       case 0x28u:
-        if ( !v243 || !v245.QuadPart )
+        if ( !v241 || !v243.QuadPart )
         {
           goto LABEL_39;
         }
-        if ( BYTE2(v243->Next) == 40 )
+        if ( BYTE2(v241->Next) == 40 )
         {
-          StartVa = (_IRP *)v243[1].StartVa;
+          StartVa = (_IRP *)v241[1].StartVa;
         }
         else
         {
-          Next = v243[1].Next;
+          Next = v241[1].Next;
           if ( !Next || LODWORD(Next->Next) != 523124044 )
           {
             goto LABEL_110;
@@ -721,19 +719,19 @@ LABEL_53:
         }
         if ( StartVa )
         {
-          Pool = (IoGetActivityIdIrp(StartVa, (LPGUID)v245.QuadPart) >> 31) & 0xC1000001;
+          Pool = (IoGetActivityIdIrp(StartVa, (LPGUID)v243.QuadPart) >> 31) & 0xC1000001;
           goto LABEL_814;
         }
 LABEL_110:
         Pool = -1056964607;
-        if ( EtwActivityIdControl(3u, (LPGUID)v245.QuadPart) >= 0 )
+        if ( EtwActivityIdControl(3u, (LPGUID)v243.QuadPart) >= 0 )
         {
           Pool = 0;
         }
         goto LABEL_814;
       case 0x29u:
-        v37 = v243;
-        if ( v234 )
+        v37 = v241;
+        if ( v232 )
         {
           goto LABEL_122;
         }
@@ -741,18 +739,18 @@ LABEL_110:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_122:
         if ( v6 )
         {
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           goto LABEL_39;
         }
-        v38 = v234[14];
+        v38 = v232[14];
         if ( v38 == -1 )
         {
           Pool = -1056964599;
@@ -768,27 +766,27 @@ LABEL_122:
         LOBYTE(v37->MdlFlags) = -1;
         goto LABEL_814;
       case 0x2Au:
-        Pool = StorpGetOriginalMdl(v4, (__int64)v243, 1, (PHYSICAL_ADDRESS)v245.QuadPart);
+        Pool = StorpGetOriginalMdl(v4, (__int64)v241, 1, (PHYSICAL_ADDRESS)v243.QuadPart);
         goto LABEL_814;
       case 0x2Bu:
-        Pool = StorpGetSystemAddress(v4, (__int64)v243, 1, (PHYSICAL_ADDRESS)v245.QuadPart);
+        Pool = StorpGetSystemAddress(v4, (__int64)v241, 1, (PHYSICAL_ADDRESS)v243.QuadPart);
         goto LABEL_814;
       case 0x2Cu:
-        Pool = StorpGetDataInSgList(v4, (__int64)v243, (PHYSICAL_ADDRESS)v245.QuadPart);
+        Pool = StorpGetDataInSgList(v4, (__int64)v241, (PHYSICAL_ADDRESS)v243.QuadPart);
         goto LABEL_814;
       case 0x2Eu:
-        Pool = StorpSetUnitAttributes(v4, (__int64)v243, v245.LowPart);
+        Pool = StorpSetUnitAttributes(v4, (__int64)v241, v243.LowPart);
         goto LABEL_814;
       case 0x2Fu:
-        v40 = (LARGE_INTEGER *)v245.QuadPart;
-        v41 = (LARGE_INTEGER *)v243;
-        if ( !v245.QuadPart )
+        v40 = (LARGE_INTEGER *)v243.QuadPart;
+        v41 = (LARGE_INTEGER *)v241;
+        if ( !v243.QuadPart )
         {
           goto LABEL_39;
         }
-        if ( v243 )
+        if ( v241 )
         {
-          v243->Next = (_MDL *)1;
+          v241->Next = (_MDL *)1;
         }
         if ( UseQPCTime )
         {
@@ -801,9 +799,9 @@ LABEL_122:
         Pool = 0;
         goto LABEL_814;
       case 0x30u:
-        v42 = v243;
-        v43 = (int *)v245.QuadPart;
-        v44 = (_BYTE *)v246.QuadPart;
+        v42 = v241;
+        v43 = (int *)v243.QuadPart;
+        v44 = (_BYTE *)v244.QuadPart;
         if ( KeGetCurrentIrql() )
         {
           Pool = -1056964600;
@@ -818,13 +816,13 @@ LABEL_122:
         }
         goto LABEL_814;
       case 0x31u:
-        v45 = v243;
+        v45 = v241;
         Pool = 0;
         v46 = 0;
-        v47 = v245;
-        LowPart = v246.LowPart;
-        ProcNumber = (_PROCESSOR_NUMBER)v247.LowPart;
-        if ( v234 )
+        v47 = v243;
+        LowPart = v244.LowPart;
+        ProcNumber = (_PROCESSOR_NUMBER)v245.LowPart;
+        if ( v232 )
         {
           goto LABEL_157;
         }
@@ -832,8 +830,8 @@ LABEL_122:
         {
           goto LABEL_158;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_157:
         if ( v6 )
         {
@@ -876,7 +874,7 @@ LABEL_168:
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           Pool = -1056964602;
           goto LABEL_814;
@@ -894,7 +892,7 @@ LABEL_168:
           ProcNumber = 0;
           ProcNumber.Group = v45->Size;
           ProcNumber.Number = v45->MdlFlags;
-          Unit = RaidAdapterFindUnit((__int64)v234, *(_DWORD *)&ProcNumber);
+          Unit = RaidAdapterFindUnit((__int64)v232, *(_DWORD *)&ProcNumber);
           v52 = (__int64)Unit;
           if ( !Unit )
           {
@@ -931,15 +929,15 @@ LABEL_168:
         {
           goto LABEL_814;
         }
-        if ( *((_QWORD *)v234 + 620) && (v46 & 0x100800) == 0 )
+        if ( *((_QWORD *)v232 + 620) && (v46 & 0x100800) == 0 )
         {
-          if ( CurrentIrql == 2 || (*((_BYTE *)v234 + 107) & 6) != 0 )
+          if ( CurrentIrql == 2 || (*((_BYTE *)v232 + 107) & 6) != 0 )
           {
-            v54 = RaidAdapterPoFxActivateComponentFromMiniport((__int64)v234, LowPart, 2u);
+            v54 = RaidAdapterPoFxActivateComponentFromMiniport((__int64)v232, LowPart, 2u);
           }
           else
           {
-            v54 = RaidAdapterPoFxActivateComponentFromMiniport((__int64)v234, LowPart, 0);
+            v54 = RaidAdapterPoFxActivateComponentFromMiniport((__int64)v232, LowPart, 0);
           }
 LABEL_189:
           Pool = v54;
@@ -953,11 +951,11 @@ LABEL_645:
         Pool = -1056964601;
         goto LABEL_814;
       case 0x32u:
-        v55 = v243;
-        v56 = v245;
-        v57 = v246.LowPart;
-        v58 = v247.LowPart;
-        if ( v234 )
+        v55 = v241;
+        v56 = v243;
+        v57 = v244.LowPart;
+        v58 = v245.LowPart;
+        if ( v232 )
         {
           goto LABEL_201;
         }
@@ -965,8 +963,8 @@ LABEL_645:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_201:
         if ( v6 )
         {
@@ -1004,7 +1002,7 @@ LABEL_209:
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           Pool = -1056964602;
           goto LABEL_814;
@@ -1022,7 +1020,7 @@ LABEL_209:
           ProcNumber = 0;
           ProcNumber.Group = v55->Size;
           ProcNumber.Number = v55->MdlFlags;
-          v59 = RaidAdapterFindUnit((__int64)v234, *(_DWORD *)&ProcNumber);
+          v59 = RaidAdapterFindUnit((__int64)v232, *(_DWORD *)&ProcNumber);
           if ( !v59 )
           {
             goto LABEL_39;
@@ -1046,11 +1044,11 @@ LABEL_209:
         {
           goto LABEL_814;
         }
-        if ( *((_QWORD *)v234 + 620) )
+        if ( *((_QWORD *)v232 + 620) )
         {
           if ( KeGetCurrentIrql() <= 2u )
           {
-            Pool = RaidAdapterPoFxIdleComponentFromMiniport((__int64)v234, v57);
+            Pool = RaidAdapterPoFxIdleComponentFromMiniport((__int64)v232, v57);
           }
           else
           {
@@ -1062,10 +1060,10 @@ LABEL_209:
         }
         goto LABEL_645;
       case 0x33u:
-        v60 = v243;
-        v61 = v245.LowPart;
-        v62 = v246.QuadPart;
-        if ( v234 )
+        v60 = v241;
+        v61 = v243.LowPart;
+        v62 = v244.QuadPart;
+        if ( v232 )
         {
           goto LABEL_232;
         }
@@ -1073,8 +1071,8 @@ LABEL_209:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_232:
         if ( v6 )
         {
@@ -1085,7 +1083,7 @@ LABEL_232:
           Pool = -1056964600;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           Pool = -1056964602;
           goto LABEL_814;
@@ -1104,7 +1102,7 @@ LABEL_232:
           ProcNumber = (_PROCESSOR_NUMBER)LOBYTE(v60->Size);
           HIBYTE(ProcNumber.Group) = HIBYTE(v60->Size);
           ProcNumber.Number = v60->MdlFlags;
-          v63 = RaidAdapterFindUnit((__int64)v234, *(_DWORD *)&ProcNumber);
+          v63 = RaidAdapterFindUnit((__int64)v232, *(_DWORD *)&ProcNumber);
           v64 = v63;
           if ( !v63 )
           {
@@ -1132,7 +1130,7 @@ LABEL_232:
           Pool = 0;
           goto LABEL_814;
         }
-        v67 = *((_QWORD *)v234 + 620);
+        v67 = *((_QWORD *)v232 + 620);
         if ( !v67 )
         {
           goto LABEL_645;
@@ -1146,10 +1144,10 @@ LABEL_232:
         }
         goto LABEL_39;
       case 0x34u:
-        v69 = v243;
-        v70 = v245.LowPart;
-        v71 = v246.QuadPart;
-        if ( v234 )
+        v69 = v241;
+        v70 = v243.LowPart;
+        v71 = v244.QuadPart;
+        if ( v232 )
         {
           goto LABEL_257;
         }
@@ -1157,8 +1155,8 @@ LABEL_232:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_257:
         if ( v6 )
         {
@@ -1169,7 +1167,7 @@ LABEL_257:
           Pool = -1056964600;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           Pool = -1056964602;
           goto LABEL_814;
@@ -1188,7 +1186,7 @@ LABEL_257:
           ProcNumber = (_PROCESSOR_NUMBER)LOBYTE(v69->Size);
           HIBYTE(ProcNumber.Group) = HIBYTE(v69->Size);
           ProcNumber.Number = v69->MdlFlags;
-          v72 = RaidAdapterFindUnit((__int64)v234, *(_DWORD *)&ProcNumber);
+          v72 = RaidAdapterFindUnit((__int64)v232, *(_DWORD *)&ProcNumber);
           v64 = v72;
           if ( !v72 )
           {
@@ -1220,7 +1218,7 @@ LABEL_246:
           Pool = 0;
           goto LABEL_814;
         }
-        v75 = *((_QWORD *)v234 + 620);
+        v75 = *((_QWORD *)v232 + 620);
         if ( !v75 )
         {
           goto LABEL_645;
@@ -1234,14 +1232,14 @@ LABEL_246:
         }
         goto LABEL_39;
       case 0x35u:
-        v77 = v243;
-        v78 = (const GUID *)v245.QuadPart;
-        v79 = (void *)v246.QuadPart;
-        v80 = v247;
-        v81 = (void *)v248.QuadPart;
-        BytesReturned = (ULONG_PTR *)&v250->QuadPart;
+        v77 = v241;
+        v78 = (const GUID *)v243.QuadPart;
+        v79 = (void *)v244.QuadPart;
+        v80 = v245;
+        v81 = (void *)v246.QuadPart;
+        BytesReturned = (ULONG_PTR *)&v248->QuadPart;
         OutBufferSize = PreferredNode.QuadPart;
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_280;
         }
@@ -1249,8 +1247,8 @@ LABEL_246:
         {
           goto LABEL_158;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_280:
         if ( v6 )
         {
@@ -1266,7 +1264,7 @@ LABEL_280:
           Pool = -1056964600;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           Pool = -1056964602;
           goto LABEL_814;
@@ -1284,7 +1282,7 @@ LABEL_280:
           ProcNumber = 0;
           ProcNumber.Group = v77->Size;
           ProcNumber.Number = v77->MdlFlags;
-          v83 = RaidAdapterFindUnit((__int64)v234, *(_DWORD *)&ProcNumber);
+          v83 = RaidAdapterFindUnit((__int64)v232, *(_DWORD *)&ProcNumber);
           v64 = v83;
           if ( !v83 )
           {
@@ -1311,7 +1309,7 @@ LABEL_247:
             Pool = 0;
             goto LABEL_814;
           }
-          v85 = (POHANDLE *)*((_QWORD *)v234 + 620);
+          v85 = (POHANDLE *)*((_QWORD *)v232 + 620);
           if ( v85 )
           {
             v86 = PoFxPowerControl(*v85, v78, v79, v80.QuadPart, v81, OutBufferSize, BytesReturned);
@@ -1321,13 +1319,13 @@ LABEL_247:
         }
         goto LABEL_645;
       case 0x36u:
-        Pool = StorpFlushDataBufferMdl(v4, (__int64)v243);
+        Pool = StorpFlushDataBufferMdl(v4, (__int64)v241);
         goto LABEL_814;
       case 0x37u:
-        v101 = v243;
-        v102 = (_QWORD *)v245.QuadPart;
-        v103 = (_DWORD *)v246.QuadPart;
-        if ( v234 )
+        v100 = v241;
+        v101 = (_QWORD *)v243.QuadPart;
+        v102 = (_DWORD *)v244.QuadPart;
+        if ( v232 )
         {
           goto LABEL_359;
         }
@@ -1335,60 +1333,60 @@ LABEL_247:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_359:
         if ( v6 )
         {
           goto LABEL_814;
         }
-        if ( !v103 || !v234 )
+        if ( !v102 || !v232 )
         {
           goto LABEL_39;
         }
         Pool = 0;
-        *v103 = 0;
-        if ( !v101 )
+        *v102 = 0;
+        if ( !v100 )
         {
           goto LABEL_367;
         }
-        if ( LOWORD(v101->Next) != 1 || HIDWORD(v101->Next) < 4 )
+        if ( LOWORD(v100->Next) != 1 || HIDWORD(v100->Next) < 4 )
         {
           goto LABEL_39;
         }
-        ProcNumber = (_PROCESSOR_NUMBER)LOBYTE(v101->Size);
-        HIBYTE(ProcNumber.Group) = HIBYTE(v101->Size);
-        ProcNumber.Number = v101->MdlFlags;
+        ProcNumber = (_PROCESSOR_NUMBER)LOBYTE(v100->Size);
+        HIBYTE(ProcNumber.Group) = HIBYTE(v100->Size);
+        ProcNumber.Number = v100->MdlFlags;
         Pool = -1056964602;
-        if ( !RaidAdapterFindUnit((__int64)v234, *(_DWORD *)&ProcNumber) )
+        if ( !RaidAdapterFindUnit((__int64)v232, *(_DWORD *)&ProcNumber) )
         {
           goto LABEL_814;
         }
         Pool = 0;
 LABEL_367:
-        if ( *v102 == 0x481F895FDCAF9C10LL && v102[1] == 0x3356F5D2CED492A4LL )
+        if ( *v101 == 0x481F895FDCAF9C10LL && v101[1] == 0x3356F5D2CED492A4LL )
         {
-          *v103 = (unsigned __int8)g_InWinPE;
+          *v102 = (unsigned __int8)g_InWinPE;
           goto LABEL_814;
         }
-        if ( *v102 == 0x444B2B37D52CE820LL && v102[1] == 0x7BD091E5920033A6LL )
+        if ( *v101 == 0x444B2B37D52CE820LL && v101[1] == 0x7BD091E5920033A6LL )
         {
-          *v103 = 1;
+          *v102 = 1;
           goto LABEL_814;
         }
-        if ( *v102 != 0x48E8F89B2B9443ACLL || v102[1] != 0x5AFD6EC9B62C92B2LL )
+        if ( *v101 != 0x48E8F89B2B9443ACLL || v101[1] != 0x5AFD6EC9B62C92B2LL )
         {
           goto LABEL_158;
         }
-        *v103 = ExIsSoftBoot();
+        *v102 = ExIsSoftBoot();
         goto LABEL_814;
       case 0x38u:
-        v21 = (ULONG *)v245.QuadPart;
-        if ( !v243 || !v245.QuadPart )
+        v21 = (ULONG *)v243.QuadPart;
+        if ( !v241 || !v243.QuadPart )
         {
           goto LABEL_39;
         }
-        ProcessorIndexFromNumber = KeGetProcessorIndexFromNumber((PPROCESSOR_NUMBER)v243);
+        ProcessorIndexFromNumber = KeGetProcessorIndexFromNumber((PPROCESSOR_NUMBER)v241);
         *v21 = ProcessorIndexFromNumber;
         v23 = 0;
         if ( ProcessorIndexFromNumber == -1 )
@@ -1398,13 +1396,13 @@ LABEL_367:
         Pool = v23;
         goto LABEL_814;
       case 0x39u:
-        v87 = v245.LowPart;
-        if ( v243 )
+        v87 = v243.LowPart;
+        if ( v241 )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_305;
         }
@@ -1412,14 +1410,14 @@ LABEL_367:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_305:
         if ( v6 )
         {
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           goto LABEL_39;
         }
@@ -1428,12 +1426,12 @@ LABEL_305:
           Pool = 0;
           goto LABEL_814;
         }
-        if ( !*((_QWORD *)v234 + 620) || *((char *)v234 + 107) < 0 )
+        if ( !*((_QWORD *)v232 + 620) || *((char *)v232 + 107) < 0 )
         {
           goto LABEL_523;
         }
         LOBYTE(v2) = 1;
-        RaidAdapterPoFxSetDeviceIdleTimeout((__int64)v234, v87, (__int64)v2, 0);
+        RaidAdapterPoFxSetDeviceIdleTimeout((__int64)v232, v87, (__int64)v2, 0);
         if ( !StorEtwLoggingEnabled || (byte_140176522 & 0x10) == 0 )
         {
           goto LABEL_494;
@@ -1442,10 +1440,10 @@ LABEL_305:
           (__int64)&StorPortEventProvider_Context,
           &EventAdapterIdleTimeoutSet,
           0LL,
-          **((_QWORD **)v234 + 620),
-          v234[14],
+          **((_QWORD **)v232 + 620),
+          v232[14],
           v87,
-          v234[1244]);
+          v232[1244]);
         Pool = 0;
         goto LABEL_814;
       case 0x3Au:
@@ -1453,9 +1451,9 @@ LABEL_305:
       case 0x3Cu:
         goto LABEL_814;
       case 0x3Du:
-        if ( v243 )
+        if ( v241 )
         {
-          LOBYTE(v243->Next) = g_OSisUpgrade;
+          LOBYTE(v241->Next) = g_OSisUpgrade;
           Pool = 0;
         }
         else
@@ -1470,12 +1468,12 @@ LABEL_305:
         Pool = StorAdapterDeviceRegistryKeyProxy(v4, 0, (__int64)va);
         goto LABEL_814;
       case 0x40u:
-        if ( !v234 && !v6 )
+        if ( !v232 && !v6 )
         {
-          RaidpPortGetAdapter(v4, &v234, &v236);
-          v6 = v236;
+          RaidpPortGetAdapter(v4, &v232, &v234);
+          v6 = v234;
         }
-        if ( (unsigned int)v243 >= 0x15 )
+        if ( (unsigned int)v241 >= 0x15 )
         {
           goto LABEL_39;
         }
@@ -1486,31 +1484,31 @@ LABEL_305:
             goto LABEL_523;
           }
           Pool = 0;
-          *((_QWORD *)v6 + 18) = *((_QWORD *)v6 + 18) & 0xFFFFFFFFFFFFFFFEuLL | ((_DWORD)v243 == 20);
+          *((_QWORD *)v6 + 18) = *((_QWORD *)v6 + 18) & 0xFFFFFFFFFFFFFFFEuLL | ((_DWORD)v241 == 20);
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           goto LABEL_39;
         }
-        if ( (v234[156] & 2) != 0 )
+        if ( (v232[156] & 2) != 0 )
         {
-          v234[1069] = (int)v243;
+          v232[1069] = (int)v241;
           Pool = 0;
           goto LABEL_814;
         }
         goto LABEL_523;
       case 0x41u:
-        v88 = v245.LowPart;
-        v89 = v246.QuadPart;
-        ProcNumber = (_PROCESSOR_NUMBER)v247.LowPart;
-        v90 = v248.QuadPart;
-        if ( v243 )
+        v88 = v243.LowPart;
+        v89 = v244.QuadPart;
+        ProcNumber = (_PROCESSOR_NUMBER)v245.LowPart;
+        v90 = v246.QuadPart;
+        if ( v241 )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_319;
         }
@@ -1518,14 +1516,14 @@ LABEL_305:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_319:
         if ( v6 )
         {
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           Pool = -1056964602;
           goto LABEL_814;
@@ -1535,14 +1533,14 @@ LABEL_319:
           Pool = 0;
           goto LABEL_814;
         }
-        v91 = *((_QWORD *)v234 + 620);
+        v91 = *((_QWORD *)v232 + 620);
         if ( !v91 || *(_BYTE *)(v91 + 28) )
         {
           goto LABEL_523;
         }
         Pool = 0;
         LogicalProcessorRelationship = RaidRegisterPerfStates(
-                                         *((void **)v234 + 1),
+                                         *((void **)v232 + 1),
                                          v88,
                                          v89,
                                          (unsigned int *)&ProcNumber.Group,
@@ -1553,32 +1551,32 @@ LABEL_319:
         {
           goto LABEL_692;
         }
-        if ( RaidAdapterCacheOperationalPowerRange(*((_QWORD *)v234 + 620), *(_DWORD *)&ProcNumber, v90) )
+        if ( RaidAdapterCacheOperationalPowerRange(*((_QWORD *)v232 + 620), *(_DWORD *)&ProcNumber, v90) )
         {
-          *(_QWORD *)(*((_QWORD *)v234 + 620) + 48LL) = -1LL;
-          *(_QWORD *)(*((_QWORD *)v234 + 620) + 56LL) = -1LL;
-          *(_QWORD *)(*((_QWORD *)v234 + 620) + 64LL) = -1LL;
+          *(_QWORD *)(*((_QWORD *)v232 + 620) + 48LL) = -1LL;
+          *(_QWORD *)(*((_QWORD *)v232 + 620) + 56LL) = -1LL;
+          *(_QWORD *)(*((_QWORD *)v232 + 620) + 64LL) = -1LL;
         }
-        *(_BYTE *)(*((_QWORD *)v234 + 620) + 28LL) = ProcNumber.Group;
-        StorpLogRegisterAdapterPerfStates((__int64)v234, v90, v92);
+        *(_BYTE *)(*((_QWORD *)v232 + 620) + 28LL) = ProcNumber.Group;
+        StorpLogRegisterAdapterPerfStates((__int64)v232, v90);
         goto LABEL_814;
       case 0x42u:
-        v93 = v245.LowPart;
-        v94 = v246.LowPart;
-        v95 = v247.LowPart;
-        v96 = v248.LowPart;
-        v97 = (void *)PreferredNode.QuadPart;
-        if ( v243 )
+        v92 = v243.LowPart;
+        v93 = v244.LowPart;
+        v94 = v245.LowPart;
+        v95 = v246.LowPart;
+        v96 = (void *)PreferredNode.QuadPart;
+        if ( v241 )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( v246.LowPart )
+        if ( v244.LowPart )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_337;
         }
@@ -1586,10 +1584,10 @@ LABEL_319:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_337:
-        if ( v6 || !v234 )
+        if ( v6 || !v232 )
         {
           goto LABEL_814;
         }
@@ -1598,35 +1596,35 @@ LABEL_337:
           Pool = 0;
           goto LABEL_814;
         }
-        if ( !*((_QWORD *)v234 + 620) )
+        if ( !*((_QWORD *)v232 + 620) )
         {
           goto LABEL_523;
         }
-        v98 = KeGetCurrentIrql();
-        v99 = *((_QWORD *)v234 + 620);
-        v100 = *(unsigned __int8 *)(v99 + 28);
-        if ( !(_BYTE)v100 || v95 >= v100 )
+        v97 = KeGetCurrentIrql();
+        v98 = *((_QWORD *)v232 + 620);
+        v99 = *(unsigned __int8 *)(v98 + 28);
+        if ( !(_BYTE)v99 || v94 >= v99 )
         {
           goto LABEL_39;
         }
-        if ( _interlockedbittestandset((volatile signed __int32 *)(v99 + 120), 0) )
+        if ( _interlockedbittestandset((volatile signed __int32 *)(v98 + 120), 0) )
         {
           Pool = -1056964599;
         }
         else
         {
-          *(_DWORD *)(*((_QWORD *)v234 + 620) + 128LL) = v95;
-          if ( v98 >= 2u )
+          *(_DWORD *)(*((_QWORD *)v232 + 620) + 128LL) = v94;
+          if ( v97 >= 2u )
           {
-            v94 = 2;
+            v93 = 2;
           }
-          *(_DWORD *)(*((_QWORD *)v234 + 620) + 136LL) = v96;
+          *(_DWORD *)(*((_QWORD *)v232 + 620) + 136LL) = v95;
           PoFxIssueComponentPerfStateChange(
-            **((POHANDLE **)v234 + 620),
-            v94,
+            **((POHANDLE **)v232 + 620),
             v93,
-            (PPO_FX_PERF_STATE_CHANGE)(*((_QWORD *)v234 + 620) + 128LL),
-            v97);
+            v92,
+            (PPO_FX_PERF_STATE_CHANGE)(*((_QWORD *)v232 + 620) + 128LL),
+            v96);
           Pool = 0;
         }
         goto LABEL_814;
@@ -1636,101 +1634,101 @@ LABEL_337:
           Pool = -1056964600;
           goto LABEL_814;
         }
-        v104 = (char *)v245.QuadPart;
+        v103 = (char *)v243.QuadPart;
         Pool = -1056964602;
-        v105 = v243;
-        if ( !v245.QuadPart )
+        v104 = v241;
+        if ( !v243.QuadPart )
         {
           goto LABEL_814;
         }
-        *(_BYTE *)v245.QuadPart = 0;
-        if ( v234 )
+        *(_BYTE *)v243.QuadPart = 0;
+        if ( v232 )
         {
           goto LABEL_385;
         }
-        if ( v236 )
+        if ( v234 )
         {
           goto LABEL_158;
         }
-        RaidpPortGetAdapter(a2, &v234, &v236);
+        RaidpPortGetAdapter(a2, &v232, &v234);
 LABEL_385:
-        if ( v236 )
+        if ( v234 )
         {
           Pool = -1056964606;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           goto LABEL_814;
         }
-        if ( v105 )
+        if ( v104 )
         {
-          if ( LOWORD(v105->Next) != 1 )
+          if ( LOWORD(v104->Next) != 1 )
           {
             goto LABEL_814;
           }
-          if ( HIDWORD(v105->Next) < 4 )
+          if ( HIDWORD(v104->Next) < 4 )
           {
             goto LABEL_814;
           }
           ProcNumber = 0;
-          ProcNumber.Group = v105->Size;
-          ProcNumber.Number = v105->MdlFlags;
-          v106 = RaidAdapterFindUnit((__int64)v234, *(_DWORD *)&ProcNumber);
-          if ( !v106 )
+          ProcNumber.Group = v104->Size;
+          ProcNumber.Number = v104->MdlFlags;
+          v105 = RaidAdapterFindUnit((__int64)v232, *(_DWORD *)&ProcNumber);
+          if ( !v105 )
           {
             goto LABEL_814;
           }
         }
         else
         {
-          v106 = (__int64 *)v234;
+          v105 = (__int64 *)v232;
         }
-        v107 = (_DEVICE_OBJECT *)v106[1];
-        if ( !v107 )
+        v106 = (_DEVICE_OBJECT *)v105[1];
+        if ( !v106 )
         {
           goto LABEL_814;
         }
         Pool = 0;
         OutBufferSize = 0LL;
-        LogicalProcessorRelationship = RaidGetD3ColdInterface(v107, &OutBufferSize);
+        LogicalProcessorRelationship = RaidGetD3ColdInterface(v106, &OutBufferSize);
         if ( LogicalProcessorRelationship >= 0 )
         {
-          *v104 = RaidGetD3ColdCapability(OutBufferSize);
+          *v103 = RaidGetD3ColdCapability(OutBufferSize);
           goto LABEL_814;
         }
         goto LABEL_692;
       case 0x44u:
-        v13 = v243;
-        v14 = v245.QuadPart;
-        if ( !v234 && !v6 )
+        v13 = v241;
+        v14 = v243.QuadPart;
+        if ( !v232 && !v6 )
         {
-          RaidpPortGetAdapter(v4, &v234, &v236);
+          RaidpPortGetAdapter(v4, &v232, &v234);
         }
-        if ( v13 || !v234 )
+        if ( v13 || !v232 )
         {
           goto LABEL_645;
         }
-        Pool = RaidInitializeRpmb((__int64)v234, v14);
+        Pool = RaidInitializeRpmb((__int64)v232, v14);
         goto LABEL_814;
       case 0x45u:
         Pool = StorpAllocateHostMemoryBuffer(
                  v4,
-                 (__int64)v243,
-                 v245.QuadPart,
-                 v246.QuadPart,
-                 v247.LowPart,
-                 v248,
+                 (__int64)v241,
+                 v243.QuadPart,
+                 v244.QuadPart,
+                 v245.LowPart,
+                 v246,
                  PreferredNode,
-                 (__int64)v250,
-                 (__int64)v251,
-                 v252);
+                 (__int64)v248,
+                 (__int64)v249,
+                 v250);
         goto LABEL_814;
       case 0x46u:
         Pool = StorpFreeHostMemoryBuffer(v4);
         goto LABEL_814;
       case 0x47u:
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_413;
         }
@@ -1738,52 +1736,52 @@ LABEL_385:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_413:
         if ( v6 )
         {
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( !*((_BYTE *)v234 + 580) )
+        if ( !*((_BYTE *)v232 + 580) )
         {
           Pool = -1056964601;
           goto LABEL_814;
         }
-        v108 = v245.QuadPart;
-        v109 = v246.LowPart;
-        if ( !v243 || !v245.QuadPart )
+        v107 = v243.QuadPart;
+        v108 = v244.LowPart;
+        if ( !v241 || !v243.QuadPart )
         {
           goto LABEL_39;
         }
-        if ( BYTE2(v243->Next) == 40 )
+        if ( BYTE2(v241->Next) == 40 )
         {
-          v110 = (__int64)v243[1].StartVa;
+          v109 = (__int64)v241[1].StartVa;
         }
         else
         {
-          v111 = v243[1].Next;
-          if ( !v111 || LODWORD(v111->Next) != 523124044 )
+          v110 = v241[1].Next;
+          if ( !v110 || LODWORD(v110->Next) != 523124044 )
           {
             goto LABEL_39;
           }
-          v110 = (__int64)v111[3].StartVa;
+          v109 = (__int64)v110[3].StartVa;
         }
-        if ( !v110 )
+        if ( !v109 )
         {
           goto LABEL_39;
         }
         if ( KeGetCurrentIrql() <= 2u )
         {
-          if ( v109 )
+          if ( v108 )
           {
-            v112 = IoPropagateIrpExtension(v110, v108, v109);
-            Pool = RaidNtStatusToStorStatus(v112);
+            v111 = IoPropagateIrpExtension(v109, v107, v108);
+            Pool = RaidNtStatusToStorStatus(v111);
           }
           else
           {
@@ -1796,54 +1794,54 @@ LABEL_413:
         }
         goto LABEL_814;
       case 0x48u:
-        v113 = (PLIST_ENTRY *)v246.QuadPart;
-        *v113 = ExInterlockedInsertHeadList((PLIST_ENTRY)v243, (PLIST_ENTRY)v245.QuadPart, (PKSPIN_LOCK)v247.QuadPart);
+        v112 = (PLIST_ENTRY *)v244.QuadPart;
+        *v112 = ExInterlockedInsertHeadList((PLIST_ENTRY)v241, (PLIST_ENTRY)v243.QuadPart, (PKSPIN_LOCK)v245.QuadPart);
         Pool = 0;
         goto LABEL_814;
       case 0x49u:
-        v114 = (PLIST_ENTRY *)v246.QuadPart;
-        *v114 = ExInterlockedInsertTailList((PLIST_ENTRY)v243, (PLIST_ENTRY)v245.QuadPart, (PKSPIN_LOCK)v247.QuadPart);
+        v113 = (PLIST_ENTRY *)v244.QuadPart;
+        *v113 = ExInterlockedInsertTailList((PLIST_ENTRY)v241, (PLIST_ENTRY)v243.QuadPart, (PKSPIN_LOCK)v245.QuadPart);
         Pool = 0;
         goto LABEL_814;
       case 0x4Au:
-        v115 = (PLIST_ENTRY *)v245.QuadPart;
-        *v115 = ExInterlockedRemoveHeadList((PLIST_ENTRY)v243, (PKSPIN_LOCK)v246.QuadPart);
+        v114 = (PLIST_ENTRY *)v243.QuadPart;
+        *v114 = ExInterlockedRemoveHeadList((PLIST_ENTRY)v241, (PKSPIN_LOCK)v244.QuadPart);
         Pool = 0;
         goto LABEL_814;
       case 0x4Bu:
-        KeInitializeSpinLock((PKSPIN_LOCK)v243);
+        KeInitializeSpinLock((PKSPIN_LOCK)v241);
         Pool = 0;
         goto LABEL_814;
       case 0x4Cu:
         Pool = StorpGetPfns(
                  v4,
-                 (__int64)v243,
+                 (__int64)v241,
+                 (PHYSICAL_ADDRESS)v243.QuadPart,
+                 (PHYSICAL_ADDRESS)v244.QuadPart,
                  (PHYSICAL_ADDRESS)v245.QuadPart,
-                 (PHYSICAL_ADDRESS)v246.QuadPart,
-                 (PHYSICAL_ADDRESS)v247.QuadPart,
-                 (PHYSICAL_ADDRESS)v248.QuadPart);
+                 (PHYSICAL_ADDRESS)v246.QuadPart);
         goto LABEL_814;
       case 0x4Du:
-        v116 = v243;
-        if ( !v243 )
+        v115 = v241;
+        if ( !v241 )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_440;
         }
         if ( !v6 )
         {
-          RaidpPortGetAdapter(v4, &v234, &v236);
-          v6 = v236;
+          RaidpPortGetAdapter(v4, &v232, &v234);
+          v6 = v234;
 LABEL_440:
           if ( !v6 )
           {
-            if ( v234 )
+            if ( v232 )
             {
-              Pool = RaidInitializeCryptoEngine((__int64)v234, (__int64)v116);
+              Pool = RaidInitializeCryptoEngine((__int64)v232, (__int64)v115);
             }
             else
             {
@@ -1853,82 +1851,82 @@ LABEL_440:
         }
         goto LABEL_814;
       case 0x4Eu:
-        v117 = v245;
-        if ( !v243 || !v245.QuadPart )
+        v116 = v243;
+        if ( !v241 || !v243.QuadPart )
         {
           goto LABEL_39;
         }
-        AssociatedXrb = RaidGetAssociatedXrb((__int64)v243);
+        AssociatedXrb = RaidGetAssociatedXrb((__int64)v241);
         Pool = 0;
-        *(_DWORD *)v117.QuadPart = **(_DWORD **)(AssociatedXrb + 792);
-        *(_DWORD *)(v117.QuadPart + 4) = *(_DWORD *)(*(_QWORD *)(AssociatedXrb + 792) + 4LL);
-        *(_DWORD *)(v117.QuadPart + 8) = *(_DWORD *)(*(_QWORD *)(AssociatedXrb + 792) + 8LL);
-        *(_QWORD *)(v117.QuadPart + 16) = *(_QWORD *)(*(_QWORD *)(AssociatedXrb + 792) + 16LL);
+        *(_DWORD *)v116.QuadPart = **(_DWORD **)(AssociatedXrb + 792);
+        *(_DWORD *)(v116.QuadPart + 4) = *(_DWORD *)(*(_QWORD *)(AssociatedXrb + 792) + 4LL);
+        *(_DWORD *)(v116.QuadPart + 8) = *(_DWORD *)(*(_QWORD *)(AssociatedXrb + 792) + 8LL);
+        *(_QWORD *)(v116.QuadPart + 16) = *(_QWORD *)(*(_QWORD *)(AssociatedXrb + 792) + 16LL);
         goto LABEL_814;
       case 0x4Fu:
-        v119 = (int *)v245.QuadPart;
-        v120 = v243;
-        if ( !v245.QuadPart )
+        v118 = (int *)v243.QuadPart;
+        v119 = v241;
+        if ( !v243.QuadPart )
         {
           goto LABEL_39;
         }
-        v121 = *(_DWORD *)(v245.QuadPart + 48);
-        if ( v121 > 0x1000 )
+        v120 = *(_DWORD *)(v243.QuadPart + 48);
+        if ( v120 > 0x1000 )
         {
           Pool = -1056964598;
           goto LABEL_814;
         }
-        if ( v121 )
+        if ( v120 )
         {
-          if ( !*(_QWORD *)(v245.QuadPart + 56) )
+          if ( !*(_QWORD *)(v243.QuadPart + 56) )
           {
             goto LABEL_39;
           }
         }
-        else if ( *(_QWORD *)(v245.QuadPart + 56) )
+        else if ( *(_QWORD *)(v243.QuadPart + 56) )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           if ( v6 )
           {
             goto LABEL_814;
           }
-          RaidpPortGetAdapter(v4, &v234, &v236);
-          v6 = v236;
+          RaidpPortGetAdapter(v4, &v232, &v234);
+          v6 = v234;
         }
         if ( v6 )
         {
           goto LABEL_814;
         }
-        v122 = v234;
-        if ( !v234 )
+        v121 = v232;
+        if ( !v232 )
         {
           goto LABEL_494;
         }
-        v123 = 0;
+        v122 = 0;
         goto LABEL_458;
       case 0x50u:
-        v126 = (int)v243;
-        if ( v234 )
+        v125 = (int)v241;
+        if ( v232 )
         {
           goto LABEL_477;
         }
         if ( !v6 )
         {
-          RaidpPortGetAdapter(v4, &v234, &v236);
-          v6 = v236;
+          RaidpPortGetAdapter(v4, &v232, &v234);
+          v6 = v234;
 LABEL_477:
           if ( !v6 )
           {
-            if ( v234 )
+            if ( v232 )
             {
-              if ( (v234[26] & 0x10) != 0 )
+              if ( (v232[26] & 0x10) != 0 )
               {
                 Pool = 0;
-                v234[147] = v126;
+                v232[147] = v125;
               }
               else
               {
@@ -1943,24 +1941,24 @@ LABEL_477:
         }
         goto LABEL_814;
       case 0x51u:
-        if ( (_DWORD)v243 )
+        if ( (_DWORD)v241 )
         {
-          StorDelayExecution((ULONG)v243);
+          StorDelayExecution((ULONG)v241);
         }
         goto LABEL_494;
       case 0x52u:
-        v129 = v250;
-        v130 = v251;
+        v128 = v248;
+        v129 = v249;
+        v130 = v241;
         v131 = v243;
-        v132 = v245;
-        v133 = v246;
-        v134 = v247;
-        v135 = PreferredNode.LowPart;
-        v136 = v248.LowPart;
-        v238 = v250;
-        ThreadHandle = v251;
+        v132 = v244;
+        v133 = v245;
+        v134 = PreferredNode.LowPart;
+        v135 = v246.LowPart;
+        v236 = v248;
+        ThreadHandle = v249;
         ProcNumber = (_PROCESSOR_NUMBER)PreferredNode.LowPart;
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_498;
         }
@@ -1968,46 +1966,46 @@ LABEL_477:
         {
           goto LABEL_499;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
-        v135 = (unsigned int)ProcNumber;
-        v129 = v238;
-        v130 = ThreadHandle;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
+        v134 = (unsigned int)ProcNumber;
+        v128 = v236;
+        v129 = ThreadHandle;
 LABEL_498:
         if ( v6 )
         {
 LABEL_499:
           Pool = NvmeAllocateContiguousMemorySpecifyCacheNodeEx(
                    (__int64)v6,
-                   (SIZE_T)v131,
+                   (SIZE_T)v130,
+                   v131.QuadPart,
                    v132.QuadPart,
                    v133.QuadPart,
-                   v134.QuadPart,
-                   v136,
                    v135,
-                   v129,
-                   v130);
+                   v134,
+                   v128,
+                   v129);
         }
-        else if ( v234 )
+        else if ( v232 )
         {
           Pool = StorpAllocateContiguousMemorySpecifyCacheNodeEx(
-                   (__int64)v234,
-                   (SIZE_T)v131,
+                   (__int64)v232,
+                   (SIZE_T)v130,
+                   v131.QuadPart,
                    v132.QuadPart,
                    v133.QuadPart,
-                   v134.QuadPart,
-                   v136,
                    v135,
-                   v129,
-                   v130);
+                   v134,
+                   v128,
+                   v129);
         }
         goto LABEL_814;
       case 0x53u:
+        v136 = v241;
         v137 = v243;
-        v138 = v245;
-        v139 = v246.LowPart;
-        v140 = v247.QuadPart;
-        if ( v234 )
+        v138 = v244.LowPart;
+        v139 = v245.QuadPart;
+        if ( v232 )
         {
           goto LABEL_505;
         }
@@ -2015,45 +2013,45 @@ LABEL_499:
         {
           goto LABEL_506;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_505:
         if ( v6 )
         {
 LABEL_506:
           Pool = NvmeFreeContiguousMemorySpecifyCacheEx(
                    (__int64)v6,
-                   (__int64)v137,
-                   v138.QuadPart,
-                   (unsigned int)v139,
-                   v140);
+                   (__int64)v136,
+                   v137.QuadPart,
+                   (unsigned int)v138,
+                   v139);
         }
-        else if ( v234 )
+        else if ( v232 )
         {
-          Pool = StorpFreeContiguousMemorySpecifyCacheEx((__int64)v234, v137, v138.QuadPart, v139, v140);
+          Pool = StorpFreeContiguousMemorySpecifyCacheEx((__int64)v232, v136, v137.QuadPart, v138, v139);
         }
         goto LABEL_814;
       case 0x54u:
-        v127 = (int)v243;
-        v128 = v245.LowPart;
-        if ( v234 )
+        v126 = (int)v241;
+        v127 = v243.LowPart;
+        if ( v232 )
         {
           goto LABEL_486;
         }
         if ( !v6 )
         {
-          RaidpPortGetAdapter(v4, &v234, &v236);
-          v6 = v236;
+          RaidpPortGetAdapter(v4, &v232, &v234);
+          v6 = v234;
 LABEL_486:
           if ( !v6 )
           {
-            if ( v234 )
+            if ( v232 )
             {
-              if ( (v234[26] & 0x10) != 0 )
+              if ( (v232[26] & 0x10) != 0 )
               {
                 Pool = 0;
-                v234[147] = v127;
-                v234[148] = v128;
+                v232[147] = v126;
+                v232[148] = v127;
               }
               else
               {
@@ -2070,7 +2068,7 @@ LABEL_486:
       case 0x55u:
       case 0x56u:
       case 0x57u:
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_513;
         }
@@ -2078,11 +2076,11 @@ LABEL_486:
         {
           goto LABEL_39;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        if ( v234 )
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        if ( v232 )
         {
 LABEL_513:
-          Pool = StorEtwRaidMiniportEventProxy((__int64)v234, a1, (__int64)va);
+          Pool = StorEtwRaidMiniportEventProxy((__int64)v232, a1, (__int64)va);
         }
         else
         {
@@ -2090,9 +2088,9 @@ LABEL_513:
         }
         goto LABEL_814;
       case 0x58u:
-        v141 = (PEX_TIMER *)v246.QuadPart;
-        Timer = ExAllocateTimer((PEXT_CALLBACK)v243, (PVOID)v245.QuadPart, 4u);
-        *v141 = Timer;
+        v140 = (PEX_TIMER *)v244.QuadPart;
+        Timer = ExAllocateTimer((PEXT_CALLBACK)v241, (PVOID)v243.QuadPart, 4u);
+        *v140 = Timer;
         Pool = -1056964607;
         if ( Timer )
         {
@@ -2100,11 +2098,11 @@ LABEL_513:
         }
         goto LABEL_814;
       case 0x59u:
-        v143 = (BOOLEAN *)v248.QuadPart;
-        if ( v248.QuadPart )
+        v142 = (BOOLEAN *)v246.QuadPart;
+        if ( v246.QuadPart )
         {
           Pool = 0;
-          *v143 = ExSetTimer((PEX_TIMER)v243, v245.QuadPart, v246.QuadPart, (PEXT_SET_PARAMETERS)v247.QuadPart);
+          *v142 = ExSetTimer((PEX_TIMER)v241, v243.QuadPart, v244.QuadPart, (PEXT_SET_PARAMETERS)v245.QuadPart);
         }
         else
         {
@@ -2112,26 +2110,26 @@ LABEL_513:
         }
         goto LABEL_814;
       case 0x5Au:
-        v144 = (BOOLEAN *)v246.QuadPart;
-        if ( !v246.QuadPart )
+        v143 = (BOOLEAN *)v244.QuadPart;
+        if ( !v244.QuadPart )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
         Pool = 0;
-        v145 = ExCancelTimer((PEX_TIMER)v243, (PEXT_CANCEL_PARAMETERS)v245.QuadPart);
-        *v144 = v145;
-        if ( !v145 )
+        v144 = ExCancelTimer((PEX_TIMER)v241, (PEXT_CANCEL_PARAMETERS)v243.QuadPart);
+        *v143 = v144;
+        if ( !v144 )
         {
           goto LABEL_523;
         }
         goto LABEL_814;
       case 0x5Bu:
-        v146 = (BOOLEAN *)v248.QuadPart;
-        if ( v248.QuadPart )
+        v145 = (BOOLEAN *)v246.QuadPart;
+        if ( v246.QuadPart )
         {
           Pool = 0;
-          *v146 = ExDeleteTimer((PEX_TIMER)v243, v245.LowPart, v246.LowPart, (PEXT_DELETE_PARAMETERS)v247.QuadPart);
+          *v145 = ExDeleteTimer((PEX_TIMER)v241, v243.LowPart, v244.LowPart, (PEXT_DELETE_PARAMETERS)v245.QuadPart);
         }
         else
         {
@@ -2140,10 +2138,10 @@ LABEL_513:
         goto LABEL_814;
       case 0x5Cu:
         Pool = -1056964602;
-        if ( v243 )
+        if ( v241 )
         {
           LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
-          LODWORD(v243->Next) = LockArray_high;
+          LODWORD(v241->Next) = LockArray_high;
           v25 = 0;
           if ( LockArray_high == -1 )
           {
@@ -2153,11 +2151,11 @@ LABEL_513:
         }
         goto LABEL_814;
       case 0x5Du:
-        Pool = StorAcquireSpinLockEx(v4, (int)v243, v245.QuadPart, v246.QuadPart);
+        Pool = StorAcquireSpinLockEx(v4, (int)v241, v243.QuadPart, v244.QuadPart);
         goto LABEL_814;
       case 0x5Eu:
-        v26 = v243;
-        if ( v243 )
+        v26 = v241;
+        if ( v241 )
         {
           LODWORD(v26->Next) = KeQueryActiveProcessorCountEx(0xFFFFu);
           Pool = 0;
@@ -2168,57 +2166,57 @@ LABEL_513:
         }
         goto LABEL_814;
       case 0x5Fu:
-        v147 = (BOOLEAN *)v245.QuadPart;
-        if ( !v243 || !v245.QuadPart )
+        v146 = (BOOLEAN *)v243.QuadPart;
+        if ( !v241 || !v243.QuadPart )
         {
           goto LABEL_39;
         }
         Pool = 0;
-        *v147 = StorCancelDpc(v4, (_KDPC *)v243);
+        *v146 = StorCancelDpc(v4, (_KDPC *)v241);
         goto LABEL_814;
       case 0x60u:
-        v119 = (int *)v245.QuadPart;
-        v120 = v243;
-        v124 = v246.LowPart;
-        if ( !v245.QuadPart )
+        v118 = (int *)v243.QuadPart;
+        v119 = v241;
+        v123 = v244.LowPart;
+        if ( !v243.QuadPart )
         {
           goto LABEL_39;
         }
-        v125 = *(_DWORD *)(v245.QuadPart + 48);
-        if ( v125 > 0x1000 )
+        v124 = *(_DWORD *)(v243.QuadPart + 48);
+        if ( v124 > 0x1000 )
         {
           Pool = -1056964598;
           goto LABEL_814;
         }
-        if ( v125 )
+        if ( v124 )
         {
-          if ( !*(_QWORD *)(v245.QuadPart + 56) )
+          if ( !*(_QWORD *)(v243.QuadPart + 56) )
           {
             goto LABEL_39;
           }
         }
-        else if ( *(_QWORD *)(v245.QuadPart + 56) )
+        else if ( *(_QWORD *)(v243.QuadPart + 56) )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           if ( v6 )
           {
             goto LABEL_814;
           }
-          RaidpPortGetAdapter(v4, &v234, &v236);
-          v6 = v236;
+          RaidpPortGetAdapter(v4, &v232, &v234);
+          v6 = v234;
         }
         if ( !v6 )
         {
-          v122 = v234;
-          if ( v234 )
+          v121 = v232;
+          if ( v232 )
           {
-            v123 = v124;
+            v122 = v123;
 LABEL_458:
-            StorpTelemetryMiniportEvent((__int64)v122, (__int64)v120, v119, v123);
+            StorpTelemetryMiniportEvent((__int64)v121, (__int64)v119, v118, v122);
             Pool = 0;
           }
           else
@@ -2229,42 +2227,42 @@ LABEL_494:
         }
         goto LABEL_814;
       case 0x61u:
-        v148 = (bool *)v245.QuadPart;
-        if ( (unsigned int)v243 >= 3 )
+        v147 = (bool *)v243.QuadPart;
+        if ( (unsigned int)v241 >= 3 )
         {
-          if ( !v245.QuadPart )
+          if ( !v243.QuadPart )
           {
             Pool = -1056964602;
           }
         }
         else
         {
-          if ( !v245.QuadPart )
+          if ( !v243.QuadPart )
           {
             goto LABEL_39;
           }
-          if ( (_DWORD)v243 )
+          if ( (_DWORD)v241 )
           {
-            if ( (_DWORD)v243 == 2 )
+            if ( (_DWORD)v241 == 2 )
             {
               Feature_TBTNVMe_RTD3__private_IsEnabledPreCheck();
               if ( !(unsigned int)Feature_TBTNVMe_RTD3__private_IsEnabledDeviceUsageNoInline() )
               {
                 goto LABEL_814;
               }
-              if ( !v234 )
-              {
-                if ( v236 )
-                {
-                  goto LABEL_814;
-                }
-                RaidpPortGetAdapter(a2, &v234, &v236);
-              }
-              if ( !v236 )
+              if ( !v232 )
               {
                 if ( v234 )
                 {
-                  *v148 = (v234[28] & 0x20) != 0;
+                  goto LABEL_814;
+                }
+                RaidpPortGetAdapter(a2, &v232, &v234);
+              }
+              if ( !v234 )
+              {
+                if ( v232 )
+                {
+                  *v147 = (v232[28] & 0x20) != 0;
                   Pool = 0;
                 }
                 else
@@ -2275,25 +2273,25 @@ LABEL_494:
             }
             else
             {
-              if ( (_DWORD)v243 != 1 )
+              if ( (_DWORD)v241 != 1 )
               {
                 goto LABEL_814;
               }
-              if ( !v234 )
+              if ( !v232 )
               {
                 if ( v6 )
                 {
                   goto LABEL_814;
                 }
-                RaidpPortGetAdapter(v4, &v234, &v236);
-                v6 = v236;
+                RaidpPortGetAdapter(v4, &v232, &v234);
+                v6 = v234;
               }
               if ( !v6 )
               {
-                if ( v234 )
+                if ( v232 )
                 {
                   Pool = 0;
-                  *v148 = NvmeIceList != &NvmeIceList;
+                  *v147 = NvmeIceList != &NvmeIceList;
                 }
                 else
                 {
@@ -2304,20 +2302,20 @@ LABEL_494:
           }
           else
           {
-            if ( !v234 )
+            if ( !v232 )
             {
               if ( v6 )
               {
                 goto LABEL_814;
               }
-              RaidpPortGetAdapter(v4, &v234, &v236);
-              v6 = v236;
+              RaidpPortGetAdapter(v4, &v232, &v234);
+              v6 = v234;
             }
             if ( !v6 )
             {
-              if ( v234 )
+              if ( v232 )
               {
-                *v148 = (v234[28] & 0x40) != 0;
+                *v147 = (v232[28] & 0x40) != 0;
                 Pool = 0;
               }
               else
@@ -2329,31 +2327,31 @@ LABEL_494:
         }
         goto LABEL_814;
       case 0x62u:
-        if ( !v246.QuadPart || !v248.QuadPart || !v247.LowPart )
+        if ( !v244.QuadPart || !v246.QuadPart || !v245.LowPart )
         {
           goto LABEL_39;
         }
         Pool = StorEtwMiniportLogError(
                  v4,
-                 (__int64)v243,
+                 (__int64)v241,
+                 v243.LowPart,
+                 (const wchar_t *)v244.QuadPart,
                  v245.LowPart,
-                 (const wchar_t *)v246.QuadPart,
-                 v247.LowPart,
-                 v248.QuadPart);
+                 v246.QuadPart);
         goto LABEL_814;
       case 0x63u:
-        if ( !v243 )
+        if ( !v241 )
         {
           goto LABEL_39;
         }
-        KeInitializeEvent((PRKEVENT)v243, (EVENT_TYPE)v245.LowPart, v246.LowPart);
+        KeInitializeEvent((PRKEVENT)v241, (EVENT_TYPE)v243.LowPart, v244.LowPart);
         Pool = 0;
         goto LABEL_814;
       case 0x64u:
-        v150 = (LARGE_INTEGER *)v246.QuadPart;
-        v151 = v243;
-        v152 = v245.LowPart;
-        if ( !v246.QuadPart || *(_QWORD *)v246.QuadPart )
+        v149 = (LARGE_INTEGER *)v244.QuadPart;
+        v150 = v241;
+        v151 = v243.LowPart;
+        if ( !v244.QuadPart || *(_QWORD *)v244.QuadPart )
         {
           goto LABEL_571;
         }
@@ -2361,7 +2359,7 @@ LABEL_494:
         {
           goto LABEL_572;
         }
-        if ( !v150->QuadPart )
+        if ( !v149->QuadPart )
         {
           goto LABEL_573;
         }
@@ -2373,38 +2371,38 @@ LABEL_572:
           goto LABEL_814;
         }
 LABEL_573:
-        if ( !v151 )
+        if ( !v150 )
         {
           goto LABEL_39;
         }
-        Pool = KeWaitForSingleObject(v151, Executive, 0, v152, v150) != 0 ? 0xC1000001 : 0;
+        Pool = KeWaitForSingleObject(v150, Executive, 0, v151, v149) != 0 ? 0xC1000001 : 0;
         goto LABEL_814;
       case 0x65u:
-        v153 = (_KEVENT *)v243;
+        v152 = (_KEVENT *)v241;
         if ( KeGetCurrentIrql() > 2u )
         {
           Pool = -1056964600;
           goto LABEL_814;
         }
-        if ( !v153 )
+        if ( !v152 )
         {
           goto LABEL_39;
         }
-        KeSetEvent(v153, 0, 0);
+        KeSetEvent(v152, 0, 0);
         Pool = 0;
         goto LABEL_814;
       case 0x66u:
-        v149 = StorReset(v4, (unsigned int)v243, 1, 0, 0LL);
-        Pool = RaidNtStatusToStorStatus(v149);
+        v148 = StorReset(v4, (unsigned int)v241, 1, 0, 0LL);
+        Pool = RaidNtStatusToStorStatus(v148);
         goto LABEL_814;
       case 0x67u:
-        v154 = (const void *)v245.QuadPart;
-        v155 = (unsigned int)v243;
-        if ( !v245.QuadPart || (unsigned int)((_DWORD)v243 - 1) > 0xF )
+        v153 = (const void *)v243.QuadPart;
+        v154 = (unsigned int)v241;
+        if ( !v243.QuadPart || (unsigned int)((_DWORD)v241 - 1) > 0xF )
         {
           goto LABEL_39;
         }
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_584;
         }
@@ -2412,20 +2410,20 @@ LABEL_573:
         {
           goto LABEL_585;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_584:
         if ( v6 )
         {
 LABEL_585:
-          v156 = v6 + 42;
+          v155 = v6 + 42;
 LABEL_586:
-          Pool = ((int)RaMiniportSaveFeatureList((__int64)v156, v155, v154) >> 31) & 0xC1000001;
+          Pool = ((int)RaMiniportSaveFeatureList((__int64)v155, v154, v153) >> 31) & 0xC1000001;
           goto LABEL_814;
         }
-        if ( v234 )
+        if ( v232 )
         {
-          v156 = v234 + 94;
+          v155 = v232 + 94;
           goto LABEL_586;
         }
 LABEL_39:
@@ -2437,33 +2435,33 @@ LABEL_39:
           Pool = -1056964600;
           goto LABEL_814;
         }
-        v157 = v245.QuadPart;
-        v158 = v243;
-        if ( !v245.QuadPart )
+        v156 = v243.QuadPart;
+        v157 = v241;
+        if ( !v243.QuadPart )
         {
           goto LABEL_39;
         }
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_595;
         }
-        if ( !v236 )
+        if ( !v234 )
         {
-          RaidpPortGetAdapter(a2, &v234, &v236);
+          RaidpPortGetAdapter(a2, &v232, &v234);
 LABEL_595:
-          if ( !v236 )
+          if ( !v234 )
           {
-            if ( v234 )
+            if ( v232 )
             {
-              if ( v158 && LOWORD(v158->Next) == 1 && HIDWORD(v158->Next) >= 4 )
+              if ( v157 && LOWORD(v157->Next) == 1 && HIDWORD(v157->Next) >= 4 )
               {
                 ProcNumber = 0;
-                ProcNumber.Group = v158->Size;
-                ProcNumber.Number = v158->MdlFlags;
-                v7 = RaidAdapterFindUnit((__int64)v234, *(_DWORD *)&ProcNumber);
+                ProcNumber.Group = v157->Size;
+                ProcNumber.Number = v157->MdlFlags;
+                v7 = RaidAdapterFindUnit((__int64)v232, *(_DWORD *)&ProcNumber);
               }
-              v159 = RaidCaptureLiveDump((__int64)v234, (__int64)v7, v157);
-              Pool = RaidNtStatusToStorStatus(v159);
+              v158 = RaidCaptureLiveDump((__int64)v232, (__int64)v7, v156);
+              Pool = RaidNtStatusToStorStatus(v158);
             }
             else
             {
@@ -2473,19 +2471,19 @@ LABEL_595:
         }
         goto LABEL_814;
       case 0x69u:
-        v160 = (int *)v248.QuadPart;
-        v161 = v243;
-        v162 = v245.LowPart;
-        v163 = PreferredNode.LowPart;
-        v164 = (unsigned __int8)v250;
-        v165 = v246.LowPart;
-        v166 = v247.QuadPart;
-        v167 = (unsigned __int16)v251;
-        v168 = v252;
-        v238 = (PHYSICAL_ADDRESS *)v248.QuadPart;
+        v159 = (int *)v246.QuadPart;
+        v160 = v241;
+        v161 = v243.LowPart;
+        v162 = PreferredNode.LowPart;
+        v163 = (unsigned __int8)v248;
+        v164 = v244.LowPart;
+        v165 = v245.QuadPart;
+        v166 = (unsigned __int16)v249;
+        v167 = v250;
+        v236 = (PHYSICAL_ADDRESS *)v246.QuadPart;
         ProcNumber = (_PROCESSOR_NUMBER)PreferredNode.LowPart;
-        LODWORD(OutBufferSize) = (_DWORD)v250;
-        if ( v234 )
+        LODWORD(OutBufferSize) = (_DWORD)v248;
+        if ( v232 )
         {
           goto LABEL_606;
         }
@@ -2493,78 +2491,78 @@ LABEL_595:
         {
           goto LABEL_158;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
-        v160 = (int *)v238;
-        v163 = (int)ProcNumber;
-        v164 = OutBufferSize;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
+        v159 = (int *)v236;
+        v162 = (int)ProcNumber;
+        v163 = OutBufferSize;
 LABEL_606:
         if ( v6 )
         {
           Pool = -1056964606;
           goto LABEL_814;
         }
-        if ( !v234 || !v166 || !v168 || (unsigned __int16)(v167 - 1) > 0x3FFu )
+        if ( !v232 || !v165 || !v167 || (unsigned __int16)(v166 - 1) > 0x3FFu )
         {
           goto LABEL_39;
         }
         Pool = StorEtwMiniportLogByteStream(
-                 (__int64)v234,
-                 (__int64)v161,
-                 v162,
-                 v165,
-                 v166,
+                 (__int64)v232,
                  (__int64)v160,
-                 v163,
+                 v161,
                  v164,
-                 v167,
-                 (__int64)v168);
+                 v165,
+                 (__int64)v159,
+                 v162,
+                 v163,
+                 v166,
+                 (__int64)v167);
         goto LABEL_814;
       case 0x6Au:
-        v169 = (_KDPC_WATCHDOG_INFORMATION *)v243;
-        if ( !v243 )
+        v168 = (_KDPC_WATCHDOG_INFORMATION *)v241;
+        if ( !v241 )
         {
           goto LABEL_39;
         }
         if ( KeGetCurrentIrql() >= 2u )
         {
-          DpcWatchdogInformation = KeQueryDpcWatchdogInformation(v169);
+          DpcWatchdogInformation = KeQueryDpcWatchdogInformation(v168);
           Pool = RaidNtStatusToStorStatus(DpcWatchdogInformation);
         }
         else
         {
-          v170 = KfRaiseIrql(2u);
-          v171 = KeQueryDpcWatchdogInformation(v169);
-          KeLowerIrql(v170);
-          Pool = RaidNtStatusToStorStatus(v171);
+          v169 = KfRaiseIrql(2u);
+          v170 = KeQueryDpcWatchdogInformation(v168);
+          KeLowerIrql(v169);
+          Pool = RaidNtStatusToStorStatus(v170);
         }
         goto LABEL_814;
       case 0x6Bu:
-        if ( !v243 )
+        if ( !v241 )
         {
           goto LABEL_39;
         }
         Pool = 0;
-        LODWORD(v243->Next) = StorMinimumTimeInterval;
+        LODWORD(v241->Next) = StorMinimumTimeInterval;
         goto LABEL_814;
       case 0x6Cu:
-        v173 = (unsigned int)v243;
-        v174 = v245.LowPart;
-        if ( v234 )
+        v172 = (unsigned int)v241;
+        v173 = v243.LowPart;
+        if ( v232 )
         {
           goto LABEL_622;
         }
         if ( !v6 )
         {
-          RaidpPortGetAdapter(v4, &v234, &v236);
-          v6 = v236;
+          RaidpPortGetAdapter(v4, &v232, &v234);
+          v6 = v234;
 LABEL_622:
           if ( !v6 )
           {
-            if ( v234 )
+            if ( v232 )
             {
-              v175 = RaidMaskUnmaskPciMsixEntry((__int64)v234, v173, v174);
-              Pool = RaidNtStatusToStorStatus(v175);
+              v174 = RaidMaskUnmaskPciMsixEntry((__int64)v232, v172, v173);
+              Pool = RaidNtStatusToStorStatus(v174);
             }
             else
             {
@@ -2574,10 +2572,10 @@ LABEL_622:
         }
         goto LABEL_814;
       case 0x6Du:
-        v176 = v243;
-        if ( v243 )
+        v175 = v241;
+        if ( v241 )
         {
-          LOBYTE(v176->Next) = KeGetCurrentIrql();
+          LOBYTE(v175->Next) = KeGetCurrentIrql();
           Pool = 0;
         }
         else
@@ -2586,41 +2584,41 @@ LABEL_622:
         }
         goto LABEL_814;
       case 0x6Eu:
-        v177 = (KSTART_ROUTINE *)v243;
-        v178 = (void *)v245.QuadPart;
-        v179 = (int *)v246.QuadPart;
-        v180 = (HANDLE *)v247.QuadPart;
+        v176 = (KSTART_ROUTINE *)v241;
+        v177 = (void *)v243.QuadPart;
+        v178 = (int *)v244.QuadPart;
+        v179 = (HANDLE *)v245.QuadPart;
         if ( KeGetCurrentIrql() )
         {
           Pool = -1056964600;
           goto LABEL_814;
         }
-        if ( !v177 )
+        if ( !v176 )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( v179 && !RaValidateMiniportSystemThreadPriority(*v179) )
+        if ( v178 && !RaValidateMiniportSystemThreadPriority(*v178) )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_639;
         }
-        if ( v236 )
+        if ( v234 )
         {
           goto LABEL_158;
         }
-        RaidpPortGetAdapter(a2, &v234, &v236);
+        RaidpPortGetAdapter(a2, &v232, &v234);
 LABEL_639:
-        if ( v236 )
+        if ( v234 )
         {
           Pool = -1056964606;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           Pool = -1056964602;
           goto LABEL_814;
@@ -2628,10 +2626,10 @@ LABEL_639:
         ThreadHandle = 0LL;
         *(&ObjectAttributes.Length + 1) = 0;
         *(&ObjectAttributes.Attributes + 1) = 0;
-        v181 = _InterlockedExchangeAdd(v234 + 1504, 1u);
-        if ( v181 >= v234[1503] )
+        v180 = _InterlockedExchangeAdd(v232 + 1504, 1u);
+        if ( v180 >= v232[1503] )
         {
-          _InterlockedDecrement(v234 + 1504);
+          _InterlockedDecrement(v232 + 1504);
           goto LABEL_645;
         }
         ObjectAttributes.Length = 48;
@@ -2639,71 +2637,71 @@ LABEL_639:
         ObjectAttributes.Attributes = OBJ_KERNEL_HANDLE;
         ObjectAttributes.ObjectName = 0LL;
         *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
-        v182 = PsCreateSystemThread(&ThreadHandle, 0, &ObjectAttributes, 0LL, 0LL, v177, v178);
-        if ( v182 < 0 )
+        v181 = PsCreateSystemThread(&ThreadHandle, 0, &ObjectAttributes, 0LL, 0LL, v176, v177);
+        if ( v181 < 0 )
         {
-          _InterlockedDecrement(v234 + 1504);
+          _InterlockedDecrement(v232 + 1504);
         }
         else
         {
-          v183 = ThreadHandle;
-          if ( v180 )
-          {
-            *v180 = ThreadHandle;
-          }
+          v182 = ThreadHandle;
           if ( v179 )
           {
+            *v179 = ThreadHandle;
+          }
+          if ( v178 )
+          {
             OutBufferSize = 0LL;
-            v184 = ObReferenceObjectByHandle(v183, 0x1FFFFFu, 0LL, 0, (PVOID *)&OutBufferSize, 0LL);
-            if ( v184 < 0 )
+            v183 = ObReferenceObjectByHandle(v182, 0x1FFFFFu, 0LL, 0, (PVOID *)&OutBufferSize, 0LL);
+            if ( v183 < 0 )
             {
               Pool = RaidNtStatusToStorStatus(0);
             }
             else
             {
-              KeSetPriorityThread((PKTHREAD)OutBufferSize, *v179);
+              KeSetPriorityThread((PKTHREAD)OutBufferSize, *v178);
               ObfDereferenceObject((PVOID)OutBufferSize);
-              Pool = RaidNtStatusToStorStatus(v184);
+              Pool = RaidNtStatusToStorStatus(v183);
             }
 LABEL_814:
             if ( StorpControl )
             {
-              ExtensionExtendedFuncPost((__int64)&dword_1401751E8, a1, (__int64)v234, (__int64)va);
+              ExtensionExtendedFuncPost((__int64)&dword_1401751E8, a1, (__int64)v232, (__int64)va);
             }
             return Pool;
           }
         }
-        Pool = RaidNtStatusToStorStatus(v182);
+        Pool = RaidNtStatusToStorStatus(v181);
         goto LABEL_814;
       case 0x6Fu:
-        v185 = v243;
-        v186 = v245.LowPart;
+        v184 = v241;
+        v185 = v243.LowPart;
         OutBufferSize = 0LL;
         if ( KeGetCurrentIrql() )
         {
           Pool = -1056964600;
           goto LABEL_814;
         }
-        if ( !RaValidateMiniportSystemThreadPriority(v186) || !v185 )
+        if ( !RaValidateMiniportSystemThreadPriority(v185) || !v184 )
         {
           goto LABEL_39;
         }
-        v187 = ObReferenceObjectByHandle(v185, 0x1FFFFFu, 0LL, 0, (PVOID *)&OutBufferSize, 0LL);
-        if ( v187 >= 0 )
+        v186 = ObReferenceObjectByHandle(v184, 0x1FFFFFu, 0LL, 0, (PVOID *)&OutBufferSize, 0LL);
+        if ( v186 >= 0 )
         {
-          KeSetPriorityThread((PKTHREAD)OutBufferSize, v186);
+          KeSetPriorityThread((PKTHREAD)OutBufferSize, v185);
           ObfDereferenceObject((PVOID)OutBufferSize);
         }
-        Pool = RaidNtStatusToStorStatus(v187);
+        Pool = RaidNtStatusToStorStatus(v186);
         goto LABEL_814;
       case 0x70u:
-        v188 = (_GROUP_AFFINITY *)v245.QuadPart;
-        v189 = (_GROUP_AFFINITY *)v246.QuadPart;
-        if ( v245.QuadPart )
+        v187 = (_GROUP_AFFINITY *)v243.QuadPart;
+        v188 = (_GROUP_AFFINITY *)v244.QuadPart;
+        if ( v243.QuadPart )
         {
           if ( KeGetCurrentIrql() <= 2u )
           {
-            KeSetSystemGroupAffinityThread(v188, v189);
+            KeSetSystemGroupAffinityThread(v187, v188);
             Pool = 0;
           }
           else
@@ -2717,12 +2715,12 @@ LABEL_814:
         }
         goto LABEL_814;
       case 0x71u:
-        v190 = (_GROUP_AFFINITY *)v245.QuadPart;
-        if ( v245.QuadPart )
+        v189 = (_GROUP_AFFINITY *)v243.QuadPart;
+        if ( v243.QuadPart )
         {
           if ( KeGetCurrentIrql() <= 2u )
           {
-            KeRevertToUserGroupAffinityThread(v190);
+            KeRevertToUserGroupAffinityThread(v189);
             Pool = 0;
           }
           else
@@ -2736,19 +2734,19 @@ LABEL_814:
         }
         goto LABEL_814;
       case 0x72u:
-        if ( (v245.LowPart & 1) != 0 )
+        if ( (v243.LowPart & 1) != 0 )
         {
           goto LABEL_39;
         }
-        v191 = StorReset(v4, (unsigned int)v243, 1, v245.QuadPart, v246.QuadPart);
-        Pool = RaidNtStatusToStorStatus(v191);
+        v190 = StorReset(v4, (unsigned int)v241, 1, v243.QuadPart, v244.QuadPart);
+        Pool = RaidNtStatusToStorStatus(v190);
         goto LABEL_814;
       case 0x73u:
-        v192 = v243;
-        v193 = v245.QuadPart;
-        v194 = v246.LowPart;
-        v195 = v247;
-        if ( v234 )
+        v191 = v241;
+        v192 = v243.QuadPart;
+        v193 = v244.LowPart;
+        v194 = v245;
+        if ( v232 )
         {
           goto LABEL_677;
         }
@@ -2756,92 +2754,92 @@ LABEL_814:
         {
           goto LABEL_814;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_677:
         if ( v6 )
         {
           goto LABEL_814;
         }
-        if ( !v234 || !v193 || !v194 || !v195.QuadPart )
+        if ( !v232 || !v192 || !v193 || !v194.QuadPart )
         {
           goto LABEL_39;
         }
-        if ( !v192 )
+        if ( !v191 )
         {
           goto LABEL_686;
         }
-        if ( LOWORD(v192->Next) != 1 || HIDWORD(v192->Next) < 4 )
+        if ( LOWORD(v191->Next) != 1 || HIDWORD(v191->Next) < 4 )
         {
           goto LABEL_39;
         }
         ProcNumber = 0;
-        ProcNumber.Group = v192->Size;
-        ProcNumber.Number = v192->MdlFlags;
+        ProcNumber.Group = v191->Size;
+        ProcNumber.Number = v191->MdlFlags;
         Pool = -1056964601;
-        if ( RaidAdapterFindUnit((__int64)v234, *(_DWORD *)&ProcNumber) )
+        if ( RaidAdapterFindUnit((__int64)v232, *(_DWORD *)&ProcNumber) )
         {
 LABEL_686:
           Pool = -1056964607;
-          if ( (int)ExtensionSendMiniportData(v193, 2 - (unsigned int)(v192 != 0LL), (__int64)&dword_1401751B0) >= 0 )
+          if ( (int)ExtensionSendMiniportData(v192, 2 - (unsigned int)(v191 != 0LL), (__int64)&dword_1401751B0) >= 0 )
           {
             Pool = 0;
           }
         }
         goto LABEL_814;
       case 0x74u:
-        v196 = (unsigned int *)v245.QuadPart;
+        v195 = (unsigned int *)v243.QuadPart;
         OutBufferSize = 0LL;
-        v238 = 0LL;
+        v236 = 0LL;
         ProcNumber = 0;
-        if ( (_DWORD)v243 == -1 )
+        if ( (_DWORD)v241 == -1 )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        LogicalProcessorRelationship = KeGetProcessorNumberFromIndex((ULONG)v243, &ProcNumber);
+        LogicalProcessorRelationship = KeGetProcessorNumberFromIndex((ULONG)v241, &ProcNumber);
         if ( LogicalProcessorRelationship < 0 )
         {
           goto LABEL_692;
         }
-        RaidpPortGetAdapter(v4, (int **)&OutBufferSize, (int **)&v238);
+        RaidpPortGetAdapter(v4, (int **)&OutBufferSize, (int **)&v236);
         if ( OutBufferSize )
         {
-          Pool = RaidGetMessageNumberFromProcessorNumber(OutBufferSize, &ProcNumber.Group, v196);
+          Pool = RaidGetMessageNumberFromProcessorNumber(OutBufferSize, &ProcNumber.Group, v195);
           goto LABEL_814;
         }
-        if ( !v238 )
+        if ( !v236 )
         {
           goto LABEL_39;
         }
-        Pool = NvmeGetMessageNumberFromProcessorNumber((__int64)v238, &ProcNumber, v196);
+        Pool = NvmeGetMessageNumberFromProcessorNumber((__int64)v236, &ProcNumber, v195);
         goto LABEL_814;
       case 0x75u:
         Pool = StorpGetNodeAffinity2(
                  v4,
-                 (unsigned int)v243,
-                 (_GROUP_AFFINITY *)v245.QuadPart,
-                 v246.LowPart,
-                 (USHORT *)v247.QuadPart);
+                 (unsigned int)v241,
+                 (_GROUP_AFFINITY *)v243.QuadPart,
+                 v244.LowPart,
+                 (USHORT *)v245.QuadPart);
         goto LABEL_814;
       case 0x76u:
         if ( EnableRegistryWatch )
         {
-          Pool = StorEnableRegistryKeyNotification(v4, (__int64)v243);
+          Pool = StorEnableRegistryKeyNotification(v4, (__int64)v241);
         }
         goto LABEL_814;
       case 0x77u:
-        v197 = v245.LowPart;
-        v198 = v246.QuadPart;
-        v199 = (unsigned int *)v247.QuadPart;
-        v200 = v248.QuadPart;
-        v201 = (__int64 *)PreferredNode.QuadPart;
-        if ( v243 )
+        v196 = v243.LowPart;
+        v197 = v244.QuadPart;
+        v198 = (unsigned int *)v245.QuadPart;
+        v199 = v246.QuadPart;
+        v200 = (__int64 *)PreferredNode.QuadPart;
+        if ( v241 )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_705;
         }
@@ -2849,15 +2847,15 @@ LABEL_686:
         {
           goto LABEL_158;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_705:
         if ( v6 )
         {
           Pool = -1056964606;
           goto LABEL_814;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
           Pool = -1056964602;
           goto LABEL_814;
@@ -2867,51 +2865,51 @@ LABEL_705:
           Pool = 0;
           goto LABEL_814;
         }
-        if ( !RaidAdapterIsRegisteredForIdleDetection((__int64)v234)
-          || (v202 = *((_QWORD *)v234 + 620), *(_BYTE *)(v202 + 28)) )
+        if ( !RaidAdapterIsRegisteredForIdleDetection((__int64)v232)
+          || (v201 = *((_QWORD *)v232 + 620), *(_BYTE *)(v201 + 28)) )
         {
 LABEL_523:
           Pool = -1056964607;
           goto LABEL_814;
         }
         LogicalProcessorRelationship = RaidRegisterPerfStates(
-                                         *((void **)v234 + 1),
+                                         *((void **)v232 + 1),
+                                         v196,
                                          v197,
                                          v198,
                                          v199,
                                          v200,
-                                         v201,
-                                         *(POHANDLE *)v202);
+                                         *(POHANDLE *)v201);
         if ( LogicalProcessorRelationship < 0 )
         {
           goto LABEL_692;
         }
-        if ( v199 )
+        if ( v198 )
         {
-          v203 = *v199;
+          v202 = *v198;
         }
         else
         {
-          v203 = 0;
+          v202 = 0;
         }
-        if ( (v198 & 0x1000) != 0 )
+        if ( (v197 & 0x1000) != 0 )
         {
-          v200 = *v201;
+          v199 = *v200;
         }
-        if ( RaidAdapterCacheOperationalPowerRange(*((_QWORD *)v234 + 620), v203, v200) )
+        if ( RaidAdapterCacheOperationalPowerRange(*((_QWORD *)v232 + 620), v202, v199) )
         {
-          *(_QWORD *)(*((_QWORD *)v234 + 620) + 48LL) = -1LL;
-          *(_QWORD *)(*((_QWORD *)v234 + 620) + 56LL) = -1LL;
-          *(_QWORD *)(*((_QWORD *)v234 + 620) + 64LL) = -1LL;
+          *(_QWORD *)(*((_QWORD *)v232 + 620) + 48LL) = -1LL;
+          *(_QWORD *)(*((_QWORD *)v232 + 620) + 56LL) = -1LL;
+          *(_QWORD *)(*((_QWORD *)v232 + 620) + 64LL) = -1LL;
         }
-        *(_BYTE *)(*((_QWORD *)v234 + 620) + 28LL) = v203;
-        StorpLogRegisterAdapterPerfStates((__int64)v234, v200, v204);
+        *(_BYTE *)(*((_QWORD *)v232 + 620) + 28LL) = v202;
+        StorpLogRegisterAdapterPerfStates((__int64)v232, v199);
         Pool = 0;
         goto LABEL_814;
       case 0x78u:
-        if ( v246.LowPart == 4 )
+        if ( v244.LowPart == 4 )
         {
-          LogicalProcessorRelationship = StorPortReadRegistryULongKey((__int64)v243, v245.QuadPart, v247.QuadPart, 0);
+          LogicalProcessorRelationship = StorPortReadRegistryULongKey((__int64)v241, v243.QuadPart, v245.QuadPart, 0);
 LABEL_692:
           Pool = RaidNtStatusToStorStatus(LogicalProcessorRelationship);
         }
@@ -2921,75 +2919,75 @@ LABEL_692:
         }
         goto LABEL_814;
       case 0x79u:
-        if ( !v4 || !v246.QuadPart || !v247.LowPart || !v250 )
+        if ( !v4 || !v244.QuadPart || !v245.LowPart || !v248 )
         {
           goto LABEL_39;
         }
-        Protect[0] = v247.LowPart;
+        Protect[0] = v245.LowPart;
         Pool = StorpGetDeviceBase2(
                  v4,
-                 (unsigned int)v243,
-                 v245.LowPart,
-                 v246.QuadPart,
+                 (unsigned int)v241,
+                 v243.LowPart,
+                 v244.QuadPart,
                  *(SIZE_T *)Protect,
-                 v248.QuadPart,
+                 v246.QuadPart,
                  PreferredNode.LowPart,
-                 v250);
+                 v248);
         goto LABEL_814;
       case 0x7Au:
-        Pool = StorPortpIsDriverHotSwapEnabled((__int64)v243);
+        Pool = StorPortpIsDriverHotSwapEnabled((__int64)v241);
         goto LABEL_814;
       case 0x7Bu:
-        Pool = StorPortpRegisterDriverProxy((__int64)v243, v245.QuadPart);
+        Pool = StorPortpRegisterDriverProxy((__int64)v241, v243.QuadPart);
         goto LABEL_814;
       case 0x7Cu:
-        Pool = StorPortpRegisterDriverProxyEndpoints((__int64)v243, v245.QuadPart, v246.LowPart);
+        Pool = StorPortpRegisterDriverProxyEndpoints((__int64)v241, v243.QuadPart, v244.LowPart);
         goto LABEL_814;
       case 0x7Du:
-        Pool = StorPortpGetDriverProxyEndpointWrapper((__int64)v243, v245.LowPart, (__int64 *)v246.QuadPart);
+        Pool = StorPortpGetDriverProxyEndpointWrapper((__int64)v241, v243.LowPart, (__int64 *)v244.QuadPart);
         goto LABEL_814;
       case 0x7Eu:
-        v205 = v243;
-        v206 = v245.LowPart;
-        v207 = v246.LowPart;
-        v208 = (_QWORD *)v247.QuadPart;
-        v209 = v248.QuadPart;
-        v210 = PreferredNode.QuadPart;
-        v211 = RaidGetAssociatedXrb((__int64)v243);
-        v212 = v211;
-        if ( !v211 )
+        v203 = v241;
+        v204 = v243.LowPart;
+        v205 = v244.LowPart;
+        v206 = (_QWORD *)v245.QuadPart;
+        v207 = v246.QuadPart;
+        v208 = PreferredNode.QuadPart;
+        v209 = RaidGetAssociatedXrb((__int64)v241);
+        v210 = v209;
+        if ( !v209 )
         {
           Pool = -1056964602;
           goto LABEL_814;
         }
-        if ( *(_DWORD *)(v211 + 800) == -1 )
+        if ( *(_DWORD *)(v209 + 800) == -1 )
         {
           Pool = 0;
           goto LABEL_814;
         }
-        if ( !v205 || !v206 || !v207 || !v208 && !v209 && !v210 )
+        if ( !v203 || !v204 || !v205 || !v206 && !v207 && !v208 )
         {
           goto LABEL_39;
         }
-        if ( !v234 )
+        if ( !v232 )
         {
-          if ( v236 )
+          if ( v234 )
           {
 LABEL_158:
             Pool = -1056964606;
             goto LABEL_814;
           }
-          RaidpPortGetAdapter(a2, &v234, &v236);
+          RaidpPortGetAdapter(a2, &v232, &v234);
         }
-        if ( v236 )
+        if ( v234 )
         {
           Pool = -1056964606;
         }
-        else if ( v234 )
+        else if ( v232 )
         {
-          if ( *(_QWORD *)(v212 + 224) )
+          if ( *(_QWORD *)(v210 + 224) )
           {
-            Pool = RaidNvmeIceIoStart(0LL, (__int64)v205, 0LL, v206, v207, v208, v209, v210);
+            Pool = RaidNvmeIceIoStart(0LL, (__int64)v203, 0LL, v204, v205, v206, v207, v208);
           }
           else
           {
@@ -3002,19 +3000,19 @@ LABEL_158:
         }
         goto LABEL_814;
       case 0x7Fu:
-        v213 = v243;
-        if ( v243 )
+        v211 = v241;
+        if ( v241 )
         {
-          v214 = RaidGetAssociatedXrb((__int64)v243);
-          if ( v214 )
+          v212 = RaidGetAssociatedXrb((__int64)v241);
+          if ( v212 )
           {
             Feature_TBTNVMe_RTD3__private_IsEnabledPreCheck();
-            if ( (unsigned int)Feature_SteelixNvmeIceInterfaceV3__private_IsEnabledWithReporting(0LL)
+            if ( (unsigned int)Feature_SteelixNvmeIceInterfaceV3__private_IsEnabledWithReporting()
               || (Feature_TBTNVMe_RTD3__private_IsEnabledPreCheck(),
-                  (unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting(0LL))
-              || *(_DWORD *)(v214 + 800) != -1 )
+                  (unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting())
+              || *(_DWORD *)(v212 + 800) != -1 )
             {
-              Pool = RaidNvmeIceIoComplete(0LL, (__int64)v213);
+              Pool = RaidNvmeIceIoComplete(0LL, (__int64)v211);
             }
             else
             {
@@ -3032,7 +3030,7 @@ LABEL_158:
         }
         goto LABEL_814;
       case 0x80u:
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_794;
         }
@@ -3040,8 +3038,8 @@ LABEL_158:
         {
           goto LABEL_796;
         }
-        RaidpPortGetAdapter(v4, &v234, &v236);
-        v6 = v236;
+        RaidpPortGetAdapter(v4, &v232, &v234);
+        v6 = v234;
 LABEL_794:
         if ( v6 )
         {
@@ -3054,14 +3052,14 @@ LABEL_796:
         }
         goto LABEL_814;
       case 0x81u:
-        if ( v234 )
+        if ( v232 )
         {
           goto LABEL_800;
         }
         if ( !v6 )
         {
-          RaidpPortGetAdapter(v4, &v234, &v236);
-          v6 = v236;
+          RaidpPortGetAdapter(v4, &v232, &v234);
+          v6 = v234;
 LABEL_800:
           if ( !v6 )
           {
@@ -3070,11 +3068,11 @@ LABEL_800:
         }
         goto LABEL_814;
       case 0x84u:
-        v230 = (int)v243;
-        v231 = (_QWORD *)v245.QuadPart;
-        if ( v6 || (RaidpPortGetAdapter(v4, &v234, &v236), (v6 = v236) != 0LL) )
+        v228 = (int)v241;
+        v229 = (_QWORD *)v243.QuadPart;
+        if ( v6 || (RaidpPortGetAdapter(v4, &v232, &v234), (v6 = v234) != 0LL) )
         {
-          Pool = NvmeAdapterStorMQAddController((__int64)v6, v230, v231);
+          Pool = NvmeAdapterStorMQAddController((__int64)v6, v228, v229);
         }
         else
         {
@@ -3082,10 +3080,10 @@ LABEL_800:
         }
         goto LABEL_814;
       case 0x85u:
-        v232 = v243;
-        if ( v6 || (RaidpPortGetAdapter(v4, &v234, &v236), (v6 = v236) != 0LL) )
+        v230 = v241;
+        if ( v6 || (RaidpPortGetAdapter(v4, &v232, &v234), (v6 = v234) != 0LL) )
         {
-          Pool = NvmeAdapterStorMQRemoveController((__int64)v6, (__int64)v232);
+          Pool = NvmeAdapterStorMQRemoveController((__int64)v6, (__int64)v230);
         }
         else
         {
@@ -3095,148 +3093,144 @@ LABEL_800:
       case 0x86u:
         Pool = RaidNvmeIceIoStart(
                  0LL,
-                 (__int64)v243,
-                 v245.QuadPart,
-                 v246.LowPart,
-                 v247.LowPart,
-                 (PHYSICAL_ADDRESS)v248.QuadPart,
+                 (__int64)v241,
+                 v243.QuadPart,
+                 v244.LowPart,
+                 v245.LowPart,
+                 (PHYSICAL_ADDRESS)v246.QuadPart,
                  PreferredNode.QuadPart,
-                 (__int64)v250);
+                 (__int64)v248);
         goto LABEL_814;
       case 0x87u:
-        v225 = (PVOID **)v246.QuadPart;
-        if ( (unsigned int)v243 >= 0x1000000 || v245.LowPart >= 0x100 )
+        v223 = (PVOID **)v244.QuadPart;
+        if ( (unsigned int)v241 >= 0x1000000 || v243.LowPart >= 0x100 )
         {
           goto LABEL_39;
         }
-        LODWORD(OutBufferSize) = (LOBYTE(v245.LowPart) >> 5) | (8 * ((32 * (_DWORD)v243) | v245.LowPart & 0x1F));
-        *v225 = RaidNvmeIceQuerySupport((__int64)&OutBufferSize);
+        LODWORD(OutBufferSize) = (LOBYTE(v243.LowPart) >> 5) | (8 * ((32 * (_DWORD)v241) | v243.LowPart & 0x1F));
+        *v223 = RaidNvmeIceQuerySupport((__int64)&OutBufferSize);
         Pool = 0;
         goto LABEL_814;
       case 0x88u:
-        ProcNumber = (_PROCESSOR_NUMBER)v247.LowPart;
+        ProcNumber = (_PROCESSOR_NUMBER)v245.LowPart;
         p_ProcNumber = &ProcNumber;
 LABEL_132:
         Pool = StorpQueueWorkItemInternal(
                  v4,
-                 (signed __int64)v243,
-                 (volatile signed __int64 *)v245.QuadPart,
-                 v246.QuadPart,
+                 (signed __int64)v241,
+                 (volatile signed __int64 *)v243.QuadPart,
+                 v244.QuadPart,
                  p_ProcNumber);
         goto LABEL_814;
       case 0x8Cu:
         Feature_TBTNVMe_RTD3__private_IsEnabledPreCheck();
-        if ( !(unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting(0LL) )
+        if ( !(unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting() )
         {
           goto LABEL_810;
         }
-        if ( (unsigned int)v243 >= 0x1000000 || v245.LowPart >= 0x100 )
+        if ( (unsigned int)v241 >= 0x1000000 || v243.LowPart >= 0x100 )
         {
           goto LABEL_39;
         }
-        LODWORD(OutBufferSize) = (LOBYTE(v245.LowPart) >> 5) | (8 * ((32 * (_DWORD)v243) | v245.LowPart & 0x1F));
-        Pool = RaidNvmeIceQueryNvmeCapabilities(
-                 (__int64)&OutBufferSize,
-                 (void *)v246.QuadPart,
-                 v247.LowPart,
-                 v247.LowPart);
+        LODWORD(OutBufferSize) = (LOBYTE(v243.LowPart) >> 5) | (8 * ((32 * (_DWORD)v241) | v243.LowPart & 0x1F));
+        Pool = RaidNvmeIceQueryNvmeCapabilities((__int64)&OutBufferSize, (void *)v244.QuadPart, v245.LowPart);
         goto LABEL_814;
       case 0x8Du:
         Feature_TBTNVMe_RTD3__private_IsEnabledPreCheck();
-        if ( !(unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting(0LL) )
+        if ( !(unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting() )
         {
           goto LABEL_810;
         }
-        if ( (unsigned int)v243 >= 0x1000000 || v245.LowPart >= 0x100 )
+        if ( (unsigned int)v241 >= 0x1000000 || v243.LowPart >= 0x100 )
         {
           goto LABEL_39;
         }
-        LODWORD(OutBufferSize) = (LOBYTE(v245.LowPart) >> 5) | (8 * ((32 * (_DWORD)v243) | v245.LowPart & 0x1F));
+        LODWORD(OutBufferSize) = (LOBYTE(v243.LowPart) >> 5) | (8 * ((32 * (_DWORD)v241) | v243.LowPart & 0x1F));
         Pool = RaidNvmeIceConfigureExclusionRanges(
                  a2,
                  (__int64)&OutBufferSize,
-                 v246.QuadPart,
-                 v247.QuadPart,
-                 v248.QuadPart);
+                 v244.QuadPart,
+                 v245.QuadPart,
+                 v246.QuadPart);
         goto LABEL_814;
       case 0x8Eu:
         Feature_TBTNVMe_RTD3__private_IsEnabledPreCheck();
-        if ( !(unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting(0LL) )
+        if ( !(unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting() )
         {
           goto LABEL_810;
         }
-        if ( (unsigned int)v243 >= 0x1000000 || v245.LowPart >= 0x100 )
+        if ( (unsigned int)v241 >= 0x1000000 || v243.LowPart >= 0x100 )
         {
           goto LABEL_39;
         }
-        LODWORD(OutBufferSize) = (LOBYTE(v245.LowPart) >> 5) | (8 * ((32 * (_DWORD)v243) | v245.LowPart & 0x1F));
-        Pool = RaidNvmeIceEnableNvmeDevice(a2, (__int64)&OutBufferSize, v246.QuadPart, v247.QuadPart);
+        LODWORD(OutBufferSize) = (LOBYTE(v243.LowPart) >> 5) | (8 * ((32 * (_DWORD)v241) | v243.LowPart & 0x1F));
+        Pool = RaidNvmeIceEnableNvmeDevice(a2, (__int64)&OutBufferSize, v244.QuadPart, v245.QuadPart);
         goto LABEL_814;
       case 0x8Fu:
         Feature_TBTNVMe_RTD3__private_IsEnabledPreCheck();
-        if ( !(unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting(0LL) )
+        if ( !(unsigned int)Feature_SteelixInlineNvmeCryptoEngineForQC8480__private_IsEnabledWithReporting() )
         {
           goto LABEL_810;
         }
-        v226 = v245.LowPart;
-        v227 = v246;
-        if ( !v243 || !v246.QuadPart )
+        v224 = v243.LowPart;
+        v225 = v244;
+        if ( !v241 || !v244.QuadPart )
         {
           goto LABEL_39;
         }
-        v228 = RaidGetAssociatedXrb((__int64)v243);
-        v229 = v226 - 1;
-        if ( v229 )
+        v226 = RaidGetAssociatedXrb((__int64)v241);
+        v227 = v224 - 1;
+        if ( v227 )
         {
-          if ( v229 == 1 )
+          if ( v227 == 1 )
           {
-            *(_DWORD *)v227.QuadPart = *(unsigned __int16 *)(v228 + 808);
+            *(_DWORD *)v225.QuadPart = *(unsigned __int16 *)(v226 + 808);
             Pool = 0;
-            *(_DWORD *)(v227.QuadPart + 4) = *(unsigned __int16 *)(v228 + 810);
-            *(_DWORD *)(v227.QuadPart + 8) = *(_DWORD *)(v228 + 880);
-            *(_QWORD *)(v227.QuadPart + 16) = *(_QWORD *)(v228 + 832);
+            *(_DWORD *)(v225.QuadPart + 4) = *(unsigned __int16 *)(v226 + 810);
+            *(_DWORD *)(v225.QuadPart + 8) = *(_DWORD *)(v226 + 880);
+            *(_QWORD *)(v225.QuadPart + 16) = *(_QWORD *)(v226 + 832);
           }
         }
         else
         {
           Pool = 0;
-          *(_DWORD *)v227.QuadPart = **(_DWORD **)(v228 + 792);
-          *(_DWORD *)(v227.QuadPart + 4) = *(_DWORD *)(*(_QWORD *)(v228 + 792) + 4LL);
-          *(_DWORD *)(v227.QuadPart + 8) = *(_DWORD *)(*(_QWORD *)(v228 + 792) + 8LL);
-          *(_QWORD *)(v227.QuadPart + 16) = *(_QWORD *)(*(_QWORD *)(v228 + 792) + 16LL);
+          *(_DWORD *)v225.QuadPart = **(_DWORD **)(v226 + 792);
+          *(_DWORD *)(v225.QuadPart + 4) = *(_DWORD *)(*(_QWORD *)(v226 + 792) + 4LL);
+          *(_DWORD *)(v225.QuadPart + 8) = *(_DWORD *)(*(_QWORD *)(v226 + 792) + 8LL);
+          *(_QWORD *)(v225.QuadPart + 16) = *(_QWORD *)(*(_QWORD *)(v226 + 792) + 16LL);
         }
         goto LABEL_814;
       case 0x90u:
         Feature_TBTNVMe_RTD3__private_IsEnabledPreCheck();
-        if ( !(unsigned int)Feature_SteelixNvmeIceInterfaceV3__private_IsEnabledWithReporting(0LL) )
+        if ( !(unsigned int)Feature_SteelixNvmeIceInterfaceV3__private_IsEnabledWithReporting() )
         {
           goto LABEL_810;
         }
-        v215 = v247.QuadPart;
-        v216 = v248.LowPart;
-        v217 = PreferredNode.LowPart;
-        v218 = (__int64 *)v250;
-        v219 = (__int64)v251;
-        v220 = v252;
-        v221 = v246.QuadPart;
-        LODWORD(OutBufferSize) = NVMeIceMakeNvmePciAddress((int)v243, v245.LowPart);
-        Pool = RaidNvmeIceIoStart((__int64)&OutBufferSize, v221, v215, v216, v217, v218, v219, (__int64)v220);
+        v213 = v245.QuadPart;
+        v214 = v246.LowPart;
+        v215 = PreferredNode.LowPart;
+        v216 = (__int64 *)v248;
+        v217 = (__int64)v249;
+        v218 = v250;
+        v219 = v244.QuadPart;
+        LODWORD(OutBufferSize) = NVMeIceMakeNvmePciAddress((int)v241, v243.LowPart);
+        Pool = RaidNvmeIceIoStart((__int64)&OutBufferSize, v219, v213, v214, v215, v216, v217, (__int64)v218);
         goto LABEL_814;
       case 0x91u:
         Feature_TBTNVMe_RTD3__private_IsEnabledPreCheck();
-        if ( !(unsigned int)Feature_SteelixNvmeIceInterfaceV3__private_IsEnabledWithReporting(0LL) )
+        if ( !(unsigned int)Feature_SteelixNvmeIceInterfaceV3__private_IsEnabledWithReporting() )
         {
           goto LABEL_810;
         }
-        v222 = v246.QuadPart;
-        v223 = (int)v243;
-        v224 = v245.LowPart;
-        if ( v246.QuadPart )
+        v220 = v244.QuadPart;
+        v221 = (int)v241;
+        v222 = v243.LowPart;
+        if ( v244.QuadPart )
         {
-          if ( RaidGetAssociatedXrb(v246.QuadPart) )
+          if ( RaidGetAssociatedXrb(v244.QuadPart) )
           {
-            LODWORD(OutBufferSize) = NVMeIceMakeNvmePciAddress(v223, v224);
-            Pool = RaidNvmeIceIoComplete((__int64)&OutBufferSize, v222);
+            LODWORD(OutBufferSize) = NVMeIceMakeNvmePciAddress(v221, v222);
+            Pool = RaidNvmeIceIoComplete((__int64)&OutBufferSize, v220);
           }
           else
           {
@@ -3259,14 +3253,14 @@ LABEL_810:
         goto LABEL_814;
     }
   }
-  RaidpPortGetAdapter(v4, &v234, &v236);
-  if ( !v234
-    || (v9 = ExtensionExtendedFuncReplace((__int64)&dword_1401751E8, a1, (__int64)v234, (__int64)va),
+  RaidpPortGetAdapter(v4, &v232, &v234);
+  if ( !v232
+    || (v9 = ExtensionExtendedFuncReplace((__int64)&dword_1401751E8, a1, (__int64)v232, (__int64)va),
         OutBufferSize = 0LL,
         v9 == -1073741822) )
   {
     v4 = a2;
-    v6 = v236;
+    v6 = v234;
     goto LABEL_17;
   }
   return (unsigned int)RaidNtStatusToStorStatus(v9);

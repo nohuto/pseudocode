@@ -17,17 +17,15 @@
  *     MiWritePteShadow
  */
 
-__int64 __fastcall MiSwapHardFaultPage(__int64 *a1, __int64 a2, __int64 a3)
+__int64 __fastcall MiSwapHardFaultPage(unsigned __int64 *a1, __int64 a2, __int64 a3)
 {
   __int64 v6; // rax
-  __int64 v7; // rbx
+  unsigned __int64 v7; // rbx
   int v8; // ebp
-  __int64 v9; // rcx
-  int v10; // eax
-  unsigned int v11; // ebx
+  unsigned int v9; // ebx
   __int64 result; // rax
-  int v13; // [rsp+50h] [rbp+8h]
-  unsigned __int64 updated; // [rsp+58h] [rbp+10h] BYREF
+  int v11; // [rsp+50h] [rbp+8h]
+  unsigned __int64 updated; // [rsp+58h] [rbp+10h]
 
   v6 = MI_READ_PTE_LOCK_FREE((unsigned __int64)a1);
   updated = MiUpdateTransitionPteFrame(v6, 0xAAAAAAAAAAAAAAABuLL * ((a3 + 0x220000000000LL) >> 4));
@@ -35,25 +33,24 @@ __int64 __fastcall MiSwapHardFaultPage(__int64 *a1, __int64 a2, __int64 a3)
   v8 = 0;
   if ( MiPteInShadowRange((unsigned __int64)a1) )
   {
-    v10 = MiSanitizeShadowPxe(v9, (__int64)&updated);
     v7 = updated;
-    v8 = v10;
+    v8 = MiSanitizeShadowPxe();
   }
   *a1 = v7;
   if ( v8 )
   {
-    MiWritePteShadow((__int64)a1, v7);
+    MiWritePteShadow((__int64)a1);
   }
-  v11 = 0;
+  v9 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a3 + 24), 0x3FuLL) )
   {
     do
     {
-      if ( (++v11 & HvlLongSpinCountMask) == 0
+      if ( (++v9 & HvlLongSpinCountMask) == 0
         && (HvlEnlightenments & 0x40) != 0
         && KiCheckVpBackingLongSpinWaitHypercall() )
       {
-        HvlNotifyLongSpinWait(v11);
+        HvlNotifyLongSpinWait(v9);
       }
       else
       {
@@ -83,9 +80,9 @@ __int64 __fastcall MiSwapHardFaultPage(__int64 *a1, __int64 a2, __int64 a3)
   }
   else
   {
-    HIWORD(v13) = HIWORD(*(_DWORD *)(a3 + 32));
-    LOWORD(v13) = 1;
-    *(_DWORD *)(a3 + 32) = v13;
+    HIWORD(v11) = HIWORD(*(_DWORD *)(a3 + 32));
+    LOWORD(v11) = 1;
+    *(_DWORD *)(a3 + 32) = v11;
   }
   result = 0x7FFFFFFFFFFFFFFFLL;
   _InterlockedAnd64((volatile signed __int64 *)(a2 + 24), 0x7FFFFFFFFFFFFFFFuLL);

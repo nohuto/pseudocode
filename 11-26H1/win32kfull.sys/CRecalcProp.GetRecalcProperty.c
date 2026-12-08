@@ -26,19 +26,14 @@
  *     _GetProp
  */
 
-struct CRecalcProp *__fastcall CRecalcProp::GetRecalcProperty(
-        const struct tagWND *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+struct CRecalcProp *__fastcall CRecalcProp::GetRecalcProperty(const struct tagWND *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  __int64 v7; // r9
 
   if ( (*((_DWORD *)a1 + 95) & 0x80u) == 0 )
   {
     return 0LL;
   }
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  return (struct CRecalcProp *)GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43422), 1LL, v7);
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  return (struct CRecalcProp *)GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43422), 1u);
 }

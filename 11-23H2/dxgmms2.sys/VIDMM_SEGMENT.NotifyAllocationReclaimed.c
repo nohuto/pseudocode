@@ -48,7 +48,7 @@ void __fastcall VIDMM_SEGMENT::NotifyAllocationReclaimed(VIDMM_SEGMENT *this, st
                                -*((_QWORD *)a2 + 2)) < *((_QWORD *)a2 + 2) )
       {
         WdLogSingleEntry1(1LL, 2151LL);
-        DxgkLogInternalTriageEvent(v7, 0x40000LL, v8, (__int64)L"Underflow encountered.\n", 2151LL, 0LL, 0LL, 0LL);
+        DxgkLogInternalTriageEvent(v7, 0x40000LL, v8);
       }
       *(_QWORD *)(*((_QWORD *)this + 1) + 40208LL) -= *((_QWORD *)a2 + 2);
     }

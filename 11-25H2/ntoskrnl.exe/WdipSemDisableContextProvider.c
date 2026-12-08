@@ -27,7 +27,7 @@ __int64 __fastcall WdipSemDisableContextProvider(__int64 a1, char a2)
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v5 = 0;
-  v6 = KeAbPreAcquire((__int64)&qword_140F022A8, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&qword_140F022A8, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F022A8, 0LL);
   v8 = v6;
   if ( v7 )

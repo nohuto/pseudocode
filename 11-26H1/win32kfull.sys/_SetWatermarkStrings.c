@@ -9,72 +9,70 @@
  *     RtlReadULongFromUser
  */
 
-__int64 __fastcall SetWatermarkStrings(unsigned int *a1, int a2, __int64 a3)
+__int64 __fastcall SetWatermarkStrings(unsigned int *a1, __int64 a2)
 {
-  HANDLE v4; // rbx
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
-  int v9; // edx
-  unsigned __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r14
+  HANDLE v3; // rbx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // r14
   int i; // esi
   unsigned __int64 ULong64FromUser; // rax
-  ULONG64 v15; // rdx
-  __int64 v16; // rbx
-  unsigned __int64 v17; // rcx
-  UNICODE_STRING v18; // [rsp+30h] [rbp-48h]
+  ULONG64 v12; // rdx
+  __int64 v13; // rbx
+  unsigned __int64 v14; // rcx
+  UNICODE_STRING v15; // [rsp+30h] [rbp-48h]
   UNICODE_STRING SourceString; // [rsp+40h] [rbp-38h] BYREF
 
   SourceString = 0LL;
-  v4 = *(HANDLE *)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 64672);
-  if ( PsGetCurrentProcessId() != v4 )
+  v3 = *(HANDLE *)(W32GetUserSessionState(a1, a2) + 64672);
+  if ( PsGetCurrentProcessId() != v3 )
   {
     return 0LL;
   }
-  v12 = W32GetUserSessionState(v6, v5, v7) + 67616;
+  v9 = W32GetUserSessionState(v5, v4) + 67616;
   for ( i = 0; !i; i = 1 )
   {
-    *(_DWORD *)(&v18.MaximumLength + 1) = 0;
-    *(_DWORD *)&v18.Length = RtlReadULongFromUser(a1);
+    *(_DWORD *)(&v15.MaximumLength + 1) = 0;
+    *(_DWORD *)&v15.Length = RtlReadULongFromUser(a1);
     ULong64FromUser = RtlReadULong64FromUser(a1 + 2);
-    v18.Buffer = (PWCH)ULong64FromUser;
-    SourceString = v18;
+    v15.Buffer = (PWCH)ULong64FromUser;
+    SourceString = v15;
     if ( (ULong64FromUser & 1) != 0 )
     {
       ExRaiseDatatypeMisalignment();
     }
-    v15 = ULong64FromUser + v18.Length + 2LL;
-    if ( v15 <= ULong64FromUser || v15 >= MmUserProbeAddress )
+    v12 = ULong64FromUser + v15.Length + 2LL;
+    if ( v12 <= ULong64FromUser || v12 >= MmUserProbeAddress )
     {
       ExRaiseAccessViolation();
     }
-    if ( v18.Length > v18.MaximumLength )
+    if ( v15.Length > v15.MaximumLength )
     {
-      if ( (v18.Length & 1) != 0 )
+      if ( (v15.Length & 1) != 0 )
       {
 LABEL_15:
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 84);
       }
       ExRaiseAccessViolation();
     }
-    if ( (v18.Length & 1) != 0 )
+    if ( (v15.Length & 1) != 0 )
     {
       goto LABEL_15;
     }
-    *(_QWORD *)(v12 + 144) = v12 + 152;
-    v16 = v12 + 16LL * i;
-    *(_WORD *)(v16 + 136) = 0;
-    *(_WORD *)(v16 + 138) = 256;
-    RtlCopyUnicodeString((PUNICODE_STRING)(v16 + 136), &SourceString);
-    v17 = *(unsigned __int16 *)(v16 + 136);
-    if ( v17 >= (unsigned __int64)*(unsigned __int16 *)(v16 + 138) - 2 )
+    *(_QWORD *)(v9 + 144) = v9 + 152;
+    v13 = v9 + 16LL * i;
+    *(_WORD *)(v13 + 136) = 0;
+    *(_WORD *)(v13 + 138) = 256;
+    RtlCopyUnicodeString((PUNICODE_STRING)(v13 + 136), &SourceString);
+    v14 = *(unsigned __int16 *)(v13 + 136);
+    if ( v14 >= (unsigned __int64)*(unsigned __int16 *)(v13 + 138) - 2 )
     {
-      v17 = *(unsigned __int16 *)(v12 + 16LL * i + 138) - 2LL;
+      v14 = *(unsigned __int16 *)(v9 + 16LL * i + 138) - 2LL;
     }
-    v10 = v17 >> 1;
-    *(_WORD *)(*(_QWORD *)(v12 + 144) + 2 * v10) = 0;
+    v8 = v14 >> 1;
+    *(_WORD *)(*(_QWORD *)(v9 + 144) + 2 * v8) = 0;
   }
-  return SetProductVersionInfo(v10, v9, v11);
+  return SetProductVersionInfo(v8, v7);
 }

@@ -75,7 +75,7 @@ BOOLEAN CmpAcquireShutdownRundown()
   result = ExfAcquireRundownProtection(&CmpShutdownRundown);
   if ( !result )
   {
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     return 0;
   }
   return result;

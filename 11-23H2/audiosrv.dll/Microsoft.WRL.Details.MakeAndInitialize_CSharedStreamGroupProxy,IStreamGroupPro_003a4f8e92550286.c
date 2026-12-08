@@ -86,8 +86,7 @@ LABEL_17:
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,IInspectable>::CanCastTo(
                       v19 + 312,
-                      v21,
-                      (__int64)a1);
+                      v21);
       }
       if ( CanCastTo < 0 )
       {

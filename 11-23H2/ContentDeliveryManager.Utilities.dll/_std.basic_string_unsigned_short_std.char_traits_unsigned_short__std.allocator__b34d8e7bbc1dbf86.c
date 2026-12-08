@@ -14,6 +14,6 @@ __int64 __fastcall std::basic_string_unsigned_short_std::char_traits_unsigned_sh
 
   v2 = *(_QWORD *)(a2 + 120);
   *(_QWORD *)(a2 + 120) = v2;
-  *(_QWORD *)(a2 + 136) = std::_Allocate<unsigned short>(v2 + 1, 0LL);
+  *(_QWORD *)(a2 + 136) = std::_Allocate<unsigned short>(v2 + 1);
   return 0LL;
 }

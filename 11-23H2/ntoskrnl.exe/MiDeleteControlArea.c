@@ -28,14 +28,13 @@ void __fastcall MiDeleteControlArea(_DWORD *P)
   volatile signed __int64 *v5; // rbx
   __int64 v6; // rdi
   __int64 v7; // r13
-  __int64 v8; // r9
-  __int64 v9; // rdi
-  unsigned __int64 v10; // r15
+  __int64 v8; // rdi
+  unsigned __int64 v9; // r15
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v14; // eax
-  bool v15; // zf
+  int v13; // eax
+  bool v14; // zf
 
   v1 = 0LL;
   v2 = P[14];
@@ -43,12 +42,12 @@ void __fastcall MiDeleteControlArea(_DWORD *P)
   v5 = (volatile signed __int64 *)(v4 + 1416);
   if ( (v2 & 0x20) != 0 )
   {
-    v9 = *((_QWORD *)P + 12);
-    if ( (*(_QWORD *)(v9 + 40) & 0xFFFFFFFFFFFFFFF8uLL) > 8 )
+    v8 = *((_QWORD *)P + 12);
+    if ( (*(_QWORD *)(v8 + 40) & 0xFFFFFFFFFFFFFFF8uLL) > 8 )
     {
-      SeReleaseImageValidationContext((void *)(*(_QWORD *)(v9 + 40) & 0xFFFFFFFFFFFFFFF8uLL));
+      SeReleaseImageValidationContext((void *)(*(_QWORD *)(v8 + 40) & 0xFFFFFFFFFFFFFFF8uLL));
     }
-    MiFreeRelocations(P, *(_QWORD **)(v9 + 32));
+    MiFreeRelocations(P, *(_QWORD **)(v8 + 32));
   }
   else if ( (v2 & 0x80u) == 0 )
   {
@@ -65,7 +64,7 @@ void __fastcall MiDeleteControlArea(_DWORD *P)
         if ( (*(_BYTE *)(v6 + 34) & 1) != 0 && (*(_DWORD *)(v6 + 48) & 0x3FFFFFFF) != 0 )
         {
           MiUpdateSubsectionCrossPartitionRefs((_DWORD *)v6, 1);
-          v10 = ExAcquireSpinLockExclusive(P + 18);
+          v9 = ExAcquireSpinLockExclusive(P + 18);
           v1 += MiDecrementSubsectionViewCount((__int64 *)v6, 24);
           ExReleaseSpinLockExclusiveFromDpcLevel(P + 18);
           if ( (_DWORD)KiIrqlFlags )
@@ -73,21 +72,21 @@ void __fastcall MiDeleteControlArea(_DWORD *P)
             CurrentIrql = KeGetCurrentIrql();
             if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
               && CurrentIrql <= 0xFu
-              && (unsigned __int8)v10 <= 0xFu
+              && (unsigned __int8)v9 <= 0xFu
               && CurrentIrql >= 2u )
             {
               CurrentPrcb = KeGetCurrentPrcb();
               SchedulerAssist = CurrentPrcb->SchedulerAssist;
-              v14 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v10 + 1));
-              v15 = (v14 & SchedulerAssist[5]) == 0;
-              SchedulerAssist[5] &= v14;
-              if ( v15 )
+              v13 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v9 + 1));
+              v14 = (v13 & SchedulerAssist[5]) == 0;
+              SchedulerAssist[5] &= v13;
+              if ( v14 )
               {
                 KiRemoveSystemWorkPriorityKick(CurrentPrcb);
               }
             }
           }
-          __writecr8(v10);
+          __writecr8(v9);
           *(_WORD *)(v6 + 34) &= ~1u;
         }
         ExFreePoolWithTag((PVOID)v6, 0);
@@ -96,7 +95,7 @@ void __fastcall MiDeleteControlArea(_DWORD *P)
       while ( v7 );
       if ( v1 )
       {
-        MiReturnCrossPartitionSectionCharges(v4, 1, v1, v8);
+        MiReturnCrossPartitionSectionCharges(v4, 1, v1);
       }
     }
   }

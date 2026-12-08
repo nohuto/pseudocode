@@ -10,16 +10,12 @@ __int64 __fastcall tip2::details::merged_data<_tip_SetSpotlightCollectionTest_at
         __int64 a1,
         __int64 a2)
 {
-  __int64 v3; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v4; // [rsp+28h] [rbp-20h]
+  const char *v3; // [rsp+20h] [rbp-28h] BYREF
+  char v4; // [rsp+28h] [rbp-20h]
+  __int64 v5; // [rsp+30h] [rbp-18h]
 
-  LOBYTE(v4) = 4;
-  return tson::input_archive::operator()<tson::nvp<tip2::test_data_basic &>>(
-           a2,
-           (__int64)&v3,
-           a1 + 256,
-           a2,
-           (__int64)"test",
-           v4,
-           (a1 + 256) & -(__int64)(a1 != 0));
+  v4 = 4;
+  v3 = "test";
+  v5 = (a1 + 256) & -(__int64)(a1 != 0);
+  return tson::input_archive::operator()<tson::nvp<tip2::test_data_basic &>>(a2, (__int64)&v3);
 }

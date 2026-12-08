@@ -159,9 +159,9 @@ unsigned __int64 __fastcall KiEndThreadCycleAccumulation(struct _KPRCB *a1, __in
         {
           v81 = *(_QWORD *)(v10 + 200);
           InternalData = HalpTimerGetInternalData(v10);
-          if ( *(__int64 (**)(__int64))(v10 + 112) == HalpHpetQueryCounter )
+          if ( *(__int64 (**)())(v10 + 112) == HalpHpetQueryCounter )
           {
-            Counter = HalpHpetQueryCounter(InternalData);
+            Counter = HalpHpetQueryCounter();
           }
           else
           {
@@ -360,9 +360,9 @@ LABEL_78:
     {
       v69 = *(_QWORD *)(v10 + 200);
       v70 = HalpTimerGetInternalData(v10);
-      if ( *(__int64 (**)(__int64))(v10 + 112) == HalpHpetQueryCounter )
+      if ( *(__int64 (**)())(v10 + 112) == HalpHpetQueryCounter )
       {
-        v71 = HalpHpetQueryCounter(v70);
+        v71 = HalpHpetQueryCounter();
       }
       else
       {

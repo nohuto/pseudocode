@@ -16,7 +16,7 @@ __int64 __fastcall winrt::implements<SnapInteraction::InteractionTracker,winrt::
   __int64 v5; // r8
   _QWORD *v6; // rcx
 
-  if ( winrt::operator==(a2, &winrt::impl::guid_v<IInspectable>, a1 - 24) )
+  if ( winrt::operator==(a2, &winrt::impl::guid_v<IInspectable>) )
   {
     v4 = v3 + 16;
   }

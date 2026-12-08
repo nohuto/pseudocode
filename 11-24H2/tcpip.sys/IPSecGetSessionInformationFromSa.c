@@ -43,10 +43,7 @@ __int64 __fastcall IPSecGetSessionInformationFromSa(int a1, __int64 a2, __int64 
   {
     while ( 1 )
     {
-      CurrentSecurityInfo = IPSecGetCurrentSecurityInfo(
-                              a2,
-                              v6,
-                              *(unsigned int *)(*(_QWORD *)(a2 + 192) + 16LL * (unsigned int)v6));
+      CurrentSecurityInfo = IPSecGetCurrentSecurityInfo(a2, v6);
       v13 = v12 - 1;
       if ( !v13 )
       {

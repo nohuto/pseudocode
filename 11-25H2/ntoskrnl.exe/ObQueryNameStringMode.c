@@ -180,7 +180,7 @@ LABEL_46:
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v17 = KeAbPreAcquire((__int64)(p_Blink + 2), 0LL, 0LL);
+      v17 = KeAbPreAcquire((__int64)(p_Blink + 2), 0LL);
       v51 = v17;
       if ( _InterlockedCompareExchange64(p_Blink + 2, 17LL, 0LL) )
       {
@@ -206,7 +206,7 @@ LABEL_46:
         ExfReleasePushLockShared(p_Blink + 2);
       }
       KeAbPostRelease((ULONG_PTR)(p_Blink + 2));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       v20 = v44;
       v21 = v55;
       while ( v21 != v58 && v21 != ObpRootDirectoryObject && v21 && ((__int64)v21[1].LastLock & 0x20) == 0 )
@@ -215,7 +215,7 @@ LABEL_46:
         v63 = KeGetCurrentThread();
         --v63->KernelApcDisable;
         BugCheckParameter2 = (signed __int64 *)&v21[-1].IrpListLock;
-        v22 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+        v22 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
         v52 = v22;
         v23 = BugCheckParameter2;
         if ( _InterlockedCompareExchange64(BugCheckParameter2, 17LL, 0LL) )
@@ -244,7 +244,7 @@ LABEL_46:
             v23 = BugCheckParameter2;
           }
           KeAbPostRelease((ULONG_PTR)v23);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
           v20 = v44 + 8;
           break;
         }
@@ -258,7 +258,7 @@ LABEL_46:
           v25 = (ULONG_PTR)BugCheckParameter2;
         }
         KeAbPostRelease(v25);
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         ObfDereferenceObject(Object);
         v21 = v56;
         Object = v56;
@@ -312,7 +312,7 @@ LABEL_50:
         memmove(v29, *((const void **)v11 + 2), v28);
         v64 = KeGetCurrentThread();
         --v64->KernelApcDisable;
-        v30 = KeAbPreAcquire((__int64)(p_Blink + 2), 0LL, 0LL);
+        v30 = KeAbPreAcquire((__int64)(p_Blink + 2), 0LL);
         v53 = v30;
         if ( _InterlockedCompareExchange64(p_Blink + 2, 17LL, 0LL) )
         {
@@ -335,7 +335,7 @@ LABEL_50:
           ExfReleasePushLockShared(p_Blink + 2);
         }
         KeAbPostRelease((ULONG_PTR)(p_Blink + 2));
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         while ( 1 )
         {
           if ( v57 == v58 || v57 == ObpRootDirectoryObject || !v57 || ((__int64)v57[1].LastLock & 0x20) != 0 )
@@ -359,7 +359,7 @@ LABEL_50:
           v65 = KeGetCurrentThread();
           --v65->KernelApcDisable;
           BugCheckParameter2a = v60 + 2;
-          v33 = KeAbPreAcquire((__int64)(v60 + 2), 0LL, 0LL);
+          v33 = KeAbPreAcquire((__int64)(v60 + 2), 0LL);
           v54 = v33;
           v34 = (signed __int64 *)(v60 + 2);
           if ( _InterlockedCompareExchange64(v60 + 2, 17LL, 0LL) )
@@ -391,7 +391,7 @@ LABEL_50:
               ExfReleasePushLockShared(BugCheckParameter2a);
             }
             KeAbPostRelease((ULONG_PTR)BugCheckParameter2a);
-            KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            KeLeaveCriticalRegionThread();
             goto LABEL_102;
           }
           memmove(v36, *(const void **)(v32 + 16), v35);
@@ -400,7 +400,7 @@ LABEL_50:
             ExfReleasePushLockShared(BugCheckParameter2a);
           }
           KeAbPostRelease((ULONG_PTR)BugCheckParameter2a);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
         }
         if ( _InterlockedCompareExchange64(v34, 0LL, 17LL) != 17 )
         {
@@ -408,7 +408,7 @@ LABEL_50:
           v34 = (signed __int64 *)(v60 + 2);
         }
         KeAbPostRelease((ULONG_PTR)v34);
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         v27 = v46 - 6;
         v38 = v46 - 6;
         v39 = v46 - 6;

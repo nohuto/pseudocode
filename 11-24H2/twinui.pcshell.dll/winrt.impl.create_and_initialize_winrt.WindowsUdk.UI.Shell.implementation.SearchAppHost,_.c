@@ -11,13 +11,10 @@
 _QWORD *winrt::impl::create_and_initialize<winrt::WindowsUdk::UI::Shell::implementation::SearchAppHost,>()
 {
   _QWORD *v0; // rbx
-  __int64 v1; // rdx
 
   v0 = operator new(184LL);
   memset_0(v0, 0, 0xB8uLL);
-  winrt::impl::producers_base<winrt::WindowsUdk::UI::Shell::implementation::SearchAppHost,std::tuple<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::WindowsUdk::UI::Shell::ISearchAppHost2,winrt::WindowsUdk::UI::Shell::ISearchAppHost3,winrt::WindowsUdk::UI::Shell::ISearchAppHost4,winrt::WindowsUdk::UI::Shell::ISearchAppHost5>>::producers_base<winrt::WindowsUdk::UI::Shell::implementation::SearchAppHost,std::tuple<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::WindowsUdk::UI::Shell::ISearchAppHost2,winrt::WindowsUdk::UI::Shell::ISearchAppHost3,winrt::WindowsUdk::UI::Shell::ISearchAppHost4,winrt::WindowsUdk::UI::Shell::ISearchAppHost5>>(
-    v0 + 2,
-    v1);
+  winrt::impl::producers_base<winrt::WindowsUdk::UI::Shell::implementation::SearchAppHost,std::tuple<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::WindowsUdk::UI::Shell::ISearchAppHost2,winrt::WindowsUdk::UI::Shell::ISearchAppHost3,winrt::WindowsUdk::UI::Shell::ISearchAppHost4,winrt::WindowsUdk::UI::Shell::ISearchAppHost5>>::producers_base<winrt::WindowsUdk::UI::Shell::implementation::SearchAppHost,std::tuple<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::WindowsUdk::UI::Shell::ISearchAppHost2,winrt::WindowsUdk::UI::Shell::ISearchAppHost3,winrt::WindowsUdk::UI::Shell::ISearchAppHost4,winrt::WindowsUdk::UI::Shell::ISearchAppHost5>>(v0 + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   v0[1] = 1LL;
   v0[7] = 0LL;

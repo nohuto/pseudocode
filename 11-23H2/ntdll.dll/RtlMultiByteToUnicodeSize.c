@@ -18,7 +18,7 @@ NTSTATUS RtlMultiByteToUnicodeSize(PULONG BytesInUnicodeString, PCSTR MultiByteS
   __int64 v9; // rax
   signed __int32 v10[8]; // [rsp+0h] [rbp-38h] BYREF
 
-  if ( (unsigned __int8)RtlpIsUtf8Process(BytesInUnicodeString, MultiByteString, BytesInMultiByteString) )
+  if ( RtlpIsUtf8Process() )
   {
     if ( UTF8StringByteCount )
     {

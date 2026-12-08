@@ -19,9 +19,9 @@ void __fastcall CMouseProcessor::CommitMousePosAndMoveCursor(
         struct tagPOINT a3,
         struct _MousePacketPerf *a4)
 {
-  unsigned int v7; // ebx
+  int v7; // ebx
   __int64 *v8; // r15
-  unsigned int v9; // eax
+  int v9; // eax
   __int64 v10; // rdx
   BOOL v11; // esi
   BOOL v12; // edi
@@ -82,7 +82,7 @@ LABEL_8:
     goto LABEL_8;
   }
 LABEL_9:
-  InputTraceLogging::Mouse::CommitPosition(*v8, v10, v7);
+  InputTraceLogging::Mouse::CommitPosition(*v8, v10);
   if ( v7 && (v7 & 1) == 0 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2370);

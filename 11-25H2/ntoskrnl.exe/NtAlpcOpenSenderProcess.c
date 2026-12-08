@@ -158,7 +158,7 @@ NTSTATUS NtAlpcOpenSenderProcess(
     goto LABEL_41;
   }
   v23 = (signed __int64 *)(v22 + 352);
-  v24 = KeAbPreAcquire(v22 + 352, 0LL, 0LL);
+  v24 = KeAbPreAcquire(v22 + 352, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v22 + 352), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(v22 + 352), 0, v24, v22 + 352);
@@ -219,6 +219,6 @@ LABEL_41:
   ObfDereferenceObject(Object);
   v11 = STATUS_PORT_DISCONNECTED;
 LABEL_24:
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v11;
 }

@@ -16,9 +16,8 @@ void __fastcall std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b85
         __int64 *a1,
         unsigned __int64 a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   unsigned __int64 v5; // rax
   unsigned __int64 v7; // rsi
   __int64 *v8; // rdi
@@ -37,7 +36,6 @@ void __fastcall std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b85
   __int64 ***v21; // [rsp+20h] [rbp-28h] BYREF
   std::_Ref_count_base *v22; // [rsp+28h] [rbp-20h]
 
-  v4 = a4;
   v5 = a2 - (_QWORD)a1;
   v7 = a2;
   v8 = a1;
@@ -48,20 +46,18 @@ void __fastcall std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b85
       std::_Make_heap_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(
         (__int64)v8,
         v7,
-        v4);
-      std::_Sort_heap_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(v8, v7, v4);
+        a4);
+      std::_Sort_heap_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(v8, v7, a4);
       return;
     }
-    LOBYTE(a4) = v4;
     std::_Partition_by_median_guess_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(
       &v21,
       (__int64 ***)v8,
-      v7,
-      a4);
+      v7);
     v10 = v21;
     v11 = v22;
     a3 = (a3 >> 2) + (a3 >> 1);
-    LOBYTE(v12) = v4;
+    LOBYTE(v12) = a4;
     if ( (__int64)(((char *)v21 - (char *)v8) & 0xFFFFFFFFFFFFFFF0uLL) >= (__int64)((v7 - (_QWORD)v22) & 0xFFFFFFFFFFFFFFF0uLL) )
     {
       std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(v22, v7, a3, v12);

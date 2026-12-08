@@ -67,7 +67,7 @@ void __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
   v3 = 0LL;
   v38 = &v38;
   v4 = *(_QWORD *)(*(_QWORD *)(a1 + 24) + 48LL);
-  v6 = KeAbPreAcquire(v4, 0LL, 0LL);
+  v6 = KeAbPreAcquire(v4, 0LL);
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(1uLL);
   if ( KiIrqlFlags )
@@ -106,7 +106,7 @@ void __fastcall FsRtlReleaseEofLock(__int64 a1, volatile signed __int32 *a2)
       v9 = 3;
       if ( v8 )
       {
-        v8 = KeAbPreAcquire(v4, (__int64)v8, 0LL);
+        v8 = KeAbPreAcquire(v4, (__int64)v8);
       }
     }
   }

@@ -120,7 +120,7 @@ LABEL_13:
       case 2:
         if ( *((_DWORD *)DeviceExtension + 60) == 2 )
         {
-          DpiPdoHandleStopDevice((__int64)Pdo, (__int64)Tag);
+          DpiPdoHandleStopDevice((__int64)Pdo);
         }
         v17 = (_IO_REMOVE_LOCK *)(DeviceExtension + 64);
         if ( DeviceExtension[509] )

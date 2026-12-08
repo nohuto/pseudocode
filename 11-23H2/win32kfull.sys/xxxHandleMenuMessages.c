@@ -63,7 +63,7 @@ __int64 __fastcall xxxHandleMenuMessages(__int64 a1, __int64 a2, __int64 **a3)
   int v34; // r9d
   int v35; // eax
   int v36; // edx
-  unsigned __int64 MenuStateWindow; // rax
+  struct tagWND *MenuStateWindow; // rax
   int v38; // r9d
   __int64 v39; // r14
   int v40; // eax
@@ -238,11 +238,11 @@ LABEL_66:
           pt.y = SWORD1(v9);
           if ( !PtInRect(&rc, pt) )
           {
-            MenuStateWindow = GetMenuStateWindow((_QWORD *)a2);
+            MenuStateWindow = (struct tagWND *)GetMenuStateWindow((_QWORD *)a2);
             if ( MenuStateWindow )
             {
               *(_DWORD *)(a2 + 8) = v38 | 0x80;
-              PostMessage(MenuStateWindow, 500LL, 0LL, 0LL);
+              PostMessage(MenuStateWindow, 0x1F4u, 0LL, 0LL);
             }
           }
         }

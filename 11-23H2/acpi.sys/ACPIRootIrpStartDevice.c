@@ -24,7 +24,7 @@ __int64 __fastcall ACPIRootIrpStartDevice(ULONG_PTR a1, _IRP *a2)
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   _IO_STACK_LOCATION *v12; // rax
   __int64 v13; // rcx
-  int Status; // edi
+  NTSTATUS Status; // edi
   _IO_STACK_LOCATION *v15; // rdx
   unsigned int MinorFunction; // r15d
   unsigned int *SecurityContext; // rdx
@@ -81,7 +81,7 @@ __int64 __fastcall ACPIRootIrpStartDevice(ULONG_PTR a1, _IRP *a2)
   v12[-1].Context = &Event;
   v12[-1].Control = -32;
   Status = IofCallDriver(*(PDEVICE_OBJECT *)(v7 + 776), a2);
-  if ( Status == 259 )
+  if ( Status == STATUS_PENDING )
   {
     KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
     Status = a2->IoStatus.Status;

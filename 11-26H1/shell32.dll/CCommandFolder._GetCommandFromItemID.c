@@ -35,7 +35,7 @@ __int64 __fastcall CCommandFolder::_GetCommandFromItemID(
   __int128 Buf2; // [rsp+38h] [rbp-18h] BYREF
 
   *a4 = 0LL;
-  v7 = CItemIDFactory<COMMANDITEM,117842473>::_IsValid((unsigned __int16 *)a2, (__int64)a2, (__int64)a3);
+  v7 = CItemIDFactory<COMMANDITEM,117842473>::_IsValid((unsigned __int16 *)a2);
   v8 = v7;
   if ( (-(__int64)(v7 != 0LL) & (unsigned __int64)(v7 + 7)) == 0 )
   {

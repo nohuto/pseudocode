@@ -30,7 +30,7 @@ _OWORD *__fastcall MiProtectSystemImage(__int64 a1, int a2)
   unsigned int v16; // r11d
   int v17; // r15d
   unsigned __int64 v18; // r13
-  __int64 v19; // rdx
+  int v19; // edx
   unsigned __int64 v20; // rsi
   int v21; // r9d
   unsigned __int64 v22; // r11
@@ -50,7 +50,7 @@ _OWORD *__fastcall MiProtectSystemImage(__int64 a1, int a2)
   unsigned int v36; // eax
   unsigned __int64 v37; // r8
   unsigned __int64 v38; // r10
-  unsigned int v39; // [rsp+30h] [rbp-A8h]
+  int v39; // [rsp+30h] [rbp-A8h]
   unsigned int v40; // [rsp+34h] [rbp-A4h]
   int v42; // [rsp+3Ch] [rbp-9Ch]
   int v43; // [rsp+40h] [rbp-98h]
@@ -102,7 +102,7 @@ _OWORD *__fastcall MiProtectSystemImage(__int64 a1, int a2)
     v42 = -1073741824;
     v15 = (unsigned __int64)&v10[40 * v8 + 23];
     v17 = v8 + 1;
-    PteAddress = MiGetPteAddress((unsigned __int64)v2, v13, v7);
+    PteAddress = MiGetPteAddress((unsigned __int64)v2);
     v18 = 0LL;
     v39 = 0;
     v47 = PteAddress + 8LL * (v9 + (v16 >> 12));
@@ -119,7 +119,7 @@ _OWORD *__fastcall MiProtectSystemImage(__int64 a1, int a2)
       else
       {
         v45 = (unsigned __int64)&v2[*((unsigned int *)v12 + 3)];
-        v20 = MiGetPteAddress(v45, -(__int64)(*((_DWORD *)v12 + 4) < *((_DWORD *)v12 + 2)) & 0xFFFFFFFFFFFFFFF8uLL);
+        v20 = MiGetPteAddress(v45);
         v24 = *(_DWORD *)((char *)v12 + v23 + 16);
         v19 = v39;
         v40 = v24;
@@ -136,7 +136,6 @@ _OWORD *__fastcall MiProtectSystemImage(__int64 a1, int a2)
           v26 = PteAddress;
         }
         v18 = 0LL;
-        v19 = 0LL;
         PteAddress = v26;
         v39 = 0;
       }
@@ -161,7 +160,7 @@ _OWORD *__fastcall MiProtectSystemImage(__int64 a1, int a2)
       }
       else
       {
-        v31 = MiGetPteAddress(v15, v19);
+        v31 = MiGetPteAddress(v15);
         v35 = v31;
         if ( v31 == v20 )
         {

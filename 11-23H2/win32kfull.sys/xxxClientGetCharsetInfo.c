@@ -29,7 +29,7 @@ __int64 __fastcall xxxClientGetCharsetInfo(int a1, _OWORD *a2)
   v14 = 0LL;
   v15 = 0LL;
   v13 = a1;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v10, (__int64)a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v10);
   EtwTraceBeginCallback(69LL);
   v3 = KeUserModeCallback(69LL, (__int64)&v13, 36LL, (__int64)v12, (__int64)&v11);
   EtwTraceEndCallback(69LL);

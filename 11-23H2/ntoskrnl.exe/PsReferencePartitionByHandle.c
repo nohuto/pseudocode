@@ -24,7 +24,7 @@ __int64 __fastcall PsReferencePartitionByHandle(unsigned __int64 a1, int a2, cha
 {
   unsigned int v5; // ebx
   ULONG Tag; // esi
-  char v8; // al
+  PVOID Next; // r8
   void *v9; // r8
   __int64 result; // rax
   __int64 v11; // [rsp+50h] [rbp+8h] BYREF
@@ -35,11 +35,11 @@ __int64 __fastcall PsReferencePartitionByHandle(unsigned __int64 a1, int a2, cha
   LOBYTE(a4) = a3;
   if ( a1 == -1LL )
   {
-    v8 = PsReferencePartitionSafe((__int64)KeGetCurrentThread()->ApcState.Process[2].SwapListEntry.Next);
+    Next = KeGetCurrentThread()->ApcState.Process[2].SwapListEntry.Next;
   }
   else if ( a1 == -2LL )
   {
-    v8 = PsReferencePartitionSafe((__int64)PspSystemPartition);
+    Next = PspSystemPartition;
   }
   else
   {
@@ -48,9 +48,9 @@ __int64 __fastcall PsReferencePartitionByHandle(unsigned __int64 a1, int a2, cha
     {
       return result;
     }
-    v8 = PsReferencePartitionSafe(v11);
+    Next = (PVOID)v11;
   }
-  if ( v8 )
+  if ( PsReferencePartitionSafe((__int64)Next) )
   {
     *a5 = v9;
   }

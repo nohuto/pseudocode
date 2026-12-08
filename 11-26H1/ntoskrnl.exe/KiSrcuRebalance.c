@@ -22,14 +22,13 @@ __int64 __fastcall KiSrcuRebalance(__int64 *a1, int a2)
   __int64 v13; // rbp
   BOOL v14; // edi
   __int64 i; // rdi
-  __int64 v16; // r8
-  __int64 v17; // r8
-  int v18; // eax
-  __int64 v19; // r9
-  __int64 v20; // rcx
-  __int64 v21; // rax
-  signed __int64 v22; // r8
-  unsigned int v23; // [rsp+70h] [rbp+8h]
+  KIRQL v16; // r8
+  int v17; // eax
+  __int64 v18; // r9
+  __int64 v19; // rcx
+  __int64 v20; // rax
+  signed __int64 v21; // r8
+  unsigned int v22; // [rsp+70h] [rbp+8h]
 
   if ( (a1[8] & 1) == 0 )
   {
@@ -61,7 +60,7 @@ __int64 __fastcall KiSrcuRebalance(__int64 *a1, int a2)
       v8 = (unsigned int)v7;
       v9 = 0;
       v10 = (unsigned __int8)byte_140F16164[v7];
-      v23 = v10;
+      v22 = v10;
       while ( v9 < v10 )
       {
         v11 = 56LL * v9 + a1[v8 + 2];
@@ -75,45 +74,45 @@ __int64 __fastcall KiSrcuRebalance(__int64 *a1, int a2)
           {
             for ( i = *(_QWORD *)v11; i; i = *(_QWORD *)i )
             {
-              LOBYTE(v16) = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(i + 16));
-              if ( (int)KiSrcuCompareGraceSequence(*(_QWORD *)(v11 + 32), v13, v16) >= 0 )
+              KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(i + 16));
+              if ( (int)KiSrcuCompareGraceSequence(*(_QWORD *)(v11 + 32), v13) >= 0 )
               {
                 goto LABEL_30;
               }
-              v18 = KiSrcuCompareGraceSequence(v13, *(_QWORD *)(i + 24), v17);
-              if ( v18 < 0 )
+              v17 = KiSrcuCompareGraceSequence(v13, *(_QWORD *)(i + 24));
+              if ( v17 < 0 )
               {
                 goto LABEL_30;
               }
-              v20 = *(_QWORD *)(i + 40);
-              if ( v20 )
+              v19 = *(_QWORD *)(i + 40);
+              if ( v19 )
               {
-                if ( v18 > 0 )
+                if ( v17 > 0 )
                 {
-                  v13 = v19;
-                  *(_QWORD *)(i + 48) |= *(_QWORD *)(*(_QWORD *)(v11 + 8) + 8LL) | v20;
+                  v13 = v18;
+                  *(_QWORD *)(i + 48) |= *(_QWORD *)(*(_QWORD *)(v11 + 8) + 8LL) | v19;
                 }
               }
               else
               {
                 *(_QWORD *)(i + 24) = v13;
               }
-              v21 = *(_QWORD *)(v11 + 8);
+              v20 = *(_QWORD *)(v11 + 8);
               *(_QWORD *)(v11 + 32) = v13;
-              *(_QWORD *)(i + 40) |= *(_QWORD *)(v21 + 8);
+              *(_QWORD *)(i + 40) |= *(_QWORD *)(v20 + 8);
               if ( *(_QWORD *)(i + 40) != **(_QWORD **)(i + 8) )
               {
 LABEL_30:
-                KeReleaseSpinLock((PKSPIN_LOCK)(i + 16), v17);
+                KeReleaseSpinLock((PKSPIN_LOCK)(i + 16), v16);
                 goto LABEL_31;
               }
               *(_QWORD *)(i + 40) = 0LL;
               *(_QWORD *)(i + 48) = 0LL;
-              KeReleaseSpinLock((PKSPIN_LOCK)(i + 16), v17);
+              KeReleaseSpinLock((PKSPIN_LOCK)(i + 16), v16);
               v11 = i;
             }
-            while ( (int)KiSrcuCompareGraceSequence(v13, a1[6], a1[6]) > 0
-                 && v22 != _InterlockedCompareExchange64(a1 + 6, v13, v22) )
+            while ( (int)KiSrcuCompareGraceSequence(v13, a1[6]) > 0
+                 && v21 != _InterlockedCompareExchange64(a1 + 6, v13, v21) )
             {
               ;
             }
@@ -123,7 +122,7 @@ LABEL_30:
 LABEL_31:
           v8 = (unsigned int)v7;
         }
-        v10 = v23;
+        v10 = v22;
         ++v9;
       }
     }

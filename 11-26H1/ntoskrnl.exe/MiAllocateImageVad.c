@@ -37,7 +37,7 @@ __int64 __fastcall MiAllocateImageVad(__int64 a1)
   v1 = *(_QWORD *)(a1 + 8);
   v3 = *(_QWORD *)(a1 + 32);
   v4 = *(_QWORD *)(v1 + 88);
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(64LL, 144LL, 543449430LL, CurrentProcessorColor | 0x80000000);
   v7 = (__int64)PoolMm;
   if ( !PoolMm )

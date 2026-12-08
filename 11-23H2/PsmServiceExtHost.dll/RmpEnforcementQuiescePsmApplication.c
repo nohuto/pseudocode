@@ -9,7 +9,7 @@
 
 void __fastcall RmpEnforcementQuiescePsmApplication(struct _RM_ACTIVITY_HOST *a1)
 {
-  if ( (int)RmpSystemChangePsmApplicationState(a1, 1, 0LL) < 0 )
+  if ( (int)RmpSystemChangePsmApplicationState(a1, 1) < 0 )
   {
     MicrosoftTelemetryAssertTriggeredNoArgs();
   }

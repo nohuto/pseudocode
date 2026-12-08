@@ -11,9 +11,8 @@
  *     RtlCopyFromUser
  */
 
-__int64 __fastcall xxxClientCopyImage(__int64 a1, __int64 a2, int a3, int a4, int a5)
+__int64 __fastcall xxxClientCopyImage(__int64 a1, int a2, int a3, int a4, int a5)
 {
-  int v5; // edi
   int v6; // ebx
   __int64 result; // rax
   __int64 Destination[3]; // [rsp+30h] [rbp-38h] BYREF
@@ -25,7 +24,6 @@ __int64 __fastcall xxxClientCopyImage(__int64 a1, __int64 a2, int a3, int a4, in
   volatile void *Source; // [rsp+70h] [rbp+8h] BYREF
   int v15; // [rsp+78h] [rbp+10h] BYREF
 
-  v5 = a2;
   Source = 0LL;
   v15 = 0;
   v9 = a1;
@@ -33,7 +31,7 @@ __int64 __fastcall xxxClientCopyImage(__int64 a1, __int64 a2, int a3, int a4, in
   v11 = a3;
   v12 = a4;
   v13 = a5;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)Destination);
   EtwTraceBeginCallback(64LL);
   v6 = KeUserModeCallback(64LL, (__int64)&v9, 24LL, (__int64)&Source, (__int64)&v15);
   EtwTraceEndCallback(64LL);
@@ -48,7 +46,7 @@ __int64 __fastcall xxxClientCopyImage(__int64 a1, __int64 a2, int a3, int a4, in
   Destination[1] = Destination[0];
   if ( Destination[0] )
   {
-    if ( v5 )
+    if ( a2 )
     {
       return HMValidateHandleNoRip(Destination[0], 3);
     }

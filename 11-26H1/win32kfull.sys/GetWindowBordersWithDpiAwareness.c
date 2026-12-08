@@ -17,14 +17,14 @@
  *     GetWindowDpiLastNotify
  */
 
-__int64 __fastcall GetWindowBordersWithDpiAwareness(const struct tagWND *a1, __int64 a2, char a3, __int64 a4)
+__int64 __fastcall GetWindowBordersWithDpiAwareness(const struct tagWND *a1, __int64 a2, char a3, unsigned int a4)
 {
-  __int64 v5; // r8
-  int WindowDpiLastNotify; // ebx
+  int v5; // r8d
+  unsigned int WindowDpiLastNotify; // ebx
   const struct tagWND *v7; // rdx
   __int64 v8; // rax
   __int64 v9; // rax
-  int v10; // ebp
+  unsigned int v10; // ebp
   __int64 v11; // rax
   int v12; // r14d
   int v13; // r12d
@@ -32,15 +32,13 @@ __int64 __fastcall GetWindowBordersWithDpiAwareness(const struct tagWND *a1, __i
   int v15; // esi
   __int64 v17; // rdx
   __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  __int64 v21; // rax
+  __int64 v19; // rax
   int DpiDependentMetric; // eax
 
-  v5 = 1LL;
+  v5 = 1;
   WindowDpiLastNotify = a4;
   v7 = a1;
-  if ( !(_DWORD)a4 )
+  if ( !a4 )
   {
     v8 = *((_QWORD *)a1 + 5);
     a1 = (const struct tagWND *)(*(_DWORD *)(v8 + 288) & 0xF);
@@ -53,8 +51,8 @@ __int64 __fastcall GetWindowBordersWithDpiAwareness(const struct tagWND *a1, __i
       WindowDpiLastNotify = GetWindowDpiLastNotify((__int64)v7);
     }
     else if ( !(_DWORD)a1
-           && (v21 = *(_QWORD *)(*((_QWORD *)v7 + 2) + 488LL)) != 0
-           && (a1 = **(const struct tagWND ***)(v21 + 8), (*((_DWORD *)a1 + 16) & 1) != 0) )
+           && (v19 = *(_QWORD *)(*((_QWORD *)v7 + 2) + 488LL)) != 0
+           && (a1 = **(const struct tagWND ***)(v19 + 8), (*((_DWORD *)a1 + 16) & 1) != 0) )
     {
       WindowDpiLastNotify = 96;
     }
@@ -98,18 +96,18 @@ __int64 __fastcall GetWindowBordersWithDpiAwareness(const struct tagWND *a1, __i
   }
   else
   {
-    v18 = *(_QWORD *)(W32GetUserSessionState(a1, v7, v5, a4) + 21040);
+    v18 = *(_QWORD *)(W32GetUserSessionState(a1, v7) + 21040);
     if ( WindowDpiLastNotify == *(unsigned __int16 *)(v18 + 6998) )
     {
-      v15 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v18, v17, v19, v20) + 21040) + 2400LL);
+      v15 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v18, v17) + 21040) + 2400LL);
     }
     else if ( WindowDpiLastNotify == 96 )
     {
-      v15 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v18, v17, v19, v20) + 21040) + 2520LL);
+      v15 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v18, v17) + 21040) + 2520LL);
     }
     else
     {
-      if ( (unsigned int)GetDpiCacheIndex(WindowDpiLastNotify) == -1 )
+      if ( (unsigned int)GetDpiCacheIndex(WindowDpiLastNotify, v17) == -1 )
       {
         DpiDependentMetric = ScaleSystemMetricForDPIWithoutCache(29, WindowDpiLastNotify);
       }

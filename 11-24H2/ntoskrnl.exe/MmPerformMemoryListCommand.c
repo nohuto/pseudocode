@@ -80,7 +80,7 @@ LABEL_16:
 LABEL_17:
   if ( v13 )
   {
-    PsDereferencePartition(*((_QWORD *)v4 + 23), 1867541837LL);
+    PsDereferencePartition(*((_QWORD *)v4 + 23));
   }
   return v9;
 }

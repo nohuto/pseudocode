@@ -24,7 +24,7 @@ bool __fastcall CDWMDisplay::IsEquivalentTo(CDWMDisplay *this, const struct CDWM
     || !TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEquivalentTo(
           (_DWORD *)this + 14,
           (_DWORD *)a2 + 14)
-    || !operator==((_DWORD *)this + 10, (_DWORD *)a2 + 10, (__int64)a2 + 40)
+    || !operator==((_DWORD *)this + 10, (_DWORD *)a2 + 10)
     && (v4[2] > *v4 && v4[3] > v4[1] || v5[2] > *v5 && v5[3] > v5[1])
     && (!TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsInfinite(v4)
      || !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsInfinite(v6)) )

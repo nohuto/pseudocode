@@ -16,13 +16,11 @@ const void **__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned s
         const void **a1)
 {
   signed int v2; // edi
-  int v3; // eax
 
   v2 = *((_DWORD *)*a1 - 4);
-  v3 = *((_DWORD *)*a1 - 3) - v2;
-  if ( (v3 | (1 - *((_DWORD *)*a1 - 2))) < 0 )
+  if ( ((*((_DWORD *)*a1 - 3) - v2) | (1 - *((_DWORD *)*a1 - 2))) < 0 )
   {
-    ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, v2, v3 | (unsigned int)(1 - *((_DWORD *)*a1 - 2)));
+    ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, v2);
   }
   _o__wcsupr_s((__int64)*a1, v2 + 1);
   ATL::CSimpleStringT<unsigned short,0>::SetLength((__int64 *)a1, v2);

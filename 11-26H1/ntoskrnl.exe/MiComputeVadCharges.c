@@ -49,8 +49,7 @@ __int64 __fastcall MiComputeVadCharges(__int64 a1, __int64 a2)
       result = MiResidentPagesForSpan(
                  (*(unsigned int *)(v5 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v5 + 32) << 32)) << 12,
                  ((*(unsigned int *)(v5 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v5 + 33) << 32)) << 12) | 0xFFF,
-                 0,
-                 *(unsigned int *)(v5 + 24));
+                 0);
       v7 = result;
     }
     *(_QWORD *)a2 = v7;

@@ -5136,7 +5136,7 @@ NtUserMNDragLeave	0x1D8690	.text	NtUserMNDragLeave.c	955d156a2a6a84c9
 NtUserMNDragOver	0x1D8730	.text	NtUserMNDragOver.c	1f50ad1310fe6985
 NtUserMagControl	0x1D8810	.text	NtUserMagControl.c	0ad98d1a83aae0e6
 NtUserMagGetContextInformation	0x1D88C0	.text	NtUserMagGetContextInformation.c	be9eeb71982823bd
-NtUserMagSetContextInformation	0x1D8DD0	.text	NtUserMagSetContextInformation.c	a8e071834c25483d
+NtUserMagSetContextInformation	0x1D8DD0	.text	NtUserMagSetContextInformation.c	fec514ac053046dc
 NtUserMenuItemFromPoint	0x1D9760	.text	NtUserMenuItemFromPoint.c	0118643b29e5b397
 NtUserMessageBeep	0x1D9920	.text	NtUserMessageBeep.c	c0d3b19a70056ba6
 NtUserMinMaximize	0x1D99C0	.text	NtUserMinMaximize.c	0c7e834c1f3125ef
@@ -6203,7 +6203,7 @@ xxxTrackPopupMenuEx	0x234F28	.text	xxxTrackPopupMenuEx.c	3f09dea6cc027795
 ?MNIsCachedBmpOnly@@YAHPEAUtagITEM@@@Z	0x23652C	.text	MNIsCachedBmpOnly.c	021f50fe891f4c9f
 ?RecalcDCVisRgn@@YAXPEAUHDC__@@@Z	0x236550	.text	RecalcDCVisRgn.c	dbfa1717aa3ed800
 ?xxxDrawItemUnderline@@YAXAEBV?$SmartObjStackRef@UtagMENU@@@@PEAUtagITEM@@PEAUHDC__@@HHPEAGJ@Z	0x2365BC	.text	xxxDrawItemUnderline.c	89100e1f30b23a8f
-?xxxDrawMenuItemText@@YAXAEBV?$SmartObjStackRef@UtagMENU@@@@PEAUtagITEM@@PEAUHDC__@@HHPEAGHH@Z	0x236778	.text	xxxDrawMenuItemText.c	7d578111244f8ef7
+?xxxDrawMenuItemText@@YAXAEBV?$SmartObjStackRef@UtagMENU@@@@PEAUtagITEM@@PEAUHDC__@@HHPEAGHH@Z	0x236778	.text	xxxDrawMenuItemText.c	8cdf76d4a769a42f
 ?xxxSendMenuDrawItemMessage@@YAXPEAUHDC__@@IAEBV?$SmartObjStackRef@UtagMENU@@@@PEAUtagITEM@@HHPEAUtagWND@@@Z	0x2369BC	.text	xxxSendMenuDrawItemMessage.c	1a6b9dab9626b059
 MNAnimate	0x236BB8	.text	MNAnimate.c	b508980a46d61263
 MNDrawArrow	0x236E08	.text	MNDrawArrow.c	a302260119885e6b

@@ -17,17 +17,17 @@
  *     VfKeIrqlLogRaise
  */
 
-char *__fastcall ViKeIrqlLogAndTrimMemory(char a1, __int64 a2, __int64 a3, __int64 a4)
+char *__fastcall ViKeIrqlLogAndTrimMemory(char a1)
 {
   char CurrentIrql; // di
-  char *v7; // rsi
+  char *v4; // rsi
 
   if ( !ViIrqlTrimAndLog )
   {
     return 0LL;
   }
   CurrentIrql = KeGetCurrentIrql();
-  v7 = VfKeIrqlLogRaise(CurrentIrql, a1, a3, a4);
+  v4 = VfKeIrqlLogRaise(CurrentIrql, a1);
   if ( KeAreInterruptsEnabled() && (unsigned __int8)CurrentIrql < 2u && (unsigned __int8)a1 >= 2u )
   {
     if ( ViIrqlTrimAndLog )
@@ -35,5 +35,5 @@ char *__fastcall ViKeIrqlLogAndTrimMemory(char a1, __int64 a2, __int64 a3, __int
       MmVerifierTrimMemory();
     }
   }
-  return v7;
+  return v4;
 }

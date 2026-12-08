@@ -11,38 +11,36 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,IAudioPumpDspResourceToken,IDeviceGraphBufferFactory,IDspAudioProcessingObjectFactory,IDspAudioEndpointFactory,IDspCrossProcessAudioEndpointFactory,IDspAudioProcessorFactory,IDspAudioPumpFactory>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _DWORD *v3; // rcx
-  _QWORD *v4; // r8
-  __int64 v5; // r9
-  _DWORD *v6; // rcx
-  _QWORD *v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rax
-  __int64 v11; // r9
-  _DWORD *v12; // r10
+  _DWORD *v2; // rcx
+  _QWORD *v3; // r8
+  __int64 v4; // r9
+  _DWORD *v5; // rcx
+  _QWORD *v6; // r8
+  __int64 v7; // r9
+  __int64 v8; // rax
+  __int64 v10; // r9
+  _DWORD *v11; // r10
 
-  if ( InlineIsEqualGUID(a2, &GUID_01627553_b4d6_4355_aa15_94838dfe3b14, a3, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_01627553_b4d6_4355_aa15_94838dfe3b14) )
   {
-    *v4 = v5;
+    *v3 = v4;
     return 0LL;
   }
-  if ( InlineIsEqualGUID(v3, &GUID_efda7688_8712_4632_a708_80997d72e7d2) )
+  if ( InlineIsEqualGUID(v2, &GUID_efda7688_8712_4632_a708_80997d72e7d2) )
   {
-    v9 = v8 + 8;
+    v8 = v7 + 8;
 LABEL_5:
-    *v7 = v9;
+    *v6 = v8;
     return 0LL;
   }
-  if ( InlineIsEqualGUID(v6, &GUID_e4cddf7d_6c38_4727_bd29_a2b0ab3f2605) )
+  if ( InlineIsEqualGUID(v5, &GUID_e4cddf7d_6c38_4727_bd29_a2b0ab3f2605) )
   {
-    v9 = v11 + 16;
+    v8 = v10 + 16;
     goto LABEL_5;
   }
   return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IDspAudioEndpointFactory,IDspCrossProcessAudioEndpointFactory,IDspAudioProcessorFactory,IDspAudioPumpFactory>::CanCastTo(
-           v11 + 24,
-           v12,
-           (__int64)v7);
+           v10 + 24,
+           v11);
 }

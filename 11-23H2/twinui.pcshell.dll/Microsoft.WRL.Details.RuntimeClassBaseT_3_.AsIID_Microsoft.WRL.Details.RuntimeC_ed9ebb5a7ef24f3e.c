@@ -14,20 +14,19 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
         _DWORD *a2,
         _QWORD *a3)
 {
-  __int64 v3; // rdi
   int CanCastTo; // ebx
-  _DWORD *v5; // r11
-  _DWORD *v6; // rcx
-  __int64 v7; // r9
-  _DWORD *v8; // rcx
-  __int64 v9; // r9
+  _DWORD *v4; // r11
+  _DWORD *v5; // rcx
+  __int64 v6; // r9
+  _DWORD *v7; // rcx
+  __int64 v8; // r9
+  _DWORD *v9; // rcx
   _DWORD *v10; // rcx
   _DWORD *v11; // rcx
   _DWORD *v12; // rcx
   _DWORD *v13; // rcx
-  _DWORD *v14; // rcx
-  int v15; // r10d
-  _DWORD *v16; // r11
+  int v14; // r10d
+  _DWORD *v15; // r11
 
   *a3 = 0LL;
   if ( !*a2
@@ -54,7 +53,6 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
       goto LABEL_34;
     }
 LABEL_3:
-    v3 = a1 + 8;
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                   a1 + 8,
                   a2,
@@ -63,26 +61,26 @@ LABEL_3:
     {
       goto LABEL_18;
     }
-    if ( !InlineIsEqualGUID(v5, &_uuidof__AUIWeakReferenceSource_Details_Platform__, a3, v3 + 104) )
+    if ( !InlineIsEqualGUID(v4, &_uuidof__AUIWeakReferenceSource_Details_Platform__) )
     {
-      if ( InlineIsEqualGUID(v6, &GUID_ea5d0de4_770d_4da0_a9f8_d7f9a140ff79, a3, v7 + 8)
-        || InlineIsEqualGUID(v8, &GUID_6a5e657d_223a_4875_838b_c311ed73523b, a3, v9 + 8)
-        || InlineIsEqualGUID(v10, &GUID_326a2a2b_1237_4b24_8d66_3a12716d64fa, a3, v9 + 8)
-        || InlineIsEqualGUID(v11, &GUID_5e575f11_41b8_4e5f_a100_ceaab370f70c, a3, v9 + 8)
-        || InlineIsEqualGUID(v12, &GUID_fbd5d9e9_e560_4560_8b72_872e1d434569, a3, v9 + 8)
-        || InlineIsEqualGUID(v13, &GUID_b7c623c4_971b_4c3e_96fe_89de6651d7db, a3, v9 + 8)
-        || InlineIsEqualGUID(v14, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, a3, v9 + 8)
-        || *v16 == 3
-        && v16[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
-        && v16[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4
-        && v16[3] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4] )
+      if ( InlineIsEqualGUID(v5, &GUID_ea5d0de4_770d_4da0_a9f8_d7f9a140ff79)
+        || InlineIsEqualGUID(v7, &GUID_6a5e657d_223a_4875_838b_c311ed73523b)
+        || InlineIsEqualGUID(v9, &GUID_326a2a2b_1237_4b24_8d66_3a12716d64fa)
+        || InlineIsEqualGUID(v10, &GUID_5e575f11_41b8_4e5f_a100_ceaab370f70c)
+        || InlineIsEqualGUID(v11, &GUID_fbd5d9e9_e560_4560_8b72_872e1d434569)
+        || InlineIsEqualGUID(v12, &GUID_b7c623c4_971b_4c3e_96fe_89de6651d7db)
+        || InlineIsEqualGUID(v13, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90)
+        || *v15 == 3
+        && v15[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
+        && v15[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4
+        && v15[3] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4] )
       {
-        *a3 = v9;
+        *a3 = v8;
         CanCastTo = 0;
       }
       else
       {
-        CanCastTo = v15;
+        CanCastTo = v14;
       }
 LABEL_18:
       if ( CanCastTo < 0 )
@@ -93,7 +91,7 @@ LABEL_19:
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
       return (unsigned int)CanCastTo;
     }
-    *a3 = v7;
+    *a3 = v6;
 LABEL_34:
     CanCastTo = 0;
     goto LABEL_19;

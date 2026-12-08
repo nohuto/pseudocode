@@ -24,7 +24,7 @@ __int64 __fastcall CCachedVisualImage::CreateForVisualSurface(struct CCompositio
 
   v4 = DefaultHeap::AllocClear(0x638uLL);
   if ( v4
-    && (v5 = CCachedVisualImage::CCachedVisualImage((__int64)v4, (__int64)a1, 2LL),
+    && (v5 = CCachedVisualImage::CCachedVisualImage((__int64)v4, (__int64)a1),
         v11 = v5,
         (v6 = (CCachedVisualImage *)v5) != 0LL) )
   {

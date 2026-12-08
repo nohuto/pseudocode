@@ -106,7 +106,7 @@ LABEL_2:
     if ( *((_QWORD *)SystemArgument1 + 201) )
     {
       --CurrentThread->KernelApcDisable;
-      v22 = KeAbPreAcquire((__int64)(SystemArgument1 + 1624), 0LL, 0LL);
+      v22 = KeAbPreAcquire((__int64)(SystemArgument1 + 1624), 0LL);
       v23 = v22;
       if ( _interlockedbittestandset64((volatile signed __int32 *)SystemArgument1 + 406, 0LL) )
       {
@@ -127,7 +127,7 @@ LABEL_2:
         ExfTryToWakePushLock((volatile signed __int64 *)SystemArgument1 + 203);
       }
       KeAbPostRelease((ULONG_PTR)(SystemArgument1 + 1624));
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
     }
     v5 = (_QWORD *)*((_QWORD *)SystemArgument1 + 240);
     if ( v5 )

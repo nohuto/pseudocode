@@ -26,7 +26,7 @@ __int64 __fastcall PsQueryRuntimeProcess(_QWORD *a1, _QWORD *a2)
   CurrentThread = KeGetCurrentThread();
   v3 = a1 + 188;
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire((__int64)(a1 + 188), 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)(a1 + 188), 0LL);
   if ( _InterlockedCompareExchange64(v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3, 0, v6, (__int64)v3);
@@ -48,7 +48,7 @@ __int64 __fastcall PsQueryRuntimeProcess(_QWORD *a1, _QWORD *a2)
     ExfReleasePushLockShared(v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   result = v7;
   *a2 = i;
   return result;

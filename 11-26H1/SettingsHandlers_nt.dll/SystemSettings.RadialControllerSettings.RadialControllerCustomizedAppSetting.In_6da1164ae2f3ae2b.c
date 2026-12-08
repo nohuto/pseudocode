@@ -33,31 +33,30 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerCus
   int ResourceStringById; // eax
   unsigned int v8; // ebx
   int v10; // edi
-  __int64 v11; // r8
   int i; // ebx
-  __int64 v13; // r14
+  __int64 v12; // r14
   PCWSTR StringRawBuffer; // rax
-  _QWORD *v15; // rax
+  _QWORD *v14; // rax
   HSTRING string; // [rsp+20h] [rbp-168h] BYREF
-  _QWORD v17[3]; // [rsp+28h] [rbp-160h] BYREF
-  _BYTE v18[16]; // [rsp+40h] [rbp-148h] BYREF
-  _BYTE v19[240]; // [rsp+50h] [rbp-138h] BYREF
-  _QWORD v20[4]; // [rsp+140h] [rbp-48h] BYREF
+  _QWORD v16[3]; // [rsp+28h] [rbp-160h] BYREF
+  _BYTE v17[16]; // [rsp+40h] [rbp-148h] BYREF
+  _BYTE v18[240]; // [rsp+50h] [rbp-138h] BYREF
+  _QWORD v19[4]; // [rsp+140h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+0h]
 
   v2 = (_OWORD *)((char *)this + 272);
   *((_QWORD *)this + 36) = 0LL;
   *(_WORD *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 272) = 0;
   v3 = (__int64 *)((char *)SystemSettings::RadialControllerSettings::RadialControllerSingleton::GetInstance() + 352);
-  std::wstring::wstring((__int64)v20, *((_QWORD *)this + 31));
+  std::wstring::wstring((__int64)v19, *((_QWORD *)this + 31));
   v4 = (void ***)std::map<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>>::operator[](
                    v3,
-                   (__int64)v20);
+                   (__int64)v19);
   std::vector<Windows::Data::Input::RadialControllerTool>::vector<Windows::Data::Input::RadialControllerTool>(
-    (__int64)v17,
+    (__int64)v16,
     v4);
-  std::wstring::_Tidy_deallocate((__int64)v20);
-  v5 = 0x8E38E38E38E38E39uLL * ((__int64)(v17[1] - v17[0]) >> 4);
+  std::wstring::_Tidy_deallocate((__int64)v19);
+  v5 = 0x8E38E38E38E38E39uLL * ((__int64)(v16[1] - v16[0]) >> 4);
   WindowsDeleteString(0LL);
   string = 0LL;
   ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
@@ -68,29 +67,29 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerCus
   if ( ResourceStringById >= 0 )
   {
     v10 = 0;
-    std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>((__int64)v18);
+    std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>((__int64)v17);
     for ( i = 0; i < (int)v5; ++i )
     {
-      v13 = 144LL * i;
-      if ( *(_QWORD *)(v13 + v17[0] + 56) )
+      v12 = 144LL * i;
+      if ( *(_QWORD *)(v12 + v16[0] + 56) )
       {
         if ( v10 > 0 )
         {
           StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-          std::operator<<<unsigned short,std::char_traits<unsigned short>>((__int64)v19, (__int64)StringRawBuffer);
+          std::operator<<<unsigned short,std::char_traits<unsigned short>>((__int64)v18, (__int64)StringRawBuffer);
         }
-        std::operator<<<unsigned short>((__int64)v19, v13 + v17[0] + 40LL, v11);
+        std::operator<<<unsigned short>((__int64)v18, v12 + v16[0] + 40LL);
         ++v10;
       }
     }
-    v15 = std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::str(
-            (__int64)v18,
-            v20);
-    std::wstring::operator=(v2, (__int64)v15);
-    std::wstring::_Tidy_deallocate((__int64)v20);
-    std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v18);
+    v14 = std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::str(
+            (__int64)v17,
+            v19);
+    std::wstring::operator=(v2, (__int64)v14);
+    std::wstring::_Tidy_deallocate((__int64)v19);
+    std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v17);
     WindowsDeleteString(string);
-    std::vector<Windows::Data::Input::RadialControllerTool>::_Tidy((__int64)v17);
+    std::vector<Windows::Data::Input::RadialControllerTool>::_Tidy((__int64)v16);
     return 0LL;
   }
   else
@@ -101,7 +100,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerCus
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersettingshandlers.cpp",
       (const char *)(unsigned int)ResourceStringById);
     WindowsDeleteString(string);
-    std::vector<Windows::Data::Input::RadialControllerTool>::_Tidy((__int64)v17);
+    std::vector<Windows::Data::Input::RadialControllerTool>::_Tidy((__int64)v16);
     return v8;
   }
 }

@@ -31,5 +31,5 @@ __int64 __fastcall TxfCompareViewIsoEntries(_RTL_AVL_TABLE *Table, char *FirstSt
   }
   v10[0] = v6;
   v8[0] = v6;
-  return dword_1400676C4[(int)NtOfsCollateUlongs(v10, v8, 0LL)];
+  return dword_1400676C4[(int)NtOfsCollateUlongs(v10, v8)];
 }

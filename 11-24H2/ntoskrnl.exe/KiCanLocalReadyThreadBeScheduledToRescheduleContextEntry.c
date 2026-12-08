@@ -24,8 +24,7 @@ unsigned __int8 __fastcall KiCanLocalReadyThreadBeScheduledToRescheduleContextEn
   int v11; // eax
   unsigned int v12; // r8d
   unsigned __int64 AvailableMask; // rcx
-  _KSCHEDULING_GROUP *volatile v15; // rax
-  __int64 v16; // rdx
+  __int64 v15; // rdx
 
   Prcb = a1->Prcb;
   v6 = a1;
@@ -56,9 +55,9 @@ unsigned __int8 __fastcall KiCanLocalReadyThreadBeScheduledToRescheduleContextEn
          (AvailableMask & Prcb->GroupSetMember) != 0)
      || (AvailableMask & a4->Affinity & SchedulerSubNode->NonParkedSet) == 0)
     && (Prcb == a3
-     || (v15 = *(_KSCHEDULING_GROUP *volatile *)(a2 + 104)) == 0LL
-     || !KiIsThreadConstrainedBySchedulingGroup(a2, (char *)v15 + Prcb->ScbOffset)
-     || !KiCheckForMaxOverQuotaScb(v16)
+     || !*(_QWORD *)(a2 + 104)
+     || !KiIsThreadConstrainedBySchedulingGroup(a2)
+     || !KiCheckForMaxOverQuotaScb(v15)
      || KiShouldPreemptionBeDeferred(a2)) )
   {
     return 1;

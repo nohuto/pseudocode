@@ -9,99 +9,98 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<LauncherViewOptions>,Windows::System::ILauncherOptions2,Windows::System::ILauncherOptions3,Windows::System::ILauncherOptions4,Microsoft::WRL::CloakedIid<Windows::System::Private::ILauncherOptionsInternal>,Microsoft::WRL::CloakedIid<IInitializeWithWindow>,Microsoft::WRL::FtmBase>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _DWORD *v3; // rcx
-  _QWORD *v4; // r8
-  __int64 v5; // r9
-  _DWORD *v6; // rcx
-  void **v7; // r8
-  __int64 v8; // r9
-  void *v9; // rax
+  _DWORD *v2; // rcx
+  _QWORD *v3; // r8
+  __int64 v4; // r9
+  _DWORD *v5; // rcx
+  void **v6; // r8
+  __int64 v7; // r9
+  void *v8; // rax
   BOOL IsEqualGUID; // eax
-  _DWORD *v11; // rcx
-  _QWORD *v12; // r8
-  __int64 v13; // r9
-  _DWORD *v14; // r10
-  unsigned int v15; // r11d
-  __int64 v16; // rax
+  _DWORD *v10; // rcx
+  _QWORD *v11; // r8
+  __int64 v12; // r9
+  _DWORD *v13; // r10
+  unsigned int v14; // r11d
+  __int64 v15; // rax
   __int64 result; // rax
-  __int64 v18; // r9
-  _DWORD *v19; // rcx
-  __int64 v20; // r9
-  _DWORD *v21; // rcx
-  __int64 v22; // r9
-  _DWORD *v23; // rcx
-  __int64 v24; // r9
-  _DWORD *v25; // rcx
+  __int64 v17; // r9
+  _DWORD *v18; // rcx
+  __int64 v19; // r9
+  _DWORD *v20; // rcx
+  __int64 v21; // r9
+  _DWORD *v22; // rcx
+  __int64 v23; // r9
+  _DWORD *v24; // rcx
+  __int64 v25; // r9
   __int64 v26; // r9
-  __int64 v27; // r9
-  const struct _GUID *v28; // r10
-  unsigned int v29; // r11d
+  const struct _GUID *v27; // r10
+  unsigned int v28; // r11d
 
-  if ( InlineIsEqualGUID(a2, &GUID_8a9b29f1_7ca7_49de_9bd3_3c5b7184f616, a3, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_8a9b29f1_7ca7_49de_9bd3_3c5b7184f616) )
   {
-    *v4 = v5;
+    *v3 = v4;
     return 0LL;
   }
-  if ( InlineIsEqualGUID(v3, &GUID_cb738c08_8b2d_4349_a14d_b969e62e964c) )
+  if ( InlineIsEqualGUID(v2, &GUID_cb738c08_8b2d_4349_a14d_b969e62e964c) )
   {
-    v9 = (void *)(v8 + 8);
+    v8 = (void *)(v7 + 8);
 LABEL_14:
-    *v7 = v9;
+    *v6 = v8;
     return 0LL;
   }
-  IsEqualGUID = InlineIsEqualGUID(v6, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa);
-  v15 = -2147467262;
+  IsEqualGUID = InlineIsEqualGUID(v5, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa);
+  v14 = -2147467262;
   if ( IsEqualGUID )
   {
-    v16 = v13 + 16;
+    v15 = v12 + 16;
 LABEL_7:
-    *v12 = v16;
+    *v11 = v15;
     result = 0LL;
     goto LABEL_11;
   }
-  if ( InlineIsEqualGUID(v11, &GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352) )
+  if ( InlineIsEqualGUID(v10, &GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352) )
   {
-    v16 = v18 + 24;
+    v15 = v17 + 24;
     goto LABEL_7;
   }
-  result = v15;
+  result = v14;
 LABEL_11:
-  if ( (_DWORD)result != v15 )
+  if ( (_DWORD)result != v14 )
   {
     return result;
   }
-  if ( InlineIsEqualGUID(v14, &GUID_3ba08eb4_6e40_4dce_a1a3_2f53950afb49) )
+  if ( InlineIsEqualGUID(v13, &GUID_3ba08eb4_6e40_4dce_a1a3_2f53950afb49) )
   {
-    v9 = (void *)(v20 + 88);
+    v8 = (void *)(v19 + 88);
     goto LABEL_14;
   }
-  if ( InlineIsEqualGUID(v19, &GUID_f0770655_4b63_4e3a_9107_4e687841923a) )
+  if ( InlineIsEqualGUID(v18, &GUID_f0770655_4b63_4e3a_9107_4e687841923a) )
   {
-    v9 = (void *)(v22 + 96);
+    v8 = (void *)(v21 + 96);
     goto LABEL_14;
   }
-  if ( InlineIsEqualGUID(v21, &GUID_ef6fd10e_e6fb_4814_a44e_57e8b9d9a01b) )
+  if ( InlineIsEqualGUID(v20, &GUID_ef6fd10e_e6fb_4814_a44e_57e8b9d9a01b) )
   {
-    v9 = (void *)(v24 + 104);
+    v8 = (void *)(v23 + 104);
     goto LABEL_14;
   }
-  if ( InlineIsEqualGUID(v23, &GUID_cf5d818d_6177_44ad_873c_6ede9b17f013) )
+  if ( InlineIsEqualGUID(v22, &GUID_cf5d818d_6177_44ad_873c_6ede9b17f013) )
   {
-    v9 = (void *)(v26 + 112);
+    v8 = (void *)(v25 + 112);
     goto LABEL_14;
   }
-  if ( InlineIsEqualGUID(v25, &GUID_3e68d4bd_7135_4d10_8018_9fb6d9f33fa1) )
+  if ( InlineIsEqualGUID(v24, &GUID_3e68d4bd_7135_4d10_8018_9fb6d9f33fa1) )
   {
-    v9 = (void *)(v27 + 120);
+    v8 = (void *)(v26 + 120);
     goto LABEL_14;
   }
-  result = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v27 + 128), v28, v7);
-  if ( (_DWORD)result == v29 )
+  result = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v26 + 128), v27, v6);
+  if ( (_DWORD)result == v28 )
   {
-    return v29;
+    return v28;
   }
   return result;
 }

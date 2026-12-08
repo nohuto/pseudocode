@@ -29,7 +29,7 @@
 
 __int64 __fastcall MiHotRemoveHugeRange(ULONG_PTR BugCheckParameter2, ULONG_PTR a2, int a3)
 {
-  _QWORD *v3; // r14
+  ULONG_PTR v3; // r14
   ULONG_PTR SizeOfBitMap; // rbx
   __int64 v5; // rsi
   ULONG_PTR v6; // r13
@@ -67,7 +67,7 @@ __int64 __fastcall MiHotRemoveHugeRange(ULONG_PTR BugCheckParameter2, ULONG_PTR 
   unsigned __int8 v40; // [rsp+A8h] [rbp+50h]
   _QWORD *v42; // [rsp+B8h] [rbp+60h] BYREF
 
-  v3 = (_QWORD *)BugCheckParameter2;
+  v3 = BugCheckParameter2;
   SizeOfBitMap = (BugCheckParameter2 >> 18) & 0x3FFFFF;
   v37 = a2;
   v5 = 0LL;
@@ -81,8 +81,8 @@ __int64 __fastcall MiHotRemoveHugeRange(ULONG_PTR BugCheckParameter2, ULONG_PTR 
   {
     while ( 1 )
     {
-      v10 = MiRestrictRangeToNode((ULONG_PTR)v3, v6);
-      MiPageToNode((ULONG_PTR)v3);
+      v10 = MiRestrictRangeToNode(v3, v6);
+      MiPageToNode(v3);
       v11 = v10 >> 18;
       if ( !(v10 >> 18) )
       {
@@ -141,8 +141,8 @@ LABEL_15:
       {
         MiFlushCacheRange(v3, v10);
       }
-      MiMarkHugeRangeIoPfnDeleted((ULONG_PTR)v3, v10);
-      v3 = (_QWORD *)((char *)v3 + v10);
+      MiMarkHugeRangeIoPfnDeleted(v3, v10);
+      v3 += v10;
       v6 -= v10;
       v37 = v6;
       if ( !v6 )

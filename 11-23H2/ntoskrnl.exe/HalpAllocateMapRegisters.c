@@ -84,7 +84,7 @@ __int64 __fastcall HalpAllocateMapRegisters(__int64 a1, unsigned int a2, unsigne
     {
       while ( v13 )
       {
-        IoFreeMapRegistersThunk(v7, a4[2 * --v13], a2);
+        IoFreeMapRegistersThunk(v7, a4[2 * --v13]);
       }
       return 3221225626LL;
     }

@@ -21,9 +21,7 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::SnapCom
   }
   try
   {
-    *a2 = winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::Window(
-            (__int64 *)v3,
-            296LL);
+    *a2 = winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::Window((__int64 *)v3);
     result = 0LL;
   }
   catch ( ... )

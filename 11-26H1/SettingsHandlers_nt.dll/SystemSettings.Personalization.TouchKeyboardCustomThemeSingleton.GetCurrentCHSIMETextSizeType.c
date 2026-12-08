@@ -27,7 +27,7 @@ __int64 SystemSettings::Personalization::TouchKeyboardCustomThemeSingleton::GetC
     return SystemSettings::Personalization::GetCurrentCHSIMETextSizeTypeUnvalidated();
   }
   std::wstring::wstring((__int64)v8, *((_QWORD *)qword_1803A9F18 + 22));
-  v2 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v8, 0LL);
+  v2 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v8);
   v3 = off_1802C5B98;
   while ( 1 )
   {

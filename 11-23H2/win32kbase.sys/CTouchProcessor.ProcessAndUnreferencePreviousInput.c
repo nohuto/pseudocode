@@ -24,7 +24,7 @@
 void __fastcall CTouchProcessor::ProcessAndUnreferencePreviousInput(
         struct _KTHREAD **this,
         const struct CPointerInfoNode *a2,
-        __int64 a3,
+        unsigned __int64 a3,
         unsigned int a4,
         int a5,
         int a6)

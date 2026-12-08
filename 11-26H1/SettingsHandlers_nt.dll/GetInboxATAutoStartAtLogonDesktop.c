@@ -17,33 +17,32 @@ __int64 __fastcall GetInboxATAutoStartAtLogonDesktop(int a1, _DWORD *a2)
 {
   __int64 v4; // r8
   int NameOfInboxAT; // eax
-  __int64 v6; // rdx
-  unsigned int v7; // edi
-  __int64 v8; // rbx
-  __int128 v10; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v11; // [rsp+30h] [rbp-28h]
-  __int128 v12; // [rsp+38h] [rbp-20h]
-  int v13; // [rsp+48h] [rbp-10h]
+  unsigned int v6; // edi
+  __int64 v7; // rbx
+  __int128 v9; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v10; // [rsp+30h] [rbp-28h]
+  __int128 v11; // [rsp+38h] [rbp-20h]
+  int v12; // [rsp+48h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  __int64 v15; // [rsp+68h] [rbp+10h] BYREF
+  __int64 v14; // [rsp+68h] [rbp+10h] BYREF
 
   *a2 = 0;
-  ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(&v15);
-  NameOfInboxAT = anonymous_namespace_::GetNameOfInboxAT(a1, &v15, v4);
-  v7 = NameOfInboxAT;
-  v8 = v15;
+  ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(&v14);
+  NameOfInboxAT = anonymous_namespace_::GetNameOfInboxAT(a1, &v14, v4);
+  v6 = NameOfInboxAT;
+  v7 = v14;
   if ( NameOfInboxAT >= 0 )
   {
+    v9 = 0LL;
     v10 = 0LL;
     v11 = 0LL;
-    v12 = 0LL;
-    v13 = 10;
-    StartList::GetLogonConfigList((__int64 *)&v10, v6);
+    v12 = 10;
+    StartList::GetLogonConfigList((__int64 *)&v9);
     *a2 = ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::Find(
-            &v10,
-            v8) != 0LL;
-    ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::RemoveAll((__int64 *)&v10);
-    v7 = 0;
+            &v9,
+            v7) != 0LL;
+    ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::RemoveAll((__int64 *)&v9);
+    v6 = 0;
   }
   else
   {
@@ -53,6 +52,6 @@ __int64 __fastcall GetInboxATAutoStartAtLogonDesktop(int a1, _DWORD *a2)
       (__int64)"enduser\\ezap\\easeofaccess\\atmanager\\atlist.cpp",
       (const char *)(unsigned int)NameOfInboxAT);
   }
-  ATL::CStringData::Release((ATL::CStringData *)(v8 - 24));
-  return v7;
+  ATL::CStringData::Release((ATL::CStringData *)(v7 - 24));
+  return v6;
 }

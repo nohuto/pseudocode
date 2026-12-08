@@ -20,7 +20,7 @@ void __fastcall VIDMM_GLOBAL::ReadPhysicalAdapterConfiguration(VIDMM_GLOBAL *thi
   __int64 v8; // rcx
   unsigned int v9; // eax
   unsigned __int64 v10; // rcx
-  __int64 v11; // rdx
+  unsigned __int64 v11; // rdx
   SIZE_T v12; // rax
   unsigned int v13; // [rsp+30h] [rbp-D0h] BYREF
   unsigned int v14; // [rsp+34h] [rbp-CCh] BYREF
@@ -28,7 +28,7 @@ void __fastcall VIDMM_GLOBAL::ReadPhysicalAdapterConfiguration(VIDMM_GLOBAL *thi
   int v16; // [rsp+3Ch] [rbp-C4h] BYREF
   int v17; // [rsp+40h] [rbp-C0h] BYREF
   int v18; // [rsp+44h] [rbp-BCh] BYREF
-  PCUNICODE_STRING Source; // [rsp+48h] [rbp-B8h] BYREF
+  PCUNICODE_STRING Source; // [rsp+48h] [rbp-B8h]
   UNICODE_STRING Destination; // [rsp+50h] [rbp-B0h] BYREF
   WCHAR *v21; // [rsp+60h] [rbp-A0h] BYREF
   WCHAR Path[128]; // [rsp+68h] [rbp-98h] BYREF
@@ -57,8 +57,8 @@ void __fastcall VIDMM_GLOBAL::ReadPhysicalAdapterConfiguration(VIDMM_GLOBAL *thi
   v3 = *((_QWORD *)this + 5028) + 1616LL * a2;
   v4 = *(ADAPTER_DISPLAY **)(*(_QWORD *)(*((_QWORD *)this + 3) + 2808LL) + 344LL * a2 + 8);
   Source = 0LL;
-  DpiGetPnpRegistryKeyName(v4, a2, (__int64)&Source);
-  v5 = (Source->Length >> 1) + 16;
+  DpiGetPnpRegistryKeyName(v4);
+  v5 = (MEMORY[0] >> 1) + 16;
   v21 = 0LL;
   v23 = 0;
   if ( v5 > 0x80 )
@@ -80,7 +80,7 @@ void __fastcall VIDMM_GLOBAL::ReadPhysicalAdapterConfiguration(VIDMM_GLOBAL *thi
   {
     v6 = Path;
     v21 = Path;
-    if ( v5 )
+    if ( MEMORY[0] >> 1 != -16 )
     {
       v7 = 0LL;
       v8 = v5;
@@ -144,7 +144,7 @@ LABEL_7:
   }
   v10 = (unsigned __int64)v9 << 20;
   v11 = (unsigned __int64)v2 << 20;
-  if ( (unsigned __int64)(v11 - 1) <= 0xFFFFFFF )
+  if ( v11 - 1 <= 0xFFFFFFF )
   {
     v11 = 0x10000000LL;
   }
@@ -155,5 +155,5 @@ LABEL_7:
   }
   *(_QWORD *)(v3 + 8) = v10;
   *(_BYTE *)(v3 + 16) ^= (*(_BYTE *)(v3 + 16) ^ v15) & 1;
-  PagedPoolArray<unsigned short,128>::~PagedPoolArray<unsigned short,128>((void **)&v21, v11, 0x20000000LL);
+  PagedPoolArray<unsigned short,128>::~PagedPoolArray<unsigned short,128>((void **)&v21);
 }

@@ -20,8 +20,7 @@ void __fastcall EQoSPolicyFindExactMatch(__int64 a1, __int64 a2)
   char v7; // r8
   __int64 v8; // rcx
   __int64 v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // rcx
+  __int64 v10; // rcx
 
   *(_DWORD *)a2 |= 1u;
   if ( (*(_BYTE *)a1 & 0x7F) != 0x7F
@@ -58,9 +57,9 @@ void __fastcall EQoSPolicyFindExactMatch(__int64 a1, __int64 a2)
       }
       --*(_DWORD *)(a2 + 24);
     }
-    v11 = *(_QWORD *)(a2 + 8);
+    v10 = *(_QWORD *)(a2 + 8);
     *(_QWORD *)(a2 + 16) = 0LL;
-    EQoSDereferenceQoSProfile(v11, v10);
+    EQoSDereferenceQoSProfile(v10);
     *(_QWORD *)(a2 + 8) = 0LL;
   }
 }

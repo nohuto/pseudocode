@@ -64,7 +64,7 @@ LABEL_32:
         goto LABEL_32;
       }
     }
-    v12 = KeAbPreAcquire((__int64)(v10 + 172), 0LL, 0LL);
+    v12 = KeAbPreAcquire((__int64)(v10 + 172), 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v10 + 172, 0LL) )
     {

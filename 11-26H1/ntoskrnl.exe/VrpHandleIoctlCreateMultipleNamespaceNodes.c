@@ -71,7 +71,7 @@ __int64 __fastcall VrpHandleIoctlCreateMultipleNamespaceNodes(
   }
   v11 = 0LL;
   v12 = 0;
-  ObpReferenceObjectByHandleWithTag(*a1, 6u, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
+  ObpReferenceObjectByHandleWithTag(*a1, 6, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
   v7 = Job;
   JobSilo = PsGetJobSilo(Job, &Silo);
   if ( JobSilo >= 0 )

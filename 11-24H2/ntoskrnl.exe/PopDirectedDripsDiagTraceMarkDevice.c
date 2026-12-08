@@ -26,7 +26,7 @@ __int64 __fastcall PopDirectedDripsDiagTraceMarkDevice(__int64 a1)
   int v10; // [rsp+54h] [rbp-14h]
 
   v6 = a1;
-  v1 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL);
   v3 = v1;
   if ( v2 )

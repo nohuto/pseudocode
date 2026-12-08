@@ -28,12 +28,11 @@ void __fastcall KiPageFaultDispatchTrap(__int64 a1, __int64 a2, __int64 a3, __in
   __int64 v13; // rdx
   unsigned __int8 i; // al
   int CurrentIrql; // eax
-  __int64 v16; // rdx
-  unsigned __int64 v17; // rcx
+  unsigned __int64 v16; // rcx
+  struct _KTHREAD *v17; // rcx
   struct _KTHREAD *v18; // rcx
-  struct _KTHREAD *v19; // rcx
   unsigned __int16 BpbUserSpecCtrl; // ax
-  unsigned __int8 v23; // cf
+  unsigned __int8 v22; // cf
 
   *(_BYTE *)(v5 - 85) = 1;
   if ( (KiTrapFeatures & 8) != 0
@@ -136,10 +135,10 @@ LABEL_34:
     __writecr8(1uLL);
   }
   KiCheckForSListAddress(v5 - 128);
-  v17 = *(unsigned int *)(v5 - 96);
-  if ( !(_DWORD)v17 )
+  v16 = *(unsigned int *)(v5 - 96);
+  if ( !(_DWORD)v16 )
   {
-    __writecr8(v17);
+    __writecr8(v16);
   }
   _disable();
   if ( (KiTrapFeatures & 2) != 0 )
@@ -170,8 +169,8 @@ LABEL_34:
     {
       while ( 1 )
       {
-        v18 = KeGetCurrentThread();
-        if ( (v18->ApcState.UserApcPendingAll & 3) == 0 )
+        v17 = KeGetCurrentThread();
+        if ( (v17->ApcState.UserApcPendingAll & 3) == 0 )
         {
           break;
         }
@@ -182,19 +181,19 @@ LABEL_34:
         __writecr8(0LL);
       }
     }
-    while ( (v18->Header.Reserved1 & 0x80u) != 0 && (unsigned int)KiSynchronizeUserIsolationDomainEntry() );
+    while ( (v17->Header.Reserved1 & 0x80u) != 0 && (unsigned int)KiSynchronizeUserIsolationDomainEntry() );
     if ( (KeGetPcr()->Prcb.PrcbPad12a[2] & 2) != 0 )
     {
-      KiUpdateStibpPairing(0LL, v16);
+      KiUpdateStibpPairing(0LL);
     }
     if ( (KeGetCurrentThread()->Header.LockNV & 0x8000000) != 0 )
     {
       ((void (*)(void))KiRestoreSetContextState)();
     }
-    v19 = KeGetCurrentThread();
-    if ( (v19->Header.Size & 1) != 0 )
+    v18 = KeGetCurrentThread();
+    if ( (v18->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v19);
+      KiCopyCounters((__int64)v18);
     }
     if ( *(_WORD *)(v5 + 128) )
     {
@@ -220,13 +219,13 @@ LABEL_34:
       __writegsword(0x926u, BpbUserSpecCtrl);
       __writemsr(0x48u, BpbUserSpecCtrl);
     }
-    v23 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
-    if ( v23 )
+    v22 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
+    if ( v22 )
     {
       __writemsr(0x49u, 1uLL);
     }
-    v23 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
-    if ( v23 )
+    v22 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
+    if ( v22 )
     {
       sub_14074FD83();
       sub_14074FC75();

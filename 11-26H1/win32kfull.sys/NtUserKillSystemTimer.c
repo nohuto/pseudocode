@@ -26,7 +26,7 @@ LOGICAL NtUserKillSystemTimer(HWND hwnd, UINT_PTR IDEvent)
   if ( v5 )
   {
     Win32HM_LockIntoThread<0>(v4, v5, BugCheckParameter3);
-    Timer = FindTimer(v9, IDEvent, 2LL, 1LL, 0LL);
+    Timer = FindTimer(v9, IDEvent, 2u, 1, 0LL);
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
   }
   UserSessionSwitchLeaveCrit(v7, v6);

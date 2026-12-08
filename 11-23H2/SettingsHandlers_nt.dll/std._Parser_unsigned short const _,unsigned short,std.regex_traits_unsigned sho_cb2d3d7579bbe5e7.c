@@ -13,6 +13,6 @@ bool __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_tr
 {
   return (unsigned int)std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_digits(
                          a1,
-                         10LL,
-                         0x7FFFFFFFLL) != 0x7FFFFFFF;
+                         10,
+                         0x7FFFFFFFu) != 0x7FFFFFFF;
 }

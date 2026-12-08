@@ -240,7 +240,7 @@ LABEL_19:
         ExfTryToWakePushLock(v19);
       }
       KeAbPostRelease((ULONG_PTR)v19);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       goto LABEL_22;
     }
     v3 = -1073741747;

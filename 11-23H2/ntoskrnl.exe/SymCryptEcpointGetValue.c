@@ -16,7 +16,7 @@ __int64 __fastcall SymCryptEcpointGetValue(
         int a4,
         _BYTE *a5,
         unsigned __int64 a6,
-        unsigned int a7,
+        int a7,
         __int64 a8,
         __int64 a9)
 {

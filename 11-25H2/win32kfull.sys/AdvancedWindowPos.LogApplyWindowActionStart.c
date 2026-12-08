@@ -24,24 +24,23 @@ void __fastcall AdvancedWindowPos::LogApplyWindowActionStart(const struct tagWND
   struct tagSIZE v13; // rdi
   struct tagPOINT v14; // rsi
   int WindowState; // eax
-  const char *v16; // rax
-  __int64 v17; // rcx
-  HWND *v18; // r10
-  const char *v19; // rdx
-  __int64 v20; // rdx
-  char v21; // bl
-  char v22; // di
+  __int64 v16; // rcx
+  HWND *v17; // r10
+  const char *v18; // rdx
+  __int64 v19; // rdx
+  char v20; // bl
+  char v21; // di
   __int64 UserSessionState; // rax
-  struct tagRECT v24; // [rsp+80h] [rbp-A8h] BYREF
-  struct tagRECT v25; // [rsp+90h] [rbp-98h] BYREF
-  struct tagRECT v26; // [rsp+A0h] [rbp-88h] BYREF
-  struct tagRECT v27; // [rsp+B0h] [rbp-78h] BYREF
+  struct tagRECT v23; // [rsp+80h] [rbp-A8h] BYREF
+  struct tagRECT v24; // [rsp+90h] [rbp-98h] BYREF
+  struct tagRECT v25; // [rsp+A0h] [rbp-88h] BYREF
+  struct tagRECT v26; // [rsp+B0h] [rbp-78h] BYREF
   const unsigned __int16 *ApplyReasonString; // [rsp+130h] [rbp+8h]
 
   v4 = a1;
   if ( (*a2 & 0x20) != 0 )
   {
-    StateString = AdvancedWindowPos::GetStateString(a2[10], a1);
+    StateString = AdvancedWindowPos::GetStateString(a2[10]);
   }
   else
   {
@@ -57,41 +56,41 @@ void __fastcall AdvancedWindowPos::LogApplyWindowActionStart(const struct tagWND
   v13 = *(struct tagSIZE *)(a2 + 5);
   v14 = *(struct tagPOINT *)(a2 + 3);
   WindowState = AdvancedWindowPos::GetWindowState(v4);
-  v16 = AdvancedWindowPos::GetStateString(WindowState);
-  v24 = v6;
-  v25 = v8;
-  v17 = *((_QWORD *)a1 + 5);
-  v26 = v11;
-  v27 = *(struct tagRECT *)(v17 + 88);
-  ApplyReasonString = AdvancedWindowPos::GetApplyReasonString(a3, (__int64)v16);
+  AdvancedWindowPos::GetStateString(WindowState);
+  v23 = v6;
+  v24 = v8;
+  v16 = *((_QWORD *)a1 + 5);
+  v25 = v11;
+  v26 = *(struct tagRECT *)(v16 + 88);
+  ApplyReasonString = AdvancedWindowPos::GetApplyReasonString(a3);
   InputTraceLogging::ApplyWindowAction::ApplyStart(
-    *v18,
+    *v17,
     ApplyReasonString,
     *a2,
     a2[1],
-    &v27,
-    v19,
+    &v26,
+    v18,
     v10,
     v14,
     v13,
     v12,
     StateString,
-    &v26,
+    &v25,
     v9,
     v7,
-    &v25,
-    &v24);
-  v21 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    &v24,
+    &v23);
+  v20 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
      && WPP_GLOBAL_Control->Level >= 4u;
-  v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v21 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v20 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v19);
     WPP_RECORDER_AND_TRACE_SF_S(
       WPP_GLOBAL_Control->Logger,
+      v20,
       v21,
-      v22,
       *(void **)(UserSessionState + 56744),
       4u,
       4u,

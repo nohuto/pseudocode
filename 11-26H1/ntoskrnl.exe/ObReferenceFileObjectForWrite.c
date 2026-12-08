@@ -36,7 +36,7 @@ __int64 __fastcall ObReferenceFileObjectForWrite(ULONG_PTR BugCheckParameter1, c
   __int64 v18; // rax
   void *v19; // r15
   int *v20; // r8
-  unsigned int v21; // edx
+  int v21; // edx
   __int64 v22; // rsi
   char v23; // al
   unsigned int v24; // ebx
@@ -46,7 +46,7 @@ __int64 __fastcall ObReferenceFileObjectForWrite(ULONG_PTR BugCheckParameter1, c
   int v28; // eax
   signed __int32 v29[8]; // [rsp+0h] [rbp-78h] BYREF
   __int128 v30; // [rsp+30h] [rbp-48h] BYREF
-  unsigned int v31; // [rsp+80h] [rbp+8h]
+  int v31; // [rsp+80h] [rbp+8h]
 
   CurrentThread = KeGetCurrentThread();
   v6 = BugCheckParameter1;
@@ -189,7 +189,7 @@ LABEL_21:
     v23 = v22;
   }
   *a4 = v23 & 7;
-  if ( (v13 & 0x1FFFFFF & v21) == 0 )
+  if ( (v13 & 0x1FFFFFF & (unsigned int)v21) == 0 )
   {
     v24 = -1073741790;
     goto LABEL_36;

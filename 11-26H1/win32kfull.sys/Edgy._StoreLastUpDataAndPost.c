@@ -9,7 +9,7 @@
  *     _GetPointerDeviceType
  */
 
-void __fastcall Edgy::_StoreLastUpDataAndPost(Edgy *this, struct tagEDGY_DATA *a2, __int64 a3)
+void __fastcall Edgy::_StoreLastUpDataAndPost(Edgy *this, struct tagEDGY_DATA *a2, void *const a3)
 {
   Edgy *v4; // rdi
   unsigned int v5; // r15d
@@ -29,14 +29,14 @@ void __fastcall Edgy::_StoreLastUpDataAndPost(Edgy *this, struct tagEDGY_DATA *a
     v5 = *((_DWORD *)a2 + 12);
     for ( i = 0; i < v5; ++i )
     {
-      UserSessionState = W32GetUserSessionState((_DWORD)this, (_DWORD)a2, a3);
+      UserSessionState = W32GetUserSessionState(this, a2);
       PointerInfo = CTouchProcessor::GetPointerInfo(*(_QWORD *)(UserSessionState + 3248), (__int64)a2, i);
       v9 = PointerInfo;
       if ( PointerInfo )
       {
         if ( (*(_DWORD *)(PointerInfo + 12) & 0x40000) != 0 )
         {
-          IsLegacyDevice = Edgy::_IsLegacyDevice(*(Edgy **)(PointerInfo + 16), a2, a3);
+          IsLegacyDevice = Edgy::_IsLegacyDevice(*(Edgy **)(PointerInfo + 16), a2);
           if ( !IsLegacyDevice || *(_DWORD *)v9 == 3 )
           {
             PointerDeviceType = GetPointerDeviceType(*(_QWORD *)(v9 + 16));
@@ -44,7 +44,7 @@ void __fastcall Edgy::_StoreLastUpDataAndPost(Edgy *this, struct tagEDGY_DATA *a
                              v14,
                              (unsigned int *)v4,
                              *(_QWORD *)(v9 + 16),
-                             *(_QWORD *)(v9 + 40),
+                             *(POINT *)(v9 + 40),
                              PointerDeviceType,
                              IsLegacyDevice);
             this = *v12;

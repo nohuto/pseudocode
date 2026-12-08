@@ -16,7 +16,7 @@ __int64 __fastcall winrt::implements<TouchEdgeGestureManager,winrt::Windows::Fou
   __int64 v5; // r8
   __int64 v7; // rax
 
-  if ( winrt::operator==(a2, &winrt::impl::guid_v<IInspectable>, a1 - 24) )
+  if ( winrt::operator==(a2, &winrt::impl::guid_v<IInspectable>) )
   {
     v7 = v3 + 16;
     return v7 & -(__int64)(v3 != 0);

@@ -71,7 +71,7 @@ __int64 __fastcall MiUnlinkPageFromListEx(ULONG_PTR BugCheckParameter2, char a2)
   __int64 v14; // rax
   __m128i si128; // xmm6
   __int64 v16; // r10
-  __int64 v17; // r9
+  int v17; // r9d
   __int64 v18; // r8
   unsigned __int64 v19; // r12
   int v20; // edx
@@ -228,7 +228,7 @@ __int64 __fastcall MiUnlinkPageFromListEx(ULONG_PTR BugCheckParameter2, char a2)
   }
   v16 = *((_QWORD *)v12 + 76);
   v17 = *(_BYTE *)(BugCheckParameter2 + 34) & 7;
-  v18 = *(_QWORD *)(v16 + 8 * v17 + 7520);
+  v18 = *(_QWORD *)(v16 + 8LL * (*(_BYTE *)(BugCheckParameter2 + 34) & 7) + 7520);
   v19 = (__int64)(BugCheckParameter2 + 0x220000000000LL) / 48;
   BugCheckParameter2a = v19;
   if ( v19 < qword_140E34B70 || v19 >= qword_140E34B70 + 2048 )
@@ -260,9 +260,9 @@ __int64 __fastcall MiUnlinkPageFromListEx(ULONG_PTR BugCheckParameter2, char a2)
     goto LABEL_31;
   }
   v12[151] |= 1u;
-  if ( (_DWORD)v17 != 2 )
+  if ( v17 != 2 )
   {
-    if ( (_DWORD)v17 != 3 )
+    if ( v17 != 3 )
     {
       goto LABEL_27;
     }
@@ -312,7 +312,7 @@ __int64 __fastcall MiUnlinkPageFromListEx(ULONG_PTR BugCheckParameter2, char a2)
   }
   if ( BugCheckParameter2 < 0xFFFFDE0000000000uLL
     || BugCheckParameter2 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-    || MiIsDecayPfn((__int64)(BugCheckParameter2 + 0x220000000000LL) / 48, 0xFFFFDE0000000030uLL) )
+    || MiIsDecayPfn((__int64)(BugCheckParameter2 + 0x220000000000LL) / 48) )
   {
 LABEL_200:
     v23 = 5;
@@ -345,11 +345,7 @@ LABEL_26:
   {
     if ( (*(_DWORD *)(BugCheckParameter2 + 32) & 0x8000000) != 0 )
     {
-      SlabAllocatorRepurposedStandbyList = MiGetSlabAllocatorRepurposedStandbyList(
-                                             BugCheckParameter2,
-                                             (unsigned int)v21,
-                                             0LL,
-                                             v17);
+      SlabAllocatorRepurposedStandbyList = MiGetSlabAllocatorRepurposedStandbyList(BugCheckParameter2, v21, 0);
       v12[151] |= 0x10u;
       v18 = SlabAllocatorRepurposedStandbyList;
     }
@@ -550,7 +546,7 @@ LABEL_198:
     }
     if ( (unsigned __int64)(v45 - 0x220000000000LL) < 0xFFFFDE0000000000uLL
       || v45 - 0x220000000000LL >= (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-      || MiIsDecayPfn(v45 / 48, (__int64)((unsigned __int128)(v45 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+      || MiIsDecayPfn(v45 / 48) )
     {
       goto LABEL_198;
     }

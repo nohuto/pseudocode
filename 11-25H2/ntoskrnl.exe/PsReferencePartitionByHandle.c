@@ -30,19 +30,19 @@ __int64 __fastcall PsReferencePartitionByHandle(ULONG_PTR a1, __int64 a2, __int6
 {
   unsigned int v5; // ebx
   __int64 result; // rax
-  char v9; // al
+  struct _LIST_ENTRY *Blink; // r8
   void *v10; // r8
-  __int64 v11; // [rsp+50h] [rbp+8h] BYREF
+  struct _LIST_ENTRY *v11; // [rsp+50h] [rbp+8h] BYREF
 
   v5 = 0;
   v11 = 0LL;
   if ( a1 == -1LL )
   {
-    v9 = PsReferencePartitionSafe((__int64)KeGetCurrentThread()->ApcState.Process[4].ThreadListHead.Blink);
+    Blink = KeGetCurrentThread()->ApcState.Process[4].ThreadListHead.Blink;
   }
   else if ( a1 == -2LL )
   {
-    v9 = PsReferencePartitionSafe((__int64)PspSystemPartition);
+    Blink = (struct _LIST_ENTRY *)PspSystemPartition;
   }
   else
   {
@@ -51,9 +51,9 @@ __int64 __fastcall PsReferencePartitionByHandle(ULONG_PTR a1, __int64 a2, __int6
     {
       return result;
     }
-    v9 = PsReferencePartitionSafe(v11);
+    Blink = v11;
   }
-  if ( v9 )
+  if ( PsReferencePartitionSafe((__int64)Blink) )
   {
     *a5 = v10;
   }

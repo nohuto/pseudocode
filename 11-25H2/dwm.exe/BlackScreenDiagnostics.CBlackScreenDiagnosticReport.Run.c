@@ -50,29 +50,24 @@ void __fastcall BlackScreenDiagnostics::CBlackScreenDiagnosticReport::Run(
   __int64 v27; // rcx
   __int64 v28; // rdx
   __int64 v29; // r8
-  __int64 v30; // rdx
-  const unsigned __int16 *v31; // r8
-  __int64 v32; // rcx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  __int64 v35; // rdx
-  __int64 v36; // r8
-  HRESULT v37; // eax
-  __int64 v38; // rcx
-  __int64 v39; // rdx
-  __int64 v40; // r8
+  const unsigned __int16 *v30; // r8
+  __int64 v31; // rcx
+  __int64 v32; // r8
+  __int64 v33; // r9
+  HRESULT v34; // eax
+  __int64 v35; // rcx
   _WER_SUBMIT_RESULT pSubmitResult[2]; // [rsp+40h] [rbp-C0h] BYREF
   RPC_WSTR StringUuid; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v43; // [rsp+50h] [rbp-B0h] BYREF
+  __int64 v38; // [rsp+50h] [rbp-B0h] BYREF
   UUID Buffer; // [rsp+58h] [rbp-A8h] BYREF
   DWORD pSessionId[2]; // [rsp+68h] [rbp-98h] BYREF
-  unsigned __int16 *v46[2]; // [rsp+70h] [rbp-90h] BYREF
+  unsigned __int16 *v41[2]; // [rsp+70h] [rbp-90h] BYREF
   __m128i si128; // [rsp+80h] [rbp-80h]
   HREPORT hReportHandle; // [rsp+90h] [rbp-70h] BYREF
-  bool v49; // [rsp+98h] [rbp-68h]
-  _QWORD v50[4]; // [rsp+A0h] [rbp-60h] BYREF
-  _QWORD v51[4]; // [rsp+C0h] [rbp-40h] BYREF
-  _QWORD v52[4]; // [rsp+E0h] [rbp-20h] BYREF
+  bool v44; // [rsp+98h] [rbp-68h]
+  _QWORD v45[4]; // [rsp+A0h] [rbp-60h] BYREF
+  _QWORD v46[4]; // [rsp+C0h] [rbp-40h] BYREF
+  _QWORD v47[4]; // [rsp+E0h] [rbp-20h] BYREF
 
   if ( (a3 & 3) == 0 )
   {
@@ -112,10 +107,10 @@ LABEL_11:
   v13 = L"Unknown";
 LABEL_12:
   hReportHandle = 0LL;
-  v49 = IsWerReportCreatePresent() != 0;
-  std::wstring::wstring(v50, L"WindowsBlackScreenDiagnosticsV1");
-  std::wstring::wstring(v51, L"Black Screen - User Reported");
-  std::wstring::wstring(v52, L"The user has invoked the Black Screen Diagnostics Tool to generate this report");
+  v44 = IsWerReportCreatePresent() != 0;
+  std::wstring::wstring(v45, L"WindowsBlackScreenDiagnosticsV1");
+  std::wstring::wstring(v46, L"Black Screen - User Reported");
+  std::wstring::wstring(v47, L"The user has invoked the Black Screen Diagnostics Tool to generate this report");
   StringUuid = 0LL;
   if ( !UuidToStringW(a4, &StringUuid) )
   {
@@ -135,13 +130,13 @@ LABEL_12:
     if ( (unsigned int)dword_1400180D8 > 5 && tlgKeywordOn((__int64)&dword_1400180D8, 0x800000000000LL) )
     {
       *(_QWORD *)pSubmitResult = a4;
-      v43 = 0x1000000LL;
+      v38 = 0x1000000LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByRef<16>>(
         v17,
         byte_140013D4F,
         v18,
         v19,
-        (__int64)&v43,
+        (__int64)&v38,
         (__int64 *)pSubmitResult);
     }
     BlackScreenDiagnostics::TriggerGraphicsCollection(0, 1u, (__int128 *)a4);
@@ -237,15 +232,15 @@ LABEL_12:
   BlackScreenDiagnostics::CWatsonErrorReporting::SetReportParameter(&hReportHandle, 1u, L"Unknown");
   BlackScreenDiagnostics::CWatsonErrorReporting::SetReportParameter(&hReportHandle, 2u, v24);
   BlackScreenDiagnostics::CWatsonErrorReporting::SetReportParameter(&hReportHandle, 3u, v13);
-  *(_OWORD *)v46 = 0LL;
-  LOWORD(v46[0]) = 0;
+  *(_OWORD *)v41 = 0LL;
+  LOWORD(v41[0]) = 0;
   si128 = _mm_load_si128((const __m128i *)&_xmm);
-  BlackScreenDiagnostics::GetCurrentProcessVersionInfo(v46, v28, v29);
-  if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)v46, v30, (__int64)v46) )
+  BlackScreenDiagnostics::GetCurrentProcessVersionInfo(v41, v28, v29);
+  if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)v41) )
   {
-    v31 = v46[0];
+    v30 = v41[0];
   }
-  BlackScreenDiagnostics::CWatsonErrorReporting::SetReportParameter(&hReportHandle, 4u, v31);
+  BlackScreenDiagnostics::CWatsonErrorReporting::SetReportParameter(&hReportHandle, 4u, v30);
   pSubmitResult[0] = WerSubmitResultMax;
   if ( BlackScreenDiagnostics::CWatsonErrorReporting::TryInit(&hReportHandle) )
   {
@@ -253,29 +248,26 @@ LABEL_12:
   }
   if ( (unsigned int)dword_1400180D8 > 5 && tlgKeywordOn((__int64)&dword_1400180D8, 0x800000000000LL) )
   {
-    v43 = (__int64)a4;
+    v38 = (__int64)a4;
     *(_QWORD *)pSubmitResult = 0x1000000LL;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByRef<16>>(
-      v32,
+      v31,
       byte_140013CA3,
+      v32,
       v33,
-      v34,
       (__int64)pSubmitResult,
-      &v43);
+      &v38);
   }
   if ( BlackScreenDiagnostics::CWatsonErrorReporting::TryInit(&hReportHandle) )
   {
-    v37 = WerUnregisterCustomMetadata(L"BlackScreenInstanceGuid");
-    if ( v37 < 0 )
+    v34 = WerUnregisterCustomMetadata(L"BlackScreenInstanceGuid");
+    if ( v34 < 0 )
     {
-      MicrosoftTelemetryAssertTriggeredArgs(v38, v37, 0);
+      MicrosoftTelemetryAssertTriggeredArgs(v35, v34, 0);
     }
   }
-  std::wstring::~wstring((__int64)v46, v35, v36);
-  BlackScreenDiagnostics::CWatsonErrorReporting::~CWatsonErrorReporting(
-    (BlackScreenDiagnostics::CWatsonErrorReporting *)&hReportHandle,
-    v39,
-    v40);
+  std::wstring::~wstring((__int64)v41);
+  BlackScreenDiagnostics::CWatsonErrorReporting::~CWatsonErrorReporting((BlackScreenDiagnostics::CWatsonErrorReporting *)&hReportHandle);
 LABEL_63:
   if ( (a3 & 4) != 0 )
   {

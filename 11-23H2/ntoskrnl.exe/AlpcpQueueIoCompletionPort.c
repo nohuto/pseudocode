@@ -18,42 +18,37 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
 {
   __int64 v5; // rdi
   char v8; // r14
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rdx
-  _QWORD *v13; // rcx
-  _BYTE *v14; // rsi
-  unsigned __int64 v15; // rdi
-  unsigned __int8 v16; // al
-  struct _KPRCB *v17; // r9
-  _DWORD *v18; // r8
-  int v19; // eax
-  bool v20; // zf
+  unsigned int v10; // edx
+  _QWORD *v11; // rcx
+  _BYTE *v12; // rsi
+  unsigned __int64 v13; // rdi
+  unsigned __int8 v14; // al
+  struct _KPRCB *v15; // r9
+  _DWORD *v16; // r8
+  int v17; // eax
+  bool v18; // zf
   signed __int32 result; // eax
   unsigned __int64 OldIrql; // r13
-  char v23; // cl
+  char v21; // cl
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v27; // eax
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  __int64 v30; // r9
-  unsigned __int64 v31; // rdi
-  struct _KPRCB *v32; // r9
-  _DWORD *v33; // r8
-  __int64 v34; // [rsp+30h] [rbp-20h]
+  int v25; // eax
+  unsigned __int64 v26; // rdi
+  struct _KPRCB *v27; // r9
+  _DWORD *v28; // r8
+  __int64 v29; // [rsp+30h] [rbp-20h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-18h] BYREF
 
   v5 = a1[6];
-  v34 = a1[4];
+  v29 = a1[4];
   v8 = a4;
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v5, &LockHandle);
-  v12 = *(unsigned int *)(v5 + 12);
-  if ( (unsigned int)v12 >= *(_DWORD *)(v5 + 8) )
+  v10 = *(_DWORD *)(v5 + 12);
+  if ( v10 >= *(_DWORD *)(v5 + 8) )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v12, v10, v11);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -65,21 +60,21 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v27 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v20 = (v27 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v27;
-        if ( v20 )
+        v25 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v18 = (v25 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v25;
+        if ( v18 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
       }
     }
     __writecr8(OldIrql);
-    if ( !a4 || (v23 = 1, a3) )
+    if ( !a4 || (v21 = 1, a3) )
     {
-      v23 = 0;
+      v21 = 0;
     }
-    result = AlpcpQueueIoCompletion(v34, a1[5], -(__int64)(a2 != 0), 0LL, v23, a5);
+    result = AlpcpQueueIoCompletion(v29, a1[5], -(__int64)(a2 != 0), 0LL, v21, a5);
     if ( !result )
     {
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v5, &LockHandle);
@@ -91,8 +86,8 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
       {
         ++*(_DWORD *)(v5 + 16);
       }
-      result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v28, v29, v30);
-      v31 = LockHandle.OldIrql;
+      result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+      v26 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
         result = KeGetCurrentIrql();
@@ -101,18 +96,18 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
           && LockHandle.OldIrql <= 0xFu
           && (unsigned __int8)result >= 2u )
         {
-          v32 = KeGetCurrentPrcb();
-          v33 = v32->SchedulerAssist;
+          v27 = KeGetCurrentPrcb();
+          v28 = v27->SchedulerAssist;
           result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-          v20 = (result & v33[5]) == 0;
-          v33[5] &= result;
-          if ( v20 )
+          v18 = (result & v28[5]) == 0;
+          v28[5] &= result;
+          if ( v18 )
           {
-            result = KiRemoveSystemWorkPriorityKick(v32);
+            result = KiRemoveSystemWorkPriorityKick(v27);
           }
         }
       }
-      __writecr8(v31);
+      __writecr8(v26);
     }
     if ( a3 )
     {
@@ -125,33 +120,33 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
   }
   else
   {
-    v13 = *(_QWORD **)(v5 + 32);
-    if ( v13 )
+    v11 = *(_QWORD **)(v5 + 32);
+    if ( v11 )
     {
-      *(_QWORD *)(v5 + 32) = *v13;
+      *(_QWORD *)(v5 + 32) = *v11;
     }
-    v14 = (_BYTE *)v13[1];
-    *(_DWORD *)(v5 + 12) = v12 + 1;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v12, v10, v11);
-    v15 = LockHandle.OldIrql;
+    v12 = (_BYTE *)v11[1];
+    *(_DWORD *)(v5 + 12) = v10 + 1;
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    v13 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
-      v16 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v16 <= 0xFu && LockHandle.OldIrql <= 0xFu && v16 >= 2u )
+      v14 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v14 <= 0xFu && LockHandle.OldIrql <= 0xFu && v14 >= 2u )
       {
-        v17 = KeGetCurrentPrcb();
-        v18 = v17->SchedulerAssist;
-        v19 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v20 = (v19 & v18[5]) == 0;
-        v18[5] &= v19;
-        if ( v20 )
+        v15 = KeGetCurrentPrcb();
+        v16 = v15->SchedulerAssist;
+        v17 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v18 = (v17 & v16[5]) == 0;
+        v16[5] &= v17;
+        if ( v18 )
         {
-          KiRemoveSystemWorkPriorityKick(v17);
+          KiRemoveSystemWorkPriorityKick(v15);
         }
         v8 = a4;
       }
     }
-    __writecr8(v15);
+    __writecr8(v13);
     if ( a3 )
     {
       if ( _InterlockedCompareExchange64(a1 + 44, 0LL, 17LL) != 17 )
@@ -160,7 +155,7 @@ signed __int32 __fastcall AlpcpQueueIoCompletionPort(_QWORD *a1, char a2, char a
       }
       KeAbPostRelease((ULONG_PTR)(a1 + 44));
     }
-    return AlpcpQueueIoCompletion(v34, a1[5], -(__int64)(a2 != 0), v14, v8, a5);
+    return AlpcpQueueIoCompletion(v29, a1[5], -(__int64)(a2 != 0), v12, v8, a5);
   }
   return result;
 }

@@ -22,7 +22,7 @@ __int64 __fastcall CmpLockHashEntrySharedByKcb(ULONG_PTR BugCheckParameter4)
                         + 24
                         * ((unsigned int)(*(_DWORD *)(v2 + 1656) - 1) & ((unsigned int)(101027
                                                                                       * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9))));
-  v4 = KeAbPreAcquire((__int64)v3, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)v3, 0LL);
   if ( _InterlockedCompareExchange64(v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3, 0, v4, (__int64)v3);

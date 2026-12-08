@@ -381,48 +381,47 @@ void __stdcall ExReleaseResourceLite(PERESOURCE Resource)
   volatile signed __int32 *SharedWaiters; // rax
   _QWORD *ExclusiveWaiters; // rdx
   _QWORD *v34; // rdx
-  __int64 v35; // r8
-  int v36; // r13d
-  unsigned int v37; // r15d
-  ERESOURCE_THREAD v38; // r10
-  UCHAR v39; // r11
+  int v35; // r13d
+  unsigned int v36; // r15d
+  ERESOURCE_THREAD v37; // r10
+  UCHAR v38; // r11
   ULONG ActiveEntries; // r9d
-  ULONG v41; // ecx
-  volatile signed __int32 *v42; // rax
-  unsigned int v43; // edi
-  __int64 v44; // rcx
-  __int64 v45; // r8
-  unsigned int v46; // r15d
+  ULONG v40; // ecx
+  volatile signed __int32 *v41; // rax
+  unsigned int v42; // edi
+  __int64 v43; // rcx
+  __int64 v44; // r8
+  unsigned int v45; // r15d
   struct _KPRCB *CurrentPrcb; // r14
-  struct _KTHREAD *v48; // r12
+  struct _KTHREAD *v47; // r12
   signed __int64 Object; // r13
-  int v50; // r8d
+  int v49; // r8d
   _QWORD *Pool2; // rax
-  _QWORD *v52; // rdi
-  signed __int64 v53; // rax
+  _QWORD *v51; // rdi
+  signed __int64 v52; // rax
   unsigned int i; // edx
-  int v55; // ecx
-  unsigned int v56; // r15d
-  unsigned __int64 v57; // rcx
-  unsigned __int64 v58; // r8
-  ULONG v59; // ecx
-  ULONG v60; // r10d
+  int v54; // ecx
+  unsigned int v55; // r15d
+  unsigned __int64 v56; // rcx
+  unsigned __int64 v57; // r8
+  ULONG v58; // ecx
+  ULONG v59; // r10d
+  _QWORD *v60; // rdx
   _QWORD *v61; // rdx
-  _QWORD *v62; // rdx
   unsigned __int8 CurrentIrql; // al
   struct _KTHREAD *CurrentThread; // rcx
-  char v65; // al
-  char v66; // di
-  int v67; // [rsp+30h] [rbp-49h]
+  char v64; // al
+  char v65; // di
+  int v66; // [rsp+30h] [rbp-49h]
   unsigned __int8 GroupIndex; // [rsp+34h] [rbp-45h]
   unsigned __int8 Group; // [rsp+35h] [rbp-44h]
-  volatile signed __int32 *v70; // [rsp+38h] [rbp-41h] BYREF
-  ULONG v71; // [rsp+40h] [rbp-39h]
+  volatile signed __int32 *v69; // [rsp+38h] [rbp-41h] BYREF
+  ULONG v70; // [rsp+40h] [rbp-39h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-31h] BYREF
-  __int128 v73; // [rsp+60h] [rbp-19h] BYREF
-  __int128 v74; // [rsp+70h] [rbp-9h]
-  __int128 v75; // [rsp+80h] [rbp+7h]
-  _QWORD v76[2]; // [rsp+90h] [rbp+17h] BYREF
+  __int128 v72; // [rsp+60h] [rbp-19h] BYREF
+  __int128 v73; // [rsp+70h] [rbp-9h]
+  __int128 v74; // [rsp+80h] [rbp+7h]
+  _QWORD v75[2]; // [rsp+90h] [rbp+17h] BYREF
 
   ReservedLowFlags = Resource->ReservedLowFlags;
   if ( (ReservedLowFlags & 0x41) == 1 )
@@ -460,15 +459,15 @@ void __stdcall ExReleaseResourceLite(PERESOURCE Resource)
 LABEL_53:
       if ( p_ActiveEntries )
       {
-        v65 = *((_BYTE *)p_ActiveEntries + 37);
-        if ( (v65 & 2) != 0 )
+        v64 = *((_BYTE *)p_ActiveEntries + 37);
+        if ( (v64 & 2) != 0 )
         {
-          v66 = 0;
+          v65 = 0;
         }
         else
         {
-          v66 = 1;
-          *((_BYTE *)p_ActiveEntries + 37) = v65 & 0xFE;
+          v65 = 1;
+          *((_BYTE *)p_ActiveEntries + 37) = v64 & 0xFE;
         }
         if ( KiIrqlFlags )
         {
@@ -476,7 +475,7 @@ LABEL_53:
         }
         __writecr8(v29);
         ExReleaseFastResource(Resource, (__int64 *)p_ActiveEntries);
-        if ( v66 )
+        if ( v65 )
         {
           ExFreePoolWithTag(p_ActiveEntries, 0);
         }
@@ -538,8 +537,8 @@ LABEL_53:
       KeBugCheckEx(0xE3u, (ULONG_PTR)Resource, v3, (ULONG_PTR)Resource->OwnerTable, 1uLL);
     }
     v8 = v7 & 0x20000;
-    LODWORD(v70) = Resource->OwnerEntry.0;
-    v9 = ((unsigned int)v70 >> 3) - 1;
+    LODWORD(v69) = Resource->OwnerEntry.0;
+    v9 = ((unsigned int)v69 >> 3) - 1;
     Resource->OwnerEntry.TableSize = (8 * v9) | Resource->OwnerEntry.TableSize & 7;
     if ( v9 )
     {
@@ -566,11 +565,11 @@ LABEL_27:
       Resource->SharedWaiters = 0LL;
       Resource->NumberOfSharedWaiters = 0;
       Resource->ReservedLowFlags = v12 & 0x7F;
-      v70 = SharedWaiters;
+      v69 = SharedWaiters;
     }
     else
     {
-      v70 = 0LL;
+      v69 = 0LL;
       if ( !Resource->NumberOfExclusiveWaiters )
       {
         Resource->ReservedLowFlags = v12 & 0x7F;
@@ -582,7 +581,7 @@ LABEL_27:
       if ( ExclusiveWaiters )
       {
         RtlRemoveEntryCircularList(&Resource->ExclusiveWaiters, ExclusiveWaiters);
-        RtlInsertHeadCircularList((__int64 *)&v70, v34, v35, v34[2]);
+        RtlInsertHeadCircularList((__int64 *)&v69, v34);
       }
       NumberOfSharedWaiters = 1;
       --Resource->NumberOfExclusiveWaiters;
@@ -604,7 +603,7 @@ LABEL_21:
       v13 = 0;
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);
-    ExpCommitWakeResourceShared(v16, &v70, v17, WaiterPriority, v13);
+    ExpCommitWakeResourceShared(v16, &v69, v17, WaiterPriority, v13);
     v18 = 65570;
     v9 = 0;
     goto LABEL_27;
@@ -654,57 +653,57 @@ LABEL_63:
   {
     goto LABEL_63;
   }
-  v36 = v20 & 0x20000;
-  v37 = p_OwnerEntry->TableSize & 7 | (8 * (p_OwnerEntry->TableSize >> 3) - 8);
-  p_OwnerEntry->TableSize = v37;
-  if ( v37 >= 8 )
+  v35 = v20 & 0x20000;
+  v36 = p_OwnerEntry->TableSize & 7 | (8 * (p_OwnerEntry->TableSize >> 3) - 8);
+  p_OwnerEntry->TableSize = v36;
+  if ( v36 >= 8 )
   {
-    v46 = v37 >> 3;
-    v71 = Resource->ContentionCount;
-    LODWORD(v70) = 65618;
+    v45 = v36 >> 3;
+    v70 = Resource->ContentionCount;
+    LODWORD(v69) = 65618;
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     goto LABEL_87;
   }
   ExpFreeOwnerEntry((__int64)p_OwnerEntry);
-  v38 = 0LL;
-  v39 = Resource->ReservedLowFlags;
+  v37 = 0LL;
+  v38 = Resource->ReservedLowFlags;
   ActiveEntries = Resource->ActiveEntries;
-  v71 = Resource->ContentionCount;
+  v70 = Resource->ContentionCount;
   if ( ActiveEntries > 1 )
   {
     goto LABEL_77;
   }
   if ( Resource->NumberOfExclusiveWaiters )
   {
-    v61 = Resource->ExclusiveWaiters;
-    v70 = 0LL;
-    if ( v61 )
+    v60 = Resource->ExclusiveWaiters;
+    v69 = 0LL;
+    if ( v60 )
     {
-      RtlRemoveEntryCircularList(&Resource->ExclusiveWaiters, v61);
-      RtlInsertHeadCircularList((__int64 *)&v70, v62);
+      RtlRemoveEntryCircularList(&Resource->ExclusiveWaiters, v60);
+      RtlInsertHeadCircularList((__int64 *)&v69, v61);
     }
-    v41 = 1;
+    v40 = 1;
     --Resource->NumberOfExclusiveWaiters;
-    Resource->ReservedLowFlags = v39 | 0x80;
+    Resource->ReservedLowFlags = v38 | 0x80;
     goto LABEL_79;
   }
-  v41 = Resource->NumberOfSharedWaiters;
-  if ( v41 )
+  v40 = Resource->NumberOfSharedWaiters;
+  if ( v40 )
   {
-    v42 = (volatile signed __int32 *)Resource->SharedWaiters;
+    v41 = (volatile signed __int32 *)Resource->SharedWaiters;
     Resource->SharedWaiters = 0LL;
     Resource->NumberOfSharedWaiters = 0;
   }
   else
   {
 LABEL_77:
-    v42 = 0LL;
-    v41 = 0;
+    v41 = 0LL;
+    v40 = 0;
   }
-  v70 = v42;
+  v69 = v41;
 LABEL_79:
-  Resource->ActiveEntries = v41 + ActiveEntries - 1;
-  if ( !(v41 + ActiveEntries - 1) )
+  Resource->ActiveEntries = v40 + ActiveEntries - 1;
+  if ( !(v40 + ActiveEntries - 1) )
   {
     Resource->ActiveCount = 0;
   }
@@ -712,10 +711,10 @@ LABEL_79:
   {
     Resource->ReservedLowFlags &= 0xF9u;
   }
-  v43 = Resource->WaiterPriority;
-  if ( v38 )
+  v42 = Resource->WaiterPriority;
+  if ( v37 )
   {
-    Resource->OwnerEntry.OwnerThread = v38;
+    Resource->OwnerEntry.OwnerThread = v37;
     Resource->OwnerEntry.TableSize = Resource->OwnerEntry.TableSize & 7 | 8;
   }
   else
@@ -723,48 +722,48 @@ LABEL_79:
     v23 = 0;
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
-  ExpCommitWakeResourceShared(v44, &v70, v45, v43, v23);
-  LODWORD(v70) = 65602;
-  v46 = 0;
+  ExpCommitWakeResourceShared(v43, &v69, v44, v42, v23);
+  LODWORD(v69) = 65602;
+  v45 = 0;
 LABEL_87:
   __incgsdword(0x9130u);
-  if ( !v36 )
+  if ( !v35 )
   {
     return;
   }
+  v72 = 0LL;
   v73 = 0LL;
   v74 = 0LL;
-  v75 = 0LL;
   CurrentPrcb = KeGetCurrentPrcb();
-  v76[0] = __rdtsc();
+  v75[0] = __rdtsc();
   ++CurrentPrcb->SynchCounters.ExEtwSynchTrackingNotificationsCount;
   if ( !KeGetCurrentThread()[1].WaitBlock[0].Object )
   {
     return;
   }
-  v48 = KeGetCurrentThread();
+  v47 = KeGetCurrentThread();
   Group = CurrentPrcb->Group;
   GroupIndex = CurrentPrcb->GroupIndex;
-  if ( (*(_DWORD *)(&v48[1].SwapListEntry + 1) & 1) != 0 )
+  if ( (*(_DWORD *)(&v47[1].SwapListEntry + 1) & 1) != 0 )
   {
     return;
   }
-  Object = (signed __int64)v48[1].WaitBlock[0].Object;
-  v50 = EtwpEthreadSyncTrackingSequence;
-  v67 = EtwpEthreadSyncTrackingSequence;
+  Object = (signed __int64)v47[1].WaitBlock[0].Object;
+  v49 = EtwpEthreadSyncTrackingSequence;
+  v66 = EtwpEthreadSyncTrackingSequence;
   if ( !Object )
   {
     Pool2 = ExAllocatePool2(POOL_FLAG_CACHE_ALIGNED|POOL_FLAG_NON_PAGED, 0x200uLL, 'rTeR');
-    v52 = Pool2;
+    v51 = Pool2;
     if ( !Pool2 )
     {
       return;
     }
     Pool2[2] = Resource;
     *(_QWORD *)((char *)Pool2 + 28) = 0x10000LL;
-    *((_DWORD *)Pool2 + 10) = v67;
+    *((_DWORD *)Pool2 + 10) = v66;
     Object = _InterlockedCompareExchange64(
-               (volatile signed __int64 *)&v48[1].WaitBlock[0].Object,
+               (volatile signed __int64 *)&v47[1].WaitBlock[0].Object,
                (signed __int64)Pool2,
                0LL);
     if ( !Object )
@@ -772,81 +771,81 @@ LABEL_87:
       goto LABEL_109;
     }
     ExFreePoolWithTag(Pool2, 0);
-    v50 = v67;
+    v49 = v66;
   }
-  v53 = 0LL;
+  v52 = 0LL;
   for ( i = 0; i < 8; ++i )
   {
-    v55 = *(_DWORD *)(Object + 28);
-    if ( v55 == 0x10000 && *(PERESOURCE *)(Object + 16) == Resource && *(_DWORD *)(Object + 40) == v50 )
+    v54 = *(_DWORD *)(Object + 28);
+    if ( v54 == 0x10000 && *(PERESOURCE *)(Object + 16) == Resource && *(_DWORD *)(Object + 40) == v49 )
     {
       goto LABEL_107;
     }
-    if ( !v53 )
+    if ( !v52 )
     {
-      if ( v55 )
+      if ( v54 )
       {
-        if ( *(_DWORD *)(Object + 40) < v50 )
+        if ( *(_DWORD *)(Object + 40) < v49 )
         {
-          v53 = Object;
+          v52 = Object;
           break;
         }
       }
       else
       {
-        v53 = Object;
+        v52 = Object;
       }
     }
     Object += 64LL;
   }
-  Object = v53;
-  if ( v53 )
+  Object = v52;
+  if ( v52 )
   {
-    *(_QWORD *)(v53 + 16) = Resource;
-    *(_QWORD *)(v53 + 28) = 0x10000LL;
-    *(_DWORD *)(v53 + 36) = 0;
-    *(_QWORD *)v53 = 0LL;
-    *(_QWORD *)(v53 + 8) = 0LL;
-    *(_DWORD *)(v53 + 24) = 0;
-    *(_DWORD *)(v53 + 40) = v50;
-    *(_DWORD *)(v53 + 44) = 0;
+    *(_QWORD *)(v52 + 16) = Resource;
+    *(_QWORD *)(v52 + 28) = 0x10000LL;
+    *(_DWORD *)(v52 + 36) = 0;
+    *(_QWORD *)v52 = 0LL;
+    *(_QWORD *)(v52 + 8) = 0LL;
+    *(_DWORD *)(v52 + 24) = 0;
+    *(_DWORD *)(v52 + 40) = v49;
+    *(_DWORD *)(v52 + 44) = 0;
   }
 LABEL_107:
   if ( !Object )
   {
     return;
   }
-  v52 = (_QWORD *)Object;
+  v51 = (_QWORD *)Object;
 LABEL_109:
-  if ( !*((_DWORD *)v52 + 8) )
+  if ( !*((_DWORD *)v51 + 8) )
   {
     goto LABEL_118;
   }
   ++CurrentPrcb->SynchCounters.ExEtwSynchTrackingNotificationsAccountedCount;
-  v56 = v46 + 1;
-  if ( *((_DWORD *)v52 + 9) < v56 )
+  v55 = v45 + 1;
+  if ( *((_DWORD *)v51 + 9) < v55 )
   {
-    *((_DWORD *)v52 + 9) = v56;
+    *((_DWORD *)v51 + 9) = v55;
   }
-  if ( (_DWORD)v70 == 65602 )
+  if ( (_DWORD)v69 == 65602 )
   {
-    v57 = v52[1];
-    if ( v57 > 2 && *((_WORD *)v52 + 12) == Group && *((_BYTE *)v52 + 26) == GroupIndex )
+    v56 = v51[1];
+    if ( v56 > 2 && *((_WORD *)v51 + 12) == Group && *((_BYTE *)v51 + 26) == GroupIndex )
     {
-      v58 = v76[0] - v57;
+      v57 = v75[0] - v56;
     }
     else
     {
-      v58 = 0LL;
+      v57 = 0LL;
     }
-    if ( *v52 <= 1uLL
+    if ( *v51 <= 1uLL
       || (CurrentPrcb->SynchCounters.ExecutiveResourceReleaseExclusiveCount
         + CurrentPrcb->SynchCounters.ExecutiveResourceReleaseSharedCount)
        % EtwpExecutiveResourceContentionSampleRate )
     {
-      v59 = *((_DWORD *)v52 + 11);
-      v60 = v71;
-      if ( (v71 <= v59 || (v71 - v59) % EtwpExecutiveResourceContentionSampleRate)
+      v58 = *((_DWORD *)v51 + 11);
+      v59 = v70;
+      if ( (v70 <= v58 || (v70 - v58) % EtwpExecutiveResourceContentionSampleRate)
         && (CurrentPrcb->SynchCounters.ExecutiveResourceReleaseExclusiveCount
           + CurrentPrcb->SynchCounters.ExecutiveResourceReleaseSharedCount)
          % EtwpExecutiveResourceReleaseSampleRate )
@@ -856,25 +855,25 @@ LABEL_109:
     }
     else
     {
-      v60 = v71;
+      v59 = v70;
     }
-    DWORD2(v75) = 65602;
-    *(_QWORD *)&v75 = Resource;
-    *(_QWORD *)&v73 = v52[1];
-    DWORD2(v74) = *((_DWORD *)v52 + 9);
-    *((_QWORD *)&v73 + 1) = v58;
-    *(_QWORD *)&v74 = *v52;
-    HIDWORD(v75) = v60 - *((_DWORD *)v52 + 11);
-    v76[1] = 48LL;
-    HIDWORD(v74) = KeGetCurrentThread()[1].CurrentRunTime;
-    v76[0] = &v73;
-    EtwTraceKernelEvent((unsigned int)v76, 1, 537001984, 1323, 23074818);
+    DWORD2(v74) = 65602;
+    *(_QWORD *)&v74 = Resource;
+    *(_QWORD *)&v72 = v51[1];
+    DWORD2(v73) = *((_DWORD *)v51 + 9);
+    *((_QWORD *)&v72 + 1) = v57;
+    *(_QWORD *)&v73 = *v51;
+    HIDWORD(v74) = v59 - *((_DWORD *)v51 + 11);
+    v75[1] = 48LL;
+    HIDWORD(v73) = KeGetCurrentThread()[1].CurrentRunTime;
+    v75[0] = &v72;
+    EtwTraceKernelEvent((unsigned int)v75, 1, 537001984, 1323, 23074818);
 LABEL_118:
-    *((_DWORD *)v52 + 7) = 0;
+    *((_DWORD *)v51 + 7) = 0;
     return;
   }
-  if ( (_DWORD)v70 == 65618 )
+  if ( (_DWORD)v69 == 65618 )
   {
-    *((_DWORD *)v52 + 8) = 2;
+    *((_DWORD *)v51 + 8) = 2;
   }
 }

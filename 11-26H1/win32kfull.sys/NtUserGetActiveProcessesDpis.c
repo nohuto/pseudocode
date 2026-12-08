@@ -10,29 +10,28 @@
 __int64 NtUserGetActiveProcessesDpis()
 {
   unsigned int v0; // edi
-  int v1; // edx
-  int v2; // ecx
-  __int64 v3; // r8
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // rbx
+  __int64 v1; // rdx
+  __int64 v2; // rcx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // rbx
   unsigned int DpiCacheIndex; // esi
 
   EnterSharedCrit(0LL, 1LL);
   v0 = 0;
-  v6 = *(_QWORD *)(W32GetUserSessionState(v2, v1, v3) + 37544);
-  while ( v6 )
+  v5 = *(_QWORD *)(W32GetUserSessionState(v2, v1) + 37544);
+  while ( v5 )
   {
-    DpiCacheIndex = GetDpiCacheIndex(*(unsigned __int16 *)(v6 + 272));
+    DpiCacheIndex = GetDpiCacheIndex(*(unsigned __int16 *)(v5 + 272), v3);
     if ( DpiCacheIndex == -1 )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 27824);
     }
-    v6 = *(_QWORD *)(v6 + 384);
-    v5 = DpiCacheIndex;
-    v4 = (unsigned int)(1 << DpiCacheIndex);
-    v0 |= v4;
+    v5 = *(_QWORD *)(v5 + 384);
+    v4 = DpiCacheIndex;
+    v3 = (unsigned int)(1 << DpiCacheIndex);
+    v0 |= v3;
   }
-  UserSessionSwitchLeaveCrit(v5, v4);
+  UserSessionSwitchLeaveCrit(v4, v3);
   return v0;
 }

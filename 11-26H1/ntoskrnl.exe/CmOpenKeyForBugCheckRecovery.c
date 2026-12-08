@@ -22,70 +22,67 @@
 
 __int64 __fastcall CmOpenKeyForBugCheckRecovery(HANDLE *a1, ACCESS_MASK a2, _DWORD *a3, ULONG a4)
 {
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  PVOID v11; // rsi
-  bool v12; // zf
-  unsigned int v13; // ebx
+  PVOID v8; // rsi
+  bool v9; // zf
+  unsigned int v10; // ebx
   int started; // edi
-  char v15; // al
-  __int64 v16; // r8
-  __int64 v17; // r14
-  _QWORD *v19; // [rsp+30h] [rbp-40h] BYREF
-  __int128 v20; // [rsp+38h] [rbp-38h] BYREF
-  __int64 v21; // [rsp+48h] [rbp-28h]
-  _OWORD v22[2]; // [rsp+50h] [rbp-20h] BYREF
+  BOOLEAN v12; // al
+  __int64 v13; // r8
+  __int64 v14; // r14
+  _QWORD *v16; // [rsp+30h] [rbp-40h] BYREF
+  __int128 v17; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v18; // [rsp+48h] [rbp-28h]
+  _OWORD v19[2]; // [rsp+50h] [rbp-20h] BYREF
   HANDLE Handle; // [rsp+B0h] [rbp+40h] BYREF
 
   Handle = 0LL;
-  v21 = 0LL;
-  memset(v22, 0, sizeof(v22));
-  v20 = 0LL;
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v20);
-  v11 = 0LL;
-  v12 = (a3[6] & 0x200) == 0;
-  v19 = 0LL;
+  v18 = 0LL;
+  memset(v19, 0, sizeof(v19));
+  v17 = 0LL;
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v17);
+  v8 = 0LL;
+  v9 = (a3[6] & 0x200) == 0;
+  v16 = 0LL;
   Handle = 0LL;
-  if ( v12 )
+  if ( v9 )
   {
-    LOBYTE(v13) = 0;
+    LOBYTE(v10) = 0;
     started = -1073741811;
   }
   else
   {
-    v15 = CmpAcquireShutdownRundown(v9, v8, v10);
-    v13 = v15 & 1;
-    if ( (v15 & 1) != 0 )
+    v12 = CmpAcquireShutdownRundown();
+    v10 = v12 & 1;
+    if ( (v12 & 1) != 0 )
     {
       started = CmOpenKey(&Handle, a2, a3, a4, 0LL, 0);
       if ( started >= 0 )
       {
-        started = CmObReferenceObjectByHandle(Handle, a2, v16, 0, (PVOID *)&v19, 0LL);
+        started = CmObReferenceObjectByHandle(Handle, a2, v13, 0, (PVOID *)&v16, 0LL);
         if ( started < 0 )
         {
-          v11 = v19;
+          v8 = v16;
         }
         else
         {
           CmpLockRegistry();
-          v11 = v19;
-          v17 = v19[1];
-          started = CmpStartKcbStackForTopLayerKcb((__int64)v22, v17);
+          v8 = v16;
+          v14 = v16[1];
+          started = CmpStartKcbStackForTopLayerKcb((__int64)v19, v14);
           if ( started < 0 )
           {
-            v13 |= 2u;
+            v10 |= 2u;
           }
           else
           {
-            CmpLockKcbStackTopExclusiveRestShared((__int64)v22);
-            v13 |= 6u;
-            started = CmpPerformKeyBodyDeletionCheck((__int64)v11, 0LL);
+            CmpLockKcbStackTopExclusiveRestShared((__int64)v19);
+            v10 |= 6u;
+            started = CmpPerformKeyBodyDeletionCheck((__int64)v8, 0LL);
             if ( started >= 0 )
             {
-              if ( (*(_DWORD *)(v17 + 184) & 0x40000) != 0 )
+              if ( (*(_DWORD *)(v14 + 184) & 0x40000) != 0 )
               {
-                started = CmpLockKeyBodyIntoMemory((__int64)v11);
+                started = CmpLockKeyBodyIntoMemory((__int64)v8);
                 if ( started >= 0 )
                 {
                   started = 0;
@@ -101,32 +98,32 @@ __int64 __fastcall CmOpenKeyForBugCheckRecovery(HANDLE *a1, ACCESS_MASK a2, _DWO
           }
         }
       }
-      if ( v13 >= 4 )
+      if ( v10 >= 4 )
       {
-        CmpUnlockKcbStack((__int64)v22);
+        CmpUnlockKcbStack((__int64)v19);
       }
     }
     else
     {
       started = -1073741431;
     }
-    if ( (v13 & 2) != 0 )
+    if ( (v10 & 2) != 0 )
     {
       CmpUnlockRegistry();
     }
   }
-  if ( v11 )
+  if ( v8 )
   {
-    ObfDereferenceObject(v11);
+    ObfDereferenceObject(v8);
   }
   if ( Handle )
   {
     ObCloseHandle(Handle, 0);
   }
-  if ( (v13 & 1) != 0 )
+  if ( (v10 & 1) != 0 )
   {
     CmpReleaseShutdownRundown();
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v20);
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v17);
   return (unsigned int)started;
 }

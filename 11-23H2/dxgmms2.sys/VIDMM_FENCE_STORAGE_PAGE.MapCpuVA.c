@@ -52,7 +52,7 @@ __int64 __fastcall VIDMM_FENCE_STORAGE_PAGE::MapCpuVA(
     if ( !*((_QWORD *)this + 18) )
     {
       WdLogSingleEntry1(1LL, 471LL);
-      DxgkLogInternalTriageEvent(v25, 262146LL, v26, (__int64)L"_GuestPhysicalAddress", 471LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v25, 262146LL, v26);
     }
     *v7 = *((_QWORD *)this + 18);
     return 0LL;

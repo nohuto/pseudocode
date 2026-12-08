@@ -95,7 +95,7 @@ LABEL_10:
                  (__int64)(a1 + 208),
                  (__int64 *)a1 + 2);
           *((_QWORD *)a1 + 25) = v7;
-          if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v7) )
+          if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
           {
             *((_WORD *)a1 + 4) = 6;
             winrt::impl::notify_awaiter<winrt::apartment_context &>::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,CJumpViewExperienceManager *,winrt::WindowsUdk::UI::Shell::DismissShellViewRequestedEventArgs>::promise_type>(

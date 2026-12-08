@@ -96,9 +96,7 @@ __int64 __fastcall NvmeNamespaceDsmWriteZeroes(__int64 a1, __int64 a2)
           {
             LODWORD(v16) = v12 - v14;
           }
-          IsEnabledDeviceUsageNoInline = Feature_FixTrimRequestParameterValidation__private_IsEnabledDeviceUsageNoInline(
-                                           v12 - v15,
-                                           v13 % *(unsigned int *)(a1 + 64));
+          IsEnabledDeviceUsageNoInline = Feature_FixTrimRequestParameterValidation__private_IsEnabledDeviceUsageNoInline();
           v18 = *(unsigned int *)(a1 + 64);
           v19 = ExtendedCommand->QuadPart + 4096;
           v20 = *(_DWORD *)(a1 + 56);

@@ -50,7 +50,7 @@ BOOLEAN __fastcall IopDeviceInterfaceFilterCallback(_QWORD *a1, WCHAR *a2, int a
     ExAcquireResourceSharedLite(*(PERESOURCE *)(v8 + 48), 1u);
     v10 = *(_DWORD *)(v8 + 120);
     ExReleaseResourceLite(*(PERESOURCE *)(v8 + 48));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( !v10
       || (SessionById = PsGetSessionById(v10)) != 0LL
       && (v12 = *(_EJOB **)(SessionById[93] + 160LL),

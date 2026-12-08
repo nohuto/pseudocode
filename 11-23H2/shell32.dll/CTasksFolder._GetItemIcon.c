@@ -21,37 +21,36 @@ __int64 __fastcall CTasksFolder::_GetItemIcon(
 {
   unsigned __int16 *v8; // rax
   CTasksFolder *v9; // rcx
-  __int64 v10; // r9
-  const struct _ITEMID_CHILD *v11; // r10
-  unsigned __int64 v12; // rdx
-  __int64 v13; // rax
+  const struct _ITEMID_CHILD *v10; // r10
+  unsigned __int64 v11; // rdx
+  __int64 v12; // rax
   int AppletIDListFromTaskIDList; // ebx
   LPITEMIDLIST ID; // rax
-  __int64 v16; // rcx
-  int v17; // eax
+  __int64 v15; // rcx
+  int v16; // eax
   LPCITEMIDLIST pidl; // [rsp+40h] [rbp-48h] BYREF
-  LPITEMIDLIST v20; // [rsp+48h] [rbp-40h] BYREF
+  LPITEMIDLIST v19; // [rsp+48h] [rbp-40h] BYREF
 
   v8 = CItemIDFactory<TASKIDL,587303731>::_IsValid((unsigned __int16 *)a2);
-  v12 = (unsigned __int64)(v8 + 7);
-  v13 = -(__int64)v8;
-  if ( (v12 & -(__int64)(v13 != 0)) != 0 )
+  v11 = (unsigned __int64)(v8 + 7);
+  v12 = -(__int64)v8;
+  if ( (v11 & -(__int64)(v12 != 0)) != 0 )
   {
-    if ( *(_BYTE *)((v12 & -(__int64)(v13 != 0)) + 0x21) )
+    if ( *(_BYTE *)((v11 & -(__int64)(v12 != 0)) + 0x21) )
     {
-      AppletIDListFromTaskIDList = CTasksFolder::_GetAppletIDListFromTaskIDList(v9, v11, (LPITEMIDLIST *)&pidl, v10);
+      AppletIDListFromTaskIDList = CTasksFolder::_GetAppletIDListFromTaskIDList(v9, v10, (LPITEMIDLIST *)&pidl);
       if ( AppletIDListFromTaskIDList < 0 )
       {
         return (unsigned int)AppletIDListFromTaskIDList;
       }
       ID = ILFindLastID(pidl);
-      v16 = *((_QWORD *)this + 12);
-      v20 = ID;
-      v17 = (*(__int64 (__fastcall **)(__int64, HWND, __int64, LPITEMIDLIST *, const struct _GUID *, _QWORD, void **))(*(_QWORD *)v16 + 80LL))(
-              v16,
+      v15 = *((_QWORD *)this + 12);
+      v19 = ID;
+      v16 = (*(__int64 (__fastcall **)(__int64, HWND, __int64, LPITEMIDLIST *, const struct _GUID *, _QWORD, void **))(*(_QWORD *)v15 + 80LL))(
+              v15,
               a3,
               1LL,
-              &v20,
+              &v19,
               a4,
               0LL,
               a5);
@@ -60,13 +59,13 @@ __int64 __fastcall CTasksFolder::_GetItemIcon(
     {
       AppletIDListFromTaskIDList = CTasksFolder::_GetAppPidl(
                                      this,
-                                     (const struct _GUID *)((v12 & -(__int64)(v13 != 0)) + 16),
+                                     (const struct _GUID *)((v11 & -(__int64)(v12 != 0)) + 16),
                                      (struct _ITEMIDLIST_RELATIVE **)&pidl);
       if ( AppletIDListFromTaskIDList < 0 )
       {
         return (unsigned int)AppletIDListFromTaskIDList;
       }
-      v17 = (*(__int64 (__fastcall **)(_QWORD, HWND, __int64, LPCITEMIDLIST *, const struct _GUID *, _QWORD, void **))(**((_QWORD **)this + 12) + 80LL))(
+      v16 = (*(__int64 (__fastcall **)(_QWORD, HWND, __int64, LPCITEMIDLIST *, const struct _GUID *, _QWORD, void **))(**((_QWORD **)this + 12) + 80LL))(
               *((_QWORD *)this + 12),
               a3,
               1LL,
@@ -75,7 +74,7 @@ __int64 __fastcall CTasksFolder::_GetItemIcon(
               0LL,
               a5);
     }
-    AppletIDListFromTaskIDList = v17;
+    AppletIDListFromTaskIDList = v16;
     CoTaskMemFree((LPVOID)pidl);
     return (unsigned int)AppletIDListFromTaskIDList;
   }

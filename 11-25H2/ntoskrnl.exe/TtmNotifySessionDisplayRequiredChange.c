@@ -20,69 +20,63 @@ void __fastcall TtmNotifySessionDisplayRequiredChange(int a1, unsigned int a2, c
   bool v6; // si
   int v7; // eax
   unsigned int *v8; // rbx
-  unsigned int v9; // edi
-  int v10; // r8d
-  int v11; // edx
+  int v9; // r8d
+  int v10; // edx
+  unsigned int v11; // eax
   unsigned int v12; // eax
   unsigned int v13; // eax
-  unsigned int v14; // eax
   SID ExplicitScope; // [rsp+70h] [rbp+8h] BYREF
   char Buffer; // [rsp+80h] [rbp+18h] BYREF
-  unsigned int *v17; // [rsp+88h] [rbp+20h] BYREF
+  unsigned int *v16; // [rsp+88h] [rbp+20h] BYREF
 
   *(_DWORD *)&ExplicitScope.Revision = a1;
-  v17 = 0LL;
+  v16 = 0LL;
   v4 = 0;
   Buffer = 0;
   v6 = 0;
-  v7 = TtmpAcquireSessionById(&v17, a1);
-  v8 = v17;
-  v9 = v7;
+  v7 = TtmpAcquireSessionById(&v16, a1);
+  v8 = v16;
   if ( v7 < 0 )
   {
-    v10 = v7;
-    v11 = 3812;
+    v9 = v7;
+    v10 = 3812;
 LABEL_3:
-    TtmiLogError("TtmNotifySessionDisplayRequiredChange", v11, v10, -1);
+    TtmiLogError("TtmNotifySessionDisplayRequiredChange", v10, v9, -1);
     goto LABEL_11;
   }
-  TtmpUpdateDisplayRequiredPowerRequest(v17, a2, a3);
-  v12 = v8[5];
+  TtmpUpdateDisplayRequiredPowerRequest(v16, a2, a3);
+  v11 = v8[5];
   if ( !a3 )
   {
-    if ( !v12 )
+    if ( !v11 )
     {
+      v10 = 3844;
       v9 = -1073741811;
-      v11 = 3844;
-      v10 = -1073741811;
       goto LABEL_3;
     }
-    v13 = v12 - 1;
-    v8[5] = v13;
-    v6 = v13 == 0;
+    v12 = v11 - 1;
+    v8[5] = v12;
+    v6 = v12 == 0;
 LABEL_8:
-    v9 = 0;
     if ( !v6 )
     {
       goto LABEL_11;
     }
     goto LABEL_9;
   }
-  if ( v12 == -1 )
+  if ( v11 == -1 )
   {
+    v10 = 3864;
     v9 = -1073741675;
-    v11 = 3864;
-    v10 = -1073741675;
     goto LABEL_3;
   }
-  v14 = v12 + 1;
-  v8[5] = v14;
-  if ( v14 != 1 )
+  v13 = v11 + 1;
+  v8[5] = v13;
+  if ( v13 != 1 )
   {
     goto LABEL_8;
   }
   v6 = 1;
-  v9 = 0;
 LABEL_9:
   if ( v8[5] )
   {
@@ -106,6 +100,6 @@ LABEL_11:
   }
   else
   {
-    TtmiLogSessionDisplayRequiredDereference(*(unsigned int *)&ExplicitScope.Revision, v4, v9);
+    TtmiLogSessionDisplayRequiredDereference(*(unsigned int *)&ExplicitScope.Revision, v4);
   }
 }

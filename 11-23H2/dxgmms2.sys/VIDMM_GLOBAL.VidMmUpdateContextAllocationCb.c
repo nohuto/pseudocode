@@ -114,30 +114,14 @@ int __fastcall VIDMM_GLOBAL::VidMmUpdateContextAllocationCb(
       else
       {
         WdLogSingleEntry1(1LL, 24901LL);
-        DxgkLogInternalTriageEvent(
-          v17,
-          0x40000LL,
-          v18,
-          (__int64)L"Failed to allocate virtual address range for context allocation",
-          24901LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v17, 0x40000LL, v18);
         return -1073741823;
       }
     }
     else
     {
       WdLogSingleEntry1(1LL, 24880LL);
-      DxgkLogInternalTriageEvent(
-        v13,
-        0x40000LL,
-        v14,
-        (__int64)L"Trying to update context allocation, which is not resident",
-        24880LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v13, 0x40000LL, v14);
       return -1073741811;
     }
   }

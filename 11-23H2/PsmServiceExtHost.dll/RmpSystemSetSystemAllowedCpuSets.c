@@ -28,7 +28,7 @@ NTSTATUS __fastcall RmpSystemSetSystemAllowedCpuSets(PVOID SystemInformation)
   {
     v2 = 8 * MaximumProcessorGroupCount;
 LABEL_3:
-    if ( (unsigned __int8)IsNotifyGameModeExtensionRecipientsPresentPresent() )
+    if ( IsNotifyGameModeExtensionRecipientsPresentPresent() )
     {
       return DelegateSetSystemAllowedCpuSets((__int64)SystemInformation, v2);
     }

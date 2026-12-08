@@ -22,51 +22,49 @@ __int64 __fastcall GetRawInputBuffer_NoUserCrit(
 {
   unsigned int v7; // esi
   _SLIST_HEADER *v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  struct tagHIDDATA **v11; // r14
+  struct tagHIDDATA **v9; // r14
   struct tagHIDDATA *i; // r15
-  int v13; // eax
-  struct tagHIDDATA *v14; // rdx
+  int v11; // eax
+  struct tagHIDDATA *v12; // rdx
   struct tagHIDDATA **j; // rax
-  unsigned int v17; // [rsp+30h] [rbp-58h] BYREF
-  char *v18; // [rsp+38h] [rbp-50h]
-  unsigned int v19[8]; // [rsp+40h] [rbp-48h] BYREF
-  struct tagRAWINPUT *v20; // [rsp+98h] [rbp+10h] BYREF
+  unsigned int v15; // [rsp+30h] [rbp-58h] BYREF
+  char *v16; // [rsp+38h] [rbp-50h]
+  unsigned int v17[8]; // [rsp+40h] [rbp-48h] BYREF
+  struct tagRAWINPUT *v18; // [rsp+98h] [rbp+10h] BYREF
 
-  v20 = a2;
-  v19[0] = 0;
-  v17 = 0;
+  v18 = a2;
+  v17[0] = 0;
+  v15 = 0;
   v7 = 0;
   if ( *((int *)a1 + 296) > 500 )
   {
     CleanOutOldInputMessages(a1);
     if ( *((_DWORD *)a1 + 296) )
     {
-      LODWORD(v18) = 0x20000;
+      LODWORD(v16) = 0x20000;
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 16098);
     }
   }
   ClearWakeBit(a1, 1024, 0);
   FlushPostedRawInput(v8);
-  v11 = (struct tagHIDDATA **)((char *)a1 + 1168);
-  v18 = (char *)a1 + 1168;
-  for ( i = 0LL; *v11; i = v14 )
+  v9 = (struct tagHIDDATA **)((char *)a1 + 1168);
+  v16 = (char *)a1 + 1168;
+  for ( i = 0LL; *v9; i = v12 )
   {
-    v13 = GRIB_CopyHidData(*v11, v19, &v17, &v20, a4);
-    if ( !v13 )
+    v11 = GRIB_CopyHidData(*v9, v17, &v15, &v18, a4);
+    if ( !v11 )
     {
       break;
     }
-    if ( v13 != 1 )
+    if ( v11 != 1 )
     {
       v7 = -1;
       goto LABEL_22;
     }
     ++v7;
-    v14 = *v11;
-    *v11 = (struct tagHIDDATA *)*((_QWORD *)*v11 + 4);
-    *((_QWORD *)v14 + 4) = 0LL;
+    v12 = *v9;
+    *v9 = (struct tagHIDDATA *)*((_QWORD *)*v9 + 4);
+    *((_QWORD *)v12 + 4) = 0LL;
     if ( i )
     {
       j = (struct tagHIDDATA **)((char *)i + 32);
@@ -78,19 +76,19 @@ __int64 __fastcall GetRawInputBuffer_NoUserCrit(
         ;
       }
     }
-    *j = v14;
+    *j = v12;
     ++*((_DWORD *)a1 + 296);
   }
-  if ( a4 <= v17 )
+  if ( a4 <= v15 )
   {
-    if ( v20 )
+    if ( v18 )
     {
       v7 = -1;
       UserSetLastError(122);
       goto LABEL_21;
     }
   }
-  else if ( v20 )
+  else if ( v18 )
   {
     _InterlockedExchange(
       (volatile __int32 *)(*((_QWORD *)a1 + 60) + 20LL),
@@ -99,11 +97,11 @@ __int64 __fastcall GetRawInputBuffer_NoUserCrit(
   }
   v7 = 0;
 LABEL_21:
-  RtlWriteULongToUser(a3, v17);
+  RtlWriteULongToUser(a3, v15);
 LABEL_22:
-  if ( *v11 )
+  if ( *v9 )
   {
-    SetWakeBit((__int64)a1, 1024LL, v9, v10);
+    SetWakeBit((__int64)a1, 1024LL);
   }
   return v7;
 }

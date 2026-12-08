@@ -119,7 +119,7 @@ __int64 __fastcall xxxDiscardPointerWindowFrameMessages(unsigned __int64 **a1, _
           {
             break;
           }
-          xxxCallHook(0LL, 1uLL, &v10[12 * v21++], 3);
+          xxxCallHook(0, 1uLL, &v10[12 * v21++], 3);
         }
         while ( v21 < v14 );
       }

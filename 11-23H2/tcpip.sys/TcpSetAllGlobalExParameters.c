@@ -16,17 +16,15 @@ __int64 __fastcall TcpSetAllGlobalExParameters(__int64 a1)
   int v4; // edx
   int v5; // edx
   unsigned __int16 v7; // dx
-  __int64 v8; // rdx
-  __int64 v9; // rsi
-  __int64 v10; // r8
-  __int64 *v11; // rdx
-  __int64 *v12; // rcx
-  __int64 v13; // [rsp+20h] [rbp-10h] BYREF
-  __int16 v14; // [rsp+28h] [rbp-8h]
-  char v15; // [rsp+2Ah] [rbp-6h]
-  bool v16; // [rsp+2Bh] [rbp-5h]
-  __int16 v17; // [rsp+2Ch] [rbp-4h]
-  char v18; // [rsp+2Eh] [rbp-2h]
+  __int64 v8; // rsi
+  __int64 *v9; // rdx
+  __int64 *v10; // rcx
+  __int64 v11; // [rsp+20h] [rbp-10h] BYREF
+  __int16 v12; // [rsp+28h] [rbp-8h]
+  char v13; // [rsp+2Ah] [rbp-6h]
+  bool v14; // [rsp+2Bh] [rbp-5h]
+  __int16 v15; // [rsp+2Ch] [rbp-4h]
+  char v16; // [rsp+2Eh] [rbp-2h]
 
   v1 = *(_DWORD *)(a1 + 48);
   v2 = 0;
@@ -55,22 +53,22 @@ __int64 __fastcall TcpSetAllGlobalExParameters(__int64 a1)
   {
     return 3221225485LL;
   }
-  v9 = InetFindAndReferenceAf((__int64)&TcpInetTransport, v7);
-  if ( !v9 )
+  v8 = InetFindAndReferenceAf((__int64)&TcpInetTransport, v7);
+  if ( !v8 )
   {
     return 2147483674LL;
   }
   if ( *(_DWORD *)(a1 + 48) == 4 )
   {
-    v17 = 257;
-    v11 = &v13;
-    v13 = 1000LL;
-    v16 = TcpipIsServerSKU == 0;
-    v14 = 256;
-    v15 = 4;
-    v18 = 1;
+    v15 = 257;
+    v9 = &v11;
+    v11 = 1000LL;
+    v14 = TcpipIsServerSKU == 0;
+    v12 = 256;
+    v13 = 4;
+    v16 = 1;
 LABEL_18:
-    TcpUpdateGlobalExParameters(v9, (__int64)v11, 0);
+    TcpUpdateGlobalExParameters(v8, (__int64)v9, 0);
     goto LABEL_20;
   }
   if ( *(_DWORD *)(a1 + 40) >= 0x10u )
@@ -80,10 +78,10 @@ LABEL_18:
       v2 = -1073741811;
       goto LABEL_20;
     }
-    v11 = v12;
+    v9 = v10;
     goto LABEL_18;
   }
 LABEL_20:
-  InetDereferenceAf(v9, v8, v10);
+  InetDereferenceAf(v8);
   return v2;
 }

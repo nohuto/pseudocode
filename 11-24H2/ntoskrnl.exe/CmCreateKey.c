@@ -22,20 +22,11 @@
  *     PsGetCurrentSilo
  */
 
-__int64 __fastcall CmCreateKey(
-        HANDLE *a1,
-        __int64 a2,
-        ULONG_PTR a3,
-        __int64 a4,
-        __m128i *a5,
-        int a6,
-        _DWORD *a7,
-        __int64 a8)
+__int64 __fastcall CmCreateKey(HANDLE *a1, int a2, __int64 a3, __int64 a4, __m128i *a5, int a6, _DWORD *a7, __int64 a8)
 {
-  int v9; // ebx
   _DWORD *v10; // r12
   __int64 v11; // rsi
-  char v12; // r15
+  BOOLEAN v12; // r15
   unsigned __int64 v13; // rcx
   unsigned __int64 v14; // r12
   unsigned __int16 v15; // dx
@@ -67,11 +58,10 @@ __int64 __fastcall CmCreateKey(
   int v42; // [rsp+C0h] [rbp-88h]
   size_t Size; // [rsp+C8h] [rbp-80h]
   HANDLE *v44; // [rsp+D0h] [rbp-78h]
-  ULONG_PTR v45; // [rsp+D8h] [rbp-70h]
+  __int64 v45; // [rsp+D8h] [rbp-70h]
   _DWORD *v46; // [rsp+E0h] [rbp-68h]
   LARGE_INTEGER v47[4]; // [rsp+E8h] [rbp-60h] BYREF
 
-  v9 = a2;
   v35 = a1;
   v10 = a7;
   Object[0] = a7;
@@ -90,8 +80,8 @@ __int64 __fastcall CmCreateKey(
     EtwGetKernelTraceTimestamp(v47, 0x20000u);
   }
   v11 = 0LL;
-  v33 = v9 & 0x300;
-  v12 = CmpAcquireShutdownRundown(a1, a2, a3);
+  v33 = a2 & 0x300;
+  v12 = CmpAcquireShutdownRundown();
   if ( v12 )
   {
     PreviousMode = KeGetCurrentThread()->PreviousMode;
@@ -184,7 +174,7 @@ __int64 __fastcall CmCreateKey(
       }
       v23 = *(void **)(a3 + 8);
       Handle = v23;
-      v24 = v9 & 0xFFFFFCFF;
+      v24 = a2 & 0xFFFFFCFF;
     }
     else
     {
@@ -195,7 +185,7 @@ __int64 __fastcall CmCreateKey(
       v41 = *(_OWORD *)*(_QWORD *)(a3 + 16);
       v23 = *(void **)(a3 + 8);
       Handle = v23;
-      v24 = v9 & 0xFFFFFCFF;
+      v24 = a2 & 0xFFFFFCFF;
     }
     if ( CmpTraceRoutine )
     {

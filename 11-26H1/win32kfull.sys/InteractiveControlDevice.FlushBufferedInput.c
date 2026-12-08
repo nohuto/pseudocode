@@ -9,42 +9,37 @@
  *     ?UpdateInputTarget@InteractiveControlDevice@@QEAAPEAUtagWND@@I@Z
  */
 
-void __fastcall InteractiveControlDevice::FlushBufferedInput(
-        InteractiveControlDevice *this,
-        int a2,
-        __int64 a3,
-        __int64 a4)
+void __fastcall InteractiveControlDevice::FlushBufferedInput(InteractiveControlDevice *this, int a2)
 {
-  struct InteractiveControlInput **v4; // rdi
-  struct InteractiveControlInput *v7; // rdx
-  struct InteractiveControlInput **v8; // rbp
-  int v9; // esi
-  struct InteractiveControlInput *v10; // r14
-  __int64 v11; // r8
-  unsigned int v12; // r15d
+  struct InteractiveControlInput **v2; // rdi
+  struct InteractiveControlInput *v5; // rdx
+  struct InteractiveControlInput **v6; // rbp
+  int v7; // esi
+  struct InteractiveControlInput *v8; // r14
+  unsigned int v9; // r15d
   struct tagWND *updated; // rax
 
-  v4 = (struct InteractiveControlInput **)*((_QWORD *)this + 46);
-  if ( v4 && *((_DWORD *)this + 91) )
+  v2 = (struct InteractiveControlInput **)*((_QWORD *)this + 46);
+  if ( v2 && *((_DWORD *)this + 91) )
   {
-    v7 = *v4;
-    v8 = (struct InteractiveControlInput **)((char *)this + 16);
-    if ( v4 != (struct InteractiveControlInput **)((char *)this + 16) )
+    v5 = *v2;
+    v6 = (struct InteractiveControlInput **)((char *)this + 16);
+    if ( v2 != (struct InteractiveControlInput **)((char *)this + 16) )
     {
-      v9 = ~a2;
+      v7 = ~a2;
       do
       {
-        v10 = (struct InteractiveControlInput *)v4;
-        v4 = (struct InteractiveControlInput **)v4[1];
-        v12 = v9 & InteractiveControlDevice::DetermineMessageCreationFlags(this, v7, v10, a4);
-        if ( v12 )
+        v8 = (struct InteractiveControlInput *)v2;
+        v2 = (struct InteractiveControlInput **)v2[1];
+        v9 = v7 & InteractiveControlDevice::DetermineMessageCreationFlags(this, v5, v8);
+        if ( v9 )
         {
-          updated = InteractiveControlDevice::UpdateInputTarget(this, v12, v11, a4);
-          InteractiveControlInput::GenerateMessages((__int64)v10, updated, *((_DWORD *)this + 16), v12);
+          updated = InteractiveControlDevice::UpdateInputTarget(this, v9);
+          InteractiveControlInput::GenerateMessages((__int64)v8, updated, *((_DWORD *)this + 16), v9);
         }
-        v7 = v10;
+        v5 = v8;
       }
-      while ( v4 != v8 );
+      while ( v2 != v6 );
     }
     *((_DWORD *)this + 91) = 0;
     *((_QWORD *)this + 46) = 0LL;

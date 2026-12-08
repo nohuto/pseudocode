@@ -87,7 +87,7 @@ char __fastcall HvpFindNextDirtyBlock(
     }
     else
     {
-      BlockAddress = HvpMapEntryGetBlockAddress(BugCheckParameter2, v16, v34, 0LL);
+      BlockAddress = HvpMapEntryGetBlockAddress(BugCheckParameter2, v16, v34);
     }
     if ( a7 )
     {
@@ -136,7 +136,7 @@ char __fastcall HvpFindNextDirtyBlock(
         }
         else
         {
-          v28 = (const void *)HvpMapEntryGetBlockAddress(BugCheckParameter2, v26, v35, 0LL);
+          v28 = (const void *)HvpMapEntryGetBlockAddress(BugCheckParameter2, v26, v35);
         }
         if ( v38 - v24 <= 0x1000 )
         {

@@ -104,7 +104,7 @@ __int64 __fastcall CCommonRenderingEffect::UpdateBitmaps(CCommonRenderingEffect 
         : (CMILMatrix *)&CMILMatrix::Identity;
     if ( (char *)v9 == (char *)&CCompositionSurfaceBitmap::SetCompositionMode )
     {
-      if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v7 + 3, 0LL) )
+      if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v7 + 3) )
       {
         goto LABEL_20;
       }
@@ -154,7 +154,7 @@ LABEL_20:
     if ( v24 == CCompositionSurfaceBitmap::GetCurrentRenderingRealization )
     {
       v25 = 0;
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v20 + 3, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v20 + 3) )
       {
         v26 = (CGlobalCompositionSurfaceInfo *)*((_QWORD *)v20 + 3);
         v27 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *__hidden))(*(_QWORD *)v26 + 48LL);

@@ -38,7 +38,7 @@ __int64 __fastcall PspAssignCpuPartitionsToProcessByHandle(__int64 a1, char a2, 
   {
     while ( (unsigned int)v8 < (unsigned int)v5 )
     {
-      v12 = PspReferenceCpuPartitionByHandle(*(_QWORD *)(v6 + 8 * v8), 4u, a2, 0x50707350u, &Pool2[v8]);
+      v12 = PspReferenceCpuPartitionByHandle(*(_QWORD *)(v6 + 8 * v8), 4, a2, 0x50707350u, &Pool2[v8]);
       if ( v12 < 0 )
       {
         goto LABEL_9;

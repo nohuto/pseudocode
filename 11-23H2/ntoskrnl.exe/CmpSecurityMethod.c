@@ -81,7 +81,7 @@ __int64 __fastcall CmpSecurityMethod(
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  if ( !CmpCallBackCount || (unsigned int)CmpIsRegistryLockAcquired() )
+  if ( !CmpCallBackCount || CmpIsRegistryLockAcquired() )
   {
 LABEL_10:
     if ( (_DWORD)v12 == 1 )
@@ -101,7 +101,7 @@ LABEL_14:
         {
           if ( (_DWORD)v12 == 1 )
           {
-            if ( CmpCallBackCount && !(unsigned int)CmpIsRegistryLockAcquired() && (_QWORD *)v23[0] != v23 )
+            if ( CmpCallBackCount && !CmpIsRegistryLockAcquired() && (_QWORD *)v23[0] != v23 )
             {
               v33 = &v27;
               v36 = 0LL;

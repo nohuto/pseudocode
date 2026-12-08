@@ -14,24 +14,20 @@ __int64 __fastcall RegisterPointerInputTarget(__int64 a1, __int64 a2, int a3, in
   __int64 *v9; // rcx
   __int64 v10; // rax
   int v11; // ecx
-  int v12; // edx
-  int v13; // ecx
-  __int64 v14; // r8
-  __int64 v15; // rax
-  int v16; // edx
-  __int64 v17; // r8
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // rax
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  int v17; // ebx
   __int64 v18; // rcx
   int v19; // ebx
-  __int64 v20; // rcx
-  int v21; // ebx
-  int v22; // edx
-  int v23; // ecx
-  __int64 v24; // r8
+  __int64 v20; // rdx
+  __int64 v21; // rcx
   __int64 UserSessionState; // rax
-  int v26; // edx
-  int v27; // ecx
-  __int64 v28; // r8
-  _QWORD v30[3]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  _QWORD v26[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = *(_QWORD *)(a1 + 24);
   if ( !v4 || (v8 = *(_QWORD *)(v4 + 8)) == 0 )
@@ -51,39 +47,39 @@ __int64 __fastcall RegisterPointerInputTarget(__int64 a1, __int64 a2, int a3, in
     if ( v10 == a1 )
     {
       HMAssignmentUnlock((__int64)v9);
-      UserSessionState = W32GetUserSessionState(v23, v22, v24);
+      UserSessionState = W32GetUserSessionState(v21, v20);
       if ( a3 == 2 )
       {
         *(_DWORD *)(UserSessionState + 328) = 0;
-        *(_DWORD *)(W32GetUserSessionState(v27, v26, v28) + 332) = 0;
+        *(_DWORD *)(W32GetUserSessionState(v24, v23) + 332) = 0;
       }
       else
       {
         *(_DWORD *)(UserSessionState + 336) = 0;
-        *(_DWORD *)(W32GetUserSessionState(v27, v26, v28) + 340) = 0;
+        *(_DWORD *)(W32GetUserSessionState(v24, v23) + 340) = 0;
       }
     }
     return 1LL;
   }
   if ( !v10 )
   {
-    v30[0] = v9;
-    v30[1] = a1;
-    HMAssignmentLock((__int64)v30, 0LL);
-    v15 = W32GetUserSessionState(v13, v12, v14);
+    v26[0] = v9;
+    v26[1] = a1;
+    HMAssignmentLock((__int64)v26, 0LL);
+    v14 = W32GetUserSessionState(v13, v12);
     if ( a3 == 2 )
     {
-      *(_DWORD *)(v15 + 328) = 1;
-      v18 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 456LL);
-      v19 = *(_DWORD *)(v18 + 56);
-      *(_DWORD *)(W32GetUserSessionState(v18, v16, v17) + 332) = v19;
+      *(_DWORD *)(v14 + 328) = 1;
+      v16 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 456LL);
+      v17 = *(_DWORD *)(v16 + 56);
+      *(_DWORD *)(W32GetUserSessionState(v16, v15) + 332) = v17;
     }
     else
     {
-      *(_DWORD *)(v15 + 336) = 1;
-      v20 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 456LL);
-      v21 = *(_DWORD *)(v20 + 56);
-      *(_DWORD *)(W32GetUserSessionState(v20, v16, v17) + 340) = v21;
+      *(_DWORD *)(v14 + 336) = 1;
+      v18 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 456LL);
+      v19 = *(_DWORD *)(v18 + 56);
+      *(_DWORD *)(W32GetUserSessionState(v18, v15) + 340) = v19;
     }
     return 1LL;
   }

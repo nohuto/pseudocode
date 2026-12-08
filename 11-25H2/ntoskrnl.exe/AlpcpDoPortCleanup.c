@@ -36,7 +36,7 @@ __int64 __fastcall AlpcpDoPortCleanup(__int64 a1)
 
   AlpcpDisconnectPort((char *)a1, 0);
   v2 = (volatile signed __int64 *)(a1 + 352);
-  v3 = KeAbPreAcquire(a1 + 352, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 352, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 352), 0LL) )
   {
@@ -69,7 +69,7 @@ __int64 __fastcall AlpcpDoPortCleanup(__int64 a1)
   KeAbPostRelease(a1 + 352);
   AlpcpFlushMessagesPort((unsigned __int64 *)a1);
   AlpcpFlushResourcesPort(a1);
-  v7 = KeAbPreAcquire(a1 + 352, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 352, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {
@@ -89,7 +89,7 @@ __int64 __fastcall AlpcpDoPortCleanup(__int64 a1)
     if ( *v9 != (volatile signed __int32 *)v9 )
     {
       v10 = (unsigned __int64 *)(a1 + 224);
-      v11 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+      v11 = KeAbPreAcquire((__int64)v10, 0LL);
       v13 = v11;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
       {

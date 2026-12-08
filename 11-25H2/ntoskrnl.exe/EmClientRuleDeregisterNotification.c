@@ -23,7 +23,7 @@ void __fastcall EmClientRuleDeregisterNotification(PVOID P)
 
   if ( P )
   {
-    v2 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL, 0LL);
+    v2 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL);
     v3 = _interlockedbittestandset64((volatile signed __int32 *)&EmpDatabaseLock, 0LL);
     v4 = v2;
     if ( v3 )

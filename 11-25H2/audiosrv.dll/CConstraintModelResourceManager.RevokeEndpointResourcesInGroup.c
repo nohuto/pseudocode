@@ -21,9 +21,8 @@
 __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResourcesInGroup(
         _RTL_CRITICAL_SECTION *this,
         struct EndpointInfo *a2,
-        __int64 a3)
+        int a3)
 {
-  int v3; // r14d
   int v6; // edi
   EndpointInfo *v7; // rdx
   const wchar_t *PrintableId; // rax
@@ -37,13 +36,12 @@ __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResourcesInGro
   LPCRITICAL_SECTION v17[5]; // [rsp+30h] [rbp-28h] BYREF
   _QWORD *v18; // [rsp+60h] [rbp+8h] BYREF
 
-  v3 = a3;
   v6 = 0;
   if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
     && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
     && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
   {
-    std::wstring::c_str((__int64)a2 + 64, a2, a3, *((unsigned int *)a2 + 24));
+    std::wstring::c_str((__int64)a2 + 64);
     PrintableId = EndpointInfo::GetPrintableId(v7);
     WPP_SF_SSd(*(_QWORD *)(v9 + 16), 0xEu, (__int64)v10, PrintableId, v10, v11);
   }
@@ -66,7 +64,7 @@ __int64 __fastcall CConstraintModelResourceManager::RevokeEndpointResourcesInGro
     p_Type = v18;
   }
   ATL::CCritSecLock::~CCritSecLock(v17);
-  if ( v3 )
+  if ( a3 )
   {
     CConstraintModelResourceManager::ProcessRevokedResources((CConstraintModelResourceManager *)this);
   }

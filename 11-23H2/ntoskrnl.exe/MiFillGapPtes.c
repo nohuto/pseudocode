@@ -65,7 +65,7 @@ LABEL_8:
     *a2 = v9;
     if ( v10 )
     {
-      MiWritePteShadow((__int64)a2, v9);
+      MiWritePteShadow((__int64)a2);
     }
     return 0LL;
   }

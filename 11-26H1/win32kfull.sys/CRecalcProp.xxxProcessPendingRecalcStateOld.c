@@ -35,30 +35,23 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcStateOld(
   struct tagRECT *v5; // rbp
   struct CRecalcState *v9; // r13
   __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // r8
-  __int64 v14; // r9
-  WPP_TRACE_CONTROL_BLOCK **v15; // rcx
-  char v16; // si
-  char v17; // al
-  int v18; // esi
-  int v19; // edi
-  __int64 v20; // rbx
+  WPP_TRACE_CONTROL_BLOCK **v11; // rcx
+  char v12; // si
+  char v13; // al
+  int v14; // esi
+  int v15; // edi
+  __int64 v16; // rbx
   __int64 UserSessionState; // rax
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rdx
-  CRecalcState *v25; // rcx
-  struct CMonitorTopology *v26; // r8
-  __int64 v27; // r9
-  char v28; // r12
-  struct tagTHREADINFO *v29; // rbx
-  __int64 v30; // rax
-  struct CMonitorTopology *v31; // rbx
-  char v32; // [rsp+60h] [rbp-68h]
-  struct CMonitorTopology *v33[12]; // [rsp+68h] [rbp-60h] BYREF
-  char v34; // [rsp+D8h] [rbp+10h]
+  __int64 v18; // rdx
+  CRecalcState *v19; // rcx
+  struct CMonitorTopology *v20; // r8
+  char v21; // r12
+  struct tagTHREADINFO *v22; // rbx
+  __int64 v23; // rax
+  struct CMonitorTopology *v24; // rbx
+  char v25; // [rsp+60h] [rbp-68h]
+  struct CMonitorTopology *v26[12]; // [rsp+68h] [rbp-60h] BYREF
+  char v27; // [rsp+D8h] [rbp+10h]
 
   v5 = 0LL;
   if ( a4 && a3 )
@@ -67,46 +60,44 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcStateOld(
   }
   v9 = CRecalcProp::SetStateBeforeProcessing((CRecalcProp *)this);
   CThreadLockedCurrentMonitorTopologyPtr::CThreadLockedCurrentMonitorTopologyPtr(
-    (CThreadLockedCurrentMonitorTopologyPtr *)v33,
-    v10,
-    v11,
-    v12);
-  v15 = &WPP_GLOBAL_Control;
-  v16 = 1;
+    (CThreadLockedCurrentMonitorTopologyPtr *)v26,
+    v10);
+  v11 = &WPP_GLOBAL_Control;
+  v12 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-    || (v15 = (WPP_TRACE_CONTROL_BLOCK **)WPP_GLOBAL_Control->Flags[0], ((unsigned __int8)v15 & 0x40) == 0)
-    || (LOBYTE(v15) = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v11 = (WPP_TRACE_CONTROL_BLOCK **)WPP_GLOBAL_Control->Flags[0], ((unsigned __int8)v11 & 0x40) == 0)
+    || (LOBYTE(v11) = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    LOBYTE(v15) = 0;
+    LOBYTE(v11) = 0;
   }
-  v32 = (char)v15;
+  v25 = (char)v11;
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-    || (v17 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+    || (v13 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
   {
-    v17 = 0;
+    v13 = 0;
   }
-  v34 = v17;
-  if ( (_BYTE)v15 || v17 )
+  v27 = v13;
+  if ( (_BYTE)v11 || v13 )
   {
-    v18 = *((_DWORD *)v33[0] + 3);
-    v19 = *(_DWORD *)(*((_QWORD *)v9 + 2) + 12LL);
-    v20 = *(_QWORD *)this[2];
-    UserSessionState = W32GetUserSessionState(v15, &WPP_RECORDER_INITIALIZED, v13, v14);
+    v14 = *((_DWORD *)v26[0] + 3);
+    v15 = *(_DWORD *)(*((_QWORD *)v9 + 2) + 12LL);
+    v16 = *(_QWORD *)this[2];
+    UserSessionState = W32GetUserSessionState(v11, &WPP_RECORDER_INITIALIZED);
     WPP_RECORDER_AND_TRACE_SF_qdd(
       WPP_GLOBAL_Control->Logger,
-      v32,
-      v34,
+      v25,
+      v27,
       *(void **)(UserSessionState + 70528),
       5u,
       7u,
       0x86u,
       (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-      v20,
-      v19,
-      v18);
-    v16 = 1;
+      v16,
+      v15,
+      v14);
+    v12 = 1;
   }
-  *((_DWORD *)a5 + 3) = *((_DWORD *)v33[0] + 3);
+  *((_DWORD *)a5 + 3) = *((_DWORD *)v26[0] + 3);
   *((_DWORD *)a5 + 4) = *(_DWORD *)(*((_QWORD *)v9 + 2) + 12LL);
   if ( CRecalcProp::ShouldSkipRecalcForWindow((const struct tagWND *)a2, v9) )
   {
@@ -114,15 +105,15 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcStateOld(
   }
   else if ( (unsigned int)IsImmersiveBand((__int64)a2) )
   {
-    CRecalcState::xxxImmersiveZBandDpiChange(v25, a2);
+    CRecalcState::xxxImmersiveZBandDpiChange(v19, a2);
     *(_DWORD *)a5 = 9;
   }
   else
   {
     if ( ((_DWORD)a2[48] & 0x10) != 0 )
     {
-      CRecalcProp::ReattachRecalcState((CRecalcProp *)this, v9, v22, v23);
-      DesktopRecalc::SetLastInterceptedTopology((DesktopRecalc *)a2, v33[0], v26, v27);
+      CRecalcProp::ReattachRecalcState((CRecalcProp *)this, v9);
+      DesktopRecalc::SetLastInterceptedTopology((DesktopRecalc *)a2, v26[0], v20);
     }
     if ( a3 )
     {
@@ -139,12 +130,12 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcStateOld(
     {
       if ( *((_QWORD *)v9 + 9) )
       {
-        v31 = 0LL;
-        if ( DesktopRecalcSettings::RestoreStateSettingEnabled(v25) && a4 )
+        v24 = 0LL;
+        if ( DesktopRecalcSettings::RestoreStateSettingEnabled(v19) && a4 )
         {
           if ( CRecalcProp::ShouldMigrateFromAnchor(this) )
           {
-            v31 = this[10];
+            v24 = this[10];
             v5 = (struct tagRECT *)((char *)this + 60);
           }
           else
@@ -156,36 +147,36 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcStateOld(
         {
           CRecalcProp::ClearAnchorPosition((CRecalcProp *)this);
         }
-        CRecalcState::xxxMigrate(v9, (struct tagWND *)a2, v5, v31, a5);
+        CRecalcState::xxxMigrate(v9, (struct tagWND *)a2, v5, v24, a5);
       }
       else
       {
         *(_DWORD *)a5 = 2;
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-          || (v28 = 1, WPP_GLOBAL_Control->Level < 5u) )
+          || (v21 = 1, WPP_GLOBAL_Control->Level < 5u) )
         {
-          v28 = 0;
+          v21 = 0;
         }
         if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
           || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
         {
-          v16 = 0;
+          v12 = 0;
         }
-        if ( v28 || v16 )
+        if ( v21 || v12 )
         {
-          v29 = *a2;
-          v30 = W32GetUserSessionState(WPP_GLOBAL_Control, v24, v22, v23);
+          v22 = *a2;
+          v23 = W32GetUserSessionState(WPP_GLOBAL_Control, v18);
           WPP_RECORDER_AND_TRACE_SF_q(
             WPP_GLOBAL_Control->Logger,
-            v28,
-            v16,
-            *(void **)(v30 + 70528),
+            v21,
+            v12,
+            *(void **)(v23 + 70528),
             5u,
             7u,
             0x87u,
             (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-            v29);
+            v22);
         }
         if ( ((_DWORD)a2[48] & 0x10) != 0 )
         {
@@ -196,12 +187,12 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcStateOld(
     }
     if ( *(_DWORD *)a5 == 3 )
     {
-      CRecalcProp::ReattachRecalcState((CRecalcProp *)this, v9, v22, v23);
+      CRecalcProp::ReattachRecalcState((CRecalcProp *)this, v9);
     }
   }
   if ( ((_DWORD)a2[48] & 0x10) == 0 || *(_DWORD *)a5 == 2 || *(_DWORD *)a5 == 9 )
   {
-    CRecalcProp::SetStateAfterProcessing((CRecalcProp *)this, v33[0], v22, v23);
+    CRecalcProp::SetStateAfterProcessing((CRecalcProp *)this, v26[0]);
   }
-  CThreadLockedCurrentMonitorTopologyPtr::~CThreadLockedCurrentMonitorTopologyPtr((CThreadLockedCurrentMonitorTopologyPtr *)v33);
+  CThreadLockedCurrentMonitorTopologyPtr::~CThreadLockedCurrentMonitorTopologyPtr((CThreadLockedCurrentMonitorTopologyPtr *)v26);
 }

@@ -49,7 +49,7 @@ __int64 __fastcall CmpInitHiveFromFile(
   int v25; // ebx
   char v26[8]; // [rsp+70h] [rbp-90h] BYREF
   ULONG_PTR v27; // [rsp+78h] [rbp-88h] BYREF
-  unsigned int v28; // [rsp+80h] [rbp-80h]
+  int v28; // [rsp+80h] [rbp-80h]
   unsigned int v29; // [rsp+84h] [rbp-7Ch] BYREF
   __int64 v30; // [rsp+88h] [rbp-78h] BYREF
   char *v31; // [rsp+90h] [rbp-70h]

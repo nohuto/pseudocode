@@ -67,13 +67,5 @@ LABEL_13:
     goto LABEL_13;
   }
   WdLogSingleEntry1(1LL, 2490LL);
-  DxgkLogInternalTriageEvent(
-    v15,
-    0x40000LL,
-    v16,
-    (__int64)L"Unmapping allocation which hasn't been mapped",
-    2490LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v15, 0x40000LL, v16);
 }

@@ -34,7 +34,7 @@ void __fastcall sub_140909128(unsigned __int64 *a1, int a2)
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v6 = KeAbPreAcquire((__int64)(a1 + 6), 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)(a1 + 6), 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 12, 0LL) )
     {
@@ -44,7 +44,7 @@ void __fastcall sub_140909128(unsigned __int64 *a1, int a2)
     {
       *((_BYTE *)v7 + 10) = 1;
     }
-    v8 = KeAbPreAcquire((__int64)(a1 + 10), 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)(a1 + 10), 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 20, 0LL) )
     {

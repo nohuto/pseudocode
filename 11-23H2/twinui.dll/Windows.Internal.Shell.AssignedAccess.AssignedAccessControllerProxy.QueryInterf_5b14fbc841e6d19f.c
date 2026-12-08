@@ -33,11 +33,10 @@ __int64 __fastcall Windows::Internal::Shell::AssignedAccess::AssignedAccessContr
   _DWORD *v12; // r11
   __int64 v13; // rdi
   int CanCastTo; // ebx
-  __int64 v15; // r9
-  _DWORD *v16; // r11
+  _DWORD *v15; // r11
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, this)
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *v4 = v5;
@@ -45,12 +44,12 @@ __int64 __fastcall Windows::Internal::Shell::AssignedAccess::AssignedAccessContr
     return 0;
   }
   if ( InlineIsEqualGUID(v7, v6)
-    || InlineIsEqualGUID(v8, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, v9, v10 + 8)
+    || InlineIsEqualGUID(v8, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90)
     || *v11 == 3
     && v11[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
     && v11[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4
     && v11[3] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4]
-    || InlineIsEqualGUID(v11, &GUID_00000038_0000_0000_c000_000000000046, v9, v10 + 32) )
+    || InlineIsEqualGUID(v11, &GUID_00000038_0000_0000_c000_000000000046) )
   {
     *v9 = v10;
     CanCastTo = 0;
@@ -67,9 +66,8 @@ LABEL_10:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Internal::Shell::AssignedAccess::IAssignedAccessControllerProxy,IPrivilegedOperationsConsumer>::CanCastTo(
                   v13 + 104,
-                  v16,
-                  v9,
-                  v15);
+                  v15,
+                  v9);
   }
   if ( CanCastTo >= 0 )
   {

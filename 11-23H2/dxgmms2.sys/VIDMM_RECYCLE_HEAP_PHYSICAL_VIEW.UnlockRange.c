@@ -38,13 +38,13 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW::UnlockRange(
   __int64 v15; // rcx
   _QWORD *v16; // rax
   _QWORD *v17; // rdx
-  __int64 v18; // rbx
+  unsigned int v18; // ebx
   VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW *v20; // rdx
   unsigned __int64 v21; // r12
   int v22; // ecx
   char *v23; // r15
   int v24; // eax
-  int v25; // r8d
+  unsigned int v25; // r8d
   VIDMM_RECYCLE_HEAP_MGR *v26; // rcx
   __int64 v27; // rdx
   VIDMM_MDL_RANGE *v28; // rax
@@ -61,45 +61,42 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW::UnlockRange(
   __int64 v39; // rcx
   _QWORD *v40; // rax
   _QWORD *v41; // r8
-  int v42; // eax
-  VIDMM_MDL_RANGE *v43; // r8
-  __int64 v44; // rcx
-  _QWORD *v45; // rax
-  __int64 v46; // rcx
-  _QWORD *v47; // rdx
-  char v48; // bp
-  struct VIDMM_MDL_RANGE *v49; // rbx
-  struct VIDMM_MDL_RANGE *v50; // r8
-  __int64 v51; // rcx
-  _QWORD *v52; // rax
-  _QWORD *v53; // rdx
-  int v54; // eax
-  __int64 v55; // r15
-  __int64 v56; // rcx
-  __int64 v57; // r8
-  __int64 v58; // rcx
-  __int64 v59; // r8
-  __int64 v60; // rcx
-  __int64 v61; // r8
-  __int64 v62; // rcx
-  __int64 v63; // r8
-  __int64 v64; // rcx
-  __int64 v65; // r8
-  __int64 v66; // rcx
+  VIDMM_MDL_RANGE *v42; // r8
+  __int64 v43; // rcx
+  _QWORD *v44; // rax
+  __int64 v45; // rcx
+  _QWORD *v46; // rdx
+  char v47; // bp
+  struct VIDMM_MDL_RANGE *v48; // rbx
+  struct VIDMM_MDL_RANGE *v49; // r8
+  __int64 v50; // rcx
+  _QWORD *v51; // rax
+  _QWORD *v52; // rdx
+  int v53; // eax
+  unsigned int v54; // r15d
+  __int64 v55; // rcx
+  __int64 v56; // r8
+  __int64 v57; // rcx
+  __int64 v58; // r8
+  __int64 v59; // rcx
+  __int64 v60; // r8
+  __int64 v61; // rcx
+  __int64 v62; // r8
+  __int64 v63; // rcx
+  __int64 v64; // r8
+  __int64 v65; // rcx
+  __int64 v66; // r8
   __int64 v67; // r8
-  __int64 v68; // rcx
-  __int64 v69; // r8
-  __int64 v70; // r8
   const struct DXGK_VIRTUAL_MEMORY_INTERFACE *VirtualMemoryInterface; // rax
-  int v72; // [rsp+50h] [rbp-58h]
+  int v69; // [rsp+50h] [rbp-58h]
   PVOID MappedBase; // [rsp+58h] [rbp-50h] BYREF
-  void *v74; // [rsp+60h] [rbp-48h] BYREF
-  VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW *v75; // [rsp+B0h] [rbp+8h]
-  _MDL *v76; // [rsp+C0h] [rbp+18h]
-  unsigned __int8 v77; // [rsp+C8h] [rbp+20h] BYREF
+  void *v71; // [rsp+60h] [rbp-48h] BYREF
+  VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW *v72; // [rsp+B0h] [rbp+8h]
+  _MDL *v73; // [rsp+C0h] [rbp+18h]
+  unsigned __int8 v74; // [rsp+C8h] [rbp+20h] BYREF
 
-  v76 = a3;
-  v75 = (VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW *)this;
+  v73 = a3;
+  v72 = (VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW *)this;
   v3 = this[1];
   CurrentProcess = 0LL;
   v6 = 0LL;
@@ -141,7 +138,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW::UnlockRange(
           NextRange = (_MDL **)VIDMM_MDL_RANGE::GetNextRange((VIDMM_MDL_RANGE *)NextRange);
         }
         while ( NextRange[2] < a3 );
-        this = (VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW **)v75;
+        this = (VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW **)v72;
       }
       v12 = NextRange[2];
       if ( v10 >= a2 && v12 <= a3 )
@@ -179,102 +176,136 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW::UnlockRange(
           operator delete(v14);
         }
         while ( !v13 );
-        LODWORD(v18) = 0;
-        return (unsigned int)v18;
+        return 0;
       }
       v20 = *this;
       v21 = (char *)v12 - (char *)v10;
-      v74 = 0LL;
+      v71 = 0LL;
       MappedBase = 0LL;
-      v77 = 0;
+      v74 = 0;
       v22 = **((_DWORD **)v20 + 4);
       if ( (unsigned int)(v22 - 3) > 3 || v22 - 5 <= v8 )
       {
         v23 = (char *)v10;
-        v74 = v10;
+        v71 = v10;
       }
       else
       {
-        v54 = VidMmRecycleHeapMapSection(
+        v53 = VidMmRecycleHeapMapSection(
                 *((PVOID *)v20 + 7),
                 (__int64)v10,
                 (char *)v12 - (char *)v10,
                 v22 == 4,
-                &v74,
+                &v71,
                 &MappedBase,
                 0,
-                &v77);
-        v55 = v54;
-        if ( v54 < 0 )
+                &v74);
+        v54 = v53;
+        if ( v53 < 0 )
         {
           _InterlockedIncrement(&dword_1C00768A4);
-          WdLogSingleEntry4(6LL, (char *)v12 - (char *)v10, *((_QWORD *)v6 + 1), *(_QWORD *)v75, v54);
-          DxgkLogInternalTriageEvent(
-            v56,
-            262145LL,
-            v57,
-            (__int64)L"Unable to map %llu bytes from offset %llu in block 0x%I64p - Status:0x%I64p",
-            (char *)v12 - (char *)v10,
-            *((_QWORD *)v6 + 1),
-            *(_QWORD *)v75,
-            v55);
-          return (unsigned int)v55;
+          WdLogSingleEntry4(6LL, (char *)v12 - (char *)v10, *((_QWORD *)v6 + 1), *(_QWORD *)v72, v53);
+          DxgkLogInternalTriageEvent(v55, 262145LL, v56);
+          return v54;
         }
-        v23 = (char *)v74;
-        a3 = v76;
+        v23 = (char *)v71;
+        a3 = v73;
       }
       if ( v10 >= a2 )
       {
         if ( v12 > a3 )
         {
-          v42 = VIDMM_MDL_RANGE::LockUnlock(NextRange, &v23[(_QWORD)a3 - *((_QWORD *)v6 + 1)], a3, NextRange[2]);
-          v25 = v42;
-          v72 = v42;
-          if ( v42 < 0 )
+          v24 = VIDMM_MDL_RANGE::LockUnlock(NextRange, &v23[(_QWORD)a3 - *((_QWORD *)v6 + 1)], a3, NextRange[2]);
+          v25 = v24;
+          v69 = v24;
+          if ( v24 >= 0 )
           {
-            _InterlockedIncrement(&dword_1C0076874);
-            v18 = v42;
-            WdLogSingleEntry1(6LL, v42);
-            DxgkLogInternalTriageEvent(
-              v60,
-              262145LL,
-              v61,
-              (__int64)L"Failed to LockUnlock MDL range in back path. Status = 0x%I64x",
-              v18,
-              0LL,
-              0LL,
-              0LL);
-            goto LABEL_28;
+            if ( v6 == (struct VIDMM_MDL_RANGE *)NextRange )
+            {
+              goto LABEL_27;
+            }
+            while ( 1 )
+            {
+              MmUnlockPages(*(PMDL *)v6);
+              IoFreeMdl(*(PMDL *)v6);
+              *(_QWORD *)v6 = 0LL;
+              v6 = VIDMM_MDL_RANGE::GetNextRange(v6);
+              v44 = (_QWORD *)(v43 + 24);
+              v45 = *(_QWORD *)(v43 + 24);
+              if ( *(_QWORD **)(v45 + 8) != v44 )
+              {
+                goto LABEL_62;
+              }
+              v46 = (_QWORD *)v44[1];
+              if ( (_QWORD *)*v46 != v44 )
+              {
+                goto LABEL_62;
+              }
+              *v46 = v45;
+              *(_QWORD *)(v45 + 8) = v46;
+              *v44 = 0LL;
+              *((_QWORD *)v42 + 4) = 0LL;
+              VIDMM_MDL_RANGE::`scalar deleting destructor'(v42);
+              if ( v6 == (struct VIDMM_MDL_RANGE *)NextRange )
+              {
+                goto LABEL_45;
+              }
+            }
           }
+LABEL_67:
+          _InterlockedIncrement(&dword_1C0076874);
+          v18 = v24;
+          WdLogSingleEntry1(6LL, v24);
+          DxgkLogInternalTriageEvent(v57, 262145LL, v58);
+          goto LABEL_28;
+        }
+      }
+      else if ( v12 <= a3 )
+      {
+        v24 = VIDMM_MDL_RANGE::LockUnlock((PMDL *)v6, v23, *((_MDL **)v6 + 1), a2);
+        v25 = v24;
+        v69 = v24;
+        if ( v24 >= 0 )
+        {
           if ( v6 == (struct VIDMM_MDL_RANGE *)NextRange )
           {
 LABEL_27:
-            LODWORD(v18) = v25;
+            v18 = v25;
             goto LABEL_28;
           }
+          v47 = 0;
+          v48 = VIDMM_MDL_RANGE::GetNextRange(v6);
           while ( 1 )
           {
-            MmUnlockPages(*(PMDL *)v6);
-            IoFreeMdl(*(PMDL *)v6);
-            *(_QWORD *)v6 = 0LL;
-            v6 = VIDMM_MDL_RANGE::GetNextRange(v6);
-            v45 = (_QWORD *)(v44 + 24);
-            v46 = *(_QWORD *)(v44 + 24);
-            if ( *(_QWORD **)(v46 + 8) != v45 )
+            MmUnlockPages(*(PMDL *)v48);
+            IoFreeMdl(*(PMDL *)v48);
+            *(_QWORD *)v48 = 0LL;
+            v49 = v48;
+            if ( v48 == (struct VIDMM_MDL_RANGE *)NextRange )
+            {
+              v47 = 1;
+            }
+            else
+            {
+              v48 = VIDMM_MDL_RANGE::GetNextRange(v48);
+            }
+            v50 = *((_QWORD *)v49 + 3);
+            v51 = (_QWORD *)((char *)v49 + 24);
+            if ( *(struct VIDMM_MDL_RANGE **)(v50 + 8) != (struct VIDMM_MDL_RANGE *)((char *)v49 + 24) )
             {
               break;
             }
-            v47 = (_QWORD *)v45[1];
-            if ( (_QWORD *)*v47 != v45 )
+            v52 = (_QWORD *)*((_QWORD *)v49 + 4);
+            if ( (_QWORD *)*v52 != v51 )
             {
               break;
             }
-            *v47 = v46;
-            *(_QWORD *)(v46 + 8) = v47;
-            *v45 = 0LL;
-            *((_QWORD *)v43 + 4) = 0LL;
-            VIDMM_MDL_RANGE::`scalar deleting destructor'(v43);
-            if ( v6 == (struct VIDMM_MDL_RANGE *)NextRange )
+            *v52 = v50;
+            *(_QWORD *)(v50 + 8) = v52;
+            *v51 = 0LL;
+            *((_QWORD *)v49 + 4) = 0LL;
+            VIDMM_MDL_RANGE::`scalar deleting destructor'(v49);
+            if ( v47 )
             {
               goto LABEL_45;
             }
@@ -282,69 +313,7 @@ LABEL_27:
 LABEL_62:
           __fastfail(3u);
         }
-      }
-      else if ( v12 <= a3 )
-      {
-        v24 = VIDMM_MDL_RANGE::LockUnlock((PMDL *)v6, v23, *((_MDL **)v6 + 1), a2);
-        v25 = v24;
-        v72 = v24;
-        if ( v24 < 0 )
-        {
-          _InterlockedIncrement(&dword_1C0076874);
-          v18 = v24;
-          WdLogSingleEntry1(6LL, v24);
-          DxgkLogInternalTriageEvent(
-            v58,
-            262145LL,
-            v59,
-            (__int64)L"Failed to LockUnlock MDL range in front path. Status = 0x%I64x",
-            v18,
-            0LL,
-            0LL,
-            0LL);
-          goto LABEL_28;
-        }
-        if ( v6 == (struct VIDMM_MDL_RANGE *)NextRange )
-        {
-          goto LABEL_27;
-        }
-        v48 = 0;
-        v49 = VIDMM_MDL_RANGE::GetNextRange(v6);
-        while ( 1 )
-        {
-          MmUnlockPages(*(PMDL *)v49);
-          IoFreeMdl(*(PMDL *)v49);
-          *(_QWORD *)v49 = 0LL;
-          v50 = v49;
-          if ( v49 == (struct VIDMM_MDL_RANGE *)NextRange )
-          {
-            v48 = 1;
-          }
-          else
-          {
-            v49 = VIDMM_MDL_RANGE::GetNextRange(v49);
-          }
-          v51 = *((_QWORD *)v50 + 3);
-          v52 = (_QWORD *)((char *)v50 + 24);
-          if ( *(struct VIDMM_MDL_RANGE **)(v51 + 8) != (struct VIDMM_MDL_RANGE *)((char *)v50 + 24) )
-          {
-            goto LABEL_62;
-          }
-          v53 = (_QWORD *)*((_QWORD *)v50 + 4);
-          if ( (_QWORD *)*v53 != v52 )
-          {
-            goto LABEL_62;
-          }
-          *v53 = v51;
-          *(_QWORD *)(v51 + 8) = v53;
-          *v52 = 0LL;
-          *((_QWORD *)v50 + 4) = 0LL;
-          VIDMM_MDL_RANGE::`scalar deleting destructor'(v50);
-          if ( v48 )
-          {
-            goto LABEL_45;
-          }
-        }
+        goto LABEL_67;
       }
       v28 = (VIDMM_MDL_RANGE *)operator new(0x30uLL, 0x32316956u, POOL_FLAG_UNINITIALIZED|POOL_FLAG_PAGED);
       v29 = v28;
@@ -353,7 +322,7 @@ LABEL_62:
         *((_QWORD *)v28 + 1) = *((_QWORD *)v6 + 1);
         *(_QWORD *)v28 = 0LL;
         *((_QWORD *)v28 + 2) = a2;
-        *((_QWORD *)v28 + 5) = v75;
+        *((_QWORD *)v28 + 5) = v72;
         *((_QWORD *)v28 + 3) = 0LL;
         *((_QWORD *)v28 + 4) = 0LL;
         v30 = (VIDMM_MDL_RANGE *)operator new(0x30uLL, 0x32316956u, POOL_FLAG_UNINITIALIZED|POOL_FLAG_PAGED);
@@ -362,43 +331,27 @@ LABEL_62:
         {
           _InterlockedIncrement(&dword_1C0076874);
           WdLogSingleEntry1(6LL, 6502LL);
-          DxgkLogInternalTriageEvent(
-            v68,
-            262145LL,
-            v69,
-            (__int64)L"Failed to allocate memory for second MDL range",
-            6502LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v65, 262145LL, v66);
           VIDMM_MDL_RANGE::`scalar deleting destructor'(v29);
-          LODWORD(v18) = -1073741801;
+          v18 = -1073741801;
           goto LABEL_28;
         }
         *((_QWORD *)v30 + 2) = NextRange[2];
-        *((_QWORD *)v30 + 1) = v76;
+        *((_QWORD *)v30 + 1) = v73;
         *(_QWORD *)v30 = 0LL;
-        *((_QWORD *)v30 + 5) = v75;
+        *((_QWORD *)v30 + 5) = v72;
         *((_QWORD *)v30 + 3) = 0LL;
         *((_QWORD *)v30 + 4) = 0LL;
         if ( (int)VIDMM_MDL_RANGE::Lock(v29, v23, v31, 0LL, 0LL) < 0 )
         {
           _InterlockedIncrement(&dword_1C0076874);
           WdLogSingleEntry1(6LL, 6520LL);
-          DxgkLogInternalTriageEvent(
-            v62,
-            262145LL,
-            v63,
-            (__int64)L"Failed to Lock first MDL range in split front / back path.",
-            6520LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v59, 262145LL, v60);
         }
         else
         {
-          v72 = VIDMM_MDL_RANGE::Lock(v32, &v23[(_QWORD)v76 - *((_QWORD *)v6 + 1)], v33, 0LL, 0LL);
-          if ( v72 >= 0 )
+          v69 = VIDMM_MDL_RANGE::Lock(v32, &v23[(_QWORD)v73 - *((_QWORD *)v6 + 1)], v33, 0LL, 0LL);
+          if ( v69 >= 0 )
           {
             v34 = *((_QWORD *)v6 + 4);
             v35 = (struct VIDMM_MDL_RANGE *)(v34 - 24);
@@ -444,20 +397,12 @@ LABEL_62:
             VIDMM_MDL_RANGE::InsertBetween(v32, v29, v36);
             CurrentProcess = 0LL;
 LABEL_45:
-            LODWORD(v18) = v72;
+            v18 = v69;
             goto LABEL_28;
           }
           _InterlockedIncrement(&dword_1C0076874);
           WdLogSingleEntry1(6LL, 6540LL);
-          DxgkLogInternalTriageEvent(
-            v64,
-            262145LL,
-            v65,
-            (__int64)L"Failed to Lock second MDL range in split front / back path.",
-            6540LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v61, 262145LL, v62);
           MmUnlockPages(*(PMDL *)v29);
           IoFreeMdl(*(PMDL *)v29);
           *(_QWORD *)v29 = 0LL;
@@ -469,25 +414,17 @@ LABEL_45:
       {
         _InterlockedIncrement(&dword_1C0076874);
         WdLogSingleEntry1(6LL, 6491LL);
-        DxgkLogInternalTriageEvent(
-          v66,
-          262145LL,
-          v67,
-          (__int64)L"Failed to allocate memory for first MDL range.",
-          6491LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v63, 262145LL, v64);
       }
-      LODWORD(v18) = -1073741801;
+      v18 = -1073741801;
 LABEL_28:
-      v26 = *(VIDMM_RECYCLE_HEAP_MGR **)(*(_QWORD *)v75 + 32LL);
+      v26 = *(VIDMM_RECYCLE_HEAP_MGR **)(*(_QWORD *)v72 + 32LL);
       v27 = *(unsigned int *)v26;
       if ( (unsigned int)(v27 - 3) <= 3 && (unsigned int)(v27 - 5) > 1 )
       {
-        if ( !v77 )
+        if ( !v74 )
         {
-          CurrentProcess = (struct _EPROCESS *)PsGetCurrentProcess(v26, v27, v75);
+          CurrentProcess = (struct _EPROCESS *)PsGetCurrentProcess(v26, v27, v72);
         }
         if ( v21 <= VIDMM_RECYCLE_HEAP_MGR::GetSmallAllocationSize(v26, 0) )
         {
@@ -503,10 +440,10 @@ LABEL_28:
         }
         else
         {
-          VidMmUnmapViewAsync(CurrentProcess, *(void **)(*(_QWORD *)v70 + 56LL), MappedBase);
+          VidMmUnmapViewAsync(CurrentProcess, *(void **)(*(_QWORD *)v67 + 56LL), MappedBase);
         }
       }
-      return (unsigned int)v18;
+      return v18;
     }
   }
   g_DxgMmsBugcheckExportIndex = 1;

@@ -153,28 +153,35 @@
 
 __int64 __fastcall HMValidateHandleNoSecure(int a1, char a2)
 {
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   __int64 UserSessionState; // rbx
-  __int64 v5; // rbx
-  __int64 v6; // rsi
-  char v7; // al
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rbx
+  __int64 v12; // rsi
+  char v13; // al
 
   PsGetCurrentThreadWin32Thread();
-  if ( (unsigned __int64)(unsigned __int16)a1 >= *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState() + 21040) + 8LL) )
+  v7 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 21040);
+  if ( (unsigned __int64)(unsigned __int16)a1 >= *(_QWORD *)(v7 + 8) )
   {
     return 0LL;
   }
-  UserSessionState = W32GetUserSessionState();
-  v5 = *(_DWORD *)(W32GetUserSessionState() + 21064) * (unsigned int)(unsigned __int16)a1
-     + *(_QWORD *)(UserSessionState + 21056);
-  v6 = HMPkheFromPhe(v5);
+  UserSessionState = W32GetUserSessionState(v7, v6);
+  v11 = *(_DWORD *)(W32GetUserSessionState(v10, v9) + 21064) * (unsigned int)(unsigned __int16)a1
+      + *(_QWORD *)(UserSessionState + 21056);
+  v12 = HMPkheFromPhe(v11);
   LOWORD(a1) = HIWORD(a1) & 0x7FFF;
-  if ( ((HIWORD(a1) & 0x7FFF) == *(_WORD *)(v5 + 26)
+  if ( ((HIWORD(a1) & 0x7FFF) == *(_WORD *)(v11 + 26)
      || (_WORD)a1 == 0x7FFF
      || !(_WORD)a1 && PsGetCurrentProcessWow64Process())
-    && (*(_BYTE *)(v5 + 25) & 1) == 0
-    && ((v7 = *(_BYTE *)(v5 + 24), v7 == a2) || a2 == -1 && v7) )
+    && (*(_BYTE *)(v11 + 25) & 1) == 0
+    && ((v13 = *(_BYTE *)(v11 + 24), v13 == a2) || a2 == -1 && v13) )
   {
-    return *(_QWORD *)v6;
+    return *(_QWORD *)v12;
   }
   else
   {

@@ -12,12 +12,10 @@ __int64 __fastcall MiResidentPagesForSpan(unsigned __int64 a1, __int64 a2, int a
 {
   __int64 v3; // r10
   unsigned __int64 v4; // rdx
-  __int64 PteAddress; // rax
-  unsigned __int64 v6; // r11
-  __int64 v7; // r9
-  __int64 v8; // rbx
-  __int64 v9; // rax
-  unsigned __int64 v10; // r11
+  unsigned __int64 v5; // r11
+  __int64 v6; // r9
+  __int64 v7; // rbx
+  unsigned __int64 v8; // r11
 
   v3 = 0LL;
   v4 = a1;
@@ -25,21 +23,21 @@ __int64 __fastcall MiResidentPagesForSpan(unsigned __int64 a1, __int64 a2, int a
   {
     do
     {
-      PteAddress = MiGetPteAddress(v4);
-      MiGetPteAddress(v6, PteAddress);
+      MiGetPteAddress(v4);
+      MiGetPteAddress(v5);
     }
-    while ( v7 != 1 );
+    while ( v6 != 1 );
   }
   if ( a3 < 3 )
   {
-    v8 = (unsigned int)(3 - a3);
+    v7 = (unsigned int)(3 - a3);
     do
     {
-      v9 = MiGetPteAddress(v4);
-      MiGetPteAddress(v10, v9);
-      --v8;
+      MiGetPteAddress(v4);
+      MiGetPteAddress(v8);
+      --v7;
     }
-    while ( v8 );
+    while ( v7 );
   }
   return v3;
 }

@@ -16,38 +16,33 @@ _QWORD *__fastcall std::list<winrt::com_ptr<winrt::Windows::Internal::Shell::Sna
         __int64 *a3)
 {
   __int64 size_of; // rax
-  __int64 v7; // rdx
-  _QWORD *v8; // rbx
-  __int64 v9; // r8
-  __int64 v10; // rcx
-  _QWORD *v11; // rax
-  __int64 v13; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v14; // [rsp+28h] [rbp-10h]
+  _QWORD *v7; // rbx
+  __int64 v8; // rcx
+  _QWORD *v9; // rax
+  __int64 v11; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v12; // [rsp+28h] [rbp-10h]
 
   if ( *(_QWORD *)(a1 + 8) == 0xAAAAAAAAAAAAAAALL )
   {
     std::_Xlength_error((__int64)"list too long");
   }
-  v13 = a1;
-  v14 = 0LL;
+  v11 = a1;
+  v12 = 0LL;
   size_of = std::_Get_size_of_n<24>(1uLL);
-  v8 = std::_Allocate<16,std::_Default_allocate_traits>(size_of);
-  v10 = *a3;
-  v8[2] = *a3;
-  if ( v10 )
+  v7 = std::_Allocate<16,std::_Default_allocate_traits>(size_of);
+  v8 = *a3;
+  v7[2] = *a3;
+  if ( v8 )
   {
-    winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(v10);
+    winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(v8);
   }
   ++*(_QWORD *)(a1 + 8);
-  v11 = *(_QWORD **)(a2 + 8);
-  *v8 = a2;
-  v8[1] = v11;
-  v14 = 0LL;
-  *(_QWORD *)(a2 + 8) = v8;
-  *v11 = v8;
-  std::_List_node_emplace_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>(
-    (__int64)&v13,
-    v7,
-    v9);
-  return v8;
+  v9 = *(_QWORD **)(a2 + 8);
+  *v7 = a2;
+  v7[1] = v9;
+  v12 = 0LL;
+  *(_QWORD *)(a2 + 8) = v7;
+  *v9 = v7;
+  std::_List_node_emplace_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>((__int64)&v11);
+  return v7;
 }

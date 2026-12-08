@@ -13,34 +13,33 @@
 __int64 __fastcall xxxGetCursorPos(unsigned __int64 a1, int a2)
 {
   struct tagTHREADINFO *v4; // r14
-  int v5; // edx
+  __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // rsi
-  int v9; // ebx
+  __int64 v7; // rsi
+  int v8; // ebx
   unsigned int CurrentThreadDpiAwarenessContext; // eax
   __int64 SavedCursorPosition; // rax
-  __int64 v13; // rbx
+  __int64 v12; // rbx
 
   v4 = PtiCurrent();
-  v8 = 0LL;
+  v7 = 0LL;
   if ( !(unsigned int)CheckWinstaAttributeAccess(2LL) )
   {
     return 0LL;
   }
   if ( *((_QWORD *)v4 + 61) )
   {
-    v6 = *(_QWORD *)(W32GetUserSessionState(v6, v5, v7) + 20312);
+    v6 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20312);
     if ( *((_QWORD *)v4 + 61) != v6 )
     {
       UserSetLastError(5);
       return 0LL;
     }
   }
-  v9 = a2 - 1;
-  if ( v9 )
+  v8 = a2 - 1;
+  if ( v8 )
   {
-    if ( v9 != 1 )
+    if ( v8 != 1 )
     {
       return 0LL;
     }
@@ -53,15 +52,15 @@ __int64 __fastcall xxxGetCursorPos(unsigned __int64 a1, int a2)
   CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext(v6);
   SavedCursorPosition = LogicalCursorPosFromDpiAwarenessContext(CurrentThreadDpiAwarenessContext);
 LABEL_9:
-  v13 = SavedCursorPosition;
+  v12 = SavedCursorPosition;
   if ( !PsGetCurrentProcessWow64Process() )
   {
-    v8 = 3LL;
+    v7 = 3LL;
   }
-  if ( (v8 & a1) != 0 )
+  if ( (v7 & a1) != 0 )
   {
     ExRaiseDatatypeMisalignment();
   }
-  RtlWriteULong64ToUser((_QWORD *)a1, v13);
+  RtlWriteULong64ToUser((_QWORD *)a1, v12);
   return 1LL;
 }

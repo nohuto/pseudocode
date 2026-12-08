@@ -38,7 +38,7 @@ __int64 __fastcall EditionLLMouseWheelHook(__int64 a1, unsigned int a2, const st
   {
     v12 = (__int64)v9;
   }
-  Valid = PhkFirstValid(v12, 14);
+  Valid = PhkFirstValid(v12, 14LL);
   if ( !Valid )
   {
     return 0LL;
@@ -46,7 +46,7 @@ __int64 __fastcall EditionLLMouseWheelHook(__int64 a1, unsigned int a2, const st
   InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(v19, (const size_t *)"LowLevelMouseWheelHook", 0LL);
   v15 = *((_QWORD *)v9 + 201);
   *((_QWORD *)v9 + 201) = a1;
-  v16 = xxxCallHook2(Valid, 0LL, v6, (unsigned int *)a1, 1u);
+  v16 = xxxCallHook2(Valid, 0LL, v6, (unsigned int *)a1, 1);
   *((_QWORD *)v9 + 201) = v15;
   if ( !v16 )
   {

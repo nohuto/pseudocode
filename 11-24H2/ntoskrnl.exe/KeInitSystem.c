@@ -46,45 +46,44 @@
  *     TraceLoggingRegisterEx_EtwRegister_EtwSetInformation
  */
 
-char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
+char __fastcall KeInitSystem(int a1)
 {
   struct _KPRCB *CurrentPrcb; // rdi
-  unsigned __int64 v3; // rdx
-  unsigned int v4; // eax
-  BOOL v5; // eax
-  int v6; // eax
+  unsigned __int64 v2; // rdx
+  BOOL v3; // eax
+  int v4; // eax
   ULONG ActiveProcessorCount; // r15d
-  int v8; // ecx
-  unsigned int v9; // eax
+  int v6; // ecx
+  unsigned int v7; // eax
   ULONG i; // edi
-  __int64 v11; // r14
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r9
-  unsigned __int64 v15; // rcx
-  unsigned __int64 v16; // rdx
-  int v17; // edx
-  unsigned __int64 v18; // rcx
-  __int64 v19; // rcx
-  int v21; // r8d
+  __int64 v9; // r14
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // r9
+  unsigned __int64 v13; // rcx
+  unsigned __int64 v14; // rdx
+  int v15; // edx
+  unsigned __int64 v16; // rcx
+  __int64 v17; // rcx
+  int v19; // r8d
   unsigned int j; // edi
-  __int64 v23; // rcx
-  __int64 v24; // r14
-  __int64 v25; // r8
-  __int64 v26; // [rsp+38h] [rbp-39h] BYREF
-  __int64 v27; // [rsp+40h] [rbp-31h] BYREF
-  __int128 v28; // [rsp+48h] [rbp-29h] BYREF
-  struct _EVENT_DATA_DESCRIPTOR v29[2]; // [rsp+58h] [rbp-19h] BYREF
-  __int64 *v30; // [rsp+78h] [rbp+7h]
-  __int64 v31; // [rsp+80h] [rbp+Fh]
-  __int64 *v32; // [rsp+88h] [rbp+17h]
-  __int64 v33; // [rsp+90h] [rbp+1Fh]
-  __int128 *v34; // [rsp+98h] [rbp+27h]
-  __int64 v35; // [rsp+A0h] [rbp+2Fh]
+  __int64 v21; // rcx
+  __int64 v22; // r14
+  __int64 v23; // r8
+  __int64 v24; // [rsp+38h] [rbp-39h] BYREF
+  __int64 v25; // [rsp+40h] [rbp-31h] BYREF
+  __int128 v26; // [rsp+48h] [rbp-29h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v27[2]; // [rsp+58h] [rbp-19h] BYREF
+  __int64 *v28; // [rsp+78h] [rbp+7h]
+  __int64 v29; // [rsp+80h] [rbp+Fh]
+  __int64 *v30; // [rsp+88h] [rbp+17h]
+  __int64 v31; // [rsp+90h] [rbp+1Fh]
+  __int128 *v32; // [rsp+98h] [rbp+27h]
+  __int64 v33; // [rsp+A0h] [rbp+2Fh]
 
-  if ( (_DWORD)a1 )
+  if ( a1 )
   {
-    switch ( (_DWORD)a1 )
+    switch ( a1 )
     {
       case 1:
         KiInitDynamicTraceSupport();
@@ -96,7 +95,7 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
         {
           if ( !HvlHypervisorConnected || (HvlEnlightenments & 0x20) != 0 )
           {
-            v8 = 1;
+            v6 = 1;
             KeDpcWatchdogPeriodMs = 0;
             KeDpcTimeoutMs = 0;
             KeDpcSoftTimeoutMs = 0;
@@ -106,20 +105,20 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
           }
           else
           {
-            v8 = 0;
+            v6 = 0;
           }
-          KeRelaxTimingConstraints(v8);
+          KeRelaxTimingConstraints(v6);
         }
         KiInitDpcThresholds();
         if ( ViVerifierEnabled )
         {
-          v9 = KeVerifierDpcScalingFactor;
+          v7 = KeVerifierDpcScalingFactor;
           if ( !KeVerifierDpcScalingFactor )
           {
-            v9 = 1;
+            v7 = 1;
             KeVerifierDpcScalingFactor = 1;
           }
-          if ( v9 > 0x64 )
+          if ( v7 > 0x64 )
           {
             KeVerifierDpcScalingFactor = 100;
           }
@@ -127,9 +126,9 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
         }
         for ( i = 0; i < ActiveProcessorCount; ++i )
         {
-          v11 = KiProcessorBlock[i];
-          KiInitializeProcessor(v11);
-          if ( KeThreadDpcEnable && (int)KiStartDpcThread(v11) < 0 )
+          v9 = KiProcessorBlock[i];
+          KiInitializeProcessor(v9);
+          if ( KeThreadDpcEnable && (int)KiStartDpcThread(v9) < 0 )
           {
             return 0;
           }
@@ -147,38 +146,38 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
         }
         SymCryptInitEnvWindowsKernelmodeWin8_1nLater(6750220);
         KiIntSteerInit(1);
-        KiInitSupervisorStateExtensionHost(v13, v12);
+        KiInitSupervisorStateExtensionHost(v11, v10);
         if ( !KiInitMachineDependent() )
         {
           return 0;
         }
-        v14 = *(unsigned int *)(KiProcessorBlock[0] + 68);
-        v15 = v14 * (unsigned __int64)KeMaximumIncrement / 0xA;
-        KiShortExecutionCycles = v15 / 0xF0;
-        v16 = v15 / 3;
-        KiCyclesPerClockQuantum = v15 / 3;
-        KiDirectQuantumTarget = v15 / 3;
-        KiLockQuantumTarget = 3 * (v15 / 3);
+        v12 = *(unsigned int *)(KiProcessorBlock[0] + 68);
+        v13 = v12 * (unsigned __int64)KeMaximumIncrement / 0xA;
+        KiShortExecutionCycles = v13 / 0xF0;
+        v14 = v13 / 3;
+        KiCyclesPerClockQuantum = v13 / 3;
+        KiDirectQuantumTarget = v13 / 3;
+        KiLockQuantumTarget = 3 * (v13 / 3);
         if ( (KiVelocityFlags & 0x40000) != 0 )
         {
-          KiCyclesPerClockQuantum = (unsigned int)v16 / 6;
-          KiLockQuantumTarget = 2 * ((unsigned int)v16 / 6);
+          KiCyclesPerClockQuantum = (unsigned int)v14 / 6;
+          KiLockQuantumTarget = 2 * ((unsigned int)v14 / 6);
         }
-        v17 = KiLongDpcRuntimeThreshold;
-        _BitScanReverse64(&v18, 6000000 * v14);
-        KiFavoredCoreCycleTimeBits = v18;
+        v15 = KiLongDpcRuntimeThreshold;
+        _BitScanReverse64(&v16, 6000000 * v12);
+        KiFavoredCoreCycleTimeBits = v16;
         if ( (unsigned int)KiLongDpcRuntimeThreshold < 0x32 )
         {
-          v17 = 50;
+          v15 = 50;
           KiLongDpcRuntimeThreshold = 50;
         }
         if ( (unsigned int)KiLongDpcQueueThreshold < 2 )
         {
           KiLongDpcQueueThreshold = 2;
         }
-        v19 = *(unsigned int *)(KiProcessorBlock[0] + 68);
-        KiLongDpcRuntimeThresholdCycles = v17 * *(_DWORD *)(KiProcessorBlock[0] + 68);
-        qword_140FC63E8 = v19 * (unsigned int)dword_140FC63E4;
+        v17 = *(unsigned int *)(KiProcessorBlock[0] + 68);
+        KiLongDpcRuntimeThresholdCycles = v15 * *(_DWORD *)(KiProcessorBlock[0] + 68);
+        qword_140FC63E8 = v17 * (unsigned int)dword_140FC63E4;
         qword_140FC63F8 = *(unsigned int *)(KiProcessorBlock[0] + 68) * (unsigned __int64)(unsigned int)dword_140FC63F0;
         KdEncodeDataBlock();
         KiVerifyScopes();
@@ -200,49 +199,49 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
           && (unsigned int)dword_140E070D8 > 5
           && tlgKeywordOn((__int64)&dword_140E070D8, 0x400000000000LL) )
         {
-          LODWORD(v26) = v21;
-          v31 = 4LL;
-          v30 = &v26;
-          v27 = 0x1000000LL;
-          v32 = &v27;
-          v33 = 8LL;
+          LODWORD(v24) = v19;
+          v29 = 4LL;
+          v28 = &v24;
+          v25 = 0x1000000LL;
+          v30 = &v25;
+          v31 = 8LL;
           tlgWriteTransfer_EtwWriteTransfer(
             (__int64)&dword_140E070D8,
             (unsigned __int8 *)byte_14005AFBD,
             0LL,
             0LL,
             4u,
-            v29);
+            v27);
         }
         KiIntSteerInit(2);
         if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledNoReportingNoInline() )
         {
           for ( j = 0; j < (unsigned int)KeNumberProcessors_0; ++j )
           {
-            v28 = 0LL;
-            v23 = KiProcessorBlock[j];
-            v24 = *(_QWORD *)(v23 + 36464);
-            KeGetTopologySiblingGroupAffinityForProcessor(v23, 5, &v28);
-            if ( v24 != (_QWORD)v28 )
+            v26 = 0LL;
+            v21 = KiProcessorBlock[j];
+            v22 = *(_QWORD *)(v21 + 36464);
+            KeGetTopologySiblingGroupAffinityForProcessor(v21, 5, &v26);
+            if ( v22 != (_QWORD)v26 )
             {
               if ( (unsigned int)dword_140E070D8 > 5 && tlgKeywordOn((__int64)&dword_140E070D8, 0x400000000000LL) )
               {
-                v27 = v25;
-                v30 = &v27;
-                v31 = 8LL;
+                v25 = v23;
+                v28 = &v25;
+                v29 = 8LL;
+                v30 = &v24;
+                v24 = v22;
                 v32 = &v26;
-                v26 = v24;
-                v34 = &v28;
+                v31 = 8LL;
+                *(_QWORD *)&v26 = 0x1000000LL;
                 v33 = 8LL;
-                *(_QWORD *)&v28 = 0x1000000LL;
-                v35 = 8LL;
                 tlgWriteTransfer_EtwWriteTransfer(
                   (__int64)&dword_140E070D8,
                   (unsigned __int8 *)&byte_14005AF6F,
                   0LL,
                   0LL,
                   5u,
-                  v29);
+                  v27);
               }
               return 1;
             }
@@ -271,35 +270,25 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
   else
   {
     CurrentPrcb = KeGetCurrentPrcb();
-    if ( (KeFeatureBits2 & 0x8000) != 0 )
+    if ( (KeFeatureBits2 & 0x8000) != 0 && KiDisableTsx && (CurrentPrcb->MsrIa32TsxCtrl & 3) != 3 )
     {
-      if ( KiDisableTsx )
-      {
-        MsrIa32TsxCtrl = CurrentPrcb->MsrIa32TsxCtrl;
-        if ( (MsrIa32TsxCtrl & 3) != 3 )
-        {
-          v3 = MsrIa32TsxCtrl | 3;
-          a1 = 290LL;
-          CurrentPrcb->MsrIa32TsxCtrl = v3;
-          v4 = v3;
-          MsrIa32TsxCtrl = HIDWORD(v3);
-          __writemsr(0x122u, __PAIR64__(MsrIa32TsxCtrl, v4));
-        }
-      }
+      v2 = CurrentPrcb->MsrIa32TsxCtrl | 3;
+      CurrentPrcb->MsrIa32TsxCtrl = v2;
+      __writemsr(0x122u, v2);
     }
-    KiTsxSupported = KiDetectTsx(a1, MsrIa32TsxCtrl);
+    KiTsxSupported = KiDetectTsx();
     KiRcuSystemInitialize((__int64)CurrentPrcb);
-    v5 = 0;
+    v3 = 0;
     if ( CurrentPrcb->SchedulerAssist )
     {
-      v5 = 1;
+      v3 = 1;
       if ( KiSchedulerAssistThreadFlagOverride != 1 )
       {
-        v5 = KiSchedulerAssistThreadFlagOverride != 2;
+        v3 = KiSchedulerAssistThreadFlagOverride != 2;
       }
     }
-    KiSchedulerAssistThreadFlagEnabled = v5;
-    if ( v5 )
+    KiSchedulerAssistThreadFlagEnabled = v3;
+    if ( v3 )
     {
       _interlockedbittestandset(&CurrentPrcb->IdleThread->Header.Lock, 0x16u);
     }
@@ -312,10 +301,10 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
       KiIrqlFlags |= 1u;
     }
     KeInitializeCatRegisters();
-    v6 = KeInitializeTimerTable((__int64)CurrentPrcb);
-    if ( v6 < 0 )
+    v4 = KeInitializeTimerTable((__int64)CurrentPrcb);
+    if ( v4 < 0 )
     {
-      KeBugCheckEx(0x31u, v6, 1uLL, 0LL, 0LL);
+      KeBugCheckEx(0x31u, v4, 1uLL, 0LL, 0LL);
     }
     KiInitializeVelocity();
     KiInitializeAntiStarvationPolicies();

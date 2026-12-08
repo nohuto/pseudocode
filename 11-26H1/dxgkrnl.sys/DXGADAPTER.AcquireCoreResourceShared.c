@@ -245,15 +245,7 @@ void __fastcall DXGADAPTER::AcquireCoreResourceShared(DXGADAPTER *this, const ch
           v50 = 0;
           v54 = 0;
           LOBYTE(v52) = 0;
-          if ( (int)DripsBlockerTrackingHelper::DoGetProcessEntry(
-                      (__int64)Global + 2280,
-                      v8,
-                      a2,
-                      v9,
-                      v53,
-                      &v50,
-                      &v54,
-                      (__int64)&v52) >= 0
+          if ( (int)DripsBlockerTrackingHelper::DoGetProcessEntry((__int64)Global + 2280, v8, a2, v9, v53, &v50, &v54) >= 0
             && !(_BYTE)v52 )
           {
             v36 = v54;

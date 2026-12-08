@@ -6,20 +6,19 @@
  *     <none>
  */
 
-void __fastcall TooltipDismiss::ClearTooltipRegisteredList(TooltipDismiss *this, int a2, __int64 a3)
+void __fastcall TooltipDismiss::ClearTooltipRegisteredList(TooltipDismiss *this, __int64 a2)
 {
-  int v3; // edx
-  int v4; // ecx
-  _QWORD *v5; // rbx
-  __int64 v6; // r8
-  void *v7; // rcx
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  _QWORD *v4; // rbx
+  void *v5; // rcx
 
-  v5 = *(_QWORD **)(W32GetUserSessionState((_DWORD)this, a2, a3) + 72464);
-  while ( v5 )
+  v4 = *(_QWORD **)(W32GetUserSessionState(this, a2) + 72464);
+  while ( v4 )
   {
-    v7 = v5;
-    v5 = (_QWORD *)v5[1];
-    Win32FreePool(v7);
+    v5 = v4;
+    v4 = (_QWORD *)v4[1];
+    Win32FreePool(v5);
   }
-  *(_QWORD *)(W32GetUserSessionState(v4, v3, v6) + 72464) = 0LL;
+  *(_QWORD *)(W32GetUserSessionState(v3, v2) + 72464) = 0LL;
 }

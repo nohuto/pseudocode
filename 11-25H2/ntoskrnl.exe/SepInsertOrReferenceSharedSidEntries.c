@@ -42,7 +42,7 @@ __int64 __fastcall SepInsertOrReferenceSharedSidEntries(__int64 a1, unsigned int
   v4 = a3;
   --CurrentThread->KernelApcDisable;
   v7 = (unsigned __int64 *)g_SepSidMapping;
-  v8 = KeAbPreAcquire(g_SepSidMapping, 0LL, 0LL);
+  v8 = KeAbPreAcquire(g_SepSidMapping, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
   {

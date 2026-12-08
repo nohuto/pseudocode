@@ -20,7 +20,7 @@ __int64 __fastcall winrt::impl::interface_list<winrt::Udwm::Transitions::Private
   {
     return winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>((*v2 + 16LL) & -(__int64)(*v2 != 0LL));
   }
-  if ( winrt::is_guid_of<winrt::Udwm::Transitions::Private::IScreenRotationTransition>(v1, 0LL) )
+  if ( winrt::is_guid_of<winrt::Udwm::Transitions::Private::IScreenRotationTransition>(v1) )
   {
     return winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>((*v4 + 24LL) & -(__int64)(*v4 != 0LL));
   }

@@ -775,7 +775,7 @@ LABEL_244:
 LABEL_242:
     if ( v84 < v103->Priority )
     {
-      KiSetPriorityThread((unsigned __int64)v103, &v104, (unsigned __int64 *)(unsigned int)v84);
+      KiSetPriorityThread((unsigned __int64)v103, &v104, v84);
       CurrentThread = v103;
     }
     goto LABEL_244;

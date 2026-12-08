@@ -60,7 +60,7 @@ _QWORD *__fastcall MiInitSystem(int a1, __int64 a2)
   __int64 v5; // rcx
   unsigned __int64 v6; // rax
   int i; // edi
-  unsigned __int64 v8; // rax
+  __int64 v8; // rax
   unsigned int TbSize; // eax
   unsigned int v10; // ebx
   _KPROCESS *Process; // rcx
@@ -287,7 +287,7 @@ _QWORD *__fastcall MiInitSystem(int a1, __int64 a2)
     {
       MxInstallMoreMemory(33);
     }
-    MmBadPointer = (PVOID)((__int64)(v8 << 25) >> 16);
+    MmBadPointer = (PVOID)(v8 << 25 >> 16);
     if ( !(unsigned int)MiInitializeRelocations() )
     {
       MxInstallMoreMemory(34);

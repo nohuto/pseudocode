@@ -84,79 +84,77 @@ void __fastcall xxxWindowEvent(unsigned int a1, struct tagWND *a2, int a3, int a
   int v14; // r15d
   bool v15; // zf
   _QWORD *ThreadWin32Thread; // rax
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  PERESOURCE *v19; // rax
-  __int64 v20; // rdi
-  __int64 *v21; // rax
-  __int64 v22; // r8
-  int v23; // ecx
-  __int64 v24; // rsi
-  struct tagWND *v25; // rax
+  PERESOURCE *v17; // rax
+  __int64 v18; // rdi
+  __int64 *v19; // rax
+  __int64 v20; // r8
+  int v21; // ecx
+  __int64 v22; // rsi
+  struct tagWND *v23; // rax
   HANDLE ThreadId; // rax
-  _KTHREAD *v27; // rcx
-  ULONG64 v28; // rcx
-  __int64 *v29; // rax
-  char v30; // dl
-  int v31; // r15d
-  __int64 v32; // rsi
-  int v33; // ecx
-  __int64 v34; // r15
-  HANDLE v35; // rax
-  int v36; // eax
-  __int64 v37; // rcx
-  unsigned int v38; // eax
-  tagDomLock *v39; // rax
-  char *v40; // rbx
-  int v41; // edi
-  tagDomLock *v42; // rcx
-  __int64 *v43; // rbx
-  __int64 v44; // rax
-  __int64 v45; // rdx
-  char v46; // al
-  __int64 **v47; // rcx
-  int v48; // eax
-  __int64 *v49; // rax
-  __int64 v50; // rcx
-  unsigned int v51; // [rsp+20h] [rbp-E0h]
-  unsigned int v52; // [rsp+28h] [rbp-D8h]
-  unsigned int v53; // [rsp+40h] [rbp-C0h]
-  unsigned int v57; // [rsp+58h] [rbp-A8h]
-  struct tagTHREADINFO *v58; // [rsp+60h] [rbp-A0h]
-  __int64 v59; // [rsp+68h] [rbp-98h]
-  __int64 v60; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v61; // [rsp+78h] [rbp-88h]
-  void (*v62)(void); // [rsp+80h] [rbp-80h]
+  _KTHREAD *v25; // rcx
+  ULONG64 v26; // rcx
+  __int64 *v27; // rax
+  char v28; // dl
+  int v29; // r15d
+  __int64 v30; // rsi
+  int v31; // ecx
+  __int64 v32; // r15
+  HANDLE v33; // rax
+  int v34; // eax
+  __int64 v35; // rcx
+  unsigned int v36; // eax
+  tagDomLock *v37; // rax
+  char *v38; // rbx
+  int v39; // edi
+  tagDomLock *v40; // rcx
+  __int64 *v41; // rbx
+  __int64 v42; // rax
+  char v43; // al
+  int v44; // edx
+  __int64 **v45; // rcx
+  int v46; // eax
+  __int64 *v47; // rax
+  __int64 v48; // rcx
+  unsigned int v49; // [rsp+20h] [rbp-E0h]
+  unsigned int v50; // [rsp+28h] [rbp-D8h]
+  unsigned int v51; // [rsp+40h] [rbp-C0h]
+  unsigned int v55; // [rsp+58h] [rbp-A8h]
+  struct tagTHREADINFO *v56; // [rsp+60h] [rbp-A0h]
+  __int64 v57; // [rsp+68h] [rbp-98h]
+  __int64 v58; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v59; // [rsp+78h] [rbp-88h]
+  void (*v60)(void); // [rsp+80h] [rbp-80h]
   HANDLE ThreadProcessId; // [rsp+88h] [rbp-78h]
-  __int64 v64; // [rsp+90h] [rbp-70h]
-  HANDLE v65; // [rsp+98h] [rbp-68h]
-  _QWORD v66[2]; // [rsp+A0h] [rbp-60h] BYREF
-  _QWORD v67[3]; // [rsp+B0h] [rbp-50h] BYREF
-  tagDomLock *v68; // [rsp+C8h] [rbp-38h]
-  char v69; // [rsp+D0h] [rbp-30h] BYREF
-  __int64 v70; // [rsp+D8h] [rbp-28h]
-  char v71; // [rsp+E0h] [rbp-20h]
-  __int64 v72; // [rsp+E8h] [rbp-18h]
-  char v73; // [rsp+F0h] [rbp-10h]
-  tagDomLock *v74; // [rsp+F8h] [rbp-8h] BYREF
-  char v75; // [rsp+100h] [rbp+0h] BYREF
-  __int64 v76; // [rsp+108h] [rbp+8h]
-  char v77; // [rsp+110h] [rbp+10h]
-  __int64 v78; // [rsp+118h] [rbp+18h]
-  char v79; // [rsp+120h] [rbp+20h]
+  __int64 v62; // [rsp+90h] [rbp-70h]
+  HANDLE v63; // [rsp+98h] [rbp-68h]
+  _QWORD v64[2]; // [rsp+A0h] [rbp-60h] BYREF
+  _QWORD v65[3]; // [rsp+B0h] [rbp-50h] BYREF
+  tagDomLock *v66; // [rsp+C8h] [rbp-38h]
+  char v67; // [rsp+D0h] [rbp-30h] BYREF
+  __int64 v68; // [rsp+D8h] [rbp-28h]
+  char v69; // [rsp+E0h] [rbp-20h]
+  __int64 v70; // [rsp+E8h] [rbp-18h]
+  char v71; // [rsp+F0h] [rbp-10h]
+  tagDomLock *v72; // [rsp+F8h] [rbp-8h] BYREF
+  char v73; // [rsp+100h] [rbp+0h] BYREF
+  __int64 v74; // [rsp+108h] [rbp+8h]
+  char v75; // [rsp+110h] [rbp+10h]
+  __int64 v76; // [rsp+118h] [rbp+18h]
+  char v77; // [rsp+120h] [rbp+20h]
 
   v5 = 0;
-  v67[2] = 0LL;
+  v65[2] = 0LL;
   DLT = DLT_WINEVENT::getDLT();
   DomainLockRef = (tagDomLock *)GetDomainLockRef(DLT);
-  v75 = 1;
-  v9 = &v75;
-  v74 = DomainLockRef;
+  v73 = 1;
+  v9 = &v73;
+  v72 = DomainLockRef;
   v10 = 0;
-  v76 = gDomainDummyLock;
-  v78 = 0LL;
-  v79 = 0;
+  v74 = gDomainDummyLock;
+  v76 = 0LL;
   v77 = 0;
+  v75 = 0;
   do
   {
     v11 = (tagDomLock *)*((_QWORD *)v9 - 1);
@@ -176,7 +174,7 @@ void __fastcall xxxWindowEvent(unsigned int a1, struct tagWND *a2, int a3, int a
   }
   while ( !v10 );
   v12 = 256;
-  v79 = 1;
+  v77 = 1;
   if ( a1 < 0x7FFFFF10 )
   {
     goto LABEL_24;
@@ -354,130 +352,130 @@ LABEL_54:
   {
     goto LABEL_164;
   }
-  v19 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v18, v17);
-  v20 = 0LL;
-  if ( !ExIsResourceAcquiredSharedLite(*v19) )
+  v17 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  v18 = 0LL;
+  if ( !ExIsResourceAcquiredSharedLite(*v17) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
   }
-  v59 = 0LL;
-  v21 = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
-  if ( v21 )
+  v57 = 0LL;
+  v19 = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
+  if ( v19 )
   {
-    v22 = *v21;
-    v59 = *v21;
+    v20 = *v19;
+    v57 = *v19;
   }
   else
   {
-    v22 = 0LL;
+    v20 = 0LL;
   }
   if ( (a5 & 0x11) != 0x11 && a2 && *(char *)(*((_QWORD *)a2 + 5) + 19LL) < 0 )
   {
     goto LABEL_164;
   }
-  v23 = a5 | 2;
-  if ( (*(_DWORD *)(v22 + 496) & 0x10000001) == 0 )
+  v21 = a5 | 2;
+  if ( (*(_DWORD *)(v20 + 496) & 0x10000001) == 0 )
   {
-    v23 = a5;
+    v21 = a5;
   }
-  v53 = v23;
-  if ( (v23 & 1) != 0 && a2 )
+  v51 = v21;
+  if ( (v21 & 1) != 0 && a2 )
   {
-    v24 = *((_QWORD *)a2 + 2);
-    v25 = 0LL;
-    if ( (v23 & 0x10) == 0 )
+    v22 = *((_QWORD *)a2 + 2);
+    v23 = 0LL;
+    if ( (v21 & 0x10) == 0 )
     {
-      v25 = a2;
+      v23 = a2;
     }
-    a2 = v25;
+    a2 = v23;
   }
   else
   {
-    v24 = v22;
+    v22 = v20;
   }
-  v58 = (struct tagTHREADINFO *)v24;
-  ThreadId = PsGetThreadId(*(PETHREAD *)v24);
-  v27 = *(_KTHREAD **)v24;
-  v65 = ThreadId;
-  v64 = *(_QWORD *)(v24 + 432);
-  ThreadProcessId = PsGetThreadProcessId(v27);
-  if ( (v53 & 0x20) != 0 )
+  v56 = (struct tagTHREADINFO *)v22;
+  ThreadId = PsGetThreadId(*(PETHREAD *)v22);
+  v25 = *(_KTHREAD **)v22;
+  v63 = ThreadId;
+  v62 = *(_QWORD *)(v22 + 432);
+  ThreadProcessId = PsGetThreadProcessId(v25);
+  if ( (v51 & 0x20) != 0 )
   {
-    LODWORD(v28) = _InterlockedIncrement(&gcWinEvents);
+    LODWORD(v26) = _InterlockedIncrement(&gcWinEvents);
   }
   else
   {
-    v28 = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
+    v26 = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
   }
-  v57 = v28;
-  v67[0] = *(_QWORD *)(v59 + 424);
-  *(_QWORD *)(v59 + 424) = v67;
-  v67[1] = a2;
+  v55 = v26;
+  v65[0] = *(_QWORD *)(v57 + 424);
+  *(_QWORD *)(v57 + 424) = v65;
+  v65[1] = a2;
   if ( a2 )
   {
     HMLockObject((__int64)a2);
   }
-  v29 = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
-  if ( v29 )
+  v27 = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
+  if ( v27 )
   {
-    v20 = *v29;
+    v18 = *v27;
   }
-  v60 = *(_QWORD *)(v20 + 16);
-  *(_QWORD *)(v20 + 16) = &v60;
-  v62 = (void (*)(void))DereferenceW32Thread;
-  v61 = v24;
-  ReferenceW32Thread(v24);
-  v30 = v53;
-  if ( (v53 & 2) == 0 )
+  v58 = *(_QWORD *)(v18 + 16);
+  *(_QWORD *)(v18 + 16) = &v58;
+  v60 = (void (*)(void))DereferenceW32Thread;
+  v59 = v22;
+  ReferenceW32Thread(v22);
+  v28 = v51;
+  if ( (v51 & 2) == 0 )
   {
     if ( ExIsResourceAcquiredExclusiveLite((PERESOURCE)gDomainWinEventLock) != 1 )
     {
       __int2c();
     }
     PsGetCurrentThreadId();
-    v30 = v53;
+    v28 = v51;
   }
-  if ( v5 && (*(_DWORD *)(*(_QWORD *)(v24 + 432) + 824LL) & 0x1000000) != 0 )
+  if ( v5 && (*(_DWORD *)(*(_QWORD *)(v22 + 432) + 824LL) & 0x1000000) != 0 )
   {
-    v52 = v14;
-    v31 = a3;
-    xxxDoLocalTSFWork(a1, a2, a3, a4, v30, v52, (struct tagTHREADINFO *)v24, v57);
+    v50 = v14;
+    v29 = a3;
+    xxxDoLocalTSFWork(a1, a2, a3, a4, v28, v50, (struct tagTHREADINFO *)v22, v55);
   }
   else
   {
-    v31 = a3;
+    v29 = a3;
   }
   if ( v13 )
   {
-    DoGlobalTSFWork(a1, a2, v31, a4, v51, v13, (PETHREAD *)v24, v57);
+    DoGlobalTSFWork(a1, a2, v29, a4, v49, v13, (PETHREAD *)v22, v55);
   }
   if ( ((unsigned int)CategoryMaskFromEvent(a1) & *(_DWORD *)(gpsi + 1892LL)) == 0 )
   {
-    PopAndFreeW32ThreadLock((__int64)&v60);
+    PopAndFreeW32ThreadLock((__int64)&v58);
     ThreadUnlock1();
 LABEL_164:
-    DomainSharedRecursive<>::DomainExclusiveRecursive<DLT_HOOK>::ObjectLockRecursive<>::~ObjectLockRecursive<>((__int64)&v74);
+    DomainSharedRecursive<>::DomainExclusiveRecursive<DLT_HOOK>::ObjectLockRecursive<>::~ObjectLockRecursive<>((__int64)&v72);
     return;
   }
-  v32 = gpWinEventHooks;
+  v30 = gpWinEventHooks;
   if ( !gpWinEventHooks )
   {
     goto LABEL_153;
   }
   while ( 1 )
   {
-    v33 = *(_DWORD *)(v32 + 40);
-    v34 = *(_QWORD *)(v32 + 24);
-    if ( (v33 & 1) == 0 && *(_DWORD *)(v32 + 32) <= a1 && a1 <= *(_DWORD *)(v32 + 36) )
+    v31 = *(_DWORD *)(v30 + 40);
+    v32 = *(_QWORD *)(v30 + 24);
+    if ( (v31 & 1) == 0 && *(_DWORD *)(v30 + 32) <= a1 && a1 <= *(_DWORD *)(v30 + 36) )
     {
-      v35 = *(HANDLE *)(v32 + 48);
-      if ( (!v35 || v35 == ThreadProcessId) && ((v33 & 4) == 0 || v64 != *(_QWORD *)(*(_QWORD *)(v32 + 16) + 432LL)) )
+      v33 = *(HANDLE *)(v30 + 48);
+      if ( (!v33 || v33 == ThreadProcessId) && ((v31 & 4) == 0 || v62 != *(_QWORD *)(*(_QWORD *)(v30 + 16) + 432LL)) )
       {
-        v36 = *(_DWORD *)(v32 + 56);
-        if ( (!v36 || v36 == (_DWORD)v65) && ((v33 & 2) == 0 || v58 != *(struct tagTHREADINFO **)(v32 + 16)) )
+        v34 = *(_DWORD *)(v30 + 56);
+        if ( (!v34 || v34 == (_DWORD)v63) && ((v31 & 2) == 0 || v56 != *(struct tagTHREADINFO **)(v30 + 16)) )
         {
-          v37 = *(_QWORD *)(*(_QWORD *)(v32 + 16) + 464LL);
-          if ( v37 == *(_QWORD *)(v59 + 464) || a1 == 32 || v37 == *((_QWORD *)v58 + 58) && a1 + 2147483646 <= 1 )
+          v35 = *(_QWORD *)(*(_QWORD *)(v30 + 16) + 464LL);
+          if ( v35 == *(_QWORD *)(v57 + 464) || a1 == 32 || v35 == *((_QWORD *)v56 + 58) && a1 + 2147483646 <= 1 )
           {
             break;
           }
@@ -485,52 +483,52 @@ LABEL_164:
       }
     }
 LABEL_145:
-    v32 = v34;
-    if ( !v34 )
+    v30 = v32;
+    if ( !v32 )
     {
       goto LABEL_153;
     }
   }
-  v38 = DLT_HANDLEMANAGER::getDLT();
-  v39 = (tagDomLock *)GetDomainLockRef(v38);
+  v36 = DLT_HANDLEMANAGER::getDLT();
+  v37 = (tagDomLock *)GetDomainLockRef(v36);
+  v67 = 0;
+  v38 = &v67;
+  v66 = v37;
+  v68 = gDomainDummyLock;
   v69 = 0;
-  v40 = &v69;
-  v68 = v39;
-  v70 = gDomainDummyLock;
+  v39 = 0;
+  v70 = 0LL;
   v71 = 0;
-  v41 = 0;
-  v72 = 0LL;
-  v73 = 0;
   do
   {
-    v42 = (tagDomLock *)*((_QWORD *)v40 - 1);
-    if ( v42 )
+    v40 = (tagDomLock *)*((_QWORD *)v38 - 1);
+    if ( v40 )
     {
-      if ( *v40 )
+      if ( *v38 )
       {
-        tagDomLock::LockExclusive(v42);
+        tagDomLock::LockExclusive(v40);
       }
       else
       {
-        tagDomLock::LockShared(v42);
+        tagDomLock::LockShared(v40);
       }
     }
-    ++v41;
-    v40 += 16;
+    ++v39;
+    v38 += 16;
   }
-  while ( !v41 );
-  v73 = 1;
-  if ( (*(_BYTE *)(_HMPheFromObject(v32) + 25) & 1) == 0 )
+  while ( !v39 );
+  v71 = 1;
+  if ( (*(_BYTE *)(_HMPheFromObject(v30) + 25) & 1) == 0 )
   {
-    if ( v73 && v68 )
+    if ( v71 && v66 )
     {
-      if ( v69 )
+      if ( v67 )
       {
         tagDomLock::UnLockExclusive();
       }
       else
       {
-        tagDomLock::UnLockShared(v68);
+        tagDomLock::UnLockShared(v66);
       }
     }
     if ( ExIsResourceAcquiredExclusiveLite((PERESOURCE)gDomainWinEventLock) != 1 )
@@ -539,8 +537,8 @@ LABEL_145:
     }
     if ( dword_1C0364170 )
     {
-      v43 = (__int64 *)Win32AllocPoolZInit(72LL, 2037281621LL);
-      if ( !v43 )
+      v41 = (__int64 *)Win32AllocPoolZInit(72LL, 2037281621LL);
+      if ( !v41 )
       {
         goto LABEL_153;
       }
@@ -548,99 +546,99 @@ LABEL_145:
     else
     {
       dword_1C0364170 = 1;
-      v43 = &qword_1C03653C0;
+      v41 = &qword_1C03653C0;
     }
-    v43[2] = 0LL;
-    v66[0] = v43 + 2;
-    v66[1] = v32;
-    HMAssignmentLock((__int64)v66, 0LL);
+    v41[2] = 0LL;
+    v64[0] = v41 + 2;
+    v64[1] = v30;
+    HMAssignmentLock((__int64)v64, 0LL);
     if ( a2 )
     {
-      v44 = *(_QWORD *)a2;
+      v42 = *(_QWORD *)a2;
     }
     else
     {
-      v44 = 0LL;
+      v42 = 0LL;
     }
-    v43[4] = v44;
-    *((_DWORD *)v43 + 10) = a3;
-    *((_DWORD *)v43 + 11) = a4;
-    *((_DWORD *)v43 + 7) = a1;
-    *((_DWORD *)v43 + 12) = (unsigned int)PsGetThreadId(*(PETHREAD *)v58);
-    *(__int64 *)((char *)v43 + 52) = v57;
-    *((_DWORD *)v43 + 6) = 0;
-    v46 = ~(unsigned __int8)(*(_DWORD *)(v32 + 40) >> 1);
-    v43[8] = 0LL;
-    *((_DWORD *)v43 + 14) = v46 & 4;
-    v43[1] = (__int64)v43;
-    *v43 = (__int64)v43;
-    if ( (*(_DWORD *)(v32 + 40) & 8) != 0 && a1 + 2147483646 <= 3 )
+    v41[4] = v42;
+    *((_DWORD *)v41 + 10) = a3;
+    *((_DWORD *)v41 + 11) = a4;
+    *((_DWORD *)v41 + 7) = a1;
+    *((_DWORD *)v41 + 12) = (unsigned int)PsGetThreadId(*(PETHREAD *)v56);
+    *(__int64 *)((char *)v41 + 52) = v55;
+    *((_DWORD *)v41 + 6) = 0;
+    v43 = ~(unsigned __int8)(*(_DWORD *)(v30 + 40) >> 1);
+    v41[8] = 0LL;
+    *((_DWORD *)v41 + 14) = v43 & 4;
+    v41[1] = (__int64)v41;
+    *v41 = (__int64)v41;
+    if ( (*(_DWORD *)(v30 + 40) & 8) != 0 && a1 + 2147483646 <= 3 )
     {
-      v45 = *((unsigned int *)v43 + 14);
-      if ( *(_QWORD *)(v32 + 16) != gptiCurrent )
+      v44 = *((_DWORD *)v41 + 14);
+      if ( *(_QWORD *)(v30 + 16) != gptiCurrent )
       {
-        v45 = 4LL;
+        v44 = 4;
       }
-      *((_DWORD *)v43 + 14) = v45;
+      *((_DWORD *)v41 + 14) = v44;
     }
-    v47 = (__int64 **)gPendingNotifiesList[1];
-    if ( *v47 != (__int64 *)gPendingNotifiesList[0] )
+    v45 = (__int64 **)gPendingNotifiesList[1];
+    if ( *v45 != (__int64 *)gPendingNotifiesList[0] )
     {
       __fastfail(3u);
     }
-    *v43 = gPendingNotifiesList[0];
-    v43[1] = (__int64)v47;
-    *v47 = v43;
-    gPendingNotifiesList[1] = v43;
-    v48 = *((_DWORD *)v43 + 14) | v53;
-    *((_DWORD *)v43 + 14) = v48;
-    if ( (v48 & 4) != 0 )
+    *v41 = gPendingNotifiesList[0];
+    v41[1] = (__int64)v45;
+    *v45 = v41;
+    gPendingNotifiesList[1] = v41;
+    v46 = *((_DWORD *)v41 + 14) | v51;
+    *((_DWORD *)v41 + 14) = v46;
+    if ( (v46 & 4) != 0 )
     {
-      v48 &= ~2u;
-      *((_DWORD *)v43 + 14) = v48;
+      v46 &= ~2u;
+      *((_DWORD *)v41 + 14) = v46;
     }
-    if ( (v48 & 2) == 0 )
+    if ( (v46 & 2) == 0 )
     {
-      v34 = xxxProcessNotifyWinEvent((__int64)v43, v45);
+      v32 = xxxProcessNotifyWinEvent((__int64)v41);
     }
     goto LABEL_145;
   }
-  if ( v73 && v68 )
+  if ( v71 && v66 )
   {
-    if ( v69 )
+    if ( v67 )
     {
       tagDomLock::UnLockExclusive();
     }
     else
     {
-      tagDomLock::UnLockShared(v68);
+      tagDomLock::UnLockShared(v66);
     }
   }
 LABEL_153:
-  v49 = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
-  if ( v49 )
+  v47 = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
+  if ( v47 )
   {
-    v50 = *v49;
+    v48 = *v47;
   }
   else
   {
-    v50 = 0LL;
+    v48 = 0LL;
   }
-  *(_QWORD *)(v50 + 16) = v60;
-  if ( v61 )
+  *(_QWORD *)(v48 + 16) = v58;
+  if ( v59 )
   {
-    v62();
+    v60();
   }
   ThreadUnlock1();
-  if ( v79 && v74 )
+  if ( v77 && v72 )
   {
-    if ( v75 )
+    if ( v73 )
     {
       tagDomLock::UnLockExclusive();
     }
     else
     {
-      tagDomLock::UnLockShared(v74);
+      tagDomLock::UnLockShared(v72);
     }
   }
 }

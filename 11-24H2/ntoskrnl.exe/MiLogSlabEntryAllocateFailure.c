@@ -15,7 +15,7 @@
 void __fastcall MiLogSlabEntryAllocateFailure(__int64 a1, int a2, int a3, int a4, char a5)
 {
   ULONG *v7; // r12
-  __int64 v8; // rdx
+  unsigned __int64 v8; // rdx
   __int64 v9; // rax
   __int64 v10; // rcx
   unsigned __int64 v11; // rdi
@@ -73,13 +73,13 @@ void __fastcall MiLogSlabEntryAllocateFailure(__int64 a1, int a2, int a3, int a4
     return;
   }
   v7 = *(ULONG **)(a1 + 24);
-  v8 = (__int64)&MiSystemPartition;
+  v8 = (unsigned __int64)&MiSystemPartition;
   v9 = *(unsigned int *)(a1 + 132);
   v10 = *((_QWORD *)v7 + 2) + 57216 * v9;
   v11 = *(_QWORD *)(v10 + 14976);
   if ( v7 == &MiSystemPartition )
   {
-    v8 = (__int64)qword_140E37780;
+    v8 = (unsigned __int64)qword_140E37780;
     v12 = qword_140E37780[v9];
     if ( v11 <= v12 )
     {
@@ -91,7 +91,7 @@ void __fastcall MiLogSlabEntryAllocateFailure(__int64 a1, int a2, int a3, int a4
   if ( v11 )
   {
     v13 = 10;
-    v15 = 100 * MiNodeAvailablePages(v10, v8, 0LL);
+    v15 = 100 * MiNodeAvailablePages(v10);
     v14 = v15 / v11;
     v8 = v15 % v11;
     if ( v15 / v11 > 0xA )

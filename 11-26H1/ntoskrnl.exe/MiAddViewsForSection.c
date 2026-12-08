@@ -26,11 +26,11 @@
  *     MiReturnCrossPartitionSectionCharges
  */
 
-__int64 __fastcall MiAddViewsForSection(LONG **BugCheckParameter2, unsigned __int64 a2, unsigned int a3)
+__int64 __fastcall MiAddViewsForSection(LONG **BugCheckParameter2, unsigned __int64 a2, int a3)
 {
   LONG *v3; // rdi
-  unsigned int v4; // ebx
-  unsigned int v6; // r13d
+  int v4; // ebx
+  int v6; // r13d
   ULONG_PTR v7; // r15
   int v8; // ebp
   KIRQL v9; // si

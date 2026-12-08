@@ -47,7 +47,7 @@ __int64 __fastcall BgpFwAllocateMemory(unsigned __int64 a1)
   {
     if ( (dword_140EF4910 & 0x800) != 0 )
     {
-      return BgpFwReserveAllocate(a1, a1);
+      return BgpFwReserveAllocate(a1);
     }
     v2 = dword_140EF4910 & 0x8000;
     v3 = 0LL;

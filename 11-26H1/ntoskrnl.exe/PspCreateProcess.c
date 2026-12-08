@@ -323,7 +323,7 @@ LABEL_49:
   }
   ProcessProtectionRequirementsFromImage = ObpReferenceObjectByHandleWithTag(
                                              BugCheckParameter1,
-                                             0x80u,
+                                             128,
                                              (__int64)PsProcessType,
                                              AccessMode,
                                              'rCsP',

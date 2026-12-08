@@ -15,184 +15,184 @@
  *     ?RimDevTypeToString@InputTraceLogging@@CAPEBDK@Z
  */
 
-void __fastcall InputTraceLogging::RIM::RimDevice(const struct RIMDEV *a1, unsigned int a2, __int64 a3)
+void __fastcall InputTraceLogging::RIM::RimDevice(const struct RIMDEV *a1)
 {
-  __int64 v4; // r9
-  __int64 v5; // r10
-  __int64 v6; // r8
-  unsigned __int128 v7; // rax
-  int v8; // ecx
+  __int64 v2; // r9
+  __int64 v3; // r10
+  __int64 v4; // r8
+  unsigned __int128 v5; // rax
+  int v6; // ecx
+  int v7; // ecx
+  const char *v8; // rax
   int v9; // ecx
-  const char *v10; // rax
-  int v11; // ecx
+  int v10; // r9d
+  int v11; // r9d
   int v12; // r9d
   int v13; // r9d
   int v14; // r9d
   int v15; // r9d
-  int v16; // r9d
-  int v17; // r9d
-  const char *v18; // rax
-  int v19; // ecx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  _BYTE v25[4]; // [rsp+C0h] [rbp-80h] BYREF
-  int v26; // [rsp+C4h] [rbp-7Ch] BYREF
-  int v27; // [rsp+C8h] [rbp-78h] BYREF
-  int v28; // [rsp+CCh] [rbp-74h] BYREF
-  unsigned __int128 v29; // [rsp+D0h] [rbp-70h] BYREF
-  __int64 v30; // [rsp+E0h] [rbp-60h] BYREF
-  __int64 v31; // [rsp+E8h] [rbp-58h] BYREF
-  const WCHAR *v32; // [rsp+F0h] [rbp-50h] BYREF
-  __int64 v33; // [rsp+F8h] [rbp-48h] BYREF
-  const char *v34; // [rsp+100h] [rbp-40h] BYREF
-  unsigned __int16 *v35; // [rsp+108h] [rbp-38h] BYREF
-  __int64 v36; // [rsp+110h] [rbp-30h] BYREF
-  const char *v37; // [rsp+118h] [rbp-28h] BYREF
-  const char *v38; // [rsp+120h] [rbp-20h] BYREF
-  const char *v39; // [rsp+128h] [rbp-18h] BYREF
-  const struct RIMDEV *v40; // [rsp+130h] [rbp-10h] BYREF
-  char v41; // [rsp+160h] [rbp+20h] BYREF
-  char v42; // [rsp+168h] [rbp+28h] BYREF
+  const char *v16; // rax
+  int v17; // ecx
+  __int64 v18; // r8
+  __int64 v19; // r9
+  __int64 v20; // rdx
+  __int64 v21; // r8
+  __int64 v22; // r9
+  _BYTE v23[4]; // [rsp+C0h] [rbp-80h] BYREF
+  int v24; // [rsp+C4h] [rbp-7Ch] BYREF
+  int v25; // [rsp+C8h] [rbp-78h] BYREF
+  int v26; // [rsp+CCh] [rbp-74h] BYREF
+  unsigned __int128 v27; // [rsp+D0h] [rbp-70h] BYREF
+  __int64 v28; // [rsp+E0h] [rbp-60h] BYREF
+  __int64 v29; // [rsp+E8h] [rbp-58h] BYREF
+  const WCHAR *v30; // [rsp+F0h] [rbp-50h] BYREF
+  __int64 v31; // [rsp+F8h] [rbp-48h] BYREF
+  const char *v32; // [rsp+100h] [rbp-40h] BYREF
+  unsigned __int16 *v33; // [rsp+108h] [rbp-38h] BYREF
+  __int64 v34; // [rsp+110h] [rbp-30h] BYREF
+  const char *v35; // [rsp+118h] [rbp-28h] BYREF
+  const char *v36; // [rsp+120h] [rbp-20h] BYREF
+  const char *v37; // [rsp+128h] [rbp-18h] BYREF
+  const struct RIMDEV *v38; // [rsp+130h] [rbp-10h] BYREF
+  char v39; // [rsp+160h] [rbp+20h] BYREF
+  char v40; // [rsp+168h] [rbp+28h] BYREF
 
-  if ( InputTraceLogging::Enabled(256, 0, a3, a2) )
+  if ( InputTraceLogging::Enabled(256, 0) )
   {
-    v6 = (unsigned __int64)SharedUserData.TickCountMultiplier << 32;
-    v7 = (unsigned __int64)v6 * (unsigned __int128)(SharedUserData.TickCountQuad << 8);
-    if ( (unsigned int)dword_1402ACF00 > 4 && (v5 & qword_1402ACF10) != 0 && (v5 & qword_1402ACF18) == qword_1402ACF18 )
+    v4 = (unsigned __int64)SharedUserData.TickCountMultiplier << 32;
+    v5 = (unsigned __int64)v4 * (unsigned __int128)(SharedUserData.TickCountQuad << 8);
+    if ( (unsigned int)dword_1402ACF00 > 4 && (v3 & qword_1402ACF10) != 0 && (v3 & qword_1402ACF18) == qword_1402ACF18 )
     {
-      v8 = *((_DWORD *)a1 + 540);
-      *(_QWORD *)&v7 = *((_QWORD *)&v7 + 1) - *((_QWORD *)a1 + 9);
-      *((_QWORD *)&v7 + 1) -= *((_QWORD *)a1 + 8);
-      v29 = v7;
-      v26 = *((_DWORD *)a1 + 34);
-      v27 = *((_DWORD *)a1 + 64);
-      v28 = *((_DWORD *)a1 + 68);
-      v30 = *((_QWORD *)a1 + 29);
-      v41 = *((_BYTE *)a1 + 190);
-      v42 = *((_BYTE *)a1 + 189);
-      v25[0] = *((_BYTE *)a1 + 188);
-      v31 = *((_QWORD *)a1 + 22);
-      v32 = (const WCHAR *)((char *)a1 + 2164);
-      v33 = (__int64)a1 + 2144;
-      if ( v8 )
+      v6 = *((_DWORD *)a1 + 540);
+      *(_QWORD *)&v5 = *((_QWORD *)&v5 + 1) - *((_QWORD *)a1 + 9);
+      *((_QWORD *)&v5 + 1) -= *((_QWORD *)a1 + 8);
+      v27 = v5;
+      v24 = *((_DWORD *)a1 + 34);
+      v25 = *((_DWORD *)a1 + 64);
+      v26 = *((_DWORD *)a1 + 68);
+      v28 = *((_QWORD *)a1 + 29);
+      v39 = *((_BYTE *)a1 + 190);
+      v40 = *((_BYTE *)a1 + 189);
+      v23[0] = *((_BYTE *)a1 + 188);
+      v29 = *((_QWORD *)a1 + 22);
+      v30 = (const WCHAR *)((char *)a1 + 2164);
+      v31 = (__int64)a1 + 2144;
+      if ( v6 )
       {
-        v9 = v8 - 1;
-        if ( v9 )
+        v7 = v6 - 1;
+        if ( v7 )
         {
-          if ( v9 == 1 )
+          if ( v7 == 1 )
           {
-            v10 = "Unknown";
+            v8 = "Unknown";
           }
           else
           {
-            v10 = "UNKNOWN";
+            v8 = "UNKNOWN";
           }
         }
         else
         {
-          v10 = "External";
+          v8 = "External";
         }
       }
       else
       {
-        v10 = "Integrated";
+        v8 = "Integrated";
       }
-      v11 = *((_DWORD *)a1 + 332);
-      v34 = v10;
-      v35 = (unsigned __int16 *)((char *)a1 + 192);
-      v36 = *((_QWORD *)a1 + 167);
-      v37 = InputTraceLogging::InputModeToString(v11);
-      v13 = v12 - 1;
-      if ( v13 )
+      v9 = *((_DWORD *)a1 + 332);
+      v32 = v8;
+      v33 = (unsigned __int16 *)((char *)a1 + 192);
+      v34 = *((_QWORD *)a1 + 167);
+      v35 = InputTraceLogging::InputModeToString(v9);
+      v11 = v10 - 1;
+      if ( v11 )
       {
-        v14 = v13 - 1;
-        if ( v14 )
+        v12 = v11 - 1;
+        if ( v12 )
         {
-          v15 = v14 - 1;
-          if ( v15 )
+          v13 = v12 - 1;
+          if ( v13 )
           {
-            v16 = v15 - 1;
-            if ( v16 )
+            v14 = v13 - 1;
+            if ( v14 )
             {
-              v17 = v16 - 1;
-              if ( v17 )
+              v15 = v14 - 1;
+              if ( v15 )
               {
-                if ( v17 == 1 )
+                if ( v15 == 1 )
                 {
-                  v18 = "QueryRemove";
+                  v16 = "QueryRemove";
                 }
                 else
                 {
-                  v18 = (const char *)&unk_140269C68;
+                  v16 = (const char *)&unk_140269C68;
                 }
               }
               else
               {
-                v18 = "Reset";
+                v16 = "Reset";
               }
             }
             else
             {
-              v18 = "Destroyed";
+              v16 = "Destroyed";
             }
           }
           else
           {
-            v18 = "Closed";
+            v16 = "Closed";
           }
         }
         else
         {
-          v18 = "Opened";
+          v16 = "Opened";
         }
       }
       else
       {
-        v18 = "Created";
+        v16 = "Created";
       }
-      v19 = *((_DWORD *)a1 + 12);
-      v38 = v18;
-      v39 = InputTraceLogging::RimDevTypeToString(v19);
-      v40 = a1;
+      v17 = *((_DWORD *)a1 + 12);
+      v36 = v16;
+      v37 = InputTraceLogging::RimDevTypeToString(v17);
+      v38 = a1;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapperByVal<8>,_tlgWrapBuffer<_UNICODE_STRING>,_tlgWrapSz<char>,_tlgWrapperByRef<16>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>>(
         (__int64)&dword_1402ACF00,
         byte_1402874EC,
-        v20,
-        v21,
-        (__int64)&v40,
-        (void **)&v39,
-        (void **)&v38,
+        v18,
+        v19,
+        (__int64)&v38,
         (void **)&v37,
-        (__int64)&v36,
-        &v35,
-        (void **)&v34,
+        (void **)&v36,
+        (void **)&v35,
+        (__int64)&v34,
         &v33,
-        &v32,
-        (__int64)&v31,
-        (__int64)v25,
-        (__int64)&v42,
-        (__int64)&v41,
-        (__int64)&v30,
+        (void **)&v32,
+        &v31,
+        &v30,
+        (__int64)&v29,
+        (__int64)v23,
+        (__int64)&v40,
+        (__int64)&v39,
         (__int64)&v28,
-        (__int64)&v27,
         (__int64)&v26,
-        (__int64)&v29 + 8,
-        (__int64)&v29);
+        (__int64)&v25,
+        (__int64)&v24,
+        (__int64)&v27 + 8,
+        (__int64)&v27);
     }
-    InputTraceLogging::RIM::RimDeviceFlags(a1, *((__int64 *)&v7 + 1), v6, v4);
+    InputTraceLogging::RIM::RimDeviceFlags(a1, *((__int64 *)&v5 + 1), v4, v2);
     if ( (*((_DWORD *)a1 + 46) & 0x80u) == 0 )
     {
       if ( *((_DWORD *)a1 + 12) == 2 )
       {
-        InputTraceLogging::RIM::RimDeviceHidData(a1, v22, v23, v24);
+        InputTraceLogging::RIM::RimDeviceHidData(a1, v20, v21, v22);
       }
     }
     else
     {
-      InputTraceLogging::RIM::RimDevicePointerData(a1, v22, v23, v24);
+      InputTraceLogging::RIM::RimDevicePointerData(a1, v20, v21, v22);
     }
     if ( *((_DWORD *)a1 + 340) )
     {

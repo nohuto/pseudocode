@@ -8,19 +8,19 @@
  *     HviIsHypervisorVendorMicrosoft
  */
 
-char __fastcall HviIsKernelApertureAvailable(__int64 a1, __int64 a2)
+char HviIsKernelApertureAvailable()
 {
-  __int128 v8; // [rsp+20h] [rbp-38h]
-  __int128 v9; // [rsp+30h] [rbp-28h] BYREF
+  __int128 v6; // [rsp+20h] [rbp-38h]
+  __int128 v7; // [rsp+30h] [rbp-28h] BYREF
 
-  v8 = 0LL;
-  v9 = 0LL;
-  HviGetHypervisorFeatures((__int64)&v9, a2);
-  if ( (v9 & 0x100000000000LL) != 0 && HviIsHypervisorVendorMicrosoft() )
+  v6 = 0LL;
+  v7 = 0LL;
+  HviGetHypervisorFeatures((__int64)&v7);
+  if ( (v7 & 0x100000000000LL) != 0 && HviIsHypervisorVendorMicrosoft() )
   {
     _RAX = 1073741831LL;
     __asm { cpuid }
-    BYTE8(v8) = _RCX;
+    BYTE8(v6) = _RCX;
   }
-  return BYTE8(v8) & 1;
+  return BYTE8(v6) & 1;
 }

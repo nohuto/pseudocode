@@ -39,7 +39,7 @@ __int64 __fastcall PiDmGetCmObjectConstraintListFromCache(
   v19[1] = a4;
   v21 = 0;
   v19[0] = a3;
-  v8 = CmMapPnpObjectTypeToCmObjectType(PiDmListDefs[5 * a1 + 2], a2, a3, 5LL * a1);
+  v8 = CmMapPnpObjectTypeToCmObjectType(PiDmListDefs[5 * a1 + 2]);
   v12 = a7;
   v13 = a6;
   v14 = a5;

@@ -76,7 +76,7 @@ int *__fastcall EtwpCoverageFlushPending(int **a1)
     *((_QWORD *)v3 + 4) = *((_QWORD *)v3 + 3);
     v8 = (__int64)(*a1 + 60);
     *((_DWORD *)a1 + 16) = 0;
-    KeCancelTimer2(v8, 0LL);
+    KeCancelTimer2(v8);
     result = *a1;
     (*a1)[4] = v4;
   }

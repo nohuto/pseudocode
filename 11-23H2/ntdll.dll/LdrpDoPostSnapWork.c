@@ -10,41 +10,41 @@
  *     ZwProtectVirtualMemory
  */
 
-int __fastcall LdrpDoPostSnapWork(__int64 a1, __int64 a2, __int64 a3)
+int __fastcall LdrpDoPostSnapWork(__int64 a1)
 {
-  __int64 v3; // rsi
-  PVOID *v4; // rdx
-  int v6; // ebx
+  __int64 v1; // rsi
+  int v3; // ebx
   int result; // eax
-  _QWORD *v8; // rax
-  int v9; // eax
-  ULONG v10; // [rsp+50h] [rbp+8h] BYREF
+  _QWORD *v5; // rax
+  int v6; // eax
+  int v7; // eax
+  ULONG v8; // [rsp+50h] [rbp+8h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 56);
-  v4 = (PVOID *)(a1 + 112);
-  v6 = 0;
+  v1 = *(_QWORD *)(a1 + 56);
+  v3 = 0;
   if ( !*(_QWORD *)(a1 + 112)
     || (result = ZwProtectVirtualMemory(
                    (HANDLE)0xFFFFFFFFFFFFFFFFLL,
-                   v4,
+                   (PVOID *)(a1 + 112),
                    (PSIZE_T)(a1 + 120),
                    *(_DWORD *)(a1 + 144),
-                   &v10),
-        v6 = result,
+                   &v8),
+        v3 = result,
         result >= 0) )
   {
-    v8 = *(_QWORD **)(a1 + 160);
-    if ( v8 && *v8 != *(_QWORD *)(a1 + 152) )
+    v5 = *(_QWORD **)(a1 + 160);
+    if ( v5 && *v5 != *(_QWORD *)(a1 + 152) )
     {
       __fastfail(0x13u);
     }
-    if ( *(_WORD *)(v3 + 110) || (result = LdrpHandleTlsData(v3), v6 = result, result >= 0) )
+    if ( *(_WORD *)(v1 + 110) || (result = LdrpHandleTlsData(v1), v3 = result, result >= 0) )
     {
-      if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(a1, v4, a3) )
+      LOBYTE(v6) = LdrControlFlowGuardEnforcedWithExportSuppression();
+      if ( v6 )
       {
-        v9 = LdrpUnsuppressAddressTakenIat(*(char **)(v3 + 48), 0, 0);
-        v6 = v9;
-        if ( v9 < 0 )
+        v7 = LdrpUnsuppressAddressTakenIat(*(char **)(v1 + 48), 0, 0);
+        v3 = v7;
+        if ( v7 < 0 )
         {
           LdrpLogInternal(
             (__int64)"minkernel\\ntdll\\ldrsnap.c",
@@ -53,11 +53,11 @@ int __fastcall LdrpDoPostSnapWork(__int64 a1, __int64 a2, __int64 a3)
             0,
             "LdrpDoPostSnapWork:Unable to unsuppress the export suppressed functions that are imported in the DLL based a"
             "t 0x%p.Status = 0x%x\n",
-            *(const void **)(v3 + 48),
-            v9);
+            *(const void **)(v1 + 48),
+            v7);
         }
       }
-      return v6;
+      return v3;
     }
   }
   return result;

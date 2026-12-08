@@ -170,7 +170,7 @@ LABEL_32:
     KeLeaveCriticalRegionThread(v34);
     if ( v24 != -1 )
     {
-      KeEnableOptionalXStateFeaturesApc((__int64)&v6[128 * (unsigned __int64)v24], 0LL, 0LL, 0LL, 0LL);
+      KeEnableOptionalXStateFeaturesApc((__int64)&v6[128 * (unsigned __int64)v24]);
     }
     KeFlushProcessWriteBuffers(0);
     KeCopyXfdMaskToPeb(a1);
@@ -203,7 +203,7 @@ LABEL_20:
     }
   }
   ProcessorNodeNumberByIndex = KeGetProcessorNodeNumberByIndex(*((_DWORD *)v17 + 147));
-  KernelStack = MmCreateKernelStack(0x20u, ProcessorNodeNumberByIndex, (unsigned __int64)(v15 - 167));
+  KernelStack = MmCreateKernelStack(32, ProcessorNodeNumberByIndex, (unsigned __int64)(v15 - 167));
   if ( KernelStack )
   {
     v20 = (unsigned __int64)(unsigned int)v7 << 7;

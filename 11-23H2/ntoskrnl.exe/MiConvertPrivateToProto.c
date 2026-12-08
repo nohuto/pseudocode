@@ -28,7 +28,7 @@ __int64 __fastcall MiConvertPrivateToProto(__int64 *a1, __int64 a2, __int64 a3)
     {
       v9 = a3;
       v10 = v12;
-      v8 = MiCombineWithExisting((__int64)a1, a2, v12, v9);
+      v8 = MiCombineWithExisting(a1, a2, v12, v9);
       if ( v8 < 0 )
       {
         MiDecrementCombinedPteEx(v4, v10 + 32, 0);

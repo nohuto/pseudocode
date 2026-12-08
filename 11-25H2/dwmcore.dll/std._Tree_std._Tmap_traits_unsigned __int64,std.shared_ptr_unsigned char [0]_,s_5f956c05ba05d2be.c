@@ -22,36 +22,30 @@ _QWORD *__fastcall std::_Tree<std::_Tmap_traits<unsigned __int64,std::shared_ptr
   __int64 v11; // r9
   _QWORD *v12; // rax
   __int64 v13; // rcx
-  __int64 v14; // [rsp+20h] [rbp-8h]
-  __int64 v15; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v16; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v14; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v15; // [rsp+38h] [rbp+10h] BYREF
 
   v4 = (_QWORD *)*a1;
   v6 = a3;
-  v15 = a3;
+  v14 = a3;
   if ( a3 == *v4 && *(_BYTE *)(a4 + 25) )
   {
-    std::_Tree<std::_Tmap_traits<unsigned __int64,std::shared_ptr<unsigned char [0]>,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>>,0>>::clear(
-      a1,
-      (__int64)a2,
-      a3,
-      a3,
-      v14);
+    std::_Tree<std::_Tmap_traits<unsigned __int64,std::shared_ptr<unsigned char [0]>,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>>,0>>::clear(a1);
   }
   else
   {
     while ( v6 != a4 )
     {
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CVisualTree const * const,CProjectedShadowCaster::VisualPropertyData>>>,std::_Iterator_base0>::operator++(&v14);
+      v15 = v10;
       std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CVisualTree const * const,CProjectedShadowCaster::VisualPropertyData>>>,std::_Iterator_base0>::operator++(&v15);
-      v16 = v10;
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CVisualTree const * const,CProjectedShadowCaster::VisualPropertyData>>>,std::_Iterator_base0>::operator++(&v16);
       v12 = (_QWORD *)std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>>>::_Extract(
                         a1,
                         v11);
       std::_Tree_node<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>,void *>::_Freenode<std::allocator<std::_Tree_node<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>,void *>>>(
         v13,
         v12);
-      v6 = v15;
+      v6 = v14;
     }
   }
   result = a2;

@@ -732,7 +732,7 @@ LABEL_118:
       v81 = inserted;
       if ( !inserted )
       {
-        SetEndpointLooseFiltering((__int64)SpinLock, 1, 1LL);
+        SetEndpointLooseFiltering((__int64)SpinLock, 1);
         if ( v101 )
         {
           SetEndpointLocalOnlyFiltering(v112, v111);

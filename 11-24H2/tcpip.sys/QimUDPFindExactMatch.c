@@ -15,32 +15,31 @@ __int64 __fastcall QimUDPFindExactMatch(__int64 a1, __int16 a2, __int64 a3, __in
   __int64 v13; // rdx
   __int64 v14; // r8
   __int64 v15; // rcx
-  __int64 v16; // rdx
-  __int128 v18; // [rsp+28h] [rbp-41h] BYREF
-  __int128 v19; // [rsp+38h] [rbp-31h]
-  __int16 v20; // [rsp+48h] [rbp-21h] BYREF
-  int v21; // [rsp+4Ah] [rbp-1Fh]
-  __int16 v22; // [rsp+4Eh] [rbp-1Bh]
-  __int64 v23; // [rsp+50h] [rbp-19h]
-  int v24; // [rsp+58h] [rbp-11h]
-  __int16 v25; // [rsp+5Ch] [rbp-Dh]
-  __int16 v26; // [rsp+5Eh] [rbp-Bh]
-  __int16 v27; // [rsp+60h] [rbp-9h]
-  __int16 v28; // [rsp+62h] [rbp-7h]
-  int v29; // [rsp+64h] [rbp-5h]
-  __int64 v30; // [rsp+68h] [rbp-1h]
-  __int64 v31; // [rsp+70h] [rbp+7h]
-  __int64 v32; // [rsp+78h] [rbp+Fh]
-  __int64 v33; // [rsp+80h] [rbp+17h]
-  __int64 v34; // [rsp+88h] [rbp+1Fh]
+  __int128 v17; // [rsp+28h] [rbp-41h] BYREF
+  __int128 v18; // [rsp+38h] [rbp-31h]
+  __int16 v19; // [rsp+48h] [rbp-21h] BYREF
+  int v20; // [rsp+4Ah] [rbp-1Fh]
+  __int16 v21; // [rsp+4Eh] [rbp-1Bh]
+  __int64 v22; // [rsp+50h] [rbp-19h]
+  int v23; // [rsp+58h] [rbp-11h]
+  __int16 v24; // [rsp+5Ch] [rbp-Dh]
+  __int16 v25; // [rsp+5Eh] [rbp-Bh]
+  __int16 v26; // [rsp+60h] [rbp-9h]
+  __int16 v27; // [rsp+62h] [rbp-7h]
+  int v28; // [rsp+64h] [rbp-5h]
+  __int64 v29; // [rsp+68h] [rbp-1h]
+  __int64 v30; // [rsp+70h] [rbp+7h]
+  __int64 v31; // [rsp+78h] [rbp+Fh]
+  __int64 v32; // [rsp+80h] [rbp+17h]
+  __int64 v33; // [rsp+88h] [rbp+1Fh]
 
   v7 = *(_DWORD *)(a1 + 48);
+  v20 = 0;
   v21 = 0;
-  v22 = 0;
-  v28 = 0;
+  v27 = 0;
   v12 = 0LL;
+  v17 = 0LL;
   v18 = 0LL;
-  v19 = 0LL;
   if ( (v7 & 0x200) == 0 )
   {
     WfpAleInitializeEndpointContextFromParentContext(a1);
@@ -54,29 +53,29 @@ __int64 __fastcall QimUDPFindExactMatch(__int64 a1, __int16 a2, __int64 a3, __in
   if ( a3 )
   {
     v15 = *(_QWORD *)(a3 + 8);
-    v23 = *(_QWORD *)(v15 + 16);
-    v24 = *(_DWORD *)(v15 + 56);
+    v22 = *(_QWORD *)(v15 + 16);
+    v23 = *(_DWORD *)(v15 + 56);
   }
   else
   {
-    v23 = 0LL;
-    v24 = 0;
+    v22 = 0LL;
+    v23 = 0;
   }
-  v32 = v13;
-  v20 = 127;
-  v26 = a6;
-  v27 = a7;
-  v34 = v12;
-  v25 = a2;
-  v30 = a3;
-  v31 = a4;
-  v29 = 17;
-  v33 = v14;
-  EQoSPolicyFindExactMatch((__int64)&v20, (__int64)&v18);
-  if ( !*((_QWORD *)&v18 + 1) )
+  v31 = v13;
+  v19 = 127;
+  v25 = a6;
+  v26 = a7;
+  v33 = v12;
+  v24 = a2;
+  v29 = a3;
+  v30 = a4;
+  v28 = 17;
+  v32 = v14;
+  EQoSPolicyFindExactMatch((__int64)&v19, (__int64)&v17);
+  if ( !*((_QWORD *)&v17 + 1) )
   {
     return 0LL;
   }
-  EQoSDereferenceQoSProfile(*((__int64 *)&v18 + 1), v16);
-  return v19;
+  EQoSDereferenceQoSProfile(*((__int64 *)&v17 + 1));
+  return v18;
 }

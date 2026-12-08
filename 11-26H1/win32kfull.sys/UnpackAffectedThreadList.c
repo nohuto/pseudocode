@@ -8,34 +8,30 @@
  *     <none>
  */
 
-__int64 __fastcall UnpackAffectedThreadList(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall UnpackAffectedThreadList(__int64 a1, __int64 a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  _QWORD *v6; // rdi
-  __int64 v7; // r8
-  __int64 v8; // r9
-  _QWORD *v9; // rbx
-  void *v10; // rcx
-  _QWORD *v11; // rax
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  _QWORD *v4; // rdi
+  _QWORD *v5; // rbx
+  void *v6; // rcx
+  _QWORD *v7; // rax
+  __int64 v8; // rdx
+  __int64 v9; // rcx
   __int64 result; // rax
 
-  v6 = (_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 17920);
-  v9 = (_QWORD *)*v6;
-  while ( v9 && v9 != v6 )
+  v4 = (_QWORD *)(W32GetUserSessionState(a1, a2) + 17920);
+  v5 = (_QWORD *)*v4;
+  while ( v5 && v5 != v4 )
   {
-    v10 = v9;
-    v9 = (_QWORD *)v9[189];
-    Win32FreePool(v10);
+    v6 = v5;
+    v5 = (_QWORD *)v5[189];
+    Win32FreePool(v6);
   }
-  v11 = (_QWORD *)(W32GetUserSessionState(v5, v4, v7, v8) + 17920);
-  v11[1] = v11;
-  *v11 = v11;
-  result = W32GetUserSessionState(v13, v12, v14, v15);
+  v7 = (_QWORD *)(W32GetUserSessionState(v3, v2) + 17920);
+  v7[1] = v7;
+  *v7 = v7;
+  result = W32GetUserSessionState(v9, v8);
   *(_DWORD *)(result + 17936) = 0;
   return result;
 }

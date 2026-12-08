@@ -53,36 +53,35 @@ __int64 __fastcall CmpRefreshHive(__int64 a1)
   __int64 *v10; // r15
   int v11; // eax
   unsigned int v12; // r9d
-  __int64 v13; // r8
-  ULONG_PTR v14; // rdx
+  ULONG_PTR v13; // rdx
   unsigned __int64 CellFlat; // rax
-  unsigned __int64 v16; // r14
-  ULONG_PTR v17; // rdx
+  unsigned __int64 v15; // r14
+  ULONG_PTR v16; // rdx
   unsigned __int64 CellPaged; // rax
-  unsigned __int64 v19; // r15
-  int v20; // eax
-  __int64 v22; // [rsp+60h] [rbp-39h] BYREF
+  unsigned __int64 v18; // r15
+  int v19; // eax
+  __int64 v21; // [rsp+60h] [rbp-39h] BYREF
   struct _PRIVILEGE_SET *Pool; // [rsp+68h] [rbp-31h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+70h] [rbp-29h] BYREF
-  __int128 v25; // [rsp+80h] [rbp-19h] BYREF
-  _OWORD v26[6]; // [rsp+90h] [rbp-9h] BYREF
-  BOOLEAN v27; // [rsp+108h] [rbp+6Fh]
+  __int128 v24; // [rsp+80h] [rbp-19h] BYREF
+  _OWORD v25[6]; // [rsp+90h] [rbp-9h] BYREF
+  BOOLEAN v26; // [rsp+108h] [rbp+6Fh]
   BOOLEAN UnloadRundown; // [rsp+110h] [rbp+77h]
-  __int64 v29; // [rsp+118h] [rbp+7Fh] BYREF
+  __int64 v28; // [rsp+118h] [rbp+7Fh] BYREF
 
   v1 = 0LL;
-  v27 = 0;
-  v29 = 0xFFFFFFFFLL;
-  memset(v26, 0, 32);
+  v26 = 0;
+  v28 = 0xFFFFFFFFLL;
+  memset(v25, 0, 32);
   v3 = 0;
   v4 = 0;
   BugCheckParameter3[0] = 0LL;
-  v25 = 0LL;
+  v24 = 0LL;
   Pool = 0LL;
-  HvpGetBinContextInitialize((_WORD *)&v29 + 2);
-  v22 = 0xFFFFFFFFLL;
-  HvpGetBinContextInitialize((_WORD *)&v22 + 2);
-  CmpInitializeDelayDerefContext(&v25);
+  HvpGetBinContextInitialize((_WORD *)&v28 + 2);
+  v21 = 0xFFFFFFFFLL;
+  HvpGetBinContextInitialize((_WORD *)&v21 + 2);
+  CmpInitializeDelayDerefContext(&v24);
   v5 = *(_QWORD *)(a1 + 8);
   v6 = *(_QWORD *)(v5 + 32);
   UnloadRundown = CmpAcquireHiveLoadUnloadRundown();
@@ -91,8 +90,8 @@ __int64 __fastcall CmpRefreshHive(__int64 a1)
     Hive = -1073741431;
     goto LABEL_66;
   }
-  v27 = ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(v6 + 1640));
-  if ( !v27 )
+  v26 = ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(v6 + 1640));
+  if ( !v26 )
   {
     Hive = -1073740763;
     goto LABEL_66;
@@ -185,35 +184,33 @@ LABEL_29:
     Hive = -1073741670;
     goto LABEL_66;
   }
-  memset((char *)v26 + 8, 0, 24);
-  *(_QWORD *)&v26[0] = *(_QWORD *)(v6 + 1544);
+  memset((char *)v25 + 8, 0, 24);
+  *(_QWORD *)&v25[0] = *(_QWORD *)(v6 + 1544);
   v11 = *(_DWORD *)(v6 + 168);
   if ( v11 )
   {
     if ( v11 == 1 )
     {
       v12 = 1;
-      *((_QWORD *)&v26[0] + 1) = *(_QWORD *)(v6 + 1552);
+      *((_QWORD *)&v25[0] + 1) = *(_QWORD *)(v6 + 1552);
     }
     else
     {
       v12 = 2;
-      *(_OWORD *)((char *)v26 + 8) = *(_OWORD *)(v6 + 1576);
+      *(_OWORD *)((char *)v25 + 8) = *(_OWORD *)(v6 + 1576);
     }
   }
   else
   {
     v12 = 0;
   }
-  v13 = *(unsigned int *)(v6 + 160);
-  LODWORD(v13) = v13 & 0xFFFEFFFF;
   Hive = CmpCreateHive(
            BugCheckParameter3,
            2u,
-           v13,
+           *(_DWORD *)(v6 + 160) & 0xFFFEFFFF,
            v12,
            0LL,
-           (__int64)v26,
+           (__int64)v25,
            0LL,
            (*(_DWORD *)(v6 + 4112) & 0x10000) != 0 ? 18415650 : 18415682,
            0LL,
@@ -249,28 +246,28 @@ LABEL_44:
       }
       if ( !*(_DWORD *)(v6 + 2920) )
       {
-        v14 = *(unsigned int *)(*(_QWORD *)(BugCheckParameter3[0] + 64) + 36LL);
-        if ( (_DWORD)v14 == *(_DWORD *)(*(_QWORD *)(v6 + 64) + 36LL) )
+        v13 = *(unsigned int *)(*(_QWORD *)(BugCheckParameter3[0] + 64) + 36LL);
+        if ( (_DWORD)v13 == *(_DWORD *)(*(_QWORD *)(v6 + 64) + 36LL) )
         {
           if ( (*(_BYTE *)(BugCheckParameter3[0] + 140) & 1) != 0 )
           {
-            CellFlat = HvpGetCellFlat(BugCheckParameter3[0], v14, &v22);
+            CellFlat = HvpGetCellFlat(BugCheckParameter3[0], v13, &v21);
           }
           else
           {
-            CellFlat = HvpGetCellPaged(BugCheckParameter3[0], v14, (__int64)&v22);
+            CellFlat = HvpGetCellPaged(BugCheckParameter3[0], v13, (__int64)&v21);
           }
-          v16 = CellFlat;
-          v17 = *(unsigned int *)(*(_QWORD *)(v6 + 64) + 36LL);
+          v15 = CellFlat;
+          v16 = *(unsigned int *)(*(_QWORD *)(v6 + 64) + 36LL);
           if ( (*(_BYTE *)(v6 + 140) & 1) != 0 )
           {
-            CellPaged = HvpGetCellFlat(v6, v17, &v29);
+            CellPaged = HvpGetCellFlat(v6, v16, &v28);
           }
           else
           {
-            CellPaged = HvpGetCellPaged(v6, v17, (__int64)&v29);
+            CellPaged = HvpGetCellPaged(v6, v16, (__int64)&v28);
           }
-          v19 = CellPaged;
+          v18 = CellPaged;
           Hive = HvpMarkCellDirty(
                    BugCheckParameter3[0],
                    *(unsigned int *)(*(_QWORD *)(BugCheckParameter3[0] + 64) + 36LL),
@@ -278,60 +275,60 @@ LABEL_44:
                    0);
           if ( Hive < 0 )
           {
-            if ( v19 )
+            if ( v18 )
             {
               if ( (*(_BYTE *)(v6 + 140) & 1) != 0 )
               {
-                HvpReleaseCellFlat(v6, (__int64)&v29);
+                HvpReleaseCellFlat(v6, (__int64)&v28);
               }
               else
               {
-                HvpReleaseCellPaged(v6, (unsigned int *)&v29);
+                HvpReleaseCellPaged(v6, (unsigned int *)&v28);
               }
             }
-            if ( v16 )
+            if ( v15 )
             {
               if ( (*(_BYTE *)(BugCheckParameter3[0] + 140) & 1) != 0 )
               {
-                HvpReleaseCellFlat(BugCheckParameter3[0], (__int64)&v22);
+                HvpReleaseCellFlat(BugCheckParameter3[0], (__int64)&v21);
               }
               else
               {
-                HvpReleaseCellPaged(BugCheckParameter3[0], (unsigned int *)&v22);
+                HvpReleaseCellPaged(BugCheckParameter3[0], (unsigned int *)&v21);
               }
             }
           }
           else
           {
-            v20 = *(_DWORD *)(v19 + 16);
-            *(_WORD *)(v16 + 2) |= 0xCu;
-            *(_DWORD *)(v16 + 16) = v20;
+            v19 = *(_DWORD *)(v18 + 16);
+            *(_WORD *)(v15 + 2) |= 0xCu;
+            *(_DWORD *)(v15 + 16) = v19;
             if ( (*(_BYTE *)(v6 + 140) & 1) != 0 )
             {
-              HvpReleaseCellFlat(v6, (__int64)&v29);
+              HvpReleaseCellFlat(v6, (__int64)&v28);
             }
             else
             {
-              HvpReleaseCellPaged(v6, (unsigned int *)&v29);
+              HvpReleaseCellPaged(v6, (unsigned int *)&v28);
             }
             if ( (*(_BYTE *)(BugCheckParameter3[0] + 140) & 1) != 0 )
             {
-              HvpReleaseCellFlat(BugCheckParameter3[0], (__int64)&v22);
+              HvpReleaseCellFlat(BugCheckParameter3[0], (__int64)&v21);
             }
             else
             {
-              HvpReleaseCellPaged(BugCheckParameter3[0], (unsigned int *)&v22);
+              HvpReleaseCellPaged(BugCheckParameter3[0], (unsigned int *)&v21);
             }
             CmpCleanUpKCBCacheTable(v6);
             CmpSearchKeyControlBlockTreeEx(
               (__int64 (__fastcall *)(ULONG_PTR, ULONG_PTR, __int64, __int64))CmpRefreshWorkerRoutine,
               v6,
-              (__int64)&v25,
+              (__int64)&v24,
               0LL,
               1);
-            CmpFlushNotifiesOnKeyBodyList(v5, 0LL, (__int64)&v25, 1);
+            CmpFlushNotifiesOnKeyBodyList(v5, 0LL, (__int64)&v24, 1);
             CmpSwapHiveStorage(v6, BugCheckParameter3[0]);
-            CmpRebuildKcbCache(v5, (__int64)&v25);
+            CmpRebuildKcbCache(v5, (__int64)&v24);
             ++*(_DWORD *)(v6 + 212);
             Hive = 0;
           }
@@ -345,7 +342,7 @@ LABEL_44:
     goto LABEL_65;
   }
 LABEL_66:
-  CmpDrainDelayDerefContext(&v25, 0);
+  CmpDrainDelayDerefContext(&v24, 0);
   if ( v4 )
   {
     CmpUnlockRegistry();
@@ -354,7 +351,7 @@ LABEL_66:
   {
     CmpFinishBeingActiveFlusherAndReconciler(v6);
   }
-  if ( v27 )
+  if ( v26 )
   {
     ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(v6 + 1640));
   }

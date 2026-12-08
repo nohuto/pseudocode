@@ -13,8 +13,6 @@ void __fastcall UdpConnectRedirectCallbackContinue(PVOID P, int a2)
   unsigned int v2; // eax
   __int64 v4; // rdi
   void *v5; // rcx
-  __int64 v6; // rdx
-  __int64 v7; // r8
 
   v2 = a2;
   if ( a2 >= 0 )
@@ -35,7 +33,7 @@ void __fastcall UdpConnectRedirectCallbackContinue(PVOID P, int a2)
     else
     {
       *(_QWORD *)(v4 + 200) = 0LL;
-      UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v4 + 200), v6, v7);
+      UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v4 + 200));
     }
   }
   v5 = (void *)*((_QWORD *)P + 2);

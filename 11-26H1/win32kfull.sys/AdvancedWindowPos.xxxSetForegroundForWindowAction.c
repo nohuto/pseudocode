@@ -11,52 +11,46 @@
 void __fastcall AdvancedWindowPos::xxxSetForegroundForWindowAction(
         AdvancedWindowPos *this,
         struct tagWND *a2,
-        struct AdvancedWindowPos::WindowAction *a3,
-        __int64 a4)
+        struct AdvancedWindowPos::WindowAction *a3)
 {
-  AdvancedWindowPos *v5; // rbx
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  char v9; // si
-  char v10; // bl
+  AdvancedWindowPos *v4; // rbx
+  __int64 v5; // rdx
+  char v6; // si
+  char v7; // bl
   __int64 UserSessionState; // rax
-  char v12; // si
-  char v13; // r12
-  __int64 v14; // rbx
-  __int64 v15; // rax
-  int v16; // edx
-  __int64 v17; // r8
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  char v21; // bl
-  __int64 v22; // rax
-  char v24; // [rsp+90h] [rbp+18h]
+  char v9; // si
+  char v10; // r12
+  __int64 v11; // rbx
+  __int64 v12; // rax
+  int v13; // edx
+  __int64 v14; // r8
+  __int64 v15; // rdx
+  char v16; // bl
+  __int64 v17; // rax
+  char v19; // [rsp+90h] [rbp+18h]
 
-  v5 = this;
-  v7 = *(_QWORD *)(W32GetUserSessionState(this, a2, a3, a4) + 20056);
-  if ( v7 == *(_QWORD *)(*((_QWORD *)v5 + 2) + 464LL) )
+  v4 = this;
+  if ( *(_QWORD *)(W32GetUserSessionState(this, a2) + 20056) == *(_QWORD *)(*((_QWORD *)this + 2) + 464LL) )
   {
-    v9 = 1;
+    v6 = 1;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-      || (v10 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v7 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v10 = 0;
+      v7 = 0;
     }
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
       || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
     {
-      v9 = 0;
+      v6 = 0;
     }
-    if ( v10 || v9 )
+    if ( v7 || v6 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v6, v7, v8);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v10,
-        v9,
+        v7,
+        v6,
         *(void **)(UserSessionState + 70528),
         5u,
         4u,
@@ -66,54 +60,54 @@ void __fastcall AdvancedWindowPos::xxxSetForegroundForWindowAction(
   }
   else
   {
-    v12 = 1;
+    v9 = 1;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-      || (v13 = 1, WPP_GLOBAL_Control->Level < 4u) )
+      || (v10 = 1, WPP_GLOBAL_Control->Level < 4u) )
     {
-      v13 = 0;
+      v10 = 0;
     }
-    v24 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v13 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v19 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v14 = *(_QWORD *)v5;
-      v15 = W32GetUserSessionState(WPP_GLOBAL_Control, v6, v7, v8);
+      v11 = *(_QWORD *)v4;
+      v12 = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
-        v13,
-        v24,
-        *(void **)(v15 + 70528),
+        v10,
+        v19,
+        *(void **)(v12 + 70528),
         4u,
         4u,
         0x6Du,
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids,
-        v14);
-      v5 = this;
+        v11);
+      v4 = this;
     }
-    v16 = *((_DWORD *)a2 + 1);
-    v17 = (*(_BYTE *)a2 & 8) != 0 || (v16 & 4) != 0 ? 4 : 0;
-    LODWORD(v17) = v17 | 0x100;
-    if ( (v16 & 0x2000) == 0 )
+    v13 = *((_DWORD *)a2 + 1);
+    v14 = (*(_BYTE *)a2 & 8) != 0 || (v13 & 4) != 0 ? 4 : 0;
+    LODWORD(v14) = v14 | 0x100;
+    if ( (v13 & 0x2000) == 0 )
     {
-      v17 = (*(_BYTE *)a2 & 8) != 0 || (v16 & 4) != 0 ? 4 : 0;
+      v14 = (*(_BYTE *)a2 & 8) != 0 || (v13 & 4) != 0 ? 4 : 0;
     }
-    if ( !(unsigned __int8)xxxSetForegroundWindowWithOptions(v5, 31LL, v17) )
+    if ( !(unsigned __int8)xxxSetForegroundWindowWithOptions(v4, 31LL, v14) )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
         || WPP_GLOBAL_Control->Level < 3u )
       {
-        v12 = 0;
+        v9 = 0;
       }
-      v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v12 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v16 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v22 = W32GetUserSessionState(WPP_GLOBAL_Control, v18, v19, v20);
+        v17 = W32GetUserSessionState(WPP_GLOBAL_Control, v15);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v12,
-          v21,
-          *(void **)(v22 + 70528),
+          v9,
+          v16,
+          *(void **)(v17 + 70528),
           3u,
           4u,
           0x6Eu,

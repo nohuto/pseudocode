@@ -17,7 +17,6 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::
         const wchar_t *a4,
         __int64 a5)
 {
-  __int64 v6; // rbx
   _QWORD *v9; // rcx
   __int64 v10; // rcx
   __int64 v11; // r8
@@ -26,13 +25,11 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::
   __int64 v14; // rax
   __int64 v15; // rcx
   __int64 v16; // rdx
-  __int64 v17; // r8
-  _QWORD *v18; // rdi
-  int v19; // [rsp+20h] [rbp-38h]
-  char v20[40]; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v21; // [rsp+60h] [rbp+8h] BYREF
+  _QWORD *v17; // rdi
+  int v18; // [rsp+20h] [rbp-38h]
+  char v19[40]; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v20; // [rsp+60h] [rbp+8h] BYREF
 
-  v6 = a3;
   v9 = (_QWORD *)*a1;
   if ( a1[1] )
   {
@@ -40,13 +37,12 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::
     {
       if ( std::wstring::compare(a4, (const wchar_t *)(a3 + 32)) < 0 )
       {
-        LOBYTE(v11) = 1;
         std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_at<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
           a1,
           a2,
-          v11,
-          (_QWORD *)v6,
-          v19,
+          1,
+          (_QWORD *)a3,
+          v18,
           a5);
         return a2;
       }
@@ -59,9 +55,9 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::
         std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_at<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
           a1,
           a2,
-          0LL,
+          0,
           *(_QWORD **)(*a1 + 16),
-          v19,
+          v18,
           a5);
         return a2;
       }
@@ -71,17 +67,17 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::
     {
       goto LABEL_26;
     }
-    v13 = v6;
-    if ( *(_BYTE *)(v6 + 25) )
+    v13 = a3;
+    if ( *(_BYTE *)(a3 + 25) )
     {
-      v13 = *(_QWORD *)(v6 + 16);
+      v13 = *(_QWORD *)(a3 + 16);
     }
-    else if ( *(_BYTE *)(*(_QWORD *)v6 + 25LL) )
+    else if ( *(_BYTE *)(*(_QWORD *)a3 + 25LL) )
     {
-      v14 = *(_QWORD *)(v6 + 8);
+      v14 = *(_QWORD *)(a3 + 8);
       if ( !*(_BYTE *)(v14 + 25) )
       {
-        v15 = v6;
+        v15 = a3;
         do
         {
           v16 = v14;
@@ -102,46 +98,45 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::
     }
     else
     {
-      v13 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Max(*(_QWORD *)v6);
+      v13 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Max(*(_QWORD *)a3);
     }
     if ( std::wstring::compare((const wchar_t *)(v13 + 32), a4) >= 0 )
     {
 LABEL_26:
-      if ( std::wstring::compare((const wchar_t *)(v6 + 32), a4) >= 0
-        || (v21 = v6,
-            std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>,std::_Iterator_base0>::operator++(&v21),
-            v18 = (_QWORD *)v21,
-            v21 != *a1)
-        && std::wstring::compare(a4, (const wchar_t *)(v21 + 32)) >= 0 )
+      if ( std::wstring::compare((const wchar_t *)(a3 + 32), a4) >= 0
+        || (v20 = a3,
+            std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>,std::_Iterator_base0>::operator++(&v20),
+            v17 = (_QWORD *)v20,
+            v20 != *a1)
+        && std::wstring::compare(a4, (const wchar_t *)(v20 + 32)) >= 0 )
       {
 LABEL_31:
         *a2 = *(_QWORD *)std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_nohint<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
                            a1,
-                           (__int64)v20,
+                           (__int64)v19,
                            v11,
                            a4,
                            a5);
         return a2;
       }
-      if ( *(_BYTE *)(*(_QWORD *)(v6 + 16) + 25LL) )
+      if ( *(_BYTE *)(*(_QWORD *)(a3 + 16) + 25LL) )
       {
         std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_at<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
           a1,
           a2,
-          0LL,
-          (_QWORD *)v6,
-          v19,
+          0,
+          (_QWORD *)a3,
+          v18,
           a5);
       }
       else
       {
-        LOBYTE(v11) = 1;
         std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_at<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
           a1,
           a2,
-          v11,
+          1,
+          v17,
           v18,
-          v19,
           a5);
       }
       return a2;
@@ -153,20 +148,19 @@ LABEL_31:
         std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_at<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
           a1,
           a2,
-          0LL,
+          0,
           (_QWORD *)v13,
-          v19,
+          v18,
           a5);
       }
       else
       {
-        LOBYTE(v17) = 1;
         std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_at<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
           a1,
           a2,
-          v17,
-          (_QWORD *)v6,
-          v19,
+          1,
+          (_QWORD *)a3,
+          v18,
           a5);
       }
       return a2;
@@ -176,13 +170,12 @@ LABEL_31:
   {
     try
     {
-      LOBYTE(a3) = 1;
       std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_at<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
         a1,
         a2,
-        a3,
+        1,
         v9,
-        v19,
+        v18,
         a5);
       result = a2;
     }

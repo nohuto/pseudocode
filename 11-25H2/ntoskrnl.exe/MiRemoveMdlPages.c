@@ -21,7 +21,7 @@ _DWORD *__fastcall MiRemoveMdlPages(char *P, __int64 a2)
   char *v7; // rdx
   _DWORD *v8; // rbx
   __int64 v9; // r12
-  __int64 v10; // r8
+  int v10; // r8d
   unsigned __int64 v11; // rbp
   __int64 v12; // rsi
   __int64 v13; // rcx
@@ -46,13 +46,13 @@ _DWORD *__fastcall MiRemoveMdlPages(char *P, __int64 a2)
   v21 = v7;
   if ( (v6 & 0x60) == 0 || *(_QWORD *)(v4 + 24) < 0x200uLL )
   {
-    MiSortMdlFrames((__int64)P, (__int64)v7);
+    MiSortMdlFrames((__int64)P);
     v7 = v21;
   }
   v8 = 0LL;
   v9 = -1LL;
   v26 = 0;
-  v10 = 0LL;
+  v10 = 0;
   v25 = (*(_DWORD *)(v4 + 56) >> 15) & 0x10 | 0x500000;
   v11 = 0LL;
   v12 = 0LL;
@@ -68,7 +68,7 @@ _DWORD *__fastcall MiRemoveMdlPages(char *P, __int64 a2)
       {
         if ( v11 )
         {
-          if ( (int)v10 < 0 || (v26 = MiRemovePhysicalMemory(v16, v11, v15), v10 = (unsigned int)v26, v26 < 0) )
+          if ( v10 < 0 || (v26 = MiRemovePhysicalMemory(v16, v11, v15), v10 = v26, v26 < 0) )
           {
             v17 = 48 * v16 - 0x220000000000LL;
             v18 = v11;
@@ -82,7 +82,7 @@ _DWORD *__fastcall MiRemoveMdlPages(char *P, __int64 a2)
             while ( v18 );
             v15 = v25;
             MiFreeContiguousPages(v16, v11, 32);
-            v10 = (unsigned int)v26;
+            v10 = v26;
             v12 += v11;
           }
           v7 = v21;
@@ -112,7 +112,7 @@ _DWORD *__fastcall MiRemoveMdlPages(char *P, __int64 a2)
       return v8;
     }
 LABEL_24:
-    MiRemovePhysicalMemoryBatchComplete(-(__int64)v3, (__int64)v7, v10);
+    MiRemovePhysicalMemoryBatchComplete();
     return v5;
   }
   if ( v12 != v3 )

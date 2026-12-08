@@ -36,12 +36,10 @@ __int64 __fastcall CmCompleteRegistryInitialization(__int16 a1)
   __int64 v7; // rdx
   __int64 v8; // rcx
   __int64 v9; // r8
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // rcx
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  struct _KLOCK_ENTRIES *v15; // r9
+  __int64 v10; // rcx
+  __int64 v11; // rdx
+  __int64 v12; // r8
+  struct _KLOCK_ENTRIES *v13; // r9
   _KEVENT Event; // [rsp+30h] [rbp-28h] BYREF
   HANDLE Handle; // [rsp+68h] [rbp+10h] BYREF
 
@@ -88,7 +86,7 @@ __int64 __fastcall CmCompleteRegistryInitialization(__int16 a1)
     PsBootPhaseComplete(v8, v7, v9);
   }
   RtlLockBootStatusData(0LL);
-  PnpBootPhaseComplete(v11, v10);
+  PnpBootPhaseComplete();
   PoInitHiberServices();
   PoClearTransitionMarker();
   PopAcquireRwLockExclusive((struct _KTHREAD *)&PopThermalStateTransitionContext);
@@ -96,9 +94,9 @@ __int64 __fastcall CmCompleteRegistryInitialization(__int16 a1)
   PopReleaseRwLock((signed __int64 *)&PopThermalStateTransitionContext);
   PopQueueWorkItem((__int64)&PopThermalStateTransitionWorkItem, DelayedWorkQueue);
   PopCancelIgnoreBatteryStatusChange();
-  v12 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 128);
-  *(_QWORD *)(v12 + 8) = 1LL;
-  ExNotifyPlatformBinaryExecuted(v12, v13, v14, v15);
+  v10 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 128);
+  *(_QWORD *)(v10 + 8) = 1LL;
+  ExNotifyPlatformBinaryExecuted(v10, v11, v12, v13);
   byte_140E68240 = 1;
   if ( a1 != 1 )
   {

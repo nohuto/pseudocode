@@ -19,7 +19,7 @@ void __fastcall PfpPrefetchSharedConflictNotifyEnd(volatile signed __int64 *a1, 
     {
       v4 = &PfGlobals;
     }
-    KeAbPreAcquire((__int64)v4, a2, 0LL);
+    KeAbPreAcquire((__int64)v4, a2);
     KeAbPostReleaseEx((ULONG_PTR)v4, a2);
   }
   if ( a1 )

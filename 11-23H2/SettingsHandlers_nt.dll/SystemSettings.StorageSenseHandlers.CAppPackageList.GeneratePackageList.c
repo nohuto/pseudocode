@@ -27,23 +27,21 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CAppPackageList::Genera
   int v10; // ebx
   __int64 *v11; // r15
   void *v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // rsi
-  int v16; // eax
-  __int64 v18; // [rsp+40h] [rbp+8h] BYREF
-  void *v19; // [rsp+58h] [rbp+20h] BYREF
+  __int64 v13; // rsi
+  int v14; // eax
+  __int64 v16; // [rsp+40h] [rbp+8h] BYREF
+  void *v17; // [rsp+58h] [rbp+20h] BYREF
 
   *((_DWORD *)this + 14) = a2;
   v5 = (__int64 *)((char *)this + 72);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 9);
   *v5 = 0LL;
   Microsoft::WRL::Details::Make<Windows::Foundation::Collections::Internal::HashMap<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *> const &,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *> const &,Windows::Foundation::Collections::Internal::HashMap<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>::permission>(
-    &v18,
+    &v16,
     v6,
     v7);
-  v8 = v18;
-  if ( !v18 )
+  v8 = v16;
+  if ( !v16 )
   {
     goto LABEL_5;
   }
@@ -59,10 +57,10 @@ LABEL_5:
   *(_QWORD *)(v8 + 144) = v9;
   *(_BYTE *)(v8 + 152) = 1;
   v10 = 0;
-  v18 = 0LL;
+  v16 = 0LL;
   *v5 = v8;
 LABEL_6:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
   if ( v10 < 0 )
   {
     goto LABEL_22;
@@ -71,30 +69,27 @@ LABEL_6:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 10);
   *((_QWORD *)this + 10) = 0LL;
   v10 = 0;
-  v18 = 0LL;
+  v16 = 0LL;
   v12 = operator new(104LL, (const struct std::nothrow_t *)&std::nothrow);
-  v19 = v12;
-  v15 = 0LL;
+  v17 = v12;
+  v13 = 0LL;
   if ( v12 )
   {
-    v15 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::IPackageInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IPackageInfo *>>::Vector<SystemSettings::DataModel::IPackageInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IPackageInfo *>>(
-            (__int64)v12,
-            v13,
-            v14);
-    v18 = v15;
-    v19 = 0LL;
+    v13 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::IPackageInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IPackageInfo *>>::Vector<SystemSettings::DataModel::IPackageInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IPackageInfo *>>((__int64)v12);
+    v16 = v13;
+    v17 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v19);
-  if ( v15 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v17);
+  if ( v13 )
   {
-    v18 = 0LL;
-    *v11 = v15;
+    v16 = 0LL;
+    *v11 = v13;
   }
   else
   {
     v10 = -2147024882;
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
   if ( v10 < 0 )
   {
     goto LABEL_22;
@@ -110,11 +105,11 @@ LABEL_6:
       goto LABEL_22;
     }
   }
-  v16 = (*((_BYTE *)this + 56) & 2) != 0
+  v14 = (*((_BYTE *)this + 56) & 2) != 0
       ? SystemSettings::StorageSenseHandlers::CAppPackageList::_EnumerateAppsByExtensionList(this)
       : SystemSettings::StorageSenseHandlers::CAppPackageList::_EnumerateAppsByShellFolder(this);
-  v10 = v16;
-  if ( v16 < 0 )
+  v10 = v14;
+  if ( v14 < 0 )
   {
     goto LABEL_22;
   }

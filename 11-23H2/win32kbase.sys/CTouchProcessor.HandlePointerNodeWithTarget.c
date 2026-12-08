@@ -26,42 +26,40 @@
 __int64 __fastcall CTouchProcessor::HandlePointerNodeWithTarget(
         struct _KTHREAD **a1,
         CPointerInfoNode *a2,
-        unsigned int a3,
+        int a3,
         __int64 a4)
 {
   struct tagTHREADINFO *v4; // rdi
-  __int64 v9; // r8
-  __int64 v10; // r9
-  unsigned int v11; // r14d
-  int v12; // edx
-  int v13; // edx
-  int v14; // r8d
-  CTouchProcessor *v15; // rcx
-  __int64 v17; // rdx
-  struct tagPOINT v18; // rax
-  unsigned __int16 v19; // dx
-  struct tagPOINT v20; // [rsp+30h] [rbp-59h] BYREF
-  struct CInputDest *v21; // [rsp+38h] [rbp-51h] BYREF
-  _BYTE v22[40]; // [rsp+40h] [rbp-49h] BYREF
-  CInpLockGuard *v23; // [rsp+68h] [rbp-21h]
-  _BYTE v24[112]; // [rsp+70h] [rbp-19h] BYREF
-  struct tagPOINT v26; // [rsp+108h] [rbp+7Fh] BYREF
+  int v9; // r14d
+  int v10; // edx
+  int v11; // edx
+  int v12; // r8d
+  CTouchProcessor *v13; // rcx
+  __int64 v15; // rdx
+  struct tagPOINT v16; // rax
+  unsigned __int16 v17; // dx
+  struct tagPOINT v18; // [rsp+30h] [rbp-59h] BYREF
+  struct CInputDest *v19; // [rsp+38h] [rbp-51h] BYREF
+  _BYTE v20[40]; // [rsp+40h] [rbp-49h] BYREF
+  CInpLockGuard *v21; // [rsp+68h] [rbp-21h]
+  _BYTE v22[112]; // [rsp+70h] [rbp-19h] BYREF
+  struct tagPOINT v24; // [rsp+108h] [rbp+7Fh] BYREF
 
   v4 = gptiCurrent;
   if ( !(unsigned int)CPointerInfoNode::IsTargetSetForRetrieval((CPointerInfoNode *)a4, gptiCurrent) )
   {
-    v26.x = 0x20000;
+    v24.x = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12380);
   }
-  if ( (*((_DWORD *)v4 + 320) & 0x2000) != 0 || (v11 = 0, (*((_DWORD *)v4 + 321) & 0x40) != 0) )
+  if ( (*((_DWORD *)v4 + 320) & 0x2000) != 0 || (v9 = 0, (*((_DWORD *)v4 + 321) & 0x40) != 0) )
   {
-    v11 = 1;
+    v9 = 1;
   }
-  v26.x = CPointerInfoNode::IsMessageDelegated(a2, a3, v9, v10);
+  v24.x = CPointerInfoNode::IsMessageDelegated(a2, a3);
   CTouchProcessor::HandleMTNodeTargetWindow(a1, (struct CPointerInfoNode *)a4);
-  v12 = *(_DWORD *)(a4 + 4);
-  if ( (v12 & 0x200) == 0
-    || (v12 & 0x800) != 0
+  v10 = *(_DWORD *)(a4 + 4);
+  if ( (v10 & 0x200) == 0
+    || (v10 & 0x800) != 0
     || *(_DWORD *)(a4 + 168) != 2
     || CInputDest::GetThreadInfo((CInputDest *)(a4 + 352)) != v4 )
   {
@@ -69,42 +67,42 @@ __int64 __fastcall CTouchProcessor::HandlePointerNodeWithTarget(
   }
   if ( (*(_DWORD *)(a4 + 180) & 0x10000) == 0 )
   {
-    v19 = *(_WORD *)(a4 + 172);
-    v26 = 0LL;
-    CTouchProcessor::GetPointerOffset(a1, v19, &v26);
-    v18 = v26;
+    v17 = *(_WORD *)(a4 + 172);
+    v24 = 0LL;
+    CTouchProcessor::GetPointerOffset(a1, v17, &v24);
+    v16 = v24;
     goto LABEL_19;
   }
-  *(_DWORD *)(a4 + 4) = v14 | v13;
+  *(_DWORD *)(a4 + 4) = v12 | v11;
   if ( !CInputDest::IsIndependentInputWindow((CInputDest *)(a4 + 352)) )
   {
-    v20 = 0LL;
-    CThreadLockInputDest::CThreadLockInputDest((CThreadLockInputDest *)v24, (struct CInputDest *)(a4 + 352));
+    v18 = 0LL;
+    CThreadLockInputDest::CThreadLockInputDest((CThreadLockInputDest *)v22, (struct CInputDest *)(a4 + 352));
     CInpUnlockGuardExclusive::CInpUnlockGuardExclusive(
-      (CInpUnlockGuardExclusive *)v22,
+      (CInpUnlockGuardExclusive *)v20,
       (struct CInpLockGuard *)(a1 + 4),
       0LL);
-    ApiSetPerformTargetingWithinPwnd(a4 + 352, a4 + 160, (__int64)&v20);
-    CInpLockGuard::LockExclusive((PERESOURCE *)v23);
-    CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((CRefUnRefPointerMsgId *)v22);
-    CThreadLockInputDest::~CThreadLockInputDest((CThreadLockInputDest *)v24);
-    if ( !CTouchProcessor::GetQueueForCurrentNode(a1, v4, v11, a3, v26.x, a2) )
+    ApiSetPerformTargetingWithinPwnd(a4 + 352, a4 + 160, (__int64)&v18);
+    CInpLockGuard::LockExclusive((PERESOURCE *)v21);
+    CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((CRefUnRefPointerMsgId *)v20);
+    CThreadLockInputDest::~CThreadLockInputDest((CThreadLockInputDest *)v22);
+    if ( !CTouchProcessor::GetQueueForCurrentNode(a1, v4, v9, a3, v24.x, a2) )
     {
       return 1LL;
     }
-    if ( !(unsigned int)CTouchProcessor::RevalidateFrameProcessing(v15, v4, v11, (const struct CPointerInfoNode *)a4, 1) )
+    if ( !(unsigned int)CTouchProcessor::RevalidateFrameProcessing(v13, v4, v9, (const struct CPointerInfoNode *)a4, 1) )
     {
       return 2LL;
     }
-    v17 = *(_QWORD *)(a4 + 16);
-    v21 = 0LL;
-    CTouchProcessor::RecheckPointerCapture((CTouchProcessor *)a1, v17, v11, &v21, (int *)&v26);
-    if ( (unsigned int)ApiSetValidatePointerOffset(*(_QWORD *)(a4 + 200), a4 + 160, *(_QWORD *)&v20, (__int64)&v20) )
+    v15 = *(_QWORD *)(a4 + 16);
+    v19 = 0LL;
+    CTouchProcessor::RecheckPointerCapture((CTouchProcessor *)a1, v15, v9, &v19, (int *)&v24);
+    if ( (unsigned int)ApiSetValidatePointerOffset(*(_QWORD *)(a4 + 200), a4 + 160, *(_QWORD *)&v18, (__int64)&v18) )
     {
-      CTouchProcessor::SetPointerOffset(a1, *(_WORD *)(a4 + 172), &v20);
-      v18 = v20;
+      CTouchProcessor::SetPointerOffset(a1, *(_WORD *)(a4 + 172), &v18);
+      v16 = v18;
 LABEL_19:
-      *(struct tagPOINT *)(a4 + 148) = v18;
+      *(struct tagPOINT *)(a4 + 148) = v16;
     }
   }
   return 0LL;

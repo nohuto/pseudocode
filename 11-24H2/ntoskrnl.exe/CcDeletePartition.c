@@ -29,15 +29,14 @@ void __fastcall CcDeletePartition(char *P)
   void *v2; // rbp
   void *v3; // rcx
   KIRQL v4; // al
-  __int64 v5; // rdx
-  void *v6; // rcx
-  _QWORD **v7; // rsi
-  _QWORD *v8; // rbx
-  _QWORD *v9; // rax
-  __int64 v10; // rbx
-  _QWORD **v11; // rbx
-  _QWORD *v12; // rcx
-  _QWORD *v13; // rax
+  void *v5; // rcx
+  _QWORD **v6; // rsi
+  _QWORD *v7; // rbx
+  _QWORD *v8; // rax
+  __int64 v9; // rbx
+  _QWORD **v10; // rbx
+  _QWORD *v11; // rcx
+  _QWORD *v12; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -82,64 +81,64 @@ void __fastcall CcDeletePartition(char *P)
       }
     }
   }
-  v6 = (void *)*((_QWORD *)P + 142);
-  if ( v6 )
+  v5 = (void *)*((_QWORD *)P + 142);
+  if ( v5 )
   {
-    ExFreePoolWithTag(v6, 'pTcC');
+    ExFreePoolWithTag(v5, 'pTcC');
     *((_QWORD *)P + 142) = 0LL;
   }
-  CcUninitializePartitionVacbs((__int64)P, v5);
+  CcUninitializePartitionVacbs((__int64)P);
   if ( !CcEnablePerVolumeLazyWriter )
   {
     CcForEachNumaNode((__int64)CcUnInitializeAsyncReadForNodeHelper, (__int64)P, 0LL, 0LL);
   }
-  v7 = (_QWORD **)(P + 16);
+  v6 = (_QWORD **)(P + 16);
   while ( 1 )
   {
-    v8 = *v7;
-    if ( *v7 == v7 )
+    v7 = *v6;
+    if ( *v6 == v6 )
     {
       break;
     }
-    if ( (_QWORD **)v8[1] != v7 || (v9 = (_QWORD *)*v8, *(_QWORD **)(*v8 + 8LL) != v8) )
+    if ( (_QWORD **)v7[1] != v6 || (v8 = (_QWORD *)*v7, *(_QWORD **)(*v7 + 8LL) != v7) )
     {
 LABEL_31:
       __fastfail(3u);
     }
-    *v7 = v9;
-    v10 = (__int64)(v8 - 4);
-    v9[1] = v7;
-    CcDeleteNumaNode(v10);
+    *v6 = v8;
+    v9 = (__int64)(v7 - 4);
+    v8[1] = v6;
+    CcDeleteNumaNode(v9);
     if ( v2 )
     {
-      v10 = (__int64)v2;
+      v9 = (__int64)v2;
     }
-    v2 = (void *)v10;
+    v2 = (void *)v9;
   }
   if ( v2 )
   {
     ExFreePoolWithTag(v2, 'uNcC');
   }
-  v11 = (_QWORD **)(P + 96);
+  v10 = (_QWORD **)(P + 96);
   while ( 1 )
   {
-    v12 = *v11;
-    if ( *v11 == v11 )
+    v11 = *v10;
+    if ( *v10 == v10 )
     {
       break;
     }
-    if ( (_QWORD **)v12[1] != v11 )
+    if ( (_QWORD **)v11[1] != v10 )
     {
       goto LABEL_31;
     }
-    v13 = (_QWORD *)*v12;
-    if ( *(_QWORD **)(*v12 + 8LL) != v12 )
+    v12 = (_QWORD *)*v11;
+    if ( *(_QWORD **)(*v11 + 8LL) != v11 )
     {
       goto LABEL_31;
     }
-    *v11 = v13;
-    v13[1] = v11;
-    ExFreePoolWithTag(v12, 'qWcC');
+    *v10 = v12;
+    v12[1] = v10;
+    ExFreePoolWithTag(v11, 'qWcC');
   }
   DbgPrintEx(0x7Fu, 2u, "CcDeletePartition: Partition Deleted=%p, PartitionObject=%p \n", P, *((const void **)P + 1));
   ExFreePoolWithTag(P, 'rPcC');

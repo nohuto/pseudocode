@@ -14,13 +14,9 @@ __int64 __fastcall GetMagnificationMonitorInputTransform(__int64 a1, __int64 a2)
   __int64 v5; // rdx
   __int64 v6; // rcx
   __int64 v7; // rdi
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rcx
-  _QWORD *v15; // rax
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  _QWORD *v11; // rax
 
   v4 = 0;
   v7 = *((_QWORD *)PtiCurrent() + 61);
@@ -30,26 +26,26 @@ __int64 __fastcall GetMagnificationMonitorInputTransform(__int64 a1, __int64 a2)
   }
   *(_OWORD *)(a2 + 8) = 0LL;
   *(_OWORD *)(a2 + 24) = 0LL;
-  AcquireMagInputLock(v6, v5, v8, v9);
-  v14 = *(unsigned int *)(v7 + 1808);
-  if ( (_DWORD)v14 )
+  AcquireMagInputLock(v6, v5);
+  v10 = *(unsigned int *)(v7 + 1808);
+  if ( (_DWORD)v10 )
   {
-    v15 = (_QWORD *)(v7 + 1816);
-    while ( *v15 != a1 )
+    v11 = (_QWORD *)(v7 + 1816);
+    while ( *v11 != a1 )
     {
       ++v4;
-      v15 += 7;
-      if ( v4 >= (unsigned int)v14 )
+      v11 += 7;
+      if ( v4 >= (unsigned int)v10 )
       {
         goto LABEL_9;
       }
     }
-    v14 = v4;
-    v11 = 56LL * v4;
-    *(_OWORD *)(a2 + 8) = *(_OWORD *)(v11 + v7 + 1824);
-    *(_OWORD *)(a2 + 24) = *(_OWORD *)(v11 + v7 + 1840);
+    v10 = v4;
+    v9 = 56LL * v4;
+    *(_OWORD *)(a2 + 8) = *(_OWORD *)(v9 + v7 + 1824);
+    *(_OWORD *)(a2 + 24) = *(_OWORD *)(v9 + v7 + 1840);
   }
 LABEL_9:
-  ReleaseMagInputLock(v14, v11, v12, v13);
+  ReleaseMagInputLock(v10, v9);
   return 1LL;
 }

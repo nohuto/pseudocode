@@ -21,7 +21,7 @@ char __fastcall CoCreateInstanceAsSystemTelemetry::ObjectHandlerMetrics<unsigned
   v4 = CoCreateInstanceAsSystemTaskServerLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x200000000000LL, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x200000000000LL);
     if ( (_BYTE)v4 )
     {
       v8 = *a2;

@@ -43,9 +43,9 @@ __int64 __fastcall MiPrepareToHotPatchImage(__int64 a1, unsigned int *a2, _BYTE 
   __int64 v18; // r8
   __int64 v19; // r9
   __int64 v20; // r8
-  __int64 v21; // rcx
-  unsigned int v22; // eax
-  unsigned int v23; // r12d
+  unsigned int v21; // eax
+  unsigned int v22; // r12d
+  int v23; // ecx
   unsigned int v24; // edx
   int v25; // eax
   __int64 v26; // rdx
@@ -111,7 +111,7 @@ __int64 __fastcall MiPrepareToHotPatchImage(__int64 a1, unsigned int *a2, _BYTE 
     v58 = 1;
   }
   v71 = v6;
-  CurrentProcessorColor = MmGetCurrentProcessorColor((unsigned int)((*(_DWORD *)(a1 + 32) & 0x3F000) != 0) + 2);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(256LL, v8, 1833068877LL, CurrentProcessorColor | 0x80000000);
   v10 = (PRTL_BITMAP *)(a1 + 48);
   v63 = (PRTL_BITMAP *)(a1 + 48);
@@ -133,7 +133,7 @@ __int64 __fastcall MiPrepareToHotPatchImage(__int64 a1, unsigned int *a2, _BYTE 
   *(_DWORD *)(a1 + 36) = 16 * *((_DWORD *)v3 + 4);
   if ( !v4 )
   {
-    v13 = MmGetCurrentProcessorColor(a1 + 36);
+    v13 = MmGetCurrentProcessorColor();
     v15 = ExAllocatePoolMm(64LL, v14, 1833068877LL, v13 | 0x80000000);
     *(_QWORD *)(a1 + 40) = v15;
     if ( v15 )
@@ -176,21 +176,21 @@ __int64 __fastcall MiPrepareToHotPatchImage(__int64 a1, unsigned int *a2, _BYTE 
   {
     return (unsigned int)v11;
   }
-  v22 = *v12;
+  v21 = *v12;
   if ( v57 )
   {
-    v23 = v22 + v57;
-    *v61 = 16 * (v22 + v57);
-    v21 = (v23 >> 9) + (((8 * (_WORD)v23) & 0xFFF) != 0LL);
-    LODWORD(StartingRunIndex) = 2 * v21;
+    v22 = v21 + v57;
+    *v61 = 16 * (v21 + v57);
+    v23 = (v22 >> 9) + (((8 * (_WORD)v22) & 0xFFF) != 0LL);
+    LODWORD(StartingRunIndex) = 2 * v23;
     v24 = *((_DWORD *)v3 + 5);
-    if ( 2 * (int)v21 > v24 )
+    if ( 2 * v23 > v24 )
     {
-      if ( (_DWORD)v21 << 13 > (unsigned int)dword_140E36934 )
+      if ( v23 << 13 > (unsigned int)dword_140E36934 )
       {
         return (unsigned int)-1073741671;
       }
-      v11 = MiCommitHotPatchTable(*(_QWORD *)a1, *(_QWORD *)(a1 + 24) + (v24 << 12), 2 * (_DWORD)v21 - v24);
+      v11 = MiCommitHotPatchTable(*(_QWORD *)a1, *(_QWORD *)(a1 + 24) + (v24 << 12), 2 * v23 - v24);
       if ( v11 < 0 )
       {
         return (unsigned int)v11;
@@ -200,13 +200,13 @@ __int64 __fastcall MiPrepareToHotPatchImage(__int64 a1, unsigned int *a2, _BYTE 
   }
   else
   {
-    v23 = *v12;
+    v22 = *v12;
   }
   if ( !v6 )
   {
-    if ( v23 > *v12 )
+    if ( v22 > *v12 )
     {
-      v25 = MmGetCurrentProcessorColor(v21);
+      v25 = MmGetCurrentProcessorColor();
       v27 = ExAllocatePoolMm(256LL, v26, 1213550664LL, v25 | 0x80000000);
       StartingRunIndex = v27;
       if ( !v27 )
@@ -222,12 +222,12 @@ __int64 __fastcall MiPrepareToHotPatchImage(__int64 a1, unsigned int *a2, _BYTE 
       }
       *((_QWORD *)v3 + 3) = v27;
     }
-    v29 = MmGetCurrentProcessorColor(v21);
+    v29 = MmGetCurrentProcessorColor();
     v31 = ExAllocatePoolMm(64LL, v30, 1833068877LL, v29 | 0x80000000);
     *(_QWORD *)(a1 + 40) = v31;
     if ( v31 )
     {
-      *(_DWORD *)v31 = v23;
+      *(_DWORD *)v31 = v22;
       v31[1] = v31 + 2;
     }
     v32 = *(RTL_BITMAP **)(a1 + 40);

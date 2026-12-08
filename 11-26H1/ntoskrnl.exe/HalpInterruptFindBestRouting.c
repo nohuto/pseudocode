@@ -9,55 +9,55 @@
  *     HalpInterruptSetProblemEx
  */
 
-__int64 __fastcall HalpInterruptFindBestRouting(int *a1, __int64 a2, __int64 a3)
+__int64 __fastcall HalpInterruptFindBestRouting(int *a1, __int64 a2)
 {
-  ULONG_PTR v3; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r9
-  __int64 v6; // r11
-  ULONG_PTR v7; // rcx
-  int v8; // r10d
-  __int64 *v9; // r8
-  __int64 *v10; // rax
-  int v11; // edi
-  int v13; // [rsp+4Ch] [rbp+14h]
+  ULONG_PTR v2; // rax
+  __int64 v3; // rdx
+  __int64 v4; // r9
+  __int64 v5; // r11
+  ULONG_PTR v6; // rcx
+  int v7; // r10d
+  __int64 *v8; // r8
+  __int64 *v9; // rax
+  int v10; // edi
+  int v12; // [rsp+4Ch] [rbp+14h]
 
-  v13 = HIDWORD(a2);
-  v3 = HalpInterruptLookupController(*a1, a2, a3, a3);
-  v6 = v3;
-  if ( !v3 )
+  v12 = HIDWORD(a2);
+  v2 = HalpInterruptLookupController(*a1);
+  v5 = v2;
+  if ( !v2 )
   {
     return 3221225485LL;
   }
-  v7 = v3 + 280;
-  v8 = 0;
-  v9 = *(__int64 **)(v3 + 280);
-  v10 = v9;
-  if ( v9 != (__int64 *)v7 )
+  v6 = v2 + 280;
+  v7 = 0;
+  v8 = *(__int64 **)(v2 + 280);
+  v9 = v8;
+  if ( v8 != (__int64 *)v6 )
   {
     do
     {
-      v11 = v8;
-      if ( *((_DWORD *)v10 + 4) == (_DWORD)v4 && *((_DWORD *)v10 + 5) <= v13 && *((_DWORD *)v10 + 6) > v13 )
+      v10 = v7;
+      if ( *((_DWORD *)v9 + 4) == (_DWORD)v3 && *((_DWORD *)v9 + 5) <= v12 && *((_DWORD *)v9 + 6) > v12 )
       {
         break;
       }
-      v10 = (__int64 *)*v10;
-      ++v8;
+      v9 = (__int64 *)*v9;
+      ++v7;
     }
-    while ( v10 != (__int64 *)v7 );
-    if ( v10 != (__int64 *)v7 )
+    while ( v9 != (__int64 *)v6 );
+    if ( v9 != (__int64 *)v6 )
     {
-      *(_QWORD *)v5 = v4;
+      *(_QWORD *)v4 = v3;
       return 0LL;
     }
-    if ( !v11 )
+    if ( !v10 )
     {
-      *(_DWORD *)v5 = *((_DWORD *)v9 + 4);
-      *(_DWORD *)(v5 + 4) = *((_DWORD *)v9 + 5);
+      *(_DWORD *)v4 = *((_DWORD *)v8 + 4);
+      *(_DWORD *)(v4 + 4) = *((_DWORD *)v8 + 5);
       return 0LL;
     }
   }
-  HalpInterruptSetProblemEx(v6, 23, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0xDF5u);
+  HalpInterruptSetProblemEx(v5, 23, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0xDF5u);
   return 3221225473LL;
 }

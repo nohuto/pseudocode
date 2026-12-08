@@ -82,10 +82,10 @@ LABEL_12:
     *v8 = ValidPte;
     if ( v10 )
     {
-      MiWritePteShadow((__int64)v8, ValidPte);
+      MiWritePteShadow((__int64)v8);
     }
 LABEL_16:
-    MiUnmapPageInHyperSpaceWorker((unsigned __int64)v8, 0x11u, 0x80000000LL);
+    MiUnmapPageInHyperSpaceWorker((unsigned __int64)v8, 0x11u);
   }
 LABEL_18:
   _InterlockedAnd64((volatile signed __int64 *)(v4 + 24), 0x7FFFFFFFFFFFFFFFuLL);

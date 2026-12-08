@@ -60,7 +60,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<HostedApplication,
       }
       else
       {
-        if ( !InlineIsEqualGUID(v14, &GUID_b00db291_7520_4f62_9b19_980b607c4ea0, (char *)v10 + 8) )
+        if ( !InlineIsEqualGUID(v14, &GUID_b00db291_7520_4f62_9b19_980b607c4ea0) )
         {
           CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<FtmBaseEnableIfAgile<1>>>::CanCastTo(
                         (__int64)v15 + 8,

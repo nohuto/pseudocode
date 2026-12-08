@@ -23,10 +23,10 @@ __int64 __fastcall RaUnitQueryCapabilitiesIrp(__int64 a1, _IRP *a2)
   _IO_SECURITY_CONTEXT *SecurityContext; // rbx
   SIZE_T v7; // r14
   _DWORD *Pool; // rsi
-  __int64 v9; // r8
+  int v9; // r8d
   int v10; // r9d
-  __int64 v11; // rdx
-  __int64 v12; // rdx
+  int v11; // edx
+  char v12; // dl
   __int64 v13; // rcx
   unsigned int v14; // r8d
   int v16; // eax
@@ -73,16 +73,15 @@ __int64 __fastcall RaUnitQueryCapabilitiesIrp(__int64 a1, _IRP *a2)
     v7 = 4 * (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 568LL) + 184LL) & 4 | 2u);
     Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, v7, 0x72536152u, *(void **)(a1 + 8));
     PortWdmGetDeviceCapabilities(*(PDEVICE_OBJECT *)(*(_QWORD *)(a1 + 24) + 8LL), v43);
-    v9 = 128LL;
+    v9 = 128;
     *(_OWORD *)&SecurityContext->SecurityQos = v43[0];
     v10 = 256;
     *(_OWORD *)&SecurityContext->DesiredAccess = v43[1];
     *(_OWORD *)&SecurityContext[1].AccessState = v43[2];
     *(_OWORD *)&SecurityContext[2].SecurityQos = v43[3];
-    v11 = HIDWORD(SecurityContext->SecurityQos) | 0x100u;
+    v11 = HIDWORD(SecurityContext->SecurityQos) | 0x100;
     HIDWORD(SecurityContext->SecurityQos) = v11;
-    if ( (*(_DWORD *)(a1 + 1872) & 0x20) != 0
-      || *((_BYTE *)PortGetDeviceType(**(_BYTE **)(a1 + 104) & 0x1F, v11, 128LL) + 24) )
+    if ( (*(_DWORD *)(a1 + 1872) & 0x20) != 0 || *((_BYTE *)PortGetDeviceType(**(_BYTE **)(a1 + 104) & 0x1F) + 24) )
     {
       HIDWORD(SecurityContext->SecurityQos) = v9 | v11;
     }
@@ -174,12 +173,10 @@ __int64 __fastcall RaUnitQueryCapabilitiesIrp(__int64 a1, _IRP *a2)
     {
       HIDWORD(SecurityContext->SecurityQos) &= ~0x40u;
     }
-    v12 = HIDWORD(SecurityContext->SecurityQos) >> 4;
-    LOBYTE(v12) = *(_BYTE *)(a1 + 450) ^ (*(_BYTE *)(a1 + 450) ^ ((_BYTE)v12 << 6)) & 0x40;
+    v12 = *(_BYTE *)(a1 + 450) ^ (*(_BYTE *)(a1 + 450) ^ ((unsigned __int8)(HIDWORD(SecurityContext->SecurityQos) >> 4) << 6)) & 0x40;
     *(_BYTE *)(a1 + 450) = v12;
-    LOBYTE(v12) = v12 & 0x7F;
-    *(_BYTE *)(a1 + 450) = v12 | ((unsigned __int8)(HIDWORD(SecurityContext->SecurityQos) >> 9) << 7);
-    if ( (unsigned int)RaUnitIsSMRDisabled(a1, v12, v9) )
+    *(_BYTE *)(a1 + 450) = v12 & 0x7F | ((unsigned __int8)(HIDWORD(SecurityContext->SecurityQos) >> 9) << 7);
+    if ( (unsigned int)RaUnitIsSMRDisabled(a1) )
     {
       HIDWORD(SecurityContext->SecurityQos) |= 0x20000u;
     }

@@ -45,7 +45,7 @@ int __fastcall RmpActivityHostAllocateModuleState(struct _RM_SERVICE_GLOBALS *a1
       {
         v4 = 4LL;
       }
-      v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v4, 0LL);
+      v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v4);
       if ( v5 )
       {
         if ( (((_DWORD)v4 - 1) & (unsigned int)v4) != 0 )
@@ -110,7 +110,7 @@ int __fastcall RmpActivityHostAllocateModuleState(struct _RM_SERVICE_GLOBALS *a1
         *((_QWORD *)a1 + 419) = v5;
         if ( v13 )
         {
-          CempHeapFreeForHashTable(v13, 0LL);
+          CempHeapFreeForHashTable(v13);
         }
       }
       else if ( *((_DWORD *)a1 + 837) < 0x20u )
@@ -127,7 +127,7 @@ int __fastcall RmpActivityHostAllocateModuleState(struct _RM_SERVICE_GLOBALS *a1
     {
       v14 = 4LL;
     }
-    v15 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v14, 0LL);
+    v15 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v14);
     if ( v15 )
     {
       if ( (((_DWORD)v14 - 1) & (unsigned int)v14) != 0 )
@@ -190,7 +190,7 @@ int __fastcall RmpActivityHostAllocateModuleState(struct _RM_SERVICE_GLOBALS *a1
       *((_QWORD *)a1 + 421) = v15;
       if ( v22 )
       {
-        CempHeapFreeForHashTable(v22, 0LL);
+        CempHeapFreeForHashTable(v22);
       }
       goto LABEL_3;
     }

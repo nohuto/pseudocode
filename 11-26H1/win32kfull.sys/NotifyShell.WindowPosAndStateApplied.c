@@ -22,38 +22,36 @@ void __fastcall NotifyShell::WindowPosAndStateApplied(
   __int128 v7; // xmm0
   struct tagWND *v8; // rax
   __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  struct tagWND *v12; // rbx
-  _QWORD v13[2]; // [rsp+30h] [rbp-68h] BYREF
-  _OWORD v14[3]; // [rsp+40h] [rbp-58h] BYREF
-  __int64 v15; // [rsp+70h] [rbp-28h]
-  int v16; // [rsp+78h] [rbp-20h]
+  struct tagWND *v10; // rbx
+  _QWORD v11[2]; // [rsp+30h] [rbp-68h] BYREF
+  _OWORD v12[3]; // [rsp+40h] [rbp-58h] BYREF
+  __int64 v13; // [rsp+70h] [rbp-28h]
+  int v14; // [rsp+78h] [rbp-20h]
 
-  v13[0] = *(_QWORD *)this;
-  v13[1] = 8LL;
-  memset_0(v14, 0, 0x40uLL);
+  v11[0] = *(_QWORD *)this;
+  v11[1] = 8LL;
+  memset_0(v12, 0, 0x40uLL);
   v5 = *(_OWORD *)a2;
   v6 = *((_OWORD *)a2 + 1);
-  v16 = *((_DWORD *)a2 + 14);
-  v14[0] = v5;
+  v14 = *((_DWORD *)a2 + 14);
+  v12[0] = v5;
   v7 = *((_OWORD *)a2 + 2);
-  v14[1] = v6;
+  v12[1] = v6;
   *(_QWORD *)&v6 = *((_QWORD *)a2 + 6);
-  v14[2] = v7;
-  v15 = v6;
+  v12[2] = v7;
+  v13 = v6;
   InputTraceLogging::Win32k::ShellWindowPosApplied(this, a2);
   v8 = anonymous_namespace_::ResolveWindowManagementTargetWindow(0);
-  v12 = v8;
+  v10 = v8;
   if ( v8 )
   {
-    if ( IsThreadHung(*((const struct tagTHREADINFO **)v8 + 2), v9, v10, v11) )
+    if ( IsThreadHung(*((const struct tagTHREADINFO **)v8 + 2), v9) )
     {
       anonymous_namespace_::SeverWindowManagementConnectionToShell();
     }
     else
     {
-      SendNotifyMessageAlways(v12, 834LL, 0LL, (__int64)v13, 3u);
+      SendNotifyMessageAlways(v10, 834LL, 0LL, (__int64)v11, 3u);
     }
   }
 }

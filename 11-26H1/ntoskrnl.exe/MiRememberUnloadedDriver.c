@@ -17,8 +17,7 @@ void __fastcall MiRememberUnloadedDriver(const void **a1, __int64 a2, unsigned i
   __int64 v7; // rax
   UNICODE_STRING *v8; // rdi
   unsigned int v9; // ebx
-  __int64 v10; // rcx
-  int v11; // eax
+  int v10; // eax
   wchar_t *PoolMm; // rax
   int CurrentProcessorColor; // eax
   unsigned __int64 QpcTimeStamp; // [rsp+60h] [rbp+8h] BYREF
@@ -37,7 +36,7 @@ void __fastcall MiRememberUnloadedDriver(const void **a1, __int64 a2, unsigned i
     }
     else
     {
-      CurrentProcessorColor = MmGetCurrentProcessorColor(0LL);
+      CurrentProcessorColor = MmGetCurrentProcessorColor();
       MmUnloadedDrivers = ExAllocatePoolMm(64LL, 2000LL, 1413770573LL, CurrentProcessorColor | 0x80000000);
       v6 = (char *)MmUnloadedDrivers;
       if ( !MmUnloadedDrivers )
@@ -51,8 +50,8 @@ LABEL_4:
     v8 = (UNICODE_STRING *)&v6[40 * v7];
     RtlFreeAnsiString(v8);
     v9 = *(unsigned __int16 *)a1;
-    v11 = MmGetCurrentProcessorColor(v10);
-    PoolMm = (wchar_t *)ExAllocatePoolMm(64LL, v9, 1413770573LL, v11 | 0x80000000);
+    v10 = MmGetCurrentProcessorColor();
+    PoolMm = (wchar_t *)ExAllocatePoolMm(64LL, v9, 1413770573LL, v10 | 0x80000000);
     v8->Buffer = PoolMm;
     if ( PoolMm )
     {

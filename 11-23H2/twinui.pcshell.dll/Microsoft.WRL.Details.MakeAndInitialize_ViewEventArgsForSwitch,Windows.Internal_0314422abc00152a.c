@@ -47,8 +47,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<ViewEventArgsForSw
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Microsoft::WRL::Details::ImplementsMarker<ViewEventArgsBase>,IWeakReferenceSource,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForSwitch>::CanCastTo(
                       (__int64)v11,
-                      v13,
-                      (__int64)a1);
+                      v13);
         if ( CanCastTo >= 0 )
         {
           (*(void (__fastcall **)(ViewEventArgsForSwitch *))(*(_QWORD *)*a1 + 8LL))(*a1);

@@ -6,7 +6,7 @@
  *     ?SetImeHotKey@@YAHKIIPEAUHKL__@@K@Z
  */
 
-__int64 __fastcall NtUserSetImeHotKey(signed int a1, int a2, unsigned int a3, HKL a4, unsigned int a5)
+__int64 __fastcall NtUserSetImeHotKey(unsigned int a1, unsigned int a2, int a3, HKL a4, unsigned int a5)
 {
   __int64 v9; // rbx
   __int64 v10; // rdx

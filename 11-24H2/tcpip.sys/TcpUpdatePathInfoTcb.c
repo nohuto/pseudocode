@@ -42,7 +42,7 @@ __int64 __fastcall TcpUpdatePathInfoTcb(unsigned __int64 a1, __int64 a2, _BYTE *
   __int64 v10; // rcx
   ULONGLONG v11; // rdx
   __int64 v12; // rax
-  __int64 (*v13)(__int64, ...); // rax
+  __int64 (__fastcall *v13)(__int64); // rax
   int PathInformation; // eax
   __int16 v15; // cx
   __int64 v16; // rdx
@@ -117,7 +117,7 @@ __int64 __fastcall TcpUpdatePathInfoTcb(unsigned __int64 a1, __int64 a2, _BYTE *
   v12 = *(_QWORD *)(v10 + 48);
   v50 = 0LL;
   EventDescriptor.Keyword = v11;
-  v13 = *(__int64 (**)(__int64, ...))(v12 + 80);
+  v13 = *(__int64 (__fastcall **)(__int64))(v12 + 80);
   if ( v13 == IpNlpQueryPathInformation )
   {
     PathInformation = IpNlpQueryPathInformation((__int64)&EventDescriptor);

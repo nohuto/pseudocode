@@ -544,7 +544,7 @@ LABEL_31:
         v27 = *(_DWORD *)(28 * v25 + v26 + 4);
         if ( *(_DWORD *)(28 * v25 + v26 + 12) == 1 )
         {
-          v27 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v27, 28 * v25, v26);
+          v27 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v27);
         }
         ExpressionTypeByteSize = GetExpressionTypeByteSize(v27);
         if ( !ExpressionTypeByteSize )

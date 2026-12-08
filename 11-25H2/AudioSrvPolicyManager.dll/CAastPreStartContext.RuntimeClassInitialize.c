@@ -30,32 +30,30 @@ __int64 __fastcall CAastPreStartContext::RuntimeClassInitialize(
   unsigned int v12; // ebx
   _WORD *v13; // rax
   unsigned __int64 v14; // r8
-  unsigned int v15; // eax
-  __int64 v16; // rdx
-  const unsigned __int16 *v17; // rax
-  unsigned int v18; // r8d
+  const unsigned __int16 *v15; // rax
+  unsigned int v16; // r8d
+  int v17; // eax
+  unsigned int v18; // ebx
   int v19; // eax
-  unsigned int v20; // ebx
-  int v21; // eax
-  const unsigned __int16 *v22; // rax
-  int v23; // edx
-  CApplicationManager *v24; // rcx
-  int v25; // r8d
-  int v26; // r9d
+  const unsigned __int16 *v20; // rax
+  int v21; // edx
+  CApplicationManager *v22; // rcx
+  int v23; // r8d
+  int v24; // r9d
   int updated; // eax
-  bool v28; // [rsp+40h] [rbp-38h] BYREF
+  bool v26; // [rsp+40h] [rbp-38h] BYREF
   DWORD dwMilliseconds; // [rsp+44h] [rbp-34h] BYREF
-  float v30; // [rsp+48h] [rbp-30h] BYREF
+  float v28; // [rsp+48h] [rbp-30h] BYREF
   DWORD pcbData; // [rsp+4Ch] [rbp-2Ch] BYREF
-  __int64 v32; // [rsp+50h] [rbp-28h] BYREF
-  __int64 v33[4]; // [rsp+58h] [rbp-20h] BYREF
+  __int64 v30; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v31[4]; // [rsp+58h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
-  bool v35; // [rsp+88h] [rbp+10h] BYREF
-  bool v36; // [rsp+90h] [rbp+18h] BYREF
-  bool v37; // [rsp+98h] [rbp+20h] BYREF
+  bool v33; // [rsp+88h] [rbp+10h] BYREF
+  bool v34; // [rsp+90h] [rbp+18h] BYREF
+  bool v35; // [rsp+98h] [rbp+20h] BYREF
 
   v4 = *(_QWORD *)a2;
-  v32 = 0LL;
+  v30 = 0LL;
   v5 = *(__int64 (**)(void))(v4 + 24);
   try
   {
@@ -64,12 +62,12 @@ __int64 __fastcall CAastPreStartContext::RuntimeClassInitialize(
     if ( v6 >= 0 )
     {
       v10 = *(_QWORD *)a2;
-      v33[0] = 0LL;
-      v11 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *, __int64 *))(v10 + 32))(a2, v33);
+      v31[0] = 0LL;
+      v11 = (*(__int64 (__fastcall **)(struct IAudioStreamInfo *, __int64 *))(v10 + 32))(a2, v31);
       v12 = v11;
       if ( v11 >= 0 )
       {
-        v13 = (_WORD *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v33[0] + 72LL))(v33[0]);
+        v13 = (_WORD *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v31[0] + 72LL))(v31[0]);
         v14 = -1LL;
         do
         {
@@ -77,35 +75,31 @@ __int64 __fastcall CAastPreStartContext::RuntimeClassInitialize(
         }
         while ( v13[v14] );
         std::wstring::assign((char *)this + 24, v13, v14);
-        v15 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v32 + 48LL))(v32);
-        *((_DWORD *)this + 5) = v15;
-        v37 = 0;
-        v36 = 0;
+        *((_DWORD *)this + 5) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v30 + 48LL))(v30);
         v35 = 0;
-        v28 = 0;
-        v30 = 0.0;
-        v17 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(
-                                          (__int64)this + 24,
-                                          v16,
-                                          v15);
-        v19 = CApplicationManager::ApplyEndpointVolumeOverride(
-                (_RTL_CRITICAL_SECTION *)&v36,
-                v17,
-                v18,
-                &v37,
-                &v36,
-                &v30,
+        v34 = 0;
+        v33 = 0;
+        v26 = 0;
+        v28 = 0.0;
+        v15 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)this + 24);
+        v17 = CApplicationManager::ApplyEndpointVolumeOverride(
+                (_RTL_CRITICAL_SECTION *)&v34,
+                v15,
+                v16,
                 &v35,
-                &v28);
-        v20 = v19;
-        if ( v19 >= 0 )
+                &v34,
+                &v28,
+                &v33,
+                &v26);
+        v18 = v17;
+        if ( v17 >= 0 )
         {
-          if ( v37 )
+          if ( v35 )
           {
-            v21 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v32 + 48LL))(v32);
-            CApplicationManager::UpdateVolumeForAllAppsInSession((__int64)g_ApplicationManager, v21, 4);
+            v19 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v30 + 48LL))(v30);
+            CApplicationManager::UpdateVolumeForAllAppsInSession((__int64)g_ApplicationManager, v19, 4);
           }
-          if ( v36 || v35 )
+          if ( v34 || v33 )
           {
             dwMilliseconds = 0;
             pcbData = 4;
@@ -121,12 +115,8 @@ __int64 __fastcall CAastPreStartContext::RuntimeClassInitialize(
             {
               Sleep(dwMilliseconds);
             }
-            v22 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(
-                                              (__int64)this + 24,
-                                              v28,
-                                              v36,
-                                              v35);
-            updated = CApplicationManager::UpdateEndpointVolume(v24, v22, v25, v30, v26, v23);
+            v20 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)this + 24);
+            updated = CApplicationManager::UpdateEndpointVolume(v22, v20, v23, v28, v24, v21);
             if ( updated < 0 )
             {
               wil::details::in1diag3::_Log_Hr(
@@ -137,8 +127,8 @@ __int64 __fastcall CAastPreStartContext::RuntimeClassInitialize(
             }
           }
           *((_BYTE *)this + 16) = 1;
-          wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(v33);
-          wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(&v32);
+          wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(v31);
+          wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(&v30);
           result = 0LL;
         }
         else
@@ -147,10 +137,10 @@ __int64 __fastcall CAastPreStartContext::RuntimeClassInitialize(
             retaddr,
             77LL,
             (__int64)"clientcore\\multimedia\\audiocore\\server\\audiosrv\\windowspolicymanager\\streamprestartcontext.cpp",
-            (const char *)(unsigned int)v19);
-          wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(v33);
-          wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(&v32);
-          result = v20;
+            (const char *)(unsigned int)v17);
+          wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(v31);
+          wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(&v30);
+          result = v18;
         }
       }
       else
@@ -160,8 +150,8 @@ __int64 __fastcall CAastPreStartContext::RuntimeClassInitialize(
           63LL,
           (__int64)"clientcore\\multimedia\\audiocore\\server\\audiosrv\\windowspolicymanager\\streamprestartcontext.cpp",
           (const char *)(unsigned int)v11);
-        wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(v33);
-        wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(&v32);
+        wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(v31);
+        wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(&v30);
         result = v12;
       }
     }
@@ -172,7 +162,7 @@ __int64 __fastcall CAastPreStartContext::RuntimeClassInitialize(
         60LL,
         (__int64)"clientcore\\multimedia\\audiocore\\server\\audiosrv\\windowspolicymanager\\streamprestartcontext.cpp",
         (const char *)(unsigned int)v6);
-      wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(&v32);
+      wil::com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>::~com_ptr_t<IAudioSessionPolicyControl,wil::err_returncode_policy>(&v30);
       result = v7;
     }
   }

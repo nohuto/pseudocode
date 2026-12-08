@@ -29,7 +29,7 @@ __int64 __fastcall PopUpdatePdcSystemIdleState(char a1)
     else
     {
       qword_140F0F1A8 = 0LL;
-      KeCancelTimer2((__int64)&PopPowerRequestExecutionRequiredTimeoutTimer, 0LL);
+      KeCancelTimer2((__int64)&PopPowerRequestExecutionRequiredTimeoutTimer);
     }
     PopPowerRequestHandleExecutionEnablementUpdate();
   }

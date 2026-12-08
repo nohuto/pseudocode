@@ -23,7 +23,7 @@ char __fastcall bond::InputBuffer::ReadVariableUnsigned<unsigned short>(bond::In
   else
   {
     v6 = (char *)(v3 + *((_QWORD *)this + 2));
-    bond::input_buffer::VariableUnsignedUnchecked<unsigned short,0>::Read(&v6, a2, (__int64)v6);
+    bond::input_buffer::VariableUnsignedUnchecked<unsigned short,0>::Read(&v6, a2);
     v4 = (_DWORD)v6 - *((_DWORD *)this + 4);
     *((_DWORD *)this + 8) = v4;
   }

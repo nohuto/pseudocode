@@ -10,23 +10,20 @@
 BOOL NtUserCanCurrentThreadChangeForeground(void)
 {
   __int64 v0; // rdx
-  __int64 v1; // r8
-  __int64 v2; // r9
-  __int64 v3; // r8
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  int v6; // ebx
-  _BYTE v8[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v9; // [rsp+28h] [rbp-10h]
+  __int64 v1; // rdx
+  __int64 v2; // rcx
+  int v3; // ebx
+  _BYTE v5[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v6; // [rsp+28h] [rbp-10h]
 
   EnterSharedCrit(0LL, 1LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v8, v0, v1, v2);
-  v6 = (unsigned __int8)RunForegroundAccessCheck(0LL, 1, v3);
-  if ( v8[0] )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v5, v0);
+  v3 = (unsigned __int8)RunForegroundAccessCheck(0LL, 1LL);
+  if ( v5[0] )
   {
-    v5 = v9;
-    --*(_DWORD *)(v9 + 28);
+    v2 = v6;
+    --*(_DWORD *)(v6 + 28);
   }
-  UserSessionSwitchLeaveCrit(v5, v4);
-  return v6;
+  UserSessionSwitchLeaveCrit(v2, v1);
+  return v3;
 }

@@ -39,7 +39,7 @@ void __fastcall EQoSpCleanupUrlSection(char *P, __int64 a2)
       *(_QWORD *)(v8 + 8) = v9;
       if ( _InterlockedDecrement((volatile signed __int32 *)v7 + 8) == 1 )
       {
-        EQoSCleanupQoSProfile((void **)v7, (__int64)v9);
+        EQoSCleanupQoSProfile((void **)v7);
       }
     }
   }

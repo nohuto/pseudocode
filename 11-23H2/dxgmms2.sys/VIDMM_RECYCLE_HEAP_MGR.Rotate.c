@@ -52,7 +52,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Rotate(
   {
     v22 = 0;
   }
-  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v20, 8005LL);
+  DXGETWPROFILER_BASE::PushProfilerEntry();
   v14 = VIDMM_RECYCLE_MULTIRANGE::Rotate(a3, v13, a4, a5, a6, a7, a8, a9, v18);
   DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v20);
   if ( v22 )

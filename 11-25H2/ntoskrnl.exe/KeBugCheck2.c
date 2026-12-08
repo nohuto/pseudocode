@@ -242,7 +242,7 @@ void __fastcall __noreturn KeBugCheck2(
           v28 = ((unsigned __int64)(v24 - 1) >> 12) + 1;
           do
           {
-            if ( MmIsAddressValidEx((__int64)v25, 0LL) )
+            if ( MmIsAddressValidEx((__int64)v25) )
             {
               memmove(&v25[v27], v25, 0x1000uLL);
             }

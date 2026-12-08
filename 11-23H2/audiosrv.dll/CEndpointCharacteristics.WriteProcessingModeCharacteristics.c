@@ -19,7 +19,7 @@ __int64 __fastcall CEndpointCharacteristics::WriteProcessingModeCharacteristics(
   memset(&pvar, 0, sizeof(pvar));
   v8 = PKEY_AudioEngine_ConnectorSignalProcessingMode_Specific_Characteristics;
   v9 = 200 * a2 + 2;
-  v4 = SerializeProcessingModeCharacteristics(a3, &pvar.ulVal, &pvar.cac.pElems, (__int64)a3, 0LL);
+  v4 = SerializeProcessingModeCharacteristics(a3, &pvar.ulVal, &pvar.cac.pElems);
   if ( v4 >= 0 )
   {
     v5 = *(_QWORD *)(a1 + 72);

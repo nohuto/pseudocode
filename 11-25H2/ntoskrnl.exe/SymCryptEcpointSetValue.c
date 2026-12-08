@@ -23,7 +23,7 @@ __int64 __fastcall SymCryptEcpointSetValue(
         int a4,
         int a5,
         _BYTE *a6,
-        unsigned int a7,
+        int a7,
         _DWORD *a8,
         __int64 a9)
 {
@@ -48,7 +48,7 @@ __int64 __fastcall SymCryptEcpointSetValue(
     return 32781LL;
   }
   v15 = a3 / v13;
-  v16 = SymCryptSizeofIntFromDigits(v12, a3 % v13);
+  v16 = SymCryptSizeofIntFromDigits(v12);
   v17 = SymCryptIntCreate(a8, v16, v12);
   v18 = 0;
   if ( !*((_DWORD *)SymCryptEcpointFormatNumberofElements + a5) )

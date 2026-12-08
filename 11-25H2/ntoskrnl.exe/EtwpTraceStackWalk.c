@@ -142,7 +142,7 @@ LABEL_5:
         CurrentThread[1].Spare18 = (unsigned __int64)v10;
         Count = v18;
         v8 = KeExpandKernelStackAndCalloutInternal(
-               (void (__fastcall *)(unsigned int *))EtwpExpandedStackWalk,
+               (void (__fastcall *)(PVOID))EtwpExpandedStackWalk,
                (ULONG_PTR)BugCheckParameter3,
                0x6000uLL,
                1073741832,
@@ -264,7 +264,7 @@ LABEL_20:
     v30[1].Spare18 = (unsigned __int64)v10;
     Countb = v31;
     v8 = KeExpandKernelStackAndCalloutInternal(
-           (void (__fastcall *)(unsigned int *))EtwpExpandedStackWalk,
+           (void (__fastcall *)(PVOID))EtwpExpandedStackWalk,
            (ULONG_PTR)v54,
            0x6000uLL,
            1073741832,

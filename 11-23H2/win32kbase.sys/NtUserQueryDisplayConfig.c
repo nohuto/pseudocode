@@ -16,9 +16,13 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall NtUserQueryDisplayConfig(__int64 a1, unsigned int *a2, volatile void *a3, int *a4, _DWORD *Address)
+__int64 __fastcall NtUserQueryDisplayConfig(
+        unsigned int a1,
+        unsigned int *a2,
+        volatile void *a3,
+        int *a4,
+        _DWORD *Address)
 {
-  unsigned int v8; // ebx
   PVOID QuotaZInit; // rsi
   __int64 v10; // rcx
   _DWORD *v11; // rdx
@@ -39,7 +43,6 @@ __int64 __fastcall NtUserQueryDisplayConfig(__int64 a1, unsigned int *a2, volati
   __int128 v27; // [rsp+60h] [rbp-58h] BYREF
   __int64 v28; // [rsp+70h] [rbp-48h]
 
-  v8 = a1;
   QuotaZInit = 0LL;
   v24 = 0LL;
   v27 = 0LL;
@@ -48,13 +51,13 @@ __int64 __fastcall NtUserQueryDisplayConfig(__int64 a1, unsigned int *a2, volati
   v23 = -1;
   v25 = 0LL;
   v26 = 0;
-  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
+  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   if ( !gbVideoInitialized )
   {
     v17 = -1073741823;
     goto LABEL_29;
   }
-  if ( (v8 & 0xFFFFFF88) != 0 || (v10 = v8 & 7, (((_DWORD)v10 - 1) & 0xFFFFFFFC) != 0) || (_DWORD)v10 == 3 )
+  if ( (a1 & 0xFFFFFF88) != 0 || (v10 = a1 & 7, (((_DWORD)v10 - 1) & 0xFFFFFFFC) != 0) || (_DWORD)v10 == 3 )
   {
     v17 = -1073741811;
     goto LABEL_29;
@@ -82,8 +85,8 @@ __int64 __fastcall NtUserQueryDisplayConfig(__int64 a1, unsigned int *a2, volati
     {
       qword_1C028D450(QuotaZInit, &v27, Win32FreePool);
     }
-    v15 = v8 & 4;
-    if ( (v8 & 4) != 0 )
+    v15 = a1 & 4;
+    if ( (a1 & 4) != 0 )
     {
       ProbeForWrite(a4, 4uLL, 4u);
     }
@@ -104,7 +107,7 @@ __int64 __fastcall NtUserQueryDisplayConfig(__int64 a1, unsigned int *a2, volati
       {
         DrvSampleDisplayState(&v25);
       }
-      v18 = DrvQueryDisplayConfig(v8, &v21, (__int64)QuotaZInit, &v23);
+      v18 = DrvQueryDisplayConfig(a1, &v21, (__int64)QuotaZInit, &v23);
       v17 = v18;
       v22 = v18;
       if ( v18 == -2147483643 )

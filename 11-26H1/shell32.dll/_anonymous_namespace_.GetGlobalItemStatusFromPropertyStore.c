@@ -22,34 +22,32 @@ __int64 __fastcall anonymous_namespace_::GetGlobalItemStatusFromPropertyStore(
         int *a5)
 {
   int v8; // esi
-  __int64 v9; // r8
-  __int16 v10; // r9
-  __int64 v11; // r8
-  int v12; // r9d
-  PROPERTYKEY v14; // [rsp+20h] [rbp-50h] BYREF
-  ULONG v15; // [rsp+40h] [rbp-30h] BYREF
-  __int64 v16; // [rsp+48h] [rbp-28h] BYREF
-  ULONGLONG v17; // [rsp+50h] [rbp-20h] BYREF
+  __int16 v9; // r9
+  int v10; // r9d
+  PROPERTYKEY v12; // [rsp+20h] [rbp-50h] BYREF
+  int v13; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v14; // [rsp+48h] [rbp-28h] BYREF
+  ULONGLONG v15; // [rsp+50h] [rbp-20h] BYREF
 
   *a3 = 0;
   *a4 = 0LL;
   *a5 = 0;
-  v16 = 0LL;
-  v8 = CPropertyStoreHelperBase<IPropertyStore>::InitFromItem((__int64)&v16, a1, 0x400u);
+  v14 = 0LL;
+  v8 = CPropertyStoreHelperBase<IPropertyStore>::InitFromItem((__int64)&v14, a1, 0x400u);
   if ( v8 >= 0 )
   {
-    v17 = 0LL;
-    v15 = 0;
-    v14 = PKEY_StorageProviderStatus;
-    if ( (int)CPropertyStoreHelperBase<IPropertyStore>::GetAsUInt64<_tagpropertykey>(&v16, (__int128 *)&v14, &v17) >= 0 )
+    v15 = 0LL;
+    v13 = 0;
+    v12 = PKEY_StorageProviderStatus;
+    if ( (int)CPropertyStoreHelperBase<IPropertyStore>::GetAsUInt64<_tagpropertykey>(&v14, (__int128 *)&v12, &v15) >= 0 )
     {
-      if ( (v17 & 0x100) == 0 || a2 == 6 )
+      if ( (v15 & 0x100) == 0 || a2 == 6 )
       {
-        if ( SyncEngineError::IsOfflineModeError((unsigned int)v17, 0, v9, (unsigned int)v17) )
+        if ( SyncEngineError::IsOfflineModeError((unsigned int)v15, 0) )
         {
           *a3 = 6;
         }
-        else if ( SyncEngineError::IsError(v10) )
+        else if ( SyncEngineError::IsError(v9) )
         {
           *a3 = 5;
         }
@@ -59,30 +57,30 @@ __int64 __fastcall anonymous_namespace_::GetGlobalItemStatusFromPropertyStore(
         *a3 = 4;
       }
     }
-    v14 = PKEY_StorageProviderError;
-    if ( (int)CPropertyStoreHelperBase<IPropertyStore>::GetAsUInt32<_tagpropertykey>(&v16, (__int128 *)&v14, &v15) >= 0
-      || (v14 = PKEY_StorageProviderError,
-          (int)CPropertyStoreHelperBase<IPropertyStore>::GetAsInt32<_tagpropertykey>(
-                 &v16,
-                 (__int128 *)&v14,
-                 (LONG *)&v15) >= 0) )
+    v12 = PKEY_StorageProviderError;
+    if ( (int)CPropertyStoreHelperBase<IPropertyStore>::GetAsUInt32<_tagpropertykey>(
+                &v14,
+                (__int128 *)&v12,
+                (ULONG *)&v13) >= 0
+      || (v12 = PKEY_StorageProviderError,
+          (int)CPropertyStoreHelperBase<IPropertyStore>::GetAsInt32<_tagpropertykey>(&v14, (__int128 *)&v12, &v13) >= 0) )
     {
-      if ( SyncEngineError::IsOfflineModeError(0LL, v15, v11, v15) )
+      if ( SyncEngineError::IsOfflineModeError(0LL, v13) )
       {
         *a3 = 6;
       }
-      else if ( v12 < 0 )
+      else if ( v10 < 0 )
       {
         *a3 = 5;
       }
     }
     else
     {
-      v12 = v15;
+      v10 = v13;
     }
-    *a4 = v17;
-    *a5 = v12;
+    *a4 = v15;
+    *a5 = v10;
   }
-  CPropertyStoreHelperBase<INamedPropertyStore>::ClearPropertyStore(&v16);
+  CPropertyStoreHelperBase<INamedPropertyStore>::ClearPropertyStore(&v14);
   return (unsigned int)v8;
 }

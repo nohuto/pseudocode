@@ -9,9 +9,8 @@
  *     HalpGetCpuVendor
  */
 
-__int64 __fastcall HalpMcaReadErrorPresence(__int64 a1, unsigned __int64 a2)
+__int64 __fastcall HalpMcaReadErrorPresence(__int64 a1, __int64 a2)
 {
-  __int64 v2; // rbx
   unsigned int v3; // esi
   unsigned int v4; // ebp
   unsigned int v5; // r14d
@@ -21,13 +20,10 @@ __int64 __fastcall HalpMcaReadErrorPresence(__int64 a1, unsigned __int64 a2)
   unsigned __int64 v10; // rax
   __int64 v11; // [rsp+50h] [rbp+18h] BYREF
 
-  v2 = a2;
   v3 = -1073741275;
   if ( !HalpMcaNumberOfBanks )
   {
-    a1 = 377LL;
     v10 = __readmsr(0x179u);
-    a2 = (unsigned __int64)HIDWORD(v10) << 32;
     HalpMcaNumberOfBanks = v10;
   }
   v4 = 1025;
@@ -37,11 +33,11 @@ __int64 __fastcall HalpMcaReadErrorPresence(__int64 a1, unsigned __int64 a2)
   v7 = (unsigned __int8)HalpMcaNumberOfBanks;
   while ( v6 < v7 )
   {
-    if ( (unsigned __int8)HalpGetCpuVendor(a1, a2) != 1 || (v9 = v5, !HalpMcaScalableRasSupported) )
+    if ( HalpGetCpuVendor() != 1 || (v9 = v5, !HalpMcaScalableRasSupported) )
     {
       v9 = v4;
     }
-    if ( guard_dispatch_icall_no_overrides(v2, v9, &v11) < 0 )
+    if ( guard_dispatch_icall_no_overrides(a2, v9, &v11) < 0 )
     {
       return 0;
     }

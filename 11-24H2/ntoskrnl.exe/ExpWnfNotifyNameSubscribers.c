@@ -58,7 +58,7 @@ void __fastcall ExpWnfNotifyNameSubscribers(__int64 a1, int a2, int a3, unsigned
   v8 = 1;
   v9 = a4;
   v10 = 0;
-  v11 = KeAbPreAcquire(a1 + 112, 0LL, 0LL);
+  v11 = KeAbPreAcquire(a1 + 112, 0LL);
   if ( _InterlockedCompareExchange64(v5, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v5, 0, v11, (__int64)v5);
@@ -86,7 +86,7 @@ void __fastcall ExpWnfNotifyNameSubscribers(__int64 a1, int a2, int a3, unsigned
       }
       v16 = *(_QWORD *)(v15 + 1512);
       v17 = 0;
-      v18 = KeAbPreAcquire(v16 + 104, 0LL, 0LL);
+      v18 = KeAbPreAcquire(v16 + 104, 0LL);
       v19 = v18;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v16 + 104), 0LL) )
       {

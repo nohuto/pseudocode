@@ -320,7 +320,7 @@ LABEL_60:
     }
   }
   std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(&v37, (_QWORD *)a1);
-  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v40, &v37, *(_QWORD *)(a1 + 24));
+  std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v40, &v37);
   std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(&v41, (_QWORD *)(a1 + 48));
   std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v43, (_QWORD *)(a1 + 32));
   v43[2] = v30;

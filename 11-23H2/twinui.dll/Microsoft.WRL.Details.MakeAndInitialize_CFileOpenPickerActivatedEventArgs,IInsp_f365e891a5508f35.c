@@ -68,8 +68,7 @@ LABEL_5:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Microsoft::WRL::Details::ImplementsMarker<CActivatedEventArgsBase>,IWeakReferenceSource,Windows::ApplicationModel::Activation::IFileOpenPickerActivatedEventArgs,Windows::ApplicationModel::Activation::IFileOpenPickerActivatedEventArgs2,Windows::Foundation::Private::IComponentUIPrivateActivatedEventArgs,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::CloakedIid<IApplicationViewDataProvider>>>::CanCastTo(
                   (__int64)v10,
-                  v14,
-                  (__int64)a1);
+                  v14);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(CFileOpenPickerActivatedEventArgs *))(*(_QWORD *)*a1 + 8LL))(*a1);

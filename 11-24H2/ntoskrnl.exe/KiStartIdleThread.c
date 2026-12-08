@@ -14,20 +14,18 @@
 char __fastcall KiStartIdleThread(__int64 a1, struct _KPRCB *a2, __int64 a3)
 {
   _KSCHEDULER_SUBNODE *SchedulerSubNode; // rax
-  __int64 v7; // r8
-  _QWORD v9[7]; // [rsp+20h] [rbp-58h] BYREF
-  int v10; // [rsp+58h] [rbp-20h]
-  int v11; // [rsp+5Ch] [rbp-1Ch]
+  _QWORD v8[7]; // [rsp+20h] [rbp-58h] BYREF
+  int v9; // [rsp+58h] [rbp-20h]
+  int v10; // [rsp+5Ch] [rbp-1Ch]
 
-  memset_0(v9, 0, 0x48uLL);
-  v9[0] = a3;
-  v9[1] = KiIdleLoop;
-  v9[6] = *(_QWORD *)(a1 + 544);
+  memset_0(v8, 0, 0x48uLL);
+  v8[0] = a3;
+  v8[1] = KiIdleLoop;
+  v8[6] = *(_QWORD *)(a1 + 544);
   SchedulerSubNode = a2->SchedulerSubNode;
-  v11 = 2;
-  v7 = SchedulerSubNode->Affinity.Reserved[0];
-  v10 = SchedulerSubNode->Affinity.Reserved[0];
-  KiInitializeContextThread(a1, (__int64)v9, v7);
+  v10 = 2;
+  v9 = SchedulerSubNode->Affinity.Reserved[0];
+  KiInitializeContextThread(a1, (__int64)v8);
   KiStartPrcbThread(a1, (__int64)a2);
   *(_BYTE *)(a1 + 388) = 2;
   *(_BYTE *)(a1 + 113) = 1;

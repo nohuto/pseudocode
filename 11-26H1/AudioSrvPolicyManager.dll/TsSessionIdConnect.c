@@ -47,7 +47,7 @@ void __fastcall TsSessionIdConnect(DWORD a1)
     if ( *((_QWORD *)v4 + 3) == -130LL || !*(_WORD *)(*((_QWORD *)v4 + 3) + 130LL) )
     {
       v5 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-      if ( *(_DWORD *)v5 > 4u && tlgKeywordOn((__int64)v5, 0x20000LL, v5) )
+      if ( *(_DWORD *)v5 > 4u && tlgKeywordOn((__int64)v5, 0x20000LL) )
       {
         LODWORD(v15) = *(_DWORD *)v4;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(

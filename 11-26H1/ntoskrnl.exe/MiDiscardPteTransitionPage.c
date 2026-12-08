@@ -39,7 +39,7 @@ __int64 __fastcall MiDiscardPteTransitionPage(unsigned __int64 *BugCheckParamete
   }
   else
   {
-    result = MiLockTransitionLeafPageEx((ULONG_PTR)BugCheckParameter2, 0LL, 0LL);
+    result = MiLockTransitionLeafPageEx((ULONG_PTR)BugCheckParameter2, 0LL, 0);
     v4 = result;
     if ( !result )
     {

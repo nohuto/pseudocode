@@ -31,30 +31,29 @@ unsigned __int8 __fastcall KeFlushMultipleRangeTb(unsigned int a1, unsigned __in
   int v16; // eax
   bool v17; // zf
   volatile _KAFFINITY_EX *v18; // rax
-  __int64 v19; // r8
-  char v20; // r11
-  __int64 v21; // r9
-  char v22; // r10
-  unsigned __int8 v23; // bl
-  _DWORD *v24; // r9
-  __int64 v25; // rdx
-  unsigned __int8 v26; // al
-  struct _KPRCB *v27; // r9
-  _DWORD *v28; // r8
-  int v29; // eax
-  char v30; // [rsp+40h] [rbp-10h] BYREF
-  char v31[7]; // [rsp+41h] [rbp-Fh] BYREF
-  __int64 v32; // [rsp+48h] [rbp-8h] BYREF
-  unsigned __int8 v33; // [rsp+88h] [rbp+38h] BYREF
+  char v19; // r11
+  __int64 v20; // r9
+  char v21; // r10
+  unsigned __int8 v22; // bl
+  _DWORD *v23; // r9
+  __int64 v24; // rdx
+  unsigned __int8 v25; // al
+  struct _KPRCB *v26; // r9
+  _DWORD *v27; // r8
+  int v28; // eax
+  char v29; // [rsp+40h] [rbp-10h] BYREF
+  char v30[7]; // [rsp+41h] [rbp-Fh] BYREF
+  __int64 v31; // [rsp+48h] [rbp-8h] BYREF
+  unsigned __int8 v32; // [rsp+88h] [rbp+38h] BYREF
 
   LODWORD(v4) = 0;
   v5 = a1;
-  v32 = 0LL;
-  v30 = 0;
-  v31[0] = 0;
-  v33 = 0;
+  v31 = 0LL;
+  v29 = 0;
+  v30[0] = 0;
+  v32 = 0;
   v9 = 0;
-  if ( KiPreprocessFlushTb(0, a3, a4, &v30, &v33) )
+  if ( KiPreprocessFlushTb(0, a3, a4, &v29, &v32) )
   {
     if ( (_DWORD)v5 )
     {
@@ -71,13 +70,13 @@ unsigned __int8 __fastcall KeFlushMultipleRangeTb(unsigned int a1, unsigned __in
       && (CurrentIrql = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & 1) != 0)
       && CurrentIrql <= 0xFu )
     {
-      v13 = v33;
-      if ( v33 <= 0xFu && CurrentIrql >= 2u )
+      v13 = v32;
+      if ( v32 <= 0xFu && CurrentIrql >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v13 = v33;
-        v16 = ~(unsigned __int16)(-1LL << (v33 + 1));
+        v13 = v32;
+        v16 = ~(unsigned __int16)(-1LL << (v32 + 1));
         v17 = (v16 & SchedulerAssist[5]) == 0;
         SchedulerAssist[5] &= v16;
         if ( v17 )
@@ -88,19 +87,18 @@ unsigned __int8 __fastcall KeFlushMultipleRangeTb(unsigned int a1, unsigned __in
     }
     else
     {
-      v13 = v33;
+      v13 = v32;
     }
     __writecr8(v13);
     v9 = 1;
   }
   result = KiIsSecureProcessFlush(*a2, a3);
-  if ( result || v30 )
+  if ( result || v29 )
   {
-    KiPrepareFlushParameters(a3, (unsigned __int64 *)&v32, v31);
+    KiPrepareFlushParameters(a3, (unsigned __int64 *)&v31, v30);
     v18 = KiFlushAffinity(a4);
-    LOBYTE(v19) = v31[0];
-    LOBYTE(v21) = v20;
-    result = HvlFlushRangeListTb(v32, (__int64)v18, v19, v21, v22, v5, (__int64 *)a2);
+    LOBYTE(v20) = v19;
+    result = HvlFlushRangeListTb(v31, (__int64)v18, v30[0], v20, v21, v5, (__int64 *)a2);
     v9 |= result;
   }
   if ( v9 )
@@ -120,40 +118,40 @@ unsigned __int8 __fastcall KeFlushMultipleRangeTb(unsigned int a1, unsigned __in
   }
   if ( ExTbFlushActive != (_DWORD)v4 )
   {
-    v23 = KeGetCurrentIrql();
+    v22 = KeGetCurrentIrql();
     __writecr8(0xFuLL);
-    if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v23 <= 0xFu )
+    if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v22 <= 0xFu )
     {
-      v24 = KeGetCurrentPrcb()->SchedulerAssist;
-      if ( v23 == 15 )
+      v23 = KeGetCurrentPrcb()->SchedulerAssist;
+      if ( v22 == 15 )
       {
-        LODWORD(v25) = 0x8000;
+        LODWORD(v24) = 0x8000;
       }
       else
       {
-        v25 = (-1LL << (v23 + 1)) & 0xFFFC;
+        v24 = (-1LL << (v22 + 1)) & 0xFFFC;
       }
-      v24[5] |= v25;
+      v23[5] |= v24;
     }
     ExFlushTb(v5, (__int64)a2, a3);
     if ( (_DWORD)KiIrqlFlags )
     {
-      v26 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v26 <= 0xFu && v23 <= 0xFu && v26 >= 2u )
+      v25 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v25 <= 0xFu && v22 <= 0xFu && v25 >= 2u )
       {
-        v27 = KeGetCurrentPrcb();
-        v28 = v27->SchedulerAssist;
-        v29 = ~(unsigned __int16)(-1LL << (v23 + 1));
-        v17 = (v29 & v28[5]) == 0;
-        v28[5] &= v29;
+        v26 = KeGetCurrentPrcb();
+        v27 = v26->SchedulerAssist;
+        v28 = ~(unsigned __int16)(-1LL << (v22 + 1));
+        v17 = (v28 & v27[5]) == 0;
+        v27[5] &= v28;
         if ( v17 )
         {
-          KiRemoveSystemWorkPriorityKick(v27);
+          KiRemoveSystemWorkPriorityKick(v26);
         }
       }
     }
-    result = v23;
-    __writecr8(v23);
+    result = v22;
+    __writecr8(v22);
   }
   return result;
 }

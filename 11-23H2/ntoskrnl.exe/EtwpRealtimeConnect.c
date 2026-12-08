@@ -150,7 +150,7 @@ __int64 __fastcall EtwpRealtimeConnect(__int64 a1)
                     0,
                     EtwpRealTimeConnectionObjectType,
                     (__int64)v39,
-                    1u,
+                    1,
                     (__int64)Object,
                     160,
                     0,

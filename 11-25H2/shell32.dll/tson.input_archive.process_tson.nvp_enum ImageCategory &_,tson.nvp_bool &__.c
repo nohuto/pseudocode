@@ -34,7 +34,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum ImageCategory &>,tso
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v8) = 18;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v8, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v8);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v16, 4uLL);
     v4 = v16;
   }
@@ -49,7 +49,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum ImageCategory &>,tso
     goto LABEL_8;
   }
   LOBYTE(v11) = 10;
-  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v11, 2147944029LL);
+  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v11);
   v12 = *(_QWORD *)this;
   v13 = *(char **)(*(_QWORD *)this + 8LL);
   if ( (unsigned __int64)v13 < *(_QWORD *)(*(_QWORD *)this + 16LL) )

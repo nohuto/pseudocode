@@ -267,7 +267,7 @@ LABEL_13:
   if ( v23 )
   {
     v40 = MiReferenceControlAreaFile(v37);
-    if ( IoIsDeviceEjectable(*(_QWORD *)(v40 + 8), *(_QWORD *)(v40 + 8)) || (*(_DWORD *)(v41 + 52) & 0x11) != 0 )
+    if ( IoIsDeviceEjectable(*(_QWORD *)(v40 + 8)) || (*(_DWORD *)(v41 + 52) & 0x11) != 0 )
     {
       v31 = 0;
     }

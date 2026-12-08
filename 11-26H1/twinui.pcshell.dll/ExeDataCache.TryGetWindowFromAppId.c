@@ -19,45 +19,42 @@ __int64 __fastcall ExeDataCache::TryGetWindowFromAppId(__int64 a1, __int64 a2, _
   __int64 v6; // rdx
   const wchar_t *v7; // r8
   const wchar_t *v8; // rcx
-  __int64 v9; // rdx
-  __int64 v11; // [rsp+20h] [rbp-29h] BYREF
-  RTL_SRWLOCK *v12; // [rsp+28h] [rbp-21h] BYREF
-  __int64 v13; // [rsp+30h] [rbp-19h]
-  _BYTE v14[40]; // [rsp+38h] [rbp-11h] BYREF
-  _QWORD v15[4]; // [rsp+60h] [rbp+17h] BYREF
+  __int64 v10; // [rsp+20h] [rbp-29h] BYREF
+  RTL_SRWLOCK *v11; // [rsp+28h] [rbp-21h] BYREF
+  __int64 v12; // [rsp+30h] [rbp-19h]
+  _BYTE v13[40]; // [rsp+38h] [rbp-11h] BYREF
+  _QWORD v14[4]; // [rsp+60h] [rbp+17h] BYREF
 
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v12, (RTL_SRWLOCK *)a1);
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v11, (RTL_SRWLOCK *)a1);
   v6 = **(_QWORD **)(a1 + 8);
-  v11 = v6;
+  v10 = v6;
   while ( !*(_BYTE *)(v6 + 25) )
   {
-    v13 = *(_QWORD *)(v6 + 32);
-    ExeData::ExeData((ExeData *)v14, (__int64 **)(v6 + 40));
-    v7 = (const wchar_t *)v15;
-    if ( v15[3] > 7uLL )
+    v12 = *(_QWORD *)(v6 + 32);
+    ExeData::ExeData((ExeData *)v13, (__int64 **)(v6 + 40));
+    v7 = (const wchar_t *)v14;
+    if ( v14[3] > 7uLL )
     {
-      v7 = (const wchar_t *)v15[0];
+      v7 = (const wchar_t *)v14[0];
     }
     v8 = (const wchar_t *)a3;
     if ( *(_QWORD *)(a3 + 24) > 7uLL )
     {
       v8 = *(const wchar_t **)a3;
     }
-    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v8, *(_QWORD *)(a3 + 16), v7, v15[2]) )
+    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v8, *(_QWORD *)(a3 + 16), v7, v14[2]) )
     {
-      *(_QWORD *)a2 = v13;
+      *(_QWORD *)a2 = v12;
       *(_BYTE *)(a2 + 8) = 1;
-      ExeData::~ExeData((ExeData *)v14);
+      ExeData::~ExeData((ExeData *)v13);
       goto LABEL_11;
     }
-    ExeData::~ExeData((ExeData *)v14);
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-      &v11,
-      v9);
-    v6 = v11;
+    ExeData::~ExeData((ExeData *)v13);
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v10);
+    v6 = v10;
   }
   *(_BYTE *)(a2 + 8) = 0;
 LABEL_11:
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v12);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v11);
   return a2;
 }

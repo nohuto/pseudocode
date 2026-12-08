@@ -27,95 +27,93 @@ __int64 __fastcall RmpMemoryMonitorWorker(_QWORD *lpThreadParameter)
 {
   __int64 v2; // r12
   DWORD TickCount; // eax
-  __int64 v4; // rdx
-  char v5; // r15
-  int v6; // edx
-  int v7; // ebp
+  char v4; // r15
+  int v5; // edx
+  int v6; // ebp
   int i; // eax
+  int v8; // ebx
   int v9; // ebx
-  int v10; // ebx
-  DWORD v11; // edi
-  __int64 v12; // rbx
-  DWORD v13; // esi
+  DWORD v10; // edi
+  __int64 v11; // rbx
+  DWORD v12; // esi
   _QWORD *Value; // rdi
-  int v15; // eax
-  _TP_WORK *v16; // rcx
-  __int64 *v17; // rax
-  __int64 v18; // rcx
-  bool v19; // zf
-  DWORD v20; // edi
-  _QWORD *v21; // rbx
-  int v22; // eax
-  int v23; // edx
-  __int64 *v24; // rax
-  __int64 v25; // rcx
-  struct _RM_PARTITION *v26; // rbx
-  int v28; // ebx
-  DWORD v29; // edi
+  int v14; // eax
+  _TP_WORK *v15; // rcx
+  __int64 *v16; // rax
+  __int64 v17; // rcx
+  bool v18; // zf
+  DWORD v19; // edi
+  _QWORD *v20; // rbx
+  int v21; // eax
+  int v22; // edx
+  __int64 *v23; // rax
+  __int64 v24; // rcx
+  struct _RM_PARTITION *v25; // rbx
+  int v27; // ebx
+  DWORD v28; // edi
   PVOID Address; // [rsp+30h] [rbp-188h] BYREF
-  unsigned __int8 v31; // [rsp+38h] [rbp-180h] BYREF
-  unsigned __int8 v32; // [rsp+39h] [rbp-17Fh]
-  _QWORD v33[16]; // [rsp+50h] [rbp-168h] BYREF
-  _BYTE v34[144]; // [rsp+D0h] [rbp-E8h] BYREF
-  _EVENT_DATA_DESCRIPTOR v35; // [rsp+160h] [rbp-58h] BYREF
+  unsigned __int8 v30; // [rsp+38h] [rbp-180h] BYREF
+  unsigned __int8 v31; // [rsp+39h] [rbp-17Fh]
+  _QWORD v32[16]; // [rsp+50h] [rbp-168h] BYREF
+  _BYTE v33[144]; // [rsp+D0h] [rbp-E8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v34; // [rsp+160h] [rbp-58h] BYREF
 
-  HampUtilStartLockTracking((struct _CEM_LOCK_TRACKER *)v34);
+  HampUtilStartLockTracking((struct _CEM_LOCK_TRACKER *)v33);
   v2 = *(_QWORD *)(*lpThreadParameter + 24LL);
   TickCount = GetTickCount();
   *((_DWORD *)lpThreadParameter + 20) = TickCount;
   *((_DWORD *)lpThreadParameter + 22) = TickCount;
   RmpAcquireGlobalLock();
-  LOBYTE(v4) = 4;
-  RmpMemoryMonitorSetTimerIfEnabled((__int64)lpThreadParameter, v4);
+  RmpMemoryMonitorSetTimerIfEnabled((__int64)lpThreadParameter);
   RmpReleaseGlobalLock();
   RmpPolicyPrepareToCheckMetrics(
     (struct _RM_PARTITION *)*lpThreadParameter,
     (struct _RM_POLICY *)(v2 + 400),
-    (struct _RM_RESOURCE_USAGE_LIMITS *)v33,
+    (struct _RM_RESOURCE_USAGE_LIMITS *)v32,
     0LL);
-  v5 = 0;
+  v4 = 0;
   while ( 1 )
   {
-    v6 = 7;
-    if ( (unsigned __int8)v5 >= 4u )
+    v5 = 7;
+    if ( (unsigned __int8)v4 >= 4u )
     {
-      v6 = 39;
+      v5 = 39;
     }
-    RmpMemoryMonitorWaitForEvents((HANDLE *)lpThreadParameter, v6, 0xFFFFFFFF, (DWORD *)&Address);
-    v7 = (int)Address;
+    RmpMemoryMonitorWaitForEvents((HANDLE *)lpThreadParameter, v5, 0xFFFFFFFF, (DWORD *)&Address);
+    v6 = (int)Address;
     if ( (_DWORD)Address == 2 )
     {
       break;
     }
-    for ( i = RmpMemoryMonitorCheckMetricsAndRemediateSingleStep((__int64)lpThreadParameter, v33, &v31);
+    for ( i = RmpMemoryMonitorCheckMetricsAndRemediateSingleStep((__int64)lpThreadParameter, v32, &v30);
           i != 4;
-          i = RmpMemoryMonitorCheckMetricsAndRemediateSingleStep((__int64)lpThreadParameter, v33, &v31) )
+          i = RmpMemoryMonitorCheckMetricsAndRemediateSingleStep((__int64)lpThreadParameter, v32, &v30) )
     {
       if ( i == 3 )
       {
         break;
       }
-      v9 = 0;
+      v8 = 0;
       if ( i == 2 )
       {
         goto LABEL_8;
       }
     }
-    v9 = i;
+    v8 = i;
 LABEL_8:
     RmpMemoryMonitorUpdateMemoryUsageMetrics(
       (struct _RM_MEMORY_MONITOR_DATA *)lpThreadParameter,
-      (struct _RM_RESOURCE_USAGE_STATS *)&v31);
-    v5 = v32;
-    if ( v32 <= v31 )
+      (struct _RM_RESOURCE_USAGE_STATS *)&v30);
+    v4 = v31;
+    if ( v31 <= v30 )
     {
-      v5 = v31;
+      v4 = v30;
     }
-    if ( v9 == 4 )
+    if ( v8 == 4 )
     {
       break;
     }
-    if ( v7 != 1 && v9 == 3 && (unsigned int)dword_1800DB1E0 > 4 && tlgKeywordOn((__int64)&dword_1800DB1E0, 1LL) )
+    if ( v6 != 1 && v8 == 3 && (unsigned int)dword_1800DB1E0 > 4 && tlgKeywordOn((__int64)&dword_1800DB1E0, 1LL) )
     {
       tlgWriteTransfer_EventWriteTransfer(
         (__int64)&dword_1800DB1E0,
@@ -123,38 +121,38 @@ LABEL_8:
         0LL,
         0LL,
         2u,
-        &v35);
+        &v34);
     }
     if ( *(_DWORD *)(v2 + 496) )
     {
-      v28 = *((_DWORD *)lpThreadParameter + 20);
-      v29 = *((_DWORD *)lpThreadParameter + 19);
-      if ( GetTickCount() - v28 >= v29 )
+      v27 = *((_DWORD *)lpThreadParameter + 20);
+      v28 = *((_DWORD *)lpThreadParameter + 19);
+      if ( GetTickCount() - v27 >= v28 )
       {
         RmpMemoryMonitorCheckAndApplyActiveLowPriPolicy(
           (struct _RM_MEMORY_MONITOR_DATA *)lpThreadParameter,
-          (struct _RM_RESOURCE_USAGE_LIMITS *)v33);
+          (struct _RM_RESOURCE_USAGE_LIMITS *)v32);
         *((_DWORD *)lpThreadParameter + 20) = GetTickCount();
       }
     }
     if ( *(_DWORD *)(v2 + 500) )
     {
-      v10 = *((_DWORD *)lpThreadParameter + 22);
-      v11 = *((_DWORD *)lpThreadParameter + 21);
-      if ( GetTickCount() - v10 >= v11
-        && !(unsigned int)RmpMemoryMonitorCheckAndApplyLazyEmptyPolicy((__int64)lpThreadParameter, v33) )
+      v9 = *((_DWORD *)lpThreadParameter + 22);
+      v10 = *((_DWORD *)lpThreadParameter + 21);
+      if ( GetTickCount() - v9 >= v10
+        && !(unsigned int)RmpMemoryMonitorCheckAndApplyLazyEmptyPolicy((__int64)lpThreadParameter, v32) )
       {
         *((_DWORD *)lpThreadParameter + 22) = GetTickCount();
       }
     }
-    v12 = *(_QWORD *)(*(_QWORD *)(*lpThreadParameter + 24LL) + 3536LL);
-    if ( v12 )
+    v11 = *(_QWORD *)(*(_QWORD *)(*lpThreadParameter + 24LL) + 3536LL);
+    if ( v11 )
     {
-      v13 = HampLockTrackerId;
+      v12 = HampLockTrackerId;
       if ( HampLockTrackerId != -1 )
       {
         Value = TlsGetValue(HampLockTrackerId);
-        if ( *(_QWORD *)TlsGetValue(v13) )
+        if ( *(_QWORD *)TlsGetValue(v12) )
         {
           __int2c();
         }
@@ -163,82 +161,82 @@ LABEL_8:
       }
       RtlAcquireSRWLockExclusive(&RmpGlobalLock);
       dword_1800DC580 = GetCurrentThreadId();
-      v15 = *(_DWORD *)(v12 + 160);
-      if ( (v15 & 3) == 0 )
+      v14 = *(_DWORD *)(v11 + 160);
+      if ( (v14 & 3) == 0 )
       {
-        v16 = *(_TP_WORK **)(v12 + 144);
-        *(_DWORD *)(v12 + 160) = v15 | 1;
-        TpPostWork(v16);
+        v15 = *(_TP_WORK **)(v11 + 144);
+        *(_DWORD *)(v11 + 160) = v14 | 1;
+        TpPostWork(v15);
       }
       dword_1800DC580 = 0;
       RtlReleaseSRWLockExclusive(&RmpGlobalLock);
       if ( HampLockTrackerId != -1 )
       {
-        v17 = (__int64 *)TlsGetValue(HampLockTrackerId);
-        v18 = *v17;
-        if ( (*v17 & 1) == 0 )
+        v16 = (__int64 *)TlsGetValue(HampLockTrackerId);
+        v17 = *v16;
+        if ( (*v16 & 1) == 0 )
         {
           __int2c();
         }
-        v19 = v17[1]-- == 1;
-        if ( v19 )
+        v18 = v16[1]-- == 1;
+        if ( v18 )
         {
-          *v17 = v18 & 0xFFFFFFFFFFFFFFFEuLL;
+          *v16 = v17 & 0xFFFFFFFFFFFFFFFEuLL;
         }
       }
     }
-    if ( v7 == 1 || RmpMemoryMonitorCheckEvent((void *)lpThreadParameter[2]) )
+    if ( v6 == 1 || RmpMemoryMonitorCheckEvent((void *)lpThreadParameter[2]) )
     {
-      v20 = HampLockTrackerId;
+      v19 = HampLockTrackerId;
       if ( HampLockTrackerId != -1 )
       {
-        v21 = TlsGetValue(HampLockTrackerId);
-        if ( *(_QWORD *)TlsGetValue(v20) )
+        v20 = TlsGetValue(HampLockTrackerId);
+        if ( *(_QWORD *)TlsGetValue(v19) )
         {
           __int2c();
         }
-        *v21 |= 1uLL;
-        ++v21[1];
+        *v20 |= 1uLL;
+        ++v20[1];
       }
       RtlAcquireSRWLockExclusive(&RmpGlobalLock);
       dword_1800DC580 = GetCurrentThreadId();
-      v22 = *(_DWORD *)(*(_QWORD *)(*lpThreadParameter + 24LL) + 656LL);
-      if ( (v22 & 1) == 0 )
+      v21 = *(_DWORD *)(*(_QWORD *)(*lpThreadParameter + 24LL) + 656LL);
+      if ( (v21 & 1) == 0 )
       {
-        v23 = 2;
-        if ( (v22 & 2) == 0 )
+        v22 = 2;
+        if ( (v21 & 2) == 0 )
         {
-          v23 = 1;
+          v22 = 1;
         }
-        RmpMemoryMonitorSetTimer(lpThreadParameter, v23, v5);
+        RmpMemoryMonitorSetTimer(lpThreadParameter, v22, v4);
       }
       dword_1800DC580 = 0;
       RtlReleaseSRWLockExclusive(&RmpGlobalLock);
       if ( HampLockTrackerId != -1 )
       {
-        v24 = (__int64 *)TlsGetValue(HampLockTrackerId);
-        v25 = *v24;
-        if ( (*v24 & 1) == 0 )
+        v23 = (__int64 *)TlsGetValue(HampLockTrackerId);
+        v24 = *v23;
+        if ( (*v23 & 1) == 0 )
         {
           __int2c();
         }
-        v19 = v24[1]-- == 1;
-        if ( v19 )
+        v18 = v23[1]-- == 1;
+        if ( v18 )
         {
-          *v24 = v25 & 0xFFFFFFFFFFFFFFFEuLL;
+          *v23 = v24 & 0xFFFFFFFFFFFFFFFEuLL;
         }
       }
     }
   }
   TpSetTimer((PTP_TIMER)lpThreadParameter[8], 0LL, 0, 0);
   TpWaitForTimer((PTP_TIMER)lpThreadParameter[8], 1u);
-  v26 = (struct _RM_PARTITION *)*lpThreadParameter;
+  v25 = (struct _RM_PARTITION *)*lpThreadParameter;
   RmpPartitionTableRemovePartition(
     (PRTL_SRWLOCK)(*(_QWORD *)(*lpThreadParameter + 24LL) + 312LL),
     (HANDLE *)*lpThreadParameter,
     (unsigned int **)&Address);
-  RmpPartitionCleanup(v26);
-  RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v26);
+  RmpPartitionCleanup(v25);
+  RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v25);
   CempLockTrackerClearForThread(HampLockTrackerId);
   _InterlockedDecrement((volatile signed __int32 *)Address);
   RtlWakeAddressAll(Address);

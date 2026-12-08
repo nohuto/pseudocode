@@ -31,7 +31,7 @@ void __fastcall SmEtwEnableCallback(LPCGUID SourceId, ULONG ControlCode, UCHAR L
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v5 = KeAbPreAcquire((__int64)&qword_140E28960, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)&qword_140E28960, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E28960, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E28960, 0, v5, (__int64)&qword_140E28960);

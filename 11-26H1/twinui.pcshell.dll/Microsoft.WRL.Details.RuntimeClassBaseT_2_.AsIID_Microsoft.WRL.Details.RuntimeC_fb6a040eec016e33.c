@@ -30,7 +30,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     }
     else
     {
-      if ( !InlineIsEqualGUID(v7, &GUID_000214e4_0000_0000_c000_000000000046, v8, a1 + 8) )
+      if ( !InlineIsEqualGUID(v7, &GUID_000214e4_0000_0000_c000_000000000046) )
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::ChainInterfaces<IFlexibleTaskbarPinnedList,IPinnedList2,IPinnedList,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IPinnedList3,IPinnedListTombstones,IExplorerCommand,CWRLObjectWithSite>::CanCastTo(
                       v10 + 8,

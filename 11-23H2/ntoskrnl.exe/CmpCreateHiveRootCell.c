@@ -106,7 +106,7 @@ __int64 __fastcall CmpCreateHiveRootCell(
     }
     if ( (*(_DWORD *)(BugCheckParameter2 + 4112) & 0x20) != 0 )
     {
-      P = CmpGenerateAppHiveSecurityDescriptor(v37 + 32, v37);
+      P = CmpGenerateAppHiveSecurityDescriptor(v37 + 32);
       if ( !P )
       {
         SecurityDescriptorNode = -1073741670;

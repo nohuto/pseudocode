@@ -369,7 +369,7 @@ LABEL_75:
               v28 = ZeroPte | 0x8000000000000000uLL;
             }
             *(_QWORD *)v19 = v28;
-            MiWritePteShadow(v19, v28);
+            MiWritePteShadow(v19);
             goto LABEL_34;
           }
           if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

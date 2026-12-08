@@ -17,73 +17,54 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::
 {
   __int64 v7; // rbx
   unsigned __int64 v8; // rsi
-  __int64 v9; // rax
-  __int64 v10; // rdx
-  unsigned __int64 v11; // r8
-  const void *v12; // rax
-  size_t v13; // r8
-  const void *v14; // r9
-  int v15; // eax
-  __int64 v16; // rcx
-  __int64 v17; // r14
-  size_t v18; // rbp
-  size_t v19; // rbx
-  __int64 v20; // rax
-  __int64 v21; // rdx
-  size_t v22; // r8
-  const void *v23; // rax
-  size_t v24; // r8
-  const void *v25; // r9
-  int v26; // eax
-  __int64 v28; // rax
-  __int64 v29; // rdx
+  const void *v9; // rax
+  size_t v10; // r8
+  const void *v11; // r9
+  int v12; // eax
+  __int64 v13; // rcx
+  __int64 v14; // r14
+  size_t v15; // rbp
+  size_t v16; // rbx
+  const void *v17; // rax
+  size_t v18; // r8
+  const void *v19; // r9
+  int v20; // eax
+  const void *v22; // rax
+  size_t v23; // r8
+  const void *v24; // r9
+  int v25; // eax
+  __int64 v26; // rbx
+  __int64 *v27; // rax
+  const void *v28; // rax
+  const void *v29; // rdx
   size_t v30; // r8
-  const void *v31; // rax
-  size_t v32; // r8
-  const void *v33; // r9
-  int v34; // eax
-  __int64 v35; // rbx
-  __int64 *v36; // rax
-  __int64 v37; // rax
-  const void *v38; // rax
-  const void *v39; // rdx
-  size_t v40; // r8
-  int v41; // eax
-  __int64 **v42; // rax
-  __int64 *v43; // rbx
-  unsigned __int64 v44; // rbp
-  __int64 v45; // rax
-  __int64 v46; // rdx
-  unsigned __int64 v47; // r8
+  int v31; // eax
+  __int64 **v32; // rax
+  __int64 *v33; // rbx
+  unsigned __int64 v34; // rbp
+  const void *v35; // rax
+  size_t v36; // r8
+  const void *v37; // r9
+  int v38; // eax
+  bool v39; // zf
+  __int64 i; // rax
+  unsigned __int64 v41; // rbp
+  const void *v42; // rax
+  size_t v43; // r8
+  const void *v44; // r9
+  int v45; // eax
+  __int64 v46; // rbx
+  unsigned __int64 v47; // rsi
   const void *v48; // rax
   size_t v49; // r8
   const void *v50; // r9
   int v51; // eax
-  bool v52; // zf
-  __int64 i; // rax
-  unsigned __int64 v54; // rbp
-  __int64 v55; // rax
-  __int64 v56; // rdx
-  unsigned __int64 v57; // r8
-  const void *v58; // rax
-  size_t v59; // r8
-  const void *v60; // r9
-  int v61; // eax
-  __int64 v62; // rbx
-  unsigned __int64 v63; // rsi
-  __int64 v64; // rax
-  __int64 v65; // rdx
-  __int64 v66; // r8
-  const void *v67; // rax
-  size_t v68; // r8
-  const void *v69; // r9
-  int v70; // eax
-  char v71; // al
-  __int128 v72; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v73; // [rsp+30h] [rbp-38h]
-  __int64 *v74; // [rsp+70h] [rbp+8h] BYREF
+  char v52; // al
+  __int128 v53; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v54; // [rsp+30h] [rbp-38h]
+  __int64 *v55; // [rsp+70h] [rbp+8h] BYREF
 
-  v74 = a1;
+  v55 = a1;
   if ( *((_BYTE *)a3 + 25) )
   {
     v7 = Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_name_to_value_ActiveState + 16;
@@ -92,236 +73,206 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::
                    + 25LL) )
     {
       v8 = *(_QWORD *)(*(_QWORD *)v7 + 48LL);
-      v9 = std::_String_val<std::_Simple_types<char>>::_Myptr(*(_QWORD *)v7 + 32LL);
-      v11 = *(_QWORD *)(a4 + 16);
-      if ( v11 >= v8 )
+      std::_String_val<std::_Simple_types<char>>::_Myptr(*(_QWORD *)v7 + 32LL);
+      v9 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
+      v12 = memcmp_0(v11, v9, v10);
+      if ( v12 )
       {
-        v11 = v8;
-      }
-      v12 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(a4, v10, v11, v9);
-      v15 = memcmp_0(v14, v12, v13);
-      if ( v15 )
-      {
-        if ( v15 < 0 )
+        if ( v12 < 0 )
         {
-          goto LABEL_9;
+          goto LABEL_7;
         }
-LABEL_63:
+LABEL_53:
         std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::ActiveState,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::ActiveState>>,0>>::_Find_lower_bound<std::string>(
-          v16,
-          &v72,
+          v13,
+          &v53,
           a4);
-        v62 = v73;
-        if ( !*(_BYTE *)(v73 + 25) )
+        v46 = v54;
+        if ( !*(_BYTE *)(v54 + 25) )
         {
-          v63 = *(_QWORD *)(v73 + 48);
-          v64 = std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
-          v66 = v63;
-          if ( v63 >= *(_QWORD *)(a4 + 16) )
+          v47 = *(_QWORD *)(v54 + 48);
+          std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
+          v48 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(v46 + 32);
+          v51 = memcmp_0(v50, v48, v49);
+          if ( v51 )
           {
-            v66 = *(_QWORD *)(a4 + 16);
-          }
-          v67 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(v62 + 32, v65, v66, v64);
-          v70 = memcmp_0(v69, v67, v68);
-          if ( v70 )
-          {
-            if ( v70 < 0 )
+            if ( v51 < 0 )
             {
-              goto LABEL_68;
+              goto LABEL_56;
             }
           }
-          else if ( *(_QWORD *)(a4 + 16) < v63 )
+          else if ( *(_QWORD *)(a4 + 16) < v47 )
           {
-            goto LABEL_68;
+            goto LABEL_56;
           }
-          v71 = 1;
-          goto LABEL_69;
+          v52 = 1;
+          goto LABEL_57;
         }
-LABEL_68:
-        v71 = 0;
-LABEL_69:
-        if ( !v71 )
+LABEL_56:
+        v52 = 0;
+LABEL_57:
+        if ( !v52 )
         {
-          *(_OWORD *)a2 = v72;
-          goto LABEL_17;
+          *(_OWORD *)a2 = v53;
+          goto LABEL_13;
         }
-        *(_QWORD *)a2 = v62;
+        *(_QWORD *)a2 = v46;
         *(_QWORD *)(a2 + 8) = 2LL;
-LABEL_42:
+LABEL_34:
         *(_BYTE *)(a2 + 16) = 1;
-        goto LABEL_18;
+        goto LABEL_14;
       }
       if ( v8 >= *(_QWORD *)(a4 + 16) )
       {
-        goto LABEL_63;
+        goto LABEL_53;
       }
     }
-LABEL_9:
+LABEL_7:
     *(_QWORD *)a2 = *(_QWORD *)v7;
-LABEL_10:
+LABEL_8:
     *(_QWORD *)(a2 + 8) = 0LL;
-LABEL_17:
+LABEL_13:
     *(_BYTE *)(a2 + 16) = 0;
-    goto LABEL_18;
+    goto LABEL_14;
   }
-  v17 = (__int64)(a3 + 4);
-  v18 = *(_QWORD *)(a4 + 16);
-  v19 = a3[6];
+  v14 = (__int64)(a3 + 4);
+  v15 = *(_QWORD *)(a4 + 16);
+  v16 = a3[6];
   if ( a3 == *(__int64 **)Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_name_to_value_ActiveState )
   {
-    v20 = std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
-    v22 = v19;
-    if ( v19 >= v18 )
+    std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
+    v17 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(v14);
+    v20 = memcmp_0(v19, v17, v18);
+    if ( v20 )
     {
-      v22 = v18;
-    }
-    v23 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(v17, v21, v22, v20);
-    v26 = memcmp_0(v25, v23, v24);
-    if ( v26 )
-    {
-      if ( v26 >= 0 )
+      if ( v20 >= 0 )
       {
-        goto LABEL_63;
+        goto LABEL_53;
       }
     }
-    else if ( v18 >= v19 )
+    else if ( v15 >= v16 )
     {
-      goto LABEL_63;
+      goto LABEL_53;
     }
-    goto LABEL_16;
+    goto LABEL_12;
   }
-  v28 = std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
-  v30 = v19;
-  if ( v19 >= v18 )
+  std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
+  v22 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(v14);
+  v25 = memcmp_0(v24, v22, v23);
+  if ( v25 )
   {
-    v30 = v18;
-  }
-  v31 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(v17, v29, v30, v28);
-  v34 = memcmp_0(v33, v31, v32);
-  if ( v34 )
-  {
-    if ( v34 < 0 )
+    if ( v25 < 0 )
     {
-LABEL_25:
-      v35 = *a3;
+LABEL_19:
+      v26 = *a3;
       if ( *(_BYTE *)(*a3 + 25) )
       {
-        v35 = a3[1];
-        v36 = a3;
-        while ( !*(_BYTE *)(v35 + 25) && v36 == *(__int64 **)v35 )
+        v26 = a3[1];
+        v27 = a3;
+        while ( !*(_BYTE *)(v26 + 25) && v27 == *(__int64 **)v26 )
         {
-          v36 = (__int64 *)v35;
-          v35 = *(_QWORD *)(v35 + 8);
+          v27 = (__int64 *)v26;
+          v26 = *(_QWORD *)(v26 + 8);
         }
-        if ( *((_BYTE *)v36 + 25) )
+        if ( *((_BYTE *)v27 + 25) )
         {
-          v35 = (__int64)v36;
+          v26 = (__int64)v27;
         }
       }
       else
       {
-        for ( i = *(_QWORD *)(v35 + 16); !*(_BYTE *)(i + 25); i = *(_QWORD *)(i + 16) )
+        for ( i = *(_QWORD *)(v26 + 16); !*(_BYTE *)(i + 25); i = *(_QWORD *)(i + 16) )
         {
-          v35 = i;
+          v26 = i;
         }
       }
-      v54 = *(_QWORD *)(v35 + 48);
-      v55 = std::_String_val<std::_Simple_types<char>>::_Myptr(v35 + 32);
-      v57 = *(_QWORD *)(a4 + 16);
-      if ( v57 >= v54 )
+      v41 = *(_QWORD *)(v26 + 48);
+      std::_String_val<std::_Simple_types<char>>::_Myptr(v26 + 32);
+      v42 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
+      v45 = memcmp_0(v44, v42, v43);
+      if ( v45 )
       {
-        v57 = v54;
-      }
-      v58 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(a4, v56, v57, v55);
-      v61 = memcmp_0(v60, v58, v59);
-      if ( v61 )
-      {
-        if ( v61 >= 0 )
+        if ( v45 >= 0 )
         {
-          goto LABEL_63;
+          goto LABEL_53;
         }
       }
-      else if ( v54 >= *(_QWORD *)(a4 + 16) )
+      else if ( v41 >= *(_QWORD *)(a4 + 16) )
       {
-        goto LABEL_63;
+        goto LABEL_53;
       }
-      if ( *(_BYTE *)(*(_QWORD *)(v35 + 16) + 25LL) )
+      if ( *(_BYTE *)(*(_QWORD *)(v26 + 16) + 25LL) )
       {
-        *(_QWORD *)a2 = v35;
-        goto LABEL_10;
+        *(_QWORD *)a2 = v26;
+        goto LABEL_8;
       }
-LABEL_16:
+LABEL_12:
       *(_QWORD *)(a2 + 8) = 1LL;
       *(_QWORD *)a2 = a3;
-      goto LABEL_17;
+      goto LABEL_13;
     }
   }
   else
   {
-    if ( v18 < v19 )
+    if ( v15 < v16 )
     {
-      goto LABEL_25;
+      goto LABEL_19;
     }
-    if ( v18 <= v19 )
+    if ( v15 <= v16 )
     {
-      v17 = (__int64)(a3 + 4);
+      v14 = (__int64)(a3 + 4);
     }
   }
-  v37 = std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
-  v38 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(v17, v37);
-  v40 = v19;
-  if ( v18 < v19 )
+  std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
+  v28 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr(v14);
+  v30 = v16;
+  if ( v15 < v16 )
   {
-    v40 = v18;
+    v30 = v15;
   }
-  v41 = memcmp_0(v38, v39, v40);
-  if ( v41 )
+  v31 = memcmp_0(v28, v29, v30);
+  if ( v31 )
   {
-    if ( v41 < 0 )
+    if ( v31 < 0 )
     {
-      goto LABEL_34;
+      goto LABEL_28;
     }
-LABEL_41:
+LABEL_33:
     *(_QWORD *)a2 = a3;
     *(_QWORD *)(a2 + 8) = 0LL;
-    goto LABEL_42;
+    goto LABEL_34;
   }
-  if ( v19 >= v18 )
+  if ( v16 >= v15 )
   {
-    goto LABEL_41;
+    goto LABEL_33;
   }
-LABEL_34:
-  v74 = a3;
-  v42 = std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>,std::_Iterator_base0>::operator++(&v74);
-  v43 = *v42;
-  if ( !*((_BYTE *)*v42 + 25) )
+LABEL_28:
+  v55 = a3;
+  v32 = std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>,std::_Iterator_base0>::operator++(&v55);
+  v33 = *v32;
+  if ( !*((_BYTE *)*v32 + 25) )
   {
-    v44 = v43[6];
-    v45 = std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
-    v47 = v44;
-    if ( v44 >= *(_QWORD *)(a4 + 16) )
+    v34 = v33[6];
+    std::_String_val<std::_Simple_types<char>>::_Myptr(a4);
+    v35 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr((__int64)(v33 + 4));
+    v38 = memcmp_0(v37, v35, v36);
+    if ( v38 )
     {
-      v47 = *(_QWORD *)(a4 + 16);
-    }
-    v48 = (const void *)std::_String_val<std::_Simple_types<char>>::_Myptr((__int64)(v43 + 4), v46, v47, v45);
-    v51 = memcmp_0(v50, v48, v49);
-    if ( v51 )
-    {
-      if ( v51 >= 0 )
+      if ( v38 >= 0 )
       {
-        goto LABEL_63;
+        goto LABEL_53;
       }
     }
-    else if ( *(_QWORD *)(a4 + 16) >= v44 )
+    else if ( *(_QWORD *)(a4 + 16) >= v34 )
     {
-      goto LABEL_63;
+      goto LABEL_53;
     }
   }
-  v52 = *(_BYTE *)(a3[2] + 25) == 0;
+  v39 = *(_BYTE *)(a3[2] + 25) == 0;
   *(_BYTE *)(a2 + 16) = 0;
-  if ( v52 )
+  if ( v39 )
   {
-    *(_QWORD *)a2 = v43;
+    *(_QWORD *)a2 = v33;
     *(_QWORD *)(a2 + 8) = 1LL;
   }
   else
@@ -329,7 +280,7 @@ LABEL_34:
     *(_QWORD *)a2 = a3;
     *(_QWORD *)(a2 + 8) = 0LL;
   }
-LABEL_18:
+LABEL_14:
   *(_DWORD *)(a2 + 17) = 0;
   *(_WORD *)(a2 + 21) = 0;
   *(_BYTE *)(a2 + 23) = 0;

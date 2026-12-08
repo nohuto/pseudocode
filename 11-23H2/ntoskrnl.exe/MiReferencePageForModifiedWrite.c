@@ -22,7 +22,8 @@ __int64 __fastcall MiReferencePageForModifiedWrite(ULONG_PTR BugCheckParameter2,
   char v6; // al
   char v7; // al
   __int64 result; // rax
-  int v9; // edx
+  int v9; // r8d
+  char v10; // dl
 
   v4 = *(volatile signed __int64 **)(qword_140C67488 + 8 * ((*(_QWORD *)(BugCheckParameter2 + 40) >> 43) & 0x3FFLL));
   if ( (a2 & 1) != 0 )
@@ -49,12 +50,13 @@ LABEL_3:
     }
     return v5;
   }
-  v9 = (*(_DWORD *)(BugCheckParameter2 + 16) >> 10) & 1 | 2;
+  v9 = (*(_DWORD *)(BugCheckParameter2 + 16) >> 10) & 1;
+  v10 = v9 | 2;
   if ( (a2 & 2) == 0 )
   {
-    LOBYTE(v9) = (*(_DWORD *)(BugCheckParameter2 + 16) & 0x400) != 0;
+    v10 = v9;
   }
-  result = MiChargeForWriteInProgressPage(v4, v9, (*(_DWORD *)(BugCheckParameter2 + 16) >> 10) & 1);
+  result = MiChargeForWriteInProgressPage(v4, v10);
   v5 = result;
   if ( (_DWORD)result )
   {

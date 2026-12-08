@@ -40,7 +40,7 @@ __int64 __fastcall vscan_fn(
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
 }

@@ -6,7 +6,7 @@
  *     ??1?$com_ptr@VSnapFlyoutHost@@@winrt@@QEAA@XZ
  */
 
-void __fastcall SnapFlyoutHost::StartXamlExplorerHostThread_::_1_::dtor_2(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall SnapFlyoutHost::StartXamlExplorerHostThread_::_1_::dtor_2(__int64 a1, __int64 a2)
 {
-  winrt::com_ptr<SnapFlyoutHost>::~com_ptr<SnapFlyoutHost>((_QWORD **)(a2 + 128), a2, a3);
+  winrt::com_ptr<SnapFlyoutHost>::~com_ptr<SnapFlyoutHost>((_QWORD **)(a2 + 128));
 }

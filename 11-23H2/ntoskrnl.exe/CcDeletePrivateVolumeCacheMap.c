@@ -24,31 +24,27 @@ void __fastcall CcDeletePrivateVolumeCacheMap(char *P)
 {
   __int64 *v1; // rdi
   __int64 v3; // rbp
-  __int64 v4; // r9
-  void *v5; // rcx
-  _DWORD *v6; // rcx
-  __int64 **v7; // rsi
-  __int64 *v8; // rcx
-  __int64 v9; // rax
-  void *v10; // rcx
-  __int64 **v11; // rsi
-  __int64 *v12; // rax
-  __int64 *v13; // r14
-  __int64 v14; // rcx
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  bool v18; // zf
+  void *v4; // rcx
+  _DWORD *v5; // rcx
+  __int64 **v6; // rsi
+  __int64 *v7; // rcx
+  __int64 v8; // rax
+  void *v9; // rcx
+  __int64 **v10; // rsi
+  __int64 *v11; // rax
+  __int64 *v12; // r14
+  __int64 v13; // rcx
+  bool v14; // zf
   unsigned __int64 OldIrql; // rdi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v23; // eax
+  int v19; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-38h] BYREF
-  char v25; // [rsp+80h] [rbp+8h] BYREF
+  char v21; // [rsp+80h] [rbp+8h] BYREF
 
   v1 = 0LL;
-  v25 = 0;
+  v21 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
   DbgPrintEx(
     0x7Fu,
@@ -69,17 +65,17 @@ void __fastcall CcDeletePrivateVolumeCacheMap(char *P)
     *((_DWORD *)P + 6));
   KeSetEvent((PRKEVENT)P + 49, 0, 0);
   KeSetEvent((PRKEVENT)P + 50, 0, 0);
-  v5 = (void *)*((_QWORD *)P + 153);
-  if ( v5 )
+  v4 = (void *)*((_QWORD *)P + 153);
+  if ( v4 )
   {
-    ZwWaitForSingleObject(v5, 0, 0LL);
+    ZwWaitForSingleObject(v4, 0, 0LL);
     ZwClose(*((HANDLE *)P + 153));
     *((_QWORD *)P + 153) = 0LL;
   }
-  v6 = (_DWORD *)*((_QWORD *)P + 5);
-  if ( v6 )
+  v5 = (_DWORD *)*((_QWORD *)P + 5);
+  if ( v5 )
   {
-    CcDecrementVolumeUseCountWithDelete(v6, 0LL, &v25, v4);
+    CcDecrementVolumeUseCountWithDelete(v5, 0, &v21);
   }
   while ( *((_QWORD *)P + 1) != 1LL )
   {
@@ -91,28 +87,28 @@ void __fastcall CcDeletePrivateVolumeCacheMap(char *P)
     P[984] = 0;
     KeCancelTimer((PKTIMER)(P + 920));
   }
-  v7 = (__int64 **)(P + 1544);
+  v6 = (__int64 **)(P + 1544);
   while ( 1 )
   {
-    v8 = *v7;
-    if ( *v7 == (__int64 *)v7 )
+    v7 = *v6;
+    if ( *v6 == (__int64 *)v6 )
     {
       break;
     }
-    v9 = *v8;
-    if ( (__int64 **)v8[1] != v7 || *(__int64 **)(v9 + 8) != v8 )
+    v8 = *v7;
+    if ( (__int64 **)v7[1] != v6 || *(__int64 **)(v8 + 8) != v7 )
     {
 LABEL_23:
       __fastfail(3u);
     }
-    *v7 = (__int64 *)v9;
-    *(_QWORD *)(v9 + 8) = v7;
-    ExFreePoolWithTag(v8, 'qWcC');
+    *v6 = (__int64 *)v8;
+    *(_QWORD *)(v8 + 8) = v6;
+    ExFreePoolWithTag(v7, 'qWcC');
   }
-  v10 = (void *)*((_QWORD *)P + 134);
-  if ( v10 )
+  v9 = (void *)*((_QWORD *)P + 134);
+  if ( v9 )
   {
-    ExFreePoolWithTag(v10, 'pTcC');
+    ExFreePoolWithTag(v9, 'pTcC');
     *((_QWORD *)P + 134) = 0LL;
   }
   CcForEachNumaNode(
@@ -125,27 +121,27 @@ LABEL_23:
     v3,
     (__int64)P,
     0LL);
-  v11 = (__int64 **)(P + 48);
+  v10 = (__int64 **)(P + 48);
   while ( 1 )
   {
-    v12 = *v11;
-    v13 = v1;
-    if ( *v11 == (__int64 *)v11 )
+    v11 = *v10;
+    v12 = v1;
+    if ( *v10 == (__int64 *)v10 )
     {
       break;
     }
-    v14 = *v12;
-    if ( (__int64 **)v12[1] != v11 || *(__int64 **)(v14 + 8) != v12 )
+    v13 = *v11;
+    if ( (__int64 **)v11[1] != v10 || *(__int64 **)(v13 + 8) != v11 )
     {
       goto LABEL_23;
     }
-    *v11 = (__int64 *)v14;
-    v1 = v12 - 4;
-    *(_QWORD *)(v14 + 8) = v11;
-    CcDeleteNumaNode((__int64)(v12 - 4));
-    if ( v13 )
+    *v10 = (__int64 *)v13;
+    v1 = v11 - 4;
+    *(_QWORD *)(v13 + 8) = v10;
+    CcDeleteNumaNode((__int64)(v11 - 4));
+    if ( v12 )
     {
-      v1 = v13;
+      v1 = v12;
     }
   }
   if ( v1 )
@@ -162,12 +158,12 @@ LABEL_23:
     *((_DWORD *)P + 6),
     *(_DWORD *)(v3 + 48) - 1);
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v3 + 768), &LockHandle);
-  v18 = (*(_DWORD *)(v3 + 48))-- == 1;
-  if ( v18 )
+  v14 = (*(_DWORD *)(v3 + 48))-- == 1;
+  if ( v14 )
   {
     KeSetEvent((PRKEVENT)(v3 + 56), 0, 0);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v15, v16, v17);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -179,10 +175,10 @@ LABEL_23:
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v23 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v18 = (v23 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v23;
-      if ( v18 )
+      v19 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v14 = (v19 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v19;
+      if ( v14 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

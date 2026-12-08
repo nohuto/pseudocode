@@ -100,7 +100,7 @@ __int64 __fastcall AleNotifyEndpointDeactivate(__int64 a1, __int64 a2, int a3)
     }
     LODWORD(v27) = *(_DWORD *)(v17 + 72);
     v19 = *(_QWORD *)(v17 + 144);
-    if ( !v19 || (v6 = WfpAleMarshalFqbnValue(*(_QWORD *)(*(_QWORD *)(v19 + 8) + 32LL), (unsigned int *)&v28, 0LL)) == 0 )
+    if ( !v19 || (v6 = WfpAleMarshalFqbnValue(*(_QWORD *)(*(_QWORD *)(v19 + 8) + 32LL), (unsigned int *)&v28)) == 0 )
     {
       LODWORD(v35[0]) = 37;
       v35[1] = &v25;

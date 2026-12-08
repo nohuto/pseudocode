@@ -24,31 +24,31 @@ __int64 __fastcall PiSwPdoPnPDispatch(struct _DEVICE_OBJECT *SiloContext, PIRP I
   _DWORD *DeviceExtension; // rdi
   NTSTATUS Status; // ebx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rsi
-  __int64 MinorFunction; // rcx
-  __int64 v8; // rcx
-  __int64 v9; // rcx
+  unsigned int MinorFunction; // ecx
+  unsigned int v8; // ecx
+  unsigned int v9; // ecx
   __int64 v10; // r8
   _QWORD *v11; // r10
   ULONG v12; // ecx
   ULONG v13; // ecx
   void *v14; // rcx
   NTSTATUS MultiSZ; // eax
-  int v16; // ecx
-  __int64 v17; // rcx
-  int v18; // ecx
-  int v19; // ecx
-  int v20; // ecx
-  int v21; // ecx
+  unsigned int v16; // ecx
+  unsigned int v17; // ecx
+  unsigned int v18; // ecx
+  unsigned int v19; // ecx
+  unsigned int v20; // ecx
+  unsigned int v21; // ecx
   _QWORD *v22; // rax
   ULONG_PTR v23; // rbx
   __int64 v24; // rdx
   ULONG Length; // ecx
   _WORD *v26; // rcx
   unsigned __int64 v27; // rdx
-  __int64 v29; // rcx
-  int v30; // ecx
-  int v31; // ecx
-  __int64 v32; // rcx
+  unsigned int v29; // ecx
+  unsigned int v30; // ecx
+  unsigned int v31; // ecx
+  unsigned int v32; // ecx
   int v33; // edx
   char v34; // cl
   char v35; // si
@@ -76,12 +76,12 @@ __int64 __fastcall PiSwPdoPnPDispatch(struct _DEVICE_OBJECT *SiloContext, PIRP I
     goto LABEL_31;
   }
   MinorFunction = CurrentStackLocation->MinorFunction;
-  if ( (unsigned int)MinorFunction > 9 )
+  if ( MinorFunction > 9 )
   {
-    v8 = (unsigned int)(MinorFunction - 12);
-    if ( !(_DWORD)v8 )
+    v8 = MinorFunction - 12;
+    if ( !v8 )
     {
-      PiSwLock(v8, Irp);
+      PiSwLock();
       v24 = *(_QWORD *)DeviceExtension;
       if ( *(_QWORD *)DeviceExtension )
       {
@@ -109,10 +109,10 @@ LABEL_57:
       Status = STATUS_NO_SUCH_DEVICE;
       goto LABEL_30;
     }
-    v9 = (unsigned int)(v8 - 7);
-    if ( !(_DWORD)v9 )
+    v9 = v8 - 7;
+    if ( !v9 )
     {
-      PiSwLock(v9, Irp);
+      PiSwLock();
       v11 = *(_QWORD **)DeviceExtension;
       if ( *(_QWORD *)DeviceExtension )
       {
@@ -171,8 +171,8 @@ LABEL_28:
       }
       goto LABEL_57;
     }
-    v29 = (unsigned int)(v9 - 1);
-    if ( (_DWORD)v29 )
+    v29 = v9 - 1;
+    if ( v29 )
     {
       v30 = v29 - 1;
       if ( v30 )
@@ -183,17 +183,17 @@ LABEL_28:
           Status = CurrentStackLocation->Parameters.SetLock.Lock != 0 ? 0xC00000BB : 0;
           goto LABEL_31;
         }
-        v32 = (unsigned int)(v31 - 1);
-        if ( (_DWORD)v32 )
+        v32 = v31 - 1;
+        if ( v32 )
         {
-          if ( (_DWORD)v32 != 2 )
+          if ( v32 != 2 )
           {
             goto LABEL_31;
           }
-          PiSwCompleteCreate(SiloContext, (__int64)Irp);
+          PiSwCompleteCreate(SiloContext);
           goto LABEL_45;
         }
-        PiSwLock(v32, Irp);
+        PiSwLock();
         v33 = DeviceExtension[2] | 4;
         DeviceExtension[2] = v33;
         v34 = v33;
@@ -226,7 +226,7 @@ LABEL_62:
       Status = STATUS_INSUFFICIENT_RESOURCES;
       goto LABEL_31;
     }
-    PiSwLock(v29, Irp);
+    PiSwLock();
     if ( !*(_QWORD *)DeviceExtension )
     {
       goto LABEL_57;
@@ -241,9 +241,9 @@ LABEL_48:
     Status = 0;
     goto LABEL_30;
   }
-  if ( (_DWORD)MinorFunction == 9 )
+  if ( MinorFunction == 9 )
   {
-    PiSwLock(MinorFunction, Irp);
+    PiSwLock();
     if ( !*(_QWORD *)DeviceExtension )
     {
       goto LABEL_57;
@@ -271,7 +271,7 @@ LABEL_48:
   }
   if ( !CurrentStackLocation->MinorFunction )
   {
-    PiSwLock(MinorFunction, Irp);
+    PiSwLock();
     if ( (DeviceExtension[2] & 1) == 0 )
     {
       Status = PiSwDeviceInterfacesUpdateState(*(_QWORD *)DeviceExtension, 1u);
@@ -294,10 +294,10 @@ LABEL_45:
     Status = 0;
     goto LABEL_31;
   }
-  v17 = (unsigned int)(v16 - 1);
-  if ( !(_DWORD)v17 )
+  v17 = v16 - 1;
+  if ( !v17 )
   {
-    PiSwLock(v17, Irp);
+    PiSwLock();
     v36 = DeviceExtension[2] | 2;
     DeviceExtension[2] = v36;
     v37 = (v36 & 8) != 0 && (v36 & 0x40) == 0;

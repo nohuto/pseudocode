@@ -20,8 +20,8 @@ void __fastcall NotifyShell::WindowPosAndStateApplied(
   __int128 v5; // xmm0
   __int128 v6; // xmm1
   __int128 v7; // xmm0
-  __int64 v8; // r8
-  struct tagWND *v9; // rax
+  struct tagWND *v8; // rax
+  __int64 v9; // rdx
   struct tagWND *v10; // rbx
   _QWORD v11[2]; // [rsp+30h] [rbp-68h] BYREF
   _OWORD v12[3]; // [rsp+40h] [rbp-58h] BYREF
@@ -40,12 +40,12 @@ void __fastcall NotifyShell::WindowPosAndStateApplied(
   *(_QWORD *)&v6 = *((_QWORD *)a2 + 6);
   v12[2] = v7;
   v13 = v6;
-  InputTraceLogging::Win32k::ShellWindowPosApplied(this, a2, v8);
-  v9 = anonymous_namespace_::ResolveWindowManagementTargetWindow(0);
-  v10 = v9;
-  if ( v9 )
+  InputTraceLogging::Win32k::ShellWindowPosApplied(this, a2);
+  v8 = anonymous_namespace_::ResolveWindowManagementTargetWindow(0);
+  v10 = v8;
+  if ( v8 )
   {
-    if ( IsThreadHung(*((const struct tagTHREADINFO **)v9 + 2)) )
+    if ( IsThreadHung(*((const struct tagTHREADINFO **)v8 + 2), v9) )
     {
       anonymous_namespace_::SeverWindowManagementConnectionToShell();
     }

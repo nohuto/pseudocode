@@ -11,27 +11,27 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall COperationStatusTile::OnDone(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnDone(COperationStatusTile *this)
 {
-  COperationStatusTile *v3; // rbx
-  COperationStatusTile *v4; // [rsp+30h] [rbp+8h] BYREF
+  COperationStatusTile *v2; // rbx
+  COperationStatusTile *v3; // [rsp+30h] [rbp+8h] BYREF
 
+  v2 = (COperationStatusTile *)((char *)this - 56);
   v3 = (COperationStatusTile *)((char *)this - 56);
-  v4 = (COperationStatusTile *)((char *)this - 56);
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v4, a2, 6LL);
+  COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v3);
   if ( *((_BYTE *)this + 465)
     || (*((_BYTE *)this + 466) = 1,
         (*(void (__fastcall **)(_QWORD, unsigned __int64, char *))(**(_QWORD **)(*((_QWORD *)this + 57) + 32LL) + 24LL))(
           *(_QWORD *)(*((_QWORD *)this + 57) + 32LL),
-          ((unsigned __int64)this - 32) & -(__int64)(v3 != 0LL),
+          ((unsigned __int64)this - 32) & -(__int64)(v2 != 0LL),
           (char *)this + 465),
         *((_BYTE *)this + 466) = 0,
         *((_BYTE *)this + 465))
-    || (int)COperationStatusTile::_StartAnimation((__int64)v3, 1u) < 0 )
+    || (int)COperationStatusTile::_StartAnimation((__int64)v2, 1u) < 0 )
   {
-    COperationStatusTile::_CompleteTileClose(v3, 0LL);
+    COperationStatusTile::_CompleteTileClose(v2, 0LL);
   }
   (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 38) + 40LL))(*((_QWORD *)this + 38));
-  COperationStatusTile::Release(v4);
+  COperationStatusTile::Release(v3);
 }

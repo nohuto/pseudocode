@@ -124,8 +124,7 @@ void __fastcall SnapEducationHandler::WindowFocusChanged(SnapEducationHandler *t
       {
         std::deque<std::chrono::time_point<std::chrono::system_clock,std::chrono::duration<__int64,std::ratio<1,10000000>>>>::_Copy_assign(
           &v30.m256i_i64[1],
-          (_QWORD *)(v13 + 16),
-          v13);
+          (_QWORD *)(v13 + 16));
       }
       std::deque<std::chrono::time_point<std::chrono::system_clock,std::chrono::duration<__int64,std::ratio<1,10000000>>>>::emplace_front<std::chrono::time_point<std::chrono::system_clock,std::chrono::duration<__int64,std::ratio<1,10000000>>> const &>(
         (__int64)&v30.m256i_i64[1],

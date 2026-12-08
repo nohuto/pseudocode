@@ -24,32 +24,28 @@ void __fastcall BlackScreenDiagnostics::GetCurrentProcessVersionInfo(_QWORD *a1,
   HANDLE CurrentProcess; // rax
   DWORD v8; // eax
   __int64 v9; // rcx
-  __int64 v10; // rdx
-  const WCHAR *v11; // r8
+  const WCHAR *v10; // r8
   DWORD FileVersionInfoSizeW; // eax
-  DWORD v13; // eax
-  __int64 v14; // rcx
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // rdx
-  DWORD v18; // r8d
-  void *v19; // r9
-  const WCHAR *v20; // r10
+  DWORD v12; // eax
+  __int64 v13; // rcx
+  DWORD v14; // r8d
+  void *v15; // r9
+  const WCHAR *v16; // r10
   DWORD LastError; // eax
-  __int64 v22; // rcx
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  unsigned __int64 v25; // rdx
-  char *v26; // rdi
-  __int64 v27; // rdx
-  __int64 v28; // rbx
+  __int64 v18; // rcx
+  __int64 v19; // rcx
+  __int64 v20; // r8
+  unsigned __int64 v21; // rdx
+  char *v22; // rdi
+  __int64 v23; // rdx
+  __int64 v24; // rbx
   DWORD dwSize[2]; // [rsp+48h] [rbp-C0h] BYREF
   unsigned __int16 *lpBuffer; // [rsp+50h] [rbp-B8h] BYREF
   LPVOID lpBuffer_8[2]; // [rsp+58h] [rbp-B0h] BYREF
-  __int64 v32; // [rsp+68h] [rbp-A0h]
+  __int64 v28; // [rsp+68h] [rbp-A0h]
   LPCWSTR lptstrFilename[4]; // [rsp+70h] [rbp-98h] BYREF
   _OWORD Src[3]; // [rsp+90h] [rbp-78h] BYREF
-  __int16 v35; // [rsp+C0h] [rbp-48h]
+  __int16 v31; // [rsp+C0h] [rbp-48h]
   WCHAR ExeName[264]; // [rsp+C8h] [rbp-40h] BYREF
 
   if ( a1[3] < 7uLL )
@@ -63,7 +59,7 @@ void __fastcall BlackScreenDiagnostics::GetCurrentProcessVersionInfo(_QWORD *a1,
   else
   {
     v4 = a1;
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)a1, 7LL, a3) )
+    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)a1) )
     {
       v4 = *(_WORD **)v6;
     }
@@ -77,34 +73,28 @@ void __fastcall BlackScreenDiagnostics::GetCurrentProcessVersionInfo(_QWORD *a1,
   if ( QueryFullProcessImageNameW(CurrentProcess, 0, ExeName, dwSize) )
   {
     std::wstring::wstring(lptstrFilename, ExeName);
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(
-           (__int64)lptstrFilename,
-           v10,
-           (__int64)lptstrFilename) )
+    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)lptstrFilename) )
     {
-      v11 = lptstrFilename[0];
+      v10 = lptstrFilename[0];
     }
-    FileVersionInfoSizeW = GetFileVersionInfoSizeW(v11, 0LL);
+    FileVersionInfoSizeW = GetFileVersionInfoSizeW(v10, 0LL);
     if ( FileVersionInfoSizeW )
     {
-      v32 = 0LL;
+      v28 = 0LL;
       *(_OWORD *)lpBuffer_8 = 0LL;
       std::vector<unsigned char>::_Construct_n<>(lpBuffer_8, FileVersionInfoSizeW);
-      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(
-             (__int64)lptstrFilename,
-             v17,
-             (unsigned int)(LODWORD(lpBuffer_8[1]) - LODWORD(lpBuffer_8[0]))) )
+      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)lptstrFilename) )
       {
-        v20 = lptstrFilename[0];
+        v16 = lptstrFilename[0];
       }
-      if ( GetFileVersionInfoW(v20, 0, v18, v19) )
+      if ( GetFileVersionInfoW(v16, 0, v14, v15) )
       {
         lpBuffer = 0LL;
         dwSize[1] = 0;
         if ( VerQueryValueW(lpBuffer_8[0], L"\\", (LPVOID *)&lpBuffer, &dwSize[1]) )
         {
           memset(Src, 0, sizeof(Src));
-          v35 = 0;
+          v31 = 0;
           StringCchPrintfW(
             (unsigned __int16 *)Src,
             0x19uLL,
@@ -113,51 +103,51 @@ void __fastcall BlackScreenDiagnostics::GetCurrentProcessVersionInfo(_QWORD *a1,
             lpBuffer[4],
             lpBuffer[7],
             lpBuffer[6]);
-          v25 = -1LL;
+          v21 = -1LL;
           do
           {
-            ++v25;
+            ++v21;
           }
-          while ( *((_WORD *)Src + v25) );
-          if ( v25 > a1[3] )
+          while ( *((_WORD *)Src + v21) );
+          if ( v21 > a1[3] )
           {
             std::wstring::_Reallocate_for<_lambda_05cef1f6fdf474c9f3ed207deba0f73b_,unsigned short const *>(
               (__int64)a1,
-              v25,
-              v24,
+              v21,
+              v20,
               Src);
           }
           else
           {
-            v26 = (char *)a1;
-            if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)a1, v25, v24) )
+            v22 = (char *)a1;
+            if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)a1) )
             {
-              v26 = (char *)*a1;
+              v22 = (char *)*a1;
             }
-            a1[2] = v27;
-            v28 = 2 * v27;
-            memmove_0(v26, Src, 2 * v27);
-            *(_WORD *)&v26[v28] = 0;
+            a1[2] = v23;
+            v24 = 2 * v23;
+            memmove_0(v22, Src, 2 * v23);
+            *(_WORD *)&v22[v24] = 0;
           }
         }
         else
         {
-          MicrosoftTelemetryAssertTriggeredArgs(v23, 0, 0);
+          MicrosoftTelemetryAssertTriggeredArgs(v19, 0, 0);
         }
       }
       else
       {
         LastError = GetLastError();
-        MicrosoftTelemetryAssertTriggeredArgs(v22, LastError, 0);
+        MicrosoftTelemetryAssertTriggeredArgs(v18, LastError, 0);
       }
       std::vector<unsigned char>::_Tidy((__int64)lpBuffer_8);
     }
     else
     {
-      v13 = GetLastError();
-      MicrosoftTelemetryAssertTriggeredArgs(v14, v13, 0);
+      v12 = GetLastError();
+      MicrosoftTelemetryAssertTriggeredArgs(v13, v12, 0);
     }
-    std::wstring::~wstring((__int64)lptstrFilename, v15, v16);
+    std::wstring::~wstring((__int64)lptstrFilename);
   }
   else
   {

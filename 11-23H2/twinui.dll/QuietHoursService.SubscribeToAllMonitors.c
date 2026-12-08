@@ -119,7 +119,7 @@ LABEL_14:
     {
       break;
     }
-    v13 = QuietHoursService::SubscribeToMonitorEvents((__int64 **)this, punk);
+    v13 = QuietHoursService::SubscribeToMonitorEvents(this, punk);
     if ( v13 < 0 )
     {
       v16 = 312LL;
@@ -148,7 +148,7 @@ LABEL_25:
   {
     goto LABEL_9;
   }
-  v17 = QuietHoursService::SubscribeToMonitorEvents((__int64 **)this, punk);
+  v17 = QuietHoursService::SubscribeToMonitorEvents(this, punk);
   if ( v17 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(

@@ -50,7 +50,7 @@ __int64 __fastcall ndisValidateMiniportDriverCharacteristicsHeader(
     }
     if ( a2 )
     {
-      NdisTraceLoggingLogoFailure(MinorNdisVersion, (__int64)a2, a1->Header.Size);
+      NdisTraceLoggingLogoFailure(MinorNdisVersion, (__int64)a2);
       MinorNdisVersion = *a4;
       v11 = *a3;
     }

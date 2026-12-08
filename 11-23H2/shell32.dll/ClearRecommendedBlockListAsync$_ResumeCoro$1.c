@@ -26,7 +26,7 @@ void __fastcall ClearRecommendedBlockListAsync__ResumeCoro_1(__int64 a1)
     case 2:
       *(_BYTE *)(a1 + 16) = 0;
       *(_QWORD *)(a1 + 24) = a1 + 16;
-      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready(a1 + 24) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
       {
         goto LABEL_4;
       }
@@ -37,7 +37,7 @@ void __fastcall ClearRecommendedBlockListAsync__ResumeCoro_1(__int64 a1)
       break;
     case 4:
 LABEL_4:
-      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(a1 + 24);
+      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
       winrt::impl::consume_Windows_Internal_IMicrosoftGraphRecentItemsManagerExtension7<winrt::Windows::Internal::MicrosoftGraphRecentItemsManagerExtension>::ClearRecommendedBlockList((__int64 *)(a1 + 34));
       std::experimental::coroutine_traits<winrt::fire_and_forget,DragTrayShellHostHandler *>::promise_type::final_suspend(
         a1,

@@ -131,7 +131,7 @@ LABEL_23:
         *(_QWORD *)v15 = v20;
         if ( v19 )
         {
-          MiWritePteShadow(v15, v20);
+          MiWritePteShadow(v15);
         }
         ++v10;
         v15 += 8LL;

@@ -11,20 +11,19 @@
 _QWORD *__fastcall std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>(
         _QWORD *a1,
         __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        __int64 a3)
 {
-  _QWORD *v7; // rax
-  char *v8; // rbx
+  _QWORD *v5; // rax
+  char *v6; // rbx
   __int64 i; // rcx
 
   *a1 = a2;
   a1[1] = 0LL;
-  v7 = operator new(96LL);
-  a1[1] = v7;
-  v8 = (char *)(v7 + 4);
-  std::string::string(v7 + 4, a4);
-  std::string::string((_QWORD *)v8 + 4, a4 + 32);
+  v5 = operator new(96LL);
+  a1[1] = v5;
+  v6 = (char *)(v5 + 4);
+  std::string::string(v5 + 4);
+  std::string::string((_QWORD *)v6 + 4);
   *(_QWORD *)a1[1] = a3;
   *(_QWORD *)(a1[1] + 8LL) = a3;
   *(_QWORD *)(a1[1] + 16LL) = a3;

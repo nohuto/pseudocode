@@ -13,21 +13,21 @@
  *     KxReleaseQueuedSpinLock
  */
 
-__int64 __fastcall HsaIommuSendCommand(_QWORD *a1, _QWORD *a2, int a3)
+KSPIN_LOCK __fastcall HsaIommuSendCommand(KSPIN_LOCK *a1, KSPIN_LOCK *a2, int a3)
 {
   unsigned __int8 CurrentIrql; // di
   _DWORD *SchedulerAssist; // r9
   __int64 v7; // rdx
-  __int64 v8; // rax
-  __int64 v9; // r8
+  KSPIN_LOCK v8; // rax
+  KSPIN_LOCK v9; // r8
   unsigned int v10; // eax
-  __int64 v11; // rdx
+  KSPIN_LOCK v11; // rdx
   unsigned __int64 v12; // rbx
-  __int64 v13; // r9
+  KSPIN_LOCK v13; // r9
   unsigned int v14; // r13d
   __int64 v15; // rbp
   __int64 v16; // r15
-  __int64 result; // rax
+  KSPIN_LOCK result; // rax
   unsigned int v18; // ebx
   unsigned __int8 v19; // al
   struct _KPRCB *CurrentPrcb; // r9
@@ -36,8 +36,8 @@ __int64 __fastcall HsaIommuSendCommand(_QWORD *a1, _QWORD *a2, int a3)
   bool v23; // zf
   signed __int32 v24[8]; // [rsp+0h] [rbp-78h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v26; // [rsp+80h] [rbp+8h]
-  __int64 v27; // [rsp+88h] [rbp+10h]
+  KSPIN_LOCK v26; // [rsp+80h] [rbp+8h]
+  KSPIN_LOCK v27; // [rsp+88h] [rbp+10h]
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( a3 )
@@ -74,12 +74,12 @@ __int64 __fastcall HsaIommuSendCommand(_QWORD *a1, _QWORD *a2, int a3)
   v10 = 0;
   v11 = a1[8] >> 4;
   v26 = *a1;
-  v12 = *(_QWORD *)(*a1 + 8200LL);
+  v12 = *(_QWORD *)(*a1 + 8200);
   v13 = a1[6];
   v27 = v13;
   if ( ((v12 >> 4) & 0x7FFF) + 1 != (_DWORD)v11 )
   {
-    v10 = ((*(_QWORD *)(*a1 + 8200LL) >> 4) & 0x7FFF) + 1;
+    v10 = ((*(_QWORD *)(*a1 + 8200) >> 4) & 0x7FFF) + 1;
   }
   v14 = 0;
   v15 = v10;
@@ -128,7 +128,7 @@ __int64 __fastcall HsaIommuSendCommand(_QWORD *a1, _QWORD *a2, int a3)
   }
   if ( !a3 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v11, v9, v13);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     if ( (_DWORD)KiIrqlFlags )
     {
       v19 = KeGetCurrentIrql();

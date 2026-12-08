@@ -10,71 +10,68 @@
 BOOL NtUserKillTimer(HWND WindowHandle, ULONG_PTR IDEvent)
 {
   __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // rdi
-  _QWORD **v11; // r15
-  BOOL v12; // ebp
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rdi
+  _QWORD **v8; // r15
+  BOOL v9; // ebp
   _QWORD *i; // rsi
-  int v14; // eax
+  int v11; // eax
   __int64 CurrentProcessWin32Process; // rax
-  _BYTE v17[8]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v18; // [rsp+28h] [rbp-20h]
+  _BYTE v14[8]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v15; // [rsp+28h] [rbp-20h]
 
   EnterCrit(0LL, 0LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v17, v4, v5, v6);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v14, v4);
   if ( WindowHandle )
   {
-    v10 = ValidateHwnd((__int64)WindowHandle);
-    if ( !v10 )
+    v7 = ValidateHwnd((__int64)WindowHandle);
+    if ( !v7 )
     {
-      v12 = 0;
+      v9 = 0;
       goto LABEL_14;
     }
   }
   else
   {
-    v10 = 0LL;
+    v7 = 0LL;
   }
-  v11 = (_QWORD **)(W32GetUserSessionState(v8, v7, v9) + 16 * ((((_BYTE)IDEvent + BYTE1(v10)) & 0x3F) + 3924LL));
-  v12 = 0;
-  for ( i = *v11; i != v11; i = (_QWORD *)*i )
+  v8 = (_QWORD **)(W32GetUserSessionState(v6, v5) + 16 * ((((_BYTE)IDEvent + BYTE1(v7)) & 0x3F) + 3924LL));
+  v9 = 0;
+  for ( i = *v8; i != v8; i = (_QWORD *)*i )
   {
-    if ( *(i - 2) == v10 && *(i - 1) == IDEvent )
+    if ( *(i - 2) == v7 && *(i - 1) == IDEvent )
     {
-      v14 = *((_DWORD *)i - 18);
-      if ( (v14 & 0x1006) == 0 )
+      v11 = *((_DWORD *)i - 18);
+      if ( (v11 & 0x1006) == 0 )
       {
-        if ( (v14 & 0x40) != 0 )
+        if ( (v11 & 0x40) != 0 )
         {
           goto LABEL_13;
         }
-        CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v8);
+        CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v6);
         if ( CurrentProcessWin32Process )
         {
-          v7 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-          CurrentProcessWin32Process &= v7;
+          v5 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
+          CurrentProcessWin32Process &= v5;
         }
-        v8 = *(i - 12);
-        if ( CurrentProcessWin32Process == *(_QWORD *)(v8 + 456) || !v10 && (*(_DWORD *)(i - 9) & 4) == 0 )
+        v6 = *(i - 12);
+        if ( CurrentProcessWin32Process == *(_QWORD *)(v6 + 456) || !v7 && (*(_DWORD *)(i - 9) & 4) == 0 )
         {
 LABEL_13:
           FreeTimer((struct tagTIMER *)(i - 15));
-          v12 = 1;
+          v9 = 1;
           break;
         }
       }
     }
   }
 LABEL_14:
-  if ( v17[0] )
+  if ( v14[0] )
   {
-    v8 = v18;
-    --*(_DWORD *)(v18 + 28);
+    v6 = v15;
+    --*(_DWORD *)(v15 + 28);
   }
-  UserSessionSwitchLeaveCrit(v8, v7);
-  return v12;
+  UserSessionSwitchLeaveCrit(v6, v5);
+  return v9;
 }

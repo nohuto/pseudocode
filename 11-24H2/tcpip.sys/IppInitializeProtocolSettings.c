@@ -21,25 +21,21 @@ __int64 __fastcall IppInitializeProtocolSettings(KSPIN_LOCK a1, __int64 a2)
   int v6; // ett
   unsigned __int64 v7; // rcx
   int v8; // ecx
-  int AllParameters; // eax
-  __int64 v10; // r8
-  int v11; // r9d
-  int v12; // eax
-  __int64 v13; // r8
-  WPP_TRACE_CONTROL_BLOCK *v14; // rcx
-  unsigned __int16 v15; // dx
-  __int64 v16; // rcx
+  int AllParameters; // r9d
+  WPP_TRACE_CONTROL_BLOCK *v10; // rcx
+  unsigned __int16 v11; // dx
+  __int64 v12; // rcx
   int updated; // ebx
   _KPROCESS *CurrentProcess; // rax
-  __int64 v20; // [rsp+20h] [rbp-108h]
-  __int64 v21; // [rsp+30h] [rbp-F8h]
-  __int64 v22; // [rsp+40h] [rbp-E8h]
-  __int64 v23; // [rsp+50h] [rbp-D8h]
-  int v24[4]; // [rsp+60h] [rbp-C8h] BYREF
-  _BYTE v25[160]; // [rsp+70h] [rbp-B8h] BYREF
+  __int64 v16; // [rsp+20h] [rbp-108h]
+  __int64 v17; // [rsp+30h] [rbp-F8h]
+  __int64 v18; // [rsp+40h] [rbp-E8h]
+  __int64 v19; // [rsp+50h] [rbp-D8h]
+  int v20[4]; // [rsp+60h] [rbp-C8h] BYREF
+  _BYTE v21[160]; // [rsp+70h] [rbp-B8h] BYREF
 
   v2 = TcpipIsServerSKU;
-  v24[0] = 0;
+  v20[0] = 0;
   if ( TcpipIsServerSKU )
   {
     *(_DWORD *)(a1 + 19680) = 0x8000;
@@ -78,57 +74,55 @@ __int64 __fastcall IppInitializeProtocolSettings(KSPIN_LOCK a1, __int64 a2)
   if ( IppRegQueryDwordValue(
          L"\\Registry\\Machine\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters",
          L"MaxLoopbackQueueLength",
-         v24) >= 0 )
+         v20) >= 0 )
   {
     v8 = 15000;
-    if ( (unsigned int)(v24[0] - 100) <= 0xF41DC )
+    if ( (unsigned int)(v20[0] - 100) <= 0xF41DC )
     {
-      v8 = v24[0];
+      v8 = v20[0];
     }
     *(_DWORD *)(a1 + 19740) = v8;
   }
-  memset(v25, 255, 0x9CuLL);
-  LODWORD(v23) = 0;
-  LODWORD(v22) = 0;
-  LODWORD(v21) = 156;
-  LODWORD(v20) = 0;
-  AllParameters = NsiGetAllParameters(0LL, *(_QWORD *)(a1 + 32), 6LL, 0LL, v20, (__int64)v25, v21, 0LL, v22, 0LL, v23);
-  v11 = AllParameters;
+  memset(v21, 255, 0x9CuLL);
+  LODWORD(v19) = 0;
+  LODWORD(v18) = 0;
+  LODWORD(v17) = 156;
+  LODWORD(v16) = 0;
+  AllParameters = NsiGetAllParameters(0LL, *(_QWORD *)(a1 + 32), 6LL, 0LL, v16, (__int64)v21, v17, 0LL, v18, 0LL, v19);
   if ( AllParameters < 0 )
   {
-    v14 = WPP_GLOBAL_Control;
+    v10 = WPP_GLOBAL_Control;
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && WPP_GLOBAL_Control->Level >= 3u
       && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
     {
-      v15 = 41;
+      v11 = 41;
       goto LABEL_34;
     }
   }
   else
   {
-    v12 = IppValidateGlobalRwParameters((int *)a1, (__int64)v25, v10, (unsigned int)AllParameters);
-    v11 = v12;
-    if ( v12 >= 0 )
+    AllParameters = IppValidateGlobalRwParameters((int *)a1, (__int64)v21);
+    if ( AllParameters >= 0 )
     {
-      IppUpdateGlobalRwParameters(a1, (__int64)v25, v13, (unsigned int)v12);
+      IppUpdateGlobalRwParameters(a1, (__int64)v21);
       goto LABEL_35;
     }
-    v14 = WPP_GLOBAL_Control;
+    v10 = WPP_GLOBAL_Control;
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && WPP_GLOBAL_Control->Level >= 3u
       && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
     {
-      v15 = 40;
+      v11 = 40;
 LABEL_34:
-      WPP_SF_d(v14->Logger, v15, (__int64)&WPP_2b8ef09dcd3c30b72c285c80c7fdef3e_Traceguids, v11);
+      WPP_SF_d(v10->Logger, v11, (__int64)&WPP_2b8ef09dcd3c30b72c285c80c7fdef3e_Traceguids, AllParameters);
     }
   }
 LABEL_35:
   updated = IppLoopbackUpdateECs(a1, *(_DWORD *)(a1 + 19736), *(_BYTE *)(a1 + 19733));
   if ( updated >= 0 )
   {
-    CurrentProcess = (_KPROCESS *)PsGetCurrentProcess(v16);
+    CurrentProcess = (_KPROCESS *)PsGetCurrentProcess(v12);
     updated = WfpAleEndpointCreationHandler(
                 0LL,
                 *(_WORD *)(a1 + 28),

@@ -14,37 +14,37 @@
  *     KiRcuCheckQuiescent
  */
 
-void __fastcall KiForceIdleParkUnparkProcessor(struct _KPRCB *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall KiForceIdleParkUnparkProcessor(struct _KPRCB *a1, char a2)
 {
-  struct _KAFFINITY_EX *v5; // rcx
+  struct _KAFFINITY_EX *v3; // rcx
   unsigned int Number; // edx
-  unsigned int v7; // edi
-  int v8; // [rsp+38h] [rbp+10h] BYREF
+  unsigned int v5; // edi
+  int v6; // [rsp+38h] [rbp+10h] BYREF
 
-  if ( (_BYTE)a2 )
+  if ( a2 )
   {
-    KiRcuCheckQuiescent((__int64)a1, a2, a3, a4);
+    KiRcuCheckQuiescent((__int64)a1);
     if ( a1->PowerState.Parked )
     {
       if ( !a1->PowerState.SoftParked )
       {
         goto LABEL_7;
       }
-      v5 = &KiForceIdleSoftParkRestoreMask;
+      v3 = &KiForceIdleSoftParkRestoreMask;
     }
     else
     {
-      v5 = (struct _KAFFINITY_EX *)KiForceIdleUnparkRestoreMask;
+      v3 = (struct _KAFFINITY_EX *)KiForceIdleUnparkRestoreMask;
     }
-    KeInterlockedSetProcessorAffinityEx((__int64)v5, a1->Number);
+    KeInterlockedSetProcessorAffinityEx((__int64)v3, a1->Number);
     KeTransitionProcessorParkState(a1, 1);
 LABEL_7:
-    v8 = 0;
+    v6 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
     {
       do
       {
-        KeYieldProcessorEx(&v8);
+        KeYieldProcessorEx(&v6);
       }
       while ( a1->PrcbLock );
     }
@@ -63,16 +63,16 @@ LABEL_25:
     {
       return;
     }
-    v7 = 0;
+    v5 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->PrcbLock, 0LL) )
     {
       do
       {
-        if ( (++v7 & HvlLongSpinCountMask) == 0
+        if ( (++v5 & HvlLongSpinCountMask) == 0
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v7);
+          HvlNotifyLongSpinWait(v5);
         }
         else
         {

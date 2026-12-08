@@ -15,7 +15,7 @@
 __int64 __fastcall GreStretchBlt(
         __int64 a1,
         int a2,
-        unsigned int a3,
+        int a3,
         int a4,
         LONG a5,
         HDC a6,

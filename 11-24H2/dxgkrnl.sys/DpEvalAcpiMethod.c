@@ -46,7 +46,7 @@ __int64 __fastcall DpEvalAcpiMethod(
     return Status;
   }
   v10 = *(_QWORD *)(a1 + 64);
-  if ( !v10 || *(_QWORD *)(v10 + 16) != 0x274727044LL )
+  if ( !v10 || *(_DWORD *)(v10 + 16) != 1953656900 || *(_DWORD *)(v10 + 20) != 2 )
   {
     Status = -1073741811;
     WdLogSingleEntry1(2LL, -1073741811LL);
@@ -88,7 +88,7 @@ __int64 __fastcall DpEvalAcpiMethod(
       AcpiChildName = (const char *)DpiAcpiGetAcpiChildName(v10, a2);
       if ( !AcpiChildName )
       {
-        goto LABEL_32;
+        goto LABEL_33;
       }
       RtlInitAnsiString(&DestinationString, AcpiChildName);
       p_DestinationString = (const void **)&DestinationString;
@@ -97,7 +97,7 @@ __int64 __fastcall DpEvalAcpiMethod(
     {
       if ( v12 != 2017818181 )
       {
-        goto LABEL_12;
+        goto LABEL_13;
       }
       if ( a2 != -1 )
       {
@@ -113,7 +113,7 @@ __int64 __fastcall DpEvalAcpiMethod(
   }
   v26 = 1;
   *a3 = 1130980673;
-LABEL_12:
+LABEL_13:
   if ( a2 == -1 )
   {
     v13 = *(_DEVICE_OBJECT **)(v10 + 24);
@@ -136,14 +136,14 @@ LABEL_12:
       Status = IofCallDriver(AttachedDeviceReference, v15);
       if ( Status != 259 )
       {
-        goto LABEL_15;
+        goto LABEL_16;
       }
       v21 = KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
       Status = v21;
       if ( !v21 )
       {
         Status = IoStatusBlock.Status;
-LABEL_15:
+LABEL_16:
         if ( (Status & 0x80000000) != 0 )
         {
           WdLogSingleEntry1(3LL, (int)Status);
@@ -155,7 +155,7 @@ LABEL_15:
           WdLogSingleEntry1(2LL, -1072431089LL);
           WdLogGlobalForLineNumber = 445;
         }
-        goto LABEL_20;
+        goto LABEL_21;
       }
       WdLogSingleEntry1(2LL, v21);
       WdLogGlobalForLineNumber = 409;
@@ -166,7 +166,7 @@ LABEL_15:
       WdLogSingleEntry1(6LL, -1073741670LL);
       WdLogGlobalForLineNumber = 386;
     }
-LABEL_20:
+LABEL_21:
     if ( AttachedDeviceReference )
     {
       ObfDereferenceObject(AttachedDeviceReference);
@@ -191,7 +191,7 @@ LABEL_20:
   KeReleaseMutex((PRKMUTEX)(v10 + 3544), 0);
   if ( !v22 )
   {
-LABEL_32:
+LABEL_33:
     Status = -1073741810;
     WdLogSingleEntry1(2LL, -1073741810LL);
     WdLogGlobalForLineNumber = 498;

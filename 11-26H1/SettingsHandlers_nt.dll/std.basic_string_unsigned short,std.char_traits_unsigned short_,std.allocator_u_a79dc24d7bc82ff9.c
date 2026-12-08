@@ -25,7 +25,7 @@ __int64 __fastcall std::wstring::rfind(__int64 a1, __int64 a2)
     ++v2;
   }
   while ( *(_WORD *)(a2 + 2 * v2) );
-  v3 = (__m128i *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1, a2, 0LL);
+  v3 = (__m128i *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
   v8 = v3;
   if ( v6 )
   {

@@ -25,23 +25,23 @@ void __fastcall PostDeviceNotification(
   __int16 v11; // si
   __int16 v12; // bp
   struct tagPROCESS_HID_TABLE *v13; // r14
-  int v14; // ecx
-  __int64 v15; // r8
+  __int64 v14; // rcx
+  int v15; // r8d
   __int64 v16; // rax
   unsigned int v17; // r12d
   __int64 i; // rax
   struct tagPROCESS_HID_REQUEST *v19; // rax
-  int v20; // edx
-  int v21; // ecx
-  __int64 v22; // r8
+  __int64 v20; // rdx
+  __int64 v21; // rcx
+  int v22; // r8d
 
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, (_DWORD)a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   v10 = *((unsigned int *)a2 + 12);
   v11 = 0;
   v12 = 0;
   v13 = *(struct tagPROCESS_HID_TABLE **)(UserSessionState + 216);
-  v14 = 1;
-  v15 = 2LL;
+  v14 = 1LL;
+  v15 = 2;
   if ( (_DWORD)v10 )
   {
     v10 = (unsigned int)(v10 - 1);
@@ -70,12 +70,12 @@ void __fastcall PostDeviceNotification(
   {
     if ( a4 == 2 )
     {
-      Edgy::OnDeviceRemoval(*(Edgy **)a2, (void *)v10, 2LL);
-      v14 = 1;
+      Edgy::OnDeviceRemoval(*(Edgy **)a2, (void *)v10);
+      v14 = 1LL;
     }
     if ( !a6 )
     {
-      PostPointerEventMessage(*((_QWORD *)a2 + 60), 0x238u, a4, 1u);
+      PostPointerEventMessage(*((_QWORD *)a2 + 60), 568LL, a4, 1u);
       v14 = a5;
       if ( a5 )
       {
@@ -100,9 +100,9 @@ void __fastcall PostDeviceNotification(
   }
   else
   {
-    for ( i = W32GetUserSessionState(v14, v10, v15);
+    for ( i = W32GetUserSessionState(v14, v10);
           v13 != (struct tagPROCESS_HID_TABLE *)(i + 216);
-          i = W32GetUserSessionState(v21, v20, v22) )
+          i = W32GetUserSessionState(v21, v20) )
     {
       v19 = InProcessDeviceTypeRequestTable(v13, v11, v12);
       if ( v19 )

@@ -12,25 +12,21 @@
 
 void __fastcall std::_Destroy_range<std::allocator<winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp>>>(
         _QWORD **a1,
-        __int64 a2,
-        __int64 a3)
+        _QWORD **a2)
 {
-  _QWORD **v4; // rbx
+  _QWORD **v3; // rbx
 
-  if ( a1 != (_QWORD **)a2 )
+  if ( a1 != a2 )
   {
-    v4 = a1;
+    v3 = a1;
     do
     {
-      if ( *v4 )
+      if ( *v3 )
       {
-        winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-          v4,
-          a2,
-          a3);
+        winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(v3);
       }
-      ++v4;
+      ++v3;
     }
-    while ( v4 != (_QWORD **)a2 );
+    while ( v3 != a2 );
   }
 }

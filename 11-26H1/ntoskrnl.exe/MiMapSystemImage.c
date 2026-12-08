@@ -14,32 +14,31 @@
 __int64 __fastcall MiMapSystemImage(__int64 a1, unsigned __int64 a2)
 {
   _DWORD *v4; // rsi
-  __int64 v5; // rbx
+  unsigned int v5; // ebx
   __int64 v6; // rcx
-  __int64 v7; // rdx
-  unsigned int v8; // ecx
+  unsigned int v7; // ecx
   char *AnyMultiplexedVm; // rax
-  unsigned __int64 v11; // rdx
-  __int64 v12; // r8
-  int v13; // r9d
-  int v14; // esi
-  unsigned __int64 v15; // [rsp+70h] [rbp+18h] BYREF
+  unsigned __int64 v10; // rdx
+  __int64 v11; // r8
+  int v12; // r9d
+  int v13; // esi
+  unsigned __int64 v14; // [rsp+70h] [rbp+18h] BYREF
 
-  v15 = 0LL;
+  v14 = 0LL;
   v4 = (_DWORD *)MiSectionControlArea(a1);
-  v5 = *(unsigned int *)(*(_QWORD *)v4 + 8LL);
-  v8 = *(_DWORD *)(*(_QWORD *)MiSectionControlArea(v6) + 8LL);
-  if ( v8 && (int)MiAcquireNonPagedResources(&MiSystemPartition, v8, 0LL, 0LL) < 0 )
+  v5 = *(_DWORD *)(*(_QWORD *)v4 + 8LL);
+  v7 = *(_DWORD *)(*(_QWORD *)MiSectionControlArea(v6) + 8LL);
+  if ( v7 && (int)MiAcquireNonPagedResources(&MiSystemPartition, v7, 0LL, 0LL) < 0 )
   {
     return 3221225626LL;
   }
-  MiGetPteAddress(a2, v7, v5);
+  MiGetPteAddress(a2);
   AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-  v14 = MiAddMappedPtes((__int64)AnyMultiplexedVm, v11, v12, v4, &v15, v13);
-  if ( v14 < 0 )
+  v13 = MiAddMappedPtes((__int64)AnyMultiplexedVm, v10, v11, v4, &v14, v12);
+  if ( v13 < 0 )
   {
     MiChargeSystemImageCommitment(a1, 0LL);
-    return (unsigned int)v14;
+    return (unsigned int)v13;
   }
   else
   {

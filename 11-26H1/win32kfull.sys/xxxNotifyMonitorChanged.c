@@ -28,25 +28,20 @@
 void __fastcall xxxNotifyMonitorChanged(struct tagWND *a1, struct tagRECT *a2, struct tagBWL *a3, unsigned __int16 a4)
 {
   BOOL v8; // eax
-  __int64 v9; // r9
-  BOOL v10; // r14d
-  int v11; // ecx
-  __int64 v12; // r9
+  BOOL v9; // r14d
+  int v10; // ecx
+  __int64 v11; // r9
   __int16 ScaledLogPixels; // bx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
+  __int64 v13; // rdx
 
   v8 = IsTopLevelWindow((__int64)a1);
-  v10 = v8;
+  v9 = v8;
   if ( (*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0xF) == 2 && v8 )
   {
-    SetDeferredDpiStateForWindowAndChildren((__int64 *)a1, 0LL, 0LL, v9);
+    SetDeferredDpiStateForWindowAndChildren((__int64 *)a1, 0LL, 0);
   }
-  v11 = *(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0xF;
-  if ( v11 == 2 )
+  v10 = *(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0xF;
+  if ( v10 == 2 )
   {
     if ( (*(_DWORD *)(*((_QWORD *)a1 + 2) + 680LL) & 0x2000000) == 0 )
     {
@@ -54,7 +49,7 @@ void __fastcall xxxNotifyMonitorChanged(struct tagWND *a1, struct tagRECT *a2, s
       goto LABEL_17;
     }
   }
-  else if ( v11 == 3 )
+  else if ( v10 == 3 )
   {
     xxxConsiderPreferredDpiChange(a1);
     goto LABEL_17;
@@ -68,7 +63,7 @@ void __fastcall xxxNotifyMonitorChanged(struct tagWND *a1, struct tagRECT *a2, s
         && IsTopLevelWindow((__int64)a1) )
       {
         if ( !a4
-          || (ScaledLogPixels = GreGetScaledLogPixels(*(unsigned __int16 *)(v12 + 284)),
+          || (ScaledLogPixels = GreGetScaledLogPixels(*(unsigned __int16 *)(v11 + 284)),
               (unsigned __int16)GreGetScaledLogPixels(a4) != ScaledLogPixels) )
         {
           xxxSendGDIScaledDpiChangedMsgs(a1, a3);
@@ -77,7 +72,7 @@ void __fastcall xxxNotifyMonitorChanged(struct tagWND *a1, struct tagRECT *a2, s
     }
   }
 LABEL_17:
-  if ( v10 )
+  if ( v9 )
   {
     TraceLoggingProcessMonitorInfoUpdateHelper(a1, 1);
     if ( *((_QWORD *)a1 + 15) )
@@ -86,14 +81,14 @@ LABEL_17:
     }
     else if ( IsTrayWindow(a1, 1) )
     {
-      PostShellHookMessagesEx((LastWokenThread *)0x10, *(_QWORD *)a1, v14, v15);
+      PostShellHookMessagesEx((LastWokenThread *)0x10, *(_QWORD *)a1);
       PostIAMShellHookMessage(0x14u, *(_QWORD *)a1);
-      xxxCallHook(16LL, *(_QWORD *)a1, 0LL, 10LL);
+      xxxCallHook(16LL, *(_QWORD *)a1, 0LL, 10);
     }
   }
   RecreateRedirectionBitmapIfAdapterChanged(a1);
   if ( a3 )
   {
-    FreeHwndList(a3, v16, v17, v18);
+    FreeHwndList(a3, v13);
   }
 }

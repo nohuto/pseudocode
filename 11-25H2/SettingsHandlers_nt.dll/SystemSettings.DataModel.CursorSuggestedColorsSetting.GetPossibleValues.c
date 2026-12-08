@@ -22,148 +22,143 @@ __int64 __fastcall SystemSettings::DataModel::CursorSuggestedColorsSetting::GetP
 {
   unsigned int CursorCustomColor; // r14d
   struct IInspectable *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  volatile signed __int64 *v8; // rbx
-  int v9; // ebx
-  unsigned __int64 v10; // r9
-  __int64 v11; // rdx
-  unsigned int *v12; // rbx
+  volatile signed __int64 *v6; // rbx
+  int v7; // ebx
+  unsigned __int64 v8; // r9
+  __int64 v9; // rdx
+  unsigned int *v10; // rbx
   unsigned int *i; // rdi
-  int v14; // esi
-  __int64 v15; // rdx
+  int v12; // esi
+  __int64 v13; // rdx
   int UInt32; // eax
-  __int64 v17; // rdx
-  int v18; // eax
-  struct IInspectable *v20[2]; // [rsp+20h] [rbp-10h] BYREF
+  __int64 v15; // rdx
+  int v16; // eax
+  struct IInspectable *v18[2]; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
-  volatile signed __int64 *v22; // [rsp+70h] [rbp+40h] BYREF
-  struct IInspectable *v23; // [rsp+78h] [rbp+48h] BYREF
+  volatile signed __int64 *v20; // [rsp+70h] [rbp+40h] BYREF
+  struct IInspectable *v21; // [rsp+78h] [rbp+48h] BYREF
 
   CursorCustomColor = SystemSettings::DataModel::CMouseCursorHelper::GetCursorCustomColor((SystemSettings::DataModel::CMouseCursorHelper *)&off_18041A9A0);
-  v22 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-  v22 = 0LL;
+  v20 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+  v20 = 0LL;
   v5 = (struct IInspectable *)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-  v23 = v5;
-  v8 = 0LL;
+  v21 = v5;
+  v6 = 0LL;
   if ( v5 )
   {
-    v8 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                      (__int64)v5,
-                                      v6,
-                                      v7);
-    v23 = 0LL;
+    v6 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v5);
+    v21 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v23);
-  if ( v8 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v21);
+  if ( v6 )
   {
-    v22 = v8;
-    v9 = 0;
+    v20 = v6;
+    v7 = 0;
   }
   else
   {
-    v9 = -2147024882;
+    v7 = -2147024882;
   }
-  if ( v9 < 0 )
+  if ( v7 < 0 )
   {
-    v10 = (unsigned int)v9;
-    v11 = 1636LL;
+    v8 = (unsigned int)v7;
+    v9 = 1636LL;
 LABEL_27:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v11,
+      v9,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\mouseaid.cpp",
-      (const char *)v10);
+      (const char *)v8);
     goto LABEL_29;
   }
-  v12 = (unsigned int *)&unk_1803756E0;
+  v10 = (unsigned int *)&unk_1803756E0;
   for ( i = (unsigned int *)&unk_1803756E0; ; ++i )
   {
     if ( (__int64)i >= (__int64)&dword_1803756FC )
     {
-      while ( (__int64)v12 < (__int64)&dword_1803756FC )
+      while ( (__int64)v10 < (__int64)&dword_1803756FC )
       {
-        if ( CursorCustomColor == *v12 )
+        if ( CursorCustomColor == *v10 )
         {
           goto LABEL_25;
         }
-        ++v12;
+        ++v10;
       }
-      v20[0] = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v20);
-      UInt32 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(CursorCustomColor, v20);
-      v9 = UInt32;
+      v18[0] = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v18);
+      UInt32 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(CursorCustomColor, v18);
+      v7 = UInt32;
       if ( UInt32 >= 0 )
       {
         UInt32 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                   (__int64)v22,
+                   (__int64)v20,
                    0,
-                   (__int64)v20[0],
+                   (__int64)v18[0],
                    1);
-        v9 = UInt32;
+        v7 = UInt32;
         if ( UInt32 >= 0 )
         {
           *((_DWORD *)this + 61) = CursorCustomColor;
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v20);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v18);
 LABEL_25:
-          v18 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-                  (__int64)v22,
+          v16 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
+                  (__int64)v20,
                   &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                   a2);
-          v9 = v18;
-          if ( v18 >= 0 )
+          v7 = v16;
+          if ( v16 >= 0 )
           {
-            v9 = 0;
+            v7 = 0;
             goto LABEL_29;
           }
-          v10 = (unsigned int)v18;
-          v11 = 1667LL;
+          v8 = (unsigned int)v16;
+          v9 = 1667LL;
           goto LABEL_27;
         }
-        v17 = 1662LL;
+        v15 = 1662LL;
       }
       else
       {
-        v17 = 1661LL;
+        v15 = 1661LL;
       }
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v17,
+        v15,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\mouseaid.cpp",
         (const char *)(unsigned int)UInt32);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v20);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v18);
       goto LABEL_29;
     }
-    v23 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
-    v14 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(*i, &v23);
-    if ( v14 < 0 )
+    v21 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+    v12 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(*i, &v21);
+    if ( v12 < 0 )
     {
       break;
     }
-    v14 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-            (__int64)v22,
+    v12 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+            (__int64)v20,
             0,
-            (__int64)v23,
+            (__int64)v21,
             1);
-    if ( v14 < 0 )
+    if ( v12 < 0 )
     {
-      v15 = 1643LL;
+      v13 = 1643LL;
       goto LABEL_15;
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
   }
-  v15 = 1642LL;
+  v13 = 1642LL;
 LABEL_15:
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v15,
+    v13,
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\mouseaid.cpp",
-    (const char *)(unsigned int)v14);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
-  v9 = v14;
+    (const char *)(unsigned int)v12);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+  v7 = v12;
 LABEL_29:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-  return (unsigned int)v9;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+  return (unsigned int)v7;
 }

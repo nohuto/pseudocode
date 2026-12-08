@@ -43,7 +43,7 @@ __int64 __fastcall MmEnumerateBadPages(unsigned __int64 **a1)
   v4 = 0LL;
   v5 = 0;
   --CurrentThread->SpecialApcDisable;
-  v6 = KeAbPreAcquire((__int64)&qword_140E300C8, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&qword_140E300C8, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E300C8, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E300C8, 0, v6, (__int64)&qword_140E300C8);

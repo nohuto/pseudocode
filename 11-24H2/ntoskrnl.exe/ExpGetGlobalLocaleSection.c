@@ -78,7 +78,7 @@ LABEL_3:
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v8 = KeAbPreAcquire(v3, 0LL, 0LL);
+    v8 = KeAbPreAcquire(v3, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
     {

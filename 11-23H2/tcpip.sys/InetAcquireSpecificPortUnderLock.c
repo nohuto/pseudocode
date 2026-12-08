@@ -76,10 +76,9 @@ __int64 __fastcall InetAcquireSpecificPortUnderLock(
   v43 = a5;
   v16 = 0LL;
   v39 = a8;
-  LOBYTE(a3) = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
   BitNumber = v13;
-  v17 = IsPortInExclusion(v11, v13, (__int64)a3);
+  v17 = IsPortInExclusion(v11, v13);
   if ( v17 && (v17[2] & 0x12) == 2 )
   {
     *a5 = v19;

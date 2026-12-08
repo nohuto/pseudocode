@@ -37,32 +37,31 @@ struct _LIST_ENTRY *__fastcall MiGetSystemAddressForImage(__int64 a1, int a2)
   _DWORD *v13; // rdi
   PIMAGE_NT_HEADERS v14; // rax
   int v15; // r13d
-  __int64 v16; // r8
-  unsigned __int64 v17; // rax
+  unsigned __int64 v16; // rax
   __int64 PteAddress; // r14
-  int v19; // [rsp+30h] [rbp-138h] BYREF
-  int v20; // [rsp+34h] [rbp-134h]
-  int v21; // [rsp+38h] [rbp-130h]
-  int v22; // [rsp+40h] [rbp-128h]
-  unsigned __int64 v23; // [rsp+48h] [rbp-120h]
+  int v18; // [rsp+30h] [rbp-138h] BYREF
+  int v19; // [rsp+34h] [rbp-134h]
+  int v20; // [rsp+38h] [rbp-130h]
+  int v21; // [rsp+40h] [rbp-128h]
+  unsigned __int64 v22; // [rsp+48h] [rbp-120h]
   PVOID BaseOfImage[2]; // [rsp+50h] [rbp-118h] BYREF
-  __int64 v25[26]; // [rsp+60h] [rbp-108h] BYREF
+  __int64 v24[26]; // [rsp+60h] [rbp-108h] BYREF
 
   v2 = a2;
-  v21 = a2;
-  v19 = 0;
-  memset_0(v25, 0, 0xC8uLL);
+  v20 = a2;
+  v18 = 0;
+  memset_0(v24, 0, 0xC8uLL);
   *(_OWORD *)BaseOfImage = 0LL;
   v4 = MiSectionControlArea(*(_QWORD *)(a1 + 112));
-  v23 = v4;
+  v22 = v4;
   v5 = MiBytesToMapSystemImage((unsigned int)(*(_DWORD *)(*(_QWORD *)v4 + 8LL) << 12));
   if ( !v5 )
   {
     return 0LL;
   }
   v6 = v5 >> 12;
-  v22 = v5 >> 12;
-  v7 = (struct _LIST_ENTRY *)MiImageSuitableForSystem(v4, &v19, 0LL);
+  v21 = v5 >> 12;
+  v7 = (struct _LIST_ENTRY *)MiImageSuitableForSystem(v4, &v18);
   if ( v7 )
   {
     BaseLoaderPortion = MiGetBaseLoaderPortion(a1);
@@ -78,36 +77,36 @@ struct _LIST_ENTRY *__fastcall MiGetSystemAddressForImage(__int64 a1, int a2)
   }
   if ( !v7 || v8 == v10 || (v2 & 2) != 0 )
   {
-    if ( !v19 )
+    if ( !v18 )
     {
       if ( (int)MiMapImageInSystemSpace(v4, v10, (__int64)BaseOfImage) < 0 )
       {
         return 0LL;
       }
       v13 = BaseOfImage[0];
-      v20 = 0;
+      v19 = 0;
       v14 = RtlImageNtHeader(BaseOfImage[0]);
-      v20 = v13[15];
-      v15 = v20;
-      MiCaptureImageOptionalHeader((__int64)v25, (__int64)v14);
+      v19 = v13[15];
+      v15 = v19;
+      MiCaptureImageOptionalHeader((__int64)v24, (__int64)v14);
       MiRemoveFromSystemSpace((ULONG_PTR)v13);
-      if ( (int)MiRelocateImage(*(__int64 ***)v4, v25, v15, v10, -1LL, v10) < 0 )
+      if ( (int)MiRelocateImage(*(__int64 ***)v4, v24, v15, v10, -1LL, v10) < 0 )
       {
         return 0LL;
       }
-      MiImageSuitableForSystem(v4, &v19, v16);
-      if ( !v19 && (*(_DWORD *)(v4 + 56) & 0x30000000) == 0 )
+      MiImageSuitableForSystem(v4, &v18);
+      if ( !v18 && (*(_DWORD *)(v4 + 56) & 0x30000000) == 0 )
       {
         return 0LL;
       }
     }
-    v17 = MiSelectSystemImageAddress(v6);
-    v7 = (struct _LIST_ENTRY *)v17;
-    if ( !v17 )
+    v16 = MiSelectSystemImageAddress(v6);
+    v7 = (struct _LIST_ENTRY *)v16;
+    if ( !v16 )
     {
       return 0LL;
     }
-    PteAddress = MiGetPteAddress(v17);
+    PteAddress = MiGetPteAddress(v16);
     if ( (int)MiReservePrivilegedPtes(v4, PteAddress, v6, v2 & 0x20) >= 0 )
     {
       if ( (unsigned int)MiAddPrivateFixupEntryForSystemImage(v4, v7) )

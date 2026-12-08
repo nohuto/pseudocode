@@ -24,7 +24,7 @@ bool __fastcall anonymous_namespace_::IsNarratorLibusbDriver(__int64 a1)
 
   std::wstring::wstring((__int64)v7, (__int64)L"(Narrator) LibUSB-1.0:");
   v2 = std::wstring::substr(a1, (__int64)v9, 0LL, v8);
-  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v2, *(_QWORD *)(v2 + 16));
+  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v2);
   v3 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v7);
   LOBYTE(a1) = std::_Traits_equal<std::char_traits<unsigned short>>(v5, v4, v3, v8);
   std::wstring::_Tidy_deallocate((__int64)v9);

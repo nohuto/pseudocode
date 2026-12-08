@@ -42,7 +42,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum _CatalogStatus &>,ts
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v16) = 18;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v16, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v16);
     tson::read_buffer::consume_n(*(tson::read_buffer **)a1, &v24, 4uLL);
     v11 = v24;
   }

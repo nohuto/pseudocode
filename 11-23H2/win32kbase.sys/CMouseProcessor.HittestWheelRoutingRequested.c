@@ -17,7 +17,7 @@ char __fastcall CMouseProcessor::HittestWheelRoutingRequested(CMouseProcessor *t
   v2 = 0;
   if ( MouseWheelForegroundThread )
   {
-    return anonymous_namespace_::HasThreadRequestedHittestMouseWheelRouting((__int64)MouseWheelForegroundThread, 0LL) != 0;
+    return anonymous_namespace_::HasThreadRequestedHittestMouseWheelRouting((__int64)MouseWheelForegroundThread) != 0;
   }
   return v2;
 }

@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall EditionGetInputDesktopId(int a1, int a2, __int64 a3)
+__int64 __fastcall EditionGetInputDesktopId(__int64 a1, __int64 a2)
 {
-  return *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 19848);
+  return *(_QWORD *)(W32GetUserSessionState(a1, a2) + 19848);
 }

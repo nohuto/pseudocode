@@ -63,8 +63,7 @@ LABEL_10:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,IMultitaskingViewGestureHandler,ITouchpadGesture,ITouchSwipe>::CanCastTo(
                   (__int64)v15,
-                  v7,
-                  (__int64)a4);
+                  v7);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);

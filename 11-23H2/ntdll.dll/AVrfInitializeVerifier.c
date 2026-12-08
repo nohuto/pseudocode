@@ -77,17 +77,15 @@ __int64 __fastcall AVrfInitializeVerifier(char a1, __int64 a2, void *a3, int a4,
   unsigned int v49; // eax
   int v50; // ecx
   unsigned int v51; // eax
-  __int64 v52; // rdx
-  __int64 v53; // rcx
-  ULONG v55; // esi
-  void *v56; // rcx
-  PVOID v57; // rax
-  NTSTATUS v58; // eax
+  ULONG v53; // esi
+  void *v54; // rcx
+  PVOID v55; // rax
+  NTSTATUS v56; // eax
   ULONG Flags[2]; // [rsp+20h] [rbp-E0h]
-  _BYTE v60[4]; // [rsp+30h] [rbp-D0h] BYREF
+  _BYTE v58[4]; // [rsp+30h] [rbp-D0h] BYREF
   ULONG ResultLength; // [rsp+34h] [rbp-CCh] BYREF
   ULONG Length; // [rsp+38h] [rbp-C8h] BYREF
-  ULONG v63; // [rsp+3Ch] [rbp-C4h] BYREF
+  ULONG v61; // [rsp+3Ch] [rbp-C4h] BYREF
   PVOID ProcedureAddress; // [rsp+40h] [rbp-C0h] BYREF
   PVOID BaseAddress; // [rsp+48h] [rbp-B8h] BYREF
   ULONG Value; // [rsp+50h] [rbp-B0h] BYREF
@@ -95,20 +93,20 @@ __int64 __fastcall AVrfInitializeVerifier(char a1, __int64 a2, void *a3, int a4,
   _UNICODE_STRING ValueName; // [rsp+68h] [rbp-98h] BYREF
   _UNICODE_STRING String; // [rsp+78h] [rbp-88h] BYREF
   PIMAGE_NT_HEADERS OutHeaders; // [rsp+88h] [rbp-78h] BYREF
-  void *v71; // [rsp+90h] [rbp-70h]
-  __int64 v72; // [rsp+98h] [rbp-68h]
-  _UNICODE_STRING v73; // [rsp+A0h] [rbp-60h] BYREF
+  void *v69; // [rsp+90h] [rbp-70h]
+  __int64 v70; // [rsp+98h] [rbp-68h]
+  _UNICODE_STRING v71; // [rsp+A0h] [rbp-60h] BYREF
   _BYTE KeyValueInformation[1024]; // [rsp+B0h] [rbp-50h] BYREF
-  _BYTE v75[1024]; // [rsp+4B0h] [rbp+3B0h] BYREF
-  _BYTE v76[1024]; // [rsp+8B0h] [rbp+7B0h] BYREF
-  _BYTE v77[1024]; // [rsp+CB0h] [rbp+BB0h] BYREF
+  _BYTE v73[1024]; // [rsp+4B0h] [rbp+3B0h] BYREF
+  _BYTE v74[1024]; // [rsp+8B0h] [rbp+7B0h] BYREF
+  _BYTE v75[1024]; // [rsp+CB0h] [rbp+BB0h] BYREF
   PVOID CallerAddress; // [rsp+10F8h] [rbp+FF8h]
 
   v6 = 0LL;
   v7 = NtCurrentPeb();
-  v71 = a5;
+  v69 = a5;
   OutHeaders = a6;
-  v72 = a2;
+  v70 = a2;
   Value = 0;
   if ( !a4 )
   {
@@ -229,11 +227,11 @@ LABEL_56:
     if ( !a3 )
     {
 LABEL_110:
-      Dll = AvrfMiniLoadDll((__int64)&VerifierDllString, v72, (__int64)a3, v71, (__int64)&AvrfpLoaderEntry);
+      Dll = AvrfMiniLoadDll((__int64)&VerifierDllString, v70, (__int64)a3, v69, (__int64)&AvrfpLoaderEntry);
       if ( Dll >= 0 )
       {
         *(_QWORD *)&OutHeaders->Signature = &AvrfpLoaderEntry;
-        Dll = AVrfpEnableVerifierOptions(v53, v52);
+        Dll = AVrfpEnableVerifierOptions();
         if ( Dll >= 0 )
         {
           LdrProtectMrdata(0);
@@ -246,8 +244,8 @@ LABEL_110:
 LABEL_64:
     if ( (v22 & 4) != 0 && RtlInitUnicodeStringEx(&ValueName, L"HandleTraces") >= 0 )
     {
-      v32 = v75;
-      v33 = NtQueryValueKey(a3, &ValueName, KeyValuePartialInformation, v75, 0x400u, &Length);
+      v32 = v73;
+      v33 = NtQueryValueKey(a3, &ValueName, KeyValuePartialInformation, v73, 0x400u, &Length);
       if ( v33 >= 0 )
       {
 LABEL_73:
@@ -312,8 +310,8 @@ LABEL_82:
     }
     if ( RtlInitUnicodeStringEx(&String, L"VerifierDebug") >= 0 )
     {
-      v39 = v76;
-      v40 = NtQueryValueKey(a3, &String, KeyValuePartialInformation, v76, 0x400u, &v63);
+      v39 = v74;
+      v40 = NtQueryValueKey(a3, &String, KeyValuePartialInformation, v74, 0x400u, &v61);
       if ( v40 >= 0 )
       {
 LABEL_91:
@@ -324,13 +322,13 @@ LABEL_91:
           {
             if ( *((_DWORD *)v39 + 2) == 4 )
             {
-              v63 = 4;
+              v61 = 4;
               AVrfpDebug = *((_DWORD *)v39 + 3);
             }
           }
           else if ( v45 == 1 && ((unsigned __int8)&AVrfpDebug & 3) == 0 )
           {
-            v63 = 4;
+            v61 = 4;
             String.Buffer = (wchar_t *)(v39 + 12);
             String.Length = *((_WORD *)v39 + 4);
             String.MaximumLength = *((_WORD *)v39 + 4);
@@ -347,20 +345,20 @@ LABEL_99:
       {
         while ( 1 )
         {
-          v41 = v63;
+          v41 = v61;
           v42 = NtCurrentPeb()->ProcessHeap;
           if ( !v42 )
           {
             break;
           }
-          v43 = RtlAllocateHeap(v42, NtdllBaseTag + 1572864, v63);
+          v43 = RtlAllocateHeap(v42, NtdllBaseTag + 1572864, v61);
           v6 = v43;
           if ( !v43 )
           {
             break;
           }
           v39 = v43;
-          v44 = NtQueryValueKey(a3, &String, KeyValuePartialInformation, v43, v41, &v63);
+          v44 = NtQueryValueKey(a3, &String, KeyValuePartialInformation, v43, v41, &v61);
           if ( v44 >= 0 )
           {
             goto LABEL_91;
@@ -373,35 +371,35 @@ LABEL_99:
         }
       }
     }
-    if ( RtlInitUnicodeStringEx(&v73, L"VerifierDlls") >= 0 )
+    if ( RtlInitUnicodeStringEx(&v71, L"VerifierDlls") >= 0 )
     {
-      v46 = v77;
-      v47 = NtQueryValueKey(a3, &v73, KeyValuePartialInformation, v77, 0x400u, (PULONG)&ProcedureAddress);
+      v46 = v75;
+      v47 = NtQueryValueKey(a3, &v71, KeyValuePartialInformation, v75, 0x400u, (PULONG)&ProcedureAddress);
       if ( v47 < 0 )
       {
         if ( v47 == STATUS_BUFFER_OVERFLOW )
         {
           while ( 1 )
           {
-            v55 = (unsigned int)ProcedureAddress;
-            v56 = NtCurrentPeb()->ProcessHeap;
-            if ( !v56 )
+            v53 = (unsigned int)ProcedureAddress;
+            v54 = NtCurrentPeb()->ProcessHeap;
+            if ( !v54 )
             {
               break;
             }
-            v57 = RtlAllocateHeap(v56, NtdllBaseTag + 1572864, (unsigned int)ProcedureAddress);
-            v48 = v57;
-            if ( !v57 )
+            v55 = RtlAllocateHeap(v54, NtdllBaseTag + 1572864, (unsigned int)ProcedureAddress);
+            v48 = v55;
+            if ( !v55 )
             {
               break;
             }
-            v46 = v57;
-            v58 = NtQueryValueKey(a3, &v73, KeyValuePartialInformation, v57, v55, (PULONG)&ProcedureAddress);
-            if ( v58 >= 0 )
+            v46 = v55;
+            v56 = NtQueryValueKey(a3, &v71, KeyValuePartialInformation, v55, v53, (PULONG)&ProcedureAddress);
+            if ( v56 >= 0 )
             {
               goto LABEL_103;
             }
-            if ( v58 != STATUS_BUFFER_OVERFLOW )
+            if ( v56 != STATUS_BUFFER_OVERFLOW )
             {
               goto LABEL_109;
             }
@@ -448,8 +446,8 @@ LABEL_109:
   }
   if ( AvrfAppVerifierMode == 2 )
   {
-    v60[0] = 0;
-    Dll = LdrpInitializeGraphRecurse((__int64)&unk_1801867B8, 0LL, v60);
+    v58[0] = 0;
+    Dll = LdrpInitializeGraphRecurse((__int64)&unk_1801867B8, 0LL, v58);
     if ( Dll < 0 )
     {
       return (unsigned int)Dll;
@@ -540,8 +538,8 @@ LABEL_21:
   while ( 1 )
   {
     v16 = v15[4];
-    v60[0] = 0;
-    Dll = LdrpInitializeGraphRecurse(*(_QWORD *)(v16 + 152), 0LL, v60);
+    v58[0] = 0;
+    Dll = LdrpInitializeGraphRecurse(*(_QWORD *)(v16 + 152), 0LL, v58);
     if ( Dll < 0 )
     {
       return (unsigned int)Dll;

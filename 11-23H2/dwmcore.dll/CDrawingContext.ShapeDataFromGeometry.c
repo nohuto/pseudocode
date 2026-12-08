@@ -26,7 +26,7 @@ __int64 __fastcall CDrawingContext::ShapeDataFromGeometry(
   __int64 v14; // rbx
   __int64 v16; // [rsp+30h] [rbp-58h] BYREF
   char v17; // [rsp+38h] [rbp-50h]
-  __int128 v18; // [rsp+40h] [rbp-48h] BYREF
+  __int128 v18; // [rsp+40h] [rbp-48h]
 
   v18 = 0LL;
   CShapePtr::Release(a3);
@@ -41,7 +41,7 @@ __int64 __fastcall CDrawingContext::ShapeDataFromGeometry(
   }
   else
   {
-    TightBounds = CShapePtr::GetTightBounds(&v16, (__int64)&v18, 0LL);
+    TightBounds = CShapePtr::GetTightBounds(&v16);
     v10 = TightBounds;
     if ( TightBounds < 0 )
     {

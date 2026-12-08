@@ -38,7 +38,7 @@ __int64 __fastcall SmGetStoreOwnerProcessId(__int64 a1)
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v8 = KeAbPreAcquire(v1 + 2232, 0LL, 0LL);
+      v8 = KeAbPreAcquire(v1 + 2232, 0LL);
       if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v1 + 2232), 0, v8, v1 + 2232);

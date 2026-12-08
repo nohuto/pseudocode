@@ -179,7 +179,7 @@ LABEL_28:
               *(_QWORD *)(v18 + 40) = v31;
               *(_QWORD *)v18 = a1;
               *(_QWORD *)(v18 + 52) = v30;
-              HsaUpdateRemappingTableInDeviceTableEntry((_QWORD *)a1, (unsigned int *)&v39, (__int64)v42);
+              HsaUpdateRemappingTableInDeviceTableEntry((KSPIN_LOCK *)a1, (unsigned int *)&v39, (__int64)v42);
               v32 = 0;
             }
             *(_DWORD *)(v18 + 48) += a3;

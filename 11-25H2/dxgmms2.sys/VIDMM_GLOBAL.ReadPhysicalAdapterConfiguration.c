@@ -21,7 +21,7 @@ void __fastcall VIDMM_GLOBAL::ReadPhysicalAdapterConfiguration(VIDMM_GLOBAL *thi
   __int64 v9; // rcx
   unsigned int v10; // eax
   __int64 v11; // rcx
-  __int64 v12; // rdx
+  unsigned __int64 v12; // rdx
   char v13; // al
   char v14; // cl
   char v15; // cl
@@ -202,7 +202,7 @@ LABEL_12:
   }
   v11 = v9 << 20;
   v12 = (unsigned __int64)v10 << 20;
-  if ( (unsigned __int64)(v12 - 1) <= 0xFFFFFFF )
+  if ( v12 - 1 <= 0xFFFFFFF )
   {
     v12 = 0x10000000LL;
   }
@@ -220,5 +220,5 @@ LABEL_12:
   v15 = v13 & 0xFE | v14;
   *(_BYTE *)(v2 + 36) = v15;
   *(_BYTE *)(v2 + 36) = v15 & 0xFD | (2 * (v21 & 1));
-  PagedPoolArray<unsigned short,128>::~PagedPoolArray<unsigned short,128>((void **)&v30, v12, 0x20000000LL);
+  PagedPoolArray<unsigned short,128>::~PagedPoolArray<unsigned short,128>((void **)&v30);
 }

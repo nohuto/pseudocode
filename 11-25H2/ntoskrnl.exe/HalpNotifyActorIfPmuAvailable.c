@@ -44,7 +44,7 @@ void __fastcall HalpNotifyActorIfPmuAvailable(PVOID *i, char a2)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&HalpPmuArbiter, 0LL);
   v8 = v6;
   if ( v7 )
@@ -112,7 +112,7 @@ LABEL_21:
     HalpPmuArbiterNotifyActor((__int64)i, 0);
     v9 = KeGetCurrentThread();
     --v9->KernelApcDisable;
-    v10 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL);
     v7 = _interlockedbittestandset64((volatile signed __int32 *)&HalpPmuArbiter, 0LL);
     v11 = v10;
     if ( v7 )

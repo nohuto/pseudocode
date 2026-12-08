@@ -35,16 +35,15 @@ __int64 __fastcall TcglibEalExecuteCommandSync(__int64 a1, unsigned __int64 a2, 
   void *v10; // r12
   _IRP *v11; // rax
   int Status; // ebx
-  __int64 v13; // r8
   _QWORD *ContiguousIoResources; // rax
-  __int64 v15; // rdx
-  int v16; // eax
-  ULONG v17; // eax
-  _IO_STATUS_BLOCK v19; // [rsp+30h] [rbp-38h] BYREF
-  ULONG v20; // [rsp+80h] [rbp+18h]
+  __int64 v14; // rdx
+  int v15; // eax
+  ULONG v16; // eax
+  _IO_STATUS_BLOCK v18; // [rsp+30h] [rbp-38h] BYREF
+  ULONG v19; // [rsp+80h] [rbp+18h]
 
   v4 = a1;
-  v19 = 0LL;
+  v18 = 0LL;
   v5 = 0LL;
   v6 = 0LL;
   v7 = 0LL;
@@ -68,17 +67,17 @@ __int64 __fastcall TcglibEalExecuteCommandSync(__int64 a1, unsigned __int64 a2, 
   {
     v7 = a2;
     v10 = *(void **)(a2 + 64);
-    v20 = *(_DWORD *)(a2 + 60);
+    v19 = *(_DWORD *)(a2 + 60);
     *(_BYTE *)(*(unsigned int *)(a2 + 120) + a2 + 8) = 0;
   }
   else
   {
     v10 = *(void **)(a2 + 24);
-    v20 = *(_DWORD *)(a2 + 16);
+    v19 = *(_DWORD *)(a2 + 16);
   }
   if ( v8 )
   {
-    v11 = StorBuildSynchronousScsiRequest(*(_QWORD *)(v8 + 8), a2, a3, &v19);
+    v11 = StorBuildSynchronousScsiRequest(*(_QWORD *)(v8 + 8), a2, a3, &v18);
     v6 = v11;
     if ( !v11 )
     {
@@ -106,15 +105,15 @@ __int64 __fastcall TcglibEalExecuteCommandSync(__int64 a1, unsigned __int64 a2, 
       return (unsigned int)-1073741801;
     }
     v9 = (__int64)(ContiguousIoResources + 6);
-    RaidZeroXrb((__int64)(ContiguousIoResources + 6), v15, 0, 0LL);
+    RaidZeroXrb((__int64)(ContiguousIoResources + 6), v14, 0, 0LL);
     *(_QWORD *)(v9 + 176) = 0LL;
     *(_QWORD *)(v9 + 168) = a2;
     *(_QWORD *)(v9 + 184) = v10;
-    Status = RaidBuildMdlForXrb(v9, v10, v20);
+    Status = RaidBuildMdlForXrb(v9, v10, v19);
     if ( Status < 0 )
     {
 LABEL_39:
-      RaidXrbDeallocateResources(v9, 0, v13);
+      RaidXrbDeallocateResources(v9, 0);
       StorFreeContiguousIoResources(v4, v5);
       return (unsigned int)Status;
     }
@@ -135,14 +134,14 @@ LABEL_39:
     }
     if ( *(_BYTE *)(v4 + 4306) )
     {
-      v16 = RaidAdapterRaiseIrqlAndExecuteXrb(v4, (_QWORD *)v9);
+      v15 = RaidAdapterRaiseIrqlAndExecuteXrb(v4, (_QWORD *)v9);
     }
     else
     {
-      v16 = RaidAdapterExecuteXrb(v4, (_QWORD *)v9);
+      v15 = RaidAdapterExecuteXrb(v4, (_QWORD *)v9);
     }
-    Status = v16;
-    if ( v16 >= 0 )
+    Status = v15;
+    if ( v15 >= 0 )
     {
       KeWaitForSingleObject((PVOID)(v9 + 664), Executive, 0, 0, 0LL);
       Status = RaidSrbStatusToNtStatus(*(_BYTE *)(a2 + 3));
@@ -159,15 +158,15 @@ LABEL_39:
   }
   if ( *(_BYTE *)(a2 + 2) == 40 )
   {
-    v17 = *(_DWORD *)(v7 + 60);
+    v16 = *(_DWORD *)(v7 + 60);
     *(_QWORD *)(v7 + 64) = v10;
   }
   else
   {
-    v17 = *(_DWORD *)(a2 + 16);
+    v16 = *(_DWORD *)(a2 + 16);
     *(_QWORD *)(a2 + 24) = v10;
   }
-  if ( Status == -2147483643 && v17 <= v20 )
+  if ( Status == -2147483643 && v16 <= v19 )
   {
     Status = 0;
   }

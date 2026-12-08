@@ -14,16 +14,14 @@ NTSTATUS NtUserAttachThreadInput(ULONG IdAttach, ULONG IdAttachTo, BOOL Attach)
   NTSTATUS v7; // ebx
   __int64 v8; // rsi
   __int64 v9; // rax
-  __int64 v10; // r8
-  __int64 v11; // r9
-  struct tagTHREADINFO *v12; // rdi
-  __int64 v13; // rax
-  ULONG v14; // ecx
-  NTSTATUS v15; // eax
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v19; // rdx
-  __int64 v20; // rcx
+  struct tagTHREADINFO *v10; // rdi
+  __int64 v11; // rax
+  ULONG v12; // ecx
+  NTSTATUS v13; // eax
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
 
   EnterCrit(0LL, 0LL);
   v6 = PtiFromThreadId(IdAttach);
@@ -34,52 +32,52 @@ NTSTATUS NtUserAttachThreadInput(ULONG IdAttach, ULONG IdAttachTo, BOOL Attach)
     goto LABEL_13;
   }
   v9 = PtiFromThreadId(IdAttachTo);
-  v12 = (struct tagTHREADINFO *)v9;
+  v10 = (struct tagTHREADINFO *)v9;
   if ( !v9 || !*(_QWORD *)(v8 + 488) || !*(_QWORD *)(v9 + 488) )
   {
     goto LABEL_13;
   }
-  v13 = *(_DWORD *)(v8 + 1360) & 0x40000LL;
+  v11 = *(_DWORD *)(v8 + 1360) & 0x40000LL;
   if ( !Attach )
   {
-    if ( !v13 )
+    if ( !v11 )
     {
-      if ( (*((_DWORD *)v12 + 340) & 0x40000) == 0 )
+      if ( (*((_DWORD *)v10 + 340) & 0x40000) == 0 )
       {
         goto LABEL_11;
       }
-      v19 = v8;
-      v20 = (__int64)v12;
+      v17 = v8;
+      v18 = (__int64)v10;
       goto LABEL_19;
     }
-    if ( (*((_DWORD *)v12 + 340) & 0x40000) == 0 )
+    if ( (*((_DWORD *)v10 + 340) & 0x40000) == 0 )
     {
-      v19 = (__int64)v12;
-      v20 = v8;
+      v17 = (__int64)v10;
+      v18 = v8;
 LABEL_19:
-      DisassociateShellFrameAppThreads2(v20, v19, v10, v11);
+      DisassociateShellFrameAppThreads2(v18, v17);
       goto LABEL_11;
     }
 LABEL_13:
-    v14 = 87;
+    v12 = 87;
     goto LABEL_14;
   }
-  if ( v13 || (*((_DWORD *)v12 + 340) & 0x40000) != 0 )
+  if ( v11 || (*((_DWORD *)v10 + 340) & 0x40000) != 0 )
   {
-    v14 = 5;
+    v12 = 5;
 LABEL_14:
-    UserSetLastError(v14);
+    UserSetLastError(v12);
     goto LABEL_15;
   }
 LABEL_11:
-  v15 = zzzAttachThreadInput((struct tagTHREADINFO *)v8, v12, Attach);
-  if ( v15 < 0 )
+  v13 = zzzAttachThreadInput((struct tagTHREADINFO *)v8, v10, Attach);
+  if ( v13 < 0 )
   {
-    v14 = RtlNtStatusToDosError(v15);
+    v12 = RtlNtStatusToDosError(v13);
     goto LABEL_14;
   }
   v7 = STATUS_WAIT_1;
 LABEL_15:
-  UserSessionSwitchLeaveCrit(v17, v16);
+  UserSessionSwitchLeaveCrit(v15, v14);
   return v7;
 }

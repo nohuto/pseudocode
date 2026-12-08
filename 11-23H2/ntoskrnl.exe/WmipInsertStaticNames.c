@@ -13,9 +13,8 @@
  *     WmipStaticInstanceNameSize
  */
 
-char __fastcall WmipInsertStaticNames(int *a1, __int64 a2, __int64 a3)
+char __fastcall WmipInsertStaticNames(int *a1, unsigned int a2, __int64 a3)
 {
-  unsigned int v4; // r14d
   unsigned int v6; // eax
   __int64 v7; // r12
   __int64 v8; // rbx
@@ -35,8 +34,7 @@ char __fastcall WmipInsertStaticNames(int *a1, __int64 a2, __int64 a3)
   unsigned int v23; // [rsp+20h] [rbp-58h] BYREF
   wchar_t pszDest[8]; // [rsp+28h] [rbp-50h] BYREF
 
-  v4 = a2;
-  Feature_2528534843__private_IsEnabledDeviceUsage(a1, a2, a3);
+  Feature_2528534843__private_IsEnabledDeviceUsage();
   v6 = *(_DWORD *)(a3 + 16);
   if ( (v6 & 3) != 0 )
   {
@@ -52,7 +50,7 @@ char __fastcall WmipInsertStaticNames(int *a1, __int64 a2, __int64 a3)
       {
         v6 += v8;
         v23 = v6;
-        if ( v6 <= v4 )
+        if ( v6 <= a2 )
         {
           a1[14] = v8;
           v10 = (int *)((char *)a1 + v8);

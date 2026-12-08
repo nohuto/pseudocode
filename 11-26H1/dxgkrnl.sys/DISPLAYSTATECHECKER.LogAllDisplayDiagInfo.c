@@ -15,10 +15,10 @@
 
 void __fastcall DISPLAYSTATECHECKER::LogAllDisplayDiagInfo(DISPLAYSTATECHECKER *this, GUID *a2)
 {
-  unsigned int v2; // edi
-  int v4; // ecx
-  unsigned int v6; // edx
-  __int64 v7; // r9
+  int v3; // ecx
+  unsigned int v5; // edx
+  __int64 v6; // r9
+  int v7; // edi
   unsigned int i; // esi
   unsigned __int64 v9; // [rsp+20h] [rbp-48h]
   unsigned __int64 v10; // [rsp+28h] [rbp-40h]
@@ -27,10 +27,9 @@ void __fastcall DISPLAYSTATECHECKER::LogAllDisplayDiagInfo(DISPLAYSTATECHECKER *
   __int64 v13; // [rsp+88h] [rbp+20h]
 
   v12 = 0;
-  v2 = 512;
   v11 = 512;
-  v4 = *(_DWORD *)this;
-  if ( (unsigned int)(unsigned __int8)v4 - 8 <= 1 && (v4 & 0x100) != 0 )
+  v3 = *(_DWORD *)this;
+  if ( (unsigned int)(unsigned __int8)v3 - 8 <= 1 && (v3 & 0x100) != 0 )
   {
     v13 = (unsigned int)Feature_BlackScreenAutoRecoveryFramework__private_featureState;
     if ( (Feature_BlackScreenAutoRecoveryFramework__private_featureState & 0x10) == 0 )
@@ -53,20 +52,20 @@ void __fastcall DISPLAYSTATECHECKER::LogAllDisplayDiagInfo(DISPLAYSTATECHECKER *
   {
     DISPLAYSTATECHECKER::CreateBlackScreenLiveDump(
       this,
-      v6,
+      v5,
       (unsigned __int8)*(_DWORD *)this,
-      v7,
+      v6,
       v9,
       v10,
       (enum DxgkrnlLiveDumpFailureReason *)&v11);
-    v2 = v11;
+    v7 = v11;
     for ( i = 0; i < *((_DWORD *)this + 3522); ++i )
     {
       if ( (int)DISPLAYDIAGNOSTICADAPTERDATA::CreateMiniportBlackboxLiveDump((DISPLAYSTATECHECKER *)((char *)this + 3512 * i + 40)) < 0 )
       {
-        v2 |= 0x1000u;
+        v7 |= 0x1000u;
       }
     }
   }
-  DISPLAYSTATECHECKER::LogDisplayTelemetryDiagData((int *)this, a2, v2);
+  DISPLAYSTATECHECKER::LogDisplayTelemetryDiagData((int *)this, a2);
 }

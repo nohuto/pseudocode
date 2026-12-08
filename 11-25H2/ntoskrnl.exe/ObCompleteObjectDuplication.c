@@ -75,7 +75,7 @@ __int64 __fastcall ObCompleteObjectDuplication(
       {
 LABEL_4:
         ObfReferenceObjectWithTag(*(PVOID *)(a1 + 16), 'nHbO');
-        Handle = ExCreateHandleEx(v10, v15, v36, *(_DWORD *)(a1 + 36), a1 + 28);
+        Handle = ExCreateHandleEx(v10, v15, v36, *(_DWORD *)(a1 + 36), (_DWORD *)(a1 + 28));
         if ( Handle )
         {
           if ( (*(_DWORD *)(a1 + 36) & 4) != 0 && SeAuditingWithTokenForSubcategory(124, 0LL) )

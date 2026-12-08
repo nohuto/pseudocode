@@ -100,7 +100,7 @@ __int64 __fastcall MiReleaseLargePdeMappings(__int64 a1, _QWORD *a2, unsigned in
     v11 = 10;
   }
   v32 = v11;
-  DemandZeroPte = MiMakeDemandZeroPte(16, v7, 0LL);
+  DemandZeroPte = MiMakeDemandZeroPte(16);
   CurrentIrql = KeGetCurrentIrql();
   v40 = CurrentIrql;
   v18 = v17 << 25;

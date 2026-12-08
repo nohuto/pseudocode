@@ -27,7 +27,7 @@ __int64 __fastcall sub_140A45F3C(__int64 a1, __int64 a2)
   CurrentThread = KeGetCurrentThread();
   v3 = (unsigned __int64 *)(a1 + 1072);
   --CurrentThread->SpecialApcDisable;
-  v6 = KeAbPreAcquire(a1 + 1072, 0LL, 0LL);
+  v6 = KeAbPreAcquire(a1 + 1072, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

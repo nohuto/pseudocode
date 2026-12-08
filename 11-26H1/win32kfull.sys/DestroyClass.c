@@ -20,96 +20,93 @@
  *     DestroyClassSmIcon
  */
 
-void __fastcall DestroyClass(struct tagPROCESSINFO *a1, struct _CALLPROCDATA ***a2, __int64 a3, __int64 a4)
+void __fastcall DestroyClass(struct tagPROCESSINFO *a1, struct _CALLPROCDATA ***a2)
 {
-  struct _CALLPROCDATA **v4; // rbx
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  unsigned __int64 v9; // rcx
-  struct _CALLPROCDATA *v10; // rdx
-  struct tagTHREADINFO *v11; // rax
-  __int64 v12; // rdx
-  struct tagTHREADINFO *v13; // rax
-  __int64 v14; // rdx
-  PVOID *v15; // rdi
-  struct _CALLPROCDATA *v16; // rcx
-  __int64 v17; // rdx
-  struct _CALLPROCDATA *v18; // [rsp+20h] [rbp-10h] BYREF
-  __int64 v19; // [rsp+28h] [rbp-8h] BYREF
-  PVOID *v20; // [rsp+48h] [rbp+18h] BYREF
+  struct _CALLPROCDATA **v2; // rbx
+  __int64 v4; // rdx
+  unsigned __int64 v5; // rcx
+  struct _CALLPROCDATA *v6; // rdx
+  struct tagTHREADINFO *v7; // rax
+  __int64 v8; // rdx
+  struct tagTHREADINFO *v9; // rax
+  __int64 v10; // rdx
+  PVOID *v11; // rdi
+  struct _CALLPROCDATA *v12; // rcx
+  struct _CALLPROCDATA *v13; // [rsp+20h] [rbp-10h] BYREF
+  __int64 v14; // [rsp+28h] [rbp-8h] BYREF
+  PVOID *v15; // [rsp+48h] [rbp+18h] BYREF
 
-  v4 = *a2;
+  v2 = *a2;
   *a2 = (struct _CALLPROCDATA **)**a2;
-  if ( v4 == (struct _CALLPROCDATA **)v4[7] )
+  if ( v2 == (struct _CALLPROCDATA **)v2[7] )
   {
-    while ( v4[8] )
+    while ( v2[8] )
     {
-      DestroyClass(a1, v4 + 8);
+      DestroyClass(a1, v2 + 8);
     }
-    if ( !IsClassAtomPinned(*(unsigned __int16 *)v4[1], (__int64)a2, a3, a4) )
+    if ( !IsClassAtomPinned(*(unsigned __int16 *)v2[1], (__int64)a2) )
     {
-      v6 = *(unsigned __int16 *)v4[1];
-      if ( (unsigned __int16)v6 >= 0xC000u && !IsClassAtomRegistered(a1, v6) )
+      v4 = *(unsigned __int16 *)v2[1];
+      if ( (unsigned __int16)v4 >= 0xC000u && !IsClassAtomRegistered(a1, v4) )
       {
-        UserDeleteAtom(*(unsigned __int16 *)v4[1]);
+        UserDeleteAtom(*(unsigned __int16 *)v2[1]);
       }
     }
-    if ( (!IsClassAtomPinned(*((unsigned __int16 *)v4[1] + 1), v6, v7, v8) || *((_WORD *)v4[1] + 1) >= 0xC000u)
-      && !IsClassAtomRegistered(a1, *((_WORD *)v4[1] + 1)) )
+    if ( (!IsClassAtomPinned(*((unsigned __int16 *)v2[1] + 1), v4) || *((_WORD *)v2[1] + 1) >= 0xC000u)
+      && !IsClassAtomRegistered(a1, *((_WORD *)v2[1] + 1)) )
     {
-      UserDeleteAtom(*((unsigned __int16 *)v4[1] + 1));
+      UserDeleteAtom(*((unsigned __int16 *)v2[1] + 1));
     }
-    v9 = (unsigned __int64)v4[12];
-    if ( (v9 & 0xFFFFFFFFFFFF0000uLL) != 0 )
+    v5 = (unsigned __int64)v2[12];
+    if ( (v5 & 0xFFFFFFFFFFFF0000uLL) != 0 )
     {
-      Win32FreePool((void *)v9);
+      Win32FreePool((void *)v5);
     }
-    v10 = v4[5];
-    if ( v10 )
+    v6 = v2[5];
+    if ( v6 )
     {
-      DestroyCacheDC(0LL, *((_QWORD *)v10 + 2));
+      DestroyCacheDC(0LL, *((_QWORD *)v6 + 2));
     }
-    v11 = PtiCurrent();
-    v18 = (struct _CALLPROCDATA *)gSmartObjNullRef;
-    v18 = v4[16];
-    ++*((_DWORD *)v4[16] + 2);
-    v19 = *((_QWORD *)v11 + 216);
-    *((_QWORD *)v11 + 216) = &v19;
-    DestroyClassBrush((__int64 ***)&v18);
-    SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)&v18, v12);
+    v7 = PtiCurrent();
+    v13 = (struct _CALLPROCDATA *)gSmartObjNullRef;
+    v13 = v2[16];
+    ++*((_DWORD *)v2[16] + 2);
+    v14 = *((_QWORD *)v7 + 216);
+    *((_QWORD *)v7 + 216) = &v14;
+    DestroyClassBrush((__int64 ***)&v13);
+    SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)&v13, v8);
   }
-  v13 = PtiCurrent();
-  v18 = (struct _CALLPROCDATA *)gSmartObjNullRef;
-  if ( v4 )
+  v9 = PtiCurrent();
+  v13 = (struct _CALLPROCDATA *)gSmartObjNullRef;
+  if ( v2 )
   {
-    v18 = v4[16];
-    ++*((_DWORD *)v4[16] + 2);
+    v13 = v2[16];
+    ++*((_DWORD *)v2[16] + 2);
   }
-  v19 = *((_QWORD *)v13 + 216);
-  *((_QWORD *)v13 + 216) = &v19;
-  DestroyClassSmIcon((__int64 **)&v18);
-  SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)&v18, v14);
-  HMAssignmentUnlock((__int64)(v4 + 10));
-  *((_QWORD *)v4[1] + 7) = 0LL;
-  HMAssignmentUnlock((__int64)(v4 + 14));
-  HMAssignmentUnlock((__int64)(v4 + 11));
-  if ( v4[6] )
+  v14 = *((_QWORD *)v9 + 216);
+  *((_QWORD *)v9 + 216) = &v14;
+  DestroyClassSmIcon((__int64 **)&v13);
+  SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)&v13, v10);
+  HMAssignmentUnlock((__int64)(v2 + 10));
+  *((_QWORD *)v2[1] + 7) = 0LL;
+  HMAssignmentUnlock((__int64)(v2 + 14));
+  HMAssignmentUnlock((__int64)(v2 + 11));
+  if ( v2[6] )
   {
-    UnlockAndFreeCPDs(v4 + 6);
+    UnlockAndFreeCPDs(v2 + 6);
   }
-  v16 = v4[13];
-  v20 = (PVOID *)v4[4];
-  v15 = v20;
-  v4[4] = 0LL;
-  if ( v15 )
+  v12 = v2[13];
+  v15 = (PVOID *)v2[4];
+  v11 = v15;
+  v2[4] = 0LL;
+  if ( v11 )
   {
-    RtlFreeHeap(v15[17], 0, v16);
+    RtlFreeHeap(v11[17], 0, v12);
   }
   else
   {
-    Win32FreePool(v16);
+    Win32FreePool(v12);
   }
-  ClassFree(v15, (PVOID *)v4);
-  DeferrableUnlockObjectAssignment<tagDESKTOP>(&v20, v17);
+  ClassFree(v11, (PVOID *)v2);
+  DeferrableUnlockObjectAssignment<tagDESKTOP>(&v15);
 }

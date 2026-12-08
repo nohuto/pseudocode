@@ -20,7 +20,7 @@ __int64 __fastcall CTransitionVisualController::_StageCloneWithOwnedWindows(
         __int64 a1,
         struct CTopLevelWindow *a2,
         struct CVisual *a3,
-        __int64 a4,
+        int a4,
         int a5)
 {
   unsigned int v5; // r15d
@@ -68,8 +68,7 @@ __int64 __fastcall CTransitionVisualController::_StageCloneWithOwnedWindows(
     CTransitionVisualController::ForEachOwnedWindow__lambda_7924ac7615675ed6f4f46acaa8a90be9___(
       (__int64)v9,
       (__int64)&rc,
-      1,
-      a4);
+      1);
     inserted = CTransitionVisualController::_StageCloneRelative(
                  (CTransitionVisualController *)a1,
                  a2,

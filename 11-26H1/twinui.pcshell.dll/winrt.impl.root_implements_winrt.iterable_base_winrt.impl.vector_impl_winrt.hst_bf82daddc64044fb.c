@@ -24,7 +24,7 @@ __int64 __fastcall winrt::impl::root_implements<winrt::iterable_base<winrt::impl
   bool v4; // zf
   signed __int64 v5; // rax
 
-  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 8, 0LL, a1 + 8);
+  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 8, 0LL);
   while ( v1 >= 0 )
   {
     v3 = v1 + 1;

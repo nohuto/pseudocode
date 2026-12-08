@@ -20,7 +20,7 @@ void __fastcall MiInitializeMdlOneNodeBatchPages(__int64 a1, _QWORD *a2, __int64
   __int64 v3; // r13
   int v4; // ebp
   __int64 v5; // r12
-  unsigned int v6; // ebx
+  int v6; // ebx
   _QWORD *v7; // r15
   unsigned __int64 v8; // r9
   unsigned __int64 v9; // rdx
@@ -35,17 +35,17 @@ void __fastcall MiInitializeMdlOneNodeBatchPages(__int64 a1, _QWORD *a2, __int64
   int v18; // ebx
   _QWORD *v19; // rax
   char *PageChains; // rax
-  unsigned __int64 v21; // rsi
+  __int64 v21; // rsi
   __int64 v22; // rcx
   int v23; // eax
   char v24; // [rsp+20h] [rbp-A8h]
   char v25; // [rsp+40h] [rbp-88h]
   char *v26; // [rsp+48h] [rbp-80h]
   __int64 v27; // [rsp+50h] [rbp-78h]
-  unsigned __int64 v28; // [rsp+58h] [rbp-70h] BYREF
-  unsigned __int64 v29; // [rsp+60h] [rbp-68h] BYREF
-  unsigned __int64 v30; // [rsp+68h] [rbp-60h] BYREF
-  unsigned __int64 v31; // [rsp+70h] [rbp-58h] BYREF
+  __int64 v28; // [rsp+58h] [rbp-70h] BYREF
+  __int64 v29; // [rsp+60h] [rbp-68h] BYREF
+  __int64 v30; // [rsp+68h] [rbp-60h] BYREF
+  __int64 v31; // [rsp+70h] [rbp-58h] BYREF
   __int64 v32; // [rsp+78h] [rbp-50h]
   _QWORD *v34; // [rsp+D8h] [rbp+10h]
   __int64 v35; // [rsp+E0h] [rbp+18h]
@@ -130,14 +130,7 @@ void __fastcall MiInitializeMdlOneNodeBatchPages(__int64 a1, _QWORD *a2, __int64
         ++v27;
         v16 = 1;
       }
-      MiUpdateCacheAttributeListsForPage(
-        v11,
-        v6,
-        v16,
-        (__int64 *)&v29,
-        (__int64 *)&v30,
-        (__int64 *)&v28,
-        (__int64 *)&v31);
+      MiUpdateCacheAttributeListsForPage(v11, v6, v16, &v29, &v30, &v28, &v31);
 LABEL_21:
       v8 = 0xAAAAAAAAAAAAAAABuLL;
 LABEL_9:
@@ -168,17 +161,17 @@ LABEL_11:
     v21 = v29;
     if ( v29 )
     {
-      MiChangePageAttributeBatch(v29, 1LL, 0xFFFFFFFFFFFFFFFFuLL);
+      MiChangePageAttributeBatch(v29, 1, -1LL);
     }
     v17 = (volatile signed __int32 *)v26;
     MiZeroInParallel(v26, v9, v10, v8);
     if ( v21 )
     {
-      MiChangePageAttributeBatch(v21, 3LL, 0LL);
+      MiChangePageAttributeBatch(v21, 3, 0LL);
     }
     if ( v30 )
     {
-      MiChangePageAttributeBatch(v30, 3LL, 0LL);
+      MiChangePageAttributeBatch(v30, 3, 0LL);
     }
     if ( v31 )
     {

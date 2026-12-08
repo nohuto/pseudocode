@@ -8,96 +8,98 @@
  *     std::_List_val_std::_List_simple_types_CCpuClipAntialiasSinkContext::SinkRenderCommand___::_Sort__lambda_894843b827d9c4fe3ec8d7f4d554a50c___
  */
 
-__int64 __fastcall CCpuClipAntialiasSinkContext::ProcessRenderCommands_OverlapPass(
+_QWORD *__fastcall CCpuClipAntialiasSinkContext::ProcessRenderCommands_OverlapPass(
         __int64 a1,
         __int16 a2,
         __int64 a3,
         __int64 *a4)
 {
   __int64 v4; // rsi
-  float v7; // xmm0_4
-  unsigned __int64 v8; // rax
-  float v9; // xmm1_4
-  float **v10; // rbx
-  float v11; // r14d
-  __int64 v12; // xmm6_8
-  float v13; // xmm2_4
-  __int64 result; // rax
-  __int64 v15; // rax
+  __int64 v7; // r8
+  float v8; // xmm0_4
+  unsigned __int64 v9; // rax
+  float v10; // xmm1_4
+  float **v11; // rbx
+  float v12; // r14d
+  __int64 v13; // xmm6_8
+  float v14; // xmm2_4
+  _QWORD *result; // rax
   __int64 v16; // rax
-  __int64 v17; // [rsp+20h] [rbp-20h]
-  char v18; // [rsp+68h] [rbp+28h]
+  __int64 v17; // rax
+  __int64 v18; // [rsp+20h] [rbp-20h]
+  char v19; // [rsp+68h] [rbp+28h]
 
   v4 = a3;
-  LOBYTE(a3) = v18;
+  LOBYTE(a3) = v19;
   std::_List_val_std::_List_simple_types_CCpuClipAntialiasSinkContext::SinkRenderCommand___::_Sort__lambda_894843b827d9c4fe3ec8d7f4d554a50c___(
     *(float ***)v4,
     *(_QWORD *)(v4 + 8),
     a3);
-  v7 = FLOAT_N3_4028235e38;
-  v8 = 0LL;
-  v9 = FLOAT_3_4028235e38;
-  LOWORD(v17) = a2;
-  v10 = *(float ***)v4;
-  v11 = FLOAT_N3_4028235e38;
-  *((float *)&v17 + 1) = FLOAT_3_4028235e38;
-  v12 = v17;
+  v8 = FLOAT_N3_4028235e38;
+  v9 = 0LL;
+  v10 = FLOAT_3_4028235e38;
+  LOWORD(v18) = a2;
+  v11 = *(float ***)v4;
+  v12 = FLOAT_N3_4028235e38;
+  *((float *)&v18 + 1) = FLOAT_3_4028235e38;
+  v13 = v18;
   while ( 1 )
   {
-    v10 = (float **)*v10;
-    if ( v10 == *(float ***)v4 )
+    v11 = (float **)*v11;
+    if ( v11 == *(float ***)v4 )
     {
       break;
     }
-    v13 = *((float *)v10 + 7);
-    if ( v13 <= v9 || v7 <= *((float *)v10 + 6) )
+    v14 = *((float *)v11 + 7);
+    if ( v14 <= v10 || v8 <= *((float *)v11 + 6) )
     {
-      if ( v8 > 1 )
+      if ( v9 > 1 )
       {
-        v15 = detail::vector_facade<CCpuClipAntialiasSink::Bounds,detail::buffer_impl<CCpuClipAntialiasSink::Bounds,4,1,detail::liberal_expansion_policy>>::reserve_region(
+        v16 = detail::vector_facade<CCpuClipAntialiasSink::Bounds,detail::buffer_impl<CCpuClipAntialiasSink::Bounds,4,1,detail::liberal_expansion_policy>>::reserve_region(
                 a4,
                 0xAAAAAAAAAAAAAAABuLL * ((a4[1] - *a4) >> 2));
-        *(_QWORD *)v15 = v12;
-        *(float *)(v15 + 8) = v11;
+        *(_QWORD *)v16 = v13;
+        *(float *)(v16 + 8) = v12;
       }
-      v12 = *(__int64 *)((char *)v10 + 20);
-      v8 = 1LL;
-      v11 = *((float *)v10 + 7);
-      LODWORD(v17) = v12;
-      v9 = *((float *)&v12 + 1);
-      v7 = v11;
+      v13 = *(__int64 *)((char *)v11 + 20);
+      v9 = 1LL;
+      v12 = *((float *)v11 + 7);
+      LODWORD(v18) = v13;
+      v10 = *((float *)&v13 + 1);
+      v8 = v12;
     }
     else
     {
-      if ( *((float *)v10 + 6) <= v9 )
+      if ( *((float *)v11 + 6) <= v10 )
       {
-        HIDWORD(v17) = *((_DWORD *)v10 + 6);
-        v9 = *((float *)&v17 + 1);
-        v12 = v17;
+        HIDWORD(v18) = *((_DWORD *)v11 + 6);
+        v10 = *((float *)&v18 + 1);
+        v13 = v18;
       }
-      if ( v7 <= v13 )
+      if ( v8 <= v14 )
       {
-        v7 = *((float *)v10 + 7);
-        v11 = v7;
+        v8 = *((float *)v11 + 7);
+        v12 = v8;
       }
-      ++v8;
+      ++v9;
     }
   }
-  if ( v8 > 1 )
+  if ( v9 > 1 )
   {
-    v16 = detail::vector_facade<CCpuClipAntialiasSink::Bounds,detail::buffer_impl<CCpuClipAntialiasSink::Bounds,4,1,detail::liberal_expansion_policy>>::reserve_region(
+    v17 = detail::vector_facade<CCpuClipAntialiasSink::Bounds,detail::buffer_impl<CCpuClipAntialiasSink::Bounds,4,1,detail::liberal_expansion_policy>>::reserve_region(
             a4,
             0xAAAAAAAAAAAAAAABuLL * ((a4[1] - *a4) >> 2));
-    *(_QWORD *)v16 = v12;
-    *(float *)(v16 + 8) = v11;
+    *(_QWORD *)v17 = v13;
+    *(float *)(v17 + 8) = v12;
   }
-  result = *a4;
+  result = (_QWORD *)*a4;
   if ( a4[1] != *a4 )
   {
+    LOBYTE(v7) = v19;
     return std::_List_val_std::_List_simple_types_CCpuClipAntialiasSinkContext::SinkRenderCommand___::_Sort__lambda_0c3994cbe405861b61e36de8c3dd15dd___(
              *(__int64 **)v4,
              *(_QWORD *)(v4 + 8),
-             v18);
+             v7);
   }
   return result;
 }

@@ -70,7 +70,7 @@ void __fastcall xxxForceUpdateProcessDpiAwarenessContext(struct tagWND *a1, unsi
       v12 = (_QWORD *)v8[2];
       while ( v12 )
       {
-        v13 = BuildHwndList(*(ShellWindowManagement **)(v12[1] + 24LL), (const struct tagWND *)1, 0LL, 1);
+        v13 = BuildHwndList(*(ShellWindowManagement **)(v12[1] + 24LL), 1, 0LL, 1);
         if ( v13 )
         {
           v17 = 0LL;

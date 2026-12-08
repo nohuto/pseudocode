@@ -18,63 +18,60 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<COpenWithTypeOverr
         struct IUnknown **a3)
 {
   CWRLObjectWithSite *v6; // rax
-  __int64 v7; // rdx
-  CWRLObjectWithSite *v8; // rsi
-  int v9; // ebx
-  _WORD *v10; // rbx
-  __int64 v11; // rax
-  CWRLObjectWithSite *v13; // [rsp+40h] [rbp+8h] BYREF
-  CWRLObjectWithSite *v14; // [rsp+58h] [rbp+20h]
+  CWRLObjectWithSite *v7; // rsi
+  int v8; // ebx
+  _WORD *v9; // rbx
+  __int64 v10; // rax
+  CWRLObjectWithSite *v12; // [rsp+40h] [rbp+8h] BYREF
+  CWRLObjectWithSite *v13; // [rsp+58h] [rbp+20h]
 
   *a1 = 0LL;
   v6 = (CWRLObjectWithSite *)operator new(0x48uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v8 = v6;
-  v13 = v6;
+  v7 = v6;
+  v12 = v6;
   if ( v6 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>(
-      v6,
-      v7);
-    *(_QWORD *)v8 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>::`vftable';
-    *((_QWORD *)v8 + 3) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>::`vftable'{for `IServiceProvider'};
-    *((_QWORD *)v8 + 4) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IOpenWithTypeOverride>'};
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>(v6);
+    *(_QWORD *)v7 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>::`vftable';
+    *((_QWORD *)v7 + 3) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>::`vftable'{for `IServiceProvider'};
+    *((_QWORD *)v7 + 4) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IServiceProvider,IOpenWithTypeOverride>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IOpenWithTypeOverride>'};
     if ( Microsoft::WRL::Details::ModuleBase::module_ )
     {
       (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
                                                                            + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
     }
-    *(_QWORD *)v8 = &COpenWithTypeOverride::`vftable';
-    *((_QWORD *)v8 + 3) = &COpenWithTypeOverride::`vftable'{for `IServiceProvider'};
-    *((_QWORD *)v8 + 4) = &COpenWithTypeOverride::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IOpenWithTypeOverride>'};
-    *((_QWORD *)v8 + 6) = 0LL;
-    *((_QWORD *)v8 + 7) = 0LL;
-    *((_QWORD *)v8 + 8) = 0LL;
-    v14 = v8;
-    v13 = 0LL;
-    v10 = *a2;
-    CWRLObjectWithSite::SetSite(v8, *a3);
-    v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-           (__int64)v8 + 48,
-           v10,
+    *(_QWORD *)v7 = &COpenWithTypeOverride::`vftable';
+    *((_QWORD *)v7 + 3) = &COpenWithTypeOverride::`vftable'{for `IServiceProvider'};
+    *((_QWORD *)v7 + 4) = &COpenWithTypeOverride::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IOpenWithTypeOverride>'};
+    *((_QWORD *)v7 + 6) = 0LL;
+    *((_QWORD *)v7 + 7) = 0LL;
+    *((_QWORD *)v7 + 8) = 0LL;
+    v13 = v7;
+    v12 = 0LL;
+    v9 = *a2;
+    CWRLObjectWithSite::SetSite(v7, *a3);
+    v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+           (__int64)v7 + 48,
+           v9,
            0xFFFFFFFFFFFFFFFFuLL);
-    v11 = *(_QWORD *)v8;
-    if ( v9 >= 0 )
+    v10 = *(_QWORD *)v7;
+    if ( v8 >= 0 )
     {
-      v9 = (*(__int64 (__fastcall **)(CWRLObjectWithSite *, GUID *, _QWORD *))v11)(
-             v8,
+      v8 = (*(__int64 (__fastcall **)(CWRLObjectWithSite *, GUID *, _QWORD *))v10)(
+             v7,
              &GUID_6d5140c1_7436_11ce_8034_00aa006009fa,
              a1);
-      (*(void (__fastcall **)(CWRLObjectWithSite *))(*(_QWORD *)v8 + 16LL))(v8);
+      (*(void (__fastcall **)(CWRLObjectWithSite *))(*(_QWORD *)v7 + 16LL))(v7);
     }
     else
     {
-      (*(void (__fastcall **)(CWRLObjectWithSite *))(v11 + 16))(v8);
+      (*(void (__fastcall **)(CWRLObjectWithSite *))(v10 + 16))(v7);
     }
   }
   else
   {
-    v9 = -2147024882;
+    v8 = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>((void **)&v13);
-  return (unsigned int)v9;
+  Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>((void **)&v12);
+  return (unsigned int)v8;
 }

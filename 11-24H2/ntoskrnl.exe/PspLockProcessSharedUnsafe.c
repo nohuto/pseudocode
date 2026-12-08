@@ -14,7 +14,7 @@ signed __int64 __fastcall PspLockProcessSharedUnsafe(__int64 a1)
   signed __int64 result; // rax
 
   v1 = (volatile signed __int64 *)(a1 + 456);
-  v2 = KeAbPreAcquire(a1 + 456, 0LL, 0LL);
+  v2 = KeAbPreAcquire(a1 + 456, 0LL);
   result = _InterlockedCompareExchange64(v1, 17LL, 0LL);
   if ( result )
   {

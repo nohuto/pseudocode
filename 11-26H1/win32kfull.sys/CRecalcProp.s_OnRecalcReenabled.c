@@ -14,70 +14,66 @@
  *     WPP_RECORDER_AND_TRACE_SF_q
  */
 
-void __fastcall CRecalcProp::s_OnRecalcReenabled(struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall CRecalcProp::s_OnRecalcReenabled(struct tagWND *a1, __int64 a2)
 {
-  ULONG v5; // edx
+  __int64 v3; // rdx
   struct CRecalcProp *RecalcProperty; // rdi
-  __int64 v7; // r8
-  __int64 v8; // r9
-  char v9; // bp
-  char v10; // r14
-  __int64 v11; // rbx
+  char v5; // bp
+  char v6; // r14
+  __int64 v7; // rbx
   __int64 UserSessionState; // rax
-  __int64 v13; // rbp
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
+  __int64 v9; // rbp
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   CMonitorTopology *Current; // rbx
-  CRecalcProp *v19; // rcx
-  CMonitorTopology *v20; // [rsp+78h] [rbp+10h] BYREF
+  CRecalcProp *v13; // rcx
+  CMonitorTopology *v14; // [rsp+78h] [rbp+10h] BYREF
 
-  RecalcProperty = CRecalcProp::GetRecalcProperty(a1, a2, a3, a4);
-  v9 = 0;
+  RecalcProperty = CRecalcProp::GetRecalcProperty(a1, a2);
+  v5 = 0;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
   {
-    v5 = WPP_GLOBAL_Control->Flags[0];
-    if ( (v5 & 0x40) != 0 && WPP_GLOBAL_Control->Level >= 4u )
+    v3 = WPP_GLOBAL_Control->Flags[0];
+    if ( (v3 & 0x40) != 0 && WPP_GLOBAL_Control->Level >= 4u )
     {
-      v9 = 1;
+      v5 = 1;
     }
   }
-  v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v6 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    v11 = *(_QWORD *)a1;
-    UserSessionState = W32GetUserSessionState((unsigned int)&WPP_GLOBAL_Control, v5, v7);
+    v7 = *(_QWORD *)a1;
+    UserSessionState = W32GetUserSessionState(&WPP_GLOBAL_Control, v3);
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,
-      v9,
-      v10,
+      v5,
+      v6,
       *(void **)(UserSessionState + 70528),
       4u,
       7u,
       0x75u,
       (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-      v11);
+      v7);
   }
   if ( RecalcProperty )
   {
     if ( *((_DWORD *)RecalcProperty + 6) == 2 )
     {
-      v13 = *((_QWORD *)RecalcProperty + 4);
-      if ( !CRecalcState::ShouldDeferRecalc(v13, (__int64)a1, 0LL, v8) )
+      v9 = *((_QWORD *)RecalcProperty + 4);
+      if ( !CRecalcState::ShouldDeferRecalc(v9, (__int64)a1, 0) )
       {
         CRecalcProp::SignalRecalcWork((__int64)RecalcProperty, 0);
-        Current = CTopologyManager::GetCurrent(v15, v14, v16, v17);
-        v20 = Current;
+        Current = CTopologyManager::GetCurrent(v11, v10);
+        v14 = Current;
         if ( (unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline() )
         {
-          CRecalcProp::PostRecalcMessages(v19, a1, Current, *(const struct CMonitorTopology **)(v13 + 16));
+          CRecalcProp::PostRecalcMessages(v13, a1, Current, *(const struct CMonitorTopology **)(v9 + 16));
         }
         else
         {
           CRecalcProp::PostMessagesForRecalcDisabledWindows(RecalcProperty, a1, Current);
         }
-        CCurrentMonitorTopologyPtr::~CCurrentMonitorTopologyPtr(&v20);
+        CCurrentMonitorTopologyPtr::~CCurrentMonitorTopologyPtr(&v14);
       }
     }
   }

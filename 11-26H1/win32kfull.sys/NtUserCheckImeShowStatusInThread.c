@@ -16,9 +16,8 @@ LOGICAL NtUserCheckImeShowStatusInThread(HWND Ime)
   __int64 v5; // rcx
   LOGICAL v6; // edi
   struct tagTHREADINFO **v7; // rsi
-  int v9; // edx
-  __int64 v10; // r8
-  __int64 v11; // rdx
+  __int64 v9; // rdx
+  __int64 v10; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = EnterCrit(0LL, 0LL);
@@ -28,8 +27,8 @@ LOGICAL NtUserCheckImeShowStatusInThread(HWND Ime)
   if ( v3 )
   {
     Win32HM_LockIntoThread<0>(v2, v3, BugCheckParameter3);
-    v6 = xxxCheckImeShowStatusInThread(v7, v9, v10);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v11);
+    v6 = xxxCheckImeShowStatusInThread(v7, v9);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
   }
   UserSessionSwitchLeaveCrit(v5, v4);
   return v6;

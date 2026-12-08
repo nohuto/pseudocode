@@ -8,17 +8,17 @@
  *     ?W32ReleasePushLockExclusiveEx@@YAXPEAVW32_PUSH_LOCK@@K@Z
  */
 
-void __fastcall CRitTimerScanWakeSystem::CleanupRitTimerScanWakeEvent(int a1, int a2, __int64 a3)
+void __fastcall CRitTimerScanWakeSystem::CleanupRitTimerScanWakeEvent(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rbx
-  void *v4; // rcx
+  void *v3; // rcx
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   W32AcquirePushLockExclusiveEx((PULONG_PTR)(UserSessionState + 19912), 0);
-  v4 = *(void **)(UserSessionState + 19904);
-  if ( v4 )
+  v3 = *(void **)(UserSessionState + 19904);
+  if ( v3 )
   {
-    Win32FreePool(v4);
+    Win32FreePool(v3);
     *(_QWORD *)(UserSessionState + 19904) = 0LL;
   }
   W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)(UserSessionState + 19912), 0);

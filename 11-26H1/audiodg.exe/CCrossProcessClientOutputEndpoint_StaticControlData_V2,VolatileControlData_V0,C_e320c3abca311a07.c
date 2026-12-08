@@ -120,9 +120,7 @@ LABEL_12:
   {
     AudCPTraceLoggingErrorHelper(
       "CCrossProcessClientOutputEndpoint<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V2>"
-      "::GetDevicePosition",
-      0x245u,
-      (unsigned int)v6);
+      "::GetDevicePosition");
   }
   return (unsigned int)v6;
 }

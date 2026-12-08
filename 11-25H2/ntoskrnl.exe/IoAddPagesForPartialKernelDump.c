@@ -33,7 +33,7 @@ __int64 __fastcall IoAddPagesForPartialKernelDump(
   AvailablePagesForPartialDump = *(_QWORD *)(CrashdmpDumpBlock + 1424);
   IopDumpCallRemovePagesCallbacks(a1);
   IoSaveBugCheckProgress(34);
-  if ( MmIsAddressValidEx((__int64)IopRemoveLargeAllocsFromPartialDump, 0LL) )
+  if ( MmIsAddressValidEx((__int64)IopRemoveLargeAllocsFromPartialDump) )
   {
     for ( i = 0; i < dword_140E6C090; ++i )
     {

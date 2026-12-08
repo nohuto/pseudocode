@@ -97,53 +97,52 @@ __int64 __fastcall CTranscodedImage::GetWallpaperSurface(
   const struct D2D_RECT_F *v53; // r9
   __int64 *v54; // rax
   _QWORD *v55; // rbx
-  __int64 v56; // r8
-  _QWORD *v57; // rcx
-  __int64 v58; // r9
-  _RTL_CRITICAL_SECTION **v59; // [rsp+40h] [rbp-348h] BYREF
-  __int64 *v60; // [rsp+48h] [rbp-340h] BYREF
-  D2D_RECT_F v61; // [rsp+50h] [rbp-338h] BYREF
-  _QWORD *v62; // [rsp+60h] [rbp-328h]
-  __int64 v63; // [rsp+68h] [rbp-320h] BYREF
-  struct IWICBitmapSource *v64; // [rsp+70h] [rbp-318h] BYREF
-  __int64 *v65; // [rsp+78h] [rbp-310h] BYREF
-  struct IWICBitmapSource *v66; // [rsp+80h] [rbp-308h] BYREF
-  char v67[8]; // [rsp+88h] [rbp-300h] BYREF
-  struct IWICMetadataQueryReader *v68; // [rsp+90h] [rbp-2F8h] BYREF
-  ID2D1RenderTarget *v69; // [rsp+98h] [rbp-2F0h] BYREF
-  struct ID2D1Effect *v70[2]; // [rsp+A0h] [rbp-2E8h] BYREF
-  int v71; // [rsp+B0h] [rbp-2D8h] BYREF
-  enum D2D1_BITMAP_INTERPOLATION_MODE v72[2]; // [rsp+B8h] [rbp-2D0h] BYREF
-  int v73; // [rsp+C0h] [rbp-2C8h] BYREF
-  D2D_POINT_2F v74; // [rsp+C8h] [rbp-2C0h] BYREF
-  struct ID2D1Bitmap *v75; // [rsp+D0h] [rbp-2B8h] BYREF
-  __int64 (__fastcall ***v76)(_QWORD, void *, _QWORD **); // [rsp+D8h] [rbp-2B0h] BYREF
-  unsigned int v77; // [rsp+E0h] [rbp-2A8h] BYREF
-  __int64 v78[2]; // [rsp+E8h] [rbp-2A0h] BYREF
-  struct _GUID v79; // [rsp+F8h] [rbp-290h] BYREF
-  unsigned __int16 v80[264]; // [rsp+110h] [rbp-278h] BYREF
+  _QWORD *v56; // rcx
+  __int64 v57; // r9
+  _RTL_CRITICAL_SECTION **v58; // [rsp+40h] [rbp-348h] BYREF
+  __int64 *v59; // [rsp+48h] [rbp-340h] BYREF
+  D2D_RECT_F v60; // [rsp+50h] [rbp-338h] BYREF
+  _QWORD *v61; // [rsp+60h] [rbp-328h]
+  __int64 v62; // [rsp+68h] [rbp-320h] BYREF
+  struct IWICBitmapSource *v63; // [rsp+70h] [rbp-318h] BYREF
+  __int64 *v64; // [rsp+78h] [rbp-310h] BYREF
+  struct IWICBitmapSource *v65; // [rsp+80h] [rbp-308h] BYREF
+  char v66[8]; // [rsp+88h] [rbp-300h] BYREF
+  struct IWICMetadataQueryReader *v67; // [rsp+90h] [rbp-2F8h] BYREF
+  ID2D1RenderTarget *v68; // [rsp+98h] [rbp-2F0h] BYREF
+  struct ID2D1Effect *v69[2]; // [rsp+A0h] [rbp-2E8h] BYREF
+  int v70; // [rsp+B0h] [rbp-2D8h] BYREF
+  enum D2D1_BITMAP_INTERPOLATION_MODE v71[2]; // [rsp+B8h] [rbp-2D0h] BYREF
+  int v72; // [rsp+C0h] [rbp-2C8h] BYREF
+  D2D_POINT_2F v73; // [rsp+C8h] [rbp-2C0h] BYREF
+  struct ID2D1Bitmap *v74; // [rsp+D0h] [rbp-2B8h] BYREF
+  __int64 (__fastcall ***v75)(_QWORD, void *, _QWORD **); // [rsp+D8h] [rbp-2B0h] BYREF
+  unsigned int v76; // [rsp+E0h] [rbp-2A8h] BYREF
+  __int64 v77[2]; // [rsp+E8h] [rbp-2A0h] BYREF
+  struct _GUID v78; // [rsp+F8h] [rbp-290h] BYREF
+  unsigned __int16 v79[264]; // [rsp+110h] [rbp-278h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+388h] [rbp+0h]
 
-  LODWORD(v63) = a4;
-  v59 = (_RTL_CRITICAL_SECTION **)a2;
-  v62 = a6;
+  LODWORD(v62) = a4;
+  v58 = (_RTL_CRITICAL_SECTION **)a2;
+  v61 = a6;
   v8 = a4 || a5;
-  v67[0] = v8;
+  v66[0] = v8;
   v9 = v6 >= 200.0 && BYTE4(a2->DebugInfo->CriticalSection);
   v10 = *(_QWORD *)&a2->DebugInfo->Type;
   PlateauLuminance = *(float *)&FLOAT_80_0;
-  v71 = FLOAT_80_0;
-  v74.x = 80.0;
+  v70 = FLOAT_80_0;
+  v73.x = 80.0;
   if ( v9 )
   {
-    if ( (int)CTranscodedImage::GetHDRSourcePath(this, v80, a3, (float *)&v74) < 0 )
+    if ( (int)CTranscodedImage::GetHDRSourcePath(this, v79, a3, (float *)&v73) < 0 )
     {
       v9 = 0;
     }
     else
     {
       PlateauLuminance = GetPlateauLuminance(v6);
-      v71 = LODWORD(PlateauLuminance);
+      v70 = LODWORD(PlateauLuminance);
     }
   }
   CTranscodedImage::RemoveInvalidSurfaces(this);
@@ -156,28 +155,28 @@ __int64 __fastcall CTranscodedImage::GetWallpaperSurface(
     {
       winrt::impl::consume_Windows_UI_Composition_ICompositionDrawingSurface2<winrt::Windows::UI::Composition::CompositionDrawingSurface>::SizeInt32(
         (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(v16 + 16),
-        v72,
+        v71,
         (__int64)v13);
-      if ( !v8 || v72[0] >= (unsigned int)v63 && v72[1] >= a5 )
+      if ( !v8 || v71[0] >= (unsigned int)v62 && v71[1] >= a5 )
       {
-        std::shared_ptr<WallpaperSurface>::operator=(v62, v14);
+        std::shared_ptr<WallpaperSurface>::operator=(v61, v14);
         return 0LL;
       }
     }
     v14 += 2;
   }
-  v64 = 0LL;
+  v63 = 0LL;
   if ( v9 )
   {
-    v64 = 0LL;
-    v17 = v59;
+    v63 = 0LL;
+    v17 = v58;
     v18 = CTranscodedImage::EnsureHDRToneMappedImage(
             (__int64 **)this,
-            v80,
-            v74.x,
-            (__int64)v59,
+            v79,
+            v73.x,
+            (__int64)v58,
             PlateauLuminance,
-            (__int64 *)&v64);
+            (__int64 *)&v63);
     if ( v18 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
@@ -186,15 +185,15 @@ __int64 __fastcall CTranscodedImage::GetWallpaperSurface(
         (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
         (const char *)(unsigned int)v18);
     }
-    v19 = v64;
-    if ( v64 )
+    v19 = v63;
+    if ( v63 )
     {
       goto LABEL_33;
     }
   }
   else
   {
-    v17 = v59;
+    v17 = v58;
   }
   ImageResources = CMemoryCachedImage::_CreateImageResources(this, v12, v13);
   v22 = ImageResources;
@@ -208,23 +207,23 @@ LABEL_35:
       (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
       (const char *)(unsigned int)ImageResources);
 LABEL_72:
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v64);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v63);
     return v22;
   }
-  wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)&v64, *((_QWORD *)this + 3));
-  v19 = v64;
+  wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)&v63, *((_QWORD *)this + 3));
+  v19 = v63;
 LABEL_33:
-  v79 = 0LL;
+  v78 = 0LL;
   ImageResources = ((__int64 (__fastcall *)(struct IWICBitmapSource *, struct _GUID *))v19->lpVtbl->GetPixelFormat)(
                      v19,
-                     &v79);
+                     &v78);
   v22 = ImageResources;
   if ( ImageResources < 0 )
   {
     v23 = 3117LL;
     goto LABEL_35;
   }
-  v24 = IsWICPixelFormatHDR(&v79) && v9;
+  v24 = IsWICPixelFormatHDR(&v78) && v9;
   ImageResources = CMemoryCachedImage::EnsureWICImagingFactory(this);
   v22 = ImageResources;
   if ( ImageResources < 0 )
@@ -232,11 +231,11 @@ LABEL_33:
     v23 = 3123LL;
     goto LABEL_35;
   }
-  v66 = 0LL;
+  v65 = 0LL;
   v25 = (__int64 *)*((_QWORD *)this + 4);
   v26 = *v25;
-  v66 = 0LL;
-  v27 = (*(__int64 (__fastcall **)(__int64 *, struct IWICBitmapSource **))(v26 + 80))(v25, &v66);
+  v65 = 0LL;
+  v27 = (*(__int64 (__fastcall **)(__int64 *, struct IWICBitmapSource **))(v26 + 80))(v25, &v65);
   v22 = v27;
   if ( v27 < 0 )
   {
@@ -248,7 +247,7 @@ LABEL_40:
       (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
       (const char *)(unsigned int)v27);
 LABEL_41:
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v66);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v65);
     goto LABEL_72;
   }
   v29 = &GUID_WICPixelFormat64bppRGBHalf;
@@ -256,9 +255,9 @@ LABEL_41:
   {
     v29 = &GUID_WICPixelFormat32bppBGR;
   }
-  v27 = ((__int64 (__fastcall *)(struct IWICBitmapSource *, struct IWICBitmapSource *, GUID *, _QWORD, _QWORD, _QWORD, _DWORD))v66->lpVtbl[1].QueryInterface)(
-          v66,
-          v64,
+  v27 = ((__int64 (__fastcall *)(struct IWICBitmapSource *, struct IWICBitmapSource *, GUID *, _QWORD, _QWORD, _QWORD, _DWORD))v65->lpVtbl[1].QueryInterface)(
+          v65,
+          v63,
           v29,
           0LL,
           0LL,
@@ -270,30 +269,30 @@ LABEL_41:
     v28 = 3134LL;
     goto LABEL_40;
   }
-  v68 = 0LL;
+  v67 = 0LL;
   if ( !WICIsOrientationSupported(*((struct IWICBitmapDecoder **)this + 2)) )
   {
     goto LABEL_55;
   }
   v30 = *((_QWORD *)this + 3);
   v31 = *(int (__fastcall **)(__int64, struct IWICMetadataQueryReader **))(*(_QWORD *)v30 + 64LL);
-  v32 = v68;
-  v68 = 0LL;
+  v32 = v67;
+  v67 = 0LL;
   if ( v32 )
   {
     ((void (__fastcall *)(struct IWICMetadataQueryReader *, struct IWICMetadataQueryReaderVtbl *))v32->lpVtbl->Release)(
       v32,
       v32->lpVtbl);
   }
-  if ( v31(v30, &v68) >= 0 )
+  if ( v31(v30, &v67) >= 0 )
   {
-    v33 = v64;
-    v64 = 0LL;
+    v33 = v63;
+    v63 = 0LL;
     if ( v33 )
     {
       ((void (__fastcall *)(struct IWICBitmapSource *))v33->lpVtbl->Release)(v33);
     }
-    v34 = WICCreateOrientedBitmapSource(*((struct IWICImagingFactory **)this + 4), v66, v68, &v64);
+    v34 = WICCreateOrientedBitmapSource(*((struct IWICImagingFactory **)this + 4), v65, v67, &v63);
     v22 = v34;
     if ( v34 < 0 )
     {
@@ -304,21 +303,21 @@ LABEL_54:
         v35,
         (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
         (const char *)(unsigned int)v34);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v68);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v67);
       goto LABEL_41;
     }
   }
   else
   {
 LABEL_55:
-    wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)&v64, (__int64)v66);
+    wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)&v63, (__int64)v65);
   }
-  v77 = 0;
-  v73 = 0;
-  v34 = ((__int64 (__fastcall *)(struct IWICBitmapSource *, unsigned int *, int *))v64->lpVtbl->GetSize)(
-          v64,
-          &v77,
-          &v73);
+  v76 = 0;
+  v72 = 0;
+  v34 = ((__int64 (__fastcall *)(struct IWICBitmapSource *, unsigned int *, int *))v63->lpVtbl->GetSize)(
+          v63,
+          &v76,
+          &v72);
   v22 = v34;
   if ( v34 < 0 )
   {
@@ -329,47 +328,47 @@ LABEL_55:
   if ( v8 )
   {
     v43 = (*v17)->LockCount;
-    if ( (unsigned int)v63 < LockCount )
+    if ( (unsigned int)v62 < LockCount )
     {
-      v43 = v63;
+      v43 = v62;
     }
     if ( a5 < LockCount )
     {
       LockCount = a5;
     }
-    *(float *)v70 = (float)v43;
-    *((float *)v70 + 1) = (float)(int)LockCount;
+    *(float *)v69 = (float)v43;
+    *((float *)v69 + 1) = (float)(int)LockCount;
   }
   else
   {
-    if ( v77 > LockCount )
+    if ( v76 > LockCount )
     {
-      v37 = v73;
+      v37 = v72;
     }
     else
     {
-      v37 = v73;
-      if ( v73 <= LockCount )
+      v37 = v72;
+      if ( v72 <= LockCount )
       {
-        *(float *)v70 = (float)(int)v77;
-        *((float *)v70 + 1) = (float)v73;
+        *(float *)v69 = (float)(int)v76;
+        *((float *)v69 + 1) = (float)v72;
         goto LABEL_79;
       }
     }
     v38 = (*v17)->LockCount;
-    if ( v77 < LockCount )
+    if ( v76 < LockCount )
     {
-      v38 = v77;
+      v38 = v76;
     }
     if ( v37 < LockCount )
     {
       LockCount = v37;
     }
-    v65 = 0LL;
+    v64 = 0LL;
     v39 = (__int64 *)*((_QWORD *)this + 4);
     v40 = *v39;
-    v65 = 0LL;
-    v41 = (*(__int64 (__fastcall **)(__int64 *, __int64 **))(v40 + 88))(v39, &v65);
+    v64 = 0LL;
+    v41 = (*(__int64 (__fastcall **)(__int64 *, __int64 **))(v40 + 88))(v39, &v64);
     if ( v41 < 0 )
     {
       v42 = 3166LL;
@@ -379,15 +378,15 @@ LABEL_71:
         v42,
         (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
         (const char *)(unsigned int)v41);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v64);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v67);
       wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v65);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v68);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v66);
       v22 = v41;
       goto LABEL_72;
     }
-    v41 = (*(__int64 (__fastcall **)(__int64 *, struct IWICBitmapSource *, _QWORD, _QWORD, int))(*v65 + 64))(
-            v65,
+    v41 = (*(__int64 (__fastcall **)(__int64 *, struct IWICBitmapSource *, _QWORD, _QWORD, int))(*v64 + 64))(
             v64,
+            v63,
             (unsigned int)v38,
             LockCount,
             1);
@@ -396,34 +395,34 @@ LABEL_71:
       v42 = 3172LL;
       goto LABEL_71;
     }
-    wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)&v64, (__int64)v65);
-    *(float *)v70 = (float)v38;
-    *((float *)v70 + 1) = (float)(int)LockCount;
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v65);
-    v17 = v59;
+    wil::com_ptr_t<IDataObject,wil::err_returncode_policy>::operator=((__int64 *)&v63, (__int64)v64);
+    *(float *)v69 = (float)v38;
+    *((float *)v69 + 1) = (float)(int)LockCount;
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v64);
+    v17 = v58;
   }
 LABEL_79:
-  v60 = 0LL;
-  CompositionDevice::LockGraphicsDevice(*v17, (_RTL_CRITICAL_SECTION **)&v59, (__int64 *)&v60);
-  LODWORD(v63) = 3;
-  LODWORD(v74.x) = v24 ? 10 : 87;
+  v59 = 0LL;
+  CompositionDevice::LockGraphicsDevice(*v17, (_RTL_CRITICAL_SECTION **)&v58, (__int64 *)&v59);
+  LODWORD(v62) = 3;
+  LODWORD(v73.x) = v24 ? 10 : 87;
   winrt::impl::consume_Windows_UI_Composition_ICompositionGraphicsDevice<winrt::Windows::UI::Composition::ICompositionGraphicsDevice>::CreateDrawingSurface(
-    &v60,
-    &v76,
-    (__int64 *)v70,
-    (unsigned int *)&v74,
-    (unsigned int *)&v63);
-  winrt::Windows::Foundation::IUnknown::as<Windows::UI::Composition::ICompositionDrawingSurfaceInterop>(&v76, &v65);
-  v69 = 0LL;
-  *(_QWORD *)v72 = 0LL;
-  v44 = *v65;
-  v69 = 0LL;
+    &v59,
+    &v75,
+    (__int64 *)v69,
+    (unsigned int *)&v73,
+    (unsigned int *)&v62);
+  winrt::Windows::Foundation::IUnknown::as<Windows::UI::Composition::ICompositionDrawingSurfaceInterop>(&v75, &v64);
+  v68 = 0LL;
+  *(_QWORD *)v71 = 0LL;
+  v44 = *v64;
+  v68 = 0LL;
   v45 = (*(__int64 (__fastcall **)(__int64 *, _QWORD, GUID *, ID2D1RenderTarget **, enum D2D1_BITMAP_INTERPOLATION_MODE *))(v44 + 24))(
-          v65,
+          v64,
           0LL,
           &GUID_e8f7fe7a_191c_466d_ad95_975678bda998,
-          &v69,
-          v72);
+          &v68,
+          v71);
   v46 = v45;
   if ( v45 < 0 )
   {
@@ -432,22 +431,22 @@ LABEL_79:
       3203LL,
       (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
       (const char *)(unsigned int)v45);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v69);
-    if ( v65 )
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v68);
+    if ( v64 )
     {
       goto LABEL_89;
     }
     goto LABEL_90;
   }
-  v47 = _lambda_d8c5f91922c2c7beb9c6baad9a6f195b_::_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_(&v63, (__int64 *)&v65);
-  wil::scope_exit<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>((__int64)v78, v47);
-  winrt::com_ptr<Windows::UI::Composition::ICompositorInterop>::~com_ptr<Windows::UI::Composition::ICompositorInterop>(&v63);
-  v75 = 0LL;
-  v48 = (*(__int64 (__fastcall **)(ID2D1RenderTarget *, struct IWICBitmapSource *, _QWORD, struct ID2D1Bitmap **))(*(_QWORD *)v69 + 40LL))(
-          v69,
-          v64,
+  v47 = _lambda_d8c5f91922c2c7beb9c6baad9a6f195b_::_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_(&v62, (__int64 *)&v64);
+  wil::scope_exit<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>((__int64)v77, v47);
+  winrt::com_ptr<Windows::UI::Composition::ICompositorInterop>::~com_ptr<Windows::UI::Composition::ICompositorInterop>(&v62);
+  v74 = 0LL;
+  v48 = (*(__int64 (__fastcall **)(ID2D1RenderTarget *, struct IWICBitmapSource *, _QWORD, struct ID2D1Bitmap **))(*(_QWORD *)v68 + 40LL))(
+          v68,
+          v63,
           0LL,
-          &v75);
+          &v74);
   v46 = v48;
   if ( v48 < 0 )
   {
@@ -456,10 +455,10 @@ LABEL_79:
       3211LL,
       (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
       (const char *)(unsigned int)v48);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v75);
-    wil::details::lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>::~lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>(v78);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v69);
-    if ( v65 )
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v74);
+    wil::details::lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>::~lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>(v77);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v68);
+    if ( v64 )
     {
       goto LABEL_89;
     }
@@ -467,29 +466,29 @@ LABEL_79:
   }
   if ( !v8 )
   {
-    *(float *)&v49 = (float)v72[1] + *((float *)v70 + 1);
-    *(float *)&v50 = (float)v72[0] + *(float *)v70;
-    *(float *)v70 = (float)v72[0];
-    *((float *)v70 + 1) = (float)v72[1];
-    v70[1] = (struct ID2D1Effect *)__PAIR64__(v49, v50);
-    v61 = *(D2D_RECT_F *)v70;
-    ID2D1RenderTarget::DrawBitmap(v69, v75, &v61, 1.0);
+    *(float *)&v49 = (float)v71[1] + *((float *)v69 + 1);
+    *(float *)&v50 = (float)v71[0] + *(float *)v69;
+    *(float *)v69 = (float)v71[0];
+    *((float *)v69 + 1) = (float)v71[1];
+    v69[1] = (struct ID2D1Effect *)__PAIR64__(v49, v50);
+    v60 = *(D2D_RECT_F *)v69;
+    ID2D1RenderTarget::DrawBitmap(v68, v74, &v60, 1.0);
 LABEL_92:
-    wil::details::lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>::reset(v78);
+    wil::details::lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>::reset(v77);
     v54 = std::make_shared<WallpaperSurface,std::shared_ptr<CompositionDevice> &,winrt::Windows::UI::Composition::CompositionDrawingSurface &,float &,bool &>(
-            &v61,
+            &v60,
             v17,
-            (__int64 *)&v76,
-            (float *)&v71,
-            v67);
-    v55 = v62;
-    std::shared_ptr<Composition>::operator=(v62, v54);
-    if ( *(_QWORD *)&v61.right )
+            (__int64 *)&v75,
+            (float *)&v70,
+            v66);
+    v55 = v61;
+    std::shared_ptr<Composition>::operator=(v61, v54);
+    if ( *(_QWORD *)&v60.right )
     {
-      std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)&v61.right);
+      std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)&v60.right);
     }
-    v57 = (_QWORD *)*((_QWORD *)this + 184);
-    if ( v57 == *((_QWORD **)this + 185) )
+    v56 = (_QWORD *)*((_QWORD *)this + 184);
+    if ( v56 == *((_QWORD **)this + 185) )
     {
       std::vector<std::shared_ptr<WallpaperSurface>>::_Emplace_reallocate<std::shared_ptr<WallpaperSurface> const &>(
         (_QWORD *)this + 183,
@@ -498,58 +497,58 @@ LABEL_92:
     }
     else
     {
-      std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v57, v55, v56, (char *)this + 1464);
-      *(_QWORD *)(v58 + 8) += 16LL;
+      std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v56, v55);
+      *(_QWORD *)(v57 + 8) += 16LL;
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v75);
-    wil::details::lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>::~lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>(v78);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v69);
-    if ( v65 )
-    {
-      winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)&v65);
-    }
-    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v76);
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>((_RTL_CRITICAL_SECTION **)&v59);
-    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v60);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v74);
+    wil::details::lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>::~lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>(v77);
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v68);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v66);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v64);
+    if ( v64 )
+    {
+      winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)&v64);
+    }
+    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v75);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>((_RTL_CRITICAL_SECTION **)&v58);
+    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v59);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v67);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v65);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v63);
     return 0LL;
   }
-  v70[0] = 0LL;
-  v51 = *(_QWORD *)v69;
-  v70[0] = 0LL;
+  v69[0] = 0LL;
+  v51 = *(_QWORD *)v68;
+  v69[0] = 0LL;
   v52 = (*(__int64 (__fastcall **)(ID2D1RenderTarget *, GUID *, struct ID2D1Effect **))(v51 + 504))(
-          v69,
+          v68,
           &CLSID_D2D1Tile,
-          v70);
+          v69);
   v46 = v52;
   if ( v52 >= 0 )
   {
-    (*(void (__fastcall **)(struct ID2D1Effect *, _QWORD, struct ID2D1Bitmap *, __int64))(*(_QWORD *)v70[0] + 112LL))(
-      v70[0],
+    (*(void (__fastcall **)(struct ID2D1Effect *, _QWORD, struct ID2D1Bitmap *, __int64))(*(_QWORD *)v69[0] + 112LL))(
+      v69[0],
       0LL,
-      v75,
+      v74,
       1LL);
-    (*(void (__fastcall **)(struct ID2D1Bitmap *, __int64 *))(*(_QWORD *)v75 + 32LL))(v75, &v63);
-    v61.left = 0.0;
-    v61.top = 0.0;
-    *(_QWORD *)&v61.right = v63;
-    (*(void (__fastcall **)(struct ID2D1Effect *, _QWORD, _QWORD, D2D_RECT_F *))(*(_QWORD *)v70[0] + 72LL))(
-      v70[0],
+    (*(void (__fastcall **)(struct ID2D1Bitmap *, __int64 *))(*(_QWORD *)v74 + 32LL))(v74, &v62);
+    v60.left = 0.0;
+    v60.top = 0.0;
+    *(_QWORD *)&v60.right = v62;
+    (*(void (__fastcall **)(struct ID2D1Effect *, _QWORD, _QWORD, D2D_RECT_F *))(*(_QWORD *)v69[0] + 72LL))(
+      v69[0],
       0LL,
       0LL,
-      &v61);
-    v74.x = (float)v72[0];
-    v74.y = (float)v72[1];
+      &v60);
+    v73.x = (float)v71[0];
+    v73.y = (float)v71[1];
     ID2D1DeviceContext::DrawImage(
-      v69,
-      v70[0],
-      &v74,
+      v68,
+      v69[0],
+      &v73,
       v53,
       (enum D2D1_INTERPOLATION_MODE)16,
       D2D1_COMPOSITE_MODE_SOURCE_COPY);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v70);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v69);
     goto LABEL_92;
   }
   wil::details::in1diag3::Return_Hr(
@@ -557,21 +556,21 @@ LABEL_92:
     3222LL,
     (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
     (const char *)(unsigned int)v52);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v70);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v75);
-  wil::details::lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>::~lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>(v78);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v69);
-  if ( v65 )
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v69);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v74);
+  wil::details::lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>::~lambda_call<_lambda_d8c5f91922c2c7beb9c6baad9a6f195b_>(v77);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v68);
+  if ( v64 )
   {
 LABEL_89:
-    winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)&v65);
+    winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref((__int64 *)&v64);
   }
 LABEL_90:
-  winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v76);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>((_RTL_CRITICAL_SECTION **)&v59);
-  winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v60);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v68);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v66);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v64);
+  winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v75);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>((_RTL_CRITICAL_SECTION **)&v58);
+  winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v59);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v67);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v65);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v63);
   return v46;
 }

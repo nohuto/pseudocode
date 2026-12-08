@@ -68,7 +68,7 @@ LABEL_6:
   }
   else
   {
-    v14 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 0, PVLTarget, v20, 0LL, 0x11u, 1, &v19);
+    v14 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 0, PVLTarget, v20, 0LL, 17, 1, &v19);
     v11 = v14;
     if ( v14 < 0 )
     {

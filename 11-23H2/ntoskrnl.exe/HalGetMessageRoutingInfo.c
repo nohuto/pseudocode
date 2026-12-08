@@ -212,7 +212,7 @@ LABEL_58:
     goto LABEL_59;
   }
 LABEL_53:
-  ProcessorIdByNtNumber = HalGetProcessorIdByNtNumber(v20, (__int64)&v27);
+  ProcessorIdByNtNumber = HalGetProcessorIdByNtNumber(v20);
   if ( ProcessorIdByNtNumber < 0 )
   {
     v21 = 1312;

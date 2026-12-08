@@ -27,7 +27,7 @@
 unsigned __int64 __fastcall MmInitializeImageViewExtensionCfg(char a1)
 {
   char v1; // si
-  unsigned __int64 v2; // rax
+  __int64 v2; // rax
   __int64 v3; // rdx
   __int64 v4; // r8
   unsigned __int8 v5; // al
@@ -58,7 +58,7 @@ unsigned __int64 __fastcall MmInitializeImageViewExtensionCfg(char a1)
   {
     goto LABEL_30;
   }
-  v21 = (__int64)(v2 << 25) >> 16;
+  v21 = v2 << 25 >> 16;
   MiInitializePageColorBase(0LL, 3, 0, (__int64)&v23);
   v5 = _InterlockedExchangeAdd((volatile signed __int32 *)v23, 1u);
   v6 = v5 | DWORD2(v23) & 0xFFFFFF00;

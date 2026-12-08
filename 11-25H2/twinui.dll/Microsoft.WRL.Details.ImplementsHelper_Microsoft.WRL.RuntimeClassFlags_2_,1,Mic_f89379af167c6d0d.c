@@ -13,9 +13,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   __int64 v1; // rcx
   __int64 v2; // rdx
 
-  Microsoft::WRL::Details::Selector<HostAppManagerBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<HostAppManagerBase>,IHostAppManager,IFullscreenCloudExperienceManagerNotification>>::Selector<HostAppManagerBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<HostAppManagerBase>,IHostAppManager,IFullscreenCloudExperienceManagerNotification>>(
-    a1,
-    (__int64)a1);
+  Microsoft::WRL::Details::Selector<HostAppManagerBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<HostAppManagerBase>,IHostAppManager,IFullscreenCloudExperienceManagerNotification>>::Selector<HostAppManagerBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<HostAppManagerBase>,IHostAppManager,IFullscreenCloudExperienceManagerNotification>>(a1);
   Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IFileUpdateRequestInternal>::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IFileUpdateRequestInternal>((_QWORD *)(v1 + 40));
   return v2;
 }

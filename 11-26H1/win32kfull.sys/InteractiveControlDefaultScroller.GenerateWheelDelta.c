@@ -8,73 +8,71 @@
 
 __int64 __fastcall InteractiveControlDefaultScroller::GenerateWheelDelta(
         InteractiveControlDefaultScroller *this,
-        __int16 *a2,
-        __int64 a3,
-        __int64 a4)
+        __int16 *a2)
 {
-  unsigned int v6; // ebp
-  int v7; // edi
-  unsigned __int64 v8; // rax
-  unsigned __int64 v9; // rdx
-  int v10; // ecx
-  __int64 v11; // rcx
-  unsigned int v12; // eax
-  int v13; // ecx
-  __int16 v14; // ax
+  unsigned int v4; // ebp
+  int v5; // edi
+  unsigned __int64 v6; // rax
+  unsigned __int64 v7; // rdx
+  int v8; // ecx
+  __int64 v9; // rcx
+  unsigned int v10; // eax
+  int v11; // ecx
+  __int16 v12; // ax
 
-  v6 = *((_DWORD *)this + 12) * *((_DWORD *)this + 7);
-  v7 = 0;
-  v8 = (unsigned __int64)(1000LL * (*((_QWORD *)this + 2) - *((_QWORD *)this + 1))) / *(_QWORD *)this;
-  v9 = (unsigned __int64)(1000LL * (*((_QWORD *)this + 2) - *((_QWORD *)this + 1))) % *(_QWORD *)this;
-  v10 = -*((_DWORD *)this + 15);
-  if ( v10 < 0 )
+  v4 = *((_DWORD *)this + 12) * *((_DWORD *)this + 7);
+  v5 = 0;
+  v6 = (unsigned __int64)(1000LL * (*((_QWORD *)this + 2) - *((_QWORD *)this + 1))) / *(_QWORD *)this;
+  v7 = (unsigned __int64)(1000LL * (*((_QWORD *)this + 2) - *((_QWORD *)this + 1))) % *(_QWORD *)this;
+  v8 = -*((_DWORD *)this + 15);
+  if ( v8 < 0 )
   {
-    v10 = *((_DWORD *)this + 15);
+    v8 = *((_DWORD *)this + 15);
   }
-  v11 = (unsigned int)(120 * v10);
-  *((_DWORD *)this + 16) += v11;
-  if ( v8 < *((int *)InteractiveControlManager::Instance(v11, v9, a3, a4) + 47) )
+  v9 = (unsigned int)(120 * v8);
+  *((_DWORD *)this + 16) += v9;
+  if ( v6 < *((int *)InteractiveControlManager::Instance(v9, v7) + 47) )
   {
     goto LABEL_14;
   }
-  v12 = *((_DWORD *)this + 16);
-  if ( v12 < v6 )
+  v10 = *((_DWORD *)this + 16);
+  if ( v10 < v4 )
   {
     goto LABEL_14;
   }
   do
   {
-    v7 += *((_DWORD *)this + 12);
-    v12 -= v6;
+    v5 += *((_DWORD *)this + 12);
+    v10 -= v4;
   }
-  while ( v12 >= v6 );
-  *((_DWORD *)this + 16) = v12;
-  if ( v7 )
+  while ( v10 >= v4 );
+  *((_DWORD *)this + 16) = v10;
+  if ( v5 )
   {
-    v13 = *((_DWORD *)this + 15);
+    v11 = *((_DWORD *)this + 15);
     *((_QWORD *)this + 2) = *((_QWORD *)this + 1);
-    v14 = -(__int16)v7;
+    v12 = -(__int16)v5;
     if ( *((_DWORD *)this + 14) == 2 )
     {
-      if ( v13 <= 0 )
+      if ( v11 <= 0 )
       {
-        LOWORD(v7) = -(__int16)v7;
+        LOWORD(v5) = -(__int16)v5;
       }
     }
     else
     {
-      if ( v13 <= 0 )
+      if ( v11 <= 0 )
       {
-        v14 = v7;
+        v12 = v5;
       }
-      LOWORD(v7) = v14;
+      LOWORD(v5) = v12;
     }
   }
   else
   {
 LABEL_14:
-    LOWORD(v7) = 0;
+    LOWORD(v5) = 0;
   }
-  *a2 = v7;
+  *a2 = v5;
   return 0LL;
 }

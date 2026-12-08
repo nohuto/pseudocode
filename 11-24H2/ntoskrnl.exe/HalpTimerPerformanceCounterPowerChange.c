@@ -139,9 +139,9 @@ void __fastcall HalpTimerPerformanceCounterPowerChange(ULONG_PTR BugCheckParamet
           {
             v7 = *(_QWORD *)(v5 + 200);
             v8 = HalpTimerGetInternalData(v5);
-            if ( *(__int64 (**)(__int64))(v5 + 112) == HalpHpetQueryCounter )
+            if ( *(__int64 (**)())(v5 + 112) == HalpHpetQueryCounter )
             {
-              v9 = HalpHpetQueryCounter(v8);
+              v9 = HalpHpetQueryCounter();
             }
             else
             {
@@ -238,9 +238,9 @@ void __fastcall HalpTimerPerformanceCounterPowerChange(ULONG_PTR BugCheckParamet
           {
             v27 = *(_QWORD *)(v25 + 200);
             v28 = HalpTimerGetInternalData(v25);
-            if ( *(__int64 (**)(__int64))(v25 + 112) == HalpHpetQueryCounter )
+            if ( *(__int64 (**)())(v25 + 112) == HalpHpetQueryCounter )
             {
-              v29 = HalpHpetQueryCounter(v28);
+              v29 = HalpHpetQueryCounter();
             }
             else
             {
@@ -311,9 +311,9 @@ void __fastcall HalpTimerPerformanceCounterPowerChange(ULONG_PTR BugCheckParamet
           {
             v44 = *(_QWORD *)(v42 + 200);
             v45 = HalpTimerGetInternalData(v42);
-            if ( *(__int64 (**)(__int64))(v42 + 112) == HalpHpetQueryCounter )
+            if ( *(__int64 (**)())(v42 + 112) == HalpHpetQueryCounter )
             {
-              v46 = HalpHpetQueryCounter(v45);
+              v46 = HalpHpetQueryCounter();
             }
             else
             {
@@ -394,9 +394,9 @@ void __fastcall HalpTimerPerformanceCounterPowerChange(ULONG_PTR BugCheckParamet
             {
               v62 = *(_QWORD *)(v58 + 200);
               v63 = HalpTimerGetInternalData(v58);
-              if ( *(__int64 (**)(__int64))(v58 + 112) == HalpHpetQueryCounter )
+              if ( *(__int64 (**)())(v58 + 112) == HalpHpetQueryCounter )
               {
-                v64 = HalpHpetQueryCounter(v63);
+                v64 = HalpHpetQueryCounter();
               }
               else
               {

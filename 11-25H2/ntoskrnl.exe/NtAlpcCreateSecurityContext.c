@@ -108,6 +108,6 @@ NTSTATUS NtAlpcCreateSecurityContext(HANDLE PortHandle, ULONG Flags, PALPC_SECUR
       ObfDereferenceObject(v13);
     }
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return SecurityContext;
 }

@@ -115,7 +115,7 @@ LABEL_4:
     v20 = *(__int64 (__fastcall **)(CWinRTApplicationView *, struct IImmersiveApplication **))(*v39 + 24LL);
     if ( v20 == CWinRTApplicationView::GetApplication )
     {
-      if ( !Microsoft::WRL::operator==<IImmersiveApplication>(v39 + 7, 0LL) )
+      if ( !Microsoft::WRL::operator==<IImmersiveApplication>(v39 + 7) )
       {
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v19 + 7);
         v21 = (_QWORD *)v19[7];

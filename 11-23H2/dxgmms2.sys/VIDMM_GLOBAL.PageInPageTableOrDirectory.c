@@ -24,7 +24,7 @@ __int64 __fastcall VIDMM_GLOBAL::PageInPageTableOrDirectory(
   v7 = **a3;
   *(_DWORD *)a2 |= 0x20000u;
   *(_BYTE *)(v7 + 82) = 0;
-  v8 = VIDMM_GLOBAL::PageInOneAllocation((__int64)this, a3, a4 == 0 ? 7 : 0, 0, a5, a6, 0, -1LL);
+  v8 = VIDMM_GLOBAL::PageInOneAllocation((__int64)this, (__int64)a3, a4 == 0 ? 7 : 0, 0, a5, a6, 0, -1LL);
   v9 = v8;
   if ( *a5 )
   {

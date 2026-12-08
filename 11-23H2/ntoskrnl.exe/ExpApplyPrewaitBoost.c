@@ -10,39 +10,39 @@
  *     PsGetBaseIoPriorityThread
  */
 
-__int64 __fastcall ExpApplyPrewaitBoost(__int64 a1, __int64 a2)
+__int64 ExpApplyPrewaitBoost()
 {
   int BaseIoPriorityThread; // eax
-  int v3; // r8d
-  __int64 v4; // r10
-  __int64 v5; // r11
-  unsigned int v6; // r9d
+  int v1; // r8d
+  __int64 v2; // r10
+  __int64 v3; // r11
+  unsigned int v4; // r9d
   __int64 result; // rax
-  int v8; // ecx
-  int v9; // edx
+  int v6; // ecx
+  int v7; // edx
 
-  BaseIoPriorityThread = PsGetBaseIoPriorityThread((__int64)KeGetCurrentThread(), a2, 0LL);
-  if ( (BaseIoPriorityThread < 2 && (struct _KTHREAD *)v5 == KeGetCurrentThread() && *(_DWORD *)(v5 + 1440) != v3
+  BaseIoPriorityThread = PsGetBaseIoPriorityThread((__int64)KeGetCurrentThread());
+  if ( (BaseIoPriorityThread < 2 && (struct _KTHREAD *)v3 == KeGetCurrentThread() && *(_DWORD *)(v3 + 1440) != v1
      || BaseIoPriorityThread > 1)
-    && (*(_BYTE *)(v4 + 26) & 4) == 0 )
+    && (*(_BYTE *)(v2 + 26) & 4) == 0 )
   {
-    v3 = 4;
+    v1 = 4;
   }
-  v6 = *(unsigned __int16 *)(v4 + 26);
-  result = (unsigned int)*(char *)(v5 + 195);
-  v8 = v3 | 2;
-  if ( (v6 & 2) != 0 )
+  v4 = *(unsigned __int16 *)(v2 + 26);
+  result = (unsigned int)*(char *)(v3 + 195);
+  v6 = v1 | 2;
+  if ( (v4 & 2) != 0 )
   {
-    v8 = v3;
+    v6 = v1;
   }
-  v9 = v8 | 0xFF00;
-  if ( (int)result <= (int)(v6 >> 8) )
+  v7 = v6 | 0xFF00;
+  if ( (int)result <= (int)(v4 >> 8) )
   {
-    v9 = v8;
+    v7 = v6;
   }
-  if ( v9 )
+  if ( v7 )
   {
-    return ExpApplyPriorityBoost(v4, v9, v5);
+    return ExpApplyPriorityBoost(v2, v7, v3);
   }
   return result;
 }

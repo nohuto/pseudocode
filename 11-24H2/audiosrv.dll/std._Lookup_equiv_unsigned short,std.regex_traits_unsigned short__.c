@@ -28,30 +28,29 @@ char __fastcall std::_Lookup_equiv<unsigned short,std::regex_traits<unsigned sho
   _BYTE *v9; // rax
   _QWORD *v10; // rax
   __int64 v11; // rax
-  __int64 v12; // rax
-  unsigned __int16 *v13; // rdx
-  __int128 v15; // [rsp+20h] [rbp-29h] BYREF
-  __m128i v16; // [rsp+30h] [rbp-19h]
-  __int128 v17; // [rsp+40h] [rbp-9h] BYREF
+  unsigned __int16 *v12; // rdx
+  __int128 v14; // [rsp+20h] [rbp-29h] BYREF
+  __m128i v15; // [rsp+30h] [rbp-19h]
+  __int128 v16; // [rsp+40h] [rbp-9h] BYREF
   __m128i si128; // [rsp+50h] [rbp+7h]
-  _QWORD v19[4]; // [rsp+60h] [rbp+17h] BYREF
+  _QWORD v18[4]; // [rsp+60h] [rbp+17h] BYREF
 
-  v17 = 0LL;
+  v16 = 0LL;
   si128 = _mm_load_si128((const __m128i *)&_xmm);
   v5 = 0;
-  LOWORD(v17) = 0;
-  v15 = 0LL;
-  v16 = si128;
-  LOWORD(v15) = 0;
-  std::wstring::push_back((__int64)&v15, a1);
-  v6 = (_BYTE *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)&v15);
+  LOWORD(v16) = 0;
+  v14 = 0LL;
+  v15 = si128;
+  LOWORD(v14) = 0;
+  std::wstring::push_back((__int64)&v14, a1);
+  v6 = (_BYTE *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)&v14);
   v7 = std::_Regex_traits<unsigned short>::transform_primary<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(
          a3,
-         v19,
+         v18,
          v6,
-         &v6[2 * v16.m128i_i64[0]]);
-  std::wstring::operator=(&v15, (__int64)v7);
-  std::wstring::_Tidy_deallocate((__int64)v19);
+         &v6[2 * v15.m128i_i64[0]]);
+  std::wstring::operator=(&v14, (__int64)v7);
+  std::wstring::_Tidy_deallocate((__int64)v18);
   while ( a2 )
   {
     v8 = 0;
@@ -59,19 +58,19 @@ char __fastcall std::_Lookup_equiv<unsigned short,std::regex_traits<unsigned sho
     {
       while ( 1 )
       {
-        std::wstring::assign((__int64)&v17, (const void *)(*((_QWORD *)a2 + 2) + 2LL * v8), *a2);
-        v9 = (_BYTE *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)&v17);
+        std::wstring::assign((__int64)&v16, (const void *)(*((_QWORD *)a2 + 2) + 2LL * v8), *a2);
+        v9 = (_BYTE *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)&v16);
         v10 = std::_Regex_traits<unsigned short>::transform_primary<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(
                 a3,
-                v19,
+                v18,
                 v9,
                 &v9[2 * si128.m128i_i64[0]]);
-        std::wstring::operator=(&v17, (__int64)v10);
-        std::wstring::_Tidy_deallocate((__int64)v19);
-        v11 = std::wstring::c_str((__int64)&v15);
-        v12 = std::wstring::c_str((__int64)&v17, v11);
-        if ( si128.m128i_i64[0] == v16.m128i_i64[0]
-          && !(unsigned int)std::_WChar_traits<unsigned short>::compare(v12, v13, si128.m128i_i64[0]) )
+        std::wstring::operator=(&v16, (__int64)v10);
+        std::wstring::_Tidy_deallocate((__int64)v18);
+        std::wstring::c_str((__int64)&v14);
+        v11 = std::wstring::c_str((__int64)&v16);
+        if ( si128.m128i_i64[0] == v15.m128i_i64[0]
+          && !(unsigned int)std::_WChar_traits<unsigned short>::compare(v11, v12, si128.m128i_i64[0]) )
         {
           break;
         }
@@ -87,7 +86,7 @@ char __fastcall std::_Lookup_equiv<unsigned short,std::regex_traits<unsigned sho
 LABEL_6:
     a2 = (unsigned int *)*((_QWORD *)a2 + 3);
   }
-  std::wstring::_Tidy_deallocate((__int64)&v15);
-  std::wstring::_Tidy_deallocate((__int64)&v17);
+  std::wstring::_Tidy_deallocate((__int64)&v14);
+  std::wstring::_Tidy_deallocate((__int64)&v16);
   return v5;
 }

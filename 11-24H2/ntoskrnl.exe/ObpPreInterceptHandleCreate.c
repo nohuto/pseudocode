@@ -94,7 +94,7 @@ __int64 __fastcall ObpPreInterceptHandleCreate(char *a1, char a2, int *a3, _QWOR
   v15 = KeGetCurrentThread();
   v16 = (signed __int64 *)(v10 + 184);
   --v15->SpecialApcDisable;
-  v17 = KeAbPreAcquire(v10 + 184, 0LL, 0LL);
+  v17 = KeAbPreAcquire(v10 + 184, 0LL);
   if ( _InterlockedCompareExchange64(v16, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v16, 0, v17, (__int64)v16);
@@ -150,7 +150,7 @@ __int64 __fastcall ObpPreInterceptHandleCreate(char *a1, char a2, int *a3, _QWOR
             v41 = -1073741670;
             if ( (_QWORD *)*a4 == a4 )
             {
-              KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+              KeLeaveCriticalRegionThread();
               ObfDereferenceObjectWithTag(*((PVOID *)&v45 + 1), 'bCbO');
             }
             else
@@ -188,7 +188,7 @@ __int64 __fastcall ObpPreInterceptHandleCreate(char *a1, char a2, int *a3, _QWOR
         }
         v30 = KeGetCurrentThread();
         --v30->SpecialApcDisable;
-        v31 = KeAbPreAcquire((__int64)v16, 0LL, 0LL);
+        v31 = KeAbPreAcquire((__int64)v16, 0LL);
         if ( _InterlockedCompareExchange64(v16, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx(v16, 0, v31, (__int64)v16);
@@ -230,7 +230,7 @@ __int64 __fastcall ObpPreInterceptHandleCreate(char *a1, char a2, int *a3, _QWOR
   if ( (_QWORD *)*a4 == a4 )
   {
     ObfDereferenceObjectWithTag(*((PVOID *)&v45 + 1), 'bCbO');
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   v41 = 0;
   if ( !a2 )

@@ -27,7 +27,7 @@ __int64 __fastcall PspStorageAllocSlot(ULONG *a1)
   CurrentThread = KeGetCurrentThread();
   v3 = 0;
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire((__int64)&PspStorageBitmapLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&PspStorageBitmapLock, 0LL);
   v5 = _interlockedbittestandset64((volatile signed __int32 *)&PspStorageBitmapLock, 0LL);
   v6 = v4;
   if ( v5 )

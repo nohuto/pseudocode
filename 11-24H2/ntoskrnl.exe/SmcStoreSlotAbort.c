@@ -12,7 +12,7 @@
  *     KeLeaveCriticalRegion
  */
 
-void __fastcall SmcStoreSlotAbort(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall SmcStoreSlotAbort(__int64 a1, __int64 a2, int a3)
 {
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int64 *v6; // rsi
@@ -21,12 +21,12 @@ void __fastcall SmcStoreSlotAbort(__int64 a1, __int64 a2, __int64 a3)
   volatile signed __int64 *v9; // rdi
   struct _PRIVILEGE_SET *v10; // rsi
 
-  if ( !(_DWORD)a3 )
+  if ( !a3 )
   {
     CurrentThread = KeGetCurrentThread();
     v6 = (unsigned __int64 *)(a1 + 160);
     --CurrentThread->KernelApcDisable;
-    v7 = KeAbPreAcquire(a1 + 160, 0LL, a3);
+    v7 = KeAbPreAcquire(a1 + 160, 0LL);
     v8 = v7;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
     {

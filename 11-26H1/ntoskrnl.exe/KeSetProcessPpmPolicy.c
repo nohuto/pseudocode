@@ -13,29 +13,28 @@
 __int64 __fastcall KeSetProcessPpmPolicy(__int64 a1, int a2)
 {
   int v2; // edi
-  __int64 v4; // rdx
-  signed __int32 v5; // eax
-  __int64 v6; // r8
-  signed __int32 v7; // ett
-  __int64 v8; // rdx
-  unsigned __int8 v10; // [rsp+38h] [rbp+10h] BYREF
+  signed __int32 v4; // eax
+  unsigned int v5; // r8d
+  signed __int32 v6; // ett
+  __int64 v7; // rdx
+  unsigned __int8 v9; // [rsp+38h] [rbp+10h] BYREF
 
-  v10 = 0;
+  v9 = 0;
   v2 = a2 << 7;
-  KiAcquireProcessLockExclusive(a1, &v10);
-  v5 = *(_DWORD *)(a1 + 136);
+  KiAcquireProcessLockExclusive(a1, &v9);
+  v4 = *(_DWORD *)(a1 + 136);
   do
   {
-    v6 = v2 | v5 & 0xFFFFF87F;
-    if ( (_DWORD)v6 == v5 )
+    v5 = v2 | v4 & 0xFFFFF87F;
+    if ( v5 == v4 )
     {
       break;
     }
-    v7 = v5;
-    v5 = _InterlockedCompareExchange((volatile signed __int32 *)(a1 + 136), v6, v5);
+    v6 = v4;
+    v4 = _InterlockedCompareExchange((volatile signed __int32 *)(a1 + 136), v5, v4);
   }
-  while ( v7 != v5 );
-  KiUpdateProcessThreadQos(a1, v4, v6);
-  LOBYTE(v8) = v10;
-  return KiReleaseProcessLockExclusive(a1, v8);
+  while ( v6 != v4 );
+  KiUpdateProcessThreadQos(a1);
+  LOBYTE(v7) = v9;
+  return KiReleaseProcessLockExclusive(a1, v7);
 }

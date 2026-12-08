@@ -11,7 +11,7 @@
  *     MiSetStandbyLookasideState
  */
 
-__int64 __fastcall MiFindSuitableLookasideReplacement(int a1, _QWORD *a2, int a3, __int64 a4, unsigned int a5)
+__int64 __fastcall MiFindSuitableLookasideReplacement(int a1, _QWORD *a2, int a3, __int64 a4, int a5)
 {
   unsigned int v5; // edi
   __int64 v8; // r15
@@ -21,7 +21,7 @@ __int64 __fastcall MiFindSuitableLookasideReplacement(int a1, _QWORD *a2, int a3
   int StandbyPageType; // ecx
   unsigned __int64 v13; // r11
   __int64 v14; // r8
-  __int64 v15; // rdx
+  int v15; // edx
   unsigned __int64 v16; // rbx
   unsigned __int64 v17; // rax
   unsigned __int64 v18; // rbx
@@ -104,7 +104,7 @@ LABEL_4:
       }
       else
       {
-        if ( MiIsDecayPfn(v25, v15, v25, 48 * v25 - 0x220000000000LL) )
+        if ( MiIsDecayPfn(v25) )
         {
           v15 = a5;
           if ( !a5 || v29 > 1 )
@@ -155,7 +155,7 @@ LABEL_22:
     {
       goto LABEL_49;
     }
-    if ( (_DWORD)v15 && v19 <= 1 )
+    if ( v15 && v19 <= 1 )
     {
       goto LABEL_13;
     }
@@ -187,7 +187,7 @@ LABEL_49:
   }
   v8 = 48 * v18 - 0x220000000000LL;
 LABEL_13:
-  if ( !a1 && MiIsDecayPfn(v18, v15, v14, a4) )
+  if ( !a1 && MiIsDecayPfn(v18) )
   {
     v34 = MiGetStandbyPageType(v33);
     goto LABEL_22;

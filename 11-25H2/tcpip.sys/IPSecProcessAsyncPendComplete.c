@@ -83,7 +83,7 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(int SessionInformation, __int64
       }
       else
       {
-        IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)SecurityContext, (__int64)&v27);
+        IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)SecurityContext);
       }
       v5 = v10[20];
       if ( byte_14022E340 != v16 && (dword_14022F7D8 & 2) != 0 )

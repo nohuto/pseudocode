@@ -39,7 +39,7 @@ void __fastcall ExpPartitionDestroy(PVOID P)
           ZwWaitForSingleObject(*(HANDLE *)(v3 + 264), 0, 0LL);
           ZwClose(*(HANDLE *)(v3 + 264));
         }
-        KeCancelTimer2(v3 + 128, 0LL);
+        KeCancelTimer2(v3 + 128);
         KeCancelTimer((PKTIMER)(v3 + 40));
         KeFlushQueuedDpcs();
         ExFreePoolWithTag(*(PVOID *)(*((_QWORD *)P + 2) + 8LL * i), 0);

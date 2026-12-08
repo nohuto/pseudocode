@@ -32,7 +32,7 @@ void __fastcall ExSetLicenseTamperState(int a1)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v4 = KeAbPreAcquire((__int64)(v2 + 5855), 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)(v2 + 5855), 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v2 + 11710, 0LL) )
     {

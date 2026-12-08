@@ -50,7 +50,7 @@ __int64 __fastcall IpGetAllGlobalParameters(__int64 a1)
   __int128 v34; // xmm1
   __int128 v35; // xmm0
   __int128 v36; // xmm1
-  __int64 v37; // rdx
+  KIRQL CurrentIrql; // al
   unsigned int v38; // ecx
   char v39; // dl
   int LockArray_high; // eax
@@ -70,7 +70,7 @@ __int64 __fastcall IpGetAllGlobalParameters(__int64 a1)
   int v57; // eax
   _OWORD Src[17]; // [rsp+20h] [rbp-B9h] BYREF
   __int64 v59; // [rsp+140h] [rbp+67h] BYREF
-  char v60; // [rsp+148h] [rbp+6Fh]
+  KIRQL v60; // [rsp+148h] [rbp+6Fh]
   int i; // [rsp+150h] [rbp+77h] BYREF
 
   v59 = a1;
@@ -204,14 +204,14 @@ __int64 __fastcall IpGetAllGlobalParameters(__int64 a1)
   if ( *(_QWORD *)(v1 + 56) )
   {
     memset(Src, 0, 0xD8uLL);
-    LOBYTE(v37) = KeGetCurrentIrql();
+    CurrentIrql = KeGetCurrentIrql();
     LODWORD(Src[0]) = *(_DWORD *)(v2 + 19864);
     DWORD1(Src[0]) = *(_DWORD *)(v2 + 496);
     DWORD2(Src[0]) = *(_DWORD *)(v2 + 19416);
     HIDWORD(Src[0]) = *(_DWORD *)(v2 + 19928);
     v38 = *(_DWORD *)(v2 + 19840);
-    v60 = v37;
-    LODWORD(Src[12]) = IppTicksToSeconds(v38, v37);
+    v60 = CurrentIrql;
+    LODWORD(Src[12]) = IppTicksToSeconds(v38);
     if ( v39 == 2 )
     {
       LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);

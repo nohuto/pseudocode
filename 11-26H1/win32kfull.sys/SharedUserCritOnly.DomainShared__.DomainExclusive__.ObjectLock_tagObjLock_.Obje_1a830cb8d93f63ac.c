@@ -8,52 +8,48 @@
 
 __int64 __fastcall SharedUserCritOnly::DomainShared<>::DomainExclusive<>::ObjectLock<tagObjLock>::ObjectLock<tagObjLock>(
         __int64 a1,
-        tagObjLock *a2,
-        __int64 a3)
+        tagObjLock *a2)
 {
   __int64 UserSessionState; // rax
-  tagObjLock **v6; // rdi
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  __int64 v12; // rax
-  int v13; // ebx
-  tagObjLock *v14; // rcx
+  tagObjLock **v5; // rdi
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rax
+  int v9; // ebx
+  tagObjLock *v10; // rcx
 
-  UserSessionState = W32GetUserSessionState(a1, (_DWORD)a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   *(_BYTE *)(a1 + 8) = 0;
-  v6 = (tagObjLock **)(a1 + 16);
+  v5 = (tagObjLock **)(a1 + 16);
   *(_QWORD *)a1 = UserSessionState + 43528;
   *(_OWORD *)(a1 + 16) = 0LL;
   *(_BYTE *)(a1 + 32) = 0;
   *(_BYTE *)(a1 + 40) = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v8, v7) != 1 )
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() != 1 )
   {
     return a1;
   }
   *(_BYTE *)(a1 + 40) = 1;
-  v12 = W32GetUserSessionState(v10, v9, v11);
-  v13 = 0;
-  v14 = 0LL;
-  if ( a2 != (tagObjLock *)(v12 + 43624) )
+  v8 = W32GetUserSessionState(v7, v6);
+  v9 = 0;
+  v10 = 0LL;
+  if ( a2 != (tagObjLock *)(v8 + 43624) )
   {
-    v14 = a2;
+    v10 = a2;
   }
-  *v6 = v14;
+  *v5 = v10;
   if ( !*(_BYTE *)(a1 + 32) )
   {
     do
     {
-      if ( *v6 )
+      if ( *v5 )
       {
-        tagObjLock::LockExclusive(*v6);
+        tagObjLock::LockExclusive(*v5);
       }
-      ++v13;
-      ++v6;
+      ++v9;
+      ++v5;
     }
-    while ( !v13 );
+    while ( !v9 );
     *(_BYTE *)(a1 + 32) = 1;
   }
   return a1;

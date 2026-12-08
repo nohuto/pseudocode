@@ -21,9 +21,9 @@ unsigned int __fastcall VerifierKeAcquireInStackQueuedSpinLockCommon(__int64 a1,
     ++dword_140C13928;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(a2, 164LL);
+      ViTargetIncrementCounter(a2, 0xA4u);
     }
-    v3 = ViKeIrqlLogAndTrimMemory(2, a2, a3, v5);
+    v3 = ViKeIrqlLogAndTrimMemory(2);
   }
   result = ((__int64 (__fastcall *)(__int64, __int64, __int64, __int64))pXdvKeAcquireInStackQueuedSpinLock)(
              a1,

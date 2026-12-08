@@ -62,22 +62,16 @@ void __fastcall InputTraceLogging::GestureTargeting::InteractionConfigurationUpd
   switch ( *((_DWORD *)a1 + 11) )
   {
     case 1:
-      InputTraceLogging::GestureTargeting::InteractionConfigurationUpdate<DwmTouchInteractionConfigurationPrimitive>(
-        (__int64)a1,
-        (unsigned int)(*((_DWORD *)a1 + 11) - 1));
+      InputTraceLogging::GestureTargeting::InteractionConfigurationUpdate<DwmTouchInteractionConfigurationPrimitive>((__int64)a1);
       break;
     case 2:
       InputTraceLogging::GestureTargeting::InteractionConfigurationUpdate<DwmTouchpadInteractionConfigurationPrimitive>((__int64)a1);
       break;
     case 3:
-      InputTraceLogging::GestureTargeting::InteractionConfigurationUpdate<DwmPenInteractionConfigurationPrimitive>(
-        (__int64)a1,
-        (unsigned int)(*((_DWORD *)a1 + 11) - 3));
+      InputTraceLogging::GestureTargeting::InteractionConfigurationUpdate<DwmPenInteractionConfigurationPrimitive>((__int64)a1);
       break;
     case 4:
-      InputTraceLogging::GestureTargeting::InteractionConfigurationUpdate<DwmMouseInteractionConfigurationPrimitive>(
-        (__int64)a1,
-        (unsigned int)(*((_DWORD *)a1 + 11) - 4));
+      InputTraceLogging::GestureTargeting::InteractionConfigurationUpdate<DwmMouseInteractionConfigurationPrimitive>((__int64)a1);
       break;
     case 5:
       InputTraceLogging::GestureTargeting::InteractionConfigurationUpdate<DwmMousewheelInteractionConfigurationPrimitive>((__int64)a1);

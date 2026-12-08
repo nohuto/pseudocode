@@ -16,9 +16,9 @@ bool __fastcall CmFcpIsValidMemoryRange(__int64 a1, unsigned __int64 a2)
   {
     return 0;
   }
-  if ( MmIsAddressValidEx(a1, 0LL) )
+  if ( MmIsAddressValidEx(a1) )
   {
-    return MmIsAddressValidEx(a1 + a2 - 1, 0LL);
+    return MmIsAddressValidEx(a1 + a2 - 1);
   }
   return v2;
 }

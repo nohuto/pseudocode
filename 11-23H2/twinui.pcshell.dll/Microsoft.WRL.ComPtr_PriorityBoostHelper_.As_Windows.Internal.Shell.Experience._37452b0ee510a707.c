@@ -39,8 +39,7 @@ __int64 __fastcall Microsoft::WRL::ComPtr<PriorityBoostHelper>::As<Windows::Inte
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Windows::Internal::Shell::Experience::IExperienceManagerPriorityManipulator,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable>::CanCastTo(
                 v3 + 8,
-                v7,
-                (__int64)a2);
+                v7);
   if ( CanCastTo >= 0 )
   {
 LABEL_5:

@@ -11,7 +11,7 @@ LONG __fastcall RaidUnitUpdateDynamicRegistrySettings(__int64 a1)
 {
   LONG result; // eax
 
-  result = RaUnitAcquireRemoveLock(a1, 0LL, 0LL);
+  result = RaUnitAcquireRemoveLock(a1, 0LL, 0);
   if ( result >= 0 )
   {
     return RaUnitReleaseRemoveLock(a1);

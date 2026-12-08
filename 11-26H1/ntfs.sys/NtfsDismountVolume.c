@@ -488,7 +488,7 @@ LABEL_99:
   v36 = v71;
   if ( v33 < 0 )
   {
-    NtfsUpdateDeleteNotificationVolumeSetting((__int64)v71, (__int64)v34, 0LL);
+    NtfsUpdateDeleteNotificationVolumeSetting((__int64)v71, (__int64)v34);
   }
   NtfsReleaseVcb((__int64)v36, (__int64)v34);
   if ( (int)(v33 + 0x80000000) >= 0 && v33 != STATUS_VOLUME_DISMOUNTED )

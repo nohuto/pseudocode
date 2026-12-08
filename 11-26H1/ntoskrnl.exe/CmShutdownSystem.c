@@ -36,7 +36,7 @@ _KAFFINITY_EX *CmShutdownSystem()
     }
     else
     {
-      CmShutdownSystem1(v1);
+      CmShutdownSystem1();
     }
   }
   else

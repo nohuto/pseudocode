@@ -9,16 +9,8 @@
 __int64 __fastcall tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>::merged_data<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2,KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>(
         __int64 a1)
 {
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  _OWORD v4[3]; // [rsp+50h] [rbp-30h] BYREF
-
-  *(_QWORD *)&v3 = 0x410003363559LL;
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *((_QWORD *)&v3 + 1) = "InputAppViewCoordinatorShowRequestTest2";
-  v4[0] = v3;
-  v4[2] = 0uLL;
-  v4[1] = 0x401uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v4);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   *(_DWORD *)(a1 + 280) = -1;
   *(_DWORD *)(a1 + 272) = 0;
   *(_BYTE *)(a1 + 276) = 0;

@@ -119,7 +119,7 @@ LABEL_6:
             v20,
             (struct tagRECT *)(((unsigned __int64)a2 + 684) & -(__int64)(v19 != 0)),
             p_rc,
-            0xFFFFFFFF,
+            -1,
             1,
             (struct CAnimationComponent **)&v31);
     v11 = v21;

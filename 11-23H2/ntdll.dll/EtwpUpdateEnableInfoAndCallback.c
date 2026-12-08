@@ -26,7 +26,7 @@ void __fastcall EtwpUpdateEnableInfoAndCallback(__int64 a1, __int64 a2)
   unsigned int v4; // ebp
   char v7; // r14
   char v8; // r12
-  __int64 v9; // r8
+  char *v9; // r8
   char v10; // dl
   _BYTE *v11; // rax
   unsigned int v12; // ecx
@@ -45,23 +45,23 @@ void __fastcall EtwpUpdateEnableInfoAndCallback(__int64 a1, __int64 a2)
   {
     if ( *(__int16 *)(a2 + 78) >= 0 )
     {
-      v9 = a1 + 96;
+      v9 = (char *)(a1 + 96);
 LABEL_4:
-      v7 = *(_BYTE *)(v9 + 20);
+      v7 = v9[20];
       *(_QWORD *)v9 = *(_QWORD *)(a2 + 96);
-      *(_QWORD *)(v9 + 8) = *(_QWORD *)(a2 + 88);
-      *(_BYTE *)(v9 + 21) = *(_BYTE *)(a2 + 76);
-      *(_DWORD *)(v9 + 16) = *(_DWORD *)(a2 + 80);
-      *(_BYTE *)(v9 + 20) = v2 != 0;
+      *((_QWORD *)v9 + 1) = *(_QWORD *)(a2 + 88);
+      v9[21] = *(_BYTE *)(a2 + 76);
+      *((_DWORD *)v9 + 4) = *(_DWORD *)(a2 + 80);
+      v9[20] = v2 != 0;
       if ( *(__int16 *)(a2 + 78) < 0 )
       {
         if ( v4 < 4 )
         {
           v15 = 3 * (v4 + 5LL);
           *(_OWORD *)(a1 + 8 * v15) = *(_OWORD *)v9;
-          *(_QWORD *)(a1 + 8 * v15 + 16) = *(_QWORD *)(v9 + 16);
+          *(_QWORD *)(a1 + 8 * v15 + 16) = *((_QWORD *)v9 + 2);
         }
-        EtwpUpdatePrivateEnableInfo(a1, 0x3FFFLL, v9);
+        EtwpUpdatePrivateEnableInfo(a1);
         if ( (*(_WORD *)(a1 + 86) & 0x3FFF) == 2 || *(__int16 *)(a1 + 86) < 0 )
         {
           EtwpGetUmProcessImageInfo(*(_WORD *)(a2 + 78), a1);
@@ -114,7 +114,7 @@ LABEL_4:
       }
     }
     v4 = v12;
-    v9 = (__int64)&GuidEntry[16 * v12 + 56 + 8 * v12];
+    v9 = &GuidEntry[16 * v12 + 56 + 8 * v12];
     if ( v9 )
     {
       goto LABEL_4;
@@ -154,7 +154,7 @@ LABEL_18:
           goto LABEL_47;
         }
       }
-      v9 = a1 + 24 * (v16 + 5LL);
+      v9 = (char *)(a1 + 24 * (v16 + 5LL));
       if ( v9 )
       {
         goto LABEL_4;

@@ -34,8 +34,7 @@ _QWORD *std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<void * con
   ____0AEBQEAX__Z__V___pair_QEAXUDEVICE_INFO___std__QEAA_Upiecewise_construct_t_1_V__tuple_AEBQEAX_1_V__tuple___V_1__Z(
     (__int64)v5 + 32,
     (__int64)v6,
-    (_QWORD **)va,
-    (__int64)v9);
+    (_QWORD **)va);
   *(_QWORD *)a1[1] = a3;
   v7 = 0LL;
   *(_QWORD *)(a1[1] + 8LL) = a3;

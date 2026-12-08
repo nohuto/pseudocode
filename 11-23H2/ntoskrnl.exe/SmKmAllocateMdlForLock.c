@@ -15,7 +15,7 @@ _WORD *__fastcall SmKmAllocateMdlForLock(__int64 a1, unsigned __int64 a2)
   _WORD *Pool2; // rax
 
   v2 = 0LL;
-  if ( (unsigned int)SmAcquireReleaseCharges(a1, a2, 3, 0LL) )
+  if ( (unsigned int)SmAcquireReleaseCharges(a1, a2, 3, 0) )
   {
     v5 = (a2 + 4095) >> 12;
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8 * v5 + 48, 'LPms');
@@ -31,7 +31,7 @@ _WORD *__fastcall SmKmAllocateMdlForLock(__int64 a1, unsigned __int64 a2)
     }
     else
     {
-      SmAcquireReleaseCharges(a1, a2, 3, 1LL);
+      SmAcquireReleaseCharges(a1, a2, 3, 1);
     }
   }
   return v2;

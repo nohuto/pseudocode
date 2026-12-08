@@ -12,16 +12,12 @@
 
 __int64 *__fastcall winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_strong(
         __int64 a1,
-        __int64 *a2,
-        __int64 a3)
+        __int64 *a2)
 {
   *a2 = 0LL;
   if ( a1 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-      (_QWORD **)a2,
-      (__int64)a2,
-      a3);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)a2);
     *a2 = a1;
     winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(a1);
   }

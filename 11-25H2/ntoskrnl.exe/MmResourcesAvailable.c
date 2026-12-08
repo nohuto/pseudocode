@@ -66,7 +66,7 @@ __int64 __fastcall MmResourcesAvailable(__int16 a1, unsigned __int64 a2, int a3)
 LABEL_21:
         CurrentThread = KeGetCurrentThread();
         --CurrentThread->SpecialApcDisable;
-        v13 = KeAbPreAcquire((__int64)&qword_140E377C0, 0LL, 0LL);
+        v13 = KeAbPreAcquire((__int64)&qword_140E377C0, 0LL);
         v14 = v13;
         if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E377C0, 0LL) )
         {

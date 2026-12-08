@@ -43,8 +43,7 @@ LABEL_5:
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ILockScreenCallBroker,ILockScreenCallBrokerPriv,IImmersiveApplicationNotification,IImmersiveMonitorNotification,IImmersiveWindowMessageNotification,IImmersiveLayoutChanges>::CanCastTo(
                 v7 + 24,
-                v8,
-                (__int64)v6);
+                v8);
   if ( CanCastTo >= 0 )
   {
     goto LABEL_5;

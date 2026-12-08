@@ -21,7 +21,7 @@ __int64 __fastcall MiGenerateSystemImageNames(
   __int64 result; // rax
   UNICODE_STRING *v10; // r10
   unsigned __int16 Length; // ax
-  __int64 v12; // rcx
+  unsigned __int16 v12; // cx
   unsigned __int16 v13; // bp
   int CurrentProcessorColor; // eax
   wchar_t *PoolMm; // rax
@@ -36,21 +36,20 @@ __int64 __fastcall MiGenerateSystemImageNames(
     if ( a2 )
     {
       Length = Source->Length;
-      v12 = Source->Length;
       Destination->MaximumLength = Source->Length;
-      LOWORD(v12) = a2->Length + Length;
-      if ( (unsigned __int16)v12 < Length )
+      v12 = a2->Length + Length;
+      if ( v12 < Length )
       {
         return 3221225626LL;
       }
       Destination->MaximumLength = v12;
       v13 = a4->Length + v12;
-      if ( v13 < (unsigned __int16)v12 )
+      if ( v13 < v12 )
       {
         return 3221225626LL;
       }
       Destination->MaximumLength = v13;
-      CurrentProcessorColor = MmGetCurrentProcessorColor(v12);
+      CurrentProcessorColor = MmGetCurrentProcessorColor();
       PoolMm = (wchar_t *)ExAllocatePoolMm(256LL, v13, 1682730317LL, CurrentProcessorColor | 0x80000000);
       Destination->Buffer = PoolMm;
       if ( !PoolMm )

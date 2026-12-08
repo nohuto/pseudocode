@@ -19,9 +19,6 @@ __int64 __fastcall CMagnifierRenderTarget::ProcessSetTransform(
   unsigned int v5; // edx
   struct CResource *Resource; // rsi
   signed __int32 v9; // eax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
 
   v4 = 0;
   v5 = *((_DWORD *)a3 + 2);
@@ -40,7 +37,7 @@ __int64 __fastcall CMagnifierRenderTarget::ProcessSetTransform(
       {
         CResource::UnRegisterNotifierInternal((CResource *)this, this[25]);
         this[25] = Resource;
-        COffScreenRenderTarget::UpdateTransformAndTreeBounds((COffScreenRenderTarget *)this, v10, v11, v12);
+        COffScreenRenderTarget::UpdateTransformAndTreeBounds((COffScreenRenderTarget *)this);
       }
     }
   }

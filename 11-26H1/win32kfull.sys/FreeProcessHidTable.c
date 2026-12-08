@@ -15,9 +15,8 @@ void __fastcall FreeProcessHidTable(__int64 a1)
   struct tagPROCESS_HID_REQUEST **v5; // rsi
   __int64 *v6; // rcx
   __int64 **v7; // rax
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
+  __int64 v8; // rdx
+  __int64 v9; // rcx
   __int64 UserSessionState; // rax
 
   v1 = *(__int64 **)(a1 + 824);
@@ -61,7 +60,7 @@ void __fastcall FreeProcessHidTable(__int64 a1)
   Win32FreePool(v1);
   if ( v3 )
   {
-    UserSessionState = W32GetUserSessionState(v9, v8, v10);
+    UserSessionState = W32GetUserSessionState(v9, v8);
     CHidInput::HandleDirectStartStopDeviceReadRequest(*(_QWORD *)(UserSessionState + 17880));
   }
 }

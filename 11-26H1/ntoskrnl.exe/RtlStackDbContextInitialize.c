@@ -6,9 +6,9 @@
  *     <none>
  */
 
-__int64 (__fastcall *RtlStackDbContextInitialize())(void *, __int64)
+__int64 (__fastcall *RtlStackDbContextInitialize())(void *a1)
 {
-  __int64 (__fastcall *result)(void *, __int64); // rax
+  __int64 (__fastcall *result)(void *); // rax
 
   qword_140F14710 = (__int64)ObpStackDbAllocRoutine;
   result = ObpStackDbFreeRoutine;

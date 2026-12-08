@@ -161,5 +161,5 @@ LABEL_9:
     v13 = v12 & 0xFFFD;
   }
   *(_WORD *)(*(_QWORD *)a1 + 68LL) = v13;
-  return PciFpbPdopWriteDescriptor(a1, v9, a2);
+  return PciFpbPdopWriteDescriptor(a1, v9, (int *)a2);
 }

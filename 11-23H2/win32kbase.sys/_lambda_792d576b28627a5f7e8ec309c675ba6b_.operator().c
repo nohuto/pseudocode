@@ -46,7 +46,7 @@ void __fastcall lambda_792d576b28627a5f7e8ec309c675ba6b_::operator()(__int64 a1,
   }
   if ( *((_QWORD *)*a2 + 188) && (int)IsPDEVOBJ_bDisableHalftoneSupported() >= 0 )
   {
-    PDEVOBJ_bDisableHalftoneWrap((__int64)a2);
+    PDEVOBJ_bDisableHalftoneWrap();
   }
   PDEVOBJ::vDeleteHTPATSIZEUSERAllocations((PDEVOBJ *)a2);
   if ( *((_QWORD *)*a2 + 221) )

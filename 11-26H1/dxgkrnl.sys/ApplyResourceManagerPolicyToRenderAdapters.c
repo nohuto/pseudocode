@@ -19,84 +19,82 @@
 
 void __fastcall ApplyResourceManagerPolicyToRenderAdapters(int a1, __int64 a2)
 {
-  __int64 v4; // rcx
-  struct DXGADAPTER **v5; // r14
-  struct DXGADAPTER *v6; // rdi
-  struct DXGADAPTER *v7; // rsi
-  _QWORD *v8; // r9
+  struct DXGADAPTER **v4; // r14
+  struct DXGADAPTER *v5; // rdi
+  struct DXGADAPTER *v6; // rsi
+  _QWORD *v7; // r9
   struct DXGGLOBAL *Global; // rax
-  __int64 v10; // rcx
-  struct DXGGLOBAL *v11; // rax
-  DXGADAPTERLISTLOCK *v12; // [rsp+20h] [rbp-68h] BYREF
-  int v13; // [rsp+28h] [rbp-60h]
-  _BYTE v14[16]; // [rsp+30h] [rbp-58h] BYREF
-  _BYTE v15[72]; // [rsp+40h] [rbp-48h] BYREF
+  struct DXGGLOBAL *v9; // rax
+  DXGADAPTERLISTLOCK *v10; // [rsp+20h] [rbp-68h] BYREF
+  int v11; // [rsp+28h] [rbp-60h]
+  _BYTE v12[16]; // [rsp+30h] [rbp-58h] BYREF
+  _BYTE v13[72]; // [rsp+40h] [rbp-48h] BYREF
 
-  v12 = (struct DXGGLOBAL *)((char *)DXGGLOBAL::GetGlobal() + 680);
-  if ( (unsigned int)Feature_EnumAdaptersPerfImprovement__private_IsEnabledDeviceUsageNoInline(v4) )
+  v10 = (struct DXGGLOBAL *)((char *)DXGGLOBAL::GetGlobal() + 680);
+  if ( (unsigned int)Feature_EnumAdaptersPerfImprovement__private_IsEnabledDeviceUsageNoInline() )
   {
-    DXGADAPTERLISTLOCK::AcquireShared(v12);
-    v13 = 1;
+    DXGADAPTERLISTLOCK::AcquireShared(v10);
+    v11 = 1;
   }
   else
   {
-    DXGADAPTERLISTLOCK::AcquireExclusive(v12);
-    v13 = 2;
+    DXGADAPTERLISTLOCK::AcquireExclusive(v10);
+    v11 = 2;
   }
-  v5 = (struct DXGADAPTER **)((char *)DXGGLOBAL::GetGlobal() + 808);
-  v6 = *v5;
-  while ( v6 != (struct DXGADAPTER *)v5 && v6 )
+  v4 = (struct DXGADAPTER **)((char *)DXGGLOBAL::GetGlobal() + 808);
+  v5 = *v4;
+  while ( v5 != (struct DXGADAPTER *)v4 && v5 )
   {
-    v7 = v6;
-    v6 = *(struct DXGADAPTER **)v6;
-    if ( *((_QWORD *)v7 + 405) && (*((_DWORD *)v7 + 111) & 0x4000) == 0 )
+    v6 = v5;
+    v5 = *(struct DXGADAPTER **)v5;
+    if ( *((_QWORD *)v6 + 405) && (*((_DWORD *)v6 + 111) & 0x4000) == 0 )
     {
-      DXGADAPTERSTOPRESETLOCKSHARED::DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v15, v7, 1);
-      if ( *((_DWORD *)v7 + 50) == 1 )
+      DXGADAPTERSTOPRESETLOCKSHARED::DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v13, v6, 1);
+      if ( *((_DWORD *)v6 + 50) == 1 )
       {
-        v8 = (_QWORD *)*((_QWORD *)v7 + 405);
+        v7 = (_QWORD *)*((_QWORD *)v6 + 405);
         if ( a1 )
         {
           if ( a1 == 1 )
           {
-            (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))(*(_QWORD *)(v8[95] + 8LL) + 1120LL))(
-              v8[96],
+            (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))(*(_QWORD *)(v7[95] + 8LL) + 1120LL))(
+              v7[96],
               *(unsigned int *)(a2 + 8),
               *(unsigned int *)(a2 + 12));
           }
         }
         else
         {
-          (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))(*(_QWORD *)(v8[92] + 8LL) + 976LL))(
-            v8[93],
+          (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))(*(_QWORD *)(v7[92] + 8LL) + 976LL))(
+            v7[93],
             *(unsigned int *)(a2 + 8),
             *(unsigned int *)(a2 + 12));
         }
       }
-      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v15);
+      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v13);
     }
   }
   Global = DXGGLOBAL::GetGlobal();
-  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v14, (struct DXGGLOBAL *)((char *)Global + 304824), 0);
-  if ( (unsigned int)Feature_EnumAdaptersPerfImprovement__private_IsEnabledDeviceUsageNoInline(v10) )
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v12, (struct DXGGLOBAL *)((char *)Global + 304824), 0);
+  if ( (unsigned int)Feature_EnumAdaptersPerfImprovement__private_IsEnabledDeviceUsageNoInline() )
   {
-    DXGAUTOADAPTERLISTLOCK::Release((DXGAUTOADAPTERLISTLOCK *)&v12);
-    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v14);
+    DXGAUTOADAPTERLISTLOCK::Release((DXGAUTOADAPTERLISTLOCK *)&v10);
+    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v12);
   }
-  v11 = DXGGLOBAL::GetGlobal();
+  v9 = DXGGLOBAL::GetGlobal();
   if ( a1 )
   {
     if ( a1 == 1 )
     {
-      *((_DWORD *)v11 + 76219) = *(_DWORD *)(a2 + 8);
-      *((_DWORD *)v11 + 76220) = *(_DWORD *)(a2 + 12);
+      *((_DWORD *)v9 + 76219) = *(_DWORD *)(a2 + 8);
+      *((_DWORD *)v9 + 76220) = *(_DWORD *)(a2 + 12);
     }
   }
   else
   {
-    *((_DWORD *)v11 + 76218) = *(_DWORD *)(a2 + 12);
-    *((_DWORD *)v11 + 76221) ^= (*(_DWORD *)(a2 + 8) ^ *((_DWORD *)v11 + 76221)) & 1;
+    *((_DWORD *)v9 + 76218) = *(_DWORD *)(a2 + 12);
+    *((_DWORD *)v9 + 76221) ^= (*(_DWORD *)(a2 + 8) ^ *((_DWORD *)v9 + 76221)) & 1;
   }
-  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v14);
-  DXGAUTOADAPTERLISTLOCK::Release((DXGAUTOADAPTERLISTLOCK *)&v12);
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v12);
+  DXGAUTOADAPTERLISTLOCK::Release((DXGAUTOADAPTERLISTLOCK *)&v10);
 }

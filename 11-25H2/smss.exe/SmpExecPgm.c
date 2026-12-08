@@ -180,7 +180,7 @@ LABEL_12:
           {
             if ( v5 != -1 )
             {
-              SmpSetCoreProcessIds(v9, (_BYTE **)&v45, 0LL);
+              SmpSetCoreProcessIds(v9, (_BYTE **)&v45);
               v17 = (_DWORD *)SmpCoreProcessIds;
             }
             break;

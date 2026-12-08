@@ -27,7 +27,7 @@ __int64 __fastcall MiAddSecureEntry(__int64 a1, __int64 a2, __int64 a3, int a4, 
   {
     return 0LL;
   }
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v9);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(64LL, 104LL, 1699966285LL, CurrentProcessorColor | 0x80000000);
   v12 = (__int64)PoolMm;
   if ( !PoolMm )

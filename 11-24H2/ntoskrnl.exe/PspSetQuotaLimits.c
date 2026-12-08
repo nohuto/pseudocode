@@ -173,7 +173,7 @@ __int64 __fastcall PspSetQuotaLimits(ULONG_PTR BugCheckParameter1, __int128 *a2,
                 v31 = *(_OWORD *)(v15 + 1000);
               }
             }
-            v16 = KeAbPreAcquire((__int64)&qword_140FC80B0, 0LL, 0LL);
+            v16 = KeAbPreAcquire((__int64)&qword_140FC80B0, 0LL);
             v17 = v16;
             if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140FC80B0, 0LL) )
             {

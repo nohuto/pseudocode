@@ -10,7 +10,6 @@
  *     UpcaseUnicodeToUTF8NHelper
  */
 
-// local variable allocation has failed, the output may be wrong!
 NTSTATUS RtlUpcaseUnicodeToMultiByteN(
         PCHAR MultiByteString,
         ULONG MaxBytesInMultiByteString,
@@ -25,10 +24,7 @@ NTSTATUS RtlUpcaseUnicodeToMultiByteN(
   unsigned int v9; // r10d
   signed __int32 v11[8]; // [rsp+0h] [rbp-48h] BYREF
 
-  if ( (unsigned __int8)RtlpIsUtf8Process(
-                          MultiByteString,
-                          *(_QWORD *)&MaxBytesInMultiByteString,
-                          (_DWORD)BytesInMultiByteString) )
+  if ( RtlpIsUtf8Process() )
   {
     return UpcaseUnicodeToUTF8NHelper(v6, v5, v7, (__int64)v8, v9);
   }

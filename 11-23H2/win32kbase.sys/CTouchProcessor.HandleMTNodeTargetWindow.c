@@ -25,7 +25,7 @@ void __fastcall CTouchProcessor::HandleMTNodeTargetWindow(struct _KTHREAD **this
   bool v5; // zf
   __int64 v6; // r8
   __int128 v7; // xmm1
-  unsigned __int16 v8; // dx
+  __int64 v8; // rdx
   __int128 v9; // xmm0
   __int128 v10; // xmm1
   __int128 v11; // xmm0
@@ -69,7 +69,7 @@ LABEL_17:
               *((void **)a2 + 2));
             v6 = *((_QWORD *)a2 + 2);
             v7 = *((_OWORD *)a2 + 23);
-            v8 = *((_WORD *)a2 + 72);
+            v8 = *((unsigned __int16 *)a2 + 72);
             v17[0] = *((_OWORD *)a2 + 22);
             v9 = *((_OWORD *)a2 + 24);
             v17[1] = v7;

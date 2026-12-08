@@ -10,20 +10,18 @@
 __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Find_lower_bound<std::wstring>(
         __int64 a1,
         __int64 *a2,
-        __int64 *a3)
+        __int64 a3)
 {
   __int64 *v4; // r10
   __int64 v5; // r9
   __int64 v6; // rdx
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  unsigned __int64 v10; // rdi
-  char *v11; // r8
-  char *v12; // r9
-  unsigned __int64 v13; // rax
-  signed __int64 v14; // r9
-  unsigned __int16 v15; // cx
+  __int64 v7; // r9
+  unsigned __int64 v8; // rdi
+  char *v9; // r8
+  char *v10; // r9
+  unsigned __int64 v11; // rax
+  signed __int64 v12; // r9
+  unsigned __int16 v13; // cx
 
   v4 = a2;
   v5 = *(_QWORD *)(*(_QWORD *)a1 + 8LL);
@@ -40,47 +38,44 @@ LABEL_3:
       return v4;
     }
     *v4 = v6;
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)a3, v6, a3, v6 + 32) )
+    std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a3);
+    v8 = *(_QWORD *)(v7 + 16);
+    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v7) )
     {
-      v8 = *a3;
+      v10 = *(char **)v10;
     }
-    v10 = *(_QWORD *)(v9 + 16);
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v9, v7, v8) )
+    v11 = *(_QWORD *)(a3 + 16);
+    if ( v11 >= v8 )
     {
-      v12 = *(char **)v12;
+      v11 = v8;
     }
-    v13 = a3[2];
-    if ( v13 >= v10 )
-    {
-      v13 = v10;
-    }
-    v14 = v12 - v11;
+    v12 = v10 - v9;
     while ( 1 )
     {
-      if ( !v13 )
+      if ( !v11 )
       {
-        if ( v10 >= a3[2] )
+        if ( v8 >= *(_QWORD *)(a3 + 16) )
         {
-          goto LABEL_18;
+          goto LABEL_16;
         }
-LABEL_15:
+LABEL_13:
         *((_DWORD *)v4 + 2) = 0;
         v6 = a2[2];
         goto LABEL_3;
       }
-      v15 = *(_WORD *)&v11[v14];
-      if ( v15 != *(_WORD *)v11 )
+      v13 = *(_WORD *)&v9[v12];
+      if ( v13 != *(_WORD *)v9 )
       {
         break;
       }
-      --v13;
-      v11 += 2;
+      --v11;
+      v9 += 2;
     }
-    if ( (v15 < *(_WORD *)v11 ? -1 : 1) < 0 )
+    if ( (v13 < *(_WORD *)v9 ? -1 : 1) < 0 )
     {
-      goto LABEL_15;
+      goto LABEL_13;
     }
-LABEL_18:
+LABEL_16:
     *((_DWORD *)v4 + 2) = 1;
     v4[2] = (__int64)a2;
   }

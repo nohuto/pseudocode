@@ -33,66 +33,56 @@
  *     KeQueryPerformanceCounter
  */
 
-__int64 __fastcall HalpTimerInitSystem(int a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall HalpTimerInitSystem(int a1, __int64 a2, __int64 a3)
 {
   unsigned int inited; // ebx
+  int v5; // ecx
   int v6; // ecx
   int v7; // ecx
-  __int64 v8; // rcx
+  int v8; // ecx
   int v9; // ecx
-  __int64 v10; // rcx
+  int v10; // ecx
   int v11; // ecx
   int v12; // ecx
-  int v13; // ecx
-  __int64 v14; // rdx
+  int v13; // edx
+  const EVENT_DESCRIPTOR *v14; // rcx
   __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  int v18; // edx
-  const EVENT_DESCRIPTOR *v19; // rcx
-  __int64 v20; // rcx
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // r9
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // r8
+  __int64 v19; // r9
   unsigned int MaximumProcessorCount; // eax
-  __int64 v26; // rcx
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  __int64 v30; // r9
-  __int64 v32; // rdx
-  __int64 v33; // rcx
-  __int64 v34; // rdx
-  __int64 v35; // rcx
-  __int64 v36; // r8
-  __int64 v37; // r9
-  int v38; // eax
-  unsigned __int8 v39; // cl
+  __int64 v21; // rcx
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // r8
+  __int64 v26; // r9
+  int v27; // eax
+  unsigned __int8 v28; // cl
   LARGE_INTEGER PerformanceFrequency; // [rsp+30h] [rbp-38h] BYREF
   ULONG_PTR Context[2]; // [rsp+38h] [rbp-30h] BYREF
-  int v42; // [rsp+48h] [rbp-20h]
+  int v31; // [rsp+48h] [rbp-20h]
 
   inited = 0;
-  v6 = a1 - 1;
-  if ( v6 )
+  v5 = a1 - 1;
+  if ( v5 )
   {
-    v7 = v6 - 7;
-    if ( !v7 )
+    v6 = v5 - 7;
+    if ( !v6 )
     {
-      v39 = byte_140FBC12C;
+      v28 = byte_140FBC12C;
       if ( !byte_140FBC12C )
       {
-        v39 = 50;
+        v28 = 50;
       }
-      HalpCmosCenturyOffset = v39;
+      HalpCmosCenturyOffset = v28;
       off_140E00CF8 = HalpTimerQueryRtcErrors;
       return inited;
     }
-    v8 = (unsigned int)(v7 - 6);
-    if ( !(_DWORD)v8 )
+    v7 = v6 - 6;
+    if ( !v7 )
     {
-      if ( (unsigned int)HalpInterruptModel(v8, a2, a3, a4) == 1 )
+      if ( (unsigned int)HalpInterruptModel() == 1 )
       {
         off_140E00910[0] = HalpTscSynchronization;
       }
@@ -108,45 +98,43 @@ __int64 __fastcall HalpTimerInitSystem(int a1, __int64 a2, __int64 a3, __int64 a
       off_140E00B80[0] = (__int64 (__fastcall *)())HalpTimerConvertPerformanceCounterToAuxiliaryCounter;
       off_140E00B90[0] = HalpTimerQueryAuxiliaryCounterFrequency;
       HalpInitializeTimers(a3);
-      HalpTimerSaveProcessorFrequency(v33, v32);
-      HalpTimerInitializeClock(v35, v34, v36, v37);
+      HalpTimerSaveProcessorFrequency();
+      HalpTimerInitializeClock(v24, v23, v25, v26);
       KiProfileIrql = 15;
-      v38 = HalpTimerInitializeProfiling();
-      inited = v38;
-      if ( v38 < 0 )
+      v27 = HalpTimerInitializeProfiling();
+      inited = v27;
+      if ( v27 < 0 )
       {
-        KeBugCheckEx(0x5Cu, 0x110uLL, v38, 0LL, 0LL);
+        KeBugCheckEx(0x5Cu, 0x110uLL, v27, 0LL, 0LL);
       }
       HalpTimerPropagateQpcBiasUpdate(HalpPerformanceCounter);
       return inited;
     }
-    v9 = v8 - 3;
-    if ( v9 )
+    v8 = v7 - 3;
+    if ( v8 )
     {
-      v10 = (unsigned int)(v9 - 2);
-      if ( !(_DWORD)v10 )
+      v9 = v8 - 2;
+      if ( !v9 )
       {
         if ( !qword_140FBC2A8 )
         {
-          a2 = 0LL;
-          v10 = 16LL;
           __writemsr(0x10u, 0LL);
         }
-        HalpTimerSaveProcessorFrequency(v10, a2);
+        HalpTimerSaveProcessorFrequency();
         HalpInitializePnTimers();
-        HalpTimerInitializeClockPn(v22, v21, v23, v24);
+        HalpTimerInitializeClockPn(v17, v16, v18, v19);
         return (unsigned int)HalpTimerInitializeProfiling();
       }
-      v11 = v10 - 2;
-      if ( v11 )
+      v10 = v9 - 2;
+      if ( v10 )
       {
-        v12 = v11 - 4;
-        if ( v12 )
+        v11 = v10 - 4;
+        if ( v11 )
         {
-          v13 = v12 - 4;
-          if ( v13 )
+          v12 = v11 - 4;
+          if ( v12 )
           {
-            if ( v13 == 3 )
+            if ( v12 == 3 )
             {
               off_140E00BA8[0] = (__int64 (__fastcall *)())HalpTimerQueryAndResetRtcErrors;
               HalpTimerQueryAndResetRtcErrors(0, 1);
@@ -169,21 +157,21 @@ __int64 __fastcall HalpTimerInitSystem(int a1, __int64 a2, __int64 a3, __int64 a
       HalpTimerSchedulePeriodicQueries();
       HalpTimerConfigureQpcBypass();
       off_140E00C40[0] = HalpTimerQueryHostPerformanceCounter;
-      if ( (unsigned int)HalpInterruptModel(v15, v14, v16, v17) == 1 )
+      if ( (unsigned int)HalpInterruptModel() == 1 )
       {
         if ( !HalpTimerProcessorFrequencyKnown && *(_DWORD *)(HalpPerformanceCounter + 228) != 5 )
         {
           Context[0] = KeQueryActiveProcessorCountEx(0xFFFFu);
           Context[1] = 0LL;
-          v42 = 5;
+          v31 = 5;
           KeIpiGenericCall(HalpTimerMeasureProcessorsWorker, (ULONG_PTR)Context);
         }
         if ( *(_DWORD *)(HalpPerformanceCounter + 228) == 5 )
         {
           if ( HalpTscSynchronizationFailureFallback )
           {
-            v18 = 1;
-            v19 = (const EVENT_DESCRIPTOR *)HAL_ETW_EVENT_UNEXPECTED_FALLBACK;
+            v13 = 1;
+            v14 = (const EVENT_DESCRIPTOR *)HAL_ETW_EVENT_UNEXPECTED_FALLBACK;
           }
           else
           {
@@ -191,14 +179,14 @@ __int64 __fastcall HalpTimerInitSystem(int a1, __int64 a2, __int64 a3, __int64 a
             {
               goto LABEL_24;
             }
-            v18 = 2;
-            v19 = &HAL_ETW_EVENT_EXPECTED_FALLBACK;
+            v13 = 2;
+            v14 = &HAL_ETW_EVENT_EXPECTED_FALLBACK;
           }
-          HalpTscFallbackToPlatformSource(v19, v18);
+          HalpTscFallbackToPlatformSource(v14, v13);
         }
       }
 LABEL_24:
-      v20 = HalpAuxiliaryCounter;
+      v15 = HalpAuxiliaryCounter;
       PerformanceFrequency.QuadPart = 0LL;
       if ( HalpAuxiliaryCounter )
       {
@@ -206,10 +194,10 @@ LABEL_24:
         {
           if ( (*(_DWORD *)(HalpAuxiliaryCounter + 224) & 0x6000) != 0 )
           {
-            v20 = 0LL;
+            v15 = 0LL;
             HalpAuxiliaryCounter = 0LL;
           }
-          if ( v20 )
+          if ( v15 )
           {
             if ( !HalpTimerQpcFreqForAuxQpcConversion )
             {
@@ -229,12 +217,12 @@ LABEL_24:
     }
     HalpTscReserveResources();
     MaximumProcessorCount = HalQueryMaximumProcessorCount();
-    HalpTimerSavedProcessorCounter = HalpMmAllocCtxAlloc(v26, 8LL * MaximumProcessorCount);
+    HalpTimerSavedProcessorCounter = HalpMmAllocCtxAlloc(v21, 8LL * MaximumProcessorCount);
     if ( !HalpTimerSavedProcessorCounter )
     {
       return 3221225626LL;
     }
-    if ( (unsigned int)HalpInterruptModel(v28, v27, v29, v30) == 1 )
+    if ( (unsigned int)HalpInterruptModel() == 1 )
     {
       HalpTimerInitializeHypervisorTimer();
     }

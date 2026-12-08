@@ -82,40 +82,39 @@ void __fastcall VIDMM_GLOBAL::HandleTrimWnf(VIDMM_GLOBAL *this, char a2)
   __int64 v65; // rcx
   __int64 v66; // r8
   int v67; // r9d
-  __int64 v68; // rbx
-  __int64 v69; // rcx
-  __int64 v70; // r8
-  unsigned __int64 *v71; // rcx
-  __int64 v73; // [rsp+58h] [rbp-41h]
-  __int64 v74; // [rsp+60h] [rbp-39h]
-  unsigned __int64 v75; // [rsp+68h] [rbp-31h] BYREF
-  __int64 v76; // [rsp+70h] [rbp-29h]
-  _BYTE v77[8]; // [rsp+78h] [rbp-21h] BYREF
+  __int64 v68; // rcx
+  __int64 v69; // r8
+  unsigned __int64 *v70; // rcx
+  __int64 v72; // [rsp+58h] [rbp-41h]
+  __int64 v73; // [rsp+60h] [rbp-39h]
+  unsigned __int64 v74; // [rsp+68h] [rbp-31h] BYREF
+  __int64 v75; // [rsp+70h] [rbp-29h]
+  _BYTE v76[8]; // [rsp+78h] [rbp-21h] BYREF
   PULONG_PTR PushLock; // [rsp+80h] [rbp-19h]
-  int v79; // [rsp+88h] [rbp-11h]
-  struct _KTHREAD *v80; // [rsp+90h] [rbp-9h]
-  _BYTE v81[8]; // [rsp+98h] [rbp-1h] BYREF
-  PULONG_PTR v82; // [rsp+A0h] [rbp+7h]
-  int v83; // [rsp+A8h] [rbp+Fh]
-  _BYTE v84[20]; // [rsp+B0h] [rbp+17h] BYREF
-  int v85; // [rsp+C4h] [rbp+2Bh]
+  int v78; // [rsp+88h] [rbp-11h]
+  struct _KTHREAD *v79; // [rsp+90h] [rbp-9h]
+  _BYTE v80[8]; // [rsp+98h] [rbp-1h] BYREF
+  PULONG_PTR v81; // [rsp+A0h] [rbp+7h]
+  int v82; // [rsp+A8h] [rbp+Fh]
+  _BYTE v83[20]; // [rsp+B0h] [rbp+17h] BYREF
+  int v84; // [rsp+C4h] [rbp+2Bh]
 
   v2 = (struct _KTHREAD *)*((_QWORD *)this + 579);
   v3 = -1LL;
-  v80 = v2;
-  v74 = -1LL;
+  v79 = v2;
+  v73 = -1LL;
   v5 = -1LL;
-  v76 = -1LL;
+  v75 = -1LL;
   ExAcquirePushLockSharedEx(&VIDMM_PARTITION::_PartitionLock, 0);
   v6 = *((unsigned int *)this + 1754);
   if ( (_DWORD)v6 )
   {
     v7 = *((_QWORD *)this + 5028);
     v8 = 0LL;
-    v75 = v7;
+    v74 = v7;
     v9 = 0LL;
     v10 = (unsigned int)v6;
-    v73 = v6;
+    v72 = v6;
     while ( (*(_BYTE *)(v7 + v9 + 520) & 1) != 0 )
     {
       v11 = VIDMM_PARTITION::_PartitionTree;
@@ -157,7 +156,7 @@ LABEL_17:
           }
           if ( !i )
           {
-            v7 = v75;
+            v7 = v74;
             goto LABEL_22;
           }
         }
@@ -242,8 +241,8 @@ LABEL_37:
             }
             if ( !k )
             {
-              v7 = v75;
-              v10 = v73;
+              v7 = v74;
+              v10 = v72;
               goto LABEL_42;
             }
           }
@@ -297,14 +296,14 @@ LABEL_32:
           v63 = (unsigned int)dword_1C00764BC;
           goto LABEL_134;
         }
-        v10 = v73;
+        v10 = v72;
         if ( v62 > (unsigned int)dword_1C00764B8 )
         {
           v63 = (unsigned int)dword_1C00764C8
               + (v62 - (unsigned int)dword_1C00764B8)
               * (unsigned int)(dword_1C00764C4 - dword_1C00764C8)
               / (unsigned int)(dword_1C00764B4 - dword_1C00764B8);
-          v7 = v75;
+          v7 = v74;
 LABEL_134:
           v64 = (unsigned int)dword_1C00764C0;
         }
@@ -326,12 +325,12 @@ LABEL_134:
 LABEL_42:
       v9 += 1616LL;
       v8 += 344LL;
-      v73 = --v10;
+      v72 = --v10;
       if ( !v10 )
       {
-        v2 = v80;
-        v76 = v5;
-        v74 = v3;
+        v2 = v79;
+        v75 = v5;
+        v73 = v3;
         goto LABEL_44;
       }
     }
@@ -353,7 +352,7 @@ LABEL_42:
           + (v59 - (unsigned int)dword_1C00764B8)
           * (unsigned int)(dword_1C00764C4 - dword_1C00764C8)
           / (unsigned int)(dword_1C00764B4 - dword_1C00764B8);
-      v7 = v75;
+      v7 = v74;
     }
     else
     {
@@ -371,7 +370,7 @@ LABEL_122:
       v5 = v61;
     }
 LABEL_22:
-    v10 = v73;
+    v10 = v72;
     goto LABEL_23;
   }
 LABEL_44:
@@ -413,15 +412,7 @@ LABEL_44:
   if ( this != (VIDMM_GLOBAL *)-41072LL && *((struct _KTHREAD **)this + 5135) == KeGetCurrentThread() )
   {
     WdLogSingleEntry1(1LL, 1453LL);
-    DxgkLogInternalTriageEvent(
-      v65,
-      262146LL,
-      v66,
-      (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-      1453LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v65, 262146LL, v66);
   }
   KeEnterCriticalRegion();
   if ( !ExTryAcquirePushLockSharedEx(PushLock, 0) )
@@ -437,7 +428,7 @@ LABEL_44:
     ExAcquirePushLockSharedEx(PushLock, 0);
   }
   _InterlockedIncrement((volatile signed __int32 *)PushLock + 4);
-  v79 = 1;
+  v78 = 1;
   if ( !v37 )
   {
     if ( !v40 )
@@ -484,7 +475,7 @@ LABEL_59:
   v45 = a2;
   if ( !a2 )
   {
-    DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v77);
+    DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v76);
     return;
   }
 LABEL_84:
@@ -512,7 +503,7 @@ LABEL_84:
     {
       if ( v44 )
       {
-        v54 = v76 <= v2 - v44;
+        v54 = v75 <= v2 - v44;
 LABEL_92:
         if ( !v54 )
         {
@@ -522,24 +513,24 @@ LABEL_92:
     }
     else if ( v44 )
     {
-      v54 = v74 <= v2 - v44;
+      v54 = v73 <= v2 - v44;
       goto LABEL_92;
     }
     v52 = 1;
     n[61] = v2;
 LABEL_94:
     v55 = 0LL;
-    v75 = 0LL;
+    v74 = 0LL;
     if ( v45 )
     {
-      DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v81, n + 42, 0);
-      DXGPUSHLOCK::AcquireShared(v82);
-      v83 = 1;
-      VIDMM_PROCESS_ADAPTER_INFO::GetNumBytesToTrim((VIDMM_PROCESS_ADAPTER_INFO *)(n - 3), &v75, 0, 1u);
-      DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v81);
-      v55 = v75;
+      DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v80, n + 42, 0);
+      DXGPUSHLOCK::AcquireShared(v81);
+      v82 = 1;
+      VIDMM_PROCESS_ADAPTER_INFO::GetNumBytesToTrim((VIDMM_PROCESS_ADAPTER_INFO *)(n - 3), &v74, 0, 1u);
+      DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v80);
+      v55 = v74;
       v45 = a2;
-      if ( v75 )
+      if ( v74 )
       {
         v52 |= 4u;
       }
@@ -551,46 +542,37 @@ LABEL_94:
       {
         *(_QWORD *)(WdLogNewEntry5_WdTrace(v44) + 24) = *(_QWORD *)v56;
       }
-      v85 = 0;
+      v84 = 0;
       v57 = *((_QWORD *)this + 3);
-      *(_OWORD *)&v84[4] = 0LL;
-      *(_QWORD *)v84 = *(_QWORD *)(v57 + 404);
-      *(_DWORD *)&v84[16] = v52;
-      *(_QWORD *)&v84[8] = v55;
-      v58 = VIDMM_GLOBAL::SendWnfNotificationToProcess(v56, *(struct _WNF_STATE_NAME **)v84, v84);
+      *(_OWORD *)&v83[4] = 0LL;
+      *(_QWORD *)v83 = *(_QWORD *)(v57 + 404);
+      *(_DWORD *)&v83[16] = v52;
+      *(_QWORD *)&v83[8] = v55;
+      v58 = VIDMM_GLOBAL::SendWnfNotificationToProcess(v56, *(struct _WNF_STATE_NAME **)v83, v83);
       if ( v58 < 0 )
       {
-        v68 = v58;
         WdLogSingleEntry1(1LL, v58);
-        DxgkLogInternalTriageEvent(
-          v69,
-          0x40000LL,
-          v70,
-          (__int64)L"Failed to send trim WNF to user mode, error 0x%I64x",
-          v68,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v68, 0x40000LL, v69);
       }
       v45 = a2;
     }
   }
-  if ( v79 == 1 )
+  if ( v78 == 1 )
   {
     v48 = PushLock;
-    v79 = 0;
+    v78 = 0;
     _InterlockedDecrement((volatile signed __int32 *)PushLock + 4);
     ExReleasePushLockSharedEx(v48, 0);
 LABEL_67:
     KeLeaveCriticalRegion();
     return;
   }
-  if ( v79 == 2 )
+  if ( v78 == 2 )
   {
-    v71 = PushLock;
-    v79 = 0;
+    v70 = PushLock;
+    v78 = 0;
     PushLock[1] = 0LL;
-    ExReleasePushLockExclusiveEx(v71, 0);
+    ExReleasePushLockExclusiveEx(v70, 0);
     goto LABEL_67;
   }
 }

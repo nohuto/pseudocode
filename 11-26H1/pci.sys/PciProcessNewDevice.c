@@ -80,110 +80,108 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
   PIO_WORKITEM v16; // rax
   unsigned __int8 v17; // dl
   __int64 v18; // rcx
-  __int64 v19; // rdx
-  __int64 v20; // r8
   PEX_TIMER Timer; // rax
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rdi
-  __int64 v25; // rax
+  __int64 v20; // r8
+  __int64 v21; // r9
+  __int64 v22; // rdi
+  __int64 v23; // rax
+  char v24; // al
+  char v25; // al
   char v26; // al
-  char v27; // al
-  char v28; // al
-  __int64 v29; // rcx
+  __int64 v27; // rcx
   char HalReportedInterruptLine; // al
-  char v31; // dl
-  __int64 v32; // rdx
+  char v29; // dl
+  __int64 v30; // rdx
+  _DWORD *v31; // rax
+  _DWORD *v32; // rax
   _DWORD *v33; // rax
   _DWORD *v34; // rax
-  _DWORD *v35; // rax
-  _DWORD *v36; // rax
-  int v37; // ecx
-  __int64 v38; // rcx
+  int v35; // ecx
+  __int64 v36; // rcx
   int HardwarePowerState; // edi
-  unsigned int v40; // r15d
-  __int64 v41; // rax
-  __int64 v42; // rdx
-  _OWORD *v43; // rax
-  _OWORD *v44; // rcx
-  __int128 v45; // xmm1
-  __int64 v46; // rdx
-  _OWORD *v47; // rcx
-  _OWORD *v48; // rax
-  __int128 v49; // xmm1
-  __int64 *v50; // rdi
-  __int64 v51; // xmm0_8
-  __int64 v52; // xmm0_8
-  __int64 v53; // rdx
-  _OWORD *v54; // rax
-  _OWORD *v55; // rcx
-  __int128 v56; // xmm1
-  char v57; // al
-  int v58; // eax
-  char *v59; // rcx
-  _QWORD *v60; // rcx
-  _EX_TIMER *v61; // rcx
-  char v62; // al
+  unsigned int v38; // r15d
+  __int64 v39; // rax
+  __int64 v40; // rdx
+  _OWORD *v41; // rax
+  _OWORD *v42; // rcx
+  __int128 v43; // xmm1
+  __int64 v44; // rdx
+  _OWORD *v45; // rcx
+  _OWORD *v46; // rax
+  __int128 v47; // xmm1
+  __int64 *v48; // rdi
+  __int64 v49; // xmm0_8
+  __int64 v50; // xmm0_8
+  __int64 v51; // rdx
+  _OWORD *v52; // rax
+  _OWORD *v53; // rcx
+  __int128 v54; // xmm1
+  char v55; // al
+  int v56; // eax
+  char *v57; // rcx
+  _QWORD *v58; // rcx
+  _EX_TIMER *v59; // rcx
+  char v60; // al
   ULONG DeviceCharacteristics[2]; // [rsp+20h] [rbp-E0h]
   BOOLEAN Exclusive[8]; // [rsp+28h] [rbp-D8h]
   PDEVICE_OBJECT *DeviceObject; // [rsp+30h] [rbp-D0h]
-  __int64 v66; // [rsp+38h] [rbp-C8h]
-  char v67; // [rsp+60h] [rbp-A0h] BYREF
-  unsigned __int8 v68; // [rsp+61h] [rbp-9Fh] BYREF
-  char v69; // [rsp+62h] [rbp-9Eh]
-  const wchar_t *v70; // [rsp+68h] [rbp-98h] BYREF
-  unsigned __int8 v71[4]; // [rsp+70h] [rbp-90h] BYREF
-  __int16 v72; // [rsp+74h] [rbp-8Ch] BYREF
-  PDEVICE_OBJECT v73; // [rsp+78h] [rbp-88h] BYREF
-  char v74[4]; // [rsp+80h] [rbp-80h]
-  char v75[4]; // [rsp+84h] [rbp-7Ch]
-  __int64 v76; // [rsp+88h] [rbp-78h] BYREF
-  __int64 *v77; // [rsp+90h] [rbp-70h]
-  __int64 v78; // [rsp+98h] [rbp-68h] BYREF
+  __int64 v64; // [rsp+38h] [rbp-C8h]
+  char v65; // [rsp+60h] [rbp-A0h] BYREF
+  unsigned __int8 v66; // [rsp+61h] [rbp-9Fh] BYREF
+  char v67; // [rsp+62h] [rbp-9Eh]
+  const wchar_t *v68; // [rsp+68h] [rbp-98h] BYREF
+  unsigned __int8 v69[4]; // [rsp+70h] [rbp-90h] BYREF
+  __int16 v70; // [rsp+74h] [rbp-8Ch] BYREF
+  PDEVICE_OBJECT v71; // [rsp+78h] [rbp-88h] BYREF
+  char v72[4]; // [rsp+80h] [rbp-80h]
+  char v73[4]; // [rsp+84h] [rbp-7Ch]
+  __int64 v74; // [rsp+88h] [rbp-78h] BYREF
+  __int64 *v75; // [rsp+90h] [rbp-70h]
+  __int64 v76; // [rsp+98h] [rbp-68h] BYREF
   RTL_BITMAP BitMapHeader; // [rsp+A0h] [rbp-60h] BYREF
   PIO_WORKITEM IoWorkItem; // [rsp+B0h] [rbp-50h]
   PKDEFERRED_ROUTINE DeferredRoutine; // [rsp+B8h] [rbp-48h] BYREF
   PEXT_CALLBACK Callback; // [rsp+C0h] [rbp-40h] BYREF
-  unsigned int (__fastcall *v83)(ULONG_PTR, ULONG_PTR); // [rsp+C8h] [rbp-38h] BYREF
-  __int64 v84; // [rsp+D0h] [rbp-30h]
+  unsigned int (__fastcall *v81)(ULONG_PTR, ULONG_PTR); // [rsp+C8h] [rbp-38h] BYREF
+  __int64 v82; // [rsp+D0h] [rbp-30h]
   PIO_WORKITEM WorkItem; // [rsp+D8h] [rbp-28h]
-  char **v86; // [rsp+E0h] [rbp-20h]
+  char **v84; // [rsp+E0h] [rbp-20h]
   PVOID P; // [rsp+E8h] [rbp-18h]
   unsigned __int64 QpcTimeStamp; // [rsp+F0h] [rbp-10h] BYREF
   UNICODE_STRING DestinationString; // [rsp+F8h] [rbp-8h] BYREF
-  __int64 v90; // [rsp+108h] [rbp+8h] BYREF
-  __int16 v91; // [rsp+110h] [rbp+10h]
+  __int64 v88; // [rsp+108h] [rbp+8h] BYREF
+  __int16 v89; // [rsp+110h] [rbp+10h]
   __int128 Data; // [rsp+118h] [rbp+18h] BYREF
-  __int128 v93; // [rsp+128h] [rbp+28h]
-  _QWORD v94[36]; // [rsp+140h] [rbp+40h] BYREF
-  _BYTE v95[160]; // [rsp+260h] [rbp+160h] BYREF
-  char v96[256]; // [rsp+300h] [rbp+200h] BYREF
-  wchar_t v97[256]; // [rsp+400h] [rbp+300h] BYREF
+  __int128 v91; // [rsp+128h] [rbp+28h]
+  _QWORD v92[36]; // [rsp+140h] [rbp+40h] BYREF
+  _BYTE v93[160]; // [rsp+260h] [rbp+160h] BYREF
+  char v94[256]; // [rsp+300h] [rbp+200h] BYREF
+  wchar_t v95[256]; // [rsp+400h] [rbp+300h] BYREF
   wchar_t pszDest[32]; // [rsp+600h] [rbp+500h] BYREF
 
-  v86 = a5;
+  v84 = a5;
   v6 = a1;
-  v77 = a3;
-  v84 = a1;
-  memset(v95, 0, 0x99uLL);
+  v75 = a3;
+  v82 = a1;
+  memset(v93, 0, 0x99uLL);
   Callback = 0LL;
   LODWORD(BitMapHeader.Buffer) = 0;
   *(_QWORD *)&BitMapHeader.SizeOfBitMap = 0LL;
-  *(_WORD *)v71 = 0;
-  v72 = 0;
-  v83 = 0LL;
+  *(_WORD *)v69 = 0;
+  v70 = 0;
+  v81 = 0LL;
   DeferredRoutine = 0LL;
-  memset(v94, 0, sizeof(v94));
-  LODWORD(v70) = 0;
-  v76 = 0LL;
-  v90 = 0LL;
-  v91 = 0;
-  v73 = 0LL;
-  v68 = 0;
+  memset(v92, 0, sizeof(v92));
+  LODWORD(v68) = 0;
+  v74 = 0LL;
+  v88 = 0LL;
+  v89 = 0;
+  v71 = 0LL;
+  v66 = 0;
   QpcTimeStamp = 0LL;
   Data = 0LL;
-  v96[0] = 0;
-  v93 = 0LL;
+  v94[0] = 0;
+  v91 = 0LL;
   DestinationString = 0LL;
   Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x200uLL, 'BicP');
   P = Pool2;
@@ -193,10 +191,10 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
   }
   RtlInitializeBitMap(&BitMapHeader, (PULONG)Pool2, 0x1000u);
   RtlSetAllBits(&BitMapHeader);
+  v65 = 0;
   v67 = 0;
-  v69 = 0;
   DeviceExtension = 0LL;
-  v78 = 0LL;
+  v76 = 0LL;
   IoWorkItem = 0LL;
   WorkItem = 0LL;
   RtlStringCbPrintfW(
@@ -212,7 +210,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
                     FILE_DEVICE_UNKNOWN,
                     0,
                     0,
-                    &v73);
+                    &v71);
   if ( IsProxyDevice < 0 )
   {
     v12 = 109;
@@ -220,7 +218,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
     v14 = "Failed to create device object";
     goto LABEL_186;
   }
-  IoWorkItem = IoAllocateWorkItem(v73);
+  IoWorkItem = IoAllocateWorkItem(v71);
   if ( !IoWorkItem )
   {
     v12 = 115;
@@ -228,7 +226,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
     v14 = "Failed to allocate start work item";
     goto LABEL_186;
   }
-  WorkItem = IoAllocateWorkItem(v73);
+  WorkItem = IoAllocateWorkItem(v71);
   v15 = WorkItem;
   if ( !WorkItem )
   {
@@ -237,8 +235,8 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
     v14 = "Failed to allocate D3Cold work item";
     goto LABEL_186;
   }
-  *(_DWORD *)v75 = a2 & 0x1F;
-  DeviceExtension = (char *)v73->DeviceExtension;
+  *(_DWORD *)v73 = a2 & 0x1F;
+  DeviceExtension = (char *)v71->DeviceExtension;
   v16 = IoWorkItem;
   DeviceExtension[1554] &= 0xF0u;
   *((_DWORD *)DeviceExtension + 455) = 150000;
@@ -264,7 +262,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
   *(_DWORD *)(DeviceExtension + 66) = 458759;
   v17 = *(_DWORD *)(v6 + 324);
   LODWORD(v16) = *(_DWORD *)(v6 + 324) >> 8;
-  *(_DWORD *)v74 = (unsigned __int8)a2 >> 5;
+  *(_DWORD *)v72 = (unsigned __int8)a2 >> 5;
   *((_QWORD *)DeviceExtension + 10) = PciFindOrCreateCfgAccessLog(
                                         (unsigned __int16)v16,
                                         v17,
@@ -272,8 +270,8 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
                                         (unsigned __int8)a2 >> 5);
   PciProcessVsmProtection((__int64)DeviceExtension);
   PciBus_PowerReference(v6, 9);
-  v69 = 1;
-  IsProxyDevice = VmProxyIsProxyDevice((__int64)DeviceExtension, a4, &v67, (const wchar_t **)DeviceExtension + 292);
+  v67 = 1;
+  IsProxyDevice = VmProxyIsProxyDevice((__int64)DeviceExtension, a4, &v65, (const wchar_t **)DeviceExtension + 292);
   if ( IsProxyDevice < 0 )
   {
     v12 = -72;
@@ -281,7 +279,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
     v14 = "Failed to determine whether this is a proxy device";
     goto LABEL_186;
   }
-  if ( v67 )
+  if ( v65 )
   {
     _InterlockedAnd64((volatile signed __int64 *)DeviceExtension + 214, 0xFFFFFFFFFFFFFFF7uLL);
   }
@@ -289,7 +287,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
   {
     _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 8uLL);
   }
-  IsProxyDevice = PciProcessDeviceIdData((__int64)DeviceExtension, (__int64)v77);
+  IsProxyDevice = PciProcessDeviceIdData((__int64)DeviceExtension, (__int64)v75);
   if ( IsProxyDevice < 0 )
   {
     v12 = -54;
@@ -310,7 +308,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
   {
     _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 0x4000000uLL);
   }
-  IsProxyDevice = PciGetHackFlagsFromEM((__int64)v73);
+  IsProxyDevice = PciGetHackFlagsFromEM((__int64)v71);
   if ( IsProxyDevice < 0 )
   {
     v12 = -27;
@@ -318,14 +316,14 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
     v14 = "Failed to get device HackFlags";
     goto LABEL_186;
   }
-  PciGetHackFlagsFromRegistry((__int64)DeviceExtension, &v76);
-  *((_QWORD *)DeviceExtension + 218) |= v76;
-  PciMungeHackFlags((__int64)DeviceExtension, v19, v20);
+  PciGetHackFlagsFromRegistry((__int64)DeviceExtension, &v74);
+  *((_QWORD *)DeviceExtension + 218) |= v74;
+  PciMungeHackFlags((__int64)DeviceExtension);
   if ( PciDoNotEnumerate((__int64)DeviceExtension) )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )
     {
-      LODWORD(DeviceObject) = *(_DWORD *)v75;
+      LODWORD(DeviceObject) = *(_DWORD *)v73;
       *(_DWORD *)Exclusive = *(_DWORD *)(v6 + 324);
       WPP_RECORDER_SF_DDD(
         *(PVOID *)(v6 + 1248),
@@ -335,7 +333,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
         (LPGUID)&WPP_cb14889ba23f3c5bce7bb1eb530c2e2f_Traceguids,
         *(_QWORD *)Exclusive,
         DeviceObject,
-        *(_DWORD *)v74);
+        *(_DWORD *)v72);
     }
     PciEtwLogWrite(
       0,
@@ -346,7 +344,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
     IsProxyDevice = 0;
     goto LABEL_193;
   }
-  *((_QWORD *)DeviceExtension + 16) = v73;
+  *((_QWORD *)DeviceExtension + 16) = v71;
   _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 0x100uLL);
   *(_QWORD *)(DeviceExtension + 4) = 0LL;
   KeInitializeSpinLock((PKSPIN_LOCK)DeviceExtension + 212);
@@ -364,26 +362,26 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
   {
     IsProxyDevice = -1073741670;
     v12 = 43;
-    RtlStringCbPrintfA(v96, 0x100uLL, "%s", "Failed to allocate timer for power management");
-    RtlStringCbPrintfW(v97, 0x200uLL, L"%s", L"Failed to allocate timer for power management");
+    RtlStringCbPrintfA(v94, 0x100uLL, "%s", "Failed to allocate timer for power management");
+    RtlStringCbPrintfW(v95, 0x200uLL, L"%s", L"Failed to allocate timer for power management");
     goto LABEL_187;
   }
-  if ( PciKsrGetValidData((__int64)DeviceExtension, &v78, &v70) )
+  if ( PciKsrGetValidData((__int64)DeviceExtension, &v76, &v68) )
   {
-    v24 = v78;
-    v76 = v78;
-    if ( *(_BYTE *)(v78 + 26) )
+    v22 = v76;
+    v74 = v76;
+    if ( *(_BYTE *)(v76 + 26) )
     {
       _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 0x100000000000uLL);
     }
-    if ( (*(_BYTE *)(v24 + 1000) & 8) != 0 )
+    if ( (*(_BYTE *)(v22 + 1000) & 8) != 0 )
     {
       _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 0x1000000000000000uLL);
     }
   }
   else
   {
-    v76 = 0LL;
+    v74 = 0LL;
   }
   PciApplyInitialHacks((__int64)DeviceExtension);
   IsProxyDevice = PciProcessCapabilities((__int64)DeviceExtension);
@@ -396,8 +394,8 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
   }
   if ( DeviceExtension[52] == 1 )
   {
-    if ( (v25 = *((_QWORD *)DeviceExtension + 18), *(_QWORD *)(v25 + 176))
-      && _bittest64((const signed __int64 *)(v25 + 1112), 0x21u)
+    if ( (v23 = *((_QWORD *)DeviceExtension + 18), *(_QWORD *)(v23 + 176))
+      && _bittest64((const signed __int64 *)(v23 + 1112), 0x21u)
       || DeviceExtension[65] )
     {
       PciUnconfigureTraditionalBusNumber((__int64)DeviceExtension);
@@ -409,34 +407,34 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
     PciBus_PowerReference(v6, 1);
     *((_QWORD *)DeviceExtension + 207) = KeQueryInterruptTimePrecise(&QpcTimeStamp);
   }
-  PciGetSaveRestoreData(DeviceExtension, (unsigned __int8 *)&v90);
-  v26 = v90;
-  if ( (v90 & 4) == 0 )
+  PciGetSaveRestoreData(DeviceExtension, (unsigned __int8 *)&v88);
+  v24 = v88;
+  if ( (v88 & 4) == 0 )
   {
     _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 0x200000000uLL);
-    v26 = v90;
+    v24 = v88;
   }
-  if ( (v26 & 1) != 0 )
+  if ( (v24 & 1) != 0 )
   {
     _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 0x20000000000uLL);
-    v26 = v90;
+    v24 = v88;
   }
-  if ( (v26 & 7) != 0 )
+  if ( (v24 & 7) != 0 )
   {
     _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 0x400uLL);
   }
-  v27 = DeviceExtension[52];
-  if ( v27 == 1 || v27 == 2 )
+  v25 = DeviceExtension[52];
+  if ( v25 == 1 || v25 == 2 )
   {
-    PciReadDeviceConfig((__int64)DeviceExtension, &v68, 0x18u, 1u);
-    v28 = PciAreBusNumbersConfigured(*((_QWORD *)DeviceExtension + 18), v68, v91, HIBYTE(v91));
-    if ( (PciSystemWideHackFlags & 0x200) != 0 && DeviceExtension[64] && (v90 & 0x8000000000000LL) == 0 || !v28 )
+    PciReadDeviceConfig((__int64)DeviceExtension, &v66, 0x18u, 1u);
+    v26 = PciAreBusNumbersConfigured(*((_QWORD *)DeviceExtension + 18), v66, v89, HIBYTE(v89));
+    if ( (PciSystemWideHackFlags & 0x200) != 0 && DeviceExtension[64] && (v88 & 0x8000000000000LL) == 0 || !v26 )
     {
-      v91 = 0;
+      v89 = 0;
     }
     else
     {
-      *((_WORD *)DeviceExtension + 680) = v91;
+      *((_WORD *)DeviceExtension + 680) = v89;
       _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 2uLL);
     }
   }
@@ -459,8 +457,8 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
     *((_DWORD *)DeviceExtension + 294) = 0;
     if ( DeviceExtension[53] )
     {
-      v29 = *(_QWORD *)(*((_QWORD *)DeviceExtension + 18) + 176LL);
-      if ( !v29 || *(_BYTE *)(v29 + 12) != 2 )
+      v27 = *(_QWORD *)(*((_QWORD *)DeviceExtension + 18) + 176LL);
+      if ( !v27 || *(_BYTE *)(v27 + 12) != 2 )
       {
         HalReportedInterruptLine = PciGetHalReportedInterruptLine((__int64)DeviceExtension);
         if ( (unsigned __int8)(HalReportedInterruptLine - 1) <= 0xFDu )
@@ -471,8 +469,8 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
       }
     }
   }
-  v67 = 1;
-  IsProxyDevice = PciProcessInitialConfig((__int64)DeviceExtension, v77, &v90, &v67);
+  v65 = 1;
+  IsProxyDevice = PciProcessInitialConfig((__int64)DeviceExtension, v75, &v88, &v65);
   if ( IsProxyDevice < 0 )
   {
     v12 = -46;
@@ -480,7 +478,7 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
     v14 = "Failed to process device initial configurations";
     goto LABEL_186;
   }
-  v78 = *((_QWORD *)DeviceExtension + 29);
+  v76 = *((_QWORD *)DeviceExtension + 29);
   if ( DeviceExtension[64] )
   {
     if ( (*(_BYTE *)(*((_QWORD *)DeviceExtension + 17) + 72LL) & 0x10) == 0
@@ -501,14 +499,14 @@ __int64 __fastcall PciProcessNewDevice(__int64 a1, int a2, __int64 *a3, unsigned
         }
         goto LABEL_94;
       }
-      v31 = 0;
+      v29 = 0;
 LABEL_80:
-      PciEtwLogDeviceExpressCapability((__int64)DeviceExtension, v31);
+      PciEtwLogDeviceExpressCapability((__int64)DeviceExtension, v29);
       goto LABEL_94;
     }
-    if ( (int)ExpressProcessNewPort((__int64)DeviceExtension, v76, &BitMapHeader) >= 0 )
+    if ( (int)ExpressProcessNewPort((__int64)DeviceExtension, v74, &BitMapHeader) >= 0 )
     {
-      v31 = 1;
+      v29 = 1;
       goto LABEL_80;
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )
@@ -535,15 +533,15 @@ LABEL_80:
     *((_DWORD *)DeviceExtension + 551) = 1;
   }
 LABEL_94:
-  v32 = *((_QWORD *)DeviceExtension + 218);
-  if ( (v32 & 0x4000000000000000LL) != 0
+  v30 = *((_QWORD *)DeviceExtension + 218);
+  if ( (v30 & 0x4000000000000000LL) != 0
     && DeviceExtension[52] == 1
-    && ((v33 = (_DWORD *)*((_QWORD *)DeviceExtension + 27)) != 0LL && *v33 == 5
-     || (v34 = (_DWORD *)*((_QWORD *)DeviceExtension + 26)) != 0LL && *v34 == 5) )
+    && ((v31 = (_DWORD *)*((_QWORD *)DeviceExtension + 27)) != 0LL && *v31 == 5
+     || (v32 = (_DWORD *)*((_QWORD *)DeviceExtension + 26)) != 0LL && *v32 == 5) )
   {
     if ( _bittest64((const signed __int64 *)(*((_QWORD *)DeviceExtension + 18) + 1112LL), 0x2Cu) )
     {
-      *((_QWORD *)DeviceExtension + 218) = v32 | 0x40000000;
+      *((_QWORD *)DeviceExtension + 218) = v30 | 0x40000000;
     }
   }
   PciCfgGetRawConfigSpaceRangesToCapture((__int64)DeviceExtension, &BitMapHeader);
@@ -555,24 +553,24 @@ LABEL_94:
     v14 = "Failed to process device config space access records";
     goto LABEL_186;
   }
-  v35 = (_DWORD *)*((_QWORD *)DeviceExtension + 27);
-  if ( v35 && *v35 == 6 || (v36 = (_DWORD *)*((_QWORD *)DeviceExtension + 26)) != 0LL && *v36 == 6 )
+  v33 = (_DWORD *)*((_QWORD *)DeviceExtension + 27);
+  if ( v33 && *v33 == 6 || (v34 = (_DWORD *)*((_QWORD *)DeviceExtension + 26)) != 0LL && *v34 == 6 )
   {
-    v37 = *(_DWORD *)(*((_QWORD *)DeviceExtension + 18) + 1124LL);
+    v35 = *(_DWORD *)(*((_QWORD *)DeviceExtension + 18) + 1124LL);
   }
   else
   {
-    v38 = *((_QWORD *)DeviceExtension + 18);
-    if ( *(_QWORD *)(v38 + 176) )
+    v36 = *((_QWORD *)DeviceExtension + 18);
+    if ( *(_QWORD *)(v36 + 176) )
     {
-      v37 = *(_DWORD *)(v38 + 1124) + 1;
+      v35 = *(_DWORD *)(v36 + 1124) + 1;
     }
     else
     {
-      v37 = 0;
+      v35 = 0;
     }
   }
-  *((_DWORD *)DeviceExtension + 422) = v37;
+  *((_DWORD *)DeviceExtension + 422) = v35;
   if ( (int)PciApplyHPX((__int64)DeviceExtension) < 0 )
   {
     PciApplyHPP((__int64)DeviceExtension);
@@ -607,10 +605,10 @@ LABEL_94:
         && DeviceExtension[46] == 3
         && DeviceExtension[47] == 48 )
       {
-        PciReadDeviceConfig((__int64)DeviceExtension, v71, 4u, 2u);
-        v72 = *(_WORD *)v71 | 4;
-        PciWriteDeviceConfig((__int64)DeviceExtension, (unsigned __int8 *)&v72, 4u, 2u);
-        PciWriteDeviceConfig((__int64)DeviceExtension, v71, 4u, 2u);
+        PciReadDeviceConfig((__int64)DeviceExtension, v69, 4u, 2u);
+        v70 = *(_WORD *)v69 | 4;
+        PciWriteDeviceConfig((__int64)DeviceExtension, (unsigned __int8 *)&v70, 4u, 2u);
+        PciWriteDeviceConfig((__int64)DeviceExtension, v69, 4u, 2u);
       }
     }
   }
@@ -618,18 +616,18 @@ LABEL_94:
   {
     HardwarePowerState = 1;
   }
-  v40 = (unsigned int)v70;
+  v38 = (unsigned int)v68;
   if ( (DeviceExtension[1744] & 0x10) == 0 )
   {
-    if ( !v76
-      || (unsigned int)v70 <= 1
+    if ( !v74
+      || (unsigned int)v68 <= 1
       || !_bittest64((const signed __int64 *)DeviceExtension + 214, 0x2Cu)
-      && (v41 = *((_QWORD *)DeviceExtension + 27)) != 0
-      && *(_WORD *)(v41 + 400)
-      && (unsigned int)v70 < 3 )
+      && (v39 = *((_QWORD *)DeviceExtension + 27)) != 0
+      && *(_WORD *)(v39 + 400)
+      && (unsigned int)v68 < 3 )
     {
-      PciGetDriverProxyWrappedEndpoint(&v83, (__int64)PciProbeForRequirements);
-      IsProxyDevice = PciDeviceCallCritical((ULONG_PTR)DeviceExtension, v83, 0LL);
+      PciGetDriverProxyWrappedEndpoint(&v81, (__int64)PciProbeForRequirements);
+      IsProxyDevice = PciDeviceCallCritical((ULONG_PTR)DeviceExtension, v81, 0LL);
       if ( IsProxyDevice < 0 )
       {
         v12 = -40;
@@ -640,27 +638,27 @@ LABEL_94:
     }
     else
     {
-      v42 = 3LL;
-      v43 = DeviceExtension + 760;
-      v44 = (_OWORD *)(v76 + 32);
+      v40 = 3LL;
+      v41 = DeviceExtension + 760;
+      v42 = (_OWORD *)(v74 + 32);
       do
       {
-        *v43 = *v44;
-        v43[1] = v44[1];
-        v43[2] = v44[2];
-        v43[3] = v44[3];
-        v43[4] = v44[4];
-        v43[5] = v44[5];
-        v43[6] = v44[6];
-        v43 += 8;
-        v45 = v44[7];
-        v44 += 8;
-        *(v43 - 1) = v45;
-        --v42;
+        *v41 = *v42;
+        v41[1] = v42[1];
+        v41[2] = v42[2];
+        v41[3] = v42[3];
+        v41[4] = v42[4];
+        v41[5] = v42[5];
+        v41[6] = v42[6];
+        v41 += 8;
+        v43 = v42[7];
+        v42 += 8;
+        *(v41 - 1) = v43;
+        --v40;
       }
-      while ( v42 );
-      *v43 = *v44;
-      v43[1] = v44[1];
+      while ( v40 );
+      *v41 = *v42;
+      v41[1] = v42[1];
     }
     IsProxyDevice = PciGetInterruptRequirement((__int64)DeviceExtension, (__int64)(DeviceExtension + 1280));
     if ( IsProxyDevice < 0 )
@@ -697,28 +695,28 @@ LABEL_94:
       goto LABEL_186;
     }
   }
-  if ( v76 && v40 > 1 )
+  if ( v74 && v38 > 1 )
   {
-    v46 = 2LL;
-    v47 = DeviceExtension + 240;
-    v48 = (_OWORD *)(v76 + 448);
+    v44 = 2LL;
+    v45 = DeviceExtension + 240;
+    v46 = (_OWORD *)(v74 + 448);
     do
     {
-      *v47 = *v48;
-      v47[1] = v48[1];
-      v47[2] = v48[2];
-      v47[3] = v48[3];
-      v47[4] = v48[4];
-      v47[5] = v48[5];
-      v47[6] = v48[6];
-      v47 += 8;
-      v49 = v48[7];
-      v48 += 8;
-      *(v47 - 1) = v49;
-      --v46;
+      *v45 = *v46;
+      v45[1] = v46[1];
+      v45[2] = v46[2];
+      v45[3] = v46[3];
+      v45[4] = v46[4];
+      v45[5] = v46[5];
+      v45[6] = v46[6];
+      v45 += 8;
+      v47 = v46[7];
+      v46 += 8;
+      *(v45 - 1) = v47;
+      --v44;
     }
-    while ( v46 );
-    *(_DWORD *)v47 = *(_DWORD *)v48;
+    while ( v44 );
+    *(_DWORD *)v45 = *(_DWORD *)v46;
   }
   else
   {
@@ -730,16 +728,16 @@ LABEL_94:
   {
     _InterlockedOr64((volatile signed __int64 *)DeviceExtension + 214, 0x800000000000uLL);
   }
-  v50 = v77;
-  if ( (PciSystemWideHackFlags & 0x20000) == 0 && !v78 )
+  v48 = v75;
+  if ( (PciSystemWideHackFlags & 0x20000) == 0 && !v76 )
   {
     if ( *((_QWORD *)DeviceExtension + 29) )
     {
-      v51 = *v77;
-      HIDWORD(Data) = *((_DWORD *)v77 + 2);
-      LOWORD(v93) = *((_WORD *)v77 + 6);
-      *(_QWORD *)((char *)&Data + 4) = v51;
-      *((_QWORD *)&v93 + 1) = *((_QWORD *)DeviceExtension + 29);
+      v49 = *v75;
+      HIDWORD(Data) = *((_DWORD *)v75 + 2);
+      LOWORD(v91) = *((_WORD *)v75 + 6);
+      *(_QWORD *)((char *)&Data + 4) = v49;
+      *((_QWORD *)&v91 + 1) = *((_QWORD *)DeviceExtension + 29);
       IsProxyDevice = PciSaveSlotInformation(
                         (__int64)DeviceExtension,
                         (wchar_t *)L"SlotPersistentInfo",
@@ -756,49 +754,49 @@ LABEL_94:
       }
     }
   }
-  if ( v67 )
+  if ( v65 )
   {
-    *(_QWORD *)((char *)&v94[1] + 6) = *((_QWORD *)DeviceExtension + 169);
-    v52 = *v50;
-    HIWORD(v94[2]) = *((_WORD *)DeviceExtension + 680);
-    LODWORD(v94[1]) = *((_DWORD *)v50 + 2);
-    WORD2(v94[1]) = *((_WORD *)v50 + 6);
-    v94[0] = v52;
+    *(_QWORD *)((char *)&v92[1] + 6) = *((_QWORD *)DeviceExtension + 169);
+    v50 = *v48;
+    HIWORD(v92[2]) = *((_WORD *)DeviceExtension + 680);
+    LODWORD(v92[1]) = *((_DWORD *)v48 + 2);
+    WORD2(v92[1]) = *((_WORD *)v48 + 6);
+    v92[0] = v50;
     if ( (*((_DWORD *)DeviceExtension + 436) & 0x800LL) != 0 )
     {
-      memset(&v94[3], 0, 0x104uLL);
+      memset(&v92[3], 0, 0x104uLL);
     }
     else
     {
-      v53 = 2LL;
-      v54 = DeviceExtension + 240;
-      v55 = &v94[3];
+      v51 = 2LL;
+      v52 = DeviceExtension + 240;
+      v53 = &v92[3];
       do
       {
-        *v55 = *v54;
-        v55[1] = v54[1];
-        v55[2] = v54[2];
-        v55[3] = v54[3];
-        v55[4] = v54[4];
-        v55[5] = v54[5];
-        v55[6] = v54[6];
-        v55 += 8;
-        v56 = v54[7];
-        v54 += 8;
-        *(v55 - 1) = v56;
-        --v53;
+        *v53 = *v52;
+        v53[1] = v52[1];
+        v53[2] = v52[2];
+        v53[3] = v52[3];
+        v53[4] = v52[4];
+        v53[5] = v52[5];
+        v53[6] = v52[6];
+        v53 += 8;
+        v54 = v52[7];
+        v52 += 8;
+        *(v53 - 1) = v54;
+        --v51;
       }
-      while ( v53 );
-      *(_DWORD *)v55 = *(_DWORD *)v54;
+      while ( v51 );
+      *(_DWORD *)v53 = *(_DWORD *)v52;
     }
-    HIDWORD(v94[35]) = 0;
-    v57 = DeviceExtension[52];
-    if ( v57 == 1 || v57 == 2 )
+    HIDWORD(v92[35]) = 0;
+    v55 = DeviceExtension[52];
+    if ( v55 == 1 || v55 == 2 )
     {
       IsProxyDevice = PciDeviceRequirementsToBridgeRequirements(
                         (__int64)DeviceExtension,
                         (_IO_RESOURCE_DESCRIPTOR *)(DeviceExtension + 760),
-                        (__int64)v95);
+                        (__int64)v93);
       if ( IsProxyDevice < 0 )
       {
         v12 = 113;
@@ -806,33 +804,33 @@ LABEL_94:
         v14 = "Failed to probe bridge requirements";
         goto LABEL_186;
       }
-      v58 = HIDWORD(v94[35]);
-      if ( v95[64] )
+      v56 = HIDWORD(v92[35]);
+      if ( v93[64] )
       {
-        v58 = HIDWORD(v94[35]) | 1;
-        HIDWORD(v94[35]) |= 1u;
+        v56 = HIDWORD(v92[35]) | 1;
+        HIDWORD(v92[35]) |= 1u;
       }
-      if ( v95[0] )
+      if ( v93[0] )
       {
-        v58 |= 2u;
-        HIDWORD(v94[35]) = v58;
+        v56 |= 2u;
+        HIDWORD(v92[35]) = v56;
       }
-      if ( v95[32] )
+      if ( v93[32] )
       {
-        HIDWORD(v94[35]) = v58 | 4;
+        HIDWORD(v92[35]) = v56 | 4;
       }
     }
-    IsProxyDevice = PciSaveSlotInformation((__int64)DeviceExtension, (wchar_t *)L"BiosConfig", 0x16u, 1, 0x120u, v94);
+    IsProxyDevice = PciSaveSlotInformation((__int64)DeviceExtension, (wchar_t *)L"BiosConfig", 0x16u, 1, 0x120u, v92);
     if ( IsProxyDevice < 0 )
     {
       v12 = -126;
       v13 = L"Failed to save device configurations in registry";
       v14 = "Failed to save device configurations in registry";
 LABEL_186:
-      v70 = v13;
-      RtlStringCbPrintfA(v96, 0x100uLL, "%s", v14);
-      RtlStringCbPrintfW(v97, 0x200uLL, L"%s", v70);
-      v6 = v84;
+      v68 = v13;
+      RtlStringCbPrintfA(v94, 0x100uLL, "%s", v14);
+      RtlStringCbPrintfW(v95, 0x200uLL, L"%s", v68);
+      v6 = v82;
       if ( IsProxyDevice < 0 )
       {
 LABEL_187:
@@ -840,16 +838,16 @@ LABEL_187:
         {
           WPP_RECORDER_SF_DDDDds(
             *(PVOID *)(v6 + 1248),
-            (__int64)v96,
-            v22,
-            v23,
+            (__int64)v94,
+            v20,
+            v21,
             DeviceCharacteristics[0],
             *(_DWORD *)(v6 + 324),
             a2 & 0x1F,
             (unsigned __int8)a2 >> 5,
             IsProxyDevice,
             v12,
-            v96);
+            v94);
         }
         if ( DeviceExtension )
         {
@@ -860,26 +858,26 @@ LABEL_187:
             (int *)DeviceExtension,
             (const wchar_t *)L"Device enumeration failed with status 0x%x: %ws",
             *(_QWORD *)DeviceCharacteristics,
-            v97);
+            v95);
 LABEL_194:
-          v59 = (char *)*((_QWORD *)DeviceExtension + 27);
-          if ( v59 )
+          v57 = (char *)*((_QWORD *)DeviceExtension + 27);
+          if ( v57 )
           {
-            ExpressDestroyPort(v59);
+            ExpressDestroyPort(v57);
           }
-          v60 = (_QWORD *)*((_QWORD *)DeviceExtension + 26);
-          if ( v60 )
+          v58 = (_QWORD *)*((_QWORD *)DeviceExtension + 26);
+          if ( v58 )
           {
-            ExpressDestroyCompatibilityPort(v60);
+            ExpressDestroyCompatibilityPort(v58);
           }
-          if ( v69 )
+          if ( v67 )
           {
             PciBus_PowerDereference(v6, 9);
           }
-          v61 = (_EX_TIMER *)*((_QWORD *)DeviceExtension + 174);
-          if ( v61 )
+          v59 = (_EX_TIMER *)*((_QWORD *)DeviceExtension + 174);
+          if ( v59 )
           {
-            ExDeleteTimer(v61, 0, 0, 0LL);
+            ExDeleteTimer(v59, 0, 0, 0LL);
           }
           if ( *((_QWORD *)DeviceExtension + 9) )
           {
@@ -887,7 +885,7 @@ LABEL_194:
           }
           goto LABEL_204;
         }
-        LODWORD(v66) = IsProxyDevice;
+        LODWORD(v64) = IsProxyDevice;
         LODWORD(DeviceObject) = (unsigned __int8)a2 >> 5;
         *(_DWORD *)Exclusive = a2 & 0x1F;
         DeviceCharacteristics[0] = *(_DWORD *)(v6 + 324);
@@ -899,12 +897,12 @@ LABEL_194:
           *(_QWORD *)DeviceCharacteristics,
           *(_QWORD *)Exclusive,
           DeviceObject,
-          v66,
-          v97);
+          v64,
+          v95);
 LABEL_204:
-        if ( v73 )
+        if ( v71 )
         {
-          IoDeleteDevice(v73);
+          IoDeleteDevice(v71);
         }
         if ( IoWorkItem )
         {
@@ -915,7 +913,7 @@ LABEL_204:
           IoFreeWorkItem(WorkItem);
         }
         ExFreePoolWithTag(P, 'BicP');
-        *v86 = 0LL;
+        *v84 = 0LL;
         return (unsigned int)IsProxyDevice;
       }
 LABEL_193:
@@ -926,10 +924,10 @@ LABEL_193:
       goto LABEL_204;
     }
   }
-  v62 = DeviceExtension[45];
-  if ( v62 )
+  v60 = DeviceExtension[45];
+  if ( v60 )
   {
-    if ( v62 != 3 || DeviceExtension[46] )
+    if ( v60 != 3 || DeviceExtension[46] )
     {
       goto LABEL_217;
     }
@@ -953,11 +951,11 @@ LABEL_217:
   PciD3ColdAuxPowerAndTimingDeviceInfoInit((__int64)DeviceExtension);
   PciBus_PowerReference(v6, 0);
   PciBus_PowerReference(v6, 4);
-  v73->Flags &= ~0x80u;
+  v71->Flags &= ~0x80u;
   PciDebugDevicePowerCallbackRegister((__int64)DeviceExtension);
-  *v86 = DeviceExtension;
+  *v84 = DeviceExtension;
   PciBus_PowerDereference(v6, 9);
   ExFreePoolWithTag(P, 'BicP');
-  PciEtwLogStateInit((__int64)DeviceExtension);
+  PciEtwLogStateInit((int *)DeviceExtension);
   return 0LL;
 }

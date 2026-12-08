@@ -18,7 +18,7 @@ _DWORD *__fastcall MiComputeIdealFirstSubsection(struct _FILE_OBJECT *a1)
   int v6; // eax
   __int64 v7; // rdx
 
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   result = ExAllocatePoolMm(64LL, 40LL, 843475277LL, CurrentProcessorColor | 0x80000000);
   v4 = result;
   if ( result )

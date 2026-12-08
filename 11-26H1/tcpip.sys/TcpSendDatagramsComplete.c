@@ -26,11 +26,10 @@ __int64 __fastcall TcpSendDatagramsComplete(_QWORD *a1, __int64 a2, unsigned __i
   __int64 v18; // r8
   __int64 v19; // rdx
   __int64 v20; // r8
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  __int64 v23; // rax
-  __int64 v24; // [rsp+28h] [rbp-60h]
-  GUID v25; // [rsp+30h] [rbp-58h] BYREF
+  __int64 v21; // rcx
+  __int64 v22; // rax
+  __int64 v23; // [rsp+28h] [rbp-60h]
+  GUID v24; // [rsp+30h] [rbp-58h] BYREF
 
   do
   {
@@ -42,19 +41,19 @@ __int64 __fastcall TcpSendDatagramsComplete(_QWORD *a1, __int64 a2, unsigned __i
     {
       if ( dword_14022C424 )
       {
-        v25 = 0LL;
+        v24 = 0LL;
         if ( unk_140236822 < 0 )
         {
-          v23 = v5[2];
-          *(_QWORD *)&v25.Data1 = v6;
-          LODWORD(v24) = v7;
+          v22 = v5[2];
+          *(_QWORD *)&v24.Data1 = v6;
+          LODWORD(v23) = v7;
           McTemplateK0ppq_EtwWriteTransfer(
             MICROSOFT_TCPIP_PROVIDER_Context,
             &TCP_SEND_COMPLETION_FAILURE,
-            &v25,
-            *(_QWORD *)(v23 + *(unsigned __int16 *)(v23 + 10) + 16),
+            &v24,
+            *(_QWORD *)(v22 + *(unsigned __int16 *)(v22 + 10) + 16),
             v6,
-            v24);
+            v23);
         }
       }
     }
@@ -78,7 +77,7 @@ LABEL_15:
             NetioNcmFastActiveReferenceRequest(11LL, v19, v20);
             *(_WORD *)(v16 + 804) &= ~0x40u;
             KeReleaseSpinLock((PKSPIN_LOCK)v16, v17);
-            TcpDereferenceTcb(v16, v21);
+            TcpDereferenceTcb(v16);
             goto LABEL_3;
           }
         }
@@ -98,9 +97,9 @@ LABEL_3:
     v10 = v9 - *(_DWORD *)(v8 + 80);
     while ( v10 )
     {
-      v22 = *(_QWORD *)(v8 + 32);
-      *(_QWORD *)(v8 + 32) = *(_QWORD *)v22;
-      v10 -= *(_DWORD *)(v22 + 40);
+      v21 = *(_QWORD *)(v8 + 32);
+      *(_QWORD *)(v8 + 32) = *(_QWORD *)v21;
+      v10 -= *(_DWORD *)(v21 + 40);
       NetioFreeMdl();
     }
     v11 = *(_QWORD *)(v8 + 32);

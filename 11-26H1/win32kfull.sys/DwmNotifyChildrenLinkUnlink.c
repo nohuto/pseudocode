@@ -17,195 +17,191 @@ __int64 __fastcall DwmNotifyChildrenLinkUnlink(const struct tagDESKTOP *a1, int 
   int v4; // r12d
   struct tagBWL *v5; // rax
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  struct tagBWL *v9; // r13
+  struct tagBWL *v7; // r13
   _QWORD *i; // r14
-  __int64 v11; // rbx
-  void *v12; // rax
-  __int64 v13; // rax
-  __int64 v14; // rcx
-  __int64 v15; // rsi
-  __int64 *v16; // rax
-  __int64 v17; // r12
-  __int64 v18; // rdi
-  __int64 v19; // rbx
-  void *v20; // rax
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  _QWORD *v23; // rdi
-  __int64 v24; // rdx
-  __int64 *v25; // rcx
-  __int64 v26; // rdi
-  __int64 v27; // rbx
-  void *v28; // rax
-  struct tagWND *v29; // rcx
-  __int64 *v31; // rdx
-  __int64 v32; // rdi
-  int v33; // esi
-  __int64 *v34; // rcx
-  __int64 v35; // rbx
-  void *v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 *v39; // rbx
-  _QWORD *v40; // rdi
-  __int64 v41; // rbx
-  void *v42; // rax
-  struct tagBWL *v43; // rax
-  __int64 v44; // rdx
-  __int64 v45; // r8
-  __int64 v46; // r9
-  struct tagBWL *v47; // r15
+  __int64 v9; // rbx
+  void *v10; // rax
+  __int64 v11; // rax
+  __int64 v12; // rcx
+  __int64 v13; // rsi
+  __int64 *v14; // rax
+  __int64 v15; // r12
+  __int64 v16; // rdi
+  __int64 v17; // rbx
+  void *v18; // rax
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  _QWORD *v21; // rdi
+  __int64 v22; // rdx
+  __int64 *v23; // rcx
+  __int64 v24; // rdi
+  __int64 v25; // rbx
+  void *v26; // rax
+  struct tagWND *v27; // rcx
+  __int64 *v29; // rdx
+  __int64 v30; // rdi
+  int v31; // esi
+  __int64 *v32; // rcx
+  __int64 v33; // rbx
+  void *v34; // rax
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  __int64 *v37; // rbx
+  _QWORD *v38; // rdi
+  __int64 v39; // rbx
+  void *v40; // rax
+  struct tagBWL *v41; // rax
+  __int64 v42; // rdx
+  struct tagBWL *v43; // r15
   _QWORD *j; // r14
-  __int64 v49; // rbx
-  void *v50; // rax
-  __int64 v51; // rax
-  __int64 v52; // rcx
-  __int64 v53; // rsi
-  int v54; // r13d
-  __int64 *v55; // rax
-  __int64 v56; // r12
-  __int64 v57; // rdi
-  __int64 v58; // rbx
-  void *v59; // rax
-  __int64 v60; // rdx
-  __int64 v61; // rcx
-  _QWORD *v62; // rdi
-  __int64 v63; // rdi
-  __int64 v64; // rbx
-  void *v65; // rax
-  __int64 v66; // rdi
-  __int64 v67; // rbx
-  void *v68; // rax
-  int v69; // [rsp+70h] [rbp+8h]
+  __int64 v45; // rbx
+  void *v46; // rax
+  __int64 v47; // rax
+  __int64 v48; // rcx
+  __int64 v49; // rsi
+  int v50; // r13d
+  __int64 *v51; // rax
+  __int64 v52; // r12
+  __int64 v53; // rdi
+  __int64 v54; // rbx
+  void *v55; // rax
+  __int64 v56; // rdx
+  __int64 v57; // rcx
+  _QWORD *v58; // rdi
+  __int64 v59; // rdi
+  __int64 v60; // rbx
+  void *v61; // rax
+  __int64 v62; // rdi
+  __int64 v63; // rbx
+  void *v64; // rax
+  int v65; // [rsp+70h] [rbp+8h]
 
   v3 = 1;
   v4 = a2;
-  v5 = BuildHwndList(*(struct tagWND **)(*(_QWORD *)(*((_QWORD *)a1 + 1) + 24LL) + 112LL), 3LL, 0LL, 1LL);
-  v9 = v5;
+  v5 = BuildHwndList(*(struct tagWND **)(*(_QWORD *)(*((_QWORD *)a1 + 1) + 24LL) + 112LL), 3LL, 0LL, 1);
+  v7 = v5;
   if ( !v5 )
   {
     return 0;
   }
   for ( i = (_QWORD *)((char *)v5 + 32); *i != 1LL; ++i )
   {
-    v13 = HMValidateHandleNoSecure(*i, 1);
-    v15 = v13;
-    if ( v13 )
+    v11 = HMValidateHandleNoSecure(*i, 1);
+    v13 = v11;
+    if ( v11 )
     {
       if ( v4 )
       {
-        v69 = *(_DWORD *)(*(_QWORD *)(v13 + 40) + 236LL);
-        v16 = *(__int64 **)(v13 + 96);
-        if ( v16 )
+        v65 = *(_DWORD *)(*(_QWORD *)(v11 + 40) + 236LL);
+        v14 = *(__int64 **)(v11 + 96);
+        if ( v14 )
         {
-          v17 = *v16;
+          v15 = *v14;
         }
         else
         {
-          v17 = 0LL;
+          v15 = 0LL;
         }
-        v18 = *(_QWORD *)v15;
-        v19 = **(_QWORD **)(v15 + 104);
-        v20 = (void *)ReferenceDwmApiPort(v14, v6);
-        DwmAsyncChildLink(v20, v18, v19, v17, v69);
-        v23 = *(_QWORD **)(v15 + 120);
-        if ( v23 )
+        v16 = *(_QWORD *)v13;
+        v17 = **(_QWORD **)(v13 + 104);
+        v18 = (void *)ReferenceDwmApiPort(v12, v6);
+        DwmAsyncChildLink(v18, v16, v17, v15, v65);
+        v21 = *(_QWORD **)(v13 + 120);
+        if ( v21 )
         {
-          v23 = (_QWORD *)*v23;
+          v21 = (_QWORD *)*v21;
         }
-        v11 = *(_QWORD *)v15;
-        v12 = (void *)ReferenceDwmApiPort(v22, v21);
-        DwmAsyncOwnerChange(v12, v11, (__int64)v23);
+        v9 = *(_QWORD *)v13;
+        v10 = (void *)ReferenceDwmApiPort(v20, v19);
+        DwmAsyncOwnerChange(v10, v9, (__int64)v21);
         v4 = a2;
       }
       else
       {
-        v63 = *(_QWORD *)v13;
-        v64 = **(_QWORD **)(v13 + 104);
-        v65 = (void *)ReferenceDwmApiPort(v14, v6);
-        DwmAsyncChildUnlink(v65, v63, v64);
+        v59 = *(_QWORD *)v11;
+        v60 = **(_QWORD **)(v11 + 104);
+        v61 = (void *)ReferenceDwmApiPort(v12, v6);
+        DwmAsyncChildUnlink(v61, v59, v60);
       }
     }
   }
-  FreeHwndList(v9, v6, v7, v8);
+  FreeHwndList(v7, v6);
   if ( v4 )
   {
-    v31 = (__int64 *)*((_QWORD *)a1 + 14);
-    v32 = *v31;
-    v33 = *(_DWORD *)(v31[5] + 236);
-    v34 = *(__int64 **)(*((_QWORD *)a1 + 1) + 24LL);
-    v35 = *v34;
-    v36 = (void *)ReferenceDwmApiPort(v34, v31);
-    DwmAsyncChildLink(v36, v32, v35, 1LL, v33);
-    v39 = (__int64 *)*((_QWORD *)a1 + 14);
-    v40 = (_QWORD *)v39[15];
-    if ( v40 )
+    v29 = (__int64 *)*((_QWORD *)a1 + 14);
+    v30 = *v29;
+    v31 = *(_DWORD *)(v29[5] + 236);
+    v32 = *(__int64 **)(*((_QWORD *)a1 + 1) + 24LL);
+    v33 = *v32;
+    v34 = (void *)ReferenceDwmApiPort(v32, v29);
+    DwmAsyncChildLink(v34, v30, v33, 1LL, v31);
+    v37 = (__int64 *)*((_QWORD *)a1 + 14);
+    v38 = (_QWORD *)v37[15];
+    if ( v38 )
     {
-      v40 = (_QWORD *)*v40;
+      v38 = (_QWORD *)*v38;
     }
-    v41 = *v39;
-    v42 = (void *)ReferenceDwmApiPort(v38, v37);
-    DwmAsyncOwnerChange(v42, v41, (__int64)v40);
+    v39 = *v37;
+    v40 = (void *)ReferenceDwmApiPort(v36, v35);
+    DwmAsyncOwnerChange(v40, v39, (__int64)v38);
   }
   else
   {
-    v25 = *(__int64 **)(*((_QWORD *)a1 + 1) + 24LL);
-    v26 = *v25;
-    v27 = **((_QWORD **)a1 + 14);
-    v28 = (void *)ReferenceDwmApiPort(v25, v24);
-    DwmAsyncChildUnlink(v28, v27, v26);
+    v23 = *(__int64 **)(*((_QWORD *)a1 + 1) + 24LL);
+    v24 = *v23;
+    v25 = **((_QWORD **)a1 + 14);
+    v26 = (void *)ReferenceDwmApiPort(v23, v22);
+    DwmAsyncChildUnlink(v26, v25, v24);
   }
-  v29 = *(struct tagWND **)(*((_QWORD *)a1 + 14) + 112LL);
-  if ( v29 )
+  v27 = *(struct tagWND **)(*((_QWORD *)a1 + 14) + 112LL);
+  if ( v27 )
   {
-    v43 = BuildHwndList(v29, 3LL, 0LL, 1LL);
-    v47 = v43;
-    if ( v43 )
+    v41 = BuildHwndList(v27, 3LL, 0LL, 1);
+    v43 = v41;
+    if ( v41 )
     {
-      for ( j = (_QWORD *)((char *)v43 + 32); *j != 1LL; ++j )
+      for ( j = (_QWORD *)((char *)v41 + 32); *j != 1LL; ++j )
       {
-        v51 = HMValidateHandleNoSecure(*j, 1);
-        v53 = v51;
-        if ( v51 )
+        v47 = HMValidateHandleNoSecure(*j, 1);
+        v49 = v47;
+        if ( v47 )
         {
           if ( v4 )
           {
-            v54 = *(_DWORD *)(*(_QWORD *)(v51 + 40) + 236LL);
-            v55 = *(__int64 **)(v51 + 96);
-            if ( v55 )
+            v50 = *(_DWORD *)(*(_QWORD *)(v47 + 40) + 236LL);
+            v51 = *(__int64 **)(v47 + 96);
+            if ( v51 )
             {
-              v56 = *v55;
+              v52 = *v51;
             }
             else
             {
-              v56 = 0LL;
+              v52 = 0LL;
             }
-            v57 = *(_QWORD *)v53;
-            v58 = **(_QWORD **)(v53 + 104);
-            v59 = (void *)ReferenceDwmApiPort(v52, v44);
-            DwmAsyncChildLink(v59, v57, v58, v56, v54);
-            v62 = *(_QWORD **)(v53 + 120);
-            if ( v62 )
+            v53 = *(_QWORD *)v49;
+            v54 = **(_QWORD **)(v49 + 104);
+            v55 = (void *)ReferenceDwmApiPort(v48, v42);
+            DwmAsyncChildLink(v55, v53, v54, v52, v50);
+            v58 = *(_QWORD **)(v49 + 120);
+            if ( v58 )
             {
-              v62 = (_QWORD *)*v62;
+              v58 = (_QWORD *)*v58;
             }
-            v49 = *(_QWORD *)v53;
-            v50 = (void *)ReferenceDwmApiPort(v61, v60);
-            DwmAsyncOwnerChange(v50, v49, (__int64)v62);
+            v45 = *(_QWORD *)v49;
+            v46 = (void *)ReferenceDwmApiPort(v57, v56);
+            DwmAsyncOwnerChange(v46, v45, (__int64)v58);
             v4 = a2;
           }
           else
           {
-            v66 = *(_QWORD *)v51;
-            v67 = **(_QWORD **)(v51 + 104);
-            v68 = (void *)ReferenceDwmApiPort(v52, v44);
-            DwmAsyncChildUnlink(v68, v66, v67);
+            v62 = *(_QWORD *)v47;
+            v63 = **(_QWORD **)(v47 + 104);
+            v64 = (void *)ReferenceDwmApiPort(v48, v42);
+            DwmAsyncChildUnlink(v64, v62, v63);
           }
         }
       }
-      FreeHwndList(v47, v44, v45, v46);
+      FreeHwndList(v43, v42);
       return v3;
     }
     return 0;

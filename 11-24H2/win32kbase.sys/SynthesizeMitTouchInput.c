@@ -153,7 +153,7 @@ LABEL_12:
       v46 = (__int64)GreDeleteFastMutex;
       v30 = W32GetUserSessionState(v28, v29);
       v31 = HMValidateHandleNoSecure(*(_QWORD *)(v30 + 20512), 19);
-      InputTraceLogging::RIM::InjectInput(v31, 0LL, 1LL);
+      InputTraceLogging::RIM::InjectInput(v31, 0LL);
       v34 = W32GetUserSessionState(v33, v32);
       v35 = a1[2];
       v36 = a1[3];

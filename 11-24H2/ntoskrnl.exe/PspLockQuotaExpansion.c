@@ -28,7 +28,7 @@ char __fastcall PspLockQuotaExpansion(_DWORD *a1, _BYTE *a2)
     CurrentThread = KeGetCurrentThread();
     *a2 = 0;
     --CurrentThread->SpecialApcDisable;
-    v6 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)v4, 0LL);
     v8 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
     {

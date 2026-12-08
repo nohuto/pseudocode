@@ -22,32 +22,29 @@ __int64 *__fastcall Util::TryOpenFileMappingAsStreamForWindowAsync(
   volatile signed __int32 *v7; // rax
   _QWORD *v8; // rbx
   __int64 v9; // rdx
-  __int64 v10; // rdx
-  void *v11; // r8
-  __int64 v13; // [rsp+68h] [rbp+10h]
-  __int64 v14; // [rsp+78h] [rbp+20h] BYREF
+  void *v10; // r8
+  __int64 v12; // [rsp+68h] [rbp+10h]
+  __int64 v13; // [rsp+78h] [rbp+20h] BYREF
 
   v6 = operator new(544LL);
-  v13 = (__int64)(v6 + 14);
+  v12 = (__int64)(v6 + 14);
   v6[65] = a2;
   v7 = *a3;
   *a3 = 0LL;
-  *(_QWORD *)(v13 + 416) = v7;
-  *(_QWORD *)v13 = Util::TryOpenFileMappingAsStreamForWindowAsync__ResumeCoro_1;
-  *(_DWORD *)(v13 + 8) = 65538;
-  v8 = (_QWORD *)(v13 - 112);
-  memset_0((void *)(v13 - 112), 0, 0x70uLL);
-  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,void>(
-    v13 - 112,
-    v9);
+  *(_QWORD *)(v12 + 416) = v7;
+  *(_QWORD *)v12 = Util::TryOpenFileMappingAsStreamForWindowAsync__ResumeCoro_1;
+  *(_DWORD *)(v12 + 8) = 65538;
+  v8 = (_QWORD *)(v12 - 112);
+  memset_0((void *)(v12 - 112), 0, 0x70uLL);
+  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,void>(v12 - 112);
   *v8 = &std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStream>,__int64,winrt::hstring>::promise_type::`vftable';
   v8[13] = 0LL;
-  *a1 = v13 - 112 + 16;
+  *a1 = v12 - 112 + 16;
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a1);
-  v14 = 0LL;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v14);
-  *(_BYTE *)(v13 + 400) = 0;
-  Util::TryOpenFileMappingAsStreamForWindowAsync__ResumeCoro_1(v13, v10, v11);
+  v13 = 0LL;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
+  *(_BYTE *)(v12 + 400) = 0;
+  Util::TryOpenFileMappingAsStreamForWindowAsync__ResumeCoro_1(v12, v9, v10);
   winrt::handle_type<winrt::impl::hstring_traits>::close(a3);
   return a1;
 }

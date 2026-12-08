@@ -8,8 +8,8 @@
 
 enum FEATURE_ENABLED_STATE __fastcall wil::details::GetFeatureEnabledStateHelper(
         wil::details *this,
-        unsigned int a2,
-        __int64 a3,
+        __int64 a2,
+        enum FEATURE_CHANGE_TIME a3,
         int *a4)
 {
   UINT32 v4; // ecx
@@ -18,7 +18,7 @@ enum FEATURE_ENABLED_STATE __fastcall wil::details::GetFeatureEnabledStateHelper
   int v8; // [rsp+48h] [rbp+20h] BYREF
 
   v8 = 0;
-  if ( (unsigned int)wil_HasFeatureTestState((__int64)this, &v8, a3, a2) )
+  if ( (unsigned int)wil_HasFeatureTestState((__int64)this, &v8) )
   {
     *v5 = 0;
     return v8;

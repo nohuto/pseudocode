@@ -26,7 +26,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     && a2[1] == *(_DWORD *)&GUID_a2d5db46_2d5e_4f51_b7b2_5c713b7b9aa1.Data2
     && a2[2] == *(_DWORD *)GUID_a2d5db46_2d5e_4f51_b7b2_5c713b7b9aa1.Data4
     && a2[3] == *(_DWORD *)&GUID_a2d5db46_2d5e_4f51_b7b2_5c713b7b9aa1.Data4[4]
-    || InlineIsEqualGUID(a2, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2, a3, a1)
+    || InlineIsEqualGUID(a2, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2)
     || InlineIsEqualGUID(v5, &GUID_f9b8d4b3_64da_447c_b1ba_68861510eed6) )
   {
     *a3 = (void *)v4;

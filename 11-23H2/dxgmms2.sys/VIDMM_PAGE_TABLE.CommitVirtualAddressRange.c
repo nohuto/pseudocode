@@ -159,7 +159,7 @@ __int64 __fastcall VIDMM_PAGE_TABLE::CommitVirtualAddressRange(
   if ( (unsigned __int64)v14 <= v12 )
   {
     WdLogSingleEntry1(1LL, 5057LL);
-    DxgkLogInternalTriageEvent(v15, 0x40000LL, v16, (__int64)L"LastPageIndex <= FirstPageIndex", 5057LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v15, 0x40000LL, v16);
     return 3221225485LL;
   }
   v18 = *(unsigned int *)this;
@@ -337,15 +337,7 @@ LABEL_7:
           if ( (int)a9 < 0 )
           {
             WdLogSingleEntry1(1LL, 5189LL);
-            DxgkLogInternalTriageEvent(
-              v73,
-              0x40000LL,
-              v74,
-              (__int64)L"Failed to invalidate a page table",
-              5189LL,
-              0LL,
-              0LL,
-              0LL);
+            DxgkLogInternalTriageEvent(v73, 0x40000LL, v74);
             return (unsigned int)a9;
           }
           v72 = (struct _DXGK_UPDATEPAGETABLEFLAGS)2;
@@ -364,15 +356,7 @@ LABEL_7:
         if ( (int)a9 < 0 )
         {
           WdLogSingleEntry1(1LL, 5207LL);
-          DxgkLogInternalTriageEvent(
-            v75,
-            0x40000LL,
-            v76,
-            (__int64)L"Failed to update a page table during 64KB-4KB transition",
-            5207LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v75, 0x40000LL, v76);
           return (unsigned int)a9;
         }
         LOBYTE(v32) = a5;
@@ -407,15 +391,7 @@ LABEL_7:
       if ( (a5 & 0x80000000) != 0LL )
       {
         WdLogSingleEntry1(1LL, 5249LL);
-        DxgkLogInternalTriageEvent(
-          v80,
-          0x40000LL,
-          v81,
-          (__int64)L"Failed to invalidate a page table",
-          5249LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v80, 0x40000LL, v81);
         return (unsigned int)a5;
       }
       v79 = (unsigned __int8 *)a3 + 69;
@@ -435,15 +411,7 @@ LABEL_7:
       if ( updated < 0 )
       {
         WdLogSingleEntry1(1LL, 5266LL);
-        DxgkLogInternalTriageEvent(
-          v85,
-          0x40000LL,
-          v86,
-          (__int64)L"Failed to invalidate a page table",
-          5266LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v85, 0x40000LL, v86);
         return (unsigned int)updated;
       }
     }

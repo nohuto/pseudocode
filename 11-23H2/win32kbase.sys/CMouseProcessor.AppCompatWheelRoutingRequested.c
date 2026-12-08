@@ -14,20 +14,17 @@ bool __fastcall CMouseProcessor::AppCompatWheelRoutingRequested(CMouseProcessor 
   struct tagTHREADINFO *MouseWheelForegroundThread; // rax
   char v2; // bl
   __int64 v3; // rdi
-  __int64 v4; // rdx
   char HasThreadRequestedHittestMouseWheelRouting; // al
-  char v6; // dl
+  char v5; // dl
 
   MouseWheelForegroundThread = CMouseProcessor::GetMouseWheelForegroundThread();
   v2 = 0;
   v3 = (__int64)MouseWheelForegroundThread;
   if ( MouseWheelForegroundThread )
   {
-    LOBYTE(v4) = anonymous_namespace_::HasThreadRequestedFocusMouseWheelRouting((__int64)MouseWheelForegroundThread) != 0;
-    HasThreadRequestedHittestMouseWheelRouting = anonymous_namespace_::HasThreadRequestedHittestMouseWheelRouting(
-                                                   v3,
-                                                   v4);
-    if ( v6 )
+    anonymous_namespace_::HasThreadRequestedFocusMouseWheelRouting((__int64)MouseWheelForegroundThread);
+    HasThreadRequestedHittestMouseWheelRouting = anonymous_namespace_::HasThreadRequestedHittestMouseWheelRouting(v3);
+    if ( v5 )
     {
       if ( HasThreadRequestedHittestMouseWheelRouting )
       {

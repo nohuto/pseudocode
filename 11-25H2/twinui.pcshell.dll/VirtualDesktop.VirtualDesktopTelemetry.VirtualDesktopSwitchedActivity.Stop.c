@@ -35,44 +35,43 @@ void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSwitchedA
   int v18; // ecx
   int *v19; // rdi
   const struct _tlgProvider_t *v20; // rax
-  __int64 v21; // r8
-  __int64 v22; // r9
-  const struct _tlgProvider_t *v23; // rax
-  __int64 v24; // rdi
-  __int64 v25; // rcx
-  __int64 v26; // r9
-  int v27; // [rsp+20h] [rbp-130h]
-  int v28; // [rsp+D0h] [rbp-80h] BYREF
-  int v29; // [rsp+D4h] [rbp-7Ch] BYREF
-  int v30; // [rsp+D8h] [rbp-78h] BYREF
+  __int64 v21; // r9
+  const struct _tlgProvider_t *v22; // rax
+  __int64 v23; // rdi
+  __int64 v24; // rcx
+  __int64 v25; // r9
+  int v26; // [rsp+20h] [rbp-130h]
+  int v27; // [rsp+D0h] [rbp-80h] BYREF
+  int v28; // [rsp+D4h] [rbp-7Ch] BYREF
+  int v29; // [rsp+D8h] [rbp-78h] BYREF
   DWORD CurrentThreadId; // [rsp+DCh] [rbp-74h] BYREF
-  int v32; // [rsp+E0h] [rbp-70h] BYREF
-  int v33; // [rsp+E4h] [rbp-6Ch] BYREF
-  int v34; // [rsp+E8h] [rbp-68h] BYREF
-  __int64 v35; // [rsp+F0h] [rbp-60h] BYREF
-  int v36; // [rsp+F8h] [rbp-58h] BYREF
-  int v37; // [rsp+FCh] [rbp-54h] BYREF
-  int v38; // [rsp+100h] [rbp-50h] BYREF
-  int v39; // [rsp+104h] [rbp-4Ch] BYREF
-  __int64 v40; // [rsp+108h] [rbp-48h] BYREF
-  __int64 v41; // [rsp+110h] [rbp-40h] BYREF
-  __int64 v42; // [rsp+118h] [rbp-38h] BYREF
-  __int128 *v43; // [rsp+120h] [rbp-30h] BYREF
-  __int128 *v44; // [rsp+128h] [rbp-28h] BYREF
-  const WCHAR *v45; // [rsp+130h] [rbp-20h] BYREF
-  const wchar_t *v46; // [rsp+138h] [rbp-18h] BYREF
-  const WCHAR *v47; // [rsp+140h] [rbp-10h] BYREF
-  const wchar_t *v48; // [rsp+148h] [rbp-8h] BYREF
-  const wchar_t *v49; // [rsp+150h] [rbp+0h] BYREF
-  const WCHAR *v50; // [rsp+158h] [rbp+8h] BYREF
-  const wchar_t *v51; // [rsp+160h] [rbp+10h] BYREF
-  __int128 v52; // [rsp+168h] [rbp+18h] BYREF
-  __int128 v53; // [rsp+178h] [rbp+28h] BYREF
+  int v31; // [rsp+E0h] [rbp-70h] BYREF
+  int v32; // [rsp+E4h] [rbp-6Ch] BYREF
+  int v33; // [rsp+E8h] [rbp-68h] BYREF
+  __int64 v34; // [rsp+F0h] [rbp-60h] BYREF
+  int v35; // [rsp+F8h] [rbp-58h] BYREF
+  int v36; // [rsp+FCh] [rbp-54h] BYREF
+  int v37; // [rsp+100h] [rbp-50h] BYREF
+  int v38; // [rsp+104h] [rbp-4Ch] BYREF
+  __int64 v39; // [rsp+108h] [rbp-48h] BYREF
+  __int64 v40; // [rsp+110h] [rbp-40h] BYREF
+  __int64 v41; // [rsp+118h] [rbp-38h] BYREF
+  __int128 *v42; // [rsp+120h] [rbp-30h] BYREF
+  __int128 *v43; // [rsp+128h] [rbp-28h] BYREF
+  const WCHAR *v44; // [rsp+130h] [rbp-20h] BYREF
+  const wchar_t *v45; // [rsp+138h] [rbp-18h] BYREF
+  const WCHAR *v46; // [rsp+140h] [rbp-10h] BYREF
+  const wchar_t *v47; // [rsp+148h] [rbp-8h] BYREF
+  const wchar_t *v48; // [rsp+150h] [rbp+0h] BYREF
+  const WCHAR *v49; // [rsp+158h] [rbp+8h] BYREF
+  const wchar_t *v50; // [rsp+160h] [rbp+10h] BYREF
+  __int128 v51; // [rsp+168h] [rbp+18h] BYREF
+  __int128 v52; // [rsp+178h] [rbp+28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1B8h] [rbp+68h]
 
-  v53 = 0LL;
   v52 = 0LL;
-  v8 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), __int128 *))(*a2)[4])(a2, &v53);
+  v51 = 0LL;
+  v8 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), __int128 *))(*a2)[4])(a2, &v52);
   if ( v8 < 0 )
   {
     wil::details::in1diag3::FailFast_Hr(
@@ -80,9 +79,9 @@ void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSwitchedA
       78LL,
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\VirtualDesktopTelemetry.h",
       (const char *)(unsigned int)v8,
-      v27);
+      v26);
   }
-  v9 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *), __int128 *))(*a3)[4])(a3, &v52);
+  v9 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(__int64, GUID *, __int64 *), __int128 *))(*a3)[4])(a3, &v51);
   if ( v9 < 0 )
   {
     wil::details::in1diag3::FailFast_Hr(
@@ -90,13 +89,13 @@ void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSwitchedA
       79LL,
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\VirtualDesktopTelemetry.h",
       (const char *)(unsigned int)v9,
-      v27);
+      v26);
   }
-  v29 = 0;
   v28 = 0;
+  v27 = 0;
   v10 = *a3;
-  v35 = 0LL;
-  v11 = (*v10)((__int64)a3, &GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30, &v35);
+  v34 = 0LL;
+  v11 = (*v10)((__int64)a3, &GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30, &v34);
   if ( v11 < 0 )
   {
     wil::details::in1diag3::FailFast_Hr(
@@ -104,9 +103,9 @@ void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSwitchedA
       83LL,
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\VirtualDesktopTelemetry.h",
       (const char *)(unsigned int)v11,
-      v27);
+      v26);
   }
-  v12 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v35 + 56LL))(v35, &v28);
+  v12 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v34 + 56LL))(v34, &v27);
   if ( v12 < 0 )
   {
     wil::details::in1diag3::FailFast_Hr(
@@ -114,16 +113,16 @@ void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSwitchedA
       84LL,
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\VirtualDesktopTelemetry.h",
       (const char *)(unsigned int)v12,
-      v27);
+      v26);
   }
   v13 = **a2;
-  v14 = v35;
-  v35 = 0LL;
+  v14 = v34;
+  v34 = 0LL;
   if ( v14 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
   }
-  v15 = v13(a2, &GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30, &v35);
+  v15 = v13(a2, &GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30, &v34);
   if ( v15 < 0 )
   {
     wil::details::in1diag3::FailFast_Hr(
@@ -131,9 +130,9 @@ void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSwitchedA
       85LL,
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\VirtualDesktopTelemetry.h",
       (const char *)(unsigned int)v15,
-      v27);
+      v26);
   }
-  v16 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v35 + 56LL))(v35, &v29);
+  v16 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v34 + 56LL))(v34, &v28);
   if ( v16 < 0 )
   {
     wil::details::in1diag3::FailFast_Hr(
@@ -141,96 +140,96 @@ void __fastcall VirtualDesktop::VirtualDesktopTelemetry::VirtualDesktopSwitchedA
       86LL,
       (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\VirtualDesktopTelemetry.h",
       (const char *)(unsigned int)v16,
-      v27);
+      v26);
   }
   v17 = *(int **)(a1 + 272);
   v18 = v17[18];
   if ( v18 >= 0 || v18 != v17[22] || (v19 = v17 + 20, v17 == (int *)-80LL) )
   {
     wil::ActivityBase<TaskFlowDataEngineTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop(a1);
-    v23 = WindowManagementLogging::Provider();
-    v24 = (__int64)v23;
-    if ( *(_DWORD *)v23 > 5u && tlgKeywordOn((__int64)v23, 0x400000000000LL) )
+    v22 = WindowManagementLogging::Provider();
+    v23 = (__int64)v22;
+    if ( *(_DWORD *)v22 > 5u && tlgKeywordOn((__int64)v22, 0x400000000000LL) )
     {
-      v34 = v28;
-      v33 = v29;
-      v32 = a4;
-      v42 = (__int64)&v52;
-      v41 = (__int64)&v53;
+      v33 = v27;
+      v32 = v28;
+      v31 = a4;
+      v41 = (__int64)&v51;
+      v40 = (__int64)&v52;
       CurrentThreadId = GetCurrentThreadId();
-      v25 = *(_QWORD *)(a1 + 272);
-      v30 = *(_DWORD *)(v25 + 72);
-      v40 = 50331648LL;
+      v24 = *(_QWORD *)(a1 + 272);
+      v29 = *(_DWORD *)(v24 + 72);
+      v39 = 50331648LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v24,
+        v23,
         byte_180892B50,
-        (const GUID *)(v25 + 8),
-        v26,
-        (__int64)&v40,
-        (__int64)&v30,
+        (const GUID *)(v24 + 8),
+        v25,
+        (__int64)&v39,
+        (__int64)&v29,
         (__int64)&CurrentThreadId,
+        &v40,
         &v41,
-        &v42,
+        (__int64)&v31,
         (__int64)&v32,
-        (__int64)&v33,
-        (__int64)&v34);
+        (__int64)&v33);
     }
   }
   else
   {
     wil::ActivityBase<TaskFlowDataEngineTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop(a1);
     v20 = WindowManagementLogging::Provider();
-    if ( *(_DWORD *)v20 > 5u && tlgKeywordOn((__int64)v20, 0x400000000000LL, v21, v20) )
+    if ( *(_DWORD *)v20 > 5u && tlgKeywordOn((__int64)v20, 0x400000000000LL) )
     {
+      v35 = v27;
       v36 = v28;
-      v37 = v29;
-      v38 = a4;
+      v37 = a4;
+      v42 = &v51;
       v43 = &v52;
-      v44 = &v53;
-      v45 = (const WCHAR *)*((_QWORD *)v19 + 15);
-      v46 = (const wchar_t *)*((_QWORD *)v19 + 14);
-      v39 = v19[26];
-      v47 = (const WCHAR *)*((_QWORD *)v19 + 12);
-      v48 = (const wchar_t *)*((_QWORD *)v19 + 11);
-      v30 = v19[20];
-      v49 = (const wchar_t *)*((_QWORD *)v19 + 9);
+      v44 = (const WCHAR *)*((_QWORD *)v19 + 15);
+      v45 = (const wchar_t *)*((_QWORD *)v19 + 14);
+      v38 = v19[26];
+      v46 = (const WCHAR *)*((_QWORD *)v19 + 12);
+      v47 = (const wchar_t *)*((_QWORD *)v19 + 11);
+      v29 = v19[20];
+      v48 = (const wchar_t *)*((_QWORD *)v19 + 9);
       CurrentThreadId = v19[8];
-      v50 = (const WCHAR *)*((_QWORD *)v19 + 3);
-      v32 = *v19;
-      v51 = (const wchar_t *)*((_QWORD *)v19 + 16);
-      v33 = v19[16];
-      v40 = *((_QWORD *)v19 + 7);
-      v34 = v19[2];
-      v41 = 0x1000000LL;
-      v42 = 50331648LL;
+      v49 = (const WCHAR *)*((_QWORD *)v19 + 3);
+      v31 = *v19;
+      v50 = (const wchar_t *)*((_QWORD *)v19 + 16);
+      v32 = v19[16];
+      v39 = *((_QWORD *)v19 + 7);
+      v33 = v19[2];
+      v40 = 0x1000000LL;
+      v41 = 50331648LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByRef<16>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v22,
+        v21,
         byte_1808929C8,
         (const GUID *)(*(_QWORD *)(a1 + 272) + 8LL),
-        v22,
-        (__int64)&v42,
+        v21,
         (__int64)&v41,
-        (__int64)&v34,
-        (const wchar_t **)&v40,
+        (__int64)&v40,
         (__int64)&v33,
-        &v51,
+        (const wchar_t **)&v39,
         (__int64)&v32,
         &v50,
-        (__int64)&CurrentThreadId,
+        (__int64)&v31,
         &v49,
-        (__int64)&v30,
+        (__int64)&CurrentThreadId,
         &v48,
+        (__int64)&v29,
         &v47,
-        (__int64)&v39,
         &v46,
-        &v45,
-        (__int64 *)&v44,
-        (__int64 *)&v43,
         (__int64)&v38,
+        &v45,
+        &v44,
+        (__int64 *)&v43,
+        (__int64 *)&v42,
         (__int64)&v37,
-        (__int64)&v36);
+        (__int64)&v36,
+        (__int64)&v35);
     }
   }
   wil::ActivityBase<TaskbarLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread(a1);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v35);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v34);
 }

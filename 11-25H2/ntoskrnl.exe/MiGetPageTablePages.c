@@ -14,7 +14,7 @@
  *     MiSufficientAvailablePages
  */
 
-__int64 __fastcall MiGetPageTablePages(__int64 a1, unsigned __int64 a2, unsigned int a3, __int64 a4)
+__int64 __fastcall MiGetPageTablePages(__int64 a1, unsigned __int64 a2, __int16 a3, __int64 a4)
 {
   __int16 v5; // r9
   __int64 v8; // rbp
@@ -28,9 +28,7 @@ __int64 __fastcall MiGetPageTablePages(__int64 a1, unsigned __int64 a2, unsigned
   bool v16; // zf
   int v18; // ebx
   int v19; // [rsp+70h] [rbp+8h]
-  __int16 v20; // [rsp+80h] [rbp+18h]
 
-  v20 = a3;
   v5 = a3;
   *(_OWORD *)a4 = 0LL;
   *(_QWORD *)(a4 + 16) = 0LL;
@@ -41,12 +39,12 @@ __int64 __fastcall MiGetPageTablePages(__int64 a1, unsigned __int64 a2, unsigned
   }
   else
   {
-    if ( !(unsigned int)MiObtainSystemCharges(*(ULONG **)(a1 + 96), a2, *(_DWORD *)(a1 + 120), a3) )
+    if ( !(unsigned int)MiObtainSystemCharges(*(ULONG **)(a1 + 96), a2, *(_DWORD *)(a1 + 120)) )
     {
       return 3221225773LL;
     }
     *(_QWORD *)(a1 + 104) += a2;
-    v5 = v20;
+    v5 = a3;
     v19 = 1;
   }
   v9 = ((*(_DWORD *)(a1 + 128) & 0x400) != 0) + 12;
@@ -101,7 +99,7 @@ LABEL_12:
       *(_QWORD *)(a4 + 8) = v15;
     }
     ++*(_QWORD *)(a4 + 16);
-    v5 = v20;
+    v5 = a3;
   }
   SlabPage = MiGetPage(v8, v13, v10);
   if ( SlabPage != -1 )

@@ -29,7 +29,7 @@ void __fastcall PopPropogateCoolingChangeV2(__int64 a1, char a2)
   CurrentThread = KeGetCurrentThread();
   v3 = a1 + 48;
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire(a1 + 48, 0LL, 1LL);
+  v6 = KeAbPreAcquire(a1 + 48, 0LL);
   if ( !_interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
     if ( v6 )

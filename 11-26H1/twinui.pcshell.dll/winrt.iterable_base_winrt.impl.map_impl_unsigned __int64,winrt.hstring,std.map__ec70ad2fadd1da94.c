@@ -19,8 +19,7 @@ __int64 __fastcall winrt::iterable_base<winrt::impl::map_impl<unsigned __int64,w
   __int64 *v6; // rbx
   unsigned __int64 v7; // r14
   __int64 *v8; // rax
-  __int64 v9; // rdx
-  unsigned __int64 v11; // [rsp+40h] [rbp+8h] BYREF
+  unsigned __int64 v10; // [rsp+40h] [rbp+8h] BYREF
 
   winrt::impl::collection_version::iterator_type::check_version(
     (winrt::impl::collection_version::iterator_type *)(a1 + 3),
@@ -39,13 +38,11 @@ __int64 __fastcall winrt::iterable_base<winrt::impl::map_impl<unsigned __int64,w
       }
       v8 = (__int64 *)winrt::iterable_base<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned __int64,winrt::hstring>,winrt::impl::collection_version>::iterator::current_value_withlock(
                         (__int64)a1,
-                        &v11);
+                        &v10);
       winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v6, v8);
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
       ++v6;
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-        a1 + 5,
-        v9);
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(a1 + 5);
     }
     while ( (unsigned __int64)v6 < v7 );
   }

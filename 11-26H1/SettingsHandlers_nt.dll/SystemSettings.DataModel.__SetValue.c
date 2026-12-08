@@ -24,9 +24,8 @@ __int64 __fastcall SystemSettings::DataModel::__SetValue(unsigned __int8 a1, con
   __int64 v10; // rdx
   __int64 v11; // rcx
   __int64 *v12; // rax
-  __int64 v13; // r8
-  __int64 v14; // rcx
-  KeyboardSettingsTelemetry *v15; // rcx
+  __int64 v13; // rcx
+  KeyboardSettingsTelemetry *v14; // rcx
   HKEY hKey[3]; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
   int Data; // [rsp+68h] [rbp+20h] BYREF
@@ -61,12 +60,12 @@ LABEL_5:
   v12 = wil::details::static_lazy<KeyboardSettingsTelemetry>::get(
           v11,
           (void (__cdecl *)())_lambda_a2a32400a10dc37f726a99b9d0b97a08_::_lambda_invoker_cdecl_);
-  if ( wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v12, 0, v13) )
+  if ( wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v12, 0) )
   {
     wil::details::static_lazy<KeyboardSettingsTelemetry>::get(
-      v14,
+      v13,
       (void (__cdecl *)())_lambda_a2a32400a10dc37f726a99b9d0b97a08_::_lambda_invoker_cdecl_);
-    KeyboardSettingsTelemetry::SettingChanged_(v15, a2, v3);
+    KeyboardSettingsTelemetry::SettingChanged_(v14, a2, v3);
   }
   SendNotifyMessageW(HWND_BROADCAST, 0x1Au, 0LL, (LPARAM)L"touch keyboard");
   v9 = 0;

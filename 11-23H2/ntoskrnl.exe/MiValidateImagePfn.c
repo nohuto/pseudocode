@@ -110,7 +110,7 @@ LABEL_5:
   *(_QWORD *)v13 = ValidPte;
   if ( v16 )
   {
-    MiWritePteShadow(v13, ValidPte);
+    MiWritePteShadow(v13);
   }
   v17 = 0LL;
   v18 = a8 | 2;

@@ -21,13 +21,11 @@ void NdisMIdleNotificationConfirm(NDIS_HANDLE MiniportAdapterHandle, NDIS_DEVICE
   __int64 v2; // rsi
   KIRQL v5; // di
   int v6; // eax
-  unsigned int v7; // eax
-  unsigned int v8; // edi
-  unsigned int v9; // eax
-  unsigned int v10; // edi
-  KIRQL v11; // al
-  KIRQL v12; // di
-  char v13[8]; // [rsp+28h] [rbp-30h]
+  int v7; // edi
+  int v8; // edi
+  KIRQL v9; // al
+  KIRQL v10; // di
+  char v11[8]; // [rsp+28h] [rbp-30h]
 
   v2 = *((_QWORD *)MiniportAdapterHandle + 556);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -59,55 +57,53 @@ void NdisMIdleNotificationConfirm(NDIS_HANDLE MiniportAdapterHandle, NDIS_DEVICE
     v7 = ndisRequestWaitWake(
            (struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle,
            (PREQUEST_POWER_COMPLETE)ndisIdleWaitWakeCallback);
-    v8 = v7;
     if ( v7 != 259 )
     {
-      NdisUnexpectedSsError((struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle, 1LL, v7);
+      NdisUnexpectedSsError((struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle, 1);
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        *(_DWORD *)v13 = v8;
+        *(_DWORD *)v11 = v7;
         WPP_RECORDER_SF_dq(
           WPP_GLOBAL_Control->AutoLogContext,
           2u,
           0xFu,
           0x10u,
           (LPGUID)&WPP_ead5d620792839d6c769c6a7d1e21f76_Traceguids,
-          *(_QWORD *)v13,
+          *(_QWORD *)v11,
           MiniportAdapterHandle);
       }
     }
     *(_DWORD *)(v2 + 696) = IdlePowerState;
-    v9 = ndisRequestDeviceLowPower(
+    v8 = ndisRequestDeviceLowPower(
            (struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle,
            (POWER_STATE)IdlePowerState,
            (PREQUEST_POWER_COMPLETE)ndisPowerSuspendRequestComplete,
            MiniportAdapterHandle,
            NdisMEventDx_SSIdle);
-    v10 = v9;
-    if ( v9 == 259 )
+    if ( v8 == 259 )
     {
       ndisWaitForKernelObject((void *)(v2 + 176));
     }
     else
     {
-      NdisUnexpectedSsError((struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle, 2LL, v9);
+      NdisUnexpectedSsError((struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle, 2);
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        *(_DWORD *)v13 = v10;
+        *(_DWORD *)v11 = v8;
         WPP_RECORDER_SF_dq(
           WPP_GLOBAL_Control->AutoLogContext,
           2u,
           0xFu,
           0x11u,
           (LPGUID)&WPP_ead5d620792839d6c769c6a7d1e21f76_Traceguids,
-          *(_QWORD *)v13,
+          *(_QWORD *)v11,
           MiniportAdapterHandle);
       }
-      v11 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v2);
+      v9 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v2);
       *(_DWORD *)(v2 + 504) &= ~8u;
-      v12 = v11;
+      v10 = v9;
       KeSetEvent((PRKEVENT)(v2 + 176), 0, 0);
-      KeReleaseSpinLock((PKSPIN_LOCK)v2, v12);
+      KeReleaseSpinLock((PKSPIN_LOCK)v2, v10);
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {

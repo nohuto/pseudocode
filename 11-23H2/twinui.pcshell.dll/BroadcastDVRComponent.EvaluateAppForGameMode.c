@@ -150,7 +150,7 @@ void __fastcall BroadcastDVRComponent::EvaluateAppForGameMode(HSTRING **this, st
             (Windows::Internal::String *)this[44],
             (Windows::Internal::String *)this[45],
             this[45] - this[44],
-            0LL);
+            0);
           std::vector<Windows::Internal::String>::_Tidy((__int64)&v35);
           std::vector<std::pair<unsigned long,Windows::Internal::String>>::_Tidy((__int64)&v33);
         }

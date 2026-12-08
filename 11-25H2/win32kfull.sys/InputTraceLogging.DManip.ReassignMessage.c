@@ -9,55 +9,55 @@
  *     IsPointerInputMessage
  */
 
-void __fastcall InputTraceLogging::DManip::ReassignMessage(const struct tagQMSG *a1, __int64 a2)
+void __fastcall InputTraceLogging::DManip::ReassignMessage(const struct tagQMSG *a1)
 {
-  int v2; // ecx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // [rsp+50h] [rbp-10h] BYREF
-  int v8; // [rsp+70h] [rbp+10h] BYREF
-  __int64 v9; // [rsp+78h] [rbp+18h] BYREF
-  int v10; // [rsp+80h] [rbp+20h] BYREF
-  __int64 v11; // [rsp+88h] [rbp+28h] BYREF
+  int v1; // ecx
+  __int64 v2; // r8
+  __int64 v3; // r9
+  __int64 v4; // r8
+  __int64 v5; // r9
+  __int64 v6; // [rsp+50h] [rbp-10h] BYREF
+  int v7; // [rsp+70h] [rbp+10h] BYREF
+  __int64 v8; // [rsp+78h] [rbp+18h] BYREF
+  int v9; // [rsp+80h] [rbp+20h] BYREF
+  __int64 v10; // [rsp+88h] [rbp+28h] BYREF
 
-  if ( IsPointerInputMessage(*((_DWORD *)a1 + 6), a2, *((unsigned int *)a1 + 6), a1) )
+  if ( IsPointerInputMessage(*((_DWORD *)a1 + 6)) )
   {
     if ( (unsigned int)dword_1403BFC60 > 4
       && (qword_1403BFC70 & 0x1000) != 0
       && (qword_1403BFC78 & 0x1000) == qword_1403BFC78 )
     {
-      v10 = *(unsigned __int16 *)(v4 + 34);
-      v11 = *(_QWORD *)(v4 + 40);
-      LOWORD(v8) = *(_WORD *)(v4 + 32);
-      v7 = *(_QWORD *)(v4 + 160);
-      LODWORD(v9) = v3;
+      v9 = *(unsigned __int16 *)(v3 + 34);
+      v10 = *(_QWORD *)(v3 + 40);
+      LOWORD(v7) = *(_WORD *)(v3 + 32);
+      v6 = *(_QWORD *)(v3 + 160);
+      LODWORD(v8) = v2;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<2>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
         (__int64)&dword_1403BFC60,
         byte_14038A64A,
+        v2,
         v3,
-        v4,
+        (__int64)&v6,
         (__int64)&v7,
-        (__int64)&v8,
-        (__int64)&v11,
         (__int64)&v10,
-        (__int64)&v9);
+        (__int64)&v9,
+        (__int64)&v8);
     }
   }
-  else if ( InputTraceLogging::IsMouseInputMessage(v2)
+  else if ( InputTraceLogging::IsMouseInputMessage(v1)
          && (unsigned int)dword_1403BFC60 > 4
          && (qword_1403BFC70 & 0x1000) != 0
          && (qword_1403BFC78 & 0x1000) == qword_1403BFC78 )
   {
-    v9 = *(_QWORD *)(v6 + 160);
-    v8 = v5;
+    v8 = *(_QWORD *)(v5 + 160);
+    v7 = v4;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
       (__int64)&dword_1403BFC60,
       byte_14038A6B3,
+      v4,
       v5,
-      v6,
-      (__int64)&v9,
-      (__int64)&v8);
+      (__int64)&v8,
+      (__int64)&v7);
   }
 }

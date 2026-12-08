@@ -26,19 +26,17 @@ SnapFlyoutHost *__fastcall SnapFlyoutHost::SnapFlyoutHost(
   __int64 size_of; // rax
   _QWORD *v7; // rax
   WindowDragInputProvider *v8; // rbx
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  RTL_SRWLOCK *v11; // rbx
-  __int64 v12; // rax
+  RTL_SRWLOCK *v9; // rbx
+  __int64 v10; // rax
+  __int64 *v11; // rax
+  __int64 v12; // rcx
   __int64 *v13; // rax
-  __int64 v14; // rcx
-  __int64 *v15; // rax
-  IUnknown *v17; // [rsp+30h] [rbp-20h] BYREF
-  WindowDragInputProvider *v18; // [rsp+38h] [rbp-18h] BYREF
-  __int64 *v19; // [rsp+40h] [rbp-10h] BYREF
-  PVOID v20; // [rsp+48h] [rbp-8h] BYREF
-  __int64 v21; // [rsp+A0h] [rbp+50h] BYREF
-  __int64 v22; // [rsp+A8h] [rbp+58h] BYREF
+  IUnknown *v15; // [rsp+30h] [rbp-20h] BYREF
+  WindowDragInputProvider *v16; // [rsp+38h] [rbp-18h] BYREF
+  __int64 *v17; // [rsp+40h] [rbp-10h] BYREF
+  PVOID v18; // [rsp+48h] [rbp-8h] BYREF
+  __int64 v19; // [rsp+A0h] [rbp+50h] BYREF
+  __int64 v20; // [rsp+A8h] [rbp+58h] BYREF
 
   *((_QWORD *)this + 2) = &winrt::impl::produce_base<SnapMigrationHandler,winrt::Windows::Foundation::IInspectable,void>::`vftable';
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
@@ -78,63 +76,57 @@ SnapFlyoutHost *__fastcall SnapFlyoutHost::SnapFlyoutHost(
     0,
     0LL);
   v8 = (WindowDragInputProvider *)operator new(104LL);
-  v21 = (__int64)v8;
+  v19 = (__int64)v8;
   WindowDragInputProvider::WindowDragInputProvider(v8, a2);
   *(_QWORD *)v8 = &WindowDragInputProvider::`vftable';
-  v18 = v8;
-  if ( v4 == (RTL_SRWLOCK **)&v18 )
+  v16 = v8;
+  if ( v4 == (RTL_SRWLOCK **)&v16 )
   {
     if ( v8 )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        (_QWORD **)&v18,
-        v9,
-        v10);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)&v16);
     }
   }
   else
   {
     if ( *v4 )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        (_QWORD **)v4,
-        v9,
-        v10);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)v4);
     }
     *v4 = (RTL_SRWLOCK *)v8;
   }
-  v11 = *v4;
+  v9 = *v4;
   winrt::impl::root_implements<WindowDragInputProvider,winrt::Windows::Foundation::IInspectable>::get_weak<WindowDragInputProvider>(
     (volatile signed __int64 *)this,
-    &v22);
-  v12 = v22;
-  v22 = 0LL;
-  v21 = v12;
-  v19 = &v21;
-  v13 = (__int64 *)operator new(24LL);
-  v19 = v13;
-  *((_DWORD *)v13 + 2) = 1;
-  v14 = v21;
-  v21 = 0LL;
-  v13[2] = v14;
+    &v20);
+  v10 = v20;
+  v20 = 0LL;
+  v19 = v10;
+  v17 = &v19;
+  v11 = (__int64 *)operator new(24LL);
+  v17 = v11;
+  *((_DWORD *)v11 + 2) = 1;
+  v12 = v19;
+  v19 = 0LL;
+  v11[2] = v12;
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  *v13 = (__int64)off_18079B970;
-  v17 = (IUnknown *)v13;
-  lambda_00799cc444f9312ab8cc556666836ecb_::__lambda_00799cc444f9312ab8cc556666836ecb_(&v21);
-  v15 = winrt::impl::make_agile_delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::Point>>(
-          (__int64 *)&v19,
-          &v17);
+  *v11 = (__int64)off_18079B970;
+  v15 = (IUnknown *)v11;
+  lambda_00799cc444f9312ab8cc556666836ecb_::__lambda_00799cc444f9312ab8cc556666836ecb_(&v19);
+  v13 = winrt::impl::make_agile_delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::Point>>(
+          (__int64 *)&v17,
+          &v15);
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::Point>>::add_agile(
-    v11 + 8,
-    &v20,
-    v15);
-  if ( v17 )
+    v9 + 8,
+    &v18,
+    v13);
+  if ( v15 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v17);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v15);
   }
-  if ( v22 )
+  if ( v20 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v22);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v20);
   }
   return this;
 }

@@ -13,18 +13,17 @@ __int64 __fastcall MiChargeForWriteInProgressPage(volatile signed __int64 *a1, c
   unsigned __int64 v3; // rbx
   unsigned int v5; // esi
   unsigned int v6; // ebp
-  __int64 v7; // r9
   struct _KPRCB *CurrentPrcb; // r8
   __int64 CachedResidentAvailable; // rdx
-  bool v11; // zf
-  signed __int32 v12; // eax
+  bool v10; // zf
+  signed __int32 v11; // eax
 
   v3 = 1LL;
   v5 = (a2 & 2) != 0 ? 0xFFFFFFFC : 0;
   v6 = MiChargeResident((void *)a1, 1uLL, (unsigned int)-((a2 & 2) != 0));
   if ( v6 )
   {
-    if ( (a2 & 1) == 0 || (unsigned int)MiChargeCommit((__int64)a1, 1uLL, v5 + 8, v7) )
+    if ( (a2 & 1) == 0 || (unsigned int)MiChargeCommit((__int64)a1, 1uLL, (unsigned __int8)v5 + 8) )
     {
       return v6;
     }
@@ -42,18 +41,18 @@ __int64 __fastcall MiChargeForWriteInProgressPage(volatile signed __int64 *a1, c
     {
       do
       {
-        v12 = _InterlockedCompareExchange(
+        v11 = _InterlockedCompareExchange(
                 (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
                 CachedResidentAvailable + 1,
                 CachedResidentAvailable);
-        v11 = (_DWORD)CachedResidentAvailable == v12;
-        LODWORD(CachedResidentAvailable) = v12;
-        if ( v11 )
+        v10 = (_DWORD)CachedResidentAvailable == v11;
+        LODWORD(CachedResidentAvailable) = v11;
+        if ( v10 )
         {
           return 0LL;
         }
       }
-      while ( v12 != -1 && (unsigned __int64)(v12 + 1LL) <= 0x100 );
+      while ( v11 != -1 && (unsigned __int64)(v11 + 1LL) <= 0x100 );
     }
     if ( (int)CachedResidentAvailable > 192
       && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(

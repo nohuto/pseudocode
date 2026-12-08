@@ -81,7 +81,7 @@ LABEL_8:
     }
     return;
   }
-  if ( (unsigned int)dword_140175178 > 5 && tlgKeywordOn(v9, 0x400000000000LL, v6, 0LL) )
+  if ( (unsigned int)dword_140175178 > 5 && tlgKeywordOn(v9, 0x400000000000LL) )
   {
     v11 = *(const wchar_t **)(a1 + 1016);
     v22 = BugCheckParameter2;

@@ -58,7 +58,7 @@ void __fastcall SystemSettings::Personalization::SaveCustomThemeHelper::SaveToTh
         throw (winrt::hresult_canceled *)pExceptionObject;
       }
       *(_QWORD *)(a1 + 40) = a1 + 32;
-      if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         goto LABEL_9;
       }
@@ -69,7 +69,7 @@ void __fastcall SystemSettings::Personalization::SaveCustomThemeHelper::SaveToTh
       return;
     case 4:
 LABEL_9:
-      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(a1 + 40);
+      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
       v5 = *(_QWORD *)(a1 + 113);
       if ( !wil::slim_event_t<1>::wait((_DWORD *)(v5 + 40)) )
       {

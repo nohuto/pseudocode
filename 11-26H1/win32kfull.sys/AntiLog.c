@@ -15,10 +15,9 @@ __int64 __fastcall AntiLog(int a1)
   int v5; // ecx
   int i; // edx
   int v7; // edi
-  __int64 v8; // r9
-  int v9; // r8d
-  int v10; // r9d
-  int v11; // ecx
+  int v8; // r8d
+  int v9; // r9d
+  int v10; // ecx
 
   v1 = a1;
   v2 = 1000000;
@@ -52,8 +51,7 @@ LABEL_4:
           v7 = (v5 + i) >> 1;
           if ( v7 == v5 )
           {
-            v8 = (unsigned int)(v1 - MantissaTable[v5]);
-            v9 = MantissaToFraction(v8, MantissaCorrectData[v5], 1000000LL, v8);
+            v8 = MantissaToFraction((unsigned __int16)v1 - LOWORD(MantissaTable[v5]), MantissaCorrectData[v5]);
             goto LABEL_14;
           }
           if ( v1 >= MantissaTable[v7] )
@@ -67,9 +65,9 @@ LABEL_4:
           break;
         }
       }
-      v9 = 0;
+      v8 = 0;
 LABEL_14:
-      v2 = 1000000 * (v7 + 100) + v9;
+      v2 = 1000000 * (v7 + 100) + v8;
       v3 -= 2;
 LABEL_15:
       if ( v3 >= 0 )
@@ -80,19 +78,19 @@ LABEL_15:
         }
         return v2;
       }
-      v10 = Power10ExpNum[-v3];
-      if ( v10 <= 0 )
+      v9 = Power10ExpNum[-v3];
+      if ( v9 <= 0 )
       {
-        v10 = -v10;
-        v11 = 1;
-        if ( !v10 )
+        v9 = -v9;
+        v10 = 1;
+        if ( !v9 )
         {
           return v2;
         }
       }
       else
       {
-        v11 = 0;
+        v10 = 0;
       }
       if ( (int)v2 > 0 )
       {
@@ -101,10 +99,10 @@ LABEL_15:
       v2 = -v2;
       if ( v2 )
       {
-        v11 ^= 1u;
+        v10 ^= 1u;
 LABEL_19:
-        v2 = (v2 + ((unsigned int)v10 >> 1)) / v10;
-        if ( v11 )
+        v2 = (v2 + ((unsigned int)v9 >> 1)) / v9;
+        if ( v10 )
         {
           return -v2;
         }

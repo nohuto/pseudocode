@@ -9,26 +9,26 @@
  *     PsWow64IsMachineSupported
  */
 
-NTSTATUS __fastcall PspSelectMachineForProcess(__int64 a1, __int64 a2, unsigned __int16 *a3)
+NTSTATUS __fastcall PspSelectMachineForProcess(__int64 a1, __int64 a2, __int16 *a3)
 {
-  unsigned __int16 v3; // r15
+  __int16 v3; // r15
   __int64 v5; // rcx
   bool v6; // r14
   NTSTATUS v8; // r12d
   char v9; // di
-  unsigned __int16 v10; // bx
+  __int16 v10; // bx
   char v11; // si
-  unsigned __int16 v12; // ax
-  __int64 v13; // rdx
+  __int16 v12; // ax
+  __int16 v13; // dx
   __int16 ProcessMachine; // ax
-  unsigned __int16 v15; // ax
-  unsigned __int16 *v16; // rax
+  __int16 v15; // ax
+  __int16 *v16; // rax
   char v17; // cl
   NTSTATUS result; // eax
   char v19; // [rsp+70h] [rbp+8h] BYREF
   char v20; // [rsp+78h] [rbp+10h]
-  unsigned __int16 *v21; // [rsp+80h] [rbp+18h]
-  unsigned __int16 v22; // [rsp+88h] [rbp+20h]
+  __int16 *v21; // [rsp+80h] [rbp+18h]
+  __int16 v22; // [rsp+88h] [rbp+20h]
 
   v21 = a3;
   v3 = *(_WORD *)(a2 + 104);
@@ -46,7 +46,7 @@ NTSTATUS __fastcall PspSelectMachineForProcess(__int64 a1, __int64 a2, unsigned 
     v6 = (*(_BYTE *)(a2 + 107) & 3) == 3;
   }
   v12 = *(_WORD *)(a2 + 168);
-  v13 = 34404LL;
+  v13 = -31132;
   if ( v12 )
   {
     v10 = v12;
@@ -55,7 +55,7 @@ NTSTATUS __fastcall PspSelectMachineForProcess(__int64 a1, __int64 a2, unsigned 
   else
   {
     ProcessMachine = PsGetProcessMachine(a1, 34404LL);
-    v13 = 34404LL;
+    v13 = -31132;
     if ( ProcessMachine != -31132 )
     {
       v5 = 0LL;
@@ -81,7 +81,7 @@ NTSTATUS __fastcall PspSelectMachineForProcess(__int64 a1, __int64 a2, unsigned 
       }
       v10 = v3;
     }
-    if ( v10 == (_WORD)v13 )
+    if ( v10 == v13 )
     {
 LABEL_12:
       v16 = v21;
@@ -91,7 +91,7 @@ LABEL_12:
       *((_BYTE *)v16 + 3) = v17;
       return v8;
     }
-    if ( (unsigned int)PsWow64IsMachineSupported(v10, v13) )
+    if ( (unsigned int)PsWow64IsMachineSupported(v10) )
     {
       v9 = 1;
       goto LABEL_12;
@@ -118,7 +118,7 @@ LABEL_12:
       goto LABEL_39;
     }
 LABEL_31:
-    if ( v10 == 0x8664 )
+    if ( v10 == -31132 )
     {
       if ( v11 )
       {
@@ -127,7 +127,7 @@ LABEL_31:
     }
     else
     {
-      if ( (unsigned int)PsWow64IsMachineSupported(v10, v13) )
+      if ( (unsigned int)PsWow64IsMachineSupported(v10) )
       {
         goto LABEL_39;
       }
@@ -137,7 +137,7 @@ LABEL_31:
       }
       v10 = -31132;
     }
-    if ( (unsigned int)PsWow64IsMachineSupported(0x14Cu, v13) )
+    if ( (unsigned int)PsWow64IsMachineSupported(332) )
     {
       v10 = 332;
     }
@@ -146,7 +146,7 @@ LABEL_31:
       v9 = 0;
     }
 LABEL_39:
-    if ( v9 || v10 == 0x8664 )
+    if ( v9 || v10 == -31132 )
     {
       goto LABEL_12;
     }

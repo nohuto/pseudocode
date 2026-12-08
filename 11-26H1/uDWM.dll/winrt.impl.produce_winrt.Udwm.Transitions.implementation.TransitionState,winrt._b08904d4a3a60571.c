@@ -14,28 +14,23 @@ __int64 __fastcall winrt::impl::produce<winrt::Udwm::Transitions::implementation
         __int64 *a2)
 {
   __int64 v3; // r8
-  __int64 v4; // rax
-  __int64 v5; // r8
-  __int64 *v6; // rax
+  __int64 *v4; // rax
   __int64 result; // rax
-  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
 
   winrt::impl::clear_abi<void>(a2);
-  v4 = v3 - 16;
-  v5 = -v3;
   try
   {
-    v6 = winrt::Udwm::Transitions::implementation::TransitionState::TransferJointResizeVisuals(
-           v4 & -(__int64)(v5 != 0),
-           &v8,
-           v5);
-    *a2 = winrt::impl::detach_from<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper>(v6);
-    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v8);
+    v4 = winrt::Udwm::Transitions::implementation::TransitionState::TransferJointResizeVisuals(
+           (v3 - 16) & -(__int64)(v3 != 0),
+           &v6);
+    *a2 = winrt::impl::detach_from<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper>(v4);
+    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v6);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v8);
+    return (unsigned int)*winrt::to_hresult(&v6);
   }
   return result;
 }

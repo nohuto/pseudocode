@@ -16,28 +16,25 @@
 RTL_SRWLOCK *__fastcall Win32AppStateManager::GetActiveApps(__int64 a1, RTL_SRWLOCK *a2)
 {
   __int64 v4; // rdx
-  __int64 v5; // rdx
-  __int64 v7; // [rsp+28h] [rbp-50h] BYREF
-  RTL_SRWLOCK *v8[2]; // [rsp+30h] [rbp-48h] BYREF
-  _QWORD v9[4]; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v6; // [rsp+28h] [rbp-50h] BYREF
+  RTL_SRWLOCK *v7[2]; // [rsp+30h] [rbp-48h] BYREF
+  _QWORD v8[4]; // [rsp+40h] [rbp-38h] BYREF
 
-  v8[1] = a2;
+  v7[1] = a2;
   a2->Ptr = 0LL;
   a2[1].Ptr = 0LL;
   a2[2].Ptr = 0LL;
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(v8, (RTL_SRWLOCK *)(a1 + 56));
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(v7, (RTL_SRWLOCK *)(a1 + 56));
   v4 = **(_QWORD **)(a1 + 64);
-  v7 = v4;
+  v6 = v4;
   while ( !*(_BYTE *)(v4 + 25) )
   {
-    std::wstring::wstring(v9, *(__int64 ***)(v4 + 64));
-    std::vector<std::wstring>::_Emplace_one_at_back<std::wstring>((__int64 *)a2, (__int64)v9);
-    std::wstring::_Tidy_deallocate((__int64)v9);
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-      &v7,
-      v5);
-    v4 = v7;
+    std::wstring::wstring(v8, *(__int64 ***)(v4 + 64));
+    std::vector<std::wstring>::_Emplace_one_at_back<std::wstring>((__int64 *)a2, (__int64)v8);
+    std::wstring::_Tidy_deallocate((__int64)v8);
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v6);
+    v4 = v6;
   }
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(v8);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(v7);
   return a2;
 }

@@ -23,7 +23,7 @@ void __fastcall IommupFreeSystemContext(__int64 a1)
   if ( *(_DWORD *)(a1 + 16) )
   {
     v2 = 0;
-    v3 = KeAbPreAcquire((__int64)&IommupSystemContextListPushLock, 0LL, 0LL);
+    v3 = KeAbPreAcquire((__int64)&IommupSystemContextListPushLock, 0LL);
     v4 = _interlockedbittestandset64((volatile signed __int32 *)&IommupSystemContextListPushLock, 0LL);
     v5 = v3;
     if ( v4 )

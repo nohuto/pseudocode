@@ -88,7 +88,7 @@ LABEL_13:
       {
         *((_DWORD *)v13 + v14 - 1) = -2;
       }
-      result = MiUnmapPageInHyperSpaceWorker(v12, 0x11u, 0LL);
+      result = MiUnmapPageInHyperSpaceWorker(v12, 0x11u);
       ++v6;
       --v3;
     }

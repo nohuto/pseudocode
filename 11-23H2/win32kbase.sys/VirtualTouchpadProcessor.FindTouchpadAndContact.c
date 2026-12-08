@@ -204,7 +204,7 @@ LABEL_33:
                                        v23,
                                        (__int64)v6,
                                        (float *)v5 + 15);
-  InputTraceLogging::VirtualTouchpad::CaptureContact((__int64)v6, *((unsigned int *)v5 + 52), (__int64)v5 + 40);
+  InputTraceLogging::VirtualTouchpad::CaptureContact((__int64)v6, *((unsigned int *)v5 + 52));
   v24 = v33;
   v9 = 1;
   *v10 = (struct VPTPContact *)v22;

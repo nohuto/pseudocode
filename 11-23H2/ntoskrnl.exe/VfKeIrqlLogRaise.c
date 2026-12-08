@@ -9,15 +9,15 @@
  *     ViKeIrqlLogCommon
  */
 
-char *__fastcall VfKeIrqlLogRaise(char a1, char a2, __int64 a3, __int64 a4)
+char *__fastcall VfKeIrqlLogRaise(char a1, char a2)
 {
-  char *v5; // rbx
+  char *v3; // rbx
 
   if ( !ViIrqlTrimAndLog )
   {
     return 0LL;
   }
-  v5 = VfKeIrqlTransitionReserveLogEntry(a1, a2, a3, a4);
-  ViKeIrqlLogCommon((__int64)v5, 2u);
-  return v5;
+  v3 = VfKeIrqlTransitionReserveLogEntry(a1, a2);
+  ViKeIrqlLogCommon((__int64)v3, 2u);
+  return v3;
 }

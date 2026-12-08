@@ -100,7 +100,7 @@ LABEL_4:
           || *(_QWORD *)((v18 & -(__int64)(v19 != 0)) + 0x10)
           || *(_QWORD *)((v18 & -(__int64)(v19 != 0)) + 0x18) )
         {
-          PostMessage((unsigned __int64)a1, 15LL, 0LL, 0LL);
+          PostMessage(a1, 0xFu, 0LL, 0LL);
         }
         goto LABEL_25;
       }

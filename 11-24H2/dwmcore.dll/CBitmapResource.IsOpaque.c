@@ -23,7 +23,7 @@ bool __fastcall CBitmapResource::IsOpaque(CBitmapResource *this)
   if ( v1 == CBitmapResource::GetPixelFormatInfo )
   {
     v2 = (char *)this + 8;
-    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)this + 1, 0LL) )
+    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)this + 1) )
     {
       v3 = *(_QWORD *)v2;
       v4 = *(__int64 (__fastcall **)(__int64, __int64))(**(_QWORD **)v2 + 24LL);

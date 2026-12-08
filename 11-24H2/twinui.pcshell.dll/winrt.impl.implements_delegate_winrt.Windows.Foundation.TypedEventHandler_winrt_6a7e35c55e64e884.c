@@ -12,7 +12,7 @@ void __fastcall winrt::impl::implements_delegate<winrt::Windows::Foundation::Typ
 {
   __int64 v2; // rdx
 
-  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 112);
+  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   _lambda_c63df5938b5e32cbd3483994e088b3e3_::~_lambda_c63df5938b5e32cbd3483994e088b3e3_(
     (volatile signed __int32 **)(a1 + 16),
     v2);

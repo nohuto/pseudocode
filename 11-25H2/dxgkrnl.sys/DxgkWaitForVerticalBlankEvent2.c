@@ -34,22 +34,21 @@ __int64 __fastcall DxgkWaitForVerticalBlankEvent2(__int64 a1, __int64 a2, __int6
   __int64 v19; // rcx
   __int64 v20; // r8
   PVOID *v21; // rbx
-  __int64 v22; // [rsp+30h] [rbp-F8h]
-  int v23; // [rsp+50h] [rbp-D8h] BYREF
-  __int64 v24; // [rsp+58h] [rbp-D0h]
-  char v25; // [rsp+60h] [rbp-C8h]
-  PVOID v26; // [rsp+68h] [rbp-C0h] BYREF
-  LARGE_INTEGER v27[2]; // [rsp+70h] [rbp-B8h] BYREF
+  int v22; // [rsp+50h] [rbp-D8h] BYREF
+  __int64 v23; // [rsp+58h] [rbp-D0h]
+  char v24; // [rsp+60h] [rbp-C8h]
+  PVOID v25; // [rsp+68h] [rbp-C0h] BYREF
+  LARGE_INTEGER v26[2]; // [rsp+70h] [rbp-B8h] BYREF
   _QWORD Destination[10]; // [rsp+80h] [rbp-A8h] BYREF
   PVOID Object[8]; // [rsp+D0h] [rbp-58h] BYREF
 
   v3 = (const volatile void *)a1;
-  v23 = -1;
-  v24 = 0LL;
+  v22 = -1;
+  v23 = 0LL;
   if ( (qword_14016A4C0 & 2) != 0 )
   {
-    v25 = 1;
-    v23 = 2083;
+    v24 = 1;
+    v22 = 2083;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, a3, 2083);
@@ -57,9 +56,9 @@ __int64 __fastcall DxgkWaitForVerticalBlankEvent2(__int64 a1, __int64 a2, __int6
   }
   else
   {
-    v25 = 0;
+    v24 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v23, 2083);
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v22, 2083);
   memset(Destination, 0, sizeof(Destination));
   if ( (unsigned __int64)v3 >= MmUserProbeAddress )
   {
@@ -87,31 +86,29 @@ __int64 __fastcall DxgkWaitForVerticalBlankEvent2(__int64 a1, __int64 a2, __int6
         {
           if ( i >= v5 )
           {
-            v27[0].QuadPart = -800000LL;
+            v26[0].QuadPart = -800000LL;
             v8 = Object;
             if ( !v5 )
             {
               v8 = 0LL;
             }
-            LOBYTE(v22) = 0;
             v9 = DxgkWaitForVerticalBlankEventInternal(
                    LODWORD(Destination[0]),
                    HIDWORD(Destination[0]),
                    Destination[1],
                    v5,
                    v8,
-                   v27,
-                   v22);
+                   v26);
             for ( j = 0; j < HIDWORD(Destination[1]); ++j )
             {
               ObfDereferenceObject(Object[j]);
             }
-            DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v23);
-            if ( v25 )
+            DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v22);
+            if ( v24 )
             {
               if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
               {
-                McTemplateK0q_EtwWriteTransfer(v11, &EventProfilerExit, v12, v23);
+                McTemplateK0q_EtwWriteTransfer(v11, &EventProfilerExit, v12, v22);
               }
             }
             return v9;
@@ -119,9 +116,9 @@ __int64 __fastcall DxgkWaitForVerticalBlankEvent2(__int64 a1, __int64 a2, __int6
           v14 = i;
           v15 = &Destination[i + 2];
           v16 = (void *)*v15;
-          v26 = 0LL;
-          v17 = ObReferenceObjectByHandle(v16, 0x100000u, (POBJECT_TYPE)ExEventObjectType, 1, &v26, 0LL);
-          Object[i] = v26;
+          v25 = 0LL;
+          v17 = ObReferenceObjectByHandle(v16, 0x100000u, (POBJECT_TYPE)ExEventObjectType, 1, &v25, 0LL);
+          Object[i] = v25;
           if ( v17 < 0 )
           {
             break;
@@ -166,10 +163,10 @@ __int64 __fastcall DxgkWaitForVerticalBlankEvent2(__int64 a1, __int64 a2, __int6
         0LL);
     }
   }
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v23);
-  if ( v25 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v22);
+  if ( v24 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v19, &EventProfilerExit, v20, v23);
+    McTemplateK0q_EtwWriteTransfer(v19, &EventProfilerExit, v20, v22);
   }
   return v18;
 }

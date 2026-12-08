@@ -26,7 +26,7 @@ __int64 __fastcall PopDirectedDripsHandleResiliencyNotification(__int64 a1)
   __int64 *v9; // rbp
 
   v1 = (unsigned __int64 *)(a1 + 160);
-  v3 = KeAbPreAcquire(a1 + 160, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 160, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {
@@ -56,7 +56,7 @@ __int64 __fastcall PopDirectedDripsHandleResiliencyNotification(__int64 a1)
     }
   }
   *(_BYTE *)(a1 + 168) = v5;
-  v8 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)v1, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {

@@ -147,7 +147,7 @@ LABEL_9:
   {
     result = ObpReferenceObjectByHandleWithTag(
                BugCheckParameter1,
-               8u,
+               8,
                (__int64)PsProcessType,
                a5,
                'mVmM',

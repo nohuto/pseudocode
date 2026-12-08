@@ -29,7 +29,7 @@ __int64 __fastcall CmpGetSubKeyCountForKcbStack(__int64 a1, __int64 a2, int *a3)
     v5 = (char *)(v6 + 32);
   }
   while ( v7 != 1 );
-  started = CmpStartKeyNodeStack((__int64)v10, *(_WORD *)(a1 + 2), v5);
+  started = CmpStartKeyNodeStack((__int64)v10, *(_WORD *)(a1 + 2));
   if ( started >= 0 )
   {
     CmpPopulateKeyNodeStackFromKcbStack((__int64)v10, a1, 0LL);

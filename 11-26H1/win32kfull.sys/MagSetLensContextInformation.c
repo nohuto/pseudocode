@@ -72,179 +72,167 @@ __int64 __fastcall MagSetLensContextInformation(
   void *v42; // rax
   unsigned int v43; // eax
   struct _MAG_LENS_CONTEXT *v45; // rax
-  int v46; // edx
-  __int64 v47; // r8
-  struct _MAG_LENS_CONTEXT *v48; // rbx
-  double v49; // xmm0_8
-  __int64 v50; // rdx
-  __int64 v51; // rcx
-  struct _MAG_LENS_CONTEXT *v52; // rax
-  __int64 **v53; // rax
-  int v54; // edi
-  __int64 v55; // rbx
-  int v56; // esi
-  void *v57; // rax
-  __int64 v58; // rdx
-  __int64 v59; // rax
-  struct _MAG_LENS_CONTEXT *v60; // rcx
-  __int64 **v61; // rax
-  int v62; // edi
-  __int64 v63; // rbx
-  int v64; // esi
-  void *v65; // rax
-  __int64 **v66; // rax
-  int v67; // edi
-  __int64 v68; // rbx
-  int v69; // esi
-  void *v70; // rax
-  __int64 v71; // rcx
-  int v72; // edx
+  __int64 v46; // rdx
+  struct _MAG_LENS_CONTEXT *v47; // rbx
+  double v48; // xmm0_8
+  __int64 v49; // rdx
+  __int64 v50; // rcx
+  struct _MAG_LENS_CONTEXT *v51; // rax
+  __int64 **v52; // rax
+  int v53; // edi
+  __int64 v54; // rbx
+  int v55; // esi
+  void *v56; // rax
+  __int64 v57; // rdx
+  __int64 v58; // rax
+  struct _MAG_LENS_CONTEXT *v59; // rcx
+  __int64 **v60; // rax
+  int v61; // edi
+  __int64 v62; // rbx
+  int v63; // esi
+  void *v64; // rax
+  __int64 **v65; // rax
+  int v66; // edi
+  __int64 v67; // rbx
+  int v68; // esi
+  void *v69; // rax
+  __int64 v70; // rcx
+  __int64 v71; // rdx
+  __int64 v72; // rcx
   __int64 v73; // rcx
-  __int64 v74; // r8
+  __int64 v74; // rdx
   __int64 v75; // rcx
-  int v76; // edx
-  __int64 v77; // r8
-  __int64 v78; // rcx
-  int v79; // edx
-  __int64 v80; // r8
-  __int64 v81; // rcx
-  int v82; // edx
-  __int64 v83; // r8
-  __int128 v84; // xmm1
-  struct _MAG_LENS_CONTEXT *v85; // rax
-  __int64 v86; // r8
-  struct _MAG_LENS_CONTEXT *v87; // rbx
-  __int64 v88; // rdx
-  int v89; // ecx
-  int v90; // edx
-  __int64 v91; // rcx
-  __int64 v92; // r8
-  _DWORD *v93; // rdi
-  __m128i v94; // xmm0
-  INT v95; // eax
+  __int64 v76; // rdx
+  __int64 v77; // rcx
+  __int64 v78; // rdx
+  __int128 v79; // xmm1
+  struct _MAG_LENS_CONTEXT *v80; // rax
+  struct _MAG_LENS_CONTEXT *v81; // rbx
+  __int64 v82; // rdx
+  __int64 v83; // rcx
+  __int64 v84; // rdx
+  __int64 v85; // rcx
+  _DWORD *v86; // rdi
+  __m128i v87; // xmm0
+  INT v88; // eax
   __int64 UserSessionState; // rax
-  int v97; // edx
-  int v98; // ecx
-  __int64 v99; // r8
-  __int64 v100; // rax
-  unsigned int v101; // ecx
-  __int128 v102; // xmm0
-  struct _MAG_LENS_CONTEXT *v103; // rax
-  __int64 v104; // rdx
-  __int64 v105; // r12
-  __int64 v106; // rcx
-  _QWORD *v107; // rax
-  int v108; // eax
-  __int64 v109; // rdx
-  __int64 v110; // r8
-  __int64 v111; // r9
-  __int64 v112; // rdi
+  __int64 v90; // rdx
+  __int64 v91; // rcx
+  __int64 v92; // rax
+  unsigned int v93; // ecx
+  __int128 v94; // xmm0
+  struct _MAG_LENS_CONTEXT *v95; // rax
+  __int64 v96; // rdx
+  __int64 v97; // r12
+  __int64 v98; // rcx
+  _QWORD *v99; // rax
+  int v100; // eax
+  __int64 v101; // rdx
+  __int64 v102; // rdi
+  __int64 **v103; // rax
+  __int64 v104; // rbx
+  void *v105; // rax
+  void *v106; // rcx
+  void *v107; // rcx
+  __int64 v108; // rax
+  __int64 **v109; // rax
+  __int64 v110; // rbx
+  void *v111; // rax
+  __int64 v112; // rax
   __int64 **v113; // rax
   __int64 v114; // rbx
   void *v115; // rax
-  void *v116; // rcx
-  void *v117; // rcx
-  __int64 v118; // rax
+  int v116; // eax
+  __int64 v117; // rdx
+  __int64 v118; // rdi
   __int64 **v119; // rax
   __int64 v120; // rbx
   void *v121; // rax
-  __int64 v122; // rax
-  __int64 **v123; // rax
-  __int64 v124; // rbx
-  void *v125; // rax
-  int v126; // eax
-  __int64 v127; // rdx
-  __int64 v128; // rdi
-  __int64 **v129; // rax
-  __int64 v130; // rbx
-  void *v131; // rax
-  int v132; // eax
-  void *v133; // rcx
-  char *v134; // r13
-  __int64 *v135; // rax
-  char *v136; // rdx
-  struct _MAG_LENS_CONTEXT *v137; // rbx
-  unsigned int v138; // r8d
-  __int64 v139; // r9
-  _QWORD *v140; // rcx
-  __int64 *v141; // rdi
-  __int64 **v142; // rax
-  __int64 v143; // r14
-  __int64 v144; // rdi
-  void *v145; // rax
-  void *v146; // rcx
-  int v147; // ecx
-  unsigned int v148; // eax
-  int v149; // ecx
-  int v150; // r9d
-  int v151; // r9d
-  int v152; // r9d
-  int v153; // r9d
-  __int64 v154; // rdx
-  __int64 v155; // r8
-  unsigned int v156; // r9d
-  __int64 v157; // r10
-  __int64 v158; // rax
-  unsigned int v159; // ecx
-  double *v160; // rax
-  unsigned int v161; // esi
-  unsigned int v162; // ebx
-  unsigned int v163; // r11d
-  double *v164; // rcx
-  double *v165; // r13
-  __int64 **v166; // rax
-  int v167; // esi
-  __int64 v168; // rdi
-  __int64 v169; // rbx
-  int v170; // r14d
-  void *v171; // rax
-  struct _MAG_LENS_CONTEXT *v172; // rax
-  __int64 v173; // rdx
-  __int64 *v174; // r8
-  struct _MAG_LENS_CONTEXT *v175; // rsi
-  __int64 **v176; // rcx
-  __int64 v177; // rbx
-  void *v178; // rax
-  int v179; // eax
-  __int64 v180; // rdi
-  __int64 **v181; // rax
-  __int64 v182; // rbx
-  void *v183; // rax
-  int v184; // ebx
-  struct _MAG_LENS_CONTEXT *v185; // rax
-  struct _MAG_LENS_CONTEXT *v186; // rsi
-  __int64 v187; // rdx
-  __int64 v188; // r8
-  __int64 v189; // r9
+  int v122; // eax
+  void *v123; // rcx
+  char *v124; // r13
+  __int64 *v125; // rax
+  char *v126; // rdx
+  struct _MAG_LENS_CONTEXT *v127; // rbx
+  unsigned int v128; // r8d
+  __int64 v129; // r9
+  _QWORD *v130; // rcx
+  __int64 *v131; // rdi
+  __int64 **v132; // rax
+  __int64 v133; // r14
+  __int64 v134; // rdi
+  void *v135; // rax
+  void *v136; // rcx
+  int v137; // ecx
+  unsigned int v138; // eax
+  int v139; // ecx
+  int v140; // r9d
+  int v141; // r9d
+  int v142; // r9d
+  int v143; // r9d
+  __int64 v144; // rdx
+  __int64 v145; // r8
+  unsigned int v146; // r9d
+  __int64 v147; // r10
+  __int64 v148; // rax
+  unsigned int v149; // ecx
+  double *v150; // rax
+  unsigned int v151; // esi
+  unsigned int v152; // ebx
+  unsigned int v153; // r11d
+  double *v154; // rcx
+  double *v155; // r13
+  __int64 **v156; // rax
+  int v157; // esi
+  __int64 v158; // rdi
+  __int64 v159; // rbx
+  int v160; // r14d
+  void *v161; // rax
+  struct _MAG_LENS_CONTEXT *v162; // rax
+  __int64 v163; // rdx
+  __int64 *v164; // r8
+  struct _MAG_LENS_CONTEXT *v165; // rsi
+  __int64 **v166; // rcx
+  __int64 v167; // rbx
+  void *v168; // rax
+  int v169; // eax
+  __int64 v170; // rdi
+  __int64 **v171; // rax
+  __int64 v172; // rbx
+  void *v173; // rax
+  int v174; // ebx
+  struct _MAG_LENS_CONTEXT *v175; // rax
+  struct _MAG_LENS_CONTEXT *v176; // rsi
+  __int64 v177; // rdx
   struct _MAG_LENS_CONTEXT *LensContext; // rbx
-  __int64 v191; // r8
-  __int64 v192; // rdx
-  int v193; // ecx
-  __int64 v194; // rax
-  __int64 v195; // rcx
-  __int64 *v196; // rdi
-  __int64 **v197; // rax
-  __int64 v198; // r14
-  __int64 v199; // rdi
-  void *v200; // rax
-  void *v201; // rcx
-  int v202; // edx
-  unsigned int v203; // ecx
-  int v204; // edx
-  unsigned int v205; // [rsp+30h] [rbp-50h]
-  unsigned int v206; // [rsp+30h] [rbp-50h]
-  struct _MAG_LENS_CONTEXT *v207; // [rsp+38h] [rbp-48h]
-  unsigned int v208; // [rsp+38h] [rbp-48h]
-  __int64 v209; // [rsp+40h] [rbp-40h]
-  struct _MAG_THREAD_CONTEXT *v210; // [rsp+50h] [rbp-30h] BYREF
-  struct tagWND *v211; // [rsp+58h] [rbp-28h]
-  __int64 v212; // [rsp+60h] [rbp-20h]
+  __int64 v179; // r8
+  __int64 v180; // rdx
+  int v181; // ecx
+  __int64 v182; // rax
+  __int64 v183; // rcx
+  __int64 *v184; // rdi
+  __int64 **v185; // rax
+  __int64 v186; // r14
+  __int64 v187; // rdi
+  void *v188; // rax
+  void *v189; // rcx
+  int v190; // edx
+  unsigned int v191; // ecx
+  int v192; // edx
+  unsigned int v193; // [rsp+30h] [rbp-50h]
+  unsigned int v194; // [rsp+30h] [rbp-50h]
+  struct _MAG_LENS_CONTEXT *v195; // [rsp+38h] [rbp-48h]
+  unsigned int v196; // [rsp+38h] [rbp-48h]
+  __int64 v197; // [rsp+40h] [rbp-40h]
+  struct _MAG_THREAD_CONTEXT *v198; // [rsp+50h] [rbp-30h] BYREF
+  struct tagWND *v199; // [rsp+58h] [rbp-28h]
+  __int64 v200; // [rsp+60h] [rbp-20h]
 
   v6 = 0LL;
   v7 = -1073741811;
   v8 = 0LL;
   ThreadContext = (struct _MAG_THREAD_CONTEXT *)MagpFindThreadContext(a1, a2);
-  v210 = ThreadContext;
+  v198 = ThreadContext;
   v13 = ThreadContext;
   if ( !ThreadContext )
   {
@@ -252,8 +240,8 @@ __int64 __fastcall MagSetLensContextInformation(
   }
   if ( v12 > 6 )
   {
-    v150 = v12 - 7;
-    if ( !v150 )
+    v140 = v12 - 7;
+    if ( !v140 )
     {
       if ( *Buf1 > 6 )
       {
@@ -268,70 +256,70 @@ __int64 __fastcall MagSetLensContextInformation(
       {
         return v7;
       }
-      if ( (_DWORD)v191 )
+      if ( (_DWORD)v179 )
       {
-        v8 = Win32AllocPoolZInit(24 * v191, 1735226197LL);
+        v8 = Win32AllocPoolZInit(24 * v179, 1735226197LL);
         if ( !v8 )
         {
           return (unsigned int)-1073741801;
         }
       }
-      v192 = 0LL;
-      v193 = *Buf1;
-      HIDWORD(v210) = Buf1[1];
-      v211 = (struct tagWND *)*((_QWORD *)Buf1 + 1);
-      LODWORD(v210) = v193;
-      v212 = v8;
-      if ( v193 )
+      v180 = 0LL;
+      v181 = *Buf1;
+      HIDWORD(v198) = Buf1[1];
+      v199 = (struct tagWND *)*((_QWORD *)Buf1 + 1);
+      LODWORD(v198) = v181;
+      v200 = v8;
+      if ( v181 )
       {
         do
         {
-          v194 = (unsigned int)v192;
-          v192 = (unsigned int)(v192 + 1);
-          v195 = 3 * v194;
-          *(_OWORD *)(v8 + 8 * v195) = *(_OWORD *)&Buf1[6 * v194 + 4];
-          *(_QWORD *)(v8 + 8 * v195 + 16) = *(_QWORD *)&Buf1[6 * v194 + 8];
+          v182 = (unsigned int)v180;
+          v180 = (unsigned int)(v180 + 1);
+          v183 = 3 * v182;
+          *(_OWORD *)(v8 + 8 * v183) = *(_OWORD *)&Buf1[6 * v182 + 4];
+          *(_QWORD *)(v8 + 8 * v183 + 16) = *(_QWORD *)&Buf1[6 * v182 + 8];
         }
-        while ( (unsigned int)v192 < *Buf1 );
+        while ( (unsigned int)v180 < *Buf1 );
       }
       if ( (*((_DWORD *)LensContext + 4) & 0x20) != 0
-        || ((v196 = (__int64 *)*((_QWORD *)LensContext + 3),
-             v197 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL),
-             v198 = **v197,
-             v196)
-          ? (v199 = *v196)
-          : (v199 = 0LL),
-            v200 = (void *)ReferenceDwmApiPort(*v197, v192),
-            v7 = DwmAsyncMagnSetWindowSharedTextures(v200, v199, v198, (__int64)&v210),
+        || ((v184 = (__int64 *)*((_QWORD *)LensContext + 3),
+             v185 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL),
+             v186 = **v185,
+             v184)
+          ? (v187 = *v184)
+          : (v187 = 0LL),
+            v188 = (void *)ReferenceDwmApiPort(*v185, v180),
+            v7 = DwmAsyncMagnSetWindowSharedTextures(v188, v187, v186, (__int64)&v198),
             (v7 & 0x80000000) == 0) )
       {
-        v201 = (void *)*((_QWORD *)LensContext + 32);
-        if ( v201 )
+        v189 = (void *)*((_QWORD *)LensContext + 32);
+        if ( v189 )
         {
-          Win32FreePool(v201);
+          Win32FreePool(v189);
           *((_QWORD *)LensContext + 32) = 0LL;
         }
-        v202 = *((_DWORD *)LensContext + 4);
+        v190 = *((_DWORD *)LensContext + 4);
         *((_DWORD *)LensContext + 60) = *Buf1;
-        v203 = v202 & 0xFFFFFFEF;
-        v204 = v202 | 0x10;
+        v191 = v190 & 0xFFFFFFEF;
+        v192 = v190 | 0x10;
         *((_DWORD *)LensContext + 61) = Buf1[1];
         *((_DWORD *)LensContext + 62) = Buf1[2];
         *((_DWORD *)LensContext + 63) = Buf1[3];
         *((_QWORD *)LensContext + 32) = v8;
         if ( !*Buf1 )
         {
-          v204 = v203;
+          v192 = v191;
         }
-        *((_DWORD *)LensContext + 4) = v204;
+        *((_DWORD *)LensContext + 4) = v192;
         return 0;
       }
       goto LABEL_128;
     }
-    v151 = v150 - 2;
-    if ( !v151 )
+    v141 = v140 - 2;
+    if ( !v141 )
     {
-      v184 = *Buf1;
+      v174 = *Buf1;
       if ( (*Buf1 & 0xFFFFFFFE) != 0 )
       {
         return v7;
@@ -340,63 +328,63 @@ __int64 __fastcall MagSetLensContextInformation(
       {
         return v7;
       }
-      v185 = MagpFindLensContext(ThreadContext, a3);
-      v186 = v185;
-      if ( !v185 )
+      v175 = MagpFindLensContext(ThreadContext, a3);
+      v176 = v175;
+      if ( !v175 )
       {
         return v7;
       }
-      if ( ((*((_DWORD *)v185 + 4) >> 6) & 1) != (v184 & 1) )
+      if ( ((*((_DWORD *)v175 + 4) >> 6) & 1) != (v174 & 1) )
       {
         if ( (unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
         {
-          ChangeCursorSynchronization(v184 & 1, v187, v188, v189);
+          ChangeCursorSynchronization(v174 & 1, v177);
         }
         else
         {
-          ChangeComposableCursor(v184 & 1, v187, v188, v189);
+          ChangeComposableCursor(v174 & 1, v177);
         }
-        *((_DWORD *)v186 + 4) ^= ((unsigned __int8)*((_DWORD *)v186 + 4) ^ (unsigned __int8)((_BYTE)v184 << 6)) & 0x40;
+        *((_DWORD *)v176 + 4) ^= ((unsigned __int8)*((_DWORD *)v176 + 4) ^ (unsigned __int8)((_BYTE)v174 << 6)) & 0x40;
       }
       return 0;
     }
-    v152 = v151 - 1;
-    if ( v152 )
+    v142 = v141 - 1;
+    if ( v142 )
     {
-      v153 = v152 - 2;
-      if ( !v153 )
+      v143 = v142 - 2;
+      if ( !v143 )
       {
         if ( (unsigned int)Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline() )
         {
-          v209 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
+          v197 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
           if ( a3 == (struct tagWND *)-1LL )
           {
             if ( Buf1 )
             {
               if ( a6 >= 8 )
               {
-                v208 = *Buf1;
+                v196 = *Buf1;
                 if ( a6 >= 40 * (unsigned __int64)*Buf1 + 8
                   && MagpFindLensContext(v13, (struct tagWND *)0xFFFFFFFFFFFFFFFFLL)
-                  && v155 )
+                  && v145 )
                 {
-                  v158 = *(_QWORD *)(v155 + 248);
-                  if ( v158 && v158 != v157 || *(_QWORD *)(v155 + 232) )
+                  v148 = *(_QWORD *)(v145 + 248);
+                  if ( v148 && v148 != v147 || *(_QWORD *)(v145 + 232) )
                   {
                     return (unsigned int)-1073741790;
                   }
                   else
                   {
                     v7 = 0;
-                    v159 = 0;
-                    if ( v156 )
+                    v149 = 0;
+                    if ( v146 )
                     {
-                      v160 = (double *)(Buf1 + 4);
-                      while ( *((_QWORD *)v160 - 1) && *v160 == v160[1] )
+                      v150 = (double *)(Buf1 + 4);
+                      while ( *((_QWORD *)v150 - 1) && *v150 == v150[1] )
                       {
-                        ++v159;
-                        v160 += 5;
-                        if ( v159 >= v156 )
+                        ++v149;
+                        v150 += 5;
+                        if ( v149 >= v146 )
                         {
                           goto LABEL_159;
                         }
@@ -406,98 +394,98 @@ __int64 __fastcall MagSetLensContextInformation(
                     else
                     {
 LABEL_159:
-                      v161 = *(_DWORD *)(v155 + 256);
-                      v162 = v161;
-                      v163 = 0;
-                      if ( v156 )
+                      v151 = *(_DWORD *)(v145 + 256);
+                      v152 = v151;
+                      v153 = 0;
+                      if ( v146 )
                       {
-                        v164 = (double *)(Buf1 + 4);
+                        v154 = (double *)(Buf1 + 4);
                         do
                         {
-                          if ( *v164 != 1.0 || (int)v164[2] || (int)v164[3] )
+                          if ( *v154 != 1.0 || (int)v154[2] || (int)v154[3] )
                           {
-                            v154 = 0LL;
-                            if ( !v161 )
+                            v144 = 0LL;
+                            if ( !v151 )
                             {
                               goto LABEL_168;
                             }
-                            while ( *(_QWORD *)(v155 + 24 * ((unsigned int)v154 + 11LL)) != *((_QWORD *)v164 - 1) )
+                            while ( *(_QWORD *)(v145 + 24 * ((unsigned int)v144 + 11LL)) != *((_QWORD *)v154 - 1) )
                             {
-                              v154 = (unsigned int)(v154 + 1);
-                              if ( (unsigned int)v154 >= v161 )
+                              v144 = (unsigned int)(v144 + 1);
+                              if ( (unsigned int)v144 >= v151 )
                               {
-                                v154 = 0LL;
+                                v144 = 0LL;
 LABEL_168:
-                                while ( (unsigned int)v154 < v163 )
+                                while ( (unsigned int)v144 < v153 )
                                 {
-                                  if ( (*(double *)&Buf1[10 * (unsigned int)v154 + 4] != 1.0
-                                     || (int)*(double *)&Buf1[10 * (unsigned int)v154 + 8]
-                                     || (int)*(double *)&Buf1[10 * (unsigned int)v154 + 10])
-                                    && *(_QWORD *)&Buf1[10 * (unsigned int)v154 + 2] == *((_QWORD *)v164 - 1) )
+                                  if ( (*(double *)&Buf1[10 * (unsigned int)v144 + 4] != 1.0
+                                     || (int)*(double *)&Buf1[10 * (unsigned int)v144 + 8]
+                                     || (int)*(double *)&Buf1[10 * (unsigned int)v144 + 10])
+                                    && *(_QWORD *)&Buf1[10 * (unsigned int)v144 + 2] == *((_QWORD *)v154 - 1) )
                                   {
                                     goto LABEL_176;
                                   }
-                                  v154 = (unsigned int)(v154 + 1);
+                                  v144 = (unsigned int)(v144 + 1);
                                 }
-                                ++v162;
+                                ++v152;
                                 break;
                               }
                             }
                           }
 LABEL_176:
-                          ++v163;
-                          v164 += 5;
+                          ++v153;
+                          v154 += 5;
                         }
-                        while ( v163 < v156 );
+                        while ( v153 < v146 );
                       }
-                      if ( v162 <= 0x40 )
+                      if ( v152 <= 0x40 )
                       {
-                        v206 = 0;
-                        if ( v156 )
+                        v194 = 0;
+                        if ( v146 )
                         {
-                          v165 = (double *)(Buf1 + 8);
+                          v155 = (double *)(Buf1 + 8);
                           do
                           {
-                            v166 = *(__int64 ***)(v155 + 8);
-                            v167 = (int)v165[1];
-                            v168 = *((_QWORD *)v165 - 3);
-                            v169 = **v166;
-                            v170 = (int)*v165;
-                            v171 = (void *)ReferenceDwmApiPort(*v166, v154);
+                            v156 = *(__int64 ***)(v145 + 8);
+                            v157 = (int)v155[1];
+                            v158 = *((_QWORD *)v155 - 3);
+                            v159 = **v156;
+                            v160 = (int)*v155;
+                            v161 = (void *)ReferenceDwmApiPort(*v156, v144);
                             v7 = DwmAsyncMagnSetDesktopMonitorTransform(
-                                   v171,
-                                   v169,
-                                   v168,
-                                   (__int64 *)&Buf1[8 * v206 + 4 + 2 * v206],
-                                   v170,
-                                   v167);
+                                   v161,
+                                   v159,
+                                   v158,
+                                   (__int64 *)&Buf1[8 * v194 + 4 + 2 * v194],
+                                   v160,
+                                   v157);
                             if ( (v7 & 0x80000000) != 0 )
                             {
                               break;
                             }
                             v7 = MagpMergeDesktopRenderEntry(
-                                   v209,
-                                   *((_QWORD *)v165 - 3),
-                                   *(v165 - 2),
-                                   (int)*v165,
-                                   (int)v165[1]);
+                                   v197,
+                                   *((_QWORD *)v155 - 3),
+                                   *(v155 - 2),
+                                   (int)*v155,
+                                   (int)v155[1]);
                             if ( (v7 & 0x80000000) != 0 )
                             {
                               break;
                             }
-                            v165 += 5;
-                            v155 = v209;
-                            ++v206;
+                            v155 += 5;
+                            v145 = v197;
+                            ++v194;
                           }
-                          while ( v206 < v208 );
-                          v13 = v210;
-                          v155 = v209;
+                          while ( v194 < v196 );
+                          v13 = v198;
+                          v145 = v197;
                         }
-                        if ( *(_DWORD *)(v155 + 256) )
+                        if ( *(_DWORD *)(v145 + 256) )
                         {
                           v6 = *((_QWORD *)v13 + 2);
                         }
-                        *(_QWORD *)(v155 + 248) = v6;
+                        *(_QWORD *)(v145 + 248) = v6;
                       }
                       else
                       {
@@ -512,54 +500,54 @@ LABEL_176:
         }
         return v7;
       }
-      if ( v153 != 1 || !(unsigned int)Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline() )
+      if ( v143 != 1 || !(unsigned int)Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline() )
       {
         return v7;
       }
-      return (unsigned int)MagpSetInputTransformList(Buf1);
+      return (unsigned int)MagpSetInputTransformList((int *)Buf1);
     }
     if ( !a3 )
     {
       return v7;
     }
-    v172 = MagpFindLensContext(ThreadContext, a3);
-    v175 = v172;
-    if ( !v172 )
+    v162 = MagpFindLensContext(ThreadContext, a3);
+    v165 = v162;
+    if ( !v162 )
     {
       return v7;
     }
     if ( a3 == (struct tagWND *)-1LL )
     {
-      v176 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL);
-      v177 = **v176;
-      v178 = (void *)ReferenceDwmApiPort(v176, *v176);
-      v179 = DwmAsyncMagnSetDesktopSamplingMode(v178, v177, (int *)Buf1);
+      v166 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL);
+      v167 = **v166;
+      v168 = (void *)ReferenceDwmApiPort(v166, *v166);
+      v169 = DwmAsyncMagnSetDesktopSamplingMode(v168, v167, (int *)Buf1);
     }
     else
     {
-      if ( (*((_DWORD *)v172 + 4) & 0x20) != 0 )
+      if ( (*((_DWORD *)v162 + 4) & 0x20) != 0 )
       {
         goto LABEL_195;
       }
-      v180 = *v174;
-      v181 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL);
-      v182 = **v181;
-      v183 = (void *)ReferenceDwmApiPort(*v181, v173);
-      v179 = DwmAsyncMagnSetSamplingMode(v183, v180, v182, (int *)Buf1);
+      v170 = *v164;
+      v171 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL);
+      v172 = **v171;
+      v173 = (void *)ReferenceDwmApiPort(*v171, v163);
+      v169 = DwmAsyncMagnSetSamplingMode(v173, v170, v172, (int *)Buf1);
     }
-    v7 = v179;
-    if ( v179 < 0 )
+    v7 = v169;
+    if ( v169 < 0 )
     {
       return v7;
     }
 LABEL_195:
-    *((_DWORD *)v175 + 66) = *Buf1;
+    *((_DWORD *)v165 + 66) = *Buf1;
     return 0;
   }
   if ( v12 == 6 )
   {
-    v205 = *Buf1 + Buf1[1];
-    if ( v205 > 0x19 )
+    v193 = *Buf1 + Buf1[1];
+    if ( v193 > 0x19 )
     {
       return v7;
     }
@@ -567,63 +555,63 @@ LABEL_195:
     {
       return v7;
     }
-    v137 = MagpFindLensContext(ThreadContext, a3);
-    if ( !v137 )
+    v127 = MagpFindLensContext(ThreadContext, a3);
+    if ( !v127 )
     {
       return v7;
     }
-    if ( v138 )
+    if ( v128 )
     {
-      v8 = Win32AllocPoolZInit(8LL * v138, 1735226197LL);
+      v8 = Win32AllocPoolZInit(8LL * v128, 1735226197LL);
       if ( !v8 )
       {
         return (unsigned int)-1073741801;
       }
-      v138 = v205;
+      v128 = v193;
     }
-    v210 = *(struct _MAG_THREAD_CONTEXT **)Buf1;
-    v211 = (struct tagWND *)v8;
-    if ( v138 )
+    v198 = *(struct _MAG_THREAD_CONTEXT **)Buf1;
+    v199 = (struct tagWND *)v8;
+    if ( v128 )
     {
-      v139 = v138;
-      v136 = (char *)Buf1 - v8;
-      v140 = (_QWORD *)v8;
+      v129 = v128;
+      v126 = (char *)Buf1 - v8;
+      v130 = (_QWORD *)v8;
       do
       {
-        *v140 = *(_QWORD *)((char *)v140 + (_QWORD)v136 + 8);
-        ++v140;
-        --v139;
+        *v130 = *(_QWORD *)((char *)v130 + (_QWORD)v126 + 8);
+        ++v130;
+        --v129;
       }
-      while ( v139 );
+      while ( v129 );
     }
-    if ( (*((_DWORD *)v137 + 4) & 0x20) != 0
-      || ((v141 = (__int64 *)*((_QWORD *)v137 + 3),
-           v142 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL),
-           v143 = **v142,
-           v141)
-        ? (v144 = *v141)
-        : (v144 = 0LL),
-          v145 = (void *)ReferenceDwmApiPort(*v142, v136),
-          v7 = DwmAsyncMagnSetWindowFilterList(v145, v144, v143, (int *)&v210),
+    if ( (*((_DWORD *)v127 + 4) & 0x20) != 0
+      || ((v131 = (__int64 *)*((_QWORD *)v127 + 3),
+           v132 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL),
+           v133 = **v132,
+           v131)
+        ? (v134 = *v131)
+        : (v134 = 0LL),
+          v135 = (void *)ReferenceDwmApiPort(*v132, v126),
+          v7 = DwmAsyncMagnSetWindowFilterList(v135, v134, v133, (int *)&v198),
           (v7 & 0x80000000) == 0) )
     {
-      v146 = (void *)*((_QWORD *)v137 + 29);
-      if ( v146 )
+      v136 = (void *)*((_QWORD *)v127 + 29);
+      if ( v136 )
       {
-        Win32FreePool(v146);
-        *((_QWORD *)v137 + 29) = 0LL;
+        Win32FreePool(v136);
+        *((_QWORD *)v127 + 29) = 0LL;
       }
-      v147 = *((_DWORD *)v137 + 4);
-      *((_DWORD *)v137 + 56) = *Buf1;
-      *((_DWORD *)v137 + 57) = Buf1[1];
-      v148 = v147 & 0xFFFFFFF7;
-      *((_QWORD *)v137 + 29) = v8;
-      v149 = v147 | 8;
-      if ( !v205 )
+      v137 = *((_DWORD *)v127 + 4);
+      *((_DWORD *)v127 + 56) = *Buf1;
+      *((_DWORD *)v127 + 57) = Buf1[1];
+      v138 = v137 & 0xFFFFFFF7;
+      *((_QWORD *)v127 + 29) = v8;
+      v139 = v137 | 8;
+      if ( !v193 )
       {
-        v149 = v148;
+        v139 = v138;
       }
-      *((_DWORD *)v137 + 4) = v149;
+      *((_DWORD *)v127 + 4) = v139;
       return 0;
     }
 LABEL_128:
@@ -631,9 +619,9 @@ LABEL_128:
     {
       return v7;
     }
-    v133 = (void *)v8;
+    v123 = (void *)v8;
 LABEL_130:
-    Win32FreePool(v133);
+    Win32FreePool(v123);
     return v7;
   }
   if ( !v12 )
@@ -642,45 +630,45 @@ LABEL_130:
     {
       return v7;
     }
-    v105 = Win32AllocPoolZInit(272LL, 1735226197LL);
-    if ( v105 )
+    v97 = Win32AllocPoolZInit(272LL, 1735226197LL);
+    if ( v97 )
     {
       if ( a3 != (struct tagWND *)-1LL )
       {
-        v128 = *(_QWORD *)a3;
+        v118 = *(_QWORD *)a3;
         LOBYTE(v8) = (*(_DWORD *)(*((_QWORD *)a3 + 5) + 288LL) & 0xF) != 0;
-        v129 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL);
-        v130 = **v129;
-        v131 = (void *)ReferenceDwmApiPort(*v129, v127);
-        v132 = DwmAsyncMagnCreate(v131, v128, v130, v8);
-        v7 = v132;
-        if ( v132 != -1073741823 && v132 < 0 )
+        v119 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL);
+        v120 = **v119;
+        v121 = (void *)ReferenceDwmApiPort(*v119, v117);
+        v122 = DwmAsyncMagnCreate(v121, v118, v120, v8);
+        v7 = v122;
+        if ( v122 != -1073741823 && v122 < 0 )
         {
           goto LABEL_106;
         }
       }
-      memset_0((void *)(v105 + 16), 0, 0x100uLL);
-      *(_QWORD *)(v105 + 40) = 0x3FF0000000000000LL;
-      *(_QWORD *)(v105 + 48) = 0x3FF0000000000000LL;
+      memset_0((void *)(v97 + 16), 0, 0x100uLL);
+      *(_QWORD *)(v97 + 40) = 0x3FF0000000000000LL;
+      *(_QWORD *)(v97 + 48) = 0x3FF0000000000000LL;
       if ( a3 == (struct tagWND *)-1LL )
       {
-        *(_QWORD *)(v105 + 24) = -1LL;
+        *(_QWORD *)(v97 + 24) = -1LL;
       }
       else
       {
-        v210 = (struct _MAG_THREAD_CONTEXT *)(v105 + 24);
-        v211 = a3;
-        HMAssignmentLock((__int64)&v210, 0LL);
+        v198 = (struct _MAG_THREAD_CONTEXT *)(v97 + 24);
+        v199 = a3;
+        HMAssignmentLock((__int64)&v198, 0LL);
       }
-      v134 = (char *)v13 + 40;
-      *(_DWORD *)(v105 + 264) = 0;
-      v135 = (__int64 *)*((_QWORD *)v134 + 1);
-      if ( (char *)*v135 == v134 )
+      v124 = (char *)v13 + 40;
+      *(_DWORD *)(v97 + 264) = 0;
+      v125 = (__int64 *)*((_QWORD *)v124 + 1);
+      if ( (char *)*v125 == v124 )
       {
-        *(_QWORD *)v105 = v134;
-        *(_QWORD *)(v105 + 8) = v135;
-        *v135 = v105;
-        *((_QWORD *)v134 + 1) = v105;
+        *(_QWORD *)v97 = v124;
+        *(_QWORD *)(v97 + 8) = v125;
+        *v125 = v97;
+        *((_QWORD *)v124 + 1) = v97;
         return 0;
       }
       goto LABEL_111;
@@ -695,96 +683,96 @@ LABEL_130:
     {
       return v7;
     }
-    v103 = MagpFindLensContext(v13, a3);
-    v105 = (__int64)v103;
-    if ( !v103 )
+    v95 = MagpFindLensContext(v13, a3);
+    v97 = (__int64)v95;
+    if ( !v95 )
     {
       return v7;
     }
-    v106 = *(_QWORD *)v103;
-    if ( *(struct _MAG_LENS_CONTEXT **)(*(_QWORD *)v103 + 8LL) == v103 )
+    v98 = *(_QWORD *)v95;
+    if ( *(struct _MAG_LENS_CONTEXT **)(*(_QWORD *)v95 + 8LL) == v95 )
     {
-      v107 = (_QWORD *)*((_QWORD *)v103 + 1);
-      if ( *v107 == v105 )
+      v99 = (_QWORD *)*((_QWORD *)v95 + 1);
+      if ( *v99 == v97 )
       {
-        *v107 = v106;
-        *(_QWORD *)(v106 + 8) = v107;
+        *v99 = v98;
+        *(_QWORD *)(v98 + 8) = v99;
         if ( a3 == (struct tagWND *)-1LL )
         {
-          v118 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
-          if ( *(_QWORD *)(v118 + 240) == v105 )
+          v108 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
+          if ( *(_QWORD *)(v108 + 240) == v97 )
           {
-            v119 = *(__int64 ***)(v118 + 8);
-            v120 = **v119;
-            v121 = (void *)ReferenceDwmApiPort(*v119, v104);
-            v7 = DwmAsyncMagnSetDesktopColorTransform(v121, v120, &xmmword_14036C6C0);
+            v109 = *(__int64 ***)(v108 + 8);
+            v110 = **v109;
+            v111 = (void *)ReferenceDwmApiPort(*v109, v96);
+            v7 = DwmAsyncMagnSetDesktopColorTransform(v111, v110, &xmmword_14036C6C0);
             *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 240LL) = 0LL;
           }
           else
           {
             v7 = 0;
           }
-          v122 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
-          if ( *(_QWORD *)(v122 + 232) == v105 )
+          v112 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
+          if ( *(_QWORD *)(v112 + 232) == v97 )
           {
-            v123 = *(__int64 ***)(v122 + 8);
-            v124 = **v123;
-            v125 = (void *)ReferenceDwmApiPort(*v123, v104);
-            v126 = DwmAsyncMagnSetDesktopTransform(v125, v124, (__int64 *)&unk_14036C6B0, 0, 0);
+            v113 = *(__int64 ***)(v112 + 8);
+            v114 = **v113;
+            v115 = (void *)ReferenceDwmApiPort(*v113, v96);
+            v116 = DwmAsyncMagnSetDesktopTransform(v115, v114, (__int64 *)&unk_14036C6B0, 0, 0);
             *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 232LL) = 0LL;
           }
           else
           {
-            v126 = 0;
+            v116 = 0;
           }
           if ( (v7 & 0x80000000) != 0 )
           {
             goto LABEL_106;
           }
-          if ( v126 < 0 )
+          if ( v116 < 0 )
           {
-            v7 = v126;
+            v7 = v116;
             goto LABEL_106;
           }
         }
         else
         {
-          v108 = *(_DWORD *)(v105 + 16);
-          if ( (v108 & 0x40) != 0 )
+          v100 = *(_DWORD *)(v97 + 16);
+          if ( (v100 & 0x40) != 0 )
           {
             if ( (unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
             {
-              ChangeCursorSynchronization(0LL, v109, v110, v111);
+              ChangeCursorSynchronization(0LL, v101);
             }
             else
             {
-              ChangeComposableCursor(0LL, v109, v110, v111);
+              ChangeComposableCursor(0LL, v101);
             }
-            *(_DWORD *)(v105 + 16) &= ~0x40u;
-            v108 = *(_DWORD *)(v105 + 16);
+            *(_DWORD *)(v97 + 16) &= ~0x40u;
+            v100 = *(_DWORD *)(v97 + 16);
           }
-          if ( (v108 & 0x20) != 0 )
+          if ( (v100 & 0x20) != 0 )
           {
             v7 = 0;
           }
           else
           {
-            v112 = *(_QWORD *)a3;
-            v113 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL);
-            v114 = **v113;
-            v115 = (void *)ReferenceDwmApiPort(*v113, v104);
-            v7 = DwmAsyncMagnDestroy(v115, v112, v114);
+            v102 = *(_QWORD *)a3;
+            v103 = *(__int64 ***)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 8LL);
+            v104 = **v103;
+            v105 = (void *)ReferenceDwmApiPort(*v103, v96);
+            v7 = DwmAsyncMagnDestroy(v105, v102, v104);
           }
-          HMAssignmentUnlock(v105 + 24);
-          v116 = *(void **)(v105 + 232);
-          if ( v116 )
+          HMAssignmentUnlock(v97 + 24);
+          v106 = *(void **)(v97 + 232);
+          if ( v106 )
           {
-            Win32FreePool(v116);
+            Win32FreePool(v106);
           }
-          v117 = *(void **)(v105 + 256);
-          if ( v117 )
+          v107 = *(void **)(v97 + 256);
+          if ( v107 )
           {
-            Win32FreePool(v117);
+            Win32FreePool(v107);
           }
           if ( (v7 & 0x80000000) != 0 )
           {
@@ -793,7 +781,7 @@ LABEL_130:
         }
         v7 = 0;
 LABEL_106:
-        v133 = (void *)v105;
+        v123 = (void *)v97;
         goto LABEL_130;
       }
     }
@@ -807,50 +795,50 @@ LABEL_111:
     {
       return v7;
     }
-    v85 = MagpFindLensContext(ThreadContext, a3);
-    v87 = v85;
-    if ( !v85 )
+    v80 = MagpFindLensContext(ThreadContext, a3);
+    v81 = v80;
+    if ( !v80 )
     {
       return v7;
     }
-    v88 = *(_QWORD *)(*((_QWORD *)v85 + 3) + 40LL);
-    v89 = *(_DWORD *)(v88 + 288);
-    if ( (v89 & 0xF) != 0
-      || (v91 = *(_QWORD *)(W32GetUserSessionState(v89, v88, v86) + 21040), *(_WORD *)(v91 + 6998) <= 0x60u) )
+    v82 = *(_QWORD *)(*((_QWORD *)v80 + 3) + 40LL);
+    v83 = *(unsigned int *)(v82 + 288);
+    if ( (v83 & 0xF) != 0
+      || (v85 = *(_QWORD *)(W32GetUserSessionState(v83, v82) + 21040), *(_WORD *)(v85 + 6998) <= 0x60u) )
     {
-      v101 = *Buf1;
-      v93 = (_DWORD *)((char *)v87 + 16);
-      if ( (*((_DWORD *)v87 + 4) & 2) == 0 )
+      v93 = *Buf1;
+      v86 = (_DWORD *)((char *)v81 + 16);
+      if ( (*((_DWORD *)v81 + 4) & 2) == 0 )
       {
-        *((_DWORD *)v87 + 8) = -v101;
-        v95 = Buf1[1];
+        *((_DWORD *)v81 + 8) = -v93;
+        v88 = Buf1[1];
         goto LABEL_70;
       }
-      v94 = _mm_cvtsi32_si128(v101);
+      v87 = _mm_cvtsi32_si128(v93);
     }
     else
     {
-      v93 = (_DWORD *)((char *)v87 + 16);
-      if ( (*((_DWORD *)v87 + 4) & 2) == 0 )
+      v86 = (_DWORD *)((char *)v81 + 16);
+      if ( (*((_DWORD *)v81 + 4) & 2) == 0 )
       {
-        UserSessionState = W32GetUserSessionState(v91, v90, v92);
-        *((_DWORD *)v87 + 8) = -EngMulDiv(
+        UserSessionState = W32GetUserSessionState(v85, v84);
+        *((_DWORD *)v81 + 8) = -EngMulDiv(
                                   *Buf1,
                                   *(unsigned __int16 *)(*(_QWORD *)(UserSessionState + 21040) + 6998LL),
                                   96);
-        v100 = W32GetUserSessionState(v98, v97, v99);
-        v95 = EngMulDiv(Buf1[1], *(unsigned __int16 *)(*(_QWORD *)(v100 + 21040) + 6998LL), 96);
+        v92 = W32GetUserSessionState(v91, v90);
+        v88 = EngMulDiv(Buf1[1], *(unsigned __int16 *)(*(_QWORD *)(v92 + 21040) + 6998LL), 96);
         goto LABEL_70;
       }
-      v94 = _mm_cvtsi32_si128(*Buf1);
+      v87 = _mm_cvtsi32_si128(*Buf1);
     }
-    *((_DWORD *)v87 + 8) = -(int)(_mm_cvtepi32_pd(v94).m128d_f64[0] * *((double *)v87 + 11));
-    v95 = (int)((double)(int)Buf1[1] * *((double *)v87 + 12));
+    *((_DWORD *)v81 + 8) = -(int)(_mm_cvtepi32_pd(v87).m128d_f64[0] * *((double *)v81 + 11));
+    v88 = (int)((double)(int)Buf1[1] * *((double *)v81 + 12));
 LABEL_70:
-    *((_DWORD *)v87 + 9) = -v95;
-    v102 = *(_OWORD *)Buf1;
-    *v93 |= 1u;
-    *(_OWORD *)((char *)v87 + 72) = v102;
+    *((_DWORD *)v81 + 9) = -v88;
+    v94 = *(_OWORD *)Buf1;
+    *v86 |= 1u;
+    *(_OWORD *)((char *)v81 + 72) = v94;
     return 0;
   }
   v17 = v16 - 1;
@@ -861,62 +849,62 @@ LABEL_70:
       return v7;
     }
     v45 = MagpFindLensContext(ThreadContext, a3);
-    v207 = v45;
-    v48 = v45;
+    v195 = v45;
+    v47 = v45;
     if ( !v45 )
     {
       return v7;
     }
-    v49 = *(double *)Buf1;
+    v48 = *(double *)Buf1;
     if ( a3 != (struct tagWND *)-1LL )
     {
-      *((double *)v45 + 5) = v49;
+      *((double *)v45 + 5) = v48;
       *((_QWORD *)v45 + 6) = *((_QWORD *)Buf1 + 1);
       *((_QWORD *)v45 + 7) = *((_QWORD *)Buf1 + 2);
       *((_QWORD *)v45 + 8) = *((_QWORD *)Buf1 + 3);
-      v71 = *(_QWORD *)(*((_QWORD *)v45 + 3) + 40LL);
-      if ( (*(_DWORD *)(v71 + 288) & 0xF) == 0 )
+      v70 = *(_QWORD *)(*((_QWORD *)v45 + 3) + 40LL);
+      if ( (*(_DWORD *)(v70 + 288) & 0xF) == 0 )
       {
-        v73 = *(_QWORD *)(W32GetUserSessionState(v71, v46, v47) + 21040);
-        if ( *(_WORD *)(v73 + 6998) > 0x60u )
+        v72 = *(_QWORD *)(W32GetUserSessionState(v70, v46) + 21040);
+        if ( *(_WORD *)(v72 + 6998) > 0x60u )
         {
-          v75 = *(_QWORD *)(W32GetUserSessionState(v73, v72, v74) + 21040);
-          *((double *)v48 + 7) = (double)*(unsigned __int16 *)(v75 + 6998) * *((double *)v48 + 7) / 96.0;
-          v78 = *(_QWORD *)(W32GetUserSessionState(v75, v76, v77) + 21040);
-          *((double *)v48 + 8) = (double)*(unsigned __int16 *)(v78 + 6998) * *((double *)v48 + 8) / 96.0;
-          v81 = *(_QWORD *)(W32GetUserSessionState(v78, v79, v80) + 21040);
-          *((double *)v48 + 5) = *(double *)Buf1 * 96.0 / (double)*(unsigned __int16 *)(v81 + 6998);
-          *((double *)v48 + 6) = *((double *)Buf1 + 1)
+          v73 = *(_QWORD *)(W32GetUserSessionState(v72, v71) + 21040);
+          *((double *)v47 + 7) = (double)*(unsigned __int16 *)(v73 + 6998) * *((double *)v47 + 7) / 96.0;
+          v75 = *(_QWORD *)(W32GetUserSessionState(v73, v74) + 21040);
+          *((double *)v47 + 8) = (double)*(unsigned __int16 *)(v75 + 6998) * *((double *)v47 + 8) / 96.0;
+          v77 = *(_QWORD *)(W32GetUserSessionState(v75, v76) + 21040);
+          *((double *)v47 + 5) = *(double *)Buf1 * 96.0 / (double)*(unsigned __int16 *)(v77 + 6998);
+          *((double *)v47 + 6) = *((double *)Buf1 + 1)
                                * 96.0
-                               / (double)*(unsigned __int16 *)(*(_QWORD *)(W32GetUserSessionState(v81, v82, v83) + 21040)
+                               / (double)*(unsigned __int16 *)(*(_QWORD *)(W32GetUserSessionState(v77, v78) + 21040)
                                                              + 6998LL);
         }
       }
       goto LABEL_58;
     }
-    if ( v49 != *((double *)Buf1 + 1) )
+    if ( v48 != *((double *)Buf1 + 1) )
     {
       return v7;
     }
     if ( !memcmp(Buf1, &xmmword_1403635A0, 0x20uLL) )
     {
-      v51 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
-      v52 = *(struct _MAG_LENS_CONTEXT **)(v51 + 232);
-      if ( !v52 )
+      v50 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
+      v51 = *(struct _MAG_LENS_CONTEXT **)(v50 + 232);
+      if ( !v51 )
       {
         v7 = 0;
         goto LABEL_53;
       }
-      if ( v48 != v52 )
+      if ( v47 != v51 )
       {
         return v7;
       }
-      v53 = *(__int64 ***)(v51 + 8);
-      v54 = (int)*((double *)Buf1 + 3);
-      v55 = **v53;
-      v56 = (int)*((double *)Buf1 + 2);
-      v57 = (void *)ReferenceDwmApiPort(*v53, v50);
-      v7 = DwmAsyncMagnSetDesktopTransform(v57, v55, (__int64 *)Buf1, v56, v54);
+      v52 = *(__int64 ***)(v50 + 8);
+      v53 = (int)*((double *)Buf1 + 3);
+      v54 = **v52;
+      v55 = (int)*((double *)Buf1 + 2);
+      v56 = (void *)ReferenceDwmApiPort(*v52, v49);
+      v7 = DwmAsyncMagnSetDesktopTransform(v56, v54, (__int64 *)Buf1, v55, v53);
       if ( (v7 & 0x80000000) != 0 )
       {
         return v7;
@@ -929,50 +917,50 @@ LABEL_70:
       {
         LOBYTE(v8) = *(_DWORD *)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 256LL) != 0;
       }
-      v59 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
-      v60 = *(struct _MAG_LENS_CONTEXT **)(v59 + 232);
-      if ( !v60 )
+      v58 = *(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL);
+      v59 = *(struct _MAG_LENS_CONTEXT **)(v58 + 232);
+      if ( !v59 )
       {
         if ( (_BYTE)v8 )
         {
           return v7;
         }
-        v61 = *(__int64 ***)(v59 + 8);
-        v62 = (int)*((double *)Buf1 + 3);
-        v63 = **v61;
-        v64 = (int)*((double *)Buf1 + 2);
-        v65 = (void *)ReferenceDwmApiPort(*v61, v58);
-        v7 = DwmAsyncMagnSetDesktopTransform(v65, v63, (__int64 *)Buf1, v64, v62);
+        v60 = *(__int64 ***)(v58 + 8);
+        v61 = (int)*((double *)Buf1 + 3);
+        v62 = **v60;
+        v63 = (int)*((double *)Buf1 + 2);
+        v64 = (void *)ReferenceDwmApiPort(*v60, v57);
+        v7 = DwmAsyncMagnSetDesktopTransform(v64, v62, (__int64 *)Buf1, v63, v61);
         if ( (v7 & 0x80000000) != 0 )
         {
           return v7;
         }
-        v48 = v207;
-        *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 232LL) = v207;
+        v47 = v195;
+        *(_QWORD *)(*(_QWORD *)(*((_QWORD *)v13 + 2) + 488LL) + 232LL) = v195;
 LABEL_53:
         if ( (v7 & 0x80000000) != 0 )
         {
           return v7;
         }
 LABEL_58:
-        *(_OWORD *)((char *)v48 + 88) = *(_OWORD *)Buf1;
-        v84 = *((_OWORD *)Buf1 + 1);
-        *((_DWORD *)v48 + 4) |= 2u;
-        *(_OWORD *)((char *)v48 + 104) = v84;
+        *(_OWORD *)((char *)v47 + 88) = *(_OWORD *)Buf1;
+        v79 = *((_OWORD *)Buf1 + 1);
+        *((_DWORD *)v47 + 4) |= 2u;
+        *(_OWORD *)((char *)v47 + 104) = v79;
         return 0;
       }
-      if ( v48 != v60 )
+      if ( v47 != v59 )
       {
         return v7;
       }
-      v66 = *(__int64 ***)(v59 + 8);
-      v67 = (int)*((double *)Buf1 + 3);
-      v68 = **v66;
-      v69 = (int)*((double *)Buf1 + 2);
-      v70 = (void *)ReferenceDwmApiPort(*v66, v58);
-      v7 = DwmAsyncMagnSetDesktopTransform(v70, v68, (__int64 *)Buf1, v69, v67);
+      v65 = *(__int64 ***)(v58 + 8);
+      v66 = (int)*((double *)Buf1 + 3);
+      v67 = **v65;
+      v68 = (int)*((double *)Buf1 + 2);
+      v69 = (void *)ReferenceDwmApiPort(*v65, v57);
+      v7 = DwmAsyncMagnSetDesktopTransform(v69, v67, (__int64 *)Buf1, v68, v66);
     }
-    v48 = v207;
+    v47 = v195;
     goto LABEL_53;
   }
   v18 = v17 - 1;

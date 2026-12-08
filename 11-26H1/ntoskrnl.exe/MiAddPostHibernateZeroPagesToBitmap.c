@@ -120,9 +120,7 @@ LABEL_22:
                            || (*(_DWORD *)(v13 + v18) & 0x8000000) != 0
                            && (v14 < 0xFFFFDE0000000000uLL
                             || v14 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-                            || MiIsDecayPfn(
-                                 v13 / 48,
-                                 (__int64)((unsigned __int128)(v13 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+                            || MiIsDecayPfn(v13 / 48)
                             || (v19 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v14) == 9)
                             ? 5
                             : HIBYTE(v19) & 7;

@@ -25,9 +25,8 @@ __int64 __fastcall VfThunkApplyPristineToAllSession(__int64 a1)
   memset(v7, 0, sizeof(v7));
   v2 = 0;
   _InterlockedExchange(&ViLookasideAlreadyLoadedDrivers, 0);
-  if ( !MmIsSessionAddress(
-          *(_QWORD *)(a1 + 48),
-          (unsigned int)_InterlockedExchange(&ViResourcesAlreadyLoadedDrivers, 0)) )
+  _InterlockedExchange(&ViResourcesAlreadyLoadedDrivers, 0);
+  if ( !MmIsSessionAddress(*(_QWORD *)(a1 + 48)) )
   {
     return ViThunkApplyPristineCurrentSession(a1);
   }

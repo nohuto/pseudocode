@@ -28,7 +28,8 @@ char __fastcall WheaRequestDeferredRecovery(signed __int64 a1, __int64 a2)
   }
   if ( _InterlockedIncrement(&WheaDrsItemsToProcess) == 1 )
   {
-    HalRequestDeferredRecoveryServiceInterrupt((unsigned int)_InterlockedExchange(&WheaPendingDrsInterrupt, 1));
+    _InterlockedExchange(&WheaPendingDrsInterrupt, 1);
+    HalRequestDeferredRecoveryServiceInterrupt();
   }
   return 1;
 }

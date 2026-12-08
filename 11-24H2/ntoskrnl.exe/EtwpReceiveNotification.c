@@ -43,7 +43,7 @@ __int64 __fastcall EtwpReceiveNotification(void *a1, unsigned int a2, char a3, _
     CurrentThread = KeGetCurrentThread();
     v10 = (signed __int64 *)(UserDirectoryTableBase + 16);
     --CurrentThread->KernelApcDisable;
-    v11 = KeAbPreAcquire(UserDirectoryTableBase + 16, 0LL, 0LL);
+    v11 = KeAbPreAcquire(UserDirectoryTableBase + 16, 0LL);
     v12 = v11;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(UserDirectoryTableBase + 16), 0LL) )
     {
@@ -73,7 +73,7 @@ LABEL_14:
         ExfReleasePushLock(v10);
       }
       KeAbPostRelease((ULONG_PTR)v10);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       return (unsigned int)-2147483622;
     }
     else
@@ -128,7 +128,7 @@ LABEL_12:
         ExfReleasePushLock(v22);
       }
       KeAbPostRelease((ULONG_PTR)v22);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       if ( v5 >= 0 )
       {
         v26 = _InterlockedIncrement((volatile signed __int32 *)(v17 + 20));

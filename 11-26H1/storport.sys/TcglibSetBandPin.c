@@ -25,7 +25,7 @@ __int64 __fastcall TcglibSetBandPin(int **a1, volatile __int32 *a2, __int64 a3, 
   __int64 v15; // [rsp+30h] [rbp-48h] BYREF
 
   v15 = 0LL;
-  v8 = TcglibpCheckContext((__int64)a1, (__int64)a2, a3, (unsigned int)a3);
+  v8 = TcglibpCheckContext((__int64)a1, (__int64)a2);
   if ( v8 >= 0 )
   {
     if ( _InterlockedCompareExchange((volatile signed __int32 *)(v7 + 28), 1, 0) == 1 )

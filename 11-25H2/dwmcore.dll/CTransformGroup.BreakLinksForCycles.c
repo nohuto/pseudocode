@@ -11,7 +11,6 @@
 void __fastcall CTransformGroup::BreakLinksForCycles(CTransformGroup *this)
 {
   struct CMILMatrix *v2; // rax
-  __int64 v3; // r9
 
   v2 = (struct CMILMatrix *)operator new(0x44uLL);
   if ( v2 )
@@ -21,7 +20,7 @@ void __fastcall CTransformGroup::BreakLinksForCycles(CTransformGroup *this)
   *((_QWORD *)this + 3) = v2;
   if ( v2 )
   {
-    CTransformGroup::GetRealizationWorker((CTransformGroup *)((char *)this - 184), 0LL, v2, v3);
+    CTransformGroup::GetRealizationWorker((CTransformGroup *)((char *)this - 184), 0LL, v2);
   }
   CCyclicResourceListEntry::BreakLinksForCycles(this);
 }

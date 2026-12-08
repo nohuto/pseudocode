@@ -28,57 +28,54 @@ char __fastcall UsbDevice_UcxEvtUpdate(__int64 a1, __int64 a2)
   unsigned int v12; // edx
   __int64 v13; // r8
   int v14; // edx
-  int v15; // eax
-  __int64 v16; // r9
-  __int64 v17; // rdx
-  __int64 v18; // rax
+  __int64 v15; // rax
   int DeviceSpeed; // eax
-  _DWORD *v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
+  _DWORD *v17; // rcx
+  __int64 v18; // r8
+  __int64 v19; // r9
+  int v20; // eax
+  int v21; // eax
+  int v22; // eax
   int v23; // eax
   int v24; // eax
-  int v25; // eax
-  int v26; // eax
-  int v27; // eax
-  __int64 v28; // r10
-  unsigned int v29; // edi
-  unsigned int v30; // eax
-  __int64 v31; // rcx
-  __int64 v32; // rax
-  __int64 v33; // rax
-  __int64 v34; // rax
-  __int64 v35; // rcx
+  __int64 v25; // r10
+  unsigned int v26; // edi
+  unsigned int v27; // eax
+  __int64 v28; // rcx
+  __int64 v29; // rax
+  __int64 v30; // rax
+  __int64 v31; // rax
+  __int64 v32; // rcx
   char result; // al
-  char v37[4]; // [rsp+30h] [rbp-68h]
-  _OWORD v38[2]; // [rsp+40h] [rbp-58h] BYREF
-  __int64 v39; // [rsp+60h] [rbp-38h]
+  char v34[4]; // [rsp+30h] [rbp-68h]
+  _OWORD v35[2]; // [rsp+40h] [rbp-58h] BYREF
+  __int64 v36; // [rsp+60h] [rbp-38h]
 
-  memset(v38, 0, sizeof(v38));
-  v39 = 0LL;
+  memset(v35, 0, sizeof(v35));
+  v36 = 0LL;
   if ( WdfClientVersionHigherThanFramework )
   {
     if ( (unsigned int)WdfStructureCount <= 0x33 )
     {
-      LOWORD(v38[0]) = -1;
+      LOWORD(v35[0]) = -1;
     }
     else
     {
-      LOWORD(v38[0]) = *(_WORD *)(WdfStructures + 408);
+      LOWORD(v35[0]) = *(_WORD *)(WdfStructures + 408);
     }
   }
   else
   {
-    LOWORD(v38[0]) = 40;
+    LOWORD(v35[0]) = 40;
   }
   (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _OWORD *))(WdfFunctions_01033 + 2128))(
     WdfDriverGlobals,
     a2,
-    v38);
-  v3 = *((_QWORD *)&v38[0] + 1);
+    v35);
+  v3 = *((_QWORD *)&v35[0] + 1);
   v4 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD, void *))(WdfFunctions_01033 + 1616))(
          WdfDriverGlobals,
-         *(_QWORD *)(*((_QWORD *)&v38[0] + 1) + 16LL),
+         *(_QWORD *)(*((_QWORD *)&v35[0] + 1) + 16LL),
          off_1400701A8);
   v5 = *(_DWORD *)(v3 + 24);
   v6 = v4;
@@ -105,131 +102,128 @@ char __fastcall UsbDevice_UcxEvtUpdate(__int64 a1, __int64 a2)
       v13 = *(_QWORD *)(v13 + 16);
     }
     v14 = *(_DWORD *)(v9 + 104) & 4;
-    v15 = v14;
     *(_DWORD *)(v13 + 4) |= 1u;
-    v16 = v14 != 0 ? 0x20 : 0;
-    v17 = (unsigned int)-v14;
-    *(_WORD *)((v15 != 0 ? 0x20 : 0) + v13 + 36) = *(_WORD *)(v3 + 48);
-    v18 = (_DWORD)v17 != 0 ? 72LL : 40LL;
-    *(_DWORD *)(v18 + v13) &= 0x3FFFFFu;
+    *(_WORD *)((v14 != 0 ? 0x20 : 0) + v13 + 36) = *(_WORD *)(v3 + 48);
+    v15 = v14 != 0 ? 72LL : 40LL;
+    *(_DWORD *)(v15 + v13) &= 0x3FFFFFu;
     if ( (*(_DWORD *)(*(_QWORD *)(v6 + 8) + 744LL) & 0x20000000) != 0 )
     {
-      DeviceSpeed = UsbDevice_GetDeviceSpeedEx((_DWORD *)v6, v17, v13, v16);
+      DeviceSpeed = UsbDevice_GetDeviceSpeedEx((_DWORD *)v6);
       if ( DeviceSpeed )
       {
-        v23 = DeviceSpeed - 1;
-        if ( v23 )
+        v20 = DeviceSpeed - 1;
+        if ( v20 )
         {
-          v24 = v23 - 1;
-          if ( v24 )
+          v21 = v20 - 1;
+          if ( v21 )
           {
-            v25 = v24 - 1;
-            if ( v25 )
+            v22 = v21 - 1;
+            if ( v22 )
             {
-              v26 = v25 - 1;
-              if ( v26 )
+              v23 = v22 - 1;
+              if ( v23 )
               {
-                v27 = v26 - 1;
-                if ( v27 )
+                v24 = v23 - 1;
+                if ( v24 )
                 {
-                  if ( v27 != 1 )
+                  if ( v24 != 1 )
                   {
                     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
                     {
-                      *(_DWORD *)v37 = UsbDevice_GetDeviceSpeedEx(v20);
+                      *(_DWORD *)v34 = UsbDevice_GetDeviceSpeedEx(v17);
                       WPP_RECORDER_SF_DD(
-                        *(PVOID *)(v28 + 72),
+                        *(PVOID *)(v25 + 72),
                         2u,
                         0xCu,
                         0x25u,
                         (LPGUID)&WPP_795a1f9e04fe3082754661d1ed6783d4_Traceguids,
                         *(unsigned __int8 *)(v6 + 143),
-                        *(_DWORD *)v37);
+                        *(_DWORD *)v34);
                     }
-                    v29 = -1073741811;
+                    v26 = -1073741811;
                     goto LABEL_44;
                   }
-                  v30 = *(_DWORD *)(v22 + v21 + 32) & 0xFF0FFFFF | 0x700000;
+                  v27 = *(_DWORD *)(v19 + v18 + 32) & 0xFF0FFFFF | 0x700000;
                 }
                 else
                 {
-                  v30 = *(_DWORD *)(v22 + v21 + 32) & 0xFF0FFFFF | 0x600000;
+                  v27 = *(_DWORD *)(v19 + v18 + 32) & 0xFF0FFFFF | 0x600000;
                 }
               }
               else
               {
-                v30 = *(_DWORD *)(v22 + v21 + 32) & 0xFF0FFFFF | 0x500000;
+                v27 = *(_DWORD *)(v19 + v18 + 32) & 0xFF0FFFFF | 0x500000;
               }
             }
             else
             {
-              v30 = *(_DWORD *)(v22 + v21 + 32) & 0xFF0FFFFF | 0x400000;
+              v27 = *(_DWORD *)(v19 + v18 + 32) & 0xFF0FFFFF | 0x400000;
             }
           }
           else
           {
-            v30 = *(_DWORD *)(v22 + v21 + 32) & 0xFF0FFFFF | 0x300000;
+            v27 = *(_DWORD *)(v19 + v18 + 32) & 0xFF0FFFFF | 0x300000;
           }
         }
         else
         {
-          v30 = *(_DWORD *)(v22 + v21 + 32) & 0xFF0FFFFF | 0x100000;
+          v27 = *(_DWORD *)(v19 + v18 + 32) & 0xFF0FFFFF | 0x100000;
         }
       }
       else
       {
-        v30 = *(_DWORD *)(v22 + v21 + 32) & 0xFF0FFFFF | 0x200000;
+        v27 = *(_DWORD *)(v19 + v18 + 32) & 0xFF0FFFFF | 0x200000;
       }
-      *(_DWORD *)(v22 + v21 + 32) = v30;
+      *(_DWORD *)(v19 + v18 + 32) = v27;
     }
     memset((void *)(v6 + 464), 0, 0x60uLL);
     *(_DWORD *)(v6 + 500) = 13312;
     *(_QWORD *)(v6 + 504) = UsbDevice_UpdateCompletion;
     *(_BYTE *)(v6 + 503) = *(_BYTE *)(v6 + 143);
     *(_QWORD *)(v6 + 512) = v6;
-    v31 = *(_BYTE *)(v6 + 665) != 0 ? 656LL : 648LL;
-    v32 = *(_QWORD *)(v31 + v6);
-    if ( v32 )
+    v28 = *(_BYTE *)(v6 + 665) != 0 ? 656LL : 648LL;
+    v29 = *(_QWORD *)(v28 + v6);
+    if ( v29 )
     {
-      v32 = *(_QWORD *)(v32 + 24);
+      v29 = *(_QWORD *)(v29 + 24);
     }
-    *(_QWORD *)(v6 + 488) = v32;
-    v33 = *(_QWORD *)(v31 + v6);
-    if ( v33 )
+    *(_QWORD *)(v6 + 488) = v29;
+    v30 = *(_QWORD *)(v28 + v6);
+    if ( v30 )
     {
-      v33 = *(_QWORD *)(v33 + 16);
+      v30 = *(_QWORD *)(v30 + 16);
     }
-    *(_QWORD *)(v6 + 536) = v33;
-    v34 = *(_QWORD *)(v31 + v6);
-    if ( v34 )
+    *(_QWORD *)(v6 + 536) = v30;
+    v31 = *(_QWORD *)(v28 + v6);
+    if ( v31 )
     {
-      LODWORD(v34) = *(_DWORD *)(v34 + 44);
+      LODWORD(v31) = *(_DWORD *)(v31 + 44);
     }
-    v35 = *(_QWORD *)(v6 + 8);
-    *(_DWORD *)(v6 + 544) = v34;
+    v32 = *(_QWORD *)(v6 + 8);
+    *(_DWORD *)(v6 + 544) = v31;
     *(_DWORD *)(v6 + 548) = 1;
     *(_QWORD *)(v6 + 552) = v6;
-    if ( Controller_IsControllerAccessible(v35) )
+    if ( Controller_IsControllerAccessible(v32) )
     {
       *(_QWORD *)(v6 + 432) = a2;
       *(_BYTE *)(v6 + 440) = 0;
       return Command_SendCommand(v8, v6 + 464);
     }
-    v29 = -1073741810;
+    v26 = -1073741810;
     goto LABEL_44;
   }
   if ( (v5 & 0x80u) == 0
     || (*(_DWORD *)(v7 + 744) & 0x10000000) == 0
     || (result = UsbDevice_QueueTunnelStateDSM(v6, v3)) == 0 )
   {
-    v29 = 0;
+    v26 = 0;
     UsbDevice_UpdateUsbDevice(v6, v3);
 LABEL_44:
     *(_QWORD *)(v6 + 432) = 0LL;
     return (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD))(WdfFunctions_01033 + 2104))(
              WdfDriverGlobals,
              a2,
-             v29);
+             v26);
   }
   return result;
 }

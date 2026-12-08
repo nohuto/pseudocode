@@ -7,15 +7,14 @@
  *     ?UpdateDesktopMonitorNavigationOrder@@YAXXZ
  */
 
-void __fastcall SortMonitorsInSpatialOrder(int a1, int a2, __int64 a3)
+void __fastcall SortMonitorsInSpatialOrder(__int64 a1, __int64 a2)
 {
-  int v3; // edx
-  _DWORD **v4; // rcx
-  __int64 v5; // r8
+  __int64 v2; // rdx
+  _DWORD **v3; // rcx
 
-  v4 = *(_DWORD ***)(W32GetUserSessionState(a1, a2, a3) + 58104);
-  if ( **v4 )
+  v3 = *(_DWORD ***)(W32GetUserSessionState(a1, a2) + 58104);
+  if ( **v3 )
   {
-    UpdateDesktopMonitorNavigationOrder((int)v4, v3, v5);
+    UpdateDesktopMonitorNavigationOrder((__int64)v3, v2);
   }
 }

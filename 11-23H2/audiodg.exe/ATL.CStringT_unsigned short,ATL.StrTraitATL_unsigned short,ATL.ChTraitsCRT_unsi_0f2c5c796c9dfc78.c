@@ -23,7 +23,7 @@ const void **__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned s
   {
     LODWORD(v4) = 0;
 LABEL_5:
-    ATL::CSimpleStringT<unsigned short,0>::SetString(a1, a2, (unsigned int)v4);
+    ATL::CSimpleStringT<unsigned short,0>::SetString(a1, a2, v4);
     return a1;
   }
   if ( (unsigned __int64)a2 >= 0x10000 )

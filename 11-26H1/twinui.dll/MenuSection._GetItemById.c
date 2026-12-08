@@ -11,33 +11,31 @@
 
 _QWORD *__fastcall MenuSection::_GetItemById(__int64 a1, __int64 a2, __int64 a3, bool *a4)
 {
-  __int64 *v5; // rax
-  _QWORD *v6; // rcx
-  _QWORD *v7; // rax
-  _DWORD *v8; // r8
-  _DWORD *v9; // r9
-  _QWORD *v10; // r11
-  __int64 v11; // r10
-  _QWORD *v12; // rax
-  _QWORD *v13; // r11
-  __int64 v15; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v16; // [rsp+38h] [rbp+10h] BYREF
+  _QWORD *v5; // rcx
+  _QWORD *v6; // rax
+  _DWORD *v7; // r8
+  _DWORD *v8; // r9
+  _QWORD *v9; // r11
+  __int64 v10; // r10
+  _QWORD *v11; // rax
+  _QWORD *v12; // r11
+  __int64 v14; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v15; // [rsp+38h] [rbp+10h] BYREF
 
-  v5 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         a1 + 8,
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    a1 + 8,
+    &v14);
+  v6 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v5,
          &v15);
-  v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v6,
-         &v16,
-         *v5);
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_InputDialMenuItem_______lambda_962c55e36c35a131e360f3ca9deb7d7a___(
-    v10,
-    (_DWORD *)*v7,
-    v8,
-    v9);
-  v12 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-          v11,
-          &v15);
-  *a4 = *v13 != *v12;
-  return v13;
+    v9,
+    (_DWORD *)*v6,
+    v7,
+    v8);
+  v11 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+          v10,
+          &v14);
+  *a4 = *v12 != *v11;
+  return v12;
 }

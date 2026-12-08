@@ -17,12 +17,12 @@
  *     ?Compare@CMonitorTopology@@QEBA?AW4InputTracing_MonitorTopologyCompareResult@@PEBV1@W4CompareType@1@@Z
  */
 
-__int64 __fastcall CMonitorTopology::CompareToCurrent(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall CMonitorTopology::CompareToCurrent(__int64 a1, __int64 a2)
 {
-  int v4; // ebx
+  int v2; // ebx
   __int64 UserSessionState; // rax
 
-  v4 = a2;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  return CMonitorTopology::Compare(a1, *(_QWORD *)(UserSessionState + 72488), v4);
+  v2 = a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  return CMonitorTopology::Compare(a1, *(_QWORD *)(UserSessionState + 72488), v2);
 }

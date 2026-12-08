@@ -618,7 +618,7 @@ LABEL_277:
         MilInstrumentationCheckHR_MaybeFailFast(v9, &dword_18033C0D8, 2u, v41, 0x31Fu, 0LL);
         goto LABEL_278;
       case 0x10:
-        v42 = CExpressionValueStack::Divide(a2, (__int64)_ImageBase, v17);
+        v42 = CExpressionValueStack::Divide(a2);
         v20 = v42;
         if ( v42 >= 0 )
         {
@@ -762,7 +762,7 @@ LABEL_277:
         MilInstrumentationCheckHR_MaybeFailFast(v9, &dword_18033C0D8, 2u, v66, 0x383u, 0LL);
         goto LABEL_278;
       case 0x20:
-        v67 = CExpressionValueStack::Normalize(a2, (__int64)_ImageBase, v17);
+        v67 = CExpressionValueStack::Normalize(a2);
         v20 = v67;
         if ( v67 >= 0 )
         {

@@ -26,7 +26,7 @@ int __fastcall MiReplenishLocalCommit(__int64 a1, __int64 a2, unsigned __int64 a
     if ( v5 >= v9 && a3 < v9
       || (v10 = (unsigned __int64 *)(a1 + 16408), v11 = *(_QWORD *)(a1 + 16408), v5 >= v11) && a3 < v11 )
     {
-      MiSyncCommitSignals(a1, 0LL, a3, a4);
+      MiSyncCommitSignals(a1, 0);
       v10 = (unsigned __int64 *)(a1 + 16408);
     }
     if ( v5 > *(_QWORD *)(a1 + 0x4000) )
@@ -46,9 +46,9 @@ int __fastcall MiReplenishLocalCommit(__int64 a1, __int64 a2, unsigned __int64 a
     }
     v14 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17576), -a4);
     v15 = *(_QWORD *)(a1 + 16416);
-    if ( v14 >= v15 && v14 - a4 < v15 || (v15 = *v10, LODWORD(v8) = v14 - a4, v14 - a4 < *v10) && v14 >= v15 )
+    if ( v14 >= v15 && v14 - a4 < v15 || (LODWORD(v8) = v14 - a4, v14 - a4 < *v10) && v14 >= *v10 )
     {
-      LODWORD(v8) = MiSyncCommitSignals(a1, 0LL, v15, 512LL);
+      LODWORD(v8) = MiSyncCommitSignals(a1, 0);
     }
   }
   return v8;

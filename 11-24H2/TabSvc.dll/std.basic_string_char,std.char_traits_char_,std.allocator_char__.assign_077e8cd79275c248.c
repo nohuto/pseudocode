@@ -39,7 +39,7 @@ void **__fastcall std::string::assign(_QWORD *a1, char *Src, size_t Size)
 LABEL_13:
     if ( Size == -1LL )
     {
-      std::string::_Xlen((__int64)v5);
+      std::string::_Xlen();
     }
     if ( v5[3] >= Size )
     {

@@ -30,10 +30,10 @@ __int64 __fastcall IopAddMiniDumpPagesToPartialKernelDump(
   SIZE_T v11; // r9
   __int64 v12; // r10
   int v13; // r11d
-  int v14; // ebx
+  signed int v14; // ebx
   __int64 v15; // rcx
   unsigned int v16; // eax
-  unsigned int v17; // r8d
+  int v17; // r8d
   unsigned int v18; // eax
   char v19; // al
   unsigned __int64 v20; // rdi
@@ -71,7 +71,7 @@ __int64 __fastcall IopAddMiniDumpPagesToPartialKernelDump(
   {
     v17 = (v9 >> 31) & 9 | 0x1030000;
 LABEL_24:
-    DumpCtlCheckExitStatus(v17, (unsigned int)v14);
+    DumpCtlCheckExitStatus(v17, v14);
     return (unsigned int)v14;
   }
   v15 = *(_QWORD *)(CrashdmpDumpBlock + 8);

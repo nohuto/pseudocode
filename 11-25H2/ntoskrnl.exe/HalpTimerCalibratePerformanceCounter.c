@@ -57,9 +57,9 @@ __int64 __fastcall HalpTimerCalibratePerformanceCounter(__int64 a1, __int64 a2)
       {
         v11 = *(_QWORD *)(a1 + 200);
         v12 = HalpTimerGetInternalData(a1);
-        if ( *(__int64 (**)(__int64))(a1 + 112) == HalpHpetQueryCounter )
+        if ( *(__int64 (**)())(a1 + 112) == HalpHpetQueryCounter )
         {
-          v13 = HalpHpetQueryCounter(v12);
+          v13 = HalpHpetQueryCounter();
         }
         else
         {

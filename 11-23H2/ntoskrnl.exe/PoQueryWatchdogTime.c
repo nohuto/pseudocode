@@ -17,24 +17,24 @@
 
 BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemaining)
 {
-  __int64 v2; // r8
-  _DWORD *SchedulerAssist; // r9
-  unsigned __int64 v4; // rdi
+  unsigned __int64 v2; // rdi
   _QWORD *DeviceNode; // rbx
   unsigned __int8 CurrentIrql; // dl
-  _QWORD *v8; // rdx
-  __int64 v9; // rdx
-  __int64 v10; // rdx
-  __int64 v11; // rax
-  __int64 v12; // rcx
-  unsigned __int64 v13; // rbx
+  _QWORD *v6; // rdx
+  __int64 v7; // rdx
+  __int64 v8; // rdx
+  __int64 v9; // rax
+  __int64 v10; // rcx
+  unsigned __int64 v11; // rbx
   BOOLEAN result; // al
-  __int64 v15; // r10
-  __int64 v16; // r15
-  unsigned __int64 v17; // rbp
-  __int64 v18; // rax
-  unsigned __int8 v19; // al
+  _DWORD *SchedulerAssist; // r9
+  __int64 v14; // r10
+  __int64 v15; // r15
+  unsigned __int64 v16; // rbp
+  __int64 v17; // rax
+  unsigned __int8 v18; // al
   struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *v20; // r9
   int v21; // eax
   bool v22; // zf
   __int64 v23; // rbp
@@ -42,21 +42,22 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   unsigned __int64 v25; // rax
   unsigned __int8 v26; // al
   struct _KPRCB *v27; // r10
-  int v28; // eax
-  struct _KPRCB *v29; // r9
-  _DWORD *v30; // r8
-  int v31; // eax
+  _DWORD *v28; // r9
+  int v29; // eax
+  struct _KPRCB *v30; // r9
+  _DWORD *v31; // r8
+  int v32; // eax
   unsigned __int64 UnbiasedInterruptTime; // rax
-  BOOLEAN v33; // cl
-  unsigned __int64 v34; // rdi
-  signed __int32 v35[8]; // [rsp+0h] [rbp-68h] BYREF
-  __int128 v36; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v37; // [rsp+30h] [rbp-38h]
+  BOOLEAN v34; // cl
+  unsigned __int64 v35; // rdi
+  signed __int32 v36[8]; // [rsp+0h] [rbp-68h] BYREF
+  __int128 v37; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v38; // [rsp+30h] [rbp-38h]
   __int64 retaddr; // [rsp+68h] [rbp+0h]
 
+  v38 = 0LL;
+  v2 = -1LL;
   v37 = 0LL;
-  v4 = -1LL;
-  v36 = 0LL;
   if ( Pdo )
   {
     DeviceNode = Pdo->DeviceObjectExtension->DeviceNode;
@@ -65,8 +66,8 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   {
     DeviceNode = 0LL;
   }
-  *(_QWORD *)&v36 = 0LL;
-  *((_QWORD *)&v36 + 1) = &PopIrpLock;
+  *(_QWORD *)&v37 = 0LL;
+  *((_QWORD *)&v37 + 1) = &PopIrpLock;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
@@ -74,73 +75,71 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
     if ( CurrentIrql == 2 )
     {
-      LODWORD(v15) = 4;
+      LODWORD(v14) = 4;
     }
     else
     {
-      v15 = (-1LL << (CurrentIrql + 1)) & 4;
+      v14 = (-1LL << (CurrentIrql + 1)) & 4;
     }
-    v2 = (unsigned int)v15 | SchedulerAssist[5];
-    SchedulerAssist[5] = v2;
+    SchedulerAssist[5] |= v14;
   }
-  LOBYTE(v37) = CurrentIrql;
+  LOBYTE(v38) = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 0x21) != 0 )
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)&v36, (volatile __int64 *)&PopIrpLock);
+    KiAcquireQueuedSpinLockInstrumented((__int64)&v37, (volatile __int64 *)&PopIrpLock);
   }
   else
   {
-    v8 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&PopIrpLock, (__int64)&v36);
-    if ( v8 )
+    v6 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&PopIrpLock, (__int64)&v37);
+    if ( v6 )
     {
-      KxWaitForLockOwnerShip((__int64)&v36, v8);
+      KxWaitForLockOwnerShip((__int64)&v37, v6);
     }
   }
-  v9 = DeviceNode[33];
+  v7 = DeviceNode[33];
   PopIrpLockThread = (__int64)KeGetCurrentThread();
-  if ( v9 )
+  if ( v7 )
   {
-    v16 = *(_QWORD *)(v9 + 72LL * *(char *)(v9 + 66) + 200);
-    v17 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v16 + 288));
-    if ( *(_DWORD *)(v16 + 296) == 1 )
+    v15 = *(_QWORD *)(v7 + 72LL * *(char *)(v7 + 66) + 200);
+    v16 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v15 + 288));
+    if ( *(_DWORD *)(v15 + 296) == 1 )
     {
-      v18 = *(_QWORD *)(v16 + 48) + 10000000LL * (unsigned int)PopComputeWatchdogTimeout(v16);
-      if ( v18 != -1 )
+      v17 = *(_QWORD *)(v15 + 48) + 10000000LL * (unsigned int)PopComputeWatchdogTimeout(v15);
+      if ( v17 != -1 )
       {
-        v4 = v18;
+        v2 = v17;
       }
     }
-    KxReleaseSpinLock((volatile signed __int64 *)(v16 + 288));
+    KxReleaseSpinLock((volatile signed __int64 *)(v15 + 288));
     if ( (_DWORD)KiIrqlFlags )
     {
-      v19 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v19 <= 0xFu && (unsigned __int8)v17 <= 0xFu && v19 >= 2u )
+      v18 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v18 <= 0xFu && (unsigned __int8)v16 <= 0xFu && v18 >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v21 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v17 + 1));
-        v22 = (v21 & SchedulerAssist[5]) == 0;
-        v2 = (unsigned int)v21 & SchedulerAssist[5];
-        SchedulerAssist[5] = v2;
+        v20 = CurrentPrcb->SchedulerAssist;
+        v21 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v16 + 1));
+        v22 = (v21 & v20[5]) == 0;
+        v20[5] &= v21;
         if ( v22 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
-    __writecr8(v17);
+    __writecr8(v16);
   }
-  v10 = DeviceNode[35];
-  if ( v10 )
+  v8 = DeviceNode[35];
+  if ( v8 )
   {
-    v23 = *(_QWORD *)(v10 + 72LL * *(char *)(v10 + 66) + 200);
+    v23 = *(_QWORD *)(v8 + 72LL * *(char *)(v8 + 66) + 200);
     v24 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v23 + 288));
     if ( *(_DWORD *)(v23 + 296) == 1 )
     {
       v25 = *(_QWORD *)(v23 + 48) + 10000000LL * (unsigned int)PopComputeWatchdogTimeout(v23);
-      if ( v25 < v4 )
+      if ( v25 < v2 )
       {
-        v4 = v25;
+        v2 = v25;
       }
     }
     KxReleaseSpinLock((volatile signed __int64 *)(v23 + 288));
@@ -150,11 +149,10 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
       if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v26 <= 0xFu && (unsigned __int8)v24 <= 0xFu && v26 >= 2u )
       {
         v27 = KeGetCurrentPrcb();
-        SchedulerAssist = v27->SchedulerAssist;
-        v28 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v24 + 1));
-        v22 = (v28 & SchedulerAssist[5]) == 0;
-        v2 = (unsigned int)v28 & SchedulerAssist[5];
-        SchedulerAssist[5] = v2;
+        v28 = v27->SchedulerAssist;
+        v29 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v24 + 1));
+        v22 = (v29 & v28[5]) == 0;
+        v28[5] &= v29;
         if ( v22 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)v27);
@@ -166,68 +164,68 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   PopIrpLockThread = 0LL;
   if ( (BYTE6(PerfGlobalGroupMask[0]) & 1) != 0 )
   {
-    KiReleaseQueuedSpinLockInstrumented((__int64 *)&v36, retaddr, v2, (__int64)SchedulerAssist);
+    KiReleaseQueuedSpinLockInstrumented((__int64 *)&v37, retaddr);
     goto LABEL_12;
   }
-  _m_prefetchw(&v36);
-  v11 = v36;
-  if ( !(_QWORD)v36 )
+  _m_prefetchw(&v37);
+  v9 = v37;
+  if ( !(_QWORD)v37 )
   {
-    v12 = (__int64)&v36;
-    if ( (__int128 *)_InterlockedCompareExchange64(*((volatile signed __int64 **)&v36 + 1), 0LL, (signed __int64)&v36) == &v36 )
+    v10 = (__int64)&v37;
+    if ( (__int128 *)_InterlockedCompareExchange64(*((volatile signed __int64 **)&v37 + 1), 0LL, (signed __int64)&v37) == &v37 )
     {
       goto LABEL_12;
     }
-    v11 = KxWaitForLockChainValid((__int64 *)&v36);
+    v9 = KxWaitForLockChainValid((__int64 *)&v37);
   }
-  *(_QWORD *)&v36 = 0LL;
-  v12 = *((_QWORD *)&v36 + 1);
-  if ( (((unsigned __int8)v12 ^ (unsigned __int8)_InterlockedExchange64(
-                                                   (volatile __int64 *)(v11 + 8),
-                                                   *((__int64 *)&v36 + 1))) & 4) != 0 )
+  *(_QWORD *)&v37 = 0LL;
+  v10 = *((_QWORD *)&v37 + 1);
+  if ( (((unsigned __int8)v10 ^ (unsigned __int8)_InterlockedExchange64(
+                                                   (volatile __int64 *)(v9 + 8),
+                                                   *((__int64 *)&v37 + 1))) & 4) != 0 )
   {
-    _InterlockedOr(v35, 0);
-    KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v11 + 8) >> 5) & 0x7F], 0LL));
+    _InterlockedOr(v36, 0);
+    KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v9 + 8) >> 5) & 0x7F], 0LL));
   }
 LABEL_12:
-  v13 = (unsigned __int8)v37;
+  v11 = (unsigned __int8)v38;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v12 = KeGetCurrentIrql();
+    v10 = KeGetCurrentIrql();
     if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
-      && (unsigned __int8)v12 <= 0xFu
-      && (unsigned __int8)v37 <= 0xFu
-      && (unsigned __int8)v12 >= 2u )
+      && (unsigned __int8)v10 <= 0xFu
+      && (unsigned __int8)v38 <= 0xFu
+      && (unsigned __int8)v10 >= 2u )
     {
-      v29 = KeGetCurrentPrcb();
-      v30 = v29->SchedulerAssist;
-      v12 = (unsigned int)(unsigned __int8)v37 + 1;
-      v31 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v37 + 1));
-      v22 = (v31 & v30[5]) == 0;
-      v30[5] &= v31;
+      v30 = KeGetCurrentPrcb();
+      v31 = v30->SchedulerAssist;
+      v10 = (unsigned int)(unsigned __int8)v38 + 1;
+      v32 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v38 + 1));
+      v22 = (v32 & v31[5]) == 0;
+      v31[5] &= v32;
       if ( v22 )
       {
-        KiRemoveSystemWorkPriorityKick((__int64)v29);
+        KiRemoveSystemWorkPriorityKick((__int64)v30);
       }
     }
   }
-  __writecr8(v13);
-  if ( v4 == -1LL )
+  __writecr8(v11);
+  if ( v2 == -1LL )
   {
     return 0;
   }
-  LOBYTE(v12) = 1;
-  UnbiasedInterruptTime = KiQueryUnbiasedInterruptTime(v12);
-  if ( UnbiasedInterruptTime <= v4 )
+  LOBYTE(v10) = 1;
+  UnbiasedInterruptTime = KiQueryUnbiasedInterruptTime(v10);
+  if ( UnbiasedInterruptTime <= v2 )
   {
-    v34 = v4 - UnbiasedInterruptTime;
-    result = v33;
-    *SecondsRemaining = v34 / 0x989680;
+    v35 = v2 - UnbiasedInterruptTime;
+    result = v34;
+    *SecondsRemaining = v35 / 0x989680;
   }
   else
   {
     *SecondsRemaining = 0;
-    return v33;
+    return v34;
   }
   return result;
 }

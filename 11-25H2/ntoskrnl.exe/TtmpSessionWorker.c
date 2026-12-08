@@ -23,7 +23,7 @@ void __fastcall TtmpSessionWorker(volatile unsigned __int32 *a1)
   volatile unsigned __int32 v2; // r14d
   unsigned int v3; // esi
   struct _KTHREAD *CurrentThread; // rax
-  unsigned int v5; // r15d
+  int v5; // r15d
   unsigned int v6; // ebx
   unsigned int v7; // eax
   unsigned int v8; // ebx
@@ -56,7 +56,7 @@ void __fastcall TtmpSessionWorker(volatile unsigned __int32 *a1)
     {
       break;
     }
-    TtmiLogSessionWorkerPass(v2, v8, v5);
+    TtmiLogSessionWorkerPass(v2, v8);
     if ( (v8 & 2) != 0 )
     {
       TtmiSessionTerminalListWorker((__int64)a1, &v16, &v17);

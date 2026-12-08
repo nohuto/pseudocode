@@ -7,7 +7,7 @@
  *     StorIsMFNDSupported
  */
 
-char __fastcall StorGetLogForMFNDChildControllerAsyncEvent(__int64 a1, __int64 a2, unsigned __int16 *a3)
+char __fastcall StorGetLogForMFNDChildControllerAsyncEvent(__int64 a1, unsigned int a2, unsigned __int16 *a3)
 {
   __int64 v4; // r14
   int v6; // edx
@@ -31,8 +31,8 @@ char __fastcall StorGetLogForMFNDChildControllerAsyncEvent(__int64 a1, __int64 a
   _IO_WORKITEM *v24; // rcx
   __int64 v26; // rcx
 
-  v4 = (unsigned int)a2;
-  if ( !StorIsMFNDSupported(a1, a2, 0LL, 0LL) )
+  v4 = a2;
+  if ( !StorIsMFNDSupported(a1) )
   {
     return 0;
   }

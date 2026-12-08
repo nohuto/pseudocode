@@ -35,7 +35,7 @@ void __fastcall rimProcessCompleteFrame(HANDLE *a1, LARGE_INTEGER *a2, LARGE_INT
   else if ( *((_BYTE *)a1 + 776) )
   {
     *((_BYTE *)a1 + 776) = 0;
-    InputTraceLogging::RIM::DispatchFrame((__int64)a2, (__int64)a3, 0LL);
+    InputTraceLogging::RIM::DispatchFrame((__int64)a2, (__int64)a3);
     rimDispatchCompleteFrames((struct RawInputManagerObject *)a1, a2, (__int64)a3, a3, a3->LowPart);
   }
   else

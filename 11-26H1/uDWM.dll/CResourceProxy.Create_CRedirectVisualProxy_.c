@@ -34,7 +34,7 @@ __int64 __fastcall CResourceProxy::Create<CRedirectVisualProxy>(struct IDwmChann
     v14 = v8;
     if ( v8 )
     {
-      v8 = CRedirectVisualProxy::CRedirectVisualProxy(v8, a1, v12);
+      v8 = CRedirectVisualProxy::CRedirectVisualProxy(v8, a1);
     }
     v13 = v8;
     if ( v8 )

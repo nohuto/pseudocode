@@ -58,7 +58,7 @@ void __fastcall ObDereferenceDeviceMap(volatile signed __int64 *P, unsigned int 
   CurrentThread = KeGetCurrentThread();
   v9 = (unsigned __int64 *)(ServerSiloGlobals + 120);
   --CurrentThread->SpecialApcDisable;
-  v10 = KeAbPreAcquire((__int64)(ServerSiloGlobals + 120), 0LL, 0LL);
+  v10 = KeAbPreAcquire((__int64)(ServerSiloGlobals + 120), 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
   {

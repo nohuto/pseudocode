@@ -22,7 +22,7 @@ bool __fastcall RtlpFindDynamicEHContinuationTarget(unsigned __int64 a1)
   Process = KeGetCurrentThread()->ApcState.Process;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire((__int64)&Process[4].ReadyListHead, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&Process[4].ReadyListHead, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&Process[4].ReadyListHead, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&Process[4].ReadyListHead, 0, v4, (__int64)&Process[4].ReadyListHead);

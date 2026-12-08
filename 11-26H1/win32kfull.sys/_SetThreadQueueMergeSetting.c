@@ -18,8 +18,6 @@ __int64 __fastcall SetThreadQueueMergeSetting(__int64 a1, int a2)
   __int64 CurrentProcessWin32Process; // rax
   __int64 v8; // rcx
   __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
 
   v2 = a2;
   if ( (a2 & 0xFFFFFFFE) != 0 )
@@ -48,7 +46,7 @@ __int64 __fastcall SetThreadQueueMergeSetting(__int64 a1, int a2)
         if ( (v2 & 1) != 0 )
         {
           if ( tagQ::AreMultipleThreadsAttached(*(tagQ **)(v5 + 464))
-            || FindShellFrameThreadFromAssociation((struct tagTHREADINFO *)v5, v9, v10, v11) )
+            || FindShellFrameThreadFromAssociation((struct tagTHREADINFO *)v5, v9) )
           {
             v3 = 170;
             goto LABEL_19;

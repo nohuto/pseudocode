@@ -44,7 +44,7 @@ void __fastcall MiDeleteHotPatchEntry(char *P)
     ProcessHotPatchContext = MiGetProcessHotPatchContext(Process, 0);
     --CurrentThread->SpecialApcDisable;
     v6 = ProcessHotPatchContext + 2;
-    v7 = KeAbPreAcquire((__int64)(ProcessHotPatchContext + 2), 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)(ProcessHotPatchContext + 2), 0LL);
     v8 = v7;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
     {

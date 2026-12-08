@@ -19,43 +19,35 @@
 
 __int64 __fastcall HalpInitializeInterrupts(__int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  int v4; // ebx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  unsigned int v7; // ebx
+  int v2; // ebx
+  unsigned int v3; // ebx
   void *MemoryInternal; // rax
-  unsigned int v9; // ebx
-  void *v10; // rax
-  unsigned int v11; // ebx
-  void *v12; // rax
+  unsigned int v5; // ebx
+  void *v6; // rax
+  unsigned int v7; // ebx
+  void *v8; // rax
+  void *v9; // rax
+  unsigned int v10; // ebx
+  void *v11; // rax
+  unsigned int v12; // ebx
   void *v13; // rax
-  unsigned int v14; // ebx
-  void *v15; // rax
-  unsigned int v16; // ebx
-  void *v17; // rax
+  __int64 v14; // r9
+  __int64 v15; // r9
+  __int64 v16; // r9
+  __int64 v17; // r9
   __int64 v18; // r9
   __int64 v19; // r9
   __int64 v20; // r9
   __int64 v21; // r9
-  __int64 v22; // r9
-  __int64 v23; // r9
-  __int64 v24; // r9
-  __int64 v25; // r9
   ULONG_PTR *i; // rdi
-  ULONG_PTR *v27; // rcx
-  int v28; // eax
-  _DWORD *v29; // rax
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // r9
-  unsigned int v34; // ecx
-  int v35; // eax
-  ULONG_PTR *v37; // [rsp+60h] [rbp+18h] BYREF
+  ULONG_PTR *v23; // rcx
+  int v24; // eax
+  _DWORD *v25; // rax
+  unsigned int v26; // ecx
+  int v27; // eax
+  ULONG_PTR *v29; // [rsp+60h] [rbp+18h] BYREF
 
-  v37 = 0LL;
+  v29 = 0LL;
   HalpInterruptOverridesLock = 0LL;
   HalpInterruptLocalUnitErrorLock = 0LL;
   dword_140FC3C44 = 0;
@@ -63,115 +55,115 @@ __int64 __fastcall HalpInitializeInterrupts(__int64 a1)
   HalpInterruptOverrides = (__int64)&HalpInterruptOverrides;
   HalpInterruptPhysicalTargets = 2097153;
   memset_0(qword_140FC3C48, 0, 0x100uLL);
-  v4 = HalpInterruptParseAcpiTables(a1, 0);
-  if ( v4 < 0 )
+  v2 = HalpInterruptParseAcpiTables(a1, 0);
+  if ( v2 < 0 )
   {
     goto LABEL_4;
   }
-  HalpInterruptMaxProcessors = HalQueryMaximumProcessorCount(v3, v2, v5, v6);
-  v7 = 24 * HalpInterruptMaxProcessors;
+  HalpInterruptMaxProcessors = HalQueryMaximumProcessorCount();
+  v3 = 24 * HalpInterruptMaxProcessors;
   MemoryInternal = (void *)HalpMmAllocateMemoryInternal(24 * HalpInterruptMaxProcessors, 1u);
   HalpInterruptTargets = (__int64)MemoryInternal;
   if ( !MemoryInternal )
   {
     goto LABEL_3;
   }
-  memset_0(MemoryInternal, 0, v7);
-  v9 = 4 * HalpInterruptMaxProcessors;
-  v10 = (void *)HalpMmAllocateMemoryInternal(4 * HalpInterruptMaxProcessors, 1u);
-  HalpInterruptLocalIds = (__int64)v10;
-  if ( !v10 )
+  memset_0(MemoryInternal, 0, v3);
+  v5 = 4 * HalpInterruptMaxProcessors;
+  v6 = (void *)HalpMmAllocateMemoryInternal(4 * HalpInterruptMaxProcessors, 1u);
+  HalpInterruptLocalIds = (__int64)v6;
+  if ( !v6 )
   {
     goto LABEL_3;
   }
-  memset_0(v10, 0, v9);
-  v11 = HalpInterruptMaxProcessors << 6;
-  v12 = (void *)HalpMmAllocateMemoryInternal(HalpInterruptMaxProcessors << 6, 1u);
-  HalpInterruptProcessorState = (ULONG_PTR)v12;
-  if ( !v12 )
+  memset_0(v6, 0, v5);
+  v7 = HalpInterruptMaxProcessors << 6;
+  v8 = (void *)HalpMmAllocateMemoryInternal(HalpInterruptMaxProcessors << 6, 1u);
+  HalpInterruptProcessorState = (ULONG_PTR)v8;
+  if ( !v8 )
   {
     goto LABEL_3;
   }
-  memset_0(v12, 0, v11);
-  v13 = (void *)HalpMmAllocateMemoryInternal(v11, 1u);
-  HalpInterruptDynamicProcessorState = (__int64)v13;
-  if ( !v13 )
+  memset_0(v8, 0, v7);
+  v9 = (void *)HalpMmAllocateMemoryInternal(v7, 1u);
+  HalpInterruptDynamicProcessorState = (__int64)v9;
+  if ( !v9 )
   {
     goto LABEL_3;
   }
-  memset_0(v13, 0, v11);
-  v14 = 8 * HalpInterruptMaxProcessors;
-  v15 = (void *)HalpMmAllocateMemoryInternal(8 * HalpInterruptMaxProcessors, 1u);
-  HalpInterruptProcessorStateByNtIndex = (__int64)v15;
-  if ( !v15
-    || (memset_0(v15, 0, v14),
-        v16 = 8 * HalpInterruptMaxProcessors,
-        v17 = (void *)HalpMmAllocateMemoryInternal(8 * HalpInterruptMaxProcessors, 1u),
-        (HalpInterruptProcessorPcr = (__int64)v17) == 0) )
+  memset_0(v9, 0, v7);
+  v10 = 8 * HalpInterruptMaxProcessors;
+  v11 = (void *)HalpMmAllocateMemoryInternal(8 * HalpInterruptMaxProcessors, 1u);
+  HalpInterruptProcessorStateByNtIndex = (__int64)v11;
+  if ( !v11
+    || (memset_0(v11, 0, v10),
+        v12 = 8 * HalpInterruptMaxProcessors,
+        v13 = (void *)HalpMmAllocateMemoryInternal(8 * HalpInterruptMaxProcessors, 1u),
+        (HalpInterruptProcessorPcr = (__int64)v13) == 0) )
   {
 LABEL_3:
-    v4 = -1073741801;
+    v2 = -1073741801;
     goto LABEL_4;
   }
-  memset_0(v17, 0, v16);
+  memset_0(v13, 0, v12);
   *(_QWORD *)HalpInterruptProcessorPcr = KeGetPcr();
-  v4 = HalpApicDiscover();
-  if ( v4 >= 0 )
+  v2 = HalpApicDiscover();
+  if ( v2 >= 0 )
   {
-    v4 = HalpPicDiscover();
+    v2 = HalpPicDiscover();
   }
-  if ( v4 < 0 )
+  if ( v2 < 0 )
   {
-    HalpInterruptSetProblemEx(0LL, 3, v4, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\intrupt.c", 0x2A2u);
+    HalpInterruptSetProblemEx(0LL, 3, v2, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\intrupt.c", 0x2A2u);
     goto LABEL_4;
   }
   HalpInterruptSetIdtEntry(
     0x35u,
     (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpInterruptDeferredErrorService,
     5,
-    v18,
+    v14,
     -1LL);
   HalpInterruptSetIdtEntry(
     0xE3u,
     (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpInterruptDeferredRecoveryService,
     14,
-    v19,
+    v15,
     -1LL);
   HalpInterruptSetIdtEntry(
     0x36u,
     (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpInterruptDeferredErrorService,
     5,
-    v20,
+    v16,
     -1LL);
   HalpInterruptSetIdtEntry(
     0xDFu,
     (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpInterruptSpuriousService,
     15,
-    v21,
+    v17,
     -2LL);
   HalpInterruptSetIdtEntry(
     0xD8u,
     (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpInterruptStubService,
     15,
-    v22,
+    v18,
     -1LL);
   HalpInterruptSetIdtEntry(
     0xE2u,
     (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpInterruptLocalErrorService,
     15,
-    v23,
+    v19,
     -1LL);
   HalpInterruptSetIdtEntry(
     0xD7u,
     (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpInterruptRebootService,
     15,
-    v24,
+    v20,
     -1LL);
   HalpInterruptSetIdtEntry(
     0xFEu,
     (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpPerfInterrupt,
     15,
-    v25,
+    v21,
     -3LL);
   byte_1410098D2 = 17;
   byte_141009ADA = 15;
@@ -179,72 +171,72 @@ LABEL_3:
   byte_1410099AF = 17;
   byte_141009F2B = 15;
   dword_141009F2C = 223;
-  v4 = HalpInterruptSelectController(&v37);
-  if ( v4 < 0 )
+  v2 = HalpInterruptSelectController(&v29);
+  if ( v2 < 0 )
   {
     goto LABEL_4;
   }
   for ( i = (ULONG_PTR *)HalpRegisteredInterruptControllers; i != &HalpRegisteredInterruptControllers; i = (ULONG_PTR *)*i )
   {
-    v4 = HalpInterruptInitializeController((__int64)i);
-    if ( v4 < 0 )
+    v2 = HalpInterruptInitializeController((__int64)i);
+    if ( v2 < 0 )
     {
       goto LABEL_4;
     }
   }
-  v4 = HalpInterruptParseAcpiTables(a1, 1);
-  if ( v4 < 0 )
+  v2 = HalpInterruptParseAcpiTables(a1, 1);
+  if ( v2 < 0 )
   {
     goto LABEL_4;
   }
-  v27 = v37;
+  v23 = v29;
   HalpHwToSwIrqlMap = (__int128)_mm_load_si128((const __m128i *)&_xmm_ffffffffffffffffffffffffffffffff);
   LOWORD(HalpHwToSwIrqlMap) = 256;
-  v28 = *((_DWORD *)v37 + 61);
+  v24 = *((_DWORD *)v29 + 61);
   *(_WORD *)((char *)&HalpHwToSwIrqlMap + 13) = 3597;
   BYTE12(HalpHwToSwIrqlMap) = 12;
   HIBYTE(HalpHwToSwIrqlMap) = 15;
   BYTE2(HalpHwToSwIrqlMap) = 2;
-  if ( (v28 & 1) == 0 )
+  if ( (v24 & 1) == 0 )
   {
-    v29 = (_DWORD *)HalpInterruptTargets;
+    v25 = (_DWORD *)HalpInterruptTargets;
     LODWORD(HalpInterruptProcessorCount) = 1;
     *(_DWORD *)(HalpInterruptTargets + 8) = 0;
-    *v29 = 4;
-    v28 = *((_DWORD *)v27 + 61);
+    *v25 = 4;
+    v24 = *((_DWORD *)v23 + 61);
   }
   if ( !(_DWORD)HalpInterruptProcessorCount )
   {
     LODWORD(HalpInterruptProcessorCount) = 1;
   }
-  if ( (v28 & 4) == 0 )
+  if ( (v24 & 4) == 0 )
   {
     HalpInterruptLogicalFlatLimit = 0;
   }
-  HalpInterruptController = (ULONG_PTR)v27;
-  v4 = HalpInterruptInitializeIpis();
-  if ( v4 < 0 )
+  HalpInterruptController = (ULONG_PTR)v23;
+  v2 = HalpInterruptInitializeIpis();
+  if ( v2 < 0 )
   {
 LABEL_4:
-    KeBugCheckEx(0x5Cu, 0x200uLL, 0x5250631uLL, HalpInterruptLastProblem, v4);
+    KeBugCheckEx(0x5Cu, 0x200uLL, 0x5250631uLL, HalpInterruptLastProblem, v2);
   }
   if ( (*(_DWORD *)(HalpInterruptController + 244) & 0x100) != 0 )
   {
     if ( KeGetCurrentPrcb()->CpuVendor == 1 )
     {
-      v35 = 0x200000;
+      v27 = 0x200000;
     }
     else
     {
-      v34 = 240 * HalQueryMaximumProcessorCount(v31, v30, v32, v33);
-      v35 = 0x10000;
-      if ( v34 <= 0x10000 )
+      v26 = 240 * HalQueryMaximumProcessorCount();
+      v27 = 0x10000;
+      if ( v26 <= 0x10000 )
       {
-        _BitScanReverse(&v34, 2 * v34 - 1);
-        v35 = 1 << v34;
+        _BitScanReverse(&v26, 2 * v26 - 1);
+        v27 = 1 << v26;
       }
     }
-    HalpIrtTotalEntries = v35;
+    HalpIrtTotalEntries = v27;
   }
-  return (unsigned int)v4;
+  return (unsigned int)v2;
 }

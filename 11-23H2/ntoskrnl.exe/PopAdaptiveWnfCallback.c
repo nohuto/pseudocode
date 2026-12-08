@@ -16,7 +16,7 @@ __int64 __fastcall PopAdaptiveWnfCallback(__int64 a1, _QWORD *a2)
   bool v2; // zf
   __int64 result; // rax
   __int64 v4; // r8
-  __int64 v5; // r9
+  int v5; // r9d
   unsigned int v6; // [rsp+20h] [rbp-38h] BYREF
   int v7; // [rsp+28h] [rbp-30h] BYREF
   __int128 v8; // [rsp+30h] [rbp-28h] BYREF
@@ -45,13 +45,13 @@ __int64 __fastcall PopAdaptiveWnfCallback(__int64 a1, _QWORD *a2)
       v4 = (unsigned int)PopAdaptiveSensorInattentiveDisplayTimeout;
       if ( __PAIR64__(PopAdaptiveSensorInattentiveDimTimeout, PopAdaptiveSensorInattentiveDisplayTimeout) != __PAIR64__(PopAdaptiveSensorInattentiveDisplayTimeout, 0) )
       {
-        v5 = (unsigned int)PopAdaptiveSensorInattentiveDimTimeout;
+        v5 = PopAdaptiveSensorInattentiveDimTimeout;
 LABEL_14:
         qword_140C39DE8 = v8;
         byte_140C39DE0[0] = 1;
         dword_140C39DF0 = v4;
         dword_140C39DF4 = v5;
-        PopDiagTraceAdaptiveOverrideTriggered(v8, 0LL, v4, v5);
+        PopDiagTraceAdaptiveOverrideTriggered(v8, 0LL, v4);
 LABEL_16:
         PopReleaseAdaptiveLock();
         return 0LL;
@@ -64,7 +64,7 @@ LABEL_16:
                                                                                                  PopAdaptiveSensorAwayDisplayTimeout,
                                                                                                  0) )
       {
-        v5 = (unsigned int)PopAdaptiveSensorAwayDimTimeout;
+        v5 = PopAdaptiveSensorAwayDimTimeout;
         goto LABEL_14;
       }
     }

@@ -18,7 +18,7 @@
  *     PhkNextValid
  */
 
-__int64 __fastcall xxxCallNextHookEx(unsigned int a1, unsigned __int64 a2, __int64 a3)
+__int64 __fastcall xxxCallNextHookEx(int a1, unsigned __int64 a2, __int64 a3)
 {
   __int64 v6; // rcx
   struct tagHOOK *Valid; // rax
@@ -30,6 +30,6 @@ __int64 __fastcall xxxCallNextHookEx(unsigned int a1, unsigned __int64 a2, __int
   {
     return 0LL;
   }
-  Valid = (struct tagHOOK *)PhkNextValid(v6, a2);
+  Valid = (struct tagHOOK *)PhkNextValid(v6);
   return xxxCallHook2(Valid, a1, a2, a3, &v9, 0);
 }

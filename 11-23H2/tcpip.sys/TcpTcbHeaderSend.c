@@ -79,17 +79,17 @@ void __fastcall TcpTcbHeaderSend(KSPIN_LOCK *SpinLock, char a2, KIRQL a3)
   char v48; // r14
   __int64 v49; // rdx
   __int16 v50; // ax
-  KSPIN_LOCK v51; // rdi
+  __int64 v51; // rdi
   signed __int64 (__fastcall *v52)(unsigned int *); // rax
-  _QWORD *v53; // r13
+  KSPIN_LOCK v53; // r13
   KSPIN_LOCK v54; // r14
-  KSPIN_LOCK v55; // rsi
+  __int64 v55; // rsi
   int v56; // r13d
   bool v57; // zf
   __int64 v58; // rdx
   __int64 v59; // rax
   __int64 *v60; // rcx
-  void (__fastcall *v61)(__int64 *, unsigned __int8, _QWORD **); // rax
+  void (__fastcall *v61)(__int64 *, unsigned __int8, __int64 *); // rax
   __int16 v62; // r13
   __int64 *v63; // rax
   __int64 *v64; // r8
@@ -134,7 +134,7 @@ void __fastcall TcpTcbHeaderSend(KSPIN_LOCK *SpinLock, char a2, KIRQL a3)
   unsigned int v104; // [rsp+78h] [rbp-88h]
   int v105; // [rsp+78h] [rbp-88h]
   _DWORD *v106; // [rsp+80h] [rbp-80h]
-  _QWORD *v107; // [rsp+80h] [rbp-80h]
+  __int64 v107; // [rsp+80h] [rbp-80h]
   unsigned int v108; // [rsp+88h] [rbp-78h]
   int v109; // [rsp+88h] [rbp-78h]
   ULONG BufferSize; // [rsp+8Ch] [rbp-74h] BYREF
@@ -144,11 +144,11 @@ void __fastcall TcpTcbHeaderSend(KSPIN_LOCK *SpinLock, char a2, KIRQL a3)
   HANDLE NmrBindingHandle; // [rsp+A0h] [rbp-60h]
   __int64 v115; // [rsp+A8h] [rbp-58h] BYREF
   KSPIN_LOCK *v116; // [rsp+B0h] [rbp-50h]
-  KSPIN_LOCK v117; // [rsp+B8h] [rbp-48h]
+  __int64 v117; // [rsp+B8h] [rbp-48h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+C0h] [rbp-40h] BYREF
   _KLOCK_QUEUE_HANDLE v119; // [rsp+D8h] [rbp-28h] BYREF
   _QWORD v120[26]; // [rsp+F0h] [rbp-10h] BYREF
-  _QWORD *v121[6]; // [rsp+1C0h] [rbp+C0h] BYREF
+  __int64 v121[6]; // [rsp+1C0h] [rbp+C0h] BYREF
   __int16 v122; // [rsp+1F0h] [rbp+F0h]
   __int16 v123; // [rsp+1F2h] [rbp+F2h]
   int v124; // [rsp+1F4h] [rbp+F4h]
@@ -605,7 +605,7 @@ LABEL_38:
           TcpTcbKeepAliveSend((__int64)v4, v31);
         }
         KeReleaseSpinLock(v4, a3);
-        v53 = (_QWORD *)v4[3];
+        v53 = v4[3];
         v54 = v4[2];
         v55 = v4[114];
         v109 = *((_DWORD *)v4 + 113);
@@ -621,27 +621,27 @@ LABEL_38:
             && (*(_DWORD *)(v55 + 280) & 1) == 0
             && (unsigned int)KfdGetLayerCacheEpoch(*(unsigned __int16 *)(v55 + 416), (__int64)&v113)
             && *(_DWORD *)(v55 + 408) == v113
-            && (v55 == -632LL || *(_DWORD *)(v55 + 652) == v56) )
+            && (v55 == -632 || *(_DWORD *)(v55 + 652) == v56) )
           {
             v123 = 0;
             v126 = 0;
             v128 = 0;
             memset(v130, 0, sizeof(v130));
-            v121[3] = NmrBindingHandle;
+            v121[3] = (__int64)NmrBindingHandle;
             LOBYTE(v58) = a3 == 2;
             v121[4] = v107;
             v125 = 6;
-            v121[2] = v4 + 14;
+            v121[2] = (__int64)(v4 + 14);
             v124 = v102;
             v127 = v112;
             v129 = v109;
             v59 = *(_QWORD *)(v54 + 48);
             v60 = *(__int64 **)(v54 + 40);
-            v121[1] = (_QWORD *)v55;
-            v121[0] = v31;
-            v121[5] = (_QWORD *)v51;
+            v121[1] = v55;
+            v121[0] = (__int64)v31;
+            v121[5] = v51;
             v122 = 16;
-            v61 = *(void (__fastcall **)(__int64 *, unsigned __int8, _QWORD **))(v59 + 24);
+            v61 = *(void (__fastcall **)(__int64 *, unsigned __int8, __int64 *))(v59 + 24);
             if ( v61 == IpNlpFastSendDatagram )
             {
               IpNlpFastSendDatagram(v60, v58, v121);

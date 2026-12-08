@@ -9,35 +9,34 @@
  *     KeLeaveCriticalRegionThread
  */
 
-void __fastcall AlpcpFreeMessageFunction(_DWORD *P, __int64 a2, __int64 a3)
+void __fastcall AlpcpFreeMessageFunction(_DWORD *P)
 {
-  unsigned int v4; // edx
+  unsigned int v2; // edx
   struct _KTHREAD *CurrentThread; // rsi
-  unsigned int *v6; // rdi
-  unsigned int v7; // ebx
-  _QWORD *v8; // rax
+  unsigned int *v4; // rdi
+  unsigned int v5; // ebx
+  _QWORD *v6; // rax
 
-  v4 = P[78] & 0x7FFFFFFF;
-  if ( v4 )
+  v2 = P[78] & 0x7FFFFFFF;
+  if ( v2 )
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    if ( (v4 & 0xFC000000) != 0 )
+    if ( (v2 & 0xFC000000) != 0 )
     {
-      v6 = 0LL;
+      v4 = 0LL;
       if ( AlpcpSecondaryMessageTables )
       {
-        v6 = *(unsigned int **)(AlpcpSecondaryMessageTables + 8 * ((unsigned __int64)v4 >> 26));
+        v4 = *(unsigned int **)(AlpcpSecondaryMessageTables + 8 * ((unsigned __int64)v2 >> 26));
       }
     }
     else
     {
-      v6 = (unsigned int *)AlpcMessageTable;
+      v4 = (unsigned int *)AlpcMessageTable;
     }
-    v7 = v4 & 0x3FFFFFF;
-    LOBYTE(a3) = KeGetCurrentThread()->PreviousMode;
-    v8 = (_QWORD *)ExMapHandleToPointerEx(v6, v4 & 0x3FFFFFF, a3);
-    ExDestroyHandle((__int64)v6, v7, v8);
+    v5 = v2 & 0x3FFFFFF;
+    v6 = (_QWORD *)ExMapHandleToPointerEx(v4, v2 & 0x3FFFFFF, KeGetCurrentThread()->PreviousMode);
+    ExDestroyHandle((__int64)v4, v5, v6);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
   }
   ExFreePoolWithTag(P, 0);

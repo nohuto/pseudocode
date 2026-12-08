@@ -156,10 +156,7 @@ LABEL_16:
     {
       v35 = 0LL;
       Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v35);
-      if ( (int)Microsoft::WRL::ComPtr<IObjectCollection>::CopyTo(
-                  &v33,
-                  (__int64)&GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9,
-                  (__int64)&v35) >= 0 )
+      if ( (int)Microsoft::WRL::ComPtr<IObjectCollection>::CopyTo(&v33) >= 0 )
       {
         v28 = a3;
         if ( !a3 )

@@ -314,7 +314,7 @@ LABEL_18:
         LODWORD(v29) = 0;
         *v27 = 0LL;
         *(_BYTE *)(v14 + 469) = 0;
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
       }
       v34 = (_DMA_ADAPTER *)Object;
       v35 = (char *)Object - 48;

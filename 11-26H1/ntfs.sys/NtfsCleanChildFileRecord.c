@@ -97,7 +97,7 @@ LABEL_42:
         }
         NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 227046LL);
       }
-      if ( !NtfsIsZeroMemory(v14, (unsigned int)(v16 - (_DWORD)v14), (unsigned int)(v16 - (_DWORD)v14)) )
+      if ( !NtfsIsZeroMemory(v14, (unsigned int)(v16 - (_DWORD)v14)) )
       {
         memset(a4, 0, v17);
         v5 = 1;
@@ -118,10 +118,7 @@ LABEL_42:
         }
         NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 227083LL);
       }
-      if ( !NtfsIsZeroMemory(
-              (_BYTE *)(v18 + *(unsigned int *)(v7 + 16)),
-              (unsigned int)(v13 - v19),
-              (unsigned int)(v13 - v19)) )
+      if ( !NtfsIsZeroMemory((_BYTE *)(v18 + *(unsigned int *)(v7 + 16)), (unsigned int)(v13 - v19)) )
       {
         memset(a4, 0, v20);
         v5 = 1;
@@ -156,7 +153,7 @@ LABEL_28:
     v5 = 1;
   }
   v21 = (_BYTE *)(v7 + 8);
-  if ( !NtfsIsZeroMemory(v21, (unsigned int)(v10 - (_DWORD)v21), (unsigned int)(v10 - (_DWORD)v21)) )
+  if ( !NtfsIsZeroMemory(v21, (unsigned int)(v10 - (_DWORD)v21)) )
   {
     memset(v21, 0, v22);
     v5 = 1;

@@ -55,19 +55,19 @@ __int64 __fastcall MiDeleteSubsectionPages(_QWORD *BugCheckParameter2, _QWORD *a
   unsigned __int64 v28; // rbx
   KIRQL v29; // r14
   PVOID v30; // r15
-  struct _KPRCB *v31; // r9
-  char v33; // al
+  char v32; // al
   struct _LIST_ENTRY *Flink; // r8
+  __int64 v34; // rax
   __int64 v35; // rax
-  __int64 v36; // rax
-  ULONG_PTR v37; // rcx
-  __int64 v38; // rax
+  ULONG_PTR v36; // rcx
+  __int64 v37; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v42; // edx
-  bool v43; // zf
-  unsigned __int8 v44; // cl
+  int v41; // edx
+  bool v42; // zf
+  unsigned __int8 v43; // cl
+  struct _KPRCB *v44; // r9
   int v45; // eax
   _DWORD *v46; // r8
   char v47; // [rsp+20h] [rbp-88h]
@@ -228,12 +228,12 @@ LABEL_9:
       Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
       if ( Flink )
       {
-        v35 = *((_QWORD *)&Flink->Flink + ((v11 >> 3) & 0x1FF));
-        if ( (v35 & 0x20) != 0 )
+        v34 = *((_QWORD *)&Flink->Flink + ((v11 >> 3) & 0x1FF));
+        if ( (v34 & 0x20) != 0 )
         {
           v22 |= 0x20uLL;
         }
-        if ( (v35 & 0x42) != 0 )
+        if ( (v34 & 0x42) != 0 )
         {
           v22 |= 0x42uLL;
         }
@@ -242,16 +242,16 @@ LABEL_9:
     v51 = v22;
     if ( (v22 & 1) != 0 )
     {
-      v36 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v51);
+      v35 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v51);
       if ( *(_WORD *)(v21 + 32) > 2u )
       {
         ++v52;
       }
-      if ( (v36 & 0x1FF000) == 0 )
+      if ( (v35 & 0x1FF000) == 0 )
       {
-        v37 = *(_QWORD *)v21 ^ (v50 >> 3);
+        v36 = *(_QWORD *)v21 ^ (v50 >> 3);
         v50 = v21;
-        *(_QWORD *)v21 ^= v37 & 0xFFFFFFFFFFELL;
+        *(_QWORD *)v21 ^= v36 & 0xFFFFFFFFFFELL;
       }
       _InterlockedAnd64((volatile signed __int64 *)(v21 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       goto LABEL_12;
@@ -271,8 +271,8 @@ LABEL_9:
     }
     if ( (_bittest64((const signed __int64 *)(v21 + 16), 0xAu) & ((*(_DWORD *)(v2 + 56) & 0x20) == 0)) != 0 )
     {
-      v33 = *(_BYTE *)(v21 + 34);
-      if ( (v33 & 0x10) != 0 || (v33 & 8) != 0 )
+      v32 = *(_BYTE *)(v21 + 34);
+      if ( (v32 & 0x10) != 0 || (v32 & 8) != 0 )
       {
         ++v14;
       }
@@ -311,8 +311,8 @@ LABEL_14:
   }
   if ( v7 )
   {
-    v38 = MiDeleteSubsectionLargePages((__int64 *)v3, v7, v52);
-    *v56 += v38;
+    v37 = MiDeleteSubsectionLargePages((__int64 *)v3, v7, v52);
+    *v56 += v37;
   }
   v9 = v49;
 LABEL_49:
@@ -339,10 +339,10 @@ LABEL_49:
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v42 = ~(unsigned __int16)(-1LL << (v29 + 1));
-        v43 = (v42 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v42;
-        if ( v43 )
+        v41 = ~(unsigned __int16)(-1LL << (v29 + 1));
+        v42 = (v41 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v41;
+        if ( v42 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
@@ -361,17 +361,17 @@ LABEL_49:
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v2 + 72));
   if ( (_DWORD)KiIrqlFlags )
   {
-    v44 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v44 <= 0xFu && (unsigned __int8)v28 <= 0xFu && v44 >= 2u )
+    v43 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v43 <= 0xFu && (unsigned __int8)v28 <= 0xFu && v43 >= 2u )
     {
-      v31 = KeGetCurrentPrcb();
+      v44 = KeGetCurrentPrcb();
       v45 = ~(unsigned __int16)(-1LL << (v29 + 1));
-      v46 = v31->SchedulerAssist;
-      v43 = (v45 & v46[5]) == 0;
+      v46 = v44->SchedulerAssist;
+      v42 = (v45 & v46[5]) == 0;
       v46[5] &= v45;
-      if ( v43 )
+      if ( v42 )
       {
-        KiRemoveSystemWorkPriorityKick(v31);
+        KiRemoveSystemWorkPriorityKick(v44);
       }
     }
   }
@@ -382,7 +382,7 @@ LABEL_49:
   }
   if ( v26 )
   {
-    MiReturnCrossPartitionSectionCharges(v53, v48, v26, (__int64)v31);
+    MiReturnCrossPartitionSectionCharges(v53, v48, v26);
   }
   return v49;
 }

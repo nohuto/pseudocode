@@ -16,8 +16,7 @@ void __fastcall EQoSPolicyUDPPartialMatch(__int64 a1, char a2, __int64 a3)
   bool v3; // zf
   char v7; // r8
   __int64 v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // rcx
+  __int64 v9; // rcx
   KIRQL NewIrql; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = *(_QWORD *)(a1 + 48) == 0LL;
@@ -55,9 +54,9 @@ void __fastcall EQoSPolicyUDPPartialMatch(__int64 a1, char a2, __int64 a3)
       }
       --*(_DWORD *)(a3 + 24);
     }
-    v10 = *(_QWORD *)(a3 + 8);
+    v9 = *(_QWORD *)(a3 + 8);
     *(_QWORD *)(a3 + 16) = 0LL;
-    EQoSDereferenceQoSProfile(v10, v9);
+    EQoSDereferenceQoSProfile(v9);
     *(_QWORD *)(a3 + 8) = 0LL;
     *(_DWORD *)a3 &= 0xFFFFFFFC;
   }

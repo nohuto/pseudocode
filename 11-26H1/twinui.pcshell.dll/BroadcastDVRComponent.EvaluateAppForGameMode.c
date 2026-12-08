@@ -49,28 +49,26 @@ void __fastcall BroadcastDVRComponent::EvaluateAppForGameMode(
   int v14; // edi
   HSTRING *v15; // rcx
   __int64 v16; // rcx
-  __int64 v17; // rcx
-  HSTRING *v18; // r15
+  HSTRING *v17; // r15
   __int128 i; // rdi
-  const char *v20; // r9
-  HANDLE v21; // rbx
+  const char *v19; // r9
+  HANDLE v20; // rbx
   const WCHAR *FileNameW; // rax
   int LargestValidResourceRequest; // esi
+  int v23; // eax
   int v24; // eax
-  int v25; // eax
-  HSTRING *v26; // rcx
-  __int64 v27; // rcx
-  bool v28; // [rsp+40h] [rbp-2B8h] BYREF
-  DWORD v29; // [rsp+44h] [rbp-2B4h] BYREF
+  HSTRING *v25; // rcx
+  bool v26; // [rsp+40h] [rbp-2B8h] BYREF
+  DWORD v27; // [rsp+44h] [rbp-2B4h] BYREF
   DWORD pcbData[2]; // [rsp+48h] [rbp-2B0h] BYREF
   unsigned int pvData; // [rsp+50h] [rbp-2A8h] BYREF
-  HANDLE v32; // [rsp+58h] [rbp-2A0h] BYREF
+  HANDLE v30; // [rsp+58h] [rbp-2A0h] BYREF
   HANDLE hProcess; // [rsp+60h] [rbp-298h] BYREF
-  __int128 v34; // [rsp+68h] [rbp-290h] BYREF
-  __int64 v35; // [rsp+78h] [rbp-280h]
-  __int128 v36; // [rsp+80h] [rbp-278h] BYREF
-  __int128 v37; // [rsp+90h] [rbp-268h]
-  __int64 v38; // [rsp+A0h] [rbp-258h]
+  __int128 v32; // [rsp+68h] [rbp-290h] BYREF
+  __int64 v33; // [rsp+78h] [rbp-280h]
+  __int128 v34; // [rsp+80h] [rbp-278h] BYREF
+  __int128 v35; // [rsp+90h] [rbp-268h]
+  __int64 v36; // [rsp+A0h] [rbp-258h]
   WCHAR Filename[264]; // [rsp+B0h] [rbp-248h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+2F8h] [rbp+0h]
 
@@ -92,12 +90,12 @@ void __fastcall BroadcastDVRComponent::EvaluateAppForGameMode(
   if ( (v7 || pvData)
     && (SHRegGetDWORD(HKEY_CURRENT_USER, L"Software\\Microsoft\\GameBar", L"AutoGameModeEnabled", &pvData) < 0 || pvData) )
   {
-    v29 = 0;
-    v28 = 0;
+    v27 = 0;
+    v26 = 0;
     v9 = (struct GameConfigInfo *)(a3 + 2);
     v10 = *a3;
     v11 = a3[1];
-    IsExpandedResources = BroadcastDVRComponent::IsExpandedResources(v8, a2, &v28);
+    IsExpandedResources = BroadcastDVRComponent::IsExpandedResources(v8, a2, &v26);
     if ( IsExpandedResources != -2147023728 && IsExpandedResources != -2147024444 )
     {
       v13 = retaddr;
@@ -110,10 +108,10 @@ void __fastcall BroadcastDVRComponent::EvaluateAppForGameMode(
           (const char *)(unsigned int)IsExpandedResources);
       }
     }
-    LOBYTE(v13) = v28;
-    v14 = v28 ? 5 : 0;
+    LOBYTE(v13) = v26;
+    v14 = v26 ? 5 : 0;
     pcbData[0] = v14;
-    if ( !v28 )
+    if ( !v26 )
     {
       if ( !BroadcastDVRComponent::IsGameModeGame(v13, v9, (enum GameModeReason *)pcbData) )
       {
@@ -125,45 +123,45 @@ void __fastcall BroadcastDVRComponent::EvaluateAppForGameMode(
     {
       v11 = v10;
     }
-    GetWindowThreadProcessId(v11, &v29);
-    if ( v29 )
+    GetWindowThreadProcessId(v11, &v27);
+    if ( v27 )
     {
-      if ( v29 == *((_DWORD *)this + 114) )
+      if ( v27 == *((_DWORD *)this + 114) )
       {
         try
         {
+          v32 = 0LL;
+          v33 = 0LL;
+          BroadcastDVRComponent::GetNonServiceProcessListAndIds((__int64)this, (__int64)&v32);
+          BroadcastDVRComponent::ApplyGameRelatedForGameModeProcess((__int64)this, v27, &v32);
           v34 = 0LL;
-          v35 = 0LL;
-          BroadcastDVRComponent::GetNonServiceProcessListAndIds((__int64)this, (__int64)&v34);
-          BroadcastDVRComponent::ApplyGameRelatedForGameModeProcess((__int64)this, v29, &v34);
-          v36 = 0LL;
-          *(_QWORD *)&v37 = 0LL;
-          BroadcastDVRComponent::GetSortedUniqueProcessList(v15, (__int64 *)&v34, (__int64)&v36);
-          BroadcastDVRComponent::RemoveKnownProcessesFromProcessList(v16, (HSTRING **)this + 44, (HSTRING **)&v36);
-          BroadcastDVRComponent::TelemetryLogProcessesLaunchedAfterGame(v17, (__int64)&v36);
-          v18 = (HSTRING *)v36;
-          for ( i = v36; (_QWORD)i != *((_QWORD *)&i + 1); *(_QWORD *)&i = i + 8 )
+          *(_QWORD *)&v35 = 0LL;
+          BroadcastDVRComponent::GetSortedUniqueProcessList(v15, (__int64 *)&v32, (__int64)&v34);
+          BroadcastDVRComponent::RemoveKnownProcessesFromProcessList(v16, (HSTRING **)this + 44, (HSTRING **)&v34);
+          BroadcastDVRComponent::TelemetryLogProcessesLaunchedAfterGame();
+          v17 = (HSTRING *)v34;
+          for ( i = v34; (_QWORD)i != *((_QWORD *)&i + 1); *(_QWORD *)&i = i + 8 )
           {
             std::vector<Windows::Internal::String>::push_back((HSTRING **)this + 44, (HSTRING *)i);
           }
-          if ( v18 != *((HSTRING **)&i + 1) )
+          if ( v17 != *((HSTRING **)&i + 1) )
           {
             *(_QWORD *)&i = std::_Move_unchecked<Windows::Internal::String *,Windows::Internal::String *>(
                               *((HSTRING **)&i + 1),
                               *((HSTRING **)&i + 1),
-                              v18);
+                              v17);
             std::_Destroy_range<std::allocator<Windows::Internal::String>>(
               (HSTRING *)i,
               *((Windows::Internal::String **)&i + 1));
-            *((_QWORD *)&v36 + 1) = i;
+            *((_QWORD *)&v34 + 1) = i;
           }
           std::_Sort_unchecked<Windows::Internal::String *,std::less<void>>(
             *((Windows::Internal::String **)this + 44),
             *((Windows::Internal::String **)this + 45),
             (__int64)(*((_QWORD *)this + 45) - *((_QWORD *)this + 44)) >> 3,
-            0LL);
-          std::vector<Windows::Internal::String>::_Tidy((__int64)&v36);
-          std::vector<std::pair<unsigned long,Windows::Internal::String>>::_Tidy((__int64)&v34);
+            0);
+          std::vector<Windows::Internal::String>::_Tidy((__int64)&v34);
+          std::vector<std::pair<unsigned long,Windows::Internal::String>>::_Tidy((__int64)&v32);
         }
         catch ( std::bad_alloc )
         {
@@ -177,56 +175,56 @@ void __fastcall BroadcastDVRComponent::EvaluateAppForGameMode(
       else
       {
         hProcess = 0LL;
-        v32 = OpenProcess(0x1000u, 0, v29);
+        v30 = OpenProcess(0x1000u, 0, v27);
         wil::unique_any_t<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>::operator=(
           &hProcess,
-          &v32);
-        wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(&v32);
-        v21 = hProcess;
+          &v30);
+        wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(&v30);
+        v20 = hProcess;
         if ( hProcess )
         {
-          v32 = 0LL;
+          v30 = 0LL;
           *(_QWORD *)pcbData = a2;
           Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)pcbData);
           if ( !a2
             || (int)Microsoft::WRL::ComPtr<IApplicationView>::As<IWinRTApplicationView>(
                       (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))pcbData,
-                      (__int64 *)&v32) < 0
-            || !K32GetModuleFileNameExW(v21, 0LL, Filename, 0x104u)
+                      (__int64 *)&v30) < 0
+            || !K32GetModuleFileNameExW(v20, 0LL, Filename, 0x104u)
             || (FileNameW = PathFindFileNameW(Filename),
                 CompareStringOrdinal(FileNameW, -1, L"applicationframehost.exe", -1, 1) != 2) )
           {
+            v34 = 0LL;
+            v35 = 0LL;
             v36 = 0LL;
-            v37 = 0LL;
-            v38 = 0LL;
-            RmGameModeInitializeResourceRequest((__int64)&v36);
-            LargestValidResourceRequest = RmGameModeGetLargestValidResourceRequest((__int64)&v36);
+            RmGameModeInitializeResourceRequest((__int64)&v34);
+            LargestValidResourceRequest = RmGameModeGetLargestValidResourceRequest((__int64)&v34);
             if ( LargestValidResourceRequest >= 0 )
             {
-              BroadcastDVRComponent::GetGameModeRequest((__int64)this, v14, (__int64)v9, (__int64)&v36);
-              v24 = RmGameModeRegisterProcess((__int64)v21, (__int64)&v36, 0LL);
-              if ( v24 >= 0 )
+              BroadcastDVRComponent::GetGameModeRequest((__int64)this, v14, (__int64)v9, (__int64)&v34);
+              v23 = RmGameModeRegisterProcess((__int64)v20, (__int64)&v34, 0LL);
+              if ( v23 >= 0 )
               {
-                *((_DWORD *)this + 114) = v29;
-                v34 = 0LL;
-                v35 = 0LL;
-                BroadcastDVRComponent::GetNonServiceProcessListAndIds((__int64)this, (__int64)&v34);
-                BroadcastDVRComponent::ApplyGameRelatedForGameModeProcess((__int64)this, v29, &v34);
+                *((_DWORD *)this + 114) = v27;
+                v32 = 0LL;
+                v33 = 0LL;
+                BroadcastDVRComponent::GetNonServiceProcessListAndIds((__int64)this, (__int64)&v32);
+                BroadcastDVRComponent::ApplyGameRelatedForGameModeProcess((__int64)this, v27, &v32);
                 std::vector<Windows::Internal::String>::clear((__int64)this + 352);
-                BroadcastDVRComponent::GetSortedUniqueProcessList(v26, (__int64 *)&v34, (__int64)this + 352);
-                BroadcastDVRComponent::TelemetryLogProcessesLaunchedWithGame(v27, (__int64)this + 352);
-                std::vector<std::pair<unsigned long,Windows::Internal::String>>::_Tidy((__int64)&v34);
+                BroadcastDVRComponent::GetSortedUniqueProcessList(v25, (__int64 *)&v32, (__int64)this + 352);
+                BroadcastDVRComponent::TelemetryLogProcessesLaunchedWithGame();
+                std::vector<std::pair<unsigned long,Windows::Internal::String>>::_Tidy((__int64)&v32);
               }
-              else if ( v24 != -1073740008 )
+              else if ( v23 != -1073740008 )
               {
-                v25 = v24 | 0x10000000;
-                if ( v25 < 0 )
+                v24 = v23 | 0x10000000;
+                if ( v24 < 0 )
                 {
                   wil::details::in1diag3::_Log_Hr(
                     retaddr,
                     2096LL,
                     (__int64)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\broadcastdvrprovider.cpp",
-                    (const char *)(unsigned int)v25);
+                    (const char *)(unsigned int)v24);
                 }
               }
             }
@@ -240,7 +238,7 @@ void __fastcall BroadcastDVRComponent::EvaluateAppForGameMode(
             }
           }
           Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)pcbData);
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v32);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v30);
         }
         else
         {
@@ -248,7 +246,7 @@ void __fastcall BroadcastDVRComponent::EvaluateAppForGameMode(
             retaddr,
             (void *)0x842,
             (__int64)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\broadcastdvrprovider.cpp",
-            v20);
+            v19);
         }
         wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(&hProcess);
       }

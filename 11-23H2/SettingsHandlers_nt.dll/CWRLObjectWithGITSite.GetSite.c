@@ -18,7 +18,7 @@ __int64 __fastcall CWRLObjectWithGITSite::GetSite(RTL_SRWLOCK *this, const struc
   AcquireSRWLockShared(this + 2);
   if ( this[4].Ptr )
   {
-    v7 = Microsoft::WRL::ComPtr<IUnknown>::CopyTo(&this[4].Ptr, (__int64)a2, (__int64)a3);
+    v7 = Microsoft::WRL::ComPtr<IUnknown>::CopyTo(&this[4].Ptr);
   }
   else
   {

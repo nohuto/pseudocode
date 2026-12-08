@@ -135,7 +135,7 @@ __int64 __fastcall RaUnitStartDeviceIrp(__int64 a1, _IRP *a2)
       WORD4(v33) = *(_WORD *)(a1 + 96);
       BYTE10(v33) = *(_BYTE *)(a1 + 98);
       DWORD1(v33) = 4;
-      RaCallMiniportUnitControl(v6 + 336, 2LL, (__int64)&v33);
+      RaCallMiniportUnitControl(v6 + 336);
     }
     *(_BYTE *)(a1 + 449) |= 0x10u;
   }

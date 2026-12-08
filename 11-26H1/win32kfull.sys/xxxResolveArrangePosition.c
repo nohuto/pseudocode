@@ -19,94 +19,88 @@
 char __fastcall xxxResolveArrangePosition(
         struct tagWND *a1,
         const struct CMonitorTopology *a2,
-        struct _WINDOW_ACTION *a3,
-        __int64 a4)
+        struct _WINDOW_ACTION *a3)
 {
   WINDOW_ACTION_KINDS kinds; // eax
-  struct CHECKPOINT *v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  char v10; // si
-  bool v11; // r15
-  bool v12; // al
-  char v13; // r13
-  char v14; // r12
-  __int64 v15; // rbx
-  void *v16; // r9
-  const char *v17; // rax
-  BOOL v18; // r12d
-  CMonitorTopology *v19; // r15
-  int v20; // r12d
+  struct CHECKPOINT *v6; // rdx
+  char v7; // si
+  bool v8; // r15
+  bool v9; // al
+  char v10; // r13
+  char v11; // r12
+  __int64 v12; // rbx
+  void *v13; // r9
+  const char *v14; // rax
+  BOOL v15; // r12d
+  CMonitorTopology *v16; // r15
+  int v17; // r12d
   LONG y; // ecx
-  const struct CMonitorTopology::MonitorData *v22; // rax
-  __int64 v23; // rcx
-  __int64 *v24; // rbx
-  struct tagRECT v25; // xmm6
-  const struct CMonitorTopology::MonitorData *v26; // rax
+  const struct CMonitorTopology::MonitorData *v19; // rax
+  __int64 v20; // rcx
+  __int64 *v21; // rbx
+  struct tagRECT v22; // xmm6
+  const struct CMonitorTopology::MonitorData *v23; // rax
   WINDOW_ACTION_MODIFIERS modifiers; // ecx
   RECT workArea; // xmm0
   unsigned __int16 dpi; // r15
-  __int64 v30; // rbx
-  struct tagTHREADINFO *v31; // rax
+  __int64 v27; // rbx
+  struct tagTHREADINFO *v28; // rax
   struct tagRECT normalRect; // [rsp+58h] [rbp-49h] BYREF
-  CMonitorTopology *v34; // [rsp+68h] [rbp-39h] BYREF
-  struct CHECKPOINT *v35; // [rsp+70h] [rbp-31h]
+  CMonitorTopology *v31; // [rsp+68h] [rbp-39h] BYREF
+  struct CHECKPOINT *v32; // [rsp+70h] [rbp-31h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+78h] [rbp-29h] BYREF
-  RECT v37; // [rsp+88h] [rbp-19h] BYREF
-  __m128i v38; // [rsp+98h] [rbp-9h] BYREF
+  RECT v34; // [rsp+88h] [rbp-19h] BYREF
+  __m128i v35; // [rsp+98h] [rbp-9h] BYREF
 
   kinds = a3->kinds;
-  v34 = a2;
+  v31 = a2;
   if ( (kinds & 0xC0) == 0 || (kinds & 0x20) != 0 && a3->placementState == WPS_ARRANGED || (a3->modifiers & 0xE0) != 0 )
   {
     return 1;
   }
-  v11 = (v7 = CHECKPOINT::Get(a1, (__int64)a2, (__int64)a3, a4),
-         v35 = v7,
-         v10 = 0,
-         (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x20) != 0)
-     && (*((_DWORD *)v7 + 4) & 8) != 0
-     || IsArranged(a1) && (a3->kinds & 0x20) != 0 && a3->placementState == WPS_MINIMIZED;
-  v12 = (a3->kinds & 0x20) != 0 ? a3->placementState == WPS_ARRANGED : IsArranged(a1);
-  if ( !v12 && !v11 || (a3->kinds & 0x400) != 0 )
+  v8 = (v6 = CHECKPOINT::Get(a1, (__int64)a2), v32 = v6, v7 = 0, (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x20) != 0)
+    && (*((_DWORD *)v6 + 4) & 8) != 0
+    || IsArranged(a1) && (a3->kinds & 0x20) != 0 && a3->placementState == WPS_MINIMIZED;
+  v9 = (a3->kinds & 0x20) != 0 ? a3->placementState == WPS_ARRANGED : IsArranged(a1);
+  if ( !v9 && !v8 || (a3->kinds & 0x400) != 0 )
   {
     return 1;
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-    || (v13 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v10 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v13 = 0;
+    v10 = 0;
   }
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-    || (v14 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+    || (v11 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
   {
-    v14 = 0;
+    v11 = 0;
   }
-  if ( v13 || v14 )
+  if ( v10 || v11 )
   {
-    v15 = *(_QWORD *)a1;
-    v16 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v7, v8, v9) + 70528);
-    v17 = "minimized";
-    if ( !v11 )
+    v12 = *(_QWORD *)a1;
+    v13 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v6) + 70528);
+    v14 = "minimized";
+    if ( !v8 )
     {
-      v17 = byte_140368531;
+      v14 = byte_140368531;
     }
     WPP_RECORDER_AND_TRACE_SF_sq(
       WPP_GLOBAL_Control->Logger,
+      v10,
+      v11,
       v13,
-      v14,
-      v16,
       5u,
       4u,
       0x62u,
       (GUID *)&WPP_473e9ae1ddf83ea7c667c0d7270740cf_Traceguids,
-      v17,
-      v15);
+      v14,
+      v12);
   }
-  v18 = v11;
-  v19 = v34;
-  v20 = v18 + 1;
+  v15 = v8;
+  v16 = v31;
+  v17 = v15 + 1;
   if ( (a3->kinds & 0x80u) == 0 )
   {
     normalRect = a3->normalRect;
@@ -119,64 +113,64 @@ char __fastcall xxxResolveArrangePosition(
     normalRect.right = normalRect.left;
     normalRect.bottom = y;
   }
-  v22 = CMonitorTopology::MonitorDataFromRect(v34, &normalRect, 2uLL, 0x12u);
-  v23 = *((_QWORD *)a1 + 5);
-  v24 = (__int64 *)v22;
-  if ( (*(_BYTE *)(v23 + 31) & 0x20) != 0 )
+  v19 = CMonitorTopology::MonitorDataFromRect(v31, &normalRect, 2, 0x12u);
+  v20 = *((_QWORD *)a1 + 5);
+  v21 = (__int64 *)v19;
+  if ( (*(_BYTE *)(v20 + 31) & 0x20) != 0 )
   {
-    v25 = *(struct tagRECT *)((char *)v35 + 36);
+    v22 = *(struct tagRECT *)((char *)v32 + 36);
   }
   else
   {
-    v25 = *(struct tagRECT *)(v23 + 88);
+    v22 = *(struct tagRECT *)(v20 + 88);
   }
-  normalRect = v25;
-  v26 = CMonitorTopology::MonitorDataFromRect(v19, &normalRect, 2uLL, 0x12u);
+  normalRect = v22;
+  v23 = CMonitorTopology::MonitorDataFromRect(v16, &normalRect, 2, 0x12u);
   modifiers = a3->modifiers;
-  v37 = 0LL;
+  v34 = 0LL;
   if ( (modifiers & 0x100) != 0 )
   {
     workArea = a3->workArea;
   }
   else
   {
-    workArea = *(RECT *)((char *)v26 + 24);
+    workArea = *(RECT *)((char *)v23 + 24);
   }
-  v37 = workArea;
+  v34 = workArea;
   if ( (modifiers & 0x200) != 0 )
   {
     dpi = a3->dpi;
   }
   else
   {
-    dpi = *((_WORD *)v26 + 20);
+    dpi = *((_WORD *)v23 + 20);
   }
-  v38 = *CalculateLogicalMonitorRect(
+  v35 = *CalculateLogicalMonitorRect(
            (__m128i *)&normalRect,
-           (__m128i *)&v37,
+           (__m128i *)&v34,
            dpi,
            (*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) >> 8) & 0x1FF,
            0);
-  v30 = ValidateHmonitor(*v24);
-  v31 = PtiCurrent();
-  Win32HM_LockIntoThread<0>((__int64)v31, v30, BugCheckParameter3);
-  LODWORD(v34) = 0;
-  normalRect = v25;
+  v27 = ValidateHmonitor(*v21);
+  v28 = PtiCurrent();
+  Win32HM_LockIntoThread<0>((__int64)v28, v27, BugCheckParameter3);
+  LODWORD(v31) = 0;
+  normalRect = v22;
   if ( xxxUpdateActionForArrangeMigrate(
          (struct tagRECT *)a1,
-         v30,
-         v38.m128i_i64,
-         (__int64 *)&v37.left,
+         v27,
+         v35.m128i_i64,
+         (__int64 *)&v34.left,
          dpi,
-         v20,
+         v17,
          &normalRect,
-         (int *)&v34,
+         (int *)&v31,
          (int *)a3) )
   {
     a3->kinds &= ~0x80u;
     a3->pointOnMonitor = 0LL;
-    v10 = 1;
+    v7 = 1;
   }
   Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3);
-  return v10;
+  return v7;
 }

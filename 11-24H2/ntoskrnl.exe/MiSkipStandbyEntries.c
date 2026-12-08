@@ -95,7 +95,7 @@ LABEL_16:
         v8 = v10;
       }
     }
-    if ( (*(_DWORD *)(v12 + 32) & 0x8000000) != 0 && (unsigned int)MiGetPfnSlabType(v12, v11, v13, v9) == 9 )
+    if ( (*(_DWORD *)(v12 + 32) & 0x8000000) != 0 && (unsigned int)MiGetPfnSlabType(v12) == 9 )
     {
       a3 = 2;
       goto LABEL_16;

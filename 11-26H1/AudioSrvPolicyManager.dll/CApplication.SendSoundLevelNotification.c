@@ -41,7 +41,7 @@ void __fastcall CApplication::SendSoundLevelNotification(__int64 a1, int a2)
     if ( (*(_BYTE *)(*Next + 448) & 1) != 0 && !*(_DWORD *)(v7 + 416) )
     {
       v8 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-      if ( *(_DWORD *)v8 > 4u && tlgKeywordOn((__int64)v8, 0x20000LL, v8) )
+      if ( *(_DWORD *)v8 > 4u && tlgKeywordOn((__int64)v8, 0x20000LL) )
       {
         v13 = *(_DWORD *)(v7 + 160);
         v14 = *(void **)(a1 + 24);

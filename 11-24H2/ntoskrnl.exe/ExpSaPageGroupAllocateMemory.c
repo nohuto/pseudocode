@@ -25,7 +25,7 @@ __int64 __fastcall ExpSaPageGroupAllocateMemory(__int64 a1, unsigned int a2)
     return -1LL;
   }
   v4 = (unsigned __int64 *)(a1 + 24);
-  v5 = KeAbPreAcquire(a1 + 24, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a1 + 24, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

@@ -9,7 +9,7 @@
  *     RtlCopyFromUser
  */
 
-__int64 __fastcall ClientWaitMessageExMPH(__int64 a1, __int64 a2)
+__int64 __fastcall ClientWaitMessageExMPH(int a1, int a2)
 {
   int v2; // esi
   BOOL v3; // edi
@@ -26,7 +26,7 @@ __int64 __fastcall ClientWaitMessageExMPH(__int64 a1, __int64 a2)
   v8 = 0;
   v9 = a1;
   v10 = a2;
-  v2 = GET_USERCRIT_DISPOSITION(a1, a2);
+  v2 = GET_USERCRIT_DISPOSITION();
   v3 = 1;
   if ( v2 )
   {

@@ -17,15 +17,14 @@ __int64 __fastcall NtUserfnINSTRING(
         char a6,
         int a7)
 {
-  int v11; // edx
-  __int64 v12; // r8
-  __int64 v13; // rbx
-  unsigned int v14; // ecx
-  int v15; // eax
+  __int64 v11; // rdx
+  __int64 v12; // rbx
+  __int64 v13; // rcx
+  int v14; // eax
   __int64 UserSessionState; // rax
-  __int128 v18; // [rsp+48h] [rbp-30h] BYREF
+  __int128 v17; // [rsp+48h] [rbp-30h] BYREF
 
-  v18 = 0LL;
+  v17 = 0LL;
   PtiCurrent();
   if ( a2 == 325 || a2 == 397 )
   {
@@ -33,10 +32,10 @@ __int64 __fastcall NtUserfnINSTRING(
   }
   else if ( a2 != 406 )
   {
-    v13 = -1LL;
+    v12 = -1LL;
     goto LABEL_5;
   }
-  v13 = -1LL;
+  v12 = -1LL;
 LABEL_5:
   if ( a7 )
   {
@@ -44,21 +43,21 @@ LABEL_5:
     {
       RtlReadUCharFromUser(a4);
     }
-    *((_QWORD *)&v18 + 1) = a4;
-    v14 = 0x80000000;
-    DWORD1(v18) |= 0x80000000;
+    *((_QWORD *)&v17 + 1) = a4;
+    v13 = 0x80000000LL;
+    DWORD1(v17) |= 0x80000000;
     if ( !a4 )
     {
-      *(_QWORD *)&v18 = 0x8000000000000000uLL;
+      *(_QWORD *)&v17 = 0x8000000000000000uLL;
       goto LABEL_19;
     }
     do
     {
-      ++v13;
+      ++v12;
     }
-    while ( *((_BYTE *)a4 + v13) );
-    LODWORD(v18) = v13;
-    v15 = (v13 + 1) | 0x80000000;
+    while ( *((_BYTE *)a4 + v12) );
+    LODWORD(v17) = v12;
+    v14 = (v12 + 1) | 0x80000000;
   }
   else
   {
@@ -66,31 +65,31 @@ LABEL_5:
     {
       ProbeForRead(a4, 1uLL, 2u);
     }
-    *((_QWORD *)&v18 + 1) = a4;
-    v14 = 0x7FFFFFFF;
-    DWORD1(v18) &= ~0x80000000;
+    *((_QWORD *)&v17 + 1) = a4;
+    v13 = 0x7FFFFFFFLL;
+    DWORD1(v17) &= ~0x80000000;
     if ( !a4 )
     {
-      *(_QWORD *)&v18 = 0LL;
+      *(_QWORD *)&v17 = 0LL;
       goto LABEL_19;
     }
     do
     {
-      ++v13;
+      ++v12;
     }
-    while ( *((_WORD *)a4 + v13) );
-    LODWORD(v18) = 2 * v13;
-    v15 = (2 * v13 + 2) & 0x7FFFFFFF;
+    while ( *((_WORD *)a4 + v12) );
+    LODWORD(v17) = 2 * v12;
+    v14 = (2 * v12 + 2) & 0x7FFFFFFF;
   }
-  DWORD1(v18) = v15;
+  DWORD1(v17) = v14;
 LABEL_19:
-  UserSessionState = W32GetUserSessionState(v14, v11, v12);
+  UserSessionState = W32GetUserSessionState(v13, v11);
   return (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, __int128 *, __int64))(UserSessionState
                                                                                   + 8LL * ((a6 + 6) & 0x1F)
                                                                                   + 72184))(
            a1,
            a2,
            a3,
-           &v18,
+           &v17,
            a5);
 }

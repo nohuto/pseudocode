@@ -11,42 +11,39 @@
  *     PortPassThroughMarshalResultsFromSrb
  */
 
-void __fastcall PortpCompleteRequestIrp(__int64 a1, void *a2, __int64 a3)
+void __fastcall PortpCompleteRequestIrp(__int64 a1, __int64 a2)
 {
-  _IRP *v3; // rdi
-  __int64 v5; // rdx
-  __int64 v6; // rdx
-  char v7; // r8
-  _IRP *v8; // r10
+  _IRP *v2; // rdi
+  __int64 v4; // rdx
+  char v5; // r8
+  _IRP *v6; // r10
   _MDL *MdlAddress; // rcx
-  _DWORD v10[2]; // [rsp+20h] [rbp-18h] BYREF
+  _DWORD v8[2]; // [rsp+20h] [rbp-18h] BYREF
   unsigned __int64 Information; // [rsp+28h] [rbp-10h]
 
-  v3 = (_IRP *)*((_QWORD *)a2 + 1);
-  LOBYTE(a3) = *(_BYTE *)a2;
-  v5 = *((_QWORD *)a2 + 3);
-  v10[1] = 0;
-  v10[0] = v3->IoStatus.Status;
-  Information = v3->IoStatus.Information;
-  if ( IsScsiPassThroughEx(a1, v5, a3) )
+  v2 = *(_IRP **)(a2 + 8);
+  v8[1] = 0;
+  v8[0] = v2->IoStatus.Status;
+  Information = v2->IoStatus.Information;
+  if ( IsScsiPassThroughEx(a1) )
   {
-    PortPassThroughExMarshalResultsFromSrbEx(v8, v6, v7, (__int64)v10);
+    PortPassThroughExMarshalResultsFromSrbEx(v6, v4, v5, (__int64)v8);
   }
   else
   {
-    PortPassThroughMarshalResultsFromSrb(v8, v6, v7, (__int64)v10);
+    PortPassThroughMarshalResultsFromSrb(v6, v4, v5, (__int64)v8);
   }
-  *(_DWORD *)(*((_QWORD *)a2 + 2) + 48LL) = v10[0];
-  *(_QWORD *)(*((_QWORD *)a2 + 2) + 56LL) = Information;
-  MdlAddress = v3->MdlAddress;
+  *(_DWORD *)(*(_QWORD *)(a2 + 16) + 48LL) = v8[0];
+  *(_QWORD *)(*(_QWORD *)(a2 + 16) + 56LL) = Information;
+  MdlAddress = v2->MdlAddress;
   if ( MdlAddress )
   {
     MmUnlockPages(MdlAddress);
-    IoFreeMdl(v3->MdlAddress);
-    v3->MdlAddress = 0LL;
+    IoFreeMdl(v2->MdlAddress);
+    v2->MdlAddress = 0LL;
   }
-  IoFreeIrp(v3);
-  PortPassThroughFreeSrb(*((_QWORD **)a2 + 3));
-  (*((void (__fastcall **)(_QWORD, _QWORD))a2 + 4))(*((_QWORD *)a2 + 2), *((_QWORD *)a2 + 5));
-  ExFreePoolWithTag(a2, 'iPlP');
+  IoFreeIrp(v2);
+  PortPassThroughFreeSrb(*(_QWORD **)(a2 + 24));
+  (*(void (__fastcall **)(_QWORD, _QWORD))(a2 + 32))(*(_QWORD *)(a2 + 16), *(_QWORD *)(a2 + 40));
+  ExFreePoolWithTag((PVOID)a2, 'iPlP');
 }

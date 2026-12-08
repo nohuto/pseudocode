@@ -29,56 +29,46 @@ __int64 __fastcall xxxDWPPrint(struct tagWND *a1, Gre::Base *a2, unsigned __int6
   int v8; // r14d
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  BOOL v13; // eax
-  char v14; // dl
-  unsigned int v15; // r15d
-  __int64 v16; // rcx
-  struct tagBWL *v18; // rax
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  struct tagBWL *v22; // r15
+  BOOL v11; // eax
+  char v12; // dl
+  unsigned int v13; // r15d
+  __int64 v14; // rcx
+  struct tagBWL *v16; // rax
+  __int64 v17; // rdx
+  struct tagBWL *v18; // r15
   _QWORD *i; // r12
-  __int64 v24; // rax
-  __int64 v25; // r14
-  __int64 v26; // rdx
-  __int64 v27; // r8
-  __int64 v28; // r9
-  unsigned int v29; // r13d
-  __int64 v30; // rdx
-  struct tagBWL *v31; // rcx
+  __int64 v20; // rax
+  __int64 v21; // r14
+  __int64 v22; // rdx
+  unsigned int v23; // r13d
+  __int64 v24; // rdx
+  struct tagBWL *v25; // rcx
   __int64 DesktopWindow; // rax
-  struct tagBWL *v33; // rax
-  __int64 v34; // rdx
-  __int64 v35; // r8
-  __int64 v36; // r9
-  struct tagBWL *v37; // rbx
-  struct tagWND *v38; // r12
+  struct tagBWL *v27; // rax
+  __int64 v28; // rdx
+  struct tagBWL *v29; // rbx
+  struct tagWND *v30; // r12
   _QWORD *j; // r14
-  __int64 v40; // rax
-  __int64 v41; // rsi
-  int v42; // r13d
-  __int64 v43; // rdx
-  __int64 v44; // rcx
-  __int64 v45; // r8
-  __int64 v46; // r9
-  BOOL v47; // eax
-  char v48; // dl
-  int v49; // r12d
-  unsigned int v50; // r13d
-  unsigned int v51; // r15d
-  __int64 v52; // rdx
-  __int64 v53; // [rsp+20h] [rbp-30h]
+  __int64 v32; // rax
+  __int64 v33; // rsi
+  int v34; // r13d
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  BOOL v37; // eax
+  char v38; // dl
+  int v39; // r12d
+  unsigned int v40; // r13d
+  unsigned int v41; // r15d
+  __int64 v42; // rdx
+  __int64 v43; // [rsp+20h] [rbp-30h]
   ULONG_PTR BugCheckParameter3[3]; // [rsp+38h] [rbp-18h] BYREF
-  unsigned int v56; // [rsp+90h] [rbp+40h]
-  __int64 v57; // [rsp+A0h] [rbp+50h] BYREF
-  struct tagWND *v58; // [rsp+A8h] [rbp+58h]
+  unsigned int v46; // [rsp+90h] [rbp+40h]
+  __int64 v47; // [rsp+A0h] [rbp+50h] BYREF
+  struct tagWND *v48; // [rsp+A8h] [rbp+58h]
 
-  v57 = 0LL;
+  v47 = 0LL;
   v3 = a3;
-  v58 = a1;
+  v48 = a1;
   v5 = a1;
   if ( (a3 & 1) != 0 && !(unsigned int)IsWindowVisible((__int64)a1) )
   {
@@ -110,31 +100,31 @@ LABEL_4:
     SetOrClrWF(1, v5, 0x180u, 1);
     if ( v7 )
     {
-      v42 = *(_DWORD *)(*(_QWORD *)v6 + 96LL) - *(_DWORD *)(*(_QWORD *)v6 + 88LL);
-      v56 = GreSetLayout((__int64)a2, (unsigned int)(v42 - 1), 1LL);
-      v47 = IsInsideUserApiHook(v44, v43, v45, v46);
-      v48 = *(_BYTE *)(*(_QWORD *)v6 + 16LL) & 0x40;
-      if ( v47 )
+      v34 = *(_DWORD *)(*(_QWORD *)v6 + 96LL) - *(_DWORD *)(*(_QWORD *)v6 + 88LL);
+      v46 = GreSetLayout((__int64)a2, (unsigned int)(v34 - 1), 1LL);
+      v37 = IsInsideUserApiHook(v36, v35);
+      v38 = *(_BYTE *)(*(_QWORD *)v6 + 16LL) & 0x40;
+      if ( v37 )
       {
-        xxxSendMessage(v5, 175LL, a2, v48 != 0);
+        xxxSendMessage(v5, 175LL, a2, v38 != 0);
       }
       else
       {
-        xxxDrawWindowFrame(v5, a2, v48 != 0);
+        xxxDrawWindowFrame(v5, a2, v38 != 0);
       }
-      GreSetLayout((__int64)a2, (unsigned int)(v42 - 1), v56);
+      GreSetLayout((__int64)a2, (unsigned int)(v34 - 1), v46);
     }
     else
     {
-      v13 = IsInsideUserApiHook(v10, v9, v11, v12);
-      v14 = *(_BYTE *)(*(_QWORD *)v6 + 16LL) & 0x40;
-      if ( v13 )
+      v11 = IsInsideUserApiHook(v10, v9);
+      v12 = *(_BYTE *)(*(_QWORD *)v6 + 16LL) & 0x40;
+      if ( v11 )
       {
-        xxxSendMessage(v5, 175LL, a2, v14 != 0);
+        xxxSendMessage(v5, 175LL, a2, v12 != 0);
       }
       else
       {
-        xxxDrawWindowFrame(v5, a2, v14 != 0);
+        xxxDrawWindowFrame(v5, a2, v12 != 0);
       }
     }
     SetOrClrWF(0, v5, 0x180u, 1);
@@ -147,18 +137,18 @@ LABEL_4:
   {
     return 1LL;
   }
-  v15 = GreSaveDC((__int64)a2);
-  if ( !v15 )
+  v13 = GreSaveDC((__int64)a2);
+  if ( !v13 )
   {
     return 0LL;
   }
-  GreGetDCPoint((__int64)a2, 8LL, (__int64)&v57);
+  GreGetDCPoint((__int64)a2, 8LL, (__int64)&v47);
   if ( (v3 & 2) != 0 )
   {
     GreSetWindowOrg(
       (__int64)a2,
-      v57 + *(_DWORD *)(*((_QWORD *)v5 + 5) + 88LL) - *(_DWORD *)(*((_QWORD *)v5 + 5) + 104LL),
-      HIDWORD(v57) + *(_DWORD *)(*((_QWORD *)v5 + 5) + 92LL) - *(_DWORD *)(*((_QWORD *)v5 + 5) + 108LL));
+      v47 + *(_DWORD *)(*((_QWORD *)v5 + 5) + 88LL) - *(_DWORD *)(*((_QWORD *)v5 + 5) + 104LL),
+      HIDWORD(v47) + *(_DWORD *)(*((_QWORD *)v5 + 5) + 92LL) - *(_DWORD *)(*((_QWORD *)v5 + 5) + 108LL));
   }
   GreIntersectClipRect(
     (__int64)a2,
@@ -168,14 +158,14 @@ LABEL_4:
     *(_DWORD *)(*((_QWORD *)v5 + 5) + 116LL) - *(_DWORD *)(*((_QWORD *)v5 + 5) + 108LL));
   if ( v7 )
   {
-    v49 = *(_DWORD *)(*((_QWORD *)v5 + 5) + 112LL) - *(_DWORD *)(*((_QWORD *)v5 + 5) + 104LL);
-    v50 = GreSetLayout((__int64)a2, (unsigned int)(v49 - 1), 1LL);
+    v39 = *(_DWORD *)(*((_QWORD *)v5 + 5) + 112LL) - *(_DWORD *)(*((_QWORD *)v5 + 5) + 104LL);
+    v40 = GreSetLayout((__int64)a2, (unsigned int)(v39 - 1), 1LL);
     if ( (v3 & 8) != 0 )
     {
       xxxSendMessage(v5, 20LL, a2, 0LL);
     }
     xxxSendMessage(v5, 792LL, a2, v3);
-    GreSetLayout((__int64)a2, (unsigned int)(v49 - 1), v50);
+    GreSetLayout((__int64)a2, (unsigned int)(v39 - 1), v40);
   }
   else
   {
@@ -185,51 +175,51 @@ LABEL_4:
     }
     xxxSendMessage(v5, 792LL, a2, v3);
   }
-  GreRestoreDC((__int64)a2, v15);
-  v16 = *((_QWORD *)v5 + 5);
-  LODWORD(v57) = *(_DWORD *)(v16 + 88) + v57;
-  HIDWORD(v57) += *(_DWORD *)(v16 + 92);
+  GreRestoreDC((__int64)a2, v13);
+  v14 = *((_QWORD *)v5 + 5);
+  LODWORD(v47) = *(_DWORD *)(v14 + 88) + v47;
+  HIDWORD(v47) += *(_DWORD *)(v14 + 92);
   if ( (v3 & 0x10) != 0 )
   {
     v3 = v3 & 0xFFFFFFFFFFFFFFF4uLL | 0xA;
-    v18 = BuildHwndList(*((struct tagWND **)v5 + 14), 2LL, 0LL, 1LL);
-    v22 = v18;
-    if ( v18 )
+    v16 = BuildHwndList(*((struct tagWND **)v5 + 14), 2LL, 0LL, 1);
+    v18 = v16;
+    if ( v16 )
     {
-      for ( i = (_QWORD *)((char *)v18 + 32); *i != 1LL; ++i )
+      for ( i = (_QWORD *)((char *)v16 + 32); *i != 1LL; ++i )
       {
-        v24 = HMValidateHandleNoSecure(*i, 1);
-        v5 = (struct tagWND *)v24;
-        if ( v24 )
+        v20 = HMValidateHandleNoSecure(*i, 1);
+        v5 = (struct tagWND *)v20;
+        if ( v20 )
         {
-          v25 = *(_QWORD *)(v24 + 40);
-          if ( (*(_BYTE *)(v25 + 31) & 0x10) != 0 )
+          v21 = *(_QWORD *)(v20 + 40);
+          if ( (*(_BYTE *)(v21 + 31) & 0x10) != 0 )
           {
-            v29 = GreSaveDC((__int64)a2);
-            if ( !v29 )
+            v23 = GreSaveDC((__int64)a2);
+            if ( !v23 )
             {
-              v31 = v22;
+              v25 = v18;
               goto LABEL_37;
             }
-            GreSetWindowOrg((__int64)a2, v57 - *(_DWORD *)(v25 + 88), HIDWORD(v57) - *(_DWORD *)(v25 + 92));
+            GreSetWindowOrg((__int64)a2, v47 - *(_DWORD *)(v21 + 88), HIDWORD(v47) - *(_DWORD *)(v21 + 92));
             if ( *(char *)(*(_QWORD *)(*((_QWORD *)v5 + 17) + 8LL) + 8LL) >= 0 )
             {
-              LODWORD(v53) = *(_DWORD *)(v25 + 100) - *(_DWORD *)(v25 + 92);
+              LODWORD(v43) = *(_DWORD *)(v21 + 100) - *(_DWORD *)(v21 + 92);
               GreIntersectClipRect(
                 (__int64)a2,
                 0LL,
                 0LL,
-                (unsigned int)(*(_DWORD *)(v25 + 96) - *(_DWORD *)(v25 + 88)),
-                v53);
+                (unsigned int)(*(_DWORD *)(v21 + 96) - *(_DWORD *)(v21 + 88)),
+                v43);
             }
             Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)v5);
             xxxSendMessage(v5, 791LL, a2, v3);
-            Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v30);
-            GreRestoreDC((__int64)a2, v29);
+            Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v24);
+            GreRestoreDC((__int64)a2, v23);
           }
         }
       }
-      FreeHwndList(v22, v19, v20, v21);
+      FreeHwndList(v18, v17);
     }
   }
   if ( (v3 & 0x20) == 0 )
@@ -237,25 +227,25 @@ LABEL_4:
     return 1LL;
   }
   DesktopWindow = GetDesktopWindow((__int64)v5);
-  v33 = BuildHwndList(*(struct tagWND **)(DesktopWindow + 112), 2LL, 0LL, 1LL);
-  v37 = v33;
-  if ( !v33 )
+  v27 = BuildHwndList(*(struct tagWND **)(DesktopWindow + 112), 2LL, 0LL, 1);
+  v29 = v27;
+  if ( !v27 )
   {
     return 1LL;
   }
-  v38 = v58;
-  for ( j = (_QWORD *)((char *)v33 + 32); ; ++j )
+  v30 = v48;
+  for ( j = (_QWORD *)((char *)v27 + 32); ; ++j )
   {
     if ( *j == 1LL )
     {
-      FreeHwndList(v37, v34, v35, v36);
+      FreeHwndList(v29, v28);
       return 1LL;
     }
-    v40 = HMValidateHandleNoSecure(*j, 1);
-    v41 = v40;
-    if ( v40 )
+    v32 = HMValidateHandleNoSecure(*j, 1);
+    v33 = v32;
+    if ( v32 )
     {
-      if ( *(struct tagWND **)(v40 + 120) == v38 && (*(_BYTE *)(*(_QWORD *)(v40 + 40) + 31LL) & 0x10) != 0 )
+      if ( *(struct tagWND **)(v32 + 120) == v30 && (*(_BYTE *)(*(_QWORD *)(v32 + 40) + 31LL) & 0x10) != 0 )
       {
         break;
       }
@@ -263,21 +253,21 @@ LABEL_4:
 LABEL_43:
     ;
   }
-  v51 = GreSaveDC((__int64)a2);
-  if ( v51 )
+  v41 = GreSaveDC((__int64)a2);
+  if ( v41 )
   {
     GreSetWindowOrg(
       (__int64)a2,
-      v57 - *(_DWORD *)(*(_QWORD *)(v41 + 40) + 88LL),
-      HIDWORD(v57) - *(_DWORD *)(*(_QWORD *)(v41 + 40) + 92LL));
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v41);
-    xxxSendMessage(v41, 791LL, a2, a3);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v52);
-    GreRestoreDC((__int64)a2, v51);
+      v47 - *(_DWORD *)(*(_QWORD *)(v33 + 40) + 88LL),
+      HIDWORD(v47) - *(_DWORD *)(*(_QWORD *)(v33 + 40) + 92LL));
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v33);
+    xxxSendMessage(v33, 791LL, a2, a3);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v42);
+    GreRestoreDC((__int64)a2, v41);
     goto LABEL_43;
   }
-  v31 = v37;
+  v25 = v29;
 LABEL_37:
-  FreeHwndList(v31, v26, v27, v28);
+  FreeHwndList(v25, v22);
   return 0LL;
 }

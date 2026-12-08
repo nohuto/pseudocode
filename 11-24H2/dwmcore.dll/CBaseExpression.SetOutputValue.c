@@ -117,21 +117,20 @@ __int64 __fastcall CBaseExpression::SetOutputValue(
   HANDLE EventW; // rbx
   unsigned int v84; // [rsp+20h] [rbp-E0h]
   unsigned int v85; // [rsp+20h] [rbp-E0h]
-  unsigned __int8 v86; // [rsp+30h] [rbp-D0h]
-  __int64 v87; // [rsp+38h] [rbp-C8h] BYREF
-  D2D_VECTOR_3F v88; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v86; // [rsp+38h] [rbp-C8h] BYREF
+  D2D_VECTOR_3F v87; // [rsp+40h] [rbp-C0h] BYREF
   __int128 Buf1; // [rsp+50h] [rbp-B0h] BYREF
-  __int128 v90; // [rsp+60h] [rbp-A0h]
-  __int128 v91; // [rsp+70h] [rbp-90h]
-  __int128 v92; // [rsp+80h] [rbp-80h]
-  CPolygonBuilder *v93; // [rsp+90h] [rbp-70h]
-  int v94; // [rsp+98h] [rbp-68h]
+  __int128 v89; // [rsp+60h] [rbp-A0h]
+  __int128 v90; // [rsp+70h] [rbp-90h]
+  __int128 v91; // [rsp+80h] [rbp-80h]
+  CPolygonBuilder *v92; // [rsp+90h] [rbp-70h]
+  int v93; // [rsp+98h] [rbp-68h]
   WCHAR Name[8]; // [rsp+A0h] [rbp-60h] BYREF
-  __int128 v96; // [rsp+B0h] [rbp-50h]
-  __int128 v97; // [rsp+C0h] [rbp-40h]
-  __int128 v98; // [rsp+D0h] [rbp-30h]
-  CPolygonBuilder *v99; // [rsp+E0h] [rbp-20h]
-  unsigned int v100; // [rsp+E8h] [rbp-18h]
+  __int128 v95; // [rsp+B0h] [rbp-50h]
+  __int128 v96; // [rsp+C0h] [rbp-40h]
+  __int128 v97; // [rsp+D0h] [rbp-30h]
+  CPolygonBuilder *v98; // [rsp+E0h] [rbp-20h]
+  unsigned int v99; // [rsp+E8h] [rbp-18h]
   void *retaddr; // [rsp+168h] [rbp+68h]
 
   v4 = *((_DWORD *)a2 + 18);
@@ -190,11 +189,11 @@ LABEL_11:
           Buf1 = 0LL;
           v14 = *(__int64 (__fastcall **)(CVisual *__hidden, unsigned int, struct CExpressionValue *))(v12 + 136);
           v15 = -2147024809;
-          v93 = 0LL;
-          v94 = 0;
+          v92 = 0LL;
+          v93 = 0;
+          v89 = 0LL;
           v90 = 0LL;
           v91 = 0LL;
-          v92 = 0LL;
           if ( v14 == CVisual::GetProperty )
           {
             v17 = 0;
@@ -202,7 +201,7 @@ LABEL_11:
             {
               v18 = 17;
               v60 = (*(_BYTE *)(v11 + 106) & 0x40) != 0;
-              v94 = 17;
+              v93 = 17;
               LOBYTE(Buf1) = v60;
             }
             else
@@ -213,12 +212,12 @@ LABEL_11:
                   OpacityInternal = CVisual::GetOpacityInternal((CVisual *)v11);
                   v18 = 18;
                   *(float *)&Buf1 = OpacityInternal;
-                  v94 = 18;
+                  v93 = 18;
                   break;
                 case 0x1Bu:
                   v18 = 17;
                   v74 = (*(_BYTE *)(v11 + 105) & 0x40) != 0;
-                  v94 = 17;
+                  v93 = 17;
                   LOBYTE(Buf1) = v74;
                   break;
                 case 0x1Cu:
@@ -227,26 +226,26 @@ LABEL_11:
                   LODWORD(Buf1) = *(_DWORD *)(v11 + 116);
                   DWORD2(Buf1) = *(_DWORD *)(v11 + 124);
                   DWORD1(Buf1) = v65;
-                  v94 = 52;
+                  v93 = 52;
                   break;
                 case 0x1Du:
                   v18 = 35;
                   v66 = *(_DWORD *)(v11 + 140);
                   LODWORD(Buf1) = *(_DWORD *)(v11 + 136);
                   DWORD1(Buf1) = v66;
-                  v94 = 35;
+                  v93 = 35;
                   break;
                 case 0x1Eu:
-                  CVisual::GetRelativeOffsetInternal((CVisual *)v11, &v88);
+                  CVisual::GetRelativeOffsetInternal((CVisual *)v11, &v87);
                   v18 = 52;
-                  *(D2D_VECTOR_3F *)&Buf1 = v88;
-                  v94 = 52;
+                  *(D2D_VECTOR_3F *)&Buf1 = v87;
+                  v93 = 52;
                   break;
                 case 0x1Fu:
-                  CVisual::GetRelativeLayoutSizeInternal((CVisual *)v11, &v87);
+                  CVisual::GetRelativeLayoutSizeInternal((CVisual *)v11, &v86);
                   v18 = 35;
-                  *(_QWORD *)&Buf1 = v87;
-                  v94 = 35;
+                  *(_QWORD *)&Buf1 = v86;
+                  v93 = 35;
                   break;
                 default:
                   v85 = 6003;
@@ -268,18 +267,17 @@ LABEL_11:
               }
               v17 = Property;
 LABEL_17:
-              v18 = v94;
+              v18 = v93;
               goto LABEL_18;
             }
             v17 = 0;
             if ( v13 != 6 )
             {
               gsl::span<AnimationHelper::AnimatedProperty const * const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-                &v88,
-                (__int64)&CComponentTransform3D::k_rgAnimDef,
-                v86);
+                &v87,
+                (__int64)&CComponentTransform3D::k_rgAnimDef);
               AnimatablePropertyInfo = (const struct AnimationHelper::AnimatedProperty *)AnimationHelper::FindAnimatablePropertyInfo(
-                                                                                           &v88,
+                                                                                           &v87,
                                                                                            v13,
                                                                                            0);
               if ( AnimatablePropertyInfo )
@@ -297,7 +295,7 @@ LABEL_118:
             }
             v18 = 18;
             v57 = *(float *)(v11 + 232) * 57.295776;
-            v94 = 18;
+            v93 = 18;
             *(float *)&Buf1 = v57;
           }
 LABEL_18:
@@ -309,12 +307,12 @@ LABEL_18:
           v19 = *((_QWORD *)this + 25);
           if ( v19 && *(_BYTE *)(v19 + 4) )
           {
-            v99 = 0LL;
+            v98 = 0LL;
             *(_OWORD *)Name = 0LL;
-            v100 = 0;
+            v99 = 0;
+            v95 = 0LL;
             v96 = 0LL;
             v97 = 0LL;
-            v98 = 0LL;
             if ( *(_DWORD *)v19 == 1 )
             {
               v31 = (unsigned int)(v18 - 18);
@@ -335,14 +333,14 @@ LABEL_18:
 LABEL_52:
                 if ( v18 == 11 )
                 {
-                  p_Buf1 = v93;
+                  p_Buf1 = v92;
                 }
                 else
                 {
                   p_Buf1 = (CPolygonBuilder *)&Buf1;
                 }
                 CExpressionValue::SetValue((__int64)Name, v18, (__int64)p_Buf1, v10);
-                v34 = v94;
+                v34 = v93;
                 for ( i = 0; ; ++i )
                 {
                   v36 = *(unsigned __int8 *)(v19 + 4);
@@ -390,12 +388,12 @@ LABEL_136:
                   v38 = i;
                   *(_DWORD *)&Name[2 * (unsigned int)v37] = *((_DWORD *)v8 + v38);
                 }
-                v39 = v100;
-                if ( v100 == v34 )
+                v39 = v99;
+                if ( v99 == v34 )
                 {
-                  if ( v100 )
+                  if ( v99 )
                   {
-                    switch ( v100 )
+                    switch ( v99 )
                     {
                       case 0x23u:
                         if ( *(_QWORD *)Name != (_QWORD)Buf1 )
@@ -417,17 +415,17 @@ LABEL_88:
                         }
                         break;
                       default:
-                        switch ( v100 )
+                        switch ( v99 )
                         {
                           case 0xBu:
                             v52 = 0;
-                            v70 = *((_QWORD *)v99 + 3) - *((_QWORD *)v99 + 2);
-                            v71 = (const void *)*((_QWORD *)v93 + 2);
-                            if ( v70 != *((_QWORD *)v93 + 3) - (_QWORD)v71 )
+                            v70 = *((_QWORD *)v98 + 3) - *((_QWORD *)v98 + 2);
+                            v71 = (const void *)*((_QWORD *)v92 + 2);
+                            if ( v70 != *((_QWORD *)v92 + 3) - (_QWORD)v71 )
                             {
                               goto LABEL_95;
                             }
-                            v51 = memcmp_0(*((const void **)v99 + 2), v71, v70) == 0;
+                            v51 = memcmp_0(*((const void **)v98 + 2), v71, v70) == 0;
 LABEL_94:
                             v52 = v51;
 LABEL_95:
@@ -478,7 +476,7 @@ LABEL_95:
                               v76 = *(_QWORD *)&Name[4] - *((_QWORD *)&Buf1 + 1);
                               if ( *(_QWORD *)&Name[4] == *((_QWORD *)&Buf1 + 1) )
                               {
-                                v76 = v96 - v90;
+                                v76 = v95 - v89;
                               }
                             }
                             if ( !v76 )
@@ -501,10 +499,10 @@ LABEL_96:
                   if ( !(*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v11 + 128LL))(v11) )
                   {
 LABEL_97:
-                    v53 = v99;
-                    if ( v99 )
+                    v53 = v98;
+                    if ( v98 )
                     {
-                      v99 = 0LL;
+                      v98 = 0LL;
                       v54 = *(void (**)(void))(*(_QWORD *)v53 + 16LL);
                       if ( (char *)v54 == (char *)CMILCOMBaseT<ID2D1GeometrySink,ID2D1GeometrySink,CMilObjectDeleter>::Release )
                       {
@@ -517,34 +515,33 @@ LABEL_97:
                     }
                     goto LABEL_39;
                   }
-                  v39 = v100;
+                  v39 = v99;
                 }
 LABEL_63:
                 v40 = (float *)Name;
                 v41 = *((_DWORD *)this + 47);
                 if ( v39 == 11 )
                 {
-                  v40 = (float *)v99;
+                  v40 = (float *)v98;
                 }
                 v42 = *(__int64 (__fastcall **)(__int64, int, int, FLOAT *))(*(_QWORD *)v11 + 96LL);
                 if ( (char *)v42 == (char *)&CComponentTransform2D::SetProperty )
                 {
-                  LODWORD(v87) = 0;
+                  LODWORD(v86) = 0;
                   if ( v41 == 5 && v39 == 18 )
                   {
                     v43 = (const struct AnimationHelper::AnimatedProperty *)&CComponentTransform2D::sc_RotationAngle;
                     v44 = *v40 * 0.017453292;
-                    v40 = (float *)&v87;
-                    *(float *)&v87 = v44;
+                    v40 = (float *)&v86;
+                    *(float *)&v86 = v44;
                   }
                   else
                   {
                     gsl::span<AnimationHelper::AnimatedProperty const * const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-                      &v88,
-                      (__int64)&CComponentTransform2D::k_rgAnimDef,
-                      v86);
+                      &v87,
+                      (__int64)&CComponentTransform2D::k_rgAnimDef);
                     v43 = (const struct AnimationHelper::AnimatedProperty *)AnimationHelper::FindAnimatablePropertyInfo(
-                                                                              &v88,
+                                                                              &v87,
                                                                               v41,
                                                                               v39);
                     if ( !v43 )
@@ -600,10 +597,10 @@ LABEL_127:
             MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v15, v56, 0LL);
             MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v15, 0x291u, 0LL);
 LABEL_73:
-            v46 = v99;
-            if ( v99 )
+            v46 = v98;
+            if ( v98 )
             {
-              v99 = 0LL;
+              v98 = 0LL;
               v47 = *(void (**)(void))(*(_QWORD *)v46 + 16LL);
               if ( (char *)v47 == (char *)CMILCOMBaseT<ID2D1GeometrySink,ID2D1GeometrySink,CMilObjectDeleter>::Release )
               {
@@ -615,10 +612,10 @@ LABEL_73:
               }
             }
 LABEL_40:
-            v28 = v93;
-            if ( v93 )
+            v28 = v92;
+            if ( v92 )
             {
-              v93 = 0LL;
+              v92 = 0LL;
               v29 = *(void (**)(void))(*(_QWORD *)v28 + 16LL);
               if ( (char *)v29 == (char *)CMILCOMBaseT<ID2D1GeometrySink,ID2D1GeometrySink,CMilObjectDeleter>::Release )
               {
@@ -668,13 +665,13 @@ LABEL_83:
                     case 11:
                       v27 = 0;
                       v67 = *((_QWORD *)this + 18);
-                      v68 = *((_QWORD *)v93 + 3) - *((_QWORD *)v93 + 2);
+                      v68 = *((_QWORD *)v92 + 3) - *((_QWORD *)v92 + 2);
                       v69 = *(const void **)(v67 + 16);
                       if ( v68 != *(_QWORD *)(v67 + 24) - (_QWORD)v69 )
                       {
                         goto LABEL_36;
                       }
-                      v26 = memcmp_0(*((const void **)v93 + 2), v69, v68) == 0;
+                      v26 = memcmp_0(*((const void **)v92 + 2), v69, v68) == 0;
 LABEL_35:
                       v27 = v26;
 LABEL_36:
@@ -725,7 +722,7 @@ LABEL_36:
                         v75 = *((_QWORD *)&Buf1 + 1) - *((_QWORD *)this + 11);
                         if ( *((_QWORD *)&Buf1 + 1) == *((_QWORD *)this + 11) )
                         {
-                          v75 = v90 - *((_QWORD *)this + 12);
+                          v75 = v89 - *((_QWORD *)this + 12);
                         }
                       }
                       if ( !v75 )
@@ -763,22 +760,21 @@ LABEL_21:
           v22 = *((_DWORD *)this + 47);
           if ( (char *)v20 == (char *)CComponentTransform3D::SetProperty )
           {
-            LODWORD(v87) = 0;
+            LODWORD(v86) = 0;
             if ( v22 == 6 && v21 == 18 )
             {
               v23 = (const struct AnimationHelper::AnimatedProperty *)&CComponentTransform3D::sc_RotationAngle;
               v58 = *(float *)v8 * 0.017453292;
-              v8 = &v87;
-              *(float *)&v87 = v58;
+              v8 = &v86;
+              *(float *)&v86 = v58;
             }
             else
             {
               gsl::span<AnimationHelper::AnimatedProperty const * const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-                &v88,
-                (__int64)&CComponentTransform3D::k_rgAnimDef,
-                v86);
+                &v87,
+                (__int64)&CComponentTransform3D::k_rgAnimDef);
               v23 = (const struct AnimationHelper::AnimatedProperty *)AnimationHelper::FindAnimatablePropertyInfo(
-                                                                        &v88,
+                                                                        &v87,
                                                                         v22,
                                                                         v21);
               if ( !v23 )

@@ -60,7 +60,7 @@ __int64 __fastcall RaUnitStorageQueryDevicePropertyIoctl(__int64 a1, __int64 a2)
   }
   else
   {
-    UnitStorageDeviceProperty = RaGetUnitStorageDeviceProperty(a1, v4, &v32, a1);
+    UnitStorageDeviceProperty = RaGetUnitStorageDeviceProperty(a1, v4, &v32);
     if ( UnitStorageDeviceProperty < 0 )
     {
       *(_QWORD *)(a2 + 56) = 0LL;

@@ -1465,7 +1465,7 @@ LABEL_893:
                 {
                   break;
                 }
-                KeInitializeSchedulerSubNodeEnumerationContext(ProcessId, KeNodeBlock[j], 0x140000000LL);
+                KeInitializeSchedulerSubNodeEnumerationContext(ProcessId, KeNodeBlock[j]);
                 while ( !(unsigned int)KeEnumerateNextSchedulerSubNodeInNode((unsigned int *)ProcessId, v224) )
                 {
                   *(_QWORD *)&Address[2 * *((unsigned __int16 *)v224[0] + 68)] |= *((_QWORD *)v224[0] + 2);

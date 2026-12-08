@@ -185,7 +185,7 @@ __int64 __fastcall MiFinishHardFault(__int64 a1, __int64 a2, __int64 a3, __int64
     }
     else
     {
-      KeLeaveCriticalRegionThread(v9);
+      KeLeaveCriticalRegionThread();
     }
   }
   MiRelockFaultState(a1 + 56, a2);
@@ -375,7 +375,7 @@ LABEL_8:
   if ( (*(_DWORD *)(v4 + 192) & 0x20000) != 0 )
   {
     v40 = v60;
-    MmCheckCachedPageStates(v61 + (*(_DWORD *)(v4 + 96) & 0x3FFFF), (unsigned int)v60[10], 2u, 0LL);
+    MmCheckCachedPageStates(v61 + (*(_DWORD *)(v4 + 96) & 0x3FFFF), (unsigned int)v60[10], 2, 0LL);
     v41 = (__int64 *)(v40 + 12);
     v84 = 0;
     if ( v33 == 17 )
@@ -505,7 +505,7 @@ LABEL_8:
   if ( v63 )
   {
     v52 = *(_DWORD *)(v4 + 192);
-    PsDereferencePartition(*(_QWORD *)(v63 + 184), 1883860301LL);
+    PsDereferencePartition(*(_QWORD *)(v63 + 184));
     *(_DWORD *)(v4 + 192) = v52 & 0xFBFFFFFF;
   }
   MiFreeInPageSupportBlock((PSLIST_ENTRY)v4);

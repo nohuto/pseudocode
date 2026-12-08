@@ -18,22 +18,19 @@ __int16 __fastcall MiComputeAgeDistribution(__int64 a1, int a2)
   _QWORD *v4; // rdi
   _QWORD **v5; // rsi
   _QWORD *i; // rbx
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  unsigned __int64 v10; // rbx
-  _QWORD *v11; // rax
-  __int64 v12; // rcx
+  unsigned __int64 v7; // rbx
+  _QWORD *v8; // rax
+  __int64 v9; // rcx
   unsigned __int64 OldIrql; // rsi
-  int v14; // ecx
+  int v11; // ecx
   unsigned int j; // edx
-  unsigned __int64 v16; // r8
-  unsigned __int64 v17; // rax
+  unsigned __int64 v13; // r8
+  unsigned __int64 v14; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v21; // eax
-  bool v22; // zf
+  int v18; // eax
+  bool v19; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-78h] BYREF
   _BYTE Src[64]; // [rsp+40h] [rbp-58h] BYREF
 
@@ -49,17 +46,17 @@ __int16 __fastcall MiComputeAgeDistribution(__int64 a1, int a2)
       MiUpdateClaimDistribution((__int64)(i - 3), (__int64)Src);
     }
     memmove(v4 + 302, Src, 0x40uLL);
-    v10 = 0LL;
-    v11 = v4 + 308;
-    v12 = 2LL;
+    v7 = 0LL;
+    v8 = v4 + 308;
+    v9 = 2LL;
     do
     {
-      v10 += *v11++;
-      --v12;
+      v7 += *v8++;
+      --v9;
     }
-    while ( v12 );
-    v4[301] = v10;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
+    while ( v9 );
+    v4[301] = v7;
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -71,10 +68,10 @@ __int16 __fastcall MiComputeAgeDistribution(__int64 a1, int a2)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v21 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v22 = (v21 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v21;
-        if ( v22 )
+        v18 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v19 = (v18 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v18;
+        if ( v19 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
@@ -84,30 +81,30 @@ __int16 __fastcall MiComputeAgeDistribution(__int64 a1, int a2)
   }
   else
   {
-    v10 = v4[301];
+    v7 = v4[301];
   }
-  v14 = 0;
-  for ( j = 5; v10 < 4LL * v4[298]; --j )
+  v11 = 0;
+  for ( j = 5; v7 < 4LL * v4[298]; --j )
   {
-    ++v14;
-    v10 += v4[j + 302];
+    ++v11;
+    v7 += v4[j + 302];
     if ( j == 1 )
     {
       break;
     }
   }
-  v16 = v4[294];
-  if ( v16 )
+  v13 = v4[294];
+  if ( v13 )
   {
-    v17 = (unsigned int)(1000 * v14) / v16;
-    if ( (unsigned __int16)v17 > 0x3E8u )
+    v14 = (unsigned int)(1000 * v11) / v13;
+    if ( (unsigned __int16)v14 > 0x3E8u )
     {
-      LOWORD(v17) = 1000;
+      LOWORD(v14) = 1000;
     }
   }
   else
   {
-    LOWORD(v17) = v14 != 0 ? 0x3E8 : 0;
+    LOWORD(v14) = v11 != 0 ? 0x3E8 : 0;
   }
-  return v17;
+  return v14;
 }

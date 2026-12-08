@@ -25,7 +25,7 @@ __int64 __fastcall IppIpsProviderDropPackets(__int64 a1, __int64 a2, __int64 a3,
   {
     if ( (*(_BYTE *)(a2 + 40) & 4) != 0 )
     {
-      v10 = IppIpsPktMonToArpDropReason(a4, *(_QWORD *)(*(_QWORD *)(a2 + 8) + 8LL), a3, *(_QWORD *)(a2 + 8));
+      v10 = IppIpsPktMonToArpDropReason(a4);
       IppLogArpDiscard(
         *(_DWORD *)(a2 + 44),
         v11,

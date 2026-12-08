@@ -17,7 +17,7 @@ void __stdcall EngUnlockSurface(SURFOBJ *pso)
   if ( pso )
   {
     p_pvScan0 = (int *)&pso[-1].pvScan0;
-    if ( &pso[-1].pvScan0 == (PVOID *)HmgReferenceCheckLock((__int64)pso->hsurf, 5, 0LL) )
+    if ( &pso[-1].pvScan0 == (PVOID *)HmgReferenceCheckLock((__int64)pso->hsurf, 5) )
     {
       SessionState = W32GetSessionState(v2);
       HmgDecrementShareReferenceCount(*(_QWORD *)(SessionState + 88), p_pvScan0);

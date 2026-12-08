@@ -137,10 +137,10 @@ LABEL_32:
     if ( !*((_WORD *)v15 + 6) )
     {
 LABEL_29:
-      v12 = PspReferenceCpuPartitionByHandle(*v15, 2u, PreviousMode, 0x50707350u, v26);
+      v12 = PspReferenceCpuPartitionByHandle(*v15, 2, PreviousMode, 0x50707350u, v26);
       if ( v12 >= 0 )
       {
-        v12 = PspReferenceCpuPartitionByHandle((ULONG_PTR)CpuPartitionHandle, 2u, PreviousMode, 0x50707350u, &Object);
+        v12 = PspReferenceCpuPartitionByHandle((ULONG_PTR)CpuPartitionHandle, 2, PreviousMode, 0x50707350u, &Object);
         if ( v12 >= 0 )
         {
           v12 = KeCpuPartitionMoveCpus(*(_QWORD *)Object, *(_WORD ***)v26[0], v13, 0);

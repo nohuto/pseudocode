@@ -88,7 +88,7 @@ void __fastcall MiUpdatePrefetchPriority(__int64 a1, unsigned __int64 a2, __int6
     {
       return;
     }
-    v10 = MiLockTransitionLeafPageEx((ULONG_PTR)v6, 0LL, 0LL);
+    v10 = MiLockTransitionLeafPageEx((ULONG_PTR)v6, 0LL, 0);
     if ( !v10 )
     {
       return;
@@ -99,9 +99,7 @@ void __fastcall MiUpdatePrefetchPriority(__int64 a1, unsigned __int64 a2, __int6
     || (*(_DWORD *)(v10 + 32) & 0x8000000) != 0
     && (v10 < 0xFFFFDE0000000000uLL
      || v10 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-     || MiIsDecayPfn(
-          (__int64)(v10 + 0x220000000000LL) / 48,
-          (__int64)((unsigned __int128)((__int64)(v10 + 0x220000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+     || MiIsDecayPfn((__int64)(v10 + 0x220000000000LL) / 48)
      || (v11 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v10) == 9) )
   {
     v12 = 5;

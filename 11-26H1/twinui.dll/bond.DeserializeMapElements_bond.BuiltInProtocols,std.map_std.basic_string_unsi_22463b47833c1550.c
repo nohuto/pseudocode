@@ -77,7 +77,7 @@ __int64 __fastcall bond::DeserializeMapElements<bond::BuiltInProtocols,std::map<
     bond::detail::ReadStringData<bond::InputBuffer,std::wstring>((bond::InputBuffer *)v8, v22, v14);
     v19 = 0LL;
     v20 = 0LL;
-    std::wstring::wstring(v23, (__int64)v22);
+    std::wstring::wstring(v23);
     v20 = 0LL;
     v19 = 0uLL;
     v24 = 0LL;

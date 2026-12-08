@@ -40,7 +40,7 @@ __int64 __fastcall CompactOverlayPositioner::ControlGainedHelper(
   int CompactOverlayWindowPositions; // eax
   __int64 v17; // rdx
   struct IApplicationView *v18; // rdx
-  __int64 WindowForView; // rax
+  HWND WindowForView; // rax
   struct IImmersiveMonitor *v20; // [rsp+30h] [rbp-98h] BYREF
   __int64 v21; // [rsp+38h] [rbp-90h] BYREF
   unsigned int v22; // [rsp+40h] [rbp-88h] BYREF
@@ -203,9 +203,9 @@ LABEL_30:
     v17 = 1086LL;
     goto LABEL_30;
   }
-  WindowForView = ApplicationViewHelpers::GetWindowForView(
-                    (int (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))a2,
-                    v18);
+  WindowForView = (HWND)ApplicationViewHelpers::GetWindowForView(
+                          (int (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))a2,
+                          v18);
   CompactOverlayPositioner::EnsureCompactOverlayWindowStored(this, (struct IApplicationView *)a2, WindowForView);
   std::vector<Geometry::CRect>::_Tidy((__int64)v27);
   std::vector<ViewSizePair>::_Tidy((__int64)v25);

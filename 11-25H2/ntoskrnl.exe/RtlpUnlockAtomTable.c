@@ -24,5 +24,5 @@ __int64 __fastcall RtlpUnlockAtomTable(__int64 a1)
     ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 8));
   }
   KeAbPostRelease(v1);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

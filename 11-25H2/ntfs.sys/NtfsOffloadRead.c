@@ -26,9 +26,9 @@
  *     NtfsUpdateScbFromAttribute
  */
 
-__int64 __fastcall NtfsOffloadRead(__int64 a1, __int64 a2)
+__int64 __fastcall NtfsOffloadRead(__int64 a1, _IRP *a2)
 {
-  __int64 v3; // r11
+  _IO_STACK_LOCATION *CurrentStackLocation; // r11
   __int64 v4; // r8
   __int64 v5; // r11
   unsigned int v6; // ebx
@@ -112,8 +112,8 @@ __int64 __fastcall NtfsOffloadRead(__int64 a1, __int64 a2)
   BOOLEAN v86; // [rsp+140h] [rbp+18h] BYREF
   BOOLEAN v87; // [rsp+148h] [rbp+20h]
 
-  Irp = (PIRP)a2;
-  v79 = a2;
+  Irp = a2;
+  v79 = (__int64)a2;
   *(_QWORD *)v75 = 0LL;
   *(_QWORD *)v71 = 0LL;
   v68 = 0;
@@ -122,10 +122,10 @@ __int64 __fastcall NtfsOffloadRead(__int64 a1, __int64 a2)
   v86 = 0;
   v67 = 1;
   v73 = 0LL;
-  v3 = *(_QWORD *)(a2 + 184);
-  *(_QWORD *)(a2 + 56) = 0LL;
-  FileObject = *(PFILE_OBJECT *)(v3 + 48);
-  if ( NtfsDecodeFileObjectForRead((__int64)FileObject, a2, (__int64)FileObject) )
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  a2->IoStatus.Information = 0LL;
+  FileObject = CurrentStackLocation->FileObject;
+  if ( NtfsDecodeFileObjectForRead((__int64)FileObject) )
   {
     v8 = *(_QWORD *)(v4 + 24);
     v83 = v8;
@@ -324,7 +324,7 @@ __int64 __fastcall NtfsOffloadRead(__int64 a1, __int64 a2)
       BYTE1(MasterIrp->Flags) = -1;
       HIBYTE(MasterIrp->Flags) = 1;
       *((_WORD *)&MasterIrp->Flags + 3) = -2047;
-      *(_QWORD *)(a2 + 56) = 528LL;
+      a2->IoStatus.Information = 528LL;
       NtfsExtendedCompleteRequestInternal(a1, Irp, 0, Irp != 0LL, 1);
       return 0LL;
     }

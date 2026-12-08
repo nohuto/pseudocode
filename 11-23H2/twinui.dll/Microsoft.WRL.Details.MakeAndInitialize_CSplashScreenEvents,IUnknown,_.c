@@ -45,8 +45,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSplashScreenEvent
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Windows::ApplicationModel::Activation::ISplashScreen,IWeakReferenceSource,Microsoft::WRL::CloakedIid<ISplashScreenPriv>>::CanCastTo(
                     (__int64)v4,
-                    v6,
-                    (__int64)a1);
+                    v6);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(CSplashScreenEvents *))(*(_QWORD *)*a1 + 8LL))(*a1);

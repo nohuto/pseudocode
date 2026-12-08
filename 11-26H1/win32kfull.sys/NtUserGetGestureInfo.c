@@ -55,7 +55,7 @@ LABEL_3:
   v8 = *((_QWORD *)v4 + 150);
   if ( v8 == a1 && !*(_DWORD *)(v11 + 80) )
   {
-    FreeGestureInfo(v8, 1LL);
+    FreeGestureInfo(v8);
     *((_QWORD *)v4 + 150) = 0LL;
   }
 LABEL_4:

@@ -37,7 +37,7 @@ __int64 __fastcall LOCK_ADDRESS_SPACE(__int64 a1, __int64 a2)
 
   --*(_WORD *)(a1 + 486);
   v2 = (unsigned __int64 *)(a2 + 600);
-  v4 = KeAbPreAcquire(a2 + 600, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a2 + 600, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

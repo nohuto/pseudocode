@@ -13,12 +13,11 @@ __int64 __fastcall MenuSection::AddTool(MenuSection *this, const struct InputDia
 {
   _QWORD *v5; // rdi
   unsigned __int64 v6; // rbx
-  __int64 v7; // r8
-  InputDialMenuItem **v8; // rax
-  const char *v9; // r9
+  InputDialMenuItem **v7; // rax
+  const char *v8; // r9
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  InputDialMenuItem *v12; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v13; // [rsp+68h] [rbp+20h] BYREF
+  InputDialMenuItem *v11; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v12; // [rsp+68h] [rbp+20h] BYREF
 
   v5 = (_QWORD *)((char *)this + 8);
   v6 = 0xCF3CF3CF3CF3CF3DuLL * ((__int64)(*((_QWORD *)this + 2) - *((_QWORD *)this + 1)) >> 3);
@@ -41,15 +40,14 @@ __int64 __fastcall MenuSection::AddTool(MenuSection *this, const struct InputDia
   {
     std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
       v5,
-      &v12,
-      v7);
-    v8 = (InputDialMenuItem **)std::_Vector_iterator<std::_Vector_val<std::_Simple_types<InputDialMenuItem>>>::operator+(
+      &v11);
+    v7 = (InputDialMenuItem **)std::_Vector_iterator<std::_Vector_val<std::_Simple_types<InputDialMenuItem>>>::operator+(
+                                 &v11,
                                  &v12,
-                                 &v13,
                                  a3);
     try
     {
-      std::vector<InputDialMenuItem>::emplace<InputDialMenuItem const &>(v5, &v12, *v8, a2);
+      std::vector<InputDialMenuItem>::emplace<InputDialMenuItem const &>(v5, &v11, *v7, a2);
     }
     catch ( ... )
     {
@@ -57,7 +55,7 @@ __int64 __fastcall MenuSection::AddTool(MenuSection *this, const struct InputDia
                              retaddr,
                              (void *)0x64,
                              (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
-                             v9);
+                             v8);
     }
   }
   return 0LL;

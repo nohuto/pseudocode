@@ -28,7 +28,7 @@ __int64 __fastcall xxxClientCallLocalMouseHooks(int a1, __int64 a2, int a3)
   *(_OWORD *)((char *)&v9[1] + 8) = *(_OWORD *)(a2 + 16);
   *((_QWORD *)&v9[2] + 1) = *(_QWORD *)(a2 + 32);
   LODWORD(v10) = a3;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v6, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v6);
   EtwTraceBeginCallback(120LL);
   v3 = KeUserModeCallback(120LL, (__int64)v9, 56LL, (__int64)v8, (__int64)&v7);
   EtwTraceEndCallback(120LL);

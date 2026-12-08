@@ -47,7 +47,7 @@ __int64 __fastcall MiRetainSubsection(__int64 *BugCheckParameter2, char a2)
     ++*(_QWORD *)(v2 + 40);
     if ( (*(_DWORD *)(v2 + 56) & 0x20) == 0 && *(_QWORD *)(v2 + 64) && (*(_DWORD *)(v2 + 56) & 0x400) == 0 )
     {
-      MiIncrementSubsectionViewCount(BugCheckParameter2, 514LL);
+      MiIncrementSubsectionViewCount(BugCheckParameter2, 2);
     }
   }
   v7 = (LONG *)(v2 + 72);

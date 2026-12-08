@@ -15,5 +15,5 @@ __int64 __fastcall winrt::impl::root_implements<SnapLauncher::SnapWindowProvider
         __int64 a1)
 {
   winrt::impl::root_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow,winrt::Windows::Foundation::IClosable,winrt::non_agile>::subtract_final_reference(a1);
-  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 8);
+  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
 }

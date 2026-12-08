@@ -12,33 +12,18 @@
 __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_CharacterClass(
         __int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
-
   std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_class(a1 + 64);
   if ( *(_DWORD *)(a1 + 124) == 94 )
   {
     *(_DWORD *)(*(_QWORD *)(a1 + 72) + 12LL) ^= 1u;
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(a1, v2, v3, v4);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(a1);
   }
-  if ( (*(_DWORD *)(a1 + 128) & 0x20000000) != 0 )
+  if ( (*(_DWORD *)(a1 + 128) & 0x20000000) != 0 && *(_DWORD *)(a1 + 124) == 93 )
   {
-    v2 = 93LL;
-    if ( *(_DWORD *)(a1 + 124) == 93 )
-    {
-      std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_char_to_class(
-        a1 + 64,
-        93LL);
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(a1, v5, v6, v7);
-    }
+    std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_char_to_class(
+      a1 + 64,
+      93LL);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(a1);
   }
-  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_ClassRanges(
-           a1,
-           v2,
-           v3,
-           v4);
+  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_ClassRanges(a1);
 }

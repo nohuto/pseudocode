@@ -17,7 +17,7 @@
  *     ViTargetUpdateTreeAllowed
  */
 
-__int64 __fastcall ViTargetAddToCounter(__int64 a1, __int64 a2, unsigned int a3, unsigned __int64 a4)
+__int64 __fastcall ViTargetAddToCounter(__int64 a1, unsigned int a2, unsigned int a3, unsigned __int64 a4)
 {
   __int64 v4; // rdi
   __int64 v6; // rsi
@@ -36,8 +36,8 @@ __int64 __fastcall ViTargetAddToCounter(__int64 a1, __int64 a2, unsigned int a3,
   v4 = a3;
   v17 = 0LL;
   v16 = 0LL;
-  v6 = (unsigned int)a2;
-  result = ViTargetUpdateTreeAllowed(a1, a2, a1);
+  v6 = a2;
+  result = ViTargetUpdateTreeAllowed();
   if ( (_DWORD)result )
   {
     VfAvlInitializeLockContext((__int64)&v16, 1);

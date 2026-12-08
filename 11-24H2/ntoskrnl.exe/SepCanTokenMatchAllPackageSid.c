@@ -88,7 +88,7 @@ _BOOL8 __fastcall SepCanTokenMatchAllPackageSid(__int64 a1)
   if ( v1 )
   {
     ExReleaseResourceLite((PERESOURCE)*v3);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   return v2;
 }

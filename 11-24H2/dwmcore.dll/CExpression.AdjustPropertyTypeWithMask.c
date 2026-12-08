@@ -8,15 +8,15 @@
  *     ?GetMaskedOutputType@SubchannelMaskInfo@@SA?AW4DCOMPOSITION_EXPRESSION_TYPE@@IW42@@Z
  */
 
-__int64 __fastcall CExpression::AdjustPropertyTypeWithMask(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)
+__int64 __fastcall CExpression::AdjustPropertyTypeWithMask(__int64 a1, unsigned int a2)
 {
-  __int64 v4; // rax
-  int v5; // eax
+  __int64 v2; // rax
+  int v3; // eax
 
-  v4 = *(_QWORD *)(a1 + 200);
-  if ( v4 && (v5 = *(unsigned __int8 *)(v4 + 4), (_BYTE)v5) )
+  v2 = *(_QWORD *)(a1 + 200);
+  if ( v2 && (v3 = *(unsigned __int8 *)(v2 + 4), (_BYTE)v3) )
   {
-    return SubchannelMaskInfo::GetMaskedOutputType(v5, a2, a3, a4);
+    return SubchannelMaskInfo::GetMaskedOutputType(v3, a2);
   }
   else
   {

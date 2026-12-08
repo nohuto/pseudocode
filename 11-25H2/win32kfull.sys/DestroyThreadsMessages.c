@@ -21,6 +21,7 @@ void __fastcall DestroyThreadsMessages(_QWORD *a1, __int64 a2)
   char v10; // si
   __int64 UserSessionState; // rax
   __int64 v12; // rdi
+  __int64 v13; // rdx
 
   v2 = (struct tagMLIST *)(a1 + 5);
   v4 = a1[5];
@@ -79,7 +80,7 @@ void __fastcall DestroyThreadsMessages(_QWORD *a1, __int64 a2)
       {
         RemoveQMsgFromDeferList(v2, (struct tagQMSG *)v6);
         CleanEventMessage((struct tagQMSG *)v6);
-        FreeQEntry((struct tagQMSG *)v6);
+        FreeQEntry((struct tagQMSG *)v6, v13);
       }
       v6 = v12;
     }

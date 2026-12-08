@@ -22,12 +22,10 @@ void __fastcall SnapFlyoutHost::ShowSnapBarOnMonitorAsync__ResumeCoro_1(__int64 
   __int64 v1; // rcx
   __int64 v2; // rbx
   __int64 *v3; // rcx
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  float v6; // xmm7_4
-  float v7; // xmm6_4
-  __int64 v8; // r15
-  __int64 v9; // rbx
+  float v4; // xmm7_4
+  float v5; // xmm6_4
+  __int64 v6; // r15
+  __int64 v7; // rbx
 
   try
   {
@@ -58,30 +56,27 @@ void __fastcall SnapFlyoutHost::ShowSnapBarOnMonitorAsync__ResumeCoro_1(__int64 
         winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)(a1 + 16), (struct IUnknown *)(a1 + 56));
         if ( *(_QWORD *)(a1 + 56) )
         {
-          v6 = (float)*(int *)(a1 + 116);
-          v7 = (float)*(int *)(a1 + 112);
-          *(float *)(a1 + 64) = v7;
-          *(float *)(a1 + 68) = v6;
-          v8 = *(_QWORD *)(a1 + 104);
-          v9 = *SnapFlyoutHost::GetVisibleSnapBar(v8, (__int64 *)(a1 + 72));
+          v4 = (float)*(int *)(a1 + 116);
+          v5 = (float)*(int *)(a1 + 112);
+          *(float *)(a1 + 64) = v5;
+          *(float *)(a1 + 68) = v4;
+          v6 = *(_QWORD *)(a1 + 104);
+          v7 = *SnapFlyoutHost::GetVisibleSnapBar(v6, (__int64 *)(a1 + 72));
           winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 72));
-          if ( v9 )
+          if ( v7 )
           {
-            SnapFlyoutHost::ShowSnapBarOnMonitor(v8, *(_QWORD *)(a1 + 64));
-            *(float *)(a1 + 80) = v7;
-            *(float *)(a1 + 84) = v6;
-            WindowDragInputProvider::HitTestControl(*(__int64 **)(v8 + 112), *(_QWORD *)(a1 + 80));
+            SnapFlyoutHost::ShowSnapBarOnMonitor(v6, *(_QWORD *)(a1 + 64));
+            *(float *)(a1 + 80) = v5;
+            *(float *)(a1 + 84) = v4;
+            WindowDragInputProvider::HitTestControl(*(__int64 **)(v6 + 112), *(_QWORD *)(a1 + 80));
           }
           else
           {
-            *(float *)(v8 + 136) = v7;
-            *(float *)(v8 + 140) = v6;
+            *(float *)(v6 + 136) = v5;
+            *(float *)(v6 + 140) = v4;
           }
         }
-        winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-          (_QWORD **)(a1 + 56),
-          v4,
-          v5);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)(a1 + 56));
         if ( *(_QWORD *)(a1 + 16) )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)(a1 + 16));

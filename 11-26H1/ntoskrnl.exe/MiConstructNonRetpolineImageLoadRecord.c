@@ -19,7 +19,7 @@ char *__fastcall MiConstructNonRetpolineImageLoadRecord(__int64 a1)
 
   v1 = (const UNICODE_STRING *)(a1 + 88);
   v3 = *(unsigned __int16 *)(a1 + 88);
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   result = (char *)ExAllocatePoolMm(256LL, v3 + 40, 1380871501LL, CurrentProcessorColor | 0x80000000);
   v6 = result;
   if ( result )

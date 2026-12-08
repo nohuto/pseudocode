@@ -36,7 +36,7 @@ void __fastcall ReassignInputMessage(struct tagTHREADINFO *a1, struct tagTHREADI
   __int64 v22; // [rsp+20h] [rbp-78h]
   __int64 v23; // [rsp+28h] [rbp-70h]
 
-  InputTraceLogging::DManip::ReassignMessage(a3, (__int64)a2);
+  InputTraceLogging::DManip::ReassignMessage(a3);
   v6 = *((_QWORD *)a2 + 59);
   DelQEntry(*((_QWORD *)a1 + 59) + 40LL, (__int64)a3, 0);
   v7 = *((_QWORD *)a1 + 59);

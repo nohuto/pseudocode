@@ -20,13 +20,12 @@
  *     MiUpdateSubsectionCrossPartitionRefs
  */
 
-__int64 __fastcall MiReferenceActiveSubsection(__int64 BugCheckParameter2, __int64 a2, __int64 a3)
+__int64 __fastcall MiReferenceActiveSubsection(__int64 BugCheckParameter2, int a2, KIRQL a3)
 {
   __int64 v3; // rbx
   unsigned __int64 v4; // r12
   int v5; // ebp
   KIRQL v6; // di
-  int v7; // r13d
   BOOL v9; // r15d
   LONG *v10; // r9
   ULONG_PTR v11; // r10
@@ -49,9 +48,8 @@ __int64 __fastcall MiReferenceActiveSubsection(__int64 BugCheckParameter2, __int
   v25 = 0LL;
   v5 = 0;
   v6 = a3;
-  v7 = a2;
   v9 = *(_QWORD *)(*(_QWORD *)BugCheckParameter2 + 64LL) != 0LL;
-  if ( (_BYTE)a3 == 17 )
+  if ( a3 == 17 )
   {
     v5 = 1;
     v6 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v3 + 72));
@@ -76,17 +74,17 @@ __int64 __fastcall MiReferenceActiveSubsection(__int64 BugCheckParameter2, __int
           v13 = *(_QWORD *)BugCheckParameter2;
           v14 = *(_QWORD *)(*(_QWORD *)BugCheckParameter2 + 64LL) != 0LL;
           v24 = v14;
-          if ( (v7 & 6) != 4 || MiControlAreaExemptFromCrossPartitionCharges(v13, a2, a3, v10) )
+          if ( (a2 & 6) != 4 || MiControlAreaExemptFromCrossPartitionCharges(v13) )
           {
             goto LABEL_11;
           }
-          if ( (v7 & 0x40) != 0 )
+          if ( (a2 & 0x40) != 0 )
           {
             v15 = &MiSystemPartition;
           }
           else
           {
-            v15 = (v7 & 8) != 0
+            v15 = (a2 & 8) != 0
                 ? 0LL
                 : (ULONG_PTR *)*((_QWORD *)qword_140E2EF88
                                + HIWORD(KeGetCurrentThread()->ApcState.Process[2].ProcessListEntry.Blink));
@@ -95,7 +93,7 @@ __int64 __fastcall MiReferenceActiveSubsection(__int64 BugCheckParameter2, __int
           {
             goto LABEL_11;
           }
-          if ( (*(_DWORD *)(v13 + 56) & 0x100) != 0 && (v7 & 0x80u) == 0 )
+          if ( (*(_DWORD *)(v13 + 56) & 0x100) != 0 && (a2 & 0x80u) == 0 )
           {
             ++dword_140E2EF90;
             v12 = 0;
@@ -113,11 +111,11 @@ __int64 __fastcall MiReferenceActiveSubsection(__int64 BugCheckParameter2, __int
             {
               goto LABEL_79;
             }
-            if ( (v7 & 0x10) != 0 )
+            if ( (a2 & 0x10) != 0 )
             {
               v12 = 3;
 LABEL_79:
-              MiUpdateSubsectionCrossPartitionRefs((__int64 *)v11, v21 + 1, v7 | 0x200);
+              MiUpdateSubsectionCrossPartitionRefs((__int64 *)v11, v21 + 1, a2 | 0x200);
               v11 = SubsectionHoldingCrossPartitionReferences;
               v10 = (LONG *)(v3 + 72);
               v14 = v24;
@@ -153,7 +151,7 @@ LABEL_11:
 LABEL_21:
           if ( v12 >= 2 )
           {
-            if ( v12 == 2 && (v7 & 0x10) != 0 && v25 )
+            if ( v12 == 2 && (a2 & 0x10) != 0 && v25 )
             {
               if ( v6 == 17 )
               {
@@ -200,7 +198,7 @@ LABEL_21:
           }
           v4 = v25;
 LABEL_34:
-          if ( (v7 & 0x10) != 0 )
+          if ( (a2 & 0x10) != 0 )
           {
             if ( v6 == 17 )
             {
@@ -223,7 +221,7 @@ LABEL_34:
           {
             break;
           }
-          v7 |= 0x10u;
+          a2 |= 0x10u;
         }
         if ( v6 == 17 )
         {
@@ -242,7 +240,7 @@ LABEL_34:
           }
           return (unsigned int)SubsectionCharges;
         }
-        v7 |= 0x10u;
+        a2 |= 0x10u;
         ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v3 + 72));
         if ( (*(_DWORD *)(v3 + 56) & 0x20) != 0 )
         {

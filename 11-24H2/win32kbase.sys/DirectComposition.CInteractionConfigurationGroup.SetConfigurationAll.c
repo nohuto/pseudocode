@@ -70,7 +70,7 @@ __int64 __fastcall DirectComposition::CInteractionConfigurationGroup::SetConfigu
         v3 = CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
                a1 + 64,
                (__int64)&v13,
-               0LL);
+               0);
         if ( v3 >= 0 )
         {
           *(_DWORD *)(a1 + 80) = 0;
@@ -94,7 +94,7 @@ __int64 __fastcall DirectComposition::CInteractionConfigurationGroup::SetConfigu
       v3 = CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
              a1 + 40,
              (__int64)&v13,
-             0LL);
+             0);
       if ( v3 >= 0 )
       {
         *(_DWORD *)(a1 + 56) = 0;
@@ -110,7 +110,7 @@ __int64 __fastcall DirectComposition::CInteractionConfigurationGroup::SetConfigu
     v3 = CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
            a1 + 16,
            (__int64)&v13,
-           0LL);
+           0);
     if ( v3 >= 0 )
     {
       *(_DWORD *)(a1 + 32) = 0;

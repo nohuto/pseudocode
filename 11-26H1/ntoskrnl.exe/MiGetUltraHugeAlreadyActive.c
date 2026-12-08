@@ -19,14 +19,13 @@ __int64 *__fastcall MiGetUltraHugeAlreadyActive(__int64 a1)
   __int64 *v5; // r14
   ULONG ClearBits; // edi
   _BYTE *v7; // r8
-  __int64 v8; // rdx
-  ULONG_PTR v9; // rcx
-  __int64 v10; // r15
-  char v11; // al
-  __int64 v12; // rcx
-  __int128 v13; // xmm0
-  __int64 v15; // r15
-  __int128 v16; // [rsp+20h] [rbp-38h] BYREF
+  ULONG_PTR v8; // rcx
+  __int64 v9; // r15
+  char v10; // al
+  __int64 v11; // rcx
+  __int128 v12; // xmm0
+  __int64 v14; // r15
+  __int128 v15; // [rsp+20h] [rbp-38h] BYREF
 
   v2 = *(_QWORD *)(a1 + 328);
   v3 = *(_QWORD *)(*(_QWORD *)(a1 + 80) + 136LL);
@@ -42,49 +41,47 @@ __int64 *__fastcall MiGetUltraHugeAlreadyActive(__int64 a1)
   v5 = (__int64 *)(v3 + 32);
   while ( v4 != (RTL_BITMAP *)v5 )
   {
-    v16 = 0LL;
+    v15 = 0LL;
     ClearBits = RtlFindClearBits(v4 + 1, 1u, 0);
     if ( ClearBits != -1 )
     {
-      v8 = 1LL;
       v7 = (char *)v4[1].Buffer + ((unsigned __int64)ClearBits >> 3);
-      LOBYTE(v8) = *v7 | (1 << (ClearBits & 7));
-      *v7 = v8;
-      v9 = *(_QWORD *)&v4[6].SizeOfBitMap;
+      *v7 |= 1 << (ClearBits & 7);
+      v8 = *(_QWORD *)&v4[6].SizeOfBitMap;
       if ( BYTE4(v4[-1].Buffer) )
       {
-        v15 = qword_140E2EFC0 + 8 * (*(_QWORD *)&v4[6].SizeOfBitMap & 0x3FFFFFLL);
-        *(_QWORD *)&v16 = v15;
-        MiLockHugePfnInternal(v15, 0);
+        v14 = qword_140E2EFC0 + 8 * (*(_QWORD *)&v4[6].SizeOfBitMap & 0x3FFFFFLL);
+        *(_QWORD *)&v15 = v14;
+        MiLockHugePfnInternal(v14, 0);
         if ( (*(_QWORD *)&v4[-3].SizeOfBitMap & 1) == 0 )
         {
 LABEL_7:
-          v13 = v16;
+          v12 = v15;
           ++*(&v4[15].SizeOfBitMap + 1);
-          v16 = v13;
+          v15 = v12;
           *(_QWORD *)(a1 + 328) = (char *)v4 - 72;
-          MiCompleteJoinHugeContext(v12, a1, (__int64)&v16, ClearBits, v16);
+          MiCompleteJoinHugeContext(v11, a1, (__int64)&v15, ClearBits, v15);
           return (__int64 *)&v4[-5].Buffer;
         }
         _InterlockedAnd(
           (volatile signed __int32 *)(qword_140E2EFC8
-                                    + 4LL * (((unsigned int)((v15 - qword_140E2EFC0) >> 3) >> 5) & 0x1FFFF)),
-          ~(1 << ((v15 - qword_140E2EFC0) >> 3)));
+                                    + 4LL * (((unsigned int)((v14 - qword_140E2EFC0) >> 3) >> 5) & 0x1FFFF)),
+          ~(1 << ((v14 - qword_140E2EFC0) >> 3)));
       }
       else
       {
-        v10 = 48 * v9 - 0x220000000000LL;
-        BYTE8(v16) = 1;
-        *(_QWORD *)&v16 = v10;
-        v11 = MiSafeLockPageAtDpc(v9, v8);
-        v12 = *(_QWORD *)&v4[-3].SizeOfBitMap;
-        if ( (v12 & 1) == 0 )
+        v9 = 48 * v8 - 0x220000000000LL;
+        BYTE8(v15) = 1;
+        *(_QWORD *)&v15 = v9;
+        v10 = MiSafeLockPageAtDpc(v8);
+        v11 = *(_QWORD *)&v4[-3].SizeOfBitMap;
+        if ( (v11 & 1) == 0 )
         {
           goto LABEL_7;
         }
-        if ( v11 != 17 )
+        if ( v10 != 17 )
         {
-          _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+          _InterlockedAnd64((volatile signed __int64 *)(v9 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         }
       }
     }

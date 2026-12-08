@@ -11,12 +11,11 @@
 void __fastcall DesktopRecalc::xxxEndApplyWindowActionOld(
         DesktopRecalc *this,
         struct tagWND *a2,
-        struct CMonitorTopology *a3,
-        __int64 a4)
+        struct CMonitorTopology *a3)
 {
   CRecalcProp *RecalcProperty; // rax
 
-  RecalcProperty = CRecalcProp::GetRecalcProperty(this, (__int64)a2, (__int64)a3, a4);
+  RecalcProperty = CRecalcProp::GetRecalcProperty(this, (__int64)a2);
   if ( RecalcProperty )
   {
     CRecalcProp::xxxEndApplyWindowActionOld(RecalcProperty, this, a2);

@@ -377,36 +377,36 @@
  *     KxWaitForLockChainValid
  */
 
-void *__fastcall KxReleaseQueuedSpinLock(signed __int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void *__fastcall KxReleaseQueuedSpinLock(signed __int64 a1)
 {
-  __int64 v5; // rcx
+  __int64 v2; // rcx
   void *result; // rax
-  signed __int32 v7[10]; // [rsp+0h] [rbp-28h] BYREF
+  signed __int32 v4[10]; // [rsp+0h] [rbp-28h] BYREF
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
   if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
   {
-    return (void *)KiReleaseQueuedSpinLockInstrumented((__int64 *)a1, retaddr, a3, a4);
+    return (void *)KiReleaseQueuedSpinLockInstrumented((__int64 *)a1, retaddr);
   }
   _m_prefetchw((const void *)a1);
-  v5 = *(_QWORD *)a1;
-  if ( !v5 )
+  v2 = *(_QWORD *)a1;
+  if ( !v2 )
   {
     result = (void *)_InterlockedCompareExchange64(*(volatile signed __int64 **)(a1 + 8), 0LL, a1);
     if ( (void *)a1 == result )
     {
       return result;
     }
-    v5 = KxWaitForLockChainValid((__int64 *)a1);
+    v2 = KxWaitForLockChainValid((__int64 *)a1);
   }
   *(_QWORD *)a1 = 0LL;
   result = *(void **)(a1 + 8);
   if ( (((unsigned __int8)result ^ (unsigned __int8)_InterlockedExchange64(
-                                                      (volatile __int64 *)(v5 + 8),
+                                                      (volatile __int64 *)(v2 + 8),
                                                       (__int64)result)) & 4) != 0 )
   {
-    _InterlockedOr(v7, 0);
-    return KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v5 + 8) >> 5) & 0x7F], 0LL));
+    _InterlockedOr(v4, 0);
+    return KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v2 + 8) >> 5) & 0x7F], 0LL));
   }
   return result;
 }

@@ -253,7 +253,7 @@ LABEL_58:
   }
   if ( (*(_DWORD *)(a2 + 4) & 0x880000) != 0 && (!a1 || (a1[1] & 0x880000) == 0) )
   {
-    KeCancelTimer2((__int64)&EtwpMemInfoTimer, 0LL);
+    KeCancelTimer2((__int64)&EtwpMemInfoTimer);
   }
 LABEL_11:
   DestinationString = 0LL;

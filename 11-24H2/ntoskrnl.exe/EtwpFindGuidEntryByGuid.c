@@ -36,7 +36,7 @@ _QWORD *__fastcall EtwpFindGuidEntryByGuid(__int64 a1, _DWORD *a2, unsigned int 
   v7 = (_QWORD **)(v5 + 16LL * a3);
   --CurrentThread->KernelApcDisable;
   v8 = (signed __int64 *)(v5 + 48);
-  v9 = KeAbPreAcquire(v5 + 48, 0LL, 0LL);
+  v9 = KeAbPreAcquire(v5 + 48, 0LL);
   if ( _InterlockedCompareExchange64(v8, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v8, 0, v9, (__int64)v8);
@@ -63,6 +63,6 @@ _QWORD *__fastcall EtwpFindGuidEntryByGuid(__int64 a1, _DWORD *a2, unsigned int 
     ExfReleasePushLockShared(v8);
   }
   KeAbPostRelease((ULONG_PTR)v8);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v4;
 }

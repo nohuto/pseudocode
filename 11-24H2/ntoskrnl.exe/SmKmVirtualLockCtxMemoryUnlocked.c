@@ -41,7 +41,7 @@ void __fastcall SmKmVirtualLockCtxMemoryUnlocked(ULONG_PTR BugCheckParameter2, _
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v6 = KeAbPreAcquire(BugCheckParameter2, 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
     {

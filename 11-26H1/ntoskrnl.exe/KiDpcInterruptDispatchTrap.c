@@ -22,12 +22,11 @@ void __fastcall KiDpcInterruptDispatchTrap(__int64 a1, __int64 a2, __int64 a3, _
   signed __int32 *v8; // kr00_8
   unsigned __int64 v9; // rax
   unsigned __int8 CurrentIrql; // al
-  __int64 v11; // rdx
-  unsigned __int64 v12; // rcx
+  unsigned __int64 v11; // rcx
   struct _KTHREAD *CurrentThread; // rcx
-  struct _KTHREAD *v14; // rcx
+  struct _KTHREAD *v13; // rcx
   unsigned __int16 BpbUserSpecCtrl; // ax
-  unsigned __int8 v18; // cf
+  unsigned __int8 v17; // cf
 
   if ( (KiTrapFeatures & 2) != 0 )
   {
@@ -69,14 +68,14 @@ void __fastcall KiDpcInterruptDispatchTrap(__int64 a1, __int64 a2, __int64 a3, _
     KiDispatchInterrupt(*(_QWORD *)(v5 - 87), v5 - 128);
   }
   _disable();
-  v12 = *(unsigned __int8 *)(v5 - 87);
+  v11 = *(unsigned __int8 *)(v5 - 87);
   if ( KiIrqlFlags )
   {
-    KzSetIrqlUnsafe(v12);
+    KzSetIrqlUnsafe(v11);
   }
   else
   {
-    __writecr8(v12);
+    __writecr8(v11);
   }
   _disable();
   if ( (KiTrapFeatures & 2) != 0 )
@@ -122,16 +121,16 @@ void __fastcall KiDpcInterruptDispatchTrap(__int64 a1, __int64 a2, __int64 a3, _
     while ( (CurrentThread->Header.Reserved1 & 0x80u) != 0 && (unsigned int)KiSynchronizeUserIsolationDomainEntry() );
     if ( (KeGetPcr()->Prcb.PrcbPad12a[2] & 2) != 0 )
     {
-      KiUpdateStibpPairing(0LL, v11);
+      KiUpdateStibpPairing(0LL);
     }
     if ( (KeGetCurrentThread()->Header.LockNV & 0x8000000) != 0 )
     {
       ((void (*)(void))KiRestoreSetContextState)();
     }
-    v14 = KeGetCurrentThread();
-    if ( (v14->Header.Size & 1) != 0 )
+    v13 = KeGetCurrentThread();
+    if ( (v13->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v14);
+      KiCopyCounters((__int64)v13);
     }
     if ( *(_WORD *)(v5 + 128) )
     {
@@ -157,13 +156,13 @@ void __fastcall KiDpcInterruptDispatchTrap(__int64 a1, __int64 a2, __int64 a3, _
       __writegsword(0x926u, BpbUserSpecCtrl);
       __writemsr(0x48u, BpbUserSpecCtrl);
     }
-    v18 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
-    if ( v18 )
+    v17 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
+    if ( v17 )
     {
       __writemsr(0x49u, 1uLL);
     }
-    v18 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
-    if ( v18 )
+    v17 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
+    if ( v17 )
     {
       sub_140746E61();
       sub_140746D53();

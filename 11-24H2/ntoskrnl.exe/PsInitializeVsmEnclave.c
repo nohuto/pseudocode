@@ -32,7 +32,7 @@ __int64 __fastcall PsInitializeVsmEnclave(__int64 a1, __int64 a2, unsigned int a
   v6 = (unsigned __int64 *)(a1 + 48);
   --CurrentThread->KernelApcDisable;
   Pool2 = 0LL;
-  v11 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v11 = KeAbPreAcquire(a1 + 48, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
   {

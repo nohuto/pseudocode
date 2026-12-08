@@ -13,21 +13,19 @@
 
 __int64 __fastcall ModalWindowExperienceManager::_ExtractViewInfoForView(__int64 a1, __int64 a2, __int64 *a3)
 {
-  __int64 v5; // r8
-  __int64 **v6; // rax
-  __int64 *v7; // rbx
-  __int64 v9; // rax
+  __int64 **v5; // rax
+  __int64 *v6; // rbx
+  __int64 v8; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 *v11; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+48h] [rbp+20h] BYREF
+  __int64 *v10; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v11; // [rsp+48h] [rbp+20h] BYREF
 
-  ModalWindowExperienceManager::_FindViewPosition(a1, &v11, a2);
-  v6 = (__int64 **)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+  ModalWindowExperienceManager::_FindViewPosition(a1, &v10);
+  v5 = (__int64 **)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                      a1 + 384,
-                     &v12,
-                     v5);
-  v7 = v11;
-  if ( v11 == *v6 )
+                     &v11);
+  v6 = v10;
+  if ( v10 == *v5 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
@@ -38,12 +36,12 @@ __int64 __fastcall ModalWindowExperienceManager::_ExtractViewInfoForView(__int64
   }
   else
   {
-    v9 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v11);
-    std::shared_ptr<wil::srwlock>::operator=(a3, (_QWORD *)(v9 + 8));
+    v8 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v10);
+    std::shared_ptr<wil::srwlock>::operator=(a3, (_QWORD *)(v8 + 8));
     std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfoAuto>,std::_Uhash_compare<__int64,std::hash<__int64>,std::equal_to<__int64>>,std::allocator<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>,0>>::erase<std::_List_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>,0>(
       a1 + 384,
-      (__int64 *)&v11,
-      (__int64)v7);
+      (__int64 *)&v10,
+      (__int64)v6);
     return 0LL;
   }
 }

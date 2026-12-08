@@ -46,7 +46,7 @@ __int64 __fastcall FindNamedToken(__int64 a1, __int64 a2, _QWORD *a3)
       && (unsigned int)(*(_DWORD *)(v7 + 8) - 15) <= 2
       && *(_DWORD *)(a1 + 8) == *(_DWORD *)(v7 + 12)
       && (v9 = *(unsigned int *)(v7 + 12),
-          TokenData = (const void *)GetTokenData(v3[2], a2, (__int64)a3),
+          TokenData = (const void *)GetTokenData(v3[2]),
           RtlCompareMemory(v11, TokenData, v9) == v9) )
     {
       *a3 = v7;

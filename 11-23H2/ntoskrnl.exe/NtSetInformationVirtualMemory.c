@@ -57,56 +57,53 @@ NTSTATUS NtSetInformationVirtualMemory(
   _BYTE *v27; // r14
   bool v28; // zf
   PVOID v29; // r13
-  char EffectivePagePriorityThread; // al
-  __int64 v31; // rdx
-  __int64 v32; // r8
-  __int64 v33; // r9
-  int v34; // r9d
-  NTSTATUS v35; // eax
-  unsigned int v36; // r9d
-  int v37; // r8d
-  __int32 v38; // r14d
-  __int32 v39; // r14d
-  int v40; // r14d
-  int v41; // r14d
+  __int64 v30; // r8
+  int v31; // r9d
+  NTSTATUS v32; // eax
+  unsigned int v33; // r9d
+  int v34; // r8d
+  __int32 v35; // r14d
+  __int32 v36; // r14d
+  int v37; // r14d
+  int v38; // r14d
   KPROCESSOR_MODE AccessMode; // [rsp+50h] [rbp-318h]
-  PVOID v43; // [rsp+58h] [rbp-310h]
-  _BYTE *v44; // [rsp+60h] [rbp-308h]
-  unsigned int v45; // [rsp+68h] [rbp-300h]
-  unsigned int v46; // [rsp+70h] [rbp-2F8h]
-  char v47; // [rsp+78h] [rbp-2F0h]
+  PVOID v40; // [rsp+58h] [rbp-310h]
+  _BYTE *v41; // [rsp+60h] [rbp-308h]
+  unsigned int v42; // [rsp+68h] [rbp-300h]
+  unsigned int v43; // [rsp+70h] [rbp-2F8h]
+  char v44; // [rsp+78h] [rbp-2F0h]
   PVOID Object; // [rsp+80h] [rbp-2E8h] BYREF
   PVOID P; // [rsp+88h] [rbp-2E0h]
-  int v50; // [rsp+90h] [rbp-2D8h] BYREF
-  int v51[2]; // [rsp+98h] [rbp-2D0h]
+  int v47; // [rsp+90h] [rbp-2D8h] BYREF
+  int v48[2]; // [rsp+98h] [rbp-2D0h]
   volatile void *Address[2]; // [rsp+A0h] [rbp-2C8h]
   HANDLE Handle[2]; // [rsp+B0h] [rbp-2B8h]
-  __int64 v54; // [rsp+C0h] [rbp-2A8h]
-  PVOID v55; // [rsp+C8h] [rbp-2A0h] BYREF
-  struct _KTHREAD *v56; // [rsp+D0h] [rbp-298h]
-  HANDLE v57; // [rsp+D8h] [rbp-290h]
-  LONG *v58; // [rsp+E0h] [rbp-288h]
+  __int64 v51; // [rsp+C0h] [rbp-2A8h]
+  PVOID v52; // [rsp+C8h] [rbp-2A0h] BYREF
+  struct _KTHREAD *v53; // [rsp+D0h] [rbp-298h]
+  HANDLE v54; // [rsp+D8h] [rbp-290h]
+  LONG *v55; // [rsp+E0h] [rbp-288h]
   void *Src; // [rsp+E8h] [rbp-280h]
-  _OWORD v60[3]; // [rsp+100h] [rbp-268h] BYREF
-  _BYTE v61[256]; // [rsp+130h] [rbp-238h] BYREF
-  _BYTE v62[256]; // [rsp+230h] [rbp-138h] BYREF
+  _OWORD v57[3]; // [rsp+100h] [rbp-268h] BYREF
+  _BYTE v58[256]; // [rsp+130h] [rbp-238h] BYREF
+  _BYTE v59[256]; // [rsp+230h] [rbp-138h] BYREF
 
   Src = VirtualAddresses;
   v7 = NumberOfEntries;
   P = (PVOID)NumberOfEntries;
   v9 = ProcessHandle;
-  *(_QWORD *)v51 = ProcessHandle;
-  v57 = ProcessHandle;
+  *(_QWORD *)v48 = ProcessHandle;
+  v54 = ProcessHandle;
   Object = 0LL;
-  memset(v60, 0, sizeof(v60));
-  v50 = 0;
-  v43 = 0LL;
-  v10 = 0;
+  memset(v57, 0, sizeof(v57));
   v47 = 0;
+  v40 = 0LL;
+  v10 = 0;
+  v44 = 0;
   v11 = 0;
-  v44 = v61;
+  v41 = v58;
   valid = 0;
-  v45 = 0;
+  v42 = 0;
   if ( (unsigned int)VmInformationClass >= 2 )
   {
     if ( VmInformationClass == 2 )
@@ -152,20 +149,20 @@ LABEL_4:
     return STATUS_INVALID_PARAMETER_3;
   }
   CurrentThread = KeGetCurrentThread();
-  v56 = CurrentThread;
+  v53 = CurrentThread;
   p_LockNV = &CurrentThread->ApcState.Process->Header.LockNV;
-  v58 = p_LockNV;
+  v55 = p_LockNV;
   if ( VmInformationClass == 2 && (p_LockNV[628] & 0x100) != 0 )
   {
     if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 0x40000) == 0 )
     {
       v10 = 1;
     }
-    v47 = v10;
+    v44 = v10;
   }
   *(_OWORD *)Address = 0LL;
   *(_OWORD *)Handle = 0LL;
-  v54 = 0LL;
+  v51 = 0LL;
   PreviousMode = CurrentThread->PreviousMode;
   AccessMode = PreviousMode;
   if ( PreviousMode )
@@ -198,9 +195,9 @@ LABEL_4:
       }
       *(_OWORD *)Address = *(_OWORD *)VmInformation;
       *(_OWORD *)Handle = *((_OWORD *)VmInformation + 1);
-      v54 = *((_QWORD *)VmInformation + 4);
+      v51 = *((_QWORD *)VmInformation + 4);
       v19 = _mm_cvtsi128_si32(*(__m128i *)Address);
-      v46 = v19;
+      v43 = v19;
       if ( !v19 )
       {
         return STATUS_INVALID_PARAMETER_5;
@@ -232,24 +229,24 @@ LABEL_4:
       {
         ExRaiseDatatypeMisalignment();
       }
-      v45 = *(_DWORD *)VmInformation;
-      v46 = (unsigned int)Address[0];
+      v42 = *(_DWORD *)VmInformation;
+      v43 = (unsigned int)Address[0];
     }
-    p_LockNV = v58;
-    v9 = *(HANDLE *)v51;
+    p_LockNV = v55;
+    v9 = *(HANDLE *)v48;
     goto LABEL_36;
   }
   if ( VmInformationClass != 2 )
   {
-    v45 = *(_DWORD *)VmInformation;
-    v46 = (unsigned int)Address[0];
+    v42 = *(_DWORD *)VmInformation;
+    v43 = (unsigned int)Address[0];
     goto LABEL_36;
   }
   *(_OWORD *)Address = *(_OWORD *)VmInformation;
   *(_OWORD *)Handle = *((_OWORD *)VmInformation + 1);
-  v54 = *((_QWORD *)VmInformation + 4);
-  v46 = _mm_cvtsi128_si32(*(__m128i *)Address);
-  if ( !v46 || HIDWORD(Address[0]) )
+  v51 = *((_QWORD *)VmInformation + 4);
+  v43 = _mm_cvtsi128_si32(*(__m128i *)Address);
+  if ( !v43 || HIDWORD(Address[0]) )
   {
     return STATUS_INVALID_PARAMETER_5;
   }
@@ -275,17 +272,17 @@ LABEL_36:
       return result;
     }
   }
-  Pool = (__int64 *)v62;
-  P = v62;
+  Pool = (__int64 *)v59;
+  P = v59;
   if ( v7 > 0x10 )
   {
     Pool = (__int64 *)MiAllocatePool(64LL, 16 * v7, 0x724D6D4Du);
     P = Pool;
     if ( !Pool )
     {
-      Pool = (__int64 *)v62;
-LABEL_102:
-      v27 = v61;
+      Pool = (__int64 *)v59;
+LABEL_100:
+      v27 = v58;
       valid = STATUS_INSUFFICIENT_RESOURCES;
       v29 = 0LL;
       goto LABEL_53;
@@ -293,65 +290,59 @@ LABEL_102:
   }
   if ( VmInformationClass == 2 )
   {
-    if ( v46 > 0x10 )
+    if ( v43 > 0x10 )
     {
-      v44 = MiAllocatePool(64LL, 16LL * v46, 0x724D6D4Du);
-      if ( !v44 )
+      v41 = MiAllocatePool(64LL, 16LL * v43, 0x724D6D4Du);
+      if ( !v41 )
       {
-        goto LABEL_102;
+        goto LABEL_100;
       }
     }
     if ( Handle[1] )
     {
-      v55 = 0LL;
-      valid = ObReferenceObjectByHandle(Handle[1], 1u, MmSectionObjectType, AccessMode, &v55, 0LL);
-      v43 = v55;
+      v52 = 0LL;
+      valid = ObReferenceObjectByHandle(Handle[1], 1u, MmSectionObjectType, AccessMode, &v52, 0LL);
+      v40 = v52;
       if ( valid < 0 )
       {
-        v29 = v55;
-        goto LABEL_76;
+        v29 = v52;
+        goto LABEL_74;
       }
     }
   }
   memmove(Pool, Src, 16 * v7);
   if ( VmInformationClass == 2 )
   {
-    memmove(v44, Handle[0], 16LL * v46);
+    memmove(v41, Handle[0], 16LL * v43);
   }
-  if ( v56->ApcState.Process != Object )
+  if ( v53->ApcState.Process != Object )
   {
     if ( (unsigned int)(VmInformationClass - 3) <= 1 )
     {
       valid = STATUS_INVALID_PARAMETER_1;
-      goto LABEL_75;
+      goto LABEL_73;
     }
-    KiStackAttachProcess((_KPROCESS *)Object, 0, (__int64)v60);
+    KiStackAttachProcess((_KPROCESS *)Object, 0, (__int64)v57);
     v11 = 1;
   }
   if ( !(unsigned int)MiValidateMemoryRangeEntries(Pool, v7, 0LL) )
   {
     valid = STATUS_INVALID_PARAMETER_4;
-    goto LABEL_75;
+    goto LABEL_73;
   }
   if ( VmInformationClass == VmPrefetchInformation )
   {
-    if ( v45 == v24 )
+    if ( v42 == v24 )
     {
-      EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)v56);
-      v33 = EffectivePagePriorityThread & 7 | ((EffectivePagePriorityThread & 7u) < 5 ? 262208 : 0x40000) | (8 * (EffectivePagePriorityThread & 7u));
-      if ( ((8 * (EffectivePagePriorityThread & 7)) & 0x38u) < 0x28 )
+      MiGetEffectivePagePriorityThread((__int64)v53);
+      if ( (int)PsGetIoPriorityThread(v30) <= 1 )
       {
-        v33 = EffectivePagePriorityThread & 7 | ((EffectivePagePriorityThread & 7u) < 5 ? 262208 : 0x40000) & 0xFFFFFFC7 | (8 * (EffectivePagePriorityThread & 7)) & 0xC7 | 0x28;
+        v31 |= 0x400u;
       }
-      LODWORD(v33) = v33 | 0x4000;
-      if ( (int)PsGetIoPriorityThread(v32, v31, v32, v33) <= 1 )
-      {
-        v34 |= 0x400u;
-      }
-      v35 = MiPrefetchVirtualMemory(v7, (__int64)Pool, (unsigned __int64)Object + 1664, v34);
-      goto LABEL_74;
+      v32 = MiPrefetchVirtualMemory(v7, (__int64)Pool, (char *)Object + 1664, v31);
+      goto LABEL_72;
     }
-    goto LABEL_118;
+    goto LABEL_116;
   }
   v25 = VmInformationClass - 1;
   if ( v25 )
@@ -359,28 +350,28 @@ LABEL_102:
     v26 = v25 - 1;
     if ( !v26 )
     {
-      v27 = v44;
+      v27 = v41;
       v28 = v7 == 1;
-      v29 = v43;
+      v29 = v40;
       if ( v28 )
       {
         valid = MiCfgMarkValidEntries(
                   (__int64)Object,
                   *Pool,
                   Pool[1],
+                  v41,
+                  v43,
+                  &v47,
                   v44,
-                  v46,
-                  &v50,
-                  v47,
-                  (__int64)v43,
-                  v54,
+                  (__int64)v40,
+                  v51,
                   AccessMode == (KPROCESSOR_MODE)v24);
         if ( v11 )
         {
-          KiUnstackDetachProcess((__int64 *)v60, 0);
+          KiUnstackDetachProcess((__int64 *)v57, 0);
           LOBYTE(v11) = 0;
         }
-        *(_DWORD *)Address[1] = v50;
+        *(_DWORD *)Address[1] = v47;
       }
       else
       {
@@ -388,99 +379,99 @@ LABEL_102:
       }
       goto LABEL_53;
     }
-    v38 = v26 - 1;
-    if ( v38 )
+    v35 = v26 - 1;
+    if ( v35 )
     {
-      v39 = v38 - 1;
-      if ( v39 )
+      v36 = v35 - 1;
+      if ( v36 )
       {
-        v40 = v39 - 1;
-        if ( v40 )
+        v37 = v36 - 1;
+        if ( v37 )
         {
-          v41 = v40 - 1;
-          if ( !v41 )
+          v38 = v37 - 1;
+          if ( !v38 )
           {
-            if ( v45 != v24 )
+            if ( v42 != v24 )
             {
               valid = STATUS_INVALID_PARAMETER;
-              goto LABEL_75;
+              goto LABEL_73;
             }
-            v35 = VmPrefetchVirtualAddresses(Pool, v7, 1);
-            goto LABEL_74;
+            v32 = VmPrefetchVirtualAddresses(Pool, v7, 1);
+            goto LABEL_72;
           }
-          if ( v41 != 1 )
+          if ( v38 != 1 )
           {
-            goto LABEL_75;
+            goto LABEL_73;
           }
-          if ( (v45 & 0xFFFFFFFE) == 0 )
+          if ( (v42 & 0xFFFFFFFE) == 0 )
           {
-            v35 = MiProcessRemoveFromWorkingSet(v7, (__int64)Pool, v45);
-            goto LABEL_74;
+            v32 = MiProcessRemoveFromWorkingSet(v7, (__int64)Pool, v42);
+            goto LABEL_72;
           }
-LABEL_118:
+LABEL_116:
           valid = STATUS_INVALID_PARAMETER_5;
-          goto LABEL_75;
+          goto LABEL_73;
         }
-        if ( v45 == 512 )
+        if ( v42 == 512 )
         {
           if ( !SeSinglePrivilegeCheck(SeLockMemoryPrivilege, AccessMode) )
           {
             valid = STATUS_PRIVILEGE_NOT_HELD;
-            goto LABEL_75;
+            goto LABEL_73;
           }
-          v35 = MiProcessVaContiguityInformation((unsigned __int64)Pool, v7);
-          goto LABEL_74;
+          v32 = MiProcessVaContiguityInformation((unsigned __int64)Pool, v7);
+          goto LABEL_72;
         }
       }
-LABEL_125:
+LABEL_123:
       valid = STATUS_NOT_SUPPORTED;
-      goto LABEL_75;
+      goto LABEL_73;
     }
-    if ( v45 != v24 )
+    if ( v42 != v24 )
     {
-      goto LABEL_118;
+      goto LABEL_116;
     }
     if ( (*((_DWORD *)Object + 281) & 0x10) == 0 )
     {
-      goto LABEL_125;
+      goto LABEL_123;
     }
-    v36 = 0;
-    v37 = 3;
+    v33 = 0;
+    v34 = 3;
   }
   else
   {
-    if ( v45 > 5 )
+    if ( v42 > 5 )
     {
-      goto LABEL_118;
+      goto LABEL_116;
     }
-    v36 = v45;
-    v37 = 1;
+    v33 = v42;
+    v34 = 1;
   }
-  v35 = MiProcessVaRangesInfoClass(v7, (__int128 *)Pool, v37, v36);
+  v32 = MiProcessVaRangesInfoClass(v7, (__int128 *)Pool, v34, v33);
+LABEL_72:
+  valid = v32;
+LABEL_73:
+  v29 = v40;
 LABEL_74:
-  valid = v35;
-LABEL_75:
-  v29 = v43;
-LABEL_76:
-  v27 = v44;
+  v27 = v41;
 LABEL_53:
   if ( (v11 & 1) != 0 )
   {
-    KiUnstackDetachProcess((__int64 *)v60, 0);
+    KiUnstackDetachProcess((__int64 *)v57, 0);
   }
   if ( v29 )
   {
     ObfDereferenceObject(v29);
   }
-  if ( *(_QWORD *)v51 != -1LL )
+  if ( *(_QWORD *)v48 != -1LL )
   {
     ObfDereferenceObjectWithTag(Object, 'fPmM');
   }
-  if ( Pool != (__int64 *)v62 )
+  if ( Pool != (__int64 *)v59 )
   {
     ExFreePoolWithTag(Pool, 0);
   }
-  if ( v27 != v61 )
+  if ( v27 != v58 )
   {
     ExFreePoolWithTag(v27, 0);
   }

@@ -10,11 +10,11 @@
 
 PVOID __stdcall ExEnterCriticalRegionAndAcquireResourceExclusive(PERESOURCE Resource)
 {
-  __int64 CurrentIrql; // r8
-  __int64 v2; // r9
   struct _KTHREAD *CurrentThread; // rax
   __int64 Flag; // rdx
-  struct _KTHREAD *v5; // rdx
+  unsigned __int8 CurrentIrql; // r8
+  struct _KTHREAD *v4; // rdx
+  unsigned __int8 v5; // r9
   struct _KTHREAD *v6; // rdx
 
   CurrentThread = KeGetCurrentThread();
@@ -27,18 +27,18 @@ PVOID __stdcall ExEnterCriticalRegionAndAcquireResourceExclusive(PERESOURCE Reso
       if ( (Flag & 1) == 0 )
       {
 LABEL_20:
-        ExpAcquireResourceExclusiveLite((__int64)Resource, 1, CurrentIrql, v2);
+        ExpAcquireResourceExclusiveLite((__int64)Resource, 1);
         return KeGetCurrentThread()->WaitBlock[2].SparePtr;
       }
       CurrentIrql = KeGetCurrentIrql();
-      v5 = KeGetCurrentThread();
-      if ( (unsigned __int8)CurrentIrql > 1u )
+      v4 = KeGetCurrentThread();
+      if ( CurrentIrql > 1u )
       {
-        KeBugCheckEx(0x1C6u, 0LL, (unsigned __int8)CurrentIrql, 1uLL, 0LL);
+        KeBugCheckEx(0x1C6u, 0LL, CurrentIrql, 1uLL, 0LL);
       }
-      if ( (v5->ApcState.InProgressFlags & 2) == 0 )
+      if ( (v4->ApcState.InProgressFlags & 2) == 0 )
       {
-        if ( (_BYTE)CurrentIrql || (v5->MiscFlags & 0x400) != 0 || v5->WaitBlock[3].SpareLong )
+        if ( CurrentIrql || (v4->MiscFlags & 0x400) != 0 || v4->WaitBlock[3].SpareLong )
         {
           Flag = Resource->Flag;
           goto LABEL_18;
@@ -52,7 +52,6 @@ LABEL_25:
 LABEL_23:
     KeBugCheckEx(0x1C6u, 0xFuLL, (ULONG_PTR)Resource, 0LL, 0LL);
   }
-  CurrentIrql = (unsigned __int16)Flag;
   if ( (Flag & 0x41) == 1 )
   {
     goto LABEL_23;
@@ -60,21 +59,21 @@ LABEL_23:
   Flag = (unsigned __int16)Flag;
   if ( (Flag & 1) != 0 )
   {
-    v2 = KeGetCurrentIrql();
+    v5 = KeGetCurrentIrql();
     v6 = KeGetCurrentThread();
-    if ( (unsigned __int8)v2 > 1u )
+    if ( v5 > 1u )
     {
-      KeBugCheckEx(0x1C6u, 0LL, (unsigned __int8)v2, 1uLL, 0LL);
+      KeBugCheckEx(0x1C6u, 0LL, v5, 1uLL, 0LL);
     }
     if ( (v6->ApcState.InProgressFlags & 2) != 0 )
     {
       goto LABEL_25;
     }
-    if ( !(_BYTE)v2 && (v6->MiscFlags & 0x400) == 0 && !v6->WaitBlock[3].SpareLong )
+    if ( !v5 && (v6->MiscFlags & 0x400) == 0 && !v6->WaitBlock[3].SpareLong )
     {
       goto LABEL_26;
     }
-    Flag = (unsigned __int16)CurrentIrql;
+    Flag = Resource->Flag;
   }
 LABEL_18:
   if ( (Flag & 1) == 0 )

@@ -29,7 +29,7 @@ __int64 __fastcall IpSecTlPacketsInProcessing(
         int a1,
         __int64 a2,
         unsigned int *a3,
-        unsigned int a4,
+        int a4,
         __int16 a5,
         __int16 a6,
         __int64 a7,
@@ -47,7 +47,7 @@ __int64 __fastcall IpSecTlPacketsInProcessing(
   int v22; // edx
   unsigned int *v23; // rcx
   __int64 v24; // rcx
-  unsigned int v25; // eax
+  int v25; // eax
   __int64 v26; // rcx
   __int64 v27; // rcx
   WPP_TRACE_CONTROL_BLOCK *v28; // rcx
@@ -239,7 +239,7 @@ LABEL_20:
     IPSecGetIPsecIPAddrFromPointer(v34, v22, &v43);
     IPSecGetIPsecIPAddrFromPointer(a3, v35, &v45);
     v36 = v40;
-    IpsecReportPacketDropToPktMon(a9, (unsigned int)v40, a4, 0, 1, &v45, &v43, v38, v37, 1, -536838135);
+    IpsecReportPacketDropToPktMon(a9, v40, a4, 0, 1, (__int64)&v45, (__int64)&v43, v38, v37, 1, -536838135);
   }
   else
   {

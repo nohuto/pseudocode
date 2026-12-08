@@ -26,7 +26,7 @@ __int64 __fastcall sub_140A68840(__int64 a1, __int64 a2)
   v3 = (unsigned __int64 *)(a1 + 176);
   --CurrentThread->SpecialApcDisable;
   v6 = 0;
-  v7 = KeAbPreAcquire(a1 + 176, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 176, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

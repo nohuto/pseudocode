@@ -39,7 +39,7 @@ _BOOL8 __fastcall xxxForceWindowToDpiForTest(__int64 a1, int a2)
     *((_DWORD *)v4 + 3) = v6;
     *((_DWORD *)v4 + 4) = v6;
     v7 = *(_WORD *)(*(_QWORD *)(a1 + 40) + 284LL);
-    v8 = BuildHwndList((struct tagWND *)a1, 1LL, 0LL, 1LL);
+    v8 = BuildHwndList((struct tagWND *)a1, 1LL, 0LL, 1);
     v9 = v8 != 0LL;
     if ( v8 )
     {

@@ -29,8 +29,9 @@
 
 struct _LIST_ENTRY **__fastcall MiVaToFlushVm(unsigned __int64 a1)
 {
-  struct _LIST_ENTRY **v1; // rax
-  void *v2; // rcx
+  int v1; // ecx
+  struct _LIST_ENTRY **v2; // rax
+  void *v3; // rcx
 
   for ( ; a1 >= 0xFFFFF68000000000uLL; a1 = (__int64)(a1 << 25) >> 16 )
   {
@@ -41,16 +42,17 @@ struct _LIST_ENTRY **__fastcall MiVaToFlushVm(unsigned __int64 a1)
   }
   if ( a1 >= 0xFFFF800000000000uLL && (a1 > qword_140E2E210 || a1 < qword_140E2E200) )
   {
-    v1 = MiSystemVaTypeToVm((unsigned __int8)byte_140E37E30[((a1 >> 39) & 0x1FF) - 256]);
+    v1 = (unsigned __int8)byte_140E37E30[((a1 >> 39) & 0x1FF) - 256];
   }
   else
   {
-    v1 = MiSystemVaTypeToVm(1);
+    v1 = 1;
   }
-  v2 = &unk_140E37580;
-  if ( v1 )
+  v2 = MiSystemVaTypeToVm(v1);
+  v3 = &unk_140E37580;
+  if ( v2 )
   {
-    return v1;
+    return v2;
   }
-  return (struct _LIST_ENTRY **)v2;
+  return (struct _LIST_ENTRY **)v3;
 }

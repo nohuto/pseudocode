@@ -20,22 +20,14 @@
 
 // Hidden C++ exception states: #wind=5
 void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::ShowFlyoutAsync__ResumeCoro_1(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  __int64 v3; // rsi
-  char v4; // r15
-  __int64 v5; // r12
+  __int64 v1; // rsi
+  char v2; // r15
+  __int64 v3; // r12
   _QWORD *InstanceAsync; // rax
-  __int64 *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // rcx
-  __int64 v13; // rdx
-  __int64 v14; // r8
+  __int64 *v5; // rax
+  __int64 v6; // rcx
 
   try
   {
@@ -46,27 +38,27 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         goto LABEL_22;
       case 2:
         winrt::impl::resume_apartment_context::resume_apartment_context((winrt::impl::resume_apartment_context *)(a1 + 32));
-        v3 = *(_QWORD *)(a1 + 168);
+        v1 = *(_QWORD *)(a1 + 168);
         *(_QWORD *)(a1 + 48) = 0LL;
-        if ( v3 )
+        if ( v1 )
         {
-          *(_QWORD *)(a1 + 48) = v3;
-          winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(v3);
+          *(_QWORD *)(a1 + 48) = v1;
+          winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(v1);
         }
-        v4 = *(_BYTE *)(v3 + 336);
-        v5 = *(_QWORD *)(v3 + 328);
+        v2 = *(_BYTE *)(v1 + 336);
+        v3 = *(_QWORD *)(v1 + 328);
         InstanceAsync = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-                          (__int64 **)(v3 + 288),
+                          (__int64 **)(v1 + 288),
                           (_QWORD *)(a1 + 56));
-        v7 = winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::CalculateFlyoutBoundsAsync(
+        v5 = winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::CalculateFlyoutBoundsAsync(
                (__int64 *)(a1 + 64),
-               *(_QWORD *)(v3 + 360),
+               *(_QWORD *)(v1 + 360),
                (__int64)InstanceAsync,
-               v5,
-               v4,
-               v3 + 344);
+               v3,
+               v2,
+               v1 + 344);
         *(_QWORD *)(a1 + 72) = 0LL;
-        *(_QWORD *)(a1 + 80) = v7;
+        *(_QWORD *)(a1 + 80) = v5;
         *(_QWORD *)(a1 + 88) = 0LL;
         *(_BYTE *)(a1 + 96) = 1;
         *(_WORD *)(a1 + 8) = 4;
@@ -99,48 +91,36 @@ LABEL_10:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 56));
         if ( *(_QWORD *)(a1 + 48) )
         {
-          winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-            (_QWORD **)(a1 + 48),
-            v8,
-            v9);
+          winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)(a1 + 48));
         }
         goto LABEL_21;
       case 6:
 LABEL_15:
         winrt::impl::apartment_awaiter::await_resume((winrt::impl::apartment_awaiter *)(a1 + 120));
-        v12 = *(_QWORD *)(a1 + 168);
-        if ( *(_BYTE *)(v12 + 340) )
+        v6 = *(_QWORD *)(a1 + 168);
+        if ( *(_BYTE *)(v6 + 340) )
         {
           if ( *(_QWORD *)(a1 + 48) )
           {
-            winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-              (_QWORD **)(a1 + 48),
-              v10,
-              v11);
+            winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)(a1 + 48));
           }
         }
         else
         {
           *(_OWORD *)(a1 + 144) = *(_OWORD *)(a1 + 16);
           winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::FinishShow(
-            v12,
+            v6,
             (__int128 *)(a1 + 144));
           if ( *(_QWORD *)(a1 + 48) )
           {
-            winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-              (_QWORD **)(a1 + 48),
-              v13,
-              v14);
+            winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)(a1 + 48));
           }
         }
         goto LABEL_21;
       case 7:
         if ( *(_QWORD *)(a1 + 48) )
         {
-          winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-            (_QWORD **)(a1 + 48),
-            (__int64)&_ImageBase,
-            a3);
+          winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)(a1 + 48));
         }
 LABEL_21:
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 32));

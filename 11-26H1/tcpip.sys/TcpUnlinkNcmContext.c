@@ -49,6 +49,6 @@ __int64 __fastcall TcpUnlinkNcmContext(__int64 a1, __int64 a2)
     *(_QWORD *)(a2 + 96) = 0LL;
     *(_QWORD *)(a2 + 104) = 0LL;
   }
-  TcpDereferenceTcb(a1, a2);
+  TcpDereferenceTcb(a1);
   return 0LL;
 }

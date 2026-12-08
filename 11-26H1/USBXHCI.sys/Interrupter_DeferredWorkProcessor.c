@@ -432,7 +432,7 @@ LABEL_119:
               }
               if ( (unsigned int)Feature_ATFUR__private_IsEnabledDeviceUsageNoInline() )
               {
-                Command_ProcessUnknownTRBTypeOnEventRing(*(_QWORD *)(*(_QWORD *)(v7 + 8) + 144LL), (__int64 *)v55);
+                Command_ProcessUnknownTRBTypeOnEventRing(*(_QWORD *)(*(_QWORD *)(v7 + 8) + 144LL), v55);
               }
               if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
               {

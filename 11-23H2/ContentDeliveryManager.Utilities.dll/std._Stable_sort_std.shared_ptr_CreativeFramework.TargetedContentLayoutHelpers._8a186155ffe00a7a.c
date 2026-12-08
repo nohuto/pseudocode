@@ -70,10 +70,8 @@ void __fastcall std::_Stable_sort<std::shared_ptr<CreativeFramework::TargetedCon
   }
   else
   {
-    LOBYTE(a3) = a5;
     std::_Insertion_sort1<std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item> *,CreativeFramework::TargetedContentLayoutHelpers::less_than_special_bindings,std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item>>(
       a1,
-      a2,
-      a3);
+      a2);
   }
 }

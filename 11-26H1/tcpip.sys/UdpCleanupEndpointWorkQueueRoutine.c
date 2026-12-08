@@ -20,97 +20,97 @@
  *     UdpUninitTimestampQueue
  */
 
-void __fastcall UdpCleanupEndpointWorkQueueRoutine(_QWORD *a1, __int64 a2)
+void __fastcall UdpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
 {
-  _QWORD *v3; // rbx
-  _QWORD *v4; // rbp
-  _QWORD *v5; // rsi
-  void (__fastcall *v6)(_QWORD, _QWORD); // rax
-  _DWORD *v7; // rcx
-  __int64 v8; // rcx
-  void *v9; // rcx
-  volatile signed __int64 *v10; // rdx
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rsi
+  _QWORD *v2; // rbx
+  _QWORD *v3; // rbp
+  _QWORD *v4; // rsi
+  void (__fastcall *v5)(_QWORD, _QWORD); // rax
+  _DWORD *v6; // rcx
+  __int64 v7; // rcx
+  void *v8; // rcx
+  volatile signed __int64 *v9; // rdx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // rdx
+  __int64 v15; // r8
+  __int64 v16; // r9
+  __int64 v17; // rsi
   int IsEnabledDeviceUsageNoInline; // eax
-  _QWORD v20[13]; // [rsp+20h] [rbp-68h] BYREF
+  _QWORD v19[13]; // [rsp+20h] [rbp-68h] BYREF
 
   do
   {
-    v3 = a1;
-    v4 = a1 - 26;
-    v5 = a1;
+    v2 = a1;
+    v3 = a1 - 26;
+    v4 = a1;
     a1 = (_QWORD *)*a1;
-    if ( (*(_DWORD *)(v3 - 23) & 0x100000) == 0 )
+    if ( (*(_DWORD *)(v2 - 23) & 0x100000) == 0 )
     {
       MicrosoftTelemetryAssertTriggeredMsgKM((__int64)"UDP_ENDPOINT was cleaned up without being closed");
     }
-    v6 = (void (__fastcall *)(_QWORD, _QWORD))v3[1];
+    v5 = (void (__fastcall *)(_QWORD, _QWORD))v2[1];
+    if ( v5 )
+    {
+      v5(v2[2], 0LL);
+    }
+    v6 = (_DWORD *)*(v2 - 17);
     if ( v6 )
     {
-      v6(v3[2], 0LL);
+      InetInspectCleanupEndpoint(v6);
     }
-    v7 = (_DWORD *)*(v3 - 17);
+    InetCleanupSs((__int64)(v4 + 3), *(v2 - 21));
+    v7 = *(v2 - 18);
     if ( v7 )
     {
-      InetInspectCleanupEndpoint(v7, a2);
+      ObDereferenceSecurityDescriptor(v7, 1LL);
     }
-    InetCleanupSs((__int64)(v5 + 3), *(v3 - 21));
-    v8 = *(v3 - 18);
+    v8 = (void *)*(v2 - 19);
     if ( v8 )
     {
-      ObDereferenceSecurityDescriptor(v8, 1LL);
+      ObfDereferenceObject(v8);
     }
-    v9 = (void *)*(v3 - 19);
+    ObfDereferenceObject((PVOID)*(v2 - 20));
+    v9 = (volatile signed __int64 *)v2[12];
     if ( v9 )
     {
-      ObfDereferenceObject(v9);
+      InetDereferenceNextHopAf(v2[13], v9);
     }
-    ObfDereferenceObject((PVOID)*(v3 - 20));
-    v10 = (volatile signed __int64 *)v3[12];
+    v10 = v2[11];
     if ( v10 )
     {
-      InetDereferenceNextHopAf(v3[13], v10);
-    }
-    v11 = v3[11];
-    if ( v11 )
-    {
-      InetLeavePathAf(v3[13], v11);
-      v12 = v3[13];
-      if ( v12 != *(v3 - 12) )
+      InetLeavePathAf(v2[13], v10);
+      v11 = v2[13];
+      if ( v11 != *(v2 - 12) )
       {
-        InetDereferenceAf(v12);
+        InetDereferenceAf(v11);
       }
     }
-    v13 = *(v3 - 13);
-    if ( v13 )
+    v12 = *(v2 - 13);
+    if ( v12 )
     {
-      InetDereferenceLocalAddressAf(*(v3 - 12), v13);
+      InetDereferenceLocalAddressAf(*(v2 - 12), v12);
     }
-    v14 = *(v3 - 12);
-    if ( v14 != *(v3 - 21) )
+    v13 = *(v2 - 12);
+    if ( v13 != *(v2 - 21) )
     {
-      InetDereferenceAf(v14);
+      InetDereferenceAf(v13);
     }
-    v15 = *(v3 - 16);
-    if ( v15 )
+    v14 = *(v2 - 16);
+    if ( v14 )
     {
-      InetDereferenceCompartmentAf(*(v3 - 21), v15);
+      InetDereferenceCompartmentAf(*(v2 - 21), v14);
     }
-    InetDereferenceAf(*(v3 - 21));
-    InetDereferenceClient(*(v3 - 22));
-    v18 = *(v3 - 3);
-    if ( v18 )
+    InetDereferenceAf(*(v2 - 21));
+    InetDereferenceClient(*(v2 - 22));
+    v17 = *(v2 - 3);
+    if ( v17 )
     {
-      memset(v20, 0, 0x40uLL);
-      v20[0] = v18;
-      NetioNcmTlObjectRequest((__int64)v20, 2LL);
+      memset(v19, 0, 0x40uLL);
+      v19[0] = v17;
+      NetioNcmTlObjectRequest((__int64)v19, 2LL);
       if ( (Feature_352998712__private_featureState & 0x10) != 0 )
       {
         IsEnabledDeviceUsageNoInline = Feature_352998712__private_featureState & 1;
@@ -119,18 +119,18 @@ void __fastcall UdpCleanupEndpointWorkQueueRoutine(_QWORD *a1, __int64 a2)
       {
         IsEnabledDeviceUsageNoInline = Feature_352998712__private_IsEnabledDeviceUsageNoInline();
       }
-      if ( !IsEnabledDeviceUsageNoInline && v20[6] )
+      if ( !IsEnabledDeviceUsageNoInline && v19[6] )
       {
-        ExFreePoolWithTag((PVOID)v20[6], 'WEdU');
+        ExFreePoolWithTag((PVOID)v19[6], 'WEdU');
       }
-      NetioNcmTlObjectRequest((__int64)v20, 4LL);
+      NetioNcmTlObjectRequest((__int64)v19, 4LL);
     }
-    if ( v3[19] )
+    if ( v2[19] )
     {
-      UdpUninitTimestampQueue((_QWORD ***)v3 + 19);
+      UdpUninitTimestampQueue((_QWORD ***)v2 + 19);
     }
-    TcpipTraceActivityIDStop((__int64)v4, 2, v16, v17);
-    ExFreePoolWithTag(v4, 0);
+    TcpipTraceActivityIDStop((__int64)v3, 2, v15, v16);
+    ExFreePoolWithTag(v3, 0);
   }
   while ( a1 );
 }

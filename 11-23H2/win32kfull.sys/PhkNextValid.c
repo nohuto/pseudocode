@@ -21,9 +21,9 @@
  *     ?PtiCurrentShared@@YAPEAUtagTHREADINFO@@XZ
  */
 
-__int64 __fastcall PhkNextValid(__int64 a1, __int64 a2)
+__int64 __fastcall PhkNextValid(__int64 a1)
 {
-  LockRefactorStagingAssertAny((PERESOURCE *)gDomainHookLock, a2);
+  LockRefactorStagingAssertAny((PERESOURCE *)gDomainHookLock);
   while ( 1 )
   {
     if ( *(_QWORD *)(a1 + 40) )

@@ -40,7 +40,7 @@ void __fastcall WfpAlepAuthorizeSendSecureCompletion(__int64 a1, int a2)
   char v20; // al
   __int64 v21; // r9
   __int64 v22; // rcx
-  unsigned int v23; // [rsp+D0h] [rbp+8h] BYREF
+  int v23; // [rsp+D0h] [rbp+8h] BYREF
   char v24; // [rsp+D8h] [rbp+10h] BYREF
   int v25; // [rsp+E0h] [rbp+18h]
   __int64 v26; // [rsp+E8h] [rbp+20h] BYREF
@@ -72,7 +72,7 @@ void __fastcall WfpAlepAuthorizeSendSecureCompletion(__int64 a1, int a2)
                 a1 + 244,
                 0LL,
                 &v24),
-         v3 = WfpAleAcquireStackEndpoint((PKSPIN_LOCK)v7, (int *)&v23),
+         v3 = WfpAleAcquireStackEndpoint((PKSPIN_LOCK)v7, &v23),
          v4 < 0)
      || (*(_DWORD *)(v2 + 48) & 0x800) != 0) )
   {

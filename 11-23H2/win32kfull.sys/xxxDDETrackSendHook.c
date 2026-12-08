@@ -53,7 +53,7 @@ __int64 __fastcall xxxDDETrackSendHook(struct tagWND *a1, int a2, __int64 a3, __
   if ( DdeConv )
   {
     AnticipatePost(DdeConv, xxxDupConvTerminate, 0LL, 0LL, 0LL, 0);
-    PostMessage((unsigned __int64)v10, 993LL, *(_QWORD *)a1, 0LL);
+    PostMessage(v10, 0x3E1u, *(_QWORD *)a1, 0LL);
     return 0LL;
   }
   LOBYTE(v4) = (unsigned int)NewConversation(&v12, &v17, a1, v10) != 0;

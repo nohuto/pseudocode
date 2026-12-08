@@ -21,14 +21,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         _DWORD *a2,
         struct IUnknown **a3)
 {
-  unsigned int v5; // ebx
+  unsigned int v4; // ebx
   int CanCastTo; // edi
-  _DWORD *v7; // r11
-  struct IUnknown *v8; // r8
-  _DWORD *v9; // r11
+  _DWORD *v6; // r11
+  struct IUnknown *v7; // r8
+  _DWORD *v8; // r11
   struct IUnknown *AsSite; // rax
 
-  v5 = 0;
+  v4 = 0;
   *a3 = 0LL;
   if ( !*a2
     && a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
@@ -47,20 +47,20 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                   a3);
     if ( CanCastTo == -2147467262 )
     {
-      if ( InlineIsEqualGUID(v7, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, a1 + 104)
-        || *v9 == 3
-        && v9[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
-        && v9[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4
-        && v9[3] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4] )
+      if ( InlineIsEqualGUID(v6, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90)
+        || *v8 == 3
+        && v8[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
+        && v8[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4
+        && v8[3] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4] )
       {
-        *a3 = v8;
+        *a3 = v7;
         CanCastTo = 0;
       }
       else
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveShellHookNotification,IImmersiveMonitorNotification,IBamThrottleSettings>::CanCastTo(
-                      (__int64)&v8[4],
-                      v9,
+                      (__int64)&v7[4],
+                      v8,
                       a3);
       }
     }
@@ -70,5 +70,5 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     }
     return (unsigned int)CanCastTo;
   }
-  return v5;
+  return v4;
 }

@@ -18,7 +18,7 @@ void __fastcall MiClearPageFileHash(__int64 a1, unsigned int a2)
 {
   __int64 v3; // rdx
   unsigned __int64 v4; // r15
-  _QWORD *v5; // r14
+  unsigned __int64 *v5; // r14
   __int64 v6; // rax
   __int64 v7; // rcx
   char v8; // di
@@ -47,7 +47,7 @@ void __fastcall MiClearPageFileHash(__int64 a1, unsigned int a2)
     return;
   }
   v4 = v3 + dword_140C6970C * a2;
-  v5 = (_QWORD *)(((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+  v5 = (unsigned __int64 *)(((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v6 = MI_READ_PTE_LOCK_FREE((unsigned __int64)v5);
   updated = v6;
   v7 = v6;
@@ -87,7 +87,7 @@ LABEL_14:
     *v5 = v10;
     if ( v9 )
     {
-      MiWritePteShadow((__int64)v5, v10);
+      MiWritePteShadow((__int64)v5);
     }
     return;
   }
@@ -148,7 +148,7 @@ LABEL_37:
   ListEntry[1].Next = (_SLIST_ENTRY *)v16;
   if ( v18 )
   {
-    MiWritePteShadow((__int64)&ListEntry[1], v16);
+    MiWritePteShadow((__int64)&ListEntry[1]);
   }
   if ( HIDWORD(v14) == 1 )
   {
@@ -178,7 +178,7 @@ LABEL_46:
     *v5 = v19;
     if ( (_DWORD)v14 )
     {
-      MiWritePteShadow((__int64)v5, v19);
+      MiWritePteShadow((__int64)v5);
     }
     KeFlushSingleTb(v4, 0, 1);
     RtlpInterlockedPushEntrySList((PSLIST_HEADER)(a1 + 80), ListEntry);

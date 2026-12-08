@@ -46,29 +46,13 @@ struct VIDMM_PAGE_TABLE *__fastcall CreatePageTable(
       return v9;
     }
     WdLogSingleEntry1(1LL, 4786LL);
-    DxgkLogInternalTriageEvent(
-      v12,
-      0x40000LL,
-      v13,
-      (__int64)L"Failed to initialize a page table",
-      4786LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v12, 0x40000LL, v13);
     VIDMM_PAGE_TABLE::DestroyPageTable(v9, a1);
   }
   else
   {
     WdLogSingleEntry1(1LL, 4771LL);
-    DxgkLogInternalTriageEvent(
-      v14,
-      0x40000LL,
-      v15,
-      (__int64)L"Failed to allocate memory for a page table",
-      4771LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v14, 0x40000LL, v15);
   }
   return 0LL;
 }

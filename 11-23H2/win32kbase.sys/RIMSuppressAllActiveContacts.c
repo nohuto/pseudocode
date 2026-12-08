@@ -105,7 +105,7 @@ char __fastcall RIMSuppressAllActiveContacts(HANDLE *a1, __int64 a2, unsigned in
     if ( v12 )
     {
       RIMAbArbitratePointerDeviceFrame(a1, (__int64)v10);
-      return RIMCompletePointerDeviceFrame(a1, v10, 4u);
+      return RIMCompletePointerDeviceFrame(a1, v10);
     }
   }
   return result;

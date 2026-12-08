@@ -22,7 +22,7 @@ __int64 __fastcall SharingUI::HandleMinShareIfNecessary(SharingUI *this, __int64
 {
   LSTATUS ValueW; // eax
   unsigned int v6; // ebx
-  int Instance; // eax
+  int v8; // eax
   __int64 v9; // rdx
   void *v10; // rbx
   __int64 (__fastcall *v11)(void *, _QWORD, _QWORD, _QWORD, int, _QWORD, __int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD)); // rdi
@@ -99,13 +99,9 @@ __int64 __fastcall SharingUI::HandleMinShareIfNecessary(SharingUI *this, __int64
   v31 = 0LL;
   v28 = 0;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
-  Instance = CExtensionList::CreateInstance(
-               L"Windows.ShareTarget",
-               0LL,
-               &GUID_d4a2dedc_093c_4f38_8499_10818ff121e2,
-               (char **)&v33);
-  v6 = Instance;
-  if ( Instance < 0 )
+  v8 = CExtensionList::CreateInstance(L"Windows.ShareTarget", 0LL, &GUID_d4a2dedc_093c_4f38_8499_10818ff121e2, &v33);
+  v6 = v8;
+  if ( v8 < 0 )
   {
     v9 = 761LL;
 LABEL_13:
@@ -113,15 +109,15 @@ LABEL_13:
       retaddr,
       v9,
       (__int64)"shell\\twinui\\sharinganddevices\\ui\\sharing\\sharingui.cpp",
-      (const char *)(unsigned int)Instance);
+      (const char *)(unsigned int)v8);
     goto LABEL_42;
   }
   v10 = v33;
   v11 = *(__int64 (__fastcall **)(void *, _QWORD, _QWORD, _QWORD, int, _QWORD, __int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD)))(*(_QWORD *)v33 + 24LL);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
-  Instance = v11(v10, 0LL, 0LL, 0LL, 50, 0LL, (__int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD))&v32);
-  v6 = Instance;
-  if ( Instance < 0 )
+  v8 = v11(v10, 0LL, 0LL, 0LL, 50, 0LL, (__int64 (__fastcall ****)(_QWORD, _QWORD, _QWORD))&v32);
+  v6 = v8;
+  if ( v8 < 0 )
   {
     v9 = 762LL;
     goto LABEL_13;
@@ -129,16 +125,16 @@ LABEL_13:
   v12 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v32;
   v13 = **v32;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v31);
-  Instance = v13(v12, &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9, (__int64 *)&v31);
-  v6 = Instance;
-  if ( Instance < 0 )
+  v8 = v13(v12, &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9, (__int64 *)&v31);
+  v6 = v8;
+  if ( v8 < 0 )
   {
     v9 = 763LL;
     goto LABEL_13;
   }
-  Instance = (*(__int64 (__fastcall **)(__int64 *, int *))(*v31 + 24))(v31, &v28);
-  v6 = Instance;
-  if ( Instance < 0 )
+  v8 = (*(__int64 (__fastcall **)(__int64 *, int *))(*v31 + 24))(v31, &v28);
+  v6 = v8;
+  if ( v8 < 0 )
   {
     v9 = 764LL;
     goto LABEL_13;

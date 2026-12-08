@@ -8,7 +8,7 @@
  *     IvtUpdateExtendedDestination
  */
 
-__int64 __fastcall HsaUpdateRemappingDestination(__int64 a1, __int64 a2, _DWORD *a3, unsigned int a4, __int64 a5)
+KSPIN_LOCK __fastcall HsaUpdateRemappingDestination(__int64 a1, __int64 a2, _DWORD *a3, unsigned int a4, __int64 a5)
 {
   __m128i v5; // rax
   unsigned int v6; // esi
@@ -73,5 +73,5 @@ __int64 __fastcall HsaUpdateRemappingDestination(__int64 a1, __int64 a2, _DWORD 
     }
     ++v6;
   }
-  return HsaInvalidateRemappingTableEntries((_QWORD *)a1, v5.m128i_i64[1], 0);
+  return HsaInvalidateRemappingTableEntries((KSPIN_LOCK *)a1, v5.m128i_i64[1], 0);
 }

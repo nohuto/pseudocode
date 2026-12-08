@@ -21,7 +21,7 @@ unsigned __int64 __fastcall KeUpdateTotalCyclesCurrentThread(__int64 a1, unsigne
 
   _disable();
   CurrentPrcb = KeGetCurrentPrcb();
-  v4 = KiEndThreadCycleAccumulation((__int64)CurrentPrcb, a1, a2, 0LL);
+  v4 = KiEndThreadCycleAccumulation((__int64)CurrentPrcb, a1, a2);
   KiStartThreadCycleAccumulation((__int64)CurrentPrcb, a1, 0);
   v5 = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)v5->SchedulerAssist;

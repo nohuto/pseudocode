@@ -48,7 +48,7 @@ SURFFAKEOBJ *__fastcall SURFFAKEOBJ::SURFFAKEOBJ(SURFFAKEOBJ *this, HDEV a2, str
       v11 = 76LL;
     }
     *(_WORD *)v11 = 1;
-    if ( (unsigned int)Feature_3796084027__private_IsEnabledDeviceUsageNoInline(76LL) )
+    if ( (unsigned int)Feature_3796084027__private_IsEnabledDeviceUsageNoInline() )
     {
       v13 = (void (*)(void *))SURFFAKEOBJ::Cleanup;
       v12 = this;

@@ -63,7 +63,7 @@ void __fastcall TtmiSessionTerminalListWorker(unsigned int *a1, char *a2, _BYTE 
       {
         v20 = *(_QWORD *)(v4 + 8);
         v19 = *(_DWORD *)(v4 + 28);
-        TtmiLogTerminalCleanup(v4, *a1, v19);
+        TtmiLogTerminalCleanup(v4, *a1);
         if ( (*v10 & 0x10) != 0 && TtmiUpdateActiveTerminalCount(a1, 0, 26) )
         {
           *v7 = 1;

@@ -18,71 +18,66 @@
  */
 
 // Hidden C++ exception states: #wind=2
-void __fastcall GamingOverlayExperienceManager::GetSortedUniqueProcessList(
-        __int64 a1,
-        __int64 *a2,
-        _QWORD *a3,
-        __int64 a4)
+void __fastcall GamingOverlayExperienceManager::GetSortedUniqueProcessList(__int64 a1, __int64 *a2, _QWORD *a3)
 {
-  unsigned __int64 v6; // rax
-  __int64 v7; // rbx
-  __int64 v8; // rdi
-  __int64 *v9; // rbx
-  void **v10; // rbx
-  __int128 v11; // [rsp+20h] [rbp-68h] BYREF
-  __int64 v12; // [rsp+30h] [rbp-58h]
-  __int64 *v13; // [rsp+38h] [rbp-50h] BYREF
-  __int128 v14; // [rsp+40h] [rbp-48h] BYREF
-  __int64 v15; // [rsp+50h] [rbp-38h]
-  __int64 v16; // [rsp+58h] [rbp-30h]
+  unsigned __int64 v5; // rax
+  __int64 v6; // rbx
+  __int64 v7; // rdi
+  __int64 *v8; // rbx
+  void **v9; // rbx
+  __int128 v10; // [rsp+20h] [rbp-68h] BYREF
+  __int64 v11; // [rsp+30h] [rbp-58h]
+  __int64 *v12; // [rsp+38h] [rbp-50h] BYREF
+  __int128 v13; // [rsp+40h] [rbp-48h] BYREF
+  __int64 v14; // [rsp+50h] [rbp-38h]
+  __int64 v15; // [rsp+58h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
 
   try
   {
+    v10 = 0LL;
     v11 = 0LL;
-    v12 = 0LL;
-    v6 = 0xCCCCCCCCCCCCCCCDuLL * ((a2[1] - *a2) >> 3);
-    v13 = (__int64 *)v6;
-    if ( v6 )
+    v5 = 0xCCCCCCCCCCCCCCCDuLL * ((a2[1] - *a2) >> 3);
+    v12 = (__int64 *)v5;
+    if ( v5 )
     {
-      if ( v6 > 0x7FFFFFFFFFFFFFFLL )
+      if ( v5 > 0x7FFFFFFFFFFFFFFLL )
       {
         std::vector<winrt::com_ptr<IApplicationView>>::_Xlength();
       }
-      std::vector<std::wstring>::_Reallocate<0>((__int64)&v11, (unsigned __int64 *)&v13);
+      std::vector<std::wstring>::_Reallocate<0>((__int64)&v10, (unsigned __int64 *)&v12);
     }
-    v7 = *a2;
-    v8 = a2[1];
-    while ( v7 != v8 )
+    v6 = *a2;
+    v7 = a2[1];
+    while ( v6 != v7 )
     {
+      v13 = 0LL;
       v14 = 0LL;
-      v15 = 0LL;
-      v16 = 7LL;
-      LOWORD(v14) = 0;
-      std::wstring::operator=((char *)&v14, (char *)(v7 + 8), (__int64)a3);
-      std::vector<std::wstring>::_Emplace_one_at_back<std::wstring>(&v11, (__int64)&v14);
-      std::wstring::_Tidy_deallocate((void **)&v14);
-      v7 += 40LL;
+      v15 = 7LL;
+      LOWORD(v13) = 0;
+      std::wstring::operator=((char *)&v13, (char *)(v6 + 8), (__int64)a3);
+      std::vector<std::wstring>::_Emplace_one_at_back<std::wstring>(&v10, (__int64)&v13);
+      std::wstring::_Tidy_deallocate((void **)&v13);
+      v6 += 40LL;
     }
-    LOBYTE(a4) = 0;
     std::_Sort_unchecked<std::wstring *,std::less<void>>(
-      (unsigned __int16 *)v11,
-      *((unsigned __int16 **)&v11 + 1),
-      (__int64)(*((_QWORD *)&v11 + 1) - v11) >> 5,
-      a4);
-    v9 = (__int64 *)*((_QWORD *)&v11 + 1);
+      (unsigned __int16 *)v10,
+      *((unsigned __int16 **)&v10 + 1),
+      (__int64)(*((_QWORD *)&v10 + 1) - v10) >> 5,
+      0);
+    v8 = (__int64 *)*((_QWORD *)&v10 + 1);
     std::unique<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<std::wstring>>>,std::equal_to<void>>(
-      &v13,
-      (__int64 *)v11,
-      *((__int64 **)&v11 + 1));
-    if ( v13 != v9 )
+      &v12,
+      (__int64 *)v10,
+      *((__int64 **)&v10 + 1));
+    if ( v12 != v8 )
     {
-      v10 = (void **)std::_Move_unchecked<std::wstring *,std::wstring *>(
-                       (__int64)v9,
-                       *((__int64 *)&v11 + 1),
-                       (__int64)v13);
-      std::_Destroy_range<std::allocator<std::wstring>>(v10, *((void ***)&v11 + 1));
-      *((_QWORD *)&v11 + 1) = v10;
+      v9 = (void **)std::_Move_unchecked<std::wstring *,std::wstring *>(
+                      (__int64)v8,
+                      *((__int64 *)&v10 + 1),
+                      (__int64)v12);
+      std::_Destroy_range<std::allocator<std::wstring>>(v9, *((void ***)&v10 + 1));
+      *((_QWORD *)&v10 + 1) = v9;
     }
   }
   catch ( std::bad_alloc )
@@ -94,7 +89,7 @@ void __fastcall GamingOverlayExperienceManager::GetSortedUniqueProcessList(
       (const char *)0x8007000ELL);
     goto LABEL_12;
   }
-  std::vector<std::wstring>::operator=(a3, &v11);
+  std::vector<std::wstring>::operator=(a3, &v10);
 LABEL_12:
-  std::vector<std::wstring>::_Tidy((__int64)&v11);
+  std::vector<std::wstring>::_Tidy((__int64)&v10);
 }

@@ -103,7 +103,7 @@ __int64 __fastcall DxgkDDisplayEnumInternalLegacy(struct _D3DKMT_DDISPLAY_ENUM *
         v21[0] = (void *)Address[0];
         Src[1] = v5;
         v21[1] = v6;
-        if ( (unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline(v5) )
+        if ( (unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline() )
         {
           v9 = DxgkDDisplayEnumCoreTranslate((struct _D3DKMT_DDISPLAY_ENUM *)Src);
         }
@@ -189,7 +189,7 @@ __int64 __fastcall DxgkDDisplayEnumInternalLegacy(struct _D3DKMT_DDISPLAY_ENUM *
       }
     }
   }
-  else if ( (unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline(a1) )
+  else if ( (unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline() )
   {
     return DxgkDDisplayEnumCoreTranslate(a1);
   }

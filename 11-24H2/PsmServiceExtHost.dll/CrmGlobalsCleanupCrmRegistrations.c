@@ -19,14 +19,14 @@ void __fastcall CrmGlobalsCleanupCrmRegistrations(__int64 a1)
   {
     for ( i = 0; i < *(_DWORD *)(a1 + 576); ++i )
     {
-      CrmRegistrationCleanup((PRTL_SRWLOCK)(*(_QWORD *)(a1 + 568) + 152LL * i), 1LL);
+      CrmRegistrationCleanup((PRTL_SRWLOCK)(*(_QWORD *)(a1 + 568) + 152LL * i), 1);
     }
     HampFreeHeap(*(void **)(a1 + 568));
   }
   v3 = *(_RTL_SRWLOCK **)(a1 + 584);
   if ( v3 )
   {
-    CrmRegistrationCleanup(v3, 1LL);
+    CrmRegistrationCleanup(v3, 1);
     HampFreeHeap(*(void **)(a1 + 584));
   }
   v4 = *(char **)(a1 + 560);

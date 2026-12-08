@@ -25,7 +25,7 @@ signed __int32 *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_
   unsigned __int64 v14; // rdx
   int Source; // [rsp+20h] [rbp-18h] BYREF
   volatile signed __int32 *v16; // [rsp+28h] [rbp-10h]
-  int v17; // [rsp+40h] [rbp+8h] BYREF
+  int v17; // [rsp+40h] [rbp+8h]
   __int64 v18; // [rsp+48h] [rbp+10h] BYREF
 
   v4 = *a1;
@@ -41,8 +41,7 @@ signed __int32 *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_
   }
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_XamlKeyboardLogon>::GetCurrentFeatureEnabledState(
     (__int64)a1,
-    &v18,
-    (__int64)&v17);
+    &v18);
   for ( i = *a2; ; i = v9 )
   {
     *a2 = i;

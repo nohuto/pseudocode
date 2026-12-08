@@ -17,51 +17,49 @@ void __fastcall CRecalcProp::EndApplyWindowAction(
         __int64 **this,
         struct tagWND *a2,
         const struct CMonitorTopology *a3,
-        __int64 a4)
+        char a4)
 {
-  __int64 v7; // r8
-  __int64 v8; // r9
-  int v9; // r13d
-  char v10; // bp
-  char v11; // r14
-  char v12; // r15
-  __int64 v13; // rbx
+  int v7; // r13d
+  char v8; // bp
+  char v9; // r14
+  char v10; // r15
+  __int64 v11; // rbx
   __int64 UserSessionState; // rax
-  char v15; // r14
-  __int64 v16; // rbx
-  __int64 v17; // rax
-  CRecalcProp *v18; // rcx
+  char v13; // r14
+  __int64 v14; // rbx
+  __int64 v15; // rax
+  CRecalcProp *v16; // rcx
 
-  if ( (_BYTE)a4 )
+  if ( a4 )
   {
     CRecalcProp::PostRecalcMessages((CRecalcProp *)this, a2, a3, 0LL);
   }
   else
   {
-    v9 = CMonitorTopology::CompareToCurrent((__int64)a3, 0LL, (__int64)a3, a4);
+    v7 = CMonitorTopology::CompareToCurrent((__int64)a3, 0LL);
     *((_DWORD *)this + 6) = 0;
-    v10 = 1;
-    if ( v9 )
+    v8 = 1;
+    if ( v7 )
     {
-      v11 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-         && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
-         && WPP_GLOBAL_Control->Level >= 4u;
-      v12 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v11 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+        && WPP_GLOBAL_Control->Level >= 4u;
+      v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v13 = *this[2];
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, v7, v8);
+        v11 = *this[2];
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
         WPP_RECORDER_AND_TRACE_SF_qD(
           WPP_GLOBAL_Control->Logger,
-          v11,
-          v12,
+          v9,
+          v10,
           *(void **)(UserSessionState + 70528),
           4u,
           7u,
           0x6Fu,
           (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-          v13,
-          v9);
+          v11,
+          v7);
       }
       if ( CRecalcProp::CreateForTopologyChange(*this[2], (__int64)a3, 3) )
       {
@@ -78,28 +76,28 @@ void __fastcall CRecalcProp::EndApplyWindowAction(
         || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
         || WPP_GLOBAL_Control->Level < 4u )
       {
-        v10 = 0;
+        v8 = 0;
       }
-      v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v8 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v16 = *this[2];
-        v17 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, v7, v8);
+        v14 = *this[2];
+        v15 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
         WPP_RECORDER_AND_TRACE_SF_q(
           WPP_GLOBAL_Control->Logger,
-          v10,
-          v15,
-          *(void **)(v17 + 70528),
+          v8,
+          v13,
+          *(void **)(v15 + 70528),
           4u,
           7u,
           0x70u,
           (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-          v16);
+          v14);
       }
       CRecalcProp::SetLastMoveRect((CRecalcProp *)this);
-      CRecalcProp::PostRecalcMessages(v18, a2, a3, (const struct CMonitorTopology *)this[5][2]);
+      CRecalcProp::PostRecalcMessages(v16, a2, a3, (const struct CMonitorTopology *)this[5][2]);
     }
-    CRecalcProp::PruneRecalcStateList((const struct tagWND **)this, 0LL, v7, v8);
+    CRecalcProp::PruneRecalcStateList((const struct tagWND **)this, 0LL);
     *((_BYTE *)this + 56) = 0;
   }
 }

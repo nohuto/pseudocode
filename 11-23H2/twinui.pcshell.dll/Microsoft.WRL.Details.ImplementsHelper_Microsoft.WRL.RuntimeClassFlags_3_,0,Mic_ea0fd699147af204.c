@@ -11,12 +11,12 @@
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Microsoft::WRL::Details::ImplementsMarker<CApplicationViewBase>,IWeakReferenceSource,IWin32ApplicationView,IAppSizeConstraintsCallback,Microsoft::WRL::FtmBase>::CanCastTo(
         __int64 a1,
         int *a2,
-        __int64 *a3)
+        _QWORD *a3)
 {
   unsigned int CanCastTo; // r9d
   BOOL IsEqualGUID; // eax
-  _DWORD *v8; // rcx
-  __int64 v9; // r8
+  _DWORD *v7; // rcx
+  __int64 v8; // r8
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IApplicationView,IApplicationView2,IApplicationViewBase,IApplicationViewWithEnterpriseId>::CanCastTo(
                 a1,
@@ -24,16 +24,16 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    IsEqualGUID = InlineIsEqualGUID(a2, &_uuidof__AUIWeakReferenceSource_Details_Platform__, a1 + 144, 2147500034LL);
+    IsEqualGUID = InlineIsEqualGUID(a2, &_uuidof__AUIWeakReferenceSource_Details_Platform__);
     CanCastTo = 0;
-    if ( IsEqualGUID || InlineIsEqualGUID(v8, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, v9 + 8, 0LL) )
+    if ( IsEqualGUID || InlineIsEqualGUID(v7, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3) )
     {
-      *a3 = v9;
+      *a3 = v8;
     }
     else
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IAppSizeConstraintsCallback,Microsoft::WRL::FtmBase>::CanCastTo(
-                             v9 + 8,
+                             v8 + 8,
                              a2,
                              a3);
     }

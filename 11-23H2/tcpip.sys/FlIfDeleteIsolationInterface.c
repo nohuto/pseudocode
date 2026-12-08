@@ -12,30 +12,28 @@ __int64 __fastcall FlIfDeleteIsolationInterface(void *a1, int a2, __int16 a3)
 {
   bool v6; // si
   PVOID *IsolationInterfaceUnderLock; // rax
-  __int64 v8; // r8
-  PVOID *v9; // rbx
-  NET_IFINDEX v10; // ecx
-  int v11; // edi
-  __int64 v12; // r8
-  NDIS_STATUS v13; // eax
-  _QWORD *v14; // rcx
-  void **v15; // rax
-  __int64 v17; // [rsp+28h] [rbp-60h]
-  __int64 v18; // [rsp+38h] [rbp-50h]
-  __int128 v19; // [rsp+40h] [rbp-48h] BYREF
+  PVOID *v8; // rbx
+  NET_IFINDEX v9; // ecx
+  int v10; // edi
+  NDIS_STATUS v11; // eax
+  _QWORD *v12; // rcx
+  void **v13; // rax
+  __int64 v15; // [rsp+28h] [rbp-60h]
+  __int64 v16; // [rsp+38h] [rbp-50h]
+  __int128 v17; // [rsp+40h] [rbp-48h] BYREF
 
   v6 = 0;
-  v19 = 0LL;
+  v17 = 0LL;
   ExAcquireResourceExclusiveLite(&Resource, 1u);
   IsolationInterfaceUnderLock = FlIfpFindIsolationInterfaceUnderLock(a1, a2);
-  v9 = IsolationInterfaceUnderLock;
+  v8 = IsolationInterfaceUnderLock;
   if ( !IsolationInterfaceUnderLock )
   {
-    v11 = -1073741275;
+    v10 = -1073741275;
     goto LABEL_21;
   }
-  v10 = *((_DWORD *)IsolationInterfaceUnderLock + 14);
-  if ( v10 )
+  v9 = *((_DWORD *)IsolationInterfaceUnderLock + 14);
+  if ( v9 )
   {
     if ( a3 == 2 )
     {
@@ -48,49 +46,49 @@ __int64 __fastcall FlIfDeleteIsolationInterface(void *a1, int a2, __int16 a3)
     {
       goto LABEL_11;
     }
-    NdisIfDeregisterInterface(v10);
-    *((_DWORD *)v9 + 14) = 0;
-    *((_DWORD *)v9 + 11) = 0;
+    NdisIfDeregisterInterface(v9);
+    *((_DWORD *)v8 + 14) = 0;
+    *((_DWORD *)v8 + 11) = 0;
   }
   if ( a3 != 2 )
   {
 LABEL_11:
-    v9[73] = 0LL;
+    v8[73] = 0LL;
     goto LABEL_12;
   }
 LABEL_10:
-  v9[72] = 0LL;
+  v8[72] = 0LL;
 LABEL_12:
-  if ( !v9[72] )
+  if ( !v8[72] )
   {
-    v6 = v9[73] == 0LL;
+    v6 = v8[73] == 0LL;
   }
-  v11 = 0;
+  v10 = 0;
   if ( v6 )
   {
-    InternalCleanupPersistentStore(2, (__int64 *)v9 + 6, v8);
-    InternalCleanupPersistentStore(23, (__int64 *)v9 + 6, v12);
-    HIDWORD(v19) = 0;
-    LODWORD(v18) = 0;
-    *(_QWORD *)&v19 = v9[2];
-    DWORD2(v19) = *((_DWORD *)v9 + 10);
-    LODWORD(v17) = 16;
-    v11 = NsiSetAllParameters(0LL, 3LL, (__int64)&NPI_MS_NDIS_MODULEID, 15LL, (__int64)&v19, v17, 0LL, v18);
-    if ( v11 >= 0 )
+    InternalCleanupPersistentStore(2, (__int64 *)v8 + 6);
+    InternalCleanupPersistentStore(23, (__int64 *)v8 + 6);
+    HIDWORD(v17) = 0;
+    LODWORD(v16) = 0;
+    *(_QWORD *)&v17 = v8[2];
+    DWORD2(v17) = *((_DWORD *)v8 + 10);
+    LODWORD(v15) = 16;
+    v10 = NsiSetAllParameters(0LL, 3LL, (__int64)&NPI_MS_NDIS_MODULEID, 15LL, (__int64)&v17, v15, 0LL, v16);
+    if ( v10 >= 0 )
     {
-      v13 = NdisIfFreeNetLuidIndex(6u, ((unsigned __int64)v9[6] >> 24) & 0xFFFFFF);
-      v14 = *v9;
-      v11 = v13;
-      if ( *((PVOID **)*v9 + 1) != v9 || (v15 = (void **)v9[1], *v15 != v9) )
+      v11 = NdisIfFreeNetLuidIndex(6u, ((unsigned __int64)v8[6] >> 24) & 0xFFFFFF);
+      v12 = *v8;
+      v10 = v11;
+      if ( *((PVOID **)*v8 + 1) != v8 || (v13 = (void **)v8[1], *v13 != v8) )
       {
         __fastfail(3u);
       }
-      *v15 = v14;
-      v14[1] = v15;
-      ExFreePoolWithTag(v9, 0);
+      *v13 = v12;
+      v12[1] = v13;
+      ExFreePoolWithTag(v8, 0);
     }
   }
 LABEL_21:
   ExReleaseResourceLite(&Resource);
-  return (unsigned int)v11;
+  return (unsigned int)v10;
 }

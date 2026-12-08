@@ -22,29 +22,27 @@ void __stdcall IoRaiseHardError(PIRP Irp, PVPB Vpb, PDEVICE_OBJECT RealDeviceObj
   PVPB v4; // r15
   bool v6; // si
   PETHREAD Thread; // r14
-  ULONG ThreadActiveConsoleId; // eax
-  __int64 v9; // rdx
   int SessionId; // eax
-  int v11; // r8d
-  char v12; // cl
+  int v9; // r8d
+  char v10; // cl
   _WORK_QUEUE_ITEM *Pool2; // rax
-  bool v14; // si
+  bool v12; // si
   _EX_RUNDOWN_REF *p_WaitStatus; // r15
   _DWORD *Teb; // r13
   _KPROCESS *Process; // rsi
-  char v18; // r14
-  int v19; // eax
-  __int16 v20; // cx
-  PVOID v22; // rsi
-  _OWORD v23[3]; // [rsp+58h] [rbp-60h] BYREF
+  char v16; // r14
+  int v17; // eax
+  __int16 v18; // cx
+  PVOID v20; // rsi
+  _OWORD v21[3]; // [rsp+58h] [rbp-60h] BYREF
 
   v4 = Vpb;
   v6 = 0;
   Thread = Irp->Tail.Overlay.Thread;
   if ( (*(_DWORD *)(&Thread[1].SwapListEntry + 1) & 0x10) != 0
-    || (ThreadActiveConsoleId = IopGetThreadActiveConsoleId(Irp->Tail.Overlay.Thread),
-        SessionId = PsGetSessionId((__int64)Thread->Process, v9, ThreadActiveConsoleId),
-        SessionId != v11) )
+    || (IopGetThreadActiveConsoleId(Irp->Tail.Overlay.Thread),
+        SessionId = PsGetSessionId((__int64)Thread->Process),
+        SessionId != v9) )
   {
     if ( (Irp->Flags & 0x40) == 0 )
     {
@@ -54,14 +52,14 @@ void __stdcall IoRaiseHardError(PIRP Irp, PVPB Vpb, PDEVICE_OBJECT RealDeviceObj
   }
   if ( (Irp->Flags & 0x3FF1FFFF) == 0x43 || Irp->Tail.Overlay.CurrentStackLocation->MajorFunction == 18 )
   {
-    v12 = 1;
+    v10 = 1;
   }
   else
   {
-    v12 = 0;
+    v10 = 0;
     v6 = KeGetCurrentThread()->WaitBlock[3].SpareLong != 0;
   }
-  if ( v12 )
+  if ( v10 )
   {
     if ( !v6 )
     {
@@ -70,39 +68,39 @@ void __stdcall IoRaiseHardError(PIRP Irp, PVPB Vpb, PDEVICE_OBJECT RealDeviceObj
 LABEL_10:
     if ( (Thread->MiscFlags & 0x400) == 0 )
     {
-      v14 = 1;
+      v12 = 1;
       p_WaitStatus = (_EX_RUNDOWN_REF *)&Thread[1].WaitStatus;
       if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)&Thread[1].WaitStatus) )
       {
-        memset(v23, 0, sizeof(v23));
+        memset(v21, 0, sizeof(v21));
         Teb = Thread->Teb;
         Process = Thread->Process;
         if ( Process == KeGetCurrentThread()->ApcState.Process )
         {
-          v18 = 0;
+          v16 = 0;
         }
         else
         {
-          v18 = 1;
-          KiStackAttachProcess(Process, 0, (__int64)v23);
+          v16 = 1;
+          KiStackAttachProcess(Process, 0, (__int64)v21);
         }
-        v19 = Teb[1452];
+        v17 = Teb[1452];
         if ( Process[1].ReadyTime )
         {
-          v20 = WORD2(Process[3].PerProcessorCycleTimes);
-          if ( v20 == 332 || v20 == 452 )
+          v18 = WORD2(Process[3].PerProcessorCycleTimes);
+          if ( v18 == 332 || v18 == 452 )
           {
-            v19 |= Teb[3018];
+            v17 |= Teb[3018];
           }
         }
-        v14 = (v19 & 0x10) != 0;
-        if ( v18 )
+        v12 = (v17 & 0x10) != 0;
+        if ( v16 )
         {
-          KiUnstackDetachProcess((__int64)v23, 0);
+          KiUnstackDetachProcess((__int64)v21, 0);
         }
         ExReleaseRundownProtection_0(p_WaitStatus);
       }
-      if ( v14 )
+      if ( v12 )
       {
 LABEL_25:
         Irp->IoStatus.Information = 0LL;
@@ -131,13 +129,13 @@ LABEL_7:
   {
     goto LABEL_10;
   }
-  v22 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x58uLL, 'CPAK');
-  if ( !v22 )
+  v20 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x58uLL, 'CPAK');
+  if ( !v20 )
   {
     goto LABEL_26;
   }
   KeInitializeApc(
-    (__int64)v22,
+    (__int64)v20,
     (__int64)Thread,
     Irp->ApcEnvironment,
     (__int64)PspUserApcKernelRoutine,
@@ -145,5 +143,5 @@ LABEL_7:
     (__int64)IopRaiseHardError,
     0,
     (__int64)Irp);
-  KeInsertQueueApc((__int64)v22, (__int64)v4, (__int64)RealDeviceObject);
+  KeInsertQueueApc((__int64)v20, (__int64)v4, (__int64)RealDeviceObject);
 }

@@ -37,7 +37,7 @@ __int64 __fastcall lambda_7e2780c5544860c2230bb0766c4bf63e_::operator()(_DWORD *
       WindowThreadProcessId = GetWindowThreadProcessId((HWND)v3, (LPDWORD)&v7 + 1);
       LODWORD(v7) = (*(__int64 (__fastcall **)(_DWORD *))(*((_QWORD *)*a1 + 2) + 288LL))(*a1 + 4);
       ViewManagerInteropTraceLogging::WindowCreated<unsigned int,HWND__ * const &,unsigned long const &,unsigned long &>(
-        &v7,
+        (int *)&v7,
         (__int64 *)&Rect.left,
         &WindowThreadProcessId,
         (unsigned int *)&v7 + 1,

@@ -46,7 +46,7 @@ __int64 __fastcall IPSecDispatchDevCtl(__int64 a1, _IRP *a2)
   unsigned int v24; // [rsp+50h] [rbp+18h] BYREF
 
   v24 = 0;
-  if ( IPSecCheckDriverUnloadingAndIncrementOperationCount(0LL) )
+  if ( IPSecCheckDriverUnloadingAndIncrementOperationCount() )
   {
     goto LABEL_2;
   }

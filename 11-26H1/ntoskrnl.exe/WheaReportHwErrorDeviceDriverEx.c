@@ -29,19 +29,17 @@ __int64 __fastcall WheaReportHwErrorDeviceDriverEx(
   _DWORD *HwErrorReportDeviceDriver; // rax
   _DWORD *v13; // rdi
   NTSTATUS v14; // ebx
-  void *v16; // [rsp+20h] [rbp-58h] BYREF
   _WHEA_DRIVER_BUFFER_SET BufferSet; // [rsp+28h] [rbp-50h] BYREF
 
   v10 = a4;
   memset(&BufferSet, 0, sizeof(BufferSet));
-  v16 = 0LL;
   HwErrorReportDeviceDriver = WheaCreateHwErrorReportDeviceDriver(a1, a2);
   v13 = HwErrorReportDeviceDriver;
   if ( HwErrorReportDeviceDriver )
   {
     WheaHwErrorReportSetSeverityDeviceDriver(HwErrorReportDeviceDriver, ErrorSeverity);
-    WheaHwErrorReportGetLogDataBufferDeviceDriver(v13, Size, (__int64)&v16);
-    memmove(v16, Src, Size);
+    WheaHwErrorReportGetLogDataBufferDeviceDriver(v13);
+    memmove(0LL, Src, Size);
     v14 = WheaAddHwErrorReportSectionDeviceDriver(v13, v10, &BufferSet);
     if ( v14 >= 0 )
     {

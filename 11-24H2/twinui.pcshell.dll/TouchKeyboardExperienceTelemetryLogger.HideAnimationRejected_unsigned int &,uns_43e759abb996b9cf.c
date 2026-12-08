@@ -15,31 +15,30 @@ char __fastcall TouchKeyboardExperienceTelemetryLogger::HideAnimationRejected<un
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
-  __int64 v6; // r8
-  __int64 v7; // r9
-  const WCHAR *v8; // rcx
-  const WCHAR *v10; // [rsp+40h] [rbp-18h] BYREF
-  int v11; // [rsp+70h] [rbp+18h] BYREF
-  __int64 v12; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v6; // r9
+  const WCHAR *v7; // rcx
+  const WCHAR *v9; // [rsp+40h] [rbp-18h] BYREF
+  int v10; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v11; // [rsp+78h] [rbp+20h] BYREF
 
   v4 = TouchKeyboardExperienceTraceLogging::Provider();
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 16LL, v5, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 16LL);
     if ( (_BYTE)v4 )
     {
-      v8 = *a2;
-      v11 = *a1;
-      v10 = v8;
-      v12 = 0x1000000LL;
+      v7 = *a2;
+      v10 = *a1;
+      v9 = v7;
+      v11 = 0x1000000LL;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
-                     v7,
-                     byte_18086C489,
                      v6,
-                     v7,
-                     (__int64)&v11,
-                     &v10,
-                     (__int64)&v12);
+                     byte_18086C489,
+                     v5,
+                     v6,
+                     (__int64)&v10,
+                     &v9,
+                     (__int64)&v11);
     }
   }
   return (char)v4;

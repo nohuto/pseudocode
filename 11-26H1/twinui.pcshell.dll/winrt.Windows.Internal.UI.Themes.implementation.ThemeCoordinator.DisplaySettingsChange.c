@@ -17,16 +17,14 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
         char a3)
 {
   unsigned __int64 BackgroundHostForType; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  _BYTE v9[24]; // [rsp+20h] [rbp-18h] BYREF
-  int v10; // [rsp+48h] [rbp+10h] BYREF
-  SharedDesktopBackgroundVisualHost *v11; // [rsp+58h] [rbp+20h] BYREF
+  _BYTE v7[24]; // [rsp+20h] [rbp-18h] BYREF
+  int v8; // [rsp+48h] [rbp+10h] BYREF
+  SharedDesktopBackgroundVisualHost *v9; // [rsp+58h] [rbp+20h] BYREF
 
-  v10 = 0;
-  if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 56LL))(a2, &v10) >= 0 )
+  v8 = 0;
+  if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 56LL))(a2, &v8) >= 0 )
   {
-    if ( v10 )
+    if ( v8 )
     {
       if ( (a3 & 0x2B) != 0 )
       {
@@ -38,19 +36,16 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
         {
           winrt::Windows::Internal::UI::Themes::implementation::ThemeCoordinator::GetBackgroundHostForId(
             a1,
-            (__int64 *)&v11,
+            (__int64 *)&v9,
             BackgroundHostForType);
-          if ( v11 )
+          if ( v9 )
           {
-            GetPrimaryMonitorSize((__int64)v9);
+            GetPrimaryMonitorSize((__int64)v7);
             SharedDesktopBackgroundVisualHost::Size(
-              (RTL_SRWLOCK *)v11,
-              (const struct winrt::Windows::Foundation::Size *)v9);
+              (RTL_SRWLOCK *)v9,
+              (const struct winrt::Windows::Foundation::Size *)v7);
           }
-          winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-            (_QWORD **)&v11,
-            v6,
-            v7);
+          winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)&v9);
         }
       }
     }

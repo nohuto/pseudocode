@@ -30,11 +30,7 @@ __int64 __fastcall XamlGamingTaskViewHost::ToggleAllUpView(XamlGamingTaskViewHos
   }
   if ( !*((_BYTE *)this + 112) )
   {
-    v2 = XamlGamingTaskViewHost::Show(
-           (__int64)this,
-           *((IUnknown **)this + 71),
-           *((__int64 **)this + 72),
-           *((unsigned int *)this + 146));
+    v2 = XamlGamingTaskViewHost::Show((__int64)this, *((IUnknown **)this + 71), *((__int64 **)this + 72));
     v3 = v2;
     if ( v2 < 0 )
     {

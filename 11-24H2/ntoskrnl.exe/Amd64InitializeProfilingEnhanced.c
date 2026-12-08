@@ -13,70 +13,72 @@
  *     memset_0
  */
 
-__int64 __fastcall Amd64InitializeProfilingEnhanced(__int64 a1, __int64 a2, __int64 a3)
+__int64 Amd64InitializeProfilingEnhanced()
 {
   unsigned int Number; // r15d
-  unsigned int v4; // edi
-  unsigned int *v5; // rsi
-  unsigned int v6; // r14d
-  int v7; // r12d
-  __int64 v8; // rbp
-  unsigned int v14; // r15d
-  int v15; // edx
-  __int64 v16; // rbx
+  unsigned int v1; // edi
+  unsigned int *v2; // rsi
+  unsigned int v3; // r14d
+  int v4; // r12d
+  __int64 v5; // rbp
+  unsigned int v11; // r15d
+  int v12; // edx
+  __int64 v13; // rbx
+  __int64 v14; // r8
   struct _KPRCB *CurrentPrcb; // rax
-  __int64 v18; // rdx
-  int v19; // ebx
+  __int64 v16; // rdx
+  int v17; // ebx
+  __int64 v18; // r8
   unsigned int MaximumRegisteredProcessorCount; // ecx
-  struct _KPRCB *v29; // rax
-  unsigned int v30; // ebp
-  unsigned __int64 *v31; // r13
-  unsigned int v32; // esi
-  __int64 v33; // rbx
+  struct _KPRCB *v30; // rax
+  unsigned int v31; // ebp
+  unsigned __int64 *v32; // r13
+  unsigned int v33; // esi
+  __int64 v34; // rbx
   void *Memory; // rax
-  void *v35; // rax
   void *v36; // rax
-  unsigned __int64 *v37; // r9
+  void *v37; // rax
+  unsigned __int64 *v38; // r9
   unsigned int i; // ebp
-  __int64 v39; // rbx
-  __int64 v40; // r14
-  unsigned int v41; // esi
-  char *v42; // rax
-  char *v43; // r15
+  __int64 v40; // rbx
+  __int64 v41; // r14
+  unsigned int v42; // esi
+  char *v43; // rax
+  char *v44; // r15
   unsigned int j; // r8d
-  __int64 v45; // rax
-  __int64 v46; // rdx
-  unsigned int v47; // edx
+  __int64 v46; // rax
+  __int64 v47; // rdx
+  unsigned int v48; // edx
   __int64 k; // r8
-  __int64 v49; // rax
-  __int64 v50; // rcx
-  unsigned int v51; // edx
+  __int64 v50; // rax
+  __int64 v51; // rcx
+  unsigned int v52; // edx
   __int64 m; // r8
-  __int64 v53; // rax
-  __int64 v54; // rcx
-  __int64 *v55; // r11
-  unsigned int v56; // r9d
-  __int64 v57; // rbx
-  char v58; // r10
+  __int64 v54; // rax
+  __int64 v55; // rcx
+  __int64 *v56; // r11
+  unsigned int v57; // r9d
+  __int64 v58; // rbx
+  char v59; // r10
   __int64 GenericPerfEvent; // rax
-  __int64 *v60; // rcx
-  __int64 **v61; // rax
-  unsigned __int16 *v62; // rbx
+  __int64 *v61; // rcx
+  __int64 **v62; // rax
+  unsigned __int16 *v63; // rbx
   __int64 result; // rax
-  __int64 v64; // rbx
-  unsigned int v65; // ebx
-  unsigned int v66; // [rsp+30h] [rbp-58h]
-  unsigned __int64 *v67; // [rsp+38h] [rbp-50h]
-  char *v68; // [rsp+40h] [rbp-48h]
-  struct _KPRCB *v69; // [rsp+48h] [rbp-40h]
+  __int64 v65; // rbx
+  unsigned int v66; // ebx
+  unsigned int v67; // [rsp+30h] [rbp-58h]
+  unsigned __int64 *v68; // [rsp+38h] [rbp-50h]
+  char *v69; // [rsp+40h] [rbp-48h]
+  struct _KPRCB *v70; // [rsp+48h] [rbp-40h]
 
   Number = KeGetPcr()->Prcb.Number;
+  v1 = 0;
+  v69 = 0LL;
+  v2 = (unsigned int *)&Amd64EventSelectRegisters;
+  v3 = 0;
   v4 = 0;
-  v68 = 0LL;
-  v5 = (unsigned int *)&Amd64EventSelectRegisters;
-  v6 = 0;
-  v7 = 0;
-  v8 = 18LL;
+  v5 = 18LL;
   if ( !Number )
   {
     _RAX = 2147483649LL;
@@ -84,56 +86,56 @@ __int64 __fastcall Amd64InitializeProfilingEnhanced(__int64 a1, __int64 a2, __in
     if ( (_RCX & 0x800000) != 0 )
     {
       Amd64PerfFeatures |= 1u;
-      v14 = 6;
-      v15 = -1073675776;
-      v16 = 0LL;
-      a3 = 6LL;
+      v11 = 6;
+      v12 = -1073675776;
+      v13 = 0LL;
+      v14 = 6LL;
       do
       {
-        *(_DWORD *)((char *)&Amd64EventSelectRegisters + v16) = v15;
-        *(_DWORD *)((char *)&Amd64PerfCounterRegisters + v16) = v15 + 1;
-        v15 += 2;
-        v16 += 4LL;
-        --a3;
+        *(_DWORD *)((char *)&Amd64EventSelectRegisters + v13) = v12;
+        *(_DWORD *)((char *)&Amd64PerfCounterRegisters + v13) = v12 + 1;
+        v12 += 2;
+        v13 += 4LL;
+        --v14;
       }
-      while ( a3 );
+      while ( v14 );
     }
     else
     {
-      v14 = 4;
+      v11 = 4;
       Amd64PerfCounterRegisters = (__int128)_mm_load_si128((const __m128i *)&_xmm_c0010007c0010006c0010005c0010004);
       Amd64EventSelectRegisters = (__int128)_mm_load_si128((const __m128i *)&_xmm_c0010003c0010002c0010001c0010000);
     }
     if ( (_RCX & 0x1000000) != 0 && (_RCX & 0x400000) != 0 )
     {
-      v7 = 4;
+      v4 = 4;
       Amd64PerfFeatures |= 2u;
-      *(__int128 *)((char *)&Amd64PerfCounterRegisters + 4 * v14) = (__int128)_mm_load_si128((const __m128i *)&_xmm_c0010247c0010245c0010243c0010241);
-      *(__int128 *)((char *)&Amd64EventSelectRegisters + 4 * v14) = (__int128)_mm_load_si128((const __m128i *)&_xmm_c0010246c0010244c0010242c0010240);
+      *(__int128 *)((char *)&Amd64PerfCounterRegisters + 4 * v11) = (__int128)_mm_load_si128((const __m128i *)&_xmm_c0010247c0010245c0010243c0010241);
+      *(__int128 *)((char *)&Amd64EventSelectRegisters + 4 * v11) = (__int128)_mm_load_si128((const __m128i *)&_xmm_c0010246c0010244c0010242c0010240);
       qword_140F8FBD8 = (__int64)&Amd64DataFabricStatusHead;
       Amd64DataFabricStatusHead = (__int64)&Amd64DataFabricStatusHead;
     }
     if ( (_RCX & 0x10000000) != 0 && (_RCX & 0x400000) != 0 )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v18 = v14 + v7;
+      v16 = v11 + v4;
       Amd64PerfFeatures |= 4u;
-      v6 = 4;
+      v3 = 4;
       if ( CurrentPrcb->CpuType != 22 )
       {
-        v6 = 6;
+        v3 = 6;
       }
-      v19 = -1073675728;
-      a3 = v6;
+      v17 = -1073675728;
+      v18 = v3;
       do
       {
-        *((_DWORD *)&Amd64EventSelectRegisters + v18) = v19;
-        *((_DWORD *)&Amd64PerfCounterRegisters + v18) = v19 + 1;
-        v19 += 2;
-        v18 = (unsigned int)(v18 + 1);
-        --a3;
+        *((_DWORD *)&Amd64EventSelectRegisters + v16) = v17;
+        *((_DWORD *)&Amd64PerfCounterRegisters + v16) = v17 + 1;
+        v17 += 2;
+        v16 = (unsigned int)(v16 + 1);
+        --v18;
       }
-      while ( a3 );
+      while ( v18 );
       qword_140F8FC48 = (__int64)&Amd64CacheStatusHead;
       Amd64CacheStatusHead = (__int64)&Amd64CacheStatusHead;
     }
@@ -149,188 +151,188 @@ __int64 __fastcall Amd64InitializeProfilingEnhanced(__int64 a1, __int64 a2, __in
       }
     }
     HalpProfileIntervalLimits = (__int64)Amd64ProfileIntervalLimits;
-    MaximumRegisteredProcessorCount = HalpQueryMaximumRegisteredProcessorCount(_RCX, _RDX, a3, 6LL);
-    v66 = MaximumRegisteredProcessorCount;
-    v29 = KeGetCurrentPrcb();
-    v30 = 0;
-    v69 = v29;
-    v67 = &v29->HalReserved[2];
-    v31 = &v29->HalReserved[2];
-    while ( v30 < MaximumRegisteredProcessorCount )
+    MaximumRegisteredProcessorCount = HalpQueryMaximumRegisteredProcessorCount();
+    v67 = MaximumRegisteredProcessorCount;
+    v30 = KeGetCurrentPrcb();
+    v31 = 0;
+    v70 = v30;
+    v68 = &v30->HalReserved[2];
+    v32 = &v30->HalReserved[2];
+    while ( v31 < MaximumRegisteredProcessorCount )
     {
-      v31 = &v29->HalReserved[2];
-      v32 = 48 * v14;
-      v33 = v29->HalReserved[2] + 96LL * v30;
-      *(_DWORD *)v33 = 0;
-      *(_DWORD *)(v33 + 4) = v14;
-      *(_DWORD *)(v33 + 8) = v14 - 1;
-      Memory = (void *)HalpMmAllocateMemory(48 * v14);
-      *(_QWORD *)(v33 + 16) = Memory;
+      v32 = &v30->HalReserved[2];
+      v33 = 48 * v11;
+      v34 = v30->HalReserved[2] + 96LL * v31;
+      *(_DWORD *)v34 = 0;
+      *(_DWORD *)(v34 + 4) = v11;
+      *(_DWORD *)(v34 + 8) = v11 - 1;
+      Memory = (void *)HalpMmAllocateMemory(48 * v11);
+      *(_QWORD *)(v34 + 16) = Memory;
       if ( !Memory )
       {
         goto LABEL_34;
       }
-      memset_0(Memory, 0, v32);
-      *(_QWORD *)(v33 + 24) = 1LL;
-      *(_DWORD *)(v33 + 32) = 0;
-      *(_QWORD *)(v33 + 40) = 0LL;
-      *(_DWORD *)(v33 + 48) = 100;
-      *(_DWORD *)(v33 + 52) = v7;
-      if ( v7 )
+      memset_0(Memory, 0, v33);
+      *(_QWORD *)(v34 + 24) = 1LL;
+      *(_DWORD *)(v34 + 32) = 0;
+      *(_QWORD *)(v34 + 40) = 0LL;
+      *(_DWORD *)(v34 + 48) = 100;
+      *(_DWORD *)(v34 + 52) = v4;
+      if ( v4 )
       {
-        *(_DWORD *)(v33 + 56) = v7 - 1;
-        v32 = 48 * v7;
-        v35 = (void *)HalpMmAllocateMemory(48 * v7);
-        *(_QWORD *)(v33 + 64) = v35;
-        if ( !v35 )
+        *(_DWORD *)(v34 + 56) = v4 - 1;
+        v33 = 48 * v4;
+        v36 = (void *)HalpMmAllocateMemory(48 * v4);
+        *(_QWORD *)(v34 + 64) = v36;
+        if ( !v36 )
         {
           goto LABEL_34;
         }
-        memset_0(v35, 0, v32);
+        memset_0(v36, 0, v33);
       }
       else
       {
-        *(_DWORD *)(v33 + 56) = 0;
-        *(_QWORD *)(v33 + 64) = 0LL;
+        *(_DWORD *)(v34 + 56) = 0;
+        *(_QWORD *)(v34 + 64) = 0LL;
       }
-      *(_DWORD *)(v33 + 72) = 101;
-      *(_DWORD *)(v33 + 76) = v6;
-      if ( v6 )
+      *(_DWORD *)(v34 + 72) = 101;
+      *(_DWORD *)(v34 + 76) = v3;
+      if ( v3 )
       {
-        *(_DWORD *)(v33 + 80) = v6 - 1;
-        v32 = 48 * v6;
-        v36 = (void *)HalpMmAllocateMemory(48 * v6);
-        *(_QWORD *)(v33 + 88) = v36;
-        if ( !v36 )
+        *(_DWORD *)(v34 + 80) = v3 - 1;
+        v33 = 48 * v3;
+        v37 = (void *)HalpMmAllocateMemory(48 * v3);
+        *(_QWORD *)(v34 + 88) = v37;
+        if ( !v37 )
         {
 LABEL_34:
-          KeBugCheckEx(0x5Cu, 0x9002uLL, v32, (ULONG_PTR)"minkernel\\hals\\lib\\hwperfcnt\\pc\\amd64.c", 0xC5FuLL);
+          KeBugCheckEx(0x5Cu, 0x9002uLL, v33, (ULONG_PTR)"minkernel\\hals\\lib\\hwperfcnt\\pc\\amd64.c", 0xC5FuLL);
         }
-        memset_0(v36, 0, v32);
+        memset_0(v37, 0, v33);
       }
       else
       {
-        *(_DWORD *)(v33 + 80) = 0;
-        *(_QWORD *)(v33 + 88) = 0LL;
+        *(_DWORD *)(v34 + 80) = 0;
+        *(_QWORD *)(v34 + 88) = 0LL;
       }
-      v29 = v69;
-      ++v30;
-      MaximumRegisteredProcessorCount = v66;
+      v30 = v70;
+      ++v31;
+      MaximumRegisteredProcessorCount = v67;
     }
-    v37 = v67;
+    v38 = v68;
     for ( i = 0; i < MaximumRegisteredProcessorCount; ++i )
     {
-      v39 = *v31 + 96LL * i;
-      v40 = *(_QWORD *)(v39 + 16);
-      v41 = 24 * *(_DWORD *)(v39 + 4);
-      if ( v41 )
+      v40 = *v32 + 96LL * i;
+      v41 = *(_QWORD *)(v40 + 16);
+      v42 = 24 * *(_DWORD *)(v40 + 4);
+      if ( v42 )
       {
-        v42 = (char *)HalpMmAllocateMemory(v41);
-        v68 = v42;
-        v43 = v42;
-        if ( !v42 )
+        v43 = (char *)HalpMmAllocateMemory(v42);
+        v69 = v43;
+        v44 = v43;
+        if ( !v43 )
         {
-          KeBugCheckEx(0x5Cu, 0x9002uLL, v41, (ULONG_PTR)"minkernel\\hals\\lib\\hwperfcnt\\pc\\amd64.c", 0xCB7uLL);
+          KeBugCheckEx(0x5Cu, 0x9002uLL, v42, (ULONG_PTR)"minkernel\\hals\\lib\\hwperfcnt\\pc\\amd64.c", 0xCB7uLL);
         }
-        memset_0(v42, 0, v41);
-        v37 = v67;
+        memset_0(v43, 0, v42);
+        v38 = v68;
       }
       else
       {
-        v43 = v68;
+        v44 = v69;
       }
-      for ( j = 0; j < *(_DWORD *)(v39 + 4); *(_DWORD *)(v40 + 8 * v46 + 28) = 0 )
+      for ( j = 0; j < *(_DWORD *)(v40 + 4); *(_DWORD *)(v41 + 8 * v47 + 28) = 0 )
       {
-        v45 = j++;
-        v46 = 6 * v45;
-        *(_QWORD *)(v40 + 8 * v46 + 16) = &v43[24 * v45];
+        v46 = j++;
+        v47 = 6 * v46;
+        *(_QWORD *)(v41 + 8 * v47 + 16) = &v44[24 * v46];
       }
-      v47 = 0;
-      for ( k = *(_QWORD *)(v39 + 64); v47 < *(_DWORD *)(v39 + 52); *(_DWORD *)(k + 8 * v50 + 28) = 100 )
+      v48 = 0;
+      for ( k = *(_QWORD *)(v40 + 64); v48 < *(_DWORD *)(v40 + 52); *(_DWORD *)(k + 8 * v51 + 28) = 100 )
       {
-        v49 = v47++;
-        v50 = 6 * v49;
-        *(_QWORD *)(k + 8 * v50 + 16) = &DummyAmd64CounterStatus;
+        v50 = v48++;
+        v51 = 6 * v50;
+        *(_QWORD *)(k + 8 * v51 + 16) = &DummyAmd64CounterStatus;
       }
-      v51 = 0;
-      for ( m = *(_QWORD *)(v39 + 88); v51 < *(_DWORD *)(v39 + 76); *(_DWORD *)(m + 8 * v54 + 28) = 101 )
+      v52 = 0;
+      for ( m = *(_QWORD *)(v40 + 88); v52 < *(_DWORD *)(v40 + 76); *(_DWORD *)(m + 8 * v55 + 28) = 101 )
       {
-        v53 = v51++;
-        v54 = 6 * v53;
-        *(_QWORD *)(m + 8 * v54 + 16) = &DummyAmd64CounterStatus;
+        v54 = v52++;
+        v55 = 6 * v54;
+        *(_QWORD *)(m + 8 * v55 + 16) = &DummyAmd64CounterStatus;
       }
-      MaximumRegisteredProcessorCount = v66;
-      v31 = v37;
+      MaximumRegisteredProcessorCount = v67;
+      v32 = v38;
     }
-    v55 = &HalpProfileSourceDescriptorListHead;
+    v56 = &HalpProfileSourceDescriptorListHead;
     HalpProfileSourceDescriptorListLock = 0LL;
     qword_140FC2F88 = (__int64)&HalpProfileSourceDescriptorListHead;
     HalpProfileSourceDescriptorListHead = (__int64)&HalpProfileSourceDescriptorListHead;
-    v56 = 0;
-    v8 = 18LL;
+    v57 = 0;
+    v5 = 18LL;
     do
     {
-      v57 = 320LL * v56;
-      v58 = byte_140E0556D[v57];
-      if ( v58 && *(_DWORD *)((char *)&Amd64ProfileSourceDescriptorTable + v57) == 32 && (Amd64PerfFeatures & 8) != 0 )
+      v58 = 320LL * v57;
+      v59 = byte_140E0556D[v58];
+      if ( v59 && *(_DWORD *)((char *)&Amd64ProfileSourceDescriptorTable + v58) == 32 && (Amd64PerfFeatures & 8) != 0 )
       {
-        v58 = 0;
-        byte_140E0556D[v57] = 0;
+        v59 = 0;
+        byte_140E0556D[v58] = 0;
       }
-      if ( !*(_QWORD *)((char *)&unk_140E05680 + v57) )
+      if ( !*(_QWORD *)((char *)&unk_140E05680 + v58) )
       {
-        GenericPerfEvent = Amd64GetGenericPerfEvent(*(_DWORD *)((char *)&Amd64ProfileSourceDescriptorTable + v57));
+        GenericPerfEvent = Amd64GetGenericPerfEvent(*(_DWORD *)((char *)&Amd64ProfileSourceDescriptorTable + v58));
         if ( GenericPerfEvent )
         {
-          *(_QWORD *)((char *)&unk_140E05680 + v57) = GenericPerfEvent;
+          *(_QWORD *)((char *)&unk_140E05680 + v58) = GenericPerfEvent;
         }
       }
-      if ( !v58 )
+      if ( !v59 )
       {
-        v60 = (__int64 *)qword_140FC2F88;
-        v61 = (__int64 **)((char *)&unk_140E05558 + v57);
-        if ( *(__int64 **)qword_140FC2F88 != v55 )
+        v61 = (__int64 *)qword_140FC2F88;
+        v62 = (__int64 **)((char *)&unk_140E05558 + v58);
+        if ( *(__int64 **)qword_140FC2F88 != v56 )
         {
           __fastfail(3u);
         }
         ++HalpProfileSourceDescriptorCount;
-        *v61 = v55;
-        v61[1] = v60;
-        *v60 = (__int64)v61;
-        qword_140FC2F88 = (__int64)&unk_140E05558 + v57;
+        *v62 = v56;
+        v62[1] = v61;
+        *v61 = (__int64)v62;
+        qword_140FC2F88 = (__int64)&unk_140E05558 + v58;
       }
-      ++v56;
+      ++v57;
     }
-    while ( v56 < 0x12 );
+    while ( v57 < 0x12 );
     Number = 0;
-    v5 = (unsigned int *)&Amd64EventSelectRegisters;
+    v2 = (unsigned int *)&Amd64EventSelectRegisters;
   }
   if ( (Amd64PerfFeatures & 8) != 0 )
   {
     __writemsr(0xC0010015, __readmsr(0xC0010015) | 0x40000000);
   }
-  v62 = (unsigned __int16 *)&unk_140E05570;
+  v63 = (unsigned __int16 *)&unk_140E05570;
   do
   {
-    KeAddProcessorAffinityEx(v62, Number);
-    v62 += 160;
-    --v8;
+    KeAddProcessorAffinityEx(v63, Number);
+    v63 += 160;
+    --v5;
   }
-  while ( v8 );
+  while ( v5 );
   result = KiProcessorBlock[Number];
-  v64 = *(_QWORD *)(result + 88);
-  if ( v64 )
+  v65 = *(_QWORD *)(result + 88);
+  if ( v65 )
   {
-    v65 = *(_DWORD *)(v64 + 4);
-    if ( v65 )
+    v66 = *(_DWORD *)(v65 + 4);
+    if ( v66 )
     {
       do
       {
-        __writemsr(*v5, 0LL);
-        result = Amd64FreeCounter(v4++, 0);
-        ++v5;
+        __writemsr(*v2, 0LL);
+        result = Amd64FreeCounter(v1++, 0);
+        ++v2;
       }
-      while ( v4 < v65 );
+      while ( v1 < v66 );
     }
   }
   return result;

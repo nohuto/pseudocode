@@ -85,6 +85,6 @@ LONG_PTR __fastcall PspTeardownPartition(_QWORD *Object, __int64 a2, __int64 a3,
     ObfDereferenceObject(v12);
     ObCloseHandle(v13, 0);
   }
-  PsDereferencePartition(v11, 1632662352LL);
+  PsDereferencePartition(v11);
   return ObfDereferenceObjectWithTag(Object, 'draH');
 }

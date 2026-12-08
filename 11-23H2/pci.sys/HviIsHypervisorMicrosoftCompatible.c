@@ -7,9 +7,9 @@
  *     HviIsAnyHypervisorPresent
  */
 
-bool __fastcall HviIsHypervisorMicrosoftCompatible(__int64 a1)
+bool HviIsHypervisorMicrosoftCompatible()
 {
-  if ( HviIsAnyHypervisorPresent(a1) )
+  if ( HviIsAnyHypervisorPresent() )
   {
     _RAX = 1073741825LL;
     __asm { cpuid }

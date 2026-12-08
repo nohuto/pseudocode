@@ -53,40 +53,38 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
   int v5; // eax
   __int64 v6; // rcx
   _QWORD *v7; // rax
-  _QWORD *v8; // rax
-  __int64 v9; // rcx
-  unsigned int v10; // r12d
-  struct IShellItem **v11; // r15
-  __int64 (__fastcall *v12)(__int64, _QWORD, __int64); // rbx
-  int v13; // eax
-  __int64 v14; // rcx
-  _QWORD *v15; // rax
-  _DWORD *v16; // rbx
-  int v17; // eax
-  __int64 v18; // rcx
-  _QWORD *v19; // rax
-  _WORD **v20; // r13
+  __int64 v8; // rcx
+  unsigned int v9; // r12d
+  struct IShellItem **v10; // r15
+  __int64 (__fastcall *v11)(__int64, _QWORD, __int64); // rbx
+  int v12; // eax
+  __int64 v13; // rcx
+  _QWORD *v14; // rax
+  _DWORD *v15; // rbx
+  int v16; // eax
+  __int64 v17; // rcx
+  _QWORD *v18; // rax
+  _WORD **v19; // r13
   HRESULT (__stdcall *GetDisplayName)(IShellItem *, SIGDN, LPWSTR *); // rdi
-  int v22; // eax
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // r9
-  __int64 v26; // rdx
-  unsigned __int64 v27; // rdx
-  __int64 v28; // rax
-  __int64 v29; // rax
-  __int64 v30; // rdx
-  struct winrt::impl::hstring_header **v31; // rax
-  char *v32; // rax
-  __int64 v33; // r13
-  __int64 v34; // rdx
-  struct winrt::impl::hstring_header **v35; // rdx
-  _QWORD *v36; // rax
-  __int64 *v37; // rax
-  int v38; // [rsp+20h] [rbp-F8h]
+  int v21; // eax
+  __int64 v22; // rdx
+  __int64 v23; // r8
+  __int64 v24; // r9
+  unsigned __int64 v25; // rdx
+  __int64 v26; // rax
+  __int64 v27; // rax
+  __int64 v28; // rdx
+  struct winrt::impl::hstring_header **v29; // rax
+  char *v30; // rax
+  __int64 v31; // r13
+  __int64 v32; // rdx
+  struct winrt::impl::hstring_header **v33; // rdx
+  _QWORD *v34; // rax
+  __int64 *v35; // rax
+  int v36; // [rsp+20h] [rbp-F8h]
   __int64 last_of; // [rsp+48h] [rbp-D0h]
-  struct IShellItem *v40; // [rsp+58h] [rbp-C0h]
-  __int64 v41; // [rsp+70h] [rbp-A8h]
+  struct IShellItem *v38; // [rsp+58h] [rbp-C0h]
+  __int64 v39; // [rsp+70h] [rbp-A8h]
   wil::details::in1diag3 *retaddr; // [rsp+118h] [rbp+0h]
 
   switch ( *(_WORD *)(a1 + 8) )
@@ -110,7 +108,7 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
           116LL,
           (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DragTrayShellHostHandler.cpp",
           (const char *)(unsigned int)v3,
-          v38);
+          v36);
       }
       v4 = (_DWORD *)(a1 + 24);
       *(_DWORD *)(a1 + 24) = 0;
@@ -122,7 +120,7 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
           118LL,
           (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DragTrayShellHostHandler.cpp",
           (const char *)(unsigned int)v5,
-          v38);
+          v36);
       }
       if ( !*v4 || *v4 > 0x10u )
       {
@@ -149,26 +147,25 @@ void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1(__i
       *(_QWORD *)(a1 + 64) = *v2;
       wil::com_agile_query<IShellItemArray *>((IAgileReference **)(a1 + 72), (IUnknown **)(a1 + 64));
       *(_BYTE *)(a1 + 80) = 0;
-      v8 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation__N_Foundation_Windows_winrt__PEAVDragTrayShellHostHandler__PEAUIDataObject___experimental_std__U__IAsyncOperation__N_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
-             a1 - 112,
-             (_QWORD *)(a1 + 88),
-             a1 + 80);
-      *(_QWORD *)(a1 + 480) = v8;
-      if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready((__int64)v8) )
+      *(_QWORD *)(a1 + 480) = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation__N_Foundation_Windows_winrt__PEAVDragTrayShellHostHandler__PEAUIDataObject___experimental_std__U__IAsyncOperation__N_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
+                                a1 - 112,
+                                (_QWORD *)(a1 + 88),
+                                a1 + 80);
+      if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
       {
         *(_WORD *)(a1 + 8) = 4;
         ___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__UMicrosoftGraphRecentItemsManagerExtension_Internal_Windows_2__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__UMicrosoftGraphRecentItemsManagerExtension_Internal_Windows_2__experimental_std___experimental_std___Z(
-          v9,
+          v8,
           (void *)a1);
         return;
       }
 LABEL_17:
-      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(*(_QWORD *)(a1 + 480));
+      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
       tip::tip_test<_tip_DragTrayShellHostHandlerTest>::watch_errors((_QWORD *)(*(_QWORD *)(a1 + 497) + 80LL), a1 + 96);
       wil::com_ptr_t<IAgileReference,wil::err_exception_policy>::query<IShellItemArray>(
         (__int64 *)(a1 + 72),
         (_QWORD *)(a1 + 160));
-      v10 = 0;
+      v9 = 0;
       break;
     case 4:
       goto LABEL_17;
@@ -184,30 +181,30 @@ LABEL_17:
       __debugbreak();
       return;
   }
-  while ( v10 < *(_DWORD *)(a1 + 24) )
+  while ( v9 < *(_DWORD *)(a1 + 24) )
   {
-    v11 = (struct IShellItem **)(a1 + 168);
+    v10 = (struct IShellItem **)(a1 + 168);
     *(_QWORD *)(a1 + 168) = 0LL;
-    v41 = *(_QWORD *)(a1 + 160);
-    v12 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64))(*(_QWORD *)v41 + 64LL);
+    v39 = *(_QWORD *)(a1 + 160);
+    v11 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64))(*(_QWORD *)v39 + 64LL);
     winrt::com_ptr<IShellItem>::release_ref((__int64 *)(a1 + 168));
-    v13 = v12(v41, v10, a1 + 168);
-    if ( v13 < 0 )
+    v12 = v11(v39, v9, a1 + 168);
+    if ( v12 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         145LL,
         (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DragTrayShellHostHandler.cpp",
-        (const char *)(unsigned int)v13,
-        v10);
+        (const char *)(unsigned int)v12,
+        v9);
     }
-    if ( IShellItem_ArePlaceholderFlagsSet(*v11, PS_CLOUDFILE_PLACEHOLDER) )
+    if ( IShellItem_ArePlaceholderFlagsSet(*v10, PS_CLOUDFILE_PLACEHOLDER) )
     {
-      v14 = *(_QWORD *)(a1 + 497);
-      if ( (*(_DWORD *)(v14 + 16) & 4) == 0 )
+      v13 = *(_QWORD *)(a1 + 497);
+      if ( (*(_DWORD *)(v13 + 16) & 4) == 0 )
       {
-        v15 = tip::tip_test<_tip_DragTrayShellHostHandlerTest>::operator->((_QWORD *)(v14 + 80), (_QWORD *)(a1 + 176));
-        *(_BYTE *)(tip::test_data_control<_tip_DragTrayShellHostHandlerTest>::operator->(v15) + 9) = 1;
+        v14 = tip::tip_test<_tip_DragTrayShellHostHandlerTest>::operator->((_QWORD *)(v13 + 80), (_QWORD *)(a1 + 176));
+        *(_BYTE *)(tip::test_data_control<_tip_DragTrayShellHostHandlerTest>::operator->(v14) + 9) = 1;
         tip::test_data_control<_tip_PaintWallpaperTest>::~test_data_control<_tip_PaintWallpaperTest>((__int64 *)(a1 + 176));
         *(_BYTE *)(a1 - 16) = 0;
         winrt::com_ptr<IShellItem>::release_ref((__int64 *)(a1 + 168));
@@ -221,28 +218,28 @@ LABEL_17:
         goto LABEL_50;
       }
     }
-    v16 = (_DWORD *)(a1 + 192);
+    v15 = (_DWORD *)(a1 + 192);
     *(_DWORD *)(a1 + 192) = 0;
-    v17 = ((__int64 (__fastcall *)(struct IShellItem *, __int64, __int64))(*v11)->lpVtbl->GetAttributes)(
-            *v11,
+    v16 = ((__int64 (__fastcall *)(struct IShellItem *, __int64, __int64))(*v10)->lpVtbl->GetAttributes)(
+            *v10,
             1610612736LL,
             a1 + 192);
-    if ( v17 < 0 )
+    if ( v16 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         157LL,
         (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DragTrayShellHostHandler.cpp",
-        (const char *)(unsigned int)v17,
-        v10);
+        (const char *)(unsigned int)v16,
+        v9);
     }
-    if ( (*v16 & 0x20000000) != 0 )
+    if ( (*v15 & 0x20000000) != 0 )
     {
-      v18 = *(_QWORD *)(a1 + 497);
-      if ( (*(_DWORD *)(v18 + 16) & 2) == 0 )
+      v17 = *(_QWORD *)(a1 + 497);
+      if ( (*(_DWORD *)(v17 + 16) & 2) == 0 )
       {
-        v19 = tip::tip_test<_tip_DragTrayShellHostHandlerTest>::operator->((_QWORD *)(v18 + 80), (_QWORD *)(a1 + 200));
-        *(_BYTE *)(tip::test_data_control<_tip_DragTrayShellHostHandlerTest>::operator->(v19) + 10) = 1;
+        v18 = tip::tip_test<_tip_DragTrayShellHostHandlerTest>::operator->((_QWORD *)(v17 + 80), (_QWORD *)(a1 + 200));
+        *(_BYTE *)(tip::test_data_control<_tip_DragTrayShellHostHandlerTest>::operator->(v18) + 10) = 1;
         tip::test_data_control<_tip_PaintWallpaperTest>::~test_data_control<_tip_PaintWallpaperTest>((__int64 *)(a1 + 200));
         *(_BYTE *)(a1 - 16) = 0;
         winrt::com_ptr<IShellItem>::release_ref((__int64 *)(a1 + 168));
@@ -256,7 +253,7 @@ LABEL_17:
         goto LABEL_50;
       }
     }
-    else if ( (*v16 & 0x40000000) == 0 )
+    else if ( (*v15 & 0x40000000) == 0 )
     {
       *(_BYTE *)(a1 - 16) = 0;
       winrt::com_ptr<IShellItem>::release_ref((__int64 *)(a1 + 168));
@@ -269,41 +266,41 @@ LABEL_17:
       }
       goto LABEL_50;
     }
-    v20 = (_WORD **)(a1 + 216);
+    v19 = (_WORD **)(a1 + 216);
     *(_QWORD *)(a1 + 216) = 0LL;
     *(_QWORD *)(a1 + 224) = 0LL;
     *(_QWORD *)(a1 + 232) = 0LL;
-    v40 = *v11;
-    GetDisplayName = (*v11)->lpVtbl->GetDisplayName;
+    v38 = *v10;
+    GetDisplayName = (*v10)->lpVtbl->GetDisplayName;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(a1 + 216);
     *(_QWORD *)(a1 + 224) = -1LL;
     *(_QWORD *)(a1 + 232) = -1LL;
-    v22 = ((__int64 (__fastcall *)(struct IShellItem *, __int64, __int64))GetDisplayName)(v40, 2147844096LL, a1 + 216);
-    if ( v22 < 0 )
+    v21 = ((__int64 (__fastcall *)(struct IShellItem *, __int64, __int64))GetDisplayName)(v38, 2147844096LL, a1 + 216);
+    if ( v21 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         172LL,
         (__int64)"shell\\SrcPkg\\FileExplorer\\DefView\\src\\DragTrayShellHostHandler.cpp",
-        (const char *)(unsigned int)v22,
-        v10);
+        (const char *)(unsigned int)v21,
+        v9);
     }
-    std::wstring::wstring((_QWORD *)(a1 + 240), *v20);
-    last_of = std::wstring::find_last_of((__int64 **)(a1 + 240), v23, v24, v25);
-    std::wstring::wstring((_QWORD *)(a1 + 272), last_of);
-    std::wstring::wstring((_QWORD *)(a1 + 304), v26);
-    if ( v27 != -1LL )
+    std::wstring::wstring((_QWORD *)(a1 + 240), *v19);
+    last_of = std::wstring::find_last_of((__int64 **)(a1 + 240), v22, v23, v24);
+    std::wstring::wstring((_QWORD *)(a1 + 272));
+    std::wstring::wstring((_QWORD *)(a1 + 304));
+    if ( v25 != -1LL )
     {
-      v28 = std::wstring::substr((_QWORD *)(a1 + 240), a1 + 336, 0LL, v27);
-      std::wstring::operator=((_OWORD *)(a1 + 272), v28);
+      v26 = std::wstring::substr((_QWORD *)(a1 + 240), a1 + 336, 0LL, v25);
+      std::wstring::operator=((_OWORD *)(a1 + 272), v26);
       std::wstring::_Tidy_deallocate(a1 + 336);
-      v29 = std::wstring::substr((_QWORD *)(a1 + 240), a1 + 368, last_of + 1, 0xFFFFFFFFFFFFFFFFuLL);
-      std::wstring::operator=((_OWORD *)(a1 + 304), v29);
+      v27 = std::wstring::substr((_QWORD *)(a1 + 240), a1 + 368, last_of + 1, 0xFFFFFFFFFFFFFFFFuLL);
+      std::wstring::operator=((_OWORD *)(a1 + 304), v27);
       std::wstring::_Tidy_deallocate(a1 + 368);
-      if ( v10 )
+      if ( v9 )
       {
-        v32 = (char *)winrt::hstring::c_str((winrt::hstring *)(*(_QWORD *)(a1 + 497) + 40LL));
-        if ( std::operator!=<unsigned short>(v32, (char *)(a1 + 272)) )
+        v30 = (char *)winrt::hstring::c_str((winrt::hstring *)(*(_QWORD *)(a1 + 497) + 40LL));
+        if ( std::operator!=<unsigned short>(v30, (char *)(a1 + 272)) )
         {
           *(_BYTE *)(a1 - 16) = 0;
           std::wstring::_Tidy_deallocate(a1 + 304);
@@ -324,30 +321,30 @@ LABEL_17:
       else
       {
         std::wstring::operator std::basic_string_view<unsigned short>((_QWORD *)(a1 + 272), (_QWORD *)(a1 + 408));
-        v31 = winrt::hstring::hstring((struct winrt::impl::hstring_header **)(a1 + 400), v30);
+        v29 = winrt::hstring::hstring((struct winrt::impl::hstring_header **)(a1 + 400), v28);
         winrt::handle_type<winrt::impl::hstring_traits>::operator=(
           (volatile signed __int32 **)(*(_QWORD *)(a1 + 497) + 40LL),
-          (volatile signed __int32 **)v31);
+          (volatile signed __int32 **)v29);
         winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)(a1 + 400));
       }
-      v33 = *(_QWORD *)(a1 + 497);
+      v31 = *(_QWORD *)(a1 + 497);
       std::wstring::operator std::basic_string_view<unsigned short>((_QWORD *)(a1 + 304), (_QWORD *)(a1 + 432));
-      v35 = winrt::hstring::hstring((struct winrt::impl::hstring_header **)(a1 + 424), v34);
-      std::vector<winrt::hstring>::push_back((volatile signed __int32 ***)(v33 + 48), (volatile signed __int32 **)v35);
+      v33 = winrt::hstring::hstring((struct winrt::impl::hstring_header **)(a1 + 424), v32);
+      std::vector<winrt::hstring>::push_back((volatile signed __int32 ***)(v31 + 48), (volatile signed __int32 **)v33);
       winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)(a1 + 424));
-      v20 = (_WORD **)(a1 + 216);
+      v19 = (_WORD **)(a1 + 216);
     }
     std::wstring::_Tidy_deallocate(a1 + 304);
     std::wstring::_Tidy_deallocate(a1 + 272);
     std::wstring::_Tidy_deallocate(a1 + 240);
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v20);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v19);
     winrt::com_ptr<IShellItem>::release_ref((__int64 *)(a1 + 168));
-    ++v10;
+    ++v9;
   }
-  v36 = tip::tip_test<_tip_DragTrayShellHostHandlerTest>::operator->(
+  v34 = tip::tip_test<_tip_DragTrayShellHostHandlerTest>::operator->(
           (_QWORD *)(*(_QWORD *)(a1 + 497) + 80LL),
           (_QWORD *)(a1 + 448));
-  *(_BYTE *)(tip::test_data_control<_tip_DragTrayShellHostHandlerTest>::operator->(v36) + 12) = 1;
+  *(_BYTE *)(tip::test_data_control<_tip_DragTrayShellHostHandlerTest>::operator->(v34) + 12) = 1;
   tip::test_data_control<_tip_PaintWallpaperTest>::~test_data_control<_tip_PaintWallpaperTest>((__int64 *)(a1 + 448));
   *(_BYTE *)(a1 - 16) = 1;
   ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)(a1 + 160));
@@ -360,12 +357,12 @@ LABEL_17:
 LABEL_50:
   ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)(a1 + 16));
 LABEL_51:
-  v37 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend(
+  v35 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend(
           a1 - 112,
           (_QWORD *)(a1 + 472));
-  *(_QWORD *)(a1 + 464) = v37;
+  *(_QWORD *)(a1 + 464) = v35;
   *(_WORD *)(a1 + 8) = 0;
-  if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(v37) )
+  if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(v35) )
   {
 LABEL_52:
     winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::~promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>(a1 - 112);

@@ -22,7 +22,7 @@ __int64 __fastcall KiTpIsExcludedKernelTracepointLocation(__int64 a1)
   v1 = 0;
   if ( !KiTpExcludedRangeBitMap.Buffer )
   {
-    v3 = KeAbPreAcquire((__int64)&KiTpStateLock, 0LL, 0LL);
+    v3 = KeAbPreAcquire((__int64)&KiTpStateLock, 0LL);
     v4 = _interlockedbittestandset64((volatile signed __int32 *)&KiTpStateLock, 0LL);
     v5 = v3;
     if ( v4 )

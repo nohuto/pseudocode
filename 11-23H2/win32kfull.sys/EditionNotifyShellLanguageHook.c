@@ -22,7 +22,7 @@ _QWORD *__fastcall EditionNotifyShellLanguageHook(__int64 a1, unsigned int *a2, 
                     (unsigned int)(*(_DWORD *)(a1 + 688) | *(_DWORD *)(*result + 16LL)),
                     a3)
                 + 13936) = a2;
-      return (_QWORD *)xxxCallHook(8LL, 0LL, a2, 10);
+      return (_QWORD *)xxxCallHook(8, 0LL, a2, 10);
     }
   }
   return result;

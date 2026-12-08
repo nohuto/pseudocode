@@ -22,8 +22,7 @@ void __fastcall IppDeleteNeighbor(char *P, char a2)
   char **v7; // rdx
   PVOID *v8; // rcx
   __int64 v9; // r9
-  __int64 v10; // r8
-  char v11; // al
+  char v10; // al
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   v2 = *((_QWORD *)P + 1);
@@ -61,8 +60,8 @@ void __fastcall IppDeleteNeighbor(char *P, char a2)
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
   }
   IppNotifyNeighborChange((__int64)P, 2, 0LL, 1);
-  v11 = P[81];
-  if ( (v11 & 1) == 0 && (v11 & 8) != 0 && (IppReferenceNeighborRaw((__int64)P, 1uLL, v10) & 0xFFFFFFFFFFFFFFFEuLL) == 2 )
+  v10 = P[81];
+  if ( (v10 & 1) == 0 && (v10 & 8) != 0 && (IppReferenceNeighborRaw((__int64)P, 1uLL) & 0xFFFFFFFFFFFFFFFEuLL) == 2 )
   {
     _InterlockedDecrement((volatile signed __int32 *)(*((_QWORD *)P + 1) + 316LL));
     _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(*((_QWORD *)P + 1) + 344LL) + 88LL));

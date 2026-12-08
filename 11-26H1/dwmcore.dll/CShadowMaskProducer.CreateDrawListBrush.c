@@ -42,7 +42,7 @@ __int64 __fastcall CShadowMaskProducer::CreateDrawListBrush(CShadowMaskProducer 
   v6 = (__int64 *)CDrawListBitmap::CDrawListBitmap((CDrawListBitmap *)v17, this);
   v10 = SamplerMode::k_ClampClampLinear;
   v11 = 1;
-  v7 = CSurfaceDrawListBrush::CreateWithContentRect(v6, (__int64)&v10, (float *)&v16, (__int64)&v14);
+  v7 = CSurfaceDrawListBrush::CreateWithContentRect(v6, &v10, (float *)&v16, (__int64)&v14);
   CDrawListBitmap::~CDrawListBitmap((CDrawListBitmap *)v17);
   wil::details::out_param_t<std::unique_ptr<CSurfaceDrawListBrush>>::~out_param_t<std::unique_ptr<CSurfaceDrawListBrush>>((__int64)&v13);
   if ( v7 >= 0 )

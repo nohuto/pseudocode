@@ -21,7 +21,7 @@ void ScaleFactorCache::ScheduleScaleFactorUpdate(void)
   v0 = (HANDLE *)operator new(16LL, (const struct std::nothrow_t *)&std::nothrow);
   if ( v0 )
   {
-    v1 = (ScaleFactorInfo *)operator new(0x180uLL, 0x20uLL, (__int64)&std::nothrow);
+    v1 = (ScaleFactorInfo *)operator new(0x180uLL, 0x20uLL);
     v3 = v1;
     if ( v1 )
     {

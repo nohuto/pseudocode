@@ -29,7 +29,7 @@ __int64 __fastcall PopScreenOff(int a1)
   v2 = v7;
   LODWORD(v8) = 0;
   HIDWORD(v8) = a1;
-  PopControlMonitor((unsigned int *)&v8, v7);
+  PopControlMonitor((unsigned __int64)&v8, v7);
   v7 = v2;
   v5 = 0LL;
   DWORD2(v5) = 1;

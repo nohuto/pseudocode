@@ -30,25 +30,21 @@ void __fastcall MiReplenishUltraPageTables(unsigned int a1)
   int v11; // edx
   bool v12; // zf
   __int64 UltraPage; // rax
-  __int64 v14; // r8
-  __int64 v15; // r9
-  _QWORD *v16; // r14
-  _QWORD *v17; // rax
+  _QWORD *v14; // r14
+  _QWORD *v15; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r9
-  int v20; // eax
+  int v18; // eax
   _DWORD *SchedulerAssist; // r8
-  __int64 v22; // r8
-  __int64 v23; // r9
-  struct _KPRCB *v24; // r9
+  struct _KPRCB *v20; // r9
   __int64 CachedResidentAvailable; // rdx
-  signed __int32 v26; // eax
-  signed __int32 v27; // eax
-  _OWORD v28[3]; // [rsp+20h] [rbp-38h] BYREF
+  signed __int32 v22; // eax
+  signed __int32 v23; // eax
+  _OWORD v24[3]; // [rsp+20h] [rbp-38h] BYREF
 
   v1 = a1;
-  v28[0] = 0LL;
-  MiInitializePageColorBase(0LL, a1 + 1, (__int64)v28);
+  v24[0] = 0LL;
+  MiInitializePageColorBase(0LL, a1 + 1, (__int64)v24);
   v2 = *(_QWORD *)(qword_140C65B60 + 376 * v1 + 368);
   v3 = v2 + 520;
   if ( *(_QWORD *)(v2 + 536) >= 0x100uLL )
@@ -71,10 +67,10 @@ LABEL_16:
         && CurrentIrql >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        v20 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v5 + 1));
+        v18 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v5 + 1));
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v12 = (v20 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v20;
+        v12 = (v18 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v18;
         if ( v12 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
@@ -105,45 +101,45 @@ LABEL_16:
       }
     }
     __writecr8(v5);
-    if ( (int)MiAcquireNonPagedResources(&MiSystemPartition, 1uLL, 0LL, 0LL) < 0 )
+    if ( (int)MiAcquireNonPagedResources(&MiSystemPartition, 1uLL, 0LL, 0) < 0 )
     {
       return;
     }
-    UltraPage = MiGetUltraPage((__int64)v28, 1);
+    UltraPage = MiGetUltraPage((__int64)v24, 1);
     if ( UltraPage == -1 )
     {
       break;
     }
-    v16 = (_QWORD *)(48 * UltraPage - 0x220000000000LL);
+    v14 = (_QWORD *)(48 * UltraPage - 0x220000000000LL);
     if ( *((_DWORD *)MiSearchNumaNodeTable(0xAAAAAAAAAAAAAAABuLL * ((48 * UltraPage) >> 4)) + 2) != (_DWORD)v1 )
     {
-      MiReleaseFreshPage((__int64)v16);
-      MiReturnCommit((__int64)&MiSystemPartition, 1uLL, v22, v23);
-      v24 = KeGetCurrentPrcb();
-      CachedResidentAvailable = (int)v24->CachedResidentAvailable;
+      MiReleaseFreshPage((__int64)v14);
+      MiReturnCommit((__int64)&MiSystemPartition, 1uLL);
+      v20 = KeGetCurrentPrcb();
+      CachedResidentAvailable = (int)v20->CachedResidentAvailable;
       if ( (_DWORD)CachedResidentAvailable != -1 )
       {
         if ( (unsigned __int64)(CachedResidentAvailable + 1) <= 0x100 )
         {
           do
           {
-            v26 = _InterlockedCompareExchange(
-                    (volatile signed __int32 *)&v24->CachedResidentAvailable,
+            v22 = _InterlockedCompareExchange(
+                    (volatile signed __int32 *)&v20->CachedResidentAvailable,
                     CachedResidentAvailable + 1,
                     CachedResidentAvailable);
-            v12 = (_DWORD)CachedResidentAvailable == v26;
-            LODWORD(CachedResidentAvailable) = v26;
+            v12 = (_DWORD)CachedResidentAvailable == v22;
+            LODWORD(CachedResidentAvailable) = v22;
             if ( v12 )
             {
               return;
             }
           }
-          while ( v26 != -1 && (unsigned __int64)(v26 + 1LL) <= 0x100 );
+          while ( v22 != -1 && (unsigned __int64)(v22 + 1LL) <= 0x100 );
         }
 LABEL_37:
         if ( (int)CachedResidentAvailable > 192
           && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
-                                                  (volatile signed __int32 *)&v24->CachedResidentAvailable,
+                                                  (volatile signed __int32 *)&v20->CachedResidentAvailable,
                                                   192,
                                                   CachedResidentAvailable) )
         {
@@ -159,15 +155,15 @@ LABEL_41:
       return;
     }
     ExAcquireSpinLockExclusive(v4);
-    v17 = *(_QWORD **)(v3 + 8);
-    if ( *v17 != v3 )
+    v15 = *(_QWORD **)(v3 + 8);
+    if ( *v15 != v3 )
     {
       __fastfail(3u);
     }
-    *v16 = v3;
-    v16[1] = v17;
-    *v17 = v16;
-    *(_QWORD *)(v3 + 8) = v16;
+    *v14 = v3;
+    v14[1] = v15;
+    *v15 = v14;
+    *(_QWORD *)(v3 + 8) = v14;
     ++*(_QWORD *)(v3 + 16);
     v7 = v5 + 1;
     if ( *(_QWORD *)(v3 + 16) >= 0x100uLL )
@@ -175,9 +171,9 @@ LABEL_41:
       goto LABEL_16;
     }
   }
-  MiReturnCommit((__int64)&MiSystemPartition, 1uLL, v14, v15);
-  v24 = KeGetCurrentPrcb();
-  CachedResidentAvailable = (int)v24->CachedResidentAvailable;
+  MiReturnCommit((__int64)&MiSystemPartition, 1uLL);
+  v20 = KeGetCurrentPrcb();
+  CachedResidentAvailable = (int)v20->CachedResidentAvailable;
   if ( (_DWORD)CachedResidentAvailable == -1 )
   {
     goto LABEL_41;
@@ -188,17 +184,17 @@ LABEL_41:
   }
   while ( 1 )
   {
-    v27 = _InterlockedCompareExchange(
-            (volatile signed __int32 *)&v24->CachedResidentAvailable,
+    v23 = _InterlockedCompareExchange(
+            (volatile signed __int32 *)&v20->CachedResidentAvailable,
             CachedResidentAvailable + 1,
             CachedResidentAvailable);
-    v12 = (_DWORD)CachedResidentAvailable == v27;
-    LODWORD(CachedResidentAvailable) = v27;
+    v12 = (_DWORD)CachedResidentAvailable == v23;
+    LODWORD(CachedResidentAvailable) = v23;
     if ( v12 )
     {
       break;
     }
-    if ( v27 == -1 || (unsigned __int64)(v27 + 1LL) > 0x100 )
+    if ( v23 == -1 || (unsigned __int64)(v23 + 1LL) > 0x100 )
     {
       goto LABEL_37;
     }

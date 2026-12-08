@@ -178,12 +178,7 @@ __int64 __fastcall MiAllocateChildVads(ULONG_PTR BugCheckParameter1, _QWORD *a2)
         KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v24);
         v4 = 1;
       }
-      inserted = MiCreateWriteWatchView(
-                   BugCheckParameter1,
-                   (__int64)v16,
-                   (*((unsigned int *)v16 + 7) | ((unsigned __int64)*((unsigned __int8 *)v16 + 33) << 32))
-                 - (*((unsigned int *)v16 + 6) | ((unsigned __int64)*((unsigned __int8 *)v16 + 32) << 32))
-                 + 1);
+      inserted = MiCreateWriteWatchView(BugCheckParameter1, (__int64)v16);
       if ( inserted < 0 )
       {
         goto LABEL_60;

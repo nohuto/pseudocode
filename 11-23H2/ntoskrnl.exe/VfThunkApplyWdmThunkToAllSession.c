@@ -24,9 +24,8 @@ __int64 __fastcall VfThunkApplyWdmThunkToAllSession(__int64 a1)
   memset(v7, 0, sizeof(v7));
   v2 = 0;
   _InterlockedExchange(&ViLookasideAlreadyLoadedDrivers, 1);
-  if ( !MmIsSessionAddress(
-          *(_QWORD *)(a1 + 48),
-          (unsigned int)_InterlockedExchange(&ViResourcesAlreadyLoadedDrivers, 1)) )
+  _InterlockedExchange(&ViResourcesAlreadyLoadedDrivers, 1);
+  if ( !MmIsSessionAddress(*(_QWORD *)(a1 + 48)) )
   {
     return ViThunkApplyWdmThunksCurrentSession(a1);
   }

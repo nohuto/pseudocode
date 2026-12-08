@@ -18,22 +18,19 @@ __int64 __fastcall KeLoadMTRR(__int64 a1)
 {
   __int64 i; // rdx
   bool v3; // r15
-  __int64 v4; // rdx
-  unsigned __int64 v5; // r14
-  unsigned __int64 v6; // rcx
-  unsigned __int64 v7; // rdi
-  unsigned __int64 v8; // rbx
-  unsigned int v9; // r12d
-  __int64 v10; // r9
-  unsigned int v11; // r10d
-  _QWORD *v12; // r8
-  __int64 v13; // r9
-  unsigned __int64 v14; // rbx
+  unsigned __int64 v4; // r14
+  unsigned __int64 v5; // rdi
+  unsigned __int64 v6; // rbx
+  unsigned int v7; // r12d
+  __int64 v8; // r9
+  unsigned int v9; // r10d
+  _QWORD *v10; // r8
+  __int64 v11; // r9
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
-  signed __int32 v17; // eax
-  signed __int32 v18; // ett
-  _QWORD v20[12]; // [rsp+20h] [rbp-98h] BYREF
+  signed __int32 v14; // eax
+  signed __int32 v15; // ett
+  _QWORD v17[12]; // [rsp+20h] [rbp-98h] BYREF
 
   if ( byte_140F112B0 )
   {
@@ -43,12 +40,12 @@ __int64 __fastcall KeLoadMTRR(__int64 a1)
     }
     if ( qword_140F112C0 )
     {
-      KiReadFixedMtrr(v20);
+      KiReadFixedMtrr(v17);
       if ( !KeGetCurrentPrcb()->Number )
       {
         for ( i = 0LL; (unsigned int)i < 0xB; i = (unsigned int)(i + 1) )
         {
-          if ( *((_QWORD *)qword_140F112C0 + i) != v20[i] )
+          if ( *((_QWORD *)qword_140F112C0 + i) != v17[i] )
           {
             KeMtrrComparisonFailed = 1;
             break;
@@ -58,49 +55,47 @@ __int64 __fastcall KeLoadMTRR(__int64 a1)
     }
     v3 = KeDisableInterrupts();
     KiLockStepExecution(a1);
-    v5 = __readcr0();
-    v6 = v5 & 0xFFFFFFFF9FFFFFFFuLL | 0x40000000;
-    __writecr0(v6);
+    v4 = __readcr0();
+    __writecr0(v4 & 0xFFFFFFFF9FFFFFFFuLL | 0x40000000);
     __wbinvd();
-    v7 = __readcr4();
-    if ( (v7 & 0x80) != 0 )
+    v5 = __readcr4();
+    if ( (v5 & 0x80) != 0 )
     {
-      __writecr4(v7 & 0xFFFFFFFFFFFFFF7FuLL);
+      __writecr4(v5 & 0xFFFFFFFFFFFFFF7FuLL);
     }
     else
     {
-      KeFlushCurrentTbImmediately(v6, v4);
+      KeFlushCurrentTbImmediately();
     }
-    v8 = KiMtrrInfo & 0xFFFFFFFFFFFFF7FFuLL;
+    v6 = KiMtrrInfo & 0xFFFFFFFFFFFFF7FFuLL;
     __writemsr(0x2FFu, KiMtrrInfo & 0xFFFFFFFFFFFFF7FFuLL);
-    v9 = 0;
+    v7 = 0;
     if ( (_BYTE)qword_140F112A8 )
     {
-      v10 = 0LL;
-      v11 = 513;
+      v8 = 0LL;
+      v9 = 513;
       do
       {
-        v12 = qword_140F112B8;
-        v13 = 2 * v10;
-        __writemsr(v11 - 1, *((_QWORD *)qword_140F112B8 + v13));
-        __writemsr(v11, v12[v13 + 1]);
-        v10 = ++v9;
-        v11 += 2;
+        v10 = qword_140F112B8;
+        v11 = 2 * v8;
+        __writemsr(v9 - 1, *((_QWORD *)qword_140F112B8 + v11));
+        __writemsr(v9, v10[v11 + 1]);
+        v8 = ++v7;
+        v9 += 2;
       }
-      while ( v9 < (unsigned __int64)(unsigned __int8)qword_140F112A8 );
+      while ( v7 < (unsigned __int64)(unsigned __int8)qword_140F112A8 );
     }
     if ( qword_140F112C0 )
     {
       KiWriteFixedMtrr((unsigned __int64 *)qword_140F112C0);
     }
-    v14 = v8 | 0x800;
-    __writemsr(0x2FFu, v14);
+    __writemsr(0x2FFu, v6 | 0x800);
     __wbinvd();
-    KeFlushCurrentTbImmediately(767LL, HIDWORD(v14));
-    __writecr0(v5);
-    if ( (v7 & 0x80) != 0 )
+    KeFlushCurrentTbImmediately();
+    __writecr0(v4);
+    if ( (v5 & 0x80) != 0 )
     {
-      __writecr4(v7);
+      __writecr4(v5);
     }
     KiLockStepExecution(a1);
     if ( v3 )
@@ -110,14 +105,14 @@ __int64 __fastcall KeLoadMTRR(__int64 a1)
       if ( SchedulerAssist )
       {
         _m_prefetchw(SchedulerAssist);
-        v17 = *SchedulerAssist;
+        v14 = *SchedulerAssist;
         do
         {
-          v18 = v17;
-          v17 = _InterlockedCompareExchange(SchedulerAssist, v17 & 0xFFDFFFFF, v17);
+          v15 = v14;
+          v14 = _InterlockedCompareExchange(SchedulerAssist, v14 & 0xFFDFFFFF, v14);
         }
-        while ( v18 != v17 );
-        if ( (v17 & 0x200000) != 0 )
+        while ( v15 != v14 );
+        if ( (v14 & 0x200000) != 0 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

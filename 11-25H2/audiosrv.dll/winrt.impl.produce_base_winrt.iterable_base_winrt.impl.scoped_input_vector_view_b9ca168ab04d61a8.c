@@ -7,14 +7,7 @@
  */
 
 __int64 __fastcall winrt::impl::produce_base<winrt::iterable_base<winrt::impl::scoped_input_vector_view<winrt::guid,std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<winrt::guid>>>>,winrt::guid,winrt::impl::no_collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::guid>,void>::AddRef(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        __int64 a1)
 {
-  return winrt::impl::root_implements<winrt::iterable_base<winrt::impl::scoped_input_vector_view<winrt::guid,std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<winrt::guid>>>>,winrt::guid,winrt::impl::no_collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::guid>>::AddRef(
-           (a1 - 16) & -(__int64)(a1 != 0),
-           a2,
-           a3,
-           a4);
+  return winrt::impl::root_implements<winrt::iterable_base<winrt::impl::scoped_input_vector_view<winrt::guid,std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<winrt::guid>>>>,winrt::guid,winrt::impl::no_collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::guid>>::AddRef((a1 - 16) & -(__int64)(a1 != 0));
 }

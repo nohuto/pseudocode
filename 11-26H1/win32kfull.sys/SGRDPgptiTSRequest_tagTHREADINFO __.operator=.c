@@ -6,14 +6,13 @@
  *     <none>
  */
 
-__int64 __fastcall SGRDPgptiTSRequest<tagTHREADINFO *>::operator=(int a1, __int64 *a2, __int64 a3)
+__int64 __fastcall SGRDPgptiTSRequest<tagTHREADINFO *>::operator=(__int64 a1, __int64 *a2)
 {
-  __int64 v3; // rbx
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
+  __int64 v2; // rbx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
 
-  v3 = *a2;
-  *(_QWORD *)(W32GetUserSessionState(a1, (_DWORD)a2, a3) + 69816) = v3;
-  return W32GetUserSessionState(v5, v4, v6) + 69816;
+  v2 = *a2;
+  *(_QWORD *)(W32GetUserSessionState(a1, a2) + 69816) = v2;
+  return W32GetUserSessionState(v4, v3) + 69816;
 }

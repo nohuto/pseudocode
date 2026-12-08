@@ -848,7 +848,7 @@ LABEL_25:
         {
           return;
         }
-        RaProcessMFNDChildControllerEvent((__int64)v5, (__int64)v92);
+        RaProcessMFNDChildControllerEvent((__int64)v5);
         break;
       case 32769:
         if ( !v5 )

@@ -8,17 +8,13 @@
  *     KeIsEnqueueStoreAndMovDir64BSupported
  */
 
-char __fastcall ExIsSvmPasidMsrUpdateRequiredForProcess(__int64 a1, __int64 a2)
+char __fastcall ExIsSvmPasidMsrUpdateRequiredForProcess(__int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
+  char v1; // dl
 
-  LOBYTE(a2) = 0;
-  if ( ExIsSvmEnabledForProcess(a1, a2) && KeIsEnqueueStoreAndMovDir64BSupported(v3, v2, v4, v5) )
+  if ( ExIsSvmEnabledForProcess(a1) && KeIsEnqueueStoreAndMovDir64BSupported() )
   {
-    LOBYTE(v2) = 1;
+    return 1;
   }
-  return v2;
+  return v1;
 }

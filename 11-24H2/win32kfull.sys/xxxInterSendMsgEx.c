@@ -545,7 +545,7 @@ LABEL_92:
           }
 LABEL_94:
           UserSetLastError(5);
-          FreeSMS(v34, 1LL);
+          FreeSMS(v34);
           return 0LL;
         }
         if ( a2 != 70 && a2 != 71 )
@@ -562,7 +562,7 @@ LABEL_94:
               v35 = *((_DWORD *)v9 + 2) + 24;
               if ( v35 < 0x18 )
               {
-                FreeSMS(v33, 1LL);
+                FreeSMS(v33);
                 return 0LL;
               }
             }
@@ -633,7 +633,7 @@ LABEL_111:
     if ( (unsigned int)(LODWORD(Src[0]) + 18) < LODWORD(Src[0]) )
     {
 LABEL_114:
-      FreeSMS(v33, 1LL);
+      FreeSMS(v33);
       return 8LL;
     }
   }
@@ -806,7 +806,7 @@ LABEL_189:
 LABEL_190:
   if ( v35 && !*(_QWORD *)(v34 + 120) )
   {
-    FreeSMS(v34, 1LL);
+    FreeSMS(v34);
     return 0LL;
   }
   if ( !a9 )

@@ -26,13 +26,11 @@ void __fastcall JsonGameMruManager::AddMruItem(__int64 a1, __int64 **a2)
   _WORD *v10; // r8
   _QWORD *v11; // rcx
   char v12; // dl
-  __int64 v13; // r8
-  __int64 v14; // r9
-  char v15; // dl
-  const char *v16; // r9
-  std::_Ref_count_base *v17; // rcx
+  char v13; // dl
+  const char *v14; // r9
+  std::_Ref_count_base *v15; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v21; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v19; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = a2;
   v4 = (RTL_SRWLOCK *)(a1 + 48);
@@ -88,7 +86,7 @@ void __fastcall JsonGameMruManager::AddMruItem(__int64 a1, __int64 **a2)
            v7[11]) )
     {
 LABEL_15:
-      v5 = *std::vector<std::shared_ptr<GameMruItem>>::erase(a1 + 56, &v21, v5);
+      v5 = *std::vector<std::shared_ptr<GameMruItem>>::erase(a1 + 56, &v19, v5);
     }
     else
     {
@@ -110,9 +108,9 @@ LABEL_16:
       std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>(v6, v2);
       *(_QWORD *)(a1 + 64) += 16LL;
     }
-    JsonGameMruManager::SortNewestToOldest(a1, v12, v13, v14);
+    JsonGameMruManager::SortNewestToOldest(a1, v12);
     JsonGameMruManager::TrimItemsToMaxSize((unsigned __int8 *)a1);
-    JsonGameMruManager::SerializeToJsonFile(a1, v15);
+    JsonGameMruManager::SerializeToJsonFile(a1, v13);
     if ( v4 )
     {
       ReleaseSRWLockExclusive(v4);
@@ -124,12 +122,12 @@ LABEL_16:
       retaddr,
       (void *)0x92,
       (unsigned int)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
-      v16);
+      v14);
     v2 = a2;
   }
-  v17 = (std::_Ref_count_base *)v2[1];
-  if ( v17 )
+  v15 = (std::_Ref_count_base *)v2[1];
+  if ( v15 )
   {
-    std::_Ref_count_base::_Decref(v17);
+    std::_Ref_count_base::_Decref(v15);
   }
 }

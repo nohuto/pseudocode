@@ -48,75 +48,74 @@ _QWORD *__fastcall PspJobDelete(__int64 a1)
   _IO_MINI_COMPLETION_PACKET_USER *v9; // rcx
   _QWORD *v10; // rax
   __int64 v11; // rcx
-  __int64 v12; // r8
-  struct _KTHREAD *v13; // rax
-  unsigned int v14; // eax
-  _QWORD *v15; // rax
+  struct _KTHREAD *v12; // rax
+  unsigned int v13; // eax
+  _QWORD *v14; // rax
   _QWORD *result; // rax
-  void *v17; // rcx
-  _QWORD *v18; // rdx
-  void *v19; // rcx
-  __int64 v20; // rax
-  char *v21; // rcx
-  __int64 v22; // [rsp+30h] [rbp-39h] BYREF
-  __int128 v23; // [rsp+38h] [rbp-31h] BYREF
-  __int64 v24; // [rsp+48h] [rbp-21h]
-  _OWORD v25[2]; // [rsp+50h] [rbp-19h] BYREF
-  __int64 v26; // [rsp+70h] [rbp+7h]
-  _OWORD v27[2]; // [rsp+78h] [rbp+Fh] BYREF
-  int v28; // [rsp+98h] [rbp+2Fh]
+  void *v16; // rcx
+  _QWORD *v17; // rdx
+  void *v18; // rcx
+  __int64 v19; // rax
+  char *v20; // rcx
+  __int64 v21; // [rsp+30h] [rbp-39h] BYREF
+  __int128 v22; // [rsp+38h] [rbp-31h] BYREF
+  __int64 v23; // [rsp+48h] [rbp-21h]
+  _OWORD v24[2]; // [rsp+50h] [rbp-19h] BYREF
+  __int64 v25; // [rsp+70h] [rbp+7h]
+  _OWORD v26[2]; // [rsp+78h] [rbp+Fh] BYREF
+  int v27; // [rsp+98h] [rbp+2Fh]
 
-  v26 = 0LL;
-  v24 = 0LL;
-  memset(v25, 0, sizeof(v25));
-  v28 = 0;
+  v25 = 0LL;
   v23 = 0LL;
-  CurrentThread = KeGetCurrentThread();
-  memset(v27, 0, sizeof(v27));
+  memset(v24, 0, sizeof(v24));
+  v27 = 0;
   v22 = 0LL;
+  CurrentThread = KeGetCurrentThread();
+  memset(v26, 0, sizeof(v26));
+  v21 = 0LL;
   PspEmptyPropertySet((_QWORD *)(a1 + 1496));
   PspJobDeleteStorageArrays(a1);
   v3 = (__int64 *)(a1 + 1528);
   if ( *(_QWORD *)(a1 + 1224) || *v3 )
   {
-    PspLockRootJobExclusive(a1, (__int64)CurrentThread, &v22);
-    PspLockJobConditionally(a1, &v22);
+    PspLockRootJobExclusive(a1, (__int64)CurrentThread, &v21);
+    PspLockJobConditionally(a1, &v21);
     if ( *(_QWORD *)(a1 + 1224) )
     {
       PspRemoveCpuRateControl(a1);
     }
-    v20 = *v3;
+    v19 = *v3;
     if ( *v3 )
     {
-      memset((char *)v25 + 8, 0, 24);
-      v26 = 4LL;
-      *(_QWORD *)&v25[0] = *(_QWORD *)(v20 + 56);
-      PspNetRateControlDispatch((__int64)v25);
+      memset((char *)v24 + 8, 0, 24);
+      v25 = 4LL;
+      *(_QWORD *)&v24[0] = *(_QWORD *)(v19 + 56);
+      PspNetRateControlDispatch((__int64)v24);
       PspRemoveRateControl(a1);
     }
-    PspUnlockJobConditionally(a1, &v22);
-    PspUnlockJob(v22, (__int64)CurrentThread);
+    PspUnlockJobConditionally(a1, &v21);
+    PspUnlockJob(v21, (__int64)CurrentThread);
   }
   PspJobIoRateControlDisable((_EX_RUNDOWN_REF *)a1);
   if ( *(_QWORD *)(a1 + 1568) )
   {
-    PspLockRootJobExclusive(a1, (__int64)CurrentThread, &v22);
-    PspLockJobConditionally(a1, &v22);
+    PspLockRootJobExclusive(a1, (__int64)CurrentThread, &v21);
+    PspLockJobConditionally(a1, &v21);
     if ( *(_QWORD *)(a1 + 1568) )
     {
       PspRemoveIoAttribution((PRTL_BALANCED_NODE *)a1);
     }
-    PspUnlockJobConditionally(a1, &v22);
-    PspUnlockJob(v22, (__int64)CurrentThread);
+    PspUnlockJobConditionally(a1, &v21);
+    PspUnlockJob(v21, (__int64)CurrentThread);
   }
-  LODWORD(v22) = *(_DWORD *)(a1 + 576);
-  if ( (unsigned int)v22 <= 0xFFFFFFFD )
+  LODWORD(v21) = *(_DWORD *)(a1 + 576);
+  if ( (unsigned int)v21 <= 0xFFFFFFFD )
   {
-    *(_QWORD *)&v23 = a1;
-    DWORD2(v23) = 2;
-    v24 = 0LL;
+    *(_QWORD *)&v22 = a1;
+    DWORD2(v22) = 2;
+    v23 = 0LL;
     PspLockJobExclusive(a1, (__int64)CurrentThread);
-    PsInvokeWin32Callout(6, (__int64)&v23, 1, (unsigned int *)&v22);
+    PsInvokeWin32Callout(6, (__int64)&v22, 1, (unsigned int *)&v21);
     PspUnlockJob(a1, (__int64)CurrentThread);
   }
   v4 = *(void **)(a1 + 552);
@@ -152,9 +151,9 @@ _QWORD *__fastcall PspJobDelete(__int64 a1)
   if ( v8 )
   {
     ExFreePoolWithTag(v8, 'bJsP');
-    v21 = *(char **)(a1 + 1208);
+    v20 = *(char **)(a1 + 1208);
     *(_QWORD *)(a1 + 1200) = 0LL;
-    PsReturnSharedPoolQuota(v21, 0x88uLL, 0LL);
+    PsReturnSharedPoolQuota(v20, 0x88uLL, 0LL);
   }
   v9 = *(_IO_MINI_COMPLETION_PACKET_USER **)(a1 + 1216);
   if ( v9 )
@@ -165,19 +164,19 @@ _QWORD *__fastcall PspJobDelete(__int64 a1)
   {
     ZwDeleteWnfStateName((PCWNF_STATE_NAME)(a1 + 1096));
   }
-  PspGetJobLockHierarchyForDeletion(a1, (__int64)v27);
-  PspLockJobsAndProcessExclusive((unsigned int *)v27, 0LL, (__int64)CurrentThread, 0);
+  PspGetJobLockHierarchyForDeletion(a1, (__int64)v26);
+  PspLockJobsAndProcessExclusive((unsigned int *)v26, 0LL, (__int64)CurrentThread, 0);
   v10 = (_QWORD *)(a1 + 1256);
   v11 = *(_QWORD *)(a1 + 1256);
   if ( v11 != a1 + 1256 )
   {
     if ( *(_QWORD **)(v11 + 8) == v10 )
     {
-      v18 = *(_QWORD **)(a1 + 1264);
-      if ( (_QWORD *)*v18 == v10 )
+      v17 = *(_QWORD **)(a1 + 1264);
+      if ( (_QWORD *)*v17 == v10 )
       {
-        *v18 = v11;
-        *(_QWORD *)(v11 + 8) = v18;
+        *v17 = v11;
+        *(_QWORD *)(v11 + 8) = v17;
         *(_QWORD *)(a1 + 1264) = a1 + 1256;
         *v10 = v10;
         ObDereferenceObjectDeferDeleteWithTag(*(PVOID *)(a1 + 1288), 'sPsP');
@@ -189,14 +188,14 @@ LABEL_40:
     __fastfail(3u);
   }
 LABEL_19:
-  PspUnlockJobsAndProcessExclusive((int *)v27, 0LL, (__int64)CurrentThread);
+  PspUnlockJobsAndProcessExclusive((int *)v26, 0LL, (__int64)CurrentThread);
   ExDeleteResourceLite((PERESOURCE)(a1 + 56));
   if ( *(_QWORD *)(a1 + 1320) )
   {
-    v19 = *(void **)(a1 + 1328);
-    if ( v19 )
+    v18 = *(void **)(a1 + 1328);
+    if ( v18 )
     {
-      ExFreePoolWithTag(v19, 'bJsP');
+      ExFreePoolWithTag(v18, 'bJsP');
       *(_QWORD *)(a1 + 1328) = 0LL;
     }
   }
@@ -204,19 +203,19 @@ LABEL_19:
   {
     PspDeleteSilo(a1);
   }
-  v13 = KeGetCurrentThread();
-  --v13->KernelApcDisable;
-  v14 = *(_DWORD *)(a1 + 1452);
-  if ( v14 )
+  v12 = KeGetCurrentThread();
+  --v12->KernelApcDisable;
+  v13 = *(_DWORD *)(a1 + 1452);
+  if ( v13 )
   {
-    v15 = (_QWORD *)ExMapHandleToPointer((unsigned int *)PspUniqueJobIdTable, v14, v12);
-    ExDestroyHandle(PspUniqueJobIdTable, *(unsigned int *)(a1 + 1452), v15);
+    v14 = (_QWORD *)ExMapHandleToPointer((unsigned int *)PspUniqueJobIdTable, v13);
+    ExDestroyHandle(PspUniqueJobIdTable, *(unsigned int *)(a1 + 1452), v14);
   }
   result = KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-  v17 = *(void **)(a1 + 1776);
-  if ( v17 )
+  v16 = *(void **)(a1 + 1776);
+  if ( v16 )
   {
-    return (_QWORD *)ObfDereferenceObjectWithTag(v17, 'bJsP');
+    return (_QWORD *)ObfDereferenceObjectWithTag(v16, 'bJsP');
   }
   return result;
 }

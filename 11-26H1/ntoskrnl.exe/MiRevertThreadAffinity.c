@@ -28,7 +28,7 @@ void __fastcall MiRevertThreadAffinity(__int64 a1)
   v4 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 32LL) + 8LL);
   if ( v4 )
   {
-    PsDereferencePartition(v4, 1700425037LL);
+    PsDereferencePartition(v4);
   }
   MiDereferencePageChains(*(volatile signed __int32 **)(*(_QWORD *)(a1 + 24) + 32LL));
 }

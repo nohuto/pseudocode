@@ -183,7 +183,7 @@ HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2,
           {
             if ( (*(_DWORD *)(v19 + 112) & 0x10) != 0 && (int)IsvMirrorIncludeNotifySupported() >= 0 )
             {
-              vMirrorIncludeNotifyWrap((__int64)a1, v19, 0LL);
+              vMirrorIncludeNotifyWrap();
             }
             SURFACE::vDec_cRef((SURFACE *)v19);
             if ( !*(_DWORD *)(v19 + 168) )
@@ -204,7 +204,7 @@ HBITMAP __fastcall hbmSelectBitmapInternal(struct XDCOBJ *a1, struct HOBJ__ *a2,
           }
           if ( (int)IsvMirrorIncludeNotifySupported() >= 0 )
           {
-            vMirrorIncludeNotifyWrap((__int64)a1, (__int64)v13, 1LL);
+            vMirrorIncludeNotifyWrap();
           }
           v24 = *((_DWORD *)v13 + 28);
           v25 = (v24 & 0x4000) != 0 || (v24 & 0x800010) != 0 && (*(_DWORD *)(v14 + 40) & 1) != 0;

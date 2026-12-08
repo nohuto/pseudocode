@@ -23,13 +23,11 @@ _BOOL8 __fastcall NtUserUpdateDefaultDesktopThumbnail(
   BOOL v12; // ebx
   NTSTATUS updated; // eax
   struct tagTHREADINFO *v14; // rbx
-  int v15; // edx
-  int v16; // ecx
-  __int64 v17; // r8
-  __int64 v18; // r8
-  void *v19; // rax
-  __int128 v21; // [rsp+40h] [rbp-28h] BYREF
-  __int128 v22; // [rsp+50h] [rbp-18h] BYREF
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  void *v17; // rax
+  __int128 v19; // [rsp+40h] [rbp-28h] BYREF
+  __int128 v20; // [rsp+50h] [rbp-18h] BYREF
 
   EnterCrit(0LL, 0LL);
   if ( a1 )
@@ -45,17 +43,17 @@ _BOOL8 __fastcall NtUserUpdateDefaultDesktopThumbnail(
   {
     v11 = 0LL;
   }
-  v22 = *UmpDetail::ReadFromUser<tagRECT>(&v22, a2);
-  v21 = *UmpDetail::ReadFromUser<tagRECT>(&v21, a3);
+  v20 = *UmpDetail::ReadFromUser<tagRECT>(&v20, a2);
+  v19 = *UmpDetail::ReadFromUser<tagRECT>(&v19, a3);
   if ( !v11 || IsTopLevelWindow(v11) && (unsigned int)IsWindowDesktopComposed(v11) )
   {
     v14 = PtiCurrent();
-    v10 = *(_QWORD *)(W32GetUserSessionState(v16, v15, v17) + 63968);
+    v10 = *(_QWORD *)(W32GetUserSessionState(v16, v15) + 63968);
     if ( *((_QWORD *)v14 + 61) == v10
-      && (!v11 || (v10 = *(_QWORD *)(W32GetUserSessionState(v10, v9, v18) + 63968), *(_QWORD *)(v11 + 24) == v10)) )
+      && (!v11 || (v10 = *(_QWORD *)(W32GetUserSessionState(v10, v9) + 63968), *(_QWORD *)(v11 + 24) == v10)) )
     {
-      v19 = (void *)ReferenceDwmApiPort(v10, v9);
-      updated = DwmAsyncUpdateDefaultDesktopThumbnail(v19, a1, &v22, &v21, a4, a5);
+      v17 = (void *)ReferenceDwmApiPort(v10, v9);
+      updated = DwmAsyncUpdateDefaultDesktopThumbnail(v17, a1, &v20, &v19, a4, a5);
     }
     else
     {

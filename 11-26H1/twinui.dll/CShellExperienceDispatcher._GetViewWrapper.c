@@ -21,45 +21,43 @@ __int64 __fastcall CShellExperienceDispatcher::_GetViewWrapper(
   __int64 v5; // rsi
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v6; // rbx
   RTL_SRWLOCK *v7; // rbp
-  __int64 *v8; // rax
-  _QWORD *v9; // rcx
-  struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **v10; // rax
-  ShellExperienceUtils **v11; // r8
-  ShellExperienceUtils ***v12; // rax
-  ShellExperienceUtils *v13; // rsi
-  __int64 v14; // rdi
-  int v16; // eax
-  unsigned int v17; // edi
-  __int64 v18; // [rsp+20h] [rbp-38h] BYREF
-  _QWORD v19[6]; // [rsp+28h] [rbp-30h] BYREF
+  _QWORD *v8; // rcx
+  struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **v9; // rax
+  ShellExperienceUtils **v10; // r8
+  ShellExperienceUtils ***v11; // rax
+  ShellExperienceUtils *v12; // rsi
+  __int64 v13; // rdi
+  int v15; // eax
+  unsigned int v16; // edi
+  __int64 v17; // [rsp+20h] [rbp-38h] BYREF
+  _QWORD v18[6]; // [rsp+28h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  __int64 v21; // [rsp+60h] [rbp+8h] BYREF
-  ShellExperienceUtils **v22; // [rsp+70h] [rbp+18h] BYREF
-  RTL_SRWLOCK *v23; // [rsp+78h] [rbp+20h]
+  __int64 v20; // [rsp+60h] [rbp+8h] BYREF
+  ShellExperienceUtils **v21; // [rsp+70h] [rbp+18h] BYREF
+  RTL_SRWLOCK *v22; // [rsp+78h] [rbp+20h]
 
   *a3 = 0LL;
   v5 = ~a2;
   v6 = 0LL;
-  v21 = 0LL;
+  v20 = 0LL;
   v7 = this + 38;
   AcquireSRWLockShared(this + 38);
-  v23 = v7;
-  v8 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         (__int64)&this[30],
-         &v18);
-  v10 = (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **)std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-                                                                                v9,
-                                                                                v19,
-                                                                                *v8);
+  v22 = v7;
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    (__int64)&this[30],
+    &v17);
+  v9 = (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **)std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+                                                                               v8,
+                                                                               v18);
   std::find_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ShellExperienceView>>>,ShellExperienceViewFindByWindow>(
-    &v22,
-    *v10,
-    v11,
+    &v21,
+    *v9,
+    v10,
     v5);
-  v12 = (ShellExperienceUtils ***)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+  v11 = (ShellExperienceUtils ***)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
                                     (__int64)&this[30],
-                                    v19);
-  if ( v22 == *v12 )
+                                    v18);
+  if ( v21 == *v11 )
   {
     if ( v7 )
     {
@@ -67,19 +65,19 @@ __int64 __fastcall CShellExperienceDispatcher::_GetViewWrapper(
     }
     return 0LL;
   }
-  v13 = v22[1];
-  v14 = (__int64)*v22;
-  if ( *v22 )
+  v12 = v21[1];
+  v13 = (__int64)*v21;
+  if ( *v21 )
   {
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v14 + 8LL))(*v22);
-    v6 = (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)v14;
-    v21 = v14;
+    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v13 + 8LL))(*v21);
+    v6 = (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)v13;
+    v20 = v13;
   }
   if ( v7 )
   {
     ReleaseSRWLockShared(v7);
   }
-  if ( v13 || (v16 = CShellExperienceDispatcher::_InitializeExperienceId(this, v6), v17 = v16, v16 >= 0) )
+  if ( v12 || (v15 = CShellExperienceDispatcher::_InitializeExperienceId(this, v6), v16 = v15, v15 >= 0) )
   {
     if ( v6 )
     {
@@ -96,7 +94,7 @@ __int64 __fastcall CShellExperienceDispatcher::_GetViewWrapper(
     retaddr,
     1220LL,
     (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellexperiencedispatcher.cpp",
-    (const char *)(unsigned int)v16);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
-  return v17;
+    (const char *)(unsigned int)v15);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+  return v16;
 }

@@ -40,8 +40,8 @@ bool __fastcall bClipSrcDstRectsAndValidate(
   result = bClipSrcDstRects(&v17, &v16, (struct tagRECT *)&v19, (struct tagRECT *)&v18);
   if ( result )
   {
-    lambda_1cf76e2996e024a73989971e750c3c23_::operator()(v13, a3, (__int64)&v19);
-    lambda_1cf76e2996e024a73989971e750c3c23_::operator()(v14, a4, (__int64)&v18);
+    lambda_1cf76e2996e024a73989971e750c3c23_::operator()(v13, a3);
+    lambda_1cf76e2996e024a73989971e750c3c23_::operator()(v14, a4);
     result = 1;
     v15 = v19;
     *a7 = v18;

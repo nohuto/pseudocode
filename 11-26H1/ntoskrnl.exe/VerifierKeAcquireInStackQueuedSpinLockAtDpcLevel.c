@@ -29,7 +29,7 @@ __int64 __fastcall VerifierKeAcquireInStackQueuedSpinLockAtDpcLevel(__int64 a1, 
   {
     v11 = 0LL;
     v12 = 0LL;
-    if ( ViTargetUpdateTreeAllowed(a1, a2, retaddr) && !VfDriverIsKernelImageAddress((unsigned __int64)v4) )
+    if ( ViTargetUpdateTreeAllowed() && !VfDriverIsKernelImageAddress((unsigned __int64)v4) )
     {
       VfAvlInitializeLockContext((__int64)&v11, 1);
       v7 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v11, v6, v5);

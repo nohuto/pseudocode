@@ -49,24 +49,23 @@ __int64 __fastcall ndisQueueOidRequest(
   KIRQL v24; // bl
   KIRQL v25; // di
   struct _NDIS_OID_REQUEST *v26; // rdx
-  __int64 v27; // r8
-  unsigned int v28; // eax
-  unsigned int v29; // r15d
-  KIRQL v30; // al
-  KIRQL v31; // bl
-  unsigned int v32; // eax
-  KIRQL v33; // [rsp+40h] [rbp-C0h]
-  int v34; // [rsp+44h] [rbp-BCh] BYREF
-  struct _NDIS_OID_REQUEST *v35; // [rsp+48h] [rbp-B8h]
-  _BYTE v36[248]; // [rsp+50h] [rbp-B0h] BYREF
+  unsigned int v27; // eax
+  unsigned int v28; // r15d
+  KIRQL v29; // al
+  KIRQL v30; // bl
+  unsigned int v31; // eax
+  KIRQL v32; // [rsp+40h] [rbp-C0h]
+  int v33; // [rsp+44h] [rbp-BCh] BYREF
+  struct _NDIS_OID_REQUEST *v34; // [rsp+48h] [rbp-B8h]
+  _BYTE v35[248]; // [rsp+50h] [rbp-B0h] BYREF
 
-  v35 = a1;
+  v34 = a1;
   v6 = a1;
   v7 = 0;
-  memset(v36, 0, sizeof(v36));
+  memset(v35, 0, sizeof(v35));
   v8 = 0LL;
   Oid = a1->DATA.QUERY_INFORMATION.Oid;
-  v34 = 0;
+  v33 = 0;
   if ( Oid == 65798 || Oid == 65799 || Oid == 65812 )
   {
 LABEL_6:
@@ -94,28 +93,28 @@ LABEL_6:
   }
   if ( a2->MajorNdisVersion < 6u )
   {
-    memset(&v36[112], 0, 136);
-    memset(v36, 0, 104);
-    *(_QWORD *)&v36[104] = &ndisIntReqNsi;
-    *(_DWORD *)&v36[88] = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)0LL, 8)) | 8;
-    EtwActivityIdControl(3u, (LPGUID)&v36[168]);
-    *(_QWORD *)&v36[40] = &v34;
-    *(_DWORD *)v36 = 15466902;
-    *(_DWORD *)&v36[32] = 65799;
-    *(_QWORD *)&v36[4] = 2LL;
-    *(_DWORD *)&v36[48] = 4;
-    ndisQuerySetMiniportEx(a2, 0LL, (struct _NDIS_OID_REQUEST *)v36, 0, 0LL, 0LL);
-    *(_QWORD *)&v36[104] = &ndisIntReqNsi;
-    memset(&v36[112], 0, 136);
-    memset(v36, 0, 104);
-    *(_DWORD *)&v36[88] = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)0LL, 8)) | 8;
-    EtwActivityIdControl(3u, (LPGUID)&v36[168]);
-    *(_QWORD *)&v36[40] = &v34;
-    *(_DWORD *)v36 = 15466902;
-    *(_DWORD *)&v36[32] = 65812;
-    *(_QWORD *)&v36[4] = 2LL;
-    *(_DWORD *)&v36[48] = 4;
-    ndisQuerySetMiniportEx(a2, 0LL, (struct _NDIS_OID_REQUEST *)v36, 0, 0LL, 0LL);
+    memset(&v35[112], 0, 136);
+    memset(v35, 0, 104);
+    *(_QWORD *)&v35[104] = &ndisIntReqNsi;
+    *(_DWORD *)&v35[88] = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)0LL, 8)) | 8;
+    EtwActivityIdControl(3u, (LPGUID)&v35[168]);
+    *(_QWORD *)&v35[40] = &v33;
+    *(_DWORD *)v35 = 15466902;
+    *(_DWORD *)&v35[32] = 65799;
+    *(_QWORD *)&v35[4] = 2LL;
+    *(_DWORD *)&v35[48] = 4;
+    ndisQuerySetMiniportEx(a2, 0LL, (struct _NDIS_OID_REQUEST *)v35, 0, 0LL, 0LL);
+    *(_QWORD *)&v35[104] = &ndisIntReqNsi;
+    memset(&v35[112], 0, 136);
+    memset(v35, 0, 104);
+    *(_DWORD *)&v35[88] = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)0LL, 8)) | 8;
+    EtwActivityIdControl(3u, (LPGUID)&v35[168]);
+    *(_QWORD *)&v35[40] = &v33;
+    *(_DWORD *)v35 = 15466902;
+    *(_DWORD *)&v35[32] = 65812;
+    *(_QWORD *)&v35[4] = 2LL;
+    *(_DWORD *)&v35[48] = 4;
+    ndisQuerySetMiniportEx(a2, 0LL, (struct _NDIS_OID_REQUEST *)v35, 0, 0LL, 0LL);
     p_Lock = &a2->Lock;
     goto LABEL_12;
   }
@@ -129,7 +128,7 @@ LABEL_8:
 LABEL_12:
   v13 = KeAcquireSpinLockRaiseToDpc(p_Lock);
   a2->MiniportThread = KeGetCurrentThread();
-  v33 = v13;
+  v32 = v13;
   if ( a3 )
   {
     NextRequestHandle = (struct _NDIS_MINIPORT_BLOCK *)a3->NextRequestHandle;
@@ -209,8 +208,8 @@ LABEL_33:
   KeReleaseSpinLock(p_DeferredContext, v18);
 LABEL_36:
   a2->MiniportThread = 0LL;
-  KeReleaseSpinLock(p_Lock, v33);
-  v6 = v35;
+  KeReleaseSpinLock(p_Lock, v32);
+  v6 = v34;
 LABEL_37:
   if ( NextRequestHandle->Header.Type == 17 )
   {
@@ -218,7 +217,7 @@ LABEL_37:
   }
   if ( KeGetCurrentIrql() || !PsIsSystemThread(KeGetCurrentThread()) )
   {
-    v29 = ndisQueueRequestWorkItem(NextRequestHandle, v6, NextRequestHandle->Header.Type);
+    v28 = ndisQueueRequestWorkItem(NextRequestHandle, v6, NextRequestHandle->Header.Type);
     goto LABEL_50;
   }
   if ( !v8 )
@@ -227,17 +226,17 @@ LABEL_37:
     {
       return 3221225473LL;
     }
-    v30 = KeAcquireSpinLockRaiseToDpc(p_Lock);
+    v29 = KeAcquireSpinLockRaiseToDpc(p_Lock);
     a2->MiniportThread = KeGetCurrentThread();
-    v31 = v30;
-    v32 = ndisMQueueOidRequest(a2, v6);
+    v30 = v29;
+    v31 = ndisMQueueOidRequest(a2, v6);
     a2->MiniportThread = 0LL;
-    v29 = v32;
-    KeReleaseSpinLock(p_Lock, v31);
-    if ( !v29 )
+    v28 = v31;
+    KeReleaseSpinLock(p_Lock, v30);
+    if ( !v28 )
     {
       ndisMDoOidRequest(a2);
-      v29 = 259;
+      v28 = 259;
     }
     ndisDereferenceMiniport(a2, 0x48u);
 LABEL_50:
@@ -254,27 +253,27 @@ LABEL_50:
   v25 = KeAcquireSpinLockRaiseToDpc(p_Lock);
   a2->MiniportThread = KeGetCurrentThread();
   KeAcquireSpinLockAtDpcLevel(&v8->Lock);
-  v26 = v35;
+  v26 = v34;
   v8->LockThread = KeGetCurrentThread();
-  v28 = ndisFQueueOidRequest(v8, v26, v27);
+  v27 = ndisFQueueOidRequest(v8, v26);
   v8->LockThread = 0LL;
-  v29 = v28;
+  v28 = v27;
   KeReleaseSpinLockFromDpcLevel(&v8->Lock);
   a2->MiniportThread = 0LL;
   KeReleaseSpinLock(p_Lock, v25);
-  if ( !v29 )
+  if ( !v28 )
   {
     ndisFDoOidRequest(v8);
-    v29 = 259;
+    v28 = 259;
   }
   ndisDereferenceRef(&v8->PnPRef.SpinLock, 0xDu);
 LABEL_51:
-  if ( v29 != 259 )
+  if ( v28 != 259 )
   {
     if ( v8 )
     {
       ndisDereferenceRef(p_SpinLock, 0xFu);
     }
   }
-  return v29;
+  return v28;
 }

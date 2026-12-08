@@ -28,11 +28,11 @@ __int64 __fastcall IoAddPagesForPartialKernelDump(
   __int64 j; // rdi
   __int64 v13; // rcx
   unsigned int v14; // eax
-  int v15; // ebx
+  signed int v15; // ebx
   __int64 v16; // r9
   int v17; // edi
   unsigned int v18; // eax
-  unsigned int v19; // r8d
+  int v19; // r8d
   unsigned __int64 v20; // rdx
   unsigned int v22; // [rsp+38h] [rbp-40h]
 
@@ -86,7 +86,7 @@ LABEL_15:
   }
   if ( v15 < 0 )
   {
-    DumpCtlCheckExitStatus(v19, (unsigned int)v15);
+    DumpCtlCheckExitStatus(v19, v15);
     IoSetBugCheckProgressFlag(0x4000000);
   }
   IoSaveBugCheckProgress(42);

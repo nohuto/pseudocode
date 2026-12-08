@@ -28,7 +28,7 @@ __int64 __fastcall LOCK_ADDRESS_SPACE_SHARED(__int64 a1, __int64 a2)
 
   --*(_WORD *)(a1 + 486);
   v2 = (signed __int64 *)(a2 + 600);
-  v4 = KeAbPreAcquire(a2 + 600, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a2 + 600, 0LL);
   if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v2, 0, v4, (__int64)v2);

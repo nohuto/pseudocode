@@ -18,35 +18,34 @@ void __fastcall CloudFilesTelemetry::ItemsUnavailableDialog::Stop(__int64 a1, in
   int v9; // eax
   __int64 v10; // rcx
   const struct _tlgProvider_t *v11; // rax
-  __int64 v12; // r8
-  __int64 v13; // rcx
-  __int64 v14; // r9
-  __int64 v15; // r8
-  __int64 v16; // rcx
-  const struct _tlgProvider_t *v17; // rax
-  __int64 v18; // rdi
+  __int64 v12; // rcx
+  __int64 v13; // r9
+  __int64 v14; // r8
+  __int64 v15; // rcx
+  const struct _tlgProvider_t *v16; // rax
+  __int64 v17; // rdi
   DWORD CurrentThreadId; // eax
-  __int64 v20; // r8
-  __int64 v21; // r9
-  int v22; // [rsp+C0h] [rbp-80h] BYREF
-  DWORD v23; // [rsp+C4h] [rbp-7Ch] BYREF
-  int v24; // [rsp+C8h] [rbp-78h] BYREF
-  int v25; // [rsp+CCh] [rbp-74h] BYREF
-  int v26; // [rsp+D0h] [rbp-70h] BYREF
-  int v27; // [rsp+D4h] [rbp-6Ch] BYREF
-  int v28; // [rsp+D8h] [rbp-68h] BYREF
-  int v29; // [rsp+DCh] [rbp-64h] BYREF
-  __int64 v30; // [rsp+E0h] [rbp-60h] BYREF
-  __int64 v31; // [rsp+E8h] [rbp-58h] BYREF
-  __int64 v32; // [rsp+F0h] [rbp-50h] BYREF
-  __int64 v33; // [rsp+F8h] [rbp-48h] BYREF
-  __int64 v34; // [rsp+100h] [rbp-40h] BYREF
-  __int64 v35; // [rsp+108h] [rbp-38h] BYREF
-  __int64 v36; // [rsp+110h] [rbp-30h] BYREF
-  __int64 v37; // [rsp+118h] [rbp-28h] BYREF
-  __int64 v38; // [rsp+120h] [rbp-20h] BYREF
-  __int64 v39; // [rsp+128h] [rbp-18h] BYREF
-  __int64 v40; // [rsp+160h] [rbp+20h] BYREF
+  __int64 v19; // r8
+  __int64 v20; // r9
+  int v21; // [rsp+C0h] [rbp-80h] BYREF
+  DWORD v22; // [rsp+C4h] [rbp-7Ch] BYREF
+  int v23; // [rsp+C8h] [rbp-78h] BYREF
+  int v24; // [rsp+CCh] [rbp-74h] BYREF
+  int v25; // [rsp+D0h] [rbp-70h] BYREF
+  int v26; // [rsp+D4h] [rbp-6Ch] BYREF
+  int v27; // [rsp+D8h] [rbp-68h] BYREF
+  int v28; // [rsp+DCh] [rbp-64h] BYREF
+  __int64 v29; // [rsp+E0h] [rbp-60h] BYREF
+  __int64 v30; // [rsp+E8h] [rbp-58h] BYREF
+  __int64 v31; // [rsp+F0h] [rbp-50h] BYREF
+  __int64 v32; // [rsp+F8h] [rbp-48h] BYREF
+  __int64 v33; // [rsp+100h] [rbp-40h] BYREF
+  __int64 v34; // [rsp+108h] [rbp-38h] BYREF
+  __int64 v35; // [rsp+110h] [rbp-30h] BYREF
+  __int64 v36; // [rsp+118h] [rbp-28h] BYREF
+  __int64 v37; // [rsp+120h] [rbp-20h] BYREF
+  __int64 v38; // [rsp+128h] [rbp-18h] BYREF
+  __int64 v39; // [rsp+160h] [rbp+20h] BYREF
 
   v4 = *(_QWORD *)(a1 + 272);
   v6 = a3;
@@ -54,81 +53,81 @@ void __fastcall CloudFilesTelemetry::ItemsUnavailableDialog::Stop(__int64 a1, in
   if ( v9 >= 0 || v9 != *(_DWORD *)(v4 + 88) || v4 == -80 )
   {
     wil::ActivityBase<DesktopWallpaperProvider,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop(a1);
-    v17 = CloudFileProvider::Provider(v16);
-    v18 = (__int64)v17;
-    if ( *(_DWORD *)v17 > 5u && tlgKeywordOn((__int64)v17, 0x400000000000LL) )
+    v16 = CloudFileProvider::Provider(v15);
+    v17 = (__int64)v16;
+    if ( *(_DWORD *)v16 > 5u && tlgKeywordOn((__int64)v16, 0x400000000000LL) )
     {
-      LODWORD(v40) = a4;
-      v25 = v6;
-      v24 = a2;
+      LODWORD(v39) = a4;
+      v24 = v6;
+      v23 = a2;
       CurrentThreadId = GetCurrentThreadId();
-      v20 = *(_QWORD *)(a1 + 272);
-      v23 = CurrentThreadId;
-      v22 = *(_DWORD *)(v20 + 72);
-      v30 = 0LL;
+      v19 = *(_QWORD *)(a1 + 272);
+      v22 = CurrentThreadId;
+      v21 = *(_DWORD *)(v19 + 72);
+      v29 = 0LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v18,
+        v17,
         byte_1806A305D,
-        (const GUID *)(v20 + 8),
-        v21,
-        (__int64)&v30,
+        (const GUID *)(v19 + 8),
+        v20,
+        (__int64)&v29,
+        (__int64)&v21,
         (__int64)&v22,
         (__int64)&v23,
         (__int64)&v24,
-        (__int64)&v25,
-        (__int64)&v40);
+        (__int64)&v39);
     }
   }
   else
   {
     wil::ActivityBase<DesktopWallpaperProvider,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop(a1);
     v11 = CloudFileProvider::Provider(v10);
-    if ( *(_DWORD *)v11 > 5u && tlgKeywordOn((__int64)v11, 0x400000000000LL, v12, v11) )
+    if ( *(_DWORD *)v11 > 5u && tlgKeywordOn((__int64)v11, 0x400000000000LL) )
     {
-      v31 = *(_QWORD *)(v4 + 200);
-      v32 = *(_QWORD *)(v4 + 192);
-      v15 = *(_QWORD *)(a1 + 272);
-      v28 = *(_DWORD *)(v4 + 184);
-      v33 = *(_QWORD *)(v4 + 176);
-      v34 = *(_QWORD *)(v4 + 168);
-      v29 = *(_DWORD *)(v4 + 160);
-      v35 = *(_QWORD *)(v4 + 152);
-      v22 = *(_DWORD *)(v4 + 112);
-      v36 = *(_QWORD *)(v4 + 104);
-      v23 = *(_DWORD *)(v4 + 80);
-      v37 = *(_QWORD *)(v4 + 208);
-      v24 = *(_DWORD *)(v4 + 144);
-      v38 = *(_QWORD *)(v4 + 136);
-      v25 = *(_DWORD *)(v4 + 88);
-      LODWORD(v40) = a4;
-      v26 = v6;
-      v27 = a2;
-      v39 = 0x1000000LL;
-      v30 = 0LL;
+      v30 = *(_QWORD *)(v4 + 200);
+      v31 = *(_QWORD *)(v4 + 192);
+      v14 = *(_QWORD *)(a1 + 272);
+      v27 = *(_DWORD *)(v4 + 184);
+      v32 = *(_QWORD *)(v4 + 176);
+      v33 = *(_QWORD *)(v4 + 168);
+      v28 = *(_DWORD *)(v4 + 160);
+      v34 = *(_QWORD *)(v4 + 152);
+      v21 = *(_DWORD *)(v4 + 112);
+      v35 = *(_QWORD *)(v4 + 104);
+      v22 = *(_DWORD *)(v4 + 80);
+      v36 = *(_QWORD *)(v4 + 208);
+      v23 = *(_DWORD *)(v4 + 144);
+      v37 = *(_QWORD *)(v4 + 136);
+      v24 = *(_DWORD *)(v4 + 88);
+      LODWORD(v39) = a4;
+      v25 = v6;
+      v26 = a2;
+      v38 = 0x1000000LL;
+      v29 = 0LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v13,
+        v12,
         (unsigned __int8 *)dword_1806A30EF,
-        (const GUID *)(v15 + 8),
-        v14,
-        (__int64)&v30,
-        (__int64)&v39,
-        (__int64)&v25,
-        (const char **)&v38,
+        (const GUID *)(v14 + 8),
+        v13,
+        (__int64)&v29,
+        (__int64)&v38,
         (__int64)&v24,
         (const char **)&v37,
         (__int64)&v23,
-        (const WCHAR **)&v36,
+        (const char **)&v36,
         (__int64)&v22,
-        (const char **)&v35,
-        (__int64)&v29,
+        (const WCHAR **)&v35,
+        (__int64)&v21,
         (const char **)&v34,
-        (const WCHAR **)&v33,
         (__int64)&v28,
-        (const char **)&v32,
-        (const WCHAR **)&v31,
+        (const char **)&v33,
+        (const WCHAR **)&v32,
         (__int64)&v27,
+        (const char **)&v31,
+        (const WCHAR **)&v30,
         (__int64)&v26,
-        (__int64)&v40);
+        (__int64)&v25,
+        (__int64)&v39);
     }
   }
   wil::ActivityBase<TaskbarLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread(a1);

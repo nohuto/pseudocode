@@ -23,5 +23,5 @@ __int64 __fastcall VIDMM_GLOBAL::LockInAperture(VIDMM_GLOBAL ***this, __int64 **
     VIDMM_WORKER_THREAD::SuspendAccessToAllocation(*this, v8);
     VIDMM_GLOBAL::EvictOneAllocation((VIDMM_GLOBAL *)this, a2, 0LL);
   }
-  return VIDMM_GLOBAL::PageInOneAllocation((__int64)this, a2, 2LL, 0, a3, a4, 0, -1LL);
+  return VIDMM_GLOBAL::PageInOneAllocation((__int64)this, (__int64)a2, 2LL, 0, a3, a4, 0, -1LL);
 }

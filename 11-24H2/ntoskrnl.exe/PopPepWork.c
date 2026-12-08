@@ -69,7 +69,7 @@ __int64 __fastcall PopPepWork(char a1, __int64 a2)
   v5 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v7 = KeAbPreAcquire((__int64)&PopPepDeviceListLock, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&PopPepDeviceListLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopPepDeviceListLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&PopPepDeviceListLock, 0, v7, (__int64)&PopPepDeviceListLock);
@@ -295,7 +295,7 @@ LABEL_40:
     ExfReleasePushLockShared((signed __int64 *)&PopPepDeviceListLock);
   }
   KeAbPostRelease((ULONG_PTR)&PopPepDeviceListLock);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   PopDiagTraceFxDefaultPepWorkerEnd(v5, v22, i, v10, v33);
   return v37;
 }

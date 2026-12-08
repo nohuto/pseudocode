@@ -28,7 +28,7 @@ __int64 *__fastcall PspGetNextJob(_QWORD *Object)
   CurrentThread = KeGetCurrentThread();
   v3 = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v4 = KeAbPreAcquire((__int64)&PspJobListLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&PspJobListLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PspJobListLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&PspJobListLock, 0, v4, (__int64)&PspJobListLock);

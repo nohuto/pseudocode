@@ -16,6 +16,6 @@ __int64 PopScreenOn()
   v1 = -1;
   PopBlockSessionSwitch(1, &v1);
   v2 = 0x1E00000002LL;
-  PopControlMonitor((unsigned int *)&v2, v1);
+  PopControlMonitor((unsigned __int64)&v2, v1);
   return PopBlockSessionSwitch(0, &v1);
 }

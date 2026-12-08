@@ -16,8 +16,6 @@ __int64 __fastcall MmTryIdentifyPage(unsigned __int64 a1, __int64 *a2)
   __int64 v5; // r15
   __int64 v6; // rbx
   unsigned __int8 CurrentIrql; // si
-  __int64 v8; // rdx
-  __int64 v9; // r8
 
   *(_OWORD *)a2 = 0LL;
   a2[2] = 0LL;
@@ -38,7 +36,7 @@ __int64 __fastcall MmTryIdentifyPage(unsigned __int64 a1, __int64 *a2)
   }
   else
   {
-    if ( (*(_DWORD *)(v6 + 32) & 0x40000000) != 0 || MiIsPageOnBadList(v6) || (unsigned int)MiIsPageSecured(v6, v8, v9) )
+    if ( (*(_DWORD *)(v6 + 32) & 0x40000000) != 0 || MiIsPageOnBadList(v6) || (unsigned int)MiIsPageSecured(v6) )
     {
       v4 = 0;
     }

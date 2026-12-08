@@ -8,12 +8,12 @@
  *     ?_DestroyCursor@@YA_NPEAUtagCURSOR@@K@Z
  */
 
-struct tagCURSOR **__fastcall DestroyCursorIfNotRoot(struct tagCURSOR **a1, __int64 a2, __int64 a3, __int64 a4)
+struct tagCURSOR **__fastcall DestroyCursorIfNotRoot(struct tagCURSOR **a1)
 {
   if ( !a1 || a1[6] == (struct tagCURSOR *)a1 )
   {
     return a1;
   }
-  _DestroyCursor((struct tagCURSOR *)a1, 0LL, a3, a4);
+  _DestroyCursor((struct tagCURSOR *)a1, 0LL);
   return 0LL;
 }

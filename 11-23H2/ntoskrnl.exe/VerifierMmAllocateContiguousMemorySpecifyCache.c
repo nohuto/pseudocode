@@ -10,7 +10,7 @@
  *     ViTargetTrackContiguousMemory
  */
 
-__int64 __fastcall VerifierMmAllocateContiguousMemorySpecifyCache(
+_SLIST_ENTRY *__fastcall VerifierMmAllocateContiguousMemorySpecifyCache(
         ULONG_PTR BugCheckParameter3,
         __int64 a2,
         ULONG_PTR a3,
@@ -18,8 +18,8 @@ __int64 __fastcall VerifierMmAllocateContiguousMemorySpecifyCache(
         int a5)
 {
   int v9; // ebp
-  void *v10; // rax
-  __int64 v11; // rbx
+  _SLIST_ENTRY *v10; // rax
+  _SLIST_ENTRY *v11; // rbx
   unsigned __int64 retaddr; // [rsp+48h] [rbp+0h]
 
   if ( (unsigned int)VfFaultsInjectResourceFailure(0)
@@ -45,14 +45,14 @@ __int64 __fastcall VerifierMmAllocateContiguousMemorySpecifyCache(
   {
     VerifierBugCheckIfAppropriate(0xC4u, 0x141uLL, a3, BugCheckParameter3, 0LL);
   }
-  v10 = (void *)((__int64 (__fastcall *)(ULONG_PTR, __int64, ULONG_PTR, __int64, int, unsigned int))pXdvMmAllocateContiguousNodeMemory)(
-                  BugCheckParameter3,
-                  a2,
-                  a3,
-                  a4,
-                  v9,
-                  0x80000000);
-  v11 = (__int64)v10;
+  v10 = (_SLIST_ENTRY *)((__int64 (__fastcall *)(ULONG_PTR, __int64, ULONG_PTR, __int64, int, unsigned int))pXdvMmAllocateContiguousNodeMemory)(
+                          BugCheckParameter3,
+                          a2,
+                          a3,
+                          a4,
+                          v9,
+                          0x80000000);
+  v11 = v10;
   if ( v10 )
   {
     VfFillAllocatedMemory(v10, BugCheckParameter3);

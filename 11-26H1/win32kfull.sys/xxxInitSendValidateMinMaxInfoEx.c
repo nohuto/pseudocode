@@ -33,185 +33,165 @@ __int64 __fastcall xxxInitSendValidateMinMaxInfoEx(struct tagWND *a1, __int64 a2
 {
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
+  __int64 v8; // rcx
+  __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // r9
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // rcx
-  __int64 v15; // rdx
-  __int64 v16; // r12
+  __int64 v11; // rdx
+  __int64 v12; // r12
   unsigned int WindowCompositedDpiContext; // eax
-  __int64 v18; // rax
-  __int64 v19; // rdx
-  __int64 v20; // rax
-  __int64 v21; // rcx
-  int v22; // r15d
-  struct tagMONITOR *v23; // r13
-  __int64 v24; // rdx
+  __int64 v14; // rax
+  __int64 v15; // rdx
+  __int64 v16; // rax
+  __int64 v17; // rcx
+  int v18; // r15d
+  struct tagMONITOR *v19; // r13
+  __int64 v20; // rdx
   int WindowBordersWithDpiAwareness; // esi
-  __int32 v26; // r14d
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  __int64 v30; // r9
+  __int32 v22; // r14d
+  __int64 v23; // rdx
+  __int64 v24; // rcx
   __int64 UserSessionState; // rax
-  __int64 v32; // r9
   __int64 Prop; // rax
-  __int64 v34; // rax
-  int v35; // esi
-  __int64 v36; // rcx
+  __int64 v27; // rax
+  int v28; // esi
+  __int64 v29; // rcx
   int DpiDependentMetric; // eax
-  __int64 v38; // rdx
-  __int64 v39; // rcx
-  __int64 v40; // r8
-  __int64 v41; // r9
-  __int64 v42; // rcx
-  __int64 v43; // rdx
-  __int64 v44; // r8
-  __int64 v45; // r9
-  __int64 v46; // rdx
-  __int64 v47; // r8
-  __int64 v48; // r9
-  struct tagTHREADINFO *v49; // rax
-  __int64 v50; // rdx
-  int v51; // r14d
-  int v52; // eax
+  __int64 v31; // rdx
+  __int64 v32; // rcx
+  __int64 v33; // rcx
+  __int64 v34; // rdx
+  struct tagTHREADINFO *v35; // rax
+  __int64 v36; // rdx
+  int v37; // r14d
+  int v38; // eax
   __int64 result; // rax
-  struct tagWND *v54; // rax
-  const struct tagWND *v55; // rcx
-  unsigned int v56; // eax
-  int v57; // r15d
-  signed int v58; // r12d
+  struct tagWND *v40; // rax
+  const struct tagWND *v41; // rcx
+  unsigned int v42; // eax
+  int v43; // r15d
+  signed int v44; // r12d
+  __int64 v45; // rdx
+  __int64 v46; // rcx
+  __int64 v47; // rax
+  __int64 v48; // rax
+  int v49; // r8d
+  __int64 v50; // rdx
+  _DWORD *v51; // r14
+  int v52; // ecx
+  __int64 v53; // rax
+  unsigned int v54; // eax
+  __int64 v55; // rdx
+  unsigned __int64 v56; // rcx
+  int v57; // edx
+  unsigned int WindowDpiLastNotify; // eax
   __int64 v59; // rdx
-  __int64 v60; // rcx
-  __int64 v61; // r8
-  __int64 v62; // r9
-  __int64 v63; // rax
-  __int64 v64; // r9
-  __int64 v65; // rax
-  int v66; // r8d
-  __int64 v67; // rdx
-  _DWORD *v68; // r14
-  int v69; // ecx
-  __int64 v70; // rax
-  int v71; // eax
-  __int64 v72; // rdx
-  unsigned __int64 v73; // rcx
-  int v74; // edx
-  int WindowDpiLastNotify; // eax
-  __int64 v76; // rdx
-  int v77; // ecx
-  int v78; // eax
-  int v79; // ecx
-  int v80; // eax
-  int v81; // eax
-  __int64 v82; // r8
-  __int64 v83; // r9
-  __int64 v84; // rcx
-  __int64 v85; // rdx
-  int v86; // edx
-  int v87; // eax
-  int v88; // eax
-  __int64 v89; // rdx
-  int v90; // ecx
-  int v91; // eax
-  __int64 v92; // rax
-  __int64 v93; // rax
-  int v94; // edx
-  int v95; // eax
-  __int64 v96; // rax
-  int v97; // edx
-  int v98; // eax
-  __int64 v99; // rax
-  __int64 v100; // rax
-  int v101; // ecx
-  __int64 v102; // rax
-  __int64 v103; // rax
-  __m128i v104; // [rsp+20h] [rbp-50h] BYREF
-  __int128 v105; // [rsp+30h] [rbp-40h]
-  ULONG_PTR v106[2]; // [rsp+40h] [rbp-30h] BYREF
+  int v60; // ecx
+  unsigned int v61; // eax
+  int v62; // ecx
+  unsigned int v63; // eax
+  int v64; // eax
+  __int64 v65; // rcx
+  char v66; // dl
+  int v67; // edx
+  unsigned int v68; // eax
+  int v69; // eax
+  __int64 v70; // rdx
+  int v71; // ecx
+  unsigned int v72; // eax
+  __int64 v73; // rax
+  __int64 v74; // rax
+  int v75; // edx
+  unsigned int v76; // eax
+  __int64 v77; // rax
+  int v78; // edx
+  unsigned int v79; // eax
+  __int64 v80; // rax
+  __int64 v81; // rax
+  int v82; // ecx
+  __int64 v83; // rax
+  __int64 v84; // rax
+  __m128i v85; // [rsp+20h] [rbp-50h] BYREF
+  __int128 v86; // [rsp+30h] [rbp-40h]
+  ULONG_PTR v87[2]; // [rsp+40h] [rbp-30h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-20h] BYREF
-  struct tagTHREADINFO *v108; // [rsp+B8h] [rbp+48h]
-  __int32 v109; // [rsp+C8h] [rbp+58h]
-  int v110; // [rsp+C8h] [rbp+58h]
+  struct tagTHREADINFO *v89; // [rsp+B8h] [rbp+48h]
+  __int32 v90; // [rsp+C8h] [rbp+58h]
+  int v91; // [rsp+C8h] [rbp+58h]
 
-  v104 = 0LL;
-  v108 = PtiCurrent();
-  v10 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v8, v9) + 21040);
-  v11 = *(unsigned int *)(v10 + 2124);
-  *(_DWORD *)a2 = v11;
-  v14 = *(_QWORD *)(W32GetUserSessionState(v10, v12, v13, v11) + 21040);
-  v15 = *(unsigned int *)(v14 + 2128);
-  *(_DWORD *)(a2 + 4) = v15;
-  v16 = *(_QWORD *)(GetDispInfo(v14, v15) + 96);
+  v85 = 0LL;
+  v89 = PtiCurrent();
+  v8 = *(_QWORD *)(W32GetUserSessionState(v7, v6) + 21040);
+  *(_DWORD *)a2 = *(_DWORD *)(v8 + 2124);
+  v10 = *(_QWORD *)(W32GetUserSessionState(v8, v9) + 21040);
+  v11 = *(unsigned int *)(v10 + 2128);
+  *(_DWORD *)(a2 + 4) = v11;
+  v12 = *(_QWORD *)(GetDispInfo(v10, v11) + 96);
   WindowCompositedDpiContext = GetWindowCompositedDpiContext(a1);
-  GetMonitorRectForDpi((__m128i *)v106, v16, (WindowCompositedDpiContext >> 8) & 0x1FF);
-  v18 = *((_QWORD *)a1 + 3);
-  v19 = 0LL;
-  v105 = *(_OWORD *)v106;
-  if ( v18 )
+  GetMonitorRectForDpi((__m128i *)v87, v12, (WindowCompositedDpiContext >> 8) & 0x1FF);
+  v14 = *((_QWORD *)a1 + 3);
+  v15 = 0LL;
+  v86 = *(_OWORD *)v87;
+  if ( v14 )
   {
-    v20 = *(_QWORD *)(v18 + 8);
-    if ( v20 )
+    v16 = *(_QWORD *)(v14 + 8);
+    if ( v16 )
     {
-      v19 = *(_QWORD *)(v20 + 24);
+      v15 = *(_QWORD *)(v16 + 24);
     }
   }
-  v21 = *((_QWORD *)a1 + 13);
-  if ( v21 == v19 )
+  v17 = *((_QWORD *)a1 + 13);
+  if ( v17 == v15 )
   {
-    v22 = 1;
-    v104 = *(__m128i *)v106;
-    v23 = _MonitorFromWindowInternal(a1, 1u, 1);
+    v18 = 1;
+    v85 = *(__m128i *)v87;
+    v19 = _MonitorFromWindowInternal(a1, 1u, 1);
     if ( a3 )
     {
-      v23 = a3;
+      v19 = a3;
     }
   }
   else
   {
-    v22 = 0;
-    v23 = 0LL;
-    GetClientRect(v21, &v104);
+    v18 = 0;
+    v19 = 0LL;
+    GetClientRect(v17, &v85);
   }
-  WindowBordersWithDpiAwareness = GetWindowBordersWithDpiAwareness(a1, v24, 0, 0LL);
-  v26 = v104.m128i_i32[0] - WindowBordersWithDpiAwareness;
-  v104.m128i_i32[0] = v26;
-  v27 = (unsigned int)(WindowBordersWithDpiAwareness - v26 + v104.m128i_i32[2]);
-  v104.m128i_i32[1] -= WindowBordersWithDpiAwareness;
-  v109 = v104.m128i_i32[1];
-  *(_DWORD *)(a2 + 8) = v27;
-  v28 = (unsigned int)(WindowBordersWithDpiAwareness - v109);
-  *(_DWORD *)(a2 + 12) = v28 + v104.m128i_i32[3];
-  UserSessionState = W32GetUserSessionState(v28, v27, v29, v30);
-  Prop = GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 42518), 1LL, v32);
+  WindowBordersWithDpiAwareness = GetWindowBordersWithDpiAwareness(a1, v20, 0, 0);
+  v22 = v85.m128i_i32[0] - WindowBordersWithDpiAwareness;
+  v85.m128i_i32[0] = v22;
+  v23 = (unsigned int)(WindowBordersWithDpiAwareness - v22 + v85.m128i_i32[2]);
+  v85.m128i_i32[1] -= WindowBordersWithDpiAwareness;
+  v90 = v85.m128i_i32[1];
+  *(_DWORD *)(a2 + 8) = v23;
+  v24 = (unsigned int)(WindowBordersWithDpiAwareness - v90);
+  *(_DWORD *)(a2 + 12) = v24 + v85.m128i_i32[3];
+  UserSessionState = W32GetUserSessionState(v24, v23);
+  Prop = GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 42518), 1u);
   if ( Prop && (*(_DWORD *)(Prop + 16) & 0x20) != 0 )
   {
-    v34 = *(_QWORD *)(Prop + 8);
+    v27 = *(_QWORD *)(Prop + 8);
   }
   else
   {
-    v34 = v104.m128i_i64[0];
+    v27 = v85.m128i_i64[0];
   }
-  *(_QWORD *)(a2 + 16) = v34;
-  v35 = 2 * WindowBordersWithDpiAwareness;
-  v36 = *((_QWORD *)a1 + 5);
-  if ( (*(_BYTE *)(v36 + 30) & 0xC0) != 0 && *(char *)(v36 + 24) >= 0 )
+  *(_QWORD *)(a2 + 16) = v27;
+  v28 = 2 * WindowBordersWithDpiAwareness;
+  v29 = *((_QWORD *)a1 + 5);
+  if ( (*(_BYTE *)(v29 + 30) & 0xC0) != 0 && *(char *)(v29 + 24) >= 0 )
   {
-    v74 = *(_DWORD *)(v36 + 288) & 0xF;
-    if ( v74 == 3 )
+    v57 = *(_DWORD *)(v29 + 288) & 0xF;
+    if ( v57 == 3 )
     {
-      WindowDpiLastNotify = (*(_DWORD *)(v36 + 288) >> 8) & 0x1FF;
+      WindowDpiLastNotify = (*(_DWORD *)(v29 + 288) >> 8) & 0x1FF;
     }
-    else if ( (*(_DWORD *)(v36 + 232) & 0x400) != 0 )
+    else if ( (*(_DWORD *)(v29 + 232) & 0x400) != 0 )
     {
       WindowDpiLastNotify = GetWindowDpiLastNotify((__int64)a1);
     }
-    else if ( !v74
-           && (v93 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
-           && (*(_DWORD *)(**(_QWORD **)(v93 + 8) + 64LL) & 1) != 0 )
+    else if ( !v57
+           && (v74 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
+           && (*(_DWORD *)(**(_QWORD **)(v74 + 8) + 64LL) & 1) != 0 )
     {
       WindowDpiLastNotify = 96;
     }
@@ -220,267 +200,267 @@ __int64 __fastcall xxxInitSendValidateMinMaxInfoEx(struct tagWND *a1, __int64 a2
       WindowDpiLastNotify = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
     }
     *(_DWORD *)(a2 + 24) = GetDpiDependentMetric(16, WindowDpiLastNotify);
-    v76 = *((_QWORD *)a1 + 5);
-    v77 = *(_DWORD *)(v76 + 288) & 0xF;
-    if ( v77 == 3 )
+    v59 = *((_QWORD *)a1 + 5);
+    v60 = *(_DWORD *)(v59 + 288) & 0xF;
+    if ( v60 == 3 )
     {
-      v78 = (*(_DWORD *)(v76 + 288) >> 8) & 0x1FF;
+      v61 = (*(_DWORD *)(v59 + 288) >> 8) & 0x1FF;
     }
-    else if ( (*(_DWORD *)(v76 + 232) & 0x400) != 0 )
+    else if ( (*(_DWORD *)(v59 + 232) & 0x400) != 0 )
     {
-      v78 = GetWindowDpiLastNotify((__int64)a1);
+      v61 = GetWindowDpiLastNotify((__int64)a1);
     }
-    else if ( !v77
-           && (v92 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
-           && (*(_DWORD *)(**(_QWORD **)(v92 + 8) + 64LL) & 1) != 0 )
+    else if ( !v60
+           && (v73 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
+           && (*(_DWORD *)(**(_QWORD **)(v73 + 8) + 64LL) & 1) != 0 )
     {
-      v78 = 96;
+      v61 = 96;
     }
     else
     {
-      v78 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
+      v61 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
     }
-    DpiDependentMetric = GetDpiDependentMetric(17, v78);
+    DpiDependentMetric = GetDpiDependentMetric(17, v61);
   }
   else
   {
     DpiDependentMetric = 2;
-    if ( v35 >= 2 )
+    if ( v28 >= 2 )
     {
-      DpiDependentMetric = v35;
+      DpiDependentMetric = v28;
     }
     *(_DWORD *)(a2 + 24) = DpiDependentMetric;
   }
   *(_DWORD *)(a2 + 28) = DpiDependentMetric;
   *(struct tagSIZE *)(a2 + 32) = GetMaxTrackSizeForWindow(a1);
-  Win32HM_LockIntoThread<1>((__int64)v108, (__int64)v23, (__int64 *)BugCheckParameter3);
-  v106[1] = v16;
-  v106[0] = *((_QWORD *)v108 + 56);
-  *((_QWORD *)v108 + 56) = v106;
-  HMLockObject(v16);
+  Win32HM_LockIntoThread<1>((__int64)v89, (__int64)v19, (__int64 *)BugCheckParameter3);
+  v87[1] = v12;
+  v87[0] = *((_QWORD *)v89 + 56);
+  *((_QWORD *)v89 + 56) = v87;
+  HMLockObject(v12);
   xxxSendMessage(a1, 36LL, 0LL, a2);
-  v42 = *(_QWORD *)(W32GetUserSessionState(v39, v38, v40, v41) + 21040);
-  *(_DWORD *)a2 = *(_DWORD *)(v42 + 2124);
-  *(_DWORD *)(a2 + 4) = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v42, v43, v44, v45) + 21040) + 2128LL);
-  if ( v22 )
+  v33 = *(_QWORD *)(W32GetUserSessionState(v32, v31) + 21040);
+  *(_DWORD *)a2 = *(_DWORD *)(v33 + 2124);
+  *(_DWORD *)(a2 + 4) = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v33, v34) + 21040) + 2128LL);
+  if ( v18 )
   {
-    v54 = _HungWindowFromGhostWindow(a1, v46, v47, v48);
-    v55 = a1;
-    if ( v54 )
+    v40 = _HungWindowFromGhostWindow(a1);
+    v41 = a1;
+    if ( v40 )
     {
-      v55 = v54;
+      v41 = v40;
     }
-    v56 = GetWindowCompositedDpiContext(v55);
-    GetMonitorRectForDpi(&v104, (__int64)v23, (v56 >> 8) & 0x1FF);
-    if ( *(_DWORD *)(a2 + 8) < DWORD2(v105) - (int)v105
-      || (v57 = HIDWORD(v105), v58 = DWORD1(v105), *(_DWORD *)(a2 + 12) < HIDWORD(v105) - DWORD1(v105)) )
+    v42 = GetWindowCompositedDpiContext(v41);
+    GetMonitorRectForDpi(&v85, (__int64)v19, (v42 >> 8) & 0x1FF);
+    if ( *(_DWORD *)(a2 + 8) < DWORD2(v86) - (int)v86
+      || (v43 = HIDWORD(v86), v44 = DWORD1(v86), *(_DWORD *)(a2 + 12) < HIDWORD(v86) - DWORD1(v86)) )
     {
       SetOrClrWF(0, a1, 0x340u, 1);
-      LODWORD(v72) = v104.m128i_i32[0];
-      v68 = (_DWORD *)(a2 + 20);
+      LODWORD(v55) = v85.m128i_i32[0];
+      v51 = (_DWORD *)(a2 + 20);
     }
     else
     {
       SetOrClrWF(1, a1, 0x340u, 1);
-      v63 = W32GetUserSessionState(v60, v59, v61, v62);
-      v65 = GetProp((__int64)a1, *(unsigned __int16 *)(v63 + 42518), 1LL, v64);
-      if ( v65 )
+      v47 = W32GetUserSessionState(v46, v45);
+      v48 = GetProp((__int64)a1, *(unsigned __int16 *)(v47 + 42518), 1u);
+      if ( v48 )
       {
-        v66 = *(_DWORD *)(v65 + 16);
-        if ( (v66 & 0x20) != 0 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL) & 4) != 0 )
+        v49 = *(_DWORD *)(v48 + 16);
+        if ( (v49 & 0x20) != 0 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL) & 4) != 0 )
         {
-          v101 = *(_DWORD *)(a2 + 16);
-          if ( v101 != v26 && *(_DWORD *)(v65 + 8) == v101 )
+          v82 = *(_DWORD *)(a2 + 16);
+          if ( v82 != v22 && *(_DWORD *)(v48 + 8) == v82 )
           {
-            *(_DWORD *)(v65 + 16) = v66 & 0xFFFFFFDF;
-            *(_DWORD *)(a2 + 20) = v109;
-            *(_DWORD *)(a2 + 16) = v26;
+            *(_DWORD *)(v48 + 16) = v49 & 0xFFFFFFDF;
+            *(_DWORD *)(a2 + 20) = v90;
+            *(_DWORD *)(a2 + 16) = v22;
           }
         }
       }
-      v67 = *((_QWORD *)a1 + 5);
-      v68 = (_DWORD *)(a2 + 20);
-      v110 = *(_DWORD *)(a2 + 20);
-      v69 = *(_DWORD *)(v67 + 288) & 0xF;
-      if ( v69 == 3 )
+      v50 = *((_QWORD *)a1 + 5);
+      v51 = (_DWORD *)(a2 + 20);
+      v91 = *(_DWORD *)(a2 + 20);
+      v52 = *(_DWORD *)(v50 + 288) & 0xF;
+      if ( v52 == 3 )
       {
-        v71 = (*(_DWORD *)(v67 + 288) >> 8) & 0x1FF;
+        v54 = (*(_DWORD *)(v50 + 288) >> 8) & 0x1FF;
       }
-      else if ( (*(_DWORD *)(v67 + 232) & 0x400) != 0 )
+      else if ( (*(_DWORD *)(v50 + 232) & 0x400) != 0 )
       {
-        v71 = GetWindowDpiLastNotify((__int64)a1);
+        v54 = GetWindowDpiLastNotify((__int64)a1);
       }
-      else if ( !v69
-             && (v70 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
-             && (*(_DWORD *)(**(_QWORD **)(v70 + 8) + 64LL) & 1) != 0 )
+      else if ( !v52
+             && (v53 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
+             && (*(_DWORD *)(**(_QWORD **)(v53 + 8) + 64LL) & 1) != 0 )
       {
-        v71 = 96;
+        v54 = 96;
       }
       else
       {
-        v71 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
+        v54 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
       }
-      if ( (int)(v110 + GetDpiDependentMetric(2, v71)) <= v58 && *v68 + *(_DWORD *)(a2 + 12) >= v57 )
+      if ( (int)(v91 + GetDpiDependentMetric(2, v54)) <= v44 && *v51 + *(_DWORD *)(a2 + 12) >= v43 )
       {
-        v104 = *GetMonitorRectForWindow(&v104, (__int64)v23, a1);
+        v85 = *GetMonitorRectForWindow(&v85, (__int64)v19, a1);
       }
-      v72 = v104.m128i_i64[0];
-      v73 = HIDWORD(v104.m128i_i64[1]);
-      *(_DWORD *)(a2 + 8) += v105 + v104.m128i_i32[2] - v104.m128i_i32[0] - DWORD2(v105);
-      *(_DWORD *)(a2 + 12) += v58 + v73 - HIDWORD(v72) - v57;
+      v55 = v85.m128i_i64[0];
+      v56 = HIDWORD(v85.m128i_i64[1]);
+      *(_DWORD *)(a2 + 8) += v86 + v85.m128i_i32[2] - v85.m128i_i32[0] - DWORD2(v86);
+      *(_DWORD *)(a2 + 12) += v44 + v56 - HIDWORD(v55) - v43;
     }
-    *(_DWORD *)(a2 + 16) += v72;
-    *v68 += v104.m128i_i32[1];
+    *(_DWORD *)(a2 + 16) += v55;
+    *v51 += v85.m128i_i32[1];
   }
-  Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(v106);
-  v49 = PtiCurrent();
-  Win32HM_UnlockFromThread<1>((ULONG_PTR)v49, BugCheckParameter3);
-  v50 = *((_QWORD *)a1 + 5);
-  if ( (*(_BYTE *)(v50 + 16) & 8) != 0 )
+  Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(v87);
+  v35 = PtiCurrent();
+  Win32HM_UnlockFromThread<1>((ULONG_PTR)v35, BugCheckParameter3);
+  v36 = *((_QWORD *)a1 + 5);
+  if ( (*(_BYTE *)(v36 + 16) & 8) != 0 )
   {
-    v79 = *(_DWORD *)(v50 + 288) & 0xF;
-    if ( v79 == 3 )
+    v62 = *(_DWORD *)(v36 + 288) & 0xF;
+    if ( v62 == 3 )
     {
-      v80 = (*(_DWORD *)(v50 + 288) >> 8) & 0x1FF;
+      v63 = (*(_DWORD *)(v36 + 288) >> 8) & 0x1FF;
     }
-    else if ( (*(_DWORD *)(v50 + 232) & 0x400) != 0 )
+    else if ( (*(_DWORD *)(v36 + 232) & 0x400) != 0 )
     {
-      v80 = GetWindowDpiLastNotify((__int64)a1);
+      v63 = GetWindowDpiLastNotify((__int64)a1);
     }
-    else if ( !v79
-           && (v96 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
-           && (*(_DWORD *)(**(_QWORD **)(v96 + 8) + 64LL) & 1) != 0 )
+    else if ( !v62
+           && (v77 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
+           && (*(_DWORD *)(**(_QWORD **)(v77 + 8) + 64LL) & 1) != 0 )
     {
-      v80 = 96;
+      v63 = 96;
     }
     else
     {
-      v80 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
+      v63 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
     }
-    v81 = GetDpiDependentMetric(17, v80);
-    v84 = *((_QWORD *)a1 + 5);
-    v51 = v81;
-    LOBYTE(v85) = *(_BYTE *)(v84 + 30);
-    if ( *(char *)(v84 + 24) < 0 )
+    v64 = GetDpiDependentMetric(17, v63);
+    v65 = *((_QWORD *)a1 + 5);
+    v37 = v64;
+    v66 = *(_BYTE *)(v65 + 30);
+    if ( *(char *)(v65 + 24) < 0 )
     {
-      if ( (v85 & 8) != 0 )
+      if ( (v66 & 8) != 0 )
       {
-        v94 = *(_DWORD *)(v84 + 288) & 0xF;
-        if ( v94 == 3 )
+        v75 = *(_DWORD *)(v65 + 288) & 0xF;
+        if ( v75 == 3 )
         {
-          v95 = (*(_DWORD *)(v84 + 288) >> 8) & 0x1FF;
+          v76 = (*(_DWORD *)(v65 + 288) >> 8) & 0x1FF;
         }
-        else if ( (*(_DWORD *)(v84 + 232) & 0x400) != 0 )
+        else if ( (*(_DWORD *)(v65 + 232) & 0x400) != 0 )
         {
-          v95 = GetWindowDpiLastNotify((__int64)a1);
+          v76 = GetWindowDpiLastNotify((__int64)a1);
         }
-        else if ( !v94
-               && (v102 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
-               && (*(_DWORD *)(**(_QWORD **)(v102 + 8) + 64LL) & 1) != 0 )
+        else if ( !v75
+               && (v83 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
+               && (*(_DWORD *)(**(_QWORD **)(v83 + 8) + 64LL) & 1) != 0 )
         {
-          v95 = 96;
+          v76 = 96;
         }
         else
         {
-          v95 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
+          v76 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
         }
-        v35 += GetDpiDependentMetric(23, v95);
+        v28 += GetDpiDependentMetric(23, v76);
       }
     }
     else
     {
-      if ( (v85 & 8) != 0 )
+      if ( (v66 & 8) != 0 )
       {
-        if ( (v85 & 3) != 0 )
+        if ( (v66 & 3) != 0 )
         {
-          v86 = *(_DWORD *)(v84 + 288) & 0xF;
-          if ( v86 == 3 )
+          v67 = *(_DWORD *)(v65 + 288) & 0xF;
+          if ( v67 == 3 )
           {
-            v87 = (*(_DWORD *)(v84 + 288) >> 8) & 0x1FF;
+            v68 = (*(_DWORD *)(v65 + 288) >> 8) & 0x1FF;
           }
-          else if ( (*(_DWORD *)(v84 + 232) & 0x400) != 0 )
+          else if ( (*(_DWORD *)(v65 + 232) & 0x400) != 0 )
           {
-            v87 = GetWindowDpiLastNotify((__int64)a1);
+            v68 = GetWindowDpiLastNotify((__int64)a1);
           }
-          else if ( !v86
-                 && (v99 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
-                 && (*(_DWORD *)(**(_QWORD **)(v99 + 8) + 64LL) & 1) != 0 )
+          else if ( !v67
+                 && (v80 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
+                 && (*(_DWORD *)(**(_QWORD **)(v80 + 8) + 64LL) & 1) != 0 )
           {
-            v87 = 96;
+            v68 = 96;
           }
           else
           {
-            v87 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
+            v68 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
           }
-          v88 = GetDpiDependentMetric(12, v87);
-          v35 += v88 + 2 * v88;
+          v69 = GetDpiDependentMetric(12, v68);
+          v28 += v69 + 2 * v69;
         }
-        else if ( (*(_BYTE *)(v84 + 25) & 4) != 0 )
+        else if ( (*(_BYTE *)(v65 + 25) & 4) != 0 )
         {
-          v97 = *(_DWORD *)(v84 + 288) & 0xF;
-          if ( v97 == 3 )
+          v78 = *(_DWORD *)(v65 + 288) & 0xF;
+          if ( v78 == 3 )
           {
-            v98 = (*(_DWORD *)(v84 + 288) >> 8) & 0x1FF;
+            v79 = (*(_DWORD *)(v65 + 288) >> 8) & 0x1FF;
           }
-          else if ( (*(_DWORD *)(v84 + 232) & 0x400) != 0 )
+          else if ( (*(_DWORD *)(v65 + 232) & 0x400) != 0 )
           {
-            v98 = GetWindowDpiLastNotify((__int64)a1);
+            v79 = GetWindowDpiLastNotify((__int64)a1);
           }
-          else if ( !v97
-                 && (v103 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
-                 && (*(_DWORD *)(**(_QWORD **)(v103 + 8) + 64LL) & 1) != 0 )
+          else if ( !v78
+                 && (v84 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
+                 && (*(_DWORD *)(**(_QWORD **)(v84 + 8) + 64LL) & 1) != 0 )
           {
-            v98 = 96;
+            v79 = 96;
           }
           else
           {
-            v98 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
+            v79 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
           }
-          v35 += 2 * GetDpiDependentMetric(12, v98);
+          v28 += 2 * GetDpiDependentMetric(12, v79);
         }
-        if ( (unsigned int)HasCaptionIcon((__int64)a1, v85, v82, v83) )
+        if ( (unsigned int)HasCaptionIcon((__int64)a1) )
         {
-          v89 = *((_QWORD *)a1 + 5);
-          v90 = *(_DWORD *)(v89 + 288) & 0xF;
-          if ( v90 == 3 )
+          v70 = *((_QWORD *)a1 + 5);
+          v71 = *(_DWORD *)(v70 + 288) & 0xF;
+          if ( v71 == 3 )
           {
-            v91 = (*(_DWORD *)(v89 + 288) >> 8) & 0x1FF;
+            v72 = (*(_DWORD *)(v70 + 288) >> 8) & 0x1FF;
           }
-          else if ( (*(_DWORD *)(v89 + 232) & 0x400) != 0 )
+          else if ( (*(_DWORD *)(v70 + 232) & 0x400) != 0 )
           {
-            v91 = GetWindowDpiLastNotify((__int64)a1);
+            v72 = GetWindowDpiLastNotify((__int64)a1);
           }
-          else if ( !v90
-                 && (v100 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
-                 && (*(_DWORD *)(**(_QWORD **)(v100 + 8) + 64LL) & 1) != 0 )
+          else if ( !v71
+                 && (v81 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
+                 && (*(_DWORD *)(**(_QWORD **)(v81 + 8) + 64LL) & 1) != 0 )
           {
-            v91 = 96;
+            v72 = 96;
           }
           else
           {
-            v91 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
+            v72 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 272LL);
           }
-          v35 += GetDpiDependentMetric(13, v91);
+          v28 += GetDpiDependentMetric(13, v72);
         }
       }
-      v35 += 4 * *(_DWORD *)(GetDpiServerInfoForCurrentThread() + 16);
+      v28 += 4 * *(_DWORD *)(GetDpiServerInfoForCurrentThread() + 16);
     }
-    v35 += 4;
+    v28 += 4;
   }
   else
   {
-    v51 = v35;
+    v37 = v28;
   }
-  v52 = *(_DWORD *)(a2 + 24);
-  if ( v52 <= v35 )
+  v38 = *(_DWORD *)(a2 + 24);
+  if ( v38 <= v28 )
   {
-    v52 = v35;
+    v38 = v28;
   }
-  *(_DWORD *)(a2 + 24) = v52;
+  *(_DWORD *)(a2 + 24) = v38;
   result = *(unsigned int *)(a2 + 28);
-  if ( (int)result <= v51 )
+  if ( (int)result <= v37 )
   {
-    result = (unsigned int)v51;
+    result = (unsigned int)v37;
   }
   *(_DWORD *)(a2 + 28) = result;
   return result;

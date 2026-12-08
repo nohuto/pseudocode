@@ -24,7 +24,7 @@ __int64 __fastcall PspSetProcessTimerDelayForWin32(__int64 a1)
 
   v1 = (signed __int64 *)(a1 + 456);
   v6 = 0uLL;
-  v3 = KeAbPreAcquire(a1 + 456, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 456, 0LL);
   if ( _InterlockedCompareExchange64(v1, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v1, 0, v3, (__int64)v1);

@@ -27,8 +27,8 @@ __int64 __fastcall PsGetSupportedProcessorArchitectures(
   unsigned int v18; // eax
   int v19; // eax
 
-  IsMachineSupported = PsWow64IsMachineSupported(0x14Cu, a2);
-  v9 = PsWow64IsMachineSupported(0x1C4u, (unsigned int)-IsMachineSupported);
+  IsMachineSupported = PsWow64IsMachineSupported(332);
+  v9 = PsWow64IsMachineSupported(452);
   v10 = (IsMachineSupported != 0) + 2;
   if ( !v9 )
   {

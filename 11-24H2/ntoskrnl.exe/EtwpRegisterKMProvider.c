@@ -114,7 +114,7 @@ __int64 __fastcall EtwpRegisterKMProvider(
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
       v33 = (unsigned __int64 *)(*(_QWORD *)(v20 + 656) + 664LL);
-      v34 = KeAbPreAcquire((__int64)v33, 0LL, 0LL);
+      v34 = KeAbPreAcquire((__int64)v33, 0LL);
       v35 = v34;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v33, 0LL) )
       {
@@ -130,7 +130,7 @@ __int64 __fastcall EtwpRegisterKMProvider(
     v22 = (unsigned __int64 *)(BugCheckParameter2 + 664);
     v23 = BugCheckParameter2 + 664;
     --v21->KernelApcDisable;
-    v24 = KeAbPreAcquire(v23, 0LL, 0LL);
+    v24 = KeAbPreAcquire(v23, 0LL);
     v25 = v24;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v22, 0LL) )
     {

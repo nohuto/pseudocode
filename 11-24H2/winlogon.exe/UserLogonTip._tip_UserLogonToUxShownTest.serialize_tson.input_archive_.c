@@ -48,7 +48,7 @@ char __fastcall UserLogonTip::_tip_UserLogonToUxShownTest::serialize<tson::input
   if ( tson::input_archive::search((tson::input_archive *)a2) )
   {
     LOBYTE(v5) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)a2, v5, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)a2, v5);
     tson::read_buffer::consume_n(*(tson::read_buffer **)a2, &v19, 4uLL);
     v4 = v19;
   }

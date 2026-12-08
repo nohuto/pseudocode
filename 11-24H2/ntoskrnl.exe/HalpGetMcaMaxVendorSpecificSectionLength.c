@@ -6,16 +6,16 @@
  *     HalpGetCpuVendor
  */
 
-__int64 __fastcall HalpGetMcaMaxVendorSpecificSectionLength(__int64 a1, __int64 a2)
+__int64 HalpGetMcaMaxVendorSpecificSectionLength()
 {
-  char CpuVendor; // al
-  unsigned int v3; // ecx
+  unsigned __int8 CpuVendor; // al
+  unsigned int v1; // ecx
 
-  CpuVendor = HalpGetCpuVendor(a1, a2);
-  v3 = 166;
+  CpuVendor = HalpGetCpuVendor();
+  v1 = 166;
   if ( CpuVendor != 2 )
   {
     return 0;
   }
-  return v3;
+  return v1;
 }

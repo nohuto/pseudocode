@@ -287,7 +287,7 @@ LABEL_29:
         while ( v40 != v121 );
       }
       v28 = a5;
-      NvmeNamespaceQueueIo(v13, v125, a5, v35);
+      NvmeNamespaceQueueIo(v13, v125, a5);
       if ( !v15 )
       {
         goto LABEL_52;

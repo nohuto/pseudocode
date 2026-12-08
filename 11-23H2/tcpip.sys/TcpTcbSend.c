@@ -90,24 +90,24 @@ void __fastcall TcpTcbSend(PKSPIN_LOCK SpinLock, KIRQL a2, unsigned int a3, unsi
   __int64 v50; // r12
   __int64 v51; // r15
   _QWORD *v52; // r14
-  KSPIN_LOCK v53; // rbx
+  __int64 v53; // rbx
   signed __int64 (__fastcall *v54)(unsigned int *); // rax
-  _QWORD *v55; // r10
-  _QWORD *v56; // r13
+  __int64 v55; // r10
+  __int64 v56; // r13
   __int16 v57; // r12
   unsigned __int16 v58; // r8
   int v59; // r9d
-  _QWORD *v60; // r11
+  __int64 v60; // r11
   KSPIN_LOCK v61; // rcx
   int v62; // edx
-  KSPIN_LOCK v63; // rdi
+  __int64 v63; // rdi
   int v64; // r15d
   bool v65; // zf
   char v66; // al
   __int64 v67; // rax
   __int64 *v68; // rcx
-  void (__fastcall *v69)(__int64 *, unsigned __int8, _QWORD **); // rax
-  void (__fastcall *v70)(__int64 *, unsigned __int8, _QWORD **); // rdx
+  void (__fastcall *v69)(__int64 *, unsigned __int8, __int64 *); // rax
+  void (__fastcall *v70)(__int64 *, unsigned __int8, __int64 *); // rdx
   KSPIN_LOCK v71; // rdi
   _QWORD *v72; // rax
   __int64 *v73; // r8
@@ -273,15 +273,15 @@ void __fastcall TcpTcbSend(PKSPIN_LOCK SpinLock, KIRQL a2, unsigned int a3, unsi
   unsigned int v235; // [rsp+A8h] [rbp-58h] BYREF
   KSPIN_LOCK *v236; // [rsp+B0h] [rbp-50h]
   unsigned int *v237; // [rsp+B8h] [rbp-48h]
-  _QWORD *v238; // [rsp+C0h] [rbp-40h]
+  __int64 v238; // [rsp+C0h] [rbp-40h]
   int *v239; // [rsp+C8h] [rbp-38h]
   unsigned int *v240; // [rsp+D0h] [rbp-30h]
   int v241; // [rsp+D8h] [rbp-28h] BYREF
   int v242; // [rsp+DCh] [rbp-24h] BYREF
   PVOID P; // [rsp+E0h] [rbp-20h]
-  _QWORD *v244; // [rsp+E8h] [rbp-18h]
+  __int64 v244; // [rsp+E8h] [rbp-18h]
   KSPIN_LOCK v245; // [rsp+F0h] [rbp-10h]
-  KSPIN_LOCK v246; // [rsp+F8h] [rbp-8h]
+  __int64 v246; // [rsp+F8h] [rbp-8h]
   unsigned int *v247; // [rsp+100h] [rbp+0h]
   LARGE_INTEGER PerformanceFrequency; // [rsp+108h] [rbp+8h] BYREF
   LARGE_INTEGER v249; // [rsp+110h] [rbp+10h] BYREF
@@ -290,7 +290,7 @@ void __fastcall TcpTcbSend(PKSPIN_LOCK SpinLock, KIRQL a2, unsigned int a3, unsi
   PKSPIN_LOCK SpinLocka; // [rsp+128h] [rbp+28h]
   int *v253; // [rsp+130h] [rbp+30h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+138h] [rbp+38h] BYREF
-  _QWORD *v255[6]; // [rsp+150h] [rbp+50h] BYREF
+  __int64 v255[6]; // [rsp+150h] [rbp+50h] BYREF
   int v256; // [rsp+180h] [rbp+80h]
   int v257; // [rsp+184h] [rbp+84h]
   int v258; // [rsp+188h] [rbp+88h]
@@ -824,7 +824,7 @@ LABEL_38:
       v235 = v34 - v19;
       v40 = TcpBeginTcbSend((__int64)v4, 0LL, v235, v14, (__int64)&v232, (__int64)v228, v229, a4, P, 0LL);
       v41 = *v36;
-      v238 = (_QWORD *)v40;
+      v238 = v40;
       if ( (v41 & 0x1F) == 2 )
       {
         ExFreePoolWithTag(P, 'CFcT');
@@ -1468,7 +1468,7 @@ LABEL_55:
       *((_DWORD *)v4 + 112) = v133;
       *((_DWORD *)v4 + 127) = v49;
     }
-    v52 = v238;
+    v52 = (_QWORD *)v238;
     v4[v51] += v46;
     if ( !v52 )
     {
@@ -1500,17 +1500,17 @@ LABEL_55:
       }
       else
       {
-        ((void (__fastcall *)(KSPIN_LOCK, __int64, unsigned __int64))v54)(v53, v45, v43);
+        ((void (__fastcall *)(__int64, __int64, unsigned __int64))v54)(v53, v45, v43);
       }
     }
     *((_DWORD *)v4 + 29) |= 0x100000u;
     KeReleaseSpinLockFromDpcLevel(v4);
-    v55 = v4 + 14;
-    v56 = (_QWORD *)v4[3];
+    v55 = (__int64)(v4 + 14);
+    v56 = v4[3];
     v57 = v232 & 2;
     v58 = *((_WORD *)v4 + 87);
     v59 = (unsigned __int8)v228[0];
-    v60 = (_QWORD *)v4[115];
+    v60 = v4[115];
     v61 = v4[2];
     v62 = *((_DWORD *)v4 + 113);
     v63 = v4[114];
@@ -1530,10 +1530,10 @@ LABEL_55:
     {
       if ( (unsigned int)KfdGetLayerCacheEpoch(*(unsigned __int16 *)(v63 + 416), (__int64)&v242)
         && *(_DWORD *)(v63 + 408) == v242
-        && (v63 == -632LL || *(_DWORD *)(v63 + 652) == v64) )
+        && (v63 == -632 || *(_DWORD *)(v63 + 652) == v64) )
       {
         v61 = v245;
-        v55 = v4 + 14;
+        v55 = (__int64)(v4 + 14);
         v62 = (int)v233;
         v66 = 1;
         v58 = v221;
@@ -1542,7 +1542,7 @@ LABEL_55:
         goto LABEL_75;
       }
       v60 = v244;
-      v55 = v4 + 14;
+      v55 = (__int64)(v4 + 14);
       v59 = v225;
       v58 = v221;
       v62 = (int)v233;
@@ -1552,7 +1552,7 @@ LABEL_55:
 LABEL_75:
     if ( v66 != 1 )
     {
-      v52 = v238;
+      v52 = (_QWORD *)v238;
 LABEL_79:
       memset(v270, 0, 0xC8uLL);
       v270[3] = v244;
@@ -1620,20 +1620,20 @@ LABEL_79:
     v68 = *(__int64 **)(v61 + 40);
     v258 = 6;
     v262 = 0LL;
-    v255[1] = (_QWORD *)v63;
+    v255[1] = v63;
     v263 = 0LL;
     v255[3] = v60;
     v264 = 0LL;
     v255[4] = v56;
     v265 = 0LL;
-    v255[5] = (_QWORD *)v53;
+    v255[5] = v53;
     v266 = 0LL;
     v255[2] = v55;
     v267 = 0LL;
     v259 = v59;
     v268 = 0LL;
     v269 = 0LL;
-    v69 = *(void (__fastcall **)(__int64 *, unsigned __int8, _QWORD **))(v67 + 24);
+    v69 = *(void (__fastcall **)(__int64 *, unsigned __int8, __int64 *))(v67 + 24);
     LOBYTE(v70) = 1;
     if ( v69 == IpNlpFastSendDatagram )
     {

@@ -12,13 +12,12 @@
  *     ?zzzInputFocusLostWindowEventImpl@@YAXPEAUtagWND@@PEAUtagQ@@W4INPUTFOCUSEVENTSOURCE@@@Z
  */
 
-void __fastcall zzzInputFocusLostWindowEvent(__int64 *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall zzzInputFocusLostWindowEvent(__int64 *a1, __int64 a2)
 {
-  unsigned int v4; // ebx
+  int v2; // ebx
   __int64 UserSessionState; // rax
-  __int64 v7; // r9
 
-  v4 = a2;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  zzzInputFocusLostWindowEventImpl(a1, *(_QWORD *)(UserSessionState + 20056), v4, v7);
+  v2 = a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  zzzInputFocusLostWindowEventImpl(a1, *(_QWORD *)(UserSessionState + 20056), v2);
 }

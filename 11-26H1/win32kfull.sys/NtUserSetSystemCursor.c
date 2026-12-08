@@ -10,7 +10,7 @@
  *     HMValidateHandleWithDescriptor
  */
 
-__int64 __fastcall NtUserSetSystemCursor(__int64 a1, __int16 a2)
+__int64 __fastcall NtUserSetSystemCursor(__int64 a1, unsigned int a2)
 {
   __int64 v4; // rax
   __int64 v5; // rdx
@@ -18,8 +18,7 @@ __int64 __fastcall NtUserSetSystemCursor(__int64 a1, __int16 a2)
   __int64 v7; // rbx
   struct tagCURSOR *v8; // rdi
   struct tagTHREADINFO *v10; // rax
-  __int64 v11; // r8
-  __int64 v12; // rdx
+  __int64 v11; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   EnterCrit(0LL, 0LL);
@@ -30,8 +29,8 @@ __int64 __fastcall NtUserSetSystemCursor(__int64 a1, __int16 a2)
   {
     v10 = PtiCurrent();
     Win32HM_LockIntoThread<1>((__int64)v10, (__int64)v8, (__int64 *)BugCheckParameter3);
-    v7 = (unsigned __int8)zzzSetSystemCursor(v8, a2, v11);
-    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v12);
+    v7 = (unsigned __int8)zzzSetSystemCursor(v8, a2);
+    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v11);
   }
   UserSessionSwitchLeaveCrit(v6, v5);
   return v7;

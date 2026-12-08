@@ -47,7 +47,7 @@ __int64 __fastcall CmpInitHiveFromFile(
   int v21; // ebx
   char v22[8]; // [rsp+70h] [rbp-90h] BYREF
   ULONG_PTR v23; // [rsp+78h] [rbp-88h] BYREF
-  unsigned int v24; // [rsp+80h] [rbp-80h]
+  int v24; // [rsp+80h] [rbp-80h]
   unsigned int v25; // [rsp+84h] [rbp-7Ch] BYREF
   __int64 v26; // [rsp+88h] [rbp-78h] BYREF
   char *v27; // [rsp+90h] [rbp-70h]
@@ -135,20 +135,7 @@ LABEL_22:
     v16 = v22[0];
     v17 = v22[0] == 0 ? 5 : 0;
     memset_0(a10, 0, 0x1B0uLL);
-    v18 = CmpCreateHive(
-            &v23,
-            (HANDLE)v17,
-            v24,
-            v25,
-            0LL,
-            (__int64)Handle,
-            (__int64)a1,
-            a5,
-            0LL,
-            0LL,
-            0LL,
-            v32,
-            (__int64)a10);
+    v18 = CmpCreateHive(&v23, v17, v24, v25, 0LL, (__int64)Handle, (__int64)a1, a5, 0LL, 0LL, 0LL, v32, (__int64)a10);
     v14 = v18;
     if ( v18 != -1073741267 )
     {

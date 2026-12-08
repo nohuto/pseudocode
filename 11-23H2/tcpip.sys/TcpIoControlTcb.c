@@ -55,17 +55,13 @@ __int64 __fastcall TcpIoControlTcb(
   KSPIN_LOCK *v32; // rcx
   int v33; // ecx
   KIRQL v34; // r11
-  __int64 v35; // rdx
-  __int16 v36; // cx
-  char v37; // cl
-  __int64 v38; // r9
-  __int64 v39; // rdx
-  __int64 v40; // r8
-  __int64 v41; // rcx
-  __int64 v42; // rax
-  __int64 v43; // r8
-  KIRQL v44; // r9
-  GUID v45; // [rsp+30h] [rbp-48h] BYREF
+  __int16 v35; // cx
+  char v36; // cl
+  __int64 v37; // rcx
+  __int64 v38; // rax
+  __int64 v39; // r8
+  KIRQL v40; // r9
+  GUID v41; // [rsp+30h] [rbp-48h] BYREF
 
   if ( a4 <= 44 )
   {
@@ -246,23 +242,23 @@ LABEL_23:
         return (unsigned int)-1073741637;
       }
       v26 = KeAcquireSpinLockRaiseToDpc(SpinLock);
-      v13 = TcpValidateSetSilentModeRequest(SpinLock, v35);
+      v13 = TcpValidateSetSilentModeRequest(SpinLock);
       if ( v13 >= 0 )
       {
-        v36 = *((_WORD *)SpinLock + 407) | 8;
-        *((_WORD *)SpinLock + 407) = v36;
-        if ( dword_1C021B774 && (!TcpipTraceFiltersExist || (v36 & 0x80u) != 0) && (unk_1C0222703 & 0x10) != 0 )
+        v35 = *((_WORD *)SpinLock + 407) | 8;
+        *((_WORD *)SpinLock + 407) = v35;
+        if ( dword_1C021B774 && (!TcpipTraceFiltersExist || (v35 & 0x80u) != 0) && (unk_1C0222703 & 0x10) != 0 )
         {
-          *(_QWORD *)v45.Data4 = 0LL;
-          *(_QWORD *)&v45.Data1 = SpinLock;
-          McTemplateK0pqp_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &TCPIP_SILENTMODE, &v45, SpinLock, 0, 0LL);
+          *(_QWORD *)v41.Data4 = 0LL;
+          *(_QWORD *)&v41.Data1 = SpinLock;
+          McTemplateK0pqp_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &TCPIP_SILENTMODE, &v41, SpinLock, 0, 0LL);
         }
-        v37 = *((_BYTE *)SpinLock + 802);
-        if ( (v37 & 4) != 0 || (SpinLock[102] & 0x100) != 0 )
+        v36 = *((_BYTE *)SpinLock + 802);
+        if ( (v36 & 4) != 0 || (SpinLock[102] & 0x100) != 0 )
         {
           *((_DWORD *)SpinLock + 29) &= ~0x8000u;
           *((_DWORD *)SpinLock + 204) &= ~0x100u;
-          *((_BYTE *)SpinLock + 802) = v37 & 0xFB;
+          *((_BYTE *)SpinLock + 802) = v36 & 0xFB;
           TcpStopTimerTcbAndTraceInternal((__int64)SpinLock, 4, 4);
         }
       }
@@ -275,11 +271,11 @@ LABEL_39:
       return (unsigned int)-1073741306;
     }
     *(_QWORD *)&a->sa_family = 0LL;
-    LOBYTE(v38) = KeAcquireSpinLockRaiseToDpc(SpinLock);
-    TcpTotalInOrderTcbInput(SpinLock, v39, v40, v38);
-    v42 = TcpTotalAvailableTcbInput(v41);
-    v31 = v44;
-    *(_QWORD *)&a->sa_family = v42 + v43;
+    KeAcquireSpinLockRaiseToDpc(SpinLock);
+    TcpTotalInOrderTcbInput(SpinLock);
+    v38 = TcpTotalAvailableTcbInput(v37);
+    v31 = v40;
+    *(_QWORD *)&a->sa_family = v38 + v39;
 LABEL_53:
     KeReleaseSpinLock(v32, v31);
     *a9 = 8LL;

@@ -121,7 +121,7 @@ __int64 __fastcall MiQuerySpecialPurposeMemoryInformation(
       v4 = a1;
       goto LABEL_37;
     }
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v16);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(256LL, v22, 1901291853LL, CurrentProcessorColor | 0x80000000);
     if ( PoolMm )
     {

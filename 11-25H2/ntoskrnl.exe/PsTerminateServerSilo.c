@@ -18,7 +18,7 @@ void PsTerminateServerSilo(PESILO ServerSilo, NTSTATUS ExitStatus)
 
   if ( ServerSilo )
   {
-    if ( PsIsServerSilo((__int64)ServerSilo, ExitStatus) )
+    if ( PsIsServerSilo((__int64)ServerSilo) )
     {
       PspTerminateAllProcessesInJobHierarchy(v3, v2, 0);
     }

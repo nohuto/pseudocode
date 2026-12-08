@@ -23,20 +23,19 @@ __int64 __fastcall ParseTPerProperties(__int64 a1, __int64 a2, __int64 a3, int *
   unsigned int v11; // ecx
   __int64 *v12; // r12
   __int64 *v13; // r14
-  unsigned int v14; // eax
-  __int64 v15; // rdi
+  __int64 v14; // rdi
   const void *TokenData; // rax
-  size_t v17; // r8
-  unsigned __int64 v18; // rax
-  unsigned int v19; // eax
-  int v20; // r8d
+  size_t v16; // r8
+  unsigned __int64 v17; // rax
+  unsigned int v18; // eax
+  int v19; // r8d
+  int v20; // r9d
   int v21; // r9d
-  int v22; // r9d
-  WPP_TRACE_CONTROL_BLOCK *v23; // rcx
-  unsigned __int16 v24; // dx
+  WPP_TRACE_CONTROL_BLOCK *v22; // rcx
+  unsigned __int16 v23; // dx
+  __int64 v25; // [rsp+20h] [rbp-50h]
   __int64 v26; // [rsp+20h] [rbp-50h]
-  __int64 v27; // [rsp+20h] [rbp-50h]
-  int v28; // [rsp+30h] [rbp-40h]
+  int v27; // [rsp+30h] [rbp-40h]
   char Str1[40]; // [rsp+40h] [rbp-30h] BYREF
 
   if ( *(_DWORD *)(a3 + 8) != 5 || *(_DWORD *)(a3 + 12) != 1 )
@@ -52,14 +51,14 @@ __int64 __fastcall ParseTPerProperties(__int64 a1, __int64 a2, __int64 a3, int *
     }
     v8 = 1;
     LOBYTE(v9) = MEMORY[8];
-    v27 = MEMORY[0xC];
+    v26 = MEMORY[0xC];
     goto LABEL_8;
   }
   v6 = *(_QWORD *)(a3 + 16);
   v7 = *(_DWORD *)(v6 + 8);
   if ( v7 == 5 )
   {
-    v28 = 0;
+    v27 = 0;
     v11 = 0;
     v12 = *(__int64 **)(v6 + 16);
     while ( 1 )
@@ -73,9 +72,8 @@ __int64 __fastcall ParseTPerProperties(__int64 a1, __int64 a2, __int64 a3, int *
         v13 = (__int64 *)v12[2];
         if ( v13 )
         {
-          v14 = *((_DWORD *)v13 + 3);
-          v15 = *v13;
-          if ( v14 <= 0x20 && *(_DWORD *)(v15 + 12) <= 4u )
+          v14 = *v13;
+          if ( *((_DWORD *)v13 + 3) <= 0x20u && *(_DWORD *)(v14 + 12) <= 4u )
           {
             break;
           }
@@ -83,46 +81,45 @@ __int64 __fastcall ParseTPerProperties(__int64 a1, __int64 a2, __int64 a3, int *
       }
 LABEL_71:
       v12 = (__int64 *)*v12;
-      v28 = ++v11;
+      v27 = ++v11;
     }
-    TokenData = (const void *)GetTokenData(v12[2], a2, v14);
-    memmove(Str1, TokenData, v17);
-    v18 = *((unsigned int *)v13 + 3);
-    if ( v18 >= 0x21 )
+    TokenData = (const void *)GetTokenData(v12[2]);
+    memmove(Str1, TokenData, v16);
+    v17 = *((unsigned int *)v13 + 3);
+    if ( v17 >= 0x21 )
     {
       _report_rangecheckfailure();
     }
-    Str1[v18] = 0;
+    Str1[v17] = 0;
     if ( !_stricmp(Str1, "MaxComPacketSize") )
     {
-      v19 = *(_DWORD *)(v15 + 16);
-      a2 = 0x10000LL;
-      *a4 = v19;
-      v20 = 0x10000;
-      if ( v19 < 0x10000 )
+      v18 = *(_DWORD *)(v14 + 16);
+      *a4 = v18;
+      v19 = 0x10000;
+      if ( v18 < 0x10000 )
       {
-        v20 = v19;
+        v19 = v18;
       }
-      *(_DWORD *)(a1 + 44) = v20;
+      *(_DWORD *)(a1 + 44) = v19;
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && WPP_GLOBAL_Control->Level >= 4u )
       {
-        LODWORD(v26) = v20;
+        LODWORD(v25) = v19;
         WPP_SF_DD(
           WPP_GLOBAL_Control->Logger,
           0x10u,
           (__int64)&WPP_0fcae427bce03ba20eb03603e1248831_Traceguids,
           *a4,
-          v26);
+          v25);
       }
       goto LABEL_70;
     }
     if ( !_stricmp(Str1, "MaxResponseComPacketSize") )
     {
-      v21 = *(_DWORD *)(v15 + 16);
-      a4[1] = v21;
+      v20 = *(_DWORD *)(v14 + 16);
+      a4[1] = v20;
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && WPP_GLOBAL_Control->Level >= 4u )
       {
-        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_0fcae427bce03ba20eb03603e1248831_Traceguids, v21);
+        WPP_SF_d(WPP_GLOBAL_Control->Logger, 0x11u, (__int64)&WPP_0fcae427bce03ba20eb03603e1248831_Traceguids, v20);
       }
       if ( *a4
         && a4[1] > (unsigned int)*a4
@@ -135,91 +132,91 @@ LABEL_71:
     }
     if ( !_stricmp(Str1, "MaxPacketSize") )
     {
-      v22 = *(_DWORD *)(v15 + 16);
-      a4[2] = v22;
-      v23 = WPP_GLOBAL_Control;
+      v21 = *(_DWORD *)(v14 + 16);
+      a4[2] = v21;
+      v22 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_70;
       }
-      v24 = 19;
+      v23 = 19;
     }
     else if ( !_stricmp(Str1, "MaxIndTokenSize") )
     {
-      v22 = *(_DWORD *)(v15 + 16);
-      a4[3] = v22;
-      v23 = WPP_GLOBAL_Control;
+      v21 = *(_DWORD *)(v14 + 16);
+      a4[3] = v21;
+      v22 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_70;
       }
-      v24 = 20;
+      v23 = 20;
     }
     else if ( !_stricmp(Str1, "MaxPackets") )
     {
-      v22 = *(_DWORD *)(v15 + 16);
-      a4[4] = v22;
-      v23 = WPP_GLOBAL_Control;
+      v21 = *(_DWORD *)(v14 + 16);
+      a4[4] = v21;
+      v22 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_70;
       }
-      v24 = 21;
+      v23 = 21;
     }
     else if ( !_stricmp(Str1, "MaxSubpackets") )
     {
-      v22 = *(_DWORD *)(v15 + 16);
-      a4[5] = v22;
-      v23 = WPP_GLOBAL_Control;
+      v21 = *(_DWORD *)(v14 + 16);
+      a4[5] = v21;
+      v22 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_70;
       }
-      v24 = 22;
+      v23 = 22;
     }
     else if ( !_stricmp(Str1, "MaxMethods") )
     {
-      v22 = *(_DWORD *)(v15 + 16);
-      a4[6] = v22;
-      v23 = WPP_GLOBAL_Control;
+      v21 = *(_DWORD *)(v14 + 16);
+      a4[6] = v21;
+      v22 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_70;
       }
-      v24 = 23;
+      v23 = 23;
     }
     else if ( !_stricmp(Str1, "MaxSessions") )
     {
-      v22 = *(_DWORD *)(v15 + 16);
-      a4[7] = v22;
-      v23 = WPP_GLOBAL_Control;
+      v21 = *(_DWORD *)(v14 + 16);
+      a4[7] = v21;
+      v22 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_70;
       }
-      v24 = 24;
+      v23 = 24;
     }
     else if ( !_stricmp(Str1, "MaxAuthentications") )
     {
-      v22 = *(_DWORD *)(v15 + 16);
-      a4[8] = v22;
-      v23 = WPP_GLOBAL_Control;
+      v21 = *(_DWORD *)(v14 + 16);
+      a4[8] = v21;
+      v22 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_70;
       }
-      v24 = 25;
+      v23 = 25;
     }
     else if ( !_stricmp(Str1, "MaxTransactionLimit") )
     {
-      v22 = *(_DWORD *)(v15 + 16);
-      a4[9] = v22;
-      v23 = WPP_GLOBAL_Control;
+      v21 = *(_DWORD *)(v14 + 16);
+      a4[9] = v21;
+      v22 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_70;
       }
-      v24 = 26;
+      v23 = 26;
     }
     else
     {
@@ -227,18 +224,18 @@ LABEL_71:
       {
         goto LABEL_70;
       }
-      v22 = *(_DWORD *)(v15 + 16);
-      a4[10] = v22;
-      v23 = WPP_GLOBAL_Control;
+      v21 = *(_DWORD *)(v14 + 16);
+      a4[10] = v21;
+      v22 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control || WPP_GLOBAL_Control->Level < 4u )
       {
         goto LABEL_70;
       }
-      v24 = 27;
+      v23 = 27;
     }
-    WPP_SF_d(v23->Logger, v24, (__int64)&WPP_0fcae427bce03ba20eb03603e1248831_Traceguids, v22);
+    WPP_SF_d(v22->Logger, v23, (__int64)&WPP_0fcae427bce03ba20eb03603e1248831_Traceguids, v21);
 LABEL_70:
-    v11 = v28;
+    v11 = v27;
     goto LABEL_71;
   }
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && WPP_GLOBAL_Control->Level >= 2u )
@@ -252,9 +249,9 @@ LABEL_70:
   }
   v8 = 2;
   v9 = *(_DWORD *)(v6 + 8);
-  v27 = *(unsigned int *)(v6 + 12);
+  v26 = *(unsigned int *)(v6 + 12);
 LABEL_8:
   v10 = -1073741435;
-  TcglibEalLogError(*(int **)a1, "ErrInvalidTPerProp", v8, v9, v27, 0LL);
+  TcglibEalLogError(*(int **)a1, "ErrInvalidTPerProp", v8, v9, v26, 0LL);
   return v10;
 }

@@ -21,7 +21,7 @@ bool PoFxSystemLatencyNotify()
   CurrentThread = KeGetCurrentThread();
   v1 = 0;
   --CurrentThread->KernelApcDisable;
-  v2 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxPluginLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&PopFxPluginLock, 0, v2, (__int64)&PopFxPluginLock);

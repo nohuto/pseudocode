@@ -29,17 +29,16 @@ __int64 __fastcall SystemSettings::VirtualDesktops::TaskbarFilter::SetValue(
   __int64 v7; // rcx
   wil::TraceLoggingProvider *v8; // rax
   __int64 v9; // r8
-  __int64 v10; // r8
-  __int64 v11; // r9
-  VirtualDesktopsSettingsTelemetry *v12; // rcx
-  __int64 *v13; // rax
-  __int128 v15; // [rsp+30h] [rbp-50h] BYREF
-  _QWORD v16[2]; // [rsp+40h] [rbp-40h] BYREF
-  __int64 v17; // [rsp+50h] [rbp-30h] BYREF
-  std::_Ref_count_base *v18; // [rsp+58h] [rbp-28h]
+  __int64 v10; // r9
+  VirtualDesktopsSettingsTelemetry *v11; // rcx
+  __int64 *v12; // rax
+  __int128 v14; // [rsp+30h] [rbp-50h] BYREF
+  _QWORD v15[2]; // [rsp+40h] [rbp-40h] BYREF
+  __int64 v16; // [rsp+50h] [rbp-30h] BYREF
+  std::_Ref_count_base *v17; // [rsp+58h] [rbp-28h]
   LPCWCH lpString1; // [rsp+60h] [rbp-20h] BYREF
-  __int64 v20; // [rsp+68h] [rbp-18h]
-  __int64 v21; // [rsp+70h] [rbp-10h]
+  __int64 v19; // [rsp+68h] [rbp-18h]
+  __int64 v20; // [rsp+70h] [rbp-10h]
   HSTRING string; // [rsp+98h] [rbp+18h] BYREF
 
   ResourceStringById = (*(__int64 (__fastcall **)(struct Windows::Foundation::IPropertyValue *, HSTRING *))(*(_QWORD *)a2 + 152LL))(
@@ -48,11 +47,11 @@ __int64 __fastcall SystemSettings::VirtualDesktops::TaskbarFilter::SetValue(
   if ( ResourceStringById >= 0 )
   {
     lpString1 = 0LL;
+    v19 = 0LL;
     v20 = 0LL;
-    v21 = 0LL;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&lpString1);
+    v19 = -1LL;
     v20 = -1LL;
-    v21 = -1LL;
     ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
                            L"SystemSettings_VirtualDesktops_TaskbarFilter_On",
                            (char **)&lpString1,
@@ -70,29 +69,29 @@ __int64 __fastcall SystemSettings::VirtualDesktops::TaskbarFilter::SetValue(
       {
         ResourceStringById = SystemSettings::VirtualDesktops::DropDownBooleanSettingHelper::NotifySettingChanged(v7, 8u);
         v8 = VirtualDesktopsSettingsTelemetry::Instance();
-        if ( wil::TraceLoggingProvider::IsEnabled_(v8, 0, v9) )
+        if ( wil::TraceLoggingProvider::IsEnabled_(v8, 0) )
         {
           VirtualDesktopsSettingsTelemetry::Instance();
-          VirtualDesktopsSettingsTelemetry::TaskbarFilterChanged_(v12, v6);
+          VirtualDesktopsSettingsTelemetry::TaskbarFilterChanged_(v11, v6);
         }
         wil::details::FeatureImpl<__WilFeatureTraits_Feature_MultiTaskingSettingsRestore>::ReportUsage(
           (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_MultiTaskingSettingsRestore>::GetImpl'::`2'::impl,
           1u,
-          v10,
-          v11);
-        v13 = wil::cloud_store::load_async<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>(
+          v9,
+          v10);
+        v12 = wil::cloud_store::load_async<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>(
                 (SystemSettings::VirtualDesktops::TaskbarFilter *)((char *)this + 208),
-                &v17);
-        *(_QWORD *)&v15 = this;
-        BYTE8(v15) = v6;
+                &v16);
+        *(_QWORD *)&v14 = this;
+        BYTE8(v14) = v6;
         Concurrency::task<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>>::then<_lambda_12953389b29ff0ec579446f7710f84dc_>(
-          v13,
-          v16,
-          &v15);
-        Concurrency::task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>::~task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>((__int64)v16);
-        if ( v18 )
+          v12,
+          v15,
+          &v14);
+        Concurrency::task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>::~task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>((__int64)v15);
+        if ( v17 )
         {
-          std::_Ref_count_base::_Decref(v18);
+          std::_Ref_count_base::_Decref(v17);
         }
       }
     }

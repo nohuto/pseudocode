@@ -111,7 +111,7 @@ LABEL_22:
       *v23 = ValidPte;
       if ( v26 )
       {
-        MiWritePteShadow((__int64)v23, ValidPte);
+        MiWritePteShadow((__int64)v23);
       }
       v27 = (__int64)(v23 + 1);
       v28 = MiMakeProtectionPfnCompatible(a5 != 0 ? 1 : 4, v21);
@@ -140,7 +140,7 @@ LABEL_22:
       *(_QWORD *)v27 = v29;
       if ( v30 )
       {
-        MiWritePteShadow(v27, v29);
+        MiWritePteShadow(v27);
       }
       v31 = (v27 - 8) << 25 >> 16;
       v32 = v27 << 25 >> 16;
@@ -176,7 +176,7 @@ LABEL_22:
       *v23 = v34;
       if ( v35 )
       {
-        MiWritePteShadow((__int64)v23, v34);
+        MiWritePteShadow((__int64)v23);
       }
       v36 = ZeroPte;
       v37 = 0;
@@ -204,7 +204,7 @@ LABEL_66:
       v23[1] = v36;
       if ( v37 )
       {
-        MiWritePteShadow((__int64)(v23 + 1), v36);
+        MiWritePteShadow((__int64)(v23 + 1));
       }
       result = MiReturnPteMappingSet((__int64)&v41);
       ++a1;
@@ -258,7 +258,7 @@ LABEL_13:
     *v12 = v15;
     if ( v16 )
     {
-      MiWritePteShadow((__int64)v12, v15);
+      MiWritePteShadow((__int64)v12);
     }
     ++v12;
     ++v13;

@@ -71,8 +71,7 @@ LABEL_11:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IVirtualDesktopSwitchAnimator,IWeakReferenceSource,IVirtualDesktopSwitchAnimator2>::CanCastTo(
                   (__int64)(v18 + 1),
-                  v9,
-                  (__int64)v5);
+                  v9);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(void *))(*(_QWORD *)*v5 + 8LL))(*v5);

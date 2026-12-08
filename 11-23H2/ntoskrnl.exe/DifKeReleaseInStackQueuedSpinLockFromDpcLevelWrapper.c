@@ -12,22 +12,19 @@
 __int64 (__fastcall **__fastcall DifKeReleaseInStackQueuedSpinLockFromDpcLevelWrapper(signed __int64 a1))(_OWORD *)
 {
   __int64 *APIThunkContextById; // rax
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int64 *v6; // rbx
-  int v7; // eax
+  __int64 *v3; // rbx
+  int v4; // eax
   PVOID ReturnAddressForWrappers; // rax
   __int64 *i; // rdi
   __int64 (__fastcall **result)(_OWORD *); // rax
-  _QWORD *v11; // rdi
+  _QWORD *v8; // rdi
   _QWORD *j; // rbx
-  __int128 v13; // [rsp+20h] [rbp-18h] BYREF
+  __int128 v10; // [rsp+20h] [rbp-18h] BYREF
   void *retaddr; // [rsp+38h] [rbp+0h]
 
-  v13 = 0LL;
+  v10 = 0LL;
   APIThunkContextById = DifGetAPIThunkContextById(290);
-  v6 = APIThunkContextById;
+  v3 = APIThunkContextById;
   if ( !APIThunkContextById )
   {
     goto LABEL_17;
@@ -41,42 +38,42 @@ __int64 (__fastcall **__fastcall DifKeReleaseInStackQueuedSpinLockFromDpcLevelWr
   }
   else
   {
-    v7 = *((_DWORD *)APIThunkContextById + 3);
-    if ( (v7 & 0x18) != 0 )
+    v4 = *((_DWORD *)APIThunkContextById + 3);
+    if ( (v4 & 0x18) != 0 )
     {
       ReturnAddressForWrappers = retaddr;
 LABEL_9:
-      *(_QWORD *)&v13 = ReturnAddressForWrappers;
+      *(_QWORD *)&v10 = ReturnAddressForWrappers;
       goto LABEL_10;
     }
-    if ( (v7 & 4) != 0 )
+    if ( (v4 & 4) != 0 )
     {
 LABEL_8:
       ReturnAddressForWrappers = DifGetReturnAddressForWrappers();
       goto LABEL_9;
     }
   }
-  *(_QWORD *)&v13 = 0LL;
+  *(_QWORD *)&v10 = 0LL;
 LABEL_10:
-  *((_QWORD *)&v13 + 1) = a1;
-  for ( i = (__int64 *)v6[4]; i != v6 + 4; i = (__int64 *)*i )
+  *((_QWORD *)&v10 + 1) = a1;
+  for ( i = (__int64 *)v3[4]; i != v3 + 4; i = (__int64 *)*i )
   {
     if ( i != (__int64 *)16 )
     {
-      ((void (__fastcall *)(__int128 *))*(i - 1))(&v13);
+      ((void (__fastcall *)(__int128 *))*(i - 1))(&v10);
     }
   }
 LABEL_17:
-  result = (__int64 (__fastcall **)(_OWORD *))KxReleaseQueuedSpinLock(a1, v3, v4, v5);
-  if ( v6 )
+  result = (__int64 (__fastcall **)(_OWORD *))KxReleaseQueuedSpinLock(a1);
+  if ( v3 )
   {
-    v11 = v6 + 6;
-    for ( j = (_QWORD *)v6[6]; j != v11; j = (_QWORD *)*j )
+    v8 = v3 + 6;
+    for ( j = (_QWORD *)v3[6]; j != v8; j = (_QWORD *)*j )
     {
       result = (__int64 (__fastcall **)(_OWORD *))(j - 2);
       if ( j != (_QWORD *)16 )
       {
-        result = (__int64 (__fastcall **)(_OWORD *))result[1](&v13);
+        result = (__int64 (__fastcall **)(_OWORD *))result[1](&v10);
       }
     }
   }

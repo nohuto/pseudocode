@@ -21,72 +21,71 @@
 
 void __fastcall TxfRedoCreateAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CLFS_LSN *a4, PHANDLE FileHandle)
 {
-  __int64 v9; // rcx
-  char v10; // r13
-  WCHAR *v11; // rax
-  int v12; // eax
-  __int64 v13; // rcx
-  BOOLEAN v14; // bl
+  char v9; // r13
+  WCHAR *v10; // rax
+  int v11; // eax
+  __int64 v12; // rcx
+  BOOLEAN v13; // bl
   _DWORD *Pointer; // r14
-  int v16; // ecx
-  unsigned __int64 v17; // rax
-  __int64 v18; // rdx
-  unsigned __int64 v19; // rax
-  __int64 v20; // rdx
-  int v21; // edx
-  int v22; // ebx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  int v25; // eax
-  signed int v26; // edx
-  NTSTATUS v27; // eax
-  NTSTATUS v28; // ebx
-  PERESOURCE *v29; // r15
-  int v30; // esi
+  int v15; // ecx
+  unsigned __int64 v16; // rax
+  __int64 v17; // rdx
+  unsigned __int64 v18; // rax
+  __int64 v19; // rdx
+  int v20; // edx
+  int v21; // ebx
+  __int64 v22; // r8
+  __int64 v23; // r9
+  int v24; // eax
+  signed int v25; // edx
+  NTSTATUS v26; // eax
+  NTSTATUS v27; // ebx
+  PERESOURCE *v28; // r15
+  int v29; // esi
   unsigned int i; // eax
-  _DWORD *v32; // rdx
-  __int64 v33; // r8
-  __int64 v34; // r9
+  _DWORD *v31; // rdx
+  __int64 v32; // r8
+  __int64 v33; // r9
   int AllocationSize; // [rsp+20h] [rbp-178h]
   int AllocationSizea; // [rsp+20h] [rbp-178h]
   UNICODE_STRING Destination; // [rsp+88h] [rbp-110h] BYREF
-  __int64 v38; // [rsp+98h] [rbp-100h] BYREF
-  __int64 v39; // [rsp+A0h] [rbp-F8h] BYREF
-  __int64 v40; // [rsp+A8h] [rbp-F0h] BYREF
-  void *v41; // [rsp+B0h] [rbp-E8h] BYREF
+  __int64 v37; // [rsp+98h] [rbp-100h] BYREF
+  __int64 v38; // [rsp+A0h] [rbp-F8h] BYREF
+  __int64 v39; // [rsp+A8h] [rbp-F0h] BYREF
+  void *v40; // [rsp+B0h] [rbp-E8h] BYREF
   UNICODE_STRING Source; // [rsp+B8h] [rbp-E0h] BYREF
   _IO_STATUS_BLOCK IoStatusBlock; // [rsp+C8h] [rbp-D0h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+D8h] [rbp-C0h] BYREF
-  unsigned int *v45[12]; // [rsp+110h] [rbp-88h] BYREF
+  unsigned int *v44[12]; // [rsp+110h] [rbp-88h] BYREF
   __int64 Status; // [rsp+1B0h] [rbp+18h] BYREF
 
   Source = 0LL;
   *(_QWORD *)&Destination.Length = 0LL;
   Destination.Buffer = 0LL;
-  v41 = 0LL;
-  v39 = 0LL;
-  memset(v45, 0, 0x58uLL);
-  v10 = 0;
+  v40 = 0LL;
+  v38 = 0LL;
+  memset(v44, 0, 0x58uLL);
+  v9 = 0;
   Status = 0LL;
   IoStatusBlock.Pointer = 0LL;
-  v38 = 0LL;
-  v40 = 0LL;
+  v37 = 0LL;
+  v39 = 0LL;
   if ( *(_DWORD *)(a3 + 64) < 0x6Cu )
   {
-    TxfRaiseBoundsCheckFailure(v9);
+    TxfRaiseBoundsCheckFailure();
   }
   Source.MaximumLength = 2 * *(_WORD *)(a3 + 96);
   Source.Length = Source.MaximumLength;
   if ( Source.MaximumLength )
   {
-    v11 = (WCHAR *)(a3 + *(unsigned __int16 *)(a3 + 98));
+    v10 = (WCHAR *)(a3 + *(unsigned __int16 *)(a3 + 98));
   }
   else
   {
-    v11 = 0LL;
+    v10 = 0LL;
   }
-  Source.Buffer = v11;
-  v12 = TxfOpenFileCheckId(
+  Source.Buffer = v10;
+  v11 = TxfOpenFileCheckId(
           (_LIST_ENTRY *)a1,
           a2,
           a3,
@@ -95,14 +94,14 @@ void __fastcall TxfRedoCreateAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
           2,
           *(_BYTE *)(a3 + 74) & 8,
           0LL,
-          &v41,
-          &v39);
-  v14 = 0;
-  if ( v12 < 0 )
+          &v40,
+          &v38);
+  v13 = 0;
+  if ( v11 < 0 )
   {
     goto LABEL_83;
   }
-  NtfsDecodeFileObject(a1, v39, (__int64)&Status, &IoStatusBlock, (__int64)&v38, (__int64)&v40, 0);
+  NtfsDecodeFileObject(a1, v38, (__int64)&Status, &IoStatusBlock, (__int64)&v37, (__int64)&v39, 0);
   Pointer = IoStatusBlock.Pointer;
   if ( !ClfsLsnGreater(a4, (const CLFS_LSN *)IoStatusBlock.Pointer + 30) )
   {
@@ -120,22 +119,22 @@ void __fastcall TxfRedoCreateAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
         18916,
         "Status",
         *(_DWORD *)(a3 + 100));
-      v16 = *(_DWORD *)(a3 + 100);
-      if ( v16 == -1073741801
-        || (v17 = (unsigned int)(v16 + 1073741697), (unsigned int)v17 <= 0x22)
-        && (v18 = 0x408000001LL, _bittest64(&v18, v17)) )
+      v15 = *(_DWORD *)(a3 + 100);
+      if ( v15 == -1073741801
+        || (v16 = (unsigned int)(v15 + 1073741697), (unsigned int)v16 <= 0x22)
+        && (v17 = 0x408000001LL, _bittest64(&v17, v16)) )
       {
         ++*((_DWORD *)TxfData + 3);
       }
-      else if ( v16 == -1072037845
-             || v16 == -1073741202
-             || v16 == -1073741435
-             || v16 == -1073741496
-             || (v19 = (unsigned int)(v16 + 1073741667), (unsigned int)v19 <= 0x23)
-             && (v20 = 0x800000041LL, _bittest64(&v20, v19))
-             || (unsigned int)(v16 + 1073741811) <= 0x15 && (v21 = 2097219, _bittest(&v21, v16 + 1073741811))
-             || v16 == -2147483626
-             || v16 == -1072037841 )
+      else if ( v15 == -1072037845
+             || v15 == -1073741202
+             || v15 == -1073741435
+             || v15 == -1073741496
+             || (v18 = (unsigned int)(v15 + 1073741667), (unsigned int)v18 <= 0x23)
+             && (v19 = 0x800000041LL, _bittest64(&v19, v18))
+             || (unsigned int)(v15 + 1073741811) <= 0x15 && (v20 = 2097219, _bittest(&v20, v15 + 1073741811))
+             || v15 == -2147483626
+             || v15 == -1072037841 )
       {
         ++*((_DWORD *)TxfData + 4);
       }
@@ -146,7 +145,7 @@ void __fastcall TxfRedoCreateAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
       ExRaiseStatus(STATUS_LOG_CORRUPTION_DETECTED);
     }
     NtfsAcquireExclusiveFcb(a1, (__int64)Pointer, 0LL, 0);
-    if ( (*(_DWORD *)(v38 + 496) & 0x10000) != 0 )
+    if ( (*(_DWORD *)(v37 + 496) & 0x10000) != 0 )
     {
       if ( NtfsStatusDebugFlags )
       {
@@ -154,51 +153,51 @@ void __fastcall TxfRedoCreateAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
       }
       NtfsRaiseStatusInternal(a1, 0xC000026E, 0LL, 0LL, 3230125LL);
     }
-    v22 = *(_DWORD *)(*(unsigned __int16 *)(a3 + 106) + a3);
-    v10 = 1;
+    v21 = *(_DWORD *)(*(unsigned __int16 *)(a3 + 106) + a3);
+    v9 = 1;
     NtfsAcquireExclusiveScbEx((_QWORD *)a1, *(_QWORD *)(Status + 152), 0);
     NtfsCreateReparsePointInternal(
       a1,
       (__int64)Pointer,
       (char *)(a3 + *(unsigned __int16 *)(a3 + 106)),
       *(unsigned __int16 *)(a3 + 104),
-      v22,
+      v21,
       1,
-      v45);
-    if ( !a4 || (v25 = 1, (Pointer[1] & 0x100000) != 0) )
+      v44);
+    if ( !a4 || (v24 = 1, (Pointer[1] & 0x100000) != 0) )
     {
-      v25 = 0;
+      v24 = 0;
     }
     TxfUpdateTxfDataAttributeMembers(
       (_LIST_ENTRY *)a1,
       (__int64)Pointer,
+      v22,
       v23,
-      v24,
       AllocationSize,
       0,
-      v25,
+      v24,
       a4,
       0LL,
       0LL,
       0LL,
       0LL,
       0LL);
-    v26 = *(_DWORD *)(*(_QWORD *)(a1 + 136) + 20LL);
-    if ( v26 < 0 )
+    v25 = *(_DWORD *)(*(_QWORD *)(a1 + 136) + 20LL);
+    if ( v25 < 0 )
     {
       if ( NtfsStatusDebugFlags
-        && (unsigned int)v26 < 0xFFFFFFED
-        && v26 != -1073741802
-        && v26 != -1073741807
-        && (unsigned int)(v26 + 2147483643) > 1
-        && v26 != -1073741608 )
+        && (unsigned int)v25 < 0xFFFFFFED
+        && v25 != -1073741802
+        && v25 != -1073741807
+        && (unsigned int)(v25 + 2147483643) > 1
+        && v25 != -1073741608 )
       {
-        NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v26, 0x3149D1u);
+        NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, v25, 0x3149D1u);
       }
       NtfsRaiseStatusInternal(a1, *(_DWORD *)(*(_QWORD *)(a1 + 136) + 20LL), 0LL, 0LL, 3230161LL);
     }
     NtfsCheckpointCurrentTransaction(a1);
-    NtfsUpdateFileTimestampsForChange((__int64)Pointer, v40, ~(Pointer[44] >> 6) & 0x400000);
+    NtfsUpdateFileTimestampsForChange((__int64)Pointer, v39, ~(Pointer[44] >> 6) & 0x400000);
     goto LABEL_83;
   }
   Destination.MaximumLength = Source.MaximumLength + 2;
@@ -211,12 +210,12 @@ void __fastcall TxfRedoCreateAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
   *(&ObjectAttributes.Length + 1) = 0;
   memset(&ObjectAttributes.Attributes + 1, 0, 20);
   ObjectAttributes.Length = 48;
-  ObjectAttributes.RootDirectory = v41;
+  ObjectAttributes.RootDirectory = v40;
   ObjectAttributes.ObjectName = &Destination;
   ObjectAttributes.Attributes = OBJ_KERNEL_HANDLE;
   NtfsPurgeFileRecordCache(a1);
   *(_DWORD *)(a1 + 4) |= 0x200u;
-  v27 = IoCreateFileSpecifyDeviceObjectHint(
+  v26 = IoCreateFileSpecifyDeviceObjectHint(
           FileHandle,
           0xE0100u,
           &ObjectAttributes,
@@ -232,11 +231,11 @@ void __fastcall TxfRedoCreateAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
           0LL,
           0x900u,
           *(PVOID *)(*(_QWORD *)(Status + 248) + 8LL));
-  LODWORD(Status) = v27;
+  LODWORD(Status) = v26;
   *(_DWORD *)(a1 + 4) &= ~0x200u;
-  if ( v27 < 0 )
+  if ( v26 < 0 )
   {
-    v28 = Status;
+    v27 = Status;
     if ( NtfsStatusDebugFlags
       && (unsigned int)Status < 0xFFFFFFED
       && (_DWORD)Status != -1073741802
@@ -246,47 +245,47 @@ void __fastcall TxfRedoCreateAttr(__int64 a1, PRTL_AVL_TABLE *a2, __int64 a3, CL
     {
       NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)a1, Status, 0x31498Au);
     }
-    ExRaiseStatus(v28);
+    ExRaiseStatus(v27);
   }
-  v29 = 0LL;
+  v28 = 0LL;
   if ( *(_WORD *)Pointer == 1794 )
   {
-    v29 = (PERESOURCE *)Pointer;
+    v28 = (PERESOURCE *)Pointer;
   }
   else if ( *((_QWORD *)Pointer + 2) )
   {
-    v29 = (PERESOURCE *)*((_QWORD *)Pointer + 22);
+    v28 = (PERESOURCE *)*((_QWORD *)Pointer + 22);
   }
-  v30 = 1;
+  v29 = 1;
   while ( 1 )
   {
-    if ( ((_DWORD)v29[2] & 0x200) != 0
+    if ( ((_DWORD)v28[2] & 0x200) != 0
       && (*(_DWORD *)(a1 + 16) & 0x40000000) == 0
       && (*(_DWORD *)(*(_QWORD *)(a1 + 136) + 16LL) & 0x40000000) == 0
-      && !ExIsResourceAcquiredExclusiveLite((PERESOURCE)((char *)v29[12] + 2160)) )
+      && !ExIsResourceAcquiredExclusiveLite((PERESOURCE)((char *)v28[12] + 2160)) )
     {
-      if ( v14 )
+      if ( v13 )
       {
-        ExReleaseResourceLite(v29[14]);
+        ExReleaseResourceLite(v28[14]);
       }
-      KeWaitForSingleObject(v29[12][103].ExclusiveWaiters, Executive, 0, 0, 0LL);
+      KeWaitForSingleObject(v28[12][103].ExclusiveWaiters, Executive, 0, 0, 0LL);
       goto LABEL_67;
     }
-    if ( v14 )
+    if ( v13 )
     {
       break;
     }
 LABEL_67:
-    v14 = ExAcquireResourceExclusiveLite(v29[14], 1u);
-    if ( !v14 )
+    v13 = ExAcquireResourceExclusiveLite(v28[14], 1u);
+    if ( !v13 )
     {
       goto LABEL_75;
     }
   }
   for ( i = 0; i < 2; ++i )
   {
-    v32 = *(_DWORD **)(a1 + 8LL * i + 40);
-    if ( !v32 || v32 == Pointer )
+    v31 = *(_DWORD **)(a1 + 8LL * i + 40);
+    if ( !v31 || v31 == Pointer )
     {
       *(_QWORD *)(a1 + 8LL * i + 40) = Pointer;
       break;
@@ -294,7 +293,7 @@ LABEL_67:
   }
 LABEL_75:
   NtfsAcquireExclusiveFcb(a1, (__int64)Pointer, 0LL, 0);
-  if ( (*(_DWORD *)(v38 + 496) & 0x10000) != 0 )
+  if ( (*(_DWORD *)(v37 + 496) & 0x10000) != 0 )
   {
     if ( NtfsStatusDebugFlags )
     {
@@ -304,16 +303,16 @@ LABEL_75:
   }
   if ( !a4 || (Pointer[1] & 0x100000) != 0 )
   {
-    v30 = 0;
+    v29 = 0;
   }
   TxfUpdateTxfDataAttributeMembers(
     (_LIST_ENTRY *)a1,
     (__int64)Pointer,
+    v32,
     v33,
-    v34,
     AllocationSizea,
     0,
-    v30,
+    v29,
     a4,
     0LL,
     0LL,
@@ -322,9 +321,9 @@ LABEL_75:
     0LL);
   NtfsCheckpointCurrentTransaction(a1);
 LABEL_83:
-  if ( v10 )
+  if ( v9 )
   {
-    NtfsCleanupAttributeContext(v13, v45);
+    NtfsCleanupAttributeContext(v12, v44);
   }
   if ( Destination.Buffer )
   {

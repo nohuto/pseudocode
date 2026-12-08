@@ -6,8 +6,8 @@
  *     TcpCloseTcb
  */
 
-void __fastcall TcpTlConnectionCloseEndpointCalloutRoutine(PVOID Parameter)
+void __fastcall TcpTlConnectionCloseEndpointCalloutRoutine(PKSPIN_LOCK *Parameter)
 {
-  TcpCloseTcb(*(unsigned __int16 **)Parameter, *((KSPIN_LOCK **)Parameter + 1));
+  TcpCloseTcb(*Parameter, Parameter[1]);
   *((_DWORD *)Parameter + 4) = 259;
 }

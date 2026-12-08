@@ -46,16 +46,16 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
   __int64 v19; // rcx
   unsigned __int16 v20; // bx
   unsigned int PagingFileOffset; // edx
-  struct _KPRCB *v22; // r9
-  __int64 v23; // r8
-  unsigned __int8 v24; // bl
-  ULONG_PTR v25; // rbx
+  unsigned __int8 v22; // bl
+  ULONG_PTR v23; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v29; // eax
-  bool v30; // zf
-  unsigned __int8 v31; // al
+  int v27; // eax
+  bool v28; // zf
+  unsigned __int8 v29; // al
+  struct _KPRCB *v30; // r9
+  _DWORD *v31; // r8
   int v32; // eax
   unsigned __int8 v33; // [rsp+30h] [rbp-39h]
   unsigned __int8 v34; // [rsp+30h] [rbp-39h]
@@ -116,10 +116,10 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v29 = ~(unsigned __int16)(-1LL << (v16 + 1));
-      v30 = (v29 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v29;
-      if ( v30 )
+      v27 = ~(unsigned __int16)(-1LL << (v16 + 1));
+      v28 = (v27 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v27;
+      if ( v28 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         v16 = v33;
@@ -148,7 +148,6 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
   ContainingPageTable = MiCapturePageFileInfoInline((unsigned __int64 *)(v10 + 16), 0, 0);
   v20 = ContainingPageTable;
   PagingFileOffset = MiGetPagingFileOffset((unsigned __int64)&ContainingPageTable);
-  v23 = 1LL;
   if ( (v20 & 4) != 0 )
   {
     MiUpdatePageFileBlockOwner(
@@ -163,38 +162,38 @@ __int64 __fastcall MiDemoteCombinedPte(__int64 a1, unsigned __int64 a2, unsigned
     MiIdentifyPfn(v9, &v42);
   }
   _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-  if ( (_DWORD)KiIrqlFlags && (v31 = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & 1) != 0) && v31 <= 0xFu )
+  if ( (_DWORD)KiIrqlFlags && (v29 = KeGetCurrentIrql(), ((unsigned __int8)KiIrqlFlags & 1) != 0) && v29 <= 0xFu )
   {
-    v24 = v34;
-    if ( v34 <= 0xFu && v31 >= 2u )
+    v22 = v34;
+    if ( v34 <= 0xFu && v29 >= 2u )
     {
-      v22 = KeGetCurrentPrcb();
-      v23 = (__int64)v22->SchedulerAssist;
+      v30 = KeGetCurrentPrcb();
+      v31 = v30->SchedulerAssist;
       v32 = ~(unsigned __int16)(-1LL << (v34 + 1));
-      v30 = (v32 & *(_DWORD *)(v23 + 20)) == 0;
-      *(_DWORD *)(v23 + 20) &= v32;
-      if ( v30 )
+      v28 = (v32 & v31[5]) == 0;
+      v31[5] &= v32;
+      if ( v28 )
       {
-        KiRemoveSystemWorkPriorityKick(v22);
+        KiRemoveSystemWorkPriorityKick(v30);
       }
     }
   }
   else
   {
-    v24 = v34;
+    v22 = v34;
   }
-  __writecr8(v24);
+  __writecr8(v22);
   if ( (v37 & 0x200) != 0 )
   {
     v37 = v37 & 0xFFFFFFFFFFFFF5DFuLL | 0x820;
     MiWriteValidPteNewProtection(v38, v37);
   }
-  v25 = 48 * v40 - 0x220000000000LL;
+  v23 = 48 * v40 - 0x220000000000LL;
   if ( (WsleContents & 0xF) == 8 )
   {
-    MiUnlockPageTableCharges(48 * v40 - 0x220000000000LL, 1, v23, (__int64)v22);
+    MiUnlockPageTableCharges(48 * v40 - 0x220000000000LL, 1);
   }
-  MiLockAndDecrementShareCount(v25, 0);
+  MiLockAndDecrementShareCount(v23, 0);
   MiUpdateWorkingSetPrivateSize(a1, v12, 1uLL, 0);
   if ( v7 )
   {

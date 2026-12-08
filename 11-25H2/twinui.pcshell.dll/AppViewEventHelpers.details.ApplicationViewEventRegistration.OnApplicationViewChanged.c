@@ -28,7 +28,7 @@ __int64 __fastcall AppViewEventHelpers::details::ApplicationViewEventRegistratio
   int Interface; // ebx
   HRESULT (__stdcall *QueryInterface)(IInspectable *, const IID *const, void **); // rax
   void (*Release)(void); // rax
-  __int64 (__fastcall *v16)(RTL_SRWLOCK *, struct Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem *, unsigned int, __int64); // rax
+  __int64 (__fastcall *v16)(RTL_SRWLOCK *, struct Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem *, unsigned int); // rax
   unsigned int v17; // ebx
   const char *v18; // r9
   __int64 result; // rax
@@ -119,14 +119,18 @@ __int64 __fastcall AppViewEventHelpers::details::ApplicationViewEventRegistratio
     }
     if ( v11 )
     {
-      v16 = (__int64 (__fastcall *)(RTL_SRWLOCK *, struct Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem *, unsigned int, __int64))*((_QWORD *)v11->Ptr + 3);
+      v16 = (__int64 (__fastcall *)(RTL_SRWLOCK *, struct Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem *, unsigned int))*((_QWORD *)v11->Ptr + 3);
       if ( v16 == AppViewDataSourceAdapterBase::OnApplicationViewChanged )
       {
-        v17 = AppViewDataSourceAdapterBase::OnApplicationViewChanged(v11, a2, a3, a4);
+        v17 = AppViewDataSourceAdapterBase::OnApplicationViewChanged(v11, a2, a3);
       }
       else
       {
-        v17 = v16(v11, a2, a3, a4);
+        v17 = ((__int64 (__fastcall *)(RTL_SRWLOCK *, struct Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem *, _QWORD, __int64))v16)(
+                v11,
+                a2,
+                a3,
+                a4);
       }
       if ( v23 )
       {

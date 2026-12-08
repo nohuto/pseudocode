@@ -33,7 +33,7 @@ void __fastcall MiFreeForkMaps(__int64 a1)
     {
       goto LABEL_7;
     }
-    PteAddress = (_QWORD *)MiGetPteAddress(v5, CLFS_LSN_NULL_EXT);
+    PteAddress = (_QWORD *)MiGetPteAddress(v5);
   }
   *PteAddress = v4;
 LABEL_7:

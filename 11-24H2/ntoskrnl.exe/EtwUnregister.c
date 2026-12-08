@@ -78,7 +78,7 @@ NTSTATUS __stdcall EtwUnregister(REGHANDLE RegHandle)
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     v3 = (unsigned __int64 *)(*(_QWORD *)((RegHandle & -(__int64)(RegHandle != 0)) + 0x28) + 664LL);
-    v4 = KeAbPreAcquire((__int64)v3, 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)v3, 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
     {
@@ -93,7 +93,7 @@ NTSTATUS __stdcall EtwUnregister(REGHANDLE RegHandle)
   v6 = KeGetCurrentThread();
   --v6->KernelApcDisable;
   v7 = (unsigned __int64 *)(v1[4] + 664LL);
-  v8 = KeAbPreAcquire((__int64)v7, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)v7, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
   {

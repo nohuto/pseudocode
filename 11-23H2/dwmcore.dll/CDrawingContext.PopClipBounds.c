@@ -24,7 +24,7 @@ void __fastcall CDrawingContext::PopClipBounds(CDrawingContext *this)
   v3 = *((_QWORD *)this + 113);
   v4 = 0LL;
   --*(_QWORD *)(v3 - 168);
-  CScopedClipStack::GetTopGpuClipInScope((CDrawingContext *)((char *)this + 896), 0LL, 1, (__int64)&v4, v4);
+  CScopedClipStack::GetTopGpuClipInScope((CDrawingContext *)((char *)this + 896), 0LL, 1);
   if ( !TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::DoesContain((float *)this + 57, (float *)&v4) )
   {
     *((_BYTE *)this + 8169) = 1;

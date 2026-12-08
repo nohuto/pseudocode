@@ -134,7 +134,7 @@ __int64 __fastcall PfpPrefetchFilesTrickle(_QWORD *a1)
               *v14 = v16;
               memmove((void *)(v12 + 16), (const void *)(v12 + 8 * (v13 + 2LL)), 8LL * v17);
               *(_QWORD *)(v12 + 16) |= (8 * (v22 & 7)) | (unsigned __int64)(*(_DWORD *)(*a1 + 28LL) & 7);
-              v18 = MmPrefetchPagesEx(1LL, (__int64)&v25, 0LL);
+              v18 = MmPrefetchPagesEx(1u, (__int64)&v25, 0LL);
               PfpUpdateRepurposedByPrefetch((_OWORD *)a1 + 3, (unsigned int)*v14);
               if ( v18 < 0 )
               {

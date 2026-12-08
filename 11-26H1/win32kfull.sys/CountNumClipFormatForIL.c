@@ -21,14 +21,12 @@ __int64 __fastcall CountNumClipFormatForIL(const struct tagUIPI_INFO *a1, __int6
   __int64 v8; // xmm0_8
   unsigned int v9; // eax
   __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  char v13; // al
-  unsigned int v14; // ecx
-  __int64 v16; // [rsp+20h] [rbp-28h] BYREF
-  int v17; // [rsp+28h] [rbp-20h]
-  __int64 v18; // [rsp+30h] [rbp-18h] BYREF
-  unsigned int v19; // [rsp+38h] [rbp-10h]
+  char v11; // al
+  unsigned int v12; // ecx
+  __int64 v14; // [rsp+20h] [rbp-28h] BYREF
+  int v15; // [rsp+28h] [rbp-20h]
+  __int64 v16; // [rsp+30h] [rbp-18h] BYREF
+  unsigned int v17; // [rsp+38h] [rbp-10h]
 
   v2 = *(unsigned int **)(a2 + 96);
   v3 = 0;
@@ -43,28 +41,28 @@ __int64 __fastcall CountNumClipFormatForIL(const struct tagUIPI_INFO *a1, __int6
         --v5;
         if ( (unsigned int)Feature_NTUSER_Compartment__private_IsEnabledDeviceUsageNoInline() )
         {
-          v13 = IsClipFormatVisibleToConsumer(*v2, (const struct tagUIPI_INFO *)v6, a1);
+          v11 = IsClipFormatVisibleToConsumer(*v2, (const struct tagUIPI_INFO *)v6, a1);
         }
         else
         {
           v7 = *((_DWORD *)a1 + 2);
-          v16 = *(_QWORD *)a1;
+          v14 = *(_QWORD *)a1;
           v8 = *(_QWORD *)v6;
-          v17 = v7;
+          v15 = v7;
           v9 = v6[2];
-          v18 = v8;
-          v19 = v9;
-          v13 = (unsigned int)CheckClipboardAccessForIntegrityLevel(&v18, (__int64)&v16)
-             || !(unsigned int)IsFmtBlocked(*v2, v10, v11, v12);
+          v16 = v8;
+          v17 = v9;
+          v11 = (unsigned int)CheckClipboardAccessForIntegrityLevel(&v16, (__int64)&v14)
+             || !(unsigned int)IsFmtBlocked(*v2, v10);
         }
-        v14 = v3 + 1;
-        if ( !v13 )
+        v12 = v3 + 1;
+        if ( !v11 )
         {
-          v14 = v3;
+          v12 = v3;
         }
         v2 += 8;
         v6 += 8;
-        v3 = v14;
+        v3 = v12;
       }
       while ( v5 );
     }

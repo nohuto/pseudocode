@@ -49,15 +49,14 @@ __int64 __fastcall MiInitializeDynamicBitmap(_QWORD *a1, unsigned __int64 a2, __
   unsigned __int64 v22; // rax
   __int64 v23; // rcx
   unsigned __int64 v24; // rax
-  __int64 v25; // r9
-  bool v26; // [rsp+20h] [rbp-78h]
-  unsigned int v27; // [rsp+28h] [rbp-70h]
-  __int64 v28; // [rsp+30h] [rbp-68h]
-  __int64 v29; // [rsp+38h] [rbp-60h] BYREF
-  __int64 v30; // [rsp+40h] [rbp-58h]
-  unsigned __int8 v34; // [rsp+B8h] [rbp+20h]
+  bool v25; // [rsp+20h] [rbp-78h]
+  int v26; // [rsp+28h] [rbp-70h]
+  __int64 v27; // [rsp+30h] [rbp-68h]
+  __int64 v28; // [rsp+38h] [rbp-60h] BYREF
+  __int64 v29; // [rsp+40h] [rbp-58h]
+  unsigned __int8 v33; // [rsp+B8h] [rbp+20h]
 
-  v29 = 0LL;
+  v28 = 0LL;
   PteAddress = MiGetPteAddress(a2);
   v8 = ((unsigned __int64)(v5 + 7) >> 15) + (((v6 & 0xFFF) + 4095 + (((unsigned __int64)(v5 + 7) >> 3) & 0xFFF)) >> 12);
   SystemRegionType = MiGetSystemRegionType(v6);
@@ -66,13 +65,13 @@ __int64 __fastcall MiInitializeDynamicBitmap(_QWORD *a1, unsigned __int64 a2, __
   {
     v10 = 9;
   }
-  v27 = v10;
+  v26 = v10;
   if ( (a4 & 1) == 0 && !(unsigned int)MiMakeZeroedPageTables(PteAddress, PteAddress + 8 * (v8 - 1), 1, v10) )
   {
     return 0LL;
   }
-  v28 = 0LL;
-  v30 = 0LL;
+  v27 = 0LL;
+  v29 = 0LL;
   if ( (a4 & 2) != 0 )
   {
     v11 = qword_140C697D0;
@@ -84,7 +83,7 @@ __int64 __fastcall MiInitializeDynamicBitmap(_QWORD *a1, unsigned __int64 a2, __
     v12 = qword_140C69850;
   }
   AnyMultiplexedVm = 0LL;
-  v34 = 17;
+  v33 = 17;
   v14 = 0LL;
   v15 = 0LL;
   ValidPte = MiMakeValidPte(PteAddress, v11, 536870913);
@@ -93,7 +92,7 @@ __int64 __fastcall MiInitializeDynamicBitmap(_QWORD *a1, unsigned __int64 a2, __
     goto LABEL_17;
   }
   v17 = (a4 & 4) != 0;
-  v26 = v17;
+  v25 = v17;
   do
   {
     if ( (PteAddress & 0xFFF) == 0 && v17 && v8 - v15 >= 0x200 )
@@ -102,12 +101,12 @@ __int64 __fastcall MiInitializeDynamicBitmap(_QWORD *a1, unsigned __int64 a2, __
       if ( !(_DWORD)InitializationPhase )
       {
 LABEL_22:
-        v29 = MI_READ_PTE_LOCK_FREE(v21);
+        v28 = MI_READ_PTE_LOCK_FREE(v21);
         MiTransformValidPteInPlace((volatile signed __int64 *)v21, v21, v12, 1);
-        v22 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v29);
-        MiSetPfnLink((_QWORD *)(48 * ((v22 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL), v28);
-        v28 = v23;
-        v30 = MiPartitionIdToPointer((*(_QWORD *)(v23 + 40) >> 43) & 0x3FF);
+        v22 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v28);
+        MiSetPfnLink((_QWORD *)(48 * ((v22 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL), v27);
+        v27 = v23;
+        v29 = MiPartitionIdToPointer((*(_QWORD *)(v23 + 40) >> 43) & 0x3FF);
         v15 += 511LL;
         PteAddress = (__int64)((v21 << 25) + 0x10000000) >> 16;
         goto LABEL_15;
@@ -115,7 +114,7 @@ LABEL_22:
       if ( !AnyMultiplexedVm )
       {
         AnyMultiplexedVm = MiGetAnyMultiplexedVm(3);
-        v34 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+        v33 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
       }
       if ( v14 )
       {
@@ -152,11 +151,11 @@ LABEL_12:
     *(_QWORD *)PteAddress = v18;
     if ( v19 )
     {
-      MiWritePteShadow(PteAddress, v18);
+      MiWritePteShadow(PteAddress);
     }
     PteAddress += 8LL;
 LABEL_15:
-    v17 = v26;
+    v17 = v25;
     ++v15;
   }
   while ( v15 < v8 );
@@ -166,15 +165,15 @@ LABEL_15:
     {
       MiUnlockPageTable((__int64)AnyMultiplexedVm, v14);
     }
-    MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v34);
+    MiUnlockWorkingSetShared((__int64)AnyMultiplexedVm, v33);
   }
 LABEL_17:
   *a1 = a3;
   a1[1] = a2;
-  if ( v28 )
+  if ( v27 )
   {
-    v24 = MiReturnPfnList(v28);
-    MiReturnSplitPageCharges(v30, v24, v27, v25);
+    v24 = MiReturnPfnList(v27);
+    MiReturnSplitPageCharges(v29, v24, v26);
   }
   return 1LL;
 }

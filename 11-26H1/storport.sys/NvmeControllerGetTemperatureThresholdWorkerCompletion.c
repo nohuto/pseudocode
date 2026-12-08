@@ -343,7 +343,7 @@ LABEL_106:
     }
     goto LABEL_66;
   }
-  v30 = (unsigned __int8)TemperatureFromKelvinToCelsius(*a3, 0LL, *((_QWORD *)v11 + 1) + 16LL * v11[1], v11 + 2);
+  v30 = (unsigned __int8)TemperatureFromKelvinToCelsius(*a3);
   if ( *v29 )
   {
     *(_WORD *)(v9 + 30) = v30;

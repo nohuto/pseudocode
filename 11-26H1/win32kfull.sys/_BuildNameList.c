@@ -68,7 +68,7 @@ __int64 __fastcall BuildNameList(__int64 a1, _DWORD *a2, unsigned int a3, _DWORD
   }
   else
   {
-    v14 = *(_QWORD *)(W32GetUserSessionState(v8, v7, v9) + 64648);
+    v14 = *(_QWORD *)(W32GetUserSessionState(v8, v7) + 64648);
     v15 = 256;
     v27 = 256;
     v16 = (PGENERIC_MAPPING)WinStaMapping;

@@ -9,28 +9,28 @@
  *     RtlpRemoveInvertedFunctionTableEntry
  */
 
-void __fastcall RtlRemoveInvertedFunctionTable(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall RtlRemoveInvertedFunctionTable(__int64 a1)
 {
-  __int64 v4; // rcx
-  unsigned __int8 v5; // bl
-  __int64 v6; // r9
-  bool v7; // zf
+  __int64 v2; // rcx
+  unsigned __int8 v3; // bl
+  __int64 v4; // r9
+  bool v5; // zf
 
-  v5 = MmLockLoadedModuleListExclusive(a1, a2, a3);
-  v6 = (unsigned int)(PsInvertedFunctionTable[0] - 1);
+  v3 = MmLockLoadedModuleListExclusive();
+  v4 = (unsigned int)(PsInvertedFunctionTable[0] - 1);
   if ( PsInvertedFunctionTable[0] != 1 )
   {
-    while ( a1 != *((_QWORD *)&xmmword_141200030 + 3 * v6 + 1) )
+    while ( a1 != *((_QWORD *)&xmmword_141200030 + 3 * v4 + 1) )
     {
-      v7 = (_DWORD)v6 == 1;
-      v6 = (unsigned int)(v6 - 1);
-      if ( v7 )
+      v5 = (_DWORD)v4 == 1;
+      v4 = (unsigned int)(v4 - 1);
+      if ( v5 )
       {
         goto LABEL_4;
       }
     }
-    RtlpRemoveInvertedFunctionTableEntry(v4, v6);
+    RtlpRemoveInvertedFunctionTableEntry(v2, v4);
   }
 LABEL_4:
-  MmUnlockLoadedModuleListExclusive(v5);
+  MmUnlockLoadedModuleListExclusive(v3);
 }

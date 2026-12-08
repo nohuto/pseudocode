@@ -23,7 +23,7 @@ __int64 __fastcall DisplayID_GetCtaColorimetryData(const struct DisplayIDObj *a1
   }
   v6 = 0LL;
   v5 = 0;
-  result = DisplayID_FindCtaExtendedDataBlock((__int64)a1, 5, &v6, &v5);
+  result = DisplayID_FindCtaExtendedDataBlock((__int64 *)a1, 5, &v6, &v5);
   if ( (int)result >= 0 )
   {
     if ( v5 >= 3u )

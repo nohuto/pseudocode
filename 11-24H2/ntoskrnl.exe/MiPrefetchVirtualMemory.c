@@ -304,7 +304,7 @@ LABEL_54:
         BugCheckParameter2 = (ULONG_PTR)v38;
         if ( v38 )
         {
-          v39 = KeAbPreAcquire((__int64)v38, 0LL, 0LL);
+          v39 = KeAbPreAcquire((__int64)v38, 0LL);
           v87 = (__int64)v39;
           v5 = (ULONG_PTR)v39;
           if ( v39 )
@@ -686,7 +686,7 @@ LABEL_118:
     MiDereferenceInPageAutoBoostLock((volatile signed __int64 *)BugCheckParameter2);
     BugCheckParameter2 = 0LL;
   }
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   --BYTE6(CurrentThread[1].Queue);
   return (unsigned int)v35;
 }

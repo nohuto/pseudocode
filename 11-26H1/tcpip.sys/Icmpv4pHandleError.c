@@ -34,15 +34,14 @@ void __fastcall Icmpv4pHandleError(__int64 a1, __int64 a2)
   unsigned __int8 v19; // di
   __int64 v20; // rcx
   _WORD *v21; // rdx
-  __int64 v22; // rdx
-  __int64 v23; // rdi
-  int *v24; // r8
-  int *v25; // rax
-  volatile signed __int32 *v26; // rcx
-  __int64 v27; // rax
-  __int64 v28; // rcx
-  int v29; // r9d
-  __int128 v30; // [rsp+40h] [rbp-128h]
+  __int64 v22; // rdi
+  int *v23; // r8
+  int *v24; // rax
+  volatile signed __int32 *v25; // rcx
+  __int64 v26; // rax
+  __int64 v27; // rcx
+  int v28; // r9d
+  __int128 v29; // [rsp+40h] [rbp-128h]
   _OWORD Storage[4]; // [rsp+50h] [rbp-118h] BYREF
 
   v2 = *(_QWORD *)(a2 + 8);
@@ -63,7 +62,7 @@ void __fastcall Icmpv4pHandleError(__int64 a1, __int64 a2)
   v15 = *(_OWORD *)(a2 + 112);
   v16 = *(_OWORD *)(a2 + 128);
   v17 = *(_OWORD *)(a2 + 144);
-  v30 = *(_OWORD *)(a2 + 160);
+  v29 = *(_OWORD *)(a2 + 160);
   if ( v7 >= *(_DWORD *)(v5->Link.Region + 40) )
   {
     NdisAdvanceNetBufferDataStart(v5, 8u, 0, 0LL);
@@ -87,10 +86,10 @@ void __fastcall Icmpv4pHandleError(__int64 a1, __int64 a2)
   {
     if ( v5->DataLength < v19 )
     {
-      v29 = 7;
+      v28 = 7;
 LABEL_27:
       *(_DWORD *)(v2 + 140) = -1073741250;
-      LogIcmpReceiveDrop((__int64)&Ipv4Global, *(_BYTE *)a1, *(_BYTE *)(a1 + 1), v29, 62, (__int64 *)a2, 0, -536854120);
+      LogIcmpReceiveDrop((__int64)&Ipv4Global, *(_BYTE *)a1, *(_BYTE *)(a1 + 1), v28, 62, (__int64 *)a2, 0, -536854120);
       goto LABEL_19;
     }
     DataBuffer = NdisGetDataBuffer(v5, v19, Storage, 4u, 0);
@@ -115,39 +114,39 @@ LABEL_27:
   *(_DWORD *)(a2 + 176) = IppGetExternalScopeId(*(_DWORD **)(v20 + 8), v21);
   do
   {
-    v23 = *(int *)(a2 + 44);
-    if ( (_DWORD)v23 == 59 )
+    v22 = *(int *)(a2 + 44);
+    if ( (_DWORD)v22 == 59 )
     {
       break;
     }
-    if ( (_DWORD)v23 == 17 && *((_WORD *)off_14021D9B0 + 2) == 2 && IppIsUdpEspPacket(*(PNET_BUFFER *)(v2 + 8)) )
+    if ( (_DWORD)v22 == 17 && *((_WORD *)off_14021D9B0 + 2) == 2 && IppIsUdpEspPacket(*(PNET_BUFFER *)(v2 + 8)) )
     {
-      v24 = (int *)&IpUdpEspDemux;
-      v25 = (int *)off_14021D908;
-      v26 = (volatile signed __int32 *)&unk_14021D934;
+      v23 = (int *)&IpUdpEspDemux;
+      v24 = (int *)off_14021D908;
+      v25 = (volatile signed __int32 *)&unk_14021D934;
     }
     else
     {
-      v24 = &Ipv4Global + 18 * v23 + 126;
-      v25 = &Ipv4Global + 18 * v23 + 128;
-      v26 = &Ipv4Global + 18 * v23 + 139;
+      v23 = &Ipv4Global + 18 * v22 + 126;
+      v24 = &Ipv4Global + 18 * v22 + 128;
+      v25 = &Ipv4Global + 18 * v22 + 139;
     }
-    if ( !*(_QWORD *)v25 && !RoReferenceEx(v26, v22, v24) || !v24 )
+    if ( !*(_QWORD *)v24 && !RoReferenceEx(v25) || !v23 )
     {
-      v29 = 8;
+      v28 = 8;
       goto LABEL_27;
     }
-    IppDeliverControlToProtocol((__int64)v24, a2);
-    v27 = *(_QWORD *)(a2 + 8);
+    IppDeliverControlToProtocol((__int64)v23, a2);
+    v26 = *(_QWORD *)(a2 + 8);
   }
-  while ( v27 && *(_DWORD *)(v27 + 140) == 261 );
+  while ( v26 && *(_DWORD *)(v26 + 140) == 261 );
 LABEL_19:
-  v28 = *(_QWORD *)(a2 + 8);
-  if ( v28 )
+  v27 = *(_QWORD *)(a2 + 8);
+  if ( v27 )
   {
-    if ( *(_DWORD *)(v28 + 140) )
+    if ( *(_DWORD *)(v27 + 140) )
     {
-      NetioRetreatNetBuffer(*(_NET_BUFFER **)(v28 + 8), *(_DWORD *)(a2 + 48) - _mm_cvtsi128_si32(v11), 0);
+      NetioRetreatNetBuffer(*(_NET_BUFFER **)(v27 + 8), *(_DWORD *)(a2 + 48) - _mm_cvtsi128_si32(v11), 0);
       *(_OWORD *)a2 = v8;
       *(_OWORD *)(a2 + 16) = v9;
       *(_OWORD *)(a2 + 32) = v10;
@@ -158,12 +157,12 @@ LABEL_19:
       *(_OWORD *)(a2 + 112) = v15;
       *(_OWORD *)(a2 + 128) = v16;
       *(_OWORD *)(a2 + 144) = v17;
-      *(_OWORD *)(a2 + 160) = v30;
+      *(_OWORD *)(a2 + 160) = v29;
       *(_QWORD *)(a2 + 176) = v6;
     }
     else
     {
-      NetioDereferenceNetBufferList(v28, 0LL);
+      NetioDereferenceNetBufferList(v27, 0LL);
       *(_QWORD *)(a2 + 8) = 0LL;
     }
   }

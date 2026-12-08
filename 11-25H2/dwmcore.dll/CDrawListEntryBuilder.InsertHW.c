@@ -25,11 +25,10 @@ __int64 __fastcall CDrawListEntryBuilder::InsertHW(
         CDrawListEntryBuilder *this,
         struct PrimitiveGeometryDesc *a2,
         struct PrimitiveVertexAttributesDesc *a3,
-        __int64 a4,
+        LPVOID *p_lpMem,
         char a5)
 {
   signed __int32 BuiltHWPrimitiveEntry; // r14d
-  LPVOID *p_lpMem; // rbx
   struct PrimitiveGeometryDesc *v8; // rsi
   struct CPrimitiveColor *v10; // r13
   int v11; // ebx
@@ -109,7 +108,6 @@ __int64 __fastcall CDrawListEntryBuilder::InsertHW(
   __int64 v85; // [rsp+240h] [rbp+140h] BYREF
 
   BuiltHWPrimitiveEntry = 0;
-  p_lpMem = (LPVOID *)a4;
   v8 = a2;
   if ( !a3 )
   {
@@ -134,7 +132,7 @@ LABEL_3:
     *((_BYTE *)this + 4493) = 0;
     goto LABEL_4;
   }
-  if ( !*((_BYTE *)this + 4493) || operator!=((float *)this + 1118, (float *)a2, (__int64)a3, a4) )
+  if ( !*((_BYTE *)this + 4493) || operator!=((float *)this + 1118, (float *)a2) )
   {
     BuiltHWPrimitiveEntry = CDrawListEntryBuilder::ExtractBuiltHWPrimitiveEntry(this, (int)a2, 0LL, 0LL);
     if ( BuiltHWPrimitiveEntry < 0 )

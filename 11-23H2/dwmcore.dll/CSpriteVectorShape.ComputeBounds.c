@@ -37,8 +37,7 @@ void __fastcall CSpriteVectorShape::ComputeBounds(CSpriteVectorShape *this, __in
     }
     if ( *((_BYTE *)this + 97)
       || *((_QWORD *)this + 13)
-      && (v6 = (int)CShapePtr::GetTightBounds((__int64 *)&v9, (__int64)this + 80, 0LL) >= 0,
-          (*((_BYTE *)this + 97) = v6) != 0) )
+      && (v6 = (int)CShapePtr::GetTightBounds((__int64 *)&v9) >= 0, (*((_BYTE *)this + 97) = v6) != 0) )
     {
       TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::Inflate((float *)this + 20, 0.25, 0.25);
       *((_BYTE *)this + 97) = (int)CShapePtr::GetWidenedBounds(&v9, (__int64)this + 144, v7, 0LL) >= 0;

@@ -356,7 +356,7 @@ LABEL_21:
         if ( (*(_DWORD *)(j + 168) & 0x400) == 0 && (*(_DWORD *)(j + 184) & 0x80u) != 0 )
         {
           v42 = *(_QWORD *)(j + 480);
-          if ( *(_DWORD *)(v42 + 24) == 7 || (unsigned int)RIMIsTouchPointerDevice(v42, v12, v14) )
+          if ( *(_DWORD *)(v42 + 24) == 7 || (unsigned int)RIMIsTouchPointerDevice(v42) )
           {
             v43 = RIMIsParentCommon(
                     (__int64)v15,

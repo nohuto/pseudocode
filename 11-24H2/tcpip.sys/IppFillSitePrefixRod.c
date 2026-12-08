@@ -20,7 +20,7 @@ void __fastcall IppFillSitePrefixRod(__int64 a1, __int64 a2)
   {
     if ( a2 )
     {
-      v2 = IppTicksToSeconds(*(_DWORD *)(a1 + 28), a2, a2, a1);
+      v2 = IppTicksToSeconds(*(_DWORD *)(a1 + 28));
       *v3 = v2;
       v5 = IppTicksToSeconds(*(_DWORD *)(v4 + 32));
       *(_DWORD *)(v6 + 4) = v5;

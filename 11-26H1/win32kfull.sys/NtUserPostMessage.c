@@ -27,10 +27,8 @@ __int64 __fastcall NtUserPostMessage(__int64 a1, unsigned int a2, unsigned __int
   struct tagTHREADINFO *v19; // rcx
   _QWORD *CurrentThreadWin32Thread; // rax
   __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  const struct tagTHREADINFO *v24; // rcx
-  int v25; // eax
+  const struct tagTHREADINFO *v22; // rcx
+  int v23; // eax
 
   v4 = a2;
   EnterCrit(0LL, 1LL);
@@ -103,9 +101,9 @@ LABEL_19:
     if ( (_DWORD)v4 == 274 && a3 == 61488 )
     {
       CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v9, v8);
-      v24 = CurrentThreadWin32Thread ? (const struct tagTHREADINFO *)*CurrentThreadWin32Thread : 0LL;
-      LOBYTE(v25) = IAMThreadAccessGranted(v24, v21, v22, v23);
-      if ( v25 )
+      v22 = CurrentThreadWin32Thread ? (const struct tagTHREADINFO *)*CurrentThreadWin32Thread : 0LL;
+      LOBYTE(v23) = IAMThreadAccessGranted(v22, v21);
+      if ( v23 )
       {
         v14 = 1;
       }

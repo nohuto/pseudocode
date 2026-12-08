@@ -36,7 +36,7 @@ NTSTATUS NtAssignProcessToJobObject(HANDLE JobHandle, HANDLE ProcessHandle)
     {
       v6 = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ProcessHandle,
-             0x101u,
+             257,
              (__int64)PsProcessType,
              PreviousMode,
              'bJsP',

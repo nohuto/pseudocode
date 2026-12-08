@@ -95,7 +95,7 @@ __int64 __fastcall CRemoteRenderTarget::ProcessUpdateTransform(
   v17 = (float)(int)*v9;
   v22 = (float)v16;
   v23 = v17;
-  CMILMatrix::InferAffineMatrix((CRemoteRenderTarget *)((char *)this + 224), (__int64)v4, (__int64)&v21);
+  CMILMatrix::InferAffineMatrix((CRemoteRenderTarget *)((char *)this + 224));
   result = 0LL;
   *((_BYTE *)this + 141) = 1;
   return result;

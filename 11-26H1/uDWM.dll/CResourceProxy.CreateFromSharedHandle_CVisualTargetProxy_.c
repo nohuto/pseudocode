@@ -52,7 +52,7 @@ __int64 __fastcall CResourceProxy::CreateFromSharedHandle<CVisualTargetProxy>(
     v14 = 0LL;
     goto LABEL_7;
   }
-  v10 = CVisualTargetProxy::CVisualTargetProxy(v9, a1, v13);
+  v10 = CVisualTargetProxy::CVisualTargetProxy(v9, a1);
   v14 = v10;
   if ( !v10 )
   {

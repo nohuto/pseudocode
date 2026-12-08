@@ -23,49 +23,47 @@ __int64 *__fastcall std::_Regex_replace1<std::back_insert_iterator<std::wstring>
   unsigned __int16 *v7; // rsi
   int v10; // r12d
   __int64 v11; // r13
-  __int64 *v12; // rax
-  __int64 v13; // rdx
-  unsigned __int16 *v14; // r9
-  __int64 *v15; // r8
-  __int64 v16; // r8
-  __int64 *v17; // rax
-  char *v18; // rdi
-  _QWORD *v19; // rax
-  _QWORD *v20; // rdx
-  int v21; // eax
-  unsigned __int16 *v23; // [rsp+20h] [rbp-81h]
-  __int16 v24; // [rsp+28h] [rbp-79h]
-  __int64 v25; // [rsp+30h] [rbp-71h] BYREF
-  __int64 v26; // [rsp+40h] [rbp-61h] BYREF
-  char v27; // [rsp+48h] [rbp-59h]
-  __int128 v28; // [rsp+50h] [rbp-51h]
-  __int128 v29; // [rsp+60h] [rbp-41h]
-  unsigned __int16 *v30; // [rsp+70h] [rbp-31h]
-  char v31; // [rsp+78h] [rbp-29h]
-  __int128 v32; // [rsp+80h] [rbp-21h]
-  char v33; // [rsp+90h] [rbp-11h]
-  _QWORD v34[2]; // [rsp+98h] [rbp-9h] BYREF
-  char v35; // [rsp+A8h] [rbp+7h]
-  __int64 v36; // [rsp+F0h] [rbp+4Fh] BYREF
-  __int64 v37; // [rsp+100h] [rbp+5Fh] BYREF
+  unsigned __int16 *v12; // r9
+  __int64 *v13; // r8
+  __int64 v14; // r8
+  __int64 *v15; // rax
+  char *v16; // rdi
+  _QWORD *v17; // rax
+  _QWORD *v18; // rdx
+  int v19; // eax
+  unsigned __int16 *v21; // [rsp+20h] [rbp-81h]
+  __int16 v22; // [rsp+28h] [rbp-79h]
+  __int64 v23; // [rsp+30h] [rbp-71h] BYREF
+  __int64 v24; // [rsp+40h] [rbp-61h] BYREF
+  char v25; // [rsp+48h] [rbp-59h]
+  __int128 v26; // [rsp+50h] [rbp-51h]
+  __int128 v27; // [rsp+60h] [rbp-41h]
+  unsigned __int16 *v28; // [rsp+70h] [rbp-31h]
+  char v29; // [rsp+78h] [rbp-29h]
+  __int128 v30; // [rsp+80h] [rbp-21h]
+  char v31; // [rsp+90h] [rbp-11h]
+  _QWORD v32[2]; // [rsp+98h] [rbp-9h] BYREF
+  char v33; // [rsp+A8h] [rbp+7h]
+  __int64 v34; // [rsp+F0h] [rbp+4Fh] BYREF
+  __int64 v35; // [rsp+100h] [rbp+5Fh] BYREF
 
   v7 = a3;
+  v24 = 0LL;
+  v25 = 0;
   v26 = 0LL;
-  v27 = 0;
+  v27 = 0LL;
   v28 = 0LL;
-  v29 = 0LL;
+  v29 = 0;
   v30 = 0LL;
   v31 = 0;
-  v32 = 0LL;
+  v32[0] = 0LL;
+  v32[1] = 0LL;
   v33 = 0;
-  v34[0] = 0LL;
-  v34[1] = 0LL;
-  v35 = 0;
   v10 = 0;
   if ( std::_Regex_search2<unsigned short const *,std::allocator<std::sub_match<unsigned short const *>>,unsigned short,std::regex_traits<unsigned short>,unsigned short const *>(
          a3,
          a4,
-         (__int64)&v26,
+         (__int64)&v24,
          a5,
          0,
          (__int64)a3) )
@@ -73,69 +71,69 @@ __int64 *__fastcall std::_Regex_replace1<std::back_insert_iterator<std::wstring>
     v11 = a6;
     while ( 1 )
     {
-      v12 = std::_Copy_unchecked<unsigned short const *,unsigned short const *,std::back_insert_iterator<std::wstring>>(
-              &v36,
-              *((unsigned __int16 **)&v29 + 1),
-              v30,
-              a2);
-      v14 = (unsigned __int16 *)std::wstring::c_str(v11, v13, v12);
-      v23 = &v14[*(_QWORD *)(v11 + 16)];
-      v16 = *v15;
+      std::_Copy_unchecked<unsigned short const *,unsigned short const *,std::back_insert_iterator<std::wstring>>(
+        &v34,
+        *((unsigned __int16 **)&v27 + 1),
+        v28,
+        a2);
+      v12 = (unsigned __int16 *)std::wstring::c_str(v11);
+      v21 = &v12[*(_QWORD *)(v11 + 16)];
+      v14 = *v13;
       if ( (v10 & 0x400) != 0 )
       {
-        v17 = std::_Format_sed<unsigned short const *,std::allocator<std::sub_match<unsigned short const *>>,unsigned short const *,std::back_insert_iterator<std::wstring>>(
-                &v37,
-                (__int64)&v26,
-                v16,
+        v15 = std::_Format_sed<unsigned short const *,std::allocator<std::sub_match<unsigned short const *>>,unsigned short const *,std::back_insert_iterator<std::wstring>>(
+                &v35,
+                (__int64)&v24,
                 v14,
-                v23);
+                v12,
+                v21);
       }
       else
       {
-        v17 = std::_Format_default<unsigned short const *,std::allocator<std::sub_match<unsigned short const *>>,unsigned short const *,std::back_insert_iterator<std::wstring>>(
-                &v25,
-                &v26,
-                v16,
+        v15 = std::_Format_default<unsigned short const *,std::allocator<std::sub_match<unsigned short const *>>,unsigned short const *,std::back_insert_iterator<std::wstring>>(
+                &v23,
+                &v24,
                 v14,
-                v23,
-                v24);
+                v12,
+                v21,
+                v22);
       }
-      a2 = *v17;
-      v18 = (char *)v28;
-      v19 = v34;
-      if ( (*((_QWORD *)&v28 + 1) - (_QWORD)v28) / 24LL )
+      a2 = *v15;
+      v16 = (char *)v26;
+      v17 = v32;
+      if ( (*((_QWORD *)&v26 + 1) - (_QWORD)v26) / 24LL )
       {
-        v19 = (_QWORD *)v28;
+        v17 = (_QWORD *)v26;
       }
-      v7 = (unsigned __int16 *)v19[1];
+      v7 = (unsigned __int16 *)v17[1];
       if ( v7 == a4 )
       {
         break;
       }
-      if ( (*((_QWORD *)&v28 + 1) - (_QWORD)v28) / 24LL )
+      if ( (*((_QWORD *)&v26 + 1) - (_QWORD)v26) / 24LL )
       {
-        v20 = (_QWORD *)v28;
+        v18 = (_QWORD *)v26;
       }
       else
       {
-        v18 = (char *)v34;
-        v20 = v34;
+        v16 = (char *)v32;
+        v18 = v32;
       }
-      if ( *(_QWORD *)v18 != v20[1] )
+      if ( *(_QWORD *)v16 != v18[1] )
       {
         v10 |= 0x100u;
       }
-      v21 = 0x2000;
-      if ( *(_QWORD *)v18 != v20[1] )
+      v19 = 0x2000;
+      if ( *(_QWORD *)v16 != v18[1] )
       {
-        v21 = 0;
+        v19 = 0;
       }
       if ( !std::_Regex_search2<unsigned short const *,std::allocator<std::sub_match<unsigned short const *>>,unsigned short,std::regex_traits<unsigned short>,unsigned short const *>(
               v7,
               a4,
-              (__int64)&v26,
+              (__int64)&v24,
               a5,
-              v10 | v21,
+              v10 | v19,
               (__int64)v7) )
       {
         goto LABEL_17;
@@ -145,16 +143,16 @@ __int64 *__fastcall std::_Regex_replace1<std::back_insert_iterator<std::wstring>
   else
   {
 LABEL_17:
-    v18 = (char *)v28;
+    v16 = (char *)v26;
   }
   *a1 = *std::_Copy_unchecked<unsigned short const *,unsigned short const *,std::back_insert_iterator<std::wstring>>(
-           &v36,
+           &v34,
            v7,
            a4,
            a2);
-  if ( v18 )
+  if ( v16 )
   {
-    std::_Deallocate<16,0>(v18, (const struct std::nothrow_t *)(24 * (((_QWORD)v29 - (_QWORD)v18) / 24LL)));
+    std::_Deallocate<16,0>(v16, (const struct std::nothrow_t *)(24 * (((_QWORD)v27 - (_QWORD)v16) / 24LL)));
   }
   return a1;
 }

@@ -22,7 +22,7 @@ volatile signed __int32 *__fastcall ExReferenceHandleDebugInfo(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   v2 = (unsigned __int64 *)(a1 + 56);
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire(a1 + 56, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a1 + 56, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {
@@ -42,6 +42,6 @@ volatile signed __int32 *__fastcall ExReferenceHandleDebugInfo(__int64 a1)
     ExfTryToWakePushLock((volatile signed __int64 *)v2);
   }
   KeAbPostRelease((ULONG_PTR)v2);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return v6;
 }

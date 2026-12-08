@@ -44,7 +44,7 @@ void __fastcall CcZeroEndOfLastPage(PFILE_OBJECT FileObject)
   }
   if ( (*((_BYTE *)FileObject->FsContext + 6) & 4) != 0 )
   {
-    CcFlushCachePriv(FileObject->SectionObjectPointer, 0LL, 0LL, 0LL, 0, &v5, 0LL);
+    CcFlushCachePriv(FileObject->SectionObjectPointer, 0LL, 0, 0LL, 0, &v5, 0LL);
     if ( !(_DWORD)v5 )
     {
       CcPurgeCacheSection(FileObject->SectionObjectPointer, 0LL, 0, 0);

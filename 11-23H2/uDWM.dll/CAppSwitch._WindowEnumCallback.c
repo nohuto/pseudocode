@@ -120,7 +120,7 @@ char __fastcall CAppSwitch::_WindowEnumCallback(__int64 a1, __int64 a2, char a3,
               PVLTarget,
               (struct tagRECT *)(v10 & -(__int64)(v11 != 0)),
               0LL,
-              0x11u,
+              17,
               1,
               &v37);
       v9 = v25;
@@ -171,7 +171,7 @@ char __fastcall CAppSwitch::_WindowEnumCallback(__int64 a1, __int64 a2, char a3,
                 v20,
                 (struct tagRECT *)(a2 + 684),
                 0LL,
-                0xFFFFFFFF,
+                -1,
                 1,
                 &v37);
         v9 = v21;
@@ -190,7 +190,7 @@ char __fastcall CAppSwitch::_WindowEnumCallback(__int64 a1, __int64 a2, char a3,
                 v20,
                 0LL,
                 0LL,
-                0xFFFFFFFF,
+                -1,
                 1,
                 &v37);
         v9 = v22;
@@ -228,7 +228,7 @@ char __fastcall CAppSwitch::_WindowEnumCallback(__int64 a1, __int64 a2, char a3,
               v18,
               0LL,
               0LL,
-              0xFFFFFFFF,
+              -1,
               1,
               &v37);
       v9 = v19;
@@ -262,7 +262,7 @@ char __fastcall CAppSwitch::_WindowEnumCallback(__int64 a1, __int64 a2, char a3,
                 v15,
                 (struct tagRECT *)(a2 + 684),
                 0LL,
-                0xFFFFFFFF,
+                -1,
                 1,
                 &v37);
         v9 = v16;
@@ -281,7 +281,7 @@ char __fastcall CAppSwitch::_WindowEnumCallback(__int64 a1, __int64 a2, char a3,
                 v15,
                 0LL,
                 0LL,
-                0xFFFFFFFF,
+                -1,
                 1,
                 &v37);
         v9 = v17;

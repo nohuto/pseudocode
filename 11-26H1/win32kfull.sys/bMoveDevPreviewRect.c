@@ -95,7 +95,7 @@ __int64 __fastcall bMoveDevPreviewRect(Gre::Base *a1, __int64 a2, char a3, __int
       }
       else
       {
-        updated = bSetPreviewRectContent((Gre::Base *)((char *)v24 + 80), (const struct _RECTL *)a2, v11, v17);
+        updated = bSetPreviewRectContent((Gre::Base *)((char *)v24 + 80), (const struct _RECTL *)a2);
       }
       v20 = updated;
     }

@@ -46,6 +46,6 @@ void __fastcall VerifierMmProbeAndLockPages(ULONG_PTR BugCheckParameter2, char a
   ((void (__fastcall *)(ULONG_PTR, __int64, _QWORD))pXdvMmProbeAndLockPages)(BugCheckParameter2, v9, a3);
   if ( (MmVerifierData & 0x1000) != 0 )
   {
-    ViTargetAddToCounter(retaddr, 184LL, 0xC0u, *(unsigned int *)(BugCheckParameter2 + 40));
+    ViTargetAddToCounter(retaddr, 0xB8u, 0xC0u, *(unsigned int *)(BugCheckParameter2 + 40));
   }
 }

@@ -95,15 +95,7 @@ __int64 __fastcall VIDMM_PAGE_TABLE_BASE::CreateVidMmObjects(
   {
     _InterlockedIncrement(&dword_1C00767C8);
     WdLogSingleEntry1(6LL, 4633LL);
-    DxgkLogInternalTriageEvent(
-      v22,
-      262145LL,
-      v23,
-      (__int64)L"Couldn't create a global allocation for page table.",
-      4633LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v22, 262145LL, v23);
     return (unsigned int)OneAllocation;
   }
   else
@@ -129,15 +121,7 @@ __int64 __fastcall VIDMM_PAGE_TABLE_BASE::CreateVidMmObjects(
     {
       _InterlockedIncrement(&dword_1C00767CC);
       WdLogSingleEntry1(6LL, 4663LL);
-      DxgkLogInternalTriageEvent(
-        v24,
-        262145LL,
-        v25,
-        (__int64)L"Couldn't open the global allocation for the page table.",
-        4663LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v24, 262145LL, v25);
       return (unsigned int)v20;
     }
     else

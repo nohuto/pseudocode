@@ -9,24 +9,24 @@
  *     PsWow64IsMachineSupported
  */
 
-NTSTATUS __fastcall PspSelectMachineForProcess(__int64 a1, __int64 a2, unsigned __int16 *a3)
+NTSTATUS __fastcall PspSelectMachineForProcess(__int64 a1, __int64 a2, __int16 *a3)
 {
   __int64 v4; // rdx
   NTSTATUS v6; // r12d
   bool v7; // r14
   char v8; // di
   unsigned __int16 v9; // r15
-  unsigned __int16 v10; // bx
+  __int16 v10; // bx
   __int16 v11; // r8
   char v12; // bp
   __int16 ProcessMachine; // ax
   __int64 v14; // rcx
-  unsigned __int16 *v15; // rax
+  __int16 *v15; // rax
   char v16; // cl
   NTSTATUS result; // eax
   char v18; // [rsp+60h] [rbp+8h] BYREF
   char v19; // [rsp+68h] [rbp+10h]
-  unsigned __int16 *v20; // [rsp+70h] [rbp+18h]
+  __int16 *v20; // [rsp+70h] [rbp+18h]
 
   v20 = a3;
   v4 = 0LL;
@@ -82,7 +82,7 @@ NTSTATUS __fastcall PspSelectMachineForProcess(__int64 a1, __int64 a2, unsigned 
     }
     if ( v10 != v11 )
     {
-      if ( !(unsigned int)PsWow64IsMachineSupported(v10, v4) )
+      if ( !(unsigned int)PsWow64IsMachineSupported(v10) )
       {
         return STATUS_INVALID_IMAGE_FORMAT;
       }
@@ -110,7 +110,7 @@ NTSTATUS __fastcall PspSelectMachineForProcess(__int64 a1, __int64 a2, unsigned 
       goto LABEL_43;
     }
 LABEL_23:
-    if ( v10 == 0x8664 )
+    if ( v10 == -31132 )
     {
       if ( v12 )
       {
@@ -119,7 +119,7 @@ LABEL_23:
     }
     else
     {
-      if ( (unsigned int)PsWow64IsMachineSupported(v10, v4) )
+      if ( (unsigned int)PsWow64IsMachineSupported(v10) )
       {
         goto LABEL_43;
       }
@@ -129,7 +129,7 @@ LABEL_23:
       }
       v10 = -31132;
     }
-    if ( !(unsigned int)PsWow64IsMachineSupported(0x14Cu, v4) )
+    if ( !(unsigned int)PsWow64IsMachineSupported(332) )
     {
       v8 = 0;
       goto LABEL_29;
@@ -147,7 +147,7 @@ LABEL_13:
       return v6;
     }
 LABEL_29:
-    if ( v10 != 0x8664 )
+    if ( v10 != -31132 )
     {
       return STATUS_INVALID_IMAGE_FORMAT;
     }

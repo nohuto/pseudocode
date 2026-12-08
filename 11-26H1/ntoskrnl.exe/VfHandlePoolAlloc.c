@@ -202,7 +202,7 @@ LABEL_12:
     ++dword_140F08FA8;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(a8, 176LL);
+      ViTargetIncrementCounter(a8, 0xB0u);
     }
     if ( v8 )
     {

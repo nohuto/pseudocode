@@ -67,7 +67,7 @@ void __fastcall tson::input_archive::finishNode(tson::input_archive *this, __int
       {
         LOBYTE(a2) = 4;
 LABEL_7:
-        tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, a2, 2147944029LL);
+        tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, a2);
         goto LABEL_8;
       }
     }

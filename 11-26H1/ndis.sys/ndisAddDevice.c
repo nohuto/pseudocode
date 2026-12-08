@@ -141,106 +141,105 @@ __int64 __fastcall ndisAddDevice(struct _GUID *a1, void **a2)
   unsigned int v71; // edx
   UNICODE_STRING *v72; // rcx
   NTSTATUS v73; // eax
-  __int64 v74; // r8
-  KIRQL v75; // al
-  __int64 v76; // rdx
-  signed __int32 v78[8]; // [rsp+0h] [rbp-100h] BYREF
+  KIRQL v74; // al
+  __int64 v75; // rdx
+  signed __int32 v77[8]; // [rsp+0h] [rbp-100h] BYREF
   PDEVICE_OBJECT *DeviceObject; // [rsp+30h] [rbp-D0h]
-  char v80; // [rsp+40h] [rbp-C0h]
-  char v81; // [rsp+41h] [rbp-BFh]
-  char v82; // [rsp+42h] [rbp-BEh]
-  char v83; // [rsp+43h] [rbp-BDh]
-  char v84; // [rsp+44h] [rbp-BCh]
-  char v85; // [rsp+45h] [rbp-BBh]
-  unsigned __int8 v86; // [rsp+46h] [rbp-BAh]
-  __int64 v87; // [rsp+48h] [rbp-B8h]
-  char v88; // [rsp+50h] [rbp-B0h]
-  NdisWdfIdle *v89; // [rsp+58h] [rbp-A8h] BYREF
+  char v79; // [rsp+40h] [rbp-C0h]
+  char v80; // [rsp+41h] [rbp-BFh]
+  char v81; // [rsp+42h] [rbp-BEh]
+  char v82; // [rsp+43h] [rbp-BDh]
+  char v83; // [rsp+44h] [rbp-BCh]
+  char v84; // [rsp+45h] [rbp-BBh]
+  unsigned __int8 v85; // [rsp+46h] [rbp-BAh]
+  __int64 v86; // [rsp+48h] [rbp-B8h]
+  char v87; // [rsp+50h] [rbp-B0h]
+  NdisWdfIdle *v88; // [rsp+58h] [rbp-A8h] BYREF
   PDEVICE_OBJECT SourceDevice; // [rsp+60h] [rbp-A0h] BYREF
   PDRIVER_OBJECT DriverObject[3]; // [rsp+68h] [rbp-98h] BYREF
-  PDEVICE_OBJECT v92; // [rsp+80h] [rbp-80h]
+  PDEVICE_OBJECT v91; // [rsp+80h] [rbp-80h]
   UNICODE_STRING DestinationString; // [rsp+88h] [rbp-78h] BYREF
   PDEVICE_OBJECT TargetDevice; // [rsp+98h] [rbp-68h]
-  struct _NDIS_MINIPORT_BLOCK *v95; // [rsp+A0h] [rbp-60h] BYREF
+  struct _NDIS_MINIPORT_BLOCK *v94; // [rsp+A0h] [rbp-60h] BYREF
   UNICODE_STRING String; // [rsp+A8h] [rbp-58h] BYREF
-  void **v97; // [rsp+B8h] [rbp-48h]
+  void **v96; // [rsp+B8h] [rbp-48h]
   _OWORD Src[10]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v99; // [rsp+160h] [rbp+60h]
-  int v100; // [rsp+168h] [rbp+68h]
-  __int64 v101; // [rsp+170h] [rbp+70h]
-  __int64 v102; // [rsp+178h] [rbp+78h]
-  const wchar_t *v103; // [rsp+180h] [rbp+80h]
-  char *v104; // [rsp+188h] [rbp+88h]
-  __int64 v105; // [rsp+190h] [rbp+90h]
-  int v106; // [rsp+198h] [rbp+98h]
-  __int64 v107; // [rsp+1A0h] [rbp+A0h]
-  __int64 v108; // [rsp+1A8h] [rbp+A8h]
-  const wchar_t *v109; // [rsp+1B0h] [rbp+B0h]
-  char *v110; // [rsp+1B8h] [rbp+B8h]
-  __int64 v111; // [rsp+1C0h] [rbp+C0h]
-  int v112; // [rsp+1C8h] [rbp+C8h]
-  __int64 v113; // [rsp+1D0h] [rbp+D0h]
-  __int64 v114; // [rsp+1D8h] [rbp+D8h]
-  const wchar_t *v115; // [rsp+1E0h] [rbp+E0h]
-  char *v116; // [rsp+1E8h] [rbp+E8h]
-  __int64 v117; // [rsp+1F0h] [rbp+F0h]
-  int v118; // [rsp+1F8h] [rbp+F8h]
-  __int128 v119; // [rsp+200h] [rbp+100h]
-  const wchar_t *v120; // [rsp+210h] [rbp+110h]
-  char *v121; // [rsp+218h] [rbp+118h]
-  __int64 v122; // [rsp+220h] [rbp+120h]
-  int v123; // [rsp+228h] [rbp+128h]
-  __int128 v124; // [rsp+230h] [rbp+130h]
-  const wchar_t *v125; // [rsp+240h] [rbp+140h]
-  char *v126; // [rsp+248h] [rbp+148h]
-  __int64 v127; // [rsp+250h] [rbp+150h]
-  int v128; // [rsp+258h] [rbp+158h]
-  __int128 v129; // [rsp+260h] [rbp+160h]
-  const wchar_t *v130; // [rsp+270h] [rbp+170h]
-  char *v131; // [rsp+278h] [rbp+178h]
-  __int64 v132; // [rsp+280h] [rbp+180h]
-  int v133; // [rsp+288h] [rbp+188h]
-  __int128 v134; // [rsp+290h] [rbp+190h]
-  const wchar_t *v135; // [rsp+2A0h] [rbp+1A0h]
-  char *v136; // [rsp+2A8h] [rbp+1A8h]
-  __int64 v137; // [rsp+2B0h] [rbp+1B0h]
-  int v138; // [rsp+2B8h] [rbp+1B8h]
-  __int128 v139; // [rsp+2C0h] [rbp+1C0h]
-  const wchar_t *v140; // [rsp+2D0h] [rbp+1D0h]
-  char *v141; // [rsp+2D8h] [rbp+1D8h]
-  __int64 v142; // [rsp+2E0h] [rbp+1E0h]
-  int v143; // [rsp+2E8h] [rbp+1E8h]
-  __int128 v144; // [rsp+2F0h] [rbp+1F0h]
-  const wchar_t *v145; // [rsp+300h] [rbp+200h]
-  char *v146; // [rsp+308h] [rbp+208h]
-  __int64 v147; // [rsp+310h] [rbp+210h]
-  int v148; // [rsp+318h] [rbp+218h]
-  __int128 v149; // [rsp+320h] [rbp+220h]
-  const wchar_t *v150; // [rsp+330h] [rbp+230h]
-  char *v151; // [rsp+338h] [rbp+238h]
-  __int64 v152; // [rsp+340h] [rbp+240h]
-  int v153; // [rsp+348h] [rbp+248h]
-  __int128 v154; // [rsp+350h] [rbp+250h]
-  char v155; // [rsp+360h] [rbp+260h] BYREF
-  char v156; // [rsp+388h] [rbp+288h] BYREF
+  __int64 v98; // [rsp+160h] [rbp+60h]
+  int v99; // [rsp+168h] [rbp+68h]
+  __int64 v100; // [rsp+170h] [rbp+70h]
+  __int64 v101; // [rsp+178h] [rbp+78h]
+  const wchar_t *v102; // [rsp+180h] [rbp+80h]
+  char *v103; // [rsp+188h] [rbp+88h]
+  __int64 v104; // [rsp+190h] [rbp+90h]
+  int v105; // [rsp+198h] [rbp+98h]
+  __int64 v106; // [rsp+1A0h] [rbp+A0h]
+  __int64 v107; // [rsp+1A8h] [rbp+A8h]
+  const wchar_t *v108; // [rsp+1B0h] [rbp+B0h]
+  char *v109; // [rsp+1B8h] [rbp+B8h]
+  __int64 v110; // [rsp+1C0h] [rbp+C0h]
+  int v111; // [rsp+1C8h] [rbp+C8h]
+  __int64 v112; // [rsp+1D0h] [rbp+D0h]
+  __int64 v113; // [rsp+1D8h] [rbp+D8h]
+  const wchar_t *v114; // [rsp+1E0h] [rbp+E0h]
+  char *v115; // [rsp+1E8h] [rbp+E8h]
+  __int64 v116; // [rsp+1F0h] [rbp+F0h]
+  int v117; // [rsp+1F8h] [rbp+F8h]
+  __int128 v118; // [rsp+200h] [rbp+100h]
+  const wchar_t *v119; // [rsp+210h] [rbp+110h]
+  char *v120; // [rsp+218h] [rbp+118h]
+  __int64 v121; // [rsp+220h] [rbp+120h]
+  int v122; // [rsp+228h] [rbp+128h]
+  __int128 v123; // [rsp+230h] [rbp+130h]
+  const wchar_t *v124; // [rsp+240h] [rbp+140h]
+  char *v125; // [rsp+248h] [rbp+148h]
+  __int64 v126; // [rsp+250h] [rbp+150h]
+  int v127; // [rsp+258h] [rbp+158h]
+  __int128 v128; // [rsp+260h] [rbp+160h]
+  const wchar_t *v129; // [rsp+270h] [rbp+170h]
+  char *v130; // [rsp+278h] [rbp+178h]
+  __int64 v131; // [rsp+280h] [rbp+180h]
+  int v132; // [rsp+288h] [rbp+188h]
+  __int128 v133; // [rsp+290h] [rbp+190h]
+  const wchar_t *v134; // [rsp+2A0h] [rbp+1A0h]
+  char *v135; // [rsp+2A8h] [rbp+1A8h]
+  __int64 v136; // [rsp+2B0h] [rbp+1B0h]
+  int v137; // [rsp+2B8h] [rbp+1B8h]
+  __int128 v138; // [rsp+2C0h] [rbp+1C0h]
+  const wchar_t *v139; // [rsp+2D0h] [rbp+1D0h]
+  char *v140; // [rsp+2D8h] [rbp+1D8h]
+  __int64 v141; // [rsp+2E0h] [rbp+1E0h]
+  int v142; // [rsp+2E8h] [rbp+1E8h]
+  __int128 v143; // [rsp+2F0h] [rbp+1F0h]
+  const wchar_t *v144; // [rsp+300h] [rbp+200h]
+  char *v145; // [rsp+308h] [rbp+208h]
+  __int64 v146; // [rsp+310h] [rbp+210h]
+  int v147; // [rsp+318h] [rbp+218h]
+  __int128 v148; // [rsp+320h] [rbp+220h]
+  const wchar_t *v149; // [rsp+330h] [rbp+230h]
+  char *v150; // [rsp+338h] [rbp+238h]
+  __int64 v151; // [rsp+340h] [rbp+240h]
+  int v152; // [rsp+348h] [rbp+248h]
+  __int128 v153; // [rsp+350h] [rbp+250h]
+  char v154; // [rsp+360h] [rbp+260h] BYREF
+  char v155; // [rsp+388h] [rbp+288h] BYREF
 
   v2 = *(_DEVICE_OBJECT **)&a1[2].Data1;
-  v92 = 0LL;
+  v91 = 0LL;
   DeviceExtension = 0LL;
   SourceDevice = 0LL;
   v4 = 0LL;
-  v87 = 0LL;
-  v80 = 0;
+  v86 = 0LL;
+  v79 = 0;
   appended = -1073741823;
-  v81 = 0;
-  v85 = 0;
-  v83 = 0;
-  v82 = 0;
+  v80 = 0;
   v84 = 0;
-  v88 = 0;
-  v86 = 0;
+  v82 = 0;
+  v81 = 0;
+  v83 = 0;
+  v87 = 0;
+  v85 = 0;
   TargetDevice = v2;
-  v97 = a2;
+  v96 = a2;
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     WPP_RECORDER_SF_q(
@@ -268,7 +267,7 @@ LABEL_7:
   }
   if ( (unsigned int)Feature_NDPQualitySpring26__private_IsEnabledDeviceUsageNoInline() )
   {
-    v86 = (*(_BYTE *)(v7 + 26) & 0x40) != 0;
+    v85 = (*(_BYTE *)(v7 + 26) & 0x40) != 0;
   }
   DriverObject[0] = *(PDRIVER_OBJECT *)(*(_QWORD *)&a1[6].Data1 + 40LL);
   v11 = KeAcquireSpinLockRaiseToDpc(&ndisMiniDriverListLock);
@@ -296,8 +295,8 @@ LABEL_18:
   *(_QWORD *)&String.Length = 2621440LL;
   *(_QWORD *)&DestinationString.Length = 3932160LL;
   v14 = v13 + 8 * ndisMaxNumberOfProcessors;
-  String.Buffer = (wchar_t *)&v155;
-  DestinationString.Buffer = (wchar_t *)&v156;
+  String.Buffer = (wchar_t *)&v154;
+  DestinationString.Buffer = (wchar_t *)&v155;
   RtlCopyUnicodeString(&DestinationString, &ndisFdoDeviceStr);
   appended = RtlIntegerToUnicodeString(_InterlockedIncrement((volatile signed __int32 *)&ndisFdoIndex), 0xAu, &String);
   if ( appended )
@@ -332,9 +331,9 @@ LABEL_24:
   if ( (v15 & 0x40) != 0 )
   {
     v17 = *(_QWORD *)&a1[5].Data1;
-    v95 = 0LL;
+    v94 = 0LL;
     v18 = *(_QWORD *)(v7 + 360);
-    appended = (*(__int64 (__fastcall **)(__int64, _QWORD, struct _NDIS_MINIPORT_BLOCK **))(v18 + 104))(v17, v14, &v95);
+    appended = (*(__int64 (__fastcall **)(__int64, _QWORD, struct _NDIS_MINIPORT_BLOCK **))(v18 + 104))(v17, v14, &v94);
     if ( appended )
     {
       goto LABEL_18;
@@ -343,21 +342,21 @@ LABEL_24:
     v20 = *(_QWORD *)&a1[5].Data1;
     SourceDevice = v19;
     v21 = (_DEVICE_OBJECT *)(*(__int64 (__fastcall **)(__int64))(v18 + 72))(v20);
-    DeviceExtension = (char *)v95;
-    v92 = v21;
-    ndisMInitializeMiniportBlock((struct _NDIS_M_DRIVER_BLOCK *)v7, v95, v14);
-    MakePoolPtrNP<NdisWdfIdle>(&v89);
-    v22 = v89;
+    DeviceExtension = (char *)v94;
+    v91 = v21;
+    ndisMInitializeMiniportBlock((struct _NDIS_M_DRIVER_BLOCK *)v7, v94, v14);
+    MakePoolPtrNP<NdisWdfIdle>(&v88);
+    v22 = v88;
     v4 = 0LL;
-    if ( v89 )
+    if ( v88 )
     {
-      appended = NdisWdfIdle::Initialize(v89, (struct _NDIS_MINIPORT_BLOCK *)DeviceExtension);
+      appended = NdisWdfIdle::Initialize(v88, (struct _NDIS_MINIPORT_BLOCK *)DeviceExtension);
       if ( !appended )
       {
-        v89 = 0LL;
+        v88 = 0LL;
         wistd::unique_ptr<NdisWdfIdle,KFreePoolNP<NdisWdfIdle>>::reset((NdisWdfIdle **)DeviceExtension + 761, v22);
         *((_QWORD *)DeviceExtension + 3) = *(_QWORD *)&a1[5].Data1;
-        wistd::unique_ptr<NdisWdfIdle,KFreePoolNP<NdisWdfIdle>>::reset(&v89, 0LL);
+        wistd::unique_ptr<NdisWdfIdle,KFreePoolNP<NdisWdfIdle>>::reset(&v88, 0LL);
 LABEL_31:
         v23 = DriverObject[0];
         goto LABEL_38;
@@ -367,7 +366,7 @@ LABEL_31:
     {
       appended = -1073741670;
     }
-    wistd::unique_ptr<NdisWdfIdle,KFreePoolNP<NdisWdfIdle>>::reset(&v89, 0LL);
+    wistd::unique_ptr<NdisWdfIdle,KFreePoolNP<NdisWdfIdle>>::reset(&v88, 0LL);
     goto LABEL_24;
   }
   v8 = 5;
@@ -386,12 +385,12 @@ LABEL_31:
   }
   v8 = 6;
   v24 = TargetDevice;
-  v85 = 1;
+  v84 = 1;
   SourceDevice->Flags |= 0x10u;
   v24->Flags &= ~0x80u;
   SourceDevice->Flags |= 0x2000u;
-  v92 = IoAttachDeviceToDeviceStack(SourceDevice, v24);
-  if ( !v92 )
+  v91 = IoAttachDeviceToDeviceStack(SourceDevice, v24);
+  if ( !v91 )
   {
     appended = -1073741823;
     goto LABEL_18;
@@ -418,12 +417,12 @@ LABEL_38:
   }
   *(_QWORD *)&Src[4] = 0LL;
   *(_QWORD *)&Src[7] = 0LL;
-  v99 = 900000LL;
+  v98 = 900000LL;
   *(_OWORD *)(DeviceExtension + 6008) = 0LL;
   *(_QWORD *)&Src[1] = 1LL;
   *(_OWORD *)(DeviceExtension + 6024) = 0LL;
-  v107 = 1LL;
-  v113 = 1LL;
+  v106 = 1LL;
+  v112 = 1LL;
   *(_OWORD *)(DeviceExtension + 6040) = 0LL;
   *((_QWORD *)DeviceExtension + 757) = 0LL;
   *((_DWORD *)DeviceExtension + 1516) = 0;
@@ -435,17 +434,17 @@ LABEL_38:
   *((_QWORD *)&Src[6] + 1) = DeviceExtension + 6020;
   *(_QWORD *)&Src[9] = L"DispatchTimeWarningInterval";
   *((_QWORD *)&Src[9] + 1) = DeviceExtension + 6024;
-  v103 = L"DpcWatchdogTimerThreshold";
-  v104 = DeviceExtension + 6028;
-  v105 = 80LL;
-  v108 = 80LL;
-  v109 = L"WorkerThreadPriority";
-  v110 = DeviceExtension + 6032;
-  v115 = L"MaxPacketsSendAtPassive";
-  v120 = L"MaxPacketsSendCompleteAtPassive";
-  v125 = L"MaxPacketsReceiveAtPassive";
-  v130 = L"MaxPacketsReceiveCompleteAtPassive";
-  v116 = DeviceExtension + 6036;
+  v102 = L"DpcWatchdogTimerThreshold";
+  v103 = DeviceExtension + 6028;
+  v104 = 80LL;
+  v107 = 80LL;
+  v108 = L"WorkerThreadPriority";
+  v109 = DeviceExtension + 6032;
+  v114 = L"MaxPacketsSendAtPassive";
+  v119 = L"MaxPacketsSendCompleteAtPassive";
+  v124 = L"MaxPacketsReceiveAtPassive";
+  v129 = L"MaxPacketsReceiveCompleteAtPassive";
+  v115 = DeviceExtension + 6036;
   *((_DWORD *)DeviceExtension + 1502) = 60;
   DWORD2(Src[1]) = 32;
   Src[2] = 0LL;
@@ -453,53 +452,53 @@ LABEL_38:
   Src[5] = 0LL;
   DWORD2(Src[7]) = 32;
   Src[8] = 0LL;
-  v100 = 32;
-  v101 = 60000LL;
-  v102 = 1440000LL;
-  v106 = 32;
-  v111 = 10LL;
-  v112 = 32;
-  v114 = 15LL;
-  v117 = 64LL;
-  v118 = 32;
-  v119 = 0LL;
-  v121 = DeviceExtension + 6044;
-  v122 = 64LL;
-  v123 = 32;
-  v124 = 0LL;
-  v126 = DeviceExtension + 6052;
-  v127 = 64LL;
-  v128 = 32;
-  v129 = 0LL;
-  v131 = DeviceExtension + 6060;
-  v136 = DeviceExtension + 6040;
-  v132 = 64LL;
-  v140 = L"MaxPacketsSendCompleteAtDispatch";
-  v133 = 32;
-  v141 = DeviceExtension + 6048;
-  v135 = L"MaxPacketsSendAtDispatch";
-  v145 = L"MaxPacketsReceiveAtDispatch";
-  v146 = DeviceExtension + 6056;
-  v137 = 64LL;
-  v150 = L"MaxPacketsReceiveCompleteAtDispatch";
-  v151 = DeviceExtension + 6064;
-  v134 = 0LL;
-  v138 = 32;
-  v139 = 0LL;
-  v142 = 64LL;
-  v143 = 32;
-  v144 = 0LL;
-  v147 = 64LL;
-  v148 = 32;
-  v149 = 0LL;
-  v152 = 64LL;
-  v153 = 32;
-  v154 = 0LL;
+  v99 = 32;
+  v100 = 60000LL;
+  v101 = 1440000LL;
+  v105 = 32;
+  v110 = 10LL;
+  v111 = 32;
+  v113 = 15LL;
+  v116 = 64LL;
+  v117 = 32;
+  v118 = 0LL;
+  v120 = DeviceExtension + 6044;
+  v121 = 64LL;
+  v122 = 32;
+  v123 = 0LL;
+  v125 = DeviceExtension + 6052;
+  v126 = 64LL;
+  v127 = 32;
+  v128 = 0LL;
+  v130 = DeviceExtension + 6060;
+  v135 = DeviceExtension + 6040;
+  v131 = 64LL;
+  v139 = L"MaxPacketsSendCompleteAtDispatch";
+  v132 = 32;
+  v140 = DeviceExtension + 6048;
+  v134 = L"MaxPacketsSendAtDispatch";
+  v144 = L"MaxPacketsReceiveAtDispatch";
+  v145 = DeviceExtension + 6056;
+  v136 = 64LL;
+  v149 = L"MaxPacketsReceiveCompleteAtDispatch";
+  v150 = DeviceExtension + 6064;
+  v133 = 0LL;
+  v137 = 32;
+  v138 = 0LL;
+  v141 = 64LL;
+  v142 = 32;
+  v143 = 0LL;
+  v146 = 64LL;
+  v147 = 32;
+  v148 = 0LL;
+  v151 = 64LL;
+  v152 = 32;
+  v153 = 0LL;
   if ( !Rtl::KArray<KnobDescriptor,1>::reserve((unsigned int *)DeviceExtension + 1498, 0xEuLL) )
   {
     appended = -1073741670;
 LABEL_56:
-    v4 = v87;
+    v4 = v86;
     goto LABEL_24;
   }
   v27 = *((unsigned int *)DeviceExtension + 1499);
@@ -575,11 +574,11 @@ LABEL_56:
   {
     *((_QWORD *)DeviceExtension + 479) = TargetDevice;
     *((_QWORD *)DeviceExtension + 478) = SourceDevice;
-    *((_QWORD *)DeviceExtension + 480) = v92;
-    wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>(&v89);
+    *((_QWORD *)DeviceExtension + 480) = v91;
+    wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>(&v88);
     v35 = wil::out_param<wistd::unique_ptr<_UNICODE_STRING,KFreePool<_UNICODE_STRING>>>(
             (__int64)DriverObject,
-            (__int64)&v89);
+            (__int64)&v88);
     DevicePropertyData = ndisMiniportQueryDevicePropertyData(
                            (struct _NDIS_MINIPORT_BLOCK *)DeviceExtension,
                            v36,
@@ -587,8 +586,8 @@ LABEL_56:
     wil::details::out_param_t<wistd::unique_ptr<wchar_t,KFreePool<wchar_t>>>::~out_param_t<wistd::unique_ptr<wchar_t,KFreePool<wchar_t>>>((__int64)DriverObject);
     if ( !DevicePropertyData )
     {
-      *((_QWORD *)DeviceExtension + 672) = v89;
-      v89 = 0LL;
+      *((_QWORD *)DeviceExtension + 672) = v88;
+      v88 = 0LL;
     }
     No = mem::ReadNoFence<unsigned long,void>((unsigned int *)DeviceExtension + 30);
     v8 = 8;
@@ -620,7 +619,7 @@ LABEL_56:
           (char)DeviceExtension);
       }
 LABEL_67:
-      wistd::unique_ptr<_UNICODE_STRING,KFreePool<_UNICODE_STRING>>::reset((void **)&v89, 0LL);
+      wistd::unique_ptr<_UNICODE_STRING,KFreePool<_UNICODE_STRING>>::reset((void **)&v88, 0LL);
       goto LABEL_56;
     }
     appended = IoSetDeviceInterfacePropertyData(
@@ -645,8 +644,8 @@ LABEL_67:
       }
       goto LABEL_67;
     }
-    v81 = 1;
-    wistd::unique_ptr<_UNICODE_STRING,KFreePool<_UNICODE_STRING>>::reset((void **)&v89, 0LL);
+    v80 = 1;
+    wistd::unique_ptr<_UNICODE_STRING,KFreePool<_UNICODE_STRING>>::reset((void **)&v88, 0LL);
     v32 = DeviceExtension + 3792;
   }
   if ( (mem::ReadNoFence<unsigned long,void>((unsigned int *)DeviceExtension + 30) & 0x80u) != 0LL
@@ -671,11 +670,11 @@ LABEL_67:
           DeviceExtension);
       }
 LABEL_77:
-      v4 = v87;
+      v4 = v86;
 LABEL_78:
       v9 = v4;
 LABEL_136:
-      v10 = v81;
+      v10 = v80;
       goto LABEL_137;
     }
     v8 = 7;
@@ -711,7 +710,7 @@ LABEL_136:
       }
       goto LABEL_77;
     }
-    v82 = 1;
+    v81 = 1;
   }
   if ( (mem::ReadNoFence<unsigned long,void>((unsigned int *)DeviceExtension + 30) & 0x80u) != 0LL
     && (mem::ReadNoFence<unsigned long,void>(v45) & 0x100) == 0 )
@@ -746,7 +745,7 @@ LABEL_136:
     }
     goto LABEL_78;
   }
-  v83 = 1;
+  v82 = 1;
   if ( (mem::ReadNoFence<unsigned long,void>((unsigned int *)DeviceExtension + 30) & 0x100) == 0 )
   {
     *((_QWORD *)DeviceExtension + 620) = 0LL;
@@ -854,7 +853,7 @@ LABEL_116:
     }
     Ndis::BindEngine::EndPolicyUpdates((Ndis::BindEngine *)(DeviceExtension + 5120), v55);
   }
-  v88 = 1;
+  v87 = 1;
   appended = ndisPDReadKeywords((struct _NDIS_MINIPORT_BLOCK *)DeviceExtension);
   if ( appended < 0 )
   {
@@ -870,7 +869,7 @@ LABEL_116:
     {
       goto LABEL_116;
     }
-    v80 = 1;
+    v79 = 1;
   }
   else if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
@@ -892,7 +891,7 @@ LABEL_116:
 LABEL_134:
       v8 = 3;
 LABEL_135:
-      v9 = v80;
+      v9 = v79;
       goto LABEL_136;
     }
     if ( *v56 > 1u )
@@ -955,7 +954,7 @@ LABEL_161:
   updated = ndisIfUpdateInterfaceOnAddDevice(
               (struct _NDIS_IF_BLOCK *)v4,
               (struct _NDIS_MINIPORT_BLOCK *)DeviceExtension);
-  if ( updated || (v84 = 1, (updated = ndisAllocateDefaultQueue((struct _NDIS_MINIPORT_BLOCK *)DeviceExtension)) != 0) )
+  if ( updated || (v83 = 1, (updated = ndisAllocateDefaultQueue((struct _NDIS_MINIPORT_BLOCK *)DeviceExtension)) != 0) )
   {
     appended = NdisConvertNdisStatusToNtStatus(updated);
     goto LABEL_135;
@@ -980,14 +979,14 @@ LABEL_161:
       goto LABEL_135;
     }
   }
-  v82 = 0;
+  v81 = 0;
   v9 = 0;
-  v83 = 0;
-  v85 = 0;
+  v82 = 0;
   v84 = 0;
+  v83 = 0;
   if ( (mem::ReadNoFence<unsigned long,void>((unsigned int *)DeviceExtension + 30) & 0x100) == 0 )
   {
-    _InterlockedOr(v78, v71);
+    _InterlockedOr(v77, v71);
     SourceDevice->Flags &= ~0x80u;
   }
 LABEL_137:
@@ -1000,22 +999,21 @@ LABEL_137:
   {
     if ( (unsigned int)Feature_NDPQualitySpring26__private_IsEnabledDeviceUsageNoInline() && dword_1401226F8 )
     {
-      LOBYTE(v74) = v86;
-      NdisTraceLoggingDeviceAddSuccess((struct _NDIS_MINIPORT_BLOCK *)DeviceExtension, (struct _NDIS_IF_BLOCK *)v4, v74);
+      NdisTraceLoggingDeviceAddSuccess((struct _NDIS_MINIPORT_BLOCK *)DeviceExtension, (struct _NDIS_IF_BLOCK *)v4);
     }
     *((_DWORD *)DeviceExtension + 1042) = *(_DWORD *)&a1[2].Data4[4];
     wistd::unique_ptr<Rtl::KString,wistd::default_delete<Rtl::KString>>::operator=(
       (void **)DeviceExtension + 523,
       (void **)&a1[4]);
-    v75 = KeAcquireSpinLockRaiseToDpc(&ndisMiniportListLock);
+    v74 = KeAcquireSpinLockRaiseToDpc(&ndisMiniportListLock);
     *((_QWORD *)DeviceExtension + 481) = ndisMiniportList;
     ndisMiniportList = (struct _NDIS_MINIPORT_BLOCK *)DeviceExtension;
-    KeReleaseSpinLock(&ndisMiniportListLock, v75);
+    KeReleaseSpinLock(&ndisMiniportListLock, v74);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_qZ(
         WPP_GLOBAL_Control->AutoLogContext,
-        v76,
+        v75,
         9u,
         0x51u,
         (LPGUID)&WPP_ae32a10e8d7438097e67c0e1d207f593_Traceguids,
@@ -1023,21 +1021,21 @@ LABEL_137:
         *((unsigned __int16 **)DeviceExtension + 482));
     }
     ndisLogMiniportEvent((struct _NDIS_MINIPORT_BLOCK *)DeviceExtension, 0x1Fu);
-    if ( v97 )
+    if ( v96 )
     {
-      *v97 = DeviceExtension;
+      *v96 = DeviceExtension;
     }
   }
   else
   {
     if ( (unsigned int)Feature_NDPQualitySpring26__private_IsEnabledDeviceUsageNoInline() && dword_1401226F8 )
     {
-      LOBYTE(v59) = v86;
+      LOBYTE(v59) = v85;
       NdisTraceLoggingDeviceAddFailure(v8, (__int64)a1, (unsigned int)appended, v59, (__int64)DeviceExtension);
     }
     if ( DeviceExtension )
     {
-      if ( v88 )
+      if ( v87 )
       {
         Ndis::BindRegistry::Reload((_NDIS_MINIPORT_BLOCK *)DeviceExtension, 0LL, v58);
         ndisNotifyBindFailureOnUnboundProtocols((struct _NDIS_MINIPORT_BLOCK *)DeviceExtension);
@@ -1051,7 +1049,7 @@ LABEL_137:
         RtlFreeUnicodeString((PUNICODE_STRING)(DeviceExtension + 4152));
         *((_QWORD *)DeviceExtension + 520) = 0LL;
       }
-      if ( v82 )
+      if ( v81 )
       {
         v60 = IoDeleteSymbolicLink((PUNICODE_STRING)(DeviceExtension + 4200));
         if ( v60 )
@@ -1070,7 +1068,7 @@ LABEL_137:
           }
         }
       }
-      if ( v83 )
+      if ( v82 )
       {
         v72 = *(UNICODE_STRING **)a1[3].Data4;
         if ( !v72 )
@@ -1091,7 +1089,7 @@ LABEL_137:
             DeviceObject);
         }
       }
-      if ( v84 )
+      if ( v83 )
       {
         ndisIfRemoveIfBlockMiniportAssociation(
           *((struct _NDIS_IF_BLOCK **)DeviceExtension + 505),
@@ -1101,11 +1099,11 @@ LABEL_137:
       ndisMDeleteMiniportBlockOnRemove((_NDIS_MINIPORT_BLOCK *)DeviceExtension);
       DeviceExtension = 0LL;
     }
-    if ( v85 )
+    if ( v84 )
     {
-      if ( v92 )
+      if ( v91 )
       {
-        IoDetachDevice(v92);
+        IoDetachDevice(v91);
       }
       IoDeleteDevice(SourceDevice);
       SourceDevice = 0LL;

@@ -30,7 +30,7 @@ __int64 __fastcall CcBoostLowPriorityWorkerThread(__int64 a1, __int64 a2)
     KeBugCheckEx(0x34u, 0x5ADuLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }
   v4 = (unsigned __int64 *)(a1 + 1280);
-  v5 = KeAbPreAcquire(a1 + 1280, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a1 + 1280, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

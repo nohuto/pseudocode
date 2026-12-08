@@ -18,9 +18,7 @@ _QWORD *__fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Wid
   __int64 v6; // rcx
   __int64 v7; // rcx
 
-  winrt::impl::producers_base<SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInteractionAnalyticsInfo,std::tuple<winrt::WindowsUdk::UI::Shell::Widgets::IAnalyticsInformation,winrt::Windows::Foundation::IStringable>>::producers_base<SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInteractionAnalyticsInfo,std::tuple<winrt::WindowsUdk::UI::Shell::Widgets::IAnalyticsInformation,winrt::Windows::Foundation::IStringable>>(
-    a1 + 2,
-    (__int64)a2);
+  winrt::impl::producers_base<SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInteractionAnalyticsInfo,std::tuple<winrt::WindowsUdk::UI::Shell::Widgets::IAnalyticsInformation,winrt::Windows::Foundation::IStringable>>::producers_base<SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInteractionAnalyticsInfo,std::tuple<winrt::WindowsUdk::UI::Shell::Widgets::IAnalyticsInformation,winrt::Windows::Foundation::IStringable>>(a1 + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   a1[1] = 1LL;
   *a1 = &winrt::impl::heap_implements<SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInteractionAnalyticsInfo>::`vftable';

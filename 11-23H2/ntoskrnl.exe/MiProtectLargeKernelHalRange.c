@@ -60,7 +60,7 @@ LABEL_5:
       v16 = MI_READ_PTE_LOCK_FREE(v11);
       v13 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v16);
       ValidPte = MiMakeValidPte(v11, (v13 >> 12) & 0xFFFFFFFFFFLL, v12);
-      MiRewritePteWithLockBit((__int64)AnyMultiplexedVm, v11, ValidPte);
+      MiRewritePteWithLockBit((__int64)AnyMultiplexedVm, (volatile __int64 *)v11, ValidPte);
       v11 += 8LL;
       if ( v11 >= PdeAddress )
       {

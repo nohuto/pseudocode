@@ -286,7 +286,7 @@ LABEL_33:
       MiSetSystemCacheReverseMap(v18, v16, 0LL);
       MiUnlockWorkingSetOptimal(a1 + 18816, v17, v32);
       _InterlockedDecrement((volatile signed __int32 *)(a1 + 2424));
-      MiReturnSystemVa(v16, v16 + 0x200000, 7LL);
+      MiReturnSystemVa(v16, v16 + 0x200000, 7);
       ExFreePoolWithTag(v14, 0);
       v14 = (PVOID **)P;
     }

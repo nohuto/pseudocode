@@ -15,16 +15,14 @@ __int64 __fastcall winrt::implements<GamingFallbackWindow,IInspectable>::QueryIn
 {
   volatile signed __int64 *v3; // rbx
   __int64 v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  unsigned int v9; // r9d
+  unsigned int v7; // r9d
 
   v3 = (volatile signed __int64 *)(a1 + 8);
   v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)((a1 & -(__int64)(a1 != -8)) + 8) + 48LL))((a1 & -(__int64)(a1 != -8)) + 8);
   *a3 = v6;
   if ( v6 )
   {
-    winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef((__int64)v3, v7, v8, 0LL);
+    winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef((__int64)v3);
   }
   else
   {
@@ -33,5 +31,5 @@ __int64 __fastcall winrt::implements<GamingFallbackWindow,IInspectable>::QueryIn
                            a2,
                            a3);
   }
-  return v9;
+  return v7;
 }

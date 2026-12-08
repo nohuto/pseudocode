@@ -29,8 +29,7 @@ void __fastcall ThemeSettingsTelemetry::ThemeCollectionLoadActivity::~ThemeColle
   void *v8; // rbx
   HANDLE v9; // rax
   const struct _tlgProvider_t *v10; // rax
-  __int64 v11; // r8
-  RTL_SRWLOCK *v12; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v11; // [rsp+30h] [rbp+8h] BYREF
 
   *(_QWORD *)this = &ThemeSettingsTelemetry::ThemeCollectionLoadActivity::`vftable';
   v2 = 1;
@@ -41,13 +40,13 @@ void __fastcall ThemeSettingsTelemetry::ThemeCollectionLoadActivity::~ThemeColle
   }
   wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
     (__int64)this,
-    &v12);
+    &v11);
   if ( !*v3 || **v3 != 1 )
   {
     v2 = 0;
     wil::details::shared_object<wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<ThemeSettingsLogging,_TlgReflectorTag_Param0IsProviderType>>::reset(v3);
   }
-  wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v12);
+  wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v11);
   if ( v2 )
   {
 LABEL_6:
@@ -94,7 +93,7 @@ LABEL_6:
   {
     *((_DWORD *)this + 2) = 2;
     v10 = ThemeSettingsLogging::Provider();
-    _tlgWriteActivityAutoStop<70368744177664,5>(v10, (__int64)this + 16, v11);
+    _tlgWriteActivityAutoStop<70368744177664,5>(v10, (__int64)this + 16);
   }
   *((_DWORD *)this + 2) = 3;
 }

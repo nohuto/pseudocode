@@ -31,7 +31,7 @@
 void __fastcall PipClearDevNodeProblem(__int64 a1)
 {
   int v2; // edi
-  unsigned int v3; // ebp
+  int v3; // ebp
   __int64 v4; // rcx
   __int64 v5; // rdx
   __int64 v6; // rcx
@@ -56,7 +56,7 @@ void __fastcall PipClearDevNodeProblem(__int64 a1)
       {
         PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v6, *(_QWORD *)(a1 + 48), 13);
       }
-      PnpTraceClearDevNodeProblem((unsigned __int16 *)(a1 + 40), a1 + 56, v2, v3);
+      PnpTraceClearDevNodeProblem((unsigned __int16 *)(a1 + 40), a1 + 56, v2);
       if ( v2 == 22 && SeAuditingWithTokenForSubcategory(138, 0LL) )
       {
         PiAuditDeviceEnableDisableAction(a1 + 40, 22, *(_DWORD *)(a1 + 404));

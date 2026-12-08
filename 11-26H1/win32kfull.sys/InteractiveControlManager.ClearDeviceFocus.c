@@ -40,7 +40,7 @@ __int64 __fastcall InteractiveControlManager::ClearDeviceFocus(
   {
     if ( *v5 )
     {
-      InteractiveControlDevice::SetFocus(*v5, 0LL, 0LL, 1LL);
+      InteractiveControlDevice::SetFocus(*v5, 0LL, 0, 1);
     }
     ++v5;
     --v6;

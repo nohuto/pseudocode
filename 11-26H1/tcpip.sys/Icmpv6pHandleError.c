@@ -33,7 +33,7 @@ void __fastcall Icmpv6pHandleError(__int64 a1, __int64 a2)
   unsigned int v20; // edx
   __int64 v21; // rcx
   _WORD *v22; // rdx
-  __int64 v23; // rdx
+  int v23; // edx
   __int64 v24; // rax
   int v25; // r9d
   __int64 v26; // rcx
@@ -116,8 +116,8 @@ LABEL_15:
     *(_DWORD *)(a2 + 176) = IppGetExternalScopeId(*(_DWORD **)(v21 + 8), v22);
     do
     {
-      v23 = *(unsigned int *)(a2 + 44);
-      if ( (_DWORD)v23 == 59 )
+      v23 = *(_DWORD *)(a2 + 44);
+      if ( v23 == 59 )
       {
         break;
       }

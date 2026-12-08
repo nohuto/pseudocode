@@ -11,7 +11,6 @@ void __fastcall _TlgActivityBase<wil::ActivityBase<QuietHoursServiceTraceProvide
         _DWORD *a1)
 {
   __int64 *v2; // rax
-  __int64 v3; // r8
 
   if ( *a1 == 1 )
   {
@@ -19,7 +18,7 @@ void __fastcall _TlgActivityBase<wil::ActivityBase<QuietHoursServiceTraceProvide
     v2 = wil::details::static_lazy<QuietHoursServiceTraceProvider>::get(
            (__int64)a1,
            (void (__cdecl *)())_lambda_3e99779ae024b4cc2633b5bd58c680c2_::_lambda_invoker_cdecl_);
-    _tlgWriteActivityAutoStop<35184372088832,5>((_DWORD *)v2[1], (__int64)(a1 + 2), v3);
+    _tlgWriteActivityAutoStop<35184372088832,5>((_DWORD *)v2[1], (__int64)(a1 + 2));
   }
   *a1 = 3;
 }

@@ -14,7 +14,7 @@
 __int64 MiInitializeSystemPtes()
 {
   unsigned __int64 v0; // rsi
-  __int64 v1; // rbp
+  unsigned __int64 v1; // rbp
   char *AnyMultiplexedVm; // rax
   __int64 v3; // rdi
   __int64 *v4; // rax
@@ -59,7 +59,7 @@ __int64 MiInitializeSystemPtes()
     return 0LL;
   }
   *(_BYTE *)(v3 + 184) = *(_DWORD *)(v3 + 184) & 0xF0 | 5;
-  if ( !(unsigned int)MiInitializeDynamicRegion(8, v1, v0) )
+  if ( !(unsigned int)MiInitializeDynamicRegion(8) )
   {
     return 0LL;
   }

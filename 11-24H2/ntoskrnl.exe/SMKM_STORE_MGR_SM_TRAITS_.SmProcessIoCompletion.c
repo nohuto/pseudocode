@@ -80,7 +80,7 @@ void __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmProcessIoCompletion(
   CurrentThread = KeGetCurrentThread();
   v37 = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v12 = KeAbPreAcquire(a1 + 440, 0LL, 0LL);
+  v12 = KeAbPreAcquire(a1 + 440, 0LL);
   v14 = v12;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 440), 0LL) )
   {

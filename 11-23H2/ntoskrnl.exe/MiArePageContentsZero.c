@@ -83,7 +83,7 @@ LABEL_2:
         {
           MiPageNotZero(v9, v3);
         }
-        MiUnmapPageInHyperSpaceWorker(v9, 0x11u, 0LL);
+        MiUnmapPageInHyperSpaceWorker(v9, 0x11u);
       }
       v4 += 48LL;
       ++v3;

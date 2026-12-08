@@ -28,39 +28,38 @@ NTSTATUS MmGetModuleRoutineAddress(
   __int64 *v9; // rax
   __int64 *v10; // rbx
   unsigned __int64 v11; // r15
-  __int64 v12; // rcx
   char *Buffer; // rsi
-  __int64 v14; // rdi
+  __int64 v13; // rdi
   int CurrentProcessorColor; // eax
   _WORD *PoolMm; // rax
-  _WORD *v17; // r14
-  __int64 *v18; // rax
-  __int64 v19; // rsi
-  NTSTATUS v20; // edi
-  PVOID *v21; // rbx
-  PUNICODE_STRING v22; // [rsp+30h] [rbp-20h] BYREF
-  unsigned __int64 v23; // [rsp+38h] [rbp-18h]
+  _WORD *v16; // r14
+  __int64 *v17; // rax
+  __int64 v18; // rsi
+  NTSTATUS v19; // edi
+  PVOID *v20; // rbx
+  PUNICODE_STRING v21; // [rsp+30h] [rbp-20h] BYREF
+  unsigned __int64 v22; // [rsp+38h] [rbp-18h]
   STRING DestinationString; // [rsp+40h] [rbp-10h] BYREF
-  int v25; // [rsp+98h] [rbp+48h] BYREF
+  int v24; // [rsp+98h] [rbp+48h] BYREF
 
   v5 = RoutineAddress;
-  v25 = 0;
+  v24 = 0;
   DestinationString = 0LL;
   *RoutineAddress = 0LL;
   if ( Flags )
   {
     return STATUS_INVALID_PARAMETER_4;
   }
-  v22 = ExportModuleBaseName;
-  v23 = 0LL;
-  MmEnumerateSystemImagesShared((__int64)MiFindModuleBaseName, (__int64)&v22);
-  if ( !v23 )
+  v21 = ExportModuleBaseName;
+  v22 = 0LL;
+  MmEnumerateSystemImagesShared((__int64)MiFindModuleBaseName, (__int64)&v21);
+  if ( !v22 )
   {
     return STATUS_INVALID_PARAMETER_2;
   }
-  v9 = MiLockLoadedDataTableEntryIfNecessary((unsigned __int64)AddressWithinCallingDriver, &v25);
+  v9 = MiLockLoadedDataTableEntryIfNecessary((unsigned __int64)AddressWithinCallingDriver, &v24);
   v10 = v9;
-  if ( v25 )
+  if ( v24 )
   {
     MmUnlockLoadedDataTableEntry((__int64)v9);
   }
@@ -79,58 +78,58 @@ NTSTATUS MmGetModuleRoutineAddress(
     return result;
   }
   Buffer = DestinationString.Buffer;
-  v14 = -1LL;
+  v13 = -1LL;
   do
   {
-    ++v14;
+    ++v13;
   }
-  while ( DestinationString.Buffer[v14] );
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v12);
-  PoolMm = ExAllocatePoolMm(256LL, v14 + 5, 538996045LL, CurrentProcessorColor | 0x80000000);
-  v17 = PoolMm;
+  while ( DestinationString.Buffer[v13] );
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
+  PoolMm = ExAllocatePoolMm(256LL, v13 + 5, 538996045LL, CurrentProcessorColor | 0x80000000);
+  v16 = PoolMm;
   if ( !PoolMm )
   {
     ExFreePoolWithTag(Buffer, 0);
     return STATUS_INSUFFICIENT_RESOURCES;
   }
-  memmove(PoolMm + 1, Buffer, v14 + 1);
+  memmove(PoolMm + 1, Buffer, v13 + 1);
   ExFreePoolWithTag(Buffer, 0);
-  *v17 = 0;
+  *v16 = 0;
   RoutineAddress = 0LL;
-  v18 = MiLockLoadedDataTableEntryIfNecessary(v23, &v25);
-  v19 = (__int64)v18;
-  if ( !v18 )
+  v17 = MiLockLoadedDataTableEntryIfNecessary(v22, &v24);
+  v18 = (__int64)v17;
+  if ( !v17 )
   {
-    ExFreePoolWithTag(v17, 0);
+    ExFreePoolWithTag(v16, 0);
     return STATUS_INVALID_PARAMETER_2;
   }
-  v20 = MiSnapThunk((char *)v18[6], 0LL, (__int64 *)&RoutineAddress, (char **)&RoutineAddress, v17);
-  ExFreePoolWithTag(v17, 0);
-  if ( v20 < 0 )
+  v19 = MiSnapThunk((char *)v17[6], 0LL, (__int64 *)&RoutineAddress, (char **)&RoutineAddress, v16);
+  ExFreePoolWithTag(v16, 0);
+  if ( v19 < 0 )
   {
     goto LABEL_24;
   }
-  if ( (__int64 *)v19 != v10 && !MiFindEntryInImportListRecursively(v11, v19) )
+  if ( (__int64 *)v18 != v10 && !MiFindEntryInImportListRecursively(v11, v18) )
   {
-    v20 = STATUS_CONFLICTING_ADDRESSES;
+    v19 = STATUS_CONFLICTING_ADDRESSES;
 LABEL_24:
-    v21 = 0LL;
+    v20 = 0LL;
     goto LABEL_25;
   }
-  v21 = RoutineAddress;
+  v20 = RoutineAddress;
   if ( RoutineAddress )
   {
-    v20 = MiEnableExportCallers((__int64)RoutineAddress);
-    if ( v20 < 0 )
+    v19 = MiEnableExportCallers((__int64)RoutineAddress);
+    if ( v19 < 0 )
     {
       goto LABEL_24;
     }
   }
 LABEL_25:
-  if ( v25 )
+  if ( v24 )
   {
-    MmUnlockLoadedDataTableEntry(v19);
+    MmUnlockLoadedDataTableEntry(v18);
   }
-  *v5 = v21;
-  return v20;
+  *v5 = v20;
+  return v19;
 }

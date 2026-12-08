@@ -30,7 +30,7 @@ __int64 __fastcall EmpParseInfDatabase(const char *a1, unsigned int a2)
   __int64 *v12; // rcx
   int v14; // [rsp+50h] [rbp+18h] BYREF
 
-  v4 = KeAbPreAcquire((__int64)&EmpParseLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&EmpParseLock, 0LL);
   v5 = _interlockedbittestandset64((volatile signed __int32 *)&EmpParseLock, 0LL);
   v6 = v4;
   if ( v5 )

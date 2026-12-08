@@ -50,7 +50,7 @@ char __fastcall tson::input_archive::process<tson::nvp<unsigned int &>,tson::nvp
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v11) = 16;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v11, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v11);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, v10, 4uLL);
   }
   else
@@ -64,7 +64,7 @@ char __fastcall tson::input_archive::process<tson::nvp<unsigned int &>,tson::nvp
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v14) = 17;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v14, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v14);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, v13, 4uLL);
   }
   else
@@ -78,7 +78,7 @@ char __fastcall tson::input_archive::process<tson::nvp<unsigned int &>,tson::nvp
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v17) = 10;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v17, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v17);
     v18 = *(_QWORD *)this;
     v19 = *(char **)(*(_QWORD *)this + 8LL);
     if ( (unsigned __int64)v19 >= *(_QWORD *)(*(_QWORD *)this + 16LL) )
@@ -103,7 +103,7 @@ LABEL_13:
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v24) = 10;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v24, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v24);
     v25 = *(_QWORD *)this;
     v26 = *(char **)(*(_QWORD *)this + 8LL);
     if ( (unsigned __int64)v26 >= *(_QWORD *)(*(_QWORD *)this + 16LL) )
@@ -131,7 +131,7 @@ LABEL_19:
     goto LABEL_24;
   }
   LOBYTE(v31) = 10;
-  tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v31, 2147944029LL);
+  tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v31);
   v32 = *(_QWORD *)this;
   v33 = *(char **)(*(_QWORD *)this + 8LL);
   if ( (unsigned __int64)v33 < *(_QWORD *)(*(_QWORD *)this + 16LL) )

@@ -9,50 +9,50 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall lambda_d0bbc5df9903ce20d8cc22f10d54c074_::operator()(__int64 *a1, __int64 a2, __int64 a3)
+void __fastcall lambda_d0bbc5df9903ce20d8cc22f10d54c074_::operator()(__int64 *a1)
 {
-  __int64 v3; // rdi
-  _DWORD *v4; // rbx
-  __int64 v5; // r9
-  __int64 v6; // rcx
-  int v7; // edx
-  int *v8; // rax
-  __int128 v9; // xmm0
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // [rsp+50h] [rbp+17h] BYREF
-  __int64 v13; // [rsp+58h] [rbp+1Fh] BYREF
-  __int64 v14; // [rsp+60h] [rbp+27h] BYREF
-  __int64 v15; // [rsp+68h] [rbp+2Fh] BYREF
-  __int64 v16; // [rsp+70h] [rbp+37h] BYREF
-  __int128 v17; // [rsp+78h] [rbp+3Fh] BYREF
+  __int64 v1; // rdi
+  _DWORD *v2; // rbx
+  __int64 v3; // r9
+  __int64 v4; // rcx
+  int v5; // edx
+  int *v6; // rax
+  __int128 v7; // xmm0
+  __int64 v8; // r8
+  __int64 v9; // r9
+  __int64 v10; // [rsp+50h] [rbp+17h] BYREF
+  __int64 v11; // [rsp+58h] [rbp+1Fh] BYREF
+  __int64 v12; // [rsp+60h] [rbp+27h] BYREF
+  __int64 v13; // [rsp+68h] [rbp+2Fh] BYREF
+  __int64 v14; // [rsp+70h] [rbp+37h] BYREF
+  __int128 v15; // [rsp+78h] [rbp+3Fh] BYREF
 
-  v3 = *a1;
-  v4 = *(_DWORD **)(*a1 + 1752);
-  if ( *v4 > 2u )
+  v1 = *a1;
+  v2 = *(_DWORD **)(*a1 + 1752);
+  if ( *v2 > 2u )
   {
-    if ( tlgKeywordOn(*(_QWORD *)(*a1 + 1752), 16LL, a3, a1) )
+    if ( tlgKeywordOn(*(_QWORD *)(*a1 + 1752), 16LL) )
     {
-      v6 = *(_QWORD *)(v5 + 8);
-      v7 = **(_DWORD **)(v5 + 24);
-      v13 = (__int64)&GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf;
-      v8 = *(int **)(v5 + 16);
-      LODWORD(v12) = v7;
-      v14 = ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](v6, *v8);
-      v9 = *(_OWORD *)*(_QWORD *)(v3 + 1272);
-      v15 = (__int64)&v17;
-      v17 = v9;
-      v16 = *(_QWORD *)(*(_QWORD *)(v3 + 1288) + 48LL);
+      v4 = *(_QWORD *)(v3 + 8);
+      v5 = **(_DWORD **)(v3 + 24);
+      v11 = (__int64)&GUID_9e90ea20_b493_4fd1_a1a8_7e1361a956cf;
+      v6 = *(int **)(v3 + 16);
+      LODWORD(v10) = v5;
+      v12 = ATL::CSimpleArray<_GUID,ATL::CSimpleArrayEqualHelper<_GUID>>::operator[](v4, *v6);
+      v7 = *(_OWORD *)*(_QWORD *)(v1 + 1272);
+      v13 = (__int64)&v15;
+      v15 = v7;
+      v14 = *(_QWORD *)(*(_QWORD *)(v1 + 1288) + 48LL);
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByRef<16>,_tlgWrapperByRef<16>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>>(
-        (__int64)v4,
+        (__int64)v2,
         (unsigned __int8 *)dword_180195E51,
-        v10,
-        v11,
-        (const WCHAR **)&v16,
-        &v15,
-        &v14,
+        v8,
+        v9,
+        (const WCHAR **)&v14,
         &v13,
-        (__int64)&v12);
+        &v12,
+        &v11,
+        (__int64)&v10);
     }
   }
 }

@@ -16,8 +16,7 @@ __int64 __fastcall CImageData::Rotate(CImageData *this, int a2)
   unsigned int v7; // ebp
   __int64 v8; // rcx
   __int64 v9; // rdi
-  const struct _GUID *v10; // rdx
-  int v11; // eax
+  int v10; // eax
 
   v5 = CImageData::_EnsureImage(this);
   if ( (v5 & 0x80000000) != 0 )
@@ -56,22 +55,17 @@ __int64 __fastcall CImageData::Rotate(CImageData *this, int a2)
     {
       return (unsigned int)-2147024882;
     }
-    v10 = &FrameDimensionTime;
-    if ( !*((_DWORD *)this + 32) )
+    if ( !(unsigned int)Gdiplus::Image::SelectActiveFrame(v9) )
     {
-      v10 = &FrameDimensionPage;
-    }
-    if ( !(unsigned int)Gdiplus::Image::SelectActiveFrame(v9, (__int64)v10, *((unsigned int *)this + 41)) )
-    {
-      v11 = GdipImageRotateFlip(*(_QWORD *)(v9 + 8), v7);
-      if ( !v11 )
+      v10 = GdipImageRotateFlip(*(_QWORD *)(v9 + 8), v7);
+      if ( !v10 )
       {
         v5 = 0;
         *((_DWORD *)this + 30) = (a2 + *((_DWORD *)this + 30)) % 0x168u;
         CImageData::_SetEditImage(this, (struct Image *)v9);
         return v5;
       }
-      *(_DWORD *)(v9 + 16) = v11;
+      *(_DWORD *)(v9 + 16) = v10;
     }
     (**(void (__fastcall ***)(__int64, __int64))v9)(v9, 1LL);
     return (unsigned int)-2147467259;

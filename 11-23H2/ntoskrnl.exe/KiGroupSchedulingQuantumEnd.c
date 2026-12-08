@@ -30,68 +30,67 @@ void __fastcall KiGroupSchedulingQuantumEnd(struct _KPRCB *a1, __int64 *a2, _QWO
 {
   char v7; // r15
   __int64 v8; // r8
-  __int64 v9; // r9
-  volatile signed __int64 *v10; // rdi
-  volatile signed __int64 *v11; // r14
-  __int64 v12; // rdi
+  volatile signed __int64 *v9; // rdi
+  volatile signed __int64 *v10; // r14
+  __int64 v11; // rdi
   _KTHREAD *NextThread; // r13
   _KSCHEDULING_GROUP *volatile SchedulingGroup; // rsi
-  char v15; // al
-  char v16; // r14
-  __int64 v17; // r12
-  __int64 v18; // rdi
-  int v19; // r13d
-  char v20; // si
-  __int64 v21; // rcx
-  char v22; // r11
-  _QWORD *v23; // rdi
-  __int64 *v24; // r15
-  char v25; // r11
+  char v14; // al
+  char v15; // r14
+  __int64 v16; // r12
+  __int64 v17; // rdi
+  int v18; // r13d
+  char v19; // si
+  __int64 v20; // rcx
+  char v21; // r11
+  _QWORD *v22; // rdi
+  __int64 *v23; // r15
+  char v24; // r11
   __int64 p_DeferredDispatchInterrupts; // r14
-  __int64 v27; // rcx
-  _QWORD *v28; // r10
-  char v29; // dl
+  __int64 v26; // rcx
+  _QWORD *v27; // r10
+  char v28; // dl
   __int64 *RescheduleContextEntryForPrcb; // rax
+  __int64 v30; // rdx
   __int64 v31; // rdx
-  __int64 v32; // rdx
-  int v33; // r8d
-  char v34; // r10
-  __int64 *v35; // r11
-  __int64 v36; // r10
-  __int64 *v37; // rcx
-  unsigned __int8 v38; // r8
+  int v32; // r8d
+  char v33; // r10
+  __int64 *v34; // r11
+  __int64 v35; // r10
+  __int64 *v36; // rcx
+  unsigned __int8 v37; // r8
   __int64 i; // rdx
-  _DWORD *v40; // rax
-  char v41; // r15
-  char v42; // [rsp+20h] [rbp-E0h]
-  char v43; // [rsp+21h] [rbp-DFh]
-  _QWORD *v45; // [rsp+28h] [rbp-D8h] BYREF
-  __int64 *v46; // [rsp+30h] [rbp-D0h]
-  _KTHREAD *v47; // [rsp+38h] [rbp-C8h]
-  _DWORD v48[84]; // [rsp+40h] [rbp-C0h] BYREF
+  _DWORD *v39; // rax
+  char v40; // r15
+  char v41; // [rsp+20h] [rbp-E0h]
+  char v42; // [rsp+21h] [rbp-DFh]
+  _QWORD *v44; // [rsp+28h] [rbp-D8h] BYREF
+  __int64 *v45; // [rsp+30h] [rbp-D0h]
+  _KTHREAD *v46; // [rsp+38h] [rbp-C8h]
+  _DWORD v47[84]; // [rsp+40h] [rbp-C0h] BYREF
 
-  v45 = a3;
-  v46 = a2;
-  memset(v48, 0, sizeof(v48));
+  v44 = a3;
+  v45 = a2;
+  memset(v47, 0, sizeof(v47));
+  v41 = 0;
   v42 = 0;
-  v43 = 0;
   v7 = 0;
   KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, a2);
   if ( SharedUserData.TickCountQuad > a1->GenerationTarget )
   {
-    KiGroupSchedulingGenerationEnd((__int64)a1, a2, SharedUserData.TickCountQuad, v9);
+    KiGroupSchedulingGenerationEnd((__int64)a1, a2, SharedUserData.TickCountQuad);
     return;
   }
-  v10 = (volatile signed __int64 *)a3[13];
-  v11 = v10;
-  if ( v10 )
+  v9 = (volatile signed __int64 *)a3[13];
+  v10 = v9;
+  if ( v9 )
   {
-    v12 = (__int64)v10 + a1->ScbOffset;
-    if ( v12 )
+    v11 = (__int64)v9 + a1->ScbOffset;
+    if ( v11 )
     {
       NextThread = a1->NextThread;
       SchedulingGroup = 0LL;
-      v47 = NextThread;
+      v46 = NextThread;
       if ( NextThread )
       {
         SchedulingGroup = NextThread->SchedulingGroup;
@@ -102,35 +101,35 @@ void __fastcall KiGroupSchedulingQuantumEnd(struct _KPRCB *a1, __int64 *a2, _QWO
       }
       while ( 1 )
       {
-        v15 = *(_BYTE *)(v12 + 112);
-        if ( (v15 & 4) != 0 )
+        v14 = *(_BYTE *)(v11 + 112);
+        if ( (v14 & 4) != 0 )
         {
-          if ( (v15 & 2) != 0 )
+          if ( (v14 & 2) != 0 )
           {
             goto LABEL_34;
           }
-          if ( KiCheckMaxOverQuotaTransition(v12, v11) )
+          if ( KiCheckMaxOverQuotaTransition(v11, v10) )
           {
-            if ( (*(_BYTE *)(v12 + 112) & 1) != 0 )
+            if ( (*(_BYTE *)(v11 + 112) & 1) != 0 )
             {
-              KiRemoveSchedulingGroupQueue((_RTL_RB_TREE *)a1, v12, 1);
+              KiRemoveSchedulingGroupQueue((_RTL_RB_TREE *)a1, v11, 1);
             }
             goto LABEL_34;
           }
-          if ( *(_QWORD *)v12 >= *(_QWORD *)(v12 + 24) )
+          if ( *(_QWORD *)v11 >= *(_QWORD *)(v11 + 24) )
           {
-            KiRecomputeGroupSchedulingRank((__int64)v11, v12, (_RTL_RB_TREE *)a1);
-            if ( SchedulingGroup == (_KSCHEDULING_GROUP *volatile)v12 )
+            KiRecomputeGroupSchedulingRank((__int64)v10, v11, (_RTL_RB_TREE *)a1);
+            if ( SchedulingGroup == (_KSCHEDULING_GROUP *volatile)v11 )
             {
-              v43 = 1;
+              v42 = 1;
             }
 LABEL_34:
             v7 = 1;
-            v42 = 1;
-            v16 = 1;
+            v41 = 1;
+            v15 = 1;
             goto LABEL_10;
           }
-          v16 = v42;
+          v15 = v41;
           if ( a4 )
           {
             v7 = 1;
@@ -138,93 +137,93 @@ LABEL_34:
         }
         else
         {
-          KiComputeGroupSchedulingRank((__int64)v11, a1, v8, v12);
-          if ( (*(_BYTE *)(v12 + 112) & 4) != 0 )
+          KiComputeGroupSchedulingRank((__int64)v10, a1, v8, v11);
+          if ( (*(_BYTE *)(v11 + 112) & 4) != 0 )
           {
-            v42 = 1;
+            v41 = 1;
             v7 = 1;
-            v16 = 1;
-            if ( SchedulingGroup == (_KSCHEDULING_GROUP *volatile)v12 )
+            v15 = 1;
+            if ( SchedulingGroup == (_KSCHEDULING_GROUP *volatile)v11 )
             {
-              v43 = 1;
+              v42 = 1;
             }
           }
           else
           {
-            v16 = v42;
+            v15 = v41;
           }
         }
 LABEL_10:
-        v12 = *(_QWORD *)(v12 + 408);
-        if ( !v12 )
+        v11 = *(_QWORD *)(v11 + 408);
+        if ( !v11 )
         {
-          v17 = (__int64)v45;
-          v18 = v45[13];
-          if ( v18 )
+          v16 = (__int64)v44;
+          v17 = v44[13];
+          if ( v17 )
           {
-            v18 += a1->ScbOffset;
+            v17 += a1->ScbOffset;
           }
-          v45 = 0LL;
-          KiStartRescheduleContext((__int64)v48, v46, 0LL);
-          if ( v7 && !v47 )
+          v44 = 0LL;
+          KiStartRescheduleContext((__int64)v47, v45, 0LL);
+          if ( v7 && !v46 )
           {
-            if ( KiIsThreadConstrainedBySchedulingGroup(v17)
-              && !KiShouldPreemptionBeDeferred(v27)
-              && KiCheckForMaxOverQuotaScb(v18) )
+            if ( KiIsThreadConstrainedBySchedulingGroup(v16)
+              && !KiShouldPreemptionBeDeferred(v26)
+              && KiCheckForMaxOverQuotaScb(v17) )
             {
-              RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(v48, (__int64)a1);
-              KiAdjustRescheduleContextEntryForThreadRemoval(RescheduleContextEntryForPrcb, v31, 0, 0);
-              v19 = v33 + 1;
-              if ( (v34 & 2) != 0 )
+              RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(v47, (__int64)a1);
+              KiAdjustRescheduleContextEntryForThreadRemoval(RescheduleContextEntryForPrcb, v30, 0, 0);
+              v18 = v32 + 1;
+              if ( (v33 & 2) != 0 )
               {
-                LOBYTE(v32) = v48[0];
-                v36 = 0LL;
-                if ( LOBYTE(v48[0]) )
+                LOBYTE(v31) = v47[0];
+                v35 = 0LL;
+                if ( LOBYTE(v47[0]) )
                 {
                   do
                   {
-                    v37 = (__int64 *)&v48[10 * v36 + 4];
-                    if ( v37 != v35 )
+                    v36 = (__int64 *)&v47[10 * v35 + 4];
+                    if ( v36 != v34 )
                     {
-                      KiAdjustRescheduleContextEntryForThreadRemoval(v37, v32, 0, 0);
-                      LOBYTE(v32) = v48[0];
+                      KiAdjustRescheduleContextEntryForThreadRemoval(v36, v31, 0, 0);
+                      LOBYTE(v31) = v47[0];
                     }
-                    v36 = (unsigned int)(v19 + v36);
+                    v35 = (unsigned int)(v18 + v35);
                   }
-                  while ( (unsigned int)v36 < (unsigned __int8)v32 );
+                  while ( (unsigned int)v35 < (unsigned __int8)v31 );
                 }
-                v48[1] = 0;
+                v47[1] = 0;
               }
             }
             else
             {
-              v28 = KiFindRescheduleContextEntryForPrcb(v48, (__int64)a1);
-              LOBYTE(v19) = 1;
-              v29 = *((_BYTE *)v28 + 32);
-              *((_BYTE *)v28 + 34) |= 2u;
-              *((_BYTE *)v28 + 32) = v29 | 8;
-              if ( (v29 & 2) != 0 )
+              v27 = KiFindRescheduleContextEntryForPrcb(v47, (__int64)a1);
+              LOBYTE(v18) = 1;
+              v28 = *((_BYTE *)v27 + 32);
+              *((_BYTE *)v27 + 34) |= 2u;
+              *((_BYTE *)v27 + 32) = v28 | 8;
+              if ( (v28 & 2) != 0 )
               {
-                v38 = v48[0];
-                for ( i = 0LL; (unsigned int)i < v38; i = (unsigned int)(i + 1) )
+                v37 = v47[0];
+                for ( i = 0LL; (unsigned int)i < v37; i = (unsigned int)(i + 1) )
                 {
-                  v40 = &v48[10 * i + 4];
-                  if ( v40 != (_DWORD *)v28 )
+                  v39 = &v47[10 * i + 4];
+                  if ( v39 != (_DWORD *)v27 )
                   {
-                    *((_BYTE *)v40 + 32) |= 8u;
-                    *((_BYTE *)v40 + 34) |= 2u;
-                    v38 = v48[0];
+                    *((_BYTE *)v39 + 32) |= 8u;
+                    *((_BYTE *)v39 + 34) |= 2u;
+                    v37 = v47[0];
                   }
                 }
               }
             }
             goto LABEL_38;
           }
-          if ( v16 && v47 && SchedulingGroup )
+          if ( v15 && v46 && SchedulingGroup )
           {
-            if ( SchedulingGroup == (_KSCHEDULING_GROUP *volatile)v18 )
+            if ( SchedulingGroup == (_KSCHEDULING_GROUP *volatile)v17 )
             {
-              LOBYTE(v19) = 1;
+              LOBYTE(v18) = 1;
               goto LABEL_38;
             }
             do
@@ -235,39 +234,39 @@ LABEL_10:
               }
               SchedulingGroup = (_KSCHEDULING_GROUP *volatile)SchedulingGroup->PerProcessor[0].ReadyListHead[9].Flink;
             }
-            while ( SchedulingGroup != (_KSCHEDULING_GROUP *volatile)v18 );
-            LOBYTE(v19) = 1;
-            if ( (_KSCHEDULING_GROUP *volatile)v18 == SchedulingGroup || v43 )
+            while ( SchedulingGroup != (_KSCHEDULING_GROUP *volatile)v17 );
+            LOBYTE(v18) = 1;
+            if ( (_KSCHEDULING_GROUP *volatile)v17 == SchedulingGroup || v42 )
             {
 LABEL_38:
-              KiSearchForNewThreadsForRescheduleContext((unsigned __int8 *)v48, (__int64)&v45);
+              KiSearchForNewThreadsForRescheduleContext((unsigned __int8 *)v47, (__int64)&v44);
             }
           }
           else
           {
-            LOBYTE(v19) = 1;
+            LOBYTE(v18) = 1;
           }
-          KiCommitRescheduleContext((unsigned __int8 *)v48, a1, 0, &v45);
-          v20 = 0;
-          if ( KiIsThreadConstrainedBySchedulingGroup(v17) )
+          KiCommitRescheduleContext((unsigned __int8 *)v47, a1, 0, &v44);
+          v19 = 0;
+          if ( KiIsThreadConstrainedBySchedulingGroup(v16) )
           {
-            if ( KiShouldPreemptionBeDeferred(v21) )
+            if ( KiShouldPreemptionBeDeferred(v20) )
             {
-              v20 = 0;
-              if ( (*(_DWORD *)(v17 + 120) & 0xC00) == 0 )
+              v19 = 0;
+              if ( (*(_DWORD *)(v16 + 120) & 0xC00) == 0 )
               {
-                v20 = v19;
+                v19 = v18;
               }
             }
           }
-          v23 = v45;
-          if ( v22 || v45 || v20 )
+          v22 = v44;
+          if ( v21 || v44 || v19 )
           {
-            v24 = v46;
-            KiReleasePrcbLocksForIsolationUnit(v46);
-            if ( v25 )
+            v23 = v45;
+            KiReleasePrcbLocksForIsolationUnit(v45);
+            if ( v24 )
             {
-              KiCompleteRescheduleContext(v48, (__int64)a1);
+              KiCompleteRescheduleContext(v47, (__int64)a1);
               p_DeferredDispatchInterrupts = (__int64)&a1->DeferredDispatchInterrupts;
               KiFlushSoftwareInterruptBatch((__int64)&a1->DeferredDispatchInterrupts);
             }
@@ -275,37 +274,37 @@ LABEL_38:
             {
               p_DeferredDispatchInterrupts = (__int64)&a1->DeferredDispatchInterrupts;
             }
-            if ( v23 )
+            if ( v22 )
             {
-              v41 = 0;
-              v45 = (_QWORD *)*v23;
+              v40 = 0;
+              v44 = (_QWORD *)*v22;
               do
               {
-                KiDeferredReadySingleThread(a1, (__int64)(v23 - 27), (__int64)&v45);
-                v23 = v45;
-                v41 += v19;
-                if ( v45 )
+                KiDeferredReadySingleThread(a1, (__int64)(v22 - 27), (__int64)&v44);
+                v22 = v44;
+                v40 += v18;
+                if ( v44 )
                 {
-                  v45 = (_QWORD *)*v45;
+                  v44 = (_QWORD *)*v44;
                 }
-                if ( (v41 & 0xF) == 0 )
+                if ( (v40 & 0xF) == 0 )
                 {
                   KiFlushSoftwareInterruptBatch(p_DeferredDispatchInterrupts);
                 }
               }
-              while ( v23 );
+              while ( v22 );
               KiFlushSoftwareInterruptBatch(p_DeferredDispatchInterrupts);
-              v24 = v46;
+              v23 = v45;
             }
-            if ( v20 )
+            if ( v19 )
             {
-              KiInsertDeferredPreemptionApc((__int64)a1, v17, 0);
+              KiInsertDeferredPreemptionApc((__int64)a1, v16, 0);
             }
-            KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, v24);
+            KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, v23);
           }
           return;
         }
-        v11 = (volatile signed __int64 *)(v12 - a1->ScbOffset);
+        v10 = (volatile signed __int64 *)(v11 - a1->ScbOffset);
       }
     }
   }

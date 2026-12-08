@@ -337,7 +337,7 @@ LABEL_11:
         {
           if ( *(_QWORD *)(v34 + 96) )
           {
-            TraceLoggingWriteOidRequestReturnedActivity<0,_NDIS_OPEN_BLOCK>(v6, v34);
+            TraceLoggingWriteOidRequestReturnedActivity<0,_NDIS_OPEN_BLOCK>();
           }
           else
           {

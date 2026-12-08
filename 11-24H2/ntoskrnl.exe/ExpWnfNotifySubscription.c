@@ -21,7 +21,7 @@ void __fastcall ExpWnfNotifySubscription(__int64 a1, __int64 a2, int a3, int a4)
 
   v4 = (signed __int64 *)(a1 + 112);
   v8 = 0LL;
-  v9 = KeAbPreAcquire(a1 + 112, 0LL, 0LL);
+  v9 = KeAbPreAcquire(a1 + 112, 0LL);
   if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v4, 0, v9, (__int64)v4);

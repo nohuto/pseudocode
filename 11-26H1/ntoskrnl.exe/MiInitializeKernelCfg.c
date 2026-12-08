@@ -15,7 +15,7 @@ unsigned __int64 MiInitializeKernelCfg()
 {
   unsigned __int64 result; // rax
   unsigned __int64 v1; // rbx
-  unsigned __int64 v2; // rax
+  __int64 v2; // rax
 
   result = (unsigned __int64)MiFlags >> 20;
   if ( (MiFlags & 0x100000) != 0 )
@@ -23,7 +23,7 @@ unsigned __int64 MiInitializeKernelCfg()
     v1 = qword_140E37FB0;
     v2 = MiReservePtes((__int64)&qword_140E369E8, 0x20u);
     if ( !v2
-      || (int)VslInitializeSecureKernelCfg(v1, (__int64)(v2 << 25) >> 16) < 0
+      || (int)VslInitializeSecureKernelCfg(v1, v2 << 25 >> 16) < 0
       || (stru_140E2D510.WaitBlock[0].SparePtr = (PVOID)v1,
           stru_140E2D510.WaitBlock[0].Object = (PVOID)0x100000000000LL,
           !(unsigned int)MiMakeZeroedPageTables(

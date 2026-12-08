@@ -125,11 +125,7 @@ void __fastcall CopilotHotkeyManager::OnPenButtonCopilotAction(
   v33 = 0LL;
   if ( !*((_DWORD *)a2 + 1) )
   {
-    wil::reg::try_get_value<std::wstring>(
-      (__int64)v37,
-      HKEY_CURRENT_USER,
-      (__int64)L"Software\\Microsoft\\Windows\\Shell\\BrandedKey",
-      (__int64)L"BrandedKeyChoiceType");
+    wil::reg::try_get_value<std::wstring>((__int64)v37, HKEY_CURRENT_USER);
     if ( v38 )
     {
       v10 = std::optional<std::wstring>::value((__int64)v37);

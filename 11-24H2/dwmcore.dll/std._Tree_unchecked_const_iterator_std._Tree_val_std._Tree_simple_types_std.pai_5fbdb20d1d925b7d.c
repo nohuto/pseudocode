@@ -28,10 +28,7 @@ _QWORD *__fastcall std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree
   }
   else
   {
-    i = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>>>::_Min(
-          (_QWORD *)v2[2],
-          0LL,
-          (__int64)v1);
+    i = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>>>::_Min((_QWORD *)v2[2]);
   }
   *v1 = i;
   return v1;

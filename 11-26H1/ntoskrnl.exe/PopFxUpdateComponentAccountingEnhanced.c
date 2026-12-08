@@ -14,21 +14,20 @@ void __fastcall PopFxUpdateComponentAccountingEnhanced(__int64 a1, unsigned int 
 {
   __int64 v6; // rbx
   unsigned __int64 v7; // rdi
-  __int64 v8; // r9
-  unsigned int v9; // ecx
+  unsigned int v8; // ecx
 
   v6 = *(_QWORD *)(*(_QWORD *)(a1 + 872) + 8LL * a2);
   v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v6 + 200));
   if ( *(_DWORD *)(v6 + 216) == 2 )
   {
-    v9 = *(_DWORD *)(v6 + 212);
-    if ( v9 != -1 )
+    v8 = *(_DWORD *)(v6 + 212);
+    if ( v8 != -1 )
     {
       if ( a4 )
       {
-        if ( a3 >= v9 )
+        if ( a3 >= v8 )
         {
-          PopFxUpdateAccountingActiveTime(v6 + 200, *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart, 0LL, v8);
+          PopFxUpdateAccountingActiveTime(v6 + 200, *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart, 0LL);
           *(_BYTE *)(v6 + 208) = 0;
         }
       }

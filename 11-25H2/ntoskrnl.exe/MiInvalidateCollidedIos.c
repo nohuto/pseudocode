@@ -39,11 +39,9 @@ __int64 __fastcall MiInvalidateCollidedIos(__int64 a1)
   unsigned __int64 v24; // rax
   ULONG_PTR v25; // rsi
   __int64 v26; // rax
-  unsigned __int64 v27; // rdi
-  __int64 v28; // rbx
-  int v29; // eax
-  __int64 v30; // rcx
-  unsigned __int64 updated; // [rsp+50h] [rbp+8h] BYREF
+  unsigned __int64 v27; // rbx
+  int v28; // eax
+  unsigned __int64 updated; // [rsp+50h] [rbp+8h]
 
   v1 = *(_DWORD *)(a1 + 80);
   v2 = 1;
@@ -90,19 +88,18 @@ LABEL_24:
       v26 = MI_READ_PTE_LOCK_FREE(*(_QWORD *)(v17 + 8) | 0x8000000000000000uLL);
       updated = MiUpdateTransitionPteFrame(v26, v16);
       v27 = updated;
-      v28 = updated;
-      v29 = MiPteInShadowRange((unsigned __int64)v4);
-      if ( v29 )
+      v28 = MiPteInShadowRange((unsigned __int64)v4);
+      if ( v28 )
       {
-        v29 = MiSanitizeShadowPxe(v30, (__int64)&updated);
-        v28 = updated;
+        v28 = MiSanitizeShadowPxe();
+        v27 = updated;
       }
-      *v4 = v28;
-      if ( v29 )
+      *v4 = v27;
+      if ( v28 )
       {
-        MiWritePteShadow((__int64)v4, v28);
+        MiWritePteShadow((__int64)v4);
       }
-      *(_QWORD *)(a1 + 168) = v27;
+      *(_QWORD *)(a1 + 168) = updated;
       *(_QWORD *)(v17 + 16) = *(_QWORD *)(v25 + 16) ^ (*(_QWORD *)(v17 + 16) ^ *(_QWORD *)(v25 + 16)) & 0xFFFFFFFFFFFFFC1FuLL;
     }
     else

@@ -60,7 +60,7 @@ __int64 __fastcall crc32_z(unsigned int a1, const __m128i *a2, unsigned __int64 
     if ( x86_cpu_enable_simd && a3 >= 0x40 )
     {
       v6 = a3 & 0xFFFFFFFFFFFFFFF0uLL;
-      v5 = ~(unsigned int)crc32_sse42_simd_(a2, a3 & 0xFFFFFFFFFFFFFFF0uLL, ~a1, ~a1);
+      v5 = ~(unsigned int)crc32_sse42_simd_(a2, a3 & 0xFFFFFFFFFFFFFFF0uLL, ~a1);
       v3 = v8 - v6;
       if ( !v3 )
       {

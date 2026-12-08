@@ -71,7 +71,7 @@ unsigned __int64 __fastcall MiIssueAsynchronousFlush(
     *(_QWORD *)(v11 + 8) = 0LL;
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(1uLL);
-    MiFlushComplete(v11, v11, 0LL);
+    MiFlushComplete(v11, v11);
     if ( (_DWORD)KiIrqlFlags )
     {
       v14 = KeGetCurrentIrql();

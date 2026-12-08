@@ -19,8 +19,8 @@ __int64 __fastcall CAudioStream::GetDiscoveredEffects(__int64 a1, __int64 a2)
 {
   unsigned int v4; // edi
   SIZE_T v5; // rax
-  char *v6; // rax
-  char *Buffer; // rbx
+  void *v6; // rax
+  void *Buffer; // rbx
   int v8; // r15d
   const WNF_STATE_NAME *v9; // rax
   NTSTATUS v10; // eax
@@ -29,12 +29,11 @@ __int64 __fastcall CAudioStream::GetDiscoveredEffects(__int64 a1, __int64 a2)
   const char *v13; // r9
   __int64 result; // rax
   unsigned __int64 v15; // r14
-  char *v16; // r8
-  char *v17; // rdx
+  char *v16; // rdx
   ULONG BufferLength; // [rsp+30h] [rbp-38h] BYREF
   ULONG ChangeStamp; // [rsp+34h] [rbp-34h] BYREF
-  char *v20; // [rsp+38h] [rbp-30h] BYREF
-  char v21[8]; // [rsp+40h] [rbp-28h] BYREF
+  void *v19; // [rsp+38h] [rbp-30h] BYREF
+  _BYTE v20[8]; // [rsp+40h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
   v4 = 0;
@@ -52,15 +51,15 @@ __int64 __fastcall CAudioStream::GetDiscoveredEffects(__int64 a1, __int64 a2)
   {
     v5 = -1LL;
   }
-  v6 = (char *)operator new[](v5, (const struct std::nothrow_t *)&std::nothrow);
+  v6 = operator new[](v5, (const struct std::nothrow_t *)&std::nothrow);
   try
   {
     Buffer = v6;
-    v20 = v6;
+    v19 = v6;
     v8 = *(_DWORD *)(a1 + 344);
-    v9 = (const WNF_STATE_NAME *)(*(__int64 (__fastcall **)(_QWORD, char *))(**(_QWORD **)(a1 + 376) + 40LL))(
+    v9 = (const WNF_STATE_NAME *)(*(__int64 (__fastcall **)(_QWORD, _BYTE *))(**(_QWORD **)(a1 + 376) + 40LL))(
                                    *(_QWORD *)(a1 + 376),
-                                   v21);
+                                   v20);
     ChangeStamp = 0;
     BufferLength = 16 * v8;
     v10 = NtQueryWnfStateData(v9, 0LL, 0LL, &ChangeStamp, Buffer, &BufferLength);
@@ -95,25 +94,24 @@ LABEL_11:
         1888LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\audiostream.cpp",
         (const char *)0x80004005LL);
-      std::unique_ptr<_GUID [0]>::~unique_ptr<_GUID [0]>((void **)&v20);
+      std::unique_ptr<_GUID [0]>::~unique_ptr<_GUID [0]>(&v19);
       return 2147500037LL;
     }
     v15 = (unsigned __int64)BufferLength >> 4;
     while ( v4 < (unsigned int)v15 )
     {
-      v16 = &Buffer[16 * v4];
-      v17 = *(char **)(a2 + 8);
-      if ( v17 == *(char **)(a2 + 16) )
+      v16 = *(char **)(a2 + 8);
+      if ( v16 == *(char **)(a2 + 16) )
       {
-        std::vector<_GUID>::_Emplace_reallocate<_GUID const &>(a2, v17, v16);
+        std::vector<_GUID>::_Emplace_reallocate<_GUID const &>(a2, v16, (_OWORD *)Buffer + v4);
       }
       else
       {
-        std::vector<_GUID>::_Emplace_back_with_unused_capacity<_GUID const &>(a2, &Buffer[16 * v4], (__int64)v16);
+        std::vector<_GUID>::_Emplace_back_with_unused_capacity<_GUID const &>(a2, (_OWORD *)Buffer + v4);
       }
       ++v4;
     }
-    std::unique_ptr<_GUID [0]>::~unique_ptr<_GUID [0]>((void **)&v20);
+    std::unique_ptr<_GUID [0]>::~unique_ptr<_GUID [0]>(&v19);
     result = 0LL;
   }
   catch ( ... )

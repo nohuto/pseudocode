@@ -253,7 +253,7 @@ LABEL_6:
     v103[2] = v18;
     v104 = 0;
     v105 = 1;
-    v82 = MapDesktop((__int64)v103, 0LL);
+    v82 = MapDesktop((__int64)v103);
     if ( v82 < 0 )
     {
       CloseProtectedHandle(Handle, 0);

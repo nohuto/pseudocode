@@ -49,6 +49,6 @@ void __fastcall MiFreeReadListPages(__int64 a1)
   while ( v6 );
   if ( v4 )
   {
-    MiReturnFaultCharges(v3, v4, (struct _KPRCB *)1);
+    MiReturnFaultCharges(v3, v4, 1);
   }
 }

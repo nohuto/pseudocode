@@ -15,7 +15,7 @@ signed __int64 __fastcall PspLockProcessListShared(__int64 a1)
   signed __int64 result; // rax
 
   --*(_WORD *)(a1 + 486);
-  v1 = KeAbPreAcquire((__int64)&PspActiveProcessLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&PspActiveProcessLock, 0LL);
   result = _InterlockedCompareExchange64((volatile signed __int64 *)&PspActiveProcessLock, 17LL, 0LL);
   if ( result )
   {

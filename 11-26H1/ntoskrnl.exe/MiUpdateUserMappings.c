@@ -18,7 +18,7 @@ unsigned __int64 MiUpdateUserMappings()
   unsigned __int64 result; // rax
   unsigned __int64 QuasiPte; // rax
   int v5; // edx
-  unsigned __int64 v6; // [rsp+38h] [rbp+10h] BYREF
+  unsigned __int64 v6; // [rsp+38h] [rbp+10h]
 
   v0 = (__int64 *)0xFFFFF6FB7DBED000LL;
   v1 = 0xFFFFF6FB7DBED7F8uLL;
@@ -45,13 +45,13 @@ unsigned __int64 MiUpdateUserMappings()
     v6 = QuasiPte;
     if ( (unsigned __int64)v0 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v0 <= v1 )
     {
-      v5 = MiSanitizeShadowPxe(v1, (__int64)&v6);
+      v5 = MiSanitizeShadowPxe();
       QuasiPte = v6;
     }
     *v0 = QuasiPte;
     if ( v5 )
     {
-      MiWritePteShadow((__int64)v0, QuasiPte);
+      MiWritePteShadow((__int64)v0);
     }
 LABEL_5:
     ++v0;

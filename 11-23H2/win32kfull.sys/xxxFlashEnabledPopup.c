@@ -35,5 +35,5 @@ __int64 __fastcall xxxFlashEnabledPopup(const struct tagWND *a1)
       ThreadUnlock1(v6, v5, v7);
     }
   }
-  return xxxMessageBeep(0LL);
+  return xxxMessageBeep(0);
 }

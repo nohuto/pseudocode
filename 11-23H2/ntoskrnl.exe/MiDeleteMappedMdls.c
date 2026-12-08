@@ -27,6 +27,6 @@ void __fastcall MiDeleteMappedMdls(__int64 a1)
     }
     *v1 = v3;
     v3[1] = v1;
-    MiFreeModWriterEntry(v2, 1u);
+    MiFreeModWriterEntry(v2, 1);
   }
 }

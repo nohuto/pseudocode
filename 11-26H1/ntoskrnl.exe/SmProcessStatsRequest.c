@@ -71,7 +71,7 @@ __int64 __fastcall SmProcessStatsRequest(volatile void *a1, int a2, _DWORD *a3, 
   {
     if ( v16 )
     {
-      v9 = PsReferencePartitionByHandle(v16, 1u, a4, 'SQmS', v19);
+      v9 = PsReferencePartitionByHandle(v16, 1, a4, 'SQmS', v19);
       if ( v9 < 0 )
       {
         goto LABEL_25;

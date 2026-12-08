@@ -17,10 +17,9 @@ __int64 __fastcall winrt::impl::root_implements<KeyboardHosting::TabTipAdapter,I
   __int64 v6; // rax
   _QWORD *v8; // rcx
   _QWORD *v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  __int64 v10; // r9
+  __int64 v11; // rax
   __int64 v12; // rax
-  __int64 v13; // rax
 
   v3 = (volatile signed __int32 *)a1;
   if ( !a1 )
@@ -35,22 +34,22 @@ __int64 __fastcall winrt::impl::root_implements<KeyboardHosting::TabTipAdapter,I
   }
   if ( winrt::operator==(a2, &winrt::impl::guid_v<winrt::impl::IAgileObject>) )
   {
-    v12 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v3 + 24LL))(v3);
+    v11 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v3 + 24LL))(v3);
     goto LABEL_11;
   }
   if ( !winrt::operator==(v8, &winrt::impl::guid_v<winrt::impl::IMarshal>) )
   {
-    if ( !winrt::operator==(v9, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>, v10, *(_QWORD *)v3) )
+    if ( !winrt::operator==(v9, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>) )
     {
-      return (*(__int64 (__fastcall **)(volatile signed __int32 *, _QWORD *, __int64 *))v11)(v3, a2, a3);
+      return (*(__int64 (__fastcall **)(volatile signed __int32 *, _QWORD *, __int64 *))v10)(v3, a2, a3);
     }
-    v12 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(v11 + 24))(v3);
+    v11 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(v10 + 24))(v3);
 LABEL_11:
-    *a3 = v12;
+    *a3 = v11;
 LABEL_4:
     _InterlockedExchangeAdd(v3 + 2, 1u);
     return 0LL;
   }
-  v13 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v3 + 24LL))(v3);
-  return winrt::impl::make_marshaler(v13, a3);
+  v12 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v3 + 24LL))(v3);
+  return winrt::impl::make_marshaler(v12, a3);
 }

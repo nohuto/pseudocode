@@ -37,14 +37,14 @@ char MiShutdownSystem()
   AutoBoost *v5; // rsi
   bool v6; // zf
   struct _KTHREAD *Lock; // rax
-  PVOID v8; // rcx
-  PVOID *v9; // rbx
-  struct _KTHREAD *v10; // rbp
-  _QWORD *v11; // rdi
-  __int64 v12; // r14
+  PVOID *v8; // rbx
+  struct _KTHREAD *v9; // rbp
+  _QWORD *v10; // rdi
+  __int64 v11; // r14
   int CurrentProcessorColor; // eax
   PVOID PoolMm; // rax
-  PVOID v15; // rsi
+  PVOID v14; // rsi
+  PVOID v15; // rcx
   __int64 v17; // [rsp+60h] [rbp+8h] BYREF
 
   if ( !dword_140E2F044 )
@@ -103,35 +103,35 @@ char MiShutdownSystem()
   {
     v17 = 0LL;
     Lock = MmAcquireLoadLock();
-    v9 = (PVOID *)PsLoadedModuleList;
-    v10 = Lock;
-    while ( v9 != &PsLoadedModuleList )
+    v8 = (PVOID *)PsLoadedModuleList;
+    v9 = Lock;
+    while ( v8 != &PsLoadedModuleList )
     {
-      v11 = v9[17];
-      if ( v11 != (_QWORD *)1 && v11 != (_QWORD *)-2LL && ((unsigned __int8)v11 & 1) == 0 )
+      v10 = v8[17];
+      if ( v10 != (_QWORD *)1 && v10 != (_QWORD *)-2LL && ((unsigned __int8)v10 & 1) == 0 )
       {
-        v12 = 8LL * *v11 + 8;
-        CurrentProcessorColor = MmGetCurrentProcessorColor(v8);
-        PoolMm = ExAllocatePoolMm(64LL, v12, 1413770573LL, CurrentProcessorColor | 0x80000000);
-        v15 = PoolMm;
+        v11 = 8LL * *v10 + 8;
+        CurrentProcessorColor = MmGetCurrentProcessorColor();
+        PoolMm = ExAllocatePoolMm(64LL, v11, 1413770573LL, CurrentProcessorColor | 0x80000000);
+        v14 = PoolMm;
         if ( !PoolMm )
         {
           PopShutdownCleanly = 0;
           break;
         }
-        memmove(PoolMm, v11, v12);
-        MiFreeLoadedImportList(v11);
-        v9[17] = v15;
+        memmove(PoolMm, v10, v11);
+        MiFreeLoadedImportList(v10);
+        v8[17] = v14;
       }
-      v8 = v9[10];
-      if ( v8 )
+      v15 = v8[10];
+      if ( v15 )
       {
-        ExFreePoolWithTag(v8, 0);
-        v9[10] = 0LL;
+        ExFreePoolWithTag(v15, 0);
+        v8[10] = 0LL;
       }
-      v9 = (PVOID *)*v9;
+      v8 = (PVOID *)*v8;
     }
-    MmReleaseLoadLock(v10);
+    MmReleaseLoadLock(v9);
     MiDeletePagingFiles((__int64)&MiSystemPartition, &v17);
   }
   return 1;

@@ -16,32 +16,32 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall COperationStatusTile::OnDiscovering(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnDiscovering(COperationStatusTile *this)
 {
-  COperationStatusTile *v3; // rbx
-  __int64 v4; // rcx
-  COperationStatusTile *v5; // [rsp+30h] [rbp+8h] BYREF
+  COperationStatusTile *v2; // rbx
+  __int64 v3; // rcx
+  COperationStatusTile *v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (COperationStatusTile *)((char *)this - 56);
-  v5 = (COperationStatusTile *)((char *)this - 56);
+  v2 = (COperationStatusTile *)((char *)this - 56);
+  v4 = (COperationStatusTile *)((char *)this - 56);
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v5, a2, 6LL) )
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v4) )
   {
     if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
     {
       McTemplateU0qq_EtwEventWriteTransfer(
-        v4,
+        v3,
         &OperationManager_Discovering_Info,
         *((unsigned int *)this + 41),
         *((_DWORD *)this + 40));
     }
-    COperationStatusTile::_SetIndeterminateMode(v3, 1u);
-    COperationStatusTile::_SetPauseButtonEnabled(v3, 1);
-    COperationStatusTile::_SetPauseButtonExecutingOrPausing(v3);
-    COperationStatusTile::_SetCancelButtonEnabled(v3, 1);
-    COperationStatusTile::_SetProgressToNormal((OperationTileElement **)v3);
-    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v3);
+    COperationStatusTile::_SetIndeterminateMode(v2, 1u);
+    COperationStatusTile::_SetPauseButtonEnabled(v2, 1);
+    COperationStatusTile::_SetPauseButtonExecutingOrPausing(v2);
+    COperationStatusTile::_SetCancelButtonEnabled(v2, 1);
+    COperationStatusTile::_SetProgressToNormal((OperationTileElement **)v2);
+    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v2);
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 38) + 40LL))(*((_QWORD *)this + 38));
   }
-  COperationStatusTile::Release(v5);
+  COperationStatusTile::Release(v4);
 }

@@ -25,30 +25,28 @@ __int64 xxxReleaseCapture()
 {
   struct tagTHREADINFO *v0; // rax
   __int64 v1; // rdx
-  __int64 v2; // r8
-  __int64 v3; // r9
-  struct tagTHREADINFO *v4; // rbx
+  struct tagTHREADINFO *v2; // rbx
   __int64 UserSessionState; // rax
-  struct tagRECT *v7; // rdx
-  struct MOVESIZEDATA *v8; // rcx
+  struct tagRECT *v5; // rdx
+  struct MOVESIZEDATA *v6; // rcx
 
   v0 = PtiCurrent();
-  v4 = v0;
+  v2 = v0;
   if ( (*(_DWORD *)(*((_QWORD *)v0 + 58) + 556LL) & 0x100000) != 0 )
   {
     return 0LL;
   }
   if ( *((_QWORD *)v0 + 88) && (_InterlockedCompareExchange((volatile signed __int32 *)v0 + 130, 0, 0) & 0x10) != 0 )
   {
-    UserSessionState = W32GetUserSessionState(0LL, v1, v2, v3);
+    UserSessionState = W32GetUserSessionState(0LL, v1);
     bSetDevDragRect(*(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 40LL), 0LL, 0LL, 0);
-    v8 = (struct MOVESIZEDATA *)*((_QWORD *)v4 + 88);
-    if ( (*((_DWORD *)v8 + 50) & 0x20) == 0 )
+    v6 = (struct MOVESIZEDATA *)*((_QWORD *)v2 + 88);
+    if ( (*((_DWORD *)v6 + 50) & 0x20) == 0 )
     {
-      xxxDrawDragRect(v8, v7, 2u);
+      xxxDrawDragRect(v6, v5, 2u);
     }
-    _InterlockedAnd((volatile signed __int32 *)v4 + 130, 0xFFFF7FEF);
+    _InterlockedAnd((volatile signed __int32 *)v2 + 130, 0xFFFF7FEF);
   }
-  xxxCapture(v4, 0LL, 0LL, v3);
+  xxxCapture(v2, 0LL, 0);
   return 1LL;
 }

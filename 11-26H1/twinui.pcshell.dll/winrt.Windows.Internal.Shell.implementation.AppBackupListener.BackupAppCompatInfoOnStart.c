@@ -58,7 +58,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
     v21 = 0LL;
     si128 = _mm_load_si128((const __m128i *)&_xmm);
     LOWORD(v21) = 0;
-    wil::ExpandEnvironmentStringsW<std::wstring,256>(v27, (__int64)L"%windir%\\appcompat\\Backup");
+    wil::ExpandEnvironmentStringsW<std::wstring,256>(v27);
     CompatJsonFileNameForThisUser = winrt::Windows::Internal::Shell::implementation::AppBackupListener::GetCompatJsonFileNameForThisUser(
                                       (__int64)this,
                                       v23);
@@ -80,7 +80,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
       v9 = (__int64)((unsigned __int128)(((__int64)v19 + ticks - (_Xtime_get_ticks() + 116444736000000000LL))
                                        * (__int128)0x346DC5D63886594BLL) >> 64) >> 11;
       v10 = (v9 >> 63) + v9;
-      v11 = wil::ExpandEnvironmentStringsW<std::wstring,256>(v23, (__int64)L"%LOCALAPPDATA%\\Backup");
+      v11 = wil::ExpandEnvironmentStringsW<std::wstring,256>(v23);
       std::wstring::wstring((__int64)v24, (__int64)v11);
       std::wstring::_Tidy_deallocate((__int64)v23);
       std::filesystem::path::path((__int64)v25, (__int64 *)&off_180766CE8);

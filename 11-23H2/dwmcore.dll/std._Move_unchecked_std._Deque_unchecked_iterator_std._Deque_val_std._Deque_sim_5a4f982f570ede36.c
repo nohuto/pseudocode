@@ -10,13 +10,12 @@ _OWORD *__fastcall std::_Move_unchecked<std::_Deque_unchecked_iterator<std::_Deq
         _OWORD *a1,
         _QWORD *a2,
         __int64 a3,
-        __int64 *a4)
+        _QWORD *a4)
 {
   __int64 v4; // r15
   __int64 v8; // rbp
   _OWORD *result; // rax
   unsigned __int64 v10; // rbx
-  __int64 v11; // r8
 
   v4 = *(_QWORD *)(a3 + 8);
   while ( 1 )
@@ -27,13 +26,11 @@ _OWORD *__fastcall std::_Move_unchecked<std::_Deque_unchecked_iterator<std::_Deq
       break;
     }
     v10 = a4[1];
-    v11 = (v10 >> 1) & (*(_QWORD *)(*a4 + 16) - 1LL);
     Microsoft::WRL::ComPtr<CEffectCompilationTask>::operator=(
-      (__int64 *)(*(_QWORD *)(*(_QWORD *)(*a4 + 8) + 8 * v11) + 8 * (v10 & 1)),
+      (__int64 *)(*(_QWORD *)(*(_QWORD *)(*a4 + 8LL) + 8 * ((v10 >> 1) & (*(_QWORD *)(*a4 + 16LL) - 1LL)))
+                + 8 * (v10 & 1)),
       (char *)(*(_QWORD *)(*(_QWORD *)(*a2 + 8LL) + 8 * ((a2[1] >> 1) & (*(_QWORD *)(*a2 + 16LL) - 1LL)))
-             + 8 * (a2[1] & 1LL)),
-      v11,
-      *a4);
+             + 8 * (a2[1] & 1LL)));
     a4[1] = v10 + 1;
     a2[1] = v8 + 1;
   }

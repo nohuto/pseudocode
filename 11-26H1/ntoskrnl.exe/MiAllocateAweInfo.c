@@ -29,7 +29,7 @@ __int64 __fastcall MiAllocateAweInfo(__int64 a1, int a2, char a3, _QWORD *a4)
   }
   else
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(72LL, 128LL, 2000776525LL, CurrentProcessorColor | 0x80000000);
     if ( PoolMm )
     {

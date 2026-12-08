@@ -169,7 +169,7 @@ LABEL_24:
           return 0LL;
         }
         v16 = AudioDgTelemetryProvider::Provider(v14);
-        if ( *(_DWORD *)v16 > 3u && tlgKeywordOn((__int64)v16, 0x2000LL, v16) )
+        if ( *(_DWORD *)v16 > 3u && tlgKeywordOn((__int64)v16, 0x2000LL) )
         {
           v38 = (unsigned __int64)Block;
           v42 = v5;

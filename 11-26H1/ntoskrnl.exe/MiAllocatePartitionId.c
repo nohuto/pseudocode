@@ -25,9 +25,8 @@ __int64 __fastcall MiAllocatePartitionId(__int64 a1, __int64 a2, __int64 a3, str
   AutoBoost *v9; // rsi
   KIRQL v10; // si
   ULONG ClearBitsAndSet; // eax
-  __int64 v12; // rcx
-  bool v13; // zf
-  unsigned __int16 v15; // bp
+  bool v12; // zf
+  unsigned __int16 v14; // bp
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
@@ -66,15 +65,15 @@ __int64 __fastcall MiAllocatePartitionId(__int64 a1, __int64 a2, __int64 a3, str
     {
       ExReleaseSpinLockExclusive(&dword_140E2EF40, v10);
     }
-    if ( !(unsigned int)MiExpandPartitionIds(v12) )
+    if ( !(unsigned int)MiExpandPartitionIds() )
     {
       if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2EF48, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
         ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2EF48);
       }
       KeAbPostRelease((ULONG_PTR)&qword_140E2EF48);
-      v13 = CurrentThread->SpecialApcDisable++ == -1;
-      if ( v13
+      v12 = CurrentThread->SpecialApcDisable++ == -1;
+      if ( v12
         && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
       {
         KiCheckForKernelApcDelivery();
@@ -83,7 +82,7 @@ __int64 __fastcall MiAllocatePartitionId(__int64 a1, __int64 a2, __int64 a3, str
     }
     ExAcquireSpinLockExclusive(&dword_140E2EF40);
   }
-  v15 = ClearBitsAndSet;
+  v14 = ClearBitsAndSet;
   byte_140E2EF94 = 1;
   *((_QWORD *)qword_140E2EF88 + (unsigned __int16)ClearBitsAndSet) = a1;
   if ( v10 == 17 )
@@ -99,10 +98,10 @@ __int64 __fastcall MiAllocatePartitionId(__int64 a1, __int64 a2, __int64 a3, str
     ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2EF48);
   }
   KeAbPostRelease((ULONG_PTR)&qword_140E2EF48);
-  v13 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v13 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v12 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v12 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
     KiCheckForKernelApcDelivery();
   }
-  return v15;
+  return v14;
 }

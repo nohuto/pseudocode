@@ -100,7 +100,7 @@ LABEL_41:
     ExFreePoolWithTag(v12, ' fnW');
     return v15;
   }
-  v16 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v16 = KeAbPreAcquire(a1 + 48, 0LL);
   v17 = v16;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 48), 0LL) )
   {
@@ -159,7 +159,7 @@ LABEL_21:
   {
     v12[19].Count = a4;
     v23 = *(_QWORD *)(a4 + 1512);
-    v24 = KeAbPreAcquire(v23 + 56, 0LL, 0LL);
+    v24 = KeAbPreAcquire(v23 + 56, 0LL);
     v25 = v24;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v23 + 56), 0LL) )
     {

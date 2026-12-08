@@ -64,30 +64,28 @@ void __fastcall MiUnloadSystemImage(ULONG_PTR BugCheckParameter3)
   struct _LIST_ENTRY *v8; // rsi
   int v9; // eax
   _QWORD *v10; // rcx
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  unsigned int v13; // eax
-  unsigned __int64 v14; // r12
-  unsigned __int64 v15; // rdx
-  __int64 v16; // rcx
-  unsigned int v17; // r11d
-  unsigned int v18; // [rsp+50h] [rbp-B0h]
-  unsigned int v19; // [rsp+5Ch] [rbp-A4h]
-  __int128 v20; // [rsp+60h] [rbp-A0h] BYREF
-  __int128 v21; // [rsp+70h] [rbp-90h]
-  __int128 v22; // [rsp+80h] [rbp-80h]
-  __int64 v23; // [rsp+90h] [rbp-70h]
-  __int64 v24[28]; // [rsp+A0h] [rbp-60h] BYREF
-  char v25; // [rsp+190h] [rbp+90h]
+  unsigned int v11; // eax
+  unsigned __int64 v12; // r12
+  unsigned __int64 v13; // rdx
+  __int64 v14; // rcx
+  unsigned int v15; // r11d
+  unsigned int v16; // [rsp+50h] [rbp-B0h]
+  unsigned int v17; // [rsp+5Ch] [rbp-A4h]
+  __int128 v18; // [rsp+60h] [rbp-A0h] BYREF
+  __int128 v19; // [rsp+70h] [rbp-90h]
+  __int128 v20; // [rsp+80h] [rbp-80h]
+  __int64 v21; // [rsp+90h] [rbp-70h]
+  __int64 v22[28]; // [rsp+A0h] [rbp-60h] BYREF
+  char v23; // [rsp+190h] [rbp+90h]
   __int64 BugCheckParameter2; // [rsp+198h] [rbp+98h]
-  __int64 v27; // [rsp+1A0h] [rbp+A0h]
-  unsigned __int64 v28; // [rsp+1A8h] [rbp+A8h]
+  __int64 v25; // [rsp+1A0h] [rbp+A0h]
+  unsigned __int64 v26; // [rsp+1A8h] [rbp+A8h]
 
-  memset_0(v24, 0, 0xA0uLL);
-  v23 = 0LL;
-  v20 = 0LL;
+  memset_0(v22, 0, 0xA0uLL);
   v21 = 0LL;
-  v22 = 0LL;
+  v18 = 0LL;
+  v19 = 0LL;
+  v20 = 0LL;
   v2 = 0LL;
   BaseLoaderPortion = MiGetBaseLoaderPortion(BugCheckParameter3);
   if ( (*(_DWORD *)(BaseLoaderPortion + 184) & 0x100) != 0 )
@@ -113,11 +111,11 @@ void __fastcall MiUnloadSystemImage(ULONG_PTR BugCheckParameter3)
     v7 = *(void **)(BugCheckParameter3 + 112);
     if ( v7 )
     {
-      v27 = MiSectionControlArea(*(_QWORD *)(BugCheckParameter3 + 112));
+      v25 = MiSectionControlArea(*(_QWORD *)(BugCheckParameter3 + 112));
     }
     else
     {
-      v27 = 0LL;
+      v25 = 0LL;
     }
     v8 = *(struct _LIST_ENTRY **)(BugCheckParameter3 + 48);
     if ( v8 )
@@ -128,7 +126,7 @@ void __fastcall MiUnloadSystemImage(ULONG_PTR BugCheckParameter3)
     {
       BugCheckParameter2 = 0LL;
     }
-    v28 = (unsigned __int64)*(unsigned int *)(BugCheckParameter3 + 64) >> 12;
+    v26 = (unsigned __int64)*(unsigned int *)(BugCheckParameter3 + 64) >> 12;
     if ( (*(_DWORD *)(BaseLoaderPortion + 184) & 0x400) != 0 )
     {
       KeCleanupImageTracepoints(BugCheckParameter3);
@@ -190,45 +188,45 @@ void __fastcall MiUnloadSystemImage(ULONG_PTR BugCheckParameter3)
     {
       DbgUnLoadImageSymbolsUnicode((PCUNICODE_STRING)(BugCheckParameter3 + 88), (__int64)v8, 0xFFFFFFFFLL);
     }
-    v13 = *(_DWORD *)(BugCheckParameter3 + 64);
-    if ( v13 )
+    v11 = *(_DWORD *)(BugCheckParameter3 + 64);
+    if ( v11 )
     {
-      v2 = MiBytesToMapSystemImage(v13);
+      v2 = MiBytesToMapSystemImage(v11);
     }
-    v14 = v2 >> 12;
-    v25 = 0;
+    v12 = v2 >> 12;
+    v23 = 0;
     if ( (*(_DWORD *)(BaseLoaderPortion + 184) & 0x2000) != 0 )
     {
-      MiRememberUnloadedDriver((const void **)(BugCheckParameter3 + 88), (__int64)v8, (_DWORD)v14 << 12);
+      MiRememberUnloadedDriver((const void **)(BugCheckParameter3 + 88), (__int64)v8, (_DWORD)v12 << 12);
       if ( v7 && (*(_DWORD *)(BaseLoaderPortion + 184) & 0x400) != 0 )
       {
-        v24[0] = v27;
-        MiManageSubsectionView(v24, (_QWORD *)(BaseLoaderPortion + 160), 4);
+        v22[0] = v25;
+        MiManageSubsectionView(v22, (_QWORD *)(BaseLoaderPortion + 160), 4);
       }
       MiUnlockDriverCode(BugCheckParameter3);
-      MiDecommitPages(BugCheckParameter2, v28, v27, 0, 0LL, 32, 0LL, (__int64)&v20);
-      v19 = HIDWORD(v21);
-      v18 = DWORD2(v21);
-      _InterlockedAdd((volatile signed __int32 *)&stru_140E2D510.UserTime, v20 - DWORD2(v21));
-      if ( MmHasImageBeenImportOptimized(BugCheckParameter3) )
+      MiDecommitPages(BugCheckParameter2, v26, v25, 0, 0LL, 32, 0LL, (__int64)&v18);
+      v17 = HIDWORD(v19);
+      v16 = DWORD2(v19);
+      _InterlockedAdd((volatile signed __int32 *)&stru_140E2D510.UserTime, v18 - DWORD2(v19));
+      if ( MmHasImageBeenImportOptimized() )
       {
-        MiFreeRetpolineImportInfo(v16);
-        v17 = v18;
+        MiFreeRetpolineImportInfo(v14);
+        v15 = v16;
       }
       if ( !v7 )
       {
         if ( !(unsigned int)MmGetMinWsPagePriority() )
         {
-          MiUnloadSystemImageSoftWsles(BugCheckParameter2 + 8 * v28, v14 - v28);
+          MiUnloadSystemImageSoftWsles(BugCheckParameter2 + 8 * v26);
         }
-        v25 = 1;
+        v23 = 1;
       }
-      *(_QWORD *)&v20 = __PAIR64__(v19, v17);
-      MiReturnSystemImageCommitment(BugCheckParameter3, (__int64)&v20);
+      *(_QWORD *)&v18 = __PAIR64__(v17, v15);
+      MiReturnSystemImageCommitment(BugCheckParameter3, (__int64)&v18);
     }
     if ( (*(_DWORD *)(BaseLoaderPortion + 184) & 0x400) != 0 )
     {
-      MiRemoveLoaderEntry((_QWORD *)BugCheckParameter3, v11, v12);
+      MiRemoveLoaderEntry((_QWORD *)BugCheckParameter3);
       if ( (PerfGlobalGroupMask[0] & 4) != 0 )
       {
         PerfLogImageUnload(
@@ -245,15 +243,15 @@ void __fastcall MiUnloadSystemImage(ULONG_PTR BugCheckParameter3)
     }
     else
     {
-      MiUpdateDriverLoadInProgress(BugCheckParameter3, v8, *(unsigned int *)(BugCheckParameter3 + 64), 3);
+      MiUpdateDriverLoadInProgress(BugCheckParameter3, v8, *(_DWORD *)(BugCheckParameter3 + 64), 3);
     }
     if ( (!v7 || (*(_DWORD *)(BaseLoaderPortion + 184) & 0x40000) != 0) && v2 >= 0x1000 )
     {
-      MiReleasePrivilegedPtes(BugCheckParameter2, (unsigned int)v14);
+      MiReleasePrivilegedPtes(BugCheckParameter2, (unsigned int)v12);
     }
-    if ( v25 )
+    if ( v23 )
     {
-      MiReleaseDriverPtes(BugCheckParameter2, (unsigned int)v14);
+      MiReleaseDriverPtes(BugCheckParameter2, (unsigned int)v12);
     }
     if ( (*(_DWORD *)(BaseLoaderPortion + 184) & 1) != 0 )
     {
@@ -261,23 +259,23 @@ void __fastcall MiUnloadSystemImage(ULONG_PTR BugCheckParameter3)
     }
     if ( v7 )
     {
-      v15 = *(_QWORD *)(BaseLoaderPortion + 192);
-      if ( v15 )
+      v13 = *(_QWORD *)(BaseLoaderPortion + 192);
+      if ( v13 )
       {
-        MiReturnResident((__int64)&MiSystemPartition, v15);
+        MiReturnResident((__int64)&MiSystemPartition, v13);
       }
-      if ( v8 && v8 != *(struct _LIST_ENTRY **)(*(_QWORD *)v27 + 32LL) )
+      if ( v8 && v8 != *(struct _LIST_ENTRY **)(*(_QWORD *)v25 + 32LL) )
       {
         MiFreePrivateFixupEntryForSystemImage(v8);
         MiReturnSystemImageAddress((unsigned __int64)v8, v2);
       }
       if ( (*(_DWORD *)(BaseLoaderPortion + 184) & 0x800) != 0 )
       {
-        MiReturnCrossPartitionControlAreaCharges(v27);
+        MiReturnCrossPartitionControlAreaCharges(v25);
       }
       if ( (*(_DWORD *)(BaseLoaderPortion + 184) & 0x40000) != 0 )
       {
-        MiDereferenceControlArea(v27);
+        MiDereferenceControlArea(v25);
       }
       ObDereferenceObjectDeferDeleteWithTag(v7, 'cSmM');
     }

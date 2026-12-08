@@ -60,7 +60,7 @@ LABEL_8:
     }
     ExReleaseRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(a2 + 704) + 8 * v8), 1u);
 LABEL_11:
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     return 0LL;
   }
   return result;

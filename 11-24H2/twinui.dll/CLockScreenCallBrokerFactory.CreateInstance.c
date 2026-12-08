@@ -38,8 +38,7 @@ __int64 __fastcall CLockScreenCallBrokerFactory::CreateInstance(
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ILockScreenCallBroker,ILockScreenCallBrokerPriv,IImmersiveApplicationNotification,IImmersiveMonitorNotification,IImmersiveWindowMessageNotification,IImmersiveLayoutChanges>::CanCastTo(
                     (__int64)v8 + 24,
-                    v9,
-                    (__int64)a4);
+                    v9);
       if ( CanCastTo < 0 )
       {
         return (unsigned int)CanCastTo;

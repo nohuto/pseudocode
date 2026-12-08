@@ -10,16 +10,9 @@ __int64 __fastcall tip2::details::merged_data<winrt::Windows::Internal::Shell::A
         __int64 a1)
 {
   __int64 result; // rax
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  _OWORD v4[3]; // [rsp+50h] [rbp-30h] BYREF
 
-  *(_QWORD *)&v3 = 0xC10003B4CA23LL;
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *((_QWORD *)&v3 + 1) = "ClassifyTaskbarEdgeZoneTest";
-  v4[0] = v3;
-  v4[1] = 1uLL;
-  v4[2] = 0uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v4);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   *(_BYTE *)(a1 + 288) = 0;
   *(_QWORD *)a1 = &tip2::details::merged_data<winrt::Windows::Internal::Shell::Animations::implementation::_tip_ClassifyTaskbarEdgeZoneTest,winrt::Windows::Internal::Shell::Animations::implementation::_tip_ClassifyTaskbarEdgeZoneTest>::`vftable';
   *(_QWORD *)(a1 + 264) = a1 + 16;

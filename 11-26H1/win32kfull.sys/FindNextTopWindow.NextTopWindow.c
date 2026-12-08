@@ -16,114 +16,112 @@
  *     SkipWindowOnMonitor
  */
 
-const struct tagWND *__fastcall FindNextTopWindow::NextTopWindow(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+const struct tagWND *__fastcall FindNextTopWindow::NextTopWindow(__int64 a1, __int64 a2, char a3)
 {
-  char v5; // r15
-  __int64 v6; // r12
-  char v7; // si
-  struct tagTHREADINFO *v8; // r13
-  const struct tagWND *v9; // r14
+  __int64 v5; // r12
+  char v6; // si
+  struct tagTHREADINFO *v7; // r13
+  const struct tagWND *v8; // r14
   __int64 i; // rdi
-  const struct tagWND *v11; // rbx
-  const struct tagWND *v12; // rbp
+  const struct tagWND *v10; // rbx
+  const struct tagWND *v11; // rbp
   __int64 DesktopWindow; // rax
-  __int64 v14; // rdx
-  char *v15; // rdx
-  __int64 v17; // rsi
+  __int64 v13; // rdx
+  char *v14; // rdx
+  __int64 v16; // rsi
   __int64 NextTop; // rax
-  char v19[8]; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v20; // [rsp+28h] [rbp-40h]
-  char v21; // [rsp+70h] [rbp+8h]
+  char v18[8]; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v19; // [rsp+28h] [rbp-40h]
+  char v20; // [rsp+70h] [rbp+8h]
   __int64 TopScan; // [rsp+88h] [rbp+20h]
 
-  v5 = a3;
-  v6 = a2;
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v19, a2, a3, a4);
-  v7 = 0;
-  v21 = 0;
-  v8 = PtiCurrent();
-  v9 = 0LL;
-  TopScan = anonymous_namespace_::GNT_NextTopScan((__int64)v8, 0LL, 0LL);
+  v5 = a2;
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v18, a2);
+  v6 = 0;
+  v20 = 0;
+  v7 = PtiCurrent();
+  v8 = 0LL;
+  TopScan = anonymous_namespace_::GNT_NextTopScan((__int64)v7, 0LL, 0LL);
   if ( a1 )
   {
     i = anonymous_namespace_::CheckTopLevelOnly(a1);
-    v11 = (const struct tagWND *)i;
+    v10 = (const struct tagWND *)i;
     if ( i )
     {
-      v6 = anonymous_namespace_::CheckTopLevelOnly(v6);
+      v5 = anonymous_namespace_::CheckTopLevelOnly(v5);
       goto LABEL_8;
     }
-    if ( v19[0] )
+    if ( v18[0] )
     {
-      --*(_DWORD *)(v20 + 28);
+      --*(_DWORD *)(v19 + 28);
     }
     return 0LL;
   }
-  for ( i = anonymous_namespace_::GNT_NextTopScan((__int64)v8, 0LL, 0LL); i; i = *(_QWORD *)(i + 112) )
+  for ( i = anonymous_namespace_::GNT_NextTopScan((__int64)v7, 0LL, 0LL); i; i = *(_QWORD *)(i + 112) )
   {
     if ( (*(_WORD *)(*(_QWORD *)(i + 40) + 42LL) & 0x2FFF) != 0x29D )
     {
       break;
     }
   }
-  v11 = (const struct tagWND *)i;
+  v10 = (const struct tagWND *)i;
   if ( !i )
   {
-    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v19);
+    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v18);
     return 0LL;
   }
   while ( 1 )
   {
-    if ( v11 != (const struct tagWND *)v6 )
+    if ( v10 != (const struct tagWND *)v5 )
     {
-      v15 = (char *)*((_QWORD *)v11 + 5);
-      if ( (v15[31] & 0x18) == 0x10
-        && ((unsigned __int8)~((unsigned __int8)v15[31] >> 5) & (unsigned __int8)~((unsigned __int8)v15[27] >> 3) & 1) != 0
-        && ((v5 & 2) == 0 || v15[24] >= 0)
-        && !IsWindowCloaked(v11)
-        && ((v5 & 4) == 0 || !(unsigned int)SkipWindowOnMonitor(v11)) )
+      v14 = (char *)*((_QWORD *)v10 + 5);
+      if ( (v14[31] & 0x18) == 0x10
+        && ((unsigned __int8)~((unsigned __int8)v14[31] >> 5) & (unsigned __int8)~((unsigned __int8)v14[27] >> 3) & 1) != 0
+        && ((a3 & 2) == 0 || v14[24] >= 0)
+        && !IsWindowCloaked(v10)
+        && ((a3 & 4) == 0 || !(unsigned int)SkipWindowOnMonitor(v10)) )
       {
         break;
       }
     }
 LABEL_8:
-    v12 = v11;
-    if ( (v5 & 1) != 0 )
+    v11 = v10;
+    if ( (a3 & 1) != 0 )
     {
-      v17 = 0LL;
+      v16 = 0LL;
       do
       {
-        NextTop = anonymous_namespace_::NTW_GetNextTop((__int64)v8, v17);
-        if ( (const struct tagWND *)NextTop == v11 && v17 )
+        NextTop = anonymous_namespace_::NTW_GetNextTop((__int64)v7, v16);
+        if ( (const struct tagWND *)NextTop == v10 && v16 )
         {
           break;
         }
-        v17 = NextTop;
+        v16 = NextTop;
       }
       while ( NextTop );
-      v11 = (const struct tagWND *)v17;
-      v7 = v21;
+      v10 = (const struct tagWND *)v16;
+      v6 = v20;
     }
     else
     {
-      v11 = (const struct tagWND *)anonymous_namespace_::NTW_GetNextTop((__int64)v8, (__int64)v11);
+      v10 = (const struct tagWND *)anonymous_namespace_::NTW_GetNextTop((__int64)v7, (__int64)v10);
     }
-    if ( v11 != (const struct tagWND *)i )
+    if ( v10 != (const struct tagWND *)i )
     {
-      if ( v11 == (const struct tagWND *)TopScan )
+      if ( v10 == (const struct tagWND *)TopScan )
       {
-        if ( v7 )
+        if ( v6 )
         {
           goto LABEL_23;
         }
-        v7 = 1;
-        v21 = 1;
+        v6 = 1;
+        v20 = 1;
       }
-      if ( v11 )
+      if ( v10 )
       {
         GetDesktopWindow(i);
-        DesktopWindow = GetDesktopWindow((__int64)v11);
-        if ( v14 == DesktopWindow && v12 != v11 )
+        DesktopWindow = GetDesktopWindow((__int64)v10);
+        if ( v13 == DesktopWindow && v11 != v10 )
         {
           continue;
         }
@@ -131,11 +129,11 @@ LABEL_8:
     }
     goto LABEL_23;
   }
-  v9 = v11;
+  v8 = v10;
 LABEL_23:
-  if ( v19[0] )
+  if ( v18[0] )
   {
-    --*(_DWORD *)(v20 + 28);
+    --*(_DWORD *)(v19 + 28);
   }
-  return v9;
+  return v8;
 }

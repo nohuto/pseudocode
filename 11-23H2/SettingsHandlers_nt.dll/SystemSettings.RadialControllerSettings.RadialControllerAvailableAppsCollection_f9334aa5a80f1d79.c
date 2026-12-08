@@ -17,8 +17,7 @@ void __fastcall SystemSettings::RadialControllerSettings::RadialControllerAvaila
   Instance = SystemSettings::RadialControllerSettings::RadialControllerSingleton::GetInstance();
   SystemSettings::RadialControllerSettings::RadialControllerSingleton::EnumerateAvailableApps(
     (__int64)Instance,
-    ((unsigned __int64)this + 248) & -(__int64)(this != 0LL),
-    (__int64)this + 248);
+    ((unsigned __int64)this + 248) & -(__int64)(this != 0LL));
   v3 = SystemSettings::RadialControllerSettings::RadialControllerSingleton::GetInstance();
   SystemSettings::RadialControllerSettings::RadialControllerSingleton::NotifyAvailableAppsLoadStateChange(v3, 0);
 }

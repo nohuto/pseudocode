@@ -11,7 +11,6 @@ KSPIN_LOCK *__fastcall TcpRecordSoftErrorDatagram(__int64 a1, __int64 a2, __int1
 {
   KSPIN_LOCK *result; // rax
   __int64 v6; // rbx
-  __int64 v7; // rdx
 
   result = TcpFindAndReferenceTcb(a1, *(_QWORD *)(a2 + 32), a3[1], *(_QWORD *)(a2 + 24), *a3);
   v6 = (__int64)result;
@@ -23,7 +22,7 @@ KSPIN_LOCK *__fastcall TcpRecordSoftErrorDatagram(__int64 a1, __int64 a2, __int1
       *(_DWORD *)(*(_QWORD *)result[116] + 36LL) = a4;
     }
     KeReleaseSpinLockFromDpcLevel(result);
-    return (KSPIN_LOCK *)TcpDereferenceTcb(v6, v7);
+    return (KSPIN_LOCK *)TcpDereferenceTcb(v6);
   }
   return result;
 }

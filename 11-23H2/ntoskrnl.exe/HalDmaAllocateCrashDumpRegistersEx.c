@@ -45,7 +45,7 @@ NTSTATUS HalDmaAllocateCrashDumpRegistersEx(
   __int64 v28; // rcx
   NTSTATUS v29; // r12d
   ULONG v30; // eax
-  __int64 MapRegistersAtHighLevel; // rax
+  __int64 v31; // rax
   __int64 v32; // rcx
   unsigned int v33; // r8d
   unsigned int v34; // eax
@@ -160,9 +160,9 @@ LABEL_16:
       if ( HalpDmaHibernateRegisterPhase != 1 )
       {
         v43 = v5 - v20;
-        MapRegistersAtHighLevel = HalpDmaAllocateMapRegistersAtHighLevel(v8, (unsigned int *)&v43);
-        v32 = MapRegistersAtHighLevel;
-        if ( MapRegistersAtHighLevel )
+        v31 = HalpDmaAllocateMapRegistersAtHighLevel(v8, &v43);
+        v32 = v31;
+        if ( v31 )
         {
           v33 = v43;
           if ( v43 == (_DWORD)v5 - v20 )
@@ -189,9 +189,9 @@ LABEL_16:
             }
             else
             {
-              *(_QWORD *)(v13 + 240) = MapRegistersAtHighLevel;
+              *(_QWORD *)(v13 + 240) = v31;
               *(_DWORD *)(v13 + 248) = v5;
-              *(_QWORD *)(v13 + 8 * v15 + 256) = MapRegistersAtHighLevel;
+              *(_QWORD *)(v13 + 8 * v15 + 256) = v31;
               *(_DWORD *)(v13 + 4 * v15 + 272) = v5;
             }
             *MapRegisterBase = *(PVOID *)(v13 + 8 * v15 + 256);

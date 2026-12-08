@@ -26,11 +26,11 @@ void __fastcall NtfsSetBitmapBits(_LIST_ENTRY *a1, __int64 a2, __int64 a3, int a
   _BYTE *v11; // r15
   __int64 i; // rbx
   __int16 *v13; // rax
-  unsigned __int64 v14; // rdx
-  __int64 v15; // r9
-  unsigned __int64 v16; // r12
+  __int64 v14; // r9
+  unsigned __int64 v15; // r12
   unsigned __int64 j; // rdi
-  unsigned __int64 v18; // rcx
+  unsigned __int64 v17; // rcx
+  unsigned __int64 v18; // rdx
   char v19; // di
   __int64 v20; // rbx
   __int16 *v21; // rax
@@ -81,46 +81,46 @@ void __fastcall NtfsSetBitmapBits(_LIST_ENTRY *a1, __int64 a2, __int64 a3, int a
       v28[8] = v28[7] + v29;
       if ( (unsigned int)Feature_1103601978__private_IsEnabledDeviceUsageNoInline() )
       {
-        v16 = v28[8];
+        v15 = v28[8];
         v28[12] = v28[8];
         v27 = 0LL;
         for ( j = v28[7]; ; j += *(unsigned __int16 *)(j + 4) )
         {
           v27 = j;
-          if ( j >= v16 )
+          if ( j >= v15 )
           {
             break;
           }
-          if ( (unsigned int)Feature_915290426__private_IsEnabledDeviceUsageNoInline(j, v14) )
+          if ( (unsigned int)Feature_915290426__private_IsEnabledDeviceUsageNoInline() )
           {
-            if ( (unsigned int)(v16 - j) < 0x1A )
+            if ( (unsigned int)(v15 - j) < 0x1A )
             {
               goto LABEL_32;
             }
-            v18 = *(unsigned __int16 *)(j + 4);
-            if ( v18 != ((v18 + 7) & 0xFFFFFFFFFFFFFFF8uLL)
-              || (unsigned __int16)v18 < 0x1Au
+            v17 = *(unsigned __int16 *)(j + 4);
+            if ( v17 != ((v17 + 7) & 0xFFFFFFFFFFFFFFF8uLL)
+              || (unsigned __int16)v17 < 0x1Au
               || *(_BYTE *)(j + 7) != 26
-              || ((2LL * *(unsigned __int8 *)(j + 6) + 33) & 0xFFFFFFFFFFFFFFF8uLL) > v18 )
+              || ((2LL * *(unsigned __int8 *)(j + 6) + 33) & 0xFFFFFFFFFFFFFFF8uLL) > v17 )
             {
               goto LABEL_32;
             }
           }
           else
           {
-            v14 = *(unsigned __int16 *)(j + 4);
-            if ( (unsigned __int16)v14 < 0x1Au
+            v18 = *(unsigned __int16 *)(j + 4);
+            if ( (unsigned __int16)v18 < 0x1Au
               || *(_BYTE *)(j + 7) != 26
-              || 2 * (unsigned __int64)*(unsigned __int8 *)(j + 6) + 26 > v14 )
+              || 2 * (unsigned __int64)*(unsigned __int8 *)(j + 6) + 26 > v18 )
             {
               goto LABEL_32;
             }
           }
         }
-        if ( j != v16 )
+        if ( j != v15 )
         {
 LABEL_32:
-          NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0x21600129B16LL, v15, (_DWORD *)(a2 + 8), a2, 0);
+          NtfsAttachCorruption_BadOrOrphanFRS((__int64)a1, 2, 0x21600129B16LL, v14, (_DWORD *)(a2 + 8), a2, 0);
           NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, (_LIST_ENTRY *)0x21600129B16LL);
           if ( NtfsStatusDebugFlags )
           {

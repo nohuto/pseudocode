@@ -211,7 +211,7 @@ LABEL_12:
                                  0LL,
                                  0LL) != 259 )
             {
-              ACPIThermalLoop(a1, 0x40000000LL);
+              ACPIThermalLoop(a1);
             }
             goto LABEL_82;
           }

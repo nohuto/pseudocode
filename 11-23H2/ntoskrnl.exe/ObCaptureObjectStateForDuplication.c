@@ -21,7 +21,7 @@ __int64 __fastcall ObCaptureObjectStateForDuplication(
 {
   int v7; // ebx
   int v10; // esi
-  unsigned __int64 v11; // rax
+  ULONG_PTR v11; // rax
   int v12; // r14d
   char *v13; // r14
   bool v14; // zf

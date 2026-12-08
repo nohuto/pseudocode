@@ -14,7 +14,7 @@ unsigned __int64 *__fastcall winrt::iterable_base<winrt::impl::map_impl<unsigned
   volatile signed __int32 *v3; // rax
 
   v3 = winrt::impl::create_and_initialize<winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned __int64,winrt::hstring>>,unsigned __int64 const &,winrt::hstring const &>(
-         (__int64 *)(*(_QWORD *)(a1 + 40) + 32LL),
+         *(_QWORD *)(a1 + 40) + 32LL,
          (const struct winrt::hstring *)(*(_QWORD *)(a1 + 40) + 40LL));
   *a2 = (unsigned __int64)(v3 + 4) & -(__int64)(v3 != 0LL);
   return a2;

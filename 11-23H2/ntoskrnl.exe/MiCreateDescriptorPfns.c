@@ -20,7 +20,7 @@ char __fastcall MiCreateDescriptorPfns(__int64 a1, const __m128i *a2, const __m1
   ULONG_PTR v3; // rdi
   __int64 v5; // rax
   __int64 v6; // rsi
-  unsigned int v7; // ebp
+  int v7; // ebp
   int v8; // r12d
   __m128i *i; // rsi
   ULONG_PTR v10; // rdx
@@ -139,7 +139,7 @@ LABEL_2:
           *v16 = 0LL;
           if ( HasShadow )
           {
-            MiWritePteShadow((__int64)v16, 0LL);
+            MiWritePteShadow((__int64)v16);
           }
           ContainingPageTable = MiGetContainingPageTable((unsigned __int64)v16);
           MiLockAndDecrementShareCount(48 * ContainingPageTable - 0x220000000000LL, 0);

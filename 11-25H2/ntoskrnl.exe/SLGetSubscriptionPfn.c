@@ -45,7 +45,7 @@ __int64 __fastcall SLGetSubscriptionPfn(__int64 a1, PVOID *a2)
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     v7 = (volatile signed __int64 *)(a1 + 46840);
-    v11 = KeAbPreAcquire(a1 + 46840, 0LL, 0LL);
+    v11 = KeAbPreAcquire(a1 + 46840, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 46840), 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 46840), 0, v11, a1 + 46840);
@@ -96,7 +96,7 @@ __int64 __fastcall SLGetSubscriptionPfn(__int64 a1, PVOID *a2)
     v19 = KeGetCurrentThread();
     --v19->KernelApcDisable;
     v7 = (volatile signed __int64 *)(a1 + 46840);
-    v8 = KeAbPreAcquire(a1 + 46840, 0LL, 0LL);
+    v8 = KeAbPreAcquire(a1 + 46840, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 46840), 0LL) )
     {

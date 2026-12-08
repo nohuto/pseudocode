@@ -48,8 +48,7 @@ void __fastcall CCrossSlideGestureProvider::_StopTrackingPointers(CCrossSlideGes
       {
         v5 = CSimpleHashTable_unsigned_int_Geometry::CPoint_CDefaultHashPolicy_unsigned_int__CDefaultKeyCompare_unsigned_int__CDefaultResizePolicy_CDefaultRehashPolicy_::s_EnumAdaptor__lambda_4898602049c3037c188aa13945843d2c___(
                &v10,
-               (unsigned int *)(v8 + v7 + 4),
-               v8 + v7 + 8);
+               (unsigned int *)(v8 + v7 + 4));
       }
       ++v6;
     }

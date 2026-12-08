@@ -142,7 +142,7 @@ LABEL_38:
         ExfUnblockPushLock((__int64)v16, 0LL);
       }
       v31 = KeGetCurrentThread();
-      KeLeaveCriticalRegionThread((__int64)v31);
+      KeLeaveCriticalRegionThread();
       if ( !HandlePointer )
       {
         goto LABEL_41;
@@ -194,13 +194,13 @@ LABEL_27:
   }
 LABEL_25:
   v27 = KeGetCurrentThread();
-  KeLeaveCriticalRegionThread((__int64)v27);
+  KeLeaveCriticalRegionThread();
 LABEL_41:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)AtomTableHandle + 1, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock((volatile signed __int64 *)AtomTableHandle + 1);
   }
   KeAbPostRelease((ULONG_PTR)AtomTableHandle + 8);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v22;
 }

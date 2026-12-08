@@ -21,6 +21,6 @@ char __fastcall DbgkpSuspendProcess(_DWORD *a1)
   {
     return 1;
   }
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return 0;
 }

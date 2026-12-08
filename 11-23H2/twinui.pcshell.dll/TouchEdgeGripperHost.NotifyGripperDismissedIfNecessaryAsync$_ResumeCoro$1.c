@@ -40,7 +40,7 @@ void __fastcall TouchEdgeGripperHost::NotifyGripperDismissedIfNecessaryAsync__Re
                a1 + 32,
                (__int64 *)(v1 + 88));
         *(_QWORD *)(a1 + 24) = v3;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v3) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }

@@ -223,7 +223,7 @@ LABEL_53:
         LOBYTE(v11) = v55;
       }
       v28 = (unsigned __int64)(HugeBadRangeFromNode & 0x3FFFFF) << 18;
-      IsZeroed = MiHugeRangeIsZeroed(v25, HugeBadRangeFromNode, 0LL);
+      IsZeroed = MiHugeRangeIsZeroed(v25, HugeBadRangeFromNode);
       v53 = IsZeroed;
     }
     else

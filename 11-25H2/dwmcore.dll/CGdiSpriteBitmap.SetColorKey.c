@@ -16,7 +16,7 @@ void __fastcall CGdiSpriteBitmap::SetColorKey(CGdiSpriteBitmap *this, char a2, c
 
   v3 = (char *)this + 376;
   v4 = a3;
-  if ( a2 != *((_BYTE *)this + 155) || !CColorKey::operator==((CGdiSpriteBitmap *)((char *)this + 376), (__int64)a3) )
+  if ( a2 != *((_BYTE *)this + 155) || !CColorKey::operator==((CGdiSpriteBitmap *)((char *)this + 376)) )
   {
     *((_BYTE *)this + 155) = a2;
     *(_OWORD *)v3 = *(_OWORD *)v4;

@@ -194,73 +194,71 @@ __int64 __fastcall xxxRealInternalGetMessage(
   __int64 v114; // rax
   PERESOURCE *v115; // rax
   void *v116; // r8
-  __int64 v117; // r8
-  char v118; // r12
-  unsigned int *v119; // rdx
-  char v120; // r15
+  char v117; // r12
+  char v118; // r15
   int wParam_low; // ebx
-  UINT v122; // edi
-  __int64 v123; // rax
-  __int64 v124; // rdx
-  __int64 v125; // r9
-  struct tagTHREADINFO *v126; // rax
-  _DWORD *v127; // r8
-  struct tagWND *v128; // rax
-  struct tagBWND *v129; // r9
-  __int64 v130; // [rsp+28h] [rbp-260h]
-  __int64 v131; // [rsp+40h] [rbp-248h]
-  __int64 v132; // [rsp+48h] [rbp-240h]
-  __int16 v133; // [rsp+70h] [rbp-218h]
-  int v134; // [rsp+74h] [rbp-214h]
-  unsigned int v135; // [rsp+78h] [rbp-210h]
-  unsigned int v136; // [rsp+7Ch] [rbp-20Ch]
-  unsigned int v137; // [rsp+80h] [rbp-208h]
-  unsigned int v138; // [rsp+84h] [rbp-204h]
-  struct tagQMSG *v139; // [rsp+88h] [rbp-200h] BYREF
-  int v140; // [rsp+90h] [rbp-1F8h]
-  int v141; // [rsp+94h] [rbp-1F4h]
-  int v142; // [rsp+98h] [rbp-1F0h] BYREF
-  unsigned int v143; // [rsp+9Ch] [rbp-1ECh]
-  int v144; // [rsp+A0h] [rbp-1E8h]
-  int v145; // [rsp+A4h] [rbp-1E4h]
-  int v146; // [rsp+A8h] [rbp-1E0h]
-  __int16 v147; // [rsp+ACh] [rbp-1DCh] BYREF
-  int v148; // [rsp+B0h] [rbp-1D8h]
-  struct tagWND *v149; // [rsp+B8h] [rbp-1D0h]
-  int v150; // [rsp+C8h] [rbp-1C0h] BYREF
-  int v151; // [rsp+CCh] [rbp-1BCh] BYREF
-  int v152; // [rsp+D0h] [rbp-1B8h] BYREF
-  UINT v153; // [rsp+D4h] [rbp-1B4h]
+  UINT v120; // edi
+  __int64 v121; // rax
+  __int64 v122; // rdx
+  __int64 v123; // r9
+  struct tagTHREADINFO *v124; // rax
+  _DWORD *v125; // r8
+  struct tagWND *v126; // rax
+  struct tagBWND *v127; // r9
+  __int64 v128; // [rsp+28h] [rbp-260h]
+  __int64 v129; // [rsp+40h] [rbp-248h]
+  __int64 v130; // [rsp+48h] [rbp-240h]
+  __int16 v131; // [rsp+70h] [rbp-218h]
+  int v132; // [rsp+74h] [rbp-214h]
+  unsigned int v133; // [rsp+78h] [rbp-210h]
+  unsigned int v134; // [rsp+7Ch] [rbp-20Ch]
+  unsigned int v135; // [rsp+80h] [rbp-208h]
+  unsigned int v136; // [rsp+84h] [rbp-204h]
+  struct tagQMSG *v137; // [rsp+88h] [rbp-200h] BYREF
+  int v138; // [rsp+90h] [rbp-1F8h]
+  int v139; // [rsp+94h] [rbp-1F4h]
+  int v140; // [rsp+98h] [rbp-1F0h] BYREF
+  unsigned int v141; // [rsp+9Ch] [rbp-1ECh]
+  int v142; // [rsp+A0h] [rbp-1E8h]
+  int v143; // [rsp+A4h] [rbp-1E4h]
+  int v144; // [rsp+A8h] [rbp-1E0h]
+  __int16 v145; // [rsp+ACh] [rbp-1DCh] BYREF
+  int v146; // [rsp+B0h] [rbp-1D8h]
+  struct tagWND *v147; // [rsp+B8h] [rbp-1D0h]
+  int v148; // [rsp+C8h] [rbp-1C0h] BYREF
+  int v149; // [rsp+CCh] [rbp-1BCh] BYREF
+  int v150; // [rsp+D0h] [rbp-1B8h] BYREF
+  UINT v151; // [rsp+D4h] [rbp-1B4h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+E0h] [rbp-1A8h] BYREF
-  struct tagHIDDATA **v155; // [rsp+F0h] [rbp-198h] BYREF
-  const size_t **v156; // [rsp+F8h] [rbp-190h] BYREF
-  const size_t **v157[2]; // [rsp+100h] [rbp-188h] BYREF
-  unsigned __int64 v158; // [rsp+110h] [rbp-178h] BYREF
-  unsigned __int64 v159; // [rsp+118h] [rbp-170h] BYREF
-  unsigned __int64 v160; // [rsp+120h] [rbp-168h] BYREF
-  __int64 v161; // [rsp+128h] [rbp-160h] BYREF
-  signed __int32 v162; // [rsp+130h] [rbp-158h]
-  const size_t **v163; // [rsp+138h] [rbp-150h] BYREF
-  const size_t **v164; // [rsp+140h] [rbp-148h] BYREF
-  const size_t **v165[3]; // [rsp+148h] [rbp-140h] BYREF
-  tagMSG v166; // [rsp+160h] [rbp-128h] BYREF
-  __int128 v167; // [rsp+190h] [rbp-F8h]
-  __int128 v168; // [rsp+1A0h] [rbp-E8h]
-  __int128 v169; // [rsp+1B0h] [rbp-D8h]
-  __int128 v170; // [rsp+1C0h] [rbp-C8h]
-  __int128 v171; // [rsp+1D0h] [rbp-B8h]
-  __int128 v172; // [rsp+1E0h] [rbp-A8h]
-  PERESOURCE *v173[6]; // [rsp+1F0h] [rbp-98h] BYREF
-  PERESOURCE *v174[13]; // [rsp+220h] [rbp-68h] BYREF
-  __int16 v175; // [rsp+298h] [rbp+10h] BYREF
-  unsigned int v176; // [rsp+2A0h] [rbp+18h]
+  struct tagHIDDATA **v153; // [rsp+F0h] [rbp-198h] BYREF
+  const size_t **v154; // [rsp+F8h] [rbp-190h] BYREF
+  const size_t **v155[2]; // [rsp+100h] [rbp-188h] BYREF
+  unsigned __int64 v156; // [rsp+110h] [rbp-178h] BYREF
+  unsigned __int64 v157; // [rsp+118h] [rbp-170h] BYREF
+  unsigned __int64 v158; // [rsp+120h] [rbp-168h] BYREF
+  __int64 v159; // [rsp+128h] [rbp-160h] BYREF
+  signed __int32 v160; // [rsp+130h] [rbp-158h]
+  const size_t **v161; // [rsp+138h] [rbp-150h] BYREF
+  const size_t **v162; // [rsp+140h] [rbp-148h] BYREF
+  const size_t **v163[3]; // [rsp+148h] [rbp-140h] BYREF
+  tagMSG v164; // [rsp+160h] [rbp-128h] BYREF
+  __int128 v165; // [rsp+190h] [rbp-F8h]
+  __int128 v166; // [rsp+1A0h] [rbp-E8h]
+  __int128 v167; // [rsp+1B0h] [rbp-D8h]
+  __int128 v168; // [rsp+1C0h] [rbp-C8h]
+  __int128 v169; // [rsp+1D0h] [rbp-B8h]
+  __int128 v170; // [rsp+1E0h] [rbp-A8h]
+  PERESOURCE *v171[6]; // [rsp+1F0h] [rbp-98h] BYREF
+  PERESOURCE *v172[13]; // [rsp+220h] [rbp-68h] BYREF
+  __int16 v173; // [rsp+298h] [rbp+10h] BYREF
+  unsigned int v174; // [rsp+2A0h] [rbp+18h]
 
-  v176 = a3;
+  v174 = a3;
   Win32HMOptionalThreadLockAlways<tagMENU>::Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3);
-  v142 = 0;
-  v144 = 0;
   v140 = 0;
-  v141 = 0;
+  v142 = 0;
+  v138 = 0;
+  v139 = 0;
   v9 = 0;
   v10 = PtiCurrent();
   v11 = a6;
@@ -272,14 +270,14 @@ __int64 __fastcall xxxRealInternalGetMessage(
   if ( a2 < 2 )
   {
     v13 = (struct tagTHREADINFO **)a2;
-    v149 = (struct tagWND *)a2;
-    v146 = 0;
+    v147 = (struct tagWND *)a2;
+    v144 = 0;
   }
   else
   {
     v12 = (struct tagWND *)ValidateHwnd(a2);
     v13 = (struct tagTHREADINFO **)v12;
-    v149 = v12;
+    v147 = v12;
     if ( !v12 )
     {
       v14 = 0;
@@ -293,7 +291,7 @@ __int64 __fastcall xxxRealInternalGetMessage(
       goto LABEL_7;
     }
     Win32HM_LockIntoThread<0>((__int64)v10, (__int64)v12, BugCheckParameter3);
-    v146 = 1;
+    v144 = 1;
   }
   ++*(_QWORD *)(*((_QWORD *)v10 + 66) + 8LL);
   v17 = -1;
@@ -301,13 +299,13 @@ __int64 __fastcall xxxRealInternalGetMessage(
   {
     v17 = a4;
   }
-  v143 = v17;
+  v141 = v17;
   _InterlockedExchange(
     (volatile __int32 *)(*((_QWORD *)v10 + 61) + 20LL),
     (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24);
-  v18 = CalcWakeMask(v176, v17, WORD1(a5));
+  v18 = CalcWakeMask(v174, v17, WORD1(a5));
   v21 = v18;
-  v138 = v18;
+  v136 = v18;
   if ( (v18 & 0x1C07) != 0 )
   {
     v19 = (*v20 * (unsigned __int64)SharedUserData.TickCountMultiplier) >> 24;
@@ -315,7 +313,7 @@ __int64 __fastcall xxxRealInternalGetMessage(
   }
   if ( WaitMaskIncludesUserInput(v18, v19) )
   {
-    if ( v146 )
+    if ( v144 )
     {
       if ( v13[2] != v10 )
       {
@@ -355,7 +353,7 @@ LABEL_21:
   xxxDoSysExpungeIfNeeded((__int64)v10);
   v27 = a5;
   v28 = 1LL;
-  v136 = a5 & 1;
+  v134 = a5 & 1;
   if ( (a5 & 1) != 0
     && (v21 & 0x1CBF) != 0
     && (*((_DWORD *)v10 + 344) & 0x80000) != 0
@@ -379,22 +377,22 @@ LABEL_35:
     if ( v31 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
       UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
-      HIDWORD(v132) = HIDWORD(v10);
-      HIDWORD(v131) = HIDWORD(v29);
+      HIDWORD(v130) = HIDWORD(v10);
+      HIDWORD(v129) = HIDWORD(v29);
       WPP_RECORDER_AND_TRACE_SF_qqq(
         WPP_GLOBAL_Control->Logger,
         v31,
         v32,
         *(void **)(UserSessionState + 56744),
         4u,
-        v130,
+        v128,
         0x14u,
         (GUID *)&WPP_242f804777a53de10312d921ed16f97f_Traceguids);
       v27 = a5;
     }
     *(_QWORD *)(v29 + 88) = 0LL;
     v30 = 0LL;
-    v21 = v138;
+    v21 = v136;
 LABEL_43:
     if ( v30 == v10 )
     {
@@ -416,30 +414,30 @@ LABEL_44:
 LABEL_45:
   *((_WORD *)v10 + 464) = 0;
   v34 = v27 & 2;
-  v148 = v27 & 2;
+  v146 = v27 & 2;
   if ( (v27 & 2) == 0 )
   {
-    v148 = v27 & 2;
+    v146 = v27 & 2;
     if ( (_InterlockedCompareExchange((volatile signed __int32 *)v10 + 134, 0, 0) & 0x80000) != 0 )
     {
-      v162 = _InterlockedCompareExchange((volatile signed __int32 *)v10 + 134, 0, 0);
+      v160 = _InterlockedCompareExchange((volatile signed __int32 *)v10 + 134, 0, 0);
       v34 = *((_QWORD *)v10 + 66);
-      *(_DWORD *)(v34 + 28) = v162 & 0xFFF7FFFF;
+      *(_DWORD *)(v34 + 28) = v160 & 0xFFF7FFFF;
       _InterlockedOr((volatile signed __int32 *)(*((_QWORD *)v10 + 61) + 8LL), 0x2000u);
       _InterlockedOr((volatile signed __int32 *)(*((_QWORD *)v10 + 61) + 4LL), 0x2000u);
       _InterlockedAnd((volatile signed __int32 *)v10 + 134, 0xFFF7FFFF);
-      v148 = v27 & 2;
+      v146 = v27 & 2;
     }
   }
   v35 = v21 & 0xFFBF;
-  v133 = v21 & 0xFFBF;
+  v131 = v21 & 0xFFBF;
   v36 = ~(v21 & 0xFFFFFFBF);
-  v135 = v36;
+  v133 = v36;
   v37 = v21 & 0x1C07;
-  v134 = v37;
+  v132 = v37;
   while ( 1 )
   {
-    v139 = 0LL;
+    v137 = 0LL;
     v38 = *(_QWORD *)(W32GetUserSessionState(v34, v28) + 17968);
     if ( *((_QWORD *)v10 + 62) == v38 )
     {
@@ -507,29 +505,29 @@ LABEL_45:
               {
                 if ( (unsigned int)dword_1403BFC98 > 5 && tlgKeywordOn((__int64)&dword_1403BFC98, 0x400000000000LL) )
                 {
-                  v158 = (unsigned __int64)(1000LL * *(_QWORD *)(v46 + 24)) / gliQpcFreq;
-                  v175 = *(_WORD *)(v46 + 42);
-                  v147 = *(_WORD *)(v46 + 40);
-                  v150 = *(_DWORD *)(v46 + 36);
-                  v159 = (unsigned __int64)(1000LL * *(_QWORD *)(v46 + 16)) / gliQpcFreq;
-                  v160 = (unsigned __int64)(1000 * (PerformanceCounter.QuadPart - *(_QWORD *)(v46 + 8))) / gliQpcFreq;
-                  v151 = *(_DWORD *)(v46 + 4);
-                  v152 = *(_DWORD *)(v46 + 32);
-                  v161 = 0x1000000LL;
+                  v156 = (unsigned __int64)(1000LL * *(_QWORD *)(v46 + 24)) / gliQpcFreq;
+                  v173 = *(_WORD *)(v46 + 42);
+                  v145 = *(_WORD *)(v46 + 40);
+                  v148 = *(_DWORD *)(v46 + 36);
+                  v157 = (unsigned __int64)(1000LL * *(_QWORD *)(v46 + 16)) / gliQpcFreq;
+                  v158 = (unsigned __int64)(1000 * (PerformanceCounter.QuadPart - *(_QWORD *)(v46 + 8))) / gliQpcFreq;
+                  v149 = *(_DWORD *)(v46 + 4);
+                  v150 = *(_DWORD *)(v46 + 32);
+                  v159 = 0x1000000LL;
                   _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<2>,_tlgWrapperByVal<2>,_tlgWrapperByVal<8>>(
                     gliQpcFreq,
                     byte_14038A2A4,
                     v49,
                     v50,
-                    (__int64)&v161,
-                    (__int64)&v152,
-                    (__int64)&v151,
-                    (__int64)&v160,
                     (__int64)&v159,
                     (__int64)&v150,
-                    (__int64)&v147,
-                    (__int64)&v175,
-                    (__int64)&v158);
+                    (__int64)&v149,
+                    (__int64)&v158,
+                    (__int64)&v157,
+                    (__int64)&v148,
+                    (__int64)&v145,
+                    (__int64)&v173,
+                    (__int64)&v156);
                 }
                 *(_DWORD *)v46 = v48;
                 *(_QWORD *)(v46 + 24) = 0LL;
@@ -561,19 +559,19 @@ LABEL_45:
         goto LABEL_77;
       }
 LABEL_92:
-      v55 = v149;
+      v55 = v147;
       goto LABEL_93;
     }
-    v55 = v149;
+    v55 = v147;
     v56 = xxxScanSysQueue(
             (__int64)v10,
             a1,
-            (__int64)v149,
-            v176,
-            v143,
+            (__int64)v147,
+            v174,
+            v141,
             a5,
             (unsigned __int16)v53 & (unsigned __int16)v21 & 0x3C07,
-            &v139);
+            &v137);
     if ( v56 == 1 )
     {
       v9 |= 2u;
@@ -588,19 +586,19 @@ LABEL_93:
     {
       goto LABEL_105;
     }
-    PostMessage = xxxReadPostMessage(v10, a1, v55, v176, v143, v136);
+    PostMessage = xxxReadPostMessage(v10, a1, v55, v174, v141, v134);
     v58 = 0;
     if ( PostMessage )
     {
       break;
     }
-    if ( (v55 || v176 <= v143 && v143 >= 0x200 && v176 <= 0x20E && (v176 || v143 != -1) && v176 > 0x60)
+    if ( (v55 || v174 <= v141 && v141 >= 0x200 && v174 <= 0x20E && (v174 || v141 != -1) && v174 > 0x60)
       && (*((_DWORD *)v10 + 344) & 0x20000000) != 0 )
     {
-      memset(&v166, 0, sizeof(v166));
-      if ( (unsigned int)xxxReadPostMessage(v10, &v166, 0LL, 0x60u, 0x60u, 1u) )
+      memset(&v164, 0, sizeof(v164));
+      if ( (unsigned int)xxxReadPostMessage(v10, &v164, 0LL, 0x60u, 0x60u, 1u) )
       {
-        xxxSendPostedMessage(&v166, &v166);
+        xxxSendPostedMessage(&v164, &v164);
       }
     }
 LABEL_105:
@@ -615,51 +613,51 @@ LABEL_105:
               (__int64)v10,
               a1,
               (__int64)v55,
-              v176,
-              v143,
+              v174,
+              v141,
               a5,
               (unsigned __int16)v53 & (unsigned __int16)v21 & 0x3C07,
-              &v139);
+              &v137);
       if ( v59 == 2 )
       {
         if ( (unsigned int)IsShellFrameHangResilient((__int64)v10)
           && ((unsigned __int8)v53 & (unsigned __int8)v21 & 1) != 0
           && a6 )
         {
-          v60 = v144;
-          if ( v144 )
+          v60 = v142;
+          if ( v142 )
           {
-            v62 = v141;
-            v61 = v140;
+            v62 = v139;
+            v61 = v138;
           }
           else
           {
             v61 = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
-            v140 = v61;
+            v138 = v61;
             v60 = v61;
-            v144 = v61;
+            v142 = v61;
             v62 = 0;
-            v141 = 0;
+            v139 = 0;
           }
           v28 = (unsigned int)((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24) - v60;
           if ( (unsigned int)v28 < 0xFA )
           {
-            xxxSleepThread2(v21, 0xAu, 1, 0, (enum SLEEP_STATUS *)&v142);
-            v141 = v62 + 1;
+            xxxSleepThread2(v21, 0xAu, 1, 0, (enum SLEEP_STATUS *)&v140);
+            v139 = v62 + 1;
             goto LABEL_261;
           }
           if ( v61 == v60 )
           {
             TraceLoggingSysQueueLockedRetryFailed();
-            v140 = 0;
+            v138 = 0;
           }
         }
       }
       else
       {
-        v140 = 0;
-        v141 = 0;
-        v144 = 0;
+        v138 = 0;
+        v139 = 0;
+        v142 = 0;
         if ( v59 == 1 )
         {
           v9 |= 2u;
@@ -694,7 +692,7 @@ LABEL_132:
       v9 |= 4u;
       goto LABEL_132;
     }
-    if ( !v148 )
+    if ( !v146 )
     {
       zzzWakeInputIdle((__int64)v10);
       xxxReceiveMessages(v10);
@@ -732,21 +730,21 @@ LABEL_77:
       {
         v69 = *((_QWORD *)v10 + 59);
         v70 = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v28);
-        HIDWORD(v132) = HIDWORD(v10);
-        HIDWORD(v131) = HIDWORD(v69);
+        HIDWORD(v130) = HIDWORD(v10);
+        HIDWORD(v129) = HIDWORD(v69);
         WPP_RECORDER_AND_TRACE_SF_qqq(
           WPP_GLOBAL_Control->Logger,
           v52,
           v68,
           *(void **)(v70 + 56744),
           4u,
-          v130,
+          v128,
           0x15u,
           (GUID *)&WPP_242f804777a53de10312d921ed16f97f_Traceguids);
       }
       *(_QWORD *)(*((_QWORD *)v10 + 59) + 88LL) = 0LL;
       **((_DWORD **)v10 + 61) &= ~1u;
-      v21 = v138;
+      v21 = v136;
     }
     if ( tagQ::AreMultipleThreadsAttached(*((tagQ **)v10 + 59)) )
     {
@@ -774,14 +772,14 @@ LABEL_77:
         xxxReceiveMessages(v10);
       }
 LABEL_297:
-      LOBYTE(v85) = v136;
+      LOBYTE(v85) = v134;
 LABEL_298:
       v14 = 0;
       goto LABEL_299;
     }
-    if ( v146 )
+    if ( v144 )
     {
-      v73 = xxxSleepThreadWithPwnd((struct tagTHREADINFO **)v149, v21);
+      v73 = xxxSleepThreadWithPwnd((struct tagTHREADINFO **)v147, v21);
 LABEL_171:
       if ( !v73 )
       {
@@ -790,22 +788,22 @@ LABEL_171:
       }
       v9 = 0;
 LABEL_261:
-      v37 = v134;
-      v36 = v135;
+      v37 = v132;
+      v36 = v133;
       goto LABEL_262;
     }
-    v142 = 0;
+    v140 = 0;
     v74 = *((_QWORD *)v10 + 59);
     v75 = *(_QWORD *)(v74 + 96);
     v76 = *(struct tagTHREADINFO **)(v74 + 88);
     v77 = IsShellFrameHangResilient((__int64)v10);
     if ( v77 )
     {
-      v140 = 0;
-      v141 = 0;
-      v144 = 0;
+      v138 = 0;
+      v139 = 0;
+      v142 = 0;
     }
-    v73 = xxxSleepThread2(v21, v77 != 0 ? 0x7530 : 0, 1, 0, (enum SLEEP_STATUS *)&v142);
+    v73 = xxxSleepThread2(v21, v77 != 0 ? 0x7530 : 0, 1, 0, (enum SLEEP_STATUS *)&v140);
     v78 = IsShellFrameHangResilient((__int64)v10);
     v28 = 0LL;
     if ( !v78 )
@@ -820,23 +818,23 @@ LABEL_261:
         goto LABEL_171;
       }
     }
-    if ( !v142 )
+    if ( !v140 )
     {
       goto LABEL_171;
     }
-    v126 = SlowAppThreadInShellFrame(v10, v76, v75, v142 == 2);
-    v35 = v133;
-    v37 = v134;
-    v36 = v135;
-    if ( v126 )
+    v124 = SlowAppThreadInShellFrame(v10, v76, v75, v140 == 2);
+    v35 = v131;
+    v37 = v132;
+    v36 = v133;
+    if ( v124 )
     {
-      TryDetachShellFrame((__int64)v10, (__int64)v126, v142 == 2, 0);
+      TryDetachShellFrame((__int64)v10, (__int64)v124, v140 == 2, 0);
 LABEL_262:
-      v35 = v133;
+      v35 = v131;
     }
   }
   v64 = 0LL;
-  if ( v136 )
+  if ( v134 )
   {
     message = a1->message;
     if ( (unsigned int)message < 0x400 )
@@ -850,7 +848,7 @@ LABEL_262:
   }
   v9 |= 1u;
 LABEL_133:
-  v137 = v9;
+  v135 = v9;
   v65 = a1->message;
   if ( (_DWORD)v65 != 595 || (v66 = -1LL, a1->lParam != -1) )
   {
@@ -885,7 +883,7 @@ LABEL_189:
     goto LABEL_189;
   }
 LABEL_190:
-  v145 = v67;
+  v143 = v67;
   v83 = a1->message;
   if ( v83 == 842 || v83 == 537 || v83 == 568 )
   {
@@ -896,8 +894,8 @@ LABEL_190:
   {
     v84 = 0;
   }
-  v85 = v136;
-  if ( !v136 )
+  v85 = v134;
+  if ( !v134 )
   {
     goto LABEL_315;
   }
@@ -923,7 +921,7 @@ LABEL_205:
       }
     }
   }
-  if ( !v139 || !*((_QWORD *)v10 + 188) && !*((_QWORD *)v10 + 190) )
+  if ( !v137 || !*((_QWORD *)v10 + 188) && !*((_QWORD *)v10 + 190) )
   {
 LABEL_315:
     if ( !v67 )
@@ -932,13 +930,13 @@ LABEL_315:
       v65 = (unsigned int)(*((_DWORD *)v10 + 182) | *(_DWORD *)(*(_QWORD *)v89 + 16LL));
       if ( ((*((_BYTE *)v10 + 728) | *(_BYTE *)(*(_QWORD *)v89 + 16LL)) & 0x10) != 0 )
       {
-        v153 = a1->message;
+        v151 = a1->message;
         lParam = (void *)a1->lParam;
         LODWORD(v91) = 0;
         v92 = 0LL;
         v93 = 0LL;
-        v155 = 0LL;
-        if ( v153 == 255 )
+        v153 = 0LL;
+        if ( v151 == 255 )
         {
           if ( lParam )
           {
@@ -952,8 +950,8 @@ LABEL_315:
               }
               else
               {
-                v94 = UnlinkHidData(v10, v92, &v155);
-                v93 = v155;
+                v94 = UnlinkHidData(v10, v92, &v153);
+                v93 = v153;
               }
               v92 = v94;
               if ( v94 )
@@ -1022,13 +1020,13 @@ LABEL_235:
             }
           }
         }
-        if ( v153 == 255 && lParam && !a1->message )
+        if ( v151 == 255 && lParam && !a1->message )
         {
           InputTraceLogging::RawInput::HijackHidData(lParam);
         }
-        v85 = v136;
-        v21 = v138;
-        v9 = v137;
+        v85 = v134;
+        v21 = v136;
+        v9 = v135;
       }
     }
   }
@@ -1050,9 +1048,9 @@ LABEL_235:
     v100 = W32GetUserSessionState(v99, v98);
     CTouchProcessor::UpdateThreadPointerList(*(_QWORD *)(v100 + 3256), (__int64)v10 + 1224, wParam);
   }
-  if ( v139 )
+  if ( v137 )
   {
-    v101 = *((_DWORD *)v139 + 25);
+    v101 = *((_DWORD *)v137 + 25);
     if ( (v101 & 0x100) != 0 )
     {
       if ( v85 )
@@ -1060,27 +1058,27 @@ LABEL_235:
         if ( *((_QWORD *)v10 + 190) )
         {
           InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(
-            v157,
+            v155,
             (const size_t *)"ShellHandwriting Delegation",
             0LL);
-          InputTraceLogging::Delivery::CallShellHandwritingDelegateThread(v139, v102, v103, v104);
+          InputTraceLogging::Delivery::CallShellHandwritingDelegateThread(v137, v102, v103, v104);
           InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(
-            v165,
+            v163,
             (const size_t *)"ShellHandwriting DelegationCallout",
-            (const struct InputTraceLogging::ThreadLockedPerfRegion *)v157);
+            (const struct InputTraceLogging::ThreadLockedPerfRegion *)v155);
           v105 = xxxClientCallDelegateThread(*((_QWORD *)v10 + 190), (__int64)a1, *((_QWORD *)v10 + 189));
-          InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(v165, v106);
-          v107 = *((unsigned int *)v139 + 25);
+          InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(v163, v106);
+          v107 = *((unsigned int *)v137 + 25);
           if ( (v107 & 0x20) != 0 )
           {
-            v108 = W32GetUserSessionState(v139, v107);
+            v108 = W32GetUserSessionState(v137, v107);
             TouchProcessorLock = (PERESOURCE *)CTouchProcessor::GetTouchProcessorLock(*(_QWORD *)(v108 + 3256));
-            CInpLockGuardExclusive::CInpLockGuardExclusive((CInpLockGuardExclusive *)v173, TouchProcessorLock, v110);
-            *((_DWORD *)v139 + 25) &= ~0x100u;
-            _HandleShellHandwritingDelegatedInputWorker(v10, v105, v139);
-            CInpLockGuardExclusive::~CInpLockGuardExclusive(v173);
+            CInpLockGuardExclusive::CInpLockGuardExclusive((CInpLockGuardExclusive *)v171, TouchProcessorLock, v110);
+            *((_DWORD *)v137 + 25) &= ~0x100u;
+            _HandleShellHandwritingDelegatedInputWorker(v10, v105, v137);
+            CInpLockGuardExclusive::~CInpLockGuardExclusive(v171);
           }
-          v111 = v157;
+          v111 = v155;
 LABEL_260:
           v9 = 0x20000;
           InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(v111, v107);
@@ -1088,82 +1086,72 @@ LABEL_260:
         }
         if ( *((_QWORD *)v10 + 188) )
         {
-          InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v156, (const size_t *)"Delegation", 0LL);
-          EtwTraceBeginDelegateInputCallback((__int64)v139, (__int64)a1);
-          InputTraceLogging::Delivery::CallDelegateThread(v139);
+          InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v154, (const size_t *)"Delegation", 0LL);
+          EtwTraceBeginDelegateInputCallback((__int64)v137, (__int64)a1);
+          InputTraceLogging::Delivery::CallDelegateThread(v137);
           InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(
-            &v163,
+            &v161,
             (const size_t *)"DelegationCallout",
-            (const struct InputTraceLogging::ThreadLockedPerfRegion *)&v156);
+            (const struct InputTraceLogging::ThreadLockedPerfRegion *)&v154);
           v112 = xxxClientCallDelegateThread(*((_QWORD *)v10 + 188), (__int64)a1, *((_QWORD *)v10 + 189));
-          InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v163, v113);
-          EtwTraceEndDelegateInputCallback((__int64)v139, (__int64)a1);
-          v107 = *((unsigned int *)v139 + 25);
+          InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v161, v113);
+          EtwTraceEndDelegateInputCallback((__int64)v137, (__int64)a1);
+          v107 = *((unsigned int *)v137 + 25);
           if ( (v107 & 0x20) != 0 )
           {
-            v114 = W32GetUserSessionState(v139, v107);
+            v114 = W32GetUserSessionState(v137, v107);
             v115 = (PERESOURCE *)CTouchProcessor::GetTouchProcessorLock(*(_QWORD *)(v114 + 3256));
-            CInpLockGuardExclusive::CInpLockGuardExclusive((CInpLockGuardExclusive *)v174, v115, v116);
-            *((_DWORD *)v139 + 25) &= ~0x100u;
-            _HandleDelegatedInputWorker(v10, v112, v139);
-            CInpLockGuardExclusive::~CInpLockGuardExclusive(v174);
+            CInpLockGuardExclusive::CInpLockGuardExclusive((CInpLockGuardExclusive *)v172, v115, v116);
+            *((_DWORD *)v137 + 25) &= ~0x100u;
+            _HandleDelegatedInputWorker(v10, v112, v137);
+            CInpLockGuardExclusive::~CInpLockGuardExclusive(v172);
           }
-          v111 = &v156;
+          v111 = &v154;
           goto LABEL_260;
         }
       }
-      *((_DWORD *)v139 + 25) = v101 & 0xFFFFFEFF;
+      *((_DWORD *)v137 + 25) = v101 & 0xFFFFFEFF;
     }
   }
-  if ( v145 )
+  if ( v143 )
   {
-    InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v164, (const size_t *)"PTPDownleveling", 0LL);
-    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-      || (WPP_GLOBAL_Control->Flags[0] & 0x200) == 0
-      || WPP_GLOBAL_Control->Level < 5u )
+    InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v162, (const size_t *)"PTPDownleveling", 0LL);
+    v117 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
+        && WPP_GLOBAL_Control->Level >= 5u;
+    if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
+      || (v118 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
     {
       v118 = 0;
-      v117 = 1LL;
     }
-    else
-    {
-      v117 = 1LL;
-      v118 = 1;
-    }
-    v119 = &WPP_RECORDER_INITIALIZED;
-    if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-      || (v120 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
-    {
-      v120 = 0;
-    }
-    if ( v118 || v120 )
+    if ( v117 || v118 )
     {
       wParam_low = LOWORD(a1->wParam);
-      v122 = a1->message;
-      v123 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
-      LODWORD(v132) = wParam_low;
-      LODWORD(v131) = v122;
+      v120 = a1->message;
+      v121 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
+      LODWORD(v130) = wParam_low;
+      LODWORD(v129) = v120;
       WPP_RECORDER_AND_TRACE_SF_DD(
         WPP_GLOBAL_Control->Logger,
+        v117,
         v118,
-        v120,
-        *(void **)(v123 + 56744),
+        *(void **)(v121 + 56744),
         5u,
         0xAu,
         0x16u,
         (GUID *)&WPP_242f804777a53de10312d921ed16f97f_Traceguids,
-        v131,
-        v132);
+        v129,
+        v130);
     }
-    xxxClientCallDefaultInputHandler((__int64 *)a1, (__int64)v119, v117);
+    xxxClientCallDefaultInputHandler((__int64 *)a1);
+    v165 = 0LL;
+    v166 = 0LL;
     v167 = 0LL;
-    v168 = 0LL;
-    v169 = 0LL;
     *(_OWORD *)&a1->hwnd = 0LL;
     *(_OWORD *)&a1->wParam = 0LL;
     *(_OWORD *)&a1->time = 0LL;
-    InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v164, v124);
-    v21 = v138;
+    InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v162, v122);
+    v21 = v136;
     goto LABEL_261;
   }
   if ( IsMiPPointerMessage(a1->message, a1->wParam) )
@@ -1173,14 +1161,14 @@ LABEL_260:
     {
       if ( !IsMiPEnabledForWindow(v34) )
       {
-        TraceLoggingMiPSuppressedForWindow((const struct tagWND *)v34, a1->message, v85, v125);
+        TraceLoggingMiPSuppressedForWindow((const struct tagWND *)v34, a1->message, v85, v123);
         if ( v85 )
         {
-          xxxClientCallDefWindowProc((__int64 *)a1, v28);
+          xxxClientCallDefWindowProc((__int64 *)a1);
         }
+        v168 = 0LL;
+        v169 = 0LL;
         v170 = 0LL;
-        v171 = 0LL;
-        v172 = 0LL;
         *(_OWORD *)&a1->hwnd = 0LL;
         *(_OWORD *)&a1->wParam = 0LL;
         *(_OWORD *)&a1->time = 0LL;
@@ -1200,7 +1188,7 @@ LABEL_260:
     SaveMessageInfoHandle((_SLIST_HEADER *)v10, a1);
   }
 LABEL_299:
-  if ( v146 )
+  if ( v144 )
   {
     Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(BugCheckParameter3, v28);
   }
@@ -1213,14 +1201,14 @@ LABEL_299:
   {
     if ( a1->message == 512 && (*((_DWORD *)v10 + 344) & 0x40000) != 0 )
     {
-      v127 = (_DWORD *)*((_QWORD *)v10 + 90);
-      if ( v127 )
+      v125 = (_DWORD *)*((_QWORD *)v10 + 90);
+      if ( v125 )
       {
-        if ( (v127[50] & 0x8000) != 0 && v127[67] )
+        if ( (v125[50] & 0x8000) != 0 && v125[67] )
         {
-          v127[68] += ((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24) - v127[67];
-          ++v127[69];
-          v127[67] = 0;
+          v125[68] += ((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24) - v125[67];
+          ++v125[69];
+          v125[67] = 0;
         }
       }
     }
@@ -1230,8 +1218,8 @@ LABEL_310:
       *((_QWORD *)v10 + 166) = a1->hwnd;
       *((_DWORD *)v10 + 334) = a1->message;
       *((_QWORD *)v10 + 168) = a1->wParam;
-      v128 = (struct tagWND *)HMValidateHandleNoSecure((int)a1->hwnd, 1);
-      InputTraceLogging::Delivery::GetMessageW(a1, v10, v128, v129, v85);
+      v126 = (struct tagWND *)HMValidateHandleNoSecure((int)a1->hwnd, 1);
+      InputTraceLogging::Delivery::GetMessageW(a1, v10, v126, v127, v85);
     }
   }
   EtwTraceBeginAppMessageProcessing(a6, v9, (__int64)a1);

@@ -18,7 +18,7 @@ void __fastcall PopDirectedDripsDiagBroadcastTreeEnd(__int64 a1, int a2, char a3
 
   if ( a1 )
   {
-    v8 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
     v9 = _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL);
     v10 = v8;
     if ( v9 )

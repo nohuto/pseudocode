@@ -12,22 +12,20 @@
 __int64 __fastcall CTasksFolder::_GetAppletDescriptionFromTaskIDList(
         CTasksFolder *this,
         const struct _ITEMID_CHILD *a2,
-        unsigned __int16 **a3,
-        __int64 a4)
+        unsigned __int16 **a3)
 {
   int PropertyStorageFromIDList; // ebx
-  __int64 v7; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v6; // [rsp+20h] [rbp-18h] BYREF
 
   *a3 = 0LL;
   PropertyStorageFromIDList = CItemIDFactory<TASKIDL,587303731>::GetPropertyStorageFromIDList(
                                 (unsigned __int16 *)a2,
                                 (__int64)&GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
-                                &v7,
-                                a4);
+                                &v6);
   if ( PropertyStorageFromIDList >= 0 )
   {
-    PropertyStorageFromIDList = IPropertyStore_GetString(v7, (__int64)&unk_18077D2D0, a3);
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+    PropertyStorageFromIDList = IPropertyStore_GetString(v6, (__int64)&unk_18077D2D0, a3);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
   }
   return (unsigned int)PropertyStorageFromIDList;
 }

@@ -43,7 +43,7 @@ int snprintf(char *const Buffer, const size_t BufferCount, const char *const For
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return -1;
   }
 }

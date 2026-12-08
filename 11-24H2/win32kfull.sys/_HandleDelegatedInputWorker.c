@@ -48,7 +48,7 @@ struct tagQMSG *__fastcall _HandleDelegatedInputWorker(struct tagTHREADINFO *a1,
     return (struct tagQMSG *)v3;
   }
   EtwTraceBeginDelegatedInputWorker((__int64)a3, a2);
-  InputTraceLogging::DManip::HandleDelegatedInput(a3, a2);
+  InputTraceLogging::DManip::HandleDelegatedInput(a3);
   v13 = 0;
   if ( a2 == 1 )
   {

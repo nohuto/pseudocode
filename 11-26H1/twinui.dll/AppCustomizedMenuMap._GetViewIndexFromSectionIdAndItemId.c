@@ -22,40 +22,37 @@ bool __fastcall AppCustomizedMenuMap::_GetViewIndexFromSectionIdAndItemId(
         int a4,
         _DWORD *a5)
 {
-  __int64 *v7; // rax
-  _QWORD *v8; // rcx
-  _QWORD *v9; // rax
-  _DWORD **v10; // r8
-  _QWORD *v11; // rax
-  bool v12; // bl
-  _QWORD *v13; // r10
-  __int64 v14; // rsi
-  __int64 *v15; // rax
-  _QWORD *v16; // rcx
+  _QWORD *v7; // rcx
+  _QWORD *v8; // rax
+  _DWORD **v9; // r8
+  _QWORD *v10; // rax
+  bool v11; // bl
+  _QWORD *v12; // r10
+  __int64 v13; // rsi
+  _QWORD *v14; // rcx
+  _QWORD *v15; // rax
+  _DWORD *v16; // r8
   _QWORD *v17; // rax
-  _DWORD *v18; // r8
-  _QWORD *v19; // rax
-  _QWORD *v20; // rcx
+  _QWORD *v18; // rcx
+  __int64 *v19; // rax
+  __int64 v20; // r8
   __int64 *v21; // rax
-  __int64 v22; // r8
-  __int64 v23; // r8
-  __int64 *v24; // rax
-  __int64 v25; // r10
-  unsigned int v26; // eax
-  int v27; // r9d
-  int v28; // r11d
-  __int64 *v29; // rdx
-  __int64 v30; // r8
-  __int64 v31; // rax
-  __int64 v33; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v34; // [rsp+38h] [rbp-18h] BYREF
-  _QWORD v35[2]; // [rsp+40h] [rbp-10h] BYREF
-  __int64 v36; // [rsp+80h] [rbp+30h] BYREF
-  int v37; // [rsp+90h] [rbp+40h] BYREF
-  int v38; // [rsp+98h] [rbp+48h] BYREF
+  __int64 v22; // r10
+  unsigned int v23; // eax
+  int v24; // r9d
+  int v25; // r11d
+  __int64 *v26; // rdx
+  __int64 v27; // r8
+  __int64 v28; // rax
+  __int64 v30; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v31; // [rsp+38h] [rbp-18h] BYREF
+  _QWORD v32[2]; // [rsp+40h] [rbp-10h] BYREF
+  __int64 v33; // [rsp+80h] [rbp+30h] BYREF
+  int v34; // [rsp+90h] [rbp+40h] BYREF
+  int v35; // [rsp+98h] [rbp+48h] BYREF
 
-  v38 = a4;
-  v36 = a1;
+  v35 = a4;
+  v33 = a1;
   InputDial::InputDialTraceProvider::Info(
     "shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
     "na",
@@ -63,80 +60,76 @@ bool __fastcall AppCustomizedMenuMap::_GetViewIndexFromSectionIdAndItemId(
     "_GetViewIndexFromSectionIdAndItemId : sectionId = %d, itemId = %d",
     a3,
     a4);
-  v37 = a3;
-  v7 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         (__int64)a2,
-         &v33);
-  v9 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v8,
-         &v34,
-         *v7);
+  v34 = a3;
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    (__int64)a2,
+    &v30);
+  v8 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v7,
+         &v31);
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_std::shared_ptr_MenuSection_________lambda_b2bd612c1a941fe0fa689215c024006a___(
-    &v36,
-    (_DWORD **)*v9,
-    v10,
-    &v37);
-  v11 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    &v33,
+    (_DWORD **)*v8,
+    v9,
+    &v34);
+  v10 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
           (__int64)a2,
-          &v34);
-  if ( v36 == *v11 )
+          &v31);
+  if ( v33 == *v10 )
   {
     return 0;
   }
-  v12 = 1;
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v35);
+  v11 = 1;
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v32);
   std::_Ptr_base<SplashScreen::CSplashScreenConfiguration>::_Copy_construct_from<SplashScreen::CSplashScreenConfiguration>(
-    v35,
-    v13);
-  v14 = v35[0] + 8LL;
-  if ( 1022611261 * (unsigned int)((__int64)(*(_QWORD *)(v35[0] + 16LL) - *(_QWORD *)(v35[0] + 8LL)) >> 3) )
+    v32,
+    v12);
+  v13 = v32[0] + 8LL;
+  if ( 1022611261 * (unsigned int)((__int64)(*(_QWORD *)(v32[0] + 16LL) - *(_QWORD *)(v32[0] + 8LL)) >> 3) )
   {
-    v15 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-            v35[0] + 8LL,
-            &v34);
-    v17 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-            v16,
-            &v33,
-            *v15);
-    std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_InputDialMenuItem_______lambda_962c55e36c35a131e360f3ca9deb7d7a___(
-      &v36,
-      (_DWORD *)*v17,
-      v18,
-      &v38);
-    v19 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+      v32[0] + 8LL,
+      &v31);
+    v15 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
             v14,
-            &v34);
-    v12 = v36 != *v19;
-    v21 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-            v20,
-            &v36,
-            v36);
-    std::distance<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<InputDialMenuItem>>>>(*v21, v22);
-    if ( v12 )
+            &v30);
+    std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_InputDialMenuItem_______lambda_962c55e36c35a131e360f3ca9deb7d7a___(
+      &v33,
+      (_DWORD *)*v15,
+      v16,
+      &v35);
+    v17 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+            v13,
+            &v31);
+    v11 = v33 != *v17;
+    v19 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+            v18,
+            &v33);
+    std::distance<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<InputDialMenuItem>>>>(*v19, v20);
+    if ( v11 )
     {
-      v24 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+      v21 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
               a2,
-              &v36,
-              v23);
-      v26 = std::distance<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<std::shared_ptr<MenuSection>>>>>(
-              *v24,
-              v25);
-      if ( v26 )
+              &v33);
+      v23 = std::distance<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<std::shared_ptr<MenuSection>>>>>(
+              *v21,
+              v22);
+      if ( v23 )
       {
-        v29 = *a2;
-        v30 = v26;
+        v26 = *a2;
+        v27 = v23;
         do
         {
-          v31 = *v29;
-          v29 += 2;
-          v28 += 1022611261 * ((__int64)(*(_QWORD *)(v31 + 16) - *(_QWORD *)(v31 + 8)) >> 3);
-          --v30;
+          v28 = *v26;
+          v26 += 2;
+          v25 += 1022611261 * ((__int64)(*(_QWORD *)(v28 + 16) - *(_QWORD *)(v28 + 8)) >> 3);
+          --v27;
         }
-        while ( v30 );
+        while ( v27 );
       }
-      *a5 = v28 + v27;
+      *a5 = v25 + v24;
     }
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v35);
-  return v12;
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v32);
+  return v11;
 }

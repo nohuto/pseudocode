@@ -24,20 +24,18 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
 {
   __int64 *v2; // r14
   struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *v3; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // rbx
-  unsigned int v7; // ebx
+  __int64 v4; // rbx
+  unsigned int v5; // ebx
   __int64 i; // r15
-  int v10; // edi
+  int v8; // edi
   HSTRING Reserved1; // rbx
-  HSTRING_HEADER *v12; // rax
+  HSTRING_HEADER *v10; // rax
   int Instance; // eax
-  int v14; // eax
-  struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *v15; // rcx
-  struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *v16; // [rsp+20h] [rbp-50h] BYREF
-  HSTRING_HEADER v17; // [rsp+28h] [rbp-48h] BYREF
-  HSTRING_HEADER v18; // [rsp+48h] [rbp-28h] BYREF
+  int v12; // eax
+  struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *v13; // rcx
+  struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *v14; // [rsp+20h] [rbp-50h] BYREF
+  HSTRING_HEADER v15; // [rsp+28h] [rbp-48h] BYREF
+  HSTRING_HEADER v16; // [rsp+48h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+28h]
 
   v2 = (__int64 *)((char *)this + 280);
@@ -53,46 +51,43 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v2);
   *v2 = 0LL;
   v3 = (struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-  v16 = v3;
-  v6 = 0LL;
+  v14 = v3;
+  v4 = 0LL;
   if ( v3 )
   {
-    v6 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-           (__int64)v3,
-           v4,
-           v5);
-    v16 = 0LL;
+    v4 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v3);
+    v14 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v16);
-  if ( v6 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v14);
+  if ( v4 )
   {
-    *v2 = v6;
-    v7 = 0;
+    *v2 = v4;
+    v5 = 0;
   }
   else
   {
-    v7 = -2147024882;
+    v5 = -2147024882;
   }
-  if ( (v7 & 0x80000000) == 0 )
+  if ( (v5 & 0x80000000) == 0 )
   {
     SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::UpdateIsLastTool(this);
     for ( i = 0LL; (unsigned int)i < 8; i = (unsigned int)(i + 1) )
     {
       if ( *((_DWORD *)&off_1802B3010 + 6 * i + 4) != 3 || *((_BYTE *)this + 249) )
       {
-        v16 = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
-        v10 = *((_DWORD *)&off_1802B3010 + 6 * i + 4);
+        v14 = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
+        v8 = *((_DWORD *)&off_1802B3010 + 6 * i + 4);
         Reserved1 = (HSTRING)Microsoft::WRL::Wrappers::HStringReference::HStringReference(
-                               &v17,
+                               &v15,
                                (const WCHAR **)&off_1802B3010 + 3 * i + 1)[1].Reserved.Reserved1;
-        v12 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v18, (const WCHAR **)&off_1802B3010 + 3 * i);
+        v10 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v16, (const WCHAR **)&off_1802B3010 + 3 * i);
         Instance = SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool::CreateInstance(
-                     (HSTRING)v12[1].Reserved.Reserved1,
+                     (HSTRING)v10[1].Reserved.Reserved1,
                      Reserved1,
-                     v10,
-                     (HSTRING **)&v16);
-        v7 = Instance;
+                     v8,
+                     (HSTRING **)&v14);
+        v5 = Instance;
         if ( Instance < 0 )
         {
           wil::details::in1diag3::Return_Hr(
@@ -100,29 +95,29 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
             714LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontroller.cpp",
             (const char *)(unsigned int)Instance);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
-          return v7;
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
+          return v5;
         }
-        v14 = *((_DWORD *)&off_1802B3010 + 6 * i + 4);
-        if ( (!*((_BYTE *)this + 248) || v14 != -1) && v14 != 8 )
+        v12 = *((_DWORD *)&off_1802B3010 + 6 * i + 4);
+        if ( (!*((_BYTE *)this + 248) || v12 != -1) && v12 != 8 )
         {
           Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
             *v2,
             0,
-            (__int64)v16,
+            (__int64)v14,
             1);
         }
         if ( *((_DWORD *)&off_1802B3010 + 6 * i + 4) == -1 )
         {
-          v15 = v16;
-          if ( v16 )
+          v13 = v14;
+          if ( v14 )
           {
-            (*(void (__fastcall **)(struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *))(*(_QWORD *)v16 + 8LL))(v16);
-            v15 = v16;
+            (*(void (__fastcall **)(struct SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool *))(*(_QWORD *)v14 + 8LL))(v14);
+            v13 = v14;
           }
-          *((_QWORD *)this + 33) = v15;
+          *((_QWORD *)this + 33) = v13;
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
       }
     }
     return 0LL;
@@ -131,6 +126,6 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
     retaddr,
     703LL,
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontroller.cpp",
-    (const char *)v7);
-  return v7;
+    (const char *)v5);
+  return v5;
 }

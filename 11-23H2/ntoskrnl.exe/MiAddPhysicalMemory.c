@@ -64,7 +64,7 @@ __int64 __fastcall MiAddPhysicalMemory(unsigned __int16 *a1, __int64 *a2, __int6
   int v30; // ecx
   unsigned __int64 v31; // rdx
   unsigned __int64 v32; // r8
-  unsigned int v33; // r9d
+  int v33; // r9d
   int v35; // [rsp+40h] [rbp-E8h] BYREF
   __int64 v36; // [rsp+48h] [rbp-E0h]
   struct _KTHREAD *CurrentThread; // [rsp+50h] [rbp-D8h]
@@ -273,10 +273,10 @@ LABEL_93:
             v33 = 0;
             v32 = ((v13 + v12 + 511) & 0xFFFFFFFFFFFFFE00uLL) - (v12 & 0xFFFFFFFFFFFFFE00uLL);
           }
-          MiUpdateLargePageBitMap((unsigned __int64)a1, v31, v32, v33, 0);
+          MiUpdateLargePageBitMap((__int64)a1, v31, v32, v33, 0);
           if ( v21 )
           {
-            MiUpdateLargePageBitMap((unsigned __int64)MiSystemPartition, v12, v13, 1u, 0);
+            MiUpdateLargePageBitMap((__int64)MiSystemPartition, v12, v13, 1, 0);
           }
           if ( (v7 & 0x10000) != 0 )
           {

@@ -62,7 +62,7 @@ volatile signed __int32 *__fastcall MiDoStackCopy(__int64 a1, ULONG_PTR a2, ULON
   }
 LABEL_20:
   result = (volatile signed __int32 *)KeExpandKernelStackAndCalloutInternal(
-                                        (void (__fastcall *)(unsigned int *))MiJumpStackTarget,
+                                        (void (__fastcall *)(PVOID))MiJumpStackTarget,
                                         (ULONG_PTR)BugCheckParameter3,
                                         (unsigned int)KeKernelStackSize,
                                         1,

@@ -15,37 +15,32 @@ __int64 __fastcall winrt::impl::delegate<winrt::Windows::Foundation::TypedEventH
         __int64 a3)
 {
   __int64 v3; // rdi
-  __int64 v4; // rdx
-  __int64 v5; // r8
   __int64 result; // rax
-  struct IUnknown v7; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v8; // [rsp+38h] [rbp+10h] BYREF
-  __int64 v9; // [rsp+40h] [rbp+18h] BYREF
+  struct IUnknown v5; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v6; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v7; // [rsp+40h] [rbp+18h] BYREF
 
-  v9 = a3;
-  v8 = a2;
+  v7 = a3;
+  v6 = a2;
   v3 = a1 + 16;
   winrt::weak_ref<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::get(
     (__int64 *)(a1 + 16),
-    &v7);
+    &v5);
   try
   {
-    if ( v7.lpVtbl )
+    if ( v5.lpVtbl )
     {
-      (*(void (__fastcall **)(char *, __int64 *, __int64 *))(v3 + 8))((char *)v7.lpVtbl + *(int *)(v3 + 16), &v8, &v9);
+      (*(void (__fastcall **)(char *, __int64 *, __int64 *))(v3 + 8))((char *)v5.lpVtbl + *(int *)(v3 + 16), &v6, &v7);
     }
-    if ( v7.lpVtbl )
+    if ( v5.lpVtbl )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        &v7,
-        v4,
-        v5);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v5);
     }
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v7);
+    return (unsigned int)*winrt::to_hresult(&v5);
   }
   return result;
 }

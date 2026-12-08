@@ -25,36 +25,35 @@ void __fastcall XamlSwitcherTelemetry::ShowXamlTaskView::Stop(
   __int64 v10; // rdi
   __int64 v11; // rcx
   const struct _tlgProvider_t *v12; // rax
-  __int64 v13; // r8
-  __int64 v14; // rcx
-  __int64 v15; // r9
-  __int64 v16; // r8
-  const WCHAR *v17; // rax
-  __int64 v18; // rcx
-  const struct _tlgProvider_t *v19; // rax
-  __int64 v20; // rdi
+  __int64 v13; // rcx
+  __int64 v14; // r9
+  __int64 v15; // r8
+  const WCHAR *v16; // rax
+  __int64 v17; // rcx
+  const struct _tlgProvider_t *v18; // rax
+  __int64 v19; // rdi
   DWORD CurrentThreadId; // eax
-  __int64 v22; // r8
-  int v23; // eax
-  int v24; // [rsp+C8h] [rbp-80h] BYREF
-  DWORD v25; // [rsp+CCh] [rbp-7Ch] BYREF
-  int v26; // [rsp+D0h] [rbp-78h] BYREF
-  int v27; // [rsp+D4h] [rbp-74h] BYREF
-  int v28; // [rsp+D8h] [rbp-70h] BYREF
-  int v29; // [rsp+DCh] [rbp-6Ch] BYREF
-  int v30; // [rsp+E0h] [rbp-68h] BYREF
-  int v31; // [rsp+E4h] [rbp-64h] BYREF
-  __int64 v32; // [rsp+E8h] [rbp-60h] BYREF
-  const WCHAR *v33; // [rsp+F0h] [rbp-58h] BYREF
-  const wchar_t *v34; // [rsp+F8h] [rbp-50h] BYREF
-  const WCHAR *v35; // [rsp+100h] [rbp-48h] BYREF
-  const wchar_t *v36; // [rsp+108h] [rbp-40h] BYREF
-  const wchar_t *v37; // [rsp+110h] [rbp-38h] BYREF
-  const WCHAR *v38; // [rsp+118h] [rbp-30h] BYREF
-  const wchar_t *v39; // [rsp+120h] [rbp-28h] BYREF
-  const wchar_t *v40; // [rsp+128h] [rbp-20h] BYREF
-  __int64 v41; // [rsp+130h] [rbp-18h] BYREF
-  int v42; // [rsp+158h] [rbp+10h] BYREF
+  __int64 v21; // r8
+  int v22; // eax
+  int v23; // [rsp+C8h] [rbp-80h] BYREF
+  DWORD v24; // [rsp+CCh] [rbp-7Ch] BYREF
+  int v25; // [rsp+D0h] [rbp-78h] BYREF
+  int v26; // [rsp+D4h] [rbp-74h] BYREF
+  int v27; // [rsp+D8h] [rbp-70h] BYREF
+  int v28; // [rsp+DCh] [rbp-6Ch] BYREF
+  int v29; // [rsp+E0h] [rbp-68h] BYREF
+  int v30; // [rsp+E4h] [rbp-64h] BYREF
+  __int64 v31; // [rsp+E8h] [rbp-60h] BYREF
+  const WCHAR *v32; // [rsp+F0h] [rbp-58h] BYREF
+  const wchar_t *v33; // [rsp+F8h] [rbp-50h] BYREF
+  const WCHAR *v34; // [rsp+100h] [rbp-48h] BYREF
+  const wchar_t *v35; // [rsp+108h] [rbp-40h] BYREF
+  const wchar_t *v36; // [rsp+110h] [rbp-38h] BYREF
+  const WCHAR *v37; // [rsp+118h] [rbp-30h] BYREF
+  const wchar_t *v38; // [rsp+120h] [rbp-28h] BYREF
+  const wchar_t *v39; // [rsp+128h] [rbp-20h] BYREF
+  __int64 v40; // [rsp+130h] [rbp-18h] BYREF
+  int v41; // [rsp+158h] [rbp+10h] BYREF
 
   v4 = *((_QWORD *)this + 34);
   v6 = a4;
@@ -63,83 +62,83 @@ void __fastcall XamlSwitcherTelemetry::ShowXamlTaskView::Stop(
   if ( v9 >= 0 || v9 != *(_DWORD *)(v4 + 88) || (v10 = v4 + 80, v4 == -80) )
   {
     wil::ActivityBase<TaskFlowDataEngineTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
-    v19 = XamlSwitcherLogging::Provider(v18);
-    v20 = (__int64)v19;
-    if ( *(_DWORD *)v19 > 5u && tlgKeywordOn((__int64)v19, 0x400000000000LL) )
+    v18 = XamlSwitcherLogging::Provider(v17);
+    v19 = (__int64)v18;
+    if ( *(_DWORD *)v18 > 5u && tlgKeywordOn((__int64)v18, 0x400000000000LL) )
     {
-      v42 = v6;
-      v27 = v8;
-      v26 = a2;
+      v41 = v6;
+      v26 = v8;
+      v25 = a2;
       CurrentThreadId = GetCurrentThreadId();
-      v22 = *((_QWORD *)this + 34);
-      v25 = CurrentThreadId;
-      v23 = *(_DWORD *)(v22 + 72);
-      v32 = 0LL;
-      v24 = v23;
+      v21 = *((_QWORD *)this + 34);
+      v24 = CurrentThreadId;
+      v22 = *(_DWORD *)(v21 + 72);
+      v31 = 0LL;
+      v23 = v22;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v20,
+        v19,
         byte_1808919C8,
-        (const GUID *)(v22 + 8),
+        (const GUID *)(v21 + 8),
         0LL,
-        (__int64)&v32,
+        (__int64)&v31,
+        (__int64)&v23,
         (__int64)&v24,
         (__int64)&v25,
         (__int64)&v26,
-        (__int64)&v27,
-        (__int64)&v42);
+        (__int64)&v41);
     }
   }
   else
   {
     wil::ActivityBase<TaskFlowDataEngineTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
     v12 = XamlSwitcherLogging::Provider(v11);
-    if ( *(_DWORD *)v12 > 5u && tlgKeywordOn((__int64)v12, 0x400000000000LL, v13, v12) )
+    if ( *(_DWORD *)v12 > 5u && tlgKeywordOn((__int64)v12, 0x400000000000LL) )
     {
-      v33 = *(const WCHAR **)(v10 + 120);
-      v34 = *(const wchar_t **)(v10 + 112);
-      v16 = *((_QWORD *)this + 34);
-      v30 = *(_DWORD *)(v10 + 104);
-      v17 = *(const WCHAR **)(v10 + 96);
-      v32 = 0LL;
-      v35 = v17;
-      v36 = *(const wchar_t **)(v10 + 88);
-      v31 = *(_DWORD *)(v10 + 80);
-      v37 = *(const wchar_t **)(v10 + 72);
-      v24 = *(_DWORD *)(v10 + 32);
-      v38 = *(const WCHAR **)(v10 + 24);
-      v25 = *(_DWORD *)v10;
-      v39 = *(const wchar_t **)(v10 + 128);
-      v26 = *(_DWORD *)(v10 + 64);
-      v40 = *(const wchar_t **)(v10 + 56);
-      v27 = *(_DWORD *)(v10 + 8);
-      v42 = v6;
-      v28 = v8;
-      v29 = a2;
-      v41 = 0x1000000LL;
+      v32 = *(const WCHAR **)(v10 + 120);
+      v33 = *(const wchar_t **)(v10 + 112);
+      v15 = *((_QWORD *)this + 34);
+      v29 = *(_DWORD *)(v10 + 104);
+      v16 = *(const WCHAR **)(v10 + 96);
+      v31 = 0LL;
+      v34 = v16;
+      v35 = *(const wchar_t **)(v10 + 88);
+      v30 = *(_DWORD *)(v10 + 80);
+      v36 = *(const wchar_t **)(v10 + 72);
+      v23 = *(_DWORD *)(v10 + 32);
+      v37 = *(const WCHAR **)(v10 + 24);
+      v24 = *(_DWORD *)v10;
+      v38 = *(const wchar_t **)(v10 + 128);
+      v25 = *(_DWORD *)(v10 + 64);
+      v39 = *(const wchar_t **)(v10 + 56);
+      v26 = *(_DWORD *)(v10 + 8);
+      v41 = v6;
+      v27 = v8;
+      v28 = a2;
+      v40 = 0x1000000LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<wchar_t>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<wchar_t>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<wchar_t>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v14,
+        v13,
         byte_180891A47,
-        (const GUID *)(v16 + 8),
-        v15,
-        (__int64)&v32,
-        (__int64)&v41,
-        (__int64)&v27,
-        &v40,
+        (const GUID *)(v15 + 8),
+        v14,
+        (__int64)&v31,
+        (__int64)&v40,
         (__int64)&v26,
         &v39,
         (__int64)&v25,
         &v38,
         (__int64)&v24,
         &v37,
-        (__int64)&v31,
+        (__int64)&v23,
         &v36,
-        &v35,
         (__int64)&v30,
+        &v35,
         &v34,
-        &v33,
         (__int64)&v29,
+        &v33,
+        &v32,
         (__int64)&v28,
-        (__int64)&v42);
+        (__int64)&v27,
+        (__int64)&v41);
     }
   }
   wil::ActivityBase<TaskbarLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread((__int64)this);

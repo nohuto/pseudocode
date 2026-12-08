@@ -20,33 +20,23 @@ __int64 __fastcall SystemSettings::Input::CInputTouchPadClickForceList::_GetStri
   __int64 v6; // rdi
   __int64 *v7; // r14
   __int64 v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // rax
-  __int64 v12; // rdx
-  const wchar_t *v13; // rax
-  const wchar_t *v14; // r8
-  __int64 v15; // r9
-  bool v16; // bl
-  __int64 v18; // [rsp+20h] [rbp-68h]
-  __int64 v19; // [rsp+28h] [rbp-60h]
-  __int64 v20; // [rsp+30h] [rbp-58h]
-  _BYTE v21[32]; // [rsp+38h] [rbp-50h] BYREF
+  const wchar_t *v9; // rax
+  const wchar_t *v10; // r8
+  __int64 v11; // r9
+  bool v12; // bl
+  _BYTE v14[32]; // [rsp+38h] [rbp-50h] BYREF
 
-  v19 = a2;
-  v20 = a3;
   std::wstring::wstring(a2, (__int64)&LocaleName);
-  LODWORD(v18) = 1;
   v6 = 0LL;
   v7 = (__int64 *)(a1 + 240);
   while ( 1 )
   {
-    v8 = std::wstring::wstring((__int64)v21, *v7);
-    v11 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v8, v9, v10, *(_QWORD *)(v8 + 16), v18, v19, v20);
-    v13 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3, v12, v11);
-    v16 = std::_Traits_equal<std::char_traits<unsigned short>>(v13, *(_QWORD *)(a3 + 16), v14, v15);
-    std::wstring::_Tidy_deallocate((__int64)v21);
-    if ( v16 )
+    v8 = std::wstring::wstring((__int64)v14, *v7);
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v8);
+    v9 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
+    v12 = std::_Traits_equal<std::char_traits<unsigned short>>(v9, *(_QWORD *)(a3 + 16), v10, v11);
+    std::wstring::_Tidy_deallocate((__int64)v14);
+    if ( v12 )
     {
       break;
     }

@@ -18,7 +18,7 @@ NTSTATUS NtAlertThread(HANDLE ThreadHandle)
   Object = 0LL;
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ThreadHandle,
-             4u,
+             4,
              (__int64)PsThreadType,
              PreviousMode,
              'uSsP',

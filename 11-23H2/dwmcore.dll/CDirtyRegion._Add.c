@@ -831,7 +831,7 @@ LABEL_99:
           {
             CDirtyRegion::Merge((__m128 *)this, v37, v38);
             *((__m128 *)this + v38 + 98) = v16;
-            CDirtyRegion::CalcDirtyRegionCachedData(v120, X.m128_f32, (__int64)this + 16 * v38 + 1952);
+            CDirtyRegion::CalcDirtyRegionCachedData(v120, X.m128_f32);
             CDirtyRegion::UpdateAcceleration(this, v38);
             if ( !v135 )
             {

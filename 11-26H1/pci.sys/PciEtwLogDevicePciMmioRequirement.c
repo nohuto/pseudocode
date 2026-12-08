@@ -124,7 +124,7 @@ BOOLEAN __fastcall PciEtwLogDevicePciMmioRequirement(
               v17 = a1;
               if ( v19 )
               {
-                ExpressDetermineSlotNumber(v19, (_DWORD *)&v36[0].Ptr + 1, a1, 1114202960LL);
+                ExpressDetermineSlotNumber(v19, (_DWORD *)&v36[0].Ptr + 1);
               }
               break;
             case 0x42696350:

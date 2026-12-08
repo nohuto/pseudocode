@@ -85,7 +85,7 @@ LABEL_4:
     {
       if ( (v8 & 0x40) != 0 )
       {
-        MiAllocateFastLargePagesForMdl((unsigned __int64 *)a1, v11, v8);
+        MiAllocateFastLargePagesForMdl((__int64 *)a1, v11, v8);
       }
       else if ( (v8 & 0x20) != 0 )
       {

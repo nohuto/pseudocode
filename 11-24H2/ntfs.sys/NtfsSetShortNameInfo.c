@@ -193,8 +193,7 @@ LABEL_203:
   v77.Buffer = (PWCH)(*(_QWORD *)(v14 + 24) + 4LL);
   if ( v15 )
   {
-    if ( (v15 & 1) != 0
-      || (IsFatNameValid = NtfsIsFatNameValid(a4, &v77, 0LL, (__int64)Buffer), LODWORD(v12) = 0, !IsFatNameValid) )
+    if ( (v15 & 1) != 0 || (IsFatNameValid = NtfsIsFatNameValid(a4, &v77), LODWORD(v12) = 0, !IsFatNameValid) )
     {
       if ( NtfsStatusDebugFlags )
       {

@@ -22,15 +22,11 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   __int64 v8; // rdx
   __int64 v9; // rdx
   __int64 v11; // rdi
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  unsigned int v15; // eax
-  __int64 v16; // rdi
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  unsigned int v20; // eax
+  KIRQL v12; // r9
+  unsigned int v13; // eax
+  __int64 v14; // rdi
+  KIRQL v15; // r9
+  unsigned int v16; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
 
   v2 = -1LL;
@@ -73,31 +69,31 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   if ( v8 )
   {
     v11 = *(_QWORD *)(v8 + 72LL * *(char *)(v8 + 66) + 200);
-    LOBYTE(v14) = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v11 + 288));
+    v12 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v11 + 288));
     if ( *(_DWORD *)(v11 + 296) == 1 )
     {
-      v15 = PopComputeWatchdogTimeout(v11, v12, v13, v14);
-      if ( *(_QWORD *)(v11 + 48) + 10000000LL * v15 != -1 )
+      v13 = PopComputeWatchdogTimeout(v11);
+      if ( *(_QWORD *)(v11 + 48) + 10000000LL * v13 != -1 )
       {
-        v2 = *(_QWORD *)(v11 + 48) + 10000000LL * v15;
+        v2 = *(_QWORD *)(v11 + 48) + 10000000LL * v13;
       }
     }
-    KeReleaseSpinLock((PKSPIN_LOCK)(v11 + 288), v14);
+    KeReleaseSpinLock((PKSPIN_LOCK)(v11 + 288), v12);
   }
   v9 = DeviceNode[35];
   if ( v9 )
   {
-    v16 = *(_QWORD *)(v9 + 72LL * *(char *)(v9 + 66) + 200);
-    LOBYTE(v19) = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v16 + 288));
-    if ( *(_DWORD *)(v16 + 296) == 1 )
+    v14 = *(_QWORD *)(v9 + 72LL * *(char *)(v9 + 66) + 200);
+    v15 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v14 + 288));
+    if ( *(_DWORD *)(v14 + 296) == 1 )
     {
-      v20 = PopComputeWatchdogTimeout(v16, v17, v18, v19);
-      if ( *(_QWORD *)(v16 + 48) + 10000000 * (unsigned __int64)v20 < v2 )
+      v16 = PopComputeWatchdogTimeout(v14);
+      if ( *(_QWORD *)(v14 + 48) + 10000000 * (unsigned __int64)v16 < v2 )
       {
-        v2 = *(_QWORD *)(v16 + 48) + 10000000LL * v20;
+        v2 = *(_QWORD *)(v14 + 48) + 10000000LL * v16;
       }
     }
-    KeReleaseSpinLock((PKSPIN_LOCK)(v16 + 288), v19);
+    KeReleaseSpinLock((PKSPIN_LOCK)(v14 + 288), v15);
   }
   PopIrpLockThread = 0LL;
   KeReleaseInStackQueuedSpinLock(&LockHandle);

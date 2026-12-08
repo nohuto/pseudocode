@@ -22,7 +22,7 @@ void HalpTimerEnableHypervisorTimer()
   unsigned int v5; // eax
   unsigned __int8 v6; // di
   int v7; // ebx
-  __int64 v8; // [rsp+40h] [rbp-40h] BYREF
+  unsigned __int64 v8; // [rsp+40h] [rbp-40h] BYREF
   _DWORD v9[2]; // [rsp+48h] [rbp-38h] BYREF
   int v10; // [rsp+50h] [rbp-30h] BYREF
   __int64 v11; // [rsp+54h] [rbp-2Ch]

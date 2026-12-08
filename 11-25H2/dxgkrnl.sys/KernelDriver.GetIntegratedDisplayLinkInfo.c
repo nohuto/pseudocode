@@ -16,9 +16,7 @@ __int64 __fastcall KernelDriver::GetIntegratedDisplayLinkInfo(KernelDriver *this
 
   ChildDescriptor = DpiFdoGetChildDescriptor(
                       *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 3) + 16LL) + 216LL) + 64LL),
-                      *((_DWORD *)this + 8),
-                      *(_QWORD *)(*((_QWORD *)this + 3) + 16LL),
-                      a2);
+                      *((_DWORD *)this + 8));
   v4 = 0;
   if ( ChildDescriptor && (v5 = ChildDescriptor[13]) != 0 )
   {

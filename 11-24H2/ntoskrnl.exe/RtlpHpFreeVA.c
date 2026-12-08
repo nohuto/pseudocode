@@ -12,12 +12,12 @@
  *     RtlpHpVaMgrCtxFree
  */
 
-__int64 __fastcall RtlpHpFreeVA(unsigned __int64 *a1, ULONG_PTR *a2, __int64 a3, _OWORD *a4)
+__int64 __fastcall RtlpHpFreeVA(unsigned __int64 *a1, ULONG_PTR *a2, int a3, _OWORD *a4)
 {
   unsigned __int64 v5; // r8
   ULONG_PTR v6; // r9
 
-  if ( (_DWORD)a3 == 0x8000 )
+  if ( a3 == 0x8000 )
   {
     v5 = (*a1 + 0xFFFFF) & 0xFFFFFFFFFFF00000uLL;
     v6 = *a1 + *a2 - v5;

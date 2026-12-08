@@ -39,7 +39,7 @@ void __fastcall LogIcmpPktmonDrop(
   *(_DWORD *)((char *)&v21 + 2) = 0;
   WORD3(v21) = 0;
   v13 = (a3 != 1) + 1;
-  v16 = IcmpToPktMonDropReason(a9, a7);
+  v16 = IcmpToPktMonDropReason(a9);
   if ( a4 && (v17 = 3, a10 == 3) )
   {
     if ( byte_1C0222880 && (a2[274] & 2) != 0 )

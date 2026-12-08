@@ -23,13 +23,7 @@ unsigned __int64 __fastcall MiIncreaseAvailablePages(__int64 a1, unsigned __int6
   unsigned __int64 v10; // rdi
   __int64 v11; // rbx
   __int64 v12; // rbx
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  _KEVENT *v19; // r15
+  _KEVENT *v13; // r15
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -61,19 +55,19 @@ unsigned __int64 __fastcall MiIncreaseAvailablePages(__int64 a1, unsigned __int6
     if ( v6 )
     {
       KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 15872), &LockHandle);
-      v19 = (_KEVENT *)(a1 + 15904);
+      v13 = (_KEVENT *)(a1 + 15904);
       do
       {
         if ( _bittest(&v6, v3) )
         {
-          KeSetEvent(v19 - 1, 0, 0);
-          ++v19->Header.LockNV;
+          KeSetEvent(v13 - 1, 0, 0);
+          ++v13->Header.LockNV;
         }
         ++v3;
-        v19 = (_KEVENT *)((char *)v19 + 32);
+        v13 = (_KEVENT *)((char *)v13 + 32);
       }
       while ( v3 < 3 );
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v16, v17, v18);
+      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     }
 LABEL_9:
     v7 = *(_QWORD *)(a1 + 16160);
@@ -110,7 +104,7 @@ LABEL_9:
     KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 15872), &LockHandle);
     KeSetEvent((PRKEVENT)(v12 + a1 + 15880), 0, 0);
     ++*(_DWORD *)(v12 + a1 + 15904);
-    result = (unsigned __int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v13, v14, v15);
+    result = (unsigned __int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   }
 LABEL_13:
   v10 = v9 - 1;

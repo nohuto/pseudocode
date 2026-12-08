@@ -80,7 +80,7 @@ LABEL_16:
 LABEL_17:
   if ( v13 )
   {
-    PsDereferencePartition(v4[32], 1867541837LL);
+    PsDereferencePartition(v4[32]);
   }
   return v9;
 }

@@ -8,32 +8,26 @@
  */
 
 __int64 __fastcall winrt::Udwm::Transitions::implementation::TransitionState::TransitionState(
-        winrt::Udwm::Transitions::implementation::TransitionState *this,
-        __int64 a2,
-        __int64 a3)
+        winrt::Udwm::Transitions::implementation::TransitionState *this)
 {
-  __int64 v3; // r9
+  __int64 v1; // r9
 
-  winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::TransitionState,std::tuple<winrt::Udwm::Transitions::TransitionState,ITransitionStateNative,ITransitionStateNativePrivate>>::producers_base<winrt::Udwm::Transitions::implementation::TransitionState,std::tuple<winrt::Udwm::Transitions::TransitionState,ITransitionStateNative,ITransitionStateNativePrivate>>(
-    (__int64)this,
-    a2,
-    a3,
-    (__int64)this);
+  winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::TransitionState,std::tuple<winrt::Udwm::Transitions::TransitionState,ITransitionStateNative,ITransitionStateNativePrivate>>::producers_base<winrt::Udwm::Transitions::implementation::TransitionState,std::tuple<winrt::Udwm::Transitions::TransitionState,ITransitionStateNative,ITransitionStateNativePrivate>>((__int64)this);
   _InterlockedIncrement((volatile signed __int32 *)winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>((__int64)&`winrt::get_module_lock'::`2'::s_lock));
-  *(_QWORD *)(v3 + 32) = 1LL;
-  *(_QWORD *)v3 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TransitionState>::`vftable'{for `winrt::impl::producer_convert<winrt::Udwm::Transitions::implementation::TransitionState,ITransitionStateNative,void>'};
-  *(_QWORD *)(v3 + 8) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TransitionState>::`vftable'{for `winrt::impl::producer_convert<winrt::Udwm::Transitions::implementation::TransitionState,ITransitionStateNativePrivate,void>'};
-  *(_QWORD *)(v3 + 24) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TransitionState>::`vftable';
-  *(_QWORD *)(v3 + 40) = 0LL;
-  *(_QWORD *)(v3 + 48) = 0LL;
-  *(_QWORD *)(v3 + 56) = 0LL;
-  *(_QWORD *)(v3 + 64) = 0LL;
-  *(_QWORD *)(v3 + 72) = 0LL;
-  *(_QWORD *)(v3 + 80) = 0LL;
-  *(_QWORD *)(v3 + 88) = 0LL;
-  *(_QWORD *)(v3 + 96) = 0LL;
-  *(_QWORD *)(v3 + 104) = 0LL;
-  *(_QWORD *)(v3 + 112) = 0LL;
-  *(_BYTE *)(v3 + 120) = 0;
-  return v3;
+  *(_QWORD *)(v1 + 32) = 1LL;
+  *(_QWORD *)v1 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TransitionState>::`vftable'{for `winrt::impl::producer_convert<winrt::Udwm::Transitions::implementation::TransitionState,ITransitionStateNative,void>'};
+  *(_QWORD *)(v1 + 8) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TransitionState>::`vftable'{for `winrt::impl::producer_convert<winrt::Udwm::Transitions::implementation::TransitionState,ITransitionStateNativePrivate,void>'};
+  *(_QWORD *)(v1 + 24) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TransitionState>::`vftable';
+  *(_QWORD *)(v1 + 40) = 0LL;
+  *(_QWORD *)(v1 + 48) = 0LL;
+  *(_QWORD *)(v1 + 56) = 0LL;
+  *(_QWORD *)(v1 + 64) = 0LL;
+  *(_QWORD *)(v1 + 72) = 0LL;
+  *(_QWORD *)(v1 + 80) = 0LL;
+  *(_QWORD *)(v1 + 88) = 0LL;
+  *(_QWORD *)(v1 + 96) = 0LL;
+  *(_QWORD *)(v1 + 104) = 0LL;
+  *(_QWORD *)(v1 + 112) = 0LL;
+  *(_BYTE *)(v1 + 120) = 0;
+  return v1;
 }

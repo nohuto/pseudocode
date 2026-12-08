@@ -16,44 +16,43 @@ __int64 __fastcall DpiPanelBufferingSetOverrideState(__int64 a1, unsigned int a2
 {
   int v5; // r14d
   __int64 v8; // rcx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v12; // rdi
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  unsigned int v15; // ebx
-  unsigned int v16; // esi
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r15
-  __int64 v20; // r8
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r15
-  __int64 v24; // r8
-  int v25; // ecx
-  unsigned int v26; // edi
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // rcx
-  __int64 v30; // r8
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  int v33; // [rsp+30h] [rbp-40h] BYREF
-  int v34; // [rsp+34h] [rbp-3Ch] BYREF
+  __int64 v9; // r8
+  __int64 v11; // rdi
+  __int64 v12; // rcx
+  __int64 v13; // r8
+  unsigned int v14; // ebx
+  unsigned int v15; // esi
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  __int64 v18; // r15
+  __int64 v19; // r8
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  __int64 v22; // r15
+  __int64 v23; // r8
+  int v24; // ecx
+  unsigned int v25; // edi
+  __int64 v26; // rcx
+  __int64 v27; // r8
+  __int64 v28; // rcx
+  __int64 v29; // r8
+  __int64 v30; // rcx
+  __int64 v31; // r8
+  int v32; // [rsp+30h] [rbp-40h] BYREF
+  int v33; // [rsp+34h] [rbp-3Ch] BYREF
   LARGE_INTEGER Timeout; // [rsp+38h] [rbp-38h] BYREF
-  int v36; // [rsp+40h] [rbp-30h] BYREF
-  __int64 v37; // [rsp+48h] [rbp-28h]
-  char v38; // [rsp+50h] [rbp-20h]
+  int v35; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v36; // [rsp+48h] [rbp-28h]
+  char v37; // [rsp+50h] [rbp-20h]
   _KEVENT Event; // [rsp+58h] [rbp-18h] BYREF
 
-  v36 = -1;
+  v35 = -1;
   v5 = a3;
-  v37 = 0LL;
+  v36 = 0LL;
   if ( (qword_1401694D0 & 2) != 0 )
   {
-    v38 = 1;
-    v36 = 2230;
+    v37 = 1;
+    v35 = 2230;
     if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
       McTemplateK0q_EtwWriteTransfer(a1, &EventProfilerEnter, a3, 2230);
@@ -61,17 +60,17 @@ __int64 __fastcall DpiPanelBufferingSetOverrideState(__int64 a1, unsigned int a2
   }
   else
   {
-    v38 = 0;
+    v37 = 0;
   }
-  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v36, 2230);
-  if ( !(unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline(v8) )
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v35, 2230);
+  if ( !(unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline() )
   {
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v36);
-    if ( v38 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+    if ( v37 )
     {
       if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v9, &EventProfilerExit, v10, v36);
+        McTemplateK0q_EtwWriteTransfer(v8, &EventProfilerExit, v9, v35);
       }
     }
     return 2147500033LL;
@@ -80,65 +79,65 @@ __int64 __fastcall DpiPanelBufferingSetOverrideState(__int64 a1, unsigned int a2
   {
     goto LABEL_63;
   }
-  v12 = *(_QWORD *)(a1 + 64);
-  if ( !v12 || *(_DWORD *)(v12 + 16) != 1953656900 || *(_DWORD *)(v12 + 20) != 2 )
+  v11 = *(_QWORD *)(a1 + 64);
+  if ( !v11 || *(_DWORD *)(v11 + 16) != 1953656900 || *(_DWORD *)(v11 + 20) != 2 )
   {
     WdLogSingleEntry1(2LL, -1073741811LL);
     WdLogGlobalForLineNumber = 54;
 LABEL_63:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v36);
-    if ( v38 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+    if ( v37 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v31, &EventProfilerExit, v32, v36);
+      McTemplateK0q_EtwWriteTransfer(v30, &EventProfilerExit, v31, v35);
     }
     return 3221225485LL;
   }
-  if ( !*(_BYTE *)(v12 + 6520) )
+  if ( !*(_BYTE *)(v11 + 6520) )
   {
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v36);
-    if ( v38 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+    if ( v37 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v13, &EventProfilerExit, v14, v36);
+      McTemplateK0q_EtwWriteTransfer(v12, &EventProfilerExit, v13, v35);
     }
     return 3221225659LL;
   }
-  v15 = 0;
+  v14 = 0;
   if ( v5 )
   {
-    v15 = (a4 != 0) + 1;
+    v14 = (a4 != 0) + 1;
   }
   memset(&Event, 0, sizeof(Event));
   KeInitializeEvent(&Event, NotificationEvent, 0);
-  v16 = DpiAcquireCoreSyncAccessSafe(a1, 1);
-  if ( (v16 & 0xC0000000) == 0xC0000000 )
+  v15 = DpiAcquireCoreSyncAccessSafe(a1, 1);
+  if ( (v15 & 0xC0000000) == 0xC0000000 )
   {
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v36);
-    if ( v38 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+    if ( v37 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v17, &EventProfilerExit, v18, v36);
+      McTemplateK0q_EtwWriteTransfer(v16, &EventProfilerExit, v17, v35);
     }
-    return v16;
+    return v15;
   }
-  v19 = (*(int (__fastcall **)(_QWORD, _QWORD, _QWORD, _KEVENT *))(v12 + 6496))(
-          *(_QWORD *)(v12 + 6464),
+  v18 = (*(int (__fastcall **)(_QWORD, _QWORD, _QWORD, _KEVENT *))(v11 + 6496))(
+          *(_QWORD *)(v11 + 6464),
           a2,
-          v15,
+          v14,
           &Event);
-  DpiReleaseCoreSyncAccessSafe(a1, 1, v20);
-  if ( (v19 & 0xC0000000) == 0xC0000000 )
+  DpiReleaseCoreSyncAccessSafe(a1, 1, v19);
+  if ( (v18 & 0xC0000000) == 0xC0000000 )
   {
-    if ( !v15 && (_DWORD)v19 != -1071774920 )
+    if ( !v14 && (_DWORD)v18 != -1071774920 )
     {
-      WdLogSingleEntry3(0LL, 275LL, 21LL, v19);
+      WdLogSingleEntry3(0LL, 275LL, 21LL, v18);
       WdLogGlobalForLineNumber = 105;
     }
 LABEL_32:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v36);
-    if ( v38 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+    if ( v37 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v21, &EventProfilerExit, v22, v36);
+      McTemplateK0q_EtwWriteTransfer(v20, &EventProfilerExit, v21, v35);
     }
-    return (unsigned int)v19;
+    return (unsigned int)v18;
   }
   Timeout.QuadPart = -20000000LL;
   if ( KeWaitForSingleObject(&Event, Executive, 0, 0, &Timeout) == STATUS_TIMEOUT )
@@ -146,56 +145,56 @@ LABEL_32:
     WdLogSingleEntry3(0LL, 275LL, 21LL, 258LL);
     WdLogGlobalForLineNumber = 121;
   }
-  LODWORD(v19) = DpiAcquireCoreSyncAccessSafe(a1, 1);
-  if ( (v19 & 0xC0000000) == 0xC0000000 )
+  LODWORD(v18) = DpiAcquireCoreSyncAccessSafe(a1, 1);
+  if ( (v18 & 0xC0000000) == 0xC0000000 )
   {
     goto LABEL_32;
   }
-  v33 = 0;
-  v34 = -1073741822;
-  v23 = (*(int (__fastcall **)(_QWORD, _QWORD, int *, int *))(v12 + 6504))(*(_QWORD *)(v12 + 6464), a2, &v34, &v33);
-  DpiReleaseCoreSyncAccessSafe(a1, 1, v24);
-  if ( (v23 & 0xC0000000) == 0xC0000000 )
+  v32 = 0;
+  v33 = -1073741822;
+  v22 = (*(int (__fastcall **)(_QWORD, _QWORD, int *, int *))(v11 + 6504))(*(_QWORD *)(v11 + 6464), a2, &v33, &v32);
+  DpiReleaseCoreSyncAccessSafe(a1, 1, v23);
+  if ( (v22 & 0xC0000000) == 0xC0000000 )
   {
-    WdLogSingleEntry2(2LL, v23, v15);
+    WdLogSingleEntry2(2LL, v22, v14);
     WdLogGlobalForLineNumber = 146;
-    if ( !v15 && (_DWORD)v23 != -1071774920 )
+    if ( !v14 && (_DWORD)v22 != -1071774920 )
     {
-      WdLogSingleEntry3(0LL, 275LL, 21LL, v23);
+      WdLogSingleEntry3(0LL, 275LL, 21LL, v22);
       WdLogGlobalForLineNumber = 165;
     }
     goto LABEL_50;
   }
-  v25 = v33;
-  if ( !v15 && v33 )
+  v24 = v32;
+  if ( !v14 && v32 )
   {
-    WdLogSingleEntry3(0LL, 275LL, 21LL, v34);
-    v25 = v33;
+    WdLogSingleEntry3(0LL, 275LL, 21LL, v33);
+    v24 = v32;
     WdLogGlobalForLineNumber = 180;
   }
-  v26 = v34;
-  if ( (v34 & 0xC0000000) == 0xC0000000 && v25 && v34 != -1071774920 )
+  v25 = v33;
+  if ( (v33 & 0xC0000000) == 0xC0000000 && v24 && v33 != -1071774920 )
   {
-    WdLogSingleEntry1(2LL, v34);
+    WdLogSingleEntry1(2LL, v33);
     WdLogGlobalForLineNumber = 189;
 LABEL_50:
-    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v36);
-    if ( v38 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+    if ( v37 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v27, &EventProfilerExit, v28, v36);
+      McTemplateK0q_EtwWriteTransfer(v26, &EventProfilerExit, v27, v35);
     }
     return 0LL;
   }
-  if ( v34 >= 0 && v15 && !v25 )
+  if ( v33 >= 0 && v14 && !v24 )
   {
-    WdLogSingleEntry1(2LL, v34);
-    v26 = v34;
+    WdLogSingleEntry1(2LL, v33);
+    v25 = v33;
     WdLogGlobalForLineNumber = 202;
   }
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v36);
-  if ( v38 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v35);
+  if ( v37 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
   {
-    McTemplateK0q_EtwWriteTransfer(v29, &EventProfilerExit, v30, v36);
+    McTemplateK0q_EtwWriteTransfer(v28, &EventProfilerExit, v29, v35);
   }
-  return v26;
+  return v25;
 }

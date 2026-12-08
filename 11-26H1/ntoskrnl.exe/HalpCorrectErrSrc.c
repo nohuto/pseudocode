@@ -11,34 +11,42 @@
  *     KeQueryActiveProcessorCountEx
  */
 
-__int64 __fastcall HalpCorrectErrSrc(unsigned int *a1, unsigned int *a2)
+__int64 __fastcall HalpCorrectErrSrc(_DWORD *a1, unsigned int *a2)
 {
-  __int64 v3; // rcx
+  int v4; // r8d
+  int v5; // r8d
+  int v6; // r8d
+  int v7; // r8d
   ULONG ActiveProcessorCount; // eax
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  _BOOL8 McaVendorSpecificSections; // r8
-  unsigned int v10; // r9d
+  unsigned __int16 McaVendorSpecificSections; // r8
+  unsigned int v11; // eax
+  unsigned int v12; // r9d
   unsigned int McaMaxVendorSpecificSectionLength; // eax
 
-  v3 = a1[2];
-  if ( !(_DWORD)v3 )
+  v4 = a1[2];
+  if ( !v4 )
   {
     goto LABEL_10;
   }
-  if ( (_DWORD)v3 != 1 )
+  v5 = v4 - 1;
+  if ( v5 )
   {
-    if ( (_DWORD)v3 == 3 )
+    v6 = v5 - 2;
+    if ( !v6 )
     {
       return HalpCorrectNMIErrSrc((__int64)a1, a2);
     }
-    if ( (_DWORD)v3 == 5 || (_DWORD)v3 == 12 )
+    v7 = v6 - 2;
+    if ( !v7 || v7 == 7 )
     {
       return HalpCorrectGenericErrSrc((__int64)a1, a2);
     }
-    return 3221225659LL;
+    else
+    {
+      return 3221225659LL;
+    }
   }
-  if ( HalpIsCmciImplemented(v3, (__int64)a2, (unsigned int)(v3 - 1)) )
+  if ( HalpIsCmciImplemented() )
   {
 LABEL_10:
     ActiveProcessorCount = KeQueryActiveProcessorCountEx(0xFFFFu);
@@ -48,16 +56,17 @@ LABEL_10:
     }
   }
   McaVendorSpecificSections = HalpGetMcaVendorSpecificSections();
-  if ( a1[6] < (unsigned __int64)(McaVendorSpecificSections + 5) )
+  v11 = McaVendorSpecificSections + 5;
+  if ( a1[6] < v11 )
   {
-    a1[6] = McaVendorSpecificSections + 5;
+    a1[6] = v11;
   }
-  v10 = 2168;
+  v12 = 2168;
   if ( !McaVendorSpecificSections
-    || (McaMaxVendorSpecificSectionLength = HalpGetMcaMaxVendorSpecificSectionLength(v8, v7, McaVendorSpecificSections),
-        McaMaxVendorSpecificSectionLength <= v10) )
+    || (McaMaxVendorSpecificSectionLength = HalpGetMcaMaxVendorSpecificSectionLength(),
+        McaMaxVendorSpecificSectionLength <= v12) )
   {
-    McaMaxVendorSpecificSectionLength = v10;
+    McaMaxVendorSpecificSectionLength = v12;
   }
   *a2 = McaMaxVendorSpecificSectionLength;
   return 0LL;

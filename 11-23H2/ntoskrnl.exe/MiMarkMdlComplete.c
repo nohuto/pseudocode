@@ -26,7 +26,7 @@ int __fastcall MiMarkMdlComplete(__int64 a1, __int64 a2)
   bool v14; // zf
   bool v15; // cc
 
-  LockedVadEvent = MiLocateLockedVadEvent(a2, 8, a1);
+  LockedVadEvent = MiLocateLockedVadEvent(a2, 8);
   v4 = (_QWORD *)(v3 + 48);
   v5 = (unsigned __int64)*(unsigned int *)(v3 + 40) >> 12;
   v6 = 0;

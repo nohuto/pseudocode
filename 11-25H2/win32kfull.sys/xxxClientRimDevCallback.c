@@ -9,7 +9,7 @@
 
 __int64 __fastcall xxxClientRimDevCallback(
         int a1,
-        __int64 a2,
+        int a2,
         int a3,
         __int64 a4,
         __int64 Destination,
@@ -42,7 +42,7 @@ __int64 __fastcall xxxClientRimDevCallback(
   v16 = a7;
   v17 = a8;
   v18 = a9;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(118LL);
   v9 = KeUserModeCallback(118LL, (__int64)v11, 48LL, (__int64)&Source, (__int64)&v19);
   EtwTraceEndCallback(118LL);

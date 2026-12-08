@@ -17,25 +17,24 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Swit
         __int64 a1,
         __int64 a2,
         unsigned int a3,
-        void **a4,
-        __int64 a5)
+        void **a4)
 {
   int ActivationFactoryByPCWSTR; // eax
   __int64 Instance; // rdi
-  __int64 v10; // rbx
-  __int64 v11; // rdi
-  _DWORD v13[6]; // [rsp+38h] [rbp-18h] BYREF
-  __int64 v14; // [rsp+60h] [rbp+10h] BYREF
+  __int64 v8; // rbx
+  __int64 v9; // rdi
+  _DWORD v11[6]; // [rsp+38h] [rbp-18h] BYREF
+  __int64 v12; // [rsp+60h] [rbp+10h] BYREF
 
-  v13[0] = -917988502;
-  v13[1] = 932852368;
-  v13[2] = 808729730;
-  v13[3] = -496953672;
-  v14 = 0LL;
+  v11[0] = -917988502;
+  v11[1] = 932852368;
+  v11[2] = 808729730;
+  v11[3] = -496953672;
+  v12 = 0LL;
   ActivationFactoryByPCWSTR = __winRT::__getActivationFactoryByPCWSTR(
                                 L"WindowsInternal.ComposableShell.Experiences.Switcher.SwitcherContextMenuItem",
-                                (struct Platform::Guid *)v13,
-                                (void **)&v14,
+                                (struct Platform::Guid *)v11,
+                                (void **)&v12,
                                 a4);
   if ( ActivationFactoryByPCWSTR < 0 )
   {
@@ -43,24 +42,22 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Swit
     __debugbreak();
   }
   Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__ISwitcherContextMenuItemFactory::CreateInstance(
-               v14,
+               v12,
                a2,
-               a3,
-               (__int64)a4,
-               a5);
-  v10 = __abi_winrt_ptr_ctor(Instance);
+               a3);
+  v8 = __abi_winrt_ptr_ctor(Instance);
   if ( Instance )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)Instance + 16LL))(Instance);
   }
-  v11 = __abi_winrt_ptr_ctor(v10);
-  if ( v10 )
+  v9 = __abi_winrt_ptr_ctor(v8);
+  if ( v8 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
   }
-  if ( v14 )
+  if ( v12 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
   }
-  return v11;
+  return v9;
 }

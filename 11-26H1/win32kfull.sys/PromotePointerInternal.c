@@ -21,117 +21,107 @@ __int64 __fastcall PromotePointerInternal(
   unsigned int v6; // r13d
   unsigned __int16 v7; // bx
   __int64 v8; // rdi
-  __int64 v9; // r8
-  __int64 v10; // r9
   struct tagMOUSE_PROMOTION_ENTRY **CacheById; // rsi
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  BOOL v20; // r12d
-  int v21; // r15d
-  BOOL v22; // ecx
-  __int64 v23; // rbx
-  __int64 v24; // rax
-  unsigned int v25; // r13d
+  BOOL v14; // r12d
+  int v15; // r15d
+  BOOL v16; // ecx
+  __int64 v17; // rbx
+  __int64 v18; // rax
+  unsigned int v19; // r13d
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  int v24; // ecx
+  int v25; // edx
+  unsigned int v26; // ecx
   __int64 v27; // rdx
   __int64 v28; // rcx
-  __int64 v29; // r8
-  __int64 v30; // r9
-  __int64 v31; // rax
-  int v32; // ecx
-  int v33; // edx
-  unsigned int v34; // ecx
-  __int64 v35; // rdx
-  __int64 v36; // rcx
-  __int64 v37; // r8
-  __int64 v38; // r9
   __int64 UserSessionState; // rax
-  int v40; // [rsp+30h] [rbp-58h]
-  BOOL v41; // [rsp+34h] [rbp-54h]
-  int v42; // [rsp+38h] [rbp-50h]
-  int v43; // [rsp+3Ch] [rbp-4Ch]
-  int v44; // [rsp+40h] [rbp-48h]
-  __int16 v45; // [rsp+90h] [rbp+8h]
-  unsigned int v46; // [rsp+98h] [rbp+10h]
-  unsigned int v47; // [rsp+A0h] [rbp+18h] BYREF
+  int v30; // [rsp+30h] [rbp-58h]
+  BOOL v31; // [rsp+34h] [rbp-54h]
+  int v32; // [rsp+38h] [rbp-50h]
+  int v33; // [rsp+3Ch] [rbp-4Ch]
+  int v34; // [rsp+40h] [rbp-48h]
+  __int16 v35; // [rsp+90h] [rbp+8h]
+  unsigned int v36; // [rsp+98h] [rbp+10h]
+  unsigned int v37; // [rsp+A0h] [rbp+18h] BYREF
 
-  v46 = a2;
-  v45 = a1;
-  v47 = 0;
+  v36 = a2;
+  v35 = a1;
+  v37 = 0;
   v6 = a2;
   v7 = a1;
-  v8 = W32GetUserSessionState(a1, a2, a3, a4) + 17424;
-  CacheById = (struct tagMOUSE_PROMOTION_ENTRY **)FindCacheById(v7, &v47, v9, v10);
-  v17 = *(unsigned int *)(W32GetUserSessionState(v13, v12, v14, v15) + 17712);
-  if ( (v17 & 8) != 0
-    && CacheById == (struct tagMOUSE_PROMOTION_ENTRY **)(W32GetUserSessionState(v17, v16, v18, v19) + 17432)
+  v8 = W32GetUserSessionState(a1, a2) + 17424;
+  CacheById = (struct tagMOUSE_PROMOTION_ENTRY **)FindCacheById(v7, &v37);
+  v13 = *(unsigned int *)(W32GetUserSessionState(v11, v10) + 17712);
+  if ( (v13 & 8) != 0
+    && CacheById == (struct tagMOUSE_PROMOTION_ENTRY **)(W32GetUserSessionState(v13, v12) + 17432)
     && (!a4 || a4 == CacheById[2]) )
   {
-    UserSessionState = W32GetUserSessionState(v36, v35, v37, v38);
+    UserSessionState = W32GetUserSessionState(v28, v27);
     *(_DWORD *)(UserSessionState + 17712) &= ~8u;
   }
-  v42 = v6 & 2;
-  v20 = v42 != 0;
-  v40 = v6 & 0x80000;
-  v43 = v6 & 0x20000;
-  v41 = (v6 & 0x20000) != 0;
-  v21 = (v6 >> 25) & 1;
-  v22 = (v6 & 0x40000) != 0;
+  v32 = v6 & 2;
+  v14 = v32 != 0;
+  v30 = v6 & 0x80000;
+  v33 = v6 & 0x20000;
+  v31 = (v6 & 0x20000) != 0;
+  v15 = (v6 >> 25) & 1;
+  v16 = (v6 & 0x40000) != 0;
   if ( (v6 & 0x40000) != 0 )
   {
-    v22 = ValidateDoubleClick((const struct tagTAP_INFO *)(v8 + 216), v47, *((_DWORD *)a3 + 4), (v6 & 2) != 0);
+    v16 = ValidateDoubleClick((const struct tagTAP_INFO *)(v8 + 216), v37, *((_DWORD *)a3 + 4), (v6 & 2) != 0);
   }
-  if ( v22 )
+  if ( v16 )
   {
     *((_QWORD *)a3 + 1) = *(_QWORD *)(v8 + 228);
   }
-  v23 = *((_QWORD *)a3 + 1);
-  v44 = *((_DWORD *)a3 + 4);
-  v24 = v47 + 1;
-  if ( (unsigned int)v24 < 5 )
+  v17 = *((_QWORD *)a3 + 1);
+  v34 = *((_DWORD *)a3 + 4);
+  v18 = v37 + 1;
+  if ( (unsigned int)v18 < 5 )
   {
-    v25 = v47 + 1;
+    v19 = v37 + 1;
     do
     {
-      EmptyMousePromotionQueue((struct tagMOUSE_PROMOTION_QUEUE *)(v8 + 8 * (v24 + 2 * (v24 + 1))));
-      v24 = v25 + 1;
-      v25 = v24;
+      EmptyMousePromotionQueue((struct tagMOUSE_PROMOTION_QUEUE *)(v8 + 8 * (v18 + 2 * (v18 + 1))));
+      v18 = v19 + 1;
+      v19 = v18;
     }
-    while ( (unsigned int)v24 < 5 );
-    v6 = v46;
+    while ( (unsigned int)v18 < 5 );
+    v6 = v36;
   }
-  if ( v40 )
+  if ( v30 )
   {
-    ProcessDownOnly(CacheById, a3, v20, v21);
+    ProcessDownOnly(CacheById, a3, v14, v15);
   }
   else
   {
-    ProcessRangeInCache(CacheById, a3, a4, v41, v20, v21);
+    ProcessRangeInCache(CacheById, a3, a4, v31, v14, v15);
     if ( !a4 )
     {
-      v31 = W32GetUserSessionState(v28, v27, v29, v30);
-      v32 = *(_DWORD *)(v31 + 17712);
-      v33 = v32 | 4;
-      v34 = v32 & 0xFFFFFFFB;
-      if ( !v42 )
+      v23 = W32GetUserSessionState(v22, v21);
+      v24 = *(_DWORD *)(v23 + 17712);
+      v25 = v24 | 4;
+      v26 = v24 & 0xFFFFFFFB;
+      if ( !v32 )
       {
-        v33 = v34;
+        v25 = v26;
       }
-      *(_DWORD *)(v31 + 17712) = (16 * v21) | v33 & 0xFFFFFFEF | 2;
+      *(_DWORD *)(v23 + 17712) = (16 * v15) | v25 & 0xFFFFFFEF | 2;
     }
   }
-  if ( v43 )
+  if ( v33 )
   {
     *(_QWORD *)(v8 + 216) = PtiCurrent();
-    *(_WORD *)(v8 + 224) = v45;
-    *(_DWORD *)(v8 + 236) = v44;
-    *(_QWORD *)(v8 + 228) = v23;
-    *(_DWORD *)(v8 + 240) = v20;
+    *(_WORD *)(v8 + 224) = v35;
+    *(_DWORD *)(v8 + 236) = v34;
+    *(_QWORD *)(v8 + 228) = v17;
+    *(_DWORD *)(v8 + 240) = v14;
   }
   else if ( v6 )
   {

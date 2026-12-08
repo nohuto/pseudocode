@@ -517,7 +517,7 @@ LABEL_44:
   v25 = KeGetCurrentPrcb();
   if ( v25->DeferredReadyListHead.Next )
   {
-    KiProcessThreadWaitList(v25, 1u, 0, 2);
+    KiProcessThreadWaitList(v25, 1, 0, 2);
   }
   KiFastExitThreadWait(v25, (__int64)CurrentThread, 1);
   return (struct _KPRCB *)v22;

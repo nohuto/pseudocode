@@ -119,7 +119,7 @@ LABEL_9:
     v5 = v14;
     if ( v14 >= 0 )
     {
-      TestHook_SimpleShellMessageBox(a2, (const WCHAR *)v17[0], (const WCHAR *)v18[0], 48LL);
+      TestHook_SimpleShellMessageBox(a2, (const WCHAR *)v17[0], (const WCHAR *)v18[0]);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(v17);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&v21);
       v5 = 0;

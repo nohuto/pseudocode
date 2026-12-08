@@ -156,7 +156,6 @@ void *PsGetCurrentServerSiloGlobals()
 {
   struct _KTHREAD *CurrentThread; // rax
   __int64 Blink; // rcx
-  bool i; // al
 
   if ( KeGetPcr()->Prcb.NestingLevel )
   {
@@ -170,9 +169,9 @@ void *PsGetCurrentServerSiloGlobals()
   }
   else if ( Blink )
   {
-    for ( i = PsIsServerSilo(Blink); !i; i = PsIsServerSilo(*(_QWORD *)(Blink + 1288)) )
+    while ( !PsIsServerSilo(Blink) )
     {
-      ;
+      Blink = *(_QWORD *)(Blink + 1288);
     }
   }
   if ( Blink )

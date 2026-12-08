@@ -7,10 +7,9 @@
  *     WPP_RECORDER_AND_TRACE_SF_sdddddd
  */
 
-char __fastcall MoveDragRect(const struct MOVESIZEDATA *this, struct tagPOINT a2, __int64 a3, struct tagRECT *a4)
+char __fastcall MoveDragRect(const struct MOVESIZEDATA *this, struct tagPOINT a2, char a3, struct tagRECT *a4)
 {
   char v4; // bl
-  char v6; // r15
   int v8; // r10d
   LONG left; // eax
   __int64 v10; // rdx
@@ -25,8 +24,7 @@ char __fastcall MoveDragRect(const struct MOVESIZEDATA *this, struct tagPOINT a2
   LONG v20; // [rsp+D0h] [rbp+18h]
 
   v4 = 0;
-  v6 = a3;
-  if ( (_BYTE)a3 )
+  if ( a3 )
   {
     v8 = 0;
   }
@@ -58,9 +56,9 @@ char __fastcall MoveDragRect(const struct MOVESIZEDATA *this, struct tagPOINT a2
   }
   if ( v14 || v15 )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v10, a3, a4);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v10);
     v18 = " side move, ";
-    if ( !v6 )
+    if ( !a3 )
     {
       v18 = " ";
     }

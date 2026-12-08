@@ -48,56 +48,49 @@ __int64 __fastcall DirectComposition::GeneratedCreatePrivateMarshaler(
   void **v34; // rax
   void ***v35; // rax
   PVOID v36; // rax
-  __int64 v37; // r8
-  void **v38; // rcx
-  void ***v39; // rax
+  void **v37; // rcx
+  void ***v38; // rax
+  NSInstrumentation::CLeakTrackingAllocator *v39; // rcx
   NSInstrumentation::CLeakTrackingAllocator *v40; // rcx
   NSInstrumentation::CLeakTrackingAllocator *v41; // rcx
   NSInstrumentation::CLeakTrackingAllocator *v42; // rcx
-  NSInstrumentation::CLeakTrackingAllocator *v43; // rcx
-  PVOID v44; // rax
-  __int64 v45; // r8
+  PVOID v43; // rax
+  void ***v44; // rax
+  void ***v45; // rax
   void ***v46; // rax
   void ***v47; // rax
-  void ***v48; // rax
-  void ***v49; // rax
-  DirectComposition::CParticleEmitterVisualMarshaler *v50; // rax
+  DirectComposition::CParticleEmitterVisualMarshaler *v48; // rax
+  NSInstrumentation::CLeakTrackingAllocator *v49; // rcx
+  NSInstrumentation::CLeakTrackingAllocator *v50; // rcx
   NSInstrumentation::CLeakTrackingAllocator *v51; // rcx
-  NSInstrumentation::CLeakTrackingAllocator *v52; // rcx
-  NSInstrumentation::CLeakTrackingAllocator *v53; // rcx
+  PVOID v52; // rax
+  PVOID v53; // rax
   PVOID v54; // rax
-  __int64 v55; // r8
+  void ***v55; // rax
   PVOID v56; // rax
-  __int64 v57; // r8
-  PVOID v58; // rax
-  __int64 v59; // r8
+  void ***v57; // rax
+  void ***v58; // rax
+  void ***v59; // rax
   void ***v60; // rax
-  PVOID v61; // rax
-  __int64 v62; // r8
-  void ***v63; // rax
-  void ***v64; // rax
+  NSInstrumentation::CLeakTrackingAllocator *v61; // rcx
+  NSInstrumentation::CLeakTrackingAllocator *v62; // rcx
+  NSInstrumentation::CLeakTrackingAllocator *v63; // rcx
+  PVOID v64; // rax
   void ***v65; // rax
   void ***v66; // rax
-  NSInstrumentation::CLeakTrackingAllocator *v67; // rcx
-  NSInstrumentation::CLeakTrackingAllocator *v68; // rcx
+  void ***v67; // rax
+  void ***v68; // rax
   NSInstrumentation::CLeakTrackingAllocator *v69; // rcx
-  PVOID v70; // rax
-  __int64 v71; // r8
-  void ***v72; // rax
+  NSInstrumentation::CLeakTrackingAllocator *v70; // rcx
+  NSInstrumentation::CLeakTrackingAllocator *v71; // rcx
+  NSInstrumentation::CLeakTrackingAllocator *v72; // rcx
   void ***v73; // rax
-  void ***v74; // rax
+  DirectComposition::CTextVisualMarshaler *v74; // rax
   void ***v75; // rax
-  NSInstrumentation::CLeakTrackingAllocator *v76; // rcx
-  NSInstrumentation::CLeakTrackingAllocator *v77; // rcx
-  NSInstrumentation::CLeakTrackingAllocator *v78; // rcx
-  NSInstrumentation::CLeakTrackingAllocator *v79; // rcx
-  void ***v80; // rax
-  DirectComposition::CTextVisualMarshaler *v81; // rax
-  void ***v82; // rax
-  PVOID v83; // rax
-  void ***v84; // rax
-  void ***v85; // rax
-  void ***v86; // rax
+  PVOID v76; // rax
+  void ***v77; // rax
+  void ***v78; // rax
+  void ***v79; // rax
 
   if ( (unsigned int)this > 0x7D )
   {
@@ -127,82 +120,82 @@ LABEL_44:
           v6 = 0LL;
           goto LABEL_11;
         }
-        v76 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)this - 175);
-        if ( !(_DWORD)v76 )
+        v69 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)this - 175);
+        if ( !(_DWORD)v69 )
         {
-          v84 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                            v76,
+          v77 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                            v69,
                             (unsigned __int64)a2,
                             0x68uLL,
                             0x7A734344u);
-          v6 = v84;
-          if ( !v84 )
+          v6 = v77;
+          if ( !v77 )
           {
             goto LABEL_44;
           }
-          *((_DWORD *)v84 + 8) = 0;
-          v84[6] = 0LL;
-          v84[3] = (void **)1;
-          *((_DWORD *)v84 + 9) = 175;
-          *((_DWORD *)v84 + 5) = ~(_DWORD)v84 ^ 1;
+          *((_DWORD *)v77 + 8) = 0;
+          v77[6] = 0LL;
+          v77[3] = (void **)1;
+          *((_DWORD *)v77 + 9) = 175;
+          *((_DWORD *)v77 + 5) = ~(_DWORD)v77 ^ 1;
           v16 = &DirectComposition::CSolidColorLegacyMilBrushMarshaler::`vftable';
           goto LABEL_25;
         }
-        v77 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v76 - 4);
-        if ( !(_DWORD)v77 )
+        v70 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v69 - 4);
+        if ( !(_DWORD)v70 )
         {
-          v83 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                  v77,
+          v76 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                  v70,
                   (unsigned __int64)a2,
                   0x188uLL,
                   0x75734344u);
-          if ( !v83 )
+          if ( !v76 )
           {
             goto LABEL_44;
           }
-          DirectComposition::CVisualMarshaler::CVisualMarshaler((__int64)v83, 179);
-          v38 = &DirectComposition::CSuperWetInkVisualMarshaler::`vftable';
+          DirectComposition::CVisualMarshaler::CVisualMarshaler((__int64)v76, 179);
+          v37 = &DirectComposition::CSuperWetInkVisualMarshaler::`vftable';
           goto LABEL_69;
         }
-        v78 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v77 - 3);
-        if ( !(_DWORD)v78 )
+        v71 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v70 - 3);
+        if ( !(_DWORD)v71 )
         {
-          v82 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                            v78,
+          v75 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                            v71,
                             (unsigned __int64)a2,
                             0x78uLL,
                             0x79734344u);
-          v6 = v82;
-          if ( !v82 )
+          v6 = v75;
+          if ( !v75 )
           {
             goto LABEL_44;
           }
-          *((_DWORD *)v82 + 8) = 0;
-          v82[6] = 0LL;
-          v82[3] = (void **)1;
-          *((_DWORD *)v82 + 9) = 182;
-          *((_DWORD *)v82 + 5) = ~(_DWORD)v82 ^ 1;
+          *((_DWORD *)v75 + 8) = 0;
+          v75[6] = 0LL;
+          v75[3] = (void **)1;
+          *((_DWORD *)v75 + 9) = 182;
+          *((_DWORD *)v75 + 5) = ~(_DWORD)v75 ^ 1;
           v16 = &DirectComposition::CSynchronousSuperWetInkMarshaler::`vftable';
           goto LABEL_25;
         }
-        v79 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v78 - 3);
-        if ( (_DWORD)v79 )
+        v72 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v71 - 3);
+        if ( (_DWORD)v72 )
         {
-          if ( (_DWORD)v79 == 3 )
+          if ( (_DWORD)v72 == 3 )
           {
-            v80 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                              v79,
+            v73 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                              v72,
                               (unsigned __int64)a2,
                               0x60uLL,
                               0x33674344u);
-            v6 = v80;
-            if ( v80 )
+            v6 = v73;
+            if ( v73 )
             {
-              *((_DWORD *)v80 + 8) = 0;
-              v80[6] = 0LL;
-              v80[3] = (void **)1;
-              *((_DWORD *)v80 + 9) = 188;
-              *((_DWORD *)v80 + 5) = ~(_DWORD)v80 ^ 1;
+              *((_DWORD *)v73 + 8) = 0;
+              v73[6] = 0LL;
+              v73[3] = (void **)1;
+              *((_DWORD *)v73 + 9) = 188;
+              *((_DWORD *)v73 + 5) = ~(_DWORD)v73 ^ 1;
               v7 = &DirectComposition::CTransform3DGroupMarshaler::`vftable';
               goto LABEL_10;
             }
@@ -210,16 +203,16 @@ LABEL_44:
           }
           return 3221225485LL;
         }
-        v81 = (DirectComposition::CTextVisualMarshaler *)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                                                           v79,
+        v74 = (DirectComposition::CTextVisualMarshaler *)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                                                           v72,
                                                            (unsigned __int64)a2,
                                                            0x1C8uLL,
                                                            0x76744344u);
-        if ( !v81 )
+        if ( !v74 )
         {
           goto LABEL_44;
         }
-        v11 = (void ***)DirectComposition::CTextVisualMarshaler::CTextVisualMarshaler(v81);
+        v11 = (void ***)DirectComposition::CTextVisualMarshaler::CTextVisualMarshaler(v74);
         goto LABEL_19;
       }
       v17 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)this - 190);
@@ -228,21 +221,21 @@ LABEL_44:
         v23 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v17 - 1);
         if ( !(_DWORD)v23 )
         {
-          v86 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+          v79 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
                             v23,
                             (unsigned __int64)a2,
                             0x58uLL,
                             0x33744344u);
-          v6 = v86;
-          if ( !v86 )
+          v6 = v79;
+          if ( !v79 )
           {
             goto LABEL_44;
           }
-          *((_DWORD *)v86 + 8) = 0;
-          v86[6] = 0LL;
-          v86[3] = (void **)1;
-          *((_DWORD *)v86 + 9) = 191;
-          *((_DWORD *)v86 + 5) = ~(_DWORD)v86 ^ 1;
+          *((_DWORD *)v79 + 8) = 0;
+          v79[6] = 0LL;
+          v79[3] = (void **)1;
+          *((_DWORD *)v79 + 9) = 191;
+          *((_DWORD *)v79 + 5) = ~(_DWORD)v79 ^ 1;
           v16 = &DirectComposition::CTranslateTransform3DMarshaler::`vftable';
           goto LABEL_25;
         }
@@ -271,21 +264,21 @@ LABEL_44:
         {
           return 3221225485LL;
         }
-        v85 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+        v78 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
                           v24,
                           (unsigned __int64)a2,
                           0x50uLL,
                           0x67764344u);
-        v6 = v85;
-        if ( !v85 )
+        v6 = v78;
+        if ( !v78 )
         {
           goto LABEL_44;
         }
-        *((_DWORD *)v85 + 8) = 0;
-        v85[6] = 0LL;
-        v85[3] = (void **)1;
-        *((_DWORD *)v85 + 9) = 199;
-        *((_DWORD *)v85 + 5) = ~(_DWORD)v85 ^ 1;
+        *((_DWORD *)v78 + 8) = 0;
+        v78[6] = 0LL;
+        v78[3] = (void **)1;
+        *((_DWORD *)v78 + 9) = 199;
+        *((_DWORD *)v78 + 5) = ~(_DWORD)v78 ^ 1;
         v34 = &DirectComposition::CVisualGroupMarshaler::`vftable';
 LABEL_64:
         *v6 = v34;
@@ -315,126 +308,126 @@ LABEL_64:
     {
       if ( (_DWORD)this == 173 )
       {
-        v75 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+        v68 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
                           this,
                           (unsigned __int64)a2,
                           0x58uLL,
                           0x746B4344u);
-        v6 = v75;
-        if ( !v75 )
+        v6 = v68;
+        if ( !v68 )
         {
           goto LABEL_44;
         }
-        *((_DWORD *)v75 + 8) = 0;
-        v75[6] = 0LL;
-        v75[3] = (void **)1;
-        *((_DWORD *)v75 + 9) = 173;
-        *((_DWORD *)v75 + 5) = ~(_DWORD)v75 ^ 1;
+        *((_DWORD *)v68 + 8) = 0;
+        v68[6] = 0LL;
+        v68[3] = (void **)1;
+        *((_DWORD *)v68 + 9) = 173;
+        *((_DWORD *)v68 + 5) = ~(_DWORD)v68 ^ 1;
         v16 = &DirectComposition::CSkewTransformMarshaler::`vftable';
         goto LABEL_25;
       }
       if ( (unsigned int)this > 0x9D )
       {
-        v67 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)this - 159);
-        if ( !(_DWORD)v67 )
+        v61 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)this - 159);
+        if ( !(_DWORD)v61 )
         {
-          v74 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                            v67,
+          v67 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                            v61,
                             (unsigned __int64)a2,
                             0xA8uLL,
                             0x726D4344u);
-          v6 = v74;
-          if ( !v74 )
+          v6 = v67;
+          if ( !v67 )
           {
             goto LABEL_44;
           }
-          *((_DWORD *)v74 + 8) = 0;
-          v74[6] = 0LL;
-          v74[3] = (void **)1;
-          *((_DWORD *)v74 + 9) = 159;
-          *((_DWORD *)v74 + 5) = ~(_DWORD)v74 ^ 1;
+          *((_DWORD *)v67 + 8) = 0;
+          v67[6] = 0LL;
+          v67[3] = (void **)1;
+          *((_DWORD *)v67 + 9) = 159;
+          *((_DWORD *)v67 + 5) = ~(_DWORD)v67 ^ 1;
           v16 = &DirectComposition::CSceneMetallicRoughnessMaterialMarshaler::`vftable';
           goto LABEL_25;
         }
-        v68 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v67 - 1);
-        if ( !(_DWORD)v68 )
+        v62 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v61 - 1);
+        if ( !(_DWORD)v62 )
         {
-          v73 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                            v68,
+          v66 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                            v62,
                             (unsigned __int64)a2,
                             0x40uLL,
                             0x7A7A4344u);
-          v6 = v73;
-          if ( !v73 )
+          v6 = v66;
+          if ( !v66 )
           {
             goto LABEL_44;
           }
-          *((_DWORD *)v73 + 8) = 0;
-          v73[6] = 0LL;
-          v73[3] = (void **)1;
-          *((_DWORD *)v73 + 9) = 160;
-          *((_DWORD *)v73 + 5) = ~(_DWORD)v73 ^ 1;
+          *((_DWORD *)v66 + 8) = 0;
+          v66[6] = 0LL;
+          v66[3] = (void **)1;
+          *((_DWORD *)v66 + 9) = 160;
+          *((_DWORD *)v66 + 5) = ~(_DWORD)v66 ^ 1;
           v16 = &DirectComposition::CSceneModelTransformMarshaler::`vftable';
           goto LABEL_25;
         }
-        v69 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v68 - 1);
-        if ( !(_DWORD)v69 )
+        v63 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v62 - 1);
+        if ( !(_DWORD)v63 )
         {
-          v72 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                            v69,
+          v65 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                            v63,
                             (unsigned __int64)a2,
                             0x70uLL,
                             0x747A4344u);
-          v6 = v72;
-          if ( !v72 )
+          v6 = v65;
+          if ( !v65 )
           {
             goto LABEL_44;
           }
-          *((_DWORD *)v72 + 8) = 0;
-          v72[6] = 0LL;
-          v72[3] = (void **)1;
-          *((_DWORD *)v72 + 9) = 161;
-          *((_DWORD *)v72 + 5) = ~(_DWORD)v72 ^ 1;
-          *v72 = &DirectComposition::CSceneNodeMarshaler::`vftable';
-          v72[7] = 0LL;
-          v72[8] = 0LL;
-          v72[9] = 0LL;
+          *((_DWORD *)v65 + 8) = 0;
+          v65[6] = 0LL;
+          v65[3] = (void **)1;
+          *((_DWORD *)v65 + 9) = 161;
+          *((_DWORD *)v65 + 5) = ~(_DWORD)v65 ^ 1;
+          *v65 = &DirectComposition::CSceneNodeMarshaler::`vftable';
+          v65[7] = 0LL;
+          v65[8] = 0LL;
+          v65[9] = 0LL;
           goto LABEL_39;
         }
-        if ( (_DWORD)v69 != 5 )
+        if ( (_DWORD)v63 != 5 )
         {
           return 3221225485LL;
         }
-        v70 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                v69,
+        v64 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                v63,
                 (unsigned __int64)a2,
                 0x188uLL,
                 0x767A4344u);
-        if ( !v70 )
+        if ( !v64 )
         {
           goto LABEL_44;
         }
-        DirectComposition::CVisualMarshaler::CVisualMarshaler((__int64)v70, 166, v71, v70);
-        v38 = &DirectComposition::CSceneVisualMarshaler::`vftable';
+        DirectComposition::CVisualMarshaler::CVisualMarshaler((__int64)v64, 166);
+        v37 = &DirectComposition::CSceneVisualMarshaler::`vftable';
         goto LABEL_69;
       }
       if ( (_DWORD)this == 157 )
       {
-        v66 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+        v60 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
                           this,
                           (unsigned __int64)a2,
                           0x98uLL,
                           0x657A4344u);
-        v6 = v66;
-        if ( !v66 )
+        v6 = v60;
+        if ( !v60 )
         {
           goto LABEL_44;
         }
-        *((_DWORD *)v66 + 8) = 0;
-        v66[6] = 0LL;
-        v66[3] = (void **)1;
-        *((_DWORD *)v66 + 9) = 157;
-        *((_DWORD *)v66 + 5) = ~(_DWORD)v66 ^ 1;
+        *((_DWORD *)v60 + 8) = 0;
+        v60[6] = 0LL;
+        v60[3] = (void **)1;
+        *((_DWORD *)v60 + 9) = 157;
+        *((_DWORD *)v60 + 5) = ~(_DWORD)v60 ^ 1;
         v16 = &DirectComposition::CSceneMeshMarshaler::`vftable';
         goto LABEL_25;
       }
@@ -456,42 +449,42 @@ LABEL_64:
       v12 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v9 - 6);
       if ( !(_DWORD)v12 )
       {
-        v65 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+        v59 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
                           v12,
                           (unsigned __int64)a2,
                           0x58uLL,
                           0x6F724344u);
-        v6 = v65;
-        if ( !v65 )
+        v6 = v59;
+        if ( !v59 )
         {
           goto LABEL_44;
         }
-        *((_DWORD *)v65 + 8) = 0;
-        v65[6] = 0LL;
-        v65[3] = (void **)1;
-        *((_DWORD *)v65 + 9) = 148;
-        *((_DWORD *)v65 + 5) = ~(_DWORD)v65 ^ 1;
+        *((_DWORD *)v59 + 8) = 0;
+        v59[6] = 0LL;
+        v59[3] = (void **)1;
+        *((_DWORD *)v59 + 9) = 148;
+        *((_DWORD *)v59 + 5) = ~(_DWORD)v59 ^ 1;
         v16 = &DirectComposition::CRotateTransformMarshaler::`vftable';
         goto LABEL_25;
       }
       v13 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v12 - 1);
       if ( !(_DWORD)v13 )
       {
-        v64 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+        v58 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
                           v13,
                           (unsigned __int64)a2,
                           0x68uLL,
                           0x33724344u);
-        v6 = v64;
-        if ( !v64 )
+        v6 = v58;
+        if ( !v58 )
         {
           goto LABEL_44;
         }
-        *((_DWORD *)v64 + 8) = 0;
-        v64[6] = 0LL;
-        v64[3] = (void **)1;
-        *((_DWORD *)v64 + 9) = 149;
-        *((_DWORD *)v64 + 5) = ~(_DWORD)v64 ^ 1;
+        *((_DWORD *)v58 + 8) = 0;
+        v58[6] = 0LL;
+        v58[3] = (void **)1;
+        *((_DWORD *)v58 + 9) = 149;
+        *((_DWORD *)v58 + 5) = ~(_DWORD)v58 ^ 1;
         v16 = &DirectComposition::CRotateTransform3DMarshaler::`vftable';
         goto LABEL_25;
       }
@@ -500,21 +493,21 @@ LABEL_64:
       {
         if ( (_DWORD)v14 == 1 )
         {
-          v63 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+          v57 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
                             v14,
                             (unsigned __int64)a2,
                             0x60uLL,
                             0x33734344u);
-          v6 = v63;
-          if ( !v63 )
+          v6 = v57;
+          if ( !v57 )
           {
             goto LABEL_44;
           }
-          *((_DWORD *)v63 + 8) = 0;
-          v63[6] = 0LL;
-          v63[3] = (void **)1;
-          *((_DWORD *)v63 + 9) = 153;
-          *((_DWORD *)v63 + 5) = ~(_DWORD)v63 ^ 1;
+          *((_DWORD *)v57 + 8) = 0;
+          v57[6] = 0LL;
+          v57[3] = (void **)1;
+          *((_DWORD *)v57 + 9) = 153;
+          *((_DWORD *)v57 + 5) = ~(_DWORD)v57 ^ 1;
           v16 = &DirectComposition::CScaleTransform3DMarshaler::`vftable';
           goto LABEL_25;
         }
@@ -543,177 +536,107 @@ LABEL_25:
   }
   if ( (_DWORD)this == 125 )
   {
-    v61 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+    v56 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
             this,
             (unsigned __int64)a2,
             0x58uLL,
             0x68714344u);
-    if ( !v61 )
+    if ( !v56 )
     {
       goto LABEL_44;
     }
-    DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler(
-      (__int64)v61,
-      125,
-      v62,
-      (__int64)v61);
-    v38 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
+    DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler((__int64)v56, 125);
+    v37 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
     goto LABEL_69;
   }
   if ( (unsigned int)this > 0x54 )
   {
     if ( (unsigned int)this > 0x78 )
     {
-      v51 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)this - 121);
-      if ( !(_DWORD)v51 )
+      v49 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)this - 121);
+      if ( !(_DWORD)v49 )
       {
-        v60 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                          v51,
+        v55 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                          v49,
                           (unsigned __int64)a2,
                           0xD0uLL,
                           0x67714344u);
-        v6 = v60;
-        if ( !v60 )
+        v6 = v55;
+        if ( !v55 )
         {
           goto LABEL_44;
         }
-        *((_DWORD *)v60 + 8) = 0;
-        v60[6] = 0LL;
-        v60[3] = (void **)1;
-        *((_DWORD *)v60 + 9) = 121;
-        *((_DWORD *)v60 + 5) = ~(_DWORD)v60 ^ 1;
+        *((_DWORD *)v55 + 8) = 0;
+        v55[6] = 0LL;
+        v55[3] = (void **)1;
+        *((_DWORD *)v55 + 9) = 121;
+        *((_DWORD *)v55 + 5) = ~(_DWORD)v55 ^ 1;
         v16 = &DirectComposition::CParticleGeneratorMarshaler::`vftable';
         goto LABEL_25;
       }
-      v52 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v51 - 1);
-      if ( (_DWORD)v52 )
+      v50 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v49 - 1);
+      if ( (_DWORD)v50 )
       {
-        v53 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v52 - 1);
-        if ( (_DWORD)v53 )
+        v51 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v50 - 1);
+        if ( (_DWORD)v51 )
         {
-          if ( (_DWORD)v53 != 1 )
+          if ( (_DWORD)v51 != 1 )
           {
             return 3221225485LL;
           }
-          v54 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                  v53,
+          v52 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                  v51,
                   (unsigned __int64)a2,
                   0x58uLL,
                   0x69714344u);
-          if ( !v54 )
+          if ( !v52 )
           {
             goto LABEL_44;
           }
-          DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler(
-            (__int64)v54,
-            124,
-            v55,
-            (__int64)v54);
-          v38 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
+          DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler((__int64)v52, 124);
+          v37 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
         }
         else
         {
-          v56 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                  v53,
+          v53 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                  v51,
                   (unsigned __int64)a2,
                   0x58uLL,
                   0x66714344u);
-          if ( !v56 )
+          if ( !v53 )
           {
             goto LABEL_44;
           }
-          DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler(
-            (__int64)v56,
-            123,
-            v57,
-            (__int64)v56);
-          v38 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
+          DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler((__int64)v53, 123);
+          v37 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
         }
       }
       else
       {
-        v58 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                v52,
+        v54 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                v50,
                 (unsigned __int64)a2,
                 0x58uLL,
                 0x65714344u);
-        if ( !v58 )
+        if ( !v54 )
         {
           goto LABEL_44;
         }
-        DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler(
-          (__int64)v58,
-          122,
-          v59,
-          (__int64)v58);
-        v38 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
+        DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler((__int64)v54, 122);
+        v37 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
       }
       goto LABEL_69;
     }
     if ( (_DWORD)this != 120 )
     {
-      v40 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)this - 100);
-      if ( !(_DWORD)v40 )
+      v39 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)this - 100);
+      if ( !(_DWORD)v39 )
       {
-        v49 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                          v40,
+        v47 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                          v39,
                           (unsigned __int64)a2,
                           0xA0uLL,
                           0x626C4344u);
-        v6 = v49;
-        if ( !v49 )
-        {
-          goto LABEL_44;
-        }
-        *((_DWORD *)v49 + 8) = 0;
-        v49[6] = 0LL;
-        v49[3] = (void **)1;
-        *((_DWORD *)v49 + 9) = 100;
-        *((_DWORD *)v49 + 5) = ~(_DWORD)v49 ^ 1;
-        v16 = &DirectComposition::CLinearGradientLegacyMilBrushMarshaler::`vftable';
-        v6[13] = 0LL;
-        v6[14] = 0LL;
-        v6[15] = 0LL;
-        goto LABEL_25;
-      }
-      v41 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v40 - 11);
-      if ( !(_DWORD)v41 )
-      {
-        v48 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                          v41,
-                          (unsigned __int64)a2,
-                          0x88uLL,
-                          0x676D4344u);
-        v6 = v48;
-        if ( v48 )
-        {
-          *((_DWORD *)v48 + 8) = 0;
-          v48[6] = 0LL;
-          v48[3] = (void **)1;
-          *((_DWORD *)v48 + 9) = 111;
-          *((_DWORD *)v48 + 5) = ~(_DWORD)v48 ^ 1;
-          *v48 = &DirectComposition::CMeshGeometry2DMarshaler::`vftable';
-          v48[8] = 0LL;
-          v48[9] = 0LL;
-          v48[10] = 0LL;
-          v48[11] = 0LL;
-          v48[12] = 0LL;
-          v48[13] = 0LL;
-          v48[14] = 0LL;
-          v48[15] = 0LL;
-          v48[16] = 0LL;
-          goto LABEL_11;
-        }
-        goto LABEL_44;
-      }
-      v42 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v41 - 4);
-      if ( !(_DWORD)v42 )
-      {
-        v47 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                          v42,
-                          (unsigned __int64)a2,
-                          0x50uLL,
-                          0x72714344u);
         v6 = v47;
         if ( !v47 )
         {
@@ -722,84 +645,134 @@ LABEL_25:
         *((_DWORD *)v47 + 8) = 0;
         v47[6] = 0LL;
         v47[3] = (void **)1;
-        *((_DWORD *)v47 + 9) = 115;
+        *((_DWORD *)v47 + 9) = 100;
         *((_DWORD *)v47 + 5) = ~(_DWORD)v47 ^ 1;
-        v16 = &DirectComposition::CParticleAttractorMarshaler::`vftable';
+        v16 = &DirectComposition::CLinearGradientLegacyMilBrushMarshaler::`vftable';
+        v6[13] = 0LL;
+        v6[14] = 0LL;
+        v6[15] = 0LL;
         goto LABEL_25;
       }
-      v43 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v42 - 2);
-      if ( !(_DWORD)v43 )
+      v40 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v39 - 11);
+      if ( !(_DWORD)v40 )
       {
         v46 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-                          v43,
+                          v40,
                           (unsigned __int64)a2,
-                          0x90uLL,
-                          0x62714344u);
+                          0x88uLL,
+                          0x676D4344u);
         v6 = v46;
-        if ( !v46 )
+        if ( v46 )
+        {
+          *((_DWORD *)v46 + 8) = 0;
+          v46[6] = 0LL;
+          v46[3] = (void **)1;
+          *((_DWORD *)v46 + 9) = 111;
+          *((_DWORD *)v46 + 5) = ~(_DWORD)v46 ^ 1;
+          *v46 = &DirectComposition::CMeshGeometry2DMarshaler::`vftable';
+          v46[8] = 0LL;
+          v46[9] = 0LL;
+          v46[10] = 0LL;
+          v46[11] = 0LL;
+          v46[12] = 0LL;
+          v46[13] = 0LL;
+          v46[14] = 0LL;
+          v46[15] = 0LL;
+          v46[16] = 0LL;
+          goto LABEL_11;
+        }
+        goto LABEL_44;
+      }
+      v41 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v40 - 4);
+      if ( !(_DWORD)v41 )
+      {
+        v45 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                          v41,
+                          (unsigned __int64)a2,
+                          0x50uLL,
+                          0x72714344u);
+        v6 = v45;
+        if ( !v45 )
         {
           goto LABEL_44;
         }
-        *((_DWORD *)v46 + 8) = 0;
-        v46[6] = 0LL;
-        v46[3] = (void **)1;
-        *((_DWORD *)v46 + 9) = 117;
-        *((_DWORD *)v46 + 5) = ~(_DWORD)v46 ^ 1;
+        *((_DWORD *)v45 + 8) = 0;
+        v45[6] = 0LL;
+        v45[3] = (void **)1;
+        *((_DWORD *)v45 + 9) = 115;
+        *((_DWORD *)v45 + 5) = ~(_DWORD)v45 ^ 1;
+        v16 = &DirectComposition::CParticleAttractorMarshaler::`vftable';
+        goto LABEL_25;
+      }
+      v42 = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)((_DWORD)v41 - 2);
+      if ( !(_DWORD)v42 )
+      {
+        v44 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+                          v42,
+                          (unsigned __int64)a2,
+                          0x90uLL,
+                          0x62714344u);
+        v6 = v44;
+        if ( !v44 )
+        {
+          goto LABEL_44;
+        }
+        *((_DWORD *)v44 + 8) = 0;
+        v44[6] = 0LL;
+        v44[3] = (void **)1;
+        *((_DWORD *)v44 + 9) = 117;
+        *((_DWORD *)v44 + 5) = ~(_DWORD)v44 ^ 1;
         v16 = &DirectComposition::CParticleBehaviorsMarshaler::`vftable';
         goto LABEL_25;
       }
-      if ( (_DWORD)v43 != 1 )
+      if ( (_DWORD)v42 != 1 )
       {
         return 3221225485LL;
       }
-      v44 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
-              v43,
+      v43 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+              v42,
               (unsigned __int64)a2,
               0x58uLL,
               0x64714344u);
-      if ( !v44 )
+      if ( !v43 )
       {
         goto LABEL_44;
       }
-      DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler(
-        (__int64)v44,
-        118,
-        v45,
-        (__int64)v44);
-      v38 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
+      DirectComposition::CParticleBaseBehaviorMarshaler::CParticleBaseBehaviorMarshaler((__int64)v43, 118);
+      v37 = &DirectComposition::CParticleVector4BehaviorMarshaler::`vftable';
       goto LABEL_69;
     }
-    v50 = (DirectComposition::CParticleEmitterVisualMarshaler *)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+    v48 = (DirectComposition::CParticleEmitterVisualMarshaler *)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
                                                                   this,
                                                                   (unsigned __int64)a2,
                                                                   0x228uLL,
                                                                   0x76714344u);
-    if ( !v50 )
+    if ( !v48 )
     {
       goto LABEL_44;
     }
-    v11 = (void ***)DirectComposition::CParticleEmitterVisualMarshaler::CParticleEmitterVisualMarshaler(v50);
+    v11 = (void ***)DirectComposition::CParticleEmitterVisualMarshaler::CParticleEmitterVisualMarshaler(v48);
 LABEL_19:
     v6 = v11;
     goto LABEL_11;
   }
   if ( (_DWORD)this == 84 )
   {
-    v39 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
+    v38 = (void ***)NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(
                       this,
                       (unsigned __int64)a2,
                       0xB8uLL,
                       0x62694344u);
-    v6 = v39;
-    if ( !v39 )
+    v6 = v38;
+    if ( !v38 )
     {
       goto LABEL_44;
     }
-    *((_DWORD *)v39 + 8) = 0;
-    v39[6] = 0LL;
-    v39[3] = (void **)1;
-    *((_DWORD *)v39 + 9) = 84;
-    *((_DWORD *)v39 + 5) = ~(_DWORD)v39 ^ 1;
+    *((_DWORD *)v38 + 8) = 0;
+    v38[6] = 0LL;
+    v38[3] = (void **)1;
+    *((_DWORD *)v38 + 9) = 84;
+    *((_DWORD *)v38 + 5) = ~(_DWORD)v38 ^ 1;
     v16 = &DirectComposition::CImageLegacyMilBrushMarshaler::`vftable';
     goto LABEL_25;
   }
@@ -897,10 +870,10 @@ LABEL_19:
     {
       goto LABEL_44;
     }
-    DirectComposition::CVisualMarshaler::CVisualMarshaler((__int64)v36, 50, v37, v36);
-    v38 = &DirectComposition::CCursorVisualMarshaler::`vftable';
+    DirectComposition::CVisualMarshaler::CVisualMarshaler((__int64)v36, 50);
+    v37 = &DirectComposition::CCursorVisualMarshaler::`vftable';
 LABEL_69:
-    *v6 = v38;
+    *v6 = v37;
     goto LABEL_11;
   }
   if ( (_DWORD)this == 43 )

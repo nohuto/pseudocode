@@ -21,7 +21,7 @@ char __fastcall ContextMenuTelemetry::CoCreateInstance<_GUID const &,unsigned __
   v4 = FileExplorerLogging::Provider(a1);
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x200000000000LL, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x200000000000LL);
     if ( (_BYTE)v4 )
     {
       v8 = *a2;

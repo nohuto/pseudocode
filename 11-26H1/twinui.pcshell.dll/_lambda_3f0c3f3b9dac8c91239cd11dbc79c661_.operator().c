@@ -111,7 +111,7 @@ __int64 __fastcall lambda_3f0c3f3b9dac8c91239cd11dbc79c661_::operator()(_QWORD *
     return 0LL;
   }
   v5 = a1 + 2;
-  v6 = std::wstring::rfind((__int64)(a1 + 2), (__int64)L"ViewIdForInputKind2:", 0LL);
+  v6 = std::wstring::rfind((__int64)(a1 + 2), (__int64)L"ViewIdForInputKind2:");
   v7 = (__int64)(a1 + 2);
   if ( !v6 )
   {
@@ -265,7 +265,7 @@ LABEL_55:
       (const char *)(unsigned int)v32);
     goto LABEL_56;
   }
-  v36 = std::wstring::rfind(v7, (__int64)L"ViewIdForInputKind:", 0LL);
+  v36 = std::wstring::rfind(v7, (__int64)L"ViewIdForInputKind:");
   v37 = (__int64)(a1 + 2);
   if ( v36 )
   {

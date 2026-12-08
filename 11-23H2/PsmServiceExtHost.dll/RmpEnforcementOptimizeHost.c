@@ -76,7 +76,7 @@ LABEL_4:
       *(_DWORD *)(a1 + 1272) |= 0x100u;
       HampHostReleaseLockExclusiveEx((struct _RM_HAM_ACTIVITY_HOST *)(a1 + 64));
       RmpReleaseGlobalLock();
-      if ( (int)RmpSystemChangePsmApplicationState((_QWORD *)a1, 2, *(_BYTE *)(a1 + 656) != 0 ? 8 : 0) < 0 )
+      if ( (int)RmpSystemChangePsmApplicationState((_QWORD *)a1, 2) < 0 )
       {
         MicrosoftTelemetryAssertTriggeredNoArgs();
       }

@@ -74,8 +74,7 @@ LABEL_5:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Microsoft::WRL::Details::ImplementsMarker<Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemBase>,IWeakReferenceSource,Windows::ApplicationModel::Contacts::Internal::IControlMapActionControlItem>::CanCastTo(
                   (__int64)v13,
-                  v16,
-                  (__int64)a1);
+                  v16);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(Windows::ApplicationModel::Contacts::Internal::MapActionControlItem *))(*(_QWORD *)*a1 + 8LL))(*a1);

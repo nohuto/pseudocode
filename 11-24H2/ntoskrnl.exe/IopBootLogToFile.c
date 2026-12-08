@@ -72,6 +72,6 @@ __int64 __fastcall IopBootLogToFile(PVOID *a1)
     ZwClose(FileHandle);
   }
   ExReleaseResourceLite((PERESOURCE)&DestinationString[4]);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return (unsigned int)v5;
 }

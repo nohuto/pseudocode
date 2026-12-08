@@ -46,51 +46,49 @@ __int64 __fastcall BmlGetPathModeListForPathTargetModes(
   struct DMMVIDPNTARGETMODESET *v19; // r15
   struct DMMVIDPNTARGETMODE *NextMode; // r15
   _QWORD *v21; // rdx
-  __int64 v22; // r9
-  __int64 v23; // rsi
-  __int64 v24; // rcx
-  __int64 v25; // rax
-  __int64 v26; // rsi
-  __int64 v27; // rax
-  __int64 v28; // rdx
-  char v29; // si
-  int v30; // ecx
-  DMMVIDPNSOURCEMODE *v31; // r14
+  __int64 v22; // rsi
+  __int64 v23; // rcx
+  __int64 v24; // rax
+  __int64 v25; // rsi
+  __int64 v26; // rax
+  __int64 v27; // rdx
+  char v28; // si
+  int v29; // ecx
+  DMMVIDPNSOURCEMODE *v30; // r14
   const struct _D3DKMDT_GRAPHICS_RENDERING_FORMAT *GraphicsInfo; // rax
-  __int128 v33; // xmm0
-  __int128 v34; // xmm1
-  __int128 v35; // xmm0
-  __int128 v36; // xmm1
-  __int128 v37; // xmm0
-  D3DDDI_RATIONAL v38; // r8
+  __int128 v32; // xmm0
+  __int128 v33; // xmm1
+  __int128 v34; // xmm0
+  __int128 v35; // xmm1
+  __int128 v36; // xmm0
+  D3DDDI_RATIONAL v37; // r8
   __int64 i; // r12
-  int v40; // esi
-  unsigned __int64 v41; // [rsp+20h] [rbp-B1h] BYREF
-  struct DMMVIDPNTARGETMODE *v42; // [rsp+28h] [rbp-A9h]
-  __int64 v43; // [rsp+30h] [rbp-A1h]
-  VIDPN_MGR *v44; // [rsp+38h] [rbp-99h]
-  __int64 v45; // [rsp+40h] [rbp-91h]
-  DMMVIDPNSOURCEMODE *v46; // [rsp+48h] [rbp-89h]
+  int v39; // esi
+  unsigned __int64 v40; // [rsp+20h] [rbp-B1h] BYREF
+  struct DMMVIDPNTARGETMODE *v41; // [rsp+28h] [rbp-A9h]
+  __int64 v42; // [rsp+30h] [rbp-A1h]
+  VIDPN_MGR *v43; // [rsp+38h] [rbp-99h]
+  __int64 v44; // [rsp+40h] [rbp-91h]
+  DMMVIDPNSOURCEMODE *v45; // [rsp+48h] [rbp-89h]
   struct _D3DDDI_RATIONAL PresentationVSync; // [rsp+50h] [rbp-81h] BYREF
-  struct DMMVIDPNTARGETMODESET *v48; // [rsp+58h] [rbp-79h] BYREF
-  struct DMMVIDPNTARGETMODESET *v49; // [rsp+60h] [rbp-71h] BYREF
-  _OWORD v50[11]; // [rsp+70h] [rbp-61h] BYREF
-  char v51; // [rsp+130h] [rbp+5Fh]
-  void *v54; // [rsp+148h] [rbp+77h] BYREF
+  struct DMMVIDPNTARGETMODESET *v47; // [rsp+58h] [rbp-79h] BYREF
+  struct DMMVIDPNTARGETMODESET *v48; // [rsp+60h] [rbp-71h] BYREF
+  _OWORD v49[11]; // [rsp+70h] [rbp-61h] BYREF
+  void *v52; // [rsp+148h] [rbp+77h] BYREF
 
   refreshed = 0;
   v6 = a3;
   v8 = 120LL * a3;
-  v44 = *(VIDPN_MGR **)(a2 + 48);
-  v43 = v8;
-  if ( !v44 )
+  v43 = *(VIDPN_MGR **)(a2 + 48);
+  v42 = v8;
+  if ( !v43 )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 6583;
   }
-  v49 = DMMVIDPNTARGET::AcquireCofuncModeSetRef(*(DMMVIDPNTARGET **)(a4 + 88));
-  v10 = (__int64)v49;
-  if ( !v49 )
+  v48 = DMMVIDPNTARGET::AcquireCofuncModeSetRef(*(DMMVIDPNTARGET **)(a4 + 88));
+  v10 = (__int64)v48;
+  if ( !v48 )
   {
     WdLogSingleEntry1(2LL, v6);
     result = 3223192328LL;
@@ -98,7 +96,7 @@ __int64 __fastcall BmlGetPathModeListForPathTargetModes(
     return result;
   }
   v12 = DMMVIDPNTARGET::AcquireCofuncModeSetRef(*(DMMVIDPNTARGET **)(a4 + 96));
-  v48 = v12;
+  v47 = v12;
   v15 = (_QWORD *)WdLogNewEntry5_WdTrace(v14, v13);
   v15[3] = v12;
   v15[4] = *(unsigned __int16 *)(v8 + a1 + 68);
@@ -109,8 +107,8 @@ __int64 __fastcall BmlGetPathModeListForPathTargetModes(
   {
     refreshed = -1071774967;
 LABEL_47:
-    auto_rc<DMMVIDPNTARGETMODESET>::reset((__int64 *)&v48, 0LL);
-    auto_rc<DMMVIDPNSOURCEMODESET>::reset((__int64 *)&v49, 0LL);
+    auto_rc<DMMVIDPNTARGETMODESET>::reset((__int64 *)&v47, 0LL);
+    auto_rc<DMMVIDPNSOURCEMODESET>::reset((__int64 *)&v48, 0LL);
     return (unsigned int)refreshed;
   }
   if ( *((struct DMMVIDPNTARGETMODESET **)v12 + 6) == (struct DMMVIDPNTARGETMODESET *)((char *)v12 + 48) )
@@ -124,18 +122,16 @@ LABEL_47:
     refreshed = -1071774968;
     goto LABEL_47;
   }
-  v51 = 0;
   if ( (*(_DWORD *)(a1 + 8) & 8) != 0 )
   {
     WdLogNewEntry5_WdTrace(v17, v16);
     WdLogGlobalForLineNumber = 6621;
-    v51 = 1;
   }
-  v46 = *(DMMVIDPNSOURCEMODE **)(v10 + 144);
+  v45 = *(DMMVIDPNSOURCEMODE **)(v10 + 144);
   v18 = (struct DMMVIDPNTARGETMODE *)*((_QWORD *)v12 + 18);
-  v41 = 0LL;
-  v54 = 0LL;
-  v42 = v18;
+  v40 = 0LL;
+  v52 = 0LL;
+  v41 = v18;
   v19 = (struct DMMVIDPNTARGETMODESET *)*((_QWORD *)v12 + 6);
   if ( v19 == (struct DMMVIDPNTARGETMODESET *)((char *)v12 + 48) )
   {
@@ -152,122 +148,122 @@ LABEL_47:
       goto LABEL_46;
     }
     v21 = (_QWORD *)WdLogNewEntry5_WdTrace(v17, v16);
-    v23 = v43;
+    v22 = v42;
     v21[3] = *((_DWORD *)NextMode + 6) + ((*((_DWORD *)NextMode + 30) & 0x1F8u) << 13);
     v21[4] = *((unsigned int *)NextMode + 21);
-    v24 = *((unsigned int *)NextMode + 22);
-    v21[5] = v24;
+    v23 = *((unsigned int *)NextMode + 22);
+    v21[5] = v23;
     v21[6] = *((unsigned int *)NextMode + 23);
     v21[7] = *((unsigned int *)NextMode + 24);
-    v25 = *(_QWORD *)(v23 + a1 + 16);
-    ++*(_DWORD *)(v23 + a1 + 100);
-    v45 = v25;
+    v24 = *(_QWORD *)(v22 + a1 + 16);
+    ++*(_DWORD *)(v22 + a1 + 100);
+    v44 = v24;
     WdLogGlobalForLineNumber = 6635;
-    if ( v42 && v42 != NextMode || (LOBYTE(v22) = v51, !BmlDoesTargetModeObeyConstraint(a1, v6, (__int64)NextMode, v22)) )
+    if ( v41 && v41 != NextMode || !BmlDoesTargetModeObeyConstraint(a1, v6, (__int64)NextMode) )
     {
-      WdLogNewEntry5_WdTrace(v24, v21);
+      WdLogNewEntry5_WdTrace(v23, v21);
       WdLogGlobalForLineNumber = 6644;
       goto LABEL_44;
     }
-    ++*(_DWORD *)(v23 + a1 + 104);
-    v26 = *((unsigned int *)NextMode + 6);
-    if ( v42 )
+    ++*(_DWORD *)(v22 + a1 + 104);
+    v25 = *((unsigned int *)NextMode + 6);
+    if ( v41 )
     {
       refreshed = 0;
     }
     else
     {
-      refreshed = VIDPN_MGR::PinVidPnTargetMode(v44, v12, v26, 1);
+      refreshed = VIDPN_MGR::PinVidPnTargetMode(v43, v12, v25, 1);
       if ( refreshed < 0 )
       {
         refreshed = 0;
         goto LABEL_42;
       }
     }
-    v27 = WdLogNewEntry5_WdTrace(v24, v21);
-    v28 = v45;
-    *(_QWORD *)(v27 + 24) = v26;
-    LODWORD(v27) = *(_DWORD *)(v28 + 8);
+    v26 = WdLogNewEntry5_WdTrace(v23, v21);
+    v27 = v44;
+    *(_QWORD *)(v26 + 24) = v25;
+    LODWORD(v26) = *(_DWORD *)(v27 + 8);
     WdLogGlobalForLineNumber = 6663;
-    if ( (v27 & 0x1000000) != 0 )
+    if ( (v26 & 0x1000000) != 0 )
     {
-      v29 = 1;
-      v30 = *(_DWORD *)(v28 + 240);
-      *((_QWORD *)NextMode + 19) = *(_QWORD *)(v28 + 224);
-      *((_DWORD *)NextMode + 40) = v30;
+      v28 = 1;
+      v29 = *(_DWORD *)(v27 + 240);
+      *((_QWORD *)NextMode + 19) = *(_QWORD *)(v27 + 224);
+      *((_DWORD *)NextMode + 40) = v29;
     }
     else
     {
-      v29 = 0;
+      v28 = 0;
     }
     if ( (int)BmlPinPathContentScaling(a1, a2, v6) >= 0 && (int)BmlPinPathContentRotation(a1, a2, v6) >= 0 )
     {
-      memset(v50, 0, 0x70uLL);
-      v31 = v46;
-      GraphicsInfo = DMMVIDPNSOURCEMODE::GetGraphicsInfo(v46);
-      v33 = *(_OWORD *)&GraphicsInfo->PrimSurfSize.cx;
-      v34 = *(_OWORD *)&GraphicsInfo->Stride;
-      *((_QWORD *)&v50[5] + 1) = *((_QWORD *)NextMode + 19);
-      *(_QWORD *)&v50[6] = *((_QWORD *)NextMode + 18);
+      memset(v49, 0, 0x70uLL);
+      v30 = v45;
+      GraphicsInfo = DMMVIDPNSOURCEMODE::GetGraphicsInfo(v45);
+      v32 = *(_OWORD *)&GraphicsInfo->PrimSurfSize.cx;
+      v33 = *(_OWORD *)&GraphicsInfo->Stride;
+      *((_QWORD *)&v49[5] + 1) = *((_QWORD *)NextMode + 19);
+      *(_QWORD *)&v49[6] = *((_QWORD *)NextMode + 18);
       LODWORD(GraphicsInfo) = *((_DWORD *)NextMode + 32);
-      *(_OWORD *)((char *)&v50[3] + 8) = v33;
-      HIDWORD(v50[6]) = (_DWORD)GraphicsInfo;
-      v35 = *(_OWORD *)((char *)NextMode + 72);
-      LODWORD(GraphicsInfo) = *((_DWORD *)v31 + 18);
-      *(_OWORD *)((char *)&v50[4] + 8) = v34;
-      v36 = *(_OWORD *)((char *)NextMode + 88);
-      v50[0] = v35;
-      v37 = *(_OWORD *)((char *)NextMode + 104);
-      v50[1] = v36;
-      BYTE8(v50[6]) = (unsigned int)((_DWORD)GraphicsInfo - 3) <= 1;
-      *(_QWORD *)&v36 = *((_QWORD *)NextMode + 15);
-      v50[2] = v37;
-      *(_QWORD *)&v50[3] = v36;
-      refreshed = CCD_MODE_RESULT_SET::AddMode(a5, (const struct D3DKMT_PATHMODALITY_MODE_RESULT *)v50);
+      *(_OWORD *)((char *)&v49[3] + 8) = v32;
+      HIDWORD(v49[6]) = (_DWORD)GraphicsInfo;
+      v34 = *(_OWORD *)((char *)NextMode + 72);
+      LODWORD(GraphicsInfo) = *((_DWORD *)v30 + 18);
+      *(_OWORD *)((char *)&v49[4] + 8) = v33;
+      v35 = *(_OWORD *)((char *)NextMode + 88);
+      v49[0] = v34;
+      v36 = *(_OWORD *)((char *)NextMode + 104);
+      v49[1] = v35;
+      BYTE8(v49[6]) = (unsigned int)((_DWORD)GraphicsInfo - 3) <= 1;
+      *(_QWORD *)&v35 = *((_QWORD *)NextMode + 15);
+      v49[2] = v36;
+      *(_QWORD *)&v49[3] = v35;
+      refreshed = CCD_MODE_RESULT_SET::AddMode(a5, (const struct D3DKMT_PATHMODALITY_MODE_RESULT *)v49);
       if ( refreshed < 0 )
       {
         WdLogSingleEntry0(2LL);
         WdLogGlobalForLineNumber = 6691;
         goto LABEL_46;
       }
-      if ( !v29 && DMMVIDPNTARGETMODE::SupportVirtualRefreshRate(NextMode) )
+      if ( !v28 && DMMVIDPNTARGETMODE::SupportVirtualRefreshRate(NextMode) )
       {
-        if ( !v41 )
+        if ( !v40 )
         {
-          refreshed = BmlBuildVirtualRefreshRateListFromTargetModeSet(v12, &v41, &v54);
+          refreshed = BmlBuildVirtualRefreshRateListFromTargetModeSet(v12, &v40, &v52);
           if ( refreshed < 0 )
           {
             WdLogSingleEntry0(2LL);
             WdLogGlobalForLineNumber = 6712;
 LABEL_46:
-            DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v54);
+            DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v52);
             goto LABEL_47;
           }
         }
-        if ( v54 )
+        if ( v52 )
         {
           PresentationVSync = DMMVIDEOSIGNALMODE::GetPresentationVSync((const struct _D3DKMDT_VIDEO_SIGNAL_INFO *)((char *)NextMode + 72));
           for ( i = 0LL; ; i = (unsigned int)(i + 1) )
           {
-            if ( (unsigned int)i >= v41 )
+            if ( (unsigned int)i >= v40 )
             {
               LOWORD(v6) = a3;
               goto LABEL_42;
             }
             if ( !DMMVIDEOSIGNALMODE::IsFreqWithinToleranceRange(
                     &PresentationVSync,
-                    (const struct _D3DDDI_RATIONAL *)(*(_QWORD *)&v38 + 8 * i),
+                    (const struct _D3DDDI_RATIONAL *)(*(_QWORD *)&v37 + 8 * i),
                     0)
-              && DMMVIDPNTARGETMODE::SupportVirtualRefreshRate(NextMode, (const struct _D3DDDI_RATIONAL *)v54 + i) )
+              && DMMVIDPNTARGETMODE::SupportVirtualRefreshRate(NextMode, (const struct _D3DDDI_RATIONAL *)v52 + i) )
             {
-              *((_QWORD *)&v50[5] + 1) = *((_QWORD *)v54 + i);
-              refreshed = CCD_MODE_RESULT_SET::AddMode(a5, (const struct D3DKMT_PATHMODALITY_MODE_RESULT *)v50);
+              *((_QWORD *)&v49[5] + 1) = *((_QWORD *)v52 + i);
+              refreshed = CCD_MODE_RESULT_SET::AddMode(a5, (const struct D3DKMT_PATHMODALITY_MODE_RESULT *)v49);
               if ( refreshed < 0 )
               {
                 break;
               }
             }
-            v38 = (D3DDDI_RATIONAL)v54;
+            v37 = (D3DDDI_RATIONAL)v52;
           }
           WdLogSingleEntry0(2LL);
           WdLogGlobalForLineNumber = 6731;
@@ -276,12 +272,12 @@ LABEL_46:
       }
     }
 LABEL_42:
-    v40 = BmlUnPinPartialPathModalityOnPath(a1, a2, (unsigned __int16)v6);
-    if ( v40 < 0 )
+    v39 = BmlUnPinPartialPathModalityOnPath(a1, a2, (unsigned __int16)v6);
+    if ( v39 < 0 )
     {
       break;
     }
-    if ( v42 )
+    if ( v41 )
     {
       goto LABEL_46;
     }
@@ -290,8 +286,8 @@ LABEL_44:
   }
   WdLogSingleEntry3(3LL, a1, (unsigned __int16)v6, a2);
   WdLogGlobalForLineNumber = 6769;
-  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v54);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v52);
   ReferenceCounted::Release((struct DMMVIDPNTARGETMODESET *)((char *)v12 + 88));
   ReferenceCounted::Release((ReferenceCounted *)(v10 + 88));
-  return (unsigned int)v40;
+  return (unsigned int)v39;
 }

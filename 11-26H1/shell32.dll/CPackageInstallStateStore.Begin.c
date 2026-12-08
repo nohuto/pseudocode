@@ -155,9 +155,7 @@ __int64 __fastcall CPackageInstallStateStore::Begin(
                         (unsigned __int16 **)&v42);
                 v21 = 0LL;
                 if ( v20 < 0
-                  || Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(
-                       &v42,
-                       0LL) )
+                  || Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(&v42) )
                 {
                   v32 = v21;
                   v33 = v21;

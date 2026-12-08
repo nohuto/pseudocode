@@ -38,7 +38,7 @@ __int64 __fastcall IoLoadCrashDumpDriver(UNICODE_STRING *a1, __int64 a2, __int64
   {
     return 3221225485LL;
   }
-  result = MmLoadSystemImage(a1, v5, v6, 2u, &v8, &v7);
+  result = MmLoadSystemImage(a1, v5, v6, 2, &v8, &v7);
   if ( (int)result >= 0 )
   {
     *(_QWORD *)(a3 + 8) = v8;

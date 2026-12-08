@@ -45,8 +45,7 @@ __int64 __fastcall CSyncStatusHandler_CreateInstance(__int64 a1, _DWORD *a2, CSy
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IInitializeWithItem>::CanCastTo(
                       (__int64)v7 + 8,
-                      a2,
-                      (__int64)a3);
+                      a2);
         if ( CanCastTo < 0 )
         {
 LABEL_10:

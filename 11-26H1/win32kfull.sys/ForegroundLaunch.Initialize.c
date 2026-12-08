@@ -11,10 +11,9 @@
 __int64 __fastcall ForegroundLaunch::Initialize(ForegroundLaunch *this)
 {
   CForegroundLaunch *v1; // rax
-  int v2; // edx
-  int v3; // ecx
+  __int64 v2; // rdx
+  __int64 v3; // rcx
   CForegroundLaunch *v4; // rbx
-  __int64 v5; // r8
   __int64 UserSessionState; // rdi
 
   if ( IsCurrentSessionServiceSession() )
@@ -28,7 +27,7 @@ __int64 __fastcall ForegroundLaunch::Initialize(ForegroundLaunch *this)
     v4 = CForegroundLaunch::CForegroundLaunch(v1);
     if ( v4 )
     {
-      UserSessionState = W32GetUserSessionState(v3, v2, v5);
+      UserSessionState = W32GetUserSessionState(v3, v2);
       if ( *(_QWORD *)(UserSessionState + 20040) )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1436);

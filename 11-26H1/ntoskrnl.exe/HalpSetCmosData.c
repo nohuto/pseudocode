@@ -13,8 +13,6 @@ __int64 __fastcall HalpSetCmosData(__int64 a1, unsigned int a2, _BYTE *a3, int a
   unsigned int v4; // ebp
   unsigned int v7; // ebx
   __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
 
   v4 = HalpCmosBusParameterTable;
   v7 = a2;
@@ -28,6 +26,6 @@ __int64 __fastcall HalpSetCmosData(__int64 a1, unsigned int a2, _BYTE *a3, int a
     LOBYTE(v8) = *a3;
     guard_dispatch_icall_no_overrides(v7++, v8);
   }
-  HalpReleaseCmosSpinLock(v9, v8, v10);
+  HalpReleaseCmosSpinLock();
   return v7 - a2;
 }

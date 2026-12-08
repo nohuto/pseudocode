@@ -124,7 +124,7 @@ LABEL_21:
         }
         if ( *(_WORD *)v6 != (((unsigned __int64)v11[2].m128i_i64[1] >> 43) & 0x3FF) )
         {
-          PsDereferencePartition(*(_QWORD *)(v6 + 256), 1632660813LL);
+          PsDereferencePartition(*(_QWORD *)(v6 + 256));
 LABEL_17:
           MiReferencePagePartition((__int64)v11, 0, &v32);
           v6 = v32;
@@ -195,7 +195,7 @@ LABEL_40:
   }
   if ( v6 )
   {
-    PsDereferencePartition(*(_QWORD *)(v6 + 256), 1632660813LL);
+    PsDereferencePartition(*(_QWORD *)(v6 + 256));
   }
   return 0LL;
 }

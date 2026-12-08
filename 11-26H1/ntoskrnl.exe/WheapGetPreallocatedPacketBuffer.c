@@ -10,61 +10,60 @@
 volatile signed __int32 *__fastcall WheapGetPreallocatedPacketBuffer(unsigned int a1, _QWORD *a2)
 {
   __int64 *ErrorSource; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r11
-  __int64 v6; // rcx
-  __int64 v7; // rsi
-  __int64 v8; // rcx
-  volatile signed __int32 *v9; // r8
-  __int64 v10; // rcx
-  unsigned int v11; // r9d
-  __int64 v12; // rdi
-  __int64 v13; // r10
-  volatile signed __int32 v14; // ett
+  __int64 v4; // r11
+  __int64 v5; // rcx
+  __int64 v6; // rsi
+  __int64 v7; // rcx
+  volatile signed __int32 *v8; // r8
+  __int64 v9; // rcx
+  unsigned int v10; // r9d
+  __int64 v11; // rdi
+  __int64 v12; // r10
+  volatile signed __int32 v13; // ett
 
   ErrorSource = WheapGetErrorSource((__int64)&WheapErrorSourceTable, a1);
-  if ( WheapErrDescIsDeviceDriver((unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL), v4) )
+  if ( WheapErrDescIsDeviceDriver((unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL)) )
   {
-    v6 = 64LL;
-    if ( v5 )
+    v5 = 64LL;
+    if ( v4 )
     {
-      v6 = v5 + 160;
+      v5 = v4 + 160;
     }
-    v7 = *(unsigned int *)v6;
-    v8 = 72LL;
-    if ( v5 )
+    v6 = *(unsigned int *)v5;
+    v7 = 72LL;
+    if ( v4 )
     {
-      v8 = v5 + 168;
+      v7 = v4 + 168;
     }
-    v9 = *(volatile signed __int32 **)v8;
-    v10 = 144LL;
-    if ( v5 )
+    v8 = *(volatile signed __int32 **)v7;
+    v9 = 144LL;
+    if ( v4 )
     {
-      v10 = v5 + 240;
+      v9 = v4 + 240;
     }
-    v11 = 0;
-    v12 = *(_QWORD *)v10;
-    v13 = 68LL;
-    if ( v5 )
+    v10 = 0;
+    v11 = *(_QWORD *)v9;
+    v12 = 68LL;
+    if ( v4 )
     {
-      v13 = v5 + 164;
+      v12 = v4 + 164;
     }
-    while ( v11 < *(_DWORD *)v13 )
+    while ( v10 < *(_DWORD *)v12 )
     {
-      if ( (*v9 & 0xF0000000) != 0x80000000 )
+      if ( (*v8 & 0xF0000000) != 0x80000000 )
       {
-        v14 = *v9;
-        if ( v14 == _InterlockedCompareExchange(v9, *v9 | 0x80000000, *v9) )
+        v13 = *v8;
+        if ( v13 == _InterlockedCompareExchange(v8, *v8 | 0x80000000, *v8) )
         {
           if ( a2 )
           {
-            *a2 = v12 + 104LL * v11;
+            *a2 = v11 + 104LL * v10;
           }
-          return v9;
+          return v8;
         }
       }
-      v9 = (volatile signed __int32 *)((char *)v9 + v7);
-      ++v11;
+      v8 = (volatile signed __int32 *)((char *)v8 + v6);
+      ++v10;
     }
   }
   return 0LL;

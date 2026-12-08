@@ -23,7 +23,7 @@ __int64 __fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListen
   int v7; // r8d
   int v8; // r8d
   int v9; // r8d
-  unsigned int v10; // r8d
+  int v10; // r8d
   __int64 *AppExecutionDataForAppState; // rax
   int v12; // eax
   const char *v13; // r9

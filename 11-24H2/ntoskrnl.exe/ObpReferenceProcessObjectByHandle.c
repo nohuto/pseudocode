@@ -79,7 +79,7 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
   if ( (v8 & 0x3FC) == 0 || (v12 = (__int64 *)ExpLookupHandleTableEntry((unsigned int *)a3, v8)) == 0LL )
   {
 LABEL_22:
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
     return 3221225480LL;
   }
   do
@@ -135,7 +135,7 @@ LABEL_22:
   {
     ExfUnblockPushLock((volatile __int64 *)(a3 + 48), 0LL);
   }
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   ObpTraceObjectReferenceIfActive((int)v16, 1LL, a5);
   *a6 = (struct _KTHREAD *)(v16 + 6);
   return 0LL;

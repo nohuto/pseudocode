@@ -24,7 +24,7 @@ void __fastcall CLegacyRotationMgr::xxxApplyOrientationPreference(CLegacyRotatio
     ActivePpiPreference = (unsigned int)CRotationMgr::GetActivePpiPreference(0LL);
     if ( (int)GetCurrentOrientation(&v4) >= 0 && CLegacyRotationMgr::RotationRequired(this, ActivePpiPreference, &v4) )
     {
-      TraceLoggingScreenOrientationChangeEvent(v4, 1LL, 1LL, 1000LL);
+      TraceLoggingScreenOrientationChangeEvent(v4, 1LL, 1LL);
       CLegacyRotationMgr::xxxRotateScreen(v3, v4, 0, 0LL);
     }
   }

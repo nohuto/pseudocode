@@ -79,7 +79,7 @@ __int64 __fastcall CHostedAppInteractivityManager::QueueHostedAppInteractivityCh
     v21 = a4;
     v22 = a5;
     v23 = v20;
-    std::_Ptr_base<std::wstring>::_Decref((__int64)v16, (__int64)off_18004B038);
+    std::_Ptr_base<std::wstring>::_Decref((__int64)v16);
     v12 = QueueGenericWorkItem((__int64)v20);
     v14 = v12;
     if ( v12 >= 0 )

@@ -43,17 +43,14 @@ void __noreturn PopGracefulShutdown()
   __int64 v0; // rax
   __int64 v1; // rcx
   PVOID *v2; // rbx
-  __int64 v3; // rdx
-  __int64 v4; // rdx
-  __int64 v5; // rdx
-  _KPROCESS *v6; // rcx
-  __int128 v7; // [rsp+30h] [rbp-28h] BYREF
+  _KPROCESS *v3; // rcx
+  __int128 v4; // [rsp+30h] [rbp-28h] BYREF
 
   PopTransitionCheckpoint(10, 1);
-  v7 = 0LL;
+  v4 = 0LL;
   PopDiagTraceEventNoPayload(&POP_ETW_EVENT_GRACEFULSHUTDOWN_START);
-  PopCurrentPowerState(&v7);
-  SshSessionManagerTraceSystemStop(SHIDWORD(v7), SDWORD2(v7));
+  PopCurrentPowerState(&v4);
+  SshSessionManagerTraceSystemStop(SHIDWORD(v4), SDWORD2(v4));
   PopAdaptivePersistSystemInitatedRebootState();
   *(_QWORD *)(*(_QWORD *)&qword_140C3D138 + 16LL) = KeGetCurrentThread();
   PopDiagTraceEventNoPayload(&POP_ETW_EVENT_ZEROPAGEFILE_START);
@@ -101,7 +98,7 @@ void __noreturn PopGracefulShutdown()
     }
   }
   TmShutdownSystem();
-  CmShutdownSystem(0, v3);
+  CmShutdownSystem();
   ExShutdownSystem(0LL);
   PopDiagTraceEventNoPayload(&POP_ETW_EVENT_IOSHUTDOWNSYSTEM_START);
   IoShutdownSystem(0);
@@ -117,8 +114,8 @@ void __noreturn PopGracefulShutdown()
     ObShutdownSystem(0);
   }
   PopDiagTraceEventNoPayload(&POP_ETW_EVENT_CMSHUTDOWNSYSTEM_START);
-  CmShutdownSystem(1u, v4);
-  CmShutdownSystem(2u, v5);
+  CmShutdownSystem();
+  CmShutdownSystem();
   PopDiagTraceEventNoPayload(&POP_ETW_EVENT_CMSHUTDOWNSYSTEM_STOP);
   if ( PopDiagHandleRegistered )
   {
@@ -142,10 +139,10 @@ void __noreturn PopGracefulShutdown()
   CcWaitForCurrentLazyWriterActivity();
   if ( *(_QWORD *)&qword_140C3D130 )
   {
-    v6 = *(_KPROCESS **)(*(_QWORD *)&qword_140C3D130 + 8LL);
-    if ( v6 )
+    v3 = *(_KPROCESS **)(*(_QWORD *)&qword_140C3D130 + 8LL);
+    if ( v3 )
     {
-      KeAttachProcess(v6);
+      KeAttachProcess(v3);
     }
     IoAddTriageDumpDataBlock(*(__int64 *)&qword_140C3D130, (PVOID)0x48);
     KeBugCheckEx(

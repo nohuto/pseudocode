@@ -66,7 +66,7 @@ LABEL_15:
   v10 = -1073741670;
   if ( v2 )
   {
-    KiUncommitGroupSubNodeAssignments(*(_WORD *)(v3 + 6), 0LL);
+    KiUncommitGroupSubNodeAssignments(*(_WORD *)(v3 + 6));
   }
   return v10;
 }

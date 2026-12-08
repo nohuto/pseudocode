@@ -38,7 +38,7 @@ void __fastcall xxxMNKeyFilter(__int64 **a1, __int64 a2, unsigned int a3)
       {
         if ( *(_QWORD *)(**a1 + 8) && (*(_BYTE *)(*(_QWORD *)(*(_QWORD *)(**a1 + 8) + 40LL) + 30LL) & 8) == 0 )
         {
-          xxxMessageBeep(0LL);
+          xxxMessageBeep(0);
           goto LABEL_19;
         }
         xxxMNCloseHierarchy(**a1, a2);

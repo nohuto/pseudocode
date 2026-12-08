@@ -13,7 +13,7 @@
  *     MiWriteStandbyLookasideEntry
  */
 
-void __fastcall MiReplaceStandbyLookaside(ULONG_PTR a1, ULONG_PTR a2, unsigned int a3)
+void __fastcall MiReplaceStandbyLookaside(ULONG_PTR a1, ULONG_PTR a2, int a3)
 {
   __int64 v6; // rbp
   __int64 v7; // rcx

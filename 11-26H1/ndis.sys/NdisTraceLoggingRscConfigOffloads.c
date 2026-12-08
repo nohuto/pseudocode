@@ -16,7 +16,7 @@ void __fastcall NdisTraceLoggingRscConfigOffloads(struct _NDIS_MINIPORT_BLOCK *a
   int v6; // [rsp+70h] [rbp+18h] BYREF
   int v7; // [rsp+78h] [rbp+20h] BYREF
 
-  if ( (unsigned int)dword_1401226F8 > 5 && tlgKeywordOn((__int64)&dword_1401226F8, 0x200000000000LL, a2, a1) )
+  if ( (unsigned int)dword_1401226F8 > 5 && tlgKeywordOn((__int64)&dword_1401226F8, 0x200000000000LL) )
   {
     v6 = *(unsigned __int8 *)(v3 + 145);
     v7 = *(unsigned __int8 *)(v3 + 144);

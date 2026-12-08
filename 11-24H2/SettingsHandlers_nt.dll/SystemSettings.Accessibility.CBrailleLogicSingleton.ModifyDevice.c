@@ -75,7 +75,7 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Modify
     {
       v9 = (void **)v18[0];
     }
-    v10 = anonymous_namespace_::SetStringKey((__int64)v9, (__int64)L"SerialPort", (__int64)a2 + 96);
+    v10 = anonymous_namespace_::SetStringKey((__int64)v9, (__int64)L"SerialPort", (_QWORD *)a2 + 12);
     v11 = v10;
     if ( v10 >= 0 )
     {

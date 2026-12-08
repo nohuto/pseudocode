@@ -18,11 +18,9 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::UI::Themes::im
 {
   __int64 v3; // rbx
   unsigned __int64 BackgroundHostForType; // rax
-  __int64 v5; // rdx
-  __int64 v6; // r8
   __int64 result; // rax
-  SharedDesktopBackgroundVisualHost *v8; // [rsp+30h] [rbp+8h] BYREF
-  int v9; // [rsp+38h] [rbp+10h] BYREF
+  SharedDesktopBackgroundVisualHost *v6; // [rsp+30h] [rbp+8h] BYREF
+  int v7; // [rsp+38h] [rbp+10h] BYREF
 
   v3 = (a1 - 24) & ((unsigned __int128)-(__int128)a1 >> 64);
   try
@@ -35,28 +33,25 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::UI::Themes::im
     {
       winrt::Windows::Internal::UI::Themes::implementation::ThemeCoordinator::GetBackgroundHostForId(
         v3,
-        (__int64 *)&v8,
+        (__int64 *)&v6,
         BackgroundHostForType);
-      if ( v8 )
+      if ( v6 )
       {
-        SharedDesktopBackgroundVisualHost::Shutdown((RTL_SRWLOCK *)v8);
+        SharedDesktopBackgroundVisualHost::Shutdown((RTL_SRWLOCK *)v6);
       }
-      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-        (_QWORD **)&v8,
-        v5,
-        v6);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)&v6);
     }
     if ( a2 == 1 )
     {
-      wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v8, (RTL_SRWLOCK *)(v3 + 288));
+      wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v6, (RTL_SRWLOCK *)(v3 + 288));
       wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)(v3 + 296));
-      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)&v8);
+      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)&v6);
     }
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v9);
+    return (unsigned int)*winrt::to_hresult(&v7);
   }
   return result;
 }

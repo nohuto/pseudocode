@@ -22,21 +22,20 @@ NTSTATUS __fastcall RtlpFcUpdateFeatureConfiguration(
 {
   NTSTATUS result; // eax
   _DWORD *v10; // rsi
-  __int64 v11; // r9
-  _OWORD *v12; // r8
-  unsigned __int64 v13; // rbx
-  size_t v14; // rbp
-  unsigned __int64 v15; // rax
-  _DWORD *v16; // rdx
-  unsigned __int64 v17; // rcx
-  __int128 *v18; // r14
-  _DWORD *v19; // r12
-  int v20; // eax
-  __int128 *v21; // r8
-  __int128 *v22; // rcx
-  __int128 v23; // xmm0
-  __int64 v24; // rbx
-  size_t v25; // rdi
+  _OWORD *v11; // r8
+  unsigned __int64 v12; // rbx
+  size_t v13; // rbp
+  unsigned __int64 v14; // rax
+  _DWORD *v15; // rdx
+  unsigned __int64 v16; // rcx
+  __int128 *v17; // r14
+  _DWORD *v18; // r12
+  int v19; // eax
+  __int128 *v20; // r8
+  __int128 *v21; // rcx
+  __int128 v22; // xmm0
+  __int64 v23; // rbx
+  size_t v24; // rdi
   size_t Size; // [rsp+58h] [rbp+10h] BYREF
 
   Size = 0LL;
@@ -61,88 +60,88 @@ NTSTATUS __fastcall RtlpFcUpdateFeatureConfiguration(
     v10 = a5;
     memset(a5, 0, Size);
     *v10 = 0;
-    v12 = v10 + 1;
-    v13 = 0LL;
+    v11 = v10 + 1;
+    v12 = 0LL;
     Size = (size_t)(v10 + 1);
-    v14 = 0LL;
+    v13 = 0LL;
     if ( a1 )
     {
-      v15 = (unsigned int)*a1;
-      v16 = a1 + 1;
-      if ( (_DWORD)v15 )
+      v14 = (unsigned int)*a1;
+      v15 = a1 + 1;
+      if ( (_DWORD)v14 )
       {
-        LODWORD(v17) = *a1;
-        v18 = (__int128 *)(a1 + 1);
-        v19 = a3;
+        LODWORD(v16) = *a1;
+        v17 = (__int128 *)(a1 + 1);
+        v18 = a3;
         while ( 1 )
         {
-          v15 = (unsigned int)v17;
-          if ( v14 >= a4 )
+          v14 = (unsigned int)v16;
+          if ( v13 >= a4 )
           {
 LABEL_19:
-            v16 = a1 + 1;
+            v15 = a1 + 1;
             break;
           }
-          v20 = RtlpFcCompareFeatureToUpdate(v18, v19, (__int64)v12, v11);
-          if ( v20 )
+          v19 = RtlpFcCompareFeatureToUpdate(v17, v18);
+          if ( v19 )
           {
-            if ( v20 != 1 )
+            if ( v19 != 1 )
             {
-              ++v13;
-              *v21 = *v18;
+              ++v12;
+              *v20 = *v17;
               ++*v10;
-              v12 = v21 + 1;
-              Size = (size_t)v12;
-              ++v18;
+              v11 = v20 + 1;
+              Size = (size_t)v11;
+              ++v17;
               goto LABEL_18;
             }
-            RtlpFcCreateAndAddFeatureFromUpdate((__int64)v19, (_DWORD **)&Size, (__int64)v10);
+            RtlpFcCreateAndAddFeatureFromUpdate((__int64)v18, (_DWORD **)&Size, (__int64)v10);
           }
           else
           {
-            RtlpFcApplyUpdateAndAddFeature((__int64)v19, v18, (__int64)&Size, v10);
-            ++v13;
-            ++v18;
+            RtlpFcApplyUpdateAndAddFeature((__int64)v18, v17, (__int64)&Size, v10);
+            ++v12;
+            ++v17;
           }
-          v12 = (_OWORD *)Size;
-          ++v14;
-          v19 += 8;
+          v11 = (_OWORD *)Size;
+          ++v13;
+          v18 += 8;
 LABEL_18:
-          v17 = (unsigned int)*a1;
-          v15 = v17;
-          if ( v13 >= v17 )
+          v16 = (unsigned int)*a1;
+          v14 = v16;
+          if ( v12 >= v16 )
           {
             goto LABEL_19;
           }
         }
       }
-      if ( v13 < v15 )
+      if ( v12 < v14 )
       {
-        v22 = (__int128 *)&v16[4 * v13];
+        v21 = (__int128 *)&v15[4 * v12];
         do
         {
-          v23 = *v22;
-          ++v13;
-          ++v22;
-          *v12 = v23;
-          ++*v10;
+          v22 = *v21;
           ++v12;
+          ++v21;
+          *v11 = v22;
+          ++*v10;
+          ++v11;
         }
-        while ( v13 < (unsigned int)*a1 );
-        Size = (size_t)v12;
+        while ( v12 < (unsigned int)*a1 );
+        Size = (size_t)v11;
       }
     }
-    if ( v14 < a4 )
+    if ( v13 < a4 )
     {
-      v24 = (__int64)&a3[8 * v14];
-      v25 = a4 - v14;
+      v23 = (__int64)&a3[8 * v13];
+      v24 = a4 - v13;
       do
       {
-        RtlpFcCreateAndAddFeatureFromUpdate(v24, (_DWORD **)&Size, (__int64)v10);
-        v24 += 32LL;
-        --v25;
+        RtlpFcCreateAndAddFeatureFromUpdate(v23, (_DWORD **)&Size, (__int64)v10);
+        v23 += 32LL;
+        --v24;
       }
-      while ( v25 );
+      while ( v24 );
     }
     return 0;
   }

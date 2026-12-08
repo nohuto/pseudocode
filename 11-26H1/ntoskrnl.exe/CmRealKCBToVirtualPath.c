@@ -39,7 +39,7 @@ __int64 __fastcall CmRealKCBToVirtualPath(__int64 a1, UNICODE_STRING *a2, int *a
   {
     return 3221225485LL;
   }
-  v7 = (_QWORD *)CmpConstructName(a1, (__int64)a2, (__int64)a3);
+  v7 = (_QWORD *)CmpConstructName(a1);
   if ( !v7 )
   {
     return 3221225626LL;

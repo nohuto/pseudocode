@@ -13,35 +13,33 @@ LOGICAL NtUserAllowSetForegroundWindow(ULONG ProcessId)
 {
   const struct tagTHREADINFO *v2; // rax
   __int64 v3; // rdx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  int v6; // eax
-  int v7; // eax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  int v10; // ecx
-  LOGICAL v11; // ebx
+  int v4; // eax
+  int v5; // eax
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  int v8; // ecx
+  LOGICAL v9; // ebx
 
   EnterCrit(0LL, 0LL);
   v2 = PtiCurrent();
-  LOBYTE(v6) = IAMThreadAccessGranted(v2, v3, v4, v5);
-  v7 = _AllowSetForegroundWindow(ProcessId, v6 != 0 ? 3 : 0) - 2;
-  if ( v7 )
+  LOBYTE(v4) = IAMThreadAccessGranted(v2, v3);
+  v5 = _AllowSetForegroundWindow(ProcessId, v4 != 0 ? 3 : 0) - 2;
+  if ( v5 )
   {
-    if ( v7 != 1 )
+    if ( v5 != 1 )
     {
-      v11 = 1;
+      v9 = 1;
       goto LABEL_4;
     }
-    v10 = 87;
+    v8 = 87;
   }
   else
   {
-    v10 = 5;
+    v8 = 5;
   }
-  UserSetLastError(v10);
-  v11 = 0;
+  UserSetLastError(v8);
+  v9 = 0;
 LABEL_4:
-  UserSessionSwitchLeaveCrit(v9, v8);
-  return v11;
+  UserSessionSwitchLeaveCrit(v7, v6);
+  return v9;
 }

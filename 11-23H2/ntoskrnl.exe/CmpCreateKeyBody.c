@@ -28,7 +28,7 @@
 
 __int64 __fastcall CmpCreateKeyBody(
         ULONG_PTR BugCheckParameter2,
-        unsigned __int8 a2,
+        char a2,
         __int64 a3,
         __int64 a4,
         char a5,

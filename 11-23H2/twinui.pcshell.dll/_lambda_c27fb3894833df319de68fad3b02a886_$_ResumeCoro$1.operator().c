@@ -144,7 +144,7 @@ void __fastcall lambda_c27fb3894833df319de68fad3b02a886___ResumeCoro_1::operator
         }
         a1[240] = 0;
         *((_QWORD *)a1 + 31) = a1 + 240;
-        if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)(a1 + 248)) )
+        if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           *((_WORD *)a1 + 4) = 8;
           goto LABEL_14;
@@ -226,7 +226,7 @@ LABEL_23:
         }
         a1[144] = 0;
         *((_QWORD *)a1 + 19) = a1 + 144;
-        if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)(a1 + 152)) )
+        if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           *((_WORD *)a1 + 4) = 4;
 LABEL_14:

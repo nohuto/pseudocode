@@ -7,7 +7,7 @@
  *     HalpCreateNMIErrorRecord
  */
 
-__int64 __fastcall HalpCreateErrorRecord(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall HalpCreateErrorRecord(__int64 a1, __int64 a2, __int64 a3, unsigned int a4)
 {
   int v4; // r10d
   int v5; // r10d

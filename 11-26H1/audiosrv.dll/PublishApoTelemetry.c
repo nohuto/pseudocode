@@ -35,19 +35,18 @@ __int64 __fastcall PublishApoTelemetry(RTL_SRWLOCK *a1, struct _GUID *a2)
   __int64 *v11; // rax
   int v12; // eax
   unsigned int v13; // edi
-  struct CSerialWorkQueue *SerialWorkQueue; // rax
-  __int64 v15; // rax
-  __int64 *v16; // rax
-  __int64 v17; // r9
-  struct CEndpointStore *v18; // [rsp+20h] [rbp-49h] BYREF
-  __int128 v19; // [rsp+28h] [rbp-41h] BYREF
-  std::_Ref_count_base *v20[2]; // [rsp+38h] [rbp-31h] BYREF
-  _BYTE v21[64]; // [rsp+48h] [rbp-21h] BYREF
-  _BYTE v22[32]; // [rsp+88h] [rbp+1Fh] BYREF
+  __int64 v14; // rax
+  __int64 *v15; // rax
+  __int64 v16; // r9
+  struct CEndpointStore *v17; // [rsp+20h] [rbp-49h] BYREF
+  __int128 v18; // [rsp+28h] [rbp-41h] BYREF
+  std::_Ref_count_base *v19[2]; // [rsp+38h] [rbp-31h] BYREF
+  _BYTE v20[64]; // [rsp+48h] [rbp-21h] BYREF
+  _BYTE v21[32]; // [rsp+88h] [rbp+1Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
-  v18 = 0LL;
-  EndpointStore = CEndpointStoreCache::GetEndpointStore(a1, (const unsigned __int16 *)a1, &v18);
+  v17 = 0LL;
+  EndpointStore = CEndpointStoreCache::GetEndpointStore(a1, (const unsigned __int16 *)a1, &v17);
   v5 = EndpointStore;
   if ( EndpointStore < 0 )
   {
@@ -56,36 +55,36 @@ __int64 __fastcall PublishApoTelemetry(RTL_SRWLOCK *a1, struct _GUID *a2)
       1366LL,
       (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\vadserver.cpp",
       (const char *)(unsigned int)EndpointStore);
-    if ( v18 )
+    if ( v17 )
     {
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v18);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release((volatile signed __int32 *)v17);
     }
     return v5;
   }
   else
   {
-    v6 = (volatile signed __int32 *)v18;
-    if ( !_InterlockedCompareExchange((volatile signed __int32 *)v18 + 65, 1, 0) )
+    v6 = (volatile signed __int32 *)v17;
+    if ( !_InterlockedCompareExchange((volatile signed __int32 *)v17 + 65, 1, 0) )
     {
-      v19 = 0LL;
-      *(_OWORD *)v20 = 0LL;
-      std::shared_ptr<std::function<void (void)>>::operator=(&v19, (__int64 *)v20);
-      v10 = v20[1];
-      if ( v20[1] )
+      v18 = 0LL;
+      *(_OWORD *)v19 = 0LL;
+      std::shared_ptr<std::function<void (void)>>::operator=(&v18, (__int64 *)v19);
+      v10 = v19[1];
+      if ( v19[1] )
       {
-        std::_Ref_count_base::_Decref(v20[1]);
+        std::_Ref_count_base::_Decref(v19[1]);
       }
-      if ( !(_QWORD)v19 )
+      if ( !(_QWORD)v18 )
       {
-        v11 = std::make_shared<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,>(v20);
-        std::shared_ptr<std::function<void (void)>>::operator=(&v19, v11);
-        v10 = v20[1];
-        if ( v20[1] )
+        v11 = std::make_shared<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,>(v19);
+        std::shared_ptr<std::function<void (void)>>::operator=(&v18, v11);
+        v10 = v19[1];
+        if ( v19[1] )
         {
-          std::_Ref_count_base::_Decref(v20[1]);
+          std::_Ref_count_base::_Decref(v19[1]);
         }
       }
-      v12 = _AllocString<CTCoAllocPolicy>((__int64)v10, v9, (const wchar_t *)a1, (_QWORD *)v19);
+      v12 = _AllocString<CTCoAllocPolicy>((__int64)v10, v9, (const wchar_t *)a1, (_QWORD *)v18);
       v13 = v12;
       if ( v12 < 0 )
       {
@@ -94,22 +93,18 @@ __int64 __fastcall PublishApoTelemetry(RTL_SRWLOCK *a1, struct _GUID *a2)
           1371LL,
           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\vadserver.cpp",
           (const char *)(unsigned int)v12);
-        wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::~shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>((__int64)&v19);
-        wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v18);
+        wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::~shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>((__int64)&v18);
+        wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v17);
         return v13;
       }
-      SerialWorkQueue = GetSerialWorkQueue();
-      v15 = lambda_39fa3b34b9e6480dc6434c0f1937ef79_::_lambda_39fa3b34b9e6480dc6434c0f1937ef79_(
-              (__int64)v22,
-              &v19,
-              a2,
-              (__int64)SerialWorkQueue);
-      v16 = (__int64 *)std::function_void___cdecl_void__::function_void___cdecl_void____lambda_39fa3b34b9e6480dc6434c0f1937ef79__0_(
-                         (__int64)v21,
-                         v15);
-      CSerialWorkQueue::QueueWorkItem(v17, v16);
-      lambda_39fa3b34b9e6480dc6434c0f1937ef79_::__lambda_39fa3b34b9e6480dc6434c0f1937ef79_((__int64)v22);
-      wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::~shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>((__int64)&v19);
+      GetSerialWorkQueue();
+      v14 = lambda_39fa3b34b9e6480dc6434c0f1937ef79_::_lambda_39fa3b34b9e6480dc6434c0f1937ef79_((__int64)v21, &v18, a2);
+      v15 = (__int64 *)std::function_void___cdecl_void__::function_void___cdecl_void____lambda_39fa3b34b9e6480dc6434c0f1937ef79__0_(
+                         (__int64)v20,
+                         v14);
+      CSerialWorkQueue::QueueWorkItem(v16, v15);
+      lambda_39fa3b34b9e6480dc6434c0f1937ef79_::__lambda_39fa3b34b9e6480dc6434c0f1937ef79_((__int64)v21);
+      wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>::~shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>>((__int64)&v18);
     }
     if ( v6 )
     {

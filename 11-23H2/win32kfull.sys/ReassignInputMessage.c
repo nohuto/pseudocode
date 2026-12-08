@@ -21,14 +21,13 @@ void __fastcall ReassignInputMessage(struct tagTHREADINFO *a1, struct tagTHREADI
   char v8; // dl
   char v9; // r8
   struct tagQMSG *MsgInsertionPoint; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  struct tagQMSG *v13; // rcx
-  _QWORD *v14; // rax
-  int v15; // ecx
-  __int64 v16; // rdx
-  int v17; // [rsp+20h] [rbp-68h]
-  int v18; // [rsp+28h] [rbp-60h]
+  struct tagQMSG *v11; // rcx
+  _QWORD *v12; // rax
+  char v13; // dl
+  int v14; // ecx
+  __int64 v15; // rdx
+  int v16; // [rsp+20h] [rbp-68h]
+  int v17; // [rsp+28h] [rbp-60h]
 
   InputTraceLogging::DManip::ReassignMessage(a3);
   v6 = *((_QWORD *)a2 + 55);
@@ -68,21 +67,21 @@ void __fastcall ReassignInputMessage(struct tagTHREADINFO *a1, struct tagTHREADI
   *(_QWORD *)a3 = 0LL;
   *((_QWORD *)a3 + 13) = a2;
   MsgInsertionPoint = FindMsgInsertionPoint((struct tagQ *const)v6, a3, 0);
-  v13 = MsgInsertionPoint;
+  v11 = MsgInsertionPoint;
   if ( MsgInsertionPoint )
   {
-    v14 = (_QWORD *)*((_QWORD *)MsgInsertionPoint + 1);
-    if ( v14 )
+    v12 = (_QWORD *)*((_QWORD *)MsgInsertionPoint + 1);
+    if ( v12 )
     {
-      *v14 = a3;
+      *v12 = a3;
     }
     else
     {
       *(_QWORD *)(v6 + 24) = a3;
     }
-    *(_QWORD *)a3 = v13;
-    *((_QWORD *)a3 + 1) = *((_QWORD *)v13 + 1);
-    *((_QWORD *)v13 + 1) = a3;
+    *(_QWORD *)a3 = v11;
+    *((_QWORD *)a3 + 1) = *((_QWORD *)v11 + 1);
+    *((_QWORD *)v11 + 1) = a3;
   }
   else
   {
@@ -100,20 +99,19 @@ void __fastcall ReassignInputMessage(struct tagTHREADINFO *a1, struct tagTHREADI
   ++*(_DWORD *)(v6 + 40);
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
-    || (LOBYTE(v11) = 1, WPP_GLOBAL_Control->Level < 4u) )
+    || (v13 = 1, WPP_GLOBAL_Control->Level < 4u) )
   {
-    LOBYTE(v11) = 0;
+    v13 = 0;
   }
-  LOBYTE(v12) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( (_BYTE)v11 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  if ( v13 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
     WPP_RECORDER_AND_TRACE_SF_qiqdd(
       WPP_GLOBAL_Control->Logger,
-      v11,
-      v12,
+      v13,
+      *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
       v6 + 24,
+      v16,
       v17,
-      v18,
       0xBu,
       (LPGUID)&WPP_d5feac5113da3ae61aab9df6ddab121e_Traceguids,
       (char)a3,
@@ -121,27 +119,27 @@ void __fastcall ReassignInputMessage(struct tagTHREADINFO *a1, struct tagTHREADI
       v6 + 24,
       *(_DWORD *)(v6 + 44));
   }
-  if ( !IsPointerInputMessage(*((_DWORD *)a3 + 6), v11, v12)
+  if ( !IsPointerInputMessage(*((_DWORD *)a3 + 6))
     || !(unsigned int)DelegateCoalescePointerMessage((__int64)a2, 0LL, (__int64)a3) )
   {
     if ( _bittest64((const signed __int64 *)a2 + 82, 0x31u) )
     {
       if ( *((_DWORD *)a3 + 6) == 512 )
       {
-        v15 = *((_DWORD *)a3 + 25);
-        if ( (v15 & 0x40) != 0 )
+        v14 = *((_DWORD *)a3 + 25);
+        if ( (v14 & 0x40) != 0 )
         {
           if ( *(_QWORD *)(*((_QWORD *)a2 + 55) + 144LL) )
           {
-            v16 = *((_QWORD *)a3 + 1);
-            if ( v16 )
+            v15 = *((_QWORD *)a3 + 1);
+            if ( v15 )
             {
-              if ( *(_DWORD *)(v16 + 24) == 512
-                && *(_QWORD *)(v16 + 16) == *((_QWORD *)a3 + 2)
-                && *(_QWORD *)(v6 + 88) != v16
-                && (v15 & 0x100) == 0 )
+              if ( *(_DWORD *)(v15 + 24) == 512
+                && *(_QWORD *)(v15 + 16) == *((_QWORD *)a3 + 2)
+                && *(_QWORD *)(v6 + 88) != v15
+                && (v14 & 0x100) == 0 )
               {
-                DelQEntry(v6 + 24, v16, 1);
+                DelQEntry(v6 + 24, v15, 1);
               }
             }
           }

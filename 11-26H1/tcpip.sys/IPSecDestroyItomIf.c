@@ -19,12 +19,12 @@ __int64 __fastcall IPSecDestroyItomIf(PVOID *a1)
   v3 = *((_QWORD *)*a1 + 8);
   if ( v2 )
   {
-    IPSecDeRefNlInterface(v2, 41LL);
+    IPSecDeRefNlInterface(v2, 41);
     *((_QWORD *)*a1 + 9) = 0LL;
   }
   if ( v3 )
   {
-    IPSecDeRefNlInterface(v3, 0LL);
+    IPSecDeRefNlInterface(v3, 0);
     *((_QWORD *)*a1 + 8) = 0LL;
   }
   return WfpNamedPoolFree('MotI', a1);

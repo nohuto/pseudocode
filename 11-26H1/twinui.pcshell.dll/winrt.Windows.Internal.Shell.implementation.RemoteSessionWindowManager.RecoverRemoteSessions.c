@@ -14,27 +14,22 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
 {
   winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel *v2; // rcx
   volatile signed __int32 *v3; // rdx
-  __int64 v4; // rdx
-  char v5; // di
-  __int64 v6; // r8
-  const char *v7; // r9
+  char v4; // di
+  const char *v5; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  _QWORD *v9; // [rsp+38h] [rbp+10h] BYREF
+  _QWORD *v7; // [rsp+38h] [rbp+10h] BYREF
 
   try
   {
-    v2 = *(winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v9);
-    v5 = winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::RecoverRemoteSessionsData(
+    v2 = *(winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v7);
+    v4 = winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::RecoverRemoteSessionsData(
            v2,
            v3);
-    if ( v9 )
+    if ( v7 )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        &v9,
-        v4,
-        v6);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v7);
     }
-    *((_BYTE *)this + 248) = v5;
+    *((_BYTE *)this + 248) = v4;
   }
   catch ( ... )
   {
@@ -42,6 +37,6 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
       retaddr,
       (void *)0x1E8,
       (__int64)"pcshell\\twinui\\cloudpc\\lib\\remotesessionwindowmanager.cpp",
-      v7);
+      v5);
   }
 }

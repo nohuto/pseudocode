@@ -88,11 +88,11 @@ __int64 __fastcall CTouchProcessor::GenerateMessagesCore(
   struct CPointerMsgData *PrevMsgId; // rax
   int v38; // ecx
   int v39; // eax
-  __int64 *v40; // rdi
+  unsigned __int64 *v40; // rdi
   unsigned int v41; // esi
   CTouchProcessor *v42; // r12
   CTouchProcessor *v43; // rcx
-  __int64 *v44; // rdi
+  unsigned __int64 *v44; // rdi
   unsigned int j; // esi
   CTouchProcessor *v46; // rcx
   __int64 v47; // rcx
@@ -114,7 +114,7 @@ __int64 __fastcall CTouchProcessor::GenerateMessagesCore(
   CTouchProcessor *v63; // rcx
   __int64 v64; // rax
   unsigned int v65; // esi
-  __int64 *k; // rdi
+  unsigned __int64 *k; // rdi
   CTouchProcessor *v67; // rcx
   LARGE_INTEGER v68; // rsi
   __int64 v69; // rcx
@@ -307,7 +307,7 @@ LABEL_41:
           CTouchProcessor::ProcessAndUnreferencePreviousInput(
             (struct _KTHREAD **)v97,
             (const struct CPointerInfoNode *)v31,
-            (__int64)PrevMsgId,
+            (unsigned __int64)PrevMsgId,
             v92[0],
             v98,
             v99);
@@ -362,7 +362,7 @@ LABEL_41:
       v90 = v34;
       if ( v30 || v34 || v32 )
       {
-        v40 = (__int64 *)*((_QWORD *)v11 + 30);
+        v40 = (unsigned __int64 *)*((_QWORD *)v11 + 30);
         v41 = 0;
         if ( (_DWORD)v29 )
         {
@@ -370,7 +370,7 @@ LABEL_41:
           do
           {
             v43 = (CTouchProcessor *)(*((_QWORD *)v11 + 30) + 480 * v29);
-            if ( v40 >= (__int64 *)v43 )
+            if ( v40 >= (unsigned __int64 *)v43 )
             {
               LODWORD(v91) = 0x20000;
               MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2550);
@@ -392,11 +392,11 @@ LABEL_41:
         }
         if ( v34 )
         {
-          v44 = (__int64 *)*((_QWORD *)v11 + 30);
+          v44 = (unsigned __int64 *)*((_QWORD *)v11 + 30);
           for ( j = 0; j < (unsigned int)v29; ++j )
           {
             v46 = (CTouchProcessor *)(*((_QWORD *)v11 + 30) + 480 * v29);
-            if ( v44 >= (__int64 *)v46 )
+            if ( v44 >= (unsigned __int64 *)v46 )
             {
               LODWORD(v91) = 0x20000;
               MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2579);
@@ -541,10 +541,10 @@ LABEL_41:
     {
       v64 = *((unsigned int *)v11 + 12);
       v65 = 0;
-      for ( k = (__int64 *)*((_QWORD *)v11 + 30); v65 < (unsigned int)v64; ++v65 )
+      for ( k = (unsigned __int64 *)*((_QWORD *)v11 + 30); v65 < (unsigned int)v64; ++v65 )
       {
         v67 = (CTouchProcessor *)(*((_QWORD *)v11 + 30) + 480 * v64);
-        if ( k >= (__int64 *)v67 )
+        if ( k >= (unsigned __int64 *)v67 )
         {
           LODWORD(v97) = 0x20000;
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2766);

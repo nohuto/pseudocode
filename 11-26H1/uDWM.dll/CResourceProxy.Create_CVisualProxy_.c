@@ -36,7 +36,7 @@ __int64 __fastcall CResourceProxy::Create<CVisualProxy>(__int64 a1, unsigned int
     v14 = v8;
     if ( v8 )
     {
-      v9 = CVisualProxy::CVisualProxy(v8, a1, v12, 23LL);
+      v9 = CVisualProxy::CVisualProxy(v8);
     }
     else
     {

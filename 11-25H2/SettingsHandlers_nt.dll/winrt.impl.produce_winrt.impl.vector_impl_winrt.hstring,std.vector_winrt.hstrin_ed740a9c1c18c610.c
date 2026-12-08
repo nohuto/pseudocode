@@ -37,8 +37,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::hstring,
     std::vector<winrt::hstring>::_Assign_counted_range<winrt::hstring const *>(
       (v3 & -(__int64)(v3 != -40)) + 48,
       a3,
-      a2,
-      -(v3 + 40));
+      a2);
     std::vector<winrt::hstring>::_Tidy((__int64)&v5);
     result = 0LL;
   }

@@ -26,15 +26,14 @@ void __fastcall ViInitSystemPhase0(__int64 a1)
   int v7; // eax
   __int64 v8; // rcx
   LARGE_INTEGER v9; // rcx
-  __int64 v10; // rdx
-  int v11; // eax
-  unsigned int v12; // eax
-  __int64 *v13; // rdi
-  __int64 v14; // r15
-  unsigned __int64 v15; // rdx
+  int v10; // eax
+  unsigned int v11; // eax
+  __int64 *v12; // rdi
+  __int64 v13; // r15
+  unsigned __int64 v14; // rdx
   __int64 *QuadPart; // rbx
-  unsigned __int64 v17; // rdx
-  int v18; // edx
+  unsigned __int64 v16; // rdx
+  int v17; // edx
   UNICODE_STRING String2; // [rsp+20h] [rbp-38h] BYREF
 
   String2 = 0LL;
@@ -97,12 +96,12 @@ void __fastcall ViInitSystemPhase0(__int64 a1)
   if ( (VfOptionFlags & 0x410) == 0
     || MmVerifyDriverLevel == -1
     || (((_DWORD)MmVerifyDriverBufferLength + 1) & 0xFFFFFFFE) == 0 && !VfRandomVerifiedDrivers
-    || (v11 = 1, v4) )
+    || (v10 = 1, v4) )
   {
-    v11 = 0;
+    v10 = 0;
   }
   v6 = *(const char **)(a1 + 216);
-  VfClearanceFlag = v11;
+  VfClearanceFlag = v10;
   if ( strstr(v6, "SAFEBOOT:") )
   {
     v7 = 1;
@@ -137,12 +136,12 @@ LABEL_15:
   }
   if ( VfRandomVerifiedDrivers )
   {
-    v12 = HIWORD(VfRandomVerifiedDrivers);
-    ViExpectedDriversCount = v12;
+    v11 = HIWORD(VfRandomVerifiedDrivers);
+    ViExpectedDriversCount = v11;
     HIWORD(VfRandomVerifiedDrivers) = 0;
-    if ( v12 >= 3 )
+    if ( v11 >= 3 )
     {
-      if ( v12 > 0x200 )
+      if ( v11 > 0x200 )
       {
         ViExpectedDriversCount = 512;
       }
@@ -175,7 +174,7 @@ LABEL_46:
     LODWORD(MmVerifyDriverBufferLength) = 0;
     if ( VfVerifyMode > 2 )
     {
-      VfSetVerifierRunningMode(2, v10);
+      VfSetVerifierRunningMode(2);
     }
     goto LABEL_48;
   }
@@ -191,32 +190,32 @@ LABEL_77:
   if ( !ViVerifyAllDrivers && !VfRandomVerifiedDrivers )
   {
     v9.QuadPart = (LONGLONG)MmVerifyDriverBuffer;
-    v13 = (__int64 *)((char *)MmVerifyDriverBuffer
+    v12 = (__int64 *)((char *)MmVerifyDriverBuffer
                     + 2 * (((unsigned __int64)(unsigned int)MmVerifyDriverBufferLength - 2) >> 1));
-    if ( MmVerifyDriverBuffer < v13 )
+    if ( MmVerifyDriverBuffer < v12 )
     {
-      v14 = 0x100002601LL;
+      v13 = 0x100002601LL;
       do
       {
-        v15 = *(unsigned __int16 *)v9.QuadPart;
-        if ( (unsigned __int16)v15 <= 0x20u && _bittest64(&v14, v15) || (_WORD)v15 == 12288 )
+        v14 = *(unsigned __int16 *)v9.QuadPart;
+        if ( (unsigned __int16)v14 <= 0x20u && _bittest64(&v13, v14) || (_WORD)v14 == 12288 )
         {
           QuadPart = (__int64 *)v9.QuadPart;
         }
         else
         {
-          if ( (_DWORD)v15 == 42 )
+          if ( (_DWORD)v14 == 42 )
           {
             goto LABEL_77;
           }
           QuadPart = (__int64 *)(v9.QuadPart + 2);
-          if ( (_DWORD)v15 == 34 )
+          if ( (_DWORD)v14 == 34 )
           {
             v9.QuadPart += 2LL;
             while ( 1 )
             {
               QuadPart = (__int64 *)((char *)QuadPart + 2);
-              if ( QuadPart >= v13 )
+              if ( QuadPart >= v12 )
               {
                 goto LABEL_78;
               }
@@ -226,29 +225,29 @@ LABEL_77:
               }
             }
           }
-          while ( QuadPart < v13 )
+          while ( QuadPart < v12 )
           {
-            v17 = *(unsigned __int16 *)QuadPart;
-            if ( (unsigned __int16)v17 <= 0x20u )
+            v16 = *(unsigned __int16 *)QuadPart;
+            if ( (unsigned __int16)v16 <= 0x20u )
             {
-              if ( _bittest64(&v14, v17) )
+              if ( _bittest64(&v13, v16) )
               {
                 break;
               }
             }
-            if ( (_WORD)v17 == 12288 )
+            if ( (_WORD)v16 == 12288 )
             {
               break;
             }
             QuadPart = (__int64 *)((char *)QuadPart + 2);
           }
 LABEL_70:
-          v18 = 2 * (((__int64)QuadPart - v9.QuadPart) >> 1);
-          if ( v18 )
+          v17 = 2 * (((__int64)QuadPart - v9.QuadPart) >> 1);
+          if ( v17 )
           {
             String2.Length = 2 * (((__int64)QuadPart - v9.QuadPart) >> 1);
-            String2.MaximumLength = v18 + 2;
-            if ( (unsigned __int16)(v18 + 2) < (unsigned __int16)v18 )
+            String2.MaximumLength = v17 + 2;
+            if ( (unsigned __int16)(v17 + 2) < (unsigned __int16)v17 )
             {
               break;
             }
@@ -262,7 +261,7 @@ LABEL_70:
         }
         v9.QuadPart = (LONGLONG)QuadPart + 2;
       }
-      while ( (__int64 *)((char *)QuadPart + 2) < v13 );
+      while ( (__int64 *)((char *)QuadPart + 2) < v12 );
     }
   }
 LABEL_78:

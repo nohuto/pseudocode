@@ -25,7 +25,7 @@ void __fastcall xxxTooltipCallback(int a1, __int64 a2, __int64 a3)
   v5 = a3;
   v8 = 0LL;
   v7 = 0;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v6, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v6);
   EtwTraceBeginCallback(131LL);
   KeUserModeCallback(131LL, (__int64)v3, 24LL, (__int64)&v8, (__int64)&v7);
   EtwTraceEndCallback(131LL);

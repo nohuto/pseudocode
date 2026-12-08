@@ -68,7 +68,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatIris
                  a1 + 88,
                  (__int64)v8);
           *(_QWORD *)(a1 + 64) = v6;
-          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v6) )
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
           {
             v7 = 6;
             goto LABEL_8;
@@ -89,7 +89,7 @@ LABEL_16:
                  a1 + 32,
                  (__int64)v4);
           *(_QWORD *)(a1 + 16) = v6;
-          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v6) )
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
           {
             v7 = 4;
 LABEL_8:

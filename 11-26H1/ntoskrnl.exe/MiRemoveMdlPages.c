@@ -39,7 +39,7 @@ _DWORD *__fastcall MiRemoveMdlPages(char *P, __int64 a2)
   v21 = v6;
   if ( (*(_DWORD *)(a2 + 56) & 0x60) == 0 || *(_QWORD *)(a2 + 24) < 0x200uLL )
   {
-    MiSortMdlFrames((__int64)P, a2, (__int64)v6);
+    MiSortMdlFrames((__int64)P);
     v6 = (char *)&v5[2 * v3 + 12];
   }
   v7 = -1LL;

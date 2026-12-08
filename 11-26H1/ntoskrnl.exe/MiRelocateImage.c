@@ -95,7 +95,7 @@ __int64 __fastcall MiRelocateImage(__int64 **a1, __int64 *a2, int a3, int a4, __
     v17 = v28[0];
     v18 = a5;
     v32 = v13 | 0x200;
-    updated = MiUpdateImageSystemWideBitmaps((__int64)v28[0], a5, v15 + 72);
+    updated = MiUpdateImageSystemWideBitmaps((__int64)v28[0]);
     if ( updated >= 0 )
     {
       v19 = v15;

@@ -11,7 +11,7 @@
  *     MNGetpItemFromIndex
  */
 
-__int64 __fastcall MNEraseBackground(Gre::Base *a1, __int64 a2, int a3, unsigned int a4, int a5, LONG a6)
+__int64 __fastcall MNEraseBackground(Gre::Base *a1, __int64 a2, int a3, int a4, int a5, LONG a6)
 {
   int v10; // r14d
   int v11; // edi

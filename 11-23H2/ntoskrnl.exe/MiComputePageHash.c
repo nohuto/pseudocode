@@ -40,7 +40,7 @@ __int64 __fastcall MiComputePageHash(__int64 a1, __int64 a2, unsigned __int64 a3
   }
   while ( v8 != (_QWORD *)(v7 + 254) );
   v11 = v8[1] + v8[2] + v8[3] + *(_QWORD *)&v15[0];
-  MiUnmapPageInHyperSpaceWorker((unsigned __int64)v7, v16, 0LL);
+  MiUnmapPageInHyperSpaceWorker((unsigned __int64)v7, v16);
   v12 = v11 + HIDWORD(v11);
   if ( (unsigned int)(v11 + HIDWORD(v11)) < 3 )
   {

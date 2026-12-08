@@ -41,7 +41,7 @@ __int64 __fastcall PpmHeteroComputeMultiClassUnparkCount(
   unsigned int v28; // edi
   unsigned __int64 v29; // rcx
   __int64 v30; // r9
-  __int64 v31; // rcx
+  unsigned __int16 v31; // cx
   unsigned __int64 v32; // rax
   char v33; // [rsp+40h] [rbp-61h]
   unsigned int v34; // [rsp+50h] [rbp-51h] BYREF
@@ -177,27 +177,25 @@ __int64 __fastcall PpmHeteroComputeMultiClassUnparkCount(
         }
         *(_QWORD *)(a1 + 1192) = v29;
         v31 = (unsigned __int8)((*(_QWORD *)(v30 + 16) + (v29 >> 1)) / v29);
-        if ( (unsigned __int16)v31 >= *(_WORD *)v30 )
+        if ( v31 >= *(_WORD *)v30 )
         {
-          LOWORD(v31) = *(_WORD *)v30;
+          v31 = *(_WORD *)v30;
         }
         *(_WORD *)(v30 + 6) = v31;
-        if ( (_WORD)v31 )
+        if ( v31 )
         {
-          v31 = (unsigned __int16)v31;
           if ( !v7 )
           {
             v7 = 1LL;
           }
-          v32 = 100LL * *(_QWORD *)(*(_QWORD *)(v30 + 592) + 8LL * (unsigned __int16)v31) / v7;
+          v32 = 100LL * *(_QWORD *)(*(_QWORD *)(v30 + 592) + 8LL * v31) / v7;
         }
         else
         {
           LOBYTE(v32) = 0;
         }
         *(_BYTE *)(v30 + 636) = v32;
-        LOBYTE(v31) = v28;
-        PpmEventTraceMultiClassHeteroResponseUpdate(v31, (char *)v30, *(_QWORD *)(a1 + 1192));
+        PpmEventTraceMultiClassHeteroResponseUpdate(v28, (char *)v30, *(_QWORD *)(a1 + 1192));
         result = *(unsigned __int8 *)(a1 + 12);
         ++v28;
       }

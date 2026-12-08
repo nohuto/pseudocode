@@ -170,7 +170,7 @@ LABEL_32:
         if ( (v21 & 4) != 0 )
         {
           ExReleaseResourceLite(*(PERESOURCE *)(v17 + 152));
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
           goto LABEL_52;
         }
         if ( (v21 & 2) != 0 )
@@ -194,7 +194,7 @@ LABEL_32:
                 if ( !RegistrarSecurityDescriptor )
                 {
                   ExReleaseResourceLite(*(PERESOURCE *)(v17 + 152));
-                  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+                  KeLeaveCriticalRegionThread();
                   v13 = a1;
                   DatabaseNode = -1073741595;
                   goto LABEL_35;
@@ -245,7 +245,7 @@ LABEL_13:
               }
               DatabaseNode = RegRtlOpenKeyTransacted(*(_QWORD *)(v17 + 96), 0LL, 0, 0x2000000u, &Handle, v43);
               ExReleaseResourceLite(*(PERESOURCE *)(v17 + 152));
-              KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+              KeLeaveCriticalRegionThread();
               goto LABEL_17;
             }
             if ( a3 == 1 )
@@ -254,7 +254,7 @@ LABEL_13:
               if ( !RegistrarSecurityDescriptor )
               {
                 ExReleaseResourceLite(*(PERESOURCE *)(v17 + 152));
-                KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+                KeLeaveCriticalRegionThread();
                 DatabaseNode = -1073741595;
                 goto LABEL_35;
               }
@@ -281,7 +281,7 @@ LABEL_13:
         }
 LABEL_15:
         ExReleaseResourceLite(*(PERESOURCE *)(v17 + 152));
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         if ( RegistrarSecurityDescriptor )
         {
           ExFreePoolWithTag(RegistrarSecurityDescriptor, 0);
@@ -317,7 +317,7 @@ LABEL_17:
             DrvDbUnloadDatabaseNode((__int64)v13, v17);
           }
           ExReleaseResourceLite(*(PERESOURCE *)(v17 + 152));
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
           Handle = 0LL;
           if ( DatabaseNode != -1073741772 )
           {
@@ -415,7 +415,7 @@ LABEL_35:
       DrvDbUnloadDatabaseNode((__int64)v13, (__int64)v32);
     }
     ExReleaseResourceLite((PERESOURCE)v32[9].Buffer);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   return (unsigned int)DatabaseNode;
 }

@@ -58,8 +58,7 @@ LABEL_8:
       }
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IImmersiveLayoutChanges,IApplicationFrameEventHandler,Windows::Internal::GamingOverlay::IGamingOverlayExperienceManager,Windows::Internal::GamingOverlay::IGameBarWindowManager,Windows::Internal::GamingOverlay::IGameBarGameLauncher,Windows::Internal::GamingOverlay::IGameBarProtocolForResultsLauncher,IImmersiveWindowMessageNotification,Microsoft::WRL::FtmBase>::CanCastTo(
                     (__int64)(a1 + 1),
-                    v9,
-                    (__int64)&v19);
+                    v9);
     }
     a1 = v19;
     if ( (CanCastTo & 0x80000000) != 0 )

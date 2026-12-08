@@ -26,13 +26,12 @@ void __fastcall Utils::ProtocolLauncher::LaunchAppWithProgIdAndUriWithOpenWithSu
         TraceLoggingCorrelationVector **a3)
 {
   _QWORD *v6; // rbx
-  __int64 v7; // rdx
-  const char *v8; // r9
-  char *v9; // rax
-  HINSTANCE v10; // [rsp+30h] [rbp-D0h] BYREF
-  _QWORD *v11; // [rsp+38h] [rbp-C8h] BYREF
+  const char *v7; // r9
+  char *v8; // rax
+  HINSTANCE v9; // [rsp+30h] [rbp-D0h] BYREF
+  _QWORD *v10; // [rsp+38h] [rbp-C8h] BYREF
   SHELLEXECUTEINFOW pExecInfo; // [rsp+40h] [rbp-C0h] BYREF
-  char v13[129]; // [rsp+B0h] [rbp-50h] BYREF
+  char v12[129]; // [rsp+B0h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+178h] [rbp+78h]
 
   if ( CompareStringOrdinal(a1, -1, L"Undecided", -1, 1) == 2 )
@@ -44,16 +43,14 @@ void __fastcall Utils::ProtocolLauncher::LaunchAppWithProgIdAndUriWithOpenWithSu
       (const char *)0x80070483LL);
   }
   v6 = operator new(40LL);
-  winrt::impl::producers_base__anonymous_namespace_::ShellExecuteSite_std::tuple_IServiceProvider_ICreatingProcess___::producers_base__anonymous_namespace_::ShellExecuteSite_std::tuple_IServiceProvider_ICreatingProcess___(
-    v6,
-    v7);
+  winrt::impl::producers_base__anonymous_namespace_::ShellExecuteSite_std::tuple_IServiceProvider_ICreatingProcess___::producers_base__anonymous_namespace_::ShellExecuteSite_std::tuple_IServiceProvider_ICreatingProcess___(v6);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   std::atomic<unsigned __int64>::atomic<unsigned __int64>(v6 + 3, 1LL);
   *((_DWORD *)v6 + 8) = 128;
   *v6 = off_18079DF60;
   v6[1] = off_18079DF40;
   v6[2] = off_18079DF00;
-  v11 = v6;
+  v10 = v6;
   pExecInfo.cbSize = 112;
   memset_0(&pExecInfo.fMask, 0, 0x6CuLL);
   pExecInfo.nShow = 0;
@@ -61,12 +58,12 @@ void __fastcall Utils::ProtocolLauncher::LaunchAppWithProgIdAndUriWithOpenWithSu
   pExecInfo.lpClass = a1;
   pExecInfo.lpFile = a2;
   winrt::impl::as_IServiceProvider__anonymous_namespace_::ShellExecuteSite_0_(
-    &v10,
+    &v9,
     (__int64 (__fastcall ***)(_QWORD, __int64 *, __int64 *))v6);
-  pExecInfo.hInstApp = v10;
-  if ( v10 )
+  pExecInfo.hInstApp = v9;
+  if ( v9 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v10);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v9);
   }
   if ( !ShellExecuteExW(&pExecInfo) )
   {
@@ -74,11 +71,11 @@ void __fastcall Utils::ProtocolLauncher::LaunchAppWithProgIdAndUriWithOpenWithSu
       retaddr,
       (void *)0xF1,
       (__int64)"pcshell\\twinui\\meetandchatmanager\\lib\\utils.cpp",
-      v8);
+      v7);
   }
-  CorrelationVector::Extend(a3, (void **)&v10);
-  v9 = CorrelationVector::ToString(a3, (char (*)[129])v13);
-  MeetAndChatTelemetry::AppLaunched((const wchar_t *)v9);
-  std::unique_ptr<TraceLoggingCorrelationVector>::~unique_ptr<TraceLoggingCorrelationVector>((void **)&v10);
-  winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v11);
+  CorrelationVector::Extend(a3, (void **)&v9);
+  v8 = CorrelationVector::ToString(a3, (char (*)[129])v12);
+  MeetAndChatTelemetry::AppLaunched((const wchar_t *)v8);
+  std::unique_ptr<TraceLoggingCorrelationVector>::~unique_ptr<TraceLoggingCorrelationVector>((void **)&v9);
+  winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v10);
 }

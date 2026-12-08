@@ -28,7 +28,7 @@ __int64 __fastcall xxxPaintMenuBar(__int64 a1, Gre::Base *a2, int a3, int a4, un
   __int64 v17; // r8
   __int64 v18; // rcx
   __int64 *v19; // r8
-  int v20; // eax
+  __int64 v20; // rcx
   __int64 v21; // r9
   __int64 v22; // rdx
   __int64 v23; // rsi
@@ -88,13 +88,13 @@ __int64 __fastcall xxxPaintMenuBar(__int64 a1, Gre::Base *a2, int a3, int a4, un
     ThreadUnlock1(v18, v16, v17);
     if ( v29 )
     {
-      v20 = MNIsUAHMenu((__int64)v29);
+      v20 = (__int64)v29;
     }
     else
     {
-      v20 = MNIsUAHMenu(*v28[0]);
+      v20 = *v28[0];
     }
-    if ( v20 )
+    if ( (unsigned int)MNIsUAHMenu(v20) )
     {
       if ( !v21 )
       {

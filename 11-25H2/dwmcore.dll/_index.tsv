@@ -219,7 +219,7 @@ IsSuperWetInkCompatibleVailContainer	0xA698	.text	IsSuperWetInkCompatibleVailCon
 ?TryLookupDataForSource@CSuperWetInkManager@@AEAAPEAUSuperWetStroke@1@PEAVCSuperWetSource@@@Z	0xAEA4	.text	CSuperWetInkManager.TryLookupDataForSource.c	64f7c662a49f232e
 ?GetMonitorTarget@CDrawingContext@@QEBAPEAVIMonitorTarget@@XZ	0xAEC8	.text	CDrawingContext.GetMonitorTarget.c	8226b8bdea4151cb
 ?GetPerFrameDataId@CSynchronousSuperWetInk@@AEBAIXZ	0xAEE0	.text	CSynchronousSuperWetInk.GetPerFrameDataId.c	5e958efbcc685433
-?PullNewPerFrameData@CSynchronousSuperWetInk@@AEAAXIPEA_N@Z	0xAF48	.text	CSynchronousSuperWetInk.PullNewPerFrameData.c	df6cce23bd2aec09
+?PullNewPerFrameData@CSynchronousSuperWetInk@@AEAAXIPEA_N@Z	0xAF48	.text	CSynchronousSuperWetInk.PullNewPerFrameData.c	86132094af93ccef
 TryFillRenderState	0xB250	.text	TryFillRenderState.c	66a8faba10eea763
 ?TransformGeometry@CTransformedGeometryHelper@@SAJPEBVCMILMatrix@@PEAUID2D1Geometry@@PEAPEAU3@@Z	0xB420	.text	CTransformedGeometryHelper.TransformGeometry.c	a8214edcd0f84757
 ?GetD2DGeometry@CTransformedGeometryHelper@@AEAAJPEBUID2D1Geometry@@PEAPEAU2@@Z	0xB578	.text	CTransformedGeometryHelper.GetD2DGeometry.c	ae265704e01c2e2d
@@ -1821,7 +1821,7 @@ McTemplateU0t_EventWriteTransfer	0xD4C1C	.text	McTemplateU0t_EventWriteTransfer.
 ?Multiply@CMILMatrix@@SAXAEBV1@0PEAV1@@Z	0xDF410	.text	CMILMatrix.Multiply_d1b2785a30cadb33.c	1c616ee0ad5c3942
 ??$IsPure2DUniformZ@$00@CMILMatrix@@AEBA_NXZ	0xE1EB0	.text	CMILMatrix.IsPure2DUniformZ_1_.c	31ed4efc8f109faf
 ?ConvertInnerToOuterBounds@CVisual@@IEAAJPEBVCVisualTree@@PEAV1@_N@Z	0xE20F0	.text	CVisual.ConvertInnerToOuterBounds.c	1c70ed917a97c11c
-?GetRealization@CComponentTransform3D@@UEAAXPEBUD2D_SIZE_F@@PEAVCMILMatrix@@@Z	0xE44F0	.text	CComponentTransform3D.GetRealization.c	5f461fd8de9d0eb4
+?GetRealization@CComponentTransform3D@@UEAAXPEBUD2D_SIZE_F@@PEAVCMILMatrix@@@Z	0xE44F0	.text	CComponentTransform3D.GetRealization.c	becccc5bb66e9235
 ?GetMatrix@CTransform3D@@QEAAAEBVCMILMatrix@@PEBUD2D_SIZE_F@@@Z	0xE5140	.text	CTransform3D.GetMatrix.c	0351fc11af354cbe
 ?GetRootTransform@CVisual@@QEBA_NPEAVCMILMatrix@@_N1@Z	0xE5220	.text	CVisual.GetRootTransform.c	eea7c2ed7ce45ea8
 ??$IsTranslate@$00@CMILMatrix@@AEBA_NXZ	0xE6DB0	.text	CMILMatrix.IsTranslate_1_.c	229f8433dadf9bd6

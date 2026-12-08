@@ -14,7 +14,7 @@ __int64 __fastcall NtGdiAlphaBlend(
         int a5,
         __int64 a6,
         unsigned int a7,
-        unsigned int a8,
+        int a8,
         int a9,
         int a10,
         int a11)

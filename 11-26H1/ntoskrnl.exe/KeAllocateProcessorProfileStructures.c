@@ -29,13 +29,12 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
   unsigned __int64 v14; // rbp
   unsigned int v15; // edi
   __int64 v16; // rdx
-  struct _KPRCB *v17; // rcx
-  __int64 v18; // r8
-  _PROCESSOR_PROFILE_CONTROL_AREA *v19; // rax
-  __int64 v20; // rdx
+  __int64 v17; // r8
+  _PROCESSOR_PROFILE_CONTROL_AREA *v18; // rax
+  __int64 v19; // rdx
   unsigned __int64 i; // r8
-  __int64 v22; // rcx
-  __int64 v23; // rax
+  __int64 v21; // rcx
+  __int64 v22; // rax
 
   v5 = a1;
   CurrentIrql = KeGetCurrentIrql();
@@ -91,23 +90,22 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v17 = KeGetCurrentPrcb();
-    if ( KiIsIntelPebsSupported((__int64)v17, v16, (__int64)v17) )
+    if ( KiIsIntelPebsSupported((__int64)KeGetCurrentPrcb(), v16) )
     {
-      v19 = *(_PROCESSOR_PROFILE_CONTROL_AREA **)(v18 + 36696);
-      if ( v19 )
+      v18 = *(_PROCESSOR_PROFILE_CONTROL_AREA **)(v17 + 36696);
+      if ( v18 )
       {
-        *a3 = v19;
+        *a3 = v18;
         v15 = -1073741302;
       }
       else
       {
-        v20 = 0LL;
-        for ( i = a2 * v5 + v14; (unsigned int)v20 < (unsigned int)v5; *(_QWORD *)(i + v23 + 32) = v14 + v22 )
+        v19 = 0LL;
+        for ( i = a2 * v5 + v14; (unsigned int)v19 < (unsigned int)v5; *(_QWORD *)(i + v22 + 32) = v14 + v21 )
         {
-          v22 = a2 * (unsigned int)v20;
-          v23 = 160 * v20;
-          v20 = (unsigned int)(v20 + 1);
+          v21 = a2 * (unsigned int)v19;
+          v22 = 160 * v19;
+          v19 = (unsigned int)(v19 + 1);
         }
         v14 = 0LL;
         *a3 = (_PROCESSOR_PROFILE_CONTROL_AREA *)i;

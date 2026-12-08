@@ -23,7 +23,7 @@ __int64 __fastcall TcglibGetBandMetadata(
   __int64 v10; // r9
   int BandMetadata; // eax
 
-  v9 = TcglibpCheckContext((__int64)a1, (__int64)a2, a3, (unsigned int)a3);
+  v9 = TcglibpCheckContext((__int64)a1, (__int64)a2);
   if ( v9 >= 0 )
   {
     if ( _InterlockedCompareExchange((volatile signed __int32 *)(v8 + 28), 1, 0) == 1 )

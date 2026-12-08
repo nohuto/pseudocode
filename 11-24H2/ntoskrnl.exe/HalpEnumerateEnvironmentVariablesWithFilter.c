@@ -14,7 +14,7 @@
 
 __int64 __fastcall HalpEnumerateEnvironmentVariablesWithFilter(
         int a1,
-        bool (__fastcall *a2)(_QWORD *, wint_t *, __int64),
+        bool (__fastcall *a2)(_QWORD *a1, wint_t *a2),
         unsigned __int64 a3,
         _DWORD *a4)
 {
@@ -45,7 +45,7 @@ __int64 __fastcall HalpEnumerateEnvironmentVariablesWithFilter(
   int v29; // [rsp+4Ch] [rbp-B4h]
   unsigned int v30; // [rsp+50h] [rbp-B0h]
   _GROUP_AFFINITY Affinity; // [rsp+58h] [rbp-A8h] BYREF
-  bool (__fastcall *v32)(_QWORD *, wint_t *, __int64); // [rsp+68h] [rbp-98h]
+  bool (__fastcall *v32)(_QWORD *, wint_t *); // [rsp+68h] [rbp-98h]
   unsigned __int64 v33; // [rsp+70h] [rbp-90h]
   _DWORD *v34; // [rsp+78h] [rbp-88h]
   __int128 v35; // [rsp+80h] [rbp-80h] BYREF
@@ -111,7 +111,7 @@ __int64 __fastcall HalpEnumerateEnvironmentVariablesWithFilter(
     }
     if ( v32 )
     {
-      v12 = v32 == ExpIsBootEntry ? ExpIsBootEntry(&v35, Src, 0LL) : guard_dispatch_icall_no_overrides(&v35);
+      v12 = v32 == ExpIsBootEntry ? ExpIsBootEntry(&v35, Src) : guard_dispatch_icall_no_overrides(&v35);
       if ( !v12 )
       {
         continue;

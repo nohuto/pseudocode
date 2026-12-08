@@ -18,139 +18,136 @@
 
 __int64 __fastcall ExGetWakeTimerList(_QWORD *a1, _DWORD *a2)
 {
-  struct _KTHREAD *CurrentThread; // rsi
-  _DWORD *v3; // r14
-  _QWORD *v4; // r12
-  SIZE_T v5; // rbp
-  void *v6; // r15
-  __int64 *v7; // rax
-  __int64 *v8; // rdi
+  _DWORD *v2; // r14
+  _QWORD *v3; // r12
+  SIZE_T v4; // rbp
+  void *v5; // r15
+  __int64 *v6; // rax
+  __int64 *v7; // rdi
   __int64 *i; // rdi
-  __int64 v10; // rcx
-  int v11; // edi
+  __int64 v9; // rcx
+  int v10; // edi
   char *Pool2; // rax
-  __int64 *v13; // r12
-  unsigned __int64 v14; // rsi
-  char *v15; // r14
-  unsigned __int64 v16; // r13
-  KIRQL v17; // al
-  int v18; // edx
+  __int64 *v12; // r12
+  unsigned __int64 v13; // rsi
+  char *v14; // r14
+  unsigned __int64 v15; // r13
+  KIRQL v16; // al
+  int v17; // edx
   __int64 TimerDueTime; // rax
-  __int64 v20; // rcx
-  char *v21; // r14
-  unsigned __int64 v23; // [rsp+20h] [rbp-68h] BYREF
-  struct _KTHREAD *v24; // [rsp+28h] [rbp-60h]
-  __int64 v25; // [rsp+30h] [rbp-58h]
-  __int64 v26; // [rsp+38h] [rbp-50h]
+  __int64 v19; // rcx
+  char *v20; // r14
+  unsigned __int64 v22; // [rsp+20h] [rbp-68h] BYREF
+  struct _KTHREAD *CurrentThread; // [rsp+28h] [rbp-60h]
+  __int64 v24; // [rsp+30h] [rbp-58h]
+  __int64 v25; // [rsp+38h] [rbp-50h]
   KIRQL NewIrql; // [rsp+A0h] [rbp+18h]
-  int v30; // [rsp+A8h] [rbp+20h]
+  int v29; // [rsp+A8h] [rbp+20h]
 
+  v2 = a2;
+  v3 = a1;
   CurrentThread = KeGetCurrentThread();
-  v3 = a2;
-  v4 = a1;
-  v24 = CurrentThread;
   --CurrentThread->KernelApcDisable;
+  v4 = 0LL;
   v5 = 0LL;
-  v6 = 0LL;
-  v7 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL, 0LL);
-  v8 = v7;
+  v6 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL);
+  v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpWakeTimerLock, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(&ExpWakeTimerLock, (char *)v7, (__int64)&ExpWakeTimerLock);
+    ExfAcquirePushLockExclusiveEx(&ExpWakeTimerLock, (char *)v6, (__int64)&ExpWakeTimerLock);
   }
-  if ( v8 )
+  if ( v7 )
   {
-    *((_BYTE *)v8 + 10) = 1;
+    *((_BYTE *)v7 + 10) = 1;
   }
   for ( i = (__int64 *)ExpWakeTimerList; i != &ExpWakeTimerList; i = (__int64 *)*i )
   {
-    v10 = *(i - 1);
-    if ( v10 )
+    v9 = *(i - 1);
+    if ( v9 )
     {
-      v23 = 0LL;
-      PoStoreDiagnosticContext(v10, 0LL, &v23);
-      v5 = (v23 + 31 + v5) & 0xFFFFFFFFFFFFFFF8uLL;
-      if ( v5 > 0xFFFFFFFF )
+      v22 = 0LL;
+      PoStoreDiagnosticContext(v9, 0LL, &v22);
+      v4 = (v22 + 31 + v4) & 0xFFFFFFFFFFFFFFF8uLL;
+      if ( v4 > 0xFFFFFFFF )
       {
-        v11 = -1073741789;
+        v10 = -1073741789;
         goto LABEL_30;
       }
     }
   }
-  if ( !v5 )
+  if ( !v4 )
   {
-    v5 = 64LL;
+    v4 = 64LL;
   }
-  Pool2 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v5, 'sLkW');
-  v6 = Pool2;
+  Pool2 = (char *)ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v4, 'sLkW');
+  v5 = Pool2;
   if ( Pool2 )
   {
-    v13 = (__int64 *)ExpWakeTimerList;
-    v11 = 0;
-    v14 = 0LL;
-    v15 = Pool2;
-    v23 = 0LL;
-    v16 = v5;
-    while ( v13 != &ExpWakeTimerList )
+    v12 = (__int64 *)ExpWakeTimerList;
+    v10 = 0;
+    v13 = 0LL;
+    v14 = Pool2;
+    v22 = 0LL;
+    v15 = v4;
+    while ( v12 != &ExpWakeTimerList )
     {
-      if ( v16 < 0x40 )
+      if ( v15 < 0x40 )
       {
         goto LABEL_26;
       }
-      v17 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v13 - 25);
-      v18 = *((_DWORD *)v13 - 6);
-      NewIrql = v17;
-      v26 = *(v13 - 1);
-      v30 = v18;
-      if ( v26 )
+      v16 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v12 - 25);
+      v17 = *((_DWORD *)v12 - 6);
+      NewIrql = v16;
+      v25 = *(v12 - 1);
+      v29 = v17;
+      if ( v25 )
       {
-        TimerDueTime = KeQueryTimerDueTime((__int64)(v13 - 33));
+        TimerDueTime = KeQueryTimerDueTime((__int64)(v12 - 33));
       }
       else
       {
         TimerDueTime = 0LL;
       }
-      v25 = TimerDueTime;
-      KeReleaseSpinLock((PKSPIN_LOCK)v13 - 25, NewIrql);
-      if ( v25 )
+      v24 = TimerDueTime;
+      KeReleaseSpinLock((PKSPIN_LOCK)v12 - 25, NewIrql);
+      if ( v24 )
       {
-        v20 = v26;
-        *((_QWORD *)v15 + 1) = v25 - *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-        *((_DWORD *)v15 + 4) = v30;
-        v23 = v16 - 24;
-        v11 = PoStoreDiagnosticContext(v20, (unsigned __int64 *)v15 + 3, &v23);
-        if ( v11 < 0 )
+        v19 = v25;
+        *((_QWORD *)v14 + 1) = v24 - *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+        *((_DWORD *)v14 + 4) = v29;
+        v22 = v15 - 24;
+        v10 = PoStoreDiagnosticContext(v19, (unsigned __int64 *)v14 + 3, &v22);
+        if ( v10 < 0 )
         {
           goto LABEL_29;
         }
-        v14 = (v23 + 31) & 0xFFFFFFFFFFFFFFF8uLL;
-        v23 = v14;
-        if ( v16 < v14 )
+        v13 = (v22 + 31) & 0xFFFFFFFFFFFFFFF8uLL;
+        v22 = v13;
+        if ( v15 < v13 )
         {
 LABEL_26:
-          v11 = -1073741789;
+          v10 = -1073741789;
           goto LABEL_29;
         }
-        v16 -= v14;
-        *(_QWORD *)v15 = v14;
-        v15 += v14;
+        v15 -= v13;
+        *(_QWORD *)v14 = v13;
+        v14 += v13;
       }
-      v13 = (__int64 *)*v13;
+      v12 = (__int64 *)*v12;
     }
-    v21 = &v15[-v14];
-    *(_QWORD *)v21 = 0LL;
-    if ( !v14 )
+    v20 = &v14[-v13];
+    *(_QWORD *)v20 = 0LL;
+    if ( !v13 )
     {
-      *((_QWORD *)v21 + 1) = 0LL;
+      *((_QWORD *)v20 + 1) = 0LL;
     }
 LABEL_29:
-    CurrentThread = v24;
-    v3 = a2;
-    v4 = a1;
+    v2 = a2;
+    v3 = a1;
   }
   else
   {
-    v11 = -1073741670;
+    v10 = -1073741670;
   }
 LABEL_30:
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&ExpWakeTimerLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -158,15 +155,15 @@ LABEL_30:
     ExfTryToWakePushLock((volatile signed __int64 *)&ExpWakeTimerLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpWakeTimerLock);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
-  if ( v11 >= 0 )
+  KeLeaveCriticalRegionThread();
+  if ( v10 >= 0 )
   {
-    *v4 = v6;
     *v3 = v5;
+    *v2 = v4;
   }
-  else if ( v6 )
+  else if ( v5 )
   {
-    ExFreePoolWithTag(v6, 'sLkW');
+    ExFreePoolWithTag(v5, 'sLkW');
   }
-  return (unsigned int)v11;
+  return (unsigned int)v10;
 }

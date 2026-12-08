@@ -43,7 +43,7 @@ void __fastcall ExpWnfDeleteSubscription(_EX_RUNDOWN_REF *P, PEPROCESS a2)
   v4 = 1;
   if ( v2 )
   {
-    v5 = KeAbPreAcquire(v2 + 80, 0LL, 0LL);
+    v5 = KeAbPreAcquire(v2 + 80, 0LL);
     v6 = v5;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 80), 0LL) )
     {
@@ -60,7 +60,7 @@ void __fastcall ExpWnfDeleteSubscription(_EX_RUNDOWN_REF *P, PEPROCESS a2)
     Count = P[6].Count;
     if ( Count )
     {
-      v8 = KeAbPreAcquire(Count + 112, 0LL, 0LL);
+      v8 = KeAbPreAcquire(Count + 112, 0LL);
       v9 = v8;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(Count + 112), 0LL) )
       {
@@ -97,7 +97,7 @@ LABEL_18:
     }
     *v14 = v13;
     v13[1] = (_EX_RUNDOWN_REF *)v14;
-    v15 = KeAbPreAcquire(v2 + 104, 0LL, 0LL);
+    v15 = KeAbPreAcquire(v2 + 104, 0LL);
     v16 = v15;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 104), 0LL) )
     {

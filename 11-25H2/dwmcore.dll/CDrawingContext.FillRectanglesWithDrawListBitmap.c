@@ -64,7 +64,7 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBitmap(
   __int64 v33; // rax
   __int64 (__fastcall *v34)(CSurfaceDrawListBrush *); // rax
   char v35; // al
-  __int64 v36; // rcx
+  int v36; // ecx
   _QWORD *v37; // rax
   CSurfaceDrawListBrush *v38; // rcx
   CDrawListPrimitive0 *(__fastcall *v39)(CDrawListPrimitive0 *, char); // rax
@@ -281,13 +281,13 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBitmap(
   v34 = *(__int64 (__fastcall **)(CSurfaceDrawListBrush *))(v33 + 24);
   v70 = 0;
   v35 = v34(v26);
-  v36 = *(unsigned int *)&v76[4];
+  v36 = *(_DWORD *)&v76[4];
   if ( v35 )
   {
-    v36 = 128LL;
+    v36 = 128;
   }
   *(_DWORD *)&v76[4] = v36;
-  v37 = CThreadLocalObjectCache<CMultiPrimitiveDrawListBrush,CMultiPrimitiveDrawListBrush>::Alloc(v36, 128LL);
+  v37 = CThreadLocalObjectCache<CMultiPrimitiveDrawListBrush,CMultiPrimitiveDrawListBrush>::Alloc();
   if ( v37 )
   {
     v37[1] = 1065353216LL;

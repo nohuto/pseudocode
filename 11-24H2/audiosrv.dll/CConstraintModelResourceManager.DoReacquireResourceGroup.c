@@ -174,7 +174,7 @@ __int64 __fastcall CConstraintModelResourceManager::DoReacquireResourceGroup(
       CConstraintModelResourceManager::RevokeEndpointResourcesInGroup(
         (_RTL_CRITICAL_SECTION *)this,
         (struct EndpointInfo *)&v26,
-        1LL);
+        1);
     }
     else
     {

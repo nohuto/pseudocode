@@ -8,7 +8,7 @@
  *     _PostMessage
  */
 
-char __fastcall xxxReportWindowHotKey(__int64 a1, unsigned __int64 a2, __int64 a3)
+char __fastcall xxxReportWindowHotKey(__int64 a1, __int64 *a2, __int64 a3)
 {
   char v3; // si
   char v4; // di
@@ -42,7 +42,7 @@ char __fastcall xxxReportWindowHotKey(__int64 a1, unsigned __int64 a2, __int64 a
              *(_QWORD *)(v13 - 8),
              v3);
   }
-  PostMessage(a2, 274LL, 0xF130uLL, 0LL);
+  PostMessage((struct tagWND *)a2, 0x112u, 0xF130uLL, 0LL);
   LOBYTE(v15) = v4;
-  return CInputGlobals::SetPtiLastWoken(gpInputGlobals, *(_QWORD *)(a2 + 16), v15);
+  return CInputGlobals::SetPtiLastWoken(gpInputGlobals, a2[2], v15);
 }

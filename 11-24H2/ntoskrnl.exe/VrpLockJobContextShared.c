@@ -17,7 +17,7 @@ signed __int64 __fastcall VrpLockJobContextShared(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   v2 = (volatile signed __int64 *)(a1 + 16);
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire(a1 + 16, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 16, 0LL);
   result = _InterlockedCompareExchange64(v2, 17LL, 0LL);
   if ( result )
   {

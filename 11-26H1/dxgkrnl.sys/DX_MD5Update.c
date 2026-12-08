@@ -53,7 +53,7 @@ void __fastcall DX_MD5Update(struct MD5_CTX *a1, char *a2, unsigned int a3)
           v10 = (unsigned int)(v10 + 4);
           v15[i] = v12 | ((*((unsigned __int8 *)a1 + v13 + 24) | v14) << 8);
         }
-        TransformMD5((int *)a1 + 2, v15, v10);
+        TransformMD5((int *)a1 + 2, v15);
         v8 = 0;
       }
       else

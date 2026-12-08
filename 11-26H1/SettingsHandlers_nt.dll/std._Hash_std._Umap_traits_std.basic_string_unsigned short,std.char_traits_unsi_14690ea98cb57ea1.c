@@ -33,10 +33,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_
   __int64 v18; // [rsp+80h] [rbp+30h] BYREF
   __int64 v19; // [rsp+90h] [rbp+40h] BYREF
 
-  v8 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(
-                                  a3,
-                                  a2,
-                                  2LL * *(_QWORD *)(a3 + 16));
+  v8 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
   appended = std::_Fnv1a_append_bytes(v9, v8, v10);
   std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Find_last<std::wstring>(
     a1,

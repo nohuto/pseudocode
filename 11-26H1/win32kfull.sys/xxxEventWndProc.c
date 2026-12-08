@@ -19,9 +19,7 @@ __int64 __fastcall xxxEventWndProc(__int64 a1, int a2, int a3, __int64 a4)
   __int64 v8; // rax
   __int64 *v9; // rcx
   __int64 v10; // rax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int16 v14; // dx
+  __int16 v12; // dx
 
   if ( *(struct tagTHREADINFO **)(a1 + 16) != PtiCurrent() )
   {
@@ -48,23 +46,23 @@ __int64 __fastcall xxxEventWndProc(__int64 a1, int a2, int a3, __int64 a4)
   }
   if ( a2 == 2 )
   {
-    xxxChangeMonitorFlags(v10, 0LL, v11, v12);
+    xxxChangeMonitorFlags(v10, 0LL);
     return 0LL;
   }
   if ( a2 != 60 )
   {
     return xxxDefWindowProc(a1, a2, a3, a4);
   }
-  v14 = *(_WORD *)(a4 + 4);
+  v12 = *(_WORD *)(a4 + 4);
   if ( (*(_DWORD *)(v10 + 40) & *(_DWORD *)a4) != 0 )
   {
-    if ( !v14 )
+    if ( !v12 )
     {
       return 0LL;
     }
     goto LABEL_15;
   }
-  if ( !v14 )
+  if ( !v12 )
   {
 LABEL_15:
     ClientEventCallback(*(_QWORD *)(v10 + 56), a4);

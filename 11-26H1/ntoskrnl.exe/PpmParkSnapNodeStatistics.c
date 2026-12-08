@@ -80,8 +80,7 @@ void PpmParkSnapNodeStatistics()
         {
           PpmIdleSnapConcurrency(
             *(_QWORD *)(624LL * j + *(_QWORD *)(v2 + v1 + 1256) + 552),
-            624LL * j + *(_QWORD *)(v2 + v1 + 1256) + 560LL,
-            624LL * j);
+            624LL * j + *(_QWORD *)(v2 + v1 + 1256) + 560LL);
         }
       }
     }

@@ -26,17 +26,16 @@ void __fastcall CursorApiRouter::SetPointerShape(
   int v9; // eax
   int v10; // ecx
   unsigned int v11; // eax
-  __int64 v12; // r9
-  unsigned int v13; // [rsp+30h] [rbp-18h] BYREF
-  int v14; // [rsp+34h] [rbp-14h]
-  int v15; // [rsp+38h] [rbp-10h]
+  unsigned int v12; // [rsp+30h] [rbp-18h] BYREF
+  int v13; // [rsp+34h] [rbp-14h]
+  int v14; // [rsp+38h] [rbp-10h]
 
   if ( (unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
   {
     InputTraceLogging::Cursor::Api::SetPointerShape(a2, a3, a4);
+    v12 = 0;
     v13 = 0;
     v14 = 0;
-    v15 = 0;
     W32AcquirePushLockExclusiveEx((PULONG_PTR)this + 6, 0);
     *(_DWORD *)this = a3;
     *((_BYTE *)this + 17) = a2 == 0LL;
@@ -57,15 +56,15 @@ void __fastcall CursorApiRouter::SetPointerShape(
     }
     *((_DWORD *)this + 1) = v10;
     *((_DWORD *)this + 2) = a4;
-    CursorApiRouter::UpdateRoutingState(this, (struct CursorApiRouter::RoutingStateChange *)&v13);
+    CursorApiRouter::UpdateRoutingState(this, (struct CursorApiRouter::RoutingStateChange *)&v12);
     W32ReleasePushLockExclusiveEx((CursorApiRouter *)((char *)this + 48), 0);
-    CursorApiRouter::ApplyRoutingStateChange((__int64)this, &v13, 0LL, v12);
-    if ( v14 == 1 )
+    CursorApiRouter::ApplyRoutingStateChange((__int64)this, &v12, 0);
+    if ( v13 == 1 )
     {
       CursorApiRouter::DwmSetPointer(this, a2);
       CursorApiRouter::UpdateDwmCursorDesktopVisibility(this, 0);
     }
-    else if ( v14 == 2 )
+    else if ( v13 == 2 )
     {
       GreSetPointer(a2, a3, a4, a5);
     }

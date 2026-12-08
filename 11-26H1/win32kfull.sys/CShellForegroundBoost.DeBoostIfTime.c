@@ -14,11 +14,10 @@ void __fastcall CShellForegroundBoost::DeBoostIfTime(PULONG_PTR PushLock, signed
   __int64 v5; // r8
   __int64 v6; // r9
   signed __int64 v7; // rax
-  ULONG v8; // ecx
+  __int64 v8; // rcx
   signed __int64 ProcessInfo; // rbp
-  __int64 v10; // r8
-  char v11; // si
-  char v12; // r14
+  char v10; // si
+  char v11; // r14
   __int64 UserSessionState; // rax
 
   W32AcquirePushLockExclusiveEx(PushLock, 0);
@@ -28,23 +27,23 @@ void __fastcall CShellForegroundBoost::DeBoostIfTime(PULONG_PTR PushLock, signed
     ProcessInfo = CProcessAsPid::GetProcessInfo((CProcessAsPid *)(PushLock + 1), v4, v5, v6);
     if ( ProcessInfo )
     {
-      v11 = 0;
+      v10 = 0;
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
       {
         v8 = WPP_GLOBAL_Control->Flags[0];
         if ( (v8 & 2) != 0 && WPP_GLOBAL_Control->Level >= 4u )
         {
-          v11 = 1;
+          v10 = 1;
         }
       }
-      v12 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v11 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState(v8, (_DWORD)WPP_GLOBAL_Control, v10);
+        UserSessionState = W32GetUserSessionState(v8, WPP_GLOBAL_Control);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
+          v10,
           v11,
-          v12,
           *(void **)(UserSessionState + 70528),
           4u,
           2u,

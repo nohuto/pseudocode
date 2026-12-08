@@ -33,14 +33,13 @@ __int64 __fastcall RtlpHashStringToAtom(
   __int64 v18; // rdi
   _QWORD *LowBox; // rax
   struct _KTHREAD *CurrentThread; // rax
-  unsigned int v21; // r14d
-  __int64 v22; // rdi
-  __int64 *v23; // rbx
-  __int64 v24; // r8
+  __int64 v21; // rdi
+  __int64 *v22; // rbx
+  __int64 v23; // r8
   unsigned __int64 HandlePointer; // rax
-  __int64 v26; // rcx
-  volatile __int64 *v27; // rcx
-  signed __int32 v29[18]; // [rsp+0h] [rbp-48h] BYREF
+  __int64 v25; // rcx
+  volatile __int64 *v26; // rcx
+  signed __int32 v28[18]; // [rsp+0h] [rbp-48h] BYREF
 
   j = 0LL;
   if ( ((unsigned __int64)a2 & 0xFFFFFFFFFFFF0000uLL) != 0 )
@@ -101,45 +100,47 @@ __int64 __fastcall RtlpHashStringToAtom(
     if ( (unsigned __int16)a2 >= 0xC000u )
     {
       CurrentThread = KeGetCurrentThread();
-      v21 = 4 * ((unsigned __int16)a2 & 0x3FFF);
       --CurrentThread->KernelApcDisable;
-      v22 = *(_QWORD *)(a1 + 16);
-      if ( (v21 & 0x3FC) != 0 && (v23 = (__int64 *)ExpLookupHandleTableEntry(*(unsigned int **)(a1 + 16), v21)) != 0LL )
+      v21 = *(_QWORD *)(a1 + 16);
+      if ( ((4 * ((unsigned __int16)a2 & 0x3FFF)) & 0x3FC) != 0
+        && (v22 = (__int64 *)ExpLookupHandleTableEntry(
+                               *(unsigned int **)(a1 + 16),
+                               4 * ((unsigned __int16)a2 & 0x3FFFu))) != 0LL )
       {
         do
         {
           while ( 1 )
           {
-            _m_prefetchw(v23);
-            v24 = *v23;
-            if ( (*v23 & 1) != 0 )
+            _m_prefetchw(v22);
+            v23 = *v22;
+            if ( (*v22 & 1) != 0 )
             {
               break;
             }
-            if ( !v24 )
+            if ( !v23 )
             {
               goto LABEL_37;
             }
-            ExpBlockOnLockedHandleEntry(v22, v23, v24);
+            ExpBlockOnLockedHandleEntry(v21, v22, v23);
           }
         }
-        while ( v24 != _InterlockedCompareExchange64(v23, v24 - 1, v24) );
-        HandlePointer = ExGetHandlePointer(v23);
-        v26 = *(_QWORD *)(a1 + 16);
+        while ( v23 != _InterlockedCompareExchange64(v22, v23 - 1, v23) );
+        HandlePointer = ExGetHandlePointer(v22);
+        v25 = *(_QWORD *)(a1 + 16);
         v18 = HandlePointer;
-        _InterlockedIncrement64(v23);
-        v27 = (volatile __int64 *)(v26 + 48);
-        _InterlockedOr(v29, 0);
-        if ( *v27 )
+        _InterlockedIncrement64(v22);
+        v26 = (volatile __int64 *)(v25 + 48);
+        _InterlockedOr(v28, 0);
+        if ( *v26 )
         {
-          ExfUnblockPushLock(v27, 0LL);
+          ExfUnblockPushLock(v26, 0LL);
         }
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
       }
       else
       {
 LABEL_37:
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         v18 = 0LL;
       }
     }

@@ -24,7 +24,7 @@ void __fastcall KiForwardTick(__int64 a1, unsigned int a2, int a3, char a4, stru
   unsigned __int16 i; // cx
   int *v12; // rdi
   unsigned __int16 *v13; // rcx
-  __int64 Count; // r8
+  unsigned __int16 Count; // r8
   struct _KAFFINITY_EX *v15; // r9
   unsigned __int16 j; // dx
   char v17; // r14
@@ -111,7 +111,7 @@ LABEL_25:
   v10 = 1;
 LABEL_15:
   Count = a5->Count;
-  if ( (unsigned __int16)Count >= KeActiveProcessors.Count )
+  if ( a5->Count >= KeActiveProcessors.Count )
   {
     v15 = a5;
     Count = KeActiveProcessors.Count;
@@ -122,7 +122,7 @@ LABEL_15:
   }
   for ( j = 0; ; ++j )
   {
-    if ( j >= (unsigned __int16)Count )
+    if ( j >= Count )
     {
       while ( j < v15->Count )
       {
@@ -141,7 +141,7 @@ LABEL_15:
   }
 LABEL_29:
   v12 = (int *)(a1 + 36);
-  KeRemoveProcessorAffinityEx(&a5->Count, *(_DWORD *)(a1 + 36), Count, v15, a2);
+  KeRemoveProcessorAffinityEx(&a5->Count, *(_DWORD *)(a1 + 36));
   if ( PoSkipTickMode && (unsigned int)RtlCountSetBitsAffinityEx(&a5->Count) > PoSkipTickMaxOpportunisticProcessors )
   {
     goto LABEL_7;

@@ -10,23 +10,20 @@
 
 __int64 __fastcall ValidateBufferAttributes(const struct CSM_BUFFER_ATTRIBUTES *a1)
 {
-  int v2; // eax
-  __int64 v3; // rdx
-  int v4; // r8d
+  int v2; // r8d
 
   v2 = ValidateDXGIAlphaMode(*(_DWORD *)a1);
-  v4 = v2;
   if ( v2 >= 0 )
   {
-    v4 = ValidateSizePreference(*((_DWORD *)a1 + 4), v3, (unsigned int)v2);
-    if ( v4 >= 0 && (*((_DWORD *)a1 + 34) & 0x10) != 0 )
+    v2 = ValidateSizePreference(*((_DWORD *)a1 + 4));
+    if ( v2 >= 0 && (*((_DWORD *)a1 + 34) & 0x10) != 0 )
     {
-      v4 = -1073741811;
+      v2 = -1073741811;
       if ( (unsigned int)(*((_DWORD *)a1 + 17) - 1) <= 3 )
       {
         return 0;
       }
     }
   }
-  return (unsigned int)v4;
+  return (unsigned int)v2;
 }

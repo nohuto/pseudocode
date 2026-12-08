@@ -21,6 +21,6 @@ __int64 __fastcall LpcRequestPort(__int64 a1, __m256i *a2)
   v6[0] = a1;
   v7 = 65538;
   LODWORD(a1) = AlpcpSendMessage((__int64)v6, a2, 0LL, 0);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return (unsigned int)a1;
 }

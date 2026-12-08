@@ -90,7 +90,7 @@ __int64 __fastcall RIMSuppressAllActiveContacts(struct RawInputManagerObject *a1
   if ( v9 )
   {
     RIMAbArbitratePointerDeviceFrame(a1, (__int64)v6, v13);
-    return RIMCompletePointerDeviceFrame(a1, (__int64)v6, 4u);
+    return RIMCompletePointerDeviceFrame(a1, (__int64)v6, 4);
   }
   return result;
 }

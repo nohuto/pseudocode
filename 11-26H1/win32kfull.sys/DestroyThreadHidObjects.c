@@ -26,36 +26,29 @@ char __fastcall DestroyThreadHidObjects(__int64 a1)
   struct tagPROCESS_HID_REQUEST *v11; // rsi
   struct tagPROCESS_HID_REQUEST *v12; // rcx
   __int64 v13; // rdx
-  int v14; // edx
-  __int64 v15; // r8
-  int v16; // edx
-  int v17; // ecx
-  __int64 v18; // r8
+  __int64 v14; // rdx
+  __int64 v15; // rdx
+  __int64 v16; // rcx
   __int64 UserSessionState; // rax
-  int v20; // edx
-  int v21; // ecx
-  __int64 v22; // r8
+  __int64 v18; // rdx
+  tagObjLock *v19; // rcx
+  __int64 v20; // rax
+  __int64 v21; // rdx
+  __int64 v22; // rcx
   __int64 v23; // rax
-  int v24; // edx
-  int v25; // ecx
-  __int64 v26; // r8
+  __int64 v24; // rdx
+  __int64 v25; // rdx
+  __int64 v26; // rcx
   __int64 v27; // rax
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  __int64 v30; // r9
-  int v31; // edx
-  int v32; // ecx
-  __int64 v33; // r8
-  __int64 v34; // rax
-  const struct tagPROCESSINFO *v35; // rcx
-  struct tagPROCESSINFO *v36; // rcx
-  struct tagPROCESS_HID_REQUEST *v37; // rax
-  struct tagPROCESS_HID_REQUEST *v38; // rcx
-  __int64 v39; // rdx
-  unsigned int v41; // [rsp+20h] [rbp-58h] BYREF
-  _BYTE v42[16]; // [rsp+28h] [rbp-50h] BYREF
-  tagObjLock *v43; // [rsp+38h] [rbp-40h]
-  char v44; // [rsp+48h] [rbp-30h]
+  const struct tagPROCESSINFO *v28; // rcx
+  struct tagPROCESSINFO *v29; // rcx
+  struct tagPROCESS_HID_REQUEST *v30; // rax
+  struct tagPROCESS_HID_REQUEST *v31; // rcx
+  __int64 v32; // rdx
+  unsigned int v34; // [rsp+20h] [rbp-58h] BYREF
+  _BYTE v35[16]; // [rsp+28h] [rbp-50h] BYREF
+  tagObjLock *v36; // [rsp+38h] [rbp-40h]
+  char v37; // [rsp+48h] [rbp-30h]
 
   v2 = *(_QWORD *)(*(_QWORD *)(a1 + 456) + 824LL);
   v3 = *(_QWORD *)(v2 + 72);
@@ -68,14 +61,13 @@ char __fastcall DestroyThreadHidObjects(__int64 a1)
       if ( (*(_DWORD *)(v2 + 100) & 0x40) != 0 )
       {
         DomainSharedRecursive<>::DomainExclusiveRecursive<>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>(
-          (__int64)v42,
-          v14,
-          v15);
-        UserSessionState = W32GetUserSessionState(v17, v16, v18);
+          (__int64)v35,
+          v14);
+        UserSessionState = W32GetUserSessionState(v16, v15);
         --*(_DWORD *)(UserSessionState + 17888);
-        if ( v44 && v43 )
+        if ( v37 && v36 )
         {
-          tagObjLock::UnLockExclusive(v43);
+          tagObjLock::UnLockExclusive(v36);
         }
         *(_DWORD *)(v2 + 100) &= ~0x40u;
       }
@@ -89,26 +81,25 @@ char __fastcall DestroyThreadHidObjects(__int64 a1)
     if ( (*(_DWORD *)(v2 + 100) & 4) != 0 )
     {
       DomainSharedRecursive<>::DomainExclusiveRecursive<>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>(
-        (__int64)v42,
-        v20,
-        v22);
-      v34 = W32GetUserSessionState(v32, v31, v33);
-      --*(_DWORD *)(v34 + 17892);
-      if ( v44 )
+        (__int64)v35,
+        v18);
+      v27 = W32GetUserSessionState(v26, v25);
+      --*(_DWORD *)(v27 + 17892);
+      if ( v37 )
       {
-        v21 = (int)v43;
-        if ( v43 )
+        v19 = v36;
+        if ( v36 )
         {
-          tagObjLock::UnLockExclusive(v43);
+          tagObjLock::UnLockExclusive(v36);
         }
       }
       *(_DWORD *)(v2 + 100) &= ~4u;
     }
-    v23 = W32GetUserSessionState(v21, v20, v22);
-    if ( ValidatePtiMouse(*(_QWORD *)(v23 + 20056)) == a1 )
+    v20 = W32GetUserSessionState(v19, v18);
+    if ( ValidatePtiMouse(*(_QWORD *)(v20 + 20056)) == a1 )
     {
-      v27 = W32GetUserSessionState(v25, v24, v26);
-      EditionUpdateRawMouseMode(*(_QWORD *)(v27 + 20056), v28, v29, v30);
+      v23 = W32GetUserSessionState(v22, v21);
+      EditionUpdateRawMouseMode(*(_QWORD *)(v23 + 20056), v24);
     }
   }
   *(_QWORD *)(v2 + 88) = 0LL;
@@ -116,15 +107,15 @@ char __fastcall DestroyThreadHidObjects(__int64 a1)
   v5 = *(_QWORD *)(a1 + 1360);
   if ( (v5 & 0x200000) != 0 )
   {
-    v35 = *(const struct tagPROCESSINFO **)(a1 + 456);
+    v28 = *(const struct tagPROCESSINFO **)(a1 + 456);
     *(_QWORD *)(a1 + 1360) = v5 & 0xFFFFFFFFFFDFFFFFuLL;
-    if ( !(unsigned int)HasRawKeyboardPerThreadRegistration(v35) )
+    if ( !(unsigned int)HasRawKeyboardPerThreadRegistration(v28) )
     {
-      v41 = 0;
-      v37 = SearchProcessHidRequest(v36, 1, 6, &v41);
-      if ( v37 )
+      v34 = 0;
+      v30 = SearchProcessHidRequest(v29, 1, 6, &v34);
+      if ( v30 )
       {
-        FreeHidProcessRequest(v37, v41, (struct tagPROCESS_HID_TABLE *)v2);
+        FreeHidProcessRequest(v30, v34, (struct tagPROCESS_HID_TABLE *)v2);
         *(_DWORD *)(v2 + 100) &= 0xFFFFFFCF;
       }
     }
@@ -160,12 +151,12 @@ char __fastcall DestroyThreadHidObjects(__int64 a1)
   v11 = *(struct tagPROCESS_HID_REQUEST **)(v2 + 48);
   while ( v11 != (struct tagPROCESS_HID_REQUEST *)(v2 + 48) )
   {
-    v38 = v11;
+    v31 = v11;
     v11 = *(struct tagPROCESS_HID_REQUEST **)v11;
-    v39 = *((_QWORD *)v38 + 4);
-    if ( v39 && *(_QWORD *)(v39 + 16) == a1 )
+    v32 = *((_QWORD *)v31 + 4);
+    if ( v32 && *(_QWORD *)(v32 + 16) == a1 )
     {
-      FreeHidProcessRequest(v38, 3, (struct tagPROCESS_HID_TABLE *)v2);
+      FreeHidProcessRequest(v31, 3, (struct tagPROCESS_HID_TABLE *)v2);
       LOBYTE(v6) = 1;
     }
   }

@@ -24,7 +24,7 @@ __int64 __fastcall PopHiberInitializeResources(_QWORD *MemoryMap)
   size_t v7; // r13
   unsigned __int64 v8; // r15
   unsigned int v9; // esi
-  unsigned __int64 v10; // rax
+  __int64 v10; // rax
   _QWORD *Pool2; // rbx
   char *v12; // r13
   unsigned __int64 v13; // r12
@@ -37,7 +37,7 @@ __int64 __fastcall PopHiberInitializeResources(_QWORD *MemoryMap)
   char *v20; // rdx
   int v21; // [rsp+30h] [rbp-38h] BYREF
   unsigned int v22; // [rsp+34h] [rbp-34h]
-  unsigned __int64 DumpHibernateResources; // [rsp+38h] [rbp-30h]
+  __int64 DumpHibernateResources; // [rsp+38h] [rbp-30h]
   SIZE_T v24; // [rsp+40h] [rbp-28h]
   size_t Size; // [rsp+48h] [rbp-20h]
   __int64 v26; // [rsp+50h] [rbp-18h]
@@ -164,7 +164,7 @@ LABEL_30:
     }
     while ( v14 < (unsigned int)v1 );
   }
-  MmMarkHiberRange((__int64)MemoryMap, v13, (unsigned __int64)(unsigned int)(16 * v1) << 12);
+  MmMarkHiberRange((__int64)MemoryMap, v13);
   PoSetHiberRange(MemoryMap, 0x8000u, (char *)Pool2 + v8, v24 - v8, 'rbih');
   MemoryMap[41] = v24;
   MemoryMap[40] = Pool2;

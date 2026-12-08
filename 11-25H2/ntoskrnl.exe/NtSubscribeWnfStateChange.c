@@ -54,6 +54,6 @@ NTSTATUS NtSubscribeWnfStateChange(
   {
     *SubscriptionId = v13;
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v11;
 }

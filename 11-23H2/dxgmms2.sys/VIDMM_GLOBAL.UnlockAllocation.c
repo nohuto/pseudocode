@@ -33,26 +33,25 @@ void __fastcall VIDMM_GLOBAL::UnlockAllocation(
   __int64 v16; // rsi
   int v17; // eax
   __int64 v18; // rdx
-  ADAPTER_DISPLAY *v19; // rcx
-  LARGE_INTEGER v20[2]; // [rsp+30h] [rbp-48h] BYREF
-  bool v21; // [rsp+40h] [rbp-38h]
+  LARGE_INTEGER v19[2]; // [rsp+30h] [rbp-48h] BYREF
+  bool v20; // [rsp+40h] [rbp-38h]
 
   v7 = *(_QWORD *)this;
   v11 = KeGetCurrentThread() == *(struct _KTHREAD **)(*(_QWORD *)this + 8LL);
   v12 = (_QWORD *)(*(_QWORD *)this + 312LL);
-  v20[1].QuadPart = (LONGLONG)v12;
+  v19[1].QuadPart = (LONGLONG)v12;
   v13 = v11;
-  v21 = v11;
+  v20 = v11;
   if ( v11 )
   {
     PerformanceCounter = KeQueryPerformanceCounter(0LL);
     ++*(_DWORD *)(v7 + 360);
     v15 = PerformanceCounter;
-    v20[0] = PerformanceCounter;
+    v19[0] = PerformanceCounter;
   }
   else
   {
-    v15 = v20[0];
+    v15 = v19[0];
   }
   v16 = *(_QWORD *)a2;
   v17 = *(_DWORD *)(*(_QWORD *)a2 + 72LL);
@@ -64,15 +63,14 @@ void __fastcall VIDMM_GLOBAL::UnlockAllocation(
   {
     if ( *(_QWORD *)(v16 + 568) )
     {
-      v19 = *(ADAPTER_DISPLAY **)(*((_QWORD *)a2 + 1) + 32LL);
       if ( *(_DWORD *)(v16 + 600) )
       {
-        UnlockChildPages(v19, (__int64)a2, *(_QWORD *)(v16 + 592));
+        UnlockChildPages(*(ADAPTER_DISPLAY **)(*((_QWORD *)a2 + 1) + 32LL));
         IoFreeMdl(*(PMDL *)(v16 + 568));
       }
       else
       {
-        UnmapGpadl((__int64)v19, *(unsigned int *)(v16 + 592), *(_QWORD *)(v16 + 8));
+        UnmapGpadl();
       }
       *(_QWORD *)(v16 + 568) = 0LL;
     }
@@ -92,7 +90,7 @@ void __fastcall VIDMM_GLOBAL::UnlockAllocation(
       a4,
       a5);
 LABEL_8:
-    VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR::~VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR((VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR *)v20);
+    VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR::~VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR((VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR *)v19);
     return;
   }
   if ( a5 )

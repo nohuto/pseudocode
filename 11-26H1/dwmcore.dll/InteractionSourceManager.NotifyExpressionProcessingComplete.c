@@ -79,7 +79,9 @@ void __fastcall InteractionSourceManager::NotifyExpressionProcessingComplete(Int
           else if ( !v7 )
           {
             v14 = v4;
-            CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_10_::_lambda_3___(v6, &v14);
+            CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_10_::_lambda_3___(
+              v6,
+              (__int64)&v14);
 LABEL_14:
             *(_BYTE *)(v4 + 36) &= ~1u;
             v5 = *(_BYTE *)(v4 + 36);
@@ -87,7 +89,9 @@ LABEL_15:
             if ( (v5 & 2) != 0 )
             {
               v12 = v4;
-              CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_13_::_lambda_4___(v3, &v12);
+              CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_13_::_lambda_4___(
+                v3,
+                (__int64)&v12);
               *(_BYTE *)(v4 + 36) &= ~2u;
             }
             return;

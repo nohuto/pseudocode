@@ -30,12 +30,12 @@ void __fastcall ReleaseInterface<ID2D1Geometry>(__int64 **a1)
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
         (__int64 *)&v4,
         v1[2]);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v4, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v4) )
       {
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)v4 + 16));
       }
       CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((CCachedVisualImage *)v1);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v4, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v4) )
       {
         LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v4 + 16));
       }

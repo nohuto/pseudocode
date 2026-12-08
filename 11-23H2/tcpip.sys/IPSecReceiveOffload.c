@@ -17,7 +17,7 @@ void __fastcall IPSecReceiveOffload(__int64 a1, __int64 a2, __int64 *a3, _WORD *
   int v10; // [rsp+48h] [rbp+10h] BYREF
 
   IPsecUpdateActivityLevel(a2);
-  _InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 880), IPSecGetCryptoProcessedLength(a1, a2, 0, 0LL));
+  _InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 880), IPSecGetCryptoProcessedLength(a1, a2, 0));
   IPSecCheckSaForOffloadProcessing(a2, a3);
   v9[0] = 0LL;
   v10 = 0;

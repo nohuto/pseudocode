@@ -34,7 +34,7 @@ void __fastcall EtwpPrepareDirtyBuffer(__int64 a1, LARGE_INTEGER *a2)
         }
         else
         {
-          EtwpCompressionDpc(0LL, (unsigned int *)a1, 0LL, 0LL);
+          EtwpCompressionDpc(0LL, (unsigned int *)a1);
         }
       }
     }

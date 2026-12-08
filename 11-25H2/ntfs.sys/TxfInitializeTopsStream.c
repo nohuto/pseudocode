@@ -295,7 +295,7 @@ void __fastcall TxfInitializeTopsStream(__int64 a1, __int64 a2, char a3)
   *(_DWORD *)(*(_QWORD *)v86 + 4LL) |= 0xA0000u;
   if ( *(_QWORD *)(*(_QWORD *)v86 + 120LL) )
   {
-    NtfsClearPerFileQuota((_LIST_ENTRY *)a1, *(__int64 *)v86, 0LL);
+    NtfsClearPerFileQuota((_LIST_ENTRY *)a1, *(__int64 *)v86);
   }
   if ( v85 )
   {

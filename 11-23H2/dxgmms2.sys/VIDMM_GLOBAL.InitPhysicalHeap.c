@@ -12,13 +12,11 @@
 
 void VIDMM_GLOBAL::InitPhysicalHeap(void)
 {
-  __int64 v0; // rdi
-  __int64 v1; // rcx
-  __int64 v2; // r8
-  const wchar_t *v3; // r9
-  VIDMM_LINEAR_POOL *v4; // rax
-  VIDMM_LINEAR_POOL *v5; // rax
-  int v6; // eax
+  __int64 v0; // rcx
+  __int64 v1; // r8
+  VIDMM_LINEAR_POOL *v2; // rax
+  VIDMM_LINEAR_POOL *v3; // rax
+  int v4; // eax
 
   VIDMM_GLOBAL::m_PhysicalBlockSize = NumberOfBytes;
   VIDMM_GLOBAL::m_PhysicalBlockLowestAddress = LowestAcceptableAddress;
@@ -35,29 +33,25 @@ void VIDMM_GLOBAL::InitPhysicalHeap(void)
                                       MmCached);
     if ( !VIDMM_GLOBAL::m_PhysicalBlock )
     {
-      v0 = 32312LL;
       WdLogSingleEntry1(6LL, 32312LL);
-      v3 = L"Failed to allocate physical block from MmAllocateContiguousMemorySpecifyCache";
       goto LABEL_11;
     }
-    v4 = (VIDMM_LINEAR_POOL *)operator new(0x140uLL, 0x37316956u, POOL_FLAG_NON_PAGED);
-    if ( v4 )
+    v2 = (VIDMM_LINEAR_POOL *)operator new(0x140uLL, 0x37316956u, POOL_FLAG_NON_PAGED);
+    if ( v2 )
     {
-      v5 = VIDMM_LINEAR_POOL::VIDMM_LINEAR_POOL(v4);
-      VIDMM_GLOBAL::m_pPhysicalPool = v5;
-      if ( v5 )
+      v3 = VIDMM_LINEAR_POOL::VIDMM_LINEAR_POOL(v2);
+      VIDMM_GLOBAL::m_pPhysicalPool = v3;
+      if ( v3 )
       {
-        v6 = VIDMM_LINEAR_POOL::Init(v5, VIDMM_GLOBAL::m_PhysicalBlockSize, 0, 0LL, 0LL);
-        if ( v6 >= 0 )
+        v4 = VIDMM_LINEAR_POOL::Init(v3, VIDMM_GLOBAL::m_PhysicalBlockSize, 0, 0LL, 0LL);
+        if ( v4 >= 0 )
         {
           return;
         }
         _InterlockedIncrement(&dword_1C00767B4);
-        v0 = v6;
-        WdLogSingleEntry1(6LL, v6);
-        v3 = L"Failed to initialize the physical pool manager, NtStatus=0x%08X.\n";
+        WdLogSingleEntry1(6LL, v4);
 LABEL_11:
-        DxgkLogInternalTriageEvent(v1, 262145LL, v2, (__int64)v3, v0, 0LL, 0LL, 0LL);
+        DxgkLogInternalTriageEvent(v0, 262145LL, v1);
         VIDMM_GLOBAL::DeInitPhysicalHeap();
         return;
       }
@@ -67,9 +61,7 @@ LABEL_11:
       VIDMM_GLOBAL::m_pPhysicalPool = 0LL;
     }
     _InterlockedIncrement(&dword_1C00767B0);
-    v0 = 32320LL;
     WdLogSingleEntry1(6LL, 32320LL);
-    v3 = L"Couldn't allocate memory for the physical pool manager.\n";
     goto LABEL_11;
   }
 }

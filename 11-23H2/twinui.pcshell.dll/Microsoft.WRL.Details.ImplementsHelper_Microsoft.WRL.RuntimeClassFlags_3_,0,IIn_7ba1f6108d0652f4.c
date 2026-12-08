@@ -16,10 +16,8 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _QWORD *v4; // r11
   __int64 result; // rax
   __int64 v6; // rdi
-  __int64 v7; // r9
-  __int64 v8; // r11
 
-  if ( InlineIsEqualGUID(a2, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *v4 = v3;
     return 0LL;
@@ -35,9 +33,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,ILegacyViewWrapper>::CanCastTo(
                v6 + 584,
-               a2,
-               v8,
-               v7);
+               a2);
     }
   }
   return result;

@@ -25,27 +25,25 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenStatusAppList::Pop
   int v5; // ebx
   __int64 v6; // rdx
   void *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
+  __int64 v8; // rsi
+  __int64 *v9; // rbx
   __int64 v10; // rsi
-  __int64 *v11; // rbx
-  __int64 v12; // rsi
-  int v13; // eax
-  __int64 v14; // rdx
-  unsigned __int64 v15; // r9
-  int v16; // eax
-  int v17; // ebx
-  int v18; // esi
-  int v19; // eax
-  __int64 v20; // [rsp+20h] [rbp-30h] BYREF
-  int v21; // [rsp+28h] [rbp-28h] BYREF
-  int *v22; // [rsp+30h] [rbp-20h]
-  int v23; // [rsp+38h] [rbp-18h]
-  struct lockframework::ILockScreenSettingsTileData *v24; // [rsp+40h] [rbp-10h] BYREF
+  int v11; // eax
+  __int64 v12; // rdx
+  unsigned __int64 v13; // r9
+  int v14; // eax
+  int v15; // ebx
+  int v16; // esi
+  int v17; // eax
+  __int64 v18; // [rsp+20h] [rbp-30h] BYREF
+  int v19; // [rsp+28h] [rbp-28h] BYREF
+  int *v20; // [rsp+30h] [rbp-20h]
+  int v21; // [rsp+38h] [rbp-18h]
+  struct lockframework::ILockScreenSettingsTileData *v22; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
-  int v26; // [rsp+78h] [rbp+28h] BYREF
-  __int64 v27; // [rsp+80h] [rbp+30h] BYREF
-  void *v28; // [rsp+88h] [rbp+38h] BYREF
+  int v24; // [rsp+78h] [rbp+28h] BYREF
+  __int64 v25; // [rsp+80h] [rbp+30h] BYREF
+  void *v26; // [rsp+88h] [rbp+38h] BYREF
 
   v3 = (__int64 *)((char *)this + 264);
   if ( !a2 && *v3 )
@@ -57,20 +55,17 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenStatusAppList::Pop
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v3);
     *v3 = 0LL;
     v7 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-    v28 = v7;
-    v10 = 0LL;
+    v26 = v7;
+    v8 = 0LL;
     if ( v7 )
     {
-      v10 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-              (__int64)v7,
-              v8,
-              v9);
-      v28 = 0LL;
+      v8 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v7);
+      v26 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v28);
-    if ( v10 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v26);
+    if ( v8 )
     {
-      *v3 = v10;
+      *v3 = v8;
       v5 = 0;
     }
     else
@@ -83,77 +78,77 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenStatusAppList::Pop
       goto LABEL_7;
     }
 LABEL_15:
-    v27 = 0LL;
-    v11 = (__int64 *)*((_QWORD *)this + 34);
-    v12 = *v11;
+    v25 = 0LL;
+    v9 = (__int64 *)*((_QWORD *)this + 34);
+    v10 = *v9;
     if ( *((_BYTE *)this + 257) )
     {
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
-      v13 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v12 + 56))(v11, &v27);
-      v5 = v13;
-      if ( v13 < 0 )
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+      v11 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v10 + 56))(v9, &v25);
+      v5 = v11;
+      if ( v11 < 0 )
       {
-        v14 = 588LL;
+        v12 = 588LL;
 LABEL_20:
-        v15 = (unsigned int)v13;
+        v13 = (unsigned int)v11;
         goto LABEL_21;
       }
     }
     else
     {
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
-      v13 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v12 + 48))(v11, &v27);
-      v5 = v13;
-      if ( v13 < 0 )
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+      v11 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v10 + 48))(v9, &v25);
+      v5 = v11;
+      if ( v11 < 0 )
       {
-        v14 = 592LL;
+        v12 = 592LL;
         goto LABEL_20;
       }
     }
-    v26 = 0;
-    v20 = v27;
-    v22 = &v26;
-    v23 = 0;
-    v24 = 0LL;
-    v16 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v27 + 56LL))(v27, &v21);
-    *v22 = v16;
+    v24 = 0;
+    v18 = v25;
+    v20 = &v24;
+    v21 = 0;
+    v22 = 0LL;
+    v14 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v25 + 56LL))(v25, &v19);
+    *v20 = v14;
     wil::vector_range_nothrow<Windows::Foundation::Collections::IVectorView<lockframework::LockScreenSettingsTileData *>>::get_at_current(
-      &v20,
+      &v18,
       0);
-    v17 = 0;
-    v18 = v21;
-    while ( *v22 >= 0 && v17 != v18 )
+    v15 = 0;
+    v16 = v19;
+    while ( *v20 >= 0 && v15 != v16 )
     {
-      v19 = SystemSettings::Personalization::LockScreenStatusAppList::AddTileToAllLockScreenStatusTiles(this, v24);
-      if ( v19 < 0 )
+      v17 = SystemSettings::Personalization::LockScreenStatusAppList::AddTileToAllLockScreenStatusTiles(this, v22);
+      if ( v17 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
           retaddr,
           598LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenstatusitems.cpp",
-          (const char *)(unsigned int)v19);
+          (const char *)(unsigned int)v17);
       }
       wil::vector_range_nothrow<Windows::Foundation::Collections::IVectorView<lockframework::LockScreenSettingsTileData *>>::get_at_current(
-        &v20,
-        ++v17);
+        &v18,
+        ++v15);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-    v5 = v26;
-    if ( v26 >= 0 )
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+    v5 = v24;
+    if ( v24 >= 0 )
     {
       v5 = 0;
       goto LABEL_31;
     }
-    v15 = (unsigned int)v26;
-    v14 = 600LL;
+    v13 = (unsigned int)v24;
+    v12 = 600LL;
 LABEL_21:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v14,
+      v12,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenstatusitems.cpp",
-      (const char *)v15);
+      (const char *)v13);
 LABEL_31:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v27);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
     return (unsigned int)v5;
   }
   v5 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear((_DWORD *)*v3);

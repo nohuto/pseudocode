@@ -106,7 +106,7 @@ LABEL_6:
         return;
       }
       v3 = CmpRegistryLock;
-      v4 = KeAbPreAcquire((__int64)CmpRegistryLock, 0LL, 0LL);
+      v4 = KeAbPreAcquire((__int64)CmpRegistryLock, 0LL);
       v5 = ExfAcquireCacheAwarePushLockSharedEx((__int64)v3, 0, v4, (__int64)v3);
       if ( v4 )
       {

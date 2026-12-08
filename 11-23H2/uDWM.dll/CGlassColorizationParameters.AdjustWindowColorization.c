@@ -63,21 +63,20 @@ __int64 __fastcall CGlassColorizationParameters::AdjustWindowColorization(
   bool v41; // al
   int v42; // r8d
   __int64 v43; // rax
-  __int64 v44; // r8
+  unsigned int v44; // ecx
   unsigned int v45; // ecx
-  unsigned int v46; // ecx
-  int v47; // ecx
+  int v46; // ecx
   char IsHighContrastMode; // al
   int StaticImmersiveColorPrivForHighContrastState; // eax
-  unsigned int v50; // ecx
-  _RTL_CRITICAL_SECTION *v51; // [rsp+20h] [rbp-E8h] BYREF
-  int v52; // [rsp+28h] [rbp-E0h] BYREF
-  int v53; // [rsp+2Ch] [rbp-DCh]
-  char v54; // [rsp+30h] [rbp-D8h]
+  unsigned int v49; // ecx
+  _RTL_CRITICAL_SECTION *v50; // [rsp+20h] [rbp-E8h] BYREF
+  int v51; // [rsp+28h] [rbp-E0h] BYREF
+  int v52; // [rsp+2Ch] [rbp-DCh]
+  char v53; // [rsp+30h] [rbp-D8h]
   __int64 Buffer; // [rsp+38h] [rbp-D0h] BYREF
-  float v56; // [rsp+40h] [rbp-C8h]
-  float v57; // [rsp+44h] [rbp-C4h]
-  unsigned int v58; // [rsp+128h] [rbp+20h] BYREF
+  float v55; // [rsp+40h] [rbp-C8h]
+  float v56; // [rsp+44h] [rbp-C4h]
+  unsigned int v57; // [rsp+128h] [rbp+20h] BYREF
 
   v5 = (__int16)a4;
   v6 = v4;
@@ -105,11 +104,11 @@ __int64 __fastcall CGlassColorizationParameters::AdjustWindowColorization(
       {
         AccentColor = 0;
         Color = 0;
-        *(float *)&v58 = 0.0;
+        *(float *)&v57 = 0.0;
         if ( (v5 & 0x160) == 0 && v17 )
         {
-          AccentColor = CDesktopManager::GetAccentColor(v15, v18, &v58);
-          Color = v58;
+          AccentColor = CDesktopManager::GetAccentColor(v15, v18, &v57);
+          Color = v57;
         }
         if ( ((_BYTE)v18 || AccentColor) && v17 )
         {
@@ -119,22 +118,22 @@ __int64 __fastcall CGlassColorizationParameters::AdjustWindowColorization(
             {
               case 1:
               case 2:
-                v46 = 4;
+                v45 = 4;
                 break;
               case 3:
-                v46 = 3;
+                v45 = 3;
                 break;
               case 4:
-                v46 = 2;
+                v45 = 2;
                 break;
               case 5:
-                v46 = 1;
+                v45 = 1;
                 break;
               default:
-                v46 = 343;
+                v45 = 343;
                 break;
             }
-            Color = ColorCache::GetColor(v46);
+            Color = ColorCache::GetColor(v45);
           }
           v24 = _mm_cvtsi32_si128((unsigned __int8)Color);
           v25 = _mm_cvtsi32_si128(BYTE1(Color));
@@ -144,19 +143,19 @@ __int64 __fastcall CGlassColorizationParameters::AdjustWindowColorization(
         {
           if ( (v5 & 0x80u) != 0 )
           {
-            v45 = 303;
+            v44 = 303;
             if ( (v5 & 2) == 0 )
             {
-              v45 = 312;
+              v44 = 312;
             }
-            v23 = ColorCache::GetColor(v45);
+            v23 = ColorCache::GetColor(v44);
           }
           else
           {
-            v51 = &ColorCache::_lock;
+            v50 = &ColorCache::_lock;
             EnterCriticalSection(&ColorCache::_lock);
             Buffer = 343LL;
-            LOBYTE(v56) = 1;
+            LOBYTE(v55) = 1;
             v21 = RtlLookupElementGenericTable(&ColorCache::_cachedColors, &Buffer);
             v22 = v21;
             if ( v21 )
@@ -171,12 +170,12 @@ __int64 __fastcall CGlassColorizationParameters::AdjustWindowColorization(
             }
             else
             {
-              v54 = 1;
-              v52 = 343;
-              v53 = CImmersiveColor::GetColor(0x157u);
-              RtlInsertElementGenericTable(&ColorCache::_cachedColors, &v52, 0xCu, 0LL);
-              v23 = v53;
-              CGuard<CDwmCS>::~CGuard<CDwmCS>(&v51);
+              v53 = 1;
+              v51 = 343;
+              v52 = CImmersiveColor::GetColor(0x157u);
+              RtlInsertElementGenericTable(&ColorCache::_cachedColors, &v51, 0xCu, 0LL);
+              v23 = v52;
+              CGuard<CDwmCS>::~CGuard<CDwmCS>(&v50);
             }
           }
           v8 = FLOAT_1_0;
@@ -201,9 +200,9 @@ __int64 __fastcall CGlassColorizationParameters::AdjustWindowColorization(
                                                            IsHighContrastMode);
           v6 = FLOAT_0_2;
           v24 = _mm_cvtsi32_si128((unsigned __int8)StaticImmersiveColorPrivForHighContrastState);
-          v50 = BYTE1(StaticImmersiveColorPrivForHighContrastState);
+          v49 = BYTE1(StaticImmersiveColorPrivForHighContrastState);
           v26 = BYTE2(StaticImmersiveColorPrivForHighContrastState);
-          v25 = _mm_cvtsi32_si128(v50);
+          v25 = _mm_cvtsi32_si128(v49);
         }
         else
         {
@@ -221,14 +220,14 @@ __int64 __fastcall CGlassColorizationParameters::AdjustWindowColorization(
           }
           else if ( v37 )
           {
-            v47 = dword_1801227E8[v18];
-            if ( v47 == 31 )
+            v46 = dword_1801227E8[v18];
+            if ( v46 == 31 )
             {
               v39 = 0;
             }
             else
             {
-              v39 = GetSysColor(v47) | 0xFF000000;
+              v39 = GetSysColor(v46) | 0xFF000000;
             }
           }
           else
@@ -265,7 +264,7 @@ __int64 __fastcall CGlassColorizationParameters::AdjustWindowColorization(
     }
 LABEL_18:
     v27 = *((_DWORD *)a1 + 2);
-    *(float *)&v58 = fmaxf(0.0, fminf(1.0, (float)*((int *)a1 + 3) / 100.0)) * (float)(1.0 - v8);
+    *(float *)&v57 = fmaxf(0.0, fminf(1.0, (float)*((int *)a1 + 3) / 100.0)) * (float)(1.0 - v8);
     v28 = fmaxf(0.0, fminf(1.0, (float)v27 / 100.0)) * v6;
     v29 = (float)((float)(v10 * v8) * (float)(1.0 - v28)) + (float)(v28 * v13);
     v30 = (float)(v8 * (float)(1.0 - v28)) + v28;
@@ -282,7 +281,7 @@ LABEL_18:
     *a1 = (int)fminf(floorf((float)(v32 * 255.0) + 0.5), 255.0);
     a1[3] = (int)fminf(floorf((float)(v30 * 255.0) + 0.5), 255.0);
     v33 = (int)floorf((float)(v30 * 100.0) + 0.5);
-    v34 = *(float *)&v58 * 100.0;
+    v34 = *(float *)&v57 * 100.0;
     *((_DWORD *)a1 + 2) = v33;
     *((_DWORD *)a1 + 3) = (int)floorf(v34 + 0.5);
     result = (unsigned int)(int)floorf(0.5);
@@ -297,9 +296,9 @@ LABEL_18:
     v42 = 1178;
   }
   v43 = GetStaticImmersiveColorPrivForHighContrastState(v42, v40);
-  v57 = FLOAT_1_0;
+  v56 = FLOAT_1_0;
   *(float *)&Buffer = (float)(unsigned __int8)v43 / 255.0;
   *((float *)&Buffer + 1) = (float)BYTE1(v43) / 255.0;
-  v56 = (float)BYTE2(v43) / 255.0;
-  return PacksRGBColor((float *)&Buffer, a1, v44);
+  v55 = (float)BYTE2(v43) / 255.0;
+  return PacksRGBColor((float *)&Buffer, a1);
 }

@@ -9,7 +9,7 @@
 
 __int64 __fastcall xxxClientRimDevCallback(
         int a1,
-        __int64 a2,
+        int a2,
         int a3,
         __int64 a4,
         __int64 a5,
@@ -43,7 +43,7 @@ __int64 __fastcall xxxClientRimDevCallback(
   v17 = a7;
   v18 = a8;
   v19 = a9;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&a6, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&a6);
   EtwTraceBeginCallback(118LL);
   v9 = KeUserModeCallback(118LL, (__int64)v12, 48LL, (__int64)&v21, (__int64)&v20);
   EtwTraceEndCallback(118LL);

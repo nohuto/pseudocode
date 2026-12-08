@@ -15,7 +15,7 @@ __int64 __fastcall InetFindAndReferenceLocalAddressAf(__int64 a1, __int64 a2, in
 {
   __int64 v5; // rax
   __int64 v6; // rax
-  __int64 (__fastcall *v7)(__int64, __int64); // rax
+  __int64 (__fastcall *v7)(__int64); // rax
   int v8; // eax
   int v9; // ecx
   __int64 result; // rax
@@ -42,14 +42,14 @@ __int64 __fastcall InetFindAndReferenceLocalAddressAf(__int64 a1, __int64 a2, in
   v14 = a5;
   v6 = *(_QWORD *)(a1 + 48);
   v16 = a4;
-  v7 = *(__int64 (__fastcall **)(__int64, __int64))(v6 + 144);
+  v7 = *(__int64 (__fastcall **)(__int64))(v6 + 144);
   if ( v7 == IpNlpReferenceLocalAddress )
   {
-    v8 = IpNlpReferenceLocalAddress((__int64)&v11, a2);
+    v8 = IpNlpReferenceLocalAddress((__int64)&v11);
   }
   else
   {
-    v8 = ((__int64 (__fastcall *)(__int64 *))v7)(&v11);
+    v8 = v7((__int64)&v11);
   }
   v9 = v8;
   result = v13;

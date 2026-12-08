@@ -448,7 +448,7 @@ LABEL_247:
     v66 = KeGetCurrentThread();
     --v66->KernelApcDisable;
     v67 = FileObject;
-    v68 = (char *)KeAbPreAcquire((__int64)&FileObject->Lock, 0LL, 0LL);
+    v68 = (char *)KeAbPreAcquire((__int64)&FileObject->Lock, 0LL);
     v96 = 0;
     if ( _InterlockedExchange((volatile __int32 *)&v67->Busy, 1) )
     {

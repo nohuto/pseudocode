@@ -309,7 +309,7 @@ __int64 __fastcall RIMOnAsyncPnpWorkNotification(char *a1)
             v25 = *(_QWORD *)v24;
             if ( *(_DWORD *)(v6 + 112) )
             {
-              ApiSetPostPointerDeviceInRangeMessage(v25, 472LL);
+              ApiSetPostPointerDeviceInRangeMessage(v25);
             }
             else
             {

@@ -13,19 +13,18 @@
 
 __int64 __fastcall MiInitializeInPageSupport(__int64 a1, char a2, volatile signed __int64 *a3)
 {
-  __int64 v6; // rdx
-  _DWORD *v7; // r8
-  unsigned __int64 v8; // r9
+  _DWORD *v6; // r8
+  unsigned __int64 v7; // r9
   struct _KTHREAD *CurrentThread; // rcx
   unsigned int Queue; // eax
   unsigned int PagePriorityThread; // eax
-  unsigned __int8 v12; // cl
+  unsigned __int8 v11; // cl
   __int64 result; // rax
 
   memset((void *)a1, 0, 0x110uLL);
   *(_WORD *)(a1 + 33) = 1536;
   *(_QWORD *)(a1 + 48) = a1 + 40;
-  v7 = (_DWORD *)(a1 + 192);
+  v6 = (_DWORD *)(a1 + 192);
   *(_QWORD *)(a1 + 40) = a1 + 40;
   *(_DWORD *)(a1 + 36) = 0;
   *(_QWORD *)(a1 + 72) = a1 + 64;
@@ -35,9 +34,9 @@ __int64 __fastcall MiInitializeInPageSupport(__int64 a1, char a2, volatile signe
   *(_DWORD *)(a1 + 60) = 0;
   if ( (a2 & 1) != 0 )
   {
-    *v7 |= 0x40u;
+    *v6 |= 0x40u;
   }
-  v8 = 1LL;
+  v7 = 1LL;
   *(_DWORD *)(a1 + 176) = 1;
   *(_QWORD *)(a1 + 24) = a1 + 16;
   *(_QWORD *)(a1 + 16) = a1 + 16;
@@ -50,7 +49,7 @@ __int64 __fastcall MiInitializeInPageSupport(__int64 a1, char a2, volatile signe
   }
   else
   {
-    PagePriorityThread = PsGetPagePriorityThread((__int64)CurrentThread, v6, v7);
+    PagePriorityThread = PsGetPagePriorityThread((__int64)CurrentThread);
   }
   if ( PagePriorityThread > 5 )
   {
@@ -58,18 +57,18 @@ __int64 __fastcall MiInitializeInPageSupport(__int64 a1, char a2, volatile signe
   }
   else
   {
-    *v7 |= 0x80000u;
+    *v6 |= 0x80000u;
     if ( PagePriorityThread )
     {
-      v12 = PagePriorityThread - 1;
+      v11 = PagePriorityThread - 1;
       goto LABEL_8;
     }
   }
-  v12 = PagePriorityThread;
+  v11 = PagePriorityThread;
 LABEL_8:
-  *v7 ^= (*v7 ^ ((unsigned __int8)PagePriorityThread << 9)) & 0xE00;
-  result = (unsigned int)*v7;
-  *v7 = result ^ ((unsigned __int16)result ^ (unsigned __int16)(v12 << 12)) & 0x7000;
+  *v6 ^= (*v6 ^ ((unsigned __int8)PagePriorityThread << 9)) & 0xE00;
+  result = (unsigned int)*v6;
+  *v6 = result ^ ((unsigned __int16)result ^ (unsigned __int16)(v11 << 12)) & 0x7000;
   if ( (a2 & 2) != 0 )
   {
     result = KeAbPreAcquire(a1, 0LL, 0LL);
@@ -82,7 +81,7 @@ LABEL_8:
   }
   else if ( a3 )
   {
-    if ( _InterlockedExchangeAdd64(a3, v8) + 1 <= 1 )
+    if ( _InterlockedExchangeAdd64(a3, v7) + 1 <= 1 )
     {
       __fastfail(0xEu);
     }

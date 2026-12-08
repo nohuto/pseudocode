@@ -143,7 +143,7 @@ LABEL_16:
       v23 = **((_QWORD **)v2 + 5);
       if ( !v23
         || (v24 = (PERESOURCE *)InetGetCompartmentContext((KSPIN_LOCK *)TcpCompartmentSet, **(_DWORD **)(v5 + 80)),
-            v9 = InetVerifyAccessToPortReservation(*v24, v23, *(_QWORD *)(v5 + 32)),
+            v9 = InetVerifyAccessToPortReservation(*v24, v23),
             v9 >= 0) )
       {
         KeWaitForSingleObject((PVOID)(v5 + 248), Executive, 0, 0, 0LL);

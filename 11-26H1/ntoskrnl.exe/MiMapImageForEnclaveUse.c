@@ -36,7 +36,7 @@ __int64 __fastcall MiMapImageForEnclaveUse(ULONG_PTR a1, __int64 a2, char a3, __
   v16 = 0LL;
   v15 = 0LL;
   v17 = 0LL;
-  result = ObpReferenceObjectByHandleWithTag(a1, 4u, (__int64)MmSectionObjectType, a3, 'mVmM', &Object, 0LL, 0LL);
+  result = ObpReferenceObjectByHandleWithTag(a1, 4, (__int64)MmSectionObjectType, a3, 'mVmM', &Object, 0LL, 0LL);
   if ( (int)result >= 0 )
   {
     v8 = Object;

@@ -46,15 +46,14 @@ void __fastcall XamlLauncher::SearchDismissRequested__ResumeCoro_1(char *a1)
   const WCHAR **v11; // rdx
   HSTRING Reserved1; // rdx
   int v13; // eax
-  __int64 v14; // rdx
-  int v15; // eax
-  int v16; // [rsp+20h] [rbp-78h]
+  int v14; // eax
+  int v15; // [rsp+20h] [rbp-78h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
 
   try
   {
-    LOWORD(v16) = *((_WORD *)a1 + 4);
-    switch ( (__int16)v16 )
+    LOWORD(v15) = *((_WORD *)a1 + 4);
+    switch ( (__int16)v15 )
     {
       case -1:
       case 3:
@@ -73,7 +72,7 @@ void __fastcall XamlLauncher::SearchDismissRequested__ResumeCoro_1(char *a1)
                (__int64)(a1 + 40),
                (__int64 *)(v2 + 496));
         *((_QWORD *)a1 + 4) = v4;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v4) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -100,15 +99,15 @@ LABEL_6:
               std::wstring::_Tidy_deallocate((__int64)(a1 + 64)),
               v7 == -1) )
         {
-          v15 = XamlLauncher::Hide((XamlLauncher *)(*(_QWORD *)(a1 + 209) + 64LL));
-          if ( v15 < 0 )
+          v14 = XamlLauncher::Hide((XamlLauncher *)(*(_QWORD *)(a1 + 209) + 64LL));
+          if ( v14 < 0 )
           {
             wil::details::in1diag3::Throw_Hr(
               retaddr,
               2058LL,
               (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
-              (const char *)(unsigned int)v15,
-              v16);
+              (const char *)(unsigned int)v14,
+              v15);
           }
         }
         else
@@ -132,16 +131,13 @@ LABEL_6:
               2054LL,
               (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
               (const char *)(unsigned int)v13,
-              v16);
+              v15);
           }
           *((_QWORD *)a1 + 17) = 0LL;
           winrt::hstring::~hstring((volatile signed __int32 **)a1 + 20);
           winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 152));
         }
-        LOBYTE(v14) = 1;
-        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (_QWORD *)(*((_QWORD *)a1 + 22) + 208LL),
-          v14);
+        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result((_QWORD *)(*((_QWORD *)a1 + 22) + 208LL));
         winrt::impl::consume_Windows_Foundation_IDeferral<winrt::Windows::Foundation::IDeferral>::Complete((_QWORD *)a1 + 2);
         winrt::com_ptr<XamlLauncher>::release_ref((volatile signed __int32 **)a1 + 3);
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 16));

@@ -33,7 +33,7 @@ void __fastcall ExInitializeFastResourceAcquired(ULONG_PTR a1, int a2, unsigned 
   v7 = 0LL;
   if ( (v5 & 6) != 0 )
   {
-    v7 = KeAbPreAcquire(a1, 0LL, 0LL);
+    v7 = KeAbPreAcquire(a1, 0LL);
   }
   if ( (v5 & 2) != 0 )
   {

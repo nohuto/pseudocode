@@ -9,21 +9,17 @@
  *     memset_0
  */
 
-void *__fastcall HalpInitializePmcCounterSetInfo(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void *HalpInitializePmcCounterSetInfo()
 {
   __int64 MaximumProcessorCount; // rdi
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  _QWORD *v11; // rcx
+  __int64 v1; // rdx
+  __int64 v2; // r8
+  _QWORD *v3; // rcx
   void *PerProcessorMemory; // rax
-  ULONG_PTR v13; // rbx
+  ULONG_PTR v5; // rbx
 
-  MaximumProcessorCount = (unsigned int)HalQueryMaximumProcessorCount(a1, a2, a3, a4);
-  HalpCounterSetInfo = (__int64)HalpMmAllocatePerProcessorMemory(24LL, v5, v6, v7);
+  MaximumProcessorCount = (unsigned int)HalQueryMaximumProcessorCount();
+  HalpCounterSetInfo = (__int64)HalpMmAllocatePerProcessorMemory(24);
   if ( !HalpCounterSetInfo )
   {
     KeBugCheckEx(
@@ -35,26 +31,25 @@ void *__fastcall HalpInitializePmcCounterSetInfo(__int64 a1, __int64 a2, __int64
   }
   if ( (_DWORD)MaximumProcessorCount )
   {
-    v8 = 0LL;
-    v10 = 0xFFFFF78000000008uLL;
-    v9 = (unsigned int)MaximumProcessorCount;
+    v1 = 0LL;
+    v2 = (unsigned int)MaximumProcessorCount;
     do
     {
-      v11 = (_QWORD *)(v8 + HalpCounterSetInfo);
-      v8 += 24LL;
-      v11[1] = v11;
-      *v11 = v11;
-      v11[2] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-      --v9;
+      v3 = (_QWORD *)(v1 + HalpCounterSetInfo);
+      v1 += 24LL;
+      v3[1] = v3;
+      *v3 = v3;
+      v3[2] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+      --v2;
     }
-    while ( v9 );
+    while ( v2 );
   }
-  PerProcessorMemory = HalpMmAllocatePerProcessorMemory(16LL, v8, v9, v10);
-  v13 = 16LL * (unsigned int)MaximumProcessorCount;
+  PerProcessorMemory = HalpMmAllocatePerProcessorMemory(16);
+  v5 = 16LL * (unsigned int)MaximumProcessorCount;
   HalpProfileTimeInfo = (__int64)PerProcessorMemory;
   if ( !PerProcessorMemory )
   {
-    KeBugCheckEx(0xACu, v13, 0x2200uLL, (ULONG_PTR)"minkernel\\hals\\lib\\hwperfcnt\\profile.c", 0xBB7uLL);
+    KeBugCheckEx(0xACu, v5, 0x2200uLL, (ULONG_PTR)"minkernel\\hals\\lib\\hwperfcnt\\profile.c", 0xBB7uLL);
   }
-  return memset_0(PerProcessorMemory, 0, v13);
+  return memset_0(PerProcessorMemory, 0, v5);
 }

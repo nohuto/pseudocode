@@ -99,7 +99,7 @@ LABEL_15:
           }
         }
         v13 = (int *)((char *)&unk_1802F5680 + 4 * v4);
-        v14 = SystemSettings::Personalization::DesktopWallpaperHelper::SetPosition((__int64 *)&ppv, (unsigned int)*v13);
+        v14 = SystemSettings::Personalization::DesktopWallpaperHelper::SetPosition((__int64 *)&ppv);
         v15 = v14;
         if ( v14 < 0 )
         {

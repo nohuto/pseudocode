@@ -38,7 +38,7 @@ __int64 __fastcall CmpHiveCachePopulateHiveEntryThread(PPRIVILEGE_SET Privileges
   int v11; // eax
   int v12; // eax
   int v13; // eax
-  unsigned int v14; // r12d
+  int v14; // r12d
   int Hive; // eax
   PVOID Memory; // rax
   char v17; // cl
@@ -48,12 +48,12 @@ __int64 __fastcall CmpHiveCachePopulateHiveEntryThread(PPRIVILEGE_SET Privileges
   int v21; // esi
   char v22; // r14
   char v24; // [rsp+78h] [rbp-19h] BYREF
-  char v25[7]; // [rsp+79h] [rbp-18h] BYREF
+  _BYTE v25[7]; // [rsp+79h] [rbp-18h] BYREF
   __int64 v26; // [rsp+80h] [rbp-11h] BYREF
   ULONG PrivilegeCount; // [rsp+88h] [rbp-9h]
   unsigned int v28; // [rsp+8Ch] [rbp-5h] BYREF
   PPRIVILEGE_SET v29; // [rsp+90h] [rbp-1h]
-  unsigned int v30; // [rsp+98h] [rbp+7h]
+  int v30; // [rsp+98h] [rbp+7h]
   __int64 v31; // [rsp+A0h] [rbp+Fh] BYREF
   __int128 v32; // [rsp+A8h] [rbp+17h] BYREF
   __int64 v33; // [rsp+B8h] [rbp+27h]

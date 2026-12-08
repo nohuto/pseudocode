@@ -23,24 +23,22 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Modify
         const struct SystemSettings::Accessibility::BrailleDeviceInfo *a2)
 {
   __int128 i; // rdi
-  __int64 v5; // rax
-  __int64 v6; // rdx
-  const wchar_t *v7; // rax
-  const wchar_t *v8; // r8
-  char *v9; // rax
-  __int64 v10; // rax
-  int v11; // eax
-  unsigned int v12; // esi
-  const wchar_t *v13; // rax
-  const wchar_t *v14; // r10
-  __int64 v15; // rcx
+  const wchar_t *v5; // rax
+  const wchar_t *v6; // r8
+  char *v7; // rax
+  __int64 v8; // rax
+  int v9; // eax
+  unsigned int v10; // esi
+  const wchar_t *v11; // rax
+  const wchar_t *v12; // r10
+  __int64 v13; // rcx
   int updated; // eax
-  unsigned int v17; // edi
-  __int64 *v18; // [rsp+20h] [rbp-88h] BYREF
-  _BYTE v19[32]; // [rsp+28h] [rbp-80h] BYREF
-  __int64 v20; // [rsp+48h] [rbp-60h] BYREF
-  _QWORD v21[5]; // [rsp+50h] [rbp-58h] BYREF
-  char v22[32]; // [rsp+78h] [rbp-30h] BYREF
+  unsigned int v15; // edi
+  __int64 *v16; // [rsp+20h] [rbp-88h] BYREF
+  _BYTE v17[32]; // [rsp+28h] [rbp-80h] BYREF
+  __int64 v18; // [rsp+48h] [rbp-60h] BYREF
+  _QWORD v19[5]; // [rsp+50h] [rbp-58h] BYREF
+  char v20[32]; // [rsp+78h] [rbp-30h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
 
   if ( *((_QWORD *)a2 + 2) )
@@ -51,29 +49,29 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Modify
       {
         return 2147549183LL;
       }
-      v5 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(i);
-      v7 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)a2, v6, v5);
-      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v7, *((_QWORD *)a2 + 2), v8, *(_QWORD *)(i + 16)) )
+      std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(i);
+      v5 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)a2);
+      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v5, *((_QWORD *)a2 + 2), v6, *(_QWORD *)(i + 16)) )
       {
         break;
       }
     }
-    v9 = std::operator+<unsigned short>(v22, (__int64)&unk_1803A2140, (__int64)L"\\");
-    std::operator+<unsigned short>((__int64)v19, (__int64)v9, (__int64)a2);
-    std::wstring::_Tidy_deallocate((__int64)v22);
-    v10 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v19);
-    v11 = anonymous_namespace_::SetStringKey(v10, (__int64)L"SerialPort", (__int64)a2 + 96);
-    v12 = v11;
-    if ( v11 >= 0 )
+    v7 = std::operator+<unsigned short>(v20, (__int64)&unk_1803A2140, (__int64)L"\\");
+    std::operator+<unsigned short>((__int64)v17, (__int64)v7, (__int64)a2);
+    std::wstring::_Tidy_deallocate((__int64)v20);
+    v8 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v17);
+    v9 = anonymous_namespace_::SetStringKey(v8, (__int64)L"SerialPort", (__int64)a2 + 96);
+    v10 = v9;
+    if ( v9 >= 0 )
     {
       std::wstring::operator=(i + 96, (__int64)a2 + 96);
       std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)a2);
-      v13 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)qword_1803A2410);
-      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v14, *((_QWORD *)a2 + 2), v13, qword_1803A2420)
+      v11 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)qword_1803A2410);
+      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v12, *((_QWORD *)a2 + 2), v11, qword_1803A2420)
         && (updated = SystemSettings::Accessibility::CBrailleLogicSingleton::UpdateConfigurationInRegistry(
-                        v15,
+                        v13,
                         (__int64)a2),
-            v17 = updated,
+            v15 = updated,
             updated < 0) )
       {
         wil::details::in1diag3::Return_Hr(
@@ -81,20 +79,20 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Modify
           1563LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
           (const char *)(unsigned int)updated);
-        std::wstring::_Tidy_deallocate((__int64)v19);
-        return v17;
+        std::wstring::_Tidy_deallocate((__int64)v17);
+        return v15;
       }
       else
       {
-        v20 = 8LL;
-        std::wstring::wstring(v21, (__int64)a2);
-        v21[4] = 0LL;
-        v18 = &v20;
+        v18 = 8LL;
+        std::wstring::wstring(v19, (__int64)a2);
+        v19[4] = 0LL;
+        v16 = &v18;
         SystemSettings::DataModel::CSingletonHelper<SystemSettings::RadialControllerSettings::RadialControllerNotificationItem &>::_Notify<_lambda_eb60a5267e0a38d0fcece130b831a0e1_>(
           (__int64)&SystemSettings::Accessibility::g_brailleLogicSingleton,
-          &v18);
-        std::wstring::_Tidy_deallocate((__int64)v21);
+          &v16);
         std::wstring::_Tidy_deallocate((__int64)v19);
+        std::wstring::_Tidy_deallocate((__int64)v17);
         return 0LL;
       }
     }
@@ -104,9 +102,9 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Modify
         retaddr,
         1557LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
-        (const char *)(unsigned int)v11);
-      std::wstring::_Tidy_deallocate((__int64)v19);
-      return v12;
+        (const char *)(unsigned int)v9);
+      std::wstring::_Tidy_deallocate((__int64)v17);
+      return v10;
     }
   }
   else

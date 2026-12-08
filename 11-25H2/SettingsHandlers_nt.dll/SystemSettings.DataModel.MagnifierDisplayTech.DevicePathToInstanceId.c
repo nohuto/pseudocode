@@ -19,43 +19,41 @@ _QWORD *__fastcall SystemSettings::DataModel::MagnifierDisplayTech::DevicePathTo
 {
   _QWORD *v4; // rax
   unsigned __int64 v5; // rax
-  __int64 v6; // r8
-  __int64 v7; // r9
-  _QWORD *v8; // rax
-  _WORD *v9; // rcx
-  _WORD *v10; // rax
-  _QWORD *v12; // [rsp+28h] [rbp-40h] BYREF
-  void *v13[4]; // [rsp+30h] [rbp-38h] BYREF
+  _QWORD *v6; // rax
+  _WORD *v7; // rcx
+  _WORD *v8; // rax
+  _QWORD *v10; // [rsp+28h] [rbp-40h] BYREF
+  void *v11[4]; // [rsp+30h] [rbp-38h] BYREF
 
-  v12 = a1;
+  v10 = a1;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_MPMZ>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_MPMZ>::GetImpl'::`2'::impl);
   std::wstring::wstring((__int64)a1, a2);
   if ( !std::wstring::rfind(a1, L"\\\\?\\") || !std::wstring::rfind(a1, L"\\\\.\\") )
   {
-    v4 = std::wstring::substr((__int64)a1, v13, 4uLL, 0xFFFFFFFFFFFFFFFFuLL);
+    v4 = std::wstring::substr((__int64)a1, v11, 4uLL, 0xFFFFFFFFFFFFFFFFuLL);
     std::wstring::operator=((__int64)a1, (__int64)v4);
-    std::wstring::_Tidy_deallocate(v13);
+    std::wstring::_Tidy_deallocate(v11);
   }
   v5 = std::wstring::find(a1, L"#{");
   if ( v5 != -1LL )
   {
-    v8 = std::wstring::substr((__int64)a1, v13, 0LL, v5);
-    std::wstring::operator=((__int64)a1, (__int64)v8);
-    std::wstring::_Tidy_deallocate(v13);
+    v6 = std::wstring::substr((__int64)a1, v11, 0LL, v5);
+    std::wstring::operator=((__int64)a1, (__int64)v6);
+    std::wstring::_Tidy_deallocate(v11);
   }
-  v9 = (_WORD *)*std::wstring::end(a1, &v12, v6, v7);
-  v10 = a1;
+  v7 = (_WORD *)*std::wstring::end(a1, &v10);
+  v8 = a1;
   if ( a1[3] > 7uLL )
   {
-    v10 = (_WORD *)*a1;
+    v8 = (_WORD *)*a1;
   }
-  while ( v10 != v9 )
+  while ( v8 != v7 )
   {
-    if ( *v10 == 35 )
+    if ( *v8 == 35 )
     {
-      *v10 = 92;
+      *v8 = 92;
     }
-    ++v10;
+    ++v8;
   }
   return a1;
 }

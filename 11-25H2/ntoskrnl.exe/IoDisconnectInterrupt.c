@@ -104,7 +104,7 @@ LABEL_22:
       KeWaitForSingleObject(&InterruptObject[1].InterruptListEntry, Executive, 0, 0, 0LL);
     }
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   v7 = *(_QWORD *)&InterruptObject[1].Number;
   if ( v7 )
   {

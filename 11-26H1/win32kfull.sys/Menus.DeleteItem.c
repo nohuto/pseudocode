@@ -15,7 +15,7 @@
  *     WPP_RECORDER_AND_TRACE_SF_qdDD
  */
 
-char __fastcall Menus::DeleteItem(__int64 a1, unsigned int a2, __int64 a3, char a4)
+char __fastcall Menus::DeleteItem(__int64 a1, __int64 a2, int a3, char a4)
 {
   __int64 v4; // r14
   char v6; // si
@@ -24,27 +24,24 @@ char __fastcall Menus::DeleteItem(__int64 a1, unsigned int a2, __int64 a3, char 
   __int64 UserSessionState; // rax
   __int64 v10; // r13
   __int64 v11; // rax
-  int v12; // edx
-  __int64 v13; // r8
-  __int64 v14; // rdi
-  __int64 v15; // r15
-  __int64 v16; // rax
-  __int64 v17; // rbp
-  __int64 v18; // rcx
-  int v19; // r12d
-  __int64 v20; // rax
-  int v21; // edx
-  __int64 v22; // r8
-  __int64 v23; // r10
-  char v25; // bp
-  __int64 v26; // rax
-  __int64 v27; // [rsp+20h] [rbp-78h]
-  __int64 v28; // [rsp+28h] [rbp-70h]
-  __int64 v29; // [rsp+38h] [rbp-60h]
-  int v30; // [rsp+B0h] [rbp+18h]
+  __int64 v12; // rdx
+  __int64 v13; // rdi
+  __int64 v14; // r15
+  __int64 v15; // rax
+  __int64 v16; // rbp
+  __int64 v17; // rcx
+  int v18; // r12d
+  __int64 v19; // rax
+  int v20; // edx
+  int v21; // r8d
+  __int64 v22; // r10
+  char v24; // bp
+  __int64 v25; // rax
+  __int64 v26; // [rsp+20h] [rbp-78h]
+  __int64 v27; // [rsp+28h] [rbp-70h]
+  __int64 v28; // [rsp+38h] [rbp-60h]
 
-  v30 = a3;
-  v4 = a2;
+  v4 = (unsigned int)a2;
   v6 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x2000) == 0
@@ -59,7 +56,7 @@ char __fastcall Menus::DeleteItem(__int64 a1, unsigned int a2, __int64 a3, char 
   }
   if ( v7 || v8 )
   {
-    UserSessionState = W32GetUserSessionState(a1, a2, a3);
+    UserSessionState = W32GetUserSessionState(a1, a2);
     WPP_RECORDER_AND_TRACE_SF_qD(
       WPP_GLOBAL_Control->Logger,
       v7,
@@ -74,45 +71,45 @@ char __fastcall Menus::DeleteItem(__int64 a1, unsigned int a2, __int64 a3, char 
   }
   v10 = *((_QWORD *)PtiCurrent() + 61);
   v11 = HMValidateHandleWithDescriptor(a1, 0x18u, 0x20u);
-  v14 = v11;
+  v13 = v11;
   if ( v11
-    && (v15 = *(_QWORD *)(v11 + 88), v16 = *(_QWORD *)(v11 + 40), *(_DWORD *)(v16 + 96) == v30)
-    && (unsigned int)v4 < *(_DWORD *)(v16 + 44)
-    && v15 )
+    && (v14 = *(_QWORD *)(v11 + 88), v15 = *(_QWORD *)(v11 + 40), *(_DWORD *)(v15 + 96) == a3)
+    && (unsigned int)v4 < *(_DWORD *)(v15 + 44)
+    && v14 )
   {
-    v17 = v15 + 112 * v4;
-    v18 = *(_QWORD *)(v17 + 104);
-    v19 = *(_DWORD *)(v17 + 8);
-    if ( v18 )
+    v16 = v14 + 112 * v4;
+    v17 = *(_QWORD *)(v16 + 104);
+    v18 = *(_DWORD *)(v16 + 8);
+    if ( v17 )
     {
-      v20 = HMValidateHandleWithDescriptor(v18, 0x18u, 0x20u);
-      if ( v20 && a4 )
+      v19 = HMValidateHandleWithDescriptor(v17, 0x18u, 0x20u);
+      if ( v19 && a4 )
       {
-        Menus::DestroyMenuTree(v20);
+        Menus::DestroyMenuTree(v19);
       }
-      *(_QWORD *)(v17 + 104) = 0LL;
+      *(_QWORD *)(v16 + 104) = 0LL;
     }
-    Menus::FreeMenuItemResources(v10, v15 + 112 * v4);
-    v21 = *(_DWORD *)(*(_QWORD *)(v14 + 40) + 44LL);
-    if ( (unsigned int)v4 < v21 - 1 )
+    Menus::FreeMenuItemResources(v10, v14 + 112 * v4);
+    v20 = *(_DWORD *)(*(_QWORD *)(v13 + 40) + 44LL);
+    if ( (unsigned int)v4 < v20 - 1 )
     {
       memmove(
-        (void *)(v15 + 112 * v4),
-        (const void *)(v15 + 112LL * (unsigned int)(v4 + 1)),
-        112LL * (unsigned int)(v21 - v4 - 1));
+        (void *)(v14 + 112 * v4),
+        (const void *)(v14 + 112LL * (unsigned int)(v4 + 1)),
+        112LL * (unsigned int)(v20 - v4 - 1));
     }
-    memset_0((void *)(v15 + 112LL * (unsigned int)--*(_DWORD *)(*(_QWORD *)(v14 + 40) + 44LL)), 0, 0x70uLL);
-    v22 = 1LL;
-    *(_DWORD *)(*(_QWORD *)(v14 + 40) + 64LL) = 0;
-    *(_DWORD *)(*(_QWORD *)(v14 + 40) + 60LL) = 0;
-    v23 = *(_QWORD *)(v14 + 40);
-    if ( *(_DWORD *)(v23 + 96) != -1 )
+    memset_0((void *)(v14 + 112LL * (unsigned int)--*(_DWORD *)(*(_QWORD *)(v13 + 40) + 44LL)), 0, 0x70uLL);
+    v21 = 1;
+    *(_DWORD *)(*(_QWORD *)(v13 + 40) + 64LL) = 0;
+    *(_DWORD *)(*(_QWORD *)(v13 + 40) + 60LL) = 0;
+    v22 = *(_QWORD *)(v13 + 40);
+    if ( *(_DWORD *)(v22 + 96) != -1 )
     {
-      v22 = (unsigned int)(*(_DWORD *)(v23 + 96) + 1);
+      v21 = *(_DWORD *)(v22 + 96) + 1;
     }
-    *(_DWORD *)(v23 + 96) = v22;
-    Menus::UpdateCloseButtonIfNeeded(v14, v19, v22);
-    Menus::ShrinkMenuItemCapacity(v10, v14);
+    *(_DWORD *)(v22 + 96) = v21;
+    Menus::UpdateCloseButtonIfNeeded(v13, v18);
+    Menus::ShrinkMenuItemCapacity(v10, v13);
     return 1;
   }
   else
@@ -123,11 +120,11 @@ char __fastcall Menus::DeleteItem(__int64 a1, unsigned int a2, __int64 a3, char 
     {
       v6 = 0;
     }
-    v25 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v24 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v26 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v12, v13);
-      WPP_RECORDER_AND_TRACE_SF_qdDD(WPP_GLOBAL_Control->Logger, v6, v25, *(void **)(v26 + 70528), v27, v28, 0x2Au, v29);
+      v25 = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
+      WPP_RECORDER_AND_TRACE_SF_qdDD(WPP_GLOBAL_Control->Logger, v6, v24, *(void **)(v25 + 70528), v26, v27, 0x2Au, v28);
     }
     return 0;
   }

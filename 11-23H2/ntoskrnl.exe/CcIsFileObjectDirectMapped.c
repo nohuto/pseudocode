@@ -9,51 +9,51 @@
  *     KxReleaseQueuedSpinLock
  */
 
-bool __fastcall CcIsFileObjectDirectMapped(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+bool __fastcall CcIsFileObjectDirectMapped(__int64 a1, char a2)
 {
-  bool v4; // bl
-  int v6; // edi
-  __int64 v7; // rax
-  __int64 v8; // rcx
+  bool v2; // bl
+  int v4; // edi
+  __int64 v5; // rax
+  __int64 v6; // rcx
   unsigned __int64 OldIrql; // rdi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v14; // edx
-  bool v15; // zf
-  _KLOCK_QUEUE_HANDLE v16; // [rsp+20h] [rbp-28h] BYREF
+  int v12; // edx
+  bool v13; // zf
+  _KLOCK_QUEUE_HANDLE v14; // [rsp+20h] [rbp-28h] BYREF
 
-  v4 = 0;
-  memset(&v16, 0, sizeof(v16));
-  v6 = a2 & 1;
+  v2 = 0;
+  memset(&v14, 0, sizeof(v14));
+  v4 = a2 & 1;
   if ( (a2 & 1) == 0 )
   {
-    KeAcquireInStackQueuedSpinLock(&CcMasterLock, &v16);
+    KeAcquireInStackQueuedSpinLock(&CcMasterLock, &v14);
   }
-  v7 = *(_QWORD *)(a1 + 40);
-  if ( v7 )
+  v5 = *(_QWORD *)(a1 + 40);
+  if ( v5 )
   {
-    v8 = *(_QWORD *)(v7 + 8);
-    if ( v8 )
+    v6 = *(_QWORD *)(v5 + 8);
+    if ( v6 )
     {
-      v4 = (*(_DWORD *)(v8 + 152) & 0x40000000) != 0;
+      v2 = (*(_DWORD *)(v6 + 152) & 0x40000000) != 0;
     }
   }
-  if ( !v6 )
+  if ( !v4 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&v16, a2, a3, a4);
-    OldIrql = v16.OldIrql;
+    KxReleaseQueuedSpinLock((signed __int64)&v14);
+    OldIrql = v14.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       CurrentIrql = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v16.OldIrql <= 0xFu && CurrentIrql >= 2u )
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v14.OldIrql <= 0xFu && CurrentIrql >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v14 = ~(unsigned __int16)(-1LL << (v16.OldIrql + 1));
-        v15 = (v14 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v14;
-        if ( v15 )
+        v12 = ~(unsigned __int16)(-1LL << (v14.OldIrql + 1));
+        v13 = (v12 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v12;
+        if ( v13 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
@@ -61,5 +61,5 @@ bool __fastcall CcIsFileObjectDirectMapped(__int64 a1, __int64 a2, __int64 a3, _
     }
     __writecr8(OldIrql);
   }
-  return v4;
+  return v2;
 }

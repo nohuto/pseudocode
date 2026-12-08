@@ -65,7 +65,7 @@ ULONG __fastcall EtwpRegisterProvider(__int64 a1, __int64 a2, int a3)
       Value = _InterlockedCompareExchange64((volatile signed __int64 *)&EtwpRegisterTpInitOnce, 1LL, Value);
       if ( Value == v8 )
       {
-        if ( (unsigned int)EtwpRegisterTpNotificationOnce((__int64)&EtwpRegisterTpInitOnce) )
+        if ( (unsigned int)EtwpRegisterTpNotificationOnce() )
         {
           v9 = RtlRunOnceComplete(&EtwpRegisterTpInitOnce, 0, 0LL);
           if ( v9 >= 0 )

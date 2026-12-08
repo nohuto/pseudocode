@@ -1198,7 +1198,7 @@ LABEL_284:
   v30 = v181;
 LABEL_287:
   v139 = a2;
-  v179 = StorRemoveIoGatewayItem(*(__int64 *)&v190.Data1, 0LL, 0LL);
+  v179 = StorRemoveIoGatewayItem(*(__int64 *)&v190.Data1, 0LL);
   *(_QWORD *)(a2 + 56) = 0LL;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 8) != 0

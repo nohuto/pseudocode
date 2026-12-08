@@ -15,13 +15,13 @@ __int64 __fastcall IoSetDumpRange(__int64 a1, char *a2, __int64 a3, char a4)
   unsigned __int64 v4; // r12
   int v5; // eax
   char *v6; // rbp
-  unsigned int v8; // esi
+  int v8; // esi
   unsigned int v9; // eax
   int v10; // eax
-  unsigned int v11; // edx
+  int v11; // edx
   PHYSICAL_ADDRESS PhysicalAddress; // rax
   unsigned int v13; // eax
-  int v14; // ebx
+  signed int v14; // ebx
   char v15; // r9
   unsigned int i; // edx
   __int64 v17; // rax
@@ -33,11 +33,11 @@ __int64 __fastcall IoSetDumpRange(__int64 a1, char *a2, __int64 a3, char a4)
   unsigned __int64 v23; // rcx
   unsigned __int64 v24; // rcx
   unsigned int v25; // ecx
-  int v26; // eax
-  unsigned int v27; // edx
-  char v28; // r14
-  PHYSICAL_ADDRESS v29; // rax
-  int v30; // eax
+  int v26; // edx
+  char v27; // r14
+  PHYSICAL_ADDRESS v28; // rax
+  int v29; // eax
+  int v30; // edx
 
   v4 = a3;
   v5 = a4 & 0xF;
@@ -131,7 +131,7 @@ LABEL_17:
                     v4,
                     *(_BYTE *)(a1 + 40) & 1,
                     v15);
-            v26 = DumpCtlCheckErrorLocation(v25, 17301508);
+            v26 = 17301508;
             goto LABEL_38;
           }
         }
@@ -159,21 +159,21 @@ LABEL_17:
   }
   else
   {
-    v28 = 1;
+    v27 = 1;
     while ( v4 )
     {
       if ( MmIsAddressValidEx((__int64)v6) )
       {
-        v29 = MmGetPhysicalAddress(v6);
-        v30 = IopAddPageToPageMap(
+        v28 = MmGetPhysicalAddress(v6);
+        v29 = IopAddPageToPageMap(
                 *(_QWORD *)(a1 + 24),
                 *(unsigned __int64 **)(a1 + 16),
                 *(unsigned __int64 **)(a1 + 32),
-                (unsigned __int64)v29.QuadPart >> 12,
+                (unsigned __int64)v28.QuadPart >> 12,
                 1LL,
                 *(_BYTE *)(a1 + 40) & 1,
                 0);
-        if ( v30 == -1073741789 )
+        if ( v29 == -1073741789 )
         {
           v14 = DumpCtlCheckErrorLocation(0xC0000023, 17301510);
           if ( v14 < 0 )
@@ -181,24 +181,25 @@ LABEL_17:
             goto LABEL_7;
           }
         }
-        else if ( v30 < 0 )
+        else if ( v29 < 0 )
         {
-          v28 = 0;
+          v27 = 0;
         }
       }
       v6 += 4096;
       --v4;
     }
-    if ( v28 == 1 )
+    if ( v27 == 1 )
     {
       return 0;
     }
-    v26 = DumpCtlCheckErrorLocation(0xC0000141, 17301509);
+    v26 = 17301509;
+    v25 = -1073741503;
 LABEL_38:
-    v14 = v26;
-    if ( v26 < 0 )
+    v14 = DumpCtlCheckErrorLocation(v25, v26);
+    if ( v14 < 0 )
     {
-      v8 = v27;
+      v8 = v30;
     }
   }
 LABEL_40:
@@ -209,7 +210,7 @@ LABEL_40:
       return (unsigned int)v14;
     }
 LABEL_44:
-    DumpCtlCheckExitStatus(v8, (unsigned int)v14);
+    DumpCtlCheckExitStatus(v8, v14);
     return (unsigned int)v14;
   }
   if ( (*(_DWORD *)(a1 + 40) & 1) == 0 )

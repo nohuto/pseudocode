@@ -12,7 +12,6 @@ void __fastcall PspWin32kProcessFreezeNotify(__int64 a1, __int64 a2, __int64 a3,
 {
   unsigned int v7; // esi
   char v8; // bl
-  unsigned int v9; // eax
   __int64 i; // rsi
 
   v7 = a1;
@@ -25,10 +24,10 @@ void __fastcall PspWin32kProcessFreezeNotify(__int64 a1, __int64 a2, __int64 a3,
   {
     v8 = 0;
   }
-  v9 = Win32kProcessFreezeChangeNotify(v7, a2, *(unsigned int *)a4);
+  Win32kProcessFreezeChangeNotify(v7, a2, *(unsigned int *)a4);
   if ( v8 )
   {
-    EtwTraceWin32kFreezeChangeNotifyStop(v7, a3, *a4, v9);
+    EtwTraceWin32kFreezeChangeNotifyStop(v7, a3, *a4);
   }
   for ( i = 0LL; (unsigned int)i < *(_DWORD *)a4; i = (unsigned int)(i + 1) )
   {

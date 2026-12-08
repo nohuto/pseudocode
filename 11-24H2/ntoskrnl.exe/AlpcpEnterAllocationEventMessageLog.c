@@ -22,7 +22,7 @@ __int64 __fastcall AlpcpEnterAllocationEventMessageLog(__int64 a1)
   char *v8; // rcx
   char **v9; // rax
 
-  v2 = KeAbPreAcquire((__int64)&AlpcpMessageLogLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&AlpcpMessageLogLock, 0LL);
   v3 = _interlockedbittestandset64((volatile signed __int32 *)&AlpcpMessageLogLock, 0LL);
   v4 = v2;
   if ( v3 )

@@ -369,144 +369,133 @@ __int64 __fastcall CResourceFactory::Create(
   char *v175; // rax
   CNineGridBrush *v176; // rax
   char *v177; // rax
-  __int64 v178; // rdx
-  __int64 v179; // rdx
-  void **v180; // rax
+  void **v178; // rax
+  unsigned int v179; // r8d
+  unsigned int v180; // r8d
   unsigned int v181; // r8d
   unsigned int v182; // r8d
-  unsigned int v183; // r8d
-  unsigned int v184; // r8d
-  char *v185; // rax
-  __int64 v186; // rdx
-  __int64 v187; // rdx
+  char *v183; // rax
+  char *v184; // rax
+  CParticleGenerator *v185; // rax
+  CParticleEmitterVisual *v186; // rax
+  CParticleEmitter *v187; // rax
   char *v188; // rax
-  __int64 v189; // rdx
-  __int64 v190; // rdx
-  CParticleGenerator *v191; // rax
-  CParticleEmitterVisual *v192; // rax
-  CParticleEmitter *v193; // rax
-  char *v194; // rax
-  __int64 v195; // rdx
-  __int64 v196; // rdx
+  unsigned int v189; // r8d
+  unsigned int v190; // r8d
+  unsigned int v191; // r8d
+  char *v192; // rax
+  char *v193; // rax
+  CPathGeometry *v194; // rax
+  CParticleVector4Behavior *v195; // rax
+  CPrimitiveGroup *v196; // rax
   unsigned int v197; // r8d
   unsigned int v198; // r8d
   unsigned int v199; // r8d
-  char *v200; // rax
+  unsigned int v200; // r8d
   char *v201; // rax
-  CPathGeometry *v202; // rax
-  CParticleVector4Behavior *v203; // rax
-  CPrimitiveGroup *v204; // rax
-  unsigned int v205; // r8d
-  unsigned int v206; // r8d
+  CProjectedShadowScene *v202; // rax
+  char *v203; // rax
+  CProjectedShadowCaster *v204; // rax
+  CProjectedShadow *v205; // rax
+  CPropertySet *v206; // rax
   unsigned int v207; // r8d
   unsigned int v208; // r8d
-  char *v209; // rax
-  CProjectedShadowScene *v210; // rax
-  char *v211; // rax
-  __int64 v212; // rdx
-  CProjectedShadowCaster *v213; // rax
-  CProjectedShadow *v214; // rax
-  CPropertySet *v215; // rax
+  unsigned int v209; // r8d
+  char *v210; // rax
+  CRectangleGeometry *v211; // rax
+  CRadialGradientBrush *v212; // rax
+  CGeometry *v213; // rax
+  char *v214; // rax
+  unsigned int v215; // r8d
   unsigned int v216; // r8d
   unsigned int v217; // r8d
   unsigned int v218; // r8d
-  char *v219; // rax
-  CRectangleGeometry *v220; // rax
-  CRadialGradientBrush *v221; // rax
-  CGeometry *v222; // rax
-  char *v223; // rax
-  unsigned int v224; // r8d
-  unsigned int v225; // r8d
-  unsigned int v226; // r8d
-  unsigned int v227; // r8d
-  unsigned int v228; // r8d
-  unsigned int v229; // r8d
-  unsigned int v230; // r8d
-  unsigned int v231; // r8d
-  CBaseAnimation *v232; // rax
-  CSaturationEffect *v233; // rax
-  char *v234; // rax
-  char *v235; // rax
-  CRenderData *v236; // rax
-  CRemoteRenderTarget *v237; // rax
-  CRemoteAppRenderTarget *v238; // rax
-  CRegionGeometry *v239; // rax
-  CRedirectVisual *v240; // rax
-  CScaleTransform *v241; // rax
-  unsigned int v242; // r8d
+  unsigned int v219; // r8d
+  unsigned int v220; // r8d
+  unsigned int v221; // r8d
+  unsigned int v222; // r8d
+  CBaseAnimation *v223; // rax
+  CSaturationEffect *v224; // rax
+  char *v225; // rax
+  char *v226; // rax
+  CRenderData *v227; // rax
+  CRemoteRenderTarget *v228; // rax
+  CRemoteAppRenderTarget *v229; // rax
+  CRegionGeometry *v230; // rax
+  CRedirectVisual *v231; // rax
+  CScaleTransform *v232; // rax
+  unsigned int v233; // r8d
+  unsigned int v234; // r8d
+  unsigned int v235; // r8d
+  unsigned int v236; // r8d
+  char *v237; // rax
+  CSceneMetallicRoughnessMaterial *v238; // rax
+  CSceneMeshRendererComponent *v239; // rax
+  CSceneMesh *v240; // rax
+  CScaleTransform3D *v241; // rax
+  CSceneNode *v242; // rax
   unsigned int v243; // r8d
   unsigned int v244; // r8d
   unsigned int v245; // r8d
-  char *v246; // rax
-  CSceneMetallicRoughnessMaterial *v247; // rax
-  CSceneMeshRendererComponent *v248; // rax
-  CSceneMesh *v249; // rax
-  CScaleTransform3D *v250; // rax
-  CSceneNode *v251; // rax
+  CShapeVisual *v246; // rax
+  CShadowEffect *v247; // rax
+  CSceneVisual *v248; // rax
+  CSceneSurfaceMaterialInput *v249; // rax
+  char *v250; // rax
+  unsigned int v251; // r8d
   unsigned int v252; // r8d
   unsigned int v253; // r8d
   unsigned int v254; // r8d
-  CShapeVisual *v255; // rax
-  CShadowEffect *v256; // rax
-  CSceneVisual *v257; // rax
-  CSceneSurfaceMaterialInput *v258; // rax
-  char *v259; // rax
-  unsigned int v260; // r8d
-  unsigned int v261; // r8d
-  unsigned int v262; // r8d
-  unsigned int v263; // r8d
-  unsigned int v264; // r8d
-  unsigned int v265; // r8d
-  unsigned int v266; // r8d
-  unsigned int v267; // r8d
-  CSpriteVisual *v268; // rax
-  CSpriteVectorShape *v269; // rax
-  char *v270; // rax
-  char *v271; // rax
-  CSnapshot *v272; // rax
-  char *v273; // rax
-  char *v274; // rax
-  char *v275; // rax
-  char *v276; // rax
-  CSuperWetInkVisual *v277; // rax
-  unsigned int v278; // r8d
+  unsigned int v255; // r8d
+  unsigned int v256; // r8d
+  unsigned int v257; // r8d
+  unsigned int v258; // r8d
+  CSpriteVisual *v259; // rax
+  CSpriteVectorShape *v260; // rax
+  char *v261; // rax
+  char *v262; // rax
+  CSnapshot *v263; // rax
+  char *v264; // rax
+  char *v265; // rax
+  char *v266; // rax
+  char *v267; // rax
+  CSuperWetInkVisual *v268; // rax
+  unsigned int v269; // r8d
+  unsigned int v270; // r8d
+  unsigned int v271; // r8d
+  unsigned int v272; // r8d
+  CTransform3DGroup *v273; // rax
+  CTextVisual *v274; // rax
+  CTableTransferEffect *v275; // rax
+  CSynchronousSuperWetInk *v276; // rax
+  CSurfaceBrush *v277; // rax
+  CTransformGroup *v278; // rax
   unsigned int v279; // r8d
   unsigned int v280; // r8d
   unsigned int v281; // r8d
-  CTransform3DGroup *v282; // rax
-  CTextVisual *v283; // rax
-  CTableTransferEffect *v284; // rax
-  CSynchronousSuperWetInk *v285; // rax
-  CSurfaceBrush *v286; // rax
-  CTransformGroup *v287; // rax
+  CViewBox *v282; // rax
+  CTurbulenceEffect *v283; // rax
+  CTransform3D *v284; // rax
+  CTransform *v285; // rax
+  CVirtualMonitorCaptureRenderTarget *v286; // rax
+  unsigned int v287; // r8d
   unsigned int v288; // r8d
   unsigned int v289; // r8d
   unsigned int v290; // r8d
-  CViewBox *v291; // rax
-  CTurbulenceEffect *v292; // rax
-  CTransform3D *v293; // rax
-  CTransform *v294; // rax
-  CVirtualMonitorCaptureRenderTarget *v295; // rax
-  unsigned int v296; // r8d
-  unsigned int v297; // r8d
-  unsigned int v298; // r8d
-  unsigned int v299; // r8d
-  unsigned int v300; // r8d
-  unsigned int v301; // r8d
-  unsigned int v302; // r8d
-  unsigned int v303; // r8d
-  CYCbCrSurface *v304; // rax
-  CWindowNode *v305; // rax
-  CWindowBackdropBrush *v306; // rax
-  CVisualSurface *v307; // rax
-  char *v308; // rax
-  char *v309; // rax
-  __int64 v310; // rdx
-  CVisualCapture *v311; // rax
-  CVisualBitmap *v312; // rax
-  CVisual *v313; // rax
+  unsigned int v291; // r8d
+  unsigned int v292; // r8d
+  unsigned int v293; // r8d
+  unsigned int v294; // r8d
+  CYCbCrSurface *v295; // rax
+  CWindowNode *v296; // rax
+  CWindowBackdropBrush *v297; // rax
+  CVisualSurface *v298; // rax
+  char *v299; // rax
+  char *v300; // rax
+  CVisualCapture *v301; // rax
+  CVisualBitmap *v302; // rax
+  CVisual *v303; // rax
   void *retaddr; // [rsp+58h] [rbp+0h]
-  char v316; // [rsp+70h] [rbp+18h]
 
   v7 = 0;
   if ( a3 > 0x6A )
@@ -517,26 +506,26 @@ __int64 __fastcall CResourceFactory::Create(
       {
         if ( a3 == 179 )
         {
-          v277 = (CSuperWetInkVisual *)CContent::operator new(0x2C8uLL);
-          if ( v277 )
+          v268 = (CSuperWetInkVisual *)CContent::operator new(0x2C8uLL);
+          if ( v268 )
           {
-            v13 = CSuperWetInkVisual::CSuperWetInkVisual(v277, a1);
+            v13 = CSuperWetInkVisual::CSuperWetInkVisual(v268, a1);
             goto LABEL_546;
           }
           goto LABEL_28;
         }
         if ( a3 > 0xA9 )
         {
-          v260 = a3 - 170;
-          if ( !v260 )
+          v251 = a3 - 170;
+          if ( !v251 )
           {
-            v276 = (char *)CDataSourceReader::operator new();
-            v19 = (CTransform3D *)v276;
-            if ( !v276 )
+            v267 = (char *)CDataSourceReader::operator new();
+            v19 = (CTransform3D *)v267;
+            if ( !v267 )
             {
               goto LABEL_28;
             }
-            CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v276 + 8));
+            CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v267 + 8));
             *((_QWORD *)v19 + 2) = a1;
             *((_QWORD *)v19 + 3) = 0LL;
             *((_QWORD *)v19 + 5) = 0LL;
@@ -544,14 +533,14 @@ __int64 __fastcall CResourceFactory::Create(
             v55 = &CSharedSectionBase::`vftable';
             goto LABEL_93;
           }
-          v261 = v260 - 1;
-          if ( !v261 )
+          v252 = v251 - 1;
+          if ( !v252 )
           {
-            v275 = (char *)CPrimitiveColor::operator new();
-            v19 = (CTransform3D *)v275;
-            if ( v275 )
+            v266 = (char *)CPrimitiveColor::operator new();
+            v19 = (CTransform3D *)v266;
+            if ( v266 )
             {
-              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v275 + 8));
+              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v266 + 8));
               *((_QWORD *)v19 + 3) = 0LL;
               *((_QWORD *)v19 + 2) = a1;
               *((_QWORD *)v19 + 5) = 0LL;
@@ -562,60 +551,60 @@ __int64 __fastcall CResourceFactory::Create(
             }
             goto LABEL_28;
           }
-          v262 = v261 - 1;
-          if ( v262 )
+          v253 = v252 - 1;
+          if ( v253 )
           {
-            v263 = v262 - 1;
-            if ( v263 )
+            v254 = v253 - 1;
+            if ( v254 )
             {
-              v264 = v263 - 1;
-              if ( !v264 )
+              v255 = v254 - 1;
+              if ( !v255 )
               {
-                v272 = (CSnapshot *)CContent::operator new(0x88uLL);
-                if ( v272 )
+                v263 = (CSnapshot *)CContent::operator new(0x88uLL);
+                if ( v263 )
                 {
-                  v13 = CSnapshot::CSnapshot(v272, a1);
+                  v13 = CSnapshot::CSnapshot(v263, a1);
                   goto LABEL_546;
                 }
                 goto LABEL_28;
               }
-              v265 = v264 - 1;
-              if ( v265 )
+              v256 = v255 - 1;
+              if ( v256 )
               {
-                v266 = v265 - 1;
-                if ( v266 )
+                v257 = v256 - 1;
+                if ( v257 )
                 {
-                  v267 = v266 - 1;
-                  if ( v267 )
+                  v258 = v257 - 1;
+                  if ( v258 )
                   {
-                    if ( v267 != 1 )
+                    if ( v258 != 1 )
                     {
                       goto LABEL_527;
                     }
-                    v268 = (CSpriteVisual *)CSpriteVisual::operator new();
-                    if ( v268 )
+                    v259 = (CSpriteVisual *)CSpriteVisual::operator new();
+                    if ( v259 )
                     {
-                      v13 = CSpriteVisual::CSpriteVisual(v268, a1);
+                      v13 = CSpriteVisual::CSpriteVisual(v259, a1);
                       goto LABEL_546;
                     }
                   }
                   else
                   {
-                    v269 = (CSpriteVectorShape *)CSpriteVectorShape::operator new();
-                    if ( v269 )
+                    v260 = (CSpriteVectorShape *)CSpriteVectorShape::operator new();
+                    if ( v260 )
                     {
-                      v13 = CSpriteVectorShape::CSpriteVectorShape(v269, a1);
+                      v13 = CSpriteVectorShape::CSpriteVectorShape(v260, a1);
                       goto LABEL_546;
                     }
                   }
                 }
                 else
                 {
-                  v270 = (char *)CPrimitiveColor::operator new();
-                  v19 = (CTransform3D *)v270;
-                  if ( v270 )
+                  v261 = (char *)CPrimitiveColor::operator new();
+                  v19 = (CTransform3D *)v261;
+                  if ( v261 )
                   {
-                    CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v270 + 8));
+                    CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v261 + 8));
                     *((_QWORD *)v19 + 3) = 0LL;
                     *((_QWORD *)v19 + 2) = a1;
                     *((_QWORD *)v19 + 5) = 0LL;
@@ -627,13 +616,13 @@ __int64 __fastcall CResourceFactory::Create(
                 }
                 goto LABEL_28;
               }
-              v271 = (char *)CSolidColorLegacyMilBrush::operator new();
-              v19 = (CTransform3D *)v271;
-              if ( !v271 )
+              v262 = (char *)CSolidColorLegacyMilBrush::operator new();
+              v19 = (CTransform3D *)v262;
+              if ( !v262 )
               {
                 goto LABEL_28;
               }
-              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v271 + 8));
+              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v262 + 8));
               *((_QWORD *)v19 + 3) = 0LL;
               *((_QWORD *)v19 + 2) = a1;
               *((_QWORD *)v19 + 5) = 0LL;
@@ -643,13 +632,13 @@ __int64 __fastcall CResourceFactory::Create(
             }
             else
             {
-              v273 = (char *)CSceneMesh::operator new();
-              v19 = (CTransform3D *)v273;
-              if ( !v273 )
+              v264 = (char *)CSceneMesh::operator new();
+              v19 = (CTransform3D *)v264;
+              if ( !v264 )
               {
                 goto LABEL_28;
               }
-              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v273 + 8));
+              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v264 + 8));
               *((_QWORD *)v19 + 3) = 0LL;
               *((_QWORD *)v19 + 2) = a1;
               *((_QWORD *)v19 + 5) = 0LL;
@@ -662,13 +651,13 @@ __int64 __fastcall CResourceFactory::Create(
           }
           else
           {
-            v274 = (char *)CContent::operator new(0x50uLL);
-            v19 = (CTransform3D *)v274;
-            if ( !v274 )
+            v265 = (char *)CContent::operator new(0x50uLL);
+            v19 = (CTransform3D *)v265;
+            if ( !v265 )
             {
               goto LABEL_28;
             }
-            CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v274 + 8));
+            CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v265 + 8));
             *((_QWORD *)v19 + 2) = a1;
             *((_QWORD *)v19 + 3) = 0LL;
             *((_QWORD *)v19 + 5) = 0LL;
@@ -679,13 +668,13 @@ __int64 __fastcall CResourceFactory::Create(
         }
         else if ( a3 == 169 )
         {
-          v259 = (char *)CSharedSection::operator new();
-          v19 = (CTransform3D *)v259;
-          if ( !v259 )
+          v250 = (char *)CSharedSection::operator new();
+          v19 = (CTransform3D *)v250;
+          if ( !v250 )
           {
             goto LABEL_28;
           }
-          CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v259 + 8));
+          CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v250 + 8));
           *((_QWORD *)v19 + 3) = 0LL;
           *((_QWORD *)v19 + 2) = a1;
           *((_QWORD *)v19 + 5) = 0LL;
@@ -697,52 +686,52 @@ __int64 __fastcall CResourceFactory::Create(
         {
           if ( a3 > 0xA1 )
           {
-            v252 = a3 - 165;
-            if ( v252 )
+            v243 = a3 - 165;
+            if ( v243 )
             {
-              v253 = v252 - 1;
-              if ( v253 )
+              v244 = v243 - 1;
+              if ( v244 )
               {
-                v254 = v253 - 1;
-                if ( v254 )
+                v245 = v244 - 1;
+                if ( v245 )
                 {
-                  if ( v254 != 1 )
+                  if ( v245 != 1 )
                   {
                     goto LABEL_527;
                   }
-                  v255 = (CShapeVisual *)CSpriteVisual::operator new();
-                  if ( v255 )
+                  v246 = (CShapeVisual *)CSpriteVisual::operator new();
+                  if ( v246 )
                   {
-                    v13 = CShapeVisual::CShapeVisual(v255, a1);
+                    v13 = CShapeVisual::CShapeVisual(v246, a1);
                     goto LABEL_546;
                   }
                 }
                 else
                 {
-                  v256 = (CShadowEffect *)CMeshGeometry2D::operator new();
-                  if ( v256 )
+                  v247 = (CShadowEffect *)CMeshGeometry2D::operator new();
+                  if ( v247 )
                   {
-                    v13 = CShadowEffect::CShadowEffect(v256, a1);
+                    v13 = CShadowEffect::CShadowEffect(v247, a1);
                     goto LABEL_546;
                   }
                 }
               }
               else
               {
-                v257 = (CSceneVisual *)CSceneVisual::operator new();
-                if ( v257 )
+                v248 = (CSceneVisual *)CSceneVisual::operator new();
+                if ( v248 )
                 {
-                  v13 = CSceneVisual::CSceneVisual(v257, a1);
+                  v13 = CSceneVisual::CSceneVisual(v248, a1);
                   goto LABEL_546;
                 }
               }
             }
             else
             {
-              v258 = (CSceneSurfaceMaterialInput *)CSceneSurfaceMaterialInput::operator new();
-              if ( v258 )
+              v249 = (CSceneSurfaceMaterialInput *)CSceneSurfaceMaterialInput::operator new();
+              if ( v249 )
               {
-                v13 = CSceneSurfaceMaterialInput::CSceneSurfaceMaterialInput(v258, a1);
+                v13 = CSceneSurfaceMaterialInput::CSceneSurfaceMaterialInput(v249, a1);
                 goto LABEL_546;
               }
             }
@@ -750,69 +739,69 @@ __int64 __fastcall CResourceFactory::Create(
           }
           if ( a3 == 161 )
           {
-            v251 = (CSceneNode *)CParticleVector2Behavior::operator new();
-            if ( v251 )
+            v242 = (CSceneNode *)CParticleVector2Behavior::operator new();
+            if ( v242 )
             {
-              v13 = CSceneNode::CSceneNode(v251, a1);
+              v13 = CSceneNode::CSceneNode(v242, a1);
               goto LABEL_546;
             }
             goto LABEL_28;
           }
-          v242 = a3 - 153;
-          if ( !v242 )
+          v233 = a3 - 153;
+          if ( !v233 )
           {
-            v250 = (CScaleTransform3D *)CHueRotationEffect::operator new();
-            if ( v250 )
+            v241 = (CScaleTransform3D *)CHueRotationEffect::operator new();
+            if ( v241 )
             {
-              v13 = CScaleTransform3D::CScaleTransform3D(v250, a1);
+              v13 = CScaleTransform3D::CScaleTransform3D(v241, a1);
               goto LABEL_546;
             }
             goto LABEL_28;
           }
-          v243 = v242 - 4;
-          if ( !v243 )
+          v234 = v233 - 4;
+          if ( !v234 )
           {
-            v249 = (CSceneMesh *)CSceneMesh::operator new();
-            if ( v249 )
+            v240 = (CSceneMesh *)CSceneMesh::operator new();
+            if ( v240 )
             {
-              v13 = CSceneMesh::CSceneMesh(v249, a1);
+              v13 = CSceneMesh::CSceneMesh(v240, a1);
               goto LABEL_546;
             }
             goto LABEL_28;
           }
-          v244 = v243 - 1;
-          if ( !v244 )
+          v235 = v234 - 1;
+          if ( !v235 )
           {
-            v248 = (CSceneMeshRendererComponent *)CSceneSurfaceMaterialInput::operator new();
-            if ( v248 )
+            v239 = (CSceneMeshRendererComponent *)CSceneSurfaceMaterialInput::operator new();
+            if ( v239 )
             {
-              v13 = CSceneMeshRendererComponent::CSceneMeshRendererComponent(v248, a1);
+              v13 = CSceneMeshRendererComponent::CSceneMeshRendererComponent(v239, a1);
               goto LABEL_546;
             }
             goto LABEL_28;
           }
-          v245 = v244 - 1;
-          if ( !v245 )
+          v236 = v235 - 1;
+          if ( !v236 )
           {
-            v247 = (CSceneMetallicRoughnessMaterial *)CHueRotationEffect::operator new();
-            if ( v247 )
+            v238 = (CSceneMetallicRoughnessMaterial *)CHueRotationEffect::operator new();
+            if ( v238 )
             {
-              v13 = CSceneMetallicRoughnessMaterial::CSceneMetallicRoughnessMaterial(v247, a1);
+              v13 = CSceneMetallicRoughnessMaterial::CSceneMetallicRoughnessMaterial(v238, a1);
               goto LABEL_546;
             }
             goto LABEL_28;
           }
-          if ( v245 != 1 )
+          if ( v236 != 1 )
           {
             goto LABEL_527;
           }
-          v246 = (char *)CSceneModelTransform::operator new();
-          v19 = (CTransform3D *)v246;
-          if ( !v246 )
+          v237 = (char *)CSceneModelTransform::operator new();
+          v19 = (CTransform3D *)v237;
+          if ( !v237 )
           {
             goto LABEL_28;
           }
-          CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v246 + 8));
+          CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v237 + 8));
           *((_QWORD *)v19 + 2) = a1;
           *((_QWORD *)v19 + 3) = 0LL;
           *((_QWORD *)v19 + 5) = 0LL;
@@ -825,86 +814,86 @@ LABEL_35:
       }
       if ( a3 > 0xC3 )
       {
-        v296 = a3 - 196;
-        if ( !v296 )
+        v287 = a3 - 196;
+        if ( !v287 )
         {
-          v313 = (CVisual *)CContent::operator new(0x2C0uLL);
-          if ( !v313 )
+          v303 = (CVisual *)CContent::operator new(0x2C0uLL);
+          if ( !v303 )
           {
             goto LABEL_549;
           }
-          v13 = CVisual::CVisual(v313, a1);
+          v13 = CVisual::CVisual(v303, a1);
           goto LABEL_546;
         }
-        v297 = v296 - 1;
-        if ( v297 )
+        v288 = v287 - 1;
+        if ( v288 )
         {
-          v298 = v297 - 1;
-          if ( v298 )
+          v289 = v288 - 1;
+          if ( v289 )
           {
-            v299 = v298 - 1;
-            if ( v299 )
+            v290 = v289 - 1;
+            if ( v290 )
             {
-              v300 = v299 - 2;
-              if ( v300 )
+              v291 = v290 - 2;
+              if ( v291 )
               {
-                v301 = v300 - 1;
-                if ( v301 )
+                v292 = v291 - 1;
+                if ( v292 )
                 {
-                  v302 = v301 - 1;
-                  if ( v302 )
+                  v293 = v292 - 1;
+                  if ( v293 )
                   {
-                    v303 = v302 - 1;
-                    if ( v303 )
+                    v294 = v293 - 1;
+                    if ( v294 )
                     {
-                      if ( v303 != 1 )
+                      if ( v294 != 1 )
                       {
                         goto LABEL_527;
                       }
-                      v304 = (CYCbCrSurface *)CParticleVector2Behavior::operator new();
-                      if ( v304 )
+                      v295 = (CYCbCrSurface *)CParticleVector2Behavior::operator new();
+                      if ( v295 )
                       {
-                        v13 = CYCbCrSurface::CYCbCrSurface(v304, a1);
+                        v13 = CYCbCrSurface::CYCbCrSurface(v295, a1);
                         goto LABEL_546;
                       }
                     }
                     else
                     {
-                      v305 = (CWindowNode *)CWindowNode::operator new();
-                      if ( v305 )
+                      v296 = (CWindowNode *)CWindowNode::operator new();
+                      if ( v296 )
                       {
-                        v13 = CWindowNode::CWindowNode(v305, a1);
+                        v13 = CWindowNode::CWindowNode(v296, a1);
                         goto LABEL_546;
                       }
                     }
                   }
                   else
                   {
-                    v306 = (CWindowBackdropBrush *)CWindowBackdropBrush::operator new();
-                    if ( v306 )
+                    v297 = (CWindowBackdropBrush *)CWindowBackdropBrush::operator new();
+                    if ( v297 )
                     {
-                      v13 = CWindowBackdropBrush::CWindowBackdropBrush(v306, a1);
+                      v13 = CWindowBackdropBrush::CWindowBackdropBrush(v297, a1);
                       goto LABEL_546;
                     }
                   }
                 }
                 else
                 {
-                  v307 = (CVisualSurface *)CContent::operator new(0xD0uLL);
-                  if ( v307 )
+                  v298 = (CVisualSurface *)CContent::operator new(0xD0uLL);
+                  if ( v298 )
                   {
-                    v13 = CVisualSurface::CVisualSurface(v307, a1);
+                    v13 = CVisualSurface::CVisualSurface(v298, a1);
                     goto LABEL_546;
                   }
                 }
               }
               else
               {
-                v308 = (char *)CVisualReferenceController::operator new();
-                v19 = (CTransform3D *)v308;
-                if ( v308 )
+                v299 = (char *)CVisualReferenceController::operator new();
+                v19 = (CTransform3D *)v299;
+                if ( v299 )
                 {
-                  CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v308 + 8));
+                  CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v299 + 8));
                   *((_QWORD *)v19 + 3) = 0LL;
                   *((_QWORD *)v19 + 2) = a1;
                   *((_QWORD *)v19 + 5) = 0LL;
@@ -917,20 +906,17 @@ LABEL_35:
             }
             else
             {
-              v309 = (char *)CContent::operator new(0x58uLL);
-              v19 = (CTransform3D *)v309;
-              if ( v309 )
+              v300 = (char *)CContent::operator new(0x58uLL);
+              v19 = (CTransform3D *)v300;
+              if ( v300 )
               {
-                CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v309 + 8));
-                LOBYTE(v310) = v316;
+                CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v300 + 8));
                 *((_QWORD *)v19 + 3) = 0LL;
                 *((_QWORD *)v19 + 2) = a1;
                 *((_QWORD *)v19 + 5) = 0LL;
                 *((_DWORD *)v19 + 8) = 0;
                 *(_QWORD *)v19 = &CVisualGroup::`vftable';
-                std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-                  (_QWORD *)v19 + 8,
-                  v310);
+                std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 8);
                 std::_Container_base0::_Alloc_proxy(
                   (CTransform3D *)((char *)v19 + 64),
                   (const struct std::_Fake_allocator *)&std::_Fake_alloc);
@@ -940,20 +926,20 @@ LABEL_35:
           }
           else
           {
-            v311 = (CVisualCapture *)CVisualCapture::operator new();
-            if ( v311 )
+            v301 = (CVisualCapture *)CVisualCapture::operator new();
+            if ( v301 )
             {
-              v13 = CVisualCapture::CVisualCapture(v311, a1);
+              v13 = CVisualCapture::CVisualCapture(v301, a1);
               goto LABEL_546;
             }
           }
         }
         else
         {
-          v312 = (CVisualBitmap *)CClipBrush::operator new();
-          if ( v312 )
+          v302 = (CVisualBitmap *)CClipBrush::operator new();
+          if ( v302 )
           {
-            v13 = CVisualBitmap::CVisualBitmap(v312, a1);
+            v13 = CVisualBitmap::CVisualBitmap(v302, a1);
             goto LABEL_546;
           }
         }
@@ -961,10 +947,10 @@ LABEL_35:
       }
       if ( a3 == 195 )
       {
-        v295 = (CVirtualMonitorCaptureRenderTarget *)CVirtualMonitorCaptureRenderTarget::operator new();
-        if ( v295 )
+        v286 = (CVirtualMonitorCaptureRenderTarget *)CVirtualMonitorCaptureRenderTarget::operator new();
+        if ( v286 )
         {
-          v13 = CVirtualMonitorCaptureRenderTarget::CVirtualMonitorCaptureRenderTarget(v295, a1);
+          v13 = CVirtualMonitorCaptureRenderTarget::CVirtualMonitorCaptureRenderTarget(v286, a1);
           goto LABEL_546;
         }
         goto LABEL_28;
@@ -973,129 +959,129 @@ LABEL_35:
       {
         if ( a3 == 189 )
         {
-          v287 = (CTransformGroup *)CSurfaceBrush::operator new();
-          if ( v287 )
+          v278 = (CTransformGroup *)CSurfaceBrush::operator new();
+          if ( v278 )
           {
-            v13 = CTransformGroup::CTransformGroup(v287, a1, a2);
+            v13 = CTransformGroup::CTransformGroup(v278, a1, a2);
             goto LABEL_546;
           }
         }
         else
         {
-          v278 = a3 - 181;
-          if ( v278 )
+          v269 = a3 - 181;
+          if ( v269 )
           {
-            v279 = v278 - 1;
-            if ( v279 )
+            v270 = v269 - 1;
+            if ( v270 )
             {
-              v280 = v279 - 1;
-              if ( v280 )
+              v271 = v270 - 1;
+              if ( v271 )
               {
-                v281 = v280 - 2;
-                if ( v281 )
+                v272 = v271 - 2;
+                if ( v272 )
                 {
-                  if ( v281 != 3 )
+                  if ( v272 != 3 )
                   {
                     goto LABEL_527;
                   }
-                  v282 = (CTransform3DGroup *)CTransform3DGroup::operator new();
-                  if ( v282 )
+                  v273 = (CTransform3DGroup *)CTransform3DGroup::operator new();
+                  if ( v273 )
                   {
-                    v13 = CTransform3DGroup::CTransform3DGroup(v282, a1, a2);
+                    v13 = CTransform3DGroup::CTransform3DGroup(v273, a1, a2);
                     goto LABEL_546;
                   }
                 }
                 else
                 {
-                  v283 = (CTextVisual *)CContent::operator new(0x308uLL);
-                  if ( v283 )
+                  v274 = (CTextVisual *)CContent::operator new(0x308uLL);
+                  if ( v274 )
                   {
-                    v13 = CTextVisual::CTextVisual(v283, a1);
+                    v13 = CTextVisual::CTextVisual(v274, a1);
                     goto LABEL_546;
                   }
                 }
               }
               else
               {
-                v284 = (CTableTransferEffect *)CTableTransferEffect::operator new();
-                if ( v284 )
+                v275 = (CTableTransferEffect *)CTableTransferEffect::operator new();
+                if ( v275 )
                 {
-                  v13 = CTableTransferEffect::CTableTransferEffect(v284, a1);
+                  v13 = CTableTransferEffect::CTableTransferEffect(v275, a1);
                   goto LABEL_546;
                 }
               }
             }
             else
             {
-              v285 = (CSynchronousSuperWetInk *)CContent::operator new(0x148uLL);
-              if ( v285 )
+              v276 = (CSynchronousSuperWetInk *)CContent::operator new(0x148uLL);
+              if ( v276 )
               {
-                v13 = CSynchronousSuperWetInk::CSynchronousSuperWetInk(v285, a1);
+                v13 = CSynchronousSuperWetInk::CSynchronousSuperWetInk(v276, a1);
                 goto LABEL_546;
               }
             }
           }
           else
           {
-            v286 = (CSurfaceBrush *)CSurfaceBrush::operator new();
-            if ( v286 )
+            v277 = (CSurfaceBrush *)CSurfaceBrush::operator new();
+            if ( v277 )
             {
-              v13 = CSurfaceBrush::CSurfaceBrush(v286, a1);
+              v13 = CSurfaceBrush::CSurfaceBrush(v277, a1);
               goto LABEL_546;
             }
           }
         }
         goto LABEL_28;
       }
-      v288 = a3 - 190;
-      if ( v288 )
+      v279 = a3 - 190;
+      if ( v279 )
       {
-        v289 = v288 - 1;
-        if ( v289 )
+        v280 = v279 - 1;
+        if ( v280 )
         {
-          v290 = v289 - 1;
-          if ( v290 )
+          v281 = v280 - 1;
+          if ( v281 )
           {
-            if ( v290 != 2 )
+            if ( v281 != 2 )
             {
               goto LABEL_527;
             }
-            v291 = (CViewBox *)CViewBox::operator new();
-            if ( v291 )
+            v282 = (CViewBox *)CViewBox::operator new();
+            if ( v282 )
             {
-              v13 = CViewBox::CViewBox(v291, a1);
+              v13 = CViewBox::CViewBox(v282, a1);
               goto LABEL_546;
             }
           }
           else
           {
-            v292 = (CTurbulenceEffect *)CTransform3DGroup::operator new();
-            if ( v292 )
+            v283 = (CTurbulenceEffect *)CTransform3DGroup::operator new();
+            if ( v283 )
             {
-              v13 = CTurbulenceEffect::CTurbulenceEffect(v292, a1);
+              v13 = CTurbulenceEffect::CTurbulenceEffect(v283, a1);
               goto LABEL_546;
             }
           }
           goto LABEL_28;
         }
-        v293 = (CTransform3D *)CSceneMesh::operator new();
-        v19 = v293;
-        if ( !v293 )
+        v284 = (CTransform3D *)CSceneMesh::operator new();
+        v19 = v284;
+        if ( !v284 )
         {
           goto LABEL_28;
         }
-        CTransform3D::CTransform3D(v293, a1, 0);
+        CTransform3D::CTransform3D(v284, a1, 0);
         v14 = &CTranslateTransform3D::`vftable';
       }
       else
       {
-        v294 = (CTransform *)CTranslateTransform::operator new();
-        v19 = v294;
-        if ( !v294 )
+        v285 = (CTransform *)CTranslateTransform::operator new();
+        v19 = v285;
+        if ( !v285 )
         {
           goto LABEL_28;
         }
-        CTransform::CTransform(v294, a1);
+        CTransform::CTransform(v285, a1);
         v14 = &CTranslateTransform::`vftable';
       }
     }
@@ -1103,10 +1089,10 @@ LABEL_35:
     {
       if ( a3 == 152 )
       {
-        v241 = (CScaleTransform *)CScaleTransform::operator new();
-        if ( v241 )
+        v232 = (CScaleTransform *)CScaleTransform::operator new();
+        if ( v232 )
         {
-          v13 = CScaleTransform::CScaleTransform(v241, a1);
+          v13 = CScaleTransform::CScaleTransform(v232, a1);
           goto LABEL_546;
         }
         goto LABEL_28;
@@ -1115,10 +1101,10 @@ LABEL_35:
       {
         if ( a3 == 129 )
         {
-          v204 = (CPrimitiveGroup *)CPrimitiveGroup::operator new();
-          if ( v204 )
+          v196 = (CPrimitiveGroup *)CPrimitiveGroup::operator new();
+          if ( v196 )
           {
-            v13 = CPrimitiveGroup::CPrimitiveGroup(v204, a1);
+            v13 = CPrimitiveGroup::CPrimitiveGroup(v196, a1);
             goto LABEL_546;
           }
           goto LABEL_28;
@@ -1127,42 +1113,42 @@ LABEL_35:
         {
           if ( a3 > 0x7C )
           {
-            v197 = a3 - 125;
-            if ( !v197 )
+            v189 = a3 - 125;
+            if ( !v189 )
             {
-              v203 = (CParticleVector4Behavior *)CParticleVector2Behavior::operator new();
-              if ( v203 )
+              v195 = (CParticleVector4Behavior *)CParticleVector2Behavior::operator new();
+              if ( v195 )
               {
-                v13 = CParticleVector4Behavior::CParticleVector4Behavior(v203, a1);
+                v13 = CParticleVector4Behavior::CParticleVector4Behavior(v195, a1);
                 goto LABEL_546;
               }
               goto LABEL_28;
             }
-            v198 = v197 - 1;
-            if ( !v198 )
+            v190 = v189 - 1;
+            if ( !v190 )
             {
-              v202 = (CPathGeometry *)CPathGeometry::operator new();
-              if ( v202 )
+              v194 = (CPathGeometry *)CPathGeometry::operator new();
+              if ( v194 )
               {
-                v13 = CPathGeometry::CPathGeometry(v202, a1);
+                v13 = CPathGeometry::CPathGeometry(v194, a1);
                 goto LABEL_546;
               }
               goto LABEL_28;
             }
-            v199 = v198 - 1;
-            if ( v199 )
+            v191 = v190 - 1;
+            if ( v191 )
             {
-              if ( v199 != 1 )
+              if ( v191 != 1 )
               {
                 goto LABEL_527;
               }
-              v200 = (char *)CPrimitiveColor::operator new();
-              v19 = (CTransform3D *)v200;
-              if ( !v200 )
+              v192 = (char *)CPrimitiveColor::operator new();
+              v19 = (CTransform3D *)v192;
+              if ( !v192 )
               {
                 goto LABEL_28;
               }
-              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v200 + 8));
+              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v192 + 8));
               *((_QWORD *)v19 + 2) = a1;
               *((_QWORD *)v19 + 3) = 0LL;
               *((_QWORD *)v19 + 5) = 0LL;
@@ -1171,13 +1157,13 @@ LABEL_35:
             }
             else
             {
-              v201 = (char *)CContent::operator new(0x50uLL);
-              v19 = (CTransform3D *)v201;
-              if ( !v201 )
+              v193 = (char *)CContent::operator new(0x50uLL);
+              v19 = (CTransform3D *)v193;
+              if ( !v193 )
               {
                 goto LABEL_28;
               }
-              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v201 + 8));
+              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v193 + 8));
               *((_QWORD *)v19 + 2) = a1;
               *((_QWORD *)v19 + 3) = 0LL;
               *((_QWORD *)v19 + 5) = 0LL;
@@ -1189,142 +1175,124 @@ LABEL_35:
           }
           if ( a3 == 124 )
           {
-            v194 = (char *)CParticleVector2Behavior::operator new();
-            v19 = (CTransform3D *)v194;
-            if ( !v194 )
+            v188 = (char *)CParticleVector2Behavior::operator new();
+            v19 = (CTransform3D *)v188;
+            if ( !v188 )
             {
               goto LABEL_28;
             }
-            CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v194 + 8));
-            LOBYTE(v195) = v316;
+            CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v188 + 8));
             *((_QWORD *)v19 + 3) = 0LL;
             *((_QWORD *)v19 + 2) = a1;
             *((_QWORD *)v19 + 5) = 0LL;
             *((_DWORD *)v19 + 8) = 0;
             *(_QWORD *)v19 = &CPropertyChangeResource::`vftable';
-            std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-              (_QWORD *)v19 + 11,
-              v195);
+            std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 11);
             std::_Container_base0::_Alloc_proxy(
               (CTransform3D *)((char *)v19 + 88),
               (const struct std::_Fake_allocator *)&std::_Fake_alloc);
-            LOBYTE(v196) = v316;
             *(_QWORD *)v19 = &CParticleBaseBehavior::`vftable';
             *((_QWORD *)v19 + 14) = &Particles::LinearKeyframeAnimation<Windows::Foundation::Numerics::float3>::`vftable';
-            std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-              (_QWORD *)v19 + 15,
-              v196);
+            std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 15);
             std::_Container_base0::_Alloc_proxy(
               (CTransform3D *)((char *)v19 + 120),
               (const struct std::_Fake_allocator *)&std::_Fake_alloc);
             *(_QWORD *)v19 = &CParticleVector3Behavior::`vftable'{for `CParticleVector3BehaviorGeneratedT<CParticleVector3Behavior,CParticleBaseBehavior>'};
-            v180 = &CParticleColorBehavior::`vftable'{for `Particles::LinearKeyframeAnimation<Windows::Foundation::Numerics::float3>'};
+            v178 = &CParticleColorBehavior::`vftable'{for `Particles::LinearKeyframeAnimation<Windows::Foundation::Numerics::float3>'};
           }
           else
           {
-            v181 = a3 - 119;
+            v179 = a3 - 119;
+            if ( !v179 )
+            {
+              v187 = (CParticleEmitter *)CContent::operator new(0x78uLL);
+              if ( v187 )
+              {
+                v13 = CParticleEmitter::CParticleEmitter(v187, a1);
+                goto LABEL_546;
+              }
+              goto LABEL_28;
+            }
+            v180 = v179 - 1;
+            if ( !v180 )
+            {
+              v186 = (CParticleEmitterVisual *)CParticleEmitterVisual::operator new();
+              if ( v186 )
+              {
+                v13 = CParticleEmitterVisual::CParticleEmitterVisual(v186, a1);
+                goto LABEL_546;
+              }
+              goto LABEL_28;
+            }
+            v181 = v180 - 1;
             if ( !v181 )
             {
-              v193 = (CParticleEmitter *)CContent::operator new(0x78uLL);
-              if ( v193 )
+              v185 = (CParticleGenerator *)CParticleGenerator::operator new();
+              if ( v185 )
               {
-                v13 = CParticleEmitter::CParticleEmitter(v193, a1);
+                v13 = CParticleGenerator::CParticleGenerator(v185, a1);
                 goto LABEL_546;
               }
               goto LABEL_28;
             }
             v182 = v181 - 1;
-            if ( !v182 )
+            if ( v182 )
             {
-              v192 = (CParticleEmitterVisual *)CParticleEmitterVisual::operator new();
-              if ( v192 )
-              {
-                v13 = CParticleEmitterVisual::CParticleEmitterVisual(v192, a1);
-                goto LABEL_546;
-              }
-              goto LABEL_28;
-            }
-            v183 = v182 - 1;
-            if ( !v183 )
-            {
-              v191 = (CParticleGenerator *)CParticleGenerator::operator new();
-              if ( v191 )
-              {
-                v13 = CParticleGenerator::CParticleGenerator(v191, a1);
-                goto LABEL_546;
-              }
-              goto LABEL_28;
-            }
-            v184 = v183 - 1;
-            if ( v184 )
-            {
-              if ( v184 != 1 )
+              if ( v182 != 1 )
               {
                 goto LABEL_527;
               }
-              v185 = (char *)CParticleVector2Behavior::operator new();
-              v19 = (CTransform3D *)v185;
-              if ( !v185 )
+              v183 = (char *)CParticleVector2Behavior::operator new();
+              v19 = (CTransform3D *)v183;
+              if ( !v183 )
               {
                 goto LABEL_28;
               }
-              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v185 + 8));
-              LOBYTE(v186) = v316;
+              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v183 + 8));
               *((_QWORD *)v19 + 3) = 0LL;
               *((_QWORD *)v19 + 2) = a1;
               *((_QWORD *)v19 + 5) = 0LL;
               *((_DWORD *)v19 + 8) = 0;
               *(_QWORD *)v19 = &CPropertyChangeResource::`vftable';
-              std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-                (_QWORD *)v19 + 11,
-                v186);
+              std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 11);
               std::_Container_base0::_Alloc_proxy(
                 (CTransform3D *)((char *)v19 + 88),
                 (const struct std::_Fake_allocator *)&std::_Fake_alloc);
-              LOBYTE(v187) = v316;
               *(_QWORD *)v19 = &CParticleBaseBehavior::`vftable';
               *((_QWORD *)v19 + 14) = &Particles::LinearKeyframeAnimation<Windows::Foundation::Numerics::float2>::`vftable';
-              std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-                (_QWORD *)v19 + 15,
-                v187);
+              std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 15);
               std::_Container_base0::_Alloc_proxy(
                 (CTransform3D *)((char *)v19 + 120),
                 (const struct std::_Fake_allocator *)&std::_Fake_alloc);
               *(_QWORD *)v19 = &CParticleVector2Behavior::`vftable'{for `CParticleVector2BehaviorGeneratedT<CParticleVector2Behavior,CParticleBaseBehavior>'};
-              v180 = &CParticleVector2Behavior::`vftable'{for `Particles::LinearKeyframeAnimation<Windows::Foundation::Numerics::float2>'};
+              v178 = &CParticleVector2Behavior::`vftable'{for `Particles::LinearKeyframeAnimation<Windows::Foundation::Numerics::float2>'};
             }
             else
             {
-              v188 = (char *)CParticleVector2Behavior::operator new();
-              v19 = (CTransform3D *)v188;
-              if ( !v188 )
+              v184 = (char *)CParticleVector2Behavior::operator new();
+              v19 = (CTransform3D *)v184;
+              if ( !v184 )
               {
                 goto LABEL_28;
               }
-              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v188 + 8));
-              LOBYTE(v189) = v316;
+              CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v184 + 8));
               *((_QWORD *)v19 + 3) = 0LL;
               *((_QWORD *)v19 + 2) = a1;
               *((_QWORD *)v19 + 5) = 0LL;
               *((_DWORD *)v19 + 8) = 0;
               *(_QWORD *)v19 = &CPropertyChangeResource::`vftable';
-              std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-                (_QWORD *)v19 + 11,
-                v189);
+              std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 11);
               std::_Container_base0::_Alloc_proxy(
                 (CTransform3D *)((char *)v19 + 88),
                 (const struct std::_Fake_allocator *)&std::_Fake_alloc);
-              LOBYTE(v190) = v316;
               *(_QWORD *)v19 = &CParticleBaseBehavior::`vftable';
               *((_QWORD *)v19 + 14) = &Particles::LinearKeyframeAnimation<float>::`vftable';
-              std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-                (_QWORD *)v19 + 15,
-                v190);
+              std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 15);
               std::_Container_base0::_Alloc_proxy(
                 (CTransform3D *)((char *)v19 + 120),
                 (const struct std::_Fake_allocator *)&std::_Fake_alloc);
               *(_QWORD *)v19 = &CParticleScalarBehavior::`vftable'{for `CParticleScalarBehaviorGeneratedT<CParticleScalarBehavior,CParticleBaseBehavior>'};
-              v180 = &CParticleScalarBehavior::`vftable'{for `Particles::LinearKeyframeAnimation<float>'};
+              v178 = &CParticleScalarBehavior::`vftable'{for `Particles::LinearKeyframeAnimation<float>'};
             }
           }
         }
@@ -1503,108 +1471,102 @@ LABEL_35:
             goto LABEL_28;
           }
           CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v177 + 8));
-          LOBYTE(v178) = v316;
           *((_QWORD *)v19 + 3) = 0LL;
           *((_QWORD *)v19 + 2) = a1;
           *((_QWORD *)v19 + 5) = 0LL;
           *((_DWORD *)v19 + 8) = 0;
           *(_QWORD *)v19 = &CPropertyChangeResource::`vftable';
-          std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-            (_QWORD *)v19 + 11,
-            v178);
+          std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 11);
           std::_Container_base0::_Alloc_proxy(
             (CTransform3D *)((char *)v19 + 88),
             (const struct std::_Fake_allocator *)&std::_Fake_alloc);
-          LOBYTE(v179) = v316;
           *(_QWORD *)v19 = &CParticleBaseBehavior::`vftable';
           *((_QWORD *)v19 + 14) = &Particles::LinearKeyframeAnimation<Windows::Foundation::Numerics::float3>::`vftable';
-          std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-            (_QWORD *)v19 + 15,
-            v179);
+          std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 15);
           std::_Container_base0::_Alloc_proxy(
             (CTransform3D *)((char *)v19 + 120),
             (const struct std::_Fake_allocator *)&std::_Fake_alloc);
           *(_QWORD *)v19 = &CParticleColorBehavior::`vftable'{for `CParticleColorBehaviorGeneratedT<CParticleColorBehavior,CParticleBaseBehavior>'};
-          v180 = &CParticleColorBehavior::`vftable'{for `Particles::LinearKeyframeAnimation<Windows::Foundation::Numerics::float3>'};
+          v178 = &CParticleColorBehavior::`vftable'{for `Particles::LinearKeyframeAnimation<Windows::Foundation::Numerics::float3>'};
         }
-        *((_QWORD *)v19 + 14) = v180;
+        *((_QWORD *)v19 + 14) = v178;
         goto LABEL_547;
       }
       if ( a3 > 0x8C )
       {
-        v224 = a3 - 141;
-        if ( !v224 )
+        v215 = a3 - 141;
+        if ( !v215 )
         {
-          v240 = (CRedirectVisual *)CSpriteVisual::operator new();
-          if ( v240 )
+          v231 = (CRedirectVisual *)CSpriteVisual::operator new();
+          if ( v231 )
           {
-            v13 = CRedirectVisual::CRedirectVisual(v240, a1);
+            v13 = CRedirectVisual::CRedirectVisual(v231, a1);
             goto LABEL_546;
           }
           goto LABEL_28;
         }
-        v225 = v224 - 1;
-        if ( !v225 )
+        v216 = v215 - 1;
+        if ( !v216 )
         {
-          v239 = (CRegionGeometry *)CScaleTransform::operator new();
-          if ( v239 )
-          {
-            v13 = CRegionGeometry::CRegionGeometry(v239, a1);
-            goto LABEL_546;
-          }
-          goto LABEL_28;
-        }
-        v226 = v225 - 1;
-        if ( !v226 )
-        {
-          v238 = (CRemoteAppRenderTarget *)CRemoteAppRenderTarget::operator new();
-          if ( v238 )
-          {
-            v13 = CRemoteAppRenderTarget::CRemoteAppRenderTarget(v238, a1);
-            goto LABEL_546;
-          }
-          goto LABEL_28;
-        }
-        v227 = v226 - 1;
-        if ( !v227 )
-        {
-          v237 = (CRemoteRenderTarget *)CContent::operator new(0x1D0uLL);
-          if ( v237 )
-          {
-            v13 = CRemoteRenderTarget::CRemoteRenderTarget(v237, a1);
-            goto LABEL_546;
-          }
-          goto LABEL_28;
-        }
-        v228 = v227 - 1;
-        if ( !v228 )
-        {
-          v236 = (CRenderData *)CContent::operator new(0x158uLL);
-          if ( v236 )
-          {
-            v13 = CRenderData::CRenderData(v236, a1);
-            goto LABEL_546;
-          }
-          goto LABEL_28;
-        }
-        v229 = v228 - 3;
-        if ( v229 )
-        {
-          v230 = v229 - 1;
+          v230 = (CRegionGeometry *)CScaleTransform::operator new();
           if ( v230 )
           {
-            v231 = v230 - 1;
-            if ( v231 )
+            v13 = CRegionGeometry::CRegionGeometry(v230, a1);
+            goto LABEL_546;
+          }
+          goto LABEL_28;
+        }
+        v217 = v216 - 1;
+        if ( !v217 )
+        {
+          v229 = (CRemoteAppRenderTarget *)CRemoteAppRenderTarget::operator new();
+          if ( v229 )
+          {
+            v13 = CRemoteAppRenderTarget::CRemoteAppRenderTarget(v229, a1);
+            goto LABEL_546;
+          }
+          goto LABEL_28;
+        }
+        v218 = v217 - 1;
+        if ( !v218 )
+        {
+          v228 = (CRemoteRenderTarget *)CContent::operator new(0x1D0uLL);
+          if ( v228 )
+          {
+            v13 = CRemoteRenderTarget::CRemoteRenderTarget(v228, a1);
+            goto LABEL_546;
+          }
+          goto LABEL_28;
+        }
+        v219 = v218 - 1;
+        if ( !v219 )
+        {
+          v227 = (CRenderData *)CContent::operator new(0x158uLL);
+          if ( v227 )
+          {
+            v13 = CRenderData::CRenderData(v227, a1);
+            goto LABEL_546;
+          }
+          goto LABEL_28;
+        }
+        v220 = v219 - 3;
+        if ( v220 )
+        {
+          v221 = v220 - 1;
+          if ( v221 )
+          {
+            v222 = v221 - 1;
+            if ( v222 )
             {
-              if ( v231 != 1 )
+              if ( v222 != 1 )
               {
                 goto LABEL_527;
               }
-              v232 = (CBaseAnimation *)CSceneSurfaceMaterialInput::operator new();
-              v19 = v232;
-              if ( v232 )
+              v223 = (CBaseAnimation *)CSceneSurfaceMaterialInput::operator new();
+              v19 = v223;
+              if ( v223 )
               {
-                CBaseAnimation::CBaseAnimation(v232, a1);
+                CBaseAnimation::CBaseAnimation(v223, a1);
                 v14 = &CScalar::`vftable'{for `CResource'};
                 *((_QWORD *)v19 + 8) = &CScalar::`vftable'{for `IAnimationResource'};
                 *(_QWORD *)v19 = &CScalar::`vftable'{for `CResource'};
@@ -1613,22 +1575,22 @@ LABEL_35:
             }
             else
             {
-              v233 = (CSaturationEffect *)CHueRotationEffect::operator new();
-              if ( v233 )
+              v224 = (CSaturationEffect *)CHueRotationEffect::operator new();
+              if ( v224 )
               {
-                v13 = CSaturationEffect::CSaturationEffect(v233, a1);
+                v13 = CSaturationEffect::CSaturationEffect(v224, a1);
                 goto LABEL_546;
               }
             }
             goto LABEL_28;
           }
-          v234 = (char *)CGeometryGroup::operator new();
-          v19 = (CTransform3D *)v234;
-          if ( !v234 )
+          v225 = (char *)CGeometryGroup::operator new();
+          v19 = (CTransform3D *)v225;
+          if ( !v225 )
           {
             goto LABEL_28;
           }
-          CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v234 + 8));
+          CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v225 + 8));
           *((_QWORD *)v19 + 3) = 0LL;
           *((_QWORD *)v19 + 2) = a1;
           *((_QWORD *)v19 + 5) = 0LL;
@@ -1641,13 +1603,13 @@ LABEL_35:
         }
         else
         {
-          v235 = (char *)CSceneMesh::operator new();
-          v19 = (CTransform3D *)v235;
-          if ( !v235 )
+          v226 = (char *)CSceneMesh::operator new();
+          v19 = (CTransform3D *)v226;
+          if ( !v226 )
           {
             goto LABEL_28;
           }
-          CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v235 + 8));
+          CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v226 + 8));
           *((_QWORD *)v19 + 3) = 0LL;
           *((_QWORD *)v19 + 2) = a1;
           *((_QWORD *)v19 + 5) = 0LL;
@@ -1661,13 +1623,13 @@ LABEL_35:
       }
       if ( a3 == 140 )
       {
-        v223 = (char *)CContent::operator new(0x50uLL);
-        v19 = (CTransform3D *)v223;
-        if ( !v223 )
+        v214 = (char *)CContent::operator new(0x50uLL);
+        v19 = (CTransform3D *)v214;
+        if ( !v214 )
         {
           goto LABEL_28;
         }
-        CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v223 + 8));
+        CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v214 + 8));
         *((_QWORD *)v19 + 2) = a1;
         *((_QWORD *)v19 + 3) = 0LL;
         *((_QWORD *)v19 + 5) = 0LL;
@@ -1680,53 +1642,50 @@ LABEL_35:
       {
         if ( a3 == 135 )
         {
-          v215 = (CPropertySet *)CProxyGeometry::operator new();
-          if ( v215 )
+          v206 = (CPropertySet *)CProxyGeometry::operator new();
+          if ( v206 )
           {
-            v13 = CPropertySet::CPropertySet(v215, a1);
+            v13 = CPropertySet::CPropertySet(v206, a1);
             goto LABEL_546;
           }
           goto LABEL_28;
         }
-        v205 = a3 - 130;
-        if ( !v205 )
+        v197 = a3 - 130;
+        if ( !v197 )
         {
-          v214 = (CProjectedShadow *)CProjectedShadow::operator new();
-          if ( v214 )
+          v205 = (CProjectedShadow *)CProjectedShadow::operator new();
+          if ( v205 )
           {
-            v13 = CProjectedShadow::CProjectedShadow(v214, a1);
+            v13 = CProjectedShadow::CProjectedShadow(v205, a1);
             goto LABEL_546;
           }
           goto LABEL_28;
         }
-        v206 = v205 - 1;
-        if ( !v206 )
+        v198 = v197 - 1;
+        if ( !v198 )
         {
-          v213 = (CProjectedShadowCaster *)CProjectedShadowScene::operator new();
-          if ( v213 )
+          v204 = (CProjectedShadowCaster *)CProjectedShadowScene::operator new();
+          if ( v204 )
           {
-            v13 = CProjectedShadowCaster::CProjectedShadowCaster(v213, a1);
+            v13 = CProjectedShadowCaster::CProjectedShadowCaster(v204, a1);
             goto LABEL_546;
           }
           goto LABEL_28;
         }
-        v207 = v206 - 1;
-        if ( !v207 )
+        v199 = v198 - 1;
+        if ( !v199 )
         {
-          v211 = (char *)CProjectedShadowReceiver::operator new();
-          v19 = (CTransform3D *)v211;
-          if ( v211 )
+          v203 = (char *)CProjectedShadowReceiver::operator new();
+          v19 = (CTransform3D *)v203;
+          if ( v203 )
           {
-            CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v211 + 8));
-            LOBYTE(v212) = v316;
+            CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v203 + 8));
             *((_QWORD *)v19 + 3) = 0LL;
             *((_QWORD *)v19 + 2) = a1;
             *((_QWORD *)v19 + 5) = 0LL;
             *((_DWORD *)v19 + 8) = 0;
             *(_QWORD *)v19 = &CProjectedShadowReceiver::`vftable';
-            std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>(
-              (_QWORD *)v19 + 9,
-              v212);
+            std::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>::_Compressed_pair<std::allocator<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>,std::_Vector_val<std::_Simple_types<Particles::ParticleKeyframe<Windows::Foundation::Numerics::float2>>>,1>((_QWORD *)v19 + 9);
             std::_Container_base0::_Alloc_proxy(
               (CTransform3D *)((char *)v19 + 72),
               (const struct std::_Fake_allocator *)&std::_Fake_alloc);
@@ -1735,28 +1694,28 @@ LABEL_35:
           }
           goto LABEL_28;
         }
-        v208 = v207 - 1;
-        if ( !v208 )
+        v200 = v199 - 1;
+        if ( !v200 )
         {
-          v210 = (CProjectedShadowScene *)CProjectedShadowScene::operator new();
-          if ( v210 )
+          v202 = (CProjectedShadowScene *)CProjectedShadowScene::operator new();
+          if ( v202 )
           {
-            v13 = CProjectedShadowScene::CProjectedShadowScene(v210, a1);
+            v13 = CProjectedShadowScene::CProjectedShadowScene(v202, a1);
             goto LABEL_546;
           }
           goto LABEL_28;
         }
-        if ( v208 != 1 )
+        if ( v200 != 1 )
         {
           goto LABEL_527;
         }
-        v209 = (char *)CPrimitiveColor::operator new();
-        v19 = (CTransform3D *)v209;
-        if ( !v209 )
+        v201 = (char *)CPrimitiveColor::operator new();
+        v19 = (CTransform3D *)v201;
+        if ( !v201 )
         {
           goto LABEL_28;
         }
-        CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v209 + 8));
+        CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v201 + 8));
         *((_QWORD *)v19 + 2) = a1;
         *((_QWORD *)v19 + 3) = 0LL;
         *((_QWORD *)v19 + 5) = 0LL;
@@ -1764,42 +1723,42 @@ LABEL_35:
         v25 = &CPropertyChangeResource::`vftable';
         goto LABEL_35;
       }
-      v216 = a3 - 136;
-      if ( v216 )
+      v207 = a3 - 136;
+      if ( v207 )
       {
-        v217 = v216 - 1;
-        if ( !v217 )
+        v208 = v207 - 1;
+        if ( !v208 )
         {
-          v221 = (CRadialGradientBrush *)CBrush::operator new();
-          if ( v221 )
+          v212 = (CRadialGradientBrush *)CBrush::operator new();
+          if ( v212 )
           {
-            v13 = CRadialGradientBrush::CRadialGradientBrush(v221, a1);
+            v13 = CRadialGradientBrush::CRadialGradientBrush(v212, a1);
             goto LABEL_546;
           }
           goto LABEL_28;
         }
-        v218 = v217 - 1;
-        if ( !v218 )
+        v209 = v208 - 1;
+        if ( !v209 )
         {
-          v220 = (CRectangleGeometry *)CRectangleGeometry::operator new();
-          if ( v220 )
+          v211 = (CRectangleGeometry *)CRectangleGeometry::operator new();
+          if ( v211 )
           {
-            v13 = CRectangleGeometry::CRectangleGeometry(v220, a1);
+            v13 = CRectangleGeometry::CRectangleGeometry(v211, a1);
             goto LABEL_546;
           }
           goto LABEL_28;
         }
-        if ( v218 != 1 )
+        if ( v209 != 1 )
         {
           goto LABEL_527;
         }
-        v219 = (char *)CContent::operator new(0x60uLL);
-        v19 = (CTransform3D *)v219;
-        if ( !v219 )
+        v210 = (char *)CContent::operator new(0x60uLL);
+        v19 = (CTransform3D *)v210;
+        if ( !v210 )
         {
           goto LABEL_28;
         }
-        CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v219 + 8));
+        CMILRefCountImpl::CMILRefCountImpl((CMILRefCountImpl *)(v210 + 8));
         *((_QWORD *)v19 + 2) = a1;
         *((_QWORD *)v19 + 3) = 0LL;
         *((_QWORD *)v19 + 5) = 0LL;
@@ -1809,13 +1768,13 @@ LABEL_35:
         *((_OWORD *)v19 + 5) = 0LL;
         goto LABEL_35;
       }
-      v222 = (CGeometry *)CProxyGeometry::operator new();
-      v19 = v222;
-      if ( !v222 )
+      v213 = (CGeometry *)CProxyGeometry::operator new();
+      v19 = v213;
+      if ( !v213 )
       {
         goto LABEL_28;
       }
-      CGeometry::CGeometry(v222, a1);
+      CGeometry::CGeometry(v213, a1);
       v14 = (const unsigned __int64 *)&CProxyGeometry::`vftable';
     }
     *(_QWORD *)v19 = v14;

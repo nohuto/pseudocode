@@ -34,12 +34,12 @@ __int64 __fastcall lambda_90eeaad31fafc22b92f6e98792a36acd_::operator()(__int64 
     if ( **(_BYTE **)(a1 + 8) )
     {
       v4 = **(_QWORD **)(a1 + 24);
-      *std::map<HWND__ *,unsigned __int64>::operator[]((__int64 *)*v3 + 72, &v12) = v4;
+      *(_QWORD *)std::map<HWND__ *,unsigned __int64>::operator[]((__int64 *)*v3 + 72, &v12) = v4;
     }
     else
     {
       std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,unsigned __int64>>,0>>::erase(
-        (__int64 **)*v3 + 72,
+        (_QWORD *)*v3 + 72,
         &v12);
     }
   }

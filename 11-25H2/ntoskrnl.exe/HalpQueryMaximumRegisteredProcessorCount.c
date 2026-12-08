@@ -25,11 +25,10 @@
  *     ZwQueryLicenseValue
  */
 
-__int64 __fastcall HalpQueryMaximumRegisteredProcessorCount(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 HalpQueryMaximumRegisteredProcessorCount()
 {
   __int64 result; // rax
-  __int64 v5; // rcx
-  int v6; // ett
+  int v1; // ett
   unsigned __int32 MaximumProcessorCount; // ebx
   struct _KPRCB *CurrentPrcb; // rax
   UNICODE_STRING DestinationString; // [rsp+30h] [rbp-10h] BYREF
@@ -45,14 +44,13 @@ __int64 __fastcall HalpQueryMaximumRegisteredProcessorCount(__int64 a1, __int64 
   LODWORD(result) = dword_140E102E4;
   do
   {
-    v5 = (unsigned int)result;
-    v6 = result;
+    v1 = result;
     result = (unsigned int)_InterlockedCompareExchange(&dword_140E102E4, result, result);
   }
-  while ( v6 != (_DWORD)result );
+  while ( v1 != (_DWORD)result );
   if ( !(_DWORD)result )
   {
-    MaximumProcessorCount = HalQueryMaximumProcessorCount(v5, a2, a3, a4);
+    MaximumProcessorCount = HalQueryMaximumProcessorCount();
     if ( MaximumProcessorCount > 0x800 )
     {
       MaximumProcessorCount = 2048;

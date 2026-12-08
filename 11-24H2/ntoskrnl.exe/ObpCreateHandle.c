@@ -299,7 +299,7 @@ LABEL_131:
       ObfReferenceObjectWithTag((PVOID)a2, 'nHbO');
       v60 = (void *)a2;
     }
-    Handle = ExCreateHandleEx(v68, a2 - 48, v56, a6, (__int64)v67);
+    Handle = ExCreateHandleEx(v68, a2 - 48, v56, a6, v67);
     if ( !Handle )
     {
       ObpDecrementHandleCount(PROCESS, a2 - 48);

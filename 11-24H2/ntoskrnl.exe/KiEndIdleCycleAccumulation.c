@@ -151,9 +151,9 @@ void __fastcall KiEndIdleCycleAccumulation(struct _KPRCB *a1, __int64 a2)
         {
           v72 = *(_QWORD *)(v8 + 200);
           InternalData = HalpTimerGetInternalData(v8);
-          if ( *(__int64 (**)(__int64))(v8 + 112) == HalpHpetQueryCounter )
+          if ( *(__int64 (**)())(v8 + 112) == HalpHpetQueryCounter )
           {
-            Counter = HalpHpetQueryCounter(InternalData);
+            Counter = HalpHpetQueryCounter();
           }
           else
           {
@@ -349,9 +349,9 @@ LABEL_76:
     {
       v60 = *(_QWORD *)(v8 + 200);
       v61 = HalpTimerGetInternalData(v8);
-      if ( *(__int64 (**)(__int64))(v8 + 112) == HalpHpetQueryCounter )
+      if ( *(__int64 (**)())(v8 + 112) == HalpHpetQueryCounter )
       {
-        v62 = HalpHpetQueryCounter(v61);
+        v62 = HalpHpetQueryCounter();
       }
       else
       {

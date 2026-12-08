@@ -21,7 +21,7 @@ __int64 __fastcall CPCSettingsFolder::BindToObject(
   *a5 = 0LL;
   if ( _(a4, &IID_IPropertyStore) )
   {
-    return CItemIDFactory<PCSETTINGIDL,2226236028>::GetPropertyStorageFromIDList(v7, v6, v5, v6);
+    return CItemIDFactory<PCSETTINGIDL,2226236028>::GetPropertyStorageFromIDList(v7, v6, v5);
   }
   else
   {

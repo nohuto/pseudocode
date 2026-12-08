@@ -695,7 +695,7 @@ LABEL_20:
             || (*(_BYTE *)(v12[8].AllocationSize.QuadPart + 65) & 3) != 0
             && (*(_DWORD *)(v12[2].AllocationSize.QuadPart + 4) & 0x20) != 0 )
           {
-            MatchingLcbPair = NtfsFindMatchingLcbPair(v12, 0LL);
+            MatchingLcbPair = NtfsFindMatchingLcbPair(v12);
             LowPart = v12[1].FileSize.LowPart;
             v247 = LowPart;
             if ( MatchingLcbPair )
@@ -1002,7 +1002,7 @@ LABEL_556:
               || (*(_BYTE *)(v12[8].AllocationSize.QuadPart + 65) & 3) != 0
               && (*(_DWORD *)(v12[2].AllocationSize.QuadPart + 4) & 0x20) != 0 )
             {
-              v125 = (unsigned int *)NtfsFindMatchingLcbPair(v12, 0LL);
+              v125 = (unsigned int *)NtfsFindMatchingLcbPair(v12);
               ++*(_WORD *)(*(_QWORD *)v209 + 188LL);
               ++*(_DWORD *)(v122 + 20);
               if ( v125 )
@@ -1649,7 +1649,7 @@ LABEL_55:
     }
     else
     {
-      v150 = NtfsFindMatchingLcbPair((_QWORD *)v219, 0LL);
+      v150 = NtfsFindMatchingLcbPair((_QWORD *)v219);
       v53 = (__int64)v150;
       v233 = (__int64)v150;
       if ( v150 && *((_DWORD *)v150 + 47) )

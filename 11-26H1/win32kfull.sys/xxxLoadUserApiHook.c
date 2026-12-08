@@ -16,46 +16,42 @@ __int64 xxxLoadUserApiHook()
   struct tagTHREADINFO *v0; // rdi
   __int64 v1; // rdx
   __int64 v2; // rcx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  unsigned int v9; // ebx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // r8
+  __int64 v6; // r9
+  unsigned int v7; // ebx
   __int64 CurrentProcess; // rax
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  __int64 v15; // rcx
-  __int64 v16; // rdx
-  __int64 v17; // rdx
-  __int64 v18; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rcx
+  __int64 v12; // rdx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
 
   v0 = PtiCurrent();
-  v9 = 0;
-  if ( !IsInsideUserApiHook(v2, v1, v3, v4) )
+  v7 = 0;
+  if ( !IsInsideUserApiHook(v2, v1) )
   {
     return 0LL;
   }
-  CurrentProcess = PsGetCurrentProcess(v6, v5, v7, v8);
+  CurrentProcess = PsGetCurrentProcess(v4, v3, v5, v6);
   if ( (unsigned int)PsIsProtectedProcess(CurrentProcess)
-    || (unsigned int)PsGetWin32KFilterSet(v12, v11) == 5
+    || (unsigned int)PsGetWin32KFilterSet(v10, v9) == 5
     || (_InterlockedCompareExchange((volatile signed __int32 *)v0 + 130, 0, 0) & 0x1000000D) != 0 )
   {
     return 0LL;
   }
-  v15 = *((_QWORD *)v0 + 57);
-  v16 = *(unsigned int *)(v15 + 12);
-  if ( (v16 & 0x80u) == 0LL )
+  v11 = *((_QWORD *)v0 + 57);
+  v12 = *(unsigned int *)(v11 + 12);
+  if ( (v12 & 0x80u) == 0LL )
   {
-    v18 = *(unsigned int *)(W32GetUserSessionState(v15, v16, v13, v14) + 65344);
+    v14 = *(unsigned int *)(W32GetUserSessionState(v11, v12) + 65344);
   }
   else
   {
-    v18 = *(unsigned int *)(W32GetUserSessionState(v15, v16, v13, v14) + 65868);
+    v14 = *(unsigned int *)(W32GetUserSessionState(v11, v12) + 65868);
   }
-  LOBYTE(v9) = xxxLoadHmodIndex(v18, v17) != 0;
-  return v9;
+  LOBYTE(v7) = xxxLoadHmodIndex(v14, v13) != 0;
+  return v7;
 }

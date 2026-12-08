@@ -38,24 +38,23 @@ __int64 __fastcall MmMapDriverTablePage(unsigned __int64 a1, __int64 a2, __int64
   __int64 v15; // rax
   ULONG_PTR ContainingPageTable; // rdi
   __int64 v17; // rdi
-  unsigned int SecurePageState; // eax
   __int64 DemandZeroPte; // rax
-  unsigned int v20; // edx
-  unsigned __int64 v21; // r11
-  int v22; // r10d
-  __int64 v23; // rcx
+  unsigned int v19; // edx
+  unsigned __int64 v20; // r11
+  int v21; // r10d
+  __int64 v22; // rcx
+  __int64 v23; // rdx
   __int64 v24; // rdx
-  __int64 v25; // rdx
   __int64 result; // rax
-  char v27; // [rsp+80h] [rbp+18h]
-  unsigned int v28; // [rsp+88h] [rbp+20h] BYREF
+  char v26; // [rsp+80h] [rbp+18h]
+  unsigned int v27; // [rsp+88h] [rbp+20h] BYREF
 
   v4 = 1;
   if ( a4 != 2 )
   {
     v4 = 3;
   }
-  v27 = v4;
+  v26 = v4;
   v6 = 0;
   v7 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v8 = ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
@@ -77,12 +76,12 @@ __int64 __fastcall MmMapDriverTablePage(unsigned __int64 a1, __int64 a2, __int64
     PteShadow = MiReadPteShadow(v7, *(_QWORD *)v7);
   }
   v11 = 48 * a2 - 0x220000000000LL;
-  v28 = 0;
+  v27 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v28);
+      KeYieldProcessorEx(&v27);
     }
     while ( *(__int64 *)(v11 + 24) < 0 );
   }
@@ -118,36 +117,36 @@ __int64 __fastcall MmMapDriverTablePage(unsigned __int64 a1, __int64 a2, __int64
   ContainingPageTable = MiGetContainingPageTable(v7);
   MiSetPfnContainingFrame(48 * a2 - 0x220000000000LL, ContainingPageTable);
   v17 = 48 * ContainingPageTable - 0x220000000000LL;
-  v28 = 0;
+  v27 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v28);
+      KeYieldProcessorEx(&v27);
     }
     while ( *(__int64 *)(v17 + 24) < 0 );
   }
   *(_QWORD *)(v17 + 24) = (*(_QWORD *)(v17 + 24) + 1LL) ^ (*(_QWORD *)(v17 + 24) ^ (*(_QWORD *)(v17 + 24) + 1LL)) & 0xC000000000000000uLL;
   _InterlockedAnd64((volatile signed __int64 *)(v17 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-  SecurePageState = MiGetSecurePageState(48 * a2 - 0x220000000000LL);
-  DemandZeroPte = MiMakeDemandZeroPte(v27, SecurePageState);
+  MiGetSecurePageState(48 * a2 - 0x220000000000LL);
+  DemandZeroPte = MiMakeDemandZeroPte(v26);
   *(_QWORD *)(v11 + 16) = DemandZeroPte;
-  *(_QWORD *)(v11 + 16) = MiUpdatePageFileHighInPte(DemandZeroPte, v20);
+  *(_QWORD *)(v11 + 16) = MiUpdatePageFileHighInPte(DemandZeroPte, v19);
   *(_QWORD *)(((48 * a2) | 8) - 0x220000000000LL) = v7;
   *(_DWORD *)(v11 + 32) = (*(_DWORD *)(v11 + 32) + 1) ^ (*(_DWORD *)(v11 + 32) ^ (*(_DWORD *)(v11 + 32) + 1)) & 0xFFFF0000;
-  _InterlockedAnd64((volatile signed __int64 *)(v11 + 24), v21);
-  *(_QWORD *)v7 = MiMakeValidPte(v7, a2, v22 | 0x20000000u);
+  _InterlockedAnd64((volatile signed __int64 *)(v11 + 24), v20);
+  *(_QWORD *)v7 = MiMakeValidPte(v7, a2, v21 | 0x20000000u);
   if ( !PteShadow )
   {
-    MiIncreaseUsedPtes(v23, v8, 1u, 2);
+    MiIncreaseUsedPtes(v22, v8, 1u, 2);
   }
   MiUnlockPageTableInternal((__int64)&unk_140E371C0, v8);
-  LOBYTE(v24) = 17;
-  MiUnlockWorkingSetShared(&unk_140E371C0, v24);
+  LOBYTE(v23) = 17;
+  MiUnlockWorkingSetShared(&unk_140E371C0, v23);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v25) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v25);
+    LOBYTE(v24) = CurrentIrql;
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v24);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

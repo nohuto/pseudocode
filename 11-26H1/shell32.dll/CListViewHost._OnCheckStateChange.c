@@ -17,31 +17,29 @@ void __fastcall CListViewHost::_OnCheckStateChange(HDSA **this, unsigned int a2,
 {
   int v5; // ebx
   UINT uOldState; // esi
-  __int64 v7; // r8
+  __int64 v7; // rcx
   unsigned int v8; // eax
   __int64 v9; // rcx
-  unsigned int v10; // eax
-  __int64 v11; // rcx
-  struct IListControlHost *v12; // [rsp+20h] [rbp-38h] BYREF
-  struct IItem *v13; // [rsp+28h] [rbp-30h] BYREF
+  struct IListControlHost *v10; // [rsp+20h] [rbp-38h] BYREF
+  struct IItem *v11; // [rsp+28h] [rbp-30h] BYREF
 
-  v13 = 0LL;
-  if ( (int)CListViewHost::_GetItem((CListViewHost *)this, a2, &v13) >= 0 )
+  v11 = 0LL;
+  if ( (int)CListViewHost::_GetItem((CListViewHost *)this, a2, &v11) >= 0 )
   {
     v5 = (unsigned __int8)HIBYTE(LOWORD(a3->uNewState)) >> 4;
     uOldState = a3->uOldState;
     if ( ((_DWORD)this[129] & 0x8000000) == 0 )
     {
-      CSelectionManager::SetCheckState(this[112], v13, v5);
+      CSelectionManager::SetCheckState(this[112], v11, v5);
     }
-    v12 = 0LL;
-    if ( (int)CListViewHost::_GetHost((CListViewHost *)this, &v12) >= 0 )
+    v10 = 0LL;
+    if ( (int)CListViewHost::_GetHost((CListViewHost *)this, &v10) >= 0 )
     {
-      v8 = CListViewHost::_CheckStateToItemFlags((__int64)v12, v5, v7);
-      v10 = CListViewHost::_CheckStateToItemFlags(v9, (unsigned __int16)uOldState >> 12, v8);
-      (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v11 + 56LL))(v11, v10);
+      CListViewHost::_CheckStateToItemFlags((__int64)v10, v5);
+      v8 = CListViewHost::_CheckStateToItemFlags(v7, (unsigned __int16)uOldState >> 12);
+      (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v9 + 56LL))(v9, v8);
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v12);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v10);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v13);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v11);
 }

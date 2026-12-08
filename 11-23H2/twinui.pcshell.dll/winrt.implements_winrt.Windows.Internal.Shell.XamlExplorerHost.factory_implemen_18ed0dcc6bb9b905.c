@@ -8,26 +8,24 @@
 
 __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlExplorerHostChildWindow,winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindowFactory>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
-  __int64 v5; // r8
-  __int64 v6; // rax
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  __int64 v4; // r8
+  __int64 v5; // rax
 
-  if ( winrt::operator==(a2, L"5", a3, a1) )
+  if ( winrt::operator==(a2, L"5") )
   {
-    v6 = v4 + 16;
-    return v6 & -(__int64)(v4 != 0);
+    v5 = v3 + 16;
+    return v5 & -(__int64)(v3 != 0);
   }
   if ( winrt::operator==(
-         v3,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindowFactory>,
-         0LL) )
+         v2,
+         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindowFactory>) )
   {
-    v6 = v4 + 24;
-    return v6 & -(__int64)(v4 != 0);
+    v5 = v3 + 24;
+    return v5 & -(__int64)(v3 != 0);
   }
-  return v5;
+  return v4;
 }

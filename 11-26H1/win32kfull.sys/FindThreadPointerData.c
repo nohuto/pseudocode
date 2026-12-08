@@ -15,19 +15,15 @@
  *     <none>
  */
 
-struct tagTHREADPOINTERDATA *__fastcall FindThreadPointerData(
-        struct _LIST_ENTRY *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+struct tagTHREADPOINTERDATA *__fastcall FindThreadPointerData(struct _LIST_ENTRY *a1, __int64 a2)
 {
-  unsigned __int16 v4; // bx
+  unsigned __int16 v2; // bx
   __int64 UserSessionState; // rax
 
-  v4 = a2;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  v2 = a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   return (struct tagTHREADPOINTERDATA *)CTouchProcessor::FindThreadPointerData(
                                           *(_QWORD *)(UserSessionState + 3248),
                                           (__int64)a1,
-                                          v4);
+                                          v2);
 }

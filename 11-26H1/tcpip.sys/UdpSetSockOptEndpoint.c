@@ -95,91 +95,88 @@ __int64 __fastcall UdpSetSockOptEndpoint(
   __int64 v63; // rax
   void *v64; // rsi
   _QWORD *v65; // rax
-  __int64 v66; // rdx
-  __int64 *v67; // rdx
-  _KLOCK_QUEUE_HANDLE *v68; // rcx
-  __int64 v69; // rbx
-  __int64 v70; // rsi
-  int v71; // eax
-  __int64 v72; // rax
-  void *v73; // rsi
-  __int64 *v74; // rax
-  _QWORD *v75; // rcx
-  __int64 v76; // rdx
-  __int64 v77; // rdx
-  int v78; // r8d
-  __int16 v79; // ax
-  KSPIN_LOCK v80; // r13
-  PKSPIN_LOCK v81; // r12
-  int v82; // r8d
-  PKSPIN_LOCK v83; // rax
-  char *v84; // rcx
-  int *v85; // rax
-  int *v86; // rcx
-  _KSPIN_LOCK_QUEUE *v87; // rax
-  _KSPIN_LOCK_QUEUE *v88; // rdx
-  KSPIN_LOCK v89; // rcx
-  KSPIN_LOCK v90; // r8
-  int v91; // r12d
-  __int64 v92; // rax
-  __int64 (__fastcall *v93)(__int64); // rax
-  int v94; // eax
-  size_t *v95; // r8
-  __int64 v97; // [rsp+28h] [rbp-D8h]
-  __int64 v98; // [rsp+30h] [rbp-D0h]
-  __int64 v99; // [rsp+38h] [rbp-C8h]
-  int v100; // [rsp+40h] [rbp-C0h]
+  __int64 *v66; // rdx
+  _KLOCK_QUEUE_HANDLE *v67; // rcx
+  __int64 v68; // rbx
+  __int64 v69; // rsi
+  int v70; // eax
+  __int64 v71; // rax
+  void *v72; // rsi
+  __int64 *v73; // rax
+  _QWORD *v74; // rcx
+  int v75; // r8d
+  __int16 v76; // ax
+  KSPIN_LOCK v77; // r13
+  PKSPIN_LOCK v78; // r12
+  int v79; // r8d
+  PKSPIN_LOCK v80; // rax
+  char *v81; // rcx
+  int *v82; // rax
+  int *v83; // rcx
+  _KSPIN_LOCK_QUEUE *v84; // rax
+  _KSPIN_LOCK_QUEUE *v85; // rdx
+  KSPIN_LOCK v86; // rcx
+  KSPIN_LOCK v87; // r8
+  int v88; // r12d
+  __int64 v89; // rax
+  __int64 (__fastcall *v90)(__int64); // rax
+  int v91; // eax
+  size_t *v92; // r8
+  __int64 v94; // [rsp+28h] [rbp-D8h]
+  __int64 v95; // [rsp+30h] [rbp-D0h]
+  __int64 v96; // [rsp+38h] [rbp-C8h]
+  int v97; // [rsp+40h] [rbp-C0h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-B0h] BYREF
-  int v102; // [rsp+68h] [rbp-98h]
-  _DWORD *v103; // [rsp+70h] [rbp-90h] BYREF
-  int v104; // [rsp+78h] [rbp-88h]
-  _DWORD *v105; // [rsp+80h] [rbp-80h]
-  KSPIN_LOCK v106; // [rsp+88h] [rbp-78h]
-  _KLOCK_QUEUE_HANDLE v107; // [rsp+90h] [rbp-70h] BYREF
-  _KSPIN_LOCK_QUEUE *v108; // [rsp+A8h] [rbp-58h]
-  KSPIN_LOCK *v109; // [rsp+B0h] [rbp-50h]
-  int *v110; // [rsp+B8h] [rbp-48h]
-  size_t *v111; // [rsp+C0h] [rbp-40h]
-  signed __int64 *v112; // [rsp+C8h] [rbp-38h]
-  _QWORD v113[3]; // [rsp+D0h] [rbp-30h] BYREF
-  int v114; // [rsp+E8h] [rbp-18h]
-  int v115; // [rsp+ECh] [rbp-14h]
-  __int64 v116; // [rsp+F0h] [rbp-10h]
-  __int64 v117; // [rsp+F8h] [rbp-8h]
-  KSPIN_LOCK v118; // [rsp+100h] [rbp+0h]
-  int v119; // [rsp+108h] [rbp+8h]
-  int v120; // [rsp+10Ch] [rbp+Ch]
-  __int16 *v121; // [rsp+110h] [rbp+10h]
-  int v122; // [rsp+118h] [rbp+18h]
-  int v123; // [rsp+11Ch] [rbp+1Ch]
-  signed __int64 *v124; // [rsp+120h] [rbp+20h]
-  unsigned int v125; // [rsp+128h] [rbp+28h]
-  int v126; // [rsp+12Ch] [rbp+2Ch]
-  _KSPIN_LOCK_QUEUE *v127; // [rsp+130h] [rbp+30h]
-  void (__fastcall *v128)(_QWORD *, int, __int64); // [rsp+138h] [rbp+38h]
-  __int64 v129; // [rsp+140h] [rbp+40h]
-  KSPIN_LOCK v130; // [rsp+148h] [rbp+48h]
-  __int128 v131; // [rsp+150h] [rbp+50h]
-  __int64 v132; // [rsp+160h] [rbp+60h]
-  _KLOCK_QUEUE_HANDLE v133; // [rsp+170h] [rbp+70h] BYREF
-  unsigned __int128 v134; // [rsp+190h] [rbp+90h] BYREF
-  __int128 v135; // [rsp+1A0h] [rbp+A0h]
-  _OWORD v136[2]; // [rsp+1B0h] [rbp+B0h] BYREF
-  _KLOCK_QUEUE_HANDLE v137; // [rsp+1D0h] [rbp+D0h] BYREF
+  int v99; // [rsp+68h] [rbp-98h]
+  _DWORD *v100; // [rsp+70h] [rbp-90h] BYREF
+  int v101; // [rsp+78h] [rbp-88h]
+  _DWORD *v102; // [rsp+80h] [rbp-80h]
+  KSPIN_LOCK v103; // [rsp+88h] [rbp-78h]
+  _KLOCK_QUEUE_HANDLE v104; // [rsp+90h] [rbp-70h] BYREF
+  _KSPIN_LOCK_QUEUE *v105; // [rsp+A8h] [rbp-58h]
+  KSPIN_LOCK *v106; // [rsp+B0h] [rbp-50h]
+  int *v107; // [rsp+B8h] [rbp-48h]
+  size_t *v108; // [rsp+C0h] [rbp-40h]
+  signed __int64 *v109; // [rsp+C8h] [rbp-38h]
+  _QWORD v110[3]; // [rsp+D0h] [rbp-30h] BYREF
+  int v111; // [rsp+E8h] [rbp-18h]
+  int v112; // [rsp+ECh] [rbp-14h]
+  __int64 v113; // [rsp+F0h] [rbp-10h]
+  __int64 v114; // [rsp+F8h] [rbp-8h]
+  KSPIN_LOCK v115; // [rsp+100h] [rbp+0h]
+  int v116; // [rsp+108h] [rbp+8h]
+  int v117; // [rsp+10Ch] [rbp+Ch]
+  __int16 *v118; // [rsp+110h] [rbp+10h]
+  int v119; // [rsp+118h] [rbp+18h]
+  int v120; // [rsp+11Ch] [rbp+1Ch]
+  signed __int64 *v121; // [rsp+120h] [rbp+20h]
+  unsigned int v122; // [rsp+128h] [rbp+28h]
+  int v123; // [rsp+12Ch] [rbp+2Ch]
+  _KSPIN_LOCK_QUEUE *v124; // [rsp+130h] [rbp+30h]
+  void (__fastcall *v125)(_QWORD *, int, __int64); // [rsp+138h] [rbp+38h]
+  __int64 v126; // [rsp+140h] [rbp+40h]
+  KSPIN_LOCK v127; // [rsp+148h] [rbp+48h]
+  __int128 v128; // [rsp+150h] [rbp+50h]
+  __int64 v129; // [rsp+160h] [rbp+60h]
+  _KLOCK_QUEUE_HANDLE v130; // [rsp+170h] [rbp+70h] BYREF
+  unsigned __int128 v131; // [rsp+190h] [rbp+90h] BYREF
+  __int128 v132; // [rsp+1A0h] [rbp+A0h]
+  _OWORD v133[2]; // [rsp+1B0h] [rbp+B0h] BYREF
+  _KLOCK_QUEUE_HANDLE v134; // [rsp+1D0h] [rbp+D0h] BYREF
 
   v10 = a4;
-  v102 = a4;
-  v109 = a3;
-  v108 = a2;
-  v111 = a10;
-  v112 = a8;
+  v99 = a4;
+  v106 = a3;
+  v105 = a2;
+  v108 = a10;
+  v109 = a8;
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( dword_14022C424 )
   {
-    v137.LockQueue = 0LL;
+    v134.LockQueue = 0LL;
     if ( (unk_14023682C & 8) != 0 )
     {
-      v137.LockQueue.Next = (_KSPIN_LOCK_QUEUE *)SpinLock;
+      v134.LockQueue.Next = (_KSPIN_LOCK_QUEUE *)SpinLock;
       v12 = (int)a7;
       if ( !Source2 )
       {
@@ -188,7 +185,7 @@ __int64 __fastcall UdpSetSockOptEndpoint(
       McTemplateK0pqqqbr3_EtwWriteTransfer(
         MICROSOFT_TCPIP_PROVIDER_Context,
         &TCPIP_SETSOCKOPT,
-        (const GUID *)&v137,
+        (const GUID *)&v134,
         SpinLock,
         a4,
         a5,
@@ -397,8 +394,8 @@ LABEL_63:
           __fastfail(0xEu);
         }
         KeReleaseInStackQueuedSpinLock(&LockHandle);
-        *(_QWORD *)(v58 + 16) = v108;
-        *(_QWORD *)(v58 + 24) = v109;
+        *(_QWORD *)(v58 + 16) = v105;
+        *(_QWORD *)(v58 + 24) = v106;
         *(_QWORD *)(v58 + 64) = a9;
         *(_DWORD *)(v58 + 32) = a5;
         *(_QWORD *)(v58 + 40) = Source2;
@@ -483,12 +480,12 @@ LABEL_63:
           v35 = SpinLock[23];
           if ( v35 )
           {
-            v135 = 0LL;
-            memset(v136, 0, sizeof(v136));
-            v134 = v35;
-            NetioNcmTlObjectRequest((__int64)&v134, 2LL);
-            v36 = DWORD2(v136[0]);
-            *(_DWORD *)a8 = DWORD2(v136[0]);
+            v132 = 0LL;
+            memset(v133, 0, sizeof(v133));
+            v131 = v35;
+            NetioNcmTlObjectRequest((__int64)&v131, 2LL);
+            v36 = DWORD2(v133[0]);
+            *(_DWORD *)a8 = DWORD2(v133[0]);
             if ( v36 != 1 || (SpinLock[3] & 4) != 0 )
             {
 LABEL_117:
@@ -505,28 +502,28 @@ LABEL_117:
 LABEL_120:
             if ( dword_14022C424 )
             {
-              v137.LockQueue = 0LL;
+              v134.LockQueue = 0LL;
               if ( (unk_140236823 & 0x10) != 0 )
               {
                 ProcessId = (unsigned int)PsGetProcessId((PEPROCESS)SpinLock[6]);
-                v100 = *(_DWORD *)a8;
-                LODWORD(v99) = 0;
-                LODWORD(v98) = ProcessId;
+                v97 = *(_DWORD *)a8;
+                LODWORD(v96) = 0;
+                LODWORD(v95) = ProcessId;
                 v38 = SpinLock[23];
                 v39 = (*((_DWORD *)SpinLock + 6) >> 2) & 1;
-                v137.LockQueue.Lock = 0LL;
-                LODWORD(v97) = v39;
-                v137.LockQueue.Next = (_KSPIN_LOCK_QUEUE *)SpinLock;
+                v134.LockQueue.Lock = 0LL;
+                LODWORD(v94) = v39;
+                v134.LockQueue.Next = (_KSPIN_LOCK_QUEUE *)SpinLock;
                 McTemplateK0ppqqqqq_EtwWriteTransfer(
                   MICROSOFT_TCPIP_PROVIDER_Context,
                   &UDP_QUERY_NOTIFICATION_CHANNEL_STATUS_REQUEST,
-                  (const GUID *)&v137,
+                  (const GUID *)&v134,
                   SpinLock,
                   v38,
+                  v94,
+                  v95,
+                  v96,
                   v97,
-                  v98,
-                  v99,
-                  v100,
                   v13,
                   LockHandle.LockQueue.Next,
                   LockHandle.LockQueue.Lock,
@@ -556,7 +553,7 @@ LABEL_120:
         }
         if ( a5 != -1744830230 )
         {
-          v10 = v102;
+          v10 = v99;
           goto LABEL_245;
         }
         if ( a9 < 8 || (unsigned __int64)a7 < 4 )
@@ -651,11 +648,11 @@ LABEL_133:
             v45 = UdpWakePortPool;
             v46 = SpinLock[5];
             v47 = SpinLock[14];
-            LOWORD(v102) = *((_WORD *)SpinLock + 84);
-            v43 = InetWakeReleasePortAf(v102, v46, v44, (__int64)UdpWakePortPool);
+            LOWORD(v99) = *((_WORD *)SpinLock + 84);
+            v43 = InetWakeReleasePortAf(v99, v46, v44, (__int64)UdpWakePortPool);
             if ( v43 >= 0 && v47 != v46 )
             {
-              v43 = InetWakeReleasePortAf(v102, v47, v44, (__int64)v45);
+              v43 = InetWakeReleasePortAf(v99, v47, v44, (__int64)v45);
             }
           }
           if ( v43 < 0 )
@@ -702,7 +699,7 @@ LABEL_133:
     {
       v60 = *(_DWORD *)(v59 + 648);
       v61 = 0;
-      memset(&v107, 0, sizeof(v107));
+      memset(&v104, 0, sizeof(v104));
       if ( (v60 & 1) != 0 )
       {
         if ( (v60 & 0x200) != 0 )
@@ -725,10 +722,10 @@ LABEL_133:
           v61 = 4;
         }
       }
-      v103 = 0LL;
-      v134 = 0LL;
-      v135 = 0LL;
-      memset(v136, 0, 24);
+      v100 = 0LL;
+      v131 = 0LL;
+      v132 = 0LL;
+      memset(v133, 0, 24);
       do
       {
         v62 = dword_140233020;
@@ -741,31 +738,31 @@ LABEL_133:
       }
       while ( v62 != _InterlockedCompareExchange(&dword_140233020, dword_140233020 + 2, dword_140233020) );
       v63 = *(_QWORD *)(qword_140233018 + 8);
-      *((_QWORD *)&v135 + 1) = &v103;
-      *(_QWORD *)&v135 = 0LL;
-      memset((char *)v136 + 4, 0, 20);
-      v134 = __PAIR128__((unsigned __int64)a7, (unsigned __int64)Source2);
-      LODWORD(v136[0]) = v61;
-      v13 = (*(__int64 (__fastcall **)(unsigned __int128 *))(v63 + 8))(&v134);
+      *((_QWORD *)&v132 + 1) = &v100;
+      *(_QWORD *)&v132 = 0LL;
+      memset((char *)v133 + 4, 0, 20);
+      v131 = __PAIR128__((unsigned __int64)a7, (unsigned __int64)Source2);
+      LODWORD(v133[0]) = v61;
+      v13 = (*(__int64 (__fastcall **)(unsigned __int128 *))(v63 + 8))(&v131);
       if ( _InterlockedExchangeAdd(&dword_140233020, 0xFFFFFFFE) == 3 )
       {
-        memset(&v137, 0, sizeof(v137));
+        memset(&v134, 0, sizeof(v134));
         v64 = *(void **)(qword_140233018 + 24);
         *(_QWORD *)(qword_140233018 + 24) = 0LL;
-        KeAcquireInStackQueuedSpinLock(&qword_140233028, &v137);
+        KeAcquireInStackQueuedSpinLock(&qword_140233028, &v134);
         while ( dword_140233030 )
         {
           ;
         }
         qword_140233018 = 0LL;
-        KeReleaseInStackQueuedSpinLock(&v137);
+        KeReleaseInStackQueuedSpinLock(&v134);
         NmrClientDetachProviderComplete(v64);
       }
       if ( v13 < 0 )
       {
         goto LABEL_243;
       }
-      KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v59 + 632), &v107);
+      KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v59 + 632), &v104);
       while ( *(_DWORD *)(v59 + 640) )
       {
         ;
@@ -776,8 +773,8 @@ LABEL_133:
         *(_QWORD *)(v59 + 656) = v65;
         if ( !v65 )
         {
-          KeReleaseInStackQueuedSpinLock(&v107);
-          EQoSDeleteQoSFlow((__int64)v103, v66);
+          KeReleaseInStackQueuedSpinLock(&v104);
+          EQoSDeleteQoSFlow((__int64)v100);
           v13 = -1073741801;
           UdpDereferenceEndpoint((__int64)SpinLock);
           return (unsigned int)v13;
@@ -785,13 +782,13 @@ LABEL_133:
         *(_OWORD *)v65 = 0LL;
         v65[2] = 0LL;
       }
-      v67 = *(__int64 **)(v59 + 656);
-      v68 = &v107;
-      v69 = *v67;
-      *v67 = (__int64)v103;
+      v66 = *(__int64 **)(v59 + 656);
+      v67 = &v104;
+      v68 = *v66;
+      *v66 = (__int64)v100;
 LABEL_240:
-      KeReleaseInStackQueuedSpinLock(v68);
-      if ( !v69 )
+      KeReleaseInStackQueuedSpinLock(v67);
+      if ( !v68 )
       {
 LABEL_242:
         v13 = 0;
@@ -800,48 +797,48 @@ LABEL_243:
         return (unsigned int)v13;
       }
 LABEL_241:
-      EQoSDereferenceQoSFlow(v69, v76);
+      EQoSDereferenceQoSFlow(v68);
       goto LABEL_242;
     }
-    memset(&v137, 0, sizeof(v137));
+    memset(&v134, 0, sizeof(v134));
     if ( a7 )
     {
-      memset(&v107, 0, sizeof(v107));
+      memset(&v104, 0, sizeof(v104));
       do
       {
-        v71 = dword_140233020;
+        v70 = dword_140233020;
         if ( (dword_140233020 & 1) != 0 )
         {
           v13 = -1073741738;
           goto LABEL_218;
         }
       }
-      while ( v71 != _InterlockedCompareExchange(&dword_140233020, dword_140233020 + 2, dword_140233020) );
-      v72 = *(_QWORD *)(qword_140233018 + 8);
-      v107.LockQueue.Next = (_KSPIN_LOCK_QUEUE *)Source2;
-      v107.LockQueue.Lock = a7;
-      v13 = (*(__int64 (__fastcall **)(_KLOCK_QUEUE_HANDLE *))(v72 + 72))(&v107);
+      while ( v70 != _InterlockedCompareExchange(&dword_140233020, dword_140233020 + 2, dword_140233020) );
+      v71 = *(_QWORD *)(qword_140233018 + 8);
+      v104.LockQueue.Next = (_KSPIN_LOCK_QUEUE *)Source2;
+      v104.LockQueue.Lock = a7;
+      v13 = (*(__int64 (__fastcall **)(_KLOCK_QUEUE_HANDLE *))(v71 + 72))(&v104);
       if ( _InterlockedExchangeAdd(&dword_140233020, 0xFFFFFFFE) == 3 )
       {
-        memset(&v133, 0, sizeof(v133));
-        v73 = *(void **)(qword_140233018 + 24);
+        memset(&v130, 0, sizeof(v130));
+        v72 = *(void **)(qword_140233018 + 24);
         *(_QWORD *)(qword_140233018 + 24) = 0LL;
-        KeAcquireInStackQueuedSpinLock(&qword_140233028, &v133);
+        KeAcquireInStackQueuedSpinLock(&qword_140233028, &v130);
         while ( dword_140233030 )
         {
           ;
         }
         qword_140233018 = 0LL;
-        KeReleaseInStackQueuedSpinLock(&v133);
-        NmrClientDetachProviderComplete(v73);
+        KeReleaseInStackQueuedSpinLock(&v130);
+        NmrClientDetachProviderComplete(v72);
       }
       if ( v13 >= 0 )
       {
-        v70 = *(_QWORD *)&v107.OldIrql;
+        v69 = *(_QWORD *)&v104.OldIrql;
         goto LABEL_219;
       }
 LABEL_218:
-      v70 = 0LL;
+      v69 = 0LL;
 LABEL_219:
       if ( v13 < 0 )
       {
@@ -850,66 +847,66 @@ LABEL_219:
     }
     else
     {
-      v70 = 0LL;
+      v69 = 0LL;
     }
-    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v59 + 632), &v137);
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v59 + 632), &v134);
     while ( *(_DWORD *)(v59 + 640) )
     {
       ;
     }
-    v74 = *(__int64 **)(v59 + 656);
-    v69 = 0LL;
-    if ( v74 )
+    v73 = *(__int64 **)(v59 + 656);
+    v68 = 0LL;
+    if ( v73 )
     {
-      v69 = *v74;
+      v68 = *v73;
     }
-    if ( v70 )
+    if ( v69 )
     {
-      if ( !v74 )
+      if ( !v73 )
       {
-        v74 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x18uLL, 'eSQE');
-        if ( !v74 )
+        v73 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x18uLL, 'eSQE');
+        if ( !v73 )
         {
-          KeReleaseInStackQueuedSpinLock(&v137);
-          EQoSDereferenceQoSFlow(v70, v77);
+          KeReleaseInStackQueuedSpinLock(&v134);
+          EQoSDereferenceQoSFlow(v69);
           v13 = -1073741801;
           UdpDereferenceEndpoint((__int64)SpinLock);
           return (unsigned int)v13;
         }
-        v74[1] = 0LL;
-        v74[2] = 0LL;
-        *(_QWORD *)(v59 + 656) = v74;
+        v73[1] = 0LL;
+        v73[2] = 0LL;
+        *(_QWORD *)(v59 + 656) = v73;
       }
-      *v74 = v70;
-      v68 = &v137;
+      *v73 = v69;
+      v67 = &v134;
       goto LABEL_240;
     }
-    if ( !v69 )
+    if ( !v68 )
     {
-      KeReleaseInStackQueuedSpinLock(&v137);
+      KeReleaseInStackQueuedSpinLock(&v134);
       v13 = 0;
       UdpDereferenceEndpoint((__int64)SpinLock);
       return (unsigned int)v13;
     }
-    *v74 = 0LL;
-    v75 = *(_QWORD **)(v59 + 656);
-    if ( !*v75 )
+    *v73 = 0LL;
+    v74 = *(_QWORD **)(v59 + 656);
+    if ( !*v74 )
     {
       if ( (*(_DWORD *)(v59 + 648) & 0x20) != 0 )
       {
         goto LABEL_231;
       }
-      if ( !v75[1] )
+      if ( !v74[1] )
       {
-        if ( !v75[2] )
+        if ( !v74[2] )
         {
 LABEL_233:
           *(_QWORD *)(v59 + 656) = 0LL;
-          ExFreePoolWithTag(v74, 'eSQE');
+          ExFreePoolWithTag(v73, 'eSQE');
           goto LABEL_234;
         }
 LABEL_231:
-        if ( (*(_DWORD *)(v59 + 648) & 0x20) == 0 || v75[1] )
+        if ( (*(_DWORD *)(v59 + 648) & 0x20) == 0 || v74[1] )
         {
           goto LABEL_234;
         }
@@ -917,7 +914,7 @@ LABEL_231:
       }
     }
 LABEL_234:
-    KeReleaseInStackQueuedSpinLock(&v137);
+    KeReleaseInStackQueuedSpinLock(&v134);
     goto LABEL_241;
   }
   switch ( a5 )
@@ -1015,189 +1012,189 @@ LABEL_234:
       goto LABEL_165;
   }
 LABEL_245:
-  v78 = *((_DWORD *)SpinLock + 6);
-  v106 = 0LL;
-  if ( (v78 & 1) != 0 )
+  v75 = *((_DWORD *)SpinLock + 6);
+  v103 = 0LL;
+  if ( (v75 & 1) != 0 )
   {
-    v79 = *((_WORD *)SpinLock + 87);
+    v76 = *((_WORD *)SpinLock + 87);
   }
   else
   {
-    v79 = InetResolveEffectiveFamilyAf(SpinLock[5], (v78 & 0x10) != 0);
+    v76 = InetResolveEffectiveFamilyAf(SpinLock[5], (v75 & 0x10) != 0);
   }
-  v80 = SpinLock[5];
-  v81 = SpinLock + 29;
-  v82 = v78 & 0x20;
-  if ( v79 && !v82 )
+  v77 = SpinLock[5];
+  v78 = SpinLock + 29;
+  v79 = v75 & 0x20;
+  if ( v76 && !v79 )
   {
 LABEL_256:
-    v84 = (char *)SpinLock + 244;
-    v83 = SpinLock + 30;
+    v81 = (char *)SpinLock + 244;
+    v80 = SpinLock + 30;
     goto LABEL_257;
   }
   if ( v10 )
   {
-    if ( v82 )
+    if ( v79 )
     {
-      v80 = 0LL;
+      v77 = 0LL;
       v13 = -1073741808;
-      v105 = 0LL;
-      v103 = 0LL;
+      v102 = 0LL;
+      v100 = 0LL;
       goto LABEL_267;
     }
     goto LABEL_256;
   }
-  v80 = SpinLock[32];
-  if ( !v80 )
+  v77 = SpinLock[32];
+  if ( !v77 )
   {
-    v80 = InetFindAndReferenceAf((__int64)&UdpInetTransport, 2u);
-    SpinLock[32] = v80;
+    v77 = InetFindAndReferenceAf((__int64)&UdpInetTransport, 2u);
+    SpinLock[32] = v77;
   }
-  v83 = SpinLock + 33;
-  v81 = SpinLock + 31;
-  v84 = (char *)SpinLock + 268;
+  v80 = SpinLock + 33;
+  v78 = SpinLock + 31;
+  v81 = (char *)SpinLock + 268;
 LABEL_257:
-  v105 = v83;
-  v103 = v84;
-  if ( !v80 )
+  v102 = v80;
+  v100 = v81;
+  if ( !v77 )
   {
     v13 = -1073741808;
     goto LABEL_267;
   }
-  if ( *v81 )
+  if ( *v78 )
   {
-    v106 = *v81;
+    v103 = *v78;
     v13 = 0;
   }
   else
   {
-    v103 = v84;
-    v105 = v83;
-    v13 = InetInitializeSessionInformationAf(v80, v81);
+    v100 = v81;
+    v102 = v80;
+    v13 = InetInitializeSessionInformationAf(v77, v78);
     if ( v13 < 0 )
     {
       goto LABEL_267;
     }
-    v106 = *v81;
+    v103 = *v78;
   }
-  if ( (!v102 || v102 == 41) && a5 == 23 )
+  if ( (!v99 || v99 == 41) && a5 == 23 )
   {
     v13 = InetInspectSocketPropertyValue(SpinLock[9], (int *)Source2, (unsigned __int64)a7);
   }
 LABEL_267:
-  v85 = (int *)SpinLock[10];
-  if ( v85 )
+  v82 = (int *)SpinLock[10];
+  if ( v82 )
   {
-    v104 = *v85;
-    v86 = 0LL;
-    if ( v80 == SpinLock[5] )
+    v101 = *v82;
+    v83 = 0LL;
+    if ( v77 == SpinLock[5] )
     {
-      v86 = v85;
+      v83 = v82;
     }
-    v110 = v86;
+    v107 = v83;
   }
   else
   {
-    v110 = 0LL;
-    v104 = 1;
+    v107 = 0LL;
+    v101 = 1;
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( v13 >= 0 )
   {
-    v87 = (_KSPIN_LOCK_QUEUE *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x50uLL, 'WEdU');
-    v137.LockQueue.Next = v87;
-    v88 = v87;
-    if ( !v87 )
+    v84 = (_KSPIN_LOCK_QUEUE *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x50uLL, 'WEdU');
+    v134.LockQueue.Next = v84;
+    v85 = v84;
+    if ( !v84 )
     {
       return (unsigned int)-1073741801;
     }
-    v87->Lock = SpinLock;
+    v84->Lock = SpinLock;
     if ( _InterlockedIncrement64((volatile signed __int64 *)SpinLock + 2) <= 1 )
     {
       __fastfail(0xEu);
     }
-    v87[1].Next = v108;
-    v87[1].Lock = v109;
-    v89 = SpinLock[13];
-    v90 = SpinLock[9];
-    v115 = 0;
-    v117 = 0LL;
+    v84[1].Next = v105;
+    v84[1].Lock = v106;
+    v86 = SpinLock[13];
+    v87 = SpinLock[9];
+    v112 = 0;
+    v114 = 0LL;
+    v120 = 0;
     v123 = 0;
-    v126 = 0;
+    v126 = 0LL;
     v129 = 0LL;
-    v132 = 0LL;
-    v113[0] = *(_QWORD *)(v80 + 40);
-    v113[2] = v110;
-    v114 = v104;
-    v131 = 0LL;
-    if ( v89 )
+    v110[0] = *(_QWORD *)(v77 + 40);
+    v110[2] = v107;
+    v111 = v101;
+    v128 = 0LL;
+    if ( v86 )
     {
-      v116 = *(_QWORD *)(v89 + 8);
+      v113 = *(_QWORD *)(v86 + 8);
     }
     else
     {
-      v116 = 0LL;
+      v113 = 0LL;
     }
-    v91 = v102;
-    v118 = v106;
-    v128 = UdpSetSockOptEndpointSetSessionInfoComplete;
-    v124 = v112;
-    v125 = a9;
-    v92 = *(_QWORD *)(v80 + 48);
-    v127 = v88;
-    v119 = v102;
-    v120 = a5;
-    v121 = Source2;
-    v122 = (int)a7;
-    v130 = v90;
-    v113[1] = 0LL;
-    v93 = *(__int64 (__fastcall **)(__int64))(v92 + 256);
-    if ( v93 == IpNlpSetSessionInfo )
+    v88 = v99;
+    v115 = v103;
+    v125 = UdpSetSockOptEndpointSetSessionInfoComplete;
+    v121 = v109;
+    v122 = a9;
+    v89 = *(_QWORD *)(v77 + 48);
+    v124 = v85;
+    v116 = v99;
+    v117 = a5;
+    v118 = Source2;
+    v119 = (int)a7;
+    v127 = v87;
+    v110[1] = 0LL;
+    v90 = *(__int64 (__fastcall **)(__int64))(v89 + 256);
+    if ( v90 == IpNlpSetSessionInfo )
     {
-      v94 = IpNlpSetSessionInfo((__int64)v113);
+      v91 = IpNlpSetSessionInfo((__int64)v110);
     }
     else
     {
-      v94 = v93((__int64)v113);
+      v91 = v90((__int64)v110);
     }
-    v95 = v111;
-    if ( v94 < 0 )
+    v92 = v108;
+    if ( v91 < 0 )
     {
       goto LABEL_290;
     }
-    if ( v111 )
+    if ( v108 )
     {
-      *v111 = v125;
+      *v108 = v122;
     }
-    if ( v105 )
+    if ( v102 )
     {
-      *v105 = v129;
+      *v102 = v126;
     }
-    if ( v103 )
+    if ( v100 )
     {
-      v13 = v94;
-      *v103 = HIDWORD(v129);
+      v13 = v91;
+      *v100 = HIDWORD(v126);
     }
     else
     {
 LABEL_290:
-      v13 = v94;
-      if ( v94 < 0 )
+      v13 = v91;
+      if ( v91 < 0 )
       {
 LABEL_295:
-        if ( v94 == 259 )
+        if ( v91 == 259 )
         {
           return (unsigned int)v13;
         }
-        if ( v95 )
+        if ( v92 )
         {
-          v95 = (size_t *)*v95;
+          v92 = (size_t *)*v92;
         }
-        UdpSetSockOptEndpointSetSessionInfoComplete(&v137.LockQueue.Next->Next, v94, (__int64)v95);
+        UdpSetSockOptEndpointSetSessionInfoComplete(&v134.LockQueue.Next->Next, v91, (__int64)v92);
         return 259;
       }
     }
-    if ( (!v91 || v91 == 41) && a5 == 75 )
+    if ( (!v88 || v88 == 41) && a5 == 75 )
     {
       *((_DWORD *)SpinLock + 6) = SpinLock[3] & 0xFFFDFFFF | (*(_BYTE *)Source2 != 0 ? 0x20000 : 0);
     }

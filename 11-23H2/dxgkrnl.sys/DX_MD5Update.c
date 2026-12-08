@@ -14,7 +14,7 @@ void __fastcall DX_MD5Update(struct MD5_CTX *a1, const unsigned __int8 *a2, unsi
   unsigned int v6; // ebx
   __int64 v7; // rcx
   unsigned int v8; // edx
-  __int64 v9; // r8
+  unsigned int v9; // r8d
   int *v10; // r9
   __int64 v11; // r10
   __int64 v12; // rax
@@ -37,19 +37,21 @@ void __fastcall DX_MD5Update(struct MD5_CTX *a1, const unsigned __int8 *a2, unsi
     *((_BYTE *)a1 + v7 + 24) = *a2++;
     if ( ++v7 == 64 )
     {
-      LODWORD(v9) = 2;
+      v9 = 2;
       v10 = v14;
       v11 = 16LL;
       do
       {
-        v12 = (unsigned int)(v9 - 2);
-        v13 = (*((unsigned __int8 *)a1 + (unsigned int)(v9 - 1) + 24) | ((*((unsigned __int8 *)a1 + (unsigned int)v9 + 24) | (*((unsigned __int8 *)a1 + (unsigned int)(v9 + 1) + 24) << 8)) << 8)) << 8;
-        v9 = (unsigned int)(v9 + 4);
+        v12 = v9 - 2;
+        v13 = (*((unsigned __int8 *)a1 + v9 + 23) | ((*((unsigned __int8 *)a1 + v9 + 24) | (*((unsigned __int8 *)a1
+                                                                                            + v9
+                                                                                            + 25) << 8)) << 8)) << 8;
+        v9 += 4;
         *v10++ = *((unsigned __int8 *)a1 + v12 + 24) | v13;
         --v11;
       }
       while ( v11 );
-      TransformMD5((int *)a1 + 2, v14, v9, (__int64)v10);
+      TransformMD5((int *)a1 + 2, v14);
       v7 = 0LL;
     }
   }

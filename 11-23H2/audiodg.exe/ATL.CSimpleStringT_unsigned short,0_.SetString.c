@@ -12,7 +12,7 @@
  *     memmove_s
  */
 
-void __fastcall ATL::CSimpleStringT<unsigned short,0>::SetString(const void **a1, _BYTE *a2, __int64 a3)
+void __fastcall ATL::CSimpleStringT<unsigned short,0>::SetString(const void **a1, _BYTE *a2, signed int a3)
 {
   __int64 v3; // rdi
   unsigned __int64 v6; // rsi
@@ -20,8 +20,8 @@ void __fastcall ATL::CSimpleStringT<unsigned short,0>::SetString(const void **a1
   char *v8; // rcx
   rsize_t v9; // rdx
 
-  v3 = (int)a3;
-  if ( (_DWORD)a3 )
+  v3 = a3;
+  if ( a3 )
   {
     if ( !a2 )
     {
@@ -29,9 +29,9 @@ void __fastcall ATL::CSimpleStringT<unsigned short,0>::SetString(const void **a1
     }
     v6 = (a2 - (_BYTE *)*a1) >> 1;
     v7 = *((unsigned int *)*a1 - 4);
-    if ( (int)((*((_DWORD *)*a1 - 3) - a3) | (1 - *((_DWORD *)*a1 - 2))) < 0 )
+    if ( ((*((_DWORD *)*a1 - 3) - a3) | (1 - *((_DWORD *)*a1 - 2))) < 0 )
     {
-      ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, a3, a3);
+      ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, a3);
     }
     v8 = (char *)*a1;
     v9 = 2 * v3;

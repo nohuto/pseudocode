@@ -29,14 +29,6 @@ __int64 VIDMM_PROCESS_FENCE_STORAGE::InitGlobalStorage(void)
   }
   _InterlockedIncrement(&dword_1C0076818);
   WdLogSingleEntry1(6LL, 438LL);
-  DxgkLogInternalTriageEvent(
-    v2,
-    262145LL,
-    v3,
-    (__int64)L"Couldn't allocate global fence storage.",
-    438LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v2, 262145LL, v3);
   return 3221225495LL;
 }

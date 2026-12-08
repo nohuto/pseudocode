@@ -88,7 +88,7 @@ __int64 __fastcall CDrawingContext::FillShapeWithBitmapRealization(
   __int64 v44; // rax
   __int64 (__fastcall *v45)(CSurfaceDrawListBrush *); // rax
   char v46; // al
-  __int64 v47; // rcx
+  int v47; // ecx
   _QWORD *v48; // rax
   __int128 v49; // xmm0
   CSurfaceDrawListBrush *v50; // rcx
@@ -577,13 +577,13 @@ LABEL_166:
   v45 = *(__int64 (__fastcall **)(CSurfaceDrawListBrush *))(v44 + 24);
   v121 = 0;
   v46 = v45(v60);
-  v47 = *(unsigned int *)&v127[4];
+  v47 = *(_DWORD *)&v127[4];
   if ( v46 )
   {
-    v47 = 128LL;
+    v47 = 128;
   }
   *(_DWORD *)&v127[4] = v47;
-  v48 = CThreadLocalObjectCache<CMultiPrimitiveDrawListBrush,CMultiPrimitiveDrawListBrush>::Alloc(v47, 128LL);
+  v48 = CThreadLocalObjectCache<CMultiPrimitiveDrawListBrush,CMultiPrimitiveDrawListBrush>::Alloc();
   if ( !v48 )
   {
     v56 = -2147024882;
@@ -822,12 +822,12 @@ LABEL_74:
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
         (__int64 *)&v105,
         v106[2]);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v105, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v105) )
       {
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)v105 + 16));
       }
       CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v37);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v105, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v105) )
       {
         LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v105 + 16));
       }

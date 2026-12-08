@@ -427,12 +427,12 @@ LABEL_12:
           (PBOOLEAN)(a3 + 10));
       }
       ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(a3 + 48) + 48LL));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       v24 = *(_QWORD *)(a3 + 32);
       if ( v24 )
       {
         ExReleaseResourceLite(*(PERESOURCE *)(v24 + 48));
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
       }
       if ( v53 )
       {

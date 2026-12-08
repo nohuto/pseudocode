@@ -31,7 +31,7 @@ __int64 __fastcall WfpAleEnumEndpoints(_DWORD *a1, int a2, _DWORD *a3, __int64 a
   _QWORD *v17; // r15
   BOOL v18; // eax
   __int64 v19; // rbx
-  unsigned int v21; // [rsp+38h] [rbp-81h] BYREF
+  int v21; // [rsp+38h] [rbp-81h] BYREF
   __int64 v22; // [rsp+40h] [rbp-79h] BYREF
   char *v23; // [rsp+48h] [rbp-71h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-69h] BYREF
@@ -85,7 +85,7 @@ LABEL_2:
     }
     if ( (*((_DWORD *)v12 + 12) & 0x20) != 0 )
     {
-      v6 = WfpAleAcquireStackEndpoint((PKSPIN_LOCK)v23 - 64, (int *)&v21);
+      v6 = WfpAleAcquireStackEndpoint((PKSPIN_LOCK)v23 - 64, &v21);
       if ( v6 )
       {
         DoesEndpointMatchEnumTemplate = WfpAleDoesEndpointMatchEnumTemplate(
@@ -119,7 +119,7 @@ LABEL_27:
       v10 = 0;
     }
   }
-  v6 = WfpAleAcquireStackEndpoint((PKSPIN_LOCK)v23 - 64, (int *)&v21);
+  v6 = WfpAleAcquireStackEndpoint((PKSPIN_LOCK)v23 - 64, &v21);
   if ( !v6 )
   {
     goto LABEL_27;

@@ -24,7 +24,7 @@ __int64 __fastcall HalpBlkStartBlockedProcessor(int a1, unsigned int a2)
     LODWORD(HalpBlkNumberProcessors) = 0;
   }
   HalpBlkInitializeProcessorState(v7, *(char **)(HalpBlkPcr + 8LL * (unsigned int)HalpBlkNumberProcessors), v4, v5, v2);
-  result = HalpInterruptStartProcessor(0xFFFFFFFF, v2, 4LL, v7);
+  result = HalpInterruptStartProcessor(0xFFFFFFFF, v2, 4, v7);
   if ( (_DWORD)result != 4 )
   {
     KeBugCheckEx(0x1DAu, 2uLL, (unsigned int)HalpBlkNumberProcessors, v2, 0LL);

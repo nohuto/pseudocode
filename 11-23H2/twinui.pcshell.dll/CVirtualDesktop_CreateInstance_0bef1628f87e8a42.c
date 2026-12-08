@@ -66,8 +66,7 @@ LABEL_18:
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,IInspectable,Microsoft::WRL::ChainInterfaces<IVirtualDesktop2,IVirtualDesktop,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IWeakReferenceSource,IVirtualDesktopPrivate,Microsoft::WRL::FtmBase>::CanCastTo(
                     (__int64)v8,
-                    a3,
-                    (__int64)a4);
+                    a3);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(CVirtualDesktop *))(*(_QWORD *)*a4 + 8LL))(*a4);

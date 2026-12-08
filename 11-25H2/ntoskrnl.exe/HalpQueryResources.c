@@ -9,64 +9,64 @@
  *     HalpQueryAcpiResourceRequirements
  */
 
-__int64 __fastcall HalpQueryResources(__int64 a1, _QWORD *a2, __int64 a3, __int64 a4)
+__int64 __fastcall HalpQueryResources(__int64 a1, _QWORD *a2)
 {
-  __int64 v4; // rcx
-  unsigned int v5; // r14d
+  __int64 v2; // rcx
+  unsigned int v3; // r14d
   __int64 result; // rax
-  _DWORD *v8; // rbp
+  _DWORD *v6; // rbp
   _DWORD *Pool2; // rax
-  _DWORD *v10; // rsi
-  __int64 v11; // rdi
-  __int64 v12; // rbx
-  __int16 v13; // ax
+  _DWORD *v8; // rsi
+  __int64 v9; // rdi
+  __int64 v10; // rbx
+  __int16 v11; // ax
   PVOID P; // [rsp+50h] [rbp+8h] BYREF
 
-  v4 = *(_QWORD *)(a1 + 64);
-  v5 = 0;
+  v2 = *(_QWORD *)(a1 + 64);
+  v3 = 0;
   P = 0LL;
-  if ( *(_DWORD *)(v4 + 32) == 129 )
+  if ( *(_DWORD *)(v2 + 32) == 129 )
   {
-    result = HalpQueryAcpiResourceRequirements(&P, (__int64)a2, (unsigned int)(*(_DWORD *)(v4 + 32) - 129), a4);
+    result = HalpQueryAcpiResourceRequirements(&P);
     if ( (int)result < 0 )
     {
       return result;
     }
-    v8 = P;
+    v6 = P;
     Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)(20 * *((_DWORD *)P + 9) + 39), 'plaH');
-    v10 = Pool2;
+    v8 = Pool2;
     if ( !Pool2 )
     {
-      ExFreePoolWithTag(v8, 0);
+      ExFreePoolWithTag(v6, 0);
       return 3221225626LL;
     }
     Pool2[2] = -1;
     *Pool2 = 1;
     Pool2[1] = 15;
     Pool2[3] = 65537;
-    Pool2[4] = v8[9];
-    if ( v8[9] )
+    Pool2[4] = v6[9];
+    if ( v6[9] )
     {
       do
       {
-        v11 = 8LL * v5;
-        v12 = 5LL * v5;
-        LOBYTE(v10[v12 + 5]) = BYTE1(v8[v11 + 10]);
-        BYTE1(v10[v12 + 5]) = BYTE2(v8[v11 + 10]);
-        HIWORD(v10[v12 + 5]) = v8[v11 + 11];
-        ++v5;
-        LOWORD(v10[v12 + 6]) = (unsigned __int8)HalConvertDeviceIdtToIrql(v8[v11 + 12]);
-        v10[v12 + 7] = v8[v11 + 12];
-        v13 = HIWORD(v8[v11 + 14]);
-        *(_QWORD *)&v10[v12 + 8] = -1LL;
-        HIWORD(v10[v12 + 6]) = v13;
+        v9 = 8LL * v3;
+        v10 = 5LL * v3;
+        LOBYTE(v8[v10 + 5]) = BYTE1(v6[v9 + 10]);
+        BYTE1(v8[v10 + 5]) = BYTE2(v6[v9 + 10]);
+        HIWORD(v8[v10 + 5]) = v6[v9 + 11];
+        ++v3;
+        LOWORD(v8[v10 + 6]) = (unsigned __int8)HalConvertDeviceIdtToIrql(v6[v9 + 12]);
+        v8[v10 + 7] = v6[v9 + 12];
+        v11 = HIWORD(v6[v9 + 14]);
+        *(_QWORD *)&v8[v10 + 8] = -1LL;
+        HIWORD(v8[v10 + 6]) = v11;
       }
-      while ( v5 < v8[9] );
+      while ( v3 < v6[9] );
     }
-    *a2 = v10;
-    ExFreePoolWithTag(v8, 0);
+    *a2 = v8;
+    ExFreePoolWithTag(v6, 0);
   }
-  else if ( *(_DWORD *)(v4 + 32) != 130 && (unsigned int)(*(_DWORD *)(v4 + 32) - 131) >= 2 )
+  else if ( *(_DWORD *)(v2 + 32) != 130 && (unsigned int)(*(_DWORD *)(v2 + 32) - 131) >= 2 )
   {
     return 3221225659LL;
   }

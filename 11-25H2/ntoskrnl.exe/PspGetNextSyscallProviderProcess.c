@@ -27,7 +27,7 @@ __int64 __fastcall PspGetNextSyscallProviderProcess(__int64 a1, _QWORD *a2)
   --CurrentThread->KernelApcDisable;
   v6 = 0LL;
   v7 = 0;
-  v8 = KeAbPreAcquire(a1 + 64, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 64, 0LL);
   if ( _InterlockedCompareExchange64(v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3, 0, v8, (__int64)v3);

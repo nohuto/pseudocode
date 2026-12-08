@@ -14,21 +14,15 @@ bool __fastcall bond::detail::is_default<std::wstring>(__int64 a1, __int64 a2)
   unsigned int v2; // esi
   __int64 v3; // rdi
   const wchar_t *v4; // rbx
-  __int64 v5; // rdx
-  const wchar_t *v6; // rax
-  size_t v7; // rdx
-  int v8; // eax
+  const wchar_t *v5; // rax
+  size_t v6; // rdx
+  int v7; // eax
 
   v2 = *(_DWORD *)(a1 + 16);
   v3 = a2 + 144;
   v4 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
   std::_String_val<std::_Simple_types<unsigned short>>::_Check_offset(v3, 0LL);
-  v5 = -1LL;
-  if ( *(_QWORD *)(v3 + 16) != -1LL )
-  {
-    v5 = *(_QWORD *)(v3 + 16);
-  }
-  v6 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v3, v5);
-  LOBYTE(v8) = std::_Traits_compare<std::char_traits<unsigned short>>(v6, v7, v4, v2);
-  return v8 == 0;
+  v5 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v3);
+  LOBYTE(v7) = std::_Traits_compare<std::char_traits<unsigned short>>(v5, v6, v4, v2);
+  return v7 == 0;
 }

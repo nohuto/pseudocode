@@ -21,11 +21,7 @@
 __int64 __fastcall HalpInterruptInitSystem(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
   unsigned int v4; // ebx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rcx
+  __int64 v5; // rcx
   __int64 result; // rax
 
   v4 = 0;
@@ -88,7 +84,7 @@ __int64 __fastcall HalpInterruptInitSystem(__int64 a1, __int64 a2, __int64 a3, _
       return v4;
     }
 LABEL_25:
-    if ( (unsigned int)HalpInterruptModel(a1, a2, a3, a4) == 1 )
+    if ( (unsigned int)HalpInterruptModel() == 1 )
     {
       HalpInterruptEnableNmi();
     }
@@ -98,13 +94,13 @@ LABEL_25:
     }
     return v4;
   }
-  HalpPreAllocateKInterrupts(a1, a2, a3, a4);
-  HalpInitializeInterruptsBspLate(v6, v5, v7, v8);
+  HalpPreAllocateKInterrupts();
+  HalpInitializeInterruptsBspLate();
   if ( (unsigned int)Feature_ProcessorStartupCacheFlushOptimization__private_IsEnabledDeviceUsageNoInline() )
   {
     HalpInterruptAllocateCacheDomainTable();
   }
-  result = HalpInterruptBuildGlobalStartupStub(v9);
+  result = HalpInterruptBuildGlobalStartupStub(v5);
   v4 = result;
   if ( (int)result >= 0 )
   {

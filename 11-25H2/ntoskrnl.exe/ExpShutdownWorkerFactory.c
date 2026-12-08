@@ -75,7 +75,7 @@ char __fastcall ExpShutdownWorkerFactory(char *Object)
   }
   else
   {
-    result = KeCancelTimer2((__int64)v8, 0LL);
+    result = KeCancelTimer2((__int64)v8);
   }
   if ( v6 )
   {

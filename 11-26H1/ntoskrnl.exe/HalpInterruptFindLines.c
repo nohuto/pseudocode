@@ -18,29 +18,29 @@
  *     HalpInterruptLookupController
  */
 
-__int64 *__fastcall HalpInterruptFindLines(int *a1, __int64 a2, __int64 a3)
+__int64 *__fastcall HalpInterruptFindLines(int *a1)
 {
-  ULONG_PTR v3; // rax
-  _DWORD *v4; // r9
-  __int64 v5; // r10
-  ULONG_PTR v6; // r8
+  ULONG_PTR v1; // rax
+  _DWORD *v2; // r9
+  __int64 v3; // r10
+  ULONG_PTR v4; // r8
   __int64 *result; // rax
-  int v8; // ecx
-  int v9; // edx
+  int v6; // ecx
+  int v7; // edx
 
-  v3 = HalpInterruptLookupController(*a1, a2, a3, a2);
-  if ( v3 )
+  v1 = HalpInterruptLookupController(*a1);
+  if ( v1 )
   {
-    v6 = v3 + 264;
-    for ( result = *(__int64 **)(v3 + 264); result != (__int64 *)v6; result = (__int64 *)*result )
+    v4 = v1 + 264;
+    for ( result = *(__int64 **)(v1 + 264); result != (__int64 *)v4; result = (__int64 *)*result )
     {
-      v8 = *(_DWORD *)(v5 + 4);
-      v9 = *((_DWORD *)result + 5);
-      if ( v9 <= v8 && *((_DWORD *)result + 6) > v8 )
+      v6 = *(_DWORD *)(v3 + 4);
+      v7 = *((_DWORD *)result + 5);
+      if ( v7 <= v6 && *((_DWORD *)result + 6) > v6 )
       {
-        if ( v4 )
+        if ( v2 )
         {
-          *v4 = v8 - v9;
+          *v2 = v6 - v7;
         }
         return result;
       }

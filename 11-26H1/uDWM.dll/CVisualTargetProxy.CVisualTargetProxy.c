@@ -6,16 +6,13 @@
  *     ??0CResourceProxy@@IEAA@PEAUIDwmChannel@@IW4Enum@DwmResourceType@@@Z
  */
 
-CVisualTargetProxy *__fastcall CVisualTargetProxy::CVisualTargetProxy(
-        CVisualTargetProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+CVisualTargetProxy *__fastcall CVisualTargetProxy::CVisualTargetProxy(CVisualTargetProxy *this, struct IDwmChannel *a2)
 {
-  CVisualTargetProxy *v3; // rcx
+  CVisualTargetProxy *v2; // rcx
   CVisualTargetProxy *result; // rax
 
-  CResourceProxy::CResourceProxy(this, (__int64)a2, a3, 23LL);
-  result = v3;
-  *(_QWORD *)v3 = &CTransform3dGroupProxy::`vftable';
+  CResourceProxy::CResourceProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CTransform3dGroupProxy::`vftable';
   return result;
 }

@@ -6,10 +6,12 @@
  *     <none>
  */
 
-__int64 __fastcall FindRimDevBackedDeviceInfo(__int64 a1, unsigned int a2, __int64 a3)
+__int64 __fastcall FindRimDevBackedDeviceInfo(__int64 a1, __int64 a2)
 {
+  unsigned int v2; // ebx
   __int64 UserSessionState; // rax
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  return CBaseInput::FindDeviceInfo(*(_QWORD *)(UserSessionState + 17880), a1, a2);
+  v2 = a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  return CBaseInput::FindDeviceInfo(*(_QWORD *)(UserSessionState + 17880), a1, v2);
 }

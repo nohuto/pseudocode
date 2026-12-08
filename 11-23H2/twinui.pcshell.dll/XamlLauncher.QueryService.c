@@ -72,8 +72,7 @@ HRESULT __fastcall XamlLauncher::QueryService(XamlLauncher *this, const struct _
         {
           CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveShellHookNotification,IServiceProvider,IImmersiveShellComponent,IImmersiveLauncherCortana,IXamlLauncherStateCallback,IPrivilegedOperationsConsumer,IImmersiveLauncherInternal>::CanCastTo(
                         (__int64)v9 + 8,
-                        a3,
-                        (__int64)a4);
+                        a3);
         }
         if ( CanCastTo == -2147467262 )
         {

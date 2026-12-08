@@ -40,7 +40,7 @@ __int64 __fastcall AdtpWriteToEtw(__int64 a1, _BYTE *a2)
   unsigned int v26; // eax
   unsigned __int64 v27; // rax
   unsigned __int16 v28; // cx
-  __int64 v29; // rdx
+  unsigned __int16 v29; // dx
   unsigned int v30; // r8d
   __int64 v31; // rax
   unsigned int v32; // eax
@@ -378,7 +378,7 @@ LABEL_37:
   }
   *(_WORD *)((char *)&v58 + 3) = 10;
   v28 = v55[0];
-  v29 = 0LL;
+  v29 = 0;
   WORD3(v58) = v8;
   v30 = 0;
   BYTE5(v58) = 0;
@@ -389,15 +389,14 @@ LABEL_37:
   }
   do
   {
-    v31 = (unsigned __int16)v29;
-    LOWORD(v29) = v29 + 1;
+    v31 = v29++;
     v30 += *(_DWORD *)&v60[16 * v31 + 8];
   }
-  while ( (unsigned __int16)v29 < v55[0] );
+  while ( v29 < v55[0] );
   if ( v30 <= 0xDC00 )
   {
 LABEL_82:
-    v4 = EtwWriteKMSecurityEvent((__int64)&v58, v29, v55[0], (unsigned __int64)v60 & -(__int64)(v55[0] != 0));
+    v4 = EtwWriteKMSecurityEvent((__int64)&v58);
     if ( v4 == -1073741058 )
     {
       *a2 = 1;

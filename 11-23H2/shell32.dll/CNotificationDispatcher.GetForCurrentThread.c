@@ -42,10 +42,7 @@ __int64 __fastcall CNotificationDispatcher::GetForCurrentThread(struct INotifica
       {
         CachedSTAObject_SetObject(g_tlsNotificationDispatcher, v6);
       }
-      v2 = Microsoft::WRL::ComPtr<IUnknown>::CopyTo(
-             &v6,
-             (__int64)&GUID_961dafb3_fd25_4136_a1cc_523ee58e8ee8,
-             (__int64)a1);
+      v2 = Microsoft::WRL::ComPtr<IUnknown>::CopyTo(&v6);
     }
     Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v6);
   }

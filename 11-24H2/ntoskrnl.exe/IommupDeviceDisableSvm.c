@@ -53,7 +53,7 @@ __int64 __fastcall IommupDeviceDisableSvm(__int64 a1, __int64 a2)
   {
     HalpIommuFreeDomainId(*(_QWORD *)(a1 + 32), v2);
   }
-  v8 = KeAbPreAcquire(a1 + 376, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 376, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 376), 0LL) )
   {

@@ -24,38 +24,34 @@ __int64 __fastcall NtUserEnterMoveSizeLoop(__int64 a1, struct tagWND *a2, unsign
   __int64 v9; // rcx
   __int64 v10; // rsi
   struct tagTHREADINFO *v11; // rbp
-  int v12; // edx
-  __int64 v13; // r8
-  int v14; // edx
-  __int64 v15; // r8
-  char v16; // bl
-  char v17; // di
-  __int64 v18; // rax
-  __int64 v19; // rcx
-  char v20; // di
-  char v21; // r14
-  int v22; // ebx
-  __int64 v23; // rax
-  int v24; // ecx
-  int v25; // edx
-  __int64 v26; // r8
-  __int64 v27; // r15
-  int v28; // r12d
+  __int64 v12; // rdx
+  __int64 v13; // rdx
+  char v14; // bl
+  char v15; // di
+  __int64 v16; // rax
+  __int64 v17; // rcx
+  char v18; // di
+  char v19; // r14
+  int v20; // ebx
+  __int64 v21; // rax
+  int v22; // ecx
+  __int64 v23; // rdx
+  __int64 v24; // r15
+  int v25; // r12d
+  char v26; // bl
+  char v27; // di
+  __int64 v28; // rax
   char v29; // bl
   char v30; // di
   __int64 v31; // rax
-  char v32; // bl
-  char v33; // di
-  __int64 v34; // rax
-  __int64 v35; // rdx
-  __int64 v36; // r8
-  char v37; // bl
-  char v38; // di
-  __int64 v39; // rax
-  char v40; // bl
-  char v41; // di
+  __int64 v32; // rdx
+  char v33; // bl
+  char v34; // di
+  __int64 v35; // rax
+  char v36; // bl
+  char v37; // di
   __int64 UserSessionState; // rax
-  __int64 v43; // rdx
+  __int64 v39; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-28h] BYREF
 
   v6 = (MoveSizeApi *)EnterCrit(0LL, 0LL);
@@ -69,18 +65,18 @@ __int64 __fastcall NtUserEnterMoveSizeLoop(__int64 a1, struct tagWND *a2, unsign
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v40 = 1, WPP_GLOBAL_Control->Level < 3u) )
+        || (v36 = 1, WPP_GLOBAL_Control->Level < 3u) )
       {
-        v40 = 0;
+        v36 = 0;
       }
-      v41 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v40 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v37 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v36 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v12, v13);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
         WPP_RECORDER_AND_TRACE_SF_D(
           WPP_GLOBAL_Control->Logger,
-          v40,
-          v41,
+          v36,
+          v37,
           *(void **)(UserSessionState + 70528),
           3u,
           1u,
@@ -94,19 +90,19 @@ __int64 __fastcall NtUserEnterMoveSizeLoop(__int64 a1, struct tagWND *a2, unsign
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v16 = 1, WPP_GLOBAL_Control->Level < 3u) )
+        || (v14 = 1, WPP_GLOBAL_Control->Level < 3u) )
       {
-        v16 = 0;
+        v14 = 0;
       }
-      v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v16 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v18 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v14, v15);
+        v16 = W32GetUserSessionState(WPP_GLOBAL_Control, v13);
         WPP_RECORDER_AND_TRACE_SF_q(
           WPP_GLOBAL_Control->Logger,
-          v16,
-          v17,
-          *(void **)(v18 + 70528),
+          v14,
+          v15,
+          *(void **)(v16 + 70528),
           3u,
           1u,
           0x66u,
@@ -114,45 +110,71 @@ __int64 __fastcall NtUserEnterMoveSizeLoop(__int64 a1, struct tagWND *a2, unsign
           a1);
       }
 LABEL_56:
-      v24 = 87;
+      v22 = 87;
       goto LABEL_57;
     }
-    v19 = *((_QWORD *)v11 + 2);
-    if ( *(_QWORD *)(v19 + 456) != *((_QWORD *)v6 + 57) )
+    v17 = *((_QWORD *)v11 + 2);
+    if ( *(_QWORD *)(v17 + 456) != *((_QWORD *)v6 + 57) )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v20 = 1, WPP_GLOBAL_Control->Level < 3u) )
+        || (v18 = 1, WPP_GLOBAL_Control->Level < 3u) )
       {
-        v20 = 0;
+        v18 = 0;
       }
-      v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v20 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v19 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v18 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v22 = *(_DWORD *)(*((_QWORD *)v11 + 5) + 332LL);
-        v23 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v14, v15);
+        v20 = *(_DWORD *)(*((_QWORD *)v11 + 5) + 332LL);
+        v21 = W32GetUserSessionState(WPP_GLOBAL_Control, v13);
         WPP_RECORDER_AND_TRACE_SF_qD(
           WPP_GLOBAL_Control->Logger,
-          v20,
-          v21,
-          *(void **)(v23 + 70528),
+          v18,
+          v19,
+          *(void **)(v21 + 70528),
           3u,
           1u,
           0x67u,
           (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids,
           a1,
-          v22);
+          v20);
       }
 LABEL_19:
-      v24 = 5;
+      v22 = 5;
 LABEL_57:
-      UserSetLastError(v24);
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v43);
+      UserSetLastError(v22);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v39);
       goto LABEL_58;
     }
-    v27 = W32GetCurrentThreadDpiAwarenessContext(v19) & 0xF;
-    v28 = *(_DWORD *)(*((_QWORD *)v11 + 5) + 288LL) & 0xF;
-    if ( (_DWORD)v27 != v28 )
+    v24 = W32GetCurrentThreadDpiAwarenessContext(v17) & 0xF;
+    v25 = *(_DWORD *)(*((_QWORD *)v11 + 5) + 288LL) & 0xF;
+    if ( (_DWORD)v24 != v25 )
+    {
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+        || (v26 = 1, WPP_GLOBAL_Control->Level < 3u) )
+      {
+        v26 = 0;
+      }
+      v27 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v26 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      {
+        v28 = W32GetUserSessionState(WPP_GLOBAL_Control, v23);
+        WPP_RECORDER_AND_TRACE_SF_DD(
+          WPP_GLOBAL_Control->Logger,
+          v26,
+          v27,
+          *(void **)(v28 + 70528),
+          3u,
+          1u,
+          0x68u,
+          (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids,
+          v24,
+          v25);
+      }
+      goto LABEL_19;
+    }
+    if ( *((_QWORD *)v6 + 88) )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
@@ -163,44 +185,18 @@ LABEL_57:
       v30 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v29 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v31 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v25, v26);
-        WPP_RECORDER_AND_TRACE_SF_DD(
+        v31 = W32GetUserSessionState(WPP_GLOBAL_Control, v23);
+        WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v29,
           v30,
           *(void **)(v31 + 70528),
           3u,
           1u,
-          0x68u,
-          (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids,
-          v27,
-          v28);
-      }
-      goto LABEL_19;
-    }
-    if ( *((_QWORD *)v6 + 88) )
-    {
-      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-        || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v32 = 1, WPP_GLOBAL_Control->Level < 3u) )
-      {
-        v32 = 0;
-      }
-      v33 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v32 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
-      {
-        v34 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v25, v26);
-        WPP_RECORDER_AND_TRACE_SF_(
-          WPP_GLOBAL_Control->Logger,
-          v32,
-          v33,
-          *(void **)(v34 + 70528),
-          3u,
-          1u,
           0x69u,
           (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids);
       }
-      v24 = 5023;
+      v22 = 5023;
       goto LABEL_57;
     }
     if ( *((MoveSizeApi **)v11 + 2) == v6 )
@@ -211,28 +207,28 @@ LABEL_57:
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v37 = 1, WPP_GLOBAL_Control->Level < 2u) )
+        || (v33 = 1, WPP_GLOBAL_Control->Level < 2u) )
       {
-        v37 = 0;
+        v33 = 0;
       }
-      v38 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v37 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v34 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v33 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v39 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v35, v36);
+        v35 = W32GetUserSessionState(WPP_GLOBAL_Control, v32);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v37,
-          v38,
-          *(void **)(v39 + 70528),
+          v33,
+          v34,
+          *(void **)(v35 + 70528),
           2u,
           1u,
           0x6Au,
           (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids);
       }
-      v24 = 14;
+      v22 = 14;
       goto LABEL_57;
     }
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v35);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v32);
     v10 = 1LL;
   }
 LABEL_58:

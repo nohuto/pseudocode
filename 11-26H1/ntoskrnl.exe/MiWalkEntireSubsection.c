@@ -294,9 +294,7 @@ LABEL_7:
         {
           goto LABEL_7;
         }
-        EffectivePagePriorityThread = MiGetEffectivePagePriorityThread(
-                                        (__int64)CurrentThread,
-                                        (unsigned int)(*(_DWORD *)(a1 + 120) << 12));
+        EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)CurrentThread);
         if ( EffectivePagePriorityThread > 5 )
         {
           EffectivePagePriorityThread = 5;

@@ -317,12 +317,12 @@ LABEL_10:
         &AccessState->GenerateOnClose);
     }
     ExReleaseResourceLite(*((PERESOURCE *)AccessState->SubjectSecurityContext.PrimaryToken + 6));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     ClientToken = (PERESOURCE *)AccessState->SubjectSecurityContext.ClientToken;
     if ( ClientToken )
     {
       ExReleaseResourceLite(ClientToken[6]);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
     }
     if ( v15 )
     {

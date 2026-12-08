@@ -29,32 +29,28 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
   ULONG_PTR v13; // r15
   ULONG_PTR BugCheckParameter4; // rax
   int v16; // r14d
-  __int64 v17; // rcx
-  int v18; // eax
-  __int64 v19; // rcx
-  int v20; // eax
-  ULONG_PTR v21; // [rsp+30h] [rbp-30h] BYREF
-  ULONG_PTR BugCheckParameter2; // [rsp+38h] [rbp-28h] BYREF
-  __int64 v23; // [rsp+40h] [rbp-20h]
-  __int128 v24; // [rsp+48h] [rbp-18h]
-  __int64 v25; // [rsp+58h] [rbp-8h]
-  unsigned __int8 v26; // [rsp+A8h] [rbp+48h] BYREF
-  int v27; // [rsp+B0h] [rbp+50h]
+  int v17; // eax
+  ULONG_PTR BugCheckParameter2; // [rsp+38h] [rbp-28h]
+  __int64 v19; // [rsp+40h] [rbp-20h]
+  __int128 v20; // [rsp+48h] [rbp-18h]
+  __int64 v21; // [rsp+58h] [rbp-8h]
+  unsigned __int8 v22; // [rsp+A8h] [rbp+48h] BYREF
+  int v23; // [rsp+B0h] [rbp+50h]
 
-  v27 = a3;
-  v25 = 0LL;
-  v23 = 0LL;
+  v23 = a3;
+  v21 = 0LL;
+  v19 = 0LL;
   v5 = a2;
   Process = KeGetCurrentThread()->ApcState.Process;
   v7 = a2;
-  v24 = 0LL;
+  v20 = 0LL;
   KernelWaitTime = Process[2].KernelWaitTime;
   if ( a2 < 4LL )
   {
     a2 = 4;
     do
     {
-      *(&v23 + v5) = a1;
+      *(&v19 + v5) = a1;
       a1 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
       ++v5;
     }
@@ -62,7 +58,7 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
   }
   v9 = 17;
   v10 = a2;
-  v26 = 17;
+  v22 = 17;
   v11 = (_QWORD *)KernelWaitTime;
   v12 = 0LL;
   while ( 1 )
@@ -78,10 +74,10 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
       {
         MiUnmapPageInHyperSpaceWorker(KernelWaitTime, v9, 0x80000000);
       }
-      KernelWaitTime = MiMapPageInHyperSpaceWorker((v12 >> 12) & 0xFFFFFFFFFFLL, &v26, 0x80000000);
+      KernelWaitTime = MiMapPageInHyperSpaceWorker((v12 >> 12) & 0xFFFFFFFFFFLL, &v22, 0x80000000);
       v11 = (_QWORD *)(KernelWaitTime + 8 * ((v13 >> 3) & 0x1FF));
     }
-    if ( v27 && v10 == v7 )
+    if ( v23 && v10 == v7 )
     {
       break;
     }
@@ -95,7 +91,7 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
     {
       goto LABEL_15;
     }
-    v9 = v26;
+    v9 = v22;
   }
   if ( (a4 & 1) != 0 )
   {
@@ -103,13 +99,10 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
     {
       a4 |= 0x100uLL;
     }
-    v21 = a4;
     v16 = 0;
     if ( MiPteInShadowRange((unsigned __int64)v11) )
     {
-      v18 = MiSanitizeShadowPxe(v17, (__int64)&v21);
-      a4 = v21;
-      v16 = v18;
+      v16 = MiSanitizeShadowPxe();
     }
     if ( _bittest64(&MiFlags, 0x24u) && (a4 & 0x20) == 0 && (unsigned __int64)v11 >= 0xFFFFF6C000000000uLL )
     {
@@ -122,20 +115,20 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
     v16 = 0;
     if ( MiPteInShadowRange((unsigned __int64)v11) )
     {
-      v20 = MiSanitizeShadowPxe(v19, (__int64)&BugCheckParameter2);
+      v17 = MiSanitizeShadowPxe();
       a4 = BugCheckParameter2;
-      v16 = v20;
+      v16 = v17;
     }
   }
   *v11 = a4;
   if ( v16 )
   {
-    MiWritePteShadow((__int64)v11, a4);
+    MiWritePteShadow((__int64)v11);
   }
 LABEL_15:
-  if ( v26 != 17 )
+  if ( v22 != 17 )
   {
-    MiUnmapPageInHyperSpaceWorker(KernelWaitTime, v26, 0x80000000);
+    MiUnmapPageInHyperSpaceWorker(KernelWaitTime, v22, 0x80000000);
   }
   return v12;
 }

@@ -11,30 +11,29 @@
  */
 
 _QWORD *__fastcall winrt::impl::create_and_initialize<winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator,winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base> *>(
-        _QWORD *a1)
+        __int64 a1)
 {
-  void *v2; // rax
-  int v3; // eax
+  int v2; // eax
+  __int64 v3; // r9
   __int64 v4; // r9
-  __int64 v5; // r9
-  __int64 v6; // r8
-  _QWORD *v7; // r9
+  __int64 v5; // r8
+  _QWORD *v6; // r9
 
-  v2 = operator new(56LL);
-  v3 = std::_Atomic_storage<unsigned int,4>::load((unsigned int *)(*a1 + 40LL), 5LL, *a1, v2);
-  *(_DWORD *)(v4 + 24) = v3;
-  winrt::impl::producers_base<winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator,std::tuple<winrt::Windows::Foundation::Collections::IIterator<winrt::hstring>>>::producers_base<winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator,std::tuple<winrt::Windows::Foundation::Collections::IIterator<winrt::hstring>>>((_QWORD *)(v4 + 16));
+  operator new(56LL);
+  v2 = std::_Atomic_storage<unsigned int,4>::load((unsigned int *)(*(_QWORD *)a1 + 40LL), 5LL);
+  *(_DWORD *)(v3 + 24) = v2;
+  winrt::impl::producers_base<winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator,std::tuple<winrt::Windows::Foundation::Collections::IIterator<winrt::hstring>>>::producers_base<winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator,std::tuple<winrt::Windows::Foundation::Collections::IIterator<winrt::hstring>>>((_QWORD *)(v3 + 16));
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v5 + 8), 1LL);
-  *v7 = &winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator::`vftable';
-  v7[4] = 0LL;
-  v7[5] = *(_QWORD *)(v6 + 48);
-  v7[6] = *(_QWORD *)(v6 + 56);
-  if ( v6 )
+  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v4 + 8), 1LL);
+  *v6 = &winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator::`vftable';
+  v6[4] = 0LL;
+  v6[5] = *(_QWORD *)(v5 + 48);
+  v6[6] = *(_QWORD *)(v5 + 56);
+  if ( v5 )
   {
-    v7[4] = v6;
-    winrt::impl::root_implements<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::TextInput_CustomTheme_PreviewControl *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Foundation::IAsyncInfo>::AddRef(v6);
+    v6[4] = v5;
+    winrt::impl::root_implements<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::TextInput_CustomTheme_PreviewControl *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Foundation::IAsyncInfo>::AddRef(v5);
   }
-  *v7 = &winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator::`vftable';
-  return v7;
+  *v6 = &winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator::`vftable';
+  return v6;
 }

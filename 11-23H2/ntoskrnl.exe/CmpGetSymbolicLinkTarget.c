@@ -131,115 +131,114 @@ __int64 __fastcall CmpGetSymbolicLinkTarget(
   __int16 MaximumLength; // dx
   __int16 v84; // cx
   unsigned int v85; // ebx
-  __int64 v86; // r8
-  int v87; // ebx
-  ULONG_PTR v88; // rcx
-  ULONG_PTR v89; // rdx
-  unsigned __int64 v90; // rax
-  int v91; // ebx
-  __int64 v92; // rcx
-  ULONG_PTR v93; // rcx
-  unsigned int v94; // ebx
-  __int64 v95; // rax
-  __int64 v96; // rcx
-  __int64 v97; // rsi
-  const UNICODE_STRING *v98; // rax
-  UNICODE_STRING *v99; // rbx
-  void *v100; // rcx
-  _SLIST_ENTRY *v101; // rdx
+  int v86; // ebx
+  ULONG_PTR v87; // rcx
+  ULONG_PTR v88; // rdx
+  unsigned __int64 v89; // rax
+  int v90; // ebx
+  __int64 v91; // rcx
+  ULONG_PTR v92; // rcx
+  unsigned int v93; // ebx
+  __int64 v94; // rax
+  __int64 v95; // rcx
+  __int64 v96; // rsi
+  const UNICODE_STRING *v97; // rax
+  UNICODE_STRING *v98; // rbx
+  void *v99; // rcx
+  _SLIST_ENTRY *v100; // rdx
   struct _KPRCB *CurrentPrcb; // r8
   _GENERAL_LOOKASIDE *L; // rcx
-  char v105; // [rsp+40h] [rbp-C0h]
-  char v106[15]; // [rsp+41h] [rbp-BFh] BYREF
+  char v104; // [rsp+40h] [rbp-C0h]
+  char v105[15]; // [rsp+41h] [rbp-BFh] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+50h] [rbp-B0h] BYREF
   UNICODE_STRING DestinationString; // [rsp+60h] [rbp-A0h] BYREF
-  __int16 v109; // [rsp+70h] [rbp-90h]
-  __int16 v110; // [rsp+74h] [rbp-8Ch] BYREF
-  __int16 v111; // [rsp+78h] [rbp-88h] BYREF
-  unsigned int v112; // [rsp+7Ch] [rbp-84h] BYREF
-  __int64 v113; // [rsp+80h] [rbp-80h] BYREF
-  __int64 v114; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v115; // [rsp+90h] [rbp-70h]
+  __int16 v108; // [rsp+70h] [rbp-90h]
+  __int16 v109; // [rsp+74h] [rbp-8Ch] BYREF
+  __int16 v110; // [rsp+78h] [rbp-88h] BYREF
+  unsigned int v111; // [rsp+7Ch] [rbp-84h] BYREF
+  __int64 v112; // [rsp+80h] [rbp-80h] BYREF
+  __int64 v113; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v114; // [rsp+90h] [rbp-70h]
   ULONG_PTR BugCheckParameter3; // [rsp+98h] [rbp-68h]
-  __int16 v117; // [rsp+A0h] [rbp-60h]
+  __int16 v116; // [rsp+A0h] [rbp-60h]
   PVOID P; // [rsp+A8h] [rbp-58h] BYREF
-  __int64 v119; // [rsp+B0h] [rbp-50h] BYREF
-  __int64 v120; // [rsp+B8h] [rbp-48h]
-  UNICODE_STRING v121; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v122; // [rsp+D0h] [rbp-30h]
+  __int64 v118; // [rsp+B0h] [rbp-50h] BYREF
+  __int64 v119; // [rsp+B8h] [rbp-48h]
+  UNICODE_STRING v120; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v121; // [rsp+D0h] [rbp-30h]
   UNICODE_STRING SourceString; // [rsp+D8h] [rbp-28h] BYREF
-  __int64 v124; // [rsp+E8h] [rbp-18h]
-  __int128 v125; // [rsp+F0h] [rbp-10h] BYREF
-  __int64 v126; // [rsp+100h] [rbp+0h]
-  volatile signed __int64 **v127; // [rsp+108h] [rbp+8h]
-  __int64 *v128; // [rsp+110h] [rbp+10h]
-  __int64 v129; // [rsp+118h] [rbp+18h]
-  __int128 v130; // [rsp+120h] [rbp+20h] BYREF
+  __int64 v123; // [rsp+E8h] [rbp-18h]
+  __int128 v124; // [rsp+F0h] [rbp-10h] BYREF
+  __int64 v125; // [rsp+100h] [rbp+0h]
+  volatile signed __int64 **v126; // [rsp+108h] [rbp+8h]
+  __int64 *v127; // [rsp+110h] [rbp+10h]
+  __int64 v128; // [rsp+118h] [rbp+18h]
+  __int128 v129; // [rsp+120h] [rbp+20h] BYREF
   PPRIVILEGE_SET Privileges[2]; // [rsp+130h] [rbp+30h]
-  PSLIST_ENTRY v132[22]; // [rsp+140h] [rbp+40h] BYREF
+  PSLIST_ENTRY v131[22]; // [rsp+140h] [rbp+40h] BYREF
 
-  v129 = a7;
-  v126 = a8;
-  v127 = a9;
+  v128 = a7;
+  v125 = a8;
+  v126 = a9;
   v10 = a4;
   v11 = a3;
-  v122 = a2;
-  v115 = a1;
-  v128 = a10;
-  v109 = a4;
-  v117 = a3;
+  v121 = a2;
+  v114 = a1;
+  v127 = a10;
+  v108 = a4;
+  v116 = a3;
   DestinationString = 0LL;
-  v113 = 0LL;
+  v112 = 0LL;
   SourceString = 0LL;
-  v114 = 0LL;
-  v119 = 0LL;
+  v113 = 0LL;
+  v118 = 0LL;
+  v109 = 0;
+  v124 = 0LL;
   v110 = 0;
-  v125 = 0LL;
-  v111 = 0;
   RtlInitUnicodeString(&DestinationString, 0LL);
-  v105 = 1;
+  v104 = 1;
   BugCheckParameter2 = 0LL;
-  v106[3] = 0;
-  *(_WORD *)v106 = 0;
-  HvpGetCellContextReinitialize((__int64)&v113);
-  v120 = 0LL;
-  *(_DWORD *)&v106[7] = -1;
+  v105[3] = 0;
+  *(_WORD *)v105 = 0;
+  HvpGetCellContextReinitialize((__int64)&v112);
+  v119 = 0LL;
+  *(_DWORD *)&v105[7] = -1;
   v12 = 0LL;
   BugCheckParameter3 = 0LL;
-  HvpGetCellContextReinitialize((__int64)&v114);
+  HvpGetCellContextReinitialize((__int64)&v113);
   P = 0LL;
-  v112 = 0;
-  HvpGetCellContextReinitialize((__int64)&v119);
-  memset(v132, 0, 0xA8uLL);
-  v13 = v115;
-  v130 = 0LL;
-  WORD1(v130) = -1;
-  v14 = (__int16 *)(v115 + 2);
+  v111 = 0;
+  HvpGetCellContextReinitialize((__int64)&v118);
+  memset(v131, 0, 0xA8uLL);
+  v13 = v114;
+  v129 = 0LL;
+  WORD1(v129) = -1;
+  v14 = (__int16 *)(v114 + 2);
   *(_OWORD *)Privileges = 0LL;
   if ( a5 || *v14 )
   {
     v15 = *v14;
     v16 = 0;
-    v106[2] = 0;
+    v105[2] = 0;
     if ( (int)v15 >= 2 )
     {
       _mm_lfence();
-      v106[2] = 0;
-      v17 = *(_QWORD *)(*(_QWORD *)(v115 + 24) + 8 * v15 - 16);
+      v105[2] = 0;
+      v17 = *(_QWORD *)(*(_QWORD *)(v114 + 24) + 8 * v15 - 16);
 LABEL_69:
       if ( (*(_DWORD *)(a6 + 160) & 1) == 0 )
       {
         CmpAttachToRegistryProcess(a6 + 168);
         *(_DWORD *)(a6 + 160) |= 1u;
-        v13 = v115;
+        v13 = v114;
       }
       v55 = *v14;
-      v124 = 0LL;
+      v123 = 0LL;
       if ( v55 < 0 )
       {
         goto LABEL_175;
       }
-      v56 = *(_DWORD *)&v106[7];
+      v56 = *(_DWORD *)&v105[7];
       while ( 1 )
       {
         KcbAtLayerHeight = CmpGetKcbAtLayerHeight(v13, v55);
@@ -248,7 +247,7 @@ LABEL_69:
           && (*(_DWORD *)(KcbAtLayerHeight + 40) != -1
            || (*(_DWORD *)(*(_QWORD *)(KcbAtLayerHeight + 32) + 4112LL) & 0x2000) == 0) )
         {
-          v124 = KcbAtLayerHeight;
+          v123 = KcbAtLayerHeight;
         }
         if ( *(_WORD *)(KcbAtLayerHeight + 66) && *(_BYTE *)(KcbAtLayerHeight + 65) == 1 )
         {
@@ -271,39 +270,39 @@ LABEL_69:
                                    (__int64)&CmSymbolicLinkValueName,
                                    0,
                                    0LL,
-                                   &v106[7]);
+                                   &v105[7]);
 LABEL_90:
           if ( NameInListWithStatus >= 0 )
           {
             v12 = *v62;
-            v56 = *(_DWORD *)&v106[7];
+            v56 = *(_DWORD *)&v105[7];
             BugCheckParameter3 = v12;
 LABEL_97:
             if ( v56 != -1 )
             {
               v68 = (*(_BYTE *)(v12 + 140) & 1) != 0
-                  ? HvpGetCellFlat(v12, v56, &v114)
-                  : HvpGetCellPaged(v12, v56, (__int64)&v114);
+                  ? HvpGetCellFlat(v12, v56, &v113)
+                  : HvpGetCellPaged(v12, v56, (__int64)&v113);
               v69 = (*(_BYTE *)(v68 + 16) & 2) == 0;
-              v120 = v68;
+              v119 = v68;
               if ( v69 && *(_DWORD *)(v68 + 12) == 6 )
               {
-                if ( !CmpGetValueData(v12, v56, v68, &v112, (__int64)&P, (__int64)&v106[1], &v119) )
+                if ( !CmpGetValueData(v12, v56, v68, &v111, (__int64)&P, (__int64)&v105[1], &v118) )
                 {
                   NameInListWithStatus = -1073741670;
                   goto LABEL_176;
                 }
-                if ( v112 <= 0xFFFF && (v112 & 1) == 0 )
+                if ( v111 <= 0xFFFF && (v111 & 1) == 0 )
                 {
-                  v70 = v117;
-                  v71 = v117;
+                  v70 = v116;
+                  v71 = v116;
                   SourceString.Buffer = (wchar_t *)P;
-                  SourceString.Length = v112;
-                  SourceString.MaximumLength = v112;
-                  v72 = (unsigned __int16)v112;
-                  if ( v117 < v10 )
+                  SourceString.Length = v111;
+                  SourceString.MaximumLength = v111;
+                  v72 = (unsigned __int16)v111;
+                  if ( v116 < v10 )
                   {
-                    v73 = v122;
+                    v73 = v121;
                     do
                     {
                       ComponentNameAtIndex = (unsigned __int16 *)CmpGetComponentNameAtIndex(v73, v71);
@@ -326,58 +325,58 @@ LABEL_97:
                     DestinationString.Length = 0;
                     DestinationString.MaximumLength = v72;
                     RtlUnicodeStringCopy(&DestinationString, &SourceString);
-                    if ( v106[1] )
+                    if ( v105[1] )
                     {
                       ExFreePoolWithTag(P, 0);
                     }
                     else if ( (*(_BYTE *)(v12 + 140) & 1) != 0 )
                     {
-                      HvpReleaseCellFlat(v12, (__int64)&v119);
+                      HvpReleaseCellFlat(v12, (__int64)&v118);
                     }
                     else
                     {
-                      HvpReleaseCellPaged(v12, (unsigned int *)&v119);
+                      HvpReleaseCellPaged(v12, (unsigned int *)&v118);
                     }
                     v69 = (*(_BYTE *)(v12 + 140) & 1) == 0;
                     P = 0LL;
                     if ( v69 )
                     {
-                      HvpReleaseCellPaged(v12, (unsigned int *)&v114);
+                      HvpReleaseCellPaged(v12, (unsigned int *)&v113);
                     }
                     else
                     {
-                      HvpReleaseCellFlat(v12, (__int64)&v114);
+                      HvpReleaseCellFlat(v12, (__int64)&v113);
                     }
-                    v120 = 0LL;
-                    CmpUnlockKcbStack(v115);
+                    v119 = 0LL;
+                    CmpUnlockKcbStack(v114);
                     v78 = DestinationString.Buffer;
                     Length = DestinationString.Length;
                     v80 = DestinationString;
-                    v105 = 0;
-                    if ( !v106[2] )
+                    v104 = 0;
+                    if ( !v105[2] )
                     {
                       goto LABEL_163;
                     }
-                    v121 = DestinationString;
+                    v120 = DestinationString;
                     v81 = 0;
-                    *((_QWORD *)&v125 + 1) = DestinationString.Buffer;
-                    LOWORD(v125) = 0;
-                    WORD1(v125) = DestinationString.MaximumLength;
+                    *((_QWORD *)&v124 + 1) = DestinationString.Buffer;
+                    LOWORD(v124) = 0;
+                    WORD1(v124) = DestinationString.MaximumLength;
                     if ( DestinationString.Length )
                     {
-                      v82 = v121.Buffer;
-                      MaximumLength = v121.MaximumLength;
-                      v84 = v121.Length;
+                      v82 = v120.Buffer;
+                      MaximumLength = v120.MaximumLength;
+                      v84 = v120.Length;
                       while ( *v82 == 92 )
                       {
                         ++v82;
                         v84 -= 2;
                         MaximumLength -= 2;
-                        v121.Buffer = v82;
+                        v120.Buffer = v82;
                         v81 += 2;
-                        v121.Length = v84;
-                        v121.MaximumLength = MaximumLength;
-                        LOWORD(v125) = v81;
+                        v120.Length = v84;
+                        v120.MaximumLength = MaximumLength;
+                        LOWORD(v124) = v81;
                         if ( !v84 )
                         {
                           goto LABEL_135;
@@ -390,11 +389,11 @@ LABEL_97:
                           ++v82;
                           v84 -= 2;
                           MaximumLength -= 2;
-                          v121.Buffer = v82;
+                          v120.Buffer = v82;
                           v81 += 2;
-                          v121.Length = v84;
-                          v121.MaximumLength = MaximumLength;
-                          LOWORD(v125) = v81;
+                          v120.Length = v84;
+                          v120.MaximumLength = MaximumLength;
+                          LOWORD(v124) = v81;
                           if ( !v84 )
                           {
                             goto LABEL_135;
@@ -411,25 +410,25 @@ LABEL_97:
                           v84 -= 2;
                         }
                         while ( v84 );
-                        v121.Buffer = v82;
-                        v121.Length = v84;
-                        v121.MaximumLength = MaximumLength;
+                        v120.Buffer = v82;
+                        v120.Length = v84;
+                        v120.MaximumLength = MaximumLength;
                       }
 LABEL_135:
                       v77 = 0LL;
                     }
-                    if ( (unsigned int)CmpCompareUnicodeString((__int64)&v125, (__int64)&CmRegistryRootName, 2)
-                      || (int)CmpComputeComponentHashes((__m128i *)&v121, &v110, (__int64)v132) < 0
-                      || (v85 = v110, (int)CmpValidateComponents(v110, (__int64)v132) < 0)
+                    if ( (unsigned int)CmpCompareUnicodeString((__int64)&v124, (__int64)&CmRegistryRootName, 2)
+                      || (int)CmpComputeComponentHashes((__m128i *)&v120, &v109, (__int64)v131) < 0
+                      || (v85 = v109, (int)CmpValidateComponents(v109, (__int64)v131) < 0)
                       || (int)CmpPerformCompleteKcbCacheLookup(
                                 *((_QWORD *)CmpRegistryRootObject + 1),
                                 0,
                                 v85,
-                                (__int64)v132,
+                                (__int64)v131,
                                 0LL,
                                 (volatile signed __int64 **)&BugCheckParameter2,
-                                v106,
-                                &v111) < 0 )
+                                v105,
+                                &v110) < 0 )
                     {
 LABEL_163:
                       v77 = (volatile signed __int64 *)BugCheckParameter2;
@@ -438,86 +437,86 @@ LABEL_164:
                     }
                     else
                     {
-                      if ( v111 != (_WORD)v85 )
+                      if ( v110 != (_WORD)v85 )
                       {
                         CmpDereferenceKeyControlBlock(BugCheckParameter2);
                         goto LABEL_164;
                       }
                       v77 = (volatile signed __int64 *)BugCheckParameter2;
-                      if ( (int)CmpStartKcbStackForTopLayerKcb((__int64)&v130, BugCheckParameter2) >= 0 )
+                      if ( (int)CmpStartKcbStackForTopLayerKcb((__int64)&v129, BugCheckParameter2) >= 0 )
                       {
-                        CmpLockKcbStackShared((__int64)&v130);
-                        v87 = CmpConstructAndCacheName((__int64)v77, 0LL, v86);
-                        CmpUnlockKcbStack((__int64)&v130);
-                        if ( v87 >= 0 )
+                        CmpLockKcbStackShared((__int64)&v129);
+                        v86 = CmpConstructAndCacheName((__int64)v77, 0LL);
+                        CmpUnlockKcbStack((__int64)&v129);
+                        if ( v86 >= 0 )
                         {
-                          if ( v106[0] )
+                          if ( v105[0] )
                           {
                             CmpUnlockHashEntryByKcb((__int64)v77);
-                            v106[0] = 0;
+                            v105[0] = 0;
                           }
-                          CmpLockKcbStackTopExclusiveRestShared(v115);
-                          v105 = 1;
-                          if ( !CmpIsKeyStackDeleted(v115, 0LL) )
+                          CmpLockKcbStackTopExclusiveRestShared(v114);
+                          v104 = 1;
+                          if ( !CmpIsKeyStackDeleted(v114, 0LL) )
                           {
-                            v88 = *(_QWORD *)(v17 + 32);
-                            v89 = *(unsigned int *)(v17 + 40);
-                            v90 = (*(_BYTE *)(v88 + 140) & 1) != 0
-                                ? HvpGetCellFlat(v88, v89, &v113)
-                                : HvpGetCellPaged(v88, v89, (__int64)&v113);
-                            v91 = CmpFindNameInListWithStatus(
+                            v87 = *(_QWORD *)(v17 + 32);
+                            v88 = *(unsigned int *)(v17 + 40);
+                            v89 = (*(_BYTE *)(v87 + 140) & 1) != 0
+                                ? HvpGetCellFlat(v87, v88, &v112)
+                                : HvpGetCellPaged(v87, v88, (__int64)&v112);
+                            v90 = CmpFindNameInListWithStatus(
                                     *(_QWORD *)(v17 + 32),
-                                    (unsigned int *)(v90 + 36),
+                                    (unsigned int *)(v89 + 36),
                                     (__int64)&CmSymbolicLinkValueName,
                                     0,
                                     0LL,
-                                    &v106[7]);
-                            v92 = *(_QWORD *)(v17 + 32);
-                            if ( (*(_BYTE *)(v92 + 140) & 1) != 0 )
+                                    &v105[7]);
+                            v91 = *(_QWORD *)(v17 + 32);
+                            if ( (*(_BYTE *)(v91 + 140) & 1) != 0 )
                             {
-                              HvpReleaseCellFlat(v92, (__int64)&v113);
+                              HvpReleaseCellFlat(v91, (__int64)&v112);
                             }
                             else
                             {
-                              HvpReleaseCellPaged(v92, (unsigned int *)&v113);
+                              HvpReleaseCellPaged(v91, (unsigned int *)&v112);
                             }
-                            if ( v91 >= 0 )
+                            if ( v90 >= 0 )
                             {
-                              v93 = *(_QWORD *)(v17 + 32);
-                              v94 = *(_DWORD *)&v106[7];
-                              BugCheckParameter3 = v93;
-                              v95 = (*(_BYTE *)(v93 + 140) & 1) != 0
-                                  ? HvpGetCellFlat(v93, *(unsigned int *)&v106[7], &v114)
-                                  : HvpGetCellPaged(v93, *(unsigned int *)&v106[7], (__int64)&v114);
-                              v69 = *(_DWORD *)(v95 + 12) == 6;
-                              v120 = v95;
+                              v92 = *(_QWORD *)(v17 + 32);
+                              v93 = *(_DWORD *)&v105[7];
+                              BugCheckParameter3 = v92;
+                              v94 = (*(_BYTE *)(v92 + 140) & 1) != 0
+                                  ? HvpGetCellFlat(v92, *(unsigned int *)&v105[7], &v113)
+                                  : HvpGetCellPaged(v92, *(unsigned int *)&v105[7], (__int64)&v113);
+                              v69 = *(_DWORD *)(v94 + 12) == 6;
+                              v119 = v94;
                               if ( v69
                                 && CmpGetValueData(
                                      BugCheckParameter3,
+                                     v93,
                                      v94,
-                                     v95,
-                                     &v112,
+                                     &v111,
                                      (__int64)&P,
-                                     (__int64)&v106[1],
-                                     &v119)
-                                && v112 <= 0xFFFF
-                                && (v112 & 1) == 0 )
+                                     (__int64)&v105[1],
+                                     &v118)
+                                && v111 <= 0xFFFF
+                                && (v111 & 1) == 0 )
                               {
-                                SourceString.Length = v112;
-                                SourceString.MaximumLength = v112;
+                                SourceString.Length = v111;
+                                SourceString.MaximumLength = v111;
                                 SourceString.Buffer = (wchar_t *)P;
                                 if ( !(unsigned int)CmpCompareUnicodeString(
                                                       (__int64)&DestinationString,
                                                       (__int64)&SourceString,
                                                       0) )
                                 {
-                                  CmpCleanUpKcbCachedSymlink(v17, v129);
+                                  CmpCleanUpKcbCachedSymlink(v17, v128);
                                   *(_QWORD *)(v17 + 104) = v77;
                                   CmpReferenceKeyControlBlockUnsafe(v77);
-                                  v96 = v115;
+                                  v95 = v114;
                                   *(_WORD *)(v17 + 8) |= 8u;
-                                  CmpUnlockKcbStack(v96);
-                                  v105 = 0;
+                                  CmpUnlockKcbStack(v95);
+                                  v104 = 0;
                                 }
                               }
                             }
@@ -527,13 +526,13 @@ LABEL_164:
                     }
                     if ( v70 < v10 )
                     {
-                      v97 = v122;
+                      v96 = v121;
                       while ( 1 )
                       {
-                        v98 = (const UNICODE_STRING *)CmpGetComponentNameAtIndex(v97, v70);
+                        v97 = (const UNICODE_STRING *)CmpGetComponentNameAtIndex(v96, v70);
                         DestinationString.Length = Length + 2;
                         v78[(unsigned __int64)Length >> 1] = 92;
-                        RtlUnicodeStringCat(&DestinationString, v98);
+                        RtlUnicodeStringCat(&DestinationString, v97);
                         if ( ++v70 >= v10 )
                         {
                           break;
@@ -544,23 +543,23 @@ LABEL_164:
                       v80 = DestinationString;
                       v77 = (volatile signed __int64 *)BugCheckParameter2;
                     }
-                    v99 = (UNICODE_STRING *)v126;
-                    v100 = *(void **)(v126 + 8);
-                    if ( v100 )
+                    v98 = (UNICODE_STRING *)v125;
+                    v99 = *(void **)(v125 + 8);
+                    if ( v99 )
                     {
-                      ExFreePoolWithTag(v100, 0);
-                      v99->Buffer = 0LL;
+                      ExFreePoolWithTag(v99, 0);
+                      v98->Buffer = 0LL;
                     }
-                    if ( v106[0] )
+                    if ( v105[0] )
                     {
                       CmpUnlockHashEntryByKcb((__int64)v77);
                     }
                     BugCheckParameter2 = 0LL;
-                    *v127 = v77;
-                    *v99 = v80;
+                    *v126 = v77;
+                    *v98 = v80;
                     RtlInitUnicodeString(&DestinationString, 0LL);
                     NameInListWithStatus = 0;
-                    *v128 = v124;
+                    *v127 = v123;
                     goto LABEL_176;
                   }
                 }
@@ -578,37 +577,37 @@ LABEL_176:
 LABEL_179:
             if ( P )
             {
-              if ( v106[1] )
+              if ( v105[1] )
               {
                 ExFreePoolWithTag(P, 0);
               }
               else if ( (*(_BYTE *)(v12 + 140) & 1) != 0 )
               {
-                HvpReleaseCellFlat(v12, (__int64)&v119);
+                HvpReleaseCellFlat(v12, (__int64)&v118);
               }
               else
               {
-                HvpReleaseCellPaged(v12, (unsigned int *)&v119);
+                HvpReleaseCellPaged(v12, (unsigned int *)&v118);
               }
             }
-            if ( v120 )
+            if ( v119 )
             {
               if ( (*(_BYTE *)(v12 + 140) & 1) != 0 )
               {
-                HvpReleaseCellFlat(v12, (__int64)&v114);
+                HvpReleaseCellFlat(v12, (__int64)&v113);
               }
               else
               {
-                HvpReleaseCellPaged(v12, (unsigned int *)&v114);
+                HvpReleaseCellPaged(v12, (unsigned int *)&v113);
               }
             }
             if ( Buffer )
             {
               ExFreePoolWithTag(Buffer, 0);
             }
-            if ( v105 )
+            if ( v104 )
             {
-              CmpUnlockKcbStack(v115);
+              CmpUnlockKcbStack(v114);
             }
             goto LABEL_193;
           }
@@ -616,16 +615,16 @@ LABEL_179:
           {
             goto LABEL_176;
           }
-          v56 = *(_DWORD *)&v106[7];
+          v56 = *(_DWORD *)&v105[7];
           v58 = -1;
-          v13 = v115;
+          v13 = v114;
 LABEL_93:
           v61 = v58;
           goto LABEL_94;
         }
-        v13 = v115;
+        v13 = v114;
         v56 = -1;
-        *(_DWORD *)&v106[7] = -1;
+        *(_DWORD *)&v105[7] = -1;
         v61 = -1;
 LABEL_94:
         v55 += v61;
@@ -639,11 +638,11 @@ LABEL_94:
       v64 = *(unsigned int *)(v59 + 40);
       if ( (*(_BYTE *)(v63 + 140) & 1) != 0 )
       {
-        CellFlat = HvpGetCellFlat(v63, v64, &v113);
+        CellFlat = HvpGetCellFlat(v63, v64, &v112);
       }
       else
       {
-        CellFlat = HvpGetCellPaged(v63, v64, (__int64)&v113);
+        CellFlat = HvpGetCellPaged(v63, v64, (__int64)&v112);
       }
       v66 = CmpFindNameInListWithStatus(
               *v62,
@@ -651,16 +650,16 @@ LABEL_94:
               (__int64)&CmSymbolicLinkValueName,
               0,
               0LL,
-              &v106[7]);
+              &v105[7]);
       v67 = *v62;
       NameInListWithStatus = v66;
       if ( (*(_BYTE *)(*v62 + 140) & 1) != 0 )
       {
-        HvpReleaseCellFlat(v67, (__int64)&v113);
+        HvpReleaseCellFlat(v67, (__int64)&v112);
       }
       else
       {
-        HvpReleaseCellPaged(v67, (unsigned int *)&v113);
+        HvpReleaseCellPaged(v67, (unsigned int *)&v112);
       }
       goto LABEL_90;
     }
@@ -669,10 +668,10 @@ LABEL_94:
   {
     LOWORD(v15) = *v14;
     v16 = 1;
-    v106[2] = 1;
+    v105[2] = 1;
   }
   _mm_lfence();
-  v17 = *(_QWORD *)(v115 + 8LL * (__int16)v15 + 8);
+  v17 = *(_QWORD *)(v114 + 8LL * (__int16)v15 + 8);
   if ( !v16 || (*(_DWORD *)(v17 + 8) & 8) == 0 )
   {
     goto LABEL_69;
@@ -716,22 +715,22 @@ LABEL_94:
       ++v21;
     }
     while ( v21 <= *v14 );
-    LOWORD(v10) = v109;
+    LOWORD(v10) = v108;
   }
-  v105 = 0;
+  v104 = 0;
   CmpLockKcbShared(BugCheckParameter2);
   v24 = *(unsigned __int16 *)v18;
   v25 = v11;
   v26 = v11;
-  for ( v106[3] = 1; v26 < (__int16)v10; ++v26 )
+  for ( v105[3] = 1; v26 < (__int16)v10; ++v26 )
   {
     if ( v26 >= 8 )
     {
-      v27 = (unsigned __int16 *)(*(_QWORD *)(v122 + 160) + 16 * (v26 - 8 + 6LL));
+      v27 = (unsigned __int16 *)(*(_QWORD *)(v121 + 160) + 16 * (v26 - 8 + 6LL));
     }
     else
     {
-      v27 = (unsigned __int16 *)(v122 + 16 * (v26 + 2LL));
+      v27 = (unsigned __int16 *)(v121 + 16 * (v26 + 2LL));
     }
     v24 += *v27 + 2;
   }
@@ -747,7 +746,7 @@ LABEL_94:
     DestinationString.Length = 0;
     v30 = v24 & 1;
     v31 = 0;
-    *(_WORD *)&v106[3] = v30;
+    *(_WORD *)&v105[3] = v30;
     if ( (v24 & 1) == 0 && (_WORD)v24 != 0xFFFF )
     {
       v32 = *(unsigned __int16 *)v18;
@@ -782,22 +781,22 @@ LABEL_94:
           }
         }
       }
-      v30 = *(_WORD *)&v106[3];
+      v30 = *(_WORD *)&v105[3];
       v31 = 2 * v33;
       DestinationString.Length = v31;
     }
-    v40 = v109;
-    if ( v11 < v109 )
+    v40 = v108;
+    if ( v11 < v108 )
     {
       do
       {
         if ( v25 >= 8 )
         {
-          v41 = (unsigned __int16 *)(*(_QWORD *)(v122 + 160) + 16 * (v25 - 8 + 6LL));
+          v41 = (unsigned __int16 *)(*(_QWORD *)(v121 + 160) + 16 * (v25 - 8 + 6LL));
         }
         else
         {
-          v41 = (unsigned __int16 *)(v122 + 16 * (v25 + 2LL));
+          v41 = (unsigned __int16 *)(v121 + 16 * (v25 + 2LL));
         }
         v42 = v31;
         v31 += 2;
@@ -841,13 +840,13 @@ LABEL_94:
             }
           }
         }
-        v30 = *(_WORD *)&v106[3];
+        v30 = *(_WORD *)&v105[3];
         ++v25;
       }
       while ( v25 < v40 );
     }
-    v51 = (UNICODE_STRING *)v126;
-    v52 = *(void **)(v126 + 8);
+    v51 = (UNICODE_STRING *)v125;
+    v52 = *(void **)(v125 + 8);
     if ( v52 )
     {
       ExFreePoolWithTag(v52, 0);
@@ -856,9 +855,9 @@ LABEL_94:
     RtlInitUnicodeString(&DestinationString, 0LL);
     v53 = BugCheckParameter2;
     CmpUnlockKcb(BugCheckParameter2);
-    v54 = (ULONG_PTR *)v127;
-    v106[3] = 0;
-    *v128 = v17;
+    v54 = (ULONG_PTR *)v126;
+    v105[3] = 0;
+    *v127 = v17;
     *v54 = v53;
     BugCheckParameter2 = 0LL;
     NameInListWithStatus = 0;
@@ -868,7 +867,7 @@ LABEL_94:
 LABEL_193:
   if ( BugCheckParameter2 )
   {
-    if ( v106[3] )
+    if ( v105[3] )
     {
       CmpUnlockKcb(BugCheckParameter2);
     }
@@ -878,8 +877,8 @@ LABEL_193:
   {
     CmSiFreeMemory(Privileges[1]);
   }
-  v101 = v132[20];
-  if ( v132[20] )
+  v100 = v131[20];
+  if ( v131[20] )
   {
     CurrentPrcb = KeGetCurrentPrcb();
     L = CurrentPrcb->PPLookasideList[8].P;
@@ -890,12 +889,12 @@ LABEL_193:
           ++L->TotalFrees,
           LOWORD(L->ListHead.Alignment) < L->Depth) )
     {
-      RtlpInterlockedPushEntrySList(&L->ListHead, v101);
+      RtlpInterlockedPushEntrySList(&L->ListHead, v100);
     }
     else
     {
       ++L->FreeMisses;
-      ((void (__fastcall *)(_SLIST_ENTRY *))L->FreeEx)(v101);
+      ((void (__fastcall *)(_SLIST_ENTRY *))L->FreeEx)(v100);
     }
   }
   return (unsigned int)NameInListWithStatus;

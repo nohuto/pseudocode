@@ -54,7 +54,7 @@ __int64 __fastcall PiDrvDbNodeActionCallback(__int64 a1, __int64 a2, int a3, int
         }
         *v8 = 0LL;
         ExReleaseResourceLite((PERESOURCE)(a6 + 88));
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
       }
       return v6;
     }

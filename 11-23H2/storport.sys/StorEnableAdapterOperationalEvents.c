@@ -12,9 +12,7 @@ __int64 __fastcall StorEnableAdapterOperationalEvents(__int64 a1)
 {
   char v2; // bl
   __int64 result; // rax
-  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = 0LL;
   v2 = StorMiniportOperationalEventsEnabled;
   if ( !a1 )
   {
@@ -28,9 +26,7 @@ __int64 __fastcall StorEnableAdapterOperationalEvents(__int64 a1)
   {
     return 0LL;
   }
-  LODWORD(v4) = 1;
-  BYTE4(v4) = v2;
-  result = RaCallMiniportAdapterControl(a1 + 336, 20LL, (__int64)&v4);
+  result = RaCallMiniportAdapterControl(a1 + 336);
   if ( (int)result >= 0 )
   {
     *(_BYTE *)(a1 + 110) ^= (*(_BYTE *)(a1 + 110) ^ (8 * v2)) & 8;

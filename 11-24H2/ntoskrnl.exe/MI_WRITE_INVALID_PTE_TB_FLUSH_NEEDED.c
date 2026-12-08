@@ -25,8 +25,6 @@ __int64 __fastcall MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(
   int v10; // edx
   unsigned __int64 v11; // rcx
   int v12; // ecx
-  int v14; // eax
-  ULONG_PTR v15; // [rsp+50h] [rbp+8h] BYREF
 
   v3 = *BugCheckParameter2;
   v6 = (volatile signed __int64 *)0xFFFFF6FB7DBED000LL;
@@ -73,18 +71,15 @@ __int64 __fastcall MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(
       }
       else
       {
-        v15 = BugCheckParameter3;
         v12 = 0;
         if ( BugCheckParameter2 >= v6 && BugCheckParameter2 <= v9 )
         {
-          v14 = MiSanitizeShadowPxe(0LL, (__int64)&v15);
-          BugCheckParameter3 = v15;
-          v12 = v14;
+          v12 = MiSanitizeShadowPxe();
         }
         *BugCheckParameter2 = BugCheckParameter3;
         if ( v12 )
         {
-          MiWritePteShadow((__int64)BugCheckParameter2, BugCheckParameter3);
+          MiWritePteShadow((__int64)BugCheckParameter2);
         }
       }
     }
@@ -124,7 +119,7 @@ __int64 __fastcall MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(
     v3 = _InterlockedExchange64(BugCheckParameter2, BugCheckParameter3);
     if ( MiPteInShadowRange((unsigned __int64)BugCheckParameter2) )
     {
-      MiWritePteShadow((__int64)BugCheckParameter2, BugCheckParameter3);
+      MiWritePteShadow((__int64)BugCheckParameter2);
     }
   }
   if ( (v3 & 0x20) != 0 )

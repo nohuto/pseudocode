@@ -64,7 +64,7 @@ __int64 __fastcall XamlLauncher::OnHotkeyInvoke(__int64 a1, unsigned int a2)
     XamlLauncher::ShowStartView(a1 + 24, 1u, v7);
     return 0LL;
   }
-  v15 = XamlLauncher::Dismiss(a1 + 24, 1LL);
+  v15 = XamlLauncher::Dismiss(a1 + 24);
   v16 = v15;
   if ( v15 >= 0 )
   {

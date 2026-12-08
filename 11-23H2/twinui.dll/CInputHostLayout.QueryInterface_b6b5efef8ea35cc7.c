@@ -18,19 +18,18 @@ __int64 __fastcall CInputHostLayout::QueryInterface(CInputHostLayout *this, stru
   _DWORD *v4; // rcx
   __int64 v5; // r8
   _DWORD *v6; // rcx
-  char *v7; // r8
+  struct IUnknown *v7; // r8
   _DWORD *v8; // r11
-  char *v9; // rsi
   int CanCastTo; // ebx
-  _DWORD *v11; // r11
-  _DWORD *v13; // rcx
+  _DWORD *v10; // r11
+  _DWORD *v12; // rcx
+  struct IUnknown *v13; // r8
   struct IUnknown *v14; // r8
-  struct IUnknown *v15; // r8
-  int v16; // r9d
+  int v15; // r9d
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, this) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     AsSite = CSourceViewSizePreference::GetAsSite(v5);
     *a3 = AsSite;
@@ -40,29 +39,28 @@ __int64 __fastcall CInputHostLayout::QueryInterface(CInputHostLayout *this, stru
   if ( InlineIsEqualGUID(v4, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90)
     || InlineIsEqualGUID(v6, &GUID_00000003_0000_0000_c000_000000000046) )
   {
-    *a3 = (struct IUnknown *)v7;
+    *a3 = v7;
     CanCastTo = 0;
     goto LABEL_6;
   }
-  v9 = v7 + 32;
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
-                (__int64)(v7 + 32),
+                (__int64)&v7[4],
                 v8,
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v11, &GUID_3a67c20b_df2d_4437_a761_0c41b441ac25, v9 + 104) )
+    if ( InlineIsEqualGUID(v10, &GUID_3a67c20b_df2d_4437_a761_0c41b441ac25) )
     {
-      *a3 = v14;
+      *a3 = v13;
     }
     else
     {
-      if ( !InlineIsEqualGUID(v13, &GUID_260b6f30_f9bc_452d_be7e_d8bdc0ea3a0a) )
+      if ( !InlineIsEqualGUID(v12, &GUID_260b6f30_f9bc_452d_be7e_d8bdc0ea3a0a) )
       {
-        CanCastTo = v16;
+        CanCastTo = v15;
         goto LABEL_5;
       }
-      *a3 = v15 + 1;
+      *a3 = v14 + 1;
     }
     CanCastTo = 0;
   }

@@ -35,71 +35,69 @@ __int64 __fastcall UdpCreateEndpoint(
   KIRQL v11; // si
   __int64 v12; // rbx
   __int64 v13; // r8
-  __int64 v14; // rdx
-  __int64 v15; // rcx
+  __int64 v14; // rcx
   char *Pool2; // rdi
-  __int64 v17; // r8
-  __int64 v18; // r9
+  __int64 v16; // r9
   PVOID ClientProcess; // rax
-  _KTHREAD *v20; // r13
+  _KTHREAD *v18; // r13
   struct _KTHREAD *CurrentThread; // rcx
   int ProcessObjectCompartmentId; // eax
-  int v23; // r15d
+  int v21; // r15d
+  __int64 v22; // rax
+  _QWORD *v23; // rsi
   __int64 v24; // rax
-  _QWORD *v25; // rsi
-  __int64 v26; // rax
-  __int64 (__fastcall *v27)(__int64); // rax
-  __int64 v28; // r13
+  __int64 (__fastcall *v25)(__int64); // rax
+  __int64 v26; // r13
   int ThreadObjectCompartmentId; // r12d
-  _QWORD **v30; // rcx
+  _QWORD **v28; // rcx
   _QWORD *i; // rax
-  volatile signed __int32 *v32; // rbx
-  __int64 v33; // rdx
-  __int64 v34; // r8
-  signed __int32 v35; // eax
-  _QWORD *v36; // r14
-  __int64 v37; // rdi
-  __int64 v38; // rcx
-  __int64 *v39; // rbx
-  __int16 v40; // r15
+  volatile signed __int32 *v30; // rbx
+  __int64 v31; // rdx
+  __int64 v32; // r8
+  signed __int32 v33; // eax
+  _QWORD *v34; // r14
+  __int64 v35; // rdi
+  __int64 v36; // rcx
+  __int64 *v37; // rbx
+  __int16 v38; // r15
   int Endpoint; // esi
-  __int64 v42; // rcx
-  void (__fastcall *v43)(__int64, _QWORD, __int64, __int64 (__fastcall **)()); // rax
-  unsigned int v45; // ebx
-  ULONGLONG v46; // rax
-  unsigned int v47; // eax
-  _KPROCESS *v48; // rcx
-  unsigned int v49; // ebx
-  ULONGLONG v50; // rax
-  unsigned int v51; // eax
-  _KPROCESS *v52; // rcx
-  unsigned int v53; // ebx
+  __int64 v40; // rcx
+  void (__fastcall *v41)(__int64, _QWORD, __int64, __int64 (__fastcall **)()); // rax
+  unsigned int v43; // ebx
+  ULONGLONG v44; // rax
+  unsigned int v45; // eax
+  _KPROCESS *v46; // rcx
+  unsigned int v47; // ebx
+  ULONGLONG v48; // rax
+  unsigned int v49; // eax
+  _KPROCESS *v50; // rcx
+  unsigned int v51; // ebx
   unsigned int ProcessId; // eax
-  _KPROCESS *v55; // rcx
-  unsigned int v56; // ebx
-  __int64 v57; // [rsp+20h] [rbp-B9h]
-  __int64 v58; // [rsp+20h] [rbp-B9h]
-  __int64 v59; // [rsp+28h] [rbp-B1h]
-  __int64 v60; // [rsp+30h] [rbp-A9h]
-  __int64 v61; // [rsp+38h] [rbp-A1h]
-  ULONGLONG v62; // [rsp+40h] [rbp-99h]
+  _KPROCESS *v53; // rcx
+  unsigned int v54; // ebx
+  __int64 v55; // [rsp+20h] [rbp-B9h]
+  __int64 v56; // [rsp+20h] [rbp-B9h]
+  __int64 v57; // [rsp+28h] [rbp-B1h]
+  __int64 v58; // [rsp+30h] [rbp-A9h]
+  __int64 v59; // [rsp+38h] [rbp-A1h]
+  ULONGLONG v60; // [rsp+40h] [rbp-99h]
   ULONGLONG ProcessStartKey; // [rsp+40h] [rbp-99h]
   KIRQL NewIrql; // [rsp+50h] [rbp-89h]
-  _QWORD *v65; // [rsp+58h] [rbp-81h] BYREF
-  volatile signed __int32 *v66; // [rsp+60h] [rbp-79h]
-  int v67; // [rsp+68h] [rbp-71h]
-  int v68; // [rsp+6Ch] [rbp-6Dh]
-  __int64 v69; // [rsp+78h] [rbp-61h]
-  __int64 v70; // [rsp+80h] [rbp-59h]
+  _QWORD *v63; // [rsp+58h] [rbp-81h] BYREF
+  volatile signed __int32 *v64; // [rsp+60h] [rbp-79h]
+  int v65; // [rsp+68h] [rbp-71h]
+  int v66; // [rsp+6Ch] [rbp-6Dh]
+  __int64 v67; // [rsp+78h] [rbp-61h]
+  __int64 v68; // [rsp+80h] [rbp-59h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+88h] [rbp-51h] BYREF
-  _KLOCK_QUEUE_HANDLE v72; // [rsp+A0h] [rbp-39h] BYREF
-  unsigned __int128 v73; // [rsp+B8h] [rbp-21h] BYREF
-  GUID v74; // [rsp+C8h] [rbp-11h] BYREF
+  _KLOCK_QUEUE_HANDLE v70; // [rsp+A0h] [rbp-39h] BYREF
+  unsigned __int128 v71; // [rsp+B8h] [rbp-21h] BYREF
+  GUID v72; // [rsp+C8h] [rbp-11h] BYREF
 
   v8 = Object;
   v10 = a4;
-  v70 = a3;
-  v69 = a2;
+  v68 = a3;
+  v67 = a2;
   v11 = KfRaiseIrql(2u);
   memset(&LockHandle, 0, sizeof(LockHandle));
   _InterlockedAdd(dword_1C0221598, 1u);
@@ -130,15 +128,15 @@ __int64 __fastcall UdpCreateEndpoint(
     Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x180uLL, 'ApdU');
     if ( !Pool2 )
     {
-      InetDereferenceAf(v12, v14, v17);
+      InetDereferenceAf(v12);
       return 3221225495LL;
     }
     if ( Microsoft_Windows_Networking_CorrelationEnabled )
     {
-      *(_QWORD *)v74.Data4 = 0LL;
-      *(_QWORD *)&v74.Data1 = Pool2;
-      LODWORD(v57) = 2;
-      EtwEx_tidActivityInfo(v15, &ActivityStart, &v74, v18, v57);
+      *(_QWORD *)v72.Data4 = 0LL;
+      *(_QWORD *)&v72.Data1 = Pool2;
+      LODWORD(v55) = 2;
+      EtwEx_tidActivityInfo(v14, &ActivityStart, &v72, v16, v55);
     }
     KeInitializeSpinLock((PKSPIN_LOCK)Pool2);
     *((_DWORD *)Pool2 + 2) = 0;
@@ -163,7 +161,7 @@ __int64 __fastcall UdpCreateEndpoint(
     }
     *((_QWORD *)Pool2 + 5) = ClientProcess;
     ObfReferenceObject(ClientProcess);
-    v20 = a7;
+    v18 = a7;
     *((_QWORD *)Pool2 + 6) = a7;
     if ( a7 )
     {
@@ -176,216 +174,216 @@ __int64 __fastcall UdpCreateEndpoint(
       {
         ProcessObjectCompartmentId = NdisGetProcessObjectCompartmentId(*((_QWORD *)Pool2 + 5));
 LABEL_19:
-        v23 = ProcessObjectCompartmentId;
-        v66 = 0LL;
-        v24 = *((_QWORD *)Pool2 + 4);
-        v68 = 0;
-        v67 = v23;
-        v25 = *(_QWORD **)(v24 + 40);
-        v26 = *(_QWORD *)(v24 + 48);
-        v65 = v25;
-        v27 = *(__int64 (__fastcall **)(__int64))(v26 + 216);
-        if ( v27 == IpNlpReferenceCompartment )
+        v21 = ProcessObjectCompartmentId;
+        v64 = 0LL;
+        v22 = *((_QWORD *)Pool2 + 4);
+        v66 = 0;
+        v65 = v21;
+        v23 = *(_QWORD **)(v22 + 40);
+        v24 = *(_QWORD *)(v22 + 48);
+        v63 = v23;
+        v25 = *(__int64 (__fastcall **)(__int64))(v24 + 216);
+        if ( v25 == IpNlpReferenceCompartment )
         {
-          v28 = *v25;
-          ThreadObjectCompartmentId = v23;
-          if ( !v23 )
+          v26 = *v23;
+          ThreadObjectCompartmentId = v21;
+          if ( !v21 )
           {
             ThreadObjectCompartmentId = NdisGetThreadObjectCompartmentId((__int64)KeGetCurrentThread());
           }
           NewIrql = KfRaiseIrql(2u);
-          memset(&v72, 0, sizeof(v72));
-          _InterlockedIncrement((volatile signed __int32 *)(v28 + 19856));
-          if ( !KeTestSpinLock((PKSPIN_LOCK)(v28 + 19848)) )
+          memset(&v70, 0, sizeof(v70));
+          _InterlockedIncrement((volatile signed __int32 *)(v26 + 19856));
+          if ( !KeTestSpinLock((PKSPIN_LOCK)(v26 + 19848)) )
           {
-            _InterlockedDecrement((volatile signed __int32 *)(v28 + 19856));
-            KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(v28 + 19848), &v72);
-            _InterlockedIncrement((volatile signed __int32 *)(v28 + 19856));
-            KeReleaseInStackQueuedSpinLockFromDpcLevel(&v72);
+            _InterlockedDecrement((volatile signed __int32 *)(v26 + 19856));
+            KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(v26 + 19848), &v70);
+            _InterlockedIncrement((volatile signed __int32 *)(v26 + 19856));
+            KeReleaseInStackQueuedSpinLockFromDpcLevel(&v70);
           }
-          v30 = (_QWORD **)(*(_QWORD *)(v28 + 19840)
-                          + 16LL * (ThreadObjectCompartmentId & (unsigned int)(*(_DWORD *)(v28 + 19836) - 1)));
-          for ( i = *v30; i != v30; i = (_QWORD *)*i )
+          v28 = (_QWORD **)(*(_QWORD *)(v26 + 19840)
+                          + 16LL * (ThreadObjectCompartmentId & (unsigned int)(*(_DWORD *)(v26 + 19836) - 1)));
+          for ( i = *v28; i != v28; i = (_QWORD *)*i )
           {
-            v32 = (volatile signed __int32 *)(i - 6);
+            v30 = (volatile signed __int32 *)(i - 6);
             if ( *((_DWORD *)i - 12) == ThreadObjectCompartmentId )
             {
-              _InterlockedIncrement(v32 + 8);
+              _InterlockedIncrement(v30 + 8);
               goto LABEL_28;
             }
           }
-          v32 = 0LL;
+          v30 = 0LL;
 LABEL_28:
-          _InterlockedDecrement((volatile signed __int32 *)(v28 + 19856));
+          _InterlockedDecrement((volatile signed __int32 *)(v26 + 19856));
           KeLowerIrql(NewIrql);
-          if ( v32 )
+          if ( v30 )
           {
-            v33 = 9LL * *(unsigned __int16 *)(v25[5] + 4LL);
-            v34 = *v25;
+            v31 = 9LL * *(unsigned __int16 *)(v23[5] + 4LL);
+            v32 = *v23;
             while ( 1 )
             {
-              v35 = *(_DWORD *)(v34 + 8 * v33 + 556);
-              if ( (v35 & 1) != 0 )
+              v33 = *(_DWORD *)(v32 + 8 * v31 + 556);
+              if ( (v33 & 1) != 0 )
               {
                 break;
               }
-              if ( v35 == _InterlockedCompareExchange((volatile signed __int32 *)(v34 + 8 * v33 + 556), v35 + 2, v35) )
+              if ( v33 == _InterlockedCompareExchange((volatile signed __int32 *)(v32 + 8 * v31 + 556), v33 + 2, v33) )
               {
-                v20 = a7;
+                v18 = a7;
                 goto LABEL_33;
               }
             }
-            IppDereferenceCompartment((PVOID)v32);
+            IppDereferenceCompartment((PVOID)v30);
           }
-          v20 = a7;
+          v18 = a7;
         }
-        else if ( (int)v27((__int64)&v65) >= 0 )
+        else if ( (int)v25((__int64)&v63) >= 0 )
         {
-          v32 = v66;
+          v30 = v64;
 LABEL_33:
-          *((_QWORD *)Pool2 + 9) = v32;
-          if ( v32 )
+          *((_QWORD *)Pool2 + 9) = v30;
+          if ( v30 )
           {
-            *((_QWORD *)Pool2 + 10) = InetGetProcessTag((__int64)Object, v20);
+            *((_QWORD *)Pool2 + 10) = InetGetProcessTag((__int64)Object, v18);
             *((_QWORD *)Pool2 + 7) = a8;
             *((_DWORD *)Pool2 + 5) |= 0x80u;
             *((_QWORD *)Pool2 + 11) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
             *((_OWORD *)Pool2 + 14) = 0LL;
             *((_OWORD *)Pool2 + 15) = 0LL;
             *((_QWORD *)Pool2 + 32) = 0LL;
-            *((_QWORD *)Pool2 + 26) = v69;
-            *((_QWORD *)Pool2 + 27) = v70;
+            *((_QWORD *)Pool2 + 26) = v67;
+            *((_QWORD *)Pool2 + 27) = v68;
             if ( Microsoft_Windows_Networking_CorrelationEnabled && a5 )
             {
               TcpipEtwTransferActivity((__int64)Pool2, a5, 2);
             }
-            v36 = Pool2 + 200;
+            v34 = Pool2 + 200;
             if ( KeGetCurrentIrql() )
             {
               NetioInsertWorkQueue((__int64)&UdpCreateEndpointWorkQueue, (__int64)(Pool2 + 200));
             }
             else
             {
-              *v36 = 0LL;
+              *v34 = 0LL;
               do
               {
-                v37 = (__int64)(v36 - 25);
-                v36 = (_QWORD *)*v36;
-                v38 = *(_QWORD *)(v37 + 56);
-                if ( v38 )
+                v35 = (__int64)(v34 - 25);
+                v34 = (_QWORD *)*v34;
+                v36 = *(_QWORD *)(v35 + 56);
+                if ( v36 )
                 {
-                  ObReferenceSecurityDescriptor(v38, 1LL);
+                  ObReferenceSecurityDescriptor(v36, 1LL);
                 }
-                v39 = (__int64 *)(v37 + 64);
-                v40 = *(_WORD *)(*(_QWORD *)(v37 + 32) + 24LL);
+                v37 = (__int64 *)(v35 + 64);
+                v38 = *(_WORD *)(*(_QWORD *)(v35 + 32) + 24LL);
                 Endpoint = WfpAleEndpointCreationHandler(
                              0LL,
-                             v40,
+                             v38,
                              2,
                              17,
-                             *(_KPROCESS **)(v37 + 40),
-                             *(struct _KTHREAD **)(v37 + 48),
-                             v37 + 224,
-                             v37,
-                             (_QWORD *)(v37 + 64));
+                             *(_KPROCESS **)(v35 + 40),
+                             *(struct _KTHREAD **)(v35 + 48),
+                             v35 + 224,
+                             v35,
+                             (_QWORD *)(v35 + 64));
                 if ( Endpoint >= 0 )
                 {
-                  Endpoint = QimInspectCreateEndpoint(0LL, *v39, v40, 17);
+                  Endpoint = QimInspectCreateEndpoint(0LL, *v37, v38, 17);
                   if ( Endpoint < 0 )
                   {
-                    WfpStreamEndpointCleanupBegin(*v39);
-                    WfpAleEndpointTeardownHandler((_DWORD *)*v39);
-                    *v39 = 0LL;
+                    WfpStreamEndpointCleanupBegin(*v37);
+                    WfpAleEndpointTeardownHandler((_DWORD *)*v37);
+                    *v37 = 0LL;
                   }
                 }
                 if ( dword_1C021B774 )
                 {
-                  v73 = 0LL;
+                  v71 = 0LL;
                   if ( (unk_1C022270C & 4) != 0 )
                   {
-                    LODWORD(v61) = Endpoint;
-                    v73 = (unsigned __int64)v37;
-                    LODWORD(v60) = Endpoint >= 0;
-                    LODWORD(v59) = 16;
+                    LODWORD(v59) = Endpoint;
+                    v71 = (unsigned __int64)v35;
+                    LODWORD(v58) = Endpoint >= 0;
+                    LODWORD(v57) = 16;
                     McTemplateK0ppqqq_EtwWriteTransfer(
                       MICROSOFT_TCPIP_PROVIDER_Context,
                       &INET_INSPECT,
-                      (const GUID *)&v73,
-                      v37,
-                      v37 + 64,
-                      v59,
-                      v60,
-                      v61);
+                      (const GUID *)&v71,
+                      v35,
+                      v35 + 64,
+                      v57,
+                      v58,
+                      v59);
                   }
                 }
                 if ( Endpoint < 0 )
                 {
                   if ( dword_1C021B774 )
                   {
-                    v73 = 0LL;
+                    v71 = 0LL;
                     if ( Microsoft_Windows_TCPIPEnableBits < 0 )
                     {
-                      ProcessId = (unsigned int)PsGetProcessId(*(PEPROCESS *)(v37 + 40));
-                      v55 = *(_KPROCESS **)(v37 + 40);
-                      v56 = ProcessId;
-                      v73 = (unsigned __int64)v37;
-                      ProcessStartKey = PsGetProcessStartKey(v55);
-                      LODWORD(v61) = *(unsigned __int16 *)(*(_QWORD *)(v37 + 32) + 24LL);
-                      LODWORD(v60) = **(_DWORD **)(v37 + 72);
-                      LODWORD(v59) = v56;
-                      LODWORD(v58) = Endpoint;
+                      ProcessId = (unsigned int)PsGetProcessId(*(PEPROCESS *)(v35 + 40));
+                      v53 = *(_KPROCESS **)(v35 + 40);
+                      v54 = ProcessId;
+                      v71 = (unsigned __int64)v35;
+                      ProcessStartKey = PsGetProcessStartKey(v53);
+                      LODWORD(v59) = *(unsigned __int16 *)(*(_QWORD *)(v35 + 32) + 24LL);
+                      LODWORD(v58) = **(_DWORD **)(v35 + 72);
+                      LODWORD(v57) = v54;
+                      LODWORD(v56) = Endpoint;
                       McTemplateK0pqqqqx_EtwWriteTransfer(
                         MICROSOFT_TCPIP_PROVIDER_Context,
                         &UDP_CREATE_ENDPOINT_INSPECTION_FAILURE_V1,
-                        (const GUID *)&v73,
-                        v37,
+                        (const GUID *)&v71,
+                        v35,
+                        v56,
+                        v57,
                         v58,
                         v59,
-                        v60,
-                        v61,
                         ProcessStartKey);
                     }
                   }
                 }
                 else if ( dword_1C021B774 )
                 {
-                  v73 = 0LL;
+                  v71 = 0LL;
                   if ( (Microsoft_Windows_TCPIPEnableBits & 0x40) != 0 )
                   {
-                    v51 = (unsigned int)PsGetProcessId(*(PEPROCESS *)(v37 + 40));
-                    v52 = *(_KPROCESS **)(v37 + 40);
-                    v53 = v51;
-                    v73 = (unsigned __int64)v37;
-                    v62 = PsGetProcessStartKey(v52);
-                    LODWORD(v61) = *(unsigned __int16 *)(*(_QWORD *)(v37 + 32) + 24LL);
-                    LODWORD(v60) = **(_DWORD **)(v37 + 72);
-                    LODWORD(v59) = v53;
-                    LODWORD(v58) = 0;
+                    v49 = (unsigned int)PsGetProcessId(*(PEPROCESS *)(v35 + 40));
+                    v50 = *(_KPROCESS **)(v35 + 40);
+                    v51 = v49;
+                    v71 = (unsigned __int64)v35;
+                    v60 = PsGetProcessStartKey(v50);
+                    LODWORD(v59) = *(unsigned __int16 *)(*(_QWORD *)(v35 + 32) + 24LL);
+                    LODWORD(v58) = **(_DWORD **)(v35 + 72);
+                    LODWORD(v57) = v51;
+                    LODWORD(v56) = 0;
                     McTemplateK0pqqqqx_EtwWriteTransfer(
                       MICROSOFT_TCPIP_PROVIDER_Context,
                       &UDP_CREATE_ENDPOINT_COMPLETE_V1,
-                      (const GUID *)&v73,
-                      v37,
+                      (const GUID *)&v71,
+                      v35,
+                      v56,
+                      v57,
                       v58,
                       v59,
-                      v60,
-                      v61,
-                      v62);
+                      v60);
                   }
                 }
-                v42 = *(_QWORD *)(v37 + 216);
-                v43 = *(void (__fastcall **)(__int64, _QWORD, __int64, __int64 (__fastcall **)()))(v37 + 208);
+                v40 = *(_QWORD *)(v35 + 216);
+                v41 = *(void (__fastcall **)(__int64, _QWORD, __int64, __int64 (__fastcall **)()))(v35 + 208);
                 if ( Endpoint < 0 )
                 {
-                  v43(v42, (unsigned int)Endpoint, 0LL, 0LL);
-                  UdpCloseEndpoint(v37, 0LL);
+                  v41(v40, (unsigned int)Endpoint, 0LL, 0LL);
+                  UdpCloseEndpoint(v35, 0LL);
                 }
                 else
                 {
-                  v43(v42, (unsigned int)Endpoint, v37, UdpTlProviderEndpointDispatch);
+                  v41(v40, (unsigned int)Endpoint, v35, UdpTlProviderEndpointDispatch);
                 }
               }
-              while ( v36 );
+              while ( v34 );
             }
             return 259LL;
           }
@@ -393,28 +391,28 @@ LABEL_33:
           {
             if ( dword_1C021B774 && Microsoft_Windows_TCPIPEnableBits < 0 )
             {
-              v47 = (unsigned int)PsGetProcessId(*((PEPROCESS *)Pool2 + 5));
-              v48 = (_KPROCESS *)*((_QWORD *)Pool2 + 5);
-              v49 = v47;
-              v73 = (unsigned __int64)Pool2;
-              v50 = PsGetProcessStartKey(v48);
-              LODWORD(v57) = 0;
+              v45 = (unsigned int)PsGetProcessId(*((PEPROCESS *)Pool2 + 5));
+              v46 = (_KPROCESS *)*((_QWORD *)Pool2 + 5);
+              v47 = v45;
+              v71 = (unsigned __int64)Pool2;
+              v48 = PsGetProcessStartKey(v46);
+              LODWORD(v55) = 0;
               McTemplateK0pqqqqx_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
                 &UDP_CREATE_ENDPOINT_COMPARTMENT_FAILURE_V1,
-                (const GUID *)&v73,
+                (const GUID *)&v71,
                 Pool2,
-                v57,
-                v49,
-                v23,
+                v55,
+                v47,
+                v21,
                 *(unsigned __int16 *)(*((_QWORD *)Pool2 + 4) + 24LL),
-                v50);
+                v48);
             }
             UdpCloseEndpoint((__int64)Pool2, 0LL);
             return 3221225732LL;
           }
         }
-        v32 = 0LL;
+        v30 = 0LL;
         goto LABEL_33;
       }
       CurrentThread = KeGetCurrentThread();
@@ -428,19 +426,19 @@ LABEL_33:
   }
   if ( dword_1C021B774 && Microsoft_Windows_TCPIPEnableBits < 0 )
   {
-    v45 = (unsigned int)PsGetProcessId(v8);
-    v73 = 0uLL;
-    v46 = PsGetProcessStartKey(v8);
+    v43 = (unsigned int)PsGetProcessId(v8);
+    v71 = 0uLL;
+    v44 = PsGetProcessStartKey(v8);
     McTemplateK0pqqqqx_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &UDP_CREATE_ENDPOINT_AF_FAILURE_V1,
-      (const GUID *)&v73,
+      (const GUID *)&v71,
       0LL,
       0,
-      v45,
+      v43,
       0,
       v10,
-      v46);
+      v44);
   }
   return 3221266451LL;
 }

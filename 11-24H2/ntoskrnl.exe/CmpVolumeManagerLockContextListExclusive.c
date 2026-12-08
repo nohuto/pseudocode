@@ -22,7 +22,7 @@ char *__fastcall CmpVolumeManagerLockContextListExclusive(unsigned __int64 *a1)
   char *result; // rax
   char *v3; // rbx
 
-  result = (char *)KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)a1, 0LL);
   v3 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a1, 0LL) )
   {

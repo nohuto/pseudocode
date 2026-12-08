@@ -11,8 +11,6 @@ __int64 __fastcall SystemSettings::DataModel::CMagnifierContrastThemeSetting::_G
         SystemSettings::DataModel::CMagnifierContrastThemeSetting *this,
         struct SystemSettings::DataModel::CHighContrastTheme **a2)
 {
-  __int64 v3; // rdx
-
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_CTSM>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_CTSM>::GetImpl'::`2'::impl);
-  return SystemSettings::DataModel::GetMagnifierContrastTheme(a2, v3);
+  return SystemSettings::DataModel::GetMagnifierContrastTheme(a2);
 }

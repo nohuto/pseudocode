@@ -44,7 +44,7 @@ unsigned __int64 *__fastcall std::_Hash_vec<std::allocator<std::_List_unchecked_
   }
   else
   {
-    size_of = std::_Get_size_of_n<8>(a2, v5);
+    size_of = std::_Get_size_of_n<8>(a2);
     v10 = (unsigned __int64 *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
     if ( v8 )
     {

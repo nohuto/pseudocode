@@ -9,7 +9,7 @@
  *     TtmSessionMonitorControl
  */
 
-__int64 __fastcall PopControlMonitor(unsigned int *a1, unsigned int a2)
+__int64 __fastcall PopControlMonitor(unsigned __int64 a1, unsigned int a2)
 {
   __int128 v4; // [rsp+20h] [rbp-40h] BYREF
   __int128 v5; // [rsp+30h] [rbp-30h]
@@ -24,7 +24,7 @@ __int64 __fastcall PopControlMonitor(unsigned int *a1, unsigned int a2)
   v6 = 0LL;
   if ( TtmIsEnabled() )
   {
-    return TtmSessionMonitorControl(v8, a1[1], *a1);
+    return TtmSessionMonitorControl(v8, *(_DWORD *)(a1 + 4), *(_DWORD *)a1);
   }
   v7 = 0LL;
   v5 = 0LL;
@@ -32,6 +32,6 @@ __int64 __fastcall PopControlMonitor(unsigned int *a1, unsigned int a2)
   LODWORD(v5) = 3;
   DWORD2(v5) = 8;
   v4 = 0LL;
-  v6 = (unsigned __int64)a1;
+  v6 = a1;
   return PopInvokeWin32Callout(5, &v4, 1, (int *)&v8);
 }

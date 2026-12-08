@@ -15,19 +15,18 @@ __int64 __fastcall RGNOBJAPI::iCombine(RGNOBJAPI *this, struct RGNOBJ *a2, struc
 {
   SIZE_T v8; // rdx
   unsigned int v9; // ebx
-  __int64 v10; // r8
-  __int128 *v12; // [rsp+30h] [rbp+8h] BYREF
+  __int128 *v11; // [rsp+30h] [rbp+8h] BYREF
 
   v8 = *(unsigned int *)(*(_QWORD *)this + 48LL);
-  v12 = 0LL;
-  RGNMEMOBJ::vInitialize((RGNMEMOBJ *)&v12, v8);
-  RGNMEMOBJ::vPushThreadGuardedObject((RGNMEMOBJ *)&v12);
-  if ( !v12
-    || (RGNOBJ::vCopy((RGNOBJ *)&v12, this), (v9 = RGNOBJ::iCombine((RGNOBJ *)&v12, a2, a3, a4)) == 0)
-    || !(unsigned int)RGNOBJAPI::bSwap((struct OBJECT **)this, &v12, v10) )
+  v11 = 0LL;
+  RGNMEMOBJ::vInitialize((RGNMEMOBJ *)&v11, v8);
+  RGNMEMOBJ::vPushThreadGuardedObject((RGNMEMOBJ *)&v11);
+  if ( !v11
+    || (RGNOBJ::vCopy((RGNOBJ *)&v11, this), (v9 = RGNOBJ::iCombine((RGNOBJ *)&v11, a2, a3, a4)) == 0)
+    || !(unsigned int)RGNOBJAPI::bSwap((struct OBJECT **)this, &v11) )
   {
     v9 = 0;
   }
-  RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v12);
+  RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v11);
   return v9;
 }

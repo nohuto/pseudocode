@@ -56,21 +56,18 @@ __int64 __fastcall MmAdjustWorkingSetSizeEx(
   LONG *v27; // rax
   __int64 v29; // rdx
   int v30; // ebx
-  __int64 v31; // rdx
-  __int64 v32; // r8
-  __int64 v33; // r9
-  int v34; // eax
-  char v35; // al
-  int v36; // ecx
+  int v31; // eax
+  char v32; // al
+  int v33; // ecx
   struct _KPRCB *CurrentPrcb; // r9
   __int64 CachedResidentAvailable; // rdx
-  signed __int32 v39; // eax
-  __int64 v40; // [rsp+30h] [rbp-30h]
-  __int16 v41; // [rsp+30h] [rbp-30h]
-  unsigned __int64 v42; // [rsp+38h] [rbp-28h] BYREF
-  unsigned __int64 v43; // [rsp+40h] [rbp-20h] BYREF
+  signed __int32 v36; // eax
+  __int64 v37; // [rsp+30h] [rbp-30h]
+  __int16 v38; // [rsp+30h] [rbp-30h]
+  unsigned __int64 v39; // [rsp+38h] [rbp-28h] BYREF
+  unsigned __int64 v40; // [rsp+40h] [rbp-20h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-18h] BYREF
-  unsigned __int8 v45; // [rsp+B0h] [rbp+50h]
+  unsigned __int8 v42; // [rsp+B0h] [rbp+50h]
 
   Process = 0LL;
   *a6 = 0;
@@ -95,7 +92,7 @@ LABEL_3:
       SharedVm = (LONG *)MiGetSharedVm(CurrentMultiplexedVm);
       v14 = ExAcquireSpinLockExclusive(SharedVm);
       SharedVm[1] = 0;
-      v45 = v14;
+      v42 = v14;
       v15 = (LONG *)MiGetSharedVm(CurrentMultiplexedVm);
       ExAcquireSpinLockExclusiveAtDpcLevel(v15 + 16);
       if ( !a3 && (*(_DWORD *)(Process + 1124) & 0x20) != 0 )
@@ -111,7 +108,7 @@ LABEL_3:
       {
         v16 = *(_QWORD *)(CurrentMultiplexedVm + 112);
       }
-      v43 = v16;
+      v40 = v16;
       if ( a2 )
       {
         v17 = a2 >> 12;
@@ -120,18 +117,18 @@ LABEL_3:
       {
         v17 = *(_QWORD *)(CurrentMultiplexedVm + 120);
       }
-      v42 = v17;
-      v18 = MiCheckWsLimits(CurrentMultiplexedVm, (__int64 *)&v43, &v42, a5, 0);
+      v39 = v17;
+      v18 = MiCheckWsLimits(CurrentMultiplexedVm, (__int64 *)&v40, &v39, a5, 0);
       if ( (v18 & 0xC0000000) == 0xC0000000 )
       {
         goto LABEL_25;
       }
       v19 = *(_QWORD *)(CurrentMultiplexedVm + 112);
       v20 = *(_QWORD *)(CurrentMultiplexedVm + 16);
-      v40 = v20;
-      if ( v43 > v19 )
+      v37 = v20;
+      if ( v40 > v19 )
       {
-        v21 = v43 - v19;
+        v21 = v40 - v19;
         *a6 = 1;
         if ( !a4 )
         {
@@ -155,21 +152,21 @@ LABEL_3:
           v18 = -1073741670;
           goto LABEL_25;
         }
-        v20 = v40;
+        v20 = v37;
       }
       else
       {
-        v21 = v19 - v43;
-        if ( v43 < *(_QWORD *)(v20 + 32) )
+        v21 = v19 - v40;
+        if ( v40 < *(_QWORD *)(v20 + 32) )
         {
           v18 = -1073741748;
           goto LABEL_25;
         }
       }
-      v22 = v42;
-      if ( v42 < *(_QWORD *)(CurrentMultiplexedVm + 128) )
+      v22 = v39;
+      if ( v39 < *(_QWORD *)(CurrentMultiplexedVm + 128) )
       {
-        if ( *(_QWORD *)(v20 + 32) + 6LL >= v42 )
+        if ( *(_QWORD *)(v20 + 32) + 6LL >= v39 )
         {
           v18 = -1073741748;
           if ( *a6 )
@@ -188,18 +185,18 @@ LABEL_3:
                 {
                   do
                   {
-                    v39 = _InterlockedCompareExchange(
+                    v36 = _InterlockedCompareExchange(
                             (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
                             v21 + CachedResidentAvailable,
                             CachedResidentAvailable);
-                    v25 = (_DWORD)CachedResidentAvailable == v39;
-                    LODWORD(CachedResidentAvailable) = v39;
+                    v25 = (_DWORD)CachedResidentAvailable == v36;
+                    LODWORD(CachedResidentAvailable) = v36;
                     if ( v25 )
                     {
                       goto LABEL_25;
                     }
                   }
-                  while ( v39 != -1 && v21 + v39 <= 0x100 );
+                  while ( v36 != -1 && v21 + v36 <= 0x100 );
                 }
                 if ( (int)CachedResidentAvailable > 192
                   && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
@@ -219,7 +216,7 @@ LABEL_3:
 LABEL_25:
           v27 = (LONG *)MiGetSharedVm(CurrentMultiplexedVm);
           ExReleaseSpinLockExclusiveFromDpcLevel(v27 + 16);
-          MiUnlockWorkingSetExclusive(CurrentMultiplexedVm, v45);
+          MiUnlockWorkingSetExclusive(CurrentMultiplexedVm, v42);
           return (unsigned int)v18;
         }
         *(_BYTE *)(CurrentMultiplexedVm + 187) = HIBYTE(*(_DWORD *)(CurrentMultiplexedVm + 184)) | 0x10;
@@ -227,7 +224,7 @@ LABEL_25:
       if ( *a6 || !v21 )
       {
 LABEL_24:
-        *(_QWORD *)(CurrentMultiplexedVm + 112) = v43;
+        *(_QWORD *)(CurrentMultiplexedVm + 112) = v40;
         *(_QWORD *)(CurrentMultiplexedVm + 120) = v22;
         if ( !a5 )
         {
@@ -236,11 +233,11 @@ LABEL_24:
         memset(&LockHandle, 0, sizeof(LockHandle));
         v30 = 0;
         KeAcquireInStackQueuedSpinLockAtDpcLevel(&qword_140C69880, &LockHandle);
-        v34 = *(_DWORD *)(CurrentMultiplexedVm + 184);
-        v41 = v34;
+        v31 = *(_DWORD *)(CurrentMultiplexedVm + 184);
+        v38 = v31;
         if ( (a5 & 4) != 0 )
         {
-          LOBYTE(v34) = v34 | 0x80;
+          LOBYTE(v31) = v31 | 0x80;
         }
         else
         {
@@ -248,14 +245,14 @@ LABEL_24:
           {
             goto LABEL_40;
           }
-          LOBYTE(v34) = v34 & 0x7F;
+          LOBYTE(v31) = v31 & 0x7F;
         }
         v30 = 1;
-        LOBYTE(v41) = v34;
+        LOBYTE(v38) = v31;
 LABEL_40:
         if ( (a5 & 1) != 0 )
         {
-          v35 = v34 | 0x40;
+          v32 = v31 | 0x40;
         }
         else
         {
@@ -267,13 +264,13 @@ LABEL_40:
             }
             goto LABEL_43;
           }
-          v35 = v34 & 0xBF;
+          v32 = v31 & 0xBF;
         }
-        LOBYTE(v41) = v35;
+        LOBYTE(v38) = v32;
 LABEL_43:
-        *(_WORD *)(CurrentMultiplexedVm + 184) = v41;
+        *(_WORD *)(CurrentMultiplexedVm + 184) = v38;
 LABEL_44:
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v31, v32, v33);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
         goto LABEL_25;
       }
       if ( !a3 )
@@ -318,18 +315,18 @@ LABEL_28:
         _InterlockedExchangeAdd64(v12 + 2160, v21);
       }
 LABEL_23:
-      v22 = v42;
+      v22 = v39;
       goto LABEL_24;
     }
   }
   else
   {
-    v36 = a3 - 3;
+    v33 = a3 - 3;
     if ( a3 == 3 )
     {
-      v36 = 2;
+      v33 = 2;
 LABEL_54:
-      CurrentMultiplexedVm = (__int64)MiGetAnyMultiplexedVm(v36, CurrentThread);
+      CurrentMultiplexedVm = (__int64)MiGetAnyMultiplexedVm(v33);
       goto LABEL_3;
     }
     if ( a3 == 4 )

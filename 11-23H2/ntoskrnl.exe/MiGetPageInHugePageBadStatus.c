@@ -30,7 +30,7 @@ __int64 __fastcall MiGetPageInHugePageBadStatus(unsigned __int64 a1, __int64 a2,
   bool v20; // zf
 
   *a3 = 0;
-  LOBYTE(v5) = MiIsPageInHugePfn(a1, a2, a3, (unsigned int)a2);
+  LOBYTE(v5) = MiIsPageInHugePfn(a1);
   if ( !v5 )
   {
     return 3221225711LL;

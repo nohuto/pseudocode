@@ -44,7 +44,7 @@ __int64 __fastcall xxxImmProcessKey(struct tagQ *a1, struct tagWND *a2, int a3, 
     if ( *(__int128 **)(v9 + 40) != v17 )
     {
       LOBYTE(v8) = (*(_DWORD *)(v9 + 64) & gSystemFS) != 0;
-      PostMessage((unsigned __int64)a2, 80LL, v8, v17);
+      PostMessage(a2, 0x50u, v8, v17);
     }
     return (GetAppImeCompatFlags(*((struct tagTHREADINFO **)a2 + 2)) & 0x800000) == 0;
   }

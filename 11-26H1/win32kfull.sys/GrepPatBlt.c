@@ -17,17 +17,17 @@
  *     bCvtPts1
  */
 
-__int64 __fastcall GrepPatBlt(struct XDCOBJ *a1, int a2, unsigned int a3, int a4, LONG a5, unsigned int a6)
+__int64 __fastcall GrepPatBlt(struct XDCOBJ *a1, int a2, int a3, int a4, LONG a5, unsigned int a6)
 {
   unsigned int v6; // ebx
   int v11; // r14d
   __int64 v12; // rsi
   int v13; // edx
   int v14; // r8d
-  signed int v15; // r9d
+  int v15; // r9d
   int v16; // eax
   int v17; // eax
-  signed int v18; // r10d
+  int v18; // r10d
   _DWORD *v19; // rax
   int v20; // ecx
   _DWORD *v21; // rcx
@@ -39,9 +39,9 @@ __int64 __fastcall GrepPatBlt(struct XDCOBJ *a1, int a2, unsigned int a3, int a4
   _QWORD v28[8]; // [rsp+80h] [rbp-80h] BYREF
   _BYTE v29[96]; // [rsp+C0h] [rbp-40h] BYREF
   int v30; // [rsp+120h] [rbp+20h] BYREF
-  unsigned int v31; // [rsp+124h] [rbp+24h]
+  int v31; // [rsp+124h] [rbp+24h]
   int v32; // [rsp+128h] [rbp+28h]
-  signed int v33; // [rsp+12Ch] [rbp+2Ch]
+  int v33; // [rsp+12Ch] [rbp+2Ch]
 
   v6 = 0;
   v11 = BYTE2(a6) | (BYTE2(a6) << 8);
@@ -66,7 +66,7 @@ __int64 __fastcall GrepPatBlt(struct XDCOBJ *a1, int a2, unsigned int a3, int a4
     v15 = a3;
     v31 = a3;
     if ( (*(_BYTE *)(v27 + 32) & 0x43) == 0x43
-      || (v16 = bCvtPts1(v27, (__int64)&v30, 2LL, a3), v13 = v32, v15 = v31, v14 = v30, v16) )
+      || (v16 = bCvtPts1(v27, (__int64)&v30, 2LL), v13 = v32, v15 = v31, v14 = v30, v16) )
     {
       if ( (*(_DWORD *)(*(_QWORD *)(v12 + 976) + 108LL) & 1) != 0 )
       {

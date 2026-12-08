@@ -120,7 +120,7 @@ LABEL_60:
         }
         *(_QWORD *)v14 = *(_QWORD *)(v9 + 8);
       }
-      v12 = NtfsConsolidateAllFileRecords(a1, 0LL);
+      v12 = NtfsConsolidateAllFileRecords(a1);
       if ( NtfsStatusDebugFlags
         && v12
         && v12 != 294

@@ -20,7 +20,7 @@ void WheaSelLogSetNtSchedulerAvailability()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v1 = KeAbPreAcquire((__int64)&WheaIpmiContextLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&WheaIpmiContextLock, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)&WheaIpmiContextLock, 0LL);
   v3 = v1;
   if ( v2 )

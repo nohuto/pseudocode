@@ -37,7 +37,7 @@ void __fastcall MiCheckControlArea(unsigned __int64 a1, KIRQL a2)
   unsigned __int64 inserted; // rbp
   int v6; // edx
   __int64 *v7; // r14
-  _BOOL8 v8; // r15
+  BOOL v8; // r15d
   __int64 v9; // r12
   __int64 *v10; // rcx
   __int64 v11; // rdx

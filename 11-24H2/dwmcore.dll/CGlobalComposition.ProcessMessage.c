@@ -1130,231 +1130,231 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
   CHolographicViewer *v537; // rax
   CIndirectSwapchainRenderTarget *v538; // rax
   CIndirectSwapchainRenderTarget *v539; // rax
-  __int64 v540; // r9
-  CInjectionAnimation *v541; // rax
+  CInjectionAnimation *v540; // rax
+  CInk *v541; // rax
   CInk *v542; // rax
   CInk *v543; // rax
   CInk *v544; // rax
-  CInk *v545; // rax
+  CInteraction *v545; // rax
   CInteraction *v546; // rax
   CInteraction *v547; // rax
   CInteraction *v548; // rax
-  CInteraction *v549; // rax
-  CInteractionTracker *v550; // rax
-  CInteractionTracker *v551; // rcx
+  CInteractionTracker *v549; // rax
+  CInteractionTracker *v550; // rcx
+  CInteractionTracker *v551; // rax
   CInteractionTracker *v552; // rax
   CInteractionTracker *v553; // rax
   CInteractionTracker *v554; // rax
   CInteractionTracker *v555; // rax
-  CInteractionTracker *v556; // rax
-  _DWORD *v557; // rax
-  CInteractionTracker *v558; // rcx
+  _DWORD *v556; // rax
+  CInteractionTracker *v557; // rcx
+  CInteractionTracker *v558; // rax
   CInteractionTracker *v559; // rax
   CInteractionTracker *v560; // rax
   CInteractionTracker *v561; // rax
   CInteractionTracker *v562; // rax
-  CInteractionTracker *v563; // rax
-  unsigned int v564; // edx
-  CInteractionTrackerBindingManager *v565; // rax
-  CKeyframeAnimation *v566; // rcx
+  unsigned int v563; // edx
+  CInteractionTrackerBindingManager *v564; // rax
+  CKeyframeAnimation *v565; // rcx
+  CLayerVisual *v566; // rax
   CLayerVisual *v567; // rax
   CLayerVisual *v568; // rax
-  CLayerVisual *v569; // rax
-  struct CResource **v570; // rax
-  CComposition **v571; // rax
-  CLegacyRenderTarget *v572; // rax
-  CResource **v573; // rax
-  CLegacyRenderTarget *v574; // rax
-  struct D2D_SIZE_U *v575; // rax
-  CLegacyVisualCaptureRenderTarget *v576; // rax
+  struct CResource **v569; // rax
+  CComposition **v570; // rax
+  CLegacyRenderTarget *v571; // rax
+  CResource **v572; // rax
+  CLegacyRenderTarget *v573; // rax
+  struct D2D_SIZE_U *v574; // rax
+  CLegacyVisualCaptureRenderTarget *v575; // rax
+  CLineGeometry *v576; // rax
   CLineGeometry *v577; // rax
-  CLineGeometry *v578; // rax
+  CMagnifierRenderTarget *v578; // rax
   CMagnifierRenderTarget *v579; // rax
-  CMagnifierRenderTarget *v580; // rax
+  struct CResource **v580; // rax
   struct CResource **v581; // rax
-  struct CResource **v582; // rax
-  CMagnifierRenderTarget *v583; // rax
-  struct CResource **v584; // rax
-  CMagnifierRenderTarget *v585; // rax
-  CManipulation *v586; // rax
+  CMagnifierRenderTarget *v582; // rax
+  struct CResource **v583; // rax
+  CMagnifierRenderTarget *v584; // rax
+  CManipulation *v585; // rax
+  unsigned int v586; // edx
   unsigned int v587; // edx
   unsigned int v588; // edx
   unsigned int v589; // edx
-  unsigned int v590; // edx
+  CManipulation *v590; // rax
   CManipulation *v591; // rax
-  CManipulation *v592; // rax
-  __int64 *v593; // rax
+  __int64 *v592; // rax
+  CNaturalAnimation *v593; // rax
   CNaturalAnimation *v594; // rax
-  CNaturalAnimation *v595; // rax
-  __int64 v596; // rcx
-  int v597; // xmm0_4
-  int v598; // xmm1_4
-  __int64 v599; // rcx
-  int v600; // xmm0_4
-  int v601; // xmm1_4
-  CNaturalAnimation *v602; // rax
-  __int64 *v603; // rax
-  CPrimitiveColor *v604; // rax
-  CPrimitiveGroup *v605; // rcx
-  CPrimitiveGroup *v606; // rax
-  CProjectedShadowCaster *v607; // rax
-  struct CResource **v608; // rax
-  CVisual **v609; // rax
-  struct CResource **v610; // rax
-  CProjectedShadowReceiver *v611; // rax
-  struct CResource **v612; // rax
-  CEffectIntermediateProducer **v613; // rax
+  __int64 v595; // rcx
+  int v596; // xmm0_4
+  int v597; // xmm1_4
+  __int64 v598; // rcx
+  int v599; // xmm0_4
+  int v600; // xmm1_4
+  CNaturalAnimation *v601; // rax
+  __int64 *v602; // rax
+  CPrimitiveColor *v603; // rax
+  CPrimitiveGroup *v604; // rcx
+  CPrimitiveGroup *v605; // rax
+  CProjectedShadowCaster *v606; // rax
+  struct CResource **v607; // rax
+  CVisual **v608; // rax
+  struct CResource **v609; // rax
+  CProjectedShadowReceiver *v610; // rax
+  struct CResource **v611; // rax
+  CEffectIntermediateProducer **v612; // rax
+  CProjectedShadowScene *v613; // rcx
   CProjectedShadowScene *v614; // rcx
-  CProjectedShadowScene *v615; // rcx
+  struct CResource **v615; // rax
   struct CResource **v616; // rax
-  struct CResource **v617; // rax
+  CRadialGradientBrush *v617; // rax
   CRadialGradientBrush *v618; // rax
   CRadialGradientBrush *v619; // rax
-  CRadialGradientBrush *v620; // rax
-  CRedirectVisual *v621; // rax
+  CRedirectVisual *v620; // rax
+  CRemoteAppRenderTarget *v621; // rax
   CRemoteAppRenderTarget *v622; // rax
   CRemoteAppRenderTarget *v623; // rax
   CRemoteAppRenderTarget *v624; // rax
-  CRemoteAppRenderTarget *v625; // rax
-  CResource **v626; // rax
-  CRemoteRenderTarget *v627; // rax
+  CResource **v625; // rax
+  CRemoteRenderTarget *v626; // rax
+  __int64 v627; // rax
   __int64 v628; // rax
-  __int64 v629; // rax
+  CResource *v629; // rax
   CResource *v630; // rax
   CResource *v631; // rax
   CResource *v632; // rax
-  CResource *v633; // rax
-  CComposition **v634; // rax
-  CSceneMeshRendererComponent *v635; // rax
-  struct CResource **v636; // rax
-  CSceneMeshRendererComponent *v637; // rcx
-  struct CResource **v638; // rax
-  CShapeVisual *v639; // rax
-  CSharedSectionBase *v640; // rcx
-  CSharedSectionWrapper *v641; // rax
+  CComposition **v633; // rax
+  CSceneMeshRendererComponent *v634; // rax
+  struct CResource **v635; // rax
+  CSceneMeshRendererComponent *v636; // rcx
+  struct CResource **v637; // rax
+  CShapeVisual *v638; // rax
+  CSharedSectionBase *v639; // rcx
+  CSharedSectionWrapper *v640; // rax
+  CSnapshot *v641; // rax
   CSnapshot *v642; // rax
-  CSnapshot *v643; // rax
+  CSpriteVectorShape *v643; // rax
   CSpriteVectorShape *v644; // rax
-  CSpriteVectorShape *v645; // rax
-  CSpriteVectorShape *v646; // rcx
+  CSpriteVectorShape *v645; // rcx
+  CSpriteVectorShape *v646; // rax
   CSpriteVectorShape *v647; // rax
-  CSpriteVectorShape *v648; // rax
-  CSpriteVisual *v649; // rax
-  CSurfaceBrush *v650; // rax
-  CTableTransferEffect *v651; // rcx
+  CSpriteVisual *v648; // rax
+  CSurfaceBrush *v649; // rax
+  CTableTransferEffect *v650; // rcx
+  CViewBox *v651; // rax
   CViewBox *v652; // rax
   CViewBox *v653; // rax
   CViewBox *v654; // rax
   CViewBox *v655; // rax
-  CViewBox *v656; // rax
+  CVirtualMonitorCaptureRenderTarget *v656; // rax
   CVirtualMonitorCaptureRenderTarget *v657; // rax
-  CVirtualMonitorCaptureRenderTarget *v658; // rax
+  CVisual *v658; // rcx
   CVisual *v659; // rcx
-  CVisual *v660; // rcx
+  CVisual *v660; // rax
   CVisual *v661; // rax
   CVisual *v662; // rax
   CVisual *v663; // rax
   CVisual *v664; // rax
-  CVisual *v665; // rax
-  unsigned int **v666; // rax
-  CSparseStorage::AllocatedStorage **v667; // rax
-  CVisual *v668; // rcx
+  unsigned int **v665; // rax
+  CSparseStorage::AllocatedStorage **v666; // rax
+  CVisual *v667; // rcx
+  CVisual *v668; // rax
   CVisual *v669; // rax
   CVisual *v670; // rax
-  CVisual *v671; // rax
-  CVisual *v672; // rcx
+  CVisual *v671; // rcx
+  CVisualSurface *v672; // rax
   CVisualSurface *v673; // rax
   CVisualSurface *v674; // rax
   CVisualSurface *v675; // rax
-  CVisualSurface *v676; // rax
-  unsigned int v677; // edx
-  struct CResource **v678; // rax
-  CAffineTransform2DEffect *v679; // rax
-  CArithmeticCompositeEffect *v680; // rax
-  CHueRotationEffect *v681; // rax
-  CBrightnessEffect *v682; // rax
-  CColorMatrixEffect *v683; // rax
-  struct CResource **v684; // rax
-  CHueRotationEffect *v685; // rax
-  CSharedSection *v686; // rax
-  CFloodEffect *v687; // rax
-  CGaussianBlurEffect *v688; // rax
-  CGeometryGroup *v689; // rcx
-  CHueRotationEffect *v690; // rax
-  CLinearTransferEffect *v691; // rax
-  CManipulationTransform *v692; // rax
-  CHueRotationEffect *v693; // rax
-  CShadowEffect *v694; // rax
-  CSharedSectionBase *v695; // rax
-  CTableTransferEffect *v696; // rax
-  CTurbulenceEffect *v697; // rax
-  CVisualCapture *v698; // rax
-  __int64 v699; // r15
-  unsigned int v700; // r8d
-  void *v701; // rdi
-  signed __int32 v702; // eax
+  unsigned int v676; // edx
+  struct CResource **v677; // rax
+  CAffineTransform2DEffect *v678; // rax
+  CArithmeticCompositeEffect *v679; // rax
+  CHueRotationEffect *v680; // rax
+  CBrightnessEffect *v681; // rax
+  CColorMatrixEffect *v682; // rax
+  struct CResource **v683; // rax
+  CHueRotationEffect *v684; // rax
+  CSharedSection *v685; // rax
+  CFloodEffect *v686; // rax
+  CGaussianBlurEffect *v687; // rax
+  CGeometryGroup *v688; // rcx
+  CHueRotationEffect *v689; // rax
+  CLinearTransferEffect *v690; // rax
+  CManipulationTransform *v691; // rax
+  CHueRotationEffect *v692; // rax
+  CShadowEffect *v693; // rax
+  CSharedSectionBase *v694; // rax
+  CTableTransferEffect *v695; // rax
+  CTurbulenceEffect *v696; // rax
+  CVisualCapture *v697; // rax
+  __int64 v698; // r15
+  unsigned int v699; // r8d
+  void *v700; // rdi
+  signed __int32 v701; // eax
+  float *v702; // rax
   float *v703; // rax
   float *v704; // rax
-  float *v705; // rax
-  struct CResource **v706; // rbx
-  unsigned int v707; // edx
-  struct CResource *v708; // rax
-  struct CResource ***v709; // r15
-  unsigned int v710; // r8d
-  void *v711; // rdi
-  signed __int32 v712; // eax
-  struct CResource ***v713; // r15
-  unsigned int v714; // r8d
-  void *v715; // rdi
-  signed __int32 v716; // eax
-  struct CResource ***v717; // r15
-  unsigned int v718; // r8d
-  void *v719; // rdi
-  signed __int32 v720; // eax
-  CResource *v721; // rbx
-  unsigned __int64 v722; // r8
-  struct CResource **v723; // rbx
-  unsigned int v724; // edx
-  struct CResource *v725; // rax
-  float *v726; // rax
-  struct CResource **v727; // rbx
-  unsigned int v728; // edx
-  struct CResource *v729; // rax
-  CResource *v730; // rbx
-  unsigned __int64 v731; // r8
-  CResource *v732; // rbx
-  unsigned __int64 v733; // r8
-  _BYTE *v734; // rbx
-  unsigned __int64 v735; // r8
-  _BYTE *v736; // rbx
-  unsigned __int64 v737; // r8
-  struct CResource **v738; // rbx
-  unsigned int v739; // edx
-  struct CResource *v740; // rax
-  CResource *v741; // rax
-  CVisual **v742; // rbx
-  unsigned int v743; // edx
-  CVisual **v744; // rax
-  CGdiSpriteBitmap *v745; // rbx
-  unsigned __int64 v746; // r8
-  struct CResource ***v747; // r15
-  unsigned int v748; // r8d
-  void *v749; // rdi
-  signed __int32 v750; // eax
-  CResource *v751; // rbx
-  unsigned __int64 v752; // r9
-  CResource *v753; // rbx
-  unsigned __int64 v754; // r9
+  struct CResource **v705; // rbx
+  unsigned int v706; // edx
+  struct CResource *v707; // rax
+  struct CResource ***v708; // r15
+  unsigned int v709; // r8d
+  void *v710; // rdi
+  signed __int32 v711; // eax
+  struct CResource ***v712; // r15
+  unsigned int v713; // r8d
+  void *v714; // rdi
+  signed __int32 v715; // eax
+  struct CResource ***v716; // r15
+  unsigned int v717; // r8d
+  void *v718; // rdi
+  signed __int32 v719; // eax
+  CResource *v720; // rbx
+  unsigned __int64 v721; // r8
+  struct CResource **v722; // rbx
+  unsigned int v723; // edx
+  struct CResource *v724; // rax
+  float *v725; // rax
+  struct CResource **v726; // rbx
+  unsigned int v727; // edx
+  struct CResource *v728; // rax
+  CResource *v729; // rbx
+  unsigned __int64 v730; // r8
+  CResource *v731; // rbx
+  unsigned __int64 v732; // r8
+  _BYTE *v733; // rbx
+  unsigned __int64 v734; // r8
+  _BYTE *v735; // rbx
+  unsigned __int64 v736; // r8
+  struct CResource **v737; // rbx
+  unsigned int v738; // edx
+  struct CResource *v739; // rax
+  CResource *v740; // rax
+  CVisual **v741; // rbx
+  unsigned int v742; // edx
+  CVisual **v743; // rax
+  CGdiSpriteBitmap *v744; // rbx
+  unsigned __int64 v745; // r8
+  struct CResource ***v746; // r15
+  unsigned int v747; // r8d
+  void *v748; // rdi
+  signed __int32 v749; // eax
+  CResource *v750; // rbx
+  unsigned __int64 v751; // r9
+  CResource *v752; // rbx
+  unsigned __int64 v753; // r9
+  float *v754; // rax
   float *v755; // rax
-  float *v756; // rax
-  CResource *v757; // rbx
-  unsigned __int64 v758; // r9
-  CResource *v759; // rbx
-  unsigned __int64 v760; // r8
-  CResource *v761; // rbx
-  unsigned __int64 v762; // r8
-  CResource *v763; // rbx
-  unsigned __int64 v764; // r8
+  CResource *v756; // rbx
+  unsigned __int64 v757; // r9
+  CResource *v758; // rbx
+  unsigned __int64 v759; // r8
+  CResource *v760; // rbx
+  unsigned __int64 v761; // r8
+  CResource *v762; // rbx
+  unsigned __int64 v763; // r8
+  float *v764; // rax
   float *v765; // rax
   float *v766; // rax
   float *v767; // rax
@@ -1370,197 +1370,196 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
   float *v777; // rax
   float *v778; // rax
   float *v779; // rax
-  float *v780; // rax
-  struct CResource **v781; // rbx
-  unsigned int v782; // edx
-  struct CResource *v783; // rax
-  struct CResource **v784; // rbx
-  unsigned int v785; // edx
-  struct CResource *v786; // rax
-  struct CResource **v787; // rbx
-  unsigned int v788; // edx
-  struct CResource *v789; // rax
-  struct CResource **v790; // rbx
-  unsigned int v791; // edx
-  struct CResource *v792; // rax
-  struct CResource **v793; // rbx
-  unsigned int v794; // edx
-  struct CResource *v795; // rax
-  struct CResource **v796; // rbx
-  unsigned int v797; // edx
-  struct CResource *v798; // rax
-  struct CResource **v799; // rbx
-  unsigned int v800; // edx
-  struct CResource *v801; // rax
-  struct CResource **v802; // rbx
-  unsigned int v803; // edx
-  struct CResource *v804; // rax
-  CResource *v805; // rax
-  float *v806; // rax
-  struct CResource **v807; // rbx
-  unsigned int v808; // edx
-  struct CResource *v809; // rax
-  float *v810; // rax
-  struct CResource **v811; // rbx
-  unsigned int v812; // edx
-  struct CResource *v813; // rax
-  CResource *v814; // r15
-  unsigned int v815; // r8d
-  void *v816; // rdi
-  signed __int32 v817; // eax
-  struct CResource ***v818; // r15
-  unsigned int v819; // r8d
-  void *v820; // rdi
-  signed __int32 v821; // eax
-  CResource *v822; // r15
-  unsigned int v823; // r8d
-  void *v824; // rdi
-  signed __int32 v825; // eax
-  struct CResource ***v826; // r15
-  unsigned int v827; // r8d
-  void *v828; // rdi
-  signed __int32 v829; // eax
-  struct CResource **v830; // rbx
-  unsigned int v831; // edx
-  struct CResource *v832; // rax
-  float *v833; // rax
-  struct CResource **v834; // rbx
-  unsigned int v835; // edx
-  struct CResource *v836; // rax
-  CResource *v837; // rcx
-  __int32 v838; // eax
-  struct CResource **v839; // rbx
-  unsigned int v840; // edx
-  struct CResource *v841; // rax
-  float *v842; // rax
-  struct CResource **v843; // rbx
-  unsigned int v844; // edx
-  struct CResource *v845; // rax
-  float *v846; // rax
-  struct CResource **v847; // rbx
-  unsigned int v848; // edx
-  struct CResource *v849; // rax
+  struct CResource **v780; // rbx
+  unsigned int v781; // edx
+  struct CResource *v782; // rax
+  struct CResource **v783; // rbx
+  unsigned int v784; // edx
+  struct CResource *v785; // rax
+  struct CResource **v786; // rbx
+  unsigned int v787; // edx
+  struct CResource *v788; // rax
+  struct CResource **v789; // rbx
+  unsigned int v790; // edx
+  struct CResource *v791; // rax
+  struct CResource **v792; // rbx
+  unsigned int v793; // edx
+  struct CResource *v794; // rax
+  struct CResource **v795; // rbx
+  unsigned int v796; // edx
+  struct CResource *v797; // rax
+  struct CResource **v798; // rbx
+  unsigned int v799; // edx
+  struct CResource *v800; // rax
+  struct CResource **v801; // rbx
+  unsigned int v802; // edx
+  struct CResource *v803; // rax
+  CResource *v804; // rax
+  float *v805; // rax
+  struct CResource **v806; // rbx
+  unsigned int v807; // edx
+  struct CResource *v808; // rax
+  float *v809; // rax
+  struct CResource **v810; // rbx
+  unsigned int v811; // edx
+  struct CResource *v812; // rax
+  CResource *v813; // r15
+  unsigned int v814; // r8d
+  void *v815; // rdi
+  signed __int32 v816; // eax
+  struct CResource ***v817; // r15
+  unsigned int v818; // r8d
+  void *v819; // rdi
+  signed __int32 v820; // eax
+  CResource *v821; // r15
+  unsigned int v822; // r8d
+  void *v823; // rdi
+  signed __int32 v824; // eax
+  struct CResource ***v825; // r15
+  unsigned int v826; // r8d
+  void *v827; // rdi
+  signed __int32 v828; // eax
+  struct CResource **v829; // rbx
+  unsigned int v830; // edx
+  struct CResource *v831; // rax
+  float *v832; // rax
+  struct CResource **v833; // rbx
+  unsigned int v834; // edx
+  struct CResource *v835; // rax
+  CResource *v836; // rcx
+  __int32 v837; // eax
+  struct CResource **v838; // rbx
+  unsigned int v839; // edx
+  struct CResource *v840; // rax
+  float *v841; // rax
+  struct CResource **v842; // rbx
+  unsigned int v843; // edx
+  struct CResource *v844; // rax
+  float *v845; // rax
+  struct CResource **v846; // rbx
+  unsigned int v847; // edx
+  struct CResource *v848; // rax
+  float *v849; // rax
   float *v850; // rax
   float *v851; // rax
   float *v852; // rax
-  float *v853; // rax
-  struct CResource **v854; // rbx
-  unsigned int v855; // edx
-  struct CContent *v856; // rax
-  CResource *v857; // rbx
-  unsigned int v858; // edx
-  struct CResource *v859; // rax
-  struct CResource **v860; // rbx
-  unsigned int v861; // edx
-  struct CResource *v862; // rax
-  struct CResource **v863; // rbx
-  unsigned int v864; // edx
-  struct CResource *v865; // rax
-  struct CResource ***v866; // r15
-  unsigned int v867; // r8d
-  void *v868; // rdi
-  signed __int32 v869; // eax
-  struct CResource ***v870; // r15
-  unsigned int v871; // r8d
-  void *v872; // rdi
-  signed __int32 v873; // eax
-  struct CResource ***v874; // r15
-  unsigned int v875; // r8d
-  void *v876; // rdi
-  signed __int32 v877; // eax
-  struct CResource ***v878; // r15
-  unsigned int v879; // r8d
-  void *v880; // rdi
-  signed __int32 v881; // eax
+  struct CResource **v853; // rbx
+  unsigned int v854; // edx
+  struct CContent *v855; // rax
+  CResource *v856; // rbx
+  unsigned int v857; // edx
+  struct CResource *v858; // rax
+  struct CResource **v859; // rbx
+  unsigned int v860; // edx
+  struct CResource *v861; // rax
+  struct CResource **v862; // rbx
+  unsigned int v863; // edx
+  struct CResource *v864; // rax
+  struct CResource ***v865; // r15
+  unsigned int v866; // r8d
+  void *v867; // rdi
+  signed __int32 v868; // eax
+  struct CResource ***v869; // r15
+  unsigned int v870; // r8d
+  void *v871; // rdi
+  signed __int32 v872; // eax
+  struct CResource ***v873; // r15
+  unsigned int v874; // r8d
+  void *v875; // rdi
+  signed __int32 v876; // eax
+  struct CResource ***v877; // r15
+  unsigned int v878; // r8d
+  void *v879; // rdi
+  signed __int32 v880; // eax
+  float *v881; // rax
   float *v882; // rax
   float *v883; // rax
   float *v884; // rax
   float *v885; // rax
-  float *v886; // rax
-  signed __int32 v887; // eax
-  CExcludeVisualReference ***v888; // r15
-  unsigned int v889; // r8d
-  void *v890; // rdi
-  signed __int32 v891; // eax
-  __int64 v892; // rax
+  signed __int32 v886; // eax
+  CExcludeVisualReference ***v887; // r15
+  unsigned int v888; // r8d
+  void *v889; // rdi
+  signed __int32 v890; // eax
+  __int64 v891; // rax
   size_t Size; // [rsp+20h] [rbp-E0h]
   unsigned int Sizea; // [rsp+20h] [rbp-E0h]
-  __m128i v895; // [rsp+40h] [rbp-C0h] BYREF
-  unsigned int v896; // [rsp+50h] [rbp-B0h] BYREF
-  unsigned int v897; // [rsp+54h] [rbp-ACh] BYREF
-  unsigned int v898; // [rsp+58h] [rbp-A8h] BYREF
-  unsigned int v899; // [rsp+5Ch] [rbp-A4h] BYREF
-  unsigned int v900; // [rsp+60h] [rbp-A0h] BYREF
-  unsigned int v901; // [rsp+64h] [rbp-9Ch] BYREF
-  unsigned int v902; // [rsp+68h] [rbp-98h] BYREF
-  unsigned int v903; // [rsp+6Ch] [rbp-94h] BYREF
-  unsigned int v904; // [rsp+70h] [rbp-90h] BYREF
-  unsigned int v905; // [rsp+74h] [rbp-8Ch] BYREF
-  unsigned int v906; // [rsp+78h] [rbp-88h] BYREF
-  unsigned int v907; // [rsp+7Ch] [rbp-84h] BYREF
-  unsigned int v908; // [rsp+80h] [rbp-80h] BYREF
-  unsigned int v909; // [rsp+84h] [rbp-7Ch] BYREF
-  unsigned int v910; // [rsp+88h] [rbp-78h] BYREF
-  unsigned int v911; // [rsp+8Ch] [rbp-74h] BYREF
-  unsigned int v912; // [rsp+90h] [rbp-70h] BYREF
-  unsigned int v913; // [rsp+94h] [rbp-6Ch] BYREF
-  void *v914; // [rsp+98h] [rbp-68h] BYREF
-  void *v915; // [rsp+A0h] [rbp-60h] BYREF
-  void *v916; // [rsp+A8h] [rbp-58h] BYREF
-  void *v917; // [rsp+B0h] [rbp-50h] BYREF
-  void *v918; // [rsp+B8h] [rbp-48h] BYREF
-  void *v919; // [rsp+C0h] [rbp-40h] BYREF
-  void *v920; // [rsp+C8h] [rbp-38h] BYREF
-  void *v921; // [rsp+D0h] [rbp-30h] BYREF
-  void *v922; // [rsp+D8h] [rbp-28h] BYREF
-  void *v923; // [rsp+E0h] [rbp-20h] BYREF
-  void *v924; // [rsp+E8h] [rbp-18h] BYREF
-  void *v925; // [rsp+F0h] [rbp-10h] BYREF
-  void *v926; // [rsp+F8h] [rbp-8h] BYREF
-  void *v927; // [rsp+100h] [rbp+0h] BYREF
-  void *v928; // [rsp+108h] [rbp+8h] BYREF
-  void *v929; // [rsp+110h] [rbp+10h] BYREF
-  void *v930; // [rsp+118h] [rbp+18h] BYREF
-  void *v931; // [rsp+120h] [rbp+20h] BYREF
-  _QWORD v932[2]; // [rsp+128h] [rbp+28h] BYREF
-  _QWORD v933[2]; // [rsp+138h] [rbp+38h] BYREF
-  _QWORD v934[2]; // [rsp+148h] [rbp+48h] BYREF
-  _QWORD v935[2]; // [rsp+158h] [rbp+58h] BYREF
-  _QWORD v936[2]; // [rsp+168h] [rbp+68h] BYREF
-  _QWORD v937[2]; // [rsp+178h] [rbp+78h] BYREF
-  _QWORD v938[2]; // [rsp+188h] [rbp+88h] BYREF
-  _QWORD v939[2]; // [rsp+198h] [rbp+98h] BYREF
-  _QWORD v940[2]; // [rsp+1A8h] [rbp+A8h] BYREF
-  _QWORD v941[2]; // [rsp+1B8h] [rbp+B8h] BYREF
-  _QWORD v942[2]; // [rsp+1C8h] [rbp+C8h] BYREF
-  _QWORD v943[2]; // [rsp+1D8h] [rbp+D8h] BYREF
-  _QWORD v944[2]; // [rsp+1E8h] [rbp+E8h] BYREF
-  _QWORD v945[2]; // [rsp+1F8h] [rbp+F8h] BYREF
-  _QWORD v946[2]; // [rsp+208h] [rbp+108h] BYREF
-  _QWORD v947[2]; // [rsp+218h] [rbp+118h] BYREF
-  _QWORD v948[2]; // [rsp+228h] [rbp+128h] BYREF
-  _QWORD v949[2]; // [rsp+238h] [rbp+138h] BYREF
-  _QWORD v950[2]; // [rsp+248h] [rbp+148h] BYREF
-  _QWORD v951[2]; // [rsp+258h] [rbp+158h] BYREF
-  _QWORD v952[2]; // [rsp+268h] [rbp+168h] BYREF
-  _QWORD v953[2]; // [rsp+278h] [rbp+178h] BYREF
-  _QWORD v954[2]; // [rsp+288h] [rbp+188h] BYREF
-  _QWORD v955[2]; // [rsp+298h] [rbp+198h] BYREF
-  _QWORD v956[2]; // [rsp+2A8h] [rbp+1A8h] BYREF
-  _QWORD v957[2]; // [rsp+2B8h] [rbp+1B8h] BYREF
-  _QWORD v958[2]; // [rsp+2C8h] [rbp+1C8h] BYREF
-  _QWORD v959[2]; // [rsp+2D8h] [rbp+1D8h] BYREF
-  __int64 v960[2]; // [rsp+2E8h] [rbp+1E8h] BYREF
-  _QWORD v961[2]; // [rsp+2F8h] [rbp+1F8h] BYREF
-  __int64 v962[2]; // [rsp+308h] [rbp+208h] BYREF
-  _QWORD v963[2]; // [rsp+318h] [rbp+218h] BYREF
-  _QWORD v964[2]; // [rsp+328h] [rbp+228h] BYREF
-  _QWORD v965[2]; // [rsp+338h] [rbp+238h] BYREF
-  _QWORD v966[2]; // [rsp+348h] [rbp+248h] BYREF
-  _QWORD v967[3]; // [rsp+358h] [rbp+258h] BYREF
-  __m128i v968; // [rsp+370h] [rbp+270h] BYREF
-  __m128i v969; // [rsp+380h] [rbp+280h] BYREF
-  _OWORD v970[8]; // [rsp+390h] [rbp+290h] BYREF
+  __m128i v894; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned int v895; // [rsp+50h] [rbp-B0h] BYREF
+  unsigned int v896; // [rsp+54h] [rbp-ACh] BYREF
+  unsigned int v897; // [rsp+58h] [rbp-A8h] BYREF
+  unsigned int v898; // [rsp+5Ch] [rbp-A4h] BYREF
+  unsigned int v899; // [rsp+60h] [rbp-A0h] BYREF
+  unsigned int v900; // [rsp+64h] [rbp-9Ch] BYREF
+  unsigned int v901; // [rsp+68h] [rbp-98h] BYREF
+  unsigned int v902; // [rsp+6Ch] [rbp-94h] BYREF
+  unsigned int v903; // [rsp+70h] [rbp-90h] BYREF
+  unsigned int v904; // [rsp+74h] [rbp-8Ch] BYREF
+  unsigned int v905; // [rsp+78h] [rbp-88h] BYREF
+  unsigned int v906; // [rsp+7Ch] [rbp-84h] BYREF
+  unsigned int v907; // [rsp+80h] [rbp-80h] BYREF
+  unsigned int v908; // [rsp+84h] [rbp-7Ch] BYREF
+  unsigned int v909; // [rsp+88h] [rbp-78h] BYREF
+  unsigned int v910; // [rsp+8Ch] [rbp-74h] BYREF
+  unsigned int v911; // [rsp+90h] [rbp-70h] BYREF
+  unsigned int v912; // [rsp+94h] [rbp-6Ch] BYREF
+  void *v913; // [rsp+98h] [rbp-68h] BYREF
+  void *v914; // [rsp+A0h] [rbp-60h] BYREF
+  void *v915; // [rsp+A8h] [rbp-58h] BYREF
+  void *v916; // [rsp+B0h] [rbp-50h] BYREF
+  void *v917; // [rsp+B8h] [rbp-48h] BYREF
+  void *v918; // [rsp+C0h] [rbp-40h] BYREF
+  void *v919; // [rsp+C8h] [rbp-38h] BYREF
+  void *v920; // [rsp+D0h] [rbp-30h] BYREF
+  void *v921; // [rsp+D8h] [rbp-28h] BYREF
+  void *v922; // [rsp+E0h] [rbp-20h] BYREF
+  void *v923; // [rsp+E8h] [rbp-18h] BYREF
+  void *v924; // [rsp+F0h] [rbp-10h] BYREF
+  void *v925; // [rsp+F8h] [rbp-8h] BYREF
+  void *v926; // [rsp+100h] [rbp+0h] BYREF
+  void *v927; // [rsp+108h] [rbp+8h] BYREF
+  void *v928; // [rsp+110h] [rbp+10h] BYREF
+  void *v929; // [rsp+118h] [rbp+18h] BYREF
+  void *v930; // [rsp+120h] [rbp+20h] BYREF
+  _QWORD v931[2]; // [rsp+128h] [rbp+28h] BYREF
+  _QWORD v932[2]; // [rsp+138h] [rbp+38h] BYREF
+  _QWORD v933[2]; // [rsp+148h] [rbp+48h] BYREF
+  _QWORD v934[2]; // [rsp+158h] [rbp+58h] BYREF
+  _QWORD v935[2]; // [rsp+168h] [rbp+68h] BYREF
+  _QWORD v936[2]; // [rsp+178h] [rbp+78h] BYREF
+  _QWORD v937[2]; // [rsp+188h] [rbp+88h] BYREF
+  _QWORD v938[2]; // [rsp+198h] [rbp+98h] BYREF
+  _QWORD v939[2]; // [rsp+1A8h] [rbp+A8h] BYREF
+  _QWORD v940[2]; // [rsp+1B8h] [rbp+B8h] BYREF
+  _QWORD v941[2]; // [rsp+1C8h] [rbp+C8h] BYREF
+  _QWORD v942[2]; // [rsp+1D8h] [rbp+D8h] BYREF
+  _QWORD v943[2]; // [rsp+1E8h] [rbp+E8h] BYREF
+  _QWORD v944[2]; // [rsp+1F8h] [rbp+F8h] BYREF
+  _QWORD v945[2]; // [rsp+208h] [rbp+108h] BYREF
+  _QWORD v946[2]; // [rsp+218h] [rbp+118h] BYREF
+  _QWORD v947[2]; // [rsp+228h] [rbp+128h] BYREF
+  _QWORD v948[2]; // [rsp+238h] [rbp+138h] BYREF
+  _QWORD v949[2]; // [rsp+248h] [rbp+148h] BYREF
+  _QWORD v950[2]; // [rsp+258h] [rbp+158h] BYREF
+  _QWORD v951[2]; // [rsp+268h] [rbp+168h] BYREF
+  _QWORD v952[2]; // [rsp+278h] [rbp+178h] BYREF
+  _QWORD v953[2]; // [rsp+288h] [rbp+188h] BYREF
+  _QWORD v954[2]; // [rsp+298h] [rbp+198h] BYREF
+  _QWORD v955[2]; // [rsp+2A8h] [rbp+1A8h] BYREF
+  _QWORD v956[2]; // [rsp+2B8h] [rbp+1B8h] BYREF
+  _QWORD v957[2]; // [rsp+2C8h] [rbp+1C8h] BYREF
+  _QWORD v958[2]; // [rsp+2D8h] [rbp+1D8h] BYREF
+  __int64 v959[2]; // [rsp+2E8h] [rbp+1E8h] BYREF
+  _QWORD v960[2]; // [rsp+2F8h] [rbp+1F8h] BYREF
+  __int64 v961[2]; // [rsp+308h] [rbp+208h] BYREF
+  _QWORD v962[2]; // [rsp+318h] [rbp+218h] BYREF
+  _QWORD v963[2]; // [rsp+328h] [rbp+228h] BYREF
+  _QWORD v964[2]; // [rsp+338h] [rbp+238h] BYREF
+  _QWORD v965[2]; // [rsp+348h] [rbp+248h] BYREF
+  _QWORD v966[3]; // [rsp+358h] [rbp+258h] BYREF
+  __m128i v967; // [rsp+370h] [rbp+270h] BYREF
+  __m128i v968; // [rsp+380h] [rbp+280h] BYREF
+  _OWORD v969[8]; // [rsp+390h] [rbp+290h] BYREF
 
   v6 = 0;
   v7 = a4;
@@ -1607,7 +1606,7 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       {
         CComposition::FailFastOnMalformedPacket(0xAC7733E3, 0LL);
       }
-      DynArray<DwmAnimationTimeEventData,0>::Reset(v309 + 152, 1LL);
+      DynArray<DwmAnimationTimeEventData,0>::Reset(v309 + 152);
       *(_DWORD *)(v310 + 208) = 0;
       return v6;
     case 4:
@@ -4303,8 +4302,7 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       IsCursorEnabled = CIndirectSwapchainRenderTarget::ProcessUpdateTargetBounds(
                           v539,
                           a6,
-                          (const struct tagMILCMD_INDIRECTSWAPCHAINRENDERTARGET_UPDATETARGETBOUNDS *)a3,
-                          v540);
+                          (const struct tagMILCMD_INDIRECTSWAPCHAINRENDERTARGET_UPDATETARGETBOUNDS *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -4315,12 +4313,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 179:
       if ( a4 != 20
         || (v333 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v333, 0x9Bu)
-        || (v541 = (CInjectionAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x55u)) == 0LL )
+        || (v540 = (CInjectionAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x55u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x7041D8EFu, 0LL);
       }
       IsCursorEnabled = CInjectionAnimation::ProcessSetInjectionData(
-                          v541,
+                          v540,
                           a6,
                           (const struct tagMILCMD_INJECTIONANIMATION_SETINJECTIONDATA *)a3);
       v6 = IsCursorEnabled;
@@ -4331,11 +4329,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4564;
       goto LABEL_637;
     case 180:
-      if ( a4 != 52 || (v542 = (CInk *)CResourceTable::GetResource((__int64)a6, a3[1], 0x56u)) == 0LL )
+      if ( a4 != 52 || (v541 = (CInk *)CResourceTable::GetResource((__int64)a6, a3[1], 0x56u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xC6543E59, 0LL);
       }
-      IsCursorEnabled = CInk::ProcessBasicStateUpdate(v542, a6, (const struct tagMILCMD_INK_BASICSTATEUPDATE *)a3);
+      IsCursorEnabled = CInk::ProcessBasicStateUpdate(v541, a6, (const struct tagMILCMD_INK_BASICSTATEUPDATE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -4344,11 +4342,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4587;
       goto LABEL_637;
     case 181:
-      if ( a4 != 12 || (v543 = (CInk *)CResourceTable::GetResource((__int64)a6, a3[1], 0x56u)) == 0LL )
+      if ( a4 != 12 || (v542 = (CInk *)CResourceTable::GetResource((__int64)a6, a3[1], 0x56u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x6B6EEAAAu, 0LL);
       }
-      IsCursorEnabled = CInk::ProcessSegmentCountUpdate(v543, a6, (const struct tagMILCMD_INK_SEGMENTCOUNTUPDATE *)a3);
+      IsCursorEnabled = CInk::ProcessSegmentCountUpdate(v542, a6, (const struct tagMILCMD_INK_SEGMENTCOUNTUPDATE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -4357,11 +4355,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4610;
       goto LABEL_637;
     case 182:
-      if ( a4 != 48 || (v544 = (CInk *)CResourceTable::GetResource((__int64)a6, a3[1], 0x56u)) == 0LL )
+      if ( a4 != 48 || (v543 = (CInk *)CResourceTable::GetResource((__int64)a6, a3[1], 0x56u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x6C5E3F36u, 0LL);
       }
-      IsCursorEnabled = CInk::ProcessSegmentUpdate(v544, a6, (const struct tagMILCMD_INK_SEGMENTUPDATE *)a3);
+      IsCursorEnabled = CInk::ProcessSegmentUpdate(v543, a6, (const struct tagMILCMD_INK_SEGMENTUPDATE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -4370,11 +4368,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4633;
       goto LABEL_637;
     case 183:
-      if ( a4 != 20 || (v545 = (CInk *)CResourceTable::GetResource((__int64)a6, a3[1], 0x56u)) == 0LL )
+      if ( a4 != 20 || (v544 = (CInk *)CResourceTable::GetResource((__int64)a6, a3[1], 0x56u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x84CA51C6, 0LL);
       }
-      IsCursorEnabled = CInk::ProcessStartPointUpdate(v545, a6, (const struct tagMILCMD_INK_STARTPOINTUPDATE *)a3);
+      IsCursorEnabled = CInk::ProcessStartPointUpdate(v544, a6, (const struct tagMILCMD_INK_STARTPOINTUPDATE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -4383,12 +4381,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4656;
       goto LABEL_637;
     case 184:
-      if ( a4 != 24 || (v546 = (CInteraction *)CResourceTable::GetResource((__int64)a6, a3[1], 0x57u)) == 0LL )
+      if ( a4 != 24 || (v545 = (CInteraction *)CResourceTable::GetResource((__int64)a6, a3[1], 0x57u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x77D8DB5Fu, 0LL);
       }
       IsCursorEnabled = CInteraction::ProcessCaptureManipulationInCompositor(
-                          v546,
+                          v545,
                           a6,
                           (const struct tagMILCMD_INTERACTION_CAPTUREMANIPULATIONINCOMPOSITOR *)a3);
       v6 = IsCursorEnabled;
@@ -4399,12 +4397,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4679;
       goto LABEL_637;
     case 185:
-      if ( a4 != 12 || (v547 = (CInteraction *)CResourceTable::GetResource((__int64)a6, a3[1], 0x57u)) == 0LL )
+      if ( a4 != 12 || (v546 = (CInteraction *)CResourceTable::GetResource((__int64)a6, a3[1], 0x57u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xEE69CCA2, 0LL);
       }
       IsCursorEnabled = CInteraction::ProcessCapturePointer(
-                          v547,
+                          v546,
                           a6,
                           (const struct tagMILCMD_INTERACTION_CAPTUREPOINTER *)a3);
       v6 = IsCursorEnabled;
@@ -4415,12 +4413,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4702;
       goto LABEL_637;
     case 186:
-      if ( a4 != 12 || (v548 = (CInteraction *)CResourceTable::GetResource((__int64)a6, a3[1], 0x57u)) == 0LL )
+      if ( a4 != 12 || (v547 = (CInteraction *)CResourceTable::GetResource((__int64)a6, a3[1], 0x57u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x6AEE7DD0u, 0LL);
       }
       IsCursorEnabled = CInteraction::ProcessDisableOutputPrediction(
-                          v548,
+                          v547,
                           a6,
                           (const struct tagMILCMD_INTERACTION_DISABLEOUTPUTPREDICTION *)a3);
       v6 = IsCursorEnabled;
@@ -4433,12 +4431,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 187:
       if ( a4 != 12
         || (v334 = a3[2]) != 0 && ((v335 = CResourceTable::GetResource((__int64)a6, v334, a4 + 68)) == 0 || v335 == 8)
-        || (v549 = (CInteraction *)CResourceTable::GetResource((__int64)a6, a3[1], 0x57u)) == 0LL )
+        || (v548 = (CInteraction *)CResourceTable::GetResource((__int64)a6, a3[1], 0x57u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xF6B2AC7F, 0LL);
       }
       IsCursorEnabled = CInteraction::ProcessSetHoverSource(
-                          v549,
+                          v548,
                           a6,
                           (const struct tagMILCMD_INTERACTION_SETHOVERSOURCE *)a3);
       v6 = IsCursorEnabled;
@@ -4535,12 +4533,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4915;
       goto LABEL_637;
     case 194:
-      if ( a4 != 20 || (v550 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 != 20 || (v549 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x913F33B5, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessApplyPositionImpulse(
-                          v550,
+                          v549,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_APPLYPOSITIONIMPULSE *)a3);
       v6 = IsCursorEnabled;
@@ -4551,12 +4549,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4938;
       goto LABEL_637;
     case 195:
-      if ( a4 < 0xC || (v551 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 < 0xC || (v550 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x98956A89, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessApplyPositionShift(
-                          v551,
+                          v550,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_APPLYPOSITIONSHIFT *)a3,
                           (char *)a3 + 12,
@@ -4569,12 +4567,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4964;
       goto LABEL_637;
     case 196:
-      if ( a4 != 24 || (v552 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 != 24 || (v551 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x1AA86223u, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessApplyScaleImpulse(
-                          v552,
+                          v551,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_APPLYSCALEIMPULSE *)a3);
       v6 = IsCursorEnabled;
@@ -4585,12 +4583,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 4987;
       goto LABEL_637;
     case 197:
-      if ( a4 != 8 || (v553 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 != 8 || (v552 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xDD7A80A8, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessDwmRestartCompleted(
-                          v553,
+                          v552,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_DWMRESTARTCOMPLETED *)a3);
       v6 = IsCursorEnabled;
@@ -4626,12 +4624,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 200:
       if ( a4 != 12
         || (v336 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v336, a4 + 31)
-        || (v554 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+        || (v553 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x2E7F59FEu, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessSetInertiaCenterpointX(
-                          v554,
+                          v553,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_SETINERTIACENTERPOINTX *)a3);
       v6 = IsCursorEnabled;
@@ -4644,12 +4642,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 201:
       if ( a4 != 12
         || (v337 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v337, a4 + 31)
-        || (v555 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+        || (v554 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x59786968u, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessSetInertiaCenterpointY(
-                          v555,
+                          v554,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_SETINERTIACENTERPOINTY *)a3);
       v6 = IsCursorEnabled;
@@ -4678,12 +4676,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 203:
       if ( a4 < 0x14
         || (v338 = a3[3], v339 = a4 - 20, v338) && !CResourceTable::GetResource((__int64)a6, v338, 0x2Bu)
-        || (v556 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+        || (v555 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xAA3C3F8D, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessSetInertiaModifierAnimations(
-                          v556,
+                          v555,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_SETINERTIAMODIFIERANIMATIONS *)a3,
                           a3 + 5,
@@ -4696,23 +4694,23 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5190;
       goto LABEL_637;
     case 204:
-      if ( a4 < 8 || (v557 = (_DWORD *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 < 8 || (v556 = (_DWORD *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x8D459D1E, 0LL);
       }
-      v557[136] = a3[2];
-      v557[137] = a3[3];
-      v557[138] = a3[4];
-      v557[139] = a3[5];
-      v557[140] = a3[6];
+      v556[136] = a3[2];
+      v556[137] = a3[3];
+      v556[138] = a3[4];
+      v556[139] = a3[5];
+      v556[140] = a3[6];
       return v6;
     case 205:
-      if ( a4 < 0xC || (v558 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 < 0xC || (v557 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x277C13ADu, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessSetManipulations(
-                          v558,
+                          v557,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_SETMANIPULATIONS *)a3,
                           (const struct MarshaledManipulationInfo *)(a3 + 3),
@@ -4725,12 +4723,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5242;
       goto LABEL_637;
     case 206:
-      if ( a4 != 16 || (v559 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 != 16 || (v558 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x1E8B2E75u, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessSetMaxPosition(
-                          v559,
+                          v558,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_SETMAXPOSITION *)a3);
       v6 = IsCursorEnabled;
@@ -4757,12 +4755,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5288;
       goto LABEL_637;
     case 208:
-      if ( a4 != 16 || (v560 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 != 16 || (v559 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD286557A, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessSetMinPosition(
-                          v560,
+                          v559,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_SETMINPOSITION *)a3);
       v6 = IsCursorEnabled;
@@ -4773,12 +4771,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5311;
       goto LABEL_637;
     case 209:
-      if ( a4 != 12 || (v561 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 != 12 || (v560 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD666D41u, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessSetMinScale(
-                          v561,
+                          v560,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_SETMINSCALE *)a3);
       v6 = IsCursorEnabled;
@@ -4789,12 +4787,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5334;
       goto LABEL_637;
     case 210:
-      if ( a4 != 28 || (v562 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+      if ( a4 != 28 || (v561 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x19D3B189u, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessSetRequestedDeltaPosition(
-                          v562,
+                          v561,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_SETREQUESTEDDELTAPOSITION *)a3);
       v6 = IsCursorEnabled;
@@ -4857,12 +4855,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 214:
       if ( a4 != 32
         || (v340 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v340, a4 - 21)
-        || (v563 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
+        || (v562 = (CInteractionTracker *)CResourceTable::GetResource((__int64)a6, a3[1], 0x58u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xF4558BF5, 0LL);
       }
       IsCursorEnabled = CInteractionTracker::ProcessSetRequestedScaleAnimation(
-                          v563,
+                          v562,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKER_SETREQUESTEDSCALEANIMATION *)a3);
       v6 = IsCursorEnabled;
@@ -4875,13 +4873,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 215:
       if ( a4 != 20
         || (v341 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v341, a4 + 68)
-        || (v564 = a3[3]) != 0 && !CResourceTable::GetResource((__int64)a6, v564, 0x58u)
-        || (v565 = (CInteractionTrackerBindingManager *)CResourceTable::GetResource((__int64)a6, a3[1], 0x59u)) == 0LL )
+        || (v563 = a3[3]) != 0 && !CResourceTable::GetResource((__int64)a6, v563, 0x58u)
+        || (v564 = (CInteractionTrackerBindingManager *)CResourceTable::GetResource((__int64)a6, a3[1], 0x59u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xAA07979F, 0LL);
       }
       IsCursorEnabled = CInteractionTrackerBindingManager::ProcessSetTrackerBindingMode(
-                          v565,
+                          v564,
                           a6,
                           (const struct tagMILCMD_INTERACTIONTRACKERBINDINGMANAGER_SETTRACKERBINDINGMODE *)a3);
       v6 = IsCursorEnabled;
@@ -4931,12 +4929,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5612;
       goto LABEL_637;
     case 218:
-      if ( a4 < 0x10 || (v566 = (CKeyframeAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Au)) == 0LL )
+      if ( a4 < 0x10 || (v565 = (CKeyframeAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Au)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xAD4BDA80, 0LL);
       }
       IsCursorEnabled = CKeyframeAnimation::ProcessSetPathData(
-                          v566,
+                          v565,
                           a6,
                           (const struct tagMILCMD_KEYFRAMEANIMATION_SETPATHDATA *)a3,
                           a3 + 4,
@@ -5011,12 +5009,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5753;
       goto LABEL_637;
     case 224:
-      if ( a4 != 12 || (v567 = (CLayerVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Bu)) == 0LL )
+      if ( a4 != 12 || (v566 = (CLayerVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x29D4F015u, 0LL);
       }
       IsCursorEnabled = CLayerVisual::ProcessSetAutomaticBoundsExpansion(
-                          v567,
+                          v566,
                           a6,
                           (const struct tagMILCMD_LAYERVISUAL_SETAUTOMATICBOUNDSEXPANSION *)a3);
       v6 = IsCursorEnabled;
@@ -5029,11 +5027,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 225:
       if ( a4 != 12
         || (v342 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v342, a4 + 43)
-        || (v568 = (CLayerVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Bu)) == 0LL )
+        || (v567 = (CLayerVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xB0F5A7FB, 0LL);
       }
-      IsCursorEnabled = CLayerVisual::ProcessSetEffect(v568, a6, (const struct tagMILCMD_LAYERVISUAL_SETEFFECT *)a3);
+      IsCursorEnabled = CLayerVisual::ProcessSetEffect(v567, a6, (const struct tagMILCMD_LAYERVISUAL_SETEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -5042,12 +5040,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5812;
       goto LABEL_637;
     case 226:
-      if ( a4 != 12 || (v569 = (CLayerVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Bu)) == 0LL )
+      if ( a4 != 12 || (v568 = (CLayerVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x60820AD2u, 0LL);
       }
       IsCursorEnabled = CLayerVisual::ProcessSetFlatteningToLocalSpace(
-                          v569,
+                          v568,
                           a6,
                           (const struct tagMILCMD_LAYERVISUAL_SETFLATTENINGTOLOCALSPACE *)a3);
       v6 = IsCursorEnabled;
@@ -5060,11 +5058,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 227:
       if ( a4 != 12
         || (v343 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v343, a4 + 41)
-        || (v570 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Bu)) == 0LL )
+        || (v569 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x73E3B424u, 0LL);
       }
-      IsCursorEnabled = CLayerVisual::ProcessSetShadow(v570, a6, (const struct tagMILCMD_LAYERVISUAL_SETSHADOW *)a3);
+      IsCursorEnabled = CLayerVisual::ProcessSetShadow(v569, a6, (const struct tagMILCMD_LAYERVISUAL_SETSHADOW *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -5073,12 +5071,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5871;
       goto LABEL_637;
     case 228:
-      if ( a4 != 16 || (v571 = (CComposition **)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Cu)) == 0LL )
+      if ( a4 != 16 || (v570 = (CComposition **)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Cu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x6744639Eu, 0LL);
       }
       IsCursorEnabled = CLegacyAnimationTrigger::ProcessTrigger(
-                          v571,
+                          v570,
                           a6,
                           (const struct tagMILCMD_LEGACYANIMATIONTRIGGER_TRIGGER *)a3);
       v6 = IsCursorEnabled;
@@ -5089,12 +5087,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5894;
       goto LABEL_637;
     case 229:
-      if ( a4 != 32 || (v572 = (CLegacyRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Eu)) == 0LL )
+      if ( a4 != 32 || (v571 = (CLegacyRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD6A34F3C, 0LL);
       }
       IsCursorEnabled = CLegacyRenderTarget::ProcessCreate(
-                          v572,
+                          v571,
                           a6,
                           (const struct tagMILCMD_LEGACYRENDERTARGET_CREATE *)a3);
       v6 = IsCursorEnabled;
@@ -5107,12 +5105,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 230:
       if ( a4 != 12
         || (v344 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v344, a4 + 40)
-        || (v573 = (CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Eu)) == 0LL )
+        || (v572 = (CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xE7A681DC, 0LL);
       }
       IsCursorEnabled = CLegacyRenderTarget::ProcessSetDesktopTree(
-                          v573,
+                          v572,
                           a6,
                           (const struct tagMILCMD_LEGACYRENDERTARGET_SETDESKTOPTREE *)a3);
       v6 = IsCursorEnabled;
@@ -5123,12 +5121,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 5953;
       goto LABEL_637;
     case 231:
-      if ( a4 != 32 || (v574 = (CLegacyRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Eu)) == 0LL )
+      if ( a4 != 32 || (v573 = (CLegacyRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x18964617u, 0LL);
       }
       IsCursorEnabled = CLegacyRenderTarget::ProcessSetMonitorMagnification(
-                          v574,
+                          v573,
                           a6,
                           (const struct tagMILCMD_LEGACYRENDERTARGET_SETMONITORMAGNIFICATION *)a3);
       v6 = IsCursorEnabled;
@@ -5147,12 +5145,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       CLegacyRenderTarget::SetSDRBoost(v345, *((float *)a3 + 2));
       return v6;
     case 233:
-      if ( a4 != 64 || (v575 = (struct D2D_SIZE_U *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Eu)) == 0LL )
+      if ( a4 != 64 || (v574 = (struct D2D_SIZE_U *)CResourceTable::GetResource((__int64)a6, a3[1], 0x5Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x25BF80DDu, 0LL);
       }
       IsCursorEnabled = CLegacyRenderTarget::ProcessUpdateTransform(
-                          v575,
+                          v574,
                           a6,
                           (const struct tagMILCMD_LEGACYRENDERTARGET_UPDATETRANSFORM *)a3);
       v6 = IsCursorEnabled;
@@ -5165,12 +5163,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 234:
       if ( a4 != 48
         || (v346 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v346, 0xB4u)
-        || (v576 = (CLegacyVisualCaptureRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x60u)) == 0LL )
+        || (v575 = (CLegacyVisualCaptureRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x60u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xCB851BA6, 0LL);
       }
       IsCursorEnabled = CLegacyVisualCaptureRenderTarget::ProcessCaptureBits(
-                          v576,
+                          v575,
                           a5,
                           (const struct tagMILCMD_LEGACYVISUALCAPTURERENDERTARGET_CAPTUREBITS *)a3);
       v6 = IsCursorEnabled;
@@ -5213,12 +5211,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6104;
       goto LABEL_637;
     case 237:
-      if ( a4 != 16 || (v577 = (CLineGeometry *)CResourceTable::GetResource((__int64)a6, a3[1], 0x64u)) == 0LL )
+      if ( a4 != 16 || (v576 = (CLineGeometry *)CResourceTable::GetResource((__int64)a6, a3[1], 0x64u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x2C115FF0u, 0LL);
       }
       IsCursorEnabled = CLineGeometry::ProcessSetEndPoint(
-                          v577,
+                          v576,
                           a6,
                           (const struct tagMILCMD_LINEGEOMETRY_SETENDPOINT *)a3);
       v6 = IsCursorEnabled;
@@ -5229,12 +5227,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6127;
       goto LABEL_637;
     case 238:
-      if ( a4 != 16 || (v578 = (CLineGeometry *)CResourceTable::GetResource((__int64)a6, a3[1], 0x64u)) == 0LL )
+      if ( a4 != 16 || (v577 = (CLineGeometry *)CResourceTable::GetResource((__int64)a6, a3[1], 0x64u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x68590042u, 0LL);
       }
       IsCursorEnabled = CLineGeometry::ProcessSetStartPoint(
-                          v578,
+                          v577,
                           a6,
                           (const struct tagMILCMD_LINEGEOMETRY_SETSTARTPOINT *)a3);
       v6 = IsCursorEnabled;
@@ -5245,12 +5243,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6150;
       goto LABEL_637;
     case 239:
-      if ( a4 != 72 || (v579 = (CMagnifierRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
+      if ( a4 != 72 || (v578 = (CMagnifierRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x17EBFC46u, 0LL);
       }
       IsCursorEnabled = CMagnifierRenderTarget::ProcessCaptureBits(
-                          v579,
+                          v578,
                           a5,
                           (const struct tagMILCMD_MAGNIFIERRENDERTARGET_CAPTUREBITS *)a3);
       v6 = IsCursorEnabled;
@@ -5261,12 +5259,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6173;
       goto LABEL_637;
     case 240:
-      if ( a4 != 224 || (v580 = (CMagnifierRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
+      if ( a4 != 224 || (v579 = (CMagnifierRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x19D6EB4u, 0LL);
       }
       IsCursorEnabled = CMagnifierRenderTarget::ProcessCreate(
-                          v580,
+                          v579,
                           a6,
                           (const struct tagMILCMD_MAGNIFIERRENDERTARGET_CREATE *)a3);
       v6 = IsCursorEnabled;
@@ -5279,12 +5277,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 241:
       if ( a4 != 12
         || (v347 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v347, a4 + 14)
-        || (v581 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
+        || (v580 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x8D2A898E, 0LL);
       }
       IsCursorEnabled = CMagnifierRenderTarget::ProcessSetColorTransform(
-                          v581,
+                          v580,
                           a6,
                           (const struct tagMILCMD_MAGNIFIERRENDERTARGET_SETCOLORTRANSFORM *)a3);
       v6 = IsCursorEnabled;
@@ -5297,12 +5295,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 242:
       if ( a4 != 12
         || (v348 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v348, 0xB7u)
-        || (v582 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
+        || (v581 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xA08E1061, 0LL);
       }
       IsCursorEnabled = CMagnifierRenderTarget::ProcessSetFilterList(
-                          v582,
+                          v581,
                           a6,
                           (const struct tagMILCMD_MAGNIFIERRENDERTARGET_SETFILTERLIST *)a3);
       v6 = IsCursorEnabled;
@@ -5313,12 +5311,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6268;
       goto LABEL_637;
     case 243:
-      if ( a4 != 12 || (v583 = (CMagnifierRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
+      if ( a4 != 12 || (v582 = (CMagnifierRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xAF967B30, 0LL);
       }
       IsCursorEnabled = CMagnifierRenderTarget::ProcessSetResampleMode(
-                          v583,
+                          v582,
                           a6,
                           (const struct tagMILCMD_MAGNIFIERRENDERTARGET_SETRESAMPLEMODE *)a3);
       v6 = IsCursorEnabled;
@@ -5331,12 +5329,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 244:
       if ( a4 != 12
         || (v349 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v349, 0xAAu)
-        || (v584 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
+        || (v583 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xB20CC2AF, 0LL);
       }
       IsCursorEnabled = CMagnifierRenderTarget::ProcessSetTransform(
-                          v584,
+                          v583,
                           a6,
                           (const struct tagMILCMD_MAGNIFIERRENDERTARGET_SETTRANSFORM *)a3);
       v6 = IsCursorEnabled;
@@ -5347,12 +5345,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6327;
       goto LABEL_637;
     case 245:
-      if ( a4 != 216 || (v585 = (CMagnifierRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
+      if ( a4 != 216 || (v584 = (CMagnifierRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x66u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD792137E, 0LL);
       }
       IsCursorEnabled = CMagnifierRenderTarget::ProcessUpdate(
-                          v585,
+                          v584,
                           a6,
                           (const struct tagMILCMD_MAGNIFIERRENDERTARGET *)a3);
       v6 = IsCursorEnabled;
@@ -5363,19 +5361,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6350;
       goto LABEL_637;
     case 246:
-      if ( a4 < 8 || (v586 = (CManipulation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x67u)) == 0LL )
+      if ( a4 < 8 || (v585 = (CManipulation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x67u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xA57FB945, 0LL);
       }
-      v970[0] = *(_OWORD *)(a3 + 2);
-      v970[1] = *(_OWORD *)(a3 + 6);
-      v970[2] = *(_OWORD *)(a3 + 10);
-      v970[3] = *(_OWORD *)(a3 + 14);
-      v970[4] = *(_OWORD *)(a3 + 18);
-      v970[5] = *(_OWORD *)(a3 + 22);
-      v970[6] = *(_OWORD *)(a3 + 26);
-      v970[7] = *(_OWORD *)(a3 + 30);
-      IsCursorEnabled = CManipulation::InjectManipulation(v586, (const struct InjectManipulationArgs *)v970);
+      v969[0] = *(_OWORD *)(a3 + 2);
+      v969[1] = *(_OWORD *)(a3 + 6);
+      v969[2] = *(_OWORD *)(a3 + 10);
+      v969[3] = *(_OWORD *)(a3 + 14);
+      v969[4] = *(_OWORD *)(a3 + 18);
+      v969[5] = *(_OWORD *)(a3 + 22);
+      v969[6] = *(_OWORD *)(a3 + 26);
+      v969[7] = *(_OWORD *)(a3 + 30);
+      IsCursorEnabled = CManipulation::InjectManipulation(v585, (const struct InjectManipulationArgs *)v969);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -5386,16 +5384,16 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 247:
       if ( a4 != 28
         || (v350 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v350, a4 + 15)
-        || (v587 = a3[3]) != 0 && !CResourceTable::GetResource((__int64)a6, v587, 0x2Bu)
-        || (v588 = a3[4]) != 0 && !CResourceTable::GetResource((__int64)a6, v588, 0x2Bu)
-        || (v589 = a3[5]) != 0 && !CResourceTable::GetResource((__int64)a6, v589, 0x2Bu)
-        || (v590 = a3[6]) != 0 && !CResourceTable::GetResource((__int64)a6, v590, 0x2Bu)
-        || (v591 = (CManipulation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x67u)) == 0LL )
+        || (v586 = a3[3]) != 0 && !CResourceTable::GetResource((__int64)a6, v586, 0x2Bu)
+        || (v587 = a3[4]) != 0 && !CResourceTable::GetResource((__int64)a6, v587, 0x2Bu)
+        || (v588 = a3[5]) != 0 && !CResourceTable::GetResource((__int64)a6, v588, 0x2Bu)
+        || (v589 = a3[6]) != 0 && !CResourceTable::GetResource((__int64)a6, v589, 0x2Bu)
+        || (v590 = (CManipulation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x67u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x5BB87627u, 0LL);
       }
       IsCursorEnabled = CManipulation::ProcessSetSourceModifiers(
-                          v591,
+                          v590,
                           a6,
                           (const struct tagMILCMD_MANIPULATION_SETSOURCEMODIFIERS *)a3);
       v6 = IsCursorEnabled;
@@ -5406,12 +5404,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6464;
       goto LABEL_637;
     case 248:
-      if ( a4 != 144 || (v592 = (CManipulation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x67u)) == 0LL )
+      if ( a4 != 144 || (v591 = (CManipulation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x67u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x62F67969u, 0LL);
       }
       IsCursorEnabled = CManipulation::ProcessUpdateEdgyExperienceSource(
-                          v592,
+                          v591,
                           a6,
                           (const struct tagMILCMD_MANIPULATION_UPDATEEDGYEXPERIENCESOURCE *)a3);
       v6 = IsCursorEnabled;
@@ -5491,12 +5489,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6628;
       goto LABEL_637;
     case 254:
-      if ( a4 != 32 || (v593 = (__int64 *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Au)) == 0LL )
+      if ( a4 != 32 || (v592 = (__int64 *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Au)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD67C8835, 0LL);
       }
       IsCursorEnabled = TValueResource<D2D_MATRIX_3X2_F,tagMILCMD_MATRIXRESOURCE,106>::ProcessUpdate(
-                          v593,
+                          v592,
                           (__int64)a6,
                           (__int64)a3);
       v6 = IsCursorEnabled;
@@ -5507,12 +5505,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6651;
       goto LABEL_637;
     case 255:
-      if ( a4 != 16 || (v594 = (CNaturalAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0LL )
+      if ( a4 != 16 || (v593 = (CNaturalAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xB47945A6, 0LL);
       }
       IsCursorEnabled = CNaturalAnimation::ProcessSetBounceParameters(
-                          v594,
+                          v593,
                           a6,
                           (const struct tagMILCMD_NATURALANIMATION_SETBOUNCEPARAMETERS *)a3);
       v6 = IsCursorEnabled;
@@ -5523,12 +5521,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6674;
       goto LABEL_637;
     case 256:
-      if ( a4 != 40 || (v595 = (CNaturalAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0LL )
+      if ( a4 != 40 || (v594 = (CNaturalAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD41B5066, 0LL);
       }
       IsCursorEnabled = CNaturalAnimation::ProcessSetCommonParameters(
-                          v595,
+                          v594,
                           a6,
                           (const struct tagMILCMD_NATURALANIMATION_SETCOMMONPARAMETERS *)a3);
       v6 = IsCursorEnabled;
@@ -5539,28 +5537,28 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 6697;
       goto LABEL_637;
     case 257:
-      if ( a4 != 20 || (v596 = CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0 )
+      if ( a4 != 20 || (v595 = CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0 )
       {
         CComposition::FailFastOnMalformedPacket(0xFD586199, 0LL);
       }
-      v597 = a3[3];
-      v598 = a3[4];
-      *(_DWORD *)(v596 + 344) = a3[2];
-      *(_DWORD *)(v596 + 348) = v597;
-      *(_DWORD *)(v596 + 352) = v598;
-      *(_BYTE *)(v596 + 572) |= 0x20u;
+      v596 = a3[3];
+      v597 = a3[4];
+      *(_DWORD *)(v595 + 344) = a3[2];
+      *(_DWORD *)(v595 + 348) = v596;
+      *(_DWORD *)(v595 + 352) = v597;
+      *(_BYTE *)(v595 + 572) |= 0x20u;
       return v6;
     case 258:
-      if ( a4 != 20 || (v599 = CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0 )
+      if ( a4 != 20 || (v598 = CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0 )
       {
         CComposition::FailFastOnMalformedPacket(0x49DADCEDu, 0LL);
       }
-      v600 = a3[3];
-      v601 = a3[4];
-      *(_DWORD *)(v599 + 320) = a3[2];
-      *(_DWORD *)(v599 + 324) = v600;
-      *(_DWORD *)(v599 + 328) = v601;
-      *(_BYTE *)(v599 + 572) |= 0x10u;
+      v599 = a3[3];
+      v600 = a3[4];
+      *(_DWORD *)(v598 + 320) = a3[2];
+      *(_DWORD *)(v598 + 324) = v599;
+      *(_DWORD *)(v598 + 328) = v600;
+      *(_BYTE *)(v598 + 572) |= 0x10u;
       return v6;
     case 259:
       if ( a4 != 20 || (v351 = (_DWORD *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0LL )
@@ -5574,12 +5572,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       v351[91] = v353;
       return v6;
     case 260:
-      if ( a4 != 16 || (v602 = (CNaturalAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0LL )
+      if ( a4 != 16 || (v601 = (CNaturalAnimation *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x32A1A2CCu, 0LL);
       }
       IsCursorEnabled = CNaturalAnimation::ProcessSetSpringParameters(
-                          v602,
+                          v601,
                           a6,
                           (const struct tagMILCMD_NATURALANIMATION_SETSPRINGPARAMETERS *)a3);
       v6 = IsCursorEnabled;
@@ -5857,12 +5855,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 7146;
       goto LABEL_637;
     case 287:
-      if ( a4 != 16 || (v603 = (__int64 *)CResourceTable::GetResource((__int64)a6, a3[1], 0x72u)) == 0LL )
+      if ( a4 != 16 || (v602 = (__int64 *)CResourceTable::GetResource((__int64)a6, a3[1], 0x72u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x4F98ACC9u, 0LL);
       }
       IsCursorEnabled = TValueResource<D2D_POINT_2F,tagMILCMD_POINTRESOURCE,114>::ProcessUpdate(
-                          v603,
+                          v602,
                           (__int64)a6,
                           (__int64)a3);
       v6 = IsCursorEnabled;
@@ -5873,11 +5871,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 7169;
       goto LABEL_637;
     case 288:
-      if ( a4 != 24 || (v604 = (CPrimitiveColor *)CResourceTable::GetResource((__int64)a6, a3[1], 0x73u)) == 0LL )
+      if ( a4 != 24 || (v603 = (CPrimitiveColor *)CResourceTable::GetResource((__int64)a6, a3[1], 0x73u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x986C6172, 0LL);
       }
-      IsCursorEnabled = CPrimitiveColor::ProcessSetValue(v604, a6, (const struct tagMILCMD_PRIMITIVECOLOR_SETVALUE *)a3);
+      IsCursorEnabled = CPrimitiveColor::ProcessSetValue(v603, a6, (const struct tagMILCMD_PRIMITIVECOLOR_SETVALUE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -5886,12 +5884,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 7192;
       goto LABEL_637;
     case 289:
-      if ( a4 < 0xC || (v605 = (CPrimitiveGroup *)CResourceTable::GetResource((__int64)a6, a3[1], 0x74u)) == 0LL )
+      if ( a4 < 0xC || (v604 = (CPrimitiveGroup *)CResourceTable::GetResource((__int64)a6, a3[1], 0x74u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD1A5C647, 0LL);
       }
       IsCursorEnabled = CPrimitiveGroup::ProcessAddColorResources(
-                          v605,
+                          v604,
                           a6,
                           (const struct tagMILCMD_PRIMITIVEGROUP_ADDCOLORRESOURCES *)a3,
                           a3 + 3,
@@ -5940,12 +5938,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 7280;
       goto LABEL_637;
     case 292:
-      if ( a4 != 8 || (v606 = (CPrimitiveGroup *)CResourceTable::GetResource((__int64)a6, a3[1], 0x74u)) == 0LL )
+      if ( a4 != 8 || (v605 = (CPrimitiveGroup *)CResourceTable::GetResource((__int64)a6, a3[1], 0x74u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x2F1F7CFFu, 0LL);
       }
       IsCursorEnabled = CPrimitiveGroup::ProcessClearColorResources(
-                          v606,
+                          v605,
                           a6,
                           (const struct tagMILCMD_PRIMITIVEGROUP_CLEARCOLORRESOURCES *)a3);
       v6 = IsCursorEnabled;
@@ -6008,12 +6006,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 296:
       if ( a4 != 12
         || (v354 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v354, 0xB4u)
-        || (v607 = (CProjectedShadowCaster *)CResourceTable::GetResource((__int64)a6, a3[1], 0x76u)) == 0LL )
+        || (v606 = (CProjectedShadowCaster *)CResourceTable::GetResource((__int64)a6, a3[1], 0x76u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x8CD4734B, 0LL);
       }
       IsCursorEnabled = CProjectedShadowCaster::ProcessSetAncestorClipVisual(
-                          v607,
+                          v606,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWCASTER_SETANCESTORCLIPVISUAL *)a3);
       v6 = IsCursorEnabled;
@@ -6026,12 +6024,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 297:
       if ( a4 != 12
         || (v355 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v355, a4 + 10)
-        || (v608 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x76u)) == 0LL )
+        || (v607 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x76u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xCFF4C804, 0LL);
       }
       IsCursorEnabled = CProjectedShadowCaster::ProcessSetBrush(
-                          v608,
+                          v607,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWCASTER_SETBRUSH *)a3);
       v6 = IsCursorEnabled;
@@ -6044,12 +6042,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 298:
       if ( a4 != 12
         || (v356 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v356, 0xB4u)
-        || (v609 = (CVisual **)CResourceTable::GetResource((__int64)a6, a3[1], 0x76u)) == 0LL )
+        || (v608 = (CVisual **)CResourceTable::GetResource((__int64)a6, a3[1], 0x76u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x9609EBE2, 0LL);
       }
       IsCursorEnabled = CProjectedShadowCaster::ProcessSetCastingVisual(
-                          v609,
+                          v608,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWCASTER_SETCASTINGVISUAL *)a3);
       v6 = IsCursorEnabled;
@@ -6062,12 +6060,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 299:
       if ( a4 != 12
         || (v357 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v357, a4 + 5)
-        || (v610 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x76u)) == 0LL )
+        || (v609 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x76u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x4202DFD7u, 0LL);
       }
       IsCursorEnabled = CProjectedShadowCaster::ProcessSetMask(
-                          v610,
+                          v609,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWCASTER_SETMASK *)a3);
       v6 = IsCursorEnabled;
@@ -6079,12 +6077,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 300:
       if ( a4 != 12
-        || (v611 = (CProjectedShadowReceiver *)CResourceTable::GetResource((__int64)a6, a3[1], 0x77u)) == 0LL )
+        || (v610 = (CProjectedShadowReceiver *)CResourceTable::GetResource((__int64)a6, a3[1], 0x77u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x4FE7A5EEu, 0LL);
       }
       IsCursorEnabled = CProjectedShadowReceiver::ProcessSetDrawOrder(
-                          v611,
+                          v610,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWRECEIVER_SETDRAWORDER *)a3);
       v6 = IsCursorEnabled;
@@ -6097,12 +6095,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 301:
       if ( a4 != 12
         || (v358 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v358, a4 + 5)
-        || (v612 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x77u)) == 0LL )
+        || (v611 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x77u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xFC13B358, 0LL);
       }
       IsCursorEnabled = CProjectedShadowReceiver::ProcessSetMask(
-                          v612,
+                          v611,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWRECEIVER_SETMASK *)a3);
       v6 = IsCursorEnabled;
@@ -6115,12 +6113,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 302:
       if ( a4 != 12
         || (v359 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v359, 0xB4u)
-        || (v613 = (CEffectIntermediateProducer **)CResourceTable::GetResource((__int64)a6, a3[1], 0x77u)) == 0LL )
+        || (v612 = (CEffectIntermediateProducer **)CResourceTable::GetResource((__int64)a6, a3[1], 0x77u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x531BE2FEu, 0LL);
       }
       IsCursorEnabled = CProjectedShadowReceiver::ProcessSetReceivingVisual(
-                          v613,
+                          v612,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWRECEIVER_SETRECEIVINGVISUAL *)a3);
       v6 = IsCursorEnabled;
@@ -6131,12 +6129,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 7614;
       goto LABEL_637;
     case 303:
-      if ( a4 < 0xC || (v614 = (CProjectedShadowScene *)CResourceTable::GetResource((__int64)a6, a3[1], 0x78u)) == 0LL )
+      if ( a4 < 0xC || (v613 = (CProjectedShadowScene *)CResourceTable::GetResource((__int64)a6, a3[1], 0x78u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x8FF5CB94, 0LL);
       }
       IsCursorEnabled = CProjectedShadowScene::ProcessAddCasters(
-                          v614,
+                          v613,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWSCENE_ADDCASTERS *)a3,
                           a3 + 3,
@@ -6149,12 +6147,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 7640;
       goto LABEL_637;
     case 304:
-      if ( a4 < 0xC || (v615 = (CProjectedShadowScene *)CResourceTable::GetResource((__int64)a6, a3[1], 0x78u)) == 0LL )
+      if ( a4 < 0xC || (v614 = (CProjectedShadowScene *)CResourceTable::GetResource((__int64)a6, a3[1], 0x78u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x4EDB4272u, 0LL);
       }
       IsCursorEnabled = CProjectedShadowScene::ProcessAddReceivers(
-                          v615,
+                          v614,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWSCENE_ADDRECEIVERS *)a3,
                           a3 + 3,
@@ -6190,12 +6188,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 308:
       if ( a4 != 12
         || (v363 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v363, a4 + 23)
-        || (v616 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x78u)) == 0LL )
+        || (v615 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x78u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x46C06EDDu, 0LL);
       }
       IsCursorEnabled = CProjectedShadowScene::ProcessSetLightSource(
-                          v616,
+                          v615,
                           a6,
                           (const struct tagMILCMD_PROJECTEDSHADOWSCENE_SETLIGHTSOURCE *)a3);
       v6 = IsCursorEnabled;
@@ -6302,12 +6300,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 318:
       if ( a4 != 12
         || (v370 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v370, 0xB2u)
-        || (v617 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Bu)) == 0LL )
+        || (v616 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x682888AAu, 0LL);
       }
       IsCursorEnabled = CProxyGeometry::ProcessSetViewBox(
-                          v617,
+                          v616,
                           a6,
                           (const struct tagMILCMD_PROXYGEOMETRY_SETVIEWBOX *)a3);
       v6 = IsCursorEnabled;
@@ -6318,12 +6316,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8030;
       goto LABEL_637;
     case 319:
-      if ( a4 != 16 || (v618 = (CRadialGradientBrush *)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Cu)) == 0LL )
+      if ( a4 != 16 || (v617 = (CRadialGradientBrush *)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Cu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x38692421u, 0LL);
       }
       IsCursorEnabled = CRadialGradientBrush::ProcessSetEllipseCenter(
-                          v618,
+                          v617,
                           a6,
                           (const struct tagMILCMD_RADIALGRADIENTBRUSH_SETELLIPSECENTER *)a3);
       v6 = IsCursorEnabled;
@@ -6334,12 +6332,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8053;
       goto LABEL_637;
     case 320:
-      if ( a4 != 16 || (v619 = (CRadialGradientBrush *)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Cu)) == 0LL )
+      if ( a4 != 16 || (v618 = (CRadialGradientBrush *)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Cu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x43E5A15Fu, 0LL);
       }
       IsCursorEnabled = CRadialGradientBrush::ProcessSetEllipseRadius(
-                          v619,
+                          v618,
                           a6,
                           (const struct tagMILCMD_RADIALGRADIENTBRUSH_SETELLIPSERADIUS *)a3);
       v6 = IsCursorEnabled;
@@ -6350,12 +6348,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8076;
       goto LABEL_637;
     case 321:
-      if ( a4 != 16 || (v620 = (CRadialGradientBrush *)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Cu)) == 0LL )
+      if ( a4 != 16 || (v619 = (CRadialGradientBrush *)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Cu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x73194F89u, 0LL);
       }
       IsCursorEnabled = CRadialGradientBrush::ProcessSetOriginOffset(
-                          v620,
+                          v619,
                           a6,
                           (const struct tagMILCMD_RADIALGRADIENTBRUSH_SETORIGINOFFSET *)a3);
       v6 = IsCursorEnabled;
@@ -6496,12 +6494,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 330:
       if ( a4 != 12
         || (v371 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v371, 0xB4u)
-        || (v621 = (CRedirectVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Fu)) == 0LL )
+        || (v620 = (CRedirectVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x7Fu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x60BB10F1u, 0LL);
       }
       IsCursorEnabled = CRedirectVisual::ProcessSetRedirectedVisual(
-                          v621,
+                          v620,
                           a6,
                           (const struct tagMILCMD_REDIRECTVISUAL_SETREDIRECTEDVISUAL *)a3);
       v6 = IsCursorEnabled;
@@ -6520,12 +6518,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       CRenderTarget::AddToRenderTargetManager(v372);
       return v6;
     case 332:
-      if ( a4 != 8 || (v622 = (CRemoteAppRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x81u)) == 0LL )
+      if ( a4 != 8 || (v621 = (CRemoteAppRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x81u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xBA21FB63, 0LL);
       }
       IsCursorEnabled = CRemoteAppRenderTarget::ProcessDestroyWindow(
-                          v622,
+                          v621,
                           a6,
                           (const struct tagMILCMD_REMOTEAPPRENDERTARGET_DESTROYWINDOW *)a3);
       v6 = IsCursorEnabled;
@@ -6536,12 +6534,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8365;
       goto LABEL_637;
     case 333:
-      if ( a4 != 12 || (v623 = (CRemoteAppRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x81u)) == 0LL )
+      if ( a4 != 12 || (v622 = (CRemoteAppRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x81u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD0566454, 0LL);
       }
       IsCursorEnabled = CRemoteAppRenderTarget::ProcessSetAlphaMode(
-                          v623,
+                          v622,
                           a6,
                           (const struct tagMILCMD_REMOTEAPPRENDERTARGET_SETALPHAMODE *)a3);
       v6 = IsCursorEnabled;
@@ -6560,12 +6558,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       CRemoteAppRenderTarget::ForceFullDirty((CRemoteAppRenderTarget *)(v373 + 96));
       return v6;
     case 335:
-      if ( a4 != 16 || (v624 = (CRemoteAppRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x81u)) == 0LL )
+      if ( a4 != 16 || (v623 = (CRemoteAppRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x81u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xF408C2BA, 0LL);
       }
       IsCursorEnabled = CRemoteAppRenderTarget::ProcessSetContentOffset(
-                          v624,
+                          v623,
                           a6,
                           (const struct tagMILCMD_REMOTEAPPRENDERTARGET_SETCONTENTOFFSET *)a3);
       v6 = IsCursorEnabled;
@@ -6583,12 +6581,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       CRemoteAppRenderTarget::SetSize(v374, (const struct D2D_SIZE_U *)a3 + 1);
       return v6;
     case 337:
-      if ( a4 != 12 || (v625 = (CRemoteAppRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x81u)) == 0LL )
+      if ( a4 != 12 || (v624 = (CRemoteAppRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x81u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x5572AE1Bu, 0LL);
       }
       IsCursorEnabled = CRemoteAppRenderTarget::ProcessSetVailDpi(
-                          v625,
+                          v624,
                           a6,
                           (const struct tagMILCMD_REMOTEAPPRENDERTARGET_SETVAILDPI *)a3);
       v6 = IsCursorEnabled;
@@ -6608,12 +6606,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 339:
       if ( a4 != 12
         || (v376 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v376, a4 + 40)
-        || (v626 = (CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x82u)) == 0LL )
+        || (v625 = (CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x82u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xCD4F356D, 0LL);
       }
       IsCursorEnabled = CRemoteRenderTarget::ProcessSetDesktopTree(
-                          v626,
+                          v625,
                           a6,
                           (const struct tagMILCMD_REMOTERENDERTARGET_SETDESKTOPTREE *)a3);
       v6 = IsCursorEnabled;
@@ -6624,12 +6622,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8539;
       goto LABEL_637;
     case 340:
-      if ( a4 != 32 || (v627 = (CRemoteRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x82u)) == 0LL )
+      if ( a4 != 32 || (v626 = (CRemoteRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0x82u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x99F3EA73, 0LL);
       }
       IsCursorEnabled = CRemoteRenderTarget::ProcessUpdateTransform(
-                          v627,
+                          v626,
                           a6,
                           (const struct tagMILCMD_REMOTERENDERTARGET_UPDATETRANSFORM *)a3);
       v6 = IsCursorEnabled;
@@ -6660,12 +6658,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 342:
       if ( a4 != 12
         || (v377 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v377, 0xB4u)
-        || (v628 = CResourceTable::GetResource((__int64)a6, a3[1], 0x84u)) == 0 )
+        || (v627 = CResourceTable::GetResource((__int64)a6, a3[1], 0x84u)) == 0 )
       {
         CComposition::FailFastOnMalformedPacket(0x795DEF35u, 0LL);
       }
-      IsCursorEnabled = (*(__int64 (__fastcall **)(__int64, struct CResourceTable *, _DWORD *))(*(_QWORD *)v628 + 192LL))(
-                          v628,
+      IsCursorEnabled = (*(__int64 (__fastcall **)(__int64, struct CResourceTable *, _DWORD *))(*(_QWORD *)v627 + 192LL))(
+                          v627,
                           a6,
                           a3);
       v6 = IsCursorEnabled;
@@ -6676,12 +6674,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8624;
       goto LABEL_637;
     case 343:
-      if ( a4 != 8 || (v629 = CResourceTable::GetResource((__int64)a6, a3[1], 0x84u)) == 0 )
+      if ( a4 != 8 || (v628 = CResourceTable::GetResource((__int64)a6, a3[1], 0x84u)) == 0 )
       {
         CComposition::FailFastOnMalformedPacket(0x1561CCBEu, 0LL);
       }
-      IsCursorEnabled = (*(__int64 (__fastcall **)(__int64, struct CResourceTable *, _DWORD *))(*(_QWORD *)v629 + 200LL))(
-                          v629,
+      IsCursorEnabled = (*(__int64 (__fastcall **)(__int64, struct CResourceTable *, _DWORD *))(*(_QWORD *)v628 + 200LL))(
+                          v628,
                           a6,
                           a3);
       v6 = IsCursorEnabled;
@@ -6692,12 +6690,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8647;
       goto LABEL_637;
     case 344:
-      if ( a4 != 16 || (v630 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x85u)) == 0LL )
+      if ( a4 != 16 || (v629 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x85u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x75A56231u, 0LL);
       }
       IsCursorEnabled = CResource::ProcessSetFloatProperty(
-                          v630,
+                          v629,
                           a6,
                           (const struct tagMILCMD_RESOURCE_SETFLOATPROPERTY *)a3);
       v6 = IsCursorEnabled;
@@ -6708,12 +6706,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8670;
       goto LABEL_637;
     case 345:
-      if ( a4 != 24 || (v631 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x85u)) == 0LL )
+      if ( a4 != 24 || (v630 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x85u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x7DD4F5Fu, 0LL);
       }
       IsCursorEnabled = CResource::ProcessSetHandleProperty(
-                          v631,
+                          v630,
                           a6,
                           (const struct tagMILCMD_RESOURCE_SETHANDLEPROPERTY *)a3);
       v6 = IsCursorEnabled;
@@ -6724,12 +6722,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8693;
       goto LABEL_637;
     case 346:
-      if ( a4 != 24 || (v632 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x85u)) == 0LL )
+      if ( a4 != 24 || (v631 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x85u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xEE8B2493, 0LL);
       }
       IsCursorEnabled = CResource::ProcessSetIntegerProperty(
-                          v632,
+                          v631,
                           a6,
                           (const struct tagMILCMD_RESOURCE_SETINTEGERPROPERTY *)a3);
       v6 = IsCursorEnabled;
@@ -6742,12 +6740,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 347:
       if ( a4 != 16
         || (v378 = a3[3]) != 0 && !CResourceTable::GetResourceWithoutType(a6, v378)
-        || (v633 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x85u)) == 0LL )
+        || (v632 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x85u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xE3A096B1, 0LL);
       }
       IsCursorEnabled = CResource::ProcessSetReferenceProperty(
-                          v633,
+                          v632,
                           a6,
                           (const struct tagMILCMD_RESOURCE_SETREFERENCEPROPERTY *)a3);
       v6 = IsCursorEnabled;
@@ -6758,11 +6756,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 8751;
       goto LABEL_637;
     case 348:
-      if ( a4 != 12 || (v634 = (CComposition **)CResourceTable::GetResource((__int64)a6, a3[1], 0x89u)) == 0LL )
+      if ( a4 != 12 || (v633 = (CComposition **)CResourceTable::GetResource((__int64)a6, a3[1], 0x89u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x5D0EFA6Du, 0LL);
       }
-      IsCursorEnabled = CScalar::ProcessSetValue(v634, a6, (const struct tagMILCMD_SCALAR_SETVALUE *)a3);
+      IsCursorEnabled = CScalar::ProcessSetValue(v633, a6, (const struct tagMILCMD_SCALAR_SETVALUE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -6773,12 +6771,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 349:
       if ( a4 != 12
         || (v379 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v379, 0x8Du)
-        || (v635 = (CSceneMeshRendererComponent *)CResourceTable::GetResource((__int64)a6, a3[1], 0x90u)) == 0LL )
+        || (v634 = (CSceneMeshRendererComponent *)CResourceTable::GetResource((__int64)a6, a3[1], 0x90u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x7993D743u, 0LL);
       }
       IsCursorEnabled = CSceneMeshRendererComponent::ProcessSetMaterial(
-                          v635,
+                          v634,
                           a6,
                           (const struct tagMILCMD_SCENEMESHRENDERERCOMPONENT_SETMATERIAL *)a3);
       v6 = IsCursorEnabled;
@@ -6791,12 +6789,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 350:
       if ( a4 != 12
         || (v380 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v380, 0x8Fu)
-        || (v636 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x90u)) == 0LL )
+        || (v635 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x90u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x4EFBE5F1u, 0LL);
       }
       IsCursorEnabled = CSceneMeshRendererComponent::ProcessSetMesh(
-                          v636,
+                          v635,
                           a6,
                           (const struct tagMILCMD_SCENEMESHRENDERERCOMPONENT_SETMESH *)a3);
       v6 = IsCursorEnabled;
@@ -6808,12 +6806,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 351:
       if ( a4 < 0x10
-        || (v637 = (CSceneMeshRendererComponent *)CResourceTable::GetResource((__int64)a6, a3[1], 0x90u)) == 0LL )
+        || (v636 = (CSceneMeshRendererComponent *)CResourceTable::GetResource((__int64)a6, a3[1], 0x90u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x97664500, 0LL);
       }
       IsCursorEnabled = CSceneMeshRendererComponent::ProcessSetUVMappings(
-                          v637,
+                          v636,
                           a6,
                           (const struct tagMILCMD_SCENEMESHRENDERERCOMPONENT_SETUVMAPPINGS *)a3,
                           (__int64)(a3 + 4),
@@ -6835,12 +6833,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 353:
       if ( a4 != 28
         || (v382 = a3[2]) != 0 && !CResourceTable::GetResourceWithoutType(a6, v382)
-        || (v638 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x97u)) == 0LL )
+        || (v637 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x97u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x436835F8u, 0LL);
       }
       IsCursorEnabled = CSceneSurfaceMaterialInput::ProcessSetSurface(
-                          v638,
+                          v637,
                           a6,
                           (const struct tagMILCMD_SCENESURFACEMATERIALINPUT_SETSURFACE *)a3);
       v6 = IsCursorEnabled;
@@ -6885,11 +6883,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 357:
       if ( a4 != 12
         || (v385 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v385, 0xB2u)
-        || (v639 = (CShapeVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Au)) == 0LL )
+        || (v638 = (CShapeVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Au)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x345E70CFu, 0LL);
       }
-      IsCursorEnabled = CShapeVisual::ProcessSetViewBox(v639, a6, (const struct tagMILCMD_SHAPEVISUAL_SETVIEWBOX *)a3);
+      IsCursorEnabled = CShapeVisual::ProcessSetViewBox(v638, a6, (const struct tagMILCMD_SHAPEVISUAL_SETVIEWBOX *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -6898,12 +6896,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9038;
       goto LABEL_637;
     case 358:
-      if ( a4 < 0x10 || (v640 = (CSharedSectionBase *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Cu)) == 0LL )
+      if ( a4 < 0x10 || (v639 = (CSharedSectionBase *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Cu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xDF37F546, 0LL);
       }
       IsCursorEnabled = CSharedSectionBase::ProcessSetData(
-                          v640,
+                          v639,
                           a6,
                           (const struct tagMILCMD_SHAREDSECTIONBASE_SETDATA *)a3,
                           a3 + 4);
@@ -6917,12 +6915,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 359:
       if ( a4 != 20
         || (v386 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v386, 0x9Bu)
-        || (v641 = (CSharedSectionWrapper *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Du)) == 0LL )
+        || (v640 = (CSharedSectionWrapper *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Du)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD71E060C, 0LL);
       }
       IsCursorEnabled = CSharedSectionWrapper::ProcessSetSharedSection(
-                          v641,
+                          v640,
                           a6,
                           (const struct tagMILCMD_SHAREDSECTIONWRAPPER_SETSHAREDSECTION *)a3);
       v6 = IsCursorEnabled;
@@ -6949,12 +6947,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9123;
       goto LABEL_637;
     case 361:
-      if ( a4 != 72 || (v642 = (CSnapshot *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA0u)) == 0LL )
+      if ( a4 != 72 || (v641 = (CSnapshot *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA0u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xF70E2812, 0LL);
       }
       IsCursorEnabled = CSnapshot::ProcessSetTransformMatrix(
-                          v642,
+                          v641,
                           a6,
                           (const struct tagMILCMD_SNAPSHOT_SETTRANSFORMMATRIX *)a3);
       v6 = IsCursorEnabled;
@@ -6967,11 +6965,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 362:
       if ( a4 != 24
         || (v387 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v387, 0xB4u)
-        || (v643 = (CSnapshot *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA0u)) == 0LL )
+        || (v642 = (CSnapshot *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA0u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x59E387DEu, 0LL);
       }
-      IsCursorEnabled = CSnapshot::ProcessUpdate(v643, a6, (const struct tagMILCMD_SNAPSHOT *)a3);
+      IsCursorEnabled = CSnapshot::ProcessUpdate(v642, a6, (const struct tagMILCMD_SNAPSHOT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7016,12 +7014,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9254;
       goto LABEL_637;
     case 365:
-      if ( a4 != 12 || (v644 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
+      if ( a4 != 12 || (v643 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x20B534EDu, 0LL);
       }
       IsCursorEnabled = CSpriteVectorShape::ProcessSetNonScalingStroke(
-                          v644,
+                          v643,
                           a6,
                           (const struct tagMILCMD_SPRITEVECTORSHAPE_SETNONSCALINGSTROKE *)a3);
       v6 = IsCursorEnabled;
@@ -7034,12 +7032,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 366:
       if ( a4 != 12
         || (v388 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v388, a4 + 5)
-        || (v645 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
+        || (v644 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xA7232C9F, 0LL);
       }
       IsCursorEnabled = CSpriteVectorShape::ProcessSetStrokeBrush(
-                          v645,
+                          v644,
                           a6,
                           (const struct tagMILCMD_SPRITEVECTORSHAPE_SETSTROKEBRUSH *)a3);
       v6 = IsCursorEnabled;
@@ -7050,12 +7048,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9313;
       goto LABEL_637;
     case 367:
-      if ( a4 < 0x10 || (v646 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
+      if ( a4 < 0x10 || (v645 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x87695242, 0LL);
       }
       IsCursorEnabled = CSpriteVectorShape::ProcessSetStrokeDashArray(
-                          v646,
+                          v645,
                           a6,
                           (const struct tagMILCMD_SPRITEVECTORSHAPE_SETSTROKEDASHARRAY *)a3,
                           (__int64)(a3 + 4),
@@ -7068,12 +7066,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9339;
       goto LABEL_637;
     case 368:
-      if ( a4 != 12 || (v647 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
+      if ( a4 != 12 || (v646 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x94FBA9FF, 0LL);
       }
       IsCursorEnabled = CSpriteVectorShape::ProcessSetStrokeDashOffset(
-                          v647,
+                          v646,
                           a6,
                           (const struct tagMILCMD_SPRITEVECTORSHAPE_SETSTROKEDASHOFFSET *)a3);
       v6 = IsCursorEnabled;
@@ -7116,12 +7114,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9408;
       goto LABEL_637;
     case 371:
-      if ( a4 != 12 || (v648 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
+      if ( a4 != 12 || (v647 = (CSpriteVectorShape *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA3u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x8D79CBE1, 0LL);
       }
       IsCursorEnabled = CSpriteVectorShape::ProcessSetStrokeThickness(
-                          v648,
+                          v647,
                           a6,
                           (const struct tagMILCMD_SPRITEVECTORSHAPE_SETSTROKETHICKNESS *)a3);
       v6 = IsCursorEnabled;
@@ -7149,11 +7147,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 373:
       if ( a4 != 12
         || (v389 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v389, a4 + 41)
-        || (v649 = (CSpriteVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA4u)) == 0LL )
+        || (v648 = (CSpriteVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x878921D4, 0LL);
       }
-      IsCursorEnabled = CSpriteVisual::ProcessSetShadow(v649, a6, (const struct tagMILCMD_SPRITEVISUAL_SETSHADOW *)a3);
+      IsCursorEnabled = CSpriteVisual::ProcessSetShadow(v648, a6, (const struct tagMILCMD_SPRITEVISUAL_SETSHADOW *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7223,12 +7221,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9595;
       goto LABEL_637;
     case 378:
-      if ( a4 != 12 || (v650 = (CSurfaceBrush *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA7u)) == 0LL )
+      if ( a4 != 12 || (v649 = (CSurfaceBrush *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA7u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xA910D7F9, 0LL);
       }
       IsCursorEnabled = CSurfaceBrush::ProcessSetSuperDownSample(
-                          v650,
+                          v649,
                           a6,
                           (const struct tagMILCMD_SURFACEBRUSH_SETSUPERDOWNSAMPLE *)a3);
       v6 = IsCursorEnabled;
@@ -7288,12 +7286,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9712;
       goto LABEL_637;
     case 382:
-      if ( a4 < 0x10 || (v651 = (CTableTransferEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA9u)) == 0LL )
+      if ( a4 < 0x10 || (v650 = (CTableTransferEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA9u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x98446604, 0LL);
       }
       IsCursorEnabled = CTableTransferEffect::ProcessUpdateTable(
-                          v651,
+                          v650,
                           a6,
                           (const struct tagMILCMD_TABLETRANSFEREFFECT_UPDATETABLE *)a3,
                           a3 + 4,
@@ -7324,12 +7322,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9774;
       goto LABEL_637;
     case 384:
-      if ( a4 != 12 || (v652 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
+      if ( a4 != 12 || (v651 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD095F347, 0LL);
       }
       IsCursorEnabled = CViewBox::ProcessSetHorizontalAlignment(
-                          v652,
+                          v651,
                           a6,
                           (const struct tagMILCMD_VIEWBOX_SETHORIZONTALALIGNMENT *)a3);
       v6 = IsCursorEnabled;
@@ -7340,11 +7338,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9797;
       goto LABEL_637;
     case 385:
-      if ( a4 != 16 || (v653 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
+      if ( a4 != 16 || (v652 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xF14DDE53, 0LL);
       }
-      IsCursorEnabled = CViewBox::ProcessSetOffset(v653, a6, (const struct tagMILCMD_VIEWBOX_SETOFFSET *)a3);
+      IsCursorEnabled = CViewBox::ProcessSetOffset(v652, a6, (const struct tagMILCMD_VIEWBOX_SETOFFSET *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7353,11 +7351,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9820;
       goto LABEL_637;
     case 386:
-      if ( a4 != 16 || (v654 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
+      if ( a4 != 16 || (v653 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x53933A1Fu, 0LL);
       }
-      IsCursorEnabled = CViewBox::ProcessSetSize(v654, a6, (const struct tagMILCMD_VIEWBOX_SETSIZE *)a3);
+      IsCursorEnabled = CViewBox::ProcessSetSize(v653, a6, (const struct tagMILCMD_VIEWBOX_SETSIZE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7366,11 +7364,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9843;
       goto LABEL_637;
     case 387:
-      if ( a4 != 12 || (v655 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
+      if ( a4 != 12 || (v654 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x75ED6A8Du, 0LL);
       }
-      IsCursorEnabled = CViewBox::ProcessSetStretch(v655, a6, (const struct tagMILCMD_VIEWBOX_SETSTRETCH *)a3);
+      IsCursorEnabled = CViewBox::ProcessSetStretch(v654, a6, (const struct tagMILCMD_VIEWBOX_SETSTRETCH *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7379,12 +7377,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9866;
       goto LABEL_637;
     case 388:
-      if ( a4 != 12 || (v656 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
+      if ( a4 != 12 || (v655 = (CViewBox *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB2u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD36E24D6, 0LL);
       }
       IsCursorEnabled = CViewBox::ProcessSetVerticalAlignment(
-                          v656,
+                          v655,
                           a6,
                           (const struct tagMILCMD_VIEWBOX_SETVERTICALALIGNMENT *)a3);
       v6 = IsCursorEnabled;
@@ -7396,12 +7394,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 389:
       if ( a4 != 56
-        || (v657 = (CVirtualMonitorCaptureRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB3u)) == 0LL )
+        || (v656 = (CVirtualMonitorCaptureRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB3u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x331B9E12u, 0LL);
       }
       IsCursorEnabled = CVirtualMonitorCaptureRenderTarget::ProcessBindData(
-                          v657,
+                          v656,
                           a6,
                           (const struct tagMILCMD_VIRTUALMONITORCAPTURERENDERTARGET_BINDDATA *)a3);
       v6 = IsCursorEnabled;
@@ -7413,12 +7411,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 390:
       if ( a4 != 24
-        || (v658 = (CVirtualMonitorCaptureRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB3u)) == 0LL )
+        || (v657 = (CVirtualMonitorCaptureRenderTarget *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB3u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xEE89FA94, 0LL);
       }
       IsCursorEnabled = CVirtualMonitorCaptureRenderTarget::ProcessBoundsInMonitor(
-                          v658,
+                          v657,
                           a6,
                           (const struct tagMILCMD_VIRTUALMONITORCAPTURERENDERTARGET_BOUNDSINMONITOR *)a3);
       v6 = IsCursorEnabled;
@@ -7429,12 +7427,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9935;
       goto LABEL_637;
     case 391:
-      if ( a4 < 0xC || (v659 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 < 0xC || (v658 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xAE66AE33, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessAppendExcludedSharedLights(
-                          v659,
+                          v658,
                           a6,
                           (const struct tagMILCMD_VISUAL_APPENDEXCLUDEDSHAREDLIGHTS *)a3,
                           (__int64)(a3 + 3),
@@ -7447,12 +7445,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 9961;
       goto LABEL_637;
     case 392:
-      if ( a4 < 0xC || (v660 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 < 0xC || (v659 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x1FA7AC91u, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessAppendSharedLights(
-                          v660,
+                          v659,
                           a6,
                           (const struct tagMILCMD_VISUAL_APPENDSHAREDLIGHTS *)a3,
                           (__int64)(a3 + 3),
@@ -7473,11 +7471,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x8000FFFF, 0x271Au, 0LL);
       return v6;
     case 394:
-      if ( a4 != 12 || (v661 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 != 12 || (v660 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x5F28193Fu, 0LL);
       }
-      IsCursorEnabled = CVisual::ProcessForceLowColor(v661, a6, (const struct tagMILCMD_VISUAL_FORCELOWCOLOR *)a3);
+      IsCursorEnabled = CVisual::ProcessForceLowColor(v660, a6, (const struct tagMILCMD_VISUAL_FORCELOWCOLOR *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7502,11 +7500,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10082;
       goto LABEL_637;
     case 396:
-      if ( a4 != 12 || (v662 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 != 12 || (v661 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x588479E0u, 0LL);
       }
-      IsCursorEnabled = CVisual::ProcessProtectContent(v662, a6, (const struct tagMILCMD_VISUAL_PROTECTCONTENT *)a3);
+      IsCursorEnabled = CVisual::ProcessProtectContent(v661, a6, (const struct tagMILCMD_VISUAL_PROTECTCONTENT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7537,11 +7535,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10164;
       goto LABEL_637;
     case 399:
-      if ( a4 != 12 || (v663 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 != 12 || (v662 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xE63FFC28, 0LL);
       }
-      IsCursorEnabled = CVisual::ProcessResampleMode(v663, a6, (const struct tagMILCMD_VISUAL_RESAMPLEMODE *)a3);
+      IsCursorEnabled = CVisual::ProcessResampleMode(v662, a6, (const struct tagMILCMD_VISUAL_RESAMPLEMODE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7552,12 +7550,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 400:
       if ( a4 != 12
         || (v390 = a3[2]) != 0 && !CResourceTable::GetResourceWithoutType(a6, v390)
-        || (v664 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+        || (v663 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x54CBA498u, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessSetBlurredWallpaperSurface(
-                          v664,
+                          v663,
                           a6,
                           (const struct tagMILCMD_VISUAL_SETBLURREDWALLPAPERSURFACE *)a3);
       v6 = IsCursorEnabled;
@@ -7568,12 +7566,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10222;
       goto LABEL_637;
     case 401:
-      if ( a4 != 24 || (v665 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 != 24 || (v664 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xF5693B20, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessSetBlurredWallpaperSurfaceRect(
-                          v665,
+                          v664,
                           a6,
                           (const struct tagMILCMD_VISUAL_SETBLURREDWALLPAPERSURFACERECT *)a3);
       v6 = IsCursorEnabled;
@@ -7601,12 +7599,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 403:
       if ( a4 != 12
         || (v391 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v391, a4 + 14)
-        || (v666 = (unsigned int **)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+        || (v665 = (unsigned int **)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xCBDFEA72, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessSetColorTransform(
-                          v666,
+                          v665,
                           a6,
                           (const struct tagMILCMD_VISUAL_SETCOLORTRANSFORM *)a3);
       v6 = IsCursorEnabled;
@@ -7633,12 +7631,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 405:
       if ( a4 != 24
-        || (v667 = (CSparseStorage::AllocatedStorage **)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+        || (v666 = (CSparseStorage::AllocatedStorage **)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xEFACE052, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessSetContextOverrides(
-                          v667,
+                          v666,
                           a6,
                           (const struct tagMILCMD_VISUAL_SETCONTEXTOVERRIDES *)a3);
       v6 = IsCursorEnabled;
@@ -7664,12 +7662,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10412;
       goto LABEL_637;
     case 407:
-      if ( a4 < 0xC || (v668 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 < 0xC || (v667 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xF4030DBC, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessSetExcludedSharedLights(
-                          v668,
+                          v667,
                           a6,
                           (const struct tagMILCMD_VISUAL_SETEXCLUDEDSHAREDLIGHTS *)a3,
                           (__int64)(a3 + 3),
@@ -7698,11 +7696,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10461;
       goto LABEL_637;
     case 409:
-      if ( a4 != 32 || (v669 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 != 32 || (v668 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x39938D5Du, 0LL);
       }
-      IsCursorEnabled = CVisual::ProcessSetHeatMapMode(v669, a6, (const struct tagMILCMD_VISUAL_SETHEATMAPMODE *)a3);
+      IsCursorEnabled = CVisual::ProcessSetHeatMapMode(v668, a6, (const struct tagMILCMD_VISUAL_SETHEATMAPMODE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7757,12 +7755,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10589;
       goto LABEL_637;
     case 414:
-      if ( a4 != 12 || (v670 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 != 12 || (v669 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD0C6E5D3, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessSetPassiveUpdateMode(
-                          v670,
+                          v669,
                           a6,
                           (const struct tagMILCMD_VISUAL_SETPASSIVEUPDATEMODE *)a3);
       v6 = IsCursorEnabled;
@@ -7773,12 +7771,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10612;
       goto LABEL_637;
     case 415:
-      if ( a4 != 12 || (v671 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 != 12 || (v670 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD47FE081, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessSetRedrawRegionMode(
-                          v671,
+                          v670,
                           a6,
                           (const struct tagMILCMD_VISUAL_SETREDRAWREGIONMODE *)a3);
       v6 = IsCursorEnabled;
@@ -7817,12 +7815,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10704;
       goto LABEL_637;
     case 419:
-      if ( a4 < 0xC || (v672 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
+      if ( a4 < 0xC || (v671 = (CVisual *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x6BCCE67Du, 0LL);
       }
       IsCursorEnabled = CVisual::ProcessSetSharedLights(
-                          v672,
+                          v671,
                           a6,
                           (const struct tagMILCMD_VISUAL_SETSHAREDLIGHTS *)a3,
                           (__int64)(a3 + 3),
@@ -7929,11 +7927,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10930;
       goto LABEL_637;
     case 427:
-      if ( a4 != 8 || (v673 = (CVisualSurface *)CResourceTable::GetResource((__int64)a6, a3[1], 0xBAu)) == 0LL )
+      if ( a4 != 8 || (v672 = (CVisualSurface *)CResourceTable::GetResource((__int64)a6, a3[1], 0xBAu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xA8A14191, 0LL);
       }
-      IsCursorEnabled = CVisualSurface::ProcessFreeze(v673, a6, (const struct tagMILCMD_VISUALSURFACE_FREEZE *)a3);
+      IsCursorEnabled = CVisualSurface::ProcessFreeze(v672, a6, (const struct tagMILCMD_VISUALSURFACE_FREEZE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -7942,12 +7940,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10953;
       goto LABEL_637;
     case 428:
-      if ( a4 != 16 || (v674 = (CVisualSurface *)CResourceTable::GetResource((__int64)a6, a3[1], 0xBAu)) == 0LL )
+      if ( a4 != 16 || (v673 = (CVisualSurface *)CResourceTable::GetResource((__int64)a6, a3[1], 0xBAu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xA3F30B1C, 0LL);
       }
       IsCursorEnabled = CVisualSurface::ProcessSetRealizationSize(
-                          v674,
+                          v673,
                           a6,
                           (const struct tagMILCMD_VISUALSURFACE_SETREALIZATIONSIZE *)a3);
       v6 = IsCursorEnabled;
@@ -7958,12 +7956,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 10976;
       goto LABEL_637;
     case 429:
-      if ( a4 != 16 || (v675 = (CVisualSurface *)CResourceTable::GetResource((__int64)a6, a3[1], 0xBAu)) == 0LL )
+      if ( a4 != 16 || (v674 = (CVisualSurface *)CResourceTable::GetResource((__int64)a6, a3[1], 0xBAu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x62883847u, 0LL);
       }
       IsCursorEnabled = CVisualSurface::ProcessSetSourceOffset(
-                          v675,
+                          v674,
                           a6,
                           (const struct tagMILCMD_VISUALSURFACE_SETSOURCEOFFSET *)a3);
       v6 = IsCursorEnabled;
@@ -8008,12 +8006,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11058;
       goto LABEL_637;
     case 432:
-      if ( a4 != 12 || (v676 = (CVisualSurface *)CResourceTable::GetResource((__int64)a6, a3[1], 0xBAu)) == 0LL )
+      if ( a4 != 12 || (v675 = (CVisualSurface *)CResourceTable::GetResource((__int64)a6, a3[1], 0xBAu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xEDBEE285, 0LL);
       }
       IsCursorEnabled = CVisualSurface::ProcessSetStretchMode(
-                          v676,
+                          v675,
                           a6,
                           (const struct tagMILCMD_VISUALSURFACE_SETSTRETCHMODE *)a3);
       v6 = IsCursorEnabled;
@@ -8026,12 +8024,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
     case 433:
       if ( a4 != 20
         || (v392 = a3[2]) != 0 && !CResourceTable::GetResource((__int64)a6, v392, a4 + 21)
-        || (v677 = a3[3]) != 0 && !CResourceTable::GetResource((__int64)a6, v677, 0x29u)
-        || (v678 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0xBDu)) == 0LL )
+        || (v676 = a3[3]) != 0 && !CResourceTable::GetResource((__int64)a6, v676, 0x29u)
+        || (v677 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0xBDu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x5076B979u, 0LL);
       }
-      IsCursorEnabled = CYCbCrSurface::ProcessUpdate(v678, a6, (const struct tagMILCMD_YCBCRSURFACE *)a3);
+      IsCursorEnabled = CYCbCrSurface::ProcessUpdate(v677, a6, (const struct tagMILCMD_YCBCRSURFACE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8120,12 +8118,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       CChannelContext::OnRefreshRemoteTreeConnection(a5);
       return v6;
     case 453:
-      if ( a4 != 44 || (v679 = (CAffineTransform2DEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 1u)) == 0LL )
+      if ( a4 != 44 || (v678 = (CAffineTransform2DEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 1u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x155C440Du, 0LL);
       }
       IsCursorEnabled = CAffineTransform2DEffect::ProcessUpdate(
-                          v679,
+                          v678,
                           a6,
                           (const struct tagMILCMD_AFFINETRANSFORM2DEFFECT *)a3);
       v6 = IsCursorEnabled;
@@ -8136,12 +8134,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11154;
       goto LABEL_637;
     case 454:
-      if ( a4 != 28 || (v680 = (CArithmeticCompositeEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 6u)) == 0LL )
+      if ( a4 != 28 || (v679 = (CArithmeticCompositeEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 6u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xEFDBC790, 0LL);
       }
       IsCursorEnabled = CArithmeticCompositeEffect::ProcessUpdate(
-                          v680,
+                          v679,
                           a6,
                           (const struct tagMILCMD_ARITHMETICCOMPOSITEEFFECT *)a3);
       v6 = IsCursorEnabled;
@@ -8152,11 +8150,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11178;
       goto LABEL_637;
     case 455:
-      if ( a4 != 12 || (v681 = (CHueRotationEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0xEu)) == 0LL )
+      if ( a4 != 12 || (v680 = (CHueRotationEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0xEu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD328085B, 0LL);
       }
-      IsCursorEnabled = CHueRotationEffect::ProcessUpdate(v681, a6, (const struct tagMILCMD_HUEROTATIONEFFECT *)a3);
+      IsCursorEnabled = CHueRotationEffect::ProcessUpdate(v680, a6, (const struct tagMILCMD_HUEROTATIONEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8165,11 +8163,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11202;
       goto LABEL_637;
     case 456:
-      if ( a4 != 24 || (v682 = (CBrightnessEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x10u)) == 0LL )
+      if ( a4 != 24 || (v681 = (CBrightnessEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x10u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x5F6CC7EDu, 0LL);
       }
-      IsCursorEnabled = CBrightnessEffect::ProcessUpdate(v682, a6, (const struct tagMILCMD_BRIGHTNESSEFFECT *)a3);
+      IsCursorEnabled = CBrightnessEffect::ProcessUpdate(v681, a6, (const struct tagMILCMD_BRIGHTNESSEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8178,11 +8176,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11226;
       goto LABEL_637;
     case 457:
-      if ( a4 != 96 || (v683 = (CColorMatrixEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x18u)) == 0LL )
+      if ( a4 != 96 || (v682 = (CColorMatrixEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x18u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xCEE0B08A, 0LL);
       }
-      IsCursorEnabled = CColorMatrixEffect::ProcessUpdate(v683, a6, (const struct tagMILCMD_COLORMATRIXEFFECT *)a3);
+      IsCursorEnabled = CColorMatrixEffect::ProcessUpdate(v682, a6, (const struct tagMILCMD_COLORMATRIXEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8191,11 +8189,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11250;
       goto LABEL_637;
     case 458:
-      if ( a4 != 20 || (v684 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x1Bu)) == 0LL )
+      if ( a4 != 20 || (v683 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x1Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x83DB6295, 0LL);
       }
-      IsCursorEnabled = CCombinedGeometry::ProcessUpdate(v684, a6, (const struct tagMILCMD_COMBINEDGEOMETRY *)a3);
+      IsCursorEnabled = CCombinedGeometry::ProcessUpdate(v683, a6, (const struct tagMILCMD_COMBINEDGEOMETRY *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8204,11 +8202,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11274;
       goto LABEL_637;
     case 459:
-      if ( a4 != 12 || (v685 = (CHueRotationEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x1Fu)) == 0LL )
+      if ( a4 != 12 || (v684 = (CHueRotationEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x1Fu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x2EBBBA5Fu, 0LL);
       }
-      IsCursorEnabled = CHueRotationEffect::ProcessUpdate(v685, a6, (const struct tagMILCMD_HUEROTATIONEFFECT *)a3);
+      IsCursorEnabled = CHueRotationEffect::ProcessUpdate(v684, a6, (const struct tagMILCMD_HUEROTATIONEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8217,11 +8215,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11298;
       goto LABEL_637;
     case 460:
-      if ( a4 != 24 || (v686 = (CSharedSection *)CResourceTable::GetResource((__int64)a6, a3[1], 0x2Eu)) == 0LL )
+      if ( a4 != 24 || (v685 = (CSharedSection *)CResourceTable::GetResource((__int64)a6, a3[1], 0x2Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x48A3CC31u, 0LL);
       }
-      IsCursorEnabled = CSharedSection::ProcessUpdate(v686, a6, (const struct tagMILCMD_SHAREDSECTION *)a3);
+      IsCursorEnabled = CSharedSection::ProcessUpdate(v685, a6, (const struct tagMILCMD_SHAREDSECTION *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8230,11 +8228,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11322;
       goto LABEL_637;
     case 461:
-      if ( a4 != 24 || (v687 = (CFloodEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x3Du)) == 0LL )
+      if ( a4 != 24 || (v686 = (CFloodEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x3Du)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x3A75F1D9u, 0LL);
       }
-      IsCursorEnabled = CFloodEffect::ProcessUpdate(v687, a6, (const struct tagMILCMD_FLOODEFFECT *)a3);
+      IsCursorEnabled = CFloodEffect::ProcessUpdate(v686, a6, (const struct tagMILCMD_FLOODEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8243,11 +8241,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11346;
       goto LABEL_637;
     case 462:
-      if ( a4 != 20 || (v688 = (CGaussianBlurEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x3Eu)) == 0LL )
+      if ( a4 != 20 || (v687 = (CGaussianBlurEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x3Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x1C39CC2Fu, 0LL);
       }
-      IsCursorEnabled = CGaussianBlurEffect::ProcessUpdate(v688, a6, (const struct tagMILCMD_GAUSSIANBLUREFFECT *)a3);
+      IsCursorEnabled = CGaussianBlurEffect::ProcessUpdate(v687, a6, (const struct tagMILCMD_GAUSSIANBLUREFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8256,12 +8254,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11370;
       goto LABEL_637;
     case 463:
-      if ( a4 < 0x10 || (v689 = (CGeometryGroup *)CResourceTable::GetResource((__int64)a6, a3[1], 0x44u)) == 0LL )
+      if ( a4 < 0x10 || (v688 = (CGeometryGroup *)CResourceTable::GetResource((__int64)a6, a3[1], 0x44u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xE1C414CC, 0LL);
       }
       IsCursorEnabled = CGeometryGroup::ProcessUpdate(
-                          v689,
+                          v688,
                           a6,
                           (const struct tagMILCMD_GEOMETRYGROUP *)a3,
                           a3 + 4,
@@ -8274,11 +8272,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11397;
       goto LABEL_637;
     case 464:
-      if ( a4 != 12 || (v690 = (CHueRotationEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x51u)) == 0LL )
+      if ( a4 != 12 || (v689 = (CHueRotationEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x51u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x95FFB54C, 0LL);
       }
-      IsCursorEnabled = CHueRotationEffect::ProcessUpdate(v690, a6, (const struct tagMILCMD_HUEROTATIONEFFECT *)a3);
+      IsCursorEnabled = CHueRotationEffect::ProcessUpdate(v689, a6, (const struct tagMILCMD_HUEROTATIONEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8287,12 +8285,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11421;
       goto LABEL_637;
     case 465:
-      if ( a4 != 56 || (v691 = (CLinearTransferEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x63u)) == 0LL )
+      if ( a4 != 56 || (v690 = (CLinearTransferEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x63u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x3700987Eu, 0LL);
       }
       IsCursorEnabled = CLinearTransferEffect::ProcessUpdate(
-                          v691,
+                          v690,
                           a6,
                           (const struct tagMILCMD_LINEARTRANSFEREFFECT *)a3);
       v6 = IsCursorEnabled;
@@ -8303,12 +8301,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11445;
       goto LABEL_637;
     case 466:
-      if ( a4 != 8 || (v692 = (CManipulationTransform *)CResourceTable::GetResource((__int64)a6, a3[1], 0x68u)) == 0LL )
+      if ( a4 != 8 || (v691 = (CManipulationTransform *)CResourceTable::GetResource((__int64)a6, a3[1], 0x68u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x5D151474u, 0LL);
       }
       IsCursorEnabled = CManipulationTransform::ProcessUpdate(
-                          v692,
+                          v691,
                           a6,
                           (const struct tagMILCMD_MANIPULATIONTRANSFORM *)a3);
       v6 = IsCursorEnabled;
@@ -8345,11 +8343,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11517;
       goto LABEL_637;
     case 469:
-      if ( a4 != 12 || (v693 = (CHueRotationEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x88u)) == 0LL )
+      if ( a4 != 12 || (v692 = (CHueRotationEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x88u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x85049439, 0LL);
       }
-      IsCursorEnabled = CHueRotationEffect::ProcessUpdate(v693, a6, (const struct tagMILCMD_HUEROTATIONEFFECT *)a3);
+      IsCursorEnabled = CHueRotationEffect::ProcessUpdate(v692, a6, (const struct tagMILCMD_HUEROTATIONEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8358,11 +8356,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11541;
       goto LABEL_637;
     case 470:
-      if ( a4 != 32 || (v694 = (CShadowEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x99u)) == 0LL )
+      if ( a4 != 32 || (v693 = (CShadowEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0x99u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x32B48A56u, 0LL);
       }
-      IsCursorEnabled = CShadowEffect::ProcessUpdate(v694, a6, (const struct tagMILCMD_SHADOWEFFECT *)a3);
+      IsCursorEnabled = CShadowEffect::ProcessUpdate(v693, a6, (const struct tagMILCMD_SHADOWEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8384,11 +8382,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11589;
       goto LABEL_637;
     case 472:
-      if ( a4 != 24 || (v695 = (CSharedSectionBase *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Cu)) == 0LL )
+      if ( a4 != 24 || (v694 = (CSharedSectionBase *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Cu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xFE489C6C, 0LL);
       }
-      IsCursorEnabled = CSharedSectionBase::ProcessUpdate(v695, a6, (const struct tagMILCMD_SHAREDSECTIONBASE *)a3);
+      IsCursorEnabled = CSharedSectionBase::ProcessUpdate(v694, a6, (const struct tagMILCMD_SHAREDSECTIONBASE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8397,11 +8395,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11613;
       goto LABEL_637;
     case 473:
-      if ( a4 != 16 || (v696 = (CTableTransferEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA9u)) == 0LL )
+      if ( a4 != 16 || (v695 = (CTableTransferEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA9u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x86074F46, 0LL);
       }
-      IsCursorEnabled = CTableTransferEffect::ProcessUpdate(v696, a6, (const struct tagMILCMD_TABLETRANSFEREFFECT *)a3);
+      IsCursorEnabled = CTableTransferEffect::ProcessUpdate(v695, a6, (const struct tagMILCMD_TABLETRANSFEREFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8410,11 +8408,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11637;
       goto LABEL_637;
     case 474:
-      if ( a4 != 48 || (v697 = (CTurbulenceEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB0u)) == 0LL )
+      if ( a4 != 48 || (v696 = (CTurbulenceEffect *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB0u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xC1FC1F76, 0LL);
       }
-      IsCursorEnabled = CTurbulenceEffect::ProcessUpdate(v697, a6, (const struct tagMILCMD_TURBULENCEEFFECT *)a3);
+      IsCursorEnabled = CTurbulenceEffect::ProcessUpdate(v696, a6, (const struct tagMILCMD_TURBULENCEEFFECT *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8423,11 +8421,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11661;
       goto LABEL_637;
     case 475:
-      if ( a4 != 36 || (v698 = (CVisualCapture *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB6u)) == 0LL )
+      if ( a4 != 36 || (v697 = (CVisualCapture *)CResourceTable::GetResource((__int64)a6, a3[1], 0xB6u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xBAE8B40u, 0LL);
       }
-      IsCursorEnabled = CVisualCapture::ProcessUpdate(v698, a6, (const struct tagMILCMD_VISUALCAPTURE *)a3);
+      IsCursorEnabled = CVisualCapture::ProcessUpdate(v697, a6, (const struct tagMILCMD_VISUALCAPTURE *)a3);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8457,19 +8455,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       {
         CComposition::FailFastOnMalformedPacket(0x3906F071u, 0LL);
       }
-      v913 = 0;
+      v912 = 0;
       v268 = a3[2];
-      v931 = 0LL;
+      v930 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
                           v268,
                           0x5Au,
-                          &v913,
-                          &v931,
+                          &v912,
+                          &v930,
                           (__int64)a6,
                           0);
-      v269 = v931;
+      v269 = v930;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -8477,12 +8475,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<CKeyframeAnimation *,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v932,
-        (__int64)v931,
-        v913);
+        v931,
+        (__int64)v930,
+        v912);
       appended = CAnimationControllerGeneratedT<CAnimationController,CPropertyChangeResource>::SetOrAppendKeyframeAnimations(
                    v267,
-                   (__int64)v932,
+                   (__int64)v931,
                    0);
       v6 = appended;
       if ( appended < 0 )
@@ -8496,23 +8494,23 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       }
       return v6;
     case 478:
-      if ( a4 < 0xC || (v699 = CResourceTable::GetResource((__int64)a6, a3[1], 3u)) == 0 )
+      if ( a4 < 0xC || (v698 = CResourceTable::GetResource((__int64)a6, a3[1], 3u)) == 0 )
       {
         CComposition::FailFastOnMalformedPacket(0xBD58FC08, 0LL);
       }
-      v896 = 0;
-      v700 = a3[2];
-      v914 = 0LL;
+      v895 = 0;
+      v699 = a3[2];
+      v913 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v700,
+                          v699,
                           0x5Au,
-                          &v896,
-                          &v914,
+                          &v895,
+                          &v913,
                           (__int64)a6,
                           0);
-      v701 = v914;
+      v700 = v913;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -8520,31 +8518,31 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<CKeyframeAnimation *,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v933,
-        (__int64)v914,
-        v896);
-      v702 = CAnimationControllerGeneratedT<CAnimationController,CPropertyChangeResource>::SetOrAppendKeyframeAnimations(
-               v699,
-               (__int64)v933,
+        v932,
+        (__int64)v913,
+        v895);
+      v701 = CAnimationControllerGeneratedT<CAnimationController,CPropertyChangeResource>::SetOrAppendKeyframeAnimations(
+               v698,
+               (__int64)v932,
                1);
-      v6 = v702;
-      if ( v702 < 0 )
+      v6 = v701;
+      if ( v701 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v702, 0x2DF7u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v701, 0x2DF7u, 0LL);
       }
-      operator delete(v701);
+      operator delete(v700);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x2DF9u, 0LL);
       }
       return v6;
     case 479:
-      if ( a4 != 12 || (v703 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 3u)) == 0LL )
+      if ( a4 != 12 || (v702 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 3u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xFD6D7623, 0LL);
       }
       IsCursorEnabled = CAnimationControllerGeneratedT<CAnimationController,CPropertyChangeResource>::SetProgress(
-                          v703,
+                          v702,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -8554,12 +8552,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11787;
       goto LABEL_637;
     case 480:
-      if ( a4 != 12 || (v704 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 3u)) == 0LL )
+      if ( a4 != 12 || (v703 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 3u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD3839203, 0LL);
       }
       IsCursorEnabled = CAnimationControllerGeneratedT<CAnimationController,CPropertyChangeResource>::SetPlaybackRate(
-                          v704,
+                          v703,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -8569,12 +8567,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11805;
       goto LABEL_637;
     case 481:
-      if ( a4 != 12 || (v705 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 4u)) == 0LL )
+      if ( a4 != 12 || (v704 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x5E2EA34Eu, 0LL);
       }
       IsCursorEnabled = CAnimationGlobalConfigurationGeneratedT<CAnimationGlobalConfiguration,CResource>::SetGlobalPlaybackRate(
-                          v705,
+                          v704,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -8585,13 +8583,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 482:
       if ( a4 != 12
-        || (v706 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 5u)) == 0LL
-        || (v707 = a3[2], v708 = 0LL, v707)
-        && (v708 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v707, 0xBu)) == 0LL )
+        || (v705 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 5u)) == 0LL
+        || (v706 = a3[2], v707 = 0LL, v706)
+        && (v707 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v706, 0xBu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x929754D6, 0LL);
       }
-      IsCursorEnabled = CAnimationTriggerGeneratedT<CAnimationTrigger,CPropertyChangeResource>::SetCondition(v706, v708);
+      IsCursorEnabled = CAnimationTriggerGeneratedT<CAnimationTrigger,CPropertyChangeResource>::SetCondition(v705, v707);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8600,23 +8598,23 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 11851;
       goto LABEL_637;
     case 483:
-      if ( a4 < 0xC || (v709 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 5u)) == 0LL )
+      if ( a4 < 0xC || (v708 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 5u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x14AC2567u, 0LL);
       }
-      v897 = 0;
-      v710 = a3[2];
-      v915 = 0LL;
+      v896 = 0;
+      v709 = a3[2];
+      v914 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v710,
+                          v709,
                           0xBu,
-                          &v897,
-                          &v915,
+                          &v896,
+                          &v914,
                           (__int64)a6,
                           0);
-      v711 = v915;
+      v710 = v914;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -8624,42 +8622,42 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v934,
-        (__int64)v915,
-        v897);
-      v712 = CAnimationTriggerGeneratedT<CAnimationTrigger,CPropertyChangeResource>::SetOrAppendAnimations(
-               v709,
-               (__int64)v934,
+        v933,
+        (__int64)v914,
+        v896);
+      v711 = CAnimationTriggerGeneratedT<CAnimationTrigger,CPropertyChangeResource>::SetOrAppendAnimations(
+               v708,
+               (__int64)v933,
                0);
-      v6 = v712;
-      if ( v712 < 0 )
+      v6 = v711;
+      if ( v711 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v712, 0x2E67u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v711, 0x2E67u, 0LL);
       }
-      operator delete(v711);
+      operator delete(v710);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x2E69u, 0LL);
       }
       return v6;
     case 484:
-      if ( a4 < 0xC || (v713 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 5u)) == 0LL )
+      if ( a4 < 0xC || (v712 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 5u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xF5F97DBD, 0LL);
       }
-      v898 = 0;
-      v714 = a3[2];
-      v916 = 0LL;
+      v897 = 0;
+      v713 = a3[2];
+      v915 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v714,
+                          v713,
                           0xBu,
-                          &v898,
-                          &v916,
+                          &v897,
+                          &v915,
                           (__int64)a6,
                           0);
-      v715 = v916;
+      v714 = v915;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -8667,19 +8665,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v935,
-        (__int64)v916,
-        v898);
-      v716 = CAnimationTriggerGeneratedT<CAnimationTrigger,CPropertyChangeResource>::SetOrAppendAnimations(
-               v713,
-               (__int64)v935,
+        v934,
+        (__int64)v915,
+        v897);
+      v715 = CAnimationTriggerGeneratedT<CAnimationTrigger,CPropertyChangeResource>::SetOrAppendAnimations(
+               v712,
+               (__int64)v934,
                1);
-      v6 = v716;
-      if ( v716 < 0 )
+      v6 = v715;
+      if ( v715 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v716, 0x2E85u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v715, 0x2E85u, 0LL);
       }
-      operator delete(v715);
+      operator delete(v714);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x2E87u, 0LL);
@@ -8736,11 +8734,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       {
         CComposition::FailFastOnMalformedPacket(0xF48B82E6, 0LL);
       }
-      v899 = 0;
+      v898 = 0;
       v23 = a3[2];
-      v917 = 0LL;
-      IsCursorEnabled = CResource::UnmarshalResourceArray(a3 + 3, (int)v7 - 12, v23, 8u, &v899, &v917, (__int64)a6, 1);
-      v24 = v917;
+      v916 = 0LL;
+      IsCursorEnabled = CResource::UnmarshalResourceArray(a3 + 3, (int)v7 - 12, v23, 8u, &v898, &v916, (__int64)a6, 1);
+      v24 = v916;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -8748,10 +8746,10 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v936,
-        (__int64)v917,
-        v899);
-      v25 = CAtlasedRectsGroupGeneratedT<CAtlasedRectsGroup,CContent>::SetOrAppendChildren(v22, (__int64)v936, 0);
+        v935,
+        (__int64)v916,
+        v898);
+      v25 = CAtlasedRectsGroupGeneratedT<CAtlasedRectsGroup,CContent>::SetOrAppendChildren(v22, (__int64)v935, 0);
       v6 = v25;
       if ( v25 < 0 )
       {
@@ -8764,15 +8762,15 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       }
       return v6;
     case 489:
-      if ( a4 < 0xC || (v717 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 7u)) == 0LL )
+      if ( a4 < 0xC || (v716 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 7u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x97C4D426, 0LL);
       }
-      v900 = 0;
-      v718 = a3[2];
-      v918 = 0LL;
-      IsCursorEnabled = CResource::UnmarshalResourceArray(a3 + 3, (int)v7 - 12, v718, 8u, &v900, &v918, (__int64)a6, 1);
-      v719 = v918;
+      v899 = 0;
+      v717 = a3[2];
+      v917 = 0LL;
+      IsCursorEnabled = CResource::UnmarshalResourceArray(a3 + 3, (int)v7 - 12, v717, 8u, &v899, &v917, (__int64)a6, 1);
+      v718 = v917;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -8780,16 +8778,16 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v937,
-        (__int64)v918,
-        v900);
-      v720 = CAtlasedRectsGroupGeneratedT<CAtlasedRectsGroup,CContent>::SetOrAppendChildren(v717, (__int64)v937, 1);
-      v6 = v720;
-      if ( v720 < 0 )
+        v936,
+        (__int64)v917,
+        v899);
+      v719 = CAtlasedRectsGroupGeneratedT<CAtlasedRectsGroup,CContent>::SetOrAppendChildren(v716, (__int64)v936, 1);
+      v6 = v719;
+      if ( v719 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v720, 0x2F01u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v719, 0x2F01u, 0LL);
       }
-      operator delete(v719);
+      operator delete(v718);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x2F03u, 0LL);
@@ -8832,12 +8830,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         CComposition::FailFastOnMalformedPacket(0xB96E147u, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v938,
+        v937,
         (__int64)(a3 + 3),
         v75 >> 4);
       IsCursorEnabled = CAtlasedRectsMeshGeneratedT<CAtlasedRectsMesh,CResource>::SetOrAppendSourceRectangles(
                           v74,
-                          (__int64)v938,
+                          (__int64)v937,
                           0);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -8855,12 +8853,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         CComposition::FailFastOnMalformedPacket(0x74AB6C0Fu, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v939,
+        v938,
         (__int64)(a3 + 3),
         v141 >> 4);
       IsCursorEnabled = CAtlasedRectsMeshGeneratedT<CAtlasedRectsMesh,CResource>::SetOrAppendSourceRectangles(
                           v140,
-                          (__int64)v939,
+                          (__int64)v938,
                           1);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -8878,12 +8876,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         CComposition::FailFastOnMalformedPacket(0x3E451508u, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v940,
+        v939,
         (__int64)(a3 + 3),
         v73 >> 4);
       IsCursorEnabled = CAtlasedRectsMeshGeneratedT<CAtlasedRectsMesh,CResource>::SetOrAppendDestinationRectangles(
                           v72,
-                          (__int64)v940,
+                          (__int64)v939,
                           0);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -8894,19 +8892,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 495:
       if ( a4 < 0xC
-        || (v721 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 8u)) == 0LL
-        || (v722 = (unsigned int)a3[2], v722 > v7 - 12)
-        || (v722 & 0xF) != 0 )
+        || (v720 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 8u)) == 0LL
+        || (v721 = (unsigned int)a3[2], v721 > v7 - 12)
+        || (v721 & 0xF) != 0 )
       {
         CComposition::FailFastOnMalformedPacket(0xCDE17B9C, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v941,
+        v940,
         (__int64)(a3 + 3),
-        v722 >> 4);
+        v721 >> 4);
       IsCursorEnabled = CAtlasedRectsMeshGeneratedT<CAtlasedRectsMesh,CResource>::SetOrAppendDestinationRectangles(
-                          v721,
-                          (__int64)v941,
+                          v720,
+                          (__int64)v940,
                           1);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -8917,13 +8915,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 496:
       if ( a4 != 12
-        || (v723 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL
-        || (v724 = a3[2], v725 = 0LL, v724)
-        && (v725 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v724, 0xB4u)) == 0LL )
+        || (v722 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL
+        || (v723 = a3[2], v724 = 0LL, v723)
+        && (v724 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v723, 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x36BCAF28u, 0LL);
       }
-      IsCursorEnabled = CCaptureControllerGeneratedT<CCaptureController,CResource>::SetRootVisual(v723, v725);
+      IsCursorEnabled = CCaptureControllerGeneratedT<CCaptureController,CResource>::SetRootVisual(v722, v724);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -8994,12 +8992,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 12281;
       goto LABEL_637;
     case 501:
-      if ( a4 != 12 || (v726 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL )
+      if ( a4 != 12 || (v725 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x901FA6B5, 0LL);
       }
       IsCursorEnabled = CCaptureControllerGeneratedT<CCaptureController,CResource>::SetDefaultSDRBoost(
-                          v726,
+                          v725,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -9010,13 +9008,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 502:
       if ( a4 != 12
-        || (v727 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL
-        || (v728 = a3[2], v729 = 0LL, v728)
-        && (v729 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v728, 0xB4u)) == 0LL )
+        || (v726 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL
+        || (v727 = a3[2], v728 = 0LL, v727)
+        && (v728 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v727, 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xB8203B83, 0LL);
       }
-      IsCursorEnabled = CCaptureControllerGeneratedT<CCaptureController,CResource>::SetReferenceVisual(v727, v729);
+      IsCursorEnabled = CCaptureControllerGeneratedT<CCaptureController,CResource>::SetReferenceVisual(v726, v728);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9026,19 +9024,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 503:
       if ( a4 < 0xC
-        || (v730 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL
-        || (v731 = (unsigned int)a3[2], v731 > v7 - 12)
-        || (v731 & 0x1F) != 0 )
+        || (v729 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL
+        || (v730 = (unsigned int)a3[2], v730 > v7 - 12)
+        || (v730 & 0x1F) != 0 )
       {
         CComposition::FailFastOnMalformedPacket(0x7FC894A6u, 0LL);
       }
       gsl::span<_DWMCaptureWindowInformation const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v942,
+        v941,
         (__int64)(a3 + 3),
-        v731 >> 5);
+        v730 >> 5);
       IsCursorEnabled = CCaptureControllerGeneratedT<CCaptureController,CResource>::SetOrAppendWindowInfos(
-                          v730,
-                          (__int64)v942,
+                          v729,
+                          (__int64)v941,
                           0);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -9049,19 +9047,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 504:
       if ( a4 < 0xC
-        || (v732 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL
-        || (v733 = (unsigned int)a3[2], v733 > v7 - 12)
-        || (v733 & 0x1F) != 0 )
+        || (v731 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x13u)) == 0LL
+        || (v732 = (unsigned int)a3[2], v732 > v7 - 12)
+        || (v732 & 0x1F) != 0 )
       {
         CComposition::FailFastOnMalformedPacket(0x910FADB5, 0LL);
       }
       gsl::span<_DWMCaptureWindowInformation const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v943,
+        v942,
         (__int64)(a3 + 3),
-        v733 >> 5);
+        v732 >> 5);
       IsCursorEnabled = CCaptureControllerGeneratedT<CCaptureController,CResource>::SetOrAppendWindowInfos(
-                          v732,
-                          (__int64)v943,
+                          v731,
+                          (__int64)v942,
                           1);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -9102,17 +9100,17 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 507:
       if ( a4 < 0xC
-        || (v734 = (_BYTE *)CResourceTable::GetResource((__int64)a6, a3[1], 0x22u)) == 0LL
-        || (v735 = (unsigned int)a3[2], v735 > v7 - 12)
-        || (v735 & 0xF) != 0 )
+        || (v733 = (_BYTE *)CResourceTable::GetResource((__int64)a6, a3[1], 0x22u)) == 0LL
+        || (v734 = (unsigned int)a3[2], v734 > v7 - 12)
+        || (v734 & 0xF) != 0 )
       {
         CComposition::FailFastOnMalformedPacket(0xDB3805Bu, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v944,
+        v943,
         (__int64)(a3 + 3),
-        v735 >> 4);
-      IsCursorEnabled = CCompositionDynamicTexture::SetDirtyRects(v734, v944);
+        v734 >> 4);
+      IsCursorEnabled = CCompositionDynamicTexture::SetDirtyRects(v733, v943);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9122,17 +9120,17 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 508:
       if ( a4 < 0xC
-        || (v736 = (_BYTE *)CResourceTable::GetResource((__int64)a6, a3[1], 0x22u)) == 0LL
-        || (v737 = (unsigned int)a3[2], v737 > v7 - 12)
-        || (v737 & 0xF) != 0 )
+        || (v735 = (_BYTE *)CResourceTable::GetResource((__int64)a6, a3[1], 0x22u)) == 0LL
+        || (v736 = (unsigned int)a3[2], v736 > v7 - 12)
+        || (v736 & 0xF) != 0 )
       {
         CComposition::FailFastOnMalformedPacket(0x8228D14u, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v945,
+        v944,
         (__int64)(a3 + 3),
-        v737 >> 4);
-      IsCursorEnabled = CCompositionDynamicTexture::SetDirtyRects(v736, v945);
+        v736 >> 4);
+      IsCursorEnabled = CCompositionDynamicTexture::SetDirtyRects(v735, v944);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9142,15 +9140,15 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 509:
       if ( a4 != 12
-        || (v738 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x22u)) == 0LL
-        || (v739 = a3[2], v740 = 0LL, v739)
-        && (v740 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v739, 0x29u)) == 0LL )
+        || (v737 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x22u)) == 0LL
+        || (v738 = a3[2], v739 = 0LL, v738)
+        && (v739 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v738, 0x29u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xBFDFE3FE, 0LL);
       }
       IsCursorEnabled = CCompositionDynamicTextureGeneratedT<CCompositionDynamicTexture,CContent>::SetTexture(
-                          v738,
-                          v740);
+                          v737,
+                          v739);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9226,12 +9224,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 12581;
       goto LABEL_637;
     case 515:
-      if ( a4 != 24 || (v741 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x33u)) == 0LL )
+      if ( a4 != 24 || (v740 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x33u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x4B622BF2u, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
-      IsCursorEnabled = CDelegatedInkCanvasGeneratedT<CDelegatedInkCanvas,CSuperWetSource>::SetInkColor(v741, &v895);
+      v894 = *(__m128i *)(a3 + 2);
+      IsCursorEnabled = CDelegatedInkCanvasGeneratedT<CDelegatedInkCanvas,CSuperWetSource>::SetInkColor(v740, &v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9269,13 +9267,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 518:
       if ( a4 != 12
-        || (v742 = (CVisual **)CResourceTable::GetResource((__int64)a6, a3[1], 0x34u)) == 0LL
-        || (v743 = a3[2], v744 = 0LL, v743)
-        && (v744 = (CVisual **)CResourceTable::GetResource((__int64)a6, v743, 0xB4u)) == 0LL )
+        || (v741 = (CVisual **)CResourceTable::GetResource((__int64)a6, a3[1], 0x34u)) == 0LL
+        || (v742 = a3[2], v743 = 0LL, v742)
+        && (v743 = (CVisual **)CResourceTable::GetResource((__int64)a6, v742, 0xB4u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD05C5CC2, 0LL);
       }
-      IsCursorEnabled = CDesktopTree::SetRoot(v742, v744);
+      IsCursorEnabled = CDesktopTree::SetRoot(v741, v743);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9334,10 +9332,10 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         CComposition::FailFastOnMalformedPacket(0xF45C5396, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v946,
+        v945,
         (__int64)(a3 + 3),
         v162 >> 4);
-      IsCursorEnabled = CGdiSpriteBitmap::SetDirtyRectangles(v153, (__int64)v946);
+      IsCursorEnabled = CGdiSpriteBitmap::SetDirtyRectangles(v153, (__int64)v945);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9347,17 +9345,17 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 523:
       if ( a4 < 0xC
-        || (v745 = (CGdiSpriteBitmap *)CResourceTable::GetResource((__int64)a6, a3[1], 0x3Fu)) == 0LL
-        || (v746 = (unsigned int)a3[2], v746 > v7 - 12)
-        || (v746 & 0xF) != 0 )
+        || (v744 = (CGdiSpriteBitmap *)CResourceTable::GetResource((__int64)a6, a3[1], 0x3Fu)) == 0LL
+        || (v745 = (unsigned int)a3[2], v745 > v7 - 12)
+        || (v745 & 0xF) != 0 )
       {
         CComposition::FailFastOnMalformedPacket(0xCBCD7BEF, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v947,
+        v946,
         (__int64)(a3 + 3),
-        v746 >> 4);
-      IsCursorEnabled = CGdiSpriteBitmap::SetDirtyRectangles(v745, (__int64)v947);
+        v745 >> 4);
+      IsCursorEnabled = CGdiSpriteBitmap::SetDirtyRectangles(v744, (__int64)v946);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9413,8 +9411,8 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       {
         CComposition::FailFastOnMalformedPacket(0x391268Cu, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
-      IsCursorEnabled = CGdiSpriteBitmapGeneratedT<CGdiSpriteBitmap,CResource>::SetMargins(v216, &v895);
+      v894 = *(__m128i *)(a3 + 2);
+      IsCursorEnabled = CGdiSpriteBitmapGeneratedT<CGdiSpriteBitmap,CResource>::SetMargins(v216, &v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9427,19 +9425,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       {
         CComposition::FailFastOnMalformedPacket(0xA135FF6B, 0LL);
       }
-      v901 = 0;
+      v900 = 0;
       v117 = a3[2];
-      v919 = 0LL;
+      v918 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
                           v117,
                           0x42u,
-                          &v901,
-                          &v919,
+                          &v900,
+                          &v918,
                           (__int64)a6,
                           1);
-      v118 = v919;
+      v118 = v918;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -9447,10 +9445,10 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v948,
-        (__int64)v919,
-        v901);
-      v157 = CGeometry2DGroupGeneratedT<CGeometry2DGroup,CGeometry2D>::SetOrAppendChildren(v116, (__int64)v948, 0);
+        v947,
+        (__int64)v918,
+        v900);
+      v157 = CGeometry2DGroupGeneratedT<CGeometry2DGroup,CGeometry2D>::SetOrAppendChildren(v116, (__int64)v947, 0);
       v6 = v157;
       if ( v157 < 0 )
       {
@@ -9463,23 +9461,23 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       }
       return v6;
     case 529:
-      if ( a4 < 0xC || (v747 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0x43u)) == 0LL )
+      if ( a4 < 0xC || (v746 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0x43u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xC861C590, 0LL);
       }
-      v902 = 0;
-      v748 = a3[2];
-      v920 = 0LL;
+      v901 = 0;
+      v747 = a3[2];
+      v919 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v748,
+                          v747,
                           0x42u,
-                          &v902,
-                          &v920,
+                          &v901,
+                          &v919,
                           (__int64)a6,
                           1);
-      v749 = v920;
+      v748 = v919;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -9487,16 +9485,16 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v949,
-        (__int64)v920,
-        v902);
-      v750 = CGeometry2DGroupGeneratedT<CGeometry2DGroup,CGeometry2D>::SetOrAppendChildren(v747, (__int64)v949, 1);
-      v6 = v750;
-      if ( v750 < 0 )
+        v948,
+        (__int64)v919,
+        v901);
+      v749 = CGeometry2DGroupGeneratedT<CGeometry2DGroup,CGeometry2D>::SetOrAppendChildren(v746, (__int64)v948, 1);
+      v6 = v749;
+      if ( v749 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v750, 0x326Bu, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v749, 0x326Bu, 0LL);
       }
-      operator delete(v749);
+      operator delete(v748);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x326Du, 0LL);
@@ -9549,19 +9547,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 537:
       if ( a4 < 0xC
-        || (v751 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x48u)) == 0LL
-        || (v752 = (unsigned int)a3[2], v752 > v7 - 12)
-        || v752 != 24 * (v752 / 0x18) )
+        || (v750 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x48u)) == 0LL
+        || (v751 = (unsigned int)a3[2], v751 > v7 - 12)
+        || v751 != 24 * (v751 / 0x18) )
       {
         CComposition::FailFastOnMalformedPacket(0xBB20FA84, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v950,
+        v949,
         (__int64)(a3 + 3),
         (unsigned int)a3[2] / 0x18uLL);
       IsCursorEnabled = CGradientLegacyMilBrushGeneratedT<CGradientLegacyMilBrush,CLegacyMilBrush>::SetOrAppendGradientStops(
-                          v751,
-                          (__int64)v950,
+                          v750,
+                          (__int64)v949,
                           0);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -9572,19 +9570,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 538:
       if ( a4 < 0xC
-        || (v753 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x48u)) == 0LL
-        || (v754 = (unsigned int)a3[2], v754 > v7 - 12)
-        || v754 != 24 * (v754 / 0x18) )
+        || (v752 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x48u)) == 0LL
+        || (v753 = (unsigned int)a3[2], v753 > v7 - 12)
+        || v753 != 24 * (v753 / 0x18) )
       {
         CComposition::FailFastOnMalformedPacket(0xD915999F, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v951,
+        v950,
         (__int64)(a3 + 3),
         (unsigned int)a3[2] / 0x18uLL);
       IsCursorEnabled = CGradientLegacyMilBrushGeneratedT<CGradientLegacyMilBrush,CLegacyMilBrush>::SetOrAppendGradientStops(
-                          v753,
-                          (__int64)v951,
+                          v752,
+                          (__int64)v950,
                           1);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -9628,8 +9626,8 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       {
         CComposition::FailFastOnMalformedPacket(0xC94B123F, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
-      IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetViewport(v46, &v895);
+      v894 = *(__m128i *)(a3 + 2);
+      IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetViewport(v46, &v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9660,8 +9658,8 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       {
         CComposition::FailFastOnMalformedPacket(0xB72F5721, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
-      IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetViewbox(v71, &v895);
+      v894 = *(__m128i *)(a3 + 2);
+      IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetViewbox(v71, &v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9755,12 +9753,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13231;
       goto LABEL_637;
     case 550:
-      if ( a4 != 12 || (v755 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x52u)) == 0LL )
+      if ( a4 != 12 || (v754 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x52u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x691D862Cu, 0LL);
       }
       IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetCacheInvalidationThresholdMinimum(
-                          v755,
+                          v754,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -9770,11 +9768,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13249;
       goto LABEL_637;
     case 551:
-      if ( a4 != 12 || (v756 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x52u)) == 0LL )
+      if ( a4 != 12 || (v755 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x52u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x6AEE6663u, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v756, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v755, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -9911,12 +9909,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         CComposition::FailFastOnMalformedPacket(0x1B5D0CACu, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v952,
+        v951,
         (__int64)(a3 + 3),
         (unsigned int)a3[2] / 0xCuLL);
       IsCursorEnabled = CMeshGeometry2DGeneratedT<CMeshGeometry2D,CGeometry2D>::SetOrAppendVertexPositions(
                           v165,
-                          (__int64)v952,
+                          (__int64)v951,
                           0);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -9927,19 +9925,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 561:
       if ( a4 < 0xC
-        || (v757 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Du)) == 0LL
-        || (v758 = (unsigned int)a3[2], v758 > v7 - 12)
-        || v758 != 12 * (v758 / 0xC) )
+        || (v756 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Du)) == 0LL
+        || (v757 = (unsigned int)a3[2], v757 > v7 - 12)
+        || v757 != 12 * (v757 / 0xC) )
       {
         CComposition::FailFastOnMalformedPacket(0x4BCA03F5u, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v953,
+        v952,
         (__int64)(a3 + 3),
         (unsigned int)a3[2] / 0xCuLL);
       IsCursorEnabled = CMeshGeometry2DGeneratedT<CMeshGeometry2D,CGeometry2D>::SetOrAppendVertexPositions(
-                          v757,
-                          (__int64)v953,
+                          v756,
+                          (__int64)v952,
                           1);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -9957,12 +9955,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         CComposition::FailFastOnMalformedPacket(0x7CCDBBE3u, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v954,
+        v953,
         (__int64)(a3 + 3),
         v144 >> 3);
       IsCursorEnabled = CMeshGeometry2DGeneratedT<CMeshGeometry2D,CGeometry2D>::SetOrAppendTextureCoordinates(
                           v143,
-                          (__int64)v954,
+                          (__int64)v953,
                           0);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -9973,19 +9971,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 563:
       if ( a4 < 0xC
-        || (v759 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Du)) == 0LL
-        || (v760 = (unsigned int)a3[2], v760 > v7 - 12)
-        || (v760 & 7) != 0 )
+        || (v758 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Du)) == 0LL
+        || (v759 = (unsigned int)a3[2], v759 > v7 - 12)
+        || (v759 & 7) != 0 )
       {
         CComposition::FailFastOnMalformedPacket(0xF653B4A4, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v955,
+        v954,
         (__int64)(a3 + 3),
-        v760 >> 3);
+        v759 >> 3);
       IsCursorEnabled = CMeshGeometry2DGeneratedT<CMeshGeometry2D,CGeometry2D>::SetOrAppendTextureCoordinates(
-                          v759,
-                          (__int64)v955,
+                          v758,
+                          (__int64)v954,
                           1);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10003,12 +10001,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         CComposition::FailFastOnMalformedPacket(0x4088A7A2u, 0LL);
       }
       gsl::span<int const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v956,
+        v955,
         (__int64)(a3 + 3),
         v145 >> 2);
       IsCursorEnabled = CMeshGeometry2DGeneratedT<CMeshGeometry2D,CGeometry2D>::SetOrAppendTriangleIndices(
                           v111,
-                          (__int64)v956,
+                          (__int64)v955,
                           0);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10019,19 +10017,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 565:
       if ( a4 < 0xC
-        || (v761 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Du)) == 0LL
-        || (v762 = (unsigned int)a3[2], v762 > v7 - 12)
-        || (v762 & 3) != 0 )
+        || (v760 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x6Du)) == 0LL
+        || (v761 = (unsigned int)a3[2], v761 > v7 - 12)
+        || (v761 & 3) != 0 )
       {
         CComposition::FailFastOnMalformedPacket(0x101FA8FBu, 0LL);
       }
       gsl::span<int const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v957,
+        v956,
         (__int64)(a3 + 3),
-        v762 >> 2);
+        v761 >> 2);
       IsCursorEnabled = CMeshGeometry2DGeneratedT<CMeshGeometry2D,CGeometry2D>::SetOrAppendTriangleIndices(
-                          v761,
-                          (__int64)v957,
+                          v760,
+                          (__int64)v956,
                           1);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10049,12 +10047,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         CComposition::FailFastOnMalformedPacket(0x9C235F9F, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v958,
+        v957,
         (__int64)(a3 + 3),
         v235 >> 4);
       IsCursorEnabled = CRegionGeometryGeneratedT<CRegionGeometry,CGeometry>::SetOrAppendRectangles(
                           v234,
-                          (__int64)v958,
+                          (__int64)v957,
                           0);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10065,19 +10063,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 567:
       if ( a4 < 0xC
-        || (v763 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x80u)) == 0LL
-        || (v764 = (unsigned int)a3[2], v764 > v7 - 12)
-        || (v764 & 0xF) != 0 )
+        || (v762 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x80u)) == 0LL
+        || (v763 = (unsigned int)a3[2], v763 > v7 - 12)
+        || (v763 & 0xF) != 0 )
       {
         CComposition::FailFastOnMalformedPacket(0xEDC5274C, 0LL);
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v959,
+        v958,
         (__int64)(a3 + 3),
-        v764 >> 4);
+        v763 >> 4);
       IsCursorEnabled = CRegionGeometryGeneratedT<CRegionGeometry,CGeometry>::SetOrAppendRectangles(
-                          v763,
-                          (__int64)v959,
+                          v762,
+                          (__int64)v958,
                           1);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10087,11 +10085,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13651;
       goto LABEL_637;
     case 568:
-      if ( a4 != 12 || (v765 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x86u)) == 0LL )
+      if ( a4 != 12 || (v764 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x86u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x936D44E0, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v765, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v764, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10100,12 +10098,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13669;
       goto LABEL_637;
     case 569:
-      if ( a4 != 12 || (v766 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x86u)) == 0LL )
+      if ( a4 != 12 || (v765 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x86u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x734AC9AEu, 0LL);
       }
       IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetCacheInvalidationThresholdMinimum(
-                          v766,
+                          v765,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10115,11 +10113,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13687;
       goto LABEL_637;
     case 570:
-      if ( a4 != 12 || (v767 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x86u)) == 0LL )
+      if ( a4 != 12 || (v766 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x86u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x44DF938u, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v767, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v766, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10128,11 +10126,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13705;
       goto LABEL_637;
     case 571:
-      if ( a4 != 12 || (v768 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
+      if ( a4 != 12 || (v767 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x53EB4567u, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v768, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v767, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10141,12 +10139,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13723;
       goto LABEL_637;
     case 572:
-      if ( a4 != 12 || (v769 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
+      if ( a4 != 12 || (v768 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xB93522A1, 0LL);
       }
       IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetCacheInvalidationThresholdMinimum(
-                          v769,
+                          v768,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10156,12 +10154,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13741;
       goto LABEL_637;
     case 573:
-      if ( a4 != 12 || (v770 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
+      if ( a4 != 12 || (v769 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xCE321237, 0LL);
       }
       IsCursorEnabled = CRotateTransform3DGeneratedT<CRotateTransform3D,CTransform3D>::SetAxisY(
-                          v770,
+                          v769,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10171,12 +10169,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13759;
       goto LABEL_637;
     case 574:
-      if ( a4 != 12 || (v771 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
+      if ( a4 != 12 || (v770 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x573B438Du, 0LL);
       }
       IsCursorEnabled = CRotateTransform3DGeneratedT<CRotateTransform3D,CTransform3D>::SetAxisZ(
-                          v771,
+                          v770,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10186,12 +10184,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13777;
       goto LABEL_637;
     case 575:
-      if ( a4 != 12 || (v772 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
+      if ( a4 != 12 || (v771 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x708F3732u, 0LL);
       }
       IsCursorEnabled = CScaleTransform3DGeneratedT<CScaleTransform3D,CTransform3D>::SetCenterY(
-                          v772,
+                          v771,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10201,12 +10199,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13795;
       goto LABEL_637;
     case 576:
-      if ( a4 != 12 || (v773 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
+      if ( a4 != 12 || (v772 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x78807A4u, 0LL);
       }
       IsCursorEnabled = CScaleTransform3DGeneratedT<CScaleTransform3D,CTransform3D>::SetCenterZ(
-                          v773,
+                          v772,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10216,12 +10214,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13813;
       goto LABEL_637;
     case 577:
-      if ( a4 != 12 || (v774 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
+      if ( a4 != 12 || (v773 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x87u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x9E81561E, 0LL);
       }
       IsCursorEnabled = CRotateTransform3DGeneratedT<CRotateTransform3D,CTransform3D>::SetCenterZ(
-                          v774,
+                          v773,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10287,11 +10285,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13903;
       goto LABEL_637;
     case 582:
-      if ( a4 != 12 || (v775 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
+      if ( a4 != 12 || (v774 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x64DA2865u, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v775, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v774, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10300,12 +10298,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13921;
       goto LABEL_637;
     case 583:
-      if ( a4 != 12 || (v776 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
+      if ( a4 != 12 || (v775 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x13DD18F3u, 0LL);
       }
       IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetCacheInvalidationThresholdMinimum(
-                          v776,
+                          v775,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10315,11 +10313,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13939;
       goto LABEL_637;
     case 584:
-      if ( a4 != 12 || (v777 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
+      if ( a4 != 12 || (v776 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x8AD44949, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v777, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v776, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10328,12 +10326,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13957;
       goto LABEL_637;
     case 585:
-      if ( a4 != 12 || (v778 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
+      if ( a4 != 12 || (v777 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x431F22EEu, 0LL);
       }
       IsCursorEnabled = CScaleTransform3DGeneratedT<CScaleTransform3D,CTransform3D>::SetCenterX(
-                          v778,
+                          v777,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10343,12 +10341,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13975;
       goto LABEL_637;
     case 586:
-      if ( a4 != 12 || (v779 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
+      if ( a4 != 12 || (v778 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x34181278u, 0LL);
       }
       IsCursorEnabled = CScaleTransform3DGeneratedT<CScaleTransform3D,CTransform3D>::SetCenterY(
-                          v779,
+                          v778,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10358,12 +10356,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 13993;
       goto LABEL_637;
     case 587:
-      if ( a4 != 12 || (v780 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
+      if ( a4 != 12 || (v779 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Bu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xAD1143C2, 0LL);
       }
       IsCursorEnabled = CScaleTransform3DGeneratedT<CScaleTransform3D,CTransform3D>::SetCenterZ(
-                          v780,
+                          v779,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10387,13 +10385,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 589:
       if ( a4 != 12
-        || (v781 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
-        || (v782 = a3[2], v783 = 0LL, v782)
-        && (v783 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v782, 0x9Du)) == 0LL )
+        || (v780 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
+        || (v781 = a3[2], v782 = 0LL, v781)
+        && (v782 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v781, 0x9Du)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x2B9A68FBu, 0LL);
       }
-      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetIndexData(v781, v783);
+      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetIndexData(v780, v782);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10403,13 +10401,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 590:
       if ( a4 != 12
-        || (v784 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
-        || (v785 = a3[2], v786 = 0LL, v785)
-        && (v786 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v785, 0x9Du)) == 0LL )
+        || (v783 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
+        || (v784 = a3[2], v785 = 0LL, v784)
+        && (v785 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v784, 0x9Du)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xCED70FB2, 0LL);
       }
-      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetPositionData(v784, v786);
+      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetPositionData(v783, v785);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10419,13 +10417,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 591:
       if ( a4 != 12
-        || (v787 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
-        || (v788 = a3[2], v789 = 0LL, v788)
-        && (v789 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v788, 0x9Du)) == 0LL )
+        || (v786 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
+        || (v787 = a3[2], v788 = 0LL, v787)
+        && (v788 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v787, 0x9Du)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD1B3995B, 0LL);
       }
-      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetNormalData(v787, v789);
+      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetNormalData(v786, v788);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10435,13 +10433,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 592:
       if ( a4 != 12
-        || (v790 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
-        || (v791 = a3[2], v792 = 0LL, v791)
-        && (v792 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v791, 0x9Du)) == 0LL )
+        || (v789 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
+        || (v790 = a3[2], v791 = 0LL, v790)
+        && (v791 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v790, 0x9Du)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x6548B889u, 0LL);
       }
-      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetTexCoord0Data(v790, v792);
+      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetTexCoord0Data(v789, v791);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10451,13 +10449,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 593:
       if ( a4 != 12
-        || (v793 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
-        || (v794 = a3[2], v795 = 0LL, v794)
-        && (v795 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v794, 0x9Du)) == 0LL )
+        || (v792 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
+        || (v793 = a3[2], v794 = 0LL, v793)
+        && (v794 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v793, 0x9Du)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x58289139u, 0LL);
       }
-      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetTexCoord1Data(v793, v795);
+      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetTexCoord1Data(v792, v794);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10467,13 +10465,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 594:
       if ( a4 != 12
-        || (v796 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
-        || (v797 = a3[2], v798 = 0LL, v797)
-        && (v798 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v797, 0x9Du)) == 0LL )
+        || (v795 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
+        || (v796 = a3[2], v797 = 0LL, v796)
+        && (v797 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v796, 0x9Du)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xAADA975B, 0LL);
       }
-      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetColorData(v796, v798);
+      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetColorData(v795, v797);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10483,13 +10481,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 595:
       if ( a4 != 12
-        || (v799 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
-        || (v800 = a3[2], v801 = 0LL, v800)
-        && (v801 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v800, 0x9Du)) == 0LL )
+        || (v798 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x8Fu)) == 0LL
+        || (v799 = a3[2], v800 = 0LL, v799)
+        && (v800 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v799, 0x9Du)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x3F6961EAu, 0LL);
       }
-      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetTangentData(v799, v801);
+      IsCursorEnabled = CSceneMeshGeneratedT<CSceneMesh,CSceneObject>::SetTangentData(v798, v800);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10590,15 +10588,15 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 603:
       if ( a4 != 12
-        || (v802 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL
-        || (v803 = a3[2], v804 = 0LL, v803)
-        && (v804 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v803, 0x8Eu)) == 0LL )
+        || (v801 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL
+        || (v802 = a3[2], v803 = 0LL, v802)
+        && (v803 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v802, 0x8Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x4E25107Du, 0LL);
       }
       IsCursorEnabled = CSceneMetallicRoughnessMaterialGeneratedT<CSceneMetallicRoughnessMaterial,CScenePbrMaterial>::SetBaseColorInput(
-                          v802,
-                          v804);
+                          v801,
+                          v803);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10607,14 +10605,14 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14379;
       goto LABEL_637;
     case 604:
-      if ( a4 != 24 || (v805 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL )
+      if ( a4 != 24 || (v804 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xDBADABD4, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
+      v894 = *(__m128i *)(a3 + 2);
       IsCursorEnabled = CSceneMetallicRoughnessMaterialGeneratedT<CSceneMetallicRoughnessMaterial,CScenePbrMaterial>::SetBaseColorFactor(
-                          v805,
-                          &v895);
+                          v804,
+                          &v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10623,12 +10621,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14397;
       goto LABEL_637;
     case 605:
-      if ( a4 != 12 || (v806 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL )
+      if ( a4 != 12 || (v805 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xD6A55A09, 0LL);
       }
       IsCursorEnabled = CSceneMetallicRoughnessMaterialGeneratedT<CSceneMetallicRoughnessMaterial,CScenePbrMaterial>::SetMetallicFactor(
-                          v806,
+                          v805,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10639,15 +10637,15 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 606:
       if ( a4 != 12
-        || (v807 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL
-        || (v808 = a3[2], v809 = 0LL, v808)
-        && (v809 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v808, 0x8Eu)) == 0LL )
+        || (v806 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL
+        || (v807 = a3[2], v808 = 0LL, v807)
+        && (v808 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v807, 0x8Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x5CBB76DAu, 0LL);
       }
       IsCursorEnabled = CSceneMetallicRoughnessMaterialGeneratedT<CSceneMetallicRoughnessMaterial,CScenePbrMaterial>::SetMetallicRoughnessInput(
-                          v807,
-                          v809);
+                          v806,
+                          v808);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10656,12 +10654,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14443;
       goto LABEL_637;
     case 607:
-      if ( a4 != 12 || (v810 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL )
+      if ( a4 != 12 || (v809 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x91u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x7335DA7Fu, 0LL);
       }
       IsCursorEnabled = CSceneMetallicRoughnessMaterialGeneratedT<CSceneMetallicRoughnessMaterial,CScenePbrMaterial>::SetRoughnessFactor(
-                          v810,
+                          v809,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10672,15 +10670,15 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 608:
       if ( a4 != 12
-        || (v811 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x92u)) == 0LL
-        || (v812 = a3[2], v813 = 0LL, v812)
-        && (v813 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v812, 0x1Eu)) == 0LL )
+        || (v810 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x92u)) == 0LL
+        || (v811 = a3[2], v812 = 0LL, v811)
+        && (v812 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v811, 0x1Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xDBB38AC9, 0LL);
       }
       IsCursorEnabled = CSceneModelTransformGeneratedT<CSceneModelTransform,CCompositionTransform>::SetTransform(
-                          v811,
-                          v813);
+                          v810,
+                          v812);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10689,23 +10687,23 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14489;
       goto LABEL_637;
     case 609:
-      if ( a4 < 0xC || (v814 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL )
+      if ( a4 < 0xC || (v813 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x55701D55u, 0LL);
       }
-      v903 = 0;
-      v815 = a3[2];
-      v921 = 0LL;
+      v902 = 0;
+      v814 = a3[2];
+      v920 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v815,
+                          v814,
                           0x93u,
-                          &v903,
-                          &v921,
+                          &v902,
+                          &v920,
                           (__int64)a6,
                           0);
-      v816 = v921;
+      v815 = v920;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -10713,39 +10711,39 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v960,
-        (__int64)v921,
-        v903);
-      v817 = CSceneNode::SetChildren(v814, v960);
-      v6 = v817;
-      if ( v817 < 0 )
+        v959,
+        (__int64)v920,
+        v902);
+      v816 = CSceneNode::SetChildren(v813, v959);
+      v6 = v816;
+      if ( v816 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v817, 0x38B5u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v816, 0x38B5u, 0LL);
       }
-      operator delete(v816);
+      operator delete(v815);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x38B7u, 0LL);
       }
       return v6;
     case 610:
-      if ( a4 < 0xC || (v818 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL )
+      if ( a4 < 0xC || (v817 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x8C6A298F, 0LL);
       }
-      v904 = 0;
-      v819 = a3[2];
-      v922 = 0LL;
+      v903 = 0;
+      v818 = a3[2];
+      v921 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v819,
+                          v818,
                           0x93u,
-                          &v904,
-                          &v922,
+                          &v903,
+                          &v921,
                           (__int64)a6,
                           0);
-      v820 = v922;
+      v819 = v921;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -10753,39 +10751,39 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v961,
-        (__int64)v922,
-        v904);
-      v821 = CSceneNodeGeneratedT<CSceneNode,CSceneObject>::SetOrAppendChildren(v818, (__int64)v961, 1);
-      v6 = v821;
-      if ( v821 < 0 )
+        v960,
+        (__int64)v921,
+        v903);
+      v820 = CSceneNodeGeneratedT<CSceneNode,CSceneObject>::SetOrAppendChildren(v817, (__int64)v960, 1);
+      v6 = v820;
+      if ( v820 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v821, 0x38D3u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v820, 0x38D3u, 0LL);
       }
-      operator delete(v820);
+      operator delete(v819);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x38D5u, 0LL);
       }
       return v6;
     case 611:
-      if ( a4 < 0xC || (v822 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL )
+      if ( a4 < 0xC || (v821 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xE8CE01FA, 0LL);
       }
-      v905 = 0;
-      v823 = a3[2];
-      v923 = 0LL;
+      v904 = 0;
+      v822 = a3[2];
+      v922 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v823,
+                          v822,
                           0x8Cu,
-                          &v905,
-                          &v923,
+                          &v904,
+                          &v922,
                           (__int64)a6,
                           0);
-      v824 = v923;
+      v823 = v922;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -10793,39 +10791,39 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v962,
-        (__int64)v923,
-        v905);
-      v825 = CSceneNode::SetComponents(v822, v962);
-      v6 = v825;
-      if ( v825 < 0 )
+        v961,
+        (__int64)v922,
+        v904);
+      v824 = CSceneNode::SetComponents(v821, v961);
+      v6 = v824;
+      if ( v824 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v825, 0x38F1u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v824, 0x38F1u, 0LL);
       }
-      operator delete(v824);
+      operator delete(v823);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x38F3u, 0LL);
       }
       return v6;
     case 612:
-      if ( a4 < 0xC || (v826 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL )
+      if ( a4 < 0xC || (v825 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xB2AD01C0, 0LL);
       }
-      v906 = 0;
-      v827 = a3[2];
-      v924 = 0LL;
+      v905 = 0;
+      v826 = a3[2];
+      v923 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v827,
+                          v826,
                           0x8Cu,
-                          &v906,
-                          &v924,
+                          &v905,
+                          &v923,
                           (__int64)a6,
                           0);
-      v828 = v924;
+      v827 = v923;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -10833,16 +10831,16 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v963,
-        (__int64)v924,
-        v906);
-      v829 = CSceneNodeGeneratedT<CSceneNode,CSceneObject>::SetOrAppendComponents(v826, (__int64)v963, 1);
-      v6 = v829;
-      if ( v829 < 0 )
+        v962,
+        (__int64)v923,
+        v905);
+      v828 = CSceneNodeGeneratedT<CSceneNode,CSceneObject>::SetOrAppendComponents(v825, (__int64)v962, 1);
+      v6 = v828;
+      if ( v828 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v829, 0x390Fu, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v828, 0x390Fu, 0LL);
       }
-      operator delete(v828);
+      operator delete(v827);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x3911u, 0LL);
@@ -10850,13 +10848,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       return v6;
     case 613:
       if ( a4 != 12
-        || (v830 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL
-        || (v831 = a3[2], v832 = 0LL, v831)
-        && (v832 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v831, 0x92u)) == 0LL )
+        || (v829 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x93u)) == 0LL
+        || (v830 = a3[2], v831 = 0LL, v830)
+        && (v831 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v830, 0x92u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x47F399E8u, 0LL);
       }
-      IsCursorEnabled = CSceneNodeGeneratedT<CSceneNode,CSceneObject>::SetTransform(v830, v832);
+      IsCursorEnabled = CSceneNodeGeneratedT<CSceneNode,CSceneObject>::SetTransform(v829, v831);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10865,12 +10863,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14637;
       goto LABEL_637;
     case 614:
-      if ( a4 != 12 || (v833 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL )
+      if ( a4 != 12 || (v832 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xCDBC78CA, 0LL);
       }
       IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetAlphaCutoff(
-                          v833,
+                          v832,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10894,13 +10892,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 616:
       if ( a4 != 12
-        || (v834 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL
-        || (v835 = a3[2], v836 = 0LL, v835)
-        && (v836 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v835, 0x8Eu)) == 0LL )
+        || (v833 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL
+        || (v834 = a3[2], v835 = 0LL, v834)
+        && (v835 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v834, 0x8Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xFAA775F4, 0LL);
       }
-      IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetEmissiveInput(v834, v836);
+      IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetEmissiveInput(v833, v835);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10909,16 +10907,16 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14701;
       goto LABEL_637;
     case 617:
-      if ( a4 != 20 || (v837 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL )
+      if ( a4 != 20 || (v836 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x4F7D1235u, 0LL);
       }
-      v838 = a3[4];
-      v895.m128i_i64[0] = *((_QWORD *)a3 + 1);
-      v895.m128i_i32[2] = v838;
+      v837 = a3[4];
+      v894.m128i_i64[0] = *((_QWORD *)a3 + 1);
+      v894.m128i_i32[2] = v837;
       IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetEmissiveFactor(
-                          v837,
-                          (__int64)&v895);
+                          v836,
+                          (__int64)&v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10943,13 +10941,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 619:
       if ( a4 != 12
-        || (v839 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL
-        || (v840 = a3[2], v841 = 0LL, v840)
-        && (v841 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v840, 0x8Eu)) == 0LL )
+        || (v838 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL
+        || (v839 = a3[2], v840 = 0LL, v839)
+        && (v840 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v839, 0x8Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xFBC690E5, 0LL);
       }
-      IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetNormalInput(v839, v841);
+      IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetNormalInput(v838, v840);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10958,12 +10956,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14765;
       goto LABEL_637;
     case 620:
-      if ( a4 != 12 || (v842 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL )
+      if ( a4 != 12 || (v841 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xCFA887B6, 0LL);
       }
       IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetNormalScale(
-                          v842,
+                          v841,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -10974,13 +10972,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 621:
       if ( a4 != 12
-        || (v843 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL
-        || (v844 = a3[2], v845 = 0LL, v844)
-        && (v845 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v844, 0x8Eu)) == 0LL )
+        || (v842 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL
+        || (v843 = a3[2], v844 = 0LL, v843)
+        && (v844 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v843, 0x8Eu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x33ED1462u, 0LL);
       }
-      IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetOcclusionInput(v843, v845);
+      IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetOcclusionInput(v842, v844);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -10989,12 +10987,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14811;
       goto LABEL_637;
     case 622:
-      if ( a4 != 12 || (v846 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL )
+      if ( a4 != 12 || (v845 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x95u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x3DFC68D3u, 0LL);
       }
       IsCursorEnabled = CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::SetOcclusionStrength(
-                          v846,
+                          v845,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -11005,13 +11003,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 623:
       if ( a4 != 12
-        || (v847 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x98u)) == 0LL
-        || (v848 = a3[2], v849 = 0LL, v848)
-        && (v849 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v848, 0x93u)) == 0LL )
+        || (v846 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0x98u)) == 0LL
+        || (v847 = a3[2], v848 = 0LL, v847)
+        && (v848 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v847, 0x93u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xDBEC72FD, 0LL);
       }
-      IsCursorEnabled = CSceneVisualGeneratedT<CSceneVisual,CVisual>::SetRoot(v847, v849);
+      IsCursorEnabled = CSceneVisualGeneratedT<CSceneVisual,CVisual>::SetRoot(v846, v848);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11020,11 +11018,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14857;
       goto LABEL_637;
     case 624:
-      if ( a4 != 12 || (v850 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Fu)) == 0LL )
+      if ( a4 != 12 || (v849 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Fu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x243C22CDu, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v850, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v849, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11033,12 +11031,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14875;
       goto LABEL_637;
     case 625:
-      if ( a4 != 12 || (v851 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Fu)) == 0LL )
+      if ( a4 != 12 || (v850 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Fu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x533B125Bu, 0LL);
       }
       IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetCacheInvalidationThresholdMinimum(
-                          v851,
+                          v850,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -11048,11 +11046,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14893;
       goto LABEL_637;
     case 626:
-      if ( a4 != 12 || (v852 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Fu)) == 0LL )
+      if ( a4 != 12 || (v851 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Fu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x58CD84A7u, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v852, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v851, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11061,12 +11059,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 14911;
       goto LABEL_637;
     case 627:
-      if ( a4 != 12 || (v853 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Fu)) == 0LL )
+      if ( a4 != 12 || (v852 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0x9Fu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x2FCAB431u, 0LL);
       }
       IsCursorEnabled = CScaleTransform3DGeneratedT<CScaleTransform3D,CTransform3D>::SetCenterX(
-                          v853,
+                          v852,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -11080,10 +11078,10 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       {
         CComposition::FailFastOnMalformedPacket(0xAC200EDE, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
+      v894 = *(__m128i *)(a3 + 2);
       IsCursorEnabled = CSolidColorLegacyMilBrushGeneratedT<CSolidColorLegacyMilBrush,CLegacyMilBrush>::SetColor(
                           v112,
-                          &v895);
+                          &v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11093,13 +11091,13 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 629:
       if ( a4 != 12
-        || (v854 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0xA5u)) == 0LL
-        || (v855 = a3[2], v856 = 0LL, v855)
-        && (v856 = (struct CContent *)CResourceTable::GetResource((__int64)a6, v855, 0xA6u)) == 0LL )
+        || (v853 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0xA5u)) == 0LL
+        || (v854 = a3[2], v855 = 0LL, v854)
+        && (v855 = (struct CContent *)CResourceTable::GetResource((__int64)a6, v854, 0xA6u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x6A255A1Du, 0LL);
       }
-      IsCursorEnabled = CSuperWetInkVisualGeneratedT<CSuperWetInkVisual,CVisual>::SetSuperWetInkSource(v854, v856);
+      IsCursorEnabled = CSuperWetInkVisualGeneratedT<CSuperWetInkVisual,CVisual>::SetSuperWetInkSource(v853, v855);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11109,15 +11107,15 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 630:
       if ( a4 != 12
-        || (v857 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA8u)) == 0LL
-        || (v858 = a3[2], v859 = 0LL, v858)
-        && (v859 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v858, 0x29u)) == 0LL )
+        || (v856 = (CResource *)CResourceTable::GetResource((__int64)a6, a3[1], 0xA8u)) == 0LL
+        || (v857 = a3[2], v858 = 0LL, v857)
+        && (v858 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v857, 0x29u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x2FC76790u, 0LL);
       }
       IsCursorEnabled = CSynchronousSuperWetInkGeneratedT<CSynchronousSuperWetInk,CSuperWetSource>::SetReferenceSurface(
-                          v857,
-                          v859);
+                          v856,
+                          v858);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11127,15 +11125,15 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 631:
       if ( a4 != 12
-        || (v860 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0xA8u)) == 0LL
-        || (v861 = a3[2], v862 = 0LL, v861)
-        && (v862 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v861, 0x9Cu)) == 0LL )
+        || (v859 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0xA8u)) == 0LL
+        || (v860 = a3[2], v861 = 0LL, v860)
+        && (v861 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v860, 0x9Cu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x68EBEFBu, 0LL);
       }
       IsCursorEnabled = CSynchronousSuperWetInkGeneratedT<CSynchronousSuperWetInk,CSuperWetSource>::SetTipPointsSharedSection(
-                          v860,
-                          v862);
+                          v859,
+                          v861);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11190,15 +11188,15 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       goto LABEL_637;
     case 635:
       if ( a4 != 12
-        || (v863 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0xA8u)) == 0LL
-        || (v864 = a3[2], v865 = 0LL, v864)
-        && (v865 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v864, 0x9Cu)) == 0LL )
+        || (v862 = (struct CResource **)CResourceTable::GetResource((__int64)a6, a3[1], 0xA8u)) == 0LL
+        || (v863 = a3[2], v864 = 0LL, v863)
+        && (v864 = (struct CResource *)CResourceTable::GetResource((__int64)a6, v863, 0x9Cu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x9119EC9C, 0LL);
       }
       IsCursorEnabled = CSynchronousSuperWetInkGeneratedT<CSynchronousSuperWetInk,CSuperWetSource>::SetPerFrameDataSharedSection(
-                          v863,
-                          v865);
+                          v862,
+                          v864);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11297,23 +11295,23 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 15221;
       goto LABEL_637;
     case 642:
-      if ( a4 < 0xC || (v866 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xACu)) == 0LL )
+      if ( a4 < 0xC || (v865 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xACu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xA4D50E0B, 0LL);
       }
-      v907 = 0;
-      v867 = a3[2];
-      v925 = 0LL;
+      v906 = 0;
+      v866 = a3[2];
+      v924 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v867,
+                          v866,
                           0xABu,
-                          &v907,
-                          &v925,
+                          &v906,
+                          &v924,
                           (__int64)a6,
                           0);
-      v868 = v925;
+      v867 = v924;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -11321,39 +11319,39 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v964,
-        (__int64)v925,
-        v907);
-      v869 = CTransform3DGroupGeneratedT<CTransform3DGroup,CTransform3D>::SetOrAppendChildren(v866, (__int64)v964, 0);
-      v6 = v869;
-      if ( v869 < 0 )
+        v963,
+        (__int64)v924,
+        v906);
+      v868 = CTransform3DGroupGeneratedT<CTransform3DGroup,CTransform3D>::SetOrAppendChildren(v865, (__int64)v963, 0);
+      v6 = v868;
+      if ( v868 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v869, 0x3B91u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v868, 0x3B91u, 0LL);
       }
-      operator delete(v868);
+      operator delete(v867);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x3B93u, 0LL);
       }
       return v6;
     case 643:
-      if ( a4 < 0xC || (v870 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xACu)) == 0LL )
+      if ( a4 < 0xC || (v869 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xACu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x2D1B3C31u, 0LL);
       }
-      v908 = 0;
-      v871 = a3[2];
-      v926 = 0LL;
+      v907 = 0;
+      v870 = a3[2];
+      v925 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v871,
+                          v870,
                           0xABu,
-                          &v908,
-                          &v926,
+                          &v907,
+                          &v925,
                           (__int64)a6,
                           0);
-      v872 = v926;
+      v871 = v925;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -11361,39 +11359,39 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v965,
-        (__int64)v926,
-        v908);
-      v873 = CTransform3DGroupGeneratedT<CTransform3DGroup,CTransform3D>::SetOrAppendChildren(v870, (__int64)v965, 1);
-      v6 = v873;
-      if ( v873 < 0 )
+        v964,
+        (__int64)v925,
+        v907);
+      v872 = CTransform3DGroupGeneratedT<CTransform3DGroup,CTransform3D>::SetOrAppendChildren(v869, (__int64)v964, 1);
+      v6 = v872;
+      if ( v872 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v873, 0x3BAFu, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v872, 0x3BAFu, 0LL);
       }
-      operator delete(v872);
+      operator delete(v871);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x3BB1u, 0LL);
       }
       return v6;
     case 644:
-      if ( a4 < 0xC || (v874 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xADu)) == 0LL )
+      if ( a4 < 0xC || (v873 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xADu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x4D210Au, 0LL);
       }
-      v909 = 0;
-      v875 = a3[2];
-      v927 = 0LL;
+      v908 = 0;
+      v874 = a3[2];
+      v926 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v875,
+                          v874,
                           0xAAu,
-                          &v909,
-                          &v927,
+                          &v908,
+                          &v926,
                           (__int64)a6,
                           0);
-      v876 = v927;
+      v875 = v926;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -11401,39 +11399,39 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v966,
-        (__int64)v927,
-        v909);
-      v877 = CTransformGroupGeneratedT<CTransformGroup,CTransform>::SetOrAppendChildren(v874, (__int64)v966, 0);
-      v6 = v877;
-      if ( v877 < 0 )
+        v965,
+        (__int64)v926,
+        v908);
+      v876 = CTransformGroupGeneratedT<CTransformGroup,CTransform>::SetOrAppendChildren(v873, (__int64)v965, 0);
+      v6 = v876;
+      if ( v876 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v877, 0x3BCDu, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v876, 0x3BCDu, 0LL);
       }
-      operator delete(v876);
+      operator delete(v875);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x3BCFu, 0LL);
       }
       return v6;
     case 645:
-      if ( a4 < 0xC || (v878 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xADu)) == 0LL )
+      if ( a4 < 0xC || (v877 = (struct CResource ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xADu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xC01175B9, 0LL);
       }
-      v910 = 0;
-      v879 = a3[2];
-      v928 = 0LL;
+      v909 = 0;
+      v878 = a3[2];
+      v927 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v879,
+                          v878,
                           0xAAu,
-                          &v910,
-                          &v928,
+                          &v909,
+                          &v927,
                           (__int64)a6,
                           0);
-      v880 = v928;
+      v879 = v927;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -11441,27 +11439,27 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        v967,
-        (__int64)v928,
-        v910);
-      v881 = CTransformGroupGeneratedT<CTransformGroup,CTransform>::SetOrAppendChildren(v878, (__int64)v967, 1);
-      v6 = v881;
-      if ( v881 < 0 )
+        v966,
+        (__int64)v927,
+        v909);
+      v880 = CTransformGroupGeneratedT<CTransformGroup,CTransform>::SetOrAppendChildren(v877, (__int64)v966, 1);
+      v6 = v880;
+      if ( v880 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v881, 0x3BEBu, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v880, 0x3BEBu, 0LL);
       }
-      operator delete(v880);
+      operator delete(v879);
       if ( (v6 & 0x80000000) != 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x3BEDu, 0LL);
       }
       return v6;
     case 646:
-      if ( a4 != 12 || (v882 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAEu)) == 0LL )
+      if ( a4 != 12 || (v881 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAEu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x40BB2853u, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v882, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v881, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11470,12 +11468,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 15359;
       goto LABEL_637;
     case 647:
-      if ( a4 != 12 || (v883 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAEu)) == 0LL )
+      if ( a4 != 12 || (v882 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAEu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x37BC18C5u, 0LL);
       }
       IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetCacheInvalidationThresholdMinimum(
-                          v883,
+                          v882,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -11485,11 +11483,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 15377;
       goto LABEL_637;
     case 648:
-      if ( a4 != 12 || (v884 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAFu)) == 0LL )
+      if ( a4 != 12 || (v883 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAFu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xDF63500D, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v884, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetScaleX(v883, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11498,12 +11496,12 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 15395;
       goto LABEL_637;
     case 649:
-      if ( a4 != 12 || (v885 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAFu)) == 0LL )
+      if ( a4 != 12 || (v884 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAFu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xA864609B, 0LL);
       }
       IsCursorEnabled = CImageLegacyMilBrushGeneratedT<CImageLegacyMilBrush,CLegacyMilBrush>::SetCacheInvalidationThresholdMinimum(
-                          v885,
+                          v884,
                           *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
@@ -11513,11 +11511,11 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       Sizea = 15413;
       goto LABEL_637;
     case 650:
-      if ( a4 != 12 || (v886 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAFu)) == 0LL )
+      if ( a4 != 12 || (v885 = (float *)CResourceTable::GetResource((__int64)a6, a3[1], 0xAFu)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0x316D3121u, 0LL);
       }
-      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v886, *((float *)a3 + 2));
+      IsCursorEnabled = CScaleTransformGeneratedT<CScaleTransform,CTransform>::SetCenterX(v885, *((float *)a3 + 2));
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11547,19 +11545,19 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       {
         CComposition::FailFastOnMalformedPacket(0xAC6F9425, 0LL);
       }
-      v911 = 0;
+      v910 = 0;
       v114 = a3[2];
-      v929 = 0LL;
+      v928 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
                           v114,
                           0xB4u,
-                          &v911,
-                          &v929,
+                          &v910,
+                          &v928,
                           (__int64)a6,
                           0);
-      v115 = v929;
+      v115 = v928;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -11567,15 +11565,15 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
         goto LABEL_637;
       }
       gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-        &v968,
-        (__int64)v929,
-        v911);
-      v895 = v968;
-      v887 = CVisualGroup::SetVisuals(v113, &v895);
-      v6 = v887;
-      if ( v887 < 0 )
+        &v967,
+        (__int64)v928,
+        v910);
+      v894 = v967;
+      v886 = CVisualGroup::SetVisuals(v113, &v894);
+      v6 = v886;
+      if ( v886 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v887, 0x3C7Fu, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v886, 0x3C7Fu, 0LL);
       }
       operator delete(v115);
       if ( (v6 & 0x80000000) != 0 )
@@ -11585,23 +11583,23 @@ __int64 __fastcall CGlobalComposition::ProcessMessage(
       break;
     case 653:
       if ( a4 < 0xC
-        || (v888 = (CExcludeVisualReference ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xB7u)) == 0LL )
+        || (v887 = (CExcludeVisualReference ***)CResourceTable::GetResource((__int64)a6, a3[1], 0xB7u)) == 0LL )
       {
         CComposition::FailFastOnMalformedPacket(0xF489A384, 0LL);
       }
-      v912 = 0;
-      v889 = a3[2];
-      v930 = 0LL;
+      v911 = 0;
+      v888 = a3[2];
+      v929 = 0LL;
       IsCursorEnabled = CResource::UnmarshalResourceArray(
                           a3 + 3,
                           (int)v7 - 12,
-                          v889,
+                          v888,
                           0xB4u,
-                          &v912,
-                          &v930,
+                          &v911,
+                          &v929,
                           (__int64)a6,
                           0);
-      v890 = v930;
+      v889 = v929;
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled < 0 )
       {
@@ -11612,17 +11610,17 @@ LABEL_637:
       else
       {
         gsl::span<MilGradientStop const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
-          &v969,
-          (__int64)v930,
-          v912);
-        v895 = v969;
-        v891 = CVisualGroup::AppendVisuals(v888, &v895);
-        v6 = v891;
-        if ( v891 < 0 )
+          &v968,
+          (__int64)v929,
+          v911);
+        v894 = v968;
+        v890 = CVisualGroup::AppendVisuals(v887, &v894);
+        v6 = v890;
+        if ( v890 < 0 )
         {
-          MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v891, 0x3C9Du, 0LL);
+          MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v890, 0x3C9Du, 0LL);
         }
-        operator delete(v890);
+        operator delete(v889);
         if ( (v6 & 0x80000000) != 0 )
         {
           MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x3C9Fu, 0LL);
@@ -11634,10 +11632,10 @@ LABEL_637:
       {
         CComposition::FailFastOnMalformedPacket(0x13512F27u, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
+      v894 = *(__m128i *)(a3 + 2);
       IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetAlphaMargins(
                           v265,
-                          (const struct _MARGINS *)&v895);
+                          (const struct _MARGINS *)&v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11650,8 +11648,8 @@ LABEL_637:
       {
         CComposition::FailFastOnMalformedPacket(0x4C753064u, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
-      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetContentRelativeClientRect(v202, (__int64)&v895);
+      v894 = *(__m128i *)(a3 + 2);
+      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetContentRelativeClientRect(v202, (__int64)&v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11664,8 +11662,8 @@ LABEL_637:
       {
         CComposition::FailFastOnMalformedPacket(0x8E9FF61u, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
-      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetContentRelativeWindowRect(v210, (__int64)&v895);
+      v894 = *(__m128i *)(a3 + 2);
+      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetContentRelativeWindowRect(v210, (__int64)&v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11687,12 +11685,12 @@ LABEL_637:
       Sizea = 15591;
       goto LABEL_637;
     case 658:
-      if ( a4 != 24 || (v892 = CResourceTable::GetResource((__int64)a6, a3[1], 0xBCu)) == 0 )
+      if ( a4 != 24 || (v891 = CResourceTable::GetResource((__int64)a6, a3[1], 0xBCu)) == 0 )
       {
         CComposition::FailFastOnMalformedPacket(0x490A7C7Bu, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
-      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetExtendedBounds(v892, &v895);
+      v894 = *(__m128i *)(a3 + 2);
+      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetExtendedBounds(v891, &v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11786,8 +11784,8 @@ LABEL_637:
       {
         CComposition::FailFastOnMalformedPacket(0x4A7C824Cu, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
-      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetMaximizedClipMargins(v303, &v895);
+      v894 = *(__m128i *)(a3 + 2);
+      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetMaximizedClipMargins(v303, &v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {
@@ -11815,8 +11813,8 @@ LABEL_637:
       {
         CComposition::FailFastOnMalformedPacket(0x2DE34708u, 0LL);
       }
-      v895 = *(__m128i *)(a3 + 2);
-      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetSourceModifications(v266, &v895);
+      v894 = *(__m128i *)(a3 + 2);
+      IsCursorEnabled = CWindowNodeGeneratedT<CWindowNode,CVisual>::SetSourceModifications(v266, &v894);
       v6 = IsCursorEnabled;
       if ( IsCursorEnabled >= 0 )
       {

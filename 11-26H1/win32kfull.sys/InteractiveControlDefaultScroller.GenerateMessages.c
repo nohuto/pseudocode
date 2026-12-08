@@ -33,7 +33,7 @@ __int64 __fastcall InteractiveControlDefaultScroller::GenerateMessages(
   v13 = 0LL;
   if ( (unsigned int)(a3 - 1) <= 1 )
   {
-    updated = InteractiveControlDefaultScroller::UpdateWindow(a1, &v13, a3);
+    updated = InteractiveControlDefaultScroller::UpdateWindow(a1, &v13);
     v7 = updated;
     if ( updated >= 0 )
     {
@@ -43,7 +43,7 @@ __int64 __fastcall InteractiveControlDefaultScroller::GenerateMessages(
       {
         if ( (_DWORD)v14 )
         {
-          InteractiveControlDefaultScroller::Reset(a1, v13, a3);
+          InteractiveControlDefaultScroller::Reset(a1, v13);
         }
         v10 = *((_DWORD *)a1 + 15);
         v11 = *(unsigned int *)(a2 + 24);
@@ -51,15 +51,15 @@ __int64 __fastcall InteractiveControlDefaultScroller::GenerateMessages(
         {
           *((_DWORD *)a1 + 15) = v11;
           v7 = 0;
-          InteractiveControlDefaultScroller::Reset(a1, v13, a3);
+          InteractiveControlDefaultScroller::Reset(a1, v13);
           return v7;
         }
         *((_DWORD *)a1 + 15) = v11;
-        updated = InteractiveControlDefaultScroller::UpdateBallistics(a1, v11, a3, (__int64)a4);
+        updated = InteractiveControlDefaultScroller::UpdateBallistics(a1, v11);
         v7 = updated;
         if ( updated >= 0 )
         {
-          updated = InteractiveControlDefaultScroller::GenerateWheelDelta(a1, (__int16 *)&v15, a3, (__int64)a4);
+          updated = InteractiveControlDefaultScroller::GenerateWheelDelta(a1, (__int16 *)&v15);
           v7 = updated;
           if ( updated >= 0 )
           {

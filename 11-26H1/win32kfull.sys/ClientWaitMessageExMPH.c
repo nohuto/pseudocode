@@ -9,7 +9,7 @@
  *     RtlCopyFromUser
  */
 
-volatile void *__fastcall ClientWaitMessageExMPH(__int64 a1, __int64 a2)
+volatile void *__fastcall ClientWaitMessageExMPH(int a1, int a2)
 {
   __int64 v2; // rdx
   __int64 v3; // rcx
@@ -28,7 +28,7 @@ volatile void *__fastcall ClientWaitMessageExMPH(__int64 a1, __int64 a2)
   v10 = 0;
   v12 = a1;
   v13 = a2;
-  LODWORD(Destination) = GET_USERCRIT_DISPOSITION(a1, a2);
+  LODWORD(Destination) = GET_USERCRIT_DISPOSITION();
   v4 = 1;
   HIDWORD(Destination) = 1;
   if ( (_DWORD)Destination )

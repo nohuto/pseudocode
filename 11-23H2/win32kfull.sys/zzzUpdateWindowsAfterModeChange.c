@@ -29,26 +29,19 @@ void __fastcall zzzUpdateWindowsAfterModeChange(int a1, int a2)
   unsigned __int64 v5; // rbp
   __int64 *v6; // r15
   __int64 v7; // rdi
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // rax
+  __int64 v8; // rcx
+  __int64 v9; // rax
   __int64 *NewMonitor; // rax
-  __int64 v12; // rcx
-  int v13; // r14d
-  __int64 v14; // rdx
+  __int64 v11; // rcx
+  int v12; // r14d
   __int64 RedirectionBitmap; // rax
-  unsigned int v16; // eax
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  int v19; // eax
-  int v20; // r9d
-  int v21; // r12d
-  int v22; // ecx
-  __int16 v23; // bx
-  bool v24; // zf
-  int v25; // [rsp+78h] [rbp+10h]
-  char v26; // [rsp+80h] [rbp+18h] BYREF
-  HSURF v27; // [rsp+88h] [rbp+20h] BYREF
+  int v14; // eax
+  int v15; // r9d
+  int v16; // r12d
+  int v17; // ecx
+  __int16 BitmapDpiScaleValue; // ax
+  char v19; // [rsp+80h] [rbp+18h] BYREF
+  HSURF v20; // [rsp+88h] [rbp+20h] BYREF
 
   ++gdwDeferWinEvent;
   GreLockVisRgn(*(_QWORD *)(gpDispInfo + 40LL));
@@ -57,7 +50,7 @@ void __fastcall zzzUpdateWindowsAfterModeChange(int a1, int a2)
   v6 = (__int64 *)gpKernelHandleTable;
   while ( v4 <= v5 )
   {
-    v27 = 0LL;
+    v20 = 0LL;
     if ( *(_BYTE *)(v4 + 24) == 1 )
     {
       v7 = *v6;
@@ -65,13 +58,13 @@ void __fastcall zzzUpdateWindowsAfterModeChange(int a1, int a2)
       {
         goto LABEL_9;
       }
-      v9 = *(_QWORD *)(v7 + 24);
-      v10 = 0LL;
-      if ( v9 )
+      v8 = *(_QWORD *)(v7 + 24);
+      v9 = 0LL;
+      if ( v8 )
       {
-        v10 = *(_QWORD *)(v9 + 104);
+        v9 = *(_QWORD *)(v8 + 104);
       }
-      if ( *(_QWORD *)(v7 + 104) == v10 )
+      if ( *(_QWORD *)(v7 + 104) == v9 )
       {
 LABEL_9:
         NewMonitor = (__int64 *)ValidateHmonitorNoRip(*(_QWORD *)(*(_QWORD *)(v7 + 40) + 256LL));
@@ -81,28 +74,27 @@ LABEL_9:
         }
         UpdateMonitorForWindowAndChildren((struct tagWND **)v7, NewMonitor, 0LL, 0);
       }
-      v12 = *(_QWORD *)(v7 + 40);
-      if ( (*(_BYTE *)(v12 + 27) & 0x20) != 0
-        && (*(_BYTE *)(v12 + 26) & 0x20) == 0
+      v11 = *(_QWORD *)(v7 + 40);
+      if ( (*(_BYTE *)(v11 + 27) & 0x20) != 0
+        && (*(_BYTE *)(v11 + 26) & 0x20) == 0
         && (a1 || (unsigned int)IsWindowDesktopComposed(v7)) )
       {
         *(_DWORD *)(v7 + 320) &= ~0x20000u;
-        v13 = GetRedirectionBitmap(v7, v8) == 0;
-        RedirectionBitmap = GetRedirectionBitmap(v7, v14);
+        v12 = GetRedirectionBitmap(v7) == 0;
+        RedirectionBitmap = GetRedirectionBitmap(v7);
         if ( (unsigned int)GreIsReusedDeviceDependentBitmap(RedirectionBitmap) )
         {
           a2 = 1;
         }
-        v25 = a2;
-        v16 = RecreateRedirectionBitmap((void **)v7, 0, 0, a2, 0, (HBRUSH *)&v27);
-        LOBYTE(v19) = IsDesktopWindow(v7, v17, v18, v16);
-        v21 = v19;
-        if ( v27 )
+        RecreateRedirectionBitmap((void **)v7, 0, 0, a2, 0, (HBRUSH *)&v20);
+        LOBYTE(v14) = IsDesktopWindow(v7);
+        v16 = v14;
+        if ( v20 )
         {
-          if ( !v19
-            && v20 < 0
+          if ( !v14
+            && v15 < 0
             && (*(_DWORD *)(*(_QWORD *)(v7 + 40) + 232LL) & 2) != 0
-            && (unsigned int)RestoreOldRedirectionBitmap((void **)v7, (HBITMAP)v27) )
+            && (unsigned int)RestoreOldRedirectionBitmap((void **)v7, (HBITMAP)v20) )
           {
             goto LABEL_33;
           }
@@ -112,34 +104,32 @@ LABEL_9:
             {
               if ( (*(_DWORD *)(**(_QWORD **)(*((_QWORD *)PtiCurrentShared() + 58) + 8LL) + 64LL) & 1) != 0 )
               {
-                v22 = *(_DWORD *)(*(_QWORD *)(v7 + 40) + 288LL);
-                if ( (v22 & 0xF) == 0 && (v22 & 0x40000000) != 0 )
+                v17 = *(_DWORD *)(*(_QWORD *)(v7 + 40) + 288LL);
+                if ( (v17 & 0xF) == 0 && (v17 & 0x40000000) != 0 )
                 {
-                  v23 = 96 * GreGetBitmapDpiScaleValue((__int64)v27);
-                  v24 = v23 == (__int16)GreGetScaledLogPixels(*(unsigned __int16 *)(*(_QWORD *)(v7 + 40) + 284LL));
-                  a2 = v25;
-                  v13 |= !v24;
+                  BitmapDpiScaleValue = GreGetBitmapDpiScaleValue((__int64)v20);
+                  v12 |= 96 * BitmapDpiScaleValue != (unsigned __int16)GreGetScaledLogPixels(*(unsigned __int16 *)(*(_QWORD *)(v7 + 40) + 284LL));
                 }
               }
             }
           }
-          DeleteOrSetRedirectionBitmap(v7, (__int64)v27, 1);
+          DeleteOrSetRedirectionBitmap(v7, (__int64)v20, 1);
         }
-        if ( !v21 )
+        if ( !v16 )
         {
 LABEL_33:
-          if ( !v13 )
+          if ( !v12 )
           {
             goto LABEL_4;
           }
         }
-        AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v26);
+        AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v19);
         zzzLockDisplayAreaAndInvalidateDCCache(v7, 0, 0LL);
-        if ( v13 )
+        if ( v12 )
         {
           xxxInternalInvalidate((struct tagWND *)v7, (HRGN)1, 0x401u);
         }
-        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v26);
+        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)&v19);
       }
     }
 LABEL_4:

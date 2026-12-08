@@ -12,27 +12,20 @@
  */
 
 int __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_ClassRanges(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
   int result; // eax
-  __int64 v5; // rcx
-  unsigned __int16 v6; // bx
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  int v9; // eax
-  __int64 v10; // rcx
-  unsigned __int16 v11; // ax
-  __int64 *v12; // rcx
-  unsigned __int16 v13; // r8
+  __int64 v3; // rcx
+  unsigned __int16 v4; // bx
+  int v5; // eax
+  __int64 v6; // rcx
+  unsigned __int16 v7; // ax
+  __int64 *v8; // rcx
+  unsigned __int16 v9; // r8
 
   while ( 1 )
   {
-    result = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_ClassAtom(
-               a1,
-               a2,
-               a3);
+    result = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_ClassAtom(a1);
     if ( !result )
     {
       break;
@@ -41,21 +34,15 @@ int __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_tra
     {
       if ( !*(_DWORD *)(a1 + 116) && (*(_DWORD *)(a1 + 128) & 0x100000) == 0 )
       {
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v5, 2u);
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v3, 2u);
         __debugbreak();
       }
       if ( *(_DWORD *)(a1 + 124) == 45 )
       {
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-          (unsigned __int16 **)a1,
-          a2,
-          a3);
-        v6 = *(_WORD *)(a1 + 116);
-        v9 = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_ClassAtom(
-               a1,
-               v7,
-               v8);
-        if ( !v9 )
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
+        v4 = *(_WORD *)(a1 + 116);
+        v5 = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_ClassAtom(a1);
+        if ( !v5 )
         {
           std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_char_to_class(
             a1 + 64,
@@ -64,28 +51,28 @@ int __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_tra
                    a1 + 64,
                    45LL);
         }
-        if ( v9 == 2 )
+        if ( v5 == 2 )
         {
-          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v10, 8u);
+          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v6, 8u);
           __debugbreak();
         }
         if ( (*(_DWORD *)(a1 + 112) & 0x800) != 0 )
         {
-          v11 = std::_Regex_traits<unsigned short>::translate(*(__int64 **)(a1 + 104), *(_WORD *)(a1 + 116));
-          v12 = *(__int64 **)(a1 + 104);
-          *(_DWORD *)(a1 + 116) = v11;
-          v6 = std::_Regex_traits<unsigned short>::translate(v12, v6);
+          v7 = std::_Regex_traits<unsigned short>::translate(*(__int64 **)(a1 + 104), *(_WORD *)(a1 + 116));
+          v8 = *(__int64 **)(a1 + 104);
+          *(_DWORD *)(a1 + 116) = v7;
+          v4 = std::_Regex_traits<unsigned short>::translate(v8, v4);
         }
-        v13 = *(_WORD *)(a1 + 116);
-        if ( v13 < v6 )
+        v9 = *(_WORD *)(a1 + 116);
+        if ( v9 < v4 )
         {
-          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v10, 8u);
+          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v6, 8u);
           __debugbreak();
         }
         std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_range(
           a1 + 64,
-          v6,
-          v13);
+          v4,
+          v9);
       }
       else
       {

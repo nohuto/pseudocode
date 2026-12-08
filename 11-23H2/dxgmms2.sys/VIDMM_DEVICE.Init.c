@@ -48,11 +48,9 @@ __int64 __fastcall VIDMM_DEVICE::Init(VIDMM_DEVICE *this, char a2, struct _KTHRE
   __int64 v36; // r8
   __int64 v37; // rcx
   __int64 v38; // r8
-  __int64 v39; // rcx
-  __int64 v40; // r8
-  __int64 v41; // rdi
-  __int64 v42; // rcx
-  __int64 v43; // r8
+  __int64 v39; // rdx
+  __int64 v40; // rcx
+  __int64 v41; // r8
 
   if ( g_IsInternalReleaseOrDbg )
   {
@@ -83,15 +81,7 @@ __int64 __fastcall VIDMM_DEVICE::Init(VIDMM_DEVICE *this, char a2, struct _KTHRE
   if ( !v7 )
   {
     WdLogSingleEntry1(1LL, 390LL);
-    DxgkLogInternalTriageEvent(
-      v35,
-      0x40000LL,
-      v36,
-      (__int64)L"Trying to open device on a non DX process.",
-      390LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v35, 0x40000LL, v36);
     return 3221225473LL;
   }
   if ( *((_QWORD *)this + 3) )
@@ -101,15 +91,7 @@ __int64 __fastcall VIDMM_DEVICE::Init(VIDMM_DEVICE *this, char a2, struct _KTHRE
     {
       _InterlockedAdd(&dword_1C00767B8, 1u);
       WdLogSingleEntry1(6LL, 406LL);
-      DxgkLogInternalTriageEvent(
-        v37,
-        262145LL,
-        v38,
-        (__int64)L"Adapter couldn't be opened for the current process.",
-        406LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v37, 262145LL, v38);
       return (unsigned int)v8;
     }
     *((_BYTE *)this + 58) |= 1u;
@@ -127,15 +109,9 @@ __int64 __fastcall VIDMM_DEVICE::Init(VIDMM_DEVICE *this, char a2, struct _KTHRE
   {
     _InterlockedAdd(&dword_1C00767BC, 1u);
     WdLogSingleEntry1(6LL, 423LL);
-    DxgkLogInternalTriageEvent(
-      v39,
-      262145LL,
-      v40,
-      (__int64)L"Couldn't allocate memory for device commitment information.",
-      423LL,
-      0LL,
-      0LL,
-      0LL);
+    v39 = 262145LL;
+LABEL_61:
+    DxgkLogInternalTriageEvent(v40, v39, v41);
     return 3221225495LL;
   }
   for ( i = 0; i < *((_DWORD *)this + 16); *v13 = v13 )
@@ -178,7 +154,6 @@ __int64 __fastcall VIDMM_DEVICE::Init(VIDMM_DEVICE *this, char a2, struct _KTHRE
   *((_QWORD *)this + 10) = v19;
   if ( !v19 )
   {
-    v41 = 448LL;
     WdLogSingleEntry1(1LL, 448LL);
     goto LABEL_60;
   }
@@ -212,7 +187,6 @@ __int64 __fastcall VIDMM_DEVICE::Init(VIDMM_DEVICE *this, char a2, struct _KTHRE
   *((_QWORD *)this + 11) = v24;
   if ( !v24 )
   {
-    v41 = 455LL;
     WdLogSingleEntry1(1LL, 455LL);
     goto LABEL_60;
   }
@@ -248,19 +222,10 @@ __int64 __fastcall VIDMM_DEVICE::Init(VIDMM_DEVICE *this, char a2, struct _KTHRE
     *((_QWORD *)this + 12) = v33;
     if ( !v33 )
     {
-      v41 = 471LL;
       WdLogSingleEntry1(1LL, 471LL);
 LABEL_60:
-      DxgkLogInternalTriageEvent(
-        v42,
-        0x40000LL,
-        v43,
-        (__int64)L"Failed to allocate memory for VIDMM_DEVICE_PAGING_QUEUE",
-        v41,
-        0LL,
-        0LL,
-        0LL);
-      return 3221225495LL;
+      v39 = 0x40000LL;
+      goto LABEL_61;
     }
   }
   v25 = 0;

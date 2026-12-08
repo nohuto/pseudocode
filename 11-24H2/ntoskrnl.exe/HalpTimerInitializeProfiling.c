@@ -12,59 +12,57 @@
  *     HalpTimerGetInternalData
  */
 
-__int64 __fastcall HalpTimerInitializeProfiling(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 HalpTimerInitializeProfiling()
 {
-  __int64 v4; // rbx
-  int v5; // edi
-  __int64 v6; // r9
-  int v7; // ecx
+  __int64 v0; // rbx
+  int v1; // edi
+  __int64 v2; // r9
+  int v3; // ecx
   __int64 InternalData; // rax
-  __int64 v9; // rax
-  int v11; // [rsp+40h] [rbp-28h] BYREF
-  __int128 v12; // [rsp+48h] [rbp-20h] BYREF
+  __int64 v5; // rax
+  __int128 v7; // [rsp+48h] [rbp-20h] BYREF
 
-  v4 = HalpProfileTimer;
-  v5 = 0;
-  v12 = 0LL;
-  if ( HalpProfileData || (HalpProfileData = (__int64)HalpMmAllocatePerProcessorMemory(296LL, a2, a3, a4)) != 0 )
+  v0 = HalpProfileTimer;
+  v1 = 0;
+  v7 = 0LL;
+  if ( HalpProfileData || (HalpProfileData = (__int64)HalpMmAllocatePerProcessorMemory(296)) != 0 )
   {
-    v11 = 10000;
-    HalpSetProfileSourceInterval(0LL, (__int64)&v11);
+    HalpSetProfileSourceInterval(0LL);
     if ( KeGetPcr()->Prcb.Number )
     {
-      if ( v4 )
+      if ( v0 )
       {
         HalpInterruptSetIdtEntry(
           0xFDu,
           (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpTimerProfileInterrupt,
           15,
-          v6,
+          v2,
           -3LL);
-        if ( (*(_DWORD *)(v4 + 224) & 1) != 0 )
+        if ( (*(_DWORD *)(v0 + 224) & 1) != 0 )
         {
-          InternalData = HalpTimerGetInternalData(v4);
-          v5 = guard_dispatch_icall_no_overrides(InternalData);
-          if ( v5 >= 0 )
+          InternalData = HalpTimerGetInternalData(v0);
+          v1 = guard_dispatch_icall_no_overrides(InternalData);
+          if ( v1 >= 0 )
           {
-            v9 = HalpTimerGetInternalData(v4);
-            guard_dispatch_icall_no_overrides(v9);
+            v5 = HalpTimerGetInternalData(v0);
+            guard_dispatch_icall_no_overrides(v5);
           }
         }
       }
     }
-    else if ( v4 )
+    else if ( v0 )
     {
-      v7 = *(_DWORD *)KiGlobalState;
-      *((_QWORD *)&v12 + 1) = (unsigned __int16)(*(_DWORD *)KiGlobalState >> 6);
-      *(_QWORD *)&v12 = 1LL << (v7 & 0x3F);
+      v3 = *(_DWORD *)KiGlobalState;
+      *((_QWORD *)&v7 + 1) = (unsigned __int16)(*(_DWORD *)KiGlobalState >> 6);
+      *(_QWORD *)&v7 = 1LL << (v3 & 0x3F);
       return (unsigned int)HalpTimerConfigureInterrupt(
-                             v4,
+                             v0,
                              253,
                              15,
-                             v6,
+                             v2,
                              -3LL,
                              1,
-                             &v12,
+                             &v7,
                              (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpTimerProfileInterrupt);
     }
   }
@@ -72,5 +70,5 @@ __int64 __fastcall HalpTimerInitializeProfiling(__int64 a1, __int64 a2, __int64 
   {
     return (unsigned int)-1073741801;
   }
-  return (unsigned int)v5;
+  return (unsigned int)v1;
 }

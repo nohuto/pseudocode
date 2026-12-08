@@ -31,7 +31,7 @@ ULONG_PTR __fastcall ExAcquireAutoExpandPushLockShared(ULONG_PTR BugCheckParamet
   v5 = BugCheckParameter1 & 2;
   if ( (BugCheckParameter1 & 2) == 0 )
   {
-    v4 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v4 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   }
   v6 = *(unsigned int *)(BugCheckParameter2 + 8);
   if ( (v6 & 1) != 0 )

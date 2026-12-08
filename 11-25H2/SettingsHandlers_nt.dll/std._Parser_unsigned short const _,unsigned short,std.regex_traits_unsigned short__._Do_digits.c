@@ -19,7 +19,6 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
   unsigned __int16 v9; // ax
   __int64 v10; // rcx
   int v11; // r8d
-  __int64 v12; // rdx
 
   *(_DWORD *)(a1 + 116) = 0;
   while ( a3 )
@@ -62,7 +61,6 @@ LABEL_12:
       return a3;
     }
     v11 = *(_DWORD *)(a1 + 116);
-    v12 = (unsigned int)((0x7FFFFFFF - (int)v10) >> 31);
     if ( v11 > (0x7FFFFFFF - (int)v10) / a2 )
     {
       std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v10, a4);
@@ -70,10 +68,7 @@ LABEL_12:
     }
     --a3;
     *(_DWORD *)(a1 + 116) = v10 + a2 * v11;
-    LODWORD(v12) = (0x7FFFFFFF - (int)v10) % a2;
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-      (unsigned __int16 **)a1,
-      v12);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
   }
   return a3;
 }

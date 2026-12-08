@@ -8,18 +8,13 @@
  */
 
 char __fastcall winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::~com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>(
-        __int64 *a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 *a1)
 {
   char result; // al
 
   if ( *a1 )
   {
-    return winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref(
-             a1,
-             a2,
-             a3);
+    return winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref(a1);
   }
   return result;
 }

@@ -13,26 +13,25 @@ char __fastcall PersonalizeSettingsTelemetry::LockScreenUserClickedRemoveWidget<
 {
   const struct _tlgProvider_t *v2; // rax
   __int64 v3; // r8
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int64 v7; // [rsp+48h] [rbp+10h] BYREF
-  const WCHAR *v8; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v4; // r9
+  __int64 v6; // [rsp+48h] [rbp+10h] BYREF
+  const WCHAR *v7; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = PersonalizeSettingsLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v2 > 5u )
   {
-    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL, v3, v2);
+    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL);
     if ( (_BYTE)v2 )
     {
-      v8 = *a1;
-      v7 = 0x2000000LL;
+      v7 = *a1;
+      v6 = 0x2000000LL;
       LOBYTE(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
-                     v5,
-                     byte_1803542B2,
                      v4,
-                     v5,
-                     &v8,
-                     (__int64)&v7);
+                     byte_1803542B2,
+                     v3,
+                     v4,
+                     &v7,
+                     (__int64)&v6);
     }
   }
   return (char)v2;

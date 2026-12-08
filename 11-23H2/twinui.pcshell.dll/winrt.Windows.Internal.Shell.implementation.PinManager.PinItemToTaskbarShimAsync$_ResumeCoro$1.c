@@ -105,7 +105,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Pin
                 (__int64)(a1 + 568),
                 (__int64)v9);
         *((_QWORD *)a1 + 18) = v11;
-        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v11) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_9;
         }

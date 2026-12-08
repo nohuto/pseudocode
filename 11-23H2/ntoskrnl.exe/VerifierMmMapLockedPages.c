@@ -34,7 +34,7 @@ __int64 __fastcall VerifierMmMapLockedPages(ULONG_PTR BugCheckParameter2, __int6
          1LL);
   if ( v4 && (MmVerifierData & 0x1000) != 0 )
   {
-    ViTargetAddToCounter(retaddr, 200LL, 0xD0u, *(unsigned int *)(BugCheckParameter2 + 40));
+    ViTargetAddToCounter(retaddr, 0xC8u, 0xD0u, *(unsigned int *)(BugCheckParameter2 + 40));
   }
   return v4;
 }

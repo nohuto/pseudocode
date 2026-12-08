@@ -20,7 +20,7 @@ __int64 __fastcall KiSaveNpxState(__int64 a1, int a2)
     result = SharedUserData.XState.EnabledFeatures & 0xFFFFFFFC;
     if ( (SharedUserData.XState.EnabledFeatures & 0xFFFFFFFC) != 0 )
     {
-      return RtlXSave((_DWORD *)(*(int *)(a1 + 1248) + a1 + 720), (unsigned int)result, 1048584LL);
+      return RtlXSave((_DWORD *)(*(int *)(a1 + 1248) + a1 + 720), (unsigned int)result);
     }
   }
   return result;

@@ -19,14 +19,13 @@ _BOOL8 __fastcall NtUserProcessInkFeedbackCommand(unsigned int a1, volatile void
   __int64 v8; // rcx
   volatile void *v9; // rax
   void *v10; // rsi
-  int v11; // edx
-  __int64 v12; // r8
+  __int64 v11; // rdx
   int InkProcessor; // edi
-  struct InkProcessor *v15; // [rsp+78h] [rbp+20h] BYREF
+  struct InkProcessor *v14; // [rsp+78h] [rbp+20h] BYREF
 
   v3 = a3;
   v6 = 0;
-  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v15, 1LL);
+  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v14, 1LL);
   if ( (_DWORD)v3 )
   {
     ProbeForRead(a2, v3, 1u);
@@ -37,11 +36,11 @@ _BOOL8 __fastcall NtUserProcessInkFeedbackCommand(unsigned int a1, volatile void
       RtlCopyVolatileMemory(v9, a2, v3);
       if ( a1 < 5 )
       {
-        v15 = 0LL;
-        InkProcessor = GetInkProcessor(&v15, v11, v12);
+        v14 = 0LL;
+        InkProcessor = GetInkProcessor(&v14, v11);
         if ( InkProcessor >= 0 )
         {
-          InkProcessor = InkProcessor::ProcessInkFeedbackCommand((__int64)v15, a1, (__int64)v10, (unsigned int)v3);
+          InkProcessor = InkProcessor::ProcessInkFeedbackCommand((__int64)v14, a1, (__int64)v10, (unsigned int)v3);
         }
       }
       else

@@ -49,10 +49,7 @@ _OWORD *__fastcall EditionPointerWindowHitTest(
   }
   else
   {
-    v15 = *(struct tagWND **)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState((_DWORD)a1, (_DWORD)a2, a3)
-                                                                + 19840)
-                                                    + 488LL)
-                                        + 8LL)
+    v15 = *(struct tagWND **)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 19840) + 488LL) + 8LL)
                             + 24LL);
     Win32HM_LockIntoThread<1>((__int64)a2, (__int64)v15, (__int64 *)BugCheckParameter3);
   }

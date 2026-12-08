@@ -10,9 +10,9 @@
  */
 
 __int64 __fastcall VfAvlInitializeTreeEx(
-        __int64 *TableContext,
+        _QWORD *TableContext,
         __int64 a2,
-        __int64 a3,
+        int a3,
         void (__cdecl *a4)(_RTL_AVL_TABLE *Table, PVOID Buffer))
 {
   __int64 v6; // rdi
@@ -26,10 +26,10 @@ __int64 __fastcall VfAvlInitializeTreeEx(
   TableContext[1] = 0LL;
   *TableContext = a2;
   v6 = 32LL;
-  if ( (_DWORD)a3 || !ViAvlInitialized )
+  if ( a3 || !ViAvlInitialized )
   {
     v8 = 16;
-    if ( (_DWORD)a3 )
+    if ( a3 )
     {
       v8 = a3;
     }
@@ -42,7 +42,7 @@ __int64 __fastcall VfAvlInitializeTreeEx(
   *((_DWORD *)TableContext + 7) = v7;
   if ( a2 )
   {
-    MaximumProcessorCount = HalQueryMaximumProcessorCount((__int64)TableContext, a2, a3, (__int64)a4);
+    MaximumProcessorCount = HalQueryMaximumProcessorCount();
     if ( MaximumProcessorCount < 0x40 )
     {
       if ( MaximumProcessorCount < 0x20 )
@@ -67,7 +67,7 @@ __int64 __fastcall VfAvlInitializeTreeEx(
     v6 = 1LL;
   }
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 192 * v6, 'TAfV');
-  TableContext[2] = (__int64)Pool2;
+  TableContext[2] = Pool2;
   if ( !Pool2 )
   {
     return 3221225495LL;

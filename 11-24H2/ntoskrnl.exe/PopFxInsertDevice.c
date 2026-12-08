@@ -21,7 +21,7 @@ void __fastcall PopFxInsertDevice(__int64 a1, __int64 a2, _QWORD *a3)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL);
   v6 = _interlockedbittestandset64((volatile signed __int32 *)&PopFxDeviceListLock, 0LL);
   v7 = v5;
   if ( v6 )

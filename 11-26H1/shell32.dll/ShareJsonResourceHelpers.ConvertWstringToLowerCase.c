@@ -12,39 +12,39 @@
  */
 
 // Hidden C++ exception states: #wind=2
-_QWORD *__fastcall ShareJsonResourceHelpers::ConvertWstringToLowerCase(_QWORD *a1, char **a2, __int64 a3, __int64 a4)
+_QWORD *__fastcall ShareJsonResourceHelpers::ConvertWstringToLowerCase(_QWORD *a1, char **a2)
 {
-  unsigned __int64 v6; // rdx
-  unsigned __int16 *v7; // rbp
-  unsigned __int16 *v8; // rsi
-  unsigned __int16 v9; // ax
-  _QWORD v11[2]; // [rsp+30h] [rbp-38h] BYREF
+  unsigned __int64 v4; // rdx
+  unsigned __int16 *v5; // rbp
+  unsigned __int16 *v6; // rsi
+  unsigned __int16 v7; // ax
+  _QWORD v9[2]; // [rsp+30h] [rbp-38h] BYREF
 
-  v11[1] = a2;
+  v9[1] = a2;
   *(_OWORD *)a1 = 0LL;
   a1[2] = 0LL;
   a1[3] = 7LL;
   *(_WORD *)a1 = 0;
-  v6 = (unsigned __int64)a2[2];
-  if ( v6 >= 8 )
+  v4 = (unsigned __int64)a2[2];
+  if ( v4 >= 8 )
   {
-    std::wstring::_Reallocate_grow_by<_lambda_5cdc185ba60ed6f7edaa6b7926dfdcee_,>(a1, v6);
+    std::wstring::_Reallocate_grow_by<_lambda_5cdc185ba60ed6f7edaa6b7926dfdcee_,>(a1, v4);
     a1[2] = 0LL;
   }
-  v7 = (unsigned __int16 *)*std::wstring::end(a2, v11, a3, a4);
+  v5 = (unsigned __int16 *)*std::wstring::end(a2, v9);
   if ( (unsigned __int64)a2[3] <= 7 )
   {
-    v8 = (unsigned __int16 *)a2;
+    v6 = (unsigned __int16 *)a2;
   }
   else
   {
-    v8 = (unsigned __int16 *)*a2;
+    v6 = (unsigned __int16 *)*a2;
   }
-  while ( v8 != v7 )
+  while ( v6 != v5 )
   {
-    v9 = ((__int64 (__fastcall *)(_QWORD))_o_towlower)(*v8);
-    std::wstring::push_back(a1, v9);
-    ++v8;
+    v7 = ((__int64 (__fastcall *)(_QWORD))_o_towlower)(*v6);
+    std::wstring::push_back(a1, v7);
+    ++v6;
   }
   std::wstring::_Tidy_deallocate(a2);
   return a1;

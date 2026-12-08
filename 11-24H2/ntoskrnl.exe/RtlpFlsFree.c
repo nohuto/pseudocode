@@ -55,7 +55,7 @@ __int64 __fastcall RtlpFlsFree(__int64 a1, int a2)
     {
       v8 = 0LL;
     }
-    v10 = KeAbPreAcquire(v6 + 8 * ((unsigned int)v5 + 4 * v5 + 1), 0LL, 0LL);
+    v10 = KeAbPreAcquire(v6 + 8 * ((unsigned int)v5 + 4 * v5 + 1), 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
     {
@@ -144,7 +144,7 @@ LABEL_18:
       ExfTryToWakePushLock((volatile signed __int64 *)v7);
     }
     KeAbPostRelease((ULONG_PTR)v7);
-    v23 = KeAbPreAcquire((__int64)&PspTlsContext, 0LL, 0LL);
+    v23 = KeAbPreAcquire((__int64)&PspTlsContext, 0LL);
     v24 = _interlockedbittestandset64((volatile signed __int32 *)&PspTlsContext, 0LL);
     v25 = v23;
     if ( v24 )

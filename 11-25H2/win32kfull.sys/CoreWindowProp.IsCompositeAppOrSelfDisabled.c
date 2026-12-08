@@ -29,19 +29,17 @@ __int64 __fastcall CoreWindowProp::IsCompositeAppOrSelfDisabled(const struct tag
   __int64 v13; // rax
   __int64 v14; // rdx
   __int64 v15; // rcx
-  __int64 v16; // rdx
+  __int64 v16; // rax
   __int64 v17; // rcx
-  __int64 v18; // rax
-  __int64 v19; // rcx
-  tagObjLock **v20; // r15
-  int v21; // r12d
-  __int64 v22; // rdx
+  tagObjLock **v18; // r15
+  int v19; // r12d
+  __int64 v20; // rdx
   __int64 Prop; // rbp
-  __int64 v24[2]; // [rsp+20h] [rbp-68h] BYREF
-  char v25; // [rsp+30h] [rbp-58h]
-  __int128 v26; // [rsp+38h] [rbp-50h] BYREF
-  char v27; // [rsp+48h] [rbp-40h]
-  char v28; // [rsp+50h] [rbp-38h]
+  __int64 v22[2]; // [rsp+20h] [rbp-68h] BYREF
+  char v23; // [rsp+30h] [rbp-58h]
+  __int128 v24; // [rsp+38h] [rbp-50h] BYREF
+  char v25; // [rsp+48h] [rbp-40h]
+  char v26; // [rsp+50h] [rbp-38h]
 
   v2 = a1;
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 8) == 0 )
@@ -56,11 +54,11 @@ __int64 __fastcall CoreWindowProp::IsCompositeAppOrSelfDisabled(const struct tag
       }
       if ( *((_QWORD *)v2 + 13) == v8 )
       {
-        v24[0] = 0LL;
-        CWindowProp::GetProp<CInputQueueProp>((__int64)v2, v24);
-        if ( *(_DWORD *)(v24[0] + 32) )
+        v22[0] = 0LL;
+        CWindowProp::GetProp<CInputQueueProp>((__int64)v2, v22);
+        if ( *(_DWORD *)(v22[0] + 32) )
         {
-          v2 = *(const struct tagWND **)(v24[0] + 40);
+          v2 = *(const struct tagWND **)(v22[0] + 40);
         }
         else
         {
@@ -105,52 +103,52 @@ LABEL_9:
         }
         UserSessionState = W32GetUserSessionState(a1, a2);
         v10 = *((_QWORD *)v2 + 18);
-        v24[0] = *(unsigned __int16 *)(UserSessionState + 43454);
+        v22[0] = *(unsigned __int16 *)(UserSessionState + 43454);
         v13 = W32GetUserSessionState(v12, v11);
+        v23 = 0;
         v25 = 0;
-        v27 = 0;
-        v24[1] = v13 + 43560;
-        v26 = 0LL;
-        v28 = 0;
-        if ( (unsigned int)GET_USERCRIT_DISPOSITION(v15, v14) == 1 )
+        v22[1] = v13 + 43560;
+        v24 = 0LL;
+        v26 = 0;
+        if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
         {
-          v28 = 1;
-          v18 = W32GetUserSessionState(v17, v16);
-          v19 = 0LL;
-          if ( v10 != v18 + 43656 )
+          v26 = 1;
+          v16 = W32GetUserSessionState(v15, v14);
+          v17 = 0LL;
+          if ( v10 != v16 + 43656 )
           {
-            v19 = v10;
+            v17 = v10;
           }
-          *(_QWORD *)&v26 = v19;
-          if ( !v27 )
+          *(_QWORD *)&v24 = v17;
+          if ( !v25 )
           {
-            v20 = (tagObjLock **)&v26;
-            v21 = 0;
+            v18 = (tagObjLock **)&v24;
+            v19 = 0;
             do
             {
-              if ( *v20 )
+              if ( *v18 )
               {
-                tagObjLock::LockExclusive(*v20);
+                tagObjLock::LockExclusive(*v18);
               }
-              ++v21;
-              ++v20;
+              ++v19;
+              ++v18;
             }
-            while ( !v21 );
-            v27 = 1;
+            while ( !v19 );
+            v25 = 1;
           }
         }
-        Prop = RealGetProp(*((_QWORD *)v2 + 18), v24[0], 1LL);
-        if ( v27 && v28 )
+        Prop = RealGetProp(*((_QWORD *)v2 + 18), v22[0], 1LL);
+        if ( v25 && v26 )
         {
-          if ( (_QWORD)v26 )
+          if ( (_QWORD)v24 )
           {
-            tagObjLock::UnLockExclusive((tagObjLock *)v26);
+            tagObjLock::UnLockExclusive((tagObjLock *)v24);
           }
-          v27 = 0;
+          v25 = 0;
         }
         if ( !Prop
           || !*(_DWORD *)(Prop + 28)
-          || (CompositeAppFrameWindow = CoreWindowProp::GetCompositeAppFrameWindow(v2, v22)) != 0LL )
+          || (CompositeAppFrameWindow = CoreWindowProp::GetCompositeAppFrameWindow(v2, v20)) != 0LL )
         {
 LABEL_20:
           if ( (*(_BYTE *)(*((_QWORD *)CompositeAppFrameWindow + 5) + 31LL) & 8) != 0 )

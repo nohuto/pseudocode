@@ -51,9 +51,7 @@ void __fastcall cereal::JSONOutputArchive::writeName(cereal::JSONOutputArchive *
   v5 = *(_QWORD *)(v4 + 8 * (v2 & (*((_QWORD *)this + 59) - 1LL)));
   if ( *(_DWORD *)(v5 + 4 * v3) == 2 )
   {
-    tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::StartArray(
-      (__int64)this + 328,
-      v2);
+    tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::StartArray((__int64)this + 328);
     *(_DWORD *)(*(_QWORD *)(*((_QWORD *)this + 58)
                           + 8
                           * (((unsigned __int64)(*((_QWORD *)this + 60) + *((_QWORD *)this + 61) - 1LL) >> 2) & (*((_QWORD *)this + 59) - 1LL)))

@@ -23,7 +23,7 @@ __int64 __fastcall xxxSendPointerMessageWorker(__int64 a1, __int64 a2, __int64 a
   {
     return 0LL;
   }
-  v11 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64, __int64))(W32GetUserSessionState(a1, a2, a3, a4)
+  v11 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64, __int64))(W32GetUserSessionState(a1, a2)
                                                                               + 8LL * ((a6 + 6) & 0x1F)
                                                                               + 72184);
   if ( v9 == 528 )

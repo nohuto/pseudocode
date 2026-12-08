@@ -13,62 +13,53 @@
 char __fastcall IopLiveDumpTraceMarkRequiredDumpDataDuration(__int64 a1, __int64 a2)
 {
   int v3; // eax
-  _DWORD *v4; // rcx
-  bool v5; // zf
-  __int64 *v6; // rcx
-  __int64 v8; // [rsp+30h] [rbp-19h] BYREF
-  __int64 v9; // [rsp+38h] [rbp-11h] BYREF
-  __int64 *v10; // [rsp+40h] [rbp-9h] BYREF
-  int v11; // [rsp+48h] [rbp-1h]
-  int v12; // [rsp+4Ch] [rbp+3h]
-  _BYTE v13[32]; // [rsp+50h] [rbp+7h] BYREF
-  __int64 *v14; // [rsp+70h] [rbp+27h]
-  int v15; // [rsp+78h] [rbp+2Fh]
-  int v16; // [rsp+7Ch] [rbp+33h]
-  __int64 *v17; // [rsp+80h] [rbp+37h]
-  int v18; // [rsp+88h] [rbp+3Fh]
-  int v19; // [rsp+8Ch] [rbp+43h]
-  __int64 v20; // [rsp+B8h] [rbp+6Fh] BYREF
+  __int64 v4; // rcx
+  __int64 v6; // [rsp+30h] [rbp-19h] BYREF
+  _QWORD v7[2]; // [rsp+38h] [rbp-11h] BYREF
+  int v8; // [rsp+48h] [rbp-1h]
+  int v9; // [rsp+4Ch] [rbp+3h]
+  _BYTE v10[32]; // [rsp+50h] [rbp+7h] BYREF
+  __int64 *v11; // [rsp+70h] [rbp+27h]
+  int v12; // [rsp+78h] [rbp+2Fh]
+  int v13; // [rsp+7Ch] [rbp+33h]
+  _QWORD *v14; // [rsp+80h] [rbp+37h]
+  int v15; // [rsp+88h] [rbp+3Fh]
+  int v16; // [rsp+8Ch] [rbp+43h]
+  __int64 v17; // [rsp+B8h] [rbp+6Fh] BYREF
 
-  v20 = a2;
+  v17 = a2;
   LOBYTE(v3) = IopLiveDumpIsTracingEnabled();
   if ( (_BYTE)v3 )
   {
-    if ( !v4[106] )
+    if ( !*(_DWORD *)(v4 + 424) )
     {
-      v3 = v4[80];
+      v3 = *(_DWORD *)(v4 + 320);
       if ( (v3 & 1) != 0 )
       {
-        v12 = 0;
-        v10 = &v20;
-        v5 = (v4[20] & 1) == 0;
-        v11 = 8;
-        v6 = LIVEDUMP_EVENT_SIZING_WORKFLOW_SYSTEM_QUIESCED_MARK_REQUIRED_DUMP_DATA;
-        if ( v5 )
-        {
-          v6 = LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_SYSTEM_QUIESCED_MARK_REQUIRED_DUMP_DATA;
-        }
-        LOBYTE(v3) = IopLiveDumpTrace((__int64)v6, 1LL, (__int64)&v10);
+        v9 = 0;
+        v7[1] = &v17;
+        v8 = 8;
+        LOBYTE(v3) = IopLiveDumpTrace();
         if ( (unsigned int)dword_140E06EA0 > 5 )
         {
           LOBYTE(v3) = tlgKeywordOn((__int64)&dword_140E06EA0, 0x400000000000LL);
           if ( (_BYTE)v3 )
           {
+            v13 = 0;
             v16 = 0;
-            v19 = 0;
-            v14 = &v8;
-            v9 = v20;
-            v8 = 0x1000000LL;
-            v17 = &v9;
+            v11 = &v6;
+            v7[0] = v17;
+            v6 = 0x1000000LL;
+            v14 = v7;
+            v12 = 8;
             v15 = 8;
-            v18 = 8;
             LOBYTE(v3) = tlgWriteTransfer_EtwWriteTransfer(
                            &dword_140E06EA0,
                            &word_140046B36,
                            a1 + 968,
                            a1 + 952,
                            4,
-                           v13);
+                           v10);
           }
         }
       }

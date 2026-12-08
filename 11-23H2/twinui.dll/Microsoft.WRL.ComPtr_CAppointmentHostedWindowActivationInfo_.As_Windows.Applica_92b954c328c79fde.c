@@ -34,8 +34,7 @@ __int64 __fastcall Microsoft::WRL::ComPtr<CAppointmentHostedWindowActivationInfo
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Microsoft::WRL::Details::ImplementsMarker<Windows::ApplicationModel::Actions::CHostedFlyoutActivationInfoImpl>,IWeakReferenceSource,Windows::ApplicationModel::Actions::IHostedFlyoutActivationInfo>::CanCastTo(
                   v2,
-                  v5,
-                  (__int64)a2);
+                  v5);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)*a2 + 8LL))(*a2);

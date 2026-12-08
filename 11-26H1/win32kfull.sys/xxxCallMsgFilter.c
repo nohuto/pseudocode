@@ -20,20 +20,16 @@ __int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
   unsigned int DLT; // eax
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  int v15; // edi
-  char *v16; // rbx
-  unsigned int v17; // ebx
+  int v11; // edi
+  char *v12; // rbx
+  unsigned int v13; // ebx
   tagDomLock *DomainLockRef; // [rsp+20h] [rbp-40h]
-  char v19; // [rsp+28h] [rbp-38h] BYREF
-  __int64 v20; // [rsp+30h] [rbp-30h]
-  char v21; // [rsp+38h] [rbp-28h]
-  __int64 v22; // [rsp+40h] [rbp-20h]
-  char v23; // [rsp+48h] [rbp-18h]
-  char v24; // [rsp+50h] [rbp-10h]
+  char v15; // [rsp+28h] [rbp-38h] BYREF
+  __int64 v16; // [rsp+30h] [rbp-30h]
+  char v17; // [rsp+38h] [rbp-28h]
+  __int64 v18; // [rsp+40h] [rbp-20h]
+  char v19; // [rsp+48h] [rbp-18h]
+  char v20; // [rsp+50h] [rbp-10h]
 
   v2 = a2;
   CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(a1, a2);
@@ -52,22 +48,22 @@ __int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
   }
   DLT = DLT_HOOK::getDLT();
   DomainLockRef = (tagDomLock *)GetDomainLockRef(DLT);
+  v15 = 0;
+  v17 = 0;
+  v16 = W32GetUserSessionState(v10, v9) + 43528;
+  v18 = 0LL;
   v19 = 0;
-  v21 = 0;
-  v20 = W32GetUserSessionState(v10, v9, v11, v12) + 43528;
-  v22 = 0LL;
-  v23 = 0;
-  v24 = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v14, v13) == 1 )
+  v20 = 0;
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
   {
-    v24 = 1;
-    v15 = 0;
-    v16 = &v19;
+    v20 = 1;
+    v11 = 0;
+    v12 = &v15;
     do
     {
-      if ( *((_QWORD *)v16 - 1) )
+      if ( *((_QWORD *)v12 - 1) )
       {
-        if ( *v16 )
+        if ( *v12 )
         {
           tagDomLock::LockExclusive();
         }
@@ -76,18 +72,18 @@ __int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
           tagDomLock::LockShared();
         }
       }
-      ++v15;
-      v16 += 16;
+      ++v11;
+      v12 += 16;
     }
-    while ( !v15 );
-    v23 = 1;
+    while ( !v11 );
+    v19 = 1;
   }
   if ( ((*(_BYTE *)(v5 + 712) | *(_BYTE *)(**(_QWORD **)(v5 + 496) + 16LL)) & 0x80u) != 0
-    && (unsigned int)xxxCallHook(v2, 0LL, a1, 6LL) )
+    && (unsigned int)xxxCallHook(v2, 0LL, a1, 6) )
   {
-    if ( v23 && v24 && DomainLockRef )
+    if ( v19 && v20 && DomainLockRef )
     {
-      if ( v19 )
+      if ( v15 )
       {
         tagDomLock::UnLockExclusive(DomainLockRef);
       }
@@ -102,9 +98,9 @@ __int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
   {
     if ( ((*(_BYTE *)(v5 + 712) | *(_BYTE *)(**(_QWORD **)(v5 + 496) + 16LL)) & 1) == 0 )
     {
-      if ( v23 && v24 && DomainLockRef )
+      if ( v19 && v20 && DomainLockRef )
       {
-        if ( v19 )
+        if ( v15 )
         {
           tagDomLock::UnLockExclusive(DomainLockRef);
         }
@@ -115,10 +111,10 @@ __int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
       }
       return 0LL;
     }
-    v17 = xxxCallHook(v2, 0LL, a1, 0xFFFFFFFFLL);
-    if ( v23 && v24 && DomainLockRef )
+    v13 = xxxCallHook(v2, 0LL, a1, -1);
+    if ( v19 && v20 && DomainLockRef )
     {
-      if ( v19 )
+      if ( v15 )
       {
         tagDomLock::UnLockExclusive(DomainLockRef);
       }
@@ -127,6 +123,6 @@ __int64 __fastcall xxxCallMsgFilter(__int64 a1, __int64 a2)
         tagDomLock::UnLockShared(DomainLockRef);
       }
     }
-    return v17;
+    return v13;
   }
 }

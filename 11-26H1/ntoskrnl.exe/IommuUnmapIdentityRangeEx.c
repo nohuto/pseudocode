@@ -10,47 +10,47 @@
  *     IommupValidateMdl
  */
 
-__int64 __fastcall IommuUnmapIdentityRangeEx(ULONG_PTR a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall IommuUnmapIdentityRangeEx(ULONG_PTR a1, __int64 a2)
 {
-  int v6; // edx
-  int v7; // edx
-  signed __int64 v8; // rbx
-  char v9; // dl
-  __int64 v10; // r14
-  unsigned __int64 v11; // rdi
-  unsigned __int64 v12; // rdi
+  int v4; // edx
+  int v5; // edx
+  signed __int64 v6; // rbx
+  char v7; // dl
+  __int64 v8; // r14
+  unsigned __int64 v9; // rdi
+  unsigned __int64 v10; // rdi
   __int64 i; // rbx
-  __int64 v14; // rcx
+  __int64 v12; // rcx
   __int64 result; // rax
-  __int64 v16; // rcx
-  unsigned __int64 v17; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v14; // rcx
+  unsigned __int64 v15; // [rsp+50h] [rbp+8h] BYREF
 
-  v6 = *(_DWORD *)(a1 + 8);
-  if ( v6 )
+  v4 = *(_DWORD *)(a1 + 8);
+  if ( v4 )
   {
-    v7 = v6 - 1;
-    if ( !v7 )
+    v5 = v4 - 1;
+    if ( !v5 )
     {
       return 0LL;
     }
-    if ( v7 != 2 )
+    if ( v5 != 2 )
     {
       return 3221225711LL;
     }
   }
-  v8 = 0LL;
+  v6 = 0LL;
   if ( *(_DWORD *)a2 )
   {
     if ( *(_DWORD *)a2 == 1 )
     {
-      v8 = *(_QWORD *)(a2 + 8);
-      if ( v8 % 4096 )
+      v6 = *(_QWORD *)(a2 + 8);
+      if ( v6 % 4096 )
       {
         return 3221225712LL;
       }
-      v11 = *(_QWORD *)(a2 + 16);
-      v10 = 0LL;
-      v9 = 1;
+      v9 = *(_QWORD *)(a2 + 16);
+      v8 = 0LL;
+      v7 = 1;
     }
     else
     {
@@ -58,9 +58,9 @@ __int64 __fastcall IommuUnmapIdentityRangeEx(ULONG_PTR a1, __int64 a2, __int64 a
       {
         return 3221225712LL;
       }
-      v9 = 0;
-      v10 = *(_QWORD *)(a2 + 8);
-      v11 = *(_QWORD *)(a2 + 16) << 12;
+      v7 = 0;
+      v8 = *(_QWORD *)(a2 + 8);
+      v9 = *(_QWORD *)(a2 + 16) << 12;
     }
   }
   else
@@ -69,39 +69,39 @@ __int64 __fastcall IommuUnmapIdentityRangeEx(ULONG_PTR a1, __int64 a2, __int64 a
     {
       return 3221225712LL;
     }
-    v9 = 0;
-    v11 = *(unsigned int *)(v16 + 40);
-    v10 = v16 + 8 * (((unsigned __int64)*(unsigned int *)(v16 + 44) >> 12) + 6);
+    v7 = 0;
+    v9 = *(unsigned int *)(v14 + 40);
+    v8 = v14 + 8 * (((unsigned __int64)*(unsigned int *)(v14 + 44) >> 12) + 6);
   }
-  if ( !v11 )
+  if ( !v9 )
   {
     return 3221225712LL;
   }
-  if ( v9 )
+  if ( v7 )
   {
-    result = HalpIommuDomainFreeLogicalAddressRange(a1, v8);
+    result = HalpIommuDomainFreeLogicalAddressRange(a1, v6);
     if ( (int)result >= 0 )
     {
-      v17 = v11;
-      return HalpIommuDomainUnmapLogicalRange(a1, v8, &v17, 0);
+      v15 = v9;
+      return HalpIommuDomainUnmapLogicalRange(a1, v6, &v15, 0);
     }
   }
   else
   {
-    v12 = v11 >> 12;
-    for ( i = 0LL; (unsigned int)i < v12; i = (unsigned int)(i + 1) )
+    v10 = v9 >> 12;
+    for ( i = 0LL; (unsigned int)i < v10; i = (unsigned int)(i + 1) )
     {
-      v14 = *(_QWORD *)(a1 + 64);
-      if ( v14 )
+      v12 = *(_QWORD *)(a1 + 64);
+      if ( v12 )
       {
-        result = guard_dispatch_icall_no_overrides(v14, *(_QWORD *)(v10 + 8 * i) << 12);
+        result = guard_dispatch_icall_no_overrides(v12, *(_QWORD *)(v8 + 8 * i) << 12);
         if ( (int)result < 0 )
         {
           return result;
         }
       }
     }
-    return HalpIommuDomainUnmapIdentityRange(a1, v10, v12, a4);
+    return HalpIommuDomainUnmapIdentityRange(a1, v8, v10);
   }
   return result;
 }

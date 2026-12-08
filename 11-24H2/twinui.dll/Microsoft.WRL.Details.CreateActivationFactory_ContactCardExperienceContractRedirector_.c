@@ -12,56 +12,54 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<ContactCardExperienceContractRedirector>(
         _BYTE *a1,
         __int64 a2,
-        const struct _GUID *a3,
-        __int64 a4)
+        const struct _GUID *a3)
 {
-  volatile int *v8; // rdx
-  int v9; // ebx
+  volatile int *v6; // rdx
+  int v7; // ebx
   __int64 result; // rax
-  __int64 v11; // rbx
-  volatile int *v12; // rdx
+  __int64 v9; // rbx
+  volatile int *v10; // rdx
   int CanCastTo; // esi
-  __int64 v14[3]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v12[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v14[0] = 0LL;
-  v9 = Microsoft::WRL::Details::MakeAndInitialize<ContactCardExperienceContractRedirector,ContactCardExperienceContractRedirector,>(v14);
-  if ( v9 >= 0 )
+  v12[0] = 0LL;
+  v7 = Microsoft::WRL::Details::MakeAndInitialize<ContactCardExperienceContractRedirector,ContactCardExperienceContractRedirector,>(v12);
+  if ( v7 >= 0 )
   {
-    v11 = v14[0];
+    v9 = v12[0];
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Microsoft::WRL::Implements<Microsoft::WRL::FtmBase,Windows::Internal::Foundation::Contracts::IActivationFactoryContractRedirector>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                  v14[0],
-                  a3,
-                  a4);
+                  v12[0],
+                  a3);
     if ( CanCastTo >= 0 )
     {
       if ( (*a1 & 4) == 0 )
       {
-        Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v11 + 68), v12);
+        Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v9 + 68), v10);
       }
-      *(_DWORD *)(v11 + 88) = *(_DWORD *)a1;
+      *(_DWORD *)(v9 + 88) = *(_DWORD *)a1;
       result = 0LL;
-      *(_QWORD *)(v11 + 80) = a2;
+      *(_QWORD *)(v9 + 80) = a2;
     }
     else
     {
-      if ( v11 )
+      if ( v9 )
       {
         Microsoft::WRL::ActivationFactory<Microsoft::WRL::Implements<Microsoft::WRL::FtmBase,Windows::Internal::Foundation::Contracts::IActivationFactoryContractRedirector>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(
-          v11,
-          v12);
+          v9,
+          v10);
       }
       return (unsigned int)CanCastTo;
     }
   }
   else
   {
-    if ( v14[0] )
+    if ( v12[0] )
     {
       Microsoft::WRL::ActivationFactory<Microsoft::WRL::Implements<Microsoft::WRL::FtmBase,Windows::Internal::Foundation::Contracts::IActivationFactoryContractRedirector>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(
-        v14[0],
-        v8);
+        v12[0],
+        v6);
     }
-    return (unsigned int)v9;
+    return (unsigned int)v7;
   }
   return result;
 }

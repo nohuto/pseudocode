@@ -39,21 +39,19 @@ __int64 __fastcall MiLockProtoPoolPage(unsigned __int64 a1, unsigned __int8 *a2)
   volatile signed __int32 *v8; // r14
   unsigned __int64 v9; // rax
   __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
   _DWORD *SchedulerAssist; // r9
-  __int64 v15; // rdx
-  unsigned __int8 v16; // cl
-  struct _KPRCB *v17; // r10
-  _DWORD *v18; // r9
-  int v19; // eax
-  bool v20; // zf
-  unsigned __int8 v21; // cl
+  __int64 v13; // rdx
+  unsigned __int8 v14; // cl
+  struct _KPRCB *v15; // r10
+  _DWORD *v16; // r9
+  int v17; // eax
+  bool v18; // zf
+  unsigned __int8 v19; // cl
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v23; // r8
-  int v24; // eax
-  int v25; // [rsp+60h] [rbp+8h] BYREF
-  int v26; // [rsp+70h] [rbp+18h] BYREF
+  _DWORD *v21; // r8
+  int v22; // eax
+  int v23; // [rsp+60h] [rbp+8h] BYREF
+  int v24; // [rsp+70h] [rbp+18h] BYREF
 
   v3 = (unsigned __int64 *)(((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   while ( 1 )
@@ -82,21 +80,21 @@ __int64 __fastcall MiLockProtoPoolPage(unsigned __int64 a1, unsigned __int8 *a2)
         SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
         if ( CurrentIrql == 2 )
         {
-          LODWORD(v15) = 4;
+          LODWORD(v13) = 4;
         }
         else
         {
-          v15 = (-1LL << (CurrentIrql + 1)) & 4;
+          v13 = (-1LL << (CurrentIrql + 1)) & 4;
         }
-        SchedulerAssist[5] |= v15;
+        SchedulerAssist[5] |= v13;
       }
       v8 = (volatile signed __int32 *)(v6 + 24);
-      v25 = 0;
+      v23 = 0;
       while ( _interlockedbittestandset64(v8, 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v25);
+          KeYieldProcessorEx(&v23);
         }
         while ( *(__int64 *)v8 < 0 );
       }
@@ -104,13 +102,13 @@ __int64 __fastcall MiLockProtoPoolPage(unsigned __int64 a1, unsigned __int8 *a2)
     else
     {
       v8 = (volatile signed __int32 *)(v6 + 24);
-      v26 = 0;
+      v24 = 0;
       CurrentIrql = 17;
       while ( _interlockedbittestandset64(v8, 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v26);
+          KeYieldProcessorEx(&v24);
         }
         while ( *(__int64 *)v8 < 0 );
       }
@@ -123,15 +121,15 @@ __int64 __fastcall MiLockProtoPoolPage(unsigned __int64 a1, unsigned __int8 *a2)
       {
         if ( (_DWORD)KiIrqlFlags )
         {
-          v21 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v21 <= 0xFu && CurrentIrql <= 0xFu && v21 >= 2u )
+          v19 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v19 <= 0xFu && CurrentIrql <= 0xFu && v19 >= 2u )
           {
             CurrentPrcb = KeGetCurrentPrcb();
-            v23 = CurrentPrcb->SchedulerAssist;
-            v24 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-            v20 = (v24 & v23[5]) == 0;
-            v23[5] &= v24;
-            if ( v20 )
+            v21 = CurrentPrcb->SchedulerAssist;
+            v22 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+            v18 = (v22 & v21[5]) == 0;
+            v21[5] &= v22;
+            if ( v18 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
             }
@@ -150,24 +148,24 @@ __int64 __fastcall MiLockProtoPoolPage(unsigned __int64 a1, unsigned __int8 *a2)
     {
       if ( (_DWORD)KiIrqlFlags )
       {
-        v16 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v16 <= 0xFu && CurrentIrql <= 0xFu && v16 >= 2u )
+        v14 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v14 <= 0xFu && CurrentIrql <= 0xFu && v14 >= 2u )
         {
-          v17 = KeGetCurrentPrcb();
-          v18 = v17->SchedulerAssist;
-          v19 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-          v20 = (v19 & v18[5]) == 0;
-          v18[5] &= v19;
-          if ( v20 )
+          v15 = KeGetCurrentPrcb();
+          v16 = v15->SchedulerAssist;
+          v17 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+          v18 = (v17 & v16[5]) == 0;
+          v16[5] &= v17;
+          if ( v18 )
           {
-            KiRemoveSystemWorkPriorityKick(v17);
+            KiRemoveSystemWorkPriorityKick(v15);
           }
         }
       }
       __writecr8(CurrentIrql);
     }
   }
-  if ( !(unsigned int)MiAreChargesNeededToLockPage(v6) || (unsigned int)MiChargeForLockedPage(v10, 1, v11, v12) )
+  if ( !(unsigned int)MiAreChargesNeededToLockPage(v6) || (unsigned int)MiChargeForLockedPage(v10, 1) )
   {
     ++*(_WORD *)(v6 + 32);
   }

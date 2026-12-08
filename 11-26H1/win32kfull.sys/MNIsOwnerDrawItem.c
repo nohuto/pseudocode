@@ -11,20 +11,20 @@
  *     ?MNIsUAHMenu@@YAHPEAUtagMENU@@@Z
  */
 
-__int64 __fastcall MNIsOwnerDrawItem(struct tagMENU *a1, struct tagITEM *a2, __int64 a3, __int64 a4)
+__int64 __fastcall MNIsOwnerDrawItem(struct tagMENU *a1, struct tagITEM *a2)
 {
-  unsigned int v4; // ecx
-  int v6; // eax
+  unsigned int v2; // ecx
+  int v4; // eax
 
   if ( (**(_DWORD **)a2 & 0x100) != 0 )
   {
     return 1;
   }
-  v6 = MNIsUAHMenu(a1, (__int64)a2, a3, a4);
-  v4 = 0;
-  if ( v6 )
+  v4 = MNIsUAHMenu(a1, (__int64)a2);
+  v2 = 0;
+  if ( v4 )
   {
     return 1;
   }
-  return v4;
+  return v2;
 }

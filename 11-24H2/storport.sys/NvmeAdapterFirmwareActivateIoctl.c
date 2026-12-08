@@ -19,7 +19,7 @@ __int64 __fastcall NvmeAdapterFirmwareActivateIoctl(__int64 a1, _SLIST_HEADER *a
 {
   int v5; // ebx
   _IRP *ExtendedCommand; // r14
-  __int64 v9; // rdx
+  unsigned int v9; // edx
   char v10; // r13
   __int64 v11; // rsi
   unsigned int v12; // esi
@@ -60,7 +60,7 @@ __int64 __fastcall NvmeAdapterFirmwareActivateIoctl(__int64 a1, _SLIST_HEADER *a
 
   v5 = 0;
   ExtendedCommand = a4;
-  v9 = *(unsigned int *)(*(_QWORD *)(a3 + 184) + 16LL);
+  v9 = *(_DWORD *)(*(_QWORD *)(a3 + 184) + 16LL);
   v10 = 0;
   v42 = 0;
   if ( a5 )
@@ -73,7 +73,7 @@ __int64 __fastcall NvmeAdapterFirmwareActivateIoctl(__int64 a1, _SLIST_HEADER *a
     goto LABEL_31;
   }
   v11 = *(_QWORD *)(a3 + 24);
-  if ( (unsigned int)v9 < 0x10 )
+  if ( v9 < 0x10 )
   {
     v12 = -1073741820;
     goto LABEL_32;
@@ -94,7 +94,7 @@ LABEL_32:
   }
   v13 = *(_DWORD *)(v11 + 8) >> 31;
   if ( (a2[60].Region & 0x400) == 0
-    && (IsNvmeFirmwareActivateWithoutResetEnabled((__int64)a2, v9) || (*(_DWORD *)(v11 + 8) & 0x10000000) != 0) )
+    && (IsNvmeFirmwareActivateWithoutResetEnabled((__int64)a2) || (*(_DWORD *)(v11 + 8) & 0x10000000) != 0) )
   {
     v10 = 1;
   }

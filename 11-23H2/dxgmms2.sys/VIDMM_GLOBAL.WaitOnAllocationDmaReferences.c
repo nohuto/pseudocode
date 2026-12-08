@@ -46,15 +46,7 @@ __int64 __fastcall VIDMM_GLOBAL::WaitOnAllocationDmaReferences(
   else
   {
     WdLogSingleEntry1(1LL, 0LL);
-    DxgkLogInternalTriageEvent(
-      v9,
-      0x40000LL,
-      v10,
-      (__int64)L"WaitOnAllocationDmaReferences() trying to access an invalid allocation. VidMmMultiAlloc: 0x%I64X",
-      (__int64)a2,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v9, 0x40000LL, v10);
     return (unsigned int)-1073741811;
   }
   return v4;

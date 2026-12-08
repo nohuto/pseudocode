@@ -20,13 +20,11 @@ __int64 __fastcall SystemSettings::ContinuumSetting::DiscoveryMode::GetPossibleV
 {
   int inited; // ebx
   void *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // rdi
-  unsigned int v9; // r14d
-  HSTRING_HEADER *v10; // rax
-  __int64 v12; // [rsp+20h] [rbp-40h] BYREF
-  void *v13; // [rsp+28h] [rbp-38h] BYREF
+  __int64 v6; // rdi
+  unsigned int v7; // r14d
+  HSTRING_HEADER *v8; // rax
+  __int64 v10; // [rsp+20h] [rbp-40h] BYREF
+  void *v11; // [rsp+28h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+30h] [rbp-30h] BYREF
 
   *a2 = 0LL;
@@ -37,58 +35,55 @@ __int64 __fastcall SystemSettings::ContinuumSetting::DiscoveryMode::GetPossibleV
   }
   if ( *((_BYTE *)this + 312) )
   {
-    v12 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v12);
-    v12 = 0LL;
+    v10 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v10);
+    v10 = 0LL;
     inited = 0;
     v5 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-    v13 = v5;
-    v8 = 0LL;
+    v11 = v5;
+    v6 = 0LL;
     if ( v5 )
     {
-      v8 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>(
-             (__int64)v5,
-             v6,
-             v7);
-      v13 = 0LL;
+      v6 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>((__int64)v5);
+      v11 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v13);
-    if ( v8 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v11);
+    if ( v6 )
     {
-      v12 = v8;
+      v10 = v6;
     }
     else
     {
       inited = -2147024882;
-      v8 = v12;
+      v6 = v10;
     }
     if ( inited >= 0 )
     {
-      v9 = 0;
-      while ( v9 < 3 )
+      v7 = 0;
+      while ( v7 < 3 )
       {
-        v10 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(
-                &hstringHeader,
-                (const WCHAR **)this + 3 * v9 + 30);
+        v8 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(
+               &hstringHeader,
+               (const WCHAR **)this + 3 * v7 + 30);
         inited = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::InsertAtInternal(
-                   v8,
+                   v6,
                    0,
-                   (HSTRING)v10[1].Reserved.Reserved1,
+                   (HSTRING)v8[1].Reserved.Reserved1,
                    1);
-        ++v9;
+        ++v7;
         if ( inited < 0 )
         {
           goto LABEL_14;
         }
-        v8 = v12;
+        v6 = v10;
       }
       inited = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<HSTRING__ *>,Windows::Foundation::Collections::IIterable<HSTRING__ *>,Windows::Foundation::Collections::IObservableVector<HSTRING__ *>>,Microsoft::WRL::FtmBase>>(
-                 v8,
+                 v6,
                  &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                  a2);
     }
 LABEL_14:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v12);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v10);
     if ( inited < 0 )
     {
 LABEL_15:

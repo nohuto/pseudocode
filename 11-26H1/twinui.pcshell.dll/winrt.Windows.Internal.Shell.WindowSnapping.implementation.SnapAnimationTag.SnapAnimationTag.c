@@ -22,10 +22,7 @@ winrt::Windows::Internal::Shell::WindowSnapping::implementation::SnapAnimationTa
   float v9; // xmm0_4
   _DWORD v11[4]; // [rsp+38h] [rbp-30h] BYREF
 
-  winrt::impl::producers_base<SnapMigrationHandler,std::tuple<winrt::Windows::Foundation::IInspectable>>::producers_base<SnapMigrationHandler,std::tuple<winrt::Windows::Foundation::IInspectable>>(
-    (_QWORD *)this + 2,
-    a2,
-    (__int64)a3);
+  winrt::impl::producers_base<SnapMigrationHandler,std::tuple<winrt::Windows::Foundation::IInspectable>>::producers_base<SnapMigrationHandler,std::tuple<winrt::Windows::Foundation::IInspectable>>((_QWORD *)this + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)this + 1, 1LL);
   *(_QWORD *)this = &winrt::Windows::Internal::Shell::WindowSnapping::implementation::SnapAnimationTag::`vftable';

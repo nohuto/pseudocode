@@ -82,7 +82,7 @@ void __fastcall xxxProcessActivationEvent(const struct tagQMSG *a1)
     }
     if ( (*((_DWORD *)a1 + 6) & 1) != 0 && (*(_BYTE *)(*((_QWORD *)v10 + 5) + 31LL) & 0x20) != 0 )
     {
-      PostMessage((unsigned __int64)v10, 274LL, 0xF120uLL, 0LL);
+      PostMessage(v10, 0x112u, 0xF120uLL, 0LL);
     }
     goto LABEL_27;
   }

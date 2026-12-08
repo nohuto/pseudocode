@@ -103,7 +103,7 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
   if ( v10 >= 0 )
   {
     --CurrentThread->KernelApcDisable;
-    v11 = KeAbPreAcquire(Process + 1552, 0LL, 0LL);
+    v11 = KeAbPreAcquire(Process + 1552, 0LL);
     v14 = v11;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(Process + 1552), 0LL) )
     {
@@ -171,7 +171,7 @@ LABEL_81:
         guard_dispatch_icall_no_overrides(v20);
       }
     }
-    v21 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL, 0LL);
+    v21 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL);
     v23 = v21;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpAtsSvmDeviceListLock, 0LL) )
     {

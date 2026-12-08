@@ -17,11 +17,10 @@ void __fastcall KiInterruptSubDispatchNoLock()
   __int64 v1; // rsi
   unsigned __int64 v2; // rcx
   unsigned __int8 CurrentIrql; // al
-  __int64 v4; // r8
-  bool v5; // zf
-  unsigned __int8 v6; // al
-  int v7; // edx
-  LARGE_INTEGER v8[5]; // [rsp+20h] [rbp-28h] BYREF
+  bool v4; // zf
+  unsigned __int8 v5; // al
+  int v6; // edx
+  LARGE_INTEGER v7[5]; // [rsp+20h] [rbp-28h] BYREF
 
   v2 = *(unsigned __int8 *)(v1 + 93);
   if ( KiIrqlFlags )
@@ -37,18 +36,18 @@ void __fastcall KiInterruptSubDispatchNoLock()
   KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 1);
   _enable();
   *(_QWORD *)(v1 + 136) = v0 - 128;
-  v5 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
+  v4 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
   *(_BYTE *)(v0 + 243) = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) != 0;
-  if ( !v5 )
+  if ( !v4 )
   {
-    EtwGetKernelTraceTimestamp(v8, 0x20004000u);
+    EtwGetKernelTraceTimestamp(v7, 0x20004000u);
   }
-  v6 = KiCallInterruptServiceRoutine((struct _KINTERRUPT *)v1, 0, v4);
+  v5 = KiCallInterruptServiceRoutine((struct _KINTERRUPT *)v1, 0);
   if ( *(_BYTE *)(v0 + 243) )
   {
-    v7 = v6;
-    BYTE1(v7) = *(_BYTE *)(v1 + 88);
-    PerfInfoLogInterrupt(v1, v7, (__int64)v8);
+    v6 = v5;
+    BYTE1(v6) = *(_BYTE *)(v1 + 88);
+    PerfInfoLogInterrupt(v1, v6, (__int64)v7);
   }
   _disable();
 }

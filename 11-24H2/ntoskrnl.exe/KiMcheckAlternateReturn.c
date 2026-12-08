@@ -227,7 +227,7 @@ LABEL_21:
     }
     *(_DWORD *)(v1 + 104) &= ~1u;
     *(_DWORD *)(v1 + 12) = 1;
-    WheaRecoveryBugCheck(v1, v21, 0LL);
+    WheaRecoveryBugCheck(v1, v21);
   }
   if ( v6 >= 0 )
   {

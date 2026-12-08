@@ -72,7 +72,7 @@ __int64 __fastcall CGroupingStoryboard::_Create3DComponent(CGroupingStoryboard *
       v17 = (*(__int64 (__fastcall **)(CGroupingStoryboard *, _QWORD))(*(_QWORD *)this + 112LL))(
               this,
               *((unsigned int *)a2 + 170));
-      v10 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 0, v17, 0LL, 0LL, 0xFFFFFFFF, v6, &v25);
+      v10 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 0, v17, 0LL, 0LL, -1, v6, &v25);
       v6 = v10;
       if ( v10 < 0 )
       {
@@ -111,7 +111,7 @@ __int64 __fastcall CGroupingStoryboard::_Create3DComponent(CGroupingStoryboard *
              v14,
              (struct tagRECT *)((char *)a2 + 684),
              p_rc,
-             0xFFFFFFFF,
+             -1,
              v6,
              &v25);
       if ( v6 < 0 )
@@ -141,7 +141,7 @@ LABEL_20:
             v9,
             *(struct tagRECT **)&rc.left,
             0LL,
-            0xFFFFFFFF,
+            -1,
             1,
             &v25);
     v6 = v10;

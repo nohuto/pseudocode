@@ -97,10 +97,7 @@ __int64 __fastcall ObjectTriageData<_NDIS_COMMON_OPEN_BLOCK>::Make(
           Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x70uLL, 'rTdN');
           if ( Pool2 )
           {
-            TriageData::TriageData(
-              Pool2,
-              (__int64 *)&KtriageDumpDataArray,
-              (__int64)ObjectTriageData<_NDIS_COMMON_OPEN_BLOCK>::Callback);
+            TriageData::TriageData(Pool2, (__int64 *)&KtriageDumpDataArray);
             v18 = v23;
             v19->__vftable = (TriageData_vtbl *)&ObjectTriageData<_NDIS_PROTOCOL_BLOCK>::`vftable';
             v19[1].__vftable = v18;

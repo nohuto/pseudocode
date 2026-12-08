@@ -9,72 +9,71 @@
 
 void __fastcall wil::TraceLoggingProvider::ReportTelemetryFailure(
         wil::TraceLoggingProvider *this,
-        const struct wil::FailureInfo *a2,
-        __int64 a3)
+        const struct wil::FailureInfo *a2)
 {
-  _DWORD *v3; // rcx
-  __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  int v7; // [rsp+A0h] [rbp-9h] BYREF
-  int v8; // [rsp+A4h] [rbp-5h] BYREF
-  int v9; // [rsp+A8h] [rbp-1h] BYREF
-  void *v10; // [rsp+B0h] [rbp+7h] BYREF
-  const unsigned __int16 *v11; // [rsp+B8h] [rbp+Fh] BYREF
-  void *v12; // [rsp+C0h] [rbp+17h] BYREF
-  const unsigned __int16 *v13; // [rsp+C8h] [rbp+1Fh] BYREF
-  const unsigned __int16 *v14; // [rsp+D0h] [rbp+27h] BYREF
-  void *v15; // [rsp+D8h] [rbp+2Fh] BYREF
-  const unsigned __int16 *v16; // [rsp+E0h] [rbp+37h] BYREF
-  const unsigned __int16 *v17; // [rsp+E8h] [rbp+3Fh] BYREF
-  __int64 v18; // [rsp+F0h] [rbp+47h] BYREF
-  __int64 v19; // [rsp+F8h] [rbp+4Fh] BYREF
-  int v20; // [rsp+110h] [rbp+67h] BYREF
-  int v21; // [rsp+120h] [rbp+77h] BYREF
-  int v22; // [rsp+128h] [rbp+7Fh] BYREF
+  _DWORD *v2; // rcx
+  __int64 v3; // rcx
+  __int64 v4; // r8
+  __int64 v5; // r9
+  int v6; // [rsp+A0h] [rbp-9h] BYREF
+  int v7; // [rsp+A4h] [rbp-5h] BYREF
+  int v8; // [rsp+A8h] [rbp-1h] BYREF
+  void *v9; // [rsp+B0h] [rbp+7h] BYREF
+  const unsigned __int16 *v10; // [rsp+B8h] [rbp+Fh] BYREF
+  void *v11; // [rsp+C0h] [rbp+17h] BYREF
+  const unsigned __int16 *v12; // [rsp+C8h] [rbp+1Fh] BYREF
+  const unsigned __int16 *v13; // [rsp+D0h] [rbp+27h] BYREF
+  void *v14; // [rsp+D8h] [rbp+2Fh] BYREF
+  const unsigned __int16 *v15; // [rsp+E0h] [rbp+37h] BYREF
+  const unsigned __int16 *v16; // [rsp+E8h] [rbp+3Fh] BYREF
+  __int64 v17; // [rsp+F0h] [rbp+47h] BYREF
+  __int64 v18; // [rsp+F8h] [rbp+4Fh] BYREF
+  int v19; // [rsp+110h] [rbp+67h] BYREF
+  int v20; // [rsp+120h] [rbp+77h] BYREF
+  int v21; // [rsp+128h] [rbp+7Fh] BYREF
 
-  v3 = (_DWORD *)*((_QWORD *)this + 1);
-  if ( *v3 > 2u )
+  v2 = (_DWORD *)*((_QWORD *)this + 1);
+  if ( *v2 > 2u )
   {
-    if ( tlgKeywordOn((__int64)v3, 0x200000000000LL, a3, a2) )
+    if ( tlgKeywordOn((__int64)v2, 0x200000000000LL) )
     {
-      v10 = *(void **)(v6 + 120);
-      v11 = *(const unsigned __int16 **)(v6 + 112);
-      v20 = *(_DWORD *)(v6 + 104);
-      v12 = *(void **)(v6 + 96);
-      v13 = *(const unsigned __int16 **)(v6 + 88);
-      v21 = *(_DWORD *)(v6 + 80);
-      v14 = *(const unsigned __int16 **)(v6 + 72);
-      v22 = *(_DWORD *)(v6 + 32);
-      v15 = *(void **)(v6 + 24);
-      v7 = *(_DWORD *)v6;
-      v16 = *(const unsigned __int16 **)(v6 + 128);
-      v8 = *(_DWORD *)(v6 + 64);
-      v17 = *(const unsigned __int16 **)(v6 + 56);
-      v9 = *(_DWORD *)(v6 + 8);
+      v9 = *(void **)(v5 + 120);
+      v10 = *(const unsigned __int16 **)(v5 + 112);
+      v19 = *(_DWORD *)(v5 + 104);
+      v11 = *(void **)(v5 + 96);
+      v12 = *(const unsigned __int16 **)(v5 + 88);
+      v20 = *(_DWORD *)(v5 + 80);
+      v13 = *(const unsigned __int16 **)(v5 + 72);
+      v21 = *(_DWORD *)(v5 + 32);
+      v14 = *(void **)(v5 + 24);
+      v6 = *(_DWORD *)v5;
+      v15 = *(const unsigned __int16 **)(v5 + 128);
+      v7 = *(_DWORD *)(v5 + 64);
+      v16 = *(const unsigned __int16 **)(v5 + 56);
+      v8 = *(_DWORD *)(v5 + 8);
+      v17 = 0x1000000LL;
       v18 = 0x1000000LL;
-      v19 = 0x1000000LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>>(
-        v4,
+        v3,
         byte_1400138EF,
+        v4,
         v5,
-        v6,
-        (__int64)&v19,
         (__int64)&v18,
-        (__int64)&v9,
-        &v17,
+        (__int64)&v17,
         (__int64)&v8,
         &v16,
         (__int64)&v7,
         &v15,
-        (__int64)&v22,
+        (__int64)&v6,
         &v14,
         (__int64)&v21,
         &v13,
-        &v12,
         (__int64)&v20,
+        &v12,
         &v11,
-        &v10);
+        (__int64)&v19,
+        &v10,
+        &v9);
     }
   }
 }

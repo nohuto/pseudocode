@@ -9,18 +9,18 @@
  *     ViTargetTrackContiguousMemory
  */
 
-__int64 __fastcall VerifierMmAllocateNonCachedMemory(size_t a1)
+_SLIST_ENTRY *__fastcall VerifierMmAllocateNonCachedMemory(size_t a1)
 {
-  void *v3; // rax
-  __int64 v4; // rbx
+  _SLIST_ENTRY *v3; // rax
+  _SLIST_ENTRY *v4; // rbx
   unsigned __int64 retaddr; // [rsp+28h] [rbp+0h]
 
   if ( (unsigned int)VfFaultsInjectResourceFailure(0) )
   {
     return 0LL;
   }
-  v3 = (void *)((__int64 (__fastcall *)(size_t))pXdvMmAllocateNonCachedMemory)(a1);
-  v4 = (__int64)v3;
+  v3 = (_SLIST_ENTRY *)((__int64 (__fastcall *)(size_t))pXdvMmAllocateNonCachedMemory)(a1);
+  v4 = v3;
   if ( v3 )
   {
     VfFillAllocatedMemory(v3, a1);

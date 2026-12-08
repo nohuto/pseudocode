@@ -43,24 +43,23 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
   _BYTE *v11; // rcx
   unsigned int v12; // ecx
   unsigned int v13; // r9d
-  unsigned int v14; // edx
-  __int64 v15; // r8
-  RTL_SRWLOCK *v16; // rcx
-  __int128 v18; // [rsp+30h] [rbp-30h]
-  unsigned int v19; // [rsp+40h] [rbp-20h] BYREF
-  _DWORD *v20; // [rsp+48h] [rbp-18h]
-  _BYTE v21[16]; // [rsp+50h] [rbp-10h] BYREF
-  int v22; // [rsp+90h] [rbp+30h] BYREF
-  RTL_SRWLOCK *v23; // [rsp+A8h] [rbp+48h] BYREF
+  unsigned int v14; // r8d
+  RTL_SRWLOCK *v15; // rcx
+  __int128 v17; // [rsp+30h] [rbp-30h]
+  unsigned int v18; // [rsp+40h] [rbp-20h] BYREF
+  _DWORD *v19; // [rsp+48h] [rbp-18h]
+  _BYTE v20[16]; // [rsp+50h] [rbp-10h] BYREF
+  int v21; // [rsp+90h] [rbp+30h] BYREF
+  RTL_SRWLOCK *v22; // [rsp+A8h] [rbp+48h] BYREF
 
-  v22 = 0;
-  v19 = -2147483627;
-  v20 = 0LL;
+  v21 = 0;
+  v18 = -2147483627;
+  v19 = 0LL;
   v6 = 0LL;
-  BYTE8(v18) = 0;
-  XWinRT::SerializingLockPolicy::Write(&v23, (RTL_SRWLOCK *)(a1 + 128), &v22);
-  v7 = v22;
-  if ( v22 >= 0 )
+  BYTE8(v17) = 0;
+  XWinRT::SerializingLockPolicy::Write(&v22, (RTL_SRWLOCK *)(a1 + 128), &v21);
+  v7 = v21;
+  if ( v21 >= 0 )
   {
     v8 = (unsigned int *)(a1 + 96);
     if ( a3 )
@@ -71,17 +70,17 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
     {
       v7 = -2147483637;
       RoOriginateError(2147483659LL, 0LL);
-      v22 = -2147483637;
+      v21 = -2147483637;
     }
     if ( v7 >= 0 )
     {
       v9 = XWinRT::detail::ReentrancyGuard<1>::ReentrancyGuard<1>(
-             (__int64)v21,
+             (__int64)v20,
              *(_DWORD *)(a1 + 176),
              (_DWORD *)(a1 + 180));
-      XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v19, v9);
-      v7 = XWinRT::detail::ReentrancyGuard<1>::hr(&v19);
-      v22 = v7;
+      XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v18, v9);
+      v7 = XWinRT::detail::ReentrancyGuard<1>::hr(&v18);
+      v21 = v7;
       if ( v7 >= 0 )
       {
         v10 = *(_QWORD *)(a1 + 112);
@@ -90,13 +89,13 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
         {
           --*(_DWORD *)(a1 + 104);
         }
-        v18 = *(_OWORD *)v11;
+        v17 = *(_OWORD *)v11;
         if ( a2 < *v8 - 1
           && memmove_s_0(v11, 16LL * (*v8 - a2 - 1), (const void *const)(v10 + 16LL * (a2 + 1)), 16LL * (*v8 - a2 - 1)) )
         {
           v7 = -2147418113;
           RoOriginateError(2147549183LL, 0LL);
-          v22 = -2147418113;
+          v21 = -2147418113;
         }
         else
         {
@@ -104,40 +103,37 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
           v12 = *(_DWORD *)(a1 + 96) - 1;
           *(_DWORD *)(a1 + 96) = v12;
           v13 = *(_DWORD *)(a1 + 100);
-          v14 = v13 / 3;
           if ( v12 < v13 / 3 )
           {
-            v15 = 1LL;
-            if ( v13 - 1 >= v13 - v14 )
+            v14 = 1;
+            if ( v13 - 1 >= v13 - v13 / 3 )
             {
-              v15 = v14;
+              v14 = v13 / 3;
             }
             v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::ResizeStorage(
                    a1,
-                   v13 - (unsigned int)v15,
-                   v15,
-                   v13 - (unsigned int)v15);
-            v22 = v7;
+                   v13 - v14);
+            v21 = v7;
           }
         }
-        v6 = (volatile signed __int32 *)v18;
+        v6 = (volatile signed __int32 *)v17;
       }
     }
   }
-  if ( v23 )
+  if ( v22 )
   {
-    v16 = v23 + 1;
-    if ( LODWORD(v23->Ptr) == 1 )
+    v15 = v22 + 1;
+    if ( LODWORD(v22->Ptr) == 1 )
     {
-      LODWORD(v16->Ptr) += 0x10000000;
+      LODWORD(v15->Ptr) += 0x10000000;
     }
     else
     {
-      ReleaseSRWLockExclusive(v16);
+      ReleaseSRWLockExclusive(v15);
     }
-    v23 = 0LL;
+    v22 = 0LL;
   }
-  if ( BYTE8(v18) )
+  if ( BYTE8(v17) )
   {
     XWinRT::detail::GitStorageType<SystemSettings::DataModel::ISettingItem>::ReferencedGitCookie::Release(v6);
   }
@@ -148,16 +144,16 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
   if ( v7 >= 0 )
   {
     v7 = Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>::RaiseEvent(
-           (__int64)&v19,
+           (__int64)&v18,
            (RTL_SRWLOCK *)(a1 + 152),
            (a1 + 16) & -(__int64)(a1 != 0),
            2,
            a2);
-    v22 = v7;
+    v21 = v7;
   }
-  if ( v20 )
+  if ( v19 )
   {
-    *v20 = 0;
+    *v19 = 0;
   }
   return (unsigned int)v7;
 }

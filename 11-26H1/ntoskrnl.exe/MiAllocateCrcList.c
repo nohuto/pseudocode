@@ -21,8 +21,7 @@ PVOID __fastcall MiAllocateCrcList(__int64 *a1, char a2, unsigned __int64 *a3)
   unsigned __int64 v10; // rbx
   unsigned __int64 v11; // rax
   unsigned __int64 AvailablePagesBelowPriority; // rax
-  __int64 v13; // rcx
-  unsigned __int64 v14; // rbx
+  unsigned __int64 v13; // rbx
   int CurrentProcessorColor; // eax
   PVOID result; // rax
 
@@ -37,7 +36,7 @@ PVOID __fastcall MiAllocateCrcList(__int64 *a1, char a2, unsigned __int64 *a3)
   }
   if ( (a2 & 1) != 0 )
   {
-    v9 = MiPagesInChildPartitions(v9, -1LL);
+    v9 = MiPagesInChildPartitions();
   }
   if ( v9 <= v7 )
   {
@@ -66,25 +65,25 @@ PVOID __fastcall MiAllocateCrcList(__int64 *a1, char a2, unsigned __int64 *a3)
   {
     v10 = AvailablePagesBelowPriority;
   }
-  v14 = v10 << 12;
-  if ( v14 < 0x200000 )
+  v13 = v10 << 12;
+  if ( v13 < 0x200000 )
   {
-    v14 = 0x200000LL;
+    v13 = 0x200000LL;
   }
   while ( 1 )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v13);
-    result = ExAllocatePoolMm(64LL, v14, 1836405581LL, CurrentProcessorColor | 0x80000000);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
+    result = ExAllocatePoolMm(64LL, v13, 1836405581LL, CurrentProcessorColor | 0x80000000);
     if ( result )
     {
       break;
     }
-    v14 >>= 1;
-    if ( v14 < 0x10000 )
+    v13 >>= 1;
+    if ( v13 < 0x10000 )
     {
       return result;
     }
   }
-  *a3 = v14;
+  *a3 = v13;
   return result;
 }

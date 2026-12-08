@@ -15,9 +15,7 @@ __int64 __fastcall MiPrefetchPagesViable(
         unsigned __int64 a4,
         int a5)
 {
-  __int64 v8; // r9
-
-  if ( !(unsigned int)MiPrefetchNormally(a1, a4, a3, a4) )
+  if ( !(unsigned int)MiPrefetchNormally(a1, a4, a3) )
   {
     return 0LL;
   }
@@ -29,10 +27,10 @@ __int64 __fastcall MiPrefetchPagesViable(
     }
     *a2 -= a4;
   }
-  if ( !a5 || MiObtainFaultCharges(a1, a4, 1, v8) == a4 )
+  if ( !a5 || MiObtainFaultCharges(a1, a4, 1) == a4 )
   {
     return 1LL;
   }
-  MiReturnFaultCharges((__int64)a1, a4, (struct _KPRCB *)1);
+  MiReturnFaultCharges((__int64)a1, a4, 1);
   return 0LL;
 }

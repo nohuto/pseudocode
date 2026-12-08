@@ -45,39 +45,38 @@ ULONG *__fastcall MmAllocateSecureKernelPages(
   unsigned __int64 v20; // rax
   __int64 v21; // rsi
   __int64 v22; // r12
-  __int64 v23; // rdx
   int IsPfnFromChargedSlabAllocation; // esi
-  bool v25; // zf
+  bool v24; // zf
+  unsigned __int64 v25; // rax
   unsigned __int64 v26; // rax
-  unsigned __int64 v27; // rax
-  __int64 v28; // r14
-  unsigned __int64 v29; // r14
-  unsigned __int64 v30; // rax
-  char v31[4]; // [rsp+48h] [rbp-41h] BYREF
-  int v32; // [rsp+4Ch] [rbp-3Dh]
+  __int64 v27; // r14
+  unsigned __int64 v28; // r14
+  unsigned __int64 v29; // rax
+  char v30[4]; // [rsp+48h] [rbp-41h] BYREF
+  int v31; // [rsp+4Ch] [rbp-3Dh]
   __int64 i; // [rsp+50h] [rbp-39h]
-  int v34; // [rsp+58h] [rbp-31h] BYREF
-  unsigned int v35; // [rsp+5Ch] [rbp-2Dh]
-  __int64 v36; // [rsp+60h] [rbp-29h] BYREF
-  unsigned __int64 v37; // [rsp+68h] [rbp-21h]
+  int v33; // [rsp+58h] [rbp-31h] BYREF
+  unsigned int v34; // [rsp+5Ch] [rbp-2Dh]
+  __int64 v35; // [rsp+60h] [rbp-29h] BYREF
+  unsigned __int64 v36; // [rsp+68h] [rbp-21h]
   __int64 CurrentIrql; // [rsp+70h] [rbp-19h]
-  unsigned __int64 v39; // [rsp+78h] [rbp-11h]
-  unsigned __int64 v40; // [rsp+80h] [rbp-9h]
-  __int128 v41; // [rsp+88h] [rbp-1h] BYREF
-  unsigned __int8 v45; // [rsp+100h] [rbp+77h]
+  unsigned __int64 v38; // [rsp+78h] [rbp-11h]
+  unsigned __int64 v39; // [rsp+80h] [rbp-9h]
+  __int128 v40; // [rsp+88h] [rbp-1h] BYREF
+  unsigned __int8 v44; // [rsp+100h] [rbp+77h]
 
-  v31[0] = 0;
+  v30[0] = 0;
   v5 = a2;
-  v36 = 0LL;
+  v35 = 0LL;
   *a5 = 0;
-  v41 = 0LL;
+  v40 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
-  v37 = 0LL;
+  v36 = 0LL;
   v7 = 0LL;
-  MiInitializePageColorBase(0LL, 3, 0, (__int64)&v41);
-  v8 = _InterlockedExchangeAdd((volatile signed __int32 *)v41, 1u);
-  v9 = DWORD2(v41) ^ (unsigned __int8)(BYTE8(v41) ^ (v8 % dword_140E2DE40[(*((_QWORD *)&v41 + 1) >> 16) & 3LL]));
-  result = MiPartitionObjectToPartition(BugCheckParameter2, 0, v31);
+  MiInitializePageColorBase(0LL, 3, 0, (__int64)&v40);
+  v8 = _InterlockedExchangeAdd((volatile signed __int32 *)v40, 1u);
+  v9 = DWORD2(v40) ^ (unsigned __int8)(BYTE8(v40) ^ (v8 % dword_140E2DE40[(*((_QWORD *)&v40 + 1) >> 16) & 3LL]));
+  result = MiPartitionObjectToPartition(BugCheckParameter2, 0, v30);
   v11 = (__int64)result;
   if ( !result )
   {
@@ -88,7 +87,7 @@ ULONG *__fastcall MmAllocateSecureKernelPages(
     goto LABEL_37;
   }
   v12 = 8 * v5;
-  v39 = v5;
+  v38 = v5;
   i = 8 * v5;
   v7 = v5;
   Pool = (struct _MDL *)MiAllocatePool(0x40uLL, 8 * v5 + 48, 1768189261);
@@ -118,41 +117,41 @@ LABEL_37:
     goto LABEL_38;
   }
   v15 = 22;
-  v32 = 64;
+  v31 = 64;
   if ( (_BYTE)CurrentIrql != 2 )
   {
     v15 = 6;
   }
   v16 = Pool + 1;
-  v35 = v15;
+  v34 = v15;
   v17 = (__int64 *)v16;
-  v40 = (unsigned __int64)v16 + v12;
+  v39 = (unsigned __int64)v16 + v12;
   if ( v16 < (PMDL)((char *)v16 + v12) )
   {
     v18 = a3;
     do
     {
-      SlabPage = MiGetSlabPage(v11, MmSlabTypeToMiSlabType[v18], v9, v15, &v36, 0);
+      SlabPage = MiGetSlabPage(v11, MmSlabTypeToMiSlabType[v18], v9, v15, &v35, 0);
       *v17 = SlabPage;
       if ( SlabPage == -1 )
       {
-        if ( !v36 )
+        if ( !v35 )
         {
           break;
         }
         v20 = v12 >> 3;
-        for ( i = v12 >> 3; !(unsigned int)MiReplenishSlabAllocator(v36, v20, v32); v20 = i )
+        for ( i = v12 >> 3; !(unsigned int)MiReplenishSlabAllocator(v35, v20, v31); v20 = i )
         {
           v16 = PartitionNodePagesForMdl + 1;
           if ( v17 != (__int64 *)&PartitionNodePagesForMdl[1] )
           {
             goto LABEL_30;
           }
-          if ( (v32 & 0x40) == 0 )
+          if ( (v31 & 0x40) == 0 )
           {
             break;
           }
-          v32 &= ~0x40u;
+          v31 &= ~0x40u;
         }
         --v17;
         v21 = v12 + 8;
@@ -162,76 +161,76 @@ LABEL_37:
         v22 = 48 * SlabPage - 0x220000000000LL;
         if ( (_BYTE)CurrentIrql == 2 )
         {
-          v45 = 17;
-          v34 = 0;
+          v44 = 17;
+          v33 = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v22 + 24), 0x3FuLL) )
           {
             do
             {
-              KeYieldProcessorEx(&v34);
+              KeYieldProcessorEx(&v33);
             }
             while ( *(__int64 *)(v22 + 24) < 0 );
           }
         }
         else
         {
-          v45 = MiLockPageInline(v22);
+          v44 = MiLockPageInline(v22);
         }
         *(_QWORD *)v22 = 0LL;
         *(_QWORD *)(v22 + 16) = CLFS_LSN_NULL_EXT;
         MiInitializeMdlPfn(v22, 512);
-        IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v22, v23);
+        IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v22);
         *(_QWORD *)(v22 + 16) = MiUpdatePageFileHighInPte(
                                   *(_QWORD *)(v22 + 16),
                                   IsPfnFromChargedSlabAllocation != 0 ? 7LL : 3LL);
-        MiUnlockPage(v22, v45);
-        v25 = IsPfnFromChargedSlabAllocation == 0;
+        MiUnlockPage(v22, v44);
+        v24 = IsPfnFromChargedSlabAllocation == 0;
         v21 = i;
-        v26 = v39 - 1;
-        if ( !v25 )
+        v25 = v38 - 1;
+        if ( !v24 )
         {
-          v26 = v39;
+          v25 = v38;
         }
-        v7 = v26;
-        v39 = v26;
-        v27 = v37 + 1;
-        if ( !v25 )
+        v7 = v25;
+        v38 = v25;
+        v26 = v36 + 1;
+        if ( !v24 )
         {
-          v27 = v37;
+          v26 = v36;
         }
-        v37 = v27;
+        v36 = v26;
       }
-      v15 = v35;
+      v15 = v34;
       v12 = v21 - 8;
       v18 = a3;
       ++v17;
       i = v12;
     }
-    while ( (unsigned __int64)v17 < v40 );
+    while ( (unsigned __int64)v17 < v39 );
     v16 = PartitionNodePagesForMdl + 1;
   }
 LABEL_30:
-  v28 = ((char *)v17 - (char *)v16) >> 3;
-  if ( !v28 )
+  v27 = ((char *)v17 - (char *)v16) >> 3;
+  if ( !v27 )
   {
     v5 = a2;
     goto LABEL_33;
   }
-  v29 = v28 << 12;
+  v28 = v27 << 12;
   PartitionNodePagesForMdl->Next = 0LL;
   PartitionNodePagesForMdl->StartVa = 0LL;
-  PartitionNodePagesForMdl->Size = 8 * ((v29 >> 12) + 6);
-  v30 = v37;
-  *(_QWORD *)&PartitionNodePagesForMdl->ByteCount = (unsigned int)v29;
+  PartitionNodePagesForMdl->Size = 8 * ((v28 >> 12) + 6);
+  v29 = v36;
+  *(_QWORD *)&PartitionNodePagesForMdl->ByteCount = (unsigned int)v28;
   PartitionNodePagesForMdl->MdlFlags = 2;
-  _InterlockedAdd64((volatile signed __int64 *)(v11 + 19688), v30);
+  _InterlockedAdd64((volatile signed __int64 *)(v11 + 19688), v29);
   *a5 = 1;
 LABEL_38:
   if ( v7 )
   {
     MiReleaseNonPagedResources(v11, v7);
   }
-  if ( v31[0] )
+  if ( v30[0] )
   {
     PsDereferencePartition(*(_QWORD *)(v11 + 184));
   }

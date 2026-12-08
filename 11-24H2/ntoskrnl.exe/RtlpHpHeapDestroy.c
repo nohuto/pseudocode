@@ -129,7 +129,7 @@ LABEL_17:
   v17 = v18;
   if ( v3 )
   {
-    RtlpHpFreeVA(&v19, &v20, 0x8000LL, &v17);
+    RtlpHpFreeVA(&v19, &v20, 0x8000, &v17);
   }
   else
   {

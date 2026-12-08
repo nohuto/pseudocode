@@ -44,18 +44,16 @@ __int64 __fastcall AVrfInitializeVerifier(char a1, __int64 a2, void *a3, int a4,
   int v23; // r14d
   int v24; // eax
   __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // rdx
-  __int64 v28; // rdx
+  __int64 v26; // rdx
   ULONG Flags[2]; // [rsp+20h] [rbp-20h]
   PVOID BaseAddress; // [rsp+30h] [rbp-10h] BYREF
   PVOID ProcedureAddress; // [rsp+38h] [rbp-8h] BYREF
-  int v33; // [rsp+88h] [rbp+48h] BYREF
+  int v31; // [rsp+88h] [rbp+48h] BYREF
 
   v6 = NtCurrentPeb();
   BaseAddress = 0LL;
   ProcedureAddress = 0LL;
-  v33 = 0;
+  v31 = 0;
   if ( !a4 )
   {
     v21 = a6;
@@ -85,11 +83,11 @@ __int64 __fastcall AVrfInitializeVerifier(char a1, __int64 a2, void *a3, int a4,
     LOWORD(AVrfpVerifierDllsString[0]) = 0;
     if ( a3 )
     {
-      RtlQueryImageFileKeyOption(a3, (wchar_t *)L"VerifierFlags", 4, (ULONG *)&v33, 4u, 0LL);
-      LOBYTE(v24) = v33;
-      if ( v33 )
+      RtlQueryImageFileKeyOption(a3, (wchar_t *)L"VerifierFlags", 4, (ULONG *)&v31, 4u, 0LL);
+      LOBYTE(v24) = v31;
+      if ( v31 )
       {
-        AVrfpVerifierFlags = v33;
+        AVrfpVerifierFlags = v31;
 LABEL_45:
         if ( (v24 & 4) != 0 )
         {
@@ -102,12 +100,12 @@ LABEL_48:
         if ( Dll >= 0 )
         {
           *v21 = &AvrfpLoaderEntry;
-          Dll = AVrfpEnableVerifierOptions(v26, v25);
+          Dll = AVrfpEnableVerifierOptions();
           if ( Dll >= 0 )
           {
-            LdrProtectMrdata(0, v27);
+            LdrProtectMrdata(0, v25);
             AvrfAppVerifierMode = v23;
-            LdrProtectMrdata(1, v28);
+            LdrProtectMrdata(1, v26);
           }
         }
         return (unsigned int)Dll;
@@ -135,8 +133,8 @@ LABEL_48:
   {
     if ( AvrfAppVerifierMode == 2 )
     {
-      LOBYTE(v33) = 0;
-      Dll = LdrpInitializeGraphRecurse((__int64)&unk_1801D9698, 0LL, &v33);
+      LOBYTE(v31) = 0;
+      Dll = LdrpInitializeGraphRecurse((__int64)&unk_1801D9698, 0LL, &v31);
       if ( Dll < 0 )
       {
         return (unsigned int)Dll;
@@ -203,8 +201,8 @@ LABEL_48:
       for ( j = (__int64 *)AVrfpVerifierProvidersList; j != &AVrfpVerifierProvidersList; j = (__int64 *)*j )
       {
         v18 = j[4];
-        LOBYTE(v33) = 0;
-        Dll = LdrpInitializeGraphRecurse(*(_QWORD *)(v18 + 152), 0LL, &v33);
+        LOBYTE(v31) = 0;
+        Dll = LdrpInitializeGraphRecurse(*(_QWORD *)(v18 + 152), 0LL, &v31);
         if ( Dll < 0 )
         {
           return (unsigned int)Dll;

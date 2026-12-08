@@ -54,7 +54,7 @@ void __fastcall RmpCpuSetManagerInsertProcess(struct _RM_CPU_SET_MANAGER *a1, st
     {
       v9 = 4LL;
     }
-    v10 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v9, 0LL);
+    v10 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v9);
     if ( v10 )
     {
       if ( (((_DWORD)v9 - 1) & (unsigned int)v9) != 0 )
@@ -120,7 +120,7 @@ void __fastcall RmpCpuSetManagerInsertProcess(struct _RM_CPU_SET_MANAGER *a1, st
       *v4 = (32 * v9) | v14 & 0x1F;
       if ( v20 )
       {
-        CempHeapFreeForHashTable(v20, 0LL);
+        CempHeapFreeForHashTable(v20);
       }
     }
   }

@@ -40,37 +40,33 @@ __int64 __fastcall HalpInterruptUnmap(__int64 a1, __int64 a2, __int64 a3, __int6
   ULONG_PTR *v23; // r14
   ULONG_PTR *Lines; // rsi
   __int64 v25; // rbx
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  int v30; // ecx
-  unsigned int v31; // [rsp+20h] [rbp-50h]
-  __int64 v32; // [rsp+30h] [rbp-40h] BYREF
-  __int128 v33; // [rsp+38h] [rbp-38h] BYREF
-  __int128 v34; // [rsp+48h] [rbp-28h]
-  __int128 v35; // [rsp+58h] [rbp-18h]
-  __int64 v36; // [rsp+68h] [rbp-8h]
+  int v26; // ecx
+  unsigned int v27; // [rsp+20h] [rbp-50h]
+  __int64 v28; // [rsp+30h] [rbp-40h] BYREF
+  __int128 v29; // [rsp+38h] [rbp-38h] BYREF
+  __int128 v30; // [rsp+48h] [rbp-28h]
+  __int128 v31; // [rsp+58h] [rbp-18h]
+  __int64 v32; // [rsp+68h] [rbp-8h]
 
   v6 = a5;
-  v36 = 0LL;
-  v33 = 0LL;
+  v32 = 0LL;
+  v29 = 0LL;
   v7 = a5 + 1;
   v8 = a5[3];
-  *((_QWORD *)&v33 + 1) = (unsigned int)a5[4];
+  *((_QWORD *)&v29 + 1) = (unsigned int)a5[4];
   v9 = a5[1];
-  v34 = 0LL;
-  *(_QWORD *)&v34 = 0x1FFFFFFFFLL;
-  LODWORD(v36) = v9;
+  v30 = 0LL;
+  *(_QWORD *)&v30 = 0x1FFFFFFFFLL;
+  LODWORD(v32) = v9;
   v10 = *a5;
   LODWORD(a5) = 0;
-  LODWORD(v33) = v8;
-  v35 = 0LL;
+  LODWORD(v29) = v8;
+  v31 = 0LL;
   if ( v10 )
   {
     if ( v10 != 3 )
     {
-      v31 = 3225;
+      v27 = 3225;
       v11 = 19;
       v12 = 2;
       return HalpInterruptSetProblemEx(
@@ -78,7 +74,7 @@ __int64 __fastcall HalpInterruptUnmap(__int64 a1, __int64 a2, __int64 a3, __int6
                v11,
                v12,
                (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c",
-               v31);
+               v27);
     }
     if ( HalpInterruptIsHvMsiRemappingSupported() )
     {
@@ -94,8 +90,8 @@ __int64 __fastcall HalpInterruptUnmap(__int64 a1, __int64 a2, __int64 a3, __int6
         v20 = a6;
         do
         {
-          LODWORD(v36) = *v7;
-          HalpSetIrtEntry(1, v19, (__int64)&v33);
+          LODWORD(v32) = *v7;
+          HalpSetIrtEntry(1, v19, (__int64)&v29);
           v19 += 22;
           v7 += 22;
           --v20;
@@ -112,28 +108,28 @@ __int64 __fastcall HalpInterruptUnmap(__int64 a1, __int64 a2, __int64 a3, __int6
   else
   {
     v22 = v6[14];
-    v32 = 0LL;
-    if ( (int)HalpInterruptGsiToLine(v22, &v32) < 0 )
+    v28 = 0LL;
+    if ( (int)HalpInterruptGsiToLine(v22, &v28) < 0 )
     {
       v12 = 0;
-      v31 = 3140;
+      v27 = 3140;
       v11 = 18;
       return HalpInterruptSetProblemEx(
                0LL,
                v11,
                v12,
                (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c",
-               v31);
+               v27);
     }
     if ( (unsigned int)(v8 - 3) <= 1 )
     {
-      BYTE4(v33) = 1;
-      DWORD2(v33) = 0;
+      BYTE4(v29) = 1;
+      DWORD2(v29) = 0;
     }
-    v23 = HalpInterruptLookupController(v32);
+    v23 = HalpInterruptLookupController(v28);
     if ( !v23 )
     {
-      v31 = 3172;
+      v27 = 3172;
       v11 = 17;
       v12 = 1;
       return HalpInterruptSetProblemEx(
@@ -141,9 +137,9 @@ __int64 __fastcall HalpInterruptUnmap(__int64 a1, __int64 a2, __int64 a3, __int6
                v11,
                v12,
                (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c",
-               v31);
+               v27);
     }
-    Lines = HalpInterruptFindLines((int *)&v32, (__int64)&a5);
+    Lines = HalpInterruptFindLines((int *)&v28, (__int64)&a5);
     if ( Lines )
     {
       if ( HalpInterruptIsHvMsiRemappingSupported() )
@@ -155,14 +151,14 @@ __int64 __fastcall HalpInterruptUnmap(__int64 a1, __int64 a2, __int64 a3, __int6
       }
       if ( HalpInterruptIsRemappingRequired() )
       {
-        if ( (unsigned int)HalpInterruptModel(v27, v26, v28, v29) == 1 )
+        if ( (unsigned int)HalpInterruptModel() == 1 )
         {
-          LODWORD(v36) = v6[1];
-          HalpSetIrtEntry(0, v6 + 10, (__int64)&v33);
-          v30 = v6[10];
-          if ( (v30 & 0x40000000) == 0 )
+          LODWORD(v32) = v6[1];
+          HalpSetIrtEntry(0, v6 + 10, (__int64)&v29);
+          v26 = v6[10];
+          if ( (v26 & 0x40000000) == 0 )
           {
-            HalpIrtFreeIndex(v30 & 0x3FFFFFFF, 1u, *v6);
+            HalpIrtFreeIndex(v26 & 0x3FFFFFFF, 1u, *v6);
           }
         }
       }

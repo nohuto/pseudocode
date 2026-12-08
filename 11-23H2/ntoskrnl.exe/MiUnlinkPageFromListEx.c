@@ -157,7 +157,7 @@ __int64 __fastcall MiUnlinkPageFromListEx(ULONG_PTR BugCheckParameter2, char a2)
   int v90; // ecx
   unsigned int v91; // [rsp+30h] [rbp-1A8h]
   unsigned int v92; // [rsp+34h] [rbp-1A4h]
-  unsigned int v93; // [rsp+38h] [rbp-1A0h]
+  int v93; // [rsp+38h] [rbp-1A0h]
   unsigned int v94; // [rsp+38h] [rbp-1A0h]
   unsigned int v95; // [rsp+40h] [rbp-198h]
   __int64 v96; // [rsp+40h] [rbp-198h]

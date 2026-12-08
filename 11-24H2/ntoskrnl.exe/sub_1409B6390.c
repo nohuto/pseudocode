@@ -50,7 +50,7 @@ __int64 __fastcall sub_1409B6390(__int64 a1, __int64 a2, __int64 a3)
   v28 = 0;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire(a1 + 176, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 176, 0LL);
   v10 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
@@ -75,7 +75,7 @@ __int64 __fastcall sub_1409B6390(__int64 a1, __int64 a2, __int64 a3)
     }
     else if ( (char *)v15 == (char *)sub_14090C200 )
     {
-      LOBYTE(v17) = sub_14090C200((__int64)v16, (__int64)&v26, 16LL);
+      LOBYTE(v17) = sub_14090C200((__int64)v16, (__int64)&v26);
     }
     else if ( v15 == sub_14090C230 )
     {

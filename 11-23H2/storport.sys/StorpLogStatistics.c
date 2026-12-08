@@ -10,7 +10,7 @@
  *     StorpLogPerUnitStatistics
  */
 
-void __fastcall StorpLogStatistics(unsigned __int16 a1)
+void __fastcall StorpLogStatistics(__int16 a1)
 {
   __int16 v2; // r12
   char *PortData; // rax
@@ -58,7 +58,7 @@ void __fastcall StorpLogStatistics(unsigned __int16 a1)
             {
               if ( v2 )
               {
-                StorpLogPerAdapterStatistics((__int64)(v8 - 8), a1);
+                StorpLogPerAdapterStatistics((__int64)(v8 - 8));
               }
               if ( v13 )
               {

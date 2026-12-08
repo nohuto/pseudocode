@@ -31,7 +31,7 @@ __int64 __fastcall PnpiBiosAddressToIoDescriptor(
   const void **v13; // rdi
   _IO_RESOURCE_DESCRIPTOR *v14; // rdi
   unsigned int v15; // eax
-  __int64 v16; // r9
+  unsigned int v16; // r9d
   unsigned int v17; // r13d
   int v18; // r15d
   unsigned __int16 v19; // cx
@@ -124,7 +124,7 @@ __int64 __fastcall PnpiBiosAddressToIoDescriptor(
     v23 = v19;
     if ( (_WORD)v15 )
     {
-      ACPIInitIgnoreResourceMapDescriptor((unsigned int)v16, *((unsigned __int16 *)BugCheckParameter2 + 5), v15, v16);
+      ACPIInitIgnoreResourceMapDescriptor(v16, *((unsigned __int16 *)BugCheckParameter2 + 5), v15);
       LOWORD(v16) = v26;
       v19 = v23;
     }

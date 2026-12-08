@@ -25,7 +25,7 @@
 __int64 __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
 {
   unsigned __int64 v4; // rbp
-  __int64 v5; // r15
+  char *AnyMultiplexedVm; // r15
   int v6; // ebx
   unsigned __int64 v7; // rsi
   unsigned __int8 CurrentIrql; // al
@@ -33,7 +33,7 @@ __int64 __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
   _DWORD *SchedulerAssist; // r9
   int v11; // eax
   bool v12; // zf
-  char *AnyMultiplexedVm; // rax
+  int v13; // ecx
   unsigned __int64 v14; // r12
   __int64 v15; // rax
   __int64 v16; // rbx
@@ -45,7 +45,7 @@ __int64 __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
   ULONG_PTR v23; // rsi
   int v24; // r14d
   struct _KPRCB *v25; // r9
-  __int64 v26; // r8
+  unsigned __int64 v26; // r8
   __int64 CachedResidentAvailable; // rdx
   signed __int32 v28; // eax
   __int64 v29[9]; // [rsp+20h] [rbp-48h] BYREF
@@ -53,7 +53,7 @@ __int64 __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
 
   v29[0] = MI_READ_PTE_LOCK_FREE(a1);
   v4 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)v29) >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-  v5 = 0LL;
+  AnyMultiplexedVm = 0LL;
   v6 = 0;
   v7 = (unsigned __int8)MiLockPageInline(v4);
   if ( ((*(_QWORD *)(v4 + 40) >> 60) & 7) != 3 && (_BYTE)KiKernelCetEnabled )
@@ -87,7 +87,7 @@ __int64 __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
   __writecr8(v7);
   if ( v6 )
   {
-    MiAcquireNonPagedResources(MiSystemPartition, 1uLL, 0LL, 0LL);
+    MiAcquireNonPagedResources(MiSystemPartition, 1uLL, 0LL, 0);
     ++qword_140C69A68;
   }
   if ( (_BYTE)KiKernelCetEnabled )
@@ -99,15 +99,15 @@ __int64 __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
       {
         goto LABEL_22;
       }
-      AnyMultiplexedVm = MiGetAnyMultiplexedVm(3);
+      v13 = 3;
     }
     else
     {
-      AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
+      v13 = 4;
     }
-    v5 = (__int64)AnyMultiplexedVm;
+    AnyMultiplexedVm = MiGetAnyMultiplexedVm(v13);
 LABEL_22:
-    v14 = MiLockWorkingSetOptimal(v5, a1, &v30);
+    v14 = MiLockWorkingSetOptimal((__int64)AnyMultiplexedVm, a1, &v30);
     v15 = MI_READ_PTE_LOCK_FREE(a1);
     v29[0] = v15;
     v16 = v15;
@@ -115,7 +115,7 @@ LABEL_22:
     {
       if ( a2 != 1 )
       {
-        return MiUnlockWorkingSetOptimal(v5, v14, v30);
+        return MiUnlockWorkingSetOptimal((__int64)AnyMultiplexedVm, v14, v30);
       }
       MiLockPageAndSetDirty(v4, 1);
       v17 = v16 & 0xFFFFFFFFFFFFF7BDuLL;
@@ -142,10 +142,10 @@ LABEL_29:
       *(_QWORD *)a1 = v17;
       if ( v18 )
       {
-        MiWritePteShadow(a1, v17);
+        MiWritePteShadow(a1);
       }
       KeFlushSingleTb((__int64)(a1 << 25) >> 16, 0, 2);
-      return MiUnlockWorkingSetOptimal(v5, v14, v30);
+      return MiUnlockWorkingSetOptimal((__int64)AnyMultiplexedVm, v14, v30);
     }
     v19 = v15 & 0xFFFFFFFFFFFFF7FFuLL;
     v20 = 0;
@@ -171,9 +171,9 @@ LABEL_39:
     *(_QWORD *)a1 = v19;
     if ( v20 )
     {
-      MiWritePteShadow(a1, v19);
+      MiWritePteShadow(a1);
     }
-    return MiUnlockWorkingSetOptimal(v5, v14, v30);
+    return MiUnlockWorkingSetOptimal((__int64)AnyMultiplexedVm, v14, v30);
   }
   v22 = ZeroPte;
   v23 = 48 * (*(_QWORD *)(v4 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
@@ -202,7 +202,7 @@ LABEL_51:
   *(_QWORD *)a1 = v22;
   if ( v24 )
   {
-    MiWritePteShadow(a1, v22);
+    MiWritePteShadow(a1);
   }
   KeFlushSingleTb((__int64)(a1 << 25) >> 16, 0, 1);
   MiLockAndDecrementShareCount(v4, 1);
@@ -242,9 +242,9 @@ LABEL_51:
   if ( v26 )
   {
 LABEL_62:
-    v26 = _InterlockedExchangeAdd64(&qword_140C6F880, v26);
+    _InterlockedExchangeAdd64(&qword_140C6F880, v26);
   }
 LABEL_63:
-  MiReturnCommit((__int64)MiSystemPartition, 1uLL, v26, (__int64)v25);
+  MiReturnCommit((__int64)MiSystemPartition, 1uLL);
   return --qword_140C69A68;
 }

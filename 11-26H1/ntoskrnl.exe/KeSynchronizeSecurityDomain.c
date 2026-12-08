@@ -28,7 +28,7 @@ __int64 __fastcall KeSynchronizeSecurityDomain(_KPROCESS *a1)
   __int64 v11; // rcx
   __int64 v12; // [rsp+30h] [rbp-D0h] BYREF
   __int128 v13; // [rsp+38h] [rbp-C8h]
-  __int64 (*v14)(__int64, __int64, __int64, __int64); // [rsp+48h] [rbp-B8h]
+  __int64 (*v14)(); // [rsp+48h] [rbp-B8h]
   struct _KAFFINITY_EX v15; // [rsp+50h] [rbp-B0h] BYREF
 
   memset_0(&v15.8, 0, sizeof(v15.8));
@@ -60,7 +60,7 @@ __int64 __fastcall KeSynchronizeSecurityDomain(_KPROCESS *a1)
   }
   if ( a1 == KeGetCurrentThread()->ApcState.Process )
   {
-    KiSynchronizeSecurityDomainTarget(0LL, 0LL, 0LL, 0LL);
+    KiSynchronizeSecurityDomainTarget();
   }
   if ( v7 )
   {

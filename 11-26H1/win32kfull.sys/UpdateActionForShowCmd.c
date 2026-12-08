@@ -65,7 +65,7 @@ LABEL_48:
     }
     if ( v12 || v13 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, 0LL);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v12,
@@ -109,7 +109,7 @@ LABEL_72:
         }
         if ( v19 || v5 )
         {
-          v20 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, 0LL);
+          v20 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v19,
@@ -139,7 +139,7 @@ LABEL_62:
     }
     if ( v16 || v17 )
     {
-      v18 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, 0LL);
+      v18 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v16,
@@ -181,7 +181,7 @@ LABEL_62:
         }
         if ( v6 || v4 )
         {
-          v7 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, 0LL);
+          v7 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v6,
@@ -216,7 +216,7 @@ LABEL_37:
       }
       if ( v10 || v4 )
       {
-        v11 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, 0LL);
+        v11 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v10,
@@ -245,7 +245,7 @@ LABEL_37:
   }
   if ( v8 || v4 )
   {
-    v9 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, 0LL);
+    v9 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v8,

@@ -17,203 +17,190 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkA
         __int64 a5)
 {
   int *v5; // r10
-  __int64 *v6; // rbx
   __int64 v7; // r9
-  _QWORD *v8; // r9
-  __int64 v10; // r9
-  int v11; // r11d
-  bool v12; // cc
-  __int64 v13; // rax
+  __int64 v9; // r9
+  int v10; // r11d
+  bool v11; // cc
+  __int64 v12; // rax
+  __int64 v13; // rdx
   __int64 v14; // rcx
-  _QWORD *v15; // r9
-  _QWORD *v16; // rax
-  _QWORD *v17; // rdx
-  __int64 v18; // rcx
-  int v19; // [rsp+20h] [rbp-28h]
-  _BYTE v20[24]; // [rsp+30h] [rbp-18h] BYREF
+  _QWORD *v15; // rax
+  _QWORD *v16; // rdx
+  __int64 v17; // rcx
+  int v18; // [rsp+20h] [rbp-28h]
+  _BYTE v19[24]; // [rsp+30h] [rbp-18h] BYREF
 
   v5 = a4;
-  v6 = a2;
   v7 = Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_value_to_name_HandwritingPanelLineHeightType;
   if ( !qword_18054C860 )
   {
-    LOBYTE(a3) = 1;
     std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>>,0>>::_Insert_at<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string> &,std::_Tree_node<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>,void *> *>(
       a1,
       a2,
-      a3,
+      1,
       (_QWORD *)Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_value_to_name_HandwritingPanelLineHeightType,
-      v19,
+      v18,
       a5);
-    return v6;
+    return a2;
   }
   if ( a3 == *(_QWORD *)Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_value_to_name_HandwritingPanelLineHeightType )
   {
     if ( *v5 < *(_DWORD *)(a3 + 32) )
     {
-      v8 = (_QWORD *)a3;
-      LOBYTE(a3) = 1;
       std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>>,0>>::_Insert_at<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string> &,std::_Tree_node<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>,void *> *>(
         a1,
         a2,
-        a3,
-        v8,
-        v19,
+        1,
+        (_QWORD *)a3,
+        v18,
         a5);
-      return v6;
+      return a2;
     }
     goto LABEL_40;
   }
   if ( a3 == Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_value_to_name_HandwritingPanelLineHeightType )
   {
-    v10 = *(_QWORD *)(Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_value_to_name_HandwritingPanelLineHeightType
-                    + 16);
-    if ( *(_DWORD *)(v10 + 32) < *v5 )
+    v9 = *(_QWORD *)(Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_value_to_name_HandwritingPanelLineHeightType
+                   + 16);
+    if ( *(_DWORD *)(v9 + 32) < *v5 )
     {
       std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>>,0>>::_Insert_at<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string> &,std::_Tree_node<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>,void *> *>(
         a1,
         a2,
-        0LL,
-        (_QWORD *)v10,
-        v19,
+        0,
+        (_QWORD *)v9,
+        v18,
         a5);
-      return v6;
+      return a2;
     }
     goto LABEL_40;
   }
-  v11 = *v5;
-  v12 = *(_DWORD *)(a3 + 32) < *v5;
+  v10 = *v5;
+  v11 = *(_DWORD *)(a3 + 32) < *v5;
   if ( *(_DWORD *)(a3 + 32) > *v5 )
   {
-    v13 = a3;
+    v12 = a3;
     if ( *(_BYTE *)(a3 + 25) )
     {
-      v13 = *(_QWORD *)(a3 + 16);
+      v12 = *(_QWORD *)(a3 + 16);
     }
     else if ( *(_BYTE *)(*(_QWORD *)a3 + 25LL) )
     {
       a1 = *(_QWORD *)(a3 + 8);
       if ( !*(_BYTE *)(a1 + 25) )
       {
-        a2 = (__int64 *)a3;
+        v13 = a3;
         do
         {
-          if ( a2 != *(__int64 **)a1 )
+          if ( v13 != *(_QWORD *)a1 )
           {
             break;
           }
-          v13 = a1;
+          v12 = a1;
           a1 = *(_QWORD *)(a1 + 8);
-          a2 = (__int64 *)v13;
+          v13 = v12;
         }
         while ( !*(_BYTE *)(a1 + 25) );
       }
-      if ( !*(_BYTE *)(v13 + 25) )
+      if ( !*(_BYTE *)(v12 + 25) )
       {
-        v13 = a1;
+        v12 = a1;
       }
     }
     else
     {
-      v13 = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,bool>>>::_Max(*(_QWORD *)a3);
+      v12 = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,bool>>>::_Max(*(_QWORD *)a3);
     }
-    if ( *(_DWORD *)(v13 + 32) < v11 )
+    if ( *(_DWORD *)(v12 + 32) < v10 )
     {
-      v14 = *(_QWORD *)(v13 + 16);
+      v14 = *(_QWORD *)(v12 + 16);
       if ( *(_BYTE *)(v14 + 25) )
       {
         std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>>,0>>::_Insert_at<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string> &,std::_Tree_node<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>,void *> *>(
           a5,
-          v6,
-          0LL,
-          (_QWORD *)v13,
-          v19,
+          a2,
+          0,
+          (_QWORD *)v12,
+          v18,
           a5);
       }
       else
       {
-        v15 = (_QWORD *)a3;
-        LOBYTE(a3) = 1;
         std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>>,0>>::_Insert_at<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string> &,std::_Tree_node<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>,void *> *>(
           v14,
-          v6,
-          a3,
-          v15,
-          v19,
+          a2,
+          1,
+          (_QWORD *)a3,
+          v18,
           a5);
       }
-      return v6;
+      return a2;
     }
-    v12 = *(_DWORD *)(a3 + 32) < v11;
+    v11 = *(_DWORD *)(a3 + 32) < v10;
   }
-  if ( !v12 )
+  if ( !v11 )
   {
     goto LABEL_40;
   }
-  v16 = (_QWORD *)a3;
+  v15 = (_QWORD *)a3;
   if ( !*(_BYTE *)(a3 + 25) )
   {
     a1 = *(_QWORD *)(a3 + 16);
     if ( *(_BYTE *)(a1 + 25) )
     {
-      v16 = *(_QWORD **)(a3 + 8);
-      if ( !*((_BYTE *)v16 + 25) )
+      v15 = *(_QWORD **)(a3 + 8);
+      if ( !*((_BYTE *)v15 + 25) )
       {
         a1 = a3;
         do
         {
-          v17 = v16;
-          if ( a1 != v16[2] )
+          v16 = v15;
+          if ( a1 != v15[2] )
           {
             break;
           }
-          v16 = (_QWORD *)v16[1];
-          a1 = (__int64)v17;
+          v15 = (_QWORD *)v15[1];
+          a1 = (__int64)v16;
         }
-        while ( !*((_BYTE *)v16 + 25) );
+        while ( !*((_BYTE *)v15 + 25) );
       }
     }
     else
     {
-      v16 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min(
-              (_QWORD *)a1,
-              a2,
-              a3,
-              v7);
+      v15 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min((_QWORD *)a1);
     }
   }
-  if ( v16 != (_QWORD *)v7 && v11 >= *((_DWORD *)v16 + 8) )
+  if ( v15 != (_QWORD *)v7 && v10 >= *((_DWORD *)v15 + 8) )
   {
 LABEL_40:
-    *v6 = *(_QWORD *)std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>>,0>>::_Insert_nohint<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string> &,std::_Tree_node<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>,void *> *>(
+    *a2 = *(_QWORD *)std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>>,0>>::_Insert_nohint<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string> &,std::_Tree_node<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>,void *> *>(
                        a1,
-                       (__int64)v20,
+                       (__int64)v19,
                        a3,
                        v5,
                        a5);
-    return v6;
+    return a2;
   }
-  v18 = *(_QWORD *)(a3 + 16);
-  if ( *(_BYTE *)(v18 + 25) )
+  v17 = *(_QWORD *)(a3 + 16);
+  if ( *(_BYTE *)(v17 + 25) )
   {
     std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>>,0>>::_Insert_at<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string> &,std::_Tree_node<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>,void *> *>(
-      v18,
-      v6,
-      0LL,
+      v17,
+      a2,
+      0,
       (_QWORD *)a3,
-      v19,
+      v18,
       a5);
   }
   else
   {
-    LOBYTE(a3) = 1;
     std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>>,0>>::_Insert_at<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string> &,std::_Tree_node<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType const,std::string>,void *> *>(
       a5,
-      v6,
-      a3,
-      v16,
-      v19,
+      a2,
+      1,
+      v15,
+      v18,
       a5);
   }
-  return v6;
+  return a2;
 }

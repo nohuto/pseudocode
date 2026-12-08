@@ -23,7 +23,7 @@ char __fastcall PopPowerAggregatorDozeTimerDisarm(__int64 a1, int a2)
   if ( v4 == 1 )
   {
     v6 = v3 + a1;
-    v7 = KeCancelTimer2(v3 + a1 + 344, 0LL);
+    v7 = KeCancelTimer2(v3 + a1 + 344);
     v8 = (_KEVENT *)(v6 + 488);
     if ( !v7 )
     {

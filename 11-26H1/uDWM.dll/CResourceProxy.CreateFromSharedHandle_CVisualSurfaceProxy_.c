@@ -48,7 +48,7 @@ LABEL_10:
     v14 = 0LL;
     goto LABEL_7;
   }
-  v10 = CVisualSurfaceProxy::CVisualSurfaceProxy(v9, a1, 0LL);
+  v10 = CVisualSurfaceProxy::CVisualSurfaceProxy(v9, a1);
   v14 = v10;
   if ( !v10 )
   {

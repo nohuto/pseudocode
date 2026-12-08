@@ -56,7 +56,7 @@ __int64 __fastcall AlpcpWaitForPortReferences(__int64 a1, _DWORD *a2, int a3, _D
   }
   KeInitializeEvent((PRKEVENT)&Event, SynchronizationEvent, 0);
   v8 = (volatile signed __int64 *)(a1 + 352);
-  v9 = KeAbPreAcquire(a1 + 352, 0LL, 0LL);
+  v9 = KeAbPreAcquire(a1 + 352, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 352), 0LL) )
   {
@@ -95,7 +95,7 @@ __int64 __fastcall AlpcpWaitForPortReferences(__int64 a1, _DWORD *a2, int a3, _D
         break;
       }
     }
-    v12 = KeAbPreAcquire(a1 + 352, 0LL, 0LL);
+    v12 = KeAbPreAcquire(a1 + 352, 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
     {

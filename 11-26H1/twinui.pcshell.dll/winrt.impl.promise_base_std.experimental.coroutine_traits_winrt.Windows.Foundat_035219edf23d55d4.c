@@ -19,35 +19,30 @@ bool __fastcall winrt::impl::promise_base_std::experimental::coroutine_traits_wi
 {
   __int64 v2; // rdi
   _DWORD *v4; // rcx
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  int v7; // eax
-  __int64 *v9; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v10; // [rsp+38h] [rbp+10h] BYREF
+  int v5; // eax
+  __int64 *v7; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+38h] [rbp+10h] BYREF
 
-  v10 = a2;
+  v8 = a2;
   v2 = *a1;
-  v9 = 0LL;
+  v7 = 0LL;
   _Platform_AcquireSRWLockExclusive((PSRWLOCK)(v2 + 72));
-  LODWORD(v10) = std::_Atomic_storage<unsigned int,4>::load((unsigned int *)(v2 + 96), 0LL);
-  if ( !(_DWORD)v10 )
+  LODWORD(v8) = std::_Atomic_storage<unsigned int,4>::load((unsigned int *)(v2 + 96), 0LL);
+  if ( !(_DWORD)v8 )
   {
-    LODWORD(v10) = 1;
+    LODWORD(v8) = 1;
     std::_Atomic_storage<enum winrt::Windows::Foundation::AsyncStatus,4>::store(v4, 1);
   }
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v9, (__int64 *)(v2 + 80));
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&v7, (__int64 *)(v2 + 80));
   ReleaseSRWLockExclusive_0((PSRWLOCK)(v2 + 72));
-  if ( v9 )
+  if ( v7 )
   {
     winrt::impl::invoke_winrt::Windows::Foundation::AsyncOperationCompletedHandler_winrt::Windows::Foundation::IReference_bool____winrt::impl::promise_base_std::experimental::coroutine_traits_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool_____anonymous_namespace_::PinConsentPromptManager___std::shared_ptr_PinOperationContext__PinConsentPromptContent_const___::promise_type_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool____void__enum_winrt::Windows::Foundation::AsyncStatus_(
-      &v9,
+      &v7,
       v2,
-      (unsigned int *)&v10);
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v9);
+      (unsigned int *)&v8);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v7);
   }
-  winrt::impl::root_implements_std::experimental::coroutine_traits_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool_____anonymous_namespace_::PinConsentPromptManager___std::shared_ptr_PinOperationContext__PinConsentPromptContent_const___::promise_type_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool____winrt::Windows::Foundation::IAsyncInfo_::subtract_reference(
-    *a1,
-    v5,
-    v6);
-  return v7 != 0;
+  winrt::impl::root_implements_std::experimental::coroutine_traits_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool_____anonymous_namespace_::PinConsentPromptManager___std::shared_ptr_PinOperationContext__PinConsentPromptContent_const___::promise_type_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool____winrt::Windows::Foundation::IAsyncInfo_::subtract_reference(*a1);
+  return v5 != 0;
 }

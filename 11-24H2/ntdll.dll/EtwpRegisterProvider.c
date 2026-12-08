@@ -75,7 +75,7 @@ LABEL_7:
         Value = _InterlockedCompareExchange64((volatile signed __int64 *)&EtwpRegisterTpInitOnce, 1LL, Value);
       }
       while ( Value != v11 );
-      if ( (unsigned int)EtwpRegisterTpNotificationOnce((__int64)&EtwpRegisterTpInitOnce) )
+      if ( (unsigned int)EtwpRegisterTpNotificationOnce() )
       {
         v12 = RtlRunOnceComplete(&EtwpRegisterTpInitOnce, 0, 0LL);
         if ( v12 >= 0 )

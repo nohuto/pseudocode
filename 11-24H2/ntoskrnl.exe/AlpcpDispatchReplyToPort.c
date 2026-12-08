@@ -64,7 +64,7 @@ __int64 __fastcall AlpcpDispatchReplyToPort(__int64 a1)
   {
     v6 = *(_QWORD *)(v4 + 16);
     v31 = v6;
-    v7 = KeAbPreAcquire(v6 - 16, 0LL, 0LL);
+    v7 = KeAbPreAcquire(v6 - 16, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v6 - 16), 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(v6 - 16), 0, v7, v6 - 16);
@@ -83,7 +83,7 @@ LABEL_7:
   {
     v22 = *(_QWORD *)(v4 + 16);
     v31 = v22;
-    v23 = KeAbPreAcquire(v22 - 16, 0LL, 0LL);
+    v23 = KeAbPreAcquire(v22 - 16, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v22 - 16), 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(v22 - 16), 0, v23, v22 - 16);
@@ -97,7 +97,7 @@ LABEL_7:
     goto LABEL_7;
   }
   v31 = *(_QWORD *)(v2 + 16);
-  v28 = KeAbPreAcquire(v31 - 16, 0LL, 0LL);
+  v28 = KeAbPreAcquire(v31 - 16, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v31 - 16), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(v31 - 16), 0, v28, v31 - 16);
@@ -155,7 +155,7 @@ LABEL_51:
         *(_QWORD *)(v1 + 200) = 0LL;
         if ( *(_WORD *)(a1 + 54) == 11 )
         {
-          v13 = KeAbPreAcquire(v4 + 352, 0LL, 0LL);
+          v13 = KeAbPreAcquire(v4 + 352, 0LL);
           v14 = v13;
           if ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 352), 0LL) )
           {
@@ -204,7 +204,7 @@ LABEL_51:
         {
           AlpcpRemoveMessageFromPendingQueue(v1);
         }
-        v20 = KeAbPreAcquire((__int64)(v8 + 44), 0LL, 0LL);
+        v20 = KeAbPreAcquire((__int64)(v8 + 44), 0LL);
         if ( _InterlockedCompareExchange64(v8 + 44, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx(v8 + 44, 0, v20, (__int64)(v8 + 44));

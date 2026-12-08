@@ -244,7 +244,7 @@ LABEL_40:
     }
     if ( (*(_DWORD *)(a1 + 80) & 0x10) != 0 )
     {
-      LOBYTE(v38) = MI_IS_PTE_SHADOW_STACK(&v41, a2);
+      LOBYTE(v38) = MI_IS_PTE_SHADOW_STACK(&v41);
       if ( !v38 )
       {
         return (unsigned int)-1073741819;

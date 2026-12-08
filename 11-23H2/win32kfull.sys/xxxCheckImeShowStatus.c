@@ -28,7 +28,7 @@ __int64 __fastcall xxxCheckImeShowStatus(struct tagWND *a1, struct tagTHREADINFO
   PRKPROCESS *v16; // rcx
   ULONG64 v17; // rdi
   ULONG64 v18; // rax
-  unsigned __int64 v19; // rbx
+  struct tagWND *v19; // rbx
   __int64 v20; // rax
   struct tagBWL *v21; // [rsp+48h] [rbp-50h]
 
@@ -38,7 +38,7 @@ __int64 __fastcall xxxCheckImeShowStatus(struct tagWND *a1, struct tagTHREADINFO
   {
     return 0LL;
   }
-  v5 = BuildHwndList(*(ShellWindowManagement **)(*((_QWORD *)a1 + 13) + 112LL), (const struct tagWND *)2, 0LL, 1);
+  v5 = BuildHwndList(*(ShellWindowManagement **)(*((_QWORD *)a1 + 13) + 112LL), 2, 0LL, 1);
   v21 = v5;
   if ( v5 )
   {
@@ -111,7 +111,7 @@ __int64 __fastcall xxxCheckImeShowStatus(struct tagWND *a1, struct tagTHREADINFO
               }
               if ( (*(_DWORD *)(v18 + 44) & 1) != 0 )
               {
-                v19 = HMValidateHandleNoSecure(*(_QWORD *)(v17 + 16), 1);
+                v19 = (struct tagWND *)HMValidateHandleNoSecure(*(_QWORD *)(v17 + 16), 1);
                 if ( v19 )
                 {
                   *(_DWORD *)(v17 + 44) &= ~1u;
@@ -127,12 +127,12 @@ __int64 __fastcall xxxCheckImeShowStatus(struct tagWND *a1, struct tagTHREADINFO
               }
               if ( v19 )
               {
-                v20 = *(_QWORD *)(v19 + 16);
+                v20 = *((_QWORD *)v19 + 2);
                 if ( v20 )
                 {
                   if ( (*(_DWORD *)(v20 + 496) & 1) == 0 )
                   {
-                    PostMessage(v19, 642LL, 1uLL, 0LL);
+                    PostMessage(v19, 0x282u, 1uLL, 0LL);
                   }
                 }
               }

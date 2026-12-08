@@ -32,8 +32,7 @@ __int64 __fastcall Microsoft::WRL::ComPtr<KeyboardHosting::TabTipAdapterPolicy>:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy,IWeakReferenceSource,Windows::Internal::Shell::KeyboardHosting::IDesktopKeyboardHostingPolicy,Microsoft::WRL::FtmBase>::CanCastTo(
                   v3,
-                  v4,
-                  (__int64)a2);
+                  v4);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)*a2 + 8LL))(*a2);

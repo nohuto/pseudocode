@@ -8,7 +8,7 @@
 
 struct tagSIZE __fastcall ComputeMaxTrackSize(struct tagRECT *a1, unsigned __int16 a2)
 {
-  int v2; // edi
+  unsigned int v2; // edi
   int DpiDependentMetric; // ebx
   int v5; // ebx
   __int64 v7; // [rsp+30h] [rbp+8h]

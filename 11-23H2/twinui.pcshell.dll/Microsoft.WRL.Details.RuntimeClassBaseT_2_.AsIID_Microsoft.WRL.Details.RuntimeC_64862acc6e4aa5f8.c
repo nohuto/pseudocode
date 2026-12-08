@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   int v12; // ebx
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_6109bc11_9cd9_4c61_b840_97ee12fba4b2)
       || InlineIsEqualGUID(v6, &GUID_44b664ec_253c_4f5c_827b_78fb573756ae) )
@@ -35,7 +35,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     }
     else
     {
-      if ( InlineIsEqualGUID(v9, &GUID_d9644dc1_ee57_4f37_8bf2_58f489243230, v7, v8 + 8)
+      if ( InlineIsEqualGUID(v9, &GUID_d9644dc1_ee57_4f37_8bf2_58f489243230)
         || InlineIsEqualGUID(v10, &GUID_6109bc11_9cd9_4c61_b840_97ee12fba4b2) )
       {
         *v7 = v11;

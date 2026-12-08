@@ -30,7 +30,7 @@ NTSTATUS NtRemoveProcessDebug(HANDLE ProcessHandle, HANDLE DebugObjectHandle)
   Object[0] = 0LL;
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ProcessHandle,
-             0x800u,
+             2048,
              (__int64)PsProcessType,
              PreviousMode,
              'OgbD',

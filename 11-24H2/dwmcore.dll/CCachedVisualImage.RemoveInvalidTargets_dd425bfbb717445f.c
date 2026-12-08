@@ -60,7 +60,7 @@ __int64 __fastcall CCachedVisualImage::RemoveInvalidTargets(CCachedVisualImage *
     if ( v10 == CRenderTargetBitmap::IsValid )
     {
       v11 = v9 + 5;
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v9 + 5, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v9 + 5) )
       {
         v13 = *v11;
         v14 = *(__int64 (__fastcall **)(CD2DBitmap *))(*(_QWORD *)v13 + 24LL);
@@ -70,7 +70,7 @@ __int64 __fastcall CCachedVisualImage::RemoveInvalidTargets(CCachedVisualImage *
         }
         else if ( v14 == CD2DBitmap::IsValid )
         {
-          if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v13 + 13, 0LL) )
+          if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v13 + 13) )
           {
             v21 = *(struct CD3DDevice *(__fastcall **)(CD2DResource *__hidden))(*(_QWORD *)v13 + 40LL);
             if ( v21 == CD2DResource::GetDevice )
@@ -159,7 +159,7 @@ LABEL_11:
       if ( (char *)v19 == (char *)CRenderTargetBitmap::GetSize )
       {
         v20 = (__int64 *)(*(_QWORD *)(v8 + 8) + 40LL);
-        if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v20, 0LL) )
+        if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v20) )
         {
           v30 = 0LL;
           goto LABEL_15;

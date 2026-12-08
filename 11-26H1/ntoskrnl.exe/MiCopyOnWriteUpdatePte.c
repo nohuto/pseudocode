@@ -138,7 +138,7 @@ LABEL_27:
 LABEL_41:
     if ( v17 )
     {
-      MiWritePteShadow((__int64)v4, v10);
+      MiWritePteShadow((__int64)v4);
     }
   }
 LABEL_13:

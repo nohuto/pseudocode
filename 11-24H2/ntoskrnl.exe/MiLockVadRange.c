@@ -118,7 +118,7 @@ LABEL_13:
     {
       if ( v10 )
       {
-        v23 = KeAbPreAcquire(i + 40, 0LL, 0LL);
+        v23 = KeAbPreAcquire(i + 40, 0LL);
         v24 = v23;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(i + 40), 0LL) )
         {
@@ -184,7 +184,7 @@ LABEL_13:
       if ( v10 )
       {
         v20 = (unsigned __int64 *)(*v18 + 40);
-        v21 = KeAbPreAcquire((__int64)v20, 0LL, 0LL);
+        v21 = KeAbPreAcquire((__int64)v20, 0LL);
         v22 = v21;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v20, 0LL) )
         {

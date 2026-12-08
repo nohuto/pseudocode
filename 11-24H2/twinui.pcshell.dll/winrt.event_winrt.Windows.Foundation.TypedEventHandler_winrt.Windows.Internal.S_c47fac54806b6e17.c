@@ -25,21 +25,20 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
   PVOID *i; // rdi
   __int64 v11; // rcx
   PVOID *token; // rax
-  __int64 v13; // r8
-  PVOID v14; // [rsp+20h] [rbp-38h] BYREF
-  PVOID v15; // [rsp+28h] [rbp-30h] BYREF
+  PVOID v13; // [rsp+20h] [rbp-38h] BYREF
+  PVOID v14; // [rsp+28h] [rbp-30h] BYREF
 
   v6 = 0LL;
-  v14 = 0LL;
+  v13 = 0LL;
   _Platform_AcquireSRWLockExclusive(a1 + 1);
   Ptr = (volatile signed __int32 *)a1->Ptr;
   v8 = 0LL;
   if ( a1->Ptr )
   {
-    v14 = a1->Ptr;
+    v13 = a1->Ptr;
     _InterlockedIncrement(Ptr);
     v8 = Ptr;
-    v6 = (__int64)v14;
+    v6 = (__int64)v13;
   }
   ReleaseSRWLockExclusive_0(a1 + 1);
   if ( v8 )
@@ -54,17 +53,16 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
       {
         token = winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
                   v11,
-                  &v15,
+                  &v14,
                   i);
         winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::remove(
           a1,
-          *token,
-          v13);
+          *token);
       }
     }
   }
   if ( v6 )
   {
-    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v14);
+    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v13);
   }
 }

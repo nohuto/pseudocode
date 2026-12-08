@@ -16,7 +16,7 @@
 
 // Hidden C++ exception states: #wind=1
 char __fastcall bond::detail::BasicTypeField<bond::To<Windows::Data::Input::RadialControllerActionsCache,bond::BuiltInProtocols,bond::RequiredFieldValiadator<Windows::Data::Input::RadialControllerActionsCache>>,bond::CompactBinaryReader<bond::InputBuffer>>(
-        unsigned __int16 a1,
+        __int16 a1,
         __int64 a2,
         int a3,
         __int64 a4,
@@ -69,9 +69,7 @@ char __fastcall bond::detail::BasicTypeField<bond::To<Windows::Data::Input::Radi
             {
               v17 = a5;
               v18 = 1;
-              bond::value_common<float,bond::CompactBinaryReader<bond::InputBuffer> &>::~value_common<float,bond::CompactBinaryReader<bond::InputBuffer> &>(
-                (__int64)&v17,
-                a1);
+              bond::value_common<float,bond::CompactBinaryReader<bond::InputBuffer> &>::~value_common<float,bond::CompactBinaryReader<bond::InputBuffer> &>((__int64)&v17);
             }
             return 0;
           }
@@ -121,13 +119,13 @@ LABEL_11:
     v18 = 1;
     switch ( a1 )
     {
-      case 0x1Eu:
+      case 30:
         v15 = (_QWORD *)(*(_QWORD *)(a4 + 8) + 64LL);
         break;
-      case 0x14u:
+      case 20:
         v15 = (_QWORD *)(*(_QWORD *)(a4 + 8) + 32LL);
         break;
-      case 0xAu:
+      case 10:
         v15 = *(_QWORD **)(a4 + 8);
         break;
       default:

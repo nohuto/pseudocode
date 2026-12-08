@@ -175,7 +175,7 @@ LABEL_41:
       return -1073741670;
     }
     memset(Pool2, 0, 0x50uLL);
-    if ( !(unsigned int)SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), *(unsigned int *)(a1 + 6208), 1, 0LL) )
+    if ( !(unsigned int)SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), *(unsigned int *)(a1 + 6208), 1, 0) )
     {
       return -1073741670;
     }

@@ -15,14 +15,11 @@ void __fastcall IppLogSendDatagramsDiscard(__int64 a1, _QWORD *a2, __int64 a3, _
   __int64 *v10; // rax
   __int64 v11; // rcx
   __int64 v12; // rcx
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
   int PacketCount; // eax
-  __int64 v17; // r11
-  _DWORD *v18; // r9
-  int v19; // r10d
-  __int64 v20; // r9
+  __int64 v14; // r11
+  _DWORD *v15; // r9
+  int v16; // r10d
+  __int64 v17; // r9
 
   v6 = 0LL;
   v7 = 0LL;
@@ -46,24 +43,24 @@ void __fastcall IppLogSendDatagramsDiscard(__int64 a1, _QWORD *a2, __int64 a3, _
   }
   else
   {
-    v20 = a2[14];
-    if ( v20 )
+    v17 = a2[14];
+    if ( v17 )
     {
-      v7 = **(unsigned int ***)(v20 + 16);
+      v7 = **(unsigned int ***)(v17 + 16);
     }
   }
   IpProtoToPktMonPacketType(*(_DWORD *)(a3 + 32));
-  PacketCount = IppGetPacketCount(a4, v13, v14, v15);
+  PacketCount = IppGetPacketCount(a4);
   IppLogPacketDiscard(
     *(_WORD *)(a1 + 28),
-    *(unsigned __int16 *)(v17 + 56),
+    *(unsigned __int16 *)(v14 + 56),
     v7,
     v6,
     a5,
     PacketCount,
     0,
     a4,
-    v18,
-    v19,
+    v15,
+    v16,
     a6);
 }

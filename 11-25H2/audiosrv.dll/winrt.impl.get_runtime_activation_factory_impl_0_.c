@@ -31,24 +31,22 @@ _DWORD *__fastcall winrt::impl::get_runtime_activation_factory_impl<0>(_DWORD *a
   __int64 v12; // rax
   const WCHAR *v13; // rdx
   unsigned __int64 v14; // r8
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // rax
-  __int64 v20; // rdx
-  const WCHAR *v21; // rax
-  HMODULE v22; // rdi
-  FARPROC v23; // rax
-  _WORD *v24; // rax
-  __int64 v25; // r8
-  __int16 v26; // r9
-  unsigned __int64 v27; // rax
-  unsigned int (__fastcall ***v29)(_QWORD, __int64, __int64); // [rsp+30h] [rbp-48h] BYREF
+  __int64 v15; // r8
+  __int64 v16; // r9
+  __int64 v17; // rax
+  __int64 v18; // rdx
+  const WCHAR *v19; // rax
+  HMODULE v20; // rdi
+  FARPROC v21; // rax
+  _WORD *v22; // rax
+  __int64 v23; // r8
+  __int16 v24; // r9
+  unsigned __int64 v25; // rax
+  unsigned int (__fastcall ***v27)(_QWORD, __int64, __int64); // [rsp+30h] [rbp-48h] BYREF
   IErrorInfo *pperrinfo; // [rsp+38h] [rbp-40h] BYREF
   __int128 Src; // [rsp+40h] [rbp-38h] BYREF
-  __int64 v32; // [rsp+50h] [rbp-28h]
-  __int64 v33; // [rsp+58h] [rbp-20h]
+  __int64 v30; // [rsp+50h] [rbp-28h]
+  __int64 v31; // [rsp+58h] [rbp-20h]
 
   v8 = *a2;
   if ( winrt_activation_handler )
@@ -66,8 +64,8 @@ _DWORD *__fastcall winrt::impl::get_runtime_activation_factory_impl<0>(_DWORD *a
       *a1 = -2147221008;
       return a1;
     }
-    v29 = 0LL;
-    ProcAddress(&v29);
+    v27 = 0LL;
+    ProcAddress(&v27);
     ActivationFactory_0 = RoGetActivationFactory_0(*a2, a3, a4);
   }
   if ( !ActivationFactory_0 )
@@ -78,8 +76,8 @@ _DWORD *__fastcall winrt::impl::get_runtime_activation_factory_impl<0>(_DWORD *a
   pperrinfo = 0LL;
   GetErrorInfo_0(0, &pperrinfo);
   Src = 0LL;
-  v32 = 0LL;
-  v33 = 0LL;
+  v30 = 0LL;
+  v31 = 0LL;
   v12 = *a2;
   if ( *a2 )
   {
@@ -96,57 +94,57 @@ _DWORD *__fastcall winrt::impl::get_runtime_activation_factory_impl<0>(_DWORD *a
   {
     do
     {
-      v24 = (_WORD *)std::wstring::c_str((__int64)&Src, v15, v16, 46LL);
-      v27 = std::_Traits_rfind_ch<std::char_traits<unsigned short>>(v24, v32, v25, v26);
-      if ( v27 == -1LL )
+      v22 = (_WORD *)std::wstring::c_str((__int64)&Src);
+      v25 = std::_Traits_rfind_ch<std::char_traits<unsigned short>>(v22, v30, v23, v24);
+      if ( v25 == -1LL )
       {
         SetErrorInfo_0(0, pperrinfo);
         *a1 = ActivationFactory_0;
         goto LABEL_25;
       }
-      std::wstring::resize((__int64)&Src, v27);
-      if ( (unsigned __int64)(v33 - v32) < 4 )
+      std::wstring::resize((__int64)&Src, v25);
+      if ( (unsigned __int64)(v31 - v30) < 4 )
       {
         std::wstring::_Reallocate_grow_by<_lambda_7030d12a21dba11210293044e97fe9c7_,unsigned short const *,unsigned __int64>(
           (const void **)&Src,
           4uLL,
-          v17,
-          v18,
+          v15,
+          v16,
           4LL);
       }
       else
       {
-        v32 += 4LL;
-        v19 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)&Src);
-        *(_QWORD *)(v19 + 2 * v20) = 0x6C006C0064002ELL;
-        *(_WORD *)(v19 + 2 * v20 + 8) = 0;
+        v30 += 4LL;
+        v17 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)&Src);
+        *(_QWORD *)(v17 + 2 * v18) = 0x6C006C0064002ELL;
+        *(_WORD *)(v17 + 2 * v18 + 8) = 0;
       }
-      v21 = (const WCHAR *)std::wstring::c_str((__int64)&Src);
-      v22 = LoadLibraryExW_0(v21, 0LL, 0x1000u);
-      std::wstring::resize((__int64)&Src, v32 - 4);
+      v19 = (const WCHAR *)std::wstring::c_str((__int64)&Src);
+      v20 = LoadLibraryExW_0(v19, 0LL, 0x1000u);
+      std::wstring::resize((__int64)&Src, v30 - 4);
     }
-    while ( !v22 );
-    v23 = WINRT_IMPL_GetProcAddress(v22, "DllGetActivationFactory");
-    if ( v23 )
+    while ( !v20 );
+    v21 = WINRT_IMPL_GetProcAddress(v20, "DllGetActivationFactory");
+    if ( v21 )
     {
       break;
     }
 LABEL_22:
-    WINRT_IMPL_FreeLibrary(v22);
+    WINRT_IMPL_FreeLibrary(v20);
   }
-  v29 = 0LL;
-  if ( (unsigned int)v23(*a2, &v29) || (**v29)(v29, a3, a4) )
+  v27 = 0LL;
+  if ( (unsigned int)v21(*a2, &v27) || (**v27)(v27, a3, a4) )
   {
-    if ( v29 )
+    if ( v27 )
     {
-      winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v29);
+      winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v27);
     }
     goto LABEL_22;
   }
   *a1 = 0;
-  if ( v29 )
+  if ( v27 )
   {
-    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v29);
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v27);
   }
 LABEL_25:
   std::wstring::_Tidy_deallocate((__int64)&Src);

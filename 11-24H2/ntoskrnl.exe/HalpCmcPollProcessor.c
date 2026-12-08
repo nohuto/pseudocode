@@ -17,7 +17,7 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-void __fastcall HalpCmcPollProcessor(_WHEA_ERROR_PACKET_V2 *a1, __int64 a2, unsigned __int64 a3, __int64 a4)
+void __fastcall HalpCmcPollProcessor(_WHEA_ERROR_PACKET_V2 *a1, char a2, __int64 a3, __int64 a4)
 {
   unsigned int v4; // edi
   unsigned int v5; // r12d
@@ -29,8 +29,7 @@ void __fastcall HalpCmcPollProcessor(_WHEA_ERROR_PACKET_V2 *a1, __int64 a2, unsi
   char v13; // bp
   PWHEA_ERROR_PACKET v14; // rcx
   __int64 v15; // rax
-  char v16; // [rsp+30h] [rbp-58h]
-  char CpuVendor; // [rsp+31h] [rbp-57h]
+  unsigned __int8 CpuVendor; // [rsp+31h] [rbp-57h]
   _WHEA_ERROR_SEVERITY v18; // [rsp+34h] [rbp-54h] BYREF
   PWHEA_ERROR_PACKET ErrorPacket; // [rsp+38h] [rbp-50h]
   _KDPC_WATCHDOG_INFORMATION WatchdogInformation; // [rsp+40h] [rbp-48h] BYREF
@@ -38,12 +37,11 @@ void __fastcall HalpCmcPollProcessor(_WHEA_ERROR_PACKET_V2 *a1, __int64 a2, unsi
   v18 = WheaErrSevRecoverable;
   ErrorPacket = a1;
   v4 = 0;
-  v16 = a2;
   v5 = 0;
   CurrentIrql = 0;
   v9 = a2;
   memset(&WatchdogInformation, 0, sizeof(WatchdogInformation));
-  CpuVendor = HalpGetCpuVendor(0LL, a2);
+  CpuVendor = HalpGetCpuVendor();
   while ( (int)HalpMcaReadErrorPresence(v10, a3) >= 0 )
   {
     v12 = 0;
@@ -112,7 +110,7 @@ LABEL_4:
       v14->ErrorSeverity = v18;
       HalpMcaReportError(v14, (__int64)&v14[1], a3);
       HalpMcaClearError((__int64)&ErrorPacket[1], a3);
-      if ( v16 )
+      if ( a2 )
       {
         if ( v12 )
         {
@@ -132,7 +130,7 @@ LABEL_4:
       {
         break;
       }
-      v9 = v16;
+      v9 = a2;
     }
     if ( KeGetCurrentIrql() >= 2u )
     {

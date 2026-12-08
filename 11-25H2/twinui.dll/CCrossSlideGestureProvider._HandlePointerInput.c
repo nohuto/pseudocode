@@ -23,15 +23,14 @@ __int64 __fastcall CCrossSlideGestureProvider::_HandlePointerInput(
   unsigned __int8 *v2; // rsi
   char *v4; // rbp
   char v6; // r15
-  __int64 v7; // r9
-  struct DirectUI::Element *v8; // rcx
-  __int64 v9; // rdx
-  char v10; // r12
-  __int64 v11; // rdx
-  _QWORD *v12; // rcx
-  unsigned __int64 v13; // r8
-  __int64 v14; // rcx
-  struct tagPOINT v16; // [rsp+60h] [rbp+8h] BYREF
+  struct DirectUI::Element *v7; // rcx
+  __int64 v8; // rdx
+  char v9; // r12
+  __int64 v10; // rdx
+  _QWORD *v11; // rcx
+  unsigned __int64 v12; // r8
+  __int64 v13; // rcx
+  struct tagPOINT v15; // [rsp+60h] [rbp+8h] BYREF
 
   v2 = (unsigned __int8 *)a2 + 40;
   v4 = (char *)this + 200;
@@ -40,18 +39,18 @@ __int64 __fastcall CCrossSlideGestureProvider::_HandlePointerInput(
               (__int64)this + 200,
               (unsigned __int8 *)a2 + 40) >= 0 )
   {
-    v8 = *(struct DirectUI::Element **)a2;
-    v16.x = 0;
-    v16.y = 0;
+    v7 = *(struct DirectUI::Element **)a2;
+    v15.x = 0;
+    v15.y = 0;
     v6 = 1;
-    DUI_GetMouseEventAbsolutePos(v8, (const struct tagPOINT *)a2 + 4, &v16);
+    DUI_GetMouseEventAbsolutePos(v7, (const struct tagPOINT *)a2 + 4, &v15);
     CSimpleHashTable<unsigned int,Geometry::CPoint,CDefaultHashPolicy<unsigned int>,CDefaultKeyCompare<unsigned int>,CDefaultResizePolicy,CDefaultRehashPolicy>::_AddUpdateItem(
       (__int64)v4,
-      v9,
+      v8,
       v2,
-      &v16);
+      &v15);
   }
-  v10 = *((_BYTE *)this + 356);
+  v9 = *((_BYTE *)this + 356);
   if ( *((_BYTE *)this + 328) )
   {
     if ( *((_DWORD *)a2 + 5) == 1 )
@@ -75,46 +74,45 @@ __int64 __fastcall CCrossSlideGestureProvider::_HandlePointerInput(
     if ( (int)CTSimpleFixedArray<unsigned int,CSimpleArrayStandardCompareHelper<unsigned int>>::Find(
                 (_QWORD *)this + 31,
                 v2,
-                (unsigned __int64 *)&v16,
-                v7) < 0 )
+                (unsigned __int64 *)&v15) < 0 )
     {
       if ( v6 )
       {
         CCrossSlideGestureProvider::_TrackPointer(this, *(unsigned int *)v2, 1);
       }
       RemovePointerInteractionContext(*((_QWORD *)this + 5), *(unsigned int *)v2);
-      v14 = *((_QWORD *)this + 13);
-      if ( v14 )
+      v13 = *((_QWORD *)this + 13);
+      if ( v13 )
       {
-        RemovePointerInteractionContext(v14, *(unsigned int *)v2);
+        RemovePointerInteractionContext(v13, *(unsigned int *)v2);
       }
       CCrossSlideGestureProvider::_ResetGestureDetection(this);
     }
     else
     {
-      v16 = 0LL;
+      v15 = 0LL;
       if ( (int)CTSimpleFixedArray<unsigned int,CSimpleArrayStandardCompareHelper<unsigned int>>::FindEx<CSimpleArrayStandardCompareHelper<unsigned int>>(
-                  v12,
                   v11,
+                  v10,
                   v2,
-                  (unsigned __int64 *)&v16) >= 0 )
+                  (unsigned __int64 *)&v15) >= 0 )
       {
-        v13 = *((_QWORD *)this + 32);
-        if ( *(_QWORD *)&v16 < v13 )
+        v12 = *((_QWORD *)this + 32);
+        if ( *(_QWORD *)&v15 < v12 )
         {
-          if ( v16 != v13 - 1 )
+          if ( v15 != v12 - 1 )
           {
             memmove_0(
-              (void *)(*((_QWORD *)this + 31) + 4LL * *(_QWORD *)&v16),
-              (const void *)(*((_QWORD *)this + 31) + 4LL * *(_QWORD *)&v16 + 4),
-              4 * (v13 - *(_QWORD *)&v16) - 4);
+              (void *)(*((_QWORD *)this + 31) + 4LL * *(_QWORD *)&v15),
+              (const void *)(*((_QWORD *)this + 31) + 4LL * *(_QWORD *)&v15 + 4),
+              4 * (v12 - *(_QWORD *)&v15) - 4);
           }
           --*((_QWORD *)this + 32);
         }
       }
     }
   }
-  if ( (v10 || *((_BYTE *)this + 356)) && *((_DWORD *)a2 + 5) != 5 )
+  if ( (v9 || *((_BYTE *)this + 356)) && *((_DWORD *)a2 + 5) != 5 )
   {
     *((_BYTE *)a2 + 8) = 1;
   }

@@ -30,7 +30,7 @@ BOOLEAN __stdcall RtlIsNameLegalDOS8Dot3(PUNICODE_STRING Name, POEM_STRING OemNa
   v18 = 0LL;
   v5 = 0;
   v6 = 0LL;
-  if ( !(unsigned __int8)RtlpIsUtf8Process(Name) )
+  if ( !RtlpIsUtf8Process() )
   {
     _InterlockedOr(v17, 0);
     v6 = qword_1801D2028;

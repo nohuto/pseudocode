@@ -116,7 +116,7 @@ void __fastcall TxfRedoUndoFcbInfoUpdateFile(__int64 a1, __int64 a2, _BYTE *a3, 
   v54 = 0;
   if ( *((_DWORD *)a3 + 16) < 0xA8u )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   memset(v68, 0, 0x58uLL);
   v8 = TxfOpenFileCheckId(

@@ -31,14 +31,12 @@ char __fastcall ACPIPepInitializePlatformNotificationSupport(__int64 a1)
   v14 = 0LL;
   *(_QWORD *)(a1 + 192) = 0LL;
   *(_DWORD *)(a1 + 200) = 0;
-  v17[1] = 0LL;
   OutputBuffer[0] = 0;
   *(_DWORD *)(a1 + 184) = 1;
-  v17[0] = 0LL;
-  *(_OWORD *)((char *)&v17[1] + 12) = 0LL;
+  memset(v17, 0, sizeof(v17));
   KeInitializeEvent((PRKEVENT)(a1 + 208), SynchronizationEvent, 0);
   v2 = *(__int64 **)(a1 + 760);
-  memset(v17, 0, sizeof(v17));
+  v17[0] = 0LL;
   v13 = 0;
   P[0] = 0LL;
   v16 = PEP_NOTIFICATIONS_DSM_UUID;

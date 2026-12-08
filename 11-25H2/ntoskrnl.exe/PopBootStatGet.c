@@ -131,7 +131,7 @@ __int64 __fastcall PopBootStatGet(__int64 a1, __int64 a2)
   v26 = 1;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v10 = KeAbPreAcquire((__int64)&PopBootStatLock, 0LL, 0LL);
+  v10 = KeAbPreAcquire((__int64)&PopBootStatLock, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&PopBootStatLock, 0LL) )
   {

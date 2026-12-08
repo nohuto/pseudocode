@@ -44,7 +44,7 @@ __int64 __fastcall xxxSendMinRectMessages(__int64 *a1, __int64 a2)
   v5 = PtiCurrent();
   if ( ((*((_DWORD *)v5 + 178) | *(_DWORD *)(**((_QWORD **)v5 + 62) + 16LL)) & 0x800) != 0 )
   {
-    xxxCallHook(5LL, v4, a2, 10LL);
+    xxxCallHook(5LL, v4, a2, 10);
     v2 = 1;
   }
   v6 = *((_QWORD *)v5 + 62);

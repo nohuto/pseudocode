@@ -17,23 +17,21 @@
  *     KxReleaseQueuedSpinLock
  */
 
-int __fastcall MiSyncCommitSignals(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+int __fastcall MiSyncCommitSignals(__int64 a1, int a2)
 {
-  int v4; // edi
-  unsigned __int64 v6; // rax
+  unsigned __int64 v4; // rax
+  _KEVENT *v5; // rcx
+  _KEVENT *v6; // rcx
   _KEVENT *v7; // rcx
   _KEVENT *v8; // rcx
-  _KEVENT *v9; // rcx
-  _KEVENT *v10; // rcx
   unsigned __int64 OldIrql; // rbx
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  bool v14; // zf
+  bool v12; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
-  v4 = a2;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  if ( (_DWORD)a2 )
+  if ( a2 )
   {
     LockHandle.OldIrql = 17;
   }
@@ -41,76 +39,76 @@ int __fastcall MiSyncCommitSignals(__int64 a1, __int64 a2, __int64 a3, __int64 a
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 16424), &LockHandle);
   }
-  v6 = *(_QWORD *)(a1 + 17576);
-  if ( v6 >= *(_QWORD *)(a1 + 16408) )
+  v4 = *(_QWORD *)(a1 + 17576);
+  if ( v4 >= *(_QWORD *)(a1 + 16408) )
   {
-    v10 = *(_KEVENT **)(a1 + 328);
-    if ( v6 < *(_QWORD *)(a1 + 16416) )
+    v8 = *(_KEVENT **)(a1 + 328);
+    if ( v4 < *(_QWORD *)(a1 + 16416) )
     {
-      if ( v10->Header.SignalState == 1 )
+      if ( v8->Header.SignalState == 1 )
       {
-        KeResetEvent(v10);
-        LODWORD(v6) = KeResetEvent(*(PRKEVENT *)(a1 + 336));
+        KeResetEvent(v8);
+        LODWORD(v4) = KeResetEvent(*(PRKEVENT *)(a1 + 336));
       }
     }
     else
     {
-      if ( !v10->Header.SignalState )
+      if ( !v8->Header.SignalState )
       {
-        KeSetEvent(v10, 0, 0);
+        KeSetEvent(v8, 0, 0);
       }
-      v6 = *(_QWORD *)(a1 + 16392);
-      if ( *(_QWORD *)(a1 + 17816) == v6 )
+      v4 = *(_QWORD *)(a1 + 16392);
+      if ( *(_QWORD *)(a1 + 17816) == v4 )
       {
-        LODWORD(v6) = KeSetEvent(*(PRKEVENT *)(a1 + 336), 0, 0);
+        LODWORD(v4) = KeSetEvent(*(PRKEVENT *)(a1 + 336), 0, 0);
       }
     }
-    v9 = *(_KEVENT **)(a1 + 320);
-    if ( v9->Header.SignalState == 1 )
+    v7 = *(_KEVENT **)(a1 + 320);
+    if ( v7->Header.SignalState == 1 )
     {
       goto LABEL_8;
     }
   }
   else
   {
-    v7 = *(_KEVENT **)(a1 + 320);
-    if ( !v7->Header.SignalState )
+    v5 = *(_KEVENT **)(a1 + 320);
+    if ( !v5->Header.SignalState )
     {
-      LODWORD(v6) = KeSetEvent(v7, 0, 0);
+      LODWORD(v4) = KeSetEvent(v5, 0, 0);
     }
-    v8 = *(_KEVENT **)(a1 + 328);
-    if ( v8->Header.SignalState == 1 )
+    v6 = *(_KEVENT **)(a1 + 328);
+    if ( v6->Header.SignalState == 1 )
     {
-      KeResetEvent(v8);
-      v9 = *(_KEVENT **)(a1 + 336);
+      KeResetEvent(v6);
+      v7 = *(_KEVENT **)(a1 + 336);
 LABEL_8:
-      LODWORD(v6) = KeResetEvent(v9);
+      LODWORD(v4) = KeResetEvent(v7);
     }
   }
-  if ( !v4 )
+  if ( !a2 )
   {
-    LODWORD(v6) = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, a2, a3, a4);
+    LODWORD(v4) = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
-      LODWORD(v6) = KeGetCurrentIrql();
+      LODWORD(v4) = KeGetCurrentIrql();
       if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
-        && (unsigned __int8)v6 <= 0xFu
+        && (unsigned __int8)v4 <= 0xFu
         && LockHandle.OldIrql <= 0xFu
-        && (unsigned __int8)v6 >= 2u )
+        && (unsigned __int8)v4 >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        LODWORD(v6) = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v14 = ((unsigned int)v6 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v6;
-        if ( v14 )
+        LODWORD(v4) = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v12 = ((unsigned int)v4 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v4;
+        if ( v12 )
         {
-          LODWORD(v6) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+          LODWORD(v4) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
       }
     }
     __writecr8(OldIrql);
   }
-  return v6;
+  return v4;
 }

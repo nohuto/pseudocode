@@ -30,40 +30,39 @@ __int64 __fastcall xxxMNRecalcTabStrings(Gre::Base *a1, __int64 a2, unsigned int
   int CharPosition; // r15d
   int v19; // r10d
   struct tagTHREADINFO *v20; // rax
-  __int64 v21; // rdx
-  int v22; // eax
-  int v23; // r8d
-  __int64 v24; // r10
-  WCHAR *v25; // rdx
-  int v26; // r8d
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  __int64 v29; // r8
+  int v21; // eax
+  int v22; // r8d
+  __int64 v23; // r10
+  WCHAR *v24; // rdx
+  int v25; // r8d
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  __int64 v28; // r8
   struct HOBJ__ **DPIMetrics; // rax
-  unsigned int v31; // eax
-  __int64 v32; // rcx
+  unsigned int v30; // eax
+  __int64 v31; // rcx
+  unsigned int v32; // r8d
   unsigned int v33; // r8d
-  unsigned int v34; // r8d
   UINT DpiForSystem; // eax
   char *OemBitmapInfoForDpi; // rbx
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // rcx
-  __int64 v41; // rax
-  int v42; // r8d
-  unsigned int v44; // [rsp+30h] [rbp-48h]
-  struct tagSIZE v45[8]; // [rsp+38h] [rbp-40h] BYREF
-  int v48; // [rsp+A0h] [rbp+28h]
+  __int64 v36; // rdx
+  __int64 v37; // rcx
+  __int64 v38; // r8
+  __int64 v39; // rcx
+  __int64 v40; // rax
+  int v41; // r8d
+  unsigned int v43; // [rsp+30h] [rbp-48h]
+  struct tagSIZE v44[8]; // [rsp+38h] [rbp-40h] BYREF
+  int v47; // [rsp+A0h] [rbp+28h]
 
   v6 = a3;
   v8 = 0;
-  v48 = a6 + a5;
+  v47 = a6 + a5;
   if ( a3 < *(_DWORD *)(*(_QWORD *)(**(_QWORD **)a2 + 40LL) + 44LL) && a3 <= a4 )
   {
     v10 = *(_QWORD *)(a2 + 16);
     v11 = 0;
-    v44 = a3;
+    v43 = a3;
     if ( !v10 )
     {
       v10 = **(_QWORD **)a2;
@@ -100,44 +99,44 @@ LABEL_22:
           goto LABEL_28;
         }
 LABEL_17:
-        v31 = v15 + v48;
-        v32 = *(_QWORD *)(a2 + 16);
-        if ( v15 + v48 <= (int)v8 )
+        v30 = v15 + v47;
+        v31 = *(_QWORD *)(a2 + 16);
+        if ( v15 + v47 <= (int)v8 )
         {
-          v31 = v8;
+          v30 = v8;
         }
-        v33 = ++v44;
-        v8 = v31;
-        if ( !v32 )
+        v32 = ++v43;
+        v8 = v30;
+        if ( !v31 )
         {
-          v32 = **(_QWORD **)a2;
+          v31 = **(_QWORD **)a2;
         }
-        v12 = MNGetpItemFromIndex(v32, v33);
-        if ( v34 >= a4 )
+        v12 = MNGetpItemFromIndex(v31, v32);
+        if ( v33 >= a4 )
         {
           goto LABEL_22;
         }
       }
       if ( !v14 )
       {
-        v45[0] = 0LL;
+        v44[0] = 0LL;
         CharPosition = FindCharPosition(v17, 9);
         if ( CharPosition < v19 )
         {
           v20 = PtiCurrentShared();
-          v22 = CALL_LPK((__int64)v20, v21, *(unsigned int *)(*(_QWORD *)v12 + 48LL));
-          v25 = (WCHAR *)(v24 + 2);
-          v26 = v23 - CharPosition - 1;
-          if ( v22 )
+          v21 = CALL_LPK((__int64)v20);
+          v24 = (WCHAR *)(v23 + 2);
+          v25 = v22 - CharPosition - 1;
+          if ( v21 )
           {
-            xxxClientGetTextExtentPointW(a1, v25, v26, v45);
+            xxxClientGetTextExtentPointW(a1, v24, v25, v44);
           }
           else
           {
-            GreGetTextExtentW((__int64)a1, v25, v26, v45);
+            GreGetTextExtentW((__int64)a1, v24, v25, v44);
           }
-          DPIMetrics = GetDPIMetrics(v28, v27, v29);
-          v15 = *((_DWORD *)DPIMetrics + 2) + v45[0].cx;
+          DPIMetrics = GetDPIMetrics(v27, v26, v28);
+          v15 = *((_DWORD *)DPIMetrics + 2) + v44[0].cx;
         }
         goto LABEL_17;
       }
@@ -150,26 +149,26 @@ LABEL_23:
     {
       DpiForSystem = GetDpiForSystem();
       OemBitmapInfoForDpi = GetOemBitmapInfoForDpi(63LL, DpiForSystem);
-      v8 += *((_DWORD *)GetDPIMetrics(v38, v37, v39) + 2) + *((__int16 *)OemBitmapInfoForDpi + 2);
+      v8 += *((_DWORD *)GetDPIMetrics(v37, v36, v38) + 2) + *((__int16 *)OemBitmapInfoForDpi + 2);
     }
-    v40 = *(_QWORD *)(a2 + 16);
-    if ( !v40 )
+    v39 = *(_QWORD *)(a2 + 16);
+    if ( !v39 )
     {
-      v40 = **(_QWORD **)a2;
+      v39 = **(_QWORD **)a2;
     }
     while ( 1 )
     {
-      v41 = MNGetpItemFromIndex(v40, v6);
-      if ( v6 >= a4 || !v41 )
+      v40 = MNGetpItemFromIndex(v39, v6);
+      if ( v6 >= a4 || !v40 )
       {
         break;
       }
       ++v6;
-      *(_DWORD *)(*(_QWORD *)v41 + 72LL) = v42;
-      v40 = *(_QWORD *)(a2 + 16);
-      if ( !v40 )
+      *(_DWORD *)(*(_QWORD *)v40 + 72LL) = v41;
+      v39 = *(_QWORD *)(a2 + 16);
+      if ( !v39 )
       {
-        v40 = **(_QWORD **)a2;
+        v39 = **(_QWORD **)a2;
       }
     }
   }

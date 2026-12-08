@@ -231,7 +231,7 @@ LABEL_16:
     v17 = (((unsigned __int64)v13 << 6) + 87) & 0xFFFFFFFFFFFFFFF8uLL;
     v28 = v17 + 8 * (v15 + 2 * (v15 + 2LL));
     v38 = (__int64 *)(v8 + 56);
-    inserted = MmCreateSection((_QWORD *)v8 + 7, 6LL, 0LL, &v28, 4u, 0x8000000, 0LL, 0LL);
+    inserted = MmCreateSection((_QWORD *)v8 + 7, 6LL, 0LL, &v28, 4, 0x8000000, 0LL, 0LL);
     v26 = inserted;
     if ( inserted >= 0 )
     {

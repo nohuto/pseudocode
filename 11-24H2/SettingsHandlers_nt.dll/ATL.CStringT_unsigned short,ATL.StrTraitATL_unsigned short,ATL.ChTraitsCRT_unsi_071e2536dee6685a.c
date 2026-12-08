@@ -14,13 +14,10 @@ __int64 *__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short
         __int64 a2,
         __int64 a3)
 {
-  __int64 v4; // r8
-
   ATL::CSimpleStringT<unsigned short,0>::CSimpleStringT<unsigned short,0>(a1, a3);
   if ( !ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CheckImplicitLoad(
           (ATL::CAtlBaseModule *)a1,
-          (__int64)&MultiByteStr,
-          v4) )
+          (__int64)&MultiByteStr) )
   {
     ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::operator=(a1);
   }

@@ -12,19 +12,17 @@
  *     HvHiveConvertLockedPagesToCowByPolicy
  */
 
-char __fastcall CmpDoLocalizeNextHive(_BYTE *a1, __int64 *a2)
+char __fastcall CmpDoLocalizeNextHive(_BYTE *a1, _QWORD *a2)
 {
   char v2; // di
-  __int64 v3; // r8
   _EX_RUNDOWN_REF *i; // rcx
   _EX_RUNDOWN_REF *NextActiveHive; // rsi
   int locked; // ebx
 
   v2 = 0;
-  v3 = 10000000LL * (unsigned int)dword_140C020C4;
-  *a2 = v3;
+  *a2 = 10000000LL * (unsigned int)dword_140C020C4;
   *a1 = 0;
-  if ( !(unsigned __int8)CmpAcquireShutdownRundown(a1, a2, v3) )
+  if ( !CmpAcquireShutdownRundown() )
   {
     return 1;
   }

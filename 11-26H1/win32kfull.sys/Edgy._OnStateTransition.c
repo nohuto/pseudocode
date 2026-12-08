@@ -50,7 +50,7 @@ __int64 __fastcall Edgy::_OnStateTransition(__int64 a1, int a2, __int64 a3)
   }
   else
   {
-    Edgy::_StoreLastUpDataAndPost((Edgy *)a1, *(struct tagEDGY_DATA **)a3, a3);
+    Edgy::_StoreLastUpDataAndPost((Edgy *)a1, *(struct tagEDGY_DATA **)a3, (void *const)a3);
     *(_QWORD *)(a1 + 176) = 0LL;
     *(_QWORD *)(a1 + 184) = 0LL;
     *(_QWORD *)(a1 + 208) = 0LL;

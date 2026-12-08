@@ -26,7 +26,7 @@
 
 __int64 __fastcall CmpInitHiveFromFile(
         UNICODE_STRING *a1,
-        int a2,
+        unsigned int a2,
         _QWORD *a3,
         char *a4,
         int a5,

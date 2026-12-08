@@ -84,11 +84,11 @@ LABEL_11:
 LABEL_13:
         if ( *(_QWORD *)&a2->NdisReserved[24] )
         {
-          TraceLoggingWriteOidRequestQueuedActivity<0,_NDIS_MINIPORT_BLOCK>((__int64)a1, (__int64)a2, (__int64)a1);
+          TraceLoggingWriteOidRequestQueuedActivity<0,_NDIS_MINIPORT_BLOCK>((__int64)a1, (__int64)a2);
         }
         else
         {
-          TraceLoggingWriteOidRequestQueuedActivity<1,_NDIS_MINIPORT_BLOCK>((__int64)a1, (__int64)a2, (__int64)a1);
+          TraceLoggingWriteOidRequestQueuedActivity<1,_NDIS_MINIPORT_BLOCK>((__int64)a1);
         }
       }
     }

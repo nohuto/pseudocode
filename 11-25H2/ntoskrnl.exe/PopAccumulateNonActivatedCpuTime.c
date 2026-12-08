@@ -26,7 +26,7 @@ void __fastcall PopAccumulateNonActivatedCpuTime(char a1, _QWORD *a2, _QWORD *a3
   v12 = 0LL;
   v11 = 0LL;
   v8 = KeAcquireSpinLockRaiseToDpc(&PpmParkStateLock);
-  ParkNode = PpmParkGetParkNode(0LL, 0);
+  ParkNode = PpmParkGetParkNode(0, 0);
   if ( ParkNode )
   {
     v10 = *(KSPIN_LOCK **)(ParkNode + 1104);

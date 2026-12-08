@@ -74,7 +74,7 @@ LABEL_4:
       CurrentThread = KeGetCurrentThread();
       v13 = v9 + 2;
       --CurrentThread->KernelApcDisable;
-      v14 = KeAbPreAcquire((__int64)(v9 + 2), 0LL, 0LL);
+      v14 = KeAbPreAcquire((__int64)(v9 + 2), 0LL);
       v15 = v14;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v9 + 4, 0LL) )
       {
@@ -122,7 +122,7 @@ LABEL_4:
         ExfReleasePushLock(v9 + 2);
       }
       KeAbPostRelease((ULONG_PTR)(v9 + 2));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
     }
   }
   else

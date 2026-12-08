@@ -34,7 +34,7 @@ void __fastcall TryAttachShellFrame(struct tagTHREADINFO *a1)
   ULONG64 v15; // rdx
   __int64 v16; // r8
   __int64 v17; // rax
-  unsigned __int64 v18; // rcx
+  struct tagWND *v18; // rcx
   __int128 v19; // [rsp+60h] [rbp-68h] BYREF
   __int64 v20; // [rsp+70h] [rbp-58h]
   __int128 v21; // [rsp+78h] [rbp-50h] BYREF
@@ -147,10 +147,10 @@ void __fastcall TryAttachShellFrame(struct tagTHREADINFO *a1)
           *(_DWORD *)(v14 + 428) = v15;
           v17 = ThreadUnlock1(v14, v15, v16);
           tagQ::LockFocusWnd(*((_QWORD *)v2 + 55), v17, 0LL);
-          v18 = *(_QWORD *)(v4 + 1440);
+          v18 = *(struct tagWND **)(v4 + 1440);
           if ( v18 )
           {
-            PostMessage(v18, 840LL, 2uLL, v13);
+            PostMessage(v18, 0x348u, 2uLL, v13);
           }
           if ( gpqForeground == *((_QWORD *)v2 + 55) )
           {

@@ -380,8 +380,7 @@ LABEL_27:
             __abi_ThrowIfFailed(v56);
             v57 = (CWin32ApplicationView *)VirtualDesktopSwitcherController::Make(
                                              ((unsigned __int64)this + 8) & -(__int64)(this != 0LL),
-                                             *v21,
-                                             (__int64)this + 8);
+                                             *v21);
             *(_QWORD *)&v78 = v57;
             __abi_winrt_ptr_assign((_QWORD *)this + 20, (__int64)v57);
             __abi_winrt_ptr_dtor(v57);

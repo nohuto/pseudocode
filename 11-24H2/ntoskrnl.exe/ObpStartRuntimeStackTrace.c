@@ -118,7 +118,7 @@ __int64 __fastcall ObpStartRuntimeStackTrace(__int64 a1)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v12 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL, 0LL);
+  v12 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL);
   v13 = v12;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ObpStackTraceLock, 0LL) )
   {

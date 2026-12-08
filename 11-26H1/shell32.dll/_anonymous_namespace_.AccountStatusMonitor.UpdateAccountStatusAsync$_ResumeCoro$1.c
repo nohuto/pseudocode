@@ -39,12 +39,11 @@ void __fastcall anonymous_namespace_::AccountStatusMonitor::UpdateAccountStatusA
   __int64 v6; // rdi
   void *v7; // rdx
   void (__fastcall **v8)(__int64); // rax
-  __int64 v9; // rdx
-  const struct winrt::impl::slim_source_location *v10; // rax
-  int v11; // [rsp+20h] [rbp-F8h]
-  __int64 v12; // [rsp+28h] [rbp-F0h]
+  const struct winrt::impl::slim_source_location *v9; // rax
+  int v10; // [rsp+20h] [rbp-F8h]
+  __int64 v11; // [rsp+28h] [rbp-F0h]
   _BYTE pExceptionObject[24]; // [rsp+40h] [rbp-D8h] BYREF
-  _BYTE v14[160]; // [rsp+58h] [rbp-C0h] BYREF
+  _BYTE v13[160]; // [rsp+58h] [rbp-C0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+118h] [rbp+0h]
 
   switch ( *(_WORD *)(a1 + 8) )
@@ -96,7 +95,7 @@ LABEL_6:
         164LL,
         (__int64)"onecoreuap\\shell\\windows.storage\\sharedstoragesources\\homefoldersettings.cpp",
         (const char *)(unsigned int)v5,
-        v11);
+        v10);
     }
     FileExplorerTelemetry::AccountStatusMonitorAadAttachedStateUpdated<bool &>((char *)(a1 + 32));
 LABEL_9:
@@ -112,12 +111,10 @@ LABEL_9:
     *(_QWORD *)(a1 + 112) = v8;
     *v8 = anonymous_namespace_::GetIsAadAccountAttachedFromTokenBrokerAsync__ResumeCoro_1;
     *(_DWORD *)(*(_QWORD *)(a1 + 112) + 8LL) = 65538;
-    v12 = *(_QWORD *)(a1 + 112);
-    memset_0((void *)(v12 - 112), 0, 0x70uLL);
-    std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,>::promise_type::promise_type(
-      v12 - 112,
-      v9);
-    *(_QWORD *)(a1 + 40) = v12 - 96;
+    v11 = *(_QWORD *)(a1 + 112);
+    memset_0((void *)(v11 - 112), 0, 0x70uLL);
+    std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,>::promise_type::promise_type(v11 - 112);
+    *(_QWORD *)(a1 + 40) = v11 - 96;
     Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalAddRef((__int64 *)(a1 + 40));
     *(_QWORD *)(a1 + 544) = 0LL;
     winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)(a1 + 544));
@@ -125,9 +122,9 @@ LABEL_9:
     anonymous_namespace_::GetIsAadAccountAttachedFromTokenBrokerAsync__ResumeCoro_1(*(_QWORD *)(a1 + 112));
     if ( *(_DWORD *)(a1 - 16) == 2 )
     {
-      v10 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 552);
-      winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)v14, v10);
-      throw (winrt::hresult_canceled *)v14;
+      v9 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 552);
+      winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)v13, v9);
+      throw (winrt::hresult_canceled *)v13;
     }
     *(_QWORD *)(a1 + 48) = 0LL;
     *(_QWORD *)(a1 + 56) = a1 + 40;

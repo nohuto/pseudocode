@@ -38,7 +38,7 @@ void __fastcall CInteractionTracker2::SendPendingCallbacks(__m128 *this)
   __int64 v25; // [rsp+60h] [rbp-28h] BYREF
   __int64 v26; // [rsp+68h] [rbp-20h]
 
-  if ( CInteractionTracker2::ShouldNotify((CNotificationResource *)this, 73LL) )
+  if ( CInteractionTracker2::ShouldNotify((CNotificationResource *)this) )
   {
     v2 = this + 6;
     if ( !this[7].m128_i32[2]

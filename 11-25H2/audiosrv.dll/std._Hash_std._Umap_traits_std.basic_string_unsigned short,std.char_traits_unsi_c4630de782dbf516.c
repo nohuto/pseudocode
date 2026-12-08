@@ -16,9 +16,8 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wistd::unique_ptr<A
   _QWORD *v6; // rdx
   _QWORD *v8; // rdi
   _QWORD *v9; // rsi
-  __int64 i; // rax
-  __int64 v11; // rax
-  __int64 v12; // rdx
+  __int64 v10; // rax
+  __int64 v11; // rdx
 
   v5 = a1[3];
   v6 = (_QWORD *)a1[1];
@@ -30,10 +29,11 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wistd::unique_ptr<A
   else
   {
     v9 = *(_QWORD **)(v5 + 16 * (a4 & a1[6]));
-    for ( i = std::wstring::c_str((__int64)(v8 + 2)); ; i = std::wstring::c_str((__int64)(v8 + 2)) )
+    while ( 1 )
     {
-      v11 = std::wstring::c_str(a3, i);
-      if ( !(unsigned int)_o__wcsicmp(v11, v12) )
+      std::wstring::c_str((__int64)(v8 + 2));
+      v10 = std::wstring::c_str(a3);
+      if ( !(unsigned int)_o__wcsicmp(v10, v11) )
       {
         *a2 = *v8;
         a2[1] = v8;

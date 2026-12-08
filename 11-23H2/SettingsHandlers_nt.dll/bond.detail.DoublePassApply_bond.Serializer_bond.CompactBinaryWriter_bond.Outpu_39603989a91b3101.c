@@ -11,58 +11,53 @@
 
 char __fastcall bond::detail::DoublePassApply<bond::Serializer<bond::CompactBinaryWriter<bond::OutputMemoryStream<std::allocator<char>>>>,Windows::Data::Input::RadialControllerActions>(
         _QWORD *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        _QWORD *a2)
 {
-  _QWORD **v5; // rbx
-  _QWORD *v6; // rax
-  _QWORD *v7; // rdi
-  __int64 v9; // [rsp+20h] [rbp-E0h] BYREF
-  _QWORD *v10; // [rsp+28h] [rbp-D8h] BYREF
-  __int64 v11; // [rsp+30h] [rbp-D0h]
-  _QWORD *v12; // [rsp+38h] [rbp-C8h] BYREF
-  char v13; // [rsp+40h] [rbp-C0h]
-  _QWORD v14[2]; // [rsp+50h] [rbp-B0h] BYREF
-  __int16 v15; // [rsp+60h] [rbp-A0h]
-  int v16; // [rsp+68h] [rbp-98h]
-  int v17; // [rsp+6Ch] [rbp-94h]
-  char v18; // [rsp+70h] [rbp-90h] BYREF
-  char *v19; // [rsp+170h] [rbp+70h]
-  int v20; // [rsp+178h] [rbp+78h]
-  int v21; // [rsp+17Ch] [rbp+7Ch]
-  char v22; // [rsp+180h] [rbp+80h] BYREF
-  char *v23; // [rsp+280h] [rbp+180h]
+  _QWORD **v3; // rbx
+  _QWORD *v4; // rax
+  _QWORD *v5; // rdi
+  int v7; // [rsp+20h] [rbp-E0h] BYREF
+  _QWORD *v8; // [rsp+28h] [rbp-D8h] BYREF
+  char v9; // [rsp+30h] [rbp-D0h]
+  _QWORD *v10; // [rsp+38h] [rbp-C8h] BYREF
+  char v11; // [rsp+40h] [rbp-C0h]
+  _QWORD v12[2]; // [rsp+50h] [rbp-B0h] BYREF
+  __int16 v13; // [rsp+60h] [rbp-A0h]
+  int v14; // [rsp+68h] [rbp-98h]
+  int v15; // [rsp+6Ch] [rbp-94h]
+  char v16; // [rsp+70h] [rbp-90h] BYREF
+  char *v17; // [rsp+170h] [rbp+70h]
+  int v18; // [rsp+178h] [rbp+78h]
+  int v19; // [rsp+17Ch] [rbp+7Ch]
+  char v20; // [rsp+180h] [rbp+80h] BYREF
+  char *v21; // [rsp+280h] [rbp+180h]
 
-  v5 = (_QWORD **)a1;
-  LODWORD(v9) = 0;
-  v6 = (_QWORD *)*a1;
-  v14[0] = &v9;
-  v15 = *((_WORD *)v6 + 8);
-  v16 = 0;
-  v17 = 64;
-  v19 = &v18;
-  v20 = 0;
-  v21 = 64;
-  v23 = &v22;
-  LOBYTE(v11) = 0;
-  v13 = 0;
+  v3 = (_QWORD **)a1;
+  v7 = 0;
+  v4 = (_QWORD *)*a1;
+  v12[0] = &v7;
+  v13 = *((_WORD *)v4 + 8);
+  v14 = 0;
+  v15 = 64;
+  v17 = &v16;
+  v18 = 0;
+  v19 = 64;
+  v21 = &v20;
+  v8 = v12;
+  v9 = 0;
+  v10 = a2;
+  v11 = 0;
   bond::detail::ParserInheritance<Windows::Data::Input::RadialControllerActions const &,bond::StaticParser<Windows::Data::Input::RadialControllerActions const &>>::Read<Windows::Data::Input::RadialControllerActions::Schema,bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>>(
-    &v12,
-    a2,
     &v10,
-    a4,
-    v9,
-    (__int64)v14,
-    v11,
-    a2);
-  v7 = *v5;
-  v7[1] = v23;
-  v10 = v7;
-  LOBYTE(v5) = bond::Apply<bond::Serializer<bond::CompactBinaryWriter<bond::OutputMemoryStream<std::allocator<char>>>>,Windows::Data::Input::RadialControllerActions>(
-                 v5,
+    (__int64)a2,
+    &v8);
+  v5 = *v3;
+  v5[1] = v21;
+  v8 = v5;
+  LOBYTE(v3) = bond::Apply<bond::Serializer<bond::CompactBinaryWriter<bond::OutputMemoryStream<std::allocator<char>>>>,Windows::Data::Input::RadialControllerActions>(
+                 v3,
                  a2);
-  v7[1] = 0LL;
-  bond::CompactBinaryWriter<bond::OutputCounter>::~CompactBinaryWriter<bond::OutputCounter>((__int64)v14);
-  return (char)v5;
+  v5[1] = 0LL;
+  bond::CompactBinaryWriter<bond::OutputCounter>::~CompactBinaryWriter<bond::OutputCounter>((__int64)v12);
+  return (char)v3;
 }

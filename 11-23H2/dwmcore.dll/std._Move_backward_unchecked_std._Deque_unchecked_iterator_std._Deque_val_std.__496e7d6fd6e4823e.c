@@ -38,9 +38,7 @@ _OWORD *__fastcall std::_Move_backward_unchecked<std::_Deque_unchecked_iterator<
     a4[1] = v12;
     Microsoft::WRL::ComPtr<CEffectCompilationTask>::operator=(
       (__int64 *)(*(_QWORD *)(*(_QWORD *)(v11 + 8) + 8 * ((v12 >> 1) & (*(_QWORD *)(v11 + 16) - 1LL))) + 8 * (v12 & 1)),
-      (char *)(*(_QWORD *)(*(_QWORD *)(v9 + 8) + 8 * ((v10 >> 1) & v13)) + 8 * (v10 & 1)),
-      v11,
-      v10 & 1);
+      (char *)(*(_QWORD *)(*(_QWORD *)(v9 + 8) + 8 * ((v10 >> 1) & v13)) + 8 * (v10 & 1)));
   }
   result = a1;
   *a1 = *(_OWORD *)a4;

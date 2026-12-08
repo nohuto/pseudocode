@@ -24,8 +24,7 @@ void __fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL
   __int64 v7; // rdi
   __int64 v8; // rbp
   __int64 Manager; // rax
-  __int64 v10; // r8
-  wchar_t *v11; // rbx
+  wchar_t *v10; // rbx
   wchar_t *Format; // [rsp+48h] [rbp+10h] BYREF
 
   if ( !a2 )
@@ -58,14 +57,13 @@ void __fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL
   {
     ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::LoadStringW(
       (ATL::CAtlBaseModule *)&Format,
-      (unsigned __int16)a2,
-      v10);
+      (unsigned __int16)a2);
   }
   if ( ((1 - *(_DWORD *)(*a1 - 8)) | (*(_DWORD *)(*a1 - 12) - (int)v7)) < 0 )
   {
     ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, v7);
   }
-  v11 = Format;
+  v10 = Format;
   vswprintf_s((wchar_t *const)*a1, (int)v7 + 1, Format, a3);
   if ( (int)v7 < 0 || (int)v7 > *(_DWORD *)(*a1 - 12) )
   {
@@ -73,5 +71,5 @@ void __fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL
   }
   *(_DWORD *)(*a1 - 16) = v7;
   *(_WORD *)(*a1 + 2 * v7) = 0;
-  ATL::CStringData::Release((ATL::CStringData *)(v11 - 12));
+  ATL::CStringData::Release((ATL::CStringData *)(v10 - 12));
 }

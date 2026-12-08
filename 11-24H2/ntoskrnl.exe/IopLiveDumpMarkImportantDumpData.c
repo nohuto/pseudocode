@@ -13,77 +13,69 @@
 
 __int64 __fastcall IopLiveDumpMarkImportantDumpData(__int64 a1, __int64 a2)
 {
-  __int64 *v2; // r12
   __int64 MillisecondCounter; // r14
-  unsigned int v4; // edi
-  int v6; // eax
+  unsigned int v3; // edi
   __int64 i; // rbx
-  int v8; // eax
-  __int64 v9; // rax
-  int v11; // [rsp+20h] [rbp-60h] BYREF
-  void *v12; // [rsp+28h] [rbp-58h]
-  __int64 v13; // [rsp+30h] [rbp-50h]
-  __int64 v14; // [rsp+38h] [rbp-48h]
-  __int64 v15; // [rsp+40h] [rbp-40h]
-  __int64 v16; // [rsp+48h] [rbp-38h]
-  __int64 v17; // [rsp+50h] [rbp-30h]
-  char *v18; // [rsp+58h] [rbp-28h] BYREF
-  int v19; // [rsp+60h] [rbp-20h]
-  int v20; // [rsp+64h] [rbp-1Ch]
-  int *v21; // [rsp+68h] [rbp-18h]
-  int v22; // [rsp+70h] [rbp-10h]
-  int v23; // [rsp+74h] [rbp-Ch]
+  int v6; // eax
+  __int64 v7; // rax
+  int v9; // [rsp+20h] [rbp-60h] BYREF
+  void *v10; // [rsp+28h] [rbp-58h]
+  __int64 v11; // [rsp+30h] [rbp-50h]
+  __int64 v12; // [rsp+38h] [rbp-48h]
+  __int64 v13; // [rsp+40h] [rbp-40h]
+  __int64 v14; // [rsp+48h] [rbp-38h]
+  __int64 v15; // [rsp+50h] [rbp-30h]
+  char *v16; // [rsp+58h] [rbp-28h]
+  int v17; // [rsp+60h] [rbp-20h]
+  int v18; // [rsp+64h] [rbp-1Ch]
+  int *v19; // [rsp+68h] [rbp-18h]
+  int v20; // [rsp+70h] [rbp-10h]
+  int v21; // [rsp+74h] [rbp-Ch]
 
-  v11 = 0;
-  v2 = LIVEDUMP_EVENT_SIZING_WORKFLOW_FEATURE_CALLOUT;
-  v15 = 0LL;
-  MillisecondCounter = 0LL;
+  v9 = 0;
   v13 = 0LL;
-  v4 = 0;
-  v14 = a1 + 544;
-  v16 = a2;
-  v12 = &IoSetDumpRange;
-  v17 = 1LL;
-  v6 = *(_DWORD *)(a1 + 80);
-  if ( (v6 & 1) == 0 )
-  {
-    v2 = LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_FEATURE_CALLOUT;
-  }
-  if ( (v6 & 0x80u) != 0 )
+  MillisecondCounter = 0LL;
+  v11 = 0LL;
+  v3 = 0;
+  v12 = a1 + 544;
+  v14 = a2;
+  v10 = &IoSetDumpRange;
+  v15 = 1LL;
+  if ( (*(_DWORD *)(a1 + 80) & 0x80u) != 0 )
   {
     MillisecondCounter = IopLiveDumpGetMillisecondCounter(0);
   }
   for ( i = 0LL; (unsigned int)i < 5; i = (unsigned int)(i + 1) )
   {
-    v11 = guard_dispatch_icall_no_overrides(a1);
-    if ( v11 )
+    v9 = guard_dispatch_icall_no_overrides(a1);
+    if ( v9 )
     {
-      v8 = guard_dispatch_icall_no_overrides(a1);
-      if ( v8 < 0 )
+      v6 = guard_dispatch_icall_no_overrides(a1);
+      if ( v6 < 0 )
       {
-        if ( v8 == -1073741789 )
+        if ( v6 == -1073741789 )
         {
-          v4 = 0;
+          v3 = 0;
           break;
         }
-        v4 = v8;
+        v3 = v6;
       }
     }
     if ( IopLiveDumpIsTracingEnabled() )
     {
-      v20 = 0;
-      v23 = 0;
-      v18 = (char *)&AddPageCallouts + 24 * i;
-      v19 = 4;
-      v21 = &v11;
-      v22 = 4;
-      IopLiveDumpTrace((__int64)v2, 2LL, (__int64)&v18);
+      v18 = 0;
+      v21 = 0;
+      v16 = (char *)&AddPageCallouts + 24 * i;
+      v17 = 4;
+      v19 = &v9;
+      v20 = 4;
+      IopLiveDumpTrace();
     }
   }
   if ( (*(_DWORD *)(a1 + 80) & 0x80u) != 0 )
   {
-    v9 = IopLiveDumpGetMillisecondCounter(0);
-    IopLiveDumpTraceMarkImportantDumpDataDuration(a1, v9 - MillisecondCounter);
+    v7 = IopLiveDumpGetMillisecondCounter(0);
+    IopLiveDumpTraceMarkImportantDumpDataDuration(a1, v7 - MillisecondCounter);
   }
-  return v4;
+  return v3;
 }

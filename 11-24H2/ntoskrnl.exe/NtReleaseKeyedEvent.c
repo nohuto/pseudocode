@@ -94,7 +94,7 @@ NTSTATUS NtReleaseKeyedEvent(HANDLE KeyedEventHandle, PVOID KeyValue, BOOLEAN Al
   v13 = (unsigned __int64 *)&v12[24 * (((unsigned __int64)KeyValue >> 5) & 0x3F)];
   v14 = (struct _LIST_ENTRY *)(v13 + 1);
   --CurrentThread->KernelApcDisable;
-  v15 = KeAbPreAcquire((__int64)v13, 0LL, 0LL);
+  v15 = KeAbPreAcquire((__int64)v13, 0LL);
   v16 = v15;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v13, 0LL) )
   {
@@ -158,7 +158,7 @@ LABEL_21:
     if ( v6 )
     {
       --CurrentThread->KernelApcDisable;
-      v23 = KeAbPreAcquire((__int64)v13, 0LL, 0LL);
+      v23 = KeAbPreAcquire((__int64)v13, 0LL);
       v24 = v23;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v13, 0LL) )
       {

@@ -43,7 +43,7 @@ bool __fastcall TcpTcbProcessCarefulCumulativeAck(
   v7 = a2 - a3 + a5;
   if ( (SpinLock[100] & 7) == 6 && (SpinLock[15] & 0xC0000) == 0x40000 && (int)(a2 - *((_DWORD *)SpinLock + 238)) >= 0 )
   {
-    Bbr2SetCongestionState(SpinLock, 0LL);
+    Bbr2SetCongestionState(SpinLock, 0);
   }
   CcmClientCumulativeAck((__int64)SpinLock, v6, a2);
   if ( (SpinLock[100] & 7) == 6 )

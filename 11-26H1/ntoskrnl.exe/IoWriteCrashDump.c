@@ -55,8 +55,8 @@ bool __fastcall IoWriteCrashDump(
   __int64 v30; // rax
   unsigned __int64 *v31; // rcx
   unsigned int v32; // eax
-  unsigned int v33; // ebx
-  int v34; // edi
+  int v33; // ebx
+  signed int v34; // edi
   int v35; // edx
   unsigned int v36; // eax
   __int64 v37; // rbx
@@ -66,17 +66,17 @@ bool __fastcall IoWriteCrashDump(
   __int64 v41; // r8
   unsigned int v42; // eax
   int v43; // eax
-  unsigned int v44; // edx
+  int v44; // edx
   unsigned int v45; // eax
-  unsigned int v46; // edx
+  int v46; // edx
   unsigned int v47; // eax
   int v48; // eax
-  unsigned int v49; // edx
+  int v49; // edx
   int v50; // ecx
   unsigned int v51; // eax
   unsigned int v52; // eax
   unsigned int v53; // eax
-  unsigned int v54; // edx
+  int v54; // edx
   int v55; // [rsp+40h] [rbp-71h]
   int v56; // [rsp+48h] [rbp-69h]
   char v57; // [rsp+58h] [rbp-59h]
@@ -232,7 +232,7 @@ LABEL_36:
     if ( v34 < 0 )
     {
 LABEL_38:
-      DumpCtlCheckExitStatus(v33, (unsigned int)v34);
+      DumpCtlCheckExitStatus(v33, v34);
       return 0;
     }
     goto LABEL_41;

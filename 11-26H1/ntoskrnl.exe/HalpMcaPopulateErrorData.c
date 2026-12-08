@@ -14,10 +14,9 @@
  *     HalpWheaReadMsrMisc
  */
 
-void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6)
+void __fastcall HalpMcaPopulateErrorData(__int64 a1, int a2, __int64 a3, __int64 a4, __int64 a5, int a6)
 {
-  unsigned int v8; // ebp
-  char CpuVendor; // cl
+  unsigned __int8 CpuVendor; // cl
   __int64 v11; // rsi
   int v12; // eax
   __int64 v13; // rdx
@@ -28,7 +27,6 @@ void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __i
   __int64 v18; // rax
   _OWORD v19[6]; // [rsp+38h] [rbp-60h] BYREF
 
-  v8 = a2;
   if ( a6 )
   {
     HalpMcaPopulateErrorDataEx(a1, a2, a3, a5, a6 - 1);
@@ -54,15 +52,15 @@ void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __i
     *(_DWORD *)(a5 + 16) = a1;
     *(_DWORD *)(a5 + 68) = HalpWheaGetApicId(a1);
     v11 = guard_dispatch_icall_no_overrides(a1, 378LL, 0LL);
-    *(_DWORD *)(a5 + 36) = v8;
+    *(_DWORD *)(a5 + 36) = a2;
     *(_QWORD *)(a5 + 40) = a3;
     if ( (a3 & 0x400000000000000LL) != 0 )
     {
-      *(_QWORD *)(a5 + 48) = HalpWheaReadMsrAddress(a1, v8);
+      *(_QWORD *)(a5 + 48) = HalpWheaReadMsrAddress();
     }
     if ( (a3 & 0x800000000000000LL) != 0 && HalpMcaMiscImplemented )
     {
-      *(_QWORD *)(a5 + 56) = HalpWheaReadMsrMisc(a1, v8);
+      *(_QWORD *)(a5 + 56) = HalpWheaReadMsrMisc();
     }
     v12 = guard_dispatch_icall_no_overrides(a1, 377LL, 0LL);
     v14 = *(unsigned int *)(a5 + 4);
@@ -72,7 +70,7 @@ void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __i
     }
     else if ( (_DWORD)v14 == 2 )
     {
-      HalpReadExtendedMcaRegistersAMD(v14, v8, a1, a5);
+      HalpReadExtendedMcaRegistersAMD(v14, a2, a1, a5);
     }
     v15 = v11;
     if ( (v11 & 4) != 0 )
@@ -91,7 +89,7 @@ void __fastcall HalpMcaPopulateErrorData(__int64 a1, __int64 a2, __int64 a3, __i
       {
         *(_QWORD *)(a5 + 28) = *(_QWORD *)(a4 + 360);
       }
-      if ( (unsigned __int8)HalpGetCpuVendor() == 2 )
+      if ( HalpGetCpuVendor() == 2 )
       {
         v18 = guard_dispatch_icall_no_overrides(a1, 377LL, 0LL);
       }

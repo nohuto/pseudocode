@@ -51,7 +51,7 @@ int swprintf(wchar_t *const Buffer, const size_t BufferCount, const wchar_t *con
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return -1;
   }
 }

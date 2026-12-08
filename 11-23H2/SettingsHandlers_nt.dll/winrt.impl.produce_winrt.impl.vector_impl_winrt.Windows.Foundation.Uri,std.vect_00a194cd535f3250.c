@@ -19,7 +19,6 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
   }
   winrt::vector_base<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Uri>::RemoveAt(
     (volatile signed __int32 *)v3,
-    a2,
-    40LL);
+    a2);
   return 0LL;
 }

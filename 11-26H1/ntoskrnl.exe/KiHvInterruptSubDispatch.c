@@ -15,10 +15,8 @@ void __fastcall KiHvInterruptSubDispatch()
 {
   __int64 v0; // rbp
   unsigned __int8 CurrentIrql; // al
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  bool v4; // zf
-  unsigned __int64 v5[5]; // [rsp+20h] [rbp-28h] BYREF
+  bool v2; // zf
+  unsigned __int64 v3[5]; // [rsp+20h] [rbp-28h] BYREF
 
   if ( KiIrqlFlags )
   {
@@ -32,18 +30,18 @@ void __fastcall KiHvInterruptSubDispatch()
   *(_BYTE *)(v0 - 87) = CurrentIrql;
   KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 1);
   _enable();
-  v4 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
+  v2 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
   *(_BYTE *)(v0 + 243) = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) != 0;
-  if ( !v4 )
+  if ( !v2 )
   {
-    EtwGetKernelTraceTimestamp(v5, 0x20004000u);
+    EtwGetKernelTraceTimestamp(v3, 0x20004000u);
   }
-  HvlSharedIsr(v3, v2);
+  HvlSharedIsr();
   guard_dispatch_icall_no_overrides(*(unsigned int *)(v0 + 224));
   if ( *(_BYTE *)(v0 + 243) )
   {
     *(_BYTE *)(v0 + 243) = 0;
-    PerfInfoLogInterruptHv((__int64)&KiHvInterrupt, ((*(_DWORD *)(v0 + 224) + 48) << 8) + 1, (__int64)v5);
+    PerfInfoLogInterruptHv((__int64)&KiHvInterrupt, ((*(_DWORD *)(v0 + 224) + 48) << 8) + 1, (__int64)v3);
   }
   _disable();
 }

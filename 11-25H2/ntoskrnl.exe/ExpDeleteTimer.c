@@ -33,7 +33,7 @@ BOOLEAN __fastcall ExpDeleteTimer(PKTIMER a1)
     v5 = *(_QWORD **)&a1[4].Header.Lock;
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v7 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL);
     v8 = _interlockedbittestandset64((volatile signed __int32 *)&ExpWakeTimerLock, 0LL);
     v9 = v7;
     if ( v8 )

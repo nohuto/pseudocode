@@ -20,7 +20,6 @@
 
 __int64 __fastcall SmSetStoreInformation(__int64 a1, __int64 a2, unsigned int a3, KPROCESSOR_MODE a4)
 {
-  __int64 v5; // r8
   struct _SM_PARTITION *ProcessPartition; // rax
   volatile void *Address[2]; // [rsp+20h] [rbp-28h]
   SIZE_T Length; // [rsp+30h] [rbp-18h]
@@ -73,8 +72,7 @@ __int64 __fastcall SmSetStoreInformation(__int64 a1, __int64 a2, unsigned int a3
       case 0x12:
         return SmcProcessResizeRequest((unsigned __int64)Address[1], Length, a4);
       case 0x13:
-        LOBYTE(v5) = a4;
-        return SmProcessConfigRequest((unsigned __int64)Address[1], (unsigned int)Length, v5);
+        return SmProcessConfigRequest((unsigned __int64)Address[1], Length, a4);
       case 0x14:
         return SmProcessStoreMemoryPriorityRequest((unsigned __int64)Address[1], Length, a4);
       case 0x15:

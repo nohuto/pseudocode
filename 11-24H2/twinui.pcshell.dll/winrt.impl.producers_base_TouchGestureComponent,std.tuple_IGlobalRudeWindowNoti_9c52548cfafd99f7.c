@@ -8,21 +8,17 @@
  */
 
 _QWORD *__fastcall winrt::impl::producers_base<TouchGestureComponent,std::tuple<IGlobalRudeWindowNotifications,IInputHostLayoutChanges>>::producers_base<TouchGestureComponent,std::tuple<IGlobalRudeWindowNotifications,IInputHostLayoutChanges>>(
-        _QWORD *a1,
-        __int64 a2)
+        _QWORD *a1)
 {
-  __int64 v2; // rcx
-  _QWORD *v3; // rcx
-  _QWORD *v4; // r8
+  __int64 v1; // rcx
+  _QWORD *v2; // rcx
+  _QWORD *v3; // r8
   _QWORD *result; // rax
 
-  winrt::impl::producer_convert<winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager,IWindowSnappingEvents,void>::producer_convert<winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager,IWindowSnappingEvents,void>(
-    a1,
-    a2,
-    a1);
-  winrt::impl::producer_convert<VirtualDestopSwitcherViewChangeNotificationProxy,IMultitaskingViewVisibilityNotification,void>::producer_convert<VirtualDestopSwitcherViewChangeNotificationProxy,IMultitaskingViewVisibilityNotification,void>((_QWORD *)(v2 + 8));
-  *v3 = &winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::DashboardActivator,std::tuple<winrt::Windows::Internal::Shell::DashboardActivator,IClassFactory>>::`vftable';
-  result = v4;
-  *v4 = &Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::IBaseExperienceManager *,Windows::Internal::Shell::Experience::IVisibilityChangedEventArgs *>::`vftable';
+  winrt::impl::producer_convert<winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager,IWindowSnappingEvents,void>::producer_convert<winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager,IWindowSnappingEvents,void>(a1);
+  winrt::impl::producer_convert<VirtualDestopSwitcherViewChangeNotificationProxy,IMultitaskingViewVisibilityNotification,void>::producer_convert<VirtualDestopSwitcherViewChangeNotificationProxy,IMultitaskingViewVisibilityNotification,void>((_QWORD *)(v1 + 8));
+  *v2 = &winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::DashboardActivator,std::tuple<winrt::Windows::Internal::Shell::DashboardActivator,IClassFactory>>::`vftable';
+  result = v3;
+  *v3 = &Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::IBaseExperienceManager *,Windows::Internal::Shell::Experience::IVisibilityChangedEventArgs *>::`vftable';
   return result;
 }

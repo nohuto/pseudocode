@@ -52,7 +52,7 @@ __int64 __fastcall KiSatisfyThreadWait(struct _KPRCB *a1, struct _KTHREAD *a2, c
   if ( AbWaitObject )
   {
     a2->AbWaitObject = 0LL;
-    v23 = KeAbPreAcquire((__int64)AbWaitObject, 0LL, 1LL);
+    v23 = KeAbPreAcquire((__int64)AbWaitObject, 0LL);
     if ( v23 )
     {
       *((_BYTE *)v23 + 10) = 1;

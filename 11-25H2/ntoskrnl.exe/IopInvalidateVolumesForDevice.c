@@ -119,7 +119,7 @@ __int64 __fastcall IopInvalidateVolumesForDevice(PDEVICE_OBJECT DeviceObject)
           }
         }
         ExReleaseResourceLite(&IopDatabaseResource);
-        KeLeaveCriticalRegionThread((__int64)v5);
+        KeLeaveCriticalRegionThread();
         if ( Object )
         {
           ObfDereferenceObject(Object);

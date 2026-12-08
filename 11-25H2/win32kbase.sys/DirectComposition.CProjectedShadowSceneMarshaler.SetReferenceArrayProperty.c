@@ -19,9 +19,9 @@ __int64 __fastcall DirectComposition::CProjectedShadowSceneMarshaler::SetReferen
   unsigned int v6; // ebx
   struct DirectComposition::CApplicationChannel *v9; // r10
   int v11; // edi
-  __int64 v12; // r9
+  unsigned int v12; // r9d
   DirectComposition::CProjectedShadowSceneMarshaler *v13; // rcx
-  __int64 v14; // r8
+  unsigned int v14; // r8d
   struct DirectComposition::CResourceMarshaler *v16; // rcx
   int v17; // r8d
   struct DirectComposition::CResourceMarshaler **v18; // r8
@@ -36,7 +36,7 @@ __int64 __fastcall DirectComposition::CProjectedShadowSceneMarshaler::SetReferen
   v6 = 0;
   v9 = a2;
   v11 = 0;
-  v12 = 3221225485LL;
+  v12 = -1073741811;
   *a6 = 0;
   if ( a3 != 2 && a3 != 9 )
   {
@@ -51,22 +51,22 @@ LABEL_30:
     goto LABEL_30;
   }
 LABEL_3:
-  v14 = 0LL;
+  v14 = 0;
   if ( a3 == 2 )
   {
     if ( v11 < 0 )
     {
       return (unsigned int)v11;
     }
-    while ( (unsigned int)v14 < (unsigned __int64)v13 )
+    while ( v14 < (unsigned __int64)v13 )
     {
-      v24 = a4[(unsigned int)v14];
-      if ( !v24 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v24 + 9), 118, v14, v12) )
+      v24 = a4[v14];
+      if ( !v24 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v24 + 9), 118) )
       {
-        return (unsigned int)v12;
+        return v12;
       }
       v13 = a5;
-      v14 = (unsigned int)(v25 + 1);
+      v14 = v25 + 1;
     }
   }
   else
@@ -75,15 +75,15 @@ LABEL_3:
     {
       return (unsigned int)v11;
     }
-    while ( (unsigned int)v14 < (unsigned __int64)v13 )
+    while ( v14 < (unsigned __int64)v13 )
     {
-      v16 = a4[(unsigned int)v14];
-      if ( !v16 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v16 + 9), 119, v14, v12) )
+      v16 = a4[v14];
+      if ( !v16 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v16 + 9), 119) )
       {
-        return (unsigned int)v12;
+        return v12;
       }
       v13 = a5;
-      v14 = (unsigned int)(v17 + 1);
+      v14 = v17 + 1;
     }
   }
   if ( a3 == 2 )

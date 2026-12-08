@@ -15,75 +15,73 @@ LOGICAL NtUserDrainThreadCoreMessagingCompletions(void)
 {
   __int64 v0; // rdx
   __int64 v1; // rcx
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  PERESOURCE *v4; // rax
-  LOGICAL v5; // ebx
-  __int64 v6; // rdi
+  PERESOURCE *v2; // rax
+  LOGICAL v3; // ebx
+  __int64 v4; // rdi
   __int64 *ThreadWin32Thread; // rax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rax
-  HANDLE *v13; // rdi
-  int v14; // esi
-  NTSTATUS v15; // eax
-  int v16; // eax
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // r8
+  __int64 v9; // r9
+  __int64 v10; // rax
+  HANDLE *v11; // rdi
+  int v12; // esi
+  NTSTATUS v13; // eax
+  int v14; // eax
   _FILE_IO_COMPLETION_INFORMATION IoCompletionInformation; // [rsp+40h] [rbp-38h] BYREF
   ULONG NumEntriesRemoved; // [rsp+88h] [rbp+10h] BYREF
   LARGE_INTEGER Timeout; // [rsp+90h] [rbp+18h] BYREF
 
   EnterSharedCrit(v1, v0);
-  v4 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v3, v2);
-  v5 = 0;
-  if ( !ExIsResourceAcquiredSharedLite(*v4) )
+  v2 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  v3 = 0;
+  if ( !ExIsResourceAcquiredSharedLite(*v2) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
   }
-  v6 = 0LL;
+  v4 = 0LL;
   ThreadWin32Thread = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
   if ( ThreadWin32Thread )
   {
-    v6 = *ThreadWin32Thread;
+    v4 = *ThreadWin32Thread;
   }
-  if ( *(_QWORD *)(v6 + 1512) )
+  if ( *(_QWORD *)(v4 + 1512) )
   {
     if ( !IS_USERCRIT_OWNED_AT_ALL() )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
     }
-    v12 = W32GetThreadWin32Thread((__int64)KeGetCurrentThread());
+    v10 = W32GetThreadWin32Thread((__int64)KeGetCurrentThread());
     NumEntriesRemoved = 0;
     memset(&IoCompletionInformation, 0, sizeof(IoCompletionInformation));
     Timeout.QuadPart = 0LL;
-    v13 = (HANDLE *)v12;
-    v14 = 0;
-    ZwSetIoCompletionEx(*(HANDLE *)(v12 + 1472), *(HANDLE *)(v12 + 1504), 0LL, (PVOID)2, 0, 0LL);
+    v11 = (HANDLE *)v10;
+    v12 = 0;
+    ZwSetIoCompletionEx(*(HANDLE *)(v10 + 1472), *(HANDLE *)(v10 + 1504), 0LL, (PVOID)2, 0, 0LL);
     do
     {
       while ( 1 )
       {
-        v15 = ZwRemoveIoCompletionEx(v13[184], &IoCompletionInformation, 1u, &NumEntriesRemoved, &Timeout, 0);
-        v16 = xxxHandleQueueCompletion((__int64)v13, v15, (__int64)&IoCompletionInformation, 0);
-        if ( v16 != 3 )
+        v13 = ZwRemoveIoCompletionEx(v11[184], &IoCompletionInformation, 1u, &NumEntriesRemoved, &Timeout, 0);
+        v14 = xxxHandleQueueCompletion((__int64)v11, v13, (__int64)&IoCompletionInformation, 0);
+        if ( v14 != 3 )
         {
           break;
         }
-        v14 = 1;
+        v12 = 1;
       }
     }
-    while ( v16 == 4 );
-    if ( v14 )
+    while ( v14 == 4 );
+    if ( v12 )
     {
-      ZwAssociateWaitCompletionPacket(v13[187], v13[184], v13[186], 0LL, (PVOID)1, 0, 0LL, 0LL);
+      ZwAssociateWaitCompletionPacket(v11[187], v11[184], v11[186], 0LL, (PVOID)1, 0, 0LL, 0LL);
     }
-    v5 = 1;
+    v3 = 1;
   }
   else
   {
     UserSetLastError(5);
   }
-  UserSessionSwitchLeaveCrit(v9, v8, v10, v11);
-  return v5;
+  UserSessionSwitchLeaveCrit(v7, v6, v8, v9);
+  return v3;
 }

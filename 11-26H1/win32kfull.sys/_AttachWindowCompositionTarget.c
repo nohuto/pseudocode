@@ -11,26 +11,23 @@
  *     CreateVisRgnTracker
  */
 
-__int64 __fastcall _AttachWindowCompositionTarget(struct tagWND *a1, int a2, struct CompositionObject *a3)
+__int64 __fastcall _AttachWindowCompositionTarget(struct tagWND *a1, __int64 a2, struct CompositionObject *a3)
 {
   __int64 v4; // rsi
   __int64 UserSessionState; // rax
   char v7; // r14
-  __int64 v8; // r9
   CWindowProp *Prop; // rax
-  CWindowProp *v10; // rdi
+  CWindowProp *v9; // rdi
   signed int Window; // ebx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  int v15; // edx
-  CWindowProp *v16; // [rsp+68h] [rbp+20h] BYREF
+  int v12; // edx
+  CWindowProp *v13; // [rsp+68h] [rbp+20h] BYREF
 
-  v4 = a2;
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
+  v4 = (int)a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   v7 = 1;
-  Prop = (CWindowProp *)GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43414), 1LL, v8);
-  v16 = Prop;
-  v10 = Prop;
+  Prop = (CWindowProp *)GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43414), 1u);
+  v13 = Prop;
+  v9 = Prop;
   if ( Prop )
   {
     v7 = 0;
@@ -42,19 +39,19 @@ __int64 __fastcall _AttachWindowCompositionTarget(struct tagWND *a1, int a2, str
   }
   else
   {
-    Window = CWindowProp::CreateWindowProp<CHwndTargetProp>((__int64 *)&v16);
+    Window = CWindowProp::CreateWindowProp<CHwndTargetProp>((__int64 *)&v13);
     if ( Window < 0 )
     {
       return (unsigned int)Window;
     }
-    v10 = v16;
-    if ( !(unsigned int)CWindowProp::SetProp(v16, (__int64)a1) )
+    v9 = v13;
+    if ( !(unsigned int)CWindowProp::SetProp(v13, (__int64)a1) )
     {
-      (**(void (__fastcall ***)(CWindowProp *))v10)(v10);
+      (**(void (__fastcall ***)(CWindowProp *))v9)(v9);
       return (unsigned int)-1073741790;
     }
   }
-  Window = CHwndTargetProp::SetSystemVisual((__int64)v10, (unsigned int)v4, (__int64)a3);
+  Window = CHwndTargetProp::SetSystemVisual((__int64)v9, (unsigned int)v4, (__int64)a3);
   if ( Window < 0 )
   {
     goto LABEL_9;
@@ -65,20 +62,20 @@ __int64 __fastcall _AttachWindowCompositionTarget(struct tagWND *a1, int a2, str
     {
       return (unsigned int)Window;
     }
-    v15 = 8;
+    v12 = 8;
   }
   else
   {
-    v15 = 4;
+    v12 = 4;
   }
-  Window = CreateVisRgnTracker(a1, v15, v13, v14);
+  Window = CreateVisRgnTracker(a1, v12);
   if ( Window < 0 )
   {
 LABEL_9:
     if ( v7 )
     {
-      CHwndTargetProp::ClearSystemVisual((__int64)v10, (unsigned int)v4);
-      CWindowProp::RemoveAndDeleteProp(v10);
+      CHwndTargetProp::ClearSystemVisual((__int64)v9, (unsigned int)v4);
+      CWindowProp::RemoveAndDeleteProp(v9);
     }
   }
   return (unsigned int)Window;

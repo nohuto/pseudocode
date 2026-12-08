@@ -106,7 +106,7 @@ __int64 __fastcall GamingPosturePositioner::OnApplicationViewChanged(
   si128 = _mm_load_si128((const __m128i *)&_xmm);
   LOBYTE(v43) = 0;
   v40[80] = 0;
-  v35 = (struct IUnknown *)anonymous_namespace_::ApplicationViewChangeToString(a3, (__int64)a2);
+  v35 = (struct IUnknown *)anonymous_namespace_::ApplicationViewChangeToString(a3);
   v38[0] = (struct IUnknown *)&v37;
   v38[1] = v35;
   v45 = off_1807C81D8;

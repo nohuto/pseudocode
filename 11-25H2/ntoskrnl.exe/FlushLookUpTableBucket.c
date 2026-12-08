@@ -32,7 +32,7 @@ __int64 __fastcall FlushLookUpTableBucket(__int64 a1, unsigned int a2)
   }
   v5 = (unsigned __int64 *)(a1 + 272);
   v6 = 0;
-  v7 = KeAbPreAcquire(a1 + 272, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 272, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
   {

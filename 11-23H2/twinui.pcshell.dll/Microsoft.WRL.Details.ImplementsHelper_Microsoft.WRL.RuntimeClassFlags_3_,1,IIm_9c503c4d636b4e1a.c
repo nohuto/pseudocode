@@ -10,35 +10,30 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IImmersiveWindowMessageNotification,Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IInputHostLayoutChanges,TwinUI::Cortana::ICortanaWNFNotification>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _QWORD *v4; // r8
-  __int64 v5; // r9
-  __int64 v6; // rdi
+  _QWORD *v3; // r8
+  __int64 v4; // r9
   __int64 result; // rax
-  __int64 v8; // r8
 
-  if ( InlineIsEqualGUID(a2, &GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0, a3, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0) )
   {
     goto LABEL_4;
   }
-  v6 = v5 + 8;
   result = Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-             v5 + 8,
+             v4 + 8,
              a2);
   if ( (int)result >= 0 )
   {
     return result;
   }
-  if ( !InlineIsEqualGUID(a2, &GUID_4fb9f2b9_bdd6_47b9_9ebe_703eacdc1c8e, v8, v6 + 8) )
+  if ( !InlineIsEqualGUID(a2, &GUID_4fb9f2b9_bdd6_47b9_9ebe_703eacdc1c8e) )
   {
     return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,TwinUI::Cortana::ICortanaWNFNotification>::CanCastTo(
-             v5 + 8,
-             a2,
-             (__int64)v4);
+             v4 + 8,
+             a2);
   }
 LABEL_4:
-  *v4 = v5;
+  *v3 = v4;
   return 0LL;
 }

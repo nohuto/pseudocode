@@ -16,15 +16,7 @@ void __fastcall VIDMM_PROCESS::FreeVmProcessFencePageInGlobalStorage(VIDMM_PROCE
   if ( (*(_DWORD *)(*((_QWORD *)this + 4) + 424LL) & 0x180) == 0 )
   {
     WdLogSingleEntry1(1LL, 1553LL);
-    DxgkLogInternalTriageEvent(
-      v2,
-      262146LL,
-      v3,
-      (__int64)L"GetDxgProcess()->IsVmOrVmwpProcess()",
-      1553LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v2, 262146LL, v3);
   }
   for ( i = (_QWORD *)((char *)this + 48);
         (_QWORD *)*i != i;

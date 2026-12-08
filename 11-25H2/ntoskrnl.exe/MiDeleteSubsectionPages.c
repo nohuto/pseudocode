@@ -42,7 +42,7 @@ __int64 __fastcall MiDeleteSubsectionPages(ULONG_PTR BugCheckParameter2)
   {
     MiPurgeSubsection(
       (__int64 *)BugCheckParameter2,
-      (__int64)v2,
+      (unsigned __int64)v2,
       (unsigned __int64)v2 + 8 * *(unsigned int *)(BugCheckParameter2 + 44),
       2,
       (__int64)v13);
@@ -50,7 +50,7 @@ __int64 __fastcall MiDeleteSubsectionPages(ULONG_PTR BugCheckParameter2)
   if ( (*(_DWORD *)(v1 + 56) & 0xA0) == 0x80 )
   {
     v8 = (LONG *)(v1 + 72);
-    v9 = MiDecrementSubsectionViewCount((__int64 *)BugCheckParameter2, 0LL);
+    v9 = MiDecrementSubsectionViewCount((__int64 *)BugCheckParameter2, 0);
     v10 = 0;
     v11 = ExAcquireSpinLockExclusive(v8);
     while ( *(_DWORD *)(BugCheckParameter2 + 104) )

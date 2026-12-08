@@ -28,7 +28,7 @@ __int64 __fastcall safecrt_wctomb_s(_DWORD *a1, CHAR *a2, size_t a3, WCHAR a4)
   }
   if ( a3 > 0x7FFFFFFF )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22LL;
   }
   if ( !a2 )

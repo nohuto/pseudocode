@@ -24,7 +24,7 @@ void __fastcall PspLockJobsAndProcessExclusive(unsigned int *a1, __int64 a2, __i
   if ( a2 )
   {
     v6 = (unsigned __int64 *)(a2 + 456);
-    v7 = KeAbPreAcquire(a2 + 456, 0LL, 0LL);
+    v7 = KeAbPreAcquire(a2 + 456, 0LL);
     v8 = v7;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
     {

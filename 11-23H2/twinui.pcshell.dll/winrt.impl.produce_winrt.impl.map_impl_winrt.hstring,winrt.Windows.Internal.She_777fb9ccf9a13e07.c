@@ -16,8 +16,6 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::map_impl<winrt::hstring,win
   {
     v2 = 40LL;
   }
-  winrt::map_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>::Clear(
-    (volatile signed __int32 *)v2,
-    40LL);
+  winrt::map_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>::Clear((volatile signed __int32 *)v2);
   return 0LL;
 }

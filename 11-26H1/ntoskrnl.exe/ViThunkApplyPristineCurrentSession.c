@@ -18,21 +18,20 @@ __int64 __fastcall ViThunkApplyPristineCurrentSession(ULONG_PTR BugCheckParamete
   ULONG v5; // esi
   __int64 v6; // rdi
   __int64 v7; // r12
-  __int64 v8; // r9
   __int64 Pristine; // r10
-  int v10; // r11d
-  __int64 v11; // rcx
-  ULONG v13; // [rsp+50h] [rbp+8h] BYREF
+  int v9; // r11d
+  __int64 v10; // rcx
+  ULONG v12; // [rsp+50h] [rbp+8h] BYREF
 
-  v13 = 0;
+  v12 = 0;
   v2 = 0;
-  v3 = (__int64 *)RtlImageDirectoryEntryToData(*(PVOID *)(BugCheckParameter2 + 48), 1u, 0xCu, &v13);
-  if ( v3 && v13 )
+  v3 = (__int64 *)RtlImageDirectoryEntryToData(*(PVOID *)(BugCheckParameter2 + 48), 1u, 0xCu, &v12);
+  if ( v3 && v12 )
   {
     v4 = ViWdmThunksWithIatIndex;
     if ( ViWdmThunksWithIatIndex )
     {
-      v5 = v13 >> 3;
+      v5 = v12 >> 3;
       v6 = 0LL;
       memset_0(ViWdmThunksWithIatIndex, 0, 24LL * (unsigned int)ViNumberOfWdmThunks);
       if ( v5 )
@@ -45,21 +44,17 @@ __int64 __fastcall ViThunkApplyPristineCurrentSession(ULONG_PTR BugCheckParamete
             || (Pristine = ViThunkGetPristine(v7, (__int64)&VfRegularThunks)) != 0
             || (Pristine = ViThunkGetPristine(v7, (__int64)&VfDifThunks)) != 0 )
           {
-            v11 = 3 * v6;
+            v10 = 3 * v6;
             v6 = (unsigned int)(v6 + 1);
-            v4[2 * v11] = v10;
-            *(_QWORD *)&v4[2 * v11 + 2] = Pristine;
+            v4[2 * v10] = v9;
+            *(_QWORD *)&v4[2 * v10 + 2] = Pristine;
           }
           ++v3;
         }
-        while ( v10 + 1 < v5 );
+        while ( v9 + 1 < v5 );
         if ( (_DWORD)v6 )
         {
-          v2 = MmApplyVerifierToRunningImage(
-                 BugCheckParameter2,
-                 (struct _MDL *)ViWdmThunksWithIatIndex,
-                 (unsigned int)v6,
-                 v8);
+          v2 = MmApplyVerifierToRunningImage(BugCheckParameter2, (struct _MDL *)ViWdmThunksWithIatIndex, v6);
           if ( v2 >= 0 )
           {
             VfUtilPrintCheckinString((unsigned __int16 *)(BugCheckParameter2 + 88), 1);

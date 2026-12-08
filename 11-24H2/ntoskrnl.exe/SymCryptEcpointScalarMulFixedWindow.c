@@ -91,10 +91,9 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
   char v62; // [rsp+78h] [rbp-290h]
   _BYTE *v63; // [rsp+80h] [rbp-288h]
   unsigned __int64 v64; // [rsp+88h] [rbp-280h]
-  char *v65; // [rsp+90h] [rbp-278h]
-  signed __int64 v67; // [rsp+98h] [rbp-270h]
-  __m128i *v69; // [rsp+A8h] [rbp-260h]
-  _BYTE *v70[64]; // [rsp+C0h] [rbp-248h] BYREF
+  signed __int64 v66; // [rsp+98h] [rbp-270h]
+  __m128i *v68; // [rsp+A8h] [rbp-260h]
+  _BYTE *v69[64]; // [rsp+C0h] [rbp-248h] BYREF
 
   v7 = *(unsigned int *)(a1 + 92);
   v10 = *(_QWORD *)(a1 + 616);
@@ -105,7 +104,7 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
   v51 = *(_DWORD *)(a1 + 92);
   v50 = (v56 - 2 + *(_DWORD *)(a1 + 24)) / (unsigned int)(v56 - 1);
   v48 = v50 + 1;
-  memset_0(v70, 0, sizeof(v70));
+  memset_0(v69, 0, sizeof(v69));
   v12 = (unsigned int)SymCryptSizeofEcpointFromCurve(a1);
   v60 = v12;
   v53 = (unsigned int)SymCryptSizeofIntFromDigits(*(_DWORD *)(a1 + 28));
@@ -125,7 +124,7 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
     if ( (_DWORD)v7 )
     {
       v15 = v7;
-      v16 = (__int64 *)v70;
+      v16 = (__int64 *)v69;
       do
       {
         if ( a3 )
@@ -135,7 +134,7 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
         }
         else
         {
-          v17 = *(__int64 *)((char *)v16 + a1 - (_QWORD)v70 + 104);
+          v17 = *(__int64 *)((char *)v16 + a1 - (_QWORD)v69 + 104);
         }
         *v16++ = v17;
         --v15;
@@ -145,7 +144,7 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
     }
     v18 = SymCryptEcpointCreate(v14, v12, a1);
     v19 = v12 + v14;
-    v69 = (__m128i *)v18;
+    v68 = (__m128i *)v18;
     v20 = (__m128i *)v18;
     v21 = SymCryptEcpointCreate(v19, v12, a1);
     v22 = (_DWORD *)(v12 + v19);
@@ -157,7 +156,6 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
     v59 = (char *)v24 + v53;
     v27 = 4LL * v48;
     v28 = (char *)v24 + v53 + v27;
-    v65 = v28;
     v29 = (unsigned __int64)&v28[v27 + 31] & 0xFFFFFFFFFFFFFFE0uLL;
     v64 = v29;
     v30 = a7
@@ -166,7 +164,7 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
          + 2 * (v53 + 16 * ((4 * (unsigned __int64)(2 * v48) + 31) >> 5)));
     SymCryptIntCopy(a2, (__int64)v25);
     IsEqualUint32 = SymCryptIntIsEqualUint32((__int64)v25, 0);
-    v55 = SymCryptEcpointIsZero(a1, (__int64)v63, v29, v30) | IsEqualUint32;
+    v55 = SymCryptEcpointIsZero(a1) | IsEqualUint32;
     v61 = ~((unsigned __int64)-(__int64)(unsigned int)SymCryptIntGetBit((__int64)v25, 0) >> 32);
     v31 = SymCryptIntFromModulus(*(_QWORD *)(a1 + 624));
     SymCryptIntSubSameSize(v31, (__int64)v25, (__int64)v26);
@@ -174,9 +172,9 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
     SymCryptFixedWindowRecoding(v56, (__int64)v25, v26, (__int64)v59, v28, v48);
     if ( a3 )
     {
-      SymCryptEcpointCopy(a1, v63, v70[0]);
+      SymCryptEcpointCopy(a1, v63, v69[0]);
       v32 = v51;
-      SymCryptPrecomputation(a1, v51, (__int64 *)v70, (__int64)v20, v29, v30);
+      SymCryptPrecomputation(a1, v51, (__int64 *)v69, (__int64)v20, v29, v30);
     }
     else
     {
@@ -185,7 +183,7 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
     v33 = 0;
     if ( v32 )
     {
-      v34 = (const __m128i **)v70;
+      v34 = (const __m128i **)v69;
       do
       {
         SymCryptEcpointMaskedCopy(
@@ -205,7 +203,7 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
       v37 = v59 - v28;
       v57 = &v28[4 * v50 - 4];
       v38 = v52;
-      v67 = v37;
+      v66 = v37;
       do
       {
         if ( v38 )
@@ -213,7 +211,7 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
           v39 = v38;
           do
           {
-            SymCryptEcpointDouble(a1, (__int64)v20, (__int64)v20, 0LL, v29, v30);
+            SymCryptEcpointDouble(a1, (__int64)v20);
             --v39;
           }
           while ( v39 );
@@ -221,34 +219,33 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
         }
         if ( v32 )
         {
-          v40 = (const __m128i **)v70;
+          v40 = (const __m128i **)v69;
           for ( i = 0; i < v32; ++i )
           {
             SymCryptEcpointMaskedCopy(
               a1,
               *v40++,
               v35,
-              ~((unsigned __int64)-(__int64)(i ^ (unsigned __int64)*(unsigned int *)&v57[v67]) >> 32));
+              ~((unsigned __int64)-(__int64)(i ^ (unsigned __int64)*(unsigned int *)&v57[v66]) >> 32));
           }
-          v20 = v69;
+          v20 = v68;
           v13 = 0;
           v29 = v64;
           v38 = v52;
         }
-        SymCryptEcpointNegate(a1, (__int64)v35, *(unsigned int *)v57, v29, v30);
-        SymCryptEcpointAddDiffNonZero(a1, (__int64)v20, (__int64)v35, (__int64)v20, v29, v30);
+        SymCryptEcpointNegate(a1);
+        SymCryptEcpointAddDiffNonZero(a1, (__int64)v20);
         v57 -= 4;
         --v49;
       }
       while ( v49 );
-      v28 = v65;
     }
     if ( v52 )
     {
       v42 = v52;
       do
       {
-        SymCryptEcpointDouble(a1, (__int64)v20, (__int64)v20, 0LL, v29, v30);
+        SymCryptEcpointDouble(a1, (__int64)v20);
         --v42;
       }
       while ( v42 );
@@ -256,7 +253,7 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
     }
     if ( v32 )
     {
-      v43 = (const __m128i **)v70;
+      v43 = (const __m128i **)v69;
       for ( j = 0; j < v32; ++j )
       {
         SymCryptEcpointMaskedCopy(
@@ -265,25 +262,24 @@ __int64 __fastcall SymCryptEcpointScalarMulFixedWindow(
           v35,
           ~((unsigned __int64)-(__int64)(j ^ (unsigned __int64)*(unsigned int *)v59) >> 32));
       }
-      v20 = v69;
+      v20 = v68;
       v29 = v64;
-      v28 = v65;
     }
-    SymCryptEcpointNegate(a1, (__int64)v35, *(unsigned int *)v28, v29, v30);
+    SymCryptEcpointNegate(a1);
     SymCryptEcpointAdd(a1, (__int64)v20, (__int64)v35, (__int64)v20, 0, v29, v30);
-    SymCryptEcpointNegate(a1, (__int64)v20, v61, v29, v30);
+    SymCryptEcpointNegate(a1);
     if ( *(_DWORD *)(a1 + 64) && (v62 & 0x20) != 0 )
     {
       v45 = 0;
       do
       {
-        SymCryptEcpointDouble(a1, (__int64)v20, (__int64)v20, 0LL, v29, v30);
+        SymCryptEcpointDouble(a1, (__int64)v20);
         ++v45;
       }
       while ( v45 < *(_DWORD *)(a1 + 64) );
     }
-    v46 = SymCryptEcpointIsZero(a1, (__int64)v20, v29, v30) | v55;
-    SymCryptEcpointSetZero(a1, (__int64)v35, v29, v30);
+    v46 = SymCryptEcpointIsZero(a1) | v55;
+    SymCryptEcpointSetZero(a1);
     SymCryptEcpointMaskedCopy(a1, v35, v20, v46);
     SymCryptEcpointCopy(a1, v20, a5);
   }

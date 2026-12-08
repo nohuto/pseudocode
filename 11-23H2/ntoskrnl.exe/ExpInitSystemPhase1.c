@@ -45,20 +45,19 @@ char __fastcall ExpInitSystemPhase1(__int64 a1)
   char v16; // di
   int v17; // eax
   __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // rdx
-  char v22[8]; // [rsp+38h] [rbp-19h] BYREF
-  int v23; // [rsp+40h] [rbp-11h]
-  _DWORD v24[2]; // [rsp+48h] [rbp-9h] BYREF
-  __int64 v25; // [rsp+50h] [rbp-1h]
-  __int64 v26; // [rsp+58h] [rbp+7h]
-  __int64 (__fastcall *v27)(); // [rsp+60h] [rbp+Fh]
-  __int64 *v28; // [rsp+68h] [rbp+17h]
-  _DWORD v29[2]; // [rsp+70h] [rbp+1Fh] BYREF
-  __int64 v30; // [rsp+78h] [rbp+27h]
-  __int64 v31; // [rsp+80h] [rbp+2Fh]
-  __int64 (__fastcall *v32)(); // [rsp+88h] [rbp+37h]
-  __int64 v33; // [rsp+90h] [rbp+3Fh]
+  __int64 v19; // rdx
+  char v21[8]; // [rsp+38h] [rbp-19h] BYREF
+  int v22; // [rsp+40h] [rbp-11h]
+  _DWORD v23[2]; // [rsp+48h] [rbp-9h] BYREF
+  __int64 v24; // [rsp+50h] [rbp-1h]
+  __int64 v25; // [rsp+58h] [rbp+7h]
+  __int64 (__fastcall *v26)(); // [rsp+60h] [rbp+Fh]
+  __int64 *v27; // [rsp+68h] [rbp+17h]
+  _DWORD v28[2]; // [rsp+70h] [rbp+1Fh] BYREF
+  __int64 v29; // [rsp+78h] [rbp+27h]
+  __int64 v30; // [rsp+80h] [rbp+2Fh]
+  __int64 (__fastcall *v31)(); // [rsp+88h] [rbp+37h]
+  __int64 v32; // [rsp+90h] [rbp+3Fh]
   ULONG ReturnedProductType; // [rsp+B8h] [rbp+67h] BYREF
 
   ExpSpinCycleCount = 0;
@@ -134,45 +133,45 @@ char __fastcall ExpInitSystemPhase1(__int64 a1)
   }
   ExpPrmInitialization((_QWORD *)(*(_QWORD *)(a1 + 240) + 2600LL));
   ReturnedProductType = 0;
-  v23 = 0;
+  v22 = 0;
   if ( RtlGetProductInfo(6u, 0, 0, 0, &ReturnedProductType)
     && ReturnedProductType != -1412584499
-    && ExpGetProductInfoSuiteTypeMap(ReturnedProductType, (__int64)v22, v19)
-    && SharedUserData.NtProductType != v23
-    && (SharedUserData.NtProductType != NtProductLanManNt || v23 != 3) )
+    && ExpGetProductInfoSuiteTypeMap(ReturnedProductType, (__int64)v21)
+    && SharedUserData.NtProductType != v22
+    && (SharedUserData.NtProductType != NtProductLanManNt || v22 != 3) )
   {
-    *(_DWORD *)(MmWriteableSharedUserData + 612) = v23;
+    *(_DWORD *)(MmWriteableSharedUserData + 612) = v22;
   }
-  v29[1] = 5;
-  v32 = ExpPcwHostCallback;
-  v30 = 1LL;
-  v29[0] = 65537;
-  v31 = 0LL;
-  v33 = 0LL;
-  if ( (int)ExRegisterHost(&ExpPcwExtensionHost, v18, (__int64)v29) < 0 )
+  v28[1] = 5;
+  v31 = ExpPcwHostCallback;
+  v29 = 1LL;
+  v28[0] = 65537;
+  v30 = 0LL;
+  v32 = 0LL;
+  if ( (int)ExRegisterHost(&ExpPcwExtensionHost, v18, (__int64)v28) < 0 )
   {
     ExpPcwExtensionHost = 0LL;
   }
   if ( HvlHypervisorConnected )
   {
-    v24[1] = 17;
-    v25 = 512LL;
-    v27 = ExpCrossVmIntHostCallback;
-    v26 = 0LL;
+    v23[1] = 17;
+    v24 = 512LL;
+    v26 = ExpCrossVmIntHostCallback;
+    v25 = 0LL;
     if ( (HvlpFlags & 2) != 0 )
     {
-      v24[0] = 196623;
-      v28 = &ExpCrossVmIntExtensionHostRoot;
-      if ( (int)ExRegisterHost(&ExpCrossVmIntExtensionHostRoot, v20, (__int64)v24) < 0 )
+      v23[0] = 196623;
+      v27 = &ExpCrossVmIntExtensionHostRoot;
+      if ( (int)ExRegisterHost(&ExpCrossVmIntExtensionHostRoot, v19, (__int64)v23) < 0 )
       {
         ExpCrossVmIntExtensionHostRoot = 0LL;
       }
     }
     else
     {
-      v24[0] = 196624;
-      v28 = &ExpCrossVmIntExtensionHostGuest;
-      if ( (int)ExRegisterHost(&ExpCrossVmIntExtensionHostGuest, v20, (__int64)v24) < 0 )
+      v23[0] = 196624;
+      v27 = &ExpCrossVmIntExtensionHostGuest;
+      if ( (int)ExRegisterHost(&ExpCrossVmIntExtensionHostGuest, v19, (__int64)v23) < 0 )
       {
         ExpCrossVmIntExtensionHostGuest = 0LL;
       }

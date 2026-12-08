@@ -20,8 +20,8 @@ __int64 MiInitializeKernelStacks()
   __int64 v6; // rdi
   __int64 v7; // rax
   __int64 v8; // rax
-  __int64 v9; // rbp
-  __int64 v10; // r14
+  unsigned __int64 v9; // rbp
+  unsigned __int64 v10; // r14
 
   CurrentThread = KeGetCurrentThread();
   v1 = (unsigned __int64)KeGetPcr()->Prcb.DpcStack + 80;
@@ -41,7 +41,7 @@ __int64 MiInitializeKernelStacks()
     v8 = 2 * v7;
     v9 = qword_140E38C28[v8 + 1];
     v10 = qword_140E38C28[v8];
-    if ( !(unsigned int)MiInitializeDynamicRegion(v4, v10, v9)
+    if ( !(unsigned int)MiInitializeDynamicRegion(v4)
       || !(unsigned int)MiInitializePteInfo((__int64)&unk_140E35F60 + 96 * v5, v4, 0LL, 5, v10, v9, 1u, v6) )
     {
       return 0LL;

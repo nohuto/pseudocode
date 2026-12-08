@@ -130,7 +130,7 @@ void __fastcall KeSetSchedulingGroupRankBias(__int64 a1, unsigned __int8 a2)
           }
           KiMoveScbThreadsToNewReadylist(
             (struct _KSCB *)(v8 + a1 + 128),
-            (struct _KSCB *)(v19 & -(__int64)(*(_DWORD *)(v19 + 140) != 0)),
+            (struct _LIST_ENTRY *)(v19 & -(__int64)(*(_DWORD *)(v19 + 140) != 0)),
             0LL,
             v17);
           v18 = *(_QWORD *)(a1 + v8 + 552);

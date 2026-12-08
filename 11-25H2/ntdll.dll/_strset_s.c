@@ -30,7 +30,7 @@ errno_t __cdecl strset_s(char *Destination, size_t DestinationSize, int Value)
     {
       *Destination = 0;
 LABEL_8:
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return 22;
     }
   }

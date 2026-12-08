@@ -21,7 +21,7 @@ errno_t __cdecl wcsupr_s(wchar_t *String, size_t Size)
   {
     *v2 = 0;
 LABEL_2:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22;
   }
   while ( 1 )

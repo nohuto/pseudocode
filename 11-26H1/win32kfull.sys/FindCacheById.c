@@ -7,15 +7,15 @@
  *     <none>
  */
 
-struct tagMOUSE_PROMOTION_CACHE *__fastcall FindCacheById(__int64 a1, unsigned int *a2, __int64 a3, __int64 a4)
+struct tagMOUSE_PROMOTION_CACHE *__fastcall FindCacheById(__int64 a1, unsigned int *a2)
 {
-  __int16 v5; // di
+  __int16 v3; // di
   __int64 UserSessionState; // rcx
   __int64 i; // r10
   struct tagMOUSE_PROMOTION_CACHE *result; // rax
 
-  v5 = a1;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  v3 = a1;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   for ( i = 0LL; ; i = (unsigned int)(i + 1) )
   {
     if ( (unsigned int)i >= 5 )
@@ -23,7 +23,7 @@ struct tagMOUSE_PROMOTION_CACHE *__fastcall FindCacheById(__int64 a1, unsigned i
       return 0LL;
     }
     result = (struct tagMOUSE_PROMOTION_CACHE *)(UserSessionState + 8 * ((unsigned int)i + 2 * i + 2179));
-    if ( *(_WORD *)result == v5 )
+    if ( *(_WORD *)result == v3 )
     {
       break;
     }

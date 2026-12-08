@@ -20,18 +20,16 @@ __int64 __fastcall xxxCopyAckIn(unsigned int *a1, __int64 *a2, struct tagDDECONV
   __int64 v4; // r15
   unsigned int v9; // ebx
   bool v10; // zf
-  __int64 v11; // r8
-  __int64 v12; // r9
+  __int64 v11; // rdx
+  struct tagINTDDEINFO *v12; // rsi
   __int64 v13; // rdx
-  struct tagINTDDEINFO *v14; // rsi
-  __int64 v15; // rdx
-  struct tagXSTATE *v16; // rax
-  __int64 v17; // rax
-  unsigned int v19; // [rsp+70h] [rbp+18h] BYREF
+  struct tagXSTATE *v14; // rax
+  __int64 v15; // rax
+  unsigned int v17; // [rsp+70h] [rbp+18h] BYREF
 
   v4 = *((_QWORD *)a3 + 7);
-  v19 = 4097;
-  v9 = xxxCopyDdeIn(*a2, &v19, 0LL, a4);
+  v17 = 4097;
+  v9 = xxxCopyDdeIn(*a2, &v17, 0LL, a4);
   if ( (unsigned int)Feature_3557270843__private_IsEnabledDeviceUsageNoInline() )
   {
     v10 = HMValidateHandleNoSecure(*(_QWORD *)a3, 10) == (_QWORD)a3;
@@ -51,32 +49,28 @@ __int64 __fastcall xxxCopyAckIn(unsigned int *a1, __int64 *a2, struct tagDDECONV
   }
   if ( v9 == 2 )
   {
-    v13 = *((_QWORD *)a3 + 7);
-    v14 = *a4;
-    if ( (*(_DWORD *)(v13 + 64) & 0x4000) != 0 && *((__int16 *)v14 + 36) >= 0 )
+    v11 = *((_QWORD *)a3 + 7);
+    v12 = *a4;
+    if ( (*(_DWORD *)(v11 + 64) & 0x4000) != 0 && *((__int16 *)v12 + 36) >= 0 )
     {
       GiveObject(
-        *(unsigned __int16 *)(*(_QWORD *)(v13 + 56) + 74LL),
-        *(_QWORD *)(*(_QWORD *)(v13 + 56) + 48LL),
+        *(unsigned __int16 *)(*(_QWORD *)(v11 + 56) + 74LL),
+        *(_QWORD *)(*(_QWORD *)(v11 + 56) + 48LL),
         *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)a3 + 6) + 16LL) + 456LL) + 56LL));
     }
-    v15 = *((_QWORD *)a3 + 7);
-    if ( (*(_DWORD *)(v15 + 64) & 0x2000) != 0 )
+    v13 = *((_QWORD *)a3 + 7);
+    if ( (*(_DWORD *)(v13 + 64) & 0x2000) != 0 )
     {
-      RemovePublicObject(
-        *(unsigned __int16 *)(*(_QWORD *)(v15 + 56) + 74LL),
-        *(void **)(*(_QWORD *)(v15 + 56) + 48LL),
-        v11,
-        v12);
+      RemovePublicObject(*(unsigned __int16 *)(*(_QWORD *)(v13 + 56) + 74LL), *(void **)(*(_QWORD *)(v13 + 56) + 48LL));
       *(_DWORD *)(*((_QWORD *)a3 + 7) + 64LL) &= ~0x2000u;
     }
-    v16 = Createpxs(0LL, 0LL, 0LL, v14, v19 | 0x200);
-    if ( v16 )
+    v14 = Createpxs(0LL, 0LL, 0LL, v12, v17 | 0x200);
+    if ( v14 )
     {
-      *((_QWORD *)v16 + 2) = *(_QWORD *)(*((_QWORD *)a3 + 6) + 16LL);
-      v17 = *(_QWORD *)v16;
-      *a2 = v17;
-      if ( v17 )
+      *((_QWORD *)v14 + 2) = *(_QWORD *)(*((_QWORD *)a3 + 6) + 16LL);
+      v15 = *(_QWORD *)v14;
+      *a2 = v15;
+      if ( v15 )
       {
         *a1 |= 0x80000000;
         return v9;

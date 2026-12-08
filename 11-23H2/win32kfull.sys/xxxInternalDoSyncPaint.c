@@ -18,11 +18,10 @@
  */
 
 // write access to const memory has been detected, the output may be wrong!
-void __fastcall xxxInternalDoSyncPaint(__int64 a1, __int64 a2)
+void __fastcall xxxInternalDoSyncPaint(HWND a1, unsigned int a2)
 {
   unsigned int v2; // r12d
-  HWND v3; // rsi
-  __int64 v4; // r9
+  HWND v4; // r9
   __int64 v5; // rax
   int v6; // ebx
   int v7; // r15d
@@ -41,65 +40,63 @@ void __fastcall xxxInternalDoSyncPaint(__int64 a1, __int64 a2)
   __int64 v20; // rbx
   __int64 v21; // rcx
   void *v22; // rax
-  int v23; // ebx
+  __int64 v23; // rdx
+  int v24; // ebx
   unsigned __int64 NCUpdateRgn; // rax
-  HRGN v25; // rbp
-  __int64 v26; // r8
-  __int64 v27; // r9
-  struct tagBWL *v28; // rbx
-  _QWORD *v29; // rsi
-  __int64 v30; // rbp
-  __int64 v31; // rax
+  HRGN v26; // rbp
+  __int64 v27; // r8
+  __int64 v28; // r9
+  struct tagBWL *v29; // rbx
+  _QWORD *v30; // rsi
+  __int64 v31; // rbp
   __int64 v32; // rax
-  __int64 v33; // rdi
+  __int64 v33; // rax
   __int64 v34; // rdi
-  __int64 v35; // rax
-  __int64 v36; // rdi
-  _QWORD *v37; // rax
-  PERESOURCE *v38; // rax
+  __int64 v35; // rdi
+  __int64 v36; // rax
+  __int64 v37; // rdi
+  _QWORD *v38; // rax
+  PERESOURCE *v39; // rax
   __int64 *ThreadWin32Thread; // rax
-  char *v40; // r14
+  char *v41; // r14
   __int64 i; // rdi
-  __int64 v42; // rsi
-  __int64 *v43; // r15
-  __int64 v44; // rdi
-  __int64 v45; // rcx
-  __int64 v46; // rdx
-  __int64 v47; // rcx
-  __int64 v48; // r8
-  struct tagBWL *v49; // rdx
-  struct tagBWL *v50; // rcx
+  __int64 v43; // rsi
+  __int64 *v44; // r15
+  __int64 v45; // rdi
+  __int64 v46; // rcx
+  __int64 v47; // rdx
+  __int64 v48; // rcx
+  __int64 v49; // r8
+  struct tagBWL *v50; // rdx
   struct tagBWL *v51; // rcx
-  __int128 v52; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v53; // [rsp+30h] [rbp-38h]
-  unsigned int v54; // [rsp+78h] [rbp+10h]
+  struct tagBWL *v52; // rcx
+  __int128 v53; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v54; // [rsp+30h] [rbp-38h]
 
-  v54 = a2;
   v2 = a2;
-  v3 = (HWND)a1;
   v4 = a1;
   if ( a1 )
   {
-    while ( (*(_BYTE *)(*(_QWORD *)(v4 + 40) + 27LL) & 2) == 0 )
+    while ( (*(_BYTE *)(*((_QWORD *)v4 + 5) + 27LL) & 2) == 0 )
     {
-      v4 = *(_QWORD *)(v4 + 104);
+      v4 = (HWND)*((_QWORD *)v4 + 13);
       if ( !v4 )
       {
         goto LABEL_4;
       }
     }
-    v19 = (HWND)(a1 + 40);
+    v19 = a1 + 10;
     goto LABEL_38;
   }
 LABEL_4:
-  v5 = *(_QWORD *)(a1 + 40);
+  v5 = *((_QWORD *)a1 + 5);
   v6 = *(_DWORD *)(v5 + 28);
   v7 = *(_DWORD *)(v5 + 24);
   v8 = *(_DWORD *)(v5 + 232);
   *(_BYTE *)(v5 + 18) &= ~0x40u;
-  if ( (unsigned int)IsWindowDesktopComposed(a1) )
+  if ( (unsigned int)IsWindowDesktopComposed((__int64)a1) )
   {
-    v11 = (_DWORD *)*((_QWORD *)v3 + 5);
+    v11 = (_DWORD *)*((_QWORD *)a1 + 5);
     v12 = v11[7];
     v13 = v11[6];
     v14 = v11[58];
@@ -115,7 +112,7 @@ LABEL_4:
       if ( !v16 )
       {
 LABEL_19:
-        v2 = v54;
+        v2 = a2;
         goto LABEL_20;
       }
     }
@@ -137,7 +134,7 @@ LABEL_11:
 LABEL_16:
         if ( (v17 & 0xC40000) != 0 || (v15 & 0x200A0381) != 0 )
         {
-          WindowMargins::CheckForChanges((struct tagWND *)v3, 1LL);
+          WindowMargins::CheckForChanges((struct tagWND *)a1, 1);
         }
         goto LABEL_19;
       }
@@ -145,206 +142,203 @@ LABEL_16:
       v12 = v14;
     }
 LABEL_15:
-    DirtyVisRgnTrackers((__int64)v3);
-    v20 = *(_QWORD *)v3;
+    DirtyVisRgnTrackers((__int64)a1);
+    v20 = *(_QWORD *)a1;
     v22 = (void *)ReferenceDwmApiPort(v21);
     DwmAsyncChildStyleChange(v22, v20, v18, v12);
     goto LABEL_16;
   }
 LABEL_20:
-  a2 = *((_QWORD *)v3 + 5);
-  a1 = (*(unsigned __int8 *)(a2 + 17) >> 2) & 2;
-  v23 = (*(unsigned __int8 *)(a2 + 17) >> 2) & 2 | 1;
-  v19 = v3 + 10;
-  if ( (*(_BYTE *)(a2 + 17) & 2) == 0 )
+  v23 = *((_QWORD *)a1 + 5);
+  v24 = (*(unsigned __int8 *)(v23 + 17) >> 2) & 2 | 1;
+  v19 = a1 + 10;
+  if ( (*(_BYTE *)(v23 + 17) & 2) == 0 )
   {
-    v23 = (*(unsigned __int8 *)(a2 + 17) >> 2) & 2;
+    v24 = (*(unsigned __int8 *)(v23 + 17) >> 2) & 2;
   }
-  if ( v23 )
+  if ( v24 )
   {
-    if ( (*(_BYTE *)(a2 + 31) & 0x10) != 0 )
+    if ( (*(_BYTE *)(v23 + 31) & 0x10) != 0 )
     {
-      if ( !*(_QWORD *)(a2 + 136) )
+      if ( !*(_QWORD *)(v23 + 136) )
       {
-        SetOrClrWF(0, (struct tagWND *)v3, 0x102u, 1);
-        SetOrClrWF(0, (struct tagWND *)v3, 0x104u, 1);
-        LOBYTE(v23) = v23 & 0xFE;
+        SetOrClrWF(0, (struct tagWND *)a1, 0x102u, 1);
+        SetOrClrWF(0, (struct tagWND *)a1, 0x104u, 1);
+        LOBYTE(v24) = v24 & 0xFE;
       }
-      v19 = v3 + 10;
-      if ( *((_QWORD *)v3 + 2) != gptiCurrent )
+      v19 = a1 + 10;
+      if ( *((_QWORD *)a1 + 2) != gptiCurrent )
       {
         goto LABEL_38;
       }
-      NCUpdateRgn = GetNCUpdateRgn((struct tagWND *)v3, 1LL, v9, v10);
-      v25 = (HRGN)NCUpdateRgn;
-      if ( (v23 & 2) != 0 && (*(_BYTE *)(*((_QWORD *)v3 + 5) + 17LL) & 8) != 0 )
+      NCUpdateRgn = GetNCUpdateRgn((struct tagWND *)a1, 1LL, v9, v10);
+      v26 = (HRGN)NCUpdateRgn;
+      if ( (v24 & 2) != 0 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 17LL) & 8) != 0 )
       {
-        xxxSendNCPaint((struct tagWND *)v3, NCUpdateRgn);
+        xxxSendNCPaint((struct tagWND *)a1, NCUpdateRgn);
       }
-      if ( (v23 & 1) != 0 )
+      if ( (v24 & 1) != 0 )
       {
-        if ( (*(_BYTE *)(*((_QWORD *)v3 + 5) + 17LL) & 8) != 0 )
+        if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 17LL) & 8) != 0 )
         {
-          DeleteMaybeSpecialRgn((__int64)v25);
-          v25 = (HRGN)GetNCUpdateRgn((struct tagWND *)v3, 0LL, v26, v27);
+          DeleteMaybeSpecialRgn((__int64)v26);
+          v26 = (HRGN)GetNCUpdateRgn((struct tagWND *)a1, 0LL, v27, v28);
         }
-        if ( (*(_BYTE *)(*((_QWORD *)v3 + 5) + 17LL) & 2) != 0 )
+        if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 17LL) & 2) != 0 )
         {
-          SetOrClrWF(0, (struct tagWND *)v3, 0x102u, 1);
-          SetOrClrWF(0, (struct tagWND *)v3, 0x104u, 1);
-          xxxSendEraseBkgnd(v3, 0LL, v25);
+          SetOrClrWF(0, (struct tagWND *)a1, 0x102u, 1);
+          SetOrClrWF(0, (struct tagWND *)a1, 0x104u, 1);
+          xxxSendEraseBkgnd(a1, 0LL, v26);
         }
       }
-      DeleteMaybeSpecialRgn((__int64)v25);
+      DeleteMaybeSpecialRgn((__int64)v26);
     }
     else
     {
-      SetOrClrWF(0, (struct tagWND *)v3, 0x108u, 1);
-      SetOrClrWF(0, (struct tagWND *)v3, 0x102u, 1);
-      SetOrClrWF(0, (struct tagWND *)v3, 0x680u, 1);
-      SetOrClrWF(0, (struct tagWND *)v3, 0x104u, 1);
+      SetOrClrWF(0, (struct tagWND *)a1, 0x108u, 1);
+      SetOrClrWF(0, (struct tagWND *)a1, 0x102u, 1);
+      SetOrClrWF(0, (struct tagWND *)a1, 0x680u, 1);
+      SetOrClrWF(0, (struct tagWND *)a1, 0x104u, 1);
     }
-    v19 = v3 + 10;
+    v19 = a1 + 10;
   }
 LABEL_38:
   if ( (v2 & 0x20) != 0 || (v2 & 4) != 0 && (*(_BYTE *)(*(_QWORD *)v19 + 31LL) & 2) != 0 )
   {
-    v28 = pbwlCache;
-    v29 = (_QWORD *)*((_QWORD *)v3 + 14);
-    v30 = 0LL;
+    v29 = pbwlCache;
+    v30 = (_QWORD *)*((_QWORD *)a1 + 14);
+    v31 = 0LL;
+    v54 = 0LL;
     v53 = 0LL;
-    v52 = 0LL;
     if ( pbwlCache )
     {
       pbwlCache = 0LL;
     }
     else
     {
-      v31 = Win32AllocPoolZInit(296LL, 1819767637LL);
-      v28 = (struct tagBWL *)v31;
-      if ( !v31 )
+      v32 = Win32AllocPoolZInit(296LL, 1819767637LL);
+      v29 = (struct tagBWL *)v32;
+      if ( !v32 )
       {
         return;
       }
-      *(_QWORD *)(v31 + 16) = v31 + 280;
+      *(_QWORD *)(v32 + 16) = v32 + 280;
     }
-    *((_QWORD *)v28 + 3) = 0LL;
-    for ( *((_QWORD *)v28 + 1) = (char *)v28 + 32; v29; v29 = (_QWORD *)v29[11] )
+    *((_QWORD *)v29 + 3) = 0LL;
+    for ( *((_QWORD *)v29 + 1) = (char *)v29 + 32; v30; v30 = (_QWORD *)v30[11] )
     {
-      v32 = *((_QWORD *)v28 + 3);
-      if ( !v32 || v32 == v29[2] )
+      v33 = *((_QWORD *)v29 + 3);
+      if ( !v33 || v33 == v30[2] )
       {
-        a1 = *((_QWORD *)v28 + 1);
-        *(_QWORD *)a1 = *v29;
-        v33 = *((_QWORD *)v28 + 1) + 8LL;
-        *((_QWORD *)v28 + 1) = v33;
-        if ( v33 == *((_QWORD *)v28 + 2) )
+        **((_QWORD **)v29 + 1) = *v30;
+        v34 = *((_QWORD *)v29 + 1) + 8LL;
+        *((_QWORD *)v29 + 1) = v34;
+        if ( v34 == *((_QWORD *)v29 + 2) )
         {
-          v34 = v33 - (_QWORD)v28;
-          v35 = UserReAllocPool((__int64)v28, (unsigned int)v34 + 8LL, (unsigned int)v34 + 72LL, 1819767637LL);
-          if ( !v35 )
+          v35 = v34 - (_QWORD)v29;
+          v36 = UserReAllocPool((__int64)v29, (unsigned int)v35 + 8LL, (unsigned int)v35 + 72LL, 1819767637LL);
+          if ( !v36 )
           {
             break;
           }
-          v36 = v35 + v34;
-          v28 = (struct tagBWL *)v35;
-          *(_QWORD *)(v35 + 8) = v36;
-          a1 = v36 + 64;
-          *(_QWORD *)(v35 + 16) = v36 + 64;
+          v37 = v36 + v35;
+          v29 = (struct tagBWL *)v36;
+          *(_QWORD *)(v36 + 8) = v37;
+          *(_QWORD *)(v36 + 16) = v37 + 64;
         }
       }
     }
-    v37 = (_QWORD *)*((_QWORD *)v28 + 1);
-    if ( (unsigned __int64)v37 >= *((_QWORD *)v28 + 2) )
+    v38 = (_QWORD *)*((_QWORD *)v29 + 1);
+    if ( (unsigned __int64)v38 >= *((_QWORD *)v29 + 2) )
     {
       goto LABEL_80;
     }
-    *v37 = 1LL;
-    v38 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
-    if ( !ExIsResourceAcquiredSharedLite(*v38) )
+    *v38 = 1LL;
+    v39 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+    if ( !ExIsResourceAcquiredSharedLite(*v39) )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
     }
     ThreadWin32Thread = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
     if ( ThreadWin32Thread )
     {
-      v30 = *ThreadWin32Thread;
+      v31 = *ThreadWin32Thread;
     }
-    v40 = (char *)v28 + 32;
-    *((_QWORD *)v28 + 3) = v30;
-    *((_QWORD *)v28 + 3) = gptiCurrent;
-    *(_QWORD *)v28 = gpbwlList;
-    gpbwlList = v28;
-    for ( i = *((_QWORD *)v28 + 4); i != 1; v40 += 8 )
+    v41 = (char *)v29 + 32;
+    *((_QWORD *)v29 + 3) = v31;
+    *((_QWORD *)v29 + 3) = gptiCurrent;
+    *(_QWORD *)v29 = gpbwlList;
+    gpbwlList = v29;
+    for ( i = *((_QWORD *)v29 + 4); i != 1; v41 += 8 )
     {
       if ( i )
       {
         PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
         if ( (unsigned __int64)(unsigned __int16)i < *(_QWORD *)(gpsi + 8LL) )
         {
-          v42 = *((_QWORD *)&gSharedInfo + 1) + *((_DWORD *)&gSharedInfo + 4) * (unsigned int)(unsigned __int16)i;
-          v43 = (__int64 *)HMPkheFromPhe(v42);
+          v43 = *((_QWORD *)&gSharedInfo + 1) + *((_DWORD *)&gSharedInfo + 4) * (unsigned int)(unsigned __int16)i;
+          v44 = (__int64 *)HMPkheFromPhe(v43);
           LOWORD(i) = WORD1(i) & 0x7FFF;
-          if ( ((WORD1(i) & 0x7FFF) == *(_WORD *)(v42 + 26)
+          if ( ((WORD1(i) & 0x7FFF) == *(_WORD *)(v43 + 26)
              || (_WORD)i == 0x7FFF
              || !(_WORD)i && PsGetCurrentProcessWow64Process())
-            && (*(_BYTE *)(v42 + 25) & 1) == 0
-            && *(_BYTE *)(v42 + 24) == 1 )
+            && (*(_BYTE *)(v43 + 25) & 1) == 0
+            && *(_BYTE *)(v43 + 24) == 1 )
           {
-            v44 = *v43;
-            if ( *v43 )
+            v45 = *v44;
+            if ( *v44 )
             {
-              if ( (*(_BYTE *)(*(_QWORD *)(v44 + 40) + 31LL) & 0x40) == 0 || gptiCurrent == *(_QWORD *)(v44 + 16) )
+              if ( (*(_BYTE *)(*(_QWORD *)(v45 + 40) + 31LL) & 0x40) == 0 || gptiCurrent == *(_QWORD *)(v45 + 16) )
               {
-                v45 = *v43;
-                *(_QWORD *)&v52 = *(_QWORD *)(gptiCurrent + 424LL);
-                *(_QWORD *)(gptiCurrent + 424LL) = &v52;
-                *((_QWORD *)&v52 + 1) = v44;
-                HMLockObject(v45);
-                xxxInternalDoSyncPaint(v44, v2);
-                ThreadUnlock1(v47, v46, v48);
+                v46 = *v44;
+                *(_QWORD *)&v53 = *(_QWORD *)(gptiCurrent + 424LL);
+                *(_QWORD *)(gptiCurrent + 424LL) = &v53;
+                *((_QWORD *)&v53 + 1) = v45;
+                HMLockObject(v46);
+                xxxInternalDoSyncPaint(v45, v2);
+                ThreadUnlock1(v48, v47, v49);
               }
             }
           }
         }
       }
-      i = *((_QWORD *)v40 + 1);
+      i = *((_QWORD *)v41 + 1);
     }
-    if ( *(_QWORD *)v28 == 3LL )
+    if ( *(_QWORD *)v29 == 3LL )
     {
       goto LABEL_80;
     }
-    v49 = (struct tagBWL *)gpbwlList;
     v50 = (struct tagBWL *)gpbwlList;
+    v51 = (struct tagBWL *)gpbwlList;
     if ( !gpbwlList )
     {
       return;
     }
-    while ( v50 != v28 )
+    while ( v51 != v29 )
     {
-      v49 = v50;
-      v50 = *(struct tagBWL **)v50;
-      if ( !v50 )
+      v50 = v51;
+      v51 = *(struct tagBWL **)v51;
+      if ( !v51 )
       {
         return;
       }
     }
-    *(_QWORD *)v49 = *(_QWORD *)v28;
-    v51 = pbwlCache;
+    *(_QWORD *)v50 = *(_QWORD *)v29;
+    v52 = pbwlCache;
     if ( !pbwlCache )
     {
-      pbwlCache = v28;
+      pbwlCache = v29;
       return;
     }
-    if ( (__int64)((*((_QWORD *)v28 + 2) - (_QWORD)v28 - 32LL) & 0xFFFFFFFFFFFFFFF8uLL) <= (__int64)((*((_QWORD *)pbwlCache + 2) - (_QWORD)pbwlCache - 32LL) & 0xFFFFFFFFFFFFFFF8uLL) )
+    if ( (__int64)((*((_QWORD *)v29 + 2) - (_QWORD)v29 - 32LL) & 0xFFFFFFFFFFFFFFF8uLL) <= (__int64)((*((_QWORD *)pbwlCache + 2) - (_QWORD)pbwlCache - 32LL) & 0xFFFFFFFFFFFFFFF8uLL) )
     {
 LABEL_80:
-      v51 = v28;
+      v52 = v29;
     }
     else
     {
-      pbwlCache = v28;
+      pbwlCache = v29;
     }
-    Win32FreePool(v51);
+    Win32FreePool(v52);
   }
 }

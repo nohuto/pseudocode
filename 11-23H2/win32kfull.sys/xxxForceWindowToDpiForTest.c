@@ -41,7 +41,7 @@ __int64 __fastcall xxxForceWindowToDpiForTest(struct tagWND *this, int a2)
     *(_DWORD *)(v4 + 12) = v7;
     *(_DWORD *)(v4 + 16) = v7;
     v8 = *(_WORD *)(*((_QWORD *)this + 5) + 284LL);
-    v9 = BuildHwndList(this, (const struct tagWND *)1, 0LL, 1);
+    v9 = BuildHwndList(this, 1, 0LL, 1);
     if ( v9 )
     {
       *((_DWORD *)this + 80) |= 0x40000u;

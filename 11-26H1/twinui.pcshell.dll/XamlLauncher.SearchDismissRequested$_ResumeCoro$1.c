@@ -96,7 +96,7 @@ LABEL_10:
         std::wstring::wstring((__int64)(a1 + 48), View);
         winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)a1 + 11);
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 80));
-        v9 = std::wstring::find((__int64)(a1 + 48), (__int64)L"Source=SearchApp", 0LL);
+        v9 = std::wstring::find((__int64)(a1 + 48), (__int64)L"Source=SearchApp");
         std::wstring::_Tidy_deallocate((__int64)(a1 + 48));
         if ( v9 == -1 )
         {

@@ -174,7 +174,7 @@ void __fastcall EtwTimLogProhibitNonMicrosoftBinaries(int a1, __int64 a2, char a
   {
     v30 = &MITIGATION_ENFORCE_PROHIBIT_NON_MICROSOFT_BINARIES;
   }
-  if ( (unsigned int)Feature_ThreatintDeadlockFix__private_IsEnabledDeviceUsageNoInline(v28, v28) )
+  if ( (unsigned int)Feature_ThreatintDeadlockFix__private_IsEnabledDeviceUsageNoInline() )
   {
     EtwWriteEx(EtwSecurityMitigationsRegHandle, v30, 0LL, 1u, 0LL, 0LL, UserDataCount, &UserData);
   }

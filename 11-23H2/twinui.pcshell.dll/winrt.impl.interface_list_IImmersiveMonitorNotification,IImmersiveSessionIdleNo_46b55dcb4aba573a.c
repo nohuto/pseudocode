@@ -8,31 +8,30 @@
 
 __int64 __fastcall winrt::impl::interface_list<IImmersiveMonitorNotification,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification>::find<winrt::Windows::Internal::UI::Themes::implementation::ThemeCoordinator,winrt::impl::iid_finder>(
         __int64 a1,
-        _QWORD **a2,
-        __int64 a3)
+        _QWORD **a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
-  _QWORD *v5; // rcx
-  __int64 v6; // r9
-  __int64 v7; // r8
-  __int64 v9; // rax
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  _QWORD *v4; // rcx
+  __int64 v5; // r9
+  __int64 v6; // r8
+  __int64 v8; // rax
 
-  if ( !winrt::operator==(*a2, winrt::impl::guid_v<IImmersiveMonitorNotification>, a3, a1) )
+  if ( !winrt::operator==(*a2, winrt::impl::guid_v<IImmersiveMonitorNotification>) )
   {
-    if ( winrt::operator==(v3, winrt::impl::guid_v<IImmersiveSessionIdleNotification>, 0LL) )
+    if ( winrt::operator==(v2, winrt::impl::guid_v<IImmersiveSessionIdleNotification>) )
     {
-      v9 = v6 + 8;
+      v8 = v5 + 8;
     }
     else
     {
-      if ( !winrt::operator==(v5, winrt::impl::guid_v<IImmersiveWindowMessageNotification>) )
+      if ( !winrt::operator==(v4, winrt::impl::guid_v<IImmersiveWindowMessageNotification>) )
       {
-        return v7;
+        return v6;
       }
-      v9 = v6 + 16;
+      v8 = v5 + 16;
     }
-    return v9 & -(__int64)(v6 != 0);
+    return v8 & -(__int64)(v5 != 0);
   }
-  return v4;
+  return v3;
 }

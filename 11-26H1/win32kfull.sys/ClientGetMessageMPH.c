@@ -43,7 +43,7 @@ __int64 __fastcall ClientGetMessageMPH(_OWORD *a1, __int64 a2, int a3, int a4, i
   v23 = a4;
   v24 = a5;
   v25 = a6;
-  LODWORD(Destination) = GET_USERCRIT_DISPOSITION(a1, a2);
+  LODWORD(Destination) = GET_USERCRIT_DISPOSITION();
   HIDWORD(Destination) = 1;
   if ( (_DWORD)Destination )
   {

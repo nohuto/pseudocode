@@ -22,95 +22,94 @@ __int64 __fastcall MNGetPopupFromMenu(__int64 a1, __int64 *a2)
 {
   __int64 *CurrentThreadWin32Thread; // rax
   __int64 v5; // rdx
-  __int64 v6; // r9
-  __int64 v7; // r8
-  __int64 v8; // rax
-  __int64 v9; // rbx
-  __int64 v10; // rdi
-  __int64 v11; // rax
-  struct tagTHREADINFO *v12; // rbx
-  _QWORD *v13; // rcx
-  __int64 v15; // rbx
-  __int64 v16; // rdx
-  _DWORD *v17; // [rsp+20h] [rbp-10h] BYREF
-  __int64 v18; // [rsp+28h] [rbp-8h] BYREF
+  __int64 v6; // r8
+  __int64 v7; // rax
+  __int64 v8; // rbx
+  __int64 v9; // rdi
+  __int64 v10; // rax
+  struct tagTHREADINFO *v11; // rbx
+  _QWORD *v12; // rcx
+  __int64 v14; // rbx
+  __int64 v15; // rdx
+  _DWORD *v16; // [rsp+20h] [rbp-10h] BYREF
+  __int64 v17; // [rsp+28h] [rbp-8h] BYREF
 
   CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(a1, a2);
   if ( CurrentThreadWin32Thread )
   {
-    v7 = *CurrentThreadWin32Thread;
+    v6 = *CurrentThreadWin32Thread;
   }
   else
   {
-    v7 = 0LL;
+    v6 = 0LL;
   }
-  v17 = (_DWORD *)gSmartObjNullRef;
-  v18 = *(_QWORD *)(v7 + 1728);
-  *(_QWORD *)(v7 + 1728) = &v18;
-  v8 = *(_QWORD *)(a1 + 80);
-  if ( v8 && (v9 = *(_QWORD *)(*(_QWORD *)(v8 + 16) + 640LL)) != 0 && (*(_DWORD *)(v9 + 8) & 4) != 0 )
+  v16 = (_DWORD *)gSmartObjNullRef;
+  v17 = *(_QWORD *)(v6 + 1728);
+  *(_QWORD *)(v6 + 1728) = &v17;
+  v7 = *(_QWORD *)(a1 + 80);
+  if ( v7 && (v8 = *(_QWORD *)(*(_QWORD *)(v7 + 16) + 640LL)) != 0 && (*(_DWORD *)(v8 + 8) & 4) != 0 )
   {
     if ( a2 )
     {
-      *a2 = v9;
+      *a2 = v8;
     }
-    v10 = *(_QWORD *)v9;
-    if ( *(_QWORD *)v9 != *(_QWORD *)v17 )
+    v9 = *(_QWORD *)v8;
+    if ( *(_QWORD *)v8 != *(_QWORD *)v16 )
     {
-      SmartObjStackRefBase<tagCLS>::DecrementCountAndTryFree((__int64 *)&v17);
-      if ( v10 )
+      SmartObjStackRefBase<tagCLS>::DecrementCountAndTryFree((__int64 *)&v16);
+      if ( v9 )
       {
-        v17 = *(_DWORD **)(v10 + 88);
-        ++v17[2];
+        v16 = *(_DWORD **)(v9 + 88);
+        ++v16[2];
       }
       else
       {
-        v17 = (_DWORD *)gSmartObjNullRef;
+        v16 = (_DWORD *)gSmartObjNullRef;
       }
     }
     while ( 1 )
     {
-      if ( !*(_QWORD *)v17 )
+      if ( !*(_QWORD *)v16 )
       {
 LABEL_13:
-        v12 = PtiCurrent();
-        SmartObjStackRefBase<tagCLS>::DecrementCountAndTryFree((__int64 *)&v17);
-        v13 = (_QWORD *)*((_QWORD *)v12 + 216);
-        if ( v13 )
+        v11 = PtiCurrent();
+        SmartObjStackRefBase<tagCLS>::DecrementCountAndTryFree((__int64 *)&v16);
+        v12 = (_QWORD *)*((_QWORD *)v11 + 216);
+        if ( v12 )
         {
-          *((_QWORD *)v12 + 216) = *v13;
+          *((_QWORD *)v11 + 216) = *v12;
         }
         return 0LL;
       }
-      if ( *(_QWORD *)(*(_QWORD *)v17 + 40LL) == a1 )
+      if ( *(_QWORD *)(*(_QWORD *)v16 + 40LL) == a1 )
       {
         break;
       }
-      if ( !*(_QWORD *)(*(_QWORD *)v17 + 24LL) )
+      if ( !*(_QWORD *)(*(_QWORD *)v16 + 24LL) )
       {
         goto LABEL_17;
       }
-      v11 = safe_cast_fnid_to_PMENUWND(*(_QWORD *)(*(_QWORD *)v17 + 24LL));
-      if ( !v11 )
+      v10 = safe_cast_fnid_to_PMENUWND(*(_QWORD *)(*(_QWORD *)v16 + 24LL));
+      if ( !v10 )
       {
         goto LABEL_13;
       }
-      SmartObjStackRefBase<tagPOPUPMENU>::operator=((__int64 *)&v17, *(_QWORD *)(v11 + 8));
+      SmartObjStackRefBase<tagPOPUPMENU>::operator=((__int64 *)&v16, *(_QWORD *)(v10 + 8));
     }
-    v5 = *(_QWORD *)v17;
-    if ( (**(_DWORD **)v17 & 1) != 0 )
+    v5 = *(_QWORD *)v16;
+    if ( (**(_DWORD **)v16 & 1) != 0 )
     {
       goto LABEL_17;
     }
-    MNAnimate(v9, 0LL, v7, v6);
-    v15 = *(_QWORD *)v17;
-    SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)&v17, v16);
-    return v15;
+    MNAnimate(v8, 0LL);
+    v14 = *(_QWORD *)v16;
+    SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)&v16, v15);
+    return v14;
   }
   else
   {
 LABEL_17:
-    SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)&v17, v5);
+    SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)&v16, v5);
     return 0LL;
   }
 }

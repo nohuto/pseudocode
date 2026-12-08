@@ -39,7 +39,7 @@ __int64 __fastcall SepDereferenceCachedHandlesEntryInternal(
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v10 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v10 = KeAbPreAcquire(BugCheckParameter2, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
     {

@@ -24,54 +24,50 @@ unsigned __int64 __fastcall NtUserSetCoreWindowPartner(__int64 a1, int a2, int a
   struct tagWND *v12; // rsi
   __int64 *v13; // rcx
   struct tagWND *v14; // rax
-  __int64 v15; // r8
-  __int64 v16; // r9
-  struct tagWND *v17; // rbp
-  __int64 v18; // r8
-  __int64 v19; // r9
-  int v20; // ebx
-  __int64 v21; // rdx
-  __int64 v22; // rdx
-  unsigned __int64 v23; // rbx
+  struct tagWND *v15; // rbp
+  int v16; // ebx
+  __int64 v17; // rdx
+  __int64 v18; // rdx
+  unsigned __int64 v19; // rbx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-38h] BYREF
-  ULONG_PTR v26[5]; // [rsp+30h] [rbp-28h] BYREF
-  struct tagWND *v27; // [rsp+78h] [rbp+20h] BYREF
+  ULONG_PTR v22[5]; // [rsp+30h] [rbp-28h] BYREF
+  struct tagWND *v23; // [rsp+78h] [rbp+20h] BYREF
 
   EnterCrit(0LL, 0LL);
   if ( (a2 & 0xFFFFFFFD) == 0 )
   {
     v8 = 0LL;
-    v27 = 0LL;
+    v23 = 0LL;
     v9 = PtiCurrent();
-    LOBYTE(v10) = ValidateHWNDND(a1, &v27);
+    LOBYTE(v10) = ValidateHWNDND(a1, &v23);
     if ( v10 )
     {
-      v12 = v27;
-      v13 = (__int64 *)*((_QWORD *)v27 + 2);
+      v12 = v23;
+      v13 = (__int64 *)*((_QWORD *)v23 + 2);
       if ( v9 != (struct tagTHREADINFO *)v13 || !(unsigned int)IsImmersiveAppRestricted(v13[57]) )
       {
         v11 = 5;
         goto LABEL_5;
       }
       v14 = (struct tagWND *)HMValidateHandleNoSecure(a3, 1);
-      v17 = v14;
+      v15 = v14;
       if ( v14 )
       {
         if ( !a2 )
         {
-          v23 = (unsigned int)~CoreWindowProp::RemoveComponent(v14, v12, v15, v16);
+          v19 = (unsigned int)~CoreWindowProp::RemoveComponent(v14, v12);
           goto LABEL_14;
         }
         if ( a2 == 2 )
         {
-          Win32HM_LockIntoThread<0>((__int64)v9, (__int64)v12, v26);
-          Win32HM_LockIntoThread<0>((__int64)v9, (__int64)v17, BugCheckParameter3);
-          v20 = CoreWindowProp::xxxSetHost(v12, v17, v18, v19);
-          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v21);
-          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v26, v22);
-          v23 = (unsigned int)~v20;
+          Win32HM_LockIntoThread<0>((__int64)v9, (__int64)v12, v22);
+          Win32HM_LockIntoThread<0>((__int64)v9, (__int64)v15, BugCheckParameter3);
+          v16 = CoreWindowProp::xxxSetHost(v12, v15);
+          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v17);
+          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v22, v18);
+          v19 = (unsigned int)~v16;
 LABEL_14:
-          v8 = v23 >> 31;
+          v8 = v19 >> 31;
           goto LABEL_15;
         }
       }

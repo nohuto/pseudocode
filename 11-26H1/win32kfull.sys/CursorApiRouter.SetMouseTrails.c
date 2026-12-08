@@ -9,42 +9,34 @@
  *     ?SetPointerInternal@@YAX_NW4CursorImageReason@Cursor@InputTraceLogging@@@Z
  */
 
-void __fastcall CursorApiRouter::SetMouseTrails(CursorApiRouter *this, int a2, __int64 a3, __int64 a4)
+void __fastcall CursorApiRouter::SetMouseTrails(CursorApiRouter *this, int a2)
 {
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  int v9; // ebx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  int v5; // ebx
   __int64 UserSessionState; // rax
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rdx
-  CursorApiRouter *v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rdx
-  CursorApiRouter *v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
+  __int64 v7; // rcx
+  __int64 v8; // rdx
+  CursorApiRouter *v9; // rcx
+  __int64 v10; // rdx
+  CursorApiRouter *v11; // rcx
 
-  SetPointerInternal(0LL, 6LL, a3, a4);
-  v9 = a2 - 1;
+  SetPointerInternal(0LL, 6LL);
+  v5 = a2 - 1;
   if ( !a2 )
   {
-    v9 = 0;
+    v5 = 0;
   }
-  UserSessionState = W32GetUserSessionState(v6, v5, v7, v8);
-  LOBYTE(v11) = 1;
-  *(_DWORD *)(UserSessionState + 17304) = v9;
-  SetPointerInternal(v11, 6LL, v12, v13);
-  if ( CursorApiRouter::IsGreTrailsTimerNeeded(v15, v14, v16, v17) )
+  UserSessionState = W32GetUserSessionState(v4, v3);
+  LOBYTE(v7) = 1;
+  *(_DWORD *)(UserSessionState + 17304) = v5;
+  SetPointerInternal(v7, 6LL);
+  if ( CursorApiRouter::IsGreTrailsTimerNeeded(v9, v8) )
   {
-    CursorApiRouter::EnsureGreTrailsTimer(v19, v18, v20, v21);
+    CursorApiRouter::EnsureGreTrailsTimer(v11, v10);
   }
   else
   {
-    CursorApiRouter::DestroyGreTrailsTimerIfExists(v19, v18);
+    CursorApiRouter::DestroyGreTrailsTimerIfExists(v11);
   }
 }

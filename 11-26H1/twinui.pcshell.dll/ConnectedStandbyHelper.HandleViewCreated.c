@@ -28,7 +28,6 @@ void __fastcall ConnectedStandbyHelper::HandleViewCreated(
   __int64 v11; // [rsp+30h] [rbp-28h] BYREF
   std::_Ref_count_base *v12; // [rsp+40h] [rbp-18h]
   __int64 v13; // [rsp+48h] [rbp-10h] BYREF
-  struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v14; // [rsp+60h] [rbp+8h] BYREF
 
   v10 = 0LL;
   v4 = (std::_Ref_count_base *)*((_QWORD *)this + 1);
@@ -39,16 +38,11 @@ void __fastcall ConnectedStandbyHelper::HandleViewCreated(
   v9 = *(_QWORD *)this;
   v5 = (std::_Ref_count_base *)*((_QWORD *)this + 1);
   v10 = v5;
-  v14 = a2;
   if ( a2 )
   {
     (*(void (__fastcall **)(struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *))(*(_QWORD *)a2 + 8LL))(a2);
   }
-  v6 = lambda_379fb6251cfae0942258739af0295e77_::_lambda_379fb6251cfae0942258739af0295e77_(
-         &v11,
-         (__int64)this,
-         &v9,
-         (__int64)&v14);
+  v6 = lambda_379fb6251cfae0942258739af0295e77_::_lambda_379fb6251cfae0942258739af0295e77_(&v11, (__int64)this, &v9);
   Windows::Internal::ComTaskPool::QueueTask__lambda_379fb6251cfae0942258739af0295e77___(
     v8,
     v7,

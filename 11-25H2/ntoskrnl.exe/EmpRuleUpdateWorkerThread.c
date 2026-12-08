@@ -24,7 +24,7 @@ __int64 EmpRuleUpdateWorkerThread()
   __int64 *v8; // rsi
   __int64 result; // rax
 
-  v0 = KeAbPreAcquire((__int64)&EmpEvaluationQueueLock, 0LL, 0LL);
+  v0 = KeAbPreAcquire((__int64)&EmpEvaluationQueueLock, 0LL);
   v1 = _interlockedbittestandset64((volatile signed __int32 *)&EmpEvaluationQueueLock, 0LL);
   v2 = v0;
   if ( v1 )
@@ -44,7 +44,7 @@ __int64 EmpRuleUpdateWorkerThread()
     }
     KeAbPostRelease((ULONG_PTR)&EmpEvaluationQueueLock);
     v4 = i - 1;
-    v5 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL);
     v1 = _interlockedbittestandset64((volatile signed __int32 *)&EmpDatabaseLock, 0LL);
     v6 = v5;
     if ( v1 )
@@ -62,7 +62,7 @@ __int64 EmpRuleUpdateWorkerThread()
     }
     KeAbPostRelease((ULONG_PTR)&EmpDatabaseLock);
     ExFreePoolWithTag(v4, 'uqME');
-    v7 = KeAbPreAcquire((__int64)&EmpEvaluationQueueLock, 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)&EmpEvaluationQueueLock, 0LL);
     v1 = _interlockedbittestandset64((volatile signed __int32 *)&EmpEvaluationQueueLock, 0LL);
     v8 = v7;
     if ( v1 )

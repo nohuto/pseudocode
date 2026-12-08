@@ -25,7 +25,7 @@ void __fastcall MiFindLargePageMemory(_QWORD *a1, unsigned __int64 *a2)
   _QWORD *v3; // rdi
   unsigned __int64 v4; // r15
   int v5; // eax
-  unsigned int v6; // r12d
+  int v6; // r12d
   char *PageChains; // rax
   char *v8; // r13
   _QWORD *Pool; // rsi
@@ -40,14 +40,14 @@ void __fastcall MiFindLargePageMemory(_QWORD *a1, unsigned __int64 *a2)
   unsigned __int64 v18; // rcx
   _QWORD *v19; // rdx
   _QWORD *v20; // rax
-  unsigned __int64 v21; // rbx
+  __int64 v21; // rbx
   int v22; // [rsp+70h] [rbp-29h]
   int v23; // [rsp+74h] [rbp-25h]
   unsigned __int64 v24; // [rsp+78h] [rbp-21h] BYREF
-  unsigned __int64 v25; // [rsp+80h] [rbp-19h] BYREF
-  unsigned __int64 v26; // [rsp+88h] [rbp-11h] BYREF
-  unsigned __int64 v27; // [rsp+90h] [rbp-9h] BYREF
-  unsigned __int64 v28; // [rsp+98h] [rbp-1h] BYREF
+  __int64 v25; // [rsp+80h] [rbp-19h] BYREF
+  __int64 v26; // [rsp+88h] [rbp-11h] BYREF
+  __int64 v27; // [rsp+90h] [rbp-9h] BYREF
+  __int64 v28; // [rsp+98h] [rbp-1h] BYREF
   _SLIST_HEADER *v29; // [rsp+A0h] [rbp+7h]
   int v32; // [rsp+110h] [rbp+77h]
   unsigned int v33; // [rsp+118h] [rbp+7Fh]
@@ -129,14 +129,7 @@ void __fastcall MiFindLargePageMemory(_QWORD *a1, unsigned __int64 *a2)
                 if ( MiPfnZeroingNeeded(v15, v32) )
                 {
                   MiInsertMdlPageNeedsZero(v8, v15, 1LL);
-                  MiUpdateCacheAttributeListsForPage(
-                    v15,
-                    v32,
-                    1,
-                    (__int64 *)&v26,
-                    (__int64 *)&v27,
-                    (__int64 *)&v25,
-                    (__int64 *)&v28);
+                  MiUpdateCacheAttributeListsForPage(v15, v32, 1, &v26, &v27, &v25, &v28);
                   v22 = 1;
                 }
                 v15 += 48LL;
@@ -208,16 +201,16 @@ LABEL_30:
           v21 = v26;
           if ( v26 )
           {
-            MiChangePageAttributeBatch(v26, 1LL, 0xFFFFFFFFFFFFFFFFuLL);
+            MiChangePageAttributeBatch(v26, 1, -1LL);
           }
           MiZeroInParallel((__int64)v8);
           if ( v21 )
           {
-            MiChangePageAttributeBatch(v21, 3LL, ZeroPte);
+            MiChangePageAttributeBatch(v21, 3, ZeroPte);
           }
           if ( v27 )
           {
-            MiChangePageAttributeBatch(v27, 3LL, ZeroPte);
+            MiChangePageAttributeBatch(v27, 3, ZeroPte);
           }
           if ( v28 )
           {

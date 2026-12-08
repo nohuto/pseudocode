@@ -42,21 +42,20 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   __int64 v20; // rax
   __int64 v21; // rax
   char v22; // r15
-  __int64 v23; // r8
-  __int64 v25; // [rsp+48h] [rbp-90h] BYREF
-  __int128 v26; // [rsp+50h] [rbp-88h] BYREF
-  __int64 v27; // [rsp+60h] [rbp-78h]
-  int v28; // [rsp+68h] [rbp-70h] BYREF
-  int v29; // [rsp+6Ch] [rbp-6Ch]
-  __int64 v30; // [rsp+70h] [rbp-68h]
-  __int64 v31; // [rsp+78h] [rbp-60h]
-  _OWORD v32[5]; // [rsp+80h] [rbp-58h] BYREF
-  char v33; // [rsp+E8h] [rbp+10h]
-  char v34; // [rsp+F0h] [rbp+18h]
-  unsigned __int16 v35; // [rsp+F8h] [rbp+20h]
+  __int64 v24; // [rsp+48h] [rbp-90h] BYREF
+  __int128 v25; // [rsp+50h] [rbp-88h] BYREF
+  __int64 v26; // [rsp+60h] [rbp-78h]
+  int v27; // [rsp+68h] [rbp-70h] BYREF
+  int v28; // [rsp+6Ch] [rbp-6Ch]
+  __int64 v29; // [rsp+70h] [rbp-68h]
+  __int64 v30; // [rsp+78h] [rbp-60h]
+  _OWORD v31[5]; // [rsp+80h] [rbp-58h] BYREF
+  char v32; // [rsp+E8h] [rbp+10h]
+  char v33; // [rsp+F0h] [rbp+18h]
+  unsigned __int16 v34; // [rsp+F8h] [rbp+20h]
 
-  v25 = 0LL;
-  *(_QWORD *)&v26 = 0LL;
+  v24 = 0LL;
+  *(_QWORD *)&v25 = 0LL;
   *(_QWORD *)(a1 + 16) = a1 + 8;
   *(_QWORD *)(a1 + 8) = a1 + 8;
   *(_QWORD *)(a1 + 784) = a1 + 776;
@@ -74,7 +73,7 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   *(_QWORD *)(a1 + 184) = *(_QWORD *)(a2 + 48);
   *(_QWORD *)(a1 + 544) = *(_QWORD *)(a2 + 48);
   v5 = (int *)(a1 + 116);
-  v27 = a1 + 116;
+  v26 = a1 + 116;
   v6 = *(_DWORD *)(a1 + 116) & 0xFFFFBFFF;
   if ( (*(_BYTE *)(a2 + 60) & 2) == 0 )
   {
@@ -113,7 +112,7 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   {
     __fastfail(3u);
   }
-  v34 = 0;
+  v33 = 0;
   v10 = 5;
   *(_QWORD *)(a1 + 464) = v9;
   *(_QWORD *)(a1 + 472) = v8;
@@ -130,15 +129,15 @@ __int64 __fastcall KeInitThread(__int64 a1, __int64 a2)
   {
     IdealNodeNumberProcess = KeGetIdealNodeNumberProcess(*(_QWORD *)(a2 + 48));
   }
-  v35 = IdealNodeNumberProcess;
+  v34 = IdealNodeNumberProcess;
   v12 = 0LL;
   if ( (*(_DWORD *)(a2 + 60) & 2) == 0 )
   {
     v12 = a1;
   }
-  *((_QWORD *)&v26 + 1) = v12;
+  *((_QWORD *)&v25 + 1) = v12;
   v13 = 0;
-  v33 = 0;
+  v32 = 0;
   v14 = *(_QWORD *)a2;
   if ( *(_QWORD *)a2 )
   {
@@ -169,19 +168,19 @@ LABEL_16:
           v10 = 0;
           v18 = 0LL;
         }
-        XStateStack = KiCreateKernelShadowStack(v12, v10, 0, v35, &v26, (__int64)&v25);
+        XStateStack = KiCreateKernelShadowStack(v12, v10, 0, v34, &v25, (__int64)&v24);
         if ( XStateStack < 0 )
         {
 LABEL_29:
-          v13 = v33;
+          v13 = v32;
           goto LABEL_30;
         }
-        v34 = 1;
-        v20 = v25;
-        *(_QWORD *)(a1 + 1032) = v25;
+        v33 = 1;
+        v20 = v24;
+        *(_QWORD *)(a1 + 1032) = v24;
         *(_QWORD *)(a1 + 1040) = v20 + 8;
-        v21 = v26;
-        *(_QWORD *)(a1 + 1048) = v26;
+        v21 = v25;
+        *(_QWORD *)(a1 + 1048) = v25;
         *(_QWORD *)(a1 + 1056) = v18 | (*(_QWORD *)(a1 + 1056) ^ (*(_QWORD *)(a1 + 1056) ^ (v21 - 12288)) & 0xFFFFFFFFFFFFF000uLL) & 0xFFFFFFFFFFFFFFF8uLL;
       }
     }
@@ -201,11 +200,11 @@ LABEL_29:
         v22 = 1;
       }
     }
-    if ( !v22 || (XStateStack = KiAllocateXStateStack(a1, v35), XStateStack >= 0) )
+    if ( !v22 || (XStateStack = KiAllocateXStateStack(a1, v34), XStateStack >= 0) )
     {
       if ( (*(_DWORD *)(a2 + 60) & 4) == 0 )
       {
-        KiInitializeContextThread(a1, a2, v23);
+        KiInitializeContextThread(a1, a2);
       }
       *(_DWORD *)(a1 + 1100) = (*v5 & 0x400) == 0 ? 0xAAAAAAAA : 0;
       KeInitializeApc(a1 + 1824, a1, 0, (__int64)xHalTimerWatchdogStop, 0LL, (__int64)KiUpdateTebApc, 0, a1);
@@ -213,17 +212,17 @@ LABEL_29:
     }
     goto LABEL_29;
   }
-  memset(v32, 0, 24);
-  v28 = 8;
-  v29 = 5;
-  v30 = IdealNodeNumberProcess;
-  v31 = v12;
-  XStateStack = MmCreateKernelStack((__int64)&v28);
+  memset(v31, 0, 24);
+  v27 = 8;
+  v28 = 5;
+  v29 = IdealNodeNumberProcess;
+  v30 = v12;
+  XStateStack = MmCreateKernelStack((__int64)&v27);
   if ( XStateStack >= 0 )
   {
-    v14 = *(_QWORD *)&v32[0];
-    v33 = 1;
-    v12 = *((_QWORD *)&v26 + 1);
+    v14 = *(_QWORD *)&v31[0];
+    v32 = 1;
+    v12 = *((_QWORD *)&v25 + 1);
     goto LABEL_16;
   }
 LABEL_30:
@@ -231,20 +230,20 @@ LABEL_30:
   {
     if ( v13 )
     {
-      v30 = 0LL;
-      *(_OWORD *)((char *)v32 + 8) = 0LL;
-      v28 = 2;
-      v29 = 5;
-      *(_QWORD *)&v32[0] = *(_QWORD *)(a1 + 56);
-      v31 = a1;
-      MmDeleteKernelStack((__int64)&v28);
+      v29 = 0LL;
+      *(_OWORD *)((char *)v31 + 8) = 0LL;
+      v27 = 2;
+      v28 = 5;
+      *(_QWORD *)&v31[0] = *(_QWORD *)(a1 + 56);
+      v30 = a1;
+      MmDeleteKernelStack((__int64)&v27);
       *(_QWORD *)(a1 + 40) = 0LL;
     }
     if ( (*v5 & 0x800000) != 0 )
     {
       KiDeleteXStateStack(a1);
     }
-    if ( v34 )
+    if ( v33 )
     {
       KiDeleteKernelShadowStack(a1, *(_QWORD *)(a1 + 1048), v10, 0, *(_QWORD *)(a1 + 1032));
       *(_QWORD *)(a1 + 1032) = 0LL;

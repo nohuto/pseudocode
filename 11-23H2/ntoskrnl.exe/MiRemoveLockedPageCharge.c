@@ -26,13 +26,13 @@ __int64 __fastcall MiRemoveLockedPageCharge(__int64 a1)
   __int16 v1; // ax
   bool v3; // zf
   __int16 v4; // ax
-  __int64 SchedulerAssist; // r9
+  __int64 v5; // r9
   __int64 v6; // r11
   unsigned int v7; // edi
   __int64 v8; // rcx
   int v9; // r8d
   unsigned __int64 v10; // rbx
-  unsigned __int64 CachedCommit; // r8
+  unsigned __int64 v11; // r8
   char v12; // al
   __int64 v13; // rsi
   __int64 v14; // r9
@@ -41,17 +41,16 @@ __int64 __fastcall MiRemoveLockedPageCharge(__int64 a1)
   signed __int32 v17; // eax
   unsigned __int64 v19; // rbp
   struct _KPRCB *v20; // rdx
-  unsigned __int64 v21; // rcx
-  unsigned __int64 v22; // rcx
-  unsigned __int64 v23; // rdx
+  __int64 CachedCommit; // r8
+  __int64 v22; // rcx
+  unsigned __int64 v23; // rcx
   unsigned __int64 v24; // rdx
-  __int64 v25; // rdx
-  __int64 v26; // r8
-  __int64 v27; // r9
+  unsigned __int64 v25; // rdx
   unsigned __int64 OldIrql; // r14
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
-  int v31; // eax
+  _DWORD *SchedulerAssist; // r9
+  int v30; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
   v1 = *(_WORD *)(a1 + 32);
@@ -64,8 +63,8 @@ __int64 __fastcall MiRemoveLockedPageCharge(__int64 a1)
   *(_WORD *)(a1 + 32) = v4;
   if ( !v3 || !_bittest64((const signed __int64 *)(a1 + 40), 0x35u) )
   {
-    SchedulerAssist = *(_QWORD *)(a1 + 40);
-    if ( (SchedulerAssist & 0x10000000000LL) == 0 && (SchedulerAssist & 0x20000000000000LL) == 0 )
+    v5 = *(_QWORD *)(a1 + 40);
+    if ( (v5 & 0x10000000000LL) == 0 && (v5 & 0x20000000000000LL) == 0 )
     {
       v6 = *(_QWORD *)(a1 + 24);
       v7 = 0;
@@ -86,8 +85,8 @@ __int64 __fastcall MiRemoveLockedPageCharge(__int64 a1)
         if ( v9 )
         {
 LABEL_10:
-          CachedCommit = *(_QWORD *)(a1 + 8) | 0x8000000000000000uLL;
-          if ( CachedCommit > 0xFFFFF6BFFFFFFF78uLL || CachedCommit < 0xFFFFF68000000000uLL )
+          v11 = *(_QWORD *)(a1 + 8) | 0x8000000000000000uLL;
+          if ( v11 > 0xFFFFF6BFFFFFFF78uLL || v11 < 0xFFFFF68000000000uLL )
           {
             v12 = *(_BYTE *)(a1 + 35);
             if ( (v12 & 0x20) != 0 )
@@ -96,11 +95,9 @@ LABEL_10:
               return v7;
             }
           }
-          v13 = *(_QWORD *)(qword_140C67488 + 8 * (((unsigned __int64)SchedulerAssist >> 43) & 0x3FF));
-          if ( SchedulerAssist < 0 && (*(_DWORD *)(a1 + 16) & 0x400LL) != 0
-            || CachedCommit <= 0xFFFFF6BFFFFFFF78uLL
-            && CachedCommit >= 0xFFFFF68000000000uLL
-            && (*(_BYTE *)(a1 + 35) & 0x20) != 0
+          v13 = *(_QWORD *)(qword_140C67488 + 8 * (((unsigned __int64)v5 >> 43) & 0x3FF));
+          if ( v5 < 0 && (*(_DWORD *)(a1 + 16) & 0x400LL) != 0
+            || v11 <= 0xFFFFF6BFFFFFFF78uLL && v11 >= 0xFFFFF68000000000uLL && (*(_BYTE *)(a1 + 35) & 0x20) != 0
             || v7 && (v6 & 0x4000000000000000LL) != 0 )
           {
             v19 = 1LL;
@@ -111,7 +108,7 @@ LABEL_10:
             }
             KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v13 + 16424), &LockHandle);
             v19 = MiRestockOverCommit(v13, 1uLL);
-            KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v25, v26, v27);
+            KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
             OldIrql = LockHandle.OldIrql;
             if ( (_DWORD)KiIrqlFlags )
             {
@@ -122,11 +119,10 @@ LABEL_10:
                 && CurrentIrql >= 2u )
               {
                 CurrentPrcb = KeGetCurrentPrcb();
-                SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
-                v31 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-                v3 = (v31 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-                CachedCommit = (unsigned int)v31 & *(_DWORD *)(SchedulerAssist + 20);
-                *(_DWORD *)(SchedulerAssist + 20) = CachedCommit;
+                SchedulerAssist = CurrentPrcb->SchedulerAssist;
+                v30 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+                v3 = (v30 & SchedulerAssist[5]) == 0;
+                SchedulerAssist[5] &= v30;
                 if ( v3 )
                 {
                   KiRemoveSystemWorkPriorityKick(CurrentPrcb);
@@ -146,16 +142,16 @@ LABEL_72:
                 {
                   while ( 1 )
                   {
-                    v21 = _InterlockedCompareExchange(
+                    v22 = _InterlockedCompareExchange(
                             (volatile signed __int32 *)&v20->CachedCommit,
                             CachedCommit + v19,
                             CachedCommit);
-                    if ( v21 == CachedCommit )
+                    if ( v22 == CachedCommit )
                     {
                       break;
                     }
-                    CachedCommit = v21;
-                    if ( v21 + v19 > 0x100 )
+                    CachedCommit = v22;
+                    if ( v22 + v19 > 0x100 )
                     {
                       goto LABEL_35;
                     }
@@ -203,11 +199,11 @@ LABEL_49:
                 }
               }
 LABEL_35:
-              v22 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v13 + 17576), -(__int64)v19);
-              v23 = *(_QWORD *)(v13 + 16416);
-              if ( v22 >= v23 && v22 - v19 < v23 || (v24 = *(_QWORD *)(v13 + 16408), v22 >= v24) && v22 - v19 < v24 )
+              v23 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v13 + 17576), -(__int64)v19);
+              v24 = *(_QWORD *)(v13 + 16416);
+              if ( v23 >= v24 && v23 - v19 < v24 || (v25 = *(_QWORD *)(v13 + 16408), v23 >= v25) && v23 - v19 < v25 )
               {
-                MiSyncCommitSignals(v13, 0LL, CachedCommit, SchedulerAssist);
+                MiSyncCommitSignals(v13, 0);
               }
             }
           }

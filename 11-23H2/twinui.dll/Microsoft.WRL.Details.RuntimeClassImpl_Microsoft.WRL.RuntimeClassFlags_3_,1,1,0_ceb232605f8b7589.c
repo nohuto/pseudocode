@@ -31,7 +31,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a1)
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v4, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *a3 = v5;
@@ -48,8 +48,7 @@ LABEL_6:
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,ILightDismissNotification,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IActiveZBandNotificationForMonitor,IImmersiveMonitorNotification,INotesManagerCallback,Windows::System::Private::IPendingLaunch,IPenMenuSystemTrayManagerCallback>::CanCastTo(
                 v7 + 8,
-                v8,
-                (__int64)a3);
+                v8);
   if ( CanCastTo >= 0 )
   {
     goto LABEL_6;

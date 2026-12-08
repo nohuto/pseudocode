@@ -16,10 +16,7 @@ __int64 __fastcall CSceneNodeGeneratedT<CSceneNode,CSceneObject>::SetTransform(
 {
   unsigned __int32 v2; // edi
   signed __int32 v5; // eax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  bool v9; // zf
+  bool v6; // zf
 
   v2 = 0;
   if ( a2 != this[9] )
@@ -33,11 +30,11 @@ __int64 __fastcall CSceneNodeGeneratedT<CSceneNode,CSceneObject>::SetTransform(
     else
     {
       CResource::UnRegisterNotifierInternal((CResource *)this, this[9]);
-      v9 = this[18] == 0LL;
+      v6 = this[18] == 0LL;
       this[9] = a2;
-      if ( !v9 )
+      if ( !v6 )
       {
-        CSceneNode::ApplyTransformToSpectreResources((CSceneNode *)this, v6, v7, v8);
+        CSceneNode::ApplyTransformToSpectreResources((CSceneNode *)this);
         CResource::OnPropertyChanged((CResource *)this);
       }
     }

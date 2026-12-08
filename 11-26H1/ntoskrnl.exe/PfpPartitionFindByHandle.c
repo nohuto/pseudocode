@@ -33,7 +33,7 @@ __int64 __fastcall PfpPartitionFindByHandle(__int64 *a1, __int64 *a2, ULONG_PTR 
   {
     tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_140E07388, (unsigned __int8 *)&byte_14004AC6F, 0LL, 0LL, 2u, v16);
   }
-  v8 = PsReferencePartitionByHandle(a3, 1u, a4, 'tPfP', &v14);
+  v8 = PsReferencePartitionByHandle(a3, 1, a4, 'tPfP', &v14);
   v9 = v14;
   v10 = v8;
   if ( v8 >= 0 )

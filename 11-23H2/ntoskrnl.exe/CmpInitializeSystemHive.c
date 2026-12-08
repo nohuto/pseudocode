@@ -14,7 +14,7 @@
 __int64 __fastcall CmpInitializeSystemHive(__int64 a1, __int64 a2, __int64 a3)
 {
   _OWORD *Pool2; // rdi
-  __int64 v6; // r8
+  unsigned int v6; // r8d
   int v7; // eax
   int v8; // ecx
   int v9; // ebx
@@ -27,10 +27,10 @@ __int64 __fastcall CmpInitializeSystemHive(__int64 a1, __int64 a2, __int64 a3)
   Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x1B0uLL, '39MC');
   if ( Pool2 )
   {
-    v6 = 18LL;
+    v6 = 18;
     if ( CmBugcheckRecoveryEnabled )
     {
-      v6 = 33554450LL;
+      v6 = 33554450;
     }
     v7 = CmpCreateHive(
            &BugCheckParameter3,

@@ -50,7 +50,7 @@ LABEL_10:
     else
     {
       LOBYTE(v4) = 1;
-      tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v4, 2147944029LL);
+      tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v4);
       v8 = *(_QWORD *)(a1 + 136);
       if ( v8 < 0x19 )
       {
@@ -75,7 +75,7 @@ LABEL_12:
       {
         LOBYTE(v10) = 4;
 LABEL_18:
-        result = tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v10, 2147944029LL);
+        result = tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v10);
         goto LABEL_19;
       }
     }

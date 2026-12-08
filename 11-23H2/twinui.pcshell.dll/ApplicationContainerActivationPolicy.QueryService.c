@@ -65,7 +65,7 @@ __int64 __fastcall ApplicationContainerActivationPolicy::QueryService(
         }
       }
     }
-    if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046, (char *)this - 40) )
+    if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       *a4 = v14;
       (*(void (__fastcall **)(void *))(*(_QWORD *)v14 + 8LL))(v14);
@@ -95,8 +95,7 @@ LABEL_23:
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ICreatingProcess,ICreatedProcess,Microsoft::WRL::FtmBase>::CanCastTo(
                       (__int64)v15 + 8,
-                      a3,
-                      (__int64)a4);
+                      a3);
         if ( CanCastTo < 0 )
         {
           goto LABEL_23;

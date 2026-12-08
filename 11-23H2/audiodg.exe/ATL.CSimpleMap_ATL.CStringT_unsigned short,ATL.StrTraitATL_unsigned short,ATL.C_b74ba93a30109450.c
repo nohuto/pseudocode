@@ -18,9 +18,7 @@ void __fastcall ATL::CSimpleMap<ATL::CStringT<unsigned short,ATL::StrTraitATL<un
   {
     for ( i = 0; i < *v1; ++i )
     {
-      ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::`scalar deleting destructor'(
-        (_QWORD *)(*(_QWORD *)a1 + 8LL * i),
-        i);
+      ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::`scalar deleting destructor'((_QWORD *)(*(_QWORD *)a1 + 8LL * i));
     }
     free(*(void **)a1);
     *(_QWORD *)a1 = 0LL;

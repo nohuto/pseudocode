@@ -30,36 +30,35 @@ NTSTATUS __fastcall RcFrameConsolidation(
         int a18,
         unsigned __int64 a19)
 {
-  __int64 v20; // r9
-  __int64 v22; // rax
-  __int64 v23; // rdx
+  __int64 v21; // rax
+  __int64 v22; // rdx
   _UNKNOWN *retaddr; // [rsp+0h] [rbp+0h] BYREF
-  void *v38; // [rsp+F8h] [rbp+F8h]
+  void *v37; // [rsp+F8h] [rbp+F8h]
 
-  v38 = (void *)guard_dispatch_icall_no_overrides(a1);
+  v37 = (void *)guard_dispatch_icall_no_overrides(a1);
   if ( (a6 & 0xFFFFFF3F) == 0x10000F )
   {
-    KeCheckStackAndTargetAddress((unsigned __int64)v38, a19);
+    KeCheckStackAndTargetAddress((unsigned __int64)v37, a19);
     if ( (KiKernelCetEnabled & 1) != 0 )
     {
       __asm { rdsspq  rdx }
-      KeKernelShadowStackRestoreContext((__int64)&retaddr, _RDX, 0LL, v20);
+      KeKernelShadowStackRestoreContext((__int64)&retaddr, _RDX, 0LL);
     }
     if ( (a6 & 0x100040) == 0x100040 )
     {
-      v22 = *(_QWORD *)RtlpXcfgEnabledVolatileFeatures & 0x80000LL;
-      if ( v22 )
+      v21 = *(_QWORD *)RtlpXcfgEnabledVolatileFeatures & 0x80000LL;
+      if ( v21 )
       {
-        v23 = SLODWORD(STACK[0x4E0]);
-        if ( (*(unsigned __int64 *)((char *)&STACK[0x4D8] + v23) & v22) != 0 )
+        v22 = SLODWORD(STACK[0x4E0]);
+        if ( (*(unsigned __int64 *)((char *)&STACK[0x4D8] + v22) & v21) != 0 )
         {
-          _RBX = (char *)&STACK[0x2D0] + v23;
+          _RBX = (char *)&STACK[0x2D0] + v22;
           __asm { xrstors byte ptr [rbx] }
         }
       }
     }
     _mm_setcsr(HIDWORD(a6));
-    retaddr = v38;
+    retaddr = v37;
     _disable();
     __asm { iretq }
   }

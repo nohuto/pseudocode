@@ -59,7 +59,7 @@ void __fastcall VfCheckImageCompliance(__int64 a1)
               VfReportIssueWithOptions(0xC4u, 0x2003uLL, a1 + 88, v5, (ULONG_PTR)Str1, Response);
               if ( (MmVerifierData & 0x1000) != 0 )
               {
-                ViTargetIncrementCounter(*(_QWORD *)(a1 + 56), 292LL);
+                ViTargetIncrementCounter(*(_QWORD *)(a1 + 56), 0x124u);
               }
               _InterlockedIncrement(&dword_140C139C4);
             }
@@ -83,7 +83,7 @@ void __fastcall VfCheckImageCompliance(__int64 a1)
               VfReportIssueWithOptions(0xC4u, 0x2005uLL, a1 + 88, (ULONG_PTR)v6, (ULONG_PTR)Str1, byte_140C0DD9C);
               if ( (MmVerifierData & 0x1000) != 0 )
               {
-                ViTargetIncrementCounter(*(_QWORD *)(a1 + 56), 300LL);
+                ViTargetIncrementCounter(*(_QWORD *)(a1 + 56), 0x12Cu);
               }
               _InterlockedIncrement(&dword_140C139CC);
             }
@@ -106,7 +106,7 @@ void __fastcall VfCheckImageCompliance(__int64 a1)
               VfReportIssueWithOptions(0xC4u, 0x2004uLL, a1 + 88, v5, (ULONG_PTR)Str1, byte_140C0DDA0);
               if ( (MmVerifierData & 0x1000) != 0 )
               {
-                ViTargetIncrementCounter(*(_QWORD *)(a1 + 56), 296LL);
+                ViTargetIncrementCounter(*(_QWORD *)(a1 + 56), 0x128u);
               }
               _InterlockedIncrement(&dword_140C139C8);
             }

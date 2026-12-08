@@ -9,9 +9,8 @@
  *     IPSecGetRefedProviderContext
  */
 
-void __fastcall IPSecDeRefNlInterface(__int64 a1, __int64 a2)
+void __fastcall IPSecDeRefNlInterface(__int64 a1, int a2)
 {
-  int v2; // edi
   __int64 *RefedProviderContext; // rax
   __int64 v4; // r9
   __int64 v5; // rbx
@@ -22,7 +21,6 @@ void __fastcall IPSecDeRefNlInterface(__int64 a1, __int64 a2)
 
   v9 = 0LL;
   v7 = 0LL;
-  v2 = a2;
   RefedProviderContext = (__int64 *)IPSecGetRefedProviderContext(a1, a2);
   v5 = (__int64)RefedProviderContext;
   if ( RefedProviderContext )
@@ -30,6 +28,6 @@ void __fastcall IPSecDeRefNlInterface(__int64 a1, __int64 a2)
     v6 = *RefedProviderContext;
     v8 = v4;
     (*(void (__fastcall **)(__int64 *))(RefedProviderContext[1] + 208))(&v6);
-    IPSecDeRefProviderContext(v5, v2);
+    IPSecDeRefProviderContext(v5, a2);
   }
 }

@@ -20,35 +20,34 @@ void __fastcall FavoritesTelemetry::Shell_Favorites_RibbonVerb_(
   int v5; // ebp
   __int64 v8; // rcx
   const struct _tlgProvider_t *v9; // rax
-  __int64 v10; // r8
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  int v14; // [rsp+40h] [rbp-238h] BYREF
-  int v15; // [rsp+44h] [rbp-234h] BYREF
-  __int64 v16; // [rsp+48h] [rbp-230h] BYREF
-  char v17[528]; // [rsp+50h] [rbp-228h] BYREF
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // r9
+  int v13; // [rsp+40h] [rbp-238h] BYREF
+  int v14; // [rsp+44h] [rbp-234h] BYREF
+  __int64 v15; // [rsp+48h] [rbp-230h] BYREF
+  char v16[528]; // [rsp+50h] [rbp-228h] BYREF
 
   v5 = a3;
   if ( FavoritesTelemetry::IsEnabled((__int64)this) )
   {
-    FileExplorerTelemetryDesktop::GetHashFromShellItem(this, punk, v17);
+    FileExplorerTelemetryDesktop::GetHashFromShellItem(this, punk, v16);
     v9 = FileExplorerLogging::Provider(v8);
     if ( *(_DWORD *)v9 > 5u )
     {
-      if ( tlgKeywordOn((__int64)v9, 0x200000000000LL, v10, v9) )
+      if ( tlgKeywordOn((__int64)v9, 0x200000000000LL) )
       {
-        v14 = a4;
-        v16 = (__int64)v17;
-        v15 = v5;
+        v13 = a4;
+        v15 = (__int64)v16;
+        v14 = v5;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-          v11,
+          v10,
           byte_1806DA1DE,
+          v11,
           v12,
-          v13,
-          (const WCHAR **)&v16,
-          (__int64)&v15,
-          (__int64)&v14);
+          (const WCHAR **)&v15,
+          (__int64)&v14,
+          (__int64)&v13);
       }
     }
   }

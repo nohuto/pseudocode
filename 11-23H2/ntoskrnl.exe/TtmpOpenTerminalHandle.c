@@ -7,7 +7,7 @@
  *     TtmiLogTerminalHandleOpened
  */
 
-__int64 __fastcall TtmpOpenTerminalHandle(unsigned int a1, char a2, struct _KPROCESS *a3, __int64 a4)
+__int64 __fastcall TtmpOpenTerminalHandle(__int64 a1, char a2, struct _KPROCESS *a3, __int64 a4)
 {
   HANDLE ProcessId; // r8
 
@@ -20,6 +20,6 @@ __int64 __fastcall TtmpOpenTerminalHandle(unsigned int a1, char a2, struct _KPRO
   {
     ProcessId = PsGetProcessId(a3);
   }
-  TtmiLogTerminalHandleOpened(**(_DWORD **)(a4 + 16), *(unsigned int *)(a4 + 28), (__int64)ProcessId, a1);
+  TtmiLogTerminalHandleOpened(**(_DWORD **)(a4 + 16), *(unsigned int *)(a4 + 28), (__int64)ProcessId);
   return 0LL;
 }

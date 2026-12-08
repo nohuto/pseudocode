@@ -260,7 +260,7 @@ __int64 __fastcall KiSatisfyThreadWait(struct _KPRCB *a1, ULONG_PTR BugCheckPara
 LABEL_118:
       if ( v55 < *(char *)(BugCheckParameter1 + 195) )
       {
-        KiSetPriorityThread(BugCheckParameter1, &v63, (unsigned __int64 *)(unsigned int)v55);
+        KiSetPriorityThread(BugCheckParameter1, &v63, v55);
       }
     }
   }

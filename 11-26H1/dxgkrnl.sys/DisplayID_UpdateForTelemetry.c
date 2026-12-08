@@ -8,160 +8,160 @@
  *     memset
  */
 
-__int64 __fastcall DisplayID_UpdateForTelemetry(struct DisplayIDObj *a1, struct DisplayIDObj *a2)
+__int64 __fastcall DisplayID_UpdateForTelemetry(struct DisplayIDObj *a1)
 {
-  struct DisplayIDObj *v2; // r14
-  struct DisplayIDObj *v3; // rdi
-  int v4; // r12d
+  _BYTE *v2; // rdi
+  int v3; // r12d
   int IsEnabledDeviceUsageNoInline; // eax
-  int v6; // esi
-  BOOL v7; // r9d
-  int v8; // ebp
-  bool v9; // r13
-  unsigned __int8 *v10; // rbx
-  size_t v11; // r8
-  unsigned int v12; // r15d
-  int v13; // edx
+  int v5; // esi
+  BOOL v6; // r9d
+  int v7; // ebp
+  bool v8; // r13
+  unsigned __int8 *v9; // rbx
+  size_t v10; // r8
+  unsigned int v11; // r15d
+  int v12; // edx
+  char v13; // al
   char v14; // al
-  char v15; // al
-  bool v16; // zf
-  char v17; // al
-  unsigned __int8 *v19; // [rsp+70h] [rbp+8h] BYREF
+  bool v15; // zf
+  char v16; // al
+  _BYTE *v17; // rdx
+  _BYTE *v18; // rcx
+  unsigned __int8 *v20; // [rsp+70h] [rbp+8h] BYREF
 
-  v2 = a1;
   if ( !a1 )
   {
     return 3221225485LL;
   }
-  v3 = *(struct DisplayIDObj **)a1;
+  v2 = *(_BYTE **)a1;
   if ( !*(_QWORD *)a1 )
   {
     return 3221225485LL;
   }
-  v4 = 0;
+  v3 = 0;
   if ( *((int *)a1 + 5) <= 0 )
   {
     return 0LL;
   }
   while ( 1 )
   {
-    IsEnabledDeviceUsageNoInline = Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline(a1, a2);
-    v6 = *((unsigned __int8 *)v3 + 1);
-    v7 = 0;
+    IsEnabledDeviceUsageNoInline = Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline();
+    v5 = (unsigned __int8)v2[1];
+    v6 = 0;
     if ( IsEnabledDeviceUsageNoInline )
     {
-      v8 = v6 + 5;
+      v7 = v5 + 5;
     }
     else
     {
-      v8 = (unsigned __int8)(v6 + 5);
+      v7 = (unsigned __int8)(v5 + 5);
     }
-    v9 = 1;
-    v10 = (unsigned __int8 *)(((unsigned __int64)v3 + 4) & -(__int64)((_BYTE)v6 != 0));
-    if ( (unsigned __int8)v6 >= 3u )
+    v8 = 1;
+    v9 = (unsigned __int8 *)((unsigned __int64)(v2 + 4) & -(__int64)((_BYTE)v5 != 0));
+    if ( (unsigned __int8)v5 >= 3u )
     {
       do
       {
-        v11 = v10[2];
-        v12 = v11 + 3;
-        if ( v6 < (int)v11 + 3 )
+        v10 = v9[2];
+        v11 = v10 + 3;
+        if ( v5 < (int)v10 + 3 )
         {
-          v9 = v7;
+          v8 = v6;
           break;
         }
-        v13 = *v10;
-        if ( !(_BYTE)v13 )
+        v12 = *v9;
+        if ( !(_BYTE)v12 )
         {
-          v14 = *(_BYTE *)v3 >> 4;
-          if ( v14 == 2 )
+          v13 = *v2 >> 4;
+          if ( v13 == 2 )
           {
             break;
           }
-          if ( v14 == 1 && (unsigned __int8 *)(*(_QWORD *)v2 + 4LL) != v10 )
+          if ( v13 == 1 && (unsigned __int8 *)(*(_QWORD *)a1 + 4LL) != v9 )
           {
-            v9 = v8 == 127;
+            v8 = v7 == 127;
             break;
           }
         }
-        v15 = *(_BYTE *)v3 >> 4;
-        if ( v15 == 2 )
+        v14 = *v2 >> 4;
+        if ( v14 == 2 )
         {
-          if ( v13 == 32 )
+          if ( v12 == 32 )
           {
-            v19 = v10;
-            if ( DisplayID_ProductId_Parser::IsValidBlock((DisplayID_ProductId_Parser *)&v19) )
+            v20 = v9;
+            if ( DisplayID_ProductId_Parser::IsValidBlock((DisplayID_ProductId_Parser *)&v20) )
             {
               goto LABEL_33;
             }
           }
           else
           {
-            if ( v13 == 40 )
+            if ( v12 == 40 )
             {
-              v16 = 1;
+              v15 = 1;
 LABEL_26:
-              if ( v16 && (_BYTE)v11 == 22 )
+              if ( v15 && (_BYTE)v10 == 22 )
               {
-                *(_DWORD *)(v10 + 21) = v7;
+                *(_DWORD *)(v9 + 21) = v6;
               }
               goto LABEL_34;
             }
-            if ( v13 == 41 && (_BYTE)v11 == 16 )
+            if ( v12 == 41 && (_BYTE)v10 == 16 )
             {
-              *(_OWORD *)(v10 + 3) = 0LL;
+              *(_OWORD *)(v9 + 3) = 0LL;
             }
           }
         }
         else
         {
-          if ( v15 != 1 )
+          if ( v14 != 1 )
           {
             return 3221225659LL;
           }
-          if ( (_BYTE)v13 )
+          if ( (_BYTE)v12 )
           {
-            if ( (_BYTE)v13 == 10 )
+            if ( (_BYTE)v12 == 10 )
             {
-              if ( v6 >= (int)v11 + 4 && (_BYTE)v11 )
+              if ( v5 >= (int)v10 + 4 && (_BYTE)v10 )
               {
-                memset(v10 + 4, 0, v11);
-                v7 = 0;
+                memset(v9 + 4, 0, v10);
+                v6 = 0;
               }
               goto LABEL_34;
             }
-            v16 = (_BYTE)v13 == 18;
+            v15 = (_BYTE)v12 == 18;
             goto LABEL_26;
           }
-          if ( v6 >= 14 )
+          if ( v5 >= 14 )
           {
 LABEL_33:
-            *((_DWORD *)v10 + 2) = v7;
+            *((_DWORD *)v9 + 2) = v6;
           }
         }
 LABEL_34:
-        v6 -= v12;
-        v10 += v12;
+        v5 -= v11;
+        v9 += v11;
       }
-      while ( (unsigned int)v6 >= 3 );
+      while ( (unsigned int)v5 >= 3 );
     }
-    v17 = v7;
-    a2 = (struct DisplayIDObj *)((char *)v3 + (unsigned int)v8);
-    a1 = (struct DisplayIDObj *)((char *)a2 - 1);
-    *((_BYTE *)a2 - 1) = v7;
-    while ( v3 < a1 )
+    v16 = v6;
+    v17 = &v2[v7];
+    v18 = v17 - 1;
+    *(v17 - 1) = v6;
+    while ( v2 < v18 )
     {
-      v17 += *(_BYTE *)v3;
-      *(_BYTE *)a1 = v17;
-      v3 = (struct DisplayIDObj *)((char *)v3 + 1);
+      v16 += *v2;
+      *v18 = v16;
+      ++v2;
     }
-    *(_BYTE *)a1 = -v17;
-    if ( !v9 )
+    *v18 = -v16;
+    if ( !v8 )
     {
       return 3221225659LL;
     }
-    ++v4;
-    v3 = a2;
-    if ( v4 >= *((_DWORD *)v2 + 5) )
+    ++v3;
+    v2 = v17;
+    if ( v3 >= *((_DWORD *)a1 + 5) )
     {
       return 0LL;
     }

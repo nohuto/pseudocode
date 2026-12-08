@@ -14,22 +14,20 @@ BOOL NtUserSetWindowStationUser(HWINSTA WindowStationHandle, PLUID UserLogonId, 
   SIZE_T v4; // r14
   int v8; // esi
   __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rdx
-  __int64 v13; // rdx
-  __int64 v14; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   PVOID Object; // [rsp+28h] [rbp-30h] BYREF
   __int64 ULong64FromUser; // [rsp+30h] [rbp-28h] BYREF
-  _BYTE v18[24]; // [rsp+40h] [rbp-18h] BYREF
+  _BYTE v16[24]; // [rsp+40h] [rbp-18h] BYREF
 
   v4 = UserSidLength;
   v8 = 0;
   Object = 0LL;
   EnterCrit(0LL, 0LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v18, v9, v10, v11);
-  LOBYTE(v12) = 1;
-  if ( (int)ValidateHwinsta((__int64)WindowStationHandle, v12, 0LL, (__int64)&Object) >= 0 )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v16, v9);
+  LOBYTE(v10) = 1;
+  if ( (int)ValidateHwinsta((__int64)WindowStationHandle, v10, 0LL, (__int64)&Object) >= 0 )
   {
     if ( ((unsigned __int8)UserLogonId & 3) != 0 )
     {
@@ -50,7 +48,7 @@ LABEL_8:
     goto LABEL_8;
   }
 LABEL_9:
-  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v18);
-  UserSessionSwitchLeaveCrit(v14, v13);
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v16);
+  UserSessionSwitchLeaveCrit(v12, v11);
   return v8;
 }

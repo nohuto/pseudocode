@@ -66,33 +66,32 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
   int v14; // ecx
   unsigned int *v15; // r12
   unsigned int v16; // r9d
-  __int64 v17; // r8
-  int v18; // edx
-  int v20; // [rsp+30h] [rbp-40h] BYREF
-  RTL_SRWLOCK *v21; // [rsp+38h] [rbp-38h] BYREF
+  int v17; // edx
+  int v19; // [rsp+30h] [rbp-40h] BYREF
+  RTL_SRWLOCK *v20; // [rsp+38h] [rbp-38h] BYREF
   void *Block[2]; // [rsp+40h] [rbp-30h] BYREF
-  unsigned int v23; // [rsp+50h] [rbp-20h] BYREF
-  _DWORD *v24; // [rsp+58h] [rbp-18h]
-  _BYTE v25[16]; // [rsp+60h] [rbp-10h] BYREF
-  __int64 v26; // [rsp+B0h] [rbp+40h] BYREF
+  unsigned int v22; // [rsp+50h] [rbp-20h] BYREF
+  _DWORD *v23; // [rsp+58h] [rbp-18h]
+  _BYTE v24[16]; // [rsp+60h] [rbp-10h] BYREF
+  __int64 v25; // [rsp+B0h] [rbp+40h] BYREF
 
-  v26 = a3;
-  v20 = 0;
-  v23 = -2147483627;
-  v24 = 0LL;
+  v25 = a3;
+  v19 = 0;
+  v22 = -2147483627;
+  v23 = 0LL;
   XWinRT::AutoValue<XWinRT::detail::GitStorageType<SystemSettings::DataModel::ISettingItem>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>::AutoValue<XWinRT::detail::GitStorageType<SystemSettings::DataModel::ISettingItem>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>(
     (__int64)Block,
-    &v26,
-    &v20);
-  v7 = v20;
-  if ( v20 < 0 )
+    &v25,
+    &v19);
+  v7 = v19;
+  if ( v19 < 0 )
   {
     v10 = (volatile signed __int32 *)Block[0];
     goto LABEL_30;
   }
-  XWinRT::SerializingLockPolicy::Write(&v21, (RTL_SRWLOCK *)(a1 + 128), &v20);
-  v7 = v20;
-  if ( v20 < 0 )
+  XWinRT::SerializingLockPolicy::Write(&v20, (RTL_SRWLOCK *)(a1 + 128), &v19);
+  v7 = v19;
+  if ( v19 < 0 )
   {
     goto LABEL_8;
   }
@@ -115,11 +114,11 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
       goto LABEL_8;
     }
     v13 = XWinRT::detail::ReentrancyGuard<1>::ReentrancyGuard<1>(
-            (__int64)v25,
+            (__int64)v24,
             *(_DWORD *)(a1 + 176),
             (_DWORD *)(a1 + 180));
-    XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v23, v13);
-    v7 = XWinRT::detail::ReentrancyGuard<1>::hr(&v23);
+    XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v22, v13);
+    v7 = XWinRT::detail::ReentrancyGuard<1>::hr(&v22);
     v14 = v7;
     v15 = v12;
     if ( v7 >= 0 )
@@ -127,16 +126,14 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
       v16 = *(_DWORD *)(a1 + 100);
       if ( *v9 + 1 > v16 )
       {
-        v17 = v16 >> 1;
-        v18 = 1;
-        if ( v16 + 1 <= (unsigned int)v17 + v16 )
+        v17 = 1;
+        if ( v16 + 1 <= (v16 >> 1) + v16 )
         {
-          v18 = v16 >> 1;
+          v17 = v16 >> 1;
         }
         v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::ResizeStorage(
                a1,
-               v16 + v18,
-               v17);
+               v16 + v17);
         v14 = v7;
         v15 = (unsigned int *)(a1 + 96);
       }
@@ -173,10 +170,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSett
 LABEL_8:
   v10 = (volatile signed __int32 *)Block[0];
 LABEL_9:
-  if ( v21 )
+  if ( v20 )
   {
-    v11 = v21 + 1;
-    if ( LODWORD(v21->Ptr) == 1 )
+    v11 = v20 + 1;
+    if ( LODWORD(v20->Ptr) == 1 )
     {
       LODWORD(v11->Ptr) += 0x10000000;
     }
@@ -188,7 +185,7 @@ LABEL_9:
   if ( v7 >= 0 )
   {
     v7 = Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>::RaiseEvent(
-           (__int64)&v23,
+           (__int64)&v22,
            a1 + 152,
            (a1 + 16) & -(__int64)(a1 != 0),
            1,
@@ -203,9 +200,9 @@ LABEL_30:
   {
     (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v10 + 16LL))(v10);
   }
-  if ( v24 )
+  if ( v23 )
   {
-    *v24 = 0;
+    *v23 = 0;
   }
   return (unsigned int)v7;
 }

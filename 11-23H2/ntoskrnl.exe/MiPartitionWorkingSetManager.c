@@ -9,7 +9,7 @@
  *     MiWorkingSetManager
  */
 
-NTSTATUS __fastcall MiPartitionWorkingSetManager(unsigned __int64 a1)
+NTSTATUS __fastcall MiPartitionWorkingSetManager(__int64 a1)
 {
   NTSTATUS result; // eax
   int v3; // eax

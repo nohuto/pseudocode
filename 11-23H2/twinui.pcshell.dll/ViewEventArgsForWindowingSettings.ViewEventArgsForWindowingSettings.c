@@ -19,29 +19,27 @@
 // Hidden C++ exception states: #wind=7
 __int64 __fastcall ViewEventArgsForWindowingSettings::ViewEventArgsForWindowingSettings(__int64 a1, _QWORD *a2, int a3)
 {
-  struct Microsoft::WRL::Details::ModuleBase *v6; // rcx
-  __int64 v7; // r14
-  _QWORD *v8; // rbx
-  __int64 *v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // rcx
+  __int64 v6; // r14
+  _QWORD *v7; // rbx
+  __int64 *v8; // rax
+  __int64 v9; // rdx
+  __int64 v10; // rcx
   _QWORD *i; // rbx
-  int v13; // eax
-  __int64 v14; // rcx
+  int v12; // eax
+  __int64 v13; // rcx
   _QWORD *j; // rax
-  int v17; // [rsp+20h] [rbp-18h]
+  int v16; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  char v19; // [rsp+40h] [rbp+8h]
-  __int64 v20; // [rsp+58h] [rbp+20h] BYREF
+  char v18; // [rsp+40h] [rbp+8h]
+  __int64 v19; // [rsp+58h] [rbp+20h] BYREF
 
-  v19 = a1;
+  v18 = a1;
   ViewEventArgsBase::ViewEventArgsBase((ViewEventArgsBase *)a1);
   *(_QWORD *)(a1 + 88) = 1LL;
   *(_QWORD *)a1 = &Microsoft::WRL::RuntimeClass<ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs>::`vftable'{for `Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs'};
   *(_QWORD *)(a1 + 8) = &Microsoft::WRL::RuntimeClass<ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
   *(_QWORD *)(a1 + 64) = &Microsoft::WRL::RuntimeClass<ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs>::`vftable'{for `IWeakReferenceSource'};
   *(_QWORD *)(a1 + 72) = &Microsoft::WRL::RuntimeClass<ViewEventArgsBase,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs>'};
-  v6 = Microsoft::WRL::Details::ModuleBase::module_;
   if ( Microsoft::WRL::Details::ModuleBase::module_ )
   {
     (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
@@ -53,11 +51,11 @@ __int64 __fastcall ViewEventArgsForWindowingSettings::ViewEventArgsForWindowingS
   *(_QWORD *)(a1 + 72) = &ViewEventArgsForWindowingSettings::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettingsArgs>'};
   *(_BYTE *)(a1 + 96) = 0;
   *(_DWORD *)(a1 + 100) = 0;
-  v7 = a1 + 104;
-  v20 = a1 + 104;
+  v6 = a1 + 104;
+  v19 = a1 + 104;
   *(_QWORD *)(a1 + 104) = 0LL;
   *(_QWORD *)(a1 + 112) = 0LL;
-  *(_QWORD *)(a1 + 104) = std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>::_Buyheadnode<std::allocator<std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>>>((__int64)v6);
+  *(_QWORD *)(a1 + 104) = std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>::_Buyheadnode<std::allocator<std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>>>();
   *(_QWORD *)(a1 + 120) = 0LL;
   *(_QWORD *)(a1 + 128) = 0LL;
   *(_DWORD *)(a1 + 48) = 38;
@@ -65,47 +63,47 @@ __int64 __fastcall ViewEventArgsForWindowingSettings::ViewEventArgsForWindowingS
   *(_DWORD *)(a1 + 100) = a3;
   if ( (_QWORD *)(a1 + 104) != a2 )
   {
-    v8 = *(_QWORD **)v7;
+    v7 = *(_QWORD **)v6;
     std::_Tree_val<std::_Tree_simple_types<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>>>::_Erase_tree_and_orphan<std::allocator<std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>>>(
       a1 + 104,
       a1 + 104,
-      *(_QWORD *)(*(_QWORD *)v7 + 8LL));
-    v8[1] = v8;
-    *v8 = v8;
-    v8[2] = v8;
+      *(_QWORD *)(*(_QWORD *)v6 + 8LL));
+    v7[1] = v7;
+    *v7 = v7;
+    v7[2] = v7;
     *(_QWORD *)(a1 + 112) = 0LL;
     std::_Tree<std::_Tmap_traits<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>,std::less<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>>,std::allocator<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>>,0>>::_Copy<std::_Tree<std::_Tmap_traits<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>,std::less<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>>,std::allocator<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>>,0>>::_Copy_tag>(
       (__int64 *)(a1 + 104),
       a2,
-      v19);
+      v18);
   }
-  v9 = cshell::make_agile_vector<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *>(&v20);
-  v10 = *v9;
-  *v9 = 0LL;
-  v11 = *(_QWORD *)(a1 + 120);
-  *(_QWORD *)(a1 + 120) = v10;
-  if ( v11 )
+  v8 = cshell::make_agile_vector<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *>(&v19);
+  v9 = *v8;
+  *v8 = 0LL;
+  v10 = *(_QWORD *)(a1 + 120);
+  *(_QWORD *)(a1 + 120) = v9;
+  if ( v10 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
   }
-  if ( v20 )
+  if ( v19 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IVector<Windows::Internal::Data::Activities::GetCurrentActivityForViewOperationResults *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Data::Activities::GetCurrentActivityForViewOperationResults *>,Microsoft::WRL::FtmBase>::Release(v20);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IVector<Windows::Internal::Data::Activities::GetCurrentActivityForViewOperationResults *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Data::Activities::GetCurrentActivityForViewOperationResults *>,Microsoft::WRL::FtmBase>::Release(v19);
   }
   for ( i = *(_QWORD **)*a2; !*((_BYTE *)i + 25); i = j )
   {
-    v13 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 120) + 104LL))(*(_QWORD *)(a1 + 120), i[4]);
-    if ( v13 < 0 )
+    v12 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 120) + 104LL))(*(_QWORD *)(a1 + 120), i[4]);
+    if ( v12 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         1130LL,
         (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\ViewEventArgs.h",
-        (const char *)(unsigned int)v13,
-        v17);
+        (const char *)(unsigned int)v12,
+        v16);
     }
-    v14 = i[2];
-    if ( *(_BYTE *)(v14 + 25) )
+    v13 = i[2];
+    if ( *(_BYTE *)(v13 + 25) )
     {
       for ( j = (_QWORD *)i[1]; !*((_BYTE *)j + 25) && i == (_QWORD *)j[2]; j = (_QWORD *)j[1] )
       {
@@ -114,7 +112,7 @@ __int64 __fastcall ViewEventArgsForWindowingSettings::ViewEventArgsForWindowingS
     }
     else
     {
-      j = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min((_QWORD *)v14);
+      j = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min((_QWORD *)v13);
     }
   }
   std::_Tree_val<std::_Tree_simple_types<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>>>::_Erase_tree_and_orphan<std::allocator<std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>>>(

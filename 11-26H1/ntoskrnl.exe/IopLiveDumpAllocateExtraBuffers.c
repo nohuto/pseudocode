@@ -106,10 +106,7 @@ __int64 __fastcall IopLiveDumpAllocateExtraBuffers(__int64 a1)
       {
         v26[1] = 4LL;
         v26[0] = &v24;
-        IopLiveDumpTrace(
-          (__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_HVL_PREPARE_LIVEDUMP_DESCRIPTOR_FAILURE,
-          1LL,
-          (__int64)v26);
+        IopLiveDumpTrace();
       }
       if ( (unsigned int)dword_140E06D80 > 5 && tlgKeywordOn((__int64)&dword_140E06D80, 0x400000000000LL) )
       {

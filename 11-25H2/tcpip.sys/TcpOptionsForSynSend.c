@@ -39,7 +39,7 @@ __int64 __fastcall TcpOptionsForSynSend(
   bool v21; // zf
   __int16 v22; // di
   __int64 result; // rax
-  __int64 (*v24)(__int64, ...); // rax
+  __int64 (__fastcall *v24)(__int64); // rax
   int PathInformation; // eax
   _BYTE *v26; // rcx
   volatile signed __int64 *InterfaceByRequest; // rax
@@ -62,7 +62,7 @@ __int64 __fastcall TcpOptionsForSynSend(
     *(_OWORD *)v30 = a9;
     v31 = 0LL;
     *(_QWORD *)&v30[16] = v34;
-    v24 = *(__int64 (**)(__int64, ...))(*(_QWORD *)(a1 + 48) + 80LL);
+    v24 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(a1 + 48) + 80LL);
     if ( v24 == IpNlpQueryPathInformation )
     {
       PathInformation = IpNlpQueryPathInformation((__int64)v30);

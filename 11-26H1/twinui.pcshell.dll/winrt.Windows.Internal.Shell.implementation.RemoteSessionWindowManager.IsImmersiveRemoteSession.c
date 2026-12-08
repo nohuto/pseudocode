@@ -7,7 +7,7 @@
  */
 
 // attributes: thunk
-char __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::IsImmersiveRemoteSession(
+bool __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::IsImmersiveRemoteSession(
         winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *this)
 {
   return winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::IsImmersiveRemoteSession();

@@ -6,7 +6,7 @@
  *     UserDetachQueueFromInputWindow
  */
 
-void __fastcall UserDetachQueueFromInputWindowApiExt(__int64 a1, struct IInputQueue *a2)
+void __fastcall UserDetachQueueFromInputWindowApiExt(int a1, struct IInputQueue *a2)
 {
   UserDetachQueueFromInputWindow(a1, a2);
 }

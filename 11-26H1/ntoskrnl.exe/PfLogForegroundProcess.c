@@ -8,38 +8,38 @@
  *     PsReferencePartitionSafe
  */
 
-__int64 __fastcall PfLogForegroundProcess(__int64 a1, __int64 a2)
+__int64 __fastcall PfLogForegroundProcess(__int64 a1)
 {
-  __int64 v2; // rbx
-  __int64 v3; // r8
-  __int64 v4; // rcx
-  unsigned int v5; // edi
-  __int64 v7; // [rsp+30h] [rbp-18h] BYREF
-  int v8; // [rsp+38h] [rbp-10h]
-  int v9; // [rsp+3Ch] [rbp-Ch]
+  __int64 v1; // rbx
+  __int64 v2; // r8
+  __int64 v3; // rcx
+  unsigned int v4; // edi
+  __int64 v6; // [rsp+30h] [rbp-18h] BYREF
+  int v7; // [rsp+38h] [rbp-10h]
+  int v8; // [rsp+3Ch] [rbp-Ch]
 
-  v2 = *(_QWORD *)(a1 + 856);
-  if ( PsReferencePartitionSafe(v2, a2, a1) )
+  v1 = *(_QWORD *)(a1 + 856);
+  if ( PsReferencePartitionSafe(v1) )
   {
-    if ( v2 )
+    if ( v1 )
     {
-      v4 = *(_QWORD *)(v2 + 32);
-      if ( v4 )
+      v3 = *(_QWORD *)(v1 + 32);
+      if ( v3 )
       {
-        if ( *(_DWORD *)(v4 + 608) < *(_DWORD *)(v4 + 612) )
+        if ( *(_DWORD *)(v3 + 608) < *(_DWORD *)(v3 + 612) )
         {
-          v7 = *(unsigned int *)(v3 - 560);
-          v8 = *(_DWORD *)(v3 - 124);
-          v9 = 0;
-          v5 = PfLogEvent(
-                 v4,
+          v6 = *(unsigned int *)(v2 - 560);
+          v7 = *(_DWORD *)(v2 - 124);
+          v8 = 0;
+          v4 = PfLogEvent(
+                 v3,
                  7,
                  dword_140E6746C
                + (unsigned int)((((SharedUserData.TickCountMultiplier
                                  * (unsigned __int64)SharedUserData.ReservedTickCountOverlay[1]) << 8)
                                + ((SharedUserData.TickCountMultiplier
                                  * (unsigned __int64)SharedUserData.TickCount.LowPart) >> 24)) >> 10),
-                 &v7,
+                 &v6,
                  0x10u);
           goto LABEL_5;
         }
@@ -48,13 +48,13 @@ __int64 __fastcall PfLogForegroundProcess(__int64 a1, __int64 a2)
   }
   else
   {
-    v2 = 0LL;
+    v1 = 0LL;
   }
-  v5 = -1073741637;
-  if ( v2 )
+  v4 = -1073741637;
+  if ( v1 )
   {
 LABEL_5:
-    PsDereferencePartition(v2, 1951426128LL);
+    PsDereferencePartition(v1);
   }
-  return v5;
+  return v4;
 }

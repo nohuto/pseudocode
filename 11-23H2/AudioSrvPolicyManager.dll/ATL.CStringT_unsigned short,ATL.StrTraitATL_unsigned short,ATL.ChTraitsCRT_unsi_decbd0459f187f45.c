@@ -9,17 +9,17 @@
 
 char __fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CheckImplicitLoad(
         ATL::CAtlBaseModule *a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a2)
 {
-  LOBYTE(a3) = 0;
+  char v2; // r8
+
+  v2 = 0;
   if ( (unsigned __int64)(a2 - 1) <= 0xFFFE )
   {
     ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::LoadStringW(
       a1,
-      (unsigned __int16)a2,
-      a3);
-    LOBYTE(a3) = 1;
+      (unsigned __int16)a2);
+    return 1;
   }
-  return a3;
+  return v2;
 }

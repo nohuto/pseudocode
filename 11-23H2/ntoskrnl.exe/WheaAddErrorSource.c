@@ -17,102 +17,101 @@
 
 NTSTATUS WheaAddErrorSource(PWHEA_ERROR_SOURCE_DESCRIPTOR ErrorSource, PVOID Context)
 {
-  __int64 v4; // rdx
-  __int64 v5; // r14
-  NTSTATUS v6; // edi
+  __int64 v4; // r14
+  NTSTATUS v5; // edi
   char *Pool2; // rax
-  __int64 v8; // rbx
-  char *v9; // rcx
-  PWHEA_ERROR_SOURCE_DESCRIPTOR v10; // r8
-  __int64 v11; // rax
-  __int128 v12; // xmm1
-  __int64 v13; // rcx
-  _BYTE *v14; // rdx
-  PWHEA_ERROR_SOURCE_DESCRIPTOR v15; // rcx
-  __int128 v16; // xmm0
-  __int128 v17; // xmm1
-  __int128 v18; // xmm0
-  __int128 v19; // xmm1
-  __int128 v20; // xmm0
-  __int128 v21; // xmm1
-  __int128 v22; // xmm0
-  __int128 v23; // xmm1
-  bool v24; // zf
-  __int64 v25; // rax
-  __int128 v26; // xmm1
-  __int128 v27; // xmm0
-  __int128 v28; // xmm1
+  __int64 v7; // rbx
+  char *v8; // rcx
+  PWHEA_ERROR_SOURCE_DESCRIPTOR v9; // r8
+  __int64 v10; // rax
+  __int128 v11; // xmm1
+  __int64 v12; // rcx
+  _BYTE *v13; // rdx
+  PWHEA_ERROR_SOURCE_DESCRIPTOR v14; // rcx
+  __int128 v15; // xmm0
+  __int128 v16; // xmm1
+  __int128 v17; // xmm0
+  __int128 v18; // xmm1
+  __int128 v19; // xmm0
+  __int128 v20; // xmm1
+  __int128 v21; // xmm0
+  __int128 v22; // xmm1
+  bool v23; // zf
+  __int64 v24; // rax
+  __int128 v25; // xmm1
+  __int128 v26; // xmm0
+  __int128 v27; // xmm1
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+28h] [rbp-E0h] BYREF
-  _BYTE v31[972]; // [rsp+48h] [rbp-C0h] BYREF
-  NTSTATUS v32; // [rsp+414h] [rbp+30Ch]
-  char v33; // [rsp+418h] [rbp+310h]
+  _BYTE v30[972]; // [rsp+48h] [rbp-C0h] BYREF
+  NTSTATUS v31; // [rsp+414h] [rbp+30Ch]
+  char v32; // [rsp+418h] [rbp+310h]
 
-  memset(v31, 0, sizeof(v31));
-  v5 = 7LL;
-  if ( WheapIsNonHestErrorSource((__int64)ErrorSource, v4) )
+  memset(v30, 0, sizeof(v30));
+  v4 = 7LL;
+  if ( WheapIsNonHestErrorSource((__int64)ErrorSource) )
   {
     Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x430uLL, 'aehW');
-    v8 = (__int64)Pool2;
+    v7 = (__int64)Pool2;
     if ( Pool2 )
     {
-      v9 = Pool2 + 96;
-      v10 = ErrorSource;
-      v11 = 7LL;
+      v8 = Pool2 + 96;
+      v9 = ErrorSource;
+      v10 = 7LL;
       do
       {
-        *(_OWORD *)v9 = *(_OWORD *)&v10->Length;
-        *((_OWORD *)v9 + 1) = *(_OWORD *)&v10->MaxRawDataLength;
-        *((_OWORD *)v9 + 2) = *(_OWORD *)&v10->PlatformErrorSourceId;
-        *((_OWORD *)v9 + 3) = *(_OWORD *)&v10->Info.AerEndpointDescriptor.Slot.u.bits;
-        *((_OWORD *)v9 + 4) = *(_OWORD *)&v10->Info.DeviceDriverDescriptor.PacketLength;
-        *((_OWORD *)v9 + 5) = *(_OWORD *)&v10->Info.DeviceDriverDescriptor.Config.Initialize;
-        *((_OWORD *)v9 + 6) = *(_OWORD *)&v10->Info.DeviceDriverDescriptor.Config.Correct;
-        v9 += 128;
-        v12 = *(_OWORD *)v10->Info.DeviceDriverDescriptor.CreatorId.Data4;
-        v10 = (PWHEA_ERROR_SOURCE_DESCRIPTOR)((char *)v10 + 128);
-        *((_OWORD *)v9 - 1) = v12;
-        --v11;
+        *(_OWORD *)v8 = *(_OWORD *)&v9->Length;
+        *((_OWORD *)v8 + 1) = *(_OWORD *)&v9->MaxRawDataLength;
+        *((_OWORD *)v8 + 2) = *(_OWORD *)&v9->PlatformErrorSourceId;
+        *((_OWORD *)v8 + 3) = *(_OWORD *)&v9->Info.AerEndpointDescriptor.Slot.u.bits;
+        *((_OWORD *)v8 + 4) = *(_OWORD *)&v9->Info.DeviceDriverDescriptor.PacketLength;
+        *((_OWORD *)v8 + 5) = *(_OWORD *)&v9->Info.DeviceDriverDescriptor.Config.Initialize;
+        *((_OWORD *)v8 + 6) = *(_OWORD *)&v9->Info.DeviceDriverDescriptor.Config.Correct;
+        v8 += 128;
+        v11 = *(_OWORD *)v9->Info.DeviceDriverDescriptor.CreatorId.Data4;
+        v9 = (PWHEA_ERROR_SOURCE_DESCRIPTOR)((char *)v9 + 128);
+        *((_OWORD *)v8 - 1) = v11;
+        --v10;
       }
-      while ( v11 );
-      *(_OWORD *)v9 = *(_OWORD *)&v10->Length;
-      *((_OWORD *)v9 + 1) = *(_OWORD *)&v10->MaxRawDataLength;
-      *((_OWORD *)v9 + 2) = *(_OWORD *)&v10->PlatformErrorSourceId;
-      *((_OWORD *)v9 + 3) = *(_OWORD *)&v10->Info.AerEndpointDescriptor.Slot.u.bits;
-      *((_QWORD *)v9 + 8) = *(_QWORD *)&v10->Info.DeviceDriverDescriptor.PacketLength;
-      *((_DWORD *)v9 + 18) = v10->Info.XpfMceDescriptor.Banks[0].StatusMsr;
-      v6 = WheapInitializeErrorSource(v8);
-      if ( v6 )
+      while ( v10 );
+      *(_OWORD *)v8 = *(_OWORD *)&v9->Length;
+      *((_OWORD *)v8 + 1) = *(_OWORD *)&v9->MaxRawDataLength;
+      *((_OWORD *)v8 + 2) = *(_OWORD *)&v9->PlatformErrorSourceId;
+      *((_OWORD *)v8 + 3) = *(_OWORD *)&v9->Info.AerEndpointDescriptor.Slot.u.bits;
+      *((_QWORD *)v8 + 8) = *(_QWORD *)&v9->Info.DeviceDriverDescriptor.PacketLength;
+      *((_DWORD *)v8 + 18) = v9->Info.XpfMceDescriptor.Banks[0].StatusMsr;
+      v5 = WheapInitializeErrorSource(v7);
+      if ( v5 )
       {
-        ExFreePoolWithTag((PVOID)v8, 'aehW');
+        ExFreePoolWithTag((PVOID)v7, 'aehW');
       }
       else
       {
-        *(_QWORD *)(v8 + 56) = Context;
-        WheapAddErrorSource(v13, v8);
+        *(_QWORD *)(v7 + 56) = Context;
+        WheapAddErrorSource(v12, v7);
         if ( WheapInitializationComplete )
         {
-          *(_DWORD *)(v8 + 108) = 2;
+          *(_DWORD *)(v7 + 108) = 2;
         }
-        v6 = WheapCallErrorSourceInitialize(v8, 1u);
-        if ( v6 < 0 )
+        v5 = WheapCallErrorSourceInitialize(v7, 1u);
+        if ( v5 < 0 )
         {
-          *(_DWORD *)(v8 + 108) = 1;
+          *(_DWORD *)(v7 + 108) = 1;
         }
       }
     }
     else
     {
-      v6 = STATUS_INSUFFICIENT_RESOURCES;
+      v5 = STATUS_INSUFFICIENT_RESOURCES;
     }
   }
   else
   {
-    v6 = STATUS_NOT_SUPPORTED;
+    v5 = STATUS_NOT_SUPPORTED;
   }
   Entry.Header.Type = WheaEventLogEntryTypeInformational;
-  v14 = v31;
+  v13 = v30;
   Entry.Header.Signature = 1733060695;
-  v15 = ErrorSource;
+  v14 = ErrorSource;
   Entry.Header.Version = 1;
   Entry.Header.Length = 1009;
   Entry.Header.Id = WheaEventLogEntryIdAddRemoveErrorSource;
@@ -121,45 +120,45 @@ NTSTATUS WheaAddErrorSource(PWHEA_ERROR_SOURCE_DESCRIPTOR ErrorSource, PVOID Con
   Entry.Header.PayloadLength = 977;
   do
   {
-    v16 = *(_OWORD *)&v15->Length;
-    v17 = *(_OWORD *)&v15->MaxRawDataLength;
-    v15 = (PWHEA_ERROR_SOURCE_DESCRIPTOR)((char *)v15 + 128);
-    *(_OWORD *)v14 = v16;
-    v18 = *(_OWORD *)((char *)&v15[-1].Info.DeviceDriverDescriptor + 836);
-    *((_OWORD *)v14 + 1) = v17;
-    v19 = *(_OWORD *)((char *)&v15[-1].Info.DeviceDriverDescriptor + 852);
-    *((_OWORD *)v14 + 2) = v18;
-    v20 = *(_OWORD *)((char *)&v15[-1].Info.DeviceDriverDescriptor + 868);
-    *((_OWORD *)v14 + 3) = v19;
-    v21 = *(_OWORD *)((char *)&v15[-1].Info.DeviceDriverDescriptor + 884);
-    *((_OWORD *)v14 + 4) = v20;
-    v22 = *(_OWORD *)((char *)&v15[-1].Info.DeviceDriverDescriptor + 900);
-    *((_OWORD *)v14 + 5) = v21;
-    v23 = *(_OWORD *)((char *)&v15[-1].Info.DeviceDriverDescriptor + 916);
-    *((_OWORD *)v14 + 6) = v22;
-    v14 += 128;
-    *((_OWORD *)v14 - 1) = v23;
-    --v5;
+    v15 = *(_OWORD *)&v14->Length;
+    v16 = *(_OWORD *)&v14->MaxRawDataLength;
+    v14 = (PWHEA_ERROR_SOURCE_DESCRIPTOR)((char *)v14 + 128);
+    *(_OWORD *)v13 = v15;
+    v17 = *(_OWORD *)((char *)&v14[-1].Info.DeviceDriverDescriptor + 836);
+    *((_OWORD *)v13 + 1) = v16;
+    v18 = *(_OWORD *)((char *)&v14[-1].Info.DeviceDriverDescriptor + 852);
+    *((_OWORD *)v13 + 2) = v17;
+    v19 = *(_OWORD *)((char *)&v14[-1].Info.DeviceDriverDescriptor + 868);
+    *((_OWORD *)v13 + 3) = v18;
+    v20 = *(_OWORD *)((char *)&v14[-1].Info.DeviceDriverDescriptor + 884);
+    *((_OWORD *)v13 + 4) = v19;
+    v21 = *(_OWORD *)((char *)&v14[-1].Info.DeviceDriverDescriptor + 900);
+    *((_OWORD *)v13 + 5) = v20;
+    v22 = *(_OWORD *)((char *)&v14[-1].Info.DeviceDriverDescriptor + 916);
+    *((_OWORD *)v13 + 6) = v21;
+    v13 += 128;
+    *((_OWORD *)v13 - 1) = v22;
+    --v4;
   }
-  while ( v5 );
-  v24 = ErrorSource->Type == WheaErrSrcTypeDeviceDriver;
-  v25 = *(_QWORD *)&v15->Info.DeviceDriverDescriptor.PacketLength;
-  v26 = *(_OWORD *)&v15->MaxRawDataLength;
-  *(_OWORD *)v14 = *(_OWORD *)&v15->Length;
-  v27 = *(_OWORD *)&v15->PlatformErrorSourceId;
-  *((_OWORD *)v14 + 1) = v26;
-  v28 = *(_OWORD *)&v15->Info.AerEndpointDescriptor.Slot.u.bits;
-  *((_OWORD *)v14 + 2) = v27;
-  *((_OWORD *)v14 + 3) = v28;
-  *((_QWORD *)v14 + 8) = v25;
-  *((_DWORD *)v14 + 18) = v15->Info.XpfMceDescriptor.Banks[0].StatusMsr;
-  if ( v24 )
+  while ( v4 );
+  v23 = ErrorSource->Type == WheaErrSrcTypeDeviceDriver;
+  v24 = *(_QWORD *)&v14->Info.DeviceDriverDescriptor.PacketLength;
+  v25 = *(_OWORD *)&v14->MaxRawDataLength;
+  *(_OWORD *)v13 = *(_OWORD *)&v14->Length;
+  v26 = *(_OWORD *)&v14->PlatformErrorSourceId;
+  *((_OWORD *)v13 + 1) = v25;
+  v27 = *(_OWORD *)&v14->Info.AerEndpointDescriptor.Slot.u.bits;
+  *((_OWORD *)v13 + 2) = v26;
+  *((_OWORD *)v13 + 3) = v27;
+  *((_QWORD *)v13 + 8) = v24;
+  *((_DWORD *)v13 + 18) = v14->Info.XpfMceDescriptor.Banks[0].StatusMsr;
+  if ( v23 )
   {
-    memset(&v31[72], 0, 32);
-    *(_QWORD *)&v31[144] = 0LL;
+    memset(&v30[72], 0, 32);
+    *(_QWORD *)&v30[144] = 0LL;
   }
-  v32 = v6;
-  v33 = 0;
+  v31 = v5;
+  v32 = 0;
   WheaLogInternalEvent(&Entry);
-  return v6;
+  return v5;
 }

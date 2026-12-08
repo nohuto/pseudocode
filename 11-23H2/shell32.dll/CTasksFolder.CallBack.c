@@ -36,24 +36,21 @@ __int64 __fastcall CTasksFolder::CallBack(
   __int64 cidl; // r13
   ITEMIDLIST *v16; // rbp
   unsigned __int16 *v17; // rax
-  __int64 v18; // r9
-  __int64 v19; // rax
-  __int64 v20; // r15
-  __int64 v21; // r9
-  __int64 v22; // r9
-  int v23; // ebx
-  bool v25; // [rsp+30h] [rbp-78h]
+  __int64 v18; // rax
+  __int64 v19; // r15
+  int v20; // ebx
+  bool v22; // [rsp+30h] [rbp-78h]
   LPVOID pv; // [rsp+48h] [rbp-60h] BYREF
-  struct tagSTGMEDIUM v29; // [rsp+50h] [rbp-58h] BYREF
+  struct tagSTGMEDIUM v26; // [rsp+50h] [rbp-58h] BYREF
 
   StringPropertyAlloc = 0;
   if ( a5 == 1 )
   {
-    v23 = *(_DWORD *)(a7 + 12);
+    v20 = *(_DWORD *)(a7 + 12);
     CDefFolderMenu_MergeMenu(g_hinst, 351, 0, a7);
     if ( (a6 & 0x20) == 0 )
     {
-      SetMenuDefaultItem(*(HMENU *)a7, v23 + 25, 0);
+      SetMenuDefaultItem(*(HMENU *)a7, v20 + 25, 0);
     }
     return 1;
   }
@@ -75,20 +72,20 @@ __int64 __fastcall CTasksFolder::CallBack(
         return (unsigned int)-2147467263;
       }
     }
-    v25 = 0;
+    v22 = 0;
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_1565781305>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_1565781305>::GetImpl'::`2'::impl)
       && this[5] )
     {
       pv = 0LL;
       v10 = wil::com_ptr_t<IUnknown,wil::err_returncode_policy>::operator&((__int64 *)&pv);
-      v25 = IUnknown_QueryService(
+      v22 = IUnknown_QueryService(
               this[5],
               &IID_IVerifyingTrust,
               &GUID_00000000_0000_0000_c000_000000000046,
               (void **)v10) >= 0;
       ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)&pv);
     }
-    HIDA = DataObj_GetHIDA(a4, &v29);
+    HIDA = DataObj_GetHIDA(a4, &v26);
     v13 = HIDA;
     if ( HIDA )
     {
@@ -96,7 +93,7 @@ __int64 __fastcall CTasksFolder::CallBack(
       if ( v14 < 0 )
       {
 LABEL_29:
-        ReleaseStgMediumHGLOBAL((const void *)v12, &v29);
+        ReleaseStgMediumHGLOBAL((const void *)v12, &v26);
         return (unsigned int)StringPropertyAlloc;
       }
       cidl = HIDA->cidl;
@@ -109,14 +106,14 @@ LABEL_29:
         }
         v17 = CItemIDFactory<TASKIDL,587303731>::_IsValid(&v16->mkid.cb);
         v12 = (unsigned __int64)(v17 + 7);
-        v19 = -(__int64)v17;
-        v20 = v12 & -(__int64)(v19 != 0);
-        if ( !v20 )
+        v18 = -(__int64)v17;
+        v19 = v12 & -(__int64)(v18 != 0);
+        if ( !v19 )
         {
           StringPropertyAlloc = -2147024809;
           goto LABEL_28;
         }
-        if ( !*(_BYTE *)((v12 & -(__int64)(v19 != 0)) + 0x21) )
+        if ( !*(_BYTE *)((v12 & -(__int64)(v18 != 0)) + 0x21) )
         {
           break;
         }
@@ -124,13 +121,12 @@ LABEL_29:
         {
           goto LABEL_24;
         }
-        CTasksFolder::_ControlPanelItemLaunchedSQM((CTasksFolder *)v12, (const struct _ITEMID_CHILD *)v16, 1u, v18);
-        LOBYTE(v21) = v25;
+        CTasksFolder::_ControlPanelItemLaunchedSQM((CTasksFolder *)v12, (const struct _ITEMID_CHILD *)v16, 1u);
         StringPropertyAlloc = CTasksFolder::_ExecuteApplet(
                                 (HINSTANCE *)this - 2,
                                 (const struct _ITEMID_CHILD *)v16,
                                 a3,
-                                v21);
+                                v22);
 LABEL_28:
         cidl = (unsigned int)(cidl - 1);
         if ( --v14 < 0 )
@@ -147,13 +143,13 @@ LABEL_28:
                                 (unsigned __int16 **)&pv);
         if ( StringPropertyAlloc >= 0 )
         {
-          CTasksFolder::_ControlPanelItemLaunchedSQM((CTasksFolder *)v12, (const struct _ITEMID_CHILD *)v16, 0, v22);
+          CTasksFolder::_ControlPanelItemLaunchedSQM((CTasksFolder *)v12, (const struct _ITEMID_CHILD *)v16, 0);
           StringPropertyAlloc = CControlPanelTasks::ExecuteTask(
                                   this[5],
                                   (const unsigned __int16 *)pv,
-                                  *(_BYTE *)(v20 + 32),
+                                  *(_BYTE *)(v19 + 32),
                                   v16,
-                                  v25);
+                                  v22);
           CoTaskMemFree(pv);
         }
         goto LABEL_28;

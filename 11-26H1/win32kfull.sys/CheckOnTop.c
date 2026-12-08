@@ -14,9 +14,6 @@ __int64 __fastcall CheckOnTop(struct tagTHREADINFO *a1, struct tagWND *a2, int a
   int v6; // r8d
   int v7; // r8d
   struct tagWND *WindowWorker; // rbx
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
 
   if ( a2 != *(struct tagWND **)(*((_QWORD *)a1 + 58) + 144LL) )
   {
@@ -39,8 +36,7 @@ __int64 __fastcall CheckOnTop(struct tagTHREADINFO *a1, struct tagWND *a2, int a
     }
   }
   if ( (*(_BYTE *)(*((_QWORD *)a2 + 5) + 24LL) & 8) == 0
-    && (WindowWorker = GetWindowWorker(a2, 3),
-        WindowWorker == (struct tagWND *)CalcForegroundInsertAfter((__int64 *)a2, v9, v10, v11)) )
+    && (WindowWorker = GetWindowWorker(a2, 3), WindowWorker == (struct tagWND *)CalcForegroundInsertAfter((__int64 *)a2)) )
   {
     return 0LL;
   }

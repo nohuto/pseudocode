@@ -22,10 +22,9 @@
 __int64 __fastcall EQoSStartModules(__int64 a1, __int64 a2)
 {
   int v2; // ebx
-  __int64 v3; // rcx
-  __int64 v5; // [rsp+20h] [rbp-8h]
+  __int64 v4; // [rsp+20h] [rbp-8h]
 
-  McGenEventRegister_EtwRegister(&EQOS_EVENT_PROVIDER, a2, EQOS_EVENT_PROVIDER_Context, EQOS_EVENT_PROVIDER_Context, v5);
+  McGenEventRegister_EtwRegister(&EQOS_EVENT_PROVIDER, a2, EQOS_EVENT_PROVIDER_Context, EQOS_EVENT_PROVIDER_Context, v4);
   v2 = EQoSInitializePolicyGlobals();
   if ( v2 < 0 )
   {
@@ -78,7 +77,7 @@ __int64 __fastcall EQoSStartModules(__int64 a1, __int64 a2)
           if ( v2 >= 0 )
           {
             EQoSInitializeProxy();
-            EQoSHiveLoadNotifyRegister(v3);
+            EQoSHiveLoadNotifyRegister();
             return 0LL;
           }
           if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

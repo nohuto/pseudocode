@@ -8,14 +8,13 @@
 
 CMagnifierRenderTargetProxy *__fastcall CMagnifierRenderTargetProxy::CMagnifierRenderTargetProxy(
         CMagnifierRenderTargetProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CMagnifierRenderTargetProxy *v3; // rcx
+  CMagnifierRenderTargetProxy *v2; // rcx
   CMagnifierRenderTargetProxy *result; // rax
 
-  CBaseRenderTargetProxy::CBaseRenderTargetProxy(this, (__int64)a2, a3, 12LL);
-  result = v3;
-  *(_QWORD *)v3 = &CIndirectSwapchainRenderTargetProxy::`vftable';
+  CBaseRenderTargetProxy::CBaseRenderTargetProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CIndirectSwapchainRenderTargetProxy::`vftable';
   return result;
 }

@@ -24,12 +24,11 @@
 void __fastcall ApplicationFlyoutView::Show__ResumeCoro_1(__int64 a1)
 {
   _WORD *v2; // rsi
-  _QWORD *v3; // rax
-  __int64 v4; // rcx
-  TraceLoggingCorrelationVector **v5; // rax
-  HWND v6; // r15
-  __int64 *v7; // rax
-  __int64 v8; // rdx
+  __int64 v3; // rcx
+  TraceLoggingCorrelationVector **v4; // rax
+  HWND v5; // r15
+  __int64 *v6; // rax
+  __int64 v7; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   v2 = (_WORD *)(a1 + 8);
@@ -49,27 +48,26 @@ void __fastcall ApplicationFlyoutView::Show__ResumeCoro_1(__int64 a1)
         *(const enum winrt::WindowsUdk::UI::Shell::TaskbarLocation **)(a1 + 113));
       *(_BYTE *)(a1 + 24) = 0;
       *(_QWORD *)(a1 + 80) = a1 - 96;
-      v3 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt___JUhstring_4__experimental_std__U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
-             a1 - 96,
-             (_QWORD *)(a1 + 32),
-             a1 + 24);
-      *(_QWORD *)(a1 + 64) = v3;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)v3) )
+      *(_QWORD *)(a1 + 64) = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt___JUhstring_4__experimental_std__U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
+                               a1 - 96,
+                               (_QWORD *)(a1 + 32),
+                               a1 + 24);
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_5;
       }
       *v2 = 4;
       ___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std___experimental_std___Z(
-        v4,
+        v3,
         (void *)a1);
       return;
     case 4:
 LABEL_5:
       _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(*(_QWORD *)(a1 + 64));
-      v5 = CorrelationVector::Increment((TraceLoggingCorrelationVector **)(a1 + 16));
-      v6 = (HWND)ApplicationFlyoutView::EnsureWindow(*(ApplicationFlyoutView **)(a1 + 97), *(_QWORD *)(a1 + 121), v5);
-      ApplicationFlyoutView::TryShowHideWindow(*(ApplicationFlyoutView **)(a1 + 97), v6, 1u);
-      if ( !SetForegroundWindow(v6) )
+      v4 = CorrelationVector::Increment((TraceLoggingCorrelationVector **)(a1 + 16));
+      v5 = (HWND)ApplicationFlyoutView::EnsureWindow(*(ApplicationFlyoutView **)(a1 + 97), *(_QWORD *)(a1 + 121), v4);
+      ApplicationFlyoutView::TryShowHideWindow(*(ApplicationFlyoutView **)(a1 + 97), v5, 1u);
+      if ( !SetForegroundWindow(v5) )
       {
         wil::details::in1diag3::_Log_Hr(
           retaddr,
@@ -78,14 +76,14 @@ LABEL_5:
           (const char *)0x80070005LL);
       }
       CorrelationVector::~CorrelationVector((void **)(a1 + 16));
-      v7 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
+      v6 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
              *(_QWORD *)(a1 + 80),
              (_QWORD *)(a1 + 48));
-      *(_QWORD *)(a1 + 40) = v7;
+      *(_QWORD *)(a1 + 40) = v6;
       *v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,ApplicationFlyoutView *,winrt::Windows::Foundation::Rect const &,enum winrt::WindowsUdk::UI::Shell::TaskbarLocation const &,__int64,CorrelationVector const &>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::final_suspend_awaiter::await_suspend(
-              v7,
-              v8) )
+              v6,
+              v7) )
       {
         goto LABEL_8;
       }

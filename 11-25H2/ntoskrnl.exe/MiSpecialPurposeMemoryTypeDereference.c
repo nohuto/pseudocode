@@ -29,7 +29,7 @@ void __fastcall MiSpecialPurposeMemoryTypeDereference(__int64 a1, __int64 a2)
   v3 = (unsigned __int64 *)(a1 + 17672);
   v5 = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v6 = KeAbPreAcquire(a1 + 17672, 0LL, 0LL);
+  v6 = KeAbPreAcquire(a1 + 17672, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

@@ -44,7 +44,7 @@ LABEL_4:
       {
         goto LABEL_3;
       }
-      MiReferenceSubsection((__int64 *)v7, 0LL);
+      MiReferenceSubsection((__int64 *)v7, 0);
       *a2 = v7;
     }
     *a3 = MiIncrementModifiedWriteCount(v8);

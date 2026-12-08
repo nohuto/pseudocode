@@ -17,12 +17,10 @@ __int64 ReadCursorSuppressionConfig()
   unsigned int v0; // ebx
   __int64 v1; // rdx
   __int64 v2; // rcx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  int v6; // [rsp+40h] [rbp+8h] BYREF
+  int v4; // [rsp+40h] [rbp+8h] BYREF
 
   v0 = 0;
-  v6 = 0;
+  v4 = 0;
   if ( (unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
   {
     if ( IsCurrentSessionServiceSession() )
@@ -31,12 +29,12 @@ __int64 ReadCursorSuppressionConfig()
     }
     goto LABEL_6;
   }
-  if ( !IsCurrentSessionServiceSession() && !*(_WORD *)(W32GetUserSessionState(v2, v1, v3, v4) + 70120) )
+  if ( !IsCurrentSessionServiceSession() && !*(_WORD *)(W32GetUserSessionState(v2, v1) + 70120) )
   {
 LABEL_6:
-    FastGetProfileDword(0LL, 49LL, (__int64)L"EnableCursorSuppression", 0LL, (__int64)&v6);
+    FastGetProfileDword(0LL, 49LL, (__int64)L"EnableCursorSuppression", 0LL, (__int64)&v4);
   }
 LABEL_7:
-  LOBYTE(v0) = v6 != 0;
+  LOBYTE(v0) = v4 != 0;
   return v0;
 }

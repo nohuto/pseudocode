@@ -38,110 +38,101 @@ __int64 __fastcall MiSnapDriverRange(
   __int64 SizeOfOptionalHeader; // r8
   unsigned __int64 PteAddress; // rbp
   unsigned __int64 v18; // r13
-  unsigned int *v19; // rdi
-  __int64 v20; // r8
-  unsigned int v21; // eax
-  unsigned int v23; // ebx
-  int v24; // eax
-  bool v25; // cf
-  int v26; // eax
-  __int64 v27; // rax
-  unsigned __int64 v28; // r11
-  __int16 v29; // dx
-  unsigned int v30; // ecx
+  __int64 *v19; // rdi
+  unsigned int v20; // r8d
+  unsigned int v22; // ebx
+  int v23; // eax
+  bool v24; // cf
+  int v25; // eax
+  __int64 v26; // rax
+  unsigned __int64 v27; // r11
+  __int16 v28; // dx
+  unsigned int v29; // ecx
+  unsigned __int64 v30; // rax
   unsigned __int64 v31; // rax
-  unsigned __int64 v32; // rax
-  PVOID v33; // rax
-  bool v34; // zf
-  unsigned int v35; // [rsp+20h] [rbp-B8h]
-  unsigned int v36; // [rsp+24h] [rbp-B4h]
-  unsigned __int64 v37; // [rsp+28h] [rbp-B0h]
-  void *v40; // [rsp+58h] [rbp-80h]
-  _IMAGE_NT_HEADERS64 *v41; // [rsp+60h] [rbp-78h]
-  __int64 v42; // [rsp+68h] [rbp-70h]
-  __int64 v43; // [rsp+70h] [rbp-68h] BYREF
-  int v44; // [rsp+78h] [rbp-60h]
-  __int128 v45; // [rsp+7Ch] [rbp-5Ch]
-  __int64 v46; // [rsp+8Ch] [rbp-4Ch]
-  int v47; // [rsp+94h] [rbp-44h]
+  PVOID v32; // rax
+  bool v33; // zf
+  unsigned int v34; // [rsp+20h] [rbp-B8h]
+  int v35; // [rsp+24h] [rbp-B4h]
+  unsigned __int64 v36; // [rsp+28h] [rbp-B0h]
+  void *v39; // [rsp+58h] [rbp-80h]
+  _IMAGE_NT_HEADERS64 *v40; // [rsp+60h] [rbp-78h]
+  __int64 v41; // [rsp+68h] [rbp-70h]
+  __int64 v42; // [rsp+70h] [rbp-68h] BYREF
+  int v43; // [rsp+78h] [rbp-60h]
+  __int128 v44; // [rsp+7Ch] [rbp-5Ch]
+  __int64 v45; // [rsp+8Ch] [rbp-4Ch]
+  int v46; // [rsp+94h] [rbp-44h]
 
   v6 = 0;
-  v43 = 0LL;
+  v42 = 0LL;
   *a5 = 0LL;
   *a6 = 0LL;
-  v45 = 0LL;
+  v44 = 0LL;
   v10 = *(void **)(a1 + 48);
-  v46 = 0LL;
-  v40 = v10;
+  v45 = 0LL;
+  v39 = v10;
   v11 = RtlImageNtHeader(v10);
-  v41 = v11;
+  v40 = v11;
   v12 = a4 - (_QWORD)v10;
   SectionAlignment = v11->OptionalHeader.SectionAlignment;
   NumberOfSections = v11->FileHeader.NumberOfSections;
   v15 = (unsigned int)SectionAlignment;
-  v37 = a4 - (_QWORD)v10;
+  v36 = a4 - (_QWORD)v10;
   if ( SectionAlignment > 0x1000 )
   {
     v15 = 4096LL;
   }
-  v36 = v11->FileHeader.NumberOfSections;
+  v35 = v11->FileHeader.NumberOfSections;
   if ( a2 > (unsigned int)NumberOfSections )
   {
     return 0LL;
   }
   SizeOfOptionalHeader = v11->FileHeader.SizeOfOptionalHeader;
-  v42 = SizeOfOptionalHeader;
-  v47 = 0x40000000;
+  v41 = SizeOfOptionalHeader;
+  v46 = 0x40000000;
   PteAddress = 0LL;
   v18 = 0LL;
-  v19 = (unsigned int *)((char *)&v11->OptionalHeader.Magic
-                       + 32 * NumberOfSections
-                       + 8 * NumberOfSections
-                       + SizeOfOptionalHeader);
-  DWORD1(v45) = (_DWORD)v11 + SizeOfOptionalHeader + 8 * (NumberOfSections + 4 * NumberOfSections + 3) - (_DWORD)v10;
-  v44 = DWORD1(v45);
+  v19 = (__int64 *)((char *)&v11->OptionalHeader + 32 * NumberOfSections + 8 * NumberOfSections + SizeOfOptionalHeader);
+  DWORD1(v44) = (_DWORD)v11 + SizeOfOptionalHeader + 8 * (NumberOfSections + 4 * NumberOfSections + 3) - (_DWORD)v10;
+  v43 = DWORD1(v44);
   while ( a2 <= (unsigned int)NumberOfSections )
   {
     if ( a2 )
     {
-      v19 = (unsigned int *)((char *)&v11->OptionalHeader + 32 * a2 + 8 * a2 + SizeOfOptionalHeader - 40);
+      v19 = (__int64 *)((char *)&v11->OptionalHeader + 32 * a2 + 8 * a2 + SizeOfOptionalHeader - 40);
     }
     else
     {
-      v19 = (unsigned int *)&v43;
+      v19 = &v42;
     }
-    v20 = v19[4];
-    v21 = v19[2];
-    if ( (unsigned int)v20 < v21 )
+    v20 = *((_DWORD *)v19 + 4);
+    if ( v20 < *((_DWORD *)v19 + 2) )
     {
-      v20 = v21;
+      v20 = *((_DWORD *)v19 + 2);
     }
-    v35 = v20;
+    v34 = v20;
     if ( a4 )
     {
-      v32 = v19[3];
-      if ( v12 >= v32 && v12 < (unsigned int)(v20 + v32) )
+      v31 = *((unsigned int *)v19 + 3);
+      if ( v12 >= v31 && v12 < v20 + (unsigned int)v31 )
       {
-        if ( (a3 & 0x40) != 0 && (v19[9] & 0x2000000) != 0 )
+        if ( (a3 & 0x40) != 0 && (*((_DWORD *)v19 + 9) & 0x2000000) != 0 )
         {
           return 0LL;
         }
 LABEL_28:
         if ( !PteAddress )
         {
-          PteAddress = MiGetPteAddress(
-                         ((unsigned __int64)v10 + v19[3] + 4095) & 0xFFFFFFFFFFFFF000uLL,
-                         v11,
-                         v20,
-                         NumberOfSections);
+          PteAddress = MiGetPteAddress(((unsigned __int64)v10 + *((unsigned int *)v19 + 3) + 4095) & 0xFFFFFFFFFFFFF000uLL);
         }
-        v27 = MiGetPteAddress(-(__int64)v15 & ((unsigned __int64)v10 + v15 + (unsigned int)v20 + v19[3] - 1));
-        v18 = v27;
-        if ( (v29 & 0xFFF) == 0 || (a3 & 0xC) == 0 || v15 >= 0x1000 )
+        v26 = MiGetPteAddress(-(__int64)v15 & ((unsigned __int64)v10 + v15 + v20 + *((_DWORD *)v19 + 3) - 1));
+        v18 = v26;
+        if ( (v28 & 0xFFF) == 0 || (a3 & 0xC) == 0 || v15 >= 0x1000 )
         {
-          v18 = v27 - 8;
+          v18 = v26 - 8;
         }
-        if ( v28 <= 0x1000 )
+        if ( v27 <= 0x1000 )
         {
           goto LABEL_35;
         }
@@ -151,32 +142,32 @@ LABEL_28:
     {
       if ( (a3 & 8) != 0 )
       {
-        v26 = (v19[9] & 0xE0000000) != 0;
+        v25 = (*((_DWORD *)v19 + 9) & 0xE0000000) != 0;
         goto LABEL_27;
       }
       if ( (a3 & 1) != 0 )
       {
-        v26 = MmImageSectionPagable((__int64)v19);
+        v25 = MmImageSectionPagable((__int64)v19);
         goto LABEL_26;
       }
       if ( (a3 & 4) != 0 )
       {
-        v23 = v19[9] & 0xE0000000;
-        v24 = MmImageSectionPagable((__int64)v19);
-        v25 = v23 != 0;
-        v10 = v40;
-        v26 = v25 && v24 == 0;
+        v22 = *((_DWORD *)v19 + 9) & 0xE0000000;
+        v23 = MmImageSectionPagable((__int64)v19);
+        v24 = v22 != 0;
+        v10 = v39;
+        v25 = v24 && v23 == 0;
 LABEL_26:
-        v20 = v35;
-        NumberOfSections = v36;
-        v12 = v37;
+        v20 = v34;
+        LODWORD(NumberOfSections) = v35;
+        v12 = v36;
         goto LABEL_27;
       }
       if ( (a3 & 0x10) != 0 )
       {
-        v26 = v19[9] & 0x20000000;
+        v25 = *((_DWORD *)v19 + 9) & 0x20000000;
 LABEL_27:
-        if ( v26 )
+        if ( v25 )
         {
           goto LABEL_28;
         }
@@ -192,7 +183,7 @@ LABEL_27:
         {
           goto LABEL_20;
         }
-        v34 = *((_BYTE *)v19 + 5) == 68;
+        v33 = *((_BYTE *)v19 + 5) == 68;
       }
       else if ( a3 < 0 )
       {
@@ -206,27 +197,27 @@ LABEL_27:
         {
           goto LABEL_20;
         }
-        v34 = *((_BYTE *)v19 + 7) == 67;
+        v33 = *((_BYTE *)v19 + 7) == 67;
       }
       else
       {
-        v11 = (PIMAGE_NT_HEADERS)*v19;
-        if ( !(_DWORD)v11 && v19 != (unsigned int *)&v43 )
+        if ( !*(_DWORD *)v19 && v19 != &v42 )
         {
           return 0LL;
         }
-        if ( (*(_DWORD *)(a1 + 104) & 0x4000000) != 0 && (_DWORD)v11 == 1414090313 || (v19[9] & 0x2000000) == 0 )
+        if ( (*(_DWORD *)(a1 + 104) & 0x4000000) != 0 && *(_DWORD *)v19 == 1414090313
+          || (*((_DWORD *)v19 + 9) & 0x2000000) == 0 )
         {
           goto LABEL_20;
         }
-        v33 = *(PVOID *)(a1 + 48);
-        if ( v33 != PsNtosImageBase && v33 != PsHalImageBase )
+        v32 = *(PVOID *)(a1 + 48);
+        if ( v32 != PsNtosImageBase && v32 != PsHalImageBase )
         {
           goto LABEL_28;
         }
-        v34 = !MiIsKernelHalPadSection((__int64)v19);
+        v33 = !MiIsKernelHalPadSection((__int64)v19);
       }
-      if ( v34 )
+      if ( v33 )
       {
         goto LABEL_28;
       }
@@ -247,26 +238,23 @@ LABEL_20:
       PteAddress = 0LL;
     }
 LABEL_35:
-    v11 = v41;
+    v11 = v40;
     ++a2;
-    SizeOfOptionalHeader = v42;
+    SizeOfOptionalHeader = v41;
   }
   if ( PteAddress )
   {
-    v30 = v19[4];
-    if ( v30 < v19[2] )
+    v29 = *((_DWORD *)v19 + 4);
+    if ( v29 < *((_DWORD *)v19 + 2) )
     {
-      v30 = v19[2];
+      v29 = *((_DWORD *)v19 + 2);
     }
-    v31 = MiGetPteAddress(
-            ((-(__int64)v15 & ((unsigned __int64)v10 + v15 + v19[3] + v30 - 1)) + 4095) & 0xFFFFFFFFFFFFF000uLL,
-            v11,
-            SizeOfOptionalHeader)
+    v30 = MiGetPteAddress(((-(__int64)v15 & ((unsigned __int64)v10 + v15 + *((_DWORD *)v19 + 3) + v29 - 1)) + 4095) & 0xFFFFFFFFFFFFF000uLL)
         - 8;
-    if ( PteAddress <= v31 )
+    if ( PteAddress <= v30 )
     {
       *a5 = PteAddress;
-      *a6 = v31;
+      *a6 = v30;
     }
   }
   return 0LL;

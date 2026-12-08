@@ -24,8 +24,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::SnapComponent::implementati
   _QWORD *v10; // rax
   __int64 v11; // rdi
   _QWORD *v12; // rbx
-  __int64 v13; // rdx
-  _QWORD v15[3]; // [rsp+28h] [rbp-40h] BYREF
+  _QWORD v14[3]; // [rsp+28h] [rbp-40h] BYREF
 
   v10 = operator new(352LL);
   v11 = (__int64)(v10 + 16);
@@ -38,15 +37,13 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::SnapComponent::implementati
   *((_DWORD *)v10 + 34) = 65538;
   v12 = v10;
   memset_0(v10, 0, 0x78uLL);
-  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HMONITOR__ *,winrt::Windows::UI::Xaml::FrameworkElement const &,HWND__ *,bool,winrt::Windows::Foundation::Rect const &>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HMONITOR__ *,winrt::Windows::UI::Xaml::FrameworkElement const &,HWND__ *,bool,winrt::Windows::Foundation::Rect const &>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,void>(
-    v11 - 128,
-    v13);
+  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HMONITOR__ *,winrt::Windows::UI::Xaml::FrameworkElement const &,HWND__ *,bool,winrt::Windows::Foundation::Rect const &>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HMONITOR__ *,winrt::Windows::UI::Xaml::FrameworkElement const &,HWND__ *,bool,winrt::Windows::Foundation::Rect const &>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,void>(v11 - 128);
   *v12 = &std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HMONITOR__ *,winrt::Windows::UI::Xaml::FrameworkElement const &,HWND__ *,bool,winrt::Windows::Foundation::Rect const &>::promise_type::`vftable';
   *(_OWORD *)(v12 + 13) = 0LL;
   *a1 = (__int64)(v12 + 2);
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a1);
-  v15[0] = 0LL;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v15);
+  v14[0] = 0LL;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v14);
   *(_BYTE *)(v11 + 176) = 0;
   winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::CalculateFlyoutBoundsAsync__ResumeCoro_1(v11);
   return a1;

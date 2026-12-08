@@ -30,15 +30,7 @@ __int64 __fastcall VIDMM_GLOBAL::DestroyContextAllocation(VIDMM_GLOBAL *this, st
   else
   {
     WdLogSingleEntry1(1LL, 2408LL);
-    DxgkLogInternalTriageEvent(
-      v7,
-      0x40000LL,
-      v8,
-      (__int64)L"Attempting to destroy a NULL context allocation.\n",
-      2408LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v7, 0x40000LL, v8);
     return 3221225485LL;
   }
 }

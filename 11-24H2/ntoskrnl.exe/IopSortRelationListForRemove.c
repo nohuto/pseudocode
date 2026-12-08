@@ -27,10 +27,9 @@ __int64 __fastcall IopSortRelationListForRemove(__int64 a1)
   __int64 v13; // r11
   __int64 *ProviderList; // r13
   __int64 *i; // rsi
-  char v16; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v17; // [rsp+68h] [rbp+10h] BYREF
+  __int64 v16; // [rsp+68h] [rbp+10h] BYREF
 
-  v17 = 0LL;
+  v16 = 0LL;
   if ( *(_BYTE *)(a1 + 8) )
   {
     return 0;
@@ -66,8 +65,8 @@ __int64 __fastcall IopSortRelationListForRemove(__int64 a1)
       ProviderList = PiGetProviderList(v8);
       for ( i = (__int64 *)*ProviderList; i != ProviderList; i = (__int64 *)*i )
       {
-        PiEnumerateProviderListEntry((__int64)i, (__int64)&v17, (__int64)&v16);
-        if ( v17 && PipIsDeviceInDeviceObjectList(*(int **)a1, v17, 0LL) )
+        PiEnumerateProviderListEntry((__int64)i, (__int64)&v16);
+        if ( v16 && PipIsDeviceInDeviceObjectList(*(int **)a1, v16, 0LL) )
         {
           v12 = 1;
           break;

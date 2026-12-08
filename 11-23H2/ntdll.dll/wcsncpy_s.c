@@ -29,7 +29,7 @@ errno_t __cdecl wcsncpy_s(wchar_t *Destination, rsize_t SizeInWords, const wchar
     if ( SizeInWords )
     {
 LABEL_4:
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return 22;
     }
     return 0;
@@ -112,6 +112,6 @@ LABEL_25:
   v5 = 22;
 LABEL_29:
   *Destination = 0;
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+  invalid_parameter();
   return v5;
 }

@@ -79,7 +79,7 @@ NTSTATUS NtManageHotPatch(
   int SourceSid; // [rsp+94h] [rbp-B4h] BYREF
   UNICODE_STRING v45; // [rsp+98h] [rbp-B0h] BYREF
   _DWORD Sid[17]; // [rsp+A8h] [rbp-A0h] BYREF
-  unsigned int v47; // [rsp+ECh] [rbp-5Ch] BYREF
+  int v47; // [rsp+ECh] [rbp-5Ch] BYREF
   int v48[4]; // [rsp+F0h] [rbp-58h] BYREF
 
   v4 = ReturnLength;

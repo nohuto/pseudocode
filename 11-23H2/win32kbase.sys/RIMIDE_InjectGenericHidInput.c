@@ -20,7 +20,7 @@ __int64 __fastcall RIMIDE_InjectGenericHidInput(__int64 a1, int a2, char *a3, un
 
   v4 = a4;
   v10 = (struct RIMDEV *)((a1 + 72) & -(__int64)(a1 != 0));
-  InputTraceLogging::RIM::InjectInput((__int64)v10, 1LL, 1LL);
+  InputTraceLogging::RIM::InjectInput((__int64)v10, 1LL);
   v7 = *(_QWORD *)(a1 + 408);
   v8 = *(_QWORD *)(a1 + 456);
   if ( !*(_DWORD *)(v8 + 16) )

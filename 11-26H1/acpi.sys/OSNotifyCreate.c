@@ -14,22 +14,21 @@
 
 __int64 __fastcall OSNotifyCreate(int a1, __int64 *a2)
 {
-  __int64 v4; // rdx
-  KIRQL v5; // si
+  KIRQL v4; // si
   int Device; // eax
-  int v7; // ebx
-  __int64 v8; // rdx
+  int v6; // ebx
+  __int64 v7; // rdx
 
-  v5 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
+  v4 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
   switch ( a1 )
   {
     case 6:
       Device = OSNotifyCreateDevice((ULONG_PTR)a2, 0LL);
       goto LABEL_4;
     case 10:
-      Device = OSNotifyCreateOperationRegion((__int64)a2, v4, (unsigned int)(a1 - 10));
+      Device = OSNotifyCreateOperationRegion((__int64)a2);
 LABEL_4:
-      v7 = Device;
+      v6 = Device;
       goto LABEL_5;
     case 11:
       Device = OSNotifyCreatePowerResource(a2);
@@ -51,22 +50,22 @@ LABEL_4:
       (LPGUID)&WPP_8260a3bc179634b52004a65d64c9ed63_Traceguids,
       a1);
   }
-  v7 = 0;
+  v6 = 0;
 LABEL_5:
-  KeReleaseSpinLock(&AcpiDeviceTreeLock, v5);
+  KeReleaseSpinLock(&AcpiDeviceTreeLock, v4);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     LODWORD(dword_14008B680) = *(_DWORD *)(*a2 + 40);
     byte_14008B684 = 0;
     WPP_RECORDER_SF_qsL(
       WPP_GLOBAL_Control->AutoLogContext,
-      v8,
+      v7,
       6u,
       0xBu,
       (LPGUID)&WPP_8260a3bc179634b52004a65d64c9ed63_Traceguids,
       a2,
       &dword_14008B680,
-      v7);
+      v6);
   }
   return 0LL;
 }

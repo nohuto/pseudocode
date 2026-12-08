@@ -36,7 +36,7 @@ __int64 __fastcall ndisPnPIrpSurpriseRemoval(
       (char)a2,
       &a2->pAdapterInstanceName->Length);
   }
-  NdisTraceLoggingDeviceRemoved((__int64)a2, 3u);
+  NdisTraceLoggingDeviceRemoved((__int64)a2, 3LL);
   ndisLogMiniportEvent(a2, 0x24u);
   _InterlockedOr((volatile signed __int32 *)&a2->InterlockedFlags, 0x200u);
   v8 = 0;

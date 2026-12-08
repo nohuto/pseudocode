@@ -190,7 +190,7 @@ LABEL_17:
   v86[0] = (ULONG_PTR)a2;
   *(_QWORD *)&v85 = &v85;
   memset(&v86[1], 0, 24);
-  v11 = CmpCreateHive(&v73, 2u, 0x8000LL, 0, 0LL, (__int64)v86, 0LL, 18415617, 0LL, 0LL, 0LL, (__int64)v87);
+  v11 = CmpCreateHive(&v73, 2u, 0x8000u, 0, 0LL, (__int64)v86, 0LL, 18415617, 0LL, 0LL, 0LL, (__int64)v87);
   if ( v11 < 0 )
   {
     goto LABEL_3;

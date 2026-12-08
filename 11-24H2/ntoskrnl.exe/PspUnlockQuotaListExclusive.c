@@ -16,5 +16,5 @@ __int64 __fastcall PspUnlockQuotaListExclusive(__int64 a1, volatile signed __int
     ExfTryToWakePushLock(a2);
   }
   KeAbPostRelease((ULONG_PTR)a2);
-  return KeLeaveCriticalRegionThread(a1);
+  return KeLeaveCriticalRegionThread();
 }

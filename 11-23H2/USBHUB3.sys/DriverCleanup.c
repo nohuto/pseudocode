@@ -34,7 +34,7 @@ NTSTATUS __fastcall DriverCleanup(__int64 a1)
   WppCleanupKm(v3);
   if ( *(_BYTE *)(v2 + 92) )
   {
-    SleepstudyHelper_Uninitialize(*(_QWORD *)(v2 + 96));
+    SleepstudyHelper_Uninitialize();
   }
   if ( _InterlockedExchangeAdd(&g_AssertsOperational, 0) )
   {

@@ -91,34 +91,33 @@ __int64 __fastcall xxxOldNextWindow(unsigned int a1)
   __int64 v56; // rbx
   __int64 v57; // rbx
   __int64 v58; // rbx
-  __int64 v59; // rdx
-  _QWORD v60[3]; // [rsp+90h] [rbp-80h] BYREF
-  __int64 v61[2]; // [rsp+A8h] [rbp-68h] BYREF
-  __int128 v62; // [rsp+B8h] [rbp-58h]
-  __int128 v63; // [rsp+C8h] [rbp-48h]
-  __int128 v64; // [rsp+D8h] [rbp-38h] BYREF
-  __int64 v65; // [rsp+E8h] [rbp-28h]
-  __int128 v66; // [rsp+F0h] [rbp-20h] BYREF
-  __int64 v67; // [rsp+100h] [rbp-10h]
-  __int64 v68[4]; // [rsp+110h] [rbp+0h] BYREF
-  __int128 v69; // [rsp+130h] [rbp+20h] BYREF
-  __int64 v70; // [rsp+140h] [rbp+30h]
-  __int128 v71; // [rsp+148h] [rbp+38h] BYREF
-  __int64 v72; // [rsp+158h] [rbp+48h]
-  struct tagSwitchWndInfo *v73; // [rsp+1B0h] [rbp+A0h] BYREF
+  _QWORD v59[3]; // [rsp+90h] [rbp-80h] BYREF
+  __int64 v60[2]; // [rsp+A8h] [rbp-68h] BYREF
+  __int128 v61; // [rsp+B8h] [rbp-58h]
+  __int128 v62; // [rsp+C8h] [rbp-48h]
+  __int128 v63; // [rsp+D8h] [rbp-38h] BYREF
+  __int64 v64; // [rsp+E8h] [rbp-28h]
+  __int128 v65; // [rsp+F0h] [rbp-20h] BYREF
+  __int64 v66; // [rsp+100h] [rbp-10h]
+  __int64 v67[4]; // [rsp+110h] [rbp+0h] BYREF
+  __int128 v68; // [rsp+130h] [rbp+20h] BYREF
+  __int64 v69; // [rsp+140h] [rbp+30h]
+  __int128 v70; // [rsp+148h] [rbp+38h] BYREF
+  __int64 v71; // [rsp+158h] [rbp+48h]
+  struct tagSwitchWndInfo *v72; // [rsp+1B0h] [rbp+A0h] BYREF
 
   v1 = a1;
   v2 = 0;
-  v67 = 0LL;
-  v65 = 0LL;
-  result = gptiCurrent;
-  *(_OWORD *)v61 = 0LL;
-  v60[2] = 0LL;
-  v62 = 0LL;
-  v63 = 0LL;
-  v73 = 0LL;
   v66 = 0LL;
   v64 = 0LL;
+  result = gptiCurrent;
+  *(_OWORD *)v60 = 0LL;
+  v59[2] = 0LL;
+  v61 = 0LL;
+  v62 = 0LL;
+  v72 = 0LL;
+  v65 = 0LL;
+  v63 = 0LL;
   if ( gspwndAltTab )
   {
     return result;
@@ -130,28 +129,28 @@ __int64 __fastcall xxxOldNextWindow(unsigned int a1)
     return result;
   }
   v5 = *(_QWORD *)(result + 128);
-  v60[0] = *(_QWORD *)(gptiCurrent + 424LL);
-  *(_QWORD *)(gptiCurrent + 424LL) = v60;
-  v60[1] = v4;
+  v59[0] = *(_QWORD *)(gptiCurrent + 424LL);
+  *(_QWORD *)(gptiCurrent + 424LL) = v59;
+  v59[1] = v4;
   HMLockObject(v5);
   xxxCapture(gptiCurrent, v4, 4LL);
-  *(_QWORD *)&v62 = v1;
+  *(_QWORD *)&v61 = v1;
   inited = 0LL;
   if ( (_WORD)v1 != 9 )
   {
     goto LABEL_20;
   }
+  v68 = 0LL;
   v69 = 0LL;
-  v70 = 0LL;
   KeyState = _GetKeyState(16);
-  inited = (__int64)InitSwitchWndInfo(&v73, (struct tagWND *)v4, KeyState < 0);
-  if ( v73 )
+  inited = (__int64)InitSwitchWndInfo(&v72, (struct tagWND *)v4, KeyState < 0);
+  if ( v72 )
   {
-    v72 = 0LL;
     v71 = 0LL;
-    *((_DWORD *)v73 + 27) = 1;
-    ThreadLock(inited, (__int64)&v71);
-    PushW32ThreadLock((__int64)&v73, &v69, (__int64)RemoveSwitchWindowInfo);
+    v70 = 0LL;
+    *((_DWORD *)v72 + 27) = 1;
+    ThreadLock(inited, (__int64)&v70);
+    PushW32ThreadLock((__int64)&v72, &v68, (__int64)RemoveSwitchWindowInfo);
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTellMeIf", 0x20000, 2310);
     CurrentProcessWin32Process = (_QWORD *)PsGetCurrentProcessWin32Process(v8);
     if ( !CurrentProcessWin32Process || !*CurrentProcessWin32Process )
@@ -170,8 +169,8 @@ __int64 __fastcall xxxOldNextWindow(unsigned int a1)
 LABEL_10:
       v13 = 0;
     }
-    SmartObjStackRefBase<tagMENU>::Init(v68, 0LL);
-    v68[2] = 0LL;
+    SmartObjStackRefBase<tagMENU>::Init(v67, 0LL);
+    v67[2] = 0LL;
     Window = xxxCreateWindowEx(
                385,
                32771LL,
@@ -183,32 +182,32 @@ LABEL_10:
                0xAu,
                0xAu,
                0LL,
-               (__int64)v68,
+               (__int64)v67,
                0LL,
                0LL,
                2,
                0x400u,
                v13,
                0LL);
-    SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v68);
+    SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v67);
     if ( gspwndAltTab )
     {
-      PostMessage((unsigned __int64)gspwndAltTab, 16LL, 0LL, 0LL);
+      PostMessage((struct tagWND *)gspwndAltTab, 0x10u, 0LL, 0LL);
     }
     ThreadWin32Thread = W32GetThreadWin32Thread((__int64)KeGetCurrentThread());
-    v68[1] = Window;
-    *(_QWORD *)(ThreadWin32Thread + 16) = v69;
-    v68[0] = (__int64)&gspwndAltTab;
-    HMAssignmentLock((__int64)v68, 0LL);
+    v67[1] = Window;
+    *(_QWORD *)(ThreadWin32Thread + 16) = v68;
+    v67[0] = (__int64)&gspwndAltTab;
+    HMAssignmentLock((__int64)v67, 0LL);
     v16 = gspwndAltTab;
     if ( gspwndAltTab )
     {
       v20 = gspwndAltTab;
-      *(_QWORD *)&v64 = *(_QWORD *)(gptiCurrent + 424LL);
-      *(_QWORD *)(gptiCurrent + 424LL) = &v64;
-      *((_QWORD *)&v64 + 1) = v16;
+      *(_QWORD *)&v63 = *(_QWORD *)(gptiCurrent + 424LL);
+      *(_QWORD *)(gptiCurrent + 424LL) = &v63;
+      *((_QWORD *)&v63 + 1) = v16;
       HMLockObject((__int64)v20);
-      v21 = v73;
+      v21 = v72;
       v22 = safe_cast_fnid_to_PSWITCHWND((__int64)v16);
       if ( v22 )
       {
@@ -219,7 +218,7 @@ LABEL_10:
     }
     else
     {
-      RemoveSwitchWindowInfo(&v73);
+      RemoveSwitchWindowInfo(&v72);
     }
     inited = ThreadUnlock1(v18, v17, v19);
   }
@@ -244,20 +243,20 @@ LABEL_20:
     if ( gspwndAltTab )
     {
       v33 = gspwndAltTab;
-      *(_QWORD *)&v64 = *(_QWORD *)(gptiCurrent + 424LL);
-      *(_QWORD *)(gptiCurrent + 424LL) = &v64;
-      *((_QWORD *)&v64 + 1) = v32;
+      *(_QWORD *)&v63 = *(_QWORD *)(gptiCurrent + 424LL);
+      *(_QWORD *)(gptiCurrent + 424LL) = &v63;
+      *((_QWORD *)&v63 + 1) = v32;
       HMLockObject((__int64)v33);
       v34 = 0LL;
       do
       {
-        v73 = Getpswi(v32);
-        if ( !v73 )
+        v72 = Getpswi(v32);
+        if ( !v72 )
         {
           break;
         }
         v38 = _GetKeyState(16);
-        v39 = xxxMoveSwitchWndHilite(v32, v73, v38 < 0);
+        v39 = xxxMoveSwitchWndHilite(v32, v72, v38 < 0);
         if ( v34 )
         {
           if ( v34 == v39 )
@@ -290,9 +289,9 @@ LABEL_20:
       }
       if ( (*(_BYTE *)(v4[5] + 24) & 8) == 0 )
       {
-        *(_QWORD *)&v66 = *(_QWORD *)(gptiCurrent + 424LL);
-        *(_QWORD *)(gptiCurrent + 424LL) = &v66;
-        *((_QWORD *)&v66 + 1) = v41;
+        *(_QWORD *)&v65 = *(_QWORD *)(gptiCurrent + 424LL);
+        *(_QWORD *)(gptiCurrent + 424LL) = &v65;
+        *((_QWORD *)&v65 + 1) = v41;
         HMLockObject((__int64)v41);
         xxxSetWindowPos((struct tagWND *)v4, (__int64 *)1, 0, 0, 0, 0, 25619);
         inited = ThreadUnlock1(v43, v42, v44);
@@ -306,7 +305,7 @@ LABEL_20:
   v31 = inited;
   v4 = (__int64 *)inited;
 LABEL_38:
-  ThreadLockExchange(v31, (__int64)v60);
+  ThreadLockExchange(v31, (__int64)v59);
   do
   {
     while ( 1 )
@@ -328,7 +327,7 @@ LABEL_39:
               {
                 LODWORD(v45) = 0;
               }
-              while ( !(unsigned int)xxxInternalGetMessage(v61, 0LL, 0, 0, 2, 0) )
+              while ( !(unsigned int)xxxInternalGetMessage(v60, 0LL, 0, 0, 2, 0) )
               {
                 xxxWaitMessageEx(0x3CFFu, 0LL, 0LL);
               }
@@ -336,22 +335,22 @@ LABEL_39:
               if ( !v4 )
               {
                 v4 = *(__int64 **)(*(_QWORD *)(gptiCurrent + 440LL) + 128LL);
-                ThreadLockExchange((__int64)v4, (__int64)v60);
+                ThreadLockExchange((__int64)v4, (__int64)v59);
               }
-              if ( !(unsigned int)xxxCallMsgFilter((unsigned int *)v61, 6u) )
+              if ( !(unsigned int)xxxCallMsgFilter((unsigned int *)v60, 6) )
               {
                 break;
               }
-              xxxInternalGetMessage(v61, 0LL, v61[1], v61[1], 1, 0);
+              xxxInternalGetMessage(v60, 0LL, v60[1], v60[1], 1, 0);
             }
-            if ( LODWORD(v61[1]) == 260 && gspwndAltTab )
+            if ( LODWORD(v60[1]) == 260 && gspwndAltTab )
             {
-              if ( (unsigned __int16)v62 > 0x1Bu )
+              if ( (unsigned __int16)v61 > 0x1Bu )
               {
                 goto LABEL_52;
               }
               v46 = 134283776;
-              if ( !_bittest(&v46, (unsigned __int16)v62) )
+              if ( !_bittest(&v46, (unsigned __int16)v61) )
               {
                 goto LABEL_52;
               }
@@ -360,20 +359,20 @@ LABEL_39:
             {
               v46 = 134283776;
             }
-            if ( LODWORD(v61[1]) <= 0x202 )
+            if ( LODWORD(v60[1]) <= 0x202 )
             {
               break;
             }
-            if ( LODWORD(v61[1]) == 516
-              || LODWORD(v61[1]) == 517
-              || LODWORD(v61[1]) == 519
-              || LODWORD(v61[1]) == 520
-              || LODWORD(v61[1]) == 523
-              || LODWORD(v61[1]) == 524 )
+            if ( LODWORD(v60[1]) == 516
+              || LODWORD(v60[1]) == 517
+              || LODWORD(v60[1]) == 519
+              || LODWORD(v60[1]) == 520
+              || LODWORD(v60[1]) == 523
+              || LODWORD(v60[1]) == 524 )
             {
               goto LABEL_52;
             }
-            v55 = LODWORD(v61[1]) == 786;
+            v55 = LODWORD(v60[1]) == 786;
 LABEL_107:
             if ( v55 )
             {
@@ -387,35 +386,35 @@ LABEL_107:
             {
               LODWORD(v58) = 0;
             }
-            xxxInternalGetMessage(v61, 0LL, v61[1], v61[1], 1, 0);
-            xxxTranslateMessage((__int64)v61, 0);
-            xxxDispatchMessage((__int64)v61, v59);
+            xxxInternalGetMessage(v60, 0LL, v60[1], v60[1], 1, 0);
+            xxxTranslateMessage((__int64)v60, 0);
+            xxxDispatchMessage((__int64)v60);
             v4 = (__int64 *)HMValidateHandleNoSecure(v58, 1);
             if ( !v4 )
             {
               v4 = *(__int64 **)(*(_QWORD *)(gptiCurrent + 440LL) + 128LL);
-              ThreadLockExchange((__int64)v4, (__int64)v60);
+              ThreadLockExchange((__int64)v4, (__int64)v59);
             }
           }
-          if ( LODWORD(v61[1]) == 514 || LODWORD(v61[1]) == 75 )
+          if ( LODWORD(v60[1]) == 514 || LODWORD(v60[1]) == 75 )
           {
             goto LABEL_52;
           }
-          if ( LODWORD(v61[1]) == 256 || LODWORD(v61[1]) == 257 )
+          if ( LODWORD(v60[1]) == 256 || LODWORD(v60[1]) == 257 )
           {
             break;
           }
-          if ( LODWORD(v61[1]) != 260 )
+          if ( LODWORD(v60[1]) != 260 )
           {
-            if ( LODWORD(v61[1]) != 261 && LODWORD(v61[1]) != 262 && LODWORD(v61[1]) != 512 )
+            if ( LODWORD(v60[1]) != 261 && LODWORD(v60[1]) != 262 && LODWORD(v60[1]) != 512 )
             {
-              v55 = LODWORD(v61[1]) == 513;
+              v55 = LODWORD(v60[1]) == 513;
               goto LABEL_107;
             }
             break;
           }
-          LODWORD(v1) = (unsigned __int16)v62;
-          if ( (unsigned __int16)v62 > 0x1Bu || !_bittest(&v46, (unsigned __int16)v62) )
+          LODWORD(v1) = (unsigned __int16)v61;
+          if ( (unsigned __int16)v61 > 0x1Bu || !_bittest(&v46, (unsigned __int16)v61) )
           {
             goto LABEL_54;
           }
@@ -427,12 +426,12 @@ LABEL_107:
           {
             LODWORD(v56) = 0;
           }
-          xxxInternalGetMessage(v61, 0LL, v61[1], v61[1], 1, 0);
+          xxxInternalGetMessage(v60, 0LL, v60[1], v60[1], 1, 0);
           v4 = (__int64 *)HMValidateHandleNoSecure(v56, 1);
           if ( !v4 )
           {
             v4 = *(__int64 **)(*(_QWORD *)(gptiCurrent + 440LL) + 128LL);
-            ThreadLockExchange((__int64)v4, (__int64)v60);
+            ThreadLockExchange((__int64)v4, (__int64)v59);
           }
           if ( (_DWORD)v1 == 9 )
           {
@@ -447,23 +446,23 @@ LABEL_107:
         {
           LODWORD(v57) = 0;
         }
-        xxxInternalGetMessage(v61, 0LL, v61[1], v61[1], 1, 0);
+        xxxInternalGetMessage(v60, 0LL, v60[1], v60[1], 1, 0);
         v4 = (__int64 *)HMValidateHandleNoSecure(v57, 1);
         if ( !v4 )
         {
           v4 = *(__int64 **)(*(_QWORD *)(gptiCurrent + 440LL) + 128LL);
-          ThreadLockExchange((__int64)v4, (__int64)v60);
+          ThreadLockExchange((__int64)v4, (__int64)v59);
         }
-        if ( ((LODWORD(v61[1]) - 257) & 0xFFFFFFFB) == 0 )
+        if ( ((LODWORD(v60[1]) - 257) & 0xFFFFFFFB) == 0 )
         {
           break;
         }
-        if ( LODWORD(v61[1]) == 256 )
+        if ( LODWORD(v60[1]) == 256 )
         {
           goto LABEL_52;
         }
       }
-      if ( (_WORD)v62 != 18 )
+      if ( (_WORD)v61 != 18 )
       {
         break;
       }
@@ -473,12 +472,12 @@ LABEL_107:
       }
     }
   }
-  while ( (_WORD)v62 != 27 );
+  while ( (_WORD)v61 != 27 );
   if ( gspwndAltTab )
   {
 LABEL_52:
     v4 = *(__int64 **)(*(_QWORD *)(gptiCurrent + 440LL) + 128LL);
-    ThreadLockExchange((__int64)v4, (__int64)v60);
+    ThreadLockExchange((__int64)v4, (__int64)v59);
 LABEL_53:
     v2 = 0;
     goto LABEL_54;
@@ -496,9 +495,9 @@ LABEL_54:
       {
         if ( v48 != (struct tagWND *)v4 )
         {
-          *(_QWORD *)&v66 = *(_QWORD *)(gptiCurrent + 424LL);
-          *(_QWORD *)(gptiCurrent + 424LL) = &v66;
-          *((_QWORD *)&v66 + 1) = v48;
+          *(_QWORD *)&v65 = *(_QWORD *)(gptiCurrent + 424LL);
+          *(_QWORD *)(gptiCurrent + 424LL) = &v65;
+          *((_QWORD *)&v65 + 1) = v48;
           HMLockObject((__int64)v48);
           xxxSetWindowPos(v48, (__int64 *)1, 0, 0, 0, 0, 25619);
           ThreadUnlock1(v50, v49, v51);
@@ -513,7 +512,7 @@ LABEL_54:
     {
       if ( v47 )
       {
-        PostMessage((unsigned __int64)v4, 274LL, 0xF120uLL, 0LL);
+        PostMessage((struct tagWND *)v4, 0x112u, 0xF120uLL, 0LL);
       }
     }
   }

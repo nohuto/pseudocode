@@ -11,30 +11,24 @@
 
 __int64 __fastcall CImageData::_GetProperty(Gdiplus::Image **this, __int64 a2, struct tagVARIANT *a3, VARTYPE a4)
 {
-  unsigned int v7; // r15d
   unsigned int PropertyItemSize; // eax
-  unsigned int v9; // r14d
-  int v10; // ebx
-  struct Gdiplus::PropertyItem *v11; // rax
-  struct Gdiplus::PropertyItem *v12; // rsi
-  CImageData *v13; // rcx
+  int v8; // ebx
+  struct Gdiplus::PropertyItem *v9; // rsi
+  CImageData *v10; // rcx
 
   *(_OWORD *)&a3->vt = 0LL;
   a3->pRecInfo = 0LL;
-  v7 = a2;
   PropertyItemSize = Gdiplus::Image::GetPropertyItemSize(this[13], a2);
-  v9 = PropertyItemSize;
   if ( PropertyItemSize )
   {
-    v11 = (struct Gdiplus::PropertyItem *)LocalAlloc(0x40u, PropertyItemSize);
-    v10 = 0;
-    v12 = v11;
-    if ( !v11
-      || (!(unsigned int)Gdiplus::Image::GetPropertyItem((__int64)this[13], v7, v9, (__int64)v11)
-        ? (v10 = CImageData::_PropImgToVariant(v13, v12, a3))
-        : (v10 = -2147467259),
-          LocalFree(v12),
-          v10 >= 0) )
+    v8 = 0;
+    v9 = (struct Gdiplus::PropertyItem *)LocalAlloc(0x40u, PropertyItemSize);
+    if ( !v9
+      || (!(unsigned int)Gdiplus::Image::GetPropertyItem((__int64)this[13])
+        ? (v8 = CImageData::_PropImgToVariant(v10, v9, a3))
+        : (v8 = -2147467259),
+          LocalFree(v9),
+          v8 >= 0) )
     {
       if ( a3->vt != a4 )
       {
@@ -46,5 +40,5 @@ __int64 __fastcall CImageData::_GetProperty(Gdiplus::Image **this, __int64 a2, s
   {
     return (unsigned int)-2147467259;
   }
-  return (unsigned int)v10;
+  return (unsigned int)v8;
 }

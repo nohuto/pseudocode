@@ -117,7 +117,7 @@ void __fastcall DwmNotifyChildrenCreateDestroy(const struct tagDESKTOP *a1, int 
             ProcessSequenceNumber);
           DwmChildRectChange((struct tagWND *)v7);
           DirtyVisRgnTrackers(v7);
-          WindowMargins::CheckForChanges((struct tagWND *)v7, 0LL);
+          WindowMargins::CheckForChanges((struct tagWND *)v7, 0);
           if ( (*(_BYTE *)(*(_QWORD *)(v7 + 40) + 26LL) & 8) != 0 && IsTopLevelWindow(v7) )
           {
             SendDwmIconChange(v19);

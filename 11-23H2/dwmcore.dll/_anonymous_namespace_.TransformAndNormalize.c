@@ -17,14 +17,13 @@ struct D2DVector3 *__fastcall anonymous_namespace_::TransformAndNormalize(
   const struct D2DMatrix *v5; // r8
   const struct D2DVector3 *v6; // rax
   struct D2DVector3 *v7; // rcx
-  __int64 v8; // r8
 
   *(_QWORD *)a1 = *(_QWORD *)a2;
   *((_DWORD *)a1 + 2) = *(_DWORD *)(a2 + 8);
   if ( !D2DMatrixIsIdentity(a3) )
   {
     v6 = D3DXVec3TransformCoord(a1, v4, v5);
-    D3DXVec3Normalize(v7, v6, v8);
+    D3DXVec3Normalize(v7, v6);
   }
   return a1;
 }

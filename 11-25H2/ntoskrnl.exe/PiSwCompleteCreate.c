@@ -28,154 +28,154 @@
  *     RtlStringCbCopyW
  */
 
-void __fastcall PiSwCompleteCreate(_QWORD *SiloContext, __int64 a2)
+void __fastcall PiSwCompleteCreate(_QWORD *SiloContext)
 {
-  __int64 v3; // r15
-  unsigned __int16 *v4; // r13
-  PVOID *v5; // r14
-  __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 *v8; // rax
-  __int64 v9; // rdi
-  __int64 v10; // rax
-  void *v11; // rcx
-  _WORD *v12; // rcx
-  unsigned __int64 v13; // rdx
+  __int64 v2; // r15
+  unsigned __int16 *v3; // r13
+  PVOID *v4; // r14
+  __int64 v5; // rcx
+  __int64 v6; // r8
+  __int64 *v7; // rax
+  __int64 v8; // rdi
+  __int64 v9; // rax
+  void *v10; // rcx
+  _WORD *v11; // rcx
+  unsigned __int64 v12; // rdx
   signed int PWSTR; // ebx
-  __int64 v15; // r8
-  __int64 v16; // rcx
+  __int64 v14; // r8
+  __int64 v15; // rcx
   __int64 *j; // rsi
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  PVOID v20; // rcx
-  __int64 v21; // rax
-  PVOID v22; // rcx
-  unsigned __int16 **v23; // rsi
-  const WCHAR *v24; // rsi
-  struct _DEVICE_OBJECT *v25; // r12
-  __int64 v26; // rax
-  __int64 v27; // rsi
-  _WORD *v28; // rax
-  unsigned __int64 v29; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // r8
+  PVOID v19; // rcx
+  __int64 v20; // rax
+  PVOID v21; // rcx
+  unsigned __int16 **v22; // rsi
+  const WCHAR *v23; // rsi
+  struct _DEVICE_OBJECT *v24; // r12
+  __int64 v25; // rax
+  __int64 v26; // rsi
+  _WORD *v27; // rax
+  unsigned __int64 v28; // rdx
   unsigned __int64 i; // r8
-  PVOID *v31; // rcx
-  PVOID *v32; // rax
-  __int64 v33; // rcx
+  PVOID *v30; // rcx
+  PVOID *v31; // rax
+  __int64 v32; // rcx
   NTSTATUS DeviceInterfaceReferenceString; // eax
-  char v35; // bl
-  __int64 v36; // [rsp+38h] [rbp-D0h] BYREF
-  PVOID v37; // [rsp+40h] [rbp-C8h] BYREF
-  PVOID *v38; // [rsp+48h] [rbp-C0h]
-  __int64 v39; // [rsp+50h] [rbp-B8h] BYREF
-  PVOID *v40; // [rsp+58h] [rbp-B0h] BYREF
-  __int64 v41; // [rsp+60h] [rbp-A8h] BYREF
+  char v34; // bl
+  __int64 v35; // [rsp+38h] [rbp-D0h] BYREF
+  PVOID v36; // [rsp+40h] [rbp-C8h] BYREF
+  PVOID *v37; // [rsp+48h] [rbp-C0h]
+  __int64 v38; // [rsp+50h] [rbp-B8h] BYREF
+  PVOID *v39; // [rsp+58h] [rbp-B0h] BYREF
+  __int64 v40; // [rsp+60h] [rbp-A8h] BYREF
   PVOID Object; // [rsp+68h] [rbp-A0h]
-  __int64 v43; // [rsp+70h] [rbp-98h]
+  __int64 v42; // [rsp+70h] [rbp-98h]
   PCWSTR SourceString; // [rsp+78h] [rbp-90h] BYREF
-  PVOID **v45; // [rsp+80h] [rbp-88h] BYREF
+  PVOID **v44; // [rsp+80h] [rbp-88h] BYREF
   PVOID P[2]; // [rsp+88h] [rbp-80h] BYREF
   UNICODE_STRING DestinationString; // [rsp+98h] [rbp-70h] BYREF
-  __int128 v48; // [rsp+A8h] [rbp-60h] BYREF
-  __int128 v49; // [rsp+B8h] [rbp-50h]
-  __int128 v50; // [rsp+C8h] [rbp-40h]
+  __int128 v47; // [rsp+A8h] [rbp-60h] BYREF
+  __int128 v48; // [rsp+B8h] [rbp-50h]
+  __int128 v49; // [rsp+C8h] [rbp-40h]
   GUID InterfaceClassGuid; // [rsp+D8h] [rbp-30h] BYREF
-  WCHAR v52[264]; // [rsp+E8h] [rbp-20h] BYREF
+  WCHAR v51[264]; // [rsp+E8h] [rbp-20h] BYREF
 
-  v38 = &v37;
-  v40 = 0LL;
-  LODWORD(v36) = 0;
-  v37 = &v37;
+  v37 = &v36;
+  v39 = 0LL;
+  LODWORD(v35) = 0;
+  v36 = &v36;
+  v2 = 0LL;
+  LODWORD(v40) = 0;
   v3 = 0LL;
-  LODWORD(v41) = 0;
+  v42 = 0LL;
   v4 = 0LL;
-  v43 = 0LL;
-  v5 = 0LL;
-  v45 = 0LL;
+  v44 = 0LL;
   InterfaceClassGuid = 0LL;
   Object = 0LL;
   DestinationString = 0LL;
-  LODWORD(v39) = 0;
+  LODWORD(v38) = 0;
   *(_OWORD *)P = 0LL;
+  v47 = 0LL;
   v48 = 0LL;
   v49 = 0LL;
-  v50 = 0LL;
-  PiSwLock(SiloContext, a2);
-  v8 = (__int64 *)SiloContext[8];
-  v9 = *v8;
-  if ( !*v8 )
+  PiSwLock();
+  v7 = (__int64 *)SiloContext[8];
+  v8 = *v7;
+  if ( !*v7 )
   {
     PWSTR = -1073741811;
     goto LABEL_17;
   }
-  *((_DWORD *)v8 + 2) &= 0xFFFFFFF9;
-  v10 = SiloContext[39];
-  v4 = (unsigned __int16 *)(*(_QWORD *)(v10 + 40) + 40LL);
+  *((_DWORD *)v7 + 2) &= 0xFFFFFFF9;
+  v9 = SiloContext[39];
+  v3 = (unsigned __int16 *)(*(_QWORD *)(v9 + 40) + 40LL);
   if ( (byte_140EF0314 & 0x40) != 0 )
   {
     McTemplateK0zzz_EtwWriteTransfer(
-      v6,
+      v5,
       (const EVENT_DESCRIPTOR *)KMPnPEvt_SwDevice_DeviceEnumerated,
-      v7,
-      *(const wchar_t **)(v9 + 8),
-      *(const wchar_t **)(v9 + 16),
-      *(const wchar_t **)(*(_QWORD *)(v10 + 40) + 48LL));
+      v6,
+      *(const wchar_t **)(v8 + 8),
+      *(const wchar_t **)(v8 + 16),
+      *(const wchar_t **)(*(_QWORD *)(v9 + 40) + 48LL));
   }
-  v11 = *(void **)(v9 + 80);
-  if ( v11 )
+  v10 = *(void **)(v8 + 80);
+  if ( v10 )
   {
-    ExFreePoolWithTag(v11, 'WpnP');
-    *(_OWORD *)(v9 + 72) = 0LL;
+    ExFreePoolWithTag(v10, 'WpnP');
+    *(_OWORD *)(v8 + 72) = 0LL;
   }
-  v12 = (_WORD *)*((_QWORD *)v4 + 1);
-  v13 = ((unsigned __int64)*v4 >> 1) + 1;
+  v11 = (_WORD *)*((_QWORD *)v3 + 1);
+  v12 = ((unsigned __int64)*v3 >> 1) + 1;
   SourceString = 0LL;
-  PWSTR = PnpAllocatePWSTR(v12, v13, 0x57706E50u, (PVOID *)&SourceString);
+  PWSTR = PnpAllocatePWSTR(v11, v12, 0x57706E50u, (PVOID *)&SourceString);
   if ( PWSTR >= 0 )
   {
-    RtlInitUnicodeString((PUNICODE_STRING)(v9 + 72), SourceString);
-    *(_DWORD *)(v9 + 4) |= 4u;
-    if ( !*(_QWORD *)(v9 + 88) )
+    RtlInitUnicodeString((PUNICODE_STRING)(v8 + 72), SourceString);
+    *(_DWORD *)(v8 + 4) |= 4u;
+    if ( !*(_QWORD *)(v8 + 88) )
     {
-      v16 = *(_QWORD *)(v9 + 144);
-      if ( v16 )
+      v15 = *(_QWORD *)(v8 + 144);
+      if ( v15 )
       {
-        if ( _InterlockedExchange64((volatile __int64 *)(v16 + 104), 0LL) )
+        if ( _InterlockedExchange64((volatile __int64 *)(v15 + 104), 0LL) )
         {
-          v3 = *(_QWORD *)(v9 + 144);
-          *(_QWORD *)(v9 + 144) = 0LL;
-          if ( v3 )
+          v2 = *(_QWORD *)(v8 + 144);
+          *(_QWORD *)(v8 + 144) = 0LL;
+          if ( v2 )
           {
-            v27 = *(_QWORD *)(v3 + 184);
+            v26 = *(_QWORD *)(v2 + 184);
             PWSTR = RtlStringCbCopyW(
-                      *(NTSTRSAFE_PWSTR *)(v3 + 24),
-                      *(unsigned int *)(v27 + 8),
-                      *(NTSTRSAFE_PCWSTR *)(v9 + 80));
+                      *(NTSTRSAFE_PWSTR *)(v2 + 24),
+                      *(unsigned int *)(v26 + 8),
+                      *(NTSTRSAFE_PCWSTR *)(v8 + 80));
             if ( PWSTR >= 0 )
             {
-              v28 = *(_WORD **)(v3 + 24);
-              if ( v28 )
+              v27 = *(_WORD **)(v2 + 24);
+              if ( v27 )
               {
-                v29 = (unsigned __int64)*(unsigned int *)(v27 + 8) >> 1;
-                for ( i = v29; v29; --v29 )
+                v28 = (unsigned __int64)*(unsigned int *)(v26 + 8) >> 1;
+                for ( i = v28; v28; --v28 )
                 {
-                  if ( !*v28 )
+                  if ( !*v27 )
                   {
                     break;
                   }
-                  ++v28;
+                  ++v27;
                 }
-                PWSTR = v29 == 0 ? 0xC000000D : 0;
-                if ( v29 )
+                PWSTR = v28 == 0 ? 0xC000000D : 0;
+                if ( v28 )
                 {
-                  v15 = i - v29;
+                  v14 = i - v28;
                 }
                 else
                 {
-                  v15 = 0LL;
+                  v14 = 0LL;
                 }
-                if ( v29 )
+                if ( v28 )
                 {
-                  v43 = 2 * v15;
+                  v42 = 2 * v14;
                   goto LABEL_10;
                 }
               }
@@ -183,41 +183,41 @@ void __fastcall PiSwCompleteCreate(_QWORD *SiloContext, __int64 a2)
               {
                 PWSTR = -1073741811;
               }
-              v43 = 0LL;
+              v42 = 0LL;
             }
 LABEL_16:
-            v5 = v40;
+            v4 = v39;
             goto LABEL_17;
           }
         }
       }
 LABEL_10:
-      LODWORD(v39) = *(_DWORD *)(v9 + 164);
-      v49 = 0x19uLL;
-      *((_QWORD *)&v50 + 1) = &v39;
-      v48 = DEVPKEY_Device_CreatorProcessId;
-      *(_QWORD *)&v50 = 0x400000007LL;
-      PWSTR = PnpCopyDevPropertyArray(*(_DWORD *)(v9 + 176), *(_QWORD *)(v9 + 168), v15, &v36, (PVOID *)&v40);
+      LODWORD(v38) = *(_DWORD *)(v8 + 164);
+      v48 = 0x19uLL;
+      *((_QWORD *)&v49 + 1) = &v38;
+      v47 = DEVPKEY_Device_CreatorProcessId;
+      *(_QWORD *)&v49 = 0x400000007LL;
+      PWSTR = PnpCopyDevPropertyArray(*(_DWORD *)(v8 + 176), *(_QWORD *)(v8 + 168), v14, &v35, (PVOID *)&v39);
       if ( PWSTR >= 0 )
       {
-        for ( j = *(__int64 **)(v9 + 184); j != (__int64 *)(v9 + 184); j = (__int64 *)*j )
+        for ( j = *(__int64 **)(v8 + 184); j != (__int64 *)(v8 + 184); j = (__int64 *)*j )
         {
-          PWSTR = PiSwInterfaceCreate((_WORD *)j[2], j[3], *((_DWORD *)j + 8), (PVOID *)&v45);
+          PWSTR = PiSwInterfaceCreate((_WORD *)j[2], j[3], *((_DWORD *)j + 8), (PVOID *)&v44);
           if ( PWSTR < 0 )
           {
             goto LABEL_16;
           }
-          v31 = v38;
-          if ( *v38 != &v37 )
+          v30 = v37;
+          if ( *v37 != &v36 )
           {
 LABEL_36:
             __fastfail(3u);
           }
-          v32 = (PVOID *)v45;
-          *v45 = &v37;
-          v32[1] = v31;
-          *v31 = v32;
-          v38 = v32;
+          v31 = (PVOID *)v44;
+          *v44 = &v36;
+          v31[1] = v30;
+          *v30 = v31;
+          v37 = v31;
         }
         Object = SiloContext;
         PsReferenceSiloContext(SiloContext);
@@ -230,32 +230,32 @@ LABEL_17:
   KeLeaveCriticalRegion();
   if ( PWSTR >= 0 )
   {
-    v23 = (unsigned __int16 **)(v4 + 4);
-    if ( !*((_QWORD *)&v50 + 1) || (PWSTR = PiSwPropertySet(*v23, 1u, (__int64)&v48, 1u), PWSTR >= 0) )
+    v22 = (unsigned __int16 **)(v3 + 4);
+    if ( !*((_QWORD *)&v49 + 1) || (PWSTR = PiSwPropertySet(*v22, 1u, (__int64)&v47, 1u), PWSTR >= 0) )
     {
-      if ( !v5 || (PWSTR = PiSwPropertySet(*v23, 1u, (__int64)v5, v36), PWSTR >= 0) )
+      if ( !v4 || (PWSTR = PiSwPropertySet(*v22, 1u, (__int64)v4, v35), PWSTR >= 0) )
       {
-        v24 = (const WCHAR *)v37;
-        if ( v37 != &v37 )
+        v23 = (const WCHAR *)v36;
+        if ( v36 != &v36 )
         {
-          v25 = (struct _DEVICE_OBJECT *)Object;
+          v24 = (struct _DEVICE_OBJECT *)Object;
           do
           {
-            PWSTR = CmGetDeviceInterfaceClassGuid(v18, *((const WCHAR **)v24 + 2), &InterfaceClassGuid);
+            PWSTR = CmGetDeviceInterfaceClassGuid(v17, *((const WCHAR **)v23 + 2), &InterfaceClassGuid);
             if ( PWSTR < 0 )
             {
               break;
             }
             DeviceInterfaceReferenceString = CmGetDeviceInterfaceReferenceString(
-                                               v33,
-                                               *((const WCHAR **)v24 + 2),
-                                               v52,
+                                               v32,
+                                               *((const WCHAR **)v23 + 2),
+                                               v51,
                                                0x104u,
-                                               &v41);
+                                               &v40);
             PWSTR = DeviceInterfaceReferenceString;
             if ( DeviceInterfaceReferenceString == STATUS_OBJECT_NAME_NOT_FOUND )
             {
-              v35 = 0;
+              v34 = 0;
             }
             else
             {
@@ -263,27 +263,27 @@ LABEL_17:
               {
                 break;
               }
-              v35 = 1;
-              RtlInitUnicodeString(&DestinationString, v52);
+              v34 = 1;
+              RtlInitUnicodeString(&DestinationString, v51);
             }
             PWSTR = IoRegisterDeviceInterface(
-                      v25,
+                      v24,
                       &InterfaceClassGuid,
-                      (PUNICODE_STRING)((unsigned __int64)&DestinationString & -(__int64)(v35 != 0)),
+                      (PUNICODE_STRING)((unsigned __int64)&DestinationString & -(__int64)(v34 != 0)),
                       (PUNICODE_STRING)P);
             if ( PWSTR < 0 )
             {
               break;
             }
-            PWSTR = PiSwPropertySet(*((unsigned __int16 **)v24 + 2), 3u, *((_QWORD *)v24 + 3), *((_DWORD *)v24 + 8));
+            PWSTR = PiSwPropertySet(*((unsigned __int16 **)v23 + 2), 3u, *((_QWORD *)v23 + 3), *((_DWORD *)v23 + 8));
             if ( PWSTR < 0 )
             {
               break;
             }
-            v24 = *(const WCHAR **)v24;
+            v23 = *(const WCHAR **)v23;
             RtlFreeAnsiString((PUNICODE_STRING)P);
           }
-          while ( v24 != (const WCHAR *)&v37 );
+          while ( v23 != (const WCHAR *)&v36 );
         }
       }
     }
@@ -292,57 +292,57 @@ LABEL_17:
   {
     ObfDereferenceObject(Object);
   }
-  if ( v5 )
+  if ( v4 )
   {
-    PnpFreeDevPropertyArray(v36, v5, 0x57706E50u);
+    PnpFreeDevPropertyArray(v35, v4, 0x57706E50u);
   }
   while ( 1 )
   {
-    v20 = v37;
-    if ( v37 == &v37 )
+    v19 = v36;
+    if ( v36 == &v36 )
     {
       break;
     }
-    if ( *((PVOID **)v37 + 1) != &v37 )
+    if ( *((PVOID **)v36 + 1) != &v36 )
     {
       goto LABEL_36;
     }
-    v21 = *(_QWORD *)v37;
-    if ( *(PVOID *)(*(_QWORD *)v37 + 8LL) != v37 )
+    v20 = *(_QWORD *)v36;
+    if ( *(PVOID *)(*(_QWORD *)v36 + 8LL) != v36 )
     {
       goto LABEL_36;
     }
-    v37 = *(PVOID *)v37;
-    *(_QWORD *)(v21 + 8) = &v37;
-    PiSwInterfaceFree(v20);
+    v36 = *(PVOID *)v36;
+    *(_QWORD *)(v20 + 8) = &v36;
+    PiSwInterfaceFree(v19);
   }
-  v22 = P[1];
+  v21 = P[1];
   if ( P[1] )
   {
     ExFreePool(P[1]);
   }
-  if ( v3 )
+  if ( v2 )
   {
     if ( PWSTR < 0 )
     {
-      v26 = 0LL;
+      v25 = 0LL;
     }
     else
     {
-      v26 = v43 + 2;
+      v25 = v42 + 2;
     }
-    *(_QWORD *)(v3 + 56) = v26;
-    *(_DWORD *)(v3 + 48) = PWSTR;
-    IofCompleteRequest((PIRP)v3, 0);
+    *(_QWORD *)(v2 + 56) = v25;
+    *(_DWORD *)(v2 + 48) = PWSTR;
+    IofCompleteRequest((PIRP)v2, 0);
   }
-  if ( v9 && (byte_140EF0314 & 0x40) != 0 )
+  if ( v8 && (byte_140EF0314 & 0x40) != 0 )
   {
     McTemplateK0zzd_EtwWriteTransfer(
-      (__int64)v22,
+      (__int64)v21,
       (const EVENT_DESCRIPTOR *)KMPnPEvt_SwDevice_DeviceEnumerated_Status,
-      v19,
-      *(const wchar_t **)(v9 + 8),
-      *(const wchar_t **)(v9 + 16),
+      v18,
+      *(const wchar_t **)(v8 + 8),
+      *(const wchar_t **)(v8 + 16),
       PWSTR);
   }
 }

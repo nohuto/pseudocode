@@ -23,8 +23,7 @@ __int64 __fastcall DirectComposition::CManipulationMarshaler::SetBufferProperty(
   int v11; // r8d
   int v12; // esi
   struct DirectComposition::CResourceMarshaler *v13; // rax
-  __int64 v14; // r8
-  struct DirectComposition::CResourceMarshaler *v15; // r9
+  struct DirectComposition::CResourceMarshaler *v14; // r9
 
   v9 = 0;
   *a6 = 0;
@@ -40,13 +39,13 @@ __int64 __fastcall DirectComposition::CManipulationMarshaler::SetBufferProperty(
         v13 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(a2, v12);
         if ( v13 )
         {
-          if ( DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v13 + 9), 45, v14, v13) )
+          if ( DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v13 + 9), 45) )
           {
             return (unsigned int)DirectComposition::CManipulationMarshaler::SetSourceModifier(
                                    (__int64)this,
                                    a2,
                                    *a4,
-                                   v15,
+                                   v14,
                                    (struct DirectComposition::CWeakReferenceBase *)a6);
           }
         }

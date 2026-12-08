@@ -23,11 +23,7 @@ __int64 __fastcall CPlaceModeButtonAcc::GetPatternProvider(CPlaceModeButtonAcc *
   {
     return (unsigned int)-2147220988;
   }
-  if ( InlineIsEqualGUID(
-         &GUID_00000000_0000_0000_c000_000000000046,
-         &GUID_00000000_0000_0000_c000_000000000046,
-         a3,
-         this) )
+  if ( InlineIsEqualGUID(&GUID_00000000_0000_0000_c000_000000000046, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v4 = v5;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);

@@ -74,7 +74,7 @@ __int64 __fastcall xxxIsDragging(__int64 *a1, __int64 a2)
         {
           if ( DWORD2(v16) == 35 )
           {
-            xxxCallHook(2LL, 0LL, 0LL, 5);
+            xxxCallHook(2, 0LL, 0LL, 5);
           }
           else if ( DWORD2(v16) == 256 )
           {

@@ -89,7 +89,7 @@ __int64 __fastcall CProjectedShadow::GetCasterShadowInputBrush(
   BYTE2(v33) = 1;
   v29 = 0LL;
   v30 = 1;
-  v11 = CSurfaceDrawListBrush::CreateWithContentRect((__int64 *)&v31, (__int64)&v33, v10, (__int64)&v29);
+  v11 = CSurfaceDrawListBrush::CreateWithContentRect((__int64 *)&v31, (__int16 *)&v33, v10, (__int64)&v29);
   if ( v30 )
   {
     v12 = (__int64)v29;

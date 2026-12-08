@@ -38,15 +38,11 @@ __int64 HalpTimerSelectRoles()
   ULONG_PTR *v15; // rax
   ULONG_PTR *v16; // rax
   ULONG_PTR v17; // rdi
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  ULONG_PTR *v20; // rdi
-  __int64 v21; // r8
-  __int64 v22; // r9
-  ULONG_PTR *v23; // rax
-  __int64 v24; // rdi
+  ULONG_PTR *v18; // rdi
+  ULONG_PTR *v19; // rax
+  __int64 v20; // rdi
   ULONG_PTR *IdealWatchdog; // rax
-  __int64 v26; // rdi
+  __int64 v22; // rdi
 
   v0 = 0;
   while ( !HalpTimerFrequenciesMeasured )
@@ -216,18 +212,18 @@ LABEL_45:
   }
   while ( !HalpProfileTimer && HalpProfileInterface == &DefaultProfileInterface )
   {
-    v20 = HalpFindTimer(0, 65, 0, 3840, 0);
-    if ( !v20
-      && ((unsigned int)HalpQueryMaximumRegisteredProcessorCount(v19, v18, v21, v22) != 1
-       || (v20 = HalpFindTimer(0, 64, 0, 3840, 0)) == 0LL) )
+    v18 = HalpFindTimer(0, 65, 0, 3840, 0);
+    if ( !v18
+      && ((unsigned int)HalpQueryMaximumRegisteredProcessorCount() != 1
+       || (v18 = HalpFindTimer(0, 64, 0, 3840, 0)) == 0LL) )
     {
       HalpTimerLastProblem = 23;
       break;
     }
-    if ( (int)HalpTimerInitialize((__int64)v20) >= 0 )
+    if ( (int)HalpTimerInitialize((__int64)v18) >= 0 )
     {
-      *((_DWORD *)v20 + 46) |= 4u;
-      HalpProfileTimer = (__int64)v20;
+      *((_DWORD *)v18 + 46) |= 4u;
+      HalpProfileTimer = (__int64)v18;
       HalpTimerStopProfileInterrupt();
       break;
     }
@@ -236,17 +232,17 @@ LABEL_45:
   {
     while ( !HalpFallbackPerformanceCounter )
     {
-      v23 = HalpTimerFindIdealPerformanceCounterSource();
-      v24 = (__int64)v23;
-      if ( !v23 )
+      v19 = HalpTimerFindIdealPerformanceCounterSource();
+      v20 = (__int64)v19;
+      if ( !v19 )
       {
         HalpTimerLastProblem = 22;
         break;
       }
-      if ( (int)HalpTimerInitialize((__int64)v23) >= 0 )
+      if ( (int)HalpTimerInitialize((__int64)v19) >= 0 )
       {
-        *(_DWORD *)(v24 + 184) |= 4u;
-        HalpFallbackPerformanceCounter = v24;
+        *(_DWORD *)(v20 + 184) |= 4u;
+        HalpFallbackPerformanceCounter = v20;
         break;
       }
     }
@@ -254,13 +250,13 @@ LABEL_45:
   if ( !HalpTimerWatchdogDisable )
   {
     IdealWatchdog = HalpTimerFindIdealWatchdog();
-    v26 = (__int64)IdealWatchdog;
+    v22 = (__int64)IdealWatchdog;
     if ( IdealWatchdog )
     {
       if ( (int)HalpTimerInitialize((__int64)IdealWatchdog) >= 0 )
       {
-        *(_DWORD *)(v26 + 184) |= 4u;
-        HalpWatchdogTimer = v26;
+        *(_DWORD *)(v22 + 184) |= 4u;
+        HalpWatchdogTimer = v22;
       }
     }
   }

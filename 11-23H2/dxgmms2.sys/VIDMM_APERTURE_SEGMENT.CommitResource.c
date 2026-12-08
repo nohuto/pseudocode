@@ -52,7 +52,11 @@ __int64 __fastcall VIDMM_APERTURE_SEGMENT::CommitResource(VIDMM_GLOBAL **this, s
   __int64 v32; // rcx
   __int64 v33; // r8
   signed __int32 v34[8]; // [rsp+0h] [rbp-C8h] BYREF
-  char v35; // [rsp+50h] [rbp-78h]
+  ULONG BugCheckOnFailure[2]; // [rsp+20h] [rbp-A8h]
+  ULONG Priority[2]; // [rsp+28h] [rbp-A0h]
+  __int64 v37; // [rsp+30h] [rbp-98h]
+  __int64 v38; // [rsp+38h] [rbp-90h]
+  char v39; // [rsp+50h] [rbp-78h]
   _KAPC_STATE ApcState; // [rsp+58h] [rbp-70h] BYREF
 
   if ( g_IsInternalReleaseOrDbg )
@@ -67,12 +71,12 @@ __int64 __fastcall VIDMM_APERTURE_SEGMENT::CommitResource(VIDMM_GLOBAL **this, s
     WdLogSingleEntry1(4LL, (__int64)a2);
     return 3221226166LL;
   }
-  v35 = 0;
+  v39 = 0;
   v4 = 0;
   DXGFASTMUTEX::Acquire((struct _VIDMM_GLOBAL_ALLOC *)((char *)a2 + 296));
   if ( (*((_DWORD *)a2 + 19) & 2) != 0 )
   {
-    v35 = 1;
+    v39 = 1;
     goto LABEL_39;
   }
   if ( (*((_DWORD *)a2 + 18) & 0x400) != 0 )
@@ -139,15 +143,11 @@ LABEL_49:
     if ( !v28 )
     {
       WdLogSingleEntry1(1LL, (__int64)a2);
-      DxgkLogInternalTriageEvent(
-        v29,
-        0x40000LL,
-        v30,
-        (__int64)L"Failed to get system address for history buffer. GlobalAlloc=%I64X",
-        (__int64)a2,
-        0LL,
-        0LL,
-        0LL);
+      v38 = 0LL;
+      v37 = 0LL;
+      *(_QWORD *)Priority = 0LL;
+      *(_QWORD *)BugCheckOnFailure = a2;
+      DxgkLogInternalTriageEvent(v29, 0x40000LL, v30);
       goto LABEL_49;
     }
     *((_QWORD *)a2 + 51) = v28;
@@ -161,15 +161,11 @@ LABEL_49:
     {
       _InterlockedIncrement(&dword_1C0076904);
       WdLogSingleEntry2(6LL, (__int64)a2, v31);
-      DxgkLogInternalTriageEvent(
-        v32,
-        262145LL,
-        v33,
-        (__int64)L"Failed to map allocation to the IOMMU. GlobalAlloc=0x%.16I64x, Status=0x%.8x",
-        (__int64)a2,
-        v5,
-        0LL,
-        0LL);
+      v38 = 0LL;
+      v37 = 0LL;
+      *(_QWORD *)Priority = v5;
+      *(_QWORD *)BugCheckOnFailure = a2;
+      DxgkLogInternalTriageEvent(v32, 262145LL, v33);
 LABEL_50:
       if ( v4 )
       {
@@ -244,7 +240,7 @@ LABEL_50:
         + 296LL * (*((_DWORD *)a2 + 17) & 0x3F);
     *(_QWORD *)(v24 + 240) += *((_QWORD *)a2 + 2);
   }
-  if ( v35 )
+  if ( v39 )
   {
     VIDMM_GLOBAL::ReturnPinnedBackingStore(this[1], *((_QWORD *)a2 + 1));
     *((_DWORD *)a2 + 19) &= ~2u;

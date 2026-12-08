@@ -9,27 +9,26 @@
 
 __int64 __fastcall Microsoft::WRL::ChainInterfaces<IPersistFolder2,IPersistFolder,IPersist,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
   BOOL IsEqualGUID; // eax
-  _DWORD *v4; // rcx
-  _QWORD *v5; // r8
-  __int64 v6; // r9
-  unsigned int v7; // r10d
-  _DWORD *v8; // rcx
+  _DWORD *v3; // rcx
+  _QWORD *v4; // r8
+  __int64 v5; // r9
+  unsigned int v6; // r10d
+  _DWORD *v7; // rcx
 
-  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_1ac3d9f0_175c_11d1_95be_00609797ea4f, a3, a1);
-  v7 = 0;
+  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_1ac3d9f0_175c_11d1_95be_00609797ea4f);
+  v6 = 0;
   if ( IsEqualGUID
-    || InlineIsEqualGUID(v4, &GUID_000214ea_0000_0000_c000_000000000046)
-    || InlineIsEqualGUID(v8, &GUID_0000010c_0000_0000_c000_000000000046) )
+    || InlineIsEqualGUID(v3, &GUID_000214ea_0000_0000_c000_000000000046)
+    || InlineIsEqualGUID(v7, &GUID_0000010c_0000_0000_c000_000000000046) )
   {
-    *v5 = v6;
+    *v4 = v5;
   }
   else
   {
     return (unsigned int)-2147467262;
   }
-  return v7;
+  return v6;
 }

@@ -61,7 +61,7 @@ void __fastcall CVirtualAddressAllocator::FreeVad(CVirtualAddressAllocator *this
             *v8 = 0LL;
           }
           v9 = v6[2];
-          ReleaseVaRangeCb((__int64)v6, 0LL);
+          ReleaseVaRangeCb((__int64)v6);
           v10 = v9 & 0xFFFFFFFFFFFFFFFCuLL;
           if ( !v10 )
           {

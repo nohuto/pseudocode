@@ -38,7 +38,7 @@ __int64 __fastcall StartList::LoadSettings(StartList *this)
   unsigned int v4; // r8d
   int IsInteractiveUser; // edi
   __int64 v6; // rcx
-  unsigned int *v7; // rbx
+  char *v7; // rbx
   unsigned int v8; // r8d
   StartList *v9; // rcx
   unsigned int v10; // r8d
@@ -56,7 +56,7 @@ __int64 __fastcall StartList::LoadSettings(StartList *this)
   unsigned int v22; // [rsp+20h] [rbp-E0h]
   __int64 v23; // [rsp+30h] [rbp-D0h] BYREF
   unsigned int v24[2]; // [rsp+38h] [rbp-C8h] BYREF
-  unsigned int *v25; // [rsp+40h] [rbp-C0h] BYREF
+  char *v25; // [rsp+40h] [rbp-C0h] BYREF
   HKEY v26; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v27; // [rsp+50h] [rbp-B0h]
   __int64 v28; // [rsp+58h] [rbp-A8h]
@@ -83,7 +83,7 @@ __int64 __fastcall StartList::LoadSettings(StartList *this)
       (ATL::CAtlBaseModule *)&v25,
       v33);
     StartList::BuildConfigList((__int64 *)&v25, (_QWORD *)this + 18);
-    ATL::CStringData::Release((ATL::CStringData *)(v25 - 6));
+    ATL::CStringData::Release((ATL::CStringData *)(v25 - 24));
     ATL::CRegKey::Close(&v26);
   }
   IsInteractiveUser = CATUtils::IsInteractiveUser();
@@ -108,9 +108,9 @@ __int64 __fastcall StartList::LoadSettings(StartList *this)
       ATL::CSimpleStringT<unsigned short,0>::SetString(&v23, v32, v21);
       if ( *(_DWORD *)(v23 - 16) )
       {
-        ATL::CSimpleStringT<unsigned short,0>::Append(&v23, L",", 1LL);
+        ATL::CSimpleStringT<unsigned short,0>::Append(&v23, L",", 1);
       }
-      ATL::CSimpleStringT<unsigned short,0>::Append(&v23, v7, *(v7 - 4));
+      ATL::CSimpleStringT<unsigned short,0>::Append(&v23, v7, *((_DWORD *)v7 - 4));
       goto LABEL_36;
     }
     v26 = 0LL;
@@ -206,7 +206,7 @@ LABEL_18:
   ATL::CRegKey::Close(&v26);
 LABEL_37:
   ATL::CStringData::Release((ATL::CStringData *)(v23 - 24));
-  ATL::CStringData::Release((ATL::CStringData *)(v7 - 6));
+  ATL::CStringData::Release((ATL::CStringData *)(v7 - 24));
   ATL::CRegKey::Close(v31);
   return (unsigned int)v12;
 }

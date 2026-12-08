@@ -32,32 +32,29 @@ __int64 __fastcall ExInsertPoolTag(unsigned int a1, unsigned __int64 a2, unsigne
   __int64 v17; // r12
   int v19; // edx
   __int64 v20; // rcx
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // r9
   _QWORD *LimitEntry; // rax
-  void *v25; // rcx
+  void *v22; // rcx
   unsigned __int64 OldIrql; // r14
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v30; // eax
-  bool v31; // zf
-  __int64 v32; // rax
-  int v33; // r9d
-  unsigned int v34; // ebx
-  __int64 v35; // r11
-  unsigned int v36; // r10d
+  int v27; // eax
+  bool v28; // zf
+  __int64 v29; // rax
+  int v30; // r9d
+  unsigned int v31; // ebx
+  __int64 v32; // r11
+  unsigned int v33; // r10d
+  __int64 v34; // r8
+  int v35; // edx
+  __int64 v36; // rdx
   __int64 v37; // r8
-  int v38; // edx
-  __int64 v39; // rdx
-  __int64 v40; // r8
-  __int64 v41; // r9
-  int v42; // [rsp+30h] [rbp-68h]
-  __int64 v43; // [rsp+38h] [rbp-60h]
+  __int64 v38; // r9
+  int v39; // [rsp+30h] [rbp-68h]
+  __int64 v40; // [rsp+38h] [rbp-60h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-50h] BYREF
-  __int64 v45; // [rsp+B0h] [rbp+18h]
-  int v46; // [rsp+B8h] [rbp+20h]
+  __int64 v42; // [rsp+B0h] [rbp+18h]
+  int v43; // [rsp+B8h] [rbp+20h]
 
   v5 = 0;
   v6 = a1;
@@ -65,12 +62,12 @@ __int64 __fastcall ExInsertPoolTag(unsigned int a1, unsigned __int64 a2, unsigne
   v10 = 0;
   if ( (a5 & 1) != 0 )
   {
-    v25 = (void *)(a3 + a2);
+    v22 = (void *)(a3 + a2);
     if ( (((_DWORD)a3 + (_DWORD)a2) & 0xFFF) != 0 )
     {
-      v10 = 4096 - ((unsigned __int16)v25 & 0xFFF);
+      v10 = 4096 - ((unsigned __int16)v22 & 0xFFF);
       v9 = LOBYTE(SharedUserData.TickCount.LowPart) | 1;
-      memset(v25, LOBYTE(SharedUserData.TickCount.LowPart) | 1, v10);
+      memset(v22, LOBYTE(SharedUserData.TickCount.LowPart) | 1, v10);
     }
   }
   if ( a3 >= a3 + 4095 )
@@ -94,12 +91,12 @@ __int64 __fastcall ExInsertPoolTag(unsigned int a1, unsigned __int64 a2, unsigne
   v12 = PoolTrackTableMask;
   v13 = PoolTrackTableSize;
   v14 = (__int64)*(&ExPoolTagTables + KeGetPcr()->Prcb.Number);
-  v45 = v14;
-  v42 = PoolTrackTableMask;
-  v43 = PoolTrackTableSize;
+  v42 = v14;
+  v39 = PoolTrackTableMask;
+  v40 = PoolTrackTableSize;
   v15 = (unsigned int)PoolTrackTableMask & ((40543 * (int)v6) ^ ((unsigned __int64)(40543 * v6) >> 32));
   v16 = PoolTrackTableMask & ((40543 * v6) ^ ((unsigned __int64)(40543 * v6) >> 32));
-  v46 = v16;
+  v43 = v16;
   while ( 1 )
   {
     v17 = v14 + 80 * v15;
@@ -123,7 +120,7 @@ LABEL_14:
       if ( v19 )
       {
         *(_DWORD *)v17 = v19;
-        v14 = v45;
+        v14 = v42;
         v20 = *(_QWORD *)(PoolTrackTable + 80 * v15 + 72);
         if ( v20 )
         {
@@ -134,7 +131,7 @@ LABEL_14:
       {
         if ( (unsigned int)v15 == v13 - 1 )
         {
-          v14 = v45;
+          v14 = v42;
           goto LABEL_14;
         }
         KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &LockHandle);
@@ -146,7 +143,7 @@ LABEL_14:
           *(_DWORD *)(PoolTrackTable + 80 * v15) = v6;
           *(_DWORD *)v17 = v6;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v21, v22, v23);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -158,20 +155,20 @@ LABEL_14:
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v30 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-            v31 = (v30 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v30;
-            if ( v31 )
+            v27 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+            v28 = (v27 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v27;
+            if ( v28 )
             {
               KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
           }
         }
         __writecr8(OldIrql);
-        v12 = v42;
-        v16 = v46;
-        v13 = v43;
-        v14 = v45;
+        v12 = v39;
+        v16 = v43;
+        v13 = v40;
+        v14 = v42;
       }
     }
   }
@@ -183,27 +180,27 @@ LABEL_14:
   {
     __debugbreak();
   }
-  v32 = DWORD1(PerfGlobalGroupMask[0]);
+  v29 = DWORD1(PerfGlobalGroupMask[0]);
   if ( (BYTE4(PerfGlobalGroupMask[0]) & 0x41) != 0 )
   {
-    v32 = EtwTracePool(3618, 4, v6, a2, v11);
+    v29 = EtwTracePool(3618, 4, v6, a2, v11);
   }
-  LODWORD(v32) = KeGetPcr()->Prcb.Number;
-  v33 = PoolTrackTableMask;
-  v34 = PoolTrackTableMask & (((unsigned __int64)(40543 * v6) >> 32) ^ (40543 * v6));
-  v35 = (__int64)*(&ExPoolTagTables + v32);
-  v36 = v34;
+  LODWORD(v29) = KeGetPcr()->Prcb.Number;
+  v30 = PoolTrackTableMask;
+  v31 = PoolTrackTableMask & (((unsigned __int64)(40543 * v6) >> 32) ^ (40543 * v6));
+  v32 = (__int64)*(&ExPoolTagTables + v29);
+  v33 = v31;
   while ( 1 )
   {
-    v37 = v35 + 80LL * v34;
-    if ( *(_DWORD *)v37 == (_DWORD)v6 )
+    v34 = v32 + 80LL * v31;
+    if ( *(_DWORD *)v34 == (_DWORD)v6 )
     {
       break;
     }
-    if ( *(_DWORD *)v37 || (v38 = *(_DWORD *)(PoolTrackTable + 80LL * v34)) == 0 )
+    if ( *(_DWORD *)v34 || (v35 = *(_DWORD *)(PoolTrackTable + 80LL * v31)) == 0 )
     {
-      v34 = v33 & (v34 + 1);
-      if ( v34 == v36 )
+      v31 = v30 & (v31 + 1);
+      if ( v31 == v33 )
       {
         ExpRemovePoolTrackerExpansion(v6, v11, 4);
         goto LABEL_46;
@@ -211,16 +208,16 @@ LABEL_14:
     }
     else
     {
-      *(_DWORD *)v37 = v38;
-      v39 = *(_QWORD *)(PoolTrackTable + 80LL * v34 + 72);
-      if ( v39 )
+      *(_DWORD *)v34 = v35;
+      v36 = *(_QWORD *)(PoolTrackTable + 80LL * v31 + 72);
+      if ( v36 )
       {
-        *(_QWORD *)(v37 + 72) = v39;
+        *(_QWORD *)(v34 + 72) = v36;
       }
     }
   }
-  ExpPoolTrackerReturnLimit(1, v11, v37);
+  ExpPoolTrackerReturnLimit(1, v11, v34);
 LABEL_46:
-  ExpCleanupBigTag(a2, 4, v40, v41);
+  ExpCleanupBigTag(a2, 4, v37, v38);
   return v5;
 }

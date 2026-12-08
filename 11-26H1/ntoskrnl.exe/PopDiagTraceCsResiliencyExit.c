@@ -22,7 +22,7 @@ void __fastcall PopDiagTraceCsResiliencyExit(
   int v12; // ebx
   KIRQL v13; // r15
   __int64 v14; // r10
-  __int64 v15; // r9
+  char v15; // r9
   int EnergyDrainFromDischage; // edx
   __int64 v17; // r11
   ULONGLONG v18; // rax
@@ -33,13 +33,13 @@ void __fastcall PopDiagTraceCsResiliencyExit(
   v12 = 0;
   v13 = KeAcquireSpinLockRaiseToDpc(&PopCsResiliencyStatsLock);
   v14 = a5;
-  LOBYTE(v15) = byte_140F12248;
+  v15 = byte_140F12248;
   xmmword_140F12288 = *(_OWORD *)a8;
   xmmword_140F12298 = *(_OWORD *)(a8 + 16);
   qword_140F122A8 = *(_QWORD *)(a8 + 32);
   if ( a5 )
   {
-    EnergyDrainFromDischage = PopBatteryGetEnergyDrainFromDischage(dword_140F12244, *(_DWORD *)(a2 + 12), a8, v15);
+    EnergyDrainFromDischage = PopBatteryGetEnergyDrainFromDischage(dword_140F12244, *(_DWORD *)(a2 + 12));
     LODWORD(v20) = xmmword_140F12250 | *(_DWORD *)a4;
     *((_QWORD *)&v20 + 1) = *((_QWORD *)&xmmword_140F12250 + 1) - *(_QWORD *)(a4 + 8);
   }
@@ -57,7 +57,7 @@ void __fastcall PopDiagTraceCsResiliencyExit(
   {
     v12 |= 1u;
   }
-  if ( !(_BYTE)v15 || !a3 )
+  if ( !v15 || !a3 )
   {
     v12 |= 4u;
   }

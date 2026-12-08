@@ -14,12 +14,11 @@ __int64 *CmpInitializeTransactions()
   __int64 v3; // rdx
   _QWORD *v4; // rax
   const char *v5; // rcx
-  __int64 v6; // r9
+  int v6; // r9d
   __int64 v7; // rcx
-  bool v8; // zf
   __int64 *result; // rax
-  _BYTE v10[2]; // [rsp+20h] [rbp-18h] BYREF
-  _QWORD *v11; // [rsp+22h] [rbp-16h]
+  _BYTE v9[2]; // [rsp+20h] [rbp-18h] BYREF
+  _QWORD *v10; // [rsp+22h] [rbp-16h]
 
   CmpRmListLock.Count = 1;
   CmpRmListLock.Owner = 0LL;
@@ -59,32 +58,29 @@ __int64 *CmpInitializeTransactions()
     }
     v3 = (41929663 * (unsigned int)(__rdtsc() >> 4)) ^ 0x537LL;
     qword_140E629B8 = v3;
-    __sidt(v10);
-    v4 = v11;
-    v5 = (const char *)v11;
-    if ( v11 < v11 + 106 )
+    __sidt(v9);
+    v4 = v10;
+    v5 = (const char *)v10;
+    if ( v10 < v10 + 106 )
     {
       do
       {
         _mm_prefetch(v5, 0);
         v5 += 64;
       }
-      while ( v5 < (const char *)v11 + 848 );
+      while ( v5 < (const char *)v10 + 848 );
     }
-    LODWORD(v6) = 106;
+    v6 = 106;
     do
     {
       v7 = (unsigned int)v3;
       v2 = __ROR8__(v2 - *v4++, v3);
-      v8 = (_DWORD)v6 == 1;
-      v6 = (unsigned int)(v6 - 1);
+      --v6;
     }
-    while ( !v8 );
+    while ( v6 );
     LOBYTE(v7) = 1;
     qword_140E629C8 = v2;
-    qword_140E629C0 = KiQueryUnbiasedInterruptTime(v7, v3, v2, v6)
-                    + 41929663 * (__rdtsc() >> 4) % 0x12A05F2000LL
-                    + 288000000000LL;
+    qword_140E629C0 = KiQueryUnbiasedInterruptTime(v7) + 41929663 * (__rdtsc() >> 4) % 0x12A05F2000LL + 288000000000LL;
   }
   CmpLazyCommitTimer = 8LL;
   qword_140EFA3B8 = (__int64)CmpLazyCommitDpcRoutine;

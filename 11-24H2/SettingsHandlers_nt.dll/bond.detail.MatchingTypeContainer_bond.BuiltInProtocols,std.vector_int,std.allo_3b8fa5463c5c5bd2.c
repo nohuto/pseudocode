@@ -18,7 +18,7 @@
 // Hidden C++ exception states: #wind=4
 void __fastcall bond::detail::MatchingTypeContainer<bond::BuiltInProtocols,std::vector<int>,bond::CompactBinaryReader<bond::InputBuffer>>(
         __int64 a1,
-        unsigned int a2,
+        int a2,
         unsigned int *a3,
         unsigned int a4)
 {
@@ -94,7 +94,7 @@ LABEL_9:
       {
         if ( a2 != 17 )
         {
-          bond::detail::SkipElements<bond::CompactBinaryReader<bond::InputBuffer>>(a2, (bond::InputBuffer *)a3, a4, a2);
+          bond::detail::SkipElements<bond::CompactBinaryReader<bond::InputBuffer>>(a2, (bond::InputBuffer *)a3, a4);
           return;
         }
         if ( a4 <= a3[4] - a3[6] )

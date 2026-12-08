@@ -98,6 +98,6 @@ LABEL_18:
     }
     *(_QWORD *)a1 = 0LL;
     *(_BYTE *)(a1 + 21) = 0;
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
 }

@@ -60,7 +60,7 @@ unsigned __int64 __fastcall RtlpHpReallocMove(__int64 a1, unsigned __int64 a2, _
   signed __int64 v37; // rax
   unsigned int v38; // r11d
   unsigned int v39; // ecx
-  __int64 v40; // r8
+  unsigned int v40; // r8d
   __int64 v41; // rdi
   unsigned __int64 Slow; // rdi
   __int16 v43; // cx
@@ -542,18 +542,18 @@ LABEL_25:
         Slow = v168 + v41;
         if ( (v145 & 2) != 0 )
         {
-          RtlHeapZero((_OWORD *)Slow, (v38 + 15LL) & 0xFFFFFFFFFFFFFFF0uLL, v40, v30);
+          RtlHeapZero((_OWORD *)Slow, (v38 + 15LL) & 0xFFFFFFFFFFFFFFF0uLL);
           v38 = v152;
-          LODWORD(v40) = (unsigned __int16)v165;
+          v40 = (unsigned __int16)v165;
         }
-        if ( v38 < (unsigned int)v40 )
+        if ( v38 < v40 )
         {
           v43 = v40 - v38;
-          if ( (_DWORD)v40 - v38 == 1 )
+          if ( v40 - v38 == 1 )
           {
             v43 = 0x8000;
           }
-          *(_WORD *)((unsigned int)v40 + Slow - 2) = v43;
+          *(_WORD *)(v40 + Slow - 2) = v43;
         }
         goto LABEL_31;
       }

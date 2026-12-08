@@ -8,9 +8,8 @@
  *     PhkFirstValid
  */
 
-void __fastcall CheckWHFBits(struct tagTHREADINFO *a1, __int64 a2)
+void __fastcall CheckWHFBits(struct tagTHREADINFO *a1, int a2)
 {
-  unsigned int v2; // r14d
   int v4; // r15d
   BOOL v5; // esi
   __int64 Valid; // rax
@@ -18,11 +17,10 @@ void __fastcall CheckWHFBits(struct tagTHREADINFO *a1, __int64 a2)
   PRKPROCESS *v8; // rcx
   int v9; // edx
 
-  v2 = a2;
-  LockRefactorStagingAssertAny((PERESOURCE *)gDomainHookLock, a2);
+  LockRefactorStagingAssertAny((PERESOURCE *)gDomainHookLock);
   v4 = 1;
   v5 = 1;
-  Valid = PhkFirstValid((__int64)a1, v2);
+  Valid = PhkFirstValid((__int64)a1, a2);
   if ( Valid )
   {
     if ( (*(_DWORD *)(Valid + 64) & 1) != 0 )
@@ -32,12 +30,12 @@ void __fastcall CheckWHFBits(struct tagTHREADINFO *a1, __int64 a2)
     else
     {
       v4 = 0;
-      v5 = PhkFirstGlobalValid((__int64)a1, v2) == 0;
+      v5 = PhkFirstGlobalValid((__int64)a1, a2) == 0;
     }
   }
   if ( v4 )
   {
-    *((_DWORD *)a1 + 172) &= ~(1 << (v2 + 1));
+    *((_DWORD *)a1 + 172) &= ~(1 << (a2 + 1));
     if ( *((_QWORD *)a1 + 61) )
     {
       CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
@@ -64,6 +62,6 @@ void __fastcall CheckWHFBits(struct tagTHREADINFO *a1, __int64 a2)
   }
   if ( v5 )
   {
-    *(_DWORD *)(**((_QWORD **)a1 + 59) + 16LL) &= ~(1 << (v2 + 1));
+    *(_DWORD *)(**((_QWORD **)a1 + 59) + 16LL) &= ~(1 << (a2 + 1));
   }
 }

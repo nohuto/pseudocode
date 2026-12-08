@@ -44,7 +44,7 @@ char __fastcall MD5Final_DUP(_DWORD *a1)
     v5 = (unsigned int)(v5 + 4);
     v14[i] = v7 | ((*((unsigned __int8 *)a1 + v8 + 24) | v9) << 8);
   }
-  MD5_Transform(a1 + 2, v14, v5);
+  MD5_Transform(a1 + 2, v14);
   v10 = 0LL;
   for ( j = 0LL; j != 4; ++j )
   {

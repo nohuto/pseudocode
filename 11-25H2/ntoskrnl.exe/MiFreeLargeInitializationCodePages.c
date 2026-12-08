@@ -19,7 +19,7 @@ void __fastcall MiFreeLargeInitializationCodePages(__int64 a1, __int64 a2, __int
   unsigned __int8 v7; // si
   int v8; // [rsp+48h] [rbp+20h]
 
-  if ( (unsigned int)MiGetPfnSlabType(a1, a2, a2) == 9 )
+  if ( (unsigned int)MiGetPfnSlabType(a1) == 9 )
   {
     MiAddExpansionNonPagedPool(v5, a3);
   }

@@ -11,59 +11,59 @@
  *     MiIncludeSharedCommit
  */
 
-__int64 __fastcall MiReleaseControlAreaCharges(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall MiReleaseControlAreaCharges(__int64 a1)
 {
-  __int64 v4; // rcx
-  int v5; // r9d
-  __int64 v7; // rdi
-  KIRQL v8; // r9
-  int v9; // ecx
-  BOOL v10; // r10d
-  __int64 v11; // r8
-  int v12; // r11d
+  __int64 v2; // rcx
+  int v3; // r9d
+  __int64 v5; // rdi
+  KIRQL v6; // r9
+  int v7; // ecx
+  BOOL v8; // r10d
+  __int64 v9; // r8
+  int v10; // r11d
 
-  if ( MiAweControlArea(a1, a2, a3, (unsigned int)a2) || !(unsigned int)MiIncludeSharedCommit(v4) )
+  if ( MiAweControlArea(a1) || !(unsigned int)MiIncludeSharedCommit(v2) )
   {
     return 0LL;
   }
-  v7 = 0LL;
-  if ( v5 )
+  v5 = 0LL;
+  if ( v3 )
   {
-    v8 = 17;
+    v6 = 17;
   }
   else
   {
-    v8 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 72));
+    v6 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 72));
   }
-  v9 = *(_DWORD *)(a1 + 56);
-  if ( (v9 & 0x8000000) != 0 )
+  v7 = *(_DWORD *)(a1 + 56);
+  if ( (v7 & 0x8000000) != 0 )
   {
-    *(_DWORD *)(a1 + 56) = v9 & 0xF7FFFFFF;
-    v10 = (*(_DWORD *)(a1 + 56) & 0x20) != 0 || !*(_QWORD *)(a1 + 64);
-    v11 = a1 + 128;
+    *(_DWORD *)(a1 + 56) = v7 & 0xF7FFFFFF;
+    v8 = (*(_DWORD *)(a1 + 56) & 0x20) != 0 || !*(_QWORD *)(a1 + 64);
+    v9 = a1 + 128;
     if ( a1 != -128 )
     {
-      v12 = 0x3FFFFFFF;
+      v10 = 0x3FFFFFFF;
       while ( 1 )
       {
-        if ( (*(_DWORD *)(v11 + 32) & 0x10000) != 0 )
+        if ( (*(_DWORD *)(v9 + 32) & 0x10000) != 0 )
         {
           goto LABEL_16;
         }
-        if ( (v12 & *(_DWORD *)(v11 + 48)) == v12 || v10 )
+        if ( (v10 & *(_DWORD *)(v9 + 48)) == v10 || v8 )
         {
           break;
         }
 LABEL_24:
-        v11 = *(_QWORD *)(v11 + 16);
-        if ( !v11 )
+        v9 = *(_QWORD *)(v9 + 16);
+        if ( !v9 )
         {
           goto LABEL_7;
         }
       }
-      v7 += MiComputeCrossPartitionSectionCharges((__int64 *)v11);
+      v5 += MiComputeCrossPartitionSectionCharges((__int64 *)v9);
 LABEL_16:
-      if ( v10 )
+      if ( v8 )
       {
         goto LABEL_7;
       }
@@ -71,9 +71,9 @@ LABEL_16:
     }
   }
 LABEL_7:
-  if ( v8 != 17 )
+  if ( v6 != 17 )
   {
-    ExReleaseSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 72), v8);
+    ExReleaseSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 72), v6);
   }
-  return v7;
+  return v5;
 }

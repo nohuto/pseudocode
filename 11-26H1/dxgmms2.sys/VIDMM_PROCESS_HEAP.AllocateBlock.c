@@ -362,7 +362,7 @@ LABEL_57:
       v52,
       v53);
   }
-  BlockListHead = VIDMM_PROCESS_HEAP::GetBlockListHead(a1, a4, (__int64)(v34 + 2));
+  BlockListHead = VIDMM_PROCESS_HEAP::GetBlockListHead(a1, a4);
   v46 = *(_QWORD *)BlockListHead;
   if ( *(_QWORD *)(*(_QWORD *)BlockListHead + 8LL) != BlockListHead )
   {

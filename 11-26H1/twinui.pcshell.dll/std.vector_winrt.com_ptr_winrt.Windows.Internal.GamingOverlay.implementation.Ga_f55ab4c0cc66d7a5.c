@@ -7,31 +7,27 @@
  *     ?unconditional_release_ref@?$com_ptr@U?$map_impl@_KUhstring@winrt@@V?$map@_KUhstring@winrt@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KUhstring@winrt@@@std@@@4@@std@@Usingle_threaded_collection_base@impl@2@@impl@winrt@@@winrt@@AEAAXXZ
  */
 
-__int64 *__fastcall std::vector<winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>>::erase(
+_QWORD *__fastcall std::vector<winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>>::erase(
         __int64 a1,
-        __int64 *a2,
+        _QWORD *a2,
         __int64 a3)
 {
   _QWORD *v3; // rbp
   _QWORD *i; // rdi
   _QWORD **v8; // rcx
-  __int64 *result; // rax
+  _QWORD *result; // rax
 
   v3 = *(_QWORD **)(a1 + 8);
   for ( i = (_QWORD *)(a3 + 8); i != v3; ++i )
   {
     winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>::operator=(
       (_QWORD **)i - 1,
-      i,
-      a3);
+      i);
   }
   v8 = (_QWORD **)(*(_QWORD *)(a1 + 8) - 8LL);
   if ( *v8 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      v8,
-      (__int64)a2,
-      a3);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(v8);
   }
   *(_QWORD *)(a1 + 8) -= 8LL;
   result = a2;

@@ -135,7 +135,7 @@ _KAFFINITY_EX *__fastcall CmpDeleteKeyObject(__int64 a1)
           P = &P;
           v6 = KeGetCurrentThread();
           --v6->KernelApcDisable;
-          v7 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL);
+          v7 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL);
           v8 = v7;
           if ( _interlockedbittestandset64((volatile signed __int32 *)&CmpContextListLock, 0LL) )
           {
@@ -205,7 +205,7 @@ _KAFFINITY_EX *__fastcall CmpDeleteKeyObject(__int64 a1)
             ExfReleasePushLock(&CmpContextListLock);
           }
           KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
           if ( v2 )
           {
             _InterlockedOr(v48, 0);
@@ -254,7 +254,7 @@ _KAFFINITY_EX *__fastcall CmpDeleteKeyObject(__int64 a1)
     {
       if ( *(_QWORD *)(a1 + 16) )
       {
-        v15 = KeAbPreAcquire((__int64)(v14 + 6), 0LL, 0LL);
+        v15 = KeAbPreAcquire((__int64)(v14 + 6), 0LL);
         v16 = v15;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v14 + 12, 0LL) )
         {
@@ -320,7 +320,7 @@ LABEL_37:
         if ( !v22 )
         {
           v42 = *(_QWORD *)(a1 + 8);
-          v43 = KeAbPreAcquire(v42 + 48, 0LL, 0LL);
+          v43 = KeAbPreAcquire(v42 + 48, 0LL);
           v44 = v43;
           if ( _interlockedbittestandset64((volatile signed __int32 *)(v42 + 48), 0LL) )
           {
@@ -475,6 +475,6 @@ LABEL_85:
       CmpDeleteHive((_QWORD *)v3);
     }
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return CmCleanupThreadInfo((_KAFFINITY_EX **)&v53);
 }

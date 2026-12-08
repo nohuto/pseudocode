@@ -20,7 +20,7 @@ __int64 __fastcall CPermanentDeleteCommand_CreateInstance(__int64 a1, const IID 
   v6 = (CObjectWithSite *)operator new(0x30uLL, (const struct std::nothrow_t *)&std::nothrow);
   if ( v6 )
   {
-    v7 = (CRibbonDeleteCommand *)CRibbonDeleteCommand::CRibbonDeleteCommand(v6, 2LL);
+    v7 = (CRibbonDeleteCommand *)CRibbonDeleteCommand::CRibbonDeleteCommand(v6);
     v8 = v7;
     if ( v7 )
     {

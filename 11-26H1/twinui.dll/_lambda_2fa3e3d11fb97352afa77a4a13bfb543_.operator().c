@@ -55,9 +55,7 @@ void __fastcall _lambda_2fa3e3d11fb97352afa77a4a13bfb543_::operator()(_QWORD *a1
       v13[3] = v4;
       v12 = 0LL;
       v13[7] = v13;
-      v5 = std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(
-             (__int64)v14,
-             (__int64)v13);
+      v5 = std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>((__int64)v14);
       Concurrency::details::_ContextCallback::_CallInContext(v3 + 16, v5, 0LL);
       std::_Func_class<unsigned char,unsigned char>::~_Func_class<unsigned char,unsigned char>((__int64)v13, v6);
     }

@@ -43,10 +43,7 @@ _QWORD *__fastcall std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<
         }
         else
         {
-          i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min(
-                (_QWORD *)v9,
-                a2,
-                v5);
+          i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min((_QWORD *)v9);
         }
         v5 = i;
       }

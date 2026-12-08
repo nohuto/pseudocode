@@ -32,7 +32,7 @@ __int64 __fastcall EditionLLMouseButtonHook(__int64 a1, unsigned int *a2, unsign
   unsigned int v22; // eax
   __int64 v23; // rcx
   __int64 v24; // rax
-  unsigned int v25; // r14d
+  char v25; // r14
   __int64 v26; // rax
   __int64 v27; // rax
   __int64 v28; // rdx

@@ -11,33 +11,32 @@
  *     __security_check_cookie
  */
 
-void __fastcall DeferrableUnlockObjectAssignment<tagWINDOWSTATION>(_QWORD *a1, __int64 a2)
+void __fastcall DeferrableUnlockObjectAssignment<tagWINDOWSTATION>(_QWORD **a1)
 {
-  _QWORD *v2; // rbx
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
+  _QWORD *v1; // rbx
+  __int64 v2; // rdx
+  __int64 v3; // rcx
   __int64 UserSessionState; // rax
-  _BYTE v7[48]; // [rsp+20h] [rbp-48h] BYREF
+  _BYTE v5[48]; // [rsp+20h] [rbp-48h] BYREF
 
-  v2 = (_QWORD *)*a1;
+  v1 = *a1;
   if ( *a1 )
   {
     *a1 = 0LL;
-    if ( IS_USERCRIT_OWNED_SHAREDONLY((__int64)a1, a2) )
+    if ( IS_USERCRIT_OWNED_SHAREDONLY() )
     {
-      DomainShared<>::DomainExclusive<DLT_THREADLOCK>::ObjectLock<>::ObjectLock<>((__int64)v7);
-      if ( !v2[24] )
+      DomainShared<>::DomainExclusive<DLT_THREADLOCK>::ObjectLock<>::ObjectLock<>((__int64)v5);
+      if ( !v1[24] )
       {
-        v2[24] = v2;
+        v1[24] = v1;
       }
-      UserSessionState = W32GetUserSessionState(v4, v3, v5);
-      LockIntoDeferredUnlockObjectAssignmentList(UserSessionState + 20896, (__int64)(v2 + 24));
-      DomainShared<>::DomainExclusive<DLT_THREADLOCK>::ObjectLock<>::~ObjectLock<>((__int64)v7);
+      UserSessionState = W32GetUserSessionState(v3, v2);
+      LockIntoDeferredUnlockObjectAssignmentList(UserSessionState + 20896, (__int64)(v1 + 24));
+      DomainShared<>::DomainExclusive<DLT_THREADLOCK>::ObjectLock<>::~ObjectLock<>((__int64)v5);
     }
     else
     {
-      ObfDereferenceObject(v2);
+      ObfDereferenceObject(v1);
     }
   }
 }

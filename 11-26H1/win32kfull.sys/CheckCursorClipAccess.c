@@ -25,14 +25,12 @@ __int64 __fastcall CheckCursorClipAccess(__int64 a1, __int64 a2)
   __int64 v10; // rcx
   __int64 v11; // rax
   bool v12; // zf
-  int v14; // edx
+  __int64 v14; // rdx
   __int64 v15; // rcx
-  __int64 v16; // r8
   __int64 UserSessionState; // rax
-  int v18; // edx
-  int v19; // ecx
-  __int64 v20; // r8
-  struct tagRECT v21; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  struct tagRECT v19; // [rsp+20h] [rbp-28h] BYREF
 
   v2 = a2;
   v3 = a1;
@@ -87,12 +85,12 @@ __int64 __fastcall CheckCursorClipAccess(__int64 a1, __int64 a2)
   {
     return 0LL;
   }
-  UserSessionState = W32GetUserSessionState(v15, v14, v16);
-  CCursorClip::GetClip(*(_QWORD *)(UserSessionState + 37408), (__int64)&v21);
-  if ( *((_QWORD *)v7 + 58) == *(_QWORD *)(W32GetUserSessionState(v19, v18, v20) + 20056) || v2 )
+  UserSessionState = W32GetUserSessionState(v15, v14);
+  CCursorClip::GetClip(*(_QWORD *)(UserSessionState + 37408), (__int64)&v19);
+  if ( *((_QWORD *)v7 + 58) == *(_QWORD *)(W32GetUserSessionState(v18, v17) + 20056) || v2 )
   {
     return 1LL;
   }
-  LOBYTE(v6) = !IsRectEmptyInl(&v21);
+  LOBYTE(v6) = !IsRectEmptyInl(&v19);
   return v6;
 }

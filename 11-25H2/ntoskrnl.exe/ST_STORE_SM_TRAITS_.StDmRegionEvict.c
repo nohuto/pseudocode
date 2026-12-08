@@ -11,7 +11,7 @@
  *     SmEtwLogRegionOp
  */
 
-__int64 __fastcall ST_STORE<SM_TRAITS>::StDmRegionEvict(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5)
+__int64 __fastcall ST_STORE<SM_TRAITS>::StDmRegionEvict(__int64 a1, __int64 a2, unsigned int a3, __int64 a4, int a5)
 {
   __int64 v5; // r13
   __int64 v7; // r9
@@ -32,13 +32,13 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmRegionEvict(__int64 a1, __int64 a2, 
   __int128 v23; // [rsp+430h] [rbp+10h] BYREF
   __int128 v24; // [rsp+440h] [rbp+20h]
 
-  v5 = (unsigned int)a3;
+  v5 = a3;
   v23 = 0LL;
   v22 = a2;
   v24 = 0LL;
   LODWORD(v24) = _mm_cvtsi128_si32((__m128i)0LL) | 1;
   LODWORD(v23) = 1;
-  v8 = SmEtwEnabled(0, a2, a3, a2);
+  v8 = SmEtwEnabled(0);
   if ( v8 )
   {
     v9 = *(_QWORD *)(a1 + 1432);

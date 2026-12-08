@@ -16,7 +16,7 @@ __int64 __fastcall MulDivFD6Pairs(int *a1)
   BOOL v4; // ebx
   signed int v5; // r10d
   unsigned int v6; // r11d
-  __int64 v7; // r9
+  signed int v7; // r9d
   int v8; // ebp
   int v9; // r14d
   int v10; // r12d
@@ -30,7 +30,7 @@ __int64 __fastcall MulDivFD6Pairs(int *a1)
   unsigned int v18; // r8d
   int v19; // edi
   unsigned int v20; // edx
-  int v21; // ecx
+  signed int v21; // ecx
   unsigned int v22; // r11d
 
   v1 = *(unsigned __int16 *)a1;
@@ -50,7 +50,7 @@ __int64 __fastcall MulDivFD6Pairs(int *a1)
     }
   }
   v6 = 0;
-  v7 = 0LL;
+  v7 = 0;
   do
   {
     v2 += 2;
@@ -100,22 +100,22 @@ __int64 __fastcall MulDivFD6Pairs(int *a1)
     v6 += v18;
     if ( v6 < v18 )
     {
-      LODWORD(v7) = v7 + 1;
+      ++v7;
     }
-    v7 = (unsigned int)(v19 + v7);
+    v7 += v19;
   }
   while ( v1 );
-  if ( (int)v7 >= 0 )
+  if ( v7 >= 0 )
   {
     v4 = 0;
   }
   else
   {
     v6 = -v6;
-    v7 = (unsigned int)~(_DWORD)v7;
+    v7 = ~v7;
     if ( !v6 )
     {
-      v7 = (unsigned int)(v7 + 1);
+      ++v7;
     }
   }
   if ( v5 )
@@ -125,7 +125,7 @@ __int64 __fastcall MulDivFD6Pairs(int *a1)
       v5 = -v5;
       v4 = !v4;
     }
-    v20 = U64DivU32RoundUp(v7, v6, v5, v7);
+    v20 = U64DivU32RoundUp(v7, v6, v5);
   }
   else
   {

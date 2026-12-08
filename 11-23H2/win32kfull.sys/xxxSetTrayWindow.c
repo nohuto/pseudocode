@@ -51,7 +51,7 @@ __int64 __fastcall xxxSetTrayWindow(__int64 a1, unsigned __int64 *a2)
   if ( ((*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(*(_QWORD *)result + 16LL)) & 0x800) != 0 )
   {
     LOBYTE(v2) = *(_WORD *)(gpDispInfo + 160LL) != 0;
-    return xxxCallHook(4LL, v4, v2, 10);
+    return xxxCallHook(4, v4, v2, 10);
   }
   return result;
 }

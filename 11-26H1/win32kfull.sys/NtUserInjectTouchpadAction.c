@@ -12,41 +12,40 @@
  *     WPP_RECORDER_AND_TRACE_SF_qD
  */
 
-__int64 __fastcall NtUserInjectTouchpadAction(__int64 a1, unsigned int a2)
+__int64 __fastcall NtUserInjectTouchpadAction(__int64 a1, __int64 a2)
 {
+  unsigned int v2; // ebp
   __int64 v4; // rbx
   char v5; // di
   char v6; // si
   __int64 UserSessionState; // rax
-  int v8; // edx
-  int v9; // ecx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
   int v10; // esi
-  __int64 v11; // r8
-  char v12; // di
-  __int64 v13; // rax
-  ULONG v14; // ecx
-  char v15; // di
-  __int64 v16; // rax
-  char v17; // di
-  __int64 v18; // rax
-  char v19; // di
-  __int64 v20; // rax
-  int v21; // edx
-  __int64 v22; // r8
-  char v23; // di
-  __int64 v24; // rax
-  __int64 v25; // rdx
-  int v26; // ecx
-  NTSTATUS v27; // edi
-  __int64 v28; // r8
-  char v29; // si
-  __int64 v30; // rax
-  __int64 v31; // rcx
-  __int64 v32; // rdx
-  __int64 v34; // [rsp+40h] [rbp-48h]
-  __int64 v35; // [rsp+A0h] [rbp+18h] BYREF
-  const char **v36; // [rsp+A8h] [rbp+20h] BYREF
+  char v11; // di
+  __int64 v12; // rax
+  ULONG v13; // ecx
+  char v14; // di
+  __int64 v15; // rax
+  char v16; // di
+  __int64 v17; // rax
+  char v18; // di
+  __int64 v19; // rax
+  __int64 v20; // rdx
+  char v21; // di
+  __int64 v22; // rax
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  NTSTATUS v25; // edi
+  char v26; // si
+  __int64 v27; // rax
+  __int64 v28; // rcx
+  __int64 v29; // rdx
+  __int64 v31; // [rsp+40h] [rbp-48h]
+  __int64 v32; // [rsp+A0h] [rbp+18h] BYREF
+  const char **v33; // [rsp+A8h] [rbp+20h] BYREF
 
+  v2 = a2;
   v4 = 1LL;
   v5 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && _bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x13u)
@@ -54,7 +53,7 @@ __int64 __fastcall NtUserInjectTouchpadAction(__int64 a1, unsigned int a2)
   v6 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(a1, a2, WPP_GLOBAL_Control);
+    UserSessionState = W32GetUserSessionState(a1, a2);
     WPP_RECORDER_AND_TRACE_SF_qD(
       WPP_GLOBAL_Control->Logger,
       v5,
@@ -65,12 +64,12 @@ __int64 __fastcall NtUserInjectTouchpadAction(__int64 a1, unsigned int a2)
       0x23u,
       (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids,
       a1,
-      a2);
+      v2);
   }
-  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v36, "InjectTouchpadAction", 0LL);
-  v35 = 0LL;
+  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v33, "InjectTouchpadAction", 0LL);
+  v32 = 0LL;
   EnterCrit(0LL, 0LL);
-  v10 = RawInputManagerDeviceObjectResolveHandle(a1, 3LL, 1LL, (__int64)&v35);
+  v10 = RawInputManagerDeviceObjectResolveHandle(a1, 3LL, 1LL, (__int64)&v32);
   if ( v10 < 0 )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -79,26 +78,26 @@ __int64 __fastcall NtUserInjectTouchpadAction(__int64 a1, unsigned int a2)
     {
       LOBYTE(v4) = 0;
     }
-    v12 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( (_BYTE)v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v13 = W32GetUserSessionState(v9, (_DWORD)WPP_GLOBAL_Control, v11);
-      LODWORD(v34) = v10;
+      v12 = W32GetUserSessionState(v9, WPP_GLOBAL_Control);
+      LODWORD(v31) = v10;
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
         v4,
-        v12,
-        *(void **)(v13 + 70528),
+        v11,
+        *(void **)(v12 + 70528),
         2u,
         0x14u,
         0x24u,
         (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids,
-        v34);
+        v31);
     }
-    v14 = 6;
+    v13 = 6;
     goto LABEL_61;
   }
-  if ( (*(_DWORD *)(v35 + 240) & 0x2000) == 0 )
+  if ( (*(_DWORD *)(v32 + 240) & 0x2000) == 0 )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x13u)
@@ -106,25 +105,25 @@ __int64 __fastcall NtUserInjectTouchpadAction(__int64 a1, unsigned int a2)
     {
       LOBYTE(v4) = 0;
     }
-    v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v14 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( (_BYTE)v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v16 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v8, v11);
+      v15 = W32GetUserSessionState(WPP_GLOBAL_Control, v8);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v4,
-        v15,
-        *(void **)(v16 + 70528),
+        v14,
+        *(void **)(v15 + 70528),
         2u,
         0x14u,
         0x25u,
         (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids);
     }
 LABEL_26:
-    v14 = 87;
+    v13 = 87;
     goto LABEL_61;
   }
-  if ( (*(_DWORD *)(v35 + 256) & 0x80u) == 0 )
+  if ( (*(_DWORD *)(v32 + 256) & 0x80u) == 0 )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x13u)
@@ -132,15 +131,15 @@ LABEL_26:
     {
       LOBYTE(v4) = 0;
     }
-    v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v16 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( (_BYTE)v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v18 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v8, v11);
+      v17 = W32GetUserSessionState(WPP_GLOBAL_Control, v8);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v4,
-        v17,
-        *(void **)(v18 + 70528),
+        v16,
+        *(void **)(v17 + 70528),
         2u,
         0x14u,
         0x26u,
@@ -148,7 +147,7 @@ LABEL_26:
     }
     goto LABEL_26;
   }
-  if ( *(_DWORD *)(*(_QWORD *)(v35 + 552) + 24LL) != 7 )
+  if ( *(_DWORD *)(*(_QWORD *)(v32 + 552) + 24LL) != 7 )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x13u)
@@ -156,15 +155,15 @@ LABEL_26:
     {
       LOBYTE(v4) = 0;
     }
-    v19 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v18 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( (_BYTE)v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v20 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v8, v11);
+      v19 = W32GetUserSessionState(WPP_GLOBAL_Control, v8);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v4,
-        v19,
-        *(void **)(v20 + 70528),
+        v18,
+        *(void **)(v19 + 70528),
         2u,
         0x14u,
         0x27u,
@@ -172,7 +171,7 @@ LABEL_26:
     }
     goto LABEL_26;
   }
-  if ( (unsigned int)EditionIsRIMInjectionBlocked(v35 + 72, v8, v11) )
+  if ( (unsigned int)EditionIsRIMInjectionBlocked(v32 + 72, v8) )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x13u)
@@ -180,26 +179,26 @@ LABEL_26:
     {
       LOBYTE(v4) = 0;
     }
-    v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( (_BYTE)v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v24 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v21, v22);
+      v22 = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v4,
-        v23,
-        *(void **)(v24 + 70528),
+        v21,
+        *(void **)(v22 + 70528),
         2u,
         0x14u,
         0x28u,
         (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids);
     }
-    v14 = 5;
+    v13 = 5;
   }
   else
   {
-    v27 = CPTPProcessor::InjectTouchpadAction(v35, a2);
-    if ( v27 >= 0 )
+    v25 = CPTPProcessor::InjectTouchpadAction(v32, v2);
+    if ( v25 >= 0 )
     {
       goto LABEL_62;
     }
@@ -209,34 +208,34 @@ LABEL_26:
     {
       LOBYTE(v4) = 0;
     }
-    v29 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( (_BYTE)v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v30 = W32GetUserSessionState(v26, (_DWORD)WPP_GLOBAL_Control, v28);
-      LODWORD(v34) = v27;
+      v27 = W32GetUserSessionState(v24, WPP_GLOBAL_Control);
+      LODWORD(v31) = v25;
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
         v4,
-        v29,
-        *(void **)(v30 + 70528),
+        v26,
+        *(void **)(v27 + 70528),
         2u,
         0x14u,
         0x29u,
         (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids,
-        v34);
+        v31);
     }
-    v14 = RtlNtStatusToDosError(v27);
+    v13 = RtlNtStatusToDosError(v25);
   }
 LABEL_61:
-  UserSetLastError(v14);
+  UserSetLastError(v13);
   v4 = 0LL;
 LABEL_62:
-  v31 = v35;
-  if ( v35 )
+  v28 = v32;
+  if ( v32 )
   {
-    RawInputManagerDeviceObjectDereference(v35);
+    RawInputManagerDeviceObjectDereference(v32);
   }
-  UserSessionSwitchLeaveCrit(v31, v25);
-  InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v36, v32);
+  UserSessionSwitchLeaveCrit(v28, v23);
+  InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v33, v29);
   return v4;
 }

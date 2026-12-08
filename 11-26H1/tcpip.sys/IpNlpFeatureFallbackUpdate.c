@@ -9,7 +9,7 @@
  *     RoReferenceEx
  */
 
-void __fastcall IpNlpFeatureFallbackUpdate(__int64 a1, __int64 a2, int a3, __int64 a4)
+void __fastcall IpNlpFeatureFallbackUpdate(__int64 a1, int a2, int a3, __int64 a4)
 {
   __int64 v6; // r8
   __int64 v7; // rbx
@@ -19,7 +19,7 @@ void __fastcall IpNlpFeatureFallbackUpdate(__int64 a1, __int64 a2, int a3, __int
   int *v11; // rcx
   __int128 v12[3]; // [rsp+20h] [rbp-38h] BYREF
 
-  if ( !(_DWORD)a2 && RoReferenceEx(&dword_140230A00, a2, a1) )
+  if ( !a2 && RoReferenceEx(&dword_140230A00) )
   {
     v7 = *(_QWORD *)(*(_QWORD *)v6 + 8LL);
     v8 = KeAcquireSpinLockRaiseToDpc(&qword_140230A58);

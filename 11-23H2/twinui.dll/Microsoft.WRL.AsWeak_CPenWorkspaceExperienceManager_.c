@@ -41,8 +41,7 @@ __int64 __fastcall Microsoft::WRL::AsWeak<CPenWorkspaceExperienceManager>(__int6
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,ILightDismissNotification,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IActiveZBandNotificationForMonitor,IImmersiveMonitorNotification,INotesManagerCallback,Windows::System::Private::IPendingLaunch,IPenMenuSystemTrayManagerCallback>::CanCastTo(
                     a1 + 8,
-                    v6,
-                    (__int64)&v12);
+                    v6);
       a1 = v12;
       if ( CanCastTo < 0 )
       {

@@ -15,9 +15,9 @@ __int64 __fastcall RIMIsWakeCapableDevice(__int64 a1)
   char v1; // al
   unsigned int v2; // edi
   char v3; // si
-  __int64 v4; // r8
-  unsigned int v5; // ecx
-  __int64 v6; // rdx
+  int v4; // r8d
+  int v5; // ecx
+  int v6; // edx
   int v7; // ebx
   int WakeOnDeviceTypes; // eax
   int v9; // ecx
@@ -29,10 +29,10 @@ __int64 __fastcall RIMIsWakeCapableDevice(__int64 a1)
   v1 = RimDeviceTypeToRimInputType(a1, *(unsigned __int8 *)(a1 + 48));
   v2 = 0;
   v3 = v1;
-  v4 = (2 * (v1 & 1)) | 4u;
+  v4 = (2 * (v1 & 1)) | 4;
   if ( (v1 & 2) == 0 )
   {
-    v4 = 2 * (v1 & 1u);
+    v4 = 2 * (v1 & 1);
   }
   v5 = v4 | 8;
   if ( (v1 & 0x10) == 0 )
@@ -49,7 +49,7 @@ __int64 __fastcall RIMIsWakeCapableDevice(__int64 a1)
   {
     v7 = v6;
   }
-  WakeOnDeviceTypes = CInputGlobals::GetWakeOnDeviceTypes((__int64)gpInputGlobals, v6, v4);
+  WakeOnDeviceTypes = CInputGlobals::GetWakeOnDeviceTypes((__int64)gpInputGlobals);
   v9 = v7 | 0x100;
   if ( (v3 & 0x20) == 0 )
   {

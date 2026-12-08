@@ -30,31 +30,25 @@ void __fastcall MiChangePageAttributeBatch(unsigned __int64 *a1, int a2, __int64
   unsigned __int64 v7; // r15
   int v8; // r13d
   __int64 v9; // rdi
-  __int64 v10; // rdx
-  unsigned __int64 v11; // rcx
-  __int64 v12; // r8
-  int v13; // edi
-  unsigned __int64 v14; // r12
-  __int64 v15; // r14
-  unsigned int v16; // ebp
-  __int64 v17; // rbp
-  __int64 v18; // r9
-  int v19; // r11d
+  int v10; // edi
+  unsigned __int64 v11; // r12
+  __int64 v12; // r14
+  unsigned int v13; // ebp
+  __int64 v14; // rbp
+  __int64 v15; // r9
+  int v16; // r11d
+  int v17; // r8d
+  char v18; // dl
+  int v19; // r10d
   int v20; // r8d
-  char v21; // dl
-  int v22; // r10d
-  int v23; // r8d
-  unsigned __int64 v24; // rdi
-  __int64 v25; // r8
-  struct _KPRCB *CurrentPrcb; // rcx
-  _QWORD *MmInternal; // rdx
-  int v28; // [rsp+28h] [rbp-60h]
-  unsigned __int64 v29; // [rsp+30h] [rbp-58h]
-  unsigned __int8 v30; // [rsp+90h] [rbp+8h]
+  unsigned __int64 v21; // rdi
+  int v22; // [rsp+28h] [rbp-60h]
+  unsigned __int64 v23; // [rsp+30h] [rbp-58h]
+  unsigned __int8 v24; // [rsp+90h] [rbp+8h]
 
   v4 = *a1;
-  v29 = *a1;
-  for ( i = 17; v4 != 0x7FFFFFFFFFLL; i = v30 )
+  v23 = *a1;
+  for ( i = 17; v4 != 0x7FFFFFFFFFLL; i = v24 )
   {
     PteLink = v4;
     v7 = 0LL;
@@ -72,16 +66,16 @@ void __fastcall MiChangePageAttributeBatch(unsigned __int64 *a1, int a2, __int64
       }
       else if ( a4 )
       {
-        v16 = 0;
+        v13 = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
         {
           do
           {
-            if ( (++v16 & HvlLongSpinCountMask) == 0
+            if ( (++v13 & HvlLongSpinCountMask) == 0
               && (HvlEnlightenments & 0x40) != 0
               && KiCheckVpBackingLongSpinWaitHypercall() )
             {
-              HvlNotifyLongSpinWait(v16);
+              HvlNotifyLongSpinWait(v13);
             }
             else
             {
@@ -101,86 +95,79 @@ void __fastcall MiChangePageAttributeBatch(unsigned __int64 *a1, int a2, __int64
       }
       MiAbortCombineScan(v9);
       ++v7;
-      if ( (unsigned __int8)i < 2u && (v7 & 0x3F) == 0 && KeShouldYieldProcessor() )
-      {
-        break;
-      }
-      v11 = 0xFFFFDE0000000000uLL;
     }
-    while ( PteLink != 0x7FFFFFFFFFLL );
-    v4 = v29;
-    v30 = i;
+    while ( ((unsigned __int8)i >= 2u || (v7 & 0x3F) != 0 || !KeShouldYieldProcessor()) && PteLink != 0x7FFFFFFFFFLL );
+    v4 = v23;
+    v24 = i;
     if ( v8 )
     {
-      v13 = a2;
+      v10 = a2;
     }
     else
     {
-      MiFlushEntireTbDueToAttributeChange(v11, v10, v12);
-      v13 = a2;
+      MiFlushEntireTbDueToAttributeChange();
+      v10 = a2;
       if ( v7 >= (unsigned int)dword_140E2DDDC && a2 != 1 )
       {
         ++dword_140E2DDD4;
         KeInvalidateAllCaches();
-        v15 = 0LL;
-        v14 = v29;
+        v12 = 0LL;
+        v11 = v23;
         goto LABEL_21;
       }
     }
-    v14 = v29;
-    v15 = 0LL;
-    if ( v29 == 0x7FFFFFFFFFLL )
+    v11 = v23;
+    v12 = 0LL;
+    if ( v23 == 0x7FFFFFFFFFLL )
     {
       break;
     }
     while ( 1 )
     {
 LABEL_21:
-      v29 = v4;
-      v17 = 48 * v14 - 0x220000000000LL;
-      v14 = MiGetPteLink(*(_QWORD *)(v17 + 16));
-      v28 = *(_DWORD *)(v17 + 32);
-      v20 = BYTE2(v28) >> 6;
-      BYTE2(v28) = v21 | BYTE2(v28) & 0x3F;
-      *(_DWORD *)(v17 + 32) = v28;
-      if ( !v22 && !v8 && v20 == 1 && v13 != 1 )
+      v23 = v4;
+      v14 = 48 * v11 - 0x220000000000LL;
+      v11 = MiGetPteLink(*(_QWORD *)(v14 + 16));
+      v22 = *(_DWORD *)(v14 + 32);
+      v17 = BYTE2(v22) >> 6;
+      BYTE2(v22) = v18 | BYTE2(v22) & 0x3F;
+      *(_DWORD *)(v14 + 32) = v22;
+      if ( !v19 && !v8 && v17 == 1 && v10 != 1 )
       {
         ++dword_140E2DDD8;
-        v23 = 2;
-        if ( v13 != 2 )
+        v20 = 2;
+        if ( v10 != 2 )
         {
-          v23 = v19;
+          v20 = v16;
         }
-        v24 = MiMapPageInHyperSpaceWorker(0xAAAAAAAAAAAAAAABuLL * (v18 >> 4), 0LL, v23 | 0xC0000000);
-        KeInvalidateRangeAllCachesNoIpi(v24, 0x1000u);
-        CurrentPrcb = KeGetCurrentPrcb();
-        MmInternal = CurrentPrcb->MmInternal;
-        *MmInternal = 0LL;
-        *(_QWORD *)(((v24 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) = CLFS_LSN_NULL_EXT;
-        v13 = a2;
+        v21 = MiMapPageInHyperSpaceWorker(0xAAAAAAAAAAAAAAABuLL * (v15 >> 4), 0LL, v20 | 0xC0000000);
+        KeInvalidateRangeAllCachesNoIpi(v21, 0x1000u);
+        *(_QWORD *)KeGetCurrentPrcb()->MmInternal = 0LL;
+        *(_QWORD *)(((v21 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) = CLFS_LSN_NULL_EXT;
+        v10 = a2;
         if ( a2 == 3 )
         {
-          MiFlushEntireTbDueToAttributeChange(CurrentPrcb, MmInternal, v25);
+          MiFlushEntireTbDueToAttributeChange();
         }
       }
-      *(_QWORD *)(v17 + 24) &= 0xC7FFFFFFFFFFFFFFuLL;
+      *(_QWORD *)(v14 + 24) &= 0xC7FFFFFFFFFFFFFFuLL;
       if ( a3 != -1 )
       {
-        *(_QWORD *)(v17 + 16) = a3;
+        *(_QWORD *)(v14 + 16) = a3;
       }
-      if ( ++v15 == v7 )
+      if ( ++v12 == v7 )
       {
         break;
       }
-      _InterlockedAnd64((volatile signed __int64 *)(v17 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      if ( v14 == 0x7FFFFFFFFFLL )
+      _InterlockedAnd64((volatile signed __int64 *)(v14 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+      if ( v11 == 0x7FFFFFFFFFLL )
       {
         goto LABEL_33;
       }
     }
-    MiUnlockPage(v17, v30);
-    v4 = v14;
-    v29 = v14;
+    MiUnlockPage(v14, v24);
+    v4 = v11;
+    v23 = v11;
 LABEL_33:
     ;
   }

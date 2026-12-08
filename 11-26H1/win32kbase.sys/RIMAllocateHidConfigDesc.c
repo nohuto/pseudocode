@@ -229,7 +229,7 @@ char *__fastcall RIMAllocateHidConfigDesc(
   }
   v40 = *(_QWORD *)(i + 480);
   v27 = (unsigned int)-__CFSHR__(*(_DWORD *)(v40 + 368), 13);
-  if ( (*(_DWORD *)(i + 184) & 0x80u) != 0 && (unsigned int)RIMIsTouchPointerDevice(v40, v26, v27) )
+  if ( (*(_DWORD *)(i + 184) & 0x80u) != 0 && (unsigned int)RIMIsTouchPointerDevice(v40) )
   {
     v37 = 1;
   }

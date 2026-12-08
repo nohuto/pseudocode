@@ -96,7 +96,7 @@ __int64 __fastcall SmcStoreResize(__int64 a1, _DWORD *a2)
     CurrentThread = KeGetCurrentThread();
     v12 = (volatile signed __int64 *)(v6 + 160);
     --CurrentThread->KernelApcDisable;
-    v13 = KeAbPreAcquire(v6 + 160, 0LL, 0LL);
+    v13 = KeAbPreAcquire(v6 + 160, 0LL);
     v14 = v13;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 160), 0LL) )
     {
@@ -153,7 +153,7 @@ LABEL_35:
       }
       v21 = KeGetCurrentThread();
       --v21->KernelApcDisable;
-      v22 = KeAbPreAcquire((__int64)v12, 0LL, 0LL);
+      v22 = KeAbPreAcquire((__int64)v12, 0LL);
       v23 = v22;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
       {

@@ -17,16 +17,13 @@ __int64 __fastcall MiFreeMdlTracker(ULONG_PTR BugCheckParameter2, __int64 a2)
   PEPROCESS v2; // rdi
   unsigned __int64 v5; // rsi
   unsigned __int64 *v6; // r14
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  unsigned __int64 *v10; // rbx
+  unsigned __int64 *v7; // rbx
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v15; // eax
-  bool v16; // zf
+  int v12; // eax
+  bool v13; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-38h] BYREF
 
   v2 = *(PEPROCESS *)(BugCheckParameter2 + 16);
@@ -38,30 +35,30 @@ __int64 __fastcall MiFreeMdlTracker(ULONG_PTR BugCheckParameter2, __int64 a2)
     {
       v6 = 0LL;
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v5 + 24), &LockHandle);
-      v10 = *(unsigned __int64 **)v5;
-      while ( v10 )
+      v7 = *(unsigned __int64 **)v5;
+      while ( v7 )
       {
-        if ( BugCheckParameter2 >= v10[3] )
+        if ( BugCheckParameter2 >= v7[3] )
         {
-          if ( BugCheckParameter2 <= v10[3] )
+          if ( BugCheckParameter2 <= v7[3] )
           {
             break;
           }
-          v10 = (unsigned __int64 *)v10[1];
+          v7 = (unsigned __int64 *)v7[1];
         }
         else
         {
-          v10 = (unsigned __int64 *)*v10;
+          v7 = (unsigned __int64 *)*v7;
         }
       }
-      if ( v10 )
+      if ( v7 )
       {
-        v6 = v10;
-        MiValidateMdlTracker((ULONG_PTR)v10, 0);
-        RtlAvlRemoveNode((unsigned __int64 *)v5, v10);
+        v6 = v7;
+        MiValidateMdlTracker((ULONG_PTR)v7, 0);
+        RtlAvlRemoveNode((unsigned __int64 *)v5, v7);
         *(_QWORD *)(v5 + 16) -= a2;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
+      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -73,10 +70,10 @@ __int64 __fastcall MiFreeMdlTracker(ULONG_PTR BugCheckParameter2, __int64 a2)
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v15 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-          v16 = (v15 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v15;
-          if ( v16 )
+          v12 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+          v13 = (v12 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v12;
+          if ( v13 )
           {
             KiRemoveSystemWorkPriorityKick(CurrentPrcb);
           }

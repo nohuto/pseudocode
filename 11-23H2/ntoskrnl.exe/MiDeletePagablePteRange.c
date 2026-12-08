@@ -55,7 +55,7 @@ void __fastcall MiDeletePagablePteRange(
   int v21; // eax
   __int64 v22; // rsi
   unsigned __int64 v23; // r12
-  unsigned int v24; // esi
+  int v24; // esi
   unsigned __int64 i; // rdi
   unsigned __int64 v26; // r15
   unsigned __int64 v27; // rbx
@@ -83,7 +83,7 @@ void __fastcall MiDeletePagablePteRange(
   unsigned __int64 v51; // [rsp+C0h] [rbp-40h]
   __int64 v52; // [rsp+C8h] [rbp-38h]
   _BYTE v53[104]; // [rsp+D0h] [rbp-30h] BYREF
-  __int64 (__fastcall *v54)(__int64, unsigned __int64, __int64); // [rsp+138h] [rbp+38h]
+  __int64 (__fastcall *v54)(__int64, unsigned __int64, int); // [rsp+138h] [rbp+38h]
   __int64 (__fastcall *v55)(_QWORD *); // [rsp+140h] [rbp+40h]
   _QWORD *v56; // [rsp+148h] [rbp+48h]
   _QWORD v57[22]; // [rsp+150h] [rbp+50h] BYREF

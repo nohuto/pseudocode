@@ -9,10 +9,9 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall NtUserGetPointerFrameTimes(__int64 a1, unsigned int a2, volatile void *a3)
+__int64 __fastcall NtUserGetPointerFrameTimes(int a1, unsigned int a2, volatile void *a3)
 {
   __int64 v4; // r14
-  int v5; // edi
   struct tagTHREADINFO *v6; // r15
   int PointerFrameTimesInternal; // ebx
   __int64 CurrentProcessWow64Process; // rax
@@ -21,10 +20,9 @@ __int64 __fastcall NtUserGetPointerFrameTimes(__int64 a1, unsigned int a2, volat
   __int64 v11; // rcx
 
   v4 = a2;
-  v5 = a1;
-  v6 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
+  v6 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   PointerFrameTimesInternal = 0;
-  if ( !v5 || HIWORD(v5) || (unsigned int)(v4 - 1) > 0x63 || !a3 || v5 == 1 )
+  if ( !a1 || HIWORD(a1) || (unsigned int)(v4 - 1) > 0x63 || !a3 || a1 == 1 )
   {
     UserSetLastError(87);
   }
@@ -36,7 +34,7 @@ __int64 __fastcall NtUserGetPointerFrameTimes(__int64 a1, unsigned int a2, volat
     PointerFrameTimesInternal = CTouchProcessor::GetPointerFrameTimesInternal(
                                   *(CTouchProcessor **)(v10 + 3424),
                                   v6,
-                                  v5,
+                                  a1,
                                   v4,
                                   (struct TELEMETRY_POINTER_FRAME_TIMES *)a3);
   }

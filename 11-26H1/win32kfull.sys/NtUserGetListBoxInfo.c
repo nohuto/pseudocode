@@ -17,8 +17,6 @@ ULONG NtUserGetListBoxInfo(HWND WindowHandle)
   ULONG ListBoxInfo; // edi
   _SLIST_HEADER **v7; // rsi
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = EnterCrit(0LL, 0LL);
@@ -28,8 +26,8 @@ ULONG NtUserGetListBoxInfo(HWND WindowHandle)
   if ( v3 )
   {
     Win32HM_LockIntoThread<0>(v2, v3, BugCheckParameter3);
-    ListBoxInfo = xxxGetListBoxInfo(v7, v8, v9);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
+    ListBoxInfo = xxxGetListBoxInfo(v7);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v8);
   }
   UserSessionSwitchLeaveCrit(v5, v4);
   return ListBoxInfo;

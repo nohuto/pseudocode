@@ -12,7 +12,7 @@ __int64 HalpMcUpdateLock()
 {
   if ( McMicrocodePatchRecord && McMicrocodePatchRecordCharged )
   {
-    MmLockPreChargedPagedPool((unsigned __int64)McMicrocodePatchRecord, (unsigned int)McMicrocodePatchRecordSize);
+    MmLockPreChargedPagedPool((unsigned __int64)McMicrocodePatchRecord);
   }
   return 0LL;
 }

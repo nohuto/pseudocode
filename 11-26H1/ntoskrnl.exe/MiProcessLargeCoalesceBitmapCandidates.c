@@ -27,7 +27,7 @@ __int64 __fastcall MiProcessLargeCoalesceBitmapCandidates(
   __int64 v11; // rsi
   _WORD *v13; // r10
   unsigned __int8 v14; // cl
-  __int64 v15; // rdx
+  int v15; // edx
   unsigned __int64 v16; // rax
   unsigned __int8 v17; // al
   __int64 v18; // rdx
@@ -87,11 +87,11 @@ LABEL_21:
   }
   if ( v14 == 2 )
   {
-    v17 = MiSafeLockPageAtDpc(a2, v15);
+    v17 = MiSafeLockPageAtDpc(a2);
   }
   else
   {
-    v17 = MiSafeLockPage(a2, v15, 0x140000000uLL, 1023LL);
+    v17 = MiSafeLockPage(a2);
   }
   v26 = v17;
   v18 = v17;
@@ -132,7 +132,7 @@ LABEL_23:
   {
 LABEL_24:
     v13 = a1;
-    v15 = (unsigned int)(v11 + 1);
+    v15 = v11 + 1;
     v14 = a7;
     goto LABEL_6;
   }

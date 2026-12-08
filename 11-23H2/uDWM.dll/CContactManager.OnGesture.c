@@ -409,7 +409,7 @@ LABEL_89:
                 }
                 else
                 {
-                  CIndirectTouchVisual::StartHover(v72, v60 + v71 + 8, *(unsigned int *)(v60 + v71 + 40));
+                  CIndirectTouchVisual::StartHover(v72, v60 + v71 + 8);
                 }
               }
             }
@@ -624,7 +624,7 @@ LABEL_146:
               }
               else
               {
-                CIndirectTouchVisual::StartHover(v99, v87 + v98 + 8, *(unsigned int *)(v98 + v87 + 40));
+                CIndirectTouchVisual::StartHover(v99, v87 + v98 + 8);
               }
             }
           }

@@ -10,10 +10,9 @@
  *     HmgReplaceObject
  */
 
-__int64 __fastcall RGNOBJAPI::bSwap(struct OBJECT **this, __int128 **a2, __int64 a3)
+__int64 __fastcall RGNOBJAPI::bSwap(struct OBJECT **this, __int128 **a2)
 {
-  LOBYTE(a3) = 4;
-  if ( !(unsigned int)HmgReplaceObject(*this, *a2, a3) )
+  if ( !(unsigned int)HmgReplaceObject(*this, *a2) )
   {
     return 0LL;
   }

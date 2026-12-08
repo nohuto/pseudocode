@@ -21,10 +21,7 @@ void __fastcall HalpMceInit(__int64 a1)
   char v5; // cl
   _GROUP_AFFINITY *p_PreviousAffinity; // rdx
   __int64 i; // rbx
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  __int64 v8; // rcx
   _GROUP_AFFINITY Affinity; // [rsp+20h] [rbp-48h] BYREF
   _GROUP_AFFINITY PreviousAffinity; // [rsp+30h] [rbp-38h] BYREF
 
@@ -74,7 +71,7 @@ void __fastcall HalpMceInit(__int64 a1)
   {
     if ( HalpMceEnabled )
     {
-      HalpHvInitMcaStatusMsrCache(v9, v8, v10, v11);
+      HalpHvInitMcaStatusMsrCache(v8);
       HalpHvSetMachineCheckHandlerState();
     }
   }

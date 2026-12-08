@@ -87,20 +87,19 @@
 void InputDial::InputDialTraceProvider::Info(const wchar_t *a1, const wchar_t *a2, int a3, const char *a4, ...)
 {
   __int64 *v7; // rax
-  __int64 v8; // r8
-  __int64 v9; // rcx
-  InputDial::InputDialTraceProvider *v10; // rcx
+  __int64 v8; // rcx
+  InputDial::InputDialTraceProvider *v9; // rcx
   va_list va; // [rsp+90h] [rbp+28h] BYREF
 
   va_start(va, a4);
   v7 = wil::details::static_lazy<InputDial::InputDialTraceProvider>::get(
          (__int64)a1,
          (void (__cdecl *)())_lambda_a2004cb63247ae8f4d877f1cd9f10402_::_lambda_invoker_cdecl_);
-  if ( wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v7, 0, v8) )
+  if ( wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v7, 0) )
   {
     wil::details::static_lazy<InputDial::InputDialTraceProvider>::get(
-      v9,
+      v8,
       (void (__cdecl *)())_lambda_a2004cb63247ae8f4d877f1cd9f10402_::_lambda_invoker_cdecl_);
-    InputDial::InputDialTraceProvider::InfoV_(v10, a1, a2, a3, a4, va);
+    InputDial::InputDialTraceProvider::InfoV_(v9, a1, a2, a3, a4, va);
   }
 }

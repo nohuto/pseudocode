@@ -174,7 +174,7 @@ LABEL_25:
         return 0LL;
       }
       v19 = SiloContext + 44;
-      v20 = KeAbPreAcquire((__int64)(SiloContext + 44), 0LL, 0LL);
+      v20 = KeAbPreAcquire((__int64)(SiloContext + 44), 0LL);
       if ( _InterlockedCompareExchange64(SiloContext + 44, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(SiloContext + 44, 0, v20, (__int64)(SiloContext + 44));

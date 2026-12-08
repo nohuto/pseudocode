@@ -9,33 +9,24 @@
  */
 
 _QWORD *__fastcall winrt::make<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,bool const &,HWND__ * const &>(
-        _QWORD *a1,
-        _BYTE *a2,
-        __int64 *a3)
+        _QWORD *a1)
 {
-  __int64 v6; // r8
-  __int64 v7; // rdx
-  __int64 v8; // r11
-  __int64 v9; // r11
+  __int64 v2; // r11
+  __int64 v3; // r11
   _QWORD *result; // rax
-  __int64 v11; // r10
-  char v12; // r8
-  __int64 v13; // r9
-  _QWORD *v14; // [rsp+40h] [rbp+8h]
+  __int64 v5; // r10
+  char v6; // r8
+  __int64 v7; // r9
+  _QWORD *v8; // [rsp+40h] [rbp+8h]
 
-  v14 = operator new(40LL);
-  LOBYTE(v6) = *a2;
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>(
-    v14 + 2,
-    v7,
-    v6,
-    *a3);
+  v8 = operator new(40LL);
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>(v8 + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v8 + 8), 1LL);
-  *(_QWORD *)v9 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs>::`vftable';
+  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v2 + 8), 1LL);
+  *(_QWORD *)v3 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs>::`vftable';
   result = a1;
-  *a1 = v11;
-  *(_BYTE *)(v9 + 24) = v12;
-  *(_QWORD *)(v9 + 32) = v13;
+  *a1 = v5;
+  *(_BYTE *)(v3 + 24) = v6;
+  *(_QWORD *)(v3 + 32) = v7;
   return result;
 }

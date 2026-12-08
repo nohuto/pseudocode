@@ -20,8 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   __int64 v7; // r10
   const struct _GUID *v8; // r11
   _DWORD *v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r10
+  __int64 v10; // r10
 
   if ( InlineIsEqualGUID(a2, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
@@ -30,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   else
   {
-    if ( InlineIsEqualGUID(v2, &GUID_f622d8ac_35d3_4374_9148_66f1f7894191, v3, 0LL) )
+    if ( InlineIsEqualGUID(v2, &GUID_f622d8ac_35d3_4374_9148_66f1f7894191) )
     {
       *v5 = (void *)v7;
     }
@@ -44,9 +43,8 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
       if ( CanCastTo == -2147467262 )
       {
         return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource>::CanCastTo(
-                               v11 + 48,
-                               v9,
-                               v10);
+                               v10 + 48,
+                               v9);
       }
     }
     return CanCastTo;

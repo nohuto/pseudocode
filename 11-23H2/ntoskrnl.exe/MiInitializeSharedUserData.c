@@ -29,10 +29,10 @@ __int64 MiInitializeSharedUserData()
   unsigned __int64 i; // rbp
   unsigned __int64 v7; // rbx
   unsigned __int64 v8; // r12
-  __int64 *v9; // r14
+  unsigned __int64 *v9; // r14
   char v10; // di
   int v11; // r15d
-  __int64 v12; // rbx
+  unsigned __int64 v12; // rbx
   __int64 v13; // rbx
   unsigned __int64 v14; // rdi
   ULONG_PTR v15; // rsi
@@ -80,7 +80,7 @@ __int64 MiInitializeSharedUserData()
     v7 = ((v22[i] >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
     v8 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE(v7) >> 12) & 0xFFFFFFFFFFLL;
     ValidPte = MiMakeValidPte(v7, v8, 536870913);
-    v9 = (__int64 *)&Pool[8 * i];
+    v9 = (unsigned __int64 *)&Pool[8 * i];
     v10 = ValidPte;
     v11 = 0;
     v12 = ValidPte;
@@ -113,7 +113,7 @@ LABEL_11:
     *v9 = v12;
     if ( v11 )
     {
-      MiWritePteShadow((__int64)&Pool[8 * i], v12);
+      MiWritePteShadow((__int64)&Pool[8 * i]);
     }
     qword_140C65AE8[i] = (__int64)v9;
     v13 = 48 * v8 - 0x220000000000LL;

@@ -31,7 +31,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   {
     IsEqualGUID = InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046);
     v3 = 0;
-    if ( IsEqualGUID || InlineIsEqualGUID(v5, &GUID_81315bc5_aa1b_49cc_ac01_e3113b526b85, 0LL) )
+    if ( IsEqualGUID || InlineIsEqualGUID(v5, &GUID_81315bc5_aa1b_49cc_ac01_e3113b526b85) )
     {
       *v6 = v7;
     }
@@ -39,8 +39,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::UI::Xaml::Input::ICommand,Windows::UI::Popups::IUICommandInvokedHandler,Windows::UI::Xaml::Data::ICustomPropertyProvider,Windows::Internal::Storage::IPropertyValueProvider,ICommandInvokeContext,ICurrentItem>::CanCastTo(
                              v7 + 8,
-                             v8,
-                             (__int64)v6);
+                             v8);
     }
   }
   return v3;

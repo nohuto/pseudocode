@@ -106,7 +106,7 @@ LABEL_56:
     v38 = (_DWORD *)(v35 + 4080);
     while ( (*v38 & 0x40000) == 0 )
     {
-      if ( (*(v38 - 4) & 0x40000LL) != 0 )
+      if ( (*(v38 - 4) & 0x40000) != 0 )
       {
         --v37;
 LABEL_73:
@@ -120,17 +120,17 @@ LABEL_73:
         }
         break;
       }
-      if ( (*(v38 - 8) & 0x40000LL) != 0 )
+      if ( (*(v38 - 8) & 0x40000) != 0 )
       {
         v37 -= 2;
         goto LABEL_73;
       }
-      if ( (*(v38 - 12) & 0x40000LL) != 0 )
+      if ( (*(v38 - 12) & 0x40000) != 0 )
       {
         v37 -= 3;
         goto LABEL_73;
       }
-      if ( (*(v38 - 16) & 0x40000LL) != 0 )
+      if ( (*(v38 - 16) & 0x40000) != 0 )
       {
         v37 -= 4;
         goto LABEL_73;
@@ -313,7 +313,7 @@ LABEL_24:
   else
   {
     *(_DWORD *)(v27 + 92) = *(_DWORD *)(v27 + 88);
-    v28 = KeAbPreAcquire((__int64)&HandleTableListLock, 0LL, 0LL);
+    v28 = KeAbPreAcquire((__int64)&HandleTableListLock, 0LL);
     v29 = v28;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&HandleTableListLock, 0LL) )
     {

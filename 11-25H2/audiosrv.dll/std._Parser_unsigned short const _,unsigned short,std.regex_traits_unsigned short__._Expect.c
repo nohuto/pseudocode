@@ -10,16 +10,13 @@
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Expect(
         __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        int a2,
+        unsigned int a3)
 {
-  if ( *(_DWORD *)(a1 + 124) != (_DWORD)a2 )
+  if ( *(_DWORD *)(a1 + 124) != a2 )
   {
     std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(a1, a3);
     JUMPOUT(0x180133D1ALL);
   }
-  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-           (unsigned __int16 **)a1,
-           a2,
-           a3);
+  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
 }

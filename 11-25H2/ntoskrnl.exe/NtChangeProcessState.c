@@ -97,7 +97,7 @@ LABEL_32:
     v14 = (unsigned __int64 *)((char *)v22 + 8);
     v15 = (char *)v22 + 8;
     --CurrentThread->KernelApcDisable;
-    v16 = KeAbPreAcquire((__int64)v15, 0LL, 0LL);
+    v16 = KeAbPreAcquire((__int64)v15, 0LL);
     v17 = v16;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v14, 0LL) )
     {

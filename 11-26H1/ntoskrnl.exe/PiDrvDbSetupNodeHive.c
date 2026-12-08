@@ -24,16 +24,14 @@
 __int64 __fastcall PiDrvDbSetupNodeHive(__int64 a1, const WCHAR *a2)
 {
   char v4; // r13
-  __int64 v5; // rdx
-  __int64 v6; // rcx
   int appended; // ebx
-  _DWORD *v8; // rsi
-  NTSTATUS v9; // eax
+  _DWORD *v6; // rsi
+  NTSTATUS v7; // eax
   unsigned __int16 Length; // r15
   unsigned __int16 i; // cx
-  __int64 v12; // rbx
-  unsigned __int16 v13; // r8
-  int v14; // eax
+  __int64 v10; // rbx
+  unsigned __int16 v11; // r8
+  int v12; // eax
   UNICODE_STRING Destination; // [rsp+50h] [rbp-39h] BYREF
   UNICODE_STRING UnicodeString; // [rsp+60h] [rbp-29h] BYREF
   UNICODE_STRING String1; // [rsp+70h] [rbp-19h] BYREF
@@ -63,7 +61,7 @@ __int64 __fastcall PiDrvDbSetupNodeHive(__int64 a1, const WCHAR *a2)
     {
       goto LABEL_41;
     }
-    v8 = (_DWORD *)(a1 + 64);
+    v6 = (_DWORD *)(a1 + 64);
 LABEL_34:
     if ( (*(_DWORD *)(a1 + 492) & 2) != 0 && !wcsicmp(a2, L"SOFTWARE") )
     {
@@ -80,13 +78,13 @@ LABEL_34:
         0);
     }
     appended = PiDrvDbResolveNodeFilePaths(a1, (__int64)KeyHandle);
-    if ( appended >= 0 && (*v8 & 8) != 0 )
+    if ( appended >= 0 && (*v6 & 8) != 0 )
     {
       appended = PiDrvDbOverlayNodeHive(a1, a2, (__int64)KeyHandle);
     }
     goto LABEL_41;
   }
-  v8 = (_DWORD *)(a1 + 64);
+  v6 = (_DWORD *)(a1 + 64);
   if ( (*(_DWORD *)(a1 + 64) & 8) == 0 )
   {
     Destination.Length = 0;
@@ -116,11 +114,11 @@ LABEL_6:
     ObjectAttributes.RootDirectory = 0LL;
     ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
     *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
-    v9 = ZwOpenKey(&KeyHandle, KEY_ALL_ACCESS, &ObjectAttributes);
-    appended = v9;
-    if ( v9 != STATUS_OBJECT_NAME_NOT_FOUND )
+    v7 = ZwOpenKey(&KeyHandle, KEY_ALL_ACCESS, &ObjectAttributes);
+    appended = v7;
+    if ( v7 != STATUS_OBJECT_NAME_NOT_FOUND )
     {
-      if ( v9 < 0 )
+      if ( v7 < 0 )
       {
         goto LABEL_41;
       }
@@ -130,7 +128,7 @@ LABEL_40:
     appended = 0;
     goto LABEL_41;
   }
-  if ( !(unsigned __int8)CmIsStateSeparationEnabled(v6, v5) )
+  if ( !CmIsStateSeparationEnabled() )
   {
     goto LABEL_40;
   }
@@ -167,26 +165,26 @@ LABEL_40:
       if ( appended >= 0 )
       {
         RtlInitUnicodeString(&String1, L"DRIVERS");
-        v12 = String1.Length;
+        v10 = String1.Length;
         if ( Destination.Length > (unsigned __int64)String1.Length + 2
           && RtlSuffixUnicodeString(&String1, &Destination, 1u)
-          && (v13 = Destination.Length, Destination.Buffer[(((unsigned __int64)Destination.Length - v12) >> 1) - 1] != 92)
+          && (v11 = Destination.Length, Destination.Buffer[(((unsigned __int64)Destination.Length - v10) >> 1) - 1] != 92)
           || (RtlInitUnicodeString(&String1, L"SYSTEM"),
-              v12 = String1.Length,
+              v10 = String1.Length,
               Destination.Length > (unsigned __int64)String1.Length + 2)
           && RtlSuffixUnicodeString(&String1, &Destination, 1u)
-          && (v13 = Destination.Length, Destination.Buffer[(((unsigned __int64)Destination.Length - v12) >> 1) - 1] != 92) )
+          && (v11 = Destination.Length, Destination.Buffer[(((unsigned __int64)Destination.Length - v10) >> 1) - 1] != 92) )
         {
-          Destination.Length = v13 - v12;
+          Destination.Length = v11 - v10;
         }
         appended = RtlAppendUnicodeStringToString(&Destination, &DestinationString);
         if ( appended >= 0 )
         {
-          v14 = PiDrvDbLoadHive(&Destination, &UnicodeString, 0x2000, &KeyHandle);
-          appended = v14;
-          if ( v14 != -1073741772 )
+          v12 = PiDrvDbLoadHive(&Destination, &UnicodeString, 0x2000, &KeyHandle);
+          appended = v12;
+          if ( v12 != -1073741772 )
           {
-            if ( v14 < 0 )
+            if ( v12 < 0 )
             {
               goto LABEL_41;
             }

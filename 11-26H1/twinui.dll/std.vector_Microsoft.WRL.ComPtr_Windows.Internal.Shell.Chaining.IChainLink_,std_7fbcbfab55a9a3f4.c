@@ -9,14 +9,12 @@
 
 __int64 __fastcall std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cbegin(
         _QWORD *a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  __int64 v3; // rdx
+  __int64 v2; // rdx
 
   std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
     a1,
-    a2,
-    a3);
-  return v3;
+    a2);
+  return v2;
 }

@@ -45,7 +45,7 @@ __int64 __fastcall CApplicationManager::OnVoipCallStateChanged(
   if ( v7 || (CApplicationManager::Register(v5, a2), (v7 = *((_QWORD *)a2 + 28)) != 0) )
   {
     v9 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-    if ( *(_DWORD *)v9 > 4u && tlgKeywordOn((__int64)v9, 0x8000LL, v9) )
+    if ( *(_DWORD *)v9 > 4u && tlgKeywordOn((__int64)v9, 0x8000LL) )
     {
       LOBYTE(v18) = v3;
       v19 = *(_DWORD *)(v7 + 212);

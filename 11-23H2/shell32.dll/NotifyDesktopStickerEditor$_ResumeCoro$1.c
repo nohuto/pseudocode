@@ -107,7 +107,7 @@ void __fastcall NotifyDesktopStickerEditor__ResumeCoro_1(char *a1)
                (__int64)(a1 + 80),
                (__int64)FileFromPathAsync);
         *((_QWORD *)a1 + 3) = v6;
-        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready(v6) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
         {
 LABEL_15:
           winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::StorageFile>>::await_resume(
@@ -127,7 +127,7 @@ LABEL_15:
                   (__int64)(a1 + 144),
                   (__int64)ImagePropertiesAsync);
           *((_QWORD *)a1 + 15) = v10;
-          if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready(v10) )
+          if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
           {
 LABEL_18:
             winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::FileProperties::ImageProperties>>::await_resume(
@@ -160,7 +160,7 @@ LABEL_18:
                     (__int64)(a1 + 288),
                     (__int64)PropertiesAsync);
             *((_QWORD *)a1 + 32) = v13;
-            if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready(v13) )
+            if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
             {
 LABEL_21:
               winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::Windows::Foundation::IInspectable>>>::await_resume(

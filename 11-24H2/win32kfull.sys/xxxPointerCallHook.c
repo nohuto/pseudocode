@@ -63,7 +63,7 @@ __int64 __fastcall xxxPointerCallHook(__int64 a1, __int64 a2, __int128 *a3, int 
       v23 = v15;
 LABEL_11:
       Valid = PhkFirstValid((__int64)v9, a4);
-      v4 = xxxCallHook2(Valid, v8, a2, (unsigned int *)a3, 1u);
+      v4 = xxxCallHook2(Valid, v8, a2, (unsigned int *)a3, 1);
       RemoveThreadPointerHookData((struct tagTHREADINFO *)((char *)v9 + 1224));
     }
   }

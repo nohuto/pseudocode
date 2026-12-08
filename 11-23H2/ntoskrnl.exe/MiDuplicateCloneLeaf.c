@@ -175,7 +175,7 @@ LABEL_29:
   *a2 = v27;
   if ( v35 )
   {
-    MiWritePteShadow((__int64)a2, v27);
+    MiWritePteShadow((__int64)a2);
   }
   v29 = MiVaToPfnEx(v28);
   MiInitializePfnForOtherProcess(a3, a1, v29, 16);

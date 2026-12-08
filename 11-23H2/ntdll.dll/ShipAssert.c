@@ -38,7 +38,7 @@ __int64 __fastcall ShipAssert(int a1, int a2)
     v11[0] = a1;
     v11[1] = a2;
     v11[2] = 0;
-    WerReportSQMEvent(1, (__int64)v11, 3, 0LL);
+    WerReportSQMEvent(1, (__int64)v11, 3);
     result = 65519LL;
     v7->SameTebFlags &= ~0x10u;
     *p_LastErrorValue = LastErrorValue;

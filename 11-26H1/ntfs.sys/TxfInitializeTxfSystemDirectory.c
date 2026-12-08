@@ -85,7 +85,7 @@ __int64 __fastcall TxfInitializeTxfSystemDirectory(
   *(_DWORD *)(v9 + 4) |= 0x10020000u;
   if ( *(_QWORD *)(v9 + 120) )
   {
-    NtfsClearPerFileQuota((_DWORD *)a1, v9, 0LL);
+    NtfsClearPerFileQuota((_DWORD *)a1, v9);
   }
   Destination.MaximumLength = a4->Length + 2 + a3[41].Length;
   Destination.Buffer = (PWCH)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), Destination.MaximumLength, '0fxT');

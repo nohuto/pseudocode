@@ -130,7 +130,7 @@
 
 __int64 __fastcall ObpReferenceObjectByHandleWithTag(
         ULONG_PTR BugCheckParameter1,
-        unsigned int a2,
+        int a2,
         __int64 a3,
         char a4,
         ULONG Tag,
@@ -169,26 +169,24 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
   _DWORD *v39; // rsi
   struct _KTHREAD *v40; // r15
   __int64 v41; // r8
-  __int64 v42; // rdx
-  __int64 v43; // r8
-  void **v44; // rax
-  __int64 v45; // rcx
-  unsigned int v46; // r8d
-  void *v47; // r10
-  char v48; // si
-  signed __int32 v49[8]; // [rsp+0h] [rbp-98h] BYREF
-  int v50; // [rsp+28h] [rbp-70h]
-  __int64 v51; // [rsp+40h] [rbp-58h]
-  _EX_RUNDOWN_REF *v52; // [rsp+48h] [rbp-50h]
-  __int128 v53; // [rsp+50h] [rbp-48h] BYREF
-  char v54; // [rsp+A0h] [rbp+8h]
-  __int64 v57; // [rsp+D8h] [rbp+40h]
+  void **v42; // rax
+  __int64 v43; // rcx
+  unsigned int v44; // r8d
+  void *v45; // r10
+  char v46; // si
+  signed __int32 v47[8]; // [rsp+0h] [rbp-98h] BYREF
+  int v48; // [rsp+28h] [rbp-70h]
+  __int64 v49; // [rsp+40h] [rbp-58h]
+  _EX_RUNDOWN_REF *v50; // [rsp+48h] [rbp-50h]
+  __int128 v51; // [rsp+50h] [rbp-48h] BYREF
+  char v52; // [rsp+A0h] [rbp+8h]
+  __int64 v55; // [rsp+D8h] [rbp+40h]
 
   CurrentThread = KeGetCurrentThread();
   v11 = BugCheckParameter1;
-  v54 = 0;
+  v52 = 0;
   Process = (_EX_RUNDOWN_REF *)CurrentThread->ApcState.Process;
-  v52 = Process;
+  v50 = Process;
   *a6 = 0LL;
   if ( a8 )
   {
@@ -252,7 +250,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
     Count = (unsigned int *)ObpKernelHandleTable;
     v11 = BugCheckParameter1 ^ 0xFFFFFFFF80000000uLL;
     --CurrentThread->KernelApcDisable;
-    v57 = (__int64)Count;
+    v55 = (__int64)Count;
     goto LABEL_14;
   }
   if ( (MmVerifierData & 0x100) != 0 && !a4 )
@@ -271,23 +269,23 @@ LABEL_40:
       return v13;
     }
     Count = (unsigned int *)Process[96].Count;
-    v57 = (__int64)Count;
+    v55 = (__int64)Count;
   }
   else
   {
     _m_prefetchw(&Process[61]);
     v27 = Process[61].Count & 0xFFFFFFFFFFFFFFFEuLL;
     if ( v27 == _InterlockedCompareExchange64((volatile signed __int64 *)&Process[61], v27 + 2, v27)
-      || (Count = 0LL, v57 = 0LL, ExfAcquireRundownProtection(Process + 61)) )
+      || (Count = 0LL, v55 = 0LL, ExfAcquireRundownProtection(Process + 61)) )
     {
       Count = (unsigned int *)Process[96].Count;
-      v57 = (__int64)Count;
+      v55 = (__int64)Count;
       if ( !Count )
       {
         ExReleaseRundownProtection_0(Process + 61);
       }
     }
-    v54 = 1;
+    v52 = 1;
   }
   if ( !Count )
   {
@@ -298,7 +296,7 @@ LABEL_40:
 LABEL_60:
     v13 = -1073741816;
 LABEL_38:
-    if ( v54 )
+    if ( v52 )
     {
       ExReleaseRundownProtection_0(Process + 61);
     }
@@ -318,8 +316,8 @@ LABEL_58:
   v17 = *v15;
   v18 = v15[1];
 LABEL_17:
-  *((_QWORD *)&v53 + 1) = v18;
-  *(_QWORD *)&v53 = v17;
+  *((_QWORD *)&v51 + 1) = v18;
+  *(_QWORD *)&v51 = v17;
   do
   {
     if ( (v17 & 0x1FFFE) == 0 )
@@ -343,7 +341,7 @@ LABEL_17:
       }
       while ( v30 != _InterlockedCompareExchange64(v16, v30 - 1, v30) );
       HandlePointer = ExGetHandlePointer(v16);
-      v53 = *(_OWORD *)v16;
+      v51 = *(_OWORD *)v16;
       v31 = (int)(ExSlowReplenishHandleTableEntry((unsigned __int64 *)v16) + 1);
       v32 = _InterlockedExchangeAdd64((volatile signed __int64 *)HandlePointer, v31);
       if ( v32 <= 0 )
@@ -351,10 +349,10 @@ LABEL_17:
         KeBugCheckEx(0x18u, 0LL, HandlePointer + 48, 0x10uLL, v31 + v32);
       }
       _InterlockedIncrement64(v16);
-      _InterlockedOr(v49, 0);
-      if ( *(_QWORD *)(v57 + 48) )
+      _InterlockedOr(v47, 0);
+      if ( *(_QWORD *)(v55 + 48) )
       {
-        ExfUnblockPushLock(v57 + 48, 0LL);
+        ExfUnblockPushLock(v55 + 48, 0LL);
       }
       goto LABEL_30;
     }
@@ -370,36 +368,36 @@ LABEL_17:
     *((_QWORD *)&v20 + 1) = v18;
     v21 = _InterlockedCompareExchange128(v16, v18, v17 - 2, (signed __int64 *)&v20);
     v19 = v20;
-    Count = (unsigned int *)v57;
+    Count = (unsigned int *)v55;
     v17 = v20;
-    v53 = v20;
+    v51 = v20;
     v18 = *((_QWORD *)&v20 + 1);
-    v51 = *((_QWORD *)&v20 + 1);
+    v49 = *((_QWORD *)&v20 + 1);
   }
   while ( !v21 );
   if ( (unsigned __int16)(v19 >> 1) == 16 )
   {
-    *(_QWORD *)&v53 = v17 & 0xFFFFFFFFFFFE0001uLL | (2LL * (unsigned __int16)((v19 >> 1) - 1));
-    HandlePointer = ExGetHandlePointer((__int64 *)&v53);
+    *(_QWORD *)&v51 = v17 & 0xFFFFFFFFFFFE0001uLL | (2LL * (unsigned __int16)((v19 >> 1) - 1));
+    HandlePointer = ExGetHandlePointer((__int64 *)&v51);
     v23 = _InterlockedExchangeAdd64((volatile signed __int64 *)HandlePointer, 0x7FF0uLL);
     if ( v23 <= 0 )
     {
       KeBugCheckEx(0x18u, 0LL, HandlePointer + 48, 0x10uLL, v23 + 32752);
     }
-    v34 = ExFastReplenishHandleTableEntry(v16, (unsigned __int64 *)&v53, 32752);
+    v34 = ExFastReplenishHandleTableEntry(v16, (unsigned __int64 *)&v51, 32752);
     if ( v34 )
     {
       _InterlockedAdd64((volatile signed __int64 *)HandlePointer, -v34);
     }
 LABEL_30:
-    v51 = *((_QWORD *)&v53 + 1);
-    v17 = v53;
+    v49 = *((_QWORD *)&v51 + 1);
+    v17 = v51;
     goto LABEL_31;
   }
-  HandlePointer = ExGetHandlePointer((__int64 *)&v53);
+  HandlePointer = ExGetHandlePointer((__int64 *)&v51);
 LABEL_31:
   ObpTraceObjectReferenceIfActive(HandlePointer, 1LL, Tag);
-  *(_QWORD *)&v53 = HandlePointer + 24;
+  *(_QWORD *)&v51 = HandlePointer + 24;
   v24 = ObHeaderCookie ^ *(_BYTE *)(HandlePointer + 24) ^ BYTE1(HandlePointer);
   if ( !a3 || *(_BYTE *)(a3 + 40) != v24 )
   {
@@ -413,12 +411,12 @@ LABEL_31:
       v13 = -1073741788;
 LABEL_37:
       ObfDereferenceObjectWithTag((PVOID)(HandlePointer + 48), Tag);
-      Process = v52;
+      Process = v50;
       goto LABEL_38;
     }
   }
-  v35 = v51 & 0x1FFFFFF;
-  v51 &= 0x1FFFFFFu;
+  v35 = v49 & 0x1FFFFFF;
+  v49 &= 0x1FFFFFFu;
   if ( a4 )
   {
     if ( (~v35 & a2) != 0 )
@@ -431,7 +429,7 @@ LABEL_37:
       v13 = -1073700858;
       goto LABEL_37;
     }
-    v35 = v51;
+    v35 = v49;
   }
   v36 = v17 >> 17;
   if ( a7 )
@@ -442,9 +440,9 @@ LABEL_37:
   v37 = (v36 & 4) != 0;
   if ( a8 )
   {
-    if ( *(_DWORD *)(v57 + 4) )
+    if ( *(_DWORD *)(v55 + 4) )
     {
-      HandleExtraInfo = (_QWORD *)ExpGetHandleExtraInfo((unsigned int *)v57, v11);
+      HandleExtraInfo = (_QWORD *)ExpGetHandleExtraInfo((unsigned int *)v55, v11);
       if ( HandleExtraInfo )
       {
         *a8 = *HandleExtraInfo;
@@ -455,9 +453,9 @@ LABEL_37:
   {
     if ( a2 )
     {
-      if ( *(_DWORD *)(v57 + 4) )
+      if ( *(_DWORD *)(v55 + 4) )
       {
-        v39 = (_DWORD *)ExpGetHandleExtraInfo((unsigned int *)v57, v11);
+        v39 = (_DWORD *)ExpGetHandleExtraInfo((unsigned int *)v55, v11);
         if ( v39 )
         {
           v40 = KeGetCurrentThread();
@@ -478,46 +476,45 @@ LABEL_37:
                 v13 = -1073741816;
                 goto LABEL_37;
               }
-              ExpBlockOnLockedHandleEntry(v57, v16, v41);
+              ExpBlockOnLockedHandleEntry(v55, v16, v41);
             }
           }
           while ( v41 != _InterlockedCompareExchange64(v16, v41 - 1, v41) );
           _m_prefetchw(v39);
           if ( HandlePointer == ExGetHandlePointer(v16) )
           {
-            v43 = a2 & *v39;
             if ( (a2 & *v39) != 0 )
             {
               *v39 &= ~a2;
-              v44 = (void **)OBJECT_HEADER_TO_AUDIT_INFO(HandlePointer, v42, v43);
-              if ( v44 )
+              v42 = (void **)OBJECT_HEADER_TO_AUDIT_INFO(HandlePointer);
+              if ( v42 )
               {
-                v47 = *v44;
+                v45 = *v42;
               }
               SeOperationAuditAlarm(
-                v45,
+                v43,
                 (volatile signed __int64 *)(HandlePointer + 48),
                 v11,
-                (unsigned __int16 *)(ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *(_BYTE *)v53 ^ BYTE1(HandlePointer))]
+                (unsigned __int16 *)(ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ *(_BYTE *)v51 ^ BYTE1(HandlePointer))]
                                    + 16),
-                v46,
-                v50,
-                v47);
+                v44,
+                v48,
+                v45);
             }
-            v48 = 1;
+            v46 = 1;
           }
           else
           {
-            v48 = 0;
+            v46 = 0;
           }
           _InterlockedIncrement64(v16);
-          _InterlockedOr(v49, 0);
-          if ( *(_QWORD *)(v57 + 48) )
+          _InterlockedOr(v47, 0);
+          if ( *(_QWORD *)(v55 + 48) )
           {
-            ExfUnblockPushLock(v57 + 48, 0LL);
+            ExfUnblockPushLock(v55 + 48, 0LL);
           }
           KeLeaveCriticalRegionThread((__int64)v40);
-          if ( !v48 )
+          if ( !v46 )
           {
             v13 = -1073741816;
             goto LABEL_37;
@@ -527,9 +524,9 @@ LABEL_37:
     }
   }
   *a6 = HandlePointer + 48;
-  if ( v54 )
+  if ( v52 )
   {
-    ExReleaseRundownProtection_0(v52 + 61);
+    ExReleaseRundownProtection_0(v50 + 61);
   }
   KeLeaveCriticalRegionThread((__int64)CurrentThread);
   return 0LL;

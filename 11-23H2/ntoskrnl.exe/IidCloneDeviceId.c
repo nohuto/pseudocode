@@ -21,7 +21,7 @@ __int64 __fastcall IidCloneDeviceId(_DWORD *Src, void *a2, size_t a3)
   switch ( *Src )
   {
     case 1:
-      return (unsigned int)IidCloneDeviceIdPci((__int64)Src, (__int64)a2, a3, (unsigned int)(*Src - 1));
+      return (unsigned int)IidCloneDeviceIdPci((__int64)Src, (__int64)a2);
     case 2:
       return (unsigned int)IidCloneDeviceIdAcpi((__int64)Src, (__int64)a2);
     case 5:

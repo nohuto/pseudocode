@@ -15,8 +15,8 @@ __int64 __fastcall NtUserfnINLPDELETEITEMSTRUCT(
         __int64 a5,
         char a6)
 {
-  int v10; // edx
-  int v11; // ecx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 UserSessionState; // rax
   __int128 v14; // [rsp+38h] [rbp-30h] BYREF
   __int128 v15; // [rsp+48h] [rbp-20h]
@@ -30,7 +30,7 @@ __int64 __fastcall NtUserfnINLPDELETEITEMSTRUCT(
   }
   v14 = *a4;
   v15 = a4[1];
-  UserSessionState = W32GetUserSessionState(v11, v10, MmUserProbeAddress);
+  UserSessionState = W32GetUserSessionState(v11, v10);
   return (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, __int128 *, __int64))(UserSessionState
                                                                                   + 8LL * ((a6 + 6) & 0x1F)
                                                                                   + 72184))(

@@ -27,7 +27,7 @@ __int64 __fastcall x64toa_s(unsigned __int64 a1, char *a2, unsigned __int64 a3, 
   if ( a3 <= (unsigned __int64)(a5 != 0) + 1 )
   {
 LABEL_4:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 34LL;
   }
   if ( a4 - 2 <= 0x22 )
@@ -84,7 +84,7 @@ LABEL_4:
   else
   {
 LABEL_19:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22LL;
   }
 }

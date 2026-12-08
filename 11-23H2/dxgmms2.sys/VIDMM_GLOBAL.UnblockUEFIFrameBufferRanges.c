@@ -12,11 +12,10 @@ __int64 __fastcall VIDMM_GLOBAL::UnblockUEFIFrameBufferRanges(
         const struct _DXGK_QUERYSEGMENTMEMORYSTATE *a2)
 {
   UINT NumInvalidMemoryRanges; // eax
-  __int64 v5; // rcx
+  __int64 PhysicalAdapterIndex; // rcx
   __int64 v6; // r8
   __int64 v7; // rdx
   VIDMM_SEGMENT *v8; // rcx
-  __int64 v10; // r8
 
   if ( KeGetCurrentThread() == *(struct _KTHREAD **)(*(_QWORD *)this + 8LL) )
   {
@@ -36,28 +35,12 @@ __int64 __fastcall VIDMM_GLOBAL::UnblockUEFIFrameBufferRanges(
       }
     }
     WdLogSingleEntry2(1LL, a2->PhysicalAdapterIndex, a2->DriverSegmentId);
-    DxgkLogInternalTriageEvent(
-      a2->PhysicalAdapterIndex,
-      0x40000LL,
-      v10,
-      (__int64)L"UnblockUEFIFrameBufferRanges: Invalid segment. PhysicalAdapterIndex = 0x%08X, DriverSegmentId = 0x%08X\n",
-      a2->PhysicalAdapterIndex,
-      a2->DriverSegmentId,
-      0LL,
-      0LL);
+    PhysicalAdapterIndex = a2->PhysicalAdapterIndex;
   }
   else
   {
     WdLogSingleEntry1(1LL, NumInvalidMemoryRanges);
-    DxgkLogInternalTriageEvent(
-      v5,
-      0x40000LL,
-      v6,
-      (__int64)L"UnblockUEFIFrameBufferRanges: NumUEFIFrameBufferRanges must be 1, but 0x%08X",
-      a2->NumInvalidMemoryRanges,
-      0LL,
-      0LL,
-      0LL);
   }
+  DxgkLogInternalTriageEvent(PhysicalAdapterIndex, 0x40000LL, v6);
   return 3221225485LL;
 }

@@ -10,11 +10,11 @@
  *     DbgPrintEx
  */
 
-__int64 __fastcall EnterWheaIpmiContextNoLock(__int64 a1, __int64 a2, __int64 a3)
+__int64 EnterWheaIpmiContextNoLock()
 {
   __int64 result; // rax
 
-  result = CheckWheaIpmiContext(a1, a2, a3);
+  result = CheckWheaIpmiContext();
   if ( !WheaIpmiHwLogLocked )
   {
     if ( WheapHighIrqlLogSelHandler )

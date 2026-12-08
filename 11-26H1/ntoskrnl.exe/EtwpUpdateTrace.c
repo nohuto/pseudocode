@@ -275,7 +275,7 @@ LABEL_53:
           {
             if ( !v8[52] && (v15 & 0x400) == 0 )
             {
-              UsedProcessorCount = EtwpQueryUsedProcessorCount((__int64)v8, v8[59]);
+              UsedProcessorCount = EtwpQueryUsedProcessorCount((__int64)v8);
               v12 = v24 + ~UsedProcessorCount;
               if ( *(_DWORD *)(a2 + 76) <= v12 )
               {

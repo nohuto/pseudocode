@@ -17,7 +17,7 @@ __int64 EmpReleasePagingReference()
   signed __int8 v1; // cf
   __int64 *v2; // rbx
 
-  v0 = KeAbPreAcquire((__int64)&EmpPagingLock, 0LL, 0LL);
+  v0 = KeAbPreAcquire((__int64)&EmpPagingLock, 0LL);
   v1 = _interlockedbittestandset64((volatile signed __int32 *)&EmpPagingLock, 0LL);
   v2 = v0;
   if ( v1 )

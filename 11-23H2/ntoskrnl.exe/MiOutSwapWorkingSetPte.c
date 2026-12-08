@@ -288,7 +288,7 @@ LABEL_61:
   {
     goto LABEL_7;
   }
-  MiWritePteShadow(a2, v28);
+  MiWritePteShadow(a2);
   v23 = v35;
   v11 = v38;
 LABEL_30:

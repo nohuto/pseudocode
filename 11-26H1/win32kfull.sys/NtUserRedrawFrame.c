@@ -26,7 +26,7 @@ LOGICAL NtUserRedrawFrame(HWND hwnd)
   if ( v3 )
   {
     Win32HM_LockIntoThread<0>(v2, v3, BugCheckParameter3);
-    xxxSetWindowPos(v7, 0LL, 0LL, 0LL, 0, 0, 55);
+    xxxSetWindowPos(v7, 0LL, 0, 0, 0, 0, 55);
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v8);
     v6 = 1;
   }

@@ -21,7 +21,7 @@ void __fastcall APOTrackAndLogException(_DWORD *a1, void *a2, int a3, __int64 a4
   const char *v16; // [rsp+70h] [rbp-38h] BYREF
 
   v8 = a3;
-  if ( *a1 > 2u && tlgKeywordOn((__int64)a1, 0x400000000100LL, a1) )
+  if ( *a1 > 2u && tlgKeywordOn((__int64)a1, 0x400000000100LL) )
   {
     v13 = a5;
     v12 = a6;

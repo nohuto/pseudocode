@@ -15,39 +15,27 @@ __int64 __fastcall SystemSettings::Speech::DownloadVoicesHelper::MatchesFilter(_
 {
   int AlternateNames; // eax
   unsigned int v4; // ebx
-  _QWORD *i; // rbx
-  unsigned __int64 v6; // r8
-  _QWORD *v7; // rdx
-  _QWORD *v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  int v12[4]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v13; // [rsp+30h] [rbp-18h]
+  __int64 i; // rbx
+  _QWORD *v6; // rax
+  __int64 v7; // rdx
+  __int64 v8; // r8
+  int v10[4]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v11; // [rsp+30h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
-  *(_OWORD *)v12 = 0LL;
-  v13 = 0LL;
-  AlternateNames = SystemSettings::Speech::DownloadVoicesHelper::GetAlternateNames(a2, (__int64 *)v12);
+  *(_OWORD *)v10 = 0LL;
+  v11 = 0LL;
+  AlternateNames = SystemSettings::Speech::DownloadVoicesHelper::GetAlternateNames(a2, (__int64 *)v10);
   v4 = AlternateNames;
   if ( AlternateNames >= 0 )
   {
-    for ( i = *(_QWORD **)v12; i != *(_QWORD **)&v12[2]; i += 4 )
+    for ( i = *(_QWORD *)v10; i != *(_QWORD *)&v10[2]; i += 32LL )
     {
-      v6 = a1[2];
-      if ( v6 >= i[2] )
-      {
-        v6 = i[2];
-      }
-      v7 = i;
-      if ( i[3] > 7uLL )
-      {
-        v7 = (_QWORD *)*i;
-      }
-      v8 = std::wstring::c_str(a1, v7, v6);
-      if ( !(unsigned int)_o__wcsnicmp((__int64)v8, v9, v10) )
+      v6 = std::wstring::c_str(a1);
+      if ( !(unsigned int)_o__wcsnicmp((__int64)v6, v7, v8) )
       {
         v4 = 0;
-        goto LABEL_13;
+        goto LABEL_9;
       }
     }
     v4 = -2147467259;
@@ -60,7 +48,7 @@ __int64 __fastcall SystemSettings::Speech::DownloadVoicesHelper::MatchesFilter(_
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\speech\\lib\\downloadvoiceshelper.cpp",
       (const char *)(unsigned int)AlternateNames);
   }
-LABEL_13:
-  std::vector<std::wstring>::_Tidy((__int64)v12);
+LABEL_9:
+  std::vector<std::wstring>::_Tidy((__int64)v10);
   return v4;
 }

@@ -31,7 +31,7 @@ __int64 __fastcall PspSiloInitializeUserSharedData(PESILO Silo)
   v11 = 0LL;
   Object = 0LL;
   v12 = 624LL;
-  result = MmCreateSection(&Object, 983071LL, 0LL, &v12, 4u, 0x8000000, 0LL, 0LL);
+  result = MmCreateSection(&Object, 983071LL, 0LL, &v12, 4, 0x8000000, 0LL, 0LL);
   if ( (int)result >= 0 )
   {
     v3 = Object;

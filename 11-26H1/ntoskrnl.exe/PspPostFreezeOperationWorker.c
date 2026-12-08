@@ -41,19 +41,18 @@ void __fastcall PspPostFreezeOperationWorker(_QWORD *a1)
   struct _KPROCESS *v18; // r15
   unsigned int SessionId; // ebx
   char v20; // bl
-  unsigned int v21; // eax
-  __int64 v22; // r15
-  struct _KTHREAD *v23; // rax
-  unsigned int v24[4]; // [rsp+20h] [rbp-E0h] BYREF
-  _DWORD v25[128]; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 v21; // r15
+  struct _KTHREAD *v22; // rax
+  unsigned int v23[4]; // [rsp+20h] [rbp-E0h] BYREF
+  _DWORD v24[128]; // [rsp+30h] [rbp-D0h] BYREF
   PVOID Object[128]; // [rsp+230h] [rbp+130h] BYREF
 
   memset_0(Object, 0, sizeof(Object));
-  memset_0(v25, 0, sizeof(v25));
+  memset_0(v24, 0, sizeof(v24));
   CurrentThread = KeGetCurrentThread();
   v3 = 0;
   v4 = -1;
-  v24[0] = 0;
+  v23[0] = 0;
   --CurrentThread->KernelApcDisable;
   v5 = a1 + 1;
   v7 = (AutoBoost *)KeAbPreAcquire((__int64)(a1 + 1), 0LL, 0LL, v6);
@@ -108,16 +107,16 @@ LABEL_11:
     }
     if ( v4 != SessionId )
     {
-      PspWin32kProcessFreezeNotify(v4, (__int64)Object, (__int64)v25, (__int16 *)v24);
-      v3 = v24[0];
+      PspWin32kProcessFreezeNotify(v4, (__int64)Object, (__int64)v24, (__int16 *)v23);
+      v3 = v23[0];
 LABEL_26:
       v4 = SessionId;
     }
     PsReferenceSiloContext(v18);
     v10 = v3;
     Object[v3++] = v18;
-    v25[v10] = (unsigned int)PsGetProcessId(v18);
-    v24[0] = v3;
+    v24[v10] = (unsigned int)PsGetProcessId(v18);
+    v23[0] = v3;
 LABEL_7:
     ObfDereferenceObject(v18);
     v12 = KeGetCurrentThread();
@@ -152,24 +151,24 @@ LABEL_8:
     {
       v20 = 0;
     }
-    v21 = Win32kProcessFreezeChangeNotify(v4, (__int64)Object, v3);
+    Win32kProcessFreezeChangeNotify(v4, (__int64)Object, v3);
     if ( v20 )
     {
-      EtwTraceWin32kFreezeChangeNotifyStop(v4, (__int64)v25, v3, v21);
+      EtwTraceWin32kFreezeChangeNotifyStop(v4, (__int64)v24, v3);
     }
-    v22 = 0LL;
+    v21 = 0LL;
     do
     {
-      ObfDereferenceObject(Object[v22]);
-      Object[v22] = 0LL;
-      v25[v22] = 0;
-      v22 = (unsigned int)(v22 + 1);
+      ObfDereferenceObject(Object[v21]);
+      Object[v21] = 0LL;
+      v24[v21] = 0;
+      v21 = (unsigned int)(v21 + 1);
     }
-    while ( (unsigned int)v22 < v3 );
-    v23 = KeGetCurrentThread();
+    while ( (unsigned int)v21 < v3 );
+    v22 = KeGetCurrentThread();
     v3 = 0;
-    v24[0] = 0;
-    --v23->KernelApcDisable;
+    v23[0] = 0;
+    --v22->KernelApcDisable;
     goto LABEL_8;
   }
   *a1 &= ~1uLL;

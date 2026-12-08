@@ -12,7 +12,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CNewMenu_CreateInstance(__int64 a1, _DWORD *a2, __int64 *a3)
+__int64 __fastcall CNewMenu_CreateInstance(__int64 a1, _DWORD *a2, volatile int **a3)
 {
   int v5; // eax
   unsigned int v6; // esi
@@ -53,10 +53,10 @@ __int64 __fastcall CNewMenu_CreateInstance(__int64 a1, _DWORD *a2, __int64 *a3)
   {
     if ( *a2 == -62389853 && a2[1] == 298789801 && a2[2] == -1442829918 && a2[3] == 1383283968 )
     {
-      *a3 = (__int64)v10;
+      *a3 = v10;
       CanCastTo = 0;
 LABEL_8:
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)*a3 + 8LL))(*a3);
+      (*(void (__fastcall **)(volatile int *))(*(_QWORD *)*a3 + 8LL))(*a3);
 LABEL_9:
       if ( CanCastTo < 0 )
       {
@@ -85,7 +85,7 @@ LABEL_7:
   {
     goto LABEL_7;
   }
-  *a3 = (__int64)v10;
+  *a3 = v10;
   (*(void (__fastcall **)(volatile int *))(*(_QWORD *)v10 + 8LL))(v10);
 LABEL_10:
   v13 = v14[0];

@@ -67,7 +67,7 @@ LABEL_6:
       if ( v8 >= 0x200 )
       {
         v8 &= 0xFFFFFFFFFFFFFE00uLL;
-        MiUpdateLargePageBitMap((unsigned __int64)MiSystemPartition, v7, v8, 1u, 1u);
+        MiUpdateLargePageBitMap((__int64)MiSystemPartition, v7, v8, 1, 1);
       }
       else if ( !v8 )
       {
@@ -120,7 +120,7 @@ LABEL_14:
         {
           if ( v8 >= 0x200 )
           {
-            MiUpdateLargePageBitMap((unsigned __int64)MiSystemPartition, v7, v8 & 0xFFFFFFFFFFFFFE00uLL, 1u, 1u);
+            MiUpdateLargePageBitMap((__int64)MiSystemPartition, v7, v8 & 0xFFFFFFFFFFFFFE00uLL, 1, 1);
           }
           goto LABEL_17;
         }

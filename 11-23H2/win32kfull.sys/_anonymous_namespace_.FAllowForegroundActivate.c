@@ -33,20 +33,18 @@ char __fastcall anonymous_namespace_::FAllowForegroundActivate(__int64 a1)
   char v14; // dl
   char v15; // r8
   __int64 v16; // r9
-  __int64 v18; // rdx
-  int v19; // eax
-  WPP_TRACE_CONTROL_BLOCK *v20; // rcx
-  char v21; // bl
-  char v22; // r8
-  int v23; // eax
-  USHORT v24; // dx
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  int v27; // eax
-  int v28; // eax
-  int v29; // r9d
-  char v30; // bl
-  int v31; // [rsp+20h] [rbp-48h]
+  int v18; // eax
+  WPP_TRACE_CONTROL_BLOCK *v19; // rcx
+  char v20; // bl
+  char v21; // r8
+  int v22; // eax
+  USHORT v23; // dx
+  __int64 v24; // rcx
+  int v25; // eax
+  int v26; // eax
+  int v27; // r9d
+  char v28; // bl
+  int v29; // [rsp+20h] [rbp-48h]
 
   v2 = *(_QWORD *)(gptiCurrent + 432LL);
   if ( !anonymous_namespace_::RemoveForegroundActivate() )
@@ -133,57 +131,57 @@ LABEL_89:
       goto LABEL_37;
     }
     if ( (unsigned int)IsImmersiveBroker(v2)
-      && (unsigned int)IsImmersiveBandOrShellManaged(a1, v18)
+      && (unsigned int)IsImmersiveBandOrShellManaged(a1)
       && (*(_DWORD *)(a1 + 320) & 0x800) == 0 )
     {
-      LOBYTE(v19) = IAMThreadAccessGranted(gptiCurrent);
-      if ( v19 )
+      LOBYTE(v18) = IAMThreadAccessGranted(gptiCurrent);
+      if ( v18 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1380);
       }
-      v20 = WPP_GLOBAL_Control;
+      v19 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
-        || (v21 = 1, WPP_GLOBAL_Control->Level < 4u) )
+        || (v20 = 1, WPP_GLOBAL_Control->Level < 4u) )
       {
-        v21 = 0;
+        v20 = 0;
       }
-      v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( !v21 && *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED )
+      v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( !v20 && *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED )
       {
         return 0;
       }
-      v23 = *(_DWORD *)(v2 + 12);
-      v24 = 33;
+      v22 = *(_DWORD *)(v2 + 12);
+      v23 = 33;
     }
     else
     {
       if ( !(unsigned int)IsImmersiveBroker(v2)
         || !gpqForeground
-        || (v26 = *(_QWORD *)(gpqForeground + 128LL)) == 0
-        || !(unsigned int)IsImmersiveBandOrShellManaged(v26, v25) )
+        || (v24 = *(_QWORD *)(gpqForeground + 128LL)) == 0
+        || !(unsigned int)IsImmersiveBandOrShellManaged(v24) )
       {
         if ( !anonymous_namespace_::CheckImmersiveForegroundAccess(a1, 2) )
         {
-          LOBYTE(v28) = IAMThreadAccessGranted(gptiCurrent);
-          if ( v28 )
+          LOBYTE(v26) = IAMThreadAccessGranted(gptiCurrent);
+          if ( v26 )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1400);
           }
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
-            || (v30 = 1, WPP_GLOBAL_Control->Level < 4u) )
+            || (v28 = 1, WPP_GLOBAL_Control->Level < 4u) )
           {
-            v30 = 0;
+            v28 = 0;
           }
-          if ( v30 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          if ( v28 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
             WPP_RECORDER_AND_TRACE_SF_Dq(
               WPP_GLOBAL_Control->Logger,
-              v30,
+              v28,
               *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
+              v27,
               v29,
-              v31,
               2u,
               0x23u,
               (LPGUID)&WPP_998a63ff47c63414c5882e9b8cb70cf1_Traceguids,
@@ -216,36 +214,36 @@ LABEL_37:
           (LPGUID)&WPP_998a63ff47c63414c5882e9b8cb70cf1_Traceguids);
         return 1;
       }
-      LOBYTE(v27) = IAMThreadAccessGranted(gptiCurrent);
-      if ( v27 )
+      LOBYTE(v25) = IAMThreadAccessGranted(gptiCurrent);
+      if ( v25 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1391);
       }
-      v20 = WPP_GLOBAL_Control;
+      v19 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
-        || (v21 = 1, WPP_GLOBAL_Control->Level < 4u) )
+        || (v20 = 1, WPP_GLOBAL_Control->Level < 4u) )
       {
-        v21 = 0;
+        v20 = 0;
       }
-      v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( !v21 && *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED )
+      v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( !v20 && *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED )
       {
         return 0;
       }
-      v23 = *(_DWORD *)(v2 + 56);
-      v24 = 34;
+      v22 = *(_DWORD *)(v2 + 56);
+      v23 = 34;
     }
     WPP_RECORDER_AND_TRACE_SF_D(
-      v20->Logger,
+      v19->Logger,
+      v20,
       v21,
-      v22,
       gFullLog,
       4u,
       2u,
-      v24,
+      v23,
       (GUID *)&WPP_998a63ff47c63414c5882e9b8cb70cf1_Traceguids,
-      v23);
+      v22);
     return 0;
   }
   v9 = WPP_GLOBAL_Control;

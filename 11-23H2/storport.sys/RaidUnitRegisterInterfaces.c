@@ -14,96 +14,80 @@ __int64 __fastcall RaidUnitRegisterInterfaces(__int64 a1)
   int v1; // eax
   int v3; // eax
   __int64 result; // rax
-  __int64 v5; // rdx
-  NTSTATUS v6; // ebx
-  __int64 v7; // r10
-  __int64 v8; // r8
-  wchar_t *v9; // rcx
-  ULONG v10; // r8d
-  wchar_t *v11; // r10
-  wchar_t *v12; // r11
-  __int64 v13; // rax
-  _BYTE *v14; // rax
-  _DEVICE_OBJECT *v15; // rcx
-  UNICODE_STRING *v16; // rsi
-  GUID *v17; // rdx
-  void *v18; // [rsp+40h] [rbp-28h]
-  unsigned __int8 v19; // [rsp+72h] [rbp+Ah]
+  NTSTATUS v5; // ebx
+  wchar_t *v6; // rcx
+  ULONG v7; // r8d
+  wchar_t *v8; // r10
+  wchar_t *v9; // r11
+  __int64 v10; // rax
+  _BYTE *v11; // rax
+  _DEVICE_OBJECT *v12; // rcx
+  UNICODE_STRING *v13; // rsi
+  GUID *v14; // rdx
+  void *v15; // [rsp+40h] [rbp-28h]
+  unsigned __int8 v16; // [rsp+72h] [rbp+Ah]
   HANDLE Handle; // [rsp+78h] [rbp+10h] BYREF
 
   v1 = *(_DWORD *)(a1 + 1872);
   Handle = 0LL;
   if ( (v1 & 0x20) != 0 )
   {
-    v16 = (UNICODE_STRING *)(a1 + 3448);
-    v15 = *(_DEVICE_OBJECT **)(a1 + 8);
-    v17 = &GUID_DEVINTERFACE_ZNSDISK;
-LABEL_19:
-    v6 = IoRegisterDeviceInterface(v15, v17, 0LL, v16);
-    if ( v6 >= 0 )
+    v13 = (UNICODE_STRING *)(a1 + 3448);
+    v12 = *(_DEVICE_OBJECT **)(a1 + 8);
+    v14 = &GUID_DEVINTERFACE_ZNSDISK;
+LABEL_14:
+    v5 = IoRegisterDeviceInterface(v12, v14, 0LL, v13);
+    if ( v5 >= 0 )
     {
-      v6 = IoSetDeviceInterfaceState(v16, 1u);
-      if ( v6 < 0 )
+      v5 = IoSetDeviceInterfaceState(v13, 1u);
+      if ( v5 < 0 )
       {
-        RtlFreeUnicodeString(v16);
+        RtlFreeUnicodeString(v13);
       }
     }
-    return (unsigned int)v6;
+    return (unsigned int)v5;
   }
   v3 = *(_DWORD *)(a1 + 96);
-  v19 = BYTE2(v3);
+  v16 = BYTE2(v3);
   result = PortRegistryCreateKeyEx(
              *(void **)(*(_QWORD *)(a1 + 24) + 8LL * (unsigned __int8)v3 + 2016),
              1u,
              &Handle,
              L"Target Id %d",
              BYTE1(v3));
-  v6 = result;
+  v5 = result;
   if ( (int)result < 0 )
   {
     return result;
   }
-  v7 = *(_QWORD *)(a1 + 136);
-  if ( v7 )
-  {
-    v8 = (*(unsigned __int8 *)(v7 + 3) | (*(unsigned __int8 *)(v7 + 2) << 8)) + 4;
-    if ( (unsigned int)v8 > 0xFFFF )
-    {
-      v8 = 0xFFFFLL;
-    }
-  }
-  else
-  {
-    v8 = 0LL;
-  }
-  v9 = (wchar_t *)PortGetDeviceType(**(_BYTE **)(a1 + 104) & 0x1F, v5, v8)[2];
-  v13 = -1LL;
+  v6 = (wchar_t *)PortGetDeviceType(**(_BYTE **)(a1 + 104) & 0x1F)[2];
+  v10 = -1LL;
   do
   {
-    ++v13;
+    ++v10;
   }
-  while ( v9[v13] );
-  PortMapBuildLunEntry(Handle, v19, v12, (wchar_t **)(a1 + 112), v11, v10, v9, v13, v18);
+  while ( v6[v10] );
+  PortMapBuildLunEntry(Handle, v16, v9, (wchar_t **)(a1 + 112), v8, v7, v6, v10, v15);
   ZwClose(Handle);
   if ( (*(_DWORD *)(a1 + 1872) & 1) != 0 )
   {
-    v6 = RaidUnitAddAclToVmDevices(a1);
-    if ( v6 >= 0 )
+    v5 = RaidUnitAddAclToVmDevices(a1);
+    if ( v5 >= 0 )
     {
-      v6 = IoRegisterDeviceInterface(
+      v5 = IoRegisterDeviceInterface(
              *(PDEVICE_OBJECT *)(a1 + 8),
              &GUID_DEVINTERFACE_VMLUN,
              0LL,
              (PUNICODE_STRING)(a1 + 1880));
     }
   }
-  v14 = *(_BYTE **)(a1 + 104);
-  if ( v14 && (*v14 & 0x1F) == 0xD )
+  v11 = *(_BYTE **)(a1 + 104);
+  if ( v11 && (*v11 & 0x1F) == 0xD )
   {
-    v15 = *(_DEVICE_OBJECT **)(a1 + 8);
-    v16 = (UNICODE_STRING *)(a1 + 2000);
-    v17 = &GUID_DEVINTERFACE_SES;
-    goto LABEL_19;
+    v12 = *(_DEVICE_OBJECT **)(a1 + 8);
+    v13 = (UNICODE_STRING *)(a1 + 2000);
+    v14 = &GUID_DEVINTERFACE_SES;
+    goto LABEL_14;
   }
-  return (unsigned int)v6;
+  return (unsigned int)v5;
 }

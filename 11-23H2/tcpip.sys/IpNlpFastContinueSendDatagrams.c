@@ -180,7 +180,7 @@ void __fastcall IpNlpFastContinueSendDatagrams(
         *(_QWORD *)a4 = v17;
         v17 = (PNET_BUFFER_LIST)v17->Link.Alignment;
         v24->Alignment = 0LL;
-        IppSlowSendDatagrams(a1, (_QWORD **)a4, 4LL);
+        IppSlowSendDatagrams(a1, (_QWORD **)a4, 4);
         *(_QWORD *)a4 = v17;
       }
       else

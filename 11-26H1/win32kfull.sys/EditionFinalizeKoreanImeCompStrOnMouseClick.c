@@ -6,23 +6,23 @@
  *     ?FinalizeKoreanImeCompStrOnMouseClick@@YAXPEAUtagWND@@@Z
  */
 
-void __fastcall EditionFinalizeKoreanImeCompStrOnMouseClick(__int64 a1, int a2, __int64 a3)
+void __fastcall EditionFinalizeKoreanImeCompStrOnMouseClick(__int64 a1, __int64 a2)
 {
-  struct tagWND *v3; // rbx
-  __int64 v5; // r8
-  __int64 v6; // rdx
-  int v7; // edx
-  __int64 v8; // r8
+  struct tagWND *v2; // rbx
+  int v3; // edi
+  __int64 v4; // rdx
+  __int64 v5; // rdx
 
-  v3 = *(struct tagWND **)(a1 + 80);
-  if ( (**(_DWORD **)(W32GetUserSessionState(a1, a2, a3) + 21040) & 4) != 0 && !a2 && (GetActiveHKL() & 0x3FF) == 0x12 )
+  v2 = *(struct tagWND **)(a1 + 80);
+  v3 = a2;
+  if ( (**(_DWORD **)(W32GetUserSessionState(a1, a2) + 21040) & 4) != 0 && !v3 && (GetActiveHKL() & 0x3FF) == 0x12 )
   {
-    v6 = *(_QWORD *)(*((_QWORD *)v3 + 17) + 8LL);
-    if ( (*(_BYTE *)(v6 + 10) & 1) == 0 )
+    v4 = *(_QWORD *)(*((_QWORD *)v2 + 17) + 8LL);
+    if ( (*(_BYTE *)(v4 + 10) & 1) == 0 )
     {
-      if ( *(_QWORD *)(W32GetUserSessionState(1023, v6, v5) + 20056) )
+      if ( *(_QWORD *)(W32GetUserSessionState(1023LL, v4) + 20056) )
       {
-        FinalizeKoreanImeCompStrOnMouseClick(v3, v7, v8);
+        FinalizeKoreanImeCompStrOnMouseClick(v2, v5);
       }
     }
   }

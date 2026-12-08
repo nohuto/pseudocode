@@ -9,10 +9,8 @@
  *     KeInitializeEvent
  */
 
-_DWORD *__fastcall CmpAllocatePostBlock(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+_DWORD *__fastcall CmpAllocatePostBlock(int a1, int a2, __int64 a3, __int64 a4)
 {
-  int v6; // r12d
-  int v7; // ebx
   unsigned int v8; // esi
   _DWORD *Pool2; // rdi
   __int64 v10; // rax
@@ -22,22 +20,18 @@ _DWORD *__fastcall CmpAllocatePostBlock(__int64 a1, __int64 a2, __int64 a3, __in
   _QWORD *v15; // rax
   _QWORD *v16; // rax
 
-  v6 = a2;
-  v7 = a1;
-  if ( !(unsigned int)Feature_NotifyQuotaCharge__private_IsEnabledDeviceUsageNoInline(a1, a2, a3, a4)
-    || v7 == 4
-    || (v8 = 0, v7 == 2) )
+  if ( !(unsigned int)Feature_NotifyQuotaCharge__private_IsEnabledDeviceUsageNoInline() || a1 == 4 || (v8 = 0, a1 == 2) )
   {
     v8 = 1;
   }
   Pool2 = ExAllocatePool2((POOL_FLAGS)(v8 + 256LL), 0x48uLL, 'bpMC');
   if ( Pool2 )
   {
-    Pool2[14] = v6 | v7;
-    if ( ((v6 | v7) & 0x10000) != 0 )
+    Pool2[14] = a2 | a1;
+    if ( ((a2 | a1) & 0x10000) != 0 )
     {
       *((_QWORD *)Pool2 + 6) = 0LL;
-      if ( (unsigned int)(v7 - 3) > 1 )
+      if ( (unsigned int)(a1 - 3) > 1 )
       {
         v10 = 64LL;
         v11 = POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED;
@@ -55,7 +49,7 @@ _DWORD *__fastcall CmpAllocatePostBlock(__int64 a1, __int64 a2, __int64 a3, __in
       *((_QWORD *)Pool2 + 8) = v12;
       if ( v12 )
       {
-        v13 = v7 - 1;
+        v13 = a1 - 1;
         if ( v13 )
         {
           if ( v13 == 2 )

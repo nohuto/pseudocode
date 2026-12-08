@@ -24,16 +24,7 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall DrawIconEx(
-        Gre::Base *a1,
-        LONG a2,
-        unsigned int a3,
-        __int64 a4,
-        int a5,
-        int a6,
-        int a7,
-        __int64 a8,
-        char a)
+__int64 __fastcall DrawIconEx(Gre::Base *a1, LONG a2, LONG a3, __int64 a4, int a5, int a6, int a7, __int64 a8, char a)
 {
   unsigned int v10; // r15d
   int v11; // r12d

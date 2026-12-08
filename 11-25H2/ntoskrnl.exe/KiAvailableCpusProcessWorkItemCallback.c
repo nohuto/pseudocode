@@ -20,7 +20,7 @@ __int64 __fastcall KiAvailableCpusProcessWorkItemCallback(__int64 a1)
 
   v1 = *(_QWORD *)(a1 + 448);
   v2 = (signed __int64 *)(v1 + 32);
-  v3 = KeAbPreAcquire(v1 + 32, 0LL, 0LL);
+  v3 = KeAbPreAcquire(v1 + 32, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v1 + 32), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(v1 + 32), 0, v3, v1 + 32);

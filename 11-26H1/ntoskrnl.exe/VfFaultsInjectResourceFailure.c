@@ -36,7 +36,6 @@ __int64 __fastcall VfFaultsInjectResourceFailure(int a1)
   unsigned int v4; // ebp
   KIRQL v5; // al
   BOOL v6; // ebx
-  __int64 v7; // rdx
 
   if ( !ViFaultsInitialized )
   {
@@ -85,6 +84,6 @@ __int64 __fastcall VfFaultsInjectResourceFailure(int a1)
   {
     ++dword_140FF3990;
   }
-  ViFaultsInjectionNotification(a1 != 0 ? 3 : 1, v7);
+  ViFaultsInjectionNotification(a1 != 0 ? 3 : 1);
   return 1LL;
 }

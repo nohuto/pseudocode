@@ -37,7 +37,7 @@ __int64 __fastcall IPSecUpdateLarvalInboundSa(__int64 a1, __int64 a2)
   {
     goto LABEL_22;
   }
-  IPSecSetupSaLifetime((__int64)v11, (_DWORD *)(a1 + 16), a1 + 28);
+  IPSecSetupSaLifetime((__int64)v11, (_DWORD *)(a1 + 16));
   v11[172] = *(_DWORD *)(a1 + 52);
   IPSecTranslateUserModeFlags(a1, 1, v11);
   v6 = v11;

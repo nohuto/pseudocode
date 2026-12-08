@@ -12,42 +12,41 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IUwpWindowEventDispatcherInternal,Windows::Internal::Shell::Desktop::ViewManagerInterop::IViewEventDispatcherDesktopExtension,IViewEventDispatcherCrashRecovery,IWindowDispatcherConnectedStandby,Microsoft::WRL::Implements<Windows::Internal::Shell::ViewManagerInterop::IForegroundManager,Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcherCrashRecovery>,IViewManagerControl,IImmersiveShellHookNotification,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<3>,IPrivilegedOperationsConsumer,IImmersiveSessionIdleNotification,Windows::Internal::Shell::Popups::IPopupClientBroker,INtUserViewWrapperCollection,Windows::Internal::Shell::ViewManagerInterop::IWindowEventDispatcherHostTermination>,Microsoft::WRL::FtmBase>::CanCastTo(
         __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a2)
 {
-  _DWORD *v4; // rcx
-  _QWORD *v5; // r8
-  __int64 v6; // r9
-  _DWORD *v7; // rcx
-  _QWORD *v8; // r8
-  __int64 v9; // r9
-  unsigned int v10; // r11d
-  _DWORD *v11; // rcx
-  __int64 v12; // r9
+  _DWORD *v3; // rcx
+  _QWORD *v4; // r8
+  __int64 v5; // r9
+  _DWORD *v6; // rcx
+  _QWORD *v7; // r8
+  __int64 v8; // r9
+  unsigned int v9; // r11d
+  _DWORD *v10; // rcx
+  __int64 v11; // r9
   unsigned int CanCastTo; // eax
-  _DWORD *v14; // rcx
-  _DWORD *v16; // rcx
-  _QWORD *v17; // r8
-  __int64 v18; // r10
-  _DWORD *v19; // rcx
-  void **v20; // r8
-  char *v21; // r9
-  __int64 v22; // r10
-  unsigned int v23; // r11d
+  _DWORD *v13; // rcx
+  _DWORD *v15; // rcx
+  _QWORD *v16; // r8
+  __int64 v17; // r10
+  _DWORD *v18; // rcx
+  void **v19; // r8
+  void *v20; // r9
+  __int64 v21; // r10
+  unsigned int v22; // r11d
+  _DWORD *v23; // rcx
   _DWORD *v24; // rcx
-  _DWORD *v25; // rcx
-  __int64 v26; // r9
+  __int64 v25; // r9
 
-  if ( !InlineIsEqualGUID((_DWORD *)a2, &GUID_c003ad8f_609c_4f72_980c_76060cb652ab, a3, a1) )
+  if ( !InlineIsEqualGUID((_DWORD *)a2, &GUID_c003ad8f_609c_4f72_980c_76060cb652ab) )
   {
-    if ( InlineIsEqualGUID(v4, &GUID_22347704_c4ce_4e82_afeb_c6a00e06cc3a, v5, v6 + 8)
-      || InlineIsEqualGUID(v7, &GUID_58c1ac38_4edf_4ada_aa81_375958b4c848, v8, v9 + 8)
-      || InlineIsEqualGUID(v11, &GUID_f12382e8_15a2_49d0_8c5d_5f886a12cb9c, v8, v9 + 8) )
+    if ( InlineIsEqualGUID(v3, &GUID_22347704_c4ce_4e82_afeb_c6a00e06cc3a)
+      || InlineIsEqualGUID(v6, &GUID_58c1ac38_4edf_4ada_aa81_375958b4c848)
+      || InlineIsEqualGUID(v10, &GUID_f12382e8_15a2_49d0_8c5d_5f886a12cb9c) )
     {
-      *v8 = v9;
-      return v10;
+      *v7 = v8;
+      return v9;
     }
-    v12 = v9 + 8;
+    v11 = v8 + 8;
     if ( *(_DWORD *)a2 == -214933634
       && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_f3305f7e_8b9b_41f2_be95_4e832447c357.Data2
       && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_f3305f7e_8b9b_41f2_be95_4e832447c357.Data4
@@ -60,8 +59,8 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
       && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_73d6c545_9771_4aba_bb8c_713133ed635a.Data4
       && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_73d6c545_9771_4aba_bb8c_713133ed635a.Data4[4] )
     {
-      *v8 = v12 + 8;
-      CanCastTo = v10;
+      *v7 = v11 + 8;
+      CanCastTo = v9;
     }
     else
     {
@@ -71,47 +70,47 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       return CanCastTo;
     }
-    if ( InlineIsEqualGUID((_DWORD *)a2, &GUID_030de2aa_3f4c_47de_9c7b_0bada6462586, v8, v12 + 24)
-      || InlineIsEqualGUID(v14, &GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c, v8, v12 + 8) )
+    if ( InlineIsEqualGUID((_DWORD *)a2, &GUID_030de2aa_3f4c_47de_9c7b_0bada6462586)
+      || InlineIsEqualGUID(v13, &GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c) )
     {
 LABEL_29:
-      *v8 = v12;
+      *v7 = v11;
     }
     else
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
-                    v12 + 8,
+                    v11 + 8,
                     (_DWORD *)a2,
-                    v8);
+                    v7);
       if ( CanCastTo != -2147467262 )
       {
         return CanCastTo;
       }
       if ( !InlineIsEqualGUID((_DWORD *)a2, &GUID_b7c623c4_971b_4c3e_96fe_89de6651d7db) )
       {
-        if ( InlineIsEqualGUID(v16, &GUID_985c98a3_21f6_4585_9e13_f708cb0de4f2, v17, v18 + 8)
-          || InlineIsEqualGUID(v19, &GUID_4637e79c_de03_4aef_8a87_e796659e5e8d, v20, v21 + 8)
-          || InlineIsEqualGUID(v24, &GUID_8a6f7053_3035_4eb7_8020_551e80a67998, v20, v21 + 8) )
+        if ( InlineIsEqualGUID(v15, &GUID_985c98a3_21f6_4585_9e13_f708cb0de4f2)
+          || InlineIsEqualGUID(v18, &GUID_4637e79c_de03_4aef_8a87_e796659e5e8d)
+          || InlineIsEqualGUID(v23, &GUID_8a6f7053_3035_4eb7_8020_551e80a67998) )
         {
-          *v20 = v21;
+          *v19 = v20;
         }
         else
         {
-          if ( !InlineIsEqualGUID(v25, &GUID_f5ff3735_0d15_416a_adad_a11939bdd4c1) )
+          if ( !InlineIsEqualGUID(v24, &GUID_f5ff3735_0d15_416a_adad_a11939bdd4c1) )
           {
             CanCastTo = -2147467262;
             goto LABEL_20;
           }
-          *v20 = (void *)(v26 + 8);
+          *v19 = (void *)(v25 + 8);
         }
-        CanCastTo = v23;
+        CanCastTo = v22;
 LABEL_20:
         if ( CanCastTo == -2147467262 )
         {
           CanCastTo = Microsoft::WRL::FtmBase::CanCastTo(
-                        (Microsoft::WRL::FtmBase *)(v22 + 48),
+                        (Microsoft::WRL::FtmBase *)(v21 + 48),
                         (const struct _GUID *)a2,
-                        v20);
+                        v19);
           if ( CanCastTo == -2147467262 )
           {
             return (unsigned int)-2147467262;
@@ -119,10 +118,10 @@ LABEL_20:
         }
         return CanCastTo;
       }
-      *v17 = v18;
+      *v16 = v17;
     }
-    return v10;
+    return v9;
   }
-  *v5 = v6;
+  *v4 = v5;
   return 0LL;
 }

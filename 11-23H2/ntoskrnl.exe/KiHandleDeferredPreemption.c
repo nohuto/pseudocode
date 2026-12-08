@@ -35,59 +35,58 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
   __int64 v6; // rcx
   char v7; // al
   _QWORD **v8; // rdi
-  __int64 v9; // r9
   __int64 NextThread; // rdi
   __int64 result; // rax
   _DWORD *SchedulerAssist; // r9
-  __int64 v13; // rax
-  struct _KPRCB *v14; // rcx
-  signed __int32 *v15; // r8
-  signed __int32 v16; // eax
-  signed __int32 v17; // ett
-  char v18; // r11
+  __int64 v12; // rax
+  struct _KPRCB *v13; // rcx
+  signed __int32 *v14; // r8
+  signed __int32 v15; // eax
+  signed __int32 v16; // ett
+  char v17; // r11
   __int64 p_DeferredDispatchInterrupts; // rsi
   __int64 *RescheduleContextEntryForPrcb; // rax
+  __int64 v20; // rdx
   __int64 v21; // rdx
-  __int64 v22; // rdx
-  __int64 *v23; // r11
-  char v24; // r10
-  unsigned int v25; // r10d
-  __int64 *v26; // rcx
-  unsigned __int8 v27; // al
-  struct _KPRCB *v28; // rcx
-  _DWORD *v29; // rdx
-  bool v30; // zf
-  unsigned __int8 v31; // al
-  struct _KPRCB *v32; // r9
-  _DWORD *v33; // r8
-  int v34; // eax
-  _QWORD *v35; // [rsp+28h] [rbp-E0h] BYREF
-  __int64 v36; // [rsp+30h] [rbp-D8h] BYREF
-  _DWORD v37[84]; // [rsp+38h] [rbp-D0h] BYREF
+  __int64 *v22; // r11
+  char v23; // r10
+  unsigned int v24; // r10d
+  __int64 *v25; // rcx
+  unsigned __int8 v26; // al
+  struct _KPRCB *v27; // rcx
+  _DWORD *v28; // rdx
+  bool v29; // zf
+  unsigned __int8 v30; // al
+  struct _KPRCB *v31; // r9
+  _DWORD *v32; // r8
+  int v33; // eax
+  _QWORD *v34; // [rsp+28h] [rbp-E0h] BYREF
+  __int64 v35; // [rsp+30h] [rbp-D8h] BYREF
+  _DWORD v36[84]; // [rsp+38h] [rbp-D0h] BYREF
 
-  memset(v37, 0, sizeof(v37));
+  memset(v36, 0, sizeof(v36));
   v2 = 0;
-  v36 = 0LL;
+  v35 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
   {
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
-    LODWORD(v13) = 4;
+    LODWORD(v12) = 4;
     if ( CurrentIrql != 2 )
     {
-      v13 = (-1LL << (CurrentIrql + 1)) & 4;
+      v12 = (-1LL << (CurrentIrql + 1)) & 4;
     }
-    SchedulerAssist[5] |= v13;
+    SchedulerAssist[5] |= v12;
   }
   CurrentPrcb = KeGetCurrentPrcb();
   _interlockedbittestandreset((volatile signed __int32 *)(a1 + 120), 0xAu);
   KiAbProcessContextSwitch(a1, 0);
-  KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v36);
+  KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v35);
   if ( !CurrentPrcb->NextThread )
   {
-    v35 = 0LL;
-    KiStartRescheduleContext((__int64)v37, &v36, 0LL);
+    v34 = 0LL;
+    KiStartRescheduleContext((__int64)v36, &v35, 0LL);
     if ( KiIsThreadConstrainedBySchedulingGroup(a1) )
     {
       v5 = *(_QWORD *)(a1 + 104);
@@ -98,41 +97,41 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
         {
           if ( KiCheckForMaxOverQuotaScb(v6) )
           {
-            RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(v37, (__int64)CurrentPrcb);
-            KiAdjustRescheduleContextEntryForThreadRemoval(RescheduleContextEntryForPrcb, v21, 0, 1);
-            if ( (v24 & 2) != 0 )
+            RescheduleContextEntryForPrcb = KiFindRescheduleContextEntryForPrcb(v36, (__int64)CurrentPrcb);
+            KiAdjustRescheduleContextEntryForThreadRemoval(RescheduleContextEntryForPrcb, v20, 0, 1);
+            if ( (v23 & 2) != 0 )
             {
-              LOBYTE(v22) = v37[0];
-              v25 = 0;
-              if ( LOBYTE(v37[0]) )
+              LOBYTE(v21) = v36[0];
+              v24 = 0;
+              if ( LOBYTE(v36[0]) )
               {
                 do
                 {
-                  v26 = (__int64 *)&v37[10 * v25 + 4];
-                  if ( v26 != v23 )
+                  v25 = (__int64 *)&v36[10 * v24 + 4];
+                  if ( v25 != v22 )
                   {
-                    KiAdjustRescheduleContextEntryForThreadRemoval(v26, v22, 0, 1);
-                    LOBYTE(v22) = v37[0];
+                    KiAdjustRescheduleContextEntryForThreadRemoval(v25, v21, 0, 1);
+                    LOBYTE(v21) = v36[0];
                   }
-                  ++v25;
+                  ++v24;
                 }
-                while ( v25 < (unsigned __int8)v22 );
+                while ( v24 < (unsigned __int8)v21 );
               }
-              v37[1] = 0;
+              v36[1] = 0;
             }
           }
         }
       }
     }
-    KiSearchForNewThreadsForRescheduleContext((unsigned __int8 *)v37, (__int64)&v35);
-    v7 = KiCommitRescheduleContext((unsigned __int8 *)v37, CurrentPrcb, 0, &v35);
-    v8 = (_QWORD **)v35;
-    if ( v7 || v35 )
+    KiSearchForNewThreadsForRescheduleContext((unsigned __int8 *)v36, (__int64)&v34);
+    v7 = KiCommitRescheduleContext((unsigned __int8 *)v36, CurrentPrcb, 0, &v34);
+    v8 = (_QWORD **)v34;
+    if ( v7 || v34 )
     {
-      KiReleasePrcbLocksForIsolationUnit(&v36);
-      if ( v18 )
+      KiReleasePrcbLocksForIsolationUnit(&v35);
+      if ( v17 )
       {
-        KiCompleteRescheduleContext(v37, (__int64)CurrentPrcb);
+        KiCompleteRescheduleContext(v36, (__int64)CurrentPrcb);
         p_DeferredDispatchInterrupts = (__int64)&CurrentPrcb->DeferredDispatchInterrupts;
         KiFlushSoftwareInterruptBatch((__int64)&CurrentPrcb->DeferredDispatchInterrupts);
       }
@@ -142,15 +141,15 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
       }
       if ( v8 )
       {
-        v35 = *v8;
+        v34 = *v8;
         do
         {
-          KiDeferredReadySingleThread(CurrentPrcb, (__int64)(v8 - 27), (__int64)&v35);
-          v8 = (_QWORD **)v35;
+          KiDeferredReadySingleThread(CurrentPrcb, (__int64)(v8 - 27), (__int64)&v34);
+          v8 = (_QWORD **)v34;
           ++v2;
-          if ( v35 )
+          if ( v34 )
           {
-            v35 = (_QWORD *)*v35;
+            v34 = (_QWORD *)*v34;
           }
           if ( (v2 & 0xF) == 0 )
           {
@@ -160,32 +159,31 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
         while ( v8 );
         KiFlushSoftwareInterruptBatch(p_DeferredDispatchInterrupts);
       }
-      KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v36);
+      KiAcquirePrcbLocksForIsolationUnit((__int64)CurrentPrcb, 0, &v35);
     }
   }
-  KiDowngradeIsolationUnitLockHandle((int *)&v36, 0);
+  KiDowngradeIsolationUnitLockHandle((int *)&v35, 0);
   NextThread = (__int64)CurrentPrcb->NextThread;
   if ( NextThread )
   {
     CurrentPrcb->NextThread = 0LL;
     _disable();
-    LOBYTE(v9) = 1;
-    KiEndThreadCycleAccumulation((__int64)CurrentPrcb, a1, 0LL, v9);
-    v14 = KeGetCurrentPrcb();
-    v15 = (signed __int32 *)v14->SchedulerAssist;
-    if ( v15 )
+    KiEndThreadCycleAccumulation((__int64)CurrentPrcb, a1, 0LL);
+    v13 = KeGetCurrentPrcb();
+    v14 = (signed __int32 *)v13->SchedulerAssist;
+    if ( v14 )
     {
-      _m_prefetchw(v15);
-      v16 = *v15;
+      _m_prefetchw(v14);
+      v15 = *v14;
       do
       {
-        v17 = v16;
-        v16 = _InterlockedCompareExchange(v15, v16 & 0xFFDFFFFF, v16);
+        v16 = v15;
+        v15 = _InterlockedCompareExchange(v14, v15 & 0xFFDFFFFF, v15);
       }
-      while ( v17 != v16 );
-      if ( (v16 & 0x200000) != 0 )
+      while ( v16 != v15 );
+      if ( (v15 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick((__int64)v14);
+        KiRemoveSystemWorkPriorityKick((__int64)v13);
       }
     }
     _enable();
@@ -203,21 +201,21 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
     }
     *(_BYTE *)(a1 + 643) = 38;
     *(_BYTE *)(a1 + 390) = 0;
-    KiQueueReadyThread(CurrentPrcb, &v36, a1);
+    KiQueueReadyThread(CurrentPrcb, &v35, a1);
     if ( (unsigned __int8)KiSwapContext(a1, NextThread, 0) )
     {
       if ( (_DWORD)KiIrqlFlags )
       {
-        v27 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)(v27 - 2) <= 0xDu )
+        v26 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)(v26 - 2) <= 0xDu )
         {
-          v28 = KeGetCurrentPrcb();
-          v29 = v28->SchedulerAssist;
-          v30 = (v29[5] & 0xFFFF0003) == 0;
-          v29[5] &= 0xFFFF0003;
-          if ( v30 )
+          v27 = KeGetCurrentPrcb();
+          v28 = v27->SchedulerAssist;
+          v29 = (v28[5] & 0xFFFF0003) == 0;
+          v28[5] &= 0xFFFF0003;
+          if ( v29 )
           {
-            KiRemoveSystemWorkPriorityKick((__int64)v28);
+            KiRemoveSystemWorkPriorityKick((__int64)v27);
           }
         }
       }
@@ -228,21 +226,21 @@ __int64 __fastcall KiHandleDeferredPreemption(ULONG_PTR a1)
   }
   else
   {
-    KiReleasePrcbLocksForIsolationUnit(&v36);
+    KiReleasePrcbLocksForIsolationUnit(&v35);
   }
   if ( (_DWORD)KiIrqlFlags )
   {
-    v31 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v31 <= 0xFu && CurrentIrql <= 0xFu && v31 >= 2u )
+    v30 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v30 <= 0xFu && CurrentIrql <= 0xFu && v30 >= 2u )
     {
-      v32 = KeGetCurrentPrcb();
-      v33 = v32->SchedulerAssist;
-      v34 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-      v30 = (v34 & v33[5]) == 0;
-      v33[5] &= v34;
-      if ( v30 )
+      v31 = KeGetCurrentPrcb();
+      v32 = v31->SchedulerAssist;
+      v33 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+      v29 = (v33 & v32[5]) == 0;
+      v32[5] &= v33;
+      if ( v29 )
       {
-        KiRemoveSystemWorkPriorityKick((__int64)v32);
+        KiRemoveSystemWorkPriorityKick((__int64)v31);
       }
     }
   }

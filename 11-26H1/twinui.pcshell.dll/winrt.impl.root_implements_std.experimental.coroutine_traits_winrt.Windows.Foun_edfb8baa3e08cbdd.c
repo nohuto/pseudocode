@@ -12,5 +12,5 @@ __int64 __fastcall winrt::impl::root_implements_std::experimental::coroutine_tra
         __int64 a1)
 {
   winrt::impl::root_implements_std::experimental::coroutine_traits_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Storage::Streams::IRandomAccessStreamReference___lambda_97aaaf7ef36fcdfc72e8e00c3e4f3247__const___::promise_type_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Storage::Streams::IRandomAccessStreamReference__winrt::Windows::Foundation::IAsyncInfo_::subtract_final_reference(a1);
-  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 8);
+  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
 }

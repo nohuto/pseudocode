@@ -98,9 +98,7 @@ void __fastcall MiEmptyPageAccessLog(__int64 a1, _QWORD *a2)
         v39 = *(_DWORD *)v9 & 0x1FF;
         if ( (_WORD)v39 )
         {
-          v12 = MiSwizzleInvalidPte(
-                  ((v11 & 0x3FFFFFFFFFFLL | (2 * (v11 & 0x400000000000LL))) << 12) | 0x400,
-                  0x3FFFFFFFFFFLL);
+          v12 = MiSwizzleInvalidPte(((v11 & 0x3FFFFFFFFFFLL | (2 * (v11 & 0x400000000000LL))) << 12) | 0x400);
           PrototypePteDirect = MiGetPrototypePteDirect(v12);
           v35 = PrototypePteDirect;
           if ( v14 == v16 )

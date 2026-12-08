@@ -10,6 +10,6 @@
 void __fastcall winrt::impl::implements_delegate<winrt::Windows::System::DispatcherQueueHandler,wil::details::dispatcher_handler>::~implements_delegate<winrt::Windows::System::DispatcherQueueHandler,wil::details::dispatcher_handler>(
         __int64 a1)
 {
-  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 24);
+  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   wil::details::dispatcher_handler::~dispatcher_handler((wil::details::dispatcher_handler *)(a1 + 16));
 }

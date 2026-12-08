@@ -33,15 +33,14 @@ __int64 __fastcall MiDeleteVadBitmap(_QWORD *BugCheckParameter2)
   __int64 v16; // r8
   ULONG_PTR v17; // rdi
   unsigned __int64 v18; // rdi
-  __int64 v19; // r8
-  unsigned __int64 v20; // r8
-  _OWORD v21[3]; // [rsp+40h] [rbp-58h] BYREF
-  __int64 v22; // [rsp+70h] [rbp-28h]
+  unsigned __int64 v19; // r8
+  _OWORD v20[3]; // [rsp+40h] [rbp-58h] BYREF
+  __int64 v21; // [rsp+70h] [rbp-28h]
 
   v1 = BugCheckParameter2[158];
   result = 0LL;
-  memset(v21, 0, sizeof(v21));
-  v22 = 0LL;
+  memset(v20, 0, sizeof(v20));
+  v21 = 0LL;
   if ( v1 )
   {
     KeBugCheckEx(0x1Au, 0x3455uLL, (ULONG_PTR)BugCheckParameter2, v1, 0LL);
@@ -51,8 +50,8 @@ __int64 __fastcall MiDeleteVadBitmap(_QWORD *BugCheckParameter2)
   {
     v5 = v4[34];
     v6 = MiHyperSpaceSize();
-    MiDeletePagablePteRange((__int64)(BugCheckParameter2 + 208), 0x11u, v7, v8, v6 + v8 - 1, 0, 0, v21);
-    v9 = *((_QWORD *)&v21[0] + 1);
+    MiDeletePagablePteRange((__int64)(BugCheckParameter2 + 208), 0x11u, v7, v8, v6 + v8 - 1, 0, 0, v20);
+    v9 = *((_QWORD *)&v20[0] + 1);
     ProcessPartition = MiGetProcessPartition((__int64)BugCheckParameter2);
     v12 = v4[36] + v5;
     v13 = v4 + 76;
@@ -73,14 +72,13 @@ __int64 __fastcall MiDeleteVadBitmap(_QWORD *BugCheckParameter2)
     v18 = v17 - v9;
     if ( v18 )
     {
-      MiReturnCommit(v15, v18, v16, v11);
+      MiReturnCommit(v15, v18);
     }
     result = PdcCreateWatchdogAroundClientCall(v14, v13, v16, v11);
-    v19 = BugCheckParameter2[238];
-    if ( v19 )
+    if ( BugCheckParameter2[238] )
     {
-      MiUpdateChargedWsles((__int64)(BugCheckParameter2 + 208), -v19);
-      return MiReturnFullProcessCommitment((ULONG_PTR)BugCheckParameter2, v20);
+      MiUpdateChargedWsles((__int64)(BugCheckParameter2 + 208));
+      return MiReturnFullProcessCommitment((ULONG_PTR)BugCheckParameter2, v19);
     }
   }
   return result;

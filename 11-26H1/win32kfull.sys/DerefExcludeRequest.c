@@ -9,38 +9,39 @@
  *     FreeHidTLCInfo
  */
 
-void __fastcall DerefExcludeRequest(struct tagPROCESS_HID_REQUEST *a1, int a2, __int64 a3)
+void __fastcall DerefExcludeRequest(struct tagPROCESS_HID_REQUEST *a1, __int64 a2, int a3)
 {
-  int v3; // esi
+  int v4; // ebx
   __int64 UserSessionState; // rax
-  __int64 v7; // r8
-  char *v8; // rcx
-  __int64 v10; // rcx
-  char v11; // [rsp+48h] [rbp+20h] BYREF
+  char *v7; // rcx
+  __int64 v9; // rcx
+  char v10; // [rsp+48h] [rbp+20h] BYREF
 
-  v3 = a3;
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
+  v4 = a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   RIMLOCKExclusiveIfNeeded::RIMLOCKExclusiveIfNeeded(
-    (RIMLOCKExclusiveIfNeeded *)&v11,
+    (RIMLOCKExclusiveIfNeeded *)&v10,
     (struct _KTHREAD **)(UserSessionState + 96));
-  if ( !a2 )
+  if ( !v4 )
   {
-    v8 = (char *)a1 + 24;
+    v7 = (char *)a1 + 24;
     if ( (*((_DWORD *)a1 + 5) & 8) != 0 )
     {
-      --*(_DWORD *)(*(_QWORD *)v8 + 40LL);
+      --*(_DWORD *)(*(_QWORD *)v7 + 40LL);
     }
-    if ( (*(_DWORD *)(*(_QWORD *)v8 + 36LL))-- == 1 )
+    if ( (*(_DWORD *)(*(_QWORD *)v7 + 36LL))-- == 1 )
     {
-      if ( v3 )
+      if ( a3 )
       {
-        v10 = *(_QWORD *)v8;
-        if ( !(*(_DWORD *)(v10 + 20) | *(_DWORD *)(v10 + 24) | *(_DWORD *)(v10 + 32) | *(_DWORD *)(v10 + 36)) )
+        v9 = *(_QWORD *)v7;
+        if ( !(*(_DWORD *)(v9 + 20) | *(_DWORD *)(v9 + 24) | *(_DWORD *)(v9 + 32) | *(_DWORD *)(v9 + 36)) )
         {
-          FreeHidTLCInfo((_QWORD *)v10, 0, v7);
+          FreeHidTLCInfo(
+            (_QWORD *)v9,
+            *(_DWORD *)(v9 + 20) | *(_DWORD *)(v9 + 24) | (unsigned int)(*(_DWORD *)(v9 + 32) | *(_DWORD *)(v9 + 36)));
         }
       }
     }
   }
-  RIMLOCKExclusiveIfNeeded::~RIMLOCKExclusiveIfNeeded((RIMLOCKExclusiveIfNeeded *)&v11);
+  RIMLOCKExclusiveIfNeeded::~RIMLOCKExclusiveIfNeeded((RIMLOCKExclusiveIfNeeded *)&v10);
 }

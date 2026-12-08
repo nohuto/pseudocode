@@ -87,7 +87,7 @@ __int64 __fastcall xxxMouseEventDirect(
          * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64;
     PerformanceCounter = KeQueryPerformanceCounter(0LL);
   }
-  InputTraceLogging::Mouse::InjectInput(2, PerformanceCounter.QuadPart);
+  InputTraceLogging::Mouse::InjectInput(2);
   v14 = *((_QWORD *)v49 + 58);
   UserSessionState = W32GetUserSessionState(v15);
   v17 = a4 & 0x187E;

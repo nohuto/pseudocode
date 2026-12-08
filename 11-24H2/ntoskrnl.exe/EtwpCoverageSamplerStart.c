@@ -81,7 +81,7 @@ __int64 __fastcall EtwpCoverageSamplerStart(_DWORD *SiloContext)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v10 = KeAbPreAcquire((__int64)&EtwpCovSampGlobals, 0LL, 0LL);
+  v10 = KeAbPreAcquire((__int64)&EtwpCovSampGlobals, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&EtwpCovSampGlobals, 0LL) )
   {

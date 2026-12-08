@@ -148,7 +148,7 @@ __int64 __fastcall ExInitializeLookasideListExInternal(
   KeReleaseSpinLock(SpinLock, v21);
   if ( DifObjTrkIsKvEnabledForPlugin(0x30u) )
   {
-    DifObjTrkInsertItem(v25, (unsigned __int64)SListHead, 0x60u, 0LL);
+    DifObjTrkInsertItem(v25, (unsigned __int64)SListHead, 0x60u);
   }
   return 0LL;
 }

@@ -36,68 +36,67 @@ char PpmParkCalculateCoreParkingMaskEx()
   struct _KAFFINITY_EX *v5; // r14
   struct _KAFFINITY_EX *v6; // rsi
   size_t v7; // r8
-  __int64 v8; // rdx
-  unsigned __int64 v9; // rcx
-  unsigned int v10; // ebx
-  __int64 v11; // rdi
-  unsigned int v12; // eax
-  unsigned int v13; // edx
-  unsigned int v14; // esi
-  unsigned int v15; // r15d
+  unsigned int v8; // ebx
+  __int64 v9; // rdi
+  unsigned int v10; // eax
+  unsigned int v11; // edx
+  unsigned int v12; // esi
+  unsigned __int64 v13; // rax
+  unsigned int v14; // r15d
   unsigned __int16 Size; // dx
-  unsigned __int16 *v17; // r15
+  unsigned __int16 *v16; // r15
   __int64 Prcb; // rax
-  unsigned int v19; // ebx
-  unsigned int v20; // ecx
-  unsigned int v21; // r14d
-  bool v22; // zf
-  unsigned int v23; // esi
-  __int64 v24; // rax
+  unsigned int v18; // ebx
+  unsigned int v19; // ecx
+  unsigned int v20; // r14d
+  bool v21; // zf
+  unsigned int v22; // esi
+  __int64 v23; // rax
   unsigned __int16 UnparkRecommendation; // ax
-  __int64 v26; // rax
-  unsigned int v27; // esi
+  __int64 v25; // rax
+  unsigned int v26; // esi
+  __int64 v27; // rax
   __int64 v28; // rax
-  __int64 v29; // rax
-  unsigned int v30; // eax
-  int v31; // r8d
-  unsigned int v32; // eax
-  unsigned int v33; // esi
-  unsigned __int16 v34; // r11
-  int v35; // ebx
-  unsigned int v36; // r10d
-  int v37; // r12d
-  unsigned int v38; // r9d
-  unsigned int v39; // r12d
+  unsigned int v29; // eax
+  int v30; // r8d
+  unsigned int v31; // eax
+  unsigned int v32; // esi
+  unsigned __int16 v33; // r11
+  int v34; // ebx
+  unsigned int v35; // r10d
+  int v36; // r12d
+  unsigned int v37; // r9d
+  unsigned int v38; // r12d
+  unsigned int v39; // eax
   unsigned int v40; // eax
-  unsigned int v41; // eax
-  int v42; // r15d
-  char v43; // bl
-  int v44; // r15d
-  unsigned int v45; // eax
-  __int64 v46; // rcx
-  int v47; // edx
-  int v48; // eax
-  char v50; // [rsp+58h] [rbp-B0h]
-  char v51[8]; // [rsp+88h] [rbp-80h] BYREF
-  unsigned int v52; // [rsp+90h] [rbp-78h] BYREF
-  int v53; // [rsp+94h] [rbp-74h]
-  unsigned int v54; // [rsp+98h] [rbp-70h]
-  int v55; // [rsp+9Ch] [rbp-6Ch]
-  int v56; // [rsp+A0h] [rbp-68h]
+  int v41; // r15d
+  char v42; // bl
+  int v43; // r15d
+  unsigned int v44; // eax
+  __int64 v45; // rcx
+  int v46; // edx
+  int v47; // eax
+  char v49; // [rsp+58h] [rbp-B0h]
+  char v50[8]; // [rsp+88h] [rbp-80h] BYREF
+  unsigned int v51; // [rsp+90h] [rbp-78h] BYREF
+  int v52; // [rsp+94h] [rbp-74h]
+  unsigned int v53; // [rsp+98h] [rbp-70h]
+  int v54; // [rsp+9Ch] [rbp-6Ch]
+  int v55; // [rsp+A0h] [rbp-68h]
   unsigned int i; // [rsp+A4h] [rbp-64h]
-  __int128 v58; // [rsp+A8h] [rbp-60h] BYREF
-  __int64 v59; // [rsp+B8h] [rbp-50h]
-  int v60; // [rsp+C0h] [rbp-48h]
-  $B38C3B1372D6E954799962D5DD404846 *v61; // [rsp+C8h] [rbp-40h]
-  __int64 v62; // [rsp+D0h] [rbp-38h]
-  __int64 *v63; // [rsp+D8h] [rbp-30h]
-  struct _KAFFINITY_EX v64; // [rsp+E8h] [rbp-20h] BYREF
+  __int128 v57; // [rsp+A8h] [rbp-60h] BYREF
+  __int64 v58; // [rsp+B8h] [rbp-50h]
+  int v59; // [rsp+C0h] [rbp-48h]
+  $B38C3B1372D6E954799962D5DD404846 *v60; // [rsp+C8h] [rbp-40h]
+  __int64 v61; // [rsp+D0h] [rbp-38h]
+  __int64 *v62; // [rsp+D8h] [rbp-30h]
+  struct _KAFFINITY_EX v63; // [rsp+E8h] [rbp-20h] BYREF
 
-  v59 = 0LL;
-  v52 = 0;
   v58 = 0LL;
-  *(_DWORD *)v51 = 0;
-  memset_0(&v64, 0, sizeof(v64));
+  v51 = 0;
+  v57 = 0LL;
+  *(_DWORD *)v50 = 0;
+  memset_0(&v63, 0, sizeof(v63));
   if ( PpmIsParkingEnabled )
   {
     v0 = PpmParkPerfCheckAffinities;
@@ -112,7 +111,7 @@ char PpmParkCalculateCoreParkingMaskEx()
     memset_0(&v1->8, 0, 8LL * v1->Count);
     v1->Count = 1;
     v7 = 8LL * v2->Count;
-    v61 = &v2->8;
+    v60 = &v2->8;
     memset_0(&v2->8, 0, v7);
     v2->Count = 1;
     memset_0(&v3->8, 0, 8LL * v3->Count);
@@ -127,361 +126,356 @@ char PpmParkCalculateCoreParkingMaskEx()
     v6->Count = 1;
     memset_0(&v0[8].8, 0, 8LL * v0[8].Count);
     v0[8].Count = 1;
-    v8 = (__int64)PpmCurrentProfile;
-    v9 = (unsigned __int64)PpmParkNewSoftParkRankList;
     PpmParkSoftParkCurrentRank = 0;
     PpmParkSoftParkRankListChanged = 0;
-    v63 = &PpmCurrentProfile[61 * dword_140F0D06C];
-    v60 = 100 * *((unsigned __int8 *)v63 + 180);
+    v62 = &PpmCurrentProfile[61 * dword_140F0D06C];
+    v59 = 100 * *((unsigned __int8 *)v62 + 180);
     if ( PpmParkNewSoftParkRankList )
     {
       memset_0(PpmParkNewSoftParkRankList, 255, 4LL * (unsigned int)KeMaximumProcessors);
     }
-    v10 = 0;
-    for ( i = 0; v10 < PpmParkNumNodes; i = v10 )
+    v8 = 0;
+    for ( i = 0; v8 < PpmParkNumNodes; i = v8 )
     {
-      v11 = PpmParkNodes + 1296LL * v10;
-      v62 = v11;
-      if ( (*(_BYTE *)(v11 + 1184) & 1) == 0 )
+      v9 = PpmParkNodes + 1296LL * v8;
+      v61 = v9;
+      if ( (*(_BYTE *)(v9 + 1184) & 1) == 0 )
       {
-        KiCopyAffinityEx(
-          (struct _KAFFINITY_EX *)(v11 + 576),
-          *(_WORD *)(v11 + 578),
-          (struct _KAFFINITY_EX *)(v11 + 312));
-        v12 = *(unsigned __int16 *)(v11 + 1174);
-        v13 = v60;
-        *(_WORD *)(v11 + 1252) = 0;
-        *(_BYTE *)(v11 + 1254) = 0;
-        v14 = *(unsigned __int16 *)(v11 + 1170);
-        if ( (unsigned __int16)v14 >= (unsigned __int16)v12 )
+        KiCopyAffinityEx((struct _KAFFINITY_EX *)(v9 + 576), *(_WORD *)(v9 + 578), (struct _KAFFINITY_EX *)(v9 + 312));
+        v10 = *(unsigned __int16 *)(v9 + 1174);
+        v11 = v59;
+        *(_WORD *)(v9 + 1252) = 0;
+        *(_BYTE *)(v9 + 1254) = 0;
+        v12 = *(unsigned __int16 *)(v9 + 1170);
+        if ( (unsigned __int16)v12 >= (unsigned __int16)v10 )
         {
-          v14 = v12;
+          v12 = v10;
         }
-        v54 = v14;
-        PpmParkFindOverUtilizedProcessorsEx(v11, v13, &v3->Count);
-        *(_BYTE *)(v11 + 1224) = 0;
+        v53 = v12;
+        PpmParkFindOverUtilizedProcessorsEx(v9, v11, &v3->Count);
+        *(_BYTE *)(v9 + 1224) = 0;
         if ( PpmHeteroFavoredCoreRotationTimeoutMs )
         {
-          v9 = 10000LL * (unsigned int)PpmHeteroFavoredCoreRotationTimeoutMs;
-          v8 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart % v9;
-          *(_QWORD *)(v11 + 1208) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / v9;
-          if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart / v9 != *(_QWORD *)(v11 + 1216) )
+          v13 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart
+              / (10000
+               * (unsigned __int64)(unsigned int)PpmHeteroFavoredCoreRotationTimeoutMs);
+          *(_QWORD *)(v9 + 1208) = v13;
+          if ( v13 != *(_QWORD *)(v9 + 1216) )
           {
-            *(_BYTE *)(v11 + 1224) = 1;
-            *(_QWORD *)(v11 + 1216) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / v9;
+            *(_BYTE *)(v9 + 1224) = 1;
+            *(_QWORD *)(v9 + 1216) = v13;
           }
         }
-        v15 = 0;
-        v53 = 0;
-        if ( *(_BYTE *)(v11 + 12) )
+        v14 = 0;
+        v52 = 0;
+        if ( *(_BYTE *)(v9 + 12) )
         {
           do
           {
             Size = v5->Size;
-            v17 = (unsigned __int16 *)(*(_QWORD *)(v11 + 1288) + 640LL * v15);
-            *(_DWORD *)v51 = 0;
-            KiCopyAffinityEx(v5, Size, (struct _KAFFINITY_EX *)(v17 + 20));
+            v16 = (unsigned __int16 *)(*(_QWORD *)(v9 + 1288) + 640LL * v14);
+            *(_DWORD *)v50 = 0;
+            KiCopyAffinityEx(v5, Size, (struct _KAFFINITY_EX *)(v16 + 20));
             if ( (unsigned int)KeIsEmptyAffinityEx(&v5->Count) )
             {
               break;
             }
-            *(_DWORD *)v51 = 0x100000;
+            *(_DWORD *)v50 = 0x100000;
             if ( (unsigned __int16)PpmParkGranularity <= 1u )
             {
-              KiCopyAffinityEx(v0, v0->Size, (struct _KAFFINITY_EX *)(v17 + 152));
+              KiCopyAffinityEx(v0, v0->Size, (struct _KAFFINITY_EX *)(v16 + 152));
             }
             else
             {
               memset_0(&v0->8, 0, 8LL * v0->Count);
               v0->Count = 1;
-              LOWORD(v59) = 0;
-              *((_QWORD *)&v58 + 1) = *((_QWORD *)v17 + 39);
-              *(_QWORD *)&v58 = v17 + 152;
-              while ( !(unsigned int)KeEnumerateNextProcessor(&v52, (unsigned __int16 **)&v58) )
+              LOWORD(v58) = 0;
+              *((_QWORD *)&v57 + 1) = *((_QWORD *)v16 + 39);
+              *(_QWORD *)&v57 = v16 + 152;
+              while ( !(unsigned int)KeEnumerateNextProcessor(&v51, (unsigned __int16 **)&v57) )
               {
-                Prcb = KeGetPrcb(v52);
+                Prcb = KeGetPrcb(v51);
                 KeAddGroupAffinityEx(&v0->Count, *(unsigned __int8 *)(Prcb + 208), *(_QWORD *)(Prcb + 36448));
               }
             }
             KeAndAffinityEx2(v0, v5, (__int64)v0);
             if ( !(unsigned int)KeIsEmptyAffinityEx(&v0->Count) )
             {
-              *(_DWORD *)v51 |= 0x10000u;
+              *(_DWORD *)v50 |= 0x10000u;
             }
-            v19 = v14;
-            v20 = *v17 - (unsigned int)KeCountSetBitsAffinityEx(&v0->Count);
-            if ( v20 <= v14 )
+            v18 = v12;
+            v19 = *v16 - (unsigned int)KeCountSetBitsAffinityEx(&v0->Count);
+            if ( v19 <= v12 )
             {
-              v19 = v20;
+              v18 = v19;
             }
-            v21 = 0;
+            v20 = 0;
             memset_0(&v1->8, 0, 8LL * v1->Count);
-            v22 = KiClockTimerPerCpu == 0;
+            v21 = KiClockTimerPerCpu == 0;
             v1->Count = 1;
-            if ( v22 )
+            if ( v21 )
             {
-              v23 = KiClockTimerOwner;
-              v52 = KiClockTimerOwner;
+              v22 = KiClockTimerOwner;
+              v51 = KiClockTimerOwner;
               if ( (unsigned int)KeCheckProcessorAffinityEx(&v0[6].Count, KiClockTimerOwner) )
               {
-                if ( v19 && !(unsigned int)KeCheckProcessorAffinityEx(&v0->Count, v23) )
+                if ( v18 && !(unsigned int)KeCheckProcessorAffinityEx(&v0->Count, v22) )
                 {
-                  v24 = KeGetPrcb(v23);
+                  v23 = KeGetPrcb(v22);
                   if ( (unsigned __int16)PpmParkGranularity <= 1u )
                   {
-                    KeAddProcessorAffinityEx(&v1->Count, v23);
+                    KeAddProcessorAffinityEx(&v1->Count, v22);
                   }
                   else
                   {
-                    KeAddGroupAffinityEx(&v1->Count, *(unsigned __int8 *)(v24 + 208), *(_QWORD *)(v24 + 36448));
+                    KeAddGroupAffinityEx(&v1->Count, *(unsigned __int8 *)(v23 + 208), *(_QWORD *)(v23 + 36448));
                   }
-                  *(_DWORD *)v51 |= 0x100u;
-                  v21 = KeCountSetBitsAffinityEx(&v1->Count);
+                  *(_DWORD *)v50 |= 0x100u;
+                  v20 = KeCountSetBitsAffinityEx(&v1->Count);
                 }
               }
             }
             memset_0(&v0[2].8, 0, 8LL * v0[2].Count);
             v0[2].Count = 1;
             UnparkRecommendation = KeCpuSetQueryUnparkRecommendationEx(&v0[6].Count, &v0[2].Count);
-            v55 = UnparkRecommendation;
+            v54 = UnparkRecommendation;
             if ( UnparkRecommendation )
             {
               if ( (unsigned __int16)PpmParkGranularity > 1u )
               {
-                LOWORD(v59) = 0;
-                *((_QWORD *)&v58 + 1) = v61->Bitmap[0];
-                *(_QWORD *)&v58 = v0 + 2;
-                if ( !(unsigned int)KeEnumerateNextProcessor(&v52, (unsigned __int16 **)&v58) )
+                LOWORD(v58) = 0;
+                *((_QWORD *)&v57 + 1) = v60->Bitmap[0];
+                *(_QWORD *)&v57 = v0 + 2;
+                if ( !(unsigned int)KeEnumerateNextProcessor(&v51, (unsigned __int16 **)&v57) )
                 {
                   do
                   {
-                    v26 = KeGetPrcb(v52);
-                    KeAddGroupAffinityEx(&v0[2].Count, *(unsigned __int8 *)(v26 + 208), *(_QWORD *)(v26 + 36448));
+                    v25 = KeGetPrcb(v51);
+                    KeAddGroupAffinityEx(&v0[2].Count, *(unsigned __int8 *)(v25 + 208), *(_QWORD *)(v25 + 36448));
                   }
-                  while ( !(unsigned int)KeEnumerateNextProcessor(&v52, (unsigned __int16 **)&v58) );
+                  while ( !(unsigned int)KeEnumerateNextProcessor(&v51, (unsigned __int16 **)&v57) );
                   v1 = v0 + 1;
                 }
-                v55 = KeCountSetBitsAffinityEx(&v0[2].Count);
+                v54 = KeCountSetBitsAffinityEx(&v0[2].Count);
               }
-              *((_QWORD *)&v58 + 1) = v0[2].Bitmap[0];
-              LOWORD(v59) = 0;
-              *(_QWORD *)&v58 = v0 + 2;
-              if ( !(unsigned int)KeEnumerateNextProcessor(&v52, (unsigned __int16 **)&v58) )
+              *((_QWORD *)&v57 + 1) = v0[2].Bitmap[0];
+              LOWORD(v58) = 0;
+              *(_QWORD *)&v57 = v0 + 2;
+              if ( !(unsigned int)KeEnumerateNextProcessor(&v51, (unsigned __int16 **)&v57) )
               {
                 do
                 {
-                  if ( v21 < v19 )
+                  if ( v20 < v18 )
                   {
-                    v27 = v52;
-                    if ( !(unsigned int)KeCheckProcessorAffinityEx(&v0->Count, v52) )
+                    v26 = v51;
+                    if ( !(unsigned int)KeCheckProcessorAffinityEx(&v0->Count, v51) )
                     {
-                      v28 = KeGetPrcb(v27);
+                      v27 = KeGetPrcb(v26);
                       if ( (unsigned __int16)PpmParkGranularity <= 1u )
                       {
-                        KeAddProcessorAffinityEx(&v1->Count, v27);
+                        KeAddProcessorAffinityEx(&v1->Count, v26);
                       }
                       else
                       {
-                        KeAddGroupAffinityEx(&v1->Count, *(unsigned __int8 *)(v28 + 208), *(_QWORD *)(v28 + 36448));
+                        KeAddGroupAffinityEx(&v1->Count, *(unsigned __int8 *)(v27 + 208), *(_QWORD *)(v27 + 36448));
                       }
-                      *(_DWORD *)v51 |= 0x10u;
-                      v21 = KeCountSetBitsAffinityEx(&v1->Count);
+                      *(_DWORD *)v50 |= 0x10u;
+                      v20 = KeCountSetBitsAffinityEx(&v1->Count);
                     }
                   }
                 }
-                while ( !(unsigned int)KeEnumerateNextProcessor(&v52, (unsigned __int16 **)&v58) );
-                v11 = v62;
+                while ( !(unsigned int)KeEnumerateNextProcessor(&v51, (unsigned __int16 **)&v57) );
+                v9 = v61;
               }
             }
-            v51[5] = 0;
-            v56 = 3;
+            v50[5] = 0;
+            v55 = 3;
             if ( (unsigned int)Feature_PpmFixContainmentCandidateListInitialization__private_IsEnabledDeviceUsageNoInline() )
             {
               if ( !(unsigned int)KeIsEmptyAffinityEx(&v1->Count) && (PpmHeteroHgsContainmentState & 8) != 0 )
               {
-                *(_QWORD *)&v64.Count = 2097153LL;
-                memset_0(&v64.8, 0, sizeof(v64.8));
+                *(_QWORD *)&v63.Count = 2097153LL;
+                memset_0(&v63.8, 0, sizeof(v63.8));
                 KiCopyAffinityEx(
-                  &v64,
-                  v64.Size,
-                  (struct _KAFFINITY_EX *)(*(_QWORD *)(v11 + 1280) + 264LL * *(int *)(*(_QWORD *)(v11 + 1280) + 4LL)
-                                                                   + 16));
-                if ( !(unsigned int)KeIsSubsetAffinityEx(&v1->Count, &v64.Count) )
+                  &v63,
+                  v63.Size,
+                  (struct _KAFFINITY_EX *)(*(_QWORD *)(v9 + 1280) + 264LL * *(int *)(*(_QWORD *)(v9 + 1280) + 4LL) + 16));
+                if ( !(unsigned int)KeIsSubsetAffinityEx(&v1->Count, &v63.Count) )
                 {
-                  *(_DWORD *)v51 |= 0x2000000u;
-                  v29 = *(_QWORD *)(v11 + 1280);
-                  v51[5] = 1;
-                  v56 = *(_DWORD *)(v29 + 4);
-                  *(_DWORD *)(v29 + 4) = 2;
+                  *(_DWORD *)v50 |= 0x2000000u;
+                  v28 = *(_QWORD *)(v9 + 1280);
+                  v50[5] = 1;
+                  v55 = *(_DWORD *)(v28 + 4);
+                  *(_DWORD *)(v28 + 4) = 2;
                 }
               }
             }
-            v30 = v17[1];
-            if ( v21 >= v30 || v21 >= v19 )
+            v29 = v16[1];
+            if ( v20 >= v29 || v20 >= v18 )
             {
-              v31 = *(_DWORD *)v51;
+              v30 = *(_DWORD *)v50;
             }
             else
             {
-              v21 = v19;
-              if ( v30 < v19 )
+              v20 = v18;
+              if ( v29 < v18 )
               {
-                v21 = v17[1];
+                v20 = v16[1];
               }
-              v31 = *(_DWORD *)v51 | 4;
-              *(_DWORD *)v51 |= 4u;
+              v30 = *(_DWORD *)v50 | 4;
+              *(_DWORD *)v50 |= 4u;
             }
-            v32 = v17[2];
-            v33 = v19;
-            if ( v19 > v32 && v21 < v19 )
+            v31 = v16[2];
+            v32 = v18;
+            if ( v18 > v31 && v20 < v18 )
             {
-              v31 |= 8u;
-              v33 = v17[2];
-              *(_DWORD *)v51 = v31;
-              if ( v32 <= v21 )
+              v30 |= 8u;
+              v32 = v16[2];
+              *(_DWORD *)v50 = v30;
+              if ( v31 <= v20 )
               {
-                v33 = v21;
+                v32 = v20;
               }
             }
-            v34 = 0;
-            v35 = PpmHeteroHgsContainmentState & 8;
+            v33 = 0;
+            v34 = PpmHeteroHgsContainmentState & 8;
             if ( (PpmHeteroHgsContainmentState & 8) != 0 )
             {
-              v34 = *(_WORD *)(*(_QWORD *)(v11 + 1280) + 2LL * *(int *)(*(_QWORD *)(v11 + 1280) + 4LL) + 8);
+              v33 = *(_WORD *)(*(_QWORD *)(v9 + 1280) + 2LL * *(int *)(*(_QWORD *)(v9 + 1280) + 4LL) + 8);
             }
-            v36 = v17[3];
-            v37 = *v17;
-            if ( (unsigned __int16)v36 >= (unsigned __int16)v37 )
+            v35 = v16[3];
+            v36 = *v16;
+            if ( (unsigned __int16)v35 >= (unsigned __int16)v36 )
             {
-              v36 = *v17;
+              v35 = *v16;
             }
-            v38 = v36;
+            v37 = v35;
             if ( PpmCheckLatencyBoostActive
-              && (v37 * (unsigned int)*((unsigned __int8 *)v63 + (v53 != 0) + 137) + 50) / 0x64 > v36 )
+              && (v36 * (unsigned int)*((unsigned __int8 *)v62 + (v52 != 0) + 137) + 50) / 0x64 > v35 )
             {
-              v31 |= 0x40u;
-              v38 = (v37 * (unsigned int)*((unsigned __int8 *)v63 + (v53 != 0) + 137) + 50) / 0x64;
-              *(_DWORD *)v51 = v31;
+              v30 |= 0x40u;
+              v37 = (v36 * (unsigned int)*((unsigned __int8 *)v62 + (v52 != 0) + 137) + 50) / 0x64;
+              *(_DWORD *)v50 = v30;
             }
             if ( (unsigned __int16)PpmParkGranularity > 1u )
             {
-              v38 = (unsigned __int16)PpmParkGranularity
+              v37 = (unsigned __int16)PpmParkGranularity
                   - 1
-                  + v38
-                  - ((unsigned __int16)PpmParkGranularity - 1 + v38) % (unsigned __int16)PpmParkGranularity;
+                  + v37
+                  - ((unsigned __int16)PpmParkGranularity - 1 + v37) % (unsigned __int16)PpmParkGranularity;
             }
-            if ( (PpmHeteroHgsContainmentState & 8) != 0 && v34 && v34 < (unsigned __int16)v38 )
+            if ( (PpmHeteroHgsContainmentState & 8) != 0 && v33 && v33 < (unsigned __int16)v37 )
             {
-              v38 = v34;
-              *(_DWORD *)v51 = v31 | 0x400000;
+              v37 = v33;
+              *(_DWORD *)v50 = v30 | 0x400000;
             }
-            v39 = v21;
-            v40 = v38 + v55;
-            v17[4] = v38;
-            if ( v40 >= v33 )
+            v38 = v20;
+            v39 = v37 + v54;
+            v16[4] = v37;
+            if ( v39 >= v32 )
             {
+              v39 = v32;
+            }
+            if ( v39 > v20 )
+            {
+              v38 = v39;
+            }
+            v53 -= v32;
+            v21 = PpmParkSoftParkingEnabled == 0;
+            v16[5] = v38;
+            if ( v21 )
+            {
+              *(_DWORD *)v50 |= 0x200000u;
+              v32 = v38;
+            }
+            else if ( v34 )
+            {
+              *(_DWORD *)v50 |= 0x800000u;
               v40 = v33;
-            }
-            if ( v40 > v21 )
-            {
-              v39 = v40;
-            }
-            v54 -= v33;
-            v22 = PpmParkSoftParkingEnabled == 0;
-            v17[5] = v39;
-            if ( v22 )
-            {
-              *(_DWORD *)v51 |= 0x200000u;
-              v33 = v39;
-            }
-            else if ( v35 )
-            {
-              *(_DWORD *)v51 |= 0x800000u;
-              v41 = v34;
-              if ( v33 < v34 )
+              if ( v32 < v33 )
               {
-                v41 = v33;
+                v40 = v32;
               }
-              v33 = v41;
+              v32 = v40;
             }
+            v41 = 0;
             v42 = 0;
-            v43 = 0;
-            v51[4] = 0;
+            v50[4] = 0;
             if ( PpmHeteroHgsParkingEnabled )
             {
-              v42 = *(unsigned __int16 *)(v11 + 1264);
-              v43 = *(_BYTE *)(v11 + 1271);
-              v51[4] = *(_BYTE *)(v11 + 1270);
+              v41 = *(unsigned __int16 *)(v9 + 1264);
+              v42 = *(_BYTE *)(v9 + 1271);
+              v50[4] = *(_BYTE *)(v9 + 1270);
             }
             KeAndAffinityEx2(v0 + 6, v0 + 3, (__int64)&v0[4]);
             PpmParkComputeUnparkMaskEx(
-              v11,
+              v9,
               v0 + 6,
-              (struct _KAFFINITY_EX *)(v11 + 576),
+              (struct _KAFFINITY_EX *)(v9 + 576),
               v0 + 4,
-              v39,
-              v33,
+              v38,
+              v32,
               v0,
               v0 + 1,
               v0 + 5,
               v0 + 7,
-              v51,
-              v11 + 1208,
+              v50,
+              v9 + 1208,
+              v41,
+              v50[4],
               v42,
-              v51[4],
-              v43,
-              v53);
+              v52);
             if ( (unsigned int)Feature_PpmFixContainmentCandidateListInitialization__private_IsEnabledDeviceUsageNoInline()
-              && v51[5] )
+              && v50[5] )
             {
-              *(_DWORD *)(*(_QWORD *)(v11 + 1280) + 4LL) = v56;
+              *(_DWORD *)(*(_QWORD *)(v9 + 1280) + 4LL) = v55;
             }
             KeSubtractAffinityEx2(v0 + 6, v0 + 5, v0 + 8);
             KeSubtractAffinityEx2(v0 + 8, v0 + 7, v0 + 8);
-            KeSubtractAffinityEx2((struct _KAFFINITY_EX *)(v11 + 312), v0 + 6, (struct _KAFFINITY_EX *)(v11 + 312));
-            KeOrAffinityEx2((struct _KAFFINITY_EX *)(v11 + 312), v0 + 5, (struct _KAFFINITY_EX *)(v11 + 312));
-            KeOrAffinityEx2((struct _KAFFINITY_EX *)(v11 + 312), v0 + 7, (struct _KAFFINITY_EX *)(v11 + 312));
-            KeSubtractAffinityEx2((struct _KAFFINITY_EX *)(v11 + 840), v0 + 6, (struct _KAFFINITY_EX *)(v11 + 840));
-            KeOrAffinityEx2((struct _KAFFINITY_EX *)(v11 + 840), v0 + 7, (struct _KAFFINITY_EX *)(v11 + 840));
-            v50 = v42;
-            v44 = v53;
+            KeSubtractAffinityEx2((struct _KAFFINITY_EX *)(v9 + 312), v0 + 6, (struct _KAFFINITY_EX *)(v9 + 312));
+            KeOrAffinityEx2((struct _KAFFINITY_EX *)(v9 + 312), v0 + 5, (struct _KAFFINITY_EX *)(v9 + 312));
+            KeOrAffinityEx2((struct _KAFFINITY_EX *)(v9 + 312), v0 + 7, (struct _KAFFINITY_EX *)(v9 + 312));
+            KeSubtractAffinityEx2((struct _KAFFINITY_EX *)(v9 + 840), v0 + 6, (struct _KAFFINITY_EX *)(v9 + 840));
+            KeOrAffinityEx2((struct _KAFFINITY_EX *)(v9 + 840), v0 + 7, (struct _KAFFINITY_EX *)(v9 + 840));
+            v49 = v41;
+            v43 = v52;
             PpmEventTraceSoftCoreParkingSelectionEx(
-              v11,
-              v53,
-              v39,
-              v33,
-              v21,
+              v9,
+              v52,
+              v38,
+              v32,
+              v20,
               v0,
               &v0[1].Count,
               &v0[4].Count,
               &v0[2].Count,
-              v51[0],
-              v50);
-            v45 = *(unsigned __int8 *)(v11 + 12);
+              v50[0],
+              v49);
+            v44 = *(unsigned __int8 *)(v9 + 12);
             v1 = v0 + 1;
-            v14 = v54;
+            v12 = v53;
             v5 = v0 + 6;
-            v15 = v44 + 1;
-            v53 = v15;
+            v14 = v43 + 1;
+            v52 = v14;
           }
-          while ( v15 < v45 );
-          v10 = i;
+          while ( v14 < v44 );
+          v8 = i;
         }
         v3 = v0 + 3;
       }
-      ++v10;
+      ++v8;
     }
-    PpmParkComputeDiff(v9, v8);
-    v47 = PpmParkLpiCap != 0;
-    if ( PpmParkLpiEngaged != v47 || (v48 = 0, PpmParkLpiCapChanged) )
+    PpmParkComputeDiff();
+    v46 = PpmParkLpiCap != 0;
+    if ( PpmParkLpiEngaged != v46 || (v47 = 0, PpmParkLpiCapChanged) )
     {
-      v48 = 1;
+      v47 = 1;
     }
     PpmParkLpiEngaged = PpmParkLpiCap != 0;
     PpmParkLpiCapChanged = 0;
-    if ( v48 )
+    if ( v47 )
     {
-      PpmEventLPICoreParking(v46, v47);
+      PpmEventLPICoreParking(v45, v46);
     }
   }
   return 1;

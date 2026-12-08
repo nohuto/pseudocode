@@ -22,8 +22,7 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<CEnd
 
   v5 = std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring>(
          (__int64)a1,
-         a3 + 16,
-         a3);
+         a3 + 16);
   v8 = a1[3];
   v9 = 2 * (a1[6] & v5);
   if ( *(__int64 **)(v8 + 16 * (a1[6] & v5) + 8) == v7 )

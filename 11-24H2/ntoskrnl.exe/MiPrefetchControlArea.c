@@ -44,7 +44,7 @@ __int64 __fastcall MiPrefetchControlArea(
   v12 = v11;
   if ( v11 )
   {
-    v13 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+    v13 = KeAbPreAcquire((__int64)v11, 0LL);
     v14 = (ULONG_PTR)v13;
     if ( v13 )
     {
@@ -78,6 +78,6 @@ __int64 __fastcall MiPrefetchControlArea(
   {
     List = -1073741670;
   }
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return (unsigned int)List;
 }

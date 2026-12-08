@@ -19,7 +19,7 @@ void __fastcall GameDVRTraceProvider::BroadcastDVRComponent_SetCameraCaptureStat
 {
   __int64 v8; // [rsp+40h] [rbp-C0h] BYREF
   __int64 v9; // [rsp+48h] [rbp-B8h] BYREF
-  const unsigned __int16 *v10; // [rsp+50h] [rbp-B0h] BYREF
+  const WCHAR *v10; // [rsp+50h] [rbp-B0h] BYREF
   void *v11; // [rsp+58h] [rbp-A8h] BYREF
   wchar_t OutputString[1024]; // [rsp+60h] [rbp-A0h] BYREF
   STRSAFE_LPWSTR pszDest; // [rsp+860h] [rbp+760h] BYREF
@@ -39,5 +39,5 @@ void __fastcall GameDVRTraceProvider::BroadcastDVRComponent_SetCameraCaptureStat
     (__int64 *)&v11,
     (char *)&v9,
     &v8,
-    (__int64 *)&v10);
+    &v10);
 }

@@ -32,7 +32,7 @@ __int64 __fastcall KiEnableOptionalXStateFeatures(__int64 a1, __int64 a2)
     DWORD2(v9) = *(unsigned __int16 *)(*(_QWORD *)(KiProcessorBlock[*(unsigned int *)(a1 + 588)] + 192) + 138LL);
     *(_QWORD *)&v9 = 0x500000020LL;
     *(_QWORD *)&v10 = a1;
-    result = MmCreateKernelStack((int *)&v9, a2, 0LL);
+    result = MmCreateKernelStack((int *)&v9);
     if ( (int)result < 0 )
     {
       return result;

@@ -390,7 +390,7 @@ LABEL_26:
     *(_DWORD *)v8 = v43;
     if ( a3 < 1 )
     {
-      FirstHopAddress = (const void *)IppGetFirstHopAddress(a2, v41, *(unsigned __int16 *)(*(_QWORD *)(v68 + 16) + 6LL));
+      FirstHopAddress = (const void *)IppGetFirstHopAddress(a2);
       v46 = (void *)(v50 + 4);
     }
     else

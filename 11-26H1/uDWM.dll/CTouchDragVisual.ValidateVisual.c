@@ -25,13 +25,12 @@ __int64 __fastcall CTouchDragVisual::ValidateVisual(CTouchDragVisual *this)
   __int64 v8; // rcx
   __int64 v9; // rdx
   int v10; // eax
-  __int64 v11; // r8
-  int v12; // eax
-  unsigned int v13; // ebx
+  int v11; // eax
+  unsigned int v12; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  int v16; // [rsp+40h] [rbp+8h] BYREF
+  int v15; // [rsp+40h] [rbp+8h] BYREF
 
-  if ( (*___ConvertDirtyEnumToFlag__MW4ATVDirtyFlags_CAnimatedTransitionVisual__0L__00__YA_AVDirtyFlags__XZ(&v16) & *((_DWORD *)this + 8)) != 0 )
+  if ( (*___ConvertDirtyEnumToFlag__MW4ATVDirtyFlags_CAnimatedTransitionVisual__0L__00__YA_AVDirtyFlags__XZ(&v15) & *((_DWORD *)this + 8)) != 0 )
   {
     if ( *((_DWORD *)this + 68) > 1u )
     {
@@ -89,20 +88,19 @@ __int64 __fastcall CTouchDragVisual::ValidateVisual(CTouchDragVisual *this)
             (__int64)"clientcore\\windows\\dwm\\udwm\\touchdragvisual.cpp",
             (const char *)(unsigned int)v10);
         }
-        v11 = (*((_QWORD *)this + 41) - 1LL) & (*((_QWORD *)this + 43) - 1LL + *((_QWORD *)this + 42));
         std::deque<CTouchDragVisual::TrailPoint>::emplace_back<CTouchDragVisual::TrailPoint>(
           (_QWORD *)this + 44,
-          *(__int64 **)(*((_QWORD *)this + 40) + 8 * v11),
-          v11);
+          *(__int64 **)(*((_QWORD *)this + 40)
+                      + 8 * ((*((_QWORD *)this + 41) - 1LL) & (*((_QWORD *)this + 43) - 1LL + *((_QWORD *)this + 42)))));
         std::deque<CTouchDragVisual::TrailPoint>::pop_back((_QWORD *)this + 39);
       }
       CTouchDragVisual::UpdateVisual(this);
     }
-    *((_DWORD *)this + 8) &= ~*___ConvertDirtyEnumToFlag__MW4ATVDirtyFlags_CAnimatedTransitionVisual__0L__00__YA_AVDirtyFlags__XZ(&v16);
+    *((_DWORD *)this + 8) &= ~*___ConvertDirtyEnumToFlag__MW4ATVDirtyFlags_CAnimatedTransitionVisual__0L__00__YA_AVDirtyFlags__XZ(&v15);
   }
-  v12 = CTouchVisual::ValidateVisual(this);
-  v13 = v12;
-  if ( v12 >= 0 )
+  v11 = CTouchVisual::ValidateVisual(this);
+  v12 = v11;
+  if ( v11 >= 0 )
   {
     return 0LL;
   }
@@ -110,6 +108,6 @@ __int64 __fastcall CTouchDragVisual::ValidateVisual(CTouchDragVisual *this)
     retaddr,
     292LL,
     (__int64)"clientcore\\windows\\dwm\\udwm\\touchdragvisual.cpp",
-    (const char *)(unsigned int)v12);
-  return v13;
+    (const char *)(unsigned int)v11);
+  return v12;
 }

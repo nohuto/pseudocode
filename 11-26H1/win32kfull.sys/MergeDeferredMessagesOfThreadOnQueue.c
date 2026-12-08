@@ -22,15 +22,13 @@ __int64 __fastcall MergeDeferredMessagesOfThreadOnQueue(__int64 a1)
   _QWORD *v10; // r11
   _QWORD *v11; // r9
   __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  char v15; // r12
-  char v16; // r13
+  char v13; // r12
+  char v14; // r13
   __int64 UserSessionState; // rax
-  __int64 v18; // r9
-  bool v19; // zf
-  __int64 v20; // [rsp+20h] [rbp-78h]
-  __int64 v21; // [rsp+28h] [rbp-70h]
+  __int64 v16; // r9
+  bool v17; // zf
+  __int64 v18; // [rsp+20h] [rbp-78h]
+  __int64 v19; // [rsp+28h] [rbp-70h]
 
   result = a1;
   v2 = *(_QWORD *)(a1 + 464) + 40LL;
@@ -48,20 +46,20 @@ __int64 __fastcall MergeDeferredMessagesOfThreadOnQueue(__int64 a1)
           if ( !IsHiddenByInputService(v5) )
           {
             ++v3;
-            v15 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            v13 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
                && WPP_GLOBAL_Control->Level >= 4u;
-            v16 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-            if ( v15 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+            v14 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+            if ( v13 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
             {
-              UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v12, v13, v14);
+              UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
               WPP_RECORDER_AND_TRACE_SF_qiqdd(
                 WPP_GLOBAL_Control->Logger,
-                v15,
-                v16,
+                v13,
+                v14,
                 *(void **)(UserSessionState + 70528),
-                v20,
-                v21,
+                v18,
+                v19,
                 0x18u,
                 (GUID *)&WPP_a7fdb2e0e3e6314e37760837931aa02b_Traceguids);
             }
@@ -72,15 +70,15 @@ __int64 __fastcall MergeDeferredMessagesOfThreadOnQueue(__int64 a1)
           {
             *(_QWORD *)(*(_QWORD *)v2 + 8LL) = v5;
           }
-          v19 = *(_QWORD *)(v2 + 8) == 0LL;
+          v17 = *(_QWORD *)(v2 + 8) == 0LL;
           *(_QWORD *)v2 = v5;
-          if ( v19 )
+          if ( v17 )
           {
             *(_QWORD *)(v2 + 8) = v5;
           }
           result = a1;
           *(_QWORD *)(v5 + 8) = 0LL;
-          v5 = v18;
+          v5 = v16;
         }
         else
         {

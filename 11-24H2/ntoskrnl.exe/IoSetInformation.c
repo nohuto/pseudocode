@@ -71,7 +71,7 @@ NTSTATUS __stdcall IoSetInformation(
     CurrentThread = KeGetCurrentThread();
     v10 = (FileObject->Flags & 4) != 0;
     --CurrentThread->KernelApcDisable;
-    v11 = (char *)KeAbPreAcquire((__int64)&FileObject->Lock, 0LL, 0LL);
+    v11 = (char *)KeAbPreAcquire((__int64)&FileObject->Lock, 0LL);
     LOBYTE(v33) = 0;
     if ( _InterlockedExchange((volatile __int32 *)&FileObject->Busy, 1) )
     {

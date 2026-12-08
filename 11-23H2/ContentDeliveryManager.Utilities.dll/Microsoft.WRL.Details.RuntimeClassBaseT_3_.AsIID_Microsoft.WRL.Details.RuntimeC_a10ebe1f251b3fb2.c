@@ -21,13 +21,12 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
   void **v9; // r8
   __int64 v10; // r9
   int CanCastTo; // ebx
-  __int64 v12; // rsi
-  _DWORD *v13; // rcx
-  __int64 v14; // r9
-  int v15; // r10d
+  _DWORD *v12; // rcx
+  __int64 v13; // r9
+  int v14; // r10d
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1)
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v4, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     if ( InlineIsEqualGUID(v8, v7) )
@@ -37,22 +36,21 @@ LABEL_4:
       CanCastTo = 0;
       goto LABEL_11;
     }
-    v12 = v10 + 8;
     CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v10 + 8), a2, v9);
     if ( CanCastTo == -2147467262 )
     {
-      if ( InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046, v9, v12 + 32) )
+      if ( InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046) )
       {
         goto LABEL_4;
       }
-      if ( InlineIsEqualGUID(v13, &GUID_66fbdb55_757a_4e3a_975d_ad5f9afbd372) )
+      if ( InlineIsEqualGUID(v12, &GUID_66fbdb55_757a_4e3a_975d_ad5f9afbd372) )
       {
-        *v9 = (void *)(v14 + 8);
+        *v9 = (void *)(v13 + 8);
         CanCastTo = 0;
       }
       else
       {
-        CanCastTo = v15;
+        CanCastTo = v14;
       }
     }
     if ( CanCastTo < 0 )

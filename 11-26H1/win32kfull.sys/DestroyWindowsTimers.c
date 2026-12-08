@@ -9,31 +9,31 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-void __fastcall DestroyWindowsTimers(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall DestroyWindowsTimers(__int64 a1, __int64 a2)
 {
-  struct tagTIMER **v5; // rsi
-  struct tagTIMER *v6; // rbx
-  struct tagTIMER *v7; // rdi
+  struct tagTIMER **v3; // rsi
+  struct tagTIMER *v4; // rbx
+  struct tagTIMER *v5; // rdi
 
-  v5 = (struct tagTIMER **)(W32GetUserSessionState(a1, a2, a3, a4) + 58672);
-  v6 = *v5;
-  while ( v6 != (struct tagTIMER *)v5 )
+  v3 = (struct tagTIMER **)(W32GetUserSessionState(a1, a2) + 58672);
+  v4 = *v3;
+  while ( v4 != (struct tagTIMER *)v3 )
   {
-    v7 = (struct tagTIMER *)((char *)v6 - 72);
-    v6 = *(struct tagTIMER **)v6;
-    if ( (*((_DWORD *)v7 + 12) & 0x1000) != 0 )
+    v5 = (struct tagTIMER *)((char *)v4 - 72);
+    v4 = *(struct tagTIMER **)v4;
+    if ( (*((_DWORD *)v5 + 12) & 0x1000) != 0 )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTellMeIf", 0x20000, 1277);
     }
-    else if ( *((_QWORD *)v7 + 13) == a1 )
+    else if ( *((_QWORD *)v5 + 13) == a1 )
     {
       if ( (unsigned int)Feature_Servicing_win32k_timers_resilience__private_IsEnabledDeviceUsageNoInline() )
       {
-        v6 = FreeTimer(v7);
+        v4 = FreeTimer(v5);
       }
       else
       {
-        FreeTimer(v7);
+        FreeTimer(v5);
       }
     }
   }

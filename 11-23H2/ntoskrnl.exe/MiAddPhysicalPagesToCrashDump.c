@@ -83,7 +83,7 @@ LABEL_16:
     }
     v11 = 0;
     v12 = 0;
-    PagesRemainingInResidentPage = MiGetPagesRemainingInResidentPage(48 * v5 - 0x220000000000LL, &v11, &v12, v6);
+    PagesRemainingInResidentPage = MiGetPagesRemainingInResidentPage(48 * v5 - 0x220000000000LL, &v11, &v12);
     if ( v11 != 6 )
     {
       goto LABEL_16;

@@ -38,7 +38,7 @@ NTSTATUS NtDuplicateObject(
   }
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)SourceProcessHandle,
-             0x40u,
+             64,
              (__int64)PsProcessType,
              PreviousMode,
              'uDbO',
@@ -51,7 +51,7 @@ NTSTATUS NtDuplicateObject(
     {
       v13 = ObpReferenceObjectByHandleWithTag(
               (ULONG_PTR)TargetProcessHandle,
-              0x40u,
+              64,
               (__int64)PsProcessType,
               PreviousMode,
               'uDbO',

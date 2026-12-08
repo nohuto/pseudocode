@@ -26,7 +26,7 @@ char __fastcall AlpcDeleteBlobByHandle(_QWORD *a1, int a2, __int64 a3)
   }
   v6 = a1 + 1;
   v7 = a2 - 16;
-  v8 = KeAbPreAcquire((__int64)(a1 + 1), 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)(a1 + 1), 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
   {

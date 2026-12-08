@@ -620,7 +620,7 @@ LABEL_78:
   }
   LODWORD(v117) = v23;
   NtfsAllocateCompressionBuffer(v9, a3, (__int64)a2, v10, (ULONG *)&v117, 0);
-  v25 = NtfsPrepareCompressedWriteBuffer((_LIST_ENTRY *)v9, a3, v7, v24, UncompressedBufferSize[0], v10);
+  v25 = NtfsPrepareCompressedWriteBuffer((_LIST_ENTRY *)v9, a3, (LARGE_INTEGER)v7, v24, UncompressedBufferSize[0], v10);
   *(_DWORD *)(v10 + 76) = v25;
   v26 = (unsigned int)(v25 + *(_DWORD *)(v22 + 480)) >> *(_DWORD *)(v22 + 488);
   if ( !*(_BYTE *)(v10 + 105) )

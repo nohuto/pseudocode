@@ -257,7 +257,7 @@ NTSTATUS __stdcall NtQueryInformationFile(
           v16 = KeGetCurrentThread();
           --v16->KernelApcDisable;
           v17 = FileObject;
-          v18 = (char *)KeAbPreAcquire((__int64)&FileObject->Lock, 0LL, 0LL);
+          v18 = (char *)KeAbPreAcquire((__int64)&FileObject->Lock, 0LL);
           v82 = 0;
           if ( _InterlockedExchange((volatile __int32 *)&v17->Busy, 1) )
           {

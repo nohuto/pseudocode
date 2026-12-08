@@ -188,7 +188,7 @@ LABEL_60:
       }
       if ( (v22 & 0x800) != 0 )
       {
-        v37 = MiLockTransitionLeafPageEx(v11, 0LL, 0LL);
+        v37 = MiLockTransitionLeafPageEx(v11, 0LL, 0);
         v18 = 0LL;
         if ( v37 )
         {

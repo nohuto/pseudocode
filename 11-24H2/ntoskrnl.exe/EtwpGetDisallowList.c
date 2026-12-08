@@ -27,7 +27,7 @@ __int64 __fastcall EtwpGetDisallowList(__int64 a1, unsigned __int16 *a2, void *a
   if ( v8 )
   {
     memset_0(a3, 0, *a4);
-    v9 = KeAbPreAcquire((__int64)(v8 + 172), 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)(v8 + 172), 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)v8 + 86, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)v8 + 86, 0, v9, (__int64)(v8 + 172));

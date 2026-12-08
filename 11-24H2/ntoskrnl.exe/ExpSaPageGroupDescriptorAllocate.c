@@ -67,7 +67,7 @@ PVOID __fastcall ExpSaPageGroupDescriptorAllocate(__int64 a1, char a2)
   *(_QWORD *)(v9 + 56) = v9 + 64;
   *(_DWORD *)(v9 + 36) = 512;
   *(_QWORD *)(v9 + 16) = a1;
-  v10 = KeAbPreAcquire((__int64)&ExSaPageGroupDescriptorArrayLock, 0LL, 0LL);
+  v10 = KeAbPreAcquire((__int64)&ExSaPageGroupDescriptorArrayLock, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExSaPageGroupDescriptorArrayLock, 0LL) )
   {

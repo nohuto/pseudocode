@@ -25,7 +25,7 @@ NTSTATUS __stdcall HalGetScatterGatherList(
   int v13; // [rsp+60h] [rbp-28h]
   int v14; // [rsp+68h] [rbp-20h]
 
-  if ( (unsigned int)HalpDmaGetAdapterVersion((__int64)DmaAdapter, DeviceObject, Mdl, CurrentVa) == 2 )
+  if ( (unsigned int)HalpDmaGetAdapterVersion((__int64)DmaAdapter) == 2 )
   {
     return HalBuildScatterGatherListV2(
              v10,

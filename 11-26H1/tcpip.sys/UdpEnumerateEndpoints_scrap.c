@@ -32,19 +32,18 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints_scrap(__int64 a1, __int64 a2, 
   char v17; // cl
   __int64 v18; // r9
   char v19; // dl
-  __int64 v20; // rdx
   __int64 QoSFlowHandle; // rdi
   int FlowTrafficClass; // ecx
-  __int64 v23; // rbx
-  __int64 *v24; // rcx
-  KIRQL v25[8]; // [rsp+30h] [rbp-71h] BYREF
+  __int64 v22; // rbx
+  __int64 *v23; // rcx
+  KIRQL v24[8]; // [rsp+30h] [rbp-71h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-69h] BYREF
-  __int64 v27[20]; // [rsp+50h] [rbp-51h] BYREF
+  __int64 v26[20]; // [rsp+50h] [rbp-51h] BYREF
 
-  v25[0] = 0;
-  memset(v27, 0, 0x60uLL);
+  v24[0] = 0;
+  memset(v26, 0, 0x60uLL);
   PortPoolInCurrentCompartment = UdpGetPortPoolInCurrentCompartment();
-  result = InetBeginEnumeratePortPool(PortPoolInCurrentCompartment, 1, v27);
+  result = InetBeginEnumeratePortPool(PortPoolInCurrentCompartment, 1, v26);
   v10 = (__int64 *)result;
   if ( result )
   {
@@ -56,7 +55,7 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints_scrap(__int64 a1, __int64 a2, 
       {
         break;
       }
-      RtlAcquireReadLock(v12, v25);
+      RtlAcquireReadLock(v12, v24);
       v13 = *(v10 - 2);
       if ( v13 )
       {
@@ -122,27 +121,27 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints_scrap(__int64 a1, __int64 a2, 
           *(_DWORD *)(a3 + 32LL * (unsigned int)*a5 + 28) = FlowTrafficClass;
           if ( QoSFlowHandle )
           {
-            InetInspectDereferenceQoSFlowHandle(QoSFlowHandle, v20);
+            InetInspectDereferenceQoSFlowHandle(QoSFlowHandle);
           }
         }
       }
-      RtlReleaseReadLock(v11, v25[0]);
+      RtlReleaseReadLock(v11, v24[0]);
       ++*a5;
       UdpDereferenceEndpoint(v11);
-      v10 = InetContinueEnumeratePortPool(PortPoolInCurrentCompartment, v27);
+      v10 = InetContinueEnumeratePortPool(PortPoolInCurrentCompartment, v26);
       if ( !v10 )
       {
         return v10 != 0LL ? 0x105 : 0;
       }
     }
     UdpDereferenceEndpoint((__int64)v12);
-    v23 = v27[4];
+    v22 = v26[4];
     memset(&LockHandle, 0, sizeof(LockHandle));
-    RtlAcquireWriteLock(v27[4], &LockHandle);
-    v24 = (__int64 *)v27[3];
-    *(_QWORD *)v27[3] = v27[0];
-    CheckAndFixEnumerationPlaceHolder(v24);
-    DereferenceAssignmentArray(v23);
+    RtlAcquireWriteLock(v26[4], &LockHandle);
+    v23 = (__int64 *)v26[3];
+    *(_QWORD *)v26[3] = v26[0];
+    CheckAndFixEnumerationPlaceHolder(v23);
+    DereferenceAssignmentArray(v22);
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     return v10 != 0LL ? 0x105 : 0;
   }

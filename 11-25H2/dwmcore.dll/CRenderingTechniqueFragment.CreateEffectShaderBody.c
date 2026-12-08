@@ -18,49 +18,45 @@ __int64 __fastcall CRenderingTechniqueFragment::CreateEffectShaderBody(
         __int64 *a3)
 {
   unsigned int v6; // r14d
-  __int64 v7; // rax
-  __int64 v8; // r8
-  _OWORD *v9; // rcx
-  _OWORD *(__fastcall *v10)(_OWORD *, _OWORD *, __int64); // rax
+  _OWORD *v7; // rcx
+  void (__fastcall *v8)(_QWORD, _QWORD, _QWORD); // rax
   __int16 ShaderLinkingArgument; // cx
-  __int128 v12; // xmm0
-  int v13; // eax
-  void *v14; // rax
-  void *v15; // rcx
-  __int64 v16; // rax
+  __int128 v10; // xmm0
+  int v11; // eax
+  void *v12; // rax
+  void *v13; // rcx
+  __int64 v14; // rax
   unsigned __int64 i; // rdi
-  __int16 v18; // ax
-  __int64 v19; // rcx
-  __int16 v21; // si
-  __int64 v22; // r8
+  __int16 v16; // ax
+  __int64 v17; // rcx
+  __int16 v19; // si
+  __int64 v20; // r8
   __int64 k; // rax
   _QWORD *j; // rax
-  __int64 v25; // [rsp+30h] [rbp-40h] BYREF
-  int v26; // [rsp+38h] [rbp-38h]
-  _OWORD v27[2]; // [rsp+40h] [rbp-30h] BYREF
-  __int64 v28; // [rsp+60h] [rbp-10h]
-  int v29; // [rsp+68h] [rbp-8h]
-  __int16 v30; // [rsp+6Ch] [rbp-4h]
-  char v31; // [rsp+6Eh] [rbp-2h]
+  __int64 v23; // [rsp+30h] [rbp-40h] BYREF
+  int v24; // [rsp+38h] [rbp-38h]
+  _OWORD v25[2]; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v26; // [rsp+60h] [rbp-10h]
+  int v27; // [rsp+68h] [rbp-8h]
+  __int16 v28; // [rsp+6Ch] [rbp-4h]
+  char v29; // [rsp+6Eh] [rbp-2h]
 
   v6 = 0;
-  v7 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)this + 64LL))(*(_QWORD *)this);
-  v8 = *((unsigned int *)this + 4);
-  v9 = (_OWORD *)v7;
-  v10 = *(_OWORD *(__fastcall **)(_OWORD *, _OWORD *, __int64))(*(_QWORD *)v7 + 24LL);
-  if ( v10 == CCustomKernelEffect::GetSubgraphShaderLinkingBody )
+  v7 = (_OWORD *)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)this + 64LL))(*(_QWORD *)this);
+  v8 = *(void (__fastcall **)(_QWORD, _QWORD, _QWORD))(*(_QWORD *)v7 + 24LL);
+  if ( (char *)v8 == (char *)CCustomKernelEffect::GetSubgraphShaderLinkingBody )
   {
-    CCustomKernelEffect::GetSubgraphShaderLinkingBody(v9, v27, v8);
+    CCustomKernelEffect::GetSubgraphShaderLinkingBody(v7, v25);
   }
   else
   {
-    v10(v9, v27, v8);
+    v8(v7, v25, *((unsigned int *)this + 4));
   }
-  ShaderLinkingArgument = v30;
-  v12 = v27[1];
-  *((_BYTE *)this + 102) = v31;
-  *((_QWORD *)this + 11) = v28;
-  *(_OWORD *)((char *)this + 72) = v12;
+  ShaderLinkingArgument = v28;
+  v10 = v25[1];
+  *((_BYTE *)this + 102) = v29;
+  *((_QWORD *)this + 11) = v26;
+  *(_OWORD *)((char *)this + 72) = v10;
   if ( (ShaderLinkingArgument & 0xFF00) == 0x100 )
   {
     ShaderLinkingArgument = CRenderingTechniqueFragment::MakeShaderLinkingArgument(
@@ -71,66 +67,66 @@ __int64 __fastcall CRenderingTechniqueFragment::CreateEffectShaderBody(
                               a3);
   }
   *((_WORD *)this + 50) = ShaderLinkingArgument;
-  v13 = v29;
-  if ( (v29 & 0xF) != 0 )
+  v11 = v27;
+  if ( (v27 & 0xF) != 0 )
   {
-    v13 = v29 - (v29 & 0xF) + 16;
+    v11 = v27 - (v27 & 0xF) + 16;
   }
-  *((_DWORD *)this + 24) = v13;
-  v14 = MIDL_user_allocate(saturated_mul(*(unsigned __int64 *)&v27[0], 2uLL));
-  v15 = (void *)*((_QWORD *)this + 13);
-  *((_QWORD *)this + 13) = v14;
-  if ( v15 )
+  *((_DWORD *)this + 24) = v11;
+  v12 = MIDL_user_allocate(saturated_mul(*(unsigned __int64 *)&v25[0], 2uLL));
+  v13 = (void *)*((_QWORD *)this + 13);
+  *((_QWORD *)this + 13) = v12;
+  if ( v13 )
   {
-    operator delete(v15);
+    operator delete(v13);
   }
   if ( *((_QWORD *)this + 13) )
   {
-    v16 = *(_QWORD *)&v27[0];
-    for ( i = 0LL; i < *(_QWORD *)&v27[0]; v16 = *(_QWORD *)&v27[0] )
+    v14 = *(_QWORD *)&v25[0];
+    for ( i = 0LL; i < *(_QWORD *)&v25[0]; v14 = *(_QWORD *)&v25[0] )
     {
-      v18 = *(_WORD *)(*((_QWORD *)&v27[0] + 1) + 2 * i);
-      v21 = v18 & 0xFF00;
-      if ( (((v18 & 0xFF00) - 256) & 0xFCFF) == 0 && v21 != 768 )
+      v16 = *(_WORD *)(*((_QWORD *)&v25[0] + 1) + 2 * i);
+      v19 = v16 & 0xFF00;
+      if ( (((v16 & 0xFF00) - 256) & 0xFCFF) == 0 && v19 != 768 )
       {
-        v22 = *(_QWORD *)(*((_QWORD *)this + 4) + 16LL * (unsigned __int8)v18 + 8);
-        if ( v22 )
+        v20 = *(_QWORD *)(*((_QWORD *)this + 4) + 16LL * (unsigned __int8)v16 + 8);
+        if ( v20 )
         {
-          for ( j = *a2; j != a2[1] && *j != v22; ++j )
+          for ( j = *a2; j != a2[1] && *j != v20; ++j )
           {
             ;
           }
-          v18 = (j - *a2) | 0x500;
+          v16 = (j - *a2) | 0x500;
         }
         else
         {
-          v25 = 0LL;
-          v26 = 0;
+          v23 = 0LL;
+          v24 = 0;
           CRenderingTechniqueFragment::GetSurfaceDescription(
             this,
-            (const struct CBrushRenderingGraph *)(unsigned __int8)v18,
-            (unsigned __int8)v18,
-            (struct CRenderingTechniqueFragment::SurfaceDescription *)&v25);
+            (const struct CBrushRenderingGraph *)(unsigned __int8)v16,
+            (unsigned __int8)v16,
+            (struct CRenderingTechniqueFragment::SurfaceDescription *)&v23);
           for ( k = *a3;
                 k != a3[1]
-             && (*(_DWORD *)k != (_DWORD)v25 || *(_BYTE *)(k + 4) != BYTE4(v25) || *(_WORD *)(k + 8) != (_WORD)v26);
+             && (*(_DWORD *)k != (_DWORD)v23 || *(_BYTE *)(k + 4) != BYTE4(v23) || *(_WORD *)(k + 8) != (_WORD)v24);
                 k += 12LL )
           {
             ;
           }
-          v18 = v21 | (-21845 * ((k - *a3) >> 2));
+          v16 = v19 | (-21845 * ((k - *a3) >> 2));
         }
       }
-      *(_WORD *)(*((_QWORD *)this + 13) + 2 * i++) = v18;
+      *(_WORD *)(*((_QWORD *)this + 13) + 2 * i++) = v16;
     }
-    v19 = *((_QWORD *)this + 13);
-    if ( v16 == -1 || !v19 && v16 )
+    v17 = *((_QWORD *)this + 13);
+    if ( v14 == -1 || !v17 && v14 )
     {
       ((void (*)(void))`gsl::details::get_terminate_handler'::`2'::handler)();
       __debugbreak();
     }
-    *((_QWORD *)this + 7) = v16;
-    *((_QWORD *)this + 8) = v19;
+    *((_QWORD *)this + 7) = v14;
+    *((_QWORD *)this + 8) = v17;
   }
   else
   {

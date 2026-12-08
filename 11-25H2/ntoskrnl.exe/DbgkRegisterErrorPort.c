@@ -103,7 +103,7 @@ __int64 __fastcall DbgkRegisterErrorPort(void *Src, size_t Size)
       ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)Process);
       v12 = (char *)PsGetServerSiloGlobals((__int64)ProcessServerSilo) + 936;
       --CurrentThread->KernelApcDisable;
-      v13 = KeAbPreAcquire((__int64)v12, 0LL, 0LL);
+      v13 = KeAbPreAcquire((__int64)v12, 0LL);
       v14 = v13;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
       {

@@ -74,7 +74,7 @@ __int64 __fastcall MiCfgMarkValidEntries(
   {
     return 3221225485LL;
   }
-  v13 = MiSelectCfgBitMap(a1, a2, 0LL, a4);
+  v13 = MiSelectCfgBitMap(a1, a2, 0LL);
   v15 = 0;
   v16 = a7 & 1;
   v17 = v13;

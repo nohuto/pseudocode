@@ -273,7 +273,7 @@ LABEL_47:
             || (*(_DWORD *)(v33 - 0x21FFFFFFFFE0LL) & 0x8000000) != 0
             && (v55 < 0xFFFFDE0000000000uLL
              || v55 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-             || MiIsDecayPfn(v33 / 48, (__int64)((unsigned __int128)(v33 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+             || MiIsDecayPfn(v33 / 48)
              || (v56 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v55) == 9)
             || (v56 & 0x7000000u) > 0x2000000 && (v56 & 0x7000000u) <= 0x5000000 )
           {
@@ -341,7 +341,7 @@ LABEL_47:
             v59 = _InterlockedExchange64((volatile __int64 *)v6, 0LL);
             if ( v6 >= 0xFFFFF6FB7DBED000uLL && v6 <= 0xFFFFF6FB7DBED7F8uLL )
             {
-              MiWritePteShadow(v6, 0LL);
+              MiWritePteShadow(v6);
             }
             if ( (v59 & 0x20) == 0 )
             {

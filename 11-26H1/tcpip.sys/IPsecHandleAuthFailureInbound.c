@@ -41,7 +41,7 @@ __int64 __fastcall IPsecHandleAuthFailureInbound(__int64 a1)
   v18 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   v19 = 0;
-  CurrentSecurityInfo = IPSecGetCurrentSecurityInfo(v2, v1, a1);
+  CurrentSecurityInfo = IPSecGetCurrentSecurityInfo(v2, v1);
   v5 = *(_DWORD *)(v3 + 340);
   v17[0] = *(_DWORD *)(v3 + 336);
   v17[1] = v5;

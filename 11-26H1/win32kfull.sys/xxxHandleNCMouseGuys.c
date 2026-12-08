@@ -20,34 +20,30 @@
  *     xxxSetSysMenu
  */
 
-void __fastcall xxxHandleNCMouseGuys(struct tagWND *a1, const struct tagWND *a2, __int64 a3, __int64 a4)
+void __fastcall xxxHandleNCMouseGuys(struct tagWND *a1, const struct tagWND *a2, int a3)
 {
-  __int64 v5; // r8
-  __int64 v6; // r9
-  unsigned int v7; // ebp
-  int v8; // esi
-  const struct tagWND *v9; // rdx
+  unsigned int v4; // ebp
+  int v5; // esi
+  const struct tagWND *v6; // rdx
   const struct tagWND *NonChildAncestor; // rbx
-  __int64 v11; // rdx
-  __int64 v12; // rdx
+  __int64 v8; // rdx
+  __int64 v9; // rdx
   _QWORD *SysMenuPtr; // rax
-  const struct tagWND *v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 v17; // rcx
+  const struct tagWND *v11; // rdx
+  __int64 v12; // rcx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-28h] BYREF
 
-  if ( (_DWORD)a3 == 2 )
+  if ( a3 == 2 )
   {
-    v9 = (const struct tagWND *)(unsigned int)((_DWORD)a2 - 161);
-    if ( (_DWORD)v9 )
+    v6 = (const struct tagWND *)(unsigned int)((_DWORD)a2 - 161);
+    if ( (_DWORD)v6 )
     {
-      if ( (_DWORD)v9 != 2 )
+      if ( (_DWORD)v6 != 2 )
       {
         return;
       }
       if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x21) != 0
-        || WindowArrangement::MoveWithArrangementAllowed(a1, v9, a3, a4) && IsArranged(a1) )
+        || WindowArrangement::MoveWithArrangementAllowed(a1, v6) && IsArranged(a1) )
       {
         goto LABEL_31;
       }
@@ -55,7 +51,7 @@ void __fastcall xxxHandleNCMouseGuys(struct tagWND *a1, const struct tagWND *a2,
       {
         return;
       }
-      v8 = 61488;
+      v5 = 61488;
     }
     else
     {
@@ -68,20 +64,20 @@ void __fastcall xxxHandleNCMouseGuys(struct tagWND *a1, const struct tagWND *a2,
         BugCheckParameter3,
         (__int64)NonChildAncestor);
       xxxActivateWindowWithOptions(NonChildAncestor, 0, 0, 0, 0);
-      v8 = 61456;
-      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v11);
+      v5 = 61456;
+      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v8);
     }
     goto LABEL_35;
   }
-  if ( (_DWORD)a3 == 3 || (_DWORD)a3 == 5 || (_DWORD)a3 == 6 || (_DWORD)a3 == 7 )
+  if ( a3 == 3 || a3 == 5 || a3 == 6 || a3 == 7 )
   {
     if ( (((_DWORD)a2 - 161) & 0xFFFFFFFD) != 0 )
     {
       return;
     }
-    if ( (_DWORD)a3 != 3 )
+    if ( a3 != 3 )
     {
-      if ( (_DWORD)a3 != 5 && (unsigned int)(a3 - 6) > 1 )
+      if ( a3 != 5 && (unsigned int)(a3 - 6) > 1 )
       {
         return;
       }
@@ -91,22 +87,22 @@ void __fastcall xxxHandleNCMouseGuys(struct tagWND *a1, const struct tagWND *a2,
     {
       goto LABEL_31;
     }
-    v8 = 61536;
+    v5 = 61536;
 LABEL_35:
     if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL) & 8) != 0 )
     {
       xxxSetSysMenu(a1, (__int64)a2);
-      SysMenuPtr = (_QWORD *)xxxGetSysMenuPtr(a1, v12);
-      if ( (GetMenuState(SysMenuPtr, (unsigned __int16)v8 & 0xFFF0) & 3) != 0 )
+      SysMenuPtr = (_QWORD *)xxxGetSysMenuPtr(a1, v9);
+      if ( (GetMenuState(SysMenuPtr, (unsigned __int16)v5 & 0xFFF0) & 3) != 0 )
       {
-        if ( v8 != 61456 )
+        if ( v5 != 61456 )
         {
           return;
         }
-        v17 = *((_QWORD *)a1 + 5);
-        if ( (*(_BYTE *)(v17 + 30) & 4) == 0
-          || (*(_BYTE *)(v17 + 31) & 1) == 0
-          || !WindowArrangement::DragOperationFromMaximizedAllowed(a1, v14, v15, v16)
+        v12 = *((_QWORD *)a1 + 5);
+        if ( (*(_BYTE *)(v12 + 30) & 4) == 0
+          || (*(_BYTE *)(v12 + 31) & 1) == 0
+          || !WindowArrangement::DragOperationFromMaximizedAllowed(a1, v11)
           && !ShellWindowManagement::WindowSubjectToBehavior((__int64)a1, 4LL, 0, 1) )
         {
           return;
@@ -117,19 +113,19 @@ LABEL_31:
     xxxSendTransformableMessageTimeout(a1, 0x112u, 0, 0, 0LL, 1, 1);
     return;
   }
-  if ( ((_DWORD)a3 == 12 || (_DWORD)a3 == 15)
+  if ( (a3 == 12 || a3 == 15)
     && (_DWORD)a2 == 163
-    && WindowArrangement::SizeWithSnapAllowed(a1, a2, a3, a4)
+    && WindowArrangement::SizeWithSnapAllowed(a1, a2)
     && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x21) == 0 )
   {
     if ( IsWindowVerticallyMaximized((struct tagRECT *)a1) )
     {
-      v7 = 19;
+      v4 = 19;
     }
     else
     {
-      v7 = 18;
+      v4 = 18;
     }
-    xxxArrangeWindow(a1, (const struct tagWND *)v7, v5, v6);
+    xxxArrangeWindow(a1, (const struct tagWND *)v4);
   }
 }

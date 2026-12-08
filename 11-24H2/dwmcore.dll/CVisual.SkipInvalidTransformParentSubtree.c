@@ -66,7 +66,7 @@ char __fastcall CVisual::SkipInvalidTransformParentSubtree(CVisual *this, CVisua
   if ( (char *)v13 == (char *)CVisualReferenceController::GetVisualNoRef )
   {
     v14 = (__int64 *)(v12 + 80);
-    if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v12 + 80), 0LL) )
+    if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v12 + 80)) )
     {
       v16 = 0LL;
       goto LABEL_14;

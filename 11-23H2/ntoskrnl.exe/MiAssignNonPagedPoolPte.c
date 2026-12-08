@@ -81,7 +81,7 @@ LABEL_6:
     v15 |= 0x8000000000000000uLL;
   }
   *v4 = v15;
-  MiWritePteShadow((__int64)v4, v15);
+  MiWritePteShadow((__int64)v4);
 LABEL_7:
   v16 = 48 * v11 - 0x220000000000LL;
   v18 = 0;

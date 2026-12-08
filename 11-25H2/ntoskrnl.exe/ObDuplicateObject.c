@@ -320,7 +320,7 @@ LABEL_65:
         {
           ObfReferenceObjectWithTag(v34, 'nHbO');
         }
-        v35 = ExCreateHandleEx(v57, v53, v46, v32, (__int64)&v52);
+        v35 = ExCreateHandleEx(v57, v53, v46, v32, &v52);
         if ( v35 )
         {
           if ( v27 )

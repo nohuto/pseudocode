@@ -823,7 +823,7 @@ LABEL_33:
       memset(v141, 0, sizeof(v141));
       *(_DWORD *)&v141[12] = 0;
       *(_DWORD *)&v141[20] = *(_DWORD *)(*(_QWORD *)(v65 + 40) + 416LL);
-      *(_DWORD *)&v141[24] = DXGPROCESS::GetDefaultQos(*(_QWORD *)(*v5 + 40LL), v45, v47);
+      *(_DWORD *)&v141[24] = DXGPROCESS::GetDefaultQos(*(_QWORD *)(*v5 + 40LL));
       *(_DWORD *)&v141[4] = *((_DWORD *)this + 95);
       *(_DWORD *)&v141[8] = *((_DWORD *)this + 97);
       v72 = *(_DWORD *)v141 & 0xFFFFEFFD | (2 * (*((_DWORD *)this + 98) & 1 | ((*((_DWORD *)this + 98) & 0x20) << 6)));

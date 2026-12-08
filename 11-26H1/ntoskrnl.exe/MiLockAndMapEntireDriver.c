@@ -24,7 +24,7 @@ __int64 __fastcall MiLockAndMapEntireDriver(__int64 a1, __int64 *a2, struct _MDL
   unsigned int v13; // edx
   unsigned int v14; // ecx
   __int64 v15; // rcx
-  unsigned __int64 v16; // rbp
+  __int64 v16; // rbp
   int v18; // [rsp+78h] [rbp+20h] BYREF
 
   v18 = 0;
@@ -82,7 +82,7 @@ LABEL_25:
       {
         v7 = MiFillSystemPtes((_QWORD *)v16, v9, (__int64)v12, 4u, 2, &v18);
         v11->MdlFlags |= 1u;
-        v11->MappedSystemVa = (PVOID)((__int64)(v16 << 25) >> 16);
+        v11->MappedSystemVa = (PVOID)(v16 << 25 >> 16);
         *a3 = v11;
         return (unsigned int)v7;
       }

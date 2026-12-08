@@ -67,9 +67,7 @@ __int64 __fastcall bond::DeserializeMapElements<bond::BuiltInProtocols,std::map<
       bond::OutOfBoundStringSizeException(v11);
     }
     bond::detail::ReadStringData<bond::InputBuffer,std::wstring>((bond::InputBuffer *)v8, (__int64)v20, v15);
-    v12 = bond::mapped_at<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>>(
-            a1,
-            (__int64)v20);
+    v12 = bond::mapped_at<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>>(a1);
     *(_BYTE *)(a3 + 8) = 0;
     v18 = *(bond::InputBuffer **)a3;
     v13 = v18;

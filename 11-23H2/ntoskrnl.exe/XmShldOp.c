@@ -12,12 +12,10 @@ _WORD *__fastcall XmShldOp(__int64 a1)
   unsigned int v2; // edi
   unsigned int v3; // ebx
   unsigned int v4; // r10d
-  unsigned int v5; // ebx
-  unsigned int v6; // r11d
-  unsigned int v7; // eax
-  unsigned int v8; // edx
-  unsigned int v9; // edx
-  unsigned __int8 v10; // al
+  unsigned int v5; // r11d
+  unsigned int v6; // edx
+  unsigned int v7; // edx
+  unsigned __int8 v8; // al
 
   v1 = *(_BYTE *)(a1 + 144);
   v2 = 0;
@@ -31,11 +29,9 @@ _WORD *__fastcall XmShldOp(__int64 a1)
       {
         *(_DWORD *)(a1 + 16) ^= (*(_DWORD *)(a1 + 16) ^ ((v4 ^ (v4 >> 1)) >> 19)) & 0x800;
       }
-      v5 = v3 >> (32 - v1);
-      v6 = v4 >> (32 - v1);
-      v7 = v4 << v1;
-      v4 = (v4 << v1) | v5;
-      v8 = (v7 | v5) >> 31;
+      v5 = v4 >> (32 - v1);
+      v4 = (v4 << v1) | (v3 >> (32 - v1));
+      v6 = v4 >> 31;
     }
     else
     {
@@ -43,23 +39,23 @@ _WORD *__fastcall XmShldOp(__int64 a1)
       {
         *(_DWORD *)(a1 + 16) ^= (*(_DWORD *)(a1 + 16) ^ ((v4 ^ (v4 >> 1)) >> 3)) & 0x800;
       }
-      v9 = (unsigned __int16)v3;
-      v10 = v1 - 16;
+      v7 = (unsigned __int16)v3;
+      v8 = v1 - 16;
       if ( v1 <= 0x10u )
       {
-        v9 = v4;
-        v10 = v1;
+        v7 = v4;
+        v8 = v1;
       }
-      v6 = v9 >> (16 - v10);
+      v5 = v7 >> (16 - v8);
       if ( v1 <= 0x10u )
       {
         v2 = v3;
       }
-      v4 = (unsigned __int16)(((_WORD)v9 << v10) | (v2 >> (16 - v10)));
-      v8 = v4 >> 15;
+      v4 = (unsigned __int16)(((_WORD)v7 << v8) | (v2 >> (16 - v8)));
+      v6 = v4 >> 15;
     }
-    *(_DWORD *)(a1 + 16) = v6 & 1 | *(_DWORD *)(a1 + 16) & 0xFFFFFF3A | (v4 == 0 ? 0x40 : 0) | (4
-                                                                                              * ((32 * v8) | (((*((_BYTE *)XmBitCount + (v4 & 0xF)) + *((_BYTE *)XmBitCount + ((unsigned __int8)v4 >> 4))) & 1) == 0)));
+    *(_DWORD *)(a1 + 16) = v5 & 1 | *(_DWORD *)(a1 + 16) & 0xFFFFFF3A | (v4 == 0 ? 0x40 : 0) | (4
+                                                                                              * ((32 * v6) | (((*((_BYTE *)XmBitCount + (v4 & 0xF)) + *((_BYTE *)XmBitCount + ((unsigned __int8)v4 >> 4))) & 1) == 0)));
   }
   return XmStoreResult(a1, v4);
 }

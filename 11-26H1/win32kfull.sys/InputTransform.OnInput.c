@@ -23,49 +23,43 @@ __int64 __fastcall InputTransform::OnInput(InputTransform *this, struct tagWND *
   __int64 v4; // rax
   __int64 v5; // rcx
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  unsigned __int64 *v9; // r9
-  __int64 v10; // rdi
-  __int64 v11; // r8
-  __int64 v12; // r9
-  struct tagHID_PAGEONLY_REQUEST ***v13; // r14
-  struct tagHID_PAGEONLY_REQUEST ****v14; // rsi
-  char v15; // r9
-  struct tagTHREADINFO *v17; // rbx
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  unsigned __int64 v22; // rdx
+  unsigned __int64 *v7; // r9
+  __int64 v8; // rdi
+  struct tagHID_PAGEONLY_REQUEST ***v9; // r14
+  struct tagHID_PAGEONLY_REQUEST ****v10; // rsi
+  char v11; // r9
+  struct tagTHREADINFO *v13; // rbx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  unsigned __int64 v16; // rdx
   struct tagHID_PAGEONLY_REQUEST ***i; // rcx
-  struct tagHID_PAGEONLY_REQUEST ***v24; // r13
-  WPP_TRACE_CONTROL_BLOCK *v25; // rcx
-  bool v26; // al
+  struct tagHID_PAGEONLY_REQUEST ***v18; // r13
+  WPP_TRACE_CONTROL_BLOCK *v19; // rcx
+  bool v20; // al
   __int64 UserSessionState; // rax
-  __int64 v28; // rax
-  __int64 *v29; // rcx
-  __int64 v30; // rdx
-  char v31; // bl
-  char v32; // si
-  __int64 v33; // rax
-  struct tagINPUT_TRANSFORM *v34; // [rsp+20h] [rbp-F8h]
-  __int64 v35; // [rsp+28h] [rbp-F0h]
-  __int64 v36; // [rsp+30h] [rbp-E8h]
-  __int64 v37; // [rsp+38h] [rbp-E0h]
-  __int128 v38; // [rsp+50h] [rbp-C8h]
-  __int128 v39; // [rsp+60h] [rbp-B8h]
-  __int128 v40; // [rsp+70h] [rbp-A8h]
-  __int128 v41; // [rsp+80h] [rbp-98h]
-  _OWORD v42[8]; // [rsp+90h] [rbp-88h] BYREF
-  struct tagWND *v44; // [rsp+128h] [rbp+10h] BYREF
-  __int64 v45; // [rsp+130h] [rbp+18h] BYREF
-  char v46; // [rsp+138h] [rbp+20h]
+  __int64 v22; // rax
+  __int64 *v23; // rcx
+  __int64 v24; // rdx
+  char v25; // bl
+  char v26; // si
+  __int64 v27; // rax
+  struct tagINPUT_TRANSFORM *v28; // [rsp+20h] [rbp-F8h]
+  __int64 v29; // [rsp+28h] [rbp-F0h]
+  __int64 v30; // [rsp+30h] [rbp-E8h]
+  __int64 v31; // [rsp+38h] [rbp-E0h]
+  __int128 v32; // [rsp+50h] [rbp-C8h]
+  __int128 v33; // [rsp+60h] [rbp-B8h]
+  __int128 v34; // [rsp+70h] [rbp-A8h]
+  __int128 v35; // [rsp+80h] [rbp-98h]
+  _OWORD v36[8]; // [rsp+90h] [rbp-88h] BYREF
+  struct tagWND *v38; // [rsp+128h] [rbp+10h] BYREF
+  __int64 v39; // [rsp+130h] [rbp+18h] BYREF
+  char v40; // [rsp+138h] [rbp+20h]
 
-  v44 = a2;
+  v38 = a2;
   v3 = this;
   if ( (unsigned __int8)IsInputThread()
-    || (v17 = PtiCurrent(), v17 == *(struct tagTHREADINFO **)(W32GetUserSessionState(v19, v18, v20, v21) + 20000)) )
+    || (v13 = PtiCurrent(), v13 == *(struct tagTHREADINFO **)(W32GetUserSessionState(v15, v14) + 20000)) )
   {
     v4 = *((_QWORD *)v3 + 34);
     if ( v4 )
@@ -73,89 +67,88 @@ __int64 __fastcall InputTransform::OnInput(InputTransform *this, struct tagWND *
       v5 = *(_QWORD *)(v4 + 96);
       if ( v5 )
       {
-        v45 = 0LL;
-        if ( (int)CompositionInputObject::LockForRead(v5, (__int64)&v45) >= 0 )
+        v39 = 0LL;
+        if ( (int)CompositionInputObject::LockForRead(v5, (__int64)&v39) >= 0 )
         {
-          v38 = *(_OWORD *)(v45 + 88);
-          v39 = *(_OWORD *)(v45 + 104);
-          v40 = *(_OWORD *)(v45 + 120);
-          v41 = *(_OWORD *)(v45 + 136);
-          CInputSink::UnlockAndRelease(v45);
-          v42[0] = v38;
-          v42[1] = v39;
-          v42[2] = v40;
-          v42[3] = v41;
-          MagpRemoveTransformOutputMagFac((float *)v42, v6, v7, v8);
-          InputTransform::StoreTransform(v3, (struct tagWND *)v42, (const struct tagINPUT_TRANSFORM *)&v44, v9);
+          v32 = *(_OWORD *)(v39 + 88);
+          v33 = *(_OWORD *)(v39 + 104);
+          v34 = *(_OWORD *)(v39 + 120);
+          v35 = *(_OWORD *)(v39 + 136);
+          CInputSink::UnlockAndRelease(v39);
+          v36[0] = v32;
+          v36[1] = v33;
+          v36[2] = v34;
+          v36[3] = v35;
+          MagpRemoveTransformOutputMagFac((float *)v36, v6);
+          InputTransform::StoreTransform(v3, (struct tagWND *)v36, (const struct tagINPUT_TRANSFORM *)&v38, v7);
         }
       }
     }
   }
-  v10 = *((_QWORD *)v3 + 34);
-  if ( v10 )
+  v8 = *((_QWORD *)v3 + 34);
+  if ( v8 )
   {
     KeEnterCriticalRegion();
-    ExAcquirePushLockExclusiveEx((PULONG_PTR)v10, 0);
-    v13 = (struct tagHID_PAGEONLY_REQUEST ***)(v10 + 8);
-    v14 = *(struct tagHID_PAGEONLY_REQUEST *****)(v10 + 8);
-    if ( v14 != (struct tagHID_PAGEONLY_REQUEST ****)(v10 + 8)
-      && v14 != *(struct tagHID_PAGEONLY_REQUEST *****)(v10 + 16) )
+    ExAcquirePushLockExclusiveEx((PULONG_PTR)v8, 0);
+    v9 = (struct tagHID_PAGEONLY_REQUEST ***)(v8 + 8);
+    v10 = *(struct tagHID_PAGEONLY_REQUEST *****)(v8 + 8);
+    if ( v10 != (struct tagHID_PAGEONLY_REQUEST ****)(v8 + 8) && v10 != *(struct tagHID_PAGEONLY_REQUEST *****)(v8 + 16) )
     {
-      v22 = gqpcAgeLimit;
+      v16 = gqpcAgeLimit;
       if ( gqpcAgeLimit )
       {
-        for ( i = *v14; i != v13 && a2 - (struct tagWND *)v14[2] <= gqpcAgeLimit; i = (struct tagHID_PAGEONLY_REQUEST ***)*i )
+        for ( i = *v10; i != v9 && a2 - (struct tagWND *)v10[2] <= gqpcAgeLimit; i = (struct tagHID_PAGEONLY_REQUEST ***)*i )
         {
-          v14 = (struct tagHID_PAGEONLY_REQUEST ****)i;
+          v10 = (struct tagHID_PAGEONLY_REQUEST ****)i;
         }
-        v24 = *v14;
-        if ( *v14 != v13 )
+        v18 = *v10;
+        if ( *v10 != v9 )
         {
           do
           {
-            v25 = WPP_GLOBAL_Control;
-            v26 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            v19 = WPP_GLOBAL_Control;
+            v20 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                && (WPP_GLOBAL_Control->Flags[0] & 0x80000) != 0
                && WPP_GLOBAL_Control->Level >= 4u;
-            LOBYTE(v45) = v26;
-            v46 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-            if ( v26 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+            LOBYTE(v39) = v20;
+            v40 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+            if ( v20 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
             {
-              LOBYTE(v25) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-              UserSessionState = W32GetUserSessionState(v25, v22, v11, v12);
+              LOBYTE(v19) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+              UserSessionState = W32GetUserSessionState(v19, v16);
               WPP_RECORDER_AND_TRACE_SF_i(
                 WPP_GLOBAL_Control->Logger,
-                v45,
-                v46,
+                v39,
+                v40,
                 *(void **)(UserSessionState + 70528),
-                (__int64)v34,
-                v35,
-                v36,
-                v37);
+                (__int64)v28,
+                v29,
+                v30,
+                v31);
             }
-            EtwTraceTransformAgeDecay(v10, (__int64)v24[2]);
-            FreeHidPageOnlyRequest(v24);
-            *(_DWORD *)(v10 + 88) |= 2u;
-            v24 = *v14;
+            EtwTraceTransformAgeDecay(v8, (__int64)v18[2]);
+            FreeHidPageOnlyRequest(v18);
+            *(_DWORD *)(v8 + 88) |= 2u;
+            v18 = *v10;
           }
-          while ( *v14 != v13 );
+          while ( *v10 != v9 );
           v3 = this;
         }
       }
       else
       {
-        v31 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        v25 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
            && (WPP_GLOBAL_Control->Flags[0] & 0x80000) != 0
            && WPP_GLOBAL_Control->Level >= 4u;
-        v32 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-        if ( v31 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v33 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, v11, v12);
+          v27 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
-            v31,
-            v32,
-            *(void **)(v33 + 70528),
+            v25,
+            v26,
+            *(void **)(v27 + 70528),
             4u,
             0x14u,
             0xBu,
@@ -163,43 +156,43 @@ __int64 __fastcall InputTransform::OnInput(InputTransform *this, struct tagWND *
         }
       }
     }
-    if ( (*(_DWORD *)(v10 + 88) & 1) == 0 )
+    if ( (*(_DWORD *)(v8 + 88) & 1) == 0 )
     {
       goto LABEL_10;
     }
-    v28 = Win32AllocPoolZInit(88LL, 2020176725LL);
-    if ( v28 )
+    v22 = Win32AllocPoolZInit(88LL, 2020176725LL);
+    if ( v22 )
     {
-      *(_QWORD *)(v28 + 16) = a2;
-      v29 = (__int64 *)(v10 + 8);
-      *(_OWORD *)(v28 + 24) = *(_OWORD *)(v10 + 24);
-      *(_OWORD *)(v28 + 40) = *(_OWORD *)(v10 + 40);
-      *(_OWORD *)(v28 + 56) = *(_OWORD *)(v10 + 56);
-      *(_OWORD *)(v28 + 72) = *(_OWORD *)(v10 + 72);
-      v30 = *(_QWORD *)(v10 + 8);
-      if ( *(_QWORD *)(v30 + 8) != v10 + 8 )
+      *(_QWORD *)(v22 + 16) = a2;
+      v23 = (__int64 *)(v8 + 8);
+      *(_OWORD *)(v22 + 24) = *(_OWORD *)(v8 + 24);
+      *(_OWORD *)(v22 + 40) = *(_OWORD *)(v8 + 40);
+      *(_OWORD *)(v22 + 56) = *(_OWORD *)(v8 + 56);
+      *(_OWORD *)(v22 + 72) = *(_OWORD *)(v8 + 72);
+      v24 = *(_QWORD *)(v8 + 8);
+      if ( *(_QWORD *)(v24 + 8) != v8 + 8 )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)v28 = v30;
-      *(_QWORD *)(v28 + 8) = v29;
-      *(_QWORD *)(v30 + 8) = v28;
-      *v29 = v28;
-      *(_DWORD *)(v10 + 88) &= ~1u;
+      *(_QWORD *)v22 = v24;
+      *(_QWORD *)(v22 + 8) = v23;
+      *(_QWORD *)(v24 + 8) = v22;
+      *v23 = v22;
+      *(_DWORD *)(v8 + 88) &= ~1u;
 LABEL_10:
       EtwTraceOnInputXformUpdate(*(_QWORD *)v3, (__int64)a2, 1LL);
       InputTraceLogging::InputSink::OnInput(
         (__int64)a2,
         *(HWND *)v3,
-        *(const struct CompositionInputObject **)(v10 + 96),
-        v15,
-        (const struct tagINPUT_TRANSFORM *)(v10 + 24));
-      ExReleasePushLockExclusiveEx((PULONG_PTR)v10, 0);
+        *(const struct CompositionInputObject **)(v8 + 96),
+        v11,
+        (const struct tagINPUT_TRANSFORM *)(v8 + 24));
+      ExReleasePushLockExclusiveEx((PULONG_PTR)v8, 0);
       KeLeaveCriticalRegion();
       return 1LL;
     }
     EtwTraceOnInputXformUpdate(*(_QWORD *)v3, (__int64)a2, 0LL);
-    W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)v10, 0);
+    W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)v8, 0);
   }
   else
   {

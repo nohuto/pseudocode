@@ -15,16 +15,14 @@ char __fastcall Menus::SetWindowSysMenu(__int64 a1, __int64 a2)
   char v5; // r14
   char v6; // di
   __int64 UserSessionState; // rax
-  int v8; // edx
+  __int64 v8; // rdx
   __int64 v9; // rdi
-  __int64 v10; // r8
-  char v11; // di
-  void *v12; // r9
-  __int64 v13; // rax
-  int v14; // edx
-  __int64 v15; // r8
-  char v16; // di
-  void *v17; // r9
+  char v10; // di
+  void *v11; // r9
+  __int64 v12; // rax
+  __int64 v13; // rdx
+  char v14; // di
+  void *v15; // r9
   __int64 SubMenu; // rax
 
   v4 = 1;
@@ -41,7 +39,7 @@ char __fastcall Menus::SetWindowSysMenu(__int64 a1, __int64 a2)
   }
   if ( v5 || v6 )
   {
-    UserSessionState = W32GetUserSessionState(a1, a2, WPP_GLOBAL_Control);
+    UserSessionState = W32GetUserSessionState(a1, a2);
     WPP_RECORDER_AND_TRACE_SF_qq(
       WPP_GLOBAL_Control->Logger,
       v5,
@@ -63,15 +61,15 @@ char __fastcall Menus::SetWindowSysMenu(__int64 a1, __int64 a2)
     {
       v4 = 0;
     }
-    v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v12 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v8, v10) + 70528);
+      v11 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v8) + 70528);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
         v4,
+        v10,
         v11,
-        v12,
         3u,
         0xEu,
         0x17u,
@@ -82,8 +80,8 @@ char __fastcall Menus::SetWindowSysMenu(__int64 a1, __int64 a2)
   }
   if ( a1 )
   {
-    v13 = HMValidateHandleWithDescriptor(a1, 0x18u, 0x20007u);
-    if ( !v13 )
+    v12 = HMValidateHandleWithDescriptor(a1, 0x18u, 0x20007u);
+    if ( !v12 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 0x2000) == 0
@@ -91,15 +89,15 @@ char __fastcall Menus::SetWindowSysMenu(__int64 a1, __int64 a2)
       {
         v4 = 0;
       }
-      v16 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      v14 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v17 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v14, v15) + 70528);
+        v15 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v13) + 70528);
         WPP_RECORDER_AND_TRACE_SF_q(
           WPP_GLOBAL_Control->Logger,
           v4,
-          v16,
-          v17,
+          v14,
+          v15,
           3u,
           0xEu,
           0x18u,
@@ -108,9 +106,9 @@ char __fastcall Menus::SetWindowSysMenu(__int64 a1, __int64 a2)
       }
       return 0;
     }
-    *(_QWORD *)(v13 + 72) = v9;
-    *(_QWORD *)(*(_QWORD *)(v13 + 40) + 88LL) = a2;
-    SubMenu = Menus::GetSubMenu(v13);
+    *(_QWORD *)(v12 + 72) = v9;
+    *(_QWORD *)(*(_QWORD *)(v12 + 40) + 88LL) = a2;
+    SubMenu = Menus::GetSubMenu(v12);
     if ( SubMenu )
     {
       *(_DWORD *)(*(_QWORD *)(SubMenu + 40) + 40LL) |= 0x100u;

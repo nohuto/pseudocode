@@ -438,7 +438,7 @@ LABEL_124:
             goto LABEL_55;
           }
 LABEL_125:
-          restarted = PiConfigureDevice(v4, v21, v18);
+          restarted = PiConfigureDevice(v4);
           goto LABEL_54;
         }
         v22 = -1073741823;

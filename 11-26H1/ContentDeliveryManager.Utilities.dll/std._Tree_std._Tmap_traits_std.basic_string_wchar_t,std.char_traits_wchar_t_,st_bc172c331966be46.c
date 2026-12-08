@@ -19,7 +19,6 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cr
         void **a4,
         __int64 a5)
 {
-  __int64 v6; // rbx
   _QWORD *v9; // rcx
   const void **v11; // rdi
   __int64 v12; // rax
@@ -36,48 +35,44 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cr
   __int64 i; // rax
   __int64 v24; // rax
   __int64 v25; // rcx
-  __int64 v26; // r8
-  const void **v27; // rdi
-  __int64 v28; // rax
-  __int64 v29; // rcx
-  void **v30; // rdi
-  __int64 v31; // rcx
+  const void **v26; // rdi
+  __int64 v27; // rax
+  __int64 v28; // rcx
+  void **v29; // rdi
+  __int64 v30; // rcx
   void **j; // rax
-  const void **v33; // r12
-  __int64 v34; // rax
-  __int64 v35; // rcx
-  int v36; // [rsp+20h] [rbp-88h]
-  char v37[16]; // [rsp+30h] [rbp-78h] BYREF
-  _BYTE v38[32]; // [rsp+40h] [rbp-68h] BYREF
-  _BYTE v39[32]; // [rsp+60h] [rbp-48h] BYREF
+  const void **v32; // r12
+  __int64 v33; // rax
+  __int64 v34; // rcx
+  int v35; // [rsp+20h] [rbp-88h]
+  char v36[16]; // [rsp+30h] [rbp-78h] BYREF
+  _BYTE v37[32]; // [rsp+40h] [rbp-68h] BYREF
+  _BYTE v38[32]; // [rsp+60h] [rbp-48h] BYREF
 
-  v6 = a3;
   v9 = (_QWORD *)*a1;
   if ( !a1[1] )
   {
-    LOBYTE(a3) = 1;
     std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
       a1,
       a2,
-      a3,
+      1,
       v9,
-      v36,
+      v35,
       a5);
     return a2;
   }
   if ( a3 == *v9 )
   {
-    v11 = (const void **)std::wstring::wstring((__int64)v38, (void **)(a3 + 32));
-    v12 = std::wstring::wstring((__int64)v39, a4);
+    v11 = (const void **)std::wstring::wstring((__int64)v37, (void **)(a3 + 32));
+    v12 = std::wstring::wstring((__int64)v38, a4);
     if ( CreativeFramework::CommonHelper::Details::less::operator()(v13, v12, v11) )
     {
-      LOBYTE(v14) = 1;
       std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
         a1,
         a2,
-        v14,
-        (_QWORD *)v6,
-        v36,
+        1,
+        (_QWORD *)a3,
+        v35,
         a5);
       return a2;
     }
@@ -85,36 +80,36 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cr
   }
   if ( (_QWORD *)a3 == v9 )
   {
-    v15 = (const void **)std::wstring::wstring((__int64)v39, a4);
-    v16 = std::wstring::wstring((__int64)v38, (void **)(*(_QWORD *)(*a1 + 16) + 32LL));
+    v15 = (const void **)std::wstring::wstring((__int64)v38, a4);
+    v16 = std::wstring::wstring((__int64)v37, (void **)(*(_QWORD *)(*a1 + 16) + 32LL));
     if ( CreativeFramework::CommonHelper::Details::less::operator()(v17, v16, v15) )
     {
       std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
         a1,
         a2,
-        0LL,
+        0,
         *(_QWORD **)(*a1 + 16),
-        v36,
+        v35,
         a5);
       return a2;
     }
     goto LABEL_40;
   }
-  v18 = (const void **)std::wstring::wstring((__int64)v39, (void **)(a3 + 32));
-  v19 = std::wstring::wstring((__int64)v38, a4);
+  v18 = (const void **)std::wstring::wstring((__int64)v38, (void **)(a3 + 32));
+  v19 = std::wstring::wstring((__int64)v37, a4);
   if ( !CreativeFramework::CommonHelper::Details::less::operator()(v20, v19, v18) )
   {
     goto LABEL_25;
   }
-  v21 = (const void **)std::wstring::wstring((__int64)v39, a4);
-  v22 = v6;
-  if ( *(_BYTE *)(v6 + 25) )
+  v21 = (const void **)std::wstring::wstring((__int64)v38, a4);
+  v22 = a3;
+  if ( *(_BYTE *)(a3 + 25) )
   {
-    v22 = *(_QWORD *)(v6 + 16);
+    v22 = *(_QWORD *)(a3 + 16);
   }
-  else if ( *(_BYTE *)(*(_QWORD *)v6 + 25LL) )
+  else if ( *(_BYTE *)(*(_QWORD *)a3 + 25LL) )
   {
-    for ( i = *(_QWORD *)(v6 + 8); !*(_BYTE *)(i + 25) && v22 == *(_QWORD *)i; i = *(_QWORD *)(i + 8) )
+    for ( i = *(_QWORD *)(a3 + 8); !*(_BYTE *)(i + 25) && v22 == *(_QWORD *)i; i = *(_QWORD *)(i + 8) )
     {
       v22 = i;
     }
@@ -125,9 +120,9 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cr
   }
   else
   {
-    v22 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Max(*(_QWORD *)v6);
+    v22 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Max(*(_QWORD *)a3);
   }
-  v24 = std::wstring::wstring((__int64)v38, (void **)(v22 + 32));
+  v24 = std::wstring::wstring((__int64)v37, (void **)(v22 + 32));
   if ( CreativeFramework::CommonHelper::Details::less::operator()(v25, v24, v21) )
   {
     if ( *(_BYTE *)(*(_QWORD *)(v22 + 16) + 25LL) )
@@ -135,20 +130,19 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cr
       std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
         a1,
         a2,
-        0LL,
+        0,
         (_QWORD *)v22,
-        v36,
+        v35,
         a5);
     }
     else
     {
-      LOBYTE(v26) = 1;
       std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
         a1,
         a2,
-        v26,
-        (_QWORD *)v6,
-        v36,
+        1,
+        (_QWORD *)a3,
+        v35,
         a5);
     }
     return a2;
@@ -156,64 +150,63 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cr
   else
   {
 LABEL_25:
-    v27 = (const void **)std::wstring::wstring((__int64)v39, a4);
-    v28 = std::wstring::wstring((__int64)v38, (void **)(v6 + 32));
-    if ( !CreativeFramework::CommonHelper::Details::less::operator()(v29, v28, v27) )
+    v26 = (const void **)std::wstring::wstring((__int64)v38, a4);
+    v27 = std::wstring::wstring((__int64)v37, (void **)(a3 + 32));
+    if ( !CreativeFramework::CommonHelper::Details::less::operator()(v28, v27, v26) )
     {
       goto LABEL_40;
     }
-    v30 = (void **)v6;
-    if ( !*(_BYTE *)(v6 + 25) )
+    v29 = (void **)a3;
+    if ( !*(_BYTE *)(a3 + 25) )
     {
-      v31 = *(_QWORD *)(v6 + 16);
-      if ( *(_BYTE *)(v31 + 25) )
+      v30 = *(_QWORD *)(a3 + 16);
+      if ( *(_BYTE *)(v30 + 25) )
       {
-        for ( j = *(void ***)(v6 + 8); !*((_BYTE *)j + 25) && v30 == j[2]; j = (void **)j[1] )
+        for ( j = *(void ***)(a3 + 8); !*((_BYTE *)j + 25) && v29 == j[2]; j = (void **)j[1] )
         {
-          v30 = j;
+          v29 = j;
         }
       }
       else
       {
-        j = (void **)std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min((_QWORD *)v31);
+        j = (void **)std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min((_QWORD *)v30);
       }
-      v30 = j;
+      v29 = j;
     }
-    if ( v30 != (void **)*a1 )
+    if ( v29 != (void **)*a1 )
     {
-      v33 = (const void **)std::wstring::wstring((__int64)v39, v30 + 4);
-      v34 = std::wstring::wstring((__int64)v38, a4);
-      if ( !CreativeFramework::CommonHelper::Details::less::operator()(v35, v34, v33) )
+      v32 = (const void **)std::wstring::wstring((__int64)v38, v29 + 4);
+      v33 = std::wstring::wstring((__int64)v37, a4);
+      if ( !CreativeFramework::CommonHelper::Details::less::operator()(v34, v33, v32) )
       {
 LABEL_40:
         *a2 = *(_QWORD *)std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_nohint<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
                            a1,
-                           (__int64)v37,
+                           (__int64)v36,
                            v14,
                            a4,
                            a5);
         return a2;
       }
     }
-    if ( *(_BYTE *)(*(_QWORD *)(v6 + 16) + 25LL) )
+    if ( *(_BYTE *)(*(_QWORD *)(a3 + 16) + 25LL) )
     {
       std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
         a1,
         a2,
-        0LL,
-        (_QWORD *)v6,
-        v36,
+        0,
+        (_QWORD *)a3,
+        v35,
         a5);
     }
     else
     {
-      LOBYTE(v14) = 1;
       std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
         a1,
         a2,
-        v14,
-        v30,
-        v36,
+        1,
+        v29,
+        v35,
         a5);
     }
     return a2;

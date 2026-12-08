@@ -206,9 +206,7 @@ LABEL_68:
           || v8 < (unsigned __int64)(unsigned int)(4 * Sbz1 + 16) + 20
           || !RtlpValidRelativeAttribute(
                 (unsigned int *)((char *)&v4[1] + (unsigned int)(4 * Sbz1 + 8)),
-                v8 - (4 * Sbz1 + 8) - 8,
-                (__int64)&v4[1],
-                (unsigned int)(4 * Sbz1 + 8)) )
+                v8 - (4 * Sbz1 + 8) - 8) )
         {
           return 0;
         }

@@ -6,32 +6,32 @@
  *     LdrpHandleInvalidUserCallTarget
  */
 
-void __fastcall LdrpDispatchUserCallTarget(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall LdrpDispatchUserCallTarget()
 {
-  unsigned __int64 v3; // rax
-  __int64 v4; // r11
-  unsigned __int64 v5; // r10
+  unsigned __int64 v0; // rax
+  __int64 v1; // r11
+  unsigned __int64 v2; // r10
 
-  v4 = *(_QWORD *)(qword_1801EF508 + 8 * (v3 >> 9));
-  v5 = v3 >> 3;
-  if ( (v3 & 0xF) != 0 )
+  v1 = *(_QWORD *)(qword_1801EF508 + 8 * (v0 >> 9));
+  v2 = v0 >> 3;
+  if ( (v0 & 0xF) != 0 )
   {
-    v5 &= ~1uLL;
-    if ( !_bittest64(&v4, v5) )
+    v2 &= ~1uLL;
+    if ( !_bittest64(&v1, v2) )
     {
       goto LABEL_6;
     }
   }
-  else if ( _bittest64(&v4, v5) )
+  else if ( _bittest64(&v1, v2) )
   {
 LABEL_3:
-    ((void (*)(void))v3)();
+    ((void (*)(void))v0)();
     return;
   }
-  if ( _bittest64(&v4, v5 | 1) )
+  if ( _bittest64(&v1, v2 | 1) )
   {
     goto LABEL_3;
   }
 LABEL_6:
-  LdrpHandleInvalidUserCallTarget(a1, a2, a3);
+  LdrpHandleInvalidUserCallTarget();
 }

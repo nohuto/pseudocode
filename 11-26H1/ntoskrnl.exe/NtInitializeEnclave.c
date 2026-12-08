@@ -65,7 +65,7 @@ NTSTATUS NtInitializeEnclave(
   }
   if ( (unsigned int)v5 <= 0x1000 )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(ProcessHandle);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(256LL, v5, 1145400653LL, CurrentProcessorColor | 0x80000000);
     v10 = PoolMm;
     v20 = PoolMm;
@@ -93,7 +93,7 @@ LABEL_12:
     {
       v11 = ObpReferenceObjectByHandleWithTag(
               (ULONG_PTR)ProcessHandle,
-              8u,
+              8,
               (__int64)PsProcessType,
               PreviousMode,
               'mVmM',

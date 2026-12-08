@@ -43,7 +43,7 @@ signed __int64 __fastcall CmpLockKcbShared(__int64 a1)
   signed __int64 result; // rax
 
   v1 = (volatile signed __int64 *)(a1 + 48);
-  v3 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 48, 0LL);
   result = _InterlockedCompareExchange64(v1, 17LL, 0LL);
   if ( result )
   {

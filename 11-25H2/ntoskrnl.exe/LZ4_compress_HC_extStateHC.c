@@ -7,7 +7,7 @@
  *     LZ4_initStreamHC
  */
 
-_WORD *__fastcall LZ4_compress_HC_extStateHC(_WORD *a1, __m128i *a2, __int8 *a3, int a4, int a5)
+_WORD *__fastcall LZ4_compress_HC_extStateHC(_WORD *a1, const __m128i *a2, __int8 *a3, int a4, int a5)
 {
   _WORD *result; // rax
 

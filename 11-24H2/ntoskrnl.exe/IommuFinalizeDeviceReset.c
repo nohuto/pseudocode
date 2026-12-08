@@ -40,7 +40,7 @@ __int64 __fastcall IommuFinalizeDeviceReset(__int64 a1)
   {
     return 3221225659LL;
   }
-  v5 = KeAbPreAcquire((__int64)(v3 + 50), 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)(v3 + 50), 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64(v4, 0LL) )
   {

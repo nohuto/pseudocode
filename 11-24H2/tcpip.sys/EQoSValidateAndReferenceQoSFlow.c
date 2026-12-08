@@ -18,7 +18,7 @@ __int64 __fastcall EQoSValidateAndReferenceQoSFlow(__int64 a1, __int64 a2, _QWOR
   __int64 v10; // [rsp+30h] [rbp-18h]
 
   v10 = 0LL;
-  if ( !RoReferenceEx(&dword_140230040, a2, a2) )
+  if ( !RoReferenceEx(&dword_140230040) )
   {
     v7 = -1073741738;
     goto LABEL_5;

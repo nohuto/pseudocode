@@ -45,347 +45,342 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHardwareKey
   volatile signed __int32 *v5; // rbx
   __int64 v6; // rbx
   void *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // rdi
-  int v11; // edi
-  wchar_t **v12; // r14
-  const wchar_t *v13; // r15
-  bool v14; // di
-  int v15; // eax
-  __int64 v16; // rcx
-  bool v17; // di
-  bool v18; // zf
-  struct IInspectable *v19; // rcx
-  const unsigned __int16 *v20; // rax
-  int v21; // eax
+  __int64 v8; // rdi
+  int v9; // edi
+  wchar_t **v10; // r14
+  const wchar_t *v11; // r15
+  bool v12; // di
+  int v13; // eax
+  __int64 v14; // rcx
+  bool v15; // di
+  bool v16; // zf
+  struct IInspectable *v17; // rcx
+  const unsigned __int16 *v18; // rax
+  int v19; // eax
   _OWORD *RegistryKeyStringValue; // rax
-  HSTRING_HEADER *v23; // rax
-  int v24; // eax
-  __int64 v25; // rdx
-  __int64 *v26; // rcx
-  volatile signed __int32 *v27; // rbx
+  HSTRING_HEADER *v21; // rax
+  int v22; // eax
+  __int64 v23; // rdx
+  __int64 *v24; // rcx
+  volatile signed __int32 *v25; // rbx
+  const wchar_t *v27; // rcx
+  __int64 v28; // rcx
   const wchar_t *v29; // rcx
-  __int64 v30; // rcx
-  const wchar_t *v31; // rcx
-  const unsigned __int16 *v32; // rax
-  int v33; // eax
-  __int64 v34; // rdx
-  volatile signed __int32 *v35; // rbx
-  unsigned __int64 v36; // r9
-  __int64 v37; // rdx
-  struct IInspectable *v38; // [rsp+20h] [rbp-E0h] BYREF
-  HSTRING v39; // [rsp+28h] [rbp-D8h] BYREF
-  struct IInspectable *v40; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 v41; // [rsp+38h] [rbp-C8h] BYREF
-  struct IInspectable *v42; // [rsp+40h] [rbp-C0h] BYREF
-  HSTRING v43; // [rsp+48h] [rbp-B8h] BYREF
+  const unsigned __int16 *v30; // rax
+  int v31; // eax
+  __int64 v32; // rdx
+  volatile signed __int32 *v33; // rbx
+  unsigned __int64 v34; // r9
+  __int64 v35; // rdx
+  struct IInspectable *v36; // [rsp+20h] [rbp-E0h] BYREF
+  HSTRING v37; // [rsp+28h] [rbp-D8h] BYREF
+  struct IInspectable *v38; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 v39; // [rsp+38h] [rbp-C8h] BYREF
+  struct IInspectable *v40; // [rsp+40h] [rbp-C0h] BYREF
+  HSTRING v41; // [rsp+48h] [rbp-B8h] BYREF
   HSTRING string; // [rsp+50h] [rbp-B0h] BYREF
-  volatile signed __int32 *v45; // [rsp+58h] [rbp-A8h] BYREF
-  void *v46; // [rsp+60h] [rbp-A0h] BYREF
-  volatile signed __int32 *v47; // [rsp+68h] [rbp-98h] BYREF
+  volatile signed __int32 *v43; // [rsp+58h] [rbp-A8h] BYREF
+  void *v44; // [rsp+60h] [rbp-A0h] BYREF
+  volatile signed __int32 *v45; // [rsp+68h] [rbp-98h] BYREF
   PCWSTR StringRawBuffer; // [rsp+70h] [rbp-90h] BYREF
-  volatile signed __int32 *v49; // [rsp+78h] [rbp-88h] BYREF
-  volatile signed __int32 *v50; // [rsp+80h] [rbp-80h] BYREF
-  void **v51; // [rsp+88h] [rbp-78h] BYREF
-  _BYTE v52[40]; // [rsp+90h] [rbp-70h] BYREF
-  volatile signed __int32 *v53; // [rsp+B8h] [rbp-48h]
-  __int128 v54; // [rsp+C0h] [rbp-40h] BYREF
+  volatile signed __int32 *v47; // [rsp+78h] [rbp-88h] BYREF
+  volatile signed __int32 *v48; // [rsp+80h] [rbp-80h] BYREF
+  void **v49; // [rsp+88h] [rbp-78h] BYREF
+  _BYTE v50[40]; // [rsp+90h] [rbp-70h] BYREF
+  volatile signed __int32 *v51; // [rsp+B8h] [rbp-48h]
+  __int128 v52; // [rsp+C0h] [rbp-40h] BYREF
   wchar_t *String1[3]; // [rsp+D0h] [rbp-30h] BYREF
-  unsigned __int64 v56; // [rsp+E8h] [rbp-18h]
-  unsigned __int16 v57[16]; // [rsp+F0h] [rbp-10h] BYREF
-  _BYTE v58[32]; // [rsp+110h] [rbp+10h] BYREF
-  _OWORD v59[2]; // [rsp+130h] [rbp+30h] BYREF
-  HSTRING_HEADER v60; // [rsp+150h] [rbp+50h] BYREF
+  unsigned __int64 v54; // [rsp+E8h] [rbp-18h]
+  unsigned __int16 v55[16]; // [rsp+F0h] [rbp-10h] BYREF
+  _BYTE v56[32]; // [rsp+110h] [rbp+10h] BYREF
+  _OWORD v57[2]; // [rsp+130h] [rbp+30h] BYREF
+  HSTRING_HEADER v58; // [rsp+150h] [rbp+50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1B8h] [rbp+B8h]
 
   v4 = 0;
-  LODWORD(v38) = 0;
-  v45 = 0LL;
+  LODWORD(v36) = 0;
+  v43 = 0LL;
   tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::start(
-    &v45,
-    &v54);
-  v51 = &tip2::test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyInitializationTest,_tip_CopilotHardwareKeyInitializationTest>>::`vftable';
+    &v43,
+    &v52);
+  v49 = &tip2::test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyInitializationTest,_tip_CopilotHardwareKeyInitializationTest>>::`vftable';
   wil::details::ThreadFailureCallbackHolder::ThreadFailureCallbackHolder(
-    (wil::details::ThreadFailureCallbackHolder *)v52,
-    (struct wil::details::IFailureCallback *)&v51,
+    (wil::details::ThreadFailureCallbackHolder *)v50,
+    (struct wil::details::IFailureCallback *)&v49,
     0LL,
     1);
-  v53 = v45;
-  if ( v45 )
+  v51 = v43;
+  if ( v43 )
   {
-    _InterlockedIncrement(v45 + 68);
+    _InterlockedIncrement(v43 + 68);
   }
-  wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>,wil::err_returncode_policy>(&v45);
-  v5 = v53;
-  v47 = v53;
-  if ( v53 )
+  wil::com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>,wil::err_returncode_policy>(&v43);
+  v5 = v51;
+  v45 = v51;
+  if ( v51 )
   {
-    _InterlockedIncrement(v53 + 68);
+    _InterlockedIncrement(v51 + 68);
   }
   tip2::details::shared_data<1,0,0>::begin_update((__int64)(v5 + 2));
   *((_BYTE *)v5 + 264) = 1;
-  tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>(&v47);
+  tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>(&v45);
   *a2 = 0LL;
   v6 = 0LL;
-  v41 = 0LL;
+  v39 = 0LL;
   v7 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-  v46 = v7;
-  v10 = 0LL;
+  v44 = v7;
+  v8 = 0LL;
   if ( v7 )
   {
-    v10 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-            (__int64)v7,
-            v8,
-            v9);
-    v46 = 0LL;
+    v8 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v7);
+    v44 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v46);
-  if ( v10 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v44);
+  if ( v8 )
   {
-    v6 = v10;
-    v41 = v10;
-    v11 = 0;
+    v6 = v8;
+    v39 = v8;
+    v9 = 0;
   }
   else
   {
-    v11 = -2147024882;
+    v9 = -2147024882;
   }
-  if ( v11 < 0 )
+  if ( v9 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
       1831LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
-      (const char *)(unsigned int)v11);
+      (const char *)(unsigned int)v9);
     goto LABEL_60;
   }
-  v12 = off_1802AFBB8;
+  v10 = off_1802AFBB8;
   while ( 1 )
   {
-    v13 = *v12;
-    v14 = wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID51025379>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID51025379>::GetImpl'::`2'::impl) != 0;
-    v15 = wcscmp_0(v13, L"Custom");
-    if ( v14 )
+    v11 = *v10;
+    v12 = wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID51025379>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID51025379>::GetImpl'::`2'::impl) != 0;
+    v13 = wcscmp_0(v11, L"Custom");
+    if ( v12 )
     {
-      v17 = 0;
-      if ( !v15 )
+      v15 = 0;
+      if ( !v13 )
       {
         v4 |= 1u;
-        if ( *(_QWORD *)(CopilotButtonHelpers::GetCopilotHardwareKeyAppEnforcedByPolicy((__int64)v58) + 16) )
+        if ( *(_QWORD *)(CopilotButtonHelpers::GetCopilotHardwareKeyAppEnforcedByPolicy((__int64)v56) + 16) )
         {
-          v17 = 1;
+          v15 = 1;
         }
       }
       if ( (v4 & 1) != 0 )
       {
         v4 &= ~1u;
-        std::wstring::_Tidy_deallocate((__int64)v58);
+        std::wstring::_Tidy_deallocate((__int64)v56);
       }
-      v18 = !v17;
+      v16 = !v15;
     }
     else
     {
-      if ( v15 )
+      if ( v13 )
       {
         break;
       }
-      v18 = SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::IsAppEnforcedByPolicy(this) == 0;
+      v16 = SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::IsAppEnforcedByPolicy(this) == 0;
     }
-    if ( v18 )
+    if ( v16 )
     {
       break;
     }
 LABEL_29:
-    if ( ++v12 == &off_1802AFBC8 )
+    if ( ++v10 == &off_1802AFBC8 )
     {
-      std::wstring::wstring((__int64)v57, &pszDefault);
+      std::wstring::wstring((__int64)v55, &pszDefault);
       RegistryKeyStringValue = SystemSettings::Personalization::GetRegistryKeyStringValue(
-                                 v59,
+                                 v57,
                                  L"Software\\Microsoft\\Windows\\Shell\\BrandedKey\\",
                                  L"AppAumid");
-      std::wstring::operator=(v57, (__int64)RegistryKeyStringValue);
-      std::wstring::_Tidy_deallocate((__int64)v59);
-      SystemSettings::Personalization::GetAppNameFromAumid(&v39, v57);
+      std::wstring::operator=(v55, (__int64)RegistryKeyStringValue);
+      std::wstring::_Tidy_deallocate((__int64)v57);
+      SystemSettings::Personalization::GetAppNameFromAumid(&v37, v55);
       SystemSettings::Personalization::GetRegistryKeyStringValue(
         String1,
         L"Software\\Microsoft\\Windows\\Shell\\BrandedKey\\",
         L"BrandedKeyChoiceType");
-      if ( v39 )
+      if ( v37 )
       {
-        v42 = 0LL;
-        StringRawBuffer = WindowsGetStringRawBuffer(v39, 0LL);
-        v23 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v60, &StringRawBuffer);
-        v24 = SystemSettings::DataModel::PropValueHelper::CreateString((HSTRING)v23[1].Reserved.Reserved1, &v42);
-        v11 = v24;
-        if ( v24 >= 0 )
+        v40 = 0LL;
+        StringRawBuffer = WindowsGetStringRawBuffer(v37, 0LL);
+        v21 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v58, &StringRawBuffer);
+        v22 = SystemSettings::DataModel::PropValueHelper::CreateString((HSTRING)v21[1].Reserved.Reserved1, &v40);
+        v9 = v22;
+        if ( v22 >= 0 )
         {
-          v24 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+          v22 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
                   v6,
                   1u,
-                  (__int64)v42,
+                  (__int64)v40,
                   0);
-          v11 = v24;
-          if ( v24 >= 0 )
+          v9 = v22;
+          if ( v22 >= 0 )
           {
             wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>,wil::err_exception_policy>::copy_to<IInspectable>(
-              &v41,
+              &v39,
               a2);
-            v27 = v53;
-            v49 = v53;
-            if ( v53 )
+            v25 = v51;
+            v47 = v51;
+            if ( v51 )
             {
-              _InterlockedIncrement(v53 + 68);
+              _InterlockedIncrement(v51 + 68);
             }
-            tip2::details::shared_data<1,0,0>::begin_update((__int64)(v27 + 2));
-            *((_BYTE *)v27 + 264) = 0;
-            tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>(&v49);
-            tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)(v53 + 2));
-            wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v42);
+            tip2::details::shared_data<1,0,0>::begin_update((__int64)(v25 + 2));
+            *((_BYTE *)v25 + 264) = 0;
+            tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>(&v47);
+            tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)(v51 + 2));
+            wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v40);
             std::wstring::_Tidy_deallocate((__int64)String1);
-            Windows::Internal::String::~String(&v39);
-            std::wstring::_Tidy_deallocate((__int64)v57);
-            wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v41);
-            tip2::test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>((__int64)&v51);
+            Windows::Internal::String::~String(&v37);
+            std::wstring::_Tidy_deallocate((__int64)v55);
+            wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v39);
+            tip2::test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>((__int64)&v49);
             return 0LL;
           }
-          v25 = 1891LL;
+          v23 = 1891LL;
         }
         else
         {
-          v25 = 1890LL;
+          v23 = 1890LL;
         }
         wil::details::in1diag3::Return_Hr(
           retaddr,
-          v25,
+          v23,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
-          (const char *)(unsigned int)v24);
-        v26 = (__int64 *)&v42;
+          (const char *)(unsigned int)v22);
+        v24 = (__int64 *)&v40;
 LABEL_48:
-        wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(v26);
+        wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(v24);
         std::wstring::_Tidy_deallocate((__int64)String1);
-        Windows::Internal::String::~String(&v39);
-        std::wstring::_Tidy_deallocate((__int64)v57);
+        Windows::Internal::String::~String(&v37);
+        std::wstring::_Tidy_deallocate((__int64)v55);
         goto LABEL_60;
       }
-      v29 = (const wchar_t *)String1;
-      if ( v56 >= 8 )
+      v27 = (const wchar_t *)String1;
+      if ( v54 >= 8 )
       {
-        v29 = String1[0];
+        v27 = String1[0];
       }
-      if ( !wcscmp_0(v29, L"App") )
+      if ( !wcscmp_0(v27, L"App") )
       {
         goto LABEL_45;
       }
-      v31 = (const wchar_t *)String1;
-      if ( v56 >= 8 )
+      v29 = (const wchar_t *)String1;
+      if ( v54 >= 8 )
       {
-        v31 = String1[0];
+        v29 = String1[0];
       }
-      if ( !wcscmp_0(v31, L"AppEnforcedByPolicy") )
+      if ( !wcscmp_0(v29, L"AppEnforcedByPolicy") )
       {
 LABEL_45:
         SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::GetLocalizedStringForBrandedKeyChoice(
-          v30,
-          (HSTRING)&v43,
+          v28,
+          (HSTRING)&v41,
           (__int64)L"NoneSelected");
-        v38 = 0LL;
-        v32 = WindowsGetStringRawBuffer(v43, 0LL);
-        v33 = SystemSettings::DataModel::PropValueHelper::CreateString(v32, &v38);
-        v11 = v33;
-        if ( v33 < 0 )
+        v36 = 0LL;
+        v30 = WindowsGetStringRawBuffer(v41, 0LL);
+        v31 = SystemSettings::DataModel::PropValueHelper::CreateString(v30, &v36);
+        v9 = v31;
+        if ( v31 < 0 )
         {
-          v34 = 1876LL;
+          v32 = 1876LL;
 LABEL_47:
           wil::details::in1diag3::Return_Hr(
             retaddr,
-            v34,
+            v32,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
-            (const char *)(unsigned int)v33);
-          Windows::Internal::String::~String(&v43);
-          v26 = (__int64 *)&v38;
+            (const char *)(unsigned int)v31);
+          Windows::Internal::String::~String(&v41);
+          v24 = (__int64 *)&v36;
           goto LABEL_48;
         }
-        v33 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+        v31 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
                 v6,
                 1u,
-                (__int64)v38,
+                (__int64)v36,
                 0);
-        v11 = v33;
-        if ( v33 < 0 )
+        v9 = v31;
+        if ( v31 < 0 )
         {
-          v34 = 1877LL;
+          v32 = 1877LL;
           goto LABEL_47;
         }
-        Windows::Internal::String::~String(&v43);
-        wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v38);
+        Windows::Internal::String::~String(&v41);
+        wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v36);
       }
       wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>,wil::err_exception_policy>::copy_to<IInspectable>(
-        &v41,
+        &v39,
         a2);
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID51025379>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID51025379>::GetImpl'::`2'::impl) )
       {
-        v35 = v53;
-        v50 = v53;
-        if ( v53 )
+        v33 = v51;
+        v48 = v51;
+        if ( v51 )
         {
-          _InterlockedIncrement(v53 + 68);
+          _InterlockedIncrement(v51 + 68);
         }
-        tip2::details::shared_data<1,0,0>::begin_update((__int64)(v35 + 2));
-        *((_BYTE *)v35 + 264) = 0;
-        tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>(&v50);
+        tip2::details::shared_data<1,0,0>::begin_update((__int64)(v33 + 2));
+        *((_BYTE *)v33 + 264) = 0;
+        tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>(&v48);
       }
-      tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)(v53 + 2));
+      tip2::details::shared_data<1,0,0>::complete_without_lock((__int64)(v51 + 2));
       std::wstring::_Tidy_deallocate((__int64)String1);
-      Windows::Internal::String::~String(&v39);
-      std::wstring::_Tidy_deallocate((__int64)v57);
-      v11 = 0;
+      Windows::Internal::String::~String(&v37);
+      std::wstring::_Tidy_deallocate((__int64)v55);
+      v9 = 0;
       goto LABEL_60;
     }
   }
-  v40 = 0LL;
+  v38 = 0LL;
   SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::GetLocalizedStringForBrandedKeyChoice(
-    v16,
+    v14,
     (HSTRING)&string,
-    (__int64)v13);
-  v19 = v40;
-  v40 = 0LL;
-  if ( v19 )
+    (__int64)v11);
+  v17 = v38;
+  v38 = 0LL;
+  if ( v17 )
   {
-    ((void (__fastcall *)(struct IInspectable *))v19->lpVtbl->Release)(v19);
+    ((void (__fastcall *)(struct IInspectable *))v17->lpVtbl->Release)(v17);
   }
-  v20 = WindowsGetStringRawBuffer(string, 0LL);
-  v11 = SystemSettings::DataModel::PropValueHelper::CreateString(v20, &v40);
-  if ( v11 >= 0 )
+  v18 = WindowsGetStringRawBuffer(string, 0LL);
+  v9 = SystemSettings::DataModel::PropValueHelper::CreateString(v18, &v38);
+  if ( v9 >= 0 )
   {
-    v21 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+    v19 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
             v6,
             0,
-            (__int64)v40,
+            (__int64)v38,
             1);
-    v11 = v21;
-    if ( v21 < 0 )
+    v9 = v19;
+    if ( v19 < 0 )
     {
-      v36 = (unsigned int)v21;
-      v37 = 1858LL;
+      v34 = (unsigned int)v19;
+      v35 = 1858LL;
       goto LABEL_59;
     }
     Windows::Internal::String::~String(&string);
-    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v40);
+    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v38);
     goto LABEL_29;
   }
-  v36 = (unsigned int)v11;
-  v37 = 1857LL;
+  v34 = (unsigned int)v9;
+  v35 = 1857LL;
 LABEL_59:
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v37,
+    v35,
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
-    (const char *)v36);
+    (const char *)v34);
   Windows::Internal::String::~String(&string);
-  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v40);
+  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v38);
 LABEL_60:
-  wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v41);
-  tip2::test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>((__int64)&v51);
-  return (unsigned int)v11;
+  wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v39);
+  tip2::test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>::~test_watcher<tip2::details::merged_data<_tip_CopilotHardwareKeyGetPossibleValuesTest,_tip_CopilotHardwareKeyGetPossibleValuesTest>>((__int64)&v49);
+  return (unsigned int)v9;
 }

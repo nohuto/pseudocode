@@ -7,7 +7,7 @@
  */
 
 void __fastcall HsaFlushTb(
-        _QWORD *a1,
+        KSPIN_LOCK *a1,
         int a2,
         unsigned __int16 a3,
         __int64 a4,

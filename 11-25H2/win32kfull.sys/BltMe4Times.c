@@ -23,7 +23,7 @@ void __fastcall BltMe4Times(int a1, int a2, int a3, HDC a4, struct tagCURSOR *a5
   LONG v17; // ebx
   LONG v18; // ecx
   int v19; // edi
-  unsigned int v20; // esi
+  int v20; // esi
   __int64 v21; // rbx
   __int64 v22; // rdx
   __int64 v23; // rcx

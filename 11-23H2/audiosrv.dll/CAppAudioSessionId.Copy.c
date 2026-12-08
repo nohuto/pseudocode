@@ -32,7 +32,7 @@ __int64 __fastcall CAppAudioSessionId::Copy(CAppAudioSessionId *this, const stru
   {
     if ( *((int *)v6 + 4) >= 0 && *(_QWORD *)v5 == *(_QWORD *)v6 )
     {
-      v7 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v5, (__int64)v4);
+      v7 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v5);
       if ( _InterlockedExchangeAdd(v6 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v6 + 8LL))(*(_QWORD *)v6, v6);
@@ -51,7 +51,7 @@ __int64 __fastcall CAppAudioSessionId::Copy(CAppAudioSessionId *this, const stru
   {
     if ( *((int *)v10 + 4) >= 0 && *(_QWORD *)v9 == *(_QWORD *)v10 )
     {
-      v11 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v9, (__int64)v8);
+      v11 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v9);
       if ( _InterlockedExchangeAdd(v10 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v10 + 8LL))(*(_QWORD *)v10, v10);
@@ -72,7 +72,7 @@ __int64 __fastcall CAppAudioSessionId::Copy(CAppAudioSessionId *this, const stru
   {
     if ( *((int *)v15 + 4) >= 0 && *(_QWORD *)v14 == *(_QWORD *)v15 )
     {
-      v16 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v14, (__int64)v13);
+      v16 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v14);
       if ( _InterlockedExchangeAdd(v15 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v15 + 8LL))(*(_QWORD *)v15, v15);

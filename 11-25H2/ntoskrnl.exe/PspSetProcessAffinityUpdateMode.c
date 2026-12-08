@@ -59,7 +59,7 @@ __int64 __fastcall PspSetProcessAffinityUpdateMode(__int64 a1, int *a2)
   else if ( (v6 & 0x80000) != 0 && KeDynamicPartitioningSupported )
   {
     --*(_WORD *)(a1 + 484);
-    v11 = KeAbPreAcquire((__int64)&PspAffinityUpdateLock, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)&PspAffinityUpdateLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PspAffinityUpdateLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&PspAffinityUpdateLock, 0, v11, (__int64)&PspAffinityUpdateLock);

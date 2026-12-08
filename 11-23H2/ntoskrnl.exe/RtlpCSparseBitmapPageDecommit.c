@@ -200,7 +200,7 @@ LABEL_29:
     _interlockedbittestandreset64(*(volatile signed __int32 **)a1, a2);
     v31[0] = *v32 + (a2 << 12);
     v30 = 4096LL;
-    MmFreePoolMemory(v31, &v30, 1073758208LL);
+    MmFreePoolMemory(v31, &v30);
   }
 LABEL_21:
   if ( v37 )

@@ -41,7 +41,7 @@ __int64 __fastcall IPSecDoCommonPerTransformInitInboundProcessing(
   }
   else
   {
-    inited = IPSecDoCommonPerPacketInitInboundProcessing(a1, a2, a3, a4, a5, a6, a7, a8, &v20);
+    inited = IPSecDoCommonPerPacketInitInboundProcessing(a1, a2, a3, a4, a5, a6, a7, (__int64)a8, &v20);
     if ( inited )
     {
 LABEL_7:

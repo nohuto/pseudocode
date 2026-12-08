@@ -155,7 +155,7 @@ LABEL_64:
           if ( (_DWORD)v4 == 4 && *(_DWORD *)v11 )
           {
             v21 = (signed __int64 *)((char *)Object + 352);
-            v22 = KeAbPreAcquire((__int64)Object + 352, 0LL, 0LL);
+            v22 = KeAbPreAcquire((__int64)Object + 352, 0LL);
             if ( _InterlockedCompareExchange64(v21, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx(v21, 0, v22, (__int64)v21);
@@ -190,7 +190,7 @@ LABEL_53:
           if ( v25 == 1 && !(_DWORD)v4 )
           {
             v26 = (unsigned __int64 *)((char *)Object + 352);
-            v27 = KeAbPreAcquire((__int64)Object + 352, 0LL, 0LL);
+            v27 = KeAbPreAcquire((__int64)Object + 352, 0LL);
             v28 = v27;
             if ( _interlockedbittestandset64((volatile signed __int32 *)v26, 0LL) )
             {
@@ -224,7 +224,7 @@ LABEL_53:
         }
         PsReferenceSiloContext(*(PVOID *)v10);
         v29 = (unsigned __int64 *)((char *)Object + 352);
-        v32 = KeAbPreAcquire((__int64)Object + 352, 0LL, 0LL);
+        v32 = KeAbPreAcquire((__int64)Object + 352, 0LL);
         v33 = v32;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v29, 0LL) )
         {
@@ -246,7 +246,7 @@ LABEL_53:
           goto LABEL_40;
         }
         v29 = (unsigned __int64 *)((char *)Object + 352);
-        v30 = KeAbPreAcquire((__int64)Object + 352, 0LL, 0LL);
+        v30 = KeAbPreAcquire((__int64)Object + 352, 0LL);
         v31 = v30;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v29, 0LL) )
         {

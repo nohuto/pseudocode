@@ -14,7 +14,7 @@ int __fastcall __1__implements_delegate_U__AsyncOperationCompletedHandler_UIRand
   int result; // eax
   void *v3; // rcx
 
-  result = winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 32);
+  result = winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   v3 = *(void **)(a1 + 16);
   if ( v3 )
   {

@@ -12,13 +12,11 @@ char HvipApertureDetectParameters()
 {
   char v5; // bl
   char result; // al
-  bool v7; // r10
+  char v7; // r10
   char v8; // r11
-  __int128 v9; // [rsp+30h] [rbp-28h] BYREF
 
   _RAX = 0LL;
   __asm { cpuid }
-  v9 = 0LL;
   if ( (_DWORD)_RBX != 1970169159 || (_DWORD)_RDX != 1231384169 || (v5 = 1, (_DWORD)_RCX != 1818588270) )
   {
     v5 = 0;
@@ -26,8 +24,8 @@ char HvipApertureDetectParameters()
   result = HviIsKernelApertureAvailable();
   if ( result )
   {
-    result = HviGetHardwareFeatures((__int64)&v9);
-    v7 = (v9 & 0x8000) != 0;
+    result = HviGetHardwareFeatures();
+    v7 = 0;
   }
   else
   {

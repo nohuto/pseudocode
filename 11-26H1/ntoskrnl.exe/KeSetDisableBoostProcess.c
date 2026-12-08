@@ -11,7 +11,7 @@
  *     KiSetDisableBoostThread
  */
 
-__int64 __fastcall KeSetDisableBoostProcess(__int64 a1, unsigned int a2)
+__int64 __fastcall KeSetDisableBoostProcess(__int64 a1, int a2)
 {
   unsigned __int8 CurrentIrql; // bl
   LONG *v5; // rbp

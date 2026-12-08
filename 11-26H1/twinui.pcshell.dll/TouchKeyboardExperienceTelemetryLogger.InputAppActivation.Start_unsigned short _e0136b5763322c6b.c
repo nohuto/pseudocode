@@ -16,18 +16,16 @@ TouchKeyboardExperienceTelemetryLogger::InputAppActivation *__fastcall TouchKeyb
         unsigned int *a3,
         unsigned int *a4)
 {
-  unsigned int v8; // eax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  int v11; // eax
-  int v12; // r9d
+  __int64 v8; // rdx
+  int v9; // eax
+  int v10; // r9d
 
   wil::ActivityBase<TouchKeyboardExperienceTraceLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<TouchKeyboardExperienceTraceLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>(
     (__int64)this,
     (__int64)"InputAppActivation");
   *(_QWORD *)this = &TouchKeyboardExperienceTelemetryLogger::InputAppActivation::`vftable';
-  v8 = std::_Atomic_storage<unsigned int,4>::load(a4, 5LL);
-  v11 = std::_Atomic_storage<unsigned int,4>::load(a3, v9, v10, v8);
-  TouchKeyboardExperienceTelemetryLogger::InputAppActivation::StartActivity(this, *a2, v11, v12);
+  std::_Atomic_storage<unsigned int,4>::load(a4, 5LL);
+  v9 = std::_Atomic_storage<unsigned int,4>::load(a3, v8);
+  TouchKeyboardExperienceTelemetryLogger::InputAppActivation::StartActivity(this, *a2, v9, v10);
   return this;
 }

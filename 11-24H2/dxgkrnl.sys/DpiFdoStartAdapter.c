@@ -133,144 +133,143 @@ __int64 __fastcall DpiFdoStartAdapter(
   _BYTE *v46; // rbx
   int v47; // eax
   struct _LUID *v48; // rdx
-  __int64 v49; // rdx
-  __int64 v50; // rcx
-  unsigned int v51; // eax
-  PVOID v52; // rax
-  int v53; // eax
+  unsigned int v49; // eax
+  PVOID v50; // rax
+  int v51; // eax
+  char v52; // cl
+  char v53; // dl
   char v54; // dl
   _BYTE *v55; // rcx
   char v56; // cl
   _QWORD *v57; // rcx
   __int64 v58; // rcx
   unsigned __int8 v59; // r8
-  __int64 v60; // rcx
-  __int64 v61; // r8
-  __int64 v62; // rdx
+  __int64 v60; // r8
+  __int64 v61; // rdx
+  int v62; // eax
   int v63; // eax
-  int v64; // eax
   int RelatedObjects; // eax
-  __int64 v66; // rdx
-  __int64 v67; // r8
+  __int64 v65; // rdx
+  __int64 v66; // r8
   int Caps; // eax
-  int v69; // eax
-  __int64 v70; // rdx
-  __int64 v71; // r8
-  __int64 v72; // rax
-  __int64 v73; // rcx
-  __int64 v74; // rax
-  int v75; // eax
-  __int64 v76; // rdx
-  __int64 v77; // r8
-  __int64 v78; // rax
+  int v68; // eax
+  __int64 v69; // rdx
+  __int64 v70; // r8
+  __int64 v71; // rax
+  __int64 v72; // rcx
+  __int64 v73; // rax
+  int v74; // eax
+  __int64 v75; // rdx
+  __int64 v76; // r8
+  __int64 v77; // rax
   PIO_WORKITEM WorkItem; // rax
-  NTSTATUS v80; // eax
-  int v81; // eax
-  char v82; // bl
+  NTSTATUS v79; // eax
+  int v80; // eax
+  char v81; // bl
+  int v82; // eax
   int v83; // eax
-  int v84; // eax
-  BOOLEAN v85; // dl
-  NTSTATUS v86; // eax
-  int v87; // eax
-  BOOLEAN v88; // dl
-  NTSTATUS v89; // eax
-  int v90; // eax
-  __int64 v91; // rcx
-  __int64 v92; // rbx
+  BOOLEAN v84; // dl
+  NTSTATUS v85; // eax
+  int v86; // eax
+  BOOLEAN v87; // dl
+  NTSTATUS v88; // eax
+  int v89; // eax
+  __int64 v90; // rcx
+  __int64 v91; // rbx
   bool IsPostDevice; // al
-  __int64 v94; // rcx
-  int v95; // edx
-  unsigned int v96; // eax
-  __int64 v97; // r8
-  unsigned int v98; // ebx
-  int v99; // r9d
-  _DEVICE_OBJECT *v100; // rcx
-  int v101; // eax
-  int v102; // edi
-  POHANDLE v103; // rcx
-  void (__fastcall *v104)(_QWORD); // rax
-  __int64 v105; // rcx
-  __int64 v106; // r8
-  char v107; // al
+  __int64 v93; // rcx
+  int v94; // edx
+  unsigned int v95; // eax
+  __int64 v96; // r8
+  unsigned int v97; // ebx
+  int v98; // r9d
+  _DEVICE_OBJECT *v99; // rcx
+  int v100; // eax
+  int v101; // edi
+  POHANDLE v102; // rcx
+  void (__fastcall *v103)(_QWORD); // rax
+  __int64 v104; // rcx
+  __int64 v105; // r8
+  char v106; // al
   _QWORD *DiagnosticInfoArgs; // rax
-  _QWORD *v109; // rdi
-  __int64 v110; // rax
-  __int64 v111; // rdi
-  __int64 v112; // rcx
-  __int64 (__fastcall *v113)(__int64, _QWORD); // rax
-  int v114; // eax
-  __int64 (__fastcall *v115)(__int64, __int128 *); // rax
-  __int64 v116; // rcx
-  int v117; // eax
-  _DWORD *v118; // rax
-  _DWORD *v119; // r12
-  __int64 v120; // rax
-  int v121; // eax
-  __int64 v122; // rdx
-  __int64 v123; // rax
-  _DWORD *v124; // rax
-  _DWORD *v125; // rbx
-  int v126; // eax
+  _QWORD *v108; // rdi
+  __int64 v109; // rax
+  __int64 v110; // rdi
+  __int64 v111; // rcx
+  __int64 (__fastcall *v112)(__int64, _QWORD); // rax
+  int v113; // eax
+  __int64 (__fastcall *v114)(__int64, __int128 *); // rax
+  __int64 v115; // rcx
+  int v116; // eax
+  _DWORD *v117; // rax
+  _DWORD *v118; // r12
+  __int64 v119; // rax
+  int v120; // eax
+  __int64 v121; // rdx
+  __int64 v122; // rax
+  _DWORD *v123; // rax
+  _DWORD *v124; // rbx
+  int v125; // eax
+  int v127; // [rsp+20h] [rbp-E0h]
   int v128; // [rsp+20h] [rbp-E0h]
   int v129; // [rsp+20h] [rbp-E0h]
-  int v130; // [rsp+20h] [rbp-E0h]
-  char v131; // [rsp+50h] [rbp-B0h]
-  char v132; // [rsp+51h] [rbp-AFh]
-  char v133; // [rsp+52h] [rbp-AEh]
-  bool v134; // [rsp+52h] [rbp-AEh]
-  char v135; // [rsp+53h] [rbp-ADh]
-  char v136; // [rsp+54h] [rbp-ACh]
-  char v137; // [rsp+55h] [rbp-ABh]
-  char v138; // [rsp+56h] [rbp-AAh]
-  unsigned int v141; // [rsp+58h] [rbp-A8h]
-  int v142; // [rsp+58h] [rbp-A8h]
-  PVOID v143; // [rsp+60h] [rbp-A0h]
+  char v130; // [rsp+50h] [rbp-B0h]
+  char v131; // [rsp+51h] [rbp-AFh]
+  char v132; // [rsp+52h] [rbp-AEh]
+  bool v133; // [rsp+52h] [rbp-AEh]
+  char v134; // [rsp+53h] [rbp-ADh]
+  char v135; // [rsp+54h] [rbp-ACh]
+  char v136; // [rsp+55h] [rbp-ABh]
+  char v137; // [rsp+56h] [rbp-AAh]
+  unsigned int v140; // [rsp+58h] [rbp-A8h]
+  int v141; // [rsp+58h] [rbp-A8h]
+  PVOID v142; // [rsp+60h] [rbp-A0h]
   PVOID P; // [rsp+68h] [rbp-98h] BYREF
-  int v145; // [rsp+70h] [rbp-90h] BYREF
-  _DWORD v146[3]; // [rsp+74h] [rbp-8Ch] BYREF
+  int v144; // [rsp+70h] [rbp-90h] BYREF
+  _DWORD v145[3]; // [rsp+74h] [rbp-8Ch] BYREF
   HANDLE Handle; // [rsp+80h] [rbp-80h] BYREF
   ULONG64 TickCountQuad; // [rsp+88h] [rbp-78h] BYREF
-  int v149; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v150; // [rsp+98h] [rbp-68h]
-  char v151; // [rsp+A0h] [rbp-60h]
-  __int64 v152; // [rsp+A8h] [rbp-58h]
-  __int64 v153; // [rsp+B0h] [rbp-50h] BYREF
-  _QWORD *v154; // [rsp+B8h] [rbp-48h]
-  _QWORD *v155; // [rsp+C0h] [rbp-40h]
-  char *v156; // [rsp+C8h] [rbp-38h]
-  __int64 v157; // [rsp+D0h] [rbp-30h]
+  int v148; // [rsp+90h] [rbp-70h] BYREF
+  __int64 v149; // [rsp+98h] [rbp-68h]
+  char v150; // [rsp+A0h] [rbp-60h]
+  __int64 v151; // [rsp+A8h] [rbp-58h]
+  __int64 v152; // [rsp+B0h] [rbp-50h] BYREF
+  _QWORD *v153; // [rsp+B8h] [rbp-48h]
+  _QWORD *v154; // [rsp+C0h] [rbp-40h]
+  char *v155; // [rsp+C8h] [rbp-38h]
+  __int64 v156; // [rsp+D0h] [rbp-30h]
   UNICODE_STRING DestinationString; // [rsp+D8h] [rbp-28h] BYREF
-  _QWORD v159[10]; // [rsp+F0h] [rbp-10h] BYREF
-  __int128 v160; // [rsp+140h] [rbp+40h] BYREF
-  __int64 v161; // [rsp+150h] [rbp+50h]
-  _OWORD v162[2]; // [rsp+158h] [rbp+58h] BYREF
-  __int128 v163; // [rsp+178h] [rbp+78h] BYREF
-  __int64 v164; // [rsp+188h] [rbp+88h]
-  _OWORD v165[2]; // [rsp+190h] [rbp+90h] BYREF
+  _QWORD v158[10]; // [rsp+F0h] [rbp-10h] BYREF
+  __int128 v159; // [rsp+140h] [rbp+40h] BYREF
+  __int64 v160; // [rsp+150h] [rbp+50h]
+  _OWORD v161[2]; // [rsp+158h] [rbp+58h] BYREF
+  __int128 v162; // [rsp+178h] [rbp+78h] BYREF
+  __int64 v163; // [rsp+188h] [rbp+88h]
+  _OWORD v164[2]; // [rsp+190h] [rbp+90h] BYREF
 
-  v152 = a6;
+  v151 = a6;
   v8 = a2;
-  v155 = a7;
+  v154 = a7;
   v9 = 0LL;
-  memset(v162, 0, 28);
+  memset(v161, 0, 28);
   Handle = 0LL;
   DestinationString = 0LL;
   v10 = 0;
-  v154 = a3;
+  v153 = a3;
   DeviceExtension = (char *)a1->DeviceExtension;
-  v133 = 0;
-  v138 = 0;
+  v132 = 0;
+  v137 = 0;
   v31 = *((_DWORD *)DeviceExtension + 4) == 1953656900;
   v12 = *((_QWORD *)DeviceExtension + 5);
-  v157 = v12;
-  v132 = 0;
-  v135 = 0;
+  v156 = v12;
   v131 = 0;
+  v134 = 0;
+  v130 = 0;
+  v135 = 0;
   v136 = 0;
-  v137 = 0;
-  v143 = 0LL;
+  v142 = 0LL;
   TickCountQuad = SharedUserData.TickCountQuad;
-  v156 = DeviceExtension;
+  v155 = DeviceExtension;
   if ( v31 && *((_DWORD *)DeviceExtension + 5) == 2 )
   {
     v9 = (__int64)DeviceExtension;
@@ -281,11 +280,11 @@ __int64 __fastcall DpiFdoStartAdapter(
                             (__int128 *)&GUID_DEVINTERFACE_INDIRECT_DISP_KMD,
                             112,
                             3,
-                            v128,
+                            v127,
                             (__int64)(DeviceExtension + 1000));
       if ( MiniportInterface >= 0 )
       {
-        if ( v152 )
+        if ( v151 )
         {
           v19 = (__int64 (__fastcall *)(_QWORD, _QWORD))*((_QWORD *)DeviceExtension + 131);
           if ( v19 )
@@ -310,34 +309,34 @@ __int64 __fastcall DpiFdoStartAdapter(
       if ( MiniportInterface >= 0 )
       {
 LABEL_7:
-        memset(v159, 0, sizeof(v159));
+        memset(v158, 0, sizeof(v158));
         if ( (int)DpiQueryMiniportInterface(
                     *((_QWORD *)DeviceExtension + 3),
                     (__int128 *)&GUID_DEVINTERFACE_DOD_EXTENDED,
                     80,
                     1,
-                    v129,
-                    (__int64)v159) >= 0
-          && LODWORD(v159[0]) == 65616 )
+                    v128,
+                    (__int64)v158) >= 0
+          && LODWORD(v158[0]) == 65616 )
         {
-          if ( v159[4] )
+          if ( v158[4] )
           {
-            v14 = v159[5];
-            if ( v159[5] )
+            v14 = v158[5];
+            if ( v158[5] )
             {
-              v15 = v159[6];
-              if ( v159[6] )
+              v15 = v158[6];
+              if ( v158[6] )
               {
-                v16 = v159[7];
-                if ( v159[7] )
+                v16 = v158[7];
+                if ( v158[7] )
                 {
-                  v17 = v159[8];
-                  if ( v159[8] )
+                  v17 = v158[8];
+                  if ( v158[8] )
                   {
-                    v18 = v159[9];
-                    if ( v159[9] )
+                    v18 = v158[9];
+                    if ( v158[9] )
                     {
-                      *(_QWORD *)(v12 + 1008) = v159[4];
+                      *(_QWORD *)(v12 + 1008) = v158[4];
                       *(_QWORD *)(v12 + 1088) = v14;
                       *(_QWORD *)(v12 + 1128) = v15;
                       *(_QWORD *)(v12 + 1136) = v16;
@@ -375,18 +374,18 @@ LABEL_7:
       v10 = 10;
       goto LABEL_240;
     }
-    v133 = 1;
+    v132 = 1;
   }
   if ( DpiFdoIsPostDevice((__int64)a1) )
   {
     if ( DeviceExtension[1155] == v23 && v8 && byte_14016BF15 && !DpiFdoIsCompatibleWithHighResolutionBoot(v24) )
     {
-      v149 = -1;
-      v150 = 0LL;
+      v148 = -1;
+      v149 = 0LL;
       if ( (qword_1401694D0 & 2) != 0 )
       {
-        v151 = 1;
-        v149 = 8006;
+        v150 = 1;
+        v148 = 8006;
         if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
         {
           McTemplateK0q_EtwWriteTransfer(v25, &EventProfilerEnter, v26, 8006);
@@ -394,16 +393,16 @@ LABEL_7:
       }
       else
       {
-        v151 = 0;
+        v150 = 0;
       }
-      DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v149, 8006);
-      memset(v165, 0, sizeof(v165));
-      LODWORD(v165[0]) = 18;
-      x86BiosCall(16LL, (__int64)v165);
-      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v149);
-      if ( v151 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+      DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v148, 8006);
+      memset(v164, 0, sizeof(v164));
+      LODWORD(v164[0]) = 18;
+      x86BiosCall(16LL, (__int64)v164);
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v148);
+      if ( v150 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v27, &EventProfilerExit, v28, v149);
+        McTemplateK0q_EtwWriteTransfer(v27, &EventProfilerExit, v28, v148);
       }
     }
     if ( v9 )
@@ -422,7 +421,7 @@ LABEL_7:
       *(_BYTE *)(v9 + 4040) = *(_BYTE *)(v9 + 4040) & 0xFB | (4 * (!v30 && !v31));
     }
   }
-  for ( *(_QWORD *)&v146[1] = 0LL; ; *(_QWORD *)&v146[1] = 0LL )
+  for ( *(_QWORD *)&v145[1] = 0LL; ; *(_QWORD *)&v145[1] = 0LL )
   {
     v32 = ExUuidCreate((UUID *)(DeviceExtension + 2680));
     LODWORD(v21) = v32;
@@ -437,8 +436,8 @@ LABEL_7:
       v10 = 8;
       goto LABEL_240;
     }
-    *(_QWORD *)&v146[1] = -10000LL;
-    KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&v146[1]);
+    *(_QWORD *)&v145[1] = -10000LL;
+    KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&v145[1]);
   }
   LocallyUniqueId = ZwAllocateLocallyUniqueId((PLUID)DeviceExtension + 337);
   LODWORD(v21) = LocallyUniqueId;
@@ -456,9 +455,9 @@ LABEL_7:
       v34 = DpiKsrRestoreAdapterDriverState((struct _FDO_CONTEXT *)v9);
       if ( v34 >= 0 )
       {
-        v145 = 0;
-        v153 = 0LL;
-        SavedAdapterState = DpiKsrGetSavedAdapterState((__int64)a1, (__int64)&v145, (__int64)&v153);
+        v144 = 0;
+        v152 = 0LL;
+        SavedAdapterState = DpiKsrGetSavedAdapterState((__int64)a1, (__int64)&v144, (__int64)&v152);
         if ( SavedAdapterState < 0 )
         {
           WdLogSingleEntry1(2LL, SavedAdapterState);
@@ -605,7 +604,7 @@ LABEL_86:
   *((_QWORD *)Pool2 + 40) = DxgkMitigatedRangeUpdateCB;
   *((_QWORD *)Pool2 + 1) = a1;
   *((_QWORD *)Pool2 + 42) = DpIndicateConnectorChange;
-  LODWORD(v162[0]) = 32;
+  LODWORD(v161[0]) = 32;
   v42 = *(_OWORD *)(DeviceExtension + 2680);
   *((_QWORD *)Pool2 + 43) = DxgkUnblockUEFIFrameBufferRangesCB;
   *((_QWORD *)Pool2 + 44) = DpAcquirePostDisplayOwnership2;
@@ -637,14 +636,14 @@ LABEL_86:
   *((_QWORD *)Pool2 + 69) = DxgkClosePhysicalMemoryObjectCB;
   *((_QWORD *)Pool2 + 70) = DxgkPinFrameBufferForSave2CB;
   *((_QWORD *)Pool2 + 71) = DxgkDisconnectDoorbellCB;
-  *(_OWORD *)((char *)v162 + 4) = v42;
-  *(_QWORD *)((char *)&v162[1] + 4) = *((_QWORD *)DeviceExtension + 337);
+  *(_OWORD *)((char *)v161 + 4) = v42;
+  *(_QWORD *)((char *)&v161[1] + 4) = *((_QWORD *)DeviceExtension + 337);
   qword_14016C328 = (__int64)KeGetCurrentThread();
   qword_14016C330 = (__int64)a1;
   v21 = (int)DpiDxgkDdiStartDevice(
                v12,
                *((_QWORD *)DeviceExtension + 6),
-               (unsigned int *)v162,
+               (unsigned int *)v161,
                (__int64)Pool2,
                (_DWORD *)DeviceExtension + 677,
                (_DWORD *)DeviceExtension + 676);
@@ -657,7 +656,7 @@ LABEL_86:
     WdLogGlobalForLineNumber = 15525;
     if ( (_DWORD)v21 == -1071775735 )
     {
-      v146[0] = 0;
+      v145[0] = 0;
       P = 0LL;
       if ( !DpiFdoIsPostDevice((__int64)a1) )
       {
@@ -669,7 +668,7 @@ LABEL_86:
                                DevicePropertyHardwareID,
                                POOL_FLAG_PAGED,
                                &P,
-                               v146);
+                               v145);
       if ( DevicePropertyString < 0 )
       {
         WdLogSingleEntry1(2LL, DevicePropertyString);
@@ -710,7 +709,7 @@ LABEL_86:
       *((_DWORD *)DeviceExtension + 677) = 1;
     }
   }
-  v138 = 1;
+  v137 = 1;
   if ( v9 )
   {
     if ( *(_DWORD *)(v9 + 2704) )
@@ -726,7 +725,7 @@ LABEL_86:
       }
     }
     v46 = (_BYTE *)(v9 + 4040);
-    v47 = DxgkAddAdapter(a1, v154, (struct _DXGK_ADAPTER_CAPS *)(v9 + 4040), (_DWORD *)(v9 + 4052));
+    v47 = DxgkAddAdapter(a1, v153, (struct _DXGK_ADAPTER_CAPS *)(v9 + 4040), (_DWORD *)(v9 + 4052));
     LODWORD(v21) = v47;
     if ( v47 < 0 )
     {
@@ -736,18 +735,18 @@ LABEL_86:
       goto LABEL_240;
     }
     DxgkAcquireAdapterFdoReference(*(_QWORD *)(v9 + 4032));
-    v132 = 1;
+    v131 = 1;
     *(_BYTE *)(v9 + 2847) = DXGADAPTER::IsAdapterSessionized(
                               *(DXGADAPTER **)(v9 + 4032),
                               v48,
                               0LL,
                               (unsigned __int64 *)(v9 + 5896));
-    v51 = *(_DWORD *)(v9 + 2708);
-    if ( v51 )
+    v49 = *(_DWORD *)(v9 + 2708);
+    if ( v49 )
     {
-      v52 = ExAllocatePool2(POOL_FLAG_PAGED, 4LL * v51, 'trpD');
-      v143 = v52;
-      if ( !v52 )
+      v50 = ExAllocatePool2(POOL_FLAG_PAGED, 4LL * v49, 'trpD');
+      v142 = v50;
+      if ( !v50 )
       {
         LODWORD(v21) = -1073741670;
         WdLogSingleEntry1(6LL, -1073741670LL);
@@ -755,35 +754,35 @@ LABEL_86:
         v10 = 16;
         goto LABEL_240;
       }
-      v53 = DxgkAcquireGdiViewIds(*(_BYTE *)(v9 + 2847), *(_QWORD *)(v9 + 5896), (_DWORD *)(v9 + 2708), (__int64)v52);
-      LODWORD(v21) = v53;
-      if ( v53 < 0 )
+      v51 = DxgkAcquireGdiViewIds(*(_BYTE *)(v9 + 2847), *(_QWORD *)(v9 + 5896), (_DWORD *)(v9 + 2708), (__int64)v50);
+      LODWORD(v21) = v51;
+      if ( v51 < 0 )
       {
-        WdLogSingleEntry1(2LL, v53);
+        WdLogSingleEntry1(2LL, v51);
         WdLogGlobalForLineNumber = 15724;
         v10 = 17;
-        ExFreePoolWithTag(v143, 0);
-        v143 = 0LL;
+        ExFreePoolWithTag(v142, 0);
+        v142 = 0LL;
         goto LABEL_240;
       }
     }
-    LOBYTE(v50) = *(_BYTE *)(v9 + 4041) ^ (*(_BYTE *)(v9 + 4041) ^ (2 * *(_BYTE *)(v9 + 4041))) & 8;
-    *(_BYTE *)(v9 + 4041) = v50;
-    if ( (v50 & 4) != 0 && (!*(_QWORD *)(v12 + 1128) || !*(_QWORD *)(v12 + 1136)) )
+    v52 = *(_BYTE *)(v9 + 4041) ^ (*(_BYTE *)(v9 + 4041) ^ (2 * *(_BYTE *)(v9 + 4041))) & 8;
+    *(_BYTE *)(v9 + 4041) = v52;
+    if ( (v52 & 4) != 0 && (!*(_QWORD *)(v12 + 1128) || !*(_QWORD *)(v12 + 1136)) )
     {
       WdLogSingleEntry1(2LL, (unsigned int)v21);
       *(_BYTE *)(v9 + 4041) &= ~8u;
-      LOBYTE(v50) = *(_BYTE *)(v9 + 4041);
+      v52 = *(_BYTE *)(v9 + 4041);
       WdLogGlobalForLineNumber = 15746;
     }
-    LOBYTE(v49) = v50;
-    if ( (*v46 & 1) != 0 && *(int *)(v9 + 4048) >= 0x2000 && !*(_BYTE *)(v9 + 1158) && (v50 & 8) == 0 )
+    v53 = v52;
+    if ( (*v46 & 1) != 0 && *(int *)(v9 + 4048) >= 0x2000 && !*(_BYTE *)(v9 + 1158) && (v52 & 8) == 0 )
     {
-      Feature_LegacyHPDFiltering__private_IsEnabledPreCheck(v50, v49);
-      LOBYTE(v49) = *(_BYTE *)(v9 + 4041) | 0x10;
-      *(_BYTE *)(v9 + 4041) = v49;
+      Feature_LegacyHPDFiltering__private_IsEnabledPreCheck();
+      v53 = *(_BYTE *)(v9 + 4041) | 0x10;
+      *(_BYTE *)(v9 + 4041) = v53;
     }
-    if ( (v49 & 8) == 0 && !*(_QWORD *)(v12 + 208) )
+    if ( (v53 & 8) == 0 && !*(_QWORD *)(v12 + 208) )
     {
       LODWORD(v21) = -1073741735;
       WdLogSingleEntry1(2LL, -1073741735LL);
@@ -791,7 +790,7 @@ LABEL_86:
       v10 = 18;
       goto LABEL_240;
     }
-    if ( *(_BYTE *)(v9 + 2721) && (v49 & 0x20) == 0 )
+    if ( *(_BYTE *)(v9 + 2721) && (v53 & 0x20) == 0 )
     {
       LODWORD(v21) = -1073741735;
       WdLogSingleEntry1(2LL, -1073741735LL);
@@ -810,14 +809,14 @@ LABEL_86:
     if ( qword_14016BF30 )
     {
       v55 = (_BYTE *)(v9 + 2716);
-      if ( *(_BYTE *)(v9 + 2716) && (v49 & 1) != 0 && !(_BYTE)word_14016BF1C )
+      if ( *(_BYTE *)(v9 + 2716) && (v53 & 1) != 0 && !(_BYTE)word_14016BF1C )
       {
         qword_14016BF30 = (__int64)a1;
       }
     }
     else
     {
-      if ( (v49 & 1) != 0
+      if ( (v53 & 1) != 0
         || DpiHybridInternalPanelOverride()
         && (*v46 & 0x20) != 0
         && DpiFdoIsPostDevice((__int64)a1)
@@ -859,10 +858,10 @@ LABEL_153:
 LABEL_158:
       LOBYTE(word_14016BF1C) = 0;
 LABEL_159:
-      v57 = v155;
-      if ( v155 )
+      v57 = v154;
+      if ( v154 )
       {
-        *v155 = *(_QWORD *)v46;
+        *v154 = *(_QWORD *)v46;
         *((_DWORD *)v57 + 2) = *(_DWORD *)(v9 + 4048);
       }
       if ( DpiFdoIsPostDevice((__int64)a1) && (v59 & *v46) == 0 && !DeviceExtension[2719] )
@@ -876,35 +875,35 @@ LABEL_159:
       DpiMdmProcessStartAdapter(v58);
       if ( *(_DWORD *)(v9 + 3616) )
       {
-        v61 = *(_QWORD *)(v9 + 48);
-        v62 = *(_QWORD *)(v9 + 40);
+        v60 = *(_QWORD *)(v9 + 48);
+        v61 = *(_QWORD *)(v9 + 40);
+        v162 = 0LL;
+        LODWORD(v162) = 67108861;
         v163 = 0LL;
-        LODWORD(v163) = 67108861;
-        v164 = 0LL;
-        v63 = DpiDxgkDdiDisplayDetectControl(v9, v62, v61, (unsigned int *)&v163);
-        LODWORD(v21) = v63;
-        if ( v63 < 0 )
+        v62 = DpiDxgkDdiDisplayDetectControl(v9, v61, v60, (unsigned int *)&v162);
+        LODWORD(v21) = v62;
+        if ( v62 < 0 )
         {
-          WdLogSingleEntry2(2LL, *(_QWORD *)(v12 + 1128), v63);
+          WdLogSingleEntry2(2LL, *(_QWORD *)(v12 + 1128), v62);
           WdLogGlobalForLineNumber = 15983;
           v10 = 4;
           goto LABEL_240;
         }
       }
-      if ( (unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline(v60) )
+      if ( (unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline() )
       {
-        v64 = DpiFdoInitializePanelBufferControl(a1);
-        LODWORD(v21) = v64;
-        if ( v64 < 0 )
+        v63 = DpiFdoInitializePanelBufferControl(a1);
+        LODWORD(v21) = v63;
+        if ( v63 < 0 )
         {
-          WdLogSingleEntry1(2LL, v64);
+          WdLogSingleEntry1(2LL, v63);
           WdLogGlobalForLineNumber = 16001;
           v10 = 27;
           goto LABEL_240;
         }
       }
       DpiFdoInitializeMipiDsi((__int64)a1);
-      RelatedObjects = DpiFdoCreateRelatedObjects((__int64)a1, *(_DWORD *)(v9 + 2708), (__int64)v143, a4);
+      RelatedObjects = DpiFdoCreateRelatedObjects((__int64)a1, *(_DWORD *)(v9 + 2708), (__int64)v142, a4);
       LODWORD(v21) = RelatedObjects;
       if ( RelatedObjects < 0 )
       {
@@ -916,12 +915,12 @@ LABEL_159:
       if ( (*v46 & 1) != 0 && (int)DpiAcquireCoreSyncAccessSafe((__int64)a1, 1) >= 0 )
       {
         MonitorInitializeAdapterDone(*(PERESOURCE **)(v9 + 4032), (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)a4);
-        DpiReleaseCoreSyncAccessSafe((__int64)a1, 1, v67);
+        DpiReleaseCoreSyncAccessSafe((__int64)a1, 1, v66);
       }
-      v131 = 1;
+      v130 = 1;
       if ( *(_DWORD *)(v9 + 3360) != -1 )
       {
-        Caps = DpiMiracastDdiMiracastQueryCaps(v9, v66, (unsigned int *)(v9 + 3352));
+        Caps = DpiMiracastDdiMiracastQueryCaps(v9, v65, (unsigned int *)(v9 + 3352));
         if ( Caps < 0 )
         {
           WdLogSingleEntry1(4LL, Caps);
@@ -930,8 +929,8 @@ LABEL_159:
           memset((void *)(v9 + 3288), 0, 0x40uLL);
         }
       }
-      v69 = DpiOpenPnpRegistryKey((__int64)a1, 2, 0x20019u, &Handle);
-      if ( v69 >= 0 )
+      v68 = DpiOpenPnpRegistryKey((__int64)a1, 2, 0x20019u, &Handle);
+      if ( v68 >= 0 )
       {
         RtlInitUnicodeString(&DestinationString, L"MiracastDriverName");
         if ( DxgkRetrieveStringFromRegistry(Handle, &DestinationString, v9 + 5000) < 0 )
@@ -943,41 +942,41 @@ LABEL_159:
       }
       else
       {
-        WdLogSingleEntry1(4LL, v69);
+        WdLogSingleEntry1(4LL, v68);
         WdLogGlobalForLineNumber = 16089;
       }
-      v72 = *(_QWORD *)(v9 + 5016);
-      if ( v72 )
+      v71 = *(_QWORD *)(v9 + 5016);
+      if ( v71 )
       {
-        if ( *(_QWORD *)(v72 + 48) && *(_BYTE *)v72 )
+        if ( *(_QWORD *)(v71 + 48) && *(_BYTE *)v71 )
         {
           v31 = bTracingEnabled == 0;
-          *(_BYTE *)v72 = 0;
+          *(_BYTE *)v71 = 0;
           if ( !v31 && (Microsoft_Windows_DxgKrnlEnableBits & 0x20000) != 0 )
           {
-            v130 = *(unsigned __int8 *)(*(_QWORD *)(v9 + 5016) + 2LL);
+            v129 = *(unsigned __int8 *)(*(_QWORD *)(v9 + 5016) + 2LL);
             McTemplateK0pt_EtwWriteTransfer(
               (REGHANDLE *)&DxgkControlGuid_Context,
               &EventDpiFdoThermalActiveCooling,
-              v71,
+              v70,
               a1);
           }
-          v73 = *(_QWORD *)(v9 + 5016);
-          LOBYTE(v70) = *(_BYTE *)(v73 + 2);
-          (*(void (__fastcall **)(_QWORD, __int64))(v73 + 48))(*(_QWORD *)(v73 + 16), v70);
+          v72 = *(_QWORD *)(v9 + 5016);
+          LOBYTE(v69) = *(_BYTE *)(v72 + 2);
+          (*(void (__fastcall **)(_QWORD, __int64))(v72 + 48))(*(_QWORD *)(v72 + 16), v69);
         }
-        v74 = *(_QWORD *)(v9 + 5016);
-        if ( *(_QWORD *)(v74 + 56) && *(_BYTE *)(v74 + 1) )
+        v73 = *(_QWORD *)(v9 + 5016);
+        if ( *(_QWORD *)(v73 + 56) && *(_BYTE *)(v73 + 1) )
         {
           v31 = bTracingEnabled == 0;
-          *(_BYTE *)(v74 + 1) = 0;
+          *(_BYTE *)(v73 + 1) = 0;
           if ( !v31 && (Microsoft_Windows_DxgKrnlEnableBits & 0x20000) != 0 )
           {
-            v130 = *(_DWORD *)(*(_QWORD *)(v9 + 5016) + 4LL);
+            v129 = *(_DWORD *)(*(_QWORD *)(v9 + 5016) + 4LL);
             McTemplateK0pt_EtwWriteTransfer(
               (REGHANDLE *)&DxgkControlGuid_Context,
               &EventDpiFdoThermalPassiveCooling,
-              v71,
+              v70,
               a1);
           }
           (*(void (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)(v9 + 5016) + 56LL))(
@@ -985,11 +984,11 @@ LABEL_159:
             *(unsigned int *)(*(_QWORD *)(v9 + 5016) + 4LL));
         }
       }
-      v75 = DpiFdoInitializeGpuVirtualization((__int64)a1);
-      LODWORD(v21) = v75;
-      if ( v75 < 0 )
+      v74 = DpiFdoInitializeGpuVirtualization((__int64)a1);
+      LODWORD(v21) = v74;
+      if ( v74 < 0 )
       {
-        WdLogSingleEntry1(2LL, v75);
+        WdLogSingleEntry1(2LL, v74);
         WdLogGlobalForLineNumber = 16169;
         v10 = 5;
         goto LABEL_240;
@@ -1005,16 +1004,16 @@ LABEL_159:
                     (__int128 *)&GUID_WDDM_INTERFACE_WAITWAKE,
                     48,
                     1,
-                    v130,
+                    v129,
                     v9 + 2784) >= 0
           && *(_WORD *)(v9 + 2784) == 48
           && *(_WORD *)(v9 + 2786) == 1
           && *(_QWORD *)(v9 + 2816)
           && *(_QWORD *)(v9 + 2824) )
         {
-          v78 = *(_QWORD *)(v9 + 2768);
+          v77 = *(_QWORD *)(v9 + 2768);
           *(_DWORD *)(v9 + 2776) = 0;
-          if ( v78 || (WorkItem = IoAllocateWorkItem(a1), (*(_QWORD *)(v9 + 2768) = WorkItem) != 0LL) )
+          if ( v77 || (WorkItem = IoAllocateWorkItem(a1), (*(_QWORD *)(v9 + 2768) = WorkItem) != 0LL) )
           {
             *(_BYTE *)(v9 + 2726) = 1;
           }
@@ -1024,14 +1023,14 @@ LABEL_159:
             WdLogGlobalForLineNumber = 16231;
           }
         }
-        DXGADAPTER::StartRuntimePowerManagement(*(DXGADAPTER **)(v9 + 4032), v76, v77);
+        DXGADAPTER::StartRuntimePowerManagement(*(DXGADAPTER **)(v9 + 4032), v75, v76);
         if ( *(_BYTE *)(v9 + 5824) )
         {
-          v80 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v9 + 5808), 1u);
-          LODWORD(v21) = v80;
-          if ( v80 < 0 )
+          v79 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v9 + 5808), 1u);
+          LODWORD(v21) = v79;
+          if ( v79 < 0 )
           {
-            WdLogSingleEntry1(2LL, v80);
+            WdLogSingleEntry1(2LL, v79);
             WdLogGlobalForLineNumber = 16253;
             v10 = 22;
             goto LABEL_240;
@@ -1049,73 +1048,73 @@ LABEL_159:
     goto LABEL_159;
   }
 LABEL_218:
-  v81 = DpiFdoOpenDeviceFileObjectIfNeeded((__int64)DeviceExtension);
-  v21 = v81;
-  if ( v81 < 0 )
+  v80 = DpiFdoOpenDeviceFileObjectIfNeeded((__int64)DeviceExtension);
+  v21 = v80;
+  if ( v80 < 0 )
   {
-    WdLogSingleEntry1(2LL, v81);
-    v82 = v132;
+    WdLogSingleEntry1(2LL, v80);
+    v81 = v131;
     v10 = 6;
     WdLogGlobalForLineNumber = 16293;
 LABEL_239:
-    v131 = v82;
+    v130 = v81;
     goto LABEL_240;
   }
   DxgkMiracastQueryMiracastSupportInternal(0LL);
   *(_DWORD *)&DeviceExtension[4 * (*((_DWORD *)DeviceExtension + 69) & 7) + 244] = *((_DWORD *)DeviceExtension + 60);
-  v83 = *((_DWORD *)DeviceExtension + 59);
+  v82 = *((_DWORD *)DeviceExtension + 59);
   ++*((_DWORD *)DeviceExtension + 69);
-  *((_DWORD *)DeviceExtension + 60) = v83;
+  *((_DWORD *)DeviceExtension + 60) = v82;
   *((_DWORD *)DeviceExtension + 59) = 2;
-  if ( v9 && v143 && (int)DxgkCommitGdiViewIds(*(_BYTE *)(v9 + 2847), *(_QWORD *)(v9 + 5896)) < 0 )
+  if ( v9 && v142 && (int)DxgkCommitGdiViewIds(*(_BYTE *)(v9 + 2847), *(_QWORD *)(v9 + 5896)) < 0 )
   {
-    v84 = *((_DWORD *)DeviceExtension + 60);
+    v83 = *((_DWORD *)DeviceExtension + 60);
     --*((_DWORD *)DeviceExtension + 69);
-    *((_DWORD *)DeviceExtension + 59) = v84;
+    *((_DWORD *)DeviceExtension + 59) = v83;
     *((_DWORD *)DeviceExtension + 60) = *(_DWORD *)&DeviceExtension[4 * (*((_DWORD *)DeviceExtension + 69) & 7) + 244];
     WdLogSingleEntry1(2LL, v21);
     v10 = 21;
-    v131 = v132;
+    v130 = v131;
     WdLogGlobalForLineNumber = 16332;
     goto LABEL_240;
   }
   DxgkInvalidateQdcCache();
-  v82 = v132;
-  v131 = v132;
+  v81 = v131;
+  v130 = v131;
   if ( v9 )
   {
-    v85 = !*(_BYTE *)(v9 + 1153) || !*(_BYTE *)(v9 + 480);
-    v86 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v9 + 2848), v85);
-    v21 = v86;
-    if ( v86 >= 0 )
+    v84 = !*(_BYTE *)(v9 + 1153) || !*(_BYTE *)(v9 + 480);
+    v85 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v9 + 2848), v84);
+    v21 = v85;
+    if ( v85 >= 0 )
     {
-      v136 = 1;
-      v131 = v132;
+      v135 = 1;
+      v130 = v131;
       if ( (*(_BYTE *)(v9 + 4041) & 0x20) != 0 )
       {
         goto LABEL_240;
       }
-      v131 = v132;
+      v130 = v131;
       if ( !*(_QWORD *)(v9 + 2872) )
       {
         goto LABEL_240;
       }
-      if ( !*(_BYTE *)(v9 + 1153) || (v88 = 0, !*(_BYTE *)(v9 + 480)) )
+      if ( !*(_BYTE *)(v9 + 1153) || (v87 = 0, !*(_BYTE *)(v9 + 480)) )
       {
-        v88 = 1;
+        v87 = 1;
       }
-      v89 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v9 + 2864), v88);
-      v21 = v89;
-      if ( v89 >= 0 )
+      v88 = IoSetDeviceInterfaceState((PUNICODE_STRING)(v9 + 2864), v87);
+      v21 = v88;
+      if ( v88 >= 0 )
       {
-        v137 = 1;
+        v136 = 1;
       }
       else
       {
         *((_DWORD *)DeviceExtension + 59) = *((_DWORD *)DeviceExtension + 60);
-        v90 = *((_DWORD *)DeviceExtension + 69) - 1;
-        *((_DWORD *)DeviceExtension + 69) = v90;
-        *((_DWORD *)DeviceExtension + 60) = *(_DWORD *)&DeviceExtension[4 * (v90 & 7) + 244];
+        v89 = *((_DWORD *)DeviceExtension + 69) - 1;
+        *((_DWORD *)DeviceExtension + 69) = v89;
+        *((_DWORD *)DeviceExtension + 60) = *(_DWORD *)&DeviceExtension[4 * (v89 & 7) + 244];
         WdLogSingleEntry1(2LL, v21);
         WdLogGlobalForLineNumber = 16379;
         v10 = 24;
@@ -1124,9 +1123,9 @@ LABEL_239:
     else
     {
       *((_DWORD *)DeviceExtension + 59) = *((_DWORD *)DeviceExtension + 60);
-      v87 = *((_DWORD *)DeviceExtension + 69) - 1;
-      *((_DWORD *)DeviceExtension + 69) = v87;
-      *((_DWORD *)DeviceExtension + 60) = *(_DWORD *)&DeviceExtension[4 * (v87 & 7) + 244];
+      v86 = *((_DWORD *)DeviceExtension + 69) - 1;
+      *((_DWORD *)DeviceExtension + 69) = v86;
+      *((_DWORD *)DeviceExtension + 60) = *(_DWORD *)&DeviceExtension[4 * (v86 & 7) + 244];
       WdLogSingleEntry1(2LL, v21);
       WdLogGlobalForLineNumber = 16362;
       v10 = 23;
@@ -1136,19 +1135,19 @@ LABEL_239:
 LABEL_240:
   if ( v9 )
   {
-    v91 = *(_QWORD *)(v9 + 4032);
+    v90 = *(_QWORD *)(v9 + 4032);
   }
   else
   {
-    v91 = 0LL;
+    v90 = 0LL;
   }
-  v92 = v9 + 4032;
+  v91 = v9 + 4032;
   if ( !v9 )
   {
-    v92 = 4032LL;
+    v91 = 4032LL;
   }
   DxgkLogInternalTriageEvent(
-    v91,
+    v90,
     131076LL,
     0xFFFFFFFFLL,
     L"Adapter StartDevice has completed with status %1",
@@ -1159,25 +1158,25 @@ LABEL_240:
     0LL);
   if ( v9 )
   {
-    if ( !*(_QWORD *)v92 || v10 )
+    if ( !*(_QWORD *)v91 || v10 )
     {
       LogAdapterStartTelemetry(v9, (GUID *)a4, v21, v10);
     }
     else
     {
-      DXGADAPTER::AdapterTelemetry(*(_QWORD *)v92, 2, (GUID *)a4, v21, 0);
+      DXGADAPTER::AdapterTelemetry(*(_QWORD *)v91, 2, (GUID *)a4, v21, 0);
     }
     IsPostDevice = DpiFdoIsPostDevice((__int64)a1);
-    v94 = *(_DWORD *)(v9 + 504) != 0 ? 4 : 0;
-    v95 = IsPostDevice;
-    v96 = *(unsigned __int8 *)(v9 + 4040);
-    v97 = (v96 >> 1) & 0x21;
-    v98 = v97 | (2
-               * (v96 & 1 | (2
+    v93 = *(_DWORD *)(v9 + 504) != 0 ? 4 : 0;
+    v94 = IsPostDevice;
+    v95 = *(unsigned __int8 *)(v9 + 4040);
+    v96 = (v95 >> 1) & 0x21;
+    v97 = v96 | (2
+               * (v95 & 1 | (2
                            * (*(_BYTE *)(v9 + 480) & 1 | (2
-                                                        * (v95 | (2
+                                                        * (v94 | (2
                                                                 * (*(_BYTE *)(v9 + 2716) & 1 | (4
-                                                                                              * (v96 & 0x84 | *(_BYTE *)(v9 + 4041) & 1 | (2 * (*(_BYTE *)(v9 + 4040) & 0x38 | v94 | *(_BYTE *)(v9 + 1158) & 1))))))))))));
+                                                                                              * (v95 & 0x84 | *(_BYTE *)(v9 + 4041) & 1 | (2 * (*(_BYTE *)(v9 + 4040) & 0x38 | v93 | *(_BYTE *)(v9 + 1158) & 1))))))))))));
     if ( (int)v21 >= 0 )
     {
       goto LABEL_315;
@@ -1187,74 +1186,74 @@ LABEL_240:
   {
     if ( (int)v21 >= 0 )
     {
-      v98 = 0;
+      v97 = 0;
       goto LABEL_315;
     }
     MicrosoftTelemetryAssertTriggeredMsgKM((__int64)"DpiFdoStartAdapter failed and FdoContext is null");
-    v98 = 0;
+    v97 = 0;
   }
   if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000000) != 0 )
   {
     if ( v9 )
     {
-      v99 = *(_DWORD *)(v9 + 1124);
+      v98 = *(_DWORD *)(v9 + 1124);
     }
     else
     {
-      v99 = 0;
+      v98 = 0;
     }
-    McTemplateK0qqq_EtwWriteTransfer(v94, &DpiFdoStartAdapterFailed, v97, v99, v21, v10);
+    McTemplateK0qqq_EtwWriteTransfer(v93, &DpiFdoStartAdapterFailed, v96, v98, v21, v10);
   }
-  v100 = (_DEVICE_OBJECT *)*((_QWORD *)DeviceExtension + 19);
+  v99 = (_DEVICE_OBJECT *)*((_QWORD *)DeviceExtension + 19);
   DeviceExtension[232] = 1;
-  IoInvalidateDeviceState(v100);
+  IoInvalidateDeviceState(v99);
   if ( *((_DWORD *)DeviceExtension + 59) == 2 )
   {
-    v101 = *((_DWORD *)DeviceExtension + 60);
+    v100 = *((_DWORD *)DeviceExtension + 60);
     --*((_DWORD *)DeviceExtension + 69);
-    *((_DWORD *)DeviceExtension + 59) = v101;
+    *((_DWORD *)DeviceExtension + 59) = v100;
     *((_DWORD *)DeviceExtension + 60) = *(_DWORD *)&DeviceExtension[4 * (*((_DWORD *)DeviceExtension + 69) & 7) + 244];
   }
   if ( v9 )
   {
-    if ( v136 == 1 )
+    if ( v135 == 1 )
     {
       IoSetDeviceInterfaceState((PUNICODE_STRING)(v9 + 2848), 0);
     }
-    if ( v137 == 1 )
+    if ( v136 == 1 )
     {
       IoSetDeviceInterfaceState((PUNICODE_STRING)(v9 + 2864), 0);
     }
     if ( (unsigned int)Feature_Servicing_AdapterFeatureQueryCache__private_IsEnabledDeviceUsageNoInline() )
     {
-      if ( v132 )
+      if ( v131 )
       {
-        v135 = 1;
+        v134 = 1;
 LABEL_271:
         DpiFdoCleanupGpuVirtualization(v9);
         DpiFdoCleanupMipiDsi(v9);
         DpiFdoCleanupDP((_QWORD *)v9);
         DpiFdoCleanupDisplayDiagnostics(v9);
-        if ( v131 == 1 )
+        if ( v130 == 1 )
         {
           DpiFdoDestroyRelatedObjects((__int64)a1, (struct _DXGK_DISPLAY_SCENARIO_CONTEXT *)a4, 1);
         }
-        if ( v143 )
+        if ( v142 )
         {
-          v102 = *(_DWORD *)(v9 + 2708);
-          if ( v102 )
+          v101 = *(_DWORD *)(v9 + 2708);
+          if ( v101 )
           {
             do
             {
               DxgkReleaseGdiViewId(
                 *(_BYTE *)(v9 + 2847),
                 *(_QWORD *)(v9 + 5896),
-                *((_DWORD *)v143 + (unsigned int)--v102),
+                *((_DWORD *)v142 + (unsigned int)--v101),
                 1);
             }
-            while ( v102 );
-            DeviceExtension = v156;
-            v12 = v157;
+            while ( v101 );
+            DeviceExtension = v155;
+            v12 = v156;
           }
         }
         if ( (struct _DEVICE_OBJECT *)qword_14016BF28 == a1 )
@@ -1267,17 +1266,17 @@ LABEL_271:
           LOBYTE(word_14016BF1C) = 0;
           qword_14016BF30 = 0LL;
         }
-        if ( v132 == 1 )
+        if ( v131 == 1 )
         {
-          v103 = (POHANDLE)*((_QWORD *)DeviceExtension + 61);
-          if ( v103 )
+          v102 = (POHANDLE)*((_QWORD *)DeviceExtension + 61);
+          if ( v102 )
           {
-            PoFxUnregisterDevice(v103);
+            PoFxUnregisterDevice(v102);
             *(_QWORD *)(*(_QWORD *)(v9 + 4032) + 3280LL) = 0LL;
             *((_QWORD *)DeviceExtension + 61) = 0LL;
           }
           DpiRemoveAdapter(v9, 0, 0, 0);
-          if ( v135 )
+          if ( v134 )
           {
             DpiFdoCleanupFeatureDatabase((struct _FDO_CONTEXT *)v9);
           }
@@ -1285,45 +1284,45 @@ LABEL_271:
           *(_QWORD *)(v9 + 4032) = 0LL;
         }
         DpiFdoRemoveChildDescriptors((__int64)a1);
-        v104 = *(void (__fastcall **)(_QWORD))(v9 + 2808);
-        if ( v104 )
+        v103 = *(void (__fastcall **)(_QWORD))(v9 + 2808);
+        if ( v103 )
         {
-          v104(*(_QWORD *)(v9 + 2792));
+          v103(*(_QWORD *)(v9 + 2792));
           *(_OWORD *)(v9 + 2784) = 0LL;
           *(_OWORD *)(v9 + 2800) = 0LL;
           *(_OWORD *)(v9 + 2816) = 0LL;
         }
         goto LABEL_289;
       }
-      v135 = 0;
+      v134 = 0;
     }
     DpiFdoCleanupFeatureDatabase((struct _FDO_CONTEXT *)v9);
     goto LABEL_271;
   }
 LABEL_289:
-  if ( v138 == 1 && v12 )
+  if ( v137 == 1 && v12 )
   {
-    if ( !DpiFdoIsMsBddAnchoredDevice((__int64)a1) && !DpiFdoIsPostDevice(v105)
+    if ( !DpiFdoIsMsBddAnchoredDevice((__int64)a1) && !DpiFdoIsPostDevice(v104)
       || (int)DpiFdoStopDeviceAndReleasePostDisplayOwnership((__int64)a1, 1) < 0 )
     {
-      DpiDxgkDdiStopDevice(v12, *((_QWORD *)DeviceExtension + 6), v106);
+      DpiDxgkDdiStopDevice(v12, *((_QWORD *)DeviceExtension + 6), v105);
     }
     if ( v9 )
     {
       *(_BYTE *)(v9 + 4040) &= ~4u;
     }
   }
-  if ( v133 == 1 )
+  if ( v132 == 1 )
   {
     DpiFdoDisconnectInterrupt((__int64)a1);
   }
-  v107 = DeviceExtension[1162];
+  v106 = DeviceExtension[1162];
   if ( (_DWORD)v21 != -1071774208 )
   {
-    v134 = v107 == 0;
-    if ( (_DWORD)v21 != -1071774207 && !v107 )
+    v133 = v106 == 0;
+    if ( (_DWORD)v21 != -1071774207 && !v106 )
     {
-      if ( v138 )
+      if ( v137 )
       {
         goto LABEL_310;
       }
@@ -1332,121 +1331,121 @@ LABEL_289:
         goto LABEL_310;
       }
       DiagnosticInfoArgs = DxgAllocateDiagnosticInfoArgs(2);
-      v109 = DiagnosticInfoArgs;
+      v108 = DiagnosticInfoArgs;
       if ( !DiagnosticInfoArgs )
       {
         goto LABEL_310;
       }
       *DiagnosticInfoArgs = *((_QWORD *)DeviceExtension + 6);
-      v141 = *((_DWORD *)DiagnosticInfoArgs + 54);
+      v140 = *((_DWORD *)DiagnosticInfoArgs + 54);
       if ( (*(int (__fastcall **)(_QWORD, _QWORD *))(v12 + 1344))(*((_QWORD *)DeviceExtension + 19), DiagnosticInfoArgs) >= 0 )
       {
-        if ( *((_DWORD *)v109 + 55) > v141 )
+        if ( *((_DWORD *)v108 + 55) > v140 )
         {
-          *((_DWORD *)v109 + 55) = 0;
+          *((_DWORD *)v108 + 55) = 0;
         }
         DxgCreateLiveDumpWithDriverBlob(
           *((struct _DEVICE_OBJECT **)DeviceExtension + 19),
           0x1B0u,
-          *((int *)v109 + 2),
+          *((int *)v108 + 2),
           (int)v21,
-          v98,
+          v97,
           *(_QWORD *)(v12 + 152),
-          (struct _DXGKARG_COLLECTDIAGNOSTICINFO *)v109);
-        v134 = 0;
+          (struct _DXGKARG_COLLECTDIAGNOSTICINFO *)v108);
+        v133 = 0;
       }
-      DxgFreeDiagnosticInfoArgs((struct _DXGKARG_COLLECTDIAGNOSTICINFO *)v109);
-      if ( v134 )
+      DxgFreeDiagnosticInfoArgs((struct _DXGKARG_COLLECTDIAGNOSTICINFO *)v108);
+      if ( v133 )
       {
 LABEL_310:
         if ( v12 )
         {
-          v110 = *(_QWORD *)(v12 + 152);
+          v109 = *(_QWORD *)(v12 + 152);
         }
         else
         {
-          v110 = 0LL;
+          v109 = 0LL;
         }
-        DxgCreateLiveDumpWithWdLogs(0x193u, 2052LL, (int)v21, v98, v110, 1u);
+        DxgCreateLiveDumpWithWdLogs(0x193u, 2052LL, (int)v21, v97, v109, 1u);
       }
     }
   }
 LABEL_315:
-  if ( v143 )
+  if ( v142 )
   {
-    ExFreePoolWithTag(v143, 0);
+    ExFreePoolWithTag(v142, 0);
   }
   if ( DeviceExtension[1153] && DpiFdoIsPostDevice((__int64)a1) )
   {
     NotifyUserMSBDAIfApplicable();
   }
-  v111 = 0LL;
-  v142 = 0;
+  v110 = 0LL;
+  v141 = 0;
   if ( v9 )
   {
     if ( DeviceExtension[1158] )
     {
-      v112 = *(_QWORD *)(v9 + 1008);
-      if ( v112 )
+      v111 = *(_QWORD *)(v9 + 1008);
+      if ( v111 )
       {
-        v113 = *(__int64 (__fastcall **)(__int64, _QWORD))(v9 + 1064);
-        if ( v113 )
+        v112 = *(__int64 (__fastcall **)(__int64, _QWORD))(v9 + 1064);
+        if ( v112 )
         {
-          v114 = v113(v112, (unsigned int)v21);
-          if ( v114 < 0 )
+          v113 = v112(v111, (unsigned int)v21);
+          if ( v113 < 0 )
           {
-            WdLogSingleEntry2(2LL, *(_QWORD *)(v9 + 1064), v114);
+            WdLogSingleEntry2(2LL, *(_QWORD *)(v9 + 1064), v113);
             WdLogGlobalForLineNumber = 16719;
           }
         }
-        v115 = *(__int64 (__fastcall **)(__int64, __int128 *))(v9 + 1080);
-        if ( v115 )
+        v114 = *(__int64 (__fastcall **)(__int64, __int128 *))(v9 + 1080);
+        if ( v114 )
         {
-          v161 = 0LL;
-          v116 = *(_QWORD *)(v9 + 1008);
           v160 = 0LL;
-          v117 = v115(v116, &v160);
-          if ( v117 < 0 )
+          v115 = *(_QWORD *)(v9 + 1008);
+          v159 = 0LL;
+          v116 = v114(v115, &v159);
+          if ( v116 < 0 )
           {
-            WdLogSingleEntry2(2LL, *(_QWORD *)(v9 + 1080), v117);
+            WdLogSingleEntry2(2LL, *(_QWORD *)(v9 + 1080), v116);
             WdLogGlobalForLineNumber = 16739;
           }
           else
           {
-            v111 = *((_QWORD *)&v160 + 1);
-            *(_DWORD *)(v9 + 1164) = DWORD1(v160);
-            v142 = v161;
+            v110 = *((_QWORD *)&v159 + 1);
+            *(_DWORD *)(v9 + 1164) = DWORD1(v159);
+            v141 = v160;
           }
         }
       }
     }
-    v118 = ExAllocatePool2(POOL_FLAG_PAGED, 0x60uLL, 'trpD');
-    v119 = v118;
-    if ( v118 )
+    v117 = ExAllocatePool2(POOL_FLAG_PAGED, 0x60uLL, 'trpD');
+    v118 = v117;
+    if ( v117 )
     {
-      memset(v118, 0, 0x60uLL);
-      v120 = *((_QWORD *)DeviceExtension + 337);
-      *v119 = 41;
-      v119[13] = (unsigned int)a1 & 0xFFFF00;
-      v119[1] = 96;
-      v119[12] = v21;
-      *((_QWORD *)v119 + 7) = v120;
-      v121 = DxgkDiagCalcDuration1us(&TickCountQuad);
-      v122 = *(_QWORD *)(v9 + 5896);
-      v119[16] = v121;
-      v119[17] = *(_DWORD *)(v9 + 4048);
-      v119[22] = v142;
-      v119[18] = v98;
-      *((_QWORD *)v119 + 10) = v111;
-      DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v119, v122);
-      ExFreePoolWithTag(v119, 'trpD');
+      memset(v117, 0, 0x60uLL);
+      v119 = *((_QWORD *)DeviceExtension + 337);
+      *v118 = 41;
+      v118[13] = (unsigned int)a1 & 0xFFFF00;
+      v118[1] = 96;
+      v118[12] = v21;
+      *((_QWORD *)v118 + 7) = v119;
+      v120 = DxgkDiagCalcDuration1us(&TickCountQuad);
+      v121 = *(_QWORD *)(v9 + 5896);
+      v118[16] = v120;
+      v118[17] = *(_DWORD *)(v9 + 4048);
+      v118[22] = v141;
+      v118[18] = v97;
+      *((_QWORD *)v118 + 10) = v110;
+      DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v118, v121);
+      ExFreePoolWithTag(v118, 'trpD');
     }
     if ( (struct _DEVICE_OBJECT *)qword_14016C1C8 == a1 )
     {
-      v123 = *(_QWORD *)(v9 + 40);
-      if ( v123 )
+      v122 = *(_QWORD *)(v9 + 40);
+      if ( v122 )
       {
-        if ( *(_QWORD *)(v123 + 408) )
+        if ( *(_QWORD *)(v122 + 408) )
         {
           SendBDDDiagTelemetry(v9);
         }
@@ -1455,24 +1454,24 @@ LABEL_315:
   }
   else
   {
-    v124 = ExAllocatePool2(POOL_FLAG_PAGED, 0x40uLL, 'trpD');
-    v125 = v124;
-    if ( v124 )
+    v123 = ExAllocatePool2(POOL_FLAG_PAGED, 0x40uLL, 'trpD');
+    v124 = v123;
+    if ( v123 )
     {
-      memset(v124, 0, 0x40uLL);
-      v126 = DxgkDiagCalcDuration1us(&TickCountQuad);
-      v125[10] = 0;
-      *((_QWORD *)v125 + 4) = 0LL;
-      *v125 = 6;
-      v125[1] = 64;
-      *((_QWORD *)v125 + 1) = 0LL;
-      *((_OWORD *)v125 + 1) = 0LL;
-      v125[12] = 35;
-      v125[13] = (unsigned int)a1 & 0xFFFF00;
-      v125[14] = v126;
-      v125[15] = v21;
-      DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v125, 0x200000000LL);
-      ExFreePoolWithTag(v125, 'trpD');
+      memset(v123, 0, 0x40uLL);
+      v125 = DxgkDiagCalcDuration1us(&TickCountQuad);
+      v124[10] = 0;
+      *((_QWORD *)v124 + 4) = 0LL;
+      *v124 = 6;
+      v124[1] = 64;
+      *((_QWORD *)v124 + 1) = 0LL;
+      *((_OWORD *)v124 + 1) = 0LL;
+      v124[12] = 35;
+      v124[13] = (unsigned int)a1 & 0xFFFF00;
+      v124[14] = v125;
+      v124[15] = v21;
+      DxgkWriteDiagEntry((struct _DXGK_DIAG_HEADER *)v124, 0x200000000LL);
+      ExFreePoolWithTag(v124, 'trpD');
     }
   }
   return (unsigned int)v21;

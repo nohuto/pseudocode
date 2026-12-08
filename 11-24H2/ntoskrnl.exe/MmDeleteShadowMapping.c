@@ -55,7 +55,7 @@ _QWORD *__fastcall MmDeleteShadowMapping(unsigned __int64 a1, unsigned __int64 a
     KiStackAttachProcess(PsInitialSystemProcess, 0, (__int64)v16);
   }
   --CurrentThread->SpecialApcDisable;
-  v11 = KeAbPreAcquire((__int64)&qword_140E2EEF0, 0LL, 0LL);
+  v11 = KeAbPreAcquire((__int64)&qword_140E2EEF0, 0LL);
   v12 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2EEF0, 0LL);
   v13 = v11;
   if ( v12 )

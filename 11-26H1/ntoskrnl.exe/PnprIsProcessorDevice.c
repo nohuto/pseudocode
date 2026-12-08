@@ -11,8 +11,8 @@
 
 char __fastcall PnprIsProcessorDevice(PDEVICE_OBJECT Pdo, char a2, unsigned int *a3, void *a4)
 {
-  char v7; // bl
-  unsigned int v8; // edi
+  char v6; // bl
+  unsigned int v7; // edi
   unsigned int Data; // [rsp+40h] [rbp-18h] BYREF
   ULONG RequiredSize; // [rsp+44h] [rbp-14h] BYREF
   PZZWSTR SymbolicLinkList; // [rsp+48h] [rbp-10h] BYREF
@@ -22,7 +22,7 @@ char __fastcall PnprIsProcessorDevice(PDEVICE_OBJECT Pdo, char a2, unsigned int 
   RequiredSize = 0;
   SymbolicLinkList = 0LL;
   Type = 0;
-  v7 = 0;
+  v6 = 0;
   if ( a2 )
   {
     if ( IoGetDeviceInterfaces(&GUID_DEVICE_PROCESSOR, Pdo, 0, &SymbolicLinkList) >= 0 )
@@ -33,10 +33,10 @@ char __fastcall PnprIsProcessorDevice(PDEVICE_OBJECT Pdo, char a2, unsigned int 
         if ( IoGetDevicePropertyData(Pdo, &PROCESSOR_NUMBER_PKEY, 0, 0, 4u, &Data, &RequiredSize, &Type) >= 0
           && Type == 7 )
         {
-          v8 = Data;
-          if ( (int)HalGetProcessorIdByNtNumber(Data, (__int64)a4) >= 0 )
+          v7 = Data;
+          if ( (int)HalGetProcessorIdByNtNumber(Data) >= 0 )
           {
-            *a3 = v8;
+            *a3 = v7;
             return 1;
           }
         }
@@ -49,5 +49,5 @@ char __fastcall PnprIsProcessorDevice(PDEVICE_OBJECT Pdo, char a2, unsigned int 
     *a3 = -1;
     return 1;
   }
-  return v7;
+  return v6;
 }

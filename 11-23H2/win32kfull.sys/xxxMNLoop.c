@@ -48,34 +48,33 @@ __int64 __fastcall xxxMNLoop(__int64 **a1, __int64 a2, __int64 a3, int a4)
   int v22; // eax
   int v23; // esi
   __int64 v24; // rdx
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // r8
-  bool v28; // zf
-  struct tagTHREADINFO *v29; // rax
-  _QWORD *v30; // rsi
+  __int64 v25; // rcx
+  __int64 v26; // r8
+  bool v27; // zf
+  struct tagTHREADINFO *v28; // rax
+  struct tagWND *v29; // rsi
   __int64 SysMenuPtr; // rax
-  __int64 v32; // rcx
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  __int64 v35; // r8
-  __int64 v36[2]; // [rsp+38h] [rbp-29h] BYREF
-  __int64 v37; // [rsp+48h] [rbp-19h]
-  __int128 v38; // [rsp+50h] [rbp-11h] BYREF
-  __int64 v39; // [rsp+60h] [rbp-1h]
-  __int64 v40[2]; // [rsp+68h] [rbp+7h] BYREF
-  __int128 v41; // [rsp+78h] [rbp+17h]
-  __int128 v42; // [rsp+88h] [rbp+27h]
-  int v43; // [rsp+D0h] [rbp+6Fh] BYREF
+  __int64 v31; // rcx
+  __int64 v32; // rdx
+  __int64 v33; // rcx
+  __int64 v34; // r8
+  __int64 v35[2]; // [rsp+38h] [rbp-29h] BYREF
+  __int64 v36; // [rsp+48h] [rbp-19h]
+  __int128 v37; // [rsp+50h] [rbp-11h] BYREF
+  __int64 v38; // [rsp+60h] [rbp-1h]
+  __int64 v39[2]; // [rsp+68h] [rbp+7h] BYREF
+  __int128 v40; // [rsp+78h] [rbp+17h]
+  __int128 v41; // [rsp+88h] [rbp+27h]
+  int v42; // [rsp+D0h] [rbp+6Fh] BYREF
 
   *(_DWORD *)(a2 + 8) |= 4u;
-  v39 = 0LL;
-  *(_OWORD *)v40 = 0LL;
+  v38 = 0LL;
+  *(_OWORD *)v39 = 0LL;
   v5 = 1;
   *(_DWORD *)(a2 + 24) = 0;
+  v40 = 0LL;
   v41 = 0LL;
-  v42 = 0LL;
-  v38 = 0LL;
+  v37 = 0LL;
   *(_DWORD *)(a2 + 12) = *(_DWORD *)(gptiCurrent + 772LL);
   *(_DWORD *)(a2 + 16) = *(_DWORD *)(gptiCurrent + 776LL);
   *(_DWORD *)(*(_QWORD *)(gptiCurrent + 440LL) + 396LL) &= ~0x40u;
@@ -87,7 +86,7 @@ __int64 __fastcall xxxMNLoop(__int64 **a1, __int64 a2, __int64 a3, int a4)
     {
       if ( (*v10 & 0x800) == 0 && *(_QWORD *)(**a1 + 8) )
       {
-        ThreadLockAlways(*(_QWORD *)(**a1 + 8), (__int64)&v38);
+        ThreadLockAlways(*(_QWORD *)(**a1 + 8), (__int64)&v37);
         if ( (*(_DWORD *)**a1 & 8) == 0 || (v11 = 1LL, (*(_DWORD *)**a1 & 4) != 0) )
         {
           v11 = 0LL;
@@ -103,31 +102,31 @@ LABEL_80:
       *(_DWORD *)(a2 + 8) &= 0xFFFFFEFB;
       xxxEndMenuLoop(a2, **a1);
       xxxMNReleaseCapture(a2);
-      xxxInternalGetMessage(v40, 0LL, 512, 512, 2, 0);
+      xxxInternalGetMessage(v39, 0LL, 512, 512, 2, 0);
       return *(unsigned int *)(a2 + 24);
     }
     if ( (*(_DWORD *)**a1 & 0x40) != 0 )
     {
-      *(_QWORD *)&v41 = 2LL;
+      *(_QWORD *)&v40 = 2LL;
       v15 = a4 != 0 ? 518 : 516;
     }
     else
     {
-      *(_QWORD *)&v41 = 1LL;
+      *(_QWORD *)&v40 = 1LL;
       v15 = a4 != 0 ? 515 : 513;
     }
-    LODWORD(v40[1]) = v15;
+    LODWORD(v39[1]) = v15;
     v16 = *a1;
-    *((_QWORD *)&v41 + 1) = a3;
+    *((_QWORD *)&v40 + 1) = a3;
     if ( *(_QWORD *)(*v16 + 16) )
     {
-      v40[0] = **(_QWORD **)(**a1 + 16);
+      v39[0] = **(_QWORD **)(**a1 + 16);
     }
     else
     {
-      v40[0] = 0LL;
+      v39[0] = 0LL;
     }
-    xxxHandleMenuMessages((__int64)v40, a2, a1);
+    xxxHandleMenuMessages((__int64)v39, a2, a1);
   }
   v17 = *(_DWORD *)(a2 + 8);
   if ( (v17 & 0x100) == 0 )
@@ -138,7 +137,7 @@ LABEL_80:
       {
         goto LABEL_80;
       }
-      if ( !(unsigned int)xxxInternalGetMessage(v40, 0LL, 0, 0, 2, 0) )
+      if ( !(unsigned int)xxxInternalGetMessage(v39, 0LL, 0, 0, 2, 0) )
       {
         goto LABEL_61;
       }
@@ -164,8 +163,8 @@ LABEL_80:
       {
         goto LABEL_38;
       }
-      v21 = v40[1];
-      if ( LODWORD(v40[1]) == 515 )
+      v21 = v39[1];
+      if ( LODWORD(v39[1]) == 515 )
       {
         break;
       }
@@ -177,7 +176,7 @@ LABEL_39:
       }
 LABEL_43:
       *(_DWORD *)(gptiCurrent + 496LL) |= 0x200000u;
-      if ( !(unsigned int)xxxInternalGetMessage(v40, 0LL, v40[1], v40[1], 1, 0) )
+      if ( !(unsigned int)xxxInternalGetMessage(v39, 0LL, v39[1], v39[1], 1, 0) )
       {
         v22 = *(_DWORD *)(gptiCurrent + 496LL);
         if ( (v22 & 0x200000) != 0 )
@@ -197,25 +196,25 @@ LABEL_61:
           {
             if ( *(_QWORD *)(**a1 + 8) )
             {
-              ThreadLockAlways(*(_QWORD *)(**a1 + 8), (__int64)&v38);
+              ThreadLockAlways(*(_QWORD *)(**a1 + 8), (__int64)&v37);
               xxxSendMessage(*(_QWORD *)(**a1 + 8), 289LL, 2LL);
-              ThreadUnlock1(v26, v25, v27);
+              ThreadUnlock1(v25, v24, v26);
             }
             v5 = 0;
           }
           else
           {
-            v28 = *(_QWORD *)(a2 + 96) == 0LL;
-            v43 = 0;
-            xxxWaitMessageEx(0x3CFFu, !v28, (enum SLEEP_STATUS *)&v43);
+            v27 = *(_QWORD *)(a2 + 96) == 0LL;
+            v42 = 0;
+            xxxWaitMessageEx(0x3CFFu, !v27, (enum SLEEP_STATUS *)&v42);
             if ( (unsigned int)IsShellFrameHangResilient(gptiCurrent) )
             {
-              if ( v43 )
+              if ( v42 )
               {
-                v29 = SlowAppThreadInShellFrame(gptiCurrent, 0LL, 0LL, 1);
-                if ( v29 )
+                v28 = SlowAppThreadInShellFrame(gptiCurrent, 0LL, 0LL, 1);
+                if ( v28 )
                 {
-                  TryDetachShellFrame(gptiCurrent, (__int64)v29, v43 == 2, 0);
+                  TryDetachShellFrame(gptiCurrent, (__int64)v28, v42 == 2, 0);
                 }
               }
             }
@@ -226,20 +225,20 @@ LABEL_61:
       *(_DWORD *)(gptiCurrent + 496LL) &= ~0x200000u;
       v23 = 0;
 LABEL_48:
-      if ( (unsigned int)xxxCallMsgFilter((unsigned int *)v40, 2u) )
+      if ( (unsigned int)xxxCallMsgFilter((unsigned int *)v39, 2) )
       {
         if ( v23 )
         {
-          xxxInternalGetMessage(v40, 0LL, v40[1], v40[1], 1, 0);
+          xxxInternalGetMessage(v39, 0LL, v39[1], v39[1], 1, 0);
         }
 LABEL_60:
         v5 = 1;
         goto LABEL_73;
       }
-      if ( !(unsigned int)xxxHandleMenuMessages((__int64)v40, a2, a1) )
+      if ( !(unsigned int)xxxHandleMenuMessages((__int64)v39, a2, a1) )
       {
-        xxxTranslateMessage((__int64)v40, 0);
-        xxxDispatchMessage((__int64)v40, v24);
+        xxxTranslateMessage((__int64)v39, 0);
+        xxxDispatchMessage((__int64)v39);
       }
       if ( (*(_DWORD *)(a2 + 8) & 4) == 0
         || (*(_DWORD *)**a1 & 0x8000) != 0
@@ -247,11 +246,11 @@ LABEL_60:
       {
         goto LABEL_80;
       }
-      if ( LODWORD(v40[1]) == 280 )
+      if ( LODWORD(v39[1]) == 280 )
       {
         goto LABEL_61;
       }
-      if ( LODWORD(v40[1]) != 275 && LODWORD(v40[1]) != 15 )
+      if ( LODWORD(v39[1]) != 275 && LODWORD(v39[1]) != 15 )
       {
         goto LABEL_60;
       }
@@ -262,40 +261,40 @@ LABEL_73:
     {
       goto LABEL_43;
     }
-    if ( (unsigned int)FindNCHit(*(_QWORD *)(**a1 + 8), SDWORD2(v41)) == 2 )
+    if ( (unsigned int)FindNCHit(*(_QWORD *)(**a1 + 8), SDWORD2(v40)) == 2 )
     {
-      SmartObjStackRefBase<tagMENU>::Init(v36, 0LL);
-      v37 = 0LL;
-      xxxInternalGetMessage(v40, 0LL, v40[1], v40[1], 1, 0);
+      SmartObjStackRefBase<tagMENU>::Init(v35, 0LL);
+      v36 = 0LL;
+      xxxInternalGetMessage(v39, 0LL, v39[1], v39[1], 1, 0);
       if ( (*(_DWORD *)(a2 + 8) & 4) == 0 || (*(_DWORD *)**a1 & 0x8000) != 0 )
       {
         goto LABEL_79;
       }
       if ( *(_QWORD *)(**a1 + 8) )
       {
-        v30 = *(_QWORD **)(**a1 + 8);
-        ThreadLockAlways((__int64)v30, (__int64)&v38);
-        SysMenuPtr = xxxGetSysMenuPtr(v30);
-        v37 = 0LL;
-        SmartObjStackRefBase<tagMENU>::operator=(v36, SysMenuPtr);
-        v32 = v37;
-        if ( !v37 )
+        v29 = *(struct tagWND **)(**a1 + 8);
+        ThreadLockAlways((__int64)v29, (__int64)&v37);
+        SysMenuPtr = xxxGetSysMenuPtr(v29);
+        v36 = 0LL;
+        SmartObjStackRefBase<tagMENU>::operator=(v35, SysMenuPtr);
+        v31 = v36;
+        if ( !v36 )
         {
-          v32 = *(_QWORD *)v36[0];
+          v31 = *(_QWORD *)v35[0];
         }
-        if ( (GetMenuState(v32, 0xF120u) & 3) == 0 )
+        if ( (GetMenuState(v31, 0xF120u) & 3) == 0 )
         {
-          PostMessage((unsigned __int64)v30, 274LL, 0xF120uLL, 0LL);
+          PostMessage(v29, 0x112u, 0xF120uLL, 0LL);
         }
-        ThreadUnlock1(v34, v33, v35);
+        ThreadUnlock1(v33, v32, v34);
 LABEL_79:
-        SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v36);
+        SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v35);
         goto LABEL_80;
       }
-      SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v36);
+      SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v35);
     }
 LABEL_38:
-    v21 = v40[1];
+    v21 = v39[1];
     goto LABEL_39;
   }
   xxxMNReleaseCapture(a2);

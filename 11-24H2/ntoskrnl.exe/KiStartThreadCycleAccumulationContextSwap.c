@@ -130,9 +130,9 @@ void __fastcall KiStartThreadCycleAccumulationContextSwap(__int64 a1, __int64 a2
         {
           v64 = *(_QWORD *)(v9 + 200);
           InternalData = HalpTimerGetInternalData(v9);
-          if ( *(__int64 (**)(__int64))(v9 + 112) == HalpHpetQueryCounter )
+          if ( *(__int64 (**)())(v9 + 112) == HalpHpetQueryCounter )
           {
-            Counter = HalpHpetQueryCounter(InternalData);
+            Counter = HalpHpetQueryCounter();
           }
           else
           {
@@ -287,9 +287,9 @@ LABEL_70:
       {
         v76 = *(_QWORD *)(v9 + 200);
         v77 = HalpTimerGetInternalData(v9);
-        if ( *(__int64 (**)(__int64))(v9 + 112) == HalpHpetQueryCounter )
+        if ( *(__int64 (**)())(v9 + 112) == HalpHpetQueryCounter )
         {
-          v78 = HalpHpetQueryCounter(v77);
+          v78 = HalpHpetQueryCounter();
         }
         else
         {

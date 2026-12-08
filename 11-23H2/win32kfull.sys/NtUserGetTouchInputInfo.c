@@ -59,7 +59,7 @@ LABEL_12:
   v10 = *(_QWORD *)(gptiCurrent + 1120LL);
   if ( v10 == a1 )
   {
-    FreeTouchInputInfo(v10, 1LL);
+    FreeTouchInputInfo(v10);
     *(_QWORD *)(gptiCurrent + 1120LL) = 0LL;
   }
 LABEL_13:

@@ -56,10 +56,10 @@ __int64 __fastcall MiFreeMdlPageRun(ULONG_PTR BugCheckParameter2, unsigned __int
   {
     v11 = 4;
   }
-  v12 = (v9 + 6) | 0x10;
+  v12 = ((a3 & 1) + 6) | 0x10;
   if ( CurrentIrql != 2 )
   {
-    v12 = v9 + 6;
+    v12 = (a3 & 1) + 6;
   }
   if ( (a4 & 1) != 0 )
   {

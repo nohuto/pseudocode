@@ -13,7 +13,6 @@ void __fastcall TcpQuerySecurityTcbWorkQueueRoutine(PVOID *P)
   PVOID *v3; // rdi
   _QWORD *v4; // rbp
   __int64 v5; // rcx
-  __int64 v6; // rdx
 
   do
   {
@@ -32,7 +31,7 @@ void __fastcall TcpQuerySecurityTcbWorkQueueRoutine(PVOID *P)
       *(_QWORD *)v2[4] = 0LL;
     }
     ((void (__fastcall *)(PVOID, _QWORD, __int64))v3[2])(v3[3], 0LL, 8LL);
-    TcpDereferenceTcb((__int64)v3[1], v6);
+    TcpDereferenceTcb((__int64)v3[1]);
     ExFreePoolWithTag(v3, 0);
   }
   while ( P );

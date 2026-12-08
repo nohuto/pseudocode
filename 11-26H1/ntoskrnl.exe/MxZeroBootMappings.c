@@ -19,10 +19,7 @@ void __fastcall MxZeroBootMappings(unsigned __int64 a1, unsigned __int64 a2, int
   unsigned __int64 v8; // rdx
   unsigned __int64 KernelWaitTime; // rcx
   __int64 v10; // r8
-  __int64 v11; // rdx
-  int v12; // ecx
-  int v13; // eax
-  __int64 v14; // [rsp+70h] [rbp+8h] BYREF
+  int v11; // ecx
 
   if ( a1 < a2 )
   {
@@ -80,19 +77,15 @@ LABEL_26:
     }
     MiFreeBootPageTable((v6 >> 12) & 0xFFFFFFFFFFLL);
 LABEL_21:
-    v11 = 0LL;
-    v12 = 0;
-    v14 = 0LL;
+    v11 = 0;
     if ( v5 >= 0xFFFFF6FB7DBED000uLL && v5 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v13 = MiSanitizeShadowPxe(0LL, (__int64)&v14);
-      v11 = v14;
-      v12 = v13;
+      v11 = MiSanitizeShadowPxe();
     }
-    *(_QWORD *)v5 = v11;
-    if ( v12 )
+    *(_QWORD *)v5 = 0LL;
+    if ( v11 )
     {
-      MiWritePteShadow(v5, v11);
+      MiWritePteShadow(v5);
     }
     goto LABEL_26;
   }

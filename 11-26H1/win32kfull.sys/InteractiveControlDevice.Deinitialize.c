@@ -29,10 +29,10 @@ void __fastcall InteractiveControlDevice::Deinitialize(InteractiveControlDevice 
   v1 = *((_QWORD *)this + 44);
   if ( v1 )
   {
-    FindTimer(0LL, v1, 4LL, 1LL, 0LL);
+    FindTimer(0LL, v1, 4u, 1, 0LL);
     *((_QWORD *)this + 44) = 0LL;
   }
-  InteractiveControlDevice::SetFocus((__int64)this, 0LL, *((unsigned int *)this + 16), 0LL);
+  InteractiveControlDevice::SetFocus((__int64)this, 0LL, *((_DWORD *)this + 16), 0);
   v3 = (SimpleHapticsController *)*((_QWORD *)this + 48);
   if ( v3 )
   {

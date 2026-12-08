@@ -8,10 +8,10 @@
  *     KiAccessPage
  */
 
-int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
+int __fastcall sub_140BF1680(__int64 a1, const char *a2, unsigned int a3)
 {
   char v4; // r15
-  __int64 *v5; // r14
+  unsigned __int8 *v5; // r14
   const char *v6; // rax
   unsigned __int64 v7; // rcx
   ULONG_PTR v8; // rbx
@@ -80,9 +80,9 @@ int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
   v67 = (__int64)a2;
   v4 = a3;
   *(_DWORD *)(a1 + 2120) += a3;
-  v5 = a2;
-  v6 = (const char *)a2;
-  v7 = (unsigned __int64)a2 + a3;
+  v5 = (unsigned __int8 *)a2;
+  v6 = a2;
+  v7 = (unsigned __int64)&a2[a3];
   if ( (unsigned __int64)a2 < v7 )
   {
     do
@@ -92,7 +92,7 @@ int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
     }
     while ( (unsigned __int64)v6 < v7 );
   }
-  v8 = (ULONG_PTR)a2 - 6;
+  v8 = (ULONG_PTR)(a2 - 6);
   v9 = *(_DWORD *)(a1 + 2100);
   v10 = *(_QWORD *)(a1 + 2104);
   v65 = v10;
@@ -142,7 +142,7 @@ int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
             }
           }
           KeGuardCheckICall(v8);
-          v61 = KiAccessPage((__int64 (*)(void))v8, (__int64)v5, *v5);
+          v61 = KiAccessPage((__int64 (*)(void))v8, (__int64)v5);
           v24 = v61;
           if ( v17 )
           {
@@ -193,7 +193,7 @@ int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
             }
           }
           KeGuardCheckICall(v8);
-          v34 = KiAccessPage((__int64 (*)(void))v8, (__int64)(v5 + 1), v5[1]);
+          v34 = KiAccessPage((__int64 (*)(void))v8, (__int64)(v5 + 8));
           if ( v27 )
           {
             _InterlockedAnd(v27, ~(1 << ((*(_DWORD *)(a1 + 2520) >> 9) & 0x1F)));
@@ -211,11 +211,11 @@ int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
         }
         v12 -= 16;
         v10 = __ROL8__(v26 ^ v34, v9);
-        v5 += 2;
+        v5 += 16;
         v69 = v12;
       }
       while ( v12 >= 8 );
-      v35 = __ROL8__(v65 ^ ((unsigned __int64)v5 - v67), 17) ^ v65 ^ ((unsigned __int64)v5 - v67);
+      v35 = __ROL8__(v65 ^ (unsigned __int64)&v5[-v67], 17) ^ v65 ^ (unsigned __int64)&v5[-v67];
       v9 = ((unsigned __int8)(v35 ^ ((v35 * (unsigned __int128)0x7010008004002001uLL) >> 64)) ^ (unsigned __int8)v9) & 0x3F;
       if ( !v9 )
       {
@@ -265,7 +265,7 @@ int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
           }
         }
         KeGuardCheckICall(v8);
-        v47 = KiAccessPage((__int64 (*)(void))v8, (__int64)v5, *v5);
+        v47 = KiAccessPage((__int64 (*)(void))v8, (__int64)v5);
         if ( v41 )
         {
           _InterlockedAnd(v41, ~(1 << ((*(_DWORD *)(a1 + 2520) >> 9) & 0x1F)));
@@ -277,7 +277,7 @@ int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
       {
         v47 = 0LL;
       }
-      ++v5;
+      v5 += 8;
       v10 = __ROL8__(v47 ^ v10, v9);
       v37 -= 8;
       --v38;
@@ -322,7 +322,7 @@ int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
         }
       }
       KeGuardCheckICall(v8);
-      v56 = KiAccessPage((__int64 (*)(void))v8, (__int64)v5, *v5);
+      v56 = KiAccessPage((__int64 (*)(void))v8, (__int64)v5);
       if ( v49 )
       {
         _InterlockedAnd(v49, ~(1 << ((*(_DWORD *)(a1 + 2520) >> 9) & 0x1F)));
@@ -334,12 +334,11 @@ int __fastcall sub_140BF1680(__int64 a1, __int64 *a2, unsigned int a3)
       v56 = 0LL;
     }
     v67 = v56;
-    v5 = &v67;
+    v5 = (unsigned __int8 *)&v67;
   }
   for ( ; v37; --v37 )
   {
-    v57 = *(unsigned __int8 *)v5;
-    v5 = (__int64 *)((char *)v5 + 1);
+    v57 = *v5++;
     v10 = __ROL8__(v57 ^ v10, v66);
   }
   for ( i = v10; ; i ^= v10 )

@@ -12,7 +12,7 @@
 
 __m128i *__fastcall SymCryptParallelSha256Append(__int64 a1, unsigned __int64 a2, unsigned __int64 a3, __m128i *a4)
 {
-  __int64 v8; // r9
+  unsigned int v8; // r9d
   unsigned __int64 v10; // rdx
   __int64 v11; // rcx
   __int64 v12; // rax
@@ -21,10 +21,10 @@ __m128i *__fastcall SymCryptParallelSha256Append(__int64 a1, unsigned __int64 a2
 
   memset(v14, 0, sizeof(v14));
   memset(v13, 0, sizeof(v13));
-  v8 = ((_DWORD)a2 + 3) & 0xFFFFFFFC;
+  v8 = (a2 + 3) & 0xFFFFFFFC;
   if ( a2 < 2 )
   {
-    return (__m128i *)SymCryptParallelSha256AppendBytes_serial(a1, a2, a3, v8);
+    return (__m128i *)SymCryptParallelSha256AppendBytes_serial(a1, a2, a3);
   }
   v10 = 0LL;
   do
@@ -37,12 +37,12 @@ __m128i *__fastcall SymCryptParallelSha256Append(__int64 a1, unsigned __int64 a2
     *(_QWORD *)(v12 + 40) -= a3;
   }
   while ( v10 < a2 );
-  while ( v10 < (unsigned int)v8 )
+  while ( v10 < v8 )
   {
     v14[v10] = v14[0];
     v13[v10++] = v13[0];
   }
-  if ( (_DWORD)v8 == 8 )
+  if ( v8 == 8 )
   {
     return (__m128i *)SymCryptParallelSha256AppendBlocks_ymm((__int64 *)v14, v13, a3, (__int64)a4);
   }

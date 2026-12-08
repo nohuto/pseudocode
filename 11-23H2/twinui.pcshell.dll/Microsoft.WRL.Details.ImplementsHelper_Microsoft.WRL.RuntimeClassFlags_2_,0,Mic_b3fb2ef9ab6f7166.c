@@ -30,7 +30,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   else
   {
-    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_a4b478cf_3ccf_4df0_a436_4b3b1474998b, a3, a1 + 40);
+    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_a4b478cf_3ccf_4df0_a436_4b3b1474998b);
     CanCastTo = 0;
     if ( IsEqualGUID )
     {
@@ -40,8 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IServiceProvider>::CanCastTo(
                     (__int64)v5 + 8,
-                    v6,
-                    (__int64)v4);
+                    v6);
       if ( CanCastTo == -2147467262 )
       {
         CanCastTo = -2147467262;

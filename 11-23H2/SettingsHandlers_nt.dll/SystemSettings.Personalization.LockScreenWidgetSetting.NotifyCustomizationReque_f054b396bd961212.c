@@ -39,7 +39,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Notify
         *(_QWORD *)(a1 + 40) = v2;
         *(_QWORD *)(a1 + 48) = 0LL;
         *(_BYTE *)(a1 + 56) = 1;
-        if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(a1 + 32) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_6;
         }

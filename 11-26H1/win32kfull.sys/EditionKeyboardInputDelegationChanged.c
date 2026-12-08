@@ -12,31 +12,25 @@
 void __fastcall EditionKeyboardInputDelegationChanged(__int64 a1, int a2)
 {
   __int64 KeyboardDelegationTargetQ; // rax
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   char DelegationFlags; // al
-  __int64 v7; // rax
-  int v8; // edx
-  __int64 *v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // rax
-  int v12; // edx
-  int v13; // ecx
-  __int64 v14; // r8
-  __int64 v15; // rdx
-  int v16; // ecx
-  __int64 v17; // r8
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // r9
+  __int64 v6; // rax
+  __int64 v7; // rdx
+  __int64 *v8; // rcx
+  __int64 v9; // rax
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // rdx
 
   if ( a2 )
   {
     KeyboardDelegationTargetQ = GetKeyboardDelegationTargetQ();
     if ( KeyboardDelegationTargetQ
       && *(_QWORD *)(KeyboardDelegationTargetQ + 136)
-      && (*(_DWORD *)(W32GetUserSessionState(v4, v3, v5) + 68152) & 0x80u) == 0 )
+      && (*(_DWORD *)(W32GetUserSessionState(v4, v3) + 68152) & 0x80u) == 0 )
     {
       xxxApplyGlobalInputSettings();
     }
@@ -45,30 +39,30 @@ void __fastcall EditionKeyboardInputDelegationChanged(__int64 a1, int a2)
   }
   else
   {
-    v7 = PtiFromThreadId(a1);
-    if ( v7 )
+    v6 = PtiFromThreadId(a1);
+    if ( v6 )
     {
-      v11 = *(_QWORD *)(v7 + 464);
-      if ( v11 )
+      v9 = *(_QWORD *)(v6 + 464);
+      if ( v9 )
       {
-        v9 = *(__int64 **)(v11 + 136);
-        if ( v9 )
+        v8 = *(__int64 **)(v9 + 136);
+        if ( v8 )
         {
-          zzzDelegateInputFocusLostWindowEvent(v9, 0xEu);
+          zzzDelegateInputFocusLostWindowEvent(v8, 14);
         }
       }
     }
-    if ( *(_QWORD *)(W32GetUserSessionState((_DWORD)v9, v8, v10) + 20056) )
+    if ( *(_QWORD *)(W32GetUserSessionState(v8, v7) + 20056) )
     {
-      v15 = *(_QWORD *)(W32GetUserSessionState(v13, v12, v14) + 20056);
-      if ( *(_QWORD *)(v15 + 136) )
+      v12 = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 20056);
+      if ( *(_QWORD *)(v12 + 136) )
       {
-        v18 = *(unsigned int *)(W32GetUserSessionState(v16, v15, v17) + 68152);
-        if ( (v18 & 0x80u) == 0LL )
+        v14 = *(unsigned int *)(W32GetUserSessionState(v13, v12) + 68152);
+        if ( (v14 & 0x80u) == 0LL )
         {
           xxxApplyGlobalInputSettings();
         }
-        zzzInputFocusReceivedWindowEvent(14LL, v18, v19, v20);
+        zzzInputFocusReceivedWindowEvent(14LL, v14);
       }
     }
   }

@@ -70,25 +70,22 @@ __int64 __fastcall AvrfMiniLoadDll(__int64 a1, __int64 a2, __int64 a3, void *a4,
   PVOID v36; // rsi
   PVOID v37; // r12
   __int64 v38; // r15
-  __int64 v39; // rdx
-  __int64 v40; // rcx
-  __int64 v41; // r8
-  int v42; // ecx
-  __int64 v43; // rax
-  __int64 v44; // rdx
-  __int64 (__fastcall *v45)(__int64, _QWORD, __int64); // rcx
-  _DWORD *v46; // rdx
-  _OWORD *v47; // rcx
-  __int128 v48; // xmm1
-  __int128 v49; // xmm0
-  __int128 v50; // xmm1
-  __int128 v51; // xmm0
-  __int128 v52; // xmm1
-  __int128 v53; // xmm0
-  __int128 v54; // xmm1
-  __int128 v55; // xmm0
-  __int128 v56; // xmm1
-  __int64 v57; // rcx
+  int v39; // ecx
+  __int64 v40; // rax
+  __int64 v41; // rdx
+  __int64 (__fastcall *v42)(__int64, _QWORD, __int64); // rcx
+  _DWORD *v43; // rdx
+  _OWORD *v44; // rcx
+  __int128 v45; // xmm1
+  __int128 v46; // xmm0
+  __int128 v47; // xmm1
+  __int128 v48; // xmm0
+  __int128 v49; // xmm1
+  __int128 v50; // xmm0
+  __int128 v51; // xmm1
+  __int128 v52; // xmm0
+  __int128 v53; // xmm1
+  __int64 v54; // rcx
   ULONG Size[4]; // [rsp+50h] [rbp-B0h] BYREF
   _UNICODE_STRING LinkTarget; // [rsp+60h] [rbp-A0h] BYREF
   PVOID BaseAddress; // [rsp+70h] [rbp-90h] BYREF
@@ -96,58 +93,58 @@ __int64 __fastcall AvrfMiniLoadDll(__int64 a1, __int64 a2, __int64 a3, void *a4,
   HANDLE SectionHandle; // [rsp+88h] [rbp-78h] BYREF
   ULONG OldProtection; // [rsp+90h] [rbp-70h] BYREF
   PVOID BaseOfImage; // [rsp+98h] [rbp-68h]
-  _DWORD *v65; // [rsp+A0h] [rbp-60h] BYREF
+  _DWORD *v62; // [rsp+A0h] [rbp-60h] BYREF
   HANDLE FileHandle; // [rsp+A8h] [rbp-58h] BYREF
   HANDLE DirectoryHandle; // [rsp+B0h] [rbp-50h] BYREF
   HANDLE LinkHandle; // [rsp+B8h] [rbp-48h] BYREF
   _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+C0h] [rbp-40h] BYREF
   __int64 SectionInformation; // [rsp+F0h] [rbp-10h] BYREF
-  _BYTE *v71; // [rsp+F8h] [rbp-8h] BYREF
-  __int64 v72; // [rsp+100h] [rbp+0h] BYREF
-  __int128 v73; // [rsp+108h] [rbp+8h] BYREF
-  _WORD v74[2]; // [rsp+118h] [rbp+18h] BYREF
-  int v75; // [rsp+11Ch] [rbp+1Ch]
-  const wchar_t *v76; // [rsp+120h] [rbp+20h]
+  _BYTE *v68; // [rsp+F8h] [rbp-8h] BYREF
+  __int64 v69; // [rsp+100h] [rbp+0h] BYREF
+  __int128 v70; // [rsp+108h] [rbp+8h] BYREF
+  _WORD v71[2]; // [rsp+118h] [rbp+18h] BYREF
+  int v72; // [rsp+11Ch] [rbp+1Ch]
+  const wchar_t *v73; // [rsp+120h] [rbp+20h]
   ULONG_PTR ViewSize; // [rsp+128h] [rbp+28h] BYREF
-  __int64 v78; // [rsp+130h] [rbp+30h]
-  __int64 v79; // [rsp+138h] [rbp+38h]
+  __int64 v75; // [rsp+130h] [rbp+30h]
+  __int64 v76; // [rsp+138h] [rbp+38h]
   _UNICODE_STRING InputBuffer; // [rsp+140h] [rbp+40h] BYREF
-  _DWORD v81[2]; // [rsp+150h] [rbp+50h] BYREF
-  __int64 (__fastcall *v82)(); // [rsp+158h] [rbp+58h]
-  __int64 (__fastcall *v83)(); // [rsp+160h] [rbp+60h]
-  __int64 (__fastcall *v84)(); // [rsp+168h] [rbp+68h]
-  __int64 v85; // [rsp+170h] [rbp+70h]
-  PVOID (*v86)(PRTL_DEBUG_INFORMATION, SIZE_T); // [rsp+178h] [rbp+78h]
-  NTSTATUS (*v87)(HANDLE, ULONG, PRTL_DEBUG_INFORMATION); // [rsp+180h] [rbp+80h]
-  __int64 (__fastcall *v88)(UNICODE_STRING *, wchar_t *, int, ULONG *, int, __int64); // [rsp+188h] [rbp+88h]
-  __int128 v89; // [rsp+190h] [rbp+90h]
-  _DWORD *v90; // [rsp+1A0h] [rbp+A0h]
-  __int64 v91; // [rsp+1A8h] [rbp+A8h]
-  PVOID v92; // [rsp+1B0h] [rbp+B0h]
-  __int64 (__fastcall *v93)(unsigned __int16, unsigned __int16); // [rsp+1B8h] [rbp+B8h]
-  void (__fastcall *v94)(__int64); // [rsp+1C0h] [rbp+C0h]
-  NTSTATUS (__fastcall *v95)(void *, ULONG_PTR, ULONG_PTR, _QWORD *); // [rsp+1C8h] [rbp+C8h]
-  NTSTATUS (__fastcall *v96)(_QWORD *); // [rsp+1D0h] [rbp+D0h]
-  PSLIST_ENTRY (__fastcall *v97)(__int64, int); // [rsp+1D8h] [rbp+D8h]
-  void (__fastcall *v98)(__int64, __int64); // [rsp+1E0h] [rbp+E0h]
+  _DWORD v78[2]; // [rsp+150h] [rbp+50h] BYREF
+  __int64 (__fastcall *v79)(); // [rsp+158h] [rbp+58h]
+  __int64 (__fastcall *v80)(); // [rsp+160h] [rbp+60h]
+  __int64 (__fastcall *v81)(); // [rsp+168h] [rbp+68h]
+  __int64 v82; // [rsp+170h] [rbp+70h]
+  PVOID (*v83)(PRTL_DEBUG_INFORMATION, SIZE_T); // [rsp+178h] [rbp+78h]
+  NTSTATUS (*v84)(HANDLE, ULONG, PRTL_DEBUG_INFORMATION); // [rsp+180h] [rbp+80h]
+  __int64 (__fastcall *v85)(UNICODE_STRING *, wchar_t *, int, ULONG *, int, __int64); // [rsp+188h] [rbp+88h]
+  __int128 v86; // [rsp+190h] [rbp+90h]
+  _DWORD *v87; // [rsp+1A0h] [rbp+A0h]
+  __int64 v88; // [rsp+1A8h] [rbp+A8h]
+  PVOID v89; // [rsp+1B0h] [rbp+B0h]
+  __int64 (__fastcall *v90)(unsigned __int16, unsigned __int16); // [rsp+1B8h] [rbp+B8h]
+  void (__fastcall *v91)(__int64); // [rsp+1C0h] [rbp+C0h]
+  NTSTATUS (__fastcall *v92)(void *, ULONG_PTR, ULONG_PTR, _QWORD *); // [rsp+1C8h] [rbp+C8h]
+  NTSTATUS (__fastcall *v93)(_QWORD *); // [rsp+1D0h] [rbp+D0h]
+  PSLIST_ENTRY (__fastcall *v94)(__int64, int); // [rsp+1D8h] [rbp+D8h]
+  void (__fastcall *v95)(__int64, __int64); // [rsp+1E0h] [rbp+E0h]
   _IO_STATUS_BLOCK IoStatusBlock; // [rsp+1F0h] [rbp+F0h] BYREF
-  _BYTE v100[56]; // [rsp+200h] [rbp+100h] BYREF
-  __int64 v101; // [rsp+238h] [rbp+138h]
-  _QWORD *v102; // [rsp+258h] [rbp+158h]
-  int v103; // [rsp+268h] [rbp+168h]
-  PVOID v104; // [rsp+270h] [rbp+170h] BYREF
+  _BYTE v97[56]; // [rsp+200h] [rbp+100h] BYREF
+  __int64 v98; // [rsp+238h] [rbp+138h]
+  _QWORD *v99; // [rsp+258h] [rbp+158h]
+  int v100; // [rsp+268h] [rbp+168h]
+  PVOID v101; // [rsp+270h] [rbp+170h] BYREF
   ULONG_PTR RegionSize[3]; // [rsp+278h] [rbp+178h] BYREF
   ULONG NewProtection; // [rsp+290h] [rbp+190h]
-  _BYTE v107[48]; // [rsp+2D0h] [rbp+1D0h] BYREF
-  PVOID v108; // [rsp+300h] [rbp+200h]
-  int v109; // [rsp+310h] [rbp+210h]
-  int v110; // [rsp+338h] [rbp+238h]
+  _BYTE v104[48]; // [rsp+2D0h] [rbp+1D0h] BYREF
+  PVOID v105; // [rsp+300h] [rbp+200h]
+  int v106; // [rsp+310h] [rbp+210h]
+  int v107; // [rsp+338h] [rbp+238h]
   _FILE_BASIC_INFORMATION FileInformation; // [rsp+410h] [rbp+310h] BYREF
-  _DWORD v112[2]; // [rsp+440h] [rbp+340h] BYREF
+  _DWORD v109[2]; // [rsp+440h] [rbp+340h] BYREF
   _BYTE Src[520]; // [rsp+448h] [rbp+348h] BYREF
 
-  v79 = a3;
-  v78 = a2;
+  v76 = a3;
+  v75 = a2;
   BaseOfImage = a4;
   DirectoryHandle = 0LL;
   LinkHandle = 0LL;
@@ -156,25 +153,25 @@ __int64 __fastcall AvrfMiniLoadDll(__int64 a1, __int64 a2, __int64 a3, void *a4,
   *(&ObjectAttributes.Attributes + 1) = 0;
   memset(&FileInformation, 0, sizeof(FileInformation));
   SectionHandle = 0LL;
-  v73 = 0LL;
+  v70 = 0LL;
   FileHandle = 0LL;
   LinkTarget = 0LL;
   BaseAddress = 0LL;
   IoStatusBlock = 0LL;
   ViewSize = 0LL;
-  memset_thunk_772440563353939046(v107, 0, 0x138uLL);
-  v71 = 0LL;
-  v65 = 0LL;
-  v72 = 0LL;
-  memset_thunk_772440563353939046(v100, 0, 0xD0uLL);
+  memset_thunk_772440563353939046(v104, 0, 0x138uLL);
+  v68 = 0LL;
+  v62 = 0LL;
+  v69 = 0LL;
+  memset_thunk_772440563353939046(v97, 0, 0xD0uLL);
   OldProtection = 0;
-  v81[1] = 0;
+  v78[1] = 0;
   InputBuffer = 0LL;
-  memset_thunk_772440563353939046(v81, 0, 0x94uLL);
+  memset_thunk_772440563353939046(v78, 0, 0x94uLL);
   SectionInformation = 0LL;
-  v76 = L"\\KnownDlls";
+  v73 = L"\\KnownDlls";
   Size[0] = 0;
-  v75 = 0;
+  v72 = 0;
   v6 = 2 * wcslen(L"\\KnownDlls");
   ObjectAttributes.Length = 48;
   ObjectAttributes.RootDirectory = 0LL;
@@ -183,15 +180,15 @@ __int64 __fastcall AvrfMiniLoadDll(__int64 a1, __int64 a2, __int64 a3, void *a4,
   {
     LOWORD(v6) = -4;
   }
-  v74[0] = v6;
-  v74[1] = v6 + 2;
-  ObjectAttributes.ObjectName = (PCUNICODE_STRING)v74;
+  v71[0] = v6;
+  v71[1] = v6 + 2;
+  ObjectAttributes.ObjectName = (PCUNICODE_STRING)v71;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
   appended = ZwOpenDirectoryObject(&DirectoryHandle, 3u, &ObjectAttributes);
   if ( appended >= 0 )
   {
-    DWORD1(v73) = 0;
-    *((_QWORD *)&v73 + 1) = L"KnownDllPath";
+    DWORD1(v70) = 0;
+    *((_QWORD *)&v70 + 1) = L"KnownDllPath";
     v8 = 2 * wcslen(L"KnownDllPath");
     ObjectAttributes.Length = 48;
     ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE;
@@ -199,23 +196,23 @@ __int64 __fastcall AvrfMiniLoadDll(__int64 a1, __int64 a2, __int64 a3, void *a4,
     {
       LOWORD(v8) = -4;
     }
-    LOWORD(v73) = v8;
-    WORD1(v73) = v8 + 2;
+    LOWORD(v70) = v8;
+    WORD1(v70) = v8 + 2;
     ObjectAttributes.RootDirectory = DirectoryHandle;
-    ObjectAttributes.ObjectName = (PCUNICODE_STRING)&v73;
+    ObjectAttributes.ObjectName = (PCUNICODE_STRING)&v70;
     *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
     appended = ZwOpenSymbolicLinkObject(&LinkHandle, 1u, &ObjectAttributes);
     if ( appended >= 0 )
     {
-      v112[0] = 4128860;
+      v109[0] = 4128860;
       LinkTarget.MaximumLength = 512;
-      v112[1] = 6029375;
+      v109[1] = 6029375;
       LinkTarget.Buffer = (wchar_t *)Src;
       appended = NtQuerySymbolicLinkObject(LinkHandle, &LinkTarget, 0LL);
       if ( appended >= 0 )
       {
         *(_DWORD *)(&Source.MaximumLength + 1) = 0;
-        LinkTarget.Buffer = (wchar_t *)v112;
+        LinkTarget.Buffer = (wchar_t *)v109;
         LinkTarget.Length += 8;
         LinkTarget.MaximumLength += 8;
         Source.Buffer = (wchar_t *)L"\\";
@@ -399,20 +396,20 @@ LABEL_61:
                 {
                   v36 = BaseOfImage;
                   *(_QWORD *)&Source.Length = 0LL;
-                  *(_QWORD *)(a5 + 176) = v100;
-                  v101 = a5;
-                  v71 = v107;
+                  *(_QWORD *)(a5 + 176) = v97;
+                  v98 = a5;
+                  v68 = v104;
                   RtlImageNtHeaderEx(1u, v36, 0LL, (PIMAGE_NT_HEADERS *)&Source);
-                  v110 = 33554436;
-                  v108 = v36;
-                  v109 = *(_DWORD *)(*(_QWORD *)&Source.Length + 80LL);
-                  v102 = &v71;
+                  v107 = 33554436;
+                  v105 = v36;
+                  v106 = *(_DWORD *)(*(_QWORD *)&Source.Length + 80LL);
+                  v99 = &v68;
                   RegionSize[2] = v33;
-                  v103 = 1;
-                  appended = LdrpPrepareImportAddressTableForSnap((__int64)v100);
+                  v100 = 1;
+                  appended = LdrpPrepareImportAddressTableForSnap((__int64)v97);
                   if ( appended >= 0 )
                   {
-                    if ( v104 )
+                    if ( v101 )
                     {
                       v37 = BaseOfImage;
                       v38 = v35 - (_QWORD)v34;
@@ -431,13 +428,13 @@ LABEL_61:
                         {
                           ZwProtectVirtualMemory(
                             (HANDLE)0xFFFFFFFFFFFFFFFFLL,
-                            &v104,
+                            &v101,
                             RegionSize,
                             NewProtection,
                             &OldProtection);
-                          if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(v40, v39, v41) )
+                          if ( LdrControlFlowGuardEnforcedWithExportSuppression() )
                           {
-                            appended = LdrpUnsuppressAddressTakenIat(*(char **)(v101 + 48), 0, 0);
+                            appended = LdrpUnsuppressAddressTakenIat(*(char **)(v98 + 48), 0, 0);
                             if ( appended < 0 )
                             {
                               break;
@@ -457,83 +454,83 @@ LABEL_61:
                 {
                   v37 = BaseOfImage;
 LABEL_69:
-                  v42 = *(_DWORD *)(a5 + 104);
-                  if ( (v42 & 0x2004) == 4 )
+                  v39 = *(_DWORD *)(a5 + 104);
+                  if ( (v39 & 0x2004) == 4 )
                   {
-                    v43 = LdrpGenRandom();
+                    v40 = LdrpGenRandom();
                     LdrInitSecurityCookie(
                       *(unsigned __int64 **)(a5 + 48),
                       *(_DWORD *)(a5 + 64),
                       0LL,
-                      v43 ^ (unsigned int)dword_1801F04E8,
-                      &v72);
-                    appended = LdrpCfgProcessLoadConfig(a5, v19, v72);
+                      v40 ^ (unsigned int)dword_1801F04E8,
+                      &v69);
+                    appended = LdrpCfgProcessLoadConfig(a5, v19, v69);
                     if ( appended < 0 )
                     {
                       goto LABEL_33;
                     }
-                    v42 = *(_DWORD *)(a5 + 104) | 0x2000;
-                    *(_DWORD *)(a5 + 104) = v42;
+                    v39 = *(_DWORD *)(a5 + 104) | 0x2000;
+                    *(_DWORD *)(a5 + 104) = v39;
                   }
-                  if ( (v42 & 0x200) == 0 )
+                  if ( (v39 & 0x200) == 0 )
                   {
                     RtlInsertInvertedFunctionTable(BaseAddress, *(_DWORD *)(a5 + 64));
                     *(_DWORD *)(a5 + 104) |= 0x200u;
                   }
-                  v44 = *(_QWORD *)(a5 + 48);
-                  v45 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64))(a5 + 56);
-                  v82 = RtlpGetStackTraceAddress;
-                  v81[0] = 152;
-                  v93 = RtlpGetStackTraceAddressEx;
-                  v92 = v37;
-                  v83 = AVrfInternalHeapFreeNotification;
-                  v84 = RtlLogStackTrace;
-                  v94 = RtlReleaseStackTrace;
-                  v95 = RtlStdInitializeStackDatabase;
-                  v96 = RtlStdDeleteStackDatabase;
-                  v97 = RtlStdLogStackTrace;
-                  v98 = RtlStdReleaseStackTrace;
-                  v85 = v78;
-                  v91 = v79;
-                  v86 = RtlCommitDebugInfo;
-                  v87 = RtlSetProcessDebugInformation;
-                  v88 = RtlQueryImageFileExecutionOptions;
-                  v65 = v81;
-                  v89 = 0LL;
-                  v90 = 0LL;
-                  if ( (unsigned __int8)LdrpCallInitRoutine(v45, v44, 5u, (__int64)&v65)
-                    && v65 == v81
-                    && (v46 = v90) != 0LL
-                    && *v90 == 80
-                    && (v47 = (_OWORD *)*((_QWORD *)&v89 + 1)) != 0LL
-                    && **((_DWORD **)&v89 + 1) == 176 )
+                  v41 = *(_QWORD *)(a5 + 48);
+                  v42 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64))(a5 + 56);
+                  v79 = RtlpGetStackTraceAddress;
+                  v78[0] = 152;
+                  v90 = RtlpGetStackTraceAddressEx;
+                  v89 = v37;
+                  v80 = AVrfInternalHeapFreeNotification;
+                  v81 = RtlLogStackTrace;
+                  v91 = RtlReleaseStackTrace;
+                  v92 = RtlStdInitializeStackDatabase;
+                  v93 = RtlStdDeleteStackDatabase;
+                  v94 = RtlStdLogStackTrace;
+                  v95 = RtlStdReleaseStackTrace;
+                  v82 = v75;
+                  v88 = v76;
+                  v83 = RtlCommitDebugInfo;
+                  v84 = RtlSetProcessDebugInformation;
+                  v85 = RtlQueryImageFileExecutionOptions;
+                  v62 = v78;
+                  v86 = 0LL;
+                  v87 = 0LL;
+                  if ( (unsigned __int8)LdrpCallInitRoutine(v42, v41, 5u, (__int64)&v62)
+                    && v62 == v78
+                    && (v43 = v87) != 0LL
+                    && *v87 == 80
+                    && (v44 = (_OWORD *)*((_QWORD *)&v86 + 1)) != 0LL
+                    && **((_DWORD **)&v86 + 1) == 176 )
                   {
-                    v48 = *(_OWORD *)(*((_QWORD *)&v89 + 1) + 16LL);
-                    *(_OWORD *)&dword_1801D1588 = **((_OWORD **)&v89 + 1);
-                    v49 = *(_OWORD *)(*((_QWORD *)&v89 + 1) + 32LL);
-                    *((_OWORD *)&dword_1801D1588 + 1) = v48;
-                    v50 = v47[3];
-                    *((_OWORD *)&dword_1801D1588 + 2) = v49;
-                    v51 = v47[4];
-                    *((_OWORD *)&dword_1801D1588 + 3) = v50;
-                    v52 = v47[5];
-                    *((_OWORD *)&dword_1801D1588 + 4) = v51;
-                    v53 = v47[6];
-                    *((_OWORD *)&dword_1801D1588 + 5) = v52;
-                    v54 = v47[8];
-                    *((_OWORD *)&dword_1801D1588 + 6) = v53;
-                    *((_OWORD *)&dword_1801D1588 + 7) = v47[7];
-                    v55 = v47[9];
-                    *((_OWORD *)&dword_1801D1588 + 8) = v54;
-                    v56 = v47[10];
-                    *((_OWORD *)&dword_1801D1588 + 9) = v55;
-                    *((_OWORD *)&dword_1801D1588 + 10) = v56;
-                    RtlpDebugPageHeapTable = (_UNKNOWN *)v89;
-                    v46[10] = AVrfpVerifierFlags;
-                    v46[11] = AVrfpDebug;
-                    v57 = *(_QWORD *)(a5 + 48);
+                    v45 = *(_OWORD *)(*((_QWORD *)&v86 + 1) + 16LL);
+                    *(_OWORD *)&dword_1801D1588 = **((_OWORD **)&v86 + 1);
+                    v46 = *(_OWORD *)(*((_QWORD *)&v86 + 1) + 32LL);
+                    *((_OWORD *)&dword_1801D1588 + 1) = v45;
+                    v47 = v44[3];
+                    *((_OWORD *)&dword_1801D1588 + 2) = v46;
+                    v48 = v44[4];
+                    *((_OWORD *)&dword_1801D1588 + 3) = v47;
+                    v49 = v44[5];
+                    *((_OWORD *)&dword_1801D1588 + 4) = v48;
+                    v50 = v44[6];
+                    *((_OWORD *)&dword_1801D1588 + 5) = v49;
+                    v51 = v44[8];
+                    *((_OWORD *)&dword_1801D1588 + 6) = v50;
+                    *((_OWORD *)&dword_1801D1588 + 7) = v44[7];
+                    v52 = v44[9];
+                    *((_OWORD *)&dword_1801D1588 + 8) = v51;
+                    v53 = v44[10];
+                    *((_OWORD *)&dword_1801D1588 + 9) = v52;
+                    *((_OWORD *)&dword_1801D1588 + 10) = v53;
+                    RtlpDebugPageHeapTable = (_UNKNOWN *)v86;
+                    v43[10] = AVrfpVerifierFlags;
+                    v43[11] = AVrfpDebug;
+                    v54 = *(_QWORD *)(a5 + 48);
                     BaseAddress = 0LL;
-                    LdrpLogDllState(v57, a5 + 72, 0x14AEu);
+                    LdrpLogDllState(v54, a5 + 72, 0x14AEu);
                     *(_DWORD *)(a5 + 368) = 9;
                     *(_QWORD *)(a5 + 176) = 0LL;
                   }

@@ -15,14 +15,12 @@ __int64 __fastcall EditionInitializeWppLogging(PDRIVER_OBJECT DrvObj, PCUNICODE_
 {
   __int64 v4; // rdx
   const char *v5; // r8
-  int v6; // edx
-  int v7; // ecx
-  __int64 v8; // r8
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   __int64 UserSessionState; // rax
-  int v10; // edx
-  int v11; // ecx
-  NTSTATUS v12; // ebx
-  __int64 v13; // r8
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  NTSTATUS v11; // ebx
   RECORDER_CONFIGURE_PARAMS ConfigureParams; // [rsp+20h] [rbp-50h] BYREF
   RECORDER_LOG_CREATE_PARAMS CreateParams; // [rsp+30h] [rbp-40h] BYREF
 
@@ -65,11 +63,11 @@ __int64 __fastcall EditionInitializeWppLogging(PDRIVER_OBJECT DrvObj, PCUNICODE_
   CreateParams.TotalBufferSize = 512;
   CreateParams.LogIdentifierAppendValue = (unsigned int)W32GetCurrentWin32kSessionId();
   CreateParams.LogIdentifierAppendValueSet = 1;
-  UserSessionState = W32GetUserSessionState(v7, v6, v8);
-  v12 = imp_WppRecorderLogCreate(WPP_GLOBAL_Control, &CreateParams, (RECORDER_LOG *)(UserSessionState + 70528));
-  if ( v12 < 0 )
+  UserSessionState = W32GetUserSessionState(v7, v6);
+  v11 = imp_WppRecorderLogCreate(WPP_GLOBAL_Control, &CreateParams, (RECORDER_LOG *)(UserSessionState + 70528));
+  if ( v11 < 0 )
   {
-    *(_QWORD *)(W32GetUserSessionState(v11, v10, v13) + 70528) = 0LL;
+    *(_QWORD *)(W32GetUserSessionState(v10, v9) + 70528) = 0LL;
   }
-  return (unsigned int)v12;
+  return (unsigned int)v11;
 }

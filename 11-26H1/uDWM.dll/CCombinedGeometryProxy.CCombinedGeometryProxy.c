@@ -8,14 +8,13 @@
 
 CCombinedGeometryProxy *__fastcall CCombinedGeometryProxy::CCombinedGeometryProxy(
         CCombinedGeometryProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CCombinedGeometryProxy *v3; // rcx
+  CCombinedGeometryProxy *v2; // rcx
   CCombinedGeometryProxy *result; // rax
 
-  CBaseGeometryProxy::CBaseGeometryProxy(this, (__int64)a2, a3, 3LL);
-  result = v3;
-  *(_QWORD *)v3 = &CTransform3dGroupProxy::`vftable';
+  CBaseGeometryProxy::CBaseGeometryProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CTransform3dGroupProxy::`vftable';
   return result;
 }

@@ -15,8 +15,8 @@ __int64 __fastcall InitProcessSystemDpi(__int64 a1)
   __int64 v6; // r15
   __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  unsigned __int16 v10; // cx
+  unsigned __int16 v9; // cx
+  __int64 v10; // rdx
   __int64 result; // rax
   __int64 v12; // [rsp+20h] [rbp-68h]
   int v13; // [rsp+98h] [rbp+10h] BYREF
@@ -55,13 +55,13 @@ __int64 __fastcall InitProcessSystemDpi(__int64 a1)
   }
   if ( v4 )
   {
-    v10 = *(_WORD *)(*(_QWORD *)(*(_QWORD *)(GetDispInfo(v8, v7) + 96) + 40LL) + 64LL);
-    *(_WORD *)(a1 + 272) = v10;
-    return GetDpiServerInfoForDpi(v10);
+    v9 = *(_WORD *)(*(_QWORD *)(*(_QWORD *)(GetDispInfo(v8, v7) + 96) + 40LL) + 64LL);
+    *(_WORD *)(a1 + 272) = v9;
+    return GetDpiServerInfoForDpi(v9, v10);
   }
   else
   {
-    result = *(unsigned __int16 *)(*(_QWORD *)(W32GetUserSessionState(v8, v7, v9) + 21040) + 6998LL);
+    result = *(unsigned __int16 *)(*(_QWORD *)(W32GetUserSessionState(v8, v7) + 21040) + 6998LL);
     *(_WORD *)(a1 + 272) = result;
   }
   return result;

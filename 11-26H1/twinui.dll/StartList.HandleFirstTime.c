@@ -125,9 +125,9 @@ __int64 __fastcall StartList::HandleFirstTime(__int64 a1, _QWORD *a2, __int64 *a
         ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
           (__int64 *)&v22,
           v31);
-        ATL::CSimpleStringT<unsigned short,0>::Append((__int64 *)&lpFileName, L"\\On-Screen Keyboard.lnk", 23LL);
-        ATL::CSimpleStringT<unsigned short,0>::Append((__int64 *)&v23, L"\\Narrator.lnk", 13LL);
-        ATL::CSimpleStringT<unsigned short,0>::Append((__int64 *)&v22, L"\\Magnifier.lnk", 14LL);
+        ATL::CSimpleStringT<unsigned short,0>::Append((__int64 *)&lpFileName, L"\\On-Screen Keyboard.lnk", 23);
+        ATL::CSimpleStringT<unsigned short,0>::Append((__int64 *)&v23, L"\\Narrator.lnk", 13);
+        ATL::CSimpleStringT<unsigned short,0>::Append((__int64 *)&v22, L"\\Magnifier.lnk", 14);
         v17 = (ATL::CStringData *)(v12 - 12);
         v18 = (int *)(*a3 - 24);
         if ( v12 - 12 != (unsigned __int16 *)v18 )
@@ -145,7 +145,7 @@ __int64 __fastcall StartList::HandleFirstTime(__int64 a1, _QWORD *a2, __int64 *a
         }
         if ( GetFileAttributesW(lpFileName) != -1 )
         {
-          ATL::CSimpleStringT<unsigned short,0>::Append(a3, L",osk", 4LL);
+          ATL::CSimpleStringT<unsigned short,0>::Append(a3, L",osk", 4);
           DeleteFileW(lpFileName);
           if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
           {
@@ -157,7 +157,7 @@ __int64 __fastcall StartList::HandleFirstTime(__int64 a1, _QWORD *a2, __int64 *a
         }
         if ( GetFileAttributesW(v23) != -1 )
         {
-          ATL::CSimpleStringT<unsigned short,0>::Append(a3, L",Narrator", 9LL);
+          ATL::CSimpleStringT<unsigned short,0>::Append(a3, L",Narrator", 9);
           DeleteFileW(v23);
           if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
           {
@@ -169,7 +169,7 @@ __int64 __fastcall StartList::HandleFirstTime(__int64 a1, _QWORD *a2, __int64 *a
         }
         if ( GetFileAttributesW(v22) != -1 )
         {
-          ATL::CSimpleStringT<unsigned short,0>::Append(a3, L",magnifierpane", 14LL);
+          ATL::CSimpleStringT<unsigned short,0>::Append(a3, L",magnifierpane", 14);
           DeleteFileW(v22);
           if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
           {

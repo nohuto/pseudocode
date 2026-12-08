@@ -12,7 +12,7 @@
  *     WriteIoMemRaw
  */
 
-void __fastcall WriteGenAddr(unsigned __int8 *a1, __int64 a2)
+void __fastcall WriteGenAddr(unsigned __int8 *a1, unsigned __int64 a2)
 {
   unsigned __int64 v2; // r10
   unsigned __int8 *v3; // r9
@@ -25,7 +25,7 @@ void __fastcall WriteGenAddr(unsigned __int8 *a1, __int64 a2)
   {
     if ( a1[2] || a1[1] != a1[3] )
     {
-      IoMemRaw = ReadIoMemRaw((__int64)a1, a2);
+      IoMemRaw = ReadIoMemRaw((__int64)a1);
       v5 = v3[1];
       if ( v5 < 0x40u || v3[2] )
       {

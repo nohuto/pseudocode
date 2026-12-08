@@ -35,21 +35,19 @@ LONG_PTR __fastcall UnlinkWindow(struct tagWND *a1, __int64 *a2)
   __int64 v21; // rcx
   int v22; // eax
   __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // r9
-  __int64 v26; // rcx
-  struct tagWND *v27; // rax
-  __int64 v28; // rdx
-  __int64 v29; // rax
-  __int64 *v30; // r8
-  __int64 v31; // rdx
-  __int64 v32; // rax
-  __int64 *v33; // [rsp+20h] [rbp-50h] BYREF
-  __int64 v34; // [rsp+28h] [rbp-48h]
-  _OWORD v35[2]; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v36; // [rsp+50h] [rbp-20h]
-  int v37; // [rsp+58h] [rbp-18h]
-  _QWORD v38[2]; // [rsp+5Ch] [rbp-14h]
+  __int64 v24; // rcx
+  struct tagWND *v25; // rax
+  __int64 v26; // rdx
+  __int64 v27; // rax
+  __int64 *v28; // r8
+  __int64 v29; // rdx
+  __int64 v30; // rax
+  __int64 *v31; // [rsp+20h] [rbp-50h] BYREF
+  __int64 v32; // [rsp+28h] [rbp-48h]
+  _OWORD v33[2]; // [rsp+30h] [rbp-40h] BYREF
+  __int64 v34; // [rsp+50h] [rbp-20h]
+  int v35; // [rsp+58h] [rbp-18h]
+  _QWORD v36[2]; // [rsp+5Ch] [rbp-14h]
 
   if ( (*((_DWORD *)a1 + 95) & 0x2000000) == 0 )
   {
@@ -64,13 +62,13 @@ LONG_PTR __fastcall UnlinkWindow(struct tagWND *a1, __int64 *a2)
   {
     goto LABEL_2;
   }
-  v26 = *((_QWORD *)a1 + 3);
-  v27 = 0LL;
-  if ( v26 )
+  v24 = *((_QWORD *)a1 + 3);
+  v25 = 0LL;
+  if ( v24 )
   {
-    v27 = *(struct tagWND **)(v26 + 112);
+    v25 = *(struct tagWND **)(v24 + 112);
   }
-  if ( a1 == v27 || a2 == *(__int64 **)(W32GetUserSessionState(v26, v23, v24, v25) + 69832) )
+  if ( a1 == v25 || a2 == *(__int64 **)(W32GetUserSessionState(v24, v23) + 69832) )
   {
 LABEL_2:
     v4 = 0;
@@ -78,7 +76,7 @@ LABEL_2:
   else
   {
     v4 = 1;
-    DirtyVisRgnTrackers(a1, v28);
+    DirtyVisRgnTrackers(a1, v26);
   }
   v5 = (__int64 *)((char *)a1 + 88);
   if ( (struct tagWND *)a2[14] == a1 )
@@ -93,28 +91,28 @@ LABEL_2:
       v7 = 0LL;
     }
     *(_QWORD *)(a2[5] + 56) = v7;
-    v33 = a2 + 14;
+    v31 = a2 + 14;
 LABEL_7:
-    v34 = v6;
-    HMAssignmentLock((__int64)&v33, 0LL);
+    v32 = v6;
+    HMAssignmentLock((__int64)&v31, 0LL);
     goto LABEL_8;
   }
-  v29 = *((_QWORD *)a1 + 12);
-  if ( v29 )
+  v27 = *((_QWORD *)a1 + 12);
+  if ( v27 )
   {
     v6 = *v5;
-    v30 = (__int64 *)(v29 + 88);
-    v31 = *(_QWORD *)(v29 + 40);
+    v28 = (__int64 *)(v27 + 88);
+    v29 = *(_QWORD *)(v27 + 40);
     if ( *v5 )
     {
-      v32 = *(_QWORD *)(v6 + 48);
+      v30 = *(_QWORD *)(v6 + 48);
     }
     else
     {
-      v32 = 0LL;
+      v30 = 0LL;
     }
-    *(_QWORD *)(v31 + 72) = v32;
-    v33 = v30;
+    *(_QWORD *)(v29 + 72) = v30;
+    v31 = v28;
     goto LABEL_7;
   }
 LABEL_8:
@@ -134,9 +132,9 @@ LABEL_8:
       v13 = 0LL;
     }
     *(_QWORD *)(v12 + 80) = v13;
-    v33 = v11;
-    v34 = v10;
-    HMAssignmentLock((__int64)&v33, 0LL);
+    v31 = v11;
+    v32 = v10;
+    HMAssignmentLock((__int64)&v31, 0LL);
     *(_QWORD *)(*((_QWORD *)a1 + 5) + 72LL) = 0LL;
     HMAssignmentUnlock((__int64)a1 + 88);
   }
@@ -152,14 +150,14 @@ LABEL_8:
     _InterlockedIncrement64((volatile signed __int64 *)(*(_QWORD *)(result + 96) + 4648LL));
     if ( v19 )
     {
-      memset(v35, 0, sizeof(v35));
-      WORD2(v35[0]) = 0x8000;
-      v36 = 0LL;
-      LODWORD(v35[0]) = 3932180;
-      v37 = 1073741843;
-      v38[0] = v18;
-      v38[1] = v17;
-      LpcRequestPort((__int64)v19, (__int64)v35);
+      memset(v33, 0, sizeof(v33));
+      WORD2(v33[0]) = 0x8000;
+      v34 = 0LL;
+      LODWORD(v33[0]) = 3932180;
+      v35 = 1073741843;
+      v36[0] = v18;
+      v36[1] = v17;
+      LpcRequestPort((__int64)v19, (__int64)v33);
       return ObfDereferenceObject(v19);
     }
   }

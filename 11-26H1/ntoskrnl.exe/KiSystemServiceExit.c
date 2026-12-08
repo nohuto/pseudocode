@@ -13,37 +13,37 @@
  *     sub_140754BBC
  */
 
-void __fastcall KiSystemServiceExit(__int64 a1, __int64 a2)
+void __fastcall KiSystemServiceExit()
 {
-  __int64 v2; // rax
-  __int64 v3; // rbp
+  __int64 v0; // rax
+  __int64 v1; // rbp
   struct _KTHREAD *CurrentThread; // r11
+  struct _KTHREAD *v3; // rcx
+  _QWORD *v4; // rcx
   struct _KTHREAD *v5; // rcx
-  _QWORD *v6; // rcx
-  struct _KTHREAD *v7; // rcx
   unsigned __int16 BpbUserSpecCtrl; // ax
-  unsigned __int8 v11; // cf
-  __int64 v15; // rcx
+  unsigned __int8 v9; // cf
+  __int64 v13; // rcx
   __int64 CombinedApcDisable; // r9
   __int64 CurrentIrql; // r8
 
   CurrentThread = KeGetCurrentThread();
-  if ( (*(_BYTE *)(v3 + 240) & 1) != 0 )
+  if ( (*(_BYTE *)(v1 + 240) & 1) != 0 )
   {
     if ( CurrentThread->WaitBlock[3].SpareLong | (unsigned __int8)(CurrentThread->ApcStateIndex | KeGetCurrentIrql()) )
     {
-      v15 = 74LL;
+      v13 = 74LL;
       CombinedApcDisable = 0LL;
       CurrentIrql = KeGetCurrentIrql();
       if ( !(_DWORD)CurrentIrql )
       {
-        v15 = 1LL;
+        v13 = 1LL;
         CurrentIrql = CurrentThread->ApcStateIndex;
         CombinedApcDisable = CurrentThread->CombinedApcDisable;
       }
       ((void (__fastcall *)(__int64, _QWORD, __int64, __int64))KiSystemCall64End)(
-        v15,
-        *(_QWORD *)(v3 + 232),
+        v13,
+        *(_QWORD *)(v1 + 232),
         CurrentIrql,
         CombinedApcDisable);
       JUMPOUT(0x140755153LL);
@@ -52,7 +52,7 @@ void __fastcall KiSystemServiceExit(__int64 a1, __int64 a2)
     {
       ((void (__fastcall *)(__int64, _QWORD, _QWORD, _QWORD))KiSystemCall64End)(
         505LL,
-        *(_QWORD *)(v3 + 232),
+        *(_QWORD *)(v1 + 232),
         (unsigned __int8)CurrentThread->PreviousMode,
         0LL);
       JUMPOUT(0x140755173LL);
@@ -60,17 +60,17 @@ void __fastcall KiSystemServiceExit(__int64 a1, __int64 a2)
     _disable();
     if ( (KiTrapFeatures & 2) != 0 )
     {
-      *(_QWORD *)(v3 - 80) = v2;
+      *(_QWORD *)(v1 - 80) = v0;
     }
     else
     {
-      *(_QWORD *)(v3 - 80) = v2;
+      *(_QWORD *)(v1 - 80) = v0;
       do
       {
         while ( 1 )
         {
-          v5 = KeGetCurrentThread();
-          if ( (v5->ApcState.UserApcPendingAll & 3) == 0 )
+          v3 = KeGetCurrentThread();
+          if ( (v3->ApcState.UserApcPendingAll & 3) == 0 )
           {
             break;
           }
@@ -81,55 +81,55 @@ void __fastcall KiSystemServiceExit(__int64 a1, __int64 a2)
           __writecr8(0LL);
         }
       }
-      while ( (v5->Header.Reserved1 & 0x80u) != 0 && (unsigned int)KiSynchronizeUserIsolationDomainEntry() );
+      while ( (v3->Header.Reserved1 & 0x80u) != 0 && (unsigned int)KiSynchronizeUserIsolationDomainEntry() );
       if ( (KeGetPcr()->Prcb.PrcbPad12a[2] & 2) != 0 )
       {
-        KiUpdateStibpPairing(0LL, a2);
+        KiUpdateStibpPairing(0LL);
       }
       if ( (KeGetCurrentThread()->Header.LockNV & 0x8000000) != 0 )
       {
-        *(_QWORD *)(v3 - 72) = 0LL;
-        *(_QWORD *)(v3 - 64) = 0LL;
-        *(_QWORD *)(v3 - 56) = 0LL;
-        *(_QWORD *)(v3 - 48) = 0LL;
-        *(_QWORD *)(v3 - 40) = 0LL;
-        *(_QWORD *)(v3 - 32) = 0LL;
+        *(_QWORD *)(v1 - 72) = 0LL;
+        *(_QWORD *)(v1 - 64) = 0LL;
+        *(_QWORD *)(v1 - 56) = 0LL;
+        *(_QWORD *)(v1 - 48) = 0LL;
+        *(_QWORD *)(v1 - 40) = 0LL;
+        *(_QWORD *)(v1 - 32) = 0LL;
         if ( (KiTrapFeatures & 0x20) != 0 )
         {
-          v6 = (_QWORD *)(v3 - 208);
-          *v6 = 0LL;
-          v6[1] = 0LL;
-          v6[2] = 0LL;
-          v6[3] = 0LL;
-          v6[4] = 0LL;
-          v6[5] = 0LL;
-          v6[6] = 0LL;
-          v6[7] = 0LL;
-          v6[8] = 0LL;
-          v6[9] = 0LL;
-          v6[10] = 0LL;
-          v6[11] = 0LL;
-          v6[12] = 0LL;
-          v6[13] = 0LL;
+          v4 = (_QWORD *)(v1 - 208);
+          *v4 = 0LL;
+          v4[1] = 0LL;
+          v4[2] = 0LL;
+          v4[3] = 0LL;
+          v4[4] = 0LL;
+          v4[5] = 0LL;
+          v4[6] = 0LL;
+          v4[7] = 0LL;
+          v4[8] = 0LL;
+          v4[9] = 0LL;
+          v4[10] = 0LL;
+          v4[11] = 0LL;
+          v4[12] = 0LL;
+          v4[13] = 0LL;
         }
-        *(_OWORD *)(v3 - 16) = 0LL;
-        *(_OWORD *)v3 = 0LL;
-        *(_OWORD *)(v3 + 16) = 0LL;
-        *(_OWORD *)(v3 + 32) = 0LL;
-        *(_OWORD *)(v3 + 48) = 0LL;
-        *(_OWORD *)(v3 + 64) = 0LL;
+        *(_OWORD *)(v1 - 16) = 0LL;
+        *(_OWORD *)v1 = 0LL;
+        *(_OWORD *)(v1 + 16) = 0LL;
+        *(_OWORD *)(v1 + 32) = 0LL;
+        *(_OWORD *)(v1 + 48) = 0LL;
+        *(_OWORD *)(v1 + 64) = 0LL;
         ((void (*)(void))KiRestoreSetContextState)();
       }
-      v7 = KeGetCurrentThread();
-      if ( (v7->Header.Size & 1) != 0 )
+      v5 = KeGetCurrentThread();
+      if ( (v5->Header.Size & 1) != 0 )
       {
-        KiCopyCounters((__int64)v7);
+        KiCopyCounters((__int64)v5);
       }
-      *(_QWORD *)(v3 - 40) = 0LL;
-      if ( *(_WORD *)(v3 + 128) )
+      *(_QWORD *)(v1 - 40) = 0LL;
+      if ( *(_WORD *)(v1 + 128) )
       {
         KiRestoreDebugRegisterState();
-        KiSetupForInstrumentationReturn(v3 - 128);
+        KiSetupForInstrumentationReturn(v1 - 128);
       }
       if ( _bittest((const signed __int32 *)&KeGetCurrentThread()->116, 0x16u) )
       {
@@ -151,20 +151,20 @@ void __fastcall KiSystemServiceExit(__int64 a1, __int64 a2)
         __writegsword(0x926u, BpbUserSpecCtrl);
         __writemsr(0x48u, BpbUserSpecCtrl);
       }
-      v11 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
-      if ( v11 )
+      v9 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
+      if ( v9 )
       {
         __writemsr(0x49u, 1uLL);
       }
-      v11 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
-      if ( v11 )
+      v9 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
+      if ( v9 )
       {
         sub_140754BBC();
         sub_140754AAE();
       }
       else
       {
-        _mm_setcsr(*(_DWORD *)(v3 - 84));
+        _mm_setcsr(*(_DWORD *)(v1 - 84));
         if ( (KiTrapFeatures & 0x20) != 0 )
         {
           JUMPOUT(0x140754C32LL);
@@ -195,8 +195,8 @@ void __fastcall KiSystemServiceExit(__int64 a1, __int64 a2)
   }
   else
   {
-    CurrentThread->TrapFrame = *(_KTRAP_FRAME **)(v3 + 184);
-    CurrentThread->PreviousMode = *(_BYTE *)(v3 - 88);
+    CurrentThread->TrapFrame = *(_KTRAP_FRAME **)(v1 + 184);
+    CurrentThread->PreviousMode = *(_BYTE *)(v1 - 88);
     _disable();
     _enable();
   }

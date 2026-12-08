@@ -17,56 +17,55 @@ __int64 __fastcall TcpAbortTcb(__int64 SpinLock, _QWORD *a2)
 {
   KIRQL v4; // r14
   _QWORD *Pool2; // rax
-  __int64 v6; // rdx
-  __int64 *v8; // r15
-  int v9; // r8d
-  ADDRESS_FAMILY v10; // di
-  ADDRESS_FAMILY v11; // r12
-  char v12; // bl
-  SOCKADDR_IN6_LH *v13; // rax
-  __int64 v14; // rsi
-  int v15; // edi
-  UCHAR v16; // al
-  __int64 v17; // rdx
-  GUID v18; // [rsp+60h] [rbp-48h] BYREF
+  __int64 *v7; // r15
+  int v8; // r8d
+  ADDRESS_FAMILY v9; // di
+  ADDRESS_FAMILY v10; // r12
+  char v11; // bl
+  SOCKADDR_IN6_LH *v12; // rax
+  __int64 v13; // rsi
+  int v14; // edi
+  UCHAR v15; // al
+  __int64 v16; // rdx
+  GUID v17; // [rsp+60h] [rbp-48h] BYREF
 
   v4 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SpinLock);
   if ( dword_140229424 && (!TcpipTraceFiltersExist || *(char *)(SpinLock + 804) < 0) && (unk_1402338A1 & 0x20) != 0 )
   {
-    v8 = (__int64 *)(SpinLock + 24);
-    v9 = *(_DWORD *)(SpinLock + 120) & 8;
-    if ( v9 )
+    v7 = (__int64 *)(SpinLock + 24);
+    v8 = *(_DWORD *)(SpinLock + 120) & 8;
+    if ( v8 )
     {
-      v11 = 23;
       v10 = 23;
+      v9 = 23;
     }
     else
     {
-      v10 = *(_WORD *)(*(_QWORD *)(SpinLock + 24) + 24LL);
-      v11 = v10;
+      v9 = *(_WORD *)(*(_QWORD *)(SpinLock + 24) + 24LL);
+      v10 = v9;
     }
-    v12 = v9 != 0;
-    v13 = InetFormatSockAddrAtDispatchLevel(
-            *(_WORD *)(*v8 + 24),
-            v9 != 0,
+    v11 = v8 != 0;
+    v12 = InetFormatSockAddrAtDispatchLevel(
+            *(_WORD *)(*v7 + 24),
+            v8 != 0,
             1,
             *(const IN_ADDR **)(*(_QWORD *)(SpinLock + 32) + 16LL),
             *(SCOPE_ID *)(*(_QWORD *)(SpinLock + 32) + 8LL),
             *(_WORD *)(SpinLock + 118));
-    *(_QWORD *)v18.Data4 = 0LL;
-    v14 = (__int64)v13;
-    *(_QWORD *)&v18.Data1 = SpinLock;
+    *(_QWORD *)v17.Data4 = 0LL;
+    v13 = (__int64)v12;
+    *(_QWORD *)&v17.Data1 = SpinLock;
+    v14 = SOCKADDR_SIZE(v9);
+    InetFormatLocalSockAddrAtDispatchLevel(*v7, v11, **(_QWORD **)(SpinLock + 32), *(_WORD *)(SpinLock + 116));
     v15 = SOCKADDR_SIZE(v10);
-    InetFormatLocalSockAddrAtDispatchLevel(*v8, v12, **(_QWORD **)(SpinLock + 32), *(_WORD *)(SpinLock + 116));
-    v16 = SOCKADDR_SIZE(v11);
     McTemplateK0qbr0qbr2qqqpx_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &TCP_ABORT_TCB_REQUEST_V1,
-      &v18,
-      v16,
-      v17,
+      &v17,
       v15,
+      v16,
       v14,
+      v13,
       0,
       0,
       0,
@@ -93,13 +92,13 @@ __int64 __fastcall TcpAbortTcb(__int64 SpinLock, _QWORD *a2)
       if ( TcpShutdownTcb((PKSPIN_LOCK)SpinLock, -1073741247, 0, 0xEu) )
       {
         KeReleaseSpinLock((PKSPIN_LOCK)SpinLock, v4);
-        TcpCloseTcb((unsigned __int16 *)SpinLock, 0LL);
+        TcpCloseTcb((PKSPIN_LOCK)SpinLock, 0LL);
       }
       else
       {
         KeReleaseSpinLock((PKSPIN_LOCK)SpinLock, v4);
       }
-      TcpDereferenceTcb(SpinLock, v6);
+      TcpDereferenceTcb(SpinLock);
       return 259LL;
     }
     else

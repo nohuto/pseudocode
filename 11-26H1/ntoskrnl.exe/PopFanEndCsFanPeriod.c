@@ -18,6 +18,5 @@ void PopFanEndCsFanPeriod()
   }
   PopDiagTraceCsFanPerfTrack(
     (*(_QWORD *)&SharedUserData.InterruptTime.LowPart - v0) / 0x989680uLL,
-    (v0 - qword_140F11020) / 0x989680uLL,
     (v0 - qword_140F11020) / 0x989680uLL);
 }

@@ -94,7 +94,7 @@ __int64 __fastcall PiUEventApplyAdditionalFilters(__int64 a1, __int64 a2)
   ExAcquireResourceSharedLite(*(PERESOURCE *)(v6 + 48), 1u);
   v10 = *(_DWORD *)(v6 + 120);
   ExReleaseResourceLite(*(PERESOURCE *)(v6 + 48));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( !v10
     || (SessionById = PsGetSessionById(v10)) != 0LL
     && (v12 = *(_EJOB **)(SessionById[93] + 160LL),

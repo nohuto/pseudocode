@@ -12,18 +12,16 @@
  *     WheaLogInternalEvent
  */
 
-__int64 __fastcall IopWheaSelLogCheckPointEx(__int64 a1, const void *a2, __int64 a3)
+__int64 __fastcall IopWheaSelLogCheckPointEx(unsigned __int32 a1, const void *a2, unsigned __int16 a3)
 {
   unsigned __int16 v4; // di
-  unsigned __int32 v5; // esi
   __int64 v6; // rcx
   int v7; // ebx
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+20h] [rbp-148h] BYREF
   _BYTE v10[256]; // [rsp+40h] [rbp-128h] BYREF
 
   v4 = 256;
-  v5 = a1;
-  if ( (unsigned __int16)a3 < 0x100u )
+  if ( a3 < 0x100u )
   {
     v4 = a3;
   }
@@ -36,18 +34,18 @@ __int64 __fastcall IopWheaSelLogCheckPointEx(__int64 a1, const void *a2, __int64
     Entry.Header.Version = 1;
     Entry.Header.Length = v4 + 32;
     Entry.Header.Type = WheaEventLogEntryTypeInformational;
-    Entry.Header.Id = v5;
-    Entry.Header.OwnerTag = v5;
+    Entry.Header.Id = a1;
+    Entry.Header.OwnerTag = a1;
     Entry.Header.Flags.AsULONG = 24;
     memmove(v10, a2, v4);
     WheaLogInternalEvent(&Entry);
   }
   else
   {
-    v7 = EnterWheaIpmiContextNoLock(a1, (__int64)a2, a3);
+    v7 = EnterWheaIpmiContextNoLock();
     if ( v7 >= 0 )
     {
-      return (unsigned int)IpmiLibAddSelCheckpointRecordEx(v6, v5, (__int64)a2, v4);
+      return (unsigned int)IpmiLibAddSelCheckpointRecordEx(v6, (unsigned __int16)a1, (__int64)a2, v4);
     }
   }
   return (unsigned int)v7;

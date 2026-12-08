@@ -15,36 +15,35 @@ char __fastcall PropertySheetTelemetry::PropertySheetControlInteraction<unsigned
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
-  __int64 v6; // r8
-  __int64 v7; // r9
-  __int64 v8; // rcx
-  __int64 v10; // [rsp+40h] [rbp-18h] BYREF
-  __int64 v11; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+68h] [rbp+10h] BYREF
-  __int64 v13; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v6; // r9
+  __int64 v7; // rcx
+  __int64 v9; // [rsp+40h] [rbp-18h] BYREF
+  __int64 v10; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v11; // [rsp+68h] [rbp+10h] BYREF
+  __int64 v12; // [rsp+78h] [rbp+20h] BYREF
 
-  v12 = a2;
-  v11 = a1;
+  v11 = a2;
+  v10 = a1;
   v4 = FileExplorerLogging::Provider(a1);
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL, v5, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL);
     if ( (_BYTE)v4 )
     {
-      v8 = *a3;
-      v13 = (__int64)L"General";
-      v10 = (__int64)L"DriveProperties";
-      v11 = v8;
-      v12 = 50331648LL;
+      v7 = *a3;
+      v12 = (__int64)L"General";
+      v9 = (__int64)L"DriveProperties";
+      v10 = v7;
+      v11 = 50331648LL;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
-                     v7,
-                     (unsigned __int8 *)dword_1806BC2CF,
                      v6,
-                     v7,
+                     (unsigned __int8 *)dword_1806BC2CF,
+                     v5,
+                     v6,
+                     (const WCHAR **)&v9,
+                     (const WCHAR **)&v12,
                      (const WCHAR **)&v10,
-                     (const WCHAR **)&v13,
-                     (const WCHAR **)&v11,
-                     (__int64)&v12);
+                     (__int64)&v11);
     }
   }
   return (char)v4;

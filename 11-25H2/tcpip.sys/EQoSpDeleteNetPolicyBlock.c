@@ -17,9 +17,9 @@ void __fastcall EQoSpDeleteNetPolicyBlock(_QWORD *P, _DWORD *a2)
   PVOID *v5; // rax
   __int64 i; // rdi
   __int64 v7; // rcx
-  __int64 v8; // rcx
-  __int64 v9; // rdx
-  __int64 *v10; // rax
+  __int64 *v8; // rcx
+  __int64 *v9; // rdx
+  __int64 **v10; // rax
 
   v4 = (_QWORD **)*P;
   if ( v4[1] != P || (v5 = (PVOID *)P[1], *v5 != P) )
@@ -37,28 +37,28 @@ LABEL_16:
     {
       EQoSDereferenceAppName(v7);
     }
-    v8 = P[18 * i + 22];
+    v8 = (__int64 *)P[18 * i + 22];
     if ( v8 )
     {
-      if ( *(_DWORD *)(v8 + 48) != -1 || *(_QWORD *)(v8 + 56) != -1LL )
+      if ( *((_DWORD *)v8 + 12) != -1 || v8[7] != -1 )
       {
         --*a2;
       }
-      v9 = *(_QWORD *)v8;
-      if ( *(_QWORD *)(*(_QWORD *)v8 + 8LL) != v8 )
+      v9 = (__int64 *)*v8;
+      if ( *(__int64 **)(*v8 + 8) != v8 )
       {
         goto LABEL_16;
       }
-      v10 = *(__int64 **)(v8 + 8);
+      v10 = (__int64 **)v8[1];
       if ( *v10 != v8 )
       {
         goto LABEL_16;
       }
       *v10 = v9;
-      *(_QWORD *)(v9 + 8) = v10;
-      if ( _InterlockedDecrement((volatile signed __int32 *)(v8 + 32)) == 1 )
+      v9[1] = (__int64)v10;
+      if ( _InterlockedDecrement((volatile signed __int32 *)v8 + 8) == 1 )
       {
-        EQoSCleanupQoSProfile((void **)v8, v9);
+        EQoSCleanupQoSProfile((void **)v8);
       }
     }
   }

@@ -35,6 +35,5 @@ void PpmProfileAcDcUpdate()
   PpmCompareAndApplyPolicySettings(
     &v5,
     (__int64)PpmCurrentProfile + (-(__int64)((_DWORD)v0 != 0) & 0xFFFFFFFFFFFFFE48uLL) + 480,
-    (__int64)&PpmCurrentProfile[55 * v0 + 5],
-    (__int64)(PpmCurrentProfile + 60));
+    (__int64)&PpmCurrentProfile[55 * v0 + 5]);
 }

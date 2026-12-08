@@ -67,9 +67,9 @@ __int64 __fastcall HalpTimerDelayedQueryCounter(__int64 a1)
           {
             v6 = *(_QWORD *)(v3 + 200);
             v7 = HalpTimerGetInternalData(v3);
-            if ( *(__int64 (**)(__int64))(v3 + 112) == HalpHpetQueryCounter )
+            if ( *(__int64 (**)())(v3 + 112) == HalpHpetQueryCounter )
             {
-              v8 = HalpHpetQueryCounter(v7);
+              v8 = HalpHpetQueryCounter();
             }
             else
             {

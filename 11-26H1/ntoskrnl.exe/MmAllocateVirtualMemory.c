@@ -98,7 +98,7 @@ __int64 __fastcall MmAllocateVirtualMemory(
       }
       else
       {
-        v18 = PsReferencePartitionByHandle(v34, 2u, a8, 'aVmM', &v22);
+        v18 = PsReferencePartitionByHandle(v34, 2, a8, 'aVmM', &v22);
         if ( v18 < 0 )
         {
           goto LABEL_15;

@@ -26,7 +26,7 @@ void __fastcall StorPortAdapterPowerNotRequiredStep1(_DWORD *Context, __int64 a2
   *(_DWORD *)(*((_QWORD *)Context + 612) + 20LL) &= ~2u;
   if ( (unsigned int)RaidIsAdapterControlSupported((__int64)Context, 7) )
   {
-    RaidAdapterSendPoFxPowerRequiredToMiniport((__int64)Context, 0);
+    RaidAdapterSendPoFxPowerRequiredToMiniport((__int64)Context, 0LL);
   }
   StorPortAdapterPowerNotRequiredStep2(Context);
 }

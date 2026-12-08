@@ -15,7 +15,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::implementa
   _QWORD *v5; // [rsp+30h] [rbp+8h] BYREF
 
   v5 = a2;
-  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::Windows::Internal::Shell::IDashboardManager>, a1 - 56) )
+  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::Windows::Internal::Shell::IDashboardManager>) )
   {
     return (v2 + 16) & -(__int64)(v2 != 0);
   }

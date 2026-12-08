@@ -55,7 +55,7 @@ __int64 __fastcall PspSchedulerSharedDataRegionSlotAllocate(struct _KTHREAD *a1,
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v10 = KeAbPreAcquire(a2 + 200, 0LL, 0LL);
+    v10 = KeAbPreAcquire(a2 + 200, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 200), 0LL) )
     {
@@ -114,7 +114,7 @@ LABEL_16:
       }
       v19 = KeGetCurrentThread();
       --v19->KernelApcDisable;
-      v20 = (char *)KeAbPreAcquire(a2 + 200, 0LL, 0LL);
+      v20 = (char *)KeAbPreAcquire(a2 + 200, 0LL);
       v21 = v12;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 200), 0LL) )
       {

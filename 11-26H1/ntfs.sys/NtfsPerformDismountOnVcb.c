@@ -334,7 +334,7 @@ LABEL_137:
   {
     ClearFlagInterlocked((unsigned int *)IoStatus.Pointer, 1);
     _InterlockedOr(v76, 0);
-    NtfsUpdateCorruptionHandlingVolumeSetting((__int64)Context1, a2, 0LL);
+    NtfsUpdateCorruptionHandlingVolumeSetting((__int64)Context1, a2);
   }
   IoStatus.Pointer = 0LL;
   v19 = v86;

@@ -19,18 +19,15 @@
  */
 
 // Hidden C++ exception states: #wind=2
-void __fastcall SnapFlyoutHost::ShowFlyoutAsync__ResumeCoro_1(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall SnapFlyoutHost::ShowFlyoutAsync__ResumeCoro_1(__int64 a1)
 {
-  __int64 v3; // r8
-  __int64 v4; // rcx
-  void *v5; // r8
-  RTL_SRWLOCK *v6; // rsi
-  int v7; // r8d
-  __int64 v8; // rax
-  std::_Ref_count_base *v9; // rcx
-  std::_Ref_count_base *v10; // rcx
-  __int64 v11; // rdx
-  __int64 v12; // r8
+  __int64 v1; // rcx
+  void *v2; // r8
+  RTL_SRWLOCK *v3; // rsi
+  int v4; // r8d
+  __int64 v5; // rax
+  std::_Ref_count_base *v6; // rcx
+  std::_Ref_count_base *v7; // rcx
 
   try
   {
@@ -46,57 +43,50 @@ void __fastcall SnapFlyoutHost::ShowFlyoutAsync__ResumeCoro_1(__int64 a1, __int6
           (int *)(a1 + 88));
         winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_strong(
           *(_QWORD *)(a1 + 72),
-          (__int64 *)(a1 + 24),
-          v3);
+          (__int64 *)(a1 + 24));
         *(_BYTE *)(a1 + 32) = 0;
         *(_WORD *)(a1 + 8) = 4;
-        `winrt::resume_background'::`2'::awaitable::await_suspend(v4, (void (*)(void *, void *))a1, v5);
+        `winrt::resume_background'::`2'::awaitable::await_suspend(v1, (void (*)(void *, void *))a1, v2);
         return;
       case 4:
-        v6 = *(RTL_SRWLOCK **)(a1 + 72);
-        wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)(a1 + 40), v6 + 22);
-        SnapFlyoutHost::CancelInvokeTimer((__int64)v6);
-        SnapFlyoutHost::CancelDismissTimer((__int64)v6);
-        v7 = *(_DWORD *)(a1 + 88);
-        if ( (v7 & 1) != 0 )
+        v3 = *(RTL_SRWLOCK **)(a1 + 72);
+        wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)(a1 + 40), v3 + 22);
+        SnapFlyoutHost::CancelInvokeTimer((__int64)v3);
+        SnapFlyoutHost::CancelDismissTimer((__int64)v3);
+        v4 = *(_DWORD *)(a1 + 88);
+        if ( (v4 & 1) != 0 )
         {
           SnapFlyoutHost::TryGetVisibleFlyoutInstance<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>>(
-            (__int64)v6,
+            (__int64)v3,
             (_QWORD *)(a1 + 48));
-          v8 = *(_QWORD *)(a1 + 48);
-          if ( v8 && *(_BYTE *)(*(_QWORD *)(v8 + 8) + 338LL) )
+          v5 = *(_QWORD *)(a1 + 48);
+          if ( v5 && *(_BYTE *)(*(_QWORD *)(v5 + 8) + 338LL) )
           {
-            v9 = *(std::_Ref_count_base **)(a1 + 56);
-            if ( v9 )
+            v6 = *(std::_Ref_count_base **)(a1 + 56);
+            if ( v6 )
             {
-              std::_Ref_count_base::_Decref(v9);
+              std::_Ref_count_base::_Decref(v6);
             }
           }
           else
           {
-            v10 = *(std::_Ref_count_base **)(a1 + 56);
-            if ( v10 )
+            v7 = *(std::_Ref_count_base **)(a1 + 56);
+            if ( v7 )
             {
-              std::_Ref_count_base::_Decref(v10);
+              std::_Ref_count_base::_Decref(v7);
             }
-            SnapFlyoutHost::StartInvokeTimer((__int64)v6, *(_QWORD *)(a1 + 80), *(_DWORD *)(a1 + 88));
+            SnapFlyoutHost::StartInvokeTimer((__int64)v3, *(_QWORD *)(a1 + 80), *(_DWORD *)(a1 + 88));
           }
         }
         else
         {
-          SnapFlyoutHost::InternalShowFlyout((__int64)v6, *(HWND *)(a1 + 80), v7);
+          SnapFlyoutHost::InternalShowFlyout((__int64)v3, *(HWND *)(a1 + 80), v4);
         }
         CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)(a1 + 40));
-        winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-          (_QWORD **)(a1 + 24),
-          v11,
-          v12);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)(a1 + 24));
         goto LABEL_16;
       case 5:
-        winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-          (_QWORD **)(a1 + 24),
-          (__int64)&_ImageBase,
-          a3);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)(a1 + 24));
 LABEL_16:
         if ( *(_WORD *)(a1 + 10) )
         {

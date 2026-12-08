@@ -32,6 +32,6 @@ void __fastcall MiPersistPage(__int64 a1)
         KeInvalidateRangeAllCaches(v1, 0x1000u);
       }
     }
-    MiUnmapPageInHyperSpaceWorker(v2, v3, 0x80000000LL);
+    MiUnmapPageInHyperSpaceWorker(v2, v3);
   }
 }

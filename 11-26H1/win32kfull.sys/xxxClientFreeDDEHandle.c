@@ -14,7 +14,7 @@
  *     RtlCopyFromUser
  */
 
-__int64 __fastcall xxxClientFreeDDEHandle(__int64 a1, __int64 a2)
+__int64 __fastcall xxxClientFreeDDEHandle(__int64 a1, int a2)
 {
   int v2; // ebx
   __int64 result; // rax
@@ -31,7 +31,7 @@ __int64 __fastcall xxxClientFreeDDEHandle(__int64 a1, __int64 a2)
   v6 = 0;
   v4 = a1;
   v5 = a2;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(67LL);
   v2 = KeUserModeCallback(67LL, (__int64)&v4, 16LL, (__int64)&Source, (__int64)&v8);
   EtwTraceEndCallback(67LL);

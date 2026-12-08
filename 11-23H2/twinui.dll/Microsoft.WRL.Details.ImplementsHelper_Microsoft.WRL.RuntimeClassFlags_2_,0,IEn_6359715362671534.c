@@ -28,7 +28,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   else
   {
-    if ( InlineIsEqualGUID(v2, &GUID_dcfc2025_9027_4e19_8c42_44f1cc102659, v3, 0LL)
+    if ( InlineIsEqualGUID(v2, &GUID_dcfc2025_9027_4e19_8c42_44f1cc102659)
       || InlineIsEqualGUID(v6, &GUID_727f9e97_76ee_497b_a942_b6371328485c) )
     {
       *v7 = v9;
@@ -37,8 +37,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveApplicationNotification>::CanCastTo(
                              v9 + 8,
-                             v10,
-                             (__int64)v7);
+                             v10);
     }
     return v8;
   }

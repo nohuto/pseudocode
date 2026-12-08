@@ -33,7 +33,7 @@ __int64 __fastcall MiLockAddressSpaceToo(__int64 a1, __int64 a2, __int64 a3)
   CurrentThread = KeGetCurrentThread();
   v4 = (volatile signed __int32 *)(a1 + 600);
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire(a1 + 600, 0LL, 1LL);
+  v8 = KeAbPreAcquire(a1 + 600, 0LL);
   if ( _interlockedbittestandset64(v4, 0LL) )
   {
     if ( v8 )
@@ -48,7 +48,7 @@ __int64 __fastcall MiLockAddressSpaceToo(__int64 a1, __int64 a2, __int64 a3)
     LOCK_ADDRESS_SPACE((__int64)CurrentThread, a1);
     --CurrentThread->SpecialApcDisable;
     v10 = (unsigned __int64 *)(a2 + 40);
-    v11 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)v10, 0LL);
     v16 = v11;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
     {
@@ -62,7 +62,7 @@ __int64 __fastcall MiLockAddressSpaceToo(__int64 a1, __int64 a2, __int64 a3)
     if ( a3 )
     {
       v18 = (unsigned __int64 *)(a3 + 40);
-      v19 = KeAbPreAcquire((__int64)v18, 0LL, 0LL);
+      v19 = KeAbPreAcquire((__int64)v18, 0LL);
       v20 = v19;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v18, 0LL) )
       {

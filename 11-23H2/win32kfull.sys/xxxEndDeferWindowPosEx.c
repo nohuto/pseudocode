@@ -61,7 +61,7 @@ __int64 __fastcall xxxEndDeferWindowPosEx(struct tagSMWP *a1, int a2)
   char v24; // bl
   struct _HANDLEENTRY *v25; // rax
   __int64 *v26; // rcx
-  struct tagWND *v27; // rbx
+  HWND v27; // rbx
   __int64 v28; // r12
   int v29; // esi
   __int64 v30; // rbx
@@ -132,7 +132,7 @@ __int64 __fastcall xxxEndDeferWindowPosEx(struct tagSMWP *a1, int a2)
   __int128 v96; // [rsp+58h] [rbp-71h] BYREF
   void (__fastcall *v97)(__int64); // [rsp+68h] [rbp-61h]
   HWND v98; // [rsp+70h] [rbp-59h] BYREF
-  struct tagWND *v99; // [rsp+78h] [rbp-51h]
+  HWND v99; // [rsp+78h] [rbp-51h]
   __int64 v100; // [rsp+80h] [rbp-49h]
   __int128 v101; // [rsp+90h] [rbp-39h] BYREF
   __int64 v102; // [rsp+A0h] [rbp-29h]
@@ -285,7 +285,7 @@ LABEL_31:
           v26 = (__int64 *)(*((_QWORD *)v2 + 5) + 168LL * v20);
           if ( v26 )
           {
-            v27 = *(struct tagWND **)(_HMObjectFromHandle(*v26) + 104);
+            v27 = *(HWND *)(_HMObjectFromHandle(*v26) + 104);
             v99 = v27;
             if ( v27 )
             {
@@ -332,7 +332,7 @@ LABEL_31:
                   v38 = *(_QWORD *)(v37 + 8);
                   if ( v38 )
                   {
-                    if ( v27 == *(struct tagWND **)(v38 + 24) )
+                    if ( v27 == *(HWND *)(v38 + 24) )
                     {
                       v39 = ZOrderByOwner(v2);
                       v2 = v39;
@@ -463,14 +463,14 @@ LABEL_31:
                                 else
                                 {
                                   PostShellHookMessagesEx(1u, *(_QWORD *)(v67 + v63), 0LL);
-                                  xxxCallHook(1LL, *(_QWORD *)(v63 + *((_QWORD *)v2 + 5)), 0LL, 10);
+                                  xxxCallHook(1, *(_QWORD *)(v63 + *((_QWORD *)v2 + 5)), 0LL, 10);
                                 }
                               }
                               v68 = *((_QWORD *)v2 + 5);
                               if ( (*(_DWORD *)(v68 + v63 + 32) & 0x20000000) != 0 )
                               {
                                 PostShellHookMessagesEx(2u, *(_QWORD *)(v68 + v63), 0LL);
-                                xxxCallHook(2LL, *(_QWORD *)(v63 + *((_QWORD *)v2 + 5)), 0LL, 10);
+                                xxxCallHook(2, *(_QWORD *)(v63 + *((_QWORD *)v2 + 5)), 0LL, 10);
                               }
                               v69 = *((_QWORD *)v2 + 5);
                               if ( (*(_DWORD *)(v69 + v63 + 32) & 0x40000000) != 0 )
@@ -547,18 +547,18 @@ LABEL_31:
                   ThreadUnlock1(v61, v58, v59);
                   if ( v76 )
                   {
-                    v78 = *(struct tagWND **)(*(_QWORD *)(gptiCurrent + 440LL) + 128LL);
-                    if ( v78 )
-                    {
-                      SetOrClrWF(0, v78, 0x101u, 1);
-                    }
-                    v77 = *(struct tagWND **)(*(_QWORD *)(gptiCurrent + 440LL) + 136LL);
+                    v77 = *(struct tagWND **)(*(_QWORD *)(gptiCurrent + 440LL) + 128LL);
                     if ( v77 )
                     {
                       SetOrClrWF(0, v77, 0x101u, 1);
                     }
+                    v78 = *(struct tagWND **)(*(_QWORD *)(gptiCurrent + 440LL) + 136LL);
+                    if ( v78 )
+                    {
+                      SetOrClrWF(0, v78, 0x101u, 1);
+                    }
                   }
-                  xxxSendChangedMsgs(v2, (__int64)v77);
+                  xxxSendChangedMsgs(v2);
                   v46 = (__int64)v2;
                 }
                 v73 = (*(_DWORD *)(v28 + 1256))-- == 1;

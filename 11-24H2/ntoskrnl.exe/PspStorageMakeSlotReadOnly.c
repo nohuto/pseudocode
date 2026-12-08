@@ -31,7 +31,7 @@ __int64 __fastcall PspStorageMakeSlotReadOnly(__int64 a1, unsigned int a2)
     CurrentThread = KeGetCurrentThread();
     v5 = (unsigned __int64 *)(v9 + 16LL * v8);
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire((__int64)v5, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)v5, 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
     {

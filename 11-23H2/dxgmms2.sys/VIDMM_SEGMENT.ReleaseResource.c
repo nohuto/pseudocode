@@ -65,7 +65,8 @@ void __fastcall VIDMM_SEGMENT::ReleaseResource(
           if ( (unsigned __int64)_InterlockedExchangeAdd64((volatile signed __int64 *)this + 7, -*((_QWORD *)a2 + 2)) < *((_QWORD *)a2 + 2) )
           {
             WdLogSingleEntry1(1LL, 2059LL);
-            DxgkLogInternalTriageEvent(v17, 0x40000LL, v18, (__int64)L"Underflow encountered.\n", 2059LL, 0LL, 0LL, 0LL);
+            HIDWORD(v30) = 0;
+            DxgkLogInternalTriageEvent(v17, 0x40000LL, v18);
           }
         }
       }
@@ -105,7 +106,8 @@ LABEL_11:
   if ( *((_QWORD *)v8 + 28) < *((_QWORD *)v8 + 28) - a4 )
   {
     WdLogSingleEntry1(1LL, 379LL);
-    DxgkLogInternalTriageEvent(v20, 0x40000LL, v21, (__int64)L"Underflow encountered.\n", 379LL, 0LL, 0LL, 0LL);
+    HIDWORD(v30) = 0;
+    DxgkLogInternalTriageEvent(v20, 0x40000LL, v21);
   }
   *((_QWORD *)v8 + 28) -= a4;
   if ( *((_DWORD *)v8 + 92) != -1 && !(_BYTE)v9 )
@@ -114,7 +116,8 @@ LABEL_11:
     if ( v22 < v22 - a4 )
     {
       WdLogSingleEntry1(1LL, 390LL);
-      DxgkLogInternalTriageEvent(v23, 0x40000LL, v24, (__int64)L"Underflow encountered.\n", 390LL, 0LL, 0LL, 0LL);
+      HIDWORD(v30) = 0;
+      DxgkLogInternalTriageEvent(v23, 0x40000LL, v24);
     }
     v25 = *((_QWORD *)v8 + 29) - a4;
     *((_QWORD *)v8 + 29) = v25;
@@ -144,7 +147,8 @@ LABEL_11:
   if ( *(_QWORD *)(v14 + 128) < *(_QWORD *)(v14 + 128) - a4 )
   {
     WdLogSingleEntry1(1LL, 417LL);
-    DxgkLogInternalTriageEvent(v26, 0x40000LL, v27, (__int64)L"Underflow encountered.\n", 417LL, 0LL, 0LL, 0LL);
+    HIDWORD(v30) = 0;
+    DxgkLogInternalTriageEvent(v26, 0x40000LL, v27);
   }
   *(_QWORD *)(v14 + 128) -= a4;
   if ( bTracingEnabled && (byte_1C0076A41 & 1) != 0 )
@@ -165,7 +169,7 @@ LABEL_11:
       && _InterlockedExchangeAdd64((volatile signed __int64 *)(**((_QWORD **)a2 + 66) + 64LL), -(__int64)a4) < a4 )
     {
       WdLogSingleEntry1(1LL, 2121LL);
-      DxgkLogInternalTriageEvent(v28, 0x40000LL, v29, (__int64)L"Underflow encountered.\n", 2121LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v28, 0x40000LL, v29);
     }
     *(_QWORD *)(*((_QWORD *)v8 + 1) + 40208LL) -= a4;
   }

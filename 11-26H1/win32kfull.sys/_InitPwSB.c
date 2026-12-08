@@ -25,10 +25,8 @@ __int64 __fastcall InitPwSB(__int64 *a1)
   const char *v8; // rbx
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
   __int64 UserSessionState; // rax
-  PVOID v14; // rax
+  PVOID v12; // rax
 
   v1 = a1 + 19;
   result = a1[19];
@@ -50,7 +48,7 @@ __int64 __fastcall InitPwSB(__int64 *a1)
       FnidString = GetFnidString(*(_WORD *)(a1[5] + 42) & 0x2FFF);
       v7 = *a1;
       v8 = FnidString;
-      UserSessionState = W32GetUserSessionState(v10, v9, v11, v12);
+      UserSessionState = W32GetUserSessionState(v10, v9);
       WPP_RECORDER_AND_TRACE_SF_qs(
         WPP_GLOBAL_Control->Logger,
         v4,
@@ -63,8 +61,8 @@ __int64 __fastcall InitPwSB(__int64 *a1)
         v7,
         v8);
     }
-    v14 = DesktopAlloc(a1[3], 0x24u, 6LL);
-    tagWND::SharedPointerFieldpSBInfo<tagSBINFO>::operator=(v1, (__int64)v14);
+    v12 = DesktopAlloc(a1[3], 0x24u, 6LL);
+    tagWND::SharedPointerFieldpSBInfo<tagSBINFO>::operator=(v1, (__int64)v12);
     if ( *v1 )
     {
       *(_DWORD *)(*v1 + 24LL) = 100;

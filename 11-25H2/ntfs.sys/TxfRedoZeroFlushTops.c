@@ -34,7 +34,7 @@ void __fastcall TxfRedoZeroFlushTops(_LIST_ENTRY *a1, __int64 a2, __int64 a3, CL
   plsn1.Internal = 0LL;
   if ( *(_DWORD *)(a3 + 64) < 0x58u )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   NtfsAcquireExclusiveScbEx(a1, *(_QWORD *)(v8 + 8), 0);
   TxfReadTopsMetadataStream(

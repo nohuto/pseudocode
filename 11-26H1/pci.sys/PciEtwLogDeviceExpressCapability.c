@@ -143,7 +143,7 @@ BOOLEAN __fastcall PciEtwLogDeviceExpressCapability(__int64 a1, char a2)
       v6 = a1;
       if ( v9 )
       {
-        ExpressDetermineSlotNumber(v9, (_DWORD *)v24 + 1, a1, 1114202960LL);
+        ExpressDetermineSlotNumber(v9, (_DWORD *)v24 + 1);
       }
       break;
     case 1114202960:

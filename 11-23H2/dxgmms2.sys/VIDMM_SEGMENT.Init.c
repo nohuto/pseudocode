@@ -20,7 +20,7 @@ __int64 __fastcall VIDMM_SEGMENT::Init(PHYSICAL_ADDRESS *this, void (*a2)(void *
   VIDMM_LINEAR_POOL *v6; // rax
   VIDMM_LINEAR_POOL *v7; // rax
   int v8; // eax
-  __int64 v9; // rdi
+  unsigned int v9; // edi
   unsigned int HighPart; // r9d
   unsigned int LowPart; // r9d
   LONGLONG QuadPart; // rax
@@ -29,18 +29,16 @@ __int64 __fastcall VIDMM_SEGMENT::Init(PHYSICAL_ADDRESS *this, void (*a2)(void *
   __int64 v15; // rdx
   __int64 v16; // r8
   __int64 result; // rax
-  __int64 v18; // rbx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  const wchar_t *v21; // r9
-  __int64 v22; // rcx
-  __int64 v23; // r8
-  SIZE_T v24; // rax
-  unsigned __int64 v25; // kr00_8
-  PVOID v26; // rax
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  unsigned __int64 v29; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v18; // rcx
+  __int64 v19; // r8
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  SIZE_T v22; // rax
+  unsigned __int64 v23; // kr00_8
+  PVOID v24; // rax
+  __int64 v25; // rcx
+  __int64 v26; // r8
+  unsigned __int64 v27; // [rsp+70h] [rbp+8h] BYREF
 
   if ( (this[10].LowPart & 0x1000) != 0 )
   {
@@ -65,9 +63,7 @@ __int64 __fastcall VIDMM_SEGMENT::Init(PHYSICAL_ADDRESS *this, void (*a2)(void *
     if ( !v7 )
     {
       _InterlockedIncrement(&dword_1C00767B0);
-      v18 = 474LL;
       WdLogSingleEntry1(6LL, 474LL);
-      v21 = L"Couldn't allocate memory for the memory segment pool manager.\n";
       goto LABEL_23;
     }
     v8 = VIDMM_LINEAR_POOL::Init(v7, this[6].QuadPart, 1, a2, (int (*)(void *))IsAllocationOffered);
@@ -76,16 +72,8 @@ __int64 __fastcall VIDMM_SEGMENT::Init(PHYSICAL_ADDRESS *this, void (*a2)(void *
     {
       _InterlockedIncrement(&dword_1C00767B4);
       WdLogSingleEntry1(6LL, v8);
-      DxgkLogInternalTriageEvent(
-        v22,
-        262145LL,
-        v23,
-        (__int64)L"Failed to initialize the pool manager for this segment, NtStatus=0x%08X.\n",
-        v9,
-        0LL,
-        0LL,
-        0LL);
-      return (unsigned int)v9;
+      DxgkLogInternalTriageEvent(v20, 262145LL, v21);
+      return v9;
     }
   }
   HighPart = this[10].HighPart;
@@ -100,7 +88,7 @@ __int64 __fastcall VIDMM_SEGMENT::Init(PHYSICAL_ADDRESS *this, void (*a2)(void *
   {
     LowPart = this[11].LowPart;
     if ( !LowPart
-      || (v29 = 0LL, result = VIDMM_SEGMENT::BlockMemoryRanges((__int64)this, 7u, 18, LowPart, &v29), (int)result >= 0) )
+      || (v27 = 0LL, result = VIDMM_SEGMENT::BlockMemoryRanges((__int64)this, 7u, 18, LowPart, &v27), (int)result >= 0) )
     {
       if ( a3 )
       {
@@ -111,8 +99,8 @@ __int64 __fastcall VIDMM_SEGMENT::Init(PHYSICAL_ADDRESS *this, void (*a2)(void *
         QuadPart = *(_QWORD *)(*(_QWORD *)(this[1].QuadPart + 24) + 2216LL);
       }
       this[15].QuadPart = QuadPart;
-      LODWORD(v9) = VIDMM_SEGMENT::InitializeForwardProgressMdl((VIDMM_SEGMENT *)this);
-      if ( (int)v9 >= 0 )
+      v9 = VIDMM_SEGMENT::InitializeForwardProgressMdl((VIDMM_SEGMENT *)this);
+      if ( (v9 & 0x80000000) == 0 )
       {
         PagesForMdl = MmAllocatePagesForMdl(gs_PhysicalAddressZero, this[15], gs_PhysicalAddressZero, 0x1000uLL);
         this[34].QuadPart = (LONGLONG)PagesForMdl;
@@ -123,28 +111,20 @@ __int64 __fastcall VIDMM_SEGMENT::Init(PHYSICAL_ADDRESS *this, void (*a2)(void *
           this[30].HighPart = 0;
           if ( (_DWORD)v14 )
           {
-            v25 = v14;
-            v24 = 16 * v14;
-            if ( !is_mul_ok(v25, 0x10uLL) )
+            v23 = v14;
+            v22 = 16 * v14;
+            if ( !is_mul_ok(v23, 0x10uLL) )
             {
-              v24 = -1LL;
+              v22 = -1LL;
             }
-            v26 = operator new[](v24, 0x36336956u, POOL_FLAG_NON_PAGED);
-            this[31].QuadPart = (LONGLONG)v26;
-            if ( !v26 )
+            v24 = operator new[](v22, 0x36336956u, POOL_FLAG_NON_PAGED);
+            this[31].QuadPart = (LONGLONG)v24;
+            if ( !v24 )
             {
               this[30].LowPart = 0;
               _InterlockedIncrement(dword_1C0076884);
               WdLogSingleEntry1(6LL, 994LL);
-              DxgkLogInternalTriageEvent(
-                v27,
-                262145LL,
-                v28,
-                (__int64)L"Couldn't allocate memory for segment pages history buffer\n",
-                994LL,
-                0LL,
-                0LL,
-                0LL);
+              DxgkLogInternalTriageEvent(v25, 262145LL, v26);
             }
           }
           WdLogSingleEntry0(4LL);
@@ -153,17 +133,15 @@ __int64 __fastcall VIDMM_SEGMENT::Init(PHYSICAL_ADDRESS *this, void (*a2)(void *
           {
             VIDMM_SEGMENT::ReportSegment((VIDMM_SEGMENT *)this, v15, v16);
           }
-          return (unsigned int)v9;
+          return v9;
         }
         _InterlockedIncrement(&dword_1C0076848);
-        v18 = 553LL;
         WdLogSingleEntry1(6LL, 553LL);
-        v21 = L"Couldn't allocate memory for aperture dummy rotation target page.";
 LABEL_23:
-        DxgkLogInternalTriageEvent(v19, 262145LL, v20, (__int64)v21, v18, 0LL, 0LL, 0LL);
+        DxgkLogInternalTriageEvent(v18, 262145LL, v19);
         return 3221225495LL;
       }
-      return (unsigned int)v9;
+      return v9;
     }
   }
   return result;

@@ -12,65 +12,62 @@
 __int64 __fastcall PopGetCurrentWakeInfos(_QWORD *a1)
 {
   _QWORD *v2; // rdi
-  __int64 i; // rdx
-  __int64 *v4; // r8
-  __int64 v5; // r9
-  unsigned int v6; // ebx
+  unsigned int v3; // ebx
   _QWORD *Pool2; // rax
-  __int64 v8; // rcx
+  __int64 v5; // rcx
+  __int64 i; // rdx
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v13; // edx
-  bool v14; // zf
+  int v11; // edx
+  bool v12; // zf
   __int64 result; // rax
-  _KLOCK_QUEUE_HANDLE v16; // [rsp+20h] [rbp-28h] BYREF
+  _KLOCK_QUEUE_HANDLE v14; // [rsp+20h] [rbp-28h] BYREF
 
-  memset(&v16, 0, sizeof(v16));
+  memset(&v14, 0, sizeof(v14));
   v2 = 0LL;
-  KeAcquireInStackQueuedSpinLock(&PopWakeSourceLock, &v16);
-  v6 = PopWakeInfoCount;
+  KeAcquireInStackQueuedSpinLock(&PopWakeSourceLock, &v14);
+  v3 = PopWakeInfoCount;
   if ( PopWakeInfoCount )
   {
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8LL * (unsigned int)PopWakeInfoCount, ' meM');
     v2 = Pool2;
     if ( Pool2 )
     {
-      v8 = PopWakeInfoList;
-      v4 = &PopWakeInfoList;
-      for ( i = 0LL; (__int64 *)v8 != &PopWakeInfoList && (unsigned int)i < v6; i = (unsigned int)(i + 1) )
+      v5 = PopWakeInfoList;
+      for ( i = 0LL; (__int64 *)v5 != &PopWakeInfoList && (unsigned int)i < v3; i = (unsigned int)(i + 1) )
       {
-        Pool2[i] = v8;
-        _InterlockedIncrement((volatile signed __int32 *)(v8 + 16));
-        v8 = *(_QWORD *)v8;
+        Pool2[i] = v5;
+        _InterlockedIncrement((volatile signed __int32 *)(v5 + 16));
+        v5 = *(_QWORD *)v5;
       }
     }
     else
     {
-      v6 = 0;
+      v3 = 0;
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v16, i, (__int64)v4, v5);
-  OldIrql = v16.OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)&v14);
+  OldIrql = v14.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v16.OldIrql <= 0xFu && CurrentIrql >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v14.OldIrql <= 0xFu && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v13 = ~(unsigned __int16)(-1LL << (v16.OldIrql + 1));
-      v14 = (v13 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v13;
-      if ( v14 )
+      v11 = ~(unsigned __int16)(-1LL << (v14.OldIrql + 1));
+      v12 = (v11 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v11;
+      if ( v12 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }
     }
   }
   __writecr8(OldIrql);
-  result = v6;
+  result = v3;
   *a1 = v2;
   return result;
 }

@@ -20,26 +20,22 @@
  *     PrepareHDCBITSBitmap
  */
 
-__int64 __fastcall BitBltSysBmp(__int64 a1, unsigned int a2, unsigned int a3, int a4, int a5)
+__int64 __fastcall BitBltSysBmp(__int64 a1, unsigned int a2, int a3, int a4, int a5)
 {
   __int16 *OemBitmapInfoForDpi; // rdi
   __int16 *OemBitmapInfoForCurrentThread; // rbp
   __int64 v11; // rdx
   __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  HDC v15; // r14
-  int v16; // r9d
-  unsigned int v17; // eax
-  unsigned int v18; // ebx
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  unsigned int v24; // r15d
-  unsigned int v25; // r8d
-  int v26; // ecx
-  int v27; // r9d
+  HDC v13; // r14
+  int v14; // r9d
+  unsigned int v15; // eax
+  unsigned int v16; // ebx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  unsigned int v20; // r15d
+  int v21; // r8d
+  int v22; // ecx
+  int v23; // r9d
   int DCDpiScaleValue; // eax
 
   OemBitmapInfoForDpi = 0LL;
@@ -50,31 +46,32 @@ __int64 __fastcall BitBltSysBmp(__int64 a1, unsigned int a2, unsigned int a3, in
     v11 = (unsigned int)DCDpiScaleValue;
     if ( DCDpiScaleValue > 1 )
     {
-      OemBitmapInfoForDpi = (__int16 *)GetOemBitmapInfoForDpi(a4, 96 * (unsigned __int16)DCDpiScaleValue);
+      LOWORD(v11) = 96 * DCDpiScaleValue;
+      OemBitmapInfoForDpi = (__int16 *)GetOemBitmapInfoForDpi(a4, v11);
     }
   }
   if ( a5 )
   {
-    v15 = (HDC)PrepareHDCBITSBitmap((HDC)(a1 & -(__int64)(OemBitmapInfoForDpi != 0LL)));
+    v13 = (HDC)PrepareHDCBITSBitmap((HDC)(a1 & -(__int64)(OemBitmapInfoForDpi != 0LL)));
   }
   else
   {
-    v15 = *(HDC *)(*(_QWORD *)(W32GetUserSessionState(v12, v11, v13, v14) + 58104) + 64LL);
+    v13 = *(HDC *)(*(_QWORD *)(W32GetUserSessionState(v12, v11) + 58104) + 64LL);
   }
-  if ( !v15 )
+  if ( !v13 )
   {
     return 0LL;
   }
-  v16 = OemBitmapInfoForCurrentThread[2];
+  v14 = OemBitmapInfoForCurrentThread[2];
   if ( OemBitmapInfoForDpi )
   {
-    v17 = GreStretchBlt(
+    v15 = GreStretchBlt(
             a1,
             a2,
             a3,
-            v16,
+            v14,
             OemBitmapInfoForCurrentThread[3],
-            v15,
+            v13,
             *OemBitmapInfoForDpi,
             OemBitmapInfoForDpi[1],
             OemBitmapInfoForDpi[2],
@@ -84,43 +81,43 @@ __int64 __fastcall BitBltSysBmp(__int64 a1, unsigned int a2, unsigned int a3, in
   }
   else
   {
-    v17 = GreBitBltInternal(
+    v15 = GreBitBltInternal(
             (Gre::Base *)a1,
             a2,
             a3,
-            v16,
+            v14,
             OemBitmapInfoForCurrentThread[3],
-            (__int64)v15,
+            (__int64)v13,
             *OemBitmapInfoForCurrentThread,
             OemBitmapInfoForCurrentThread[1],
             0xCC0020u,
             0,
             0);
   }
-  v18 = v17;
-  if ( v17
+  v16 = v15;
+  if ( v15
     && ((unsigned int)IS_UI_LANGID()
-     || *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v20, v19, v21, v22) + 21040) + 7012LL) == 1037)
+     || *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v18, v17) + 21040) + 7012LL) == 1037)
     && (GreGetLayout(a1) & 1) != 0
     && (unsigned int)(a4 - 11) <= 2 )
   {
-    v24 = a2 + 2;
+    v20 = a2 + 2;
     if ( a4 != 12 )
     {
-      v24 = a2;
+      v20 = a2;
     }
-    v25 = a3 + 2;
-    v26 = OemBitmapInfoForCurrentThread[3] - 4;
-    v27 = OemBitmapInfoForCurrentThread[2] - 4;
+    v21 = a3 + 2;
+    v22 = OemBitmapInfoForCurrentThread[3] - 4;
+    v23 = OemBitmapInfoForCurrentThread[2] - 4;
     if ( OemBitmapInfoForDpi )
     {
       return (unsigned int)GreStretchBlt(
                              a1,
-                             v24,
-                             v25,
-                             v27,
-                             v26,
-                             v15,
+                             v20,
+                             v21,
+                             v23,
+                             v22,
+                             v13,
                              *OemBitmapInfoForDpi + 2,
                              OemBitmapInfoForDpi[1] + 2,
                              OemBitmapInfoForDpi[2] - 4,
@@ -132,11 +129,11 @@ __int64 __fastcall BitBltSysBmp(__int64 a1, unsigned int a2, unsigned int a3, in
     {
       return (unsigned int)GreBitBltInternal(
                              (Gre::Base *)a1,
-                             v24,
-                             v25,
-                             v27,
-                             v26,
-                             (__int64)v15,
+                             v20,
+                             v21,
+                             v23,
+                             v22,
+                             (__int64)v13,
                              *OemBitmapInfoForCurrentThread + 2,
                              OemBitmapInfoForCurrentThread[1] + 2,
                              0x80CC0020,
@@ -144,5 +141,5 @@ __int64 __fastcall BitBltSysBmp(__int64 a1, unsigned int a2, unsigned int a3, in
                              0);
     }
   }
-  return v18;
+  return v16;
 }

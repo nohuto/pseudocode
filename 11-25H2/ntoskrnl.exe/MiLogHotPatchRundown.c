@@ -225,7 +225,7 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v2 = KeAbPreAcquire((__int64)&qword_140E37710, 0LL, 0LL);
+    v2 = KeAbPreAcquire((__int64)&qword_140E37710, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E37710, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E37710, 0, v2, (__int64)&qword_140E37710);
@@ -542,7 +542,7 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
           {
             MiFillLogProcessInfo(v51 + 1024, &v88, &v87);
             --CurrentThread->SpecialApcDisable;
-            v46 = KeAbPreAcquire((__int64)(ProcessHotPatchContext + 2), 0LL, 0LL);
+            v46 = KeAbPreAcquire((__int64)(ProcessHotPatchContext + 2), 0LL);
             if ( _InterlockedCompareExchange64(ProcessHotPatchContext + 2, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx(ProcessHotPatchContext + 2, 0, v46, (__int64)(ProcessHotPatchContext + 2));

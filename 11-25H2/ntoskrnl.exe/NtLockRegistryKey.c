@@ -14,32 +14,29 @@
 
 NTSTATUS NtLockRegistryKey(HANDLE KeyHandle)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  __int64 v4; // r8
-  NTSTATUS v5; // ebx
-  __int64 v6; // r8
-  __int128 v8; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v9; // [rsp+40h] [rbp-18h]
+  NTSTATUS v2; // ebx
+  __int64 v3; // r8
+  __int128 v5; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v6; // [rsp+40h] [rbp-18h]
   PVOID Object; // [rsp+68h] [rbp+10h] BYREF
 
-  v9 = 0LL;
-  v8 = 0LL;
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v8);
+  v6 = 0LL;
+  v5 = 0LL;
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v5);
   Object = 0LL;
   if ( KeGetCurrentThread()->PreviousMode )
   {
-    v5 = STATUS_PRIVILEGE_NOT_HELD;
+    v2 = STATUS_PRIVILEGE_NOT_HELD;
   }
-  else if ( (unsigned __int8)CmpAcquireShutdownRundown(v3, v2, v4) )
+  else if ( CmpAcquireShutdownRundown() )
   {
-    v5 = CmObReferenceObjectByHandle(KeyHandle, 0x20006u, v6, 0, &Object, 0LL);
-    if ( v5 >= 0 )
+    v2 = CmObReferenceObjectByHandle(KeyHandle, 0x20006u, v3, 0, &Object, 0LL);
+    if ( v2 >= 0 )
     {
-      v5 = CmLockKeyForWrite((__int64)Object);
-      if ( v5 >= 0 )
+      v2 = CmLockKeyForWrite((__int64)Object);
+      if ( v2 >= 0 )
       {
-        v5 = 0;
+        v2 = 0;
       }
     }
     if ( Object )
@@ -50,8 +47,8 @@ NTSTATUS NtLockRegistryKey(HANDLE KeyHandle)
   }
   else
   {
-    v5 = STATUS_TOO_LATE;
+    v2 = STATUS_TOO_LATE;
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v8);
-  return v5;
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v5);
+  return v2;
 }

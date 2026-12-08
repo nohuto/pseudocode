@@ -111,7 +111,9 @@ LABEL_14:
     else if ( !v9 )
     {
       v16 = v6;
-      CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_10_::_lambda_3___(v8, &v16);
+      CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_10_::_lambda_3___(
+        v8,
+        (__int64)&v16);
 LABEL_25:
       v7 = *(_BYTE *)(v6 + 36) & 0xFE;
       *(_BYTE *)(v6 + 36) = v7;
@@ -127,7 +129,7 @@ LABEL_26:
   if ( (v7 & 2) != 0 )
   {
     v14 = v6;
-    CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_13_::_lambda_4___(v5, &v14);
+    CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_13_::_lambda_4___(v5, (__int64)&v14);
     *(_BYTE *)(v6 + 36) &= ~2u;
   }
 LABEL_9:

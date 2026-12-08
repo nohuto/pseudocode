@@ -20,7 +20,7 @@ __int64 __fastcall xxxCallCtfHook(__int64 a1, __int64 a2, __int64 a3, __int128 *
   __int64 v4; // rdi
   unsigned int v5; // ebx
   int v8; // r13d
-  unsigned int v9; // r14d
+  int v9; // r14d
   __int16 v10; // r12
   __int64 v11; // rdx
   __int64 v12; // rcx
@@ -128,7 +128,7 @@ __int64 __fastcall xxxCallCtfHook(__int64 a1, __int64 a2, __int64 a3, __int128 *
               {
                 v24 = W32GetUserSessionState(v20, v21);
                 return (unsigned int)fnHkINLPMSG(
-                                       (_DWORD *)v9,
+                                       v9,
                                        a3,
                                        a4,
                                        0LL,

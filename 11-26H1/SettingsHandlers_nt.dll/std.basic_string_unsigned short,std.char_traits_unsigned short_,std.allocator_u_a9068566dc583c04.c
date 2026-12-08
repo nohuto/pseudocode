@@ -14,15 +14,13 @@
 
 __int64 __fastcall std::wstring::find(__int64 a1, __int64 a2)
 {
-  __int64 v2; // rax
-  __int64 v3; // rdx
+  __int64 v2; // r10
+  __int64 v3; // rax
   __int64 v4; // r10
-  __int64 v5; // rax
-  __int64 v6; // r10
-  const __m128i *v7; // rdx
-  unsigned __int64 v8; // r8
+  const __m128i *v5; // rdx
+  unsigned __int64 v6; // r8
 
-  v2 = std::_WChar_traits<wchar_t>::length(a2);
-  v5 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v4, v3, v2);
-  return std::_Traits_find<std::char_traits<unsigned short>>(v5, *(_QWORD *)(v6 + 16), 0LL, v7, v8);
+  std::_WChar_traits<wchar_t>::length(a2);
+  v3 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v2);
+  return std::_Traits_find<std::char_traits<unsigned short>>(v3, *(_QWORD *)(v4 + 16), 0LL, v5, v6);
 }

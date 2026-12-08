@@ -34,52 +34,51 @@ __int64 __fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopPortHandl
   __int64 *v7; // rbx
   __int64 v8; // rax
   __int64 v9; // rax
-  __int64 v10; // r8
-  __int64 **v11; // rcx
+  __int64 **v10; // rcx
   __int64 *i; // rax
   __int64 *j; // rcx
-  __int64 v14; // rax
-  __int64 v15; // r8
-  SystemSettings::DataModel *v16; // rax
-  HSTRING *v17; // r8
+  __int64 v13; // rax
+  __int64 v14; // r8
+  SystemSettings::DataModel *v15; // rax
+  HSTRING *v16; // r8
   int String; // eax
-  int v19[2]; // [rsp+20h] [rbp-1E8h] BYREF
-  __int128 v20; // [rsp+28h] [rbp-1E0h] BYREF
-  __int64 v21; // [rsp+38h] [rbp-1D0h] BYREF
-  _QWORD v22[2]; // [rsp+40h] [rbp-1C8h] BYREF
-  __int64 v23; // [rsp+50h] [rbp-1B8h]
-  _BYTE v24[32]; // [rsp+60h] [rbp-1A8h] BYREF
-  _BYTE v25[32]; // [rsp+80h] [rbp-188h] BYREF
-  volatile signed __int32 *v26[42]; // [rsp+A0h] [rbp-168h] BYREF
+  int v18[2]; // [rsp+20h] [rbp-1E8h] BYREF
+  __int128 v19; // [rsp+28h] [rbp-1E0h] BYREF
+  __int64 v20; // [rsp+38h] [rbp-1D0h] BYREF
+  _QWORD v21[2]; // [rsp+40h] [rbp-1C8h] BYREF
+  __int64 v22; // [rsp+50h] [rbp-1B8h]
+  _BYTE v23[32]; // [rsp+60h] [rbp-1A8h] BYREF
+  _BYTE v24[32]; // [rsp+80h] [rbp-188h] BYREF
+  volatile signed __int32 *v25[42]; // [rsp+A0h] [rbp-168h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+208h] [rbp+0h]
 
-  v20 = 0LL;
+  v19 = 0LL;
   v3 = std::_Allocate<16,std::_Default_allocate_traits>(32LL);
   *v3 = v3;
   v3[1] = v3;
   v3[2] = v3;
   *((_WORD *)v3 + 12) = 257;
-  *(_QWORD *)&v20 = v3;
-  std::wstring::wstring(v22);
+  *(_QWORD *)&v19 = v3;
+  std::wstring::wstring(v21);
   wil::ActivityBase<SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)v26,
+    (struct wil::details::IFailureCallback *)v25,
     (__int64)"GetPortStatusActivity");
-  v26[0] = (volatile signed __int32 *)&SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity::`vftable';
-  SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity::StartActivity((SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity *)v26);
-  RDPPorts = SystemSettings::RemoteDesktop::RemoteDesktopSettingsManager::GetRDPPorts(&v20);
+  v25[0] = (volatile signed __int32 *)&SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity::`vftable';
+  SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity::StartActivity((SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity *)v25);
+  RDPPorts = SystemSettings::RemoteDesktop::RemoteDesktopSettingsManager::GetRDPPorts(&v19);
   v5 = RDPPorts;
   if ( RDPPorts >= 0 )
   {
-    v7 = *(__int64 **)v20;
+    v7 = *(__int64 **)v19;
     while ( !*((_BYTE *)v7 + 25) )
     {
-      v8 = std::to_wstring((__int64)v25, *((_DWORD *)v7 + 7));
-      v9 = std::operator+<unsigned short>((__int64)v24, v8, (__int64)L",");
-      std::wstring::append((__int64)v22, v9, v10);
+      v8 = std::to_wstring((__int64)v24, *((_DWORD *)v7 + 7));
+      v9 = std::operator+<unsigned short>((__int64)v23, v8, (__int64)L",");
+      std::wstring::append((__int64)v21, v9);
+      std::wstring::_Tidy_deallocate((__int64)v23);
       std::wstring::_Tidy_deallocate((__int64)v24);
-      std::wstring::_Tidy_deallocate((__int64)v25);
-      v11 = (__int64 **)v7[2];
-      if ( *((_BYTE *)v11 + 25) )
+      v10 = (__int64 **)v7[2];
+      if ( *((_BYTE *)v10 + 25) )
       {
         for ( i = (__int64 *)v7[1]; !*((_BYTE *)i + 25) && v7 == (__int64 *)i[2]; i = (__int64 *)i[1] )
         {
@@ -90,25 +89,25 @@ __int64 __fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopPortHandl
       else
       {
         v7 = (__int64 *)v7[2];
-        for ( j = *v11; !*((_BYTE *)j + 25); j = (__int64 *)*j )
+        for ( j = *v10; !*((_BYTE *)j + 25); j = (__int64 *)*j )
         {
           v7 = j;
         }
       }
     }
-    if ( v23 )
+    if ( v22 )
     {
-      --v23;
-      v14 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v22);
-      *(_WORD *)(v14 + 2 * v15) = 0;
+      --v22;
+      v13 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v21);
+      *(_WORD *)(v13 + 2 * v14) = 0;
     }
-    *(_QWORD *)v19 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v22);
-    v21 = *((_QWORD *)&v20 + 1);
+    *(_QWORD *)v18 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v21);
+    v20 = *((_QWORD *)&v19 + 1);
     SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::RDPListenerTelemetry<unsigned __int64,unsigned short const *>(
-      (int *)&v21,
-      (const WCHAR **)v19);
-    v16 = (SystemSettings::DataModel *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v22);
-    String = SystemSettings::DataModel::WindowsCreateString(v16, (unsigned __int16 *)a2, v17);
+      (int *)&v20,
+      (const WCHAR **)v18);
+    v15 = (SystemSettings::DataModel *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v21);
+    String = SystemSettings::DataModel::WindowsCreateString(v15, (unsigned __int16 *)a2, v16);
     if ( String < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
@@ -117,10 +116,10 @@ __int64 __fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopPortHandl
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\remotedesktop\\lib\\remotedesktopsettingshandler.cpp",
         (const char *)(unsigned int)String);
     }
-    wil::ActivityBase<SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v26);
-    SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity::~GetPortStatusActivity(v26);
-    std::wstring::_Tidy_deallocate((__int64)v22);
-    std::_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0>>::~_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0>>((void **)&v20);
+    wil::ActivityBase<SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v25);
+    SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity::~GetPortStatusActivity(v25);
+    std::wstring::_Tidy_deallocate((__int64)v21);
+    std::_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0>>::~_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0>>((void **)&v19);
     return 0LL;
   }
   else
@@ -130,9 +129,9 @@ __int64 __fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopPortHandl
       510LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\remotedesktop\\lib\\remotedesktopsettingshandler.cpp",
       (const char *)(unsigned int)RDPPorts);
-    SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity::~GetPortStatusActivity(v26);
-    std::wstring::_Tidy_deallocate((__int64)v22);
-    std::_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0>>::~_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0>>((void **)&v20);
+    SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider::GetPortStatusActivity::~GetPortStatusActivity(v25);
+    std::wstring::_Tidy_deallocate((__int64)v21);
+    std::_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0>>::~_Tree<std::_Tset_traits<int,std::less<int>,std::allocator<int>,0>>((void **)&v19);
     return v5;
   }
 }

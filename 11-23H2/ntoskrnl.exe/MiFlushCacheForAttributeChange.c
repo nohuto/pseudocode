@@ -67,7 +67,7 @@ void __fastcall MiFlushCacheForAttributeChange(__int64 a1, __int64 a2, int a3, _
         }
         *a4 += v13.QuadPart - v8.QuadPart;
       }
-      MiUnmapPageInHyperSpaceWorker(v11, 0x11u, 0x80000000LL);
+      MiUnmapPageInHyperSpaceWorker(v11, 0x11u);
       ++a1;
       --v6;
     }

@@ -35,7 +35,7 @@ __int64 __fastcall EtwpAddBinaryInfoEvents(__int64 a1, __int64 a2, int a3, char 
   if ( (a4 & 2) != 0 )
   {
     v7 = (unsigned __int64 *)(a1 + 688);
-    v8 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+    v8 = KeAbPreAcquire(a1 + 688, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
     {

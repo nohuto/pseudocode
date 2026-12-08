@@ -21,7 +21,7 @@ volatile signed __int32 *__fastcall ExAcquireCacheAwarePushLockExclusiveEx(volat
   }
   else
   {
-    v3 = (char *)KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+    v3 = (char *)KeAbPreAcquire((__int64)a1, 0LL);
   }
   result = *a1;
   v5 = a1 + 1;

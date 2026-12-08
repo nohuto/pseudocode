@@ -43,7 +43,7 @@ __int64 __fastcall PopEnableHiberFile(char a1)
   char v10; // r14
   int v11; // eax
   HANDLE v12; // rbx
-  unsigned __int64 DumpHibernateResources; // rax
+  __int64 DumpHibernateResources; // rax
   unsigned __int64 v14; // r14
   int HiberFile; // eax
   PVOID Pool2; // rax
@@ -275,7 +275,7 @@ LABEL_57:
   }
   if ( v4 )
   {
-    MmReleaseDumpHibernateResources(v4, 0x13000uLL);
+    MmReleaseDumpHibernateResources(v4, 77824LL);
   }
   if ( v5 )
   {

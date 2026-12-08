@@ -61,10 +61,7 @@ volatile signed __int32 *__fastcall anonymous_namespace_::CreateTileInStoreIfNee
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v13);
   }
   v10 = std::wstring::wstring((__int64)v15, a2);
-  v11 = lambda_0ee81b7dbb8c09f0814c7ba8e4690df5_::_lambda_0ee81b7dbb8c09f0814c7ba8e4690df5_(
-          (__int64)v16,
-          v10,
-          (__int64)v14);
+  v11 = lambda_0ee81b7dbb8c09f0814c7ba8e4690df5_::_lambda_0ee81b7dbb8c09f0814c7ba8e4690df5_((__int64)v16, v10);
   wil::scope_exit__lambda_0ee81b7dbb8c09f0814c7ba8e4690df5___((__int64)a1, v11);
   lambda_0ee81b7dbb8c09f0814c7ba8e4690df5_::__lambda_0ee81b7dbb8c09f0814c7ba8e4690df5_((__int64)v16);
   std::wstring::_Tidy_deallocate((__int64)v15);

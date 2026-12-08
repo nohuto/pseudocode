@@ -21,7 +21,7 @@ __int64 __fastcall MiInSwapStore(PVOID Object)
   char *v4; // rdi
   int v6; // r10d
 
-  CurrentProcessorColor = MmGetCurrentProcessorColor(Object);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = (char *)ExAllocatePoolMm(64LL, 72LL, 1934847309LL, CurrentProcessorColor | 0x80000000);
   v4 = PoolMm;
   if ( !PoolMm )

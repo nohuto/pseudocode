@@ -51,17 +51,16 @@ char __fastcall ExpInitSystemPhase1(__int64 a1)
   char v18; // di
   int v19; // eax
   __int64 v20; // rdx
-  __int64 v21; // r8
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  char v25[8]; // [rsp+30h] [rbp-50h] BYREF
-  int v26; // [rsp+38h] [rbp-48h]
-  int v27; // [rsp+40h] [rbp-40h] BYREF
-  __int64 v28; // [rsp+48h] [rbp-38h]
-  _QWORD v29[6]; // [rsp+50h] [rbp-30h] BYREF
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  char v24[8]; // [rsp+30h] [rbp-50h] BYREF
+  int v25; // [rsp+38h] [rbp-48h]
+  int v26; // [rsp+40h] [rbp-40h] BYREF
+  __int64 v27; // [rsp+48h] [rbp-38h]
+  _QWORD v28[6]; // [rsp+50h] [rbp-30h] BYREF
   __int64 ReturnedProductType; // [rsp+C0h] [rbp+40h] BYREF
   char inited; // [rsp+C8h] [rbp+48h]
-  char v32; // [rsp+D0h] [rbp+50h]
+  char v31; // [rsp+D0h] [rbp+50h]
 
   ReturnedProductType = a1;
   ExpSpinCycleCount = 0;
@@ -92,14 +91,14 @@ char __fastcall ExpInitSystemPhase1(__int64 a1)
   inited = ExpHeapInitPhase1();
   v11 = ExpProfileInitialization();
   ExpUuidLock = 0LL;
-  v32 = v11;
+  v31 = v11;
   ExpUuidLastTimeAllocated = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
   v12 = ExpKeyedEventInitialization();
   v14 = inited != 0;
   inited = -inited;
   v13 = v14 && v10 != 0 && v9 && v8 && v7 != 0 && v6 != 0 && v5 && v4;
-  v14 = v32 != 0;
-  v32 = -v32;
+  v14 = v31 != 0;
+  v31 = -v31;
   v15 = 0;
   if ( v12 >= 0 )
   {
@@ -135,27 +134,27 @@ char __fastcall ExpInitSystemPhase1(__int64 a1)
   }
   ExpPrmInitialization((_QWORD *)(*(_QWORD *)(ReturnedProductType + 240) + 2600LL));
   LODWORD(ReturnedProductType) = 0;
-  v26 = 0;
+  v25 = 0;
   if ( RtlGetProductInfo(6u, 0, 0, 0, (PULONG)&ReturnedProductType)
     && (_DWORD)ReturnedProductType != -1412584499
-    && ExpGetProductInfoSuiteTypeMap(ReturnedProductType, (__int64)v25, v21)
-    && SharedUserData.NtProductType != v26
-    && (SharedUserData.NtProductType != NtProductLanManNt || v26 != 3) )
+    && ExpGetProductInfoSuiteTypeMap(ReturnedProductType, (__int64)v24)
+    && SharedUserData.NtProductType != v25
+    && (SharedUserData.NtProductType != NtProductLanManNt || v25 != 3) )
   {
-    *(_DWORD *)(MmWriteableSharedUserData + 612) = v26;
+    *(_DWORD *)(MmWriteableSharedUserData + 612) = v25;
   }
-  v29[0] = 65537LL;
-  v29[1] = &v27;
-  v29[2] = 1LL;
-  v29[3] = ExpPcwHostCallback;
-  v27 = 1;
-  v28 = 0LL;
-  v29[4] = 0LL;
-  if ( (int)ExRegisterHost(&ExpPcwExtensionHost, v20, (__int64)v29) < 0 )
+  v28[0] = 65537LL;
+  v28[1] = &v26;
+  v28[2] = 1LL;
+  v28[3] = ExpPcwHostCallback;
+  v26 = 1;
+  v27 = 0LL;
+  v28[4] = 0LL;
+  if ( (int)ExRegisterHost(&ExpPcwExtensionHost, v20, (__int64)v28) < 0 )
   {
     ExpPcwExtensionHost = 0LL;
   }
-  ExpInitializeCrossVmIntegration(v23, v22);
+  ExpInitializeCrossVmIntegration(v22, v21);
   ExpInitializeSvm();
   return v18;
 }

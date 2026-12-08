@@ -34,7 +34,7 @@ LABEL_3:
   }
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ThreadHandle,
-             1u,
+             1,
              (__int64)PsThreadType,
              CurrentThread->PreviousMode,
              'eTsP',

@@ -19,7 +19,7 @@ __int64 __fastcall SetRedrawProp(__int64 a1, int a2)
   if ( result )
   {
     AtomFromAtomTable = UserFindAtomFromAtomTable(result, (__int64)L"SysSetRedraw");
-    return InternalSetProp(a1, AtomFromAtomTable, v2, 0LL);
+    return InternalSetProp(a1, AtomFromAtomTable, v2, 0);
   }
   return result;
 }

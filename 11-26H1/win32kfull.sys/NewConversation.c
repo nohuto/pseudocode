@@ -33,8 +33,8 @@ __int64 __fastcall NewConversation(
     HMFreeObject((__int64)v8);
     return 0LL;
   }
-  AddConvProp((struct tagWND *)v4, a4, 0LL, v8, v11);
-  AddConvProp(a4, (struct tagWND *)v4, 1LL, v12, v8);
+  AddConvProp((struct tagWND *)v4, a4, 0, v8, v11);
+  AddConvProp(a4, (struct tagWND *)v4, 1, v12, v8);
   if ( a1 )
   {
     *a1 = v8;

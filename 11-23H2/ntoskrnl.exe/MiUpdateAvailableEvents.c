@@ -24,15 +24,12 @@ __int64 __fastcall MiUpdateAvailableEvents(_QWORD *a1)
   unsigned __int64 v2; // rdi
   _KEVENT *v3; // rcx
   _KEVENT *v4; // rcx
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
   __int64 result; // rax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  bool v13; // zf
+  bool v10; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -56,7 +53,7 @@ __int64 __fastcall MiUpdateAvailableEvents(_QWORD *a1)
   {
     KeSetEvent(v4, 0, 0);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v5, v6, v7);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   result = (unsigned int)KiIrqlFlags;
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
@@ -70,9 +67,9 @@ __int64 __fastcall MiUpdateAvailableEvents(_QWORD *a1)
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
       result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v13 = ((unsigned int)result & SchedulerAssist[5]) == 0;
+      v10 = ((unsigned int)result & SchedulerAssist[5]) == 0;
       SchedulerAssist[5] &= result;
-      if ( v13 )
+      if ( v10 )
       {
         result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

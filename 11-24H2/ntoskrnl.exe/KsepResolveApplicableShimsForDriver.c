@@ -60,7 +60,7 @@ __int64 __fastcall KsepResolveApplicableShimsForDriver(_QWORD *a1, unsigned int 
   --CurrentThread->KernelApcDisable;
   v33 = 0;
   v7 = 0;
-  v8 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL);
   v10 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E66D40, 0LL);
   v11 = v8;
   if ( v10 )
@@ -139,7 +139,7 @@ __int64 __fastcall KsepResolveApplicableShimsForDriver(_QWORD *a1, unsigned int 
     }
     v19 = KeGetCurrentThread();
     --v19->KernelApcDisable;
-    v20 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL, 0LL);
+    v20 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL);
     v10 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E66D40, 0LL);
     v22 = v20;
     if ( v10 )
@@ -190,7 +190,7 @@ __int64 __fastcall KsepResolveApplicableShimsForDriver(_QWORD *a1, unsigned int 
     }
     v26 = KeGetCurrentThread();
     --v26->KernelApcDisable;
-    v27 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL, 0LL);
+    v27 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL);
     v10 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E66D40, 0LL);
     v28 = v27;
     if ( v10 )

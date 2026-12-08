@@ -35,45 +35,42 @@ char __fastcall PostInputMessageWithSourceIdentity(
 {
   struct tagWND *v12; // rax
   struct tagTHREADINFO *v13; // rax
-  __int64 v14; // r9
-  bool v15; // bl
-  int v16; // r12d
-  struct tagTHREADINFO *v17; // rax
-  struct tagQ *v18; // r14
-  __int64 v19; // rdi
+  bool v14; // bl
+  int v15; // r12d
+  struct tagTHREADINFO *v16; // rax
+  struct tagQ *v17; // r14
+  __int64 v18; // rdi
   const struct tagQMSG *CoalesceableMouseMessage; // rax
-  ULONG64 v21; // rsi
-  __int64 v22; // r8
-  __int64 v23; // r9
-  _DWORD *v24; // rax
-  __int64 v25; // rdx
-  unsigned int v26; // eax
-  char v27; // r12
+  ULONG64 v20; // rsi
+  _DWORD *v21; // rax
+  __int64 v22; // rdx
+  unsigned int v23; // eax
+  char v24; // r12
   __int64 UserSessionState; // rax
-  struct tagWND *v29; // rbx
-  LARGE_INTEGER v30; // r8
-  unsigned int v31; // ecx
-  int v32; // edi
-  __int64 v33; // r8
-  __int64 v34; // r9
-  struct tagINPUT_MESSAGE_SOURCE *v36; // [rsp+20h] [rbp-B1h]
-  struct PostInputOptions *v37; // [rsp+28h] [rbp-A9h]
-  char v38; // [rsp+70h] [rbp-61h]
-  __int64 v39; // [rsp+74h] [rbp-5Dh] BYREF
-  struct tagTHREADINFO *v40; // [rsp+80h] [rbp-51h] BYREF
-  struct tagQ *v41; // [rsp+88h] [rbp-49h] BYREF
-  struct tagWND *v42; // [rsp+90h] [rbp-41h] BYREF
-  __int64 v43; // [rsp+98h] [rbp-39h] BYREF
-  __int64 v44; // [rsp+A0h] [rbp-31h]
-  __int128 v45; // [rsp+A8h] [rbp-29h] BYREF
-  int v46; // [rsp+B8h] [rbp-19h]
+  struct tagWND *v26; // rbx
+  LARGE_INTEGER v27; // r8
+  unsigned int v28; // ecx
+  int v29; // edi
+  __int64 v30; // r8
+  __int64 v31; // r9
+  struct tagINPUT_MESSAGE_SOURCE *v33; // [rsp+20h] [rbp-B1h]
+  struct PostInputOptions *v34; // [rsp+28h] [rbp-A9h]
+  char v35; // [rsp+70h] [rbp-61h]
+  __int64 v36; // [rsp+74h] [rbp-5Dh] BYREF
+  struct tagTHREADINFO *v37; // [rsp+80h] [rbp-51h] BYREF
+  struct tagQ *v38; // [rsp+88h] [rbp-49h] BYREF
+  struct tagWND *v39; // [rsp+90h] [rbp-41h] BYREF
+  __int64 v40; // [rsp+98h] [rbp-39h] BYREF
+  __int64 v41; // [rsp+A0h] [rbp-31h]
+  __int128 v42; // [rsp+A8h] [rbp-29h] BYREF
+  int v43; // [rsp+B8h] [rbp-19h]
 
-  v41 = a1;
-  v44 = a4;
-  v43 = a3;
-  UIPrivilegeIsolation::SourceSecurityIdentityStorage::Serialize((__int64)&v45, a9);
+  v38 = a1;
+  v41 = a4;
+  v40 = a3;
+  UIPrivilegeIsolation::SourceSecurityIdentityStorage::Serialize((__int64)&v42, a9);
   v12 = *(struct tagWND **)a11;
-  v42 = v12;
+  v39 = v12;
   if ( v12 )
   {
     v13 = (struct tagTHREADINFO *)*((_QWORD *)v12 + 2);
@@ -82,98 +79,98 @@ char __fastcall PostInputMessageWithSourceIdentity(
   {
     v13 = 0LL;
   }
-  v40 = v13;
-  v39 = 0LL;
+  v37 = v13;
+  v36 = 0LL;
   if ( !(unsigned int)AdjustPwndPtiPqForDelegation(
-                        (__int64 *)&v41,
-                        (__int64 *)&v42,
-                        &v40,
+                        (__int64 *)&v38,
+                        (__int64 *)&v39,
+                        &v37,
                         a2,
                         *((struct tagINPUT_MESSAGE_SOURCE **)a11 + 1),
-                        &v39,
-                        (_DWORD *)&v39 + 1) )
+                        &v36,
+                        (_DWORD *)&v36 + 1) )
   {
     return 0;
   }
-  v15 = (_DWORD)v39 != 0;
-  v16 = HIDWORD(v39) != 0 ? 0x8000000 : 0;
-  v17 = (struct tagTHREADINFO *)((unsigned __int64)v40 & -(__int64)((_DWORD)v39 != 0));
-  v40 = v17;
-  if ( a2 == 255 && (_DWORD)v39 && v17 )
+  v14 = (_DWORD)v36 != 0;
+  v15 = HIDWORD(v36) != 0 ? 0x8000000 : 0;
+  v16 = (struct tagTHREADINFO *)((unsigned __int64)v37 & -(__int64)((_DWORD)v36 != 0));
+  v37 = v16;
+  if ( a2 == 255 && (_DWORD)v36 && v16 )
   {
     return 0;
   }
-  v18 = v41;
-  v19 = *((_QWORD *)v41 + 6);
-  if ( (*((_DWORD *)v41 + 139) & 1) != 0 )
+  v17 = v38;
+  v18 = *((_QWORD *)v38 + 6);
+  if ( (*((_DWORD *)v38 + 139) & 1) != 0 )
   {
-    PostUpdateKeyStateEvent((__int64)v41);
+    PostUpdateKeyStateEvent((__int64)v38);
   }
   if ( (a8 & 1) != 0
-    || !v19
-    || (*(_DWORD *)(v19 + 100) & 2) != 0
+    || !v18
+    || (*(_DWORD *)(v18 + 100) & 2) != 0
     || a2 != 512 && a2 != 522 && a2 != 526
     || (CoalesceableMouseMessage = (const struct tagQMSG *)GetCoalesceableMouseMessage(
                                                              a2,
-                                                             (__int64)&v43,
-                                                             v19,
+                                                             (__int64)&v40,
+                                                             v18,
                                                              *((_QWORD *)a11 + 1),
-                                                             (__int64)&v45),
-        (v21 = (ULONG64)CoalesceableMouseMessage) == 0) )
+                                                             (__int64)&v42),
+        (v20 = (ULONG64)CoalesceableMouseMessage) == 0) )
   {
-    v24 = AllocQEntryEx((__int64)v18 + 40, 0LL, 1LL, v14);
-    v21 = (ULONG64)v24;
-    if ( v24 )
+    v21 = AllocQEntryEx((__int64)v17 + 40, 0LL, 1);
+    v20 = (ULONG64)v21;
+    if ( v21 )
     {
-      *(_OWORD *)(v24 + 31) = v45;
-      v24[35] = v46;
+      *(_OWORD *)(v21 + 31) = v42;
+      v21[35] = v43;
       goto LABEL_20;
     }
     return 0;
   }
   InputTraceLogging::Delivery::CoalesceMessage(CoalesceableMouseMessage);
-  CleanInputMessage(a2, (struct tagQMSG *)v21);
+  CleanInputMessage(a2, (struct tagQMSG *)v20);
 LABEL_20:
-  v25 = a6;
-  v26 = *(_DWORD *)(v21 + 100) & 0xF7FFFFDF;
-  *(_QWORD *)(v21 + 160) = a6;
-  *(_DWORD *)(v21 + 100) = v16 | v26 | (32 * v15);
-  *(_QWORD *)(v21 + 168) = *((_QWORD *)a11 + 3);
+  v22 = a6;
+  v23 = *(_DWORD *)(v20 + 100) & 0xF7FFFFDF;
+  *(_QWORD *)(v20 + 160) = a6;
+  *(_DWORD *)(v20 + 100) = v15 | v23 | (32 * v14);
+  *(_QWORD *)(v20 + 168) = *((_QWORD *)a11 + 3);
   if ( a6 )
   {
-    v27 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v24 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
        && WPP_GLOBAL_Control->Level >= 4u;
-    v38 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v27 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v35 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v24 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a6, v22, v23);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a6);
       WPP_RECORDER_AND_TRACE_SF_qiqdd(
         WPP_GLOBAL_Control->Logger,
-        v27,
-        v38,
+        v24,
+        v35,
         *(void **)(UserSessionState + 70528),
-        (__int64)v36,
-        (__int64)v37,
+        (__int64)v33,
+        (__int64)v34,
         0x18u,
         (GUID *)&WPP_b09ab7a9adf635eb83e8383cf134cd45_Traceguids);
-      v25 = a6;
+      v22 = a6;
     }
   }
-  v29 = v42;
-  v30 = *(LARGE_INTEGER *)((char *)a11 + 16);
-  if ( v42 )
+  v26 = v39;
+  v27 = *(LARGE_INTEGER *)((char *)a11 + 16);
+  if ( v39 )
   {
-    v31 = *(_DWORD *)(*((_QWORD *)v42 + 5) + 288LL);
+    v28 = *(_DWORD *)(*((_QWORD *)v39 + 5) + 288LL);
   }
   else
   {
-    v31 = *(_DWORD *)(*(_QWORD *)(PtiKbdFromQ((__int64)v18) + 456) + 268LL);
+    v28 = *(_DWORD *)(*(_QWORD *)(PtiKbdFromQ((__int64)v17) + 456) + 268LL);
   }
-  v32 = v44;
-  StoreQMessage(v21, v29, a2, v43, v44, a5, v25, 0, a7, a8, *((ULONG **)a11 + 1), v31, v30, 0LL);
-  InputTraceLogging::Delivery::PostInputMessage((const struct tagQMSG *)v21, v18, v33, v34);
-  PostInputMessage_PostWork(v18, v29, a2, v32, (struct tagQMSG *)v21, a11);
-  WakeSomeone(v18, v40, a2, (struct tagQMSG *)v21);
+  v29 = v41;
+  StoreQMessage(v20, v26, a2, v40, v41, a5, v22, 0, a7, a8, *((ULONG **)a11 + 1), v28, v27, 0LL);
+  InputTraceLogging::Delivery::PostInputMessage((const struct tagQMSG *)v20, v17, v30, v31);
+  PostInputMessage_PostWork(v17, v26, a2, v29, (struct tagQMSG *)v20, a11);
+  WakeSomeone(v17, v37, a2, (struct tagQMSG *)v20);
   return 1;
 }

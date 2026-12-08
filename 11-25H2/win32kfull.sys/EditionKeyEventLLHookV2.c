@@ -86,7 +86,7 @@ bool __fastcall EditionKeyEventLLHookV2(
   v51 = a4;
   v14 = a1;
   v15 = a3;
-  Valid = PhkFirstValid((__int64)a1, 13);
+  Valid = PhkFirstValid((__int64)a1, 13LL);
   if ( !Valid )
   {
     return 0;
@@ -140,7 +140,7 @@ bool __fastcall EditionKeyEventLLHookV2(
    * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64,
     v28,
     v29);
-  v31 = xxxCallHook2WithTimeoutKind(Valid, 0LL, v51, v61, 1u, 0);
+  v31 = xxxCallHook2WithTimeoutKind(Valid, 0LL, v51, v61, 1, 0);
   InputTraceLogging::Keyboard::HandleLowLevelHooks(
     v30,
     (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)

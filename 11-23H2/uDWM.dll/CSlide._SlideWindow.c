@@ -52,7 +52,7 @@ __int64 __fastcall CSlide::_SlideWindow(
   v16 = 0LL;
   Microsoft::WRL::ComPtr<CAtlasedImage>::InternalRelease(&v16);
   v7 = (*(__int64 (__fastcall **)(CSlide *, _QWORD))(*(_QWORD *)this + 112LL))(this, *((unsigned int *)a2 + 170));
-  v8 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v7, 0LL, 0LL, 0xFFFFFFFF, 1, &v16);
+  v8 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v7, 0LL, 0LL, -1, 1, &v16);
   v9 = v8;
   if ( v8 >= 0 )
   {

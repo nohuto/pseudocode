@@ -11,7 +11,7 @@
  *     MiUpdateLargePageBitMap
  */
 
-__int64 __fastcall MiFindLargeNodePage(unsigned __int64 a1, unsigned int a2, int *a3, int a4, int a5, char a6, int a7)
+__int64 __fastcall MiFindLargeNodePage(__int64 a1, unsigned int a2, int *a3, int a4, int a5, char a6, int a7)
 {
   unsigned __int64 v9; // r11
   unsigned int *v10; // rbx
@@ -72,7 +72,7 @@ __int64 __fastcall MiFindLargeNodePage(unsigned __int64 a1, unsigned int a2, int
   PfnPageSizeIndex = MiGetPfnPageSizeIndex(LargePagesDemoteAsNeeded);
   *a3 = PfnPageSizeIndex;
   v19 = MiLargePageSizes[PfnPageSizeIndex];
-  MiUpdateLargePageBitMap(a1, 0xAAAAAAAAAAAAAAABuLL * ((v16 + 0x220000000000LL) >> 4), v19, 1u, 1u);
+  MiUpdateLargePageBitMap(a1, 0xAAAAAAAAAAAAAAABuLL * ((v16 + 0x220000000000LL) >> 4), v19, 1, 1);
   MiConvertEntireLargePageToSmall(v16, *a3, 0, 1, 0LL, 0LL, 0LL);
   if ( (a5 & 0x40000000) == 0 )
   {

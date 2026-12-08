@@ -7,22 +7,16 @@
  *     _guard_dispatch_icall
  */
 
-bool __fastcall anonymous_namespace_::ComputeWindowToActivate(
-        const struct tagWND *a1,
-        __int64 a2,
-        __int64 a3,
-        _OWORD *a4)
+bool __fastcall anonymous_namespace_::ComputeWindowToActivate(const struct tagWND *a1, __int64 a2, int a3, _OWORD *a4)
 {
-  int v5; // ebp
   char v6; // bl
   unsigned __int8 (__fastcall **v8)(const struct tagWND *, _OWORD *); // rbx
   bool result; // al
   __int128 v10; // [rsp+20h] [rbp-18h]
 
-  v5 = a3;
   v6 = a2;
   *a4 = 0LL;
-  if ( (a2 & 1) != 0 && IsWindowActivateable(a1, a2, a3, (__int64)a4) )
+  if ( (a2 & 1) != 0 && IsWindowActivateable(a1, a2) )
   {
     *(_QWORD *)&v10 = a1;
     result = 1;
@@ -36,7 +30,7 @@ bool __fastcall anonymous_namespace_::ComputeWindowToActivate(
       v8 = (unsigned __int8 (__fastcall **)(const struct tagWND *, _OWORD *))&unk_14035DE00;
       do
       {
-        if ( (v5 & *(_DWORD *)v8) != 0 && v8[1](a1, a4) )
+        if ( (a3 & *(_DWORD *)v8) != 0 && v8[1](a1, a4) )
         {
           break;
         }

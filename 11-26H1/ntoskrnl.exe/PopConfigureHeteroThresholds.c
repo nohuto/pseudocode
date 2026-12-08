@@ -8,7 +8,6 @@
 
 __int64 __fastcall PopConfigureHeteroThresholds(__int64 a1, unsigned __int8 a2)
 {
-  unsigned int v2; // edi
   unsigned __int8 v3; // r14
   unsigned __int8 v4; // r15
   __int64 *v5; // r9
@@ -19,9 +18,9 @@ __int64 __fastcall PopConfigureHeteroThresholds(__int64 a1, unsigned __int8 a2)
   __int64 i; // r12
   __int64 v12; // r13
   unsigned __int8 v13; // r8
-  __int64 v14; // rdx
+  unsigned __int8 v14; // dl
   unsigned __int8 v15; // cl
-  __int64 v16; // rcx
+  unsigned __int8 v16; // cl
   unsigned __int8 v17; // r10
   unsigned __int8 v18; // r8
   __int64 j; // r9
@@ -37,7 +36,6 @@ __int64 __fastcall PopConfigureHeteroThresholds(__int64 a1, unsigned __int8 a2)
   __int64 v29; // rdx
   __int64 v30; // rcx
 
-  v2 = a2;
   v3 = 0;
   v4 = 0;
   v5 = 0LL;
@@ -53,8 +51,8 @@ __int64 __fastcall PopConfigureHeteroThresholds(__int64 a1, unsigned __int8 a2)
       v3 = 0;
       v4 = 0;
       v5 = 0LL;
-      v8 = v2;
-      v9 = v2;
+      v8 = a2;
+      v9 = a2;
     }
     if ( !(_DWORD)v12 )
     {
@@ -135,31 +133,31 @@ LABEL_10:
     }
     v13 = v4;
     v14 = v3;
-    if ( v4 > (unsigned __int8)v2 )
+    if ( v4 > a2 )
     {
-      v13 = v2;
+      v13 = a2;
     }
     v15 = v9;
-    if ( v3 > (unsigned __int8)v2 )
+    if ( v3 > a2 )
     {
-      v14 = v2;
+      v14 = a2;
     }
-    if ( v9 > (unsigned __int8)v2 )
+    if ( v9 > a2 )
     {
-      v15 = v2;
+      v15 = a2;
     }
     v9 = v15;
     v16 = v8;
     v4 = v9;
-    if ( v8 > (unsigned __int8)v2 )
+    if ( v8 > a2 )
     {
-      v16 = v2;
+      v16 = a2;
     }
     *(_BYTE *)(a1 + 2 * v12 + 77) = v9;
     v8 = v16;
     *(_BYTE *)(a1 + 2 * v12 + 76) = v16;
     v3 = v16;
-    if ( (unsigned __int8)v14 <= (unsigned __int8)v16 )
+    if ( v14 <= v16 )
     {
       v3 = v14;
     }
@@ -170,7 +168,7 @@ LABEL_10:
     *(_BYTE *)(a1 + 2 * v12 + 90) = v3;
     *(_BYTE *)(a1 + 2 * v12 + 91) = v4;
   }
-  Feature_UpperThresholdInheritance__private_IsEnabledPreCheck(v16, v14, 0xC000000000000000uLL);
+  Feature_UpperThresholdInheritance__private_IsEnabledPreCheck();
   v17 = *(_BYTE *)(a1 + 76);
   v18 = *(_BYTE *)(a1 + 77);
   for ( j = 1LL; j != 7; ++j )

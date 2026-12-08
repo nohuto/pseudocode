@@ -50,7 +50,7 @@ void __fastcall PiSwIrpCleanup(__int64 a1, __int64 a2, __int64 a3)
       *(const wchar_t **)(a1 + 8),
       *(const wchar_t **)(a1 + 16));
   }
-  PiSwLock(a1, a2);
+  PiSwLock();
   if ( !*(_DWORD *)(a1 + 180) )
   {
     goto LABEL_12;

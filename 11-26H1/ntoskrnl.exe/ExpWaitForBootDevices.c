@@ -40,7 +40,7 @@ void __fastcall __noreturn ExpWaitForBootDevices(PVOID StartContext)
       {
         break;
       }
-      KeFreezeExecution(0LL, 0LL);
+      KeFreezeExecution();
       KeStallExecutionProcessor(0xF4240u);
       KeThawExecution(1);
       if ( !--v1 )

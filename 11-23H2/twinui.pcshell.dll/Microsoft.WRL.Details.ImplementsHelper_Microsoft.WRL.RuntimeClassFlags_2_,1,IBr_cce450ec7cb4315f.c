@@ -13,15 +13,14 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _QWORD *a3)
 {
   __int64 v4; // rdi
-  unsigned int CanCastTo; // eax
-  _DWORD *v6; // rdx
+  _DWORD *v5; // rdx
+  unsigned int CanCastTo; // r8d
   _DWORD *v7; // r11
-  unsigned int v8; // r8d
   BOOL IsEqualGUID; // eax
-  _DWORD *v11; // rcx
+  _DWORD *v10; // rcx
+  __int64 v11; // r9
   __int64 v12; // r9
-  __int64 v13; // r9
-  unsigned int v14; // r10d
+  unsigned int v13; // r10d
 
   if ( *a2 == 1514951409
     && a2[1] == *(_DWORD *)&GUID_5a4c52f1_92a1_4f7d_9010_60dc2a06d6af.Data2
@@ -38,35 +37,34 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
                   a1 + 8,
                   a2,
                   a3);
-    v8 = CanCastTo;
     if ( CanCastTo == -2147467262 )
     {
-      if ( *v6 == 751684338
-        && v6[1] == *(_DWORD *)&GUID_2ccdcaf2_ca4f_45b0_940b_d5b78a628060.Data2
-        && v6[2] == *(_DWORD *)GUID_2ccdcaf2_ca4f_45b0_940b_d5b78a628060.Data4
-        && v6[3] == *(_DWORD *)&GUID_2ccdcaf2_ca4f_45b0_940b_d5b78a628060.Data4[4] )
+      if ( *v5 == 751684338
+        && v5[1] == *(_DWORD *)&GUID_2ccdcaf2_ca4f_45b0_940b_d5b78a628060.Data2
+        && v5[2] == *(_DWORD *)GUID_2ccdcaf2_ca4f_45b0_940b_d5b78a628060.Data4
+        && v5[3] == *(_DWORD *)&GUID_2ccdcaf2_ca4f_45b0_940b_d5b78a628060.Data4[4] )
       {
         *a3 = v4 + 104;
         return 0;
       }
       else
       {
-        IsEqualGUID = InlineIsEqualGUID(v7, &GUID_727f9e97_76ee_497b_a942_b6371328485c, CanCastTo, v4 + 112);
-        v8 = 0;
+        IsEqualGUID = InlineIsEqualGUID(v7, &GUID_727f9e97_76ee_497b_a942_b6371328485c);
+        CanCastTo = 0;
         if ( IsEqualGUID )
         {
-          *a3 = v12;
+          *a3 = v11;
         }
-        else if ( InlineIsEqualGUID(v11, &GUID_985c98a3_21f6_4585_9e13_f708cb0de4f2, 0LL) )
+        else if ( InlineIsEqualGUID(v10, &GUID_985c98a3_21f6_4585_9e13_f708cb0de4f2) )
         {
-          *a3 = v13 + 8;
+          *a3 = v12 + 8;
         }
         else
         {
-          return v14;
+          return v13;
         }
       }
     }
-    return v8;
+    return CanCastTo;
   }
 }

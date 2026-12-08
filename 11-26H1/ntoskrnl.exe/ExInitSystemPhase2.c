@@ -8,12 +8,12 @@
  *     ExpWatchProductTypeInitialization
  */
 
-__int64 __fastcall ExInitSystemPhase2(__int64 a1, __int64 a2)
+__int64 ExInitSystemPhase2()
 {
   __int64 result; // rax
-  unsigned int v3; // [rsp+30h] [rbp+8h] BYREF
+  unsigned int v1; // [rsp+30h] [rbp+8h] BYREF
 
-  ExpWatchProductTypeInitialization(a1, a2);
+  ExpWatchProductTypeInitialization();
   *(_DWORD *)(MmWriteableSharedUserData + 736) = -1;
   BootApplicationPersistentDataProcess(0);
   ExpMicrocodeInitialization(2LL);
@@ -21,13 +21,13 @@ __int64 __fastcall ExInitSystemPhase2(__int64 a1, __int64 a2)
   {
     ExpFreeListCount = KeMaximumProcessors;
   }
-  v3 = 0;
+  v1 = 0;
   ExpOriginalImageVersion = 0;
-  result = ExpGetOriginalImageVersionRegistryValue(&v3);
+  result = ExpGetOriginalImageVersionRegistryValue(&v1);
   if ( (int)result >= 0 )
   {
-    result = v3;
-    ExpOriginalImageVersion = v3;
+    result = v1;
+    ExpOriginalImageVersion = v1;
   }
   return result;
 }

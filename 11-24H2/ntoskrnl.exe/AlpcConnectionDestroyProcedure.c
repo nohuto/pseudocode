@@ -29,7 +29,7 @@ __int64 __fastcall AlpcConnectionDestroyProcedure(__int64 a1)
   if ( *(_QWORD *)a1 )
   {
     AlpcpLockBlobExclusive(v1[2]);
-    v3 = KeAbPreAcquire((__int64)(v1 + 44), 0LL, 0LL);
+    v3 = KeAbPreAcquire((__int64)(v1 + 44), 0LL);
     v4 = v3;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v1 + 88, 0LL) )
     {

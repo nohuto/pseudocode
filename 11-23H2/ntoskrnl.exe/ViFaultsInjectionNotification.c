@@ -16,7 +16,7 @@ void __fastcall ViFaultsInjectionNotification(int a1)
   ++dword_140C1394C;
   if ( (MmVerifierData & 0x1000) != 0 )
   {
-    ViTargetIncrementCounter(retaddr, 180LL);
+    ViTargetIncrementCounter(retaddr, 0xB4u);
   }
   if ( ViFaultTraces )
   {

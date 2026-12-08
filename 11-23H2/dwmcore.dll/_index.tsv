@@ -1684,7 +1684,7 @@ PrimitiveStorage::Alloc_16_	0x6FD40	.text	PrimitiveStorage.Alloc_16_.c	1f7a78b35
 ?GetWorldBounds@CCpuClipAntialiasBatchCommand@@QEBAXPEAV?$TMilRect_@MUMilRectF@@UMil3DRectF@@UMilPointAndSizeF@@UNotNeeded@RectUniqueness@@@@@Z	0x78B14	.text	CCpuClipAntialiasBatchCommand.GetWorldBounds.c	faa36e249af5466e
 ?AppendEntryToLayer@CBatchOptimizer@@AEAAXHAEBV?$TMilRect_@MUMilRectF@@UMil3DRectF@@UMilPointAndSizeF@@UNotNeeded@RectUniqueness@@@@$$QEAV?$unique_ptr@VCBatchCommand@@U?$default_delete@VCBatchCommand@@@std@@@std@@$$QEAV?$com_ptr_t@VCRenderingEffect@@Uerr_returncode_policy@wil@@@wil@@@Z	0x78BD0	.text	CBatchOptimizer.AppendEntryToLayer.c	2c25d66ab75199fc
 ?EndDraw@CD2DContext@@AEAAJXZ	0x78D54	.text	CD2DContext.EndDraw.c	8f27ee4f28003de8
-?Render@CLegacyRenderTarget@@UEAAJPEAVCDrawingContext@@_NPEA_N@Z	0x78E48	.text	CLegacyRenderTarget.Render_2e48f0284a66eb8b.c	e9d4dda42f852572
+?Render@CLegacyRenderTarget@@UEAAJPEAVCDrawingContext@@_NPEA_N@Z	0x78E48	.text	CLegacyRenderTarget.Render_2e48f0284a66eb8b.c	d0ec42224bff7b20
 ?ApplyConfiguration@COverlayContext@@QEAAJAEBVCDirtyRegion@@PEAV?$vector@PEBVCVisual@@V?$allocator@PEBVCVisual@@@std@@@std@@PEA_N2@Z	0x79320	.text	COverlayContext.ApplyConfiguration.c	b2188eb7eadebf9d
 ?Ready@CTargetStats@@QEAA_NAEBUtagCOMPOSITION_TARGET_ID@@_KPEAVIOverlaySwapChain@@@Z	0x794FC	.text	CTargetStats.Ready.c	72da296015f8e111
 ?CheckForMajorityScreenVideoNotifications@CLegacyRenderTarget@@AEAAXXZ	0x79758	.text	CLegacyRenderTarget.CheckForMajorityScreenVideoNotifications.c	7aecb5ee9d644c11
@@ -8941,7 +8941,7 @@ _lambda_2c23dc335d575e6068a59f43383614b1_::operator()	0x1D2B94	.text	_lambda_2c2
 ?Push@?$CWatermarkStack@I$0EA@$01$09@@QEAAJAEBI@Z	0x1D5BC8	.text	CWatermarkStack_unsigned int,64,2,10_.Push.c	9c3e195acc4b8a7b
 ?Push@?$CWatermarkStack@UHeatMapOptions@CComposition@@$01$01$01@@QEAAJAEBUHeatMapOptions@CComposition@@@Z	0x1D5D04	.text	CWatermarkStack_CComposition.HeatMapOptions,2,2,2_.Push.c	a847272eed5c447d
 ?PushClipShapeForCurrentNode@CDrawingContext@@QEAAJ$$QEAVCShapePtr@@@Z	0x1D5E54	.text	CDrawingContext.PushClipShapeForCurrentNode.c	bc0ce33090701327
-?PushClippingScope@CDrawingContext@@AEAAJPEBVCVisual@@_N1PEBVCMILMatrix@@PEAV?$TMilRect_@MUMilRectF@@UMil3DRectF@@UMilPointAndSizeF@@UNotNeeded@RectUniqueness@@@@@Z	0x1D5F54	.text	CDrawingContext.PushClippingScope.c	3594d6bae943c216
+?PushClippingScope@CDrawingContext@@AEAAJPEBVCVisual@@_N1PEBVCMILMatrix@@PEAV?$TMilRect_@MUMilRectF@@UMil3DRectF@@UMilPointAndSizeF@@UNotNeeded@RectUniqueness@@@@@Z	0x1D5F54	.text	CDrawingContext.PushClippingScope.c	942f3d6ea1838636
 ?PushColorSpaceLayer@CDrawingContext@@AEAAJPEBVCVisual@@W4DXGI_COLOR_SPACE_TYPE@@@Z	0x1D6064	.text	CDrawingContext.PushColorSpaceLayer.c	11d6b225958dca8c
 ?PushColorTransformLayer@CDrawingContext@@QEAAJPEBV?$TMilRect_@MUMilRectF@@UMil3DRectF@@UMilPointAndSizeF@@UNotNeeded@RectUniqueness@@@@PEAVCColorTransformResource@@@Z	0x1D6150	.text	CDrawingContext.PushColorTransformLayer.c	92259555d2cf09f1
 ?PushColorTransformLayerForNode@CDrawingContext@@AEAAJPEBVCVisual@@PEAVCColorTransformResource@@@Z	0x1D6260	.text	CDrawingContext.PushColorTransformLayerForNode.c	101a48416f225791

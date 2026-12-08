@@ -7,7 +7,6 @@
  *     RtlpIsUtf8Process
  */
 
-// local variable allocation has failed, the output may be wrong!
 NTSTATUS RtlConsoleMultiByteToUnicodeN(
         PWCH UnicodeString,
         ULONG MaxBytesInUnicodeString,
@@ -36,10 +35,7 @@ NTSTATUS RtlConsoleMultiByteToUnicodeN(
   signed __int32 v24[8]; // [rsp+0h] [rbp-48h] BYREF
 
   *pdwSpecialChar = 0;
-  if ( (unsigned __int8)RtlpIsUtf8Process(
-                          UnicodeString,
-                          *(_QWORD *)&MaxBytesInUnicodeString,
-                          (_DWORD)BytesInUnicodeString) )
+  if ( RtlpIsUtf8Process() )
   {
     if ( BytesInMultiByteString )
     {

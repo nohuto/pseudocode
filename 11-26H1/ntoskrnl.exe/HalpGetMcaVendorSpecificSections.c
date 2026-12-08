@@ -9,7 +9,7 @@
 
 _BOOL8 HalpGetMcaVendorSpecificSections()
 {
-  char CpuVendor; // dl
+  unsigned __int8 CpuVendor; // dl
 
   CpuVendor = HalpGetCpuVendor();
   return CpuVendor == 2 || CpuVendor == 1;

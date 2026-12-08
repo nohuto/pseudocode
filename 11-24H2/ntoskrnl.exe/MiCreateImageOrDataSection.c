@@ -194,12 +194,12 @@ LABEL_10:
         }
         if ( v11 == -1073740277 )
         {
-          KeLeaveCriticalRegionThread((__int64)CurrentThread);
+          KeLeaveCriticalRegionThread();
           goto LABEL_32;
         }
         if ( v11 == -1073740682 )
         {
-          KeLeaveCriticalRegionThread((__int64)CurrentThread);
+          KeLeaveCriticalRegionThread();
           goto LABEL_60;
         }
       }
@@ -261,10 +261,10 @@ LABEL_10:
           v2 -= 2;
         }
 LABEL_30:
-        KeLeaveCriticalRegionThread((__int64)CurrentThread);
+        KeLeaveCriticalRegionThread();
         goto LABEL_31;
       }
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
       NewSection = MiShareExistingControlArea(a1);
       if ( NewSection >= 0 )
       {

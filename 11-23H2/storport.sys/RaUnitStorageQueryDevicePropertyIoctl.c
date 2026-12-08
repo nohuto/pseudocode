@@ -32,7 +32,7 @@ __int64 __fastcall RaUnitStorageQueryDevicePropertyIoctl(__int64 a1, _IRP *a2)
   }
   else
   {
-    UnitStorageDeviceProperty = RaGetUnitStorageDeviceProperty(a1, MasterIrp, &Length, (__int64)MasterIrp);
+    UnitStorageDeviceProperty = RaGetUnitStorageDeviceProperty(a1, MasterIrp, &Length);
     if ( UnitStorageDeviceProperty < 0 )
     {
       a2->IoStatus.Information = 0LL;

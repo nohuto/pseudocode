@@ -170,7 +170,7 @@ LABEL_80:
             else if ( v7 == &GUID_DEVICE_RESET_INTERFACE_STANDARD
                    || RtlCompareMemory(v7, &GUID_DEVICE_RESET_INTERFACE_STANDARD, 0x10uLL) == 16 )
             {
-              v10 = AcpiDeviceResetInterface(a1, (__int64)a2, 0LL, 0LL);
+              v10 = AcpiDeviceResetInterface(a1, (__int64)a2);
             }
             else if ( v7 == &GUID_REENUMERATE_SELF_INTERFACE_STANDARD
                    || RtlCompareMemory(v7, &GUID_REENUMERATE_SELF_INTERFACE_STANDARD, 0x10uLL) == 16 )

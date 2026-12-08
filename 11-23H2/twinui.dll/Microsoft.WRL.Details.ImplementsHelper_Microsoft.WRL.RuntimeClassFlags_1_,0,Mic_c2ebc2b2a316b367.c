@@ -27,7 +27,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     *v5 = a1;
     return 0LL;
   }
-  if ( InlineIsEqualGUID(v4, &GUID_1cf09b9e_9962_4936_80ff_afc8e8ae5c8c, v5, a1 + 8) )
+  if ( InlineIsEqualGUID(v4, &GUID_1cf09b9e_9962_4936_80ff_afc8e8ae5c8c) )
   {
     *v6 = v7;
     result = 0LL;
@@ -40,8 +40,8 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   if ( (_DWORD)result == -2147467262 )
   {
-    if ( InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046, v6, a1 + 152)
-      || InlineIsEqualGUID(v9, &GUID_d06eb1c7_3805_4ecb_b757_6cf15e26fef3, v10, v11 + 8) )
+    if ( InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046)
+      || InlineIsEqualGUID(v9, &GUID_d06eb1c7_3805_4ecb_b757_6cf15e26fef3) )
     {
       *v10 = v11;
       return 0LL;

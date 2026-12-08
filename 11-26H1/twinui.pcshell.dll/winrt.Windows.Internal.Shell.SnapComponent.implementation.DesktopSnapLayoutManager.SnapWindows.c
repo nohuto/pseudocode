@@ -56,8 +56,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   {
     std::vector<std::pair<unsigned __int64,winrt::Windows::Foundation::Rect>>::_Reallocate<0>(
       (void **)&v15,
-      (unsigned __int64 *)&v21,
-      (__int64)this);
+      (unsigned __int64 *)&v21);
     v5 = this;
   }
   v7 = 0;

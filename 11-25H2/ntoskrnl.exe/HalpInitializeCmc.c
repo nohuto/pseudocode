@@ -10,33 +10,32 @@
  *     HalpIsCmciImplemented
  */
 
-__int64 __fastcall HalpInitializeCmc(__int64 a1, _DWORD *a2)
+__int64 __fastcall HalpInitializeCmc(int a1, _DWORD *a2)
 {
-  __int64 v3; // rcx
-  unsigned __int64 v5; // [rsp+40h] [rbp+18h]
+  __int64 v4; // [rsp+40h] [rbp+18h]
 
-  HIDWORD(v5) = 0;
-  if ( (_DWORD)a1 )
+  HIDWORD(v4) = 0;
+  if ( a1 )
   {
-    if ( (_DWORD)a1 == 1 )
+    if ( a1 == 1 )
     {
       HalpCmcErrorSourceId = a2[7];
       HalpCmcErrorSource = a2;
-      if ( HalpIsCmciImplemented(a1, (__int64)a2) )
+      if ( HalpIsCmciImplemented() )
       {
         HalpCmciEnabled = 1;
         _InterlockedIncrement(&HalpCmciRevertToPolledMode);
       }
       HalpCmcInitializePolling((__int64)a2);
-      HalpCmcStartPolling(v3);
+      HalpCmcStartPolling();
     }
     else
     {
-      LODWORD(v5) = KeGetPcr()->Prcb.Number;
-      if ( HalpIsCmciImplemented(a1, (__int64)a2) )
+      LODWORD(v4) = KeGetPcr()->Prcb.Number;
+      if ( HalpIsCmciImplemented() )
       {
-        HalpCmciInitializeErrorPacket((__int64)a2, v5);
-        HalpCmciInitProcessor((__int64)a2, v5);
+        HalpCmciInitializeErrorPacket((__int64)a2, v4);
+        HalpCmciInitProcessor((__int64)a2, v4);
       }
     }
   }

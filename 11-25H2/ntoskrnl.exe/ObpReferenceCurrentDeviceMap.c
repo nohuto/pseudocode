@@ -123,7 +123,7 @@ LABEL_15:
     v16 = KeGetCurrentThread();
     v17 = (signed __int64 *)(CurrentServerSiloGlobals + 120);
     --v16->SpecialApcDisable;
-    v18 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 120), 0LL, 0LL);
+    v18 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 120), 0LL);
     if ( _InterlockedCompareExchange64(v17, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v17, 0, v18, (__int64)v17);

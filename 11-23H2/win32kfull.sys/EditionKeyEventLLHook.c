@@ -56,7 +56,7 @@ __int64 __fastcall EditionKeyEventLLHook(
   v31 = a4;
   v14 = a3;
   v15 = 0;
-  Valid = (struct tagHOOK *)PhkFirstValid(a1, 13LL);
+  Valid = (struct tagHOOK *)PhkFirstValid(a1, 13);
   if ( !Valid )
   {
     return 0LL;
@@ -101,7 +101,7 @@ __int64 __fastcall EditionKeyEventLLHook(
   v23 = *(_QWORD *)(a1 + 1424);
   *(_QWORD *)(a1 + 1424) = v35;
   InputTraceLogging::Keyboard::CallLowLevelHooks();
-  v24 = xxxCallHook2(Valid, 0LL, v22, (__int64)v35, &v32, 0);
+  v24 = xxxCallHook2(Valid, 0, v22, (__int64)v35, &v32, 0);
   InputTraceLogging::Keyboard::HandleLowLevelHooks();
   if ( !v24
     || (LOBYTE(v25) = a5, *(_QWORD *)(a1 + 1408) = v20, IsSAS(v25, &v31, v26))

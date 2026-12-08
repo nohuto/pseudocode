@@ -81,8 +81,7 @@ LABEL_7:
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ITouchpadGesture>::CanCastTo(
                   (__int64)(v15 + 2),
-                  v9,
-                  (__int64)a2);
+                  v9);
     if ( CanCastTo >= 0 )
     {
       goto LABEL_7;

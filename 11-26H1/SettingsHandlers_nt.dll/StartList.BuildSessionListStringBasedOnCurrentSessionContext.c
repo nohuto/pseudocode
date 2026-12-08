@@ -48,7 +48,7 @@ char __fastcall StartList::BuildSessionListStringBasedOnCurrentSessionContext(
         ++v9;
       }
       while ( v14[v9] );
-      return ATL::CSimpleStringT<unsigned short,0>::Append(a3, v14, (unsigned int)v9);
+      return ATL::CSimpleStringT<unsigned short,0>::Append(a3, v14, v9);
     }
   }
   return result;

@@ -145,6 +145,6 @@ LABEL_22:
     goto LABEL_22;
   }
 LABEL_24:
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v15;
 }

@@ -13,9 +13,9 @@
  *     WfpAleEndpointTeardownHandler
  */
 
-void __fastcall InetInspectCleanupEndpoint(_DWORD *SpinLock, __int64 a2)
+void __fastcall InetInspectCleanupEndpoint(_DWORD *SpinLock)
 {
-  QimInspectCleanupEndpoint((__int64)SpinLock, a2);
+  QimInspectCleanupEndpoint((__int64)SpinLock);
   WfpStreamEndpointCleanupBegin((__int64)SpinLock);
   WfpAleEndpointTeardownHandler(SpinLock);
 }

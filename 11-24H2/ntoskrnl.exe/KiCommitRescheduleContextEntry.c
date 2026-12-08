@@ -80,20 +80,19 @@ char __fastcall KiCommitRescheduleContextEntry(
   unsigned __int8 v55; // al
   volatile signed __int32 *SchedulerAssist; // rcx
   int v57; // edx
-  __int64 CurrentRunTime; // rdx
+  unsigned int CurrentRunTime; // edx
   _KPRIORITY_STATE *v59; // r8
   char v60; // al
   char v61; // al
-  unsigned int ExpectedRunTime; // ecx
-  unsigned __int8 v63; // cl
-  int v64; // edx
-  unsigned int v65; // edx
-  _KPRIORITY_STATE *v66; // r8
+  unsigned __int8 v62; // cl
+  int v63; // edx
+  unsigned int ExpectedRunTime; // edx
+  _KPRIORITY_STATE *v65; // r8
+  char v66; // al
   char v67; // al
-  char v68; // al
-  _BYTE *v69; // rcx
+  _BYTE *v68; // rcx
   _KTHREAD *IdleThread; // rax
-  int v71; // [rsp+20h] [rbp-48h]
+  int v70; // [rsp+20h] [rbp-48h]
 
   NewThread = a1->NewThread;
   Prcb = a1->Prcb;
@@ -134,19 +133,17 @@ char __fastcall KiCommitRescheduleContextEntry(
     v59 = Prcb->PriorityState;
     v60 = (CompareThread->BamQosLevel ^ v59[64].AllFields) & 7 ^ v59[64].AllFields;
     v61 = (v60 ^ (8 * CompareThread->HardwareFeedbackClass)) & 0x38 ^ v60;
-    ExpectedRunTime = CompareThread->ExpectedRunTime;
-    if ( (unsigned int)CurrentRunTime <= ExpectedRunTime )
+    if ( CurrentRunTime <= CompareThread->ExpectedRunTime )
     {
-      CurrentRunTime = ExpectedRunTime;
+      CurrentRunTime = CompareThread->ExpectedRunTime;
     }
-    LOBYTE(CurrentRunTime) = (unsigned int)CurrentRunTime >= KiDynamicHeteroCpuPolicyExpectedCycles ? 0x40 : 0;
-    v59[64].AllFields = CurrentRunTime | v61 & 0xBF;
-    KiUpdateThreadQosGroupingSummaries((__int64)Prcb, CurrentRunTime, v59, a4);
+    v59[64].AllFields = (CurrentRunTime >= KiDynamicHeteroCpuPolicyExpectedCycles ? 0x40 : 0) | v61 & 0xBF;
+    KiUpdateThreadQosGroupingSummaries((__int64)Prcb);
     KiUpdateStandbyStealSummaryForStandbyChange((__int64)Prcb);
     return 0;
   }
   NextThread = (__int64)Prcb->NextThread;
-  v71 = 0;
+  v70 = 0;
   v11 = 0;
   if ( NextThread )
   {
@@ -172,7 +169,7 @@ char __fastcall KiCommitRescheduleContextEntry(
     {
       v13->Preempted = 1;
     }
-    v71 = 1;
+    v70 = 1;
     LOBYTE(v11) = v13 == Prcb->IdleThread;
   }
   if ( v11 != ((Prcb->IdleState & 1) == 0) )
@@ -196,35 +193,35 @@ char __fastcall KiCommitRescheduleContextEntry(
       {
         Priority = CompareThread->Priority;
       }
-      v63 = Priority & 0x7F | ((unsigned __int8)(*((_DWORD *)&CompareThread->0 + 1) >> 1) << 7);
-      *v18 = v63;
+      v62 = Priority & 0x7F | ((unsigned __int8)(*((_DWORD *)&CompareThread->0 + 1) >> 1) << 7);
+      *v18 = v62;
       if ( Prcb->SchedulerAssist )
       {
         if ( CompareThread == Prcb->IdleThread )
         {
-          v64 = KiVpThreadSystemWorkPriority;
+          v63 = KiVpThreadSystemWorkPriority;
         }
         else
         {
-          v64 = v63 & 0x7F;
+          v63 = v62 & 0x7F;
         }
-        KiSetSchedulerAssistPriority((volatile signed __int32 *)Prcb->SchedulerAssist, v64, 0);
+        KiSetSchedulerAssistPriority((volatile signed __int32 *)Prcb->SchedulerAssist, v63, 0);
       }
-      v65 = CompareThread->CurrentRunTime;
-      v66 = Prcb->PriorityState;
-      v67 = (CompareThread->BamQosLevel ^ v66[64].AllFields) & 7 ^ v66[64].AllFields;
-      v68 = (v67 ^ (8 * CompareThread->HardwareFeedbackClass)) & 0x38 ^ v67;
-      if ( v65 <= CompareThread->ExpectedRunTime )
+      ExpectedRunTime = CompareThread->CurrentRunTime;
+      v65 = Prcb->PriorityState;
+      v66 = (CompareThread->BamQosLevel ^ v65[64].AllFields) & 7 ^ v65[64].AllFields;
+      v67 = (v66 ^ (8 * CompareThread->HardwareFeedbackClass)) & 0x38 ^ v66;
+      if ( ExpectedRunTime <= CompareThread->ExpectedRunTime )
       {
-        v65 = CompareThread->ExpectedRunTime;
+        ExpectedRunTime = CompareThread->ExpectedRunTime;
       }
-      v66[64].AllFields = (v65 >= KiDynamicHeteroCpuPolicyExpectedCycles ? 0x40 : 0) | v68 & 0xBF;
-      v69 = Prcb->SchedulerAssist;
+      v65[64].AllFields = (ExpectedRunTime >= KiDynamicHeteroCpuPolicyExpectedCycles ? 0x40 : 0) | v67 & 0xBF;
+      v68 = Prcb->SchedulerAssist;
       IdleThread = Prcb->IdleThread;
       Prcb->NextThread = SmtIsolationThread;
-      if ( v69 )
+      if ( v68 )
       {
-        v69[16] = SmtIsolationThread == IdleThread;
+        v68[16] = SmtIsolationThread == IdleThread;
       }
       if ( SmtIsolationThread->WaitBlockFill6[68] == 1 || (v17 & 2) != 0 )
       {
@@ -368,7 +365,7 @@ char __fastcall KiCommitRescheduleContextEntry(
   }
   KiUpdateThreadQosGroupingSummaries((__int64)Prcb);
   KiUpdateStandbyStealSummaryForStandbyChange((__int64)Prcb);
-  if ( v71 && v7 != Prcb )
+  if ( v70 && v7 != Prcb )
   {
     v9 = 1;
     a1->___u6[0] |= v11 ? 8 : 16;

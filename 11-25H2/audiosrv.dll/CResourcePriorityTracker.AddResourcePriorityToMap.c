@@ -30,27 +30,26 @@ __int64 __fastcall CResourcePriorityTracker::AddResourcePriorityToMap(
   char *v12; // rax
   __int64 v13; // rcx
   __int64 v14; // r8
-  __int64 v15; // r8
-  _QWORD *v16; // r11
+  _QWORD *v15; // r11
   __int64 i; // rax
   __int64 result; // rax
+  __int64 v18; // rax
   __int64 v19; // rax
-  __int64 v20; // rax
-  __int64 *v21; // rdx
-  __int64 v22; // rcx
-  _QWORD *v23; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v24; // [rsp+38h] [rbp-30h]
+  __int64 *v20; // rdx
+  __int64 v21; // rcx
+  _QWORD *v22; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v23; // [rsp+38h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  unsigned int *v26; // [rsp+70h] [rbp+8h] BYREF
-  unsigned int v27; // [rsp+78h] [rbp+10h] BYREF
+  unsigned int *v25; // [rsp+70h] [rbp+8h] BYREF
+  unsigned int v26; // [rsp+78h] [rbp+10h] BYREF
 
-  v27 = a2;
+  v26 = a2;
   try
   {
     v4 = (_QWORD *)((char *)this + 40);
     v5 = (_QWORD *)*((_QWORD *)this + 5);
     v6 = (_QWORD *)v5[1];
-    HIDWORD(v24) = 0;
+    HIDWORD(v23) = 0;
     v7 = v5;
     v8 = v6;
     while ( !*((_BYTE *)v8 + 25) )
@@ -68,7 +67,7 @@ __int64 __fastcall CResourcePriorityTracker::AddResourcePriorityToMap(
     if ( *((_BYTE *)v7 + 25) || a2 < *((_DWORD *)v7 + 7) )
     {
       v9 = 0;
-      HIDWORD(v24) = 0;
+      HIDWORD(v23) = 0;
       v10 = v5;
       v11 = v6;
       while ( !*((_BYTE *)v11 + 25) )
@@ -92,38 +91,38 @@ __int64 __fastcall CResourcePriorityTracker::AddResourcePriorityToMap(
         {
           std::_Throw_tree_length_error();
         }
-        v26 = &v27;
-        v23 = v4;
-        v24 = 0LL;
+        v25 = &v26;
+        v22 = v4;
+        v23 = 0LL;
         v12 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(0x28uLL);
         std::_Default_allocator_traits<std::allocator<std::_Tree_node<std::pair<unsigned long const,unsigned long>,void *>>>::construct<std::pair<unsigned long const,unsigned long>,std::piecewise_construct_t const &,std::tuple<unsigned long const &>,std::tuple<>>(
           v13,
           v12 + 28,
           v14,
-          &v26);
+          &v25);
         *v10 = v5;
         v10[1] = v5;
         v10[2] = v5;
         *((_WORD *)v10 + 12) = 0;
         ++v4[1];
-        v16 = (_QWORD *)*v4;
+        v15 = (_QWORD *)*v4;
         v10[1] = v6;
-        if ( v6 != v16 )
+        if ( v6 != v15 )
         {
           if ( v9 )
           {
             *v6 = v10;
-            if ( v6 == (_QWORD *)*v16 )
+            if ( v6 == (_QWORD *)*v15 )
             {
-              *v16 = v10;
+              *v15 = v10;
             }
           }
           else
           {
             v6[2] = v10;
-            if ( v6 == (_QWORD *)v16[2] )
+            if ( v6 == (_QWORD *)v15[2] )
             {
-              v16[2] = v10;
+              v15[2] = v10;
             }
           }
           a4 = (const char *)v10;
@@ -131,26 +130,24 @@ __int64 __fastcall CResourcePriorityTracker::AddResourcePriorityToMap(
           {
             if ( *(_BYTE *)(i + 24) )
             {
-              *(_BYTE *)(v16[1] + 24LL) = 1;
+              *(_BYTE *)(v15[1] + 24LL) = 1;
               goto LABEL_22;
             }
-            v20 = *((_QWORD *)a4 + 1);
-            v21 = *(__int64 **)(v20 + 8);
-            v22 = *v21;
-            if ( v20 == *v21 )
+            v19 = *((_QWORD *)a4 + 1);
+            v20 = *(__int64 **)(v19 + 8);
+            v21 = *v20;
+            if ( v19 == *v20 )
             {
-              v22 = v21[2];
-              if ( !*(_BYTE *)(v22 + 24) )
+              v21 = v20[2];
+              if ( !*(_BYTE *)(v21 + 24) )
               {
                 goto LABEL_41;
               }
-              if ( a4 == *(const char **)(v20 + 16) )
+              if ( a4 == *(const char **)(v19 + 16) )
               {
                 std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,unsigned long>>>::_Lrotate(
                   (__int64)v4,
-                  v20,
-                  v15,
-                  *((_QWORD *)a4 + 1));
+                  v19);
               }
               *(_BYTE *)(*((_QWORD *)a4 + 1) + 24LL) = 1;
               *(_BYTE *)(*(_QWORD *)(*((_QWORD *)a4 + 1) + 8LL) + 24LL) = 0;
@@ -160,22 +157,20 @@ __int64 __fastcall CResourcePriorityTracker::AddResourcePriorityToMap(
             }
             else
             {
-              if ( !*(_BYTE *)(v22 + 24) )
+              if ( !*(_BYTE *)(v21 + 24) )
               {
 LABEL_41:
-                *(_BYTE *)(v20 + 24) = 1;
-                *(_BYTE *)(v22 + 24) = 1;
+                *(_BYTE *)(v19 + 24) = 1;
+                *(_BYTE *)(v21 + 24) = 1;
                 *(_BYTE *)(*(_QWORD *)(*((_QWORD *)a4 + 1) + 8LL) + 24LL) = 0;
                 a4 = *(const char **)(*((_QWORD *)a4 + 1) + 8LL);
                 continue;
               }
-              if ( a4 == *(const char **)v20 )
+              if ( a4 == *(const char **)v19 )
               {
                 std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::function<void (void)>>>>::_Rrotate(
                   (__int64)v4,
-                  (_QWORD *)v20,
-                  v15,
-                  *((_QWORD *)a4 + 1));
+                  (_QWORD *)v19);
               }
               *(_BYTE *)(*((_QWORD *)a4 + 1) + 24LL) = 1;
               *(_BYTE *)(*(_QWORD *)(*((_QWORD *)a4 + 1) + 8LL) + 24LL) = 0;
@@ -185,9 +180,9 @@ LABEL_41:
             }
           }
         }
-        *v16 = v10;
-        v16[1] = v10;
-        v16[2] = v10;
+        *v15 = v10;
+        v15[1] = v10;
+        v15[2] = v10;
         *((_BYTE *)v10 + 24) = 1;
       }
 LABEL_22:
@@ -195,8 +190,8 @@ LABEL_22:
     }
     else
     {
-      v19 = std::map<unsigned long,unsigned long>::_Try_emplace<unsigned long const &,>(v4, (__int64)&v23, &v27);
-      ++*(_DWORD *)(*(_QWORD *)v19 + 32LL);
+      v18 = std::map<unsigned long,unsigned long>::_Try_emplace<unsigned long const &,>(v4, (__int64)&v22, &v26);
+      ++*(_DWORD *)(*(_QWORD *)v18 + 32LL);
     }
     result = 0LL;
   }

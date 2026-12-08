@@ -12,27 +12,24 @@
 __int64 __fastcall IpNlpReferenceInterface(_QWORD *a1)
 {
   _QWORD *v1; // rdi
-  __int64 v3; // rdx
-  volatile signed __int32 *InterfaceByRequest; // r8
-  __int64 v5; // rax
-  void *v7; // r8
+  __int64 v3; // rax
+  void *v5; // r8
 
   v1 = (_QWORD *)*a1;
-  InterfaceByRequest = IppFindInterfaceByRequest((__int64)a1);
-  if ( InterfaceByRequest )
+  if ( IppFindInterfaceByRequest((__int64)a1) )
   {
-    v5 = *(unsigned __int16 *)(v1[5] + 4LL);
+    v3 = *(unsigned __int16 *)(v1[5] + 4LL);
     if ( a1[3] )
     {
-      _InterlockedExchangeAdd((volatile signed __int32 *)(*v1 + 72 * v5 + 556), 2u);
+      _InterlockedExchangeAdd((volatile signed __int32 *)(*v1 + 72 * v3 + 556), 2u);
       return 0LL;
     }
-    if ( RoReferenceEx((volatile signed __int32 *)(*v1 + 72 * v5 + 556), v3, InterfaceByRequest) )
+    if ( RoReferenceEx((volatile signed __int32 *)(*v1 + 72 * v3 + 556)) )
     {
-      a1[3] = v7;
+      a1[3] = v5;
       return 0LL;
     }
-    IppDereferenceInterface(v7);
+    IppDereferenceInterface(v5);
   }
   return 3221226021LL;
 }

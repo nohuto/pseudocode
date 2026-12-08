@@ -102,7 +102,7 @@ __int64 __fastcall winput_s(FILE *Stream, wint_t *a2, _BYTE **a3)
   v73 = 0LL;
   if ( !a2 || !Stream )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
   v8 = *a2;
@@ -508,7 +508,7 @@ LABEL_210:
                   {
                     return v11;
                   }
-                  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+                  invalid_parameter();
                   return v66;
                 }
                 if ( v29 )

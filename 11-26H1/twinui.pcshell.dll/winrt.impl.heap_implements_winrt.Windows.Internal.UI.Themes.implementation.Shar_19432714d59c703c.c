@@ -8,28 +8,20 @@
  */
 
 __int64 __fastcall winrt::impl::heap_implements<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs>::heap_implements<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs>(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        __int64 a1)
 {
-  __int64 v4; // r10
-  char v5; // r9
-  __int64 v6; // r10
+  __int64 v1; // r10
+  char v2; // r9
+  __int64 v3; // r10
   __int64 result; // rax
-  char v8; // r8
+  char v5; // r8
 
-  LOBYTE(a4) = a2;
-  winrt::impl::producers_base<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs,std::tuple<winrt::Windows::Internal::UI::Themes::SharedDesktopBackgroundVisualFinishedArgs>>::producers_base<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs,std::tuple<winrt::Windows::Internal::UI::Themes::SharedDesktopBackgroundVisualFinishedArgs>>(
-    (_QWORD *)(a1 + 16),
-    a2,
-    a3,
-    a4);
+  winrt::impl::producers_base<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs,std::tuple<winrt::Windows::Internal::UI::Themes::SharedDesktopBackgroundVisualFinishedArgs>>::producers_base<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs,std::tuple<winrt::Windows::Internal::UI::Themes::SharedDesktopBackgroundVisualFinishedArgs>>((_QWORD *)(a1 + 16));
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v4 + 8), 1LL);
-  *(_BYTE *)(v6 + 24) = v5;
-  *(_QWORD *)v6 = &winrt::impl::heap_implements<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs>::`vftable';
-  result = v6;
-  *(_BYTE *)(v6 + 25) = v8;
+  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v1 + 8), 1LL);
+  *(_BYTE *)(v3 + 24) = v2;
+  *(_QWORD *)v3 = &winrt::impl::heap_implements<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs>::`vftable';
+  result = v3;
+  *(_BYTE *)(v3 + 25) = v5;
   return result;
 }

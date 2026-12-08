@@ -8,39 +8,33 @@
 
 __int64 __fastcall winrt::implements<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSetting,winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeTelemetryDataProvider,winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSettingTester>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
-  _QWORD *v5; // rcx
-  __int64 v6; // rax
-  __int64 v7; // r8
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  _QWORD *v4; // rcx
+  __int64 v5; // rax
+  __int64 v6; // r8
 
-  if ( winrt::operator==(
-         a2,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSetting>,
-         a3,
-         a1) )
+  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSetting>) )
   {
-    v6 = v4 + 16;
+    v5 = v3 + 16;
   }
   else if ( winrt::operator==(
-              v3,
-              winrt::impl::guid_v<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeTelemetryDataProvider>,
-              0LL) )
+              v2,
+              winrt::impl::guid_v<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeTelemetryDataProvider>) )
   {
-    v6 = v4 + 24;
+    v5 = v3 + 24;
   }
   else
   {
     if ( !winrt::operator==(
-            v5,
+            v4,
             winrt::impl::guid_v<winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeSettingTester>) )
     {
-      return v7;
+      return v6;
     }
-    v6 = v4 + 32;
+    v5 = v3 + 32;
   }
-  return v6 & -(__int64)(v4 != 0);
+  return v5 & -(__int64)(v3 != 0);
 }

@@ -20,7 +20,7 @@ ULONGLONG __fastcall TxfWriteMoveAttrLogRecord(__int64 a1, LONGLONG a2, _QWORD *
   unsigned __int16 v11; // dx
   unsigned __int8 v12; // al
   unsigned int v13; // ecx
-  __int64 v14; // rcx
+  unsigned int v14; // ecx
   __int128 v15; // xmm1
   __int128 v16; // xmm0
   __int128 v17; // xmm1
@@ -33,7 +33,7 @@ ULONGLONG __fastcall TxfWriteMoveAttrLogRecord(__int64 a1, LONGLONG a2, _QWORD *
   _OWORD v25[7]; // [rsp+70h] [rbp-90h] BYREF
   CLFS_WRITE_ENTRY v26; // [rsp+E0h] [rbp-20h] BYREF
   __int64 v27; // [rsp+F0h] [rbp-10h]
-  int v28; // [rsp+F8h] [rbp-8h]
+  unsigned int v28; // [rsp+F8h] [rbp-8h]
 
   v9 = 0;
   memset(v25, 0, sizeof(v25));
@@ -45,10 +45,10 @@ ULONGLONG __fastcall TxfWriteMoveAttrLogRecord(__int64 a1, LONGLONG a2, _QWORD *
   v24 = 0LL;
   if ( a6 )
   {
-    v14 = *(unsigned int *)(a6 + 64);
-    if ( (unsigned int)v14 < 0x70 )
+    v14 = *(_DWORD *)(a6 + 64);
+    if ( v14 < 0x70 )
     {
-      TxfRaiseBoundsCheckFailure(v14);
+      TxfRaiseBoundsCheckFailure();
     }
     v15 = *(_OWORD *)(a6 + 16);
     v25[0] = *(_OWORD *)a6;
@@ -64,7 +64,7 @@ ULONGLONG __fastcall TxfWriteMoveAttrLogRecord(__int64 a1, LONGLONG a2, _QWORD *
     v20 = *(_OWORD *)(a6 + 96);
     v25[5] = v19;
     v25[6] = v20;
-    if ( (unsigned int)v14 > 0x70 )
+    if ( v14 > 0x70 )
     {
       v11 = 2;
       v27 = a6 + 112;

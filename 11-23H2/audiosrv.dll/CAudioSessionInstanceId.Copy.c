@@ -32,7 +32,7 @@ __int64 __fastcall CAudioSessionInstanceId::Copy(const void **this, char **a2)
   {
     if ( *((int *)v6 + 4) >= 0 && *(_QWORD *)v5 == *(_QWORD *)v6 )
     {
-      v7 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v5, (__int64)v4);
+      v7 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v5);
       if ( _InterlockedExchangeAdd(v6 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v6 + 8LL))(*(_QWORD *)v6, v6);

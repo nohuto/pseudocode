@@ -23,22 +23,19 @@ char __fastcall xxxDrawItemUnderline(
         signed int a7)
 {
   struct tagTHREADINFO *v11; // rax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  struct tagTHREADINFO *v15; // r15
+  struct tagTHREADINFO *v12; // r15
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v17; // rcx
-  int v18; // r12d
-  int v19; // eax
-  WCHAR *v20; // rdx
-  __int64 v21; // rcx
-  bool v22; // zf
+  __int64 v14; // rcx
+  int v15; // r12d
+  int v16; // eax
+  WCHAR *v17; // rdx
+  __int64 v18; // rcx
+  bool v19; // zf
   struct tagDpiKMMetricsCacheNode *DpiMetricsForCurrentThread; // rax
-  struct tagSIZE v25; // [rsp+30h] [rbp-28h] BYREF
+  struct tagSIZE v22; // [rsp+30h] [rbp-28h] BYREF
 
   v11 = PtiCurrent();
-  v15 = v11;
+  v12 = v11;
   if ( a7 == 0xFFFF )
   {
     return (char)v11;
@@ -48,44 +45,43 @@ char __fastcall xxxDrawItemUnderline(
     CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
     if ( CurrentProcessWin32Process )
     {
-      v12 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-      CurrentProcessWin32Process &= v12;
+      CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
     }
     if ( (*(_DWORD *)(CurrentProcessWin32Process + 760) & 0xF) == 0 )
     {
 LABEL_15:
-      v18 = *(_DWORD *)(*(_QWORD *)a2 + 84LL) + a4;
+      v15 = *(_DWORD *)(*(_QWORD *)a2 + 84LL) + a4;
       if ( !*(_DWORD *)(*(_QWORD *)a2 + 88LL) )
       {
-        v25 = 0LL;
-        v19 = CALL_LPK(v15, v12, v13, v14);
-        v20 = &SourceString[a7];
-        if ( v19 )
+        v22 = 0LL;
+        v16 = CALL_LPK(v12);
+        v17 = &SourceString[a7];
+        if ( v16 )
         {
-          xxxClientGetTextExtentPointW(a3, v20, 1, &v25);
-          v21 = (__int64)a1[2];
-          if ( !v21 )
+          xxxClientGetTextExtentPointW(a3, v17, 1, &v22);
+          v18 = (__int64)a1[2];
+          if ( !v18 )
           {
-            v21 = **a1;
+            v18 = **a1;
           }
-          LOBYTE(v11) = MNIspItemValid(v21, a2);
-          v22 = (_BYTE)v11 == 0;
+          LOBYTE(v11) = MNIspItemValid(v18, a2);
+          v19 = (_BYTE)v11 == 0;
         }
         else
         {
-          LODWORD(v11) = GreGetTextExtentW((__int64)a3, v20, 1u, &v25);
-          v22 = (_DWORD)v11 == 0;
+          LODWORD(v11) = GreGetTextExtentW((__int64)a3, v17, 1u, &v22);
+          v19 = (_DWORD)v11 == 0;
         }
-        if ( v22 )
+        if ( v19 )
         {
           return (char)v11;
         }
-        *(_DWORD *)(*(_QWORD *)a2 + 88LL) = v25.cx - *((_DWORD *)GetDpiMetricsForCurrentThread() + 6);
+        *(_DWORD *)(*(_QWORD *)a2 + 88LL) = v22.cx - *((_DWORD *)GetDpiMetricsForCurrentThread() + 6);
       }
       DpiMetricsForCurrentThread = GetDpiMetricsForCurrentThread();
       LOBYTE(v11) = GrePatBlt(
                       a3,
-                      v18,
+                      v15,
                       a5 + *((_DWORD *)DpiMetricsForCurrentThread + 8),
                       *(_DWORD *)(*(_QWORD *)a2 + 88LL),
                       1,
@@ -98,21 +94,21 @@ LABEL_15:
     *(_DWORD *)(*(_QWORD *)a2 + 84LL) = 0;
     goto LABEL_15;
   }
-  v25 = 0LL;
-  if ( !(unsigned int)CALL_LPK(v15, v12, v13, v14) )
+  v22 = 0LL;
+  if ( !(unsigned int)CALL_LPK(v12) )
   {
-    GreGetTextExtentW((__int64)a3, SourceString, a7, &v25);
+    GreGetTextExtentW((__int64)a3, SourceString, a7, &v22);
 LABEL_13:
-    *(_DWORD *)(*(_QWORD *)a2 + 84LL) = v25.cx - *((_DWORD *)GetDpiMetricsForCurrentThread() + 6);
+    *(_DWORD *)(*(_QWORD *)a2 + 84LL) = v22.cx - *((_DWORD *)GetDpiMetricsForCurrentThread() + 6);
     goto LABEL_15;
   }
-  xxxClientGetTextExtentPointW(a3, SourceString, a7, &v25);
-  v17 = (__int64)a1[2];
-  if ( !v17 )
+  xxxClientGetTextExtentPointW(a3, SourceString, a7, &v22);
+  v14 = (__int64)a1[2];
+  if ( !v14 )
   {
-    v17 = **a1;
+    v14 = **a1;
   }
-  LOBYTE(v11) = MNIspItemValid(v17, a2);
+  LOBYTE(v11) = MNIspItemValid(v14, a2);
   if ( (_BYTE)v11 )
   {
     goto LABEL_13;

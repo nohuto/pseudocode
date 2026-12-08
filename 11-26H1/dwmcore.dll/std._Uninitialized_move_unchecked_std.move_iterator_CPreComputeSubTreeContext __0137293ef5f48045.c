@@ -15,7 +15,7 @@ CBspPreComputeHelper *__fastcall std::_Uninitialized_move_unchecked<std::move_it
 
   while ( a1 != a2 )
   {
-    CPreComputeSubTreeContext::CPreComputeSubTreeContext(a3, a1);
+    CPreComputeSubTreeContext::CPreComputeSubTreeContext(a3);
     a3 = (CBspPreComputeHelper *)((char *)a3 + 352);
     a1 = v6 + 352;
   }

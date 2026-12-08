@@ -14,7 +14,7 @@ void __fastcall PerfControlCpcHidden(_BYTE *a1, __int64 a2, char a3, char a4)
   unsigned int v8; // ebp
   unsigned __int8 *v9; // rsi
   unsigned int v10; // ecx
-  __int64 v11; // r8
+  unsigned __int64 v11; // r8
   unsigned __int64 v12; // rax
   unsigned __int64 v13; // rax
   unsigned __int64 v14; // rax

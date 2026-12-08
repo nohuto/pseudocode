@@ -27,7 +27,7 @@ void __fastcall CreateCaretTimer(struct tagWND *a1, struct tagQ *a2)
     if ( *(_DWORD *)UPDWORDPointer(8226LL) )
     {
       v7 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 21056);
-      if ( (*(_DWORD *)(v7 + 2236) & 4) != 0 || !IsRemoteConnection() )
+      if ( (*(_DWORD *)(v7 + 2236) & 4) != 0 || !IsRemoteConnection(v7, v6) )
       {
         UserSessionState = W32GetUserSessionState(v7, v6);
         *((_QWORD *)a2 + 57) = SetSystemTimer(

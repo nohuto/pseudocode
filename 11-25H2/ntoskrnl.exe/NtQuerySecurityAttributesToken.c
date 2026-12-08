@@ -155,7 +155,7 @@ LABEL_23:
   if ( v9 )
   {
     ExReleaseResourceLite(v21[6]);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     SecurityAttributesToken = v26;
     v21 = (PERESOURCE *)Object;
   }

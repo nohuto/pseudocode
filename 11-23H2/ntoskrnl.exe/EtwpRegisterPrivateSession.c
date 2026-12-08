@@ -98,7 +98,7 @@ LABEL_15:
           DWORD2(v28) = 64;
           *(_QWORD *)&v28 = 0LL;
           v29 = 0LL;
-          inserted = ObCreateObjectEx(0, EtwpSessionDemuxObjectType, (__int64)&v27, 1u, v21, 32, 0, 0, &Object, 0LL);
+          inserted = ObCreateObjectEx(0, EtwpSessionDemuxObjectType, (__int64)&v27, 1, v21, 32, 0, 0, &Object, 0LL);
           if ( !inserted )
           {
             v18 = (char *)Object;

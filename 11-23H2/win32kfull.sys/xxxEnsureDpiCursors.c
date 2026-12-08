@@ -90,7 +90,7 @@ LABEL_10:
           }
           else
           {
-            Image = xxxClientCopyImage(*(_QWORD *)v4, 2LL, v13, v14, a3 | 0x40000);
+            Image = xxxClientCopyImage(*(_QWORD *)v4, 2, v13, v14, a3 | 0x40000);
           }
           v17 = (struct tagCURSOR *)Image;
           if ( Image )

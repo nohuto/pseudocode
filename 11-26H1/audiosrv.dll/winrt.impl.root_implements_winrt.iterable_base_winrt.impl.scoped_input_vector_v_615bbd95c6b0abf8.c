@@ -15,11 +15,8 @@ __int64 __fastcall winrt::impl::root_implements<winrt::iterable_base<winrt::impl
         __int64 *a3)
 {
   __int64 (*v5)(void); // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
   __int64 weak_ref; // rax
-  __int64 v11; // rax
+  __int64 v8; // rax
 
   if ( *a2 == winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown> && a2[1] == 0x46000000000000C0LL )
   {
@@ -44,17 +41,13 @@ LABEL_3:
       v5 = *(__int64 (**)(void))(*a1 + 24);
 LABEL_4:
       *a3 = v5();
-      winrt::impl::root_implements<winrt::iterable_base<winrt::impl::scoped_input_vector_view<winrt::guid,std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<winrt::guid>>>>,winrt::guid,winrt::impl::no_collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::guid>>::AddRef(
-        (__int64)a1,
-        v6,
-        v7,
-        v8);
+      winrt::impl::root_implements<winrt::iterable_base<winrt::impl::scoped_input_vector_view<winrt::guid,std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<winrt::guid>>>>,winrt::guid,winrt::impl::no_collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::guid>>::AddRef((__int64)a1);
       return 0LL;
     }
     if ( *a2 == winrt::impl::guid_v<winrt::impl::IMarshal> && a2[1] == 0x46000000000000C0LL )
     {
-      v11 = (*(__int64 (__fastcall **)(volatile signed __int64 *))(*a1 + 24))(a1);
-      return winrt::impl::make_marshaler(v11, a3);
+      v8 = (*(__int64 (__fastcall **)(volatile signed __int64 *))(*a1 + 24))(a1);
+      return winrt::impl::make_marshaler(v8, a3);
     }
     else
     {

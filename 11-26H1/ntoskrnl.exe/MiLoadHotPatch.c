@@ -29,7 +29,7 @@
  *     VslRegisterSecurePatch
  */
 
-__int64 __fastcall MiLoadHotPatch(UNICODE_STRING *a1, int a2, unsigned int *a3, int *a4)
+__int64 __fastcall MiLoadHotPatch(UNICODE_STRING *a1, int a2, int *a3, int *a4)
 {
   char v6; // r13
   UNICODE_STRING *SecureImageActivePatch; // r15
@@ -69,7 +69,7 @@ __int64 __fastcall MiLoadHotPatch(UNICODE_STRING *a1, int a2, unsigned int *a3, 
   _OWORD v42[2]; // [rsp+B0h] [rbp-68h] BYREF
 
   SourceString = a1;
-  v35 = (int *)a3;
+  v35 = a3;
   v31 = a2;
   v30 = 0;
   LODWORD(v34) = 0;
@@ -173,7 +173,7 @@ LABEL_49:
   {
     SectionStrongImageReference = ObpReferenceObjectByHandleWithTag(
                                     (ULONG_PTR)Handle,
-                                    1u,
+                                    1,
                                     (__int64)IoFileObjectType,
                                     0,
                                     'pHmM',

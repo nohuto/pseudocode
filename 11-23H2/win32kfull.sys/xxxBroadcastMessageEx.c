@@ -154,7 +154,7 @@ __int64 __fastcall xxxBroadcastMessageEx(
   if ( a1 )
   {
 LABEL_8:
-    v75 = BuildHwndList(*(ShellWindowManagement **)(a1 + 112), (const struct tagWND *)2, 0LL, 1);
+    v75 = BuildHwndList(*(ShellWindowManagement **)(a1 + 112), 2, 0LL, 1);
     if ( v75 )
     {
       CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v13);

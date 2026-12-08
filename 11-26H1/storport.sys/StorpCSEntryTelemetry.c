@@ -19,55 +19,53 @@ void __fastcall StorpCSEntryTelemetry(__int64 a1)
   __int64 v7; // r8
   __int64 v8; // r9
   __int64 *i; // r14
-  __int64 v10; // r8
-  __int64 v11; // rdx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 v12; // rcx
-  __int64 v13; // r9
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  int v17; // r10d
-  int v18; // r11d
-  char v19; // [rsp+30h] [rbp-D0h] BYREF
-  char v20; // [rsp+31h] [rbp-CFh] BYREF
-  char v21; // [rsp+32h] [rbp-CEh] BYREF
-  char v22; // [rsp+33h] [rbp-CDh] BYREF
-  int v23; // [rsp+34h] [rbp-CCh] BYREF
-  int v24; // [rsp+38h] [rbp-C8h] BYREF
-  int v25; // [rsp+3Ch] [rbp-C4h] BYREF
-  __int64 v26; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v27; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 v13; // r8
+  __int64 v14; // r9
+  int v15; // r10d
+  int v16; // r11d
+  char v17; // [rsp+30h] [rbp-D0h] BYREF
+  char v18; // [rsp+31h] [rbp-CFh] BYREF
+  char v19; // [rsp+32h] [rbp-CEh] BYREF
+  char v20; // [rsp+33h] [rbp-CDh] BYREF
+  int v21; // [rsp+34h] [rbp-CCh] BYREF
+  int v22; // [rsp+38h] [rbp-C8h] BYREF
+  int v23; // [rsp+3Ch] [rbp-C4h] BYREF
+  __int64 v24; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v25; // [rsp+48h] [rbp-B8h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-B0h] BYREF
-  _EVENT_DATA_DESCRIPTOR v29; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v30; // [rsp+90h] [rbp-70h]
-  __int64 v31; // [rsp+98h] [rbp-68h]
-  __int64 *v32; // [rsp+A0h] [rbp-60h]
-  __int64 v33; // [rsp+A8h] [rbp-58h]
-  int *v34; // [rsp+B0h] [rbp-50h]
-  __int64 v35; // [rsp+B8h] [rbp-48h]
-  char *v36; // [rsp+C0h] [rbp-40h]
-  __int64 v37; // [rsp+C8h] [rbp-38h]
-  char *v38; // [rsp+D0h] [rbp-30h]
-  __int64 v39; // [rsp+D8h] [rbp-28h]
-  char *v40; // [rsp+E0h] [rbp-20h]
-  __int64 v41; // [rsp+E8h] [rbp-18h]
-  int *v42; // [rsp+F0h] [rbp-10h]
-  __int64 v43; // [rsp+F8h] [rbp-8h]
-  int *v44; // [rsp+100h] [rbp+0h]
-  __int64 v45; // [rsp+108h] [rbp+8h]
-  char *v46; // [rsp+110h] [rbp+10h]
-  __int64 v47; // [rsp+118h] [rbp+18h]
-  __int64 *v48; // [rsp+120h] [rbp+20h]
-  __int64 v49; // [rsp+128h] [rbp+28h]
-  __int64 *v50; // [rsp+130h] [rbp+30h]
-  __int64 v51; // [rsp+138h] [rbp+38h]
-  _EVENT_DATA_DESCRIPTOR v52; // [rsp+140h] [rbp+40h] BYREF
-  __int64 v53; // [rsp+160h] [rbp+60h]
-  __int64 v54; // [rsp+168h] [rbp+68h]
-  int *v55; // [rsp+170h] [rbp+70h]
-  __int64 v56; // [rsp+178h] [rbp+78h]
-  __int64 *v57; // [rsp+180h] [rbp+80h]
-  __int64 v58; // [rsp+188h] [rbp+88h]
+  _EVENT_DATA_DESCRIPTOR v27; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v28; // [rsp+90h] [rbp-70h]
+  __int64 v29; // [rsp+98h] [rbp-68h]
+  __int64 *v30; // [rsp+A0h] [rbp-60h]
+  __int64 v31; // [rsp+A8h] [rbp-58h]
+  int *v32; // [rsp+B0h] [rbp-50h]
+  __int64 v33; // [rsp+B8h] [rbp-48h]
+  char *v34; // [rsp+C0h] [rbp-40h]
+  __int64 v35; // [rsp+C8h] [rbp-38h]
+  char *v36; // [rsp+D0h] [rbp-30h]
+  __int64 v37; // [rsp+D8h] [rbp-28h]
+  char *v38; // [rsp+E0h] [rbp-20h]
+  __int64 v39; // [rsp+E8h] [rbp-18h]
+  int *v40; // [rsp+F0h] [rbp-10h]
+  __int64 v41; // [rsp+F8h] [rbp-8h]
+  int *v42; // [rsp+100h] [rbp+0h]
+  __int64 v43; // [rsp+108h] [rbp+8h]
+  char *v44; // [rsp+110h] [rbp+10h]
+  __int64 v45; // [rsp+118h] [rbp+18h]
+  __int64 *v46; // [rsp+120h] [rbp+20h]
+  __int64 v47; // [rsp+128h] [rbp+28h]
+  __int64 *v48; // [rsp+130h] [rbp+30h]
+  __int64 v49; // [rsp+138h] [rbp+38h]
+  _EVENT_DATA_DESCRIPTOR v50; // [rsp+140h] [rbp+40h] BYREF
+  __int64 v51; // [rsp+160h] [rbp+60h]
+  __int64 v52; // [rsp+168h] [rbp+68h]
+  int *v53; // [rsp+170h] [rbp+70h]
+  __int64 v54; // [rsp+178h] [rbp+78h]
+  __int64 *v55; // [rsp+180h] [rbp+80h]
+  __int64 v56; // [rsp+188h] [rbp+88h]
 
   if ( a1 )
   {
@@ -114,15 +112,15 @@ void __fastcall StorpCSEntryTelemetry(__int64 a1)
       }
       if ( (unsigned int)dword_140177178 > 5 && tlgKeywordOn(v3, 0x400000000000LL) )
       {
-        v54 = 16LL;
-        v53 = a1 + 5128;
-        v23 = *(_DWORD *)(a1 + 56);
-        v55 = &v23;
-        v57 = &v26;
-        v56 = 4LL;
-        v26 = v4;
-        v58 = 8LL;
-        tlgWriteTransfer_EtwWriteTransfer(v6, (unsigned __int8 *)dword_140168CBF, v7, v8, 5u, &v52);
+        v52 = 16LL;
+        v51 = a1 + 5128;
+        v21 = *(_DWORD *)(a1 + 56);
+        v53 = &v21;
+        v55 = &v24;
+        v54 = 4LL;
+        v24 = v4;
+        v56 = 8LL;
+        tlgWriteTransfer_EtwWriteTransfer(v6, (unsigned __int8 *)dword_140168CBF, v7, v8, 5u, &v50);
       }
     }
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 136), &LockHandle);
@@ -143,13 +141,11 @@ void __fastcall StorpCSEntryTelemetry(__int64 a1)
       i[270] = 0LL;
       if ( RaidUnitCheckAndAcquirePoFx((__int64)(i - 8)) )
       {
-        v11 = i[226];
-        v12 = *(unsigned int *)(v11 + 32);
-        v13 = *(_DWORD *)(v11 + 32) >> 11;
-        LOBYTE(v13) = (*(_DWORD *)(v11 + 32) & 0x800) != 0;
-        if ( (v12 & 8) != 0 )
+        v10 = i[226];
+        v11 = *(unsigned int *)(v10 + 32);
+        if ( (v11 & 8) != 0 )
         {
-          if ( *(_DWORD *)(v11 + 16) )
+          if ( *(_DWORD *)(v10 + 16) )
           {
             i[259] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
           }
@@ -167,40 +163,40 @@ void __fastcall StorpCSEntryTelemetry(__int64 a1)
         }
         if ( (unsigned int)dword_140177178 > 5 )
         {
-          if ( tlgKeywordOn(v12, 0x400000000000LL, v10, v13) )
+          if ( tlgKeywordOn(v11, 0x400000000000LL) )
           {
+            v29 = 16LL;
+            v28 = a1 + 5128;
             v31 = 16LL;
-            v30 = a1 + 5128;
-            v33 = 16LL;
-            v32 = i + 255;
-            v23 = *(_DWORD *)(a1 + 56);
-            v34 = &v23;
-            v19 = *((_BYTE *)i + 40);
-            v36 = &v19;
-            v20 = *((_BYTE *)i + 41);
-            v38 = &v20;
-            v21 = *((_BYTE *)i + 42);
-            v40 = &v21;
-            v42 = &v24;
-            v44 = &v25;
-            v46 = &v22;
-            v48 = &v27;
-            LODWORD(v26) = *((_DWORD *)i + 532);
-            v50 = &v26;
-            v35 = 4LL;
+            v30 = i + 255;
+            v21 = *(_DWORD *)(a1 + 56);
+            v32 = &v21;
+            v17 = *((_BYTE *)i + 40);
+            v34 = &v17;
+            v18 = *((_BYTE *)i + 41);
+            v36 = &v18;
+            v19 = *((_BYTE *)i + 42);
+            v38 = &v19;
+            v40 = &v22;
+            v42 = &v23;
+            v44 = &v20;
+            v46 = &v25;
+            LODWORD(v24) = *((_DWORD *)i + 532);
+            v48 = &v24;
+            v33 = 4LL;
+            v35 = 1LL;
             v37 = 1LL;
             v39 = 1LL;
-            v41 = 1LL;
-            v24 = v17;
+            v22 = v15;
+            v41 = 4LL;
+            v23 = v16;
             v43 = 4LL;
-            v25 = v18;
-            v45 = 4LL;
-            v22 = v16;
-            v47 = 1LL;
-            v27 = v4;
-            v49 = 8LL;
-            v51 = 4LL;
-            tlgWriteTransfer_EtwWriteTransfer(v14, (unsigned __int8 *)dword_1401674DD, v15, v16, 0xDu, &v29);
+            v20 = v14;
+            v45 = 1LL;
+            v25 = v4;
+            v47 = 8LL;
+            v49 = 4LL;
+            tlgWriteTransfer_EtwWriteTransfer(v12, (unsigned __int8 *)dword_1401674DD, v13, v14, 0xDu, &v27);
           }
         }
         ExReleaseRundownProtectionCacheAware((PEX_RUNDOWN_REF_CACHE_AWARE)i[225]);

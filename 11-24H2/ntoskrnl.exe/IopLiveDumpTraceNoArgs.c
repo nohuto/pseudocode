@@ -18,12 +18,11 @@
 char IopLiveDumpTraceNoArgs()
 {
   char result; // al
-  __int64 v1; // rcx
 
   result = IopLiveDumpIsTracingEnabled();
   if ( result )
   {
-    return IopLiveDumpTrace(v1, 0LL, 0LL);
+    return IopLiveDumpTrace();
   }
   return result;
 }

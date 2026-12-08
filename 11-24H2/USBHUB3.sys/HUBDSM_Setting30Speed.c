@@ -18,9 +18,8 @@ __int64 __fastcall HUBDSM_Setting30Speed(__int64 a1)
   _DWORD *v8; // rcx
   __int16 v9; // ax
   __int64 v10; // r11
-  __int64 v11; // r8
-  __int16 v12; // ax
-  __int64 v13; // r11
+  __int16 v11; // ax
+  __int64 v12; // r11
 
   v1 = *(_QWORD *)(a1 + 960);
   v2 = 4077;
@@ -44,10 +43,7 @@ __int64 __fastcall HUBDSM_Setting30Speed(__int64 a1)
           goto LABEL_11;
         }
       }
-      v9 = HUBMISC_ComputeDelayInNanoSecondsFromSpeedAttr(
-             (__int64)v8,
-             (*(_DWORD *)(v3 + 188) >> 8) & 0xF,
-             (*(_DWORD *)(v3 + 188) >> 8) & 0xF);
+      v9 = HUBMISC_ComputeDelayInNanoSecondsFromSpeedAttr((__int64)v8, (*(_DWORD *)(v3 + 188) >> 8) & 0xF);
       if ( v9 == -1 )
       {
         return 4065;
@@ -59,13 +55,8 @@ LABEL_11:
     {
       return v2;
     }
-    while ( 1 )
+    while ( (*v6 & 0xF) != ((*(_DWORD *)(v3 + 188) >> 4) & 0xF) || (*v6 & 0x80u) == 0 )
     {
-      v11 = (unsigned int)*v6;
-      if ( (*v6 & 0xF) == ((*(_DWORD *)(v3 + 188) >> 4) & 0xF) && (v11 & 0x80u) != 0LL )
-      {
-        break;
-      }
       ++v4;
       ++v6;
       if ( v4 >= v5 )
@@ -73,13 +64,10 @@ LABEL_11:
         return v2;
       }
     }
-    v12 = HUBMISC_ComputeDelayInNanoSecondsFromSpeedAttr(
-            (__int64)v6,
-            (unsigned __int16)*(_DWORD *)(v3 + 188) >> 12,
-            v11);
-    if ( v12 != -1 )
+    v11 = HUBMISC_ComputeDelayInNanoSecondsFromSpeedAttr((__int64)v6, (unsigned __int16)*(_DWORD *)(v3 + 188) >> 12);
+    if ( v11 != -1 )
     {
-      *(_WORD *)(v13 + 2590) = v12;
+      *(_WORD *)(v12 + 2590) = v11;
       return v2;
     }
     return 4065;

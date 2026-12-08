@@ -46,8 +46,7 @@ __int64 __fastcall winrt::impl::interface_list<IImmersiveShellComponent,winrt::W
       {
         if ( winrt::operator==(
                v3,
-               winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelSingleton>,
-               v2) )
+               winrt::impl::guid_v<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataModelSingleton>) )
         {
           v11 = v2 + 24;
         }

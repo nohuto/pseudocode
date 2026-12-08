@@ -423,7 +423,7 @@ LABEL_85:
           *(_QWORD *)v10 = v56;
           if ( v33 )
           {
-            MiWritePteShadow(v10, v56);
+            MiWritePteShadow(v10);
           }
           v33 = v79;
 LABEL_90:
@@ -450,7 +450,7 @@ LABEL_98:
           goto LABEL_90;
         }
       }
-      MiRewritePteWithLockBit(Process + 1664, v10, v55);
+      MiRewritePteWithLockBit(Process + 1664, (volatile __int64 *)v10, v55);
       MiInsertLargeTbFlushEntry((__int64)v92, v33, v10);
       goto LABEL_98;
     }
@@ -491,7 +491,7 @@ LABEL_109:
     *(_QWORD *)v10 = v62;
     if ( v59 )
     {
-      MiWritePteShadow(v10, v62);
+      MiWritePteShadow(v10);
     }
     TransitionPteValid = MiMakeTransitionPteValid(v10);
     v27 = v73;
@@ -530,7 +530,7 @@ LABEL_121:
     *(_QWORD *)v10 = v66;
     if ( v65 )
     {
-      MiWritePteShadow(v10, v66);
+      MiWritePteShadow(v10);
     }
     v37 = v10;
     if ( !v36 )

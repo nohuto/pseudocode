@@ -111,7 +111,7 @@ __int64 __fastcall IopLiveDumpWriteDumpFile(__int64 a1)
     }
     if ( IopLiveDumpShouldCheckChunkCRC(v9, v6) )
     {
-      v4 = RtlpComputeCrcInternal(*(_QWORD *)(*(_QWORD *)(a1 + 752) + 8 * v6), LowPart, 0LL, (__int64)&Crc64Ctrl);
+      v4 = RtlpComputeCrcInternal(*(_QWORD *)(*(_QWORD *)(a1 + 752) + 8 * v6), LowPart, 0LL);
     }
     SecureDumpHeader = IopLiveDumpWriteBuffer(
                          v2,
@@ -125,7 +125,7 @@ __int64 __fastcall IopLiveDumpWriteDumpFile(__int64 a1)
       if ( *(_QWORD *)(*(_QWORD *)(a1 + 880) + 8 * v6) == v4 )
       {
         v38 = 1;
-        v4 = RtlpComputeCrcInternal(*(_QWORD *)(*(_QWORD *)(a1 + 752) + 8 * v6), LowPart, 0LL, (__int64)&Crc64Ctrl);
+        v4 = RtlpComputeCrcInternal(*(_QWORD *)(*(_QWORD *)(a1 + 752) + 8 * v6), LowPart, 0LL);
       }
       v24 = *(_QWORD *)(*(_QWORD *)(a1 + 880) + 8 * v6);
       if ( v24 != v4 )

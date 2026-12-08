@@ -65,7 +65,7 @@ __int64 __fastcall IopQueryXxxInformation(
     CurrentThread = KeGetCurrentThread();
     v26 = (BugCheckParameter2->Flags & 4) != 0;
     --CurrentThread->KernelApcDisable;
-    v27 = (char *)KeAbPreAcquire((__int64)&BugCheckParameter2->Lock, 0LL, 0LL);
+    v27 = (char *)KeAbPreAcquire((__int64)&BugCheckParameter2->Lock, 0LL);
     LOBYTE(v31) = 0;
     if ( _InterlockedExchange((volatile __int32 *)&BugCheckParameter2->Busy, 1) )
     {

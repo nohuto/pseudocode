@@ -92,6 +92,6 @@ LABEL_3:
     v4 |= 0x8000000000000000uLL;
   }
   *(_QWORD *)a1 = v4;
-  LOBYTE(CurrentThread) = MiWritePteShadow(a1, v4);
+  LOBYTE(CurrentThread) = MiWritePteShadow(a1);
   return (char)CurrentThread;
 }

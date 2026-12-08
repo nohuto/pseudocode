@@ -9,48 +9,42 @@
 
 __int64 __fastcall InteractiveControlManager::OnDeviceTimerNotification(
         InteractiveControlManager *this,
-        unsigned int a2,
-        __int64 a3,
-        __int64 a4)
+        unsigned int a2)
 {
-  __int64 v4; // rbp
-  __int64 *v5; // rdi
-  __int64 v6; // rsi
-  __int64 v7; // rbx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  _WORD v11[2]; // [rsp+20h] [rbp-18h] BYREF
-  int v12; // [rsp+24h] [rbp-14h]
-  __int64 v13; // [rsp+28h] [rbp-10h]
+  __int64 v2; // rbp
+  __int64 *v3; // rdi
+  __int64 v4; // rsi
+  __int64 v5; // rbx
+  _WORD v7[2]; // [rsp+20h] [rbp-18h] BYREF
+  int v8; // [rsp+24h] [rbp-14h]
+  __int64 v9; // [rsp+28h] [rbp-10h]
 
-  v4 = a2;
-  v5 = (__int64 *)((char *)this + 40);
-  v6 = 5LL;
+  v2 = a2;
+  v3 = (__int64 *)((char *)this + 40);
+  v4 = 5LL;
   do
   {
-    v7 = *v5;
-    if ( *v5 && v4 == *(_QWORD *)(v7 + 352) )
+    v5 = *v3;
+    if ( *v3 && v2 == *(_QWORD *)(v5 + 352) )
     {
-      if ( !*(_DWORD *)(v7 + 232) )
+      if ( !*(_DWORD *)(v5 + 232) )
       {
-        *(_DWORD *)(v7 + 376) = 1;
+        *(_DWORD *)(v5 + 376) = 1;
       }
-      *(_DWORD *)(v7 + 380) = 1;
-      *(_QWORD *)(v7 + 352) = 0LL;
-      InteractiveControlDevice::FlushBufferedInput((InteractiveControlDevice *)v7, 128, a3, a4);
-      v11[0] = *(_WORD *)(v7 + 392);
-      v11[1] = 0;
-      v12 = 0;
-      v13 = 1LL;
+      *(_DWORD *)(v5 + 380) = 1;
+      *(_QWORD *)(v5 + 352) = 0LL;
+      InteractiveControlDevice::FlushBufferedInput((InteractiveControlDevice *)v5, 128);
+      v7[0] = *(_WORD *)(v5 + 392);
+      v7[1] = 0;
+      v8 = 0;
+      v9 = 1LL;
       InteractiveControlDevice::SendHapticFeedbackOutput(
-        (InteractiveControlDevice *)v7,
-        (const struct _SIMPLEHAPTICCTRL_FEEDBACK_DATA *)v11,
-        v8,
-        v9);
+        (InteractiveControlDevice *)v5,
+        (const struct _SIMPLEHAPTICCTRL_FEEDBACK_DATA *)v7);
     }
-    ++v5;
-    --v6;
+    ++v3;
+    --v4;
   }
-  while ( v6 );
+  while ( v4 );
   return 0LL;
 }

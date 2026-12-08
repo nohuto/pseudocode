@@ -174,7 +174,7 @@ LABEL_23:
     {
       v24 = *(_DWORD *)(a1 + 212);
       v25 = v24 < 0 ? 0LL : *(_QWORD *)(a1 + 160) + (unsigned int)v24;
-      tr_flush_block(a1, v25, (unsigned int)(v19 - v24), 0);
+      tr_flush_block(a1, v25, v19 - v24, 0);
       v26 = *(_QWORD *)a1;
       *(_DWORD *)(a1 + 212) = *v2;
       flush_pending(v26);
@@ -190,7 +190,7 @@ LABEL_23:
   {
     v1 = *(_QWORD *)(a1 + 160) + (unsigned int)v28;
   }
-  tr_flush_block(a1, v1, (unsigned int)(*v2 - v28), 1);
+  tr_flush_block(a1, v1, *v2 - v28, 1);
   v29 = *(_QWORD *)a1;
   *(_DWORD *)(a1 + 212) = *v2;
   flush_pending(v29);

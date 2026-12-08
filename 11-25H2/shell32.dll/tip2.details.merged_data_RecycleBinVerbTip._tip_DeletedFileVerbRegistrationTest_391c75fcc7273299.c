@@ -9,24 +9,8 @@
 __int64 __fastcall tip2::details::merged_data<RecycleBinVerbTip::_tip_DeletedFileVerbRegistrationTest_attributes,tip2::test_data_basic>::merged_data<RecycleBinVerbTip::_tip_DeletedFileVerbRegistrationTest_attributes,tip2::test_data_basic>(
         __int64 a1)
 {
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  __int128 v4; // [rsp+30h] [rbp-50h]
-  __int128 v5; // [rsp+40h] [rbp-40h]
-  _OWORD v6[3]; // [rsp+50h] [rbp-30h] BYREF
-
-  *(_QWORD *)&v5 = 0LL;
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *(_QWORD *)&v3 = 0x2C10003ABFF55LL;
-  *((_QWORD *)&v3 + 1) = "DeletedFileVerbRegistrationTest";
-  LOWORD(v4) = 257;
-  *(_DWORD *)((char *)&v4 + 2) = 0;
-  WORD3(v4) = 0;
-  *((_QWORD *)&v4 + 1) = &`RecycleBinVerbTip::_tip_DeletedFileVerbRegistrationTest_attributes::__flags_all_set'::`2'::args;
-  *((_QWORD *)&v5 + 1) = &`RecycleBinVerbTip::_tip_DeletedFileVerbRegistrationTest_attributes::__flags_all_clear'::`2'::args;
-  v6[0] = v3;
-  v6[1] = v4;
-  v6[2] = v5;
-  tip2::details::shared_data<0,0,1>::shared_data<0,0,1>(a1 + 8, a1, (__int64)v6);
+  tip2::details::shared_data<0,0,1>::shared_data<0,0,1>(a1 + 8, a1);
   *(_QWORD *)(a1 + 264) = 0LL;
   *(_QWORD *)(a1 + 272) = 0LL;
   *(_QWORD *)(a1 + 280) = 0LL;

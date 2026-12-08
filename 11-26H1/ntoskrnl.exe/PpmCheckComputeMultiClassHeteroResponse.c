@@ -292,8 +292,7 @@ LABEL_27:
       PpmEventTraceMultiClassHeteroResponseUpdate(
         0,
         *(_QWORD *)(1264LL * v33 + PpmParkNodes + 1256),
-        *(_QWORD *)(1264LL * v33 + PpmParkNodes + 1160),
-        1264LL * v33);
+        *(_QWORD *)(1264LL * v33 + PpmParkNodes + 1160));
       ++v33;
     }
     while ( v33 < PpmParkNumNodes );

@@ -12,20 +12,20 @@
 
 __int64 __fastcall RaUnitQueryIdIrp(__int64 a1, _IRP *a2)
 {
-  __int64 CurrentStackLocation; // r8
-  int v4; // r9d
-  int v5; // r9d
-  int v6; // r9d
+  _IO_STACK_LOCATION *CurrentStackLocation; // r8
+  unsigned int Length; // r9d
+  unsigned int v5; // r9d
+  unsigned int v6; // r9d
   unsigned int InstanceId; // eax
   unsigned int Status; // r8d
   wchar_t *v10; // [rsp+38h] [rbp+10h] BYREF
 
-  CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   v10 = 0LL;
-  v4 = *(_DWORD *)(CurrentStackLocation + 8);
-  if ( v4 )
+  Length = CurrentStackLocation->Parameters.Read.Length;
+  if ( Length )
   {
-    v5 = v4 - 1;
+    v5 = Length - 1;
     if ( v5 )
     {
       v6 = v5 - 1;
@@ -36,11 +36,11 @@ __int64 __fastcall RaUnitQueryIdIrp(__int64 a1, _IRP *a2)
           Status = a2->IoStatus.Status;
           goto LABEL_7;
         }
-        InstanceId = RaidUnitGetInstanceId(a1, &v10, CurrentStackLocation);
+        InstanceId = RaidUnitGetInstanceId(a1, &v10);
       }
       else
       {
-        InstanceId = RaidUnitGetCompatibleIds(a1, &v10, CurrentStackLocation);
+        InstanceId = RaidUnitGetCompatibleIds(a1, &v10);
       }
     }
     else

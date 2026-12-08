@@ -15,17 +15,15 @@ bool __fastcall anonymous_namespace_::NotifyIAMWindowManagementEvent(__int64 a1,
 {
   struct tagWND *v4; // rax
   __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  struct tagWND *v8; // rdi
+  struct tagWND *v6; // rdi
 
   v4 = anonymous_namespace_::ResolveWindowManagementTargetWindow(a2);
-  v8 = v4;
+  v6 = v4;
   if ( v4 )
   {
-    if ( !IsThreadHung(*((const struct tagTHREADINFO **)v4 + 2), v5, v6, v7) )
+    if ( !IsThreadHung(*((const struct tagTHREADINFO **)v4 + 2), v5) )
     {
-      return SendNotifyMessageAlways(v8, 834LL, 0LL, a1, 3u);
+      return SendNotifyMessageAlways(v6, 834LL, 0LL, a1, 3u);
     }
     if ( !a2 )
     {

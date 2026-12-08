@@ -75,7 +75,7 @@ char __fastcall CGrowPanel::_WindowEnumCallback(__int64 a1, __int64 a2, char a3,
             PVLTarget,
             0LL,
             0LL,
-            0xFFFFFFFF,
+            -1,
             1,
             &v32);
     v5 = v22;
@@ -125,7 +125,7 @@ char __fastcall CGrowPanel::_WindowEnumCallback(__int64 a1, __int64 a2, char a3,
             v9,
             0LL,
             0LL,
-            0xFFFFFFFF,
+            -1,
             1,
             &v32);
     v5 = v10;

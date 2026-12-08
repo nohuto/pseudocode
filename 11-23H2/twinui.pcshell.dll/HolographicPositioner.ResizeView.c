@@ -78,7 +78,7 @@ LABEL_8:
     v13 = 575LL;
     goto LABEL_8;
   }
-  HolographicPositioner::_FindViewHostItem((__int64)this - 120, &v19, (__int64)a2);
+  HolographicPositioner::_FindViewHostItem((__int64)this - 120, &v19);
   if ( !v19 )
   {
     v11 = -2147023728;

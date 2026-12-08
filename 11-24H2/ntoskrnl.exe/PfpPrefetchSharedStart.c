@@ -48,13 +48,13 @@ __int64 __fastcall PfpPrefetchSharedStart(__int64 a1)
   VmpReleasePushLockExclusive((volatile signed __int64 *)&qword_140E672C0);
   if ( *(_QWORD *)a1 )
   {
-    v5 = KeAbPreAcquire(a1, 0LL, 0LL);
+    v5 = KeAbPreAcquire(a1, 0LL);
     *(_QWORD *)(a1 + 128) = v5;
     if ( v5 )
     {
       *((_BYTE *)v5 + 10) = 1;
     }
-    v6 = KeAbPreAcquire((__int64)&PfGlobals, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&PfGlobals, 0LL);
     *(_QWORD *)(a1 + 136) = v6;
     if ( v6 )
     {

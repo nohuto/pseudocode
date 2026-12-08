@@ -19,7 +19,7 @@ char *__fastcall MI_LOCK_RELOCATIONS_EXCLUSIVE(__int64 a1, __int64 a2)
 
   --*(_WORD *)(a1 + 486);
   v2 = (unsigned __int64 *)(a2 + 24);
-  result = (char *)KeAbPreAcquire(a2 + 24, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire(a2 + 24, 0LL);
   v6 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

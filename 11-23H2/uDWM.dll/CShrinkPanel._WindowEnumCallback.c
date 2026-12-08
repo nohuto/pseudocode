@@ -73,7 +73,7 @@ char __fastcall CShrinkPanel::_WindowEnumCallback(__int64 a1, __int64 a2, char a
             PVLTarget,
             0LL,
             0LL,
-            0xFFFFFFFF,
+            -1,
             1,
             &v29);
     v5 = v10;
@@ -116,7 +116,7 @@ LABEL_28:
             v14,
             0LL,
             0LL,
-            0xFFFFFFFF,
+            -1,
             1,
             &v29);
     v5 = v15;

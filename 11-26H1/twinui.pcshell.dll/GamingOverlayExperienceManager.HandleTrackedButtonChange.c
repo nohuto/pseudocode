@@ -12,18 +12,17 @@
 
 void __fastcall GamingOverlayExperienceManager::HandleTrackedButtonChange(
         __int64 a1,
-        char a2,
+        __int64 a2,
         char a3,
         unsigned __int64 a4)
 {
-  __int64 v7; // rcx
-  int v8; // r9d
-  __int64 v9; // rbp
-  bool v10; // al
-  __int64 v11; // rdx
-  int v12; // [rsp+20h] [rbp-38h]
-  _OWORD v13[2]; // [rsp+30h] [rbp-28h] BYREF
-  unsigned __int64 v14; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v6; // rcx
+  int v7; // r9d
+  __int64 v8; // rbp
+  bool v9; // al
+  int v10; // [rsp+20h] [rbp-38h]
+  _OWORD v11[2]; // [rsp+30h] [rbp-28h] BYREF
+  unsigned __int64 v12; // [rsp+60h] [rbp+8h] BYREF
 
   if ( *(_BYTE *)(a1 + 328) )
   {
@@ -32,8 +31,8 @@ void __fastcall GamingOverlayExperienceManager::HandleTrackedButtonChange(
       return;
     }
     GamingOverlayExperienceManager::StopShortPressTimer(a1);
-    v7 = a1;
-    v12 = 2;
+    v6 = a1;
+    v10 = 2;
     goto LABEL_4;
   }
   if ( !a3 )
@@ -42,27 +41,26 @@ void __fastcall GamingOverlayExperienceManager::HandleTrackedButtonChange(
     {
       goto LABEL_5;
     }
-    v9 = a1 + 336;
+    v8 = a1 + 336;
     if ( *(_QWORD *)std::optional<winrt::hstring>::value(a1 + 336) >= a4 )
     {
       goto LABEL_5;
     }
-    v14 = a4 - *(_QWORD *)std::optional<winrt::hstring>::value(v9);
-    v10 = std::chrono::operator><unsigned __int64,std::ratio<1,1000000>,__int64,std::ratio<1,1000>>(
-            &v14,
-            (_QWORD *)(a1 + 384));
-    v7 = a1;
-    if ( !v10 )
+    v12 = a4 - *(_QWORD *)std::optional<winrt::hstring>::value(v8);
+    v9 = std::chrono::operator><unsigned __int64,std::ratio<1,1000000>,__int64,std::ratio<1,1000>>(
+           &v12,
+           (_QWORD *)(a1 + 384));
+    v6 = a1;
+    if ( !v9 )
     {
-      LOBYTE(v11) = a2;
-      GamingOverlayExperienceManager::StartShortPressTimer(a1, v11);
+      GamingOverlayExperienceManager::StartShortPressTimer(a1);
       goto LABEL_6;
     }
-    v12 = 1;
+    v10 = 1;
 LABEL_4:
-    v8 = *(_DWORD *)(a1 + 332);
-    memset(v13, 0, sizeof(v13));
-    GamingOverlayExperienceManager::SendGamepadCommand(v7, &v14, (__int64)v13, v8, v12);
+    v7 = *(_DWORD *)(a1 + 332);
+    memset(v11, 0, sizeof(v11));
+    GamingOverlayExperienceManager::SendGamepadCommand(v6, &v12, (__int64)v11, v7, v10);
 LABEL_5:
     *(_DWORD *)(a1 + 332) = 0;
 LABEL_6:

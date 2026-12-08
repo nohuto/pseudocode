@@ -23,7 +23,7 @@ __int64 __fastcall AlpcpRemoveResourcePort(__int64 a1, __int64 a2)
 
   v2 = (unsigned __int64 *)(a1 + 328);
   v3 = (_QWORD *)(a2 - 48);
-  v4 = KeAbPreAcquire(a1 + 328, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a1 + 328, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

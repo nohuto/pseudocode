@@ -40,7 +40,7 @@ __int64 __fastcall EtwpCovSampProcessAddModule(__int64 a1, PVOID *a2, __int64 a3
   v5 = (unsigned __int64 *)(a1 + 8);
   --CurrentThread->KernelApcDisable;
   Pool2 = 0LL;
-  v11 = KeAbPreAcquire(a1 + 8, 0LL, 0LL);
+  v11 = KeAbPreAcquire(a1 + 8, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
   {
@@ -99,7 +99,7 @@ __int64 __fastcall EtwpCovSampProcessAddModule(__int64 a1, PVOID *a2, __int64 a3
       }
       v19 = KeGetCurrentThread();
       --v19->KernelApcDisable;
-      v20 = KeAbPreAcquire((__int64)v5, 0LL, 0LL);
+      v20 = KeAbPreAcquire((__int64)v5, 0LL);
       v21 = v20;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
       {

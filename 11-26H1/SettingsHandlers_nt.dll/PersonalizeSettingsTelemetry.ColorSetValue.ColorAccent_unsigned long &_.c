@@ -12,25 +12,24 @@
 char __fastcall PersonalizeSettingsTelemetry::ColorSetValue::ColorAccent<unsigned long &>(__int64 a1, int *a2)
 {
   const struct _tlgProvider_t *v4; // rax
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // r8
-  int v9; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v5; // r9
+  __int64 v6; // r8
+  int v8; // [rsp+40h] [rbp+8h] BYREF
 
   v4 = PersonalizeSettingsLogging::Provider(a1);
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x200000000000LL, v5, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x200000000000LL);
     if ( (_BYTE)v4 )
     {
-      v7 = *(_QWORD *)(a1 + 272);
-      v9 = *a2;
+      v6 = *(_QWORD *)(a1 + 272);
+      v8 = *a2;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(
-                     v6,
+                     v5,
                      byte_18035035A,
-                     (const GUID *)(v7 + 8),
-                     v6,
-                     (__int64)&v9);
+                     (const GUID *)(v6 + 8),
+                     v5,
+                     (__int64)&v8);
     }
   }
   return (char)v4;

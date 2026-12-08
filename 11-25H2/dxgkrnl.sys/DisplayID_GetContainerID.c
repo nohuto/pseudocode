@@ -6,90 +6,80 @@
  *     Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline
  */
 
-__int64 __fastcall DisplayID_GetContainerID(unsigned __int64 a1, struct _GUID *a2)
+__int64 __fastcall DisplayID_GetContainerID(const struct DisplayIDObj *a1, struct _GUID *a2)
 {
-  struct _GUID *v2; // rbx
-  unsigned __int64 v3; // rsi
   _BYTE *v5; // rdi
-  int v6; // ebp
+  int i; // ebp
   unsigned int v7; // r8d
-  int v8; // eax
-  signed int v9; // r9d
-  struct _GUID *v10; // rcx
-  signed __int64 v11; // rdx
+  _BYTE *v8; // rdx
+  int v9; // eax
+  signed int v10; // r9d
+  __int64 v11; // rcx
+  struct _GUID *v12; // rcx
+  __int64 v13; // rdx
 
-  v2 = a2;
-  v3 = a1;
   if ( !a1 || !a2 )
   {
     return 3221225485LL;
   }
-  if ( !*(_BYTE *)(a1 + 16) )
+  if ( !*((_BYTE *)a1 + 16) )
   {
     return 3223126019LL;
   }
   v5 = *(_BYTE **)a1;
-  v6 = 0;
-  if ( *(int *)(a1 + 20) > 0 )
+  for ( i = 0; i < *((_DWORD *)a1 + 5); ++i )
   {
-    do
+    if ( (*v5 & 0xF0) != 0x20 )
     {
-      if ( (*v5 & 0xF0) != 0x20 )
-      {
-        break;
-      }
-      v7 = (unsigned __int8)v5[1];
-      if ( v7 >= 3 )
-      {
-        a1 = (unsigned __int64)(v5 + 4);
-        a2 = (struct _GUID *)((unsigned __int64)(v5 + 4) & -(__int64)((_BYTE)v7 != 0));
-        do
-        {
-          LOBYTE(a1) = a2->Data1;
-          if ( !LOBYTE(a2->Data1) )
-          {
-            break;
-          }
-          v8 = BYTE2(a2->Data1);
-          v9 = v8 + 3;
-          if ( (int)v7 < v9 )
-          {
-            break;
-          }
-          if ( (_BYTE)a1 == 41 )
-          {
-            if ( (_BYTE)v8 != 16 )
-            {
-              return 3221225659LL;
-            }
-            v10 = v2;
-            if ( v2 < &v2[1] )
-            {
-              v11 = (char *)a2 - (char *)v2;
-              do
-              {
-                LOBYTE(v10->Data1) = *((_BYTE *)&v10->Data1 + v11 + 3);
-                v10 = (struct _GUID *)((char *)v10 + 1);
-              }
-              while ( v10 < &v2[1] );
-            }
-            v2->Data1 = _byteswap_ulong(v2->Data1);
-            v2->Data2 = __ROR2__(v2->Data2, 8);
-            v2->Data3 = __ROR2__(v2->Data3, 8);
-            return 0LL;
-          }
-          v7 -= v9;
-          a2 = (struct _GUID *)((char *)a2 + (unsigned int)v9);
-        }
-        while ( v7 >= 3 );
-      }
-      a1 = (unsigned int)Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline(a1, a2)
-         ? (unsigned __int8)v5[1] + 5LL
-         : (unsigned __int8)(v5[1] + 5);
-      v5 += a1;
-      ++v6;
+      break;
     }
-    while ( v6 < *(_DWORD *)(v3 + 20) );
+    v7 = (unsigned __int8)v5[1];
+    if ( v7 >= 3 )
+    {
+      v8 = (_BYTE *)((unsigned __int64)(v5 + 4) & -(__int64)((_BYTE)v7 != 0));
+      do
+      {
+        if ( !*v8 )
+        {
+          break;
+        }
+        v9 = (unsigned __int8)v8[2];
+        v10 = v9 + 3;
+        if ( (int)v7 < v10 )
+        {
+          break;
+        }
+        if ( *v8 == 41 )
+        {
+          if ( (_BYTE)v9 != 16 )
+          {
+            return 3221225659LL;
+          }
+          v12 = a2;
+          if ( a2 < &a2[1] )
+          {
+            v13 = v8 - (_BYTE *)a2;
+            do
+            {
+              LOBYTE(v12->Data1) = *((_BYTE *)&v12->Data1 + v13 + 3);
+              v12 = (struct _GUID *)((char *)v12 + 1);
+            }
+            while ( v12 < &a2[1] );
+          }
+          a2->Data1 = _byteswap_ulong(a2->Data1);
+          a2->Data2 = __ROR2__(a2->Data2, 8);
+          a2->Data3 = __ROR2__(a2->Data3, 8);
+          return 0LL;
+        }
+        v7 -= v10;
+        v8 += (unsigned int)v10;
+      }
+      while ( v7 >= 3 );
+    }
+    v11 = (unsigned int)Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline()
+        ? (unsigned __int8)v5[1] + 5LL
+        : (unsigned __int8)(v5[1] + 5);
+    v5 += v11;
   }
   return 3221225659LL;
 }

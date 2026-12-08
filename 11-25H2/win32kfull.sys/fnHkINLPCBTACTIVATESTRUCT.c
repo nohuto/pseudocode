@@ -28,7 +28,7 @@ __int64 __fastcall fnHkINLPCBTACTIVATESTRUCT(int a1, __int64 a2, __int128 *a3, _
   v9 = *a3;
   v10 = a4;
   v11 = Destination;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(41LL);
   v5 = KeUserModeCallback(41LL, (__int64)v7, 48LL, (__int64)&Source, (__int64)&v12);
   EtwTraceEndCallback(41LL);

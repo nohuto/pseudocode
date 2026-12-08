@@ -48,7 +48,7 @@ void __fastcall xxxDestroyWindow_Phase2(struct tagWND *a1, struct tagTHREADINFO 
   v3 = a3;
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x40) == 0 )
   {
-    DWP_SetHotKey(a1, 0LL);
+    DWP_SetHotKey(a1, 0);
   }
   v6 = 0;
   if ( !v3 )

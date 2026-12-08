@@ -19,8 +19,6 @@ __int64 __fastcall std::_Func_impl<std::_Callable_fun<void (*const)(Windows::Ser
 
   v3 = std::shared_ptr<ContentDeliveryManager::Background::CorrelationVectorWrapper>::shared_ptr<ContentDeliveryManager::Background::CorrelationVectorWrapper>(
          v7,
-         a3,
-         a3,
-         *(_QWORD *)(a1 + 8));
+         a3);
   return v5(*v4, v3);
 }

@@ -7,30 +7,26 @@
  *     ??$_Freenode@V?$allocator@U?$_List_node@U?$com_ptr@USnapFlyoutInstance@implementation@SnapComponent@Shell@Internal@Windows@winrt@@@winrt@@PEAX@std@@@std@@@?$_List_node@U?$com_ptr@USnapFlyoutInstance@implementation@SnapComponent@Shell@Internal@Windows@winrt@@@winrt@@PEAX@std@@SAXAEAV?$allocator@U?$_List_node@U?$com_ptr@USnapFlyoutInstance@implementation@SnapComponent@Shell@Internal@Windows@winrt@@@winrt@@PEAX@std@@@1@PEAU01@@Z
  */
 
-void __fastcall SnapFlyoutHost::ShutdownSnapFlyoutsAsync_::_13_::_parameters_::__parameters_(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+void __fastcall SnapFlyoutHost::ShutdownSnapFlyoutsAsync_::_13_::_parameters_::__parameters_(__int64 a1)
 {
-  __int64 v3; // rdx
-  _QWORD **v5; // rdx
-  _QWORD *v6; // rbx
+  __int64 v1; // rdx
+  _QWORD **v3; // rdx
+  _QWORD *v4; // rbx
 
-  v3 = *(_QWORD *)(a1 + 8);
-  **(_QWORD **)(v3 + 8) = 0LL;
-  v5 = *(_QWORD ***)v3;
-  if ( v5 )
+  v1 = *(_QWORD *)(a1 + 8);
+  **(_QWORD **)(v1 + 8) = 0LL;
+  v3 = *(_QWORD ***)v1;
+  if ( v3 )
   {
     do
     {
-      v6 = *v5;
+      v4 = *v3;
       std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>::_Freenode<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>(
         a1,
-        v5,
-        a3);
-      v5 = (_QWORD **)v6;
+        v3);
+      v3 = (_QWORD **)v4;
     }
-    while ( v6 );
+    while ( v4 );
   }
   std::_Deallocate<16>(*(void **)(a1 + 8), (struct std::nothrow_t *)0x18);
 }

@@ -14,76 +14,72 @@
 char __fastcall TraceLoggingWriteOidRequestCompletedActivity<2>(__int64 *a1)
 {
   __int64 v1; // rax
-  void *v2; // r8
-  __int64 v4; // rcx
-  unsigned __int16 *v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rcx
-  const struct _NDIS_OID_REQUEST *v8; // rcx
-  const struct _NDIS_OID_REQUEST *v9; // rcx
-  __int64 v10; // rcx
-  __int64 v11; // r9
-  int v13; // [rsp+70h] [rbp+7h] BYREF
-  int v14; // [rsp+74h] [rbp+Bh] BYREF
-  int v15; // [rsp+78h] [rbp+Fh] BYREF
+  __int64 v2; // rcx
+  unsigned __int16 *v3; // r8
+  __int64 v4; // r9
+  __int64 v5; // rcx
+  const struct _NDIS_OID_REQUEST *v6; // rcx
+  const struct _NDIS_OID_REQUEST *v7; // rcx
+  __int64 v8; // rcx
+  __int64 v9; // r9
+  int v11; // [rsp+70h] [rbp+7h] BYREF
+  int v12; // [rsp+74h] [rbp+Bh] BYREF
+  int v13; // [rsp+78h] [rbp+Fh] BYREF
   int RequestFlags; // [rsp+7Ch] [rbp+13h] BYREF
   int RequestVPortID; // [rsp+80h] [rbp+17h] BYREF
   int RequestSwitchID; // [rsp+84h] [rbp+1Bh] BYREF
-  int v19; // [rsp+88h] [rbp+1Fh] BYREF
-  int v20; // [rsp+8Ch] [rbp+23h] BYREF
-  unsigned __int16 *v21; // [rsp+90h] [rbp+27h] BYREF
-  __int128 *v22; // [rsp+98h] [rbp+2Fh] BYREF
-  __int128 v23; // [rsp+A0h] [rbp+37h] BYREF
+  int v17; // [rsp+88h] [rbp+1Fh] BYREF
+  int v18; // [rsp+8Ch] [rbp+23h] BYREF
+  unsigned __int16 *v19; // [rsp+90h] [rbp+27h] BYREF
+  __int128 *v20; // [rsp+98h] [rbp+2Fh] BYREF
+  __int128 v21; // [rsp+A0h] [rbp+37h] BYREF
 
   v1 = *a1;
-  v2 = &unk_1400F9F50;
-  v23 = 0LL;
+  v21 = 0LL;
   if ( v1 )
   {
-    v23 = *(_OWORD *)(v1 + 4008);
-    v2 = *(void **)(v1 + 3856);
+    v21 = *(_OWORD *)(v1 + 4008);
   }
   else
   {
-    v4 = a1[2];
-    if ( v4 )
+    v2 = a1[2];
+    if ( v2 )
     {
-      v1 = *(_QWORD *)(v4 + 32);
-      v23 = *(_OWORD *)(v1 + 4008);
-      v2 = *(void **)(v4 + 48);
+      v1 = *(_QWORD *)(v2 + 32);
+      v21 = *(_OWORD *)(v1 + 4008);
     }
   }
   if ( (unsigned int)dword_1401226C0 > 4 )
   {
-    LOBYTE(v1) = tlgKeywordOn((__int64)&dword_1401226C0, 1024LL, v2, a1);
+    LOBYTE(v1) = tlgKeywordOn((__int64)&dword_1401226C0, 1024LL);
     if ( (_BYTE)v1 )
     {
-      v7 = *(_QWORD *)(v6 + 32);
-      v13 = *(_DWORD *)(v6 + 44);
-      v14 = *(_DWORD *)(v6 + 40);
-      v15 = *(_DWORD *)(v7 + 88);
-      v21 = v5;
-      RequestFlags = GetRequestFlags((const struct _NDIS_OID_REQUEST *)v7);
-      RequestVPortID = GetRequestVPortID(v8);
-      RequestSwitchID = GetRequestSwitchID(v9);
-      v19 = *(_DWORD *)(v10 + 32);
-      v20 = *(_DWORD *)(v10 + 4);
-      v22 = &v23;
+      v5 = *(_QWORD *)(v4 + 32);
+      v11 = *(_DWORD *)(v4 + 44);
+      v12 = *(_DWORD *)(v4 + 40);
+      v13 = *(_DWORD *)(v5 + 88);
+      v19 = v3;
+      RequestFlags = GetRequestFlags((const struct _NDIS_OID_REQUEST *)v5);
+      RequestVPortID = GetRequestVPortID(v6);
+      RequestSwitchID = GetRequestSwitchID(v7);
+      v17 = *(_DWORD *)(v8 + 32);
+      v18 = *(_DWORD *)(v8 + 4);
+      v20 = &v21;
       LOBYTE(v1) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapBuffer<_UNICODE_STRING>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-                     v10,
+                     v8,
                      byte_14010A1CE,
-                     (const GUID *)(v10 + 168),
-                     v11,
-                     (__int64 *)&v22,
-                     (__int64)&v20,
-                     (__int64)&v19,
+                     (const GUID *)(v8 + 168),
+                     v9,
+                     (__int64 *)&v20,
+                     (__int64)&v18,
+                     (__int64)&v17,
                      (__int64)&RequestSwitchID,
                      (__int64)&RequestVPortID,
                      (__int64)&RequestFlags,
-                     (__int64)&v15,
-                     &v21,
-                     (__int64)&v14,
-                     (__int64)&v13);
+                     (__int64)&v13,
+                     &v19,
+                     (__int64)&v12,
+                     (__int64)&v11);
     }
   }
   return v1;

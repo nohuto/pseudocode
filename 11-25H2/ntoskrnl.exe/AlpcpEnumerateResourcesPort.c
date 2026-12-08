@@ -19,7 +19,7 @@ __int64 __fastcall AlpcpEnumerateResourcesPort(__int64 a1, __int64 a2, __int64 a
 
   v4 = (signed __int64 *)(a1 + 328);
   v7 = 0;
-  v8 = KeAbPreAcquire(a1 + 328, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 328, 0LL);
   if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v4, 0, v8, (__int64)v4);

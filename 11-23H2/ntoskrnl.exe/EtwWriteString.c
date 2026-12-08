@@ -15,7 +15,7 @@ NTSTATUS __stdcall EtwWriteString(
         LPCGUID ActivityId,
         PCWSTR String)
 {
-  __int64 v8; // r9
+  int v8; // r9d
   REGHANDLE v9; // rbx
   __int64 v11; // rax
   void *v12; // r14
@@ -39,7 +39,7 @@ NTSTATUS __stdcall EtwWriteString(
   __int128 v30; // [rsp+C8h] [rbp+17h]
 
   v24 = 0LL;
-  v8 = 0LL;
+  v8 = 0;
   v29 = 0LL;
   v30 = 0LL;
   v9 = RegHandle & -(__int64)(RegHandle != 0);
@@ -63,47 +63,47 @@ NTSTATUS __stdcall EtwWriteString(
   v26 = 2 * v13 + 2;
   v27 = 0;
   if ( v14
-    && EtwpLevelKeywordEnabled(*(_QWORD *)((RegHandle & -(__int64)(RegHandle != 0)) + 0x20) + 96LL, Level, Keyword, 0LL) )
+    && EtwpLevelKeywordEnabled(*(_QWORD *)((RegHandle & -(__int64)(RegHandle != 0)) + 0x20) + 96LL, Level, Keyword) )
   {
-    v8 = (unsigned int)EtwpEventWriteFull(
-                         v16,
-                         v15,
-                         0,
-                         v8,
-                         (__int16 *)v28,
-                         4,
-                         0,
-                         (GUID *)ActivityId,
-                         0LL,
-                         1u,
-                         (char *)&v25,
-                         0LL,
-                         (__int64)&v29,
-                         0LL,
-                         *(_WORD *)(v9 + 98),
-                         v12,
-                         &v24);
+    v8 = EtwpEventWriteFull(
+           v16,
+           v15,
+           0,
+           v8,
+           (__int16 *)v28,
+           4,
+           0,
+           (GUID *)ActivityId,
+           0LL,
+           1u,
+           (char *)&v25,
+           0LL,
+           (__int64)&v29,
+           0LL,
+           *(_WORD *)(v9 + 98),
+           v12,
+           &v24);
   }
-  if ( *(_BYTE *)(v9 + 101) && EtwpLevelKeywordEnabled(*(_QWORD *)(v9 + 40) + 96LL, Level, Keyword, v8) )
+  if ( *(_BYTE *)(v9 + 101) && EtwpLevelKeywordEnabled(*(_QWORD *)(v9 + 40) + 96LL, Level, Keyword) )
   {
-    v8 = (unsigned int)EtwpEventWriteFull(
-                         *(_QWORD **)(v9 + 32),
-                         v17,
-                         0,
-                         0,
-                         (__int16 *)v28,
-                         4,
-                         0,
-                         (GUID *)ActivityId,
-                         0LL,
-                         1u,
-                         (char *)&v25,
-                         0LL,
-                         (__int64)&v29,
-                         v18,
-                         *(_WORD *)(v9 + 98),
-                         v12,
-                         &v24);
+    v8 = EtwpEventWriteFull(
+           *(_QWORD **)(v9 + 32),
+           v17,
+           0,
+           0,
+           (__int16 *)v28,
+           4,
+           0,
+           (GUID *)ActivityId,
+           0LL,
+           1u,
+           (char *)&v25,
+           0LL,
+           (__int64)&v29,
+           v18,
+           *(_WORD *)(v9 + 98),
+           v12,
+           &v24);
   }
   v19 = *(_QWORD *)(v9 + 32);
   if ( *(_QWORD *)(v19 + 400) )
@@ -111,49 +111,49 @@ NTSTATUS __stdcall EtwWriteString(
     v20 = *(_BYTE *)(v9 + 102);
     v29 = 0LL;
     v30 = 0LL;
-    if ( v20 && EtwpLevelKeywordEnabled(*(_QWORD *)(v19 + 400) + 96LL, Level, Keyword, v8) )
+    if ( v20 && EtwpLevelKeywordEnabled(*(_QWORD *)(v19 + 400) + 96LL, Level, Keyword) )
     {
-      v8 = (unsigned int)EtwpEventWriteFull(
-                           v22,
-                           v21,
-                           0,
-                           0,
-                           (__int16 *)v28,
-                           4,
-                           0,
-                           (GUID *)ActivityId,
-                           0LL,
-                           1u,
-                           (char *)&v25,
-                           0LL,
-                           (__int64)&v29,
-                           0LL,
-                           *(_WORD *)(v9 + 98),
-                           v12,
-                           &v24);
+      v8 = EtwpEventWriteFull(
+             v22,
+             v21,
+             0,
+             0,
+             (__int16 *)v28,
+             4,
+             0,
+             (GUID *)ActivityId,
+             0LL,
+             1u,
+             (char *)&v25,
+             0LL,
+             (__int64)&v29,
+             0LL,
+             *(_WORD *)(v9 + 98),
+             v12,
+             &v24);
     }
     if ( *(_BYTE *)(v9 + 103) )
     {
-      if ( EtwpLevelKeywordEnabled(*(_QWORD *)(*(_QWORD *)(v9 + 40) + 400LL) + 96LL, Level, Keyword, v8) )
+      if ( EtwpLevelKeywordEnabled(*(_QWORD *)(*(_QWORD *)(v9 + 40) + 400LL) + 96LL, Level, Keyword) )
       {
-        LODWORD(v8) = EtwpEventWriteFull(
-                        *(_QWORD **)(*(_QWORD *)(v9 + 32) + 400LL),
-                        *(_BYTE *)(v9 + 101),
-                        0,
-                        0,
-                        (__int16 *)v28,
-                        4,
-                        0,
-                        (GUID *)ActivityId,
-                        0LL,
-                        1u,
-                        (char *)&v25,
-                        0LL,
-                        (__int64)&v29,
-                        v23,
-                        *(_WORD *)(v9 + 98),
-                        v12,
-                        &v24);
+        return EtwpEventWriteFull(
+                 *(_QWORD **)(*(_QWORD *)(v9 + 32) + 400LL),
+                 *(_BYTE *)(v9 + 101),
+                 0,
+                 0,
+                 (__int16 *)v28,
+                 4,
+                 0,
+                 (GUID *)ActivityId,
+                 0LL,
+                 1u,
+                 (char *)&v25,
+                 0LL,
+                 (__int64)&v29,
+                 v23,
+                 *(_WORD *)(v9 + 98),
+                 v12,
+                 &v24);
       }
     }
   }

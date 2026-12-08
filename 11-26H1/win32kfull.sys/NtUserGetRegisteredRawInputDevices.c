@@ -14,16 +14,14 @@ ULONG NtUserGetRegisteredRawInputDevices(
         ULONG RawInputDeviceSize)
 {
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rdx
-  __int64 v10; // rcx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   ULONG RegisteredRawInputDevices; // ebx
-  _BYTE v13[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v14; // [rsp+28h] [rbp-10h]
+  _BYTE v11[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v12; // [rsp+28h] [rbp-10h]
 
   EnterSharedCrit(0LL, 1LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v13, v6, v7, v8);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v11, v6);
   if ( RawInputDeviceSize == 16 )
   {
     RegisteredRawInputDevices = GetRegisteredRawInputDevices(RawInputDevices, RawInputDeviceCount);
@@ -33,11 +31,11 @@ ULONG NtUserGetRegisteredRawInputDevices(
     RegisteredRawInputDevices = -1;
     UserSetLastError(87);
   }
-  if ( v13[0] )
+  if ( v11[0] )
   {
-    v10 = v14;
-    --*(_DWORD *)(v14 + 28);
+    v8 = v12;
+    --*(_DWORD *)(v12 + 28);
   }
-  UserSessionSwitchLeaveCrit(v10, v9);
+  UserSessionSwitchLeaveCrit(v8, v7);
   return RegisteredRawInputDevices;
 }

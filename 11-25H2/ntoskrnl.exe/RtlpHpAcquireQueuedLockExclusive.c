@@ -73,7 +73,7 @@ signed __int64 __fastcall RtlpHpAcquireQueuedLockExclusive(int *a1, int a2, __in
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    result = (signed __int64)KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+    result = (signed __int64)KeAbPreAcquire((__int64)a1, 0LL);
     v10 = result;
     if ( _interlockedbittestandset64(a1, 0LL) )
     {

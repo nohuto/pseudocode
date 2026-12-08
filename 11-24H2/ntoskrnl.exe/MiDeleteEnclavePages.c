@@ -67,7 +67,7 @@ void __fastcall MiDeleteEnclavePages(__int64 a1, __int64 a2)
       MiReturnReservedEnclavePages(a2, -1LL);
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->SpecialApcDisable;
-      v8 = KeAbPreAcquire((__int64)&qword_140E37670, 0LL, 0LL);
+      v8 = KeAbPreAcquire((__int64)&qword_140E37670, 0LL);
       v9 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E37670, 0LL);
       v10 = v8;
       if ( v9 )

@@ -12,12 +12,7 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall NtUserGetWindowFeedbackSetting(
-        __int64 a1,
-        int a2,
-        unsigned int a3,
-        unsigned int *a4,
-        _DWORD *Address)
+__int64 __fastcall NtUserGetWindowFeedbackSetting(__int64 a1, int a2, int a3, unsigned int *a4, _DWORD *Address)
 {
   __int64 v9; // rdx
   __int64 v10; // rcx
@@ -53,7 +48,7 @@ __int64 __fastcall NtUserGetWindowFeedbackSetting(
       else
       {
         LODWORD(v16[0]) = 0;
-        WindowSetting = FeedbackGetWindowSetting(v11, a2, a3, v16);
+        WindowSetting = FeedbackGetWindowSetting(v11, (unsigned int)a2, a3, v16);
         if ( v14 )
         {
           ProbeForWrite(v14, 4uLL, 4u);

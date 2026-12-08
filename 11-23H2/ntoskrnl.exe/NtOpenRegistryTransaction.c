@@ -16,63 +16,60 @@ NTSTATUS NtOpenRegistryTransaction(
         ACCESS_MASK DesiredAccess,
         POBJECT_ATTRIBUTES ObjAttributes)
 {
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  __int64 v8; // r8
-  char v9; // si
-  NTSTATUS v10; // ebx
+  BOOLEAN v6; // si
+  NTSTATUS v7; // ebx
   char PreviousMode; // r14
-  __int64 v12; // rax
+  __int64 v9; // rax
   HANDLE Handle; // [rsp+48h] [rbp-30h] BYREF
-  __int128 v15; // [rsp+50h] [rbp-28h] BYREF
+  __int128 v12; // [rsp+50h] [rbp-28h] BYREF
 
-  v15 = 0LL;
+  v12 = 0LL;
   Handle = 0LL;
-  CmpInitializeThreadInfo((__int64)&v15);
-  v9 = CmpAcquireShutdownRundown(v7, v6, v8);
-  if ( v9 )
+  CmpInitializeThreadInfo((__int64)&v12);
+  v6 = CmpAcquireShutdownRundown();
+  if ( v6 )
   {
     PreviousMode = KeGetCurrentThread()->PreviousMode;
     if ( PreviousMode == 1 )
     {
-      v12 = 0x7FFFFFFF0000LL;
+      v9 = 0x7FFFFFFF0000LL;
       if ( (unsigned __int64)RegistryTransactionHandle < 0x7FFFFFFF0000LL )
       {
-        v12 = (__int64)RegistryTransactionHandle;
+        v9 = (__int64)RegistryTransactionHandle;
       }
-      *(_QWORD *)v12 = 0LL;
+      *(_QWORD *)v9 = 0LL;
     }
     else
     {
       *RegistryTransactionHandle = 0LL;
     }
-    v10 = ObOpenObjectByName(
-            (__int64)ObjAttributes,
-            (__int64)CmRegistryTransactionType,
-            PreviousMode,
-            0LL,
-            DesiredAccess,
-            0LL,
-            &Handle);
-    if ( v10 >= 0 )
+    v7 = ObOpenObjectByName(
+           (__int64)ObjAttributes,
+           (__int64)CmRegistryTransactionType,
+           PreviousMode,
+           0LL,
+           DesiredAccess,
+           0LL,
+           &Handle);
+    if ( v7 >= 0 )
     {
       *RegistryTransactionHandle = Handle;
       Handle = 0LL;
-      v10 = 0;
+      v7 = 0;
     }
   }
   else
   {
-    v10 = STATUS_TOO_LATE;
+    v7 = STATUS_TOO_LATE;
   }
   if ( Handle )
   {
     NtClose(Handle);
   }
-  if ( v9 )
+  if ( v6 )
   {
     CmpReleaseShutdownRundown();
   }
-  CmCleanupThreadInfo((__int64 *)&v15);
-  return v10;
+  CmCleanupThreadInfo((__int64 *)&v12);
+  return v7;
 }

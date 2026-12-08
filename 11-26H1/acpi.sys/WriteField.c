@@ -43,9 +43,8 @@ __int64 __fastcall WriteField(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   __int64 v29; // rdx
   _QWORD *v30; // rcx
   unsigned int v31; // eax
-  __int64 v32; // rdx
-  __int64 v33; // [rsp+30h] [rbp-58h] BYREF
-  __int64 v34; // [rsp+38h] [rbp-50h]
+  __int64 v32; // [rsp+30h] [rbp-58h] BYREF
+  __int64 v33; // [rsp+38h] [rbp-50h]
 
   v4 = a4;
   v7 = a1;
@@ -70,7 +69,7 @@ __int64 __fastcall WriteField(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
     {
       v9 = (unsigned int)(*(_DWORD *)(a3 + 8) + 7) >> 3;
     }
-    v34 = a4 + 16;
+    v33 = a4 + 16;
   }
   else
   {
@@ -91,7 +90,7 @@ __int64 __fastcall WriteField(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
       }
       v9 = *(_DWORD *)(a4 + 24);
     }
-    v34 = *(_QWORD *)(a4 + 32);
+    v33 = *(_QWORD *)(a4 + 32);
   }
   if ( SupportsOnlyRawAccess(a2) )
   {
@@ -103,7 +102,7 @@ __int64 __fastcall WriteField(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   v11 = 0LL;
   v12 = (HANDLE)(v7 + 480);
   v13 = v7 + 480;
-  v33 = v7 + 480;
+  v32 = v7 + 480;
   byte_14008BB30 = KeAcquireSpinLockRaiseToDpc(&gmutHeap);
   v14 = v7 + 480;
   while ( 2 )
@@ -149,7 +148,7 @@ LABEL_12:
         v11 = v14;
         v14 = *(_QWORD *)(v13 + 24);
         v13 = v14;
-        v33 = v14;
+        v32 = v14;
         continue;
       }
       v10 = *(_QWORD *)(v13 + 32);
@@ -168,27 +167,22 @@ LABEL_12:
   {
     if ( (unsigned int)gdwGlobalHeapBlkSize < 0x88 )
     {
-      v32 = 0x50 % (unsigned int)gdwGlobalHeapBlkSize;
       LODWORD(gdwGlobalHeapBlkSize) = gdwGlobalHeapBlkSize * (0x50 / (unsigned int)gdwGlobalHeapBlkSize + 1);
       if ( (unsigned int)gdwGlobalHeapBlkSize > 0x800000 )
       {
         LODWORD(gdwGlobalHeapBlkSize) = 80;
       }
-      v26 = NewGlobalHeap(&v33, v32, 80LL);
     }
-    else
-    {
-      v26 = NewGlobalHeap(&v33, v14, 80LL);
-    }
+    v26 = NewGlobalHeap(&v32);
   }
   else
   {
-    v26 = NewLocalHeap(&v33);
+    v26 = NewLocalHeap(&v32);
   }
   if ( !v26 )
   {
-    v13 = v33;
-    *(_QWORD *)(v33 + 16) = v12;
+    v13 = v32;
+    *(_QWORD *)(v32 + 16) = v12;
     *(_QWORD *)(v11 + 24) = v13;
     v10 = *(_QWORD *)(v13 + 32);
     *(_QWORD *)(v13 + 32) = v10 + 80;
@@ -245,7 +239,7 @@ LABEL_46:
   {
     v21 = 48LL;
   }
-  *(_QWORD *)v21 = v34;
+  *(_QWORD *)v21 = v33;
   v22 = v10 + 72;
   if ( !v10 )
   {

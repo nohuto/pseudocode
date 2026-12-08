@@ -29,7 +29,7 @@ __int64 __fastcall ObCreateObject(
         char a1,
         _DWORD *a2,
         volatile void *a3,
-        unsigned __int8 a4,
+        char a4,
         int a5,
         int a6,
         int a7,
@@ -37,7 +37,7 @@ __int64 __fastcall ObCreateObject(
         _QWORD *a9)
 {
   struct _KPRCB *CurrentPrcb; // rbx
-  unsigned __int8 v11; // r12
+  char v11; // r12
   _GENERAL_LOOKASIDE *P; // r14
   _DWORD *v14; // r13
   __int64 v15; // rdi

@@ -51,7 +51,7 @@ __int64 __fastcall MiCreateFixupRecord(
       v8 = *(_QWORD *)(a3 + a2);
     }
   }
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a6);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(256LL, 32LL, 1917218125LL, CurrentProcessorColor | 0x80000000);
   if ( !PoolMm )
   {

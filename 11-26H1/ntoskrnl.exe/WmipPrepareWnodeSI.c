@@ -42,20 +42,17 @@ __int64 __fastcall WmipPrepareWnodeSI(__int64 a1, __int64 a2, unsigned int *a3, 
   unsigned int v28; // r12d
   wchar_t *v29; // r13
   unsigned int v30; // ebp
-  __int64 v31; // rdx
-  __int64 v32; // r8
-  __int64 v33; // r9
   unsigned int i; // ebp
   unsigned int k; // edi
   _QWORD *Pool2; // rax
-  _QWORD *v37; // rbp
-  __int64 v38; // r12
+  _QWORD *v34; // rbp
+  __int64 v35; // r12
   unsigned int j; // ebx
-  char v40; // [rsp+30h] [rbp-B8h]
-  unsigned int v41; // [rsp+40h] [rbp-A8h]
-  _QWORD *v42; // [rsp+48h] [rbp-A0h]
-  __int64 v43; // [rsp+50h] [rbp-98h]
-  wchar_t *v44; // [rsp+58h] [rbp-90h]
+  char v37; // [rsp+30h] [rbp-B8h]
+  unsigned int v38; // [rsp+40h] [rbp-A8h]
+  _QWORD *v39; // [rsp+48h] [rbp-A0h]
+  __int64 v40; // [rsp+50h] [rbp-98h]
+  wchar_t *v41; // [rsp+58h] [rbp-90h]
   _QWORD *P; // [rsp+68h] [rbp-80h]
   wchar_t pszDest[8]; // [rsp+80h] [rbp-68h] BYREF
 
@@ -73,24 +70,24 @@ __int64 __fastcall WmipPrepareWnodeSI(__int64 a1, __int64 a2, unsigned int *a3, 
     else
     {
       *a6 = 0;
-      v44 = WmipCountedToSz((unsigned __int16 *)(a2 + *(unsigned int *)(a2 + 48)));
-      v12 = v44;
-      if ( v44 )
+      v41 = WmipCountedToSz((unsigned __int16 *)(a2 + *(unsigned int *)(a2 + 48)));
+      v12 = v41;
+      if ( v41 )
       {
         v13 = *a3;
         v14 = *a4;
         v15 = 0;
-        v42 = *a4;
-        v41 = v13;
+        v39 = *a4;
+        v38 = v13;
         v16 = *a4;
         KeWaitForSingleObject(&WmipSMMutex, Executive, 0, 0, 0LL);
         if ( *(_DWORD *)(v10 + 36) )
         {
           v17 = 0;
-          v43 = v10 + 56;
-          v40 = 0;
+          v40 = v10 + 56;
+          v37 = 0;
           v18 = *(_QWORD *)(v10 + 56);
-          if ( v18 != v43 )
+          if ( v18 != v40 )
           {
             while ( 1 )
             {
@@ -126,7 +123,7 @@ __int64 __fastcall WmipPrepareWnodeSI(__int64 a1, __int64 a2, unsigned int *a3, 
                   {
                     v29 = &v12[v21];
                     v30 = wtoi(v29);
-                    if ( WmipIsNumber(v29, v31, v32, v33) )
+                    if ( WmipIsNumber(v29) )
                     {
                       if ( v30 >= v28 && v30 < 0xF423F && v30 < v28 + *(_DWORD *)(v18 + 72) )
                       {
@@ -140,7 +137,7 @@ LABEL_33:
                           *(_DWORD *)(a2 + 4) = *(_DWORD *)(v18 + 80);
                           v17 = 1;
                           *(_DWORD *)(a2 + 52) = i;
-                          v40 = 1;
+                          v37 = 1;
                           *a5 = 0;
                           goto LABEL_17;
                         }
@@ -152,10 +149,10 @@ LABEL_33:
               }
               if ( (v19 & 2) != 0 )
               {
-                v38 = *(_QWORD *)(v18 + 88);
+                v35 = *(_QWORD *)(v18 + 88);
                 for ( i = 0; i < *(_DWORD *)(v18 + 72); ++i )
                 {
-                  if ( !wcsicmp(*(const wchar_t **)(v38 + 8LL * i), v12) )
+                  if ( !wcsicmp(*(const wchar_t **)(v35 + 8LL * i), v12) )
                   {
                     *(_DWORD *)(a2 + 44) |= 0x80u;
                     goto LABEL_33;
@@ -164,10 +161,10 @@ LABEL_33:
                 goto LABEL_15;
               }
               WmipReferenceEntry(v18);
-              v25 = v41;
+              v25 = v38;
               v11 = 0;
               v26 = v16;
-              if ( v15 == v41 )
+              if ( v15 == v38 )
               {
                 break;
               }
@@ -177,32 +174,32 @@ LABEL_24:
 LABEL_15:
               v6 = a5;
 LABEL_16:
-              v17 = v40;
+              v17 = v37;
 LABEL_17:
               v18 = *(_QWORD *)v18;
-              v12 = v44;
-              v14 = v42;
-              if ( v18 == v43 )
+              v12 = v41;
+              v14 = v39;
+              if ( v18 == v40 )
               {
                 goto LABEL_18;
               }
             }
             P = v16;
-            if ( 2 * (unsigned __int64)v41 <= 0xFFFFFFFF )
+            if ( 2 * (unsigned __int64)v38 <= 0xFFFFFFFF )
             {
-              Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 16LL * v41, 'pimW');
-              v37 = Pool2;
+              Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 16LL * v38, 'pimW');
+              v34 = Pool2;
               if ( Pool2 )
               {
-                memmove(Pool2, v16, 8LL * v41);
-                v26 = v37;
-                v41 *= 2;
-                v16 = v37;
-                v14 = v42;
+                memmove(Pool2, v16, 8LL * v38);
+                v26 = v34;
+                v38 *= 2;
+                v16 = v34;
+                v14 = v39;
                 goto LABEL_43;
               }
-              v14 = v42;
-              v25 = v41;
+              v14 = v39;
+              v25 = v38;
             }
             for ( j = 0; j < v25; ++j )
             {
@@ -221,7 +218,7 @@ LABEL_43:
             {
               v6 = a5;
               v17 = 1;
-              v40 = 1;
+              v37 = 1;
               goto LABEL_17;
             }
             goto LABEL_24;

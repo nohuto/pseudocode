@@ -15,7 +15,7 @@ unsigned __int64 __fastcall MiInitializeLargePageNodeLists(__int64 a1)
   _DWORD *v5; // rdi
   int *v6; // rdx
   __int64 v7; // r10
-  __int64 v8; // r8
+  _QWORD *v8; // r8
   __int64 v9; // rbp
   _QWORD *v10; // rax
   __int64 v11; // rsi
@@ -39,11 +39,11 @@ unsigned __int64 __fastcall MiInitializeLargePageNodeLists(__int64 a1)
     {
       v6 = dword_140C65C40;
       v7 = 3LL;
-      v8 = (__int64)(v5 - 5640);
+      v8 = v5 - 5640;
       do
       {
         v9 = 2LL;
-        v10 = (_QWORD *)v8;
+        v10 = v8;
         v11 = 24LL * (unsigned int)*v6;
         do
         {
@@ -72,11 +72,11 @@ unsigned __int64 __fastcall MiInitializeLargePageNodeLists(__int64 a1)
         }
         while ( v9 );
         ++v6;
-        v8 += 1072LL;
+        v8 += 134;
         --v7;
       }
       while ( v7 );
-      MiInitializeColorTable(v5, v2, v8, 0LL);
+      MiInitializeColorTable(v5, v2);
       result = (unsigned __int16)KeNumberNodes;
       v5 += 6352;
       ++v2;

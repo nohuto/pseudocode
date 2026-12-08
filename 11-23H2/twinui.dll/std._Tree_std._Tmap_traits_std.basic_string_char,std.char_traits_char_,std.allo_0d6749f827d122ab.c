@@ -334,18 +334,17 @@ LABEL_151:
               std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>::_Insert_at<std::pair<std::string const,std::string> &,std::_Tree_node<std::pair<std::string const,std::string>,void *> *>(
                 a1,
                 a2,
-                0LL,
+                0,
                 (_QWORD *)a3,
                 v63,
                 a5);
             }
             else
             {
-              LOBYTE(v16) = 1;
               std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>::_Insert_at<std::pair<std::string const,std::string> &,std::_Tree_node<std::pair<std::string const,std::string>,void *> *>(
                 a1,
                 a2,
-                v16,
+                1,
                 v56,
                 v63,
                 a5);
@@ -465,18 +464,17 @@ LABEL_110:
               std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>::_Insert_at<std::pair<std::string const,std::string> &,std::_Tree_node<std::pair<std::string const,std::string>,void *> *>(
                 a1,
                 a2,
-                0LL,
+                0,
                 (_QWORD *)v46,
                 v63,
                 a5);
             }
             else
             {
-              LOBYTE(v52) = 1;
               std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>::_Insert_at<std::pair<std::string const,std::string> &,std::_Tree_node<std::pair<std::string const,std::string>,void *> *>(
                 a1,
                 a2,
-                v52,
+                1,
                 (_QWORD *)a3,
                 v63,
                 a5);
@@ -534,11 +532,10 @@ LABEL_110:
     {
       goto LABEL_13;
     }
-    LOBYTE(v16) = 1;
     std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>::_Insert_at<std::pair<std::string const,std::string> &,std::_Tree_node<std::pair<std::string const,std::string>,void *> *>(
       a1,
       a2,
-      v16,
+      1,
       (_QWORD *)a3,
       v63,
       a5);

@@ -31,7 +31,7 @@
 
 __int64 __fastcall CmCreateKey(
         HANDLE *a1,
-        __int64 a2,
+        int a2,
         ULONG_PTR a3,
         __int64 a4,
         unsigned int *a5,
@@ -43,7 +43,7 @@ __int64 __fastcall CmCreateKey(
   struct _PRIVILEGE_SET *v9; // rbx
   struct _PRIVILEGE_SET *v10; // r12
   __int64 v11; // r14
-  char v12; // r13
+  BOOLEAN v12; // r13
   int PreviousMode; // eax
   int v14; // ebx
   __int64 *v15; // r15
@@ -68,7 +68,6 @@ __int64 __fastcall CmCreateKey(
   char v35; // [rsp+42h] [rbp-1A6h]
   char v36; // [rsp+44h] [rbp-1A4h]
   PPRIVILEGE_SET Privileges; // [rsp+48h] [rbp-1A0h]
-  int v38; // [rsp+54h] [rbp-194h]
   volatile void *Source[2]; // [rsp+58h] [rbp-190h] BYREF
   PVOID Object; // [rsp+68h] [rbp-180h] BYREF
   HANDLE Handle; // [rsp+70h] [rbp-178h] BYREF
@@ -101,7 +100,6 @@ __int64 __fastcall CmCreateKey(
 
   v8 = a3;
   v45 = (volatile void *)a3;
-  v38 = a2;
   v42 = a1;
   v49 = a1;
   v44 = a2;
@@ -126,7 +124,7 @@ __int64 __fastcall CmCreateKey(
     v36 = 1;
   }
   v11 = 0LL;
-  v12 = CmpAcquireShutdownRundown(a1, a2, a3);
+  v12 = CmpAcquireShutdownRundown();
   if ( v12 )
   {
     PreviousMode = KeGetCurrentThread()->PreviousMode;
@@ -311,7 +309,7 @@ LABEL_18:
       Object = ParseContext;
       if ( ParseContext )
       {
-        *((_DWORD *)ParseContext + 7) = v38 & 0x300;
+        *((_DWORD *)ParseContext + 7) = a2 & 0x300;
         *((_DWORD *)ParseContext + 6) = a6;
         *(_DWORD *)ParseContext = 1;
         *((_QWORD *)ParseContext + 1) = *((_QWORD *)&v43 + 1);
@@ -319,7 +317,7 @@ LABEL_18:
         *((_QWORD *)ParseContext + 9) = a8;
         v30 = CmKeyObjectType;
         CurrentSilo = PsGetCurrentSilo();
-        v18 = ObOpenObjectByNameEx(v28, (__int64)v30, v35, 0LL, v38 & 0xFFFFFCFF, v11, CurrentSilo, &Handle);
+        v18 = ObOpenObjectByNameEx(v28, (__int64)v30, v35, 0LL, a2 & 0xFFFFFCFF, v11, CurrentSilo, &Handle);
         if ( v18 >= 0 )
         {
           if ( (_BYTE)v14 )

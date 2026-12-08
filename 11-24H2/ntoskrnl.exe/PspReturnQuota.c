@@ -83,7 +83,7 @@ signed __int64 __fastcall PspReturnQuota(__int64 *a1, ULONG_PTR a2, int a3, ULON
               CurrentThread = KeGetCurrentThread();
               v28 = 0;
               --CurrentThread->SpecialApcDisable;
-              v22 = (char *)KeAbPreAcquire((__int64)v20, 0LL, 0LL);
+              v22 = (char *)KeAbPreAcquire((__int64)v20, 0LL);
               v26 = v22;
               if ( _interlockedbittestandset64((volatile signed __int32 *)v25, 0LL) )
               {

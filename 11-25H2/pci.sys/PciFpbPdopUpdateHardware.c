@@ -22,10 +22,7 @@ __int64 __fastcall PciFpbPdopUpdateHardware(__int64 a1, __int64 a2)
   {
     if ( *(_DWORD *)(a2 + 4) == 1 )
     {
-      v5 = PciFpbPdopProgramBusNumber(
-             (__int64 *)(a1 + 1912),
-             *(_QWORD *)(a2 + 8),
-             (unsigned int)(*(_DWORD *)(a2 + 4) - 1));
+      v5 = PciFpbPdopProgramBusNumber((__int64 *)(a1 + 1912), *(int **)(a2 + 8));
     }
     else
     {

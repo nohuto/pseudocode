@@ -19,7 +19,7 @@ void __fastcall NotificationDispatcher::DispatchNotifications(NotificationDispat
   __int64 *v5; // r15
   __int64 *i; // rsi
   __int64 v7; // rcx
-  __int64 (__fastcall *v8)(__int64, __int64); // rax
+  __int64 (__fastcall *v8)(__int64); // rax
   __int64 *v9; // rbx
 
   if ( !*((_BYTE *)this + 88) )
@@ -41,18 +41,18 @@ void __fastcall NotificationDispatcher::DispatchNotifications(NotificationDispat
     for ( i = v3; i != v5; ++i )
     {
       v7 = *i;
-      v8 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)*i + 24LL);
+      v8 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)*i + 24LL);
       if ( v8 == CAsyncCallbackWithLambda__lambda_829df63d4f4da6954880c71339f9350f___::Invoke )
       {
-        CAsyncCallbackWithLambda__lambda_829df63d4f4da6954880c71339f9350f___::Invoke(v7, 0LL);
+        CAsyncCallbackWithLambda__lambda_829df63d4f4da6954880c71339f9350f___::Invoke(v7);
       }
       else if ( v8 == CAsyncCallbackWithLambda__lambda_a6d13e69f30641531d997813b368784e___::Invoke )
       {
-        CAsyncCallbackWithLambda__lambda_a6d13e69f30641531d997813b368784e___::Invoke(v7, 0LL);
+        CAsyncCallbackWithLambda__lambda_a6d13e69f30641531d997813b368784e___::Invoke(v7);
       }
       else
       {
-        v8(v7, 0LL);
+        ((void (__fastcall *)(__int64, _QWORD))v8)(v7, 0LL);
       }
     }
     *((_BYTE *)this + 88) = 0;

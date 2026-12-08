@@ -9,7 +9,7 @@
 
 __int64 __fastcall MiCreatePteCopyList(unsigned int a1, __int64 a2)
 {
-  unsigned __int64 v4; // rax
+  __int64 v4; // rax
   __int64 result; // rax
 
   *(_WORD *)(a2 + 8) = 17;

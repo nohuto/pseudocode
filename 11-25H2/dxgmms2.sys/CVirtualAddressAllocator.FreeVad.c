@@ -80,7 +80,7 @@ LABEL_6:
       else
       {
         v8 = v5[2];
-        ReleaseVaRangeCb((__int64)v5, 0LL);
+        ReleaseVaRangeCb((__int64)v5);
         v9 = v8 & 0xFFFFFFFFFFFFFFFCuLL;
         if ( !v9 )
         {

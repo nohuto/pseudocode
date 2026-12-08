@@ -122,7 +122,7 @@ LABEL_16:
     v15 = *((_DWORD *)a1 + 140);
     if ( v15 == 2 )
     {
-      RmpSystemChangePsmApplicationState(v2, 2, 0LL);
+      RmpSystemChangePsmApplicationState(v2, 2);
     }
     else if ( v15 == 4 )
     {

@@ -8,13 +8,7 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall APOTrackAndLogException(
-        _DWORD *a1,
-        void *a2,
-        __int64 a3,
-        __int64 a4,
-        const unsigned __int16 *a5,
-        int a6)
+void __fastcall APOTrackAndLogException(_DWORD *a1, void *a2, int a3, __int64 a4, const unsigned __int16 *a5, int a6)
 {
   unsigned __int64 v7; // rdi
   __int64 v9; // r8
@@ -26,8 +20,8 @@ void __fastcall APOTrackAndLogException(
   __int64 v15; // [rsp+68h] [rbp-40h] BYREF
   const char *v16; // [rsp+70h] [rbp-38h] BYREF
 
-  v7 = (int)a3;
-  if ( *a1 > 2u && tlgKeywordOn((__int64)a1, 0x400000000100LL, a3, a1) )
+  v7 = a3;
+  if ( *a1 > 2u && tlgKeywordOn((__int64)a1, 0x400000000100LL) )
   {
     v13 = a5;
     v12 = a6;

@@ -14,24 +14,23 @@ winrt::hstring *__fastcall SystemSettings::Keyboard::TouchKeyboardTapInvokeSetti
         __int64 a1,
         winrt::hstring *a2)
 {
-  __int64 v4; // rdx
-  int v5; // ebx
-  int v6; // ecx
-  const unsigned __int16 *v7; // rax
-  RTL_SRWLOCK *v9; // [rsp+40h] [rbp+18h] BYREF
+  int v4; // ebx
+  int v5; // ecx
+  const unsigned __int16 *v6; // rax
+  RTL_SRWLOCK *v8; // [rsp+40h] [rbp+18h] BYREF
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_FixCsmFallbackTranslation>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_FixCsmFallbackTranslation>::GetImpl'::`2'::impl) )
   {
-    Microsoft::WRL::Wrappers::SRWLock::LockShared(&v9, (RTL_SRWLOCK *)(a1 + 72));
-    v5 = *(_DWORD *)(a1 + 80);
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v9);
-    v6 = v5;
+    Microsoft::WRL::Wrappers::SRWLock::LockShared(&v8, (RTL_SRWLOCK *)(a1 + 72));
+    v4 = *(_DWORD *)(a1 + 80);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v8);
+    v5 = v4;
   }
   else
   {
-    v6 = *(_DWORD *)(a1 + 64);
+    v5 = *(_DWORD *)(a1 + 64);
   }
-  v7 = SystemSettings::Keyboard::ConvertToSettingStringValue(v6, v4);
-  winrt::hstring::hstring(a2, v7);
+  v6 = SystemSettings::Keyboard::ConvertToSettingStringValue(v5);
+  winrt::hstring::hstring(a2, v6);
   return a2;
 }

@@ -32,7 +32,7 @@ void __fastcall KeSwappablePageReference(__int64 a1)
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     v5 = (unsigned __int64 *)(a1 + 8);
-    v6 = KeAbPreAcquire(a1 + 8, 0LL, 0LL);
+    v6 = KeAbPreAcquire(a1 + 8, 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
     {

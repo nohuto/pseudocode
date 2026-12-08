@@ -36,7 +36,7 @@ LABEL_12:
     if ( v3 )
     {
       v11 = *(_OWORD *)(a1 + 40);
-      LOBYTE(v6) = RtlpHpFreeVA(&v14, &v12, 0x8000LL, &v11);
+      LOBYTE(v6) = RtlpHpFreeVA(&v14, &v12, 0x8000, &v11);
     }
     return v6;
   }

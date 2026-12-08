@@ -200,10 +200,10 @@ __int64 __fastcall SymCryptEcDsaVerify(
       }
       SymCryptIntToModElement((__int64)v25, *(_QWORD *)(v8 + 624), v40, v7, v16);
       if ( (unsigned int)SymCryptModElementIsZero(*(_QWORD *)(v8 + 624), v40)
-        || (unsigned int)SymCryptModInv(*(_DWORD **)(v8 + 624), (__int64)v40, (__int64)v40, 1LL, (__int64)v7, v16)
+        || (unsigned int)SymCryptModInv(*(_DWORD **)(v8 + 624), (__int64)v40)
         || (unsigned int)SymCryptEcDsaTruncateHash(v8, a2, a3, a7, v50, (__int64)v25, v7, v16)
-        || (SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v50, (__int64)v40, (__int64)v50, (__int64)v7, v16),
-            SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v52, (__int64)v40, (__int64)v48, (__int64)v7, v16),
+        || (SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v50),
+            SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v52),
             SymCryptModElementToInt(*(_DWORD **)(v8 + 624), (__int64)v50, v57, (__int64)v7, v16),
             SymCryptModElementToInt(*(_DWORD **)(v8 + 624), (__int64)v48, *((__int64 *)&v57 + 1), (__int64)v7, v16),
             *((_QWORD *)&v62 + 1) = *(_QWORD *)(a1 + 16),
@@ -217,8 +217,8 @@ __int64 __fastcall SymCryptEcDsaVerify(
                             (__int64)v59,
                             (__int64)v7,
                             v16))
-        || (unsigned int)SymCryptEcpointIsZero(v8, (__int64)v59, (__int64)v7, v16)
-        || (unsigned int)SymCryptEcpointGetValue(v8, v59, 2, 1, v60, v53, 1u, (__int64)v7, v16)
+        || (unsigned int)SymCryptEcpointIsZero(v8)
+        || (unsigned int)SymCryptEcpointGetValue(v8, v59, 2, 1, v60, v53, 1, (__int64)v7, v16)
         || (v43 = SymCryptIntSetValue(v60, v53, 2, (__int64)v25)) != 0 )
       {
 LABEL_33:

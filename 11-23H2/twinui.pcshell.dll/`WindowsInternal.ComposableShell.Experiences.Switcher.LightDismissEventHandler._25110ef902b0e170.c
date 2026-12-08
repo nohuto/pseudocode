@@ -16,7 +16,7 @@ __int64 __fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::Lig
   __int64 WeakReference; // rdi
 
   *(_QWORD *)a1 = &`WindowsInternal::ComposableShell::Experiences::Switcher::LightDismissEventHandler::LightDismissEventHandler'::`2'::__abi_PointerToMemberWeakRefCapture::`vftable';
-  WeakReference = Platform::Details::IWeakReferenceSource::GetWeakReference((a2 + 152) & -(__int64)(a2 != 0), -a2);
+  WeakReference = Platform::Details::IWeakReferenceSource::GetWeakReference((a2 + 152) & -(__int64)(a2 != 0));
   *(_QWORD *)(a1 + 8) = __abi_winrt_ptr_ctor(WeakReference);
   if ( WeakReference )
   {

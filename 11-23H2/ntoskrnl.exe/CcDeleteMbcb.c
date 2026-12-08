@@ -20,23 +20,20 @@ void __fastcall CcDeleteMbcb(__int64 a1)
   __int64 v1; // rbx
   _FAST_MUTEX *v2; // r14
   unsigned __int64 v4; // rdi
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
   unsigned __int64 OldIrql; // rbx
-  PVOID ***v9; // rsi
-  PVOID **v10; // rbx
-  PVOID *v11; // rcx
-  PVOID ***v12; // rax
-  PVOID *v13; // rdx
-  PVOID v14; // rcx
+  PVOID ***v6; // rsi
+  PVOID **v7; // rbx
+  PVOID *v8; // rcx
+  PVOID ***v9; // rax
+  PVOID *v10; // rdx
+  PVOID v11; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v18; // eax
-  bool v19; // zf
-  PVOID *v20; // rax
-  PVOID *v21; // rax
+  int v15; // eax
+  bool v16; // zf
+  PVOID *v17; // rax
+  PVOID *v18; // rax
   PVOID P; // [rsp+20h] [rbp-30h] BYREF
   PVOID *p_P; // [rsp+28h] [rbp-28h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
@@ -52,7 +49,7 @@ void __fastcall CcDeleteMbcb(__int64 a1)
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v1 + 768), &LockHandle);
     CcDeductDirtyPages(a1, *(_DWORD *)(v4 + 8));
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v5, v6, v7);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -64,68 +61,68 @@ void __fastcall CcDeleteMbcb(__int64 a1)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v18 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v19 = (v18 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v18;
-        if ( v19 )
+        v15 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v16 = (v15 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v15;
+        if ( v16 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
       }
     }
     __writecr8(OldIrql);
-    v9 = (PVOID ***)(v4 + 16);
+    v6 = (PVOID ***)(v4 + 16);
     while ( 1 )
     {
-      v10 = *v9;
-      if ( *v9 == (PVOID **)v9 )
+      v7 = *v6;
+      if ( *v6 == (PVOID **)v6 )
       {
         break;
       }
-      v11 = *v10;
-      v12 = (PVOID ***)v10[1];
-      if ( (*v10)[1] != v10 || *v12 != v10 )
+      v8 = *v7;
+      v9 = (PVOID ***)v7[1];
+      if ( (*v7)[1] != v7 || *v9 != v7 )
       {
 LABEL_27:
         __fastfail(3u);
       }
-      *v12 = (PVOID **)v11;
-      v11[1] = v12;
-      v13 = v10[5];
-      if ( v13 && v13 != (PVOID *)(v4 + 96) )
+      *v9 = (PVOID **)v8;
+      v8[1] = v9;
+      v10 = v7[5];
+      if ( v10 && v10 != (PVOID *)(v4 + 96) )
       {
-        ExFreeToNPagedLookasideList((PPAGED_LOOKASIDE_LIST)&CcBitmapLookasideList, v13);
+        ExFreeToNPagedLookasideList((PPAGED_LOOKASIDE_LIST)&CcBitmapLookasideList, v10);
       }
-      if ( (unsigned __int64)v10 < v4 || (unsigned __int64)v10 >= v4 + 192 )
+      if ( (unsigned __int64)v7 < v4 || (unsigned __int64)v7 >= v4 + 192 )
       {
-        v20 = p_P;
+        v17 = p_P;
         if ( *p_P != &P )
         {
           goto LABEL_27;
         }
-        v10[1] = p_P;
-        *v10 = &P;
-        *v20 = v10;
-        p_P = (PVOID *)v10;
+        v7[1] = p_P;
+        *v7 = &P;
+        *v17 = v7;
+        p_P = (PVOID *)v7;
       }
     }
     *(_QWORD *)(a1 + 168) = 0LL;
     ExReleaseFastMutex(v2);
     while ( 1 )
     {
-      v14 = P;
+      v11 = P;
       if ( P == &P )
       {
         break;
       }
-      v21 = *(PVOID **)P;
-      if ( *((PVOID **)P + 1) != &P || v21[1] != P )
+      v18 = *(PVOID **)P;
+      if ( *((PVOID **)P + 1) != &P || v18[1] != P )
       {
         goto LABEL_27;
       }
       P = *(PVOID *)P;
-      v21[1] = &P;
-      ExFreePoolWithTag(v14, 0);
+      v18[1] = &P;
+      ExFreePoolWithTag(v11, 0);
     }
     CcDeallocateBcb((char *)v4);
   }

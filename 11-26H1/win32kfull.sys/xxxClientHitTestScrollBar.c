@@ -8,7 +8,7 @@
  *     RtlCopyFromUser
  */
 
-__int64 __fastcall xxxClientHitTestScrollBar(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall xxxClientHitTestScrollBar(__int64 a1, int a2, __int64 a3)
 {
   int v3; // ebx
   __int64 result; // rax
@@ -27,7 +27,7 @@ __int64 __fastcall xxxClientHitTestScrollBar(__int64 a1, __int64 a2, __int64 a3)
   v5 = a1;
   v6 = a2;
   v7 = a3;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(138LL);
   v3 = KeUserModeCallback(138LL, (__int64)&v5, 24LL, (__int64)&Source, (__int64)&v10);
   EtwTraceEndCallback(138LL);

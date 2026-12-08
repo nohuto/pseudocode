@@ -119,7 +119,7 @@ LABEL_5:
   }
   Hive = CmpCreateHive(
            (ULONG_PTR *)&P,
-           v25 == 0 ? (HANDLE)5 : 0,
+           v25 == 0 ? 5 : 0,
            Attributes,
            v29,
            0LL,

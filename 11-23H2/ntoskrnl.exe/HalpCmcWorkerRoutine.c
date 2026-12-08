@@ -23,14 +23,12 @@ void __fastcall HalpCmcWorkerRoutine(__int64 a1)
   _GROUP_AFFINITY *p_PreviousAffinity; // rdx
   __int64 v8; // r15
   unsigned int v9; // eax
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  unsigned int v12; // edx
-  bool v13; // cf
-  unsigned int v14; // eax
+  unsigned int v10; // edx
+  bool v11; // cf
+  unsigned int v12; // eax
   _GROUP_AFFINITY Affinity; // [rsp+20h] [rbp-60h] BYREF
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+30h] [rbp-50h] BYREF
-  __int128 v17; // [rsp+50h] [rbp-30h]
+  __int128 v15; // [rsp+50h] [rbp-30h]
   _GROUP_AFFINITY PreviousAffinity; // [rsp+60h] [rbp-20h] BYREF
 
   ++*(_DWORD *)(a1 + 184);
@@ -38,7 +36,7 @@ void __fastcall HalpCmcWorkerRoutine(__int64 a1)
   v2 = 0;
   PreviousAffinity = 0LL;
   memset(&Entry, 0, sizeof(Entry));
-  v17 = 0LL;
+  v15 = 0LL;
   ActiveProcessorCount = KeQueryActiveProcessorCountEx(0xFFFFu);
   v4 = 0;
   if ( ActiveProcessorCount )
@@ -64,13 +62,13 @@ void __fastcall HalpCmcWorkerRoutine(__int64 a1)
       while ( v8 )
       {
         HalpCmcPollProcessor((_WHEA_ERROR_PACKET_V2 *)HalpCmcErrorPacket, HalpCmciEnabled, *(_QWORD *)(v8 + 172), v8);
-        v14 = *(_DWORD *)(v8 + 164);
+        v12 = *(_DWORD *)(v8 + 164);
         v8 = *(_QWORD *)(v8 + 184);
-        if ( v14 <= v2 )
+        if ( v12 <= v2 )
         {
-          v14 = v2;
+          v12 = v2;
         }
-        v2 = v14;
+        v2 = v12;
       }
       ++v4;
       ++v5;
@@ -91,20 +89,20 @@ void __fastcall HalpCmcWorkerRoutine(__int64 a1)
           HalpCmciRevertToPolledMode = 0;
           HalpCmcPollingStarted = 0;
           *((_BYTE *)HalpCmcErrorSource + 48) = 5;
-          HalpCmciInit(v11, v10);
-          v12 = *(_DWORD *)(a1 + 180);
-          v13 = *(_DWORD *)(a1 + 188) < v12;
-          LODWORD(v17) = *(_DWORD *)(a1 + 188);
+          HalpCmciInit();
+          v10 = *(_DWORD *)(a1 + 180);
+          v11 = *(_DWORD *)(a1 + 188) < v10;
+          LODWORD(v15) = *(_DWORD *)(a1 + 188);
           *(_DWORD *)(a1 + 184) = 0;
           Entry.Header.Signature = 1733060695;
-          Entry.Header.Id = -v13 - 2147483620;
-          HIDWORD(v17) = *(_DWORD *)(a1 + 176);
+          Entry.Header.Id = -v11 - 2147483620;
+          HIDWORD(v15) = *(_DWORD *)(a1 + 176);
           Entry.Header.Version = 1;
           *(_QWORD *)&Entry.Header.Length = 48LL;
           Entry.Header.OwnerTag = 541868360;
           Entry.Header.Flags.AsULONG = 2;
           Entry.Header.PayloadLength = 16;
-          *(_QWORD *)((char *)&v17 + 4) = __PAIR64__(v2, v12);
+          *(_QWORD *)((char *)&v15 + 4) = __PAIR64__(v2, v10);
           WheaLogInternalEvent(&Entry);
         }
       }

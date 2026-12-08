@@ -23,20 +23,19 @@ void __fastcall ShellWindowPos::ShellMigrateWindowAsync(ShellWindowPos *this, st
   unsigned int ThreadId; // eax
   __int64 v9; // rdi
   unsigned int v10; // ebx
-  int v11; // edx
-  int v12; // ecx
-  __int64 v13; // r8
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   __int64 UserSessionState; // rax
-  __int64 v15; // r8
+  __int64 v14; // r8
   _QWORD *i; // rbx
-  _OWORD v18[8]; // [rsp+60h] [rbp-A0h] BYREF
-  __int128 v19; // [rsp+E0h] [rbp-20h]
-  __int128 v20; // [rsp+F0h] [rbp-10h]
-  __int128 v21; // [rsp+100h] [rbp+0h]
-  __int64 v22; // [rsp+110h] [rbp+10h]
-  _BYTE v23[40]; // [rsp+118h] [rbp+18h] BYREF
-  _OWORD v24[11]; // [rsp+140h] [rbp+40h] BYREF
-  __int64 v25; // [rsp+1F0h] [rbp+F0h]
+  _OWORD v17[8]; // [rsp+60h] [rbp-A0h] BYREF
+  __int128 v18; // [rsp+E0h] [rbp-20h]
+  __int128 v19; // [rsp+F0h] [rbp-10h]
+  __int128 v20; // [rsp+100h] [rbp+0h]
+  __int64 v21; // [rsp+110h] [rbp+10h]
+  _BYTE v22[40]; // [rsp+118h] [rbp+18h] BYREF
+  _OWORD v23[11]; // [rsp+140h] [rbp+40h] BYREF
+  __int64 v24; // [rsp+1F0h] [rbp+F0h]
 
   v3 = (struct tagTHREADINFO *)*((_QWORD *)this + 2);
   v4 = (int)a3;
@@ -56,7 +55,7 @@ void __fastcall ShellWindowPos::ShellMigrateWindowAsync(ShellWindowPos *this, st
     ThreadId = (unsigned int)PsGetThreadId(*(PETHREAD *)v3);
     v9 = *(_QWORD *)this;
     v10 = ThreadId;
-    UserSessionState = W32GetUserSessionState(v12, v11, v13);
+    UserSessionState = W32GetUserSessionState(v12, v11);
     WPP_RECORDER_AND_TRACE_SF_qD(
       WPP_GLOBAL_Control->Logger,
       v6,
@@ -69,28 +68,28 @@ void __fastcall ShellWindowPos::ShellMigrateWindowAsync(ShellWindowPos *this, st
       v9,
       v10);
   }
-  AdvancedWindowPos::CWindowAction::CWindowAction((__int64)v18, 0);
-  AdvancedWindowPos::CWindowAction::SetMonitor((AdvancedWindowPos::CWindowAction *)v18, a2, 1, 0LL);
-  v15 = *((_QWORD *)this + 13);
-  *(_QWORD *)&v18[0] |= 0x80000000400uLL;
-  *(_QWORD *)&v20 = v3;
-  DWORD1(v19) = v4;
-  for ( i = NextOwnedWindow(0LL, this, v15); i; i = NextOwnedWindow(i, this, *((_QWORD *)this + 13)) )
+  AdvancedWindowPos::CWindowAction::CWindowAction((__int64)v17, 0);
+  AdvancedWindowPos::CWindowAction::SetMonitor((AdvancedWindowPos::CWindowAction *)v17, a2, 1, 0LL);
+  v14 = *((_QWORD *)this + 13);
+  *(_QWORD *)&v17[0] |= 0x80000000400uLL;
+  *(_QWORD *)&v19 = v3;
+  DWORD1(v18) = v4;
+  for ( i = NextOwnedWindow(0LL, this, v14); i; i = NextOwnedWindow(i, this, *((_QWORD *)this + 13)) )
   {
-    v24[0] = v18[0];
-    v24[1] = v18[1];
-    v24[2] = v18[2];
-    v24[3] = v18[3];
-    v24[4] = v18[4];
-    v24[5] = v18[5];
-    v24[6] = v18[6];
-    v24[7] = v18[7];
-    v24[8] = v19;
-    v24[9] = v20;
-    v24[10] = v21;
-    v25 = v22;
-    AdvancedWindowPos::xxxApplyWindowAction((__int64)i, (__int64)v24, 13);
+    v23[0] = v17[0];
+    v23[1] = v17[1];
+    v23[2] = v17[2];
+    v23[3] = v17[3];
+    v23[4] = v17[4];
+    v23[5] = v17[5];
+    v23[6] = v17[6];
+    v23[7] = v17[7];
+    v23[8] = v18;
+    v23[9] = v19;
+    v23[10] = v20;
+    v24 = v21;
+    AdvancedWindowPos::xxxApplyWindowAction((__int64)i, (__int64)v23, 13);
   }
-  AdvancedWindowPos::xxxApplyWindowAction((__int64)this, (__int64)v18, 12);
-  CThreadLockedCurrentMonitorTopologyPtr::~CThreadLockedCurrentMonitorTopologyPtr((CThreadLockedCurrentMonitorTopologyPtr *)v23);
+  AdvancedWindowPos::xxxApplyWindowAction((__int64)this, (__int64)v17, 12);
+  CThreadLockedCurrentMonitorTopologyPtr::~CThreadLockedCurrentMonitorTopologyPtr((CThreadLockedCurrentMonitorTopologyPtr *)v22);
 }

@@ -245,7 +245,7 @@ unsigned __int64 __fastcall xxxRealDefWindowProc(
   unsigned __int8 *v141; // rbx
   char v142; // bl
   struct tagWND *Host; // rax
-  unsigned __int64 v144; // rax
+  struct tagWND *v144; // rax
   __int64 v145; // rax
   __int64 v146; // rdx
   struct tagWND *v147; // rsi
@@ -268,7 +268,7 @@ unsigned __int64 __fastcall xxxRealDefWindowProc(
   int v164; // r9d
   const struct tagWND *v165; // rcx
   struct tagWND *CompositionInputWindowUIOwner; // rbx
-  __int64 TopLevelWindow; // rbx
+  struct tagWND *TopLevelWindow; // rbx
   __int64 v168; // r8
   __int64 v169; // rdx
   __int64 v170; // rcx
@@ -413,7 +413,7 @@ LABEL_413:
             v208 = 0;
             if ( ((*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(**(_QWORD **)(gptiCurrent + 472LL) + 16LL)) & 0x800) != 0 )
             {
-              v208 = xxxCallHook(12LL, a3, (unsigned int *)a4, 10) != 0;
+              v208 = xxxCallHook(12, a3, (unsigned int *)a4, 10) != 0;
             }
             if ( !v208 )
             {
@@ -502,7 +502,7 @@ LABEL_366:
               {
                 *(_QWORD *)(gptiCurrent + 1120LL) = 0LL;
               }
-              FreeTouchInputInfo(a4, 1LL);
+              FreeTouchInputInfo(a4);
               goto LABEL_218;
             case 0x241u:
             case 0x242u:
@@ -659,7 +659,7 @@ LABEL_218:
           *(_DWORD *)(*(_QWORD *)(gptiCurrent + 440LL) + 396LL) &= 0xFFFFFFF3;
           if ( a3 == 13 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x20) != 0 )
           {
-            PostMessage((unsigned __int64)a1, 274LL, 0xF120uLL, 0LL);
+            PostMessage(a1, 0x112u, 0xF120uLL, 0LL);
             goto LABEL_218;
           }
           if ( (a4 & 0x20000000) != 0 && a3 )
@@ -720,28 +720,28 @@ LABEL_155:
             }
             if ( CompositionInputWindowUIOwner )
             {
-              TopLevelWindow = GetTopLevelWindow((__int64)CompositionInputWindowUIOwner);
+              TopLevelWindow = (struct tagWND *)GetTopLevelWindow((__int64)CompositionInputWindowUIOwner);
               if ( TopLevelWindow )
               {
                 memset(BytesInMultiByteString, 0, sizeof(BytesInMultiByteString));
-                ThreadLockAlways(TopLevelWindow, (__int64)BytesInMultiByteString);
-                xxxForceForegroundWindowNoRestoreFocus(TopLevelWindow, 0LL, v168);
+                ThreadLockAlways((__int64)TopLevelWindow, (__int64)BytesInMultiByteString);
+                xxxForceForegroundWindowNoRestoreFocus((__int64)TopLevelWindow, 0LL, v168);
                 if ( ThreadUnlock1(v170, v169, v171) )
                 {
-                  PostMessage(TopLevelWindow, 274LL, 0xF100uLL, (__int128 *)0x20);
+                  PostMessage(TopLevelWindow, 0x112u, 0xF100uLL, (__int128 *)0x20);
                 }
               }
             }
           }
           else if ( a3 != 27 )
           {
-            xxxMessageBeep(0LL);
+            xxxMessageBeep(0);
           }
           goto LABEL_218;
         case 0x109u:
           if ( a3 != 0xFFFF )
           {
-            PostMessage((unsigned __int64)a1, 258LL, a3, (__int128 *)a4);
+            PostMessage(a1, 0x102u, a3, (__int128 *)a4);
           }
           goto LABEL_218;
         case 0x112u:
@@ -954,10 +954,10 @@ LABEL_359:
         Host = CoreWindowProp::GetHost(a1);
         if ( Host )
         {
-          v144 = GetTopLevelWindow((__int64)Host);
+          v144 = (struct tagWND *)GetTopLevelWindow((__int64)Host);
           if ( v144 )
           {
-            PostMessage(v144, 256LL, 0x1BuLL, (__int128 *)a4);
+            PostMessage(v144, 0x100u, 0x1BuLL, (__int128 *)a4);
           }
         }
       }
@@ -1297,7 +1297,7 @@ LABEL_7:
       goto LABEL_218;
     case 0x51u:
       memset(BytesInMultiByteString, 0, sizeof(BytesInMultiByteString));
-      v102 = BuildHwndList(*((ShellWindowManagement **)a1 + 14), (const struct tagWND *)2, 0LL, 1);
+      v102 = BuildHwndList(*((ShellWindowManagement **)a1 + 14), 2, 0LL, 1);
       v103 = v102;
       if ( v102 )
       {
@@ -1462,7 +1462,7 @@ LABEL_40:
               }
               if ( (v21 & 0xC40000) != 0 || (v23 & 0x200A0381) != 0 )
               {
-                WindowMargins::CheckForChanges(a1, 1LL);
+                WindowMargins::CheckForChanges(a1, 1);
               }
               goto LABEL_45;
             }
@@ -1542,7 +1542,7 @@ LABEL_57:
       }
       if ( (v43 & 0xC40000) != 0 || (v40 & 0x200A0381) != 0 )
       {
-        WindowMargins::CheckForChanges(a1, 1LL);
+        WindowMargins::CheckForChanges(a1, 1);
       }
 LABEL_63:
       DCEx = (Gre::Base *)_GetDCEx((HWND)a1, (HRGN)a3, 0x50481u);
@@ -1609,7 +1609,7 @@ LABEL_79:
       }
       if ( (v62 & 0xC40000) != 0 || (v59 & 0x200A0381) != 0 )
       {
-        WindowMargins::CheckForChanges(a1, 1LL);
+        WindowMargins::CheckForChanges(a1, 1);
       }
       goto LABEL_218;
     case 0x86u:
@@ -1617,7 +1617,7 @@ LABEL_79:
       goto LABEL_26;
     case 0x88u:
       SetOrClrWF(0, a1, 0x280u, 1);
-      xxxInternalDoSyncPaint((__int64)a1, (unsigned int)a3);
+      xxxInternalDoSyncPaint((HWND)a1, a3);
       goto LABEL_218;
     case 0xA1u:
     case 0xA2u:

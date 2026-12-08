@@ -34,7 +34,7 @@ __int64 __fastcall NtUserIsNonClientDpiScalingEnabled(__int64 a1, __int64 a2)
   v9 = v3;
   if ( v3 )
   {
-    v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v5, v4);
+    v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
     if ( !ExIsResourceAcquiredSharedLite(*v10) )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);

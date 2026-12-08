@@ -119,7 +119,7 @@ LABEL_11:
     v25 = a7;
     if ( (a7 & 0x4000000) != 0 )
     {
-      if ( !MiLocateLockedVadEvent(a2, 128, 0x7FFFFFFFDLL)
+      if ( !MiLocateLockedVadEvent(a2, 128)
         && (*(unsigned int *)(a2 + 52) | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 32)) != v33
         || (*(unsigned int *)(a2 + 52) | ((unsigned __int64)*(unsigned __int8 *)(a2 + 34) << 32)) == v33
         && v18 == v21
@@ -213,7 +213,7 @@ LABEL_52:
             *a4 = ((*(unsigned int *)(a2 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a2 + 33) << 32)) << 12) | 0xFFF;
           }
           v27 = *a4 - *a3 + 1;
-          v39 = MiDecommitRegion(a2, *a3, *a4);
+          v39 = MiDecommitRegion(a2, *a3);
           goto LABEL_23;
         }
       }

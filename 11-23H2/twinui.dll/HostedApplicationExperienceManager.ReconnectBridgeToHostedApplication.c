@@ -52,7 +52,7 @@ __int64 __fastcall HostedApplicationExperienceManager::ReconnectBridgeToHostedAp
     {
       Microsoft::WRL::ComPtr<IApplicationFrameWrapper>::operator=((__int64 *)&v12, (__int64 *)(v9 + 40));
       std::_Tree<std::_Tmap_traits<unsigned long,Microsoft::WRL::ComPtr<IHostedApplication>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IHostedApplication>>>,0>>::erase(
-        (__int64 **)this + 17,
+        (_QWORD *)this + 17,
         &v17);
       v7 = v12;
     }

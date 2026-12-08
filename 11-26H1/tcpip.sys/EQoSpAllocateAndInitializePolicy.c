@@ -73,11 +73,11 @@ __int64 *__fastcall EQoSpAllocateAndInitializePolicy(__int64 a1)
     v13 = v12;
     if ( (*(_DWORD *)(a1 + 32) & 0x10) != 0 )
     {
-      v13 = EQoSpInitializePolicyObjectHeader(*v3, v12, 2003, v12);
+      v13 = EQoSpInitializePolicyObjectHeader(*v3, v12, 2003);
     }
     if ( (*(_DWORD *)(a1 + 32) & 8) != 0 )
     {
-      EQoSpInitializePolicyObjectHeader(*v3, v13, 2001, v13);
+      EQoSpInitializePolicyObjectHeader(*v3, v13, 2001);
     }
     *(_QWORD *)(v12 + 8) = 0LL;
     *(_QWORD *)(*v3 + 16) = v6 + *(_QWORD *)(*v3 + 72);

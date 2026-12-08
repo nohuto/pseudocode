@@ -72,11 +72,7 @@ __int64 __fastcall DwmNotifyChildrenLinkUnlink(const struct tagDESKTOP *a1, int 
 
   v3 = 1;
   v4 = a2;
-  v5 = BuildHwndList(
-         *(ShellWindowManagement **)(*(_QWORD *)(*((_QWORD *)a1 + 1) + 24LL) + 112LL),
-         (const struct tagWND *)3,
-         0LL,
-         1);
+  v5 = BuildHwndList(*(ShellWindowManagement **)(*(_QWORD *)(*((_QWORD *)a1 + 1) + 24LL) + 112LL), 3, 0LL, 1);
   v6 = v5;
   if ( !v5 )
   {
@@ -154,7 +150,7 @@ __int64 __fastcall DwmNotifyChildrenLinkUnlink(const struct tagDESKTOP *a1, int 
   v19 = *(ShellWindowManagement **)(*((_QWORD *)a1 + 13) + 112LL);
   if ( v19 )
   {
-    v20 = BuildHwndList(v19, (const struct tagWND *)3, 0LL, 1);
+    v20 = BuildHwndList(v19, 3, 0LL, 1);
     v21 = v20;
     if ( v20 )
     {

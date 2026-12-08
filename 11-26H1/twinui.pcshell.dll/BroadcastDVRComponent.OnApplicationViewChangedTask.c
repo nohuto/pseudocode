@@ -46,9 +46,9 @@ void __fastcall BroadcastDVRComponent::OnApplicationViewChangedTask(__int64 a1, 
 {
   int v3; // ebx
   HSTRING v4; // rdi
-  __int64 v6; // rdx
-  __int64 v7; // rax
-  __int64 v8; // rcx
+  __int64 *v6; // rdx
+  __int64 *v7; // rax
+  __int64 *v8; // rcx
   volatile signed __int32 *v9; // rsi
   __int64 *v10; // rsi
   __int64 *v11; // rax
@@ -289,28 +289,28 @@ void __fastcall BroadcastDVRComponent::OnApplicationViewChangedTask(__int64 a1, 
       {
         goto LABEL_15;
       }
-      v6 = *(_QWORD *)(a1 + 264);
-      v7 = *(_QWORD *)(v6 + 8);
+      v6 = *(__int64 **)(a1 + 264);
+      v7 = (__int64 *)v6[1];
       HIDWORD(v108) = 0;
       v8 = v6;
-      if ( !*(_BYTE *)(v7 + 25) )
+      if ( !*((_BYTE *)v7 + 25) )
       {
         do
         {
-          if ( *(_QWORD *)(v7 + 32) >= (unsigned __int64)v4 )
+          if ( v7[4] >= (unsigned __int64)v4 )
           {
             v6 = v7;
-            v7 = *(_QWORD *)v7;
+            v7 = (__int64 *)*v7;
           }
           else
           {
-            v7 = *(_QWORD *)(v7 + 16);
+            v7 = (__int64 *)v7[2];
           }
         }
-        while ( !*(_BYTE *)(v7 + 25) );
-        v8 = *(_QWORD *)(a1 + 264);
+        while ( !*((_BYTE *)v7 + 25) );
+        v8 = *(__int64 **)(a1 + 264);
       }
-      if ( v6 == v8 || *(_BYTE *)(v6 + 25) || (unsigned __int64)v4 < *(_QWORD *)(v6 + 32) )
+      if ( v6 == v8 || *((_BYTE *)v6 + 25) || (unsigned __int64)v4 < v6[4] )
       {
 LABEL_15:
         v9 = (volatile signed __int32 *)v93[1];
@@ -325,14 +325,14 @@ LABEL_16:
         }
         return;
       }
-      v60 = *(_QWORD *)(v6 + 48);
+      v60 = v6[6];
       if ( v60 )
       {
         _InterlockedIncrement((volatile signed __int32 *)(v60 + 8));
       }
-      v61 = *(_QWORD *)(v6 + 40);
+      v61 = v6[5];
       v93[0] = (std::_Ref_count_base *)v61;
-      v9 = *(volatile signed __int32 **)(v6 + 48);
+      v9 = (volatile signed __int32 *)v6[6];
       v93[1] = (std::_Ref_count_base *)v9;
       if ( *(_BYTE *)(v61 + 20) )
       {

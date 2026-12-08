@@ -28,7 +28,7 @@
  *     MmAccessFault
  */
 
-__int64 __fastcall MiPrefetchVirtualMemory(unsigned __int64 a1, __int64 a2, unsigned __int64 a3, int a4)
+__int64 __fastcall MiPrefetchVirtualMemory(unsigned __int64 a1, __int64 a2, char *a3, int a4)
 {
   int v4; // esi
   __int64 v7; // r8
@@ -102,9 +102,9 @@ __int64 __fastcall MiPrefetchVirtualMemory(unsigned __int64 a1, __int64 a2, unsi
   {
     return 3221225626LL;
   }
-  if ( a3 != 1 )
+  if ( a3 != (char *)1 )
   {
-    v12 = *(_BYTE *)(a3 + 184) & 7;
+    v12 = a3[184] & 7;
     if ( v12 == 1 )
     {
       v31 = Process[1].Affinity.StaticBitmap[25];
@@ -179,16 +179,16 @@ LABEL_46:
     }
     if ( (unsigned int)MiGetSystemRegionType(LeafVa) == 1 )
     {
-      if ( a3 == 1 )
+      if ( a3 == (char *)1 )
       {
         goto LABEL_46;
       }
-      v22 = (*(_BYTE *)(a3 + 184) & 7) == 1;
+      v22 = (a3[184] & 7) == 1;
       goto LABEL_19;
     }
     if ( LeafVa >= 0xFFFF800000000000uLL )
     {
-      v22 = a3 == 1;
+      v22 = a3 == (char *)1;
 LABEL_19:
       if ( !v22 )
       {
@@ -196,7 +196,7 @@ LABEL_19:
       }
       goto LABEL_20;
     }
-    if ( a3 == 1 || (*(_BYTE *)(a3 + 184) & 7) != 0 )
+    if ( a3 == (char *)1 || (a3[184] & 7) != 0 )
     {
       goto LABEL_46;
     }
@@ -211,7 +211,7 @@ LABEL_20:
     }
     if ( (a4 & 0x20000) != 0 )
     {
-      MiPrefetchPreallocatePages((__int64)v49, (__int64)v38, v50, a3, v17, v19);
+      MiPrefetchPreallocatePages((__int64)v49, (__int64)v38, v50, (__int64)a3, v17, v19);
     }
     if ( !v8 )
     {
@@ -321,7 +321,7 @@ LABEL_36:
 LABEL_48:
   if ( (a4 & 0x20000) != 0 )
   {
-    MiPrefetchReleasePreallocatedPages((__int64)v49, (__int64)v38, v23, 1LL);
+    MiPrefetchReleasePreallocatedPages((__int64)v49, (__int64)v38, v23, 1);
   }
   v27 = MiPfCompletePrefetchIos(v42, v43, a3);
   if ( v27 < 0 )

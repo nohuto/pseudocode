@@ -23,16 +23,14 @@ void __fastcall MagpDestroyLensContext(_QWORD *a1, __int64 a2)
   struct _MAG_LENS_CONTEXT **v9; // rax
   int v10; // eax
   __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rax
-  _QWORD *v15; // rdi
-  __int64 **v16; // rax
-  __int64 v17; // rsi
-  void *v18; // rax
-  __int64 v19; // rax
-  void *v20; // rcx
-  void *v21; // rcx
+  __int64 v12; // rax
+  _QWORD *v13; // rdi
+  __int64 **v14; // rax
+  __int64 v15; // rsi
+  void *v16; // rax
+  __int64 v17; // rax
+  void *v18; // rcx
+  void *v19; // rcx
 
   ThreadContext = (struct _MAG_THREAD_CONTEXT *)MagpFindThreadContext(a1, a2);
   v4 = ThreadContext;
@@ -55,42 +53,42 @@ void __fastcall MagpDestroyLensContext(_QWORD *a1, __int64 a2)
       {
         if ( (unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
         {
-          ChangeCursorSynchronization(0LL, v11, v12, v13);
+          ChangeCursorSynchronization(0LL, v11);
         }
         else
         {
-          ChangeComposableCursor(0LL, v11, v12, v13);
+          ChangeComposableCursor(0LL, v11);
         }
         *((_DWORD *)v7 + 4) &= ~0x40u;
         v10 = *((_DWORD *)v7 + 4);
       }
       if ( (v10 & 0x20) == 0 )
       {
-        v14 = *((_QWORD *)v4 + 2);
-        v15 = (_QWORD *)*((_QWORD *)v7 + 3);
-        v16 = *(__int64 ***)(*(_QWORD *)(v14 + 488) + 8LL);
-        v17 = **v16;
-        if ( v15 )
+        v12 = *((_QWORD *)v4 + 2);
+        v13 = (_QWORD *)*((_QWORD *)v7 + 3);
+        v14 = *(__int64 ***)(*(_QWORD *)(v12 + 488) + 8LL);
+        v15 = **v14;
+        if ( v13 )
         {
-          v15 = (_QWORD *)*v15;
+          v13 = (_QWORD *)*v13;
         }
-        v18 = (void *)ReferenceDwmApiPort(*v16, v6);
-        DwmAsyncMagnDestroy(v18, (__int64)v15, v17);
+        v16 = (void *)ReferenceDwmApiPort(*v14, v6);
+        DwmAsyncMagnDestroy(v16, (__int64)v13, v15);
       }
-      v19 = *((_QWORD *)v7 + 3);
-      if ( v19 && v19 != -1 )
+      v17 = *((_QWORD *)v7 + 3);
+      if ( v17 && v17 != -1 )
       {
         HMAssignmentUnlock((__int64)v7 + 24);
       }
-      v20 = (void *)*((_QWORD *)v7 + 29);
-      if ( v20 )
+      v18 = (void *)*((_QWORD *)v7 + 29);
+      if ( v18 )
       {
-        Win32FreePool(v20);
+        Win32FreePool(v18);
       }
-      v21 = (void *)*((_QWORD *)v7 + 32);
-      if ( v21 )
+      v19 = (void *)*((_QWORD *)v7 + 32);
+      if ( v19 )
       {
-        Win32FreePool(v21);
+        Win32FreePool(v19);
       }
       Win32FreePool(v7);
     }

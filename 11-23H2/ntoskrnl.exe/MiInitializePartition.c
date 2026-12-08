@@ -31,43 +31,41 @@ void __fastcall MiInitializePartition(__int64 a1, __int16 a2)
   int v6; // r9d
   __int64 v7; // rcx
   unsigned int v8; // edi
-  __int64 v9; // rdx
+  int v9; // edx
   _QWORD *v10; // rdi
   __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // r10
-  __int64 v17; // r11
-  __int64 v18; // rax
-  bool v19; // cf
-  __int64 v20; // rdi
-  unsigned int v21; // r14d
-  ULONG *v22; // rdi
-  unsigned int v23; // r8d
-  unsigned int v24; // edi
+  __int64 v12; // rcx
+  __int64 v13; // r8
+  __int64 v14; // r9
+  __int64 v15; // r10
+  __int64 v16; // r11
+  __int64 v17; // rax
+  bool v18; // cf
+  __int64 v19; // rdi
+  unsigned int v20; // r14d
+  ULONG *v21; // rdi
+  unsigned int v22; // r8d
+  unsigned int v23; // edi
   __int64 i; // r14
-  signed int v26; // eax
-  __int64 v27; // rdi
-  int v28; // edx
+  signed int v25; // eax
+  __int64 v26; // rdi
+  int v27; // edx
+  __int64 v28; // rcx
   __int64 v29; // rcx
   __int64 v30; // r8
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  _KEVENT *v33; // r14
-  __int64 v34; // r15
-  __int64 v35; // rcx
+  _KEVENT *v31; // r14
+  __int64 v32; // r15
+  __int64 v33; // rcx
   __m128i si128; // xmm0
-  _KEVENT *v37; // rbx
-  _QWORD *v38; // rax
-  __int64 v39; // rcx
-  unsigned __int64 v40; // rcx
-  unsigned __int64 v41; // rax
+  _KEVENT *v35; // rbx
+  _QWORD *v36; // rax
+  __int64 v37; // rcx
+  unsigned __int64 v38; // rcx
+  unsigned __int64 v39; // rax
   struct _KTHREAD *CurrentThread; // rdi
-  __int64 *v43; // rax
-  __int64 *v44; // rbx
-  char v45; // bp
+  __int64 *v41; // rax
+  __int64 *v42; // rbx
+  char v43; // bp
 
   *(_DWORD *)(a1 + 8) = 305535296;
   *(_WORD *)a1 = a2;
@@ -114,121 +112,117 @@ void __fastcall MiInitializePartition(__int64 a1, __int16 a2)
     ++v4;
   }
   while ( v5 <= 1 );
-  MiInitializePfnListHead(a1 + 2560, 0, v4);
+  MiInitializePfnListHead(a1 + 2560, 0);
   MiInitializePfnListHead(a1 + 2688, 1);
   MiInitializePfnListHead(a1 + 2816, 2);
   v10 = (_QWORD *)(a1 + 11520);
   v11 = a1 + 2944;
-  v12 = (unsigned int)(v9 + 6);
   do
   {
-    MiInitializePfnListHead(v11, v9, v12);
-    v18 = 64LL;
+    MiInitializePfnListHead(v11, v9);
+    v17 = 64LL;
     do
     {
       *(v10 - 512) = -1LL;
       *v10++ = -1LL;
-      --v18;
+      --v17;
     }
-    while ( v18 );
-    v11 = v13 + 88;
-    v12 = v14 - 1;
+    while ( v17 );
+    v11 = v12 + 88;
   }
-  while ( v12 );
-  *(_QWORD *)(a1 + 6824) = v15;
-  *(_QWORD *)(a1 + 6832) = v16;
-  *(_QWORD *)(a1 + 6840) = v17;
-  MiInitializeLargePageNodeLists(a1, v9, 0LL);
-  v19 = KeNumberNodes != 0;
-  v20 = *(_QWORD *)(a1 + 16);
-  v21 = 0;
+  while ( v13 != 1 );
+  *(_QWORD *)(a1 + 6824) = v14;
+  *(_QWORD *)(a1 + 6832) = v15;
+  *(_QWORD *)(a1 + 6840) = v16;
+  MiInitializeLargePageNodeLists(a1);
+  v18 = KeNumberNodes != 0;
+  v19 = *(_QWORD *)(a1 + 16);
+  v20 = 0;
   *(_QWORD *)(a1 + 16096) = a1 + 16088;
   *(_QWORD *)(a1 + 16088) = a1 + 16088;
-  if ( v19 )
+  if ( v18 )
   {
-    v22 = (ULONG *)(v20 + 22848);
+    v21 = (ULONG *)(v19 + 22848);
     do
     {
-      *v22 = RtlRandomEx(&Seed);
-      ++v21;
-      v22 += 6352;
+      *v21 = RtlRandomEx(&Seed);
+      ++v20;
+      v21 += 6352;
     }
-    while ( v21 < (unsigned __int16)KeNumberNodes );
+    while ( v20 < (unsigned __int16)KeNumberNodes );
   }
-  v23 = dword_140C65BBC;
-  v24 = 0;
-  for ( i = *(_QWORD *)(a1 + 6808); v24 < 2 * dword_140C65BBC; ++v24 )
+  v22 = dword_140C65BBC;
+  v23 = 0;
+  for ( i = *(_QWORD *)(a1 + 6808); v23 < 2 * dword_140C65BBC; ++v23 )
   {
-    InitializeSListHead((PSLIST_HEADER)(i + 16LL * v24));
-    v23 = dword_140C65BBC;
+    InitializeSListHead((PSLIST_HEADER)(i + 16LL * v23));
+    v22 = dword_140C65BBC;
   }
-  v26 = (unsigned int)(*(_QWORD *)(a1 + 17040) / 0x64uLL) / v23;
-  if ( v26 < 4 )
+  v25 = (unsigned int)(*(_QWORD *)(a1 + 17040) / 0x64uLL) / v22;
+  if ( v25 < 4 )
   {
-    v26 = 4;
+    v25 = 4;
   }
-  else if ( (unsigned int)v26 > 0x10 )
+  else if ( (unsigned int)v25 > 0x10 )
   {
-    v26 = 16;
+    v25 = 16;
   }
-  *(_DWORD *)(a1 + 16512) = v26;
+  *(_DWORD *)(a1 + 16512) = v25;
   if ( (unsigned __int16 *)a1 == MiSystemPartition )
   {
     MiInitializePfnListHead((__int64)&qword_140C65748, 5);
   }
   KeInitializeEvent((PRKEVENT)(a1 + 16488), NotificationEvent, 0);
-  v27 = 3LL;
+  v26 = 3LL;
   MiInitializePfnListHead(a1 + 17600, 3);
   MiInitializePfnListHead(a1 + 17728, 4);
   MiInitializePfnListHead(a1 + 3648, 3);
-  MiInitializePfnListHead(a1 + 3776, v28);
-  v29 = a1 + 3904;
-  v30 = 16LL;
+  MiInitializePfnListHead(a1 + 3776, v27);
+  v28 = a1 + 3904;
   do
   {
-    MiInitializePfnListHead(v29, 3, v30);
-    v29 = v31 + 88;
-    v30 = v32 - 1;
+    MiInitializePfnListHead(v28, 3);
+    v28 = v29 + 88;
   }
-  while ( v30 );
-  v33 = (_KEVENT *)(a1 + 7032);
-  v34 = a1 + 5312;
+  while ( v30 != 1 );
+  v31 = (_KEVENT *)(a1 + 7032);
+  v32 = a1 + 5312;
   do
   {
-    MiInitializePfnListHead(v34, 3);
-    KeInitializeEvent(v33, SynchronizationEvent, 0);
-    v34 += 88LL;
-    ++v33;
+    MiInitializePfnListHead(v32, 3);
+    KeInitializeEvent(v31, SynchronizationEvent, 0);
+    v32 += 88LL;
+    ++v31;
     --v3;
   }
   while ( v3 );
   MiInitializePfnListHead(a1 + 6720, 5);
-  *(_QWORD *)(a1 + 6864) = v35;
+  *(_QWORD *)(a1 + 6864) = v33;
   *(_QWORD *)(a1 + 6848) = a1 + 17600;
   *(_QWORD *)(a1 + 6856) = a1 + 17728;
   *(_QWORD *)(a1 + 16248) = -1LL;
   MiProtectPageListLocks(a1);
   si128 = _mm_load_si128((const __m128i *)&_xmm_fffffffefffffffefffffffefffffffe);
-  v37 = (_KEVENT *)(a1 + 15880);
+  v35 = (_KEVENT *)(a1 + 15880);
   *(__m128i *)(a1 + 15744) = si128;
   *(__m128i *)(a1 + 15760) = si128;
   do
   {
-    KeInitializeEvent(v37, NotificationEvent, 1u);
-    v37 = (_KEVENT *)((char *)v37 + 32);
-    --v27;
+    KeInitializeEvent(v35, NotificationEvent, 1u);
+    v35 = (_KEVENT *)((char *)v35 + 32);
+    --v26;
   }
-  while ( v27 );
-  v38 = (_QWORD *)(a1 + 2144);
+  while ( v26 );
+  v36 = (_QWORD *)(a1 + 2144);
   *(_QWORD *)(a1 + 216) = 0LL;
-  v39 = 9LL;
+  v37 = 9LL;
   do
   {
-    *v38 = -1LL;
-    v38 += 4;
-    --v39;
+    *v36 = -1LL;
+    v36 += 4;
+    --v37;
   }
-  while ( v39 );
+  while ( v37 );
   KeInitializeEvent((PRKEVENT)(a1 + 232), NotificationEvent, 0);
   memset64((void *)(a1 + 272), a1 + 232, 0xBuLL);
   *(_QWORD *)(a1 + 16936) = a1 + 16928;
@@ -257,18 +251,18 @@ void __fastcall MiInitializePartition(__int64 a1, __int16 a2)
   if ( (unsigned __int16 *)a1 == MiSystemPartition )
   {
     *(_QWORD *)(a1 + 16136) = qword_140D1D210;
-    v40 = qword_140D1D210 << 8;
+    v38 = qword_140D1D210 << 8;
     *(_QWORD *)(a1 + 16136) = qword_140D1D210 << 8;
     *(_QWORD *)(a1 + 16144) = qword_140D1D218;
-    v41 = qword_140D1D218 << 8;
+    v39 = qword_140D1D218 << 8;
     *(_QWORD *)(a1 + 16144) = qword_140D1D218 << 8;
-    if ( v41 < v40 )
+    if ( v39 < v38 )
     {
-      if ( v41 )
+      if ( v39 )
       {
-        v41 = v40;
+        v39 = v38;
       }
-      *(_QWORD *)(a1 + 16144) = v41;
+      *(_QWORD *)(a1 + 16144) = v39;
     }
   }
   MiInitializeNuma(a1);
@@ -292,20 +286,20 @@ void __fastcall MiInitializePartition(__int64 a1, __int16 a2)
   *(_QWORD *)(a1 + 1432) = 1LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v43 = (__int64 *)KeAbPreAcquire((__int64)&qword_140C67448, 0LL);
-  v19 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140C67448, 0LL);
-  v44 = v43;
-  if ( v19 )
+  v41 = (__int64 *)KeAbPreAcquire((__int64)&qword_140C67448, 0LL);
+  v18 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140C67448, 0LL);
+  v42 = v41;
+  if ( v18 )
   {
-    ExfAcquirePushLockExclusiveEx(&qword_140C67448, v43, (__int64)&qword_140C67448);
+    ExfAcquirePushLockExclusiveEx(&qword_140C67448, v41, (__int64)&qword_140C67448);
   }
-  if ( v44 )
+  if ( v42 )
   {
-    *((_BYTE *)v44 + 18) = 1;
+    *((_BYTE *)v42 + 18) = 1;
   }
   *(_DWORD *)(a1 + 4) |= 2u;
-  v45 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL);
-  if ( (v45 & 2) != 0 && (v45 & 4) == 0 )
+  v43 = _InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140C67448, 0xFFFFFFFFFFFFFFFFuLL);
+  if ( (v43 & 2) != 0 && (v43 & 4) == 0 )
   {
     ExfTryToWakePushLock((volatile signed __int64 *)&qword_140C67448);
   }

@@ -31,7 +31,7 @@ __int64 __fastcall PspStorageGetObject(__int64 a1, unsigned int a2, unsigned __i
     CurrentThread = KeGetCurrentThread();
     v6 = (signed __int64 *)(v9[0] + 16LL * v10);
     --CurrentThread->KernelApcDisable;
-    v7 = KeAbPreAcquire((__int64)v6, 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)v6, 0LL);
     if ( _InterlockedCompareExchange64(v6, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v6, 0, v7, (__int64)v6);
@@ -50,7 +50,7 @@ __int64 __fastcall PspStorageGetObject(__int64 a1, unsigned int a2, unsigned __i
       ExfReleasePushLockShared(v6);
     }
     KeAbPostRelease((ULONG_PTR)v6);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( v8 )
     {
       *a3 = v8;

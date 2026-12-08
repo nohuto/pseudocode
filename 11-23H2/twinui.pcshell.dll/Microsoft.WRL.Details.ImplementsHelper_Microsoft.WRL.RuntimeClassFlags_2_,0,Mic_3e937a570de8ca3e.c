@@ -23,7 +23,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   IsEqualGUID = InlineIsEqualGUID(a2, &GUID_43dbd2a0_5ebc_4792_9a37_421d455c8861);
   v6 = 0;
   if ( IsEqualGUID
-    || InlineIsEqualGUID(v3, &GUID_0bb549a1_eae6_47ed_b29e_ca24ee64ad8d, v4, 0LL)
+    || InlineIsEqualGUID(v3, &GUID_0bb549a1_eae6_47ed_b29e_ca24ee64ad8d)
     || InlineIsEqualGUID(v7, &GUID_434427b5_b731_4e25_88e8_c165bd05b8f4)
     || InlineIsEqualGUID(v8, &GUID_e6206f28_d211_4869_bb80_f05a3ec08edb) )
   {
@@ -33,8 +33,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   {
     return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IScrollableElement>::CanCastTo(
                            v5 + 8,
-                           v9,
-                           (__int64)v4);
+                           v9);
   }
   return v6;
 }

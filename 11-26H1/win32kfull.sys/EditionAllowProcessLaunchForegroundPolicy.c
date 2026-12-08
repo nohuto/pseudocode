@@ -13,56 +13,50 @@
 
 __int64 __fastcall EditionAllowProcessLaunchForegroundPolicy(int a1)
 {
-  int v2; // edx
-  __int64 v3; // r8
-  char v4; // bl
-  char v5; // si
-  void *v6; // r9
-  char v7; // bl
-  char v8; // si
-  char v9; // bp
-  void *v10; // r9
-  const struct tagPROCESSINFO **v11; // rsi
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  int v15; // eax
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
+  __int64 v2; // rdx
+  char v3; // bl
+  char v4; // si
+  void *v5; // r9
+  char v6; // bl
+  char v7; // si
+  char v8; // bp
+  void *v9; // r9
+  const struct tagPROCESSINFO **v10; // rsi
+  __int64 v11; // rdx
+  int v12; // eax
+  __int64 v13; // rdx
+  char v14; // si
+  char v15; // bp
+  void *v16; // r9
+  __int64 v18; // rdx
   char v19; // si
   char v20; // bp
   void *v21; // r9
-  int v23; // edx
-  __int64 v24; // r8
-  char v25; // si
-  char v26; // bp
-  void *v27; // r9
-  char v28; // si
-  void *v29; // r9
+  char v22; // si
+  void *v23; // r9
 
   if ( !IsCurrentSessionServiceSession() )
   {
-    v7 = 1;
+    v6 = 1;
     if ( a1 != 1 )
     {
       if ( a1 == 2 )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
-          || (v8 = 1, WPP_GLOBAL_Control->Level < 4u) )
+          || (v7 = 1, WPP_GLOBAL_Control->Level < 4u) )
         {
-          v8 = 0;
+          v7 = 0;
         }
-        v9 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-        if ( v8 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        v8 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v10 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v2, v3) + 70528);
+          v9 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v2) + 70528);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
+            v7,
             v8,
             v9,
-            v10,
             4u,
             2u,
             0x4Au,
@@ -75,25 +69,25 @@ __int64 __fastcall EditionAllowProcessLaunchForegroundPolicy(int a1)
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1527);
         }
-        v11 = (const struct tagPROCESSINFO **)PtiCurrent();
-        LOBYTE(v15) = IAMThreadAccessGranted((const struct tagTHREADINFO *)v11, v12, v13, v14);
-        if ( v15 )
+        v10 = (const struct tagPROCESSINFO **)PtiCurrent();
+        LOBYTE(v12) = IAMThreadAccessGranted((const struct tagTHREADINFO *)v10, v11);
+        if ( v12 )
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
-            || (v19 = 1, WPP_GLOBAL_Control->Level < 4u) )
+            || (v14 = 1, WPP_GLOBAL_Control->Level < 4u) )
           {
-            v19 = 0;
+            v14 = 0;
           }
-          v20 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-          if ( v19 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+          if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            v21 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v16, v17) + 70528);
+            v16 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v13) + 70528);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
-              v19,
-              v20,
-              v21,
+              v14,
+              v15,
+              v16,
               4u,
               2u,
               0x4Bu,
@@ -102,23 +96,23 @@ __int64 __fastcall EditionAllowProcessLaunchForegroundPolicy(int a1)
         }
         else
         {
-          if ( !CanForceForeground(v11[57], v16, v17, v18) )
+          if ( !CanForceForeground(v10[57], v13) )
           {
             if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
               || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
               || WPP_GLOBAL_Control->Level < 3u )
             {
-              v7 = 0;
+              v6 = 0;
             }
-            v28 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-            if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+            v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+            if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
             {
-              v29 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v23, v24) + 70528);
+              v23 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v18) + 70528);
               WPP_RECORDER_AND_TRACE_SF_(
                 WPP_GLOBAL_Control->Logger,
-                v7,
-                v28,
-                v29,
+                v6,
+                v22,
+                v23,
                 3u,
                 2u,
                 0x4Du,
@@ -128,19 +122,19 @@ __int64 __fastcall EditionAllowProcessLaunchForegroundPolicy(int a1)
           }
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
-            || (v25 = 1, WPP_GLOBAL_Control->Level < 4u) )
+            || (v19 = 1, WPP_GLOBAL_Control->Level < 4u) )
           {
-            v25 = 0;
+            v19 = 0;
           }
-          v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-          if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          v20 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+          if ( v19 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            v27 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v23, v24) + 70528);
+            v21 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v18) + 70528);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
-              v25,
-              v26,
-              v27,
+              v19,
+              v20,
+              v21,
               4u,
               2u,
               0x4Cu,
@@ -151,18 +145,18 @@ __int64 __fastcall EditionAllowProcessLaunchForegroundPolicy(int a1)
     }
     return 1LL;
   }
-  v4 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v3 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
     && WPP_GLOBAL_Control->Level >= 3u;
-  v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v4 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v3 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    v6 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v2, v3) + 70528);
+    v5 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v2) + 70528);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
+      v3,
       v4,
       v5,
-      v6,
       3u,
       2u,
       0x49u,

@@ -59,7 +59,7 @@ LABEL_16:
     {
       for ( i = *ProviderList; (__int64 *)i != ProviderList; i = *v10 )
       {
-        PiEnumerateProviderListEntry(i, (__int64)&v26, 0LL);
+        PiEnumerateProviderListEntry(i, (__int64)&v26);
         if ( v26 )
         {
           v11 = *(_QWORD *)(*(_QWORD *)(v26 + 312) + 40LL);
@@ -96,7 +96,7 @@ LABEL_30:
   v17 = (_QWORD *)(v4 + 32);
   while ( v16 != ProviderList )
   {
-    PiEnumerateProviderListEntry((__int64)v16, (__int64)&v26, 0LL);
+    PiEnumerateProviderListEntry((__int64)v16, (__int64)&v26);
     v16 = (__int64 *)*v16;
     if ( v26 )
     {

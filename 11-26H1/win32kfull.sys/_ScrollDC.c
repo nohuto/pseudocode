@@ -21,14 +21,13 @@ _BOOL8 __fastcall ScrollDC(
   unsigned int v10; // r14d
   struct tagWND *v12; // rax
   BOOL v13; // ebx
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
+  __int64 v14; // rdx
+  __int64 v15; // rcx
   __int64 UserSessionState; // rax
-  __int64 v18; // rcx
-  _DWORD v20[4]; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v17; // rcx
+  _DWORD v19[4]; // [rsp+50h] [rbp-28h] BYREF
 
-  v20[0] = 0;
+  v19[0] = 0;
   v8 = 0LL;
   v9 = a3;
   v10 = a2;
@@ -42,15 +41,15 @@ _BOOL8 __fastcall ScrollDC(
     }
   }
   v13 = InternalScrollDC(v12, a1, v10, v9, a4, a5, v8, a6, a7, 1) != 0;
-  UserSessionState = W32GetUserSessionState(v15, v14, v16);
-  GreLockVisRgnSharedOrExclusive(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 40LL), 0LL, (__int64)v20);
-  if ( v20[0] )
+  UserSessionState = W32GetUserSessionState(v15, v14);
+  GreLockVisRgnSharedOrExclusive(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 40LL), 0LL, (__int64)v19);
+  if ( v19[0] )
   {
-    GreUnlockVisRgnShared(v18);
+    GreUnlockVisRgnShared(v17);
   }
   else
   {
-    GreUnlockVisRgn(v18);
+    GreUnlockVisRgn(v17);
   }
   return v13;
 }

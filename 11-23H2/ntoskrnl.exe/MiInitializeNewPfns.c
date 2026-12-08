@@ -66,7 +66,7 @@ __int64 __fastcall MiInitializeNewPfns(
     v17 = MiSwizzleInvalidPte(16 * ((a6 << 12) | *(_WORD *)(a6 + 32) & 0x3E | 0x40));
     v19 = *(_BYTE *)(v16 + 34) & 7;
     v30 = v17;
-    if ( v19 == 2 && (unsigned int)MiDetermineNewPfnHeatState(0, 1u, v16, v17) )
+    if ( v19 == 2 && (unsigned int)MiDetermineNewPfnHeatState(0, 1u) )
     {
       MiSetNonResidentPteHeat((unsigned __int64 *)&v30, 1);
       v17 = v30;

@@ -57,7 +57,7 @@ __int64 __fastcall xxxUserProcessCallout(__int64 a1, PEPROCESS *a2)
   char *v37; // rax
   __int64 v38; // rax
   int v39; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v40; // [rsp+48h] [rbp-20h] BYREF
+  __int64 v40; // [rsp+48h] [rbp-20h]
   int v41; // [rsp+50h] [rbp-18h]
   int v42; // [rsp+54h] [rbp-14h]
   __int64 v43; // [rsp+58h] [rbp-10h]
@@ -173,7 +173,7 @@ __int64 __fastcall xxxUserProcessCallout(__int64 a1, PEPROCESS *a2)
             v43 = *(_QWORD *)v3;
             v40 = v19;
             v41 = 1;
-            inited = UserJobCallout((__int64)&v40);
+            inited = UserJobCallout();
             v21 = (_ERESOURCE *)PsGetJobLock(v19);
             ExReleaseResourceAndLeaveCriticalRegion(v21);
           }
@@ -256,7 +256,7 @@ __int64 __fastcall xxxUserProcessCallout(__int64 a1, PEPROCESS *a2)
       {
         giheLast = --v33;
       }
-      GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+      GreLockVisRgn();
       v35 = (char *)gpDispInfo + 24;
       v36 = (char *)*((_QWORD *)gpDispInfo + 3);
       if ( v36 )
@@ -277,7 +277,7 @@ __int64 __fastcall xxxUserProcessCallout(__int64 a1, PEPROCESS *a2)
         }
         while ( v37 );
       }
-      GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+      GreUnlockVisRgn();
       if ( qword_1C028EAA0 && (int)qword_1C028EAA0() >= 0 && qword_1C028EAA8 )
       {
         qword_1C028EAA8(1LL);

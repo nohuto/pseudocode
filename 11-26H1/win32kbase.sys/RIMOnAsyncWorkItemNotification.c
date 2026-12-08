@@ -317,7 +317,7 @@ LABEL_82:
           v34 = *(_QWORD *)v33;
           if ( *((_DWORD *)v5 + 24) )
           {
-            ApiSetPostPointerDeviceInRangeMessage(v34, 480LL);
+            ApiSetPostPointerDeviceInRangeMessage(v34);
           }
           else
           {

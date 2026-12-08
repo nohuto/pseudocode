@@ -15,15 +15,15 @@
 
 void __fastcall PnpRecordBlackbox(_QWORD *a1, int a2)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rdx
+  int v2; // edx
+  int v3; // edx
   int v4; // edx
 
-  v2 = (unsigned int)(a2 - 1);
-  if ( (_DWORD)v2 )
+  v2 = a2 - 1;
+  if ( v2 )
   {
-    v3 = (unsigned int)(v2 - 1);
-    if ( (_DWORD)v3 )
+    v3 = v2 - 1;
+    if ( v3 )
     {
       v4 = v3 - 1;
       if ( v4 )
@@ -40,11 +40,11 @@ void __fastcall PnpRecordBlackbox(_QWORD *a1, int a2)
     }
     else
     {
-      PnpRecordBlackboxDeviceCompletionQueueInformation((__int64)a1, v3);
+      PnpRecordBlackboxDeviceCompletionQueueInformation((__int64)a1);
     }
   }
   else
   {
-    PnpRecordBlackboxPnpEventWorkerInformation((__int64)a1, v2);
+    PnpRecordBlackboxPnpEventWorkerInformation((__int64)a1);
   }
 }

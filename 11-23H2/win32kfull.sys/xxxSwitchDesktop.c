@@ -97,12 +97,12 @@ __int64 __fastcall xxxSwitchDesktop(__int64 a1, __int64 a2, char a3, int a4)
   __int64 v53; // rcx
   int v54; // ebx
   unsigned int v55; // ebx
-  _QWORD *v56; // rdx
-  __int64 v57; // r12
-  const struct tagWND *v58; // rbx
-  __int64 v59; // r14
-  __int64 v60; // r15
-  int v61; // r8d
+  __int64 v56; // r12
+  const struct tagWND *v57; // rbx
+  __int64 v58; // r14
+  __int64 v59; // r15
+  int v60; // r8d
+  _QWORD *v61; // rdx
   int WindowCloakState; // eax
   int v63; // r8d
   int v64; // eax
@@ -456,64 +456,67 @@ __int64 __fastcall xxxSwitchDesktop(__int64 a1, __int64 a2, char a3, int a4)
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 4243);
       }
       GreResumeDirectDraw(*(_QWORD *)(gpDispInfo + 40LL), v55);
-      v57 = a2 + 88;
-      v58 = *(const struct tagWND **)(a2 + 88);
-      if ( !v58
+      v56 = a2 + 88;
+      v57 = *(const struct tagWND **)(a2 + 88);
+      if ( !v57
         || (*(_BYTE *)(_HMPheFromObject(*(_QWORD *)(a2 + 88)) + 25) & 1) != 0
-        || (*(_BYTE *)(*((_QWORD *)v58 + 5) + 232LL) & 0x40) != 0 && (GetWindowCloakState(v58) & 2) != 0
-        || *(_QWORD *)(*(_QWORD *)(a2 + 8) + 176LL) == *(_QWORD *)(*((_QWORD *)v58 + 2) + 432LL)
-        && (GetWindowCloakState(v58) & 1) != 0 )
+        || (*(_BYTE *)(*((_QWORD *)v57 + 5) + 232LL) & 0x40) != 0 && (GetWindowCloakState(v57) & 2) != 0
+        || *(_QWORD *)(*(_QWORD *)(a2 + 8) + 176LL) == *(_QWORD *)(*((_QWORD *)v57 + 2) + 432LL)
+        && (GetWindowCloakState(v57) & 1) != 0 )
       {
-        v58 = *(const struct tagWND **)(*(_QWORD *)(*(_QWORD *)(a2 + 8) + 24LL) + 112LL);
-        if ( v58 )
+        v57 = *(const struct tagWND **)(*(_QWORD *)(*(_QWORD *)(a2 + 8) + 24LL) + 112LL);
+        if ( v57 )
         {
           do
           {
-            v59 = *(_QWORD *)(*(_QWORD *)(a2 + 8) + 176LL);
-            v60 = *(_QWORD *)(*((_QWORD *)v58 + 2) + 432LL);
-            if ( !IsNonImmersiveBand((__int64)v58, v56, 0LL)
-              || v59 == v60
-              || (v56 = (_QWORD *)((char *)v58 + 40), (*(_BYTE *)(*((_QWORD *)v58 + 5) + 232LL) & 0x40) != 0) )
+            v58 = *(_QWORD *)(*(_QWORD *)(a2 + 8) + 176LL);
+            v59 = *(_QWORD *)(*((_QWORD *)v57 + 2) + 432LL);
+            if ( IsNonImmersiveBand((__int64)v57) && v58 != v59 )
             {
-              WindowCloakState = GetWindowCloakState(v58);
-              if ( v59 != v60 || (v63 = 1, (WindowCloakState & 1) == 0) )
+              v61 = (_QWORD *)((char *)v57 + 40);
+              if ( (*(_BYTE *)(*((_QWORD *)v57 + 5) + 232LL) & 0x40) == 0 )
               {
-                v63 = 0;
-              }
-              v56 = (_QWORD *)((char *)v58 + 40);
-              if ( WindowCloakState || (v64 = 0, (*(_BYTE *)(*v56 + 27LL) & 8) != 0) )
-              {
-                v64 = 1;
-              }
-              if ( v63 || (v61 = 0, v64) )
-              {
-                v61 = 1;
+                goto LABEL_127;
               }
             }
-            LOBYTE(v56) = *(_BYTE *)(*v56 + 31LL) & 0x18;
-            if ( (_BYTE)v56 == 16 && !v61 )
+            WindowCloakState = GetWindowCloakState(v57);
+            if ( v58 != v59 || (v63 = 1, (WindowCloakState & 1) == 0) )
+            {
+              v63 = 0;
+            }
+            v61 = (_QWORD *)((char *)v57 + 40);
+            if ( WindowCloakState || (v64 = 0, (*(_BYTE *)(*v61 + 27LL) & 8) != 0) )
+            {
+              v64 = 1;
+            }
+            if ( v63 || (v60 = 0, v64) )
+            {
+              v60 = 1;
+            }
+LABEL_127:
+            if ( (*(_BYTE *)(*v61 + 31LL) & 0x18) == 0x10 && !v60 )
             {
               break;
             }
-            v58 = (const struct tagWND *)*((_QWORD *)v58 + 11);
+            v57 = (const struct tagWND *)*((_QWORD *)v57 + 11);
           }
-          while ( v58 );
-          v57 = a2 + 88;
+          while ( v57 );
+          v56 = a2 + 88;
         }
       }
-      HMAssignmentUnlock(v57);
-      if ( v58 )
+      HMAssignmentUnlock(v56);
+      if ( v57 )
       {
-        if ( !gbIgnoreStressedOutStuff && *(_QWORD *)(*((_QWORD *)v58 + 2) + 464LL) != grpdeskRitInput )
+        if ( !gbIgnoreStressedOutStuff && *(_QWORD *)(*((_QWORD *)v57 + 2) + 464LL) != grpdeskRitInput )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 4351);
         }
         v68 = (PETHREAD *)v91;
         *(_QWORD *)&v96 = *(_QWORD *)(v91 + 424);
         *(_QWORD *)(v91 + 424) = &v96;
-        *((_QWORD *)&v96 + 1) = v58;
-        HMLockObject((__int64)v58);
-        xxxSetForegroundWindow2((__int64)v58, v68, 0x20u);
+        *((_QWORD *)&v96 + 1) = v57;
+        HMLockObject((__int64)v57);
+        xxxSetForegroundWindow2((__int64)v57, v68, 0x20u);
         ThreadUnlock1(v70, v69, v71);
       }
       else

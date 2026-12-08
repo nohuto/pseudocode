@@ -11,27 +11,22 @@
 // Hidden C++ exception states: #wind=1
 SnapLayoutProvider *__fastcall SnapLayoutProvider::SnapLayoutProvider(
         SnapLayoutProvider *this,
-        struct IImmersiveMonitorManager *a2,
-        __int64 a3)
+        struct IImmersiveMonitorManager *a2)
 {
-  __int64 v4; // rcx
-  __int64 v5; // r9
+  __int64 v3; // rcx
+  __int64 v4; // r9
 
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager,std::tuple<IPenMenuSystemTrayManager>>::producers_base<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager,std::tuple<IPenMenuSystemTrayManager>>(
-    this,
-    (__int64)a2,
-    a3,
-    (__int64)a2);
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager,std::tuple<IPenMenuSystemTrayManager>>::producers_base<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager,std::tuple<IPenMenuSystemTrayManager>>(this);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v4 + 16), 1LL);
+  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v3 + 16), 1LL);
   *(_QWORD *)this = &SnapLayoutProvider::`vftable'{for `winrt::impl::producers_base<SnapLayoutProvider,std::tuple<IInspectable>>'};
   *((_QWORD *)this + 1) = &winrt::impl::heap_implements<SnapLayoutProvider>::`vftable'{for `winrt::impl::root_implements<SnapLayoutProvider,IInspectable>'};
   *((_DWORD *)this + 6) = 0;
   *((_QWORD *)this + 4) = 0LL;
-  *((_QWORD *)this + 5) = v5;
-  if ( v5 )
+  *((_QWORD *)this + 5) = v4;
+  if ( v4 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
   }
   *((_QWORD *)this + 6) = 0LL;
   *((_QWORD *)this + 7) = 0LL;

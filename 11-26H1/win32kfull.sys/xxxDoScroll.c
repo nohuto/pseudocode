@@ -24,14 +24,12 @@ void __fastcall xxxDoScroll(struct tagWND *a1, struct tagWND *a2, unsigned __int
   char v11; // r15
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
   __int64 UserSessionState; // rax
-  __int64 v17; // rdx
-  __int64 v18; // [rsp+20h] [rbp-A8h]
-  __int64 v19; // [rsp+28h] [rbp-A0h]
-  __int64 v20; // [rsp+30h] [rbp-98h]
-  __int64 v21; // [rsp+38h] [rbp-90h]
+  __int64 v15; // rdx
+  __int64 v16; // [rsp+20h] [rbp-A8h]
+  __int64 v17; // [rsp+28h] [rbp-A0h]
+  __int64 v18; // [rsp+30h] [rbp-98h]
+  __int64 v19; // [rsp+38h] [rbp-90h]
   ULONG_PTR BugCheckParameter3[10]; // [rsp+78h] [rbp-50h] BYREF
 
   v5 = a4;
@@ -46,16 +44,16 @@ void __fastcall xxxDoScroll(struct tagWND *a1, struct tagWND *a2, unsigned __int
   if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
     GetScrollRequestCodeString(a3, a5);
-    UserSessionState = W32GetUserSessionState(v13, v12, v14, v15);
+    UserSessionState = W32GetUserSessionState(v13, v12);
     WPP_RECORDER_AND_TRACE_SF_qqsdl(
       WPP_GLOBAL_Control->Logger,
       v10,
       v11,
       *(void **)(UserSessionState + 70528),
+      v16,
+      v17,
       v18,
-      v19,
-      v20,
-      v21);
+      v19);
     v5 = a4;
   }
   Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)a2);
@@ -65,5 +63,5 @@ void __fastcall xxxDoScroll(struct tagWND *a1, struct tagWND *a2, unsigned __int
   }
   xxxSendMessage(a2, (unsigned int)(a5 != 0) + 276, a3 | (v5 << 16), v9);
   xxxWindowEvent(0x800Eu, (__int64 *)a2, (a5 != 0) - 6, 0, 1);
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v17);
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v15);
 }

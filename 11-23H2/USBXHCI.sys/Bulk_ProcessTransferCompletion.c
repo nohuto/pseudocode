@@ -18,23 +18,22 @@ void __fastcall Bulk_ProcessTransferCompletion(__int64 a1)
   KIRQL v3; // al
   __int64 ***v4; // rdi
   KIRQL v5; // al
-  __int64 v6; // r8
-  __int64 v7; // rdx
-  int v8; // edx
-  __int64 v9; // rcx
-  char v10[4]; // [rsp+28h] [rbp-30h]
-  char v11[4]; // [rsp+30h] [rbp-28h]
-  char v12[4]; // [rsp+38h] [rbp-20h]
-  __int64 **v13; // [rsp+40h] [rbp-18h] BYREF
-  __int64 ***v14; // [rsp+48h] [rbp-10h]
+  KIRQL v6; // r8
+  int v7; // edx
+  __int64 v8; // rcx
+  char v9[4]; // [rsp+28h] [rbp-30h]
+  char v10[4]; // [rsp+30h] [rbp-28h]
+  char v11[4]; // [rsp+38h] [rbp-20h]
+  __int64 **v12; // [rsp+40h] [rbp-18h] BYREF
+  __int64 ***v13; // [rsp+48h] [rbp-10h]
 
   v1 = 0;
   v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01023 + 1616))(
          WdfDriverGlobals,
          a1,
          off_1C0065388);
-  v14 = &v13;
-  v13 = (__int64 **)&v13;
+  v13 = &v12;
+  v12 = (__int64 **)&v12;
   v3 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v2 + 96));
   *(_BYTE *)(v2 + 104) = v3;
   if ( *(_BYTE *)(v2 + 328) )
@@ -49,25 +48,24 @@ void __fastcall Bulk_ProcessTransferCompletion(__int64 a1)
     {
       if ( *v4 != (__int64 **)v4 )
       {
-        *v14 = *v4;
-        (*v4)[1] = (__int64 *)v14;
-        **(_QWORD **)(v2 + 408) = &v13;
-        v14 = *(__int64 ****)(v2 + 408);
+        *v13 = *v4;
+        (*v4)[1] = (__int64 *)v13;
+        **(_QWORD **)(v2 + 408) = &v12;
+        v13 = *(__int64 ****)(v2 + 408);
         *(_QWORD *)(v2 + 408) = v2 + 400;
         *v4 = (__int64 **)v4;
       }
       KeReleaseSpinLock((PKSPIN_LOCK)(v2 + 96), *(_BYTE *)(v2 + 104));
-      Bulk_CompleteTransfers(v2, &v13);
+      Bulk_CompleteTransfers(v2, &v12);
       v5 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v2 + 96));
       *(_BYTE *)(v2 + 104) = v5;
-      LOBYTE(v6) = v5;
+      v6 = v5;
     }
     while ( *v4 != (__int64 **)v4 );
-    v7 = *(unsigned int *)(v2 + 324);
-    if ( (v7 & 0x40) != 0 && !Bulk_DoesDriverOwnRequests((_QWORD *)v2, v7, v6) )
+    if ( (*(_DWORD *)(v2 + 324) & 0x40) != 0 && !Bulk_DoesDriverOwnRequests((_QWORD *)v2) )
     {
       v1 = 1;
-      *(_DWORD *)(v2 + 324) = v8 & 0xFFFFFFBF;
+      *(_DWORD *)(v2 + 324) = v7 & 0xFFFFFFBF;
     }
     *(_BYTE *)(v2 + 328) = 0;
     KeReleaseSpinLock((PKSPIN_LOCK)(v2 + 96), v6);
@@ -77,19 +75,19 @@ void __fastcall Bulk_ProcessTransferCompletion(__int64 a1)
       {
         if ( WPP_GLOBAL_Control->AutoLogVerboseEnabled )
         {
-          v9 = *(_QWORD *)(v2 + 56);
-          *(_DWORD *)v12 = *(_DWORD *)(v2 + 64);
-          *(_DWORD *)v11 = *(_DWORD *)(v9 + 144);
-          *(_DWORD *)v10 = *(unsigned __int8 *)(*(_QWORD *)(v2 + 48) + 135LL);
+          v8 = *(_QWORD *)(v2 + 56);
+          *(_DWORD *)v11 = *(_DWORD *)(v2 + 64);
+          *(_DWORD *)v10 = *(_DWORD *)(v8 + 144);
+          *(_DWORD *)v9 = *(unsigned __int8 *)(*(_QWORD *)(v2 + 48) + 135LL);
           WPP_RECORDER_SF_DDD(
-            *(PVOID *)(v9 + 80),
+            *(PVOID *)(v8 + 80),
             5u,
             0xEu,
             0x10u,
             (LPGUID)&WPP_92c598da33ef340e00f5370896d293ba_Traceguids,
+            *(_DWORD *)v9,
             *(_DWORD *)v10,
-            *(_DWORD *)v11,
-            *(_DWORD *)v12);
+            *(_DWORD *)v11);
         }
       }
       TR_TransfersReclaimed(v2);

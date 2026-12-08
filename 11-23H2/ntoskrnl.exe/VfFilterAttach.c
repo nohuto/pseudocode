@@ -46,7 +46,7 @@ void __fastcall VfFilterAttach(PDEVICE_OBJECT TargetDevice, int a2)
       AttachedDevice = IoGetAttachedDevice(TargetDevice);
       if ( AttachedDevice->DriverObject != v4 )
       {
-        if ( !(unsigned __int8)HviIsAnyHypervisorPresent()
+        if ( !HviIsAnyHypervisorPresent()
           || (DriverSection = (char *)AttachedDevice->DriverObject->DriverSection) == 0LL
           || (v9 = (const UNICODE_STRING *)(DriverSection + 88), !RtlEqualUnicodeString(&VfVidName, v9, 1u))
           && !RtlEqualUnicodeString(&VfSynth3DvscName, v9, 1u)

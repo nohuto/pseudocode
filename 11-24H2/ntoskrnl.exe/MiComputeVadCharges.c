@@ -29,7 +29,7 @@ __int64 __fastcall MiComputeVadCharges(__int64 a1, __int64 a2)
     v6 = *(_DWORD *)(v2 + 48);
     v7 = 0LL;
     *(_QWORD *)(a2 + 16) = 136LL;
-    if ( (v6 & 0x200000) == 0 && !MiVadPureReserve(v2, a2, 0LL) )
+    if ( (v6 & 0x200000) == 0 && !MiVadPureReserve(v2) )
     {
       *(_QWORD *)(a2 + 8) = 8
                           * ((*(unsigned int *)(v2 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v2 + 33) << 32))
@@ -41,7 +41,7 @@ __int64 __fastcall MiComputeVadCharges(__int64 a1, __int64 a2)
     {
       if ( (v6 & 0xC200000) != 0x8200000 )
       {
-        v7 = MiLocateLockedVadEvent(v2, 256, v7) + 8;
+        v7 = MiLocateLockedVadEvent(v2, 256) + 8;
       }
       result = MiComputeAweCharges(v2, v7);
     }

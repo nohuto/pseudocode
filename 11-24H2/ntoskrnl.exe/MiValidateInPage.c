@@ -62,7 +62,7 @@ __int64 __fastcall MiValidateInPage(__int64 a1)
   __int64 v37; // rcx
   __int64 v38; // rdi
   unsigned __int64 v39; // rbx
-  __int64 BugCheckOnFailure; // [rsp+20h] [rbp-98h]
+  int BugCheckOnFailure; // [rsp+20h] [rbp-98h]
   __int64 Priority; // [rsp+28h] [rbp-90h]
   _KPROCESS *Process; // [rsp+50h] [rbp-68h]
   __int64 *v43; // [rsp+58h] [rbp-60h]
@@ -269,14 +269,9 @@ LABEL_24:
     v34 = (_DWORD)i != 0;
     LODWORD(i) = -(int)i;
     v20 = (__int64)Process;
-    LODWORD(BugCheckOnFailure) = v34 ? 2 : 0;
-    v35 = SeValidateImageData(
-            v33,
-            (__int64)v19,
-            (unsigned int)((_DWORD)v9 << 12),
-            *(_QWORD *)(a1 + 96),
-            BugCheckOnFailure,
-            (__int64)Process);
+    Priority = (__int64)Process;
+    BugCheckOnFailure = v34 ? 2 : 0;
+    v35 = SeValidateImageData(v33);
     v18 = 0LL;
     if ( v35 < 0 )
     {

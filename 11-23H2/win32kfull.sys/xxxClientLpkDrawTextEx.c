@@ -34,32 +34,31 @@ __int64 __fastcall xxxClientLpkDrawTextEx(
   __int64 MaximumLength; // r8
   unsigned __int8 *v16; // rsi
   unsigned int v17; // ebx
-  __int64 v18; // rdx
-  int v19; // r12d
-  __int64 *v20; // rcx
-  __int64 v21; // rbx
-  _BYTE v22[4]; // [rsp+60h] [rbp-358h] BYREF
-  int v23; // [rsp+64h] [rbp-354h] BYREF
-  __int64 v24; // [rsp+68h] [rbp-350h] BYREF
+  int v18; // r12d
+  __int64 *v19; // rcx
+  __int64 v20; // rbx
+  _BYTE v21[4]; // [rsp+60h] [rbp-358h] BYREF
+  int v22; // [rsp+64h] [rbp-354h] BYREF
+  __int64 v23; // [rsp+68h] [rbp-350h] BYREF
   ULONG_PTR RegionSize; // [rsp+70h] [rbp-348h] BYREF
   UNICODE_STRING DestinationString; // [rsp+78h] [rbp-340h] BYREF
-  __int64 v27; // [rsp+88h] [rbp-330h]
-  _QWORD v28[3]; // [rsp+90h] [rbp-328h] BYREF
-  __int128 v29; // [rsp+A8h] [rbp-310h] BYREF
-  __int64 v30; // [rsp+B8h] [rbp-300h]
-  unsigned __int8 v31[176]; // [rsp+D0h] [rbp-2E8h] BYREF
-  unsigned __int8 v32[512]; // [rsp+180h] [rbp-238h] BYREF
+  __int64 v26; // [rsp+88h] [rbp-330h]
+  _QWORD v27[3]; // [rsp+90h] [rbp-328h] BYREF
+  __int128 v28; // [rsp+A8h] [rbp-310h] BYREF
+  __int64 v29; // [rsp+B8h] [rbp-300h]
+  unsigned __int8 v30[176]; // [rsp+D0h] [rbp-2E8h] BYREF
+  unsigned __int8 v31[512]; // [rsp+180h] [rbp-238h] BYREF
 
-  LODWORD(v27) = a2;
+  LODWORD(v26) = a2;
   RegionSize = (ULONG_PTR)a1;
-  memset_0(v31, 0, 0xA8uLL);
-  v28[0] = 0LL;
-  v23 = 0;
-  v24 = 0LL;
+  memset_0(v30, 0, 0xA8uLL);
+  v27[0] = 0LL;
+  v22 = 0;
+  v23 = 0LL;
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, a4);
-  v13 = CreateCompatiblePublicDC((HDC)a1, &v24);
-  v28[2] = v13;
+  v13 = CreateCompatiblePublicDC((HDC)a1, &v23);
+  v27[2] = v13;
   if ( !v13 )
   {
     return 0LL;
@@ -69,26 +68,26 @@ __int64 __fastcall xxxClientLpkDrawTextEx(
   {
     MaximumLength = 2LL * a5 + 2;
   }
-  v16 = AllocCallbackMessage(168, 1u, MaximumLength, v32, 1, 0x200uLL);
-  v28[1] = v16;
+  v16 = AllocCallbackMessage(168, 1u, MaximumLength, v31, 1, 0x200uLL);
+  v27[1] = v16;
   if ( !v16 )
   {
     if ( v13 != (HDC)a1 )
     {
       GreDeleteDC((__int64)v13);
-      GreDeleteObject(v24);
+      GreDeleteObject(v23);
     }
     return 0LL;
   }
   PtiCurrentShared();
+  v28 = 0LL;
   v29 = 0LL;
-  v30 = 0LL;
-  if ( v16 != v31 && v16 != v32 )
+  if ( v16 != v30 && v16 != v31 )
   {
-    PushW32ThreadLock((__int64)v16, &v29, (__int64)Win32FreePool);
+    PushW32ThreadLock((__int64)v16, &v28, (__int64)Win32FreePool);
   }
   *((_QWORD *)v16 + 7) = v13;
-  *((_DWORD *)v16 + 16) = v27;
+  *((_DWORD *)v16 + 16) = v26;
   *((_DWORD *)v16 + 17) = a3;
   *((_DWORD *)v16 + 18) = a5;
   *((_DWORD *)v16 + 19) = a6;
@@ -111,16 +110,16 @@ __int64 __fastcall xxxClientLpkDrawTextEx(
     goto LABEL_21;
   }
   v17 = GreSaveDCInternal(a1, 1);
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v22, v18);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v21);
   EtwTraceBeginCallback(79LL);
   *((_QWORD *)v16 + 2) = 0LL;
-  v19 = KeUserModeCallback(79LL, (__int64)v16, *(unsigned int *)v16, (__int64)v28, (__int64)&v23);
+  v18 = KeUserModeCallback(79LL, (__int64)v16, *(unsigned int *)v16, (__int64)v27, (__int64)&v22);
   EtwTraceEndCallback(79LL);
-  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v22);
+  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v21);
   GreRestoreDC((__int64)a1, v17);
   if ( v13 != (HDC)a1 )
   {
-    if ( v19 < 0 )
+    if ( v18 < 0 )
     {
       goto LABEL_21;
     }
@@ -137,33 +136,33 @@ __int64 __fastcall xxxClientLpkDrawTextEx(
       0,
       0);
   }
-  if ( v19 >= 0 && v23 == 24 )
+  if ( v18 >= 0 && v22 == 24 )
   {
-    v20 = (__int64 *)v28[0];
-    if ( (unsigned __int64)(v28[0] + 8LL) < v28[0] || v28[0] + 8LL > MmUserProbeAddress )
+    v19 = (__int64 *)v27[0];
+    if ( (unsigned __int64)(v27[0] + 8LL) < v27[0] || v27[0] + 8LL > MmUserProbeAddress )
     {
-      v20 = (__int64 *)MmUserProbeAddress;
+      v19 = (__int64 *)MmUserProbeAddress;
     }
-    v21 = *v20;
-    v27 = *v20;
+    v20 = *v19;
+    v26 = *v19;
     goto LABEL_22;
   }
 LABEL_21:
-  LODWORD(v21) = 0;
+  LODWORD(v20) = 0;
 LABEL_22:
   if ( v13 != (HDC)a1 )
   {
     GreDeleteDC((__int64)v13);
-    GreDeleteObject(v24);
+    GreDeleteObject(v23);
   }
-  if ( v16 != v31 && v16 != v32 )
+  if ( v16 != v30 && v16 != v31 )
   {
     if ( *((_QWORD *)v16 + 4) )
     {
       RegionSize = 0LL;
       ZwFreeVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, (PVOID *)v16 + 4, &RegionSize, 0x8000u);
     }
-    PopAndFreeAlwaysW32ThreadLock((__int64)&v29);
+    PopAndFreeAlwaysW32ThreadLock((__int64)&v28);
   }
-  return (unsigned int)v21;
+  return (unsigned int)v20;
 }

@@ -77,7 +77,7 @@ LABEL_4:
     v12 = *((_QWORD *)v10 + 1);
     if ( v12 )
     {
-      v11 = PsReferencePartitionByHandle(v12, 1u, a4, 'LQmS', v19);
+      v11 = PsReferencePartitionByHandle(v12, 1, a4, 'LQmS', v19);
       if ( v11 < 0 )
       {
         goto LABEL_33;

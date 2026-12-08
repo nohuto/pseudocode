@@ -15,8 +15,7 @@
 char __fastcall MultitaskingSettingsTelemetry::IsEnabled()
 {
   wil::TraceLoggingProvider *v0; // rax
-  __int64 v1; // r8
 
   v0 = MultitaskingSettingsTelemetry::Instance();
-  return wil::TraceLoggingProvider::IsEnabled_(v0, 0, v1);
+  return wil::TraceLoggingProvider::IsEnabled_(v0, 0);
 }

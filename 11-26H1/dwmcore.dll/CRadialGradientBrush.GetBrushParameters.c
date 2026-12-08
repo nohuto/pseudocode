@@ -64,7 +64,7 @@ __int64 __fastcall CRadialGradientBrush::GetBrushParameters(
   __int64 v39; // [rsp+90h] [rbp-31h] BYREF
   float v40; // [rsp+98h] [rbp-29h]
   float v41; // [rsp+9Ch] [rbp-25h]
-  __int128 v42; // [rsp+A0h] [rbp-21h] BYREF
+  __int128 v42; // [rsp+A0h] [rbp-21h]
   __int64 v43; // [rsp+B0h] [rbp-11h]
   unsigned __int64 v44; // [rsp+B8h] [rbp-9h] BYREF
   float v45; // [rsp+C0h] [rbp-1h]
@@ -128,11 +128,7 @@ __int64 __fastcall CRadialGradientBrush::GetBrushParameters(
   }
   v43 = 0LL;
   v42 = 0LL;
-  CurrentSurface = CGradientBrush::InferVisualToTextureTransform(
-                     (__int64)this,
-                     (__int64)&v44,
-                     (__int64)&v35,
-                     (__int64)&v42);
+  CurrentSurface = CGradientBrush::InferVisualToTextureTransform((__int64)this, (__int64)&v44, (__int64)&v35);
   if ( CurrentSurface < 0 )
   {
     v28 = 63;

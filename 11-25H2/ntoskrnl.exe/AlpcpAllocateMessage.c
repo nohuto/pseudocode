@@ -97,7 +97,7 @@ LABEL_6:
     *(_BYTE *)(v7 + 16) = v6 | v9 & 0xFD;
     if ( v7 != -48 )
     {
-      v10 = KeAbPreAcquire(v7 + 32, 0LL, 0LL);
+      v10 = KeAbPreAcquire(v7 + 32, 0LL);
       v11 = v10;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 - 16), 0LL) )
       {
@@ -128,7 +128,7 @@ LABEL_6:
       {
         goto LABEL_28;
       }
-      v15 = KeAbPreAcquire((__int64)&AlpcpMessageLogLock, 0LL, 0LL);
+      v15 = KeAbPreAcquire((__int64)&AlpcpMessageLogLock, 0LL);
       v16 = v15;
       if ( _interlockedbittestandset64((volatile signed __int32 *)&AlpcpMessageLogLock, 0LL) )
       {

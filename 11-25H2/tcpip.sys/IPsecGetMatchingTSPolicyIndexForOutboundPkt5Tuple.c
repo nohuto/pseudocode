@@ -28,7 +28,7 @@ __int64 __fastcall IPsecGetMatchingTSPolicyIndexForOutboundPkt5Tuple(_DWORD *a1,
   *a3 = 0;
   v16 = 0LL;
   v15 = 0LL;
-  if ( (unsigned int)IPSecIsOutboundContextFwdPath(a1, (__int64)a1) )
+  if ( (unsigned int)IPSecIsOutboundContextFwdPath(a1) )
   {
     v7 = 8LL;
     if ( v6 != 4 )

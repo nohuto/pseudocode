@@ -17,7 +17,7 @@ LONG PopCheckPowerSourceAfterRtcWakeCancel()
   result = KeWaitForSingleObject(&PopCheckPowerSourceAfterRtcWakeCompleted, Executive, 0, 0, &Timeout);
   if ( result )
   {
-    if ( KeCancelTimer2((__int64)&PopCheckPowerSourceAfterRtcWakeTimer, 0LL) )
+    if ( KeCancelTimer2((__int64)&PopCheckPowerSourceAfterRtcWakeTimer) )
     {
       return KeSetEvent(&PopCheckPowerSourceAfterRtcWakeCompleted, 0, 0);
     }

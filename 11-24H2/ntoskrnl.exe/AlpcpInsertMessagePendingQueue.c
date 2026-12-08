@@ -21,7 +21,7 @@ __int64 __fastcall AlpcpInsertMessagePendingQueue(__int64 a1, __int64 a2)
   int v7; // eax
 
   v2 = (unsigned __int64 *)(a1 + 176);
-  v5 = KeAbPreAcquire(a1 + 176, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a1 + 176, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

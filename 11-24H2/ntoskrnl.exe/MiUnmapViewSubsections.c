@@ -32,19 +32,18 @@ void __fastcall MiUnmapViewSubsections(ULONG_PTR a1, ULONG_PTR a2, __int64 a3)
   __int64 v14; // r8
   ULONG_PTR v15; // r10
   __int64 v16; // r9
-  ULONG *v17; // rdx
-  ULONG *v18; // rax
-  __int64 v19; // rax
+  ULONG *v17; // rax
+  __int64 v18; // rax
   __int64 SubsectionHoldingCrossPartitionReferences; // rax
-  int v21; // r11d
-  __int64 *v22; // rcx
-  int v23; // r11d
-  __int64 v24; // rbx
-  __int64 v25; // [rsp+88h] [rbp+20h]
+  int v20; // r11d
+  __int64 *v21; // rcx
+  int v22; // r11d
+  __int64 v23; // rbx
+  __int64 v24; // [rsp+88h] [rbp+20h]
 
   v3 = 0LL;
-  v25 = *(_QWORD *)(a1 + 64);
-  v7 = v25 != 0;
+  v24 = *(_QWORD *)(a1 + 64);
+  v7 = v24 != 0;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( KiIrqlFlags )
@@ -103,45 +102,40 @@ void __fastcall MiUnmapViewSubsections(ULONG_PTR a1, ULONG_PTR a2, __int64 a3)
           && (*(_BYTE *)(v14 + 62) & 0xC) == 0
           && (*(_QWORD *)(v14 + 64) || (*(_DWORD *)(v14 + 92) & 0x10000) == 0) )
         {
-          v17 = (ULONG *)*((_QWORD *)qword_140E30108 + (*(_WORD *)(v14 + 60) & 0x3FF));
           if ( (v11 & 0x10) != 0 )
           {
-            v18 = 0LL;
+            v17 = 0LL;
           }
           else
           {
-            v18 = v11 < 0
+            v17 = v11 < 0
                 ? &MiSystemPartition
                 : (ULONG *)*((_QWORD *)qword_140E30108
                            + HIWORD(KeGetCurrentThread()->ApcState.Process[2].ProcessListEntry.Blink));
           }
-          if ( v18 != v17 )
+          if ( v17 != *((ULONG **)qword_140E30108 + (*(_WORD *)(v14 + 60) & 0x3FF)) )
           {
-            SubsectionHoldingCrossPartitionReferences = MiGetSubsectionHoldingCrossPartitionReferences(
-                                                          a2,
-                                                          v17,
-                                                          v14,
-                                                          0LL);
-            v21 = *(_DWORD *)(MiGetSubsectionHoldingCrossPartitionReferences(SubsectionHoldingCrossPartitionReferences)
+            SubsectionHoldingCrossPartitionReferences = MiGetSubsectionHoldingCrossPartitionReferences(a2);
+            v20 = *(_DWORD *)(MiGetSubsectionHoldingCrossPartitionReferences(SubsectionHoldingCrossPartitionReferences)
                             + 48) & 0x3FFFFFFF;
-            if ( v21 != 0x3FFFFFFF )
+            if ( v20 != 0x3FFFFFFF )
             {
-              MiUpdateSubsectionCrossPartitionRefs((_DWORD *)v15, v21 - 1);
-              if ( v23 == 1 )
+              MiUpdateSubsectionCrossPartitionRefs((_DWORD *)v15, v20 - 1);
+              if ( v22 == 1 )
               {
-                v16 = MiComputeCrossPartitionSectionCharges(v22);
+                v16 = MiComputeCrossPartitionSectionCharges(v21);
               }
             }
           }
         }
         if ( *(_QWORD *)(v14 + 64) && (*(_DWORD *)(v14 + 56) & 0x20) == 0 && (*(_DWORD *)(v15 + 32) & 0x10000) == 0 )
         {
-          v19 = *(_QWORD *)(v15 + 80);
-          if ( !v19 )
+          v18 = *(_QWORD *)(v15 + 80);
+          if ( !v18 )
           {
             KeBugCheckEx(0x1Au, 0x42001uLL, v15, 0LL, 0LL);
           }
-          *(_QWORD *)(v15 + 80) = v19 - 1;
+          *(_QWORD *)(v15 + 80) = v18 - 1;
         }
         v12 += v16;
         if ( v13 && !*(_QWORD *)(a2 + 80) && (*(_DWORD *)(a2 + 32) & 0x10000) == 0 )
@@ -160,7 +154,7 @@ void __fastcall MiUnmapViewSubsections(ULONG_PTR a1, ULONG_PTR a2, __int64 a3)
       }
     }
     while ( a2 );
-    v7 = v25 != 0;
+    v7 = v24 != 0;
     v3 = v12;
   }
   *(__m128i *)(a1 + 40) = _mm_add_epi64(
@@ -168,14 +162,14 @@ void __fastcall MiUnmapViewSubsections(ULONG_PTR a1, ULONG_PTR a2, __int64 a3)
                             _mm_loadu_si128((const __m128i *)(a1 + 40)));
   if ( v3 )
   {
-    v24 = *((_QWORD *)qword_140E30108 + (*(_WORD *)(a1 + 60) & 0x3FF));
+    v23 = *((_QWORD *)qword_140E30108 + (*(_WORD *)(a1 + 60) & 0x3FF));
     MiCheckControlArea(a1, CurrentIrql);
-    if ( v25 )
+    if ( v24 )
     {
-      MiReturnCommit(v24, v3, 0);
+      MiReturnCommit(v23, v3, 0);
     }
-    MiReturnResident(v24, v3);
-    MiReturnCrossPartitionCharges(v24, 0, v7, v3);
+    MiReturnResident(v23, v3);
+    MiReturnCrossPartitionCharges(v23, 0, v7, v3);
   }
   else
   {

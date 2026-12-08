@@ -75,7 +75,7 @@ unsigned __int64 __fastcall CmpGetKeyNodeForKcb(__int64 a1, unsigned int *a2, ch
     HvpReleaseCellPaged(v9, a2);
   }
   v11 = (signed __int64 *)(*(_QWORD *)(a1 + 32) + 72LL);
-  v12 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+  v12 = KeAbPreAcquire((__int64)v11, 0LL);
   if ( _InterlockedCompareExchange64(v11, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v11, 0, v12, (__int64)v11);

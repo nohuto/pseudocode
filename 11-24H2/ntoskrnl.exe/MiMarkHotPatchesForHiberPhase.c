@@ -37,7 +37,7 @@ __int64 __fastcall MiMarkHotPatchesForHiberPhase(__int64 a1)
   result = MiEnumerateBasePatches(v1, (__int64)MiMarkHotPatchForHiberPhase, 0LL);
   if ( qword_140E37620 == v1 )
   {
-    return MiMarkHotPatchForHiberPhase(qword_140E37618, 0LL);
+    return MiMarkHotPatchForHiberPhase(qword_140E37618);
   }
   return result;
 }

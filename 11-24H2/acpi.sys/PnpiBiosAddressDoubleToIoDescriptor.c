@@ -31,7 +31,7 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
   const void **v13; // rdi
   _IO_RESOURCE_DESCRIPTOR *v14; // rdi
   unsigned int v15; // eax
-  __int64 v16; // r9
+  unsigned int v16; // r9d
   __int64 v17; // rdx
   int v18; // r15d
   unsigned int v19; // r12d
@@ -39,7 +39,7 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
   unsigned int v21; // r15d
   int v22; // eax
   unsigned int v23; // [rsp+40h] [rbp-48h]
-  int v24; // [rsp+44h] [rbp-44h]
+  unsigned int v24; // [rsp+44h] [rbp-44h]
   _IO_RESOURCE_DESCRIPTOR *v25; // [rsp+48h] [rbp-40h] BYREF
   __int64 v26; // [rsp+90h] [rbp+8h] BYREF
   __int64 v27; // [rsp+98h] [rbp+10h]
@@ -114,7 +114,7 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
         *(unsigned __int16 *)(BugCheckParameter2 + 1));
     }
     v15 = *(_DWORD *)(BugCheckParameter2 + 18);
-    v16 = *(unsigned int *)(BugCheckParameter2 + 10);
+    v16 = *(_DWORD *)(BugCheckParameter2 + 10);
     v17 = *(unsigned int *)(BugCheckParameter2 + 14);
     v18 = *(_DWORD *)(BugCheckParameter2 + 6) + 1;
     v19 = *(_DWORD *)(BugCheckParameter2 + 22);
@@ -124,8 +124,8 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
     v23 = v17;
     if ( v15 )
     {
-      ACPIInitIgnoreResourceMapDescriptor((unsigned int)v16, v17, v15, v16);
-      LODWORD(v16) = v26;
+      ACPIInitIgnoreResourceMapDescriptor(v16, v17, v15);
+      v16 = v26;
       LODWORD(v17) = v23;
     }
     v20 = BugCheckParameter2[4];
@@ -142,11 +142,11 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
             0xDu,
             0x10u,
             (LPGUID)&WPP_acc401d4e49f33dc1a5cdf16911e1587_Traceguids);
-          LODWORD(v16) = v26;
+          v16 = v26;
         }
         v19 = v21;
       }
-      if ( ((unsigned int)v16 & *(_DWORD *)(BugCheckParameter2 + 6)) != 0 )
+      if ( (v16 & *(_DWORD *)(BugCheckParameter2 + 6)) != 0 )
       {
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
@@ -156,7 +156,7 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
             0xDu,
             0x11u,
             (LPGUID)&WPP_acc401d4e49f33dc1a5cdf16911e1587_Traceguids);
-          LODWORD(v16) = v26;
+          v16 = v26;
         }
         v18 = 1;
       }

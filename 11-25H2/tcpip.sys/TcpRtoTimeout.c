@@ -393,7 +393,7 @@ LABEL_34:
     TcpTcbChangeCongestionState(a1, 2);
     if ( (*(_BYTE *)(a1 + 792) & 7) == 6 )
     {
-      Bbr2SetCongestionState((_DWORD *)a1, 2LL);
+      Bbr2SetCongestionState((_DWORD *)a1, 2);
     }
     if ( (*(_BYTE *)(a1 + 776) & 4) != 0 )
     {

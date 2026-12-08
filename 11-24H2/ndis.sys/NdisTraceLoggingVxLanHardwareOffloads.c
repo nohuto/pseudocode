@@ -24,7 +24,7 @@ void __fastcall NdisTraceLoggingVxLanHardwareOffloads(struct _NDIS_MINIPORT_BLOC
   char v14; // [rsp+A0h] [rbp+20h] BYREF
   char v15; // [rsp+A8h] [rbp+28h] BYREF
 
-  if ( (unsigned int)dword_14011F7E8 > 5 && tlgKeywordOn((__int64)&dword_14011F7E8, 0x200000000000LL, a2, a1) )
+  if ( (unsigned int)dword_14011F7E8 > 5 && tlgKeywordOn((__int64)&dword_14011F7E8, 0x200000000000LL) )
   {
     v4 = *(_DWORD *)(v2 + 156);
     v14 = *(_BYTE *)(v2 + 166) & 1;

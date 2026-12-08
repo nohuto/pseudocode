@@ -17,10 +17,7 @@ NTSTATUS __fastcall RtlpFcMapBuffers(__int64 a1, __int64 a2)
   do
   {
     v5 = RtlpFcSectionTypeToBufferType(v4);
-    result = RtlpFcMapSingleBuffer(
-               (_QWORD *)(a1 + 8 * ((unsigned int)v4 + 1LL + 2 * v4)),
-               (_QWORD *)(a2 + 24LL * v5),
-               (unsigned int)v4 + 1LL + 2 * v4);
+    result = RtlpFcMapSingleBuffer((_QWORD *)(a1 + 8 * ((unsigned int)v4 + 1LL + 2 * v4)), (_QWORD *)(a2 + 24LL * v5));
     if ( result < 0 )
     {
       break;

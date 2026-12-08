@@ -22,7 +22,7 @@ void __fastcall PspLockJobMemoryLimitsExclusive(__int64 a1, __int64 a2, __int64 
   if ( a1 != a2 )
   {
     v3 = (unsigned __int64 *)(a1 + 1264);
-    v4 = KeAbPreAcquire(a1 + 1264, 0LL, 0LL);
+    v4 = KeAbPreAcquire(a1 + 1264, 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
     {

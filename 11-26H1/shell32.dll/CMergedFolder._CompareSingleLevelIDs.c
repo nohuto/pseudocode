@@ -207,7 +207,7 @@ LABEL_19:
             {
               v29 = -(v28 != 0);
             }
-            v30 = SHCompareResultFromInt(v29 - v26, (unsigned int)-(v28 != 0));
+            v30 = SHCompareResultFromInt(v29 - v26);
             v23 = v51;
             SubPidl = v30;
           }
@@ -252,7 +252,7 @@ LABEL_34:
             {
               v44 = -(v42 != 0);
             }
-            v45 = SHCompareResultFromInt(v44 - v40, (unsigned int)-(v42 != 0));
+            v45 = SHCompareResultFromInt(v44 - v40);
             v36 = v51;
             SubPidl = v45;
           }

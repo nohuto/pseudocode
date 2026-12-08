@@ -10,9 +10,8 @@
  *     HMValidateHandleNoRip
  */
 
-__int64 __fastcall xxxClientCopyImage(__int64 a1, __int64 a2, int a3, int a4, int a5)
+__int64 __fastcall xxxClientCopyImage(__int64 a1, int a2, int a3, int a4, int a5)
 {
-  int v5; // edi
   int v6; // ebx
   __int64 *v7; // rcx
   __int64 result; // rax
@@ -24,7 +23,6 @@ __int64 __fastcall xxxClientCopyImage(__int64 a1, __int64 a2, int a3, int a4, in
   unsigned __int64 v14; // [rsp+70h] [rbp+8h] BYREF
   int v15; // [rsp+78h] [rbp+10h] BYREF
 
-  v5 = a2;
   v14 = 0LL;
   v15 = 0;
   v9 = a1;
@@ -32,7 +30,7 @@ __int64 __fastcall xxxClientCopyImage(__int64 a1, __int64 a2, int a3, int a4, in
   v11 = a3;
   v12 = a4;
   v13 = a5;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&a5, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&a5);
   EtwTraceBeginCallback(64LL);
   v6 = KeUserModeCallback(64LL, (__int64)&v9, 24LL, (__int64)&v14, (__int64)&v15);
   EtwTraceEndCallback(64LL);
@@ -49,7 +47,7 @@ __int64 __fastcall xxxClientCopyImage(__int64 a1, __int64 a2, int a3, int a4, in
   result = *v7;
   if ( *v7 )
   {
-    if ( v5 )
+    if ( a2 )
     {
       return HMValidateHandleNoRip(result, 3);
     }

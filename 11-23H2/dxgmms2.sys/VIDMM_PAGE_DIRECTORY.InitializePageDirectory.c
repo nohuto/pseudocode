@@ -27,12 +27,10 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::InitializePageDirectory(
   SIZE_T v16; // rax
   PVOID v17; // rax
   int VidMmObjects; // ebx
-  __int64 v20; // rbx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  const wchar_t *v23; // r9
-  __int64 v24; // rcx
-  __int64 v25; // r8
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  __int64 v22; // rcx
+  __int64 v23; // r8
 
   v4 = *(_DWORD *)this;
   v5 = *(_QWORD *)(*((_QWORD *)a2 + 11) + 40224LL) + 1616LL * ((*(_DWORD *)this >> 7) & 0x1F);
@@ -72,11 +70,9 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::InitializePageDirectory(
   *((_QWORD *)this + 5) = v15;
   if ( !v15 )
   {
-    v20 = 4859LL;
     WdLogSingleEntry1(1LL, 4859LL);
-    v23 = L"Failed to allocate DXGK_PTE";
 LABEL_19:
-    DxgkLogInternalTriageEvent(v21, 0x40000LL, v22, (__int64)v23, v20, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v20, 0x40000LL, v21);
     return 3221225495LL;
   }
   v16 = 8 * v13;
@@ -88,9 +84,7 @@ LABEL_19:
   *((_QWORD *)this + 6) = v17;
   if ( !v17 )
   {
-    v20 = 4866LL;
     WdLogSingleEntry1(1LL, 4866LL);
-    v23 = L"Failed to allocate PVIDMM_PAGE_TABLE_BASE";
     goto LABEL_19;
   }
   VidMmObjects = VIDMM_PAGE_TABLE_BASE::CreateVidMmObjects(
@@ -103,14 +97,6 @@ LABEL_19:
     return 0LL;
   }
   WdLogSingleEntry1(1LL, 4873LL);
-  DxgkLogInternalTriageEvent(
-    v24,
-    0x40000LL,
-    v25,
-    (__int64)L"Failed to create VidMm object for page directory",
-    4873LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v22, 0x40000LL, v23);
   return (unsigned int)VidMmObjects;
 }

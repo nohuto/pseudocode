@@ -16,7 +16,7 @@ __int64 __fastcall EditionPostInertiaMessage(__int64 a1, unsigned int a2, unsign
   else
   {
     return PostMessage(
-             *(_QWORD *)(a1 + 80),
+             *(struct tagWND **)(a1 + 80),
              a2,
              a3,
              (__int128 *)((WORD2(a4) << 16) | (unsigned __int64)(unsigned __int16)a4));

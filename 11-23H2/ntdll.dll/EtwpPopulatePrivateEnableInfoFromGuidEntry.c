@@ -26,7 +26,7 @@ __int64 __fastcall EtwpPopulatePrivateEnableInfoFromGuidEntry(__int64 a1)
       --v2;
     }
     while ( v2 );
-    return EtwpUpdatePrivateEnableInfo(a1, v1, 0LL);
+    return EtwpUpdatePrivateEnableInfo(a1);
   }
   return result;
 }

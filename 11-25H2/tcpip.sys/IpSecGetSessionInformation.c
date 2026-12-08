@@ -166,7 +166,7 @@ LABEL_12:
     v31 = 0LL;
     if ( (v27 & 8) == 0 || v24 )
     {
-      IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)v14, (__int64)&v31);
+      IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)v14);
     }
     else
     {

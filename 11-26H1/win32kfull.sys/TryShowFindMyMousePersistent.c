@@ -8,23 +8,22 @@
 
 void TryShowFindMyMousePersistent(void)
 {
-  int v0; // edx
-  int v1; // ecx
+  __int64 v0; // rdx
+  __int64 v1; // rcx
   int v2; // ebx
-  __int64 v3; // r8
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  void *v6; // rax
-  _DWORD *v7; // rax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  void *v5; // rax
+  _DWORD *v6; // rax
 
   v2 = *(_DWORD *)UPDWORDPointer(8248LL);
-  if ( (v2 & 2) == 0 && (*(_DWORD *)(W32GetUserSessionState(v1, v0, v3) + 68148) & 0x4000) != 0 && (v2 & 1) != 0 )
+  if ( (v2 & 2) == 0 && (*(_DWORD *)(W32GetUserSessionState(v1, v0) + 68148) & 0x4000) != 0 && (v2 & 1) != 0 )
   {
-    v6 = (void *)ReferenceDwmApiPort(v5, v4);
-    if ( (int)DwmAsyncToggleFindMyMouse(v6, 0, 0) >= 0 )
+    v5 = (void *)ReferenceDwmApiPort(v4, v3);
+    if ( (int)DwmAsyncToggleFindMyMouse(v5, 0, 0) >= 0 )
     {
-      v7 = (_DWORD *)UPDWORDPointer(8248LL);
-      *v7 |= 2u;
+      v6 = (_DWORD *)UPDWORDPointer(8248LL);
+      *v6 |= 2u;
     }
   }
 }

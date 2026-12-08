@@ -27,12 +27,12 @@ __int64 __fastcall punycode_decode(
   unsigned __int16 *v12; // r15
   wchar_t *v13; // rdi
   wchar_t *v14; // rbp
-  __int64 v15; // r9
-  wchar_t *v16; // r14
-  wchar_t *v17; // rcx
-  wchar_t *v18; // r12
-  unsigned __int16 *v19; // rsi
+  wchar_t *v15; // r14
+  wchar_t *v16; // rcx
+  wchar_t *v17; // r12
+  unsigned __int16 *v18; // rsi
   wchar_t *LabelEnd; // rax
+  unsigned __int16 v20; // r9
   unsigned __int64 v21; // r10
   int v22; // r11d
   const wchar_t *v23; // rdx
@@ -63,7 +63,7 @@ __int64 __fastcall punycode_decode(
   unsigned __int16 v48; // r11
   __int16 v49; // r11
   __int64 v50; // r10
-  unsigned __int16 *i; // r8
+  wchar_t *i; // r8
   unsigned __int16 v52; // ax
   bool v53; // zf
   int v55; // [rsp+20h] [rbp-88h]
@@ -94,22 +94,21 @@ __int64 __fastcall punycode_decode(
   v13 = Str1;
   v14 = Str1;
   v62 = v9;
-  v15 = 128LL;
   v59 = (unsigned __int64)v12;
-  v16 = &Str1[a2];
-  v17 = Str1 - 1;
-  v58 = v17;
+  v15 = &Str1[a2];
+  v16 = Str1 - 1;
+  v58 = v16;
   *a8 = v9 - 1;
-  v18 = v16 - 1;
+  v17 = v15 - 1;
   v60 = (unsigned __int64)(v12 - 1);
   while ( 1 )
   {
-    v19 = v9;
-    if ( v13 >= v16 )
+    v18 = v9;
+    if ( v13 >= v15 )
     {
       goto LABEL_107;
     }
-    LabelEnd = FindLabelEnd(v14, (unsigned __int64)v16, v11, v15);
+    LabelEnd = FindLabelEnd(v14, (unsigned __int64)v15, v11);
     v13 = LabelEnd;
     if ( LabelEnd == v14 )
     {
@@ -121,7 +120,7 @@ __int64 __fastcall punycode_decode(
     {
       return 3221227286LL;
     }
-    if ( (char *)v16 - (char *)v14 < 8 )
+    if ( (char *)v15 - (char *)v14 < 8 )
     {
       goto LABEL_80;
     }
@@ -134,7 +133,7 @@ __int64 __fastcall punycode_decode(
     v22 = 0;
     if ( v24 )
     {
-      v15 = 128LL;
+      v20 = 128;
 LABEL_80:
       if ( v12 - v9 < v13 - v14 )
       {
@@ -160,7 +159,7 @@ LABEL_80:
           }
           v53 = v52 == 127;
         }
-        if ( v53 || v52 >= (unsigned __int16)v15 )
+        if ( v53 || v52 >= v20 )
         {
           return 3221227286LL;
         }
@@ -277,7 +276,7 @@ LABEL_20:
           }
           v34 *= 36 - v40;
         }
-        v55 = adapt(v22 - v57, (unsigned int)(v9 - v19) - v63 + 1, v56 == 0);
+        v55 = adapt(v22 - v57, (unsigned int)(v9 - v18) - v63 + 1, v56 == 0);
         v43 = v42 - v63 + 1;
         v44 = v41 / v43;
         v45 = v41 % v43;
@@ -288,12 +287,12 @@ LABEL_20:
           {
             if ( v63 <= 0 )
             {
-              v47 = &v19[(int)v45];
+              v47 = &v18[(int)v45];
             }
             else
             {
               v46 = v41 % v43;
-              v47 = v19;
+              v47 = v18;
               while ( v46 > 0 )
               {
                 if ( v47 >= v9 )
@@ -338,14 +337,13 @@ LABEL_78:
     }
     v12 = (unsigned __int16 *)v59;
     LOBYTE(v22) = 0;
-    v18 = v16 - 1;
-    v15 = 128LL;
+    v17 = v15 - 1;
 LABEL_93:
-    if ( !v11 && (v13 - v14 > 63 || v9 == v19) )
+    if ( !v11 && (v13 - v14 > 63 || v9 == v18) )
     {
       return 3221227286LL;
     }
-    if ( v13 != v16 )
+    if ( v13 != v15 )
     {
       if ( v9 >= v12 )
       {
@@ -356,26 +354,26 @@ LABEL_93:
     }
     if ( v11 )
     {
-      *a8 = (char *)v9 - (v16 != v13 ? 2 : 0);
-      if ( v13 == v18 )
+      *a8 = (char *)v9 - (v15 != v13 ? 2 : 0);
+      if ( v13 == v17 )
       {
         return 3221227286LL;
       }
-      v17 = v13;
+      v16 = v13;
       v11 = v22;
       v58 = v13;
     }
     else
     {
-      v17 = v58;
+      v16 = v58;
     }
     v14 = v13 + 1;
   }
-  if ( !v11 && LabelEnd == v16 )
+  if ( !v11 && LabelEnd == v15 )
   {
-    v17 = v58;
+    v16 = v58;
 LABEL_107:
-    if ( v9 != v62 && (v11 || v16 - v17 <= 256LL - (*v18 != 46)) )
+    if ( v9 != v62 && (v11 || v15 - v16 <= 256LL - (*v17 != 46)) )
     {
       *v65 = v9 - v62;
       return 0LL;

@@ -15,9 +15,8 @@ signed __int64 __fastcall std::_Sort_unchecked_detail::basic_iterator_COverlayCo
         __int64 **a1,
         __int64 **a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   __int64 *v8; // r14
   __int64 *v9; // rdi
   signed __int64 result; // rax
@@ -42,7 +41,6 @@ signed __int64 __fastcall std::_Sort_unchecked_detail::basic_iterator_COverlayCo
   __int64 *v29; // [rsp+70h] [rbp+40h] BYREF
   __int64 *v30; // [rsp+78h] [rbp+48h] BYREF
 
-  v4 = a4;
   while ( 1 )
   {
     v8 = *a2;
@@ -59,22 +57,20 @@ signed __int64 __fastcall std::_Sort_unchecked_detail::basic_iterator_COverlayCo
       std::_Make_heap_unchecked_detail::basic_iterator_COverlayContext_____lambda_6bcbef8ffbf39de30c87170b7be52ae9___(
         (__int64 *)&v30,
         &v29,
-        v4);
+        a4);
       v29 = *a2;
       v30 = *a1;
       return std::_Sort_heap_unchecked_detail::basic_iterator_COverlayContext_____lambda_6bcbef8ffbf39de30c87170b7be52ae9___(
                &v30,
                (__int64 *)&v29,
-               v4);
+               a4);
     }
-    LOBYTE(a4) = v4;
     std::_Partition_by_median_guess_unchecked_detail::basic_iterator_COverlayContext_____lambda_6bcbef8ffbf39de30c87170b7be52ae9___(
       &v27,
       &v30,
-      &v29,
-      a4);
+      &v29);
     v11 = v27;
-    LOBYTE(v12) = v4;
+    LOBYTE(v12) = a4;
     v13 = v28;
     a3 = (a3 >> 2) + (a3 >> 1);
     if ( (__int64)(((char *)v27 - (char *)*a1) & 0xFFFFFFFFFFFFFFF8uLL) >= (__int64)(((char *)*a2 - (char *)v28) & 0xFFFFFFFFFFFFFFF8uLL) )

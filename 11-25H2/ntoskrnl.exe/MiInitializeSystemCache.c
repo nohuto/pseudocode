@@ -13,15 +13,14 @@ __int64 __fastcall MiInitializeSystemCache(__int64 a1)
   unsigned int v1; // edi
   _QWORD *v2; // rax
   __int64 v4; // rcx
-  __int64 v5; // rax
-  unsigned __int64 v6; // rsi
-  __int64 v7; // rsi
-  __int16 v9; // [rsp+30h] [rbp+8h]
-  unsigned __int64 v10; // [rsp+38h] [rbp+10h] BYREF
+  unsigned __int64 v5; // rsi
+  __int64 v6; // rsi
+  __int16 v8; // [rsp+30h] [rbp+8h]
+  unsigned __int64 v9; // [rsp+38h] [rbp+10h] BYREF
 
   v1 = 0;
   v2 = (_QWORD *)(a1 + 2176);
-  v10 = 0LL;
+  v9 = 0LL;
   v4 = 4LL;
   do
   {
@@ -37,21 +36,21 @@ __int64 __fastcall MiInitializeSystemCache(__int64 a1)
   *(_QWORD *)(a1 + 2336) = a1 + 2336;
   if ( (ULONG *)a1 == &MiSystemPartition )
   {
-    HIBYTE(v9) = BYTE1(dword_140E37F38);
-    LOBYTE(v9) = dword_140E37F38 & 0xF0 | 1;
-    LOWORD(dword_140E37F38) = v9;
-    v5 = MiQuerySystemBase(3, &v10);
-    v6 = v10;
-    if ( !(unsigned int)MiInitializeDynamicRegion(7, v5, v10) )
+    HIBYTE(v8) = BYTE1(dword_140E37F38);
+    LOBYTE(v8) = dword_140E37F38 & 0xF0 | 1;
+    LOWORD(dword_140E37F38) = v8;
+    MiQuerySystemBase(3, &v9);
+    v5 = v9;
+    if ( !(unsigned int)MiInitializeDynamicRegion(7) )
     {
       return 0LL;
     }
-    v7 = v6 >> 12;
+    v6 = v5 >> 12;
   }
   else
   {
-    v7 = 0LL;
+    v6 = 0LL;
   }
-  LOBYTE(v1) = (int)MiInitializeSystemWorkingSetList(a1, a1 + 18816, 1, v7) >= 0;
+  LOBYTE(v1) = (int)MiInitializeSystemWorkingSetList(a1, a1 + 18816, 1, v6) >= 0;
   return v1;
 }

@@ -8,31 +8,31 @@
  *     HalpWheaInitDiscard
  */
 
-__int64 __fastcall HalpWheaInitSystem(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 HalpWheaInitSystem()
 {
-  int v4; // edx
-  __int64 v5; // r8
+  int v0; // edx
+  __int64 v1; // r8
 
-  if ( (unsigned int)HalpInterruptModel(a1, (unsigned int)a1, a3, a4) != 1 )
+  if ( (unsigned int)HalpInterruptModel() != 1 )
   {
     return 0LL;
   }
-  if ( v4 == 12 )
+  if ( v0 == 12 )
   {
-    if ( !v5 )
+    if ( !v1 )
     {
       return 3221225473LL;
     }
-    HalpWheaInitDiscard(v5);
+    HalpWheaInitDiscard(v1);
   }
   else
   {
-    if ( v4 == 17 )
+    if ( v0 == 17 )
     {
       off_140E00928[0] = (__int64 (__fastcall *)())HalpReadWheaPhysicalMemory;
       off_140E00930[0] = (__int64 (__fastcall *)())HalpWriteWheaPhysicalMemory;
     }
-    else if ( v4 != 19 )
+    else if ( v0 != 19 )
     {
       return 0LL;
     }

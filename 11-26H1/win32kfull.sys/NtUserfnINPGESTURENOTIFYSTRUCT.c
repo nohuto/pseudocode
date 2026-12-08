@@ -19,18 +19,17 @@ __int64 __fastcall NtUserfnINPGESTURENOTIFYSTRUCT(
 {
   __int64 v10; // rbx
   int v11; // ecx
-  int v12; // edx
-  int v13; // ecx
-  __int64 v14; // r8
-  __int64 v15; // rax
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // rax
   __int64 UserSessionState; // rax
   __int128 Destination; // [rsp+38h] [rbp-40h] BYREF
-  __int64 v19; // [rsp+48h] [rbp-30h]
-  __int128 v20; // [rsp+50h] [rbp-28h] BYREF
-  __int64 v21; // [rsp+60h] [rbp-18h]
+  __int64 v18; // [rsp+48h] [rbp-30h]
+  __int128 v19; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v20; // [rsp+60h] [rbp-18h]
 
+  v19 = 0LL;
   v20 = 0LL;
-  v21 = 0LL;
   PtiCurrent();
   if ( a2 == 284 && a6 != 670 )
   {
@@ -40,38 +39,38 @@ LABEL_4:
     goto LABEL_5;
   }
   Destination = 0LL;
-  v19 = 0LL;
+  v18 = 0LL;
   RtlCopyFromUser(&Destination, a4, 0x18uLL);
-  v20 = Destination;
-  v21 = v19;
+  v19 = Destination;
+  v20 = v18;
   v10 = 0LL;
-  if ( (_DWORD)Destination != 24 || !HIDWORD(v19) )
+  if ( (_DWORD)Destination != 24 || !HIDWORD(v18) )
   {
     v11 = 87;
     goto LABEL_5;
   }
   if ( a2 == 284 )
   {
-    v15 = 0LL;
+    v14 = 0LL;
     if ( a1 )
     {
-      v15 = *a1;
+      v14 = *a1;
     }
-    if ( *((_QWORD *)&Destination + 1) != v15 )
+    if ( *((_QWORD *)&Destination + 1) != v14 )
     {
       goto LABEL_4;
     }
   }
   if ( !DWORD1(Destination) )
   {
-    UserSessionState = W32GetUserSessionState(v13, v12, v14);
+    UserSessionState = W32GetUserSessionState(v13, v12);
     return (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64, __int128 *, __int64))(UserSessionState
                                                                                       + 8LL * (((_BYTE)a6 + 6) & 0x1F)
                                                                                       + 72184))(
              a1,
              a2,
              a3,
-             &v20,
+             &v19,
              a5);
   }
   v11 = 1004;

@@ -143,7 +143,7 @@ LABEL_3:
     *(_DWORD *)(v10 + 276) = (32 * v15) | v19 & 0x1F;
     if ( v25 )
     {
-      TtmpPowerRequestHashDeallocator(v25, 0LL);
+      TtmpPowerRequestHashDeallocator(v25);
     }
     goto LABEL_27;
   }

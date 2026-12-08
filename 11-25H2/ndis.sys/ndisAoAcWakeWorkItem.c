@@ -21,10 +21,9 @@ void __fastcall ndisAoAcWakeWorkItem(struct _NDIS_WORK_ITEM *a1, struct _NDIS_MI
   bool v5; // zf
   KIRQL v6; // si
   __int64 v7; // rax
-  unsigned int v8; // eax
-  unsigned int v9; // edi
-  char v10[8]; // [rsp+28h] [rbp-20h]
-  int v11; // [rsp+30h] [rbp-18h]
+  int v8; // edi
+  char v9[8]; // [rsp+28h] [rbp-20h]
+  int v10; // [rsp+30h] [rbp-18h]
 
   AoAc = (__int64)a2->AoAc;
   if ( a2->SelectiveSuspend && (a2->PnPFlags & 0x60) == 0x60 && (unsigned int)(a2->DeviceCaps.DeviceWake - 2) <= 2 )
@@ -62,7 +61,7 @@ void __fastcall ndisAoAcWakeWorkItem(struct _NDIS_WORK_ITEM *a1, struct _NDIS_MI
     ndisAoAcActiveRefIncrement(AoAc, 0);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v11 = *(_DWORD *)(AoAc + 52);
+      v10 = *(_DWORD *)(AoAc + 52);
       WPP_RECORDER_SF_qD(
         WPP_GLOBAL_Control->AutoLogContext,
         4u,
@@ -70,24 +69,23 @@ void __fastcall ndisAoAcWakeWorkItem(struct _NDIS_WORK_ITEM *a1, struct _NDIS_MI
         0x24u,
         (LPGUID)&WPP_f95a930beee8328147ea537ccd3c5542_Traceguids,
         a2,
-        v11);
+        v10);
     }
     KeReleaseSpinLock((PKSPIN_LOCK)AoAc, v6);
     v8 = ndisRequestDevicePowerD0(a2, (enum _NDIS_MINIPORT_EVENT)*(_WORD *)(AoAc + 290));
-    v9 = v8;
     if ( v8 != 259 )
     {
-      NdisUnexpectedAoAcError(a2, 7LL, v8);
+      NdisUnexpectedAoAcError(a2, 7);
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        *(_DWORD *)v10 = v9;
+        *(_DWORD *)v9 = v8;
         WPP_RECORDER_SF_Lq(
           WPP_GLOBAL_Control->AutoLogContext,
           2u,
           0xEu,
           0x25u,
           (LPGUID)&WPP_f95a930beee8328147ea537ccd3c5542_Traceguids,
-          *(_QWORD *)v10,
+          *(_QWORD *)v9,
           a2);
       }
     }

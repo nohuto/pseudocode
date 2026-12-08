@@ -21,34 +21,29 @@
 __int64 __fastcall DestroyMenu(struct _HEAD *a1)
 {
   __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  _QWORD *v5; // rsi
+  _QWORD *v3; // rsi
   int i; // edi
-  __int64 v7; // rdx
-  __int64 v8; // rdi
-  bool v9; // zf
+  __int64 v5; // rdx
+  __int64 v6; // rdi
+  bool v7; // zf
   void *CurrentWin32kStackRefLookAside; // rax
-  __int64 v11; // rdx
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  char v17; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v18; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  char v12; // [rsp+30h] [rbp+8h] BYREF
+  _QWORD *v13; // [rsp+38h] [rbp+10h] BYREF
 
   if ( !a1 )
   {
     return 0LL;
   }
-  IdentifyPrimaryDestroyTarget::IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v17, a1);
+  IdentifyPrimaryDestroyTarget::IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v12, a1);
   if ( (unsigned int)HMMarkObjectDestroy((__int64)a1) )
   {
-    v5 = (_QWORD *)*((_QWORD *)a1 + 11);
+    v3 = (_QWORD *)*((_QWORD *)a1 + 11);
     for ( i = *(_DWORD *)(*((_QWORD *)a1 + 5) + 44LL); i; --i )
     {
-      MNFreeItem((__int64)a1, v5, 1);
-      v5 += 12;
+      MNFreeItem((__int64)a1, v3, 1);
+      v3 += 12;
     }
     if ( *((_QWORD *)a1 + 11) )
     {
@@ -58,29 +53,29 @@ __int64 __fastcall DestroyMenu(struct _HEAD *a1)
       *((_QWORD *)a1 + 11) = 0LL;
       *(_DWORD *)(*((_QWORD *)a1 + 5) + 44LL) = 0;
     }
-    v7 = *((_QWORD *)a1 + 3);
-    v18 = 0LL;
-    LockObjectAssignment((__int64)&v18, v7);
+    v5 = *((_QWORD *)a1 + 3);
+    v13 = 0LL;
+    LockObjectAssignment((__int64)&v13, v5);
     HMAssignmentUnlock((__int64)a1 + 80);
-    v8 = *((_QWORD *)a1 + 19);
-    v9 = *(_DWORD *)(v8 + 8) == 0;
-    *(_QWORD *)v8 = 0LL;
-    *(_BYTE *)(v8 + 12) = 1;
-    if ( v9 )
+    v6 = *((_QWORD *)a1 + 19);
+    v7 = *(_DWORD *)(v6 + 8) == 0;
+    *(_QWORD *)v6 = 0LL;
+    *(_BYTE *)(v6 + 12) = 1;
+    if ( v7 )
     {
       CurrentWin32kStackRefLookAside = GetCurrentWin32kStackRefLookAside();
-      Win32FreeToPagedLookasideList((__int64)CurrentWin32kStackRefLookAside, v8);
+      Win32FreeToPagedLookasideList((__int64)CurrentWin32kStackRefLookAside, v6);
     }
     HMFreeObject((__int64)a1);
-    DeferrableUnlockObjectAssignment<tagDESKTOP>(&v18, v11);
-    if ( v17 )
+    DeferrableUnlockObjectAssignment<tagDESKTOP>(&v13);
+    if ( v12 )
     {
-      *(_QWORD *)(W32GetUserSessionState(v13, v12, v14, v15) + 20936) = 0LL;
+      *(_QWORD *)(W32GetUserSessionState(v10, v9) + 20936) = 0LL;
     }
   }
   else
   {
-    IdentifyPrimaryDestroyTarget::~IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v17, v2, v3, v4);
+    IdentifyPrimaryDestroyTarget::~IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v12, v2);
   }
   return 1LL;
 }

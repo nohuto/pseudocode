@@ -13,7 +13,7 @@ _QWORD *__fastcall MiInitializeLockedPagesTracking(__int64 a1)
   int CurrentProcessorColor; // eax
   _QWORD *result; // rax
 
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   result = ExAllocatePoolMm(64LL, 32LL, 2018798925LL, CurrentProcessorColor | 0x80000000);
   if ( result )
   {

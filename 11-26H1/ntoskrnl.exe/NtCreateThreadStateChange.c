@@ -45,7 +45,7 @@ NTSTATUS NtCreateThreadStateChange(
   {
     inserted = ObpReferenceObjectByHandleWithTag(
                  (ULONG_PTR)ThreadHandle,
-                 0x20u,
+                 32,
                  (__int64)PsThreadType,
                  PreviousMode,
                  'cTsP',

@@ -33,9 +33,8 @@ void __fastcall LockScreenWidgetPackageHelperBase::IsPackageVolumeSupportedForIn
   __int64 v6; // rcx
   signed int v7; // eax
   winrt::Windows::Foundation::IUnknown *v8; // rdx
-  __int64 v9; // rcx
-  __int64 *v10; // rax
-  __int64 v11; // rdx
+  __int64 *v9; // rax
+  __int64 v10; // rdx
   _BYTE pExceptionObject[104]; // [rsp+30h] [rbp-68h] BYREF
 
   v2 = (_WORD *)(a1 + 8);
@@ -77,7 +76,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::IsPackageVolumeSupportedForIn
             a1 + 40,
             (__int64)v8,
             (_QWORD *)((a1 - 40) & -(__int64)(*(_BYTE *)(a1 - 19) != 0)));
-          if ( !(unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v9) )
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
           {
             *v2 = 4;
             winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<bool>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,SystemSettings::Personalization::SaveCustomThemeHelper *>::promise_type>(
@@ -98,14 +97,14 @@ LABEL_13:
         v3 = 0;
       }
       *(_BYTE *)(a1 - 16) = v3;
-      v10 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend(
-              a1 - 112,
-              (_QWORD *)(a1 + 80));
-      *(_QWORD *)(a1 + 72) = v10;
+      v9 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend(
+             a1 - 112,
+             (_QWORD *)(a1 + 80));
+      *(_QWORD *)(a1 + 72) = v9;
       *v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
-              v10,
-              v11) )
+              v9,
+              v10) )
       {
 LABEL_15:
         winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::PersonalizePreview *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::~promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::PersonalizePreview *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(a1 - 112);

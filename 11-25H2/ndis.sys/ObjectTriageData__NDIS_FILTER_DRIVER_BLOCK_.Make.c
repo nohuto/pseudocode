@@ -108,10 +108,7 @@ LABEL_17:
       Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x70uLL, 'rTdN');
       if ( Pool2 )
       {
-        TriageData::TriageData(
-          Pool2,
-          (__int64 *)&KtriageDumpDataArray,
-          (__int64)ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>::Callback);
+        TriageData::TriageData(Pool2, (__int64 *)&KtriageDumpDataArray);
         v19 = v25;
         v25 = 0LL;
         v20->__vftable = (TriageData_vtbl *)&ObjectTriageData<_NDIS_PROTOCOL_BLOCK>::`vftable';

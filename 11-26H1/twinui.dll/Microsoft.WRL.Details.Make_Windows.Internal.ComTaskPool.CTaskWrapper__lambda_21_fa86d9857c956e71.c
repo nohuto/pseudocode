@@ -36,9 +36,7 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make_Windows::Inte
     std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>(
       (_QWORD *)(v6 + 8),
       a2 + 1);
-    std::function<long (Windows::Foundation::Collections::IPropertySet *)>::function<long (Windows::Foundation::Collections::IPropertySet *)>(
-      v7 + 24,
-      (__int64)(a2 + 3));
+    std::function<long (Windows::Foundation::Collections::IPropertySet *)>::function<long (Windows::Foundation::Collections::IPropertySet *)>(v7 + 24);
     *(_QWORD *)v5 = off_1803F5980;
     if ( *a1 )
     {

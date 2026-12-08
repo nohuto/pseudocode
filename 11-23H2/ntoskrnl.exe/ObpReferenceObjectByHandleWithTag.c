@@ -136,10 +136,10 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
   __int64 v23; // r8
   ULONG_PTR HandlePointer; // rbx
   unsigned __int64 v25; // rcx
-  PVOID v26; // r8
-  __int64 v27; // rax
-  int v28; // ecx
-  unsigned __int8 v29; // al
+  __int64 v26; // rax
+  int v27; // ecx
+  unsigned __int8 v28; // al
+  PVOID v29; // r8
   unsigned int v30; // r15d
   __int64 v31; // rdi
   bool v32; // zf
@@ -319,10 +319,10 @@ LABEL_48:
       HandlePointer = ExGetHandlePointer(v18);
       *(_OWORD *)v43 = *(_OWORD *)v18;
       v25 = (int)(ExSlowReplenishHandleTableEntry((unsigned __int64 *)v18) + 1);
-      v27 = _InterlockedExchangeAdd64((volatile signed __int64 *)HandlePointer, v25);
-      if ( v27 <= 0 )
+      v26 = _InterlockedExchangeAdd64((volatile signed __int64 *)HandlePointer, v25);
+      if ( v26 <= 0 )
       {
-        KeBugCheckEx(0x18u, 0LL, HandlePointer + 48, 0x10uLL, v25 + v27);
+        KeBugCheckEx(0x18u, 0LL, HandlePointer + 48, 0x10uLL, v25 + v26);
       }
       _InterlockedExchangeAdd64(v18, 1uLL);
       _InterlockedOr(v40, 0);
@@ -351,10 +351,10 @@ LABEL_48:
   v43[0] = ((unsigned int)v20 ^ (2 * (unsigned int)((unsigned __int64)v20 >> 1) - 2)) & 0x1FFFE ^ (unsigned __int64)v20;
   HandlePointer = ExGetHandlePointer(v43);
   ObpIncrPointerCountEx((volatile signed __int64 *)HandlePointer, 32752);
-  v28 = ExFastReplenishHandleTableEntry(v18, v43, 32752);
-  if ( v28 )
+  v27 = ExFastReplenishHandleTableEntry(v18, v43, 32752);
+  if ( v27 )
   {
-    _InterlockedExchangeAdd64((volatile signed __int64 *)HandlePointer, -v28);
+    _InterlockedExchangeAdd64((volatile signed __int64 *)HandlePointer, -v27);
   }
 LABEL_60:
   LODWORD(v19) = v43[1];
@@ -364,13 +364,13 @@ LABEL_61:
   {
     ObpPushStackInfo(HandlePointer);
   }
-  v29 = ObHeaderCookie ^ *(_BYTE *)(HandlePointer + 24) ^ BYTE1(HandlePointer);
-  if ( !a3 || *(_BYTE *)(a3 + 40) != v29 )
+  v28 = ObHeaderCookie ^ *(_BYTE *)(HandlePointer + 24) ^ BYTE1(HandlePointer);
+  if ( !a3 || *(_BYTE *)(a3 + 40) != v28 )
   {
-    v26 = (PVOID)ObTypeIndexTable[v29];
-    if ( !v26 || v26 == MmBadPointer )
+    v29 = (PVOID)ObTypeIndexTable[v28];
+    if ( !v29 || v29 == MmBadPointer )
     {
-      KeBugCheckEx(0x189u, HandlePointer, (ULONG_PTR)v26, 0LL, 0LL);
+      KeBugCheckEx(0x189u, HandlePointer, (ULONG_PTR)v29, 0LL, 0LL);
     }
     if ( a3 )
     {
@@ -433,7 +433,7 @@ LABEL_77:
     {
       if ( *(_DWORD *)(v15 + 4) )
       {
-        HandleExtraInfo = (_QWORD *)ExpGetHandleExtraInfo((unsigned int *)v15, v44, (__int64)v26);
+        HandleExtraInfo = (_QWORD *)ExpGetHandleExtraInfo((unsigned int *)v15, v44);
         if ( HandleExtraInfo )
         {
           *v39 = *HandleExtraInfo;

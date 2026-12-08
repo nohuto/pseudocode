@@ -11,38 +11,34 @@
 
 DWORD RtlValidateCorrelationVector(PCORRELATION_VECTOR Vector)
 {
-  __int64 v1; // rdx
-  __int64 v2; // r8
-  __int64 v4; // rdx
-  _BYTE *v5; // rcx
+  _BYTE *v2; // rcx
   int LastContiguosBase64Position; // esi
-  __int64 v7; // rdx
   int CorrelationVectorEndPosition; // eax
-  bool v9; // zf
-  int v10; // esi
-  __int64 v11; // rdi
-  __int64 v12; // rbp
-  int v13; // ecx
-  __int64 v14; // r8
-  CHAR *v16; // rdx
+  bool v5; // zf
+  int v6; // esi
+  __int64 v7; // rdi
+  __int64 v8; // rbp
+  int v9; // ecx
+  __int64 v10; // r8
+  CHAR *v12; // rdx
 
   if ( !Vector )
   {
     return -1073741811;
   }
-  if ( (int)RtlpGetCorrelationVectorBufferLength(Vector, v1, v2) < 0 )
+  if ( (int)RtlpGetCorrelationVectorBufferLength(Vector) < 0 )
   {
     return -1073741811;
   }
-  LastContiguosBase64Position = RtlpGetLastContiguosBase64Position(v5, v4);
-  CorrelationVectorEndPosition = RtlpGetCorrelationVectorEndPosition(Vector, v7);
+  LastContiguosBase64Position = RtlpGetLastContiguosBase64Position(v2);
+  CorrelationVectorEndPosition = RtlpGetCorrelationVectorEndPosition(Vector);
   if ( CorrelationVectorEndPosition < 0 )
   {
     return -1073741811;
   }
   if ( Vector->Version == 1 )
   {
-    v9 = LastContiguosBase64Position == 15;
+    v5 = LastContiguosBase64Position == 15;
   }
   else
   {
@@ -50,44 +46,44 @@ DWORD RtlValidateCorrelationVector(PCORRELATION_VECTOR Vector)
     {
       goto LABEL_8;
     }
-    v9 = LastContiguosBase64Position == 21;
+    v5 = LastContiguosBase64Position == 21;
   }
-  if ( !v9 )
+  if ( !v5 )
   {
     return -1073741811;
   }
 LABEL_8:
-  v10 = LastContiguosBase64Position + 1;
-  v11 = v10;
-  if ( Vector->Vector[v10] != 46 )
+  v6 = LastContiguosBase64Position + 1;
+  v7 = v6;
+  if ( Vector->Vector[v6] != 46 )
   {
     return -1073741811;
   }
-  v12 = CorrelationVectorEndPosition;
-  while ( v11 < v12 )
+  v8 = CorrelationVectorEndPosition;
+  while ( v7 < v8 )
   {
-    if ( Vector->Vector[v11] == 46 )
+    if ( Vector->Vector[v7] == 46 )
     {
-      ++v10;
-      ++v11;
-      v13 = 0;
-      v14 = v10;
-      if ( v11 < v12 )
+      ++v6;
+      ++v7;
+      v9 = 0;
+      v10 = v6;
+      if ( v7 < v8 )
       {
-        v16 = &Vector->Vector[v11];
+        v12 = &Vector->Vector[v7];
         do
         {
-          if ( (unsigned __int8)(*v16 - 48) > 9u )
+          if ( (unsigned __int8)(*v12 - 48) > 9u )
           {
             break;
           }
-          ++v10;
-          ++v11;
-          ++v16;
-          ++v13;
+          ++v6;
+          ++v7;
+          ++v12;
+          ++v9;
         }
-        while ( v11 < v12 );
-        if ( v13 && v13 <= 10 && (v13 != 10 || strncmp(&Vector->Vector[v14], "2147483647", 0xAuLL) <= 0) )
+        while ( v7 < v8 );
+        if ( v9 && v9 <= 10 && (v9 != 10 || strncmp(&Vector->Vector[v10], "2147483647", 0xAuLL) <= 0) )
         {
           continue;
         }

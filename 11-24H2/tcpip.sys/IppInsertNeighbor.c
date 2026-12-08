@@ -33,7 +33,7 @@ void __fastcall IppInsertNeighbor(__int64 a1, __int64 a2)
   memset(&LockHandle, 0, sizeof(LockHandle));
   v6 = (*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64;
   v7 = (v6 + ((*(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL - v6) >> 1)) >> 8;
-  v8 = (unsigned int)IppComputeNeighborSetKey(v2, a2, *(__int64 *)&SharedUserData.InterruptTime.LowPart, a2);
+  v8 = (unsigned int)IppComputeNeighborSetKey(v2, a2);
   IppReferenceNeighborEx(a1, 1);
   v9 = *(_QWORD *)(v2 + 344);
   KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)v9, &LockHandle);

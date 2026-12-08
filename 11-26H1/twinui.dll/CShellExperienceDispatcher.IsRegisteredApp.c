@@ -12,37 +12,35 @@ __int64 __fastcall CShellExperienceDispatcher::IsRegisteredApp(RTL_SRWLOCK *this
 {
   RTL_SRWLOCK *v3; // rsi
   CShellExperienceDispatcher *v4; // rbx
-  __int64 *v6; // rax
-  _QWORD *v7; // rcx
-  __int64 *v8; // rax
-  __int64 v9; // r8
-  _QWORD *v10; // rax
-  __int64 v12; // [rsp+40h] [rbp+8h] BYREF
-  HSTRING v13; // [rsp+48h] [rbp+10h] BYREF
-  __int64 v14; // [rsp+50h] [rbp+18h] BYREF
-  __int64 v15; // [rsp+58h] [rbp+20h] BYREF
+  _QWORD *v6; // rcx
+  __int64 *v7; // rax
+  __int64 v8; // r8
+  _QWORD *v9; // rax
+  __int64 v11; // [rsp+40h] [rbp+8h] BYREF
+  HSTRING v12; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v13; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v14; // [rsp+58h] [rbp+20h] BYREF
 
-  v13 = a2;
+  v12 = a2;
   v3 = this + 18;
   v4 = (CShellExperienceDispatcher *)this;
   AcquireSRWLockShared(this + 18);
   v4 = (CShellExperienceDispatcher *)((char *)v4 + 56);
-  v6 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         (__int64)v4,
-         &v14);
-  v8 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v7,
-         &v15,
-         *v6);
-  std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_ShellExperienceListener_______lambda_8e44f7f18f33a52975c320bc536cac84___(
-    &v12,
-    *v8,
-    v9,
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    (__int64)v4,
     &v13);
-  v10 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-          (__int64)v4,
-          &v14);
-  *a3 = v12 != *v10;
+  v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v6,
+         &v14);
+  std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_ShellExperienceListener_______lambda_8e44f7f18f33a52975c320bc536cac84___(
+    &v11,
+    *v7,
+    v8,
+    &v12);
+  v9 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+         (__int64)v4,
+         &v13);
+  *a3 = v11 != *v9;
   if ( v3 )
   {
     ReleaseSRWLockShared(v3);

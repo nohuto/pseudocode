@@ -102,8 +102,8 @@ LABEL_6:
     }
     if ( (unsigned int)(v19 - 4) <= 1 )
     {
-      WindowReadyState::VisibilityChanged((WindowReadyState *)(a1 + 344), 0LL, 1LL);
-      WindowReadyState::VisibilityChanged((WindowReadyState *)(a1 + 344), 1LL, 1LL);
+      WindowReadyState::VisibilityChanged((WindowReadyState *)(a1 + 344));
+      WindowReadyState::VisibilityChanged((WindowReadyState *)(a1 + 344));
     }
   }
 LABEL_17:

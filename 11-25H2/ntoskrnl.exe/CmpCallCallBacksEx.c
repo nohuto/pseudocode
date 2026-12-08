@@ -146,7 +146,7 @@ __int64 __fastcall CmpCallCallBacksEx(int a1, __int128 *a2, __int64 a3, char a4,
   v56 = 1;
   v16 = KeGetCurrentThread();
   --v16->KernelApcDisable;
-  v17 = KeAbPreAcquire((__int64)&CmpCallbackListLock, 0LL, 0LL);
+  v17 = KeAbPreAcquire((__int64)&CmpCallbackListLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpCallbackListLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&CmpCallbackListLock, 0, v17, (__int64)&CmpCallbackListLock);
@@ -188,7 +188,7 @@ __int64 __fastcall CmpCallCallBacksEx(int a1, __int128 *a2, __int64 a3, char a4,
       ExfReleasePushLock(&CmpCallbackListLock);
     }
     KeAbPostRelease((ULONG_PTR)&CmpCallbackListLock);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     v56 = 0;
     if ( CmpAllocateCallbackMemoryFromPool )
     {
@@ -349,7 +349,7 @@ LABEL_35:
     v56 = 1;
     v47 = KeGetCurrentThread();
     --v47->KernelApcDisable;
-    v48 = KeAbPreAcquire((__int64)&CmpCallbackListLock, 0LL, 0LL);
+    v48 = KeAbPreAcquire((__int64)&CmpCallbackListLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpCallbackListLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&CmpCallbackListLock, 0, v48, (__int64)&CmpCallbackListLock);
@@ -390,7 +390,7 @@ LABEL_39:
       ExfReleasePushLock(&CmpCallbackListLock);
     }
     KeAbPostRelease((ULONG_PTR)&CmpCallbackListLock);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     v27 = v58;
   }
   v8 = a3;

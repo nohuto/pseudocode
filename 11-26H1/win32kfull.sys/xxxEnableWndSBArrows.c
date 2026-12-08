@@ -11,10 +11,9 @@
  *     xxxWindowEvent
  */
 
-__int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
+__int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, __int64 a2, int a3)
 {
   unsigned int v3; // ebp
-  int v4; // r12d
   char v6; // r15
   char v7; // r13
   __int64 UserSessionState; // rax
@@ -32,9 +31,10 @@ __int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
   __int64 v21; // [rsp+30h] [rbp-78h]
   __int64 v22; // [rsp+38h] [rbp-70h]
   int v23; // [rsp+B0h] [rbp+8h]
+  int v24; // [rsp+B8h] [rbp+10h]
 
+  v24 = a2;
   v3 = 0;
-  v4 = a3;
   v23 = 0;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
@@ -45,7 +45,7 @@ __int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
   v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_qDDlll(
       WPP_GLOBAL_Control->Logger,
       v6,
@@ -63,7 +63,7 @@ __int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
   }
   else
   {
-    if ( !v4 )
+    if ( !a3 )
     {
       return 0LL;
     }
@@ -77,12 +77,12 @@ __int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
   DCEx = _GetDCEx(hWnd, 0LL, 0x10001u);
   if ( DCEx )
   {
-    if ( !a2 || a2 == 3 )
+    if ( !v24 || v24 == 3 )
     {
       v17 = *inited & 0xFFFFFFFC;
-      if ( v4 )
+      if ( a3 )
       {
-        v17 = v4 | *inited;
+        v17 = a3 | *inited;
       }
       *inited = v17;
       if ( v17 != v10 )
@@ -104,7 +104,7 @@ __int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
       }
       if ( ((*(_BYTE *)inited ^ (unsigned __int8)v10) & 1) != 0 )
       {
-        xxxWindowEvent(0x800Au, (__int64 *)hWnd, 0xFFFFFFFA, 1u, 1);
+        xxxWindowEvent(0x800Au, (__int64 *)hWnd, -6, 1, 1);
         if ( inited != *((unsigned int **)hWnd + 19) )
         {
           goto LABEL_17;
@@ -112,17 +112,17 @@ __int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
       }
       if ( ((*(_BYTE *)inited ^ (unsigned __int8)v10) & 2) != 0 )
       {
-        xxxWindowEvent(0x800Au, (__int64 *)hWnd, 0xFFFFFFFA, 5u, 1);
+        xxxWindowEvent(0x800Au, (__int64 *)hWnd, -6, 5, 1);
         if ( inited != *((unsigned int **)hWnd + 19) )
         {
           goto LABEL_17;
         }
       }
     }
-    if ( ((a2 - 1) & 0xFFFFFFFD) == 0 )
+    if ( ((v24 - 1) & 0xFFFFFFFD) == 0 )
     {
       v13 = *inited;
-      v14 = v4 ? (4 * v4) | v13 : v13 & 0xFFFFFFF3;
+      v14 = a3 ? (4 * a3) | v13 : v13 & 0xFFFFFFF3;
       *inited = v14;
       if ( v14 != v10 )
       {
@@ -132,7 +132,7 @@ __int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
         {
           if ( (unsigned int)IsVisible((__int64)hWnd) )
           {
-            xxxDrawScrollBar((struct tagWND *)hWnd, DCEx, 1u);
+            xxxDrawScrollBar((struct tagWND *)hWnd, DCEx, 1);
             if ( inited != *((unsigned int **)hWnd + 19) )
             {
               goto LABEL_17;
@@ -141,7 +141,7 @@ __int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
         }
         if ( ((*(_BYTE *)inited ^ (unsigned __int8)v10) & 4) != 0 )
         {
-          xxxWindowEvent(0x800Au, (__int64 *)hWnd, 0xFFFFFFFB, 1u, 1);
+          xxxWindowEvent(0x800Au, (__int64 *)hWnd, -5, 1, 1);
           if ( inited != *((unsigned int **)hWnd + 19) )
           {
             goto LABEL_17;
@@ -149,7 +149,7 @@ __int64 __fastcall xxxEnableWndSBArrows(HWND hWnd, int a2, __int64 a3)
         }
         if ( ((*(_BYTE *)inited ^ (unsigned __int8)v10) & 8) != 0 )
         {
-          xxxWindowEvent(0x800Au, (__int64 *)hWnd, 0xFFFFFFFB, 5u, 1);
+          xxxWindowEvent(0x800Au, (__int64 *)hWnd, -5, 5, 1);
         }
       }
     }

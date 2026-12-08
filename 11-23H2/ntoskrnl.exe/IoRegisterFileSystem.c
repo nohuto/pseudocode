@@ -22,12 +22,10 @@ void __stdcall IoRegisterFileSystem(PDEVICE_OBJECT DeviceObject)
   struct _LIST_ENTRY *v7; // r8
   union _DEVICE_OBJECT::$3ABEFC84562B0417329DFE2AD83813CB *v8; // rax
   __int64 *v9; // rdi
-  __int64 v10; // r8
-  __int64 v11; // r9
-  void (__fastcall *v12)(PDEVICE_OBJECT, __int64 *); // rax
-  __int64 v13; // rcx
+  void (__fastcall *v10)(PDEVICE_OBJECT, __int64 *); // rax
+  __int64 v11; // rcx
   union _DEVICE_OBJECT::$3ABEFC84562B0417329DFE2AD83813CB *p_Queue; // rax
-  union _DEVICE_OBJECT::$3ABEFC84562B0417329DFE2AD83813CB *v15; // rax
+  union _DEVICE_OBJECT::$3ABEFC84562B0417329DFE2AD83813CB *v13; // rax
 
   FsRtlSetDriverBacking(DeviceObject->DriverObject, 1u);
   CurrentThread = KeGetCurrentThread();
@@ -62,15 +60,15 @@ void __stdcall IoRegisterFileSystem(PDEVICE_OBJECT DeviceObject)
   Flags = DeviceObject->Flags;
   if ( (Flags & 0x10000) != 0 )
   {
-    v13 = Flink[1];
+    v11 = Flink[1];
     p_Queue = &DeviceObject->Queue;
-    Flink = *(__int64 **)(v13 + 8);
-    if ( *Flink == v13 )
+    Flink = *(__int64 **)(v11 + 8);
+    if ( *Flink == v11 )
     {
-      p_Queue->ListEntry.Flink = (struct _LIST_ENTRY *)v13;
+      p_Queue->ListEntry.Flink = (struct _LIST_ENTRY *)v11;
       DeviceObject->Queue.ListEntry.Blink = (struct _LIST_ENTRY *)Flink;
       *Flink = (__int64)p_Queue;
-      *(_QWORD *)(v13 + 8) = p_Queue;
+      *(_QWORD *)(v11 + 8) = p_Queue;
       goto LABEL_12;
     }
 LABEL_25:
@@ -78,13 +76,13 @@ LABEL_25:
   }
   if ( (Flags & 0x200) != 0 )
   {
-    v15 = &DeviceObject->Queue;
+    v13 = &DeviceObject->Queue;
     if ( (__int64 *)v5[1] == Flink )
     {
-      v15->ListEntry.Flink = (struct _LIST_ENTRY *)v5;
+      v13->ListEntry.Flink = (struct _LIST_ENTRY *)v5;
       DeviceObject->Queue.ListEntry.Blink = (struct _LIST_ENTRY *)Flink;
-      v5[1] = (__int64)v15;
-      *Flink = (__int64)v15;
+      v5[1] = (__int64)v13;
+      *Flink = (__int64)v13;
       goto LABEL_12;
     }
     goto LABEL_25;
@@ -111,14 +109,14 @@ LABEL_12:
   v9 = (__int64 *)IopFsNotifyChangeQueueHead;
   while ( v9 != &IopFsNotifyChangeQueueHead )
   {
-    v12 = (void (__fastcall *)(PDEVICE_OBJECT, __int64 *))v9[3];
+    v10 = (void (__fastcall *)(PDEVICE_OBJECT, __int64 *))v9[3];
     LOBYTE(Flink) = 1;
     v9 = (__int64 *)*v9;
-    v12(DeviceObject, Flink);
+    v10(DeviceObject, Flink);
   }
   IopSetFsRegistrationInProgress(0);
   ExReleaseResourceLite(&IopDatabaseResource);
   IopSetFsRegistrationInProgress(0);
   KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-  IopIncrementDeviceObjectRefCount((ULONG_PTR)DeviceObject, 1, v10, v11);
+  IopIncrementDeviceObjectRefCount((ULONG_PTR)DeviceObject, 1);
 }

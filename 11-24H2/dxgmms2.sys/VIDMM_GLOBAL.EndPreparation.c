@@ -267,11 +267,7 @@ LABEL_25:
               }
               else
               {
-                VidSchWaitForSingleSyncObject(
-                  *(_QWORD *)(*(_QWORD *)(v34 + 320) + 8LL * v31),
-                  (__int64)v33,
-                  v32,
-                  8LL * v31);
+                VidSchWaitForSingleSyncObject(*(_QWORD *)(*(_QWORD *)(v34 + 320) + 8LL * v31), (__int64)v33, v32);
               }
             }
             ++v31;

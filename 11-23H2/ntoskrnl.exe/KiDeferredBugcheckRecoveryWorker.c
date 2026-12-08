@@ -21,26 +21,24 @@
 __int64 KiDeferredBugcheckRecoveryWorker()
 {
   __int64 v0; // rcx
-  __int64 v1; // rdx
-  __int64 v2; // rcx
-  __int64 v4; // [rsp+20h] [rbp-19h] BYREF
-  int v5; // [rsp+28h] [rbp-11h]
-  __int64 v6; // [rsp+2Ch] [rbp-Dh]
+  __int64 v2; // [rsp+20h] [rbp-19h] BYREF
+  int v3; // [rsp+28h] [rbp-11h]
+  __int64 v4; // [rsp+2Ch] [rbp-Dh]
   _GROUP_AFFINITY Affinity; // [rsp+38h] [rbp-1h] BYREF
-  __int64 v8; // [rsp+48h] [rbp+Fh] BYREF
-  int v9; // [rsp+50h] [rbp+17h]
-  __int64 v10; // [rsp+54h] [rbp+1Bh]
-  __int64 v11; // [rsp+60h] [rbp+27h] BYREF
-  int v12; // [rsp+68h] [rbp+2Fh]
-  __int64 v13; // [rsp+6Ch] [rbp+33h]
+  __int64 v6; // [rsp+48h] [rbp+Fh] BYREF
+  int v7; // [rsp+50h] [rbp+17h]
+  __int64 v8; // [rsp+54h] [rbp+1Bh]
+  __int64 v9; // [rsp+60h] [rbp+27h] BYREF
+  int v10; // [rsp+68h] [rbp+2Fh]
+  __int64 v11; // [rsp+6Ch] [rbp+33h]
   _GROUP_AFFINITY PreviousAffinity; // [rsp+78h] [rbp+3Fh] BYREF
 
-  v6 = 0LL;
-  v4 = 1LL;
+  v4 = 0LL;
+  v2 = 1LL;
   Affinity = 0LL;
-  v5 = 199;
+  v3 = 199;
   PreviousAffinity = 0LL;
-  if ( (int)KiUpdateBugcheckRecoveryProgress(&v4) >= 0 )
+  if ( (int)KiUpdateBugcheckRecoveryProgress(&v2) >= 0 )
   {
     if ( (KiBugcheckRecoveryDumpPolicy & 0x10) == 0 )
     {
@@ -66,12 +64,12 @@ __int64 KiDeferredBugcheckRecoveryWorker()
         KiCaptureDumpPostRecovery(v0);
         if ( !KiRecoveryCheckpointsFailure )
         {
-          v6 = 0LL;
-          v4 = 1LL;
-          v5 = 4;
-          if ( (int)KiUpdateBugcheckRecoveryProgress(&v4) >= 0 )
+          v4 = 0LL;
+          v2 = 1LL;
+          v3 = 4;
+          if ( (int)KiUpdateBugcheckRecoveryProgress(&v2) >= 0 )
           {
-            ExRebootSystemForRecovery(v2, v1);
+            ExRebootSystemForRecovery();
 LABEL_11:
             KiRecoveryInProgress = 0;
             goto LABEL_13;
@@ -89,15 +87,15 @@ LABEL_13:
   }
   else if ( (byte_140C413F7 & 4) != 0 )
   {
-    v10 = 0LL;
-    v8 = 1LL;
-    v9 = 198;
-    KiUpdateBugcheckRecoveryProgress(&v8);
+    v8 = 0LL;
+    v6 = 1LL;
+    v7 = 198;
+    KiUpdateBugcheckRecoveryProgress(&v6);
     ((void (__fastcall *)(_QWORD))off_140C01CB8[0])(0LL);
     HalReturnToFirmware(3);
   }
-  v13 = 0LL;
-  v11 = 1LL;
-  v12 = 197;
-  return KiUpdateBugcheckRecoveryProgress(&v11);
+  v11 = 0LL;
+  v9 = 1LL;
+  v10 = 197;
+  return KiUpdateBugcheckRecoveryProgress(&v9);
 }

@@ -77,7 +77,7 @@ char SshpSessionManagerFlushControlEventBufferWorker()
   Buffer = 0LL;
   IoStatusBlock = 0LL;
   Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 0x400uLL, 'RPS_');
-  v1 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)&SshpSessionManagerLock, 0LL);
   v3 = v1;
   if ( v2 )
@@ -188,7 +188,7 @@ LABEL_14:
         ZwFlushBuffersFile(FileHandle, &IoStatusBlock);
         if ( v25 == Pool2 )
         {
-          v16 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL, 0LL);
+          v16 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL);
           v2 = _interlockedbittestandset64((volatile signed __int32 *)&SshpSessionManagerLock, 0LL);
           v17 = v16;
           if ( v2 )

@@ -25,7 +25,7 @@ __int64 __fastcall PspApiSetCopyToSystemSpace(void *Src, __int64 Size, _QWORD *a
   Object = 0LL;
   v16 = 0LL;
   v15 = Size;
-  v8 = MmCreateSection(&Object, 983071LL, 0LL, &v15, 4u, 0x8000000, 0LL, 0LL);
+  v8 = MmCreateSection(&Object, 983071LL, 0LL, &v15, 4, 0x8000000, 0LL, 0LL);
   v9 = Object;
   v10 = v8;
   if ( v8 >= 0 )

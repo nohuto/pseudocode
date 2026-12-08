@@ -18,7 +18,7 @@
  *     bCvtPts1
  */
 
-__int64 __fastcall GrepPatBlt(struct XDCOBJ *a1, LONG a2, unsigned int a3, int a4, int a5, unsigned int a6)
+__int64 __fastcall GrepPatBlt(struct XDCOBJ *a1, LONG a2, LONG a3, int a4, int a5, unsigned int a6)
 {
   unsigned int v6; // ebx
   ROP4 v11; // r14d
@@ -66,7 +66,7 @@ __int64 __fastcall GrepPatBlt(struct XDCOBJ *a1, LONG a2, unsigned int a3, int a
       top = a3;
       v39.top = a3;
       if ( (*((_BYTE *)v29 + 32) & 0x43) == 0x43
-        || (v27 = bCvtPts1((__int64)v29, (__int64)&v39, 2LL, a3), right = v39.right, top = v39.top, left = v39.left, v27) )
+        || (v27 = bCvtPts1((__int64)v29, (__int64)&v39, 2LL), right = v39.right, top = v39.top, left = v39.left, v27) )
       {
         if ( (*(_BYTE *)(*(_QWORD *)(v12 + 976) + 108LL) & 1) != 0 )
         {

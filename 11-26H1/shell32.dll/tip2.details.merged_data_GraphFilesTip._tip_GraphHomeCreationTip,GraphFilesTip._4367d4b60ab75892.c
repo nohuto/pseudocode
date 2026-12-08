@@ -34,7 +34,7 @@ void __fastcall tip2::details::merged_data<GraphFilesTip::_tip_GraphHomeCreation
   if ( tson::input_archive::search((tson::input_archive *)a2) )
   {
     LOBYTE(v6) = 18;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v6, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v6);
     tson::read_buffer::consume_n(*(tson::read_buffer **)a2, &v7, 4uLL);
     v5 = v7;
   }

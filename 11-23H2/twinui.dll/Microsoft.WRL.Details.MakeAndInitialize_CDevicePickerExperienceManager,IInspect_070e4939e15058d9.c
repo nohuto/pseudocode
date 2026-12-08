@@ -44,8 +44,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDevicePickerExper
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Windows::Internal::Shell::Experience::IDevicePickerExperienceManager,IWeakReferenceSource,ILightDismissNotification,Windows::Foundation::IClosable>::CanCastTo(
                     (__int64)v6,
-                    v8,
-                    (__int64)a1);
+                    v8);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(__int64 *))(**a1 + 8))(*a1);

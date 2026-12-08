@@ -12,33 +12,31 @@
 void __fastcall DesktopRecalc::SessionCleanup(DesktopRecalc *this)
 {
   __int64 v1; // rdx
-  int v2; // ecx
-  __int64 v3; // r8
-  __int64 v4; // r9
+  __int64 v2; // rcx
   __int64 UserSessionState; // rbx
-  CMonitorTopology *v6; // rcx
-  CMonitorTopology *v7; // rcx
+  CMonitorTopology *v4; // rcx
+  CMonitorTopology *v5; // rcx
 
   if ( !(unsigned int)Feature_DisableRecalcOverMonitorSleep__private_IsEnabledDeviceUsageNoInline() )
   {
-    CRapidHpdInfo::Delete(3LL, v1, v3, v4);
+    CRapidHpdInfo::Delete(3LL, v1);
   }
-  UserSessionState = W32GetUserSessionState(v2, v1, v3);
+  UserSessionState = W32GetUserSessionState(v2, v1);
   if ( (unsigned int)Feature_RecalcAtomicBookkeeping__private_IsEnabledDeviceUsageNoInline() )
   {
-    v6 = *(CMonitorTopology **)(UserSessionState + 72536);
-    if ( v6 )
+    v4 = *(CMonitorTopology **)(UserSessionState + 72536);
+    if ( v4 )
     {
-      CMonitorTopology::Release(v6);
+      CMonitorTopology::Release(v4);
       *(_QWORD *)(UserSessionState + 72536) = 0LL;
     }
   }
   else
   {
-    v7 = *(CMonitorTopology **)(UserSessionState + 72496);
-    if ( v7 )
+    v5 = *(CMonitorTopology **)(UserSessionState + 72496);
+    if ( v5 )
     {
-      CMonitorTopology::Release(v7);
+      CMonitorTopology::Release(v5);
     }
   }
 }

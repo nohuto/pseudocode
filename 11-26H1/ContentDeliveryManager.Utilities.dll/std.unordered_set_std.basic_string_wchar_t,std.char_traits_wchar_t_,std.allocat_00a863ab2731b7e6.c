@@ -10,9 +10,6 @@
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall std::unordered_set<std::wstring>::unordered_set<std::wstring>(__int64 a1)
 {
-  __int64 v2; // r8
-  __int64 v3; // r9
-
   std::list<std::wstring>::list<std::wstring>((_QWORD *)a1);
   *(_QWORD *)(a1 + 16) = 0LL;
   *(_QWORD *)(a1 + 24) = 0LL;
@@ -20,8 +17,6 @@ __int64 __fastcall std::unordered_set<std::wstring>::unordered_set<std::wstring>
   *(_DWORD *)(a1 + 56) = 1065353216;
   std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Init(
     (__int64 *)a1,
-    8LL,
-    v2,
-    v3);
+    8LL);
   return a1;
 }

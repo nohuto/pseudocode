@@ -18,108 +18,88 @@
  *     GreDwmHasSoftwareCursor
  */
 
-void __fastcall zzzEnableDwmPointerSupport(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall zzzEnableDwmPointerSupport(__int64 a1, __int64 a2)
 {
-  int v4; // esi
-  int v5; // ebx
+  int v2; // esi
+  int v3; // ebx
   __int64 UserSessionState; // rax
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // r8
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // rax
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rax
+  int HasSoftwareCursor; // eax
   __int64 v15; // rdx
   __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // rax
-  int HasSoftwareCursor; // eax
+  int v17; // edi
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rax
   __int64 v21; // rdx
   __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  int v25; // edi
-  __int64 v26; // rdx
+  BOOL v23; // ebx
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int64 v26; // rax
   __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  __int64 v30; // rax
-  __int64 v31; // rdx
-  __int64 v32; // rcx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  BOOL v35; // ebx
+  __int64 v28; // rdx
+  __int64 v29; // rcx
+  __int64 v30; // rdx
+  __int64 v31; // rcx
+  __int64 v32; // rax
+  __int64 v33; // rcx
+  __int64 v34; // rcx
+  unsigned int v35; // ebx
   __int64 v36; // rdx
-  __int64 v37; // rcx
-  __int64 v38; // r8
-  __int64 v39; // r9
-  __int64 v40; // rax
-  __int64 v41; // rcx
-  __int64 v42; // r8
-  __int64 v43; // r9
-  __int64 v44; // rdx
-  __int64 v45; // rcx
-  __int64 v46; // r8
-  __int64 v47; // r9
-  __int64 v48; // rdx
-  __int64 v49; // rcx
-  __int64 v50; // r8
-  __int64 v51; // r9
-  __int64 v52; // rax
-  __int64 v53; // rcx
-  __int64 v54; // rcx
-  unsigned int v55; // ebx
-  __int64 v56; // rdx
-  __int64 v57; // r8
-  __int64 v58; // r9
-  __int64 v59; // rax
+  __int64 v37; // rax
 
-  v4 = a2;
-  v5 = a1;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  v2 = a2;
+  v3 = a1;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   ++*(_DWORD *)(UserSessionState + 71872);
-  GreLockVisRgn(v8, v7, v9);
-  v14 = W32GetUserSessionState(v11, v10, v12, v13);
-  GreLockPointer(*(_QWORD *)(*(_QWORD *)(v14 + 58104) + 40LL));
+  GreLockVisRgn(v6, v5, v7);
+  v10 = W32GetUserSessionState(v9, v8);
+  GreLockPointer(*(_QWORD *)(*(_QWORD *)(v10 + 58104) + 40LL));
   GreLockSprite();
-  v19 = W32GetUserSessionState(v16, v15, v17, v18);
-  HasSoftwareCursor = GreDwmHasSoftwareCursor(*(Gre::Base **)(*(_QWORD *)(v19 + 58104) + 40LL), 0);
-  if ( !v4 || HasSoftwareCursor || v5 )
+  v13 = W32GetUserSessionState(v12, v11);
+  HasSoftwareCursor = GreDwmHasSoftwareCursor(*(Gre::Base **)(*(_QWORD *)(v13 + 58104) + 40LL), 0);
+  if ( !v2 || HasSoftwareCursor || v3 )
   {
-    if ( HasSoftwareCursor == v5 )
+    if ( HasSoftwareCursor == v3 )
     {
-      v25 = 0;
+      v17 = 0;
     }
     else
     {
-      v25 = 1;
-      SetPointerInternal(0LL, 6LL, v23, v24);
-      *(_DWORD *)(W32GetUserSessionState(v27, v26, v28, v29) + 37460) = 0;
+      v17 = 1;
+      SetPointerInternal(0LL, 6LL);
+      *(_DWORD *)(W32GetUserSessionState(v19, v18) + 37460) = 0;
     }
-    v30 = W32GetUserSessionState(v22, v21, v23, v24);
-    GreDwmEnableSoftwareCursorRendering(*(Gre::Base **)(*(_QWORD *)(v30 + 58104) + 40LL), v5);
-    if ( v25 )
+    v20 = W32GetUserSessionState(v16, v15);
+    GreDwmEnableSoftwareCursorRendering(*(Gre::Base **)(*(_QWORD *)(v20 + 58104) + 40LL), v3);
+    if ( v17 )
     {
-      v35 = *(_DWORD *)(W32GetUserSessionState(v32, v31, v33, v34) + 37456) > 0;
-      v40 = W32GetUserSessionState(v37, v36, v38, v39);
-      LOBYTE(v41) = 1;
-      *(_DWORD *)(v40 + 37460) = v35;
-      SetPointerInternal(v41, 6LL, v42, v43);
-      if ( !v4 )
+      v23 = *(_DWORD *)(W32GetUserSessionState(v22, v21) + 37456) > 0;
+      v26 = W32GetUserSessionState(v25, v24);
+      LOBYTE(v27) = 1;
+      *(_DWORD *)(v26 + 37460) = v23;
+      SetPointerInternal(v27, 6LL);
+      if ( !v2 )
       {
-        v54 = *(_QWORD *)(W32GetUserSessionState(v45, v44, v46, v47) + 21040);
-        v55 = *(_DWORD *)(v54 + 4964);
-        v59 = W32GetUserSessionState(v54, v56, v57, v58);
-        zzzInternalSetCursorPos(*(unsigned int *)(*(_QWORD *)(v59 + 21040) + 4960LL), v55, 2LL, 0LL);
+        v34 = *(_QWORD *)(W32GetUserSessionState(v29, v28) + 21040);
+        v35 = *(_DWORD *)(v34 + 4964);
+        v37 = W32GetUserSessionState(v34, v36);
+        zzzInternalSetCursorPos(*(unsigned int *)(*(_QWORD *)(v37 + 21040) + 4960LL), v35, 2, 0);
       }
     }
   }
   GreUnlockSprite();
-  v52 = W32GetUserSessionState(v49, v48, v50, v51);
-  GreUnlockPointer(*(_QWORD *)(*(_QWORD *)(v52 + 58104) + 40LL));
-  GreUnlockVisRgn(v53);
+  v32 = W32GetUserSessionState(v31, v30);
+  GreUnlockPointer(*(_QWORD *)(*(_QWORD *)(v32 + 58104) + 40LL));
+  GreUnlockVisRgn(v33);
   zzzEndDeferWinEventNotify();
 }

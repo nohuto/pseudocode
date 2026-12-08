@@ -18,16 +18,14 @@ void __fastcall ForegroundLaunch::OnDaemonTimer(ForegroundLaunch *this)
   int v3; // r9d
   char v4; // dl
   char v5; // dl
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  int v8; // r9d
-  char v9; // dl
-  __int64 v10; // [rsp+40h] [rbp-78h]
-  __int64 v11; // [rsp+48h] [rbp-70h]
-  __int64 v12; // [rsp+50h] [rbp-68h]
+  int v6; // r9d
+  char v7; // dl
+  __int64 v8; // [rsp+40h] [rbp-78h]
+  __int64 v9; // [rsp+48h] [rbp-70h]
+  __int64 v10; // [rsp+50h] [rbp-68h]
   PVOID Object; // [rsp+60h] [rbp-58h] BYREF
-  unsigned int v14; // [rsp+68h] [rbp-50h]
-  __int64 v15; // [rsp+80h] [rbp-38h]
+  int v12; // [rsp+68h] [rbp-50h]
+  __int64 v13; // [rsp+80h] [rbp-38h]
 
   KeEnterCriticalRegion();
   ExAcquirePushLockExclusiveEx((PULONG_PTR)&qword_1C0365628, 0);
@@ -51,7 +49,7 @@ void __fastcall ForegroundLaunch::OnDaemonTimer(ForegroundLaunch *this)
       }
       if ( v4 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        LODWORD(v12) = v2[3];
+        LODWORD(v10) = v2[3];
         WPP_RECORDER_AND_TRACE_SF_Ddd(
           WPP_GLOBAL_Control->Logger,
           v4,
@@ -63,7 +61,7 @@ void __fastcall ForegroundLaunch::OnDaemonTimer(ForegroundLaunch *this)
           (LPGUID)&WPP_61c26a9f6da9378abf1f04fdf8202002_Traceguids,
           *v2,
           v3,
-          v12);
+          v10);
       }
       if ( v2[3] == 1 )
       {
@@ -75,7 +73,7 @@ void __fastcall ForegroundLaunch::OnDaemonTimer(ForegroundLaunch *this)
         }
         if ( v5 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          LODWORD(v10) = *v2;
+          LODWORD(v8) = *v2;
           WPP_RECORDER_AND_TRACE_SF_D(
             WPP_GLOBAL_Control->Logger,
             v5,
@@ -85,10 +83,10 @@ void __fastcall ForegroundLaunch::OnDaemonTimer(ForegroundLaunch *this)
             2u,
             0x1Eu,
             (GUID *)&WPP_61c26a9f6da9378abf1f04fdf8202002_Traceguids,
-            v10);
+            v8);
         }
-        v14 = LockProcessByClientId(*(void **)v2, (PEPROCESS *)&Object);
-        if ( HmgLockResultBase<META>::operator bool(&Object, v6, v7, v14) )
+        v12 = LockProcessByClientId(*(void **)v2, (PEPROCESS *)&Object);
+        if ( HmgLockResultBase<META>::operator bool(&Object) )
         {
           PsSetProcessPriorityByClass((__int64)Object, 0LL);
         }
@@ -96,25 +94,25 @@ void __fastcall ForegroundLaunch::OnDaemonTimer(ForegroundLaunch *this)
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
-            || (v9 = 1, WPP_GLOBAL_Control->Level < 4u) )
+            || (v7 = 1, WPP_GLOBAL_Control->Level < 4u) )
           {
-            v9 = 0;
+            v7 = 0;
           }
-          if ( v9 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          if ( v7 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            LODWORD(v11) = v8;
-            LODWORD(v10) = *v2;
+            LODWORD(v9) = v6;
+            LODWORD(v8) = *v2;
             WPP_RECORDER_AND_TRACE_SF_DD(
               WPP_GLOBAL_Control->Logger,
-              v9,
+              v7,
               *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
               gFullLog,
               4u,
               2u,
               0x1Fu,
               (GUID *)&WPP_61c26a9f6da9378abf1f04fdf8202002_Traceguids,
-              v10,
-              v11);
+              v8,
+              v9);
           }
         }
         if ( Object )
@@ -123,7 +121,7 @@ void __fastcall ForegroundLaunch::OnDaemonTimer(ForegroundLaunch *this)
         }
       }
       *(_OWORD *)v2 = 0LL;
-      v15 = 0LL;
+      v13 = 0LL;
       *((_QWORD *)v2 + 2) = 0LL;
     }
     v2 += 6;

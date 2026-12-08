@@ -83,7 +83,7 @@ __int64 __fastcall CreativeFramework::Actions::GetEntitlementForRecord(
   if ( dword_1801965F0 > *(_DWORD *)(*((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + (unsigned int)tls_index)
                                    + 4LL) )
   {
-    Init_thread_header(&dword_1801965F0, 4LL);
+    Init_thread_header(&dword_1801965F0);
     if ( dword_1801965F0 == -1 )
     {
       byte_1801965F4 = CreativeFramework::Actions::IsMsaConnected(v9);

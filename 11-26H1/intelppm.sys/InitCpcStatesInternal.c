@@ -609,7 +609,7 @@ LABEL_109:
             goto LABEL_328;
           }
         }
-        WriteGenAddrMaybeHiddenEx((__int64)v53, (unsigned __int8 *)(v52 + 344), 1LL);
+        WriteGenAddrMaybeHiddenEx((__int64)v53, (unsigned __int8 *)(v52 + 344), 1uLL);
         v49 = v138;
       }
       v50 += 1400;

@@ -10,7 +10,7 @@
 void __fastcall PopPepCompleteComponentActiveActivity(__int64 a1, __int64 a2)
 {
   __int64 v4; // rdx
-  unsigned int ComponentPreferedIdleState; // eax
+  int ComponentPreferedIdleState; // eax
   unsigned int i; // edx
   _QWORD *v7; // r8
 

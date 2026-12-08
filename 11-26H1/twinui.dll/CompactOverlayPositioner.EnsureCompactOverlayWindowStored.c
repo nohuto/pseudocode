@@ -15,65 +15,62 @@
 __int64 __fastcall CompactOverlayPositioner::EnsureCompactOverlayWindowStored(
         CompactOverlayPositioner *this,
         struct IApplicationView *a2,
-        __int64 a3)
+        HWND a3)
 {
   _QWORD *v4; // rax
   _QWORD ***v5; // r10
   __int64 v6; // r8
-  __int64 v7; // r8
-  _QWORD *v8; // r10
-  _QWORD *v9; // rax
-  __int64 *v10; // rax
-  int v11; // ebx
-  __int64 v12; // rdx
-  _QWORD v14[7]; // [rsp+20h] [rbp-38h] BYREF
+  _QWORD *v7; // r10
+  _QWORD *v8; // rax
+  __int64 *v9; // rax
+  int v10; // ebx
+  __int64 v11; // rdx
+  _QWORD v13[7]; // [rsp+20h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  __int64 v16; // [rsp+60h] [rbp+8h] BYREF
-  struct IApplicationView *v17; // [rsp+68h] [rbp+10h] BYREF
-  __int64 v18; // [rsp+70h] [rbp+18h] BYREF
-  __int64 v19; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v15; // [rsp+60h] [rbp+8h] BYREF
+  struct IApplicationView *v16; // [rsp+68h] [rbp+10h] BYREF
+  HWND v17; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v18; // [rsp+78h] [rbp+20h] BYREF
 
-  v18 = a3;
-  v17 = a2;
+  v17 = a3;
+  v16 = a2;
   v4 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
          (_QWORD *)this + 19,
-         &v19,
-         a3);
+         &v18);
   std::find_if_std::_List_iterator_std::_List_val_std::_List_simple_types_ViewHWNDPair_______lambda_e275f278fbe8face39ed9c92c7621759___(
-    &v16,
+    &v15,
     **v5,
     (_QWORD *)*v4,
     v6);
-  v9 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v8,
-         &v19,
-         v7);
-  if ( v16 == *v9 )
+  v8 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v7,
+         &v18);
+  if ( v15 == *v8 )
   {
-    v10 = _lambda_e71153b4466264dd044f9579b1f36c18_::_lambda_e71153b4466264dd044f9579b1f36c18_(
-            v14,
-            (__int64)this,
-            (__int64)&v17,
-            (__int64)&v18);
-    v11 = wil::ResultFromException__lambda_c22b70040a9b293f14cf8b47587696cf___(v10);
-    if ( v11 < 0 )
+    v9 = _lambda_e71153b4466264dd044f9579b1f36c18_::_lambda_e71153b4466264dd044f9579b1f36c18_(
+           v13,
+           (__int64)this,
+           (__int64)&v16,
+           (__int64)&v17);
+    v10 = wil::ResultFromException__lambda_c22b70040a9b293f14cf8b47587696cf___(v9);
+    if ( v10 < 0 )
     {
-      v12 = 1454LL;
+      v11 = 1454LL;
 LABEL_4:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v12,
+        v11,
         (__int64)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
-        (const char *)(unsigned int)v11);
-      return (unsigned int)v11;
+        (const char *)(unsigned int)v10);
+      return (unsigned int)v10;
     }
   }
-  v11 = (*(__int64 (__fastcall **)(_QWORD, bool))(**((_QWORD **)this + 15) + 24LL))(
+  v10 = (*(__int64 (__fastcall **)(_QWORD, bool))(**((_QWORD **)this + 15) + 24LL))(
           *((_QWORD *)this + 15),
           *((_QWORD *)this + 20) != 0LL);
-  if ( v11 < 0 )
+  if ( v10 < 0 )
   {
-    v12 = 1458LL;
+    v11 = 1458LL;
     goto LABEL_4;
   }
   return 0LL;

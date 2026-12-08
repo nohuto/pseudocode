@@ -17,53 +17,51 @@
  *     xxxSendMessage
  */
 
-__int64 __fastcall xxxRedrawTitle(HWND hWnd, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall xxxRedrawTitle(HWND hWnd, __int64 a2)
 {
-  unsigned int v5; // edi
-  _BYTE *v6; // rcx
-  unsigned int v7; // ebp
-  __int64 v9; // rbx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  unsigned int v3; // edi
+  _BYTE *v4; // rcx
+  unsigned int v5; // ebp
+  __int64 v7; // rbx
   Gre::Base *DCEx; // rbx
-  HDC v13; // rdx
+  HDC v9; // rdx
 
-  v5 = a2;
-  v6 = (_BYTE *)*((_QWORD *)hWnd + 5);
-  v7 = 1;
-  if ( (v6[31] & 0x10) != 0 )
+  v3 = a2;
+  v4 = (_BYTE *)*((_QWORD *)hWnd + 5);
+  v5 = 1;
+  if ( (v4[31] & 0x10) != 0 )
   {
-    if ( (v6[30] & 0xC0) == 0xC0 )
+    if ( (v4[30] & 0xC0) == 0xC0 )
     {
-      if ( (v6[16] & 0x40) != 0 )
+      if ( (v4[16] & 0x40) != 0 )
       {
-        v6 = *(_BYTE **)(W32GetUserSessionState(v6, a2, a3, a4) + 20056);
-        if ( *(_BYTE **)(*((_QWORD *)hWnd + 2) + 464LL) == v6 )
+        v4 = *(_BYTE **)(W32GetUserSessionState(v4, a2) + 20056);
+        if ( *(_BYTE **)(*((_QWORD *)hWnd + 2) + 464LL) == v4 )
         {
-          v5 |= 1u;
+          v3 |= 1u;
         }
       }
-      if ( IsInsideUserApiHook((__int64)v6, a2, a3, a4) )
+      if ( IsInsideUserApiHook((__int64)v4, a2) )
       {
-        xxxSendMessage(hWnd, 174LL, v5, 0LL);
+        xxxSendMessage(hWnd, 174LL, v3, 0LL);
       }
       else
       {
         DCEx = (Gre::Base *)_GetDCEx(hWnd, 0LL, 0x10001u);
-        xxxDrawCaptionBar((struct tagWND *)hWnd, DCEx, v5);
-        _ReleaseDC((HWND)DCEx, v13);
+        xxxDrawCaptionBar((struct tagWND *)hWnd, DCEx, v3);
+        _ReleaseDC((HWND)DCEx, v9);
       }
     }
     else
     {
-      v7 = 0;
+      v5 = 0;
     }
   }
-  if ( IsTrayWindow(hWnd, 1) && (v5 & 0xC) != 0 )
+  if ( IsTrayWindow(hWnd, 1) && (v3 & 0xC) != 0 )
   {
-    v9 = *(_QWORD *)hWnd;
-    xxxCallHook(6LL, *(_QWORD *)hWnd, 0LL, 10LL);
-    PostShellHookMessagesEx((LastWokenThread *)6, v9, v10, v11);
+    v7 = *(_QWORD *)hWnd;
+    xxxCallHook(6LL, *(_QWORD *)hWnd, 0LL, 10);
+    PostShellHookMessagesEx((LastWokenThread *)6, v7);
   }
-  return v7;
+  return v5;
 }

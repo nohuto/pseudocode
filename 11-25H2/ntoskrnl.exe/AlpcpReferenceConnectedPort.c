@@ -30,7 +30,7 @@ void *__fastcall AlpcpReferenceConnectedPort(__int64 a1)
     {
       return v2;
     }
-    v4 = KeAbPreAcquire(v3 - 16, 0LL, 0LL);
+    v4 = KeAbPreAcquire(v3 - 16, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v3 - 16), 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(v3 - 16), 0, v4, v3 - 16);

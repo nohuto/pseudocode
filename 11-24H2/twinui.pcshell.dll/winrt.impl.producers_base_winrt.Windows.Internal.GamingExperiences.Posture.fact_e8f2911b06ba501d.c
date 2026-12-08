@@ -8,16 +8,12 @@
  */
 
 __int64 __fastcall winrt::impl::producers_base<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics>>::producers_base<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics>>(
-        _QWORD *a1,
-        __int64 a2)
+        _QWORD *a1)
 {
-  __int64 v2; // rcx
-  __int64 v3; // r8
+  __int64 v1; // rcx
+  __int64 v2; // r8
 
-  winrt::impl::producer_convert<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,winrt::Windows::Foundation::IActivationFactory,void>::producer_convert<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,winrt::Windows::Foundation::IActivationFactory,void>(
-    a1,
-    a2,
-    (__int64)a1);
-  winrt::impl::producer_convert<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics,void>::producer_convert<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics,void>((_QWORD *)(v2 + 8));
-  return v3;
+  winrt::impl::producer_convert<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,winrt::Windows::Foundation::IActivationFactory,void>::producer_convert<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,winrt::Windows::Foundation::IActivationFactory,void>(a1);
+  winrt::impl::producer_convert<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics,void>::producer_convert<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics,void>((_QWORD *)(v1 + 8));
+  return v2;
 }

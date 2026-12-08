@@ -16,72 +16,72 @@
  *     WPP_RECORDER_AND_TRACE_SF_qqq
  */
 
-__int64 __fastcall UserJobCallout(__int64 a1, __int64 a2)
+__int64 __fastcall UserJobCallout(__int64 a1)
 {
-  int v2; // r15d
-  unsigned int v3; // esi
-  struct _EJOB *v4; // r12
-  struct tagPROCESSINFO *v5; // r14
-  __int64 v6; // rbp
-  char v7; // di
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
+  int v1; // r15d
+  unsigned int v2; // esi
+  struct _EJOB *v3; // r12
+  struct tagPROCESSINFO *v4; // r14
+  __int64 v5; // rbp
+  char v6; // di
+  __int64 v7; // rdx
+  __int64 v8; // r8
+  __int64 v9; // r9
   struct tagW32JOB *i; // rbx
-  WPP_TRACE_CONTROL_BLOCK *v12; // rcx
+  WPP_TRACE_CONTROL_BLOCK *v11; // rcx
   __int64 CurrentThreadWin32Thread; // rax
   struct tagPROCESSINFO *ProcessWin32Process; // rax
-  int v16; // [rsp+20h] [rbp-68h]
-  char v17; // [rsp+90h] [rbp+8h] BYREF
-  char v18; // [rsp+98h] [rbp+10h] BYREF
+  int v15; // [rsp+20h] [rbp-68h]
+  char v16; // [rsp+90h] [rbp+8h] BYREF
+  char v17; // [rsp+98h] [rbp+10h] BYREF
 
-  v2 = *(_DWORD *)(a1 + 8);
-  v3 = 0;
-  v4 = *(struct _EJOB **)a1;
-  v5 = 0LL;
-  v6 = *(_QWORD *)(a1 + 16);
-  v7 = 1;
-  if ( v2 == 1 )
+  v1 = *(_DWORD *)(a1 + 8);
+  v2 = 0;
+  v3 = *(struct _EJOB **)a1;
+  v4 = 0LL;
+  v5 = *(_QWORD *)(a1 + 16);
+  v6 = 1;
+  if ( v1 == 1 )
   {
     ProcessWin32Process = (struct tagPROCESSINFO *)PsGetProcessWin32Process(*(_QWORD *)(a1 + 16));
-    v5 = ProcessWin32Process;
+    v4 = ProcessWin32Process;
     if ( !ProcessWin32Process || !*(_QWORD *)ProcessWin32Process )
     {
       return 0LL;
     }
   }
-  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v18, a2);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v17);
-  for ( i = (struct tagW32JOB *)gpJobsList; i && *((struct _EJOB **)i + 1) != v4; i = *(struct tagW32JOB **)i )
+  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v17);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v16);
+  for ( i = (struct tagW32JOB *)gpJobsList; i && *((struct _EJOB **)i + 1) != v3; i = *(struct tagW32JOB **)i )
   {
     ;
   }
-  if ( v2 )
+  if ( v1 )
   {
-    if ( v2 != 1 )
+    if ( v1 != 1 )
     {
-      if ( v2 == 2 )
+      if ( v1 == 2 )
       {
-        v12 = WPP_GLOBAL_Control;
+        v11 = WPP_GLOBAL_Control;
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0
           || WPP_GLOBAL_Control->Level < 4u )
         {
-          v7 = 0;
+          v6 = 0;
         }
-        LOBYTE(v9) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-        if ( v7 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        LOBYTE(v8) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v6 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
           WPP_RECORDER_AND_TRACE_SF_qq(
             WPP_GLOBAL_Control->Logger,
-            v7,
-            v9,
+            v6,
+            v8,
             gFullLog,
             4u,
             8u,
             0xDu,
             (GUID *)&WPP_090d4d5f29eb3fcb74eab38ddd0f4c5f_Traceguids,
-            v4,
+            v3,
             i);
         }
         if ( i )
@@ -91,28 +91,28 @@ __int64 __fastcall UserJobCallout(__int64 a1, __int64 a2)
       }
       else
       {
-        v12 = WPP_GLOBAL_Control;
+        v11 = WPP_GLOBAL_Control;
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0
           || WPP_GLOBAL_Control->Level < 4u )
         {
-          v7 = 0;
+          v6 = 0;
         }
-        LOBYTE(v9) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-        if ( v7 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        LOBYTE(v8) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v6 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
           WPP_RECORDER_AND_TRACE_SF_Dq(
             WPP_GLOBAL_Control->Logger,
-            v7,
+            v6,
+            v8,
             v9,
-            v10,
-            v16,
+            v15,
             8u,
             0xEu,
             (LPGUID)&WPP_090d4d5f29eb3fcb74eab38ddd0f4c5f_Traceguids,
-            v2);
+            v1);
         }
-        v3 = -1073741822;
+        v2 = -1073741822;
       }
       goto LABEL_20;
     }
@@ -122,68 +122,68 @@ __int64 __fastcall UserJobCallout(__int64 a1, __int64 a2)
         || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0
         || WPP_GLOBAL_Control->Level < 4u )
       {
-        v7 = 0;
+        v6 = 0;
       }
-      if ( v7 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      if ( v6 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
         WPP_RECORDER_AND_TRACE_SF_qqq(
           WPP_GLOBAL_Control->Logger,
-          v7,
+          v6,
           *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
           gFullLog,
           4u,
           8u,
           0xCu,
           (GUID *)&WPP_090d4d5f29eb3fcb74eab38ddd0f4c5f_Traceguids,
-          v4,
+          v3,
           i,
-          v6);
+          v5);
       }
-      JobCalloutAddProcess(i, v5);
+      JobCalloutAddProcess(i, v4);
       goto LABEL_20;
     }
-    v12 = WPP_GLOBAL_Control;
+    v11 = WPP_GLOBAL_Control;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0
       || WPP_GLOBAL_Control->Level < 4u )
     {
-      v7 = 0;
+      v6 = 0;
     }
-    LOBYTE(v9) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v7 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    LOBYTE(v8) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v6 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
-        v7,
+        v6,
+        v8,
         v9,
-        v10,
         4u,
         8u,
         0xBu,
         (LPGUID)&WPP_090d4d5f29eb3fcb74eab38ddd0f4c5f_Traceguids,
-        v4);
+        v3);
     }
     goto LABEL_54;
   }
   if ( i )
   {
-    if ( (_DWORD)v6 == *((_DWORD *)i + 6) )
+    if ( (_DWORD)v5 == *((_DWORD *)i + 6) )
     {
-      v12 = WPP_GLOBAL_Control;
+      v11 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0
         || WPP_GLOBAL_Control->Level < 4u )
       {
-        v7 = 0;
+        v6 = 0;
       }
-      LOBYTE(v9) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v7 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      LOBYTE(v8) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v6 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v7,
+          v6,
+          v8,
           v9,
-          v10,
           4u,
           8u,
           0xAu,
@@ -194,25 +194,25 @@ __int64 __fastcall UserJobCallout(__int64 a1, __int64 a2)
   }
   else
   {
-    i = CreateW32Job(v4, v8, v9, v10);
+    i = CreateW32Job(v3, v7, v8, v9);
     if ( !i )
     {
 LABEL_54:
-      v3 = -1073741823;
+      v2 = -1073741823;
       goto LABEL_20;
     }
   }
-  *((_DWORD *)i + 6) = v6;
+  *((_DWORD *)i + 6) = v5;
   UpdateJob(i);
 LABEL_20:
-  if ( v17 )
+  if ( v16 )
   {
-    CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread(v12, v8, v9, v10);
+    CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread(v11, v7, v8, v9);
     --*(_DWORD *)(CurrentThreadWin32Thread + 48);
   }
-  if ( !v18 )
+  if ( !v17 )
   {
-    UserSessionSwitchLeaveCrit(v12, v8, v9, v10);
+    UserSessionSwitchLeaveCrit(v11, v7, v8, v9);
   }
-  return v3;
+  return v2;
 }

@@ -19,74 +19,72 @@ ULONG NtUserSetAdditionalPowerThrottlingProcess(HWND WindowHandle, ULONG Process
   ULONG v5; // esi
   __int64 v6; // rbx
   __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // rax
-  __int64 v11; // r15
-  QualityOfService *v12; // rcx
+  __int64 v8; // rax
+  __int64 v9; // r15
+  QualityOfService *v10; // rcx
   __int64 CurrentProcessWow64Process; // rax
   unsigned int i; // edi
-  __int64 v15; // rax
-  QualityOfService *v16; // rcx
-  __int64 *v17; // rbx
-  __int64 v18; // rdi
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  _BYTE v23[24]; // [rsp+48h] [rbp-150h] BYREF
-  __int64 v24; // [rsp+60h] [rbp-138h] BYREF
-  _BYTE v25[248]; // [rsp+68h] [rbp-130h] BYREF
+  __int64 v13; // rax
+  QualityOfService *v14; // rcx
+  __int64 *v15; // rbx
+  __int64 v16; // rdi
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  _BYTE v21[24]; // [rsp+48h] [rbp-150h] BYREF
+  __int64 v22; // [rsp+60h] [rbp-138h] BYREF
+  _BYTE v23[248]; // [rsp+68h] [rbp-130h] BYREF
 
   v3 = ProcessHandlesCount;
   v5 = 0;
   v6 = EnterCrit(0LL, 0LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v23, v7, v8, v9);
-  v10 = ValidateHwndStrict((__int64)WindowHandle);
-  v11 = v10;
-  if ( v10 )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v21, v7);
+  v8 = ValidateHwndStrict((__int64)WindowHandle);
+  v9 = v8;
+  if ( v8 )
   {
-    if ( *(_QWORD *)(*(_QWORD *)(v10 + 16) + 456LL) == *(_QWORD *)(v6 + 456)
-      && IsTopLevelWindow(v10)
+    if ( *(_QWORD *)(*(_QWORD *)(v8 + 16) + 456LL) == *(_QWORD *)(v6 + 456)
+      && IsTopLevelWindow(v8)
       && (unsigned int)v3 <= 0x20
       && ((_DWORD)v3 == 0) == (ProcessHandles == 0LL) )
     {
-      v24 = 0LL;
-      memset_0(v25, 0, sizeof(v25));
+      v22 = 0LL;
+      memset_0(v23, 0, sizeof(v23));
       if ( (_DWORD)v3 )
       {
         CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
         ProbeForRead(ProcessHandles, 8LL * (unsigned int)v3, CurrentProcessWow64Process != 0 ? 1 : 4);
         for ( i = 0; i < (unsigned int)v3; ++i )
         {
-          v15 = ProcessInfoFromHandle(ProcessHandles[i]);
-          *(_QWORD *)&v25[8 * i - 8] = v15;
-          if ( !v15 )
+          v13 = ProcessInfoFromHandle(ProcessHandles[i]);
+          *(_QWORD *)&v23[8 * i - 8] = v13;
+          if ( !v13 )
           {
             goto LABEL_19;
           }
-          v12 = *(QualityOfService **)(v11 + 16);
-          if ( v15 == *((_QWORD *)v12 + 57) )
+          v10 = *(QualityOfService **)(v9 + 16);
+          if ( v13 == *((_QWORD *)v10 + 57) )
           {
             goto LABEL_19;
           }
         }
       }
-      QualityOfService::BeginDeferReport(v12);
-      if ( (*(_DWORD *)(v11 + 380) & 0x8000000) != 0 )
+      QualityOfService::BeginDeferReport(v10);
+      if ( (*(_DWORD *)(v9 + 380) & 0x8000000) != 0 )
       {
-        tagWND::DwsUnlinkAllProcesses(v11, 2LL);
+        tagWND::DwsUnlinkAllProcesses(v9, 2LL);
       }
       if ( (_DWORD)v3 )
       {
-        v17 = &v24;
-        v18 = v3;
+        v15 = &v22;
+        v16 = v3;
         do
         {
-          tagWND::DwsLinkProcess(v11, *v17++, 2LL);
-          --v18;
+          tagWND::DwsLinkProcess(v9, *v15++, 2LL);
+          --v16;
         }
-        while ( v18 );
+        while ( v16 );
       }
-      QualityOfService::EndDeferReport(v16);
+      QualityOfService::EndDeferReport(v14);
       v5 = 1;
     }
     else
@@ -95,7 +93,7 @@ LABEL_19:
       UserSetLastError(87);
     }
   }
-  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v23);
-  UserSessionSwitchLeaveCrit(v20, v19);
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v21);
+  UserSessionSwitchLeaveCrit(v18, v17);
   return v5;
 }

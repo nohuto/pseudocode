@@ -7,7 +7,7 @@
  *     ?DisplayID_GetBlock@@YAJAEBUDisplayIDObj@@W4_DISPLAYID_DATA_BLOCK_TYPE@@AEAPEBU_DISPLAYID_BLOCK_HEADER@@@Z
  */
 
-__int64 __fastcall DisplayID_FindCtaExtendedDataBlock(__int64 a1, char a2, _QWORD *a3, _BYTE *a4)
+__int64 __fastcall DisplayID_FindCtaExtendedDataBlock(__int64 *a1, char a2, _QWORD *a3, _BYTE *a4)
 {
   __int64 result; // rax
   __int64 v8; // rdx
@@ -21,7 +21,7 @@ __int64 __fastcall DisplayID_FindCtaExtendedDataBlock(__int64 a1, char a2, _QWOR
   *a3 = 0LL;
   v14 = 0LL;
   *a4 = 0;
-  result = DisplayID_GetBlock(a1, (unsigned __int8 *)0x81, &v14);
+  result = DisplayID_GetBlock(a1, 129, &v14);
   if ( (int)result >= 0 )
   {
     if ( *v14 == 0x81 && v14[2] <= 0xF8u )

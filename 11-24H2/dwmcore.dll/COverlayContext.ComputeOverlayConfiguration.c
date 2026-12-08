@@ -68,50 +68,49 @@ __int64 __fastcall COverlayContext::ComputeOverlayConfiguration(_QWORD *a1)
   __int64 *v37; // rax
   signed __int64 v38; // rdi
   __int64 v39; // rax
-  __int64 v40; // r9
-  __int64 *v41; // rbx
-  __int64 v42; // rax
-  signed __int32 v43; // eax
-  __int64 v44; // rcx
-  COverlaySwapChain *v45; // rcx
-  struct _LUID (__fastcall *v46)(COverlaySwapChain *, CDDisplayRenderTarget ****); // rax
-  unsigned __int64 v47; // rdi
-  char *v48; // rbx
-  __int64 *v49; // rcx
-  bool v50; // zf
-  __int64 v51; // [rsp+28h] [rbp-E0h]
-  void *v52; // [rsp+30h] [rbp-D8h]
-  __int64 v53; // [rsp+38h] [rbp-D0h]
-  CDDisplayRenderTarget ***v54; // [rsp+40h] [rbp-C8h] BYREF
-  CDDisplayRenderTarget ***v55; // [rsp+48h] [rbp-C0h] BYREF
-  __int128 v56; // [rsp+58h] [rbp-B0h] BYREF
-  __int64 v57; // [rsp+68h] [rbp-A0h]
-  __int64 *v58[2]; // [rsp+78h] [rbp-90h] BYREF
-  __int128 v59; // [rsp+88h] [rbp-80h] BYREF
-  __int64 v60; // [rsp+98h] [rbp-70h]
-  __int64 *v61; // [rsp+A8h] [rbp-60h] BYREF
-  __int64 v62; // [rsp+B0h] [rbp-58h] BYREF
-  __int64 *v63; // [rsp+B8h] [rbp-50h] BYREF
-  __int64 *v64; // [rsp+C0h] [rbp-48h]
-  const void **v65; // [rsp+C8h] [rbp-40h]
-  _BYTE v66[32]; // [rsp+D0h] [rbp-38h] BYREF
-  __int64 *v67; // [rsp+F0h] [rbp-18h] BYREF
-  __int64 *v68; // [rsp+F8h] [rbp-10h]
-  char *v69; // [rsp+100h] [rbp-8h]
-  _BYTE v70[128]; // [rsp+108h] [rbp+0h] BYREF
-  __int64 v71; // [rsp+188h] [rbp+80h] BYREF
+  __int64 *v40; // rbx
+  __int64 v41; // rax
+  signed __int32 v42; // eax
+  __int64 v43; // rcx
+  COverlaySwapChain *v44; // rcx
+  struct _LUID (__fastcall *v45)(COverlaySwapChain *, CDDisplayRenderTarget ****); // rax
+  unsigned __int64 v46; // rdi
+  char *v47; // rbx
+  __int64 *v48; // rcx
+  bool v49; // zf
+  __int64 v50; // [rsp+28h] [rbp-E0h]
+  void *v51; // [rsp+30h] [rbp-D8h]
+  __int64 v52; // [rsp+38h] [rbp-D0h]
+  CDDisplayRenderTarget ***v53; // [rsp+40h] [rbp-C8h] BYREF
+  CDDisplayRenderTarget ***v54; // [rsp+48h] [rbp-C0h] BYREF
+  __int128 v55; // [rsp+58h] [rbp-B0h] BYREF
+  __int64 v56; // [rsp+68h] [rbp-A0h]
+  __int64 *v57[2]; // [rsp+78h] [rbp-90h] BYREF
+  __int128 v58; // [rsp+88h] [rbp-80h] BYREF
+  __int64 v59; // [rsp+98h] [rbp-70h]
+  __int64 *v60; // [rsp+A8h] [rbp-60h] BYREF
+  __int64 v61; // [rsp+B0h] [rbp-58h] BYREF
+  __int64 *v62; // [rsp+B8h] [rbp-50h] BYREF
+  __int64 *v63; // [rsp+C0h] [rbp-48h]
+  const void **v64; // [rsp+C8h] [rbp-40h]
+  _BYTE v65[32]; // [rsp+D0h] [rbp-38h] BYREF
+  __int64 *v66; // [rsp+F0h] [rbp-18h] BYREF
+  __int64 *v67; // [rsp+F8h] [rbp-10h]
+  char *v68; // [rsp+100h] [rbp-8h]
+  _BYTE v69[128]; // [rsp+108h] [rbp+0h] BYREF
+  __int64 v70; // [rsp+188h] [rbp+80h] BYREF
 
   v1 = (CDDisplayRenderTarget ***)a1[1];
-  v67 = (__int64 *)v70;
-  v68 = (__int64 *)v70;
+  v66 = (__int64 *)v69;
+  v67 = (__int64 *)v69;
   v3 = 0;
-  v69 = (char *)&v71;
+  v68 = (char *)&v70;
   v4 = 1LL;
-  v63 = (__int64 *)v66;
-  v64 = (__int64 *)v66;
-  v65 = (const void **)&v67;
-  v54 = &v1[*a1];
-  if ( v1 != v54 )
+  v62 = (__int64 *)v65;
+  v63 = (__int64 *)v65;
+  v64 = (const void **)&v66;
+  v53 = &v1[*a1];
+  if ( v1 != v53 )
   {
     while ( 1 )
     {
@@ -131,10 +130,10 @@ __int64 __fastcall COverlayContext::ComputeOverlayConfiguration(_QWORD *a1)
       }
       if ( !IsOccluded )
       {
-        v9 = (char *)v68;
-        v10 = v67;
-        v11 = v68 - v67;
-        if ( !((v69 - (char *)v68) >> 3) )
+        v9 = (char *)v67;
+        v10 = v66;
+        v11 = v67 - v66;
+        if ( !((v68 - (char *)v67) >> 3) )
         {
           if ( v11 + 1 < v11 )
           {
@@ -142,35 +141,35 @@ __int64 __fastcall COverlayContext::ComputeOverlayConfiguration(_QWORD *a1)
             __debugbreak();
             goto LABEL_76;
           }
-          v47 = detail::liberal_expansion_policy::expand(v8, (v69 - (char *)v67) >> 3, v11 + 1);
-          *(_QWORD *)&v56 = operator new[](saturated_mul(v47, 8uLL));
-          *((_QWORD *)&v56 + 1) = v11;
-          v48 = (char *)v56;
-          v57 = 0LL;
-          v59 = v56;
-          v60 = 0LL;
+          v46 = detail::liberal_expansion_policy::expand(v8, (v68 - (char *)v66) >> 3, v11 + 1);
+          *(_QWORD *)&v55 = operator new[](saturated_mul(v46, 8uLL));
+          *((_QWORD *)&v55 + 1) = v11;
+          v47 = (char *)v55;
+          v56 = 0LL;
+          v58 = v55;
+          v59 = 0LL;
           std::uninitialized_copy<std::move_iterator<CBlurredBackdropCache * *>,stdext::checked_array_iterator<CBlurredBackdropCache * *>>(
-            (__int64)&v56,
-            v67,
-            (__int64)v68,
-            &v59,
-            v51,
-            (__int64)v52,
-            v53);
-          v49 = v67;
-          v50 = v67 == (__int64 *)v70;
-          v55 = 0LL;
-          v67 = (__int64 *)v48;
-          if ( v50 )
+            (__int64)&v55,
+            v66,
+            (__int64)v67,
+            &v58,
+            v50,
+            (__int64)v51,
+            v52);
+          v48 = v66;
+          v49 = v66 == (__int64 *)v69;
+          v54 = 0LL;
+          v66 = (__int64 *)v47;
+          if ( v49 )
           {
-            v49 = 0LL;
+            v48 = 0LL;
           }
-          operator delete(v49);
-          v68 = &v67[v11];
-          v69 = (char *)&v67[v47];
-          std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v55);
-          v9 = (char *)v68;
-          v10 = v67;
+          operator delete(v48);
+          v67 = &v66[v11];
+          v68 = (char *)&v66[v46];
+          std::unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>::~unique_ptr<detail::aligned_storage_for<EffectInput> [0],std::default_delete<detail::aligned_storage_for<EffectInput> [0]>>((void **)&v54);
+          v9 = (char *)v67;
+          v10 = v66;
         }
         v12 = (v9 - (char *)v10) >> 3;
         v13 = v12 - v11;
@@ -203,7 +202,7 @@ LABEL_20:
             *v14 = *(_QWORD *)v9;
           }
           while ( v9 != v16 );
-          v9 = (char *)v68;
+          v9 = (char *)v67;
         }
         v4 = 1LL;
         if ( v13 > 1 )
@@ -212,21 +211,21 @@ LABEL_20:
           {
             goto LABEL_20;
           }
-          *((_QWORD *)&v56 + 1) = v12;
-          v57 = v12;
-          *(_QWORD *)&v56 = v10;
+          *((_QWORD *)&v55 + 1) = v12;
+          v56 = v12;
+          *(_QWORD *)&v55 = v10;
           v22 = 8 * v12 - 8 * v11 - 8;
           v23 = std::_Get_unwrapped_n<stdext::checked_array_iterator<std::unique_ptr<CCachedImageProducer::CCachedRealization> *> &,__int64>(
-                  &v56,
+                  &v55,
                   -(v22 >> 3));
           memmove_0((void *)(v23 - v22), &v10[v11], v22);
-          v9 = (char *)v68;
+          v9 = (char *)v67;
           v4 = 1LL;
         }
-        v68 = (__int64 *)(v9 + 8);
+        v67 = (__int64 *)(v9 + 8);
         v10[v11] = (__int64)*v1;
       }
-      if ( ++v1 == v54 )
+      if ( ++v1 == v53 )
       {
         goto LABEL_13;
       }
@@ -235,7 +234,7 @@ LABEL_20:
   while ( 1 )
   {
 LABEL_13:
-    if ( v68 == v67 )
+    if ( v67 == v66 )
     {
       if ( *a1 )
       {
@@ -253,39 +252,39 @@ LABEL_13:
       }
       goto LABEL_17;
     }
-    v24 = (_BYTE *)*(v68 - 1);
+    v24 = (_BYTE *)*(v67 - 1);
     v25 = v24[19561];
     v26 = (COverlaySwapChain *)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)v24 + 280LL))(*(_QWORD *)v24);
     v27 = *(struct _LUID (__fastcall **)(COverlaySwapChain *, CDDisplayRenderTarget ****))(*(_QWORD *)v26 + 216LL);
     if ( (char *)v27 == (char *)COverlaySwapChain::GetDisplayAdapterLuid )
     {
-      COverlaySwapChain::GetDisplayAdapterLuid(v26, &v54);
+      COverlaySwapChain::GetDisplayAdapterLuid(v26, &v53);
     }
     else
     {
-      v27(v26, &v54);
+      v27(v26, &v53);
     }
-    v28 = (__int64)v68;
-    v29 = v64 - v63;
-    detail::buffer_impl<COverlayContext *,4,1,detail::liberal_expansion_policy>::ensure_extra_capacity(&v63, 1uLL);
-    v30 = v63;
-    v31 = v64;
-    v32 = v64 - v63;
+    v28 = (__int64)v67;
+    v29 = v63 - v62;
+    detail::buffer_impl<COverlayContext *,4,1,detail::liberal_expansion_policy>::ensure_extra_capacity(&v62, 1uLL);
+    v30 = v62;
+    v31 = v63;
+    v32 = v63 - v62;
     v33 = v32 - v29;
-    v34 = &v63[v32];
+    v34 = &v62[v32];
     if ( !v34 )
     {
 LABEL_34:
       _invalid_parameter_noinfo_noreturn();
     }
-    v35 = v64 - v63 - v29;
+    v35 = v63 - v62 - v29;
     v36 = 1LL;
     if ( v33 > 1 )
     {
       v35 = 1LL;
     }
-    v37 = &v64[-v35];
-    if ( v64 != v37 )
+    v37 = &v63[-v35];
+    if ( v63 != v37 )
     {
       do
       {
@@ -301,7 +300,7 @@ LABEL_34:
         *v34 = *v31;
       }
       while ( v31 != v37 );
-      v31 = v64;
+      v31 = v63;
     }
     if ( v33 > 1 )
     {
@@ -309,84 +308,83 @@ LABEL_34:
       {
         goto LABEL_34;
       }
-      *((_QWORD *)&v59 + 1) = v32;
-      v60 = v32;
-      *(_QWORD *)&v59 = v30;
+      *((_QWORD *)&v58 + 1) = v32;
+      v59 = v32;
+      *(_QWORD *)&v58 = v30;
       v38 = -8 * v29 + 8 * (v32 - 1);
       v39 = std::_Get_unwrapped_n<stdext::checked_array_iterator<std::unique_ptr<CCachedImageProducer::CCachedRealization> *> &,__int64>(
-              &v59,
+              &v58,
               -(v38 >> 3));
       memmove_0((void *)(v39 - v38), &v30[v29], v38);
-      v31 = v64;
+      v31 = v63;
     }
-    v64 = v31 + 1;
+    v63 = v31 + 1;
     v30[v29] = *(_QWORD *)(v28 - 8);
-    detail::vector_facade<COverlayContext *,detail::buffer_impl<COverlayContext *,16,1,detail::liberal_expansion_policy>>::pop_back((__int64 *)&v67);
+    detail::vector_facade<COverlayContext *,detail::buffer_impl<COverlayContext *,16,1,detail::liberal_expansion_policy>>::pop_back((__int64 *)&v66);
     if ( !v25 )
     {
-      v41 = v67;
-      while ( v41 != v68 )
+      v40 = v66;
+      while ( v40 != v67 )
       {
-        if ( *(_BYTE *)(*v41 + 19561) )
+        if ( *(_BYTE *)(*v40 + 19561) )
         {
           goto LABEL_55;
         }
-        v45 = (COverlaySwapChain *)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)*v41 + 280LL))(*(_QWORD *)*v41);
-        v46 = *(struct _LUID (__fastcall **)(COverlaySwapChain *, CDDisplayRenderTarget ****))(*(_QWORD *)v45 + 216LL);
-        if ( (char *)v46 == (char *)COverlaySwapChain::GetDisplayAdapterLuid )
+        v44 = (COverlaySwapChain *)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)*v40 + 280LL))(*(_QWORD *)*v40);
+        v45 = *(struct _LUID (__fastcall **)(COverlaySwapChain *, CDDisplayRenderTarget ****))(*(_QWORD *)v44 + 216LL);
+        if ( (char *)v45 == (char *)COverlaySwapChain::GetDisplayAdapterLuid )
         {
-          COverlaySwapChain::GetDisplayAdapterLuid(v45, &v55);
+          COverlaySwapChain::GetDisplayAdapterLuid(v44, &v54);
         }
         else
         {
-          v46(v45, &v55);
+          v45(v44, &v54);
         }
-        if ( v55 != v54 )
+        if ( v54 != v53 )
         {
 LABEL_55:
-          ++v41;
+          ++v40;
         }
         else
         {
           detail::vector_facade<COverlayContext *,detail::buffer_impl<COverlayContext *,4,1,detail::liberal_expansion_policy>>::push_back(
-            (detail::liberal_expansion_policy *)&v63,
-            v41);
-          v58[0] = v41;
-          v41 = (__int64 *)*detail::vector_facade<COverlayContext *,detail::buffer_impl<COverlayContext *,16,1,detail::liberal_expansion_policy>>::erase(
-                              (__int64 *)&v67,
-                              &v62,
-                              v58);
+            (detail::liberal_expansion_policy *)&v62,
+            v40);
+          v57[0] = v40;
+          v40 = (__int64 *)*detail::vector_facade<COverlayContext *,detail::buffer_impl<COverlayContext *,16,1,detail::liberal_expansion_policy>>::erase(
+                              (__int64 *)&v66,
+                              &v61,
+                              v57);
         }
       }
     }
-    LOBYTE(v40) = v53;
-    v58[0] = v64;
-    v61 = v63;
+    v57[0] = v63;
+    v60 = v62;
     std::_Sort_unchecked_detail::basic_iterator_COverlayContext_____lambda_6bcbef8ffbf39de30c87170b7be52ae9___(
-      &v61,
-      v58,
-      v64 - v63,
-      v40);
-    v42 = v64 - v63;
-    *(_QWORD *)&v56 = v42;
-    if ( v42 == -1 || (*((_QWORD *)&v56 + 1) = v63) == 0LL && v42 )
+      &v60,
+      v57,
+      v63 - v62,
+      v52);
+    v41 = v63 - v62;
+    *(_QWORD *)&v55 = v41;
+    if ( v41 == -1 || (*((_QWORD *)&v55 + 1) = v62) == 0LL && v41 )
     {
       ((void (*)(void))`gsl::details::get_terminate_handler'::`2'::handler)();
       __debugbreak();
     }
-    v43 = COverlayContext::ComputeOverlayConfigurationForAdapter((__int64 *)&v56);
-    v3 = v43;
-    if ( v43 < 0 )
+    v42 = COverlayContext::ComputeOverlayConfigurationForAdapter((__int64 *)&v55);
+    v3 = v42;
+    if ( v42 < 0 )
     {
       break;
     }
-    v44 = v64 - v63;
-    if ( v44 )
+    v43 = v63 - v62;
+    if ( v43 )
     {
-      v64 -= v44;
+      v63 -= v43;
     }
   }
-  MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v43, 0x145u, 0LL);
+  MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v42, 0x145u, 0LL);
   v4 = a1[1];
   v11 = v4 + 8LL * *a1;
   while ( v4 != v11 )
@@ -396,12 +394,12 @@ LABEL_76:
     v4 += 8LL;
   }
 LABEL_17:
-  v20 = v64 - v63;
+  v20 = v63 - v62;
   if ( v20 )
   {
-    v64 -= v20;
+    v63 -= v20;
   }
-  detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v63);
-  detail::vector_facade<COverlayContext *,detail::buffer_impl<COverlayContext *,16,1,detail::liberal_expansion_policy>>::~vector_facade<COverlayContext *,detail::buffer_impl<COverlayContext *,16,1,detail::liberal_expansion_policy>>((__int64 *)&v67);
+  detail::expandable_buffer_base<COverlayContext *,2>::~expandable_buffer_base<COverlayContext *,2>((void **)&v62);
+  detail::vector_facade<COverlayContext *,detail::buffer_impl<COverlayContext *,16,1,detail::liberal_expansion_policy>>::~vector_facade<COverlayContext *,detail::buffer_impl<COverlayContext *,16,1,detail::liberal_expansion_policy>>((__int64 *)&v66);
   return v3;
 }

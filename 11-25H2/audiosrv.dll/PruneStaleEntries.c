@@ -18,8 +18,7 @@ __int64 __fastcall PruneStaleEntries(_QWORD **a1)
   result = (__int64)std::remove_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_Microsoft::WRL::WeakRef_______lambda_92c40f897d3a9c7e927f302002ea2ff3___(
                       &v5,
                       *a1,
-                      a1[1],
-                      0LL);
+                      a1[1]);
   v3 = a1[1];
   if ( v5 != v3 )
   {

@@ -11,61 +11,56 @@
  *     __security_check_cookie
  */
 
-char __fastcall Concurrency::details::_Task_impl<bool>::_CancelAndRunContinuations(
-        __int64 a1,
-        char a2,
-        char a3,
-        __int64 a4,
-        __int64 a5)
+char __fastcall Concurrency::details::_Task_impl<bool>::_CancelAndRunContinuations(__int64 a1, char a2, char a3)
 {
-  struct _Mtx_internal_imp_t *v8; // rbx
-  int v9; // eax
+  struct _Mtx_internal_imp_t *v6; // rbx
+  int v7; // eax
+  int v8; // ebp
+  int v9; // edi
   int v10; // ebp
-  int v11; // edi
-  int v12; // ebp
-  __int64 v13; // rdx
-  _QWORD v15[8]; // [rsp+30h] [rbp-68h] BYREF
+  __int64 v11; // rdx
+  _QWORD v13[8]; // [rsp+30h] [rbp-68h] BYREF
 
-  v8 = (struct _Mtx_internal_imp_t *)(a1 + 32);
+  v6 = (struct _Mtx_internal_imp_t *)(a1 + 32);
   std::_Mutex_base::lock((std::_Mutex_base *)(a1 + 32));
-  v9 = *(_DWORD *)(a1 + 8);
+  v7 = *(_DWORD *)(a1 + 8);
   if ( !a3 )
   {
-    if ( v9 != 3 && *(_DWORD *)(a1 + 8) != 4 && (*(_DWORD *)(a1 + 8) != 2 || a2) )
+    if ( v7 != 3 && *(_DWORD *)(a1 + 8) != 4 && (*(_DWORD *)(a1 + 8) != 2 || a2) )
     {
       goto LABEL_8;
     }
 LABEL_21:
-    _Mtx_unlock(v8);
+    _Mtx_unlock(v6);
     return 0;
   }
-  if ( v9 == 4 )
+  if ( v7 == 4 )
   {
     goto LABEL_21;
   }
-  std::shared_ptr<ViewInfoAuto>::operator=((__int64 *)(a1 + 16), a5);
+  std::shared_ptr<ViewInfoAuto>::operator=((__int64 *)(a1 + 16));
 LABEL_8:
   if ( a2 )
   {
     *(_DWORD *)(a1 + 8) = 4;
-    v10 = 1;
+    v8 = 1;
   }
   else
   {
-    v11 = *(_DWORD *)(a1 + 8);
+    v9 = *(_DWORD *)(a1 + 8);
     *(_DWORD *)(a1 + 8) = 2;
     Concurrency::details::_TaskEventLogger::_LogCancelTask(a1 + 352);
-    v10 = 0;
-    if ( v11 == 1 )
+    v8 = 0;
+    if ( v9 == 1 )
     {
-      v10 = 2;
+      v8 = 2;
     }
   }
-  _Mtx_unlock(v8);
-  v12 = v10 - 1;
-  if ( v12 )
+  _Mtx_unlock(v6);
+  v10 = v8 - 1;
+  if ( v10 )
   {
-    if ( v12 == 1 )
+    if ( v10 == 1 )
     {
       if ( *(_QWORD *)(a1 + 432) )
       {
@@ -84,11 +79,11 @@ LABEL_8:
     _Mtx_unlock((_Mtx_t)(a1 + 208));
     if ( *(_QWORD *)(a1 + 112) )
     {
-      v15[0] = &std::_Func_impl_no_alloc<_lambda_bb3ea35c7a129712676a4a6472ecdc6a_,void,>::`vftable';
-      v15[1] = a1;
-      v15[7] = v15;
-      Concurrency::details::_ScheduleFuncWithAutoInline((__int64)v15, 16);
-      std::_Func_class<unsigned char,unsigned char>::~_Func_class<unsigned char,unsigned char>((__int64)v15, v13);
+      v13[0] = &std::_Func_impl_no_alloc<_lambda_bb3ea35c7a129712676a4a6472ecdc6a_,void,>::`vftable';
+      v13[1] = a1;
+      v13[7] = v13;
+      Concurrency::details::_ScheduleFuncWithAutoInline((__int64)v13, 16);
+      std::_Func_class<unsigned char,unsigned char>::~_Func_class<unsigned char,unsigned char>((__int64)v13, v11);
     }
   }
   return 1;

@@ -84,8 +84,7 @@ LABEL_11:
   }
   v13 = wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
           &v17,
-          (__int64)v16,
-          *(_QWORD *)(*(_QWORD *)g_pEndpointCharacteristicsCache + 48LL));
+          (__int64)v16);
   std::function_long___cdecl_CEndpointCharacteristics____::function_long___cdecl_CEndpointCharacteristics______lambda_6ce6f5b5c48dd15f085b9d66d99ef51d__0_(
     v20,
     v13);

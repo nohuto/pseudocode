@@ -55,7 +55,7 @@ __int64 __fastcall wil::reg::value_iterator_data<std::wstring>::enumerate_curren
     lpType = (DWORD *)(S + 16);
     if ( cchValueName )
     {
-      v8 = (WCHAR *)std::wstring::c_str(S, lpType);
+      v8 = (WCHAR *)std::wstring::c_str(S);
     }
     else
     {

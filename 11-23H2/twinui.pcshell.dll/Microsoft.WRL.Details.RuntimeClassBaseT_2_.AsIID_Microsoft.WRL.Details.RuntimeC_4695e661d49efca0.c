@@ -25,10 +25,10 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_e75e99cc_8d45_406e_9a90_c6f3656ea2fd)
-      || InlineIsEqualGUID(v6, &GUID_434427b5_b731_4e25_88e8_c165bd05b8f4, v7, v8 + 144) )
+      || InlineIsEqualGUID(v6, &GUID_434427b5_b731_4e25_88e8_c165bd05b8f4) )
     {
       *v7 = v8;
       CanCastTo = 0;

@@ -610,7 +610,7 @@ LABEL_123:
     }
   }
 LABEL_139:
-  if ( StorRemoveIoGatewayItem((__int64)v113, 0LL, 0LL) )
+  if ( StorRemoveIoGatewayItem((__int64)v113, 0LL) )
   {
     KeInsertQueueDpc((PRKDPC)(*(_QWORD *)(v110 + 24) + 1712LL), 0LL, 0LL);
   }

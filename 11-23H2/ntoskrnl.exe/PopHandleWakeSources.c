@@ -16,122 +16,119 @@
 
 LONG PopHandleWakeSources()
 {
-  __int64 v0; // rdx
-  __int64 v1; // r8
-  __int64 v2; // r9
-  __int64 v3; // rdi
-  __int64 v4; // rdx
-  int v5; // ebp
-  SIZE_T *v6; // rsi
-  int v7; // ecx
-  _DWORD *v8; // rbx
-  _QWORD *v9; // rcx
-  __int64 v10; // rax
+  __int64 v0; // rdi
+  char v1; // dl
+  int v2; // ebp
+  SIZE_T *v3; // rsi
+  int v4; // ecx
+  _DWORD *v5; // rbx
+  _QWORD *v6; // rcx
+  __int64 v7; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
-  char v13; // [rsp+60h] [rbp+8h] BYREF
+  char v10; // [rsp+60h] [rbp+8h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   PopAcquireWakeSourceSpinLock(&LockHandle);
-  v3 = PopCurrentWakeInfo;
+  v0 = PopCurrentWakeInfo;
   PopWakeSourceWorkState = 3;
   if ( !PopCurrentWakeInfo )
   {
     goto LABEL_33;
   }
   PopCurrentWakeInfo = 0LL;
-  PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle, v0, v1, v2);
-  LOBYTE(v4) = 0;
-  v13 = 0;
+  PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
+  v1 = 0;
+  v10 = 0;
   if ( (PopSimulate & 0x200000) != 0 || (PopFixedWakeSourceMask & 1) != 0 )
   {
-    v5 = 1;
+    v2 = 1;
     goto LABEL_9;
   }
   if ( (PopSimulate & 0x400000) != 0 || (PopFixedWakeSourceMask & 2) != 0 )
   {
-    v5 = 2;
+    v2 = 2;
     goto LABEL_9;
   }
-  if ( PopValidateRTCWake(&v13, v4) && (PopSimulate & 0x100000) == 0 )
+  if ( PopValidateRTCWake(&v10) && (PopSimulate & 0x100000) == 0 )
   {
-    LOBYTE(v4) = v13;
-    v5 = 4;
+    v1 = v10;
+    v2 = 4;
 LABEL_9:
     if ( dword_140C3D160 < 0 || (unsigned __int64)dword_140C3D160 >= 3 )
     {
-      v6 = 0LL;
+      v3 = 0LL;
     }
     else
     {
-      v6 = (SIZE_T *)qword_140C3D178[3 * dword_140C3D160];
+      v3 = (SIZE_T *)qword_140C3D178[3 * dword_140C3D160];
     }
-    if ( v5 == 4 )
+    if ( v2 == 4 )
     {
-      if ( (unsigned __int64)v6 > 0xFFFFFFFFFFFFFFFCuLL )
+      if ( (unsigned __int64)v3 > 0xFFFFFFFFFFFFFFFCuLL )
       {
-        v7 = 4;
+        v4 = 4;
       }
       else
       {
-        v7 = ((_BYTE)v4 != 0) + 2;
+        v4 = (v1 != 0) + 2;
       }
     }
     else
     {
-      v7 = 1;
+      v4 = 1;
     }
-    v8 = PopNewWakeSource(v7);
-    PopUnlinkWakeSources(v3);
-    if ( v8 )
+    v5 = PopNewWakeSource(v4);
+    PopUnlinkWakeSources(v0);
+    if ( v5 )
     {
-      if ( (unsigned int)(v8[4] - 2) <= 1 )
+      if ( (unsigned int)(v5[4] - 2) <= 1 )
       {
-        ExCopyWakeTimerInfo(v6, (_QWORD *)v8 + 3);
+        ExCopyWakeTimerInfo(v3, (_QWORD *)v5 + 3);
       }
-      else if ( v6 == (SIZE_T *)-1LL )
+      else if ( v3 == (SIZE_T *)-1LL )
       {
-        v8[6] = 0;
+        v5[6] = 0;
       }
-      else if ( v6 == (SIZE_T *)-2LL )
+      else if ( v3 == (SIZE_T *)-2LL )
       {
-        v8[6] = 1;
+        v5[6] = 1;
       }
       else
       {
-        if ( v6 == (SIZE_T *)-3LL )
+        if ( v3 == (SIZE_T *)-3LL )
         {
-          v5 = 2;
+          v2 = 2;
         }
-        v8[6] = v5;
+        v5[6] = v2;
       }
-      v9 = *(_QWORD **)(v3 + 32);
-      if ( *v9 != v3 + 24 )
+      v6 = *(_QWORD **)(v0 + 32);
+      if ( *v6 != v0 + 24 )
       {
 LABEL_31:
         __fastfail(3u);
       }
-      *(_QWORD *)v8 = v3 + 24;
-      *((_QWORD *)v8 + 1) = v9;
-      *v9 = v8;
-      *(_QWORD *)(v3 + 32) = v8;
-      *(_DWORD *)(v3 + 40) = 1;
+      *(_QWORD *)v5 = v0 + 24;
+      *((_QWORD *)v5 + 1) = v6;
+      *v6 = v5;
+      *(_QWORD *)(v0 + 32) = v5;
+      *(_DWORD *)(v0 + 40) = 1;
     }
   }
   PopAcquireWakeSourceSpinLock(&LockHandle);
-  v10 = PopWakeInfoList;
+  v7 = PopWakeInfoList;
   if ( *(__int64 **)(PopWakeInfoList + 8) != &PopWakeInfoList )
   {
     goto LABEL_31;
   }
   ++PopWakeInfoCount;
-  *(_QWORD *)v3 = PopWakeInfoList;
-  *(_QWORD *)(v3 + 8) = &PopWakeInfoList;
-  *(_QWORD *)(v10 + 8) = v3;
-  PopWakeInfoList = v3;
-  *(_BYTE *)(v3 + 80) = PopCheckAttendedWake(v3);
-  *(_BYTE *)(v3 + 81) = PopCheckBatteryWake(v3);
+  *(_QWORD *)v0 = PopWakeInfoList;
+  *(_QWORD *)(v0 + 8) = &PopWakeInfoList;
+  *(_QWORD *)(v7 + 8) = v0;
+  PopWakeInfoList = v0;
+  *(_BYTE *)(v0 + 80) = PopCheckAttendedWake(v0);
+  *(_BYTE *)(v0 + 81) = PopCheckBatteryWake(v0);
 LABEL_33:
   PopWakeSourceWorkState = 4;
-  PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle, v0, v1, v2);
+  PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
   return KeSetEvent(&PopWakeSourceAvailable, 0, 0);
 }

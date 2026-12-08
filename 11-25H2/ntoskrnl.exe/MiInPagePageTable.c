@@ -337,7 +337,7 @@ LABEL_12:
                         *(_QWORD *)a1,
                         (unsigned __int64 *)BugCheckParameter1,
                         LargeVadMappingIndex,
-                        (unsigned __int64 *)v7,
+                        (ULONG_PTR *)v7,
                         v11) )
   {
     v47 = v56;

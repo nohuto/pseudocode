@@ -57,7 +57,7 @@ __int64 __fastcall CmpVEExecuteCreateLogic(
     goto LABEL_4;
   }
   v14 = (int *)(a4 + 32);
-  if ( !KCBNeedsVirtualImage(a1, (__int64)v14, a8 + 16) )
+  if ( !KCBNeedsVirtualImage(a1) )
   {
     goto LABEL_4;
   }

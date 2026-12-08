@@ -25,7 +25,7 @@ __int64 __fastcall CLegacyNonClientBackground::SetBorderColor(CWindowData **this
   {
     return 0LL;
   }
-  if ( !operator!=(v3, (float *)(v2 + 224), v2, (__int64)v3) )
+  if ( !operator!=(v3, (float *)(v2 + 224)) )
   {
     return 0LL;
   }

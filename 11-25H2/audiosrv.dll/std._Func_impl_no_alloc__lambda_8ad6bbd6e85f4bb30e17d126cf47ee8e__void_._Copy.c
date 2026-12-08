@@ -9,19 +9,18 @@
 
 __int64 __fastcall std::_Func_impl_no_alloc__lambda_8ad6bbd6e85f4bb30e17d126cf47ee8e__void_::_Copy(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  __int64 v3; // r9
+  __int64 v2; // r9
+  __int64 v3; // r10
   __int64 v4; // r10
-  __int64 v5; // r10
 
   *a2 = off_180175F18;
   a2[1] = *(_QWORD *)(a1 + 8);
-  std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(a2 + 2, (_QWORD *)(a1 + 16), a3, a1);
-  *(_BYTE *)(v4 + 32) = *(_BYTE *)(v3 + 32);
+  std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(a2 + 2, (_QWORD *)(a1 + 16));
+  *(_BYTE *)(v3 + 32) = *(_BYTE *)(v2 + 32);
   wil::com_ptr_t<BluetoothBroadcastProvider,wil::err_returncode_policy>::com_ptr_t<BluetoothBroadcastProvider,wil::err_returncode_policy>(
-    (volatile int **)(v4 + 40),
-    *(volatile int **)(v3 + 40));
-  return v5;
+    (volatile int **)(v3 + 40),
+    *(volatile int **)(v2 + 40));
+  return v4;
 }

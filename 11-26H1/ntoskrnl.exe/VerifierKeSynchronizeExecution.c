@@ -22,7 +22,6 @@ __int64 __fastcall VerifierKeSynchronizeExecution(__int64 a1, __int64 a2, __int6
   __int64 v11; // rax
   __int128 v13; // [rsp+20h] [rbp-28h] BYREF
   __int64 v14; // [rsp+30h] [rbp-18h]
-  void *retaddr; // [rsp+48h] [rbp+0h]
 
   if ( (VfRuleClasses & 2) != 0 )
   {
@@ -31,7 +30,7 @@ __int64 __fastcall VerifierKeSynchronizeExecution(__int64 a1, __int64 a2, __int6
     {
       v13 = 0LL;
       v14 = 0LL;
-      if ( ViTargetUpdateTreeAllowed(a1, a2, retaddr) && !VfDriverIsKernelImageAddress(v6) )
+      if ( ViTargetUpdateTreeAllowed() && !VfDriverIsKernelImageAddress(v6) )
       {
         VfAvlInitializeLockContext((__int64)&v13, 1);
         v9 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v13, v8, v7);

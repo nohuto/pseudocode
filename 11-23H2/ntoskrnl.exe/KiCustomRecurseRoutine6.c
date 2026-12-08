@@ -7,14 +7,14 @@
  *     KiCustomRecurseRoutine7
  */
 
-__int64 __fastcall KiCustomRecurseRoutine6(int a1, unsigned int *a2, __int64 a3, __int64 a4)
+__int64 __fastcall KiCustomRecurseRoutine6(int a1, unsigned int *a2)
 {
-  int v4; // ecx
+  int v2; // ecx
 
-  v4 = a1 - 1;
-  if ( v4 )
+  v2 = a1 - 1;
+  if ( v2 )
   {
-    KiCustomRecurseRoutine7(v4, a2, a3, a4);
+    KiCustomRecurseRoutine7(v2, a2);
   }
   return *a2;
 }

@@ -26,7 +26,7 @@
  *     MiUpdatePfnPriority
  */
 
-__int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall MiCombineWithExisting(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)
 {
   __int64 v4; // r13
   unsigned __int64 v6; // r13
@@ -52,8 +52,8 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   __int64 v27; // rcx
   ULONG_PTR v28; // rbx
   __int64 v30; // [rsp+30h] [rbp-69h] BYREF
-  __int64 *v31; // [rsp+38h] [rbp-61h] BYREF
-  __int64 v32; // [rsp+40h] [rbp-59h]
+  __int64 v31; // [rsp+38h] [rbp-61h] BYREF
+  _QWORD *v32; // [rsp+40h] [rbp-59h]
   __int64 v33; // [rsp+48h] [rbp-51h] BYREF
   __int64 v34; // [rsp+50h] [rbp-49h]
   __int64 *v35; // [rsp+58h] [rbp-41h]
@@ -66,7 +66,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   int v42; // [rsp+9Ch] [rbp+3h]
 
   v4 = *(_QWORD *)(a2 + 16);
-  v30 = *(_QWORD *)(a1 + 112);
+  v30 = a1[14];
   v6 = v4 & 0xFFFFFFFFFFFFF000uLL;
   v40 = (__int128 *)a4;
   v37 = a2;
@@ -79,7 +79,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   v36 = v9;
   v10 = 48 * v9 - 0x220000000000LL;
   v11 = (__int64 *)(a3 + 32);
-  v31 = *(__int64 **)a1;
+  v31 = *a1;
   v35 = v11;
   v34 = MiLockProtoPoolPage((unsigned __int64)v11, 0LL);
   v12 = v34;
@@ -90,16 +90,16 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   v13 = MiLockLeafPage(v11, 0);
   if ( v13 )
   {
-    v14 = *(_QWORD *)(v32 + 96);
+    v14 = v32[12];
     MiMapSinglePage(v14, v9, -1073741808, 0);
     MiMapSinglePage(v14 + 4096, 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v13 + 0x220000000000LL) >> 4), -1073741808, 0);
-    v15 = MiConfirmCombinePageContents(v32, 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v13 + 0x220000000000LL) >> 4), *v31);
+    v15 = MiConfirmCombinePageContents((__int64)v32, 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v13 + 0x220000000000LL) >> 4));
     *(_QWORD *)(((v14 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) = ZeroPte;
     *(_QWORD *)((((v14 + 4096) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) = ZeroPte;
     if ( v15 )
     {
       PfnPriority = MiGetPfnPriority(v10);
-      MiUpdatePfnPriority(v13, PfnPriority, 0LL);
+      MiUpdatePfnPriority(v13, PfnPriority);
     }
     _InterlockedAnd64((volatile signed __int64 *)(v13 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     MiUnlockProtoPoolPage(v34, 0x11u);
@@ -170,7 +170,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
           v41 = 32;
           EtwTraceKernelEvent((__int64)&v40, 1u, 0x28000001u, 634, 289413892);
         }
-        ++**(_QWORD **)(v32 + 104);
+        ++*(_QWORD *)v32[13];
         return 0LL;
       }
       _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), 0x7FFFFFFFFFFFFFFFuLL);

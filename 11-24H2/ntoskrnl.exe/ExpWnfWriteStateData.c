@@ -110,7 +110,7 @@ __int64 __fastcall ExpWnfWriteStateData(__int64 a1, void *a2, unsigned int a3, i
   }
   v31 = 0LL;
   P = 0LL;
-  v14 = KeAbPreAcquire(a1 + 80, 0LL, 0LL);
+  v14 = KeAbPreAcquire(a1 + 80, 0LL);
   v15 = v14;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 80), 0LL) )
   {
@@ -180,7 +180,7 @@ __int64 __fastcall ExpWnfWriteStateData(__int64 a1, void *a2, unsigned int a3, i
     *((_QWORD *)Pool2 + 1) = 0LL;
     *Pool2 = 1050884;
     Pool2[1] = v6;
-    v27 = KeAbPreAcquire(a1 + 80, 0LL, 0LL);
+    v27 = KeAbPreAcquire(a1 + 80, 0LL);
     v28 = v27;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 80), 0LL) )
     {

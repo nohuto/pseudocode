@@ -81,14 +81,14 @@ __int64 __fastcall MiCombineIdenticalPages(__int64 a1, ULONG_PTR a2, int a3, ULO
     return (unsigned int)-1073741637;
   }
   if ( !a2
-    || (v13 = ObpReferenceObjectByHandleWithTag(a2, 1u, (__int64)ExEventObjectType, a5, 'bCmM', &v22, 0LL, 0LL),
+    || (v13 = ObpReferenceObjectByHandleWithTag(a2, 1, (__int64)ExEventObjectType, a5, 'bCmM', &v22, 0LL, 0LL),
         v11 = v22,
         v12 = v13,
         v13 >= 0) )
   {
     if ( a4 )
     {
-      v14 = ObpReferenceObjectByHandleWithTag(a4, 0x18u, (__int64)PsProcessType, a5, 'bCmM', &Object, 0LL, 0LL);
+      v14 = ObpReferenceObjectByHandleWithTag(a4, 24, (__int64)PsProcessType, a5, 'bCmM', &Object, 0LL, 0LL);
       v10 = (char *)Object;
       v12 = v14;
       if ( v14 < 0 )

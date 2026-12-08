@@ -7,14 +7,14 @@
  *     ?FreeThreadPointerHookData@@YAXPEAUtagTHREADPOINTERDATA@@@Z
  */
 
-void __fastcall RemoveThreadPointerHookData(struct tagTHREADINPUTPOINTERLIST *a1)
+void __fastcall RemoveThreadPointerHookData(struct tagTHREADINPUTPOINTERLIST *a1, __int64 a2)
 {
-  struct tagTHREADPOINTERDATA *v2; // rcx
+  struct tagTHREADPOINTERDATA *v3; // rcx
 
-  v2 = (struct tagTHREADPOINTERDATA *)*((_QWORD *)a1 + 3);
-  if ( v2 )
+  v3 = (struct tagTHREADPOINTERDATA *)*((_QWORD *)a1 + 3);
+  if ( v3 )
   {
-    FreeThreadPointerHookData(v2);
+    FreeThreadPointerHookData(v3, a2);
     *((_QWORD *)a1 + 3) = 0LL;
   }
 }

@@ -10,7 +10,7 @@
  *     MiProcessSuitableForCombining
  */
 
-__int64 __fastcall MiCombinePte(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall MiCombinePte(__int64 a1, __int64 *a2, int a3)
 {
   __int64 v5; // rcx
   _QWORD *v6; // rdi
@@ -31,12 +31,12 @@ __int64 __fastcall MiCombinePte(__int64 a1, __int64 a2, __int64 a3)
     v6 = *(_QWORD **)(a1 + 184);
     v7 = (_QWORD *)v6[3];
     v8 = (_QWORD *)*v7;
-    if ( (*(_DWORD *)(v5 + 184) & 0xF) != 0 || MiProcessSuitableForCombining(v5 - 1024, a2, a3) )
+    if ( (*(_DWORD *)(v5 + 184) & 0xF) != 0 || MiProcessSuitableForCombining(v5 - 1024) )
     {
-      if ( (int)a3 < 1 )
+      if ( a3 < 1 )
       {
-        v9 = *(_QWORD *)a2;
-        v10 = (*(_QWORD *)a2 >> 12) & 0xFFFFFFFFFFLL;
+        v9 = *a2;
+        v10 = ((unsigned __int64)*a2 >> 12) & 0xFFFFFFFFFFLL;
         v11 = (_QWORD *)(48 * v10 - 0x220000000000LL);
         if ( (__int64)v11[5] >= 0 )
         {
@@ -54,7 +54,7 @@ __int64 __fastcall MiCombinePte(__int64 a1, __int64 a2, __int64 a3)
             v15[2] = v10;
             if ( (v9 & 0x20) != 0 )
             {
-              v16 = MiComputeHash64(a2 << 25 >> 16);
+              v16 = MiComputeHash64((__int64)((_QWORD)a2 << 25) >> 16);
               *(_QWORD *)(v17 + 8) = v16;
               goto LABEL_14;
             }

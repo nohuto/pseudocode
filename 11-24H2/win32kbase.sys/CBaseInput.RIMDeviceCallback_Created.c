@@ -16,7 +16,7 @@
 __int64 __fastcall CBaseInput::RIMDeviceCallback_Created(CBaseInput *this, struct RawInputManagerDeviceObject *a2)
 {
   struct RawInputManagerDeviceObject *v2; // rax
-  __int64 v3; // r8
+  unsigned __int64 v3; // r8
   struct RawInputManagerDeviceObject *v5; // rbx
   unsigned int v6; // edi
   __int64 v7; // rax
@@ -34,11 +34,11 @@ __int64 __fastcall CBaseInput::RIMDeviceCallback_Created(CBaseInput *this, struc
   int v20; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = a2;
-  v3 = (__int64)a2 + 72;
+  v3 = (unsigned __int64)a2 + 72;
   v5 = a2;
   v6 = 0;
   LOBYTE(a2) = 19;
-  v7 = HMCreateHandleForObject(v3 & -(__int64)(v2 != 0LL), (__int64)a2, v3);
+  v7 = HMCreateHandleForObject(v3 & -(__int64)(v2 != 0LL), (__int64)a2);
   v8 = v7;
   if ( v7 )
   {

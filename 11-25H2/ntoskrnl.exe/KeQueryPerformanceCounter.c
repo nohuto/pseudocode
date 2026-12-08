@@ -297,9 +297,9 @@ LARGE_INTEGER __stdcall KeQueryPerformanceCounter(PLARGE_INTEGER PerformanceFreq
         {
           v33 = *(_QWORD *)(v2 + 200);
           InternalData = HalpTimerGetInternalData(v2);
-          if ( *(__int64 (**)(__int64))(v2 + 112) == HalpHpetQueryCounter )
+          if ( *(__int64 (**)())(v2 + 112) == HalpHpetQueryCounter )
           {
-            Counter = HalpHpetQueryCounter(InternalData);
+            Counter = HalpHpetQueryCounter();
           }
           else
           {
@@ -497,9 +497,9 @@ LABEL_24:
     {
       v21 = *(_QWORD *)(v2 + 200);
       v22 = HalpTimerGetInternalData(v2);
-      if ( *(__int64 (**)(__int64))(v2 + 112) == HalpHpetQueryCounter )
+      if ( *(__int64 (**)())(v2 + 112) == HalpHpetQueryCounter )
       {
-        v23 = HalpHpetQueryCounter(v22);
+        v23 = HalpHpetQueryCounter();
       }
       else
       {

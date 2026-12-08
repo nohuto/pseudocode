@@ -42,45 +42,44 @@ _DWORD *__fastcall BuildEnumConditions(
   __int64 v22; // r8
   __int64 v23; // r11
   __int16 ProtocolField; // ax
-  __int64 v25; // rdx
-  __int16 v26; // cx
-  int v27; // r10d
-  __int64 v28; // r11
-  int v29; // r9d
-  __int64 v30; // r9
-  __int64 v31; // r8
-  __int16 v32; // dx
-  __int64 v33; // rcx
+  __int16 v25; // cx
+  int v26; // r10d
+  __int64 v27; // r11
+  int v28; // r9d
+  __int64 v29; // r9
+  __int64 v30; // r8
+  __int16 v31; // dx
+  __int64 v32; // rcx
   __int16 SecurityAttributeFqbnValueField; // ax
-  int v35; // r9d
-  __int64 v36; // r8
-  __int64 v37; // r11
+  int v34; // r9d
+  __int64 v35; // r8
+  __int64 v36; // r11
   _DWORD *result; // rax
-  __int16 v39; // ax
-  unsigned int v40; // r8d
-  __int64 v41; // r11
+  __int16 v38; // ax
+  unsigned int v39; // r8d
+  __int64 v40; // r11
   __int16 LocalPortField; // ax
-  __int16 v43; // cx
-  __int64 v44; // r8
-  int v45; // r9d
-  __int16 v46; // ax
-  __int64 v47; // rcx
+  __int16 v42; // cx
+  __int64 v43; // r8
+  int v44; // r9d
+  __int16 v45; // ax
+  __int64 v46; // rcx
   __int16 LocalAddressField; // ax
-  __int64 v49; // r11
+  __int64 v48; // r11
   __int16 RemotePortField; // ax
-  __int64 v51; // r8
-  int v52; // r9d
+  __int64 v50; // r8
+  int v51; // r9d
   __int16 LocalAddressTypeField; // ax
-  __int16 v54; // cx
-  __int64 v55; // r8
-  int v56; // r9d
+  __int16 v53; // cx
+  __int64 v54; // r8
+  int v55; // r9d
   __int16 LocalInterfaceField; // ax
-  __int64 v58; // r8
-  __int64 v59; // rax
-  int v60; // r9d
+  __int64 v57; // r8
+  __int64 v58; // rax
+  int v59; // r9d
+  int v60; // r10d
   int v61; // r10d
   int v62; // r10d
-  int v63; // r10d
 
   *(_QWORD *)(a13 + 16) = a2;
   *(_WORD *)a13 = 0;
@@ -108,10 +107,10 @@ _DWORD *__fastcall BuildEnumConditions(
     if ( a6 && **(_QWORD **)(a6 + 16) )
     {
       LocalAddressField = GetLocalAddressField(a1);
-      *(_WORD *)(v49 + 48) = LocalAddressField;
-      *(_DWORD *)(v49 + 52) = 0;
-      *(_DWORD *)(v49 + 56) = 11;
-      *(_QWORD *)(v49 + 64) = **(_QWORD **)(a6 + 16);
+      *(_WORD *)(v48 + 48) = LocalAddressField;
+      *(_DWORD *)(v48 + 52) = 0;
+      *(_DWORD *)(v48 + 56) = 11;
+      *(_QWORD *)(v48 + 64) = **(_QWORD **)(a6 + 16);
       v20 = 38;
     }
     if ( a1 == 38 )
@@ -123,11 +122,11 @@ _DWORD *__fastcall BuildEnumConditions(
 LABEL_2:
   if ( a6 )
   {
-    v39 = GetLocalAddressField(a1);
-    *(_DWORD *)(v41 + 64) = _byteswap_ulong(v40);
-    *(_WORD *)(v41 + 48) = v39;
-    *(_DWORD *)(v41 + 52) = 0;
-    *(_DWORD *)(v41 + 56) = 3;
+    v38 = GetLocalAddressField(a1);
+    *(_DWORD *)(v40 + 64) = _byteswap_ulong(v39);
+    *(_WORD *)(v40 + 48) = v38;
+    *(_DWORD *)(v40 + 52) = 0;
+    *(_DWORD *)(v40 + 56) = 3;
   }
   if ( a1 == 36 )
   {
@@ -141,141 +140,141 @@ LABEL_6:
   }
 LABEL_7:
   ProtocolField = GetProtocolField(a1);
-  v30 = (unsigned int)(v29 + 1);
-  *(_WORD *)(v28 + 8 * v31) = ProtocolField;
-  *(_DWORD *)(v28 + 8 * v31 + 8) = 1;
-  *(_BYTE *)(v28 + 8 * v31 + 16) = a7;
-  *(_DWORD *)(v28 + 8 * v31 + 4) = 0;
-  if ( v27 == 44 || v27 == 46 )
+  v29 = (unsigned int)(v28 + 1);
+  *(_WORD *)(v27 + 8 * v30) = ProtocolField;
+  *(_DWORD *)(v27 + 8 * v30 + 8) = 1;
+  *(_BYTE *)(v27 + 8 * v30 + 16) = a7;
+  *(_DWORD *)(v27 + 8 * v30 + 4) = 0;
+  if ( v26 == 44 || v26 == 46 )
   {
-    LocalPortField = GetLocalPortField(v26, v25, 3 * v30);
-    *(_WORD *)(v28 + 8 * v44) = LocalPortField;
-    *(_DWORD *)(v28 + 8 * v44 + 8) = 2;
+    LocalPortField = GetLocalPortField(v25);
+    *(_WORD *)(v27 + 8 * v43) = LocalPortField;
+    *(_DWORD *)(v27 + 8 * v43 + 8) = 2;
     if ( a7 == 1 || a7 == 58 )
     {
-      v46 = a8;
+      v45 = a8;
     }
     else
     {
-      v46 = __ROR2__(a8, 8);
+      v45 = __ROR2__(a8, 8);
     }
-    v30 = (unsigned int)(v45 + 1);
-    *(_WORD *)(v28 + 8 * v44 + 16) = v46;
-    *(_DWORD *)(v28 + 8 * v44 + 4) = 0;
+    v29 = (unsigned int)(v44 + 1);
+    *(_WORD *)(v27 + 8 * v43 + 16) = v45;
+    *(_DWORD *)(v27 + 8 * v43 + 4) = 0;
     if ( a6 )
     {
-      LocalAddressTypeField = GetLocalAddressTypeField(v43);
-      *(_WORD *)(v28 + 8 * v55) = LocalAddressTypeField;
-      v30 = (unsigned int)(v56 + 1);
-      *(_DWORD *)(v28 + 8 * v55 + 8) = 1;
-      *(_BYTE *)(v28 + 8 * v55 + 16) = *(_BYTE *)(a6 + 24);
-      *(_DWORD *)(v28 + 8 * v55 + 4) = 0;
+      LocalAddressTypeField = GetLocalAddressTypeField(v42);
+      *(_WORD *)(v27 + 8 * v54) = LocalAddressTypeField;
+      v29 = (unsigned int)(v55 + 1);
+      *(_DWORD *)(v27 + 8 * v54 + 8) = 1;
+      *(_BYTE *)(v27 + 8 * v54 + 16) = *(_BYTE *)(a6 + 24);
+      *(_DWORD *)(v27 + 8 * v54 + 4) = 0;
       if ( !a12 )
       {
-        LocalInterfaceField = GetLocalInterfaceField(v54);
-        *(_WORD *)(v28 + 8 * v58) = LocalInterfaceField;
-        *(_DWORD *)(v28 + 8 * v58 + 8) = 4;
-        v59 = *(_QWORD *)(a6 + 8);
-        *(_DWORD *)(v28 + 8 * v58 + 4) = 0;
-        *(_QWORD *)(v28 + 8 * v58 + 16) = v59 + 16;
-        v30 = (unsigned int)(v60 + 1);
+        LocalInterfaceField = GetLocalInterfaceField(v53);
+        *(_WORD *)(v27 + 8 * v57) = LocalInterfaceField;
+        *(_DWORD *)(v27 + 8 * v57 + 8) = 4;
+        v58 = *(_QWORD *)(a6 + 8);
+        *(_DWORD *)(v27 + 8 * v57 + 4) = 0;
+        *(_QWORD *)(v27 + 8 * v57 + 16) = v58 + 16;
+        v29 = (unsigned int)(v59 + 1);
       }
     }
     if ( a10 )
     {
-      v47 = 3 * v30;
-      *(_DWORD *)(v28 + 8 * v47 + 8) = 3;
-      *(_WORD *)(v28 + 8 * v47) = 12;
-      v30 = (unsigned int)(v30 + 1);
-      *(_DWORD *)(v28 + 8 * v47 + 16) = a11;
-      *(_DWORD *)(v28 + 8 * v47 + 4) = 0;
+      v46 = 3 * v29;
+      *(_DWORD *)(v27 + 8 * v46 + 8) = 3;
+      *(_WORD *)(v27 + 8 * v46) = 12;
+      v29 = (unsigned int)(v29 + 1);
+      *(_DWORD *)(v27 + 8 * v46 + 16) = a11;
+      *(_DWORD *)(v27 + 8 * v46 + 4) = 0;
     }
   }
-  else if ( v27 == 48 || v27 == 50 )
+  else if ( v26 == 48 || v26 == 50 )
   {
-    RemotePortField = GetRemotePortField(v26);
-    *(_WORD *)(v28 + 8 * v51) = RemotePortField;
-    *(_WORD *)(v28 + 8 * v51 + 16) = __ROR2__(a9, 8);
-    v30 = (unsigned int)(v52 + 1);
-    *(_DWORD *)(v28 + 8 * v51 + 8) = 2;
-    *(_DWORD *)(v28 + 8 * v51 + 4) = 0;
+    RemotePortField = GetRemotePortField(v25);
+    *(_WORD *)(v27 + 8 * v50) = RemotePortField;
+    *(_WORD *)(v27 + 8 * v50 + 16) = __ROR2__(a9, 8);
+    v29 = (unsigned int)(v51 + 1);
+    *(_DWORD *)(v27 + 8 * v50 + 8) = 2;
+    *(_DWORD *)(v27 + 8 * v50 + 4) = 0;
   }
-  if ( v27 <= 63 )
+  if ( v26 <= 63 )
   {
-    if ( v27 != 63 )
+    if ( v26 != 63 )
     {
-      if ( v27 <= 46 )
+      if ( v26 <= 46 )
       {
-        if ( v27 == 46 )
+        if ( v26 == 46 )
         {
 LABEL_25:
-          v32 = 32;
+          v31 = 32;
           goto LABEL_17;
         }
-        if ( v27 != 36 && v27 != 38 )
+        if ( v26 != 36 && v26 != 38 )
         {
-          if ( v27 != 40 && v27 != 42 )
+          if ( v26 != 40 && v26 != 42 )
           {
             goto LABEL_25;
           }
 LABEL_36:
-          v32 = 11;
+          v31 = 11;
           goto LABEL_17;
         }
-        v32 = 13;
+        v31 = 13;
         goto LABEL_17;
       }
-      if ( v27 == 48 || v27 == 50 )
+      if ( v26 == 48 || v26 == 50 )
       {
-        v32 = 33;
+        v31 = 33;
         goto LABEL_17;
       }
-      if ( v27 == 52 || v27 == 54 )
+      if ( v26 == 52 || v26 == 54 )
       {
-        v32 = 17;
+        v31 = 17;
         goto LABEL_17;
       }
     }
-    v32 = 8;
+    v31 = 8;
     goto LABEL_17;
   }
-  if ( v27 <= 69 )
+  if ( v26 <= 69 )
   {
-    if ( v27 == 69 )
+    if ( v26 == 69 )
     {
       goto LABEL_55;
     }
-    v61 = v27 - 64;
-    if ( !v61 || (v62 = v61 - 1) == 0 )
+    v60 = v26 - 64;
+    if ( !v60 || (v61 = v60 - 1) == 0 )
     {
-      v32 = 10;
+      v31 = 10;
       goto LABEL_17;
     }
-    if ( (unsigned int)(v62 - 1) >= 2 )
+    if ( (unsigned int)(v61 - 1) >= 2 )
     {
 LABEL_55:
-      v32 = 7;
+      v31 = 7;
       goto LABEL_17;
     }
     goto LABEL_36;
   }
-  v63 = v27 - 83;
-  if ( !v63 || (v32 = 11, v63 == 1) )
+  v62 = v26 - 83;
+  if ( !v62 || (v31 = 11, v62 == 1) )
   {
-    v32 = 2;
+    v31 = 2;
   }
 LABEL_17:
-  v33 = 3 * v30;
-  *(_WORD *)(v28 + 8 * v33) = v32;
-  *(_DWORD *)(v28 + 8 * v33 + 8) = 13;
-  *(_QWORD *)(v28 + 8 * v33 + 16) = a4;
-  *(_DWORD *)(v28 + 8 * v33 + 4) = 0;
+  v32 = 3 * v29;
+  *(_WORD *)(v27 + 8 * v32) = v31;
+  *(_DWORD *)(v27 + 8 * v32 + 8) = 13;
+  *(_QWORD *)(v27 + 8 * v32 + 16) = a4;
+  *(_DWORD *)(v27 + 8 * v32 + 4) = 0;
   SecurityAttributeFqbnValueField = GetSecurityAttributeFqbnValueField(a1);
-  *(_WORD *)(v37 + 8 * v36) = SecurityAttributeFqbnValueField;
-  *(_QWORD *)(v37 + 8 * v36 + 16) = a5;
+  *(_WORD *)(v36 + 8 * v35) = SecurityAttributeFqbnValueField;
+  *(_QWORD *)(v36 + 8 * v35 + 16) = a5;
   result = a14;
-  *(_DWORD *)(v37 + 8 * v36 + 8) = 12;
-  *(_DWORD *)(v37 + 8 * v36 + 4) = 0;
-  *a14 = v35 + 1;
+  *(_DWORD *)(v36 + 8 * v35 + 8) = 12;
+  *(_DWORD *)(v36 + 8 * v35 + 4) = 0;
+  *a14 = v34 + 1;
   return result;
 }

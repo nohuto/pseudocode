@@ -14,10 +14,10 @@ void __fastcall HalpInitializeConfigurationFromMadt(__int64 a1)
 {
   unsigned int v1; // edi
   char *Table; // rax
-  __int64 v3; // rdx
-  __int64 v4; // rcx
-  unsigned __int64 v5; // r8
-  unsigned int v6; // esi
+  char *v3; // rcx
+  unsigned __int64 v4; // r8
+  unsigned int v5; // esi
+  __int64 v6; // rdx
   char *v7; // rax
   char v8; // r9
   unsigned int v9; // ebx
@@ -45,38 +45,39 @@ void __fastcall HalpInitializeConfigurationFromMadt(__int64 a1)
   __int64 v31; // r9
   unsigned int v32; // eax
   __int64 v33; // r10
-  __int64 v34; // rdx
+  unsigned __int16 v34; // dx
   unsigned int v35; // eax
   int v36; // r9d
   unsigned int v37; // r8d
-  __int64 v38; // r11
-  __int64 v39; // rcx
+  unsigned int v38; // ecx
+  __int64 v39; // r11
+  __int64 v40; // rcx
 
   v1 = 0;
   Table = HalpAcpiGetTable(a1, 1128878145, 0LL, 0LL);
   if ( Table )
   {
-    v4 = (__int64)(Table + 44);
-    v5 = (unsigned __int64)&Table[*((unsigned int *)Table + 1)];
-    v6 = 2048;
-    if ( (unsigned __int64)(Table + 46) <= v5 )
+    v3 = Table + 44;
+    v4 = (unsigned __int64)&Table[*((unsigned int *)Table + 1)];
+    v5 = 2048;
+    if ( (unsigned __int64)(Table + 46) <= v4 )
     {
       do
       {
-        v3 = *(unsigned __int8 *)(v4 + 1);
-        if ( (unsigned __int8)v3 < 2u || v4 + v3 > v5 )
+        v6 = (unsigned __int8)v3[1];
+        if ( (unsigned __int8)v6 < 2u || (unsigned __int64)&v3[v6] > v4 )
         {
           break;
         }
-        v7 = (char *)v4;
-        v4 += v3;
+        v7 = v3;
+        v3 += v6;
         v8 = *v7;
-        if ( !*v7 && (_BYTE)v3 == 8 || v8 == 9 && (_BYTE)v3 == 16 || v8 == 11 && (unsigned __int8)v3 >= 0x28u )
+        if ( !*v7 && (_BYTE)v6 == 8 || v8 == 9 && (_BYTE)v6 == 16 || v8 == 11 && (unsigned __int8)v6 >= 0x28u )
         {
           ++v1;
         }
       }
-      while ( v4 + 2 <= v5 );
+      while ( (unsigned __int64)(v3 + 2) <= v4 );
       if ( v1 > 0x800 )
       {
         v1 = 2048;
@@ -84,8 +85,7 @@ void __fastcall HalpInitializeConfigurationFromMadt(__int64 a1)
     }
     if ( HalpSplitLargeNumaNodes )
     {
-      v6 = HalpMaximumGroupSize;
-      v3 = (v1 + HalpMaximumGroupSize - 1) % HalpMaximumGroupSize;
+      v5 = HalpMaximumGroupSize;
       v9 = (v1 + HalpMaximumGroupSize - 1) / HalpMaximumGroupSize;
       if ( v9 > 0x40 )
       {
@@ -97,7 +97,7 @@ void __fastcall HalpInitializeConfigurationFromMadt(__int64 a1)
     {
       v9 = 1;
     }
-    v10 = HalpParseChannelCount(v4, v3);
+    v10 = HalpParseChannelCount();
     HalpAllocateNumaConfigData(v9, v1, 0, v10);
     v11 = HalpNumaConfig;
     if ( HalpNumaConfig )
@@ -174,28 +174,27 @@ LABEL_35:
           *(_DWORD *)(*(_QWORD *)(v24 + 24) + 4 * v27) = v26;
           v26 = v25;
           *(_DWORD *)(*(_QWORD *)(v24 + 32) + 4 * v27) = 0;
-          *(_DWORD *)(*(_QWORD *)(v24 + 40) + 4 * v27) = v6;
+          *(_DWORD *)(*(_QWORD *)(v24 + 40) + 4 * v27) = v5;
         }
         while ( (unsigned int)v25 < *(_DWORD *)(v24 + 56) );
       }
       v28 = HalpNumaConfig;
       v29 = v25;
       v30 = 0;
-      *(_DWORD *)(*(_QWORD *)(HalpNumaConfig + 40) + 4 * v29 - 4) = v1 - v6 * (v29 - 1);
+      *(_DWORD *)(*(_QWORD *)(HalpNumaConfig + 40) + 4 * v29 - 4) = v1 - v5 * (v29 - 1);
       if ( v1 )
       {
         v31 = 0LL;
         do
         {
-          v29 = *(_QWORD *)(v28 + 16);
           v32 = v30++;
-          *(_DWORD *)(v31 + v29) = v32 / v6;
+          *(_DWORD *)(v31 + *(_QWORD *)(v28 + 16)) = v32 / v5;
           v31 += 4LL;
         }
         while ( v30 < v1 );
       }
       v33 = HalpNumaConfig;
-      v34 = 0LL;
+      v34 = 0;
       v35 = *(_DWORD *)(HalpNumaConfig + 56);
       if ( v35 )
       {
@@ -203,26 +202,26 @@ LABEL_35:
         do
         {
           v37 = 0;
-          v29 = v35;
+          v38 = v35;
           if ( v35 )
           {
-            v38 = HalpNumaConfig;
+            v39 = HalpNumaConfig;
             do
             {
-              v39 = v37 + *(_DWORD *)(v38 + 64) * v36;
+              v40 = v37 + *(_DWORD *)(v39 + 64) * v36;
               ++v37;
-              *(_WORD *)(*(_QWORD *)(v38 + 48) + 2 * v39) = 0;
-              v29 = *(unsigned int *)(v33 + 56);
+              *(_WORD *)(*(_QWORD *)(v39 + 48) + 2 * v40) = 0;
+              v38 = *(_DWORD *)(v33 + 56);
             }
-            while ( v37 < (unsigned int)v29 );
+            while ( v37 < v38 );
           }
-          LOWORD(v34) = v34 + 1;
-          v35 = v29;
-          v36 = (unsigned __int16)v34;
+          ++v34;
+          v35 = v38;
+          v36 = v34;
         }
-        while ( (unsigned __int16)v34 < (unsigned int)v29 );
+        while ( v34 < v38 );
       }
-      HalpChannelInitializeStaticConfiguration(v29, v34);
+      HalpChannelInitializeStaticConfiguration();
     }
   }
 }

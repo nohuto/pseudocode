@@ -175,7 +175,7 @@ LABEL_18:
       }
       guidService = *(GUID **)(32 * v8 + v23 + 16);
       Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&guidService);
-      if ( Microsoft::WRL::operator==<IUnknown>(&guidService, 0LL) )
+      if ( Microsoft::WRL::operator==<IUnknown>(&guidService) )
       {
         Microsoft::WRL::ComPtr<ISwitchThumbnailDeviceManager>::operator=((__int64 *)&guidService, v16 - 8);
       }

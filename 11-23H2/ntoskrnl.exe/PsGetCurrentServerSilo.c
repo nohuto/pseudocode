@@ -62,8 +62,7 @@ PESILO PsGetCurrentServerSilo(void)
 {
   struct _KTHREAD *CurrentThread; // rax
   __int64 Blink; // rcx
-  __int64 v2; // rcx
-  bool i; // al
+  _EJOB *v2; // rcx
 
   if ( KeGetPcr()->Prcb.NestingLevel )
   {
@@ -77,11 +76,11 @@ PESILO PsGetCurrentServerSilo(void)
   }
   if ( Blink )
   {
-    for ( i = PsIsServerSilo(Blink); !i; i = PsIsServerSilo(*(_QWORD *)(v2 + 1288)) )
+    while ( !PsIsServerSilo(Blink) )
     {
-      ;
+      Blink = (__int64)v2->ParentJob;
     }
-    return (PESILO)v2;
+    return v2;
   }
   return 0LL;
 }

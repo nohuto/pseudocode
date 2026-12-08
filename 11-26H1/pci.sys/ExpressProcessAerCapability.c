@@ -51,7 +51,7 @@ __int64 __fastcall ExpressProcessAerCapability(__int64 a1)
     PciWriteDeviceConfig(*(_QWORD *)(a1 + 8), (unsigned __int8 *)(a1 + 198), v5, 2u);
     _InterlockedOr64((volatile signed __int64 *)(*(_QWORD *)(a1 + 8) + 1712LL), 0x80000000000000uLL);
     PciEtwLogWrite(0, 2, *(int **)(a1 + 8), (unsigned __int64)L"DPC is handled natively by OS", 30);
-    PciEtwLogDeviceDpcCapabilityCommon(*(_QWORD *)(a1 + 8), 0LL);
+    PciEtwLogDeviceDpcCapabilityCommon(*(int **)(a1 + 8));
   }
   return 0LL;
 }

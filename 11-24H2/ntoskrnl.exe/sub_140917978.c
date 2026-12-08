@@ -33,7 +33,7 @@ __int64 __fastcall sub_140917978(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   v11 = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v3 = KeAbPreAcquire((__int64)&qword_140E3EAE8, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&qword_140E3EAE8, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E3EAE8, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E3EAE8, 0, v3, (__int64)&qword_140E3EAE8);
@@ -53,7 +53,7 @@ __int64 __fastcall sub_140917978(__int64 a1)
   {
     v5 = KeGetCurrentThread();
     --v5->SpecialApcDisable;
-    v6 = KeAbPreAcquire((__int64)&qword_140E3EAE8, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&qword_140E3EAE8, 0LL);
     v7 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E3EAE8, 0LL);
     v8 = v6;
     if ( v7 )
@@ -65,7 +65,7 @@ __int64 __fastcall sub_140917978(__int64 a1)
       *((_BYTE *)v8 + 10) = 1;
     }
     v10 = -1;
-    v4 = sub_14090C0C0((__int64)&qword_140E3EAC0, a1, 8u, &v11, &v10);
+    v4 = sub_14090C0C0((__int64)&qword_140E3EAC0, a1, 8LL, &v11, &v10);
     if ( v4 >= 0 )
     {
       memmove(

@@ -64,5 +64,5 @@ __int64 __fastcall MiStoreExtendVirtualPagefile(__int64 a1, int *a2)
     }
     MiFinishPageFileExtension(a1, (__int64)a2, v9);
   }
-  return KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  return KeLeaveCriticalRegionThread();
 }

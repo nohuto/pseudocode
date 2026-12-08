@@ -27,7 +27,7 @@ __int64 __fastcall HalGetDmaTransferInfoInternal(
   char v18; // si
   __int64 v19; // r15
   unsigned int v20; // eax
-  __int64 v21; // rdx
+  unsigned int v21; // edx
   unsigned int v22; // r14d
   char v23; // di
   unsigned __int64 v24; // r12
@@ -41,7 +41,7 @@ __int64 __fastcall HalGetDmaTransferInfoInternal(
   int v32; // edi
   int v33; // [rsp+20h] [rbp-58h]
   int v34; // [rsp+24h] [rbp-54h]
-  int v35; // [rsp+28h] [rbp-50h]
+  unsigned int v35; // [rsp+28h] [rbp-50h]
   __int64 v36; // [rsp+30h] [rbp-48h]
   __int64 v37; // [rsp+38h] [rbp-40h]
   __int64 v38; // [rsp+40h] [rbp-38h]
@@ -111,7 +111,7 @@ __int64 __fastcall HalGetDmaTransferInfoInternal(
           do
           {
             v26 = v21;
-            if ( 4096 - v22 <= (unsigned int)v21 )
+            if ( 4096 - v22 <= v21 )
             {
               v26 = 4096 - v22;
             }
@@ -129,8 +129,8 @@ __int64 __fastcall HalGetDmaTransferInfoInternal(
             v36 = v29;
             if ( (v24 >= v27 + v38 - 1 || *(_DWORD *)(a1 + 520) == 3)
               && (*(_BYTE *)(a1 + 445)
-               || (AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1, v21),
-                   LODWORD(v21) = v35,
+               || (AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1),
+                   v21 = v35,
                    v29 = v36,
                    ((AdapterCacheAlignment - 1) & (unsigned int)v38) == 0)
                && ((AdapterCacheAlignment - 1) & (unsigned int)v37) == 0) )
@@ -153,10 +153,10 @@ __int64 __fastcall HalGetDmaTransferInfoInternal(
             ++v25;
             v22 = 0;
             v19 = v29 + v37 + v39 - 1;
-            v21 = (unsigned int)(v21 - v37);
+            v21 -= v37;
             v35 = v21;
           }
-          while ( (_DWORD)v21 );
+          while ( v21 );
           a4 = v40;
           v16 = v33;
         }

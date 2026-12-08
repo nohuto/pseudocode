@@ -22,40 +22,37 @@ char __fastcall CcInitializePrivateVolumeCacheMap(__int64 a1, __int64 a2, __int6
   char v4; // si
   const void *v9; // r15
   bool v10; // zf
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
   unsigned __int64 OldIrql; // rbx
   unsigned __int64 NumberOfPhysicalPagesForPartitionObject; // rax
-  bool v16; // cf
-  unsigned __int16 **v17; // rcx
-  unsigned __int64 v18; // rax
-  __int64 v19; // rdx
-  int v20; // eax
-  __int64 v21; // rcx
-  int v22; // eax
-  unsigned __int64 v23; // rbx
-  __int64 v24; // rax
-  __int64 v25; // r8
-  unsigned int v26; // ebx
+  bool v13; // cf
+  unsigned __int16 **v14; // rcx
+  unsigned __int64 v15; // rax
+  __int64 v16; // rdx
+  int v17; // eax
+  __int64 v18; // rcx
+  int v19; // eax
+  unsigned __int64 v20; // rbx
+  __int64 v21; // rax
+  __int64 v22; // r8
+  unsigned int v23; // ebx
   PVOID PoolWithTag; // rax
-  const char *v28; // rax
-  unsigned __int64 v30; // rax
+  const char *v25; // rax
+  unsigned __int64 v27; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v34; // eax
-  ULONG v35; // edx
+  int v31; // eax
+  ULONG v32; // edx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-29h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+68h] [rbp-11h] BYREF
-  __int64 v38; // [rsp+E0h] [rbp+67h] BYREF
-  const void *v39; // [rsp+E8h] [rbp+6Fh]
+  __int64 v35; // [rsp+E0h] [rbp+67h] BYREF
+  const void *v36; // [rsp+E8h] [rbp+6Fh]
 
   v4 = 0;
-  v38 = *a3;
+  v35 = *a3;
   *(&ObjectAttributes.Length + 1) = 0;
   *(&ObjectAttributes.Attributes + 1) = 0;
-  v39 = 0LL;
+  v36 = 0LL;
   v9 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   memset((void *)a2, 0, 0x680uLL);
@@ -98,10 +95,10 @@ char __fastcall CcInitializePrivateVolumeCacheMap(__int64 a1, __int64 a2, __int6
     *(_QWORD *)(a2 + 40) = *(_QWORD *)(a4 + 512);
     *(_DWORD *)(a2 + 24) = *(_DWORD *)(*(_QWORD *)(a4 + 512) + 204LL);
     v9 = *(const void **)(*(_QWORD *)(a4 + 512) + 8LL);
-    v39 = v9;
+    v36 = v9;
     KeAcquireInStackQueuedSpinLock(&CcMasterLock, &LockHandle);
     ++*(_DWORD *)(*(_QWORD *)(a2 + 40) + 4LL);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v11, v12, v13);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -113,9 +110,9 @@ char __fastcall CcInitializePrivateVolumeCacheMap(__int64 a1, __int64 a2, __int6
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v34 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v10 = (v34 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v34;
+        v31 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v10 = (v31 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v31;
         if ( v10 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
@@ -193,44 +190,44 @@ char __fastcall CcInitializePrivateVolumeCacheMap(__int64 a1, __int64 a2, __int6
   NumberOfPhysicalPagesForPartitionObject = MmGetNumberOfPhysicalPagesForPartitionObject(*(unsigned __int16 ***)(a1 + 8));
   if ( (_BYTE)dword_140D1D1EC )
   {
-    v16 = (unsigned int)CcAzure_TopBottomDPTEqual < 2;
+    v13 = (unsigned int)CcAzure_TopBottomDPTEqual < 2;
     *(_QWORD *)(a2 + 1024) = NumberOfPhysicalPagesForPartitionObject >> 1;
-    v17 = *(unsigned __int16 ***)(a1 + 8);
-    if ( v16 )
+    v14 = *(unsigned __int16 ***)(a1 + 8);
+    if ( v13 )
     {
-      v18 = (unsigned __int64)MmGetNumberOfPhysicalPagesForPartitionObject(v17) >> 1;
+      v15 = (unsigned __int64)MmGetNumberOfPhysicalPagesForPartitionObject(v14) >> 1;
     }
     else
     {
-      v18 = (unsigned __int64)MmGetNumberOfPhysicalPagesForPartitionObject(v17) >> 3;
+      v15 = (unsigned __int64)MmGetNumberOfPhysicalPagesForPartitionObject(v14) >> 3;
     }
-    *(_QWORD *)(a2 + 1032) = v18;
-    *(_QWORD *)(a2 + 1016) = v19;
-    v20 = ExCriticalWorkerThreads - 1;
+    *(_QWORD *)(a2 + 1032) = v15;
+    *(_QWORD *)(a2 + 1016) = v16;
+    v17 = ExCriticalWorkerThreads - 1;
   }
   else
   {
-    v30 = NumberOfPhysicalPagesForPartitionObject >> 3;
-    *(_QWORD *)(a2 + 1032) = v30;
-    *(_QWORD *)(a2 + 1024) = v30;
-    *(_QWORD *)(a2 + 1016) = v30;
-    v20 = 1;
+    v27 = NumberOfPhysicalPagesForPartitionObject >> 3;
+    *(_QWORD *)(a2 + 1032) = v27;
+    *(_QWORD *)(a2 + 1024) = v27;
+    *(_QWORD *)(a2 + 1016) = v27;
+    v17 = 1;
   }
-  *(_DWORD *)(a2 + 800) = v20;
+  *(_DWORD *)(a2 + 800) = v17;
   *(_DWORD *)(a2 + 1064) = 10;
   *(_QWORD *)(a2 + 1056) = 0LL;
-  v21 = 10 * MmGetNumberOfPhysicalPagesForPartitionObject(*(unsigned __int16 ***)(a1 + 8));
-  v22 = ExCriticalWorkerThreads - 1;
-  *(_QWORD *)(a2 + 1048) = v21;
-  *(_DWORD *)(a2 + 776) = v22;
+  v18 = 10 * MmGetNumberOfPhysicalPagesForPartitionObject(*(unsigned __int16 ***)(a1 + 8));
+  v19 = ExCriticalWorkerThreads - 1;
+  *(_QWORD *)(a2 + 1048) = v18;
+  *(_DWORD *)(a2 + 776) = v19;
   *(_DWORD *)(a2 + 804) = CcMaxCachemapUninitWorkerThreads;
-  v23 = (*(_QWORD *)(a2 + 1016) >> 1) + (*(_QWORD *)(a2 + 1016) >> 2);
+  v20 = (*(_QWORD *)(a2 + 1016) >> 1) + (*(_QWORD *)(a2 + 1016) >> 2);
   if ( CcAzure_LazyWriterPercentageOfNumProcs )
   {
-    v35 = CcAzure_LazyWriterPercentageOfNumProcs * KeQueryActiveProcessorCountEx(0xFFFFu) / 0x64;
-    if ( *(_DWORD *)(a2 + 776) < v35 )
+    v32 = CcAzure_LazyWriterPercentageOfNumProcs * KeQueryActiveProcessorCountEx(0xFFFFu) / 0x64;
+    if ( *(_DWORD *)(a2 + 776) < v32 )
     {
-      *(_DWORD *)(a2 + 776) = v35;
+      *(_DWORD *)(a2 + 776) = v32;
     }
   }
   *(_DWORD *)(a2 + 704) = 0;
@@ -238,15 +235,15 @@ char __fastcall CcInitializePrivateVolumeCacheMap(__int64 a1, __int64 a2, __int6
   *(_QWORD *)(a2 + 1152) = 0LL;
   *(_DWORD *)(a2 + 1168) = -1;
   ObjectAttributes.Length = 48;
-  if ( v23 > 0xFFFFFFFF )
+  if ( v20 > 0xFFFFFFFF )
   {
-    LODWORD(v23) = -1;
+    LODWORD(v20) = -1;
   }
   ObjectAttributes.RootDirectory = 0LL;
-  *(_DWORD *)(a2 + 1040) = v23;
+  *(_DWORD *)(a2 + 1040) = v20;
   *(_QWORD *)(a2 + 1112) = a2 + 1104;
   *(_QWORD *)(a2 + 1104) = a2 + 1104;
-  v24 = *(_QWORD *)(a1 + 8);
+  v21 = *(_QWORD *)(a1 + 8);
   ObjectAttributes.Attributes = 0;
   ObjectAttributes.ObjectName = 0LL;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
@@ -254,23 +251,23 @@ char __fastcall CcInitializePrivateVolumeCacheMap(__int64 a1, __int64 a2, __int6
          (PHANDLE)(a2 + 1224),
          0x1FFFFFu,
          &ObjectAttributes,
-         *(HANDLE *)(v24 + 120),
+         *(HANDLE *)(v21 + 120),
          0LL,
          CcQueueLazyWriteScanThreadForVolume,
          (PVOID)a2) < 0 )
   {
     goto LABEL_41;
   }
-  v26 = 0;
+  v23 = 0;
   if ( CcNumberNumaNodes )
   {
-    while ( CcInitializeNumaNodeForVolume(a2, (_DWORD *)(v38 + 440LL * v26), v25, v26) )
+    while ( CcInitializeNumaNodeForVolume(a2, (_DWORD *)(v35 + 440LL * v23), v22, v23) )
     {
       if ( *a3 )
       {
         *a3 = 0LL;
       }
-      if ( ++v26 >= CcNumberNumaNodes )
+      if ( ++v23 >= CcNumberNumaNodes )
       {
         goto LABEL_21;
       }
@@ -282,30 +279,30 @@ LABEL_21:
     || (PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)1536, 8LL * (unsigned int)(*(_DWORD *)(a2 + 800) + 1), 'pTcC')) == 0LL
     || (*(_QWORD *)(a2 + 1072) = PoolWithTag,
         *(_QWORD *)(a2 + 1160) = 0LL,
-        LOBYTE(v38) = 1,
+        LOBYTE(v35) = 1,
         CcForEachNumaNode(
           (__int64 (__fastcall *)(__int64, __int64, _QWORD *, __int64))CcInitializeAsyncReadForNodeHelper,
           a1,
           a2,
-          (__int64)&v38),
-        !(_BYTE)v38)
+          (__int64)&v35),
+        !(_BYTE)v35)
     || (*(_DWORD *)(a2 + 1600) & 1) != 0
-    && (LOBYTE(v38) = 1,
+    && (LOBYTE(v35) = 1,
         CcForEachNumaNode(
           (__int64 (__fastcall *)(__int64, __int64, _QWORD *, __int64))CcInitializeAsyncLazywriteForNodeHelper,
           a1,
           a2,
-          (__int64)&v38),
-        !(_BYTE)v38) )
+          (__int64)&v35),
+        !(_BYTE)v35) )
   {
 LABEL_41:
-    v28 = "NO";
+    v25 = "NO";
     goto LABEL_26;
   }
   ++*(_DWORD *)(a2 + 4);
   v4 = 1;
   *(_BYTE *)(a2 + 1236) = 1;
-  v28 = "YES";
+  v25 = "YES";
 LABEL_26:
   DbgPrintEx(
     0x7Fu,
@@ -315,8 +312,8 @@ LABEL_26:
     KeGetCurrentThread()[1].CurrentRunTime,
     *(const void **)(a2 + 40),
     *(_DWORD *)(a2 + 24),
-    v39,
+    v36,
     (const void *)a2,
-    v28);
+    v25);
   return v4;
 }

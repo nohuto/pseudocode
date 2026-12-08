@@ -11,13 +11,13 @@
  *     WPP_SF_qqDD
  */
 
-__int64 __fastcall RaidUnitSetPowerIrp(PVOID Context, PIRP Irp, __int64 a3)
+__int64 __fastcall RaidUnitSetPowerIrp(PVOID Context, PIRP Irp)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int Options; // r14d
-  unsigned int v7; // eax
-  unsigned int v8; // esi
-  __int64 v10; // [rsp+28h] [rbp-20h]
+  unsigned int v6; // eax
+  unsigned int v7; // esi
+  __int64 v9; // [rsp+28h] [rbp-20h]
 
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   if ( (int)CurrentStackLocation->Parameters.Read.ByteOffset.LowPart <= 6 )
@@ -39,34 +39,34 @@ __int64 __fastcall RaidUnitSetPowerIrp(PVOID Context, PIRP Irp, __int64 a3)
     {
       if ( Options != 1 )
       {
-        v8 = -1073741823;
+        v7 = -1073741823;
         goto LABEL_8;
       }
-      v7 = RaidUnitSetDevicePowerIrp(Context, Irp);
+      v6 = RaidUnitSetDevicePowerIrp(Context, Irp);
     }
     else
     {
-      v7 = RaidUnitSetSystemPowerIrp((__int64)Context, Irp, a3);
+      v6 = RaidUnitSetSystemPowerIrp((__int64)Context, Irp);
     }
-    v8 = v7;
+    v7 = v6;
 LABEL_8:
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
       && WPP_GLOBAL_Control->Level >= 4u )
     {
-      LODWORD(v10) = Options;
+      LODWORD(v9) = Options;
       WPP_SF_qqDD(
         WPP_GLOBAL_Control->Logger,
         0x32u,
         (__int64)&WPP_bfabe38cf0023b35987f16eff51d2245_Traceguids,
         Context,
         Irp,
-        v10,
-        v8);
+        v9,
+        v7);
     }
-    return v8;
+    return v7;
   }
-  v8 = RaidCompleteRequestEx(Irp, 0, 0);
+  v7 = RaidCompleteRequestEx(Irp, 0, 0);
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
     && WPP_GLOBAL_Control->Level >= 4u )
@@ -78,5 +78,5 @@ LABEL_8:
       Context,
       Irp);
   }
-  return v8;
+  return v7;
 }

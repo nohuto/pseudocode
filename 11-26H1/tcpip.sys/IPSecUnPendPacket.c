@@ -22,7 +22,7 @@ __int64 __fastcall IPSecUnPendPacket(int a1, __int64 a2, __int64 a3)
   __int64 SecurityContext; // rax
   __int64 v9; // rax
   __int64 AssociatedOutboundSa; // rax
-  unsigned int v11; // eax
+  int v11; // eax
 
   if ( *(_DWORD *)(a2 + 16) )
   {

@@ -20,7 +20,7 @@ __int64 __fastcall PopDripsWatchdogUpdateMetrics(
   int v7; // esi
   unsigned int v8; // r10d
   __int64 v9; // rdi
-  __int64 v10; // r8
+  int v10; // r8d
   int v11; // r11d
   __int64 v12; // rcx
   unsigned __int64 v13; // rdx
@@ -37,7 +37,7 @@ __int64 __fastcall PopDripsWatchdogUpdateMetrics(
   v7 = *(_DWORD *)(a3 + 28);
   v8 = dword_140F11464;
   v9 = *(_QWORD *)(a3 + 8);
-  v10 = *(unsigned int *)(a3 + 24);
+  v10 = *(_DWORD *)(a3 + 24);
   *(_BYTE *)(a1 + 600) = word_140E27398 & 1;
   v11 = v7 - *(_DWORD *)(a1 + 644);
   v12 = v9 - *(_QWORD *)(a1 + 624);
@@ -67,7 +67,7 @@ __int64 __fastcall PopDripsWatchdogUpdateMetrics(
       v17 = *(_DWORD *)(a1 + 604);
       if ( v8 < v17 )
       {
-        *(_DWORD *)(a1 + 596) = PopBatteryCapacityToRate(v17 - v8, 1000LL * *(unsigned int *)(a1 + 576), v10);
+        *(_DWORD *)(a1 + 596) = PopBatteryCapacityToRate(v17 - v8, 1000LL * *(unsigned int *)(a1 + 576));
       }
     }
   }

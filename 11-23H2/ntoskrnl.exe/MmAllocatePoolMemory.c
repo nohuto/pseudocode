@@ -47,7 +47,7 @@ __int64 __fastcall MmAllocatePoolMemory(
     {
       if ( (a3 & 0x2000) != 0 )
       {
-        MmFreePoolMemory((unsigned __int64 *)a1, a2, 0x8000LL);
+        MmFreePoolMemory((unsigned __int64 *)a1, a2);
       }
       *a1 = 0LL;
     }

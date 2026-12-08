@@ -41,7 +41,7 @@ char __fastcall MiResetAccessBitPteWorker(
     v11 = 1;
     if ( VaAge && (unsigned __int8)VaAge < 7u )
     {
-      MiSetVaAgeList(a1, a3, 1uLL, 0);
+      MiSetVaAgeList(a1, a3, 1u, 0);
     }
   }
   v12 = 0LL;

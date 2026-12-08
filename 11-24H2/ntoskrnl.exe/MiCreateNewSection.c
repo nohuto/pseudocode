@@ -50,7 +50,7 @@ __int64 __fastcall MiCreateNewSection(__int64 a1, __int64 a2)
   __int64 v20; // rcx
   unsigned int v21; // edx
   int v22; // ecx
-  unsigned int v23; // esi
+  int v23; // esi
   int Flink; // r15d
   char v25; // r12
   int v26; // r15d

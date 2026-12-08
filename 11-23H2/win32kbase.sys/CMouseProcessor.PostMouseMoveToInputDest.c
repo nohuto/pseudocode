@@ -30,7 +30,7 @@ struct tagINPUT_MESSAGE_SOURCE *__fastcall CMouseProcessor::PostMouseMoveToInput
   _QWORD v18[4]; // [rsp+60h] [rbp-48h] BYREF
 
   v6 = a1 + 442;
-  CMouseProcessor::MouseMoveTimes::EnsureMoveTime(a1 + 442, a2);
+  CMouseProcessor::MouseMoveTimes::EnsureMoveTime(a1 + 442);
   if ( !anonymous_namespace_::InMouseRawInputMode(a2, 0, 1) )
   {
     if ( (a5 & 2) != 0 && *(_DWORD *)(a2 + 92) == 2 )

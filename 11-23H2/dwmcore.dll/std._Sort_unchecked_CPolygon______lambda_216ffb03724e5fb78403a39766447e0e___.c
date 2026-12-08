@@ -14,9 +14,8 @@ __int64 __fastcall std::_Sort_unchecked_CPolygon______lambda_216ffb03724e5fb7840
         char *a1,
         char *a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   signed __int64 v5; // rax
   char *v7; // rsi
   char *i; // rdi
@@ -30,7 +29,6 @@ __int64 __fastcall std::_Sort_unchecked_CPolygon______lambda_216ffb03724e5fb7840
   char *v16; // [rsp+38h] [rbp-20h]
   __int64 v17; // [rsp+60h] [rbp+8h] BYREF
 
-  v4 = a4;
   v5 = a2 - a1;
   v7 = a2;
   for ( i = a1; ; v5 = v7 - i )
@@ -44,14 +42,12 @@ __int64 __fastcall std::_Sort_unchecked_CPolygon______lambda_216ffb03724e5fb7840
     {
       break;
     }
-    LOBYTE(a4) = v4;
     std::_Partition_by_median_guess_unchecked_CPolygon______lambda_216ffb03724e5fb78403a39766447e0e___(
       (__int64 **)&v15,
       (__int64 *)i,
-      (unsigned __int64)v7,
-      a4);
+      (unsigned __int64)v7);
     v9 = v16;
-    LOBYTE(v10) = v4;
+    LOBYTE(v10) = a4;
     a3 = (a3 >> 2) + (a3 >> 1);
     if ( (__int64)((v15 - i) & 0xFFFFFFFFFFFFFFF8uLL) >= (__int64)((v7 - v16) & 0xFFFFFFFFFFFFFFF8uLL) )
     {
@@ -74,7 +70,7 @@ __int64 __fastcall std::_Sort_unchecked_CPolygon______lambda_216ffb03724e5fb7840
                    v14) )
   {
     --j;
-    LOBYTE(v14) = v4;
+    LOBYTE(v14) = a4;
     v17 = *(_QWORD *)&i[8 * j];
   }
   if ( (v7 - i) >> 3 >= 2 )
@@ -84,7 +80,7 @@ __int64 __fastcall std::_Sort_unchecked_CPolygon______lambda_216ffb03724e5fb7840
     {
       v17 = *v13;
       *v13 = *(_QWORD *)i;
-      LOBYTE(v14) = v4;
+      LOBYTE(v14) = a4;
       std::_Pop_heap_hole_by_index_CPolygon_____CPolygon____lambda_216ffb03724e5fb78403a39766447e0e___(
         (__int64)i,
         0LL,

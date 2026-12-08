@@ -228,7 +228,7 @@ LABEL_71:
       *(_QWORD *)(v8 + 16) = v45;
       if ( v46 )
       {
-        MiWritePteShadow(v8 + 16, v45);
+        MiWritePteShadow(v8 + 16);
       }
       MiDereferenceControlAreaPfnList(v12, 0LL, v47, 3);
       v34 = 8;

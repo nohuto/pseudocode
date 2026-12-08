@@ -95,7 +95,7 @@ int __fastcall IopParseDevice(
         struct _DEVICE_OBJECT *BugCheckParameter2,
         POBJECT_TYPE *a2,
         struct _ACCESS_STATE *a3,
-        unsigned __int8 a4,
+        char a4,
         int a5,
         UNICODE_STRING *a6,
         const UNICODE_STRING *a7,
@@ -107,282 +107,239 @@ int __fastcall IopParseDevice(
   PDEVICE_OBJECT v11; // rbx
   __int64 v12; // r12
   __int64 v13; // r9
-  __int64 v14; // r8
-  __int64 v15; // rdx
-  ULONG_PTR v16; // rdi
+  __int64 v14; // rdx
+  ULONG_PTR v15; // rdi
   unsigned __int64 DeviceType; // rcx
   int result; // eax
-  char v19; // dl
-  bool v20; // al
-  __int64 v21; // rax
-  _QWORD *v22; // rax
-  ULONG_PTR v23; // rbx
-  void *v24; // r10
-  __int64 v25; // rcx
-  __int64 v26; // rdx
-  void *v27; // r11
+  char v18; // dl
+  bool v19; // al
+  __int64 v20; // rax
+  _QWORD *v21; // rax
+  ULONG_PTR v22; // rbx
+  ULONG_PTR v23; // r8
+  ULONG_PTR v24; // r9
+  void *v25; // r10
+  _QWORD *v26; // rcx
+  _QWORD *v27; // rdx
+  void *v28; // r11
   _EJOB *CurrentServerSilo; // rax
   ULONG ServerSiloServiceSessionId; // ebx
   struct _DEVICE_OBJECT *DevicePDO; // rax
-  struct _DEVICE_OBJECT *v31; // rbx
-  PACCESS_STATE v32; // r10
+  struct _DEVICE_OBJECT *v32; // rbx
+  PACCESS_STATE v33; // r10
   signed int RemainingDesiredAccess; // eax
   int OriginalDesiredAccess; // eax
-  ACCESS_MASK v35; // esi
-  unsigned __int8 v36; // r11
-  char v37; // r14
-  int v38; // edx
-  char v39; // r12
-  char v40; // r15
+  ACCESS_MASK v36; // esi
+  char v37; // r11
+  char v38; // r14
+  int v39; // edx
+  char v40; // r12
+  char v41; // r15
   ULONG Flags; // ecx
-  int v42; // ebx
-  unsigned int v43; // edi
+  int v43; // ebx
+  unsigned int v44; // edi
   __int64 ClientToken; // rcx
-  char v45; // al
-  int v46; // edi
+  char v46; // al
+  int v47; // edi
   __int64 PrimaryToken; // rcx
-  bool v48; // zf
-  char v49; // dl
-  __int64 v50; // rcx
-  __int64 v51; // r9
-  int v52; // edi
-  struct _DEVICE_OBJECT *v53; // r14
-  int v54; // eax
+  bool v49; // zf
+  char v50; // dl
+  __int64 v51; // rcx
+  int v52; // r9d
+  int v53; // edi
+  struct _DEVICE_OBJECT *v54; // r14
+  int v55; // eax
   ULONG ActiveConsoleId; // ebx
-  _EJOB *v56; // rax
-  ULONG v57; // ebx
-  bool v58; // di
-  PACCESS_STATE v59; // r15
+  _EJOB *v57; // rax
+  ULONG v58; // ebx
+  bool v59; // di
+  PACCESS_STATE v60; // r15
   SECURITY_SUBJECT_CONTEXT *p_SubjectSecurityContext; // rbx
-  PACCESS_TOKEN v61; // rcx
-  int v62; // ecx
+  PACCESS_TOKEN v62; // rcx
+  int v63; // ecx
   PSECURITY_DESCRIPTOR *p_SecurityDescriptor; // rdi
-  BOOLEAN v64; // al
-  ACCESS_MASK v65; // eax
-  struct _ACCESS_STATE *v66; // r15
-  char v67; // al
-  char v68; // di
-  UNICODE_STRING *v69; // r15
+  BOOLEAN v65; // al
+  ACCESS_MASK v66; // eax
+  struct _ACCESS_STATE *v67; // r15
+  char v68; // al
+  char v69; // di
+  UNICODE_STRING *v70; // r15
   unsigned __int16 Length; // r8
-  __int64 v71; // rbx
-  __int64 v72; // rdx
+  __int64 v72; // rbx
+  __int64 v73; // rdx
   PDEVICE_OBJECT AttachedDevice; // rdi
-  int v74; // r9d
-  PDEVICE_OBJECT v75; // rcx
-  int v76; // r9d
-  __int64 v77; // rax
+  int v75; // r9d
+  PDEVICE_OBJECT v76; // rcx
+  int v77; // r9d
+  __int64 v78; // rax
   ULONG Characteristics; // ecx
-  struct _ACCESS_STATE *v79; // r15
-  __int64 v80; // rdx
-  __int64 v81; // r8
-  __int64 v82; // rdx
-  __int64 v83; // r8
-  __int64 v84; // r9
-  int v85; // eax
-  __int64 v86; // r9
+  struct _ACCESS_STATE *v80; // r15
+  int v81; // eax
   IRP *Irp; // rax
-  __int64 v88; // r9
-  __int64 v89; // r13
-  unsigned __int8 v90; // dl
-  __int64 v91; // r14
-  int v92; // eax
-  char v93; // al
-  PFILE_OBJECT v94; // r15
-  _QWORD *v95; // rbx
-  unsigned __int64 v96; // rax
-  __int64 v97; // rcx
-  _EJOB *v98; // rax
+  __int64 v83; // r13
+  char v84; // dl
+  __int64 v85; // r14
+  int v86; // eax
+  char v87; // al
+  PFILE_OBJECT v88; // r15
+  _QWORD *v89; // rbx
+  unsigned __int64 v90; // rax
+  __int64 v91; // rcx
+  _EJOB *v92; // rax
   _EJOB *Silo; // rbx
   NTSTATUS SetSpecificExtension; // eax
-  _DWORD *v101; // rdi
-  __int64 v102; // rax
-  int v103; // edx
-  unsigned __int16 v104; // ax
+  _DWORD *v95; // rdi
+  __int64 v96; // rax
+  int v97; // edx
+  unsigned __int16 v98; // ax
   wchar_t *Pool2; // rax
-  __int64 v106; // r9
   wchar_t *Buffer; // rcx
-  unsigned __int16 v108; // ax
-  wchar_t *v109; // rax
-  __int64 v110; // r9
-  PVOID v111; // rsi
-  _ECP_LIST *v112; // rcx
-  NTSTATUS v113; // eax
-  __int16 *v114; // rdx
-  __int64 v115; // rax
+  unsigned __int16 v101; // ax
+  wchar_t *v102; // rax
+  PVOID v103; // rsi
+  _ECP_LIST *v104; // rcx
+  NTSTATUS v105; // eax
+  __int16 *v106; // rdx
+  __int64 v107; // rax
   NTSTATUS updated; // eax
   KEVENT *p_Event; // rsi
-  _QWORD *v118; // r14
-  char v119; // dl
-  _BYTE *v120; // rax
-  const GUID *v122; // rbx
-  NTSTATUS v123; // edi
-  unsigned __int8 v124; // al
-  int v125; // edx
-  BOOLEAN v126; // di
+  _QWORD *v110; // r14
+  char v111; // dl
+  _BYTE *v112; // rax
+  const GUID *v114; // rbx
+  NTSTATUS v115; // edi
+  unsigned __int8 v116; // al
+  int v117; // edx
+  BOOLEAN v118; // di
   unsigned __int8 CurrentIrql; // bl
-  unsigned __int8 v128; // cl
+  unsigned __int8 v120; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v131; // eax
-  unsigned __int8 v132; // cl
-  struct _KPRCB *v133; // r10
-  _DWORD *v134; // r9
-  int v135; // eax
-  NTSTATUS v136; // eax
-  struct _ECP_LIST *v137; // rcx
-  int v138; // edi
-  char v139; // r12
-  _ECP_LIST *v140; // rax
-  int *v141; // rbx
-  __int64 v142; // rcx
-  __int64 v143; // rcx
-  char v144; // al
-  int v145; // r8d
-  int v146; // ecx
-  int v147; // ecx
-  __int64 v148; // rax
-  _WORD *v149; // rbx
-  NTSTATUS v150; // edi
-  ULONG_PTR v151; // rsi
+  int v123; // eax
+  unsigned __int8 v124; // cl
+  struct _KPRCB *v125; // r10
+  _DWORD *v126; // r9
+  int v127; // eax
+  NTSTATUS v128; // eax
+  struct _ECP_LIST *v129; // rcx
+  int v130; // edi
+  char v131; // r12
+  _ECP_LIST *v132; // rax
+  int *v133; // rbx
+  __int64 v134; // rcx
+  __int64 v135; // rcx
+  char v136; // al
+  int v137; // r8d
+  int v138; // ecx
+  int v139; // ecx
+  __int64 v140; // rax
+  _WORD *v141; // rbx
+  NTSTATUS v142; // edi
+  ULONG_PTR v143; // rsi
   __int64 RelatedFileObject; // rcx
   __int64 FileObjectExtension; // rsi
-  FSRTL_ALLOCATE_ECP_FLAGS v154; // r8d
-  int v155; // ecx
-  unsigned int v156; // r14d
-  ULONG_PTR v157; // rax
-  __int64 v158; // r13
-  unsigned __int64 v159; // rcx
-  __int64 v160; // rax
-  PUNICODE_STRING v161; // rcx
-  wchar_t *v162; // rdi
-  wchar_t *v163; // rcx
-  __int64 v164; // rax
-  _QWORD *v165; // r14
-  __int64 v166; // r9
-  __int64 v167; // rdx
-  __int64 v168; // r8
-  __int64 v169; // r9
-  ULONG_PTR v170; // rdx
-  __int64 v171; // r9
-  __int64 v172; // rdx
-  __int64 v173; // r8
-  __int64 v174; // r9
-  __int64 v175; // r9
-  __int64 v176; // rdx
-  __int64 v177; // r8
-  __int64 v178; // r9
-  PFILE_OBJECT v179; // rcx
-  __int64 v180; // r9
-  __int64 v181; // rdx
-  __int64 v182; // r8
-  __int64 v183; // r9
-  __int64 v184; // r9
-  __int64 v185; // rdx
-  __int64 v186; // r8
-  __int64 v187; // r9
-  __int64 v188; // rdx
-  __int64 v189; // r8
-  __int64 v190; // r9
-  PFILE_OBJECT v191; // rbx
-  PVOID v192; // rcx
-  int v193; // ecx
-  void *v194; // rcx
-  __int64 v195; // rdx
-  __int64 v196; // r8
-  __int64 v197; // r9
-  __int64 v198; // r8
-  int v199; // ecx
-  unsigned __int64 v200; // rax
-  __int64 v201; // r10
-  unsigned int v202; // ecx
-  PACCESS_STATE v203; // r15
-  __int64 v204; // rbx
-  __int64 v205; // rdx
+  FSRTL_ALLOCATE_ECP_FLAGS v146; // r8d
+  int v147; // ecx
+  unsigned int v148; // r14d
+  ULONG_PTR v149; // rax
+  __int64 v150; // r13
+  unsigned __int64 v151; // rcx
+  __int64 v152; // rax
+  PUNICODE_STRING v153; // rcx
+  wchar_t *v154; // rdi
+  wchar_t *v155; // rcx
+  __int64 v156; // rax
+  _QWORD *v157; // r14
+  ULONG_PTR v158; // rdx
+  PFILE_OBJECT v159; // rcx
+  PFILE_OBJECT v160; // rbx
+  PVOID v161; // rcx
+  int v162; // ecx
+  void *v163; // rcx
+  __int64 v164; // r8
+  int v165; // ecx
+  unsigned __int64 v166; // rax
+  __int64 v167; // r10
+  unsigned int v168; // ecx
+  PACCESS_STATE v169; // r15
+  __int64 v170; // rbx
+  __int64 v171; // rdx
   PDEVICE_OBJECT RelatedDeviceObject; // rdi
-  __int64 v207; // r8
-  __int64 v208; // r9
   ULONG_PTR Vpb; // rcx
-  __int64 v210; // rbx
-  struct _FILE_OBJECT *v211; // rax
+  __int64 v174; // rbx
+  struct _FILE_OBJECT *v175; // rax
   NTSTATUS XxxInformation; // eax
-  char v213; // si
+  char v177; // si
   struct _DRIVER_OBJECT *DriverObject; // rcx
   PFAST_IO_DISPATCH FastIoDispatch; // rax
-  _DWORD *v216; // r14
+  _DWORD *v180; // r14
   PFILE_OBJECT *FastIoQueryBasicInfo; // rbx
-  struct _IRP *v218; // rbx
+  struct _IRP *v182; // rbx
   __int64 (__fastcall *FastIoQueryNetworkOpenInfo)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD); // r14
-  _DWORD *v220; // rbx
-  NTSTATUS v221; // eax
-  __int64 v222; // r9
-  __int64 v223; // rdx
-  __int64 v224; // r8
-  __int64 v225; // r9
-  __int64 v226; // rdx
-  __int64 v227; // r8
-  __int64 v228; // r9
+  _DWORD *v184; // rbx
+  NTSTATUS v185; // eax
   int GrantedAccess; // [rsp+40h] [rbp-198h]
   NTSTATUS AccessStatus; // [rsp+60h] [rbp-178h] BYREF
-  unsigned __int8 v231; // [rsp+64h] [rbp-174h]
-  int v232; // [rsp+68h] [rbp-170h]
-  char v233; // [rsp+6Ch] [rbp-16Ch] BYREF
-  char v234; // [rsp+6Dh] [rbp-16Bh] BYREF
-  char v235[2]; // [rsp+6Eh] [rbp-16Ah] BYREF
+  char v188; // [rsp+64h] [rbp-174h]
+  int v189; // [rsp+68h] [rbp-170h]
+  char v190; // [rsp+6Ch] [rbp-16Ch] BYREF
+  char v191; // [rsp+6Dh] [rbp-16Bh] BYREF
+  char v192[2]; // [rsp+6Eh] [rbp-16Ah] BYREF
   ACCESS_MASK DesiredAccess[2]; // [rsp+70h] [rbp-168h] BYREF
   PACCESS_STATE AccessState; // [rsp+78h] [rbp-160h]
   PVOID Object; // [rsp+80h] [rbp-158h]
   PFILE_OBJECT FileObject; // [rsp+88h] [rbp-150h] BYREF
-  unsigned int v240; // [rsp+90h] [rbp-148h]
-  ACCESS_MASK v241; // [rsp+94h] [rbp-144h] BYREF
+  int v197; // [rsp+90h] [rbp-148h]
+  ACCESS_MASK v198; // [rsp+94h] [rbp-144h] BYREF
   PUNICODE_STRING AbsoluteObjectName; // [rsp+98h] [rbp-140h]
   PCUNICODE_STRING SourceString; // [rsp+A0h] [rbp-138h]
-  PPRIVILEGE_SET v244; // [rsp+A8h] [rbp-130h] BYREF
-  __int64 v245; // [rsp+B0h] [rbp-128h]
-  __int64 v246; // [rsp+B8h] [rbp-120h]
+  PPRIVILEGE_SET v201; // [rsp+A8h] [rbp-130h] BYREF
+  __int64 v202; // [rsp+B0h] [rbp-128h]
+  __int64 v203; // [rsp+B8h] [rbp-120h]
   struct _KTHREAD *CurrentThread; // [rsp+C0h] [rbp-118h]
   struct _ECP_LIST *ExtraCreateParameter; // [rsp+C8h] [rbp-110h] BYREF
-  char v249; // [rsp+D0h] [rbp-108h]
+  char v206; // [rsp+D0h] [rbp-108h]
   _DWORD Size[3]; // [rsp+D4h] [rbp-104h] BYREF
   PVOID EcpContext; // [rsp+E0h] [rbp-F8h] BYREF
   PVOID P; // [rsp+E8h] [rbp-F0h]
-  __int64 v253; // [rsp+F0h] [rbp-E8h]
-  int v254; // [rsp+F8h] [rbp-E0h]
-  PFILE_OBJECT *v255; // [rsp+100h] [rbp-D8h]
+  __int64 v210; // [rsp+F0h] [rbp-E8h]
+  int v211; // [rsp+F8h] [rbp-E0h]
+  PFILE_OBJECT *v212; // [rsp+100h] [rbp-D8h]
   ULONG_PTR BugCheckParameter4[2]; // [rsp+108h] [rbp-D0h] BYREF
-  _DWORD *v257; // [rsp+118h] [rbp-C0h] BYREF
-  _QWORD *v258; // [rsp+120h] [rbp-B8h]
+  _DWORD *v214; // [rsp+118h] [rbp-C0h] BYREF
+  _QWORD *v215; // [rsp+120h] [rbp-B8h]
   UNICODE_STRING ObjectTypeName; // [rsp+128h] [rbp-B0h] BYREF
   PDEVICE_OBJECT DeviceObject; // [rsp+138h] [rbp-A0h]
-  _DWORD *v261; // [rsp+140h] [rbp-98h]
-  __int128 v262; // [rsp+148h] [rbp-90h] BYREF
-  __int64 v263; // [rsp+158h] [rbp-80h]
-  _BYTE *v264; // [rsp+160h] [rbp-78h]
-  _DWORD *v265; // [rsp+168h] [rbp-70h]
-  __int64 v266; // [rsp+170h] [rbp-68h]
+  _DWORD *v218; // [rsp+140h] [rbp-98h]
+  __int128 v219; // [rsp+148h] [rbp-90h] BYREF
+  __int64 v220; // [rsp+158h] [rbp-80h]
+  _BYTE *v221; // [rsp+160h] [rbp-78h]
+  _DWORD *v222; // [rsp+168h] [rbp-70h]
+  __int64 v223; // [rsp+170h] [rbp-68h]
   struct _PRIVILEGE_SET Privileges; // [rsp+178h] [rbp-60h] BYREF
   GUID ActivityId; // [rsp+190h] [rbp-48h] BYREF
 
-  v231 = a4;
+  v188 = a4;
   AccessState = a3;
   v11 = BugCheckParameter2;
   DeviceObject = BugCheckParameter2;
   AbsoluteObjectName = a6;
   SourceString = a7;
   v12 = a8;
-  v245 = a8;
-  v266 = a8;
-  v253 = a10;
-  v255 = a11;
-  v241 = 0;
+  v202 = a8;
+  v223 = a8;
+  v210 = a10;
+  v212 = a11;
+  v198 = 0;
   AccessStatus = 0;
   *(_OWORD *)BugCheckParameter4 = 0LL;
-  v262 = 0LL;
-  v263 = 0LL;
-  v254 = 0;
-  LOBYTE(v240) = 0;
+  v219 = 0LL;
+  v220 = 0LL;
+  v211 = 0;
+  LOBYTE(v197) = 0;
   memset(Size, 0, sizeof(Size));
   ObjectTypeName = 0LL;
-  v244 = 0LL;
+  v201 = 0LL;
   P = 0LL;
   ExtraCreateParameter = 0LL;
   if ( a2 != IoFileObjectType )
@@ -390,7 +347,7 @@ int __fastcall IopParseDevice(
     return -1073741788;
   }
   CurrentThread = KeGetCurrentThread();
-  LOBYTE(v232) = 4;
+  LOBYTE(v189) = 4;
   RtlInitUnicodeString(&ObjectTypeName, L"File");
   *a11 = 0LL;
   FileObject = 0LL;
@@ -401,15 +358,14 @@ int __fastcall IopParseDevice(
   while ( 1 )
   {
     v13 = 0x60010000110040LL;
-    v14 = 2684354563LL;
-    v15 = 0x1080020004LL;
+    v14 = 0x1080020004LL;
     if ( *(_WORD *)v12 != 8 || *(_WORD *)(v12 + 2) != 224 )
     {
       return -1073741788;
     }
-    v16 = (ULONG_PTR)v11;
+    v15 = (ULONG_PTR)v11;
     Object = v11;
-    v261 = (_DWORD *)(v12 + 32);
+    v218 = (_DWORD *)(v12 + 32);
     if ( *(_DWORD *)(v12 + 32) == 1 )
     {
       *(_DWORD *)(v12 + 32) = -1096154543;
@@ -423,22 +379,22 @@ int __fastcall IopParseDevice(
       DeviceType = v11->DeviceType;
       if ( *(_QWORD *)(v12 + 24) == 2684354563LL )
       {
-        if ( (_DWORD)DeviceType != 7 && ((unsigned int)DeviceType > 0x24 || !_bittest64(&v15, DeviceType)) )
+        if ( (_DWORD)DeviceType != 7 && ((unsigned int)DeviceType > 0x24 || !_bittest64(&v14, DeviceType)) )
         {
           goto LABEL_11;
         }
       }
       else
       {
-        v19 = (_DWORD)DeviceType == 7 || (unsigned int)DeviceType <= 0x24 && _bittest64(&v15, DeviceType);
-        v20 = (unsigned int)DeviceType <= 0x36 && _bittest64(&v13, DeviceType);
-        if ( !v19 && !v20 )
+        v18 = (_DWORD)DeviceType == 7 || (unsigned int)DeviceType <= 0x24 && _bittest64(&v14, DeviceType);
+        v19 = (unsigned int)DeviceType <= 0x36 && _bittest64(&v13, DeviceType);
+        if ( !v18 && !v19 )
         {
 LABEL_11:
           *(_DWORD *)(v12 + 16) = -1073741192;
           return -1073741192;
         }
-        result = IopSymlinkEnforceEnabledTypes(*(_BYTE *)(v12 + 152) & 8, v19, *(_ECP_LIST **)(v12 + 168));
+        result = IopSymlinkEnforceEnabledTypes(*(_BYTE *)(v12 + 152) & 8, v18, *(_ECP_LIST **)(v12 + 168));
         AccessStatus = result;
         if ( result < 0 )
         {
@@ -446,75 +402,75 @@ LABEL_11:
         }
       }
     }
-    v21 = *(_QWORD *)(v12 + 40);
-    if ( v21 )
+    v20 = *(_QWORD *)(v12 + 40);
+    if ( v20 )
     {
-      v16 = *(_QWORD *)(v21 + 8);
-      Object = (PVOID)v16;
+      v15 = *(_QWORD *)(v20 + 8);
+      Object = (PVOID)v15;
     }
-    if ( *(_DWORD *)(v16 + 72) == 7 )
+    if ( *(_DWORD *)(v15 + 72) == 7 )
     {
-      v22 = (_QWORD *)v16;
-      v23 = v16;
-      v14 = v16;
-      v13 = v16;
-      v24 = (void *)v16;
+      v21 = (_QWORD *)v15;
+      v22 = v15;
+      v23 = v15;
+      v24 = v15;
+      v25 = (void *)v15;
       do
       {
-        v25 = v14;
-        v26 = v13;
-        v27 = v24;
-        if ( v22[7] )
+        v26 = (_QWORD *)v23;
+        v27 = (_QWORD *)v24;
+        v28 = v25;
+        if ( v21[7] )
         {
           break;
         }
-        v22 = *(_QWORD **)(v23 + 24);
-        *(_QWORD *)DesiredAccess = v22;
-        v23 = (ULONG_PTR)v22;
-        v14 = (__int64)v22;
-        v25 = (__int64)v22;
-        v13 = (__int64)v22;
-        v26 = (__int64)v22;
-        v24 = v22;
-        v27 = v22;
+        v21 = *(_QWORD **)(v22 + 24);
+        *(_QWORD *)DesiredAccess = v21;
+        v22 = (ULONG_PTR)v21;
+        v23 = (ULONG_PTR)v21;
+        v26 = v21;
+        v24 = (ULONG_PTR)v21;
+        v27 = v21;
+        v25 = v21;
+        v28 = v21;
       }
-      while ( v22 );
-      if ( v25 && v26 != v16 )
+      while ( v21 );
+      if ( v26 && v27 != (_QWORD *)v15 )
       {
         *(_DWORD *)(v12 + 152) |= 2u;
-        v16 = (ULONG_PTR)v27;
-        Object = v27;
+        v15 = (ULONG_PTR)v28;
+        Object = v28;
       }
     }
-    result = IopCheckDeviceAndDriver(v12, v16, v14, v13);
+    result = IopCheckDeviceAndDriver(v12, v15);
     AccessStatus = result;
     if ( result < 0 )
     {
       goto LABEL_419;
     }
-    if ( (*(_DWORD *)(*(_QWORD *)(v16 + 312) + 32LL) & 0x400) != 0 && !*(_QWORD *)(v12 + 40) )
+    if ( (*(_DWORD *)(*(_QWORD *)(v15 + 312) + 32LL) & 0x400) != 0 && !*(_QWORD *)(v12 + 40) )
     {
       CurrentServerSilo = PsGetCurrentServerSilo();
       ServerSiloServiceSessionId = PsGetServerSiloServiceSessionId(CurrentServerSilo);
       if ( ServerSiloServiceSessionId != (unsigned int)PsGetCurrentProcessSessionId()
         || IopSessionZeroAccessCheckEnabled && (*(_DWORD *)(v12 + 64) & 0x40000) == 0 )
       {
-        DevicePDO = (struct _DEVICE_OBJECT *)IopGetDevicePDO(v16);
-        v31 = DevicePDO;
+        DevicePDO = (struct _DEVICE_OBJECT *)IopGetDevicePDO(v15);
+        v32 = DevicePDO;
         if ( DevicePDO )
         {
           if ( !IopCheckSessionDeviceAccess(DevicePDO) )
           {
-            ObfDereferenceObject(v31);
-            IopDecrementDeviceObjectRef(v16, 0, 0, v171);
+            ObfDereferenceObject(v32);
+            IopDecrementDeviceObjectRef(v15, 0, 0);
             *(_DWORD *)(v12 + 16) = -1073741790;
             return -1073741790;
           }
-          ObfDereferenceObject(v31);
+          ObfDereferenceObject(v32);
         }
       }
     }
-    v32 = AccessState;
+    v33 = AccessState;
     RemainingDesiredAccess = AccessState->RemainingDesiredAccess;
     if ( RemainingDesiredAccess < 0 )
     {
@@ -533,7 +489,7 @@ LABEL_11:
       RemainingDesiredAccess |= *((_DWORD *)IoFileObjectType + 22);
     }
     AccessState->RemainingDesiredAccess = RemainingDesiredAccess & 0xFFFFFFF;
-    OriginalDesiredAccess = v32->OriginalDesiredAccess;
+    OriginalDesiredAccess = v33->OriginalDesiredAccess;
     if ( OriginalDesiredAccess < 0 )
     {
       OriginalDesiredAccess |= *((_DWORD *)IoFileObjectType + 19);
@@ -550,310 +506,310 @@ LABEL_11:
     {
       OriginalDesiredAccess |= *((_DWORD *)IoFileObjectType + 22);
     }
-    v32->OriginalDesiredAccess = OriginalDesiredAccess & 0xFFFFFFF;
-    *(_OWORD *)((char *)v32->AuxData + 8) = *(_OWORD *)((char *)IoFileObjectType + 76);
-    v35 = v32->RemainingDesiredAccess;
-    DesiredAccess[0] = v35;
-    v36 = v231;
-    v37 = v231 || (*(_DWORD *)(v12 + 84) & 1) != 0;
-    v38 = *(_DWORD *)(v12 + 88);
+    v33->OriginalDesiredAccess = OriginalDesiredAccess & 0xFFFFFFF;
+    *(_OWORD *)((char *)v33->AuxData + 8) = *(_OWORD *)((char *)IoFileObjectType + 76);
+    v36 = v33->RemainingDesiredAccess;
+    DesiredAccess[0] = v36;
+    v37 = v188;
+    v38 = v188 || (*(_DWORD *)(v12 + 84) & 1) != 0;
+    v39 = *(_DWORD *)(v12 + 88);
     memset(&Privileges, 0, sizeof(Privileges));
-    v39 = 0;
     v40 = 0;
-    Flags = v32->Flags;
+    v41 = 0;
+    Flags = v33->Flags;
     if ( (Flags & 0x100) != 0 )
     {
-      v12 = v245;
+      v12 = v202;
       goto LABEL_92;
     }
-    if ( (*(_DWORD *)(v245 + 64) & 0x4000) == 0 )
+    if ( (*(_DWORD *)(v202 + 64) & 0x4000) == 0 )
     {
-      v12 = v245;
+      v12 = v202;
       goto LABEL_92;
     }
-    v32->Flags = Flags | 0x100;
-    v42 = v35 | 0x11F01BF;
-    if ( (v35 & 0x2000000) == 0 )
+    v33->Flags = Flags | 0x100;
+    v43 = v36 | 0x11F01BF;
+    if ( (v36 & 0x2000000) == 0 )
     {
-      v42 = v35;
+      v43 = v36;
     }
-    if ( ((v38 - 1) & 0xFFFFFFF9) != 0 || v38 == 7 )
+    if ( ((v39 - 1) & 0xFFFFFFF9) != 0 || v39 == 7 )
     {
-      v40 = 1;
-      v43 = v42;
+      v41 = 1;
+      v44 = v43;
       goto LABEL_77;
     }
-    v43 = v42;
-    if ( (v42 & 0x11200A9) != 0 )
+    v44 = v43;
+    if ( (v43 & 0x11200A9) != 0 )
     {
       Privileges.PrivilegeCount = 1;
       Privileges.Control = 1;
       Privileges.Privilege[0].Luid = SeBackupPrivilege;
       Privileges.Privilege[0].Attributes = 0;
-      if ( !v37 )
+      if ( !v38 )
       {
         goto LABEL_75;
       }
-      ClientToken = (__int64)v32->SubjectSecurityContext.ClientToken;
+      ClientToken = (__int64)v33->SubjectSecurityContext.ClientToken;
       if ( ClientToken )
       {
-        if ( v32->SubjectSecurityContext.ImpersonationLevel < SecurityImpersonation )
+        if ( v33->SubjectSecurityContext.ImpersonationLevel < SecurityImpersonation )
         {
           goto LABEL_76;
         }
       }
       else
       {
-        ClientToken = (__int64)v32->SubjectSecurityContext.PrimaryToken;
+        ClientToken = (__int64)v33->SubjectSecurityContext.PrimaryToken;
       }
-      v45 = SepPrivilegeCheck(ClientToken, (__int64)Privileges.Privilege, 1u, 1, v37);
-      v32 = AccessState;
-      if ( v45 )
+      v46 = SepPrivilegeCheck(ClientToken, (__int64)Privileges.Privilege, 1u, 1, v38);
+      v33 = AccessState;
+      if ( v46 )
       {
 LABEL_75:
-        v39 = 1;
-        SeAppendPrivileges(v32, &Privileges);
-        v32 = AccessState;
-        AccessState->PreviouslyGrantedAccess |= v42 & 0x11200A9;
-        v32->RemainingDesiredAccess &= 0xFEEDFF56;
-        v43 = v42 & 0xFEEDFF56;
-        v32->Flags |= 2u;
+        v40 = 1;
+        SeAppendPrivileges(v33, &Privileges);
+        v33 = AccessState;
+        AccessState->PreviouslyGrantedAccess |= v43 & 0x11200A9;
+        v33->RemainingDesiredAccess &= 0xFEEDFF56;
+        v44 = v43 & 0xFEEDFF56;
+        v33->Flags |= 2u;
       }
     }
 LABEL_76:
-    v35 = DesiredAccess[0];
+    v36 = DesiredAccess[0];
 LABEL_77:
-    v46 = v43 & 0x11F0116;
-    if ( v46 || v40 )
+    v47 = v44 & 0x11F0116;
+    if ( v47 || v41 )
     {
       Privileges.PrivilegeCount = 1;
       Privileges.Control = 1;
       Privileges.Privilege[0].Luid = SeRestorePrivilege;
       Privileges.Privilege[0].Attributes = 0;
-      if ( !v37 )
+      if ( !v38 )
       {
         goto LABEL_85;
       }
-      PrimaryToken = (__int64)v32->SubjectSecurityContext.ClientToken;
+      PrimaryToken = (__int64)v33->SubjectSecurityContext.ClientToken;
       if ( PrimaryToken )
       {
-        if ( v32->SubjectSecurityContext.ImpersonationLevel < SecurityImpersonation )
+        if ( v33->SubjectSecurityContext.ImpersonationLevel < SecurityImpersonation )
         {
           goto LABEL_88;
         }
       }
       else
       {
-        PrimaryToken = (__int64)v32->SubjectSecurityContext.PrimaryToken;
+        PrimaryToken = (__int64)v33->SubjectSecurityContext.PrimaryToken;
       }
-      if ( !SepPrivilegeCheck(PrimaryToken, (__int64)Privileges.Privilege, 1u, 1, v37) )
+      if ( !SepPrivilegeCheck(PrimaryToken, (__int64)Privileges.Privilege, 1u, 1, v38) )
       {
-        v32 = AccessState;
+        v33 = AccessState;
       }
       else
       {
 LABEL_85:
-        v39 = 1;
+        v40 = 1;
         SeAppendPrivileges(AccessState, &Privileges);
-        v32 = AccessState;
-        AccessState->PreviouslyGrantedAccess |= v46;
-        v32->RemainingDesiredAccess &= 0xFEE0FEE9;
-        v32->Flags |= 4u;
+        v33 = AccessState;
+        AccessState->PreviouslyGrantedAccess |= v47;
+        v33->RemainingDesiredAccess &= 0xFEE0FEE9;
+        v33->Flags |= 4u;
       }
     }
 LABEL_88:
-    v36 = v231;
-    v48 = v39 == 0;
-    v12 = v245;
-    if ( v48 )
+    v37 = v188;
+    v49 = v40 == 0;
+    v12 = v202;
+    if ( v49 )
     {
-      *(_DWORD *)(v245 + 64) &= ~0x4000u;
+      *(_DWORD *)(v202 + 64) &= ~0x4000u;
     }
 LABEL_92:
-    v49 = *(_BYTE *)(v12 + 136);
-    if ( v49 && !SourceString->Length || (v32->Flags & 0x100) != 0 )
+    v50 = *(_BYTE *)(v12 + 136);
+    if ( v50 && !SourceString->Length || (v33->Flags & 0x100) != 0 )
     {
-      v35 |= v32->PreviouslyGrantedAccess;
+      v36 |= v33->PreviouslyGrantedAccess;
     }
-    v50 = *(_QWORD *)(v12 + 40);
-    v51 = v240;
-    if ( v50 && (*(_DWORD *)(v50 + 80) & 0x400000) != 0 )
+    v51 = *(_QWORD *)(v12 + 40);
+    LOBYTE(v52) = v197;
+    if ( v51 && (*(_DWORD *)(v51 + 80) & 0x400000) != 0 )
     {
-      v51 = (unsigned __int8)v240;
+      v52 = (unsigned __int8)v197;
       if ( !SourceString->Length )
       {
-        v51 = 1LL;
+        v52 = 1;
       }
-      v240 = v51;
+      v197 = v52;
     }
-    if ( !v36 && (*(_DWORD *)(v12 + 84) & 1) == 0 || v50 && !(_BYTE)v51 )
+    if ( !v37 && (*(_DWORD *)(v12 + 84) & 1) == 0 || v51 && !(_BYTE)v52 )
     {
-      v53 = (struct _DEVICE_OBJECT *)Object;
-      v52 = v232;
+      v54 = (struct _DEVICE_OBJECT *)Object;
+      v53 = v189;
       goto LABEL_140;
     }
-    v52 = v232;
-    v53 = (struct _DEVICE_OBJECT *)Object;
-    if ( !v49 )
+    v53 = v189;
+    v54 = (struct _DEVICE_OBJECT *)Object;
+    if ( !v50 )
     {
-      LOBYTE(v52) = v232 & 0xDF;
-      v232 = v52;
-      v54 = *((_DWORD *)Object + 13);
+      LOBYTE(v53) = v189 & 0xDF;
+      v189 = v53;
+      v55 = *((_DWORD *)Object + 13);
       if ( !SourceString->Length )
       {
-        v58 = 0;
-        if ( (v54 & 0x40001) != 0 && (v35 & 0xFFEDFF7F) != 0 )
+        v59 = 0;
+        if ( (v55 & 0x40001) != 0 && (v36 & 0xFFEDFF7F) != 0 )
         {
           ActiveConsoleId = RtlGetActiveConsoleId();
           if ( ActiveConsoleId != (unsigned int)PsGetCurrentProcessSessionId() )
           {
-            v56 = PsGetCurrentServerSilo();
-            v57 = PsGetServerSiloServiceSessionId(v56);
-            if ( v57 != (unsigned int)PsGetCurrentProcessSessionId() && !IopAllowRemoteDASD() )
+            v57 = PsGetCurrentServerSilo();
+            v58 = PsGetServerSiloServiceSessionId(v57);
+            if ( v58 != (unsigned int)PsGetCurrentProcessSessionId() && !IopAllowRemoteDASD() )
             {
-              v58 = 1;
+              v59 = 1;
             }
           }
         }
-        v244 = 0LL;
+        v201 = 0LL;
         --CurrentThread->KernelApcDisable;
         ExAcquireResourceSharedLite(&IopSecurityResource, 1u);
-        v59 = AccessState;
+        v60 = AccessState;
         p_SubjectSecurityContext = &AccessState->SubjectSecurityContext;
         SeLockSubjectContext(&AccessState->SubjectSecurityContext);
-        LOBYTE(v232) = v232 | 0x20;
-        if ( !v58 )
+        LOBYTE(v189) = v189 | 0x20;
+        if ( !v59 )
         {
           goto LABEL_119;
         }
-        v61 = p_SubjectSecurityContext->ClientToken;
+        v62 = p_SubjectSecurityContext->ClientToken;
         if ( !p_SubjectSecurityContext->ClientToken )
         {
-          v61 = v59->SubjectSecurityContext.PrimaryToken;
+          v62 = v60->SubjectSecurityContext.PrimaryToken;
         }
-        if ( SeTokenIsAdmin(v61) )
+        if ( SeTokenIsAdmin(v62) )
         {
 LABEL_119:
-          p_SecurityDescriptor = &v53->SecurityDescriptor;
-          v64 = SeAccessCheck(
-                  v53->SecurityDescriptor,
+          p_SecurityDescriptor = &v54->SecurityDescriptor;
+          v65 = SeAccessCheck(
+                  v54->SecurityDescriptor,
                   p_SubjectSecurityContext,
-                  (v232 & 0x20) != 0,
-                  v35,
+                  (v189 & 0x20) != 0,
+                  v36,
                   0,
-                  &v244,
+                  &v201,
                   (PGENERIC_MAPPING)((char *)IoFileObjectType + 76),
                   1,
-                  &v241,
+                  &v198,
                   &AccessStatus);
-          v62 = v232;
-          LOBYTE(v62) = (v232 ^ v64) & 1 ^ v232;
-          v232 = v62;
-          if ( v244 )
+          v63 = v189;
+          LOBYTE(v63) = (v189 ^ v65) & 1 ^ v189;
+          v189 = v63;
+          if ( v201 )
           {
-            SeAppendPrivileges(v59, v244);
-            CmSiFreeMemory(v244);
-            LOBYTE(v62) = v232;
+            SeAppendPrivileges(v60, v201);
+            CmSiFreeMemory(v201);
+            LOBYTE(v63) = v189;
           }
-          if ( (v62 & 1) != 0 )
+          if ( (v63 & 1) != 0 )
           {
-            v65 = v241;
-            v59->PreviouslyGrantedAccess |= v241;
-            v59->RemainingDesiredAccess &= ~(v65 | 0x2000000);
+            v66 = v198;
+            v60->PreviouslyGrantedAccess |= v198;
+            v60->RemainingDesiredAccess &= ~(v66 | 0x2000000);
             *(_BYTE *)(v12 + 136) = 1;
           }
         }
         else
         {
-          v62 = v232;
-          LOBYTE(v62) = v232 & 0xFE;
-          v232 = v62;
+          v63 = v189;
+          LOBYTE(v63) = v189 & 0xFE;
+          v189 = v63;
           AccessStatus = STATUS_ACCESS_DENIED;
-          p_SecurityDescriptor = &v53->SecurityDescriptor;
+          p_SecurityDescriptor = &v54->SecurityDescriptor;
         }
         SeOpenObjectAuditAlarmWithTransaction(
           &ObjectTypeName,
-          v53,
+          v54,
           AbsoluteObjectName,
           *p_SecurityDescriptor,
-          v59,
+          v60,
           0,
-          v62 & 1,
+          v63 & 1,
           1,
           0LL,
-          &v59->GenerateOnClose);
+          &v60->GenerateOnClose);
         ExReleaseResourceLite(&IopSecurityResource);
         KeLeaveCriticalRegionThread((__int64)CurrentThread);
-        v52 = v232;
+        v53 = v189;
         goto LABEL_136;
       }
-      if ( (v54 & 0x20100) == 0x20000 || !v36 )
+      if ( (v55 & 0x20100) == 0x20000 || !v37 )
       {
-        p_SubjectSecurityContext = &v32->SubjectSecurityContext;
+        p_SubjectSecurityContext = &v33->SubjectSecurityContext;
       }
       else
       {
-        v233 = 0;
-        p_SubjectSecurityContext = &v32->SubjectSecurityContext;
-        SeIsAppContainerOrIdentifyLevelContext(&v32->SubjectSecurityContext, &v233);
-        if ( v233 )
+        v190 = 0;
+        p_SubjectSecurityContext = &v33->SubjectSecurityContext;
+        SeIsAppContainerOrIdentifyLevelContext(&v33->SubjectSecurityContext, &v190);
+        if ( v190 )
         {
-          LOBYTE(v52) = (v52 ^ IopCreateSecurityCheck(
-                                 (__int64)v53,
+          LOBYTE(v53) = (v53 ^ IopCreateSecurityCheck(
+                                 (__int64)v54,
                                  0LL,
                                  AccessState,
-                                 v35 | 0x20,
+                                 v36 | 0x20,
                                  1,
-                                 v244,
-                                 &v241,
+                                 v201,
+                                 &v198,
                                  AbsoluteObjectName,
                                  &ObjectTypeName,
                                  (__int64)CurrentThread,
-                                 0)) & 1 ^ v52;
+                                 0)) & 1 ^ v53;
 LABEL_136:
-          if ( (v52 & 0x20) != 0 )
+          if ( (v53 & 0x20) != 0 )
           {
             SeUnlockSubjectContext(p_SubjectSecurityContext);
           }
-          if ( (v52 & 1) == 0 )
+          if ( (v53 & 1) == 0 )
           {
             goto LABEL_188;
           }
-          v32 = AccessState;
-          v36 = v231;
+          v33 = AccessState;
+          v37 = v188;
           goto LABEL_140;
         }
-        v32 = AccessState;
+        v33 = AccessState;
       }
-      if ( (v32->Flags & 1) != 0 )
+      if ( (v33->Flags & 1) != 0 )
       {
-        LOBYTE(v52) = v52 | 1;
+        LOBYTE(v53) = v53 | 1;
       }
       else
       {
         --CurrentThread->KernelApcDisable;
         ExAcquireResourceSharedLite(&IopSecurityResource, 1u);
-        v66 = AccessState;
-        LOBYTE(v52) = (v52 ^ SeFastTraverseCheck((__int64)v53->SecurityDescriptor, (__int64)AccessState, 32)) & 1 ^ v52;
-        if ( (v52 & 1) == 0 )
+        v67 = AccessState;
+        LOBYTE(v53) = (v53 ^ SeFastTraverseCheck((__int64)v54->SecurityDescriptor, (__int64)AccessState, 32)) & 1 ^ v53;
+        if ( (v53 & 1) == 0 )
         {
-          v244 = 0LL;
+          v201 = 0LL;
           SeLockSubjectContext(p_SubjectSecurityContext);
-          LOBYTE(v52) = ((v52 | 0x20) ^ SeAccessCheck(
-                                          v53->SecurityDescriptor,
+          LOBYTE(v53) = ((v53 | 0x20) ^ SeAccessCheck(
+                                          v54->SecurityDescriptor,
                                           p_SubjectSecurityContext,
                                           1u,
                                           0x20u,
                                           0,
-                                          &v244,
+                                          &v201,
                                           (PGENERIC_MAPPING)((char *)IoFileObjectType + 76),
                                           1,
-                                          &v241,
-                                          &AccessStatus)) & 1 ^ (v52 | 0x20);
-          if ( v244 )
+                                          &v198,
+                                          &AccessStatus)) & 1 ^ (v53 | 0x20);
+          if ( v201 )
           {
-            SeAppendPrivileges(v66, v244);
-            CmSiFreeMemory(v244);
+            SeAppendPrivileges(v67, v201);
+            CmSiFreeMemory(v201);
           }
         }
         ExReleaseResourceLite(&IopSecurityResource);
@@ -862,45 +818,45 @@ LABEL_136:
       goto LABEL_136;
     }
 LABEL_140:
-    v67 = *(_BYTE *)(v12 + 137) || *(_BYTE *)(v12 + 138) ? 64 : 0;
-    v68 = v67 | v52 & 0xBF;
-    v69 = (UNICODE_STRING *)SourceString;
+    v68 = *(_BYTE *)(v12 + 137) || *(_BYTE *)(v12 + 138) ? 64 : 0;
+    v69 = v68 | v53 & 0xBF;
+    v70 = (UNICODE_STRING *)SourceString;
     Length = SourceString->Length;
-    if ( SourceString->Length || *(_QWORD *)(v12 + 40) || (v35 & 0xFEE1FF7F) != 0 || (v68 & 0x40) != 0 )
+    if ( SourceString->Length || *(_QWORD *)(v12 + 40) || (v36 & 0xFEE1FF7F) != 0 || (v69 & 0x40) != 0 )
     {
-      LOBYTE(v52) = v68 & 0xF7;
+      LOBYTE(v53) = v69 & 0xF7;
     }
     else
     {
-      LOBYTE(v52) = v68 | 8;
+      LOBYTE(v53) = v69 | 8;
     }
-    v232 = v52;
-    v71 = 0LL;
-    v246 = 0LL;
-    v72 = *(_QWORD *)(v12 + 40);
-    if ( !v72 || (*(_DWORD *)(v72 + 80) & 0x800) != 0 )
+    v189 = v53;
+    v72 = 0LL;
+    v203 = 0LL;
+    v73 = *(_QWORD *)(v12 + 40);
+    if ( !v73 || (*(_DWORD *)(v73 + 80) & 0x800) != 0 )
     {
-      AttachedDevice = v53;
-      *(_QWORD *)DesiredAccess = v53;
-      v75 = v53;
-      v76 = v232;
-      if ( v53->Vpb && (v232 & 8) == 0 )
+      AttachedDevice = v54;
+      *(_QWORD *)DesiredAccess = v54;
+      v76 = v54;
+      v77 = v189;
+      if ( v54->Vpb && (v189 & 8) == 0 )
       {
-        if ( (v53->Characteristics & 0x100) != 0
-          && (v53->DeviceObjectExtension->ExtensionFlags & 0x800) == 0
-          && (v36 || (*(_DWORD *)(v12 + 84) & 1) != 0)
-          && (v72 || Length)
-          && !(_BYTE)v240 )
+        if ( (v54->Characteristics & 0x100) != 0
+          && (v54->DeviceObjectExtension->ExtensionFlags & 0x800) == 0
+          && (v37 || (*(_DWORD *)(v12 + 84) & 1) != 0)
+          && (v73 || Length)
+          && !(_BYTE)v197 )
         {
-          v244 = 0LL;
+          v201 = 0LL;
           if ( !IopCreateSecurityCheck(
-                  (__int64)v53,
-                  v53,
-                  v32,
-                  v35,
+                  (__int64)v54,
+                  v54,
+                  v33,
+                  v36,
                   *(_DWORD *)(v12 + 88),
                   0LL,
-                  &v241,
+                  &v198,
                   AbsoluteObjectName,
                   &ObjectTypeName,
                   (__int64)CurrentThread,
@@ -909,24 +865,24 @@ LABEL_140:
             goto LABEL_188;
           }
         }
-        v77 = IopCheckVpbMounted(v12, (ULONG_PTR)v53, v69, (__int64)&AccessStatus);
-        v71 = v77;
-        v246 = v77;
-        if ( !v77 )
+        v78 = IopCheckVpbMounted(v12, (ULONG_PTR)v54, v70, &AccessStatus);
+        v72 = v78;
+        v203 = v78;
+        if ( !v78 )
         {
           return AccessStatus;
         }
-        AttachedDevice = *(PDEVICE_OBJECT *)(v77 + 8);
+        AttachedDevice = *(PDEVICE_OBJECT *)(v78 + 8);
         *(_QWORD *)DesiredAccess = AttachedDevice;
-        v75 = AttachedDevice;
-        v76 = v232;
+        v76 = AttachedDevice;
+        v77 = v189;
       }
       if ( (*(_DWORD *)(v12 + 152) & 1) != 0 )
       {
-        LOBYTE(v76) = v76 | 2;
-        v232 = v76;
+        LOBYTE(v77) = v77 | 2;
+        v189 = v77;
       }
-      else if ( v75->AttachedDevice )
+      else if ( v76->AttachedDevice )
       {
         AttachedDevice = IoGetAttachedDevice(AttachedDevice);
         *(_QWORD *)DesiredAccess = AttachedDevice;
@@ -936,24 +892,24 @@ LABEL_140:
     {
       AttachedDevice = DeviceObject;
       *(_QWORD *)DesiredAccess = DeviceObject;
-      if ( *(_QWORD *)(v72 + 16) )
+      if ( *(_QWORD *)(v73 + 16) )
       {
-        v71 = *(_QWORD *)(v72 + 16);
-        v246 = v71;
-        if ( (v53->Characteristics & 0x100) != 0
-          && (v53->DeviceObjectExtension->ExtensionFlags & 0x800) == 0
-          && (v36 || (*(_DWORD *)(v12 + 84) & 1) != 0)
-          && !(_BYTE)v240 )
+        v72 = *(_QWORD *)(v73 + 16);
+        v203 = v72;
+        if ( (v54->Characteristics & 0x100) != 0
+          && (v54->DeviceObjectExtension->ExtensionFlags & 0x800) == 0
+          && (v37 || (*(_DWORD *)(v12 + 84) & 1) != 0)
+          && !(_BYTE)v197 )
         {
-          v244 = 0LL;
+          v201 = 0LL;
           if ( !IopCreateSecurityCheck(
-                  (__int64)v53,
-                  v53,
-                  v32,
-                  v35,
+                  (__int64)v54,
+                  v54,
+                  v33,
+                  v36,
                   *(_DWORD *)(v12 + 88),
                   0LL,
-                  &v241,
+                  &v198,
                   AbsoluteObjectName,
                   &ObjectTypeName,
                   (__int64)CurrentThread,
@@ -962,179 +918,179 @@ LABEL_140:
             goto LABEL_188;
           }
         }
-        IopIncrementVpbRefCount(v71, 1);
+        IopIncrementVpbRefCount(v72, 1);
       }
       if ( (*(_DWORD *)(v12 + 152) & 1) != 0 )
       {
-        if ( v71 )
+        if ( v72 )
         {
-          AttachedDevice = *(PDEVICE_OBJECT *)(v71 + 8);
+          AttachedDevice = *(PDEVICE_OBJECT *)(v72 + 8);
           *(_QWORD *)DesiredAccess = AttachedDevice;
         }
-        v74 = v232;
-        LOBYTE(v74) = v232 | 2;
-        v232 = v74;
+        v75 = v189;
+        LOBYTE(v75) = v189 | 2;
+        v189 = v75;
       }
     }
-    Characteristics = v53->Characteristics;
-    if ( (Characteristics & 0x40001) == 0 || (v53->Flags & 0x600100) != 0 )
+    Characteristics = v54->Characteristics;
+    if ( (Characteristics & 0x40001) == 0 || (v54->Flags & 0x600100) != 0 )
     {
-      v79 = AccessState;
+      v80 = AccessState;
     }
     else
     {
-      v79 = AccessState;
+      v80 = AccessState;
       if ( (Characteristics & 0x100) == 0 )
       {
-        v234 = 0;
-        SeIsAppContainerOrIdentifyLevelContext(&AccessState->SubjectSecurityContext, &v234);
-        if ( v234 )
+        v191 = 0;
+        SeIsAppContainerOrIdentifyLevelContext(&AccessState->SubjectSecurityContext, &v191);
+        if ( v191 )
         {
-          if ( !v71 )
+          if ( !v72 )
           {
             goto LABEL_188;
           }
-          if ( (*(_DWORD *)(*(_QWORD *)(v71 + 8) + 48LL) & 0x20000) == 0 )
+          if ( (*(_DWORD *)(*(_QWORD *)(v72 + 8) + 48LL) & 0x20000) == 0 )
           {
-            IopDereferenceVpbAndFree(v71, v80, v81, v51);
+            IopDereferenceVpbAndFree(v72);
 LABEL_188:
-            IopDecrementDeviceObjectRef((ULONG_PTR)v53, 0, 0, v51);
+            IopDecrementDeviceObjectRef((ULONG_PTR)v54, 0, 0);
             return -1073741790;
           }
         }
       }
     }
-    if ( (v232 & 2) != 0 )
+    if ( (v189 & 2) != 0 )
     {
       break;
     }
 LABEL_193:
-    v85 = *(_DWORD *)(v12 + 152);
-    if ( (v85 & 0x10) != 0 )
+    v81 = *(_DWORD *)(v12 + 152);
+    if ( (v81 & 0x10) != 0 )
     {
-      *(_DWORD *)(v12 + 152) = v85 & 0xFFFFFFEF;
+      *(_DWORD *)(v12 + 152) = v81 & 0xFFFFFFEF;
     }
     if ( ((AttachedDevice->Characteristics & 0x100) != 0
-       || IopRequireDeviceAccessCheck && (v53->Characteristics & 0x100000) != 0)
-      && (v231 || (*(_DWORD *)(v12 + 84) & 1) != 0)
+       || IopRequireDeviceAccessCheck && (v54->Characteristics & 0x100000) != 0)
+      && (v188 || (*(_DWORD *)(v12 + 84) & 1) != 0)
       && (*(_QWORD *)(v12 + 40) || SourceString->Length)
-      && !(_BYTE)v240 )
+      && !(_BYTE)v197 )
     {
-      v244 = 0LL;
+      v201 = 0LL;
       if ( !IopCreateSecurityCheck(
-              (__int64)v53,
+              (__int64)v54,
               AttachedDevice,
-              v79,
-              v35,
+              v80,
+              v36,
               *(_DWORD *)(v12 + 88),
               0LL,
-              &v241,
+              &v198,
               AbsoluteObjectName,
               &ObjectTypeName,
               (__int64)CurrentThread,
               1) )
       {
-        IopDecrementDeviceObjectRef((ULONG_PTR)v53, 0, 0, v86);
-        if ( v71 )
+        IopDecrementDeviceObjectRef((ULONG_PTR)v54, 0, 0);
+        if ( v72 )
         {
-          IopDereferenceVpbAndFree(v71, v172, v173, v174);
+          IopDereferenceVpbAndFree(v72);
         }
         return -1073741790;
       }
     }
     Irp = IopAllocateIrpExReturn((__int64)AttachedDevice, AttachedDevice->StackSize, 0);
-    v89 = (__int64)Irp;
+    v83 = (__int64)Irp;
     if ( !Irp )
     {
-      IopDecrementDeviceObjectRef((ULONG_PTR)v53, 0, 0, v88);
-      if ( v71 )
+      IopDecrementDeviceObjectRef((ULONG_PTR)v54, 0, 0);
+      if ( v72 )
       {
-        IopDereferenceVpbAndFree(v71, v226, v227, v228);
+        IopDereferenceVpbAndFree(v72);
       }
       return -1073741670;
     }
     Irp->Tail.Overlay.Thread = CurrentThread;
-    v90 = v231;
-    Irp->RequestorMode = v231;
+    v84 = v188;
+    Irp->RequestorMode = v188;
     Irp->Flags = 2180;
-    *(_QWORD *)&v262 = a9;
-    *((_QWORD *)&v262 + 1) = v79;
-    LODWORD(v263) = v35;
-    HIDWORD(v263) = *(_DWORD *)(v12 + 64);
-    v91 = (__int64)&Irp->Tail.Overlay.CurrentStackLocation[-1];
-    v264 = (_BYTE *)v91;
-    *(_BYTE *)(v91 + 3) = 0;
-    v92 = *(_DWORD *)(v12 + 120);
-    if ( v92 )
+    *(_QWORD *)&v219 = a9;
+    *((_QWORD *)&v219 + 1) = v80;
+    LODWORD(v220) = v36;
+    HIDWORD(v220) = *(_DWORD *)(v12 + 64);
+    v85 = (__int64)&Irp->Tail.Overlay.CurrentStackLocation[-1];
+    v221 = (_BYTE *)v85;
+    *(_BYTE *)(v85 + 3) = 0;
+    v86 = *(_DWORD *)(v12 + 120);
+    if ( v86 )
     {
-      if ( v92 == 1 )
+      if ( v86 == 1 )
       {
-        *(_BYTE *)v91 = 1;
+        *(_BYTE *)v85 = 1;
       }
       else
       {
-        *(_BYTE *)v91 = 19;
+        *(_BYTE *)v85 = 19;
       }
-      *(_QWORD *)(v91 + 32) = *(_QWORD *)(v12 + 128);
+      *(_QWORD *)(v85 + 32) = *(_QWORD *)(v12 + 128);
     }
     else
     {
-      *(_BYTE *)v91 = 0;
-      *(_DWORD *)(v91 + 32) = *(_DWORD *)(v12 + 80);
-      v93 = *(_BYTE *)(v12 + 84);
-      *(_BYTE *)(v91 + 2) = v93;
+      *(_BYTE *)v85 = 0;
+      *(_DWORD *)(v85 + 32) = *(_DWORD *)(v12 + 80);
+      v87 = *(_BYTE *)(v12 + 84);
+      *(_BYTE *)(v85 + 2) = v87;
       if ( (a5 & 0x40) == 0 )
       {
-        *(_BYTE *)(v91 + 2) = v93 | 0x80;
+        *(_BYTE *)(v85 + 2) = v87 | 0x80;
       }
     }
-    *(_QWORD *)(v89 + 88) = *(_QWORD *)(v12 + 56);
-    *(_QWORD *)(v89 + 24) = *(_QWORD *)(v12 + 72);
-    *(_DWORD *)(v91 + 16) = (*(_DWORD *)(v12 + 88) << 24) | *(_DWORD *)(v12 + 64) & 0xFFFFFF;
-    *(_WORD *)(v91 + 24) = *(_WORD *)(v12 + 68);
-    *(_WORD *)(v91 + 26) = *(_WORD *)(v12 + 70);
-    *(_QWORD *)(v91 + 8) = &v262;
-    *(_QWORD *)(v89 + 112) = *(_QWORD *)(v12 + 168);
-    *(_QWORD *)(v89 + 72) = BugCheckParameter4;
-    *(_QWORD *)(v89 + 8) = 0LL;
-    *(_BYTE *)(v89 + 65) = 0;
-    *(_BYTE *)(v89 + 68) = 0;
-    *(_QWORD *)(v89 + 80) = 0LL;
-    *(_QWORD *)(v89 + 104) = 0LL;
-    *(_QWORD *)(v89 + 160) = 0LL;
+    *(_QWORD *)(v83 + 88) = *(_QWORD *)(v12 + 56);
+    *(_QWORD *)(v83 + 24) = *(_QWORD *)(v12 + 72);
+    *(_DWORD *)(v85 + 16) = (*(_DWORD *)(v12 + 88) << 24) | *(_DWORD *)(v12 + 64) & 0xFFFFFF;
+    *(_WORD *)(v85 + 24) = *(_WORD *)(v12 + 68);
+    *(_WORD *)(v85 + 26) = *(_WORD *)(v12 + 70);
+    *(_QWORD *)(v85 + 8) = &v219;
+    *(_QWORD *)(v83 + 112) = *(_QWORD *)(v12 + 168);
+    *(_QWORD *)(v83 + 72) = BugCheckParameter4;
+    *(_QWORD *)(v83 + 8) = 0LL;
+    *(_BYTE *)(v83 + 65) = 0;
+    *(_BYTE *)(v83 + 68) = 0;
+    *(_QWORD *)(v83 + 80) = 0LL;
+    *(_QWORD *)(v83 + 104) = 0LL;
+    *(_QWORD *)(v83 + 160) = 0LL;
     if ( *(_BYTE *)(v12 + 137) )
     {
-      v95 = *(_QWORD **)(v12 + 144);
-      memset(v95, 0, 0x110uLL);
-      v94 = (PFILE_OBJECT)(v95 + 6);
-      FileObject = (PFILE_OBJECT)(v95 + 6);
-      *((_BYTE *)v95 + 24) = ObHeaderCookie ^ *((_BYTE *)IoFileObjectType + 40) ^ BYTE1(v95);
-      *v95 = 1LL;
+      v89 = *(_QWORD **)(v12 + 144);
+      memset(v89, 0, 0x110uLL);
+      v88 = (PFILE_OBJECT)(v89 + 6);
+      FileObject = (PFILE_OBJECT)(v89 + 6);
+      *((_BYTE *)v89 + 24) = ObHeaderCookie ^ *((_BYTE *)IoFileObjectType + 40) ^ BYTE1(v89);
+      *v89 = 1LL;
       if ( (a5 & 0x40) == 0 )
       {
-        *((_DWORD *)v95 + 32) |= 0x20000u;
+        *((_DWORD *)v89 + 32) |= 0x20000u;
       }
-      v94->Type = 5;
-      *((_WORD *)v95 + 25) = 216;
-      v95[14] = *(_QWORD *)(v12 + 40);
-      v95[7] = Object;
+      v88->Type = 5;
+      *((_WORD *)v89 + 25) = 216;
+      v89[14] = *(_QWORD *)(v12 + 40);
+      v89[7] = Object;
       if ( (*(_DWORD *)(v12 + 152) & 0x20) != 0 )
       {
-        if ( v231 )
+        if ( v188 )
         {
           if ( (AttachedDevice->Flags & 0x40000) != 0
-            || (v96 = AttachedDevice->DeviceType, (_DWORD)v96 == 8)
-            || (unsigned int)v96 <= 0x35 && (v97 = 0x20000100100008LL, _bittest64(&v97, v96)) )
+            || (v90 = AttachedDevice->DeviceType, (_DWORD)v90 == 8)
+            || (unsigned int)v90 <= 0x35 && (v91 = 0x20000100100008LL, _bittest64(&v91, v90)) )
           {
-            AccessStatus = IopRetrieveTransactionParameters((__int64)AttachedDevice, v12, v35, (__int64)(v95 + 6));
+            AccessStatus = IopRetrieveTransactionParameters((__int64)AttachedDevice, v12, v36, (__int64)(v89 + 6));
             if ( AccessStatus < 0 )
             {
 LABEL_420:
-              IoFreeIrp((PIRP)v89);
-              IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0, v180);
-              if ( v246 )
+              IoFreeIrp((PIRP)v83);
+              IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0);
+              if ( v203 )
               {
-                IopDereferenceVpbAndFree(v246, v181, v182, v183);
+                IopDereferenceVpbAndFree(v203);
                 result = AccessStatus;
                 *(_DWORD *)(v12 + 16) = AccessStatus;
                 return result;
@@ -1148,17 +1104,17 @@ LABEL_419:
           }
         }
       }
-      if ( !PsIsHostSilo(*(PESILO *)(v253 + 8))
-        || v95[14] && (v98 = IoGetSilo((PFILE_OBJECT)v95[14]), !PsIsHostSilo(v98)) )
+      if ( !PsIsHostSilo(*(PESILO *)(v210 + 8))
+        || v89[14] && (v92 = IoGetSilo((PFILE_OBJECT)v89[14]), !PsIsHostSilo(v92)) )
       {
-        v257 = 0LL;
-        if ( v95[14] && PsIsServerSilo(*(_QWORD *)(v253 + 8)) )
+        v214 = 0LL;
+        if ( v89[14] && PsIsServerSilo(*(_QWORD *)(v210 + 8)) )
         {
-          Silo = IoGetSilo((PFILE_OBJECT)v95[14]);
+          Silo = IoGetSilo((PFILE_OBJECT)v89[14]);
         }
         else
         {
-          Silo = *(_EJOB **)(v253 + 8);
+          Silo = *(_EJOB **)(v210 + 8);
         }
         if ( !PsIsHostSilo(Silo) )
         {
@@ -1167,21 +1123,21 @@ LABEL_419:
           {
             goto LABEL_420;
           }
-          SetSpecificExtension = IopGetSetSpecificExtension((__int64)v94, 7u, 0x10u, 1, &v257, 0LL);
+          SetSpecificExtension = IopGetSetSpecificExtension((__int64)v88, 7u, 0x10u, 1, &v214, 0LL);
           AccessStatus = SetSpecificExtension;
           if ( SetSpecificExtension < 0 )
           {
             PsReleaseSiloHardReference(Silo);
             SetSpecificExtension = AccessStatus;
           }
-          v101 = v257;
+          v95 = v214;
           if ( SetSpecificExtension < 0 )
           {
             goto LABEL_420;
           }
-          *v257 = 16;
-          *((_QWORD *)v101 + 1) = Silo;
-          v101[1] |= 1u;
+          *v214 = 16;
+          *((_QWORD *)v95 + 1) = Silo;
+          v95[1] |= 1u;
           ObfReferenceObjectWithTag(Silo, 'pSoI');
         }
         AttachedDevice = *(PDEVICE_OBJECT *)DesiredAccess;
@@ -1194,327 +1150,327 @@ LABEL_419:
                        (__int64)AttachedDevice,
                        (__int64)Object,
                        a5,
-                       v90,
+                       v84,
                        v12,
-                       v253,
+                       v210,
                        0,
-                       v35);
+                       v36);
       if ( AccessStatus < 0 )
       {
-        IoFreeIrp((PIRP)v89);
-        IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0, v175);
-        if ( v71 )
+        IoFreeIrp((PIRP)v83);
+        IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0);
+        if ( v72 )
         {
-          IopDereferenceVpbAndFree(v71, v176, v177, v178);
+          IopDereferenceVpbAndFree(v72);
         }
-        v179 = FileObject;
+        v159 = FileObject;
         if ( FileObject )
         {
           FileObject->DeviceObject = 0LL;
-          ObfDereferenceObject(v179);
+          ObfDereferenceObject(v159);
         }
         goto LABEL_418;
       }
-      v94 = FileObject;
+      v88 = FileObject;
     }
-    if ( (v232 & 8) != 0 )
+    if ( (v189 & 8) != 0 )
     {
-      v94->Flags |= 0x800u;
+      v88->Flags |= 0x800u;
     }
-    v102 = *(_QWORD *)(v12 + 216);
-    if ( (v102 & 1) != 0 )
+    v96 = *(_QWORD *)(v12 + 216);
+    if ( (v96 & 1) != 0 )
     {
-      v103 = 32;
+      v97 = 32;
 LABEL_244:
-      IopSetFileObjectExtensionFlag((__int64)v94, v103, 1);
+      IopSetFileObjectExtensionFlag((__int64)v88, v97, 1);
       goto LABEL_245;
     }
-    if ( (v102 & 2) != 0 )
+    if ( (v96 & 2) != 0 )
     {
-      v103 = 64;
+      v97 = 64;
       goto LABEL_244;
     }
 LABEL_245:
-    *(_QWORD *)(v89 + 192) = v94;
-    *(_QWORD *)(v91 + 48) = v94;
-    v104 = SourceString->Length;
+    *(_QWORD *)(v83 + 192) = v88;
+    *(_QWORD *)(v85 + 48) = v88;
+    v98 = SourceString->Length;
     if ( SourceString->Length )
     {
-      if ( v104 >= 0x38u )
+      if ( v98 >= 0x38u )
       {
-        if ( v104 >= 0x78u )
+        if ( v98 >= 0x78u )
         {
-          if ( v104 < 0xF8u )
+          if ( v98 < 0xF8u )
           {
-            v104 = 248;
+            v98 = 248;
           }
         }
         else
         {
-          v104 = 120;
+          v98 = 120;
         }
       }
       else
       {
-        v104 = 56;
+        v98 = 56;
       }
-      v94->FileName.MaximumLength = v104;
-      Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v104, 'mNoI');
-      v94->FileName.Buffer = Pool2;
+      v88->FileName.MaximumLength = v98;
+      Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v98, 'mNoI');
+      v88->FileName.Buffer = Pool2;
       if ( !Pool2 )
       {
-        IoFreeIrp((PIRP)v89);
-        IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0, v184);
-        if ( v246 )
+        IoFreeIrp((PIRP)v83);
+        IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0);
+        if ( v203 )
         {
-          IopDereferenceVpbAndFree(v246, v185, v186, v187);
+          IopDereferenceVpbAndFree(v203);
         }
-        v94->DeviceObject = 0LL;
+        v88->DeviceObject = 0LL;
         if ( !*(_BYTE *)(v12 + 137) )
         {
-          ObfDereferenceObject(v94);
+          ObfDereferenceObject(v88);
           return -1073741670;
         }
-        if ( v94->FileObjectExtension )
+        if ( v88->FileObjectExtension )
         {
-          IopDeleteFileObjectExtension(v94);
+          IopDeleteFileObjectExtension(v88);
           return -1073741670;
         }
         return -1073741670;
       }
     }
-    RtlCopyUnicodeString(&v94->FileName, SourceString);
+    RtlCopyUnicodeString(&v88->FileName, SourceString);
     if ( *(_BYTE *)(v12 + 137) )
     {
-      v235[0] = 0;
-      AccessStatus = IopQueryInformation(v12, AttachedDevice, v89, v91, v235);
-      if ( AccessStatus < 0 || v235[0] )
+      v192[0] = 0;
+      AccessStatus = IopQueryInformation(v12, AttachedDevice, v83, v85, v192);
+      if ( AccessStatus < 0 || v192[0] )
       {
-        v193 = *(_DWORD *)(v89 + 48);
-        *(_DWORD *)(v12 + 16) = v193;
-        *(_QWORD *)(v12 + 24) = *(_QWORD *)(v89 + 56);
-        if ( v193 == 260 )
+        v162 = *(_DWORD *)(v83 + 48);
+        *(_DWORD *)(v12 + 16) = v162;
+        *(_QWORD *)(v12 + 24) = *(_QWORD *)(v83 + 56);
+        if ( v162 == 260 )
         {
-          v194 = *(void **)(v89 + 160);
-          if ( v194 )
+          v163 = *(void **)(v83 + 160);
+          if ( v163 )
           {
-            ExFreePoolWithTag(v194, 0);
-            *(_QWORD *)(v89 + 160) = 0LL;
+            ExFreePoolWithTag(v163, 0);
+            *(_QWORD *)(v83 + 160) = 0LL;
             *(_QWORD *)(v12 + 40) = 0LL;
           }
         }
-        if ( v94->FileName.Length )
+        if ( v88->FileName.Length )
         {
-          ExFreePoolWithTag(v94->FileName.Buffer, 0);
+          ExFreePoolWithTag(v88->FileName.Buffer, 0);
         }
-        if ( v94->FileObjectExtension )
+        if ( v88->FileObjectExtension )
         {
-          IopDeleteFileObjectExtension(v94);
+          IopDeleteFileObjectExtension(v88);
         }
-        v192 = Object;
+        v161 = Object;
         goto LABEL_446;
       }
-      if ( !RtlEqualUnicodeString(&v94->FileName, SourceString, 0) )
+      if ( !RtlEqualUnicodeString(&v88->FileName, SourceString, 0) )
       {
-        Buffer = v94->FileName.Buffer;
+        Buffer = v88->FileName.Buffer;
         if ( Buffer )
         {
           ExFreePoolWithTag(Buffer, 0);
-          RtlInitUnicodeString(&v94->FileName, 0LL);
+          RtlInitUnicodeString(&v88->FileName, 0LL);
         }
-        v108 = SourceString->Length;
+        v101 = SourceString->Length;
         if ( SourceString->Length )
         {
-          if ( v108 >= 0x38u )
+          if ( v101 >= 0x38u )
           {
-            if ( v108 >= 0x78u )
+            if ( v101 >= 0x78u )
             {
-              if ( v108 < 0xF8u )
+              if ( v101 < 0xF8u )
               {
-                v108 = 248;
+                v101 = 248;
               }
             }
             else
             {
-              v108 = 120;
+              v101 = 120;
             }
           }
           else
           {
-            v108 = 56;
+            v101 = 56;
           }
-          v94->FileName.MaximumLength = v108;
-          v109 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v108, 'mNoI');
-          v94->FileName.Buffer = v109;
-          if ( !v109 )
+          v88->FileName.MaximumLength = v101;
+          v102 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v101, 'mNoI');
+          v88->FileName.Buffer = v102;
+          if ( !v102 )
           {
-            if ( v94->FileObjectExtension )
+            if ( v88->FileObjectExtension )
             {
-              IopDeleteFileObjectExtension(v94);
+              IopDeleteFileObjectExtension(v88);
             }
-            IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0, v110);
-            if ( v246 )
+            IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0);
+            if ( v203 )
             {
-              IopDereferenceVpbAndFree(v246, v188, v189, v190);
+              IopDereferenceVpbAndFree(v203);
             }
-            IoFreeIrp((PIRP)v89);
+            IoFreeIrp((PIRP)v83);
             return -1073741670;
           }
-          RtlCopyUnicodeString(&v94->FileName, SourceString);
+          RtlCopyUnicodeString(&v88->FileName, SourceString);
         }
       }
-      GrantedAccess = v35;
-      v111 = Object;
+      GrantedAccess = v36;
+      v103 = Object;
       AccessStatus = IopAllocRealFileObject(
                        (__int64)&FileObject,
                        (__int64)AttachedDevice,
                        (__int64)Object,
                        a5,
-                       v231,
+                       v188,
                        v12,
-                       v253,
+                       v210,
                        1,
                        GrantedAccess);
       if ( AccessStatus < 0 )
       {
-        v191 = FileObject;
+        v160 = FileObject;
         if ( FileObject->FileName.Length )
         {
           ExFreePoolWithTag(FileObject->FileName.Buffer, 0);
         }
-        if ( v191->FileObjectExtension )
+        if ( v160->FileObjectExtension )
         {
-          IopDeleteFileObjectExtension(v191);
+          IopDeleteFileObjectExtension(v160);
         }
-        v192 = v111;
+        v161 = v103;
 LABEL_446:
-        IopDecrementDeviceObjectRef((ULONG_PTR)v192, 0, 0, v106);
-        if ( v246 )
+        IopDecrementDeviceObjectRef((ULONG_PTR)v161, 0, 0);
+        if ( v203 )
         {
-          IopDereferenceVpbAndFree(v246, v195, v196, v197);
+          IopDereferenceVpbAndFree(v203);
         }
-        IoFreeIrp((PIRP)v89);
+        IoFreeIrp((PIRP)v83);
         return AccessStatus;
       }
-      v94 = FileObject;
-      *(_QWORD *)(v91 + 48) = FileObject;
-      *(_QWORD *)(v89 + 192) = v94;
+      v88 = FileObject;
+      *(_QWORD *)(v85 + 48) = FileObject;
+      *(_QWORD *)(v83 + 192) = v88;
     }
     if ( !*(_DWORD *)(v12 + 120) )
     {
-      v112 = 0LL;
-      if ( (*(_DWORD *)(v89 + 16) & 0x80) != 0 )
+      v104 = 0LL;
+      if ( (*(_DWORD *)(v83 + 16) & 0x80) != 0 )
       {
-        v112 = *(_ECP_LIST **)(v89 + 112);
+        v104 = *(_ECP_LIST **)(v83 + 112);
       }
-      v113 = STATUS_INVALID_PARAMETER;
-      if ( (*(_DWORD *)(v89 + 16) & 0x80) != 0 )
+      v105 = STATUS_INVALID_PARAMETER;
+      if ( (*(_DWORD *)(v83 + 16) & 0x80) != 0 )
       {
-        v113 = 0;
+        v105 = 0;
       }
-      AccessStatus = v113;
-      if ( v112 && IopSymlinkGetECP(v112, (PVOID *)&Size[1]) != STATUS_NOT_FOUND )
+      AccessStatus = v105;
+      if ( v104 && IopSymlinkGetECP(v104, (PVOID *)&Size[1]) != STATUS_NOT_FOUND )
       {
-        v114 = *(__int16 **)&Size[1];
+        v106 = *(__int16 **)&Size[1];
         if ( *(_QWORD *)(*(_QWORD *)&Size[1] + 8LL) )
         {
-          v115 = *(_QWORD *)(*(_QWORD *)&Size[1] + 8LL);
+          v107 = *(_QWORD *)(*(_QWORD *)&Size[1] + 8LL);
           do
           {
-            v114 = (__int16 *)v115;
-            v115 = *(_QWORD *)(v115 + 8);
+            v106 = (__int16 *)v107;
+            v107 = *(_QWORD *)(v107 + 8);
           }
-          while ( v115 );
+          while ( v107 );
         }
-        if ( !v114[2] )
+        if ( !v106[2] )
         {
           updated = IopSymlinkUpdateECP(
-                      (PIRP)v89,
-                      v114,
-                      *v114,
+                      (PIRP)v83,
+                      v106,
+                      *v106,
                       AbsoluteObjectName,
                       AbsoluteObjectName->Length - SourceString->Length,
-                      v114[1]);
+                      v106[1]);
           AccessStatus = updated;
           if ( updated < 0 )
           {
-            *(_DWORD *)(v89 + 48) = updated;
-            *(_QWORD *)(v89 + 56) = 0LL;
-            LOBYTE(v232) = v232 & 0xFB;
+            *(_DWORD *)(v83 + 48) = updated;
+            *(_QWORD *)(v83 + 56) = 0LL;
+            LOBYTE(v189) = v189 & 0xFB;
           }
         }
       }
     }
-    p_Event = &v94->Event;
-    KeInitializeEvent(&v94->Event, NotificationEvent, 0);
-    v118 = (_QWORD *)(v12 + 8);
-    v258 = (_QWORD *)(v12 + 8);
-    *(_QWORD *)(v12 + 8) = v94;
-    v119 = v232;
-    if ( (v232 & 4) != 0 )
+    p_Event = &v88->Event;
+    KeInitializeEvent(&v88->Event, NotificationEvent, 0);
+    v110 = (_QWORD *)(v12 + 8);
+    v215 = (_QWORD *)(v12 + 8);
+    *(_QWORD *)(v12 + 8) = v88;
+    v111 = v189;
+    if ( (v189 & 4) != 0 )
     {
-      IopQueueThreadIrp(v89);
-      if ( *(char *)(v89 + 71) >= 0 && (v120 = *(_BYTE **)(v89 + 200)) != 0LL && (*v120 & 2) != 0 )
+      IopQueueThreadIrp(v83);
+      if ( *(char *)(v83 + 71) >= 0 && (v112 = *(_BYTE **)(v83 + 200)) != 0LL && (*v112 & 2) != 0 )
       {
         ActivityId = 0LL;
-        ActivityId = *(GUID *)(*(_QWORD *)(v89 + 200) + 24LL);
-        v122 = IoSetActivityIdThread(&ActivityId);
-        v123 = IofCallDriver(AttachedDevice, (PIRP)v89);
-        IoSetActivityIdThread(v122);
+        ActivityId = *(GUID *)(*(_QWORD *)(v83 + 200) + 24LL);
+        v114 = IoSetActivityIdThread(&ActivityId);
+        v115 = IofCallDriver(AttachedDevice, (PIRP)v83);
+        IoSetActivityIdThread(v114);
       }
       else
       {
-        v123 = IofCallDriver(AttachedDevice, (PIRP)v89);
+        v115 = IofCallDriver(AttachedDevice, (PIRP)v83);
       }
-      AccessStatus = v123;
-      v119 = v232;
+      AccessStatus = v115;
+      v111 = v189;
     }
     else
     {
-      v123 = AccessStatus;
+      v115 = AccessStatus;
     }
-    if ( v123 == STATUS_PENDING )
+    if ( v115 == STATUS_PENDING )
     {
-      v124 = v119 | 0x80;
-      v125 = v119 & 0x7F;
+      v116 = v111 | 0x80;
+      v117 = v111 & 0x7F;
       if ( (KeGetCurrentThread()->MiscFlags & 0x400) == 0 )
       {
-        v125 = v124;
+        v117 = v116;
       }
-      v232 = v125;
-      v126 = (unsigned __int8)v125 >> 7;
-      AccessStatus = KeWaitForSingleObject(&v94->Event, Executive, 0, (unsigned __int8)v125 >> 7, 0LL);
+      v189 = v117;
+      v118 = (unsigned __int8)v117 >> 7;
+      AccessStatus = KeWaitForSingleObject(&v88->Event, Executive, 0, (unsigned __int8)v117 >> 7, 0LL);
       if ( AccessStatus == STATUS_ALERTED )
       {
         while ( 1 )
         {
           CurrentIrql = KeGetCurrentIrql();
           __writecr8(1uLL);
-          v94 = FileObject;
+          v88 = FileObject;
           if ( (*(_DWORD *)(&KeGetCurrentThread()[1].SwapListEntry + 1) & 1) != 0
-            || !FileObject->Event.Header.SignalState && *(_BYTE *)(v89 + 68) )
+            || !FileObject->Event.Header.SignalState && *(_BYTE *)(v83 + 68) )
           {
             break;
           }
           if ( (_DWORD)KiIrqlFlags )
           {
-            v128 = KeGetCurrentIrql();
-            if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v128 <= 0xFu && CurrentIrql <= 0xFu && v128 >= 2u )
+            v120 = KeGetCurrentIrql();
+            if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v120 <= 0xFu && CurrentIrql <= 0xFu && v120 >= 2u )
             {
               CurrentPrcb = KeGetCurrentPrcb();
               SchedulerAssist = CurrentPrcb->SchedulerAssist;
-              v131 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-              v48 = (v131 & SchedulerAssist[5]) == 0;
-              SchedulerAssist[5] &= v131;
-              if ( v48 )
+              v123 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+              v49 = (v123 & SchedulerAssist[5]) == 0;
+              SchedulerAssist[5] &= v123;
+              if ( v49 )
               {
                 KiRemoveSystemWorkPriorityKick(CurrentPrcb);
               }
-              v94 = FileObject;
+              v88 = FileObject;
             }
           }
           __writecr8(CurrentIrql);
-          AccessStatus = KeWaitForSingleObject(p_Event, Executive, 0, v126, 0LL);
+          AccessStatus = KeWaitForSingleObject(p_Event, Executive, 0, v118, 0LL);
           if ( AccessStatus != STATUS_ALERTED )
           {
             goto LABEL_321;
@@ -1522,151 +1478,151 @@ LABEL_446:
         }
         if ( (_DWORD)KiIrqlFlags )
         {
-          v132 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v132 <= 0xFu && CurrentIrql <= 0xFu && v132 >= 2u )
+          v124 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v124 <= 0xFu && CurrentIrql <= 0xFu && v124 >= 2u )
           {
-            v133 = KeGetCurrentPrcb();
-            v134 = v133->SchedulerAssist;
-            v135 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-            v48 = (v135 & v134[5]) == 0;
-            v134[5] &= v135;
-            if ( v48 )
+            v125 = KeGetCurrentPrcb();
+            v126 = v125->SchedulerAssist;
+            v127 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+            v49 = (v127 & v126[5]) == 0;
+            v126[5] &= v127;
+            if ( v49 )
             {
-              KiRemoveSystemWorkPriorityKick(v133);
+              KiRemoveSystemWorkPriorityKick(v125);
             }
-            v94 = FileObject;
+            v88 = FileObject;
           }
         }
         __writecr8(CurrentIrql);
-        IopCancelAlertedRequest(&v94->Event.Header.LockNV, (PIRP)v89);
+        IopCancelAlertedRequest(&v88->Event.Header.LockNV, (PIRP)v83);
       }
       else
       {
-        v94 = FileObject;
+        v88 = FileObject;
       }
 LABEL_321:
       AccessStatus = BugCheckParameter4[0];
     }
-    if ( (*(_DWORD *)(v89 + 16) & 0x80u) != 0 )
+    if ( (*(_DWORD *)(v83 + 16) & 0x80u) != 0 )
     {
-      v137 = *(struct _ECP_LIST **)(v89 + 112);
-      ExtraCreateParameter = v137;
-      v136 = 0;
+      v129 = *(struct _ECP_LIST **)(v83 + 112);
+      ExtraCreateParameter = v129;
+      v128 = 0;
     }
     else
     {
-      v136 = STATUS_INVALID_PARAMETER;
-      v137 = ExtraCreateParameter;
+      v128 = STATUS_INVALID_PARAMETER;
+      v129 = ExtraCreateParameter;
     }
-    AccessStatus = v136;
-    v138 = *(_DWORD *)(v12 + 84) & 8;
-    v139 = v138 != 0;
-    if ( *(_DWORD *)(v89 + 48) != 260 )
+    AccessStatus = v128;
+    v130 = *(_DWORD *)(v12 + 84) & 8;
+    v131 = v130 != 0;
+    if ( *(_DWORD *)(v83 + 48) != 260 )
     {
       goto LABEL_356;
     }
-    P = *(PVOID *)(v89 + 160);
-    if ( v137 && IopSymlinkGetECP(v137, (PVOID *)&Size[1]) != STATUS_NOT_FOUND )
+    P = *(PVOID *)(v83 + 160);
+    if ( v129 && IopSymlinkGetECP(v129, (PVOID *)&Size[1]) != STATUS_NOT_FOUND )
     {
       goto LABEL_332;
     }
     AccessStatus = IopSymlinkCreateECP(
-                     (PIRP)v89,
-                     (__int64)v94,
+                     (PIRP)v83,
+                     (__int64)v88,
                      &AbsoluteObjectName->Length,
                      AbsoluteObjectName->Length - SourceString->Length,
                      &Size[1]);
     if ( AccessStatus < 0 )
     {
-      *(_QWORD *)(v89 + 56) = 0LL;
-      *(_DWORD *)(v89 + 48) = AccessStatus;
+      *(_QWORD *)(v83 + 56) = 0LL;
+      *(_DWORD *)(v83 + 48) = AccessStatus;
 LABEL_332:
-      v140 = ExtraCreateParameter;
+      v132 = ExtraCreateParameter;
       goto LABEL_333;
     }
-    v140 = ExtraCreateParameter;
+    v132 = ExtraCreateParameter;
     if ( !ExtraCreateParameter )
     {
-      AccessStatus = IoGetIrpExtraCreateParameter((PIRP)v89, &ExtraCreateParameter);
+      AccessStatus = IoGetIrpExtraCreateParameter((PIRP)v83, &ExtraCreateParameter);
       goto LABEL_332;
     }
 LABEL_333:
-    if ( *(_DWORD *)(v89 + 48) == 260 )
+    if ( *(_DWORD *)(v83 + 48) == 260 )
     {
-      v141 = (int *)P;
-      if ( v138 && v140 )
+      v133 = (int *)P;
+      if ( v130 && v132 )
       {
-        v139 = IopCheckAndUpdateStopOnSymlinkEcp(v140, *(_DWORD *)(v89 + 56), (__int64)P);
+        v131 = IopCheckAndUpdateStopOnSymlinkEcp(v132, *(_DWORD *)(v83 + 56), (__int64)P);
       }
-      IopSymlinkProcessReparse((IRP *)v89, (__int64)v94, v141, v139);
-      v142 = *(_QWORD *)(v89 + 56);
-      if ( v142 == 2684354563LL || v142 == 2684354572LL || v142 == 2684354585LL )
+      IopSymlinkProcessReparse((IRP *)v83, (__int64)v88, v133, v131);
+      v134 = *(_QWORD *)(v83 + 56);
+      if ( v134 == 2684354563LL || v134 == 2684354572LL || v134 == 2684354585LL )
       {
-        if ( *(int *)(v89 + 48) < 0 )
+        if ( *(int *)(v83 + 48) < 0 )
         {
           goto LABEL_354;
         }
-        v143 = *((unsigned __int16 *)v141 + 3);
-        v144 = 0;
-        if ( !(_WORD)v143 )
+        v135 = *((unsigned __int16 *)v133 + 3);
+        v136 = 0;
+        if ( !(_WORD)v135 )
         {
-          v144 = 16;
+          v136 = 16;
         }
-        v145 = v232;
-        LOBYTE(v145) = v144 | v232 & 0xEF;
-        v232 = v145;
-        if ( (v145 & 0x10) == 0 && *(wchar_t *)((char *)SourceString->Buffer + SourceString->Length - v143) != 58 )
-        {
-          goto LABEL_354;
-        }
-        v146 = *(_DWORD *)(v245 + 64);
-        if ( (v146 & 0x41) != 0 || *v264 )
+        v137 = v189;
+        LOBYTE(v137) = v136 | v189 & 0xEF;
+        v189 = v137;
+        if ( (v137 & 0x10) == 0 && *(wchar_t *)((char *)SourceString->Buffer + SourceString->Length - v135) != 58 )
         {
           goto LABEL_354;
         }
-        if ( *v141 == -1610612733 )
+        v138 = *(_DWORD *)(v202 + 64);
+        if ( (v138 & 0x41) != 0 || *v221 )
+        {
+          goto LABEL_354;
+        }
+        if ( *v133 == -1610612733 )
         {
           goto LABEL_352;
         }
-        if ( *v141 != -1610612724 )
+        if ( *v133 != -1610612724 )
         {
           goto LABEL_354;
         }
-        if ( v141[4] < 0 )
+        if ( v133[4] < 0 )
         {
 LABEL_352:
-          v147 = v146 | 1;
+          v139 = v138 | 1;
 LABEL_353:
-          *(_DWORD *)(v245 + 64) = v147;
+          *(_DWORD *)(v202 + 64) = v139;
         }
-        else if ( (v141[4] & 0x40000000) != 0 )
+        else if ( (v133[4] & 0x40000000) != 0 )
         {
-          v147 = v146 | 0x40;
+          v139 = v138 | 0x40;
           goto LABEL_353;
         }
 LABEL_354:
-        if ( !v139 )
+        if ( !v131 )
         {
-          ExFreePoolWithTag(v141, 0);
+          ExFreePoolWithTag(v133, 0);
           P = 0LL;
         }
       }
     }
 LABEL_356:
-    v148 = v245;
-    if ( *(_DWORD *)(v89 + 48) || *(_DWORD *)(v245 + 120) )
+    v140 = v202;
+    if ( *(_DWORD *)(v83 + 48) || *(_DWORD *)(v202 + 120) )
     {
-      v151 = *(_QWORD *)DesiredAccess;
+      v143 = *(_QWORD *)DesiredAccess;
       goto LABEL_379;
     }
-    v149 = 0LL;
+    v141 = 0LL;
     EcpContext = 0LL;
     if ( !ExtraCreateParameter )
     {
       goto LABEL_367;
     }
     IopSymlinkRemoveECP(ExtraCreateParameter, &EcpContext);
-    v149 = EcpContext;
+    v141 = EcpContext;
     if ( EcpContext )
     {
       if ( (*((_BYTE *)EcpContext + 2) & 1) == 0 )
@@ -1674,52 +1630,52 @@ LABEL_356:
         goto LABEL_361;
       }
 LABEL_367:
-      if ( v149 )
+      if ( v141 )
       {
         goto LABEL_375;
       }
     }
-    RelatedFileObject = (__int64)v94->RelatedFileObject;
+    RelatedFileObject = (__int64)v88->RelatedFileObject;
     if ( !RelatedFileObject )
     {
 LABEL_361:
-      v150 = 0;
+      v142 = 0;
       goto LABEL_362;
     }
     FileObjectExtension = IopGetFileObjectExtension(RelatedFileObject, 5, 0LL);
     if ( !FileObjectExtension )
     {
-      v150 = 0;
+      v142 = 0;
       goto LABEL_362;
     }
-    v155 = AbsoluteObjectName->Length + 2;
-    v156 = v155 + *(unsigned __int16 *)(FileObjectExtension + 16);
-    if ( v156 >= 0xFFFF )
+    v147 = AbsoluteObjectName->Length + 2;
+    v148 = v147 + *(unsigned __int16 *)(FileObjectExtension + 16);
+    if ( v148 >= 0xFFFF )
     {
-      v150 = STATUS_NAME_TOO_LONG;
+      v142 = STATUS_NAME_TOO_LONG;
 LABEL_362:
-      if ( v149 )
+      if ( v141 )
       {
-        IopSymlinkFreeRelatedMountPointChain((__int64)v149);
-        FsRtlFreeExtraCreateParameter(v149);
+        IopSymlinkFreeRelatedMountPointChain((__int64)v141);
+        FsRtlFreeExtraCreateParameter(v141);
       }
       goto LABEL_364;
     }
-    v150 = FsRtlAllocateExtraCreateParameterFromLookasideList(
+    v142 = FsRtlAllocateExtraCreateParameterFromLookasideList(
              &IopSymlinkECPGuid,
-             (unsigned __int16)(v155 + *(_WORD *)(FileObjectExtension + 16)) + 32,
-             v154,
+             (unsigned __int16)(v147 + *(_WORD *)(FileObjectExtension + 16)) + 32,
+             v146,
              IopSymlinkCleanupECP,
              &IopSymlinkInfoLookasideList,
              &EcpContext);
-    v149 = EcpContext;
-    if ( v150 < 0 )
+    v141 = EcpContext;
+    if ( v142 < 0 )
     {
       goto LABEL_362;
     }
     IopSymlinkInitializeSymlinkInfo(
       (__int64)EcpContext,
-      v156 + 32,
+      v148 + 32,
       AbsoluteObjectName->Buffer,
       AbsoluteObjectName->Length,
       0,
@@ -1728,132 +1684,132 @@ LABEL_362:
       *(_WORD *)(FileObjectExtension + 4),
       *(_WORD *)(FileObjectExtension + 2),
       0LL);
-    *v149 = *(_WORD *)FileObjectExtension + v149[8] - *(_WORD *)(FileObjectExtension + 16);
+    *v141 = *(_WORD *)FileObjectExtension + v141[8] - *(_WORD *)(FileObjectExtension + 16);
 LABEL_375:
-    v150 = IopSymlinkSetFoExtension((__int64)v94, (signed __int64)v149);
-    if ( v150 < 0 )
+    v142 = IopSymlinkSetFoExtension((__int64)v88, (signed __int64)v141);
+    if ( v142 < 0 )
     {
       goto LABEL_362;
     }
-    IopSymlinkFreeRelatedMountPointChain((__int64)v149);
+    IopSymlinkFreeRelatedMountPointChain((__int64)v141);
     EcpContext = 0LL;
 LABEL_364:
-    AccessStatus = v150;
-    v151 = *(_QWORD *)DesiredAccess;
-    if ( v150 < 0 )
+    AccessStatus = v142;
+    v143 = *(_QWORD *)DesiredAccess;
+    if ( v142 < 0 )
     {
-      IoCancelFileOpen(*(PDEVICE_OBJECT *)DesiredAccess, v94);
-      *(_QWORD *)(v89 + 56) = 0LL;
-      *(_DWORD *)(v89 + 48) = AccessStatus;
+      IoCancelFileOpen(*(PDEVICE_OBJECT *)DesiredAccess, v88);
+      *(_QWORD *)(v83 + 56) = 0LL;
+      *(_DWORD *)(v83 + 48) = AccessStatus;
     }
-    v118 = v258;
-    v148 = v245;
+    v110 = v215;
+    v140 = v202;
 LABEL_379:
     if ( ExtraCreateParameter )
     {
-      *(_QWORD *)(v148 + 168) = ExtraCreateParameter;
+      *(_QWORD *)(v140 + 168) = ExtraCreateParameter;
     }
-    *(_OWORD *)BugCheckParameter4 = *(_OWORD *)(v89 + 48);
+    *(_OWORD *)BugCheckParameter4 = *(_OWORD *)(v83 + 48);
     AccessStatus = _mm_cvtsi128_si32(*(__m128i *)BugCheckParameter4);
-    v94->Event.Header.SignalState = 1;
-    if ( (v232 & 4) != 0 )
+    v88->Event.Header.SignalState = 1;
+    if ( (v189 & 4) != 0 )
     {
-      *(_QWORD *)(v89 + 152) = CurrentThread;
-      IopDequeueIrpFromThread((_QWORD *)v89);
+      *(_QWORD *)(v83 + 152) = CurrentThread;
+      IopDequeueIrpFromThread((_QWORD *)v83);
     }
-    if ( (*(_BYTE *)(v89 + 16) & 0x30) == 0x30 )
+    if ( (*(_BYTE *)(v83 + 16) & 0x30) == 0x30 )
     {
-      ExFreePoolWithTag(*(PVOID *)(v89 + 24), 0);
+      ExFreePoolWithTag(*(PVOID *)(v83 + 24), 0);
     }
-    IoFreeIrp((PIRP)v89);
-    v157 = BugCheckParameter4[1];
-    v158 = v245;
-    *(_QWORD *)(v245 + 24) = BugCheckParameter4[1];
+    IoFreeIrp((PIRP)v83);
+    v149 = BugCheckParameter4[1];
+    v150 = v202;
+    *(_QWORD *)(v202 + 24) = BugCheckParameter4[1];
     if ( AccessStatus < 0 )
     {
-      if ( (v94->Flags & 0x200000) != 0 )
+      if ( (v88->Flags & 0x200000) != 0 )
       {
-        ObfDereferenceObject(v94);
-        *v118 = 0LL;
+        ObfDereferenceObject(v88);
+        *v110 = 0LL;
         result = AccessStatus;
-        *(_DWORD *)(v158 + 16) = AccessStatus;
+        *(_DWORD *)(v150 + 16) = AccessStatus;
       }
       else
       {
-        if ( v94->FileName.Length )
+        if ( v88->FileName.Length )
         {
-          ExFreePoolWithTag(v94->FileName.Buffer, 0);
-          v94->FileName.Length = 0;
+          ExFreePoolWithTag(v88->FileName.Buffer, 0);
+          v88->FileName.Length = 0;
         }
-        v94->DeviceObject = 0LL;
-        ObfDereferenceObject(v94);
-        IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0, v222);
-        if ( v246 )
+        v88->DeviceObject = 0LL;
+        ObfDereferenceObject(v88);
+        IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0);
+        if ( v203 )
         {
-          IopDereferenceVpbAndFree(v246, v223, v224, v225);
+          IopDereferenceVpbAndFree(v203);
         }
-        *v118 = 0LL;
+        *v110 = 0LL;
         result = AccessStatus;
-        *(_DWORD *)(v158 + 16) = AccessStatus;
+        *(_DWORD *)(v150 + 16) = AccessStatus;
       }
       return result;
     }
     if ( AccessStatus != STATUS_REPARSE )
     {
-      RelatedDeviceObject = IoGetRelatedDeviceObject(v94);
-      if ( (PDEVICE_OBJECT)v151 != RelatedDeviceObject )
+      RelatedDeviceObject = IoGetRelatedDeviceObject(v88);
+      if ( (PDEVICE_OBJECT)v143 != RelatedDeviceObject )
       {
-        Vpb = (ULONG_PTR)v94->Vpb;
-        v210 = v246;
-        if ( Vpb != v246 )
+        Vpb = (ULONG_PTR)v88->Vpb;
+        v174 = v203;
+        if ( Vpb != v203 )
         {
           if ( Vpb )
           {
             IopIncrementVpbRefCount(Vpb, 1);
           }
-          if ( v210 )
+          if ( v174 )
           {
-            IopDereferenceVpbAndFree(v210, v205, v207, v208);
+            IopDereferenceVpbAndFree(v174);
           }
         }
       }
-      if ( (v232 & 0x40) == 0 )
+      if ( (v189 & 0x40) == 0 )
       {
-        *v255 = v94;
-        *v261 = -1096154543;
-        ObfReferenceObject(v94);
-        v211 = v94->RelatedFileObject;
-        if ( (!v211 || (v211->Flags & 0x400000) != 0)
-          && !v94->FileName.Length
+        *v212 = v88;
+        *v218 = -1096154543;
+        ObfReferenceObject(v88);
+        v175 = v88->RelatedFileObject;
+        if ( (!v175 || (v175->Flags & 0x400000) != 0)
+          && !v88->FileName.Length
           && (RelatedDeviceObject->DeviceType == 3
            || RelatedDeviceObject->DeviceType == 8
            || RelatedDeviceObject->DeviceType == 9
            || RelatedDeviceObject->DeviceType == 32) )
         {
-          v94->Flags |= 0x400000u;
+          v88->Flags |= 0x400000u;
         }
         result = BugCheckParameter4[0];
-        *(_DWORD *)(v158 + 16) = BugCheckParameter4[0];
+        *(_DWORD *)(v150 + 16) = BugCheckParameter4[0];
         return result;
       }
-      if ( *(_BYTE *)(v158 + 137) )
+      if ( *(_BYTE *)(v150 + 137) )
       {
-        if ( *(_BYTE *)(v158 + 208) )
+        if ( *(_BYTE *)(v150 + 208) )
         {
           XxxInformation = IopQueryXxxInformation(
-                             v94,
-                             *(_DWORD *)(v158 + 200),
-                             *(_DWORD *)(v158 + 204),
+                             v88,
+                             *(_DWORD *)(v150 + 200),
+                             *(_DWORD *)(v150 + 204),
                              0,
-                             *(struct _IRP **)(v158 + 112),
-                             (_DWORD *)(v158 + 204),
+                             *(struct _IRP **)(v150 + 112),
+                             (_DWORD *)(v150 + 204),
                              1);
           goto LABEL_519;
         }
-        v213 = 0;
+        v177 = 0;
         DriverObject = RelatedDeviceObject->DriverObject;
         FastIoDispatch = DriverObject->FastIoDispatch;
-        if ( *(_BYTE *)(v158 + 139) )
+        if ( *(_BYTE *)(v150 + 139) )
         {
           if ( FastIoDispatch )
           {
@@ -1862,28 +1818,28 @@ LABEL_379:
               FastIoQueryNetworkOpenInfo = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD))FastIoDispatch->FastIoQueryNetworkOpenInfo;
               if ( FastIoQueryNetworkOpenInfo )
               {
-                v220 = (MmVerifierData & 0x10) != 0 && MmIsDriverVerifying(DriverObject) ? VfFastIoSnapState() : 0LL;
-                LOBYTE(v205) = 1;
-                v213 = FastIoQueryNetworkOpenInfo(
-                         v94,
-                         v205,
-                         *(_QWORD *)(v158 + 104),
+                v184 = (MmVerifierData & 0x10) != 0 && MmIsDriverVerifying(DriverObject) ? VfFastIoSnapState() : 0LL;
+                LOBYTE(v171) = 1;
+                v177 = FastIoQueryNetworkOpenInfo(
+                         v88,
+                         v171,
+                         *(_QWORD *)(v150 + 104),
                          BugCheckParameter4,
                          RelatedDeviceObject);
-                if ( v220 )
+                if ( v184 )
                 {
-                  VfFastIoCheckState(v220, (ULONG_PTR)FastIoQueryNetworkOpenInfo);
+                  VfFastIoCheckState(v184, (ULONG_PTR)FastIoQueryNetworkOpenInfo);
                 }
               }
             }
           }
-          if ( !v213 )
+          if ( !v177 )
           {
-            v221 = IopQueryXxxInformation(v94, 34, 0x38u, 0, *(struct _IRP **)(v158 + 104), Size, 1);
-            AccessStatus = v221;
-            if ( v221 == STATUS_INVALID_PARAMETER || v221 == STATUS_NOT_IMPLEMENTED )
+            v185 = IopQueryXxxInformation(v88, 34, 0x38u, 0, *(struct _IRP **)(v150 + 104), Size, 1);
+            AccessStatus = v185;
+            if ( v185 == STATUS_INVALID_PARAMETER || v185 == STATUS_NOT_IMPLEMENTED )
             {
-              XxxInformation = IopGetNetworkOpenInformation(v94, v158);
+              XxxInformation = IopGetNetworkOpenInformation(v88, v150);
 LABEL_519:
               AccessStatus = XxxInformation;
             }
@@ -1891,7 +1847,7 @@ LABEL_519:
         }
         else
         {
-          v216 = 0LL;
+          v180 = 0LL;
           *(_QWORD *)&Size[1] = 0LL;
           if ( FastIoDispatch )
           {
@@ -1901,43 +1857,43 @@ LABEL_519:
           {
             FastIoQueryBasicInfo = 0LL;
           }
-          v255 = FastIoQueryBasicInfo;
+          v212 = FastIoQueryBasicInfo;
           if ( FastIoQueryBasicInfo )
           {
             if ( (MmVerifierData & 0x10) != 0 && MmIsDriverVerifying(DriverObject) )
             {
-              v216 = VfFastIoSnapState();
+              v180 = VfFastIoSnapState();
             }
-            v265 = v216;
-            LOBYTE(v205) = 1;
-            v213 = ((__int64 (__fastcall *)(PFILE_OBJECT, __int64, _QWORD, ULONG_PTR *, PDEVICE_OBJECT))FastIoQueryBasicInfo)(
-                     v94,
-                     v205,
-                     *(_QWORD *)(v158 + 96),
+            v222 = v180;
+            LOBYTE(v171) = 1;
+            v177 = ((__int64 (__fastcall *)(PFILE_OBJECT, __int64, _QWORD, ULONG_PTR *, PDEVICE_OBJECT))FastIoQueryBasicInfo)(
+                     v88,
+                     v171,
+                     *(_QWORD *)(v150 + 96),
                      BugCheckParameter4,
                      RelatedDeviceObject);
-            v249 = v213;
-            if ( v216 )
+            v206 = v177;
+            if ( v180 )
             {
-              VfFastIoCheckState(v216, (ULONG_PTR)FastIoQueryBasicInfo);
+              VfFastIoCheckState(v180, (ULONG_PTR)FastIoQueryBasicInfo);
             }
           }
-          if ( v213 )
+          if ( v177 )
           {
             AccessStatus = BugCheckParameter4[0];
           }
           else
           {
-            v218 = (struct _IRP *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x28uLL, '  oI');
-            *(_QWORD *)&Size[1] = v218;
-            if ( v218 )
+            v182 = (struct _IRP *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x28uLL, '  oI');
+            *(_QWORD *)&Size[1] = v182;
+            if ( v182 )
             {
-              AccessStatus = IopQueryXxxInformation(v94, 4, 0x28u, 0, v218, Size, 1);
+              AccessStatus = IopQueryXxxInformation(v88, 4, 0x28u, 0, v182, Size, 1);
               if ( AccessStatus >= 0 )
               {
-                memmove(*(void **)(v158 + 96), v218, Size[0]);
+                memmove(*(void **)(v150 + 96), v182, Size[0]);
               }
-              ExFreePoolWithTag(v218, 0);
+              ExFreePoolWithTag(v182, 0);
             }
             else
             {
@@ -1946,99 +1902,99 @@ LABEL_519:
           }
         }
       }
-      *v261 = -1096154543;
-      IopCloseFile(0LL, v94, 1LL, 1LL);
-      ObfDereferenceObject(v94);
-      *v258 = 0LL;
+      *v218 = -1096154543;
+      IopCloseFile(0LL, v88, 1LL, 1LL);
+      ObfDereferenceObject(v88);
+      *v215 = 0LL;
       result = AccessStatus;
-      *(_DWORD *)(v158 + 16) = AccessStatus;
+      *(_DWORD *)(v150 + 16) = AccessStatus;
       return result;
     }
-    if ( (v157 & 0xFFFFFFFFFFFFFFFDuLL) == 0
-      || (v159 = v157 - 2684354563u, v157 - 2684354563u <= 0x16) && (v160 = 4194817LL, _bittest64(&v160, v159)) && !v139 )
+    if ( (v149 & 0xFFFFFFFFFFFFFFFDuLL) == 0
+      || (v151 = v149 - 2684354563u, v149 - 2684354563u <= 0x16) && (v152 = 4194817LL, _bittest64(&v152, v151)) && !v131 )
     {
-      v161 = AbsoluteObjectName;
-      if ( AbsoluteObjectName->MaximumLength < v94->FileName.Length )
+      v153 = AbsoluteObjectName;
+      if ( AbsoluteObjectName->MaximumLength < v88->FileName.Length )
       {
-        v162 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v94->FileName.Length, 'cFoI');
-        if ( !v162 )
+        v154 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v88->FileName.Length, 'cFoI');
+        if ( !v154 )
         {
-          *(_DWORD *)(v158 + 16) = -1073741670;
+          *(_DWORD *)(v150 + 16) = -1073741670;
           return -1073741670;
         }
-        v163 = AbsoluteObjectName->Buffer;
-        if ( v163 )
+        v155 = AbsoluteObjectName->Buffer;
+        if ( v155 )
         {
-          ExFreePoolWithTag(v163, 0);
+          ExFreePoolWithTag(v155, 0);
         }
-        v161 = AbsoluteObjectName;
-        AbsoluteObjectName->Buffer = v162;
-        v161->MaximumLength = v94->FileName.Length;
+        v153 = AbsoluteObjectName;
+        AbsoluteObjectName->Buffer = v154;
+        v153->MaximumLength = v88->FileName.Length;
       }
-      RtlCopyUnicodeString(v161, &v94->FileName);
+      RtlCopyUnicodeString(v153, &v88->FileName);
       if ( BugCheckParameter4[1] - 2684354563u <= 0x16 )
       {
-        v164 = 4194817LL;
-        if ( _bittest64(&v164, BugCheckParameter4[1] - 2684354563u) )
+        v156 = 4194817LL;
+        if ( _bittest64(&v156, BugCheckParameter4[1] - 2684354563u) )
         {
-          *(_QWORD *)(v158 + 40) = 0LL;
+          *(_QWORD *)(v150 + 40) = 0LL;
         }
       }
     }
-    if ( v94->FileName.Length )
+    if ( v88->FileName.Length )
     {
-      ExFreePoolWithTag(v94->FileName.Buffer, 0);
-      v94->FileName.Length = 0;
+      ExFreePoolWithTag(v88->FileName.Buffer, 0);
+      v88->FileName.Length = 0;
     }
-    v94->DeviceObject = 0LL;
-    ObfDereferenceObject(v94);
-    *v118 = 0LL;
-    v165 = Object;
-    IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0, v166);
-    if ( v246 )
+    v88->DeviceObject = 0LL;
+    ObfDereferenceObject(v88);
+    *v110 = 0LL;
+    v157 = Object;
+    IopDecrementDeviceObjectRef((ULONG_PTR)Object, 0, 0);
+    if ( v203 )
     {
-      IopDereferenceVpbAndFree(v246, v167, v168, v169);
+      IopDereferenceVpbAndFree(v203);
     }
-    v170 = BugCheckParameter4[1];
+    v158 = BugCheckParameter4[1];
     if ( BugCheckParameter4[1] != 1 )
     {
-      *(_QWORD *)(v158 + 40) = 0LL;
-      v198 = 4194817LL;
-      if ( v170 - 2684354563u <= 0x16 && _bittest64(&v198, v170 - 2684354563u) )
+      *(_QWORD *)(v150 + 40) = 0LL;
+      v164 = 4194817LL;
+      if ( v158 - 2684354563u <= 0x16 && _bittest64(&v164, v158 - 2684354563u) )
       {
-        v199 = *(_DWORD *)(v158 + 152) | 0x10;
-        *(_DWORD *)(v158 + 152) = v199;
-        v200 = *((unsigned int *)v165 + 18);
-        if ( (_DWORD)v200 == 7 || (unsigned int)v200 <= 0x24 && (v201 = 0x1080020004LL, _bittest64(&v201, v200)) )
+        v165 = *(_DWORD *)(v150 + 152) | 0x10;
+        *(_DWORD *)(v150 + 152) = v165;
+        v166 = *((unsigned int *)v157 + 18);
+        if ( (_DWORD)v166 == 7 || (unsigned int)v166 <= 0x24 && (v167 = 0x1080020004LL, _bittest64(&v167, v166)) )
         {
-          v202 = v199 | 8;
+          v168 = v165 | 8;
         }
         else
         {
-          v202 = v199 & 0xFFFFFFF7;
+          v168 = v165 & 0xFFFFFFF7;
         }
-        *(_DWORD *)(v158 + 152) = v202;
+        *(_DWORD *)(v150 + 152) = v168;
       }
-      if ( *(_BYTE *)(v158 + 136) )
+      if ( *(_BYTE *)(v150 + 136) )
       {
-        KeBugCheckEx(0xF9u, (ULONG_PTR)v165, v151, (ULONG_PTR)AbsoluteObjectName, v170);
+        KeBugCheckEx(0xF9u, (ULONG_PTR)v157, v143, (ULONG_PTR)AbsoluteObjectName, v158);
       }
-      if ( (*(_DWORD *)(v165[39] + 32LL) & 0x800) == 0 )
+      if ( (*(_DWORD *)(v157[39] + 32LL) & 0x800) == 0 )
       {
-        v203 = AccessState;
+        v169 = AccessState;
         *(_QWORD *)&AccessState->RemainingDesiredAccess = AccessState->OriginalDesiredAccess;
-        v203->Flags &= ~0x100u;
+        v169->Flags &= ~0x100u;
       }
-      if ( v170 - 2684354563u <= 0x16 && _bittest64(&v198, v170 - 2684354563u) && v139 )
+      if ( v158 - 2684354563u <= 0x16 && _bittest64(&v164, v158 - 2684354563u) && v131 )
       {
-        *(_QWORD *)(v158 + 24) = P;
-        *(_DWORD *)(v158 + 16) = -2147483603;
+        *(_QWORD *)(v150 + 24) = P;
+        *(_DWORD *)(v150 + 16) = -2147483603;
         return -2147483603;
       }
-      else if ( v170 == 2684354585 || v170 == 2 )
+      else if ( v158 == 2684354585 || v158 == 2 )
       {
-        v204 = v253;
-        *(_QWORD *)(v204 + 8) = PsGetParentSilo(*(PEJOB *)(v253 + 8));
+        v170 = v210;
+        *(_QWORD *)(v170 + 8) = PsGetParentSilo(*(PEJOB *)(v210 + 8));
         return 872;
       }
       else
@@ -2046,25 +2002,25 @@ LABEL_519:
         return 260;
       }
     }
-    if ( (unsigned int)++v254 > 0x20 )
+    if ( (unsigned int)++v211 > 0x20 )
     {
       return -1073741823;
     }
-    *v255 = 0LL;
+    *v212 = 0LL;
     FileObject = 0LL;
-    v12 = v245;
+    v12 = v202;
     v11 = DeviceObject;
   }
-  AccessStatus = IopCheckTopDeviceHint((unsigned int **)DesiredAccess, v12, (v232 & 8) != 0, SourceString);
+  AccessStatus = IopCheckTopDeviceHint((unsigned int **)DesiredAccess, v12, (v189 & 8) != 0, SourceString);
   if ( AccessStatus >= 0 )
   {
     AttachedDevice = *(PDEVICE_OBJECT *)DesiredAccess;
     goto LABEL_193;
   }
-  if ( v71 )
+  if ( v72 )
   {
-    IopDereferenceVpbAndFree(v71, v82, v83, v84);
+    IopDereferenceVpbAndFree(v72);
   }
-  IopDecrementDeviceObjectRef((ULONG_PTR)v53, 0, 0, v84);
+  IopDecrementDeviceObjectRef((ULONG_PTR)v54, 0, 0);
   return AccessStatus;
 }

@@ -15,5 +15,5 @@ void __fastcall xxxCleanupThreadPointerInputInfo(struct tagTHREADINFO *a1, __int
   {
     *(_QWORD *)(W32GetUserSessionState(v4, v3) + 20000) = 0LL;
   }
-  xxxCleanupThreadPointerData(a1);
+  xxxCleanupThreadPointerData(a1, v3);
 }

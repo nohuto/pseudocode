@@ -85,6 +85,6 @@ LABEL_12:
     __fastfail(3u);
   }
   WdLogSingleEntry1(1LL, 10566LL);
-  DxgkLogInternalTriageEvent(v17, 0x40000LL, v18, (__int64)L"CheckUniqueGpuVaMapping failed", 10566LL, 0LL, 0LL, 0LL);
+  DxgkLogInternalTriageEvent(v17, 0x40000LL, v18);
   return (unsigned int)v13;
 }

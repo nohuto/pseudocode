@@ -77,8 +77,8 @@ __int64 __fastcall PDEVOBJ::bMakeSurface(PDEVOBJ *this, struct HOBJ__ *a2)
         qword_1C028CB40(v2, 0xFFFFFFFFLL, 0xFFFFFFFFLL, 1LL);
       }
       PDEVOBJ::vFilterDriverHooks(this);
-      v9 = (unsigned int)bSpEnableSprites(v2);
-      vEnableSynchronize(v2);
+      v9 = (unsigned int)bSpEnableSprites();
+      vEnableSynchronize();
       v10 = *(void (__fastcall **)(__int64, __int64))(*(_QWORD *)this + 1744LL);
       if ( v10 )
       {

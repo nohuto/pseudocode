@@ -91,6 +91,6 @@ __int64 __fastcall PiDrvDbLoadNode(__int64 a1, _QWORD *a2)
   }
 LABEL_6:
   ExReleaseResourceLite((PERESOURCE)(a1 + 88));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return (unsigned int)v5;
 }

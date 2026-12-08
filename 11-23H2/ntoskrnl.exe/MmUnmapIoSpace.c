@@ -152,7 +152,7 @@ LABEL_23:
     *(_QWORD *)v7 = v12;
     if ( v13 )
     {
-      MiWritePteShadow(v7, v12);
+      MiWritePteShadow(v7);
     }
     MiInsertLargeTbFlushEntry((__int64)v17, 1, v7);
     v7 += 8LL;

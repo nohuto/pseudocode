@@ -17,10 +17,7 @@ __int64 __fastcall CMagnifierRenderTarget::ProcessUpdate(
   _OWORD *v3; // rdi
   unsigned int v6; // ebx
   signed __int32 updated; // eax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  _OWORD *v11; // rdi
+  _OWORD *v8; // rdi
 
   v3 = (_OWORD *)((char *)this + 2696);
   if ( *((_DWORD *)this + 674) <= 6u )
@@ -42,14 +39,14 @@ __int64 __fastcall CMagnifierRenderTarget::ProcessUpdate(
       v3[4] = *(_OWORD *)((char *)a3 + 72);
       v3[5] = *(_OWORD *)((char *)a3 + 88);
       v3[6] = *(_OWORD *)((char *)a3 + 104);
-      v11 = v3 + 8;
-      *(v11 - 1) = *(_OWORD *)((char *)a3 + 120);
-      *v11 = *(_OWORD *)((char *)a3 + 136);
-      v11[1] = *(_OWORD *)((char *)a3 + 152);
-      v11[2] = *(_OWORD *)((char *)a3 + 168);
-      v11[3] = *(_OWORD *)((char *)a3 + 184);
-      v11[4] = *(_OWORD *)((char *)a3 + 200);
-      COffScreenRenderTarget::UpdateTransformAndTreeBounds(this, v8, v9, v10);
+      v8 = v3 + 8;
+      *(v8 - 1) = *(_OWORD *)((char *)a3 + 120);
+      *v8 = *(_OWORD *)((char *)a3 + 136);
+      v8[1] = *(_OWORD *)((char *)a3 + 152);
+      v8[2] = *(_OWORD *)((char *)a3 + 168);
+      v8[3] = *(_OWORD *)((char *)a3 + 184);
+      v8[4] = *(_OWORD *)((char *)a3 + 200);
+      COffScreenRenderTarget::UpdateTransformAndTreeBounds(this);
       COffScreenRenderTarget::ReleaseRenderTargets(this);
     }
   }

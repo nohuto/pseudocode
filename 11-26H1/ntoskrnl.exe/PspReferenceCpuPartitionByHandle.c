@@ -18,7 +18,7 @@
 
 __int64 __fastcall PspReferenceCpuPartitionByHandle(
         ULONG_PTR BugCheckParameter1,
-        unsigned int a2,
+        int a2,
         char a3,
         ULONG a4,
         _QWORD *a5)

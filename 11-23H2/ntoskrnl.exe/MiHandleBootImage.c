@@ -212,7 +212,7 @@ void __fastcall MiHandleBootImage(__int64 a1, __int64 a2, _QWORD *a3)
       __writecr8((unsigned __int8)CurrentIrql);
       if ( v30 )
       {
-        MiAcquireNonPagedResources(MiSystemPartition, v30, 0LL, 0LL);
+        MiAcquireNonPagedResources(MiSystemPartition, v30, 0LL, 0);
         qword_140C6FAD8 += v30;
       }
       _InterlockedExchangeAdd64(&qword_140C65C68, (unsigned int)v14);

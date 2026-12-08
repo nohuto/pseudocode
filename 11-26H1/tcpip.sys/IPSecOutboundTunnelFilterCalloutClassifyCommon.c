@@ -71,7 +71,7 @@ int *__fastcall IPSecOutboundTunnelFilterCalloutClassifyCommon(
   __int64 v34; // r11
   int v35; // esi
   WPP_TRACE_CONTROL_BLOCK *v36; // rcx
-  unsigned int v37; // eax
+  int v37; // eax
   int v38; // eax
   int *v39; // r10
   __int64 v40; // [rsp+68h] [rbp-A0h] BYREF
@@ -265,7 +265,18 @@ LABEL_46:
       *(_OWORD *)&v42[1] = 0LL;
       GetAddressAndPortsFromInFixedValues((unsigned __int16 *)a1, &Entry, &v44, &v42[1], &v40, &a5);
       v37 = WfpErrorToNtStatus(TunnelEndpointsFromProviderContext);
-      IpsecReportPacketDropToPktMon((__int64)a3, v37, (unsigned int)Entry, 0, 0, &v44, &v42[1], v40, a5, 0, -536838132);
+      IpsecReportPacketDropToPktMon(
+        (__int64)a3,
+        v37,
+        (int)Entry,
+        0,
+        0,
+        (__int64)&v44,
+        (__int64)&v42[1],
+        v40,
+        a5,
+        0,
+        -536838132);
     }
     if ( a7 && *(_DWORD *)(a7 + 88) )
     {

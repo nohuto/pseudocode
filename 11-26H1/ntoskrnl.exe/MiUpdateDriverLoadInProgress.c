@@ -13,9 +13,8 @@
  *     RtlInsertInvertedFunctionTable
  */
 
-void __fastcall MiUpdateDriverLoadInProgress(__int64 a1, _QWORD *a2, __int64 a3, int a4)
+void __fastcall MiUpdateDriverLoadInProgress(__int64 a1, _QWORD *a2, int a3, int a4)
 {
-  int v5; // r14d
   unsigned __int8 v8; // si
   _QWORD *v9; // rdi
   struct _LIST_ENTRY *Flink; // rax
@@ -33,12 +32,11 @@ void __fastcall MiUpdateDriverLoadInProgress(__int64 a1, _QWORD *a2, __int64 a3,
   int v22; // edx
   int v23; // [rsp+88h] [rbp+20h] BYREF
 
-  v5 = a3;
   if ( a4 != 2 )
   {
     v9 = (_QWORD *)a1;
 LABEL_6:
-    v8 = MmLockLoadedModuleListExclusive(a1, a2, a3);
+    v8 = MmLockLoadedModuleListExclusive();
     switch ( a4 )
     {
       case 0:
@@ -69,7 +67,7 @@ LABEL_9:
         break;
       case 1:
         *(_QWORD *)(a1 + 48) = a2;
-        *(_DWORD *)(a1 + 64) = v5;
+        *(_DWORD *)(a1 + 64) = a3;
         goto LABEL_9;
       case 2:
         v13 = *v9;
@@ -95,7 +93,7 @@ LABEL_21:
     v9 = a2;
     goto LABEL_6;
   }
-  v8 = MmLockLoadedModuleListExclusive(a1, a2, a3);
+  v8 = MmLockLoadedModuleListExclusive();
 LABEL_20:
   v15 = (__int64 *)*(&PsLoadedModuleList + 1);
   if ( *(PVOID **)*(&PsLoadedModuleList + 1) != &PsLoadedModuleList )

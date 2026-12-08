@@ -34,8 +34,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
       }
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource>::CanCastTo(
                              a1 + 144,
-                             a2,
-                             (__int64)v8);
+                             a2);
     }
     return CanCastTo;
   }

@@ -101,7 +101,7 @@ LABEL_32:
       if ( qword_140F23960 == 47 )
       {
         v10 = qword_140F23958;
-        if ( MmIsAddressValidEx(qword_140F23958 + 1288, 0LL) )
+        if ( MmIsAddressValidEx(qword_140F23958 + 1288) )
         {
           v8 = *(PVOID *)(v10 + 1288);
           v9 = 4096LL;

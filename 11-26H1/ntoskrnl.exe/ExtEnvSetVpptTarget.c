@@ -32,7 +32,7 @@ __int64 __fastcall ExtEnvSetVpptTarget(__int64 a1, unsigned int a2)
   signed int v17; // edx
   int v18; // ecx
   unsigned int v19; // r14d
-  int *v20; // rax
+  ULONG_PTR *v20; // rax
   __int64 result; // rax
   __int64 v22; // [rsp+30h] [rbp-59h] BYREF
   __int128 v23; // [rsp+38h] [rbp-51h] BYREF
@@ -125,36 +125,31 @@ __int64 __fastcall ExtEnvSetVpptTarget(__int64 a1, unsigned int a2)
     }
   }
   HalpReleaseHighLevelLock(&HalpInterruptOverridesLock, v12);
-  if ( v11 || *(_DWORD *)(HalpInterruptController + 240) != 2 || (unsigned int)(v8 - 45056) > 1 )
+  if ( !v11 && *(_DWORD *)(HalpInterruptController + 240) == 2 && (unsigned int)(v8 - 45056) <= 1 )
   {
-    goto LABEL_17;
+    v19 = v7;
+    if ( v8 == 45057 )
+    {
+      v19 = v7 + 8;
+    }
+    v20 = HalpInterruptFindLinesForGsiRange(v19, v19 + 1);
+    if ( v20 )
+    {
+      v8 = *((_DWORD *)v20 + 4);
+      v7 = v19 + *((_DWORD *)v20 + 5) - *((_DWORD *)v20 + 7);
+    }
   }
-  v19 = v7;
-  if ( v8 == 45057 )
-  {
-    v19 = v7 + 8;
-  }
-  v20 = (int *)HalpInterruptFindLinesForGsiRange(v19, v19 + 1);
-  if ( v20 )
-  {
-    v7 = v19 + v20[5] - v20[7];
-    v14 = HalpInterruptLookupController(v20[4]);
-  }
-  else
-  {
-LABEL_17:
-    v14 = HalpInterruptLookupController(v8);
-  }
+  v14 = HalpInterruptLookupController(v8);
   if ( !v14 )
   {
-    goto LABEL_26;
+    goto LABEL_25;
   }
   v15 = v14 + 264;
   for ( j = *(__int64 **)(v14 + 264); ; j = (__int64 *)*j )
   {
     if ( j == (__int64 *)v15 )
     {
-      goto LABEL_26;
+      goto LABEL_25;
     }
     v17 = *((_DWORD *)j + 5);
     if ( v17 <= v7 && *((_DWORD *)j + 6) > v7 )
@@ -164,7 +159,7 @@ LABEL_17:
   }
   if ( !j || (v18 = *((_DWORD *)j + 7), v18 == -1) )
   {
-LABEL_26:
+LABEL_25:
     KeBugCheckEx(0x5Cu, 0x114uLL, (ULONG_PTR)v3, 0xFFFFFFFFC000000DuLL, 3uLL);
   }
   v24 = 0;

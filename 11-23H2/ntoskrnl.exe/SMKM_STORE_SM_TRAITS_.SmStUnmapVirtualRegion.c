@@ -82,7 +82,7 @@ LABEL_8:
   if ( (_InterlockedDecrement16((volatile signed __int16 *)(v6 + 8 * v9)) & 0x1FFF) == 0
     && *(__int64 *)(v6 + 8 * v9) >= 0 )
   {
-    SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), v8, 1, 1LL);
+    SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), v8, 1, 1);
   }
 LABEL_16:
   if ( v11 )

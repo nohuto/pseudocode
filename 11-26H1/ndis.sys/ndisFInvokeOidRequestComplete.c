@@ -54,7 +54,7 @@ NTSTATUS __fastcall ndisFInvokeOidRequestComplete(__int64 a1, __int64 a2, __int6
 LABEL_12:
           if ( *(_QWORD *)(a2 + 96) )
           {
-            TraceLoggingWriteOidRequestReturnedActivity<0,_NDIS_FILTER_BLOCK>(a1, a2);
+            TraceLoggingWriteOidRequestReturnedActivity<0,_NDIS_FILTER_BLOCK>();
           }
           else
           {

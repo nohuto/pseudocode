@@ -113,7 +113,7 @@ NTSTATUS __fastcall AlpcpPortQueryServerInfo(
           if ( v13 )
           {
             v14 = (signed __int64 *)(v13 - 2);
-            v15 = KeAbPreAcquire((__int64)(v13 - 2), 0LL, 0LL);
+            v15 = KeAbPreAcquire((__int64)(v13 - 2), 0LL);
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)v13 - 2, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx((signed __int64 *)v13 - 2, 0, v15, (__int64)(v13 - 2));
@@ -158,7 +158,7 @@ LABEL_29:
             {
               goto LABEL_48;
             }
-            v20 = KeAbPreAcquire((__int64)(p_Type + 44), 0LL, 0LL);
+            v20 = KeAbPreAcquire((__int64)(p_Type + 44), 0LL);
             if ( _InterlockedCompareExchange64(p_Type + 44, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx(p_Type + 44, 0, v20, (__int64)(p_Type + 44));

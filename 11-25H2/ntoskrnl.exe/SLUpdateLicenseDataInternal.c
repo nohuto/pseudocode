@@ -184,7 +184,7 @@ LABEL_9:
   *(_BYTE *)(a1 + 46856) = 0;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v13 = KeAbPreAcquire(a1 + 46840, 0LL, 0LL);
+  v13 = KeAbPreAcquire(a1 + 46840, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 46840), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 46840), 0, v13, a1 + 46840);
@@ -248,7 +248,7 @@ LABEL_35:
   {
     v16 = KeGetCurrentThread();
     --v16->KernelApcDisable;
-    v17 = KeAbPreAcquire(a1 + 46840, 0LL, 0LL);
+    v17 = KeAbPreAcquire(a1 + 46840, 0LL);
     v18 = v17;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 46840), 0LL) )
     {
@@ -366,7 +366,7 @@ LABEL_150:
   }
   v29 = KeGetCurrentThread();
   --v29->KernelApcDisable;
-  v30 = KeAbPreAcquire(a1 + 46840, 0LL, 0LL);
+  v30 = KeAbPreAcquire(a1 + 46840, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 46840), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 46840), 0, v30, a1 + 46840);
@@ -418,7 +418,7 @@ LABEL_80:
   v66 = 0;
   v96 = KeGetCurrentThread();
   --v96->KernelApcDisable;
-  v34 = KeAbPreAcquire(a1 + 46840, 0LL, 0LL);
+  v34 = KeAbPreAcquire(a1 + 46840, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 46840), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 46840), 0, v34, a1 + 46840);
@@ -491,7 +491,7 @@ LABEL_104:
   PsReferenceSiloContext(SiloContext);
   v42 = KeGetCurrentThread();
   --v42->KernelApcDisable;
-  v43 = KeAbPreAcquire(a1 + 46840, 0LL, 0LL);
+  v43 = KeAbPreAcquire(a1 + 46840, 0LL);
   v45 = v43;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 46840), 0LL) )
   {
@@ -637,7 +637,7 @@ LABEL_155:
     v56 = KeGetCurrentThread();
     --v56->KernelApcDisable;
     v57 = (volatile signed __int64 *)(a1 + 46840);
-    v58 = (char *)KeAbPreAcquire(a1 + 46840, 0LL, 0LL);
+    v58 = (char *)KeAbPreAcquire(a1 + 46840, 0LL);
     v59 = (volatile signed __int64 *)(a1 + 46840);
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 46840), 0LL) )
     {
@@ -682,7 +682,7 @@ LABEL_155:
   {
     v60 = KeGetCurrentThread();
     --v60->KernelApcDisable;
-    v61 = KeAbPreAcquire(a1 + 46840, 0LL, 0LL);
+    v61 = KeAbPreAcquire(a1 + 46840, 0LL);
     v62 = v61;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 46840), 0LL) )
     {

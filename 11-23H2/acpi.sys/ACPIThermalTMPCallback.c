@@ -21,5 +21,5 @@ __int64 __fastcall ACPIThermalTMPCallback(__int64 a1, int a2, __int64 a3, _QWORD
     pszDest = 0;
     FreeDataBuffs(a3, 1LL, v6);
   }
-  return ACPIThermalLoop(v4, 0x40000000LL);
+  return ACPIThermalLoop(v4);
 }

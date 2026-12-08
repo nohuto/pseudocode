@@ -21,49 +21,46 @@ char *__fastcall MiProtectSystemImage(__int64 a1, int a2)
   unsigned int v6; // ebx
   PIMAGE_NT_HEADERS v7; // rsi
   __int64 NumberOfSections; // r15
-  __int64 v9; // rdx
-  _OWORD *v10; // r14
-  int v11; // r10d
-  unsigned int *v12; // r9
-  char *v13; // r8
-  unsigned int v14; // ecx
-  __int64 SectionAlignment; // rdx
-  __int64 v16; // rax
-  unsigned __int64 v17; // r8
+  _OWORD *v9; // r14
+  int v10; // r10d
+  int *v11; // r9
+  char *v12; // r8
+  int v13; // ecx
+  unsigned __int64 v14; // r8
   unsigned __int64 PteAddress; // r13
-  __int64 v19; // r11
-  unsigned __int64 v20; // r12
-  int v21; // r15d
-  unsigned __int64 v22; // rbp
-  unsigned __int64 v23; // r8
-  int v24; // r9d
-  __int64 v25; // rax
-  unsigned int v26; // edx
-  unsigned int v27; // r10d
-  unsigned int v28; // eax
-  unsigned int v29; // esi
-  unsigned int v30; // eax
-  __int64 v31; // rcx
-  __int64 v32; // rax
-  int v33; // r9d
-  int v34; // r11d
-  unsigned __int64 v35; // r10
-  unsigned int v36; // eax
-  unsigned __int64 v37; // r10
-  int v38; // [rsp+30h] [rbp-98h]
-  unsigned int v39; // [rsp+34h] [rbp-94h]
-  int v41; // [rsp+3Ch] [rbp-8Ch]
-  int v42; // [rsp+40h] [rbp-88h]
-  unsigned __int64 v43; // [rsp+48h] [rbp-80h]
-  unsigned __int64 v44; // [rsp+50h] [rbp-78h]
-  PIMAGE_NT_HEADERS v46; // [rsp+60h] [rbp-68h]
-  char *v47; // [rsp+68h] [rbp-60h]
-  _OWORD v48[2]; // [rsp+70h] [rbp-58h] BYREF
-  __int64 v49; // [rsp+90h] [rbp-38h]
+  __int64 v16; // r11
+  unsigned __int64 v17; // r12
+  int v18; // r15d
+  unsigned __int64 v19; // rbp
+  unsigned __int64 v20; // r8
+  int v21; // r9d
+  __int64 v22; // rax
+  unsigned int v23; // edx
+  unsigned int v24; // r10d
+  unsigned int v25; // eax
+  unsigned int v26; // esi
+  unsigned int v27; // eax
+  __int64 SectionAlignment; // rcx
+  __int64 v29; // rax
+  int v30; // r9d
+  int v31; // r11d
+  unsigned __int64 v32; // r10
+  unsigned int v33; // eax
+  unsigned __int64 v34; // r10
+  int v35; // [rsp+30h] [rbp-98h]
+  unsigned int v36; // [rsp+34h] [rbp-94h]
+  int v38; // [rsp+3Ch] [rbp-8Ch]
+  int v39; // [rsp+40h] [rbp-88h]
+  unsigned __int64 v40; // [rsp+48h] [rbp-80h]
+  unsigned __int64 v41; // [rsp+50h] [rbp-78h]
+  PIMAGE_NT_HEADERS v43; // [rsp+60h] [rbp-68h]
+  char *v44; // [rsp+68h] [rbp-60h]
+  _OWORD v45[2]; // [rsp+70h] [rbp-58h] BYREF
+  __int64 v46; // [rsp+90h] [rbp-38h]
 
   v2 = *(char **)(a1 + 48);
-  memset(v48, 0, sizeof(v48));
-  v49 = 0LL;
+  memset(v45, 0, sizeof(v45));
+  v46 = 0LL;
   result = (char *)MI_IS_PHYSICAL_ADDRESS((unsigned __int64)v2);
   v6 = 0;
   if ( (_DWORD)result )
@@ -77,117 +74,115 @@ char *__fastcall MiProtectSystemImage(__int64 a1, int a2)
   else
   {
     v7 = RtlImageNtHeader(v2);
-    v46 = v7;
-    v42 = *(_DWORD *)(a1 + 104) & 0x8000000;
+    v43 = v7;
+    v39 = *(_DWORD *)(a1 + 104) & 0x8000000;
     result = v2;
     NumberOfSections = v7->FileHeader.NumberOfSections;
-    v9 = v7->OptionalHeader.SizeOfImage >> 12;
-    v10 = (_OWORD *)((char *)&v7->OptionalHeader.Magic + v7->FileHeader.SizeOfOptionalHeader);
-    v11 = v7->FileHeader.NumberOfSections;
-    v12 = (unsigned int *)(v10 + 1);
-    while ( v11 )
+    v9 = (_OWORD *)((char *)&v7->OptionalHeader.Magic + v7->FileHeader.SizeOfOptionalHeader);
+    v10 = v7->FileHeader.NumberOfSections;
+    v11 = (int *)(v9 + 1);
+    while ( v10 )
     {
-      v13 = &v2[*(v12 - 1)];
-      if ( v13 < result )
+      v12 = &v2[*(v11 - 1)];
+      if ( v12 < result )
       {
         return result;
       }
-      v14 = *v12;
-      SectionAlignment = v7->OptionalHeader.SectionAlignment;
-      if ( *v12 < *(v12 - 2) )
+      v13 = *v11;
+      if ( *v11 < (unsigned int)*(v11 - 2) )
       {
-        v14 = *(v12 - 2);
+        v13 = *(v11 - 2);
       }
-      --v11;
-      v16 = SectionAlignment + v14 - 1LL;
-      v9 = -SectionAlignment;
-      result = (char *)(v9 & (unsigned __int64)&v13[v16]);
-      v12 += 10;
+      --v10;
+      result = (char *)(-(__int64)v7->OptionalHeader.SectionAlignment & (unsigned __int64)&v12[v7->OptionalHeader.SectionAlignment
+                                                                                             - 1
+                                                                                             + v13]);
+      v11 += 10;
     }
-    v41 = -1073741824;
-    v47 = (char *)v10 + 40 * NumberOfSections - 1;
-    PteAddress = MiGetPteAddress((unsigned __int64)v2, v9, v47, v12);
-    v38 = 0;
-    v20 = 0LL;
-    v44 = PteAddress + 8 * v19;
-    v21 = NumberOfSections + 1;
+    v38 = -1073741824;
+    v44 = (char *)v9 + 40 * NumberOfSections - 1;
+    PteAddress = MiGetPteAddress((unsigned __int64)v2);
+    v35 = 0;
+    v17 = 0LL;
+    v41 = PteAddress + 8 * v16;
+    v18 = NumberOfSections + 1;
     do
     {
-      if ( v21 == 1 )
+      if ( v18 == 1 )
       {
-        HIDWORD(v49) = 0;
-        v10 = v48;
-        v43 = 0LL;
-        v39 = 0;
-        v22 = MiGetPteAddress(v17) + 8;
+        HIDWORD(v46) = 0;
+        v9 = v45;
+        v40 = 0LL;
+        v36 = 0;
+        v19 = MiGetPteAddress(v14) + 8;
       }
       else
       {
-        v43 = (unsigned __int64)&v2[*((unsigned int *)v10 + 3)];
-        v25 = MiGetPteAddress(v43, *((unsigned int *)v10 + 2));
-        v24 = v38;
-        v22 = v25;
-        if ( v27 < v26 )
+        v40 = (unsigned __int64)&v2[*((unsigned int *)v9 + 3)];
+        v22 = MiGetPteAddress(v40);
+        v21 = v35;
+        v19 = v22;
+        if ( v24 < v23 )
         {
-          v27 = v26;
+          v24 = v23;
         }
-        v39 = v27;
+        v36 = v24;
       }
-      if ( v20 && v22 > v20 )
+      if ( v17 && v19 > v17 )
       {
-        v28 = MiComputeDriverProtection(v24);
-        MiSetSystemCodeProtection(a1, v20, v20, v28, a2);
-        if ( v20 == PteAddress )
+        v25 = MiComputeDriverProtection(v21);
+        MiSetSystemCodeProtection(a1, v17, v17, v25, a2);
+        if ( v17 == PteAddress )
         {
           PteAddress += 8LL;
         }
-        v23 = (unsigned __int64)v47;
-        v20 = 0LL;
-        v38 = 0;
+        v20 = (unsigned __int64)v44;
+        v17 = 0LL;
+        v35 = 0;
       }
-      if ( v22 >= v44 )
+      if ( v19 >= v41 )
       {
-        result = (char *)v48;
-        if ( v10 != v48 )
+        result = (char *)v45;
+        if ( v9 != v45 )
         {
           break;
         }
       }
-      v29 = *((_DWORD *)v10 + 9) & 0xE0000000;
-      if ( !v42 && ((MiFlags & 0x8000) == 0 || (*((_DWORD *)v10 + 9) & 0x20000000) == 0) )
+      v26 = *((_DWORD *)v9 + 9) & 0xE0000000;
+      if ( !v39 && ((MiFlags & 0x8000) == 0 || (*((_DWORD *)v9 + 9) & 0x20000000) == 0) )
       {
-        v29 = *((_DWORD *)v10 + 9) & 0x60000000 | 0x80000000;
+        v26 = *((_DWORD *)v9 + 9) & 0x60000000 | 0x80000000;
       }
-      if ( v29 == v41 && (v30 = v46->OptionalHeader.SectionAlignment, v30 <= 0x1000) )
+      if ( v26 == v38 && (v27 = v43->OptionalHeader.SectionAlignment, v27 <= 0x1000) )
       {
-        v31 = v30;
+        SectionAlignment = v27;
       }
       else
       {
-        v32 = MiGetPteAddress(v23);
-        v35 = v32;
-        if ( v32 == v22 )
+        v29 = MiGetPteAddress(v20);
+        v32 = v29;
+        if ( v29 == v19 )
         {
-          v35 = v32 - 8;
-          v20 = v22;
-          v38 = v34 | v29 | v33;
+          v32 = v29 - 8;
+          v17 = v19;
+          v35 = v31 | v26 | v30;
         }
-        if ( v35 >= PteAddress )
+        if ( v32 >= PteAddress )
         {
-          v36 = MiComputeDriverProtection(v34);
-          MiSetSystemCodeProtection(a1, PteAddress, v37, v36, a2);
+          v33 = MiComputeDriverProtection(v31);
+          MiSetSystemCodeProtection(a1, PteAddress, v34, v33, a2);
         }
-        PteAddress = v22;
-        v41 = v29;
-        v31 = v46->OptionalHeader.SectionAlignment;
+        PteAddress = v19;
+        v38 = v26;
+        SectionAlignment = v43->OptionalHeader.SectionAlignment;
       }
-      v10 = (_OWORD *)((char *)v10 + 40);
-      result = (char *)(v31 + v39);
-      v17 = (-v31 & (unsigned __int64)&result[v43 - 1]) - 1;
-      v47 = (char *)v17;
-      --v21;
+      v9 = (_OWORD *)((char *)v9 + 40);
+      result = (char *)(SectionAlignment + v36);
+      v14 = (-SectionAlignment & (unsigned __int64)&result[v40 - 1]) - 1;
+      v44 = (char *)v14;
+      --v18;
     }
-    while ( v21 );
+    while ( v18 );
   }
   return result;
 }

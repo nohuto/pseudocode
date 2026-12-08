@@ -29,9 +29,7 @@ NTSTATUS WheaHwErrorReportSubmitDeviceDriver(WHEA_ERROR_HANDLE ErrorHandle)
   }
   *(_DWORD *)(*(_QWORD *)(v2 + 40) + 8LL) = *((_DWORD *)ErrorHandle + 2);
   ErrorSource = WheapGetErrorSource((__int64)&WheapErrorSourceTable, *((_DWORD *)ErrorHandle + 3));
-  if ( !WheapErrDescIsDeviceDriver(
-          (unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL),
-          (__int64)(ErrorSource + 12)) )
+  if ( !WheapErrDescIsDeviceDriver((unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL)) )
   {
     return STATUS_DEVICE_REMOVED;
   }

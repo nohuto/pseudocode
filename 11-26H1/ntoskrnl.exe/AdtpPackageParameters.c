@@ -609,14 +609,14 @@ LABEL_39:
               AdtpEtwBuildDashString((_QWORD *)(v15 + 16LL * v8));
               goto LABEL_39;
             case 1:
-              if ( !AdtpIsCorrectlyFormedUnicodeString(v12[4 * v19], (__int64)v12[4 * v19]) )
+              if ( !AdtpIsCorrectlyFormedUnicodeString(v12[4 * v19]) )
               {
                 goto LABEL_58;
               }
               goto LABEL_18;
             case 2:
               v22 = (unsigned __int16 *)v12[4 * v19];
-              if ( !AdtpIsCorrectlyFormedUnicodeString(v22, v14) )
+              if ( !AdtpIsCorrectlyFormedUnicodeString(v22) )
               {
                 goto LABEL_58;
               }

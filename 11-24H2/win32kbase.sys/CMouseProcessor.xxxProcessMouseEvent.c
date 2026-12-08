@@ -162,7 +162,7 @@ void __fastcall CMouseProcessor::xxxProcessMouseEvent(CMouseProcessor *this)
           {
             v19 = (v17 & 0x40) != 0 ? 16 : 32;
           }
-          CInputGlobals::UpdateInputGlobals(v18, *((_QWORD *)v34 + 11), 3LL, v34[14], 0, v19);
+          CInputGlobals::UpdateInputGlobals(v18, *((_QWORD *)v34 + 11), 3u, v34[14], 0, v19);
         }
         CMouseProcessor::CMouseRawInput::Initialize((CMouseProcessor *)((char *)this + 4200), &v33);
         v20 = 0;

@@ -8,7 +8,7 @@
  *     xxxCallMsgFilter
  */
 
-__int64 __fastcall NtUserCallMsgFilter(_OWORD *a1, unsigned int a2)
+__int64 __fastcall NtUserCallMsgFilter(_OWORD *a1, int a2)
 {
   _BYTE *v4; // rdx
   __int64 v5; // rdx

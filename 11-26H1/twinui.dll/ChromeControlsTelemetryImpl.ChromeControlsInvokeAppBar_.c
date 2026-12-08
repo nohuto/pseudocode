@@ -16,44 +16,43 @@ void __fastcall ChromeControlsTelemetryImpl::ChromeControlsInvokeAppBar_(__int64
   int (__fastcall *v8)(__int64 *, const WCHAR **); // rbx
   const struct _tlgProvider_t *v9; // rax
   __int64 v10; // r8
-  __int64 v11; // r8
-  __int64 v12; // r9
-  const WCHAR *v13; // [rsp+40h] [rbp-20h] BYREF
-  const WCHAR *v14; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v15; // [rsp+50h] [rbp-10h]
-  __int64 v16; // [rsp+58h] [rbp-8h]
-  __int64 v17; // [rsp+80h] [rbp+20h] BYREF
-  int v18; // [rsp+88h] [rbp+28h] BYREF
+  __int64 v11; // r9
+  const WCHAR *v12; // [rsp+40h] [rbp-20h] BYREF
+  const WCHAR *v13; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v14; // [rsp+50h] [rbp-10h]
+  __int64 v15; // [rsp+58h] [rbp-8h]
+  __int64 v16; // [rsp+80h] [rbp+20h] BYREF
+  int v17; // [rsp+88h] [rbp+28h] BYREF
 
-  v17 = a1;
+  v16 = a1;
   v4 = *a2;
+  v13 = 0LL;
   v14 = 0LL;
   v15 = 0LL;
-  v16 = 0LL;
   v8 = *(int (__fastcall **)(__int64 *, const WCHAR **))(v4 + 32);
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);
+  v14 = -1LL;
   v15 = -1LL;
-  v16 = -1LL;
-  if ( v8(a2, &v14) >= 0 )
+  if ( v8(a2, &v13) >= 0 )
   {
     v9 = WindowManagementLogging::Provider();
     if ( *(_DWORD *)v9 > 5u )
     {
-      if ( tlgKeywordOn((__int64)v9, 0x200000000000LL, v10, v9) )
+      if ( tlgKeywordOn((__int64)v9, 0x200000000000LL) )
       {
-        v13 = v14;
-        LODWORD(v17) = a4;
-        v18 = a3;
+        v12 = v13;
+        LODWORD(v16) = a4;
+        v17 = a3;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-          v12,
-          byte_180487F04,
           v11,
-          v12,
-          &v13,
-          (__int64)&v18,
-          (__int64)&v17);
+          byte_180487F04,
+          v10,
+          v11,
+          &v12,
+          (__int64)&v17,
+          (__int64)&v16);
       }
     }
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v13);
 }

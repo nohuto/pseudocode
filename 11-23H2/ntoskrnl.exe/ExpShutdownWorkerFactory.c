@@ -20,77 +20,73 @@
 char __fastcall ExpShutdownWorkerFactory(char *Object)
 {
   KSPIN_LOCK *v2; // rcx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  PVOID *v5; // rdi
-  __int64 v6; // rsi
-  __int64 *v7; // rdx
-  __int64 v8; // rax
-  char v9; // si
+  PVOID *v3; // rdi
+  __int64 v4; // rsi
+  __int64 v5; // rax
+  char v6; // si
   unsigned __int64 OldIrql; // rbp
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v14; // eax
-  bool v15; // zf
+  int v11; // eax
+  bool v12; // zf
   int IsEnabledDeviceUsage; // eax
-  char *v17; // rcx
+  char *v14; // rcx
   char result; // al
-  _KLOCK_QUEUE_HANDLE v19; // [rsp+50h] [rbp-28h] BYREF
+  _KLOCK_QUEUE_HANDLE v16; // [rsp+50h] [rbp-28h] BYREF
 
   v2 = (KSPIN_LOCK *)*((_QWORD *)Object + 2);
-  memset(&v19, 0, sizeof(v19));
-  KeAcquireInStackQueuedSpinLock(v2, &v19);
-  v5 = (PVOID *)(Object + 72);
-  v6 = 4LL;
+  memset(&v16, 0, sizeof(v16));
+  KeAcquireInStackQueuedSpinLock(v2, &v16);
+  v3 = (PVOID *)(Object + 72);
+  v4 = 4LL;
   *((_DWORD *)Object + 102) = *((_DWORD *)Object + 102) & 0xFFFFFFF8 | 4;
   do
   {
-    if ( *v5 )
+    if ( *v3 )
     {
-      ObfDereferenceObject(*v5);
-      *v5 = 0LL;
+      ObfDereferenceObject(*v3);
+      *v3 = 0LL;
     }
-    ++v5;
-    --v6;
+    ++v3;
+    --v4;
   }
-  while ( v6 );
+  while ( v4 );
   if ( (*((_DWORD *)Object + 102) & 0x200) != 0 )
   {
     ExpLeaveWorkerFactoryAwayMode((__int64 *)Object);
   }
-  v7 = (__int64 *)(Object + 560);
   if ( *((char **)Object + 74) == Object + 424
-    && (unsigned __int8)KiDeregisterObjectWaitBlock((volatile signed __int32 *)Object + 106, v7) )
+    && (unsigned __int8)KiDeregisterObjectWaitBlock((volatile signed __int32 *)Object + 106, (__int64 *)Object + 70) )
   {
     ObfDereferenceObjectWithTag(Object, 'tlfD');
   }
   *(_BYTE *)(*((_QWORD *)Object + 2) + 33LL) = 1;
-  v8 = *((_QWORD *)Object + 2);
+  v5 = *((_QWORD *)Object + 2);
   *((_DWORD *)Object + 95) = 0;
   *((_DWORD *)Object + 94) = 0;
-  if ( !*(_DWORD *)(v8 + 28) || *(_BYTE *)(v8 + 32) )
+  if ( !*(_DWORD *)(v5 + 28) || *(_BYTE *)(v5 + 32) )
   {
-    v9 = 0;
+    v6 = 0;
   }
   else
   {
-    *(_BYTE *)(v8 + 32) = 1;
-    v9 = 1;
+    *(_BYTE *)(v5 + 32) = 1;
+    v6 = 1;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v19, (__int64)v7, v3, v4);
-  OldIrql = v19.OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)&v16);
+  OldIrql = v16.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v19.OldIrql <= 0xFu && CurrentIrql >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v16.OldIrql <= 0xFu && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v14 = ~(unsigned __int16)(-1LL << (v19.OldIrql + 1));
-      v15 = (v14 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v14;
-      if ( v15 )
+      v11 = ~(unsigned __int16)(-1LL << (v16.OldIrql + 1));
+      v12 = (v11 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v11;
+      if ( v12 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
@@ -98,16 +94,16 @@ char __fastcall ExpShutdownWorkerFactory(char *Object)
   }
   __writecr8(OldIrql);
   IsEnabledDeviceUsage = Feature_4114326841__private_IsEnabledDeviceUsage();
-  v17 = Object + 424;
+  v14 = Object + 424;
   if ( IsEnabledDeviceUsage )
   {
-    result = KeDisableTimer2((__int64)v17, 1, 1, 0LL);
+    result = KeDisableTimer2((__int64)v14, 1, 1, 0LL);
   }
   else
   {
-    result = KeCancelTimer2((__int64)v17, 0LL);
+    result = KeCancelTimer2((__int64)v14);
   }
-  if ( v9 )
+  if ( v6 )
   {
     return IoSetIoCompletionEx3(
              *(_QWORD *)(*((_QWORD *)Object + 2) + 8LL),

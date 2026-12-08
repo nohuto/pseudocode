@@ -16,7 +16,7 @@ void __fastcall PerfControlCpc(__int64 a1, __int64 a2, char a3, char a4)
   unsigned __int64 v10; // rax
   unsigned __int64 v11; // rax
   unsigned __int64 v12; // rax
-  __int64 v13; // rdx
+  unsigned __int64 v13; // rdx
 
   if ( a3 || a4 )
   {

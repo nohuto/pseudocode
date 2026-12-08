@@ -27,7 +27,7 @@ signed __int64 *__fastcall ExAcquireCacheAwarePushLockSharedEx(
   }
   else
   {
-    v4 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v4 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   }
   v5 = *(signed __int64 **)(BugCheckParameter2 + 8LL * (KeGetPcr()->Prcb.Number & 0x1F));
   if ( _InterlockedCompareExchange64(v5, 17LL, 0LL) )

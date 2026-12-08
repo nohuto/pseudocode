@@ -17,15 +17,8 @@ __int64 __fastcall ValidateHwndIAMComponetUIAware(__int64 a1)
   const struct tagWND *v5; // rdi
   const struct tagTHREADINFO *v6; // rax
   __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  int v10; // eax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
+  int v8; // eax
+  __int64 v9; // rdx
   struct tagWND *Host; // rbp
 
   v2 = PtiCurrent();
@@ -41,11 +34,11 @@ __int64 __fastcall ValidateHwndIAMComponetUIAware(__int64 a1)
   }
   v5 = (const struct tagWND *)ValidateHwnd(a1);
   v6 = PtiCurrent();
-  LOBYTE(v10) = IAMThreadAccessGranted(v6, v7, v8, v9);
-  if ( v10
+  LOBYTE(v8) = IAMThreadAccessGranted(v6, v7);
+  if ( v8
     || v5
-    && (unsigned int)CoreWindowProp::IsComponent(v5, v11, v12, v13)
-    && (Host = CoreWindowProp::GetHost(v5, v14, v15, v16)) != 0LL
+    && (unsigned int)CoreWindowProp::IsComponent(v5, v9)
+    && (Host = CoreWindowProp::GetHost(v5)) != 0LL
     && *(_QWORD *)(*((_QWORD *)Host + 2) + 456LL) == *((_QWORD *)PtiCurrent() + 57) )
   {
     if ( v4 )

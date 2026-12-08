@@ -408,7 +408,7 @@ __int64 __fastcall ComputeRGBLUTAA(__int64 a1, __int128 *a2, int *a3)
             {
               v64 = v61;
             }
-            v65 = U64DivU32RoundUp((v60 >> 28) | (16 * v64), v62, 0xFFu, v60 >> 28);
+            v65 = U64DivU32RoundUp((v60 >> 28) | (16 * v64), v62, 0xFFu);
             v54 = v112;
           }
         }

@@ -54,36 +54,35 @@ __int64 __fastcall MiCopyPagesIntoEnclave(
   unsigned __int64 v19; // rbx
   __int64 PteAddress; // rdi
   int v21; // ecx
-  __int64 v22; // rcx
   char *PoolMm; // r14
   int CurrentProcessorColor; // eax
-  unsigned __int64 v26; // r8
-  unsigned int v27; // r12d
-  size_t v28; // r8
-  char *v29; // r15
+  unsigned __int64 v25; // r8
+  unsigned int v26; // r12d
+  size_t v27; // r8
+  char *v28; // r15
   __int64 PageForEnclave; // rax
-  __int64 v31; // r12
+  __int64 v30; // r12
   unsigned __int64 PteFromCopyList; // rbx
   unsigned __int64 ValidPte; // rax
-  int v34; // [rsp+30h] [rbp-1D8h]
-  int v35; // [rsp+34h] [rbp-1D4h]
-  unsigned __int64 v36; // [rsp+38h] [rbp-1D0h]
-  char v37; // [rsp+40h] [rbp-1C8h]
-  unsigned __int64 v40; // [rsp+60h] [rbp-1A8h]
+  int v33; // [rsp+30h] [rbp-1D8h]
+  int v34; // [rsp+34h] [rbp-1D4h]
+  unsigned __int64 v35; // [rsp+38h] [rbp-1D0h]
+  char v36; // [rsp+40h] [rbp-1C8h]
+  unsigned __int64 v39; // [rsp+60h] [rbp-1A8h]
   __int64 VmPartition; // [rsp+70h] [rbp-198h]
-  __int64 v42; // [rsp+88h] [rbp-180h]
-  __int128 v43; // [rsp+90h] [rbp-178h] BYREF
-  unsigned __int64 v44; // [rsp+A0h] [rbp-168h]
-  __int128 v45; // [rsp+A8h] [rbp-160h] BYREF
-  __int64 v46; // [rsp+B8h] [rbp-150h]
-  _OWORD v47[3]; // [rsp+C0h] [rbp-148h] BYREF
+  __int64 v41; // [rsp+88h] [rbp-180h]
+  __int128 v42; // [rsp+90h] [rbp-178h] BYREF
+  unsigned __int64 v43; // [rsp+A0h] [rbp-168h]
+  __int128 v44; // [rsp+A8h] [rbp-160h] BYREF
+  __int64 v45; // [rsp+B8h] [rbp-150h]
+  _OWORD v46[3]; // [rsp+C0h] [rbp-148h] BYREF
   struct _MDL MemoryDescriptorList; // [rsp+F0h] [rbp-118h] BYREF
 
-  v36 = a4;
+  v35 = a4;
   v11 = (unsigned __int64)Source;
-  memset(v47, 0, sizeof(v47));
+  memset(v46, 0, sizeof(v46));
+  v44 = 0LL;
   v45 = 0LL;
-  v46 = 0LL;
   memset_0(&MemoryDescriptorList, 0, 0xB8uLL);
   ProtectionMask = MiMakeProtectionMask(a7 & 0x5FFFFFFF);
   if ( (ProtectionMask & 7) == 0 || ProtectionMask > 7 || (ProtectionMask & 5) == 5 )
@@ -110,119 +109,119 @@ __int64 __fastcall MiCopyPagesIntoEnclave(
   {
     v16 = ProtectionMask;
   }
-  v35 = v16;
-  KiStackAttachProcess(a1, 0, (__int64)v47);
+  v34 = v16;
+  KiStackAttachProcess(a1, 0, (__int64)v46);
   v17 = MiComputePageCommitment(a4, a4 + a6 - 1, a2, 0LL, 0LL);
   v18 = v17 != 0 ? 0xC0000018 : 0;
-  KiUnstackDetachProcess((__int64)v47, 0);
+  KiUnstackDetachProcess((__int64)v46, 0);
   if ( v17 )
   {
     return (unsigned int)v18;
   }
   v19 = (a6 >> 12) + ((a6 & 0xFFF) != 0);
-  PteAddress = MiGetPteAddress(v36);
-  v40 = PteAddress;
+  PteAddress = MiGetPteAddress(v35);
+  v39 = PteAddress;
   v21 = (a6 >> 12) + ((a6 & 0xFFF) != 0);
   if ( v19 > 0x14 )
   {
     v21 = 20;
   }
-  MiCreatePteCopyList(v21 + 1, (__int64)&v45);
-  if ( DWORD1(v45) )
+  MiCreatePteCopyList(v21 + 1, (__int64)&v44);
+  if ( DWORD1(v44) )
   {
     PoolMm = 0LL;
     if ( ((unsigned __int16)Source & 0xFFF) == 0
-      || (CurrentProcessorColor = MmGetCurrentProcessorColor(v22),
+      || (CurrentProcessorColor = MmGetCurrentProcessorColor(),
           (PoolMm = (char *)ExAllocatePoolMm(256LL, 0x10000LL, 1145400653LL, CurrentProcessorColor | 0x80000000)) != 0LL) )
     {
-      v37 = v15 | v14;
-      v44 = PteAddress + 8 * (v19 - 1);
+      v36 = v15 | v14;
+      v43 = PteAddress + 8 * (v19 - 1);
       VmPartition = MiGetVmPartition((__int64)&a1[2].ReadyListHead.Blink);
       v18 = 0;
       *a8 = 0LL;
-      v42 = (__int64)(*(_QWORD *)(a2 + 88) << 25) >> 16;
-      while ( v40 <= v26 )
+      v41 = (__int64)(*(_QWORD *)(a2 + 88) << 25) >> 16;
+      while ( v39 <= v25 )
       {
-        v27 = 16;
-        v34 = 16;
-        if ( (unsigned __int64)((__int64)(v26 - v40 + 8) >> 3) < 0x10 )
+        v26 = 16;
+        v33 = 16;
+        if ( (unsigned __int64)((__int64)(v25 - v39 + 8) >> 3) < 0x10 )
         {
-          v27 = (__int64)(v26 - v40 + 8) >> 3;
-          v34 = v27;
+          v26 = (__int64)(v25 - v39 + 8) >> 3;
+          v33 = v26;
         }
         if ( PoolMm )
         {
-          v28 = (unsigned __int64)v27 << 12;
+          v27 = (unsigned __int64)v26 << 12;
           if ( a3 )
           {
-            RtlCopyFromUser(PoolMm, (volatile void *)v11, v28);
+            RtlCopyFromUser(PoolMm, (volatile void *)v11, v27);
           }
           else
           {
-            RtlCopyVolatileMemory(PoolMm, (const volatile void *)v11, v28);
+            RtlCopyVolatileMemory(PoolMm, (const volatile void *)v11, v27);
           }
-          v29 = PoolMm;
+          v28 = PoolMm;
         }
         else if ( a3 == 1 )
         {
-          ProbeForRead((volatile void *)v11, (unsigned __int64)v27 << 12, 1u);
+          ProbeForRead((volatile void *)v11, (unsigned __int64)v26 << 12, 1u);
           MemoryDescriptorList.Next = 0LL;
-          MemoryDescriptorList.Size = 8 * (((((unsigned __int64)v27 << 12) | v11 & 0xFFF) + 4095) >> 12) + 48;
+          MemoryDescriptorList.Size = 8 * (((((unsigned __int64)v26 << 12) | v11 & 0xFFF) + 4095) >> 12) + 48;
           MemoryDescriptorList.MdlFlags = 0;
           MemoryDescriptorList.StartVa = (PVOID)(v11 & 0xFFFFFFFFFFFFF000uLL);
           MemoryDescriptorList.ByteOffset = v11 & 0xFFF;
-          MemoryDescriptorList.ByteCount = v27 << 12;
-          v43 = 0LL;
-          v18 = MiProbeAndLockPages((__int64)&MemoryDescriptorList, &v43);
+          MemoryDescriptorList.ByteCount = v26 << 12;
+          v42 = 0LL;
+          v18 = MiProbeAndLockPages((__int64)&MemoryDescriptorList, &v42);
           if ( v18 < 0 )
           {
             break;
           }
-          v29 = (char *)MmMapLockedPagesSpecifyCache(&MemoryDescriptorList, 0, MmCached, 0LL, 0, 0xC0000000);
-          if ( !v29 )
+          v28 = (char *)MmMapLockedPagesSpecifyCache(&MemoryDescriptorList, 0, MmCached, 0LL, 0, 0xC0000000);
+          if ( !v28 )
           {
             goto LABEL_15;
           }
         }
         else
         {
-          v29 = (char *)v11;
+          v28 = (char *)v11;
         }
-        *(_QWORD *)&v43 = ((unsigned __int64)v27 << 12) + v11;
-        KiStackAttachProcess(a1, 0, (__int64)v47);
-        while ( v27 )
+        *(_QWORD *)&v42 = ((unsigned __int64)v26 << 12) + v11;
+        KiStackAttachProcess(a1, 0, (__int64)v46);
+        while ( v26 )
         {
           PageForEnclave = MiGetPageForEnclave(a2, VmPartition);
-          v31 = PageForEnclave;
+          v30 = PageForEnclave;
           if ( PageForEnclave == -1 )
           {
             v18 = -1073741801;
             break;
           }
-          PteFromCopyList = MiGetPteFromCopyList((unsigned int *)&v45, PageForEnclave, -1LL);
-          v18 = KeAddEnclavePage(v42, (__int64)v29, (__int64)(PteFromCopyList << 25) >> 16, v36, v37, a9);
+          PteFromCopyList = MiGetPteFromCopyList((unsigned int *)&v44, PageForEnclave, -1LL);
+          v18 = KeAddEnclavePage(v41, (__int64)v28, (__int64)(PteFromCopyList << 25) >> 16, v35, v36, a9);
           *(_QWORD *)PteFromCopyList = 0LL;
           if ( v18 < 0 )
           {
-            MiReturnEnclavePage(v31);
+            MiReturnEnclavePage(v30);
             break;
           }
-          MiInitializeEnclavePfn(v31, v40, v35, 0);
-          ValidPte = MiMakeValidPte(v40, v31, v35 | 0x80000000);
-          MiWriteEnclavePte(v40, ValidPte, a2, 0, 1);
-          v29 += 4096;
-          v36 += 4096LL;
-          v40 += 8LL;
-          v27 = --v34;
+          MiInitializeEnclavePfn(v30, v39, v34, 0);
+          ValidPte = MiMakeValidPte(v39, v30, v34 | 0x80000000);
+          MiWriteEnclavePte(v39, ValidPte, a2, 0, 1);
+          v28 += 4096;
+          v35 += 4096LL;
+          v39 += 8LL;
+          v26 = --v33;
           *a8 += 4096LL;
         }
         if ( (MemoryDescriptorList.MdlFlags & 2) != 0 )
         {
           MmUnlockPages(&MemoryDescriptorList);
         }
-        KiUnstackDetachProcess((__int64)v47, 0);
-        v11 = v43;
-        v26 = v44;
+        KiUnstackDetachProcess((__int64)v46, 0);
+        v11 = v42;
+        v25 = v43;
       }
     }
     else
@@ -238,7 +237,7 @@ LABEL_15:
     {
       ExFreePoolWithTag(PoolMm, 0);
     }
-    MiReleasePteCopyList((__int64)&v45);
+    MiReleasePteCopyList((__int64)&v44);
     return (unsigned int)v18;
   }
   return 3221225626LL;

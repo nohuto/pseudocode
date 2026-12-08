@@ -69,7 +69,7 @@ __int64 __fastcall ForwardTouchMessage(
   }
   if ( !v18 || (v21 = v19 - 683) == 0 || (v22 = v21 - 1) == 0 || v22 == 8 )
   {
-    FreeTouchInputInfo(v17, 1LL);
+    FreeTouchInputInfo(v17);
   }
   return v18;
 }

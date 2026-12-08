@@ -94,7 +94,7 @@ void __noreturn PopGracefulShutdown()
     }
   }
   TmShutdownSystem();
-  CmShutdownSystem(0LL);
+  CmShutdownSystem();
   ExShutdownSystem(0LL);
   PopDiagTraceEventNoPayload(&POP_ETW_EVENT_IOSHUTDOWNSYSTEM_START);
   IoShutdownSystem(0);
@@ -110,8 +110,8 @@ void __noreturn PopGracefulShutdown()
     ObShutdownSystem(0);
   }
   PopDiagTraceEventNoPayload(&POP_ETW_EVENT_CMSHUTDOWNSYSTEM_START);
-  CmShutdownSystem(1LL);
-  CmShutdownSystem(2LL);
+  CmShutdownSystem();
+  CmShutdownSystem();
   PopDiagTraceEventNoPayload(&POP_ETW_EVENT_CMSHUTDOWNSYSTEM_STOP);
   if ( PopDiagHandleRegistered )
   {

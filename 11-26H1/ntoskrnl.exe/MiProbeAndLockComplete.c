@@ -32,7 +32,7 @@ void __fastcall MiProbeAndLockComplete(__int64 *a1, int a2, int a3)
     }
     if ( (unsigned int)MiGetSystemRegionType(v8) == 4 && DifObjTrkIsKvEnabledForPlugin(0x38u) )
     {
-      DifObjTrkInsertItem(v9, v8, v7->ByteCount, (__int64)v7);
+      DifObjTrkInsertItem(v9, v8, v7->ByteCount);
     }
   }
   if ( a2 < 0 )

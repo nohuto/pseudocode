@@ -112,7 +112,7 @@ __int64 __fastcall HampHostRegisterProcess(
         }
         while ( v21 );
         *((_QWORD *)a1 + 84) = v19;
-        HampHostChangeAppTerminateReason((__int64)a1, 6912, 0LL);
+        HampHostChangeAppTerminateReason((__int64)a1, 6912);
         if ( !(unsigned int)HampHostCanRegisterProcess(a1, v18) )
         {
           LODWORD(a8) = 0;

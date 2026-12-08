@@ -11,259 +11,257 @@
  *     GetLocalMachineRegistryDWORDValues
  */
 
-__int64 __fastcall ReadPointerDeviceSettingsFull(int a1, __int64 a2, __int64 a3)
+__int64 __fastcall ReadPointerDeviceSettingsFull(__int64 a1, __int64 a2)
 {
-  unsigned int v5; // ebp
+  int v3; // ebx
+  unsigned int v4; // ebp
   __int64 UserSessionState; // rax
-  const unsigned __int16 *v7; // rdx
-  __int64 v8; // rcx
-  unsigned __int16 *v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // r14
+  const unsigned __int16 *v6; // rdx
+  __int64 v7; // rcx
+  unsigned __int16 *v8; // r8
+  __int64 v9; // r14
+  int v10; // ebx
+  int v11; // ebx
   int v12; // ebx
   int v13; // ebx
-  int v14; // ebx
-  int v15; // ebx
-  __int64 v16; // rbp
-  int v17; // edx
-  int v18; // ecx
-  __int64 v19; // r8
-  unsigned int v20; // eax
-  int v21; // esi
-  int v22; // r14d
-  int v23; // edx
-  int v24; // ecx
-  __int64 v25; // r8
-  unsigned int v26; // eax
-  int v27; // edx
-  int v28; // ecx
-  __int64 v29; // r8
-  int v30; // esi
-  _DWORD *v32; // rsi
+  __int64 v14; // rbp
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  unsigned int v17; // eax
+  int v18; // esi
+  int v19; // r14d
+  __int64 v20; // rdx
+  __int64 v21; // rcx
+  unsigned int v22; // eax
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  int v25; // esi
+  _DWORD *v27; // rsi
+  int v28; // eax
+  int v29; // eax
+  int v30; // eax
+  int v31; // eax
+  int v32; // eax
   int v33; // eax
   int v34; // eax
-  int v35; // eax
-  int v36; // eax
+  __int64 v35; // rsi
+  int LocalMachineRegistryDWORDValues; // eax
   int v37; // eax
   int v38; // eax
   int v39; // eax
-  __int64 v40; // rsi
-  int LocalMachineRegistryDWORDValues; // eax
+  int v40; // eax
+  int v41; // eax
   int v42; // eax
-  int v43; // eax
+  unsigned int v43; // eax
   int v44; // eax
   int v45; // eax
   int v46; // eax
-  int v47; // eax
-  unsigned int v48; // eax
-  int v49; // eax
-  int v50; // eax
-  int v51; // eax
-  __int128 v53; // [rsp+20h] [rbp-28h] BYREF
-  __int128 v54; // [rsp+30h] [rbp-18h]
+  __int128 v48; // [rsp+20h] [rbp-28h] BYREF
+  __int128 v49; // [rsp+30h] [rbp-18h]
 
-  v5 = 0;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  v11 = UserSessionState;
-  v12 = a1 - 148;
-  if ( !v12 )
+  v3 = a1;
+  v4 = 0;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v9 = UserSessionState;
+  v10 = v3 - 148;
+  if ( !v10 )
   {
     if ( !*(_DWORD *)(UserSessionState + 19392) )
     {
-      LoadPointerDevicePenSettings(v8, (__int64)v7, (__int64)v9, v10);
+      LoadPointerDevicePenSettings(v7, (__int64)v6);
     }
-    v40 = *(_QWORD *)(v11 + 19400);
-    *(_QWORD *)&v53 = L"PreventFlicks";
-    *((_QWORD *)&v53 + 1) = 0LL;
-    v54 = *(_OWORD *)(v40 + 96);
+    v35 = *(_QWORD *)(v9 + 19400);
+    *(_QWORD *)&v48 = L"PreventFlicks";
+    *((_QWORD *)&v48 + 1) = 0LL;
+    v49 = *(_OWORD *)(v35 + 96);
     LocalMachineRegistryDWORDValues = GetLocalMachineRegistryDWORDValues(
-                                        v8,
+                                        v7,
                                         (size_t)L"\\Software\\Policies\\Microsoft\\TabletPC",
-                                        &v53);
-    if ( HIDWORD(v53) )
+                                        &v48);
+    if ( HIDWORD(v48) )
     {
       if ( LocalMachineRegistryDWORDValues >= 0 )
       {
 LABEL_49:
-        v42 = *(_DWORD *)(v40 + 12);
+        v37 = *(_DWORD *)(v35 + 12);
+        if ( v37 == -1 )
+        {
+          v37 = *(_DWORD *)(v35 + 8);
+        }
+        *(_DWORD *)a2 = v37;
+        v38 = *(_DWORD *)(v35 + 28);
+        if ( v38 == -1 )
+        {
+          v38 = *(_DWORD *)(v35 + 24);
+        }
+        *(_DWORD *)(a2 + 4) = v38;
+        v39 = *(_DWORD *)(v35 + 44);
+        if ( v39 == -1 )
+        {
+          v39 = *(_DWORD *)(v35 + 40);
+        }
+        *(_DWORD *)(a2 + 8) = v39;
+        v40 = *(_DWORD *)(v35 + 60);
+        if ( v40 == -1 )
+        {
+          v40 = *(_DWORD *)(v35 + 56);
+        }
+        *(_DWORD *)(a2 + 12) = v40;
+        v41 = *(_DWORD *)(v35 + 76);
+        if ( v41 == -1 )
+        {
+          v41 = *(_DWORD *)(v35 + 72);
+        }
+        *(_DWORD *)(a2 + 16) = v41;
+        v42 = *(_DWORD *)(v35 + 92);
         if ( v42 == -1 )
         {
-          v42 = *(_DWORD *)(v40 + 8);
+          v42 = *(_DWORD *)(v35 + 88);
         }
-        *(_DWORD *)a2 = v42;
-        v43 = *(_DWORD *)(v40 + 28);
-        if ( v43 == -1 )
+        *(_DWORD *)(a2 + 20) = v42;
+        v43 = DWORD2(v49);
+        if ( v4 != -1 )
         {
-          v43 = *(_DWORD *)(v40 + 24);
+          v43 = v4;
         }
-        *(_DWORD *)(a2 + 4) = v43;
-        v44 = *(_DWORD *)(v40 + 44);
+        *(_DWORD *)(a2 + 24) = v43;
+        v44 = *(_DWORD *)(v35 + 124);
         if ( v44 == -1 )
         {
-          v44 = *(_DWORD *)(v40 + 40);
+          v44 = *(_DWORD *)(v35 + 120);
         }
-        *(_DWORD *)(a2 + 8) = v44;
-        v45 = *(_DWORD *)(v40 + 60);
+        *(_DWORD *)(a2 + 28) = v44;
+        v45 = *(_DWORD *)(v35 + 140);
         if ( v45 == -1 )
         {
-          v45 = *(_DWORD *)(v40 + 56);
+          v45 = *(_DWORD *)(v35 + 136);
         }
-        *(_DWORD *)(a2 + 12) = v45;
-        v46 = *(_DWORD *)(v40 + 76);
+        *(_DWORD *)(a2 + 32) = v45;
+        v46 = *(_DWORD *)(v35 + 156);
         if ( v46 == -1 )
         {
-          v46 = *(_DWORD *)(v40 + 72);
+          v46 = *(_DWORD *)(v35 + 152);
         }
-        *(_DWORD *)(a2 + 16) = v46;
-        v47 = *(_DWORD *)(v40 + 92);
-        if ( v47 == -1 )
-        {
-          v47 = *(_DWORD *)(v40 + 88);
-        }
-        *(_DWORD *)(a2 + 20) = v47;
-        v48 = DWORD2(v54);
-        if ( v5 != -1 )
-        {
-          v48 = v5;
-        }
-        *(_DWORD *)(a2 + 24) = v48;
-        v49 = *(_DWORD *)(v40 + 124);
-        if ( v49 == -1 )
-        {
-          v49 = *(_DWORD *)(v40 + 120);
-        }
-        *(_DWORD *)(a2 + 28) = v49;
-        v50 = *(_DWORD *)(v40 + 140);
-        if ( v50 == -1 )
-        {
-          v50 = *(_DWORD *)(v40 + 136);
-        }
-        *(_DWORD *)(a2 + 32) = v50;
-        v51 = *(_DWORD *)(v40 + 156);
-        if ( v51 == -1 )
-        {
-          v51 = *(_DWORD *)(v40 + 152);
-        }
-        *(_DWORD *)(a2 + 36) = v51;
+        *(_DWORD *)(a2 + 36) = v46;
         return 1;
       }
     }
-    else if ( (unsigned int)GetDWORDSettingValues(6LL, (__int64)&v53, 1LL) && HIDWORD(v53) == 1 )
+    else if ( (unsigned int)GetDWORDSettingValues(6LL, (__int64)&v48, 1LL) && HIDWORD(v48) == 1 )
     {
       goto LABEL_49;
     }
-    v5 = HIDWORD(v54);
+    v4 = HIDWORD(v49);
     goto LABEL_49;
   }
-  v13 = v12 - 2;
-  if ( !v13 )
+  v11 = v10 - 2;
+  if ( !v11 )
   {
-    v32 = *(_DWORD **)(UserSessionState + 19224);
+    v27 = *(_DWORD **)(UserSessionState + 19224);
     if ( !*(_DWORD *)(UserSessionState + 19216) )
     {
       GetDWORDSettingValues(7LL, *(_QWORD *)(UserSessionState + 19224), 7LL);
     }
-    v33 = v32[3];
+    v28 = v27[3];
+    if ( v28 == -1 )
+    {
+      v28 = v27[2];
+    }
+    *(_DWORD *)a2 = v28;
+    v29 = v27[7];
+    if ( v29 == -1 )
+    {
+      v29 = v27[6];
+    }
+    *(_DWORD *)(a2 + 4) = v29;
+    v30 = v27[11];
+    if ( v30 == -1 )
+    {
+      v30 = v27[10];
+    }
+    *(_DWORD *)(a2 + 8) = v30;
+    v31 = v27[15];
+    if ( v31 == -1 )
+    {
+      v31 = v27[14];
+    }
+    *(_DWORD *)(a2 + 12) = v31;
+    v32 = v27[19];
+    if ( v32 == -1 )
+    {
+      v32 = v27[18];
+    }
+    *(_DWORD *)(a2 + 16) = v32;
+    v33 = v27[23];
     if ( v33 == -1 )
     {
-      v33 = v32[2];
+      v33 = v27[22];
     }
-    *(_DWORD *)a2 = v33;
-    v34 = v32[7];
+    *(_DWORD *)(a2 + 20) = v33;
+    v34 = v27[27];
     if ( v34 == -1 )
     {
-      v34 = v32[6];
+      v34 = v27[26];
     }
-    *(_DWORD *)(a2 + 4) = v34;
-    v35 = v32[11];
-    if ( v35 == -1 )
-    {
-      v35 = v32[10];
-    }
-    *(_DWORD *)(a2 + 8) = v35;
-    v36 = v32[15];
-    if ( v36 == -1 )
-    {
-      v36 = v32[14];
-    }
-    *(_DWORD *)(a2 + 12) = v36;
-    v37 = v32[19];
-    if ( v37 == -1 )
-    {
-      v37 = v32[18];
-    }
-    *(_DWORD *)(a2 + 16) = v37;
-    v38 = v32[23];
-    if ( v38 == -1 )
-    {
-      v38 = v32[22];
-    }
-    *(_DWORD *)(a2 + 20) = v38;
-    v39 = v32[27];
-    if ( v39 == -1 )
-    {
-      v39 = v32[26];
-    }
-    *(_DWORD *)(a2 + 24) = v39;
+    *(_DWORD *)(a2 + 24) = v34;
     return 1;
   }
-  v14 = v13 - 2;
-  if ( !v14 )
+  v12 = v11 - 2;
+  if ( !v12 )
   {
-    return GetFlickMap((struct tagFLICK_MAP *)a2, (int)v7, (__int64)v9);
+    return GetFlickMap((struct tagFLICK_MAP *)a2, (__int64)v6);
   }
-  v15 = v14 - 2;
-  if ( !v15 )
+  v13 = v12 - 2;
+  if ( !v13 )
   {
     return GetCustomFlick((GUID *)a2);
   }
-  if ( v15 == 2 )
+  if ( v13 == 2 )
   {
     if ( !*(_DWORD *)(UserSessionState + 19664)
-      && (int)CreatePredictionSettings(*(struct tagDEVICECONFIG_SETTING **)(UserSessionState + 19672), v7, v9) >= 0 )
+      && (int)CreatePredictionSettings(*(struct tagDEVICECONFIG_SETTING **)(UserSessionState + 19672), v6, v8) >= 0 )
     {
-      *(_DWORD *)(v11 + 19664) = 1;
+      *(_DWORD *)(v9 + 19664) = 1;
     }
-    if ( *(_DWORD *)(v11 + 19664) == 1 )
+    if ( *(_DWORD *)(v9 + 19664) == 1 )
     {
-      v16 = *(_QWORD *)(v11 + 19672);
-      GetPredictionSettings((struct tagDEVICECONFIG_SETTING *)v16, v7, v9);
-      v20 = *(_DWORD *)(v16 + 12);
-      v21 = 60;
-      if ( v20 == -1 )
+      v14 = *(_QWORD *)(v9 + 19672);
+      GetPredictionSettings((struct tagDEVICECONFIG_SETTING *)v14, v6, v8);
+      v17 = *(_DWORD *)(v14 + 12);
+      v18 = 60;
+      if ( v17 == -1 )
       {
-        v22 = *(_DWORD *)(v16 + 8);
+        v19 = *(_DWORD *)(v14 + 8);
       }
       else
       {
-        v22 = 60;
-        if ( v20 <= 0x3C )
+        v19 = 60;
+        if ( v17 <= 0x3C )
         {
-          v22 = *(_DWORD *)(v16 + 12);
+          v19 = *(_DWORD *)(v14 + 12);
         }
       }
-      *(_DWORD *)(a2 + 4) = v22;
-      *(_DWORD *)(W32GetUserSessionState(v18, v17, v19) + 20096) = v22;
-      v26 = *(_DWORD *)(v16 + 28);
-      if ( v26 == -1 )
+      *(_DWORD *)(a2 + 4) = v19;
+      *(_DWORD *)(W32GetUserSessionState(v16, v15) + 20096) = v19;
+      v22 = *(_DWORD *)(v14 + 28);
+      if ( v22 == -1 )
       {
-        v21 = *(_DWORD *)(v16 + 24);
+        v18 = *(_DWORD *)(v14 + 24);
       }
-      else if ( v26 <= 0x3C )
+      else if ( v22 <= 0x3C )
       {
-        v21 = *(_DWORD *)(v16 + 28);
+        v18 = *(_DWORD *)(v14 + 28);
       }
-      *(_DWORD *)(a2 + 8) = v21;
-      *(_DWORD *)(W32GetUserSessionState(v24, v23, v25) + 20100) = v21;
-      v30 = *(_DWORD *)(v16 + 44);
-      if ( v30 == -1 )
+      *(_DWORD *)(a2 + 8) = v18;
+      *(_DWORD *)(W32GetUserSessionState(v21, v20) + 20100) = v18;
+      v25 = *(_DWORD *)(v14 + 44);
+      if ( v25 == -1 )
       {
-        v30 = *(_DWORD *)(v16 + 40);
+        v25 = *(_DWORD *)(v14 + 40);
       }
-      *(_DWORD *)(a2 + 12) = v30;
-      *(_DWORD *)(W32GetUserSessionState(v28, v27, v29) + 20104) = v30;
+      *(_DWORD *)(a2 + 12) = v25;
+      *(_DWORD *)(W32GetUserSessionState(v24, v23) + 20104) = v25;
       return 1;
     }
   }
-  return v5;
+  return v4;
 }

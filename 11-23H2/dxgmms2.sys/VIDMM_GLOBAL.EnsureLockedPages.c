@@ -31,15 +31,7 @@ void __fastcall VIDMM_GLOBAL::EnsureLockedPages(
   {
     _InterlockedIncrement(&dword_1C00768D0);
     WdLogSingleEntry1(6LL, 25403LL);
-    DxgkLogInternalTriageEvent(
-      v9,
-      262145LL,
-      v10,
-      (__int64)L"Failed to allocate VIDMM_DEFERRED_UNLOCK",
-      25403LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v9, 262145LL, v10);
 LABEL_5:
     g_DxgMmsBugcheckExportIndex = 1;
     WdLogSingleEntry5(0LL, 270LL, 55LL, 0LL, 0LL, 0LL);

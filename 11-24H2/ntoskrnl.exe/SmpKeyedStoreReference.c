@@ -25,7 +25,7 @@ __int64 __fastcall SmpKeyedStoreReference(signed __int64 *BugCheckParameter2, __
   CurrentThread = KeGetCurrentThread();
   v6 = -1;
   --CurrentThread->KernelApcDisable;
-  v7 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
   if ( _InterlockedCompareExchange64(BugCheckParameter2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(BugCheckParameter2, 0, v7, (__int64)BugCheckParameter2);

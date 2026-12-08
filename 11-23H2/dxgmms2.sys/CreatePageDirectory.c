@@ -35,29 +35,13 @@ struct VIDMM_ALLOC **__fastcall CreatePageDirectory(struct CVirtualAddressAlloca
       return v9;
     }
     WdLogSingleEntry1(1LL, 4914LL);
-    DxgkLogInternalTriageEvent(
-      v11,
-      0x40000LL,
-      v12,
-      (__int64)L"Failed to initialize a page directory",
-      4914LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v11, 0x40000LL, v12);
     VIDMM_PAGE_DIRECTORY::DestroyPageDirectory(v9, a1, 0LL);
   }
   else
   {
     WdLogSingleEntry1(1LL, 4908LL);
-    DxgkLogInternalTriageEvent(
-      v13,
-      0x40000LL,
-      v14,
-      (__int64)L"Failed to allocate memory for a page directory",
-      4908LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v13, 0x40000LL, v14);
   }
   return 0LL;
 }

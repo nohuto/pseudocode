@@ -31,62 +31,57 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowSourceManager::_Ge
 {
   unsigned int v4; // r12d
   void *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  volatile signed __int64 *v8; // rbx
+  volatile signed __int64 *v6; // rbx
   int ResourceStringById; // edi
-  HSTRING v10; // rbx
-  HSTRING *v11; // r8
+  HSTRING v8; // rbx
+  HSTRING *v9; // r8
   const unsigned __int16 *StringRawBuffer; // rax
-  SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO *v13; // rcx
-  SystemSettings::Personalization::CSlideshowSingleton *v14; // rcx
-  __int64 v15; // r14
+  SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO *v11; // rcx
+  SystemSettings::Personalization::CSlideshowSingleton *v12; // rcx
+  __int64 v13; // r14
+  __int64 v14; // rax
+  bool v15; // cf
   __int64 v16; // rax
-  bool v17; // cf
-  __int64 v18; // rax
-  char *v19; // rax
-  HSTRING *v20; // rcx
-  char *v21; // rdi
-  unsigned int *v22; // r14
-  const WCHAR *v23; // rdx
-  unsigned int v24; // r15d
-  SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO *v25; // rcx
-  struct ILSCSlideshowFeedManager *v27; // [rsp+30h] [rbp-20h] BYREF
-  struct IInspectable *v28; // [rsp+38h] [rbp-18h] BYREF
-  unsigned __int16 **v29; // [rsp+40h] [rbp-10h] BYREF
-  unsigned __int16 **v30; // [rsp+48h] [rbp-8h] BYREF
-  void *v31; // [rsp+98h] [rbp+48h] BYREF
-  volatile signed __int64 *v32; // [rsp+A0h] [rbp+50h] BYREF
+  char *v17; // rax
+  HSTRING *v18; // rcx
+  char *v19; // rdi
+  unsigned int *v20; // r14
+  const WCHAR *v21; // rdx
+  unsigned int v22; // r15d
+  SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO *v23; // rcx
+  struct ILSCSlideshowFeedManager *v25; // [rsp+30h] [rbp-20h] BYREF
+  struct IInspectable *v26; // [rsp+38h] [rbp-18h] BYREF
+  unsigned __int16 **v27; // [rsp+40h] [rbp-10h] BYREF
+  unsigned __int16 **v28; // [rsp+48h] [rbp-8h] BYREF
+  void *v29; // [rsp+98h] [rbp+48h] BYREF
+  volatile signed __int64 *v30; // [rsp+A0h] [rbp+50h] BYREF
   HSTRING string; // [rsp+A8h] [rbp+58h] BYREF
 
   v4 = 0;
   *a2 = 0LL;
-  v32 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v32);
-  v32 = 0LL;
+  v30 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v30);
+  v30 = 0LL;
   v5 = operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-  v31 = v5;
-  v8 = 0LL;
+  v29 = v5;
+  v6 = 0LL;
   if ( v5 )
   {
-    v8 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                      (__int64)v5,
-                                      v6,
-                                      v7);
-    v31 = 0LL;
+    v6 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v5);
+    v29 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v31);
-  if ( v8 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v29);
+  if ( v6 )
   {
-    v32 = v8;
+    v30 = v6;
     ResourceStringById = 0;
   }
   else
   {
     ResourceStringById = -2147024882;
   }
-  v28 = 0LL;
-  v10 = 0LL;
+  v26 = 0LL;
+  v8 = 0LL;
   string = 0LL;
   if ( ResourceStringById >= 0 )
   {
@@ -96,175 +91,175 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowSourceManager::_Ge
                            (SystemSettings::DataModel *)L"SystemSettings_Personalize_LockScreenSlideshowSource_FeedList_Us"
                                                          "eLocalFoldersEntry",
                            &string,
-                           v11);
+                           v9);
     if ( ResourceStringById < 0 )
     {
-      v10 = string;
+      v8 = string;
     }
     else
     {
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v28);
-      v10 = string;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+      v8 = string;
       StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-      ResourceStringById = SystemSettings::DataModel::PropValueHelper::CreateString(StringRawBuffer, &v28);
+      ResourceStringById = SystemSettings::DataModel::PropValueHelper::CreateString(StringRawBuffer, &v26);
       if ( ResourceStringById >= 0 )
       {
         ResourceStringById = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                               (__int64)v32,
+                               (__int64)v30,
                                0,
-                               (__int64)v28,
+                               (__int64)v26,
                                1);
       }
     }
     if ( ResourceStringById >= 0 )
     {
-      v13 = (SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO *)*((_QWORD *)this + 31);
-      if ( v13 )
+      v11 = (SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO *)*((_QWORD *)this + 31);
+      if ( v11 )
       {
-        SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO::`vector deleting destructor'(v13);
+        SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO::`vector deleting destructor'(v11);
         *((_QWORD *)this + 31) = 0LL;
         *((_DWORD *)this + 64) = 0;
       }
     }
   }
-  v27 = 0LL;
+  v25 = 0LL;
   if ( ResourceStringById >= 0 )
   {
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
-    if ( (int)SystemSettings::Personalization::CSlideshowSingleton::GetFeedManager(v14, &v27) < 0 )
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
+    if ( (int)SystemSettings::Personalization::CSlideshowSingleton::GetFeedManager(v12, &v25) < 0 )
     {
 LABEL_45:
       ResourceStringById = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-                             (__int64)v32,
+                             (__int64)v30,
                              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                              a2);
       goto LABEL_46;
     }
-    LODWORD(v31) = 0;
-    v29 = 0LL;
-    v30 = 0LL;
-    ResourceStringById = (*(__int64 (__fastcall **)(struct ILSCSlideshowFeedManager *, unsigned __int16 ***, unsigned __int16 ***, void **))(*(_QWORD *)v27 + 24LL))(
-                           v27,
-                           &v29,
-                           &v30,
-                           &v31);
+    LODWORD(v29) = 0;
+    v27 = 0LL;
+    v28 = 0LL;
+    ResourceStringById = (*(__int64 (__fastcall **)(struct ILSCSlideshowFeedManager *, unsigned __int16 ***, unsigned __int16 ***, void **))(*(_QWORD *)v25 + 24LL))(
+                           v25,
+                           &v27,
+                           &v28,
+                           &v29);
     if ( ResourceStringById >= 0 )
     {
-      v15 = (unsigned int)v31;
-      v16 = 24LL * (unsigned int)v31;
-      if ( !is_mul_ok((unsigned int)v31, 0x18uLL) )
+      v13 = (unsigned int)v29;
+      v14 = 24LL * (unsigned int)v29;
+      if ( !is_mul_ok((unsigned int)v29, 0x18uLL) )
+      {
+        v14 = -1LL;
+      }
+      v15 = __CFADD__(v14, 8LL);
+      v16 = v14 + 8;
+      if ( v15 )
       {
         v16 = -1LL;
       }
-      v17 = __CFADD__(v16, 8LL);
-      v18 = v16 + 8;
+      v17 = (char *)operator new[](v16, (const struct std::nothrow_t *)&std::nothrow);
       if ( v17 )
       {
-        v18 = -1LL;
-      }
-      v19 = (char *)operator new[](v18, (const struct std::nothrow_t *)&std::nothrow);
-      if ( v19 )
-      {
-        *(_QWORD *)v19 = v15;
-        v21 = v19 + 8;
+        *(_QWORD *)v17 = v13;
+        v19 = v17 + 8;
         `eh vector constructor iterator'(
-          v19 + 8,
+          v17 + 8,
           24LL,
-          (unsigned int)v15,
+          (unsigned int)v13,
           (void (__fastcall *)(char *))SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO::FEED_LIST_APP_INFO);
       }
       else
       {
-        v21 = 0LL;
+        v19 = 0LL;
       }
-      *((_QWORD *)this + 31) = v21;
-      if ( v21 )
+      *((_QWORD *)this + 31) = v19;
+      if ( v19 )
       {
         ResourceStringById = 0;
-        *((_DWORD *)this + 64) = (_DWORD)v31;
+        *((_DWORD *)this + 64) = (_DWORD)v29;
         do
         {
-          v22 = (unsigned int *)((char *)this + 256);
+          v20 = (unsigned int *)((char *)this + 256);
           if ( v4 >= *((_DWORD *)this + 64) )
           {
             break;
           }
-          v20 = (HSTRING *)(*((_QWORD *)this + 31) + 8LL + 24LL * v4);
-          v23 = v29[v4];
-          if ( !v23 )
+          v18 = (HSTRING *)(*((_QWORD *)this + 31) + 8LL + 24LL * v4);
+          v21 = v27[v4];
+          if ( !v21 )
           {
             ResourceStringById = -2147467261;
-            v22 = (unsigned int *)((char *)this + 256);
+            v20 = (unsigned int *)((char *)this + 256);
             break;
           }
-          ResourceStringById = Windows::Internal::String::_InitializeHelper(v20, v23);
+          ResourceStringById = Windows::Internal::String::_InitializeHelper(v18, v21);
           if ( ResourceStringById >= 0 )
           {
             ResourceStringById = SystemSettings::Personalization::CSlideshowSourceManager::_SetAppName(
-                                   (SystemSettings::Personalization::CSlideshowSourceManager *)v20,
+                                   (SystemSettings::Personalization::CSlideshowSourceManager *)v18,
                                    (HSTRING *)(*((_QWORD *)this + 31) + 24LL * v4));
           }
           ++v4;
-          v22 = (unsigned int *)((char *)this + 256);
+          v20 = (unsigned int *)((char *)this + 256);
         }
         while ( ResourceStringById >= 0 );
       }
       else
       {
         ResourceStringById = -2147024882;
-        v22 = (unsigned int *)((char *)this + 256);
+        v20 = (unsigned int *)((char *)this + 256);
       }
       SystemSettings::Personalization::CSlideshowSourceManager::_FreeRetrievedListOfRegisteredFeeds(
-        (SystemSettings::Personalization::CSlideshowSourceManager *)v20,
-        v29,
-        v30,
-        (unsigned int)v31);
+        (SystemSettings::Personalization::CSlideshowSourceManager *)v18,
+        v27,
+        v28,
+        (unsigned int)v29);
       if ( ResourceStringById >= 0 )
       {
         ResourceStringById = SystemSettings::Personalization::CSlideshowSourceManager::_RenameDuplicateAppNames(this);
       }
-      v24 = 0;
+      v22 = 0;
       if ( ResourceStringById >= 0 )
       {
-        while ( v24 < *v22 )
+        while ( v22 < *v20 )
         {
           string = 0LL;
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
           ResourceStringById = SystemSettings::DataModel::PropValueHelper::CreateString(
-                                 *(HSTRING *)(*((_QWORD *)this + 31) + 24LL * v24),
+                                 *(HSTRING *)(*((_QWORD *)this + 31) + 24LL * v22),
                                  (struct IInspectable **)&string);
           if ( ResourceStringById >= 0 )
           {
             ResourceStringById = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                                   (__int64)v32,
+                                   (__int64)v30,
                                    0,
                                    (__int64)string,
                                    1);
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
-          ++v24;
+          ++v22;
           if ( ResourceStringById < 0 )
           {
-            v22 = (unsigned int *)((char *)this + 256);
+            v20 = (unsigned int *)((char *)this + 256);
             goto LABEL_43;
           }
         }
         goto LABEL_45;
       }
 LABEL_43:
-      v25 = (SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO *)*((_QWORD *)this + 31);
-      if ( v25 )
+      v23 = (SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO *)*((_QWORD *)this + 31);
+      if ( v23 )
       {
-        SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO::`vector deleting destructor'(v25);
+        SystemSettings::Personalization::CSlideshowSourceManager::FEED_LIST_APP_INFO::`vector deleting destructor'(v23);
         *((_QWORD *)this + 31) = 0LL;
-        *v22 = 0;
+        *v20 = 0;
       }
     }
   }
 LABEL_46:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
-  WindowsDeleteString(v10);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v28);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v32);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
+  WindowsDeleteString(v8);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v30);
   return (unsigned int)ResourceStringById;
 }

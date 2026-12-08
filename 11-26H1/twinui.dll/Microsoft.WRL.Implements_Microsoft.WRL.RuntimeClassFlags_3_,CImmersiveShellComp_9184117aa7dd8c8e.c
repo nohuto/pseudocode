@@ -14,13 +14,12 @@ __int64 __fastcall Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<
         _DWORD *a2,
         _QWORD *a3)
 {
-  __int64 v3; // r8
   unsigned int CanCastTo; // r9d
-  _DWORD *v5; // r11
+  _DWORD *v4; // r11
   BOOL IsEqualGUID; // eax
-  _QWORD *v7; // r8
-  __int64 v8; // r10
-  _DWORD *v9; // r11
+  _QWORD *v6; // r8
+  __int64 v7; // r10
+  _DWORD *v8; // r11
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                 a1,
@@ -28,17 +27,17 @@ __int64 __fastcall Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    IsEqualGUID = InlineIsEqualGUID(v5, &GUID_8f352570_5bb7_4d72_921f_6fb3f2611c71, v3, 2147500034LL);
+    IsEqualGUID = InlineIsEqualGUID(v4, &GUID_8f352570_5bb7_4d72_921f_6fb3f2611c71);
     CanCastTo = 0;
     if ( IsEqualGUID )
     {
-      *v7 = v8;
+      *v6 = v7;
     }
     else
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IFullscreenShellHostManager,IImmersiveLayoutChanges,Microsoft::WRL::FtmBase>::CanCastTo(
-                             v8 + 8,
-                             v9);
+                             v7 + 8,
+                             v8);
     }
   }
   return CanCastTo;

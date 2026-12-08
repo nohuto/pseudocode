@@ -71,7 +71,7 @@ __int64 __fastcall MiDiscardPte(__int64 KernelWaitTime, unsigned __int64 a2, __i
   {
     if ( (v7 & 1) != 0 )
     {
-      if ( (MiGetWsleContents(KernelWaitTime, (__int64)(a2 << 25) >> 16, a3) & 0xF) == 8 )
+      if ( (MiGetWsleContents(KernelWaitTime, (__int64)(a2 << 25) >> 16) & 0xF) == 8 )
       {
         *(_DWORD *)(v6 + 16) = 1073741849;
         return 5LL;

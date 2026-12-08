@@ -17,7 +17,7 @@ __int64 __fastcall MNDrawMenu3DHotTracking(Gre::Base *a1, __int64 **a2, __int64 
   __int64 v11; // rcx
   __int64 v12; // rcx
   LONG v13; // ebp
-  unsigned int v14; // r15d
+  LONG v14; // r15d
   int v15; // edi
   int v16; // esi
   __int64 v17; // r14

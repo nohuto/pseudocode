@@ -21,7 +21,7 @@ void __fastcall AlpcpDestroyPort(__int64 *a1)
 
   if ( *a1 )
   {
-    v2 = KeAbPreAcquire((__int64)&AlpcpPortListLock, 0LL, 0LL);
+    v2 = KeAbPreAcquire((__int64)&AlpcpPortListLock, 0LL);
     v3 = _interlockedbittestandset64((volatile signed __int32 *)&AlpcpPortListLock, 0LL);
     v4 = v2;
     if ( v3 )

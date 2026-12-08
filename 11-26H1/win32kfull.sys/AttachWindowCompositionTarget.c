@@ -8,7 +8,7 @@
  *     ?_AttachWindowCompositionTarget@@YAJPEAUtagWND@@KPEAUCompositionObject@@@Z
  */
 
-__int64 __fastcall AttachWindowCompositionTarget(__int64 a1, int a2, struct CompositionObject *a3)
+__int64 __fastcall AttachWindowCompositionTarget(__int64 a1, unsigned int a2, struct CompositionObject *a3)
 {
   __int64 v6; // rbx
   __int64 v7; // rax

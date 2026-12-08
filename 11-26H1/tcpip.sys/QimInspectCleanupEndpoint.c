@@ -8,51 +8,51 @@
  *     EQoSDereferenceQoSProfile
  */
 
-void __fastcall QimInspectCleanupEndpoint(__int64 a1, __int64 a2)
+void __fastcall QimInspectCleanupEndpoint(__int64 a1)
 {
-  __int64 *v2; // rbx
+  __int64 *v1; // rbx
+  __int64 v3; // rcx
   __int64 v4; // rcx
-  __int64 v5; // rcx
-  int v6; // ecx
+  int v5; // ecx
 
-  v2 = *(__int64 **)(a1 + 656);
-  if ( v2 )
+  v1 = *(__int64 **)(a1 + 656);
+  if ( v1 )
   {
-    if ( *v2 )
+    if ( *v1 )
     {
-      EQoSDereferenceQoSFlow(*v2, a2);
+      EQoSDereferenceQoSFlow(*v1);
     }
-    v6 = *(_DWORD *)(a1 + 648);
-    if ( (v6 & 1) != 0 )
+    v5 = *(_DWORD *)(a1 + 648);
+    if ( (v5 & 1) != 0 )
     {
-      v4 = v2[1];
-      if ( !v4 )
+      v3 = v1[1];
+      if ( !v3 )
       {
         goto LABEL_5;
       }
     }
     else
     {
-      if ( (v6 & 2) == 0 || (v6 & 0x20) != 0 )
+      if ( (v5 & 2) == 0 || (v5 & 0x20) != 0 )
       {
         goto LABEL_7;
       }
-      v4 = v2[1];
-      if ( !v4 )
+      v3 = v1[1];
+      if ( !v3 )
       {
 LABEL_5:
-        v5 = v2[2];
-        if ( v5 )
+        v4 = v1[2];
+        if ( v4 )
         {
-          EQoSDereferenceQoSFlow(v5, a2);
+          EQoSDereferenceQoSFlow(v4);
         }
 LABEL_7:
-        ExFreePoolWithTag(v2, 'eSQE');
+        ExFreePoolWithTag(v1, 'eSQE');
         *(_QWORD *)(a1 + 656) = 0LL;
         return;
       }
     }
-    EQoSDereferenceQoSProfile(v4, a2);
+    EQoSDereferenceQoSProfile(v3);
     goto LABEL_5;
   }
 }

@@ -12,23 +12,21 @@
  *     MmIsVerifierApplicableToImage
  */
 
-__int64 __fastcall MmApplyVerifierToRunningImage(ULONG_PTR BugCheckParameter2, struct _MDL *a2, __int64 a3, __int64 a4)
+__int64 __fastcall MmApplyVerifierToRunningImage(ULONG_PTR BugCheckParameter2, struct _MDL *a2, unsigned int a3)
 {
-  unsigned int v4; // edi
   __int64 result; // rax
-  __int64 v8; // rcx
+  __int64 v7; // rcx
 
-  v4 = a3;
-  result = MmIsVerifierApplicableToImage(BugCheckParameter2, (__int64)a2, a3, a4);
+  result = MmIsVerifierApplicableToImage(BugCheckParameter2);
   if ( (int)result >= 0 )
   {
-    if ( MiIsImportOptimizationEnabled() && MmHasImageBeenImportOptimized(BugCheckParameter2) )
+    if ( MiIsImportOptimizationEnabled() && MmHasImageBeenImportOptimized() )
     {
-      return MiReapplyImportOptimizationForDriverVerifier(v8, a2, v4);
+      return MiReapplyImportOptimizationForDriverVerifier(v7, a2, a3);
     }
     else
     {
-      return MiReplaceImportEntriesForVerifier(BugCheckParameter2, (__int64)a2, v4);
+      return MiReplaceImportEntriesForVerifier(BugCheckParameter2, (__int64)a2, a3);
     }
   }
   return result;

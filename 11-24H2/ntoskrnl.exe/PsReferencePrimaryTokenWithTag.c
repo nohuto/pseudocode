@@ -159,7 +159,7 @@ LABEL_5:
   CurrentThread = KeGetCurrentThread();
   v9 = a1 + 456;
   --CurrentThread->KernelApcDisable;
-  v10 = KeAbPreAcquire(a1 + 456, 0LL, 0LL);
+  v10 = KeAbPreAcquire(a1 + 456, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 456), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 456), 0, v10, a1 + 456);
@@ -217,6 +217,6 @@ LABEL_5:
   }
   _enable();
 LABEL_31:
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return v6;
 }

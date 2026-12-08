@@ -69,9 +69,7 @@ LABEL_34:
     return;
   }
   v5 = qword_140F16420;
-  for ( i = (__int64 *)qword_140F16430;
-        i != &qword_140F16430 && (int)KiSrcuCompareGraceSequence(v5, i[2], (__int64)i) >= 0;
-        i = *v7 )
+  for ( i = (__int64 *)qword_140F16430; i != &qword_140F16430 && (int)KiSrcuCompareGraceSequence(v5, i[2]) >= 0; i = *v7 )
   {
     if ( v3 > ((unsigned __int64)v7[3] & 3) )
     {

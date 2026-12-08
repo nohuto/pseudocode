@@ -17,30 +17,20 @@ void __fastcall xxxApplyGlobalInputSettings()
 {
   __int64 v0; // rdx
   __int64 v1; // rcx
-  __int64 v2; // r8
-  __int64 v3; // r9
   struct tagQ *KeyboardDelegationTargetQ; // rdi
-  __int64 v5; // rbx
-  __int64 v6; // rbx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  struct tagTHREADINFO *v9; // rsi
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
+  __int64 v3; // rbx
+  __int64 v4; // rbx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  struct tagTHREADINFO *v7; // rsi
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 UserSessionState; // rax
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  __int64 v25; // rbx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rbx
   __int64 ProcessWindowStation; // rax
   ULONG_PTR BugCheckParameter3[3]; // [rsp+40h] [rbp-18h] BYREF
 
@@ -50,39 +40,39 @@ void __fastcall xxxApplyGlobalInputSettings()
   }
   else
   {
-    KeyboardDelegationTargetQ = *(struct tagQ **)(W32GetUserSessionState(v1, v0, v2, v3) + 20056);
+    KeyboardDelegationTargetQ = *(struct tagQ **)(W32GetUserSessionState(v1, v0) + 20056);
   }
   if ( KeyboardDelegationTargetQ )
   {
-    v5 = *((_QWORD *)KeyboardDelegationTargetQ + 17);
-    if ( v5 )
+    v3 = *((_QWORD *)KeyboardDelegationTargetQ + 17);
+    if ( v3 )
     {
-      v6 = *(_QWORD *)(v5 + 16);
-      if ( v6 )
+      v4 = *(_QWORD *)(v3 + 16);
+      if ( v4 )
       {
-        if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v6 + 520), 0, 0) & 1) == 0
-          && *(_QWORD *)(v6 + 816) )
+        if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v4 + 520), 0, 0) & 1) == 0
+          && *(_QWORD *)(v4 + 816) )
         {
-          v9 = PtiCurrent();
-          if ( (struct tagTHREADINFO *)v6 == v9 )
+          v7 = PtiCurrent();
+          if ( (struct tagTHREADINFO *)v4 == v7 )
           {
-            if ( *(_QWORD *)(W32GetUserSessionState(v8, v7, v10, v11) + 15248) )
+            if ( *(_QWORD *)(W32GetUserSessionState(v6, v5) + 15248) )
             {
-              v17 = *(_QWORD *)(W32GetUserSessionState(v13, v12, v14, v15) + 15248);
-              if ( v17 != *((_QWORD *)v9 + 59) )
+              v11 = *(_QWORD *)(W32GetUserSessionState(v9, v8) + 15248);
+              if ( v11 != *((_QWORD *)v7 + 59) )
               {
-                UserSessionState = W32GetUserSessionState(v17, v16, v18, v19);
-                Win32HM_LockIntoThread<0>((__int64)v9, *(_QWORD *)(UserSessionState + 15248), BugCheckParameter3);
-                v25 = *(_QWORD *)(W32GetUserSessionState(v22, v21, v23, v24) + 15248);
+                UserSessionState = W32GetUserSessionState(v11, v10);
+                Win32HM_LockIntoThread<0>((__int64)v7, *(_QWORD *)(UserSessionState + 15248), BugCheckParameter3);
+                v15 = *(_QWORD *)(W32GetUserSessionState(v14, v13) + 15248);
                 ProcessWindowStation = GetProcessWindowStation(0LL);
-                xxxInternalActivateKeyboardLayout(ProcessWindowStation, v25, 0LL, 0LL);
+                xxxInternalActivateKeyboardLayout(ProcessWindowStation, v15, 0LL, 0LL);
                 Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3);
               }
             }
           }
           else
           {
-            PostEventMessageEx((struct tagTHREADINFO *)v6, KeyboardDelegationTargetQ, 18LL, 0LL, 0, 0LL, 0LL, 0LL);
+            PostEventMessageEx((struct tagTHREADINFO *)v4, KeyboardDelegationTargetQ, 0x12u, 0LL, 0, 0LL, 0LL, 0LL);
           }
         }
       }

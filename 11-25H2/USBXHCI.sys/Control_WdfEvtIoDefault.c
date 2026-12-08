@@ -32,16 +32,13 @@ void __fastcall Control_WdfEvtIoDefault(__int64 a1, __int64 a2)
   __int64 v15; // rdx
   int v16; // eax
   KIRQL v17; // dl
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  __int64 v21; // rcx
+  __int64 v18; // rcx
   LPGUID MessageGuid; // [rsp+20h] [rbp-88h]
-  __int64 v23; // [rsp+28h] [rbp-80h]
-  __int64 v24; // [rsp+30h] [rbp-78h]
-  char v25[8]; // [rsp+38h] [rbp-70h]
-  _OWORD v26[2]; // [rsp+50h] [rbp-58h] BYREF
-  __int64 v27; // [rsp+70h] [rbp-38h]
+  __int64 v20; // [rsp+28h] [rbp-80h]
+  __int64 v21; // [rsp+30h] [rbp-78h]
+  char v22[8]; // [rsp+38h] [rbp-70h]
+  _OWORD v23[2]; // [rsp+50h] [rbp-58h] BYREF
+  __int64 v24; // [rsp+70h] [rbp-38h]
 
   v3 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
          WdfDriverGlobals,
@@ -52,8 +49,8 @@ void __fastcall Control_WdfEvtIoDefault(__int64 a1, __int64 a2)
   {
     v4 = Controller_RaiseAndTrackIrql(*(_QWORD *)(v3 + 40));
   }
-  memset(v26, 0, sizeof(v26));
-  v27 = 0LL;
+  memset(v23, 0, sizeof(v23));
+  v24 = 0LL;
   if ( WdfClientVersionHigherThanFramework )
   {
     if ( (unsigned int)WdfStructureCount <= 0x33 )
@@ -69,12 +66,12 @@ void __fastcall Control_WdfEvtIoDefault(__int64 a1, __int64 a2)
   {
     v5 = 40;
   }
-  LOWORD(v26[0]) = v5;
+  LOWORD(v23[0]) = v5;
   (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _OWORD *))(WdfFunctions_01033 + 2128))(
     WdfDriverGlobals,
     a2,
-    v26);
-  v6 = *((_QWORD *)&v26[0] + 1);
+    v23);
+  v6 = *((_QWORD *)&v23[0] + 1);
   v7 = (_QWORD *)(*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
                    WdfDriverGlobals,
                    a2,
@@ -82,7 +79,7 @@ void __fastcall Control_WdfEvtIoDefault(__int64 a1, __int64 a2)
   v10 = (_DWORD *)(v6 + 36);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    *(_DWORD *)&v25[4] = HIDWORD(a2);
+    *(_DWORD *)&v22[4] = HIDWORD(a2);
     WPP_RECORDER_SF_DDqDq(
       *(PVOID *)(*(_QWORD *)(v3 + 56) + 88LL),
       *(unsigned __int8 *)(*(_QWORD *)(v3 + 48) + 143LL),
@@ -134,8 +131,8 @@ void __fastcall Control_WdfEvtIoDefault(__int64 a1, __int64 a2)
     if ( (unk_140071F91 & 2) != 0 )
     {
       v13 = *(_QWORD *)(v3 + 56);
-      LODWORD(v24) = *((_DWORD *)v7 + 26);
-      LODWORD(v23) = 0;
+      LODWORD(v21) = *((_DWORD *)v7 + 26);
+      LODWORD(v20) = 0;
       LODWORD(MessageGuid) = *(_DWORD *)(v13 + 160);
       McTemplateK0uqqq_EtwWriteTransfer(
         v13,
@@ -143,8 +140,8 @@ void __fastcall Control_WdfEvtIoDefault(__int64 a1, __int64 a2)
         (const GUID *)v7 + 2,
         *(_BYTE *)(*(_QWORD *)(v3 + 48) + 143LL),
         (__int64)MessageGuid,
-        v23,
-        v24);
+        v20,
+        v21);
     }
   }
   v14 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v3 + 96));
@@ -161,19 +158,19 @@ void __fastcall Control_WdfEvtIoDefault(__int64 a1, __int64 a2)
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v21 = *(_QWORD *)(v3 + 56);
-      *(_DWORD *)v25 = v16;
-      LODWORD(v24) = *(_DWORD *)(v21 + 160);
-      LODWORD(v23) = *(unsigned __int8 *)(*(_QWORD *)(v3 + 48) + 143LL);
+      v18 = *(_QWORD *)(v3 + 56);
+      *(_DWORD *)v22 = v16;
+      LODWORD(v21) = *(_DWORD *)(v18 + 160);
+      LODWORD(v20) = *(unsigned __int8 *)(*(_QWORD *)(v3 + 48) + 143LL);
       WPP_RECORDER_SF_ddL(
-        *(PVOID *)(v21 + 88),
+        *(PVOID *)(v18 + 88),
         3u,
         0xEu,
         0x27u,
         (LPGUID)&WPP_94438521ca2d30ba896e8e0d4d6fe24f_Traceguids,
-        v23,
-        v24,
-        *(_QWORD *)v25);
+        v20,
+        v21,
+        *(_QWORD *)v22);
     }
     *((_DWORD *)v7 + 28) = 3;
     Control_Transfer_CompleteCancelable(v3);
@@ -186,7 +183,7 @@ void __fastcall Control_WdfEvtIoDefault(__int64 a1, __int64 a2)
     {
       *(_DWORD *)(v3 + 108) = 3;
       KeReleaseSpinLock((PKSPIN_LOCK)(v3 + 96), v17);
-      Control_MapTransfer(v3, v18, v19, v20);
+      Control_MapTransfer(v3);
       goto LABEL_17;
     }
   }

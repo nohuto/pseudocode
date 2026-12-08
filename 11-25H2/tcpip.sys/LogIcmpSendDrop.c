@@ -42,7 +42,7 @@ void __fastcall LogIcmpSendDrop(
   {
     if ( a9 )
     {
-      LogIcmpPktmonDrop(a1, a9, 0LL, a10, a2, a3, a7, Src, a4, a11, a12);
+      LogIcmpPktmonDrop(a1, a9, 0, a10, a2, a3, a7, Src, a4, a11, a12);
     }
   }
 }

@@ -29,8 +29,7 @@ int __fastcall PspInitializeServerSiloDeferred(struct _LIST_ENTRY *Silo)
   _DWORD *ServerSiloGlobals; // rsi
   int result; // eax
   int inited; // edi
-  __int64 v5; // rdx
-  NTSTATUS v6; // eax
+  NTSTATUS v5; // eax
 
   ServerSiloGlobals = PsGetServerSiloGlobals((__int64)Silo);
   RtlNlsInitState((__int64)ServerSiloGlobals);
@@ -69,7 +68,7 @@ int __fastcall PspInitializeServerSiloDeferred(struct _LIST_ENTRY *Silo)
                     inited = SeInitServerSilo((_EJOB *)Silo);
                     if ( inited >= 0 )
                     {
-                      inited = CmInitServerSiloState((__int64)Silo, v5);
+                      inited = CmInitServerSiloState();
                       if ( inited >= 0 )
                       {
                         inited = EtwInitializeSiloState((PESILO)Silo);
@@ -78,13 +77,13 @@ int __fastcall PspInitializeServerSiloDeferred(struct _LIST_ENTRY *Silo)
                           inited = DbgkInitializeServerSilo((_EJOB *)Silo);
                           if ( inited >= 0 )
                           {
-                            v6 = PspNotifyServerSiloCreation((__int64)Silo);
-                            inited = v6;
-                            if ( v6 >= 0 )
+                            v5 = PspNotifyServerSiloCreation((__int64)Silo);
+                            inited = v5;
+                            if ( v5 >= 0 )
                             {
                               return 0;
                             }
-                            PsTerminateServerSilo((PESILO)Silo, v6);
+                            PsTerminateServerSilo((PESILO)Silo, v5);
                             return inited;
                           }
                         }

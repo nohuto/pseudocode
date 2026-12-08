@@ -33,16 +33,15 @@ void __fastcall CMultitaskingViewManager::DismissRequested__ResumeCoro_1(__int64
   __int64 v3; // rbx
   volatile int *v4; // rdx
   int IsMultitaskingViewVisible; // eax
-  __int64 v6; // rdx
-  int v7; // eax
-  volatile int *v8; // rdx
-  int v9; // [rsp+20h] [rbp-48h]
+  int v6; // eax
+  volatile int *v7; // rdx
+  int v8; // [rsp+20h] [rbp-48h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
   try
   {
-    LOWORD(v9) = *(_WORD *)(a1 + 8);
-    switch ( (__int16)v9 )
+    LOWORD(v8) = *(_WORD *)(a1 + 8);
+    switch ( (__int16)v8 )
     {
       case -1:
       case 3:
@@ -60,7 +59,7 @@ void __fastcall CMultitaskingViewManager::DismissRequested__ResumeCoro_1(__int64
                a1 + 40,
                (__int64 *)(v1 + 464));
         *(_QWORD *)(a1 + 32) = v3;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v3) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -85,7 +84,7 @@ LABEL_6:
             1078LL,
             (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
             (const char *)(unsigned int)IsMultitaskingViewVisible,
-            v9);
+            v8);
         }
         if ( *(_DWORD *)(a1 + 64) )
         {
@@ -97,24 +96,21 @@ LABEL_6:
                       (__int64)&GUID_389221b7_bf28_4d25_9501_b4491d822be1,
                       (_QWORD *)(a1 + 72)) >= 0 )
           {
-            v7 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 72) + 64LL))(*(_QWORD *)(a1 + 72));
-            if ( v7 < 0 )
+            v6 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 72) + 64LL))(*(_QWORD *)(a1 + 72));
+            if ( v6 < 0 )
             {
               wil::details::in1diag3::_Log_Hr(
                 retaddr,
                 1085LL,
                 (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewmanager.cpp",
-                (const char *)(unsigned int)v7);
+                (const char *)(unsigned int)v6);
             }
           }
           winrt::com_ptr<JointResize>::release_ref((__int64 *)(a1 + 72));
         }
-        LOBYTE(v6) = 1;
-        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (_QWORD *)(*(_QWORD *)(a1 + 96) + 112LL),
-          v6);
+        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result((_QWORD *)(*(_QWORD *)(a1 + 96) + 112LL));
         winrt::impl::consume_Windows_Foundation_IDeferral<winrt::Windows::Foundation::IDeferral>::Complete((_QWORD *)(a1 + 16));
-        winrt::com_ptr<CMultitaskingViewManager>::release_ref((__int64 *)(a1 + 24), v8);
+        winrt::com_ptr<CMultitaskingViewManager>::release_ref((__int64 *)(a1 + 24), v7);
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 16));
         std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::implementation::AppBackupListener *,winrt::WindowsUdk::UI::StartScreen::Tile,winrt::WindowsUdk::UI::StartScreen::TileChangedEventArgs>::promise_type::final_suspend(
           a1,

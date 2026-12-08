@@ -197,7 +197,7 @@ LABEL_62:
       {
         break;
       }
-      if ( (unsigned int)MNIsUAHMenu(a2, 1024LL) )
+      if ( (unsigned int)MNIsUAHMenu(a2) )
       {
         break;
       }

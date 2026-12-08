@@ -132,7 +132,7 @@ __int64 __fastcall MiComputePxeWalkAction(__int64 a1, unsigned __int64 a2, int a
     }
     if ( (_DWORD)v5 == 1 && (*(_BYTE *)(*(_QWORD *)(a1 + 24) + 184LL) & 7) == 2 )
     {
-      SystemCacheReverseMap = MiGetSystemCacheReverseMap((__int64)(a2 << 25) >> 16 << 25 >> 16, MiState);
+      SystemCacheReverseMap = MiGetSystemCacheReverseMap((__int64)(a2 << 25) >> 16 << 25 >> 16);
       if ( !SystemCacheReverseMap
         || (unsigned __int16)*(_DWORD *)(SystemCacheReverseMap + 32) >> 6 != (unsigned __int64)*(unsigned __int16 *)(v14 + 174) )
       {

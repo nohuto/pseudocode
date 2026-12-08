@@ -169,8 +169,8 @@ LABEL_25:
     }
     v7 = CmpCreateHive(
            &BugCheckParameter3,
-           (HANDLE)2,
-           *(unsigned int *)(v5 + 160),
+           2u,
+           *(_DWORD *)(v5 + 160),
            v13,
            0LL,
            (__int64)&v26,

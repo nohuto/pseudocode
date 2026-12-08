@@ -17,7 +17,7 @@ __int64 __fastcall ObWaitForSingleObject(ULONG_PTR a1, char a2, KPROCESSOR_MODE 
   PVOID Object[6]; // [rsp+48h] [rbp-30h] BYREF
 
   Object[0] = 0LL;
-  v7 = ObpReferenceObjectByHandleWithTag(a1, 0x100000u, 0LL, a2, 'tWbO', Object, 0LL, 0LL);
+  v7 = ObpReferenceObjectByHandleWithTag(a1, 0x100000, 0LL, a2, 'tWbO', Object, 0LL, 0LL);
   if ( v7 < 0 )
   {
     return (unsigned int)v7;

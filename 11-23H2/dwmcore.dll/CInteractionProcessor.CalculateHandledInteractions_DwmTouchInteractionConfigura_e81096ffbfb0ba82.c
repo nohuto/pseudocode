@@ -124,7 +124,7 @@ __int64 __fastcall CInteractionProcessor::CalculateHandledInteractions<DwmTouchI
                                  (__int64)&v31,
                                  (const struct D2DVector3 *)v30,
                                  a10);
-    if ( anonymous_namespace_::AxisContainsMotion((float *)a7, 0LL) )
+    if ( anonymous_namespace_::AxisContainsMotion((float *)a7) )
     {
       *a6 = 2;
     }

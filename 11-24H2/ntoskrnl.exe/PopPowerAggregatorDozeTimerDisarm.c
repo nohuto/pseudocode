@@ -32,7 +32,7 @@ LABEL_6:
     return PopPowerAggregatorDiagTraceDozeTimerDisarmed(a2);
   }
   v5 = v3 + a1;
-  v6 = KeCancelTimer2(v3 + a1 + 344, 0LL);
+  v6 = KeCancelTimer2(v3 + a1 + 344);
   v7 = (_KEVENT *)(v5 + 488);
   if ( v6 )
   {

@@ -30,7 +30,7 @@ __int64 __fastcall IppUpdateAutoConfiguredRoute(
 
   si128 = _mm_load_si128((const __m128i *)&_xmm_ffffffffffffffffffffffffffffffff);
   v14[0] = -1;
-  v8 = IppTicksToSeconds(a6, a2, a3, a2);
+  v8 = IppTicksToSeconds(a6);
   v14[1] = v8;
   if ( v8 == -1 )
   {

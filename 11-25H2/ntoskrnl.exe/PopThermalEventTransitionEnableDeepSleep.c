@@ -16,7 +16,7 @@ void __fastcall PopThermalEventTransitionEnableDeepSleep(int a1)
   if ( (unsigned int)(a1 - 3) <= 3 )
   {
     v1 = KeAcquireSpinLockRaiseToDpc(&PopThermalEventTransitionContext);
-    KeCancelTimer2((__int64)&unk_140F0BE10, 0LL);
+    KeCancelTimer2((__int64)&unk_140F0BE10);
     byte_140F0BE98 = 0;
     PopDeepSleepClearDisengageReason(10);
     KeReleaseSpinLock(&PopThermalEventTransitionContext, v1);

@@ -217,7 +217,7 @@ LABEL_31:
   }
   else if ( (char *)v18 == (char *)PopPepTriggerComponentActiveActivity )
   {
-    PopPepTriggerComponentActiveActivity(a1, a2, a4);
+    PopPepTriggerComponentActiveActivity(a1, a2);
   }
   else if ( v18 == PopPepTriggerComponentIdleStateChangeActivity )
   {

@@ -119,8 +119,7 @@ LABEL_8:
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Windows::Internal::ComposableShell::Tabs::IApplicationViewTabOperation,Microsoft::WRL::FtmBase>::CanCastTo(
                   v6 + 8,
-                  v16,
-                  (__int64)a3);
+                  v16);
     if ( CanCastTo >= 0 )
     {
       goto LABEL_8;

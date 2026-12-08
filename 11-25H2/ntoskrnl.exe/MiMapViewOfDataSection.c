@@ -96,34 +96,34 @@ __int64 __fastcall MiMapViewOfDataSection(
   int v34; // ebx
   int v35; // ecx
   unsigned __int64 v36; // r13
-  __int64 v37; // r8
-  unsigned __int64 v38; // r9
-  unsigned __int64 v39; // r10
-  __int64 v40; // r12
-  __int64 v41; // r13
-  __int64 v42; // rbx
-  char v43; // al
-  int v44; // r15d
-  int v46; // r8d
-  ULONG_PTR v47; // rbx
-  __int64 v48; // rbx
-  void *v49; // r12
-  _DWORD *v50; // rax
-  __int64 v51; // rax
-  int v52; // r9d
-  int v53; // eax
-  ULONG_PTR v54; // rdi
-  unsigned __int64 v55; // rdx
-  ULONG_PTR v56; // rax
-  __int64 v57; // rax
-  unsigned __int64 v58; // r8
+  unsigned __int64 v37; // r9
+  unsigned __int64 v38; // r10
+  __int64 v39; // r12
+  __int64 v40; // r13
+  __int64 v41; // rbx
+  char v42; // al
+  int v43; // r15d
+  int v45; // r8d
+  ULONG_PTR v46; // rbx
+  __int64 v47; // rbx
+  void *v48; // r12
+  _DWORD *v49; // rax
+  __int64 v50; // rax
+  int v51; // r9d
+  int v52; // eax
+  ULONG_PTR v53; // rdi
+  unsigned __int64 v54; // rdx
+  ULONG_PTR v55; // rax
+  __int64 v56; // rax
+  unsigned __int64 v57; // r8
+  __int64 v58; // rcx
   __int64 v59; // rcx
-  __int64 v60; // rcx
-  __int64 *v61; // rax
-  __int64 *v62; // r13
-  __int64 v63; // r13
-  unsigned __int64 v64; // rcx
-  __int64 v65; // rdx
+  __int64 *v60; // rax
+  __int64 *v61; // r13
+  __int64 v62; // r13
+  unsigned __int64 v63; // rcx
+  __int64 v64; // rdx
+  __int64 v65; // r8
   __int64 v66; // r9
   __int64 *v67; // rax
   __int64 *v68; // r13
@@ -262,15 +262,15 @@ LABEL_6:
   v30 = PlaceholderStorage;
   if ( PlaceholderStorage < 0 )
   {
-    v49 = (void *)v20;
+    v48 = (void *)v20;
     goto LABEL_83;
   }
   v94 = (__int64 *)(*(_QWORD *)(BugCheckParameter2 + 8) + 8 * v27);
   if ( *(_QWORD *)(a1 + 64) == v20 && a8 && MiGetCommittedPages((_QWORD *)a1) < ControlAreaPtes )
   {
-    v56 = v20;
-    LOBYTE(v56) = (v55 & 0xFFF) != 0;
-    v93 = (v55 >> 12) + v56;
+    v55 = v20;
+    LOBYTE(v55) = (v54 & 0xFFF) != 0;
+    v93 = (v54 >> 12) + v55;
   }
   v96 = (_QWORD *)v20;
   v31 = *(_QWORD *)(a5 + 24) << 12;
@@ -368,7 +368,7 @@ LABEL_25:
               goto LABEL_30;
             }
 LABEL_175:
-            v49 = P;
+            v48 = P;
 LABEL_78:
             UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, v15);
             if ( v86 )
@@ -379,26 +379,26 @@ LABEL_78:
           }
           v36 = *v103 + v31;
         }
-        v59 = *(_QWORD *)(a2 + 24) - 1LL;
+        v58 = *(_QWORD *)(a2 + 24) - 1LL;
         v89 = v36;
-        v60 = v36 + v59;
+        v59 = v36 + v58;
         v83 = v36;
         v28 = (*(_DWORD *)(a2 + 64) & 0x4000000) == 0;
-        v90 = v60;
+        v90 = v59;
         if ( v28 )
         {
-          if ( !(unsigned int)MiIsVaRangeAvailable(v15, v36, v60 - v36 + 1, *(_QWORD *)a2, *(_QWORD *)(a2 + 8)) )
+          if ( !(unsigned int)MiIsVaRangeAvailable(v15, v36, v59 - v36 + 1, *(_QWORD *)a2, *(_QWORD *)(a2 + 8)) )
           {
             v30 = -1073741800;
             PlaceholderStorage = -1073741800;
             UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, v15);
-            v49 = P;
+            v48 = P;
 LABEL_80:
             if ( v87 )
             {
-              v50 = MiLocateSubsectionNode(a1, *(_QWORD *)(a2 + 32) + *v103 - 1, 0);
+              v49 = MiLocateSubsectionNode(a1, *(_QWORD *)(a2 + 32) + *v103 - 1, 0);
               v29 = (__int64 *)BugCheckParameter2;
-              MiDecrementLargeSubsections((__int64 *)BugCheckParameter2, (__int64)v50);
+              MiDecrementLargeSubsections((__int64 *)BugCheckParameter2, (__int64)v49);
             }
             else
             {
@@ -409,7 +409,7 @@ LABEL_80:
         }
         else
         {
-          PlaceholderVadToReplace = MiFindPlaceholderVadToReplace(v36, v60, *(_BYTE *)(a2 + 57), &PlaceholderStorage);
+          PlaceholderVadToReplace = MiFindPlaceholderVadToReplace(v36, v59, *(_BYTE *)(a2 + 57), &PlaceholderStorage);
           if ( !PlaceholderVadToReplace )
           {
             v30 = PlaceholderStorage;
@@ -420,30 +420,30 @@ LABEL_30:
         ControlAreaPtes = v36 >> 12;
         v97 = v90 >> 12;
         MiUpdateVadStartVpn(v20, v36 >> 12);
-        *(_DWORD *)(v20 + 28) = v38;
-        *(_BYTE *)(v20 + 33) = BYTE4(v38);
+        *(_DWORD *)(v20 + 28) = v37;
+        *(_BYTE *)(v20 + 33) = BYTE4(v37);
         if ( (*(_DWORD *)(a2 + 40) & 0x2000) != 0 )
         {
           --CurrentThread->SpecialApcDisable;
-          v61 = KeAbPreAcquire((__int64)&qword_140E2CE90, 0LL, 0LL);
-          v62 = v61;
+          v60 = KeAbPreAcquire((__int64)&qword_140E2CE90, 0LL);
+          v61 = v60;
           if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2CE90, 0LL) )
           {
-            ExfAcquirePushLockExclusiveEx(&qword_140E2CE90, (char *)v61, (__int64)&qword_140E2CE90);
+            ExfAcquirePushLockExclusiveEx(&qword_140E2CE90, (char *)v60, (__int64)&qword_140E2CE90);
           }
+          if ( v61 )
+          {
+            *((_BYTE *)v61 + 10) = 1;
+          }
+          v62 = *(_QWORD *)(v91 + 32);
           if ( v62 )
           {
-            *((_BYTE *)v62 + 10) = 1;
-          }
-          v63 = *(_QWORD *)(v91 + 32);
-          if ( v63 )
-          {
-            ++*(_DWORD *)(v63 + 8);
+            ++*(_DWORD *)(v62 + 8);
           }
           else
           {
             v69 = MiAllocatePool(0x40uLL, 0x10uLL);
-            v63 = v69;
+            v62 = v69;
             if ( !v69 )
             {
               if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2CE90, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
@@ -451,7 +451,7 @@ LABEL_30:
                 ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2CE90);
               }
               KeAbPostRelease((ULONG_PTR)&qword_140E2CE90);
-              v48 = (__int64)CurrentThread;
+              v47 = (__int64)CurrentThread;
               v28 = CurrentThread->SpecialApcDisable++ == -1;
               if ( v28
                 && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
@@ -467,10 +467,10 @@ LABEL_30:
             *(_QWORD *)v69 = _InterlockedCompareExchange64((volatile signed __int64 *)(v70 + 24), -1LL, -1LL);
             *(_QWORD *)(v70 + 32) = v69;
           }
-          v64 = *(_QWORD *)(a5 + 48);
-          if ( *(_QWORD *)v63 < v64 )
+          v63 = *(_QWORD *)(a5 + 48);
+          if ( *(_QWORD *)v62 < v63 )
           {
-            *(_QWORD *)v63 = v64;
+            *(_QWORD *)v62 = v63;
           }
           if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2CE90, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
           {
@@ -481,41 +481,40 @@ LABEL_30:
           if ( v28
             && ($782CF2A81CAEA01CE164638178FA3227 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
           {
-            KiCheckForKernelApcDelivery(CurrentThread, v65, v37, v66);
+            KiCheckForKernelApcDelivery(CurrentThread, v64, v65, v66);
           }
-          v38 = v97;
-          v39 = ControlAreaPtes;
-          *(_QWORD *)(v20 + 120) = v63;
+          v37 = v97;
+          v38 = ControlAreaPtes;
+          *(_QWORD *)(v20 + 120) = v62;
           v36 = v83;
           v89 = v83;
         }
         if ( (a7 & 5) == 5 )
         {
-          v57 = *(unsigned int *)(v20 + 24);
-          v58 = (*(unsigned int *)(v20 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v20 + 33) << 32))
-              - (v57 | ((unsigned __int64)*(unsigned __int8 *)(v20 + 32) << 32))
+          v56 = *(unsigned int *)(v20 + 24);
+          v57 = (*(unsigned int *)(v20 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v20 + 33) << 32))
+              - (v56 | ((unsigned __int64)*(unsigned __int8 *)(v20 + 32) << 32))
               + 1;
-          *(_DWORD *)(v20 + 52) = *(_DWORD *)(v20 + 28) - v57 + 1;
-          v37 = HIDWORD(v58);
-          *(_BYTE *)(v20 + 34) = v37;
+          *(_DWORD *)(v20 + 52) = *(_DWORD *)(v20 + 28) - v56 + 1;
+          *(_BYTE *)(v20 + 34) = BYTE4(v57);
         }
-        *(_QWORD *)(v20 + 88) = MiComputeContiguousSubsectionPte(BugCheckParameter2, v38 + v27 - v39, v37);
+        *(_QWORD *)(v20 + 88) = MiComputeContiguousSubsectionPte(BugCheckParameter2, v37 + v27 - v38);
         if ( (*(_DWORD *)(a2 + 40) & 0x400000) != 0 || (*(_DWORD *)(a5 + 56) & 0x4000) != 0 )
         {
           if ( (*(_DWORD *)(v20 + 48) & 8) != 0 && MiLocateExclusiveSecure(v20)
-            || (v51 = MiAllocatePool(0x40uLL, 0x58uLL), (P = (PVOID)v51) == 0LL) )
+            || (v50 = MiAllocatePool(0x40uLL, 0x58uLL), (P = (PVOID)v50) == 0LL) )
           {
-            v48 = (__int64)CurrentThread;
+            v47 = (__int64)CurrentThread;
             v30 = -1073741670;
             PlaceholderStorage = -1073741670;
-            v49 = 0LL;
+            v48 = 0LL;
             goto LABEL_75;
           }
-          *(_QWORD *)(v51 + 8) = v36;
-          *(_DWORD *)(v51 + 80) = 2;
-          *(_QWORD *)(v51 + 16) = v90;
-          *(_DWORD *)(v51 + 8) = v36 | 4;
-          MiInsertVadEvent(v20, (unsigned __int64 *)v51, 1);
+          *(_QWORD *)(v50 + 8) = v36;
+          *(_DWORD *)(v50 + 80) = 2;
+          *(_QWORD *)(v50 + 16) = v90;
+          *(_DWORD *)(v50 + 8) = v36 | 4;
+          MiInsertVadEvent(v20, (unsigned __int64 *)v50, 1);
           MiSetVadFlags(v20, 1, 1);
         }
         if ( (*(_DWORD *)(a2 + 40) & 0x20000000) != 0 )
@@ -524,7 +523,7 @@ LABEL_30:
           v34 |= 1u;
         }
         MiWriteVadFlags2(v20, v34, 1);
-        v40 = v88;
+        v39 = v88;
         if ( !*(_QWORD *)(a1 + 64) )
         {
           PlaceholderStorage = MiInsertSharedCommitNode(a1, v88, 0);
@@ -541,7 +540,7 @@ LABEL_30:
           PlaceholderStorage = -1073741523;
           goto LABEL_73;
         }
-        PlaceholderStorage = MiInsertVadCharges(v20, v40);
+        PlaceholderStorage = MiInsertVadCharges(v20, v39);
         v30 = PlaceholderStorage;
         if ( PlaceholderStorage >= 0 )
         {
@@ -551,30 +550,30 @@ LABEL_30:
           }
           if ( PlaceholderVadToReplace )
           {
-            MiPreparePlaceholderVadReplacement(PlaceholderVadToReplace, v40, v92);
-            v67 = KeAbPreAcquire(v20 + 40, 0LL, 0LL);
+            MiPreparePlaceholderVadReplacement(PlaceholderVadToReplace, v39, v92);
+            v67 = KeAbPreAcquire(v20 + 40, 0LL);
             v68 = v67;
             if ( _interlockedbittestandset64((volatile signed __int32 *)(v20 + 40), 0LL) )
             {
               ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v20 + 40), (char *)v67, v20 + 40);
             }
-            v42 = v83;
+            v41 = v83;
             if ( v68 )
             {
               *((_BYTE *)v68 + 10) = 1;
             }
-            v41 = (__int64)CurrentThread;
+            v40 = (__int64)CurrentThread;
           }
           else
           {
-            v41 = (__int64)CurrentThread;
+            v40 = (__int64)CurrentThread;
             MiLockVad((__int64)CurrentThread, v20);
-            v42 = v89;
+            v41 = v89;
           }
-          MiInsertVad(v20, v40, 0);
+          MiInsertVad(v20, v39, 0);
           if ( !*(_QWORD *)(a1 + 64) && !*(_QWORD *)(v91 + 56) )
           {
-            *(_QWORD *)(v91 + 56) = v42;
+            *(_QWORD *)(v91 + 56) = v41;
           }
           if ( v96 )
           {
@@ -583,77 +582,77 @@ LABEL_30:
           if ( ((a7 - 4) & 0xFFFFFFFD) == 0 && *(_QWORD *)(a1 + 64) )
           {
             _InterlockedIncrement((volatile signed __int32 *)(a1 + 92));
-            v42 = v83;
+            v41 = v83;
           }
           if ( (PerfGlobalGroupMask & 0x8000) != 0 )
           {
-            v43 = *(_DWORD *)(v20 + 48) & 0x70;
+            v42 = *(_DWORD *)(v20 + 48) & 0x70;
             memset(v100, 0, sizeof(v100));
-            if ( v43 != 16 )
+            if ( v42 != 16 )
             {
               MiFillMapFileInfo(v20, (__int64)v100);
               MiLogPerfMemoryEvent(1061, 0x8000u, (__int64)v100, 44, 5249283);
             }
           }
-          v44 = 0;
+          v43 = 0;
           PlaceholderStorage = 0;
           if ( !*(_DWORD *)(a2 + 120) && !*(_QWORD *)(a2 + 72) )
           {
             if ( !PlaceholderVadToReplace )
             {
-              MiUnlockVad(v41, v20);
-              UNLOCK_ADDRESS_SPACE_UNORDERED(v41, v40);
+              MiUnlockVad(v40, v20);
+              UNLOCK_ADDRESS_SPACE_UNORDERED(v40, v39);
 LABEL_62:
-              *v102 = v42;
-              return (unsigned int)v44;
+              *v102 = v41;
+              return (unsigned int)v43;
             }
             if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(v20 + 40), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
             {
               ExfTryToWakePushLock((volatile signed __int64 *)(v20 + 40));
             }
             KeAbPostRelease(v20 + 40);
-            UNLOCK_ADDRESS_SPACE_UNORDERED(v41, v40);
-            v42 = v83;
-            v44 = PlaceholderStorage;
-            v54 = PlaceholderVadToReplace;
+            UNLOCK_ADDRESS_SPACE_UNORDERED(v40, v39);
+            v41 = v83;
+            v43 = PlaceholderStorage;
+            v53 = PlaceholderVadToReplace;
             goto LABEL_112;
           }
-          UNLOCK_ADDRESS_SPACE_UNORDERED(v41, v40);
+          UNLOCK_ADDRESS_SPACE_UNORDERED(v40, v39);
           MiReferenceVad(v20);
-          v46 = *(_DWORD *)(a2 + 120);
-          if ( v46 )
+          v45 = *(_DWORD *)(a2 + 120);
+          if ( v45 )
           {
-            v44 = MiCommitVadMetadataBits(v20, 0LL, v46);
-            if ( v44 < 0 )
+            v43 = MiCommitVadMetadataBits(v20, 0LL, v45);
+            if ( v43 < 0 )
             {
 LABEL_69:
-              v47 = PlaceholderVadToReplace;
+              v46 = PlaceholderVadToReplace;
               MiUnmapVad(v20, PlaceholderVadToReplace);
-              if ( v47 )
+              if ( v46 )
               {
-                MiFinishPlaceholderVadReplacement(v47, v92, 1);
+                MiFinishPlaceholderVadReplacement(v46, v92, 1);
               }
-              return (unsigned int)v44;
+              return (unsigned int)v43;
             }
           }
           if ( *(_QWORD *)(a2 + 72) )
           {
-            v52 = *(_DWORD *)(a2 + 68);
-            if ( (unsigned int)(v52 - 1) > 1 && v52 != 4 && v52 != -2147483647 )
+            v51 = *(_DWORD *)(a2 + 68);
+            if ( (unsigned int)(v51 - 1) > 1 && v51 != 4 && v51 != -2147483647 )
             {
-              v53 = -1073741755;
+              v52 = -1073741755;
               goto LABEL_181;
             }
-            v53 = MiSecureVad(v20, v42, *(_QWORD *)(a2 + 24), v52, 0, &v98);
-            if ( v53 < 0 )
+            v52 = MiSecureVad(v20, v41, *(_QWORD *)(a2 + 24), v51, 0, &v98);
+            if ( v52 < 0 )
             {
 LABEL_181:
-              v44 = v53;
+              v43 = v52;
               goto LABEL_69;
             }
-            **(_QWORD **)(a2 + 72) = qword_140E2DD00 ^ v98 ^ v40;
+            **(_QWORD **)(a2 + 72) = qword_140E2DD00 ^ v98 ^ v39;
           }
-          v54 = PlaceholderVadToReplace;
+          v53 = PlaceholderVadToReplace;
           if ( !PlaceholderVadToReplace )
           {
             MiUnlockAndDereferenceVad(v20);
@@ -661,19 +660,19 @@ LABEL_181:
           }
           MiUnlockAndDereferenceNestedVad((PVOID)v20);
 LABEL_112:
-          MiSetVadDeleted(v54);
-          MiDeleteVad(v54, 0LL);
+          MiSetVadDeleted(v53);
+          MiDeleteVad(v53, 0LL);
           MiDecrementVadsBeingDeleted(v92);
           goto LABEL_62;
         }
 LABEL_73:
-        v48 = (__int64)CurrentThread;
+        v47 = (__int64)CurrentThread;
 LABEL_74:
-        v49 = P;
+        v48 = P;
 LABEL_75:
         if ( PlaceholderVadToReplace )
         {
-          MiUnlockVad(v48, PlaceholderVadToReplace);
+          MiUnlockVad(v47, PlaceholderVadToReplace);
         }
         v15 = v88;
         goto LABEL_78;
@@ -681,7 +680,7 @@ LABEL_75:
       v30 = -1073741558;
       PlaceholderStorage = -1073741558;
       UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, v15);
-      v49 = P;
+      v48 = P;
       goto LABEL_80;
     }
     v30 = -1073741280;
@@ -689,7 +688,7 @@ LABEL_75:
   }
   v29 = (__int64 *)BugCheckParameter2;
 LABEL_137:
-  v49 = P;
+  v48 = P;
 LABEL_82:
   MiRemoveViewsFromSectionWithPfn(v29, v95, 8);
 LABEL_83:
@@ -709,9 +708,9 @@ LABEL_83:
     ExFreePoolWithTag((PVOID)v20, 0);
     v30 = PlaceholderStorage;
   }
-  if ( v49 )
+  if ( v48 )
   {
-    ExFreePoolWithTag(v49, 0);
+    ExFreePoolWithTag(v48, 0);
   }
   return v30;
 }

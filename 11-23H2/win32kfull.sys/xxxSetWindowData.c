@@ -295,7 +295,7 @@ LABEL_101:
 LABEL_102:
                 if ( (v32 & 0x200A0381) != 0 || ((unsigned int)v80 & 0xC40000) != 0 )
                 {
-                  WindowMargins::CheckForChanges(a1, 1LL);
+                  WindowMargins::CheckForChanges(a1, 1);
                 }
                 goto LABEL_33;
               }

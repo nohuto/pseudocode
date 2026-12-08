@@ -41,22 +41,20 @@ __int64 __fastcall CMonitorManager::CreateStreamConnection(
   __int64 v16; // rdx
   int v17; // eax
   int CapabilityUsageSession; // eax
-  __int64 v19; // rax
-  __int64 v20; // rdx
-  unsigned __int16 *v21; // rax
-  unsigned __int16 *v22; // r8
-  int v23; // eax
-  __int64 v24; // rax
-  const char *v25; // r9
-  __int64 v26; // rbx
-  struct CMonitorManager::CaptureMonitor *v27; // rcx
-  const char *v28; // r9
-  int v29; // [rsp+20h] [rbp-A8h]
-  bool v30; // [rsp+40h] [rbp-88h] BYREF
+  unsigned __int16 *v19; // rax
+  unsigned __int16 *v20; // r8
+  int v21; // eax
+  __int64 v22; // rax
+  const char *v23; // r9
+  __int64 v24; // rbx
+  struct CMonitorManager::CaptureMonitor *v25; // rcx
+  const char *v26; // r9
+  int v27; // [rsp+20h] [rbp-A8h]
+  bool v28; // [rsp+40h] [rbp-88h] BYREF
   IUnknown *pProxy; // [rsp+48h] [rbp-80h] BYREF
-  struct CMonitorManager::CaptureMonitor *v32; // [rsp+50h] [rbp-78h] BYREF
-  CMonitorManager *v33; // [rsp+58h] [rbp-70h] BYREF
-  struct CMonitorManager::CaptureMonitor *v34; // [rsp+60h] [rbp-68h] BYREF
+  struct CMonitorManager::CaptureMonitor *v30; // [rsp+50h] [rbp-78h] BYREF
+  CMonitorManager *v31; // [rsp+58h] [rbp-70h] BYREF
+  struct CMonitorManager::CaptureMonitor *v32; // [rsp+60h] [rbp-68h] BYREF
   HSTRING string; // [rsp+68h] [rbp-60h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
@@ -67,7 +65,7 @@ __int64 __fastcall CMonitorManager::CreateStreamConnection(
   {
     std::_Ref_count_base::_Decref(v9);
   }
-  v30 = 0;
+  v28 = 0;
   v10 = RpcImpersonateClient(0LL);
   if ( v10 )
   {
@@ -77,7 +75,7 @@ __int64 __fastcall CMonitorManager::CreateStreamConnection(
              (__int64)"avcore\\audiocore\\capturemonitor\\monitormanager.cpp",
              (const char *)v10);
   }
-  BYTE1(v32) = 1;
+  BYTE1(v30) = 1;
   pProxy = 0LL;
   v13 = (__int64 *)Windows::Internal::StringReference::StringReference(&string, (const unsigned __int16 (*)[51])v11);
   ActivationFactory = RoGetActivationFactory(
@@ -113,7 +111,7 @@ LABEL_9:
     v16 = 255LL;
     goto LABEL_9;
   }
-  v17 = HasMicrophoneAccess(&v30);
+  v17 = HasMicrophoneAccess(&v28);
   if ( v17 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
@@ -124,7 +122,7 @@ LABEL_9:
   }
   wil::com_ptr_t<IMulticastProvider,wil::err_returncode_policy>::~com_ptr_t<IMulticastProvider,wil::err_returncode_policy>((__int64 *)&pProxy);
   RpcRevertToSelf();
-  if ( !v30 )
+  if ( !v28 )
   {
     return 2289827958LL;
   }
@@ -141,63 +139,63 @@ LABEL_9:
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&pProxy);
     return v15;
   }
-  v32 = 0LL;
-  v19 = std::wstring::c_str(a3);
-  v21 = (unsigned __int16 *)std::wstring::c_str(a2, v20, v19);
+  v30 = 0LL;
+  std::wstring::c_str(a3);
+  v19 = (unsigned __int16 *)std::wstring::c_str(a2);
   try
   {
-    v23 = CMonitorManager::CreateMonitor(
+    v21 = CMonitorManager::CreateMonitor(
             this,
-            v21,
-            v22,
+            v19,
+            v20,
             a4,
             1,
             (struct Windows::Internal::CapabilityAccess::Management::ICapabilityUsageSession *)pProxy,
-            &v32);
-    if ( v23 < 0 )
+            &v30);
+    if ( v21 < 0 )
     {
       wil::details::in1diag3::_Throw_Hr(
         retaddr,
         269LL,
         (__int64)"avcore\\audiocore\\capturemonitor\\monitormanager.cpp",
-        (const char *)(unsigned int)v23,
-        v29);
+        (const char *)(unsigned int)v21,
+        v27);
     }
-    v24 = (__int64)operator new(0x28uLL, (const struct std::nothrow_t *)&std::nothrow);
-    v26 = v24;
-    v33 = (CMonitorManager *)v24;
-    if ( v24 )
+    v22 = (__int64)operator new(0x28uLL, (const struct std::nothrow_t *)&std::nothrow);
+    v24 = v22;
+    v31 = (CMonitorManager *)v22;
+    if ( v22 )
     {
-      v27 = v32;
-      v32 = 0LL;
-      v34 = v27;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v34);
-      v33 = this;
-      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v33);
-      v24 = CMonitorManager::CStreamConnectionImpl::CStreamConnectionImpl(v26, (__int64 *)&v33, &v34);
+      v25 = v30;
+      v30 = 0LL;
+      v32 = v25;
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v32);
+      v31 = this;
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v31);
+      v22 = CMonitorManager::CStreamConnectionImpl::CStreamConnectionImpl(v24, (__int64 *)&v31, &v32);
     }
-    if ( !v24 )
+    if ( !v22 )
     {
       wil::details::in1diag3::_Throw_NullAlloc(
         retaddr,
         271LL,
         (__int64)"avcore\\audiocore\\capturemonitor\\monitormanager.cpp",
-        v25);
+        v23);
     }
-    std::shared_ptr<CStreamConnection>::reset<CMonitorManager::CStreamConnectionImpl,0>(a5, v24);
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v32);
+    std::shared_ptr<CStreamConnection>::reset<CMonitorManager::CStreamConnectionImpl,0>(a5, v22);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v30);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&pProxy);
     result = 0LL;
   }
   catch ( ... )
   {
-    LODWORD(v32) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v30) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x113,
                      (__int64)"avcore\\audiocore\\capturemonitor\\monitormanager.cpp",
-                     v28);
+                     v26);
     wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&pProxy);
-    return (unsigned int)v32;
+    return (unsigned int)v30;
   }
   return result;
 }

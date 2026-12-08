@@ -48,7 +48,7 @@ __int64 __fastcall Ipv6SetAllRouteParameters(__int64 a1, __int64 a2, __int64 a3,
   }
   else
   {
-    if ( !Ipv6pValidateRouteKey(v4, a2) )
+    if ( !Ipv6pValidateRouteKey(v4) )
     {
       return 3221225485LL;
     }

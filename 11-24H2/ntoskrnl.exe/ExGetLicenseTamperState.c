@@ -24,7 +24,7 @@ bool __fastcall ExGetLicenseTamperState(_DWORD *a1)
   v2 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 109);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire(v2 + 46840, 0LL, 0LL);
+  v4 = KeAbPreAcquire(v2 + 46840, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v2 + 46840), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(v2 + 46840), 0, v4, v2 + 46840);

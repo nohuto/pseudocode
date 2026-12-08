@@ -25,7 +25,7 @@ __int64 __fastcall DxgkConvertDisplayConfigCScalingToDdiScaling(int a1, struct _
       *a3 = 3;
       return v3;
     case 4:
-      if ( IsMiniportDriverCCDSupport(a2, (__int64)a2, (__int64)a3, (unsigned int)(a1 - 4)) )
+      if ( IsMiniportDriverCCDSupport(a2) )
       {
         *a3 = 4;
         return v3;
@@ -34,7 +34,7 @@ LABEL_8:
       DxgkGetAdapterDefaultScaling(a2, a3);
       return v3;
     case 5:
-      if ( IsMiniportDriverCCDSupport(a2, (__int64)a2, (__int64)a3, (unsigned int)(a1 - 5)) )
+      if ( IsMiniportDriverCCDSupport(a2) )
       {
         *a3 = 5;
         return v3;

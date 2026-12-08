@@ -35,27 +35,26 @@ __int64 __fastcall NtfsWalkAndUpdateSecurityStream(_LIST_ENTRY *a1, __int64 a2, 
   SIZE_T v18; // r13
   unsigned int v19; // ecx
   _DWORD *v21; // r13
-  __int64 v22; // r8
-  __int64 v23; // r9
-  unsigned __int64 v24; // rcx
-  unsigned int v25; // ebx
-  __int64 v26; // [rsp+0h] [rbp-B8h] BYREF
-  char v27; // [rsp+30h] [rbp-88h]
+  __int64 v22; // r9
+  unsigned __int64 v23; // rcx
+  unsigned int v24; // ebx
+  __int64 v25; // [rsp+0h] [rbp-B8h] BYREF
+  char v26; // [rsp+30h] [rbp-88h]
   signed int updated; // [rsp+34h] [rbp-84h]
   void *Source1; // [rsp+38h] [rbp-80h] BYREF
   PVOID Bcb; // [rsp+40h] [rbp-78h] BYREF
-  PVOID v31; // [rsp+48h] [rbp-70h] BYREF
-  unsigned int v32; // [rsp+50h] [rbp-68h]
-  void *v33; // [rsp+58h] [rbp-60h]
+  PVOID v30; // [rsp+48h] [rbp-70h] BYREF
+  unsigned int v31; // [rsp+50h] [rbp-68h]
+  void *v32; // [rsp+58h] [rbp-60h]
   void *Source2; // [rsp+60h] [rbp-58h] BYREF
-  unsigned int v35; // [rsp+68h] [rbp-50h]
-  unsigned int v36; // [rsp+6Ch] [rbp-4Ch]
-  unsigned __int64 v37; // [rsp+70h] [rbp-48h]
-  __int64 *v38; // [rsp+78h] [rbp-40h]
-  unsigned int v41; // [rsp+D0h] [rbp+18h]
+  unsigned int v34; // [rsp+68h] [rbp-50h]
+  unsigned int v35; // [rsp+6Ch] [rbp-4Ch]
+  unsigned __int64 v36; // [rsp+70h] [rbp-48h]
+  __int64 *v37; // [rsp+78h] [rbp-40h]
+  unsigned int v40; // [rsp+D0h] [rbp+18h]
   ULONG NumChanges; // [rsp+D8h] [rbp+20h] BYREF
 
-  v38 = &v26;
+  v37 = &v25;
   v4 = a2;
   v5 = a1;
   updated = 0;
@@ -64,22 +63,22 @@ __int64 __fastcall NtfsWalkAndUpdateSecurityStream(_LIST_ENTRY *a1, __int64 a2, 
   v6 = 0LL;
   Bcb = 0LL;
   v7 = 0LL;
-  v31 = 0LL;
+  v30 = 0LL;
   NumChanges = 0;
-  v37 = 0LL;
-  v33 = *(void **)(a3 + 48);
+  v36 = 0LL;
+  v32 = *(void **)(a3 + 48);
   v8 = 0;
   v9 = *(_QWORD *)(a3 + 8);
   if ( *(_DWORD *)(v9 + 4) == 0x20000 )
   {
     v10 = *(_QWORD *)(v9 + 8);
-    v37 = *(_QWORD *)(v9 + 16);
+    v36 = *(_QWORD *)(v9 + 16);
     *(_QWORD *)(*(_QWORD *)(a3 + 16) + 8LL) = v10;
     *(_QWORD *)(*(_QWORD *)(a3 + 16) + 16LL) = 0LL;
     *(_QWORD *)(*(_QWORD *)(a3 + 16) + 24LL) = 0LL;
     *(_DWORD *)(a3 + 24) = 32;
     v6 = Bcb;
-    v7 = v31;
+    v7 = v30;
   }
   else
   {
@@ -110,11 +109,11 @@ LABEL_4:
   {
     v14 = *(_DWORD *)(v11 + 32) - v10 - 0x40000;
 LABEL_11:
-    v41 = v14;
+    v40 = v14;
     NtfsMapStream(v5, v11, (LARGE_INTEGER)v10, v14, &Bcb, &Source1);
-    NtfsMapStream(v5, *(_QWORD *)(v4 + 104), (LARGE_INTEGER)(v10 + 0x40000), v14, &v31, &Source2);
+    NtfsMapStream(v5, *(_QWORD *)(v4 + 104), (LARGE_INTEGER)(v10 + 0x40000), v14, &v30, &Source2);
     v15 = 0;
-    v32 = 0;
+    v31 = 0;
     while ( 1 )
     {
       if ( v15 >= v14 || (unsigned __int64)v15 + 20 > v14 || !*((_DWORD *)Source1 + 4) )
@@ -127,7 +126,7 @@ LABEL_11:
         goto LABEL_72;
       }
       v16 = (*((_DWORD *)Source1 + 4) + 15) & 0xFFFFFFF0;
-      v35 = v16;
+      v34 = v16;
       if ( !*((_DWORD *)Source1 + 1) )
       {
         ++*(_QWORD *)(a3 + 80);
@@ -166,7 +165,7 @@ LABEL_72:
           {
             NtfsStatusTraceAndDebugInternal(0LL, 0xC00001A0, 0x1F20B6u);
           }
-          local_unwind_0((__int64)v38, (__int64)&loc_1400F090A);
+          local_unwind_0((__int64)v37, (__int64)&loc_1400F090A);
           return 3221225888LL;
         }
 LABEL_31:
@@ -177,12 +176,12 @@ LABEL_31:
           v6 = 0LL;
           Bcb = 0LL;
         }
-        v7 = v31;
-        if ( v31 )
+        v7 = v30;
+        if ( v30 )
         {
-          CcUnpinData(v31);
+          CcUnpinData(v30);
           v7 = 0LL;
-          v31 = 0LL;
+          v30 = 0LL;
           v6 = Bcb;
         }
         v10 = (v10 & 0xFFFFFFFFFFFC0000uLL) + 0x80000;
@@ -199,14 +198,14 @@ LABEL_31:
             updated = -2147483643;
           }
           v8 = 1;
-          v27 = 1;
+          v26 = 1;
           v5 = a1;
 LABEL_30:
           v4 = a2;
           goto LABEL_31;
         }
       }
-      v36 = v18 - 20;
+      v35 = v18 - 20;
       if ( !SeValidSecurityDescriptor(v18 - 20, (char *)Source1 + 20) )
       {
         break;
@@ -228,16 +227,16 @@ LABEL_45:
         *(_QWORD *)(*(_QWORD *)(a3 + 16) + 8LL) = v10 + v16 + (unsigned __int64)v15;
         ++*(_QWORD *)(*(_QWORD *)(a3 + 16) + 16LL);
         *(_QWORD *)(*(_QWORD *)(a3 + 16) + 24LL) += v16;
-        if ( v37 && *(_QWORD *)(*(_QWORD *)(a3 + 16) + 16LL) >= v37 )
+        if ( v36 && *(_QWORD *)(*(_QWORD *)(a3 + 16) + 16LL) >= v36 )
         {
           v8 = 1;
-          v27 = 1;
+          v26 = 1;
         }
         goto LABEL_51;
       }
       if ( *((_DWORD *)Source1 + 4) > *(_DWORD *)(a3 + 56)
-        || (v21 = v33,
-            memmove(v33, Source1, *((unsigned int *)Source1 + 4)),
+        || (v21 = v32,
+            memmove(v32, Source1, *((unsigned int *)Source1 + 4)),
             updated = RtlReplaceSidInSd(v21 + 5, *(PSID *)(a3 + 32), *(PSID *)(a3 + 40), &NumChanges),
             updated < 0) )
       {
@@ -250,26 +249,26 @@ LABEL_50:
       {
         goto LABEL_50;
       }
-      *v21 = NtfsHashSecurityDescriptor(v21 + 5, v36, v22);
-      v23 = (__int64)v21;
+      *v21 = NtfsHashSecurityDescriptor(v21 + 5, v35);
+      v22 = (__int64)v21;
       v5 = a1;
-      updated = NtfsUpdateSecurityIndexes(a1, a2, (__int64)Source1, v23);
+      updated = NtfsUpdateSecurityIndexes(a1, a2, (__int64)Source1, v22);
       if ( updated < 0 )
       {
 LABEL_67:
         ++*(_QWORD *)(a3 + 72);
         goto LABEL_51;
       }
-      NtOfsPutData((__int64)a1, *(_QWORD *)(a2 + 104), *((_QWORD *)v33 + 1), *((unsigned int *)v33 + 4), (char *)v33);
+      NtOfsPutData((__int64)a1, *(_QWORD *)(a2 + 104), *((_QWORD *)v32 + 1), *((unsigned int *)v32 + 4), (char *)v32);
       NtOfsPutData(
         (__int64)a1,
         *(_QWORD *)(a2 + 104),
-        *((_QWORD *)v33 + 1) + 0x40000LL,
-        *((unsigned int *)v33 + 4),
-        (char *)v33);
-      v24 = *(_QWORD *)(a3 + 64) + 1LL;
-      *(_QWORD *)(a3 + 64) = v24;
-      if ( v24 == 5 * (v24 / 5) )
+        *((_QWORD *)v32 + 1) + 0x40000LL,
+        *((unsigned int *)v32 + 4),
+        (char *)v32);
+      v23 = *(_QWORD *)(a3 + 64) + 1LL;
+      *(_QWORD *)(a3 + 64) = v23;
+      if ( v23 == 5 * (v23 / 5) )
       {
         NtfsCheckpointCurrentTransaction((__int64)a1);
       }
@@ -290,11 +289,11 @@ LABEL_51:
         {
           NtfsStatusTraceAndDebugInternal(0LL, updated, 0x1F2122u);
         }
-        local_unwind_0((__int64)v38, (__int64)&loc_1400F073B);
+        local_unwind_0((__int64)v37, (__int64)&loc_1400F073B);
         return (unsigned int)updated;
       }
       v15 += v16;
-      v32 = v15;
+      v31 = v15;
       Source1 = (char *)Source1 + v16;
       Source2 = (char *)Source2 + v16;
       updated = 0;
@@ -312,7 +311,7 @@ LABEL_51:
     }
     if ( *(_QWORD *)(*(_QWORD *)(a3 + 16) + 16LL) )
     {
-      local_unwind_0((__int64)v38, (__int64)&loc_1400F0591);
+      local_unwind_0((__int64)v37, (__int64)&loc_1400F0591);
       return 0LL;
     }
     if ( NtfsStatusDebugFlags )
@@ -321,10 +320,10 @@ LABEL_51:
     }
     updated = -1073741703;
     v8 = 1;
-    v27 = 1;
-    v16 = v35;
-    v15 = v32;
-    v14 = v41;
+    v26 = 1;
+    v16 = v34;
+    v15 = v31;
+    v14 = v40;
     goto LABEL_45;
   }
 LABEL_77:
@@ -332,14 +331,14 @@ LABEL_77:
   {
     CcUnpinData(v6);
     Bcb = 0LL;
-    v7 = v31;
+    v7 = v30;
   }
   if ( v7 )
   {
     CcUnpinData(v7);
-    v31 = 0LL;
+    v30 = 0LL;
   }
-  v25 = updated;
+  v24 = updated;
   if ( NtfsStatusDebugFlags
     && updated != 294
     && updated
@@ -353,5 +352,5 @@ LABEL_77:
   {
     NtfsStatusTraceAndDebugInternal(0LL, updated, 0x1F214Au);
   }
-  return v25;
+  return v24;
 }

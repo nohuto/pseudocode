@@ -26,16 +26,13 @@ int __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, char a3)
   bool v13; // zf
   unsigned __int64 v14; // rbx
   volatile signed __int64 *v15; // rcx
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
   unsigned __int64 OldIrql; // rbx
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r8
-  _KLOCK_QUEUE_HANDLE v23; // [rsp+20h] [rbp-28h] BYREF
+  _KLOCK_QUEUE_HANDLE v20; // [rsp+20h] [rbp-28h] BYREF
 
-  memset(&v23, 0, sizeof(v23));
-  KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &v23);
+  memset(&v20, 0, sizeof(v20));
+  KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &v20);
   v6 = 0LL;
   if ( PoolTrackTableExpansionSize )
   {
@@ -59,19 +56,19 @@ int __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, char a3)
       goto LABEL_6;
     }
     ExpPoolTrackerReturnLimit((a3 & 1) == 0, a2, PoolTrackTableExpansion + 80 * v6);
-    LODWORD(CurrentIrql) = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&v23, v16, v17, v18);
-    OldIrql = v23.OldIrql;
+    LODWORD(CurrentIrql) = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&v20);
+    OldIrql = v20.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       LODWORD(CurrentIrql) = KeGetCurrentIrql();
       if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
         && (unsigned __int8)CurrentIrql <= 0xFu
-        && v23.OldIrql <= 0xFu
+        && v20.OldIrql <= 0xFu
         && (unsigned __int8)CurrentIrql >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        LODWORD(CurrentIrql) = ~(unsigned __int16)(-1LL << (v23.OldIrql + 1));
+        LODWORD(CurrentIrql) = ~(unsigned __int16)(-1LL << (v20.OldIrql + 1));
         v13 = ((unsigned int)CurrentIrql & SchedulerAssist[5]) == 0;
         SchedulerAssist[5] &= CurrentIrql;
         if ( v13 )
@@ -85,23 +82,19 @@ int __fastcall ExpRemovePoolTrackerExpansion(int a1, __int64 a2, char a3)
   else
   {
 LABEL_6:
-    CurrentIrql = (__int64)KxReleaseQueuedSpinLock(
-                             (signed __int64)&v23,
-                             v6,
-                             PoolTrackTableExpansionSize,
-                             PoolTrackTableExpansion);
-    v10 = v23.OldIrql;
+    CurrentIrql = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v20);
+    v10 = v20.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       CurrentIrql = KeGetCurrentIrql();
       if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
         && (unsigned __int8)CurrentIrql <= 0xFu
-        && v23.OldIrql <= 0xFu
+        && v20.OldIrql <= 0xFu
         && (unsigned __int8)CurrentIrql >= 2u )
       {
         v11 = KeGetCurrentPrcb();
         v12 = v11->SchedulerAssist;
-        CurrentIrql = ~(unsigned __int16)(-1LL << (v23.OldIrql + 1));
+        CurrentIrql = ~(unsigned __int16)(-1LL << (v20.OldIrql + 1));
         v13 = ((unsigned int)CurrentIrql & v12[5]) == 0;
         v12[5] &= CurrentIrql;
         if ( v13 )

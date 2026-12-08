@@ -25,261 +25,256 @@ __int64 __fastcall SystemSettings::Personalization::ColorSetting_ColorMode::GetP
         struct IInspectable **a2)
 {
   HSTRING v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  volatile int *v7; // rbx
-  int v8; // ebx
-  HSTRING *v9; // r8
+  volatile int *v5; // rbx
+  int v6; // ebx
+  HSTRING *v7; // r8
   int ResourceStringById; // eax
-  __int64 v11; // rdx
-  HSTRING v12; // rbx
-  int v13; // edi
-  __int64 v14; // rdx
-  HSTRING *v15; // r8
-  __int64 (__fastcall *v16)(SystemSettings::Personalization::ColorSetting_ColorMode *, HSTRING *); // rdi
-  const unsigned __int16 *v17; // r8
-  __int64 v18; // rdx
-  __int64 v19; // rcx
+  __int64 v9; // rdx
+  HSTRING v10; // rbx
+  int v11; // edi
+  __int64 v12; // rdx
+  HSTRING *v13; // r8
+  __int64 (__fastcall *v14)(SystemSettings::Personalization::ColorSetting_ColorMode *, HSTRING *); // rdi
+  const unsigned __int16 *v15; // r8
+  __int64 v16; // rdx
+  __int64 v17; // rcx
   bool AppsUseLightMode; // di
-  __int64 v21; // rcx
-  HSTRING *v22; // r8
-  int v23; // eax
-  __int64 v24; // rdx
-  HSTRING *v25; // r8
-  volatile int *v27[2]; // [rsp+20h] [rbp-10h] BYREF
+  __int64 v19; // rcx
+  HSTRING *v20; // r8
+  int v21; // eax
+  __int64 v22; // rdx
+  HSTRING *v23; // r8
+  volatile int *v25[2]; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
-  struct IInspectable *v29; // [rsp+68h] [rbp+38h] BYREF
-  HSTRING v30; // [rsp+70h] [rbp+40h] BYREF
+  struct IInspectable *v27; // [rsp+68h] [rbp+38h] BYREF
+  HSTRING v28; // [rsp+70h] [rbp+40h] BYREF
   HSTRING string; // [rsp+78h] [rbp+48h] BYREF
 
   *a2 = 0LL;
-  v27[0] = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v27);
-  v27[0] = 0LL;
+  v25[0] = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v25);
+  v25[0] = 0LL;
   v4 = (HSTRING)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
   string = v4;
-  v7 = 0LL;
+  v5 = 0LL;
   if ( v4 )
   {
-    v7 = (volatile int *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                           (__int64)v4,
-                           v5,
-                           v6);
+    v5 = (volatile int *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
     string = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&string);
-  if ( v7 )
+  if ( v5 )
   {
-    v27[0] = v7;
-    v8 = 0;
+    v25[0] = v5;
+    v6 = 0;
   }
   else
   {
-    v8 = -2147024882;
+    v6 = -2147024882;
   }
-  if ( v8 >= 0 )
+  if ( v6 >= 0 )
   {
-    v29 = 0LL;
+    v27 = 0LL;
     WindowsDeleteString(0LL);
     string = 0LL;
     ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
                            L"SystemSettings_Personalize_ColorMode_Light",
                            &string,
-                           v9);
-    v8 = ResourceStringById;
+                           v7);
+    v6 = ResourceStringById;
     if ( ResourceStringById < 0 )
     {
-      v11 = 703LL;
+      v9 = 703LL;
 LABEL_10:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v11,
+        v9,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\color.cpp",
         (const char *)(unsigned int)ResourceStringById);
 LABEL_11:
       WindowsDeleteString(string);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
       goto LABEL_45;
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
-    v12 = string;
-    v13 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v29);
-    if ( v13 < 0 )
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
+    v10 = string;
+    v11 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v27);
+    if ( v11 < 0 )
     {
-      v14 = 704LL;
+      v12 = 704LL;
 LABEL_14:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v14,
+        v12,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\color.cpp",
-        (const char *)(unsigned int)v13);
+        (const char *)(unsigned int)v11);
 LABEL_15:
-      WindowsDeleteString(v12);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
-      v8 = v13;
+      WindowsDeleteString(v10);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
+      v6 = v11;
       goto LABEL_45;
     }
-    v13 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-            (__int64)v27[0],
+    v11 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+            (__int64)v25[0],
             0,
-            (__int64)v29,
+            (__int64)v27,
             1);
-    if ( v13 < 0 )
+    if ( v11 < 0 )
     {
-      v14 = 705LL;
+      v12 = 705LL;
       goto LABEL_14;
     }
-    WindowsDeleteString(v12);
+    WindowsDeleteString(v10);
     string = 0LL;
     ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
                            L"SystemSettings_Personalize_ColorMode_Dark",
                            &string,
-                           v15);
-    v8 = ResourceStringById;
+                           v13);
+    v6 = ResourceStringById;
     if ( ResourceStringById < 0 )
     {
-      v11 = 707LL;
+      v9 = 707LL;
       goto LABEL_10;
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
-    v12 = string;
-    v13 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v29);
-    if ( v13 < 0 )
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
+    v10 = string;
+    v11 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v27);
+    if ( v11 < 0 )
     {
-      v14 = 708LL;
+      v12 = 708LL;
       goto LABEL_14;
     }
-    v13 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-            (__int64)v27[0],
+    v11 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+            (__int64)v25[0],
             0,
-            (__int64)v29,
+            (__int64)v27,
             1);
-    if ( v13 < 0 )
+    if ( v11 < 0 )
     {
-      v14 = 709LL;
+      v12 = 709LL;
       goto LABEL_14;
     }
-    v30 = 0LL;
-    v16 = *(__int64 (__fastcall **)(SystemSettings::Personalization::ColorSetting_ColorMode *, HSTRING *))(*(_QWORD *)this + 48LL);
+    v28 = 0LL;
+    v14 = *(__int64 (__fastcall **)(SystemSettings::Personalization::ColorSetting_ColorMode *, HSTRING *))(*(_QWORD *)this + 48LL);
     WindowsDeleteString(0LL);
-    v30 = 0LL;
-    v13 = v16(this, &v30);
-    if ( v13 < 0 )
+    v28 = 0LL;
+    v11 = v14(this, &v28);
+    if ( v11 < 0 )
     {
-      v18 = 712LL;
+      v16 = 712LL;
 LABEL_26:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v18,
+        v16,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\color.cpp",
-        (const char *)(unsigned int)v13);
-      WindowsDeleteString(v30);
-      v30 = 0LL;
+        (const char *)(unsigned int)v11);
+      WindowsDeleteString(v28);
+      v28 = 0LL;
       goto LABEL_15;
     }
     if ( SystemSettings::DataModel::IsHstringEqual(
-           (SystemSettings::DataModel *)v30,
+           (SystemSettings::DataModel *)v28,
            (const WCHAR *)&stru_1802E4750,
-           v17) )
+           v15) )
     {
-      AppsUseLightMode = SystemSettings::Personalization::ColorSingleton::get_AppsUseLightMode(v19);
-      if ( AppsUseLightMode != SystemSettings::Personalization::ColorSingleton::get_SystemUsesLightMode(v21) )
+      AppsUseLightMode = SystemSettings::Personalization::ColorSingleton::get_AppsUseLightMode(v17);
+      if ( AppsUseLightMode != SystemSettings::Personalization::ColorSingleton::get_SystemUsesLightMode(v19) )
       {
-        WindowsDeleteString(v12);
+        WindowsDeleteString(v10);
         string = 0LL;
-        v23 = SystemSettings::DataModel::GetResourceStringById(
+        v21 = SystemSettings::DataModel::GetResourceStringById(
                 L"SystemSettings_Personalize_ColorMode_Custom",
                 &string,
-                v22);
-        v8 = v23;
-        if ( v23 < 0 )
+                v20);
+        v6 = v21;
+        if ( v21 < 0 )
         {
-          v24 = 755LL;
+          v22 = 755LL;
 LABEL_31:
           wil::details::in1diag3::Return_Hr(
             retaddr,
-            v24,
+            v22,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\color.cpp",
-            (const char *)(unsigned int)v23);
-          WindowsDeleteString(v30);
-          v30 = 0LL;
+            (const char *)(unsigned int)v21);
+          WindowsDeleteString(v28);
+          v28 = 0LL;
           goto LABEL_11;
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
-        v12 = string;
-        v13 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v29);
-        if ( v13 < 0 )
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
+        v10 = string;
+        v11 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v27);
+        if ( v11 < 0 )
         {
-          v18 = 756LL;
+          v16 = 756LL;
           goto LABEL_26;
         }
-        v13 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                (__int64)v27[0],
+        v11 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+                (__int64)v25[0],
                 0,
-                (__int64)v29,
+                (__int64)v27,
                 1);
-        if ( v13 < 0 )
+        if ( v11 < 0 )
         {
-          v18 = 757LL;
+          v16 = 757LL;
           goto LABEL_26;
         }
       }
     }
     else
     {
-      WindowsDeleteString(v12);
+      WindowsDeleteString(v10);
       string = 0LL;
-      v23 = SystemSettings::DataModel::GetResourceStringById(
+      v21 = SystemSettings::DataModel::GetResourceStringById(
               L"SystemSettings_Personalize_ColorMode_Custom",
               &string,
-              v25);
-      v8 = v23;
-      if ( v23 < 0 )
+              v23);
+      v6 = v21;
+      if ( v21 < 0 )
       {
-        v24 = 771LL;
+        v22 = 771LL;
         goto LABEL_31;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
-      v12 = string;
-      v13 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v29);
-      if ( v13 < 0 )
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
+      v10 = string;
+      v11 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v27);
+      if ( v11 < 0 )
       {
-        v18 = 772LL;
+        v16 = 772LL;
         goto LABEL_26;
       }
-      v13 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-              (__int64)v27[0],
+      v11 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+              (__int64)v25[0],
               0,
-              (__int64)v29,
+              (__int64)v27,
               1);
-      if ( v13 < 0 )
+      if ( v11 < 0 )
       {
-        v18 = 773LL;
+        v16 = 773LL;
         goto LABEL_26;
       }
     }
-    v13 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-            (__int64)v27[0],
+    v11 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
+            (__int64)v25[0],
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
             a2);
-    if ( v13 >= 0 )
+    if ( v11 >= 0 )
     {
-      WindowsDeleteString(v30);
-      v30 = 0LL;
-      WindowsDeleteString(v12);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
-      v8 = 0;
+      WindowsDeleteString(v28);
+      v28 = 0LL;
+      WindowsDeleteString(v10);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v27);
+      v6 = 0;
       goto LABEL_45;
     }
-    v18 = 776LL;
+    v16 = 776LL;
     goto LABEL_26;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
     699LL,
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\color.cpp",
-    (const char *)(unsigned int)v8);
+    (const char *)(unsigned int)v6);
 LABEL_45:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v27);
-  return (unsigned int)v8;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v25);
+  return (unsigned int)v6;
 }

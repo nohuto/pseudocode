@@ -495,7 +495,7 @@ LABEL_109:
           v22 = *(void (__fastcall **)(_TP_CALLBACK_INSTANCE *, __int64, _QWORD, __int128 *))(v76 + 56);
           if ( (char *)v22 == (char *)TppAlpcpExecuteCallback )
           {
-            TppAlpcpExecuteCallback(&Instance, v76, *((__int64 *)&v90 + 1), (__int64)&v91);
+            TppAlpcpExecuteCallback(&Instance, v76, *((__int64 *)&v90 + 1));
           }
           else if ( (char *)v22 == (char *)TppIopExecuteCallback )
           {

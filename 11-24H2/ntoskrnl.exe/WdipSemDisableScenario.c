@@ -43,7 +43,7 @@ __int64 __fastcall WdipSemDisableScenario(_QWORD *a1, __int16 a2, GUID *a3)
   --CurrentThread->KernelApcDisable;
   v7 = 0LL;
   v8 = 0;
-  v9 = KeAbPreAcquire((__int64)&WdipSemPushLock, 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)&WdipSemPushLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&WdipSemPushLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&WdipSemPushLock, 0, v9, (__int64)&WdipSemPushLock);
@@ -114,7 +114,7 @@ LABEL_13:
   {
     v14 = KeGetCurrentThread();
     --v14->KernelApcDisable;
-    v15 = KeAbPreAcquire((__int64)&WdipSemPushLock, 0LL, 0LL);
+    v15 = KeAbPreAcquire((__int64)&WdipSemPushLock, 0LL);
     v16 = _interlockedbittestandset64((volatile signed __int32 *)&WdipSemPushLock, 0LL);
     v17 = v15;
     if ( v16 )

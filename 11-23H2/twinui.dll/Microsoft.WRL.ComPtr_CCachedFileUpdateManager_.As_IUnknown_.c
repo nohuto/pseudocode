@@ -33,8 +33,7 @@ __int64 __fastcall Microsoft::WRL::ComPtr<CCachedFileUpdateManager>::As<IUnknown
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Microsoft::WRL::Details::ImplementsMarker<CFilePicker>,IWeakReferenceSource,Windows::Storage::Pickers::ICachedFileUpdateManager>::CanCastTo(
                   v3,
-                  v6,
-                  (__int64)a2);
+                  v6);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)*a2 + 8LL))(*a2);

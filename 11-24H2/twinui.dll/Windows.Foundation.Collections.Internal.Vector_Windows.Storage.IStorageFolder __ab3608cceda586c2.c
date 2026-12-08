@@ -23,34 +23,33 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::S
   bool v8; // zf
   unsigned int *v9; // rsi
   unsigned int *v10; // r15
-  __int64 v11; // r9
+  unsigned int v11; // r9d
   int v12; // ecx
-  __int64 v13; // r8
-  unsigned int v14; // edx
-  __int64 v15; // rax
-  __int64 v16; // rcx
-  RTL_SRWLOCK *v17; // rcx
-  __int64 v19; // [rsp+20h] [rbp-30h]
-  _BYTE v20[4]; // [rsp+30h] [rbp-20h] BYREF
-  int v21; // [rsp+34h] [rbp-1Ch] BYREF
-  __int64 v22; // [rsp+38h] [rbp-18h] BYREF
-  RTL_SRWLOCK *v23; // [rsp+40h] [rbp-10h] BYREF
-  __int64 v24; // [rsp+80h] [rbp+30h] BYREF
+  int v13; // edx
+  __int64 v14; // rax
+  __int64 v15; // rcx
+  RTL_SRWLOCK *v16; // rcx
+  __int64 v18; // [rsp+20h] [rbp-30h]
+  _BYTE v19[4]; // [rsp+30h] [rbp-20h] BYREF
+  int v20; // [rsp+34h] [rbp-1Ch] BYREF
+  __int64 v21; // [rsp+38h] [rbp-18h] BYREF
+  RTL_SRWLOCK *v22; // [rsp+40h] [rbp-10h] BYREF
+  __int64 v23; // [rsp+80h] [rbp+30h] BYREF
 
-  v24 = a3;
-  v21 = 0;
+  v23 = a3;
+  v20 = 0;
   XWinRT::AutoValue<Windows::Storage::IStorageFolder *,XWinRT::InterfaceLifetimeTraits>::AutoValue<Windows::Storage::IStorageFolder *,XWinRT::InterfaceLifetimeTraits>(
-    &v22,
-    &v24,
-    &v21);
-  v7 = v21;
-  if ( v21 < 0 )
+    &v21,
+    &v23,
+    &v20);
+  v7 = v20;
+  if ( v20 < 0 )
   {
     goto LABEL_26;
   }
-  XWinRT::SerializingLockPolicy::Write(&v23, (RTL_SRWLOCK *)(a1 + 80), &v21);
-  v7 = v21;
-  if ( v21 >= 0 )
+  XWinRT::SerializingLockPolicy::Write(&v22, (RTL_SRWLOCK *)(a1 + 80), &v20);
+  v7 = v20;
+  if ( v20 >= 0 )
   {
     v8 = a4 == 0;
     v9 = (unsigned int *)(a1 + 48);
@@ -70,23 +69,20 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::S
       {
         goto LABEL_20;
       }
-      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)v20, *(unsigned __int8 *)(a1 + 101), a1 + 104);
+      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)v19, *(unsigned __int8 *)(a1 + 101), a1 + 104);
       v7 = 0;
-      v11 = *(unsigned int *)(a1 + 52);
+      v11 = *(_DWORD *)(a1 + 52);
       v12 = 0;
-      if ( *v9 + 1 > (unsigned int)v11 )
+      if ( *v9 + 1 > v11 )
       {
-        v13 = (unsigned int)v11 >> 1;
-        v14 = 1;
-        if ( (int)v11 + 1 <= (unsigned int)(v13 + v11) )
+        v13 = 1;
+        if ( v11 + 1 <= (v11 >> 1) + v11 )
         {
-          v14 = (unsigned int)v11 >> 1;
+          v13 = v11 >> 1;
         }
         v7 = Windows::Foundation::Collections::Internal::Vector<Windows::Storage::IStorageFolder *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Storage::IStorageFolder *>,XWinRT::InterfaceLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Storage::IStorageFolder *>>::ResizeStorage(
                a1,
-               (unsigned int)v11 + v14,
-               v13,
-               v11);
+               v11 + v13);
         v12 = v7;
         v9 = v10;
       }
@@ -101,10 +97,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::S
               (const void *const)(*(_QWORD *)(a1 + 64) + 8LL * a2),
               8LL * (*v9 - a2)) )
       {
-        v15 = v22;
-        v16 = *(_QWORD *)(a1 + 64);
-        v22 = 0LL;
-        *(_QWORD *)(v16 + 8LL * a2) = v15;
+        v14 = v21;
+        v15 = *(_QWORD *)(a1 + 64);
+        v21 = 0LL;
+        *(_QWORD *)(v15 + 8LL * a2) = v14;
         ++*v9;
         ++*(_DWORD *)(a1 + 96);
         goto LABEL_20;
@@ -118,29 +114,29 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::S
     RoOriginateError((unsigned int)v7, 0LL);
   }
 LABEL_20:
-  if ( v23 )
+  if ( v22 )
   {
-    v17 = v23 + 1;
-    if ( LODWORD(v23->Ptr) == 1 )
+    v16 = v22 + 1;
+    if ( LODWORD(v22->Ptr) == 1 )
     {
-      LODWORD(v17->Ptr) += 0x10000000;
+      LODWORD(v16->Ptr) += 0x10000000;
     }
     else
     {
-      ReleaseSRWLockExclusive(v17);
+      ReleaseSRWLockExclusive(v16);
     }
   }
   if ( v7 >= 0 )
   {
-    LODWORD(v19) = a2;
+    LODWORD(v18) = a2;
     v7 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::Storage::IStorageFolder *,0,0,0>::RaiseEvent(
-           v20[0],
+           v19[0],
            *(unsigned __int8 *)(a1 + 100),
            a1,
            1LL,
-           v19);
+           v18);
   }
 LABEL_26:
-  DirectUI::DuiPVLTrigger::~DuiPVLTrigger((DirectUI::DuiPVLTrigger *)&v22);
+  DirectUI::DuiPVLTrigger::~DuiPVLTrigger((DirectUI::DuiPVLTrigger *)&v21);
   return (unsigned int)v7;
 }

@@ -16,7 +16,7 @@ __int64 __fastcall PpmIdleGetConcurrencyStats(int a1, __int64 a2, PVOID *a3, uns
   int v5; // edi
   unsigned int *v6; // r13
   PVOID *v7; // r12
-  unsigned __int16 v8; // bx
+  __int16 v8; // bx
   __int64 ParkNode; // rax
   __int64 v10; // rsi
   __int64 v11; // rdx

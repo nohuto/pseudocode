@@ -42,35 +42,32 @@ BOOLEAN CcAsyncCopyRead(
   _SLIST_ENTRY *v19; // r14
   NTSTATUS v20; // ebp
   volatile signed __int64 *DeepFreezeStartTime; // rcx
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
   unsigned __int64 OldIrql; // rbp
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v29; // eax
-  bool v30; // zf
-  PSLIST_ENTRY v31; // r8
-  LONGLONG *v32; // rax
-  PCC_ASYNC_READ_CONTEXT v33; // rdi
+  int v26; // eax
+  bool v27; // zf
+  PSLIST_ENTRY v28; // r8
+  LONGLONG *v29; // rax
+  PCC_ASYNC_READ_CONTEXT v30; // rdi
   int PagePriorityThread; // eax
-  __int64 v35; // r8
-  PSLIST_ENTRY v36; // rbp
+  __int64 v32; // r8
+  PSLIST_ENTRY v33; // rbp
   unsigned int NestingLevel; // ecx
-  __int64 v39; // [rsp+30h] [rbp-58h]
+  __int64 v36; // [rsp+30h] [rbp-58h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-50h] BYREF
   PSLIST_ENTRY ListEntry; // [rsp+90h] [rbp+8h] BYREF
-  PLARGE_INTEGER v42; // [rsp+98h] [rbp+10h]
+  PLARGE_INTEGER v39; // [rsp+98h] [rbp+10h]
 
-  v42 = FileOffset;
-  PsGetIoPriorityThread((__int64)KeGetCurrentThread(), FileOffset, Length, Wait);
+  v39 = FileOffset;
+  PsGetIoPriorityThread((__int64)KeGetCurrentThread());
   ListEntry = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
   SharedCacheMap = FileObject->SectionObjectPointer->SharedCacheMap;
   v13 = *((_QWORD *)SharedCacheMap + 67);
-  v39 = v13;
+  v36 = v13;
   Ahead = CcGetNodeForReadAhead((__int64)SharedCacheMap);
   v16 = Ahead;
   if ( FileOffset->QuadPart + Length > *((_QWORD *)SharedCacheMap + 1) )
@@ -122,10 +119,10 @@ BOOLEAN CcAsyncCopyRead(
     }
     _InterlockedExchangeAdd64(DeepFreezeStartTime + 2, 1uLL);
   }
-  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v39 + 768), &LockHandle);
+  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v36 + 768), &LockHandle);
   ++*((_DWORD *)SharedCacheMap + 1);
   ++*((_DWORD *)SharedCacheMap + 136);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v22, v23, v24);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -137,10 +134,10 @@ BOOLEAN CcAsyncCopyRead(
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v29 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v30 = (v29 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v29;
-      if ( v30 )
+      v26 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v27 = (v26 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v26;
+      if ( v27 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
@@ -148,33 +145,33 @@ BOOLEAN CcAsyncCopyRead(
   }
   __writecr8(OldIrql);
   _InterlockedIncrement((volatile signed __int32 *)SharedCacheMap + 132);
-  v31 = ListEntry;
-  v32 = (LONGLONG *)v42;
+  v28 = ListEntry;
+  v29 = (LONGLONG *)v39;
   LODWORD(ListEntry[8].Next) = 5;
-  v31[1].Next = (_SLIST_ENTRY *)SharedCacheMap;
-  v33 = AsyncReadContext;
-  v31[2].Next = (_SLIST_ENTRY *)FileObject;
-  *((_QWORD *)&v31[1].Next + 1) = *v32;
-  *((_DWORD *)&v31[2].Next + 2) = Length;
-  v31[3].Next = v19;
-  v31[4].Next = (_SLIST_ENTRY *)v33->Mdl;
-  *((_QWORD *)&v31[4].Next + 1) = IoStatus;
-  v31[5].Next = (_SLIST_ENTRY *)v33;
+  v28[1].Next = (_SLIST_ENTRY *)SharedCacheMap;
+  v30 = AsyncReadContext;
+  v28[2].Next = (_SLIST_ENTRY *)FileObject;
+  *((_QWORD *)&v28[1].Next + 1) = *v29;
+  *((_DWORD *)&v28[2].Next + 2) = Length;
+  v28[3].Next = v19;
+  v28[4].Next = (_SLIST_ENTRY *)v30->Mdl;
+  *((_QWORD *)&v28[4].Next + 1) = IoStatus;
+  v28[5].Next = (_SLIST_ENTRY *)v30;
   PagePriorityThread = PsGetPagePriorityThread((__int64)CurrentThread);
-  *(_DWORD *)(v35 + 56) = PagePriorityThread;
-  v36 = ListEntry;
+  *(_DWORD *)(v32 + 56) = PagePriorityThread;
+  v33 = ListEntry;
   *((_QWORD *)&ListEntry[5].Next + 1) = KeGetCurrentThread()->ApcState.Process;
-  v36[6].Next = (_SLIST_ENTRY *)CurrentThread;
-  LOBYTE(v36[7].Next) = v33->RequestorMode;
-  HIDWORD(v36[7].Next) = v33->NestingLevel;
-  *((LARGE_INTEGER *)&v36[7].Next + 1) = PerformanceCounter;
-  *((_QWORD *)&v36[6].Next + 1) = 0LL;
-  IoReferenceIoAttributionFromThread(CurrentThread, (_QWORD *)&v36[6].Next + 1);
-  NestingLevel = v33->NestingLevel;
+  v33[6].Next = (_SLIST_ENTRY *)CurrentThread;
+  LOBYTE(v33[7].Next) = v30->RequestorMode;
+  HIDWORD(v33[7].Next) = v30->NestingLevel;
+  *((LARGE_INTEGER *)&v33[7].Next + 1) = PerformanceCounter;
+  *((_QWORD *)&v33[6].Next + 1) = 0LL;
+  IoReferenceIoAttributionFromThread(CurrentThread, (_QWORD *)&v33[6].Next + 1);
+  NestingLevel = v30->NestingLevel;
   if ( NestingLevel > CcMaxNestingLevel )
   {
     KeBugCheckEx(0x34u, 0x4A3uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }
-  CcPostWorkQueueAsyncRead(v36, *(_QWORD *)(v16 + 256) + 16LL * NestingLevel);
+  CcPostWorkQueueAsyncRead(v33, *(_QWORD *)(v16 + 256) + 16LL * NestingLevel);
   return 1;
 }

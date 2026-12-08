@@ -48,30 +48,28 @@ __int64 __fastcall VidSchiOpenProcessAdapterInfo(_QWORD *a1, __int64 a2)
   __int64 v36; // r8
   __int64 v37; // rcx
   __int64 v38; // r8
-  __int64 v39; // rcx
-  __int64 v40; // r8
   unsigned int i; // r14d
-  void *v42; // rcx
+  void *v40; // rcx
   unsigned int j; // r14d
-  __int64 v44; // rcx
-  unsigned int v45; // edx
-  PVOID *v46; // rcx
-  PVOID *v47; // rax
-  __int64 v48; // r15
-  __int64 v49; // rcx
-  unsigned int v50; // eax
-  _QWORD *v51; // rdx
-  _QWORD *v52; // rcx
-  VIDSCH_PROCESS_ADAPTER_INFO *v53; // rcx
+  __int64 v42; // rcx
+  unsigned int v43; // edx
+  PVOID *v44; // rcx
+  PVOID *v45; // rax
+  __int64 v46; // r15
+  __int64 v47; // rcx
+  unsigned int v48; // eax
+  _QWORD *v49; // rdx
+  _QWORD *v50; // rcx
+  VIDSCH_PROCESS_ADAPTER_INFO *v51; // rcx
   PPCW_DATA Data; // [rsp+20h] [rbp-88h]
-  __int64 v55; // [rsp+28h] [rbp-80h]
-  __int64 v56; // [rsp+30h] [rbp-78h]
-  __int64 v57; // [rsp+38h] [rbp-70h]
-  _PCW_DATA v58; // [rsp+50h] [rbp-58h] BYREF
+  __int64 v53; // [rsp+28h] [rbp-80h]
+  __int64 v54; // [rsp+30h] [rbp-78h]
+  __int64 v55; // [rsp+38h] [rbp-70h]
+  _PCW_DATA v56; // [rsp+50h] [rbp-58h] BYREF
   UNICODE_STRING DestinationString; // [rsp+60h] [rbp-48h] BYREF
-  unsigned int v60; // [rsp+B0h] [rbp+8h]
+  unsigned int v58; // [rsp+B0h] [rbp+8h]
   wchar_t *pszDest; // [rsp+B8h] [rbp+10h]
-  __int64 v62; // [rsp+C0h] [rbp+18h]
+  __int64 v60; // [rsp+C0h] [rbp+18h]
 
   v2 = *(unsigned int *)(a2 + 4);
   v3 = a1 + 333;
@@ -117,12 +115,12 @@ __int64 __fastcall VidSchiOpenProcessAdapterInfo(_QWORD *a1, __int64 a2)
             }
             if ( !*v15 )
             {
-              goto LABEL_39;
+              goto LABEL_38;
             }
             v16 = *(_DWORD *)(a2 + 704);
             v17 = *(_QWORD *)(a2 + 632);
-            v60 = v16;
-            v62 = *(_QWORD *)(a2 + 16);
+            v58 = v16;
+            v60 = *(_QWORD *)(a2 + 16);
             v18 = v17 + v13;
             v19 = v17 + v13;
             if ( v9 >= v16 )
@@ -150,38 +148,28 @@ __int64 __fastcall VidSchiOpenProcessAdapterInfo(_QWORD *a1, __int64 a2)
               v25 = (wchar_t *)(v23 + 1);
             }
             v26 = v17 + v13;
-            if ( v9 >= v60 )
+            if ( v9 >= v58 )
             {
               v26 = v17;
               v18 = v17;
             }
-            LODWORD(v57) = *(unsigned __int16 *)(*(_QWORD *)v26 + 8LL);
-            LODWORD(v56) = *(unsigned __int16 *)(*(_QWORD *)v18 + 6LL);
-            LODWORD(v55) = *(_DWORD *)(v62 + 404);
-            LODWORD(Data) = *(_DWORD *)(v62 + 408);
+            LODWORD(v55) = *(unsigned __int16 *)(*(_QWORD *)v26 + 8LL);
+            LODWORD(v54) = *(unsigned __int16 *)(*(_QWORD *)v18 + 6LL);
+            LODWORD(v53) = *(_DWORD *)(v60 + 404);
+            LODWORD(Data) = *(_DWORD *)(v60 + 408);
             v8 = RtlStringCbPrintfW(
                    pszDest,
                    0x208uLL,
                    L"pid_%Iu_luid_0x%08X_0x%08X_phys_%u_eng_%u_engtype_%s",
                    a1[330],
                    Data,
+                   v53,
+                   v54,
                    v55,
-                   v56,
-                   v57,
                    v25);
             if ( v8 < 0 )
             {
-              WdLogSingleEntry0(1LL);
-              DxgkLogInternalTriageEvent(
-                v39,
-                0x40000LL,
-                v40,
-                (__int64)L"Failed to create name string for GpuPerformanceCounterSetEngine",
-                27842LL,
-                0LL,
-                0LL,
-                0LL);
-              break;
+              goto LABEL_37;
             }
             RtlInitUnicodeString(&DestinationString, pszDest);
             v27 = *(_QWORD *)(a1[4] + 8 * v2);
@@ -197,26 +185,19 @@ __int64 __fastcall VidSchiOpenProcessAdapterInfo(_QWORD *a1, __int64 a2)
             {
               v29 = (const void **)((char *)v29 + v13);
             }
-            v58.Data = v31;
-            v58.Size = 224;
+            v56.Data = v31;
+            v56.Size = 224;
             v8 = PcwCreateInstance(
                    (PPCW_INSTANCE *)*v29 + 27,
                    GpuPerformanceCounterSetEngine,
                    &DestinationString,
                    1u,
-                   &v58);
+                   &v56);
             if ( v8 < 0 )
             {
+LABEL_37:
               WdLogSingleEntry0(1LL);
-              DxgkLogInternalTriageEvent(
-                v37,
-                0x40000LL,
-                v38,
-                (__int64)L"Failed to create GpuPerformanceCounterSetEngine",
-                27850LL,
-                0LL,
-                0LL,
-                0LL);
+              DxgkLogInternalTriageEvent(v37, 0x40000LL, v38);
               break;
             }
           }
@@ -243,9 +224,9 @@ __int64 __fastcall VidSchiOpenProcessAdapterInfo(_QWORD *a1, __int64 a2)
                 goto LABEL_30;
               }
             }
-LABEL_39:
+LABEL_38:
             WdLogSingleEntry0(3LL);
-            goto LABEL_40;
+            goto LABEL_39;
           }
 LABEL_30:
           v33 = (_QWORD *)(*(_QWORD *)(a1[4] + 8 * v2) + 216LL);
@@ -259,71 +240,63 @@ LABEL_31:
       else
       {
         WdLogSingleEntry0(1LL);
-        DxgkLogInternalTriageEvent(
-          v35,
-          0x40000LL,
-          v36,
-          (__int64)L"Failed to create name string for GpuPerformanceCounterSetEngine",
-          27809LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v35, 0x40000LL, v36);
       }
     }
     else
     {
       WdLogSingleEntry0(3LL);
     }
-LABEL_40:
+LABEL_39:
     for ( i = 0; i < *(_DWORD *)(a2 + 40); ++i )
     {
-      v42 = *(void **)(*(_QWORD *)(a1[4] + 8 * v2) + 8LL * i + 88);
-      if ( v42 )
+      v40 = *(void **)(*(_QWORD *)(a1[4] + 8 * v2) + 8LL * i + 88);
+      if ( v40 )
       {
-        ExFreePoolWithTag(v42, 0);
+        ExFreePoolWithTag(v40, 0);
         *(_QWORD *)(*(_QWORD *)(a1[4] + 8 * v2) + 8LL * i + 88) = 0LL;
       }
     }
     for ( j = 0; j < *(_DWORD *)(a2 + 80); ++j )
     {
-      v44 = *(_QWORD *)(a1[4] + 8 * v2);
-      v45 = *(_DWORD *)(v44 + 80);
-      v46 = *(PVOID **)(v44 + 8);
-      v47 = &v46[j];
-      if ( j >= v45 )
+      v42 = *(_QWORD *)(a1[4] + 8 * v2);
+      v43 = *(_DWORD *)(v42 + 80);
+      v44 = *(PVOID **)(v42 + 8);
+      v45 = &v44[j];
+      if ( j >= v43 )
       {
-        v47 = v46;
+        v45 = v44;
       }
-      if ( *v47 )
+      if ( *v45 )
       {
-        v48 = j;
-        if ( j < v45 )
+        v46 = j;
+        if ( j < v43 )
         {
-          v46 = (PVOID *)((char *)v46 + v48 * 8);
+          v44 = (PVOID *)((char *)v44 + v46 * 8);
         }
-        ExFreePoolWithTag(*v46, 0);
-        v49 = *(_QWORD *)(a1[4] + 8 * v2);
-        v50 = *(_DWORD *)(v49 + 80);
-        v51 = *(_QWORD **)(v49 + 8);
-        v52 = &v51[v48];
-        if ( j >= v50 )
+        ExFreePoolWithTag(*v44, 0);
+        v47 = *(_QWORD *)(a1[4] + 8 * v2);
+        v48 = *(_DWORD *)(v47 + 80);
+        v49 = *(_QWORD **)(v47 + 8);
+        v50 = &v49[v46];
+        if ( j >= v48 )
         {
-          v52 = v51;
+          v50 = v49;
         }
-        *v52 = 0LL;
+        *v50 = 0LL;
       }
     }
-    v53 = *(VIDSCH_PROCESS_ADAPTER_INFO **)(a1[4] + 8 * v2);
-    if ( v53 )
+    v51 = *(VIDSCH_PROCESS_ADAPTER_INFO **)(a1[4] + 8 * v2);
+    if ( v51 )
     {
-      VIDSCH_PROCESS_ADAPTER_INFO::`scalar deleting destructor'(v53);
+      VIDSCH_PROCESS_ADAPTER_INFO::`scalar deleting destructor'(v51);
       ExFreePoolWithTag(*(PVOID *)(a1[4] + 8 * v2), 0);
       *(_QWORD *)(a1[4] + 8 * v2) = 0LL;
     }
-    goto LABEL_56;
+    goto LABEL_55;
   }
   WdLogSingleEntry0(3LL);
-LABEL_56:
+LABEL_55:
   ExReleasePushLockExclusiveEx(v3, 0);
   return 3221225495LL;
 }

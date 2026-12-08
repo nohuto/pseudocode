@@ -53,7 +53,7 @@ void __fastcall DesktopRecalc::StartRecalcForDesktop(ShellWindowManagement *a1, 
   }
   DesktopWindowFromDesktop((__int64)a1);
   v8 = ShellWindowManagement::BehaviorEnabled(a1, (const struct tagDESKTOP *)0x20);
-  v10 = BuildHwndList(*(ShellWindowManagement **)(v9 + 112), (const struct tagWND *)(32 * (unsigned int)v8 + 2), 0LL, 1);
+  v10 = BuildHwndList(*(ShellWindowManagement **)(v9 + 112), 32 * v8 + 2, 0LL, 1);
   v21 = v10;
   v12 = v10;
   if ( v10 )

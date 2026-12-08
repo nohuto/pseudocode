@@ -16,7 +16,7 @@
  *     RtlAcquireReadLock
  */
 
-__int64 __fastcall FlpSetDirectTcpPattern(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall FlpSetDirectTcpPattern(__int64 a1, int a2, __int64 a3)
 {
   __int64 v3; // r13
   int *v5; // r15
@@ -51,7 +51,7 @@ __int64 __fastcall FlpSetDirectTcpPattern(__int64 a1, __int64 a2, __int64 a3)
   NewIrql = 0;
   v6 = 0LL;
   v7 = -1073741823;
-  if ( !RoReferenceEx((volatile signed __int32 *)(a1 + 780), a2, a3, (unsigned int)a2) )
+  if ( !RoReferenceEx((volatile signed __int32 *)(a1 + 780)) )
   {
     v9 = -1073741637;
     goto LABEL_42;

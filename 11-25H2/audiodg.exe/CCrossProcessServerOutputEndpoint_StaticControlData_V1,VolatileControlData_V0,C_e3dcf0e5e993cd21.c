@@ -221,15 +221,13 @@ LABEL_27:
   if ( v39 >= v13 )
   {
 LABEL_2:
-    AudCPTraceLoggingErrorHelper("IsValidQueueIndex", 1845LL, 2147500037LL);
+    AudCPTraceLoggingErrorHelper("IsValidQueueIndex");
 LABEL_44:
     v8 = -2005139387;
 LABEL_45:
     AudCPTraceLoggingErrorHelper(
       "CCrossProcessServerOutputEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>"
-      "::AddTimestampMessage",
-      641LL,
-      v8);
+      "::AddTimestampMessage");
     return v8;
   }
   if ( !IsValidQueueIndex(v31, v13) )

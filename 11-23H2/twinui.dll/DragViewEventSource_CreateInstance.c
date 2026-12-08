@@ -52,7 +52,7 @@ __int64 __fastcall DragViewEventSource_CreateInstance(const struct _GUID *a1, vo
   }
   else
   {
-    if ( !InlineIsEqualGUID(v7, &GUID_e0b21fdb_324b_4ca2_af6e_1cb498bcaefd, (char *)v4 + 8) )
+    if ( !InlineIsEqualGUID(v7, &GUID_e0b21fdb_324b_4ca2_af6e_1cb498bcaefd) )
     {
       CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v11 + 8), v12, a2);
       if ( CanCastTo == -2147467262 )

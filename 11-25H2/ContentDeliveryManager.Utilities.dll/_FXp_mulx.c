@@ -42,7 +42,7 @@ float *__fastcall FXp_mulx(float *a1, int a2, float *a3, int a4, char *Src)
           }
           memcpy_0(v9, Src, 4 * v7);
           FXp_mulh((float *)v9, v7, a3[v11]);
-          FXp_addx(a1, v7, (__int64)v9, v7);
+          FXp_addx(a1, v7, (float *)v9, v7);
           ++v11;
         }
         while ( v11 < v10 );

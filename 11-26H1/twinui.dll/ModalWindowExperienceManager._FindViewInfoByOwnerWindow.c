@@ -16,28 +16,24 @@ __int64 __fastcall ModalWindowExperienceManager::_FindViewInfoByOwnerWindow(__in
   _QWORD **v5; // rax
   __int64 v6; // r9
   int v7; // r10d
-  __int64 v8; // r8
-  _QWORD *v9; // rax
-  __int64 v11; // rax
+  _QWORD *v8; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v13; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v14; // [rsp+48h] [rbp+20h] BYREF
+  __int64 v11; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v12; // [rsp+48h] [rbp+20h] BYREF
 
   v3 = a1 + 384;
   v5 = (_QWORD **)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                     a1 + 384,
-                    &v14,
-                    (__int64)a3);
+                    &v12);
   std::find_if_std::_List_iterator_std::_List_val_std::_List_simple_types_std::pair___int64_const__std::shared_ptr_ViewInfoAuto___________lambda_7c57429d1cc4c9a04af84d8ca5668a0d___(
-    &v13,
+    &v11,
     **(_QWORD ***)(v6 + 392),
     *v5,
     v7);
-  v9 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+  v8 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                    v3,
-                   &v14,
-                   v8);
-  if ( v13 == *v9 )
+                   &v12);
+  if ( v11 == *v8 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
@@ -48,8 +44,8 @@ __int64 __fastcall ModalWindowExperienceManager::_FindViewInfoByOwnerWindow(__in
   }
   else
   {
-    v11 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v13);
-    std::shared_ptr<ViewInfoAuto>::operator=(a3, v11 + 8);
+    std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v11);
+    std::shared_ptr<ViewInfoAuto>::operator=(a3);
     return 0LL;
   }
 }

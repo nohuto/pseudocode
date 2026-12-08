@@ -11,46 +11,42 @@ struct tagNOTIFY *__fastcall CreateNotify(
         struct tagEVENTHOOK *a1,
         __int64 a2,
         struct tagWND *a3,
-        __int64 a4,
+        int a4,
         int a5,
         PETHREAD *a6,
         unsigned int a7,
         unsigned __int8 a8)
 {
-  int v8; // r13d
   unsigned int v10; // r12d
   __int64 UserSessionState; // rax
   __int64 v13; // rdx
   __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 v17; // rax
-  __int64 v18; // rdi
+  __int64 v15; // rax
+  __int64 v16; // rdi
   struct tagNOTIFY *result; // rax
-  struct tagNOTIFY *v20; // rbx
-  __int64 v21; // rsi
-  __int64 v22; // rax
+  struct tagNOTIFY *v18; // rbx
+  __int64 v19; // rsi
+  __int64 v20; // rax
   unsigned int ThreadId; // eax
-  __int64 v24; // rdx
-  struct tagNOTIFY **v25; // rcx
+  __int64 v22; // rdx
+  struct tagNOTIFY **v23; // rcx
   __int64 *CurrentThreadWin32Thread; // rax
-  __int64 v27; // rdi
-  struct tagNOTIFY **v28; // rax
-  _QWORD v29[7]; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v25; // rdi
+  struct tagNOTIFY **v26; // rax
+  _QWORD v27[7]; // [rsp+20h] [rbp-38h] BYREF
 
-  v8 = a4;
   v10 = a2;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( ExIsResourceAcquiredExclusiveLite(*(PERESOURCE *)(UserSessionState + 43488)) != 1 )
   {
     __int2c();
   }
-  v17 = W32GetUserSessionState(v14, v13, v15, v16);
-  v18 = v17;
-  if ( *(_DWORD *)(v17 + 71968) )
+  v15 = W32GetUserSessionState(v14, v13);
+  v16 = v15;
+  if ( *(_DWORD *)(v15 + 71968) )
   {
     result = (struct tagNOTIFY *)Win32AllocPoolZInit(72LL, 2037281621LL);
-    v20 = result;
+    v18 = result;
     if ( !result )
     {
       return result;
@@ -58,80 +54,80 @@ struct tagNOTIFY *__fastcall CreateNotify(
   }
   else
   {
-    *(_DWORD *)(v17 + 71968) = 1;
-    v20 = (struct tagNOTIFY *)(v17 + 71896);
+    *(_DWORD *)(v15 + 71968) = 1;
+    v18 = (struct tagNOTIFY *)(v15 + 71896);
   }
-  v21 = 0LL;
-  *((_QWORD *)v20 + 2) = 0LL;
+  v19 = 0LL;
+  *((_QWORD *)v18 + 2) = 0LL;
   if ( !a8 )
   {
-    v29[0] = (char *)v20 + 16;
-    v29[1] = a1;
-    HMAssignmentLock((__int64)v29, 0LL);
+    v27[0] = (char *)v18 + 16;
+    v27[1] = a1;
+    HMAssignmentLock((__int64)v27, 0LL);
   }
   if ( a3 )
   {
-    v22 = *(_QWORD *)a3;
+    v20 = *(_QWORD *)a3;
   }
   else
   {
-    v22 = 0LL;
+    v20 = 0LL;
   }
-  *((_QWORD *)v20 + 4) = v22;
-  *((_DWORD *)v20 + 7) = v10;
-  *((_DWORD *)v20 + 10) = v8;
-  *((_DWORD *)v20 + 11) = a5;
+  *((_QWORD *)v18 + 4) = v20;
+  *((_DWORD *)v18 + 7) = v10;
+  *((_DWORD *)v18 + 10) = a4;
+  *((_DWORD *)v18 + 11) = a5;
   ThreadId = (unsigned int)PsGetThreadId(*a6);
-  *((_DWORD *)v20 + 6) = a8;
-  v25 = (struct tagNOTIFY **)((char *)v20 + 8);
-  *((_DWORD *)v20 + 12) = ThreadId;
-  *((_DWORD *)v20 + 13) = a7;
-  *((_DWORD *)v20 + 14) = 0;
+  *((_DWORD *)v18 + 6) = a8;
+  v23 = (struct tagNOTIFY **)((char *)v18 + 8);
+  *((_DWORD *)v18 + 12) = ThreadId;
+  *((_DWORD *)v18 + 13) = a7;
+  *((_DWORD *)v18 + 14) = 0;
   if ( a8 )
   {
-    *v25 = v20;
-    *(_QWORD *)v20 = v20;
-    *((_QWORD *)v20 + 8) = 0LL;
+    *v23 = v18;
+    *(_QWORD *)v18 = v18;
+    *((_QWORD *)v18 + 8) = 0LL;
   }
   else
   {
-    *((_DWORD *)v20 + 14) = ~(unsigned __int8)(*((_DWORD *)a1 + 10) >> 1) & 4;
-    *((_QWORD *)v20 + 1) = v20;
-    *(_QWORD *)v20 = v20;
-    *((_QWORD *)v20 + 8) = 0LL;
+    *((_DWORD *)v18 + 14) = ~(unsigned __int8)(*((_DWORD *)a1 + 10) >> 1) & 4;
+    *((_QWORD *)v18 + 1) = v18;
+    *(_QWORD *)v18 = v18;
+    *((_QWORD *)v18 + 8) = 0LL;
     if ( (*((_DWORD *)a1 + 10) & 8) != 0 )
     {
-      v25 = (struct tagNOTIFY **)((char *)v20 + 8);
+      v23 = (struct tagNOTIFY **)((char *)v18 + 8);
       if ( v10 >= 0x80000002 )
       {
-        v25 = (struct tagNOTIFY **)((char *)v20 + 8);
+        v23 = (struct tagNOTIFY **)((char *)v18 + 8);
         if ( v10 <= 0x80000005 )
         {
-          CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v25, v24);
+          CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v23, v22);
           if ( CurrentThreadWin32Thread )
           {
-            v21 = *CurrentThreadWin32Thread;
+            v19 = *CurrentThreadWin32Thread;
           }
-          v25 = (struct tagNOTIFY **)((char *)v20 + 8);
-          if ( *((_QWORD *)a1 + 2) != v21 )
+          v23 = (struct tagNOTIFY **)((char *)v18 + 8);
+          if ( *((_QWORD *)a1 + 2) != v19 )
           {
-            *((_DWORD *)v20 + 14) |= 4u;
-            v25 = (struct tagNOTIFY **)((char *)v20 + 8);
+            *((_DWORD *)v18 + 14) |= 4u;
+            v23 = (struct tagNOTIFY **)((char *)v18 + 8);
           }
         }
       }
     }
   }
-  v27 = v18 + 71880;
-  v28 = *(struct tagNOTIFY ***)(v27 + 8);
-  if ( *v28 != (struct tagNOTIFY *)v27 )
+  v25 = v16 + 71880;
+  v26 = *(struct tagNOTIFY ***)(v25 + 8);
+  if ( *v26 != (struct tagNOTIFY *)v25 )
   {
     __fastfail(3u);
   }
-  *v25 = (struct tagNOTIFY *)v28;
-  *(_QWORD *)v20 = v27;
-  *v28 = v20;
-  result = v20;
-  *(_QWORD *)(v27 + 8) = v20;
+  *v23 = (struct tagNOTIFY *)v26;
+  *(_QWORD *)v18 = v25;
+  *v26 = v18;
+  result = v18;
+  *(_QWORD *)(v25 + 8) = v18;
   return result;
 }

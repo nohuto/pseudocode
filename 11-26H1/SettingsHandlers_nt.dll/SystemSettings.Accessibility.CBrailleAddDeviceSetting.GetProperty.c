@@ -27,21 +27,22 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleAddDeviceSetting::GetP
   const unsigned __int16 *v9; // r8
   __int64 *v10; // rcx
   const unsigned __int16 *v11; // r8
-  const unsigned __int16 *v12; // rax
-  const unsigned __int16 *v13; // r8
+  char *v12; // rcx
+  const unsigned __int16 *v13; // rax
   const unsigned __int16 *v14; // r8
   const unsigned __int16 *v15; // r8
   const unsigned __int16 *v16; // r8
-  __int64 v17; // rcx
-  __int64 v18; // rdx
-  unsigned int v19; // ebx
-  const unsigned __int16 *v20; // r8
+  const unsigned __int16 *v17; // r8
+  __int64 v18; // rcx
+  __int64 v19; // rdx
+  unsigned int v20; // ebx
   const unsigned __int16 *v21; // r8
   const unsigned __int16 *v22; // r8
   const unsigned __int16 *v23; // r8
   const unsigned __int16 *v24; // r8
+  const unsigned __int16 *v25; // r8
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v26; // [rsp+48h] [rbp+20h] BYREF
+  __int64 v27; // [rsp+48h] [rbp+20h] BYREF
 
   if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F25E0, (const unsigned __int16 *)a3) )
   {
@@ -54,8 +55,10 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleAddDeviceSetting::GetP
   }
   if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2470, v9) )
   {
-    v12 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 216);
-    return SystemSettings::DataModel::PropValueHelper::CreateString(v12, a3);
+    v12 = (char *)this + 216;
+LABEL_9:
+    v13 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v12);
+    return SystemSettings::DataModel::PropValueHelper::CreateString(v13, a3);
   }
   if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2638, v11) )
   {
@@ -63,83 +66,83 @@ LABEL_2:
     v7 = 1;
     return SystemSettings::DataModel::PropValueHelper::CreateBoolean(v7, a3);
   }
-  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F24F8, v13) )
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F24F8, v14) )
   {
     v7 = *((_BYTE *)this + 312);
     return SystemSettings::DataModel::PropValueHelper::CreateBoolean(v7, a3);
   }
-  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2608, v14) )
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2608, v15) )
   {
     v10 = (__int64 *)&xmmword_1803A2470;
     return anonymous_namespace_::GetListValues(v10, a3);
   }
-  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F24B8, v15) )
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F24B8, v16) )
   {
     std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::find(
       (__int64)&qword_1803A2488,
-      &v26,
+      &v27,
       (__int64)this + 248);
-    v17 = v26;
-    if ( v26 == qword_1803A2488 )
+    v18 = v27;
+    if ( v27 == qword_1803A2488 )
     {
-      v18 = 2724LL;
+      v19 = 2724LL;
 LABEL_18:
-      v19 = -2147418113;
+      v20 = -2147418113;
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v18,
+        v19,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
         (const char *)0x8000FFFFLL);
-      return v19;
+      return v20;
     }
     goto LABEL_20;
   }
-  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2538, v16) )
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2538, v17) )
   {
     v7 = *((_BYTE *)this + 314);
     return SystemSettings::DataModel::PropValueHelper::CreateBoolean(v7, a3);
   }
-  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2690, v20) )
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2690, v21) )
   {
     v10 = &qword_1803A24D8;
     return anonymous_namespace_::GetListValues(v10, a3);
   }
-  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2560, v21) )
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2560, v22) )
   {
     std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::find(
       (__int64)&qword_1803A24F0,
-      &v26,
+      &v27,
       (__int64)this + 280);
-    v17 = v26;
-    if ( v26 == qword_1803A24F0 )
+    v18 = v27;
+    if ( v27 == qword_1803A24F0 )
     {
-      v18 = 2741LL;
+      v19 = 2741LL;
       goto LABEL_18;
     }
 LABEL_20:
-    v12 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v17 + 64);
-    return SystemSettings::DataModel::PropValueHelper::CreateString(v12, a3);
+    v12 = (char *)(v18 + 64);
+    goto LABEL_9;
   }
-  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F25A8, v22) )
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F25A8, v23) )
   {
     v7 = *((_BYTE *)this + 315);
     return SystemSettings::DataModel::PropValueHelper::CreateBoolean(v7, a3);
   }
-  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2670, v23) )
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2670, v24) )
   {
     goto LABEL_2;
   }
-  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F26C8, v24) )
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F26C8, v25) )
   {
-    Microsoft::WRL::Details::Make<SystemSettings::Accessibility::LaunchDeviceManagerAction,>(&v26);
-    v19 = Microsoft::WRL::ComPtr<SystemSettings::Personalization::TextInput_CustomTheme_BackgroundPicture_ChoosePicture_Browse>::CopyTo<IInspectable>(
-            &v26,
+    Microsoft::WRL::Details::Make<SystemSettings::Accessibility::LaunchDeviceManagerAction,>(&v27);
+    v20 = Microsoft::WRL::ComPtr<SystemSettings::Personalization::TextInput_CustomTheme_BackgroundPicture_ChoosePicture_Browse>::CopyTo<IInspectable>(
+            &v27,
             (__int64)a3);
-    if ( v26 )
+    if ( v27 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v26 + 16LL))(v26);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v27 + 16LL))(v27);
     }
-    return v19;
+    return v20;
   }
   return SystemSettings::DataModel::CActionSettingBase<long (*)(SystemSettings::DataModel::SettingDBItem const *,SystemSettings::DataModel::ISettingItem * *)>::GetProperty(
            (__int64)this,

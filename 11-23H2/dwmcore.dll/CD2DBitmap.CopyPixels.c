@@ -18,10 +18,9 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall CD2DBitmap::CopyPixels(__int64 a1, int *a2, __int64 a3, unsigned int a4, unsigned __int8 *a5)
+__int64 __fastcall CD2DBitmap::CopyPixels(__int64 a1, int *a2, unsigned int a3, unsigned int a4, unsigned __int8 *a5)
 {
   int v7; // eax
-  unsigned int v8; // ebx
   _DWORD *v10; // rdx
   __int64 v11; // rcx
   unsigned __int8 PixelFormatSize; // al
@@ -53,11 +52,10 @@ __int64 __fastcall CD2DBitmap::CopyPixels(__int64 a1, int *a2, __int64 a3, unsig
 
   v37 = *(_DWORD *)(a1 + 56);
   v7 = *(_DWORD *)(a1 + 60);
-  v8 = a3;
   v35 = 0LL;
   v36 = 0LL;
   v38 = v7;
-  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain((__int64)&v36, a2, a3)
+  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain((__int64)&v36, a2)
     || TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(v10) )
   {
     v16 = -2147024809;
@@ -74,7 +72,7 @@ __int64 __fastcall CD2DBitmap::CopyPixels(__int64 a1, int *a2, __int64 a3, unsig
             (unsigned int)v33,
             v34[0] - v13,
             &v36[v13],
-            v8,
+            a3,
             a4,
             a5);
     v16 = v14;
@@ -89,7 +87,7 @@ __int64 __fastcall CD2DBitmap::CopyPixels(__int64 a1, int *a2, __int64 a3, unsig
     v33 = 0LL;
     v18 = (__int64 (__fastcall ***)(_QWORD, unsigned __int8 **))(a1 + *(int *)(v17 + 12) - 80LL);
     v19 = (const struct PixelFormatInfo *)(**v18)(v18, &v36);
-    v20 = HrCreateBitmapFromMemoryEx(a2[2] - *a2, a2[3] - a2[1], v19, v8, a4, a5, 0LL, &v33);
+    v20 = HrCreateBitmapFromMemoryEx(a2[2] - *a2, a2[3] - a2[1], v19, a3, a4, a5, 0LL, &v33);
     v16 = v20;
     if ( v20 < 0 )
     {

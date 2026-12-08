@@ -25,7 +25,7 @@ struct _MDL *__fastcall VIDMM_RECYCLE_HEAP_MGR::GetFullMDL(VIDMM_RECYCLE_HEAP_MG
   if ( this == (VIDMM_RECYCLE_HEAP_MGR *)-1328LL )
   {
     WdLogSingleEntry1(1LL, 592LL);
-    DxgkLogInternalTriageEvent(v7, 262146LL, v8, (__int64)L"m_pMutex != NULL", 592LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v7, 262146LL, v8);
   }
   DXGFASTMUTEX::Acquire(v11);
   v12 = 1;
@@ -42,7 +42,7 @@ struct _MDL *__fastcall VIDMM_RECYCLE_HEAP_MGR::GetFullMDL(VIDMM_RECYCLE_HEAP_MG
     if ( *((int *)v5 + 8) <= 0 )
     {
       WdLogSingleEntry1(1LL, 535LL);
-      DxgkLogInternalTriageEvent(v9, 262146LL, v10, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v9, 262146LL, v10);
     }
     if ( (*((_DWORD *)v5 + 8))-- == 1 )
     {

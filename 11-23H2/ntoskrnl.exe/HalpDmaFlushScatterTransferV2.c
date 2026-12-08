@@ -12,15 +12,14 @@
 void __fastcall HalpDmaFlushScatterTransferV2(__int64 a1, __int64 a2, __int64 a3, __int64 a4, unsigned int a5, char a6)
 {
   unsigned int v10; // edi
-  __int64 v11; // rdx
   __int64 ContiguousPiece; // r15
-  __int64 v13; // r13
-  __int64 v14; // rcx
-  __int64 v15; // r10
-  __int64 v16; // r9
-  __int64 v17; // rcx
-  unsigned __int64 v18; // rax
-  __int64 v19; // rdx
+  __int64 v12; // r13
+  __int64 v13; // rcx
+  __int64 v14; // r10
+  __int64 v15; // r9
+  __int64 v16; // rcx
+  unsigned __int64 v17; // rax
+  __int64 v18; // rdx
 
   if ( a3 )
   {
@@ -33,9 +32,9 @@ void __fastcall HalpDmaFlushScatterTransferV2(__int64 a1, __int64 a2, __int64 a3
         while ( 1 )
         {
           ContiguousPiece = (unsigned int)HalpDmaNextContiguousPiece(a1, a2, a3, a4, 0, v10);
-          v13 = a4 & 0xFFF;
+          v12 = a4 & 0xFFF;
           if ( *(_QWORD *)(a1 + 144) < (unsigned __int64)(ContiguousPiece
-                                                        + v13
+                                                        + v12
                                                         + (*(_QWORD *)(a2
                                                                      + 8LL
                                                                      * (unsigned int)((unsigned __int64)(a4 - *(_QWORD *)(a2 + 32)) >> 12)
@@ -46,12 +45,12 @@ void __fastcall HalpDmaFlushScatterTransferV2(__int64 a1, __int64 a2, __int64 a3
           }
           if ( !*(_BYTE *)(a1 + 445) )
           {
-            v14 = (unsigned int)HalpDmaGetAdapterCacheAlignment(a1, v11) - 1;
-            if ( (v14 & v16) != 0 || (v15 & v14) != 0 )
+            v13 = (unsigned int)HalpDmaGetAdapterCacheAlignment(a1) - 1;
+            if ( (v13 & v15) != 0 || (v14 & v13) != 0 )
             {
               break;
             }
-            HalpDmaFlushBuffer(v14, a2, a4, ContiguousPiece, 0, 0);
+            HalpDmaFlushBuffer(v13, a2, a4, ContiguousPiece, 0, 0);
           }
 LABEL_13:
           a4 += ContiguousPiece;
@@ -62,19 +61,19 @@ LABEL_13:
           }
         }
         HalpDmaSyncMapBuffers(a1, a2, a4, *(_QWORD **)(a3 + 56), ContiguousPiece, 0, 0, 0);
-        v17 = *(_QWORD *)(a3 + 56);
-        v18 = (unsigned __int64)(ContiguousPiece + v13 + 4095) >> 12;
-        if ( (_DWORD)v18 )
+        v16 = *(_QWORD *)(a3 + 56);
+        v17 = (unsigned __int64)(ContiguousPiece + v12 + 4095) >> 12;
+        if ( (_DWORD)v17 )
         {
-          v19 = (unsigned int)v18;
+          v18 = (unsigned int)v17;
           do
           {
-            v17 = *(_QWORD *)(v17 + 8);
-            --v19;
+            v16 = *(_QWORD *)(v16 + 8);
+            --v18;
           }
-          while ( v19 );
+          while ( v18 );
         }
-        *(_QWORD *)(a3 + 56) = v17;
+        *(_QWORD *)(a3 + 56) = v16;
         goto LABEL_13;
       }
 LABEL_14:

@@ -44,7 +44,7 @@ void __fastcall CStartExperienceManager::OnDisplayMonitorInfoChangedAsync__Resum
                a1 + 40,
                (__int64 *)(v1 + 856));
         *(_QWORD *)(a1 + 32) = v3;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v3) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }

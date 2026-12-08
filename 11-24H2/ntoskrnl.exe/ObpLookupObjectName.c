@@ -507,7 +507,7 @@ LABEL_51:
           v44 = KeGetCurrentThread();
           v45 = (signed __int64 *)(CurrentServerSiloGlobals + 120);
           --v44->SpecialApcDisable;
-          v46 = KeAbPreAcquire((__int64)v45, 0LL, 0LL);
+          v46 = KeAbPreAcquire((__int64)v45, 0LL);
           if ( _InterlockedCompareExchange64(v45, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx(v45, 0, v46, (__int64)v45);
@@ -647,7 +647,7 @@ LABEL_369:
           v157 = KeGetCurrentThread();
           v158 = (signed __int64 *)(ServerSiloGlobals + 120);
           --v157->SpecialApcDisable;
-          v159 = KeAbPreAcquire((__int64)v158, 0LL, 0LL);
+          v159 = KeAbPreAcquire((__int64)v158, 0LL);
           if ( _InterlockedCompareExchange64(v158, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx(v158, 0, v159, (__int64)v158);
@@ -959,7 +959,7 @@ LABEL_95:
           }
           *(_QWORD *)v13 = 0LL;
           *(_BYTE *)(v13 + 21) = 0;
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
         }
         v19 = (*(_BYTE *)(v67 + 67) & 1) == 0;
         v15 = (__m128i *)a2;
@@ -1091,7 +1091,7 @@ LABEL_127:
               }
               *(_QWORD *)v13 = 0LL;
               *(_BYTE *)(v13 + 21) = 0;
-              KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+              KeLeaveCriticalRegionThread();
               v76 = v183;
             }
             v84 = *(_WORD *)v15->m128i_i64[1];
@@ -1245,7 +1245,7 @@ LABEL_153:
     if ( *(_QWORD *)v13 )
     {
       v87 = (volatile signed __int32 *)(v27 + 296);
-      v88 = KeAbPreAcquire(v27 + 296, 0LL, 0LL);
+      v88 = KeAbPreAcquire(v27 + 296, 0LL);
       v89 = v88;
       if ( v86 )
       {
@@ -1294,7 +1294,7 @@ LABEL_153:
       *(_BYTE *)(v13 + 21) = 0;
       v117 = KeGetCurrentThread();
       --v117->KernelApcDisable;
-      v118 = KeAbPreAcquire(v27 + 296, 0LL, 0LL);
+      v118 = KeAbPreAcquire(v27 + 296, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v27 + 296), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v27 + 296), 0, v118, v27 + 296);
@@ -1534,7 +1534,7 @@ LABEL_328:
           v152 = KeGetCurrentThread();
           v153 = (signed __int64 *)(v151 + 120);
           --v152->SpecialApcDisable;
-          v154 = KeAbPreAcquire((__int64)(v151 + 120), 0LL, 0LL);
+          v154 = KeAbPreAcquire((__int64)(v151 + 120), 0LL);
           if ( _InterlockedCompareExchange64(v153, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx(v153, 0, v154, (__int64)v153);
@@ -1563,7 +1563,7 @@ LABEL_338:
           goto LABEL_261;
         }
         v143 = *(_BYTE *)(v13 + 22);
-        v144 = KeAbPreAcquire((__int64)(v139 + 296), 0LL, 1LL);
+        v144 = KeAbPreAcquire((__int64)(v139 + 296), 0LL);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)v139 + 37, 17LL, 0LL)
           && !ExfTryAcquirePushLockSharedEx((signed __int64 *)v139 + 37, 0) )
         {
@@ -1578,7 +1578,7 @@ LABEL_338:
             ExfReleasePushLockShared(v180 + 296);
           }
           KeAbPostRelease((ULONG_PTR)(v180 + 296));
-          v181 = KeAbPreAcquire((__int64)(v139 + 296), 0LL, 0LL);
+          v181 = KeAbPreAcquire((__int64)(v139 + 296), 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)v139 + 37, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)v139 + 37, 0, v181, (__int64)(v139 + 296));

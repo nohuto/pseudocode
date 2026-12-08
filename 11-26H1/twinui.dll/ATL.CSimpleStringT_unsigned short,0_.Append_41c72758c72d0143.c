@@ -15,31 +15,29 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall ATL::CSimpleStringT<unsigned short,0>::Append(__int64 *a1, const void *a2, __int64 a3)
+__int64 __fastcall ATL::CSimpleStringT<unsigned short,0>::Append(__int64 *a1, const void *a2, int a3)
 {
   __int64 v3; // r15
   const void *v4; // rsi
   unsigned __int64 v6; // rbx
   unsigned __int64 v7; // r14
-  unsigned int v8; // ebp
-  int v9; // eax
-  __int64 v10; // rax
+  signed int v8; // ebp
+  __int64 v9; // rax
 
-  v3 = (int)a3;
+  v3 = a3;
   v4 = a2;
   v6 = ((__int64)a2 - *a1) >> 1;
   v7 = *(unsigned int *)(*a1 - 16);
   v8 = v7 + a3;
-  v9 = *(_DWORD *)(*a1 - 12) - (v7 + a3);
-  if ( (v9 | (1 - *(_DWORD *)(*a1 - 8))) < 0 )
+  if ( (((*(_DWORD *)(*a1 - 12) - (v7 + a3)) | (1 - *(_DWORD *)(*a1 - 8))) & 0x80000000) != 0LL )
   {
-    ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, v8, a3, v9 | (unsigned int)(1 - *(_DWORD *)(*a1 - 8)));
+    ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, v8);
   }
-  v10 = *a1;
+  v9 = *a1;
   if ( v6 <= v7 )
   {
-    v4 = (const void *)(v10 + 2 * v6);
+    v4 = (const void *)(v9 + 2 * v6);
   }
-  memcpy_s((void *const)(v10 + 2 * v7), 2 * v3, v4, 2 * v3);
+  memcpy_s((void *const)(v9 + 2 * v7), 2 * v3, v4, 2 * v3);
   return ATL::CSimpleStringT<unsigned short,0>::SetLength(a1, v8);
 }

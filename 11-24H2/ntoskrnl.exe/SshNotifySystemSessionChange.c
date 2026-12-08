@@ -109,7 +109,7 @@ __int64 __fastcall SshNotifySystemSessionChange(int a1, __int64 a2)
       }
       v42 = v16;
       v43 = v14 != 0;
-      v17 = KeAbPreAcquire((__int64)(v6 - 28), 0LL, 0LL);
+      v17 = KeAbPreAcquire((__int64)(v6 - 28), 0LL);
       v18 = v17;
       if ( _interlockedbittestandset64(v15, 0LL) )
       {
@@ -161,7 +161,7 @@ __int64 __fastcall SshNotifySystemSessionChange(int a1, __int64 a2)
   if ( SshpSessionType == 2 || (v12 = v36, SshpSessionType == 1) && v36 != 2 )
   {
     memset_0(&v46, 0, 0x108uLL);
-    v22 = KeAbPreAcquire((__int64)&SshpLibraryListLock, 0LL, 0LL);
+    v22 = KeAbPreAcquire((__int64)&SshpLibraryListLock, 0LL);
     v23 = _interlockedbittestandset64((volatile signed __int32 *)&SshpLibraryListLock, 0LL);
     v24 = v22;
     if ( v23 )
@@ -178,7 +178,7 @@ __int64 __fastcall SshNotifySystemSessionChange(int a1, __int64 a2)
     for ( i = SshpLibraryList; (__int64 *)i != &SshpLibraryList; i = *(_QWORD *)i )
     {
       v26 = (volatile signed __int64 *)(i + 16);
-      v27 = KeAbPreAcquire(i + 16, 0LL, 0LL);
+      v27 = KeAbPreAcquire(i + 16, 0LL);
       v28 = v27;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(i + 16), 0LL) )
       {

@@ -31,20 +31,19 @@ __int64 __fastcall zzzUnhookWindowsHookEx(struct tagHOOK *a1)
   char *v13; // r15
   tagDomLock *v14; // rcx
   __int64 i; // rax
-  __int64 v16; // rdx
-  __int128 v17; // [rsp+50h] [rbp-49h] BYREF
-  __int64 v18; // [rsp+60h] [rbp-39h]
+  __int128 v16; // [rsp+50h] [rbp-49h] BYREF
+  __int64 v17; // [rsp+60h] [rbp-39h]
   __int64 DomainLockRef; // [rsp+68h] [rbp-31h]
-  char v20; // [rsp+70h] [rbp-29h] BYREF
-  __int64 v21; // [rsp+78h] [rbp-21h]
-  char v22; // [rsp+80h] [rbp-19h]
-  __int64 v23; // [rsp+88h] [rbp-11h]
-  char v24; // [rsp+90h] [rbp-9h]
-  tagDomLock *v25; // [rsp+98h] [rbp-1h] BYREF
-  char v26; // [rsp+A0h] [rbp+7h]
-  char v27; // [rsp+C0h] [rbp+27h]
+  char v19; // [rsp+70h] [rbp-29h] BYREF
+  __int64 v20; // [rsp+78h] [rbp-21h]
+  char v21; // [rsp+80h] [rbp-19h]
+  __int64 v22; // [rsp+88h] [rbp-11h]
+  char v23; // [rsp+90h] [rbp-9h]
+  tagDomLock *v24; // [rsp+98h] [rbp-1h] BYREF
+  char v25; // [rsp+A0h] [rbp+7h]
+  char v26; // [rsp+C0h] [rbp+27h]
 
-  DomainSharedRecursive<>::DomainExclusiveRecursive<DLT_HOOK>::ObjectLockRecursive<>::ObjectLockRecursive<>((__int64)&v25);
+  DomainSharedRecursive<>::DomainExclusiveRecursive<DLT_HOOK>::ObjectLockRecursive<>::ObjectLockRecursive<>((__int64)&v24);
   v3 = (struct tagTHREADINFO *)*((_QWORD *)a1 + 2);
   if ( (*((_DWORD *)a1 + 16) & 0x80u) != 0 )
   {
@@ -64,7 +63,7 @@ __int64 __fastcall zzzUnhookWindowsHookEx(struct tagHOOK *a1)
         (LPGUID)&WPP_0d5027feecdd31f8c2a6f0e87dec5876_Traceguids,
         a1);
     }
-    DomainSharedRecursive<>::DomainExclusiveRecursive<DLT_HOOK>::ObjectLockRecursive<>::~ObjectLockRecursive<>((__int64)&v25);
+    DomainSharedRecursive<>::DomainExclusiveRecursive<DLT_HOOK>::ObjectLockRecursive<>::~ObjectLockRecursive<>((__int64)&v24);
     return 0LL;
   }
   else
@@ -72,26 +71,26 @@ __int64 __fastcall zzzUnhookWindowsHookEx(struct tagHOOK *a1)
     v4 = &unk_1C031CD28;
     if ( (*((_BYTE *)&unk_1C031CD28 + *((int *)a1 + 12) + 1) & 4) != 0 )
     {
+      v16 = 0LL;
       v17 = 0LL;
-      v18 = 0LL;
       DLT = DLT_HOOK::getDLT();
       DomainLockRef = GetDomainLockRef(DLT);
-      v21 = gDomainDummyLock;
-      v20 = 1;
-      v22 = 0;
-      v23 = 0LL;
+      v20 = gDomainDummyLock;
+      v19 = 1;
+      v21 = 0;
+      v22 = 0LL;
       if ( DomainLockRef )
       {
         tagDomLock::UnLockExclusive();
       }
-      v24 = 1;
-      ThreadLock((__int64)a1, (__int64)&v17);
+      v23 = 1;
+      ThreadLock((__int64)a1, (__int64)&v16);
       zzzJournalAttach(v3, 0);
       a1 = (struct tagHOOK *)ThreadUnlock1(v10, v9, v11);
-      if ( v24 )
+      if ( v23 )
       {
         v12 = 0;
-        v13 = &v20;
+        v13 = &v19;
         do
         {
           v14 = (tagDomLock *)*((_QWORD *)v13 - 1);
@@ -123,7 +122,7 @@ __int64 __fastcall zzzUnhookWindowsHookEx(struct tagHOOK *a1)
       {
         if ( (*v4 & 0x10) != 0 )
         {
-          for ( i = PhkFirstGlobalValid((__int64)v3, (unsigned int)v6); i; i = PhkNextValid(i, v16) )
+          for ( i = PhkFirstGlobalValid((__int64)v3, v6); i; i = PhkNextValid(i) )
           {
             if ( *(struct tagTHREADINFO **)(i + 16) == v3 )
             {
@@ -138,15 +137,15 @@ __int64 __fastcall zzzUnhookWindowsHookEx(struct tagHOOK *a1)
       *((_DWORD *)v3 + 124) &= ~0x40000u;
     }
 LABEL_6:
-    if ( v27 && v25 )
+    if ( v26 && v24 )
     {
-      if ( v26 )
+      if ( v25 )
       {
         tagDomLock::UnLockExclusive();
       }
       else
       {
-        tagDomLock::UnLockShared(v25);
+        tagDomLock::UnLockShared(v24);
       }
     }
     return 1LL;

@@ -16,8 +16,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::XamlExplor
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IActivationChangedEventArgs>,
-         a1);
+         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IActivationChangedEventArgs>);
   v4 = 0LL;
   if ( v2 )
   {

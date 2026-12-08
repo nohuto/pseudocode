@@ -49,7 +49,7 @@ __int64 __fastcall EtwpTrackProviderBinaryKm(__int64 a1, __int64 a2, char a3)
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     v6 = (unsigned __int64 *)(*(_QWORD *)(*(_QWORD *)(a1 + 32) + 656LL) + 664LL);
-    v7 = KeAbPreAcquire((__int64)v6, 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)v6, 0LL);
     v8 = v7;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
     {
@@ -64,7 +64,7 @@ __int64 __fastcall EtwpTrackProviderBinaryKm(__int64 a1, __int64 a2, char a3)
   v9 = KeGetCurrentThread();
   --v9->KernelApcDisable;
   v10 = (unsigned __int64 *)(*(_QWORD *)(a1 + 32) + 664LL);
-  v11 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+  v11 = KeAbPreAcquire((__int64)v10, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
   {

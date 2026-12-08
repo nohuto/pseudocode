@@ -54,38 +54,37 @@ char __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   __int64 v18; // rbx
   __int64 v19; // rax
   std::_Ref_count_base *v20; // rcx
-  __int64 v21; // r9
-  __int64 v22; // rbx
-  __int64 v23; // rcx
-  __int64 v24; // rbx
-  __int64 v25; // rax
-  __int64 v26; // r12
-  RTL_SRWLOCK *v27; // r15
-  __int64 v28; // rbx
-  __int64 v29; // rcx
-  __int64 v30; // rbx
-  __int64 v31; // rax
-  void *v32; // rbx
-  __int64 v34; // [rsp+20h] [rbp-B9h] BYREF
-  std::_Ref_count_base *v35; // [rsp+28h] [rbp-B1h]
-  __int128 v36; // [rsp+30h] [rbp-A9h] BYREF
-  __int64 v37; // [rsp+40h] [rbp-99h]
-  __int128 v38; // [rsp+48h] [rbp-91h] BYREF
-  __int64 v39; // [rsp+58h] [rbp-81h]
-  __int64 v40; // [rsp+60h] [rbp-79h] BYREF
-  winrt::impl *v41[5]; // [rsp+68h] [rbp-71h] BYREF
-  _BYTE v42[48]; // [rsp+90h] [rbp-49h] BYREF
-  _QWORD v43[2]; // [rsp+C0h] [rbp-19h] BYREF
-  __int64 v44[12]; // [rsp+D0h] [rbp-9h] BYREF
-  char v47; // [rsp+150h] [rbp+77h]
-  __int64 v48; // [rsp+158h] [rbp+7Fh] BYREF
+  __int64 v21; // rbx
+  __int64 v22; // rcx
+  __int64 v23; // rbx
+  __int64 v24; // rax
+  __int64 v25; // r12
+  RTL_SRWLOCK *v26; // r15
+  __int64 v27; // rbx
+  __int64 v28; // rcx
+  __int64 v29; // rbx
+  __int64 v30; // rax
+  void *v31; // rbx
+  __int64 v33; // [rsp+20h] [rbp-B9h] BYREF
+  std::_Ref_count_base *v34; // [rsp+28h] [rbp-B1h]
+  __int128 v35; // [rsp+30h] [rbp-A9h] BYREF
+  __int64 v36; // [rsp+40h] [rbp-99h]
+  __int128 v37; // [rsp+48h] [rbp-91h] BYREF
+  __int64 v38; // [rsp+58h] [rbp-81h]
+  __int64 v39; // [rsp+60h] [rbp-79h] BYREF
+  winrt::impl *v40[5]; // [rsp+68h] [rbp-71h] BYREF
+  _BYTE v41[48]; // [rsp+90h] [rbp-49h] BYREF
+  _QWORD v42[2]; // [rsp+C0h] [rbp-19h] BYREF
+  __int64 v43[12]; // [rsp+D0h] [rbp-9h] BYREF
+  char v46; // [rsp+150h] [rbp+77h]
+  __int64 v47; // [rsp+158h] [rbp+7Fh] BYREF
 
-  tip::open_and_watch_errors<tip::tip_test<_tip_RecoverRemoteSessionTipTest>>((struct wil::details::IFailureCallback *)v42);
+  tip::open_and_watch_errors<tip::tip_test<_tip_RecoverRemoteSessionTipTest>>((struct wil::details::IFailureCallback *)v41);
   v4 = 0;
-  v47 = 0;
-  v38 = 0LL;
+  v46 = 0;
+  v37 = 0LL;
   v5 = 0LL;
-  v39 = 0LL;
+  v38 = 0LL;
   v6 = 0;
   v7 = a3[1];
   v8 = *a3;
@@ -95,43 +94,43 @@ char __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
     while ( (v7 - v8) >> 3 > v9 )
     {
       v10 = *(_QWORD *)(v8 + 8 * v9);
-      v48 = v10;
-      v34 = 0LL;
+      v47 = v10;
+      v33 = 0LL;
       ProviderServicesForAppWindow = winrt::Windows::Internal::Shell::implementation::RemoteSystemServiceBroker::TryGetProviderServicesForAppWindow(
-                                       &v40,
-                                       &v48);
+                                       &v39,
+                                       &v47);
       v12 = winrt::Windows::Foundation::operator==(
               (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))ProviderServicesForAppWindow,
-              &v34) == 0;
-      if ( v40 )
+              &v33) == 0;
+      if ( v39 )
       {
-        winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v40);
+        winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v39);
       }
       if ( v12 )
       {
         v4 = 1;
-        v47 = 1;
+        v46 = 1;
         if ( *((_QWORD *)&v5 + 1) == (_QWORD)v5 )
         {
           std::vector<unsigned __int64>::_Emplace_reallocate<unsigned __int64 const &>(
-            (const void **)&v38,
+            (const void **)&v37,
             *((_BYTE **)&v5 + 1),
-            &v48);
-          *(_QWORD *)&v5 = v39;
-          *((_QWORD *)&v5 + 1) = *((_QWORD *)&v38 + 1);
+            &v47);
+          *(_QWORD *)&v5 = v38;
+          *((_QWORD *)&v5 + 1) = *((_QWORD *)&v37 + 1);
         }
         else
         {
           **((_QWORD **)&v5 + 1) = v10;
           *((_QWORD *)&v5 + 1) += 8LL;
-          *((_QWORD *)&v38 + 1) = *((_QWORD *)&v5 + 1);
+          *((_QWORD *)&v37 + 1) = *((_QWORD *)&v5 + 1);
         }
       }
       else
       {
         winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper::DeleteWindow(
           *(winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper **)(a1 + 32),
-          (const struct winrt::Windows::UI::WindowId *)&v48,
+          (const struct winrt::Windows::UI::WindowId *)&v47,
           a2);
       }
       ++v6;
@@ -149,15 +148,15 @@ char __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   else
   {
 LABEL_12:
-    v13 = tip::test_watcher<_tip_RemoteSessionOnStateChangedTipTest>::operator bool((__int64)v42);
-    v14 = (__int64 *)v38;
+    v13 = tip::test_watcher<_tip_RemoteSessionOnStateChangedTipTest>::operator bool((__int64)v41);
+    v14 = (__int64 *)v37;
     if ( v13 )
     {
       std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
-        &v34,
-        v43);
-      v15 = v34;
-      tip::details::test_common_data<1>::begin_update(v34 + 8);
+        &v33,
+        v42);
+      v15 = v33;
+      tip::details::test_common_data<1>::begin_update(v33 + 8);
       v16 = v15 + 184;
       if ( !v15 )
       {
@@ -168,17 +167,17 @@ LABEL_12:
       if ( v15 )
       {
         tip::details::test_common_data<1>::end_update(v15 + 8);
-        std::shared_ptr<PeoplePaneViewInfo>::reset(&v34);
+        std::shared_ptr<PeoplePaneViewInfo>::reset(&v33);
       }
-      if ( v35 )
+      if ( v34 )
       {
-        std::_Ref_count_base::_Decref(v35);
+        std::_Ref_count_base::_Decref(v34);
       }
       std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
-        &v34,
-        v43);
-      v18 = v34;
-      tip::details::test_common_data<1>::begin_update(v34 + 8);
+        &v33,
+        v42);
+      v18 = v33;
+      tip::details::test_common_data<1>::begin_update(v33 + 8);
       v19 = v18 + 248;
       if ( !v18 )
       {
@@ -188,168 +187,168 @@ LABEL_12:
       if ( v18 )
       {
         tip::details::test_common_data<1>::end_update(v18 + 8);
-        std::shared_ptr<PeoplePaneViewInfo>::reset(&v34);
+        std::shared_ptr<PeoplePaneViewInfo>::reset(&v33);
       }
-      if ( v35 )
+      if ( v34 )
       {
-        std::_Ref_count_base::_Decref(v35);
+        std::_Ref_count_base::_Decref(v34);
       }
     }
     else
     {
       v17 = (__int64 *)a2;
     }
-    if ( tip::test_watcher<_tip_RemoteSessionOnStateChangedTipTest>::operator bool((__int64)v42) )
+    if ( tip::test_watcher<_tip_RemoteSessionOnStateChangedTipTest>::operator bool((__int64)v41) )
     {
       std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
-        &v34,
-        v43);
-      v22 = v34;
-      tip::details::test_common_data<1>::begin_update(v34 + 8);
-      v23 = v22 + 184;
-      if ( !v22 )
+        &v33,
+        v42);
+      v21 = v33;
+      tip::details::test_common_data<1>::begin_update(v33 + 8);
+      v22 = v21 + 184;
+      if ( !v21 )
       {
-        v23 = 8LL;
+        v22 = 8LL;
       }
-      std::wstring::assign<winrt::hstring,0>(v23, v17);
-      if ( v22 )
+      std::wstring::assign<winrt::hstring,0>(v22, v17);
+      if ( v21 )
       {
-        tip::details::test_common_data<1>::end_update(v22 + 8);
-        std::shared_ptr<PeoplePaneViewInfo>::reset(&v34);
+        tip::details::test_common_data<1>::end_update(v21 + 8);
+        std::shared_ptr<PeoplePaneViewInfo>::reset(&v33);
       }
-      if ( v35 )
+      if ( v34 )
       {
-        std::_Ref_count_base::_Decref(v35);
+        std::_Ref_count_base::_Decref(v34);
       }
       std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
-        &v34,
-        v43);
-      v24 = v34;
-      tip::details::test_common_data<1>::begin_update(v34 + 8);
-      v25 = v24 + 248;
-      if ( !v24 )
+        &v33,
+        v42);
+      v23 = v33;
+      tip::details::test_common_data<1>::begin_update(v33 + 8);
+      v24 = v23 + 248;
+      if ( !v23 )
       {
-        v25 = 72LL;
+        v24 = 72LL;
       }
-      *(_QWORD *)v25 = (__int64)(*((_QWORD *)&v5 + 1) - (_QWORD)v14) >> 3;
-      if ( v24 )
+      *(_QWORD *)v24 = (__int64)(*((_QWORD *)&v5 + 1) - (_QWORD)v14) >> 3;
+      if ( v23 )
       {
-        tip::details::test_common_data<1>::end_update(v24 + 8);
-        std::shared_ptr<PeoplePaneViewInfo>::reset(&v34);
+        tip::details::test_common_data<1>::end_update(v23 + 8);
+        std::shared_ptr<PeoplePaneViewInfo>::reset(&v33);
       }
-      v20 = v35;
-      if ( v35 )
+      v20 = v34;
+      if ( v34 )
       {
-        std::_Ref_count_base::_Decref(v35);
+        std::_Ref_count_base::_Decref(v34);
       }
     }
     if ( v4 )
     {
+      v35 = 0LL;
+      v25 = 0LL;
       v36 = 0LL;
-      v26 = 0LL;
-      v37 = 0LL;
       *(_QWORD *)&v5 = v14;
       if ( v14 != *((__int64 **)&v5 + 1) )
       {
-        v27 = (RTL_SRWLOCK *)(a1 + 128);
-        v34 = a1 + 128;
-        v28 = *((_QWORD *)&v36 + 1);
+        v26 = (RTL_SRWLOCK *)(a1 + 128);
+        v33 = a1 + 128;
+        v27 = *((_QWORD *)&v35 + 1);
         do
         {
-          v48 = *(_QWORD *)v5;
+          v47 = *(_QWORD *)v5;
           winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::GetDataFromFileMappings(
             a1,
-            (__int64)v41,
-            &v48);
-          winrt::hstring::operator=((volatile signed __int32 **)v41, (winrt::impl **)a2);
-          if ( v28 == v26 )
+            (__int64)v40,
+            &v47);
+          winrt::hstring::operator=((volatile signed __int32 **)v40, (winrt::impl **)a2);
+          if ( v27 == v25 )
           {
             std::vector<RemoteSystemData::RemoteSystem>::_Emplace_reallocate<RemoteSystemData::RemoteSystem &>(
-              (__int64 *)&v36,
-              v28,
-              (__int64)v41);
-            v26 = v37;
-            v28 = *((_QWORD *)&v36 + 1);
+              (__int64 *)&v35,
+              v27,
+              (__int64)v40);
+            v25 = v36;
+            v27 = *((_QWORD *)&v35 + 1);
           }
           else
           {
             std::_Default_allocator_traits<std::allocator<RemoteSystemData::RemoteSystem>>::construct<RemoteSystemData::RemoteSystem,RemoteSystemData::RemoteSystem &>(
-              v29,
               v28,
-              (__int64)v41);
-            v28 += 32LL;
-            *((_QWORD *)&v36 + 1) = v28;
+              v27,
+              (__int64)v40);
+            v27 += 32LL;
+            *((_QWORD *)&v35 + 1) = v27;
           }
-          AcquireSRWLockExclusive(v27);
-          v44[0] = *(_QWORD *)a2;
+          AcquireSRWLockExclusive(v26);
+          v43[0] = *(_QWORD *)a2;
           winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Insert(
             (__int64 *)(a1 + 152),
             (_QWORD *)v5,
-            v44);
+            v43);
           if ( a1 != -128 )
           {
-            ReleaseSRWLockExclusive(v27);
+            ReleaseSRWLockExclusive(v26);
           }
-          winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v41);
+          winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v40);
           *(_QWORD *)&v5 = v5 + 8;
         }
         while ( (_QWORD)v5 != *((_QWORD *)&v5 + 1) );
-        v14 = (__int64 *)v38;
-        v4 = v47;
+        v14 = (__int64 *)v37;
+        v4 = v46;
       }
-      lambda_dd20a21c1036dd3f8b0b2bbf83f8cf17_::operator()((__int64)v20, (__int64)v41, (__int64)&v36, v21);
+      lambda_dd20a21c1036dd3f8b0b2bbf83f8cf17_::operator()((__int64)v20, (__int64)v40, (__int64)&v35);
       *(_QWORD *)&v5 = 0LL;
       if ( v14 != *((__int64 **)&v5 + 1) )
       {
         do
         {
-          v48 = *v14;
+          v47 = *v14;
           winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::UpdateModifiedPropertiesAndNotify(
             (RTL_SRWLOCK *)a1,
-            (const struct winrt::Windows::UI::WindowId *)&v48,
-            v41,
+            (const struct winrt::Windows::UI::WindowId *)&v47,
+            v40,
             1);
           *(_QWORD *)&v5 = v5 + 1;
           ++v14;
         }
         while ( v14 != *((__int64 **)&v5 + 1) );
-        v4 = v47;
+        v4 = v46;
       }
-      if ( tip::test_watcher<_tip_RemoteSessionOnStateChangedTipTest>::operator bool((__int64)v42) )
+      if ( tip::test_watcher<_tip_RemoteSessionOnStateChangedTipTest>::operator bool((__int64)v41) )
       {
         std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
-          &v34,
-          v43);
-        v30 = v34;
-        tip::details::test_common_data<1>::begin_update(v34 + 8);
-        v31 = v30 + 256;
-        if ( !v30 )
+          &v33,
+          v42);
+        v29 = v33;
+        tip::details::test_common_data<1>::begin_update(v33 + 8);
+        v30 = v29 + 256;
+        if ( !v29 )
         {
-          v31 = 80LL;
+          v30 = 80LL;
         }
-        *(_QWORD *)v31 = v5;
-        if ( v30 )
+        *(_QWORD *)v30 = v5;
+        if ( v29 )
         {
-          tip::details::test_common_data<1>::end_update(v30 + 8);
-          std::shared_ptr<PeoplePaneViewInfo>::reset(&v34);
+          tip::details::test_common_data<1>::end_update(v29 + 8);
+          std::shared_ptr<PeoplePaneViewInfo>::reset(&v33);
         }
-        if ( v35 )
+        if ( v34 )
         {
-          std::_Ref_count_base::_Decref(v35);
+          std::_Ref_count_base::_Decref(v34);
         }
       }
-      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v41);
-      v32 = (void *)v36;
-      if ( (_QWORD)v36 )
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v40);
+      v31 = (void *)v35;
+      if ( (_QWORD)v35 )
       {
         std::_Destroy_range<std::allocator<RemoteSystemData::RemoteSystem>>(
-          (volatile signed __int32 **)v36,
-          *((volatile signed __int32 ***)&v36 + 1));
-        std::_Deallocate<16,0>(v32, (v37 - (_QWORD)v32) & 0xFFFFFFFFFFFFFFE0uLL);
+          (volatile signed __int32 **)v35,
+          *((volatile signed __int32 ***)&v35 + 1));
+        std::_Deallocate<16,0>(v31, (v36 - (_QWORD)v31) & 0xFFFFFFFFFFFFFFE0uLL);
       }
     }
-    std::vector<unsigned __int64>::~vector<unsigned __int64>((__int64)&v38);
-    tip::test_watcher<_tip_DiscoverabilityManagerTipTest>::~test_watcher<_tip_DiscoverabilityManagerTipTest>((__int64)v42);
+    std::vector<unsigned __int64>::~vector<unsigned __int64>((__int64)&v37);
+    tip::test_watcher<_tip_DiscoverabilityManagerTipTest>::~test_watcher<_tip_DiscoverabilityManagerTipTest>((__int64)v41);
     return v4;
   }
 }

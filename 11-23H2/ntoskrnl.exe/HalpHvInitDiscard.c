@@ -102,7 +102,7 @@ __int64 HalpHvInitDiscard()
     }
   }
   off_140C01AA8[0] = (__int64 (__fastcall *)())HalpPrepareForBugcheck;
-  off_140C01BB0[0] = (__int64 (__fastcall *)())HalpSaveAndDisableEnlightenment;
+  off_140C01BB0[0] = HalpSaveAndDisableEnlightenment;
   off_140C01BB8[0] = HalpRestoreHvEnlightenment;
   return 0LL;
 }

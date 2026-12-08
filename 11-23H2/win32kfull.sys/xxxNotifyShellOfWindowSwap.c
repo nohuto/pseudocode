@@ -19,5 +19,5 @@ void __fastcall xxxNotifyShellOfWindowSwap(struct tagWND *a1, unsigned int **a2)
   _PostShellHookMsgWorker(*(unsigned __int16 *)(gpsi + 1378LL), *(_QWORD *)a1, (__int64)*a2, 0LL);
   PostShellHookMessagesEx(0xEu, (__int64)v3, 0LL);
   PostShellHookMessagesEx(0xDu, v2, 0LL);
-  xxxCallHook(13LL, v2, v3, 10);
+  xxxCallHook(13, v2, v3, 10);
 }

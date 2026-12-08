@@ -30,7 +30,7 @@ __int64 __fastcall xxxFindNCHitEx(__int64 *a1, unsigned int a2, __int64 a3)
     if ( (*(_BYTE *)(a1[5] + 16) & 2) != 0 )
     {
       Win32HM_LockIntoThread<0>(a1[2], (__int64)a1, BugCheckParameter3);
-      v7 = (unsigned __int16)xxxClientHitTestScrollBar(*a1, 1LL, a3) | 0x10000;
+      v7 = (unsigned __int16)xxxClientHitTestScrollBar(*a1, 1, a3) | 0x10000;
       goto LABEL_10;
     }
     return a2;
@@ -40,7 +40,7 @@ __int64 __fastcall xxxFindNCHitEx(__int64 *a1, unsigned int a2, __int64 a3)
     return a2;
   }
   Win32HM_LockIntoThread<0>(a1[2], (__int64)a1, BugCheckParameter3);
-  v7 = (unsigned __int16)xxxClientHitTestScrollBar(*a1, 0LL, a3);
+  v7 = (unsigned __int16)xxxClientHitTestScrollBar(*a1, 0, a3);
 LABEL_10:
   Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v6);
   return v7;

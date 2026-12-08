@@ -37,30 +37,29 @@ __int64 __fastcall BmlGetNextBestTargetMode(
   _QWORD *v20; // rbp
   struct DMMVIDPNTARGETMODE *NextMode; // rbp
   _QWORD *v22; // rax
-  __int64 v23; // r9
+  __int64 v23; // rcx
   __int64 v24; // rcx
-  __int64 v25; // rcx
-  int *v26; // r13
-  void *v27; // rax
-  int v28; // ecx
+  int *v25; // r13
+  void *v26; // rax
+  int v27; // ecx
   int Numerator; // ecx
-  __int64 v30; // rdi
-  __int64 v31; // rbx
-  void *v33; // rax
-  int v34; // ecx
-  _QWORD *v35; // rdx
-  unsigned int v36; // ebx
+  __int64 v29; // rdi
+  __int64 v30; // rbx
+  void *v32; // rax
+  int v33; // ecx
+  _QWORD *v34; // rdx
+  unsigned int v35; // ebx
   bool refreshed; // al
-  const struct _D3DDDI_RATIONAL *v38; // rcx
-  const struct _D3DDDI_RATIONAL *v39; // rdx
-  int v40; // ecx
-  unsigned int v41; // ebp
-  __int64 v42; // rsi
-  int v43; // ebx
-  __int64 v44; // rax
-  void *v45; // rcx
-  __int64 v46; // [rsp+30h] [rbp-48h]
-  unsigned __int64 v49; // [rsp+98h] [rbp+20h] BYREF
+  const struct _D3DDDI_RATIONAL *v37; // rcx
+  const struct _D3DDDI_RATIONAL *v38; // rdx
+  int v39; // ecx
+  unsigned int v40; // ebp
+  __int64 v41; // rsi
+  int v42; // ebx
+  __int64 v43; // rax
+  void *v44; // rcx
+  __int64 v45; // [rsp+30h] [rbp-48h]
+  unsigned __int64 v48; // [rsp+98h] [rbp+20h] BYREF
 
   v10 = a3;
   v13 = WdLogNewEntry5_WdTrace(a1);
@@ -89,7 +88,7 @@ __int64 __fastcall BmlGetNextBestTargetMode(
     v17 = IndexedSet<DMMVIDPNTARGETMODE>::FindById((__int64)a4 + 24, v14);
     if ( !v17 )
     {
-      v36 = -1071774959;
+      v35 = -1071774959;
       goto LABEL_34;
     }
   }
@@ -117,14 +116,13 @@ __int64 __fastcall BmlGetNextBestTargetMode(
     v22[3] = *((_DWORD *)NextMode + 6) + ((*((_DWORD *)NextMode + 30) & 0x1F8u) << 13);
     v22[4] = *((unsigned int *)NextMode + 21);
     v22[5] = *((unsigned int *)NextMode + 22);
-    v24 = *((unsigned int *)NextMode + 23);
-    v22[6] = v24;
+    v23 = *((unsigned int *)NextMode + 23);
+    v22[6] = v23;
     v22[7] = *((unsigned int *)NextMode + 24);
     ++*(_DWORD *)(v18 + a1 + 100);
-    if ( NextMode == (struct DMMVIDPNTARGETMODE *)v17
-      || (LOBYTE(v23) = v15, !BmlDoesTargetModeObeyConstraint(a1, a3, (__int64)NextMode, v23)) )
+    if ( NextMode == (struct DMMVIDPNTARGETMODE *)v17 || !BmlDoesTargetModeObeyConstraint(a1, a3, (__int64)NextMode) )
     {
-      WdLogNewEntry5_WdTrace(v24);
+      WdLogNewEntry5_WdTrace(v23);
     }
     else
     {
@@ -132,21 +130,21 @@ __int64 __fastcall BmlGetNextBestTargetMode(
       if ( (unsigned int)BmlCompareTargetModes(a1, a2, a3, (__int64)NextMode, v19, v15) == 1
         && (!v17 || (unsigned int)BmlCompareTargetModes(a1, a2, a3, (__int64)NextMode, v17, v15) == -1) )
       {
-        WdLogNewEntry5_WdTrace(v25);
+        WdLogNewEntry5_WdTrace(v24);
         v19 = (__int64)NextMode;
       }
     }
     NextMode = DMMVIDPNTARGETMODESET::GetNextMode(a4, NextMode);
   }
   while ( NextMode );
-  v26 = a9;
+  v25 = a9;
   if ( !v19 )
   {
 LABEL_33:
-    v36 = -1071774970;
+    v35 = -1071774970;
 LABEL_34:
     WdLogNewEntry5_WdTrace(v16);
-    return v36;
+    return v35;
   }
   *a7 = *(_DWORD *)(v19 + 24);
   if ( (**(_DWORD **)(v18 + a1 + 16) & 0x1000000) != 0 )
@@ -157,112 +155,112 @@ LABEL_34:
                     (DMMVIDPNTARGETMODE *)v19,
                     (const struct _D3DDDI_RATIONAL *)(*(_QWORD *)(v18 + a1 + 16) + 224LL),
                     *(_DWORD *)(*(_QWORD *)(v18 + a1 + 16) + 240LL));
-      v38 = *(const struct _D3DDDI_RATIONAL **)(v18 + a1 + 16);
-      v39 = v38 + 28;
+      v37 = *(const struct _D3DDDI_RATIONAL **)(v18 + a1 + 16);
+      v38 = v37 + 28;
       if ( refreshed )
       {
-        Numerator = v38[30].Numerator;
-        v27 = (void *)*v39;
+        Numerator = v37[30].Numerator;
+        v26 = (void *)*v38;
         goto LABEL_21;
       }
-      if ( DMMVIDPNTARGETMODE::SupportVirtualRefreshRate((DMMVIDPNTARGETMODE *)v19, v39, 1) )
+      if ( DMMVIDPNTARGETMODE::SupportVirtualRefreshRate((DMMVIDPNTARGETMODE *)v19, v38, 1) )
       {
-        v27 = *(void **)(*(_QWORD *)(v18 + a1 + 16) + 224LL);
+        v26 = *(void **)(*(_QWORD *)(v18 + a1 + 16) + 224LL);
       }
       else
       {
-        v27 = *(void **)(v19 + 92);
-        v40 = (*(_DWORD *)(v19 + 120) >> 3) & 0x3F;
-        if ( v40 )
+        v26 = *(void **)(v19 + 92);
+        v39 = (*(_DWORD *)(v19 + 120) >> 3) & 0x3F;
+        if ( v39 )
         {
           LODWORD(a5) = *(_QWORD *)(v19 + 92);
-          HIDWORD(a5) = v40 * HIDWORD(v27);
-          v27 = a5;
+          HIDWORD(a5) = v39 * HIDWORD(v26);
+          v26 = a5;
         }
       }
     }
     else
     {
-      v27 = *(void **)(v19 + 92);
-      v28 = (*(_DWORD *)(v19 + 120) >> 3) & 0x3F;
-      if ( v28 )
+      v26 = *(void **)(v19 + 92);
+      v27 = (*(_DWORD *)(v19 + 120) >> 3) & 0x3F;
+      if ( v27 )
       {
         LODWORD(a5) = *(_QWORD *)(v19 + 92);
-        HIDWORD(a5) = v28 * HIDWORD(v27);
-        v27 = a5;
+        HIDWORD(a5) = v27 * HIDWORD(v26);
+        v26 = a5;
       }
     }
     Numerator = 1;
 LABEL_21:
-    *a8 = v27;
-    *v26 = Numerator;
+    *a8 = v26;
+    *v25 = Numerator;
     goto LABEL_22;
   }
   if ( (*(_DWORD *)(v18 + a1 + 128) & 1) != 0 )
   {
-    v49 = 0LL;
+    v48 = 0LL;
     a5 = 0LL;
-    v30 = v19;
-    if ( (int)BmlBuildVirtualRefreshRateListFromTargetModeSet(a4, &v49, &a5) >= 0 && (v41 = 0, v49) )
+    v29 = v19;
+    if ( (int)BmlBuildVirtualRefreshRateListFromTargetModeSet(a4, &v48, &a5) >= 0 && (v40 = 0, v48) )
     {
-      v42 = 0LL;
-      v43 = 2;
+      v41 = 0LL;
+      v42 = 2;
       while ( !DMMVIDPNTARGETMODE::SupportVirtualRefreshRate(
-                 (DMMVIDPNTARGETMODE *)v30,
-                 (const struct _D3DDDI_RATIONAL *)a5 + v42,
+                 (DMMVIDPNTARGETMODE *)v29,
+                 (const struct _D3DDDI_RATIONAL *)a5 + v41,
                  2) )
       {
-        v42 = ++v41;
-        if ( v41 >= v49 )
+        v41 = ++v40;
+        if ( v40 >= v48 )
         {
           goto LABEL_51;
         }
       }
-      v45 = a5;
-      v44 = *((_QWORD *)a5 + v42);
+      v44 = a5;
+      v43 = *((_QWORD *)a5 + v41);
     }
     else
     {
 LABEL_51:
-      v44 = *(_QWORD *)(v30 + 92);
-      if ( ((*(_DWORD *)(v30 + 120) >> 3) & 0x3F) != 0 )
+      v43 = *(_QWORD *)(v29 + 92);
+      if ( ((*(_DWORD *)(v29 + 120) >> 3) & 0x3F) != 0 )
       {
-        LODWORD(v46) = *(_QWORD *)(v30 + 92);
-        HIDWORD(v46) = ((*(_DWORD *)(v30 + 120) >> 3) & 0x3F) * HIDWORD(v44);
-        v44 = v46;
+        LODWORD(v45) = *(_QWORD *)(v29 + 92);
+        HIDWORD(v45) = ((*(_DWORD *)(v29 + 120) >> 3) & 0x3F) * HIDWORD(v43);
+        v43 = v45;
       }
-      v45 = a5;
-      v43 = 1;
+      v44 = a5;
+      v42 = 1;
     }
-    *a8 = v44;
-    *v26 = v43;
-    operator delete(v45);
+    *a8 = v43;
+    *v25 = v42;
+    operator delete(v44);
     goto LABEL_23;
   }
-  v33 = *(void **)(v19 + 92);
-  v34 = (*(_DWORD *)(v19 + 120) >> 3) & 0x3F;
-  if ( v34 )
+  v32 = *(void **)(v19 + 92);
+  v33 = (*(_DWORD *)(v19 + 120) >> 3) & 0x3F;
+  if ( v33 )
   {
     LODWORD(a5) = *(_QWORD *)(v19 + 92);
-    HIDWORD(a5) = v34 * HIDWORD(v33);
-    v33 = a5;
+    HIDWORD(a5) = v33 * HIDWORD(v32);
+    v32 = a5;
   }
-  v35 = a8;
-  *v26 = 1;
-  *v35 = v33;
+  v34 = a8;
+  *v25 = 1;
+  *v34 = v32;
 LABEL_22:
-  v30 = v19;
+  v29 = v19;
 LABEL_23:
-  v31 = *(_QWORD *)(a2 + 48);
-  if ( !*(_QWORD *)(v31 + 8) )
+  v30 = *(_QWORD *)(a2 + 48);
+  if ( !*(_QWORD *)(v30 + 8) )
   {
     WdLogSingleEntry0(1LL);
   }
   DxgkLogCodePointPacket(
     0x21u,
     a3,
-    *(_DWORD *)(v30 + 84),
-    *(_DWORD *)(v30 + 88),
-    *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v31 + 8) + 16LL) + 404LL));
+    *(_DWORD *)(v29 + 84),
+    *(_DWORD *)(v29 + 88),
+    *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v30 + 8) + 16LL) + 404LL));
   return 0LL;
 }

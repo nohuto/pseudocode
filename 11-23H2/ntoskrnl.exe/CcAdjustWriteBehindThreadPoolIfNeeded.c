@@ -23,14 +23,12 @@ signed __int32 __fastcall CcAdjustWriteBehindThreadPoolIfNeeded(__int64 a1, char
   __int64 v6; // rcx
   __int64 CurrentNumaNode; // rdi
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rcx
-  __int64 v12; // rcx
+  __int64 v9; // rcx
+  __int64 v10; // rcx
   unsigned __int64 OldIrql; // rdi
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  bool v16; // zf
+  bool v14; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   result = 0;
@@ -56,7 +54,7 @@ signed __int32 __fastcall CcAdjustWriteBehindThreadPoolIfNeeded(__int64 a1, char
   {
     if ( CcIsWriteBehindThreadpoolAtLowPriority(a1) )
     {
-      CcAdjustWriteBehindThreadPool(v12, 0LL);
+      CcAdjustWriteBehindThreadPool(v10, 0LL);
       v3 = 1;
     }
     goto LABEL_17;
@@ -67,12 +65,12 @@ signed __int32 __fastcall CcAdjustWriteBehindThreadPoolIfNeeded(__int64 a1, char
     && *(_QWORD *)(CurrentNumaNode + 120) == CurrentNumaNode + 120 )
   {
     LOBYTE(v8) = 1;
-    v11 = a1;
+    v9 = a1;
 LABEL_14:
-    CcAdjustWriteBehindThreadPool(v11, v8);
+    CcAdjustWriteBehindThreadPool(v9, v8);
   }
 LABEL_17:
-  result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v8, v9, v10);
+  result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -85,9 +83,9 @@ LABEL_17:
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
       result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v16 = (result & SchedulerAssist[5]) == 0;
+      v14 = (result & SchedulerAssist[5]) == 0;
       SchedulerAssist[5] &= result;
-      if ( v16 )
+      if ( v14 )
       {
         result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

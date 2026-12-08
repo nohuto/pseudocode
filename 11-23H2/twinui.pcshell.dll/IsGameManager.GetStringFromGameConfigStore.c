@@ -24,7 +24,7 @@ __int64 __fastcall IsGameManager::GetStringFromGameConfigStore(__int64 a1, __int
   __int64 *v9; // rcx
   __int64 v10; // rax
   int v11; // eax
-  __int64 v12; // r8
+  UINT32 v12; // r8d
   unsigned __int16 **unique; // rax
   void *v14; // rcx
   unsigned int v15; // r14d
@@ -60,10 +60,10 @@ __int64 __fastcall IsGameManager::GetStringFromGameConfigStore(__int64 a1, __int
           v31,
           &v27);
   v12 = (unsigned int)v27 >> 1;
-  v27 = 2 * v12;
+  v27 = 2 * ((unsigned int)v27 >> 1);
   if ( v11 == -2147024774 )
   {
-    unique = (unsigned __int16 **)wil::make_unique_nothrow<unsigned short [0]>(&Block, (unsigned int)v12, v12);
+    unique = (unsigned __int16 **)wil::make_unique_nothrow<unsigned short [0]>(&Block, v12);
     v8 = *unique;
     *unique = 0LL;
     newString = (HSTRING)v8;

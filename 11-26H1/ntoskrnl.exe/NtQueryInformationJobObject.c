@@ -436,7 +436,7 @@ LABEL_44:
   {
     result = ObpReferenceObjectByHandleWithTag(
                BugCheckParameter1,
-               4u,
+               4,
                (__int64)PsJobType,
                PreviousMode,
                'yQsP',

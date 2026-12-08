@@ -16,54 +16,53 @@ char ContentDeliveryManager::Background::ContentDeliveryManagerTelemetry::Report
 {
   const struct _tlgProvider_t *v6; // rax
   __int64 v7; // r8
-  __int64 v8; // r8
-  __int64 v9; // r9
-  const wchar_t *v10; // rcx
-  __int16 v12; // [rsp+68h] [rbp+Fh] BYREF
-  const wchar_t *v13; // [rsp+70h] [rbp+17h] BYREF
-  const wchar_t *v14; // [rsp+78h] [rbp+1Fh] BYREF
-  const wchar_t *v15; // [rsp+80h] [rbp+27h] BYREF
-  __int64 v16; // [rsp+88h] [rbp+2Fh] BYREF
-  const wchar_t *v17; // [rsp+90h] [rbp+37h] BYREF
-  __int64 v18; // [rsp+C0h] [rbp+67h] BYREF
+  __int64 v8; // r9
+  const wchar_t *v9; // rcx
+  __int16 v11; // [rsp+68h] [rbp+Fh] BYREF
+  const wchar_t *v12; // [rsp+70h] [rbp+17h] BYREF
+  const wchar_t *v13; // [rsp+78h] [rbp+1Fh] BYREF
+  const wchar_t *v14; // [rsp+80h] [rbp+27h] BYREF
+  __int64 v15; // [rsp+88h] [rbp+2Fh] BYREF
+  const wchar_t *v16; // [rsp+90h] [rbp+37h] BYREF
+  __int64 v17; // [rsp+C0h] [rbp+67h] BYREF
   va_list va; // [rsp+C0h] [rbp+67h]
-  const wchar_t **v20; // [rsp+C8h] [rbp+6Fh]
-  const wchar_t **v21; // [rsp+D0h] [rbp+77h]
-  const wchar_t *v22; // [rsp+D8h] [rbp+7Fh]
+  const wchar_t **v19; // [rsp+C8h] [rbp+6Fh]
+  const wchar_t **v20; // [rsp+D0h] [rbp+77h]
+  const wchar_t *v21; // [rsp+D8h] [rbp+7Fh]
   va_list va1; // [rsp+E0h] [rbp+87h] BYREF
 
   va_start(va1, a3);
   va_start(va, a3);
-  v18 = va_arg(va1, _QWORD);
+  v17 = va_arg(va1, _QWORD);
+  v19 = va_arg(va1, const wchar_t **);
   v20 = va_arg(va1, const wchar_t **);
-  v21 = va_arg(va1, const wchar_t **);
-  v22 = va_arg(va1, const wchar_t *);
+  v21 = va_arg(va1, const wchar_t *);
   v6 = ContentDeliveryManager::Background::ContentDeliveryManagerLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v6 > 5u )
   {
-    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL, v7, v6);
+    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL);
     if ( (_BYTE)v6 )
     {
-      v13 = v22;
-      LOBYTE(v18) = 4;
-      v14 = *v21;
-      v10 = *v20;
-      v16 = *a3;
-      v12 = *a2;
-      v17 = *a1;
-      v15 = v10;
+      v12 = v21;
+      LOBYTE(v17) = 4;
+      v13 = *v20;
+      v9 = *v19;
+      v15 = *a3;
+      v11 = *a2;
+      v16 = *a1;
+      v14 = v9;
       LOBYTE(v6) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<8>,_tlgWrapperByVal<1>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
-                     v9,
-                     byte_1801656D0,
                      v8,
-                     v9,
-                     &v17,
-                     (__int64)&v12,
-                     (__int64)&v16,
+                     byte_1801656D0,
+                     v7,
+                     v8,
+                     &v16,
+                     (__int64)&v11,
+                     (__int64)&v15,
                      (__int64)va,
-                     &v15,
                      &v14,
-                     &v13);
+                     &v13,
+                     &v12);
     }
   }
   return (char)v6;

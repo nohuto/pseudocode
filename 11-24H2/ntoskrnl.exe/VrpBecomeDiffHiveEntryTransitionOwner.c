@@ -21,7 +21,7 @@ char __fastcall VrpBecomeDiffHiveEntryTransitionOwner(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   *v1 = KeGetCurrentThread();
-  v3 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)v1, 0LL);
   if ( v3 )
   {
     *((_BYTE *)v3 + 10) = 1;

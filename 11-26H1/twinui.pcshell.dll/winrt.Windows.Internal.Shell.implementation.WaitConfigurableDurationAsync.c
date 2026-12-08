@@ -21,8 +21,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::WaitConfigu
   _QWORD *v6; // rax
   __int64 v7; // rdi
   _QWORD *v8; // rbx
-  __int64 v9; // rdx
-  __int64 v11; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v10; // [rsp+70h] [rbp+18h] BYREF
 
   v6 = operator new(288LL);
   v7 = (__int64)(v6 + 14);
@@ -32,14 +31,12 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::WaitConfigu
   *((_DWORD *)v6 + 30) = 65538;
   v8 = v6;
   memset_0(v6, 0, 0x68uLL);
-  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,unsigned short const *,std::chrono::duration<__int64,std::ratio<1,1000>>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,unsigned short const *,std::chrono::duration<__int64,std::ratio<1,1000>>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(
-    v7 - 112,
-    v9);
+  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,unsigned short const *,std::chrono::duration<__int64,std::ratio<1,1000>>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,unsigned short const *,std::chrono::duration<__int64,std::ratio<1,1000>>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(v7 - 112);
   *v8 = &winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,unsigned short const *,std::chrono::duration<__int64,std::ratio<1,1000>>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::`vftable';
   *a1 = (__int64)(v8 + 2);
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a1);
-  v11 = 0LL;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
+  v10 = 0LL;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
   *(_BYTE *)(v7 + 144) = 0;
   winrt::Windows::Internal::Shell::implementation::WaitConfigurableDurationAsync__ResumeCoro_1(v7);
   return a1;

@@ -134,7 +134,7 @@ bool __fastcall EditionKeyEventLLHookV2(
    * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64,
     v25,
     v26);
-  v28 = xxxCallHook2WithTimeoutKind(Valid, 0, v46, v56, 1u, 0);
+  v28 = xxxCallHook2WithTimeoutKind(Valid, 0, v46, v56, 1, 0);
   InputTraceLogging::Keyboard::HandleLowLevelHooks(
     v27,
     (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)

@@ -22,9 +22,7 @@ __int64 __fastcall VIDMM_SEGMENT::ValidateMemoryRanges(
   unsigned __int64 v13; // rcx
   __int64 v15; // rbx
   __int64 v16; // r8
-  __int64 v17; // rbx
-  __int64 v18; // rcx
-  __int64 v19; // r8
+  UINT64 SizeInBytes; // rcx
 
   v4 = 0;
   if ( !a2 )
@@ -57,16 +55,8 @@ __int64 __fastcall VIDMM_SEGMENT::ValidateMemoryRanges(
       {
         v15 = v4;
         WdLogSingleEntry3(1LL, a3[v4].SizeInBytes, -1073741811LL, 756LL);
-        DxgkLogInternalTriageEvent(
-          a3[v15].SizeInBytes,
-          0x40000LL,
-          v16,
-          (__int64)L"Invalid bad memory block size: 0x%I64x NtStatus=0x%08X",
-          a3[v15].SizeInBytes,
-          -1073741811LL,
-          756LL,
-          0LL);
-        return 3221225485LL;
+        SizeInBytes = a3[v15].SizeInBytes;
+        goto LABEL_15;
       }
       *a4 += v11;
     }
@@ -75,16 +65,8 @@ __int64 __fastcall VIDMM_SEGMENT::ValidateMemoryRanges(
       return 0LL;
     }
   }
-  v17 = v4;
   WdLogSingleEntry4(1LL, v9, a3[v4].SizeInBytes, -1073741811LL, 733LL);
-  DxgkLogInternalTriageEvent(
-    v18,
-    0x40000LL,
-    v19,
-    (__int64)L"Invalid memory block: Offset:0x%I64x Size:0x%I64x NtStatus=0x%08X",
-    a3[v17].SegmentOffset,
-    a3[v17].SizeInBytes,
-    -1073741811LL,
-    733LL);
+LABEL_15:
+  DxgkLogInternalTriageEvent(SizeInBytes, 0x40000LL, v16);
   return 3221225485LL;
 }

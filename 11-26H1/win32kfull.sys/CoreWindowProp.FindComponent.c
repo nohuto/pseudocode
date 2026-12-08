@@ -10,22 +10,21 @@
 struct CoreWindowProp::Component *__fastcall CoreWindowProp::FindComponent(
         struct tagWND *a1,
         struct tagWND *a2,
-        struct CoreWindowProp::Component **a3,
-        __int64 a4)
+        struct CoreWindowProp::Component **a3)
 {
-  struct CoreWindowProp::Component *v6; // rcx
+  struct CoreWindowProp::Component *v5; // rcx
   struct CoreWindowProp::Component *result; // rax
-  __int64 v8; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v7; // [rsp+40h] [rbp+18h] BYREF
 
-  v8 = 0LL;
+  v7 = 0LL;
   if ( a3 )
   {
     *a3 = 0LL;
   }
-  if ( (unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, &v8, (__int64)a3, a4) )
+  if ( (unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, &v7) )
   {
-    v6 = 0LL;
-    for ( result = *(struct CoreWindowProp::Component **)(v8 + 40);
+    v5 = 0LL;
+    for ( result = *(struct CoreWindowProp::Component **)(v7 + 40);
           result;
           result = *(struct CoreWindowProp::Component **)result )
     {
@@ -33,11 +32,11 @@ struct CoreWindowProp::Component *__fastcall CoreWindowProp::FindComponent(
       {
         if ( a3 )
         {
-          *a3 = v6;
+          *a3 = v5;
         }
         return result;
       }
-      v6 = result;
+      v5 = result;
     }
   }
   return 0LL;

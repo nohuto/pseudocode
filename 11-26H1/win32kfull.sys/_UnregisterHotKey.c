@@ -9,22 +9,20 @@
  *     UserSetLastError
  */
 
-char __fastcall _UnregisterHotKey(struct tagWND *a1, unsigned int a2)
+char __fastcall _UnregisterHotKey(struct tagWND *a1, int a2)
 {
   struct tagTHREADINFO *v4; // rax
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
 
   v4 = PtiCurrent();
-  if ( HKRemoveMatchingHotkeys((__int64)v4, (__int64 *)a1, a2, 3LL) )
+  if ( HKRemoveMatchingHotkeys((__int64)v4, (__int64 *)a1, a2, 3) )
   {
-    if ( *(_QWORD *)(W32GetUserSessionState(v6, v5, v7) + 15008) )
+    if ( *(_QWORD *)(W32GetUserSessionState(v6, v5) + 15008) )
     {
-      *(_QWORD *)(W32GetUserSessionState(v10, v9, v11) + 15008) = 0LL;
+      *(_QWORD *)(W32GetUserSessionState(v9, v8) + 15008) = 0LL;
     }
     return 1;
   }

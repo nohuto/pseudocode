@@ -10,16 +10,16 @@
  *     ??$GetProp@VCoreWindowProp@@@CWindowProp@@SAHPEBUtagWND@@PEAPEAVCoreWindowProp@@@Z
  */
 
-__int64 __fastcall CoreWindowProp::IsHost(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall CoreWindowProp::IsHost(const struct tagWND *a1)
 {
-  unsigned int v4; // ebx
-  __int64 v6; // [rsp+38h] [rbp+10h] BYREF
+  unsigned int v1; // ebx
+  __int64 v3; // [rsp+38h] [rbp+10h] BYREF
 
-  v4 = 0;
-  v6 = 0LL;
-  if ( (unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, &v6, a3, a4) )
+  v1 = 0;
+  v3 = 0LL;
+  if ( (unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, &v3) )
   {
-    return *(unsigned int *)(v6 + 24);
+    return *(unsigned int *)(v3 + 24);
   }
-  return v4;
+  return v1;
 }

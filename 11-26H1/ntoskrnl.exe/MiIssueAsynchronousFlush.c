@@ -67,7 +67,7 @@ __int64 __fastcall MiIssueAsynchronousFlush(
     LOBYTE(v12) = 1;
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v12);
   }
-  MiFlushComplete(a2, a2, 0LL);
+  MiFlushComplete(a2, a2);
   if ( KiIrqlFlags )
   {
     LOBYTE(v16) = CurrentIrql;

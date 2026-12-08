@@ -9,51 +9,50 @@
 
 __int64 *CleanupOEMBitmaps()
 {
-  int v0; // edx
-  int v1; // ecx
-  __int64 v2; // r8
+  __int64 v0; // rdx
+  __int64 v1; // rcx
   __int64 *result; // rax
-  __int64 v4; // rdi
-  __int64 *v5; // rbx
-  __int64 v6; // rcx
+  __int64 v3; // rdi
+  __int64 *v4; // rbx
+  __int64 v5; // rcx
   int i; // ebx
-  __int64 *v8; // r14
-  __int64 v9; // rsi
+  __int64 *v7; // r14
+  __int64 v8; // rsi
 
   if ( (unsigned int)Feature_DpiMetricsInUserMode__private_IsEnabledDeviceUsageNoInline() )
   {
     for ( i = 0; i < 18; ++i )
     {
-      result = (__int64 *)GetOemBitmapSetForIndex(i);
-      v8 = result;
-      v9 = *result;
+      result = (__int64 *)GetOemBitmapSetForIndex((unsigned int)i, v0);
+      v7 = result;
+      v8 = *result;
       if ( *result )
       {
         GreSetBitmapOwner(*result, 2147483650LL);
-        result = (__int64 *)GreDeleteObject(v9);
-        *v8 = 0LL;
+        result = (__int64 *)GreDeleteObject(v8);
+        *v7 = 0LL;
       }
     }
   }
   else
   {
-    result = (__int64 *)W32GetUserSessionState(v1, v0, v2);
-    v4 = 18LL;
-    v5 = result + 5553;
+    result = (__int64 *)W32GetUserSessionState(v1, v0);
+    v3 = 18LL;
+    v4 = result + 5553;
     do
     {
-      v6 = *v5;
-      v5[1] = 0LL;
-      if ( v6 )
+      v5 = *v4;
+      v4[1] = 0LL;
+      if ( v5 )
       {
-        GreSetBitmapOwner(v6, 2147483650LL);
-        result = (__int64 *)GreDeleteObject(*v5);
-        *v5 = 0LL;
+        GreSetBitmapOwner(v5, 2147483650LL);
+        result = (__int64 *)GreDeleteObject(*v4);
+        *v4 = 0LL;
       }
-      v5 += 95;
-      --v4;
+      v4 += 95;
+      --v3;
     }
-    while ( v4 );
+    while ( v3 );
   }
   return result;
 }

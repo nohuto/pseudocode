@@ -125,7 +125,7 @@ char __fastcall Menus::SetItemState(__int64 a1, unsigned int *a2)
     {
       if ( v19 )
       {
-        Menus::AdvanceMenuGeneration(v12);
+        Menus::AdvanceMenuGeneration();
       }
       goto LABEL_25;
     }

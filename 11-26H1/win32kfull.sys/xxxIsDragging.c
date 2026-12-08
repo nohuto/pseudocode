@@ -21,55 +21,51 @@ __int64 __fastcall xxxIsDragging(__int64 a1, __int64 a2)
   struct tagTHREADINFO *v4; // rsi
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rcx
-  int v10; // edi
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  int v14; // r12d
-  int v15; // r13d
-  int v16; // eax
-  int v17; // r15d
-  int v18; // eax
-  unsigned int v19; // ebx
-  int v20; // edi
-  __int64 v21; // rdx
-  unsigned __int64 v23; // [rsp+28h] [rbp-39h]
-  int v24; // [rsp+38h] [rbp-29h] BYREF
-  int v25; // [rsp+3Ch] [rbp-25h]
-  __int64 v26; // [rsp+40h] [rbp-21h]
-  __int64 v27; // [rsp+48h] [rbp-19h]
-  __int128 v28; // [rsp+50h] [rbp-11h] BYREF
-  __int128 v29; // [rsp+60h] [rbp-1h]
-  __int128 v30; // [rsp+70h] [rbp+Fh]
+  __int64 v7; // rcx
+  int v8; // edi
+  __int64 v9; // rdx
+  int v10; // r12d
+  int v11; // r13d
+  int v12; // eax
+  int v13; // r15d
+  int v14; // eax
+  unsigned int v15; // ebx
+  int v16; // edi
+  __int64 v17; // rdx
+  unsigned __int64 v19; // [rsp+28h] [rbp-39h]
+  int v20; // [rsp+38h] [rbp-29h] BYREF
+  int v21; // [rsp+3Ch] [rbp-25h]
+  __int64 v22; // [rsp+40h] [rbp-21h]
+  __int64 v23; // [rsp+48h] [rbp-19h]
+  __int128 v24; // [rsp+50h] [rbp-11h] BYREF
+  __int128 v25; // [rsp+60h] [rbp-1h]
+  __int128 v26; // [rsp+70h] [rbp+Fh]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+80h] [rbp+1Fh] BYREF
 
-  v28 = 0LL;
-  v29 = 0LL;
-  v30 = 0LL;
+  v24 = 0LL;
+  v25 = 0LL;
+  v26 = 0LL;
   v4 = PtiCurrent();
   if ( _GetKeyState(1) >= 0 )
   {
     return 0LL;
   }
   xxxSetCapture(a1);
-  v26 = a2;
-  v27 = a2;
-  v9 = *(_QWORD *)(W32GetUserSessionState(v6, v5, v7, v8) + 21040);
-  v10 = *(_DWORD *)(v9 + 2172);
-  v14 = HIDWORD(a2) - v10;
-  v15 = v10 + HIDWORD(a2);
-  v16 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v9, v11, v12, v13) + 21040) + 2168LL);
-  v17 = a2 - v16;
-  v18 = a2 + v16;
-  v19 = 0;
-  v25 = v18;
-  v20 = 1;
+  v22 = a2;
+  v23 = a2;
+  v7 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 21040);
+  v8 = *(_DWORD *)(v7 + 2172);
+  v10 = HIDWORD(a2) - v8;
+  v11 = v8 + HIDWORD(a2);
+  v12 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v7, v9) + 21040) + 2168LL);
+  v13 = a2 - v12;
+  v14 = a2 + v12;
+  v15 = 0;
+  v21 = v14;
+  v16 = 1;
   Win32HM_LockIntoThread<1>((__int64)v4, a1, (__int64 *)BugCheckParameter3);
 LABEL_3:
-  if ( !v20 )
+  if ( !v16 )
   {
     goto LABEL_13;
   }
@@ -77,33 +73,33 @@ LABEL_3:
   {
     while ( 1 )
     {
-      LODWORD(v23) = 1;
-      if ( (unsigned int)xxxInternalGetMessage((__int64)&v28, v23, 0)
-        || (LODWORD(v23) = 1, (unsigned int)xxxInternalGetMessage((__int64)&v28, v23, 0))
-        || (LODWORD(v23) = 1, (unsigned int)xxxInternalGetMessage((__int64)&v28, v23, 0))
+      LODWORD(v19) = 1;
+      if ( (unsigned int)xxxInternalGetMessage((__int64)&v24, v19, 0)
+        || (LODWORD(v19) = 1, (unsigned int)xxxInternalGetMessage((__int64)&v24, v19, 0))
+        || (LODWORD(v19) = 1, (unsigned int)xxxInternalGetMessage((__int64)&v24, v19, 0))
         || *(_QWORD *)(*((_QWORD *)v4 + 58) + 128LL) != a1 )
       {
-        if ( *(_QWORD *)(*((_QWORD *)v4 + 58) + 128LL) != a1 || DWORD2(v28) == 514 )
+        if ( *(_QWORD *)(*((_QWORD *)v4 + 58) + 128LL) != a1 || DWORD2(v24) == 514 )
         {
           goto LABEL_8;
         }
-        if ( DWORD2(v28) == 35 )
+        if ( DWORD2(v24) == 35 )
         {
-          xxxCallHook(2LL, 0LL, 0LL, 5LL);
+          xxxCallHook(2LL, 0LL, 0LL, 5);
         }
-        else if ( DWORD2(v28) == 256 )
+        else if ( DWORD2(v24) == 256 )
         {
-          if ( (_QWORD)v29 == 27LL )
+          if ( (_QWORD)v25 == 27LL )
           {
             goto LABEL_8;
           }
         }
-        else if ( DWORD2(v28) == 512
-               && (SDWORD1(v30) < v17 || SDWORD2(v30) >= v15 || SDWORD1(v30) >= v25 || SDWORD2(v30) < v14) )
+        else if ( DWORD2(v24) == 512
+               && (SDWORD1(v26) < v13 || SDWORD2(v26) >= v11 || SDWORD1(v26) >= v21 || SDWORD2(v26) < v10) )
         {
-          v19 = 1;
+          v15 = 1;
 LABEL_8:
-          v20 = 0;
+          v16 = 0;
           goto LABEL_3;
         }
         goto LABEL_3;
@@ -117,16 +113,16 @@ LABEL_8:
         goto LABEL_12;
       }
     }
-    v24 = 0;
+    v20 = 0;
   }
-  while ( (unsigned int)xxxSleepThread2(7u, 0x1F4u, 1, 0, (enum SLEEP_STATUS *)&v24) && !v24 );
+  while ( (unsigned int)xxxSleepThread2(7u, 0x1F4u, 1, 0, (enum SLEEP_STATUS *)&v20) && !v20 );
 LABEL_12:
-  v19 = 1;
+  v15 = 1;
 LABEL_13:
   if ( *(_QWORD *)(*((_QWORD *)v4 + 58) + 128LL) == a1 )
   {
     xxxReleaseCapture();
   }
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v21);
-  return v19;
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v17);
+  return v15;
 }

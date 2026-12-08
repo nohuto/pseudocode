@@ -24,72 +24,69 @@
 
 // Hidden C++ exception states: #wind=5
 winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication *__fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::XamlApplication(
-        winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication *this,
-        __int64 a2)
+        winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication *this)
 {
-  volatile signed __int32 **v3; // rax
-  volatile signed __int32 *v4; // rcx
-  volatile signed __int32 *v5; // rax
-  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation *v6; // rcx
-  __int64 v7; // rcx
-  volatile signed __int32 *v9[2]; // [rsp+20h] [rbp-E0h] BYREF
-  void **v10; // [rsp+30h] [rbp-D0h] BYREF
-  _BYTE v11[48]; // [rsp+38h] [rbp-C8h] BYREF
-  volatile signed __int32 *v12; // [rsp+68h] [rbp-98h]
-  __int128 v13; // [rsp+70h] [rbp-90h] BYREF
-  volatile signed __int32 *v14[42]; // [rsp+80h] [rbp-80h] BYREF
+  volatile signed __int32 **v2; // rax
+  volatile signed __int32 *v3; // rcx
+  volatile signed __int32 *v4; // rax
+  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation *v5; // rcx
+  __int64 v6; // rcx
+  volatile signed __int32 *v8[2]; // [rsp+20h] [rbp-E0h] BYREF
+  void **v9; // [rsp+30h] [rbp-D0h] BYREF
+  _BYTE v10[48]; // [rsp+38h] [rbp-C8h] BYREF
+  volatile signed __int32 *v11; // [rsp+68h] [rbp-98h]
+  __int128 v12; // [rsp+70h] [rbp-90h] BYREF
+  volatile signed __int32 *v13[42]; // [rsp+80h] [rbp-80h] BYREF
 
-  v9[1] = (volatile signed __int32 *)this;
-  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,>::XamlApplication_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,>(
-    (__int64 *)this,
-    a2);
+  v8[1] = (volatile signed __int32 *)this;
+  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,>::XamlApplication_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,>((__int64 *)this);
   *(_QWORD *)this = &winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::`vftable';
   *((_QWORD *)this + 7) = 0LL;
   *((_QWORD *)this + 8) = 0LL;
   *((_QWORD *)this + 9) = 0LL;
   *((_QWORD *)this + 10) = 0LL;
-  memset_0(v14, 0, sizeof(v14));
+  memset_0(v13, 0, sizeof(v13));
   wil::ActivityBase<WindowManagementLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<WindowManagementLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (__int64)v14,
+    (__int64)v13,
     (__int64)"CreateXamlApplication");
-  v14[0] = (volatile signed __int32 *)&XamlExplorerHostTelemetry::CreateXamlApplication::`vftable';
-  XamlExplorerHostTelemetry::CreateXamlApplication::StartActivity((XamlExplorerHostTelemetry::CreateXamlApplication *)v14);
-  v9[0] = 0LL;
-  v3 = tip2::tip_test<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest>>::ensure_data(v9);
-  tip2::details::shared_data<0,0,0>::start((__int64)(*v3 + 2), &v13);
-  v10 = &tip2::test_watcher<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest>>::`vftable';
+  v13[0] = (volatile signed __int32 *)&XamlExplorerHostTelemetry::CreateXamlApplication::`vftable';
+  XamlExplorerHostTelemetry::CreateXamlApplication::StartActivity((XamlExplorerHostTelemetry::CreateXamlApplication *)v13);
+  v8[0] = 0LL;
+  v2 = tip2::tip_test<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest>>::ensure_data(v8);
+  tip2::details::shared_data<0,0,0>::start((__int64)(*v2 + 2), &v12);
+  v9 = &tip2::test_watcher<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest>>::`vftable';
   wil::details::ThreadFailureCallbackHolder::ThreadFailureCallbackHolder(
-    (wil::details::ThreadFailureCallbackHolder *)v11,
-    (struct wil::details::IFailureCallback *)&v10,
+    (wil::details::ThreadFailureCallbackHolder *)v10,
+    (struct wil::details::IFailureCallback *)&v9,
     0LL,
     1);
-  v12 = v9[0];
-  if ( v9[0] )
+  v11 = v8[0];
+  if ( v8[0] )
   {
-    _InterlockedIncrement(v9[0] + 70);
+    _InterlockedIncrement(v8[0] + 70);
   }
-  wil::com_ptr_t<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK>,wil::err_returncode_policy>(v9);
-  v4 = (volatile signed __int32 *)*((_QWORD *)this + 9);
-  v5 = v12;
-  *((_QWORD *)this + 9) = v12;
-  if ( v5 )
-  {
-    _InterlockedIncrement(v5 + 70);
-  }
+  wil::com_ptr_t<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK>,wil::err_returncode_policy>(v8);
+  v3 = (volatile signed __int32 *)*((_QWORD *)this + 9);
+  v4 = v11;
+  *((_QWORD *)this + 9) = v11;
   if ( v4 )
   {
-    tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK>::Release(v4);
+    _InterlockedIncrement(v4 + 70);
   }
-  tip2::test_watcher<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest>>::~test_watcher<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest>>((__int64)&v10);
-  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::LoadWinUIFrameworkPackage((volatile signed __int32 **)this);
-  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::EnableSystemResourceManagerForCurrentProcess(v6);
-  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::LoadMetadata(this);
-  v7 = *((_QWORD *)this + 9);
-  if ( v7 )
+  if ( v3 )
   {
-    tip2::details::shared_data<0,0,0>::complete_without_lock(v7 + 8);
+    tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest_WASDK>::Release(v3);
   }
-  wil::ActivityBase<WindowManagementLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((CSnapComponentTelemetry::InitializeSnapFlyoutHost *)v14);
-  XamlExplorerHostTelemetry::CreateXamlApplication::~CreateXamlApplication(v14);
+  tip2::test_watcher<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest>>::~test_watcher<tip2::details::merged_data<XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest,XamlExplorerHostTipTests::_tip_CreateXamlApplicationTest>>((__int64)&v9);
+  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::LoadWinUIFrameworkPackage((volatile signed __int32 **)this);
+  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::EnableSystemResourceManagerForCurrentProcess(v5);
+  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::LoadMetadata(this);
+  v6 = *((_QWORD *)this + 9);
+  if ( v6 )
+  {
+    tip2::details::shared_data<0,0,0>::complete_without_lock(v6 + 8);
+  }
+  wil::ActivityBase<WindowManagementLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((CSnapComponentTelemetry::InitializeSnapFlyoutHost *)v13);
+  XamlExplorerHostTelemetry::CreateXamlApplication::~CreateXamlApplication(v13);
   return this;
 }

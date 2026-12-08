@@ -71,7 +71,7 @@ char __fastcall PspChangeJobMemoryUsageByProcess(char a1, __int64 a2, unsigned _
   }
   if ( v36 )
   {
-    v9 = KeAbPreAcquire(v36 + 1264, 0LL, 0LL);
+    v9 = KeAbPreAcquire(v36 + 1264, 0LL);
     v10 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v36 + 1264), 0LL) )
     {
@@ -104,7 +104,7 @@ char __fastcall PspChangeJobMemoryUsageByProcess(char a1, __int64 a2, unsigned _
       v14 = 0LL;
       if ( v13 != v11 )
       {
-        v15 = KeAbPreAcquire(v13 + 1264, 0LL, 0LL);
+        v15 = KeAbPreAcquire(v13 + 1264, 0LL);
         v16 = v15;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 1264), 0LL) )
         {

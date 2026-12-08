@@ -41,7 +41,7 @@ __int64 __fastcall FsRtlpRequestExclusiveOplock(
   unsigned int v10; // ebx
   __int64 v11; // r14
   _QWORD *Oplock; // rsi
-  __int64 v13; // rdx
+  char v13; // dl
   _QWORD *v14; // r12
   _QWORD *i; // rax
   __int64 v16; // r10
@@ -112,23 +112,23 @@ __int64 __fastcall FsRtlpRequestExclusiveOplock(
   ExAcquireFastMutexUnsafe((PFAST_MUTEX)Oplock[19]);
   if ( (Oplock[18] & 0x10000) != 0 && *(_BYTE *)a2 == 13 )
   {
-    LOBYTE(v13) = 0;
+    v13 = 0;
     v14 = Oplock + 15;
     for ( i = (_QWORD *)Oplock[15]; i != v14; i = (_QWORD *)*i )
     {
       if ( *(_QWORD *)(a2 + 48) == *(i - 4) )
       {
-        LOBYTE(v13) = 1;
+        v13 = 1;
         v52 = i - 7;
         v11 = (__int64)(i - 7);
         break;
       }
     }
-    if ( (_BYTE)v13 )
+    if ( v13 )
     {
       if ( (Oplock[18] & 0x20000) != 0 )
       {
-        FsRtlpOplockDequeueRH(v11, v13);
+        FsRtlpOplockDequeueRH(v11);
         v17 = *(_QWORD *)(v11 + 56);
         v18 = *(_QWORD **)(v11 + 64);
         if ( *(_QWORD *)(v17 + 8) == v11 + 56 && *v18 == v11 + 56 )
@@ -162,7 +162,7 @@ LABEL_40:
           v19 = Oplock + 11;
         }
       }
-      FsRtlpOplockDequeueRH(v11, v13);
+      FsRtlpOplockDequeueRH(v11);
       v23 = *(_QWORD *)(v11 + 56);
       v24 = *(_QWORD **)(v11 + 64);
       if ( *(_QWORD *)(v23 + 8) != v11 + 56 || *v24 != v11 + 56 )

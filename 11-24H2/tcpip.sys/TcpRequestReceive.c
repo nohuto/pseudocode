@@ -24,13 +24,12 @@ __int64 __fastcall TcpRequestReceive(LARGE_INTEGER *SpinLock, __int64 a2)
   int LockArray_high; // r12d
   _WORD *v12; // rax
   _WORD *v13; // r14
-  __int64 v14; // rdx
   __int64 result; // rax
   ULONG LowPart; // eax
-  __int64 v17; // [rsp+30h] [rbp-88h]
-  int v18; // [rsp+38h] [rbp-80h]
-  ULONG v19; // [rsp+60h] [rbp-58h]
-  GUID v20; // [rsp+70h] [rbp-48h] BYREF
+  __int64 v16; // [rsp+30h] [rbp-88h]
+  int v17; // [rsp+38h] [rbp-80h]
+  ULONG v18; // [rsp+60h] [rbp-58h]
+  GUID v19; // [rsp+70h] [rbp-48h] BYREF
 
   v4 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&SpinLock->QuadPart);
   v5 = 0;
@@ -115,25 +114,25 @@ LABEL_33:
     && (!TcpipTraceFiltersExist || (SpinLock[100].QuadPart & 0x8000000000LL) != 0)
     && (unk_1402339C3 & 1) != 0 )
   {
-    v19 = SpinLock[66].LowPart;
-    v18 = *(_DWORD *)(a2 + 16);
-    v17 = *(_QWORD *)(a2 + 40);
-    *(_QWORD *)v20.Data4 = 0LL;
-    *(_QWORD *)&v20.Data1 = SpinLock;
+    v18 = SpinLock[66].LowPart;
+    v17 = *(_DWORD *)(a2 + 16);
+    v16 = *(_QWORD *)(a2 + 40);
+    *(_QWORD *)v19.Data4 = 0LL;
+    *(_QWORD *)&v19.Data1 = SpinLock;
     McTemplateK0ppppqpqqqq_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &TCP_RECEIVE_REQUEST,
-      &v20,
+      &v19,
       SpinLock,
       p_QuadPart,
       v13,
+      v16,
       v17,
-      v18,
       0LL,
       0,
       0,
       0,
-      v19);
+      v18);
   }
   if ( p_QuadPart[1] )
   {
@@ -149,6 +148,6 @@ LABEL_33:
     __fastfail(0xEu);
   }
   TcpDeliverInput(SpinLock, p_QuadPart, 1, v7);
-  TcpDereferenceTcb((__int64)SpinLock, v14);
+  TcpDereferenceTcb((__int64)SpinLock);
   return 259LL;
 }

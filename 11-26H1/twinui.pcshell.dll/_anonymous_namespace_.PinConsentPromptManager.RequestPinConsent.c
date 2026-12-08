@@ -23,9 +23,8 @@ __int64 *__fastcall anonymous_namespace_::PinConsentPromptManager::RequestPinCon
   _QWORD *v8; // rax
   __int64 v9; // rdi
   _QWORD *v10; // rbx
-  __int64 v11; // rdx
-  std::_Ref_count_base *v12; // rcx
-  _QWORD v14[3]; // [rsp+28h] [rbp-50h] BYREF
+  std::_Ref_count_base *v11; // rcx
+  _QWORD v13[3]; // [rsp+28h] [rbp-50h] BYREF
 
   v8 = operator new(464LL);
   v9 = (__int64)(v8 + 14);
@@ -41,21 +40,19 @@ __int64 *__fastcall anonymous_namespace_::PinConsentPromptManager::RequestPinCon
   *((_DWORD *)v8 + 30) = 65538;
   v10 = v8;
   memset_0(v8, 0, 0x70uLL);
-  winrt::impl::promise_base_std::experimental::coroutine_traits_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool_____anonymous_namespace_::PinConsentPromptManager___std::shared_ptr_PinOperationContext__PinConsentPromptContent_const___::promise_type_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool____void_::promise_base_std::experimental::coroutine_traits_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool_____anonymous_namespace_::PinConsentPromptManager___std::shared_ptr_PinOperationContext__PinConsentPromptContent_const___::promise_type_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool____void_(
-    v9 - 112,
-    v11);
+  winrt::impl::promise_base_std::experimental::coroutine_traits_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool_____anonymous_namespace_::PinConsentPromptManager___std::shared_ptr_PinOperationContext__PinConsentPromptContent_const___::promise_type_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool____void_::promise_base_std::experimental::coroutine_traits_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool_____anonymous_namespace_::PinConsentPromptManager___std::shared_ptr_PinOperationContext__PinConsentPromptContent_const___::promise_type_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool____void_(v9 - 112);
   *v10 = &off_18079D4C8;
   v10[13] = 0LL;
   *a2 = (__int64)(v10 + 2);
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);
-  v14[0] = 0LL;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v14);
+  v13[0] = 0LL;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v13);
   *(_BYTE *)(v9 + 304) = 0;
   anonymous_namespace_::PinConsentPromptManager::RequestPinConsent__ResumeCoro_1(v9);
-  v12 = (std::_Ref_count_base *)a3[1];
-  if ( v12 )
+  v11 = (std::_Ref_count_base *)a3[1];
+  if ( v11 )
   {
-    std::_Ref_count_base::_Decref(v12);
+    std::_Ref_count_base::_Decref(v11);
   }
   return a2;
 }

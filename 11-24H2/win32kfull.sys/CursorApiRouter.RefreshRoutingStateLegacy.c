@@ -11,12 +11,10 @@
 
 void __fastcall CursorApiRouter::RefreshRoutingStateLegacy(CursorApiRouter *this)
 {
-  unsigned int updated; // edi
-  __int64 v3; // r8
-  __int64 v4; // r9
+  int updated; // edi
 
   W32AcquirePushLockExclusiveEx((PULONG_PTR)this + 6, 0);
   updated = CursorApiRouter::UpdateRoutingStateLegacy((__int64)this);
   W32ReleasePushLockExclusiveEx((CursorApiRouter *)((char *)this + 48), 0);
-  CursorApiRouter::HandleRoutingStateActionLegacy((__int64)this, updated, v3, v4);
+  CursorApiRouter::HandleRoutingStateActionLegacy((__int64)this, updated);
 }

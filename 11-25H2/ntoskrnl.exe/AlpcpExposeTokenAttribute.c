@@ -196,7 +196,7 @@ LABEL_18:
   ExAcquireResourceSharedLite(*((PERESOURCE *)v7 + 6), 1u);
   v36 = *((_QWORD *)v7 + 7);
   ExReleaseResourceLite(*((PERESOURCE *)v7 + 6));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( v17 )
   {
     ObfDereferenceObjectWithTag(Object[0], 'cCeS');

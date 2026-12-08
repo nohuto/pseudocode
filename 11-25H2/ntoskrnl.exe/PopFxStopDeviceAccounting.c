@@ -81,7 +81,7 @@ void __fastcall PopFxStopDeviceAccounting(unsigned __int64 a1)
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v4 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxDeviceListLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&PopFxDeviceListLock, 0, v4, (__int64)&PopFxDeviceListLock);

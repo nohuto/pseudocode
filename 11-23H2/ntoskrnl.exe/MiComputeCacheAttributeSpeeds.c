@@ -183,7 +183,7 @@ char __fastcall MiComputeCacheAttributeSpeeds(_QWORD *a1)
               MiChangePageAttribute(v14, v23, 0);
               v28 = (__m128i *)MiMapPageInHyperSpaceWorker(v26, (unsigned __int8 *)&v52, 0x80000000);
               MiZeroEngineMemory(v61, v24, v28, 0x1000uLL);
-              MiUnmapPageInHyperSpaceWorker((unsigned __int64)v28, v52, 0x80000000LL);
+              MiUnmapPageInHyperSpaceWorker((unsigned __int64)v28, v52);
               MiChangePageAttribute(v14, 0, 0);
               _InterlockedOr(v51, 0);
               v56.QuadPart = 0LL;

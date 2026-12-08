@@ -43,11 +43,7 @@ char __fastcall AIXPolicyHelper::IsC2DDisabledByUserSetting(AIXPolicyHelper *thi
   }
   else
   {
-    wil::reg::try_get_value<unsigned int>(
-      (__int64)&v6,
-      v1,
-      (__int64)L"Software\\Microsoft\\Windows\\Shell\\ClickToDo",
-      (__int64)L"DisableClickToDo");
+    wil::reg::try_get_value<unsigned int>((__int64)&v6, v1);
     if ( v7 )
     {
       return *(_DWORD *)std::optional<enum winrt::WindowsUdk::UI::Shell::ShellView>::value((__int64)&v6) == 1;

@@ -13,7 +13,6 @@
 void __fastcall HalpFlushMapBuffers(__int64 a1, __int64 a2, __int64 a3, unsigned int a4, char a5, char a6)
 {
   __int64 v6; // rsi
-  __int64 v7; // r14
   int AdapterCacheAlignment; // eax
   __int16 v10; // r9
   unsigned int v11; // r9d
@@ -41,8 +40,7 @@ void __fastcall HalpFlushMapBuffers(__int64 a1, __int64 a2, __int64 a3, unsigned
   int v33; // [rsp+78h] [rbp+20h]
 
   v6 = a4;
-  v7 = a3;
-  AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1, a2, a3, a2);
+  AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1);
   v11 = v10 & 0xFFF;
   v33 = AdapterCacheAlignment;
   v13 = v12;
@@ -74,7 +72,7 @@ void __fastcall HalpFlushMapBuffers(__int64 a1, __int64 a2, __int64 a3, unsigned
             v23 = 4096 - v11;
           }
           v24 = v23;
-          v25 = v11 | *(_QWORD *)(v7 + 48) & 0xFFFFFFFFFFFFF000uLL;
+          v25 = v11 | *(_QWORD *)(a3 + 48) & 0xFFFFFFFFFFFFF000uLL;
           if ( !a5 && !*(_BYTE *)(a1 + 445) )
           {
             v26 = (unsigned int)v25 - (v22 & (unsigned int)v25);
@@ -103,7 +101,7 @@ void __fastcall HalpFlushMapBuffers(__int64 a1, __int64 a2, __int64 a3, unsigned
           {
             KeReleaseSpinLock((PKSPIN_LOCK)(a1 + 312), v18);
           }
-          v7 = *(_QWORD *)(v7 + 8);
+          a3 = *(_QWORD *)(a3 + 8);
           v21 = (KSPIN_LOCK *)(a1 + 312);
           v22 = v32;
           v11 = 0;
@@ -118,7 +116,7 @@ void __fastcall HalpFlushMapBuffers(__int64 a1, __int64 a2, __int64 a3, unsigned
     v16 = 0;
     v15 -= v19;
   }
-  v29 = v11 | *(_QWORD *)(v7 + 48) & 0xFFFFFFFFFFFFF000uLL;
+  v29 = v11 | *(_QWORD *)(a3 + 48) & 0xFFFFFFFFFFFFF000uLL;
   if ( !a5 && !*(_BYTE *)(a1 + 445) )
   {
     v30 = (unsigned int)v29 - (-AdapterCacheAlignment & (unsigned int)v29);

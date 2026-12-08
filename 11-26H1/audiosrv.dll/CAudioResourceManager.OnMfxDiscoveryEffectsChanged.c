@@ -43,8 +43,7 @@ __int64 __fastcall CAudioResourceManager::OnMfxDiscoveryEffectsChanged(
   v5 = (__int64 *)lambda_e928bf8df0998d346dd41cf90997d53c_::_lambda_e928bf8df0998d346dd41cf90997d53c_(
                     v18,
                     (__int64)this - 8,
-                    &v15,
-                    (__int64)a3);
+                    &v15);
   v6 = (__int64 *)std::function_void___cdecl_void__::function_void___cdecl_void____lambda_e928bf8df0998d346dd41cf90997d53c__0_(
                     (__int64)v17,
                     v5);

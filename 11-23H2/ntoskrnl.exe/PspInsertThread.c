@@ -68,28 +68,29 @@ __int64 __fastcall PspInsertThread(
   signed int inserted; // r12d
   struct _KPROCESS *v23; // rcx
   volatile signed __int64 *v24; // rcx
-  __int64 v25; // rdx
-  int v26; // ebx
-  __int64 v27; // rbx
+  int v25; // ebx
+  __int64 v26; // rbx
+  __int64 v27; // rdx
   __int64 result; // rax
   USHORT MaximumGroupCount; // ax
   USHORT v30; // ax
   __int64 v31; // r8
   __int64 v32; // rcx
   __int64 v33; // rdx
-  KPROCESSOR_MODE v34; // dl
-  unsigned int v35; // [rsp+44h] [rbp-94h]
-  char v36; // [rsp+44h] [rbp-94h]
-  int *v37; // [rsp+48h] [rbp-90h]
-  unsigned __int64 *v38; // [rsp+50h] [rbp-88h]
-  unsigned __int64 v39; // [rsp+58h] [rbp-80h]
+  __int64 v34; // rdx
+  KPROCESSOR_MODE v35; // dl
+  unsigned int v36; // [rsp+44h] [rbp-94h]
+  char v37; // [rsp+44h] [rbp-94h]
+  int *v38; // [rsp+48h] [rbp-90h]
+  unsigned __int64 *v39; // [rsp+50h] [rbp-88h]
+  unsigned __int64 v40; // [rsp+58h] [rbp-80h]
   _KPROCESS *Process; // [rsp+68h] [rbp-70h]
 
   v13 = a7;
   v14 = 0;
   Process = KeGetCurrentThread()->ApcState.Process;
-  v39 = *((_QWORD *)Object + 30);
-  v37 = 0LL;
+  v40 = *((_QWORD *)Object + 30);
+  v38 = 0LL;
   Pool2 = 0LL;
   v16 = 0LL;
   if ( (*a4 & 0x20) == 0 )
@@ -99,17 +100,17 @@ __int64 __fastcall PspInsertThread(
   }
   if ( !v13 )
   {
-    v38 = 0LL;
+    v39 = 0LL;
     goto LABEL_6;
   }
-  v38 = *(unsigned __int64 **)(v13 + 24);
+  v39 = *(unsigned __int64 **)(v13 + 24);
   if ( (*(_DWORD *)(v13 + 4) & 0x1000) != 0 )
   {
     MaximumGroupCount = KeQueryMaximumGroupCount();
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8LL * MaximumGroupCount + 8, '  sP');
     if ( !Pool2 )
     {
-      v35 = -1073741670;
+      v36 = -1073741670;
       goto LABEL_89;
     }
     v30 = KeQueryMaximumGroupCount();
@@ -137,7 +138,7 @@ LABEL_72:
     goto LABEL_72;
   }
 LABEL_5:
-  v37 = (int *)((v13 + 252) & -(__int64)((*(_DWORD *)(v13 + 4) & 0x4000) != 0));
+  v38 = (int *)((v13 + 252) & -(__int64)((*(_DWORD *)(v13 + 4) & 0x4000) != 0));
 LABEL_6:
   v16 = *(_QWORD *)(a2 + 1296);
   if ( v16 )
@@ -170,17 +171,17 @@ LABEL_106:
   }
   SecureThread = 0;
 LABEL_11:
-  v35 = SecureThread;
+  v36 = SecureThread;
   if ( SecureThread >= 0 )
   {
     if ( (*(_BYTE *)(a2 + 992) & 1) != 0 && (*v17 & 0x400) != 0 )
     {
       SecureThread = PspCreateSecureThread((__int64)Object, a8);
-      v35 = SecureThread;
+      v36 = SecureThread;
     }
     if ( SecureThread >= 0 )
     {
-      KeStartThread((__int64)Object, Pool2, v37);
+      KeStartThread((__int64)Object, Pool2, v38);
       if ( (v14 & 1) != 0 )
       {
         ExReleaseResourceLite((PERESOURCE)(v16 + 56));
@@ -253,11 +254,11 @@ LABEL_11:
         }
       }
       inserted = PspRecheckThreadOptionalXStateFeatures(a2, (unsigned __int64)Object);
-      v36 = 0;
+      v37 = 0;
       if ( !*(_BYTE *)(a9 + 388) || (*a4 & 0x10) != 0 )
       {
         v23 = (struct _KPROCESS *)a2;
-        v36 = 1;
+        v37 = 1;
       }
       else
       {
@@ -277,13 +278,13 @@ LABEL_11:
       }
       else
       {
-        inserted = ObInsertObjectEx(Object, (struct _ACCESS_STATE *)a9, a5, 0, v36, 0LL, 0LL);
+        inserted = ObInsertObjectEx(Object, (struct _ACCESS_STATE *)a9, a5, 0, v37, 0LL, 0LL);
         if ( inserted >= 0 )
         {
           ObfDereferenceObject(Object);
-          if ( v38 )
+          if ( v39 )
           {
-            *v38 = v39;
+            *v39 = v40;
           }
           if ( a11 )
           {
@@ -311,7 +312,7 @@ LABEL_11:
         }
         if ( a6 && *a6 )
         {
-          PspDeleteUserStack((_KPROCESS *)a2, v25, a3, a6);
+          PspDeleteUserStack((_KPROCESS *)a2, v34, a3, a6);
         }
       }
       else
@@ -324,7 +325,7 @@ LABEL_11:
         }
         KeAbPostRelease((ULONG_PTR)v24);
       }
-      v26 = 0;
+      v25 = 0;
       if ( (v14 & 2) != 0 )
       {
         if ( (PerfGlobalGroupMask[0] & 1) != 0 )
@@ -337,7 +338,7 @@ LABEL_11:
         }
         if ( (*(_DWORD *)(a2 + 2172) & 1) == 0 || *(_QWORD *)(a2 + 2240) )
         {
-          v26 = PspCallProcessNotifyRoutines((_EX_RUNDOWN_REF *)a2, a7, 1);
+          v25 = PspCallProcessNotifyRoutines((_EX_RUNDOWN_REF *)a2, a7, 1);
         }
       }
       if ( (PerfGlobalGroupMask[0] & 2) != 0 )
@@ -352,41 +353,41 @@ LABEL_11:
       {
         goto LABEL_66;
       }
-      if ( v26 < 0 )
+      if ( v25 < 0 )
       {
-        inserted = v26;
-        v27 = a9;
+        inserted = v25;
+        v26 = a9;
       }
       else
       {
-        v27 = a9;
+        v26 = a9;
         inserted = PspCreateObjectHandle(Object, a9, (struct _OBJECT_TYPE *)PsThreadType);
       }
-      SepDeleteAccessState(v27);
-      SeReleaseSubjectContext((PSECURITY_SUBJECT_CONTEXT)(v27 + 32));
+      SepDeleteAccessState(v26);
+      SeReleaseSubjectContext((PSECURITY_SUBJECT_CONTEXT)(v26 + 32));
       if ( inserted >= 0 )
       {
         if ( a7 )
         {
-          v25 = *(_QWORD *)(a7 + 376);
-          if ( v25 )
+          v27 = *(_QWORD *)(a7 + 376);
+          if ( v27 )
           {
-            inserted = PspAssignProcessToJobList(a2, v25, *(unsigned int *)(a7 + 388));
+            inserted = PspAssignProcessToJobList(a2, v27, *(unsigned int *)(a7 + 388));
           }
         }
         if ( inserted >= 0 )
         {
-          *a10 = *(_QWORD *)(v27 + 392);
+          *a10 = *(_QWORD *)(v26 + 392);
 LABEL_66:
-          KeReadyThread((ULONG_PTR)Object, v25);
+          KeReadyThread((ULONG_PTR)Object);
           return (unsigned int)inserted;
         }
-        if ( (*(_DWORD *)(v27 + 384) & 0x200) != 0
-          || (v34 = 1, (HIDWORD(Process[2].Header.WaitListHead.Flink) & 0x1000) != 0) )
+        if ( (*(_DWORD *)(v26 + 384) & 0x200) != 0
+          || (v35 = 1, (HIDWORD(Process[2].Header.WaitListHead.Flink) & 0x1000) != 0) )
         {
-          v34 = 0;
+          v35 = 0;
         }
-        ObCloseHandle(*(HANDLE *)(v27 + 392), v34);
+        ObCloseHandle(*(HANDLE *)(v26 + 392), v35);
         if ( a6 && (*a6 & 1) != 0 )
         {
           KeRaiseUserException(inserted);
@@ -432,9 +433,9 @@ LABEL_89:
   KeUninitThread((__int64)Object);
   if ( a6 )
   {
-    if ( v39 )
+    if ( v40 )
     {
-      MmDeleteTeb((_KPROCESS *)a2, v39);
+      MmDeleteTeb((_KPROCESS *)a2, v40);
     }
     if ( *a6 )
     {
@@ -445,7 +446,7 @@ LABEL_89:
   {
     ExFreePoolWithTag(Pool2, 0);
   }
-  result = v35;
+  result = v36;
   if ( (*(_DWORD *)(a2 + 1124) & 0x40000008) != 0 )
   {
     return 3221225738LL;

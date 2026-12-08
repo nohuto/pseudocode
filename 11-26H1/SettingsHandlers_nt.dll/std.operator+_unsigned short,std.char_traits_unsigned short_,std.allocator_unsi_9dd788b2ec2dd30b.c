@@ -13,22 +13,20 @@
 
 char *__fastcall std::operator+<unsigned short>(char *a1, __int64 a2, __int64 a3)
 {
-  __int64 v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // r8
+  __int64 v4; // r8
   void *Src; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  const void *v10; // r9
-  __int64 v11; // r10
-  __int64 v12; // r11
+  __int64 v6; // rdx
+  __int64 v7; // r8
+  const void *v8; // r9
+  __int64 v9; // r10
+  __int64 v10; // r11
 
   if ( (unsigned __int64)(0x7FFFFFFFFFFFFFFELL - *(_QWORD *)(a2 + 16)) < *(_QWORD *)(a3 + 16) )
   {
     std::_Xlen_string();
   }
-  v4 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
-  Src = (void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v6, v5, v6, v4);
-  std::wstring::wstring(a1, v8, v9, v10, v11, Src, v12);
+  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
+  Src = (void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v4);
+  std::wstring::wstring(a1, v6, v7, v8, v9, Src, v10);
   return a1;
 }

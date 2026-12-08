@@ -23,9 +23,8 @@ __int64 __fastcall VIDMM_MDL_RANGE::Lock(
   __int64 v12; // rdx
   __int64 v14; // rcx
   __int64 v15; // r8
-  unsigned int v16; // ecx
-  __int64 v17; // rcx
-  __int64 v18; // r8
+  __int64 v16; // rdx
+  unsigned int v17; // ecx
 
   v7 = 0;
   Mdl = IoAllocateMdl(a2, *((_DWORD *)this + 4) - *((_DWORD *)this + 2), 0, 0, 0LL);
@@ -54,12 +53,12 @@ __int64 __fastcall VIDMM_MDL_RANGE::Lock(
       {
         *(_QWORD *)(v12 + 16LL * *((unsigned int *)a4 + 61)) = *(_QWORD *)(v9 + 8 * v11);
         *(_QWORD *)(*((_QWORD *)a4 + 31) + 16LL * (unsigned int)(*((_DWORD *)a4 + 61))++ + 8) = a5;
-        v16 = *((_DWORD *)a4 + 61);
-        if ( v16 >= *((_DWORD *)a4 + 60) )
+        v17 = *((_DWORD *)a4 + 61);
+        if ( v17 >= *((_DWORD *)a4 + 60) )
         {
-          v16 = 0;
+          v17 = 0;
         }
-        *((_DWORD *)a4 + 61) = v16;
+        *((_DWORD *)a4 + 61) = v17;
       }
       if ( *(_QWORD *)(v9 + 8 * v11) << 12 > *((_QWORD *)a4 + 15) )
       {
@@ -71,30 +70,15 @@ __int64 __fastcall VIDMM_MDL_RANGE::Lock(
       }
     }
     WdLogSingleEntry2(1LL, v11, *(_QWORD *)(v9 + 8 * v11));
-    DxgkLogInternalTriageEvent(
-      v17,
-      0x40000LL,
-      v18,
-      (__int64)L"PFN index in MDL is out of range for GPU (Pfn[%I64d]=%I64d)",
-      v11,
-      *(_QWORD *)(v9 + 8 * v11),
-      0LL,
-      0LL);
+    v16 = 0x40000LL;
   }
   else
   {
     _InterlockedIncrement((volatile signed __int32 *)&gVidMmLowResourceAccumulated);
     WdLogSingleEntry1(6LL, 5855LL);
-    DxgkLogInternalTriageEvent(
-      v14,
-      262145LL,
-      v15,
-      (__int64)L"Failed to allocate memory for Mdl.\n",
-      5855LL,
-      0LL,
-      0LL,
-      0LL);
+    v16 = 262145LL;
   }
+  DxgkLogInternalTriageEvent(v14, v16, v15);
   if ( *(_QWORD *)this )
   {
     if ( v7 )

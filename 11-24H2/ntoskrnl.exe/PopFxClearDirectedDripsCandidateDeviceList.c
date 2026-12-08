@@ -23,7 +23,7 @@ void PopFxClearDirectedDripsCandidateDeviceList()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v1 = KeAbPreAcquire((__int64)&PopFxBlockingDeviceListLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&PopFxBlockingDeviceListLock, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)&PopFxBlockingDeviceListLock, 0LL);
   v3 = v1;
   if ( v2 )
@@ -34,7 +34,7 @@ void PopFxClearDirectedDripsCandidateDeviceList()
   {
     *((_BYTE *)v3 + 10) = 1;
   }
-  v4 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)&PopFxDeviceListLock, 0LL);
   v5 = v4;
   if ( v2 )

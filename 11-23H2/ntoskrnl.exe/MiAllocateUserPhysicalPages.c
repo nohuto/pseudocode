@@ -70,7 +70,7 @@ int __fastcall MiAllocateUserPhysicalPages(
   unsigned __int64 v32; // r14
   unsigned int v33; // edx
   unsigned int v34; // r12d
-  int IdealNodeNumberThread; // esi
+  unsigned int IdealNodeNumberThread; // esi
   char v36; // al
   int v37; // r15d
   int v38; // r9d

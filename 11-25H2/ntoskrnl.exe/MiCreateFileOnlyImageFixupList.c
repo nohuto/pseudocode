@@ -129,7 +129,7 @@ LABEL_24:
       CurrentThread = KeGetCurrentThread();
       v21 = (unsigned __int64 *)(v32 + 40);
       --CurrentThread->SpecialApcDisable;
-      v22 = KeAbPreAcquire(v32 + 40, 0LL, 0LL);
+      v22 = KeAbPreAcquire(v32 + 40, 0LL);
       v23 = v22;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v32 + 40), 0LL) )
       {

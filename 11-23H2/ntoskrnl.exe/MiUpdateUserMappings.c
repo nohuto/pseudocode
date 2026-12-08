@@ -13,15 +13,15 @@
 
 unsigned __int64 MiUpdateUserMappings()
 {
-  __int64 *i; // rdi
+  unsigned __int64 *i; // rdi
   __int64 v1; // rax
   unsigned __int64 QuasiPte; // rax
-  __int64 v3; // rbx
+  unsigned __int64 v3; // rbx
   int v4; // esi
   bool v5; // zf
   unsigned __int64 result; // rax
 
-  for ( i = (__int64 *)0xFFFFF6FB7DBED000LL; (unsigned __int64)i <= 0xFFFFF6FB7DBED7F8uLL; ++i )
+  for ( i = (unsigned __int64 *)0xFFFFF6FB7DBED000LL; (unsigned __int64)i <= 0xFFFFF6FB7DBED7F8uLL; ++i )
   {
     v1 = MI_READ_PTE_LOCK_FREE((unsigned __int64)i);
     if ( (v1 & 1) != 0 )
@@ -62,7 +62,7 @@ LABEL_12:
     *i = v3;
     if ( v4 )
     {
-      MiWritePteShadow((__int64)i, v3);
+      MiWritePteShadow((__int64)i);
     }
 LABEL_16:
     result = 0xFFFFF6FB7DBED7F8uLL;

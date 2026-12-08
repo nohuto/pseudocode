@@ -109,7 +109,7 @@ __int64 __fastcall CImageData::Draw(CImageData *this, HDC a2, struct tagRECT *a3
     }
     if ( !v18 )
     {
-      Gdiplus::Graphics::SetInterpolationMode((__int64)&v33, 6LL);
+      Gdiplus::Graphics::SetInterpolationMode((__int64)&v33);
       v15 = v33;
     }
     LODWORD(v27) = 2;

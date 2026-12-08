@@ -35,7 +35,7 @@ __int64 __fastcall HalpDmaAllocateReservedMappingArray(__int64 a1, unsigned int 
       v6 = 0LL;
       do
       {
-        ReservedMapping = (_SLIST_ENTRY *)HalpDmaAllocateReservedMapping(v3, v4);
+        ReservedMapping = (_SLIST_ENTRY *)HalpDmaAllocateReservedMapping(v3);
         v4 = qword_140E3ECF0;
         *(_QWORD *)(v6 + qword_140E3ECF0) = ReservedMapping;
         if ( !ReservedMapping )

@@ -28,32 +28,26 @@ void __stdcall CcDeferWrite(
   char *PoolWithTag; // rdi
   __int64 PartitionFromFileObject; // rbx
   _QWORD *v12; // rcx
-  __int64 v13; // rdx
   __int64 *PrivateVolumeCacheMapFromFileObject; // rsi
-  __int64 v15; // r8
-  __int64 v16; // r9
   unsigned __int64 OldIrql; // r15
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v21; // eax
-  bool v22; // zf
-  _LIST_ENTRY *v23; // rcx
-  KSPIN_LOCK *v24; // r8
-  _LIST_ENTRY *v25; // rdx
-  __int64 v26; // rdx
-  __int64 v27; // r8
-  __int64 v28; // r9
-  unsigned __int64 v29; // rdi
-  unsigned __int8 v30; // al
-  struct _KPRCB *v31; // r9
-  _DWORD *v32; // r8
-  int v33; // eax
+  int v18; // eax
+  bool v19; // zf
+  _LIST_ENTRY *v20; // rcx
+  KSPIN_LOCK *v21; // r8
+  _LIST_ENTRY *v22; // rdx
+  unsigned __int64 v23; // rdi
+  unsigned __int8 v24; // al
+  struct _KPRCB *v25; // r9
+  _DWORD *v26; // r8
+  int v27; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-30h] BYREF
-  _KLOCK_QUEUE_HANDLE v35; // [rsp+38h] [rbp-18h] BYREF
+  _KLOCK_QUEUE_HANDLE v29; // [rsp+38h] [rbp-18h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
-  memset(&v35, 0, sizeof(v35));
+  memset(&v29, 0, sizeof(v29));
   PoolWithTag = (char *)ExAllocatePoolWithTag(NonPagedPoolNx, 0x68uLL, 'wDcC');
   if ( PoolWithTag )
   {
@@ -64,7 +58,7 @@ void __stdcall CcDeferWrite(
     {
       __fastfail(0xEu);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v13, v15, v16);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -76,10 +70,10 @@ void __stdcall CcDeferWrite(
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v21 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v22 = (v21 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v21;
-        if ( v22 )
+        v18 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v19 = (v18 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v18;
+        if ( v19 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
@@ -94,11 +88,11 @@ void __stdcall CcDeferWrite(
     {
       __fastfail(0xEu);
     }
-    v23 = (_LIST_ENTRY *)(PrivateVolumeCacheMapFromFileObject + 138);
+    v20 = (_LIST_ENTRY *)(PrivateVolumeCacheMapFromFileObject + 138);
     *((_QWORD *)PoolWithTag + 5) = 0LL;
-    v24 = (KSPIN_LOCK *)(PartitionFromFileObject + 1216);
+    v21 = (KSPIN_LOCK *)(PartitionFromFileObject + 1216);
     *((_QWORD *)PoolWithTag + 1) = FileObject;
-    v25 = (_LIST_ENTRY *)(PoolWithTag + 24);
+    v22 = (_LIST_ENTRY *)(PoolWithTag + 24);
     *((_DWORD *)PoolWithTag + 4) = BytesToWrite;
     *((_QWORD *)PoolWithTag + 6) = PostRoutine;
     *((_QWORD *)PoolWithTag + 9) = PartitionFromFileObject;
@@ -109,39 +103,39 @@ void __stdcall CcDeferWrite(
     *((_QWORD *)PoolWithTag + 12) = SharedUserData.TickCountQuad;
     if ( !PrivateVolumeCacheMapFromFileObject )
     {
-      v23 = (_LIST_ENTRY *)(PartitionFromFileObject + 1168);
+      v20 = (_LIST_ENTRY *)(PartitionFromFileObject + 1168);
     }
     PoolWithTag[88] = 0;
     if ( Retrying )
     {
-      ExInterlockedInsertHeadList(v23, v25, v24);
+      ExInterlockedInsertHeadList(v20, v22, v21);
     }
     else
     {
-      ExInterlockedInsertTailList(v23, v25, v24);
+      ExInterlockedInsertTailList(v20, v22, v21);
     }
     CcPostDeferredWrites(PartitionFromFileObject, (__int64)PrivateVolumeCacheMapFromFileObject);
-    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(PartitionFromFileObject + 768), &v35);
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(PartitionFromFileObject + 768), &v29);
     CcScheduleLazyWriteScan((_BYTE *)PartitionFromFileObject, PrivateVolumeCacheMapFromFileObject, 1, 0);
-    KxReleaseQueuedSpinLock((signed __int64)&v35, v26, v27, v28);
-    v29 = v35.OldIrql;
+    KxReleaseQueuedSpinLock((signed __int64)&v29);
+    v23 = v29.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
-      v30 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v30 <= 0xFu && v35.OldIrql <= 0xFu && v30 >= 2u )
+      v24 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v24 <= 0xFu && v29.OldIrql <= 0xFu && v24 >= 2u )
       {
-        v31 = KeGetCurrentPrcb();
-        v32 = v31->SchedulerAssist;
-        v33 = ~(unsigned __int16)(-1LL << (v35.OldIrql + 1));
-        v22 = (v33 & v32[5]) == 0;
-        v32[5] &= v33;
-        if ( v22 )
+        v25 = KeGetCurrentPrcb();
+        v26 = v25->SchedulerAssist;
+        v27 = ~(unsigned __int16)(-1LL << (v29.OldIrql + 1));
+        v19 = (v27 & v26[5]) == 0;
+        v26[5] &= v27;
+        if ( v19 )
         {
-          KiRemoveSystemWorkPriorityKick((__int64)v31);
+          KiRemoveSystemWorkPriorityKick((__int64)v25);
         }
       }
     }
-    __writecr8(v29);
+    __writecr8(v23);
     CcDereferencePartition(PartitionFromFileObject);
   }
   else

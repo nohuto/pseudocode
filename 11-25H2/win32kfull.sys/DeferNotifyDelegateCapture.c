@@ -6,7 +6,7 @@
  *     ?FindThreadPointerData@@YAPEAUtagTHREADPOINTERDATA@@PEAU_LIST_ENTRY@@G@Z
  */
 
-__int64 __fastcall DeferNotifyDelegateCapture(struct _LIST_ENTRY *a1, unsigned __int16 a2, int a3, struct tagWND *a4)
+__int64 __fastcall DeferNotifyDelegateCapture(struct _LIST_ENTRY *a1, __int64 a2, int a3, struct tagWND *a4)
 {
   __int64 v7; // rdx
   __int64 v8; // rcx

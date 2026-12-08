@@ -35,7 +35,7 @@ char *__fastcall KsepCacheLock(unsigned __int64 *a1)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  result = (char *)KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)a1, 0LL);
   v4 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a1, 0LL) )
   {

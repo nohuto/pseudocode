@@ -10,19 +10,17 @@
 void __fastcall WindowManagementEventsTelemetryAggregator::SendResizeDragEvent(
         WindowManagementEventsTelemetryAggregator *this)
 {
-  const struct WindowManagementEventsTelemetry::InputCount *v2; // rax
+  __int64 v2; // rax
   const struct WindowManagementEventsTelemetry::InputCount *v3; // rbx
   const struct WindowManagementEventsTelemetry::InputCount *v4; // rax
-  _QWORD *v5; // rax
-  _QWORD *v6; // rax
+  __int64 v5; // rax
+  __int64 v6; // rax
   int v7; // [rsp+50h] [rbp+10h] BYREF
 
   v7 = 2;
-  v2 = (const struct WindowManagementEventsTelemetry::InputCount *)std::map<unsigned int,WindowManagementEventsTelemetry::InputCount>::operator[](
-                                                                     (__int64 *)this,
-                                                                     &v7);
+  v2 = std::map<unsigned int,WindowManagementEventsTelemetry::InputCount>::operator[]((__int64 *)this, &v7);
   v7 = 0;
-  v3 = v2;
+  v3 = (const struct WindowManagementEventsTelemetry::InputCount *)v2;
   v4 = (const struct WindowManagementEventsTelemetry::InputCount *)std::map<unsigned int,WindowManagementEventsTelemetry::InputCount>::operator[](
                                                                      (__int64 *)this,
                                                                      &v7);
@@ -31,9 +29,9 @@ void __fastcall WindowManagementEventsTelemetryAggregator::SendResizeDragEvent(
   v5 = std::map<unsigned int,WindowManagementEventsTelemetry::InputCount>::operator[]((__int64 *)this, &v7);
   v7 = 2;
   *(_OWORD *)v5 = 0LL;
-  v5[2] = 0LL;
+  *(_QWORD *)(v5 + 16) = 0LL;
   v6 = std::map<unsigned int,WindowManagementEventsTelemetry::InputCount>::operator[]((__int64 *)this, &v7);
   *(_OWORD *)v6 = 0LL;
-  v6[2] = 0LL;
+  *(_QWORD *)(v6 + 16) = 0LL;
   *((_BYTE *)this + 56) = 0;
 }

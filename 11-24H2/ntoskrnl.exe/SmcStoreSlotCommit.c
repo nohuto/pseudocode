@@ -20,7 +20,7 @@ void __fastcall SmcStoreSlotCommit(__int64 a1, __int64 a2, int a3, unsigned __in
   CurrentThread = KeGetCurrentThread();
   v5 = (unsigned __int64 *)(a1 + 160);
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire(a1 + 160, 0LL, 0LL);
+  v9 = KeAbPreAcquire(a1 + 160, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
   {

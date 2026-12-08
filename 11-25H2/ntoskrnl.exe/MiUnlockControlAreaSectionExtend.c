@@ -49,7 +49,7 @@ _QWORD *__fastcall MiUnlockControlAreaSectionExtend(ULONG_PTR a1, __int64 a2)
   CurrentThread = KeGetCurrentThread();
   if ( v2 != 16 )
   {
-    return (_QWORD *)KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    return (_QWORD *)KeLeaveCriticalRegionThread();
   }
   if ( CurrentThread->SpecialApcDisable++ == -1 )
   {

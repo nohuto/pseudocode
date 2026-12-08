@@ -34,7 +34,7 @@ __int64 __fastcall SmKmKeyGenGenerate(
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v9 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+      v9 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
       if ( _InterlockedCompareExchange64(BugCheckParameter2, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(BugCheckParameter2, 0, v9, (__int64)BugCheckParameter2);

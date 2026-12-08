@@ -22,7 +22,7 @@ $782CF2A81CAEA01CE164638178FA3227 *__fastcall MiFreePartitionId(unsigned __int16
   CurrentThread = KeGetCurrentThread();
   v2 = a1;
   --CurrentThread->SpecialApcDisable;
-  v3 = KeAbPreAcquire((__int64)&qword_140E300C8, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&qword_140E300C8, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E300C8, 0LL);
   v5 = v3;
   if ( v4 )

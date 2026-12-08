@@ -13,11 +13,10 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::map_im
 {
   __int64 v4; // rax
   __int64 v5; // rcx
-  __int64 v6; // rdx
-  __int64 v7; // r10
-  __int64 v8; // r11
+  __int64 v6; // r10
+  __int64 v7; // r11
   __int64 result; // rax
-  int v10; // [rsp+30h] [rbp+8h] BYREF
+  int v9; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = a1 + 16;
   if ( !a1 )
@@ -34,28 +33,26 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::map_im
     winrt::impl::collection_version::iterator_type::check_version(
       (winrt::impl::collection_version::iterator_type *)v5,
       (const struct winrt::impl::collection_version *)(*(_QWORD *)v4 + 40LL));
-    v7 = a1 + 24;
+    v6 = a1 + 24;
     if ( !a1 )
     {
-      v7 = 40LL;
+      v6 = 40LL;
     }
-    v8 = a1 + 32;
+    v7 = a1 + 32;
     if ( !a1 )
     {
-      v8 = 48LL;
+      v7 = 48LL;
     }
-    if ( *(_QWORD *)v7 != *(_QWORD *)v8 )
+    if ( *(_QWORD *)v6 != *(_QWORD *)v7 )
     {
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(
-        (_QWORD *)v7,
-        v6);
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++((_QWORD *)v6);
     }
-    *a2 = *(_QWORD *)v7 != *(_QWORD *)v8;
+    *a2 = *(_QWORD *)v6 != *(_QWORD *)v7;
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v10);
+    return (unsigned int)*winrt::to_hresult(&v9);
   }
   return result;
 }

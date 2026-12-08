@@ -54,7 +54,7 @@ void __noreturn KeBalanceSetManager()
       }
       if ( v2 == STATUS_WAIT_1 )
       {
-        MiWorkingSetManager((unsigned __int64)MiSystemPartition, 1);
+        MiWorkingSetManager((__int64)MiSystemPartition, 1);
       }
     }
     memset(v17, 0, 0x68uLL);
@@ -124,7 +124,7 @@ LABEL_8:
         ExQueueWorkItem(&EtwpAdjustBuffersWorkItem, DelayedWorkQueue);
       }
     }
-    MiWorkingSetManager((unsigned __int64)MiSystemPartition, 0);
+    MiWorkingSetManager((__int64)MiSystemPartition, 0);
     if ( PspJobTimeLimitsRequest )
     {
       v5 = PspJobTimeLimitsCount;

@@ -16,23 +16,22 @@ char __fastcall HandleFullWindowDestruction(__int64 a1)
   __int128 v5; // xmm0
   __int128 v6; // xmm1
   __int128 v7; // xmm0
-  __int64 v8; // rdx
-  _OWORD v10[7]; // [rsp+20h] [rbp-E8h] BYREF
-  _DWORD v11[30]; // [rsp+90h] [rbp-78h] BYREF
+  _OWORD v9[7]; // [rsp+20h] [rbp-E8h] BYREF
+  _DWORD v10[30]; // [rsp+90h] [rbp-78h] BYREF
 
-  v1 = INPUTDEST_FROM_PWND(v11, a1);
+  v1 = INPUTDEST_FROM_PWND(v10, a1);
   v2 = v1[1];
-  v10[0] = *v1;
+  v9[0] = *v1;
   v3 = v1[2];
-  v10[1] = v2;
+  v9[1] = v2;
   v4 = v1[3];
-  v10[2] = v3;
+  v9[2] = v3;
   v5 = v1[4];
-  v10[3] = v4;
+  v9[3] = v4;
   v6 = v1[5];
-  v10[4] = v5;
+  v9[4] = v5;
   v7 = v1[6];
-  v10[5] = v6;
-  v10[6] = v7;
-  return HandleInputDestDestruction((__int64)v10, v8);
+  v9[5] = v6;
+  v9[6] = v7;
+  return HandleInputDestDestruction((__int64)v9);
 }

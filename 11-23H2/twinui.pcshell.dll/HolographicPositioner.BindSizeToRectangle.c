@@ -25,7 +25,7 @@ __int64 __fastcall HolographicPositioner::BindSizeToRectangle(
   __int64 (__fastcall ***v11)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp+10h] BYREF
   __int64 v12; // [rsp+58h] [rbp+28h] BYREF
 
-  HolographicPositioner::_FindViewHostItem((__int64)this - 120, &v11, (__int64)a2);
+  HolographicPositioner::_FindViewHostItem((__int64)this - 120, &v11);
   if ( !v11 )
   {
     v4 = -2147023728;

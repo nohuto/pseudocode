@@ -23,11 +23,10 @@ __int64 __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, ULON
   _DWORD *SchedulerAssist; // r8
   bool v15; // zf
   unsigned __int64 v16; // r15
-  __int64 v17; // r8
-  __int64 v18; // r9
-  unsigned __int64 v19; // rbx
-  struct _KPRCB *v20; // r10
-  struct _KPRCB *v21; // r8
+  unsigned __int64 v17; // rbx
+  struct _KPRCB *v18; // r10
+  _DWORD *v19; // r9
+  struct _KPRCB *v20; // r8
   __int64 CachedResidentAvailable; // rdx
 
   v8 = 48 * a1 - 0x220000000000LL;
@@ -76,7 +75,7 @@ __int64 __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, ULON
     MiFreeSmallPageFromMdl(a1, 0, 3, 0LL);
     result = 0x7FFFFFFFFFFFFFFFLL;
     _InterlockedAnd64((volatile signed __int64 *)(v8 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-    v19 = 1LL;
+    v17 = 1LL;
     if ( (_DWORD)KiIrqlFlags )
     {
       result = KeGetCurrentIrql();
@@ -85,15 +84,14 @@ __int64 __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, ULON
         && (unsigned __int8)v16 <= 0xFu
         && (unsigned __int8)result >= 2u )
       {
-        v20 = KeGetCurrentPrcb();
-        v18 = (__int64)v20->SchedulerAssist;
+        v18 = KeGetCurrentPrcb();
+        v19 = v18->SchedulerAssist;
         result = ~(unsigned __int16)(-1LL << ((unsigned __int8)v16 + 1));
-        v15 = ((unsigned int)result & *(_DWORD *)(v18 + 20)) == 0;
-        v17 = (unsigned int)result & *(_DWORD *)(v18 + 20);
-        *(_DWORD *)(v18 + 20) = v17;
+        v15 = ((unsigned int)result & v19[5]) == 0;
+        v19[5] &= result;
         if ( v15 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v20);
+          result = KiRemoveSystemWorkPriorityKick(v18);
         }
       }
     }
@@ -101,14 +99,14 @@ __int64 __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, ULON
     _InterlockedAdd64(&qword_140C65C68, 0xFFFFFFFFFFFFFFFFuLL);
     if ( (v10 & 4) == 0 )
     {
-      MiReturnCommit(a2, 1uLL, v17, v18);
+      MiReturnCommit(a2, 1uLL);
       result = (__int64)MiSystemPartition;
       if ( (unsigned __int16 *)a2 != MiSystemPartition )
       {
         goto LABEL_34;
       }
-      v21 = KeGetCurrentPrcb();
-      CachedResidentAvailable = (int)v21->CachedResidentAvailable;
+      v20 = KeGetCurrentPrcb();
+      CachedResidentAvailable = (int)v20->CachedResidentAvailable;
       if ( (_DWORD)CachedResidentAvailable == -1 )
       {
         goto LABEL_34;
@@ -118,7 +116,7 @@ __int64 __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, ULON
         while ( 1 )
         {
           result = (unsigned int)_InterlockedCompareExchange(
-                                   (volatile signed __int32 *)&v21->CachedResidentAvailable,
+                                   (volatile signed __int32 *)&v20->CachedResidentAvailable,
                                    CachedResidentAvailable + 1,
                                    CachedResidentAvailable);
           v15 = (_DWORD)CachedResidentAvailable == (_DWORD)result;
@@ -141,19 +139,19 @@ __int64 __fastcall MiFreeSecureKernelPage(ULONG_PTR a1, __int64 a2, int a3, ULON
       if ( (int)CachedResidentAvailable > 192 )
       {
         result = (unsigned int)_InterlockedCompareExchange(
-                                 (volatile signed __int32 *)&v21->CachedResidentAvailable,
+                                 (volatile signed __int32 *)&v20->CachedResidentAvailable,
                                  192,
                                  CachedResidentAvailable);
         if ( (_DWORD)CachedResidentAvailable == (_DWORD)result )
         {
           result = (unsigned int)(CachedResidentAvailable - 192);
-          v19 = (int)result + 1LL;
+          v17 = (int)result + 1LL;
         }
       }
-      if ( v19 )
+      if ( v17 )
       {
 LABEL_34:
-        _InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 17280), v19);
+        _InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 17280), v17);
       }
 LABEL_35:
       _InterlockedAdd64((volatile signed __int64 *)(a2 + 17880), 0xFFFFFFFFFFFFFFFFuLL);

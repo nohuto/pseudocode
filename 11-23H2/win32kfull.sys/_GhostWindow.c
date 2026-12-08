@@ -30,7 +30,7 @@ _BOOL8 __fastcall _GhostWindow(struct tagWND *a1)
   if ( (unsigned int)SetGhostProp(a1, (HWND)0xFFFFFFFFFFFFFFFFLL) )
   {
     v3 = *((_QWORD *)a1 + 2);
-    if ( IsNonImmersiveBand((__int64)a1, *(_QWORD *)a1) )
+    if ( IsNonImmersiveBand((__int64)a1) )
     {
       v5 = *(_KTHREAD **)v3;
       v14 = 0LL;

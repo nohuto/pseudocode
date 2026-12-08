@@ -18,31 +18,28 @@ __int64 __fastcall CFSIconOverlayManager::GetOverlayIconInformation(
         char a5)
 {
   int i; // ebx
-  __int64 v10; // rdx
-  int v11; // r8d
-  struct _GUID *v12; // rdi
-  __int64 v13; // r8
-  int v15[4]; // [rsp+30h] [rbp-98h] BYREF
-  _BYTE v16[80]; // [rsp+40h] [rbp-88h] BYREF
+  int v10; // r8d
+  struct _GUID *v11; // rdi
+  int v13[4]; // [rsp+30h] [rbp-98h] BYREF
+  _BYTE v14[80]; // [rsp+40h] [rbp-88h] BYREF
 
   for ( i = 0; i < *(_DWORD *)a3; ++i )
   {
     if ( (int)CMultimonWallpaperState::GetCount(a2) >= 11 )
     {
-      v13 = (unsigned int)(v11 - i);
-      v15[0] = v13;
-      CloudFilesTelemetry::IconOverlayHandlers_SizeLimitExceed<int>(v15, v10, v13);
+      v13[0] = v10 - i;
+      CloudFilesTelemetry::IconOverlayHandlers_SizeLimitExceed<int>(v13);
       return 0LL;
     }
-    v12 = 0LL;
+    v11 = 0LL;
     if ( i >= 0 )
     {
-      v12 = (struct _GUID *)(*(_QWORD *)(a3 + 8) + (unsigned int)(*(_DWORD *)(a3 + 20) * i));
+      v11 = (struct _GUID *)(*(_QWORD *)(a3 + 8) + (unsigned int)(*(_DWORD *)(a3 + 20) * i));
     }
-    SHStringFromGUIDW((__int64)v12, (__int64)v16, 39LL);
-    if ( !a1 || (int)CDSA_Base<_GUID>::Search(a1, v12) < 0 )
+    SHStringFromGUIDW((__int64)v11, (__int64)v14, 39LL);
+    if ( !a1 || (int)CDSA_Base<_GUID>::Search(a1, v11) < 0 )
     {
-      CreateAndCacheIconOverlay((HDSA *)a2, a3, a4, a5, i, v12);
+      CreateAndCacheIconOverlay((HDSA *)a2, a3, a4, a5, i, v11);
     }
   }
   return 0LL;

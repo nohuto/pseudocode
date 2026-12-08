@@ -8,7 +8,11 @@
  *     ?W32ReleasePushLockSharedEx@@YAXPEAVW32_PUSH_LOCK@@K@Z
  */
 
-__int64 __fastcall InkProcessorIsInkDevice(int a1, int a2, const unsigned __int16 *a3, const unsigned __int16 *a4)
+__int64 __fastcall InkProcessorIsInkDevice(
+        __int64 a1,
+        __int64 a2,
+        const unsigned __int16 *a3,
+        const unsigned __int16 *a4)
 {
   __int16 v6; // r15
   __int16 v7; // r12
@@ -20,7 +24,7 @@ __int64 __fastcall InkProcessorIsInkDevice(int a1, int a2, const unsigned __int1
   v6 = a2;
   v7 = a1;
   v8 = 0;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   v10 = *(_QWORD *)(UserSessionState + 3264);
   if ( v10 )
   {

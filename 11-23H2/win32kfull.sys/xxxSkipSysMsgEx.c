@@ -22,22 +22,20 @@ struct tagQMSG *__fastcall xxxSkipSysMsgEx(struct tagTHREADINFO *a1, struct tagQ
   char v7; // di
   char v8; // dl
   char v9; // r8
-  __int64 v10; // rdx
   __int64 Valid; // rdx
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // rax
-  __int64 v15; // r8
-  char v16; // dl
-  WPP_TRACE_CONTROL_BLOCK **v18; // r9
+  __int64 v11; // rcx
+  __int64 v12; // rax
+  __int64 v13; // r8
+  char v14; // dl
+  WPP_TRACE_CONTROL_BLOCK **v16; // r9
+  char v17; // dl
+  int *v18; // r10
   char v19; // dl
-  int *v20; // r10
+  char v20; // r8
   char v21; // dl
-  char v22; // r8
-  char v23; // dl
-  int v24; // [rsp+20h] [rbp-A8h]
+  int v22; // [rsp+20h] [rbp-A8h]
   ULONG MessageFlags; // [rsp+28h] [rbp-A0h]
-  int v26; // [rsp+30h] [rbp-98h]
+  int v24; // [rsp+30h] [rbp-98h]
   int MessageGuid; // [rsp+38h] [rbp-90h]
 
   i = 0LL;
@@ -70,44 +68,44 @@ struct tagQMSG *__fastcall xxxSkipSysMsgEx(struct tagTHREADINFO *a1, struct tagQ
       (GUID *)&WPP_d5feac5113da3ae61aab9df6ddab121e_Traceguids);
   }
   InputTraceLogging::Delivery::RemoveMessage(a2, *((const struct tagQ **)a1 + 55));
-  LockRefactorStagingAssertAny((PERESOURCE *)gDomainHookLock, v10);
+  LockRefactorStagingAssertAny((PERESOURCE *)gDomainHookLock);
   Valid = *(_QWORD *)(*((_QWORD *)a1 + 59) + 56LL);
   if ( !Valid
-    || (*(_DWORD *)(Valid + 64) & 0x80u) != 0 && (Valid = PhkNextValid(Valid, Valid)) == 0
+    || (*(_DWORD *)(Valid + 64) & 0x80u) != 0 && (Valid = PhkNextValid(Valid)) == 0
     || *((_QWORD *)a1 + 58) != grpdeskRitInput )
   {
-    LockRefactorStagingAssertAny((PERESOURCE *)gDomainHookLock, Valid);
-    v13 = *(_QWORD *)(*((_QWORD *)a1 + 59) + 48LL);
-    if ( v13 && ((*(_DWORD *)(v13 + 64) & 0x80u) == 0 || PhkNextValid(v13, v12)) )
+    LockRefactorStagingAssertAny((PERESOURCE *)gDomainHookLock);
+    v11 = *(_QWORD *)(*((_QWORD *)a1 + 59) + 48LL);
+    if ( v11 && ((*(_DWORD *)(v11 + 64) & 0x80u) == 0 || PhkNextValid(v11)) )
     {
       xxxCallJournalRecordHook((__int64)a2);
     }
-    v14 = *((_QWORD *)a1 + 55);
-    i = *(_QWORD *)(v14 + 88);
+    v12 = *((_QWORD *)a1 + 55);
+    i = *(_QWORD *)(v12 + 88);
     if ( i )
     {
       if ( i != 1 )
       {
-        if ( !EqualMsg(*(struct tagQMSG **)(v14 + 88), a2) )
+        if ( !EqualMsg(*(struct tagQMSG **)(v12 + 88), a2) )
         {
-          v18 = &WPP_GLOBAL_Control;
+          v16 = &WPP_GLOBAL_Control;
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x11u)
-            || (v19 = 1, WPP_GLOBAL_Control->Level < 4u) )
+            || (v17 = 1, WPP_GLOBAL_Control->Level < 4u) )
           {
-            v19 = 0;
+            v17 = 0;
           }
-          v20 = &WPP_RECORDER_INITIALIZED;
-          if ( v19 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          v18 = &WPP_RECORDER_INITIALIZED;
+          if ( v17 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
             WPP_RECORDER_AND_TRACE_SF_qqDqqqDqqDqqqD(
               WPP_GLOBAL_Control->Logger,
-              v19,
+              v17,
               *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
               (__int64)&WPP_GLOBAL_Control,
-              v24,
+              v22,
               MessageFlags,
-              v26,
+              v24,
               MessageGuid,
               (char)a2,
               *((_QWORD *)a2 + 13),
@@ -123,30 +121,30 @@ struct tagQMSG *__fastcall xxxSkipSysMsgEx(struct tagTHREADINFO *a1, struct tagQ
               *(_QWORD *)(i + 32),
               *(_QWORD *)(i + 40),
               *(_DWORD *)(i + 48));
-            v18 = &WPP_GLOBAL_Control;
-            v20 = &WPP_RECORDER_INITIALIZED;
+            v16 = &WPP_GLOBAL_Control;
+            v18 = &WPP_RECORDER_INITIALIZED;
           }
           for ( i = *(_QWORD *)(*((_QWORD *)a1 + 55) + 24LL); ; i = *(_QWORD *)i )
           {
             if ( !i )
             {
-              if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)v18
+              if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)v16
                 || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x11u)
-                || (v23 = 1, WPP_GLOBAL_Control->Level < 5u) )
+                || (v21 = 1, WPP_GLOBAL_Control->Level < 5u) )
               {
-                v23 = 0;
+                v21 = 0;
               }
-              if ( *(int **)&WPP_RECORDER_INITIALIZED == v20 || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+              if ( *(int **)&WPP_RECORDER_INITIALIZED == v18 || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
               {
                 v7 = 0;
               }
-              if ( v23 || v7 )
+              if ( v21 || v7 )
               {
                 WPP_RECORDER_AND_TRACE_SF_(
                   WPP_GLOBAL_Control->Logger,
-                  v23,
+                  v21,
                   v7,
-                  (__int64)v18,
+                  (__int64)v16,
                   5u,
                   0x12u,
                   0x1Du,
@@ -159,22 +157,22 @@ struct tagQMSG *__fastcall xxxSkipSysMsgEx(struct tagTHREADINFO *a1, struct tagQ
               break;
             }
           }
-          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)v18
+          if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)v16
             || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x11u)
-            || (v21 = 1, WPP_GLOBAL_Control->Level < 5u) )
+            || (v19 = 1, WPP_GLOBAL_Control->Level < 5u) )
           {
-            v21 = 0;
+            v19 = 0;
           }
-          if ( *(int **)&WPP_RECORDER_INITIALIZED == v20 || (v22 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+          if ( *(int **)&WPP_RECORDER_INITIALIZED == v18 || (v20 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
           {
-            v22 = 0;
+            v20 = 0;
           }
-          if ( v21 || v22 )
+          if ( v19 || v20 )
           {
             WPP_RECORDER_AND_TRACE_SF_q(
               WPP_GLOBAL_Control->Logger,
-              v21,
-              v22,
+              v19,
+              v20,
               (int)&WPP_d5feac5113da3ae61aab9df6ddab121e_Traceguids,
               5u,
               0x12u,
@@ -183,33 +181,33 @@ struct tagQMSG *__fastcall xxxSkipSysMsgEx(struct tagTHREADINFO *a1, struct tagQ
               i);
           }
         }
-        v15 = *((_QWORD *)a1 + 55);
-        if ( i == *(_QWORD *)(v15 + 88) )
+        v13 = *((_QWORD *)a1 + 55);
+        if ( i == *(_QWORD *)(v13 + 88) )
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x11u)
-            || (v16 = 1, WPP_GLOBAL_Control->Level < 5u) )
+            || (v14 = 1, WPP_GLOBAL_Control->Level < 5u) )
           {
-            v16 = 0;
+            v14 = 0;
           }
           if ( *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
             || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
           {
             v7 = 0;
           }
-          if ( v16 || v7 )
+          if ( v14 || v7 )
           {
             WPP_RECORDER_AND_TRACE_SF_qq(
               WPP_GLOBAL_Control->Logger,
-              v16,
+              v14,
               v7,
               gFullLog,
               5u,
               0x12u,
               0x1Eu,
               (GUID *)&WPP_d5feac5113da3ae61aab9df6ddab121e_Traceguids,
-              v15,
-              *(_QWORD *)(v15 + 88));
+              v13,
+              *(_QWORD *)(v13 + 88));
           }
           *(_QWORD *)(*((_QWORD *)a1 + 55) + 88LL) = 0LL;
         }

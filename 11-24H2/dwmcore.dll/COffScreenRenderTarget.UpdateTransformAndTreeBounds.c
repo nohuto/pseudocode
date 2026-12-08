@@ -10,15 +10,11 @@
  *     ?CalcTreeBounds@COffScreenRenderTarget@@IEAAXXZ
  */
 
-void __fastcall COffScreenRenderTarget::UpdateTransformAndTreeBounds(
-        COffScreenRenderTarget *this,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+void __fastcall COffScreenRenderTarget::UpdateTransformAndTreeBounds(COffScreenRenderTarget *this)
 {
-  __int64 v5; // rdx
-  struct Windows::Foundation::Numerics::float4x4 *v6; // r8
+  __int64 v2; // rdx
+  struct Windows::Foundation::Numerics::float4x4 *v3; // r8
 
-  COffScreenRenderTarget::CalcTransform(this, a2, a3, a4);
-  COffScreenRenderTarget::CalcTreeBounds(this, v5, v6);
+  COffScreenRenderTarget::CalcTransform(this);
+  COffScreenRenderTarget::CalcTreeBounds(this, v2, v3);
 }

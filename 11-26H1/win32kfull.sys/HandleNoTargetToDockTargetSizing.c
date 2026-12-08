@@ -39,7 +39,7 @@ void __fastcall HandleNoTargetToDockTargetSizing(__int64 a1, __int64 a2, __int64
       v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v12 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4) + 70528);
+        v12 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 70528);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v10,
@@ -64,7 +64,7 @@ void __fastcall HandleNoTargetToDockTargetSizing(__int64 a1, __int64 a2, __int64
       v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v16 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4) + 70528);
+        v16 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 70528);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v14,

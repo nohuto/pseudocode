@@ -23,7 +23,7 @@ __int64 __fastcall Edgy::ProcessInput(Edgy *this, _QWORD *a2, void **a3)
   {
     *a2 = 0LL;
   }
-  v6 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState((_DWORD)this, (_DWORD)a2, a3) + 20312) + 5400LL);
+  v6 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(this, a2) + 20312) + 5400LL);
   if ( v6 )
   {
     v7 = *(_DWORD *)(v6 + 16);

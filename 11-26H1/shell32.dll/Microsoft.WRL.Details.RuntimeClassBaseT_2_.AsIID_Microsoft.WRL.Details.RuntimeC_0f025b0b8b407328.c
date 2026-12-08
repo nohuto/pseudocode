@@ -10,7 +10,7 @@
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IProfileNotify>>(
         __int64 a1,
         _DWORD *a2,
-        __int64 *a3)
+        _QWORD *a3)
 {
   unsigned int v3; // ebx
   _QWORD *v5; // r8
@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   *a3 = 0LL;
   if ( *a2 || a2[1] || a2[2] != 192 || a2[3] != 1174405120 )
   {
-    if ( InlineIsEqualGUID(a2, &GUID_e10f6c3a_f1ae_4adc_aa9d_2fe65525666e, a3, a1) )
+    if ( InlineIsEqualGUID(a2, &GUID_e10f6c3a_f1ae_4adc_aa9d_2fe65525666e) )
     {
       *v5 = v6;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 8LL))(v6);
@@ -34,7 +34,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   else
   {
     *a3 = a1;
-    (*(void (__fastcall **)(__int64, _DWORD *, __int64 *, __int64))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a1);
+    (*(void (__fastcall **)(__int64, _DWORD *, _QWORD *, __int64))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a1);
     return 0LL;
   }
 }

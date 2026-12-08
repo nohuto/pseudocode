@@ -220,7 +220,7 @@ LABEL_16:
             {
               if ( !IptInterface || (MappingResources = IopLiveDumpAllocateIptBuffers(a1), MappingResources >= 0) )
               {
-                IopLiveDumpTraceBufferAllocation(a1);
+                IopLiveDumpTraceBufferAllocation();
               }
             }
           }

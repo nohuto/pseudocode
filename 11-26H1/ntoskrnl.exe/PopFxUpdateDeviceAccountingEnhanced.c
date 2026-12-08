@@ -11,11 +11,11 @@
 void __fastcall PopFxUpdateDeviceAccountingEnhanced(__int64 a1, unsigned int a2, int a3)
 {
   KSPIN_LOCK *v3; // rdi
-  __int64 v7; // r9
+  KIRQL v7; // r9
   unsigned int v8; // ecx
 
   v3 = (KSPIN_LOCK *)(a1 + 640);
-  LOBYTE(v7) = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 640));
+  v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 640));
   if ( *(_DWORD *)(a1 + 656) == 2 )
   {
     v8 = *(_DWORD *)(a1 + 652);
@@ -25,11 +25,7 @@ void __fastcall PopFxUpdateDeviceAccountingEnhanced(__int64 a1, unsigned int a2,
       {
         if ( a2 >= v8 )
         {
-          PopFxUpdateAccountingActiveTime(
-            (__int64)v3,
-            *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart,
-            0LL,
-            v7);
+          PopFxUpdateAccountingActiveTime((__int64)v3, *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart, 0LL);
           *(_BYTE *)(a1 + 648) = 0;
         }
       }

@@ -18,5 +18,5 @@ void __fastcall xxxEstablishWebviewHostComponentRelationship(struct tagWND *a1, 
   SetOrClrWF(1, a1, 0xF40u, 1);
   xxxSetWindowStyle(a1, -20, *(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL) | 0x80000);
   IsEnabledDeviceUsageNoInline = Feature_UIPIEliminateATIOverride__private_IsEnabledDeviceUsageNoInline();
-  xxxSetParentWorker(a1, a2, 0LL, IsEnabledDeviceUsageNoInline == 0);
+  xxxSetParentWorker((struct tagWND **)a1, a2, 0LL, IsEnabledDeviceUsageNoInline == 0);
 }

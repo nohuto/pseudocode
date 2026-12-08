@@ -37,12 +37,12 @@ void __fastcall CVisualCapture::UpdateTransformAndTreeBounds(
   }
   else
   {
-    CVisual::GetRootTransform(*((CVisual **)this + 338), v3, 0, 0LL);
+    CVisual::GetRootTransform(*((CVisual **)this + 338), v3, 0, 0);
     v5 = (CVisual *)*((_QWORD *)this + 337);
     if ( v5 )
     {
       v7 = 0;
-      CVisual::GetRootTransform(v5, (struct CMILMatrix *)v6, 0, 0LL);
+      CVisual::GetRootTransform(v5, (struct CMILMatrix *)v6, 0, 0);
       CMILMatrix::Multiply((__m128 *)v3, v6);
     }
   }

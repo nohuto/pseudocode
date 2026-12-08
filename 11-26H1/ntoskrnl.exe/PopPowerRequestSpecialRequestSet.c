@@ -23,7 +23,7 @@ __int64 __fastcall PopPowerRequestSpecialRequestSet(__int64 a1, int a2, ULONG_PT
   if ( a2 == 3 && *(_BYTE *)(a1 + 152) )
   {
     v4 = 1;
-    v5 = ObpReferenceObjectByHandleWithTag(a3, 0x2000u, (__int64)PsProcessType, 1, 'rPoP', &Object, 0LL, 0LL);
+    v5 = ObpReferenceObjectByHandleWithTag(a3, 0x2000, (__int64)PsProcessType, 1, 'rPoP', &Object, 0LL, 0LL);
     if ( v5 >= 0 )
     {
       v6 = Object;

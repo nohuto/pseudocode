@@ -68,7 +68,7 @@ LABEL_10:
         *(_QWORD *)v5 = ValidPte;
         if ( v8 )
         {
-          MiWritePteShadow(v5, ValidPte);
+          MiWritePteShadow(v5);
         }
         if ( *(_DWORD *)(a1 + 12)
           || v5 == ((*(_QWORD *)(a1 + 16) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL
@@ -133,7 +133,7 @@ LABEL_22:
     *(_QWORD *)v5 = v12;
     if ( v13 )
     {
-      MiWritePteShadow(v5, v12);
+      MiWritePteShadow(v5);
     }
     goto LABEL_5;
   }

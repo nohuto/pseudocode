@@ -50,7 +50,7 @@ __int64 __fastcall RtlpHpEnvAllocVA(
   unsigned int *v29; // rcx
   __int16 v30; // ax
   int v31; // r14d
-  unsigned int v32; // ebx
+  int v32; // ebx
   int LargePoolPages; // eax
   __int64 v35; // rax
   unsigned __int64 v36; // rdx
@@ -215,7 +215,7 @@ LABEL_21:
       if ( a7 )
       {
         v61 = v19;
-        MmFreePoolMemory(&v61, &a8, 0x8000LL);
+        MmFreePoolMemory(&v61, &a8);
       }
       v19 = 0LL;
       v61 = 0LL;
@@ -247,7 +247,7 @@ LABEL_21:
       }
       else
       {
-        v40 = MmFreePoolMemory((unsigned __int64 *)&v43, &a8, 0x8000LL);
+        v40 = MmFreePoolMemory((unsigned __int64 *)&v43, &a8);
         v37 = v45;
         v31 = v40;
       }
@@ -261,7 +261,7 @@ LABEL_21:
       a8 = v41 - v43 + v42;
       if ( a8 )
       {
-        v31 = MmFreePoolMemory((unsigned __int64 *)&v43, &a8, 0x8000LL);
+        v31 = MmFreePoolMemory((unsigned __int64 *)&v43, &a8);
       }
       else
       {

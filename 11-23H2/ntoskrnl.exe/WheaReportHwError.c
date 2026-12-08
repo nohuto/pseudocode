@@ -219,7 +219,7 @@ LABEL_68:
       }
       else if ( !v4 )
       {
-        WheaRecoveryBugCheck(v14 + 40, v11 + 96, (__int64)ErrorPacket);
+        WheaRecoveryBugCheck(v14 + 40, v11 + 96);
         return v2;
       }
       if ( (*(_DWORD *)(v14 + 24) & 1) != 0

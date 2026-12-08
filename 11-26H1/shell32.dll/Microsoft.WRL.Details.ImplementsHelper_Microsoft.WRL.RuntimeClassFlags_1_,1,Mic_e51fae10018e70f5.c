@@ -55,7 +55,7 @@ LABEL_10:
     CanCastTo = 0;
     goto LABEL_15;
   }
-  if ( InlineIsEqualGUID(v12, &GUID_eb97821f_f2b3_4129_a736_1cbadda865e8, v13, 2147500034LL) )
+  if ( InlineIsEqualGUID(v12, &GUID_eb97821f_f2b3_4129_a736_1cbadda865e8) )
   {
     v17 = (void *)(v18 + 24);
     goto LABEL_10;

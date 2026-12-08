@@ -8,16 +8,15 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Windows::ApplicationModel::Actions::IHostedFlyoutActivationInfo>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _QWORD *v3; // r8
-  __int64 v4; // r9
+  _QWORD *v2; // r8
+  __int64 v3; // r9
 
-  if ( !InlineIsEqualGUID(a2, &GUID_d91c3051_7d72_4196_848a_3662d0d6d2d7, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_d91c3051_7d72_4196_848a_3662d0d6d2d7) )
   {
     return 2147500034LL;
   }
-  *v3 = v4;
+  *v2 = v3;
   return 0LL;
 }

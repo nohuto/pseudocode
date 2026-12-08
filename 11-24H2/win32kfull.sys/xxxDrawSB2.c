@@ -44,7 +44,7 @@ void __fastcall xxxDrawSB2(struct tagWND *a1, __m128i *a2, Gre::Base *a3, int a4
   UINT v30; // eax
   LONG v31; // edx
   int v32; // r9d
-  unsigned int top; // r13d
+  LONG top; // r13d
   UINT v34; // r9d
   UINT v35; // eax
   __int64 v36; // rax
@@ -61,7 +61,7 @@ void __fastcall xxxDrawSB2(struct tagWND *a1, __m128i *a2, Gre::Base *a3, int a4
   UINT v47; // eax
   LONG v48; // edx
   int v49; // r9d
-  unsigned int v50; // r8d
+  LONG v50; // r8d
   UINT v51; // r9d
   UINT v52; // eax
   LONG v53; // r13d

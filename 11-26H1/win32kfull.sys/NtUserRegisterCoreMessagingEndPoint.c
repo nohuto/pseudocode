@@ -20,23 +20,21 @@ __int64 __fastcall NtUserRegisterCoreMessagingEndPoint(int a1, volatile void *a2
   int v7; // ecx
   __int64 CurrentProcessWin32Process; // rax
   __int64 v9; // r14
-  int v10; // edx
-  __int64 v11; // r8
-  char v12; // r14
+  __int64 v10; // rdx
+  char v11; // r14
   __int64 UserSessionState; // rax
-  __int64 v14; // r8
-  int v15; // r15d
-  char v16; // r14
-  char v17; // r12
-  __int64 v18; // rax
-  NTSTATUS v19; // ecx
+  int v13; // r15d
+  char v14; // r14
+  char v15; // r12
+  __int64 v16; // rax
+  NTSTATUS v17; // ecx
   int CoreMsgPort; // eax
   __int128 Destination; // [rsp+60h] [rbp-88h] BYREF
-  __int128 v23; // [rsp+70h] [rbp-78h]
-  __int64 v24; // [rsp+80h] [rbp-68h]
-  __int128 v25; // [rsp+88h] [rbp-60h] BYREF
-  __int128 v26; // [rsp+98h] [rbp-50h]
-  __int64 v27; // [rsp+A8h] [rbp-40h]
+  __int128 v21; // [rsp+70h] [rbp-78h]
+  __int64 v22; // [rsp+80h] [rbp-68h]
+  __int128 v23; // [rsp+88h] [rbp-60h] BYREF
+  __int128 v24; // [rsp+98h] [rbp-50h]
+  __int64 v25; // [rsp+A8h] [rbp-40h]
 
   v5 = 0;
   if ( !(unsigned int)Feature_490443067__private_IsEnabledDeviceUsageNoInline() )
@@ -63,19 +61,19 @@ LABEL_7:
       v7 = 5023;
       goto LABEL_4;
     }
+    v23 = 0LL;
+    v24 = 0LL;
     v25 = 0LL;
-    v26 = 0LL;
-    v27 = 0LL;
     if ( a2 )
     {
       Destination = 0LL;
-      v23 = 0LL;
-      v24 = 0LL;
+      v21 = 0LL;
+      v22 = 0LL;
       RtlCopyFromUser(&Destination, a2, 0x28uLL);
-      v25 = Destination;
-      v26 = v23;
-      v27 = v24;
-      if ( DWORD1(v25) != (unsigned int)PsGetCurrentThreadId() )
+      v23 = Destination;
+      v24 = v21;
+      v25 = v22;
+      if ( DWORD1(v23) != (unsigned int)PsGetCurrentThreadId() )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0
@@ -83,50 +81,50 @@ LABEL_7:
         {
           v6 = 0;
         }
-        v12 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          UserSessionState = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, v10, v11);
+          UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v10);
           WPP_RECORDER_AND_TRACE_SF_DD(
             WPP_GLOBAL_Control->Logger,
             v6,
-            v12,
+            v11,
             *(void **)(UserSessionState + 70528),
             2u,
             8u,
             0x6Fu,
             (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids,
             a1,
-            DWORD1(v25));
+            DWORD1(v23));
         }
         goto LABEL_3;
       }
-      v15 = CoreMessagingKPort::RegisterEndpoint(v9, (unsigned int)a1, (__int64)&v25);
-      if ( v15 < 0 )
+      v13 = CoreMessagingKPort::RegisterEndpoint(v9, (unsigned int)a1, (__int64)&v23);
+      if ( v13 < 0 )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0
-          || (v16 = 1, WPP_GLOBAL_Control->Level < 2u) )
+          || (v14 = 1, WPP_GLOBAL_Control->Level < 2u) )
         {
-          v16 = 0;
+          v14 = 0;
         }
-        v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-        if ( v16 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v18 = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, (_DWORD)WPP_GLOBAL_Control, v14);
+          v16 = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, WPP_GLOBAL_Control);
           WPP_RECORDER_AND_TRACE_SF_DD(
             WPP_GLOBAL_Control->Logger,
-            v16,
-            v17,
-            *(void **)(v18 + 70528),
+            v14,
+            v15,
+            *(void **)(v16 + 70528),
             2u,
             8u,
             0x70u,
             (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids,
             a1,
-            v15);
+            v13);
         }
-        v19 = v15;
+        v17 = v13;
         goto LABEL_33;
       }
     }
@@ -135,9 +133,9 @@ LABEL_7:
       CoreMsgPort = CoreMessagingKPort::CreateCoreMsgPort(v9);
       if ( CoreMsgPort < 0 )
       {
-        v19 = CoreMsgPort;
+        v17 = CoreMsgPort;
 LABEL_33:
-        UserSetLastStatus(v19, 1);
+        UserSetLastStatus(v17, 1);
         return v5;
       }
     }

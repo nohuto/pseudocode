@@ -14,7 +14,7 @@ __int64 __fastcall NtUserfnPARENTNOTIFY(
         unsigned __int64 a3,
         __int64 a4,
         __int64 a5,
-        unsigned int a6,
+        int a6,
         int a7)
 {
   __int64 v12; // [rsp+30h] [rbp-18h]

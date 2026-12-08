@@ -14,7 +14,7 @@ CHAR RtlUpperChar(CHAR Character)
   CHAR v1; // cl
   CHAR result; // al
 
-  RtlpIsUtf8Process(Character);
+  RtlpIsUtf8Process();
   if ( v1 < 97 )
   {
     return v1;

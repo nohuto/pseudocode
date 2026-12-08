@@ -8,7 +8,7 @@
  *     xxxInternalDoSyncPaint
  */
 
-void __fastcall xxxDoSyncPaint(struct tagWND *a1, unsigned int a2)
+void __fastcall xxxDoSyncPaint(HWND a1, unsigned int a2)
 {
   __int64 i; // r8
   __int64 v5; // r9
@@ -25,6 +25,6 @@ void __fastcall xxxDoSyncPaint(struct tagWND *a1, unsigned int a2)
       return;
     }
   }
-  DoQueuedSyncPaint(a1, a2, gptiCurrent);
-  xxxInternalDoSyncPaint((__int64)a1, a2);
+  DoQueuedSyncPaint((struct tagWND *)a1, a2, gptiCurrent);
+  xxxInternalDoSyncPaint(a1, a2);
 }

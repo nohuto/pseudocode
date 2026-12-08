@@ -15,40 +15,38 @@
  */
 
 __int64 __fastcall winrt::impl::root_implements<winrt::immersive_shell_component,IObjectWithSite,IServiceProvider,IImmersiveShellComponent,winrt::Windows::Foundation::IInspectable>::Release(
-        volatile signed __int64 *a1,
-        __int64 a2,
-        __int64 a3)
+        volatile signed __int64 *a1)
 {
-  volatile signed __int64 *v3; // rsi
-  signed __int64 v5; // rax
-  unsigned __int32 v6; // ebx
-  signed __int64 v7; // rtt
+  volatile signed __int64 *v1; // rsi
+  signed __int64 v3; // rax
+  unsigned __int32 v4; // ebx
+  signed __int64 v5; // rtt
 
-  v3 = a1 + 1;
-  v5 = std::_Atomic_storage<unsigned __int64,8>::load((__int64)(a1 + 1), 0LL, a3);
-  while ( v5 >= 0 )
+  v1 = a1 + 1;
+  v3 = std::_Atomic_storage<unsigned __int64,8>::load((__int64)(a1 + 1), 0LL);
+  while ( v3 >= 0 )
   {
-    v6 = v5 - 1;
-    v7 = v5;
-    v5 = _InterlockedCompareExchange64(v3, v5 - 1, v5);
-    if ( v7 == v5 )
+    v4 = v3 - 1;
+    v5 = v3;
+    v3 = _InterlockedCompareExchange64(v1, v3 - 1, v3);
+    if ( v5 == v3 )
     {
       goto LABEL_4;
     }
   }
-  v6 = _InterlockedDecrement((volatile signed __int32 *)(2 * v5 + 24));
-  if ( !v6 )
+  v4 = _InterlockedDecrement((volatile signed __int32 *)(2 * v3 + 24));
+  if ( !v4 )
   {
-    winrt::impl::weak_ref<1,1>::Release((volatile signed __int32 *)(2 * v5));
+    winrt::impl::weak_ref<1,1>::Release((volatile signed __int32 *)(2 * v3));
   }
 LABEL_4:
-  if ( !v6 )
+  if ( !v4 )
   {
-    std::_Atomic_storage<unsigned __int64,8>::store(v3);
+    std::_Atomic_storage<unsigned __int64,8>::store(v1);
     if ( a1 )
     {
       (*(void (__fastcall **)(volatile signed __int64 *, __int64))(*a1 + 8))(a1, 1LL);
     }
   }
-  return v6;
+  return v4;
 }

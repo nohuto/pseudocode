@@ -15,7 +15,7 @@
 void __fastcall LdrpHandleInvalidUserCallTarget()
 {
   void *v0; // rax
-  __int64 v1; // r10
+  int v1; // r10d
   unsigned __int64 v2; // r11
   void (__fastcall *v3)(__int64, __int64, __int64, __int64); // rax
   __int64 v4; // rdx

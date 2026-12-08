@@ -135,7 +135,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::SwitchConnectio
         wil::srwlock::lock_exclusive(v2 + 20, (RTL_SRWLOCK **)a1 + 12);
         a1[104] = 0;
         *((_QWORD *)a1 + 14) = a1 + 104;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)(a1 + 112)) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_8;
         }

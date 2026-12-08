@@ -56,7 +56,7 @@ __int64 __fastcall CTrustedComponentForegroundControl::s_CreateInstance(
     }
     goto LABEL_7;
   }
-  if ( InlineIsEqualGUID(v10, v9, (char *)v6 + 32) )
+  if ( InlineIsEqualGUID(v10, v9) )
   {
     *a3 = v12;
     v11 = 0;

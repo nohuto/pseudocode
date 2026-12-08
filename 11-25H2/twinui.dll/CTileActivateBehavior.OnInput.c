@@ -12,15 +12,14 @@
 __int64 __fastcall CTileActivateBehavior::OnInput(
         CTileActivateBehavior *this,
         struct DirectUI::Element *a2,
-        const struct tagPOINT *a3,
-        __int64 a4)
+        const struct tagPOINT *a3)
 {
-  int v7; // edx
-  int v8; // r8d
+  int v6; // edx
+  int v7; // r8d
   int Height; // ebx
   int Width; // eax
-  bool v11; // zf
-  _DWORD v13[6]; // [rsp+20h] [rbp-18h] BYREF
+  bool v10; // zf
+  _DWORD v12[6]; // [rsp+20h] [rbp-18h] BYREF
 
   if ( *((_BYTE *)this + 28) && a3[1].y <= 1u )
   {
@@ -32,26 +31,26 @@ __int64 __fastcall CTileActivateBehavior::OnInput(
          && LOWORD(a3[4].x) == 32
          && !element_cast<DirectUI::TouchButton>(*((_QWORD *)this + 2))) )
       {
-        v7 = CTileActivateBehavior::_TileActivationTypeFromInputModifiers((__int64)this, a3[3].x, (__int64)a3, a4);
-        v8 = 1;
+        v6 = CTileActivateBehavior::_TileActivationTypeFromInputModifiers((__int64)this, a3[3].x);
+        v7 = 1;
 LABEL_16:
-        CTileActivateBehavior::_FireTileActivatedEvent((__int64)this, v7, v8, 0LL);
+        CTileActivateBehavior::_FireTileActivatedEvent((__int64)this, v6, v7, 0LL);
         LOBYTE(a3[1].x) = 1;
       }
     }
     else if ( !a3[2].x && a3[2].y == 2 )
     {
-      v13[0] = 0;
-      v13[1] = 0;
+      v12[0] = 0;
+      v12[1] = 0;
       Height = DirectUI::Element::GetHeight((__int64)a2);
       Width = DirectUI::Element::GetWidth((__int64)a2);
-      v11 = LOBYTE(a3[5].x) == 3;
-      v13[2] = Width;
-      v13[3] = Height;
-      if ( v11 && Geometry::CRect::Contains((Geometry::CRect *)v13, a3 + 4) )
+      v10 = LOBYTE(a3[5].x) == 3;
+      v12[2] = Width;
+      v12[3] = Height;
+      if ( v10 && Geometry::CRect::Contains((Geometry::CRect *)v12, a3 + 4) )
       {
+        v6 = 2;
         v7 = 2;
-        v8 = 2;
         goto LABEL_16;
       }
     }

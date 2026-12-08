@@ -283,7 +283,7 @@ LABEL_2:
           v14 = v12 - 7;
           if ( *((_BYTE *)v12 + 3224)
             && (*((_DWORD *)v14 + 826) != -1 || (*((_BYTE *)v14 + 450) & 2) != 0)
-            && (int)RaUnitAcquireRemoveLock((__int64)(v12 - 7), 0LL, 0LL) >= 0 )
+            && (int)RaUnitAcquireRemoveLock((__int64)(v12 - 7), 0LL, 0) >= 0 )
           {
             v46 = v13++;
             Pool[v46] = (__int64)v14;

@@ -23,7 +23,7 @@ __int64 __fastcall CLockScreenCallBrokerFactory::CreateInstance(
   *a4 = 0LL;
   if ( !a2 )
   {
-    if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046, *((_QWORD *)this + 2)) )
+    if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       *a4 = v7;
       (*(void (__fastcall **)(void *))(*(_QWORD *)v7 + 8LL))(v7);
@@ -38,8 +38,7 @@ __int64 __fastcall CLockScreenCallBrokerFactory::CreateInstance(
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ILockScreenCallBroker,ILockScreenCallBrokerPriv,IImmersiveApplicationNotification,IImmersiveMonitorNotification,IImmersiveWindowMessageNotification,IImmersiveLayoutChanges>::CanCastTo(
                     (__int64)v8 + 24,
-                    v9,
-                    (__int64)a4);
+                    v9);
       if ( CanCastTo < 0 )
       {
         return (unsigned int)CanCastTo;

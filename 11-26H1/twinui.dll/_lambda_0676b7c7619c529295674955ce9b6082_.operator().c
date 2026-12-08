@@ -21,23 +21,22 @@
 __int64 __fastcall lambda_0676b7c7619c529295674955ce9b6082_::operator()(__int64 a1)
 {
   HWND ModernAppWindow; // rsi
-  __int64 v3; // r8
-  __int64 v4; // rbx
-  HWND *v5; // r14
+  __int64 v3; // rbx
+  HWND *v4; // r14
   DWORD dwProcessId[2]; // [rsp+38h] [rbp-D0h] BYREF
-  __int64 v8; // [rsp+40h] [rbp-C8h] BYREF
-  __int64 v9; // [rsp+48h] [rbp-C0h] BYREF
-  __int64 v10; // [rsp+50h] [rbp-B8h] BYREF
-  void **v11; // [rsp+58h] [rbp-B0h] BYREF
-  _BYTE v12[272]; // [rsp+60h] [rbp-A8h] BYREF
-  volatile signed __int32 *v13; // [rsp+170h] [rbp+68h] BYREF
-  _BYTE v14[48]; // [rsp+178h] [rbp+70h] BYREF
+  __int64 v7; // [rsp+40h] [rbp-C8h] BYREF
+  __int64 v8; // [rsp+48h] [rbp-C0h] BYREF
+  __int64 v9; // [rsp+50h] [rbp-B8h] BYREF
+  void **v10; // [rsp+58h] [rbp-B0h] BYREF
+  _BYTE v11[272]; // [rsp+60h] [rbp-A8h] BYREF
+  volatile signed __int32 *v12; // [rsp+170h] [rbp+68h] BYREF
+  _BYTE v13[48]; // [rsp+178h] [rbp+70h] BYREF
 
   wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)&v11,
+    (struct wil::details::IFailureCallback *)&v10,
     (__int64)"FindApplicationControllerActivity");
-  v11 = &InputDial::InputDialTelemetry::FindApplicationControllerActivity::`vftable';
-  InputDial::InputDialTelemetry::FindApplicationControllerActivity::StartActivity((InputDial::InputDialTelemetry::FindApplicationControllerActivity *)&v11);
+  v10 = &InputDial::InputDialTelemetry::FindApplicationControllerActivity::`vftable';
+  InputDial::InputDialTelemetry::FindApplicationControllerActivity::StartActivity((InputDial::InputDialTelemetry::FindApplicationControllerActivity *)&v10);
   ModernAppWindow = **(HWND **)a1;
   ***(_BYTE ***)(a1 + 8) = 0;
   ***(_QWORD ***)(a1 + 16) = 0LL;
@@ -50,45 +49,44 @@ __int64 __fastcall lambda_0676b7c7619c529295674955ce9b6082_::operator()(__int64 
     dwProcessId[1] = 0;
     if ( GetWindowThreadProcessId(ModernAppWindow, &dwProcessId[1]) )
     {
-      v4 = **(_QWORD **)(*(_QWORD *)(a1 + 24) + 608LL);
+      v3 = **(_QWORD **)(*(_QWORD *)(a1 + 24) + 608LL);
 LABEL_6:
-      v8 = v4;
-      while ( v4 != *std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+      v7 = v3;
+      while ( v3 != *std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
                        (_QWORD *)(*(_QWORD *)(a1 + 24) + 608LL),
-                       &v9,
-                       v3) )
+                       &v8) )
       {
         dwProcessId[0] = 0;
-        v5 = (HWND *)std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,unsigned __int64>>>>::operator->(&v8);
-        if ( !GetWindowThreadProcessId(*v5, dwProcessId) )
+        v4 = (HWND *)std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,unsigned __int64>>>>::operator->(&v7);
+        if ( !GetWindowThreadProcessId(*v4, dwProcessId) )
         {
-          v4 = *std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,unsigned __int64>>,0>>::erase<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,unsigned __int64>>>>,0>(
+          v3 = *std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,unsigned __int64>>,0>>::erase<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,unsigned __int64>>>>,0>(
                   *(_QWORD *)(a1 + 24) + 608LL,
-                  &v10,
-                  v4);
+                  &v9,
+                  v3);
           goto LABEL_6;
         }
         if ( dwProcessId[1] == dwProcessId[0] )
         {
           ***(_BYTE ***)(a1 + 8) = 1;
-          ***(_QWORD ***)(a1 + 16) = *v5;
+          ***(_QWORD ***)(a1 + 16) = *v4;
           break;
         }
-        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IHostedApplication>>>>,std::_Iterator_base0>::operator++(&v8);
-        v4 = v8;
+        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IHostedApplication>>>>,std::_Iterator_base0>::operator++(&v7);
+        v3 = v7;
       }
     }
   }
   InputDial::InputDialTelemetry::FindApplicationControllerActivity::Stop(
-    (InputDial::InputDialTelemetry::FindApplicationControllerActivity *)&v11,
+    (InputDial::InputDialTelemetry::FindApplicationControllerActivity *)&v10,
     **(const CHAR ***)a1,
     (__int64)ModernAppWindow,
     ***(_BYTE ***)(a1 + 8),
     ***(HWND ***)(a1 + 16));
-  v11 = &InputDial::InputDialTelemetry::FindApplicationControllerActivity::`vftable';
-  wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Destroy(&v11);
-  wil::details::ThreadFailureCallbackHolder::~ThreadFailureCallbackHolder((wil::details::ThreadFailureCallbackHolder *)v14);
-  wil::details::shared_object<wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<InputDial::InputDialTelemetry,_TlgReflectorTag_Param0IsProviderType>>::reset(&v13);
-  wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<InputDial::InputDialTelemetry,_TlgReflectorTag_Param0IsProviderType>::~ActivityData<InputDial::InputDialTelemetry,_TlgReflectorTag_Param0IsProviderType>((__int64)v12);
+  v10 = &InputDial::InputDialTelemetry::FindApplicationControllerActivity::`vftable';
+  wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Destroy(&v10);
+  wil::details::ThreadFailureCallbackHolder::~ThreadFailureCallbackHolder((wil::details::ThreadFailureCallbackHolder *)v13);
+  wil::details::shared_object<wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<InputDial::InputDialTelemetry,_TlgReflectorTag_Param0IsProviderType>>::reset(&v12);
+  wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<InputDial::InputDialTelemetry,_TlgReflectorTag_Param0IsProviderType>::~ActivityData<InputDial::InputDialTelemetry,_TlgReflectorTag_Param0IsProviderType>((__int64)v11);
   return 0LL;
 }

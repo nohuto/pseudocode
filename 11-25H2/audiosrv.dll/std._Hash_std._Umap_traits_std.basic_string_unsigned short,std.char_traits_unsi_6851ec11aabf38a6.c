@@ -20,18 +20,17 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<CEnd
   unsigned __int64 i; // rcx
   __int64 v12; // rax
   __int64 v13; // r9
-  bool j; // al
-  __int64 v15; // rdx
-  _QWORD *v16; // rcx
-  __int64 v17; // r9
-  __int64 v18; // r10
-  char *v19; // r11
-  char *v20; // r8
-  __int64 v21; // rdx
-  signed __int64 v22; // r8
+  __int64 v14; // rdx
+  _QWORD *v15; // rcx
+  __int64 v16; // r9
+  __int64 v17; // r10
+  char *v18; // r11
+  char *v19; // r8
+  __int64 v20; // rdx
+  signed __int64 v21; // r8
 
   v3 = *(_QWORD *)(a3 + 16);
-  v6 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a3, a2, a3, a3);
+  v6 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a3);
   if ( v6 )
   {
     v8 = *v7;
@@ -46,45 +45,42 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<CEnd
   v13 = *(_QWORD *)(a1[3] + 16 * (v10 & a1[6]) + 8);
   if ( v13 != a1[1] )
   {
-    for ( j = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v13 + 16, *(_QWORD *)(v13 + 32));
-          ;
-          j = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(
-                *(_QWORD *)(v17 + 8) + 16LL,
-                *(_QWORD *)(*(_QWORD *)(v17 + 8) + 32LL)) )
+    while ( 1 )
     {
-      if ( j )
+      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v13 + 16) )
       {
-        v16 = (_QWORD *)*v16;
+        v15 = (_QWORD *)*v15;
       }
-      v20 = v19;
+      v19 = v18;
       if ( v6 )
       {
-        v20 = *(char **)v19;
+        v19 = *(char **)v18;
       }
-      if ( v3 == v15 )
+      if ( v3 == v14 )
       {
         break;
       }
-LABEL_20:
-      if ( v17 == v18 )
+LABEL_19:
+      if ( v16 == v17 )
       {
-        goto LABEL_17;
+        goto LABEL_16;
       }
+      v13 = *(_QWORD *)(v16 + 8);
     }
-    v21 = v3;
-    v22 = v20 - (char *)v16;
-    while ( v21 )
+    v20 = v3;
+    v21 = v19 - (char *)v15;
+    while ( v20 )
     {
-      if ( *(_WORD *)((char *)v16 + v22) != *(_WORD *)v16 )
+      if ( *(_WORD *)((char *)v15 + v21) != *(_WORD *)v15 )
       {
-        goto LABEL_20;
+        goto LABEL_19;
       }
-      --v21;
-      v16 = (_QWORD *)((char *)v16 + 2);
+      --v20;
+      v15 = (_QWORD *)((char *)v15 + 2);
     }
-    v9 = v17;
+    v9 = v16;
   }
-LABEL_17:
+LABEL_16:
   if ( v9 )
   {
     *a2 = v9;

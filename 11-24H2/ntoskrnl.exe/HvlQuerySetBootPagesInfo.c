@@ -32,7 +32,7 @@ __int64 __fastcall HvlQuerySetBootPagesInfo(_DWORD *a1, unsigned int a2, char a3
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v10 = KeAbPreAcquire((__int64)&HvlpBootPagesInfo, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&HvlpBootPagesInfo, 0LL);
     v11 = _interlockedbittestandset64((volatile signed __int32 *)&HvlpBootPagesInfo, 0LL);
     v12 = v10;
     if ( v11 )

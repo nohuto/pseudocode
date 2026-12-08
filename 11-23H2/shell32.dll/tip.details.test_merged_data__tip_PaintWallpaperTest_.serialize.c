@@ -37,8 +37,7 @@ void __fastcall tip::details::test_merged_data<_tip_PaintWallpaperTest>::seriali
     std::deque<unsigned int>::_Emplace_back_internal<unsigned int>((__int64)v8 + 416, v11);
     _tip_PaintWallpaperTest::serialize<cereal::JSONOutputArchive>(
       (a1 + 176) & -(__int64)(a1 != 0),
-      *(_QWORD *)(*(_QWORD *)(v7 + 32) + 32LL),
-      a1 + 176);
+      *(_QWORD *)(*(_QWORD *)(v7 + 32) + 32LL));
     cereal::JSONOutputArchive::finishNode(*(cereal::JSONOutputArchive **)(v7 + 32));
   }
   if ( (a3 & 2) != 0 )

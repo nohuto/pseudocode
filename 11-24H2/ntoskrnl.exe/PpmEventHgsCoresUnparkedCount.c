@@ -30,7 +30,7 @@ void __fastcall PpmEventHgsCoresUnparkedCount(__int64 a1)
   int v17; // [rsp+A8h] [rbp+3Fh]
   int v18; // [rsp+ACh] [rbp+43h]
 
-  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(a1) )
+  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
     PpmEventHgsCoresUnparkedCountEx(a1);
   }

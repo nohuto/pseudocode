@@ -15,11 +15,10 @@ __int64 __fastcall RaidGetStorageAdapterFruIdProperty(__int64 a1, _DWORD *a2, si
   int v7; // esi
   __int64 v8; // rcx
   size_t v9; // rax
-  _DWORD v10[2]; // [rsp+20h] [rbp-C8h] BYREF
-  _BYTE v11[8]; // [rsp+28h] [rbp-C0h] BYREF
+  _BYTE v10[8]; // [rsp+28h] [rbp-C0h] BYREF
   _BYTE Src[144]; // [rsp+30h] [rbp-B8h] BYREF
 
-  memset_0(v11, 0, 0x90uLL);
+  memset_0(v10, 0, 0x90uLL);
   if ( !(unsigned int)RaidIsAdapterControlSupported(a1, 19) )
   {
     return 3221225659LL;
@@ -29,9 +28,7 @@ __int64 __fastcall RaidGetStorageAdapterFruIdProperty(__int64 a1, _DWORD *a2, si
   {
     if ( *a3 >= 0x10 )
     {
-      v10[0] = 1;
-      v10[1] = 152;
-      v7 = RaCallMiniportAdapterControl(a1 + 336, 19LL, (__int64)v10);
+      v7 = RaCallMiniportAdapterControl(a1 + 336);
       if ( v7 < 0 )
       {
         goto LABEL_9;

@@ -88,7 +88,7 @@ LABEL_22:
         RtlStringCbCopyA(pszDest, 0x20uLL, "TcglibOpenSession");
         return (unsigned int)refreshed;
       }
-      refreshed = TcglibActivateLockingSpEx((__int64)v10, (volatile __int32 *)v16, v6, (__int64)v14);
+      refreshed = TcglibActivateLockingSpEx((__int64)v10, (volatile __int32 *)v16, v6);
       if ( refreshed >= 0 )
       {
         TcglibCloseSession((volatile __int32 *)v10, (__int64)v16);

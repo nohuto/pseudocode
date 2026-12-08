@@ -64,7 +64,7 @@ __int64 __fastcall CBaseTrayFlyoutExperienceManager::OnViewHidden(
       (__int64)"desktop\\internal\\shell\\inc\\private\\BaseTrayFlyoutExperience.cpp",
       (const char *)(unsigned int)v8);
   }
-  CSingleViewShellExperience::ShowBorder((__int64)this + 24, 0, 0LL, 0LL, 0LL);
+  CSingleViewShellExperience::ShowBorder((__int64)this + 24, 0);
   v9 = *((_QWORD *)this + 42);
   if ( v9 )
   {

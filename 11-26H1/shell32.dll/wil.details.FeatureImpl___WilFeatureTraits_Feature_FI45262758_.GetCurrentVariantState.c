@@ -14,37 +14,33 @@ __int64 __fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_FI452627
         int *a3)
 {
   int FeatureVariant; // edi
-  __int64 v5; // rdx
   char IsEnabled; // al
-  int v7; // ecx
-  int v8; // eax
-  unsigned int v10; // [rsp+30h] [rbp-18h] BYREF
-  int v11; // [rsp+34h] [rbp-14h] BYREF
+  int v6; // ecx
+  int v7; // eax
+  unsigned int v9; // [rsp+30h] [rbp-18h] BYREF
+  int v10; // [rsp+34h] [rbp-14h] BYREF
 
+  v9 = 0;
   v10 = 0;
-  v11 = 0;
-  FeatureVariant = wil::details::WilApi_GetFeatureVariant((wil::details *)0x2B2A7A6, a2, (__int64)&v11, &v10, a3);
+  FeatureVariant = wil::details::WilApi_GetFeatureVariant((wil::details *)0x2B2A7A6, a2, (__int64)&v10, &v9, a3);
   *(_QWORD *)a2 = 0LL;
-  v5 = v10 != 0 ? 0x400 : 0;
-  *(_DWORD *)a2 = v5 | ((FeatureVariant & 0x80u) != 0 ? 0x800 : 0);
-  IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_47942714>::__private_IsEnabled(
-                (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_47942714>::GetImpl'::`2'::impl,
-                v5);
-  v7 = *(_DWORD *)a2;
+  *(_DWORD *)a2 = (v9 != 0 ? 0x400 : 0) | ((FeatureVariant & 0x80u) != 0 ? 0x800 : 0);
+  IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_47942714>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_47942714>::GetImpl'::`2'::impl);
+  v6 = *(_DWORD *)a2;
   if ( IsEnabled && (FeatureVariant & 0xFFFFFE7F) != 0 )
   {
-    *(_DWORD *)a2 = v7 ^ (v7 ^ (FeatureVariant << 12)) & 0x3F000;
-    v8 = 6;
+    *(_DWORD *)a2 = v6 ^ (v6 ^ (FeatureVariant << 12)) & 0x3F000;
+    v7 = 6;
     if ( (FeatureVariant & 0x100) != 0 )
     {
-      v8 = v11;
+      v7 = v10;
     }
-    *(_DWORD *)(a2 + 4) = v8;
+    *(_DWORD *)(a2 + 4) = v7;
   }
   else
   {
     *(_DWORD *)(a2 + 4) = 6;
-    *(_DWORD *)a2 = v7 & 0xFFFC0FFF;
+    *(_DWORD *)a2 = v6 & 0xFFFC0FFF;
   }
   return a2;
 }

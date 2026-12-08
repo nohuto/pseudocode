@@ -117,8 +117,7 @@ char __fastcall PopCheckShutdownMarker(__int64 a1)
       --v11;
     }
     while ( v11 );
-    LOBYTE(v10) = byte_140D16D01;
-    PopDiagTraceInvalidBootStat(MEMORY[0x7FFE02C4], dword_140D16D04, (unsigned int)SystemBootStatus, (__int64)v10);
+    PopDiagTraceInvalidBootStat(MEMORY[0x7FFE02C4], dword_140D16D04, (unsigned int)SystemBootStatus);
   }
   PopBsdPhysicalPowerButtonInfoAtBoot = PopBsdPhysicalPowerButtonInfo;
   xmmword_140C6AF10 = xmmword_140C6AED0;
@@ -292,7 +291,7 @@ char __fastcall PopCheckShutdownMarker(__int64 a1)
         }
       }
     }
-    return PopDiagTraceDirtyTransition((__int64)&PopDirtyTransitionDiagInfo);
+    return PopDiagTraceDirtyTransition();
   }
   return result;
 }

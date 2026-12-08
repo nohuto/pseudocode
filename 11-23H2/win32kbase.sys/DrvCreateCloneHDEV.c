@@ -50,11 +50,11 @@ __int64 __fastcall DrvCreateCloneHDEV(struct PDEV *a1)
   if ( v12 )
   {
     v8 = PALLOCMEM(0x888uLL, 0x706D7447u);
-    if ( v8 && qword_1C028C7C0 && (int)qword_1C028C7C0() >= 0 && (unsigned int)bSpEnableSprites((__int64)v7) )
+    if ( v8 && qword_1C028C7C0 && (int)qword_1C028C7C0() >= 0 && (unsigned int)bSpEnableSprites() )
     {
       if ( qword_1C028C7D0 && (int)qword_1C028C7D0() >= 0 )
       {
-        vEnableSynchronize((__int64)v7);
+        vEnableSynchronize();
       }
       v8[122] = v8 + 68;
       *((_DWORD *)v8 + 182) = 0;

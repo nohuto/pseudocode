@@ -186,7 +186,7 @@ LABEL_15:
           LOBYTE(v10) = (v14 & 0xC40000) == 0;
           if ( (((v16 & 0x200A0381) == 0) & (unsigned __int8)v10) == 0 )
           {
-            LOBYTE(v10) = WindowMargins::CheckForChanges(a2, 1LL);
+            LOBYTE(v10) = WindowMargins::CheckForChanges(a2, 1);
           }
           return v10;
         }

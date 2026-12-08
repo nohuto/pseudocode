@@ -43,7 +43,7 @@ __int64 __fastcall RtlpHpTryAcquireQueuedLockExclusive(PEX_SPIN_LOCK SpinLock, i
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v9 = KeAbPreAcquire((__int64)SpinLock, 0LL, 1LL);
+    v9 = KeAbPreAcquire((__int64)SpinLock, 0LL);
     if ( !_interlockedbittestandset64(SpinLock, 0LL) )
     {
       if ( v9 )

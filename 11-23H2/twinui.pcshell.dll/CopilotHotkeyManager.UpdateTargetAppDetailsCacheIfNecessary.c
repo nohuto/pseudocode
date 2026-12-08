@@ -50,8 +50,8 @@ void __fastcall CopilotHotkeyManager::UpdateTargetAppDetailsCacheIfNecessary(
   __m128i v26; // [rsp+140h] [rbp+40h]
   __int64 v27; // [rsp+150h] [rbp+50h]
 
-  wil::reg::try_get_value_string((__int64)v13, a2, a3, (__int64)L"BrandedKeyChoiceType");
-  wil::reg::try_get_value_string((__int64)v12, v4, v5, (__int64)L"AppAumid");
+  wil::reg::try_get_value_string((__int64)v13, a2, a3);
+  wil::reg::try_get_value_string((__int64)v12, v4, v5);
   if ( v12[32]
     && v13[32]
     && (std::wstring::_Equal(v13, (char *)L"App") || std::wstring::_Equal(v13, (char *)L"AppEnforcedByPolicy")) )

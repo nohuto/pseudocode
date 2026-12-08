@@ -68,27 +68,29 @@ __int64 __fastcall GreMovePointer(__int64 a1, __int64 a2, int a3, int a4)
   __int64 v46; // r8
   unsigned int v47; // edx
   int v48; // edx
-  __int64 v50; // [rsp+28h] [rbp-40h]
-  __int64 v51; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v52; // [rsp+38h] [rbp-30h] BYREF
-  __int64 v53; // [rsp+40h] [rbp-28h]
-  __int64 v54; // [rsp+48h] [rbp-20h]
-  _BYTE v55[8]; // [rsp+50h] [rbp-18h] BYREF
-  __int64 v56; // [rsp+58h] [rbp-10h]
-  unsigned __int8 v57; // [rsp+B0h] [rbp+48h]
-  int v58; // [rsp+B8h] [rbp+50h] BYREF
-  int v59; // [rsp+C0h] [rbp+58h] BYREF
-  int v60; // [rsp+C8h] [rbp+60h]
+  __int64 v50; // rcx
+  __int64 v51; // rdx
+  __int64 v52; // [rsp+28h] [rbp-40h]
+  __int64 v53; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v54; // [rsp+38h] [rbp-30h] BYREF
+  __int64 v55; // [rsp+40h] [rbp-28h]
+  __int64 v56; // [rsp+48h] [rbp-20h]
+  _BYTE v57[8]; // [rsp+50h] [rbp-18h] BYREF
+  __int64 v58; // [rsp+58h] [rbp-10h]
+  unsigned __int8 v59; // [rsp+B0h] [rbp+48h]
+  int v60; // [rsp+B8h] [rbp+50h] BYREF
+  int v61; // [rsp+C0h] [rbp+58h] BYREF
+  int v62; // [rsp+C8h] [rbp+60h]
 
-  v60 = a4;
-  v59 = a3;
-  v58 = a2;
-  v51 = a1;
+  v62 = a4;
+  v61 = a3;
+  v60 = a2;
+  v53 = a1;
   v5 = 0;
   if ( !a1 )
   {
-    LODWORD(v50) = 0;
-    return GrepCaptureLiveMemoryDump(400LL, 76LL, 0LL, 0LL, 0LL, v50);
+    LODWORD(v52) = 0;
+    return GrepCaptureLiveMemoryDump(400LL, 76LL, 0LL, 0LL, 0LL, v52);
   }
   CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(a1, a2);
   if ( CurrentThreadWin32Thread )
@@ -100,38 +102,39 @@ __int64 __fastcall GreMovePointer(__int64 a1, __int64 a2, int a3, int a4)
     v8 = 0LL;
   }
   v9 = v8 + 8;
-  v57 = 0;
+  v59 = 0;
   v10 = -v8;
   v11 = v9 & -(__int64)(v10 != 0);
-  v54 = v11;
+  v56 = v11;
   if ( v11 )
   {
     v12 = *(_BYTE *)((v9 & -(__int64)(v10 != 0)) + 0x150);
     *(_DWORD *)(v11 + 336) &= ~1u;
-    v57 = v12;
+    v59 = v12;
   }
-  v56 = *(_QWORD *)Gre::Base::Globals(v7) + 624LL;
-  GreAcquireSemaphoreSharedInternal(v56);
+  v58 = *(_QWORD *)Gre::Base::Globals(v7) + 624LL;
+  GreAcquireSemaphoreSharedInternal(v58);
   GrepAcquireLockValidate<1>();
-  NEEDGRELOCK::vLock((__int64)v55, (__int64)&v51);
-  v13 = *(_QWORD *)(v51 + 56);
-  v53 = v13;
+  NEEDGRELOCK::vLock((__int64)v57, (__int64)&v53);
+  v13 = *(_QWORD *)(v53 + 56);
+  v55 = v13;
   GreAcquireSemaphoreInternal(v13);
   GrepAcquireLockValidate<4>();
-  DrvUniformSpaceToPixelSpacePoint((__int64)&v58, (__int64)&v59);
-  v14 = v59;
-  v15 = v58;
+  DrvUniformSpaceToPixelSpacePoint((__int64)&v60, (__int64)&v61);
+  v14 = v61;
+  v15 = v60;
   v16 = *(_QWORD *)(W32GetSessionState() + 96);
   *(_DWORD *)(v16 + 56) = v15;
-  v17 = v60;
-  *(_DWORD *)(v16 + 64) = v60;
+  v17 = v62;
+  *(_DWORD *)(v16 + 64) = v62;
   *(_QWORD *)(v16 + 48) = a1;
   *(_DWORD *)(v16 + 60) = v14;
   if ( *(_DWORD *)(*(_QWORD *)(W32GetSessionState() + 96) + 72LL) )
   {
     v18 = 1;
-    *(_DWORD *)(*(_QWORD *)(W32GetSessionState() + 96) + 80LL) = 1;
-    if ( *(_DWORD *)(W32GetUserSessionState() + 37460) )
+    v50 = *(_QWORD *)(W32GetSessionState() + 96);
+    *(_DWORD *)(v50 + 80) = 1;
+    if ( *(_DWORD *)(W32GetUserSessionState(v50, v51) + 37460) )
     {
       v5 = 1;
     }
@@ -140,35 +143,35 @@ __int64 __fastcall GreMovePointer(__int64 a1, __int64 a2, int a3, int a4)
   {
     v18 = 0;
   }
-  v19 = v51;
-  v20 = *(_DWORD *)(v51 + 40);
+  v19 = v53;
+  v20 = *(_DWORD *)(v53 + 40);
   if ( (v20 & 0x20000) == 0 )
   {
-    if ( v18 && !_bittest((const signed __int32 *)(v51 + 2112), 0xDu) && !v5 )
+    if ( v18 && !_bittest((const signed __int32 *)(v53 + 2112), 0xDu) && !v5 )
     {
       goto LABEL_45;
     }
-    v21 = v59;
+    v21 = v61;
     v22 = v17 | 4;
     if ( !v5 )
     {
       v22 = v17;
     }
-    v23 = v58;
-    v60 = v58;
-    if ( *(_DWORD *)(v51 + 64) == v58 && *(_DWORD *)(v51 + 68) == v59 && (v20 & 0x100000) == 0 )
+    v23 = v60;
+    v62 = v60;
+    if ( *(_DWORD *)(v53 + 64) == v60 && *(_DWORD *)(v53 + 68) == v61 && (v20 & 0x100000) == 0 )
     {
       goto LABEL_45;
     }
-    *(_DWORD *)(v51 + 64) = v58;
-    *(_DWORD *)(v51 + 68) = v21;
-    v19 = v51;
-    v24 = *(_DWORD *)(v51 + 40);
+    *(_DWORD *)(v53 + 64) = v60;
+    *(_DWORD *)(v53 + 68) = v21;
+    v19 = v53;
+    v24 = *(_DWORD *)(v53 + 40);
     if ( (v24 & 0x400) != 0 )
     {
       goto LABEL_45;
     }
-    v25 = *(_QWORD *)(v51 + 2544);
+    v25 = *(_QWORD *)(v53 + 2544);
     if ( !v25 )
     {
       goto LABEL_45;
@@ -176,16 +179,16 @@ __int64 __fastcall GreMovePointer(__int64 a1, __int64 a2, int a3, int a4)
     v26 = v25 + 24;
     if ( (v24 & 2) != 0 )
     {
-      if ( *(_QWORD *)(v51 + 3416) )
+      if ( *(_QWORD *)(v53 + 3416) )
       {
-        (*(void (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(v51 + 3416))(v26, v23, v21, v22);
+        (*(void (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(v53 + 3416))(v26, v23, v21, v22);
 LABEL_18:
-        v19 = v51;
+        v19 = v53;
         goto LABEL_19;
       }
-      if ( *(_QWORD *)(v51 + 2920) )
+      if ( *(_QWORD *)(v53 + 2920) )
       {
-        (*(void (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(v51 + 2920))(v26, v23, v21, 0LL);
+        (*(void (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(v53 + 2920))(v26, v23, v21, 0LL);
         goto LABEL_18;
       }
     }
@@ -202,7 +205,7 @@ LABEL_19:
         GreAcquireSemaphoreInternal(v32);
         GrepAcquireLockValidate<4>();
         v34 = *(_QWORD *)v33 + 1040LL;
-        v52 = v34;
+        v54 = v34;
         EtwTraceGreLockAcquireSemaphoreSharedStarveExclusive((__int64)L"Sprite", v34);
         GreAcquireSemaphoreCommon<6,void (*)(HSEMAPHORE__ *)>(
           (void (__fastcall *)(__int64))GreAcquireSemaphoreSharedStarveExclusiveInternal,
@@ -210,14 +213,14 @@ LABEL_19:
         if ( IsDwmActive(v35) )
         {
           v37 = v25 + 24;
-          DwmMovePointer((struct _SURFOBJ *)(v25 + 24), v60, v21, v36, v22 & 0xF4);
-          GreReleaseSemaphoreCommon<6,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v52);
+          DwmMovePointer((struct _SURFOBJ *)(v25 + 24), v62, v21, v36, v22 & 0xF4);
+          GreReleaseSemaphoreCommon<6,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreSharedInternal, v54);
           if ( v32 )
           {
             GreReleaseSemaphoreCommon<4,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v32);
           }
-          v19 = v51;
-          v23 = v60;
+          v19 = v53;
+          v23 = v62;
 LABEL_25:
           if ( (*(_DWORD *)(v19 + 1808) & 0x10000) != 0 && v21 != -1 && (signed int)v23 < *(_DWORD *)(v25 + 56) )
           {
@@ -239,27 +242,27 @@ LABEL_25:
           GreReleaseSemaphoreCommon<4,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v32);
         }
       }
-      v23 = v60;
+      v23 = v62;
       v37 = v25 + 24;
-      GdiMovePointer((struct _SURFOBJ *)(v25 + 24), v60, v21, v30, 0);
-      v19 = v51;
+      GdiMovePointer((struct _SURFOBJ *)(v25 + 24), v62, v21, v30, 0);
+      v19 = v53;
       goto LABEL_25;
     }
     v37 = v25 + 24;
     goto LABEL_25;
   }
-  v39 = *(__int64 ***)(v51 + 1784);
-  v40 = v60;
+  v39 = *(__int64 ***)(v53 + 1784);
+  v40 = v62;
   v41 = *v39;
   v42 = *((_DWORD *)v39 + 4);
   do
   {
     v43 = v41[6];
-    v52 = v43;
-    if ( v58 < *((_DWORD *)v41 + 7)
-      || v58 >= *((_DWORD *)v41 + 9)
-      || v59 < *((_DWORD *)v41 + 8)
-      || v59 >= *((_DWORD *)v41 + 10) )
+    v54 = v43;
+    if ( v60 < *((_DWORD *)v41 + 7)
+      || v60 >= *((_DWORD *)v41 + 9)
+      || v61 < *((_DWORD *)v41 + 8)
+      || v61 >= *((_DWORD *)v41 + 10) )
     {
       if ( v18 && !_bittest((const signed __int32 *)(v43 + 2112), 0xDu) )
       {
@@ -286,10 +289,10 @@ LABEL_25:
       {
         v45 = v40;
       }
-      v46 = (unsigned int)(v59 - *((_DWORD *)v41 + 8));
-      v47 = v58 - *((_DWORD *)v41 + 7);
+      v46 = (unsigned int)(v61 - *((_DWORD *)v41 + 8));
+      v47 = v60 - *((_DWORD *)v41 + 7);
     }
-    vMovePointer((struct PDEVOBJ *)&v52, v47, v46, v45);
+    vMovePointer((struct PDEVOBJ *)&v54, v47, v46, v45);
     if ( v44 )
     {
       GreReleaseSemaphoreCommon<4,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v44);
@@ -299,26 +302,26 @@ LABEL_42:
     --v42;
   }
   while ( v42 );
-  v13 = v53;
-  v11 = v54;
+  v13 = v55;
+  v11 = v56;
 LABEL_44:
-  v19 = v51;
+  v19 = v53;
 LABEL_45:
-  v48 = v59;
-  *(_DWORD *)(v19 + 64) = v58;
-  *(_DWORD *)(v51 + 68) = v48;
+  v48 = v61;
+  *(_DWORD *)(v19 + 64) = v60;
+  *(_DWORD *)(v53 + 68) = v48;
   if ( v13 )
   {
     EtwTraceGreLockReleaseSemaphore((__int64)L"Pointer", v13);
     GrepReleaseLockValidate<4>();
     GreReleaseSemaphoreExclusiveInternal(v13);
   }
-  NEEDGRELOCK::vUnlock((__int64)v55);
+  NEEDGRELOCK::vUnlock((__int64)v57);
   if ( v11 )
   {
-    *(_DWORD *)(v11 + 336) ^= ((unsigned __int8)*(_DWORD *)(v11 + 336) ^ v57) & 1;
+    *(_DWORD *)(v11 + 336) ^= ((unsigned __int8)*(_DWORD *)(v11 + 336) ^ v59) & 1;
   }
-  EtwTraceGreLockReleaseSemaphore((__int64)L"DynamicModeChange", v56);
+  EtwTraceGreLockReleaseSemaphore((__int64)L"DynamicModeChange", v58);
   GrepReleaseLockValidate<1>();
-  return GreReleaseSemaphoreSharedInternal(v56);
+  return GreReleaseSemaphoreSharedInternal(v58);
 }

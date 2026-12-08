@@ -10,38 +10,36 @@
  */
 
 __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>::Release(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  __int64 v3; // rdi
-  volatile signed __int64 *v4; // rsi
-  signed __int64 v5; // rax
-  unsigned int v6; // ebx
-  signed __int64 v7; // rtt
+  __int64 v1; // rdi
+  volatile signed __int64 *v2; // rsi
+  signed __int64 v3; // rax
+  unsigned int v4; // ebx
+  signed __int64 v5; // rtt
 
-  v3 = a1 + 24;
-  v4 = (volatile signed __int64 *)(a1 + 32);
-  v5 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 32, 0LL, a3);
-  while ( v5 >= 0 )
+  v1 = a1 + 24;
+  v2 = (volatile signed __int64 *)(a1 + 32);
+  v3 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 32, 0LL);
+  while ( v3 >= 0 )
   {
-    v6 = v5 - 1;
-    v7 = v5;
-    v5 = _InterlockedCompareExchange64(v4, v5 - 1, v5);
-    if ( v7 == v5 )
+    v4 = v3 - 1;
+    v5 = v3;
+    v3 = _InterlockedCompareExchange64(v2, v3 - 1, v3);
+    if ( v5 == v3 )
     {
       goto LABEL_6;
     }
   }
-  v6 = winrt::impl::weak_ref<1,1>::decrement_strong((volatile signed __int32 *)(2 * v5));
+  v4 = winrt::impl::weak_ref<1,1>::decrement_strong((volatile signed __int32 *)(2 * v3));
 LABEL_6:
-  if ( !v6 )
+  if ( !v4 )
   {
-    std::_Atomic_storage<unsigned __int64,8>::store(v4);
-    if ( v3 )
+    std::_Atomic_storage<unsigned __int64,8>::store(v2);
+    if ( v1 )
     {
-      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v3 + 8LL))(v3, 1LL);
+      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v1 + 8LL))(v1, 1LL);
     }
   }
-  return v6;
+  return v4;
 }

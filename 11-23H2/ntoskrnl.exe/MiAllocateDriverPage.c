@@ -60,7 +60,7 @@ __int64 __fastcall MiAllocateDriverPage(__int64 a1, __int64 a2, char a3)
                     0LL,
                     0,
                     1uLL,
-                    1u,
+                    1,
                     0x80000000,
                     0x80000000,
                     1610612737,

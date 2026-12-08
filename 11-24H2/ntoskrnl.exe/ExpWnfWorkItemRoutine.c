@@ -19,5 +19,5 @@ __int64 ExpWnfWorkItemRoutine()
     ExpWnfDispatchKernelSubscription();
   }
   while ( _InterlockedCompareExchange((volatile signed __int32 *)(ExpWnfDispatcher + 40), 0, 1) != 1 );
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

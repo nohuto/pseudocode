@@ -19,7 +19,7 @@ void __fastcall std::wstringbuf::_Init(__int64 a1, const void *a2, unsigned __in
   *(_DWORD *)(a1 + 112) = a4;
   if ( a3 && (a4 & 6) != 6 )
   {
-    v7 = (__int64)std::_Allocate<unsigned short>(a3, 0LL);
+    v7 = (__int64)std::_Allocate<unsigned short>(a3);
     std::char_traits<wchar_t>::copy((void *)v7, a2, a3);
     v8 = 2 * a3;
     v9 = (*(_BYTE *)(a1 + 112) & 4) == 0;

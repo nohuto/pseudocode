@@ -36,7 +36,7 @@ void __fastcall MiSectionDelete(__int64 a1)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v9 = KeAbPreAcquire((__int64)&qword_140E2CD90, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)&qword_140E2CD90, 0LL);
     v10 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2CD90, 0LL);
     v11 = v9;
     if ( v10 )

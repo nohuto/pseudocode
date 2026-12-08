@@ -43,7 +43,7 @@ void __fastcall IppDispatchReceivePacketHelper(
   __int64 v13; // rax
   char *v14; // r13
   __int64 v15; // rsi
-  unsigned int v16; // r12d
+  int v16; // r12d
   volatile signed __int32 *AddressInAddressSet; // rax
   volatile signed __int32 *NextHopInFwdCacheOrRouteTable; // rdi
   volatile signed __int32 v19; // eax
@@ -109,7 +109,7 @@ void __fastcall IppDispatchReceivePacketHelper(
   __int64 v79; // [rsp+38h] [rbp-A9h]
   bool v80; // [rsp+60h] [rbp-81h]
   bool v81; // [rsp+61h] [rbp-80h]
-  unsigned int v82; // [rsp+64h] [rbp-7Dh]
+  int v82; // [rsp+64h] [rbp-7Dh]
   int v83; // [rsp+68h] [rbp-79h] BYREF
   int v84; // [rsp+6Ch] [rbp-75h] BYREF
   int v85; // [rsp+70h] [rbp-71h] BYREF
@@ -310,7 +310,7 @@ LABEL_34:
     }
     v45 = a3;
   }
-  if ( (*(_BYTE *)(v45 + 408) & 0x50) != 0 && v82 - 3 > 1 )
+  if ( (*(_BYTE *)(v45 + 408) & 0x50) != 0 && (unsigned int)(v82 - 3) > 1 )
   {
     v51 = 1;
     v52 = 0LL;
@@ -398,7 +398,7 @@ LABEL_86:
     goto LABEL_98;
   }
   v57 = v82;
-  if ( v82 - 1 > 3 )
+  if ( (unsigned int)(v82 - 1) > 3 )
   {
     v57 = 1;
   }

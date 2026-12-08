@@ -59,7 +59,7 @@ char __fastcall MiLogReserveVaFailed(__int64 a1, __int64 a2, __int64 a3, __int64
   if ( ((unsigned __int16)Flink & 0x800) == 0 )
   {
     LODWORD(v22) = Process[1].Header.WaitListHead.Flink;
-    WORD2(v22) = PsGetSessionId((__int64)Process, 2048LL);
+    WORD2(v22) = PsGetSessionId((__int64)Process);
     WORD3(v22) = SharedUserData.BootId;
     Flink = Process[1].ThreadListHead.Flink;
     *((_QWORD *)&v22 + 1) = Flink;

@@ -27,7 +27,7 @@ unsigned __int64 MmCheckProcessShadow()
   Process = CurrentThread->ApcState.Process;
   --CurrentThread->SpecialApcDisable;
   p_Blink = (__int64)&Process[2].ReadyListHead.Blink;
-  v3 = KeAbPreAcquire((__int64)&qword_140E2EEF0, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&qword_140E2EEF0, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E2EEF0, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E2EEF0, 0, v3, (__int64)&qword_140E2EEF0);

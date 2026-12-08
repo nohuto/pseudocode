@@ -21,8 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   result = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
              a1,
              a2,
-             a3,
-             a1);
+             a3);
   if ( (_DWORD)result == -2147467262 )
   {
     v7 = v6 + 104;

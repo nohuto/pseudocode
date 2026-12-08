@@ -16,10 +16,9 @@ __int64 __fastcall KeProcessorProfileControlArea(__int64 a1, int a2, char a3)
   char *Pool2; // rdi
   unsigned __int8 CurrentIrql; // bp
   __int64 v8; // rdx
-  struct _KPRCB *CurrentPrcb; // rcx
-  __int64 v10; // r8
-  unsigned int v11; // ebx
-  __int64 v12; // rax
+  __int64 v9; // r8
+  unsigned int v10; // ebx
+  __int64 v11; // rax
 
   if ( a3 )
   {
@@ -47,37 +46,36 @@ __int64 __fastcall KeProcessorProfileControlArea(__int64 a1, int a2, char a3)
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  CurrentPrcb = KeGetCurrentPrcb();
-  if ( KiIsIntelPebsSupported((__int64)CurrentPrcb, v8, (__int64)CurrentPrcb) )
+  if ( KiIsIntelPebsSupported((__int64)KeGetCurrentPrcb(), v8) )
   {
     if ( v5 )
     {
-      v12 = *(_QWORD *)(v10 + 36504);
-      if ( v12 )
+      v11 = *(_QWORD *)(v9 + 36504);
+      if ( v11 )
       {
-        *(_QWORD *)a1 = v12;
-        v11 = -1073741302;
+        *(_QWORD *)a1 = v11;
+        v10 = -1073741302;
         goto LABEL_17;
       }
-      *(_QWORD *)(v10 + 36504) = Pool2;
-      *(_QWORD *)(v10 + 36512) = Pool2 + 40;
+      *(_QWORD *)(v9 + 36504) = Pool2;
+      *(_QWORD *)(v9 + 36512) = Pool2 + 40;
       *(_QWORD *)a1 = Pool2;
       Pool2 = 0LL;
     }
     else
     {
       *(_QWORD *)a1 = 0LL;
-      if ( !*(_QWORD *)(v10 + 36504) )
+      if ( !*(_QWORD *)(v9 + 36504) )
       {
-        v11 = -1073741664;
+        v10 = -1073741664;
         goto LABEL_17;
       }
     }
-    v11 = 0;
+    v10 = 0;
     goto LABEL_17;
   }
   *(_QWORD *)a1 = 0LL;
-  v11 = -1073741637;
+  v10 = -1073741637;
 LABEL_17:
   if ( KiIrqlFlags )
   {
@@ -88,5 +86,5 @@ LABEL_17:
   {
     ExFreePoolWithTag(Pool2, 0);
   }
-  return v11;
+  return v10;
 }

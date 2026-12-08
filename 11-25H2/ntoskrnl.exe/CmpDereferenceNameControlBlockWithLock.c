@@ -34,7 +34,7 @@ __int64 __fastcall CmpDereferenceNameControlBlockWithLock(_WORD *a1)
   v3 = 16LL
      * (((unsigned __int16)(-30045 * (a1[4] ^ (*((_DWORD *)a1 + 2) >> 9))) ^ (unsigned __int16)((unsigned __int64)(unsigned int)(101027 * (*((_DWORD *)a1 + 2) ^ (*((_DWORD *)a1 + 2) >> 9))) >> 9)) & 0x7FF);
   v4 = (unsigned __int64 *)((char *)CmpNameCacheTable + v3);
-  v5 = KeAbPreAcquire((__int64)CmpNameCacheTable + v3, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)CmpNameCacheTable + v3, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

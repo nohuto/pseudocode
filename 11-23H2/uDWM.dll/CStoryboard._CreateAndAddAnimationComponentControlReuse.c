@@ -36,7 +36,7 @@ __int64 __fastcall CStoryboard::_CreateAndAddAnimationComponentControlReuse(
         int a4,
         struct tagRECT *a5,
         struct tagRECT *a6,
-        unsigned int a7,
+        int a7,
         char a8,
         struct CAnimationComponent **a9)
 {

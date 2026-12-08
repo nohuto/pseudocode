@@ -32,7 +32,7 @@ void __fastcall SmHwAcceleratorPartitionMgrFreeDescriptor(__int64 a1, __int64 a2
   v11 = 0LL;
   v7 = *(int *)(v2 + 60);
   --CurrentThread->KernelApcDisable;
-  v8 = KeAbPreAcquire(a1 + 24, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 24, 0LL);
   if ( _InterlockedCompareExchange64(v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3, 0, v8, (__int64)v3);

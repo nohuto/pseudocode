@@ -31,12 +31,11 @@ __int64 __fastcall RIMRemoveFromActiveDevices(struct RawInputManagerObject *a1, 
   char v14; // r12
   __int64 UserSessionState; // rax
   __int64 v16; // rdx
-  __int64 v17; // rdx
-  struct RawInputManagerObject **v18; // rax
-  unsigned __int64 *v20; // [rsp+98h] [rbp+10h] BYREF
+  struct RawInputManagerObject **v17; // rax
+  unsigned __int64 *v19; // [rsp+98h] [rbp+10h] BYREF
 
   RIMLOCKExclusiveIfNeeded::RIMLOCKExclusiveIfNeeded(
-    (RIMLOCKExclusiveIfNeeded *)&v20,
+    (RIMLOCKExclusiveIfNeeded *)&v19,
     (struct RawInputManagerObject *)((char *)a1 + 760));
   v5 = *(_QWORD *)(a2 + 16);
   v6 = (struct RawInputManagerObject *)*((_QWORD *)a1 + 56);
@@ -107,17 +106,17 @@ __int64 __fastcall RIMRemoveFromActiveDevices(struct RawInputManagerObject *a1, 
         }
         else
         {
-          ApiSetPostPointerDeviceOutOfRangeMessage(a2, v16);
+          ApiSetPostPointerDeviceOutOfRangeMessage(a2);
         }
       }
-      v17 = *(_QWORD *)v10;
+      v16 = *(_QWORD *)v10;
       if ( *(struct RawInputManagerObject **)(*(_QWORD *)v10 + 8LL) != v10
-        || (v18 = (struct RawInputManagerObject **)*((_QWORD *)v10 + 1), *v18 != v10) )
+        || (v17 = (struct RawInputManagerObject **)*((_QWORD *)v10 + 1), *v17 != v10) )
       {
         __fastfail(3u);
       }
-      *v18 = (struct RawInputManagerObject *)v17;
-      *(_QWORD *)(v17 + 8) = v18;
+      *v17 = (struct RawInputManagerObject *)v16;
+      *(_QWORD *)(v16 + 8) = v17;
       GreDeleteFastMutex(v11);
       if ( !*((_DWORD *)a1 + 116) )
       {
@@ -127,6 +126,6 @@ __int64 __fastcall RIMRemoveFromActiveDevices(struct RawInputManagerObject *a1, 
       break;
     }
   }
-  RIMLOCKExclusiveIfNeeded::~RIMLOCKExclusiveIfNeeded(&v20);
+  RIMLOCKExclusiveIfNeeded::~RIMLOCKExclusiveIfNeeded(&v19);
   return 1LL;
 }

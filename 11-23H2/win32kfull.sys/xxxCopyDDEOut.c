@@ -6,11 +6,11 @@
  *     xxxClientCopyDDEOut1
  */
 
-void *__fastcall xxxCopyDDEOut(struct tagINTDDEINFO *a1, void **a2, __int64 a3, __int64 a4)
+void *__fastcall xxxCopyDDEOut(struct tagINTDDEINFO *a1, void **a2)
 {
   void *result; // rax
 
-  result = (void *)xxxClientCopyDDEOut1((__int64)a1, (__int64)a2, a3, a4);
+  result = (void *)xxxClientCopyDDEOut1((__int64)a1);
   if ( result )
   {
     if ( a2 )

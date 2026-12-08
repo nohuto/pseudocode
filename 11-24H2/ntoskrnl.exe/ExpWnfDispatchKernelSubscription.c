@@ -34,7 +34,7 @@ __int64 ExpWnfDispatchKernelSubscription()
   __int64 v8; // rcx
   _QWORD *v9; // rax
   signed __int64 *v11; // r12
-  unsigned int v12; // r15d
+  int v12; // r15d
   __int64 *v13; // rdi
   __int64 v14; // rdi
   unsigned __int64 v15; // rtt
@@ -47,13 +47,11 @@ __int64 ExpWnfDispatchKernelSubscription()
   __int64 *v22; // rdi
   __int64 v23; // [rsp+48h] [rbp-50h]
   signed __int64 *v24; // [rsp+50h] [rbp-48h]
-  __int64 v25; // [rsp+58h] [rbp-40h] BYREF
 
-  v25 = 0LL;
   v0 = *(_QWORD *)&PsInitialSystemProcess[3].BasePriority;
   v23 = v0;
   v1 = (volatile signed __int64 *)(v0 + 104);
-  v2 = KeAbPreAcquire(v0 + 104, 0LL, 0LL);
+  v2 = KeAbPreAcquire(v0 + 104, 0LL);
   v3 = v2;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v0 + 104), 0LL) )
   {
@@ -94,7 +92,7 @@ LABEL_6:
         ExfTryToWakePushLock(v1);
       }
       KeAbPostRelease((ULONG_PTR)v1);
-      v13 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+      v13 = KeAbPreAcquire((__int64)v11, 0LL);
       if ( _InterlockedCompareExchange64(v11, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v11, 0, v13, (__int64)v11);
@@ -137,10 +135,9 @@ LABEL_27:
         }
         KeAbPostRelease((ULONG_PTR)v11);
         LOBYTE(v11) = v12;
-        v25 = *(_QWORD *)(v6 + 56) ^ 0x41C64E6DA3BC0074LL;
-        if ( *(__int64 (__fastcall **)(__int64, __int64, __int64))(v6 + 80) == PopWnfSprActiveSessionChangeCallback )
+        if ( *(__int64 (__fastcall **)(__int64))(v6 + 80) == PopWnfSprActiveSessionChangeCallback )
         {
-          PopWnfSprActiveSessionChangeCallback(v6, (__int64)&v25, v12);
+          PopWnfSprActiveSessionChangeCallback(v6);
         }
         else
         {
@@ -160,7 +157,7 @@ LABEL_27:
             ExfReleaseRundownProtection((PEX_RUNDOWN_REF)(v14 + 8));
           }
         }
-        v18 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+        v18 = KeAbPreAcquire((__int64)v1, 0LL);
         v19 = v18;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
         {
@@ -195,7 +192,7 @@ LABEL_27:
         {
           ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(v14 + 8));
         }
-        v21 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+        v21 = KeAbPreAcquire((__int64)v1, 0LL);
         v22 = v21;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
         {

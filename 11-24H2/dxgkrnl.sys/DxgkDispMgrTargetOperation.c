@@ -209,7 +209,7 @@ LABEL_22:
       }
       goto LABEL_24;
     }
-    if ( !(unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline(0LL) )
+    if ( !(unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline() )
     {
 LABEL_24:
       OwnedSourceAndPixelFormatFromTarget = -1073741811;

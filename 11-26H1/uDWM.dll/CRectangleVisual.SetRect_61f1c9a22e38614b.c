@@ -34,7 +34,7 @@ char __fastcall CRectangleVisual::SetRect(__int64 a1, __int128 *a2)
   v2 = *a2;
   *(_OWORD *)v12 = *(_OWORD *)(a1 + 192);
   v11 = v2;
-  result = operator==(v12, (float *)&v11, (__int64)a2, a1 + 192);
+  result = operator==(v12, (float *)&v11);
   if ( !result
     && (!TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::IsEmpty(v4)
      || (result = TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::IsEmpty(v5)) == 0)

@@ -10,10 +10,10 @@ __int64 __fastcall DisplayID_GetContainerID(const struct DisplayIDObj *a1, struc
 {
   _BYTE *v5; // rsi
   int i; // ebp
-  int v7; // r8d
-  unsigned __int64 v8; // rcx
-  _BYTE *v9; // rdx
-  int v10; // eax
+  unsigned int v7; // r8d
+  _BYTE *v8; // rdx
+  int v9; // eax
+  unsigned int v10; // ecx
   __int64 v11; // rcx
   char *v12; // rdx
   struct _GUID *j; // rcx
@@ -35,29 +35,28 @@ __int64 __fastcall DisplayID_GetContainerID(const struct DisplayIDObj *a1, struc
       break;
     }
     v7 = (unsigned __int8)v5[1];
-    v8 = (unsigned __int64)(v5 + 4);
-    v9 = (_BYTE *)((unsigned __int64)(v5 + 4) & -(__int64)(v5[1] != 0));
+    v8 = (_BYTE *)((unsigned __int64)(v5 + 4) & -(__int64)(v5[1] != 0));
     if ( (unsigned __int8)v7 >= 3u )
     {
       do
       {
-        if ( !*v9 )
+        if ( !*v8 )
         {
           break;
         }
-        v10 = (unsigned __int8)v9[2];
-        v8 = (unsigned int)(v10 + 3);
-        if ( v7 < (int)v8 )
+        v9 = (unsigned __int8)v8[2];
+        v10 = v9 + 3;
+        if ( (int)v7 < v9 + 3 )
         {
           break;
         }
-        if ( *v9 == 41 )
+        if ( *v8 == 41 )
         {
-          if ( (_BYTE)v10 != 16 )
+          if ( (_BYTE)v9 != 16 )
           {
             return 3221225659LL;
           }
-          v12 = v9 + 3;
+          v12 = v8 + 3;
           for ( j = a2; j < &a2[1]; j = (struct _GUID *)((char *)j + 1) )
           {
             v14 = *v12++;
@@ -68,12 +67,12 @@ __int64 __fastcall DisplayID_GetContainerID(const struct DisplayIDObj *a1, struc
           a2->Data3 = __ROR2__(a2->Data3, 8);
           return 0LL;
         }
-        v7 -= v8;
-        v9 += (unsigned int)v8;
+        v7 -= v10;
+        v8 += v10;
       }
-      while ( (unsigned int)v7 >= 3 );
+      while ( v7 >= 3 );
     }
-    v11 = (unsigned int)Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline(v8, v9)
+    v11 = (unsigned int)Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline()
         ? (unsigned __int8)v5[1] + 5LL
         : (unsigned __int8)(v5[1] + 5);
     v5 += v11;

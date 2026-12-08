@@ -19,9 +19,7 @@ void __fastcall TrackLayeredZorder(struct tagWND *a1)
   __int64 v6; // rdx
   __int64 v7; // rcx
   int v8; // ebp
-  __int64 v9; // r8
-  __int64 v10; // r9
-  Gre::Base *v11; // rbx
+  Gre::Base *v9; // rbx
   __int64 UserSessionState; // rax
 
   LOBYTE(v2) = IsDesktopWindow((__int64)a1);
@@ -39,8 +37,8 @@ void __fastcall TrackLayeredZorder(struct tagWND *a1)
   {
     v4 = *NextLayeredWindow;
   }
-  v11 = *(Gre::Base **)a1;
-  UserSessionState = W32GetUserSessionState(v7, v6, v9, v10);
-  GreZorderSprite(*(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 40LL), v11, v4, v8);
+  v9 = *(Gre::Base **)a1;
+  UserSessionState = W32GetUserSessionState(v7, v6);
+  GreZorderSprite(*(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 40LL), v9, v4, v8);
   ReorderChildrenSpriteList(a1, (Gre::Base **)a1);
 }

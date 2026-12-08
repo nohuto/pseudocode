@@ -71,7 +71,7 @@ __int64 __fastcall InteractiveControlDefaultScroller::GenerateWheelMessage(
     *(_DWORD *)((char *)&v24 + 2) = 67109376;
     WORD3(v24) = a2;
     QuadPart = PerformanceCounter.QuadPart;
-    InputTraceLogging::Mouse::InjectInput(5, PerformanceCounter.QuadPart);
+    InputTraceLogging::Mouse::InjectInput(5);
     UserSessionSwitchLeaveCrit(v15, v14);
     HIDWORD(v24) = v21;
     LODWORD(v25) = v22;

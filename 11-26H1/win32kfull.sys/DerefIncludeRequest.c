@@ -9,31 +9,24 @@
  *     FreeHidTLCInfo
  */
 
-void __fastcall DerefIncludeRequest(
-        struct tagPROCESS_HID_REQUEST *a1,
-        struct tagPROCESS_HID_TABLE *a2,
-        __int64 a3,
-        int a4)
+void __fastcall DerefIncludeRequest(struct tagPROCESS_HID_REQUEST *a1, struct tagPROCESS_HID_TABLE *a2, int a3, int a4)
 {
-  int v5; // r14d
   struct tagPROCESS_HID_TABLE *v6; // rsi
   __int64 UserSessionState; // rax
   __int64 v9; // rbx
   __int64 v10; // rax
   int v12; // eax
   int v13; // eax
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
-  __int64 v17; // rax
-  __int64 v18; // rcx
-  _BYTE v19[16]; // [rsp+28h] [rbp-50h] BYREF
-  tagObjLock *v20; // [rsp+38h] [rbp-40h]
-  char v21; // [rsp+48h] [rbp-30h]
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rax
+  __int64 v17; // rcx
+  _BYTE v18[16]; // [rsp+28h] [rbp-50h] BYREF
+  tagObjLock *v19; // [rsp+38h] [rbp-40h]
+  char v20; // [rsp+48h] [rbp-30h]
 
-  v5 = a3;
   v6 = a2;
-  if ( (_DWORD)a3 )
+  if ( a3 )
   {
     v13 = *((_DWORD *)a2 + 25);
     if ( (v13 & 0x100) != 0 && *((_WORD *)a1 + 8) == 1 && *((_WORD *)a1 + 9) == 2 )
@@ -63,7 +56,7 @@ void __fastcall DerefIncludeRequest(
   }
   else
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)a1, (_DWORD)a2, a3);
+    UserSessionState = W32GetUserSessionState(a1, a2);
     v9 = 0LL;
     if ( *(struct _KTHREAD **)(UserSessionState + 104) != KeGetCurrentThread() )
     {
@@ -75,11 +68,11 @@ void __fastcall DerefIncludeRequest(
     {
       if ( a4 )
       {
-        v18 = *((_QWORD *)a1 + 3);
-        LODWORD(a2) = *(_DWORD *)(v18 + 20) | *(_DWORD *)(v18 + 24) | *(_DWORD *)(v18 + 32) | *(_DWORD *)(v18 + 36);
-        if ( !(_DWORD)a2 )
+        v17 = *((_QWORD *)a1 + 3);
+        a2 = (struct tagPROCESS_HID_TABLE *)(*(_DWORD *)(v17 + 20) | *(_DWORD *)(v17 + 24) | (unsigned int)(*(_DWORD *)(v17 + 32) | *(_DWORD *)(v17 + 36)));
+        if ( !(*(_DWORD *)(v17 + 20) | *(_DWORD *)(v17 + 24) | *(_DWORD *)(v17 + 32) | *(_DWORD *)(v17 + 36)) )
         {
-          FreeHidTLCInfo((_QWORD *)v18, 0, a3);
+          FreeHidTLCInfo((_QWORD *)v17, (__int64)a2);
         }
       }
     }
@@ -92,20 +85,19 @@ void __fastcall DerefIncludeRequest(
   if ( (v12 & 1) != 0 )
   {
     *((_DWORD *)a1 + 5) = v12 & 0xFFFFFFFE;
-    if ( !v5 )
+    if ( !a3 )
     {
       --*((_DWORD *)v6 + 20);
       DomainSharedRecursive<>::DomainExclusiveRecursive<>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>(
-        (__int64)v19,
-        (int)a2,
-        a3);
-      v17 = W32GetUserSessionState(v15, v14, v16);
-      --*(_DWORD *)(v17 + 17896);
-      if ( v21 )
+        (__int64)v18,
+        (__int64)a2);
+      v16 = W32GetUserSessionState(v15, v14);
+      --*(_DWORD *)(v16 + 17896);
+      if ( v20 )
       {
-        if ( v20 )
+        if ( v19 )
         {
-          tagObjLock::UnLockExclusive(v20);
+          tagObjLock::UnLockExclusive(v19);
         }
       }
     }

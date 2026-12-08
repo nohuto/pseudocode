@@ -73,7 +73,7 @@ __int64 __fastcall MiChargeSegmentCommit(__int64 *a1, __int64 *a2, __int64 a3)
   --CurrentThread->SpecialApcDisable;
   v35 = (unsigned int *)(v3 + 44);
   v39 = (__int64 *)(v8 + 8 * v7);
-  v10 = KeAbPreAcquire(v5 + 40, 0LL, 0LL);
+  v10 = KeAbPreAcquire(v5 + 40, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
   {

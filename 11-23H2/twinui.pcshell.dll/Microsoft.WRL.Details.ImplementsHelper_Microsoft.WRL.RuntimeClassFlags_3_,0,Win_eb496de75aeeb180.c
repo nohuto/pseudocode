@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   else
   {
-    if ( InlineIsEqualGUID(v2, &_uuidof__AUIWeakReferenceSource_Details_Platform__, v3, 0LL)
+    if ( InlineIsEqualGUID(v2, &_uuidof__AUIWeakReferenceSource_Details_Platform__)
       || InlineIsEqualGUID(v5, &GUID_45736833_b342_4e3e_805c_96b9f5f79247) )
     {
       *v6 = v8;

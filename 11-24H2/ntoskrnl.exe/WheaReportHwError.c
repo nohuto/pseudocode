@@ -210,7 +210,7 @@ LABEL_63:
       }
       else if ( !v4 )
       {
-        WheaRecoveryBugCheck(v14 + 40, (__int64)(v11 + 24), (__int64)ErrorPacket);
+        WheaRecoveryBugCheck(v14 + 40, (__int64)(v11 + 24));
         return v2;
       }
       if ( (*(_DWORD *)(v14 + 24) & 1) != 0

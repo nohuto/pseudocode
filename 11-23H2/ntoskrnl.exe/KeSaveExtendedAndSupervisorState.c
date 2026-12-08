@@ -19,7 +19,7 @@ __int64 __fastcall KeSaveExtendedAndSupervisorState(ULONG_PTR BugCheckParameter3
   struct _KTHREAD *CurrentThread; // r14
   bool v5; // zf
   unsigned __int8 v6; // r13
-  __int64 SparePtr; // r8
+  _BYTE *SparePtr; // r8
   unsigned __int64 v8; // rbp
   unsigned int *v9; // rax
   __int64 result; // rax
@@ -61,11 +61,11 @@ LABEL_31:
 LABEL_29:
   v6 = CurrentIrql + 1;
 LABEL_9:
-  SparePtr = (__int64)CurrentThread->WaitBlock[1].SparePtr;
+  SparePtr = CurrentThread->WaitBlock[1].SparePtr;
   v8 = (SharedUserData.XState.EnabledFeatures | BugCheckParameter3) & 0xFFFFFFFFFFFFFFFCuLL;
-  if ( SparePtr && *(_BYTE *)(SparePtr + 16) > v6 )
+  if ( SparePtr && SparePtr[16] > v6 )
   {
-    KeBugCheckEx(0x131u, 2uLL, *(unsigned __int8 *)(SparePtr + 16), v6, 0LL);
+    KeBugCheckEx(0x131u, 2uLL, (unsigned __int8)SparePtr[16], v6, 0LL);
   }
   if ( !v8 )
   {
@@ -78,7 +78,7 @@ LABEL_9:
   {
     goto LABEL_12;
   }
-  if ( !SparePtr || *(_BYTE *)(SparePtr + 16) != v6 )
+  if ( !SparePtr || SparePtr[16] != v6 )
   {
     CurrentPrcb = KeGetCurrentPrcb();
     memset(&CurrentPrcb->ExtendedState->Header, 0, sizeof(CurrentPrcb->ExtendedState->Header));
@@ -114,7 +114,7 @@ LABEL_14:
   }
   if ( CurrentIrql != 2 || (SharedUserData.XState.ControlFlags & 2) == 0 )
   {
-    RtlXSave(*(_DWORD **)(a2 + 40), v8, SparePtr);
+    RtlXSave(*(_DWORD **)(a2 + 40), v8);
 LABEL_20:
     CurrentThread->WaitBlock[1].SparePtr = (PVOID)a2;
     if ( !CurrentIrql )

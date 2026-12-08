@@ -49,14 +49,14 @@ __int64 __fastcall CPostBootReminder_CreateInstance(__int64 a1, _DWORD *a2, __in
       v5 = 0;
       v9 = v6;
     }
-    else if ( InlineIsEqualGUID(v8, &GUID_8e282aae_ace9_4821_83ad_849c1d08939d, v6 + 8) )
+    else if ( InlineIsEqualGUID(v8, &GUID_8e282aae_ace9_4821_83ad_849c1d08939d) )
     {
       *a3 = v9;
       v5 = 0;
     }
     else
     {
-      if ( InlineIsEqualGUID(a2, &GUID_7307055c_b24a_486b_9f25_163e597a28a9, v9 + 8) )
+      if ( InlineIsEqualGUID(a2, &GUID_7307055c_b24a_486b_9f25_163e597a28a9) )
       {
         *a3 = v9;
         v5 = 0;

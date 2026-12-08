@@ -8,38 +8,34 @@
 
 __int64 __fastcall winrt::implements<winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Internal::Shell::RegistrationData>>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
-  __int64 v5; // rax
-  _QWORD *v6; // rcx
-  __int64 v7; // r8
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  __int64 v4; // rax
+  _QWORD *v5; // rcx
+  __int64 v6; // r8
 
   if ( winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>>,
-         a3,
-         a1) )
+         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>>) )
   {
-    v5 = v4 + 16;
-    return v5 & -(__int64)(v4 != 0);
+    v4 = v3 + 16;
+    return v4 & -(__int64)(v3 != 0);
   }
   if ( winrt::operator==(
-         v3,
-         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::Shell::RegistrationData>>,
-         0LL) )
+         v2,
+         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::Shell::RegistrationData>>) )
   {
-    v5 = v4 + 24;
-    return v5 & -(__int64)(v4 != 0);
+    v4 = v3 + 24;
+    return v4 & -(__int64)(v3 != 0);
   }
   if ( winrt::operator==(
-         v6,
+         v5,
          winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Internal::Shell::RegistrationData>>) )
   {
-    v5 = v4 + 32;
-    return v5 & -(__int64)(v4 != 0);
+    v4 = v3 + 32;
+    return v4 & -(__int64)(v3 != 0);
   }
-  return v7;
+  return v6;
 }

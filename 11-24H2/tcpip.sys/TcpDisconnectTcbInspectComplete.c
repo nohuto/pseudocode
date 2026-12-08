@@ -27,12 +27,11 @@ PVOID __fastcall TcpDisconnectTcbInspectComplete(__int64 a1, __int64 a2, unsigne
   unsigned int v15; // edi
   __int64 v16; // rdx
   __int64 v17; // r8
-  __int64 v18; // rdx
-  int v20; // [rsp+48h] [rbp-80h]
-  int v21; // [rsp+58h] [rbp-70h]
+  int v19; // [rsp+48h] [rbp-80h]
+  int v20; // [rsp+58h] [rbp-70h]
   KIRQL NewIrql; // [rsp+70h] [rbp-58h]
-  ADDRESS_FAMILY v23; // [rsp+72h] [rbp-56h]
-  GUID v25; // [rsp+78h] [rbp-50h] BYREF
+  ADDRESS_FAMILY v22; // [rsp+72h] [rbp-56h]
+  GUID v24; // [rsp+78h] [rbp-50h] BYREF
 
   v5 = KfRaiseIrql(2u);
   NewIrql = v5;
@@ -43,13 +42,13 @@ PVOID __fastcall TcpDisconnectTcbInspectComplete(__int64 a1, __int64 a2, unsigne
     {
       v7 = 23;
       v8 = (__int64 *)(a1 + 24);
-      v23 = 23;
+      v22 = 23;
     }
     else
     {
       v8 = (__int64 *)(a1 + 24);
-      v23 = *(_WORD *)(*(_QWORD *)(a1 + 24) + 24LL);
-      v7 = v23;
+      v22 = *(_WORD *)(*(_QWORD *)(a1 + 24) + 24LL);
+      v7 = v22;
     }
     ProcessId = (unsigned __int8)PsGetProcessId(*(PEPROCESS *)(a1 + 848));
     v10 = InetFormatSockAddrAtDispatchLevel(
@@ -59,9 +58,9 @@ PVOID __fastcall TcpDisconnectTcbInspectComplete(__int64 a1, __int64 a2, unsigne
             *(const IN_ADDR **)(*(_QWORD *)(a1 + 32) + 16LL),
             *(SCOPE_ID *)(*(_QWORD *)(a1 + 32) + 8LL),
             *(_WORD *)(a1 + 118));
-    *(_QWORD *)v25.Data4 = 0LL;
-    *(_QWORD *)&v25.Data1 = a1;
-    v11 = SOCKADDR_SIZE(v23);
+    *(_QWORD *)v24.Data4 = 0LL;
+    *(_QWORD *)&v24.Data1 = a1;
+    v11 = SOCKADDR_SIZE(v22);
     v12 = v6 != 0;
     v13 = v11;
     InetFormatLocalSockAddrAtDispatchLevel(*v8, v12, **(_QWORD **)(a1 + 32), *(_WORD *)(a1 + 116));
@@ -70,16 +69,16 @@ PVOID __fastcall TcpDisconnectTcbInspectComplete(__int64 a1, __int64 a2, unsigne
     McTemplateK0qbr0qbr2qqqpxt_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       v16,
-      &v25,
+      &v24,
       v14,
       v17,
       v13,
       (__int64)v10,
       a3,
       ProcessId,
-      v20,
+      v19,
       a1,
-      v21,
+      v20,
       1);
     v5 = NewIrql;
   }
@@ -89,5 +88,5 @@ PVOID __fastcall TcpDisconnectTcbInspectComplete(__int64 a1, __int64 a2, unsigne
   }
   KeLowerIrql(v5);
   (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))a2)(*(_QWORD *)(a2 + 8), v15, *(_QWORD *)(a2 + 56));
-  return TcpDereferenceTcb(a1, v18);
+  return TcpDereferenceTcb(a1);
 }

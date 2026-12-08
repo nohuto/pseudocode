@@ -42,12 +42,12 @@ void __fastcall xxxUpdateGlobalsAndSendKeyEvent(
 {
   struct tagTHREADINFO *v12; // r13
   __int16 v15; // bp
-  int v16; // r14d
+  unsigned int v16; // r14d
   int v17; // edi
   __int64 v18; // rax
   __int64 v19; // rbx
   __int64 v20; // rax
-  unsigned int v21; // esi
+  unsigned __int8 v21; // si
   __int64 v22; // rcx
   __int64 v23; // rdx
   __int64 v24; // rcx
@@ -64,20 +64,27 @@ void __fastcall xxxUpdateGlobalsAndSendKeyEvent(
   __int16 v35; // di
   __int64 v36; // rax
   __int64 v37; // [rsp+20h] [rbp-C8h]
-  int v38; // [rsp+84h] [rbp-64h]
-  int v39; // [rsp+88h] [rbp-60h] BYREF
-  __int64 v40; // [rsp+90h] [rbp-58h] BYREF
-  _QWORD v41[10]; // [rsp+98h] [rbp-50h] BYREF
-  __int16 v42; // [rsp+F0h] [rbp+8h]
-  unsigned int v46; // [rsp+140h] [rbp+58h]
+  __int64 v38; // [rsp+28h] [rbp-C0h]
+  __int64 v39; // [rsp+30h] [rbp-B8h]
+  __int64 v40; // [rsp+38h] [rbp-B0h]
+  __int64 v41; // [rsp+40h] [rbp-A8h]
+  __int64 v42; // [rsp+48h] [rbp-A0h]
+  __int64 v43; // [rsp+58h] [rbp-90h]
+  __int64 v44; // [rsp+70h] [rbp-78h]
+  int v45; // [rsp+84h] [rbp-64h]
+  int v46; // [rsp+88h] [rbp-60h] BYREF
+  __int64 v47; // [rsp+90h] [rbp-58h] BYREF
+  _QWORD v48[10]; // [rsp+98h] [rbp-50h] BYREF
+  unsigned __int16 v49; // [rsp+F0h] [rbp+8h]
+  unsigned int v53; // [rsp+140h] [rbp+58h]
 
   v12 = gptiCurrent;
   v15 = a1 & 0x100;
   v16 = a1 & 0x8000;
-  v42 = a1 & 0x100;
+  v49 = a1 & 0x100;
   v17 = (unsigned __int16)((v16 != 0) + 256);
-  v38 = v17;
-  v39 = 0;
+  v45 = v17;
+  v46 = 0;
   if ( a11 )
   {
     v18 = *a11;
@@ -86,27 +93,27 @@ void __fastcall xxxUpdateGlobalsAndSendKeyEvent(
   {
     v18 = 0LL;
   }
-  v41[0] = v18;
-  v46 = 0;
-  v40 = -1LL;
+  v48[0] = v18;
+  v53 = 0;
+  v47 = -1LL;
   if ( a8 )
   {
     if ( a10 )
     {
       v19 = *(_QWORD *)a10;
-      v46 = *(_DWORD *)(a10 + 8);
+      v53 = *(_DWORD *)(a10 + 8);
     }
     else
     {
       v20 = *((_QWORD *)gptiCurrent + 54);
       v19 = *(_QWORD *)(v20 + 896);
-      v46 = *(_DWORD *)(v20 + 12) >> 31;
+      v53 = *(_DWORD *)(v20 + 12) >> 31;
       v17 = (unsigned __int16)((a1 < 0) + 256);
     }
   }
   else
   {
-    v19 = v40;
+    v19 = v47;
   }
   v21 = CKeyboardProcessor::HandleLeftRightVKs(a1);
   if ( (*(_BYTE *)(SGDGetUserSessionState(v22) + 14060) & 0x10) != 0 )
@@ -115,13 +122,13 @@ void __fastcall xxxUpdateGlobalsAndSendKeyEvent(
     v23 = 4LL;
     if ( (*(_BYTE *)(v25 + 14060) & 4) == 0 )
     {
-      v38 = v17 + 4;
+      v45 = v17 + 4;
     }
   }
   if ( gptiBlockInput && (struct tagTHREADINFO *)gptiBlockInput != v12 )
   {
-    LODWORD(v40) = 0;
-    if ( !(unsigned int)ApiSetEditionIsSAS(a1, (__int64)&v40) )
+    LODWORD(v47) = 0;
+    if ( !(unsigned int)ApiSetEditionIsSAS(a1, (__int64)&v47) )
     {
       v30 = 2LL;
 LABEL_41:
@@ -142,7 +149,7 @@ LABEL_41:
       }
     }
   }
-  if ( (_BYTE)v21 != (_BYTE)a1 )
+  if ( v21 != (_BYTE)a1 )
   {
     if ( (!v16
        || ((unsigned __int8)(1 << (2 * ((a1 ^ 1) & 3))) & *(_BYTE *)(((unsigned __int64)((unsigned __int8)a1 ^ 1u) >> 2)
@@ -152,7 +159,7 @@ LABEL_41:
     {
       UpdateAsyncKeyState(v26, v21, v16 != 0);
     }
-    v15 = v42;
+    v15 = v49;
   }
   UpdateAsyncKeyState(v26, a1, v16 != 0);
   if ( gfEnableHexNumpad )
@@ -167,12 +174,10 @@ LABEL_41:
       }
     }
   }
-  if ( !v16
-    && ((_BYTE)v21 == 20 || (unsigned __int8)(v21 + 112) <= 1u || (_BYTE)v21 == 21 && (GetActiveHKL() & 0x3FF) == 0x11) )
+  if ( !v16 && (v21 == 20 || (unsigned __int8)(v21 + 112) <= 1u || v21 == 21 && (GetActiveHKL() & 0x3FF) == 0x11) )
   {
     UpdateKeyLights(a8);
-    LODWORD(v37) = 0;
-    xxxWindowEvent(2147483654LL, 0LL, v21, 0LL, v37);
+    xxxWindowEvent(2147483654LL);
   }
   if ( gptiForeground )
   {
@@ -182,12 +187,12 @@ LABEL_41:
   {
     v29 = 0;
   }
-  if ( (unsigned int)ApiSetEditionHandleAltTabCancel(v19, v46, (__int64)v12, v16, v21, a8, v29) )
+  if ( (unsigned int)ApiSetEditionHandleAltTabCancel(v19, v53, (__int64)v12, v16, v21, a8, v29) )
   {
     v30 = 4LL;
     goto LABEL_41;
   }
-  if ( (unsigned int)ApiSetEditionDoHotKeys(v21, a1, v16, v29, (__int64)v41, (__int64)&v39) )
+  if ( (unsigned int)ApiSetEditionDoHotKeys(v21, a1, v16, v29, (__int64)v48, (__int64)&v46) )
   {
     if ( (unsigned int)dword_1C027F830 > 4 && tlgKeywordOn((__int64)&dword_1C027F830, 0x4000LL) )
     {
@@ -197,7 +202,7 @@ LABEL_41:
     }
     return;
   }
-  if ( !(unsigned int)ApiSetEditionIsGpqForegroundAccessibleExplicit(a8, (__int64)v12, v19, v46) )
+  if ( !(unsigned int)ApiSetEditionIsGpqForegroundAccessibleExplicit(a8, (__int64)v12, v19, v53) )
   {
     v30 = 0LL;
     goto LABEL_41;
@@ -208,22 +213,22 @@ LABEL_41:
     {
       v32 = a6;
     }
-    if ( (unsigned int)ApiSetEditionHandleRawInput(a3, a9, v21, a1, v38, v32, a2, a1, v16, a5) )
+    if ( (unsigned int)ApiSetEditionHandleRawInput(a3, a9, v21, a1, v45, v32, a2, a1, v16, a5) )
     {
       v30 = 5LL;
       goto LABEL_41;
     }
   }
-  if ( v39 )
+  if ( v46 )
   {
     v30 = 6LL;
     goto LABEL_41;
   }
   if ( (*(_BYTE *)(SGDGetUserSessionState(v31) + 13996) & 0x10) == 0
     || (v34 = SGDGetUserSessionState(v33), v33 = 4LL, (*(_BYTE *)(v34 + 13996) & 4) != 0)
-    || (_BYTE)v21 == 23 )
+    || v21 == 23 )
   {
-    if ( (_BYTE)v21 == 18 )
+    if ( v21 == 18 )
     {
       if ( v16 )
       {
@@ -232,7 +237,7 @@ LABEL_41:
         {
           v35 = (v16 != 0) + 256;
         }
-        ApiSetEditionHandleAltTab(v21, a2, v42, a3, a4, (__int64)v41, a5, v35);
+        ApiSetEditionHandleAltTab(v21, a2, v49, a3, a4, (__int64)v48, a5, v35);
         goto LABEL_73;
       }
       gppiLockSFW = 0LL;
@@ -241,10 +246,10 @@ LABEL_41:
   }
   else
   {
-    v42 |= 0x2000u;
+    v49 |= 0x2000u;
     v35 = (v16 != 0) + 260;
     v36 = SGDGetUserSessionState(4LL);
-    if ( (_BYTE)v21 == 18 )
+    if ( v21 == 18 )
     {
       *(_DWORD *)(v36 + 13816) = 1;
       if ( !v16 )
@@ -258,9 +263,33 @@ LABEL_41:
     }
   }
 LABEL_73:
-  if ( a8 && HIDWORD(v41[0]) == 4 && a6 )
+  if ( a8 && HIDWORD(v48[0]) == 4 && a6 )
   {
     a4 = *(unsigned __int16 *)(a6 + 6);
   }
-  ApiSetEditionHandleAndPostKeyEvent(a8, v19, v46, v16, v21, v29, a2, a1, v42, a7, (__int64)v41, a3, a5, a4, v35, a12);
+  LOWORD(v44) = v35;
+  LODWORD(v43) = a3;
+  LOWORD(v42) = a7;
+  LOWORD(v41) = v49;
+  LOWORD(v40) = a1;
+  LOWORD(v39) = a2;
+  LODWORD(v38) = v29;
+  LOBYTE(v37) = v21;
+  ApiSetEditionHandleAndPostKeyEvent(
+    a8,
+    v19,
+    v53,
+    v16,
+    v37,
+    v38,
+    v39,
+    v40,
+    v41,
+    v42,
+    (__int64)v48,
+    v43,
+    a5,
+    a4,
+    v44,
+    a12);
 }

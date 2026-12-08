@@ -18,11 +18,10 @@ void __fastcall wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,167772
   void **v5; // rsi
   void *v6; // rbx
   HANDLE v7; // rax
-  __int64 v8; // r8
-  __int64 v9; // rdx
-  void (*v10)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *); // r8
-  _RTL_RUN_ONCE *v11; // [rsp+20h] [rbp-28h] BYREF
-  int v12; // [rsp+28h] [rbp-20h]
+  __int64 v8; // rdx
+  void (*v9)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *); // r8
+  _RTL_RUN_ONCE *v10; // [rsp+20h] [rbp-28h] BYREF
+  int v11; // [rsp+28h] [rbp-20h]
   BOOL fPending; // [rsp+50h] [rbp+8h] BYREF
   LPVOID Context; // [rsp+58h] [rbp+10h] BYREF
 
@@ -55,7 +54,7 @@ void __fastcall wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,167772
     if ( __std_init_once_begin_initialize(&`ThemeSettingsLogging::Instance'::`2'::wrapper, 0, &fPending, &Context)
       && fPending )
     {
-      v11 = &`ThemeSettingsLogging::Instance'::`2'::wrapper;
+      v10 = &`ThemeSettingsLogging::Instance'::`2'::wrapper;
       Context = &qword_18042D558;
       qword_18042D558 = (__int64)&ImmersiveColorTelemetry::`vftable';
       qword_18042D560 = 0LL;
@@ -63,10 +62,10 @@ void __fastcall wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,167772
       dword_18042D56C = 0;
       qword_18042D570 = (__int64)&`ThemeSettingsLogging::StaticHandle::StaticHandle'::`2'::__hInner;
       atexit(_lambda_12ff2636a79e3bb46950aa2eef33891e_::_lambda_invoker_cdecl_);
-      v12 = 0;
-      wil::details::static_lazy<DelayAllocateTLSLogging>::Completer::~Completer(&v11, v9, v10);
+      v11 = 0;
+      wil::details::static_lazy<DelayAllocateTLSLogging>::Completer::~Completer(&v10, v8, v9);
     }
-    _tlgWriteActivityAutoStop<70368744177664,5>(*((_DWORD **)Context + 1), a1 + 8, v8);
+    _tlgWriteActivityAutoStop<70368744177664,5>(*((_DWORD **)Context + 1), a1 + 8);
   }
   *(_DWORD *)a1 = 3;
 }

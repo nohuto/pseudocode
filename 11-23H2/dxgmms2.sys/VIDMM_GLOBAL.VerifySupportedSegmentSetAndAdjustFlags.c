@@ -80,15 +80,7 @@ unsigned __int8 __fastcall VIDMM_GLOBAL::VerifySupportedSegmentSetAndAdjustFlags
   if ( (~*(_DWORD *)(v10 + v12 + 24) & a3) != 0 )
   {
     WdLogSingleEntry1(1LL, 12746LL);
-    DxgkLogInternalTriageEvent(
-      v31,
-      0x40000LL,
-      v32,
-      (__int64)L"Specified write segment set reference invalid segment.\n",
-      12746LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v31, 0x40000LL, v32);
     return 0;
   }
   v14 = 0;
@@ -150,15 +142,7 @@ LABEL_42:
   if ( (a4->Value & 0x40000) != 0 && !v20 )
   {
     WdLogSingleEntry1(1LL, 12760LL);
-    DxgkLogInternalTriageEvent(
-      v33,
-      0x40000LL,
-      v34,
-      (__int64)L"CpuVisibleOnDemand allocations only support aperture segments.\n",
-      12760LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v33, 0x40000LL, v34);
     return 0;
   }
   if ( (a4->Value & 0x20000) != 0 )
@@ -168,15 +152,7 @@ LABEL_42:
       if ( v21 )
       {
         WdLogSingleEntry1(1LL, 12807LL);
-        DxgkLogInternalTriageEvent(
-          v38,
-          0x40000LL,
-          v39,
-          (__int64)L"HardwareProtected allocations in aperture segments are not supported.\n",
-          12807LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v38, 0x40000LL, v39);
         return 0;
       }
       v40 = *(_DWORD *)(v13 + 28);
@@ -188,29 +164,13 @@ LABEL_42:
           if ( a5 > *(_QWORD *)(v42 + 392) )
           {
             WdLogSingleEntry1(1LL, 12820LL);
-            DxgkLogInternalTriageEvent(
-              v45,
-              0x40000LL,
-              v46,
-              (__int64)L"HardwareProtected allocation size is greater than a supported segment VPR range size.\n",
-              12820LL,
-              0LL,
-              0LL,
-              0LL);
+            DxgkLogInternalTriageEvent(v45, 0x40000LL, v46);
             return 0;
           }
           if ( (*(_DWORD *)(v42 + 80) & 0x20) != 0 )
           {
             WdLogSingleEntry1(1LL, 12825LL);
-            DxgkLogInternalTriageEvent(
-              v43,
-              0x40000LL,
-              v44,
-              (__int64)L"HardwareProtected allocations are not supported in pitch aligned segments.\n",
-              12825LL,
-              0LL,
-              0LL,
-              0LL);
+            DxgkLogInternalTriageEvent(v43, 0x40000LL, v44);
             return 0;
           }
         }
@@ -223,15 +183,7 @@ LABEL_42:
       if ( (v35 & 0x10) == 0 )
       {
         WdLogSingleEntry1(1LL, 12799LL);
-        DxgkLogInternalTriageEvent(
-          v36,
-          0x40000LL,
-          v37,
-          (__int64)L"HardwareProtected allocations must be in segments which support VPR.\n",
-          12799LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v36, 0x40000LL, v37);
         return 0;
       }
       if ( g_IsInternalReleaseOrDbg )
@@ -268,29 +220,13 @@ LABEL_25:
     if ( !a6 )
     {
       WdLogSingleEntry1(1LL, 12847LL);
-      DxgkLogInternalTriageEvent(
-        v47,
-        0x40000LL,
-        v48,
-        (__int64)L"Must specified PitchAlignedSize on allocation supported in PitchedAlign segment.\n",
-        12847LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v47, 0x40000LL, v48);
       return 0;
     }
     if ( a6 < a5 )
     {
       WdLogSingleEntry1(1LL, 12853LL);
-      DxgkLogInternalTriageEvent(
-        v49,
-        0x40000LL,
-        v50,
-        (__int64)L"PitchAlignedSize must be greater or equal to Size.\n",
-        12853LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v49, 0x40000LL, v50);
       return 0;
     }
     v26 = a8;
@@ -324,16 +260,7 @@ LABEL_25:
         {
 LABEL_72:
           WdLogSingleEntry1(1LL, 12883LL);
-          DxgkLogInternalTriageEvent(
-            v51,
-            0x40000LL,
-            v52,
-            (__int64)L"Cached allocations must only support cache coherent segments on adapters                           "
-                      "           which have cache coherent aperture segments available.\n",
-            12883LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v51, 0x40000LL, v52);
           return 0;
         }
       }
@@ -341,16 +268,7 @@ LABEL_72:
     else if ( (*(_DWORD *)(*((_QWORD *)this + 3) + 436LL) & 8) == 0 && !v64 )
     {
       WdLogSingleEntry1(1LL, 12890LL);
-      DxgkLogInternalTriageEvent(
-        v53,
-        0x40000LL,
-        v54,
-        (__int64)L"Cached allocations must only support aperture segments on adapters                                     "
-                  " which do not have any cache coherent aperture segments.\n",
-        12890LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v53, 0x40000LL, v54);
       return 0;
     }
   }
@@ -363,16 +281,7 @@ LABEL_72:
         if ( a7 && (Value & 1) != 0 && !v64 )
         {
           WdLogSingleEntry1(1LL, 12927LL);
-          DxgkLogInternalTriageEvent(
-            v61,
-            0x40000LL,
-            v62,
-            (__int64)L"Context allocations can only be used in combination                        with CpuVisible if the s"
-                      "upported segment                        set contains exclusively aperture segment.\n",
-            12927LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v61, 0x40000LL, v62);
           return 0;
         }
         else
@@ -384,46 +293,21 @@ LABEL_72:
       else
       {
         WdLogSingleEntry1(1LL, 12915LL);
-        DxgkLogInternalTriageEvent(
-          v59,
-          0x40000LL,
-          v60,
-          (__int64)L"History buffer can only be allocated from an aperture segment.\n",
-          12915LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v59, 0x40000LL, v60);
         return 0;
       }
     }
     else
     {
       WdLogSingleEntry1(1LL, 12908LL);
-      DxgkLogInternalTriageEvent(
-        v57,
-        0x40000LL,
-        v58,
-        (__int64)L"Cross adapter allocations must use only aperture segment.",
-        12908LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v57, 0x40000LL, v58);
       return 0;
     }
   }
   else
   {
     WdLogSingleEntry1(1LL, 12901LL);
-    DxgkLogInternalTriageEvent(
-      v55,
-      0x40000LL,
-      v56,
-      (__int64)L"Shareable can only be used in combination                            with CpuVisible if the supported seg"
-                "ment                            set contains exclusively aperture segments.\n",
-      12901LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v55, 0x40000LL, v56);
     return 0;
   }
   return result;

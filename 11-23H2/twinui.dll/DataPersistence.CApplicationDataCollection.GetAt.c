@@ -15,10 +15,7 @@ __int64 __fastcall DataPersistence::CApplicationDataCollection::GetAt(
   *a4 = 0LL;
   if ( (unsigned __int64)a2 < *((_QWORD *)this + 3) )
   {
-    return Microsoft::WRL::ComPtr<IShellTaskScheduler>::CopyTo(
-             (_QWORD *)(*((_QWORD *)this + 2) + 8LL * a2),
-             (__int64)a3,
-             (__int64)a4);
+    return Microsoft::WRL::ComPtr<IShellTaskScheduler>::CopyTo((_QWORD *)(*((_QWORD *)this + 2) + 8LL * a2));
   }
   else
   {

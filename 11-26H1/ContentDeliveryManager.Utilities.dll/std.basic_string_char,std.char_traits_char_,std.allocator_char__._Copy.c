@@ -43,13 +43,13 @@ const void **__fastcall std::string::_Copy(const void **Src, unsigned __int64 a2
   }
   try
   {
-    v8 = std::_Allocate<char>(v5 + 1, 0LL);
+    v8 = std::_Allocate<char>(v5 + 1);
   }
   catch ( ... )
   {
     try
     {
-      v18 = std::_Allocate<char>(a2 + 1, 0LL);
+      v18 = std::_Allocate<char>(a2 + 1);
     }
     catch ( ... )
     {

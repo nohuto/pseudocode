@@ -90,13 +90,13 @@ LABEL_6:
     }
     if ( v25 )
     {
-      PsDereferencePartition(v25, 1883458893LL);
+      PsDereferencePartition(v25);
     }
     v7 = (HIBYTE(v20[0]) & 1) << 24;
   }
   if ( v25 )
   {
-    PsDereferencePartition(v25, 1883458893LL);
+    PsDereferencePartition(v25);
   }
   return (unsigned int)SectionPacket;
 }

@@ -15,9 +15,8 @@ ULONG NtUserGetCaretBlinkTime(void)
   _QWORD *v4; // rdi
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // rax
-  __int64 v9; // rcx
+  __int64 v7; // rax
+  __int64 v8; // rcx
 
   EnterSharedCrit(0LL, 1LL);
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v0);
@@ -33,16 +32,16 @@ ULONG NtUserGetCaretBlinkTime(void)
   {
     goto LABEL_7;
   }
-  v8 = PsGetCurrentProcessWin32Process(v6);
-  v9 = v8;
-  if ( v8 )
+  v7 = PsGetCurrentProcessWin32Process(v6);
+  v8 = v7;
+  if ( v7 )
   {
-    v9 = ((unsigned __int128)-(__int128)*(unsigned __int64 *)v8 >> 64) & v8;
+    v8 = ((unsigned __int128)-(__int128)*(unsigned __int64 *)v7 >> 64) & v7;
   }
-  if ( (unsigned int)CheckGrantedAccess(*(_DWORD *)(v9 + 688), 2u) )
+  if ( (unsigned int)CheckGrantedAccess(*(_DWORD *)(v8 + 688), 2u) )
   {
 LABEL_7:
-    v6 = *(_QWORD *)(W32GetUserSessionState(v6, v5, v7) + 21040);
+    v6 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 21040);
     v3 = *(_DWORD *)(v6 + 4984);
   }
   UserSessionSwitchLeaveCrit(v6, v5);

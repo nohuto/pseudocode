@@ -25,7 +25,7 @@ void __fastcall KiAvailableCpusPartitionWorkItemCallback(__int64 a1)
   v7 = 0;
   if ( a1 == KiSystemCpuPartition )
   {
-    v2 = KeAbPreAcquire((__int64)&KiAvailableCpusSubscriptionLock, 0LL, 0LL);
+    v2 = KeAbPreAcquire((__int64)&KiAvailableCpusSubscriptionLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&KiAvailableCpusSubscriptionLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(

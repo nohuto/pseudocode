@@ -16,7 +16,7 @@ __int64 __fastcall MiInitializeImageSectionLocks(__int64 a1)
   __int64 v4; // rbx
   PIMAGE_NT_HEADERS v5; // rax
   unsigned int NumberOfSections; // ebp
-  _DWORD *v7; // rdi
+  char *v7; // rdi
   _DWORD *v8; // r14
   unsigned int v9; // r15d
   __int64 result; // rax
@@ -33,7 +33,7 @@ __int64 __fastcall MiInitializeImageSectionLocks(__int64 a1)
   v4 = BaseLoaderPortion;
   v5 = RtlImageNtHeader(v3);
   NumberOfSections = v5->FileHeader.NumberOfSections;
-  v7 = (_DWORD *)((char *)&v5->OptionalHeader.Magic + v5->FileHeader.SizeOfOptionalHeader);
+  v7 = (char *)&v5->OptionalHeader + v5->FileHeader.SizeOfOptionalHeader;
   *(_QWORD *)(v4 + 288) = v7;
   v8 = *(_DWORD **)(v4 + 200);
   v9 = 0;
@@ -43,14 +43,11 @@ __int64 __fastcall MiInitializeImageSectionLocks(__int64 a1)
     PteAddress = MiGetPteAddress((unsigned __int64)v3);
     do
     {
-      *v8 = (MiGetPteAddress(
-               (unsigned __int64)v3 + (unsigned int)v7[3],
-               *(unsigned int *)((char *)v7 + (-(__int64)(v7[4] < v7[2]) & 0xFFFFFFFFFFFFFFF8uLL) + 16))
-           - PteAddress) >> 3;
+      *v8 = (MiGetPteAddress((unsigned __int64)v3 + *((unsigned int *)v7 + 3)) - PteAddress) >> 3;
       v16 = MiGetPteAddress(((v15 & (v14 + v13 + v12 - 1)) + 4095) & 0xFFFFFFFFFFFFF000uLL);
       v8 += 3;
       result = (v17 + v16) >> 3;
-      v7 += 10;
+      v7 += 40;
       ++v9;
       *(v8 - 2) = result;
     }

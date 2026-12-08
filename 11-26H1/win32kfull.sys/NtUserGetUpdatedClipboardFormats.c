@@ -37,17 +37,15 @@ __int64 __fastcall NtUserGetUpdatedClipboardFormats(__int64 a1, unsigned int a2,
   __int64 v19; // xmm0_8
   unsigned int v20; // eax
   __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rbx
-  int v25; // eax
-  __int64 v27; // [rsp+20h] [rbp-88h] BYREF
-  int v28; // [rsp+28h] [rbp-80h]
-  int v29; // [rsp+4Ch] [rbp-5Ch]
-  __int64 v30; // [rsp+50h] [rbp-58h] BYREF
-  unsigned int v31; // [rsp+58h] [rbp-50h]
-  __int64 v32; // [rsp+60h] [rbp-48h] BYREF
-  unsigned int v33; // [rsp+68h] [rbp-40h]
+  __int64 v22; // rbx
+  int v23; // eax
+  __int64 v25; // [rsp+20h] [rbp-88h] BYREF
+  int v26; // [rsp+28h] [rbp-80h]
+  int v27; // [rsp+4Ch] [rbp-5Ch]
+  __int64 v28; // [rsp+50h] [rbp-58h] BYREF
+  unsigned int v29; // [rsp+58h] [rbp-50h]
+  __int64 v30; // [rsp+60h] [rbp-48h] BYREF
+  unsigned int v31; // [rsp+68h] [rbp-40h]
 
   v3 = a2;
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(a1);
@@ -57,7 +55,7 @@ __int64 __fastcall NtUserGetUpdatedClipboardFormats(__int64 a1, unsigned int a2,
   {
     v5 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
   }
-  EnterLeaveCritShared::EnterLeaveCritShared(&v27, 1LL);
+  EnterLeaveCritShared::EnterLeaveCritShared(&v25, 1LL);
   v9 = CheckClipboardAccess();
   if ( v9 )
   {
@@ -66,9 +64,9 @@ __int64 __fastcall NtUserGetUpdatedClipboardFormats(__int64 a1, unsigned int a2,
     {
       v10 &= -(__int64)(*(_QWORD *)v10 != 0LL);
     }
-    v27 = *(_QWORD *)(v10 + 304);
-    v28 = *(_DWORD *)(v10 + 312);
-    v11 = CountNumClipFormatForIL((const struct tagUIPI_INFO *)&v27, (__int64)v9);
+    v25 = *(_QWORD *)(v10 + 304);
+    v26 = *(_DWORD *)(v10 + 312);
+    v11 = CountNumClipFormatForIL((const struct tagUIPI_INFO *)&v25, (__int64)v9);
     ULongFromUser = RtlReadULongFromUser(a3);
     RtlWriteULongToUser(a3, ULongFromUser);
     *a3 = v11;
@@ -100,12 +98,12 @@ __int64 __fastcall NtUserGetUpdatedClipboardFormats(__int64 a1, unsigned int a2,
         v18 = *(_DWORD *)(v5 + 312);
         v19 = *v16;
         v20 = v15[7];
-        v27 = *(_QWORD *)(v5 + 304);
-        v28 = v18;
-        v30 = v19;
-        v31 = v20;
-        if ( !(unsigned int)CheckClipboardAccessForIntegrityLevel(&v30, (__int64)&v27)
-          && (unsigned int)IsFmtBlocked(*v15, v21, v22, v23) )
+        v25 = *(_QWORD *)(v5 + 304);
+        v26 = v18;
+        v28 = v19;
+        v29 = v20;
+        if ( !(unsigned int)CheckClipboardAccessForIntegrityLevel(&v28, (__int64)&v25)
+          && (unsigned int)IsFmtBlocked(*v15, v21) )
         {
           goto LABEL_18;
         }
@@ -113,18 +111,18 @@ __int64 __fastcall NtUserGetUpdatedClipboardFormats(__int64 a1, unsigned int a2,
       }
       if ( v17 )
       {
-        v24 = 4LL * v14;
-        v25 = RtlReadULongFromUser((unsigned int *)(v24 + a1));
-        RtlWriteULongToUser((_DWORD *)(v24 + a1), v25);
+        v22 = 4LL * v14;
+        v23 = RtlReadULongFromUser((unsigned int *)(v22 + a1));
+        RtlWriteULongToUser((_DWORD *)(v22 + a1), v23);
         v8 = *v15;
-        *(_DWORD *)(a1 + v24) = v8;
-        v29 = ++v14;
+        *(_DWORD *)(a1 + v22) = v8;
+        v27 = ++v14;
         goto LABEL_19;
       }
 LABEL_18:
-      v32 = *v16;
-      v33 = v15[7];
-      EtwTraceUIPIClipboardError(0LL, v5, *v15, (__int64)&v32);
+      v30 = *v16;
+      v31 = v15[7];
+      EtwTraceUIPIClipboardError(0LL, v5, *v15, (__int64)&v30);
 LABEL_19:
       ++v13;
       v3 = a2;

@@ -23,7 +23,7 @@ __int64 __fastcall AlpcpReturnMessageOnInsufficientBuffer(__int64 a1, _QWORD *a2
   v3 = (signed __int64 *)(a1 + 352);
   *a3 = 0LL;
   a3[1] = 0LL;
-  v7 = KeAbPreAcquire(a1 + 352, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 352, 0LL);
   if ( _InterlockedCompareExchange64(v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3, 0, v7, (__int64)v3);

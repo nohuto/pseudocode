@@ -38,7 +38,7 @@ __int64 __fastcall soutput_s(_BYTE *a1, unsigned __int64 a2, signed __int8 *a3, 
       goto LABEL_6;
     }
 LABEL_17:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
   v11 = 0x7FFFFFFF;

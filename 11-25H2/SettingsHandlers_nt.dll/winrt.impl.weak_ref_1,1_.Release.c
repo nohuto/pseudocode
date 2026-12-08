@@ -17,7 +17,7 @@ __int64 __fastcall winrt::impl::weak_ref<1,1>::Release(volatile signed __int32 *
   v2 = _InterlockedDecrement(Block + 7);
   if ( !v2 && Block )
   {
-    winrt::impl::module_lock_updater<1>::~module_lock_updater<1>((__int64)(Block + 4));
+    winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
     operator delete((void *)Block);
   }
   return v2;

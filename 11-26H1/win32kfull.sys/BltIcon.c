@@ -13,18 +13,9 @@
  *     GreSetTextColor
  */
 
-__int64 __fastcall BltIcon(
-        __int64 a1,
-        int a2,
-        unsigned int a3,
-        int a4,
-        int a5,
-        HDC a6,
-        __int64 a7,
-        int a8,
-        signed int a9)
+__int64 __fastcall BltIcon(__int64 a1, int a2, int a3, int a4, int a5, HDC a6, __int64 a7, int a8, signed int a9)
 {
-  unsigned int v9; // esi
+  int v9; // esi
   __int64 v14; // rbx
   __int64 v15; // rdi
   int v16; // eax

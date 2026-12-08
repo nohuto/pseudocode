@@ -7,19 +7,19 @@
  *     ?UnlinkAndDestroyComponent@CoreWindowProp@@IEAAXPEAUComponent@1@0@Z
  */
 
-void __fastcall CoreWindowProp::Delete(CoreWindowProp *this, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall CoreWindowProp::Delete(CoreWindowProp *this)
 {
-  struct tagWND *v5; // rcx
+  struct tagWND *v2; // rcx
 
-  v5 = (struct tagWND *)*((_QWORD *)this + 4);
-  if ( v5 )
+  v2 = (struct tagWND *)*((_QWORD *)this + 4);
+  if ( v2 )
   {
-    CoreWindowProp::RemoveComponentInternal(v5, *((struct tagWND **)this + 2), a3, a4);
+    CoreWindowProp::RemoveComponentInternal(v2, *((struct tagWND **)this + 2));
   }
   *((_QWORD *)this + 4) = 0LL;
   while ( *((_QWORD *)this + 5) )
   {
-    CoreWindowProp::UnlinkAndDestroyComponent(this, *((struct CoreWindowProp::Component **)this + 5), 0LL, a4);
+    CoreWindowProp::UnlinkAndDestroyComponent(this, *((struct CoreWindowProp::Component **)this + 5), 0LL);
   }
   Win32FreePool(this);
 }

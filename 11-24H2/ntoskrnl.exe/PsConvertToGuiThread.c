@@ -29,28 +29,27 @@ __int64 PsConvertToGuiThread()
   void *v5; // r14
   __int64 v6; // rcx
   bool IsPermissiveLearningModeEnabled; // bl
-  __int64 v8; // rdx
-  __int64 v9; // rcx
+  __int64 v8; // rcx
   _RTL_RUN_ONCE *Win32Callouts; // rax
-  int v11; // ebx
-  int v12; // r15d
-  _RTL_RUN_ONCE *v13; // rax
-  int v14; // r9d
-  _QWORD v15[3]; // [rsp+58h] [rbp-31h] BYREF
-  int v16; // [rsp+70h] [rbp-19h]
-  _QWORD v17[3]; // [rsp+78h] [rbp-11h] BYREF
-  int v18; // [rsp+90h] [rbp+7h]
-  char v19; // [rsp+F0h] [rbp+67h] BYREF
-  bool v20; // [rsp+F8h] [rbp+6Fh] BYREF
-  int v21; // [rsp+100h] [rbp+77h] BYREF
-  int v22; // [rsp+108h] [rbp+7Fh] BYREF
+  int v10; // ebx
+  int v11; // r15d
+  _RTL_RUN_ONCE *v12; // rax
+  int v13; // r9d
+  _QWORD v14[3]; // [rsp+58h] [rbp-31h] BYREF
+  int v15; // [rsp+70h] [rbp-19h]
+  _QWORD v16[3]; // [rsp+78h] [rbp-11h] BYREF
+  int v17; // [rsp+90h] [rbp+7h]
+  char v18; // [rsp+F0h] [rbp+67h] BYREF
+  bool v19; // [rsp+F8h] [rbp+6Fh] BYREF
+  int v20; // [rsp+100h] [rbp+77h] BYREF
+  int v21; // [rsp+108h] [rbp+7Fh] BYREF
 
-  v15[0] = 0LL;
-  v15[1] = 0LL;
-  v17[0] = 0LL;
-  v17[1] = 0LL;
+  v14[0] = 0LL;
+  v14[1] = 0LL;
+  v16[0] = 0LL;
+  v16[1] = 0LL;
   CurrentThread = KeGetCurrentThread();
-  v19 = 0;
+  v18 = 0;
   if ( !CurrentThread->PreviousMode )
   {
     return 3221225485LL;
@@ -68,8 +67,8 @@ __int64 PsConvertToGuiThread()
     {
       if ( (v3 & 0x1000) != 0 && SepLearningModeTokenCount )
       {
-        v21 = 0;
-        v5 = (void *)PsReferenceEffectiveToken((__int64)CurrentThread, 0x74726853u, &v21, &v20, &v22, 0LL);
+        v20 = 0;
+        v5 = (void *)PsReferenceEffectiveToken((__int64)CurrentThread, 0x74726853u, &v20, &v19, &v21, 0LL);
         if ( SeIsLearningModeLoggingEnabled((__int64)v5) )
         {
           IsPermissiveLearningModeEnabled = SeIsPermissiveLearningModeEnabled(v6);
@@ -79,7 +78,7 @@ __int64 PsConvertToGuiThread()
             v4 = 0;
           }
         }
-        if ( v21 == 1 )
+        if ( v20 == 1 )
         {
           ObFastDereferenceObject((signed __int64 *)(Process + 584), (ULONG_PTR)v5, 1953654867LL);
         }
@@ -104,51 +103,50 @@ __int64 PsConvertToGuiThread()
       }
     }
   }
-  v15[2] = Process;
-  v16 = 1;
-  if ( (int)PsQuerySectionSignatureInformation((_KPROCESS *)Process, &v19) >= 0 )
+  v14[2] = Process;
+  v15 = 1;
+  if ( (int)PsQuerySectionSignatureInformation((_KPROCESS *)Process, &v18) >= 0 )
   {
-    LOBYTE(v9) = v19;
-    LOBYTE(v8) = 12;
-    v16 = v16 & 0xFFFFFFFD | (2 * (SeCompareSigningLevels(v9, v8) & 1));
+    LOBYTE(v8) = v18;
+    v15 = v15 & 0xFFFFFFFD | (2 * (SeCompareSigningLevels(v8) & 1));
   }
-  if ( !(unsigned int)PspUpdateCalloutParameters(0, (__int64)v15, 0, 0LL) )
+  if ( !(unsigned int)PspUpdateCalloutParameters(0, (__int64)v14, 0, 0LL) )
   {
     return (unsigned int)-1073741811;
   }
   Win32Callouts = PsSessionGetWin32Callouts();
-  v11 = ExCallCallBack((signed __int64 *)Win32Callouts, 0LL, (__int64)v15);
-  if ( v11 >= 0 )
+  v10 = ExCallCallBack((signed __int64 *)Win32Callouts, 0LL, (__int64)v14);
+  if ( v10 >= 0 )
   {
     _interlockedbittestandset((volatile signed __int32 *)&CurrentThread->116 + 1, 7u);
-    v12 = v3 & 0xC000;
-    if ( v12 )
+    v11 = v3 & 0xC000;
+    if ( v11 )
     {
       _interlockedbittestandset((volatile signed __int32 *)&CurrentThread->116 + 1, 0x15u);
     }
-    v17[2] = CurrentThread;
-    v18 = 0;
-    if ( (unsigned int)PspUpdateCalloutParameters(1, (__int64)v17, 0, 0LL) )
+    v16[2] = CurrentThread;
+    v17 = 0;
+    if ( (unsigned int)PspUpdateCalloutParameters(1, (__int64)v16, 0, 0LL) )
     {
-      v13 = PsSessionGetWin32Callouts();
-      v11 = ExCallCallBack((signed __int64 *)v13, (unsigned int)(v14 + 1), (__int64)v17);
-      if ( v11 >= 0 )
+      v12 = PsSessionGetWin32Callouts();
+      v10 = ExCallCallBack((signed __int64 *)v12, (unsigned int)(v13 + 1), (__int64)v16);
+      if ( v10 >= 0 )
       {
 LABEL_34:
         SeCaptureAtomTableCallout();
-        return (unsigned int)v11;
+        return (unsigned int)v10;
       }
     }
     else
     {
-      v11 = -1073741811;
+      v10 = -1073741811;
     }
     _interlockedbittestandreset((volatile signed __int32 *)&CurrentThread->116 + 1, 7u);
-    if ( v12 )
+    if ( v11 )
     {
       _interlockedbittestandreset((volatile signed __int32 *)&CurrentThread->116 + 1, 0x15u);
     }
     goto LABEL_34;
   }
-  return (unsigned int)v11;
+  return (unsigned int)v10;
 }

@@ -15,19 +15,18 @@ void __fastcall BroadcastDVRComponent::OnGameBarInitCompleteTask(BroadcastDVRCom
   int v6; // r8d
   HWND *v7; // rax
   __int64 v8; // rdx
-  __int64 v9; // rdx
-  HWND *v10; // [rsp+20h] [rbp-18h] BYREF
-  std::_Ref_count_base *v11; // [rsp+28h] [rbp-10h]
-  __int64 v12; // [rsp+40h] [rbp+8h] BYREF
+  HWND *v9; // [rsp+20h] [rbp-18h] BYREF
+  std::_Ref_count_base *v10; // [rsp+28h] [rbp-10h]
+  __int64 v11; // [rsp+40h] [rbp+8h] BYREF
 
   std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
-    &v10,
+    &v9,
     (_QWORD *)this + 39);
   GameDVRTraceProvider::BroadcastDVRComponent_OnGameBarInitCompleteTask(a2, v6);
-  v7 = v10;
-  if ( v10 )
+  v7 = v9;
+  if ( v9 )
   {
-    if ( *v10 == a2 )
+    if ( *v9 == a2 )
     {
       if ( a3 )
       {
@@ -38,24 +37,22 @@ LABEL_4:
     else
     {
       v8 = **((_QWORD **)this + 33);
-      v12 = v8;
+      v11 = v8;
       while ( v8 != *((_QWORD *)this + 33) )
       {
-        std::shared_ptr<FlyoutView>::operator=(&v10, (_QWORD *)(v8 + 40));
-        v7 = v10;
-        if ( *v10 == a2 )
+        std::shared_ptr<FlyoutView>::operator=(&v9, (_QWORD *)(v8 + 40));
+        v7 = v9;
+        if ( *v9 == a2 )
         {
           goto LABEL_4;
         }
-        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-          &v12,
-          v9);
-        v8 = v12;
+        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v11);
+        v8 = v11;
       }
     }
   }
-  if ( v11 )
+  if ( v10 )
   {
-    std::_Ref_count_base::_Decref(v11);
+    std::_Ref_count_base::_Decref(v10);
   }
 }

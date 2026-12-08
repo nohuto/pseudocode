@@ -42,7 +42,7 @@ __int64 __fastcall VIDMM_GLOBAL::VidMmUpdateGpuVirtualAddress(
   unsigned int *v15; // rdx
   VIDMM_GLOBAL *v16; // rcx
   __int64 v17; // r8
-  unsigned __int64 v18; // r9
+  struct _VIDSCH_CONTEXT *v18; // r9
   __int64 v19; // r10
   UINT i; // eax
   char *v21; // rax
@@ -65,13 +65,13 @@ __int64 __fastcall VIDMM_GLOBAL::VidMmUpdateGpuVirtualAddress(
   D3DGPU_SIZE_T AllocationSizeInBytes; // r8
   unsigned __int64 AllocationOffsetInBytes; // r11
   D3DGPU_SIZE_T SizeInBytes; // rax
-  __int64 v41; // rdx
+  unsigned __int64 v41; // r9
+  __int64 v42; // rdx
   __int64 Value; // rbx
-  unsigned int v43; // ecx
-  PVOID v44; // rax
-  __int64 v45; // rcx
-  __int64 v46; // rax
-  __int64 v47; // r9
+  unsigned int v44; // ecx
+  PVOID v45; // rax
+  __int64 v46; // rcx
+  __int64 v47; // rax
   _QWORD *v48; // rcx
   _QWORD *v49; // rax
   unsigned __int64 v50; // rbx
@@ -172,7 +172,7 @@ __int64 __fastcall VIDMM_GLOBAL::VidMmUpdateGpuVirtualAddress(
       v16,
       1,
       *(struct VIDMM_PROCESS **)(v19 + 96),
-      (struct _VIDSCH_CONTEXT *)v18,
+      v18,
       *v15,
       a6,
       v9->FenceValue);
@@ -205,7 +205,7 @@ __int64 __fastcall VIDMM_GLOBAL::VidMmUpdateGpuVirtualAddress(
       if ( (v9->Flags.Value & 1) == 0 )
       {
         *((_BYTE *)a6 + 25) = 0;
-        v58 = VidSchWaitForSingleSyncObject(*((_QWORD *)a3 + 1), (__int64)a6, v9->FenceValue, v18);
+        v58 = VidSchWaitForSingleSyncObject(*((_QWORD *)a3 + 1), (__int64)a6, v9->FenceValue);
         if ( v58 < 0 )
         {
           WdLogSingleEntry0(1LL);
@@ -541,7 +541,7 @@ LABEL_111:
     }
     if ( (*((_BYTE *)v37 + 40937) & 2) != 0 )
     {
-      v18 = 1LL;
+      LODWORD(v41) = 1;
       v101 = 1LL;
       v114 = SizeInBytes != AllocationSizeInBytes;
     }
@@ -549,11 +549,11 @@ LABEL_111:
     {
       v98 = 0LL;
       v114 = 0;
-      v18 = SizeInBytes / AllocationSizeInBytes;
-      v101 = v18;
+      v41 = SizeInBytes / AllocationSizeInBytes;
+      v101 = v41;
       SizeInBytes = AllocationSizeInBytes;
       v90 = AllocationSizeInBytes;
-      if ( v18 >= 0xFFFFFFFF )
+      if ( v41 >= 0xFFFFFFFF )
       {
         WdLogSingleEntry1(3LL, v30);
         WdLogGlobalForLineNumber = 24547;
@@ -562,7 +562,7 @@ LABEL_111:
       }
     }
     DriverProtection = 0LL;
-    v41 = BaseAddress;
+    v42 = BaseAddress;
     v100 = BaseAddress;
     if ( v29->OperationType )
     {
@@ -573,20 +573,20 @@ LABEL_111:
     {
       Value = 1LL;
     }
-    v43 = 0;
+    v44 = 0;
     while ( 1 )
     {
-      v89 = v43;
-      if ( v43 >= (unsigned int)v18 )
+      v89 = v44;
+      if ( v44 >= (unsigned int)v41 )
       {
         break;
       }
-      v104 = v41 + SizeInBytes;
-      v44 = VIDMM_MAPPED_VA_RANGE::operator new();
-      if ( !v44
-        || (v114 ? (v45 = v29->Map.AllocationSizeInBytes >> 12) : (v45 = 0LL),
-            (v46 = VIDMM_MAPPED_VA_RANGE::VIDMM_MAPPED_VA_RANGE(
-                     (__int64)v44,
+      v104 = v42 + SizeInBytes;
+      v45 = VIDMM_MAPPED_VA_RANGE::operator new();
+      if ( !v45
+        || (v114 ? (v46 = v29->Map.AllocationSizeInBytes >> 12) : (v46 = 0LL),
+            (v47 = VIDMM_MAPPED_VA_RANGE::VIDMM_MAPPED_VA_RANGE(
+                     (__int64)v45,
                      0LL,
                      v100,
                      v104,
@@ -596,7 +596,7 @@ LABEL_111:
                      1,
                      Value,
                      DriverProtection,
-                     v45,
+                     v46,
                      v98,
                      0)) == 0) )
       {
@@ -616,20 +616,20 @@ LABEL_111:
         goto LABEL_60;
       }
       v48 = (_QWORD *)*((_QWORD *)&v86 + 1);
-      v49 = (_QWORD *)(v46 + 8);
+      v49 = (_QWORD *)(v47 + 8);
       if ( **((__int128 ***)&v86 + 1) != &v86 )
       {
         goto LABEL_14;
       }
       v49[1] = *((_QWORD *)&v86 + 1);
       *v49 = &v86;
-      v41 = v47;
-      v18 = v101;
+      v42 = v41;
+      LODWORD(v41) = v101;
       *v48 = v49;
       *((_QWORD *)&v86 + 1) = v49;
-      v43 = v89 + 1;
+      v44 = v89 + 1;
       SizeInBytes = v90;
-      v100 = v41;
+      v100 = v42;
     }
     v50 = v105;
 LABEL_40:

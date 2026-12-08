@@ -107,13 +107,13 @@ __int64 __fastcall MiSetProtectionOnTransitionPte(__int64 a1, ULONG_PTR a2, unsi
         v18 = 0;
         if ( (unsigned __int64)v6 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v6 <= 0xFFFFF6FB7DBED7F8uLL )
         {
-          v18 = MiSanitizeShadowPxe(0LL, (__int64)&v26);
+          v18 = MiSanitizeShadowPxe();
           ValidPte = v26;
         }
         *v6 = ValidPte;
         if ( v18 )
         {
-          MiWritePteShadow((__int64)v6, ValidPte);
+          MiWritePteShadow((__int64)v6);
         }
         ++v6;
       }
@@ -122,7 +122,7 @@ __int64 __fastcall MiSetProtectionOnTransitionPte(__int64 a1, ULONG_PTR a2, unsi
   }
   else
   {
-    v7 = MiLockTransitionLeafPageEx(a2, 0LL, 0LL);
+    v7 = MiLockTransitionLeafPageEx(a2, 0LL, 0);
     v8 = v7;
     if ( v7 )
     {

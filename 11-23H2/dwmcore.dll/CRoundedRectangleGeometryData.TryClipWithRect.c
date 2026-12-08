@@ -10,203 +10,203 @@
  *     __security_check_cookie
  */
 
-bool __fastcall CRoundedRectangleGeometryData::TryClipWithRect(__int64 a1, __int64 a2, __int64 a3)
+bool __fastcall CRoundedRectangleGeometryData::TryClipWithRect(__int64 a1)
 {
-  __int128 *v3; // r8
-  float *v4; // r8
-  __int64 v5; // r9
-  __int64 v6; // r10
-  float v7; // xmm8_4
-  float v8; // xmm5_4
-  float v9; // xmm4_4
-  float v10; // xmm7_4
-  float v11; // xmm6_4
-  float v12; // xmm11_4
-  float v13; // xmm1_4
-  float v14; // xmm10_4
-  float v15; // xmm9_4
-  float v16; // xmm3_4
-  float v17; // xmm0_4
-  float v18; // xmm7_4
-  float v19; // xmm5_4
-  float v20; // xmm8_4
-  bool v21; // si
-  __int64 v22; // rcx
-  __int64 v23; // r9
-  __int64 v24; // r10
-  char v25; // r11
-  float v26; // xmm4_4
-  float v27; // xmm5_4
-  float v28; // xmm1_4
-  float v29; // xmm0_4
-  __int64 v30; // rcx
-  __int64 v31; // r9
-  __int64 v32; // r10
-  char v33; // r11
-  float v34; // xmm4_4
-  float *v35; // rax
-  float v36; // xmm2_4
-  float v37; // xmm1_4
-  __int64 v38; // rcx
-  __int64 v39; // r9
-  __int64 v40; // r10
-  float *v41; // rax
-  float v42; // xmm0_4
-  float v43; // xmm1_4
-  __int64 v44; // r9
-  __int64 v45; // r10
-  float v46; // xmm5_4
-  float *v47; // r10
-  float v48; // xmm1_4
-  float v49; // xmm0_4
-  __int128 v51; // [rsp+20h] [rbp-A8h] BYREF
-  __int128 v52; // [rsp+30h] [rbp-98h] BYREF
+  __int128 *v1; // r8
+  float *v2; // r8
+  __int64 v3; // r9
+  __int64 v4; // r10
+  float v5; // xmm8_4
+  float v6; // xmm5_4
+  float v7; // xmm4_4
+  float v8; // xmm7_4
+  float v9; // xmm6_4
+  float v10; // xmm11_4
+  float v11; // xmm1_4
+  float v12; // xmm10_4
+  float v13; // xmm9_4
+  float v14; // xmm3_4
+  float v15; // xmm0_4
+  float v16; // xmm7_4
+  float v17; // xmm5_4
+  float v18; // xmm8_4
+  bool v19; // si
+  __int64 v20; // rcx
+  __int64 v21; // r9
+  __int64 v22; // r10
+  char v23; // r11
+  float v24; // xmm4_4
+  float v25; // xmm5_4
+  float v26; // xmm1_4
+  float v27; // xmm0_4
+  __int64 v28; // rcx
+  __int64 v29; // r9
+  __int64 v30; // r10
+  char v31; // r11
+  float v32; // xmm4_4
+  float *v33; // rax
+  float v34; // xmm2_4
+  float v35; // xmm1_4
+  __int64 v36; // rcx
+  __int64 v37; // r9
+  __int64 v38; // r10
+  float *v39; // rax
+  float v40; // xmm0_4
+  float v41; // xmm1_4
+  __int64 v42; // r9
+  __int64 v43; // r10
+  float v44; // xmm5_4
+  float *v45; // r10
+  float v46; // xmm1_4
+  float v47; // xmm0_4
+  __int128 v49; // [rsp+20h] [rbp-A8h] BYREF
+  __int128 v50; // [rsp+30h] [rbp-98h] BYREF
 
-  CRoundedRectangleGeometryData::GetBaseRect(a1, (__int64)&v52, a2, a3);
-  v51 = *v3;
-  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::Inflate((float *)&v51, 0.015625, 0.015625);
-  if ( TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::DoesContain((float *)&v51, (float *)&v52) )
+  CRoundedRectangleGeometryData::GetBaseRect(a1, (__int64)&v50);
+  v49 = *v1;
+  TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::Inflate((float *)&v49, 0.015625, 0.015625);
+  if ( TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::DoesContain((float *)&v49, (float *)&v50) )
   {
-    *(_OWORD *)v5 = *(_OWORD *)v6;
-    *(_OWORD *)(v5 + 16) = *(_OWORD *)(v6 + 16);
-    *(_OWORD *)(v5 + 32) = *(_OWORD *)(v6 + 32);
-    *(_QWORD *)(v5 + 48) = *(_QWORD *)(v6 + 48);
+    *(_OWORD *)v3 = *(_OWORD *)v4;
+    *(_OWORD *)(v3 + 16) = *(_OWORD *)(v4 + 16);
+    *(_OWORD *)(v3 + 32) = *(_OWORD *)(v4 + 32);
+    *(_QWORD *)(v3 + 48) = *(_QWORD *)(v4 + 48);
     return 1;
   }
-  v7 = *(float *)&v52;
-  v8 = *v4;
-  v51 = v52;
-  if ( v8 <= *(float *)&v52 )
+  v5 = *(float *)&v50;
+  v6 = *v2;
+  v49 = v50;
+  if ( v6 <= *(float *)&v50 )
   {
-    v8 = *(float *)&v51;
+    v6 = *(float *)&v49;
   }
-  v9 = *((float *)&v51 + 1);
-  v10 = *((float *)&v51 + 1);
-  if ( v4[1] > *((float *)&v51 + 1) )
+  v7 = *((float *)&v49 + 1);
+  v8 = *((float *)&v49 + 1);
+  if ( v2[1] > *((float *)&v49 + 1) )
   {
-    v9 = v4[1];
+    v7 = v2[1];
+    v8 = v7;
+  }
+  v9 = *((float *)&v49 + 2);
+  v10 = *((float *)&v49 + 2);
+  v11 = *((float *)&v49 + 2);
+  v12 = *((float *)&v49 + 2);
+  if ( *((float *)&v49 + 2) > v2[2] )
+  {
+    v9 = v2[2];
     v10 = v9;
+    v11 = v9;
+    v12 = v9;
   }
-  v11 = *((float *)&v51 + 2);
-  v12 = *((float *)&v51 + 2);
-  v13 = *((float *)&v51 + 2);
-  v14 = *((float *)&v51 + 2);
-  if ( *((float *)&v51 + 2) > v4[2] )
+  v13 = *((float *)&v49 + 3);
+  v14 = *((float *)&v49 + 3);
+  v15 = *((float *)&v49 + 3);
+  if ( *((float *)&v49 + 3) > v2[3] )
   {
-    v11 = v4[2];
-    v12 = v11;
-    v13 = v11;
-    v14 = v11;
+    v13 = v2[3];
+    v14 = v13;
+    v11 = v12;
+    v15 = v13;
   }
-  v15 = *((float *)&v51 + 3);
-  v16 = *((float *)&v51 + 3);
-  v17 = *((float *)&v51 + 3);
-  if ( *((float *)&v51 + 3) > v4[3] )
+  if ( v10 <= v6 || v14 <= v8 || (float)(v11 - 0.0000011920929) <= v6 || (float)(v15 - 0.0000011920929) <= v7 )
   {
-    v15 = v4[3];
-    v16 = v15;
-    v13 = v14;
-    v17 = v15;
-  }
-  if ( v12 <= v8 || v16 <= v10 || (float)(v13 - 0.0000011920929) <= v8 || (float)(v17 - 0.0000011920929) <= v9 )
-  {
-    *(_DWORD *)v5 = 0;
-    *(_DWORD *)(v5 + 4) = 0;
-    *(_DWORD *)(v5 + 8) = 0;
-    *(_DWORD *)(v5 + 12) = 0;
-    *(_DWORD *)(v5 + 16) = 0;
-    *(_DWORD *)(v5 + 20) = 0;
-    *(_DWORD *)(v5 + 48) = 0;
-    *(_BYTE *)(v5 + 52) = 1;
+    *(_DWORD *)v3 = 0;
+    *(_DWORD *)(v3 + 4) = 0;
+    *(_DWORD *)(v3 + 8) = 0;
+    *(_DWORD *)(v3 + 12) = 0;
+    *(_DWORD *)(v3 + 16) = 0;
+    *(_DWORD *)(v3 + 20) = 0;
+    *(_DWORD *)(v3 + 48) = 0;
+    *(_BYTE *)(v3 + 52) = 1;
     return 1;
   }
-  v18 = *((float *)&v52 + 3);
-  *(float *)v5 = v8;
-  *(float *)(v5 + 4) = v9;
-  v19 = v8 - v7;
-  v20 = *((float *)&v52 + 2);
-  *(float *)(v5 + 8) = v11;
-  *(float *)(v5 + 12) = v15;
-  *(_BYTE *)(v5 + 52) = 0;
-  *(_DWORD *)(v5 + 48) = *(_DWORD *)(v6 + 48);
-  *(_OWORD *)(v5 + 16) = 0LL;
-  *(_OWORD *)(v5 + 32) = 0LL;
-  v21 = COERCE_FLOAT(LODWORD(v19) & _xmm) <= 0.0000011920929;
-  if ( CRoundedRectangleGeometryData::IsRoundedCorner(v6, 0) )
+  v16 = *((float *)&v50 + 3);
+  *(float *)v3 = v6;
+  *(float *)(v3 + 4) = v7;
+  v17 = v6 - v5;
+  v18 = *((float *)&v50 + 2);
+  *(float *)(v3 + 8) = v9;
+  *(float *)(v3 + 12) = v13;
+  *(_BYTE *)(v3 + 52) = 0;
+  *(_DWORD *)(v3 + 48) = *(_DWORD *)(v4 + 48);
+  *(_OWORD *)(v3 + 16) = 0LL;
+  *(_OWORD *)(v3 + 32) = 0LL;
+  v19 = COERCE_FLOAT(LODWORD(v17) & _xmm) <= 0.0000011920929;
+  if ( CRoundedRectangleGeometryData::IsRoundedCorner(v4, 0) )
   {
-    v28 = *(float *)(v24 + 16);
-    v29 = *(float *)(v24 + 20);
-    if ( v21 && v25 )
+    v26 = *(float *)(v22 + 16);
+    v27 = *(float *)(v22 + 20);
+    if ( v19 && v23 )
     {
-      *(float *)(v23 + 16) = v28;
-      *(float *)(v23 + 20) = v29;
+      *(float *)(v21 + 16) = v26;
+      *(float *)(v21 + 20) = v27;
     }
-    else if ( (float)(v28 - v27) > 0.0000011920929 && (float)(v29 - v26) > 0.0000011920929 )
+    else if ( (float)(v26 - v25) > 0.0000011920929 && (float)(v27 - v24) > 0.0000011920929 )
     {
       return 0;
     }
   }
-  if ( CRoundedRectangleGeometryData::IsRoundedCorner(v22, 1u) )
+  if ( CRoundedRectangleGeometryData::IsRoundedCorner(v20, 1u) )
   {
-    v35 = (float *)(v32 + 16);
-    if ( !*(_BYTE *)(v32 + 52) )
+    v33 = (float *)(v30 + 16);
+    if ( !*(_BYTE *)(v30 + 52) )
     {
-      v35 = (float *)(v32 + 24);
+      v33 = (float *)(v30 + 24);
     }
-    v36 = *v35;
-    v37 = v35[1];
-    if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(v11 - v20) & _xmm) <= 0.0000011920929 && v33 )
+    v34 = *v33;
+    v35 = v33[1];
+    if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(v9 - v18) & _xmm) <= 0.0000011920929 && v31 )
     {
-      *(float *)(v31 + 24) = v36;
-      *(float *)(v31 + 28) = v37;
+      *(float *)(v29 + 24) = v34;
+      *(float *)(v29 + 28) = v35;
     }
-    else if ( (float)(v36 - (float)(v20 - v11)) > 0.0000011920929 && (float)(v37 - v34) > 0.0000011920929 )
+    else if ( (float)(v34 - (float)(v18 - v9)) > 0.0000011920929 && (float)(v35 - v32) > 0.0000011920929 )
     {
       return 0;
     }
   }
-  if ( CRoundedRectangleGeometryData::IsRoundedCorner(v30, 2u) )
+  if ( CRoundedRectangleGeometryData::IsRoundedCorner(v28, 2u) )
   {
-    v41 = (float *)(v40 + 16);
-    if ( !*(_BYTE *)(v40 + 52) )
+    v39 = (float *)(v38 + 16);
+    if ( !*(_BYTE *)(v38 + 52) )
     {
-      v41 = (float *)(v40 + 32);
+      v39 = (float *)(v38 + 32);
     }
-    v42 = *v41;
-    v43 = v41[1];
-    if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(v11 - v20) & _xmm) > 0.0000011920929
-      || COERCE_FLOAT(COERCE_UNSIGNED_INT(v15 - v18) & _xmm) > 0.0000011920929 )
+    v40 = *v39;
+    v41 = v39[1];
+    if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(v9 - v18) & _xmm) > 0.0000011920929
+      || COERCE_FLOAT(COERCE_UNSIGNED_INT(v13 - v16) & _xmm) > 0.0000011920929 )
     {
-      if ( (float)(v42 - (float)(v20 - v11)) > 0.0000011920929 && (float)(v43 - (float)(v18 - v15)) > 0.0000011920929 )
+      if ( (float)(v40 - (float)(v18 - v9)) > 0.0000011920929 && (float)(v41 - (float)(v16 - v13)) > 0.0000011920929 )
       {
         return 0;
       }
     }
     else
     {
-      *(float *)(v39 + 32) = v42;
-      *(float *)(v39 + 36) = v43;
+      *(float *)(v37 + 32) = v40;
+      *(float *)(v37 + 36) = v41;
     }
   }
-  if ( !CRoundedRectangleGeometryData::IsRoundedCorner(v38, 3u) )
+  if ( !CRoundedRectangleGeometryData::IsRoundedCorner(v36, 3u) )
   {
     return 1;
   }
-  if ( *(_BYTE *)(v45 + 52) )
+  if ( *(_BYTE *)(v43 + 52) )
   {
-    v47 = (float *)(v45 + 16);
+    v45 = (float *)(v43 + 16);
   }
   else
   {
-    v47 = (float *)(v45 + 40);
+    v45 = (float *)(v43 + 40);
   }
-  v48 = *v47;
-  v49 = v47[1];
-  if ( v21 && COERCE_FLOAT(COERCE_UNSIGNED_INT(v15 - v18) & _xmm) <= 0.0000011920929 )
+  v46 = *v45;
+  v47 = v45[1];
+  if ( v19 && COERCE_FLOAT(COERCE_UNSIGNED_INT(v13 - v16) & _xmm) <= 0.0000011920929 )
   {
-    *(float *)(v44 + 40) = v48;
-    *(float *)(v44 + 44) = v49;
+    *(float *)(v42 + 40) = v46;
+    *(float *)(v42 + 44) = v47;
     return 1;
   }
-  return (float)(v48 - v46) <= 0.0000011920929 || (float)(v49 - (float)(v18 - v15)) <= 0.0000011920929;
+  return (float)(v46 - v44) <= 0.0000011920929 || (float)(v47 - (float)(v16 - v13)) <= 0.0000011920929;
 }

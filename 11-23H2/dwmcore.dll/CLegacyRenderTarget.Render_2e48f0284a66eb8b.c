@@ -118,33 +118,31 @@ __int64 __fastcall CLegacyRenderTarget::Render(
   __int64 (__fastcall ***v76)(_QWORD); // rcx
   __int64 v77; // rax
   __int64 v78; // rcx
-  __int64 v79; // [rsp+30h] [rbp-79h]
-  __int64 v80; // [rsp+38h] [rbp-71h]
-  bool v81; // [rsp+50h] [rbp-59h] BYREF
-  char v82; // [rsp+51h] [rbp-58h] BYREF
-  _WORD v83[7]; // [rsp+52h] [rbp-57h] BYREF
-  struct CComputeScribble *v84; // [rsp+60h] [rbp-49h] BYREF
-  gsl::details *v85[2]; // [rsp+68h] [rbp-41h] BYREF
-  __int64 v86; // [rsp+78h] [rbp-31h]
-  _QWORD *v87; // [rsp+80h] [rbp-29h] BYREF
-  CComputeScribbleRenderer *v88; // [rsp+88h] [rbp-21h]
+  bool v79; // [rsp+50h] [rbp-59h] BYREF
+  char v80; // [rsp+51h] [rbp-58h] BYREF
+  _WORD v81[7]; // [rsp+52h] [rbp-57h] BYREF
+  struct CComputeScribble *v82; // [rsp+60h] [rbp-49h] BYREF
+  gsl::details *v83[2]; // [rsp+68h] [rbp-41h] BYREF
+  __int64 v84; // [rsp+78h] [rbp-31h]
+  _QWORD *v85; // [rsp+80h] [rbp-29h] BYREF
+  CComputeScribbleRenderer *v86; // [rsp+88h] [rbp-21h]
   LARGE_INTEGER PerformanceCount; // [rsp+90h] [rbp-19h] BYREF
-  bool *v90; // [rsp+98h] [rbp-11h]
-  int v91[4]; // [rsp+A0h] [rbp-9h] BYREF
-  struct IMonitorTarget *v92; // [rsp+B0h] [rbp+7h] BYREF
+  bool *v88; // [rsp+98h] [rbp-11h]
+  int v89[4]; // [rsp+A0h] [rbp-9h] BYREF
+  struct IMonitorTarget *v90; // [rsp+B0h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+5Fh]
 
   v4 = 0LL;
-  v90 = a4;
-  *(_QWORD *)&v83[3] = a2;
+  v88 = a4;
+  *(_QWORD *)&v81[3] = a2;
   v6 = *((_QWORD *)this - 2321);
-  v88 = 0LL;
+  v86 = 0LL;
   v9 = a2;
   v10 = 0;
   v11 = 0;
   if ( v6 )
   {
-    v88 = (CComputeScribbleRenderer *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v6 + 280LL))(v6);
+    v86 = (CComputeScribbleRenderer *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v6 + 280LL))(v6);
   }
   *a4 = 0;
   if ( *((_QWORD *)this - 2321) )
@@ -159,18 +157,18 @@ __int64 __fastcall CLegacyRenderTarget::Render(
         if ( v13 && CComposeTop::HasNewContent(*(CComposeTop **)(v12 + 4744)) )
         {
           v51 = *((_QWORD *)this - 2321);
-          v81 = 1;
+          v79 = 1;
           (*(void (__fastcall **)(__int64))(*(_QWORD *)v51 + 24LL))(v51);
         }
         else
         {
-          v81 = 0;
+          v79 = 0;
         }
-        v86 = 0LL;
-        v82 = 0;
-        LOBYTE(v83[0]) = 0;
-        *(_OWORD *)v85 = 0LL;
-        v15 = COverlayContext::ApplyConfiguration((CLegacyRenderTarget *)((char *)this - 18552), v14, v85, &v82, v83);
+        v84 = 0LL;
+        v80 = 0;
+        LOBYTE(v81[0]) = 0;
+        *(_OWORD *)v83 = 0LL;
+        v15 = COverlayContext::ApplyConfiguration((CLegacyRenderTarget *)((char *)this - 18552), v14, v83, &v80, v81);
         v10 = v15;
         if ( v15 < 0 )
         {
@@ -178,8 +176,8 @@ __int64 __fastcall CLegacyRenderTarget::Render(
         }
         else
         {
-          *((_BYTE *)this - 51) |= LOBYTE(v83[0]);
-          v17 = v82 | a3;
+          *((_BYTE *)this - 51) |= LOBYTE(v81[0]);
+          v17 = v80 | a3;
           QueryPerformanceCounter(&PerformanceCount);
           v18 = CTargetStats::Ready(
                   (CLegacyRenderTarget *)((char *)this - 264),
@@ -203,10 +201,10 @@ LABEL_56:
               {
                 for ( i = 0; i < *(_DWORD *)(v14 + 2820); ++i )
                 {
-                  v47 = gsl::span<CVisual const *,-1>::span<CVisual const *,-1>((gsl::details *)v91, (__int64 *)v85);
+                  v47 = gsl::span<CVisual const *,-1>::span<CVisual const *,-1>((gsl::details *)v89, (__int64 *)v83);
                   CDirtyRegion::GetOptimizedRect(
                     v14,
-                    &v92,
+                    &v90,
                     i,
                     (float *)this - 145,
                     (void **)this - 21,
@@ -251,7 +249,7 @@ LABEL_56:
               }
               while ( v20 );
             }
-            if ( !v22 && !v81 )
+            if ( !v22 && !v79 )
             {
               goto LABEL_56;
             }
@@ -263,7 +261,7 @@ LABEL_56:
                                           v20,
                                           v21);
           v29 = CDrawingContext::BeginFrame(
-                  *(CDrawingContext **)&v83[3],
+                  *(CDrawingContext **)&v81[3],
                   v28,
                   (CLegacyRenderTarget *)((char *)this + (v27 != 0 ? -400LL : -536LL)),
                   (const struct _D3DCOLORVALUE *)((char *)this - 18628),
@@ -274,24 +272,22 @@ LABEL_56:
             v11 = 1;
             if ( v22 )
             {
-              v31 = (v85[1] - v85[0]) >> 3;
-              *(_QWORD *)v91 = v31;
-              if ( v31 == -1 || (*(gsl::details **)&v91[2] = v85[0]) == 0LL && v31 )
+              v31 = (v83[1] - v83[0]) >> 3;
+              *(_QWORD *)v89 = v31;
+              if ( v31 == -1 || (*(gsl::details **)&v89[2] = v83[0]) == 0LL && v31 )
               {
-                gsl::details::terminate(v85[0]);
+                gsl::details::terminate(v83[0]);
                 JUMPOUT(0x180079318LL);
               }
               v32 = v22;
-              v33 = *(struct CDrawingContext **)&v83[3];
+              v33 = *(struct CDrawingContext **)&v81[3];
               v34 = CLegacyRenderTarget::RenderDirtyRegion(
                       (__int64)this - 18752,
-                      *(CDrawingContext **)&v83[3],
+                      *(CDrawingContext **)&v81[3],
                       v14,
                       v32,
-                      v91,
-                      (__int64)v13,
-                      v79,
-                      v80);
+                      v89,
+                      (__int64)v13);
               v10 = v34;
               if ( v34 < 0 )
               {
@@ -301,7 +297,7 @@ LABEL_56:
             }
             else
             {
-              v33 = *(struct CDrawingContext **)&v83[3];
+              v33 = *(struct CDrawingContext **)&v81[3];
             }
             if ( v13 )
             {
@@ -347,20 +343,20 @@ LABEL_35:
                   (CLegacyRenderTarget *)((char *)this - 18752),
                   v41,
                   v40);
-                if ( v88 )
+                if ( v86 )
                 {
-                  CComputeScribbleRenderer::PostRender(v88);
-                  v88 = 0LL;
+                  CComputeScribbleRenderer::PostRender(v86);
+                  v86 = 0LL;
                 }
                 if ( *((_BYTE *)this - 7527) )
                 {
-                  v91[2] = *((_DWORD *)this - 137);
-                  v91[3] = *((_DWORD *)this - 136);
-                  *(_QWORD *)v91 = 0LL;
+                  v89[2] = *((_DWORD *)this - 137);
+                  v89[3] = *((_DWORD *)this - 136);
+                  *(_QWORD *)v89 = 0LL;
                 }
                 else
                 {
-                  *(_OWORD *)v91 = *(_OWORD *)((char *)this - 564);
+                  *(_OWORD *)v89 = *(_OWORD *)((char *)this - 564);
                 }
                 v42 = (CLegacyRenderTarget *)((char *)this - 18608);
                 v43 = *(CSuperWetInkManager **)(*((_QWORD *)this - 2342) + 256LL);
@@ -369,7 +365,7 @@ LABEL_35:
                   v42 = 0LL;
                 }
                 v44 = (struct CSuperWetSource *)*((_QWORD *)v43 + 1);
-                v92 = v42;
+                v90 = v42;
                 if ( !v44 )
                 {
                   goto LABEL_44;
@@ -388,10 +384,10 @@ LABEL_44:
                 }
                 if ( !*((_BYTE *)v55 + 96) )
                 {
-                  v81 = 0;
-                  if ( (int)CSuperWetInkManager::TryReadyForCurrentFrame((CSuperWetInkManager *)v54, v55, &v81) >= 0 )
+                  v79 = 0;
+                  if ( (int)CSuperWetInkManager::TryReadyForCurrentFrame((CSuperWetInkManager *)v54, v55, &v79) >= 0 )
                   {
-                    v56 = v81;
+                    v56 = v79;
                   }
                   else
                   {
@@ -414,7 +410,7 @@ LABEL_44:
                 v57 = (CMILMatrix *)(*(__int64 (__fastcall **)(struct IMonitorTarget *))(*(_QWORD *)v42 + 24LL))(v42);
                 if ( !CSuperWetInkManager::UpdateRenderStateClip(
                         (struct CSuperWetInkManager::SuperWetStroke *)((char *)v55 + 72),
-                        (__m128i *)v91,
+                        (__m128i *)v89,
                         v57,
                         (__m128i *)((char *)v55 + 44)) )
                 {
@@ -431,41 +427,41 @@ LABEL_44:
                 v59 = *(int *)(*(_QWORD *)(v58 + 8) + 12LL) + v58 + 8;
                 v60 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v59 + 8LL))(v59);
                 v61 = *((_QWORD *)v43 + 1);
-                v84 = 0LL;
+                v82 = 0LL;
                 v62 = v60;
                 v63 = *(int (__fastcall **)(__int64, __int64, char *, struct CComputeScribble **))(*(_QWORD *)v61 + 296LL);
-                wil::com_ptr_t<CBrushRenderingGraph,wil::err_returncode_policy>::reset((__int64 *)&v84);
-                if ( v63(v61, v62, (char *)v55 + 16, &v84) < 0 )
+                wil::com_ptr_t<CBrushRenderingGraph,wil::err_returncode_policy>::reset((__int64 *)&v82);
+                if ( v63(v61, v62, (char *)v55 + 16, &v82) < 0 )
                 {
                   CSuperWetInkManager::DeactivateCurrentSource((struct CSuperWetSource **)v43);
-                  wil::com_ptr_t<ClipPlaneInfoRef,wil::err_returncode_policy>::~com_ptr_t<ClipPlaneInfoRef,wil::err_returncode_policy>((__int64 *)&v84);
+                  wil::com_ptr_t<ClipPlaneInfoRef,wil::err_returncode_policy>::~com_ptr_t<ClipPlaneInfoRef,wil::err_returncode_policy>((__int64 *)&v82);
                   goto LABEL_44;
                 }
-                v65 = v92;
-                v66 = CSuperWetInkManager::EnqueueSuperWetScribbleLocally(v64, v92, v84);
+                v65 = v90;
+                v66 = CSuperWetInkManager::EnqueueSuperWetScribbleLocally(v64, v90, v82);
                 v10 = v66;
                 if ( v66 >= 0 )
                 {
                   v67 = *(_QWORD *)v65;
-                  v87 = 0LL;
+                  v85 = 0LL;
                   v68 = (*(__int64 (__fastcall **)(struct IMonitorTarget *))(v67 + 144))(v65);
                   v69 = v68 + *(int *)(*(_QWORD *)(v68 + 8) + 4LL);
-                  wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset((__int64 *)&v87);
+                  wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset((__int64 *)&v85);
                   v70 = (**(__int64 (__fastcall ***)(__int64, GUID *, _QWORD **))(v69 + 8))(
                           v69 + 8,
                           &GUID_d1f4aa89_764d_40c8_b46d_5c9e9777fb37,
-                          &v87);
+                          &v85);
                   v10 = v70;
                   if ( v70 >= 0 )
                   {
-                    v73 = (CComputeScribbleRenderer *)(*(__int64 (__fastcall **)(_QWORD *))(*v87 + 280LL))(v87);
+                    v73 = (CComputeScribbleRenderer *)(*(__int64 (__fastcall **)(_QWORD *))(*v85 + 280LL))(v85);
                     v70 = CComputeScribbleRenderer::ScheduleScribble(v73);
                     v10 = v70;
                     if ( v70 >= 0 )
                     {
-                      if ( v87 )
+                      if ( v85 )
                       {
-                        v74 = (__int64)v87 + *(int *)(v87[1] + 4LL) + 8;
+                        v74 = (__int64)v85 + *(int *)(v85[1] + 4LL) + 8;
                         (*(void (__fastcall **)(__int64))(*(_QWORD *)v74 + 16LL))(v74);
                       }
                       v10 = 0;
@@ -482,9 +478,9 @@ LABEL_44:
                     v71,
                     (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\engine\\global\\globalsuperwetinkmanager.cpp",
                     (const char *)(unsigned int)v70);
-                  if ( v87 )
+                  if ( v85 )
                   {
-                    v72 = (__int64)v87 + *(int *)(v87[1] + 4LL) + 8;
+                    v72 = (__int64)v85 + *(int *)(v85[1] + 4LL) + 8;
                     (*(void (__fastcall **)(__int64))(*(_QWORD *)v72 + 16LL))(v72);
                   }
                 }
@@ -497,28 +493,28 @@ LABEL_44:
                     (const char *)(unsigned int)v66);
                 }
 LABEL_104:
-                wil::com_ptr_t<ClipPlaneInfoRef,wil::err_returncode_policy>::~com_ptr_t<ClipPlaneInfoRef,wil::err_returncode_policy>((__int64 *)&v84);
+                wil::com_ptr_t<ClipPlaneInfoRef,wil::err_returncode_policy>::~com_ptr_t<ClipPlaneInfoRef,wil::err_returncode_policy>((__int64 *)&v82);
                 if ( v10 >= 0 )
                 {
 LABEL_45:
-                  if ( v85[0] )
+                  if ( v83[0] )
                   {
-                    std::_Deallocate<16,0>(v85[0], (v86 - (unsigned __int64)v85[0]) & 0xFFFFFFFFFFFFFFF8uLL);
+                    std::_Deallocate<16,0>(v83[0], (v84 - (unsigned __int64)v83[0]) & 0xFFFFFFFFFFFFFFF8uLL);
                   }
 LABEL_47:
                   if ( *((_BYTE *)this - 52)
                     || *((_BYTE *)this - 51)
                     || COverlayContext::NeedsPresent((CLegacyRenderTarget *)((char *)this - 18552)) )
                   {
-                    *v90 = 1;
+                    *v88 = 1;
                   }
-                  v9 = *(struct CDrawingContext **)&v83[3];
+                  v9 = *(struct CDrawingContext **)&v81[3];
                   goto LABEL_50;
                 }
                 MilInstrumentationCheckHR_MaybeFailFast(v75, 0LL, 0, v10, 0x18Cu, 0LL);
-                if ( v85[0] )
+                if ( v83[0] )
                 {
-                  std::_Deallocate<16,0>(v85[0], (v86 - (unsigned __int64)v85[0]) & 0xFFFFFFFFFFFFFFF8uLL);
+                  std::_Deallocate<16,0>(v83[0], (v84 - (unsigned __int64)v83[0]) & 0xFFFFFFFFFFFFFFF8uLL);
                 }
                 v11 = 0;
                 goto LABEL_112;
@@ -526,29 +522,29 @@ LABEL_47:
               MilInstrumentationCheckHR_MaybeFailFast(v39, 0LL, 0, v38, 0x153u, 0LL);
             }
 LABEL_72:
-            if ( v85[0] )
+            if ( v83[0] )
             {
-              std::_Deallocate<16,0>(v85[0], (v86 - (unsigned __int64)v85[0]) & 0xFFFFFFFFFFFFFFF8uLL);
+              std::_Deallocate<16,0>(v83[0], (v84 - (unsigned __int64)v83[0]) & 0xFFFFFFFFFFFFFFF8uLL);
             }
             goto LABEL_113;
           }
           MilInstrumentationCheckHR_MaybeFailFast(v30, 0LL, 0, v29, 0x12Bu, 0LL);
         }
-        if ( v85[0] )
+        if ( v83[0] )
         {
-          std::_Deallocate<16,0>(v85[0], (v86 - (unsigned __int64)v85[0]) & 0xFFFFFFFFFFFFFFF8uLL);
+          std::_Deallocate<16,0>(v83[0], (v84 - (unsigned __int64)v83[0]) & 0xFFFFFFFFFFFFFFF8uLL);
         }
 LABEL_112:
-        v33 = *(struct CDrawingContext **)&v83[3];
+        v33 = *(struct CDrawingContext **)&v81[3];
 LABEL_113:
         *((_BYTE *)this - 52) = 0;
         if ( v11 )
         {
           CDrawingContext::EndFrame(v33);
         }
-        if ( v88 )
+        if ( v86 )
         {
-          CComputeScribbleRenderer::PostRender(v88);
+          CComputeScribbleRenderer::PostRender(v86);
         }
         goto LABEL_47;
       }

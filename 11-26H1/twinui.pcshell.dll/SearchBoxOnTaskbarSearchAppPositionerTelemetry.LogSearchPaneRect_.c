@@ -14,37 +14,36 @@ void __fastcall SearchBoxOnTaskbarSearchAppPositionerTelemetry::LogSearchPaneRec
 {
   const struct _tlgProvider_t *v3; // rax
   __int64 v4; // r8
-  __int64 v5; // r8
-  __int64 v6; // r9
+  __int64 v5; // r9
   LONG bottom; // ecx
   LONG left; // [rsp+50h] [rbp-18h] BYREF
-  __int64 v9; // [rsp+58h] [rbp-10h] BYREF
-  SearchBoxOnTaskbarSearchAppPositionerTelemetry *v10; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+58h] [rbp-10h] BYREF
+  SearchBoxOnTaskbarSearchAppPositionerTelemetry *v9; // [rsp+70h] [rbp+8h] BYREF
   LONG right; // [rsp+80h] [rbp+18h] BYREF
   LONG top; // [rsp+88h] [rbp+20h] BYREF
 
-  v10 = this;
+  v9 = this;
   v3 = SearchAppLauncherLogging::Provider((__int64)this);
   if ( *(_DWORD *)v3 > 4u )
   {
-    if ( tlgKeywordOn((__int64)v3, 0x200000000000LL, v4, v3) )
+    if ( tlgKeywordOn((__int64)v3, 0x200000000000LL) )
     {
       bottom = a2->bottom;
       right = a2->right;
       top = a2->top;
       left = a2->left;
-      LODWORD(v10) = bottom;
-      v9 = 0x1000000LL;
+      LODWORD(v9) = bottom;
+      v8 = 0x1000000LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-        v6,
-        byte_180849595,
         v5,
-        v6,
+        byte_180849595,
+        v4,
+        v5,
         (__int64)&left,
         (__int64)&top,
         (__int64)&right,
-        (__int64)&v10,
-        (__int64)&v9);
+        (__int64)&v9,
+        (__int64)&v8);
     }
   }
 }

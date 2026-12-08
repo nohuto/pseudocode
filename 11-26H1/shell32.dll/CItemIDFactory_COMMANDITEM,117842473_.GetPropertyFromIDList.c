@@ -19,7 +19,7 @@ __int64 __fastcall CItemIDFactory<COMMANDITEM,117842473>::GetPropertyFromIDList(
 
   memset(&ppropvar, 0, sizeof(ppropvar));
   v4 = -2147024809;
-  v5 = CItemIDFactory<COMMANDITEM,117842473>::_IsValid(a1, a2, a2);
+  v5 = CItemIDFactory<COMMANDITEM,117842473>::_IsValid(a1);
   if ( v5 )
   {
     if ( v5[5] )

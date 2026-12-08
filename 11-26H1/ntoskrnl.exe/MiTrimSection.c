@@ -133,7 +133,7 @@ __int64 __fastcall MiTrimSection(_QWORD *a1, __int64 a2, unsigned int a3)
     if ( v3 != v27[3] && v3 != v28 )
     {
       OldIrql = ExAcquireSpinLockExclusive(v15);
-      if ( *(_DWORD *)(v3 + 104) && (int)MiReferenceSubsection((__int64 *)v3, 0LL) > 1 )
+      if ( *(_DWORD *)(v3 + 104) && (int)MiReferenceSubsection((__int64 *)v3, 0) > 1 )
       {
         v32 = 1;
       }

@@ -405,7 +405,7 @@ LABEL_26:
         if ( !*v27 )
         {
           ZwProtectVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &v93, RegionSize, NewProtection, &OldProtection);
-          if ( !(unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression()
+          if ( !LdrControlFlowGuardEnforcedWithExportSuppression()
             || (appended = LdrpUnsuppressAddressTakenIat(*(char **)(v90 + 48), 0, 0), appended >= 0) )
           {
             v12 = (unsigned __int16 *)(a5 + 72);

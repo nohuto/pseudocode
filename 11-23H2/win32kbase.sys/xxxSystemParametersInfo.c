@@ -110,7 +110,7 @@ __int64 __fastcall xxxSystemParametersInfo(unsigned int a1, unsigned int a2, voi
         case 0x2026u:
           goto LABEL_78;
         case 0xB0u:
-          *(_DWORD *)v29 = CInputGlobals::GetWakeOnDeviceTypes((__int64)gpInputGlobals, v7, v8);
+          *(_DWORD *)v29 = CInputGlobals::GetWakeOnDeviceTypes((__int64)gpInputGlobals);
           return v14;
         case 0xB1u:
           return CInputGlobals::SetWakeableInputTypesToRegistry((CInputGlobals *)1, a2, (int)v29);
@@ -231,7 +231,7 @@ LABEL_30:
 LABEL_85:
           if ( v11 && (a4 & 2) != 0 && (!qword_1C028DD48 || (int)qword_1C028DD48() >= 0) )
           {
-            EditionxxxBroadcastSPIChange(a1, v7, 1LL);
+            EditionxxxBroadcastSPIChange(a1);
           }
           return v14;
         default:

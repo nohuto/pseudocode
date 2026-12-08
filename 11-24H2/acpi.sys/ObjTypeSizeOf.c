@@ -20,7 +20,7 @@ __int64 __fastcall ObjTypeSizeOf(__int64 a1, __int64 a2)
   const void *ObjectTypeName; // rax
 
   v3 = 0;
-  BaseData = GetBaseData(*(_QWORD *)(a2 + 80), a2);
+  BaseData = GetBaseData(*(_QWORD *)(a2 + 80));
   *(_WORD *)(*(_QWORD *)(v5 + 88) + 2LL) = 1;
   v6 = *(unsigned __int16 *)(BaseData + 2);
   if ( *(_DWORD *)(*(_QWORD *)(v5 + 56) + 8LL) == 142 )

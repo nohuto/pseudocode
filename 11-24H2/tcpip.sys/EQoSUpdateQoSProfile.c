@@ -28,9 +28,7 @@ char __fastcall EQoSUpdateQoSProfile(__int64 a1, _OWORD *a2, _DWORD *a3)
   unsigned __int16 v16; // dx
   unsigned __int64 *v17; // r14
   __int64 v18; // rcx
-  __int64 v19; // rdx
-  volatile signed __int32 *v20; // rax
-  __int64 v21; // rdx
+  volatile signed __int32 *v19; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
   PVOID Entry; // [rsp+80h] [rbp+30h] BYREF
 
@@ -103,21 +101,21 @@ LABEL_21:
           RtlAcquireWriteLockAtDpcLevel(a1 + 16, &LockHandle);
           if ( (v13[5] & 1) != 0 )
           {
-            v20 = EQoSpLookupQoSProfileFlow(a1, v17[3], (volatile signed __int32 **)&Entry);
-            v13 = v20;
-            if ( v20 )
+            v19 = EQoSpLookupQoSProfileFlow(a1, v17[3], (volatile signed __int32 **)&Entry);
+            v13 = v19;
+            if ( v19 )
             {
-              Entry = (PVOID)v20;
-              EQoSpDereferenceFlowUnit((PVOID)v20, v21);
+              Entry = (PVOID)v19;
+              EQoSpDereferenceFlowUnit((PVOID)v19);
             }
             else
             {
               v13 = Entry;
             }
-            EQoSpDereferenceFlowUnit(v17, v21);
+            EQoSpDereferenceFlowUnit(v17);
             goto LABEL_34;
           }
-          EQoSpDereferenceFlowUnit(v17, v19);
+          EQoSpDereferenceFlowUnit(v17);
           v13 = (_DWORD *)*v17;
 LABEL_33:
           Entry = v13;

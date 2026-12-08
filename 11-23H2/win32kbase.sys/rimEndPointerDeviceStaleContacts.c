@@ -213,7 +213,7 @@ void __fastcall rimEndPointerDeviceStaleContacts(
     InputTraceLogging::RIM::ContactAssessmentTimer((const struct RIMDEV *)a2);
     RIMInsertSimulatedKeepAliveStateForActiveContacts((__int64)a1, (__int64)a2, v33, v30);
     RIMAbArbitratePointerDeviceFrame((HANDLE *)a1, (__int64)a2);
-    RIMCompletePointerDeviceFrame((HANDLE *)a1, a2, 2u);
+    RIMCompletePointerDeviceFrame((HANDLE *)a1, a2);
     goto LABEL_49;
   }
 LABEL_47:

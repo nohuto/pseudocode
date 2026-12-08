@@ -30,7 +30,7 @@ __int64 __fastcall MiIsPdeOrAboveAccessible(unsigned __int64 a1)
     }
     else
     {
-      v3 = MiSwizzleInvalidPte(512LL, v1, 0LL);
+      v3 = MiSwizzleInvalidPte(512LL);
       LOBYTE(v5) = v4 != v3;
       return v5;
     }

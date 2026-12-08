@@ -371,7 +371,7 @@ LABEL_31:
     goto LABEL_162;
   }
   v100 = (__int64 *)(v98 + 80);
-  if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v98 + 80), 0LL) )
+  if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v98 + 80)) )
   {
     TargetResource = CWeakReference<CVisual>::GetTargetResource(*v100);
 LABEL_162:

@@ -32,7 +32,7 @@ __int64 __fastcall winrt::impl::find_iid<winrt::Udwm::Transitions::implementatio
              v8,
              v9);
   }
-  if ( winrt::is_guid_of<ITransitionAnimationVisualNative>(v3, v2, 0LL) )
+  if ( winrt::is_guid_of<ITransitionAnimationVisualNative>(v3) )
   {
     return winrt::impl::find_iid_traits<winrt::Udwm::Transitions::implementation::UserResizeVisual>::found<IUserResizeVisualNative>(&v8);
   }

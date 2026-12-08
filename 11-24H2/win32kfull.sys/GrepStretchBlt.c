@@ -48,7 +48,7 @@
 __int64 __fastcall GrepStretchBlt(
         struct XDCOBJ *a1,
         LONG a2,
-        unsigned int a3,
+        LONG a3,
         int a4,
         int a5,
         struct OPTAPIDCOBJ *a6,
@@ -136,7 +136,7 @@ __int64 __fastcall GrepStretchBlt(
   int v90; // edi
   int v91; // r8d
   LONG v92; // r11d
-  unsigned int v93; // ebx
+  LONG v93; // ebx
   int v94; // r10d
   int v95; // r9d
   bool v96; // zf
@@ -233,9 +233,9 @@ __int64 __fastcall GrepStretchBlt(
   __int64 v189; // [rsp+420h] [rbp+320h]
   char v190[32]; // [rsp+430h] [rbp+330h] BYREF
   LONG v191; // [rsp+450h] [rbp+350h] BYREF
-  unsigned int v192; // [rsp+454h] [rbp+354h]
+  LONG v192; // [rsp+454h] [rbp+354h]
   int v193; // [rsp+458h] [rbp+358h]
-  unsigned int v194; // [rsp+45Ch] [rbp+35Ch]
+  LONG v194; // [rsp+45Ch] [rbp+35Ch]
   LONG v195; // [rsp+460h] [rbp+360h]
   int v196; // [rsp+464h] [rbp+364h]
   int v197; // [rsp+468h] [rbp+368h] BYREF

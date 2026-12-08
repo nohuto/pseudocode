@@ -21,7 +21,7 @@ __int64 __fastcall DisplayID_GetNativeLuminance(
   unsigned __int16 v11; // r9
   unsigned __int16 v12; // r10
   __int64 v13; // r11
-  unsigned __int8 *v14; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v14; // [rsp+50h] [rbp+8h] BYREF
 
   if ( a1 )
   {

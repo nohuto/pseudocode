@@ -14,77 +14,76 @@
 char __fastcall HalpDmaRemoveAdapterFromMasterQueue(__int64 a1)
 {
   __int64 v1; // rbx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  _QWORD *v5; // rdx
-  _QWORD **v6; // rbx
-  char v7; // di
-  _QWORD *v8; // rax
-  _QWORD *v9; // rsi
-  _QWORD **v10; // rcx
+  _QWORD **v3; // rdx
+  _QWORD **v4; // rbx
+  char v5; // di
+  _QWORD *v6; // rax
+  _QWORD *v7; // rsi
+  _QWORD **v8; // rcx
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v15; // edx
-  bool v16; // zf
-  _KLOCK_QUEUE_HANDLE v18; // [rsp+20h] [rbp-28h] BYREF
+  int v13; // edx
+  bool v14; // zf
+  _QWORD *v16; // rdx
+  _KLOCK_QUEUE_HANDLE v17; // [rsp+20h] [rbp-28h] BYREF
 
   v1 = *(_QWORD *)(a1 + 160);
-  memset(&v18, 0, sizeof(v18));
-  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v1 + 128), &v18);
-  v5 = (_QWORD *)(v1 + 160);
-  v6 = (_QWORD **)(v1 + 176);
+  memset(&v17, 0, sizeof(v17));
+  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v1 + 128), &v17);
+  v3 = (_QWORD **)(v1 + 160);
+  v4 = (_QWORD **)(v1 + 176);
   if ( !*(_BYTE *)(a1 + 442) )
   {
-    v6 = (_QWORD **)v5;
+    v4 = v3;
   }
-  v7 = 0;
-  v8 = *v6;
-  if ( *v6 != v6 )
+  v5 = 0;
+  v6 = *v4;
+  if ( *v4 != v4 )
   {
-    v9 = (_QWORD *)(a1 + 168);
+    v7 = (_QWORD *)(a1 + 168);
     while ( 1 )
     {
-      v10 = (_QWORD **)*v8;
-      if ( v8 == v9 )
+      v8 = (_QWORD **)*v6;
+      if ( v6 == v7 )
       {
         break;
       }
-      v8 = (_QWORD *)*v8;
-      if ( v10 == v6 )
+      v6 = (_QWORD *)*v6;
+      if ( v8 == v4 )
       {
         goto LABEL_7;
       }
     }
-    v5 = (_QWORD *)v8[1];
-    if ( v10[1] != v8 || (_QWORD *)*v5 != v8 )
+    v16 = (_QWORD *)v6[1];
+    if ( v8[1] != v6 || (_QWORD *)*v16 != v6 )
     {
       __fastfail(3u);
     }
-    *v5 = v10;
-    v7 = 1;
-    v10[1] = v5;
+    *v16 = v8;
+    v5 = 1;
+    v8[1] = v16;
   }
 LABEL_7:
-  KxReleaseQueuedSpinLock((signed __int64)&v18, (__int64)v5, v3, v4);
-  OldIrql = v18.OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)&v17);
+  OldIrql = v17.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v18.OldIrql <= 0xFu && CurrentIrql >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v17.OldIrql <= 0xFu && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v15 = ~(unsigned __int16)(-1LL << (v18.OldIrql + 1));
-      v16 = (v15 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v15;
-      if ( v16 )
+      v13 = ~(unsigned __int16)(-1LL << (v17.OldIrql + 1));
+      v14 = (v13 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v13;
+      if ( v14 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(OldIrql);
-  return v7;
+  return v5;
 }

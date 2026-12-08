@@ -13,11 +13,11 @@
  *     MiWakeWaitersForAweCacheAttributeChange
  */
 
-__int64 __fastcall MiIncrementAweMapCount(__int64 a1, unsigned __int64 a2, unsigned int a3, __int64 a4)
+__int64 __fastcall MiIncrementAweMapCount(__int64 a1, unsigned __int64 a2, int a3, __int64 a4)
 {
   _QWORD *v5; // rbx
   __int64 v6; // r13
-  unsigned int v7; // edi
+  int v7; // edi
   unsigned __int64 v8; // rax
   unsigned __int8 v9; // al
   unsigned __int64 v10; // rsi

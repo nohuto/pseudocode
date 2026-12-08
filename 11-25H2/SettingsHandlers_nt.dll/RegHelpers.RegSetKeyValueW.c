@@ -20,33 +20,32 @@ LSTATUS __fastcall RegHelpers::RegSetKeyValueW(
         const wchar_t *a4,
         LPCVOID lpData)
 {
-  __int64 v7; // rdx
   __int64 *HKUForCurrentOnlyUser; // rax
-  LSTATUS v10; // ebx
-  __int128 v11; // [rsp+30h] [rbp-28h] BYREF
-  PVOID v12[3]; // [rsp+40h] [rbp-18h] BYREF
+  LSTATUS v9; // ebx
+  __int128 v10; // [rsp+30h] [rbp-28h] BYREF
+  PVOID v11[3]; // [rsp+40h] [rbp-18h] BYREF
 
   if ( !RtlIsMultiUsersInSessionSku() )
   {
     return RegSetKeyValueW(hKey, 0LL, a3, 4u, lpData, 4u);
   }
-  v11 = 0LL;
+  v10 = 0LL;
   if ( hKey != HKEY_CURRENT_USER
-    || (HKUForCurrentOnlyUser = (__int64 *)UserHelpers::GetHKUForCurrentOnlyUser(v12, v7),
+    || (HKUForCurrentOnlyUser = (__int64 *)UserHelpers::GetHKUForCurrentOnlyUser(v11),
         wil::shared_any_t<wil::details::shared_storage<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>>>::operator=(
-          (__int64 *)&v11,
+          (__int64 *)&v10,
           HKUForCurrentOnlyUser),
-        Concurrency::task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>::~task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>((__int64)v12),
-        (_QWORD)v11)
-    && (hKey = *(HKEY *)v11) != 0LL )
+        Concurrency::task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>::~task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>((__int64)v11),
+        (_QWORD)v10)
+    && (hKey = *(HKEY *)v10) != 0LL )
   {
-    v10 = RegSetKeyValueW(hKey, 0LL, a3, 4u, lpData, 4u);
-    Concurrency::task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>::~task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>((__int64)&v11);
-    return v10;
+    v9 = RegSetKeyValueW(hKey, 0LL, a3, 4u, lpData, 4u);
+    Concurrency::task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>::~task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>((__int64)&v10);
+    return v9;
   }
   else
   {
-    Concurrency::task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>::~task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>((__int64)&v11);
+    Concurrency::task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>::~task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>((__int64)&v10);
     return 2;
   }
 }

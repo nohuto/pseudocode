@@ -22,7 +22,7 @@ __int64 __fastcall VIDMM_GLOBAL::PrepareDmaBuffer(
   VIDMM_GLOBAL *v10; // rcx
   unsigned int v11; // esi
   __int64 v12; // rdi
-  __int64 ***v13; // rbx
+  struct VIDMM_ALLOC **v13; // rbx
   __int64 v14; // rdi
   __int64 result; // rax
   VIDMM_GLOBAL *v16; // rcx
@@ -40,7 +40,7 @@ __int64 __fastcall VIDMM_GLOBAL::PrepareDmaBuffer(
   }
   v11 = 0;
   v12 = *((_QWORD *)a3 + 14);
-  v13 = (__int64 ***)*((_QWORD *)a3 + 13);
+  v13 = (struct VIDMM_ALLOC **)*((_QWORD *)a3 + 13);
   a6->QuadPart = (LONGLONG)v10;
   if ( a4 )
   {
@@ -54,9 +54,10 @@ __int64 __fastcall VIDMM_GLOBAL::PrepareDmaBuffer(
         {
           return result;
         }
-        VIDMM_GLOBAL::ReferenceAllocationForSubmission(v16, (struct VIDMM_ALLOC *)*v13, (*(_BYTE *)v14 & 1) == 0);
-        *(_DWORD *)v14 ^= (*(_DWORD *)v14 ^ (2 * VIDMM_SEGMENT::DriverId(*(VIDMM_SEGMENT **)(***v13 + 120)))) & 0x3E;
-        v10 = (VIDMM_GLOBAL *)(*(_QWORD *)(***v13 + 128) + *(_QWORD *)(*(_QWORD *)(***v13 + 120) + 24LL));
+        VIDMM_GLOBAL::ReferenceAllocationForSubmission(v16, *v13, (*(_BYTE *)v14 & 1) == 0);
+        *(_DWORD *)v14 ^= (*(_DWORD *)v14 ^ (2 * VIDMM_SEGMENT::DriverId(*(VIDMM_SEGMENT **)(**(_QWORD **)*v13 + 120LL)))) & 0x3E;
+        v10 = (VIDMM_GLOBAL *)(*(_QWORD *)(**(_QWORD **)*v13 + 128LL)
+                             + *(_QWORD *)(*(_QWORD *)(**(_QWORD **)*v13 + 120LL) + 24LL));
         *(_QWORD *)(v14 + 8) = v10;
       }
       ++v11;

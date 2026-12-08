@@ -40,7 +40,7 @@ unsigned __int64 __fastcall wcstoxq(
   }
   if ( !a2 || a4 && a4 - 2 > 0x22 )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0LL;
   }
   v9 = *a2;

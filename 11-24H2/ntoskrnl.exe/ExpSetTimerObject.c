@@ -173,7 +173,7 @@ __int64 __fastcall ExpSetTimerObject(
       v85 = 1;
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v63 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL, 0LL);
+      v63 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL);
       v64 = v63;
       if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpWakeTimerLock, 0LL) )
       {
@@ -245,7 +245,7 @@ __int64 __fastcall ExpSetTimerObject(
     v85 = 1;
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v77 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL, 0LL);
+    v77 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL);
     v78 = v77;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpWakeTimerLock, 0LL) )
     {

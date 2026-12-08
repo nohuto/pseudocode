@@ -13,18 +13,17 @@
 _WORD *__fastcall std::numpunct<unsigned short>::_Init(__int64 a1, std::_Locinfo *a2, char a3)
 {
   struct lconv *v6; // rdi
-  struct _Cvtvec *v7; // rax
   char *grouping; // rcx
   _WORD *result; // rax
-  struct _Cvtvec v11; // [rsp+28h] [rbp-70h] BYREF
-  struct _Cvtvec v12; // [rsp+58h] [rbp-40h] BYREF
+  struct _Cvtvec v10; // [rsp+28h] [rbp-70h] BYREF
+  struct _Cvtvec v11; // [rsp+58h] [rbp-40h] BYREF
 
   v6 = localeconv();
-  std::_Locinfo::_Getcvt(a2, &v11);
+  std::_Locinfo::_Getcvt(a2, &v10);
   *(_QWORD *)(a1 + 16) = 0LL;
   *(_QWORD *)(a1 + 32) = 0LL;
   *(_QWORD *)(a1 + 40) = 0LL;
-  v7 = std::_Locinfo::_Getcvt(a2, &v12);
+  std::_Locinfo::_Getcvt(a2, &v11);
   grouping = (char *)&byte_180494117;
   if ( !a3 )
   {
@@ -32,9 +31,9 @@ _WORD *__fastcall std::numpunct<unsigned short>::_Init(__int64 a1, std::_Locinfo
   }
   try
   {
-    *(_QWORD *)(a1 + 16) = std::_Maklocstr<char>(grouping, 0LL, (__int64)v7);
-    *(_QWORD *)(a1 + 32) = std::_Maklocstr<unsigned short>("false", 0LL, &v11);
-    *(_QWORD *)(a1 + 40) = std::_Maklocstr<unsigned short>("true", 0LL, &v11);
+    *(_QWORD *)(a1 + 16) = std::_Maklocstr<char>(grouping);
+    *(_QWORD *)(a1 + 32) = std::_Maklocstr<unsigned short>("false", 0LL, &v10);
+    *(_QWORD *)(a1 + 40) = std::_Maklocstr<unsigned short>("true", 0LL, &v10);
   }
   catch ( ... )
   {
@@ -43,8 +42,8 @@ _WORD *__fastcall std::numpunct<unsigned short>::_Init(__int64 a1, std::_Locinfo
   }
   if ( a3 )
   {
-    *(_WORD *)(a1 + 24) = std::_Maklocchr<unsigned short>(46, 0LL, &v11);
-    result = (_WORD *)std::_Maklocchr<unsigned short>(44, 0LL, &v11);
+    *(_WORD *)(a1 + 24) = std::_Maklocchr<unsigned short>(46, 0LL, &v10);
+    result = (_WORD *)std::_Maklocchr<unsigned short>(44, 0LL, &v10);
     *(_WORD *)(a1 + 26) = (_WORD)result;
   }
   else

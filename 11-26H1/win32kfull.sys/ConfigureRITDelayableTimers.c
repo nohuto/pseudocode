@@ -9,40 +9,30 @@
  *     InternalSetTimer
  */
 
-_QWORD *__fastcall ConfigureRITDelayableTimers(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+_QWORD *__fastcall ConfigureRITDelayableTimers(__int64 a1, __int64 a2)
 {
-  int v4; // esi
-  int v5; // ebx
+  int v2; // esi
+  int v3; // ebx
   __int64 UserSessionState; // rax
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rax
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  unsigned int v10; // r8d
+  __int64 v11; // rbx
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // r8
-  __int64 v17; // rbx
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  void (**v22)(ForegroundLaunch *__hidden, bool); // rbx
+  void (**v14)(ForegroundLaunch *__hidden, bool); // rbx
   _QWORD *result; // rax
-  __int64 v24; // rbx
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // r8
-  __int64 v28; // r9
-  unsigned int v29; // edi
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // r9
+  __int64 v16; // rbx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  unsigned int v19; // edi
+  __int64 v20; // rdx
+  __int64 v21; // rcx
 
-  v4 = a1;
+  v2 = a1;
   if ( (dword_1403B1578 & 1) == 0 )
   {
     dword_1403B1578 |= 1u;
@@ -50,54 +40,54 @@ _QWORD *__fastcall ConfigureRITDelayableTimers(__int64 a1, __int64 a2, __int64 a
     qword_1403B0920 = (__int64)DoPowerStateAndMonitor;
     qword_1403B0928 = (__int64)OnHideAppStartCursor;
   }
-  v5 = 0;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  if ( v4 )
+  v3 = 0;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  if ( v2 )
   {
     if ( *(_QWORD *)(UserSessionState + 63824) )
     {
-      v11 = W32GetUserSessionState(v8, v7, v9, v10);
-      if ( v4 == 1 )
+      v7 = W32GetUserSessionState(v6, v5);
+      if ( v2 == 1 )
       {
-        v16 = 1000LL;
+        v10 = 1000;
       }
       else
       {
-        v5 = *(_DWORD *)(v11 + 63816);
-        v29 = *(_DWORD *)(W32GetUserSessionState(v13, v12, v14, v15) + 63812);
-        v11 = W32GetUserSessionState(v31, v30, v32, v33);
-        v16 = v29;
+        v3 = *(_DWORD *)(v7 + 63816);
+        v19 = *(_DWORD *)(W32GetUserSessionState(v9, v8) + 63812);
+        v7 = W32GetUserSessionState(v21, v20);
+        v10 = v19;
       }
-      v17 = InternalSetTimer(
+      v11 = InternalSetTimer(
               0LL,
-              *(_QWORD *)(v11 + 63824),
-              v16,
+              *(_QWORD *)(v7 + 63824),
+              v10,
               (__int64)lambda_2bb7a2ff8864d6893c712a9e9ac801fb_::_lambda_invoker_cdecl_,
-              v5,
+              v3,
               4);
-      *(_QWORD *)(W32GetUserSessionState(v19, v18, v20, v21) + 63824) = v17;
+      *(_QWORD *)(W32GetUserSessionState(v13, v12) + 63824) = v11;
     }
-    v22 = &off_14035E290;
+    v14 = &off_14035E290;
     do
     {
-      LOBYTE(v8) = v4 == 1;
-      ((void (__fastcall *)(__int64))*v22)(v8);
+      LOBYTE(v6) = v2 == 1;
+      ((void (__fastcall *)(__int64))*v14)(v6);
       result = &unk_14035E2A8;
-      ++v22;
+      ++v14;
     }
-    while ( v22 != (void (**)(ForegroundLaunch *__hidden, bool))&unk_14035E2A8 );
+    while ( v14 != (void (**)(ForegroundLaunch *__hidden, bool))&unk_14035E2A8 );
   }
   else
   {
-    v24 = InternalSetTimer(
+    v16 = InternalSetTimer(
             0LL,
             *(_QWORD *)(UserSessionState + 63824),
-            1000LL,
+            0x3E8u,
             (__int64)lambda_2bb7a2ff8864d6893c712a9e9ac801fb_::_lambda_invoker_cdecl_,
             0,
             4);
-    result = (_QWORD *)W32GetUserSessionState(v26, v25, v27, v28);
-    result[7978] = v24;
+    result = (_QWORD *)W32GetUserSessionState(v18, v17);
+    result[7978] = v16;
   }
   return result;
 }

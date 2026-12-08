@@ -54,15 +54,7 @@ __int64 __fastcall VIDMM_PAGING_PROCESS::CreateVaAllocator(VIDMM_PAGING_PROCESS 
     if ( v8 < 0 )
     {
       WdLogSingleEntry1(1LL, 8367LL);
-      DxgkLogInternalTriageEvent(
-        v10,
-        0x40000LL,
-        v11,
-        (__int64)L"Failed to initialize CVirtualAddressAllocator",
-        8367LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v10, 0x40000LL, v11);
       return (unsigned int)v8;
     }
 LABEL_8:
@@ -73,14 +65,6 @@ LABEL_8:
     }
   }
   WdLogSingleEntry1(1LL, 8358LL);
-  DxgkLogInternalTriageEvent(
-    v12,
-    0x40000LL,
-    v13,
-    (__int64)L"Failed tp allocate CVirtualAddressAllocator",
-    8358LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v12, 0x40000LL, v13);
   return 3221225495LL;
 }

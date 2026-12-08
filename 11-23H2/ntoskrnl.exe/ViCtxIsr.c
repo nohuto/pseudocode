@@ -8,17 +8,16 @@
  *     ViCtxCheckAndReleaseIsrState
  */
 
-char __fastcall ViCtxIsr(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall ViCtxIsr(__int64 a1, __int64 a2)
 {
-  volatile signed __int32 *v5; // rsi
-  char v6; // bl
-  __int64 v7; // r8
+  volatile signed __int32 *v4; // rsi
+  char v5; // bl
 
-  v5 = ViCtxCaptureInitialIsrState(a1, a2, a3);
-  v6 = (*(__int64 (__fastcall **)(__int64, _QWORD))a2)(a1, *(_QWORD *)(a2 + 8));
-  if ( v5 )
+  v4 = ViCtxCaptureInitialIsrState(a1);
+  v5 = (*(__int64 (__fastcall **)(__int64, _QWORD))a2)(a1, *(_QWORD *)(a2 + 8));
+  if ( v4 )
   {
-    ViCtxCheckAndReleaseIsrState((__int64)v5, *(const void **)a2, v7);
+    ViCtxCheckAndReleaseIsrState((__int64)v4, *(const void **)a2);
   }
-  return v6;
+  return v5;
 }

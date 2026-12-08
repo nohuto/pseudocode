@@ -115,7 +115,7 @@ __int64 __fastcall MiInitializeDriverImages(__int64 a1)
     v8 += 2;
   }
   qword_140C66EA8 = i;
-  v10 = MiSystemVaToDynamicBitmap(1, qword_140C65AB8);
+  v10 = MiSystemVaToDynamicBitmap(1);
   if ( (unsigned int)MiBuildDynamicRegion(v10, v11, 0x2000000000uLL) )
   {
     qword_140C659F8 = 0LL;
@@ -241,7 +241,7 @@ LABEL_9:
                     KernelCfgBitmapPageTables = MiAllocateKernelCfgBitmapPageTables(
                                                   (__int64)j[6],
                                                   *((_DWORD *)j + 16),
-                                                  0LL);
+                                                  0);
                     if ( KernelCfgBitmapPageTables < 0 )
                     {
                       KeBugCheckEx(0x422u, KernelCfgBitmapPageTables, (ULONG_PTR)j, 1uLL, 0LL);

@@ -15,7 +15,7 @@ __int64 __fastcall PspRecheckThreadPasidMsrState(__int64 a1, __int64 a2)
   _QWORD *Pool2; // rax
   __int64 v6; // rbx
 
-  if ( ExIsSvmPasidMsrUpdateRequiredForProcess(a1, a2, 0LL) && *(char *)(a2 + 1449) >= (char)v3 )
+  if ( ExIsSvmPasidMsrUpdateRequiredForProcess(a1) && *(char *)(a2 + 1449) >= (char)v3 )
   {
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x70uLL, 'vSsP');
     if ( Pool2 )

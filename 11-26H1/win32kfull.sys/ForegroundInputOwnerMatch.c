@@ -8,74 +8,72 @@
  *     ?IsSameAppContainer@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@0W4AppContainerMatch@1@@Z
  */
 
-__int64 __fastcall ForegroundInputOwnerMatch(const struct tagTHREADINFO *a1, int a2, __int64 a3)
+__int64 __fastcall ForegroundInputOwnerMatch(const struct tagTHREADINFO *a1, __int64 a2)
 {
-  unsigned int v5; // edi
-  int v6; // edx
-  int v7; // ecx
-  __int64 v8; // r8
-  __int64 v9; // rbp
-  int v10; // edx
-  __int64 v11; // rcx
+  int v2; // ebx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  unsigned int v6; // edi
+  __int64 v7; // rbp
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // rsi
+  __int64 v11; // rdx
   __int64 v12; // r8
-  __int64 v13; // rsi
+  __int64 v13; // rcx
   __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // rcx
-  __int64 v17; // rdx
-  __int64 v18; // rbx
+  __int64 v15; // rbx
   __int64 UserSessionState; // rax
 
-  v5 = 0;
-  v8 = *(_QWORD *)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 20056);
-  if ( *(_QWORD *)(v8 + 120) )
+  v2 = a2;
+  v6 = 0;
+  if ( *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20056) + 120LL) )
   {
-    v8 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v8) + 20056);
-    v9 = *(_QWORD *)(*(_QWORD *)(v8 + 120) + 456LL);
+    v7 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v5, v4) + 20056) + 120LL) + 456LL);
   }
   else
   {
-    v9 = 0LL;
+    v7 = 0LL;
   }
-  v11 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v8) + 20056);
-  if ( *(_QWORD *)(v11 + 112) )
+  v9 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 20056);
+  if ( *(_QWORD *)(v9 + 112) )
   {
-    v13 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v11, v10, v12) + 20056) + 112LL) + 456LL);
+    v10 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v9, v8) + 20056) + 112LL) + 456LL);
   }
   else
   {
-    v13 = 0LL;
+    v10 = 0LL;
   }
-  v14 = *((_QWORD *)a1 + 57);
-  if ( v9 != v14 && v13 != v14 )
+  v11 = *((_QWORD *)a1 + 57);
+  if ( v7 != v11 && v10 != v11 )
   {
-    if ( !a2 )
+    if ( !v2 )
     {
       return 0LL;
     }
-    v15 = v14 + 304;
-    v16 = (v14 + 304) & -(__int64)(v14 != 0);
-    if ( !*(_DWORD *)(v16 + 4) )
+    v12 = v11 + 304;
+    v13 = (v11 + 304) & -(__int64)(v11 != 0);
+    if ( !*(_DWORD *)(v13 + 4) )
     {
       return 0LL;
     }
-    v17 = -v14;
-    v18 = v15 & -(__int64)(v17 != 0);
-    UserSessionState = W32GetUserSessionState(v16, v17, v15);
-    if ( !UIPrivilegeIsolation::IsSameAppContainer(*(_QWORD *)(UserSessionState + 20056), v18, 0)
-      && (!v9
+    v14 = -v11;
+    v15 = v12 & -(__int64)(v14 != 0);
+    UserSessionState = W32GetUserSessionState(v13, v14);
+    if ( !UIPrivilegeIsolation::IsSameAppContainer(*(_QWORD *)(UserSessionState + 20056), v15, 0)
+      && (!v7
        || !UIPrivilegeIsolation::IsSameAppContainer(
-             v9 + 304,
+             v7 + 304,
              (*((_QWORD *)a1 + 57) + 304LL) & ((unsigned __int128)-(__int128)*((unsigned __int64 *)a1 + 57) >> 64),
              0)) )
     {
-      if ( v13 )
+      if ( v10 )
       {
-        LOBYTE(v5) = UIPrivilegeIsolation::IsSameAppContainer(
-                       v13 + 304,
+        LOBYTE(v6) = UIPrivilegeIsolation::IsSameAppContainer(
+                       v10 + 304,
                        (*((_QWORD *)a1 + 57) + 304LL) & -(__int64)(*((_QWORD *)a1 + 57) != 0LL),
                        0);
-        return v5;
+        return v6;
       }
       return 0LL;
     }

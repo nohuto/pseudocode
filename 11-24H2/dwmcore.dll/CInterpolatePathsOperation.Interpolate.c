@@ -38,27 +38,26 @@ __int64 __fastcall CInterpolatePathsOperation::Interpolate(
   __int64 v18; // rdx
   __int64 v19; // r14
   float *v20; // r14
-  __int64 v21; // rbx
-  void *v22; // rax
-  CPolygonBuilder *v23; // rax
-  struct CPathData *v24; // rbx
-  unsigned int v25; // eax
-  __int64 v26; // rax
-  __int64 v27; // rdx
-  float *v28; // r12
-  _QWORD v29[2]; // [rsp+30h] [rbp-50h] BYREF
-  unsigned int v30; // [rsp+40h] [rbp-40h]
-  __int128 v31; // [rsp+48h] [rbp-38h] BYREF
-  SIZE_T v32; // [rsp+58h] [rbp-28h]
+  void *v21; // rax
+  CPolygonBuilder *v22; // rax
+  struct CPathData *v23; // rbx
+  unsigned int v24; // eax
+  __int64 v25; // rax
+  __int64 v26; // rdx
+  float *v27; // r12
+  _QWORD v28[2]; // [rsp+30h] [rbp-50h] BYREF
+  unsigned int v29; // [rsp+40h] [rbp-40h]
+  __int128 v30; // [rsp+48h] [rbp-38h] BYREF
+  SIZE_T v31; // [rsp+58h] [rbp-28h]
   void *retaddr; // [rsp+A8h] [rbp+28h]
-  CPolygonBuilder *v34; // [rsp+B0h] [rbp+30h] BYREF
+  CPolygonBuilder *v33; // [rsp+B0h] [rbp+30h] BYREF
 
-  v34 = this;
+  v33 = this;
   v5 = *((_QWORD *)a2 + 3);
   v6 = 0;
-  v32 = 0LL;
-  v7 = v5 - *((_QWORD *)a2 + 2);
   v31 = 0LL;
+  v7 = v5 - *((_QWORD *)a2 + 2);
+  v30 = 0LL;
   if ( v7 == -1LL )
   {
     goto LABEL_24;
@@ -79,47 +78,46 @@ LABEL_24:
     {
       std::vector<std::unique_ptr<CCachedVisualImage::CCachedTarget>>::_Xlength();
     }
-    *(_QWORD *)&v31 = std::_Allocate<16,std::_Default_allocate_traits,0>(v7);
-    *((_QWORD *)&v31 + 1) = v31;
-    v32 = v7 + v31;
+    *(_QWORD *)&v30 = std::_Allocate<16,std::_Default_allocate_traits,0>(v7);
+    *((_QWORD *)&v30 + 1) = v30;
+    v31 = v7 + v30;
   }
 LABEL_6:
-  v30 = 0;
+  v29 = 0;
   v10 = *((_QWORD *)a3 + 2);
   v11 = *((_QWORD *)a3 + 3);
-  v29[0] = v10;
+  v28[0] = v10;
   v12 = fminf(1.0, fmaxf(a4, 0.0));
-  v29[1] = v11;
+  v28[1] = v11;
   if ( a2 != a3 && COERCE_FLOAT(LODWORD(v12) & _xmm) >= 0.0000011920929 )
   {
     v14 = (CPolygonBuilder *)*((_QWORD *)a2 + 3);
     v15 = (unsigned __int8 *)*((_QWORD *)a2 + 2);
-    v34 = v14;
+    v33 = v14;
     while ( 1 )
     {
       if ( v15 == (unsigned __int8 *)v14 )
       {
-        v21 = *((_QWORD *)a2 + 5);
-        v22 = MIDL_user_allocate(0x48uLL);
-        if ( v22 )
+        v21 = MIDL_user_allocate(0x48uLL);
+        if ( v21 )
         {
-          v23 = (CPolygonBuilder *)CPathData::CPathData((__int64)v22, v21, (__int64)&v31);
-          v34 = v23;
-          v24 = v23;
-          if ( v23 )
+          v22 = (CPolygonBuilder *)CPathData::CPathData((__int64)v21);
+          v33 = v22;
+          v23 = v22;
+          if ( v22 )
           {
-            (*(void (__fastcall **)(CPolygonBuilder *))(*(_QWORD *)v23 + 8LL))(v23);
-            *a5 = v24;
+            (*(void (__fastcall **)(CPolygonBuilder *))(*(_QWORD *)v22 + 8LL))(v22);
+            *a5 = v23;
             goto LABEL_10;
           }
         }
         else
         {
-          v34 = 0LL;
+          v33 = 0LL;
         }
         v6 = -2147024882;
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x8007000E, 0x2CEu, 0LL);
-        Microsoft::WRL::ComPtr<CPathData>::InternalRelease(&v34);
+        Microsoft::WRL::ComPtr<CPathData>::InternalRelease(&v33);
         goto LABEL_10;
       }
       Size = Path::Segment::GetSize(*v15);
@@ -129,15 +127,15 @@ LABEL_6:
         goto LABEL_24;
       }
       std::vector<unsigned char>::_Insert_counted_range<unsigned char const *>(
-        (__int64)&v31,
-        *((_BYTE **)&v31 + 1),
+        (__int64)&v30,
+        *((_BYTE **)&v30 + 1),
         v15,
         Size);
-      v18 = v30;
-      if ( v10 != v11 || v30 )
+      v18 = v29;
+      if ( v10 != v11 || v29 )
       {
-        v19 = *((_QWORD *)&v31 + 1) - v17;
-        switch ( *(_BYTE *)(*((_QWORD *)&v31 + 1) - v17) )
+        v19 = *((_QWORD *)&v30 + 1) - v17;
+        switch ( *(_BYTE *)(*((_QWORD *)&v30 + 1) - v17) )
         {
           case 0:
             goto LABEL_39;
@@ -151,7 +149,7 @@ LABEL_39:
             {
               goto LABEL_24;
             }
-            v26 = 1LL;
+            v25 = 1LL;
             break;
           case 4:
             v20 = (float *)(v19 + 8);
@@ -159,7 +157,7 @@ LABEL_39:
             {
               goto LABEL_24;
             }
-            v26 = 2LL;
+            v25 = 2LL;
             break;
           case 5:
             v20 = (float *)(v19 + 8);
@@ -167,32 +165,32 @@ LABEL_39:
             {
               goto LABEL_24;
             }
-            v26 = 3LL;
+            v25 = 3LL;
             break;
           default:
             ModuleFailFastForHRESULT(0x80070057, retaddr);
         }
-        v28 = &v20[2 * v26];
-        while ( v20 != v28 )
+        v27 = &v20[2 * v25];
+        while ( v20 != v27 )
         {
           if ( v10 != v11 || (_DWORD)v18 )
           {
             *v20 = (float)((float)(1.0 - v12) * *v20)
-                 + (float)(*(float *)Path::ControlPointCollection::const_iterator::operator*((__int64)v29, v18) * v12);
+                 + (float)(*(float *)Path::ControlPointCollection::const_iterator::operator*((__int64)v28, v18) * v12);
             v20[1] = (float)((float)(1.0 - v12) * v20[1])
-                   + (float)(*((float *)Path::ControlPointCollection::const_iterator::operator*((__int64)v29, v27) + 1)
+                   + (float)(*((float *)Path::ControlPointCollection::const_iterator::operator*((__int64)v28, v26) + 1)
                            * v12);
-            Path::ControlPointCollection::const_iterator::operator++((__int64)v29);
-            v18 = v30;
-            v10 = v29[0];
+            Path::ControlPointCollection::const_iterator::operator++((__int64)v28);
+            v18 = v29;
+            v10 = v28[0];
           }
           v20 += 2;
         }
       }
 LABEL_29:
-      v25 = Path::Segment::GetSize(*v15);
-      v14 = v34;
-      v15 += v25;
+      v24 = Path::Segment::GetSize(*v15);
+      v14 = v33;
+      v15 += v24;
     }
   }
   if ( a2 )
@@ -201,6 +199,6 @@ LABEL_29:
   }
   *a5 = a2;
 LABEL_10:
-  std::vector<unsigned char>::_Tidy((__int64)&v31);
+  std::vector<unsigned char>::_Tidy((__int64)&v30);
   return v6;
 }

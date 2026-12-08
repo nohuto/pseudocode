@@ -53,16 +53,7 @@ __int64 __fastcall VIDMM_GLOBAL::WaitOnAllocationPresentQueue(VIDMM_GLOBAL *this
     }
     v7 = -1073741811;
     WdLogSingleEntry2(1LL, v5, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v8,
-      0x40000LL,
-      v9,
-      (__int64)L"VidSchDevice (0x%I64x) device attempted to unpin resource in the flip queue without first presenting a ne"
-                "w resource, returing 0x%I64x",
-      v5,
-      -1073741811LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v8, 0x40000LL, v9);
   }
   return v7;
 }

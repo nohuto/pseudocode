@@ -414,7 +414,7 @@ LABEL_29:
                 v27 = v23 | 0x8000000000000000uLL;
               }
               *(_QWORD *)a2 = v27;
-              MiWritePteShadow(a2, v27);
+              MiWritePteShadow(a2);
               goto LABEL_31;
             }
             if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
@@ -533,7 +533,7 @@ LABEL_55:
                           v23 |= 0x8000000000000000uLL;
                         }
                         *(_QWORD *)a2 = v23;
-                        MiWritePteShadow(a2, v23);
+                        MiWritePteShadow(a2);
                         return 272LL;
                       }
                       if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
@@ -593,11 +593,7 @@ LABEL_210:
             || v37 <= 0xFFFFF6BFFFFFFF78uLL && v37 >= 0xFFFFF68000000000uLL && (*(_BYTE *)(a3 + 35) & 0x20) != 0
             || v36 && (v33 & 0x4000000000000000LL) != 0 )
           {
-            MiReturnCommit(
-              *(_QWORD *)(qword_140C67488 + 8 * (((unsigned __int64)v32 >> 43) & 0x3FF)),
-              1uLL,
-              0xFFFFF6BFFFFFFF78uLL,
-              v32);
+            MiReturnCommit(*(_QWORD *)(qword_140C67488 + 8 * (((unsigned __int64)v32 >> 43) & 0x3FF)), 1uLL);
           }
           v40 = 1LL;
           if ( (unsigned __int16 *)v39 != MiSystemPartition )
@@ -662,7 +658,7 @@ LABEL_52:
     }
     return 3221226548LL;
   }
-  MiUpdatePfnPriority(v12, *(_DWORD *)((v8 & 0xFFFFFFFFFFFFFFFEuLL) + 80) & 7, 0LL);
+  MiUpdatePfnPriority(v12, *(_DWORD *)((v8 & 0xFFFFFFFFFFFFFFFEuLL) + 80) & 7);
   v50 = 0;
 LABEL_109:
   _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), 0x7FFFFFFFFFFFFFFFuLL);

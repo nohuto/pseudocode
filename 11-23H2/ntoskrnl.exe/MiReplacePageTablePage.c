@@ -43,7 +43,7 @@ unsigned __int64 __fastcall MiReplacePageTablePage(unsigned __int64 a1)
   int ProtectionPfnCompatible; // eax
   unsigned __int64 ValidPte; // rbx
   int v16; // esi
-  __int64 v17; // rdx
+  unsigned __int64 v17; // rdx
   _QWORD *v18; // r12
   __int64 v19; // rax
   __int64 v20; // rbx
@@ -191,7 +191,7 @@ LABEL_7:
   *v13 = v17;
   if ( v16 )
   {
-    MiWritePteShadow((__int64)v13, v17);
+    MiWritePteShadow((__int64)v13);
   }
   v18 = (_QWORD *)UltraMapping;
   do
@@ -414,7 +414,7 @@ LABEL_28:
     *v65 = v29;
     if ( v30 )
     {
-      MiWritePteShadow(v31, v29);
+      MiWritePteShadow(v31);
     }
     MiFlushTbList(v67);
     result = v59;
@@ -450,7 +450,7 @@ LABEL_117:
   *v65 = v46;
   if ( v47 )
   {
-    MiWritePteShadow(v49, v46);
+    MiWritePteShadow(v49);
   }
   while ( v3 )
   {

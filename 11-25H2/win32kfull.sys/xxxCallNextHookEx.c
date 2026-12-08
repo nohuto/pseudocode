@@ -57,8 +57,8 @@ __int64 __fastcall xxxCallNextHookEx(__int64 a1, __int64 a2, unsigned int *a3)
   v13 = *(_QWORD *)(v12 + 736);
   v14 = *(_ERESOURCE **)(W32GetUserSessionState(v11, v10) + 43512);
   if ( !*(_DWORD *)(W32GetUserSessionState(v16, v15) + 20944)
-    && (unsigned int)GET_USERCRIT_DISPOSITION(v18, v17) != 2
-    && (!(unsigned int)GET_USERCRIT_DISPOSITION(v18, v17)
+    && (unsigned int)GET_USERCRIT_DISPOSITION() != 2
+    && (!(unsigned int)GET_USERCRIT_DISPOSITION()
      || ExIsResourceAcquiredExclusiveLite(v14) != 1 && !ExIsResourceAcquiredSharedLite(v14)) )
   {
     __int2c();

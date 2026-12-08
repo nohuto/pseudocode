@@ -20,105 +20,103 @@ __int64 __fastcall ValidateRegistrySubKey(HKEY *a1, __int64 a2, __int64 a3, int 
   __int64 v6; // rbx
   __int64 v7; // rax
   __int64 v8; // rax
-  HKEY *v9; // rax
-  __int64 v10; // rdx
-  const WCHAR *v11; // rax
+  const WCHAR *v9; // rax
   PHKEY phkResult; // r8
-  unsigned __int32 v13; // eax
-  unsigned int v14; // ebx
+  unsigned __int32 v11; // eax
+  unsigned int v12; // ebx
   DWORD i; // ebx
-  unsigned __int32 v17; // eax
-  unsigned int v18; // ebx
+  unsigned __int32 v15; // eax
+  unsigned int v16; // ebx
   unsigned __int32 Value; // eax
-  unsigned int v20; // ebx
-  const WCHAR *v21; // rax
-  unsigned __int32 v22; // eax
-  unsigned int v23; // ebx
+  unsigned int v18; // ebx
+  const WCHAR *v19; // rax
+  unsigned __int32 v20; // eax
+  unsigned int v21; // ebx
   DWORD cchValueName; // [rsp+40h] [rbp-2B8h] BYREF
   HKEY hKey; // [rsp+48h] [rbp-2B0h] BYREF
-  _BYTE v26[32]; // [rsp+50h] [rbp-2A8h] BYREF
-  _BYTE v27[32]; // [rsp+70h] [rbp-288h] BYREF
-  _BYTE v28[32]; // [rsp+90h] [rbp-268h] BYREF
-  _BYTE v29[32]; // [rsp+B0h] [rbp-248h] BYREF
+  _BYTE v24[32]; // [rsp+50h] [rbp-2A8h] BYREF
+  _BYTE v25[32]; // [rsp+70h] [rbp-288h] BYREF
+  _BYTE v26[32]; // [rsp+90h] [rbp-268h] BYREF
+  _BYTE v27[32]; // [rsp+B0h] [rbp-248h] BYREF
   WCHAR ValueName[264]; // [rsp+D0h] [rbp-228h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+2F8h] [rbp+0h]
 
   hKey = 0LL;
-  v6 = std::wstring::wstring((__int64)v29, a3);
+  v6 = std::wstring::wstring((__int64)v27, a3);
   v7 = std::wstring::wstring(
-         (__int64)v28,
+         (__int64)v26,
          (__int64)L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\\AppxThemepacks");
-  v8 = std::operator+<unsigned short>((__int64)v27, v7, (__int64)L"\\");
-  std::operator+<unsigned short>((__int64)v26, v8, v6);
+  v8 = std::operator+<unsigned short>((__int64)v25, v7, (__int64)L"\\");
+  std::operator+<unsigned short>((__int64)v24, v8, v6);
+  std::wstring::_Tidy_deallocate((__int64)v25);
+  std::wstring::_Tidy_deallocate((__int64)v26);
   std::wstring::_Tidy_deallocate((__int64)v27);
-  std::wstring::_Tidy_deallocate((__int64)v28);
-  std::wstring::_Tidy_deallocate((__int64)v29);
-  v9 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
-  v11 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v26, v10, v9);
-  v13 = RegOpenKeyExW(HKEY_CURRENT_USER, v11, 0, 1u, phkResult);
-  if ( v13 )
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
+  v9 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v24);
+  v11 = RegOpenKeyExW(HKEY_CURRENT_USER, v9, 0, 1u, phkResult);
+  if ( v11 )
   {
-    v14 = wil::details::in1diag3::Return_Win32(
+    v12 = wil::details::in1diag3::Return_Win32(
             retaddr,
             133LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\themeappx\\lib\\themeappmodelwrapper.cpp",
-            (const char *)v13);
-    std::wstring::_Tidy_deallocate((__int64)v26);
+            (const char *)v11);
+    std::wstring::_Tidy_deallocate((__int64)v24);
     wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
-    return v14;
+    return v12;
   }
   else
   {
     for ( i = 0; ; ++i )
     {
       cchValueName = 260;
-      v17 = RegEnumValueW(hKey, i, ValueName, &cchValueName, 0LL, 0LL, 0LL, 0LL);
-      if ( v17 == 259 )
+      v15 = RegEnumValueW(hKey, i, ValueName, &cchValueName, 0LL, 0LL, 0LL, 0LL);
+      if ( v15 == 259 )
       {
-        std::wstring::_Tidy_deallocate((__int64)v26);
+        std::wstring::_Tidy_deallocate((__int64)v24);
         wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
         return 0LL;
       }
-      if ( v17 )
+      if ( v15 )
       {
-        v18 = wil::details::in1diag3::Return_Win32(
+        v16 = wil::details::in1diag3::Return_Win32(
                 retaddr,
                 146LL,
                 (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\themeappx\\lib\\themeappmodelwrapper.cpp",
-                (const char *)v17);
-        std::wstring::_Tidy_deallocate((__int64)v26);
+                (const char *)v15);
+        std::wstring::_Tidy_deallocate((__int64)v24);
         wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
-        return v18;
+        return v16;
       }
       Value = RegQueryValueExW(*a1, ValueName, 0LL, 0LL, 0LL, 0LL);
       if ( Value != 2 && Value )
       {
-        v20 = wil::details::in1diag3::Return_Win32(
+        v18 = wil::details::in1diag3::Return_Win32(
                 retaddr,
                 151LL,
                 (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\themeappx\\lib\\themeappmodelwrapper.cpp",
                 (const char *)Value);
-        std::wstring::_Tidy_deallocate((__int64)v26);
+        std::wstring::_Tidy_deallocate((__int64)v24);
         wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
-        return v20;
+        return v18;
       }
       if ( a4 == 2 || Value == 2 )
       {
-        v21 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v26);
-        v22 = RegDeleteKeyValueW(HKEY_CURRENT_USER, v21, ValueName);
-        if ( v22 )
+        v19 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v24);
+        v20 = RegDeleteKeyValueW(HKEY_CURRENT_USER, v19, ValueName);
+        if ( v20 )
         {
           break;
         }
       }
     }
-    v23 = wil::details::in1diag3::Return_Win32(
+    v21 = wil::details::in1diag3::Return_Win32(
             retaddr,
             155LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\themeappx\\lib\\themeappmodelwrapper.cpp",
-            (const char *)v22);
-    std::wstring::_Tidy_deallocate((__int64)v26);
+            (const char *)v20);
+    std::wstring::_Tidy_deallocate((__int64)v24);
     wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
-    return v23;
+    return v21;
   }
 }

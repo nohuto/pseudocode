@@ -62,7 +62,7 @@ __int64 __fastcall sub_14090B22C(__int64 a1, __int64 a2, __int64 **a3)
   sub_14090C258((unsigned __int64 *)a1, v5);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v7 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 48, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 48), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 48), 0, v7, a1 + 48);
@@ -89,7 +89,7 @@ __int64 __fastcall sub_14090B22C(__int64 a1, __int64 a2, __int64 **a3)
     }
     else if ( (char *)v12 == (char *)sub_14090C200 )
     {
-      LOBYTE(v14) = sub_14090C200((__int64)v13, v9, 8LL);
+      LOBYTE(v14) = sub_14090C200((__int64)v13, v9);
     }
     else if ( v12 == sub_14090C230 )
     {
@@ -158,7 +158,7 @@ LABEL_20:
   }
   v19 = KeGetCurrentThread();
   --v19->SpecialApcDisable;
-  v20 = KeAbPreAcquire(a1 + 80, 0LL, 0LL);
+  v20 = KeAbPreAcquire(a1 + 80, 0LL);
   v21 = v20;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 80), 0LL) )
   {

@@ -29,7 +29,7 @@ struct IInspectable __fastcall ApplicationFlyoutView::RegisterFlyoutWindow(
         const struct winrt::hstring *a3,
         _QWORD *a4)
 {
-  const struct winrt::hstring *v5; // rdi
+  HWND v5; // rdi
   HWND v6; // r14
   const struct CorrelationVector *v7; // rbx
   WindowRegistration *v8; // rdi
@@ -52,7 +52,7 @@ struct IInspectable __fastcall ApplicationFlyoutView::RegisterFlyoutWindow(
   char Str[144]; // [rsp+A0h] [rbp-A8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+148h] [rbp+0h]
 
-  v5 = a3;
+  v5 = (HWND)a3;
   v6 = a2;
   *(_QWORD *)v18 = a2;
   if ( *a4 )
@@ -110,12 +110,12 @@ struct IInspectable __fastcall ApplicationFlyoutView::RegisterFlyoutWindow(
         (void *)0xB6,
         (__int64)"pcshell\\twinui\\meetandchatmanager\\lib\\applicationflyoutview.cpp",
         v15);
-      v5 = a3;
+      v5 = (HWND)a3;
       v6 = *(HWND *)v18;
     }
     v16 = (WindowRegistration *)operator new(56LL);
     *(_QWORD *)v18 = v16;
-    WindowRegistration::WindowRegistration(v16, (__int64)v5, (const struct CorrelationVector *)v22);
+    WindowRegistration::WindowRegistration(v16, v5, (const struct CorrelationVector *)v22);
     *(_QWORD *)v16 = &WindowRegistration::`vftable';
     *(_QWORD *)v18 = 0LL;
     *(_QWORD *)v6 = (char *)v16 + 16;

@@ -10,7 +10,7 @@
  *     xxxPaintMenuBar
  */
 
-__int64 __fastcall NtUserPaintMenuBar(__int64 a1, Gre::Base *a2, int a3, int a4, signed int a5, int a6)
+__int64 __fastcall NtUserPaintMenuBar(__int64 a1, Gre::Base *a2, int a3, int a4, int a5, int a6)
 {
   __int64 v10; // rbx
   __int64 v11; // rax

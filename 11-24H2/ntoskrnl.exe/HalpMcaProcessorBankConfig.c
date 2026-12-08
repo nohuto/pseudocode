@@ -7,17 +7,17 @@
  *     HalpMcaProcessorBankConfigAmd
  */
 
-__int64 __fastcall HalpMcaProcessorBankConfig(__int64 a1, __int64 a2)
+unsigned __int8 HalpMcaProcessorBankConfig()
 {
-  __int64 result; // rax
-  __int64 v3; // r8
+  unsigned __int8 result; // al
+  __int64 v1; // r8
 
-  result = HalpGetCpuVendor(a1, a2);
-  if ( (_BYTE)result == 1 )
+  result = HalpGetCpuVendor();
+  if ( result == 1 )
   {
     if ( HalpMcaScalableRasSupported )
     {
-      return HalpMcaProcessorBankConfigAmd(v3);
+      return HalpMcaProcessorBankConfigAmd(v1);
     }
   }
   return result;

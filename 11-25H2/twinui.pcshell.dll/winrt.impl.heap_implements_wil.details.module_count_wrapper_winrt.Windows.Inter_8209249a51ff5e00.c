@@ -9,10 +9,9 @@
 
 // Hidden C++ exception states: #wind=1
 winrt::Windows::Internal::Shell::implementation::CloudPCComponent *__fastcall winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::CloudPCComponent>>::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::CloudPCComponent>>(
-        winrt::Windows::Internal::Shell::implementation::CloudPCComponent *a1,
-        __int64 a2)
+        winrt::Windows::Internal::Shell::implementation::CloudPCComponent *a1)
 {
-  winrt::Windows::Internal::Shell::implementation::CloudPCComponent::CloudPCComponent(a1, a2);
+  winrt::Windows::Internal::Shell::implementation::CloudPCComponent::CloudPCComponent(a1);
   *(_QWORD *)a1 = &winrt::Windows::Internal::Shell::implementation::CloudPCComponent::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IObjectWithSite,void>'};
   *((_QWORD *)a1 + 1) = &winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::DashboardTaskbarButtonSettingsManager>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IServiceProvider,void>'};
   *((_QWORD *)a1 + 2) = &winrt::Windows::Internal::Shell::implementation::CloudPCComponent::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IImmersiveShellComponent,void>'};

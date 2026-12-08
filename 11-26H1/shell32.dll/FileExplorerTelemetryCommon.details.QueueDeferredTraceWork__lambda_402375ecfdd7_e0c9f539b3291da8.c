@@ -17,17 +17,16 @@ void __fastcall FileExplorerTelemetryCommon::details::QueueDeferredTraceWork<_la
         __int64 *a1,
         unsigned int a2)
 {
-  __int64 v4; // r8
-  __int64 *v5; // rax
-  volatile int *v6; // rdx
-  __int64 v7; // rbx
-  __int64 v8; // rcx
-  int v9; // edi
-  __int64 v10; // [rsp+30h] [rbp-50h] BYREF
+  __int64 *v4; // rax
+  volatile int *v5; // rdx
+  __int64 v6; // rbx
+  __int64 v7; // rcx
+  int v8; // edi
+  __int64 v9; // [rsp+30h] [rbp-50h] BYREF
   DWORD LowPart; // [rsp+38h] [rbp-48h] BYREF
-  __int64 v12; // [rsp+3Ch] [rbp-44h]
+  __int64 v11; // [rsp+3Ch] [rbp-44h]
   LONG HighPart; // [rsp+44h] [rbp-3Ch]
-  void *v14[4]; // [rsp+48h] [rbp-38h] BYREF
+  void *v13[4]; // [rsp+48h] [rbp-38h] BYREF
   LARGE_INTEGER PerformanceCount[2]; // [rsp+68h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+8h]
 
@@ -35,32 +34,32 @@ void __fastcall FileExplorerTelemetryCommon::details::QueueDeferredTraceWork<_la
   PerformanceCount[0].LowPart = GetCurrentThreadId();
   QueryPerformanceCounter(&PerformanceCount[1]);
   LowPart = PerformanceCount[0].LowPart;
-  v12 = *(LONGLONG *)((char *)&PerformanceCount[0].QuadPart + 4);
+  v11 = *(LONGLONG *)((char *)&PerformanceCount[0].QuadPart + 4);
   HighPart = PerformanceCount[1].HighPart;
-  `FileExplorerTelemetry::NavPaneResult_'::`5'::NavPaneResultTraceContext::NavPaneResultTraceContext(v14, a1, v4);
-  v5 = Microsoft::WRL::Details::Make<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_2f0da50abf505fe0a53dfec88ae9a772_>,_lambda_2f0da50abf505fe0a53dfec88ae9a772_>(
-         &v10,
+  `FileExplorerTelemetry::NavPaneResult_'::`5'::NavPaneResultTraceContext::NavPaneResultTraceContext(v13, a1);
+  v4 = Microsoft::WRL::Details::Make<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_2f0da50abf505fe0a53dfec88ae9a772_>,_lambda_2f0da50abf505fe0a53dfec88ae9a772_>(
+         &v9,
          (__int64)&LowPart);
-  v7 = *v5;
-  *v5 = 0LL;
-  v8 = v10;
-  if ( v10 )
+  v6 = *v4;
+  *v4 = 0LL;
+  v7 = v9;
+  if ( v9 )
   {
-    v10 = 0LL;
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ICreateObject>::Release(v8, v6);
+    v9 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ICreateObject>::Release(v7, v5);
   }
-  v9 = SHTaskPoolQueueTask(0LL, 2LL, a2, 0LL, v7, 0LL);
-  if ( v7 )
+  v8 = SHTaskPoolQueueTask(0LL, 2LL, a2, 0LL, v6, 0LL);
+  if ( v6 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
   }
-  wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(v14, 0LL);
-  if ( v9 < 0 )
+  wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(v13, 0LL);
+  if ( v8 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
       retaddr,
       42LL,
       (__int64)"onecoreuap\\internal\\shell\\inc\\SrcPkg\\FileExplorer\\FileExplorerTelemetry\\inc\\FileExplorerDeferredTracing.h",
-      (const char *)(unsigned int)v9);
+      (const char *)(unsigned int)v8);
   }
 }

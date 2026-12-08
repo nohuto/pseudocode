@@ -19,5 +19,5 @@
 __int64 __fastcall PiDmObjectManagerReleaseLock(_ERESOURCE *a1)
 {
   ExReleaseResourceLite(a1);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

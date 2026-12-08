@@ -16,75 +16,67 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_S
         __int64 a4)
 {
   __int64 v6; // r10
-  __int64 v7; // rax
-  __int64 v8; // r8
-  __int64 v9; // rax
-  unsigned __int16 *v10; // rdx
-  unsigned __int64 v11; // r11
-  __int64 v12; // r9
-  unsigned __int64 v13; // r8
-  int v14; // eax
-  __int64 v15; // rcx
-  unsigned __int64 v16; // r11
-  __int64 v17; // rbp
-  __int64 v18; // rcx
-  __int64 v19; // rax
-  __int64 v20; // rax
-  unsigned __int16 *v21; // rdx
-  unsigned __int64 v22; // r11
-  unsigned __int64 v23; // r8
-  int v24; // eax
-  __int64 v25; // r10
-  unsigned __int64 v26; // r11
+  __int64 v7; // r8
+  __int64 v8; // rax
+  unsigned __int16 *v9; // rdx
+  unsigned __int64 v10; // r11
+  __int64 v11; // r9
+  unsigned __int64 v12; // r8
+  int v13; // eax
+  __int64 v14; // rcx
+  unsigned __int64 v15; // r11
+  __int64 v16; // rbp
+  __int64 v17; // rcx
+  __int64 v18; // rax
+  unsigned __int16 *v19; // rdx
+  unsigned __int64 v20; // r11
+  unsigned __int64 v21; // r8
+  int v22; // eax
+  __int64 v23; // r10
+  unsigned __int64 v24; // r11
+  __int64 v25; // r9
+  unsigned __int64 v26; // rdi
   __int64 v27; // rax
-  __int64 v28; // r9
-  unsigned __int64 v29; // rdi
-  __int64 v30; // rax
-  unsigned __int16 *v31; // rdx
-  unsigned __int64 v32; // r11
-  __int64 v33; // r8
-  int v34; // eax
-  _QWORD *v35; // rdx
-  _QWORD *v36; // r8
-  __int64 v37; // r9
-  _QWORD *v38; // r10
-  unsigned __int64 v39; // r11
-  __int64 v40; // rax
-  __int64 v41; // rax
-  unsigned __int16 *v42; // rdx
-  unsigned __int64 v43; // r11
-  __int64 v44; // r8
-  int v45; // eax
-  __int64 *v46; // r10
-  unsigned __int64 v47; // r11
-  __int64 v49; // r11
-  _QWORD *v50; // rax
+  unsigned __int16 *v28; // rdx
+  unsigned __int64 v29; // r11
+  __int64 v30; // r8
+  int v31; // eax
+  _QWORD *v32; // r10
+  unsigned __int64 v33; // r11
+  __int64 v34; // rax
+  unsigned __int16 *v35; // rdx
+  unsigned __int64 v36; // r11
+  __int64 v37; // r8
+  int v38; // eax
+  __int64 *v39; // r10
+  unsigned __int64 v40; // r11
+  __int64 v42; // r11
+  _QWORD *v43; // rdx
+  _QWORD *v44; // rax
   __int64 i; // rax
-  __int64 v52; // rax
+  __int64 v46; // r11
+  unsigned __int64 v47; // rbp
+  __int64 v48; // rax
+  unsigned __int16 *v49; // rdx
+  __int64 v50; // r8
+  int v51; // eax
+  __int64 v52; // r10
   __int64 v53; // r11
-  unsigned __int64 v54; // rbp
-  __int64 v55; // rax
-  unsigned __int16 *v56; // rdx
-  __int64 v57; // r8
-  int v58; // eax
-  __int64 v59; // r10
-  __int64 v60; // r11
-  bool v61; // zf
-  __int64 *v62; // r11
-  char v63; // r14
-  __int64 *v64; // rax
-  __int64 **v65; // rcx
-  __int64 *v66; // rcx
-  unsigned __int64 v67; // rbp
-  __int64 v68; // rax
-  __int64 v69; // rax
-  unsigned __int16 *v70; // rdx
-  __int64 v71; // r8
-  int v72; // eax
-  __int64 v73; // rdi
-  __int64 v74; // rcx
-  __int128 v75; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v76; // [rsp+30h] [rbp-28h]
+  bool v54; // zf
+  __int64 *v55; // r11
+  char v56; // r14
+  __int64 *v57; // rax
+  __int64 **v58; // rcx
+  __int64 *v59; // rcx
+  unsigned __int64 v60; // rbp
+  __int64 v61; // rax
+  unsigned __int16 *v62; // rdx
+  __int64 v63; // r8
+  int v64; // eax
+  __int64 v65; // rdi
+  __int64 v66; // rcx
+  __int128 v67; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v68; // [rsp+30h] [rbp-28h]
 
   if ( *(_BYTE *)(a3 + 25) )
   {
@@ -93,23 +85,23 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_S
     {
       goto LABEL_9;
     }
-    v7 = std::wstring::c_str(a4, a2, *(_QWORD *)(qword_1801D54C8 + 16));
-    v9 = std::wstring::c_str(v8 + 32, v7);
-    v13 = *(_QWORD *)(v12 + 16);
-    if ( v13 >= v11 )
+    std::wstring::c_str(a4);
+    v8 = std::wstring::c_str(v7 + 32);
+    v12 = *(_QWORD *)(v11 + 16);
+    if ( v12 >= v10 )
     {
-      v13 = v11;
+      v12 = v10;
     }
-    v14 = std::_WChar_traits<unsigned short>::compare(v9, v10, v13);
-    if ( v14 )
+    v13 = std::_WChar_traits<unsigned short>::compare(v8, v9, v12);
+    if ( v13 )
     {
-      if ( v14 < 0 )
+      if ( v13 < 0 )
       {
         goto LABEL_9;
       }
       goto LABEL_66;
     }
-    if ( v16 < *(_QWORD *)(a4 + 16) )
+    if ( v15 < *(_QWORD *)(a4 + 16) )
     {
 LABEL_9:
       *(_QWORD *)a2 = *(_QWORD *)(v6 + 16);
@@ -120,223 +112,220 @@ LABEL_28:
     }
 LABEL_66:
     std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_SELECTION_MODE,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>>,0>>::_Find_lower_bound<std::wstring>(
-      v15,
-      (__int64 *)&v75,
+      v14,
+      (__int64 *)&v67,
       a4);
-    v73 = v76;
+    v65 = v68;
     if ( std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_SELECTION_MODE,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>>,0>>::_Lower_bound_duplicate<std::wstring>(
-           v74,
-           v76,
+           v66,
+           v68,
            a4) )
     {
-      *(_QWORD *)a2 = v73;
+      *(_QWORD *)a2 = v65;
       *(_QWORD *)(a2 + 8) = 2LL;
       *(_BYTE *)(a2 + 16) = 1;
       goto LABEL_29;
     }
-    *(_OWORD *)a2 = v75;
+    *(_OWORD *)a2 = v67;
     goto LABEL_18;
   }
+  v16 = a3 + 32;
   v17 = a3 + 32;
-  v18 = a3 + 32;
   if ( a3 == *(_QWORD *)qword_1801D54C8 )
   {
-    v19 = std::wstring::c_str(v18);
-    v20 = std::wstring::c_str(a4, v19);
-    v23 = *(_QWORD *)(v17 + 16);
-    if ( v23 >= v22 )
+    std::wstring::c_str(v17);
+    v18 = std::wstring::c_str(a4);
+    v21 = *(_QWORD *)(v16 + 16);
+    if ( v21 >= v20 )
     {
-      v23 = v22;
+      v21 = v20;
     }
-    v24 = std::_WChar_traits<unsigned short>::compare(v20, v21, v23);
-    if ( v24 )
+    v22 = std::_WChar_traits<unsigned short>::compare(v18, v19, v21);
+    if ( v22 )
     {
-      if ( v24 >= 0 )
+      if ( v22 >= 0 )
       {
         goto LABEL_66;
       }
     }
-    else if ( v26 >= *(_QWORD *)(v17 + 16) )
+    else if ( v24 >= *(_QWORD *)(v16 + 16) )
     {
       goto LABEL_66;
     }
-    *(_QWORD *)a2 = v25;
+    *(_QWORD *)a2 = v23;
     *(_QWORD *)(a2 + 8) = 1LL;
 LABEL_18:
     *(_BYTE *)(a2 + 16) = 0;
     goto LABEL_29;
   }
-  v27 = std::wstring::c_str(v18);
-  v29 = *(_QWORD *)(v28 + 16);
-  v30 = std::wstring::c_str(a4, v27);
-  v33 = v32;
-  if ( v32 >= v29 )
+  std::wstring::c_str(v17);
+  v26 = *(_QWORD *)(v25 + 16);
+  v27 = std::wstring::c_str(a4);
+  v30 = v29;
+  if ( v29 >= v26 )
   {
-    v33 = v29;
+    v30 = v26;
   }
-  v34 = std::_WChar_traits<unsigned short>::compare(v30, v31, v33);
-  if ( v34 )
+  v31 = std::_WChar_traits<unsigned short>::compare(v27, v28, v30);
+  if ( v31 )
   {
-    if ( v34 >= 0 )
+    if ( v31 >= 0 )
     {
       goto LABEL_23;
     }
 LABEL_31:
-    if ( *(_BYTE *)(*v38 + 25LL) )
+    if ( *(_BYTE *)(*v32 + 25LL) )
     {
-      v49 = v38[1];
-      if ( !*(_BYTE *)(v49 + 25) )
+      v42 = v32[1];
+      if ( !*(_BYTE *)(v42 + 25) )
       {
-        v35 = v38;
-        v36 = v38;
+        v43 = v32;
         do
         {
-          v37 = v49;
-          if ( v35 != *(_QWORD **)v49 )
+          if ( v43 != *(_QWORD **)v42 )
           {
             break;
           }
-          v50 = (_QWORD *)v49;
-          v49 = *(_QWORD *)(v49 + 8);
-          v35 = v50;
-          v36 = v50;
+          v44 = (_QWORD *)v42;
+          v42 = *(_QWORD *)(v42 + 8);
+          v43 = v44;
         }
-        while ( !*(_BYTE *)(v49 + 25) );
+        while ( !*(_BYTE *)(v42 + 25) );
       }
     }
     else
     {
-      for ( i = *(_QWORD *)(*v38 + 16LL); !*(_BYTE *)(i + 25); i = *(_QWORD *)(i + 16) )
+      for ( i = *(_QWORD *)(*v32 + 16LL); !*(_BYTE *)(i + 25); i = *(_QWORD *)(i + 16) )
       {
         ;
       }
     }
-    v52 = std::wstring::c_str(a4, v35, v36, v37);
-    v54 = *(_QWORD *)(v53 + 48);
-    v55 = std::wstring::c_str(v53 + 32, v52);
-    v57 = v29;
-    if ( v29 >= v54 )
+    std::wstring::c_str(a4);
+    v47 = *(_QWORD *)(v46 + 48);
+    v48 = std::wstring::c_str(v46 + 32);
+    v50 = v26;
+    if ( v26 >= v47 )
     {
-      v57 = v54;
+      v50 = v47;
     }
-    v58 = std::_WChar_traits<unsigned short>::compare(v55, v56, v57);
-    if ( v58 )
+    v51 = std::_WChar_traits<unsigned short>::compare(v48, v49, v50);
+    if ( v51 )
     {
-      if ( v58 >= 0 )
+      if ( v51 >= 0 )
       {
         goto LABEL_66;
       }
     }
-    else if ( v54 >= v29 )
+    else if ( v47 >= v26 )
     {
       goto LABEL_66;
     }
-    v61 = *(_BYTE *)(*(_QWORD *)(v60 + 16) + 25LL) == 0;
+    v54 = *(_BYTE *)(*(_QWORD *)(v53 + 16) + 25LL) == 0;
     *(_BYTE *)(a2 + 16) = 0;
-    if ( v61 )
+    if ( v54 )
     {
-      *(_QWORD *)a2 = v59;
+      *(_QWORD *)a2 = v52;
       *(_QWORD *)(a2 + 8) = 1LL;
       goto LABEL_29;
     }
-    *(_QWORD *)a2 = v60;
+    *(_QWORD *)a2 = v53;
     goto LABEL_28;
   }
-  if ( v29 < v39 )
+  if ( v26 < v33 )
   {
     goto LABEL_31;
   }
 LABEL_23:
-  v40 = std::wstring::c_str(a4);
-  v41 = std::wstring::c_str(v17, v40);
-  v44 = v43;
-  if ( v29 < v43 )
+  std::wstring::c_str(a4);
+  v34 = std::wstring::c_str(v16);
+  v37 = v36;
+  if ( v26 < v36 )
   {
-    v44 = v29;
+    v37 = v26;
   }
-  v45 = std::_WChar_traits<unsigned short>::compare(v41, v42, v44);
-  if ( v45 )
+  v38 = std::_WChar_traits<unsigned short>::compare(v34, v35, v37);
+  if ( v38 )
   {
-    if ( v45 >= 0 )
+    if ( v38 >= 0 )
     {
 LABEL_27:
-      *(_QWORD *)a2 = v46;
+      *(_QWORD *)a2 = v39;
       *(_BYTE *)(a2 + 16) = 1;
       goto LABEL_28;
     }
   }
-  else if ( v47 >= v29 )
+  else if ( v40 >= v26 )
   {
     goto LABEL_27;
   }
-  v62 = (__int64 *)v46[2];
-  v63 = *((_BYTE *)v62 + 25);
-  if ( v63 )
+  v55 = (__int64 *)v39[2];
+  v56 = *((_BYTE *)v55 + 25);
+  if ( v56 )
   {
-    v62 = (__int64 *)v46[1];
-    if ( *((_BYTE *)v62 + 25) )
+    v55 = (__int64 *)v39[1];
+    if ( *((_BYTE *)v55 + 25) )
     {
       goto LABEL_63;
     }
-    v64 = v46;
+    v57 = v39;
     do
     {
-      v65 = (__int64 **)v62;
-      if ( v64 != (__int64 *)v62[2] )
+      v58 = (__int64 **)v55;
+      if ( v57 != (__int64 *)v55[2] )
       {
         break;
       }
-      v62 = (__int64 *)v62[1];
-      v64 = (__int64 *)v65;
+      v55 = (__int64 *)v55[1];
+      v57 = (__int64 *)v58;
     }
-    while ( !*((_BYTE *)v62 + 25) );
+    while ( !*((_BYTE *)v55 + 25) );
   }
   else
   {
-    v66 = (__int64 *)*v62;
-    if ( !*(_BYTE *)(*v62 + 25) )
+    v59 = (__int64 *)*v55;
+    if ( !*(_BYTE *)(*v55 + 25) )
     {
       do
       {
-        v62 = v66;
-        v66 = (__int64 *)*v66;
+        v55 = v59;
+        v59 = (__int64 *)*v59;
       }
-      while ( !*((_BYTE *)v66 + 25) );
+      while ( !*((_BYTE *)v59 + 25) );
     }
   }
-  if ( !*((_BYTE *)v62 + 25) )
+  if ( !*((_BYTE *)v55 + 25) )
   {
-    v67 = v62[6];
-    v68 = std::wstring::c_str((__int64)(v62 + 4));
-    v69 = std::wstring::c_str(a4, v68);
-    v71 = v67;
-    if ( v67 >= v29 )
+    v60 = v55[6];
+    std::wstring::c_str((__int64)(v55 + 4));
+    v61 = std::wstring::c_str(a4);
+    v63 = v60;
+    if ( v60 >= v26 )
     {
-      v71 = v29;
+      v63 = v26;
     }
-    v72 = std::_WChar_traits<unsigned short>::compare(v69, v70, v71);
-    if ( v72 )
+    v64 = std::_WChar_traits<unsigned short>::compare(v61, v62, v63);
+    if ( v64 )
     {
-      if ( v72 >= 0 )
+      if ( v64 >= 0 )
       {
         goto LABEL_66;
       }
     }
-    else if ( v29 >= v67 )
+    else if ( v26 >= v60 )
     {
       goto LABEL_66;
     }
   }
 LABEL_63:
   *(_BYTE *)(a2 + 16) = 0;
-  if ( v63 )
+  if ( v56 )
   {
-    *(_QWORD *)a2 = v46;
+    *(_QWORD *)a2 = v39;
     *(_QWORD *)(a2 + 8) = 0LL;
   }
   else
   {
-    *(_QWORD *)a2 = v62;
+    *(_QWORD *)a2 = v55;
     *(_QWORD *)(a2 + 8) = 1LL;
   }
 LABEL_29:

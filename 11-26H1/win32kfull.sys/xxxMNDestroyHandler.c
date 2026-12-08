@@ -63,11 +63,11 @@ void __fastcall xxxMNDestroyHandler(struct tagMENUWND *a1)
     }
     if ( (**(_DWORD **)v10[0] & 0x2000) != 0 )
     {
-      FindTimer(*(_QWORD *)(*(_QWORD *)v10[0] + 16LL), 65534LL, 0LL, 1LL, 0LL);
+      FindTimer(*(_QWORD *)(*(_QWORD *)v10[0] + 16LL), 65534LL, 0, 1, 0LL);
     }
     if ( (**(_DWORD **)v10[0] & 0x4000) != 0 )
     {
-      FindTimer(*(_QWORD *)(*(_QWORD *)v10[0] + 16LL), 0xFFFFLL, 0LL, 1LL, 0LL);
+      FindTimer(*(_QWORD *)(*(_QWORD *)v10[0] + 16LL), 0xFFFFLL, 0, 1, 0LL);
     }
     if ( (**(_DWORD **)v10[0] & 0x200000) != 0 && *(_QWORD *)(*(_QWORD *)v10[0] + 8LL) )
     {

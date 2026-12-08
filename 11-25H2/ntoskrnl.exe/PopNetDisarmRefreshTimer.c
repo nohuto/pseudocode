@@ -12,7 +12,7 @@ unsigned __int8 PopNetDisarmRefreshTimer()
 {
   unsigned __int8 result; // al
 
-  result = KeCancelTimer2((__int64)&PopNetRefreshTimer, 0LL);
+  result = KeCancelTimer2((__int64)&PopNetRefreshTimer);
   if ( PopDiagHandleRegistered )
   {
     result = EtwEventEnabled(PopDiagHandle, &POP_ETW_EVENT_NET_REFRESH_TIMER_DISARMED);

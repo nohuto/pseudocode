@@ -9,163 +9,152 @@
  */
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans(
-        unsigned __int16 **a1,
-        __int64 a2,
-        __int64 a3)
+        unsigned __int16 **a1)
 {
-  unsigned __int16 v4; // cx
-  char *v5; // rax
-  int v6; // eax
+  unsigned __int16 v2; // cx
+  char *v3; // rax
+  int v4; // eax
+  int v5; // ecx
+  int v6; // ecx
   int v7; // ecx
   int v8; // ecx
   int v9; // ecx
-  int v10; // ecx
-  int v11; // ecx
-  bool v12; // zf
-  bool v13; // zf
+  bool v10; // zf
+  bool v11; // zf
+  int v12; // ecx
+  int v13; // ecx
   int v14; // ecx
   int v15; // ecx
   int v16; // ecx
-  int v17; // ecx
-  int v18; // ecx
 
   if ( *a1 == a1[2] )
   {
-    v4 = -1;
-    LODWORD(v5) = -1;
+    v2 = -1;
+    LODWORD(v3) = -1;
     *((_WORD *)a1 + 60) = -1;
   }
   else
   {
-    v6 = **a1;
-    *((_WORD *)a1 + 60) = v6;
-    v5 = strchr("()$^.*+?[]|\\-{},:=!\n\r\b", v6);
-    v4 = *((_WORD *)a1 + 60);
-    if ( v5 )
+    v4 = **a1;
+    *((_WORD *)a1 + 60) = v4;
+    v3 = strchr("()$^.*+?[]|\\-{},:=!\n\r\b", v4);
+    v2 = *((_WORD *)a1 + 60);
+    if ( v3 )
     {
-      LODWORD(v5) = *((unsigned __int16 *)a1 + 60);
+      LODWORD(v3) = *((unsigned __int16 *)a1 + 60);
     }
   }
-  *((_DWORD *)a1 + 31) = (_DWORD)v5;
-  if ( v4 > 0x3Fu )
+  *((_DWORD *)a1 + 31) = (_DWORD)v3;
+  if ( v2 > 0x3Fu )
   {
-    v14 = v4 - 92;
-    if ( !v14 )
+    v12 = v2 - 92;
+    if ( !v12 )
     {
-      LOBYTE(v5) = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Is_esc(
-                     (__int64)a1,
-                     a2,
-                     a3);
-      if ( (_BYTE)v5 )
+      LOBYTE(v3) = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Is_esc((__int64)a1);
+      if ( (_BYTE)v3 )
       {
-        v5 = (char *)*a1;
-        v18 = (*a1)[1];
-        *((_WORD *)a1 + 60) = v18;
-        *((_DWORD *)a1 + 31) = v18;
+        v3 = (char *)*a1;
+        v16 = (*a1)[1];
+        *((_WORD *)a1 + 60) = v16;
+        *((_DWORD *)a1 + 31) = v16;
       }
-      return (char)v5;
+      return (char)v3;
     }
-    v15 = v14 - 2;
-    if ( v15 )
+    v13 = v12 - 2;
+    if ( v13 )
     {
-      v16 = v15 - 29;
-      if ( v16 )
+      v14 = v13 - 29;
+      if ( v14 )
       {
-        v17 = v16 - 1;
-        if ( !v17 )
+        v15 = v14 - 1;
+        if ( !v15 )
         {
-          v12 = ((_BYTE)a1[16] & 2) == 0;
+          v10 = ((_BYTE)a1[16] & 2) == 0;
           goto LABEL_32;
         }
-        if ( v17 != 1 )
+        if ( v15 != 1 )
         {
-          return (char)v5;
+          return (char)v3;
         }
       }
-      v12 = ((_BYTE)a1[16] & 0x10) == 0;
+      v10 = ((_BYTE)a1[16] & 0x10) == 0;
       goto LABEL_32;
     }
     if ( ((_DWORD)a1[16] & 0x2000000) == 0 )
     {
-      return (char)v5;
+      return (char)v3;
     }
-    LOBYTE(v5) = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Beg_expr(
-                   (__int64)(a1 + 8),
-                   a2,
-                   a3);
-    v12 = (_BYTE)v5 == 0;
+    LOBYTE(v3) = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Beg_expr((__int64)(a1 + 8));
+    v10 = (_BYTE)v3 == 0;
   }
   else
   {
-    if ( v4 == 63 )
+    if ( v2 == 63 )
     {
 LABEL_13:
-      v12 = ((_BYTE)a1[16] & 1) == 0;
+      v10 = ((_BYTE)a1[16] & 1) == 0;
       goto LABEL_32;
     }
-    v7 = v4 - 10;
-    if ( !v7 )
+    v5 = v2 - 10;
+    if ( !v5 )
     {
       if ( ((_BYTE)a1[16] & 4) != 0 && !*((_DWORD *)a1 + 7) )
       {
         *((_DWORD *)a1 + 31) = 124;
       }
-      return (char)v5;
+      return (char)v3;
     }
-    v8 = v7 - 26;
-    if ( !v8 )
+    v6 = v5 - 26;
+    if ( !v6 )
     {
       if ( ((_DWORD)a1[16] & 0x2000000) == 0 )
       {
-        return (char)v5;
+        return (char)v3;
       }
-      v5 = (char *)(*a1 + 1);
-      if ( v5 == (char *)a1[2] )
+      v3 = (char *)(*a1 + 1);
+      if ( v3 == (char *)a1[2] )
       {
-        return (char)v5;
+        return (char)v3;
       }
-      v13 = *(_WORD *)v5 == 10;
+      v11 = *(_WORD *)v3 == 10;
       goto LABEL_16;
     }
-    v9 = v8 - 4;
-    if ( v9 )
+    v7 = v6 - 4;
+    if ( v7 )
     {
-      v10 = v9 - 1;
-      if ( v10 )
+      v8 = v7 - 1;
+      if ( v8 )
       {
-        v11 = v10 - 1;
-        if ( v11 )
+        v9 = v8 - 1;
+        if ( v9 )
         {
-          if ( v11 != 1 )
+          if ( v9 != 1 )
           {
-            return (char)v5;
+            return (char)v3;
           }
           goto LABEL_13;
         }
         if ( ((_DWORD)a1[16] & 0x4000000) == 0 )
         {
-          return (char)v5;
+          return (char)v3;
         }
-        LOBYTE(v5) = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Beg_expr(
-                       (__int64)(a1 + 8),
-                       10LL,
-                       a3);
-        v13 = (_BYTE)v5 == 0;
+        LOBYTE(v3) = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Beg_expr((__int64)(a1 + 8));
+        v11 = (_BYTE)v3 == 0;
 LABEL_16:
-        if ( !v13 )
+        if ( !v11 )
         {
           goto LABEL_33;
         }
-        return (char)v5;
+        return (char)v3;
       }
     }
-    v12 = ((_BYTE)a1[16] & 8) == 0;
+    v10 = ((_BYTE)a1[16] & 8) == 0;
   }
 LABEL_32:
-  if ( v12 )
+  if ( v10 )
   {
 LABEL_33:
     *((_DWORD *)a1 + 31) = 0;
   }
-  return (char)v5;
+  return (char)v3;
 }

@@ -22,7 +22,7 @@ __int64 __fastcall AlpcpFlushCancelQueue(__int64 a1, __int64 a2)
 
   v2 = (unsigned __int64 *)(a1 + 136);
   v5 = (_QWORD **)(a1 + 384);
-  v6 = KeAbPreAcquire(a1 + 136, 0LL, 0LL);
+  v6 = KeAbPreAcquire(a1 + 136, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

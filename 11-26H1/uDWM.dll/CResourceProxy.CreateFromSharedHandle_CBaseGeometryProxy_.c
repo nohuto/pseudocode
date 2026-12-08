@@ -50,7 +50,7 @@ __int64 __fastcall CResourceProxy::CreateFromSharedHandle<CBaseGeometryProxy>(__
     v14 = 0LL;
     goto LABEL_7;
   }
-  v10 = (CBaseObject *)CBaseGeometryProxy::CBaseGeometryProxy(v9, a1, v13, 6LL);
+  v10 = (CBaseObject *)CBaseGeometryProxy::CBaseGeometryProxy(v9);
   v14 = v10;
   if ( !v10 )
   {

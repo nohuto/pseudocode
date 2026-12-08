@@ -21,12 +21,10 @@ bool __fastcall CursorApiRouter::HidePointer(CursorApiRouter *this, unsigned __i
 {
   unsigned int v2; // ebp
   __int64 HDEV; // rax
-  bool v5; // di
+  char v5; // di
   int v6; // r14d
   int v7; // eax
   __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // rdx
 
   v2 = a2;
   HDEV = UserGetHDEV();
@@ -61,12 +59,10 @@ bool __fastcall CursorApiRouter::HidePointer(CursorApiRouter *this, unsigned __i
   *((_BYTE *)this + 16) = v2;
 LABEL_9:
   W32ReleasePushLockExclusiveEx((CursorApiRouter *)((char *)this + 48), 0);
-  LOBYTE(v8) = v5;
-  LOBYTE(v9) = v2;
-  InputTraceLogging::Cursor::Api::HidePointer(v9, v8, *((_BYTE *)this + 16));
+  InputTraceLogging::Cursor::Api::HidePointer(v2, v5, *((_BYTE *)this + 16));
   if ( v5 && v6 == 1 )
   {
-    CursorApiRouter::UpdateDwmCursorDesktopVisibility(this, v10);
+    CursorApiRouter::UpdateDwmCursorDesktopVisibility(this, v8);
   }
   LOBYTE(HDEV) = 1;
   return HDEV;

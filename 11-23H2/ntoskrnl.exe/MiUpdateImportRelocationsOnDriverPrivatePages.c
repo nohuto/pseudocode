@@ -47,7 +47,7 @@ __int64 __fastcall MiUpdateImportRelocationsOnDriverPrivatePages(__int64 a1, __i
 
   v3 = 0LL;
   v4 = a3;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(1, a2, a3, a1);
+  AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
   v7 = ((*(_QWORD *)(v5 + 48) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v23 = v7 + 8 * ((unsigned __int64)*(unsigned int *)(v5 + 64) >> 12);
   v24 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);

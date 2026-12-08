@@ -20,8 +20,7 @@ char __fastcall Windows::Internal::AsyncOperation<Windows::Foundation::IAsyncAct
     {
       LOBYTE(v2) = Windows::Internal::AsyncOperation<Windows::Foundation::IAsyncAction,Windows::Foundation::IAsyncActionCompletedHandler,Windows::Internal::CNoResult,Windows::Internal::ComTaskPoolHandler,Windows::Internal::INilDelegate,Microsoft::WRL::AsyncCausalityOptions<&unsigned short const near * const AppointmentsManagerShowTimeFrameAsyncOperationName,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::_AfterExecute(
                      (volatile signed __int32 *)(a1 - 200),
-                     *(_DWORD *)(a1 + 84),
-                     a1);
+                     *(_DWORD *)(a1 + 84));
     }
   }
   return v2;

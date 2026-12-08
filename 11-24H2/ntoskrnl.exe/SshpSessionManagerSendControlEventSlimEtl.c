@@ -30,7 +30,7 @@ __int64 __fastcall SshpSessionManagerSendControlEventSlimEtl(__int64 a1, unsigne
   __int128 v17; // [rsp+20h] [rbp-38h]
 
   v4 = a2;
-  v6 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&SshpSessionManagerLock, 0LL) )
   {

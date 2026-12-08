@@ -109,7 +109,7 @@ LABEL_7:
   result = *(_QWORD *)(a1 + 8);
   if ( (MmVerifierData & 0x1000) != 0 )
   {
-    return ViTargetAddToCounter(*(_QWORD *)a1, 200LL, 0xD0u, -(__int64)*(unsigned int *)(result + 40));
+    return ViTargetAddToCounter(*(_QWORD *)a1, 0xC8u, 0xD0u, -(__int64)*(unsigned int *)(result + 40));
   }
   return result;
 }

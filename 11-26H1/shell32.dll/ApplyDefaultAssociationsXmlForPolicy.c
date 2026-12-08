@@ -143,7 +143,7 @@ __int64 __fastcall ApplyDefaultAssociationsXmlForPolicy(__int64 a1, int a2)
                       (LPVOID *)v24,
                       (__int64)L"%s%s",
                       v17 + 1040,
-                      L";");
+                      (__int64)L";");
               v4 = v12;
               if ( v12 < 0 )
               {
@@ -154,7 +154,7 @@ __int64 __fastcall ApplyDefaultAssociationsXmlForPolicy(__int64 a1, int a2)
                       (LPVOID *)v25,
                       (__int64)L"%s%s",
                       v17,
-                      L";");
+                      (__int64)L";");
               v4 = v12;
               if ( v12 < 0 )
               {
@@ -169,8 +169,8 @@ __int64 __fastcall ApplyDefaultAssociationsXmlForPolicy(__int64 a1, int a2)
               v12 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
                       (LPVOID *)v27,
                       (__int64)L"%s%s",
-                      v19,
-                      L";");
+                      (__int64)v19,
+                      (__int64)L";");
               v4 = v12;
               if ( v12 < 0 )
               {

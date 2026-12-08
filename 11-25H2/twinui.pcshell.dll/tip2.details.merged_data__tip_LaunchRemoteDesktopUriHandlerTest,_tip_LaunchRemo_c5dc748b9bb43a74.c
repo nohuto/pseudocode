@@ -9,16 +9,8 @@
 __int64 __fastcall tip2::details::merged_data<_tip_LaunchRemoteDesktopUriHandlerTest,_tip_LaunchRemoteDesktopUriHandlerTest>::merged_data<_tip_LaunchRemoteDesktopUriHandlerTest,_tip_LaunchRemoteDesktopUriHandlerTest>(
         __int64 a1)
 {
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  _OWORD v4[3]; // [rsp+50h] [rbp-30h] BYREF
-
-  *(_QWORD *)&v3 = 0x401502A94A02LL;
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *((_QWORD *)&v3 + 1) = "LaunchRemoteDesktopUriHandlerTest";
-  v4[0] = v3;
-  v4[2] = 0uLL;
-  v4[1] = 0x101uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v4);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   *(_DWORD *)(a1 + 272) = 1;
   *(_QWORD *)a1 = &tip2::details::merged_data<_tip_LaunchRemoteDesktopUriHandlerTest,_tip_LaunchRemoteDesktopUriHandlerTest>::`vftable';
   *(_QWORD *)(a1 + 280) = 0LL;

@@ -58,10 +58,10 @@ __int64 __fastcall CcMapDataForOverwrite(__int64 a1, __int64 *a2, unsigned int a
       }
       LODWORD(CurrentThread[1].WaitListEntry.Flink) = v14;
     }
-    MmCheckCachedPageStates(v12, 1LL, 5u, &v19);
+    MmCheckCachedPageStates(v12, 1LL, 5, &v19);
     if ( !v19 )
     {
-      MmCheckCachedPageStates(v12, 1LL, 4u, 0LL);
+      MmCheckCachedPageStates(v12, 1LL, 4, 0LL);
     }
     v12 += 4096LL;
   }

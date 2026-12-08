@@ -93,7 +93,7 @@ __int64 __fastcall MiCompletePrivateZeroFault(_QWORD *a1, __int64 a2, unsigned _
   char v61; // r12
   unsigned int v62; // esi
   __int64 v64; // rax
-  void *v65; // r9
+  void *v65; // rdi
   unsigned int v66; // r8d
   unsigned __int64 v67; // rdi
   unsigned __int64 v68; // rdi
@@ -391,7 +391,7 @@ LABEL_41:
         v26 = v25 | 0x8000000000000000uLL;
       }
       *(_QWORD *)v7 = v26;
-      MiWritePteShadow(v7, v26);
+      MiWritePteShadow(v7);
     }
 LABEL_42:
     v27 = v127;
@@ -456,7 +456,7 @@ LABEL_42:
       }
       v65 = (void *)MiMapPageInHyperSpaceWorker(v32, 0LL, 0x80000000);
       memset64(v65, v25 & 0xFFFFFFFFFFFFFFFDuLL, 0x200uLL);
-      MiUnmapPageInHyperSpaceWorker((unsigned __int64)v65, 0x11u, 0x80000000LL);
+      MiUnmapPageInHyperSpaceWorker((unsigned __int64)v65, 0x11u);
       v25 = MiSwizzleInvalidPte(128LL);
       v33 = v97 | 8;
       v97 |= 8u;
@@ -732,7 +732,7 @@ LABEL_67:
             v93 |= 0x8000000000000000uLL;
           }
           *(_QWORD *)v7 = v93;
-          MiWritePteShadow(v7, v93);
+          MiWritePteShadow(v7);
           goto LABEL_266;
         }
         if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
@@ -771,7 +771,7 @@ LABEL_266:
           v75 = v23 | 0x8000000000000000uLL;
         }
         *(_QWORD *)v7 = v75;
-        MiWritePteShadow(v7, v75);
+        MiWritePteShadow(v7);
         goto LABEL_99;
       }
       if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

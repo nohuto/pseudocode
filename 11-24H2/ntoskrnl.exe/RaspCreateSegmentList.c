@@ -26,7 +26,7 @@ __int64 __fastcall RaspCreateSegmentList(
   int v14; // r9d
   _BYTE *v15; // r10
   unsigned int v16; // r11d
-  __int64 v17; // r8
+  unsigned int v17; // r8d
   char *Memory; // rax
   char *v19; // r14
   int v20; // ebp
@@ -74,20 +74,20 @@ __int64 __fastcall RaspCreateSegmentList(
   do
   {
     v16 = v14 + 1;
-    v17 = (unsigned int)(v14 + 1);
+    v17 = v14 + 1;
     if ( v14 == v9[v12] )
     {
       if ( v12 )
       {
-        v17 = (unsigned int)v9[v12 - 1] + 1;
+        v17 = v9[v12 - 1] + 1;
       }
       else
       {
-        v17 = 0LL;
+        v17 = 0;
       }
       ++v12;
     }
-    if ( (*v15 & 1) != 0 || (*(_BYTE *)(17LL * (unsigned int)v17 + a2 + 16) & 1) == 0 )
+    if ( (*v15 & 1) != 0 || (*(_BYTE *)(17LL * v17 + a2 + 16) & 1) == 0 )
     {
       ++v13;
     }
@@ -102,7 +102,7 @@ LABEL_28:
     *a5 = 0;
     return 0LL;
   }
-  Memory = (char *)RaspAllocateMemory(25LL * v13, a6, v17, v16);
+  Memory = (char *)RaspAllocateMemory(25LL * v13, a6);
   v43 = (__int64)Memory;
   v19 = Memory;
   if ( !Memory )

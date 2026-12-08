@@ -16,20 +16,21 @@ void __fastcall GamingOverlayExperienceManager::HandleButtonEvent(
         char a3,
         unsigned __int64 a4)
 {
+  __int64 v8; // rdx
   int Ptr_high; // eax
-  char v9; // r8
-  char v10; // [rsp+20h] [rbp-38h]
-  __int128 v11; // [rsp+28h] [rbp-30h]
-  RTL_SRWLOCK *v12; // [rsp+38h] [rbp-20h] BYREF
+  char v10; // r8
+  char v11; // [rsp+20h] [rbp-38h]
+  __int128 v12; // [rsp+28h] [rbp-30h]
+  RTL_SRWLOCK *v13; // [rsp+38h] [rbp-20h] BYREF
 
-  v12 = 0LL;
-  wil::AcquireSRWLockExclusive(&v12, this + 28);
+  v13 = 0LL;
+  wil::AcquireSRWLockExclusive(&v13, this + 28);
   Ptr_high = HIDWORD(this[41].Ptr);
   if ( Ptr_high )
   {
     if ( Ptr_high == 2 )
     {
-      v9 = a2;
+      v10 = a2;
     }
     else
     {
@@ -37,18 +38,19 @@ void __fastcall GamingOverlayExperienceManager::HandleButtonEvent(
       {
         goto LABEL_12;
       }
-      v9 = a3;
+      v10 = a3;
     }
-    GamingOverlayExperienceManager::HandleTrackedButtonChange((__int64)this, v10, v9, a4);
+    LOBYTE(v8) = v11;
+    GamingOverlayExperienceManager::HandleTrackedButtonChange((__int64)this, v8, v10, a4);
     goto LABEL_12;
   }
   if ( a2 )
   {
     HIDWORD(this[41].Ptr) = 2;
 LABEL_6:
-    *(_QWORD *)&v11 = a4;
-    BYTE8(v11) = 1;
-    *(_OWORD *)&this[42].Ptr = v11;
+    *(_QWORD *)&v12 = a4;
+    BYTE8(v12) = 1;
+    *(_OWORD *)&this[42].Ptr = v12;
     goto LABEL_12;
   }
   if ( a3 )
@@ -57,5 +59,5 @@ LABEL_6:
     goto LABEL_6;
   }
 LABEL_12:
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v12);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v13);
 }

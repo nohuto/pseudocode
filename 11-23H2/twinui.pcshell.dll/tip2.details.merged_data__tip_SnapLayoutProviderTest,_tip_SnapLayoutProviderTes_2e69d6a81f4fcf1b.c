@@ -10,19 +10,9 @@ __int64 __fastcall tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_S
         __int64 a1)
 {
   __int64 result; // rax
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  __int128 v4; // [rsp+30h] [rbp-50h]
-  _OWORD v5[3]; // [rsp+50h] [rbp-30h] BYREF
 
-  *(_QWORD *)&v3 = 0xC10001CA46FDLL;
-  *((_QWORD *)&v4 + 1) = 0LL;
-  LOWORD(v4) = 1;
   *(_QWORD *)a1 = &Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::IBaseExperienceManager *,Windows::Internal::Shell::Experience::IVisibilityChangedEventArgs *>::`vftable';
-  *((_QWORD *)&v3 + 1) = "SnapLayoutProviderTest";
-  v5[1] = v4;
-  v5[0] = v3;
-  v5[2] = 0uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v5);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   *(_BYTE *)(a1 + 266) = 0;
   *(_QWORD *)a1 = &tip2::details::merged_data<_tip_SnapLayoutProviderTest,_tip_SnapLayoutProviderTest>::`vftable';
   *(_QWORD *)(a1 + 268) = 0LL;

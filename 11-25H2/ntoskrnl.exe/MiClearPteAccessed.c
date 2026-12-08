@@ -163,7 +163,7 @@ LABEL_9:
         }
         if ( !v17 )
         {
-          MiSetVaAgeList(a1, (__int64)(a3 << 25) >> 16, 1uLL, 1u);
+          MiSetVaAgeList(a1, (__int64)(a3 << 25) >> 16, 1u, 1u);
         }
         return 1LL;
       }

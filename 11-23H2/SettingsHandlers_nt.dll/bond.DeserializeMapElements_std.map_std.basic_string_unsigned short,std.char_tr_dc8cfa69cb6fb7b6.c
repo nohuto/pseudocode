@@ -31,9 +31,9 @@ __int64 __fastcall bond::DeserializeMapElements<std::map<std::wstring,std::vecto
   _QWORD *v12; // rcx
   __int64 *v13; // rbx
   bond::InputBuffer *v14; // rdi
-  unsigned int i; // ebx
+  int i; // ebx
   unsigned int v17; // [rsp+20h] [rbp-40h] BYREF
-  unsigned int v18; // [rsp+24h] [rbp-3Ch] BYREF
+  int v18; // [rsp+24h] [rbp-3Ch] BYREF
   bond::InputBuffer *v19; // [rsp+28h] [rbp-38h] BYREF
   char v20; // [rsp+30h] [rbp-30h]
   _QWORD v21[2]; // [rsp+38h] [rbp-28h] BYREF
@@ -80,13 +80,12 @@ __int64 __fastcall bond::DeserializeMapElements<std::map<std::wstring,std::vecto
     v19 = v14;
     v20 = 0;
     v17 = 10;
-    bond::CompactBinaryReader<bond::InputBuffer>::ReadContainerBegin(v14, (int *)&v18, (int *)&v17);
+    bond::CompactBinaryReader<bond::InputBuffer>::ReadContainerBegin(v14, &v18, (int *)&v17);
     if ( v17 == 10 )
     {
       bond::DeserializeElements<std::vector<Windows::Data::Input::RadialControllerTool>,bond::value<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &,void>>(
         v13,
-        (__int64)&v19,
-        v18);
+        (__int64)&v19);
     }
     else
     {

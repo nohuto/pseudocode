@@ -29,7 +29,7 @@ __int64 __fastcall DisplayID_GetSupportedModes(
   }
   v12 = 0;
   v10[0] = 0;
-  DisplayID_GetNumberOfTimingDescriptors((unsigned __int64)a1, &v12, v10);
+  DisplayID_GetNumberOfTimingDescriptors(a1, &v12, v10);
   v9 = 2 * v12;
   if ( *a2 && *a2 >= v9 )
   {

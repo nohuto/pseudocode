@@ -26,11 +26,11 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::I
   __int64 v11; // rax
   int v12; // ecx
   int *v13; // r13
-  __int64 v14; // r9
-  __int64 v15; // r8
-  unsigned int v16; // edx
-  int v17; // eax
-  RTL_SRWLOCK *v18; // rcx
+  unsigned int v14; // r9d
+  int v15; // edx
+  int v16; // eax
+  RTL_SRWLOCK *v17; // rcx
+  int v19; // [rsp+20h] [rbp-40h]
   RTL_SRWLOCK *v20; // [rsp+30h] [rbp-30h] BYREF
   unsigned int v21; // [rsp+38h] [rbp-28h] BYREF
   _DWORD *v22; // [rsp+40h] [rbp-20h]
@@ -74,20 +74,17 @@ LABEL_6:
       v13 = v10;
       if ( v8 >= 0 )
       {
-        v14 = *(unsigned int *)(a1 + 100);
-        if ( *v9 + 1 > (unsigned int)v14 )
+        v14 = *(_DWORD *)(a1 + 100);
+        if ( *v9 + 1 > v14 )
         {
-          v15 = (unsigned int)v14 >> 1;
-          v16 = 1;
-          if ( (int)v14 + 1 <= (unsigned int)(v15 + v14) )
+          v15 = 1;
+          if ( v14 + 1 <= (v14 >> 1) + v14 )
           {
-            v16 = (unsigned int)v14 >> 1;
+            v15 = v14 >> 1;
           }
           v8 = Windows::Foundation::Collections::Internal::Vector<Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionId,Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionIdEqualityPredicate,Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionIdLifetimeTraits,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionId,1,1,0>>::ResizeStorage(
                  a1,
-                 (unsigned int)v14 + v16,
-                 v15,
-                 v14);
+                 v14 + v15);
           v13 = (int *)(a1 + 96);
           v12 = v8;
         }
@@ -105,33 +102,34 @@ LABEL_6:
           goto LABEL_6;
         }
         *(_DWORD *)(*(_QWORD *)(a1 + 112) + 4LL * a2) = a3;
-        v17 = *(_DWORD *)(a1 + 96) + 1;
+        v16 = *(_DWORD *)(a1 + 96) + 1;
         ++*(_DWORD *)(a1 + 144);
-        *v13 = v17;
+        *v13 = v16;
       }
     }
   }
 LABEL_20:
   if ( v20 )
   {
-    v18 = v20 + 1;
+    v17 = v20 + 1;
     if ( LODWORD(v20->Ptr) == 1 )
     {
-      LODWORD(v18->Ptr) += 0x10000000;
+      LODWORD(v17->Ptr) += 0x10000000;
     }
     else
     {
-      ReleaseSRWLockExclusive(v18);
+      ReleaseSRWLockExclusive(v17);
     }
   }
   if ( v8 >= 0 )
   {
+    v19 = a2;
     v8 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::ApplicationModel::WindowingEnvironment::DisplayRegionId,1,1,0>::RaiseEvent(
            (__int64)&v21,
            a1 + 152,
            (a1 + 16) & -(__int64)(a1 != 0),
            1,
-           a2);
+           v19);
   }
   if ( v22 )
   {

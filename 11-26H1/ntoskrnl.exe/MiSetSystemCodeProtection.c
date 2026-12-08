@@ -268,7 +268,7 @@ LABEL_43:
       }
       goto LABEL_12;
     }
-    v26 = MiLockTransitionLeafPageEx(v8, 0LL, 0LL);
+    v26 = MiLockTransitionLeafPageEx(v8, 0LL, 0);
     v13 = v31;
     v16 = v30;
     if ( v26 )

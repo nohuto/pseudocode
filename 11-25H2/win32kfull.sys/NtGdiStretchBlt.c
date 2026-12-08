@@ -21,7 +21,7 @@
 __int64 __fastcall NtGdiStretchBlt(
         __int64 a1,
         LONG a2,
-        unsigned int a3,
+        LONG a3,
         int a4,
         int a5,
         __int64 a6,

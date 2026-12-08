@@ -14,13 +14,11 @@ __int64 __fastcall HalpMceRecovery(_WHEA_ERROR_RECORD *a1, _DWORD *a2)
   unsigned int v4; // edi
   PWHEA_ERROR_PACKET ErrPacketFromErrRecord; // rax
   __int64 Context; // rbx
-  __int64 v7; // rdx
-  unsigned __int64 v8; // r8
-  __int64 v9; // r8
-  __int64 v10; // r8
-  __int64 v11; // rdx
-  int v12; // eax
-  __int64 v14; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v7; // r8
+  __int64 v8; // r8
+  __int64 v9; // rdx
+  int v10; // eax
+  __int64 v12; // [rsp+50h] [rbp+8h] BYREF
 
   v4 = -1073741637;
   ErrPacketFromErrRecord = WheaGetErrPacketFromErrRecord(a1);
@@ -29,7 +27,7 @@ __int64 __fastcall HalpMceRecovery(_WHEA_ERROR_RECORD *a1, _DWORD *a2)
     return v4;
   }
   Context = ErrPacketFromErrRecord->Context;
-  v14 = *(_QWORD *)(Context + 40);
+  v12 = *(_QWORD *)(Context + 40);
   if ( !HalpMcaRecoverySupported || !HalpMcaRecoveryPolicy )
   {
     goto LABEL_36;
@@ -38,7 +36,7 @@ __int64 __fastcall HalpMceRecovery(_WHEA_ERROR_RECORD *a1, _DWORD *a2)
   {
     *(_DWORD *)(Context + 276) |= 1u;
   }
-  if ( !HalpShouldRecoveryBeAttempted(*(_DWORD *)(Context + 4), &v14) )
+  if ( !HalpShouldRecoveryBeAttempted(*(_DWORD *)(Context + 4), &v12) )
   {
     if ( Context && *(_DWORD *)Context >= 3u )
     {
@@ -52,7 +50,7 @@ __int64 __fastcall HalpMceRecovery(_WHEA_ERROR_RECORD *a1, _DWORD *a2)
   {
     *(_BYTE *)(Context + 280) = 1;
   }
-  if ( (v8 & 0x4000000000000000LL) != 0 && !HalpMcaOverflowRecoverySupported )
+  if ( (v7 & 0x4000000000000000LL) != 0 && !HalpMcaOverflowRecoverySupported )
   {
     if ( !Context || *(_DWORD *)Context < 3u )
     {
@@ -61,8 +59,7 @@ __int64 __fastcall HalpMceRecovery(_WHEA_ERROR_RECORD *a1, _DWORD *a2)
     *(_DWORD *)(Context + 272) |= 2u;
     goto LABEL_37;
   }
-  v9 = v8 >> 57;
-  if ( (v9 & 1) != 0 )
+  if ( (v7 & 0x200000000000000LL) != 0 )
   {
     if ( !Context || *(_DWORD *)Context < 3u )
     {
@@ -71,7 +68,7 @@ __int64 __fastcall HalpMceRecovery(_WHEA_ERROR_RECORD *a1, _DWORD *a2)
     *(_DWORD *)(Context + 272) |= 4u;
     goto LABEL_37;
   }
-  v4 = HalpMceRecoveryRequired(Context, v7, v9);
+  v4 = HalpMceRecoveryRequired(Context);
   if ( (v4 & 0x80000000) != 0 )
   {
 LABEL_36:
@@ -86,18 +83,18 @@ LABEL_37:
     }
     return v4;
   }
-  v10 = *(_QWORD *)&KeGetPcr()->HalReserved[6];
-  v11 = *(_QWORD *)(v10 + 32);
-  if ( (*(_DWORD *)v11 & 0x10) != 0 && Context && *(_DWORD *)Context >= 3u )
+  v8 = *(_QWORD *)&KeGetPcr()->HalReserved[6];
+  v9 = *(_QWORD *)(v8 + 32);
+  if ( (*(_DWORD *)v9 & 0x10) != 0 && Context && *(_DWORD *)Context >= 3u )
   {
     *(_BYTE *)(Context + 282) = 1;
   }
-  if ( (*(_DWORD *)v11 & 1) == 0 )
+  if ( (*(_DWORD *)v9 & 1) == 0 )
   {
     goto LABEL_29;
   }
-  v12 = *(_DWORD *)(v10 + 40);
-  switch ( v12 )
+  v10 = *(_DWORD *)(v8 + 40);
+  switch ( v10 )
   {
     case 0:
       a1->Header.Flags.AsULONG |= 0x80u;
@@ -131,9 +128,9 @@ LABEL_35:
       goto LABEL_36;
   }
 LABEL_29:
-  if ( (*(_DWORD *)v11 & 4) != 0 )
+  if ( (*(_DWORD *)v9 & 4) != 0 )
   {
-    *(_QWORD *)(v11 + 8) = a1;
+    *(_QWORD *)(v9 + 8) = a1;
   }
 LABEL_57:
   if ( Context && *(_DWORD *)Context >= 3u )

@@ -39,37 +39,36 @@ __int64 __fastcall MiLoadDataIntoVsmEnclave(
   __int64 v15; // r9
   int VsmEnclaveData; // edi
   __int64 v17; // rsi
-  __int64 v18; // rcx
   int CurrentProcessorColor; // eax
-  __int64 v20; // rdx
+  __int64 v19; // rdx
   _WORD *PoolMm; // rax
-  __int64 v22; // r12
-  __int64 v23; // r14
-  char v24; // al
-  _WORD v25[2]; // [rsp+50h] [rbp-D8h] BYREF
-  int v26; // [rsp+54h] [rbp-D4h] BYREF
-  __int64 v27; // [rsp+58h] [rbp-D0h]
-  __int128 v28; // [rsp+60h] [rbp-C8h] BYREF
-  _QWORD *v29; // [rsp+70h] [rbp-B8h]
-  unsigned int *v30; // [rsp+78h] [rbp-B0h]
+  __int64 v21; // r12
+  __int64 v22; // r14
+  char v23; // al
+  _WORD v24[2]; // [rsp+50h] [rbp-D8h] BYREF
+  int v25; // [rsp+54h] [rbp-D4h] BYREF
+  __int64 v26; // [rsp+58h] [rbp-D0h]
+  __int128 v27; // [rsp+60h] [rbp-C8h] BYREF
+  _QWORD *v28; // [rsp+70h] [rbp-B8h]
+  unsigned int *v29; // [rsp+78h] [rbp-B0h]
   ULONG_PTR BugCheckParameter1; // [rsp+80h] [rbp-A8h]
-  _WORD *v32; // [rsp+88h] [rbp-A0h]
-  __int64 v33; // [rsp+98h] [rbp-90h]
-  unsigned __int64 v34; // [rsp+A0h] [rbp-88h]
-  __int64 v35; // [rsp+A8h] [rbp-80h]
-  _BYTE v36[48]; // [rsp+B0h] [rbp-78h] BYREF
+  _WORD *v31; // [rsp+88h] [rbp-A0h]
+  __int64 v32; // [rsp+98h] [rbp-90h]
+  unsigned __int64 v33; // [rsp+A0h] [rbp-88h]
+  __int64 v34; // [rsp+A8h] [rbp-80h]
+  _BYTE v35[48]; // [rsp+B0h] [rbp-78h] BYREF
 
-  v27 = a2;
+  v26 = a2;
   BugCheckParameter1 = a1;
-  v30 = a6;
-  *(_QWORD *)&v28 = a6;
-  v33 = a2;
-  v34 = a4;
+  v29 = a6;
+  *(_QWORD *)&v27 = a6;
+  v32 = a2;
+  v33 = a4;
   v12 = a10;
-  v29 = a10;
-  v25[0] = 0;
-  v26 = 0;
-  memset(v36, 0, sizeof(v36));
+  v28 = a10;
+  v24[0] = 0;
+  v25 = 0;
+  memset(v35, 0, sizeof(v35));
   *a10 = 0LL;
   if ( a8 != 4096 )
   {
@@ -115,13 +114,13 @@ LABEL_15:
   {
     return 3221227012LL;
   }
-  v35 = v15 + 4095;
+  v34 = v15 + 4095;
   if ( MiComputePageCommitment(a4, v15 + 4095, a2, 0LL, 0LL) )
   {
     return 3221225505LL;
   }
-  v26 = 0;
-  result = MiCommitExistingVad(a2, a4, 4096LL, a9, 0LL, 0, 0, 0LL, (__int64)&v26, v25);
+  v25 = 0;
+  result = MiCommitExistingVad(a2, a4, 4096LL, a9, 0LL, 0, 0, 0LL, (__int64)&v25, v24);
   VsmEnclaveData = result;
   if ( (int)result >= 0 )
   {
@@ -129,15 +128,15 @@ LABEL_15:
     if ( Base )
     {
       MmSizeOfMdl((PVOID)Base, 0x1000uLL);
-      CurrentProcessorColor = MmGetCurrentProcessorColor(v18);
-      PoolMm = ExAllocatePoolMm(64LL, v20, 1818520909LL, CurrentProcessorColor | 0x80000000);
-      v22 = (__int64)PoolMm;
+      CurrentProcessorColor = MmGetCurrentProcessorColor();
+      PoolMm = ExAllocatePoolMm(64LL, v19, 1818520909LL, CurrentProcessorColor | 0x80000000);
+      v21 = (__int64)PoolMm;
       v17 = (__int64)PoolMm;
-      v32 = PoolMm;
+      v31 = PoolMm;
       if ( !PoolMm )
       {
         VsmEnclaveData = -1073741670;
-        v23 = v27;
+        v22 = v26;
         goto LABEL_37;
       }
       *(_QWORD *)PoolMm = 0LL;
@@ -146,35 +145,35 @@ LABEL_15:
       *((_QWORD *)PoolMm + 4) = Base & 0xFFFFFFFFFFFFF000uLL;
       *((_DWORD *)PoolMm + 11) = Base & 0xFFF;
       *((_DWORD *)PoolMm + 10) = 4096;
-      KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v36);
-      v24 = a3;
+      KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v35);
+      v23 = a3;
       if ( a3 == 1 )
       {
         ProbeForRead((volatile void *)Base, 0x1000uLL, 1u);
-        v23 = v27;
-        v24 = 1;
+        v22 = v26;
+        v23 = 1;
       }
       else
       {
-        v23 = v27;
+        v22 = v26;
       }
       if ( VsmEnclaveData >= 0 )
       {
-        v28 = v24 & 1;
-        VsmEnclaveData = MiProbeAndLockPages(v22, &v28);
+        v27 = v23 & 1;
+        VsmEnclaveData = MiProbeAndLockPages(v21, &v27);
       }
-      KiUnstackDetachProcess((__int64)v36, 0);
+      KiUnstackDetachProcess((__int64)v35, 0);
       if ( VsmEnclaveData < 0 )
       {
         goto LABEL_37;
       }
-      v12 = v29;
+      v12 = v28;
     }
     else
     {
-      v23 = v27;
+      v22 = v26;
     }
-    VsmEnclaveData = PsLoadVsmEnclaveData(*(_QWORD *)(v23 + 80), a4, *v30, a9, v17);
+    VsmEnclaveData = PsLoadVsmEnclaveData(*(_QWORD *)(v22 + 80), a4, *v29, a9, v17);
     if ( VsmEnclaveData >= 0 )
     {
       *v12 = 4096LL;
@@ -190,7 +189,7 @@ LABEL_38:
       return (unsigned int)VsmEnclaveData;
     }
 LABEL_37:
-    MiDecommitRegion(v23, a4, v35);
+    MiDecommitRegion(v22, a4);
     goto LABEL_38;
   }
   return result;

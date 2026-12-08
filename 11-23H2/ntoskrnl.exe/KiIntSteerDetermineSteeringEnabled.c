@@ -10,9 +10,7 @@
 
 char KiIntSteerDetermineSteeringEnabled()
 {
-  __int64 v0; // rdx
-  __int64 v1; // rcx
-  bool v2; // zf
+  bool v0; // zf
 
   if ( (KiInterruptSteeringFlags & 1) == 0 )
   {
@@ -31,13 +29,13 @@ char KiIntSteerDetermineSteeringEnabled()
         {
           return 0;
         }
-        v2 = (HvlpRootFlags & 0x400) == 0;
+        v0 = (HvlpRootFlags & 0x400) == 0;
       }
       else
       {
-        v2 = (unsigned __int8)HviIsAnyHypervisorPresent(v1, v0) == 0;
+        v0 = !HviIsAnyHypervisorPresent();
       }
-      if ( v2 )
+      if ( v0 )
       {
         return 1;
       }

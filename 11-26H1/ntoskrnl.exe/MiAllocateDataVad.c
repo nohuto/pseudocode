@@ -34,7 +34,7 @@ __int64 __fastcall MiAllocateDataVad(__int64 *a1)
 
   v1 = *a1;
   v3 = *(_QWORD *)(*a1 + 88);
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(64LL, 144LL, 543449430LL, CurrentProcessorColor | 0x80000000);
   v6 = (__int64)PoolMm;
   if ( !PoolMm )

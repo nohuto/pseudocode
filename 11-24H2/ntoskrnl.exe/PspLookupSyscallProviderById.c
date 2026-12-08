@@ -20,7 +20,7 @@ __int64 __fastcall PspLookupSyscallProviderById(_QWORD *a1, volatile signed __in
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire((__int64)&PspSyscallProviderRegistrationLock, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&PspSyscallProviderRegistrationLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PspSyscallProviderRegistrationLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(

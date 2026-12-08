@@ -35,7 +35,7 @@ __int64 __fastcall Fl6tMapAddress(_QWORD *a1)
   a1[3] = *(_QWORD *)(v3 + 304);
   if ( *v4 == 0xFF )
   {
-    return Fl6tpMapNonUnicastAddress((void *)a1[2], (__int64)v4, v3, (__int64)v2);
+    return Fl6tpMapNonUnicastAddress((void *)a1[2], (__int64)v4, v3);
   }
   switch ( *(_DWORD *)(v3 + 1176) )
   {

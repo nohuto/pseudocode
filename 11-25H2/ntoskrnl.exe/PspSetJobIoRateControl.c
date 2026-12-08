@@ -56,7 +56,7 @@ __int64 __fastcall PspSetJobIoRateControl(_DWORD *Object, __int64 a2)
   v22 = 0;
   --CurrentThread->KernelApcDisable;
   v24 = 0;
-  v7 = KeAbPreAcquire((__int64)(Object + 436), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(Object + 436), 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

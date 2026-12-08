@@ -26,7 +26,7 @@ int __fastcall PciSetDeviceAcsScenarios(__int64 a1, char a2, int a3)
   unsigned int v13; // r9d
   unsigned __int16 v14; // ax
   unsigned __int16 v15; // dx
-  __int64 v16; // rcx
+  unsigned __int16 v16; // cx
   bool v17; // zf
   unsigned __int16 v18; // ax
   unsigned __int16 v19; // ax
@@ -84,15 +84,15 @@ int __fastcall PciSetDeviceAcsScenarios(__int64 a1, char a2, int a3)
   }
   v14 = 0;
   v15 = 0;
-  v16 = 0LL;
+  v16 = 0;
   if ( (a3 & 1) != 0 )
   {
     v14 = (8 * v7) | 4;
     v34 = v14;
     v15 = v14;
-    if ( v9 == 4 || (v16 = v14, v9 == 6) )
+    if ( v9 == 4 || (v16 = (8 * v7) | 4, v9 == 6) )
     {
-      v17 = !PciShouldSkipAcsSourceValidationForAssignedDevice(v16, v14);
+      v17 = !PciShouldSkipAcsSourceValidationForAssignedDevice();
       v18 = v34;
       if ( v17 )
       {
@@ -100,27 +100,27 @@ int __fastcall PciSetDeviceAcsScenarios(__int64 a1, char a2, int a3)
       }
       v14 = v18 & 0xFCEF | 0x210;
       v15 = v14;
-      LOWORD(v16) = v14;
+      v16 = v14;
       if ( v9 == 6 )
       {
         v14 = v14 & 0xE3FF | 0x1800;
         v15 = v14;
-        LOWORD(v16) = v14;
+        v16 = v14;
       }
     }
   }
   if ( (a3 & 2) != 0 )
   {
     v14 = v15 & 0xFFF7 | (8 * v7) | 4;
-    LOWORD(v16) = v14;
+    v16 = v14;
     if ( v9 == 4 || v9 == 6 )
     {
       v14 = v15 & 0xFFF7 | (8 * v7) | 0x214;
-      LOWORD(v16) = v14;
+      v16 = v14;
       if ( v9 == 6 )
       {
         v14 = v15 & 0xE3F7 | (8 * v7) & 0xE3FF | 0x1A14;
-        LOWORD(v16) = v14;
+        v16 = v14;
       }
     }
   }

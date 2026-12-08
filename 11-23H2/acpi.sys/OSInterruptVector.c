@@ -29,8 +29,7 @@ __int64 __fastcall OSInterruptVector(ULONG_PTR BugCheckParameter3)
     (PVOID)DeviceExtension);
   v3 = AcpiIrqLibSetupSciInterrupt(
          *(_WORD *)(*((_QWORD *)AcpiInformation + 1) + 46LL),
-         *(_DEVICE_OBJECT **)(DeviceExtension + 784),
-         *((_QWORD *)AcpiInformation + 1));
+         *(_DEVICE_OBJECT **)(DeviceExtension + 784));
   v4 = v3;
   if ( v3 >= 0 )
   {

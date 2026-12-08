@@ -12,7 +12,7 @@ void __fastcall ResizeTimerFunc(struct tagWND *a1, __int64 a2, __int64 a3)
 {
   __int64 v4; // rbx
 
-  FindTimer((__int64)a1, a3, 2LL, 1LL, 0LL);
+  FindTimer((__int64)a1, a3, 2u, 1, 0LL);
   v4 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 704LL);
   if ( v4 )
   {

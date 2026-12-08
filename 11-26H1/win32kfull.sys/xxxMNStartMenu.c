@@ -43,7 +43,7 @@ _BOOL8 __fastcall xxxMNStartMenu(__int64 a1, __int64 a2, int a3)
   __int64 v19; // r9
   __int64 v20; // rdx
   __int64 v21; // rcx
-  unsigned int v22; // r8d
+  int v22; // r8d
   BOOL v23; // ebx
   __int64 v24; // rdx
   __int64 v25; // rdx

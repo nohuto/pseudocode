@@ -15,18 +15,17 @@
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,IActivationErrorPopupFactory>::QueryInterface(
         __int64 a1,
         _DWORD *a2,
-        __int64 *a3)
+        _QWORD *a3)
 {
   unsigned int v3; // ebx
   _DWORD *v4; // rcx
   _QWORD *v5; // r8
   __int64 v6; // r9
   _DWORD *v7; // r11
-  __int64 v8; // rsi
   int CanCastTo; // edi
-  _DWORD *v10; // r11
-  __int64 v12; // r9
-  int v13; // r10d
+  _DWORD *v9; // r11
+  __int64 v11; // r9
+  int v12; // r10d
 
   v3 = 0;
   *a3 = 0LL;
@@ -39,7 +38,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
     return v3;
   }
-  if ( InlineIsEqualGUID(a2, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, a3, a1)
+  if ( InlineIsEqualGUID(a2, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90)
     || InlineIsEqualGUID(v4, &GUID_00000003_0000_0000_c000_000000000046) )
   {
     *v5 = v6;
@@ -47,21 +46,20 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   }
   else
   {
-    v8 = v6 + 32;
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                   v6 + 32,
                   v7,
                   v5);
     if ( CanCastTo == -2147467262 )
     {
-      if ( InlineIsEqualGUID(v10, &GUID_848eaf0a_4435_4d6f_bcdf_8f42ffb38400, v5, v8 + 104) )
+      if ( InlineIsEqualGUID(v9, &GUID_848eaf0a_4435_4d6f_bcdf_8f42ffb38400) )
       {
-        *v5 = v12;
+        *v5 = v11;
         CanCastTo = 0;
       }
       else
       {
-        CanCastTo = v13;
+        CanCastTo = v12;
       }
     }
     if ( CanCastTo < 0 )

@@ -15,7 +15,7 @@ __int64 __fastcall std::__to_chars<char>(__int64 a1, char *a2, __int64 a3, unsig
   unsigned int v9; // eax
   __int64 v10; // rdx
   __int64 v11; // r8
-  __int64 v12; // r9
+  unsigned int v12; // r9d
   int v13; // r10d
   __int64 v14; // rbx
   int v15; // r11d
@@ -53,28 +53,28 @@ __int64 __fastcall std::__to_chars<char>(__int64 a1, char *a2, __int64 a3, unsig
     if ( v11 - (__int64)a2 >= v9 + (v9 > 1) + 4 )
     {
       v27 = 0;
-      while ( (unsigned int)v12 >= 0x2710 )
+      while ( v12 >= 0x2710 )
       {
-        v28 = (unsigned int)v12 % 0x2710;
-        LODWORD(v12) = (unsigned int)v12 / 0x2710;
+        v28 = v12 % 0x2710;
+        v12 /= 0x2710u;
         v29 = v9 - (unsigned __int64)v27;
         v27 += 4;
         *(_WORD *)&a2[v29 - 1] = *(_WORD *)&std::__DIGIT_TABLE<char>[2 * (v28 % 0x64)];
         *(_WORD *)&a2[v29 - 3] = *(_WORD *)&std::__DIGIT_TABLE<char>[2 * (v28 / 0x64)];
       }
-      if ( (unsigned int)v12 >= 0x64 )
+      if ( v12 >= 0x64 )
       {
-        v30 = 2 * ((unsigned int)v12 % 0x64);
-        LODWORD(v12) = (unsigned int)v12 / 0x64;
+        v30 = 2 * (v12 % 0x64);
+        v12 /= 0x64u;
         *(_WORD *)&a2[v14 - v27 - 1] = *(_WORD *)&std::__DIGIT_TABLE<char>[v30];
       }
-      if ( (unsigned int)v12 < 0xA )
+      if ( v12 < 0xA )
       {
         v32 = v12 + 48;
       }
       else
       {
-        v31 = (unsigned int)(2 * v12);
+        v31 = 2 * v12;
         a2[2] = std::__DIGIT_TABLE<char>[(unsigned int)(v31 + 1)];
         v32 = std::__DIGIT_TABLE<char>[v31];
       }
@@ -117,7 +117,7 @@ __int64 __fastcall std::__to_chars<char>(__int64 a1, char *a2, __int64 a3, unsig
   else
   {
     v17 = v9 + v13;
-    if ( (_DWORD)v12 == 1 )
+    if ( v12 == 1 )
     {
       v17 = v15 - `std::__to_chars<char>'::`33'::_Adjustment[v13];
     }
@@ -133,30 +133,28 @@ LABEL_31:
   {
     v19 = (char *)(v17 + v10);
 LABEL_16:
-    while ( (unsigned int)v12 >= 0x2710 )
+    while ( v12 >= 0x2710 )
     {
-      v20 = (unsigned int)v12 % 0x2710;
-      v12 = (unsigned int)v12 / 0x2710;
+      v20 = v12 % 0x2710;
+      v12 /= 0x2710u;
       *((_WORD *)v19 - 1) = *(_WORD *)&std::__DIGIT_TABLE<char>[2 * (v20 % 0x64)];
       v19 -= 4;
       *(_WORD *)v19 = *(_WORD *)&std::__DIGIT_TABLE<char>[2 * (v20 / 0x64)];
     }
-    if ( (unsigned int)v12 >= 0x64 )
+    if ( v12 >= 0x64 )
     {
       v19 -= 2;
-      v21 = 2 * ((unsigned int)v12 % 0x64);
-      v12 = (unsigned int)v12 / 0x64;
+      v21 = 2 * (v12 % 0x64);
+      v12 /= 0x64u;
       *(_WORD *)v19 = *(_WORD *)&std::__DIGIT_TABLE<char>[v21];
     }
-    if ( (unsigned int)v12 < 0xA )
+    if ( v12 < 0xA )
     {
-      LOBYTE(v12) = v12 + 48;
-      *(v19 - 1) = v12;
+      *(v19 - 1) = v12 + 48;
     }
     else
     {
-      v12 = (unsigned int)(2 * v12);
-      *((_WORD *)v19 - 1) = *(_WORD *)&std::__DIGIT_TABLE<char>[v12];
+      *((_WORD *)v19 - 1) = *(_WORD *)&std::__DIGIT_TABLE<char>[2 * v12];
     }
     if ( v13 > 0 )
     {
@@ -164,7 +162,7 @@ LABEL_16:
       v23 = v13;
 LABEL_28:
       v37[0] = 48;
-      std::fill_n<char *,int,char>(v22, v23, v37, v12);
+      std::fill_n<char *,int,char>(v22, v23, v37);
       goto LABEL_29;
     }
     if ( v13 )
@@ -190,7 +188,7 @@ LABEL_47:
   if ( v13 <= 10 )
   {
     _BitScanForward(&v18, v12);
-    if ( (unsigned int)v12 >> v18 <= `std::__to_chars<char>'::`50'::_Max_shifted_mantissa[v13] )
+    if ( v12 >> v18 <= `std::__to_chars<char>'::`50'::_Max_shifted_mantissa[v13] )
     {
       v19 = &a2[v9];
       goto LABEL_16;

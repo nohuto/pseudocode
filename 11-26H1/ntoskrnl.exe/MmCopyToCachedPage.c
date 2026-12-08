@@ -41,7 +41,7 @@
 __int64 __fastcall MmCopyToCachedPage(
         ULONG_PTR BugCheckParameter2,
         volatile void *a2,
-        __int64 a3,
+        unsigned int a3,
         ULONG_PTR a4,
         int a5)
 {
@@ -100,7 +100,7 @@ __int64 __fastcall MmCopyToCachedPage(
   v59 = a3;
   v6 = (void *)a2;
   v44 = 0;
-  SystemCacheReverseMap = MiGetSystemCacheReverseMap(BugCheckParameter2, a2, a3, (unsigned int)a3);
+  SystemCacheReverseMap = MiGetSystemCacheReverseMap(BugCheckParameter2);
   v10 = (__int64 *)(*(_QWORD *)(SystemCacheReverseMap + 24) & 0xFFFFFFFFFFFFFFFEuLL);
   if ( (*(_QWORD *)(SystemCacheReverseMap + 24) & 1) == 0 )
   {

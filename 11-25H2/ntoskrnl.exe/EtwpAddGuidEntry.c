@@ -63,7 +63,7 @@ char *__fastcall EtwpAddGuidEntry(__int64 a1, unsigned int *a2, unsigned int a3)
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v24 = KeAbPreAcquire((__int64)(GuidEntryByGuid + 83), 0LL, 0LL);
+      v24 = KeAbPreAcquire((__int64)(GuidEntryByGuid + 83), 0LL);
       v25 = v24;
       if ( _interlockedbittestandset64((volatile signed __int32 *)GuidEntryByGuid + 166, 0LL) )
       {
@@ -90,7 +90,7 @@ char *__fastcall EtwpAddGuidEntry(__int64 a1, unsigned int *a2, unsigned int a3)
     v10 = KeGetCurrentThread();
     v11 = (unsigned __int64 *)(v8 + 48);
     --v10->KernelApcDisable;
-    v12 = KeAbPreAcquire(v8 + 48, 0LL, 0LL);
+    v12 = KeAbPreAcquire(v8 + 48, 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
     {
@@ -134,7 +134,7 @@ LABEL_15:
         ExfTryToWakePushLock((volatile signed __int64 *)v11);
       }
       KeAbPostRelease((ULONG_PTR)v11);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       v7 = 0LL;
       if ( !GuidEntryByGuid )
       {
@@ -147,7 +147,7 @@ LABEL_15:
       ExfTryToWakePushLock((volatile signed __int64 *)v11);
     }
     KeAbPostRelease((ULONG_PTR)v11);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( !GuidEntryByGuid )
     {
 LABEL_38:
@@ -179,7 +179,7 @@ LABEL_33:
           ExfReleasePushLock(GuidEntryByGuid + 83);
         }
         KeAbPostRelease((ULONG_PTR)(GuidEntryByGuid + 83));
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         if ( !v7 )
         {
           return i;

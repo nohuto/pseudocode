@@ -55,7 +55,7 @@ __int64 __fastcall ExpWnfDeliverThreadNotifications(_QWORD *a1, __int64 a2, int 
   v25 = a3 - 48;
 LABEL_2:
   v29 = (ULONG_PTR)(a1 + 10);
-  v3 = KeAbPreAcquire((__int64)(a1 + 10), 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)(a1 + 10), 0LL);
   if ( _InterlockedCompareExchange64(a1 + 10, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(a1 + 10, 0, v3, (__int64)(a1 + 10));
@@ -66,7 +66,7 @@ LABEL_2:
   }
   v4 = a1 + 13;
   BugCheckParameter2 = (ULONG_PTR)(a1 + 13);
-  v5 = KeAbPreAcquire((__int64)(a1 + 13), 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)(a1 + 13), 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 26, 0LL) )
   {

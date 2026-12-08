@@ -98,7 +98,7 @@ __int64 __fastcall ProcessAleForTcpFastPath(
       {
         goto LABEL_8;
       }
-      v27 = IpSecTlPacketsInProcessing(v22, a4, a5, 6u, a6, a7, a1, a18, v19);
+      v27 = IpSecTlPacketsInProcessing(v22, a4, a5, 6, a6, a7, a1, a18, v19);
     }
     v25 = v27;
   }

@@ -8,63 +8,62 @@
  *     ?HasPendingPromotion@@YAHXZ
  */
 
-void __fastcall PointerPromotionOnPointerInputRetrieval(int a1, unsigned int a2, __int64 a3, int a4)
+void __fastcall PointerPromotionOnPointerInputRetrieval(__int64 a1, __int64 a2, __int64 a3, int a4)
 {
+  unsigned int v6; // r15d
   __int16 v7; // di
   __int64 UserSessionState; // r13
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  __int64 v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rax
+  __int64 v12; // rdx
   __int64 i; // rsi
-  __int64 v17; // rcx
-  struct tagMOUSE_PROMOTION_ENTRY **v18; // r14
+  __int64 v14; // rcx
+  struct tagMOUSE_PROMOTION_ENTRY **v15; // r14
   __int64 *j; // rdi
-  __int64 v20; // rsi
-  __int64 v21; // rcx
-  __int64 v22; // rsi
-  struct tagMOUSE_PROMOTION_QUEUE *v23; // rbx
+  __int64 v17; // rsi
+  __int64 v18; // rcx
+  __int64 v19; // rsi
+  struct tagMOUSE_PROMOTION_QUEUE *v20; // rbx
 
+  v6 = a2;
   v7 = a1;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  v12 = W32GetUserSessionState(v10, v9, v11);
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v11 = W32GetUserSessionState(v10, v9);
   for ( i = 0LL; (unsigned int)i < 5; i = (unsigned int)(i + 1) )
   {
-    v17 = v12 + 8 * (i + 2 * i + 2179);
-    if ( *(_WORD *)v17 == v7 )
+    v14 = v11 + 8 * (i + 2 * i + 2179);
+    if ( *(_WORD *)v14 == v7 )
     {
-      if ( v17 )
+      if ( v14 )
       {
-        v18 = (struct tagMOUSE_PROMOTION_ENTRY **)(v17 + 8);
-        for ( j = *(__int64 **)(v17 + 8); j && (*((_DWORD *)j + 8) > a2 || *((_DWORD *)j + 9) < a2); j = (__int64 *)*j )
+        v15 = (struct tagMOUSE_PROMOTION_ENTRY **)(v14 + 8);
+        for ( j = *(__int64 **)(v14 + 8); j && (*((_DWORD *)j + 8) > v6 || *((_DWORD *)j + 9) < v6); j = (__int64 *)*j )
         {
           ;
         }
         if ( j )
         {
           j[1] = a3;
-          if ( !a4 && !HasPendingPromotion(v17, v13, v14, v15) )
+          if ( !a4 && !HasPendingPromotion(v14, v12) )
           {
-            v20 = (unsigned int)(i + 1);
-            if ( (unsigned int)v20 < 5 )
+            v17 = (unsigned int)(i + 1);
+            if ( (unsigned int)v17 < 5 )
             {
-              v21 = 3 * v20;
-              v22 = (unsigned int)(5 - v20);
-              v23 = (struct tagMOUSE_PROMOTION_QUEUE *)(UserSessionState + 17440 + 8 * v21);
+              v18 = 3 * v17;
+              v19 = (unsigned int)(5 - v17);
+              v20 = (struct tagMOUSE_PROMOTION_QUEUE *)(UserSessionState + 17440 + 8 * v18);
               do
               {
-                EmptyMousePromotionQueue(v23);
-                v23 = (struct tagMOUSE_PROMOTION_QUEUE *)((char *)v23 + 24);
-                --v22;
+                EmptyMousePromotionQueue(v20);
+                v20 = (struct tagMOUSE_PROMOTION_QUEUE *)((char *)v20 + 24);
+                --v19;
               }
-              while ( v22 );
+              while ( v19 );
             }
             if ( (*((_DWORD *)j + 5) & 0x40004) == 0 )
             {
-              ClearMousePromotionQueueUntil(v18, (struct tagMOUSE_PROMOTION_ENTRY *)j);
+              ClearMousePromotionQueueUntil(v15, (struct tagMOUSE_PROMOTION_ENTRY *)j);
             }
           }
         }

@@ -23,124 +23,123 @@ void __fastcall AutoplayUITelemetry::InvokeAutoplayHandler::Stop(
   int *v11; // rdi
   __int64 v12; // rcx
   const struct _tlgProvider_t *v13; // rax
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // r8
-  const CHAR *v17; // rax
-  __int64 v18; // rcx
-  const struct _tlgProvider_t *v19; // rax
-  __int64 v20; // rdi
+  __int64 v14; // r9
+  __int64 v15; // r8
+  const CHAR *v16; // rax
+  __int64 v17; // rcx
+  const struct _tlgProvider_t *v18; // rax
+  __int64 v19; // rdi
   DWORD CurrentThreadId; // eax
-  __int64 v22; // r8
-  int v23; // eax
-  __int64 v24; // r9
-  _BYTE v25[4]; // [rsp+C0h] [rbp-80h] BYREF
-  int v26; // [rsp+C4h] [rbp-7Ch] BYREF
-  DWORD v27; // [rsp+C8h] [rbp-78h] BYREF
-  int v28; // [rsp+CCh] [rbp-74h] BYREF
-  int v29; // [rsp+D0h] [rbp-70h] BYREF
-  int v30; // [rsp+D4h] [rbp-6Ch] BYREF
-  int v31; // [rsp+D8h] [rbp-68h] BYREF
-  int v32; // [rsp+DCh] [rbp-64h] BYREF
-  __int64 v33; // [rsp+E0h] [rbp-60h] BYREF
-  const WCHAR *v34; // [rsp+E8h] [rbp-58h] BYREF
-  const WCHAR *v35; // [rsp+F0h] [rbp-50h] BYREF
-  const WCHAR *v36; // [rsp+F8h] [rbp-48h] BYREF
-  const CHAR *v37; // [rsp+100h] [rbp-40h] BYREF
-  const WCHAR *v38; // [rsp+108h] [rbp-38h] BYREF
-  const CHAR *v39; // [rsp+110h] [rbp-30h] BYREF
-  const CHAR *v40; // [rsp+118h] [rbp-28h] BYREF
-  const WCHAR *v41; // [rsp+120h] [rbp-20h] BYREF
-  const CHAR *v42; // [rsp+128h] [rbp-18h] BYREF
-  const CHAR *v43; // [rsp+130h] [rbp-10h] BYREF
-  bool v44; // [rsp+160h] [rbp+20h] BYREF
+  __int64 v21; // r8
+  int v22; // eax
+  __int64 v23; // r9
+  _BYTE v24[4]; // [rsp+C0h] [rbp-80h] BYREF
+  int v25; // [rsp+C4h] [rbp-7Ch] BYREF
+  DWORD v26; // [rsp+C8h] [rbp-78h] BYREF
+  int v27; // [rsp+CCh] [rbp-74h] BYREF
+  int v28; // [rsp+D0h] [rbp-70h] BYREF
+  int v29; // [rsp+D4h] [rbp-6Ch] BYREF
+  int v30; // [rsp+D8h] [rbp-68h] BYREF
+  int v31; // [rsp+DCh] [rbp-64h] BYREF
+  __int64 v32; // [rsp+E0h] [rbp-60h] BYREF
+  const WCHAR *v33; // [rsp+E8h] [rbp-58h] BYREF
+  const WCHAR *v34; // [rsp+F0h] [rbp-50h] BYREF
+  const WCHAR *v35; // [rsp+F8h] [rbp-48h] BYREF
+  const CHAR *v36; // [rsp+100h] [rbp-40h] BYREF
+  const WCHAR *v37; // [rsp+108h] [rbp-38h] BYREF
+  const CHAR *v38; // [rsp+110h] [rbp-30h] BYREF
+  const CHAR *v39; // [rsp+118h] [rbp-28h] BYREF
+  const WCHAR *v40; // [rsp+120h] [rbp-20h] BYREF
+  const CHAR *v41; // [rsp+128h] [rbp-18h] BYREF
+  const CHAR *v42; // [rsp+130h] [rbp-10h] BYREF
+  bool v43; // [rsp+160h] [rbp+20h] BYREF
 
   v5 = (int *)*((_QWORD *)this + 34);
   v10 = v5[18];
   if ( v10 >= 0 || v10 != v5[22] || (v11 = v5 + 20, v5 == (int *)-80LL) )
   {
     wil::ActivityBase<DefaultAssocLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
-    v19 = AutoplayUILogging::Provider(v18);
-    v20 = (__int64)v19;
-    if ( *(_DWORD *)v19 > 5u && tlgKeywordOn((__int64)v19, 0x400000000000LL) )
+    v18 = AutoplayUILogging::Provider(v17);
+    v19 = (__int64)v18;
+    if ( *(_DWORD *)v18 > 5u && tlgKeywordOn((__int64)v18, 0x400000000000LL) )
     {
-      v44 = a5;
-      v25[0] = a4;
-      v28 = a3;
-      v34 = a2;
+      v43 = a5;
+      v24[0] = a4;
+      v27 = a3;
+      v33 = a2;
       CurrentThreadId = GetCurrentThreadId();
-      v22 = *((_QWORD *)this + 34);
-      v27 = CurrentThreadId;
-      v23 = *(_DWORD *)(v22 + 72);
-      v33 = 0LL;
-      v26 = v23;
+      v21 = *((_QWORD *)this + 34);
+      v26 = CurrentThreadId;
+      v22 = *(_DWORD *)(v21 + 72);
+      v32 = 0LL;
+      v25 = v22;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>>(
-        v20,
+        v19,
         byte_180464C89,
-        (const GUID *)(v22 + 8),
-        v24,
-        (__int64)&v33,
+        (const GUID *)(v21 + 8),
+        v23,
+        (__int64)&v32,
+        (__int64)&v25,
         (__int64)&v26,
+        &v33,
         (__int64)&v27,
-        &v34,
-        (__int64)&v28,
-        (__int64)v25,
-        (__int64)&v44);
+        (__int64)v24,
+        (__int64)&v43);
     }
   }
   else
   {
     wil::ActivityBase<DefaultAssocLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
     v13 = AutoplayUILogging::Provider(v12);
-    if ( *(_DWORD *)v13 > 5u && tlgKeywordOn((__int64)v13, 0x400000000000LL, v14, v13) )
+    if ( *(_DWORD *)v13 > 5u && tlgKeywordOn((__int64)v13, 0x400000000000LL) )
     {
-      v36 = (const WCHAR *)*((_QWORD *)v11 + 15);
-      v37 = (const CHAR *)*((_QWORD *)v11 + 14);
-      v30 = v11[26];
-      v16 = *((_QWORD *)this + 34);
-      v38 = (const WCHAR *)*((_QWORD *)v11 + 12);
-      v17 = (const CHAR *)*((_QWORD *)v11 + 11);
-      v34 = 0LL;
-      v39 = v17;
-      v31 = v11[20];
-      v40 = (const CHAR *)*((_QWORD *)v11 + 9);
-      v32 = v11[8];
-      v41 = (const WCHAR *)*((_QWORD *)v11 + 3);
-      v26 = *v11;
-      v42 = (const CHAR *)*((_QWORD *)v11 + 16);
-      v27 = v11[16];
-      v43 = (const CHAR *)*((_QWORD *)v11 + 7);
-      v28 = v11[2];
-      v44 = a5;
-      v25[0] = a4;
-      v29 = a3;
-      v35 = a2;
-      v33 = 0x1000000LL;
+      v35 = (const WCHAR *)*((_QWORD *)v11 + 15);
+      v36 = (const CHAR *)*((_QWORD *)v11 + 14);
+      v29 = v11[26];
+      v15 = *((_QWORD *)this + 34);
+      v37 = (const WCHAR *)*((_QWORD *)v11 + 12);
+      v16 = (const CHAR *)*((_QWORD *)v11 + 11);
+      v33 = 0LL;
+      v38 = v16;
+      v30 = v11[20];
+      v39 = (const CHAR *)*((_QWORD *)v11 + 9);
+      v31 = v11[8];
+      v40 = (const WCHAR *)*((_QWORD *)v11 + 3);
+      v25 = *v11;
+      v41 = (const CHAR *)*((_QWORD *)v11 + 16);
+      v26 = v11[16];
+      v42 = (const CHAR *)*((_QWORD *)v11 + 7);
+      v27 = v11[2];
+      v43 = a5;
+      v24[0] = a4;
+      v28 = a3;
+      v34 = a2;
+      v32 = 0x1000000LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>>(
-        v15,
+        v14,
         byte_180464D0F,
-        (const GUID *)(v16 + 8),
-        v15,
-        (__int64)&v34,
+        (const GUID *)(v15 + 8),
+        v14,
         (__int64)&v33,
-        (__int64)&v28,
-        &v43,
+        (__int64)&v32,
         (__int64)&v27,
         &v42,
         (__int64)&v26,
         &v41,
-        (__int64)&v32,
+        (__int64)&v25,
         &v40,
         (__int64)&v31,
         &v39,
-        &v38,
         (__int64)&v30,
+        &v38,
         &v37,
+        (__int64)&v29,
         &v36,
         &v35,
-        (__int64)&v29,
-        (__int64)v25,
-        (__int64)&v44);
+        &v34,
+        (__int64)&v28,
+        (__int64)v24,
+        (__int64)&v43);
     }
   }
   wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread((__int64)this);

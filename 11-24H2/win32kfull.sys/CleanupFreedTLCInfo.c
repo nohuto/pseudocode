@@ -16,7 +16,7 @@ void __fastcall CleanupFreedTLCInfo(__int64 a1)
   __int64 v5; // rcx
   __int64 i; // rax
   __int64 v7; // rcx
-  __int64 v8; // rdx
+  _QWORD *v8; // rdx
   __int64 v9; // rcx
   struct tagHID_PAGEONLY_REQUEST **v10; // rdi
   __int64 v11; // rcx
@@ -34,12 +34,12 @@ void __fastcall CleanupFreedTLCInfo(__int64 a1)
   v4 = *(_QWORD **)(W32GetUserSessionState(v3) + 184);
   for ( i = W32GetUserSessionState(v5); v4 != (_QWORD *)(i + 184); i = W32GetUserSessionState(v9) )
   {
-    v8 = (__int64)v4;
+    v8 = v4;
     v4 = (_QWORD *)*v4;
-    v9 = *(_DWORD *)(v8 + 20) | *(_DWORD *)(v8 + 24) | (unsigned int)(*(_DWORD *)(v8 + 32) | *(_DWORD *)(v8 + 36));
-    if ( !(*(_DWORD *)(v8 + 20) | *(_DWORD *)(v8 + 24) | *(_DWORD *)(v8 + 32) | *(_DWORD *)(v8 + 36)) )
+    v9 = *((_DWORD *)v8 + 5) | *((_DWORD *)v8 + 6) | (unsigned int)(*((_DWORD *)v8 + 8) | *((_DWORD *)v8 + 9));
+    if ( !(*((_DWORD *)v8 + 5) | *((_DWORD *)v8 + 6) | *((_DWORD *)v8 + 8) | *((_DWORD *)v8 + 9)) )
     {
-      FreeHidTLCInfo((_QWORD *)v8, v8);
+      FreeHidTLCInfo(v8);
     }
   }
   v10 = *(struct tagHID_PAGEONLY_REQUEST ***)(W32GetUserSessionState(v7) + 200);

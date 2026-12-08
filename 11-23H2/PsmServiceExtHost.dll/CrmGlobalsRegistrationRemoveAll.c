@@ -66,7 +66,7 @@ void CrmGlobalsRegistrationRemoveAll()
       {
         v6 ^= Root;
       }
-      CrmGlobalsRegistrationsDeleteRoutine(Root, 0LL);
+      CrmGlobalsRegistrationsDeleteRoutine(Root);
       if ( !v6 )
       {
         break;

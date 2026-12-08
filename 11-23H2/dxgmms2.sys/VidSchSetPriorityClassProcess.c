@@ -14,15 +14,7 @@ __int64 __fastcall VidSchSetPriorityClassProcess(__int64 a1, unsigned int a2, in
   if ( !a1 )
   {
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v4,
-      0x40000LL,
-      v5,
-      (__int64)L"NULL pointer in pVidSchProcess, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v4, 0x40000LL, v5);
     return 3221225485LL;
   }
   if ( a2 > 5 )

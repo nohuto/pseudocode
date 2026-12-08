@@ -246,7 +246,7 @@ NTSTATUS __stdcall NtLockFile(
       v33 = KeGetCurrentThread();
       --v33->KernelApcDisable;
       v34 = (volatile __int32 *)Object;
-      v35 = (char *)KeAbPreAcquire((__int64)Object + 128, 0LL, 0LL);
+      v35 = (char *)KeAbPreAcquire((__int64)Object + 128, 0LL);
       v42 = 0;
       if ( _InterlockedExchange(v34 + 29, 1) )
       {

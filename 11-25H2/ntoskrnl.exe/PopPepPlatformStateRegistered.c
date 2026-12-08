@@ -42,7 +42,7 @@ int __fastcall PopPepPlatformStateRegistered(unsigned int a1)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v4 = KeAbPreAcquire((__int64)&PopPepDeviceListLock, 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)&PopPepDeviceListLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopPepDeviceListLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&PopPepDeviceListLock, 0, v4, (__int64)&PopPepDeviceListLock);
@@ -84,7 +84,7 @@ int __fastcall PopPepPlatformStateRegistered(unsigned int a1)
             PopFxActivateDevice(*(_QWORD *)(*(_QWORD *)(v10 + 48) + 32LL), 0);
             PopPepInitializeVetoMasks(i, v1);
             PoFxIdleDevice(*(_QWORD *)(*(_QWORD *)(v10 + 48) + 32LL));
-            v11 = KeAbPreAcquire((__int64)&PopPepDeviceListLock, 0LL, 0LL);
+            v11 = KeAbPreAcquire((__int64)&PopPepDeviceListLock, 0LL);
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopPepDeviceListLock, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx(

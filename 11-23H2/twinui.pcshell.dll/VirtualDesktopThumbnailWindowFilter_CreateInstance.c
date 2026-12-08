@@ -78,8 +78,7 @@ LABEL_11:
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>::CanCastTo(
                     (__int64)(v19 + 2),
-                    v12,
-                    (__int64)v5);
+                    v12);
       if ( CanCastTo < 0 )
       {
         goto LABEL_9;

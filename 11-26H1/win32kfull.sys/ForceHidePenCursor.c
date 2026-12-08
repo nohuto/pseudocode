@@ -7,24 +7,23 @@
  *     _anonymous_namespace_::SwitchMouseCursors
  */
 
-void __fastcall ForceHidePenCursor(int a1, int a2, __int64 a3)
+void __fastcall ForceHidePenCursor(__int64 a1, __int64 a2)
 {
-  __int64 v4; // rdx
-  int v5; // ecx
-  __int64 v6; // r8
-  __int64 v7; // rdx
-  int v8; // ecx
-  __int64 v9; // r8
-  __int64 v10; // r8
+  int v2; // ebx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
 
-  v4 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 37488);
-  if ( a1 != *(_DWORD *)(v4 + 96) )
+  v2 = a1;
+  v3 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 37488);
+  if ( v2 != *(_DWORD *)(v3 + 96) )
   {
-    v7 = *(_QWORD *)(W32GetUserSessionState(v5, v4, v6) + 37488);
-    *(_DWORD *)(v7 + 96) = a1;
-    if ( *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v8, v7, v9) + 37488) + 88LL) )
+    v5 = *(_QWORD *)(W32GetUserSessionState(v4, v3) + 37488);
+    *(_DWORD *)(v5 + 96) = v2;
+    if ( *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v6, v5) + 37488) + 88LL) )
     {
-      anonymous_namespace_::SwitchMouseCursors(3, 0, v10);
+      anonymous_namespace_::SwitchMouseCursors(3, 0LL);
     }
   }
 }

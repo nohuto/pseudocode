@@ -12,9 +12,8 @@ __int64 __fastcall TcpGetAllGlobalExParameters(__int64 a1)
   int v2; // ecx
   unsigned __int16 v4; // dx
   __int64 v5; // rax
-  __int64 v6; // r8
-  _BYTE *v7; // rcx
-  __int64 v8; // rcx
+  _BYTE *v6; // rcx
+  __int64 v7; // rcx
 
   v2 = *(_DWORD *)(a1 + 32);
   if ( v2 )
@@ -41,24 +40,24 @@ __int64 __fastcall TcpGetAllGlobalExParameters(__int64 a1)
   }
   if ( *(_DWORD *)(a1 + 80) )
   {
-    v7 = *(_BYTE **)(a1 + 72);
+    v6 = *(_BYTE **)(a1 + 72);
     *(_DWORD *)(a1 + 80) = 1;
-    *v7 = *(_BYTE *)(v5 + 224);
+    *v6 = *(_BYTE *)(v5 + 224);
   }
   if ( *(_DWORD *)(a1 + 48) >= 0x10u )
   {
-    v8 = *(_QWORD *)(a1 + 40);
+    v7 = *(_QWORD *)(a1 + 40);
     *(_DWORD *)(a1 + 48) = 16;
-    *(_WORD *)v8 = *(_WORD *)(v5 + 208);
-    *(_BYTE *)(v8 + 4) = *(_BYTE *)(v5 + 212);
-    *(_BYTE *)(v8 + 8) = *(_BYTE *)(v5 + 216);
-    *(_BYTE *)(v8 + 9) = *(_BYTE *)(v5 + 217);
-    *(_BYTE *)(v8 + 10) = *(_BYTE *)(v5 + 218);
-    *(_BYTE *)(v8 + 11) = *(_BYTE *)(v5 + 219);
-    *(_BYTE *)(v8 + 12) = *(_BYTE *)(v5 + 220);
-    *(_BYTE *)(v8 + 13) = *(_BYTE *)(v5 + 221);
-    *(_BYTE *)(v8 + 14) = *(_BYTE *)(v5 + 222);
+    *(_WORD *)v7 = *(_WORD *)(v5 + 208);
+    *(_BYTE *)(v7 + 4) = *(_BYTE *)(v5 + 212);
+    *(_BYTE *)(v7 + 8) = *(_BYTE *)(v5 + 216);
+    *(_BYTE *)(v7 + 9) = *(_BYTE *)(v5 + 217);
+    *(_BYTE *)(v7 + 10) = *(_BYTE *)(v5 + 218);
+    *(_BYTE *)(v7 + 11) = *(_BYTE *)(v5 + 219);
+    *(_BYTE *)(v7 + 12) = *(_BYTE *)(v5 + 220);
+    *(_BYTE *)(v7 + 13) = *(_BYTE *)(v5 + 221);
+    *(_BYTE *)(v7 + 14) = *(_BYTE *)(v5 + 222);
   }
-  InetDereferenceAf(v5, v5, v6);
+  InetDereferenceAf(v5);
   return 0LL;
 }

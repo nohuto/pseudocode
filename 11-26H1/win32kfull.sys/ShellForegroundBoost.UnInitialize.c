@@ -6,16 +6,15 @@
  *     <none>
  */
 
-void __fastcall ShellForegroundBoost::UnInitialize(ShellForegroundBoost *this, int a2, __int64 a3)
+void __fastcall ShellForegroundBoost::UnInitialize(ShellForegroundBoost *this, __int64 a2)
 {
-  int v3; // edx
-  void *v4; // rcx
-  __int64 v5; // r8
+  __int64 v2; // rdx
+  void *v3; // rcx
 
-  v4 = *(void **)(W32GetUserSessionState((_DWORD)this, a2, a3) + 20048);
-  if ( v4 )
+  v3 = *(void **)(W32GetUserSessionState(this, a2) + 20048);
+  if ( v3 )
   {
-    Win32FreePool(v4);
+    Win32FreePool(v3);
   }
-  *(_QWORD *)(W32GetUserSessionState((_DWORD)v4, v3, v5) + 20048) = 0LL;
+  *(_QWORD *)(W32GetUserSessionState(v3, v2) + 20048) = 0LL;
 }

@@ -12,77 +12,77 @@
  *     RtlStringCchPrintfExW
  */
 
-__int64 __fastcall RaidUnitGetCompatibleIds(__int64 a1, wchar_t **a2, __int64 a3)
+__int64 __fastcall RaidUnitGetCompatibleIds(__int64 a1, wchar_t **a2)
 {
-  int *v3; // rdi
-  wchar_t *v4; // rsi
-  __int64 v7; // rcx
+  int *v2; // rdi
+  wchar_t *v3; // rsi
+  __int64 v6; // rcx
   wchar_t *Pool; // rax
-  int v9; // eax
+  int v8; // eax
   char **DeviceType; // rax
-  size_t v11; // rdx
-  NTSTATUS v12; // edi
-  wchar_t *v13; // rcx
-  size_t v14; // rdx
-  size_t v15; // r15
-  NTSTRSAFE_PWSTR v16; // r14
+  size_t v10; // rdx
+  NTSTATUS v11; // edi
+  wchar_t *v12; // rcx
+  size_t v13; // rdx
+  size_t v14; // r15
+  NTSTRSAFE_PWSTR v15; // r14
   __int64 result; // rax
-  __int64 v18; // r9
-  int v19; // r14d
-  unsigned int v20; // eax
-  const char *v21; // r8
-  __int64 v22; // rcx
-  __int64 v23; // r10
-  const char *v24; // rdi
-  NTSTATUS v25; // eax
-  wchar_t *v26; // rcx
+  __int64 v17; // r9
+  int v18; // r14d
+  unsigned int v19; // eax
+  const char *v20; // r8
+  __int64 v21; // rcx
+  __int64 v22; // r10
+  const char *v23; // rdi
+  NTSTATUS v24; // eax
+  wchar_t *v25; // rcx
   NTSTRSAFE_PWSTR ppszDestEnd; // [rsp+B8h] [rbp+48h] BYREF
   size_t pcchRemaining; // [rsp+C0h] [rbp+50h] BYREF
 
-  v3 = (int *)(a1 + 1872);
-  v4 = 0LL;
-  if ( !(unsigned int)RaUnitIsSMRDisabled(a1, (__int64)a2, a3) || (*v3 & 1) != 0 )
+  v2 = (int *)(a1 + 1872);
+  v3 = 0LL;
+  if ( !(unsigned int)RaUnitIsSMRDisabled(a1) || (*v2 & 1) != 0 )
   {
-    Pool = (wchar_t *)RaidAllocatePool(POOL_FLAG_PAGED, 0x4CuLL, 0x49446152u, *(void **)(v7 + 8));
-    v4 = Pool;
+    Pool = (wchar_t *)RaidAllocatePool(POOL_FLAG_PAGED, 0x4CuLL, 0x49446152u, *(void **)(v6 + 8));
+    v3 = Pool;
     if ( !Pool )
     {
-      v12 = STATUS_NO_MEMORY;
+      v11 = STATUS_NO_MEMORY;
       goto LABEL_9;
     }
     ppszDestEnd = Pool;
-    v9 = *v3;
+    v8 = *v2;
     pcchRemaining = 38LL;
-    if ( (v9 & 1) != 0 )
+    if ( (v8 & 1) != 0 )
     {
-      v25 = RtlStringCchPrintfExW(v4, 0x26uLL, &ppszDestEnd, &pcchRemaining, 0, L"SCSI\\VMLUN");
+      v24 = RtlStringCchPrintfExW(v3, 0x26uLL, &ppszDestEnd, &pcchRemaining, 0, L"SCSI\\VMLUN");
     }
-    else if ( (v9 & 0x20) != 0 )
+    else if ( (v8 & 0x20) != 0 )
     {
-      v12 = RtlStringCchPrintfExW(v4, 0x26uLL, &ppszDestEnd, &pcchRemaining, 0, L"NVME\\%hs", "ZNSDisk");
-      v26 = ++ppszDestEnd;
-      if ( v12 < 0 )
+      v11 = RtlStringCchPrintfExW(v3, 0x26uLL, &ppszDestEnd, &pcchRemaining, 0, L"NVME\\%hs", "ZNSDisk");
+      v25 = ++ppszDestEnd;
+      if ( v11 < 0 )
       {
         goto LABEL_9;
       }
-      v25 = RtlStringCchPrintfExW(v26, pcchRemaining - 1, &ppszDestEnd, &pcchRemaining, 0, L"NVME\\RAW");
+      v24 = RtlStringCchPrintfExW(v25, pcchRemaining - 1, &ppszDestEnd, &pcchRemaining, 0, L"NVME\\RAW");
     }
     else
     {
       DeviceType = PortGetDeviceType(**(_BYTE **)(a1 + 104) & 0x1F);
-      v12 = RtlStringCchPrintfExW(v4, v11, &ppszDestEnd, &pcchRemaining, 0, L"SCSI\\%hs", *DeviceType);
-      v13 = ppszDestEnd + 1;
-      v14 = pcchRemaining - 1;
+      v11 = RtlStringCchPrintfExW(v3, v10, &ppszDestEnd, &pcchRemaining, 0, L"SCSI\\%hs", *DeviceType);
+      v12 = ppszDestEnd + 1;
+      v13 = pcchRemaining - 1;
       ++ppszDestEnd;
       --pcchRemaining;
-      if ( v12 < 0 )
+      if ( v11 < 0 )
       {
         goto LABEL_9;
       }
-      v12 = RtlStringCchPrintfExW(v13, v14, &ppszDestEnd, &pcchRemaining, 0, L"SCSI\\RAW");
-      v15 = pcchRemaining;
-      v16 = ++ppszDestEnd;
-      if ( v12 < 0 )
+      v11 = RtlStringCchPrintfExW(v12, v13, &ppszDestEnd, &pcchRemaining, 0, L"SCSI\\RAW");
+      v14 = pcchRemaining;
+      v15 = ++ppszDestEnd;
+      if ( v11 < 0 )
       {
         goto LABEL_9;
       }
@@ -90,66 +90,66 @@ __int64 __fastcall RaidUnitGetCompatibleIds(__int64 a1, wchar_t **a2, __int64 a3
       if ( (*(_BYTE *)(a1 + 128) & 1) == 0 )
       {
 LABEL_8:
-        *v16 = 0;
-        RaFixupIds(v4, 1, 0x26u);
+        *v15 = 0;
+        RaFixupIds(v3, 1, 0x26u);
         goto LABEL_9;
       }
-      v25 = RtlStringCchPrintfExW(v16, v15 - 1, &ppszDestEnd, &pcchRemaining, 0, L"%hs", "Disk1667");
+      v24 = RtlStringCchPrintfExW(v15, v14 - 1, &ppszDestEnd, &pcchRemaining, 0, L"%hs", "Disk1667");
     }
-    v12 = v25;
-    v16 = ppszDestEnd + 1;
-    if ( v25 < 0 )
+    v11 = v24;
+    v15 = ppszDestEnd + 1;
+    if ( v24 < 0 )
     {
       goto LABEL_9;
     }
     goto LABEL_8;
   }
-  v18 = *(_QWORD *)(v7 + 24);
-  v19 = *(_DWORD *)(v18 + 4600);
-  if ( v19 > 1 )
+  v17 = *(_QWORD *)(v6 + 24);
+  v18 = *(_DWORD *)(v17 + 4600);
+  if ( v18 > 1 )
   {
-    v20 = *(_DWORD *)(v7 + 96);
-    v21 = 0LL;
-    v22 = *(_QWORD *)(v7 + 152);
-    if ( v22 )
+    v19 = *(_DWORD *)(v6 + 96);
+    v20 = 0LL;
+    v21 = *(_QWORD *)(v6 + 152);
+    if ( v21 )
     {
-      v21 = (const char *)(v22 + 90);
+      v20 = (const char *)(v21 + 90);
     }
     else
     {
-      v23 = *(_QWORD *)(a1 + 144);
-      if ( v23 && (*(_DWORD *)(*(_QWORD *)(v18 + 568) + 184LL) & 0x40) != 0 )
+      v22 = *(_QWORD *)(a1 + 144);
+      if ( v22 && (*(_DWORD *)(*(_QWORD *)(v17 + 568) + 184LL) & 0x40) != 0 )
       {
-        v21 = (const char *)(v23 + 41);
+        v20 = (const char *)(v22 + 41);
       }
     }
     if ( (byte_1C0093A04 & 4) != 0 )
     {
-      v24 = (const char *)&dword_1C0082784;
-      if ( v21 )
+      v23 = (const char *)&dword_1C0082784;
+      if ( v20 )
       {
-        v24 = v21;
+        v23 = v20;
       }
       McTemplateK0zqjuuussssq_EtwWriteTransfer(
-        v20 >> 8,
-        v18 + 5000,
+        v19 >> 8,
+        v17 + 5000,
         a1 + 186,
-        *(const wchar_t **)(v18 + 4656),
-        *(_DWORD *)(v18 + 56),
-        v18 + 5000,
-        v20,
-        SBYTE1(v20),
-        SBYTE2(v20),
+        *(const wchar_t **)(v17 + 4656),
+        *(_DWORD *)(v17 + 56),
+        v17 + 5000,
+        v19,
+        SBYTE1(v19),
+        SBYTE2(v19),
         (const char *)(a1 + 160),
         (const char *)(a1 + 169),
         (const char *)(a1 + 186),
-        v24,
-        v19);
+        v23,
+        v18);
     }
   }
-  v12 = STATUS_NOT_SUPPORTED;
+  v11 = STATUS_NOT_SUPPORTED;
 LABEL_9:
-  result = (unsigned int)v12;
-  *a2 = v4;
+  result = (unsigned int)v11;
+  *a2 = v3;
   return result;
 }

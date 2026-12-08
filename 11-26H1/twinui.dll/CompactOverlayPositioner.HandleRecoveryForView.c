@@ -11,9 +11,9 @@ __int64 __fastcall CompactOverlayPositioner::HandleRecoveryForView(
         CompactOverlayPositioner *this,
         int (__fastcall ***a2)(ApplicationViewHelpers *, GUID *, __int64 *))
 {
-  __int64 WindowForView; // rax
+  HWND WindowForView; // rax
 
-  WindowForView = ApplicationViewHelpers::GetWindowForView(a2, (struct IApplicationView *)a2);
+  WindowForView = (HWND)ApplicationViewHelpers::GetWindowForView(a2, (struct IApplicationView *)a2);
   CompactOverlayPositioner::EnsureCompactOverlayWindowStored(
     (CompactOverlayPositioner *)((char *)this - 96),
     (struct IApplicationView *)a2,

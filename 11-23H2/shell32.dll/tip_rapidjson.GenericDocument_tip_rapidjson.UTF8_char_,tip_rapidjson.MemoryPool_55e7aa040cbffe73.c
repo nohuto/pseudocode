@@ -13,20 +13,15 @@
 char __fastcall tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::String(
         _QWORD *a1,
         void *a2,
-        __int64 a3)
+        unsigned int a3)
 {
-  unsigned int v3; // ebp
   _WORD *v6; // rdi
   __int64 *Allocator; // rax
   _BYTE pExceptionObject[40]; // [rsp+20h] [rbp-28h] BYREF
 
-  v3 = a3;
   if ( (unsigned __int64)(a1[7] + 16LL) > a1[8] )
   {
-    tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<tip_rapidjson::GenericValue<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>>>(
-      a1 + 4,
-      (__int64)a2,
-      a3);
+    tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<tip_rapidjson::GenericValue<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>>>(a1 + 4);
   }
   v6 = (_WORD *)a1[7];
   if ( (unsigned __int64)(v6 + 8) > a1[8] )
@@ -39,7 +34,7 @@ char __fastcall tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rap
   tip_rapidjson::GenericValue<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>>::GenericValue<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>>(
     v6,
     a2,
-    v3,
+    a3,
     Allocator);
   return 1;
 }

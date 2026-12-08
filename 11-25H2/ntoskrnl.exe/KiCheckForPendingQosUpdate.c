@@ -82,7 +82,7 @@ LABEL_11:
   {
     if ( (KiVelocityFlags & 0x20000000) != 0 )
     {
-      KeCheckAndApplyBamQosV1((__int64)CurrentPrcb, 0LL, a1);
+      KeCheckAndApplyBamQosV1((__int64)CurrentPrcb, 0LL);
     }
     else
     {

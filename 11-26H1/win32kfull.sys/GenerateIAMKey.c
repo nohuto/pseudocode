@@ -9,10 +9,9 @@
 
 void __fastcall GenerateIAMKey(struct tagDESKTOP *a1)
 {
-  int v2; // edx
-  __int64 v3; // r8
-  char v4; // bl
-  char v5; // di
+  __int64 v2; // rdx
+  char v3; // bl
+  char v4; // di
   __int64 UserSessionState; // rax
 
   if ( (unsigned int)SystemPrng((__int64)a1 + 5432, 8LL) )
@@ -22,17 +21,17 @@ void __fastcall GenerateIAMKey(struct tagDESKTOP *a1)
   else
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTellMeIf", 0x20000, 2606);
-    v4 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v3 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
       && WPP_GLOBAL_Control->Level >= 2u;
-    v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v4 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v3 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v2, v3);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v2);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
+        v3,
         v4,
-        v5,
         *(void **)(UserSessionState + 70528),
         2u,
         2u,

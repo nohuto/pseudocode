@@ -36,7 +36,7 @@ __int64 __fastcall AlpcpPortQueryServerSessionInfo(__int64 a1, _DWORD *a2, unsig
     return 3221225485LL;
   }
   v9 = v7 + 44;
-  v10 = KeAbPreAcquire((__int64)(v7 + 44), 0LL, 0LL);
+  v10 = KeAbPreAcquire((__int64)(v7 + 44), 0LL);
   if ( _InterlockedCompareExchange64(v9, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v9, 0, v10, (__int64)v9);

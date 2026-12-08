@@ -12,31 +12,30 @@ char __fastcall CloudPCTelemetry::EnableCloudPCCompleted<unsigned short const *,
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
-  __int64 v6; // r8
-  __int64 v7; // r9
-  char v8; // cl
-  const WCHAR *v10; // [rsp+40h] [rbp-18h] BYREF
-  char v11; // [rsp+70h] [rbp+18h] BYREF
-  __int64 v12; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v6; // r9
+  char v7; // cl
+  const WCHAR *v9; // [rsp+40h] [rbp-18h] BYREF
+  char v10; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v11; // [rsp+78h] [rbp+20h] BYREF
 
   v4 = CloudPCLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL, v5, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL);
     if ( (_BYTE)v4 )
     {
-      v8 = *a2;
-      v10 = *a1;
-      v11 = v8;
-      v12 = 0x1000000LL;
+      v7 = *a2;
+      v9 = *a1;
+      v10 = v7;
+      v11 = 0x1000000LL;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<1>,_tlgWrapperByVal<8>>(
-                     v7,
-                     byte_1808A0075,
                      v6,
-                     v7,
-                     &v10,
-                     (__int64)&v11,
-                     (__int64)&v12);
+                     byte_1808A0075,
+                     v5,
+                     v6,
+                     &v9,
+                     (__int64)&v10,
+                     (__int64)&v11);
     }
   }
   return (char)v4;

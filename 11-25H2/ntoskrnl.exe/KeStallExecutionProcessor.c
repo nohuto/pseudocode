@@ -85,9 +85,9 @@ void __stdcall KeStallExecutionProcessor(ULONG MicroSeconds)
           {
             v6 = *(_QWORD *)(v2 + 200);
             v7 = HalpTimerGetInternalData(v2);
-            if ( *(__int64 (**)(__int64))(v2 + 112) == HalpHpetQueryCounter )
+            if ( *(__int64 (**)())(v2 + 112) == HalpHpetQueryCounter )
             {
-              Counter = HalpHpetQueryCounter(v7);
+              Counter = HalpHpetQueryCounter();
             }
             else
             {
@@ -119,7 +119,7 @@ void __stdcall KeStallExecutionProcessor(ULONG MicroSeconds)
         }
       }
     }
-    KeStallWhileFrozen(MicroSeconds);
+    KeStallWhileFrozen();
   }
   HalpTimerStallExecutionProcessor(HalpStallCounter, 10 * MicroSeconds, 1);
 }

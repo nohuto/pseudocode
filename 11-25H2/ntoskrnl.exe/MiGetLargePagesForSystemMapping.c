@@ -63,7 +63,7 @@ __int64 __fastcall MiGetLargePagesForSystemMapping(__int64 a1, __int64 a2, __int
   v11 = 1;
   if ( (*(_DWORD *)(a1 + 128) & 8) == 0 && *(_QWORD *)(v8 + 19608) )
   {
-    if ( !(unsigned int)MiObtainSystemCharges(*(ULONG **)(a1 + 96), v10, *(_DWORD *)(a1 + 120), a2) )
+    if ( !(unsigned int)MiObtainSystemCharges(*(ULONG **)(a1 + 96), v10, *(_DWORD *)(a1 + 120)) )
     {
       return 3221225626LL;
     }

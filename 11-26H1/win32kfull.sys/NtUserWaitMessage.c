@@ -25,7 +25,7 @@ __int64 NtUserWaitMessage()
   }
   if ( *(int *)(CurrentThreadWin32Thread[60] + 28LL) > 0 )
   {
-    v3 = (unsigned int)ClientWaitMessageExMPH(15615LL, 0LL);
+    v3 = (unsigned int)ClientWaitMessageExMPH(15615, 0);
   }
   else
   {

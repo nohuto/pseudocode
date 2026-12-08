@@ -77,7 +77,7 @@ LABEL_13:
   *(_QWORD *)BugCheckParameter1 = a2;
   if ( v14 )
   {
-    MiWritePteShadow(BugCheckParameter1, a2);
+    MiWritePteShadow(BugCheckParameter1);
     v16 = 0LL;
   }
   v18 = v16;

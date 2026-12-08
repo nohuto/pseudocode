@@ -19,7 +19,7 @@ int DestroyMonitorDCs()
   int v5; // eax
   int v6; // eax
 
-  GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+  GreLockVisRgn();
   v0 = (char *)gpDispInfo + 24;
   v1 = (__int64 *)*((_QWORD *)gpDispInfo + 3);
   if ( v1 )
@@ -60,5 +60,5 @@ int DestroyMonitorDCs()
     }
     while ( v3 );
   }
-  return GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+  return GreUnlockVisRgn();
 }

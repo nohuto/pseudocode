@@ -12,82 +12,77 @@
 void __fastcall InteractiveControlDevice::DetectPressAndHoldGesture(
         InteractiveControlDevice *this,
         struct InteractiveControlInput *a2,
-        __int64 a3,
-        __int64 a4)
+        unsigned int a3)
 {
-  int v4; // r14d
-  __int16 v5; // r15
-  int v8; // r12d
-  unsigned int v9; // esi
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  int v14; // edi
-  struct InteractiveControlManager *v15; // rax
-  unsigned int v16; // eax
-  struct InteractiveControlManager *v17; // rax
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // r9
+  int v3; // r14d
+  __int16 v4; // r15
+  int v7; // r12d
+  int v8; // esi
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  int v11; // edi
+  struct InteractiveControlManager *v12; // rax
+  int v13; // eax
+  struct InteractiveControlManager *v14; // rax
+  __int64 v15; // rdx
 
-  v4 = 0;
-  v5 = a3;
-  v8 = 128;
-  v9 = ((unsigned int)a3 >> 9) & 1;
-  if ( *((_DWORD *)InteractiveControlManager::Instance((__int64)this, (__int64)a2, a3, a4) + 39) && (v5 & 0x80) != 0 )
+  v3 = 0;
+  v4 = a3;
+  v7 = 128;
+  v8 = (a3 >> 9) & 1;
+  if ( *((_DWORD *)InteractiveControlManager::Instance((__int64)this, (__int64)a2) + 39) && (v4 & 0x80) != 0 )
   {
-    v14 = *((_DWORD *)a2 + 19);
+    v11 = *((_DWORD *)a2 + 19);
     if ( *((_QWORD *)this + 44) )
     {
-      *((_DWORD *)this + 90) += v14;
-      v14 = *((_DWORD *)this + 90);
+      *((_DWORD *)this + 90) += v11;
+      v11 = *((_DWORD *)this + 90);
     }
-    v15 = InteractiveControlManager::Instance(v11, v10, v12, v13);
-    v11 = (unsigned int)-v14;
-    if ( v14 > 0 )
+    v12 = InteractiveControlManager::Instance(v10, v9);
+    v10 = (unsigned int)-v11;
+    if ( v11 > 0 )
     {
-      v11 = (unsigned int)v14;
+      v10 = (unsigned int)v11;
     }
-    if ( (int)v11 > *((_DWORD *)v15 + 41) )
+    if ( (int)v10 > *((_DWORD *)v12 + 41) )
     {
+      v7 = 0;
+      v3 = 1;
       v8 = 0;
-      v4 = 1;
-      v9 = 0;
     }
   }
-  if ( (v5 & 0x100) != 0 )
+  if ( (v4 & 0x100) != 0 )
   {
-    v4 = 1;
+    v3 = 1;
   }
-  v16 = 0;
-  if ( (v5 & 0x100) == 0 )
+  v13 = 0;
+  if ( (v4 & 0x100) == 0 )
   {
-    v16 = v9;
+    v13 = v8;
   }
-  if ( v16 )
+  if ( v13 )
   {
     *((_DWORD *)this + 91) = 1;
     *((_QWORD *)this + 46) = a2;
     *((_DWORD *)this + 90) = 0;
-    v17 = InteractiveControlManager::Instance(v11, v10, v12, v13);
+    v14 = InteractiveControlManager::Instance(v10, v9);
     *((_QWORD *)this + 44) = SetRITTimer(
                                0LL,
-                               *((_DWORD *)v17 + 37),
+                               *((_DWORD *)v14 + 37),
                                (__int64)&lambda_947f1e7f3cd2cfe4f04f18e4940370e8_::_lambda_invoker_cdecl_,
                                1);
   }
-  else if ( v4 )
+  else if ( v3 )
   {
-    v18 = *((_QWORD *)this + 44);
-    if ( v18 )
+    v15 = *((_QWORD *)this + 44);
+    if ( v15 )
     {
-      FindTimer(0LL, v18, 4LL, 1LL, 0LL);
+      FindTimer(0LL, v15, 4u, 1, 0LL);
       *((_QWORD *)this + 44) = 0LL;
-      InteractiveControlDevice::FlushBufferedInput(this, v8, v19, v20);
+      InteractiveControlDevice::FlushBufferedInput(this, v7);
     }
   }
-  if ( (v5 & 0x20) != 0 )
+  if ( (v4 & 0x20) != 0 )
   {
     *((_DWORD *)this + 94) = 0;
   }

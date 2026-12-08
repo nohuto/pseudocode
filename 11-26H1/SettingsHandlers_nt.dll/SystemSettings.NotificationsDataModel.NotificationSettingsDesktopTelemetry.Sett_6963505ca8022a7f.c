@@ -14,21 +14,20 @@ char __fastcall SystemSettings::NotificationsDataModel::NotificationSettingsDesk
         unsigned __int8 *a2)
 {
   __int64 *v4; // rax
-  __int64 v5; // r8
   char result; // al
+  __int64 v6; // rcx
   __int64 v7; // rcx
-  __int64 v8; // rcx
 
   v4 = wil::details::static_lazy<SystemSettings::NotificationsDataModel::NotificationSettingsDesktopTelemetry>::get(
          (__int64)a1,
          (void (__cdecl *)())_lambda_f0dbc6e9a3d2120c82442b09933cef9d_::_lambda_invoker_cdecl_);
-  result = wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v4, 0, v5);
+  result = wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v4, 0);
   if ( result )
   {
     wil::details::static_lazy<SystemSettings::NotificationsDataModel::NotificationSettingsDesktopTelemetry>::get(
-      v7,
+      v6,
       (void (__cdecl *)())_lambda_f0dbc6e9a3d2120c82442b09933cef9d_::_lambda_invoker_cdecl_);
-    return SystemSettings::NotificationsDataModel::NotificationSettingsDesktopTelemetry::SettingChanged_(v8, *a1, *a2);
+    return SystemSettings::NotificationsDataModel::NotificationSettingsDesktopTelemetry::SettingChanged_(v7, *a1, *a2);
   }
   return result;
 }

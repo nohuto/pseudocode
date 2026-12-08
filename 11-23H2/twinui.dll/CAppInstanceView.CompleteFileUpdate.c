@@ -46,8 +46,7 @@ __int64 __fastcall CAppInstanceView::CompleteFileUpdate(
 
   TelemetryCorrelationVectorServiceProvider::Increment(
     &pv,
-    (IUnknown *)((unsigned __int64)(this + 4) & ((unsigned __int128)-(__int128)(unsigned __int64)(this - 10) >> 64)),
-    (__int64)(this + 4));
+    (IUnknown *)((unsigned __int64)(this + 4) & ((unsigned __int128)-(__int128)(unsigned __int64)(this - 10) >> 64)));
   FileExplorerPolicyTelemetryData = GetFileExplorerPolicyTelemetryData();
   v7 = (const char *)pv;
   wil::ActivityBase<FileExplorerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<FileExplorerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>(

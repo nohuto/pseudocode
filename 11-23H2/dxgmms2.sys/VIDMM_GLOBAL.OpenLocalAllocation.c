@@ -68,15 +68,7 @@ struct _VIDMM_LOCAL_ALLOC *__fastcall VIDMM_GLOBAL::OpenLocalAllocation(
   if ( !v6 )
   {
     WdLogSingleEntry1(1LL, 13172LL);
-    DxgkLogInternalTriageEvent(
-      v22,
-      0x40000LL,
-      v23,
-      (__int64)L"Trying to open allocation on non graphics process.",
-      13172LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v22, 0x40000LL, v23);
     return 0LL;
   }
   v9 = (struct _VIDMM_GLOBAL_ALLOC *)((char *)a2 + 272);
@@ -84,15 +76,7 @@ struct _VIDMM_LOCAL_ALLOC *__fastcall VIDMM_GLOBAL::OpenLocalAllocation(
   if ( v10 != (struct _VIDMM_GLOBAL_ALLOC *)((char *)a2 + 272) && (**((_DWORD **)a2 + 69) & 0x20000000) == 0 )
   {
     WdLogSingleEntry1(1LL, 13182LL);
-    DxgkLogInternalTriageEvent(
-      v24,
-      0x40000LL,
-      v25,
-      (__int64)L"Trying to open a non-shareable allocation more than once.\n",
-      13182LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v24, 0x40000LL, v25);
     return 0LL;
   }
   v11 = (VIDMM_GLOBAL *)(**((_DWORD **)a2 + 69) & 0x20000010);
@@ -106,15 +90,7 @@ struct _VIDMM_LOCAL_ALLOC *__fastcall VIDMM_GLOBAL::OpenLocalAllocation(
         if ( v6 != *((struct VIDMM_PROCESS **)this + 5048) )
         {
           WdLogSingleEntry1(1LL, 13201LL);
-          DxgkLogInternalTriageEvent(
-            v27,
-            0x40000LL,
-            v28,
-            (__int64)L"Trying to open Alloc backed by ExistingSysMem from non-owner's process.",
-            13201LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v27, 0x40000LL, v28);
         }
         return 0LL;
       }
@@ -129,15 +105,7 @@ LABEL_9:
     {
       _InterlockedIncrement(&dword_1C00767A0);
       WdLogSingleEntry1(6LL, 13263LL);
-      DxgkLogInternalTriageEvent(
-        v31,
-        262145LL,
-        v32,
-        (__int64)L"Couldn't allocate memory for local alloc object.",
-        13263LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v31, 262145LL, v32);
       return 0LL;
     }
     *v12 = a2;
@@ -261,15 +229,7 @@ LABEL_28:
       {
         _InterlockedIncrement(&dword_1C0076794);
         WdLogSingleEntry2(6LL, (__int64)a2, *((_QWORD *)a2 + 1));
-        DxgkLogInternalTriageEvent(
-          v33,
-          262145LL,
-          v34,
-          (__int64)L"Failed to probe an allocation GlobalAllocation=0x%p, Size=%d\n",
-          (__int64)a2,
-          *((_QWORD *)a2 + 1),
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v33, 262145LL, v34);
         goto LABEL_51;
       }
       VIDMM_GLOBAL::UnlockAllocation(this, *((struct _VIDMM_LOCAL_ALLOC **)a2 + 11), 0LL, *((_QWORD *)a2 + 1), 0, 0);

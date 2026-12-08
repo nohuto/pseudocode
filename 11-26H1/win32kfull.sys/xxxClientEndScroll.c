@@ -8,32 +8,32 @@
  *     RtlCopyFromUser
  */
 
-__int64 __fastcall xxxClientEndScroll(__int64 a1, __int64 a2)
+__int64 __fastcall xxxClientEndScroll(__int64 a1)
 {
-  int v2; // ebx
+  int v1; // ebx
   __int64 result; // rax
-  _QWORD v4[4]; // [rsp+38h] [rbp-20h] BYREF
+  _QWORD v3[4]; // [rsp+38h] [rbp-20h] BYREF
   volatile void *Source; // [rsp+60h] [rbp+8h] BYREF
-  int v6; // [rsp+68h] [rbp+10h] BYREF
+  int v5; // [rsp+68h] [rbp+10h] BYREF
   __int64 Destination; // [rsp+70h] [rbp+18h] BYREF
-  __int64 v8; // [rsp+78h] [rbp+20h]
+  __int64 v7; // [rsp+78h] [rbp+20h]
 
   Source = 0LL;
-  v6 = 0;
-  v4[1] = 1LL;
-  v4[0] = a1;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  v5 = 0;
+  v3[1] = 1LL;
+  v3[0] = a1;
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(135LL);
-  v2 = KeUserModeCallback(135LL, (__int64)v4, 16LL, (__int64)&Source, (__int64)&v6);
+  v1 = KeUserModeCallback(135LL, (__int64)v3, 16LL, (__int64)&Source, (__int64)&v5);
   EtwTraceEndCallback(135LL);
   LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
-  if ( v2 < 0 || v6 != 24 )
+  if ( v1 < 0 || v5 != 24 )
   {
     return 0LL;
   }
   Destination = 0LL;
   RtlCopyFromUser(&Destination, Source, 8uLL);
   result = Destination;
-  v8 = Destination;
+  v7 = Destination;
   return result;
 }

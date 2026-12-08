@@ -122,7 +122,7 @@ void RtlRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD *Excepti
     if ( (KiKernelCetEnabled & 1) != 0 )
     {
       __asm { rdsspq  rdx }
-      KeKernelShadowStackRestoreContext((__int64)ContextRecord, _RDX, ExceptionRecord, (__int64)ExceptionRecord);
+      KeKernelShadowStackRestoreContext((__int64)ContextRecord, _RDX, ExceptionRecord);
       v6 = ContextRecord;
     }
     if ( (v6->ContextFlags & 0x100040) == 0x100040 )

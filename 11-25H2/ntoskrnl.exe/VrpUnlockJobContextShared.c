@@ -19,5 +19,5 @@ __int64 __fastcall VrpUnlockJobContextShared(__int64 a1)
     ExfReleasePushLockShared(v1);
   }
   KeAbPostRelease(v1);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

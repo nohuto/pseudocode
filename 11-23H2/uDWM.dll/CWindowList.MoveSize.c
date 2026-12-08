@@ -76,142 +76,140 @@ __int64 __fastcall CWindowList::MoveSize(CWindowList *this, struct IDwmWindow *a
   winrt::Udwm::Transitions::implementation::TransitionManager *Current; // rax
   _QWORD *v35; // r14
   struct IDwmWindow *v36; // r15
-  __int64 v37; // rax
-  __int64 v38; // r8
-  char *v39; // r9
-  __int64 v40; // r8
-  int *v41; // r9
+  __int64 v37; // r8
+  char *v38; // r9
+  __int64 v39; // r8
+  int *v40; // r9
   LONG updated; // eax
-  __int64 v43; // rdx
-  __int64 v44; // rcx
-  __int64 v45; // r8
-  int *v46; // r9
-  unsigned __int64 v47; // rcx
-  CTopLevelWindow3D *v48; // rcx
-  winrt::Udwm::Transitions::implementation::TransitionManager *v49; // rax
-  _QWORD *v50; // rax
-  winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *v51; // rcx
-  winrt::Udwm::Transitions::implementation::TransitionManager *v52; // rax
-  _QWORD *v53; // rcx
-  const char *v54; // r9
-  struct tagPOINT v55; // r14
-  __int64 v56; // rax
-  bool v57; // al
-  LONG v58; // r15d
-  __int64 v59; // r8
-  int *v60; // r9
-  winrt::Udwm::Transitions::implementation::TransitionManager *v61; // rax
-  _QWORD *v62; // rsi
-  __int64 v63; // rax
-  __int64 v64; // r8
-  char *v65; // r9
-  __int64 v66; // rdx
-  __int64 v67; // rcx
-  __int64 v68; // r8
-  int *v69; // r9
-  __int64 v70; // rax
-  winrt::Udwm::Transitions::implementation::TransitionManager *v71; // rax
-  _QWORD *v72; // rax
-  winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *v73; // rcx
-  winrt::Udwm::Transitions::implementation::TransitionManager *v74; // rax
-  _QWORD *v75; // rcx
-  const char *v76; // r9
-  unsigned int v77; // edi
-  __int64 v78; // rbx
-  __int64 v79; // rax
-  int v80; // r9d
-  wchar_t **v81; // r10
-  WCHAR *v82; // rax
-  int v83; // edx
-  char v84; // al
-  int v85; // eax
-  unsigned int v86; // esi
-  __int64 v87; // rdx
-  __int64 v88; // rax
-  char *v89; // rax
-  char *v90; // rdi
-  struct tagPOINT v91; // rbx
-  __int64 v92; // rax
-  CWindowList *v93; // rcx
-  __int64 v94; // rdx
+  __int64 v42; // rdx
+  __int64 v43; // rcx
+  __int64 v44; // r8
+  int *v45; // r9
+  unsigned __int64 v46; // rcx
+  CTopLevelWindow3D *v47; // rcx
+  winrt::Udwm::Transitions::implementation::TransitionManager *v48; // rax
+  _QWORD *v49; // rax
+  winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *v50; // rcx
+  winrt::Udwm::Transitions::implementation::TransitionManager *v51; // rax
+  _QWORD *v52; // rcx
+  const char *v53; // r9
+  struct tagPOINT v54; // r14
+  __int64 v55; // rax
+  bool v56; // al
+  LONG v57; // r15d
+  __int64 v58; // r8
+  int *v59; // r9
+  winrt::Udwm::Transitions::implementation::TransitionManager *v60; // rax
+  _QWORD *v61; // rsi
+  __int64 v62; // r8
+  char *v63; // r9
+  __int64 v64; // rdx
+  __int64 v65; // rcx
+  __int64 v66; // r8
+  int *v67; // r9
+  __int64 v68; // rax
+  winrt::Udwm::Transitions::implementation::TransitionManager *v69; // rax
+  _QWORD *v70; // rax
+  winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *v71; // rcx
+  winrt::Udwm::Transitions::implementation::TransitionManager *v72; // rax
+  _QWORD *v73; // rcx
+  const char *v74; // r9
+  unsigned int v75; // edi
+  __int64 v76; // rbx
+  __int64 v77; // rax
+  int v78; // r9d
+  wchar_t **v79; // r10
+  WCHAR *v80; // rax
+  int v81; // edx
+  char v82; // al
+  int v83; // eax
+  unsigned int v84; // esi
+  __int64 v85; // rdx
+  __int64 v86; // rax
+  char *v87; // rax
+  char *v88; // rdi
+  struct tagPOINT v89; // rbx
+  __int64 v90; // rax
+  CWindowList *v91; // rcx
+  __int64 v92; // rdx
   __int64 i; // rax
-  __int64 v96; // r9
-  int v97; // edx
-  unsigned int v98; // r8d
-  RECT v99; // xmm0
-  __int64 v100; // r9
-  int v101; // edx
-  unsigned int v102; // r8d
-  RECT v103; // xmm0
-  struct tagPOINT v104; // rcx
-  RECT *v105; // rsi
-  __int64 v106; // rdi
-  char v107; // r15
-  unsigned int v108; // ebx
-  const struct CStoryboard *v109; // rsi
-  CVisual *v110; // rcx
-  int v111; // eax
-  __int64 v112; // rdx
-  __int64 v113; // r8
-  int *v114; // r9
-  char v115; // al
-  __int64 v116; // r8
-  int *v117; // r9
-  CAcrylicSheet *v118; // rbx
-  __int64 v119; // rdx
-  __int64 v120; // rdx
-  unsigned int v121; // [rsp+20h] [rbp-3F8h]
-  unsigned int v122; // [rsp+20h] [rbp-3F8h]
-  bool v123[4]; // [rsp+30h] [rbp-3E8h] BYREF
-  LONG v124; // [rsp+34h] [rbp-3E4h]
-  struct tagPOINT v125; // [rsp+38h] [rbp-3E0h]
-  char v126; // [rsp+40h] [rbp-3D8h]
-  struct tagPOINT v127; // [rsp+48h] [rbp-3D0h] BYREF
-  CWindowList *v128; // [rsp+50h] [rbp-3C8h]
-  _RTL_CRITICAL_SECTION *v129; // [rsp+58h] [rbp-3C0h] BYREF
-  struct IDwmWindow *v130; // [rsp+60h] [rbp-3B8h]
-  struct IDwmWindow *v131; // [rsp+68h] [rbp-3B0h]
-  CWindowList *v132; // [rsp+70h] [rbp-3A8h]
-  _QWORD *v133; // [rsp+78h] [rbp-3A0h]
-  _RTL_CRITICAL_SECTION *v134; // [rsp+80h] [rbp-398h]
-  CWindowData *v135; // [rsp+88h] [rbp-390h] BYREF
-  struct tagPOINT v136; // [rsp+90h] [rbp-388h]
-  struct tagPOINT v137; // [rsp+98h] [rbp-380h]
-  __int64 v138; // [rsp+A0h] [rbp-378h] BYREF
-  char v139[8]; // [rsp+A8h] [rbp-370h] BYREF
-  __int64 v140; // [rsp+B0h] [rbp-368h] BYREF
-  char v141[8]; // [rsp+B8h] [rbp-360h] BYREF
-  __int64 v142; // [rsp+C0h] [rbp-358h] BYREF
-  char v143[8]; // [rsp+C8h] [rbp-350h] BYREF
-  struct tagRECT v144; // [rsp+D0h] [rbp-348h] BYREF
-  __int64 v145; // [rsp+E0h] [rbp-338h] BYREF
-  __int64 v146; // [rsp+E8h] [rbp-330h] BYREF
-  char v147[8]; // [rsp+F0h] [rbp-328h] BYREF
-  __int64 v148; // [rsp+F8h] [rbp-320h] BYREF
-  _BYTE v149[16]; // [rsp+100h] [rbp-318h] BYREF
+  __int64 v94; // r9
+  int v95; // edx
+  unsigned int v96; // r8d
+  RECT v97; // xmm0
+  __int64 v98; // r9
+  int v99; // edx
+  unsigned int v100; // r8d
+  RECT v101; // xmm0
+  struct tagPOINT v102; // rcx
+  RECT *v103; // rsi
+  __int64 v104; // rdi
+  char v105; // r15
+  unsigned int v106; // ebx
+  const struct CStoryboard *v107; // rsi
+  CVisual *v108; // rcx
+  int v109; // eax
+  __int64 v110; // rdx
+  __int64 v111; // r8
+  int *v112; // r9
+  char v113; // al
+  __int64 v114; // r8
+  int *v115; // r9
+  CAcrylicSheet *v116; // rbx
+  __int64 v117; // rdx
+  __int64 v118; // rdx
+  unsigned int v119; // [rsp+20h] [rbp-3F8h]
+  unsigned int v120; // [rsp+20h] [rbp-3F8h]
+  bool v121[4]; // [rsp+30h] [rbp-3E8h] BYREF
+  LONG v122; // [rsp+34h] [rbp-3E4h]
+  struct tagPOINT v123; // [rsp+38h] [rbp-3E0h]
+  char v124; // [rsp+40h] [rbp-3D8h]
+  struct tagPOINT v125; // [rsp+48h] [rbp-3D0h] BYREF
+  CWindowList *v126; // [rsp+50h] [rbp-3C8h]
+  _RTL_CRITICAL_SECTION *v127; // [rsp+58h] [rbp-3C0h] BYREF
+  struct IDwmWindow *v128; // [rsp+60h] [rbp-3B8h]
+  struct IDwmWindow *v129; // [rsp+68h] [rbp-3B0h]
+  CWindowList *v130; // [rsp+70h] [rbp-3A8h]
+  _QWORD *v131; // [rsp+78h] [rbp-3A0h]
+  _RTL_CRITICAL_SECTION *v132; // [rsp+80h] [rbp-398h]
+  CWindowData *v133; // [rsp+88h] [rbp-390h] BYREF
+  struct tagPOINT v134; // [rsp+90h] [rbp-388h]
+  struct tagPOINT v135; // [rsp+98h] [rbp-380h]
+  __int64 v136; // [rsp+A0h] [rbp-378h] BYREF
+  char v137[8]; // [rsp+A8h] [rbp-370h] BYREF
+  __int64 v138; // [rsp+B0h] [rbp-368h] BYREF
+  char v139[8]; // [rsp+B8h] [rbp-360h] BYREF
+  __int64 v140; // [rsp+C0h] [rbp-358h] BYREF
+  char v141[8]; // [rsp+C8h] [rbp-350h] BYREF
+  struct tagRECT v142; // [rsp+D0h] [rbp-348h] BYREF
+  __int64 v143; // [rsp+E0h] [rbp-338h] BYREF
+  __int64 v144; // [rsp+E8h] [rbp-330h] BYREF
+  char v145[8]; // [rsp+F0h] [rbp-328h] BYREF
+  __int64 v146; // [rsp+F8h] [rbp-320h] BYREF
+  _BYTE v147[16]; // [rsp+100h] [rbp-318h] BYREF
   _QWORD Buffer[2]; // [rsp+110h] [rbp-308h] BYREF
-  __int128 v151; // [rsp+120h] [rbp-2F8h]
-  __int128 v152; // [rsp+130h] [rbp-2E8h]
-  __int128 v153; // [rsp+140h] [rbp-2D8h]
-  __int64 v154; // [rsp+150h] [rbp-2C8h]
-  char v155; // [rsp+158h] [rbp-2C0h]
-  struct tagRECT v156; // [rsp+170h] [rbp-2A8h] BYREF
-  struct tagPOINT v157; // [rsp+180h] [rbp-298h] BYREF
-  int v158; // [rsp+188h] [rbp-290h]
-  int v159; // [rsp+18Ch] [rbp-28Ch]
+  __int128 v149; // [rsp+120h] [rbp-2F8h]
+  __int128 v150; // [rsp+130h] [rbp-2E8h]
+  __int128 v151; // [rsp+140h] [rbp-2D8h]
+  __int64 v152; // [rsp+150h] [rbp-2C8h]
+  char v153; // [rsp+158h] [rbp-2C0h]
+  struct tagRECT v154; // [rsp+170h] [rbp-2A8h] BYREF
+  struct tagPOINT v155; // [rsp+180h] [rbp-298h] BYREF
+  int v156; // [rsp+188h] [rbp-290h]
+  int v157; // [rsp+18Ch] [rbp-28Ch]
   RECT rc1; // [rsp+190h] [rbp-288h] BYREF
-  RECT v161; // [rsp+1A0h] [rbp-278h] BYREF
+  RECT v159; // [rsp+1A0h] [rbp-278h] BYREF
   RECT rc2; // [rsp+1B0h] [rbp-268h] BYREF
-  RECT v163; // [rsp+1C0h] [rbp-258h] BYREF
+  RECT v161; // [rsp+1C0h] [rbp-258h] BYREF
   WCHAR ClassName[264]; // [rsp+1D0h] [rbp-248h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+418h] [rbp+0h]
 
-  v130 = a2;
-  v128 = this;
-  v132 = this;
-  v131 = a2;
+  v128 = a2;
+  v126 = this;
+  v130 = this;
+  v129 = a2;
   v4 = 0;
-  v129 = &CDesktopManager::s_csDwmInstance;
+  v127 = &CDesktopManager::s_csDwmInstance;
   EnterCriticalSection(&CDesktopManager::s_csDwmInstance);
   v5 = 0;
   v6 = (struct tagPOINT)(*(__int64 (__fastcall **)(struct IDwmWindow *))(*(_QWORD *)a2 + 8LL))(a2);
@@ -220,19 +218,19 @@ __int64 __fastcall CWindowList::MoveSize(CWindowList *this, struct IDwmWindow *a
     v7 = (CWindowData *)(*(__int64 (__fastcall **)(WPF::HeapBase *, __int64))(*(_QWORD *)WPF::g_pProcessHeap + 16LL))(
                           WPF::g_pProcessHeap,
                           864LL);
-    v135 = v7;
+    v133 = v7;
     if ( !v7 || (v8 = CWindowData::CWindowData(v7), (v6 = (struct tagPOINT)v8) == 0LL) )
     {
       v5 = -2147024882;
-      v121 = 2083;
+      v119 = 2083;
 LABEL_8:
-      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v5, v121);
-      v124 = v5;
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v5, v119);
+      v122 = v5;
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v5, 0xCE2u);
 LABEL_11:
-      v9 = v124;
+      v9 = v122;
 LABEL_12:
-      CGuard<CDwmCS>::~CGuard<CDwmCS>(&v129);
+      CGuard<CDwmCS>::~CGuard<CDwmCS>(&v127);
       return v9;
     }
     *((_QWORD *)v8 + 3) = a2;
@@ -241,22 +239,22 @@ LABEL_12:
     v5 = CWindowList::SyncWindowData(this, a2, *(struct CWindowData **)&v6);
     if ( v5 < 0 )
     {
-      v121 = 2087;
+      v119 = 2087;
       goto LABEL_8;
     }
   }
-  v124 = v5;
+  v122 = v5;
   if ( !*(_QWORD *)&v6 )
   {
     v9 = v5;
     goto LABEL_12;
   }
-  v123[0] = 0;
-  (*(void (__fastcall **)(struct IDwmWindow *, struct tagPOINT *))(*(_QWORD *)a2 + 88LL))(a2, &v157);
-  v11 = v157.x - *(_DWORD *)(*(_QWORD *)&v6 + 216LL);
-  v12 = v157.y - *(_DWORD *)(*(_QWORD *)&v6 + 220LL);
+  v121[0] = 0;
+  (*(void (__fastcall **)(struct IDwmWindow *, struct tagPOINT *))(*(_QWORD *)a2 + 88LL))(a2, &v155);
+  v11 = v155.x - *(_DWORD *)(*(_QWORD *)&v6 + 216LL);
+  v12 = v155.y - *(_DWORD *)(*(_QWORD *)&v6 + 220LL);
   v13 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 23);
-  v133 = (_QWORD *)(*(_QWORD *)&v6 + 40LL);
+  v131 = (_QWORD *)(*(_QWORD *)&v6 + 40LL);
   v14 = 0;
   v15 = (int *)*(unsigned int *)(v13 + 72);
   v16 = v6;
@@ -276,21 +274,21 @@ LABEL_12:
       if ( (*(_BYTE *)(v17 + 40) & 4) != 0 )
       {
         v18 = *(_QWORD *)(v17 + 104);
-        v11 = v157.x - v18;
-        v12 = v157.y - HIDWORD(v18);
+        v11 = v155.x - v18;
+        v12 = v155.y - HIDWORD(v18);
       }
     }
   }
 LABEL_21:
   if ( v11 || v12 )
   {
-    v125 = v157;
+    v123 = v155;
     CAnimationScheduler::OnWindowPositionChange(
       *((CAnimationScheduler **)CDesktopManager::s_pDesktopManagerInstance + 23),
       *(HWND **)&v6,
-      v157,
-      v123);
-    if ( !v123[0] )
+      v155,
+      v121);
+    if ( !v121[0] )
     {
       OffsetRect((LPRECT)(*(_QWORD *)&v6 + 216LL), v11, v12);
       v19 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 24);
@@ -314,21 +312,21 @@ LABEL_21:
             goto LABEL_31;
           }
         }
-        v127 = *(struct tagPOINT *)(*(_QWORD *)&v6 + 216LL);
-        CVisual::SetOffset(*(struct tagPOINT **)(v23 + 8), &v127);
+        v125 = *(struct tagPOINT *)(*(_QWORD *)&v6 + 216LL);
+        CVisual::SetOffset(*(struct tagPOINT **)(v23 + 8), &v125);
       }
 LABEL_31:
       CWindowList::OnPositionChange(this, *(struct CWindowData **)&v6, 1);
     }
   }
   v24 = 0;
-  if ( v158 - v157.x >= 0 )
+  if ( v156 - v155.x >= 0 )
   {
-    v24 = v158 - v157.x;
+    v24 = v156 - v155.x;
   }
-  if ( v159 - v157.y >= 0 )
+  if ( v157 - v155.y >= 0 )
   {
-    v4 = v159 - v157.y;
+    v4 = v157 - v155.y;
   }
   v25 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 23);
   v26 = 0LL;
@@ -338,7 +336,7 @@ LABEL_31:
     goto LABEL_40;
   }
   v15 = *(int **)(v25 + 48);
-  while ( **(_QWORD **)&v15[2 * v26] != *v133 )
+  while ( **(_QWORD **)&v15[2 * v26] != *v131 )
   {
     v26 = (unsigned int)(v26 + 1);
     if ( (unsigned int)v26 >= (unsigned int)v27 )
@@ -349,10 +347,10 @@ LABEL_31:
   if ( (int)v26 >= 0
     && (_mm_lfence(), v31 = *(_QWORD *)(*(_QWORD *)(v25 + 48) + 8 * v26), (*(_BYTE *)(v31 + 40) & 2) != 0) )
   {
-    v127 = *(struct tagPOINT *)(v31 + 112);
-    v29 = HIDWORD(*(unsigned __int64 *)&v127);
-    v30 = HIDWORD(*(unsigned __int64 *)&v127);
-    x = v127.x;
+    v125 = *(struct tagPOINT *)(v31 + 112);
+    v29 = HIDWORD(*(unsigned __int64 *)&v125);
+    v30 = HIDWORD(*(unsigned __int64 *)&v125);
+    x = v125.x;
   }
   else
   {
@@ -374,11 +372,11 @@ LABEL_40:
       LODWORD(v30) = 0;
     }
   }
-  v125.x = v124;
-  v137 = v6;
-  v136 = v6;
-  v134 = (_RTL_CRITICAL_SECTION *)v6;
-  *(struct tagPOINT *)&v144.left = v6;
+  v123.x = v122;
+  v135 = v6;
+  v134 = v6;
+  v132 = (_RTL_CRITICAL_SECTION *)v6;
+  *(struct tagPOINT *)&v142.left = v6;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_AccessViolationAdjustSnapUI>::__private_IsEnabled(
          `wil::Feature<__WilFeatureTraits_Feature_Servicing_AccessViolationAdjustSnapUI>::GetImpl'::`2'::impl,
          v26,
@@ -388,24 +386,22 @@ LABEL_40:
     if ( v24 == x && v4 == (_DWORD)v29 )
     {
       v32 = 0;
-      v126 = 0;
-      v124 = v125.x;
+      v124 = 0;
+      v122 = v123.x;
 LABEL_52:
-      v33 = v128;
+      v33 = v126;
 LABEL_189:
       try
       {
-        Current = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v149);
+        Current = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v147);
         v35 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>(
                 (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))Current,
-                &v145);
-        v36 = v130;
-        v37 = (*(__int64 (__fastcall **)(struct IDwmWindow *))(*(_QWORD *)v130 + 24LL))(v130);
-        winrt::impl::consume_Udwm_Transitions_Private_IAnimationsTransitionManager<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>::OnWindowMoveSizeChanged(
-          v35,
-          v37);
-        winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v145);
-        winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v149);
+                &v143);
+        v36 = v128;
+        (*(void (__fastcall **)(struct IDwmWindow *))(*(_QWORD *)v128 + 24LL))(v128);
+        winrt::impl::consume_Udwm_Transitions_Private_IAnimationsTransitionManager<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>::OnWindowMoveSizeChanged(v35);
+        winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v143);
+        winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v147);
       }
       catch ( ... )
       {
@@ -413,20 +409,20 @@ LABEL_189:
           retaddr,
           (void *)0xD26,
           (unsigned int)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
-          v39);
-        v124 = v125.x;
-        v32 = v126;
-        v16 = v136;
-        v36 = v131;
-        v6 = v137;
-        v33 = v132;
+          v38);
+        v122 = v123.x;
+        v32 = v124;
+        v16 = v134;
+        v36 = v129;
+        v6 = v135;
+        v33 = v130;
       }
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_SnapToSnapAnimation>::ReportUsage(
         `wil::Feature<__WilFeatureTraits_Feature_SnapToSnapAnimation>::GetImpl'::`2'::impl,
         1u,
-        v38,
-        (int *)v39);
-      if ( (unsigned int)CDesktopManager::IsMaximizeSnapAnimationRejuvenationEnabled(v44, v43, v45, v46)
+        v37,
+        (int *)v38);
+      if ( (unsigned int)CDesktopManager::IsMaximizeSnapAnimationRejuvenationEnabled(v43, v42, v44, v45)
         && *((_BYTE *)v33 + 681)
         && (*(__int64 (__fastcall **)(struct IDwmWindow *))(*(_QWORD *)v36 + 24LL))(v36) == *((_QWORD *)v33 + 86) )
       {
@@ -435,114 +431,112 @@ LABEL_189:
         try
         {
           if ( v32
-            && (v48 = *(CTopLevelWindow3D **)(*(_QWORD *)&v16 + 448LL)) != 0LL
-            && CTopLevelWindow3D::IsReadyForMaximizeSnapPostTransition(v48) )
+            && (v47 = *(CTopLevelWindow3D **)(*(_QWORD *)&v16 + 448LL)) != 0LL
+            && CTopLevelWindow3D::IsReadyForMaximizeSnapPostTransition(v47) )
           {
-            v49 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v139);
-            v50 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>(
-                    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v49,
-                    &v138);
-            winrt::impl::consume_Udwm_Transitions_Private_IWindowStateTransitionManager<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>::WindowMaximizeSnapPostTransition(v50);
-            winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v138);
-            v51 = (winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v139;
+            v48 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v137);
+            v49 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>(
+                    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v48,
+                    &v136);
+            winrt::impl::consume_Udwm_Transitions_Private_IWindowStateTransitionManager<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>::WindowMaximizeSnapPostTransition(v49);
+            winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v136);
+            v50 = (winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v137;
           }
           else
           {
-            v52 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v141);
-            v53 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>(
-                    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v52,
-                    &v140);
-            winrt::impl::consume_Udwm_Transitions_Private_IWindowStateTransitionManager<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>::WindowMaximizeSnapCancel(v53);
-            winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v140);
-            v51 = (winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v141;
+            v51 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v139);
+            v52 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>(
+                    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v51,
+                    &v138);
+            winrt::impl::consume_Udwm_Transitions_Private_IWindowStateTransitionManager<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>::WindowMaximizeSnapCancel(v52);
+            winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v138);
+            v50 = (winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v139;
           }
-          winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler(v51);
+          winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler(v50);
         }
         catch ( ... )
         {
-          v125.x = wil::details::in1diag3::Return_CaughtException(
+          v123.x = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0xD4D,
                      (unsigned int)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
-                     v54);
+                     v53);
           goto LABEL_67;
         }
       }
-      v55 = v16;
-      v125 = v6;
+      v54 = v16;
+      v123 = v6;
       goto LABEL_69;
     }
     v32 = 1;
-    v126 = 1;
-    v127 = (struct tagPOINT)__PAIR64__(v4, v24);
+    v124 = 1;
+    v125 = (struct tagPOINT)__PAIR64__(v4, v24);
     CAnimationScheduler::OnWindowSizeChange(
       *((CAnimationScheduler **)CDesktopManager::s_pDesktopManagerInstance + 23),
       *(HWND **)&v6,
       (struct tagSIZE)__PAIR64__(v4, v24),
-      v123);
-    v124 = v125.x;
-    if ( v123[0] )
+      v121);
+    v122 = v123.x;
+    if ( v121[0] )
     {
       goto LABEL_52;
     }
     *(_DWORD *)(*(_QWORD *)&v6 + 224LL) = v24 + *(_DWORD *)(*(_QWORD *)&v6 + 216LL);
     *(_DWORD *)(*(_QWORD *)&v6 + 228LL) = v4 + *(_DWORD *)(*(_QWORD *)&v6 + 220LL);
-    v33 = v128;
-    updated = CWindowList::OnSizeChange((struct CWindowData **)v128, *(struct CWindowData **)&v6, v40, v41);
+    v33 = v126;
+    updated = CWindowList::OnSizeChange((struct CWindowData **)v126, *(struct CWindowData **)&v6, v39, v40);
     v9 = updated;
-    v124 = updated;
-    v125.x = updated;
+    v122 = updated;
+    v123.x = updated;
     if ( updated >= 0 )
     {
       goto LABEL_189;
     }
-    v122 = 3357;
+    v120 = 3357;
 LABEL_56:
-    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, updated, v122);
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, updated, v120);
     goto LABEL_12;
   }
-  v58 = v124;
-  if ( v24 == x && (v125.x = v124, v4 == (_DWORD)v30)
-    || (v127 = (struct tagPOINT)__PAIR64__(v4, v24),
+  v57 = v122;
+  if ( v24 == x && (v123.x = v122, v4 == (_DWORD)v30)
+    || (v125 = (struct tagPOINT)__PAIR64__(v4, v24),
         CAnimationScheduler::OnWindowSizeChange(
           *((CAnimationScheduler **)CDesktopManager::s_pDesktopManagerInstance + 23),
           *(HWND **)&v6,
           (struct tagSIZE)__PAIR64__(v4, v24),
-          v123),
-        v124 = v58,
-        v125.x = v58,
-        v123[0]) )
+          v121),
+        v122 = v57,
+        v123.x = v57,
+        v121[0]) )
   {
-    v33 = v128;
+    v33 = v126;
   }
   else
   {
     *(_DWORD *)(*(_QWORD *)&v6 + 224LL) = v24 + *(_DWORD *)(*(_QWORD *)&v6 + 216LL);
     *(_DWORD *)(*(_QWORD *)&v6 + 228LL) = v4 + *(_DWORD *)(*(_QWORD *)&v6 + 220LL);
-    v33 = v128;
-    updated = CWindowList::OnSizeChange((struct CWindowData **)v128, *(struct CWindowData **)&v6, v59, v60);
+    v33 = v126;
+    updated = CWindowList::OnSizeChange((struct CWindowData **)v126, *(struct CWindowData **)&v6, v58, v59);
     v9 = updated;
-    v124 = updated;
-    v125.x = updated;
+    v122 = updated;
+    v123.x = updated;
     if ( updated < 0 )
     {
-      v122 = 3424;
+      v120 = 3424;
       goto LABEL_56;
     }
   }
   try
   {
-    v61 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v143);
-    v62 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>(
-            (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v61,
-            &v142);
-    v36 = v130;
-    v63 = (*(__int64 (__fastcall **)(struct IDwmWindow *))(*(_QWORD *)v130 + 24LL))(v130);
-    winrt::impl::consume_Udwm_Transitions_Private_IAnimationsTransitionManager<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>::OnWindowMoveSizeChanged(
-      v62,
-      v63);
-    winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v142);
-    winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v143);
+    v60 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v141);
+    v61 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>(
+            (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v60,
+            &v140);
+    v36 = v128;
+    (*(void (__fastcall **)(struct IDwmWindow *))(*(_QWORD *)v128 + 24LL))(v128);
+    winrt::impl::consume_Udwm_Transitions_Private_IAnimationsTransitionManager<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>::OnWindowMoveSizeChanged(v61);
+    winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v140);
+    winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v141);
   }
   catch ( ... )
   {
@@ -550,205 +544,205 @@ LABEL_56:
       retaddr,
       (void *)0xD69,
       (unsigned int)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
-      v65);
-    v124 = v125.x;
-    v16 = *(struct tagPOINT *)&v144.left;
-    v36 = v131;
-    v6 = (struct tagPOINT)v134;
-    v33 = v132;
+      v63);
+    v122 = v123.x;
+    v16 = *(struct tagPOINT *)&v142.left;
+    v36 = v129;
+    v6 = (struct tagPOINT)v132;
+    v33 = v130;
   }
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_SnapToSnapAnimation>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_SnapToSnapAnimation>::GetImpl'::`2'::impl,
     1u,
-    v64,
-    (int *)v65);
-  v55 = v16;
-  v125 = v6;
-  if ( (unsigned int)CDesktopManager::IsMaximizeSnapAnimationRejuvenationEnabled(v67, v66, v68, v69) )
+    v62,
+    (int *)v63);
+  v54 = v16;
+  v123 = v6;
+  if ( (unsigned int)CDesktopManager::IsMaximizeSnapAnimationRejuvenationEnabled(v65, v64, v66, v67) )
   {
-    v125 = v6;
+    v123 = v6;
     if ( *((_BYTE *)v33 + 681) )
     {
-      v125 = v6;
+      v123 = v6;
       if ( (*(__int64 (__fastcall **)(struct IDwmWindow *))(*(_QWORD *)v36 + 24LL))(v36) == *((_QWORD *)v33 + 86) )
       {
         *((_BYTE *)v33 + 681) = 0;
         *((_QWORD *)v33 + 86) = 0LL;
         try
         {
-          v70 = *(_QWORD *)(*(_QWORD *)&v16 + 448LL);
-          if ( !v70 || (*(_DWORD *)(*(_QWORD *)&v16 + 116LL) & 0x20000000) != 0 || *(_BYTE *)(v70 + 536) )
+          v68 = *(_QWORD *)(*(_QWORD *)&v16 + 448LL);
+          if ( !v68 || (*(_DWORD *)(*(_QWORD *)&v16 + 116LL) & 0x20000000) != 0 || *(_BYTE *)(v68 + 536) )
           {
-            v74 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)&v135);
-            v75 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>(
-                    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v74,
-                    &v148);
-            winrt::impl::consume_Udwm_Transitions_Private_IWindowStateTransitionManager<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>::WindowMaximizeSnapCancel(v75);
-            winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v148);
-            v73 = (winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v135;
+            v72 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)&v133);
+            v73 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>(
+                    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v72,
+                    &v146);
+            winrt::impl::consume_Udwm_Transitions_Private_IWindowStateTransitionManager<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>::WindowMaximizeSnapCancel(v73);
+            winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v146);
+            v71 = (winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v133;
           }
           else
           {
-            v71 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v147);
-            v72 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>(
-                    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v71,
-                    &v146);
-            winrt::impl::consume_Udwm_Transitions_Private_IWindowStateTransitionManager<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>::WindowMaximizeSnapPostTransition(v72);
-            winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v146);
-            v73 = (winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v147;
+            v69 = winrt::Udwm::Transitions::TransitionManager::GetCurrent((winrt::Udwm::Transitions::implementation::TransitionManager *)v145);
+            v70 = winrt::Windows::Foundation::IUnknown::as<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>(
+                    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))v69,
+                    &v144);
+            winrt::impl::consume_Udwm_Transitions_Private_IWindowStateTransitionManager<winrt::Udwm::Transitions::Private::IWindowStateTransitionManager>::WindowMaximizeSnapPostTransition(v70);
+            winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler((winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)&v144);
+            v71 = (winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler *)v145;
           }
-          winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler(v73);
-          v55 = v16;
-          v125 = v6;
+          winrt::Udwm::Transitions::Private::IScreenRotationRejuvTransitionHandler::~IScreenRotationRejuvTransitionHandler(v71);
+          v54 = v16;
+          v123 = v6;
         }
         catch ( ... )
         {
-          v125.x = wil::details::in1diag3::Return_CaughtException(
+          v123.x = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0xD8E,
                      (unsigned int)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
-                     v76);
+                     v74);
 LABEL_67:
-          CGuard<CDwmCS>::~CGuard<CDwmCS>(&v129);
-          return (unsigned int)v125.x;
+          CGuard<CDwmCS>::~CGuard<CDwmCS>(&v127);
+          return (unsigned int)v123.x;
         }
       }
     }
   }
 LABEL_69:
-  if ( !v123[0] )
+  if ( !v121[0] )
   {
-    v56 = *(_QWORD *)(*(_QWORD *)&v55 + 600LL);
-    v57 = v56 && *(char *)(v56 + 673) < 0 && CWindowData::ShouldBeIncludedInOwnerSWR(*(CWindowData **)&v55);
-    if ( (*(_BYTE *)(*(_QWORD *)&v55 + 674LL) & 1) != v57 )
+    v55 = *(_QWORD *)(*(_QWORD *)&v54 + 600LL);
+    v56 = v55 && *(char *)(v55 + 673) < 0 && CWindowData::ShouldBeIncludedInOwnerSWR(*(CWindowData **)&v54);
+    if ( (*(_BYTE *)(*(_QWORD *)&v54 + 674LL) & 1) != v56 )
     {
-      CWindowData::UpdateOwnerLists(*(CWindowData **)&v55, !(*(_BYTE *)(*(_QWORD *)&v55 + 674LL) & 1));
+      CWindowData::UpdateOwnerLists(*(CWindowData **)&v54, !(*(_BYTE *)(*(_QWORD *)&v54 + 674LL) & 1));
     }
-    v77 = 0;
-    if ( *(_DWORD *)(*(_QWORD *)&v55 + 632LL) )
+    v75 = 0;
+    if ( *(_DWORD *)(*(_QWORD *)&v54 + 632LL) )
     {
       while ( 1 )
       {
-        v47 = v77;
-        v78 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)&v55 + 608LL) + 8LL * v77);
-        v79 = *(_QWORD *)(v78 + 600);
-        if ( !v79
-          || *(char *)(v79 + 673) >= 0
-          || *(char *)(v78 + 120) < 0 && (*(_DWORD *)(v78 + 680) & 0xFFF) != 0x11
-          || !CWindowData::PropertiesAllowAutoParenting(*(CWindowData **)(*(_QWORD *)(*(_QWORD *)&v55 + 608LL)
-                                                                        + 8LL * v77)) )
+        v46 = v75;
+        v76 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)&v54 + 608LL) + 8LL * v75);
+        v77 = *(_QWORD *)(v76 + 600);
+        if ( !v77
+          || *(char *)(v77 + 673) >= 0
+          || *(char *)(v76 + 120) < 0 && (*(_DWORD *)(v76 + 680) & 0xFFF) != 0x11
+          || !CWindowData::PropertiesAllowAutoParenting(*(CWindowData **)(*(_QWORD *)(*(_QWORD *)&v54 + 608LL)
+                                                                        + 8LL * v75)) )
         {
           goto LABEL_107;
         }
         ClassName[0] = 0;
-        if ( GetClassNameW(*(HWND *)(v78 + 40), ClassName, 260) )
+        if ( GetClassNameW(*(HWND *)(v76 + 40), ClassName, 260) )
         {
           break;
         }
 LABEL_106:
-        v84 = 1;
+        v82 = 1;
 LABEL_108:
-        if ( (*(_BYTE *)(v78 + 674) & 1) != v84 )
+        if ( (*(_BYTE *)(v76 + 674) & 1) != v82 )
         {
-          CWindowData::UpdateOwnerLists((CWindowData *)v78, !(*(_BYTE *)(v78 + 674) & 1));
+          CWindowData::UpdateOwnerLists((CWindowData *)v76, !(*(_BYTE *)(v76 + 674) & 1));
         }
-        if ( ++v77 >= *(_DWORD *)(*(_QWORD *)&v55 + 632LL) )
+        if ( ++v75 >= *(_DWORD *)(*(_QWORD *)&v54 + 632LL) )
         {
           goto LABEL_111;
         }
       }
-      v80 = 0;
-      v81 = off_180115EE0;
+      v78 = 0;
+      v79 = off_180115EE0;
       while ( 1 )
       {
-        v82 = ClassName;
+        v80 = ClassName;
         do
         {
-          v47 = *(WCHAR *)((char *)v82 + (char *)*v81 - (char *)ClassName);
-          v83 = *v82 - (_DWORD)v47;
-          if ( v83 )
+          v46 = *(WCHAR *)((char *)v80 + (char *)*v79 - (char *)ClassName);
+          v81 = *v80 - (_DWORD)v46;
+          if ( v81 )
           {
             break;
           }
-          ++v82;
+          ++v80;
         }
-        while ( (_DWORD)v47 );
-        if ( !v83 )
+        while ( (_DWORD)v46 );
+        if ( !v81 )
         {
           break;
         }
-        ++v80;
-        ++v81;
-        if ( v80 )
+        ++v78;
+        ++v79;
+        if ( v78 )
         {
           goto LABEL_106;
         }
       }
 LABEL_107:
-      v84 = 0;
+      v82 = 0;
       goto LABEL_108;
     }
   }
 LABEL_111:
-  if ( **(_QWORD **)&v55 != v55 )
+  if ( **(_QWORD **)&v54 != v54 )
   {
-    v88 = *(_QWORD *)(*(_QWORD *)&v55 + 136LL);
+    v86 = *(_QWORD *)(*(_QWORD *)&v54 + 136LL);
     Buffer[1] = 0LL;
+    v149 = 0LL;
+    v152 = -1LL;
+    v153 = 0;
+    v150 = 0LL;
     v151 = 0LL;
-    v154 = -1LL;
-    v155 = 0;
-    v152 = 0LL;
-    v153 = 0LL;
-    Buffer[0] = v88;
-    v89 = (char *)RtlLookupElementGenericTable((PRTL_GENERIC_TABLE)((char *)v33 + 8), Buffer);
-    v90 = v89 + 80;
-    if ( !v89 )
+    Buffer[0] = v86;
+    v87 = (char *)RtlLookupElementGenericTable((PRTL_GENERIC_TABLE)((char *)v33 + 8), Buffer);
+    v88 = v87 + 80;
+    if ( !v87 )
     {
-      v90 = 0LL;
+      v88 = 0LL;
     }
-    v91 = v55;
+    v89 = v54;
     while ( 1 )
     {
-      if ( (*(_BYTE *)(*(_QWORD *)&v91 + 672LL) & 1) != 0 )
+      if ( (*(_BYTE *)(*(_QWORD *)&v89 + 672LL) & 1) != 0 )
       {
-        v92 = *(_QWORD *)(*(_QWORD *)&v91 + 440LL);
-        if ( v92 )
+        v90 = *(_QWORD *)(*(_QWORD *)&v89 + 440LL);
+        if ( v90 )
         {
-          if ( *(_QWORD *)(v92 + 24) )
+          if ( *(_QWORD *)(v90 + 24) )
           {
-            v93 = *(CWindowList **)(*(_QWORD *)&v91 + 24LL);
-            if ( v93 )
+            v91 = *(CWindowList **)(*(_QWORD *)&v89 + 24LL);
+            if ( v91 )
             {
-              if ( (*(unsigned __int8 (__fastcall **)(CWindowList *))(*(_QWORD *)v93 + 440LL))(v93) )
+              if ( (*(unsigned __int8 (__fastcall **)(CWindowList *))(*(_QWORD *)v91 + 440LL))(v91) )
               {
-                if ( CWindowData::PropertiesAllowAutoParenting(*(CWindowData **)&v91) )
+                if ( CWindowData::PropertiesAllowAutoParenting(*(CWindowData **)&v89) )
                 {
-                  if ( (*(_BYTE *)(*(_QWORD *)&v91 + 677LL) & 0x10) == 0
-                    && !*(_QWORD *)(*(_QWORD *)&v91 + 464LL)
-                    && (*(_BYTE *)(*(_QWORD *)&v91 + 676LL) & 2) == 0 )
+                  if ( (*(_BYTE *)(*(_QWORD *)&v89 + 677LL) & 0x10) == 0
+                    && !*(_QWORD *)(*(_QWORD *)&v89 + 464LL)
+                    && (*(_BYTE *)(*(_QWORD *)&v89 + 676LL) & 2) == 0 )
                   {
-                    v94 = *(_QWORD *)(*(_QWORD *)&v91 + 600LL);
-                    if ( (*(_BYTE *)(v94 + 672) & 1) != 0
-                      && *(_QWORD *)(v94 + 440)
-                      && (*(_BYTE *)(v94 + 678) & 0x10) == 0 )
+                    v92 = *(_QWORD *)(*(_QWORD *)&v89 + 600LL);
+                    if ( (*(_BYTE *)(v92 + 672) & 1) != 0
+                      && *(_QWORD *)(v92 + 440)
+                      && (*(_BYTE *)(v92 + 678) & 0x10) == 0 )
                     {
-                      for ( i = *(_QWORD *)(*(_QWORD *)&v91 + 8LL); (char *)i != v90; i = *(_QWORD *)(i + 8) )
+                      for ( i = *(_QWORD *)(*(_QWORD *)&v89 + 8LL); (char *)i != v88; i = *(_QWORD *)(i + 8) )
                       {
-                        if ( i == v94 )
+                        if ( i == v92 )
                         {
                           goto LABEL_139;
                         }
                         if ( (*(_BYTE *)(i + 672) & 1) != 0 )
                         {
-                          v93 = *(CWindowList **)(i + 440);
-                          if ( v93 )
+                          v91 = *(CWindowList **)(i + 440);
+                          if ( v91 )
                           {
-                            if ( *((_QWORD *)v93 + 3) )
+                            if ( *((_QWORD *)v91 + 3) )
                             {
-                              if ( *(_QWORD *)(i + 600) == v94 && (*(_BYTE *)(i + 678) & 0x10) != 0 )
+                              if ( *(_QWORD *)(i + 600) == v92 && (*(_BYTE *)(i + 678) & 0x10) != 0 )
                               {
 LABEL_139:
-                                LOBYTE(v93) = 1;
+                                LOBYTE(v91) = 1;
                                 goto LABEL_141;
                               }
                               break;
@@ -761,171 +755,171 @@ LABEL_139:
                 }
               }
             }
-            LOBYTE(v93) = 0;
+            LOBYTE(v91) = 0;
 LABEL_141:
-            if ( (_BYTE)v93 == ((*(_BYTE *)(*(_QWORD *)&v91 + 678LL) & 0x10) != 0) )
+            if ( (_BYTE)v91 == ((*(_BYTE *)(*(_QWORD *)&v89 + 678LL) & 0x10) != 0) )
             {
               goto LABEL_146;
             }
-            v85 = CWindowList::ToggleAutoParenting(v93, *(struct CWindowData **)&v91);
-            v86 = v85;
-            if ( v85 < 0 )
+            v83 = CWindowList::ToggleAutoParenting(v91, *(struct CWindowData **)&v89);
+            v84 = v83;
+            if ( v83 < 0 )
             {
               break;
             }
           }
         }
       }
-      v91 = **(struct tagPOINT **)&v91;
-      if ( !*(_QWORD *)&v91 || *(char **)&v91 == v90 || v91 == v55 )
+      v89 = **(struct tagPOINT **)&v89;
+      if ( !*(_QWORD *)&v89 || *(char **)&v89 == v88 || v89 == v54 )
       {
         goto LABEL_146;
       }
     }
-    v87 = 8193LL;
+    v85 = 8193LL;
     goto LABEL_175;
   }
-  if ( (*(_BYTE *)(*(_QWORD *)&v55 + 678LL) & 0x10) != 0 )
+  if ( (*(_BYTE *)(*(_QWORD *)&v54 + 678LL) & 0x10) != 0 )
   {
-    v85 = CWindowList::ToggleAutoParenting((CWindowList *)v47, *(struct CWindowData **)&v55);
-    v86 = v85;
-    if ( v85 < 0 )
+    v83 = CWindowList::ToggleAutoParenting((CWindowList *)v46, *(struct CWindowData **)&v54);
+    v84 = v83;
+    if ( v83 < 0 )
     {
-      v87 = 8177LL;
+      v85 = 8177LL;
 LABEL_175:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v87,
+        v85,
         (__int64)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
-        (const char *)(unsigned int)v85);
+        (const char *)(unsigned int)v83);
       wil::details::in1diag3::Return_Hr(
         retaddr,
         3483LL,
         (__int64)"clientcore\\windows\\dwm\\udwm\\windowlist.cpp",
-        (const char *)v86);
-      CGuard<CDwmCS>::~CGuard<CDwmCS>(&v129);
-      return v86;
+        (const char *)v84);
+      CGuard<CDwmCS>::~CGuard<CDwmCS>(&v127);
+      return v84;
     }
   }
 LABEL_146:
-  v96 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 23);
-  v97 = 0;
-  v98 = *(_DWORD *)(v96 + 72);
-  if ( !v98 )
+  v94 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 23);
+  v95 = 0;
+  v96 = *(_DWORD *)(v94 + 72);
+  if ( !v96 )
   {
     goto LABEL_149;
   }
-  while ( **(_QWORD **)(*(_QWORD *)(v96 + 48) + 8LL * (unsigned int)v97) != *v133 )
+  while ( **(_QWORD **)(*(_QWORD *)(v94 + 48) + 8LL * (unsigned int)v95) != *v131 )
   {
-    if ( ++v97 >= v98 )
+    if ( ++v95 >= v96 )
     {
       goto LABEL_149;
     }
   }
-  if ( v97 >= 0
+  if ( v95 >= 0
     && (_mm_lfence(),
-        v119 = *(_QWORD *)(*(_QWORD *)(v96 + 48) + 8LL * (unsigned int)v97),
-        (*(_BYTE *)(v119 + 40) & 8) != 0) )
+        v117 = *(_QWORD *)(*(_QWORD *)(v94 + 48) + 8LL * (unsigned int)v95),
+        (*(_BYTE *)(v117 + 40) & 8) != 0) )
   {
-    v99 = *(RECT *)(v119 + 120);
+    v97 = *(RECT *)(v117 + 120);
   }
   else
   {
 LABEL_149:
-    v99 = *(RECT *)(*(_QWORD *)&v55 + 232LL);
+    v97 = *(RECT *)(*(_QWORD *)&v54 + 232LL);
   }
-  rc2 = v99;
-  v100 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 23);
-  v101 = 0;
-  v102 = *(_DWORD *)(v100 + 72);
-  if ( !v102 )
+  rc2 = v97;
+  v98 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 23);
+  v99 = 0;
+  v100 = *(_DWORD *)(v98 + 72);
+  if ( !v100 )
   {
     goto LABEL_153;
   }
-  while ( **(_QWORD **)(*(_QWORD *)(v100 + 48) + 8LL * (unsigned int)v101) != *v133 )
+  while ( **(_QWORD **)(*(_QWORD *)(v98 + 48) + 8LL * (unsigned int)v99) != *v131 )
   {
-    if ( ++v101 >= v102 )
+    if ( ++v99 >= v100 )
     {
       goto LABEL_153;
     }
   }
-  if ( v101 >= 0
+  if ( v99 >= 0
     && (_mm_lfence(),
-        v120 = *(_QWORD *)(*(_QWORD *)(v100 + 48) + 8LL * (unsigned int)v101),
-        (*(_BYTE *)(v120 + 40) & 0x10) != 0) )
+        v118 = *(_QWORD *)(*(_QWORD *)(v98 + 48) + 8LL * (unsigned int)v99),
+        (*(_BYTE *)(v118 + 40) & 0x10) != 0) )
   {
-    v103 = *(RECT *)(v120 + 136);
-    v104 = v125;
+    v101 = *(RECT *)(v118 + 136);
+    v102 = v123;
   }
   else
   {
 LABEL_153:
-    v103 = *(RECT *)(*(_QWORD *)&v55 + 248LL);
-    v104 = v55;
+    v101 = *(RECT *)(*(_QWORD *)&v54 + 248LL);
+    v102 = v54;
   }
-  v163 = v103;
-  v105 = (RECT *)(*(_QWORD *)&v104 + 248LL);
+  v161 = v101;
+  v103 = (RECT *)(*(_QWORD *)&v102 + 248LL);
   (*(void (__fastcall **)(struct IDwmWindow *, RECT *))(*(_QWORD *)v36 + 96LL))(v36, &rc1);
-  (*(void (__fastcall **)(struct IDwmWindow *, RECT *))(*(_QWORD *)v36 + 104LL))(v36, &v161);
-  if ( !EqualRect(&rc1, &rc2) || !EqualRect(&v161, &v163) )
+  (*(void (__fastcall **)(struct IDwmWindow *, RECT *))(*(_QWORD *)v36 + 104LL))(v36, &v159);
+  if ( !EqualRect(&rc1, &rc2) || !EqualRect(&v159, &v161) )
   {
-    v106 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 23);
-    v134 = &CDesktopManager::s_csDwmInstance;
+    v104 = *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 23);
+    v132 = &CDesktopManager::s_csDwmInstance;
     EnterCriticalSection(&CDesktopManager::s_csDwmInstance);
-    v107 = 0;
-    v108 = 0;
-    if ( *(_DWORD *)(v106 + 40) )
+    v105 = 0;
+    v106 = 0;
+    if ( *(_DWORD *)(v104 + 40) )
     {
       do
       {
-        v109 = *(const struct CStoryboard **)(*(_QWORD *)(v106 + 16) + 8LL * v108);
-        if ( CAnimationScheduler::_ShouldTrack((CAnimationScheduler *)v108, *(HWND **)&v55, v109, 0) )
+        v107 = *(const struct CStoryboard **)(*(_QWORD *)(v104 + 16) + 8LL * v106);
+        if ( CAnimationScheduler::_ShouldTrack((CAnimationScheduler *)v106, *(HWND **)&v54, v107, 0) )
         {
-          v107 |= (int)CWindowPropertyTracker::OnWindowClientContentRectChange(
-                         (CWindowPropertyTracker *)(v106 + 48),
-                         v109,
-                         *(HWND **)&v55,
+          v105 |= (int)CWindowPropertyTracker::OnWindowClientContentRectChange(
+                         (CWindowPropertyTracker *)(v104 + 48),
+                         v107,
+                         *(HWND **)&v54,
                          &rc1,
-                         &v161) >= 0;
+                         &v159) >= 0;
         }
-        ++v108;
+        ++v106;
       }
-      while ( v108 < *(_DWORD *)(v106 + 40) );
-      v105 = (RECT *)(*(_QWORD *)&v125 + 248LL);
+      while ( v106 < *(_DWORD *)(v104 + 40) );
+      v103 = (RECT *)(*(_QWORD *)&v123 + 248LL);
     }
     LeaveCriticalSection(&CDesktopManager::s_csDwmInstance);
-    if ( !v107 )
+    if ( !v105 )
     {
-      *(RECT *)(*(_QWORD *)&v55 + 232LL) = rc1;
-      *v105 = v161;
-      v110 = *(CVisual **)(*(_QWORD *)&v55 + 440LL);
-      if ( v110 )
+      *(RECT *)(*(_QWORD *)&v54 + 232LL) = rc1;
+      *v103 = v159;
+      v108 = *(CVisual **)(*(_QWORD *)&v54 + 440LL);
+      if ( v108 )
       {
-        v111 = *((_DWORD *)v110 + 22);
-        if ( (v111 & 0x4000000) == 0 )
+        v109 = *((_DWORD *)v108 + 22);
+        if ( (v109 & 0x4000000) == 0 )
         {
-          *((_DWORD *)v110 + 22) = v111 | 0x4000000;
-          CVisual::PropagateDirtyChildren(v110);
+          *((_DWORD *)v108 + 22) = v109 | 0x4000000;
+          CVisual::PropagateDirtyChildren(v108);
         }
       }
     }
   }
-  if ( !*(_QWORD *)(*(_QWORD *)&v55 + 440LL)
+  if ( !*(_QWORD *)(*(_QWORD *)&v54 + 440LL)
     || !wil::com_ptr_t<CAcrylicSheet,wil::err_returncode_policy>::operator bool((_QWORD *)v33 + 68)
-    || *((_QWORD *)v33 + 88) != v55 )
+    || *((_QWORD *)v33 + 88) != v54 )
   {
     goto LABEL_11;
   }
-  v115 = *(_BYTE *)(*(_QWORD *)&v55 + 677LL);
-  if ( (v115 & 0x40) != 0 )
+  v113 = *(_BYTE *)(*(_QWORD *)&v54 + 677LL);
+  if ( (v113 & 0x40) != 0 )
   {
-    if ( v115 < 0 )
+    if ( v113 < 0 )
     {
-      updated = CWindowList::RunAcrylicSheetEndArrangementAnimation(v33, v112, v113);
+      updated = CWindowList::RunAcrylicSheetEndArrangementAnimation(v33, v110, v111);
       v9 = updated;
       if ( updated < 0 )
       {
-        v122 = 3535;
+        v120 = 3535;
         goto LABEL_56;
       }
       goto LABEL_186;
@@ -933,33 +927,33 @@ LABEL_153:
   }
   else
   {
-    if ( (v115 & 0x20) != 0 )
+    if ( (v113 & 0x20) != 0 )
     {
-      *(_BYTE *)(*(_QWORD *)&v55 + 677LL) = v115 & 0xDF;
-      CWindowList::ApplyWindowResizeStateTransition(v33, v112, v113, v114);
+      *(_BYTE *)(*(_QWORD *)&v54 + 677LL) = v113 & 0xDF;
+      CWindowList::ApplyWindowResizeStateTransition(v33, v110, v111, v112);
     }
     if ( wil::com_ptr_t<CAcrylicSheet,wil::err_returncode_policy>::operator bool((_QWORD *)v33 + 68) )
     {
-      v118 = (CAcrylicSheet *)*((_QWORD *)v33 + 68);
-      v144 = *CAcrylicSheet::GetMarginAdjustedWindowRect(&v156, *(struct CWindowData **)&v55, v116, v117);
-      updated = CAcrylicSheet::UpdateRect(v118, &v144);
+      v116 = (CAcrylicSheet *)*((_QWORD *)v33 + 68);
+      v142 = *CAcrylicSheet::GetMarginAdjustedWindowRect(&v154, *(struct CWindowData **)&v54, v114, v115);
+      updated = CAcrylicSheet::UpdateRect(v116, &v142);
       v9 = updated;
       if ( updated < 0 )
       {
-        v122 = 3530;
+        v120 = 3530;
         goto LABEL_56;
       }
 LABEL_186:
-      if ( (*(_BYTE *)(*(_QWORD *)&v55 + 677LL) & 0x10) != 0 )
+      if ( (*(_BYTE *)(*(_QWORD *)&v54 + 677LL) & 0x10) != 0 )
       {
         CTopLevelWindow::OnIsInWindowMove(
-          *(CTopLevelWindow **)(*(_QWORD *)&v55 + 440LL),
+          *(CTopLevelWindow **)(*(_QWORD *)&v54 + 440LL),
           1,
-          (const struct tagRECT *)(*(_QWORD *)&v55 + 48LL));
+          (const struct tagRECT *)(*(_QWORD *)&v54 + 48LL));
       }
       goto LABEL_12;
     }
   }
-  v9 = v124;
+  v9 = v122;
   goto LABEL_186;
 }

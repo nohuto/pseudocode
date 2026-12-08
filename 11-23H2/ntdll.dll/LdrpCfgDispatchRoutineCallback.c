@@ -7,17 +7,18 @@
  *     LdrControlFlowGuardEnforcedWithExportSuppression
  */
 
-__int64 (__fastcall *__fastcall LdrpCfgDispatchRoutineCallback(__int64 a1, __int64 a2))()
+__int64 (__fastcall *LdrpCfgDispatchRoutineCallback())()
 {
-  __int16 v2; // dx
-  __int64 (__fastcall **v3)(); // r8
+  int v0; // eax
+  __int16 v1; // dx
+  __int64 (__fastcall **v2)(); // r8
   __int64 (__fastcall *result)(); // rax
 
-  if ( !(unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(a1, a2, a1)
-    || (result = LdrpDispatchUserCallTargetES, (v2 & 0x4000) == 0) )
+  LOBYTE(v0) = LdrControlFlowGuardEnforcedWithExportSuppression();
+  if ( !v0 || (result = LdrpDispatchUserCallTargetES, (v1 & 0x4000) == 0) )
   {
     result = LdrpDispatchUserCallTarget;
   }
-  *v3 = result;
+  *v2 = result;
   return result;
 }

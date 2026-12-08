@@ -11,7 +11,6 @@
 
 char __fastcall KiSetClockIntervalOneShot(__int64 a1, ULONGLONG a2)
 {
-  __int64 v4; // r8
   int ClockIntervalOneShot; // eax
 
   KiClockOwnerOneShotRequest = a1;
@@ -23,6 +22,6 @@ char __fastcall KiSetClockIntervalOneShot(__int64 a1, ULONGLONG a2)
   {
     KiSetClockIntervalToMinimumRequested();
   }
-  ClockIntervalOneShot = KiGetClockIntervalOneShot(a1, a2, v4);
+  ClockIntervalOneShot = KiGetClockIntervalOneShot(a1, a2);
   return PoTraceSystemTimerResolutionKernel(ClockIntervalOneShot, 1397707336, 1);
 }

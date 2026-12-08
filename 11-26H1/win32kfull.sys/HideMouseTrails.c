@@ -6,46 +6,40 @@
  *     ?MovePointerAsync@CursorApiRouter@@QEAAXPEAUHDEV__@@HHK@Z
  */
 
-void __fastcall HideMouseTrails(int a1, int a2, __int64 a3)
+void __fastcall HideMouseTrails(__int64 a1, __int64 a2)
 {
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
+  __int64 v2; // rdx
+  __int64 v3; // rcx
   __int64 UserSessionState; // rbx
-  int v7; // edx
-  int v8; // ecx
-  __int64 v9; // r8
-  signed __int32 v10; // edx
-  __int64 v11; // r8
-  signed __int32 v12; // ecx
-  CursorApiRouter *v13; // rsi
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
-  __int64 v17; // rdx
-  unsigned int v18; // edi
-  int v19; // ecx
-  __int64 v20; // r8
-  __int64 v21; // rdx
-  unsigned int v22; // ebx
-  int v23; // ecx
-  __int64 v24; // r8
-  __int64 v25; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  CursorApiRouter *v9; // rsi
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rdx
+  unsigned int v13; // edi
+  __int64 v14; // rcx
+  __int64 v15; // rdx
+  unsigned int v16; // ebx
+  __int64 v17; // rcx
+  __int64 v18; // rax
 
-  if ( *(int *)(W32GetUserSessionState(a1, a2, a3) + 17308) > 0 )
+  if ( *(int *)(W32GetUserSessionState(a1, a2) + 17308) > 0 )
   {
-    UserSessionState = W32GetUserSessionState(v4, v3, v5);
-    v10 = *(_DWORD *)(W32GetUserSessionState(v8, v7, v9) + 17304);
-    v12 = _InterlockedDecrement((volatile signed __int32 *)(UserSessionState + 17308));
-    if ( v12 <= v10 )
+    UserSessionState = W32GetUserSessionState(v3, v2);
+    v7 = *(unsigned int *)(W32GetUserSessionState(v6, v5) + 17304);
+    v8 = (unsigned int)_InterlockedDecrement((volatile signed __int32 *)(UserSessionState + 17308));
+    if ( (int)v8 <= (int)v7 )
     {
-      v13 = *(CursorApiRouter **)(W32GetUserSessionState(v12, v10, v11) + 37480);
-      v17 = *(_QWORD *)(W32GetUserSessionState(v15, v14, v16) + 21040);
-      v18 = *(_DWORD *)(v17 + 4964);
-      v21 = *(_QWORD *)(W32GetUserSessionState(v19, v17, v20) + 21040);
-      v22 = *(_DWORD *)(v21 + 4960);
-      v25 = W32GetUserSessionState(v23, v21, v24);
-      CursorApiRouter::MovePointerAsync(v13, *(_QWORD *)(*(_QWORD *)(v25 + 58104) + 40LL), v22, v18, 1u);
+      v9 = *(CursorApiRouter **)(W32GetUserSessionState(v8, v7) + 37480);
+      v12 = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 21040);
+      v13 = *(_DWORD *)(v12 + 4964);
+      v15 = *(_QWORD *)(W32GetUserSessionState(v14, v12) + 21040);
+      v16 = *(_DWORD *)(v15 + 4960);
+      v18 = W32GetUserSessionState(v17, v15);
+      CursorApiRouter::MovePointerAsync(v9, *(_QWORD *)(*(_QWORD *)(v18 + 58104) + 40LL), v16, v13, 1u);
     }
   }
 }

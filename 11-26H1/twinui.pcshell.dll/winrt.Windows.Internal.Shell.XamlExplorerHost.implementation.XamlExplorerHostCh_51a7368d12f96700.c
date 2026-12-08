@@ -18,12 +18,10 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
         DWORD_PTR dwRefData)
 {
   __int64 v7; // rbx
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  LPARAM v10; // r9
-  UINT v11; // r10d
-  WPARAM v12; // r11
-  LRESULT v13; // rdi
+  LPARAM v8; // r9
+  UINT v9; // r10d
+  WPARAM v10; // r11
+  LRESULT v11; // rdi
 
   v7 = dwRefData;
   dwRefData = 0LL;
@@ -33,17 +31,14 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
   }
   dwRefData = v7;
   winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(v7);
-  if ( v11 == 33 && (*(_BYTE *)(v7 + 92) & 1) != 0 )
+  if ( v9 == 33 && (*(_BYTE *)(v7 + 92) & 1) != 0 )
   {
-    v13 = 3LL;
+    v11 = 3LL;
   }
   else
   {
-    v13 = DefSubclassProc(hWnd, v11, v12, v10);
+    v11 = DefSubclassProc(hWnd, v9, v10, v8);
   }
-  winrt::com_ptr<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow>::unconditional_release_ref(
-    (_QWORD **)&dwRefData,
-    v8,
-    v9);
-  return v13;
+  winrt::com_ptr<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow>::unconditional_release_ref((_QWORD **)&dwRefData);
+  return v11;
 }

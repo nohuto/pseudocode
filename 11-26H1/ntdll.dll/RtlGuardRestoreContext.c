@@ -28,18 +28,17 @@ void __cdecl RtlGuardRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RE
   PVOID v8; // rbp
   _DWORD *v9; // rax
   rsize_t v10; // r8
-  __int64 v11; // rcx
-  unsigned __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
+  unsigned __int64 v11; // rdx
+  __int64 v12; // r8
+  __int64 v13; // r9
   void *Rip; // r14
-  PVOID v16; // rbp
+  PVOID v15; // rbp
   _DWORD *Config; // rax
-  rsize_t v18; // r8
-  _QWORD *v19; // rax
-  __int64 v20; // rdi
+  rsize_t v17; // r8
+  _QWORD *v18; // rax
+  __int64 v19; // rdi
   PVOID BaseOfImage[2]; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v22; // [rsp+40h] [rbp-28h]
+  __int64 v21; // [rsp+40h] [rbp-28h]
   int Key; // [rsp+78h] [rbp+10h] BYREF
 
   if ( !ExceptionRecord )
@@ -58,15 +57,13 @@ LABEL_23:
     {
       if ( ExceptionRecord->NumberParameters && LdrControlFlowGuardEnforced() )
       {
-        if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(
-                             v11,
-                             ExceptionRecord->ExceptionInformation[0]) )
+        if ( LdrControlFlowGuardEnforcedWithExportSuppression() )
         {
-          LdrpValidateUserCallTargetES(v12, v12, v13, v14);
+          LdrpValidateUserCallTargetES(v11, v11, v12, v13);
         }
         else
         {
-          LdrpValidateUserCallTarget(v12, v12, v13, v14);
+          LdrpValidateUserCallTarget(v11, v11, v12, v13);
         }
       }
     }
@@ -78,30 +75,30 @@ LABEL_23:
         if ( LdrControlFlowGuardEnforced() )
         {
           Rip = (void *)ContextRecord->Rip;
-          v16 = (PVOID)*((_QWORD *)&xmmword_1801DD450 + 1);
-          v22 = 0LL;
+          v15 = (PVOID)*((_QWORD *)&xmmword_1801DD450 + 1);
+          v21 = 0LL;
           *(_OWORD *)BaseOfImage = 0LL;
           if ( (unsigned __int64)Rip < *((_QWORD *)&xmmword_1801DD450 + 1)
             || (unsigned __int64)Rip >= *((_QWORD *)&xmmword_1801DD450 + 1)
                                       + (unsigned __int64)(unsigned int)qword_1801DD460 )
           {
             RtlpxLookupFunctionTable(Rip, (__int64)BaseOfImage);
-            v16 = BaseOfImage[1];
+            v15 = BaseOfImage[1];
           }
-          if ( v16 )
+          if ( v15 )
           {
-            Config = LdrImageDirectoryEntryToLoadConfigEx(v16);
+            Config = LdrImageDirectoryEntryToLoadConfigEx(v15);
             if ( Config )
             {
-              if ( *Config >= 0x118u && (Config[36] & 0x400000) != 0 && *((_QWORD *)Config + 33) > (unsigned __int64)v16 )
+              if ( *Config >= 0x118u && (Config[36] & 0x400000) != 0 && *((_QWORD *)Config + 33) > (unsigned __int64)v15 )
               {
-                Key = (_DWORD)Rip - (_DWORD)v16;
-                v18 = *((_QWORD *)Config + 34);
-                if ( !v18
+                Key = (_DWORD)Rip - (_DWORD)v15;
+                v17 = *((_QWORD *)Config + 34);
+                if ( !v17
                   || !bsearch_s(
                         &Key,
                         *((const void **)Config + 33),
-                        v18,
+                        v17,
                         (unsigned int)((Config[36] >> 28) + 4),
                         RtlpTargetCompare,
                         0LL) )
@@ -139,7 +136,7 @@ LABEL_7:
       {
         v7 = *(void **)(v6 + 80);
         v8 = (PVOID)*((_QWORD *)&xmmword_1801DD450 + 1);
-        v22 = 0LL;
+        v21 = 0LL;
         *(_OWORD *)BaseOfImage = 0LL;
         if ( (unsigned __int64)v7 < *((_QWORD *)&xmmword_1801DD450 + 1)
           || (unsigned __int64)v7 >= *((_QWORD *)&xmmword_1801DD450 + 1)
@@ -178,20 +175,20 @@ LABEL_7:
             goto LABEL_48;
           }
           RtlAcquireSRWLockShared(&RtlpProtectedPoliciesSRWLock);
-          v19 = bsearch(
+          v18 = bsearch(
                   &unk_18017C938,
                   RtlpProtectedPolicies,
                   (unsigned int)RtlpProtectedPoliciesActiveCount,
                   0x18uLL,
                   RtlpCompareProtectedPolicyEntry);
-          if ( !v19 )
+          if ( !v18 )
           {
             RtlReleaseSRWLockShared(&RtlpProtectedPoliciesSRWLock);
             goto LABEL_48;
           }
-          v20 = v19[2];
+          v19 = v18[2];
           RtlReleaseSRWLockShared(&RtlpProtectedPoliciesSRWLock);
-          if ( !v20 )
+          if ( !v19 )
           {
 LABEL_48:
             RtlFailFast2(0x26u, (__int64)v7);

@@ -76,26 +76,25 @@ __int64 __fastcall SymCryptEcDsaVerify(
   __int64 v41; // rax
   unsigned int v42; // ebx
   int IsEqual; // eax
-  __int64 v45; // [rsp+20h] [rbp-E8h]
-  unsigned __int64 v46; // [rsp+50h] [rbp-B8h]
-  unsigned int v47; // [rsp+58h] [rbp-B0h]
-  _DWORD *v48; // [rsp+58h] [rbp-B0h]
-  unsigned int v49; // [rsp+60h] [rbp-A8h]
-  void *v50; // [rsp+60h] [rbp-A8h]
-  unsigned int v51; // [rsp+68h] [rbp-A0h]
-  _DWORD *v52; // [rsp+68h] [rbp-A0h]
-  unsigned __int64 v53; // [rsp+70h] [rbp-98h]
-  __int128 v54; // [rsp+78h] [rbp-90h]
-  _BYTE *v55; // [rsp+88h] [rbp-80h]
-  unsigned __int8 *v56; // [rsp+90h] [rbp-78h]
-  __int128 v57; // [rsp+98h] [rbp-70h] BYREF
-  __int128 v58; // [rsp+A8h] [rbp-60h] BYREF
+  unsigned __int64 v45; // [rsp+50h] [rbp-B8h]
+  unsigned int v46; // [rsp+58h] [rbp-B0h]
+  _DWORD *v47; // [rsp+58h] [rbp-B0h]
+  unsigned int v48; // [rsp+60h] [rbp-A8h]
+  void *v49; // [rsp+60h] [rbp-A8h]
+  unsigned int v50; // [rsp+68h] [rbp-A0h]
+  _DWORD *v51; // [rsp+68h] [rbp-A0h]
+  unsigned __int64 v52; // [rsp+70h] [rbp-98h]
+  __int128 v53; // [rsp+78h] [rbp-90h]
+  _BYTE *v54; // [rsp+88h] [rbp-80h]
+  unsigned __int8 *v55; // [rsp+90h] [rbp-78h]
+  __int128 v56; // [rsp+98h] [rbp-70h] BYREF
+  __int128 v57; // [rsp+A8h] [rbp-60h] BYREF
 
   v7 = *(_QWORD *)(a1 + 8);
   v8 = 0LL;
   v9 = 0LL;
-  v58 = 0LL;
   v57 = 0LL;
+  v56 = 0LL;
   if ( (a7 & 0xFFFFFFF7) == 0 )
   {
     v10 = *(_DWORD *)(v7 + 16);
@@ -109,14 +108,14 @@ __int64 __fastcall SymCryptEcDsaVerify(
     }
     v11 = SymCryptEcurveDigitsofScalarMultiplier(v7);
     v12 = (unsigned int)SymCryptSizeofIntFromDigits(v10);
-    v51 = SymCryptSizeofIntFromDigits(v11);
-    v47 = SymCryptSizeofEcpointFromCurve(v7);
-    v49 = SymCryptSizeofModElementFromModulus(*(_QWORD *)(v7 + 624));
+    v50 = SymCryptSizeofIntFromDigits(v11);
+    v46 = SymCryptSizeofEcpointFromCurve(v7);
+    v48 = SymCryptSizeofModElementFromModulus(*(_QWORD *)(v7 + 624));
     v13 = SymCryptEcurveSizeofFieldElement(v7);
     v14 = *(_DWORD *)(v7 + 28);
     v15 = *(unsigned int *)(v7 + 44);
     v16 = (unsigned int)(*(_DWORD *)(v7 + 48) + 2 * *(_DWORD *)(v7 + 52));
-    v53 = v13;
+    v52 = v13;
     v17 = (unsigned int)((v14 << 8) + 64);
     if ( v16 <= v17 )
     {
@@ -141,37 +140,37 @@ __int64 __fastcall SymCryptEcDsaVerify(
     {
       v15 = v20;
     }
-    v21 = v15 + v13 + 4 * v49 + v12 + 2 * v47 + 2 * v51;
-    v46 = v21;
+    v21 = v15 + v13 + 4 * v48 + v12 + 2 * v46 + 2 * v50;
+    v45 = v21;
     v22 = SymCryptCallbackAlloc(v21);
     v8 = (_DWORD *)v22;
     if ( v22 )
     {
       v23 = (_DWORD *)(v19 + v15 + v22);
       v24 = SymCryptIntCreate((_DWORD *)(v15 + v22), (unsigned int)v19, v10);
-      v25 = SymCryptIntCreate(v23, v51, v11);
-      v26 = (_DWORD *)((char *)v23 + v51);
-      *(_QWORD *)&v54 = v25;
-      v27 = SymCryptIntCreate(v26, v51, v11);
-      v28 = (__int64)v26 + v51;
-      *((_QWORD *)&v54 + 1) = v27;
-      v29 = SymCryptEcpointCreate(v28, v47, v7);
-      v30 = v47 + v28;
-      v55 = (_BYTE *)v29;
-      SymCryptEcpointCreate(v30, v47, v7);
-      v31 = v47 + v30;
-      v32 = v49;
-      v33 = SymCryptModElementCreate(v31, v49, *(_QWORD *)(v7 + 624));
-      v34 = v49 + v31;
-      v50 = (void *)v33;
+      v25 = SymCryptIntCreate(v23, v50, v11);
+      v26 = (_DWORD *)((char *)v23 + v50);
+      *(_QWORD *)&v53 = v25;
+      v27 = SymCryptIntCreate(v26, v50, v11);
+      v28 = (__int64)v26 + v50;
+      *((_QWORD *)&v53 + 1) = v27;
+      v29 = SymCryptEcpointCreate(v28, v46, v7);
+      v30 = v46 + v28;
+      v54 = (_BYTE *)v29;
+      SymCryptEcpointCreate(v30, v46, v7);
+      v31 = v46 + v30;
+      v32 = v48;
+      v33 = SymCryptModElementCreate(v31, v48, *(_QWORD *)(v7 + 624));
+      v34 = v48 + v31;
+      v49 = (void *)v33;
       v35 = SymCryptModElementCreate(v34, (unsigned int)v32, *(_QWORD *)(v7 + 624));
       v36 = v32 + v34;
-      v52 = (_DWORD *)v35;
+      v51 = (_DWORD *)v35;
       v37 = SymCryptModElementCreate(v36, (unsigned int)v32, *(_QWORD *)(v7 + 624));
       v38 = v32 + v36;
       v39 = (_DWORD *)v37;
-      v48 = (_DWORD *)SymCryptModElementCreate(v38, (unsigned int)v32, *(_QWORD *)(v7 + 624));
-      v56 = (unsigned __int8 *)(v32 + v38);
+      v47 = (_DWORD *)SymCryptModElementCreate(v38, (unsigned int)v32, *(_QWORD *)(v7 + 624));
+      v55 = (unsigned __int8 *)(v32 + v38);
       if ( (unsigned int)SymCryptIntSetValue(a4, a5 >> 1, a6, (__int64)v24) )
       {
         goto LABEL_32;
@@ -181,8 +180,8 @@ __int64 __fastcall SymCryptEcDsaVerify(
       {
         goto LABEL_32;
       }
-      SymCryptIntToModElement((__int64)v24, *(_DWORD **)(v7 + 624), v52, v8, v15);
-      if ( (unsigned int)SymCryptModElementIsZero(*(_QWORD *)(v7 + 624), v52) )
+      SymCryptIntToModElement((__int64)v24, *(_DWORD **)(v7 + 624), v51, v8, v15);
+      if ( (unsigned int)SymCryptModElementIsZero(*(_QWORD *)(v7 + 624), v51) )
       {
         goto LABEL_32;
       }
@@ -196,46 +195,28 @@ __int64 __fastcall SymCryptEcDsaVerify(
         goto LABEL_32;
       }
       SymCryptIntToModElement((__int64)v24, *(_DWORD **)(v7 + 624), v39, v8, v15);
-      if ( (unsigned int)SymCryptModElementIsZero(*(_QWORD *)(v7 + 624), v39) )
-      {
-        goto LABEL_32;
-      }
-      if ( (unsigned int)SymCryptModInv(*(_DWORD **)(v7 + 624), (__int64)v39, (__int64)v39, 1LL, (__int64)v8, v15) )
-      {
-        goto LABEL_32;
-      }
-      if ( (unsigned int)SymCryptEcDsaTruncateHash(v7, a2, a3, a7, v50, (__int64)v24, v8, v15) )
-      {
-        goto LABEL_32;
-      }
-      SymCryptModMul(*(_DWORD **)(v7 + 624), (__int64)v50, (__int64)v39, (__int64)v50, (__int64)v8, v15);
-      SymCryptModMul(*(_DWORD **)(v7 + 624), (__int64)v52, (__int64)v39, (__int64)v48, (__int64)v8, v15);
-      SymCryptModElementToInt(*(_DWORD **)(v7 + 624), (__int64)v50, v54, (__int64)v8, v15);
-      SymCryptModElementToInt(*(_DWORD **)(v7 + 624), (__int64)v48, *((__int64 *)&v54 + 1), (__int64)v8, v15);
-      *((_QWORD *)&v58 + 1) = *(_QWORD *)(a1 + 16);
-      v57 = v54;
-      LODWORD(v45) = 1;
-      if ( (unsigned int)SymCryptEcpointMultiScalarMul(
-                           v7,
-                           (__int64)&v57,
-                           (__int64)&v58,
-                           2LL,
-                           v45,
-                           (__int64)v55,
-                           (__int64)v8,
-                           v15)
-        || (unsigned int)SymCryptEcpointIsZero(v7, (__int64)v55, (__int64)v8, v15)
-        || (unsigned int)SymCryptEcpointGetValue(v7, v55, 2, 1, v56, v53, 1u, (__int64)v8, v15)
-        || (v42 = SymCryptIntSetValue(v56, v53, 2, (__int64)v24)) != 0 )
+      if ( (unsigned int)SymCryptModElementIsZero(*(_QWORD *)(v7 + 624), v39)
+        || (unsigned int)SymCryptModInv(*(_DWORD **)(v7 + 624), (__int64)v39)
+        || (unsigned int)SymCryptEcDsaTruncateHash(v7, a2, a3, a7, v49, (__int64)v24, v8, v15)
+        || (SymCryptModMul(*(_DWORD **)(v7 + 624), (__int64)v49),
+            SymCryptModMul(*(_DWORD **)(v7 + 624), (__int64)v51),
+            SymCryptModElementToInt(*(_DWORD **)(v7 + 624), (__int64)v49, v53, (__int64)v8, v15),
+            SymCryptModElementToInt(*(_DWORD **)(v7 + 624), (__int64)v47, *((__int64 *)&v53 + 1), (__int64)v8, v15),
+            *((_QWORD *)&v57 + 1) = *(_QWORD *)(a1 + 16),
+            v56 = v53,
+            (unsigned int)SymCryptEcpointMultiScalarMul(v7, (__int64)&v56, (__int64)&v57))
+        || (unsigned int)SymCryptEcpointIsZero(v7)
+        || (unsigned int)SymCryptEcpointGetValue(v7, v54, 2, 1, v55, v52, 1, (__int64)v8, v15)
+        || (v42 = SymCryptIntSetValue(v55, v52, 2, (__int64)v24)) != 0 )
       {
 LABEL_32:
-        v9 = v46;
+        v9 = v45;
       }
       else
       {
-        SymCryptIntToModElement((__int64)v24, *(_DWORD **)(v7 + 624), v48, v8, v15);
-        IsEqual = SymCryptModElementIsEqual(*(_QWORD *)(v7 + 624), (__int64)v52, v48);
-        v9 = v46;
+        SymCryptIntToModElement((__int64)v24, *(_DWORD **)(v7 + 624), v47, v8, v15);
+        IsEqual = SymCryptModElementIsEqual(*(_QWORD *)(v7 + 624), (__int64)v51, v47);
+        v9 = v45;
         if ( IsEqual )
         {
 LABEL_34:

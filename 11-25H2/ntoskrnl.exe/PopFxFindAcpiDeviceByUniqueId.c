@@ -26,7 +26,7 @@ __int64 __fastcall PopFxFindAcpiDeviceByUniqueId(PCUNICODE_STRING String2, __int
   --CurrentThread->KernelApcDisable;
   v5 = 0LL;
   v6 = STATUS_NOT_FOUND;
-  v7 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxDeviceListLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&PopFxDeviceListLock, 0, v7, (__int64)&PopFxDeviceListLock);

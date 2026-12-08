@@ -328,7 +328,7 @@ LABEL_125:
   {
     ClearFlagInterlocked(v90, 1);
     _InterlockedOr(v67, 0);
-    NtfsUpdateCorruptionHandlingVolumeSetting(a1, a2, 0LL);
+    NtfsUpdateCorruptionHandlingVolumeSetting(a1, a2);
   }
   v90 = 0LL;
   do

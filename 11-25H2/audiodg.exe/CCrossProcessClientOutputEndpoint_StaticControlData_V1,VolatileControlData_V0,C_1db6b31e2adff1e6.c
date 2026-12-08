@@ -124,9 +124,7 @@ __int64 __fastcall CCrossProcessClientOutputEndpoint<StaticControlData_V1,Volati
   if ( v6 < 0 )
   {
     AudCPTraceLoggingErrorHelper(
-      "CCrossProcessClientOutputEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetPosition",
-      134LL,
-      (unsigned int)v6);
+      "CCrossProcessClientOutputEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetPosition");
   }
   return (unsigned int)v6;
 }

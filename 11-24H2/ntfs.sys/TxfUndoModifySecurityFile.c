@@ -65,7 +65,7 @@ void __fastcall TxfUndoModifySecurityFile(
   v10 = 0;
   if ( *(_DWORD *)(a3 + 64) < 0x94u )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   if ( (*(_DWORD *)(a2 + 16) & 0x1000) != 0 )
   {

@@ -53,7 +53,7 @@ __int64 __fastcall CResourceProxy::CreateFromSharedHandle<CAnimationTriggerProxy
     v14 = 0LL;
     goto LABEL_7;
   }
-  v10 = CAnimationTriggerProxy::CAnimationTriggerProxy(v9, a1, v13);
+  v10 = CAnimationTriggerProxy::CAnimationTriggerProxy(v9, a1);
   v14 = v10;
   if ( !v10 )
   {

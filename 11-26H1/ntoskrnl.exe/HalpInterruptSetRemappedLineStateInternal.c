@@ -22,7 +22,7 @@ __int64 __fastcall HalpInterruptSetRemappedLineStateInternal(__int64 a1, int *a2
   unsigned int v13; // [rsp+58h] [rbp+20h] BYREF
 
   v13 = 0;
-  Lines = HalpInterruptFindLines(a2, (__int64)&v13, a3);
+  Lines = HalpInterruptFindLines(a2, (__int64)&v13);
   if ( Lines )
   {
     v7 = Lines[5];

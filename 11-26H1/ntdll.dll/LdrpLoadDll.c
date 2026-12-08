@@ -504,7 +504,7 @@ LABEL_62:
     }
   }
   while ( *v37 != 92 && *v37 != 47 );
-  if ( (unsigned int)RtlDetermineDosPathNameType_Ustr(&OriginalName->Length, v36, v34, 65534LL) == 5 )
+  if ( (unsigned int)RtlDetermineDosPathNameType_Ustr(&OriginalName->Length) == 5 )
   {
     appended = LdrpAppendUnicodeStringToFilenameBuffer(&v66.Length, &OriginalName->Length);
     goto LABEL_63;

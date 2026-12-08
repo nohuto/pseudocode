@@ -117,45 +117,43 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
   UINT Size; // r14d
   __int64 v83; // rdx
   __int64 v84; // r8
-  __int64 v85; // rbx
-  __int64 v86; // rcx
-  __int64 v87; // r8
-  const wchar_t *v88; // r9
-  unsigned int v89; // ebx
-  __int64 v90; // rcx
-  __int64 v91; // r8
-  struct _D3DDDI_UPDATEGPUVIRTUALADDRESS_OPERATION *v93; // [rsp+20h] [rbp-E0h]
-  DXGK_HDR_METADATA v94; // [rsp+50h] [rbp-B0h] BYREF
-  struct _LIST_ENTRY *v95; // [rsp+60h] [rbp-A0h] BYREF
-  int v96; // [rsp+68h] [rbp-98h]
-  struct _LIST_ENTRY **v97; // [rsp+70h] [rbp-90h]
+  __int64 v85; // rcx
+  __int64 v86; // r8
+  unsigned int v87; // ebx
+  __int64 v88; // rcx
+  __int64 v89; // r8
+  struct _D3DDDI_UPDATEGPUVIRTUALADDRESS_OPERATION *v91; // [rsp+20h] [rbp-E0h]
+  DXGK_HDR_METADATA v92; // [rsp+50h] [rbp-B0h] BYREF
+  struct _LIST_ENTRY *v93; // [rsp+60h] [rbp-A0h] BYREF
+  int v94; // [rsp+68h] [rbp-98h]
+  struct _LIST_ENTRY **v95; // [rsp+70h] [rbp-90h]
   D3DGPU_SIZE_T AllocationOffsetInBytes; // [rsp+78h] [rbp-88h]
-  _QWORD *v99; // [rsp+80h] [rbp-80h]
-  __int128 v100; // [rsp+88h] [rbp-78h] BYREF
-  struct VIDMM_ALLOC *v101; // [rsp+98h] [rbp-68h]
-  __int64 v102; // [rsp+A0h] [rbp-60h] BYREF
+  _QWORD *v97; // [rsp+80h] [rbp-80h]
+  __int128 v98; // [rsp+88h] [rbp-78h] BYREF
+  struct VIDMM_ALLOC *v99; // [rsp+98h] [rbp-68h]
+  __int64 v100; // [rsp+A0h] [rbp-60h] BYREF
   PULONG_PTR PushLock[2]; // [rsp+A8h] [rbp-58h] BYREF
-  int v104; // [rsp+B8h] [rbp-48h]
-  __int64 v105; // [rsp+C0h] [rbp-40h]
-  int v106; // [rsp+C8h] [rbp-38h] BYREF
-  __int64 v107; // [rsp+D0h] [rbp-30h]
-  char v108; // [rsp+D8h] [rbp-28h]
-  struct _LIST_ENTRY *v109; // [rsp+E0h] [rbp-20h] BYREF
-  __int64 v110; // [rsp+E8h] [rbp-18h] BYREF
-  __int64 v111; // [rsp+F0h] [rbp-10h] BYREF
-  __int64 v112[9]; // [rsp+F8h] [rbp-8h] BYREF
-  DXGK_HDR_METADATA v114; // [rsp+158h] [rbp+58h] BYREF
-  char v115; // [rsp+168h] [rbp+68h]
+  int v102; // [rsp+B8h] [rbp-48h]
+  __int64 v103; // [rsp+C0h] [rbp-40h]
+  int v104; // [rsp+C8h] [rbp-38h] BYREF
+  __int64 v105; // [rsp+D0h] [rbp-30h]
+  char v106; // [rsp+D8h] [rbp-28h]
+  struct _LIST_ENTRY *v107; // [rsp+E0h] [rbp-20h] BYREF
+  __int64 v108; // [rsp+E8h] [rbp-18h] BYREF
+  __int64 v109; // [rsp+F0h] [rbp-10h] BYREF
+  __int64 v110[9]; // [rsp+F8h] [rbp-8h] BYREF
+  DXGK_HDR_METADATA v112; // [rsp+158h] [rbp+58h] BYREF
+  char v113; // [rsp+168h] [rbp+68h]
 
-  v114.pMetaData = a3;
+  v112.pMetaData = a3;
   v3 = -1LL;
   v5 = this;
-  v106 = -1;
-  v107 = 0LL;
+  v104 = -1;
+  v105 = 0LL;
   if ( (qword_1C0076010 & 2) != 0 )
   {
-    v108 = 1;
-    v106 = 8011;
+    v106 = 1;
+    v104 = 8011;
     if ( byte_1C0076A41 < 0 )
     {
       McTemplateK0q_EtwWriteTransfer((__int64)this, &EventProfilerEnter, (__int64)a3, 8011);
@@ -163,22 +161,22 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
   }
   else
   {
-    v108 = 0;
+    v106 = 0;
   }
-  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v106, 8011LL);
+  DXGETWPROFILER_BASE::PushProfilerEntry();
   v6 = (struct VIDMM_PROCESS ***)*((_QWORD *)P + 11);
-  v115 = 0;
+  v113 = 0;
   v7 = 0;
   v8 = *v6;
   DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)PushLock, *v6 + 7, 0);
   DXGPUSHLOCK::AcquireExclusive(PushLock[1]);
   v10 = -1073741823;
-  v104 = 2;
+  v102 = 2;
   if ( !*((_QWORD *)P + 14) )
   {
     WdLogSingleEntry0(4LL);
     v7 = -1073741823;
-    v115 = 1;
+    v113 = 1;
   }
   CVirtualAddressAllocator::RemovePendingOperationFromVad(v9, (struct VIDMM_VAD_PENDING_OPERATION *)(P + 128));
   if ( P[176] )
@@ -187,7 +185,7 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
     {
       WdLogSingleEntry0(4LL);
       v7 = -1073741823;
-      v115 = 1;
+      v113 = 1;
     }
     CVirtualAddressAllocator::RemovePendingOperationFromVad(v11, (struct VIDMM_VAD_PENDING_OPERATION *)(P + 152));
   }
@@ -200,17 +198,17 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
   v10 = v7;
   if ( v7 < 0 )
   {
-    LODWORD(v20) = v114.Type;
+    LODWORD(v20) = v112.Type;
     goto LABEL_131;
   }
   v13 = *((unsigned int *)P + 4);
-  v94.pMetaData = 0LL;
+  v92.pMetaData = 0LL;
   v14 = 5 * v13;
   v15 = *((_QWORD *)P + 14);
-  v105 = v14;
+  v103 = v14;
   v16 = (struct _LIST_ENTRY **)(v15 + 96 + 8 * v14);
   v17 = *v16;
-  v97 = v16;
+  v95 = v16;
   if ( v17 == (struct _LIST_ENTRY *)v16 )
   {
     v18 = (struct _LIST_ENTRY *)(v15 + 96 + 8 * v14);
@@ -223,7 +221,7 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
       v18 = v17;
     }
   }
-  v95 = v18;
+  v93 = v18;
   if ( VIDMM_GLOBAL::IsGpuVaPagingHistoryEnabled(v5) )
   {
     VIDMM_GLOBAL::RecordVaPagingHistoryUpdateGpuVa(
@@ -234,10 +232,10 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
       *((_DWORD *)P + 5),
       *((struct _VIDSCH_SYNC_OBJECT **)P + 9),
       *((_QWORD *)P + 10));
-    v12 = v97;
+    v12 = v95;
   }
   v20 = *((unsigned int *)P + 9);
-  v94.Size = v20;
+  v92.Size = v20;
   if ( (unsigned int)v20 >= *((_DWORD *)P + 5) )
   {
     goto LABEL_134;
@@ -249,20 +247,20 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
     if ( v21->OperationType == D3DDDI_UPDATEGPUVIRTUALADDRESS_MAP
       || OperationType == D3DDDI_UPDATEGPUVIRTUALADDRESS_MAP_PROTECT )
     {
-      v101 = *(struct VIDMM_ALLOC **)(*((_QWORD *)P + 8) + 8LL * v21->Map.hAllocation);
-      v57 = **(_QWORD **)v101;
-      v102 = v57;
+      v99 = *(struct VIDMM_ALLOC **)(*((_QWORD *)P + 8) + 8LL * v21->Map.hAllocation);
+      v57 = **(_QWORD **)v99;
+      v100 = v57;
       if ( VIDMM_GLOBAL::IsGpuVaPagingHistoryEnabled(this) )
       {
         VIDMM_GLOBAL::RecordVaPagingHistoryUpdateGpuVaOp(v58, v8[12], *(struct _VIDSCH_CONTEXT **)P, v59, v21);
-        v59 = v101;
+        v59 = v99;
       }
       v60 = 0LL;
       v61 = 0;
       AllocationOffsetInBytes = 0LL;
       *(_OWORD *)PushLock = 0LL;
       v62 = *((_DWORD *)v59 + 7) & 3;
-      v96 = 0;
+      v94 = 0;
       if ( v62 == 2 )
       {
         v63 = *(VIDMM_SEGMENT **)(v57 + 120);
@@ -272,10 +270,10 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
           FullMDL = VidMmGetFullMDL((struct _VIDMM_GLOBAL_ALLOC *)v57, 0LL);
           LogicalAddress = SysMmGetLogicalAddress(*(void *const *)(v57 + 544));
           VidMmiInitializeAdlForMdl((struct _DXGK_ADL *)PushLock, FullMDL, LogicalAddress);
-          v59 = v101;
+          v59 = v99;
           v61 = 0;
           v60 = AllocationOffsetInBytes;
-          v96 = 0;
+          v94 = 0;
         }
         else
         {
@@ -284,7 +282,7 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
           PushLock[1] = v64;
           HIDWORD(PushLock[0]) = 1;
           v61 = VIDMM_SEGMENT::DriverId(v63);
-          v96 = v61;
+          v94 = v61;
         }
       }
       if ( (*((_BYTE *)this + 40937) & 0x10) != 0 )
@@ -296,29 +294,29 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
         v67 = v21->Map.SizeInBytes / v21->Map.AllocationSizeInBytes;
       }
       v68 = *((_DWORD *)P + 10);
-      v99 = (_QWORD *)v67;
+      v97 = (_QWORD *)v67;
       if ( v68 < (unsigned int)v67 )
       {
         v69 = P + 96;
         while ( 1 )
         {
-          *(_QWORD *)&v100 = *(_QWORD *)v69;
-          v27 = (struct VIDMM_MAPPED_VA_RANGE *)(v100 - 8);
-          v70 = (struct VIDMM_MAPPED_VA_RANGE *)(v100 - 8);
+          *(_QWORD *)&v98 = *(_QWORD *)v69;
+          v27 = (struct VIDMM_MAPPED_VA_RANGE *)(v98 - 8);
+          v70 = (struct VIDMM_MAPPED_VA_RANGE *)(v98 - 8);
           if ( (*((_DWORD *)v59 + 7) & 3) == 2 )
           {
-            LOBYTE(v94.Type) = 0;
+            LOBYTE(v92.Type) = 0;
             v10 = CVirtualAddressAllocator::CommitVirtualAddressRange(
                     (__int64)v8,
                     (__int64)v70,
-                    *(_DWORD *)(v102 + 68) & 0x3F,
+                    *(_DWORD *)(v100 + 68) & 0x3F,
                     v61,
                     v60,
                     (struct _DXGK_ADL *)PushLock,
                     2,
-                    (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v114.pMetaData,
-                    &v94);
-            if ( LOBYTE(v94.Type) )
+                    (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v112.pMetaData,
+                    &v92);
+            if ( LOBYTE(v92.Type) )
             {
               v76 = *((_QWORD *)v27 + 12);
               if ( v3 < v76 )
@@ -326,9 +324,9 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
                 v76 = v3;
               }
               v3 = v76;
-              if ( v94.pMetaData <= (void *)*((_QWORD *)v27 + 13) )
+              if ( v92.pMetaData <= (void *)*((_QWORD *)v27 + 13) )
               {
-                v94.pMetaData = (void *)*((_QWORD *)v27 + 13);
+                v92.pMetaData = (void *)*((_QWORD *)v27 + 13);
               }
             }
             if ( v10 < 0 )
@@ -342,7 +340,7 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
             v71 = CVirtualAddressAllocator::UncommitVirtualAddressRange(
                     (CVirtualAddressAllocator *)v8,
                     v70,
-                    (struct VIDMM_ALLOC **)v114.pMetaData,
+                    (struct VIDMM_ALLOC **)v112.pMetaData,
                     0);
             v72 = *((_QWORD *)v27 + 12);
             v10 = v71;
@@ -354,25 +352,25 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
             }
             v3 = v74;
             pMetaData = (void *)*((_QWORD *)v27 + 13);
-            if ( v94.pMetaData > v73 )
+            if ( v92.pMetaData > v73 )
             {
-              pMetaData = v94.pMetaData;
+              pMetaData = v92.pMetaData;
             }
-            v94.pMetaData = pMetaData;
+            v92.pMetaData = pMetaData;
             if ( v10 < 0 )
             {
               WdLogSingleEntry2(3LL, v72, (__int64)v73);
               goto LABEL_127;
             }
           }
-          if ( *v97 != (struct _LIST_ENTRY *)v97 )
+          if ( *v95 != (struct _LIST_ENTRY *)v95 )
           {
-            v77 = v95;
-            if ( (_LIST_ENTRY *)*((_QWORD *)v27 + 12) < v95[5].Blink )
+            v77 = v93;
+            if ( (_LIST_ENTRY *)*((_QWORD *)v27 + 12) < v93[5].Blink )
             {
-              v77 = *v97;
+              v77 = *v95;
             }
-            v95 = v77;
+            v93 = v77;
           }
           v78 = *(__int64 **)v69;
           if ( *(char **)(*(_QWORD *)v69 + 8LL) != v69 )
@@ -384,7 +382,7 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
           {
             goto LABEL_125;
           }
-          v80 = (_QWORD *)v100;
+          v80 = (_QWORD *)v98;
           *(_QWORD *)v69 = v79;
           *(_QWORD *)(v79 + 8) = v69;
           *((_QWORD *)v27 + 2) = 0LL;
@@ -393,27 +391,27 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
                   (CVirtualAddressAllocator *)v8,
                   *((struct VIDMM_VAD **)P + 14),
                   *((_DWORD *)P + 4),
-                  &v95,
+                  &v93,
                   v27);
           if ( v10 < 0 )
           {
             goto LABEL_122;
           }
           ++v68;
-          v59 = v101;
+          v59 = v99;
           v60 = AllocationOffsetInBytes;
           v81 = *((_QWORD *)P + 14);
-          v95 = v95->Blink;
-          *(_QWORD *)(v81 + 8 * v105 + 112) = v95;
-          v61 = v96;
-          if ( v68 >= (unsigned int)v99 )
+          v93 = v93->Blink;
+          *(_QWORD *)(v81 + 8 * v103 + 112) = v93;
+          v61 = v94;
+          if ( v68 >= (unsigned int)v97 )
           {
-            v12 = v97;
+            v12 = v95;
             goto LABEL_120;
           }
         }
       }
-      v12 = v97;
+      v12 = v95;
       goto LABEL_119;
     }
     if ( OperationType == D3DDDI_UPDATEGPUVIRTUALADDRESS_UNMAP )
@@ -422,7 +420,7 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
     }
     if ( OperationType == D3DDDI_UPDATEGPUVIRTUALADDRESS_COPY )
     {
-      v95 = *v12;
+      v93 = *v12;
       if ( VIDMM_GLOBAL::IsGpuVaPagingHistoryEnabled(v5) )
       {
         VIDMM_GLOBAL::RecordVaPagingHistoryUpdateGpuVaOp(v32, v8[12], *(struct _VIDSCH_CONTEXT **)P, 0LL, v21);
@@ -442,11 +440,11 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
       }
       if ( v10 >= 0 )
       {
-        v109 = *(struct _LIST_ENTRY **)(*((_QWORD *)P + 14) + 8 * v105 + 96);
+        v107 = *(struct _LIST_ENTRY **)(*((_QWORD *)P + 14) + 8 * v103 + 96);
         while ( 1 )
         {
           v34 = *(char **)v33;
-          v99 = v34;
+          v97 = v34;
           if ( v34 == v33 || v10 < 0 )
           {
             break;
@@ -461,43 +459,43 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
             if ( v38 == 2 )
             {
               v39 = *(VIDMM_SEGMENT **)(v37 + 120);
-              v100 = 0LL;
+              v98 = 0LL;
               if ( (*((_DWORD *)v39 + 20) & 0x1001) != 0 )
               {
                 v43 = VidMmGetFullMDL((struct _VIDMM_GLOBAL_ALLOC *)v37, 0LL);
                 v41 = AllocationOffsetInBytes;
                 v44 = v43;
                 v45 = SysMmGetLogicalAddress(*(void *const *)(AllocationOffsetInBytes + 544));
-                VidMmiInitializeAdlForMdl((struct _DXGK_ADL *)&v100, v44, v45);
+                VidMmiInitializeAdlForMdl((struct _DXGK_ADL *)&v98, v44, v45);
                 v42 = 0;
               }
               else
               {
-                LODWORD(v100) = *(_DWORD *)(v37 + 16) >> 12;
-                *((_QWORD *)&v100 + 1) = *(_QWORD *)(v37 + 128) >> 12;
-                DWORD1(v100) = 1;
+                LODWORD(v98) = *(_DWORD *)(v37 + 16) >> 12;
+                *((_QWORD *)&v98 + 1) = *(_QWORD *)(v37 + 128) >> 12;
+                DWORD1(v98) = 1;
                 v40 = VIDMM_SEGMENT::DriverId(v39);
                 v41 = AllocationOffsetInBytes;
                 v42 = v40;
               }
               v46 = *(_DWORD *)(v41 + 68) & 0x3F;
-              v93 = *(struct _D3DDDI_UPDATEGPUVIRTUALADDRESS_OPERATION **)(v35 + 72);
-              BYTE1(v94.Type) = 0;
+              v91 = *(struct _D3DDDI_UPDATEGPUVIRTUALADDRESS_OPERATION **)(v35 + 72);
+              BYTE1(v92.Type) = 0;
               v10 = CVirtualAddressAllocator::CommitVirtualAddressRange(
                       (__int64)v8,
                       v35,
                       v46,
                       v42,
-                      (unsigned __int64)v93,
-                      (struct _DXGK_ADL *)&v100,
+                      (unsigned __int64)v91,
+                      (struct _DXGK_ADL *)&v98,
                       2,
-                      (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v114.pMetaData,
-                      (DXGK_HDR_METADATA *)((char *)&v94.Type + 1));
+                      (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v112.pMetaData,
+                      (DXGK_HDR_METADATA *)((char *)&v92.Type + 1));
               if ( v10 < 0 )
               {
                 WdLogSingleEntry3(3LL, *(_QWORD *)(v35 + 96), *(_QWORD *)(v35 + 104), 26441LL);
               }
-              if ( BYTE1(v94.Type) )
+              if ( BYTE1(v92.Type) )
               {
                 v47 = *(_QWORD *)(v35 + 96);
                 if ( v3 < v47 )
@@ -505,9 +503,9 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
                   v47 = v3;
                 }
                 v3 = v47;
-                if ( v94.pMetaData <= (void *)*(_QWORD *)(v35 + 104) )
+                if ( v92.pMetaData <= (void *)*(_QWORD *)(v35 + 104) )
                 {
-                  v94.pMetaData = *(void **)(v35 + 104);
+                  v92.pMetaData = *(void **)(v35 + 104);
                 }
               }
             }
@@ -517,7 +515,7 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
           {
             v49 = (*(_BYTE *)(v35 + 88) & 8) == 0;
             v50 = (struct VIDMM_MAPPED_VA_RANGE *)(v34 - 8);
-            LOBYTE(v94.Type) = 0;
+            LOBYTE(v92.Type) = 0;
             if ( v49 )
             {
               v10 = CVirtualAddressAllocator::CommitVirtualAddressRange(
@@ -528,14 +526,14 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
                       0LL,
                       (struct _DXGK_ADL *)&xmmword_1C004F0D8,
                       2,
-                      (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v114.pMetaData,
-                      &v94);
+                      (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v112.pMetaData,
+                      &v92);
               v48 = (void **)(v35 + 104);
               if ( v10 < 0 )
               {
                 WdLogSingleEntry3(3LL, *(_QWORD *)(v35 + 96), *(_QWORD *)(v35 + 104), 26476LL);
               }
-              if ( !LOBYTE(v94.Type) )
+              if ( !LOBYTE(v92.Type) )
               {
                 goto LABEL_74;
               }
@@ -545,7 +543,7 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
               v10 = CVirtualAddressAllocator::UncommitVirtualAddressRange(
                       (CVirtualAddressAllocator *)v8,
                       v50,
-                      (struct VIDMM_ALLOC **)v114.pMetaData,
+                      (struct VIDMM_ALLOC **)v112.pMetaData,
                       0);
               if ( v10 < 0 )
               {
@@ -559,9 +557,9 @@ __int64 __fastcall VIDMM_GLOBAL::UpdateGpuVirtualAddressSystemCommand(
               v51 = v3;
             }
             v3 = v51;
-            if ( v94.pMetaData <= *v48 )
+            if ( v92.pMetaData <= *v48 )
             {
-              v94.pMetaData = *v48;
+              v92.pMetaData = *v48;
             }
           }
 LABEL_74:
@@ -577,7 +575,7 @@ LABEL_74:
             {
               goto LABEL_125;
             }
-            v54 = v99;
+            v54 = v97;
             *(_QWORD *)v33 = v53;
             *(_QWORD *)(v53 + 8) = v33;
             *(_QWORD *)(v35 + 16) = 0LL;
@@ -586,7 +584,7 @@ LABEL_74:
                     (CVirtualAddressAllocator *)v8,
                     *((struct VIDMM_VAD **)P + 14),
                     *((_DWORD *)P + 4),
-                    &v109,
+                    &v107,
                     (struct VIDMM_MAPPED_VA_RANGE *)v35);
             if ( v10 < 0 )
             {
@@ -621,8 +619,8 @@ LABEL_74:
           VIDMM_MAPPED_VA_RANGE::ReleaseVaRangeReferenceSafe((VIDMM_MAPPED_VA_RANGE *)(v55 - 8), v8);
         }
       }
-      v12 = v97;
-      v95 = *v97;
+      v12 = v95;
+      v93 = *v95;
     }
 LABEL_119:
     if ( v10 < 0 )
@@ -630,10 +628,10 @@ LABEL_119:
       goto LABEL_127;
     }
 LABEL_120:
-    Size = v94.Size;
+    Size = v92.Size;
     *((_DWORD *)P + 10) = 0;
     v20 = Size + 1;
-    v94.Size = v20;
+    v92.Size = v20;
     if ( (unsigned int)v20 >= *((_DWORD *)P + 5) )
     {
       goto LABEL_128;
@@ -646,7 +644,7 @@ LABEL_120:
     v24 = (struct _DXGK_ADL *)&xmmword_1C004F0D8;
   }
   v25 = P + 96;
-  LOBYTE(v114.Type) = 0;
+  LOBYTE(v112.Type) = 0;
   v26 = (_QWORD *)*((_QWORD *)P + 12);
   v27 = (struct VIDMM_MAPPED_VA_RANGE *)(v26 - 1);
   v28 = (struct VIDMM_MAPPED_VA_RANGE *)(v26 - 1);
@@ -655,13 +653,13 @@ LABEL_120:
     v10 = CVirtualAddressAllocator::UncommitVirtualAddressRange(
             (CVirtualAddressAllocator *)v8,
             v28,
-            (struct VIDMM_ALLOC **)v114.pMetaData,
+            (struct VIDMM_ALLOC **)v112.pMetaData,
             0);
     if ( v10 < 0 )
     {
       WdLogSingleEntry3(3LL, *((_QWORD *)v27 + 12), *((_QWORD *)v27 + 13), 26323LL);
     }
-    LOBYTE(v114.Type) = 1;
+    LOBYTE(v112.Type) = 1;
   }
   else
   {
@@ -673,13 +671,13 @@ LABEL_120:
             0LL,
             v24,
             2,
-            (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v114.pMetaData,
-            &v114);
+            (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v112.pMetaData,
+            &v112);
     if ( v10 < 0 )
     {
       WdLogSingleEntry3(3LL, *((_QWORD *)v27 + 12), *((_QWORD *)v27 + 13), 26339LL);
     }
-    if ( !LOBYTE(v114.Type) )
+    if ( !LOBYTE(v112.Type) )
     {
       goto LABEL_37;
     }
@@ -690,9 +688,9 @@ LABEL_120:
     v29 = v3;
   }
   v3 = v29;
-  if ( v94.pMetaData <= (void *)*((_QWORD *)v27 + 13) )
+  if ( v92.pMetaData <= (void *)*((_QWORD *)v27 + 13) )
   {
-    v94.pMetaData = (void *)*((_QWORD *)v27 + 13);
+    v92.pMetaData = (void *)*((_QWORD *)v27 + 13);
   }
 LABEL_37:
   if ( v10 >= 0 )
@@ -715,8 +713,8 @@ LABEL_125:
             (struct VIDMM_MAPPED_VA_RANGE *)(v26 - 1));
     if ( v10 >= 0 )
     {
-      v12 = v97;
-      v95 = *v97;
+      v12 = v95;
+      v93 = *v95;
       goto LABEL_120;
     }
 LABEL_122:
@@ -724,15 +722,15 @@ LABEL_122:
   }
   VIDMM_MAPPED_VA_RANGE::ReleaseVaRangeReferenceSafe(v27, v8);
 LABEL_127:
-  LODWORD(v20) = v94.Size;
+  LODWORD(v20) = v92.Size;
 LABEL_128:
-  if ( (void *)v3 < v94.pMetaData )
+  if ( (void *)v3 < v92.pMetaData )
   {
     CVirtualAddressAllocator::FlushGpuVaTlb(
       (CVirtualAddressAllocator *)v8,
       *((_DWORD *)P + 4),
       v3,
-      (unsigned __int64)v94.pMetaData);
+      (unsigned __int64)v92.pMetaData);
   }
   v5 = this;
 LABEL_131:
@@ -747,36 +745,32 @@ LABEL_134:
     VIDMM_GLOBAL::FlushPagingBufferInternal(v5, *((_DWORD *)P + 4), 0, 0LL, 0LL, 0, 0);
     v83 = *((unsigned int *)P + 4);
     v84 = *(_QWORD *)(*((_QWORD *)v5 + 2) + 744LL);
-    v102 = *(_QWORD *)(*(_QWORD *)(v84 + 280) + 8 * v83);
-    if ( v102 )
+    v100 = *(_QWORD *)(*(_QWORD *)(v84 + 280) + 8 * v83);
+    if ( v100 )
     {
-      *(_QWORD *)&v100 = *((_QWORD *)P + 9);
-      *(_QWORD *)&v114.Type = *((_QWORD *)P + 10);
+      *(_QWORD *)&v98 = *((_QWORD *)P + 9);
+      *(_QWORD *)&v112.Type = *((_QWORD *)P + 10);
       if ( (int)VidSchSubmitSignalToHwQueue(
                   1u,
-                  (__int64)&v102,
+                  (__int64)&v100,
                   1u,
-                  (char **)&v100,
+                  (char **)&v98,
                   0x80000000,
-                  (unsigned __int64 *)&v114) < 0 )
+                  (unsigned __int64 *)&v112) < 0 )
       {
-        v85 = 26581LL;
         WdLogSingleEntry1(1LL, 26581LL);
-        v88 = L"VidSchSubmitSignalToHwQueue failed";
 LABEL_140:
-        DxgkLogInternalTriageEvent(v86, 0x40000LL, v87, (__int64)v88, v85, 0LL, 0LL, 0LL);
+        DxgkLogInternalTriageEvent(v85, 0x40000LL, v86);
       }
     }
     else
     {
-      v112[0] = VidSchGetPagingContext(v84, v83);
-      v111 = *((_QWORD *)P + 9);
-      v110 = *((_QWORD *)P + 10);
-      if ( (int)VidSchSignalSyncObjectsFromGpu(0, 0LL, 1, v112, 1u, (__int64)&v111, 0x80000000, &v110, 0) < 0 )
+      v110[0] = VidSchGetPagingContext(v84, v83);
+      v109 = *((_QWORD *)P + 9);
+      v108 = *((_QWORD *)P + 10);
+      if ( (int)VidSchSignalSyncObjectsFromGpu(0, 0LL, 1, v110, 1u, (__int64)&v109, 0x80000000, &v108, 0) < 0 )
       {
-        v85 = 26609LL;
         WdLogSingleEntry1(1LL, 26609LL);
-        v88 = L"VidSchSignalSyncObjectsFromGpu failed";
         goto LABEL_140;
       }
     }
@@ -785,19 +779,19 @@ LABEL_140:
     (VIDMM_DEVICE_COMMAND_UPDATEGPUVA *)P,
     (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)v12);
 LABEL_142:
-  v89 = 0;
-  if ( !v115 )
+  v87 = 0;
+  if ( !v113 )
   {
-    v89 = v10;
+    v87 = v10;
   }
-  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v106);
-  if ( v108 )
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v104);
+  if ( v106 )
   {
-    LOBYTE(v90) = byte_1C0076A41;
+    LOBYTE(v88) = byte_1C0076A41;
     if ( byte_1C0076A41 < 0 )
     {
-      McTemplateK0q_EtwWriteTransfer(v90, &EventProfilerExit, v91, v106);
+      McTemplateK0q_EtwWriteTransfer(v88, &EventProfilerExit, v89, v104);
     }
   }
-  return v89;
+  return v87;
 }

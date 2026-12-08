@@ -101,7 +101,7 @@ LABEL_16:
 LABEL_17:
     if ( (v13 & 0x200A0381) != 0 || (v15 & 0xC40000) != 0 )
     {
-      WindowMargins::CheckForChanges(a1, 1LL);
+      WindowMargins::CheckForChanges(a1, 1);
     }
   }
 LABEL_6:

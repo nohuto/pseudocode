@@ -126,7 +126,7 @@ __int64 __fastcall EtwpInitializeSiloState(PESILO Silo, __int64 a2)
   CurrentThread = KeGetCurrentThread();
   v19 = (signed __int64 *)(v4 + 688);
   --CurrentThread->KernelApcDisable;
-  v20 = KeAbPreAcquire(v4 + 688, 0LL, 0LL);
+  v20 = KeAbPreAcquire(v4 + 688, 0LL);
   v21 = v20;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 688), 0LL) )
   {

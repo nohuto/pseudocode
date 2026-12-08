@@ -278,7 +278,7 @@ LABEL_16:
   if ( v8 )
   {
     ExReleaseResourceLite(*(PERESOURCE *)(v7 + 48));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     v6 = P;
   }
   if ( v6 )

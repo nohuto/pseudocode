@@ -259,7 +259,7 @@ __int64 __fastcall DXGMONITOR::_SerializeMonitor(
     *((_BYTE *)a3 + 64) = v36 != 0;
     *((_DWORD *)a3 + 18) = v49;
     v40 = 0;
-    if ( (unsigned int)Feature_ExternalBrightness__private_IsEnabledDeviceUsageNoInline(v34) )
+    if ( (unsigned int)Feature_ExternalBrightness__private_IsEnabledDeviceUsageNoInline() )
     {
       v39 = (DxgMonitor::MonitorColorState *)*((_QWORD *)this + 28);
       DxgMonitor::MonitorColorState::GetExternalBrightnessPolicy(

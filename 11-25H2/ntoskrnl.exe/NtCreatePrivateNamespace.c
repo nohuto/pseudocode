@@ -133,7 +133,7 @@ NTSTATUS NtCreatePrivateNamespace(
               CurrentThread = KeGetCurrentThread();
               --CurrentThread->KernelApcDisable;
               v21 = (unsigned __int64 *)(CurrentServerSiloGlobals + 720);
-              v22 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 720), 0LL, 0LL);
+              v22 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 720), 0LL);
               v23 = v22;
               if ( _interlockedbittestandset64((volatile signed __int32 *)CurrentServerSiloGlobals + 180, 0LL) )
               {

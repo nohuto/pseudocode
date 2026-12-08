@@ -134,15 +134,7 @@ LABEL_11:
   }
   _InterlockedIncrement(&dword_1C00768E8);
   WdLogSingleEntry1(6LL, 2978LL);
-  DxgkLogInternalTriageEvent(
-    v16,
-    262145LL,
-    v17,
-    (__int64)L"Unable to find a contiguous region in memory as a temporary location for displaying resource.",
-    2978LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v16, 262145LL, v17);
 LABEL_15:
   ExReleasePushLockExclusiveEx((PULONG_PTR)(QuadPart + 520), 0);
   KeLeaveCriticalRegion();

@@ -19,17 +19,16 @@ __int64 __fastcall UserCommitDesktopMemory(__int64 a1, __int64 *a2, __int64 *a3)
   _QWORD *i; // rcx
   __int64 v13; // rcx
   __int64 k; // rbx
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // rax
-  _DWORD v18[2]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v15; // rcx
+  __int64 v16; // rax
+  _DWORD v17[2]; // [rsp+20h] [rbp-28h] BYREF
   __int64 CurrentProcess; // [rsp+28h] [rbp-20h]
-  __int64 v20; // [rsp+30h] [rbp-18h]
-  int v21; // [rsp+38h] [rbp-10h]
-  int v22; // [rsp+3Ch] [rbp-Ch]
-  int v23; // [rsp+68h] [rbp+20h] BYREF
+  __int64 v19; // [rsp+30h] [rbp-18h]
+  int v20; // [rsp+38h] [rbp-10h]
+  int v21; // [rsp+3Ch] [rbp-Ch]
+  int v22; // [rsp+68h] [rbp+20h] BYREF
 
-  v23 = 0;
+  v22 = 0;
   if ( PsIsSystemThread(KeGetCurrentThread()) )
   {
     v11 = grpWinStaList;
@@ -54,10 +53,10 @@ LABEL_17:
     {
       return 3221225495LL;
     }
-    result = CommitReadOnlyMemory(i[16], (__int64)a3, (unsigned int)(*(_DWORD *)a2 - a1), (__int64)&v23);
+    result = CommitReadOnlyMemory(i[16], (__int64)a3, (unsigned int)(*(_DWORD *)a2 - a1), (__int64)&v22);
     if ( (int)result >= 0 )
     {
-      *a2 += v23;
+      *a2 += v22;
     }
   }
   else
@@ -100,22 +99,22 @@ LABEL_26:
       {
         return 3221225495LL;
       }
-      v18[1] = 0;
-      v18[0] = 1;
-      v21 = 0;
+      v17[1] = 0;
+      v17[0] = 1;
+      v20 = 0;
       CurrentProcess = PsGetCurrentProcess(v13, v8);
-      v20 = k;
-      v22 = 1;
-      if ( (int)MapDesktop((__int64)v18, v15) < 0 )
+      v19 = k;
+      v21 = 1;
+      if ( (int)MapDesktop((__int64)v17) < 0 )
       {
         return 3221225495LL;
       }
-      v17 = PsGetCurrentProcessWin32Process(v16);
-      if ( v17 )
+      v16 = PsGetCurrentProcessWin32Process(v15);
+      if ( v16 )
       {
-        v17 &= -(__int64)(*(_QWORD *)v17 != 0LL);
+        v16 &= -(__int64)(*(_QWORD *)v16 != 0LL);
       }
-      if ( !GetDesktopView(v17, k) )
+      if ( !GetDesktopView(v16, k) )
       {
         return 3221225495LL;
       }

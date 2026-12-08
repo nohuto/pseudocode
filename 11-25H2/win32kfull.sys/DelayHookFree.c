@@ -12,23 +12,25 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-void __fastcall DelayHookFree(struct tagHOOK *a1)
+void __fastcall DelayHookFree(struct tagHOOK *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  int v3; // eax
-  __int64 v4; // rax
-  struct tagTHREADINFO *v5; // rax
-  __int64 v6; // rcx
-  _BYTE v7[48]; // [rsp+28h] [rbp-40h] BYREF
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  int v6; // eax
+  __int64 v7; // rax
+  struct tagTHREADINFO *v8; // rax
+  __int64 v9; // rcx
+  _BYTE v10[48]; // [rsp+28h] [rbp-40h] BYREF
 
-  UserSessionState = W32GetUserSessionState();
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( !ExIsResourceAcquiredSharedLite(*(PERESOURCE *)(UserSessionState + 43512)) )
   {
     __int2c();
   }
-  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v7);
-  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v7);
-  if ( !*(_DWORD *)(W32GetUserSessionState() + 20944) && !IS_USERCRIT_OWNED_SHAREDONLY() )
+  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v10);
+  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v10);
+  if ( !*(_DWORD *)(W32GetUserSessionState(v5, v4) + 20944) && !IS_USERCRIT_OWNED_SHAREDONLY() )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 3764);
   }
@@ -40,20 +42,20 @@ void __fastcall DelayHookFree(struct tagHOOK *a1)
   {
     MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 3766);
   }
-  v3 = *((_DWORD *)a1 + 16);
-  if ( (v3 & 0x1000) == 0 )
+  v6 = *((_DWORD *)a1 + 16);
+  if ( (v6 & 0x1000) == 0 )
   {
-    *((_DWORD *)a1 + 16) = v3 | 0x1000;
+    *((_DWORD *)a1 + 16) = v6 | 0x1000;
     _InterlockedIncrement((volatile signed __int32 *)a1 + 2);
-    v4 = _HMPheFromObjectWorker((__int64)a1);
-    *(_BYTE *)(v4 + 25) &= ~2u;
-    v5 = PtiCurrent();
-    v6 = *((_QWORD *)v5 + 137);
-    if ( v6 )
+    v7 = _HMPheFromObjectWorker((__int64)a1);
+    *(_BYTE *)(v7 + 25) &= ~2u;
+    v8 = PtiCurrent();
+    v9 = *((_QWORD *)v8 + 137);
+    if ( v9 )
     {
-      *((_QWORD *)a1 + 11) = v6;
+      *((_QWORD *)a1 + 11) = v9;
     }
-    *((_QWORD *)v5 + 137) = a1;
+    *((_QWORD *)v8 + 137) = a1;
   }
-  DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v7);
+  DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v10);
 }

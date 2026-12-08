@@ -39,7 +39,7 @@ void __fastcall AlpcpCleanupProcessViews(__int64 a1)
   --CurrentThread->KernelApcDisable;
   v4 = 0;
   v5 = 0LL;
-  v6 = KeAbPreAcquire(a1 + 1408, 0LL, 0LL);
+  v6 = KeAbPreAcquire(a1 + 1408, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {
@@ -101,7 +101,7 @@ void __fastcall AlpcpCleanupProcessViews(__int64 a1)
       AlpcpForceUnlinkSecureView(v14);
       AlpcpDereferenceBlobEx(v14, 1);
     }
-    v15 = KeAbPreAcquire((__int64)v2, 0LL, 0LL);
+    v15 = KeAbPreAcquire((__int64)v2, 0LL);
     v16 = v15;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
     {

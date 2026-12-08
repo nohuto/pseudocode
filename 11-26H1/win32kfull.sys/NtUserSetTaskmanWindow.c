@@ -10,37 +10,35 @@
 LOGICAL NtUserSetTaskmanWindow(HWND hwnd)
 {
   __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  LOGICAL v8; // ebx
-  _BYTE v10[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-10h]
+  __int64 v3; // rax
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  LOGICAL v6; // ebx
+  _BYTE v8[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v9; // [rsp+28h] [rbp-10h]
 
   EnterCrit(0LL, 0LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v10, v2, v3, v4);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v8, v2);
   if ( hwnd )
   {
-    v5 = ValidateHwnd((__int64)hwnd);
-    if ( !v5 )
+    v3 = ValidateHwnd((__int64)hwnd);
+    if ( !v3 )
     {
-      v8 = 0;
+      v6 = 0;
       goto LABEL_4;
     }
   }
   else
   {
-    v5 = 0LL;
+    v3 = 0LL;
   }
-  v8 = SetTaskmanWindow(v5);
+  v6 = SetTaskmanWindow(v3);
 LABEL_4:
-  if ( v10[0] )
+  if ( v8[0] )
   {
-    v7 = v11;
-    --*(_DWORD *)(v11 + 28);
+    v5 = v9;
+    --*(_DWORD *)(v9 + 28);
   }
-  UserSessionSwitchLeaveCrit(v7, v6);
-  return v8;
+  UserSessionSwitchLeaveCrit(v5, v4);
+  return v6;
 }

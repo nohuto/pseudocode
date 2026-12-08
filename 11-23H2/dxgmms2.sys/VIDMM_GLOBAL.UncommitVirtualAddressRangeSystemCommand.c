@@ -40,15 +40,7 @@ __int64 __fastcall VIDMM_GLOBAL::UncommitVirtualAddressRangeSystemCommand(
     if ( !**(_QWORD **)(v2 + 16) )
     {
       WdLogSingleEntry1(1LL, 22745LL);
-      DxgkLogInternalTriageEvent(
-        v4,
-        0x40000LL,
-        v5,
-        (__int64)L"VAD was destroyed before executing UncommitVirtualAddressRange command",
-        22745LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v4, 0x40000LL, v5);
       return 0LL;
     }
     v7 = *((_QWORD *)a2 + 5);

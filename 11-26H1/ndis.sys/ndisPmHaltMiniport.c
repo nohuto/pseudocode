@@ -35,7 +35,7 @@ void __fastcall ndisPmHaltMiniport(struct _NDIS_MINIPORT_BLOCK *a1)
       (LPGUID)&WPP_6c03ac2174b73c9790cf06dcd8819b79_Traceguids,
       a1);
   }
-  NdisTraceLoggingDeviceRemoved((__int64)a1, 1u);
+  NdisTraceLoggingDeviceRemoved((__int64)a1, 1LL);
   ndisReferencePackage((struct _PKG_REF *)&ndisPkgs);
   v2 = KeAcquireSpinLockRaiseToDpc(&a1->Lock);
   a1->MiniportThread = KeGetCurrentThread();

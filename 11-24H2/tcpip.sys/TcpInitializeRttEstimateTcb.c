@@ -15,7 +15,7 @@ void __fastcall TcpInitializeRttEstimateTcb(__int64 a1)
 {
   int v2; // edi
   __int64 v3; // rax
-  __int64 (*v4)(__int64, ...); // rax
+  __int64 (__fastcall *v4)(__int64); // rax
   int PathInformation; // eax
   __int64 v6; // r8
   __int64 v7; // r9
@@ -33,7 +33,7 @@ void __fastcall TcpInitializeRttEstimateTcb(__int64 a1)
   v12[1] = *(_QWORD *)(a1 + 912);
   v3 = *(_QWORD *)(a1 + 24);
   v12[3] = 0LL;
-  v4 = *(__int64 (**)(__int64, ...))(*(_QWORD *)(v3 + 48) + 80LL);
+  v4 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(v3 + 48) + 80LL);
   if ( v4 == IpNlpQueryPathInformation )
   {
     PathInformation = IpNlpQueryPathInformation((__int64)v12);

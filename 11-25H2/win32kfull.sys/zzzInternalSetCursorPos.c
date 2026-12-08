@@ -136,7 +136,7 @@ __int64 __fastcall zzzInternalSetCursorPos(__int64 a1, __int64 a2, int a3, char 
     v51 = W32GetUserSessionState(v50, v49);
     CursorApiRouter::MovePointerAsync(v44, *(_QWORD *)(*(_QWORD *)(v51 + 44480) + 48LL), v39, v30, 1u);
     if ( (unsigned int)Feature_CursorTrailsAndMouseRestoreFix__private_IsEnabledDeviceUsageNoInline()
-      && !IsRemoteConnection() )
+      && !IsRemoteConnection(v53, v52) )
     {
       if ( *(_DWORD *)(W32GetUserSessionState(v53, v52) + 17320) )
       {

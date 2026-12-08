@@ -37,7 +37,7 @@ __int64 __fastcall FixupOverlayWindowAttributes(struct tagWND *a1)
     {
       goto LABEL_13;
     }
-    v7 = BuildHwndList(v3, (const struct tagWND *)1, 0LL, 1);
+    v7 = BuildHwndList(v3, 1, 0LL, 1);
     v8 = v7;
     if ( v7 )
     {

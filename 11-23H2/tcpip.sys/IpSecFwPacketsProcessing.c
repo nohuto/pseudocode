@@ -160,7 +160,7 @@ LABEL_23:
       goto LABEL_23;
     }
 LABEL_32:
-    IPSecCleanupPacketState((__int64)a4, 0LL);
+    IPSecCleanupPacketState((__int64)a4);
   }
 LABEL_33:
   if ( v28 )

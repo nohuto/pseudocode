@@ -19,32 +19,31 @@ __int64 __fastcall wil::ActivityBase<WindowFrameLogging,1,0,5,0,_TlgReflectorTag
   __int64 v6; // rcx
   __int64 v7; // rdi
   const struct _tlgProvider_t *v8; // rax
-  __int64 v9; // r8
-  __int64 v10; // r9
-  void *v11; // rcx
-  __int64 v12; // r8
-  const struct _tlgProvider_t *v13; // rax
-  __int64 v14; // rdi
-  __int64 v15; // rax
-  void *v16; // rcx
+  __int64 v9; // r9
+  void *v10; // rcx
+  __int64 v11; // r8
+  const struct _tlgProvider_t *v12; // rax
+  __int64 v13; // rdi
+  __int64 v14; // rax
+  void *v15; // rcx
   DWORD CurrentThreadId; // eax
-  __int64 v18; // r8
-  __int64 v19; // r9
-  int v20; // [rsp+A0h] [rbp-19h] BYREF
-  int v21; // [rsp+A4h] [rbp-15h] BYREF
-  __int64 v22; // [rsp+A8h] [rbp-11h] BYREF
-  void *v23; // [rsp+B0h] [rbp-9h] BYREF
-  const unsigned __int16 *v24; // [rsp+B8h] [rbp-1h] BYREF
-  void *v25; // [rsp+C0h] [rbp+7h] BYREF
-  const unsigned __int16 *v26; // [rsp+C8h] [rbp+Fh] BYREF
-  const unsigned __int16 *v27; // [rsp+D0h] [rbp+17h] BYREF
-  void *v28; // [rsp+D8h] [rbp+1Fh] BYREF
-  const unsigned __int16 *v29; // [rsp+E0h] [rbp+27h] BYREF
-  const unsigned __int16 *v30; // [rsp+E8h] [rbp+2Fh] BYREF
-  int v31; // [rsp+120h] [rbp+67h] BYREF
-  DWORD v32; // [rsp+128h] [rbp+6Fh] BYREF
-  void *v33; // [rsp+130h] [rbp+77h] BYREF
-  const unsigned __int16 *v34; // [rsp+138h] [rbp+7Fh] BYREF
+  __int64 v17; // r8
+  __int64 v18; // r9
+  int v19; // [rsp+A0h] [rbp-19h] BYREF
+  int v20; // [rsp+A4h] [rbp-15h] BYREF
+  __int64 v21; // [rsp+A8h] [rbp-11h] BYREF
+  void *v22; // [rsp+B0h] [rbp-9h] BYREF
+  const unsigned __int16 *v23; // [rsp+B8h] [rbp-1h] BYREF
+  void *v24; // [rsp+C0h] [rbp+7h] BYREF
+  const unsigned __int16 *v25; // [rsp+C8h] [rbp+Fh] BYREF
+  const unsigned __int16 *v26; // [rsp+D0h] [rbp+17h] BYREF
+  void *v27; // [rsp+D8h] [rbp+1Fh] BYREF
+  const unsigned __int16 *v28; // [rsp+E0h] [rbp+27h] BYREF
+  const unsigned __int16 *v29; // [rsp+E8h] [rbp+2Fh] BYREF
+  int v30; // [rsp+120h] [rbp+67h] BYREF
+  DWORD v31; // [rsp+128h] [rbp+6Fh] BYREF
+  void *v32; // [rsp+130h] [rbp+77h] BYREF
+  const unsigned __int16 *v33; // [rsp+138h] [rbp+7Fh] BYREF
 
   if ( a2 < 0 )
   {
@@ -52,73 +51,73 @@ __int64 __fastcall wil::ActivityBase<WindowFrameLogging,1,0,5,0,_TlgReflectorTag
     v6 = *(unsigned int *)(v5 + 72);
     if ( (int)v6 >= 0 || (_DWORD)v6 != *(_DWORD *)(v5 + 88) || (v7 = v5 + 80, v5 == -80) )
     {
-      v13 = WindowFrameLogging::Provider(v6);
-      v14 = (__int64)v13;
-      if ( *(_DWORD *)v13 > 2u && tlgKeywordOn((__int64)v13, 0x200000000000LL) )
+      v12 = WindowFrameLogging::Provider(v6);
+      v13 = (__int64)v12;
+      if ( *(_DWORD *)v12 > 2u && tlgKeywordOn((__int64)v12, 0x200000000000LL) )
       {
-        v15 = a1[34];
-        v16 = *(void **)(v15 + 56);
-        v34 = *(const unsigned __int16 **)(v15 + 48);
-        v33 = v16;
+        v14 = a1[34];
+        v15 = *(void **)(v14 + 56);
+        v33 = *(const unsigned __int16 **)(v14 + 48);
+        v32 = v15;
         CurrentThreadId = GetCurrentThreadId();
-        v18 = a1[34];
-        v32 = CurrentThreadId;
-        v31 = a2;
-        v22 = 0x1000000LL;
+        v17 = a1[34];
+        v31 = CurrentThreadId;
+        v30 = a2;
+        v21 = 0x1000000LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>>(
-          v14,
+          v13,
           byte_18011A30F,
-          (const GUID *)(v18 + 8),
-          v19,
-          (__int64)&v22,
+          (const GUID *)(v17 + 8),
+          v18,
+          (__int64)&v21,
+          (__int64)&v30,
           (__int64)&v31,
-          (__int64)&v32,
-          &v34,
-          &v33);
+          &v33,
+          &v32);
       }
     }
     else
     {
       v8 = WindowFrameLogging::Provider(v6);
-      if ( *(_DWORD *)v8 > 2u && tlgKeywordOn((__int64)v8, 0x200000000000LL, v9, v8) )
+      if ( *(_DWORD *)v8 > 2u && tlgKeywordOn((__int64)v8, 0x200000000000LL) )
       {
-        v11 = *(void **)(v7 + 120);
-        v12 = a1[34];
-        v24 = *(const unsigned __int16 **)(v7 + 112);
-        v32 = *(_DWORD *)(v7 + 104);
-        v25 = *(void **)(v7 + 96);
-        v26 = *(const unsigned __int16 **)(v7 + 88);
-        v31 = *(_DWORD *)(v7 + 80);
-        v27 = *(const unsigned __int16 **)(v7 + 72);
-        LODWORD(v33) = *(_DWORD *)(v7 + 32);
-        v28 = *(void **)(v7 + 24);
-        LODWORD(v34) = *(_DWORD *)v7;
-        v29 = *(const unsigned __int16 **)(v7 + 128);
-        v20 = *(_DWORD *)(v7 + 64);
-        v30 = *(const unsigned __int16 **)(v7 + 56);
-        v21 = *(_DWORD *)(v7 + 8);
-        v23 = v11;
-        v22 = 0x1000000LL;
+        v10 = *(void **)(v7 + 120);
+        v11 = a1[34];
+        v23 = *(const unsigned __int16 **)(v7 + 112);
+        v31 = *(_DWORD *)(v7 + 104);
+        v24 = *(void **)(v7 + 96);
+        v25 = *(const unsigned __int16 **)(v7 + 88);
+        v30 = *(_DWORD *)(v7 + 80);
+        v26 = *(const unsigned __int16 **)(v7 + 72);
+        LODWORD(v32) = *(_DWORD *)(v7 + 32);
+        v27 = *(void **)(v7 + 24);
+        LODWORD(v33) = *(_DWORD *)v7;
+        v28 = *(const unsigned __int16 **)(v7 + 128);
+        v19 = *(_DWORD *)(v7 + 64);
+        v29 = *(const unsigned __int16 **)(v7 + 56);
+        v20 = *(_DWORD *)(v7 + 8);
+        v22 = v10;
+        v21 = 0x1000000LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>>(
-          v10,
+          v9,
           byte_18011A38A,
-          (const GUID *)(v12 + 8),
-          v10,
-          (__int64)&v22,
+          (const GUID *)(v11 + 8),
+          v9,
           (__int64)&v21,
-          &v30,
           (__int64)&v20,
           &v29,
-          (__int64)&v34,
+          (__int64)&v19,
           &v28,
           (__int64)&v33,
           &v27,
-          (__int64)&v31,
-          &v26,
-          &v25,
           (__int64)&v32,
+          &v26,
+          (__int64)&v30,
+          &v25,
           &v24,
-          &v23);
+          (__int64)&v31,
+          &v23,
+          &v22);
       }
     }
   }

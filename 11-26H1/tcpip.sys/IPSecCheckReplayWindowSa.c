@@ -9,7 +9,7 @@
  *     WfpReportSysErrorAsNtStatus
  */
 
-__int64 __fastcall IPSecCheckReplayWindowSa(unsigned int a1, __int64 a2, _DWORD *a3)
+__int64 __fastcall IPSecCheckReplayWindowSa(__int64 a1, __int64 a2, _DWORD *a3)
 {
   int *CurrentSecurityInfo; // rax
   __int64 v5; // rcx
@@ -27,7 +27,7 @@ __int64 __fastcall IPSecCheckReplayWindowSa(unsigned int a1, __int64 a2, _DWORD 
   {
     return 0LL;
   }
-  CurrentSecurityInfo = (int *)IPSecGetCurrentSecurityInfo(a2, *(_DWORD *)(a2 + 184) - 1, a3, a1);
+  CurrentSecurityInfo = (int *)IPSecGetCurrentSecurityInfo(a2, *(_DWORD *)(a2 + 184) - 1);
   IPProtoFromTransformType = IPSecGetIPProtoFromTransformType(*CurrentSecurityInfo);
   if ( v8 )
   {

@@ -77,7 +77,7 @@ void __fastcall VidMmUnmapViewOfAllocation(struct _VIDMM_LOCAL_ALLOC *a1, void *
             {
               v15 = 0;
             }
-            DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v13, 8003LL);
+            DXGETWPROFILER_BASE::PushProfilerEntry();
             (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(*((_QWORD *)v4 + 1) + 24LL) + 64LL))(
               *(_QWORD *)(*((_QWORD *)v4 + 1) + 24LL),
               *((_QWORD *)v4 + 3));

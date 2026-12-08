@@ -271,13 +271,13 @@ LABEL_25:
   v42 = 0;
   if ( (unsigned __int64)v38 >= v43 && (unsigned __int64)v38 <= v41 )
   {
-    v42 = MiSanitizeShadowPxe(v41, (__int64)&v56);
+    v42 = MiSanitizeShadowPxe();
     updated = v56;
   }
   *v38 = (__int64)updated;
   if ( v42 )
   {
-    MiWritePteShadow((__int64)v38, (__int64)updated);
+    MiWritePteShadow((__int64)v38);
   }
   _InterlockedAnd64((volatile signed __int64 *)(v34 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( a3 )

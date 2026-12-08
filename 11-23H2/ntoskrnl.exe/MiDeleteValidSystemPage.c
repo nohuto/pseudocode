@@ -158,7 +158,7 @@ LABEL_12:
           v19 = ZeroPte | 0x8000000000000000uLL;
         }
         *(_QWORD *)a2 = v19;
-        MiWritePteShadow(a2, v19);
+        MiWritePteShadow(a2);
         goto LABEL_15;
       }
       if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
@@ -302,5 +302,5 @@ LABEL_67:
     v31 = ZeroPte | 0x8000000000000000uLL;
   }
   *(_QWORD *)a2 = v31;
-  MiWritePteShadow(a2, v31);
+  MiWritePteShadow(a2);
 }

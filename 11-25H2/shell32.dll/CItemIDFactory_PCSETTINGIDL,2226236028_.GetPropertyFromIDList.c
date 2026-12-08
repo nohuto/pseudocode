@@ -21,11 +21,7 @@ __int64 __fastcall CItemIDFactory<PCSETTINGIDL,2226236028>::GetPropertyFromIDLis
   *(_OWORD *)&a3->vt = 0LL;
   a3->bstrblobVal.pData = 0LL;
   cb = 0;
-  PropertyStorage = CItemIDFactory<PCSETTINGIDL,2226236028>::GetPropertyStorage(
-                      a1,
-                      (__int64)&cb,
-                      (__int64)a3,
-                      2147942487LL);
+  PropertyStorage = CItemIDFactory<PCSETTINGIDL,2226236028>::GetPropertyStorage(a1, (__int64)&cb);
   if ( PropertyStorage )
   {
     v5 = PSGetPropertyFromPropertyStorage((PCUSERIALIZEDPROPSTORAGE)PropertyStorage, cb, v6, a3);

@@ -46,13 +46,13 @@ const void **__fastcall std::wstring::_Copy(__int64 a1, unsigned __int64 a2, __i
   }
   try
   {
-    v9 = std::_Allocate<unsigned short>(v6 + 1, 0LL);
+    v9 = std::_Allocate<unsigned short>(v6 + 1);
   }
   catch ( ... )
   {
     try
     {
-      v17 = std::_Allocate<unsigned short>(a2 + 1, 0LL);
+      v17 = std::_Allocate<unsigned short>(a2 + 1);
     }
     catch ( ... )
     {

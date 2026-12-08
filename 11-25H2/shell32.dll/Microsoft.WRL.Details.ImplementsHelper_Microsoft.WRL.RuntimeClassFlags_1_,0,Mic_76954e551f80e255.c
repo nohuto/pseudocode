@@ -11,47 +11,46 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         __int64 a1,
         _DWORD *a2)
 {
-  __int64 v4; // r8
   unsigned int CanCastTo; // r9d
   BOOL IsEqualGUID; // eax
-  _DWORD *v7; // rcx
-  __int64 *v8; // r8
-  __int64 v9; // rax
-  _DWORD *v10; // rcx
-  _QWORD *v11; // r8
-  __int64 v12; // r10
+  _DWORD *v6; // rcx
+  __int64 *v7; // r8
+  __int64 v8; // rax
+  _DWORD *v9; // rcx
+  _QWORD *v10; // r8
+  __int64 v11; // r10
+  _DWORD *v12; // rcx
   _DWORD *v13; // rcx
-  _DWORD *v14; // rcx
-  __int64 v15; // r10
-  unsigned int v16; // r11d
+  __int64 v14; // r10
+  unsigned int v15; // r11d
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<CActivatedEventArgsBase>,Windows::ApplicationModel::Activation::IApplicationViewActivatedEventArgs,Windows::ApplicationModel::Activation::IViewSwitcherProvider,Microsoft::WRL::CloakedIid<Windows::ApplicationModel::Activation::IMultiviewActivationProperties>>::CanCastTo(
                 a1,
                 a2);
   if ( CanCastTo == -2147467262 )
   {
-    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_0c44717b_19f7_48d6_b046_cf22826eaa74, v4, 2147500034LL);
+    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_0c44717b_19f7_48d6_b046_cf22826eaa74);
     CanCastTo = 0;
     if ( IsEqualGUID )
     {
-      v9 = a1 + 216;
+      v8 = a1 + 216;
     }
     else
     {
-      if ( InlineIsEqualGUID(v7, &GUID_00000038_0000_0000_c000_000000000046, v8, 0LL)
-        || InlineIsEqualGUID(v10, &GUID_fbc93e26_a14a_4b4f_82b0_33bed920af52)
-        || InlineIsEqualGUID(v13, &GUID_0fd37ebc_9dc9_46b5_9ace_bd95d4565345) )
+      if ( InlineIsEqualGUID(v6, &GUID_00000038_0000_0000_c000_000000000046)
+        || InlineIsEqualGUID(v9, &GUID_fbc93e26_a14a_4b4f_82b0_33bed920af52)
+        || InlineIsEqualGUID(v12, &GUID_0fd37ebc_9dc9_46b5_9ace_bd95d4565345) )
       {
-        *v11 = v12;
+        *v10 = v11;
         return CanCastTo;
       }
-      if ( !InlineIsEqualGUID(v14, &GUID_2132b005_c604_4354_85bd_8f2e24181b0c) )
+      if ( !InlineIsEqualGUID(v13, &GUID_2132b005_c604_4354_85bd_8f2e24181b0c) )
       {
-        return v16;
+        return v15;
       }
-      v9 = v15 + 8;
+      v8 = v14 + 8;
     }
-    *v8 = v9;
+    *v7 = v8;
   }
   return CanCastTo;
 }

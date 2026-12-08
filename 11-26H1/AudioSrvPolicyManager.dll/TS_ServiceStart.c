@@ -35,7 +35,7 @@ void TS_ServiceStart(void)
   v7 = 0LL;
   TsSessionCreate(0, &v7);
   v1 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-  if ( *(_DWORD *)v1 > 4u && tlgKeywordOn((__int64)v1, 0x20000LL, v1) )
+  if ( *(_DWORD *)v1 > 4u && tlgKeywordOn((__int64)v1, 0x20000LL) )
   {
     LODWORD(v7) = g_MaxSessions;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(

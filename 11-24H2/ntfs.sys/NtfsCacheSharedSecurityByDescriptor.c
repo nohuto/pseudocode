@@ -149,7 +149,7 @@ volatile signed __int32 *__fastcall NtfsCacheSharedSecurityByDescriptor(
       NewSecurityDescriptor[0] = PoolWithTag + 28;
       if ( RtlNormalizeSecurityDescriptor(&Buf2, Size, NewSecurityDescriptor, (PDWORD)&Size, 0) )
       {
-        v13 = NtfsHashSecurityDescriptor(v26, Size, (unsigned int)Size);
+        v13 = NtfsHashSecurityDescriptor(v26, Size);
         v32 = v13;
         CachedSharedSecurityByHashUnsafe = FindCachedSharedSecurityByHashUnsafe((__int64)a1[6].Flink, v26, v27, v13);
         if ( CachedSharedSecurityByHashUnsafe )

@@ -61,39 +61,37 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
   __int64 v29; // rdi
   __int64 v30; // rcx
   volatile __int64 **v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // r9
   __int64 i; // rdx
-  _QWORD *v35; // rax
-  __int64 v36; // rdx
+  _QWORD *v33; // rax
+  __int64 v34; // rdx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *SchedulerAssist; // r8
-  int v40; // eax
-  bool v41; // zf
-  unsigned __int8 v42; // al
-  struct _KPRCB *v43; // r10
-  _DWORD *v44; // r9
-  int v45; // eax
+  int v38; // eax
+  bool v39; // zf
+  unsigned __int8 v40; // al
+  struct _KPRCB *v41; // r10
+  _DWORD *v42; // r9
+  int v43; // eax
   _QWORD *Pool2; // rax
-  unsigned __int8 v47; // al
-  struct _KPRCB *v48; // r9
-  _DWORD *v49; // r8
-  int v50; // eax
-  KIRQL v51; // [rsp+28h] [rbp-E0h]
-  KIRQL v52; // [rsp+28h] [rbp-E0h]
-  char v53; // [rsp+29h] [rbp-DFh]
-  void *v55; // [rsp+30h] [rbp-D8h]
-  __int64 v56; // [rsp+30h] [rbp-D8h]
-  PEX_RUNDOWN_REF v58; // [rsp+38h] [rbp-D0h]
-  _QWORD v60[10]; // [rsp+58h] [rbp-B0h] BYREF
-  _QWORD *v61; // [rsp+A8h] [rbp-60h]
+  unsigned __int8 v45; // al
+  struct _KPRCB *v46; // r9
+  _DWORD *v47; // r8
+  int v48; // eax
+  KIRQL v49; // [rsp+28h] [rbp-E0h]
+  KIRQL v50; // [rsp+28h] [rbp-E0h]
+  char v51; // [rsp+29h] [rbp-DFh]
+  void *v53; // [rsp+30h] [rbp-D8h]
+  __int64 v54; // [rsp+30h] [rbp-D8h]
+  PEX_RUNDOWN_REF v56; // [rsp+38h] [rbp-D0h]
+  _QWORD v58[10]; // [rsp+58h] [rbp-B0h] BYREF
+  _QWORD *v59; // [rsp+A8h] [rbp-60h]
   PEX_RUNDOWN_REF RunRef[8]; // [rsp+B8h] [rbp-50h] BYREF
-  _QWORD v63[8]; // [rsp+F8h] [rbp-10h] BYREF
+  _QWORD v61[8]; // [rsp+F8h] [rbp-10h] BYREF
 
   v5 = 0;
   memset(RunRef, 0, sizeof(RunRef));
-  memset(v63, 0, sizeof(v63));
+  memset(v61, 0, sizeof(v61));
   if ( a3 < 0 )
   {
     v5 = 1;
@@ -117,10 +115,10 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v40 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v7 + 1));
-            v41 = (v40 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v40;
-            if ( v41 )
+            v38 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v7 + 1));
+            v39 = (v38 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v38;
+            if ( v39 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
             }
@@ -134,17 +132,17 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
     KxReleaseSpinLock(v6);
     if ( (_DWORD)KiIrqlFlags )
     {
-      v42 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v42 <= 0xFu && (unsigned __int8)v7 <= 0xFu && v42 >= 2u )
+      v40 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v40 <= 0xFu && (unsigned __int8)v7 <= 0xFu && v40 >= 2u )
       {
-        v43 = KeGetCurrentPrcb();
-        v44 = v43->SchedulerAssist;
-        v45 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v7 + 1));
-        v41 = (v45 & v44[5]) == 0;
-        v44[5] &= v45;
-        if ( v41 )
+        v41 = KeGetCurrentPrcb();
+        v42 = v41->SchedulerAssist;
+        v43 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v7 + 1));
+        v39 = (v43 & v42[5]) == 0;
+        v42[5] &= v43;
+        if ( v39 )
         {
-          KiRemoveSystemWorkPriorityKick(v43);
+          KiRemoveSystemWorkPriorityKick(v41);
         }
       }
     }
@@ -159,7 +157,7 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
     RunRef[v9] = v11;
     if ( v11 )
     {
-      v63[v9] = v11[2].Count;
+      v61[v9] = v11[2].Count;
     }
     ++v9;
     --v10;
@@ -171,11 +169,11 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
     goto LABEL_24;
   }
   v12 = 0LL;
-  v55 = 0LL;
+  v53 = 0LL;
   v13 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)a1 + 187);
   v14 = *((_QWORD *)a1 + 160);
   v15 = v13;
-  v51 = v13;
+  v49 = v13;
   if ( (volatile signed __int64 *)v14 == a1 + 160 )
   {
     goto LABEL_22;
@@ -193,22 +191,22 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
         {
           while ( 1 )
           {
-            v58 = RunRef[(unsigned __int16)v12];
-            if ( v58 )
+            v56 = RunRef[(unsigned __int16)v12];
+            if ( v56 )
             {
-              v53 = 0;
+              v51 = 0;
               v31 = (volatile __int64 **)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
               KxAcquireQueuedSpinLock((__int64)v31, v31[1]);
-              for ( i = *(_QWORD *)(*(_QWORD *)(v63[(unsigned __int16)v12] + 32LL) + 8LL); i; i = *(_QWORD *)(i + 16) )
+              for ( i = *(_QWORD *)(*(_QWORD *)(v61[(unsigned __int16)v12] + 32LL) + 8LL); i; i = *(_QWORD *)(i + 16) )
               {
                 if ( (void *)i == v18 && (*(_DWORD *)(i + 48) & 0x1000000) != 0 )
                 {
-                  v53 = 1;
+                  v51 = 1;
                   break;
                 }
               }
-              KxReleaseQueuedSpinLock((signed __int64)KeGetPcr()->NtTib.ArbitraryUserPointer + 160, i, v32, v33);
-              if ( v53 == 1 && v55 != v18 )
+              KxReleaseQueuedSpinLock((signed __int64)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
+              if ( v51 == 1 && v53 != v18 )
               {
                 break;
               }
@@ -219,7 +217,7 @@ void __fastcall IoBoostThreadIoPriority(volatile signed __int64 *a1, int a2, int
               goto LABEL_19;
             }
           }
-          v55 = v18;
+          v53 = v18;
           if ( v8 >= 2 )
           {
             Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x30uLL, 'CBoI');
@@ -229,9 +227,9 @@ LABEL_19:
               v12 = 0LL;
               goto LABEL_20;
             }
-            Pool2[4] = v61;
-            v61 = Pool2;
-            *Pool2 = v58;
+            Pool2[4] = v59;
+            v59 = Pool2;
+            *Pool2 = v56;
             *((_DWORD *)Pool2 + 6) = a2;
             *((_WORD *)Pool2 + 20) = v12;
             Pool2[1] = v18;
@@ -239,13 +237,13 @@ LABEL_19:
           }
           else
           {
-            v36 = 6LL * v8;
-            v60[v36] = v58;
-            LOWORD(v60[v36 + 5]) = v12;
-            v60[v36 + 1] = v18;
-            v60[v36 + 2] = a1;
-            LODWORD(v60[v36 + 3]) = a2;
-            v60[v36 + 4] = 0LL;
+            v34 = 6LL * v8;
+            v58[v34] = v56;
+            LOWORD(v58[v34 + 5]) = v12;
+            v58[v34 + 1] = v18;
+            v58[v34 + 2] = a1;
+            LODWORD(v58[v34 + 3]) = a2;
+            v58[v34 + 4] = 0LL;
           }
           ++v8;
           ObfReferenceObjectWithTag(v18, 'tlfD');
@@ -266,22 +264,22 @@ LABEL_20:
     v14 = *(_QWORD *)v14;
   }
   while ( (volatile signed __int64 *)v14 != a1 + 160 );
-  v15 = v51;
+  v15 = v49;
 LABEL_22:
   KxReleaseSpinLock(a1 + 187);
   if ( (_DWORD)KiIrqlFlags )
   {
-    v47 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v47 <= 0xFu && v15 <= 0xFu && v47 >= 2u )
+    v45 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v45 <= 0xFu && v15 <= 0xFu && v45 >= 2u )
     {
-      v48 = KeGetCurrentPrcb();
-      v49 = v48->SchedulerAssist;
-      v50 = ~(unsigned __int16)(-1LL << (v15 + 1));
-      v41 = (v50 & v49[5]) == 0;
-      v49[5] &= v50;
-      if ( v41 )
+      v46 = KeGetCurrentPrcb();
+      v47 = v46->SchedulerAssist;
+      v48 = ~(unsigned __int16)(-1LL << (v15 + 1));
+      v39 = (v48 & v47[5]) == 0;
+      v47[5] &= v48;
+      if ( v39 )
       {
-        KiRemoveSystemWorkPriorityKick(v48);
+        KiRemoveSystemWorkPriorityKick(v46);
       }
     }
   }
@@ -292,7 +290,7 @@ LABEL_22:
   }
 LABEL_24:
   v19 = 0;
-  v56 = 0LL;
+  v54 = 0LL;
   while ( 2 )
   {
     v20 = *(__int64 *)((char *)RunRef + v12);
@@ -301,8 +299,8 @@ LABEL_24:
       goto LABEL_26;
     }
     v28 = KeAcquireQueuedSpinLock(0xAuLL);
-    v52 = v28;
-    v29 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)((char *)v63 + v12) + 32LL) + 8LL);
+    v50 = v28;
+    v29 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)((char *)v61 + v12) + 32LL) + 8LL);
     if ( !v29 )
     {
       goto LABEL_49;
@@ -316,24 +314,24 @@ LABEL_24:
       if ( v8 < 2 )
       {
         v30 = 6LL * v8;
-        LODWORD(v60[v30 + 3]) = a2;
-        v60[v30 + 4] = 0LL;
-        v60[v30] = v20;
-        LOWORD(v60[v30 + 5]) = v19;
-        v60[v30 + 1] = v29;
-        v60[v30 + 2] = a1;
+        LODWORD(v58[v30 + 3]) = a2;
+        v58[v30 + 4] = 0LL;
+        v58[v30] = v20;
+        LOWORD(v58[v30 + 5]) = v19;
+        v58[v30 + 1] = v29;
+        v58[v30 + 2] = a1;
         goto LABEL_46;
       }
-      v35 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x30uLL, 'CBoI');
-      if ( v35 )
+      v33 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x30uLL, 'CBoI');
+      if ( v33 )
       {
-        v35[4] = v61;
-        v61 = v35;
-        *v35 = v20;
-        *((_WORD *)v35 + 20) = v19;
-        v35[1] = v29;
-        v35[2] = a1;
-        *((_DWORD *)v35 + 6) = a2;
+        v33[4] = v59;
+        v59 = v33;
+        *v33 = v20;
+        *((_WORD *)v33 + 20) = v19;
+        v33[1] = v29;
+        v33[2] = a1;
+        *((_DWORD *)v33 + 6) = a2;
 LABEL_46:
         ObfReferenceObjectWithTag((PVOID)v29, 'tlfD');
         ObfReferenceObjectWithTag((PVOID)a1, 'tlfD');
@@ -348,14 +346,14 @@ LABEL_47:
       }
       break;
     }
-    v12 = v56;
-    v28 = v52;
+    v12 = v54;
+    v28 = v50;
 LABEL_49:
     KeReleaseQueuedSpinLock(0xAuLL, v28);
 LABEL_26:
     ++v19;
     v12 += 8LL;
-    v56 = v12;
+    v54 = v12;
     if ( v19 < 8u )
     {
       continue;
@@ -371,12 +369,12 @@ LABEL_29:
   {
     if ( j >= 2u )
     {
-      v22 = v61;
-      v61 = (_QWORD *)v61[4];
+      v22 = v59;
+      v59 = (_QWORD *)v59[4];
     }
     else
     {
-      v22 = &v60[6 * j];
+      v22 = &v58[6 * j];
     }
     (*(void (__fastcall **)(_QWORD, _QWORD *, _QWORD))(*v22 + 8LL))(*v22, v22 + 1, 0LL);
     if ( j >= 2u )

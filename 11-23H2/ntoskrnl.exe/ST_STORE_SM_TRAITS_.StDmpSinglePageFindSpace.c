@@ -18,7 +18,7 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmpSinglePageFindSpace(
 {
   __int64 v7; // rsi
   int v9; // edx
-  unsigned __int16 *Compact; // rax
+  _WORD *Compact; // rax
   __int64 v11; // rax
   __int64 result; // rax
   int v13; // r8d

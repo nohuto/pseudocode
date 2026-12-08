@@ -137,7 +137,7 @@ LABEL_8:
       }
       if ( CpcRegisterIsSupportedEx(v10 + 344) )
       {
-        WriteGenAddrMaybeHiddenEx(a1, v17, 1LL);
+        WriteGenAddrMaybeHiddenEx(a1, v17, 1uLL);
       }
       v18 = *(unsigned __int8 **)(v10 + 536);
       if ( v18 )

@@ -108,19 +108,18 @@
  */
 
 LeaveEnterCritProperDisposition *__fastcall LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition(
-        LeaveEnterCritProperDisposition *this,
-        __int64 a2)
+        LeaveEnterCritProperDisposition *this)
 {
-  PERESOURCE *v3; // rax
-  char v4; // bl
+  PERESOURCE *v2; // rax
+  char v3; // bl
 
-  v3 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(this, a2);
-  v4 = 1;
-  if ( ExIsResourceAcquiredExclusiveLite(*v3) == 1 || !IS_USERCRIT_OWNED_AT_ALL() )
+  v2 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  v3 = 1;
+  if ( ExIsResourceAcquiredExclusiveLite(*v2) == 1 || !IS_USERCRIT_OWNED_AT_ALL() )
   {
-    v4 = 0;
+    v3 = 0;
   }
-  *(_BYTE *)this = v4;
+  *(_BYTE *)this = v3;
   UserSessionSwitchLeaveCrit();
   return this;
 }

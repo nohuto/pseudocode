@@ -14,7 +14,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 {
   _DWORD *v2; // rcx
   __int64 v3; // r8
-  __int64 *v4; // r10
+  _QWORD *v4; // r10
   _DWORD *v5; // rcx
   _DWORD *v6; // r9
   _DWORD *v7; // rcx
@@ -23,19 +23,19 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _DWORD *v10; // rcx
   _DWORD *v11; // r9
 
-  if ( !InlineIsEqualGUID(a2, &GUID_9230a21d_831d_414f_87f1_f0131a16a75a, a1)
-    && !InlineIsEqualGUID(v2, &GUID_79eaeb1a_4280_4be7_b345_9f7a790149f5, v3 + 8) )
+  if ( !InlineIsEqualGUID(a2, &GUID_9230a21d_831d_414f_87f1_f0131a16a75a)
+    && !InlineIsEqualGUID(v2, &GUID_79eaeb1a_4280_4be7_b345_9f7a790149f5) )
   {
     v3 += 8LL;
     if ( (*v6 != -1272435583
        || v6[1] != *(_DWORD *)&GUID_b4282c81_a540_4f5c_b46e_449970e517a8.Data2
        || v6[2] != *(_DWORD *)GUID_b4282c81_a540_4f5c_b46e_449970e517a8.Data4
        || v6[3] != *(_DWORD *)&GUID_b4282c81_a540_4f5c_b46e_449970e517a8.Data4[4])
-      && !InlineIsEqualGUID(v5, &GUID_be4d17af_f213_4ed0_b92b_33a17d72d96d, v3)
-      && !InlineIsEqualGUID(v7, &GUID_7ae7a925_240e_4f93_9f3b_87d346eb1835, v3 + 8)
-      && !InlineIsEqualGUID(v8, &GUID_0edf3272_236c_4754_865e_81f6b2040b56, v3 + 8)
-      && !InlineIsEqualGUID(v9, &GUID_35f1648c_265f_402c_b575_c9a325451df5, v3 + 8)
-      && !InlineIsEqualGUID(v10, &GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e, v3 + 8) )
+      && !InlineIsEqualGUID(v5, &GUID_be4d17af_f213_4ed0_b92b_33a17d72d96d)
+      && !InlineIsEqualGUID(v7, &GUID_7ae7a925_240e_4f93_9f3b_87d346eb1835)
+      && !InlineIsEqualGUID(v8, &GUID_0edf3272_236c_4754_865e_81f6b2040b56)
+      && !InlineIsEqualGUID(v9, &GUID_35f1648c_265f_402c_b575_c9a325451df5)
+      && !InlineIsEqualGUID(v10, &GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e) )
     {
       return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Internal::Shell::ViewManagerInterop::IViewRecoveryState,IFramedViewWrapper,Microsoft::WRL::FtmBase>::CanCastTo(
                v3 + 8,

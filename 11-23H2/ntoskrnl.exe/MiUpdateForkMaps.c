@@ -37,7 +37,7 @@ ULONG_PTR __fastcall MiUpdateForkMaps(__int64 *a1, __int64 a2, __int64 a3, _QWOR
   ULONG_PTR v27; // [rsp+38h] [rbp-50h]
   __int128 v28; // [rsp+40h] [rbp-48h] BYREF
   __int128 v29; // [rsp+50h] [rbp-38h] BYREF
-  __int64 *v30; // [rsp+98h] [rbp+10h] BYREF
+  unsigned __int64 *v30; // [rsp+98h] [rbp+10h] BYREF
   _QWORD *v31; // [rsp+A8h] [rbp+20h]
 
   v31 = a4;
@@ -85,7 +85,7 @@ ULONG_PTR __fastcall MiUpdateForkMaps(__int64 *a1, __int64 a2, __int64 a3, _QWOR
       v21 = 3LL;
       do
       {
-        v30 = (__int64 *)(MiMapSinglePage(a1[7], v18, 1073741856, 0) + 8LL * ((*(_DWORD *)v17 >> 3) & 0x1FF));
+        v30 = (unsigned __int64 *)(MiMapSinglePage(a1[7], v18, 1073741856, 0) + 8LL * ((*(_DWORD *)v17 >> 3) & 0x1FF));
         v22 = MI_READ_PTE_LOCK_FREE((unsigned __int64)v30);
         v26 = v22;
         v23 = v22;

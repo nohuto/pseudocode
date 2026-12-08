@@ -57,7 +57,7 @@ LABEL_31:
     v11 = (ShellWindowManagement *)*((_QWORD *)a1 + 14);
     if ( v11 )
     {
-      v12 = BuildHwndList(v11, (const struct tagWND *)3, (__int64)v5, 1);
+      v12 = BuildHwndList(v11, 3, (__int64)v5, 1);
       v13 = v12;
       if ( v12 )
       {

@@ -629,6 +629,6 @@ LABEL_188:
     return (unsigned int)v48;
   }
 LABEL_192:
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+  invalid_parameter();
   return 0xFFFFFFFFLL;
 }

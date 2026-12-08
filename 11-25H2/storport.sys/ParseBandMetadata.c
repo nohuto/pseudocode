@@ -19,12 +19,11 @@ __int64 __fastcall ParseBandMetadata(int **a1, __int64 a2, __int64 a3, __int64 a
   int v10; // r9d
   size_t v11; // r8
   unsigned int v12; // r9d
-  __int64 v13; // rdx
   const void *TokenData; // rax
-  size_t v15; // r8
-  char v16; // r8
-  int v17; // r9d
-  __int64 v19; // [rsp+20h] [rbp-18h]
+  size_t v14; // r8
+  char v15; // r8
+  int v16; // r9d
+  __int64 v18; // [rsp+20h] [rbp-18h]
 
   v5 = (unsigned int *)(a3 + 12);
   v6 = 0;
@@ -39,9 +38,9 @@ __int64 __fastcall ParseBandMetadata(int **a1, __int64 a2, __int64 a3, __int64 a
         *(_DWORD *)(a3 + 8),
         *v5);
     }
-    v16 = 1;
-    v17 = *(_DWORD *)(a3 + 8);
-    v19 = *v5;
+    v15 = 1;
+    v16 = *(_DWORD *)(a3 + 8);
+    v18 = *v5;
     goto LABEL_17;
   }
   v9 = *(_QWORD *)(a3 + 16);
@@ -52,12 +51,12 @@ __int64 __fastcall ParseBandMetadata(int **a1, __int64 a2, __int64 a3, __int64 a
     {
       WPP_SF_d(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_049e0c7a54583f65b6c0044bb56b30ca_Traceguids, v10);
     }
-    v16 = 2;
-    v19 = 0LL;
-    v17 = *(_DWORD *)(v9 + 8);
+    v15 = 2;
+    v18 = 0LL;
+    v16 = *(_DWORD *)(v9 + 8);
 LABEL_17:
     v6 = -1073741435;
-    TcglibEalLogError(*a1, "ErrInvalidBandMetadata", v16, v17, v19, 0LL);
+    TcglibEalLogError(*a1, "ErrInvalidBandMetadata", v15, v16, v18, 0LL);
     return v6;
   }
   v11 = *(unsigned int *)(a4 + 24);
@@ -65,8 +64,8 @@ LABEL_17:
   if ( v12 <= (unsigned int)v11 )
   {
     memset_0(*(void **)(a4 + 16), 0, v11);
-    TokenData = (const void *)GetTokenData(v9, v13, *(unsigned int *)(v9 + 12));
-    memmove(*(void **)(a4 + 16), TokenData, v15);
+    TokenData = (const void *)GetTokenData(v9);
+    memmove(*(void **)(a4 + 16), TokenData, v14);
     *(_DWORD *)(a4 + 24) = *(_DWORD *)(v9 + 12);
   }
   else

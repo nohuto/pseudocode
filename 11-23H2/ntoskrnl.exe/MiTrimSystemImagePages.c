@@ -76,7 +76,7 @@ LABEL_9:
       *v5 = v9;
       if ( v12 )
       {
-        MiWritePteShadow((__int64)v5, v9);
+        MiWritePteShadow((__int64)v5);
       }
       v13 = 0LL;
       v21 = 0;

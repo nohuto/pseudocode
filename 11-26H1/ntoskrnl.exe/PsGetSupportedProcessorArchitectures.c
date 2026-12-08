@@ -21,7 +21,7 @@ __int64 __fastcall PsGetSupportedProcessorArchitectures(
   unsigned int v11; // ecx
   unsigned int v12; // ecx
 
-  IsMachineSupported = PsWow64IsMachineSupported(0x14Cu, a2);
+  IsMachineSupported = PsWow64IsMachineSupported(332);
   v9 = IsMachineSupported != 0 ? 12 : 8;
   *a4 = v9;
   if ( v9 > a3 )

@@ -8,7 +8,7 @@
  *     ExpressDetermineSlotNumber
  */
 
-BOOLEAN __fastcall PciEtwLogDeviceSriovProbedBars(__int64 a1)
+BOOLEAN __fastcall PciEtwLogDeviceSriovProbedBars(int *a1)
 {
   BOOLEAN result; // al
   __int64 v3; // rcx
@@ -23,7 +23,7 @@ BOOLEAN __fastcall PciEtwLogDeviceSriovProbedBars(__int64 a1)
   __int64 v12; // rcx
   __int64 v13; // r8
   __int64 v14; // rax
-  __int64 v15; // rcx
+  int *v15; // rcx
   int v16; // eax
   __int64 v17; // rcx
   bool v18; // zf
@@ -82,12 +82,12 @@ BOOLEAN __fastcall PciEtwLogDeviceSriovProbedBars(__int64 a1)
   {
     return result;
   }
-  v3 = *(_QWORD *)(a1 + 216);
+  v3 = *((_QWORD *)a1 + 27);
   if ( !v3 || !*(_WORD *)(v3 + 400) )
   {
     return result;
   }
-  v4 = *(_DWORD *)a1;
+  v4 = *a1;
   v5 = 1147757392;
   HIBYTE(v23[0].Size) = -1;
   v6 = 0LL;
@@ -97,25 +97,25 @@ BOOLEAN __fastcall PciEtwLogDeviceSriovProbedBars(__int64 a1)
   switch ( v4 )
   {
     case 1147757392:
-      ExpressDetermineSlotNumber(v3, (_DWORD *)&v23[0].Ptr + 1, a1, 1114202960LL);
+      ExpressDetermineSlotNumber(v3, (_DWORD *)&v23[0].Ptr + 1);
       break;
     case 1114202960:
-      v9 = *(_QWORD *)(a1 + 312);
+      v9 = *((_QWORD *)a1 + 39);
       if ( v9 )
       {
-        if ( !*(_QWORD *)(a1 + 176) )
+        if ( !*((_QWORD *)a1 + 22) )
         {
           v6 = 0LL;
 LABEL_14:
-          HIBYTE(v23[0].Size) = *(_BYTE *)(a1 + 324);
+          HIBYTE(v23[0].Size) = *((_BYTE *)a1 + 324);
           break;
         }
         v6 = *(_QWORD *)(v9 + 64);
-        v10 = *(_QWORD *)(a1 + 176);
+        v10 = *((_QWORD *)a1 + 22);
       }
       else
       {
-        v10 = *(_QWORD *)(a1 + 176);
+        v10 = *((_QWORD *)a1 + 22);
         v6 = 0LL;
         if ( !v10 )
         {
@@ -137,7 +137,7 @@ LABEL_14:
       }
       break;
     case 1382638416:
-      v13 = *(_QWORD *)(a1 + 48);
+      v13 = *((_QWORD *)a1 + 6);
       if ( v13 )
       {
         v6 = *(_QWORD *)(v13 + 64);
@@ -166,10 +166,10 @@ LABEL_14:
       }
     }
   }
-  else if ( *(_DWORD *)a1 == v8 && !*(_QWORD *)(a1 + 176) )
+  else if ( *a1 == v8 && !*((_QWORD *)a1 + 22) )
   {
-    LODWORD(v23[0].Ptr) = (unsigned __int16)(*(_DWORD *)(a1 + 324) >> 8);
-    LOBYTE(v23[0].Size) = *(_BYTE *)(a1 + 324);
+    LODWORD(v23[0].Ptr) = (unsigned __int16)((unsigned int)a1[81] >> 8);
+    LOBYTE(v23[0].Size) = *((_BYTE *)a1 + 324);
   }
   *(_QWORD *)&UserData.Size = 4LL;
   UserData.Ptr = (unsigned __int64)v23;
@@ -180,7 +180,7 @@ LABEL_14:
   v29 = (char *)&v23[0].Size + 2;
   v31 = (char *)&v23[0].Size + 3;
   v33 = (char *)&v23[0].Ptr + 4;
-  v16 = *(_DWORD *)a1;
+  v16 = *a1;
   v28 = 1LL;
   v30 = 1LL;
   v32 = 1LL;
@@ -189,14 +189,14 @@ LABEL_14:
   {
     if ( v16 == v8 )
     {
-      v17 = *(_QWORD *)(a1 + 312);
+      v17 = *((_QWORD *)a1 + 39);
       if ( !v17 )
       {
 LABEL_40:
         v15 = 0LL;
         goto LABEL_42;
       }
-      v18 = *(_QWORD *)(a1 + 176) == 0LL;
+      v18 = *((_QWORD *)a1 + 22) == 0LL;
     }
     else
     {
@@ -204,12 +204,12 @@ LABEL_40:
       {
         goto LABEL_42;
       }
-      v17 = *(_QWORD *)(a1 + 48);
+      v17 = *((_QWORD *)a1 + 6);
       v18 = v17 == 0;
     }
     if ( !v18 )
     {
-      v15 = *(_QWORD *)(v17 + 64);
+      v15 = *(int **)(v17 + 64);
       goto LABEL_42;
     }
     goto LABEL_40;
@@ -221,11 +221,11 @@ LABEL_42:
   v22[0] = 0;
   if ( v15 )
   {
-    v20 = *(_DWORD *)(v15 + 40);
-    v21[0] = *(_BYTE *)(v15 + 44);
-    v22[0] = *(_DWORD *)(v15 + 48);
+    v20 = v15[10];
+    v21[0] = *((_BYTE *)v15 + 44);
+    v22[0] = v15[12];
   }
-  v19 = *(_QWORD *)(a1 + 216);
+  v19 = *((_QWORD *)a1 + 27);
   v35 = &v20;
   v36 = 2LL;
   v37 = (char *)&v20 + 2;

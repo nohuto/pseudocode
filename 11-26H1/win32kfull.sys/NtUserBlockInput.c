@@ -10,22 +10,20 @@
 BOOL NtUserBlockInput(BOOL BlockInput)
 {
   __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  int v7; // ebx
-  _BYTE v9[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v10; // [rsp+28h] [rbp-10h]
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  int v5; // ebx
+  _BYTE v7[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v8; // [rsp+28h] [rbp-10h]
 
   EnterCrit(0LL, 0LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v9, v2, v3, v4);
-  v7 = ::BlockInput(BlockInput);
-  if ( v9[0] )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v7, v2);
+  v5 = ::BlockInput(BlockInput);
+  if ( v7[0] )
   {
-    v6 = v10;
-    --*(_DWORD *)(v10 + 28);
+    v4 = v8;
+    --*(_DWORD *)(v8 + 28);
   }
-  UserSessionSwitchLeaveCrit(v6, v5);
-  return v7;
+  UserSessionSwitchLeaveCrit(v4, v3);
+  return v5;
 }

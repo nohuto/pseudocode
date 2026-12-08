@@ -37,7 +37,7 @@ __int64 __fastcall CMouseProcessor::ForwardInputToISM(
         int a7,
         __int64 a8)
 {
-  unsigned int v8; // r13d
+  int v8; // r13d
   char v9; // si
   bool v13; // al
   __int64 v15; // rcx
@@ -85,7 +85,7 @@ __int64 __fastcall CMouseProcessor::ForwardInputToISM(
   v45 = a1;
   v46 = a5;
   v13 = v8 == 1 || v8 == 4;
-  if ( v8 - 2 > 1 && !v13 )
+  if ( (unsigned int)(v8 - 2) > 1 && !v13 )
   {
     return 1LL;
   }
@@ -234,7 +234,7 @@ __int64 __fastcall CMouseProcessor::ForwardInputToISM(
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 8757);
     }
-    return v8 - 2 > 1;
+    return (unsigned int)(v8 - 2) > 1;
   }
   else
   {

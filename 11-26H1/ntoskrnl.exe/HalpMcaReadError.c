@@ -17,273 +17,270 @@
 
 __int64 __fastcall HalpMcaReadError(int a1, void *a2, int *a3, __int64 a4, __int64 a5)
 {
-  unsigned int v5; // r13d
+  int v5; // r13d
   __int64 v6; // rdi
   unsigned __int64 v7; // rax
   unsigned int v8; // r14d
-  __int64 v9; // rdx
-  unsigned __int64 v10; // rcx
-  unsigned int v11; // r12d
-  int v12; // r15d
-  __int64 v13; // r8
-  char CpuVendor; // al
-  char v15; // r8
-  __int64 v16; // rdx
-  __int64 v17; // rax
-  __int64 v18; // r8
-  unsigned __int64 v19; // rbx
-  char v20; // r14
-  int v21; // eax
+  unsigned int v9; // r12d
+  int v10; // r15d
+  unsigned __int8 CpuVendor; // al
+  char v12; // r8
+  __int64 v13; // rdx
+  __int64 v14; // rax
+  unsigned __int64 v15; // rbx
+  char v16; // r14
+  int v17; // eax
+  unsigned __int8 v18; // al
+  char v19; // dl
+  int v20; // r8d
+  unsigned __int8 v21; // cl
   char v22; // al
-  char v23; // al
-  __int64 v24; // rax
-  bool v25; // zf
-  char v26; // al
-  unsigned __int64 v27; // rax
-  __int64 v29; // rdx
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  char v32; // al
-  __int16 v33; // [rsp+30h] [rbp-51h] BYREF
-  char v34; // [rsp+34h] [rbp-4Dh]
-  char v35; // [rsp+35h] [rbp-4Ch]
-  unsigned int v36; // [rsp+38h] [rbp-49h]
-  int v37; // [rsp+3Ch] [rbp-45h]
-  int v38; // [rsp+40h] [rbp-41h]
-  __int64 v39; // [rsp+48h] [rbp-39h] BYREF
-  __int64 v40; // [rsp+50h] [rbp-31h]
-  __int64 v41; // [rsp+58h] [rbp-29h]
-  __int128 v42; // [rsp+60h] [rbp-21h] BYREF
-  __int64 v43; // [rsp+70h] [rbp-11h]
-  int *v44; // [rsp+78h] [rbp-9h]
+  __int64 v23; // rax
+  bool v24; // zf
+  unsigned __int8 v25; // al
+  char v26; // dl
+  unsigned __int64 v27; // rcx
+  char v28; // cl
+  unsigned __int64 v29; // rax
+  unsigned __int8 v31; // al
+  __int16 v32; // [rsp+30h] [rbp-51h] BYREF
+  char v33; // [rsp+34h] [rbp-4Dh]
+  char v34; // [rsp+35h] [rbp-4Ch]
+  unsigned int v35; // [rsp+38h] [rbp-49h]
+  int v36; // [rsp+3Ch] [rbp-45h]
+  int v37; // [rsp+40h] [rbp-41h]
+  __int64 v38; // [rsp+48h] [rbp-39h] BYREF
+  __int64 v39; // [rsp+50h] [rbp-31h]
+  __int64 v40; // [rsp+58h] [rbp-29h]
+  __int128 v41; // [rsp+60h] [rbp-21h] BYREF
+  __int64 v42; // [rsp+70h] [rbp-11h]
+  int *v43; // [rsp+78h] [rbp-9h]
 
-  v41 = a4;
-  v33 = 0;
-  v43 = 0LL;
-  v5 = -1;
-  v35 = 0;
-  v6 = 0LL;
-  v44 = a3;
-  v40 = (__int64)a2;
-  v38 = a1;
-  v37 = 1;
-  v34 = 0;
+  v40 = a4;
+  v32 = 0;
   v42 = 0LL;
+  v5 = -1;
+  v34 = 0;
+  v6 = 0LL;
+  v43 = a3;
+  v39 = (__int64)a2;
+  v37 = a1;
+  v36 = 1;
+  v33 = 0;
+  v41 = 0LL;
   if ( !HalpMcaNumberOfBanks )
   {
     v7 = __readmsr(0x179u);
     HalpMcaNumberOfBanks = v7;
   }
   v8 = (unsigned __int8)HalpMcaNumberOfBanks;
-  v36 = (unsigned __int8)HalpMcaNumberOfBanks;
+  v35 = (unsigned __int8)HalpMcaNumberOfBanks;
   memset_0(a2, 0, 0x828uLL);
-  v11 = 0;
-  v12 = 2;
-  v13 = 1LL;
-  while ( v11 < v8 )
+  v9 = 0;
+  v10 = 2;
+  while ( v9 < v8 )
   {
-    v39 = 0LL;
-    CpuVendor = HalpGetCpuVendor(v10, v9, v13);
-    if ( CpuVendor == v15 && HalpMcaScalableRasSupported )
+    v38 = 0LL;
+    CpuVendor = HalpGetCpuVendor();
+    if ( CpuVendor == v12 && HalpMcaScalableRasSupported )
     {
-      v16 = 16 * v11 - 1073733631;
+      v13 = 16 * v9 - 1073733631;
     }
     else
     {
-      v16 = 4 * v11 + 1025;
+      v13 = 4 * v9 + 1025;
     }
-    v17 = guard_dispatch_icall_no_overrides(a5, v16, &v39);
-    v19 = v17;
-    if ( v17 >= 0 )
+    v14 = guard_dispatch_icall_no_overrides(a5, v13, &v38);
+    v15 = v14;
+    if ( v14 >= 0 )
     {
       goto LABEL_18;
     }
-    LOBYTE(v9) = HalpMcaRecoverySupported;
-    v20 = 0;
-    *(_QWORD *)&v42 = v17;
-    v21 = v38;
-    BYTE8(v42) = HalpMcaRecoverySupported;
-    v43 = a5;
-    HIDWORD(v42) = v11;
-    v33 = 0;
-    if ( v38 != 16 )
+    v16 = 0;
+    *(_QWORD *)&v41 = v14;
+    v17 = v37;
+    BYTE8(v41) = HalpMcaRecoverySupported;
+    v42 = a5;
+    HIDWORD(v41) = v9;
+    v32 = 0;
+    if ( v37 != 16 )
     {
-      v13 = 1LL;
-      if ( v38 == 1 )
+      v20 = 1;
+      if ( v37 == 1 )
       {
-        v26 = HalpGetCpuVendor(v10, v9, 1LL);
-        v10 = v13 & (v19 >> 61);
-        if ( v26 == (_BYTE)v13 )
+        v25 = HalpGetCpuVendor();
+        v27 = *(_QWORD *)&v20 & (v15 >> 61);
+        if ( v25 == (_BYTE)v20 )
         {
-          if ( !v10 )
+          if ( !v27 )
           {
-            if ( (_BYTE)v9 )
+            if ( v26 )
             {
-              v20 = 0;
-              if ( ((unsigned __int8)(v19 >> 44) & (unsigned __int8)v13) != 0 )
+              v16 = 0;
+              if ( ((unsigned __int8)(v15 >> 44) & (unsigned __int8)v20) != 0 )
               {
-                v20 = v13;
+                v16 = v20;
               }
             }
 LABEL_53:
-            LOBYTE(v10) = v13;
-            LOBYTE(v33) = v13;
+            v28 = v20;
+            LOBYTE(v32) = v20;
             goto LABEL_54;
           }
-          LOBYTE(v10) = 0;
-          if ( !(_BYTE)v9 )
+          v28 = 0;
+          if ( !v26 )
           {
             goto LABEL_54;
           }
-          v27 = v19 >> 57;
+          v29 = v15 >> 57;
 LABEL_51:
-          if ( ((unsigned __int8)v27 & (unsigned __int8)v13) == 0 )
+          if ( ((unsigned __int8)v29 & (unsigned __int8)v20) == 0 )
           {
-            v20 = v13;
+            v16 = v20;
             goto LABEL_53;
           }
 LABEL_54:
-          if ( (_BYTE)v10 )
+          if ( v28 )
           {
             goto LABEL_57;
           }
         }
         else
         {
-          if ( v26 == 2 )
+          if ( v25 == 2 )
           {
-            if ( !v10 )
+            if ( !v27 )
             {
               goto LABEL_53;
             }
-            LOBYTE(v10) = 0;
-            if ( !(_BYTE)v9 || ((v19 >> 57) & (unsigned __int8)v13) != 0 )
+            v28 = 0;
+            if ( !v26 || ((v15 >> 57) & (unsigned __int8)v20) != 0 )
             {
               goto LABEL_54;
             }
-            v27 = HIBYTE(v19);
+            v29 = HIBYTE(v15);
             goto LABEL_51;
           }
-          if ( !v10 )
+          if ( !v27 )
           {
 LABEL_57:
-            v5 = v11;
-            v6 = v19;
+            v5 = v9;
+            v6 = v15;
             goto LABEL_61;
           }
         }
       }
-      else if ( v38 == 17 )
+      else if ( v37 == 17 )
       {
-        v20 = v34;
-        v5 = v11;
-        v6 = v19;
+        v16 = v33;
+        v5 = v9;
+        v6 = v15;
         goto LABEL_62;
       }
 LABEL_55:
-      v8 = v36;
+      v8 = v35;
       goto LABEL_19;
     }
-    v22 = HalpGetCpuVendor(v10, v9, v18);
-    v13 = 1LL;
-    LOBYTE(v10) = v22;
-    if ( v22 == 1 )
+    v18 = HalpGetCpuVendor();
+    v20 = 1;
+    v21 = v18;
+    if ( v18 == 1 )
     {
-      HalpMcaReadErrorUncorrectedAMD((unsigned __int64 *)&v42, &v33);
-      v20 = HIBYTE(v33);
-      v23 = v33;
-      v19 = v42;
+      HalpMcaReadErrorUncorrectedAMD((unsigned __int64 *)&v41, &v32);
+      v16 = HIBYTE(v32);
+      v22 = v32;
+      v15 = v41;
     }
     else
     {
-      if ( (v19 & 0x2000000000000000LL) == 0 )
+      if ( (v15 & 0x2000000000000000LL) == 0 )
       {
         goto LABEL_55;
       }
-      v24 = (v19 >> 60) & 1;
-      if ( (_BYTE)v10 == 2 )
+      v23 = (v15 >> 60) & 1;
+      if ( v21 == 2 )
       {
-        if ( !v24 )
+        if ( !v23 )
         {
           goto LABEL_16;
         }
-        if ( (v19 & 0x200000000000000LL) == 0 && (_BYTE)v9 )
+        if ( (v15 & 0x200000000000000LL) == 0 && v19 )
         {
 LABEL_22:
-          if ( (v19 & 0x100000000000000LL) == 0 )
+          if ( (v15 & 0x100000000000000LL) == 0 )
           {
             goto LABEL_55;
           }
-          v20 = 1;
+          v16 = 1;
         }
-        LOBYTE(v33) = 1;
+        LOBYTE(v32) = 1;
         goto LABEL_30;
       }
-      if ( !v24 )
+      if ( !v23 )
       {
 LABEL_16:
-        HalpWheaWriteMsrStatus(a5, v11);
+        HalpWheaWriteMsrStatus();
 LABEL_17:
-        v8 = v36;
+        v8 = v35;
 LABEL_18:
-        v13 = 1LL;
+        v20 = 1;
         goto LABEL_19;
       }
-      if ( (v19 & 0x200000000000000LL) == 0 && (_BYTE)v9 )
+      if ( (v15 & 0x200000000000000LL) == 0 && v19 )
       {
         goto LABEL_22;
       }
-      v23 = 1;
+      v22 = 1;
     }
-    if ( !v23 )
+    if ( !v22 )
     {
       goto LABEL_17;
     }
 LABEL_30:
-    HalpMcaPopulateErrorData(a5, v11, v19, v41, v40, v37);
-    v13 = 1LL;
-    ++v37;
-    if ( v20 && v34 || v35 )
+    HalpMcaPopulateErrorData(a5, v9, v15, v40, v39, v36);
+    v20 = 1;
+    ++v36;
+    if ( v16 && v33 || v34 )
     {
       goto LABEL_55;
     }
-    v25 = v20 == 0;
-    v5 = v11;
-    v8 = v36;
-    v6 = v19;
-    if ( v25 )
-    {
-      v35 = 1;
-    }
-    else
+    v24 = v16 == 0;
+    v5 = v9;
+    v8 = v35;
+    v6 = v15;
+    if ( v24 )
     {
       v34 = 1;
     }
+    else
+    {
+      v33 = 1;
+    }
 LABEL_19:
-    v11 += v13;
+    v9 += v20;
   }
-  v20 = v34;
+  v16 = v33;
 LABEL_61:
-  v21 = v38;
+  v17 = v37;
 LABEL_62:
   if ( v5 == -1 )
   {
     return 3221226021LL;
   }
-  if ( v21 != 16 )
+  if ( v17 != 16 )
   {
     HalpMcaStuckErrorCheck(v5, v6, a5);
   }
-  HalpMcaPopulateErrorData(a5, v5, v6, v41, v40, 0);
-  v32 = HalpGetCpuVendor(v30, v29, v31);
+  HalpMcaPopulateErrorData(a5, v5, v6, v40, v39, 0);
+  v31 = HalpGetCpuVendor();
   if ( (v6 & 0x2000000000000000LL) != 0 )
   {
-    v12 = v20 == 0;
+    v10 = v16 == 0;
   }
-  else if ( v32 == 1 && HalpMcaRecoverySupported && v20 )
+  else if ( v31 == 1 && HalpMcaRecoverySupported && v16 )
   {
-    v12 = 0;
+    v10 = 0;
   }
-  *v44 = v12;
+  *v43 = v10;
   return 0LL;
 }

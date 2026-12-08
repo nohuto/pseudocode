@@ -15,9 +15,9 @@
  *     ?IsThreadHung@@YA_NPEBUtagTHREADINFO@@@Z
  */
 
-bool __fastcall IsHungWindow(const struct tagTHREADINFO **a1)
+bool __fastcall IsHungWindow(const struct tagTHREADINFO **a1, __int64 a2)
 {
-  __int64 v2; // rdx
+  __int64 v3; // rdx
 
-  return IsThreadHung(a1[2]) || IsPumpingInputMsgs((const struct tagWND *)a1, v2) == 0;
+  return IsThreadHung(a1[2], a2) || IsPumpingInputMsgs((const struct tagWND *)a1, v3) == 0;
 }

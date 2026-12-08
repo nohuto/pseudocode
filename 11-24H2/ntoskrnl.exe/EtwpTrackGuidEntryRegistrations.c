@@ -49,7 +49,7 @@ __int64 __fastcall EtwpTrackGuidEntryRegistrations(_DWORD *a1, _QWORD *a2, char 
   v4 = a2 + 83;
   v5 = a3;
   --CurrentThread->KernelApcDisable;
-  v8 = KeAbPreAcquire((__int64)(a2 + 83), 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)(a2 + 83), 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {
@@ -76,7 +76,7 @@ __int64 __fastcall EtwpTrackGuidEntryRegistrations(_DWORD *a1, _QWORD *a2, char 
             v13 = (__int64)(v11 - 2);
             --v12->KernelApcDisable;
             v14 = (unsigned __int64 *)(v11[2] + 664LL);
-            v15 = KeAbPreAcquire((__int64)v14, 0LL, 0LL);
+            v15 = KeAbPreAcquire((__int64)v14, 0LL);
             v16 = v15;
             if ( _interlockedbittestandset64((volatile signed __int32 *)v14, 0LL) )
             {

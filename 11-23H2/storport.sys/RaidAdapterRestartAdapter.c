@@ -18,10 +18,10 @@ __int64 __fastcall RaidAdapterRestartAdapter(__int64 a1)
   v1 = a1 + 336;
   if ( (unsigned int)RaidIsAdapterControlSupported(a1, 4) )
   {
-    RaCallMiniportAdapterControl(v1, 4LL, 0LL);
+    RaCallMiniportAdapterControl(v1);
   }
   v3 = RaidAdapterAcquireInterruptLock(a1);
-  v4 = RaCallMiniportAdapterControl(v1, 2LL, 0LL);
+  v4 = RaCallMiniportAdapterControl(v1);
   if ( v4 >= 0 )
   {
     *(_BYTE *)(a1 + 104) |= 1u;

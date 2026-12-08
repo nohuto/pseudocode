@@ -31,7 +31,7 @@ LABEL_5:
   if ( !Buffer )
   {
 LABEL_11:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return -1;
   }
   File._cnt = 0x7FFFFFFF;

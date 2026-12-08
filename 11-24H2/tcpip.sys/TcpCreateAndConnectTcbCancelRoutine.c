@@ -14,7 +14,6 @@ __int64 __fastcall TcpCreateAndConnectTcbCancelRoutine(__int64 a1, __int64 a2)
   _QWORD *v6; // rax
   __int64 v7; // rbx
   int v8; // eax
-  __int64 v9; // rdx
   TABLE_SEARCH_RESULT SearchResult; // [rsp+48h] [rbp+10h] BYREF
   PVOID NodeOrParent; // [rsp+50h] [rbp+18h] BYREF
   __int64 Buffer; // [rsp+58h] [rbp+20h] BYREF
@@ -58,6 +57,6 @@ LABEL_8:
   KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v4);
 LABEL_10:
   KeReleaseSpinLock((PKSPIN_LOCK)v7, v5);
-  TcpDereferenceTcb(v7, v9);
+  TcpDereferenceTcb(v7);
   return 0LL;
 }

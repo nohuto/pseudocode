@@ -19,16 +19,8 @@
 __int64 __fastcall HalpInterruptInitSystem(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
   unsigned int v4; // ebx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rcx
+  __int64 v5; // rcx
   __int64 result; // rax
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
 
   v4 = 0;
   if ( (int)a1 > 16 )
@@ -37,8 +29,8 @@ __int64 __fastcall HalpInterruptInitSystem(__int64 a1, __int64 a2, __int64 a3, _
     {
       case 0x11:
         HalpPreAllocateKInterrupts();
-        HalpInitializeInterruptsBspLate(v6, v5, v7, v8);
-        result = HalpInterruptBuildGlobalStartupStub(v9);
+        HalpInitializeInterruptsBspLate();
+        result = HalpInterruptBuildGlobalStartupStub(v5);
         v4 = result;
         if ( (int)result < 0 )
         {
@@ -63,13 +55,13 @@ __int64 __fastcall HalpInterruptInitSystem(__int64 a1, __int64 a2, __int64 a3, _
       default:
         return v4;
     }
-    if ( !HalpIsPrebootMode() && (unsigned int)HalpInterruptModel(v12, v11, v13, v14) == 1 )
+    if ( !HalpIsPrebootMode() && (unsigned int)HalpInterruptModel() == 1 )
     {
       HalpInterruptEnableNmi();
     }
     if ( (HalpFeatureBits & 1) != 0 )
     {
-      HalpInterruptEnablePerformanceEvents(0LL, v11, v13);
+      HalpInterruptEnablePerformanceEvents(0LL);
     }
     return v4;
   }

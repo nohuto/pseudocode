@@ -80,7 +80,7 @@ LABEL_23:
         for ( i = 0LL; (unsigned int)i < (unsigned int)v12; i = (unsigned int)(i + 1) )
         {
           v19 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(a2, a4[2 * i]);
-          if ( !v19 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v19 + 9), 103, v19) )
+          if ( !v19 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v19 + 9), 103) )
           {
             v6 = -1073741811;
             goto LABEL_8;
@@ -93,7 +93,7 @@ LABEL_23:
           if ( v22 )
           {
             v23 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(a2, v22);
-            if ( !v23 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v23 + 9), 87, v23) )
+            if ( !v23 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v23 + 9), 87) )
             {
               v6 = -1073741811;
               *(_QWORD *)(*((_QWORD *)this + 44) + 16LL * (unsigned int)i + 8) = 0LL;

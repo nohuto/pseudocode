@@ -105,7 +105,7 @@ void __fastcall xxxMoveSize(struct tagWND *a1, int a2, int a3)
   __int64 v52; // r9
   __int64 v53; // r9
   __int64 ProcessDpiServerInfo; // rax
-  __int64 v55; // rdx
+  char v55; // dl
   char v56; // r8
   tagQ *v57; // rcx
   bool v58; // al
@@ -625,7 +625,7 @@ LABEL_187:
               }
               if ( *(_DWORD *)&v75[8] == 35 )
               {
-                xxxCallHook(2LL, 0LL, 0LL, 5);
+                xxxCallHook(2, 0LL, 0LL, 5);
               }
               if ( (*((_DWORD *)v13 + 50) & 1) != 0
                 && !(unsigned int)xxxTrackInitSize(a1, *(int *)&v75[8], v76[0], v76[1], v13) )
@@ -720,16 +720,16 @@ LABEL_187:
           xxxTranslateMessage((__int64)v75, 0);
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-            || (LOBYTE(v55) = 1, WPP_GLOBAL_Control->Level < 5u) )
+            || (v55 = 1, WPP_GLOBAL_Control->Level < 5u) )
           {
-            LOBYTE(v55) = 0;
+            v55 = 0;
           }
           if ( *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
             || (v56 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
           {
             v56 = 0;
           }
-          if ( (_BYTE)v55 || v56 )
+          if ( v55 || v56 )
           {
             *(_DWORD *)v69 = *(_DWORD *)&v75[8];
             WPP_RECORDER_AND_TRACE_SF_D(
@@ -744,7 +744,7 @@ LABEL_187:
               *(_QWORD *)v69);
           }
           *(_DWORD *)(gptiCurrent + 496LL) |= 0x8000u;
-          xxxDispatchMessage((__int64)v75, v55);
+          xxxDispatchMessage((__int64)v75);
           *(_DWORD *)(gptiCurrent + 496LL) &= ~0x8000u;
         }
       }

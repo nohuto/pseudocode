@@ -13,18 +13,17 @@
 _QWORD *__fastcall AppCustomizedMenuMap::_GetAppInfoForForegroundApp(__int64 a1, _QWORD *a2, __int64 a3)
 {
   __int64 ModernAppWindow; // rbx
-  __int64 v6; // r8
-  __int64 *v7; // rax
-  __int64 **v8; // rcx
-  _QWORD v10[3]; // [rsp+30h] [rbp-18h] BYREF
-  __int64 v11; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+60h] [rbp+18h] BYREF
+  __int64 *v6; // rax
+  __int64 **v7; // rcx
+  _QWORD v9[3]; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v10; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v11; // [rsp+60h] [rbp+18h] BYREF
 
-  v12 = a3;
+  v11 = a3;
   ModernAppWindow = 0LL;
   if ( (unsigned int)IsShellFrameWindow(a3) )
   {
-    ModernAppWindow = GetModernAppWindow(v12);
+    ModernAppWindow = GetModernAppWindow(v11);
     if ( !ModernAppWindow )
     {
       InputDial::InputDialTraceProvider::Info(
@@ -32,19 +31,18 @@ _QWORD *__fastcall AppCustomizedMenuMap::_GetAppInfoForForegroundApp(__int64 a1,
         "na",
         1537,
         "GetModernAppWindow: for 0x%08x is null",
-        v12);
+        v11);
     }
   }
-  v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+  v6 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
          (_QWORD *)(a1 + 8),
-         &v11,
-         v6);
-  v10[1] = ModernAppWindow;
-  v10[0] = &v12;
+         &v10);
+  v9[1] = ModernAppWindow;
+  v9[0] = &v11;
   std::find_if_std::_Tree_iterator_std::_Tree_val_std::_Tree_simple_types_std::pair_HWND_____const_InputDialCustomizedAppToolsInfo_________lambda_42135a50c2c1dd82672c125c3ca98c31___(
     a2,
-    **v8,
-    *v7,
-    (__int64)v10);
+    **v7,
+    *v6,
+    (__int64)v9);
   return a2;
 }

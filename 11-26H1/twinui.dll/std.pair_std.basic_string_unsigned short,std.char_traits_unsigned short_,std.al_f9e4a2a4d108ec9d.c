@@ -11,7 +11,7 @@ _QWORD *__fastcall std::pair<std::wstring const,BadgeWindowPositionCache::Persis
         __int64 a2,
         _QWORD *a3)
 {
-  std::wstring::wstring(a1, a2);
+  std::wstring::wstring(a1);
   a1[4] = *a3;
   return a1;
 }

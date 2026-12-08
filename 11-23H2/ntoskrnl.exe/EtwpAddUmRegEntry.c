@@ -30,7 +30,7 @@ __int64 __fastcall EtwpAddUmRegEntry(ULONG_PTR a1, int a2, __int16 a3, __int64 a
   v16[0] = 48LL;
   v17 = 64;
   v19 = 0LL;
-  inserted = ObCreateObjectEx(0, EtwpRegistrationObjectType, (__int64)v16, 1u, v13, 112, 0, 0, &Object, 0LL);
+  inserted = ObCreateObjectEx(0, EtwpRegistrationObjectType, (__int64)v16, 1, v13, 112, 0, 0, &Object, 0LL);
   if ( inserted >= 0 )
   {
     v11 = Object;

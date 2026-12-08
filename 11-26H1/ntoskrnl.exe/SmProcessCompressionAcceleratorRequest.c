@@ -83,7 +83,7 @@ LABEL_18:
       *a3 = 24;
       goto LABEL_25;
     }
-    v8 = PsReferencePartitionByHandle(*((ULONG_PTR *)&Destinationa + 1), 1u, a4, 'RQmS', &v12);
+    v8 = PsReferencePartitionByHandle(*((ULONG_PTR *)&Destinationa + 1), 1, a4, 'RQmS', &v12);
     if ( v8 >= 0 )
     {
       ProcessPartition = *(_QWORD *)(v12 + 24);

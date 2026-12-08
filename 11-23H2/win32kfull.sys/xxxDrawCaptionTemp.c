@@ -71,41 +71,40 @@ __int64 __fastcall xxxDrawCaptionTemp(
   int TextMetricsW; // ebx
   int v34; // ecx
   WCHAR *v35; // r10
-  __int64 v36; // rdx
   int TextAlign; // eax
-  int v38; // eax
+  int v37; // eax
   WCHAR *SourceString; // r9
-  int v40; // r8d
-  int v41; // r10d
-  int v42; // edx
-  WCHAR *v43; // r8
-  int v44; // r10d
-  unsigned int v45; // eax
-  int v46; // [rsp+40h] [rbp-C0h]
-  HBRUSH v47; // [rsp+48h] [rbp-B8h]
-  int v48; // [rsp+50h] [rbp-B0h]
-  int v49; // [rsp+54h] [rbp-ACh]
-  unsigned int v50; // [rsp+58h] [rbp-A8h]
-  int v51; // [rsp+60h] [rbp-A0h]
-  int v52; // [rsp+64h] [rbp-9Ch]
-  struct tagSIZE v53; // [rsp+68h] [rbp-98h] BYREF
-  struct tagTHREADINFO *v54; // [rsp+70h] [rbp-90h]
-  __int128 v55; // [rsp+78h] [rbp-88h] BYREF
-  __int128 v56; // [rsp+88h] [rbp-78h] BYREF
-  struct tagDRAWTEXTPARAMS v57; // [rsp+98h] [rbp-68h] BYREF
-  __int64 v58; // [rsp+B0h] [rbp-50h]
-  _OWORD v59[4]; // [rsp+B8h] [rbp-48h] BYREF
-  _OWORD v60[5]; // [rsp+100h] [rbp+0h] BYREF
-  char v61[512]; // [rsp+150h] [rbp+50h] BYREF
+  int v39; // r8d
+  int v40; // r10d
+  int v41; // edx
+  WCHAR *v42; // r8
+  int v43; // r10d
+  unsigned int v44; // eax
+  int v45; // [rsp+40h] [rbp-C0h]
+  HBRUSH v46; // [rsp+48h] [rbp-B8h]
+  int v47; // [rsp+50h] [rbp-B0h]
+  int v48; // [rsp+54h] [rbp-ACh]
+  unsigned int v49; // [rsp+58h] [rbp-A8h]
+  int v50; // [rsp+60h] [rbp-A0h]
+  int v51; // [rsp+64h] [rbp-9Ch]
+  struct tagSIZE v52; // [rsp+68h] [rbp-98h] BYREF
+  struct tagTHREADINFO *v53; // [rsp+70h] [rbp-90h]
+  __int128 v54; // [rsp+78h] [rbp-88h] BYREF
+  __int128 v55; // [rsp+88h] [rbp-78h] BYREF
+  struct tagDRAWTEXTPARAMS v56; // [rsp+98h] [rbp-68h] BYREF
+  __int64 v57; // [rsp+B0h] [rbp-50h]
+  _OWORD v58[4]; // [rsp+B8h] [rbp-48h] BYREF
+  _OWORD v59[5]; // [rsp+100h] [rbp+0h] BYREF
+  char v60[512]; // [rsp+150h] [rbp+50h] BYREF
 
   WindowSmIcon = a5;
-  *(_QWORD *)&v55 = a6;
+  *(_QWORD *)&v54 = a6;
   left = a3->left;
-  v58 = a4;
-  v50 = 1;
+  v57 = a4;
+  v49 = 1;
+  v47 = 0;
+  v52 = 0LL;
   v48 = 0;
-  v53 = 0LL;
-  v49 = 0;
   if ( a3->right <= left )
   {
     return 0LL;
@@ -114,7 +113,7 @@ __int64 __fastcall xxxDrawCaptionTemp(
   {
     WindowSmIcon = (struct tagCURSOR *)xxxGetWindowSmIcon((struct tagWND *)a1, a7 & 0x2000);
   }
-  v46 = *(_DWORD *)(gpsi + 4572LL);
+  v45 = *(_DWORD *)(gpsi + 4572LL);
   if ( (a7 & 1) == 0 )
   {
     if ( (a7 & 0x10) != 0 )
@@ -134,14 +133,14 @@ __int64 __fastcall xxxDrawCaptionTemp(
     v13 = *(_DWORD *)(gpsi + 4576LL);
     v16 = *(HBRUSH *)(gpsi + 4712LL);
 LABEL_21:
-    v47 = v16;
+    v46 = v16;
     if ( (a7 & 0x20) == 0 )
     {
       goto LABEL_24;
     }
-    v48 = 1;
+    v47 = 1;
 LABEL_23:
-    v46 = GreSetBkMode((__int64)a2, 1);
+    v45 = GreSetBkMode((__int64)a2, 1);
     goto LABEL_24;
   }
   if ( *(_WORD *)(gpsi + 6996LL) < 8u
@@ -150,16 +149,16 @@ LABEL_23:
   {
     v15 = *(_DWORD *)(gpsi + 4628LL);
     v13 = *(_DWORD *)(gpsi + 4648LL);
-    v47 = *(HBRUSH *)(gpsi + 4944LL);
+    v46 = *(HBRUSH *)(gpsi + 4944LL);
     goto LABEL_23;
   }
   v14 = *(HBRUSH *)(gpsi + 4856LL);
 LABEL_19:
   v15 = *(_DWORD *)(gpsi + 4640LL);
-  v47 = v14;
+  v46 = v14;
 LABEL_24:
-  v51 = GreSetTextColor((__int64)a2, v15);
-  v52 = GreSetBkColor((__int64)a2, v13);
+  v50 = GreSetTextColor((__int64)a2, v15);
+  v51 = GreSetBkColor((__int64)a2, v13);
   if ( WindowSmIcon && (a7 & 2) == 0 )
   {
     if ( (a7 & 4) != 0 )
@@ -171,7 +170,7 @@ LABEL_24:
       {
         GreSetLayout((__int64)a2, 0xFFFFFFFFLL, Layout | 8);
       }
-      DrawCaptionIcon(a2, a3, WindowSmIcon, v47, a7);
+      DrawCaptionIcon(a2, a3, WindowSmIcon, v46, a7);
       if ( v19 )
       {
         GreSetLayout((__int64)a2, 0xFFFFFFFFLL, v18);
@@ -186,65 +185,65 @@ LABEL_24:
   {
     goto LABEL_87;
   }
-  v56 = 0LL;
-  v20 = (__int128 *)v55;
-  v54 = PtiCurrentShared();
-  if ( !(_QWORD)v55 )
+  v55 = 0LL;
+  v20 = (__int128 *)v54;
+  v53 = PtiCurrentShared();
+  if ( !(_QWORD)v54 )
   {
     if ( a1 )
     {
       if ( (a7 & 0x2000) == 0 )
       {
-        WindowText = xxxGetWindowText((struct tagWND *)a1, v61);
+        WindowText = xxxGetWindowText((struct tagWND *)a1, v60);
 LABEL_39:
         v25 = (unsigned __int16)WindowText;
         LODWORD(v24) = WindowText;
         LOWORD(v25) = 2 * WindowText;
-        LOWORD(v56) = 2 * WindowText;
+        LOWORD(v55) = 2 * WindowText;
 LABEL_41:
         LOWORD(v25) = v25 + 2;
-        *((_QWORD *)&v56 + 1) = v61;
-        WORD1(v56) = v25;
-        v20 = &v56;
+        *((_QWORD *)&v55 + 1) = v60;
+        WORD1(v55) = v25;
+        v20 = &v55;
         goto LABEL_45;
       }
       if ( *(_DWORD *)(a1[5] + 184LL) )
       {
-        v55 = 0LL;
+        v54 = 0LL;
         StrName = tagWND::ProtectedLargeUnicodeStringWNDstrName::getStrName(
                     (tagWND::ProtectedLargeUnicodeStringWNDstrName *)(a1 + 23),
-                    (struct _LARGE_UNICODE_STRING *)&v55);
-        WindowText = TextCopy((__int64)StrName, v61, 0xFFu);
+                    (struct _LARGE_UNICODE_STRING *)&v54);
+        WindowText = TextCopy((__int64)StrName, v60, 0xFFu);
         goto LABEL_39;
       }
     }
-    *(_WORD *)v61 = 0;
+    *(_WORD *)v60 = 0;
     v25 = 0LL;
-    LOWORD(v56) = 0;
+    LOWORD(v55) = 0;
     LODWORD(v24) = 0;
     goto LABEL_41;
   }
-  v25 = *(unsigned __int16 *)(v55 + 2) - 2LL;
-  if ( v25 >= *(unsigned __int16 *)v55 )
+  v25 = *(unsigned __int16 *)(v54 + 2) - 2LL;
+  if ( v25 >= *(unsigned __int16 *)v54 )
   {
-    LOWORD(v25) = *(_WORD *)v55;
+    LOWORD(v25) = *(_WORD *)v54;
   }
-  *(_WORD *)v55 = v25;
+  *(_WORD *)v54 = v25;
   v24 = (unsigned __int16)v25 >> 1;
   *(_WORD *)(*((_QWORD *)v20 + 1) + 2 * v24) = 0;
 LABEL_45:
-  if ( v58 )
+  if ( v57 )
   {
-    *(_QWORD *)&v55 = GreSelectFontInternal((__int64)a2, v58, 1);
-    memset_0(v60, 0, 0x44uLL);
+    *(_QWORD *)&v54 = GreSelectFontInternal((__int64)a2, v57, 1);
+    memset_0(v59, 0, 0x44uLL);
     v32 = SGDGetSessionState(v31);
-    EUDCCountRegion::EUDCCountRegion((EUDCCountRegion *)v59, *(struct Gre::Full::SESSION_GLOBALS **)(v32 + 32));
-    TextMetricsW = GrepGetTextMetricsW((__int64)a2, (struct _TMW_INTERNAL *)v60, 1027);
-    EUDCCountRegion::~EUDCCountRegion((EUDCCountRegion *)v59);
-    v59[0] = v60[0];
+    EUDCCountRegion::EUDCCountRegion((EUDCCountRegion *)v58, *(struct Gre::Full::SESSION_GLOBALS **)(v32 + 32));
+    TextMetricsW = GrepGetTextMetricsW((__int64)a2, (struct _TMW_INTERNAL *)v59, 1027);
+    EUDCCountRegion::~EUDCCountRegion((EUDCCountRegion *)v58);
+    v58[0] = v59[0];
     if ( TextMetricsW )
     {
-      v34 = v59[0];
+      v34 = v58[0];
     }
     else
     {
@@ -267,78 +266,78 @@ LABEL_45:
       v28 = *(_DWORD *)(DPIServerInfo + 20);
     }
     v30 = (a3->top + a3->bottom - v28) / 2;
-    *(_QWORD *)&v55 = GreSelectFontInternal((__int64)a2, v27, 1);
+    *(_QWORD *)&v54 = GreSelectFontInternal((__int64)a2, v27, 1);
   }
-  if ( v48 )
+  if ( v47 )
   {
     FillCaptionGradient((HDC)a2, a3, a7 & 1);
   }
   else
   {
-    FillRect((HDC)a2, a3, v47);
+    FillRect((HDC)a2, a3, v46);
   }
-  if ( v47 == *(HBRUSH *)(gpsi + 4944LL) )
+  if ( v46 == *(HBRUSH *)(gpsi + 4944LL) )
   {
     GreSetTextColor((__int64)a2, *(_DWORD *)(gpsi + 4640LL));
     GreSetBkColor((__int64)a2, *(_DWORD *)(gpsi + 4636LL));
   }
-  if ( (unsigned int)CALL_LPK((__int64)v54) )
+  if ( (unsigned int)CALL_LPK((__int64)v53) )
   {
-    xxxClientGetTextExtentPointW(a2, v35, v24, &v53);
+    xxxClientGetTextExtentPointW(a2, v35, v24, &v52);
   }
   else
   {
-    GreGetTextExtentW((__int64)a2, v35, v24, &v53);
+    GreGetTextExtentW((__int64)a2, v35, v24, &v52);
   }
   if ( a1 && (*(_BYTE *)(a1[5] + 25LL) & 0x20) != 0 )
   {
     TextAlign = GreGetTextAlign((__int64)a2);
-    v49 = GreSetTextAlign((__int64)a2, TextAlign | 0x100u);
+    v48 = GreSetTextAlign((__int64)a2, TextAlign | 0x100u);
   }
-  if ( (a7 & 0x4000) != 0 || (_DWORD)v24 && (v36 = (unsigned int)(a3->right - a3->left - 2), v53.cx > (int)v36) )
+  if ( (a7 & 0x4000) != 0 || (_DWORD)v24 && v52.cx > a3->right - a3->left - 2 )
   {
-    *(_QWORD *)&v57.iRightMargin = 0LL;
-    *(_QWORD *)&v57.cbSize = 20LL;
-    v57.iLeftMargin = 2;
+    *(_QWORD *)&v56.iRightMargin = 0LL;
+    *(_QWORD *)&v56.cbSize = 20LL;
+    v56.iLeftMargin = 2;
     if ( (a7 & 0x4000) != 0 )
     {
-      v45 = 34853;
+      v44 = 34853;
     }
-    else if ( !a1 || (v45 = 34854, (*(_BYTE *)(a1[5] + 25LL) & 0x10) == 0) )
+    else if ( !a1 || (v44 = 34854, (*(_BYTE *)(a1[5] + 25LL) & 0x10) == 0) )
     {
-      v45 = 34852;
+      v44 = 34852;
     }
-    DrawTextExWorker(a2, *((char **)v20 + 1), v24, a3, v45, &v57);
-    v50 = 0;
+    DrawTextExWorker(a2, *((char **)v20 + 1), v24, a3, v44, &v56);
+    v49 = 0;
   }
   else
   {
     if ( a1 && (*(_BYTE *)(a1[5] + 25LL) & 0x10) != 0 )
     {
-      v38 = CALL_LPK((__int64)v54, v36, v53, *((_QWORD *)v20 + 1));
-      v42 = v41 - v40 - 2;
-      if ( v38 )
+      v37 = CALL_LPK((__int64)v53);
+      v41 = v40 - v39 - 2;
+      if ( v37 )
       {
-        xxxClientExtTextOutW(a2, v42, v30, 4, a3, SourceString, v24);
+        xxxClientExtTextOutW(a2, v41, v30, 4, a3, SourceString, v24);
       }
       else
       {
-        GreExtTextOutW((__int64)a2, v42, v30, 4, a3, SourceString, v24);
+        GreExtTextOutW((__int64)a2, v41, v30, 4, a3, SourceString, v24);
       }
 LABEL_83:
       if ( (*(_BYTE *)(a1[5] + 25LL) & 0x20) != 0 )
       {
-        GreSetTextAlign((__int64)a2, v49);
+        GreSetTextAlign((__int64)a2, v48);
       }
       goto LABEL_85;
     }
-    if ( (unsigned int)CALL_LPK((__int64)v54, v36, *((_QWORD *)v20 + 1)) )
+    if ( (unsigned int)CALL_LPK((__int64)v53) )
     {
-      xxxClientExtTextOutW(a2, v44, v30, 4, a3, v43, v24);
+      xxxClientExtTextOutW(a2, v43, v30, 4, a3, v42, v24);
     }
     else
     {
-      GreExtTextOutW((__int64)a2, v44, v30, 4, a3, v43, v24);
+      GreExtTextOutW((__int64)a2, v43, v30, 4, a3, v42, v24);
     }
   }
   if ( a1 )
@@ -346,16 +345,16 @@ LABEL_83:
     goto LABEL_83;
   }
 LABEL_85:
-  if ( (_QWORD)v55 )
+  if ( (_QWORD)v54 )
   {
-    GreSelectFontInternal((__int64)a2, v55, 1);
+    GreSelectFontInternal((__int64)a2, v54, 1);
   }
 LABEL_87:
-  GreSetTextColor((__int64)a2, v51);
-  GreSetBkColor((__int64)a2, v52);
-  if ( v47 == *(HBRUSH *)(gpsi + 4944LL) )
+  GreSetTextColor((__int64)a2, v50);
+  GreSetBkColor((__int64)a2, v51);
+  if ( v46 == *(HBRUSH *)(gpsi + 4944LL) )
   {
-    GreSetBkMode((__int64)a2, v46);
+    GreSetBkMode((__int64)a2, v45);
   }
-  return v50;
+  return v49;
 }

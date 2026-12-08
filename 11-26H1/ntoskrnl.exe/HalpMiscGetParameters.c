@@ -16,102 +16,102 @@
  *     strstr
  */
 
-char __fastcall HalpMiscGetParameters(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+char __fastcall HalpMiscGetParameters(__int64 a1)
 {
-  __int64 v5; // rax
-  const char *v6; // rdi
-  char *v7; // rax
-  int v8; // eax
-  char *v9; // rax
-  int v10; // eax
-  char v11; // cl
-  char *v17; // rax
-  unsigned __int8 v19; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v2; // rax
+  const char *v3; // rdi
+  char *v4; // rax
+  int v5; // eax
+  char *v6; // rax
+  int v7; // eax
+  char v8; // cl
+  char *v14; // rax
+  unsigned __int8 v16; // [rsp+60h] [rbp+8h] BYREF
 
-  if ( (unsigned int)HalpInterruptModel(a1, a2, a3, a4) == 1 )
+  if ( (unsigned int)HalpInterruptModel() == 1 )
   {
     HalpMiscDiscardLowMemory = 1;
   }
-  LOBYTE(v5) = HalpProcIsSmtDisabled(a1);
-  HalpInterruptBlockHyperthreading = v5;
+  LOBYTE(v2) = HalpProcIsSmtDisabled(a1);
+  HalpInterruptBlockHyperthreading = v2;
   if ( a1 )
   {
-    if ( (_BYTE)v5 && (*(_DWORD *)(*(_QWORD *)(a1 + 240) + 132LL) & 0x200) == 0 )
+    if ( (_BYTE)v2 && (*(_DWORD *)(*(_QWORD *)(a1 + 240) + 132LL) & 0x200) == 0 )
     {
       HalpInterruptStartHyperthreadSiblings = 1;
     }
-    v6 = *(const char **)(a1 + 216);
-    if ( !v6 )
+    v3 = *(const char **)(a1 + 216);
+    if ( !v3 )
     {
       goto LABEL_77;
     }
     strstr(*(const char **)(a1 + 216), "SAFEBOOT:");
-    if ( strstr(v6, "ONECPU") )
+    if ( strstr(v3, "ONECPU") )
     {
       HalpInterruptProcessorCap = 1;
     }
-    if ( strstr(v6, "USEPHYSICALAPIC") )
+    if ( strstr(v3, "USEPHYSICALAPIC") )
     {
       HalpInterruptPhysicalModeOnly = 1;
     }
-    if ( strstr(v6, "BREAK") )
+    if ( strstr(v3, "BREAK") )
     {
       HalpMiscDebugBreakRequested = 1;
     }
-    v7 = strstr(v6, "MAXPROCSPERCLUSTER");
-    if ( v7 )
+    v4 = strstr(v3, "MAXPROCSPERCLUSTER");
+    if ( v4 )
     {
-      while ( *v7 && *v7 != 32 && (unsigned __int8)(*v7 - 48) > 9u )
+      while ( *v4 && *v4 != 32 && (unsigned __int8)(*v4 - 48) > 9u )
       {
-        ++v7;
+        ++v4;
       }
-      v8 = atoi(v7);
-      HalpInterruptForceClusterMode(v8);
+      v5 = atoi(v4);
+      HalpInterruptForceClusterMode(v5);
     }
-    v9 = strstr(v6, "MAXAPICCLUSTER");
-    if ( v9 )
+    v6 = strstr(v3, "MAXAPICCLUSTER");
+    if ( v6 )
     {
-      while ( *v9 && *v9 != 32 && (unsigned __int8)(*v9 - 48) > 9u )
+      while ( *v6 && *v6 != 32 && (unsigned __int8)(*v6 - 48) > 9u )
       {
-        ++v9;
+        ++v6;
       }
-      v10 = atoi(v9);
-      if ( v10 )
+      v7 = atoi(v6);
+      if ( v7 )
       {
-        LODWORD(HalpInterruptMaxCluster) = v10;
+        LODWORD(HalpInterruptMaxCluster) = v7;
       }
     }
-    if ( strstr(v6, "X2APICPOLICY=ENABLE") )
+    if ( strstr(v3, "X2APICPOLICY=ENABLE") )
     {
       HalpInterruptX2ApicPolicy = 1;
     }
-    if ( strstr(v6, "X2APICPOLICY=DISABLE") )
+    if ( strstr(v3, "X2APICPOLICY=DISABLE") )
     {
       HalpInterruptX2ApicPolicy = 0;
     }
-    if ( strstr(v6, "USELEGACYAPICMODE") )
+    if ( strstr(v3, "USELEGACYAPICMODE") )
     {
       HalpInterruptX2ApicPolicy = 0;
     }
-    if ( strstr(v6, "SYSTEMWATCHDOGPOLICY=DISABLED") )
+    if ( strstr(v3, "SYSTEMWATCHDOGPOLICY=DISABLED") )
     {
       HalpTimerWatchdogDisable = 1;
     }
-    else if ( strstr(v6, "SYSTEMWATCHDOGPOLICY=PHYSICALONLY") )
+    else if ( strstr(v3, "SYSTEMWATCHDOGPOLICY=PHYSICALONLY") )
     {
       HalpTimerWatchdogPhysicalOnly = 1;
     }
-    if ( strstr(v6, "CONFIGACCESSPOLICY=DISALLOWMMCONFIG") )
+    if ( strstr(v3, "CONFIGACCESSPOLICY=DISALLOWMMCONFIG") )
     {
       HalpAvoidMmConfigAccessMethod = 1;
     }
-    if ( strstr(v6, "MSIPOLICY=FORCEDISABLE") )
+    if ( strstr(v3, "MSIPOLICY=FORCEDISABLE") )
     {
-      v11 = 0;
+      v8 = 0;
     }
     else
     {
-      if ( !strstr(v6, "FORCEMSI") )
+      if ( !strstr(v3, "FORCEMSI") )
       {
 LABEL_46:
         if ( !HalpIsHvPresent() )
@@ -132,56 +132,56 @@ LABEL_46:
 LABEL_54:
             if ( HalpHvCpuManager )
             {
-              v19 = 0;
-              if ( HalpGetCpuInfo(0LL, 0LL, 0LL, &v19) )
+              v16 = 0;
+              if ( HalpGetCpuInfo(0LL, 0LL, 0LL, &v16) )
               {
-                if ( v19 == 2 && (__readmsr(0xFEu) & 0x8000) != 0 )
+                if ( v16 == 2 && (__readmsr(0xFEu) & 0x8000) != 0 )
                 {
                   HalpMiscDiscardLowMemory = 1;
                 }
               }
             }
-            if ( strstr(v6, "FIRSTMEGABYTEPOLICY=USEALL")
-              || HalpIsMicrosoftCompatibleHvLoaded() && !HalpHvCpuManager && strstr(v6, "NOVGA") )
+            if ( strstr(v3, "FIRSTMEGABYTEPOLICY=USEALL")
+              || HalpIsMicrosoftCompatibleHvLoaded() && !HalpHvCpuManager && strstr(v3, "NOVGA") )
             {
               HalpMiscDiscardLowMemory = 0;
             }
-            if ( strstr(v6, "USEPLATFORMCLOCK") )
+            if ( strstr(v3, "USEPLATFORMCLOCK") )
             {
               HalpTimerPlatformSourceForced = 1;
             }
-            if ( strstr(v6, "USEPLATFORMTICK") )
+            if ( strstr(v3, "USEPLATFORMTICK") )
             {
               HalpTimerPlatformClockSourceForced = 1;
             }
-            v17 = strstr(v6, "GROUPSIZE");
-            if ( v17 )
+            v14 = strstr(v3, "GROUPSIZE");
+            if ( v14 )
             {
-              while ( *v17 && *v17 != 32 && (unsigned __int8)(*v17 - 48) > 9u )
+              while ( *v14 && *v14 != 32 && (unsigned __int8)(*v14 - 48) > 9u )
               {
-                ++v17;
+                ++v14;
               }
-              HalpMaximumGroupSize = atoi(v17);
+              HalpMaximumGroupSize = atoi(v14);
               if ( (unsigned int)(HalpMaximumGroupSize - 1) > 0x3F )
               {
                 HalpMaximumGroupSize = 64;
               }
             }
             HalpSplitLargeNumaNodes = (*(_DWORD *)(*(_QWORD *)(a1 + 240) + 132LL) & 0x20000) != 0;
-            strstr(v6, "HALTPROFILINGPOLICY=BLOCKED");
-            strstr(v6, "HALTPROFILINGPOLICY=RELAXED");
-            strstr(v6, "HALTPROFILINGPOLICY=RESTRICTED");
+            strstr(v3, "HALTPROFILINGPOLICY=BLOCKED");
+            strstr(v3, "HALTPROFILINGPOLICY=RELAXED");
+            strstr(v3, "HALTPROFILINGPOLICY=RESTRICTED");
 LABEL_77:
-            v5 = *(_QWORD *)(a1 + 240);
-            if ( v5 )
+            v2 = *(_QWORD *)(a1 + 240);
+            if ( v2 )
             {
-              LODWORD(v5) = *(_DWORD *)(v5 + 2648);
-              if ( (v5 & 0x40000) != 0 )
+              LODWORD(v2) = *(_DWORD *)(v2 + 2648);
+              if ( (v2 & 0x40000) != 0 )
               {
                 HalpPrebootMode = 1;
               }
             }
-            return v5;
+            return v2;
           }
         }
         else
@@ -195,10 +195,10 @@ LABEL_52:
         HalpHvUsedForReboot = 1;
         goto LABEL_54;
       }
-      v11 = 1;
+      v8 = 1;
     }
-    HalpInterruptSetMsiOverride(v11);
+    HalpInterruptSetMsiOverride(v8);
     goto LABEL_46;
   }
-  return v5;
+  return v2;
 }

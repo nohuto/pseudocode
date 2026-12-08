@@ -287,7 +287,7 @@ LABEL_14:
   if ( v63 )
   {
     --CurrentThread->SpecialApcDisable;
-    v21 = KeAbPreAcquire((__int64)&qword_140E360C0, 0LL, 0LL);
+    v21 = KeAbPreAcquire((__int64)&qword_140E360C0, 0LL);
     v22 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E360C0, 0LL);
     v23 = v21;
     if ( v22 )
@@ -335,7 +335,7 @@ LABEL_14:
     v30 = KeGetCurrentThread();
     v31 = v10 + 9;
     --v30->SpecialApcDisable;
-    v33 = (char *)KeAbPreAcquire(v13 + 104, 0LL, 0LL);
+    v33 = (char *)KeAbPreAcquire(v13 + 104, 0LL);
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 104), 0LL) )
     {
       ExfAcquirePushLockExclusiveEx((unsigned __int64 *)(v13 + 104), v33, v13 + 104);

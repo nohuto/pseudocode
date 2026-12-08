@@ -6,24 +6,22 @@
  *     ??$_Destroy_range@V?$allocator@U?$com_ptr@UMeetAndChatFallbackProp@implementation@Shell@Internal@Windows@winrt@@@winrt@@@std@@@std@@YAXPEAU?$com_ptr@UMeetAndChatFallbackProp@implementation@Shell@Internal@Windows@winrt@@@winrt@@QEAU12@AEAV?$allocator@U?$com_ptr@UMeetAndChatFallbackProp@implementation@Shell@Internal@Windows@winrt@@@winrt@@@0@@Z
  */
 
-__int64 *__fastcall std::_Uninitialized_move<winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl> *,std::allocator<winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>>>(
-        __int64 *a1,
-        __int64 *a2,
-        __int64 a3)
+_QWORD **__fastcall std::_Uninitialized_move<winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl> *,std::allocator<winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>>>(
+        _QWORD *a1,
+        _QWORD *a2,
+        _QWORD **a3)
 {
-  __int64 *v3; // rbx
+  _QWORD *v4; // r8
 
-  v3 = (__int64 *)a3;
   while ( a1 != a2 )
   {
-    a3 = *a1;
+    v4 = (_QWORD *)*a1;
     *a1 = 0LL;
-    *v3++ = a3;
+    *a3++ = v4;
     ++a1;
   }
   std::_Destroy_range<std::allocator<winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp>>>(
-    (_QWORD **)v3,
-    (__int64)v3,
+    a3,
     a3);
-  return v3;
+  return a3;
 }

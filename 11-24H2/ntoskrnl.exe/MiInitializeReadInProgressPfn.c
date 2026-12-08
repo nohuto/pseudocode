@@ -42,10 +42,10 @@ unsigned __int64 __fastcall MiInitializeReadInProgressPfn(
   char v17; // r8
   unsigned __int64 DemandZeroPte; // rbx
   __int64 v19; // rbx
-  unsigned int v20; // eax
-  __int64 v21; // r9
-  unsigned __int64 v22; // r10
-  unsigned int v23; // r13d
+  unsigned int v20; // ecx
+  unsigned __int64 v21; // r10
+  unsigned int v22; // r13d
+  __int64 v23; // r9
   __int64 v24; // rax
   unsigned int v25; // ebx
   signed __int64 v26; // rcx
@@ -131,7 +131,7 @@ unsigned __int64 __fastcall MiInitializeReadInProgressPfn(
         *(_QWORD *)(v11 + 16) = DemandZeroPte;
         if ( v17 )
         {
-          v20 = MiProtectionToCacheAttribute((unsigned int)Address);
+          v20 = (unsigned int)Address;
         }
         else
         {
@@ -140,6 +140,7 @@ unsigned __int64 __fastcall MiInitializeReadInProgressPfn(
           {
             *(_QWORD *)(v11 + 40) |= 0x8000000000000000uLL;
           }
+          v20 = v19;
           LOBYTE(Address) = v19;
           if ( (_DWORD)v19 == 24 && v8 <= 0x7FFFFFFEFFFFLL )
           {
@@ -148,23 +149,19 @@ unsigned __int64 __fastcall MiInitializeReadInProgressPfn(
             MiUnlockVadTree(1, 0x11u);
             Flink = (unsigned int)Address[3].Flink;
             LOBYTE(Address) = 24;
-            v20 = MiProtectionToCacheAttribute((Flink >> 7) & 0x1F);
-          }
-          else
-          {
-            v20 = MiProtectionToCacheAttribute(v19);
+            v20 = (Flink >> 7) & 0x1F;
           }
         }
-        v23 = v20;
-        if ( v21 == 0x3FFFFFFFFFLL )
+        v22 = MiProtectionToCacheAttribute(v20);
+        if ( v23 == 0x3FFFFFFFFFLL )
         {
-          ContainingPageTable = MiGetContainingPageTable(v22);
+          ContainingPageTable = MiGetContainingPageTable(v21);
           v7 = 48 * ContainingPageTable - 0x220000000000LL;
         }
-        v24 = v22 & 0x7FFFFFFFFFFFFFFFLL;
+        v24 = v21 & 0x7FFFFFFFFFFFFFFFLL;
         if ( (v10 & 0x20) == 0 )
         {
-          v24 = v22;
+          v24 = v21;
         }
         v25 = 0;
         v39 = v24;
@@ -190,9 +187,9 @@ unsigned __int64 __fastcall MiInitializeReadInProgressPfn(
         BYTE2(v42) |= 0x20u;
         *(_DWORD *)(v11 + 32) = v42;
         *(_QWORD *)v11 = (a5 + 32) & -(__int64)(a5 != 0);
-        if ( (unsigned __int8)BYTE2(*(_DWORD *)(v11 + 32)) >> 6 != v23 )
+        if ( (unsigned __int8)BYTE2(*(_DWORD *)(v11 + 32)) >> 6 != v22 )
         {
-          MiChangePageAttribute(v11, v23, 1LL);
+          MiChangePageAttribute(v11, v22, 1LL);
         }
         MiSetPfnTbFlushStamp(v11, 0LL, 1);
         v14 = 1LL;

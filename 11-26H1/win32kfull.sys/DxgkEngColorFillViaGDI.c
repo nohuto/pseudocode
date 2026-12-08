@@ -15,7 +15,7 @@ __int64 __fastcall DxgkEngColorFillViaGDI(__int64 a1, _DWORD *a2, __int64 a3, un
   __int64 SolidBrush; // rax
   __int64 v10; // rbp
   __int64 v11; // rsi
-  unsigned int *v12; // rbx
+  int *v12; // rbx
   unsigned int v13; // eax
   unsigned int v14; // eax
   _QWORD v16[14]; // [rsp+30h] [rbp-88h] BYREF
@@ -34,7 +34,7 @@ __int64 __fastcall DxgkEngColorFillViaGDI(__int64 a1, _DWORD *a2, __int64 a3, un
         v11 = GrepSelectBrush((__int64)v16, SolidBrush, 1LL);
         if ( (_DWORD)v6 )
         {
-          v12 = (unsigned int *)(a3 + 4);
+          v12 = (int *)(a3 + 4);
           if ( a2 )
           {
             do

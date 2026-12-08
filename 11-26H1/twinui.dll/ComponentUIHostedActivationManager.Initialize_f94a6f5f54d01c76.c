@@ -107,7 +107,7 @@ LABEL_15:
             (__int64)this - 48,
             (__int64)&v23,
             (__int64)&v22);
-    v17 = wil::ResultFromException__lambda_f8f4da277c4e3eaa497e0049082f70e8___((__int64)v16);
+    v17 = wil::ResultFromException__lambda_f8f4da277c4e3eaa497e0049082f70e8___((_QWORD **)v16);
     v5 = v17;
     if ( v17 < 0 )
     {

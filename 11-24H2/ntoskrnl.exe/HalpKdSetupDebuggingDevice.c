@@ -29,7 +29,7 @@ __int64 __fastcall HalpKdSetupDebuggingDevice(__int64 a1, __int64 a2)
   }
   v5 = *(_OWORD *)(a2 + 168);
   v6 = *(_OWORD *)(a2 + 184);
-  if ( *(_BYTE *)(a2 + 19) || (result = HalpKdEnumerateDebuggingDevices(0LL, a2, 0LL), (int)result >= 0) )
+  if ( *(_BYTE *)(a2 + 19) || (result = HalpKdEnumerateDebuggingDevices(0LL, a2), (int)result >= 0) )
   {
     if ( *(_QWORD *)(a2 + 184)
       || (*(_OWORD *)(a2 + 168) = v5,

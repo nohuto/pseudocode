@@ -12,7 +12,7 @@ void __fastcall C3Idle(unsigned __int8 *a1, int a2)
 {
   unsigned int GenAddr; // eax
   unsigned int v5; // eax
-  __int64 v6; // rdi
+  unsigned __int64 v6; // rdi
 
   _InterlockedExchange(&ProcBmRldSet, 1);
   GenAddr = ReadGenAddr((unsigned __int8 *)&dword_140019C3C);

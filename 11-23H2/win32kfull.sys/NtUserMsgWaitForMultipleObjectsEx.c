@@ -102,7 +102,7 @@ __int64 __fastcall NtUserMsgWaitForMultipleObjectsEx(
     }
     else
     {
-      v15 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v13, v12);
+      v15 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
       if ( !ExIsResourceAcquiredSharedLite(*v15) )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);

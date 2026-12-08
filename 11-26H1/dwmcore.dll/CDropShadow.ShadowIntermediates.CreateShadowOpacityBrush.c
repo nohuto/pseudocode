@@ -67,7 +67,7 @@ __int64 __fastcall CDropShadow::ShadowIntermediates::CreateShadowOpacityBrush(
   LOWORD(v32) = SamplerMode::k_ClampClampLinear;
   BYTE2(v32) = 1;
   LOBYTE(v29) = 1;
-  v9 = CSurfaceDrawListBrush::CreateWithContentRect(&v30, (__int64)&v32, (float *)&v26, (__int64)&v28.right);
+  v9 = CSurfaceDrawListBrush::CreateWithContentRect(&v30, (__int16 *)&v32, (float *)&v26, (__int64)&v28.right);
   if ( (_BYTE)v29 )
   {
     v11 = *(_QWORD *)&v28.right;

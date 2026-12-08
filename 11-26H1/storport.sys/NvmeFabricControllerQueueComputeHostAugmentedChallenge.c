@@ -64,7 +64,7 @@ LABEL_13:
         0);
       return (unsigned int)v7;
   }
-  KeyLength = DhGetKeyLength(*(unsigned __int8 *)(v6 + 4), v6, v6 + 40);
+  KeyLength = DhGetKeyLength(*(unsigned __int8 *)(v6 + 4));
   v7 = ComputeHash(v8, KeyLength, v10, 0, 0LL, (ULONG *)v12, v14);
   if ( v7 < 0 )
   {

@@ -22,42 +22,36 @@ bool __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimizedOld(
   __int64 v5; // rax
   char v8; // bl
   struct CRecalcProp *RecalcProperty; // rax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // rdx
-  CRecalcProp *v14; // r14
-  char v15; // si
-  char v16; // r15
-  __int64 v17; // rdi
-  __int64 v18; // rcx
-  int v19; // ebx
+  CRecalcProp *v11; // r14
+  char v12; // si
+  char v13; // r15
+  __int64 v14; // rdi
+  __int64 v15; // rcx
+  int v16; // ebx
   __int64 UserSessionState; // rax
-  char v22; // r14
-  char v23; // r15
-  __int64 v24; // rbx
-  __int64 v25; // rax
-  unsigned int v26; // eax
-  HWND v27; // rcx
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  __int64 v30; // r9
-  __int64 v31; // rcx
-  __int64 v32; // rax
-  __int64 v33; // r9
+  char v19; // r14
+  char v20; // r15
+  __int64 v21; // rbx
+  __int64 v22; // rax
+  unsigned int v23; // eax
+  HWND v24; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // rax
   __int64 Prop; // rax
-  int v35; // ecx
-  struct tagRECT *v36; // rax
-  int v37; // [rsp+58h] [rbp-29h] BYREF
-  unsigned int v38; // [rsp+5Ch] [rbp-25h]
-  char v39; // [rsp+60h] [rbp-21h]
-  __int64 v40; // [rsp+64h] [rbp-1Dh]
-  __int64 v41; // [rsp+70h] [rbp-11h]
-  int v42; // [rsp+78h] [rbp-9h]
-  __int128 v43; // [rsp+80h] [rbp-1h] BYREF
-  __int128 v44; // [rsp+90h] [rbp+Fh] BYREF
+  int v29; // ecx
+  struct tagRECT *v30; // rax
+  int v31; // [rsp+58h] [rbp-29h] BYREF
+  unsigned int v32; // [rsp+5Ch] [rbp-25h]
+  char v33; // [rsp+60h] [rbp-21h]
+  __int64 v34; // [rsp+64h] [rbp-1Dh]
+  __int64 v35; // [rsp+70h] [rbp-11h]
+  int v36; // [rsp+78h] [rbp-9h]
+  __int128 v37; // [rsp+80h] [rbp-1h] BYREF
+  __int128 v38; // [rsp+90h] [rbp+Fh] BYREF
 
   v5 = *((_QWORD *)a1 + 5);
-  *(_QWORD *)&v43 = a3;
+  *(_QWORD *)&v37 = a3;
   v8 = a2;
   if ( (*(_BYTE *)(v5 + 31) & 0x20) == 0 )
   {
@@ -65,9 +59,8 @@ bool __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimizedOld(
   }
   *a3 = 0;
   *a5 = 0LL;
-  RecalcProperty = CRecalcProp::GetRecalcProperty(a1, a2, (__int64)a3, (__int64)a4);
-  v13 = 0LL;
-  v14 = RecalcProperty;
+  RecalcProperty = CRecalcProp::GetRecalcProperty(a1, a2);
+  v11 = RecalcProperty;
   if ( !RecalcProperty
     || *((_DWORD *)RecalcProperty + 6) != 2
     || (*((_DWORD *)a1 + 96) & 0x10) != 0
@@ -77,87 +70,87 @@ bool __fastcall CRecalcProp::s_xxxOnWindowRestoreFromMinimizedOld(
   }
   if ( v8 )
   {
-    v15 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v12 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
        && WPP_GLOBAL_Control->Level >= 4u;
-    v16 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v15 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v12 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v17 = *(_QWORD *)a1;
-      v18 = *(_QWORD *)(*((_QWORD *)RecalcProperty + 4) + 16LL);
-      v19 = *(_DWORD *)(v18 + 12);
-      UserSessionState = W32GetUserSessionState(v18, 0LL, v11, v12);
+      v14 = *(_QWORD *)a1;
+      v15 = *(_QWORD *)(*((_QWORD *)RecalcProperty + 4) + 16LL);
+      v16 = *(_DWORD *)(v15 + 12);
+      UserSessionState = W32GetUserSessionState(v15, 0LL);
       WPP_RECORDER_AND_TRACE_SF_qD(
         WPP_GLOBAL_Control->Logger,
-        v15,
-        v16,
+        v12,
+        v13,
         *(void **)(UserSessionState + 70528),
         4u,
         7u,
         0x63u,
         (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-        v17,
-        v19);
+        v14,
+        v16);
     }
-    CRecalcProp::SetPendingStateToProcessed(v14, v13, v11, v12);
+    CRecalcProp::SetPendingStateToProcessed(v11);
     return 0;
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-    || (v22 = 1, WPP_GLOBAL_Control->Level < 4u) )
+    || (v19 = 1, WPP_GLOBAL_Control->Level < 4u) )
   {
-    v22 = 0;
+    v19 = 0;
   }
-  v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v22 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v20 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v19 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    v24 = *(_QWORD *)a1;
-    v25 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, v11, v12);
+    v21 = *(_QWORD *)a1;
+    v22 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,
-      v22,
-      v23,
-      *(void **)(v25 + 70528),
+      v19,
+      v20,
+      *(void **)(v22 + 70528),
       4u,
       7u,
       0x64u,
       (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-      v24);
+      v21);
   }
-  v26 = *a4;
-  v27 = *(HWND *)a1;
-  v37 = 0;
-  v39 = 0;
-  v41 = 0LL;
-  v38 = v26;
-  v40 = 0LL;
-  v42 = 3;
-  CRecalcProp::s_xxxProcessTopologyChange(v27, (struct CRecalcContext *)&v37);
-  if ( v39 )
+  v23 = *a4;
+  v24 = *(HWND *)a1;
+  v31 = 0;
+  v33 = 0;
+  v35 = 0LL;
+  v32 = v23;
+  v34 = 0LL;
+  v36 = 3;
+  CRecalcProp::s_xxxProcessTopologyChange(v24, (struct CRecalcContext *)&v31);
+  if ( v33 )
   {
-    v31 = v43;
-    *(_BYTE *)v43 = v39;
-    *a4 = v38;
-    v32 = W32GetUserSessionState(v31, v28, v29, v30);
-    Prop = GetProp((__int64)a1, *(unsigned __int16 *)(v32 + 42518), 1LL, v33);
+    v26 = v37;
+    *(_BYTE *)v37 = v33;
+    *a4 = v32;
+    v27 = W32GetUserSessionState(v26, v25);
+    Prop = GetProp((__int64)a1, *(unsigned __int16 *)(v27 + 42518), 1u);
     if ( Prop )
     {
-      v35 = *(_DWORD *)(Prop + 16) & 8;
-      if ( v35 )
+      v29 = *(_DWORD *)(Prop + 16) & 8;
+      if ( v29 )
       {
-        v44 = *(_OWORD *)(Prop + 36);
+        v38 = *(_OWORD *)(Prop + 36);
       }
       else
       {
-        v43 = *(_OWORD *)(Prop + 20);
+        v37 = *(_OWORD *)(Prop + 20);
       }
-      v36 = (struct tagRECT *)&v43;
-      if ( v35 )
+      v30 = (struct tagRECT *)&v37;
+      if ( v29 )
       {
-        v36 = (struct tagRECT *)&v44;
+        v30 = (struct tagRECT *)&v38;
       }
-      *a5 = *v36;
+      *a5 = *v30;
     }
   }
-  return v37 == 4;
+  return v31 == 4;
 }

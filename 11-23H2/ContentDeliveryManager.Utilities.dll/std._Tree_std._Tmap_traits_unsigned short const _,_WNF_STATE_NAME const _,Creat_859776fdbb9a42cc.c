@@ -52,10 +52,7 @@ _QWORD *__fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STAT
         }
         else
         {
-          i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min(
-                (_QWORD *)v10,
-                v8,
-                v5);
+          i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min((_QWORD *)v10);
         }
         v5 = i;
       }

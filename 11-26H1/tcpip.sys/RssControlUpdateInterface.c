@@ -35,7 +35,7 @@ LONG __fastcall RssControlUpdateInterface(int a1, int a2)
       {
         *(_DWORD *)(v7 + 128) |= 2u;
       }
-      RssQueueBindingWorkItemUnderLock(v7, (__int64)v4);
+      RssQueueBindingWorkItemUnderLock(v7);
       return RssUnlockBindingList();
     }
   }

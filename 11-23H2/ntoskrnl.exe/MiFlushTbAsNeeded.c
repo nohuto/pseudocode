@@ -104,7 +104,7 @@ LABEL_13:
           v12 = ZeroPte | 0x8000000000000000uLL;
         }
         *(_QWORD *)BugCheckParameter2 = v12;
-        MiWritePteShadow(BugCheckParameter2, v12);
+        MiWritePteShadow(BugCheckParameter2);
         goto LABEL_11;
       }
       if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

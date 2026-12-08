@@ -33,7 +33,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     IsEqualGUID = InlineIsEqualGUID(a2, &GUID_bae38ffe_2623_48ba_8888_3f6493d9ffd4);
     v7 = 0;
     if ( IsEqualGUID
-      || InlineIsEqualGUID(v4, &GUID_5ef7890f_319b_4259_8d0f_36e5ff0916ce, 0LL)
+      || InlineIsEqualGUID(v4, &GUID_5ef7890f_319b_4259_8d0f_36e5ff0916ce)
       || InlineIsEqualGUID(v8, &GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0) )
     {
       *v5 = v6;
@@ -42,8 +42,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveSessionIdleNotification>::CanCastTo(
                              v6 + 8,
-                             v10,
-                             (__int64)v5);
+                             v10);
     }
   }
   return v7;

@@ -34,80 +34,78 @@ __int64 __fastcall InkWorkspaceHostedAppsManager::SetThumbnail(
   RTL_SRWLOCK *v9; // rdi
   InkWorkspaceHostedAppsManager *v10; // rcx
   int v11; // eax
-  __int64 v12; // r8
-  unsigned int v13; // ebx
-  const char *v14; // r9
-  struct IWICBitmap **v15; // rax
-  __int64 v16; // rdi
-  struct IWICBitmap *v17; // rbx
-  struct IWICBitmap *v18; // [rsp+20h] [rbp-1C8h] BYREF
-  struct IWICBitmap *v19; // [rsp+28h] [rbp-1C0h] BYREF
-  int v20; // [rsp+30h] [rbp-1B8h] BYREF
-  int v21; // [rsp+34h] [rbp-1B4h] BYREF
-  RTL_SRWLOCK *v22; // [rsp+38h] [rbp-1B0h] BYREF
-  _QWORD v23[2]; // [rsp+40h] [rbp-1A8h] BYREF
-  _BYTE v24[32]; // [rsp+50h] [rbp-198h] BYREF
-  volatile signed __int32 *v25[42]; // [rsp+70h] [rbp-178h] BYREF
+  unsigned int v12; // ebx
+  const char *v13; // r9
+  struct IWICBitmap **v14; // rax
+  __int64 v15; // rdi
+  struct IWICBitmap *v16; // rbx
+  struct IWICBitmap *v17; // [rsp+20h] [rbp-1C8h] BYREF
+  struct IWICBitmap *v18; // [rsp+28h] [rbp-1C0h] BYREF
+  int v19; // [rsp+30h] [rbp-1B8h] BYREF
+  int v20; // [rsp+34h] [rbp-1B4h] BYREF
+  RTL_SRWLOCK *v21; // [rsp+38h] [rbp-1B0h] BYREF
+  _QWORD v22[2]; // [rsp+40h] [rbp-1A8h] BYREF
+  _BYTE v23[32]; // [rsp+50h] [rbp-198h] BYREF
+  volatile signed __int32 *v24[42]; // [rsp+70h] [rbp-178h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1E8h] [rbp+0h]
 
   wil::ActivityBase<InkWorkspaceHostedAppsManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<InkWorkspaceHostedAppsManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)v25,
+    (struct wil::details::IFailureCallback *)v24,
     (__int64)"SetThumbnailActivity");
-  v25[0] = (volatile signed __int32 *)&InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::`vftable';
+  v24[0] = (volatile signed __int32 *)&InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::`vftable';
   InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::StartActivity(
-    (InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity *)v25,
+    (InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity *)v24,
     a2);
-  v21 = 0;
   v20 = 0;
-  v6 = ((__int64 (__fastcall *)(struct IWICBitmap *, int *, int *))a3->lpVtbl->GetSize)(a3, &v21, &v20);
+  v19 = 0;
+  v6 = ((__int64 (__fastcall *)(struct IWICBitmap *, int *, int *))a3->lpVtbl->GetSize)(a3, &v20, &v19);
   v7 = v6;
   if ( v6 >= 0 )
   {
-    wil::AcquireSRWLockExclusive(&v22, this + 14);
+    wil::AcquireSRWLockExclusive(&v21, this + 14);
     try
     {
-      std::wstring::wstring((__int64)v24, a2);
+      std::wstring::wstring((__int64)v23, a2);
       v9 = this + 6;
       std::_Hash<std::_Umap_traits<std::wstring,Microsoft::WRL::ComPtr<IWICBitmap>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,Microsoft::WRL::ComPtr<IWICBitmap>>>,0>>::find(
         v9,
-        &v19,
-        (__int64)v24);
-      v18 = 0LL;
-      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v18);
-      v11 = InkWorkspaceHostedAppsManager::CreateCopiedThumbnail(v10, a3, &v18);
-      v13 = v11;
+        &v18,
+        (__int64)v23);
+      v17 = 0LL;
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v17);
+      v11 = InkWorkspaceHostedAppsManager::CreateCopiedThumbnail(v10, a3, &v17);
+      v12 = v11;
       if ( v11 >= 0 )
       {
-        v15 = (struct IWICBitmap **)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+        v14 = (struct IWICBitmap **)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                                       (__int64)v9,
-                                      v23,
-                                      v12);
-        if ( v19 == *v15 )
+                                      v22);
+        if ( v18 == *v14 )
         {
           std::_Hash<std::_Umap_traits<std::wstring,Microsoft::WRL::ComPtr<IWICBitmap>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,Microsoft::WRL::ComPtr<IWICBitmap>>>,0>>::emplace<std::wstring &,Microsoft::WRL::ComPtr<IWICBitmap> &>(
             (float *)v9,
+            (__int64)v22,
             (__int64)v23,
-            (__int64)v24,
-            &v18);
+            &v17);
         }
         else
         {
-          v16 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v19);
-          v17 = v18;
-          if ( *(struct IWICBitmap **)(v16 + 32) != v18 )
+          v15 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v18);
+          v16 = v17;
+          if ( *(struct IWICBitmap **)(v15 + 32) != v17 )
           {
-            v19 = v18;
-            Microsoft::WRL::ComPtr<INotesManagerCallback>::InternalAddRef((__int64 *)&v19);
-            v19 = *(struct IWICBitmap **)(v16 + 32);
-            *(_QWORD *)(v16 + 32) = v17;
-            Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
+            v18 = v17;
+            Microsoft::WRL::ComPtr<INotesManagerCallback>::InternalAddRef((__int64 *)&v18);
+            v18 = *(struct IWICBitmap **)(v15 + 32);
+            *(_QWORD *)(v15 + 32) = v16;
+            Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v18);
           }
         }
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v18);
-        std::wstring::~wstring((__int64)v24);
-        Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v22);
-        wil::ActivityBase<InkWorkspaceHostedAppsManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v25);
-        InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::~SetThumbnailActivity(v25);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v17);
+        std::wstring::~wstring((__int64)v23);
+        Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v21);
+        wil::ActivityBase<InkWorkspaceHostedAppsManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v24);
+        InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::~SetThumbnailActivity(v24);
         result = 0LL;
       }
       else
@@ -117,22 +115,22 @@ __int64 __fastcall InkWorkspaceHostedAppsManager::SetThumbnail(
           60LL,
           (__int64)"shell\\twinui\\penworkspace\\hostedappsmanager\\lib\\inkworkspacehostedappsmanager.cpp",
           (const char *)(unsigned int)v11);
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v18);
-        std::wstring::~wstring((__int64)v24);
-        Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v22);
-        InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::~SetThumbnailActivity(v25);
-        result = v13;
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v17);
+        std::wstring::~wstring((__int64)v23);
+        Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v21);
+        InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::~SetThumbnailActivity(v24);
+        result = v12;
       }
     }
     catch ( ... )
     {
-      LODWORD(v18) = wil::details::in1diag3::Return_CaughtException(
+      LODWORD(v17) = wil::details::in1diag3::Return_CaughtException(
                        retaddr,
                        (void *)0x49,
                        (__int64)"shell\\twinui\\penworkspace\\hostedappsmanager\\lib\\inkworkspacehostedappsmanager.cpp",
-                       v14);
-      InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::~SetThumbnailActivity(v25);
-      return (unsigned int)v18;
+                       v13);
+      InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::~SetThumbnailActivity(v24);
+      return (unsigned int)v17;
     }
   }
   else
@@ -142,7 +140,7 @@ __int64 __fastcall InkWorkspaceHostedAppsManager::SetThumbnail(
       49LL,
       (__int64)"shell\\twinui\\penworkspace\\hostedappsmanager\\lib\\inkworkspacehostedappsmanager.cpp",
       (const char *)(unsigned int)v6);
-    InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::~SetThumbnailActivity(v25);
+    InkWorkspaceHostedAppsManagerTelemetry::SetThumbnailActivity::~SetThumbnailActivity(v24);
     return v7;
   }
   return result;

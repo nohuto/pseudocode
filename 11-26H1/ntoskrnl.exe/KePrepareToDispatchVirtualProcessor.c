@@ -7,62 +7,49 @@
  *     KiUpdateStibpPairing
  */
 
-void __fastcall KePrepareToDispatchVirtualProcessor(
-        __int64 Process,
-        _BYTE *a2,
-        _BYTE *a3,
-        _BYTE *a4,
-        _BYTE *a5,
-        _QWORD *a6)
+void __fastcall KePrepareToDispatchVirtualProcessor(char a1, _BYTE *a2, _BYTE *a3, _BYTE *a4, _BYTE *a5, _QWORD *a6)
 {
   struct _KPRCB *CurrentPrcb; // rbx
-  _BYTE *v7; // r10
-  __int64 v8; // rbp
-  unsigned __int64 v9; // r13
+  __int64 v7; // rbp
+  unsigned __int64 v8; // r13
   unsigned __int16 BpbRetpolineExitSpecCtrl; // dx
-  _KPRCB_BPB_STATE v11; // ax
+  _KPRCB_BPB_STATE v10; // ax
   unsigned __int16 BpbKernelSpecCtrl; // cx
 
   CurrentPrcb = KeGetCurrentPrcb();
-  v7 = a2;
-  v8 = KiSpeculationFeatures;
+  v7 = KiSpeculationFeatures;
   *a2 = 0;
   *a3 = 0;
   *a4 = 0;
   *a5 = 0;
   *a6 = 0LL;
   _disable();
-  if ( !(_BYTE)Process )
+  if ( !a1 )
   {
     goto LABEL_2;
   }
-  if ( (v8 & 0x1000000000LL) == 0 )
+  if ( (v7 & 0x1000000000LL) == 0 )
   {
     *a3 = 1;
     return;
   }
-  Process = (__int64)CurrentPrcb->CurrentThread->Process;
-  v9 = *(_QWORD *)(Process + 1888);
-  if ( v9 )
+  v8 = *(_QWORD *)&CurrentPrcb->CurrentThread->Process[4].ProcessLock;
+  if ( v8 )
   {
     if ( (CurrentPrcb->BpbState.AllFlags & 8) != 0
-      || (Process = CurrentPrcb->BpbRetpolineState.AllFlags,
-          LOBYTE(Process) = ((CurrentPrcb->BpbState.AllFlags & 0x10) != 0) & Process,
-          (Process & 1) != 0)
-      || (v8 & 0x10) != 0 && (v8 & 0x1000) == 0 )
+      || (((CurrentPrcb->BpbState.AllFlags & 0x10) != 0) & CurrentPrcb->BpbRetpolineState.AllFlags) != 0
+      || (v7 & 0x10) != 0 && (v7 & 0x1000) == 0 )
     {
 LABEL_2:
       if ( (CurrentPrcb->PrcbPad12a[1] & 4) != 0 )
       {
-        a2 = 0LL;
-        Process = 73LL;
         __writemsr(0x49u, 1uLL);
         CurrentPrcb->BpbState.AllFlags &= ~4u;
-        *v7 = 1;
+        *a2 = 1;
       }
       if ( (CurrentPrcb->PrcbPad12a[1] & 0x20) != 0 )
       {
-        KiFlushCurrentRsb(Process, a2);
+        KiFlushCurrentRsb();
         CurrentPrcb->BpbState.AllFlags &= ~4u;
       }
       return;
@@ -75,31 +62,29 @@ LABEL_2:
   }
   if ( (CurrentPrcb->PairRegister & 2) != 0 )
   {
-    KiUpdateStibpPairing(0LL, (__int64)a2);
+    KiUpdateStibpPairing(0LL);
   }
   else
   {
     if ( (CurrentPrcb->PrcbPad12a[1] & 4) != 0 )
     {
-      a2 = 0LL;
-      Process = 73LL;
       __writemsr(0x49u, 1uLL);
       CurrentPrcb->BpbState.AllFlags &= ~4u;
-      *v7 = 1;
+      *a2 = 1;
     }
     if ( (CurrentPrcb->PrcbPad12a[1] & 0x20) != 0 )
     {
-      KiFlushCurrentRsb(Process, a2);
+      KiFlushCurrentRsb();
       CurrentPrcb->BpbState.AllFlags &= ~0x20u;
     }
-    CurrentPrcb->TrappedSecurityDomain = v9;
+    CurrentPrcb->TrappedSecurityDomain = v8;
   }
   BpbRetpolineExitSpecCtrl = CurrentPrcb->BpbRetpolineExitSpecCtrl;
-  v11.0 = ($D0BDAFF3B03FD62472FDEF8CE1200EC8)CurrentPrcb->BpbState;
+  v10.0 = ($D0BDAFF3B03FD62472FDEF8CE1200EC8)CurrentPrcb->BpbState;
   BpbKernelSpecCtrl = CurrentPrcb->BpbKernelSpecCtrl;
   CurrentPrcb->BpbTrappedRetpolineExitSpecCtrl = BpbRetpolineExitSpecCtrl;
-  CurrentPrcb->BpbTrappedBpbState = v11;
-  if ( (v8 & 0x20000000000LL) != 0 && (CurrentPrcb->BpbRetpolineState.AllFlags & 1) != 0 )
+  CurrentPrcb->BpbTrappedBpbState = v10;
+  if ( (v7 & 0x20000000000LL) != 0 && (CurrentPrcb->BpbRetpolineState.AllFlags & 1) != 0 )
   {
     BpbKernelSpecCtrl = BpbRetpolineExitSpecCtrl;
   }

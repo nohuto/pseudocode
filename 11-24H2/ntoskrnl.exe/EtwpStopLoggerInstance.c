@@ -139,7 +139,7 @@ __int64 __fastcall EtwpStopLoggerInstance(__int64 a1)
         CurrentThread = KeGetCurrentThread();
         v7 = (signed __int64 *)(v1 + 688);
         --CurrentThread->KernelApcDisable;
-        v8 = KeAbPreAcquire(v1 + 688, 0LL, 0LL);
+        v8 = KeAbPreAcquire(v1 + 688, 0LL);
         v9 = v8;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 688), 0LL) )
         {

@@ -107,7 +107,7 @@ LABEL_9:
             }
             while ( *(__int64 *)(v15 + 24) < 0 );
           }
-          MiUpdatePfnPriority(v15, a4 & 7, 1LL);
+          MiUpdatePfnPriority(v15, a4 & 7);
           _InterlockedAnd64((volatile signed __int64 *)(v15 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         }
         if ( (a4 & 0x10) != 0 && v16 != 8 )

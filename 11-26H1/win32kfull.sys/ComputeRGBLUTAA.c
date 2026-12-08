@@ -411,7 +411,7 @@ __int64 __fastcall ComputeRGBLUTAA(__int64 a1, __int128 *a2, int *a3)
             {
               v62 = (unsigned int)(62500 * HIWORD(v59)) >> 16;
             }
-            v63 = U64DivU32RoundUp((v61 >> 28) | (16 * v62), 16 * v61, 0xFFu, v61 >> 28);
+            v63 = U64DivU32RoundUp((v61 >> 28) | (16 * v62), 16 * v61, 0xFFu);
             v56 = v116;
             v8 = v63;
           }

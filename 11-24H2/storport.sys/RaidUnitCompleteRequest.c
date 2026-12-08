@@ -224,8 +224,8 @@ char __fastcall RaidUnitCompleteRequest(_QWORD *a1)
   __int64 v186; // r8
   int v187; // eax
   int AccessState_high; // eax
-  __int64 v189; // r8
-  int v190; // eax
+  int v189; // eax
+  unsigned __int64 v190; // r8
   signed __int32 v191; // eax
   signed __int32 v192; // ett
   __int64 v193; // rdi
@@ -1600,16 +1600,16 @@ LABEL_381:
   RaidXrbDeallocateResources(v162, 1);
   if ( BYTE2(v133->SecurityQos) == 40 )
   {
-    v190 = (int)v133[1].SecurityQos;
+    v189 = (int)v133[1].SecurityQos;
   }
   else
   {
-    v190 = HIDWORD(v133->AccessState);
+    v189 = HIDWORD(v133->AccessState);
   }
-  if ( (v190 & 0x4000) == 0 )
+  if ( (v189 & 0x4000) == 0 )
   {
-    v189 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 6;
-    v191 = *(_DWORD *)(v189 + v163[5]);
+    v190 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 6;
+    v191 = *(_DWORD *)(v190 + v163[5]);
     if ( (v191 & 1) != 0 )
     {
 LABEL_392:
@@ -1623,7 +1623,7 @@ LABEL_392:
       while ( 1 )
       {
         v192 = v191;
-        v191 = _InterlockedCompareExchange((volatile signed __int32 *)(v189 + v163[5]), v191 - 2, v191);
+        v191 = _InterlockedCompareExchange((volatile signed __int32 *)(v190 + v163[5]), v191 - 2, v191);
         if ( v192 == v191 )
         {
           break;
@@ -1888,8 +1888,7 @@ LABEL_461:
   result = v243 & 0x1C;
   if ( (v243 & 0x1C) != 0xC && v218 )
   {
-    LOBYTE(v189) = 1;
-    v220 = StorRemoveIoGatewayItem((__int64)&v247, &v246, v189);
+    v220 = StorRemoveIoGatewayItem((__int64)&v247, &v246);
     if ( v246 )
     {
       (*(void (__fastcall **)(_QWORD, __int64, __int64 *, _QWORD))(*(_QWORD *)(*(_QWORD *)(v246 + 64) + 32LL) + 712LL))(

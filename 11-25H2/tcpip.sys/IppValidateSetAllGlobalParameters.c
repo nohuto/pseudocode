@@ -11,11 +11,9 @@ __int64 __fastcall IppValidateSetAllGlobalParameters(__int64 a1)
 {
   __int64 v2; // rsi
   int *v3; // rdi
-  __int64 v4; // r8
-  __int64 v5; // r9
   __int64 result; // rax
-  int v7; // ecx
-  int v8; // ecx
+  int v5; // ecx
+  int v6; // ecx
 
   v2 = *(_QWORD *)(a1 + 32);
   v3 = *(int **)(*(_QWORD *)a1 + 32LL);
@@ -24,13 +22,13 @@ __int64 __fastcall IppValidateSetAllGlobalParameters(__int64 a1)
     return 3221225506LL;
   }
   *(_QWORD *)(a1 + 56) = 0LL;
-  v7 = *(_DWORD *)(a1 + 48);
-  if ( v7 )
+  v5 = *(_DWORD *)(a1 + 48);
+  if ( v5 )
   {
-    v8 = v7 - 2;
-    if ( v8 )
+    v6 = v5 - 2;
+    if ( v6 )
     {
-      if ( v8 == 1 )
+      if ( v6 == 1 )
       {
         return 3221225474LL;
       }
@@ -41,7 +39,7 @@ __int64 __fastcall IppValidateSetAllGlobalParameters(__int64 a1)
   {
     return 3221225485LL;
   }
-  result = IppValidateGlobalRwParameters(v3, v2, v4, v5);
+  result = IppValidateGlobalRwParameters(v3, v2);
   if ( (int)result >= 0 )
   {
     *(_QWORD *)(a1 + 56) = v3;

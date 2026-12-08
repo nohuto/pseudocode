@@ -38,7 +38,7 @@ LABEL_20:
     CurrentThread = KeGetCurrentThread();
     v5 = &P[7 * j + 90];
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire((__int64)(v5 + 6), 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)(v5 + 6), 0LL);
     if ( _InterlockedCompareExchange64(v5 + 6, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v5 + 6, 0, v6, (__int64)(v5 + 6));

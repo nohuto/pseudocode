@@ -27,21 +27,17 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints(__int64 a1, __int64 a2, __int6
   __int64 v17; // r9
   char v18; // dl
   __int64 v19; // r8
-  __int64 v20; // rdx
-  __int64 v21; // r8
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // rdi
-  __int64 v25; // rax
-  __int64 v26; // rcx
+  __int64 v20; // rdi
+  __int64 v21; // rax
+  __int64 v22; // rcx
   KIRQL NewIrql[8]; // [rsp+38h] [rbp-51h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-49h] BYREF
-  _QWORD v29[12]; // [rsp+58h] [rbp-31h] BYREF
+  _QWORD v25[12]; // [rsp+58h] [rbp-31h] BYREF
 
   NewIrql[0] = 0;
-  memset(v29, 0, sizeof(v29));
+  memset(v25, 0, sizeof(v25));
   PortPoolInCurrentCompartment = UdpGetPortPoolInCurrentCompartment();
-  result = InetBeginEnumeratePortPool(PortPoolInCurrentCompartment, 1, (__int64)v29);
+  result = InetBeginEnumeratePortPool(PortPoolInCurrentCompartment, 1, (__int64)v25);
   v10 = result;
   if ( result )
   {
@@ -116,10 +112,10 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints(__int64 a1, __int64 a2, __int6
         else
         {
           *(_QWORD *)(v10 + 88) = 0LL;
-          UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v10 + 88), v20, v21);
+          UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v10 + 88));
         }
       }
-      v10 = InetContinueEnumeratePortPool(PortPoolInCurrentCompartment, (__int64)v29, v19);
+      v10 = InetContinueEnumeratePortPool(PortPoolInCurrentCompartment, (__int64)v25, v19);
       if ( !v10 )
       {
         return v10 != 0 ? 0x105 : 0;
@@ -134,24 +130,24 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints(__int64 a1, __int64 a2, __int6
       else
       {
         *(_QWORD *)(v10 + 88) = 0LL;
-        UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v10 + 88), v22, v23);
+        UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v10 + 88));
       }
     }
-    v24 = v29[4];
+    v20 = v25[4];
     memset(&LockHandle, 0, sizeof(LockHandle));
-    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v29[4], &LockHandle);
-    while ( *(_DWORD *)(v24 + 8) )
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v25[4], &LockHandle);
+    while ( *(_DWORD *)(v20 + 8) )
     {
       ;
     }
-    v25 = v29[0];
-    v26 = v29[3];
-    *(_QWORD *)v29[3] = v29[0];
-    if ( v25 && (v25 & 3) == 0 )
+    v21 = v25[0];
+    v22 = v25[3];
+    *(_QWORD *)v25[3] = v25[0];
+    if ( v21 && (v21 & 3) == 0 )
     {
-      *(_QWORD *)((v25 & 0xFFFFFFFFFFFFFFFCuLL) + 24) = v26;
+      *(_QWORD *)((v21 & 0xFFFFFFFFFFFFFFFCuLL) + 24) = v22;
     }
-    DereferenceAssignmentArray(v24);
+    DereferenceAssignmentArray(v20);
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     return v10 != 0 ? 0x105 : 0;
   }

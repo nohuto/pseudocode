@@ -19,10 +19,10 @@ _WORD *__fastcall xxxGetDummyPalette(struct tagWINDOWSTATION *a1, struct tagGETC
   __int64 ClipboardData; // rax
   __int64 v7; // rdi
   struct tagCLIP *v8; // rsi
-  unsigned __int64 v9; // r8
-  unsigned int v10; // ecx
-  unsigned int v11; // eax
-  unsigned int v12; // edx
+  unsigned int v9; // ecx
+  unsigned int v10; // eax
+  __int64 v11; // rdx
+  int v12; // r8d
   _WORD *DIBPalette; // rbx
 
   v2 = 17;
@@ -56,40 +56,40 @@ _WORD *__fastcall xxxGetDummyPalette(struct tagWINDOWSTATION *a1, struct tagGETC
   }
   if ( !(unsigned int)Feature_3660553529__private_IsEnabledDeviceUsageNoInline() )
   {
-    v12 = *(_DWORD *)(v7 + 52);
+    v11 = *(unsigned int *)(v7 + 52);
     goto LABEL_20;
   }
-  v10 = *(_DWORD *)(v7 + 16);
-  if ( v10 < 4 )
+  v9 = *(_DWORD *)(v7 + 16);
+  if ( v9 < 4 )
   {
     return 0LL;
   }
-  v11 = *(_DWORD *)(v7 + 20);
-  if ( v11 == 12 )
+  v10 = *(_DWORD *)(v7 + 20);
+  if ( v10 == 12 )
   {
-    v12 = 0;
+    v11 = 0LL;
     goto LABEL_20;
-  }
-  if ( v11 < 0x28 )
-  {
-    return 0LL;
   }
   if ( v10 < 0x28 )
   {
     return 0LL;
   }
-  if ( v10 < v11 )
+  if ( v9 < 0x28 )
   {
     return 0LL;
   }
-  v12 = *(_DWORD *)(v7 + 52);
-  v9 = 4LL * v12;
-  if ( v9 > 0xFFFFFFFF || v11 + (unsigned int)v9 < v11 || v10 < v11 + (unsigned int)v9 )
+  if ( v9 < v10 )
+  {
+    return 0LL;
+  }
+  v11 = *(unsigned int *)(v7 + 52);
+  v12 = 4 * v11;
+  if ( (unsigned __int64)(4 * v11) > 0xFFFFFFFF || v10 + v12 < v10 || v9 < v10 + v12 )
   {
     return 0LL;
   }
 LABEL_20:
-  DIBPalette = CreateDIBPalette((unsigned __int16 *)(v7 + 20), v12, v9);
+  DIBPalette = CreateDIBPalette((unsigned __int16 *)(v7 + 20), v11);
   if ( DIBPalette )
   {
     UT_FreeCBFormat(v8);

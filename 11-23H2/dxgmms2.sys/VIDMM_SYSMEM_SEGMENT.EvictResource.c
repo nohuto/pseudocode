@@ -116,26 +116,27 @@ void __fastcall VIDMM_SYSMEM_SEGMENT::EvictResource(
   __int64 v88; // r8
   __int64 v89; // rcx
   __int64 v90; // r8
-  ADAPTER_DISPLAY *v91; // rcx
-  _QWORD *v92; // rax
-  __int64 v93; // rcx
-  __int64 v94; // r8
-  __int64 v95; // r9
-  signed __int32 v96[8]; // [rsp+0h] [rbp-C8h] BYREF
-  void *v97; // [rsp+20h] [rbp-A8h]
-  unsigned __int8 v98[8]; // [rsp+28h] [rbp-A0h]
-  _QWORD v99[2]; // [rsp+50h] [rbp-78h] BYREF
-  char v100; // [rsp+60h] [rbp-68h]
-  __int128 v101; // [rsp+68h] [rbp-60h]
-  __int128 v102; // [rsp+78h] [rbp-50h]
-  __int128 v103; // [rsp+88h] [rbp-40h]
-  unsigned __int64 v104; // [rsp+D0h] [rbp+8h]
-  char v105; // [rsp+F8h] [rbp+30h]
-  struct _VIDMM_LOCAL_ALLOC *v106; // [rsp+F8h] [rbp+30h]
+  _QWORD *v91; // rax
+  __int64 v92; // rcx
+  __int64 v93; // r8
+  __int64 v94; // r9
+  signed __int32 v95[8]; // [rsp+0h] [rbp-C8h] BYREF
+  void *v96; // [rsp+20h] [rbp-A8h]
+  unsigned __int8 v97[8]; // [rsp+28h] [rbp-A0h]
+  unsigned __int8 v98[8]; // [rsp+30h] [rbp-98h]
+  __int64 v99; // [rsp+38h] [rbp-90h]
+  _QWORD v100[2]; // [rsp+50h] [rbp-78h] BYREF
+  char v101; // [rsp+60h] [rbp-68h]
+  __int128 v102; // [rsp+68h] [rbp-60h]
+  __int128 v103; // [rsp+78h] [rbp-50h]
+  __int128 v104; // [rsp+88h] [rbp-40h]
+  unsigned __int64 v105; // [rsp+D0h] [rbp+8h]
+  char v106; // [rsp+F8h] [rbp+30h]
+  struct _VIDMM_LOCAL_ALLOC *v107; // [rsp+F8h] [rbp+30h]
 
-  v101 = 0LL;
   v102 = 0LL;
   v103 = 0LL;
+  v104 = 0LL;
   if ( g_IsInternalReleaseOrDbg )
   {
     v83 = WdLogNewEntry5_WdTrace(this);
@@ -181,7 +182,11 @@ void __fastcall VIDMM_SYSMEM_SEGMENT::EvictResource(
     if ( *((int *)a2 + 82) <= 0 )
     {
       WdLogSingleEntry1(1LL, 491LL);
-      DxgkLogInternalTriageEvent(v84, 262146LL, v85, (__int64)L"m_OwnerAcquireCount > 0", 491LL, 0LL, 0LL, 0LL);
+      v99 = 0LL;
+      *(_QWORD *)v98 = 0LL;
+      *(_QWORD *)v97 = 0LL;
+      v96 = (void *)491;
+      DxgkLogInternalTriageEvent(v84, 262146LL, v85);
     }
     ++*((_DWORD *)a2 + 82);
   }
@@ -203,12 +208,20 @@ void __fastcall VIDMM_SYSMEM_SEGMENT::EvictResource(
     if ( *((_QWORD *)a2 + 40) )
     {
       WdLogSingleEntry1(1LL, 515LL);
-      DxgkLogInternalTriageEvent(v87, 262146LL, v88, (__int64)L"NULL == m_OwningThread", 515LL, 0LL, 0LL, 0LL);
+      v99 = 0LL;
+      *(_QWORD *)v98 = 0LL;
+      *(_QWORD *)v97 = 0LL;
+      v96 = (void *)515;
+      DxgkLogInternalTriageEvent(v87, 262146LL, v88);
     }
     if ( *((_DWORD *)a2 + 82) )
     {
       WdLogSingleEntry1(1LL, 516LL);
-      DxgkLogInternalTriageEvent(v89, 262146LL, v90, (__int64)L"0 == m_OwnerAcquireCount", 516LL, 0LL, 0LL, 0LL);
+      v99 = 0LL;
+      *(_QWORD *)v98 = 0LL;
+      *(_QWORD *)v97 = 0LL;
+      v96 = (void *)516;
+      DxgkLogInternalTriageEvent(v89, 262146LL, v90);
     }
     *((_QWORD *)a2 + 40) = KeGetCurrentThread();
     *((_DWORD *)a2 + 82) = 1;
@@ -322,8 +335,8 @@ LABEL_40:
     }
     if ( --*((_DWORD *)a2 + 91) < 0 )
     {
-      v98[0] = 1;
-      DxgCreateLiveDumpWithWdLogs(403LL, 2072LL, (__int64)a2, 0LL, 0LL, *(__int64 *)v98);
+      v97[0] = 1;
+      DxgCreateLiveDumpWithWdLogs(403LL, 2072LL, (__int64)a2, 0LL, 0LL, *(__int64 *)v97);
     }
     if ( *((_DWORD *)a2 + 91) )
     {
@@ -331,24 +344,24 @@ LABEL_40:
     }
     v37 = *(_QWORD *)v34;
     v38 = *((_QWORD *)a2 + 1);
-    v104 = v38;
+    v105 = v38;
     v39 = (_QWORD *)(*(_QWORD *)v34 + 312LL);
-    v99[1] = v39;
+    v100[1] = v39;
     if ( KeGetCurrentThread() == *(struct _KTHREAD **)(v37 + 8) )
     {
-      v105 = 1;
-      v100 = 1;
+      v106 = 1;
+      v101 = 1;
       PerformanceCounter = KeQueryPerformanceCounter(0LL);
       ++*(_DWORD *)(v37 + 360);
       v41 = PerformanceCounter;
-      v38 = v104;
-      v99[0] = PerformanceCounter.QuadPart;
+      v38 = v105;
+      v100[0] = PerformanceCounter.QuadPart;
     }
     else
     {
-      v41 = (LARGE_INTEGER)v99[0];
-      v105 = 0;
-      v100 = 0;
+      v41 = (LARGE_INTEGER)v100[0];
+      v106 = 0;
+      v101 = 0;
     }
     v42 = *(_QWORD *)v35;
     v43 = *(_DWORD *)(*(_QWORD *)v35 + 72LL);
@@ -358,15 +371,14 @@ LABEL_40:
       {
         if ( *(_QWORD *)(v42 + 568) )
         {
-          v91 = *(ADAPTER_DISPLAY **)(*((_QWORD *)v35 + 1) + 32LL);
           if ( *(_DWORD *)(v42 + 600) )
           {
-            UnlockChildPages(v91, (__int64)v33, *(_QWORD *)(v42 + 592));
+            UnlockChildPages(*(ADAPTER_DISPLAY **)(*((_QWORD *)v35 + 1) + 32LL));
             IoFreeMdl(*(PMDL *)(v42 + 568));
           }
           else
           {
-            UnmapGpadl((__int64)v91, *(unsigned int *)(v42 + 592), *(_QWORD *)(v42 + 8));
+            UnmapGpadl();
           }
           *(_QWORD *)(v42 + 568) = 0LL;
         }
@@ -376,30 +388,33 @@ LABEL_40:
         if ( !*(_BYTE *)(*((_QWORD *)v34 + 3) + 2871LL) )
         {
           VIDMM_GLOBAL::EnsureLockedPages(v34, v35, 0LL, v38);
-          v38 = v104;
+          v38 = v105;
         }
         v44 = *((_QWORD *)v35 + 3);
         if ( !v44 )
         {
           VidMmiUnlockAllocation(*((PMDL **)v35 + 10), 0LL, v38);
           *((_QWORD *)v35 + 10) = 0LL;
-          if ( v105 )
+          if ( v106 )
           {
             *v39 += *(_QWORD *)&KeQueryPerformanceCounter(0LL) - v41.QuadPart;
           }
           goto LABEL_67;
         }
         v45 = *((_QWORD *)v35 + 1);
-        LOBYTE(v97) = 0;
-        (*(void (__fastcall **)(_QWORD, __int64, _QWORD, ULONG_PTR, _DWORD))(**(_QWORD **)(v45 + 24) + 40LL))(
+        LOBYTE(v96) = 0;
+        (*(void (__fastcall **)(_QWORD, __int64, _QWORD, ULONG_PTR, void *, _QWORD, _QWORD, __int64))(**(_QWORD **)(v45 + 24) + 40LL))(
           *(_QWORD *)(v45 + 24),
           v44,
           0LL,
           v38,
-          (_DWORD)v97);
+          v96,
+          *(_QWORD *)v97,
+          *(_QWORD *)v98,
+          v99);
       }
     }
-    VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR::~VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR((VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR *)v99);
+    VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR::~VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR((VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR *)v100);
 LABEL_67:
     if ( bTracingEnabled && (byte_1C0076A41 & 0x10) != 0 )
     {
@@ -416,10 +431,10 @@ LABEL_70:
   {
     if ( g_IsInternalReleaseOrDbg )
     {
-      v92 = (_QWORD *)WdLogNewEntry5_WdTrace(v30);
-      v92[3] = *((_QWORD *)a2 + 17);
-      v92[4] = *((int *)a2 + 33);
-      v92[5] = *((unsigned int *)a2 + 32);
+      v91 = (_QWORD *)WdLogNewEntry5_WdTrace(v30);
+      v91[3] = *((_QWORD *)a2 + 17);
+      v91[4] = *((int *)a2 + 33);
+      v91[5] = *((unsigned int *)a2 + 32);
     }
     (*(void (__fastcall **)(VIDMM_SYSMEM_SEGMENT *, struct _VIDMM_GLOBAL_ALLOC *, _QWORD, _QWORD, _QWORD))(*(_QWORD *)this + 24LL))(
       this,
@@ -450,7 +465,7 @@ LABEL_70:
     if ( v51 )
     {
       v52 = *((unsigned int *)this + 5);
-      v106 = (struct _VIDMM_LOCAL_ALLOC *)*((_QWORD *)a2 + 2);
+      v107 = (struct _VIDMM_LOCAL_ALLOC *)*((_QWORD *)a2 + 2);
       v53 = *(unsigned int *)(*(_QWORD *)(*((_QWORD *)this + 1) + 24LL) + 240LL);
       if ( (*((_DWORD *)this + 20) & 0x1000) != 0 )
       {
@@ -478,7 +493,7 @@ LABEL_70:
       if ( !v56 || (v56 & 0x1F) == v54 )
       {
         --*(_DWORD *)(v59 + 64);
-        *(_QWORD *)(v59 + 72) -= v106;
+        *(_QWORD *)(v59 + 72) -= v107;
       }
       else
       {
@@ -489,7 +504,7 @@ LABEL_70:
           if ( ((v56 >> v61) & 0x1F) == v54 )
           {
             v63 = 2LL * v62;
-            *(_QWORD *)(v60 + 8 * v63 + 16) -= v106;
+            *(_QWORD *)(v60 + 8 * v63 + 16) -= v107;
             --*(_DWORD *)(v60 + 8 * v63 + 8);
             goto LABEL_89;
           }
@@ -497,7 +512,7 @@ LABEL_70:
           v61 += 6;
         }
         while ( v61 < 0x1E );
-        *(_QWORD *)(v59 + 152) -= v106;
+        *(_QWORD *)(v59 + 152) -= v107;
         --*(_DWORD *)(v59 + 144);
       }
 LABEL_89:
@@ -621,7 +636,11 @@ LABEL_89:
   if ( *((int *)a2 + 82) <= 0 )
   {
     WdLogSingleEntry1(1LL, 535LL);
-    DxgkLogInternalTriageEvent(v93, 262146LL, v94, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+    v99 = 0LL;
+    *(_QWORD *)v98 = 0LL;
+    *(_QWORD *)v97 = 0LL;
+    v96 = (void *)535;
+    DxgkLogInternalTriageEvent(v92, 262146LL, v93);
   }
   v11 = (*((_DWORD *)a2 + 82))-- == 1;
   if ( v11 )
@@ -632,11 +651,11 @@ LABEL_89:
   KeLeaveCriticalRegion();
   if ( (byte_1C0076A41 & 8) != 0 )
   {
-    v95 = *((_QWORD *)this + 1);
-    *(_DWORD *)v98 = *((_DWORD *)this + 4) + 1;
-    McTemplateK0ppq_EtwWriteTransfer(v77, &EventPagingOpSysmemUncommit, v78, *(_QWORD *)(v95 + 24), a2, *(_QWORD *)v98);
+    v94 = *((_QWORD *)this + 1);
+    *(_DWORD *)v97 = *((_DWORD *)this + 4) + 1;
+    McTemplateK0ppq_EtwWriteTransfer(v77, &EventPagingOpSysmemUncommit, v78, *(_QWORD *)(v94 + 24), a2, *(_QWORD *)v97);
   }
   v79 = *((_QWORD *)this + 1);
-  _InterlockedOr(v96, 0);
+  _InterlockedOr(v95, 0);
   ++*(_QWORD *)(v79 + 40);
 }

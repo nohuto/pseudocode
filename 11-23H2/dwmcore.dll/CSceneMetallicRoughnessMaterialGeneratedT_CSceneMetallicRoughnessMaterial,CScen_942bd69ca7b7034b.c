@@ -35,9 +35,5 @@ LABEL_9:
       *(_BYTE *)(a3 + 76) = 1;
       return v3;
   }
-  return (unsigned int)CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::GetProperty(
-                         (__int64)a1,
-                         a2,
-                         a3,
-                         0LL);
+  return (unsigned int)CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::GetProperty((__int64)a1, a2, a3);
 }

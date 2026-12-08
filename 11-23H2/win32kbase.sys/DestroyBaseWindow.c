@@ -56,7 +56,7 @@ __int64 __fastcall DestroyBaseWindow(_DWORD *a1)
     *v3 = (char *)v5;
     *(_QWORD *)(v5 + 8) = v3;
     v6 = SGDGetUserSessionState(a1);
-    CTouchProcessor::UnreferenceMsgDataExternal(*(struct _KTHREAD ***)(v6 + 3424), *((_QWORD *)v4 + 2), 7, (__int64)v4);
+    CTouchProcessor::UnreferenceMsgDataExternal(*(struct _KTHREAD ***)(v6 + 3424), *((_QWORD *)v4 + 2), 7);
     NSInstrumentation::CLeakTrackingAllocator::Free(gpLeakTrackingAllocator, v4);
   }
   v7 = (char *)*((_QWORD *)a1 + 15);

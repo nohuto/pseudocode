@@ -28,9 +28,9 @@ void PpmCheckRun()
     {
       Feedback = PpmCheckAcquireProcessorPerformance();
     }
-    else if ( (char *)v0 == (char *)PpmCheckMakeupSkippedChecks )
+    else if ( v0 == PpmCheckMakeupSkippedChecks )
     {
-      Feedback = PpmCheckMakeupSkippedChecks(PpmCheckPipeline);
+      Feedback = PpmCheckMakeupSkippedChecks();
     }
     else if ( v0 == PpmPerfReadFeedback )
     {

@@ -601,7 +601,7 @@ LABEL_57:
   }
   if ( (v34 & 0xC00) == 0x800 )
   {
-    v73 = MiLockTransitionLeafPageEx(v2, 0LL, 0LL);
+    v73 = MiLockTransitionLeafPageEx(v2, 0LL, 0);
     PteShadow = *(_QWORD *)v2;
     v64 = 0xFFFFF6FB7DBED7F8uLL;
     if ( v2 >= 0xFFFFF6FB7DBED000uLL && v2 <= 0xFFFFF6FB7DBED7F8uLL )

@@ -52,7 +52,7 @@ __int64 __fastcall CRemoteAppRenderTarget::RailMultimonRenderAndPresent(
   {
     v6 = *((_QWORD *)this + 14);
     v23 = 0;
-    CVisual::GetRootTransform(*(CVisual **)(v6 + 72), (struct CMILMatrix *)v22, 0, 0LL);
+    CVisual::GetRootTransform(*(CVisual **)(v6 + 72), (struct CMILMatrix *)v22, 0, 0);
     v26 = 0LL;
     CMILMatrix::Transform2DBoundsHelper<0>((__int64)v22, (const struct D2D_RECT_F *)((char *)this + 260), &v26.left);
     v21 = 0LL;

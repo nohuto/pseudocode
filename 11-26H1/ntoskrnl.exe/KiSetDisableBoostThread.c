@@ -11,16 +11,14 @@
  *     KiSetPriorityThread
  */
 
-__int64 __fastcall KiSetDisableBoostThread(struct _KTHREAD *a1, __int64 a2, struct _SINGLE_LIST_ENTRY *a3)
+__int64 __fastcall KiSetDisableBoostThread(struct _KTHREAD *a1, int a2, struct _SINGLE_LIST_ENTRY *a3)
 {
-  int v4; // esi
   signed __int8 v6; // cf
   unsigned int v7; // edi
-  unsigned int v9; // eax
+  int v9; // eax
   unsigned int v10; // [rsp+58h] [rbp+10h] BYREF
 
   v10 = 0;
-  v4 = a2;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&a1->ThreadLock, 0LL) )
   {
     do
@@ -29,7 +27,7 @@ __int64 __fastcall KiSetDisableBoostThread(struct _KTHREAD *a1, __int64 a2, stru
     }
     while ( a1->ThreadLock );
   }
-  if ( v4 )
+  if ( a2 )
   {
     v6 = _interlockedbittestandset((volatile signed __int32 *)&a1->116 + 1, 3u);
   }
@@ -38,18 +36,18 @@ __int64 __fastcall KiSetDisableBoostThread(struct _KTHREAD *a1, __int64 a2, stru
     v6 = _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, 3u);
   }
   v7 = v6;
-  if ( v4 != v6 && (*(_DWORD *)&a1->Process->0 & 0x2000) != 0 )
+  if ( a2 != v6 && (*(_DWORD *)&a1->Process->0 & 0x2000) != 0 )
   {
-    if ( v4 )
+    if ( a2 )
     {
-      KiClearForegroundBoost((__int64)a1, a2);
+      KiClearForegroundBoost((__int64)a1);
     }
     else
     {
       KiSetForegroundBoost((__int64)a1);
     }
     v9 = KiComputeThreadPriority(a1, 0, 0);
-    KiSetPriorityThread((unsigned __int64)a1, a3, (unsigned __int64 *)v9);
+    KiSetPriorityThread((unsigned __int64)a1, a3, v9);
   }
   a1->ThreadLock = 0LL;
   return v7;

@@ -76,7 +76,7 @@ char __fastcall CoalesceWindowAction(struct tagWND *a1, const struct _WINDOW_ACT
   }
   if ( v10 || v11 )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, 0, a3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
     WPP_RECORDER_AND_TRACE_SF_qDDDD(
       WPP_GLOBAL_Control->Logger,
       v10,

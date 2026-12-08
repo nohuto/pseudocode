@@ -8,11 +8,9 @@
 
 _QWORD *__fastcall wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::LaunchRemoteDesktopUriHandler>::`vector deleting destructor'(
         __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        char a2)
 {
   return wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::LaunchRemoteDesktopUriHandler>::`vector deleting destructor'(
            (_QWORD *)(a1 - 16),
-           a2,
-           a3);
+           a2);
 }

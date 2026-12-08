@@ -24,7 +24,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   {
     goto LABEL_3;
   }
-  if ( InlineIsEqualGUID(v6, &GUID_474144a1_db67_4e85_8356_b735e3444c3f, v5, a1 + 8) )
+  if ( InlineIsEqualGUID(v6, &GUID_474144a1_db67_4e85_8356_b735e3444c3f) )
   {
     *v7 = v8;
     return 0LL;

@@ -80,7 +80,7 @@ LABEL_18:
     *((_BYTE *)P + 33) = (unsigned __int64)(v6 - 1) >> 44;
     v9 = 0LL;
   }
-  v10 = KeAbPreAcquire((__int64)(P + 5), 0LL, 0LL);
+  v10 = KeAbPreAcquire((__int64)(P + 5), 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)P + 10, 0LL) )
   {

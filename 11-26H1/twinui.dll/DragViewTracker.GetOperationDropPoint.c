@@ -15,38 +15,36 @@ __int64 __fastcall DragViewTracker::GetOperationDropPoint(RTL_SRWLOCK *this, str
 {
   DragViewTracker *v4; // rbx
   unsigned int v5; // esi
-  __int64 *v7; // rax
-  _QWORD *v8; // rcx
-  _QWORD *v9; // rax
-  _QWORD *v10; // r8
-  _QWORD *v11; // rax
-  _QWORD v13[5]; // [rsp+20h] [rbp-28h] BYREF
+  _QWORD *v7; // rcx
+  _QWORD *v8; // rax
+  _QWORD *v9; // r8
+  _QWORD *v10; // rax
+  _QWORD v12[5]; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v15; // [rsp+50h] [rbp+8h] BYREF
-  RTL_SRWLOCK *v16; // [rsp+60h] [rbp+18h] BYREF
-  __int64 v17; // [rsp+68h] [rbp+20h] BYREF
+  __int64 v14; // [rsp+50h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v15; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v16; // [rsp+68h] [rbp+20h] BYREF
 
   v4 = (DragViewTracker *)this;
   v5 = 0;
   *a3 = 0LL;
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v16, this + 9);
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v15, this + 9);
   v4 = (DragViewTracker *)((char *)v4 + 48);
-  v7 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         (__int64)v4,
-         &v17);
-  v9 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v8,
-         v13,
-         *v7);
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    (__int64)v4,
+    &v16);
+  v8 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v7,
+         v12);
   std::find<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<DragViewTracker::DragDropOperationInfo>>>,_GUID>(
-    &v15,
-    (_QWORD *)*v9,
-    v10,
+    &v14,
+    (_QWORD *)*v8,
+    v9,
     a2);
-  v11 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+  v10 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
           (__int64)v4,
-          &v17);
-  if ( v15 == *v11 )
+          &v16);
+  if ( v14 == *v10 )
   {
     v5 = -2147023728;
     wil::details::in1diag3::Return_Hr(
@@ -57,8 +55,8 @@ __int64 __fastcall DragViewTracker::GetOperationDropPoint(RTL_SRWLOCK *this, str
   }
   else
   {
-    *a3 = *(struct tagPOINT *)(v15 + 28);
+    *a3 = *(struct tagPOINT *)(v14 + 28);
   }
-  Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v16);
+  Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v15);
   return v5;
 }

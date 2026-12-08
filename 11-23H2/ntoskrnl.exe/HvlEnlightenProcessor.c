@@ -135,7 +135,7 @@ __int64 __fastcall HvlEnlightenProcessor(char a1)
         v17 = ((unsigned __int64)((HvlpFlags & 0x10) == 0) << 17) | 0x30;
         HvlpSetRegister64(655360, v17);
         __writemsr(0x40000094u, v17);
-        HvlSharedIsr(1073741972LL, HIDWORD(v17));
+        HvlSharedIsr();
       }
       result = HvlpFlags;
       if ( (HvlpFlags & 2) != 0 )

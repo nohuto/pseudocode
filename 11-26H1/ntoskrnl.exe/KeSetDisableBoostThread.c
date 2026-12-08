@@ -9,7 +9,7 @@
  *     KiSetDisableBoostThread
  */
 
-__int64 __fastcall KeSetDisableBoostThread(struct _KTHREAD *a1, unsigned int a2)
+__int64 __fastcall KeSetDisableBoostThread(struct _KTHREAD *a1, int a2)
 {
   unsigned __int8 CurrentIrql; // bl
   unsigned int v5; // edi

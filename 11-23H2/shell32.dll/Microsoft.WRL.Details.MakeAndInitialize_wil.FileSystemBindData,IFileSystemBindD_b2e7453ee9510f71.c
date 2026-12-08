@@ -74,7 +74,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<wil::FileSystemBin
   }
   else
   {
-    if ( !InlineIsEqualGUID(v9, v9, (char *)v5 + 8) )
+    if ( !InlineIsEqualGUID(v9, v9) )
     {
       v12 = -2147467262;
       goto LABEL_9;

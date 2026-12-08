@@ -18,17 +18,15 @@ _QWORD *__fastcall winrt::WindowsUdk::UI::Shell::implementation::SearchAppActiva
         __int64 a1,
         _QWORD *a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  _QWORD *v6; // r9
-  __int64 v7; // rax
-  __int64 *v8; // rax
-  _QWORD *v9; // rcx
-  __int64 *v10; // rcx
-  _QWORD *v12; // [rsp+28h] [rbp-18h] BYREF
-  __int64 *v13[2]; // [rsp+30h] [rbp-10h] BYREF
-  _QWORD *v14; // [rsp+60h] [rbp+20h] BYREF
-  __int64 *v15; // [rsp+68h] [rbp+28h] BYREF
+  _QWORD *v4; // r9
+  __int64 v5; // rax
+  __int64 *v6; // rax
+  _QWORD *v7; // rcx
+  __int64 *v8; // rcx
+  _QWORD *v10; // [rsp+28h] [rbp-18h] BYREF
+  __int64 *v11[2]; // [rsp+30h] [rbp-10h] BYREF
+  _QWORD *v12; // [rsp+60h] [rbp+20h] BYREF
+  __int64 *v13; // [rsp+68h] [rbp+28h] BYREF
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_62467975>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_62467975>::GetImpl'::`2'::impl)
     && *(_QWORD *)(a1 + 160) )
@@ -40,60 +38,60 @@ _QWORD *__fastcall winrt::WindowsUdk::UI::Shell::implementation::SearchAppActiva
   else
   {
     _InterlockedIncrement((volatile signed __int32 *)(a1 + 120));
-    v6 = 0LL;
-    v12 = 0LL;
-    v7 = 0LL;
+    v4 = 0LL;
+    v10 = 0LL;
+    v5 = 0LL;
     if ( a1 )
     {
-      v12 = (_QWORD *)a1;
-      winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef(a1, v4, v5, a1);
-      v7 = a1;
+      v10 = (_QWORD *)a1;
+      winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef(a1);
+      v5 = a1;
     }
-    v14 = v6;
-    if ( v7 )
+    v12 = v4;
+    if ( v5 )
     {
-      winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef((__int64)v6);
+      winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef((__int64)v4);
     }
-    v8 = (__int64 *)operator new(24LL);
-    v13[0] = v8;
-    *((_DWORD *)v8 + 2) = 1;
-    v9 = v14;
-    v14 = 0LL;
-    v8[2] = (__int64)v9;
+    v6 = (__int64 *)operator new(24LL);
+    v11[0] = v6;
+    *((_DWORD *)v6 + 2) = 1;
+    v7 = v12;
+    v12 = 0LL;
+    v6[2] = (__int64)v7;
     _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-    v10 = (__int64 *)off_180781A08;
-    *v8 = (__int64)off_180781A08;
-    v15 = v8;
-    if ( v14 )
+    v8 = (__int64 *)off_180781A08;
+    *v6 = (__int64)off_180781A08;
+    v13 = v6;
+    if ( v12 )
     {
-      winrt::com_ptr<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v14);
+      winrt::com_ptr<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v12);
     }
-    v13[0] = (__int64 *)&v15;
-    v13[1] = &qword_180945898;
+    v11[0] = (__int64 *)&v13;
+    v11[1] = &qword_180945898;
     _InterlockedIncrement64(&qword_180945898);
     if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::Deferral,winrt::Windows::Foundation::IDeferralFactory> )
     {
       winrt::impl::consume_Windows_Data_Json_IJsonObjectStatics<winrt::Windows::Data::Json::IJsonObjectStatics>::Parse(
         (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::Deferral,winrt::Windows::Foundation::IDeferralFactory>,
         a2,
-        (__int64 *)&v15);
+        (__int64 *)&v13);
       _InterlockedDecrement64(&qword_180945898);
     }
     else
     {
       _InterlockedDecrement64(&qword_180945898);
       winrt::impl::factory_cache_entry<winrt::Windows::Foundation::Deferral,winrt::Windows::Foundation::IDeferralFactory>::call<_lambda_05b02c468eda432e9e6db40beed076d3_ &>(
-        v10,
+        v8,
         a2,
-        v13);
+        v11);
     }
-    if ( v15 )
+    if ( v13 )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v15);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v13);
     }
-    if ( v12 )
+    if ( v10 )
     {
-      winrt::com_ptr<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v12);
+      winrt::com_ptr<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v10);
     }
   }
   return a2;

@@ -24,7 +24,7 @@ __int64 __fastcall RtlpCreateAndInsertEnvironmentHashTableEntry(
   int inserted; // edi
   __int16 v16; // [rsp+20h] [rbp-18h]
 
-  EnvironmentHashTable = RtlpAllocateEnvironmentHashTable(0x30uLL, 0LL);
+  EnvironmentHashTable = RtlpAllocateEnvironmentHashTable(0x30uLL);
   v10 = EnvironmentHashTable;
   if ( EnvironmentHashTable )
   {

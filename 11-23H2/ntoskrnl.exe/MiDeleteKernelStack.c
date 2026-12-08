@@ -33,20 +33,18 @@ void __fastcall MiDeleteKernelStack(__int64 a1, char a2)
   unsigned __int64 v15; // r8
   bool v16; // zf
   signed __int32 v17; // eax
-  __int64 v18; // r8
-  __int64 v19; // r9
   struct _LIST_ENTRY *Flink; // rdx
-  __int64 v21; // rax
-  unsigned __int64 v22; // [rsp+20h] [rbp-88h]
-  _OWORD v23[3]; // [rsp+28h] [rbp-80h] BYREF
-  __int64 v24; // [rsp+58h] [rbp-50h]
-  int v25; // [rsp+B0h] [rbp+8h]
-  unsigned __int8 v26; // [rsp+B8h] [rbp+10h]
-  __int64 v27; // [rsp+C0h] [rbp+18h] BYREF
-  __int64 v28; // [rsp+C8h] [rbp+20h]
+  __int64 v19; // rax
+  unsigned __int64 v20; // [rsp+20h] [rbp-88h]
+  _OWORD v21[3]; // [rsp+28h] [rbp-80h] BYREF
+  __int64 v22; // [rsp+58h] [rbp-50h]
+  int v23; // [rsp+B0h] [rbp+8h]
+  unsigned __int8 v24; // [rsp+B8h] [rbp+10h]
+  __int64 v25; // [rsp+C0h] [rbp+18h] BYREF
+  __int64 v26; // [rsp+C8h] [rbp+20h]
 
-  v24 = 0LL;
-  memset(v23, 0, sizeof(v23));
+  v22 = 0LL;
+  memset(v21, 0, sizeof(v21));
   if ( (a2 & 1) != 0 )
   {
     v2 = 18LL;
@@ -61,16 +59,16 @@ void __fastcall MiDeleteKernelStack(__int64 a1, char a2)
   }
   v3 = (unsigned int)(v2 + 1);
   v4 = (unsigned int)v2;
-  v25 = v2 + 1;
+  v23 = v2 + 1;
   v5 = 0LL;
-  v28 = (unsigned int)v2;
+  v26 = (unsigned int)v2;
   v6 = 0LL;
   v7 = a1 - 8 * v2;
-  v22 = v7;
+  v20 = v7;
   v8 = v7;
   v9 = v7 + 8 * v3;
   v10 = MiLockWorkingSetShared((__int64)&unk_140C69FC0);
-  v26 = v10;
+  v24 = v10;
   if ( v7 >= v9 )
   {
     goto LABEL_16;
@@ -98,18 +96,18 @@ LABEL_7:
       Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
       if ( Flink )
       {
-        v21 = *((_QWORD *)&Flink->Flink + ((v7 >> 3) & 0x1FF));
-        if ( (v21 & 0x20) != 0 )
+        v19 = *((_QWORD *)&Flink->Flink + ((v7 >> 3) & 0x1FF));
+        if ( (v19 & 0x20) != 0 )
         {
           v11 |= 0x20uLL;
         }
-        if ( (v21 & 0x42) != 0 )
+        if ( (v19 & 0x42) != 0 )
         {
           v11 |= 0x42uLL;
         }
       }
     }
-    v27 = v11;
+    v25 = v11;
     if ( (v11 & 1) != 0 )
     {
       if ( !v6 )
@@ -117,39 +115,39 @@ LABEL_7:
         v6 = *(_QWORD *)(qword_140C67488
                        + 8
                        * ((*(_QWORD *)(48
-                                     * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v27) >> 12) & 0xFFFFFFFFFFLL)
+                                     * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v25) >> 12) & 0xFFFFFFFFFFLL)
                                      - 0x220000000000LL
                                      + 40) >> 43) & 0x3FFLL));
       }
-      MiDeleteValidSystemPage((__int64)&unk_140C69FC0, v7, 0, (__int64)v23);
-      ++*(_QWORD *)&v23[0];
+      MiDeleteValidSystemPage((__int64)&unk_140C69FC0, v7, 0, (__int64)v21);
+      ++*(_QWORD *)&v21[0];
     }
     v7 += 8LL;
   }
   while ( v7 < v9 );
-  v4 = v28;
-  v8 = v22;
-  LODWORD(v3) = v25;
+  v4 = v26;
+  v8 = v20;
+  LODWORD(v3) = v23;
   if ( v5 )
   {
     MiUnlockPageTableInternal((__int64)&unk_140C69FC0, v5);
   }
-  v10 = v26;
+  v10 = v24;
 LABEL_16:
   MiUnlockWorkingSetShared(&unk_140C69FC0, v10);
   if ( (_UNKNOWN *)v6 != &MiSystemPartition
     || (_InterlockedExchangeAdd64(&qword_140C69A88, -v4),
         CurrentPrcb = KeGetCurrentPrcb(),
-        v13 = *(_QWORD *)&v23[0],
+        v13 = *(_QWORD *)&v21[0],
         CachedResidentAvailable = (int)CurrentPrcb->CachedResidentAvailable,
         (_DWORD)CachedResidentAvailable == -1) )
   {
-    v13 = *(_QWORD *)&v23[0];
+    v13 = *(_QWORD *)&v21[0];
   }
   else
   {
-    v15 = *(_QWORD *)&v23[0];
-    if ( (unsigned __int64)(*(_QWORD *)&v23[0] + CachedResidentAvailable) <= 0x100 )
+    v15 = *(_QWORD *)&v21[0];
+    if ( (unsigned __int64)(*(_QWORD *)&v21[0] + CachedResidentAvailable) <= 0x100 )
     {
       do
       {
@@ -171,9 +169,9 @@ LABEL_16:
         {
           break;
         }
-        v15 = *(_QWORD *)&v23[0];
+        v15 = *(_QWORD *)&v21[0];
       }
-      while ( (unsigned __int64)(*(_QWORD *)&v23[0] + v17) <= 0x100 );
+      while ( (unsigned __int64)(*(_QWORD *)&v21[0] + v17) <= 0x100 );
     }
     if ( (int)CachedResidentAvailable > 192
       && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
@@ -181,7 +179,7 @@ LABEL_16:
                                               192,
                                               CachedResidentAvailable) )
     {
-      v13 = *(_QWORD *)&v23[0] + (int)CachedResidentAvailable - 192;
+      v13 = *(_QWORD *)&v21[0] + (int)CachedResidentAvailable - 192;
     }
   }
   if ( v13 )
@@ -190,5 +188,5 @@ LABEL_16:
   }
 LABEL_21:
   MiReleasePtes(&unk_140C684C8, v8, (unsigned int)v3);
-  MiReturnCommit(v6, v4 - *((_QWORD *)&v23[0] + 1), v18, v19);
+  MiReturnCommit(v6, v4 - *((_QWORD *)&v21[0] + 1));
 }

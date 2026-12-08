@@ -8,29 +8,29 @@
  *     xxxWindowEvent
  */
 
-void __fastcall zzzInputFocusReceivedWindowEventImpl(__int64 *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall zzzInputFocusReceivedWindowEventImpl(__int64 *a1, __int64 a2)
 {
-  unsigned int v4; // esi
-  __int64 v6; // r8
-  __int64 v7; // rbx
+  int v2; // esi
+  __int64 v4; // r8
+  __int64 v5; // rbx
   __int64 UserSessionState; // rax
-  int v9; // ecx
+  int v7; // ecx
 
-  v4 = a2;
-  v6 = *(_QWORD *)(a1[2] + 472);
-  if ( v6 )
+  v2 = a2;
+  v4 = *(_QWORD *)(a1[2] + 472);
+  if ( v4 )
   {
-    v7 = *(_QWORD *)(v6 + 40);
+    v5 = *(_QWORD *)(v4 + 40);
   }
   else
   {
-    LODWORD(v7) = 0;
+    LODWORD(v5) = 0;
   }
-  UserSessionState = W32GetUserSessionState(a1, a2, v6, a4);
-  v9 = 35;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v7 = 35;
   if ( !*(_DWORD *)(UserSessionState + 71872) )
   {
-    v9 = 33;
+    v7 = 33;
   }
-  xxxWindowEvent(0x80000002, a1, v7, v4, v9);
+  xxxWindowEvent(0x80000002, a1, v5, v2, v7);
 }

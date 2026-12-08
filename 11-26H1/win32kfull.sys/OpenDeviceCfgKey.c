@@ -29,27 +29,25 @@ __int64 __fastcall OpenDeviceCfgKey(unsigned int a1, unsigned __int16 *a2, ACCES
   __int16 v19; // r8
   unsigned __int64 v20; // rcx
   bool v22; // zf
-  int v23; // edx
-  int v24; // ecx
-  __int64 v25; // r8
-  int v26; // edx
-  int v27; // ecx
-  __int64 v28; // r8
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // rcx
   __int64 UserSessionState; // rax
-  NTSTATUS v30; // eax
-  struct _UNICODE_STRING v31; // [rsp+40h] [rbp-C0h] BYREF
+  NTSTATUS v28; // eax
+  struct _UNICODE_STRING v29; // [rsp+40h] [rbp-C0h] BYREF
   ULONG Disposition; // [rsp+50h] [rbp-B0h] BYREF
   HANDLE KeyHandle; // [rsp+58h] [rbp-A8h] BYREF
   UNICODE_STRING KeyPath; // [rsp+60h] [rbp-A0h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+70h] [rbp-90h] BYREF
-  char v36; // [rsp+A0h] [rbp-60h] BYREF
+  char v34; // [rsp+A0h] [rbp-60h] BYREF
 
   KeyHandle = 0LL;
   v7 = a2;
   if ( a1 <= 0x15E )
   {
-    *(_QWORD *)&v31.Length = 45875200LL;
-    v31.Buffer = (PWCH)&v36;
+    *(_QWORD *)&v29.Length = 45875200LL;
+    v29.Buffer = (PWCH)&v34;
     if ( a1 == 122 )
     {
       v22 = RtlCompareMemory(L"\\Software\\Microsoft\\Windows\\CurrentVersion\\PrecisionTouchPad", a2, 0x7AuLL) == 122;
@@ -64,10 +62,10 @@ __int64 __fastcall OpenDeviceCfgKey(unsigned int a1, unsigned __int16 *a2, ACCES
     }
     if ( v22 )
     {
-      if ( *(_QWORD *)(W32GetUserSessionState(v24, v23, v25) + 64648) )
+      if ( *(_QWORD *)(W32GetUserSessionState(v24, v23) + 64648) )
       {
-        UserSessionState = W32GetUserSessionState(v27, v26, v28);
-        v9 = RtlUnicodeStringCopy(&v31, (const struct _UNICODE_STRING *)(*(_QWORD *)(UserSessionState + 64648) + 168LL));
+        UserSessionState = W32GetUserSessionState(v26, v25);
+        v9 = RtlUnicodeStringCopy(&v29, (const struct _UNICODE_STRING *)(*(_QWORD *)(UserSessionState + 64648) + 168LL));
       }
       else
       {
@@ -82,8 +80,8 @@ LABEL_4:
     {
       return (unsigned int)v9;
     }
-    Buffer = v31.Buffer;
-    if ( v31.Buffer )
+    Buffer = v29.Buffer;
+    if ( v29.Buffer )
     {
       v9 = RtlUnicodeStringValidateWorker(&KeyPath, v8, v10);
       if ( v9 >= 0 )
@@ -113,7 +111,7 @@ LABEL_10:
           }
         }
       }
-      v31.Length = 2 * v12;
+      v29.Length = 2 * v12;
     }
     else
     {
@@ -123,22 +121,22 @@ LABEL_10:
 LABEL_14:
     if ( v9 >= 0 )
     {
-      if ( (v31.Length & 1) != 0
-        || (v31.MaximumLength & 1) != 0
-        || v31.Length > v31.MaximumLength
-        || v31.MaximumLength == 0xFFFF
-        || !v31.Buffer && (v31.Length || v31.MaximumLength) )
+      if ( (v29.Length & 1) != 0
+        || (v29.MaximumLength & 1) != 0
+        || v29.Length > v29.MaximumLength
+        || v29.MaximumLength == 0xFFFF
+        || !v29.Buffer && (v29.Length || v29.MaximumLength) )
       {
         v9 = STATUS_INVALID_PARAMETER;
       }
       else
       {
-        v16 = (unsigned __int64)v31.Length >> 1;
+        v16 = (unsigned __int64)v29.Length >> 1;
         v17 = 0x7FFFLL;
         v9 = 0;
-        v18 = &v31.Buffer[v16];
+        v18 = &v29.Buffer[v16];
         v19 = 0;
-        v20 = ((unsigned __int64)v31.MaximumLength >> 1) - v16;
+        v20 = ((unsigned __int64)v29.MaximumLength >> 1) - v16;
         if ( v20 )
         {
           while ( v17 )
@@ -168,11 +166,11 @@ LABEL_37:
             v9 = STATUS_BUFFER_OVERFLOW;
           }
         }
-        v31.Length = 2 * (v19 + v16);
+        v29.Length = 2 * (v19 + v16);
       }
       if ( v9 >= 0 )
       {
-        ObjectAttributes.ObjectName = &v31;
+        ObjectAttributes.ObjectName = &v29;
         *(_QWORD *)&ObjectAttributes.Length = 48LL;
         *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
         *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
@@ -180,14 +178,14 @@ LABEL_37:
         if ( a5 )
         {
           Disposition = 0;
-          v30 = ZwCreateKey(&KeyHandle, a3, &ObjectAttributes, 0, 0LL, 0, &Disposition);
+          v28 = ZwCreateKey(&KeyHandle, a3, &ObjectAttributes, 0, 0LL, 0, &Disposition);
         }
         else
         {
-          v30 = ZwOpenKey(&KeyHandle, a3, &ObjectAttributes);
+          v28 = ZwOpenKey(&KeyHandle, a3, &ObjectAttributes);
         }
-        v9 = v30;
-        if ( v30 >= 0 )
+        v9 = v28;
+        if ( v28 >= 0 )
         {
           *a4 = KeyHandle;
         }

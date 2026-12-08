@@ -36,7 +36,7 @@ __int64 __fastcall WheapCallInUsePageNotificationCallbacks(__int64 a1, __int64 a
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire((__int64)&WheapInUsePageOfflineNotifyLock, 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)&WheapInUsePageOfflineNotifyLock, 0LL);
   v10 = _interlockedbittestandset64((volatile signed __int32 *)&WheapInUsePageOfflineNotifyLock, 0LL);
   v11 = v9;
   if ( v10 )

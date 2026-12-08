@@ -28,7 +28,7 @@ void __fastcall VIDMM_SEGMENT::DecrementBytesResident(
   if ( *((_QWORD *)this + 28) < (unsigned __int64)(*((_QWORD *)this + 28) - a3) )
   {
     WdLogSingleEntry1(1LL, 379LL);
-    DxgkLogInternalTriageEvent(v8, 0x40000LL, v9, (__int64)L"Underflow encountered.\n", 379LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v8, 0x40000LL, v9);
   }
   *((_QWORD *)this + 28) -= a3;
   if ( *((_DWORD *)this + 92) != -1 && !a4 )
@@ -37,7 +37,7 @@ void __fastcall VIDMM_SEGMENT::DecrementBytesResident(
     if ( v10 < v10 - a3 )
     {
       WdLogSingleEntry1(1LL, 390LL);
-      DxgkLogInternalTriageEvent(v11, 0x40000LL, v12, (__int64)L"Underflow encountered.\n", 390LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v11, 0x40000LL, v12);
     }
     v13 = *((_QWORD *)this + 29) - a3;
     *((_QWORD *)this + 29) = v13;
@@ -60,7 +60,7 @@ void __fastcall VIDMM_SEGMENT::DecrementBytesResident(
   if ( *((_QWORD *)SegmentGroupState + 16) < (unsigned __int64)(*((_QWORD *)SegmentGroupState + 16) - a3) )
   {
     WdLogSingleEntry1(1LL, 417LL);
-    DxgkLogInternalTriageEvent(v15, 0x40000LL, v16, (__int64)L"Underflow encountered.\n", 417LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v15, 0x40000LL, v16);
   }
   *((_QWORD *)SegmentGroupState + 16) -= a3;
 }

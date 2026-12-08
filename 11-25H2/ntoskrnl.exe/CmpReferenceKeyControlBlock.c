@@ -40,7 +40,7 @@ void __fastcall CmpReferenceKeyControlBlock(ULONG_PTR BugCheckParameter2)
   }
   if ( (*(_BYTE *)(BugCheckParameter2 + 64) & 2) != 0 )
   {
-    v2 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL, 0LL);
+    v2 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL);
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(1uLL);
     if ( KiIrqlFlags )

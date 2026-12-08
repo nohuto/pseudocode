@@ -22,7 +22,7 @@
 
 unsigned __int64 __fastcall MiDeletePerSessionProtos(unsigned __int64 *P)
 {
-  __int64 v1; // r9
+  __int64 *v1; // r9
   __int64 v2; // rsi
   unsigned __int8 v3; // r12
   ULONG_PTR v4; // rbx
@@ -41,13 +41,13 @@ unsigned __int64 __fastcall MiDeletePerSessionProtos(unsigned __int64 *P)
   unsigned __int8 v19; // [rsp+70h] [rbp+8h] BYREF
   ULONG_PTR v20; // [rsp+78h] [rbp+10h]
 
-  v1 = P[8];
+  v1 = (__int64 *)P[8];
   v2 = 0LL;
   v3 = 17;
   v4 = P[9];
-  v6 = *(_QWORD *)v1;
-  v7 = *(_QWORD *)(v1 + 8);
-  v8 = *(unsigned int *)(v1 + 44);
+  v6 = *v1;
+  v7 = v1[1];
+  v8 = *((unsigned int *)v1 + 11);
   v19 = 17;
   v9 = *(_WORD *)(v6 + 60) & 0x3FF;
   v10 = *P + ((v7 - *(_QWORD *)(v6 + 136)) >> 3 << 12);
@@ -92,7 +92,7 @@ unsigned __int64 __fastcall MiDeletePerSessionProtos(unsigned __int64 *P)
         }
         if ( (v14 & 0x400) == 0 )
         {
-          v16 = MiSwizzleInvalidPte(768LL, v14);
+          v16 = MiSwizzleInvalidPte(768LL);
           if ( v17 != v16 )
           {
             MiReleasePageFileSpace(v11, v17, 1);
@@ -109,7 +109,7 @@ unsigned __int64 __fastcall MiDeletePerSessionProtos(unsigned __int64 *P)
       MiUnlockProtoPoolPage(v2, v3);
     }
   }
-  MiReturnCommit(v11, v8, v6, v1);
+  MiReturnCommit(v11, v8);
   MiUpdateSystemProtoPtesTree(P + 3, 0);
   ExFreePoolWithTag((PVOID)P[9], 0);
   ExFreePoolWithTag(P, 0);

@@ -124,7 +124,7 @@ NTSTATUS NtSetSystemInformation(
   char v11; // r13
   __int64 v12; // rdx
   NTSTATUS updated; // ebx
-  unsigned int v14; // r9d
+  int v14; // r9d
   ULONG ActiveProcessorCount; // eax
   __int64 v16; // rdx
   char v17; // al
@@ -187,86 +187,85 @@ NTSTATUS NtSetSystemInformation(
   AutoBoost *v75; // rax
   void *v76; // rdx
   AutoBoost *v77; // rbx
-  __int64 v79; // r9
   __int64 ThreadPartition; // rax
-  __int64 v81; // r10
-  ULONG_PTR v82; // rdx
-  int v83; // r8d
-  ULONG_PTR v84; // r9
-  void *v85; // rcx
-  ULONG_PTR v86; // rax
-  _QWORD *v87; // rcx
+  __int64 v80; // r10
+  ULONG_PTR v81; // rdx
+  int v82; // r8d
+  ULONG_PTR v83; // r9
+  void *v84; // rcx
+  ULONG_PTR v85; // rax
+  _QWORD *v86; // rcx
+  __int32 v87; // esi
   __int32 v88; // esi
   __int32 v89; // esi
   __int32 v90; // esi
-  __int32 v91; // esi
-  int v92; // r12d
-  int v93; // eax
+  int v91; // r12d
+  int v92; // eax
   char UCharFromUser; // bl
-  __int64 v95; // r8
-  struct _KLOCK_ENTRIES *v96; // r9
+  __int64 v94; // r8
+  struct _KLOCK_ENTRIES *v95; // r9
   PVOID Pool2; // rax
-  void *v98; // rbx
+  void *v97; // rbx
   char *CurrentServerSiloGlobals; // r8
-  unsigned int v100; // r12d
-  __int64 v101; // rsi
-  __int64 v102; // r8
-  unsigned int v103; // r12d
-  int v104; // r9d
-  void *v105; // rax
-  LUID v106; // rdi
+  unsigned int v99; // r12d
+  __int64 v100; // rsi
+  __int64 v101; // r8
+  unsigned int v102; // r12d
+  int v103; // r9d
+  void *v104; // rax
+  LUID v105; // rdi
   _KPROCESS *Process; // rbx
-  bool v108; // zf
-  ULONG v109; // edx
-  __int64 v110; // rcx
-  unsigned int v111; // r12d
+  bool v107; // zf
+  ULONG v108; // edx
+  __int64 v109; // rcx
+  unsigned int v110; // r12d
   unsigned __int64 ULong64FromUser; // rsi
-  char *v113; // rdx
+  char *v112; // rdx
+  __int32 v113; // esi
   __int32 v114; // esi
   __int32 v115; // esi
   __int32 v116; // esi
   __int32 v117; // esi
-  __int32 v118; // esi
-  struct _KLOCK_ENTRIES *v119; // r9
+  struct _KLOCK_ENTRIES *v118; // r9
   __int32 ULongFromUser; // eax
   unsigned __int8 Object; // [rsp+20h] [rbp-338h]
   BOOLEAN IsMember; // [rsp+30h] [rbp-328h] BYREF
-  bool v123[15]; // [rsp+31h] [rbp-327h] BYREF
-  PVOID v124[2]; // [rsp+40h] [rbp-318h] BYREF
+  bool v122[15]; // [rsp+31h] [rbp-327h] BYREF
+  PVOID v123[2]; // [rsp+40h] [rbp-318h] BYREF
   LUID PrivilegeValue[2]; // [rsp+50h] [rbp-308h] BYREF
   void *Buf1[2]; // [rsp+60h] [rbp-2F8h] BYREF
-  char v127; // [rsp+70h] [rbp-2E8h]
-  unsigned int v128; // [rsp+74h] [rbp-2E4h] BYREF
+  char v126; // [rsp+70h] [rbp-2E8h]
+  unsigned int v127; // [rsp+74h] [rbp-2E4h] BYREF
   PVOID BaseOfImage; // [rsp+78h] [rbp-2E0h] BYREF
-  int v130; // [rsp+80h] [rbp-2D8h]
-  unsigned __int64 v131[17]; // [rsp+88h] [rbp-2D0h] BYREF
+  int v129; // [rsp+80h] [rbp-2D8h]
+  unsigned __int64 v130[17]; // [rsp+88h] [rbp-2D0h] BYREF
   __int64 Source[2]; // [rsp+110h] [rbp-248h] BYREF
-  __int64 v133; // [rsp+120h] [rbp-238h] BYREF
+  __int64 v132; // [rsp+120h] [rbp-238h] BYREF
   UNICODE_STRING DriverServiceName; // [rsp+128h] [rbp-230h] BYREF
-  int v135; // [rsp+138h] [rbp-220h]
-  __int32 v136; // [rsp+140h] [rbp-218h]
-  __int32 v137; // [rsp+144h] [rbp-214h]
-  unsigned __int32 v138; // [rsp+148h] [rbp-210h]
-  ULONG_PTR v139; // [rsp+178h] [rbp-1E0h]
-  int v140; // [rsp+1B8h] [rbp-1A0h]
-  __int128 v141; // [rsp+1C0h] [rbp-198h] BYREF
-  _KPROCESS *v142; // [rsp+1D0h] [rbp-188h]
-  void *v143; // [rsp+1F0h] [rbp-168h]
-  __int64 v144; // [rsp+1F8h] [rbp-160h]
-  void *v145; // [rsp+200h] [rbp-158h]
+  int v134; // [rsp+138h] [rbp-220h]
+  __int32 v135; // [rsp+140h] [rbp-218h]
+  __int32 v136; // [rsp+144h] [rbp-214h]
+  unsigned __int32 v137; // [rsp+148h] [rbp-210h]
+  ULONG_PTR v138; // [rsp+178h] [rbp-1E0h]
+  int v139; // [rsp+1B8h] [rbp-1A0h]
+  __int128 v140; // [rsp+1C0h] [rbp-198h] BYREF
+  _KPROCESS *v141; // [rsp+1D0h] [rbp-188h]
+  void *v142; // [rsp+1F0h] [rbp-168h]
+  __int64 v143; // [rsp+1F8h] [rbp-160h]
+  void *v144; // [rsp+200h] [rbp-158h]
   __m256i Destination; // [rsp+210h] [rbp-148h] BYREF
-  __int128 v147; // [rsp+230h] [rbp-128h]
-  __int128 v148; // [rsp+240h] [rbp-118h]
-  __int64 v149; // [rsp+250h] [rbp-108h]
+  __int128 v146; // [rsp+230h] [rbp-128h]
+  __int128 v147; // [rsp+240h] [rbp-118h]
+  __int64 v148; // [rsp+250h] [rbp-108h]
 
   v3 = SystemInformationLength;
   v6 = 0LL;
-  v123[0] = 0;
+  v122[0] = 0;
   *(_OWORD *)Buf1 = 0LL;
   BaseOfImage = 0LL;
   Source[0] = 0LL;
-  v133 = 0LL;
-  v124[0] = 0LL;
+  v132 = 0LL;
+  v123[0] = 0LL;
   memset_0(&Destination, 0, 0x100uLL);
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   if ( PreviousMode )
@@ -324,7 +323,7 @@ LABEL_11:
                          SystemInformation,
                          (unsigned int)v3,
                          SystemInformationClass,
-                         v119);
+                         v118);
               case SystemIommuStateInformation:
                 return PnpIommuBlockUnblockDevice((__int64)SystemInformation, v3);
               case SystemHypervisorBootPagesInformation:
@@ -393,7 +392,7 @@ LABEL_11:
           }
           return updated;
         }
-        goto LABEL_485;
+        goto LABEL_483;
       }
       if ( SystemInformationClass == SystemDifPoolTrackingInformation )
       {
@@ -413,8 +412,8 @@ LABEL_11:
           }
           return VfVolatileClearDifRuleClass();
         }
-        v114 = SystemInformationClass - 206;
-        if ( !v114 )
+        v113 = SystemInformationClass - 206;
+        if ( !v113 )
         {
           if ( (_DWORD)v3 != 8 )
           {
@@ -429,30 +428,30 @@ LABEL_11:
             return STATUS_ACCESS_DENIED;
           }
           Destination.m256i_i64[0] = *(_QWORD *)SystemInformation;
-          v123[0] = Destination.m256i_i8[0] != 0;
+          v122[0] = Destination.m256i_i8[0] != 0;
           result = ExSetLeapSecondEnabled(Destination.m256i_i8[0] != 0);
           updated = result;
           if ( result >= 0 )
           {
-            *(_BYTE *)ExLeapSecondData = v123[0];
+            *(_BYTE *)ExLeapSecondData = v122[0];
             return updated;
           }
           return result;
         }
-        v115 = v114 - 1;
-        if ( v115 )
+        v114 = v113 - 1;
+        if ( v114 )
         {
-          v116 = v115 - 3;
-          if ( !v116 )
+          v115 = v114 - 3;
+          if ( !v115 )
           {
             return CmUpdateFeatureConfiguration(SystemInformation, (unsigned int)v3, PreviousMode);
           }
-          v117 = v116 - 2;
-          if ( !v117 )
+          v116 = v115 - 2;
+          if ( !v116 )
           {
             return CmUpdateFeatureUsageSubscription(SystemInformation, (unsigned int)v3, PreviousMode);
           }
-          if ( v117 != 5 )
+          if ( v116 != 5 )
           {
             return STATUS_INVALID_INFO_CLASS;
           }
@@ -470,7 +469,7 @@ LABEL_11:
         {
           return STATUS_ACCESS_DENIED;
         }
-        v130 = 0;
+        v129 = 0;
         if ( (*(_DWORD *)SystemInformation & 0x2018) == 0 )
         {
           NtGlobalFlag2 = NtGlobalFlag2 & 0x2018 | *(_DWORD *)SystemInformation;
@@ -504,22 +503,22 @@ LABEL_11:
             }
             SystemInformation = Buf1;
           }
-          v118 = SystemInformationClass - 219;
-          if ( !v118 )
+          v117 = SystemInformationClass - 219;
+          if ( !v117 )
           {
             v41 = VfVolatileApplyDifVerification((const void **)SystemInformation);
-            goto LABEL_500;
+            goto LABEL_498;
           }
-          if ( v118 == 1 )
+          if ( v117 == 1 )
           {
             v41 = VfVolatileRemoveDifVerification((const UNICODE_STRING *)SystemInformation);
-            goto LABEL_500;
+            goto LABEL_498;
           }
-          goto LABEL_497;
+          goto LABEL_495;
         case SystemPoolLimitInformation:
           return ExPoolSetLimit(SystemInformation, v3, PreviousMode);
         case SystemCodeIntegrityAddDynamicStore:
-LABEL_485:
+LABEL_483:
           if ( qword_140F09B80 )
           {
             return guard_dispatch_icall_no_overrides(
@@ -529,7 +528,7 @@ LABEL_485:
           }
           return STATUS_NOT_SUPPORTED;
       }
-      v108 = SystemInformationClass == SystemCodeIntegrityClearDynamicStores;
+      v107 = SystemInformationClass == SystemCodeIntegrityClearDynamicStores;
     }
     else
     {
@@ -539,8 +538,8 @@ LABEL_485:
         {
           return STATUS_INFO_LENGTH_MISMATCH;
         }
-        v111 = v3 - 8;
-        if ( (v111 & 7) != 0 || v111 > 0x100 )
+        v110 = v3 - 8;
+        if ( (v110 & 7) != 0 || v110 > 0x100 )
         {
           return STATUS_INFO_LENGTH_MISMATCH;
         }
@@ -553,14 +552,14 @@ LABEL_485:
           ULong64FromUser = *(_QWORD *)SystemInformation;
         }
         PrivilegeValue[0] = (LUID)ULong64FromUser;
-        v113 = (char *)SystemInformation + 8;
+        v112 = (char *)SystemInformation + 8;
         if ( PreviousMode )
         {
-          RtlCopyFromUser(&Destination, v113, v111);
+          RtlCopyFromUser(&Destination, v112, v110);
         }
         else
         {
-          RtlCopyVolatileMemory(&Destination, v113, v111);
+          RtlCopyVolatileMemory(&Destination, v112, v110);
         }
         if ( ULong64FromUser >= 2 )
         {
@@ -571,9 +570,9 @@ LABEL_485:
         {
           return updated;
         }
-        v103 = v111 >> 3;
-        v104 = ULong64FromUser;
-        return KeModifySystemAllowedCpuSets(v103, (__int64)&Destination, v102, v104, Object);
+        v102 = v110 >> 3;
+        v103 = ULong64FromUser;
+        return KeModifySystemAllowedCpuSets(v102, (__int64)&Destination, v101, v103, Object);
       }
       if ( SystemInformationClass <= SystemHypervisorDetailInformation )
       {
@@ -604,23 +603,23 @@ LABEL_485:
               {
                 if ( PreviousMode )
                 {
-                  v86 = RtlReadULong64FromUser((__int64)SystemInformation);
+                  v85 = RtlReadULong64FromUser((__int64)SystemInformation);
                 }
                 else
                 {
-                  v86 = *(_QWORD *)SystemInformation;
+                  v85 = *(_QWORD *)SystemInformation;
                 }
-                v139 = v86;
-                updated = MmScrubMemory(v85, v86, Source);
-                LODWORD(v124[0]) = updated;
-                v87 = (char *)SystemInformation + 8;
+                v138 = v85;
+                updated = MmScrubMemory(v84, v85, Source);
+                LODWORD(v123[0]) = updated;
+                v86 = (char *)SystemInformation + 8;
                 if ( PreviousMode )
                 {
-                  RtlWriteULong64ToUser(v87, Source[0]);
+                  RtlWriteULong64ToUser(v86, Source[0]);
                 }
                 else
                 {
-                  RtlCopyVolatileMemory(v87, Source, 8uLL);
+                  RtlCopyVolatileMemory(v86, Source, 8uLL);
                 }
                 return updated;
               }
@@ -647,24 +646,15 @@ LABEL_485:
                   {
                     RtlCopyVolatileMemory(&Destination, SystemInformation, v3);
                   }
-                  v79 = 0LL;
-                  if ( (_DWORD)v3 == 32 )
-                  {
-                    v79 = Destination.m256i_i64[3];
-                  }
-                  ThreadPartition = MiGetThreadPartition(
-                                      (__int64)KeGetCurrentThread(),
-                                      Destination.m256i_i64[0],
-                                      Destination.m256i_u32[4],
-                                      v79);
+                  ThreadPartition = MiGetThreadPartition((__int64)KeGetCurrentThread());
                   updated = MiCombineIdenticalPages(
                               ThreadPartition,
+                              v81,
                               v82,
                               v83,
-                              v84,
-                              *(_BYTE *)(v81 + 562),
+                              *(_BYTE *)(v80 + 562),
                               PrivilegeValue);
-                  LODWORD(v124[0]) = updated;
+                  LODWORD(v123[0]) = updated;
                   if ( PreviousMode )
                   {
                     RtlWriteULong64ToUser((_QWORD *)SystemInformation + 1, *(_QWORD *)PrivilegeValue);
@@ -758,8 +748,8 @@ LABEL_485:
             }
           }
         }
-        v88 = SystemInformationClass - 142;
-        if ( !v88 )
+        v87 = SystemInformationClass - 142;
+        if ( !v87 )
         {
           if ( (_DWORD)v3 != 72 && (_DWORD)v3 != 48 )
           {
@@ -771,14 +761,14 @@ LABEL_485:
           }
           RtlCopyFromUser(&Destination, SystemInformation, v3);
           Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, Destination.m256i_u16[8], 'PSXE');
-          v98 = Pool2;
+          v97 = Pool2;
           PrivilegeValue[0] = (LUID)Pool2;
           if ( !Pool2 )
           {
             return STATUS_INSUFFICIENT_RESOURCES;
           }
           RtlCopyFromUser(Pool2, (volatile void *)Destination.m256i_i64[3], Destination.m256i_u16[8]);
-          Destination.m256i_i64[3] = (__int64)v98;
+          Destination.m256i_i64[3] = (__int64)v97;
           CurrentServerSiloGlobals = (char *)PsGetCurrentServerSiloGlobals();
           if ( !_InterlockedCompareExchange(
                   (volatile signed __int32 *)CurrentServerSiloGlobals + 342,
@@ -786,47 +776,47 @@ LABEL_485:
                   0) )
           {
             *(__m256i *)(CurrentServerSiloGlobals + 1368) = Destination;
-            *(_OWORD *)(CurrentServerSiloGlobals + 1400) = v147;
-            *(_OWORD *)(CurrentServerSiloGlobals + 1416) = v148;
-            *((_QWORD *)CurrentServerSiloGlobals + 179) = v149;
+            *(_OWORD *)(CurrentServerSiloGlobals + 1400) = v146;
+            *(_OWORD *)(CurrentServerSiloGlobals + 1416) = v147;
+            *((_QWORD *)CurrentServerSiloGlobals + 179) = v148;
             return 0;
           }
-          ExFreePoolWithTag(v98, 'PSXE');
+          ExFreePoolWithTag(v97, 'PSXE');
           return 0;
         }
-        v89 = v88 - 8;
-        if ( !v89 )
+        v88 = v87 - 8;
+        if ( !v88 )
         {
           if ( !SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode) )
           {
             return STATUS_PRIVILEGE_NOT_HELD;
           }
-          return ExpSetBootLoaderMetadata(SystemInformation, (unsigned int)v3, v95, v96);
+          return ExpSetBootLoaderMetadata(SystemInformation, (unsigned int)v3, v94, v95);
         }
-        v90 = v89 - 1;
-        if ( !v90 )
+        v89 = v88 - 1;
+        if ( !v89 )
         {
           PrivilegeValue[0] = (LUID)19LL;
           if ( !SeSinglePrivilegeCheck((LUID)19LL, PreviousMode) )
           {
             return STATUS_PRIVILEGE_NOT_HELD;
           }
-          v92 = v3 - 1;
-          if ( v92 )
+          v91 = v3 - 1;
+          if ( v91 )
           {
-            if ( v92 != 3 )
+            if ( v91 != 3 )
             {
               return STATUS_INFO_LENGTH_MISMATCH;
             }
             if ( PreviousMode )
             {
-              v93 = RtlReadULongFromUser((unsigned int *)SystemInformation);
+              v92 = RtlReadULongFromUser((unsigned int *)SystemInformation);
             }
             else
             {
-              v93 = *(_DWORD *)SystemInformation;
+              v92 = *(_DWORD *)SystemInformation;
             }
-            v135 = v93;
+            v134 = v92;
           }
           else
           {
@@ -838,19 +828,19 @@ LABEL_485:
             {
               UCharFromUser = *(_BYTE *)SystemInformation;
             }
-            v127 = UCharFromUser;
+            v126 = UCharFromUser;
             if ( UCharFromUser && !SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode) )
             {
               return STATUS_PRIVILEGE_NOT_HELD;
             }
-            v93 = UCharFromUser != 0 ? 1 : 5;
+            v92 = UCharFromUser != 0 ? 1 : 5;
           }
-          return ExpSetSoftRebootFlags(v93);
+          return ExpSetSoftRebootFlags(v92);
         }
-        v91 = v90 - 1;
-        if ( v91 )
+        v90 = v89 - 1;
+        if ( v90 )
         {
-          if ( v91 != 3 )
+          if ( v90 != 3 )
           {
             return STATUS_INVALID_INFO_CLASS;
           }
@@ -862,8 +852,8 @@ LABEL_485:
         }
         if ( PreviousMode )
         {
-          v143 = (void *)RtlReadULong64FromUser((__int64)SystemInformation);
-          return ExpQueryElamCertInfo(v143);
+          v142 = (void *)RtlReadULong64FromUser((__int64)SystemInformation);
+          return ExpQueryElamCertInfo(v142);
         }
         return STATUS_INVALID_PARAMETER;
       }
@@ -871,9 +861,9 @@ LABEL_485:
       {
         if ( SystemInformationClass == SystemWin32WerStartCallout )
         {
-          LODWORD(v124[0]) = 0;
+          LODWORD(v123[0]) = 0;
+          v140 = 0LL;
           v141 = 0LL;
-          v142 = 0LL;
           if ( (_DWORD)v3 != 8 )
           {
             if ( (_DWORD)v3 )
@@ -881,13 +871,13 @@ LABEL_485:
               return STATUS_INFO_LENGTH_MISMATCH;
             }
             Process = KeGetCurrentThread()->ApcState.Process;
-            LODWORD(v124[0]) = PsGetSessionIdEx((__int64)Process);
-            if ( LODWORD(v124[0]) == -1 )
+            LODWORD(v123[0]) = PsGetSessionIdEx((__int64)Process);
+            if ( LODWORD(v123[0]) == -1 )
             {
               return 0;
             }
-            v142 = Process;
-            return PsInvokeWin32Callout(32, &v141, 1, (__int64)v124);
+            v141 = Process;
+            return PsInvokeWin32Callout(32, &v140, 1, (__int64)v123);
           }
           if ( !SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode) )
           {
@@ -895,16 +885,16 @@ LABEL_485:
           }
           if ( PreviousMode )
           {
-            v105 = (void *)RtlReadULong64FromUser((__int64)SystemInformation);
+            v104 = (void *)RtlReadULong64FromUser((__int64)SystemInformation);
           }
           else
           {
-            v105 = *(void **)SystemInformation;
+            v104 = *(void **)SystemInformation;
           }
-          v145 = v105;
+          v144 = v104;
           PrivilegeValue[0] = 0LL;
           updated = ObReferenceObjectByHandle(
-                      v105,
+                      v104,
                       0x1000u,
                       (POBJECT_TYPE)PsProcessType,
                       PreviousMode,
@@ -914,14 +904,14 @@ LABEL_485:
           {
             return updated;
           }
-          v106 = PrivilegeValue[0];
-          LODWORD(v124[0]) = PsGetSessionIdEx(*(_QWORD *)PrivilegeValue);
-          if ( LODWORD(v124[0]) != -1 )
+          v105 = PrivilegeValue[0];
+          LODWORD(v123[0]) = PsGetSessionIdEx(*(_QWORD *)PrivilegeValue);
+          if ( LODWORD(v123[0]) != -1 )
           {
-            v142 = (_KPROCESS *)v106;
-            updated = PsInvokeWin32Callout(32, &v141, 1, (__int64)v124);
+            v141 = (_KPROCESS *)v105;
+            updated = PsInvokeWin32Callout(32, &v140, 1, (__int64)v123);
           }
-          v52 = (void *)v106;
+          v52 = (void *)v105;
           goto LABEL_225;
         }
         if ( SystemInformationClass == SystemVmGenerationCountInformation )
@@ -963,18 +953,18 @@ LABEL_485:
             {
               return STATUS_INFO_LENGTH_MISMATCH;
             }
-            v100 = v3 - 8;
-            if ( (v100 & 7) != 0 || v100 > 0x100 )
+            v99 = v3 - 8;
+            if ( (v99 & 7) != 0 || v99 > 0x100 )
             {
               return STATUS_INFO_LENGTH_MISMATCH;
             }
-            v101 = *(_QWORD *)SystemInformation;
-            v144 = *(_QWORD *)SystemInformation;
-            memmove(&Destination, (char *)SystemInformation + 8, v100);
+            v100 = *(_QWORD *)SystemInformation;
+            v143 = *(_QWORD *)SystemInformation;
+            memmove(&Destination, (char *)SystemInformation + 8, v99);
             updated = ExCpuSetResourceManagerAccessCheck(PreviousMode);
             if ( updated >= 0 )
             {
-              return KeSetTagCpuSets(v100 >> 3, (__int64)&Destination, v101);
+              return KeSetTagCpuSets(v99 >> 3, (__int64)&Destination, v100);
             }
             return updated;
           }
@@ -995,11 +985,11 @@ LABEL_485:
           {
             return result;
           }
-          v103 = (unsigned int)v3 >> 3;
-          v104 = 0;
-          return KeModifySystemAllowedCpuSets(v103, (__int64)&Destination, v102, v104, Object);
+          v102 = (unsigned int)v3 >> 3;
+          v103 = 0;
+          return KeModifySystemAllowedCpuSets(v102, (__int64)&Destination, v101, v103, Object);
         }
-        goto LABEL_485;
+        goto LABEL_483;
       }
       switch ( SystemInformationClass )
       {
@@ -1021,7 +1011,7 @@ LABEL_276:
           VfFreeCapturedUnicodeString((__int64)p_Destination);
           return updated;
         case SystemCodeIntegrityUnlockInformation:
-          goto LABEL_485;
+          goto LABEL_483;
         case SystemIntegrityQuotaInformation:
           if ( !(_DWORD)v3 )
           {
@@ -1044,17 +1034,17 @@ LABEL_276:
             {
               return updated;
             }
-            return IoProvisionCrashDumpKey(v110, v109);
+            return IoProvisionCrashDumpKey(v109, v108);
           }
           return STATUS_INVALID_PARAMETER;
       }
-      v108 = SystemInformationClass == SystemCodeIntegrityVerificationInformation;
+      v107 = SystemInformationClass == SystemCodeIntegrityVerificationInformation;
     }
-    if ( !v108 )
+    if ( !v107 )
     {
       return STATUS_INVALID_INFO_CLASS;
     }
-    goto LABEL_485;
+    goto LABEL_483;
   }
   if ( SystemInformationClass == SystemBootGraphicsInformation )
   {
@@ -1104,9 +1094,9 @@ LABEL_198:
                   }
                   else
                   {
-                    v140 = *((_DWORD *)SystemInformation + 15);
-                    v50 = v140;
-                    if ( (v140 & 0xFFFFFFF0) != 0 || (v140 & 0xC) == 0xC || (v140 & 3) == 3 )
+                    v139 = *((_DWORD *)SystemInformation + 15);
+                    v50 = v139;
+                    if ( (v139 & 0xFFFFFFF0) != 0 || (v139 & 0xC) == 0xC || (v139 & 3) == 3 )
                     {
                       return STATUS_INVALID_PARAMETER_2;
                     }
@@ -1129,16 +1119,16 @@ LABEL_198:
               {
                 return STATUS_INFO_LENGTH_MISMATCH;
               }
-              v128 = 6;
+              v127 = 6;
               if ( PreviousMode )
               {
-                RtlCopyFromUser(&v128, SystemInformation, 4uLL);
+                RtlCopyFromUser(&v127, SystemInformation, 4uLL);
               }
               else
               {
-                RtlCopyVolatileMemory(&v128, SystemInformation, 4uLL);
+                RtlCopyVolatileMemory(&v127, SystemInformation, 4uLL);
               }
-              return MmIssueMemoryListCommand(v128, PreviousMode, (ULONG_PTR **)0xFFFFFFFFFFFFFFFFLL);
+              return MmIssueMemoryListCommand(v127, PreviousMode, (ULONG_PTR **)0xFFFFFFFFFFFFFFFFLL);
             }
             return STATUS_NOT_IMPLEMENTED;
           }
@@ -1161,19 +1151,19 @@ LABEL_198:
             return STATUS_INVALID_PARAMETER;
           }
           *(_OWORD *)&PrivilegeValue[0].LowPart = *(_OWORD *)SystemInformation;
-          updated = PsLookupProcessThreadByCid((__int64)PrivilegeValue, 0LL, (PETHREAD *)v124);
+          updated = PsLookupProcessThreadByCid((__int64)PrivilegeValue, 0LL, (PETHREAD *)v123);
           if ( updated < 0 )
           {
             return updated;
           }
-          v51 = v124[0];
-          if ( (unsigned __int8)*((_DWORD *)v124[0] + 1) )
+          v51 = v123[0];
+          if ( (unsigned __int8)*((_DWORD *)v123[0] + 1) )
           {
             updated = STATUS_THREAD_IS_TERMINATING;
           }
           else
           {
-            KeSetActualBasePriorityThread((ULONG_PTR)v124[0], *((_DWORD *)SystemInformation + 4));
+            KeSetActualBasePriorityThread((ULONG_PTR)v123[0], *((_DWORD *)SystemInformation + 4));
             updated = STATUS_PENDING;
           }
           v52 = v51;
@@ -1373,7 +1363,7 @@ LABEL_256:
         return STATUS_PRIVILEGE_NOT_HELD;
       }
       Destination = *(__m256i *)SystemInformation;
-      *(_QWORD *)&v147 = *((_QWORD *)SystemInformation + 4);
+      *(_QWORD *)&v146 = *((_QWORD *)SystemInformation + 4);
       result = VfProbeAndCaptureUnicodeStringBuffer(&Destination.m256i_u16[4], 1);
       if ( result < 0 )
       {
@@ -1453,7 +1443,7 @@ LABEL_256:
         {
           v38 = *(_DWORD *)SystemInformation;
         }
-        v138 = v38;
+        v137 = v38;
         PsChangeQuantumTable(1, v38, v36, v37);
         return 0;
       }
@@ -1548,7 +1538,7 @@ LABEL_256:
       }
       if ( !PsIsCurrentThreadInServerSilo() )
       {
-        v131[0] = 0LL;
+        v130[0] = 0LL;
         if ( (_DWORD)v3 == 16 )
         {
           if ( PreviousMode )
@@ -1559,7 +1549,7 @@ LABEL_256:
           {
             v17 = *((_BYTE *)SystemInformation + 8);
           }
-          v123[0] = v17;
+          v122[0] = v17;
           if ( PreviousMode )
           {
             v18 = RtlReadULong64FromUser((__int64)SystemInformation);
@@ -1568,7 +1558,7 @@ LABEL_256:
           {
             v18 = *(_QWORD *)SystemInformation;
           }
-          v131[0] = v18;
+          v130[0] = v18;
         }
         else
         {
@@ -1580,7 +1570,7 @@ LABEL_256:
           {
             v19 = *((_BYTE *)SystemInformation + 4);
           }
-          v123[0] = v19;
+          v122[0] = v19;
           if ( PreviousMode )
           {
             v20 = RtlReadULongFromUser((unsigned int *)SystemInformation);
@@ -1589,18 +1579,18 @@ LABEL_256:
           {
             v20 = *(_DWORD *)SystemInformation;
           }
-          v131[0] = v20;
+          v130[0] = v20;
           if ( v20 )
           {
-            v131[0] = SharedUserData.QpcFrequency * (unsigned __int64)KeMaximumIncrement / v20;
+            v130[0] = SharedUserData.QpcFrequency * (unsigned __int64)KeMaximumIncrement / v20;
           }
         }
-        if ( v123[0] )
+        if ( v122[0] )
         {
-          v131[0] = SharedUserData.QpcFrequency;
+          v130[0] = SharedUserData.QpcFrequency;
         }
         ExAcquireTimeRefreshLockExclusive();
-        updated = ExpUpdateTimerConfiguration(0LL, (__int64)v131, (__int64)v123);
+        updated = ExpUpdateTimerConfiguration(0LL, (__int64)v130, (__int64)v122);
         ExReleaseTimeRefreshLockExclusive();
         return updated;
       }
@@ -1648,7 +1638,7 @@ LABEL_256:
               RtlCopyFromUser(&Destination, SystemInformation, 0x18uLL);
               *(_OWORD *)Buf1 = *(_OWORD *)&Destination.m256i_u64[1];
               v25 = Destination.m256i_i32[0];
-              v136 = Destination.m256i_i32[0];
+              v135 = Destination.m256i_i32[0];
             }
             if ( LOWORD(Buf1[0]) != 62 )
             {
@@ -1732,7 +1722,7 @@ LABEL_256:
       {
         v33 = *(_DWORD *)SystemInformation;
       }
-      v137 = v33;
+      v136 = v33;
       if ( !v33 )
       {
         v35 = 0LL;
@@ -1773,7 +1763,7 @@ LABEL_158:
         if ( !PreviousMode )
         {
           *(_OWORD *)Buf1 = *(_OWORD *)SystemInformation;
-          v44 = MmLoadSystemImage((UNICODE_STRING *)Buf1, 0LL, 0LL, v14, &v133, &BaseOfImage);
+          v44 = MmLoadSystemImage((UNICODE_STRING *)Buf1, 0LL, 0LL, v14, &v132, &BaseOfImage);
           updated = v44;
           if ( v44 < 0 )
           {
@@ -1786,7 +1776,7 @@ LABEL_158:
           {
             if ( v43 )
             {
-              v45 = RtlImageDirectoryEntryToData(BaseOfImage, 1u, 0, (PULONG)v124);
+              v45 = RtlImageDirectoryEntryToData(BaseOfImage, 1u, 0, (PULONG)v123);
             }
             else
             {
@@ -1795,7 +1785,7 @@ LABEL_158:
             v46 = RtlImageNtHeader(BaseOfImage);
             v47 = (char *)BaseOfImage + v46->OptionalHeader.AddressOfEntryPoint;
             *((_QWORD *)SystemInformation + 2) = BaseOfImage;
-            *((_QWORD *)SystemInformation + 3) = v133;
+            *((_QWORD *)SystemInformation + 3) = v132;
             *((_QWORD *)SystemInformation + 4) = v47;
             if ( v43 )
             {
@@ -1866,16 +1856,16 @@ LABEL_158:
         {
           v39 = *(void **)SystemInformation;
         }
-        v139 = (ULONG_PTR)v39;
+        v138 = (ULONG_PTR)v39;
         if ( v39 )
         {
-          v124[0] = 0LL;
-          updated = ObReferenceObjectByHandle(v39, 2u, (POBJECT_TYPE)ExEventObjectType, PreviousMode, v124, 0LL);
+          v123[0] = 0LL;
+          updated = ObReferenceObjectByHandle(v39, 2u, (POBJECT_TYPE)ExEventObjectType, PreviousMode, v123, 0LL);
           if ( updated < 0 )
           {
             return updated;
           }
-          v6 = v124[0];
+          v6 = v123[0];
         }
         else
         {
@@ -1915,18 +1905,18 @@ LABEL_141:
       if ( !v40 )
       {
         v41 = VfAddVerifierEntry((const void **)SystemInformation);
-        goto LABEL_500;
+        goto LABEL_498;
       }
       if ( v40 == 1 )
       {
         v41 = VfRemoveVerifierEntry((const UNICODE_STRING *)SystemInformation);
-LABEL_500:
+LABEL_498:
         updated = v41;
-        goto LABEL_501;
+        goto LABEL_499;
       }
-LABEL_497:
+LABEL_495:
       updated = STATUS_INVALID_INFO_CLASS;
-LABEL_501:
+LABEL_499:
       if ( !PreviousMode )
       {
         return updated;

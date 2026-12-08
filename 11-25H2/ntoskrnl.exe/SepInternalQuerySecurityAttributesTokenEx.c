@@ -134,7 +134,7 @@ __int64 __fastcall SepInternalQuerySecurityAttributesTokenEx(
                                                   &v58,
                                                   &v57);
       ExReleaseResourceLite(*(PERESOURCE *)(a1 + 48));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
     }
     if ( ProcUniqueLuidAndIndexFromAttributeInfo < 0 )
     {

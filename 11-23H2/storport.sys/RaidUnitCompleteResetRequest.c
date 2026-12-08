@@ -35,35 +35,34 @@ __int64 __fastcall RaidUnitCompleteResetRequest(__int64 a1)
   __int64 v13; // r9
   __int64 v14; // rcx
   int v15; // eax
-  __int64 v16; // r8
-  PEVENT_DATA_DESCRIPTOR v18; // [rsp+28h] [rbp-81h]
-  char v19; // [rsp+30h] [rbp-79h] BYREF
-  char v20; // [rsp+31h] [rbp-78h] BYREF
-  char v21; // [rsp+32h] [rbp-77h] BYREF
-  char v22; // [rsp+33h] [rbp-76h] BYREF
-  int v23; // [rsp+34h] [rbp-75h] BYREF
-  _EVENT_DATA_DESCRIPTOR v24; // [rsp+40h] [rbp-69h] BYREF
-  __int64 v25; // [rsp+60h] [rbp-49h]
-  int v26; // [rsp+68h] [rbp-41h]
-  int v27; // [rsp+6Ch] [rbp-3Dh]
-  __int64 v28; // [rsp+70h] [rbp-39h]
-  int v29; // [rsp+78h] [rbp-31h]
-  int v30; // [rsp+7Ch] [rbp-2Dh]
-  int *v31; // [rsp+80h] [rbp-29h]
-  int v32; // [rsp+88h] [rbp-21h]
-  int v33; // [rsp+8Ch] [rbp-1Dh]
-  char *v34; // [rsp+90h] [rbp-19h]
-  int v35; // [rsp+98h] [rbp-11h]
-  int v36; // [rsp+9Ch] [rbp-Dh]
-  char *v37; // [rsp+A0h] [rbp-9h]
-  int v38; // [rsp+A8h] [rbp-1h]
-  int v39; // [rsp+ACh] [rbp+3h]
-  char *v40; // [rsp+B0h] [rbp+7h]
-  int v41; // [rsp+B8h] [rbp+Fh]
-  int v42; // [rsp+BCh] [rbp+13h]
-  char *v43; // [rsp+C0h] [rbp+17h]
-  int v44; // [rsp+C8h] [rbp+1Fh]
-  int v45; // [rsp+CCh] [rbp+23h]
+  PEVENT_DATA_DESCRIPTOR v17; // [rsp+28h] [rbp-81h]
+  char v18; // [rsp+30h] [rbp-79h] BYREF
+  char v19; // [rsp+31h] [rbp-78h] BYREF
+  char v20; // [rsp+32h] [rbp-77h] BYREF
+  char v21; // [rsp+33h] [rbp-76h] BYREF
+  int v22; // [rsp+34h] [rbp-75h] BYREF
+  _EVENT_DATA_DESCRIPTOR v23; // [rsp+40h] [rbp-69h] BYREF
+  __int64 v24; // [rsp+60h] [rbp-49h]
+  int v25; // [rsp+68h] [rbp-41h]
+  int v26; // [rsp+6Ch] [rbp-3Dh]
+  __int64 v27; // [rsp+70h] [rbp-39h]
+  int v28; // [rsp+78h] [rbp-31h]
+  int v29; // [rsp+7Ch] [rbp-2Dh]
+  int *v30; // [rsp+80h] [rbp-29h]
+  int v31; // [rsp+88h] [rbp-21h]
+  int v32; // [rsp+8Ch] [rbp-1Dh]
+  char *v33; // [rsp+90h] [rbp-19h]
+  int v34; // [rsp+98h] [rbp-11h]
+  int v35; // [rsp+9Ch] [rbp-Dh]
+  char *v36; // [rsp+A0h] [rbp-9h]
+  int v37; // [rsp+A8h] [rbp-1h]
+  int v38; // [rsp+ACh] [rbp+3h]
+  char *v39; // [rsp+B0h] [rbp+7h]
+  int v40; // [rsp+B8h] [rbp+Fh]
+  int v41; // [rsp+BCh] [rbp+13h]
+  char *v42; // [rsp+C0h] [rbp+17h]
+  int v43; // [rsp+C8h] [rbp+1Fh]
+  int v44; // [rsp+CCh] [rbp+23h]
 
   v1 = *(_QWORD *)(a1 + 168);
   v3 = *(_IRP **)(a1 + 160);
@@ -108,35 +107,35 @@ __int64 __fastcall RaidUnitCompleteResetRequest(__int64 a1)
   if ( v11 == 16 && (unsigned int)dword_1C00930C8 > 5 && tlgKeywordOn(v5, 0x400000000000LL) )
   {
     v14 = *(_QWORD *)(v4 + 24);
-    v27 = 0;
-    v30 = 0;
-    v26 = 16;
-    v29 = 16;
-    v25 = v14 + 5000;
-    v28 = v4 + 2024;
+    v26 = 0;
+    v29 = 0;
+    v25 = 16;
+    v28 = 16;
+    v24 = v14 + 5000;
+    v27 = v4 + 2024;
     v15 = *(_DWORD *)(v14 + 56);
-    v33 = 0;
-    v36 = 0;
-    v39 = 0;
-    v42 = 0;
-    v23 = v15;
-    v31 = &v23;
-    v19 = *(_BYTE *)(v4 + 96);
-    v34 = &v19;
-    v20 = *(_BYTE *)(v4 + 97);
-    v37 = &v20;
-    v21 = *(_BYTE *)(v4 + 98);
-    v40 = &v21;
-    v32 = 4;
-    v35 = v13;
-    v38 = v13;
-    v41 = v13;
+    v32 = 0;
+    v35 = 0;
+    v38 = 0;
+    v41 = 0;
+    v22 = v15;
+    v30 = &v22;
+    v18 = *(_BYTE *)(v4 + 96);
+    v33 = &v18;
+    v19 = *(_BYTE *)(v4 + 97);
+    v36 = &v19;
+    v20 = *(_BYTE *)(v4 + 98);
+    v39 = &v20;
+    v31 = 4;
+    v34 = v13;
+    v37 = v13;
+    v40 = v13;
     LOBYTE(v15) = *(_BYTE *)(v1 + 3);
-    v45 = 0;
-    v22 = v15 & 0x3F;
-    v43 = &v22;
-    v44 = v13;
-    tlgWriteTransfer_EtwWriteTransfer(v14, (unsigned __int8 *)dword_1C0085100, v12, v13, 9u, &v24);
+    v44 = 0;
+    v21 = v15 & 0x3F;
+    v42 = &v21;
+    v43 = v13;
+    tlgWriteTransfer_EtwWriteTransfer(v14, (unsigned __int8 *)dword_1C0085100, v12, v13, 9u, &v23);
   }
   RaidUnitEndDeviceBusy(v4, (__int64)v3);
   if ( (*(_BYTE *)(a1 + 17) & 2) != 0 )
@@ -149,7 +148,7 @@ __int64 __fastcall RaidUnitCompleteResetRequest(__int64 a1)
   RaidUnitReleaseIrp(v3);
   if ( v8 == 16 )
   {
-    RaidXrbDeallocateResources(a1, 1, v16);
+    RaidXrbDeallocateResources(a1, 1);
     StorFreeContiguousIoResources(*(_QWORD *)(v4 + 24), a1 - 48);
   }
   else
@@ -160,14 +159,14 @@ __int64 __fastcall RaidUnitCompleteResetRequest(__int64 a1)
     && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
     && WPP_GLOBAL_Control->Level >= 4u )
   {
-    LODWORD(v18) = v3->IoStatus.Status;
+    LODWORD(v17) = v3->IoStatus.Status;
     WPP_SF_qqD(
       WPP_GLOBAL_Control->Logger,
       0x1Au,
       (__int64)&WPP_6776779aa4243baeefa302dd4fef5939_Traceguids,
       v4,
       v3,
-      v18);
+      v17);
   }
   if ( (qword_1C0093468 & 0x10) != 0 )
   {

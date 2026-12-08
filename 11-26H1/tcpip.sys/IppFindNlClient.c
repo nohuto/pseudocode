@@ -7,15 +7,15 @@
  *     RoReferenceEx
  */
 
-char __fastcall IppFindNlClient(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4)
+char __fastcall IppFindNlClient(__int64 a1, int a2, __int64 a3, _QWORD *a4)
 {
   __int64 v4; // rdi
   void *v7; // r8
   __int64 (__fastcall **v8)(); // rax
   volatile signed __int32 *v9; // rcx
 
-  v4 = (int)a2;
-  if ( (_DWORD)a2 == 17 && *(_WORD *)(*(_QWORD *)(a1 + 16) + 4LL) == 2 && IppIsUdpEspPacket(*(PNET_BUFFER *)(a3 + 8)) )
+  v4 = a2;
+  if ( a2 == 17 && *(_WORD *)(*(_QWORD *)(a1 + 16) + 4LL) == 2 && IppIsUdpEspPacket(*(PNET_BUFFER *)(a3 + 8)) )
   {
     v7 = &IpUdpEspDemux;
     v8 = off_14021D908;
@@ -29,7 +29,7 @@ char __fastcall IppFindNlClient(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4)
   }
   if ( !*v8 )
   {
-    LOBYTE(v8) = RoReferenceEx(v9, a2, v7);
+    LOBYTE(v8) = RoReferenceEx(v9);
     if ( !(_BYTE)v8 )
     {
       v7 = 0LL;

@@ -14,52 +14,49 @@
 
 __int64 __fastcall WmipWriteWnodeToObject(PRKEVENT Event, unsigned int *Src, char a3)
 {
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rbx
-  unsigned int v10; // edi
-  char v11; // bp
+  __int64 v6; // rbx
+  unsigned int v7; // edi
+  char v8; // bp
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v16; // eax
-  bool v17; // zf
-  unsigned int v18; // esi
-  _DWORD *v19; // rcx
-  _KLOCK_QUEUE_HANDLE v21[2]; // [rsp+20h] [rbp-38h] BYREF
+  int v13; // eax
+  bool v14; // zf
+  unsigned int v15; // esi
+  _DWORD *v16; // rcx
+  _KLOCK_QUEUE_HANDLE v18[2]; // [rsp+20h] [rbp-38h] BYREF
 
-  memset(v21, 0, 24);
-  KeAcquireInStackQueuedSpinLock(&WmipCancelSpinLock, v21);
-  v9 = *(_QWORD *)&Event[3].Header.Lock;
-  v10 = 0;
-  if ( v9 )
+  memset(v18, 0, 24);
+  KeAcquireInStackQueuedSpinLock(&WmipCancelSpinLock, v18);
+  v6 = *(_QWORD *)&Event[3].Header.Lock;
+  v7 = 0;
+  if ( v6 )
   {
     WmipClearIrpObjectList(*(_QWORD *)&Event[3].Header.Lock);
-    v9 &= -(__int64)(_InterlockedExchange64((volatile __int64 *)(v9 + 104), 0LL) != 0);
+    v6 &= -(__int64)(_InterlockedExchange64((volatile __int64 *)(v6 + 104), 0LL) != 0);
   }
-  KxReleaseQueuedSpinLock((signed __int64)v21, v6, v7, v8);
-  v11 = 1;
-  OldIrql = v21[0].OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)v18);
+  v8 = 1;
+  OldIrql = v18[0].OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v21[0].OldIrql <= 0xFu && CurrentIrql >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v18[0].OldIrql <= 0xFu && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v16 = ~(unsigned __int16)(-1LL << (v21[0].OldIrql + 1));
-      v17 = (v16 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v16;
-      if ( v17 )
+      v13 = ~(unsigned __int16)(-1LL << (v18[0].OldIrql + 1));
+      v14 = (v13 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v13;
+      if ( v14 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(OldIrql);
-  if ( !v9 )
+  if ( !v6 )
   {
     return (unsigned int)WmipQueueNotification(
                            Event,
@@ -67,24 +64,24 @@ __int64 __fastcall WmipWriteWnodeToObject(PRKEVENT Event, unsigned int *Src, cha
                                    + (-(__int64)(a3 != 0) & 0xFFFFFFFFFFFFFFE0uLL)),
                            Src);
   }
-  v18 = *Src;
-  v19 = *(_DWORD **)(v9 + 24);
-  if ( *Src <= *(_DWORD *)(*(_QWORD *)(v9 + 184) + 8LL) )
+  v15 = *Src;
+  v16 = *(_DWORD **)(v6 + 24);
+  if ( *Src <= *(_DWORD *)(*(_QWORD *)(v6 + 184) + 8LL) )
   {
-    memmove(v19, Src, *Src);
-    v11 = 0;
+    memmove(v16, Src, *Src);
+    v8 = 0;
   }
   else
   {
-    v19[12] = v18;
-    *v19 = 56;
-    v18 = 56;
-    v19[11] = 32;
+    v16[12] = v15;
+    *v16 = 56;
+    v15 = 56;
+    v16[11] = 32;
   }
-  *(_QWORD *)(v9 + 56) = v18;
-  *(_DWORD *)(v9 + 48) = 0;
-  IofCompleteRequest((PIRP)v9, 0);
-  if ( v11 )
+  *(_QWORD *)(v6 + 56) = v15;
+  *(_DWORD *)(v6 + 48) = 0;
+  IofCompleteRequest((PIRP)v6, 0);
+  if ( v8 )
   {
     return (unsigned int)WmipQueueNotification(
                            Event,
@@ -92,5 +89,5 @@ __int64 __fastcall WmipWriteWnodeToObject(PRKEVENT Event, unsigned int *Src, cha
                                    + (-(__int64)(a3 != 0) & 0xFFFFFFFFFFFFFFE0uLL)),
                            Src);
   }
-  return v10;
+  return v7;
 }

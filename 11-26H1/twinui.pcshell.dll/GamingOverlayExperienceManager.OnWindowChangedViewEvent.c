@@ -30,29 +30,25 @@ __int64 __fastcall GamingOverlayExperienceManager::OnWindowChangedViewEvent(
   _QWORD *v9; // r9
   __int64 v10; // rdi
   __int64 v11; // r9
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 (__fastcall *v14)(struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *, GUID *, RTL_SRWLOCK **); // rdi
-  int v15; // edi
-  __int64 v16; // rdx
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  _QWORD *v22; // [rsp+20h] [rbp-50h] BYREF
-  _RTL_CRITICAL_SECTION *v23; // [rsp+28h] [rbp-48h] BYREF
-  _QWORD v24[3]; // [rsp+30h] [rbp-40h] BYREF
-  winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl **v25; // [rsp+48h] [rbp-28h] BYREF
-  RTL_SRWLOCK *v26; // [rsp+50h] [rbp-20h] BYREF
-  int v27; // [rsp+58h] [rbp-18h] BYREF
+  __int64 (__fastcall *v12)(struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *, GUID *, RTL_SRWLOCK **); // rdi
+  int v13; // edi
+  __int64 v14; // rdx
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  _QWORD *v18; // [rsp+20h] [rbp-50h] BYREF
+  _RTL_CRITICAL_SECTION *v19; // [rsp+28h] [rbp-48h] BYREF
+  _QWORD v20[3]; // [rsp+30h] [rbp-40h] BYREF
+  winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl **v21; // [rsp+48h] [rbp-28h] BYREF
+  RTL_SRWLOCK *v22; // [rsp+50h] [rbp-20h] BYREF
+  int v23; // [rsp+58h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+18h]
 
-  v23 = 0LL;
-  wil::EnterCriticalSection(&v23, (_RTL_CRITICAL_SECTION *)((char *)this + 592));
-  v27 = 0;
+  v19 = 0LL;
+  wil::EnterCriticalSection(&v19, (_RTL_CRITICAL_SECTION *)((char *)this + 592));
+  v23 = 0;
   v5 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *, GUID *, RTL_SRWLOCK **), int *))(*a2)[6])(
          a2,
-         &v27);
+         &v23);
   v6 = v5;
   if ( v5 < 0 )
   {
@@ -64,12 +60,12 @@ __int64 __fastcall GamingOverlayExperienceManager::OnWindowChangedViewEvent(
     goto LABEL_19;
   }
   v7 = 0LL;
+  v18 = 0LL;
   v22 = 0LL;
-  v26 = 0LL;
-  wil::AcquireSRWLockExclusive(&v26, (RTL_SRWLOCK *)this + 204);
-  v25 = 0LL;
-  GamingOverlayExperienceManager::FindWindowW((__int64)this, &v25, v8, &v27);
-  if ( v25 == *((winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl ***)this + 206) )
+  wil::AcquireSRWLockExclusive(&v22, (RTL_SRWLOCK *)this + 204);
+  v21 = 0LL;
+  GamingOverlayExperienceManager::FindWindowW((__int64)this, &v21, v8, &v23);
+  if ( v21 == *((winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl ***)this + 206) )
   {
     v6 = -2147023728;
     wil::details::in1diag3::Return_Hr(
@@ -77,79 +73,73 @@ __int64 __fastcall GamingOverlayExperienceManager::OnWindowChangedViewEvent(
       1965LL,
       (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\GamingOverlayExperienceManager.cpp",
       (const char *)0x80070490LL);
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v26);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v22);
     goto LABEL_19;
   }
-  v9 = *v25;
+  v9 = *v21;
   v10 = 0LL;
-  if ( *v25 )
+  if ( *v21 )
   {
-    v7 = *v25;
-    v22 = *v25;
+    v7 = *v21;
+    v18 = *v21;
     winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef((__int64)v9);
     v10 = v11;
   }
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v26);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v22);
   if ( v10 == *((_QWORD *)this + 59) )
   {
-    LODWORD(v25) = 0;
-    v26 = 0LL;
-    v14 = **a2;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
-    v15 = v14(
+    LODWORD(v21) = 0;
+    v22 = 0LL;
+    v12 = **a2;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+    v13 = v12(
             (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *)a2,
             &GUID_7357c375_0d63_4d6c_a22a_d2d4fc1c012e,
-            &v26);
-    if ( v15 < 0 )
+            &v22);
+    if ( v13 < 0 )
     {
-      v16 = 1973LL;
+      v14 = 1973LL;
 LABEL_10:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v16,
+        v14,
         (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\GamingOverlayExperienceManager.cpp",
-        (const char *)(unsigned int)v15);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+        (const char *)(unsigned int)v13);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
       if ( v7 )
       {
-        winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-          &v22,
-          v17,
-          v18);
+        winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v18);
       }
-      v6 = v15;
+      v6 = v13;
       goto LABEL_19;
     }
-    v15 = (*((__int64 (__fastcall **)(RTL_SRWLOCK *, winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl ***))v26->Ptr
+    v13 = (*((__int64 (__fastcall **)(RTL_SRWLOCK *, winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl ***))v22->Ptr
            + 6))(
-            v26,
-            &v25);
-    if ( v15 < 0 )
+            v22,
+            &v21);
+    if ( v13 < 0 )
     {
-      v16 = 1974LL;
+      v14 = 1974LL;
       goto LABEL_10;
     }
-    v20 = (int)v25;
-    *((_QWORD *)this + 63) = (int)v25;
-    v24[0] = this;
-    v24[1] = *((_QWORD *)this + 64);
-    v24[2] = v20;
+    v16 = (int)v21;
+    *((_QWORD *)this + 63) = (int)v21;
+    v20[0] = this;
+    v20[1] = *((_QWORD *)this + 64);
+    v20[2] = v16;
     Windows::Internal::ComTaskPool::QueueTask__lambda_b7bb59184b2139227c8154049ab231b5___(
-      v20,
-      v19,
+      v16,
+      v15,
       *((_DWORD *)this + 397),
-      (__int64)v24);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+      (__int64)v20);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
   }
   if ( v7 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v22,
-      v12,
-      v13);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v18);
   }
   v6 = 0;
 LABEL_19:
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v23);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v19);
   return v6;
 }

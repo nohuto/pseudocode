@@ -44,8 +44,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<MeetNowExperienceM
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Windows::Internal::Shell::Experience::INetworkFlyoutExperienceManager,IWeakReferenceSource,ILightDismissNotification,Windows::Foundation::IClosable,IImmersiveWindowMessageNotification>::CanCastTo(
                       (__int64)v6,
-                      v8,
-                      (__int64)a1);
+                      v8);
         if ( CanCastTo >= 0 )
         {
           (*(void (__fastcall **)(MeetNowExperienceManager *))(*(_QWORD *)*a1 + 8LL))(*a1);

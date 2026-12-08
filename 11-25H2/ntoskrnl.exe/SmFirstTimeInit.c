@@ -69,7 +69,7 @@ __int64 __fastcall SmFirstTimeInit(struct _SM_PARTITION *a1, unsigned int a2)
   Handle = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire((__int64)a1 + 2152, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)a1 + 2152, 0LL);
   v8 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

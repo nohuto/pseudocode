@@ -99,8 +99,7 @@ void __fastcall anonymous_namespace_::PinConsentPromptManager::RequestPinConsent
       winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 88));
       v8 = std::make_pair<std::shared_ptr<PinOperationContext> &,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::IReference<bool>> &>(
              (_QWORD *)(a1 + 96),
-             (_QWORD *)(a1 + 313),
-             a1 + 56);
+             (_QWORD *)(a1 + 313));
       std::vector<std::pair<std::shared_ptr<PinOperationContext>,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::IReference<bool>>>>::emplace_back<std::pair<std::shared_ptr<PinOperationContext>,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::IReference<bool>>>>(
         (__int64 **)(v4 + 24),
         v8);
@@ -127,7 +126,7 @@ void __fastcall anonymous_namespace_::PinConsentPromptManager::RequestPinConsent
               a1 + 208,
               a1 + 56);
       *(_QWORD *)(a1 + 272) = v13;
-      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v13) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         goto LABEL_11;
       }

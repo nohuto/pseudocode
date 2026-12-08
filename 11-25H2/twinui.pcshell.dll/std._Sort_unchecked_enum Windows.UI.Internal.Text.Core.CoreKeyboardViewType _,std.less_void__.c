@@ -16,9 +16,8 @@ void __fastcall std::_Sort_unchecked<enum Windows::UI::Internal::Text::Core::Cor
         int *a1,
         int *a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   __int64 v8; // r8
   int *v9; // r14
   __int64 v10; // r9
@@ -33,7 +32,6 @@ void __fastcall std::_Sort_unchecked<enum Windows::UI::Internal::Text::Core::Cor
   int *v19; // [rsp+38h] [rbp-20h]
   int v20; // [rsp+60h] [rbp+8h] BYREF
 
-  v4 = a4;
   while ( 1 )
   {
     v8 = a2 - a1;
@@ -53,7 +51,7 @@ void __fastcall std::_Sort_unchecked<enum Windows::UI::Internal::Text::Core::Cor
               v17) )
       {
         --i;
-        LOBYTE(v17) = v4;
+        LOBYTE(v17) = a4;
         v20 = a1[i];
       }
       v12 = a2 - 1;
@@ -61,7 +59,7 @@ void __fastcall std::_Sort_unchecked<enum Windows::UI::Internal::Text::Core::Cor
       {
         v20 = *v12;
         *v12 = *a1;
-        LOBYTE(v17) = v4;
+        LOBYTE(v17) = a4;
         std::_Pop_heap_hole_by_index<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType *,enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType,std::less<void>>(
           (__int64)a1,
           0LL,
@@ -73,14 +71,12 @@ void __fastcall std::_Sort_unchecked<enum Windows::UI::Internal::Text::Core::Cor
       while ( (__int64)(((unsigned __int64)v12 + 4LL - (_QWORD)a1) & 0xFFFFFFFFFFFFFFFCuLL) >= 8 );
       return;
     }
-    LOBYTE(a4) = v4;
     std::_Partition_by_median_guess_unchecked<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType *,std::less<void>>(
       &v18,
       a1,
-      a2,
-      a4);
+      a2);
     v9 = v19;
-    LOBYTE(v10) = v4;
+    LOBYTE(v10) = a4;
     a3 = (a3 >> 2) + (a3 >> 1);
     if ( (__int64)(((char *)v18 - (char *)a1) & 0xFFFFFFFFFFFFFFFCuLL) >= (__int64)(((char *)a2 - (char *)v19) & 0xFFFFFFFFFFFFFFFCuLL) )
     {

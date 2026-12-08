@@ -23,7 +23,7 @@ __int64 __fastcall DisplayID_GetPhysicalSize(const struct DisplayIDObj *a1, unsi
     return 3221225485LL;
   }
   v11 = 0LL;
-  result = DisplayID_GetBlock((__int64)a1, (unsigned __int8 *)0x21, &v11);
+  result = DisplayID_GetBlock((__int64 *)a1, 33, &v11);
   if ( (int)result < 0 )
   {
     return result;

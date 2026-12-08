@@ -47,7 +47,7 @@ __int64 __fastcall MiManageSubsectionView(__int64 *a1, _QWORD *a2, int a3)
   CurrentThread = KeGetCurrentThread();
   v8 = *a1 + 104;
   --CurrentThread->SpecialApcDisable;
-  v9 = KeAbPreAcquire(v8, 0LL, 0LL);
+  v9 = KeAbPreAcquire(v8, 0LL);
   v11 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
   {

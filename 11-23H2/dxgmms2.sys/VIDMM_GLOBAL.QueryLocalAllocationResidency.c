@@ -89,15 +89,7 @@ LABEL_15:
       else
       {
         WdLogSingleEntry1(1LL, 5885LL);
-        DxgkLogInternalTriageEvent(
-          v14,
-          0x40000LL,
-          v15,
-          (__int64)L"Query allocation residency failed or didn't return the expected scanned size\n",
-          5885LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v14, 0x40000LL, v15);
       }
       v4 = 3;
     }

@@ -45,7 +45,7 @@ void __fastcall CmFcManagerUnregisterFeatureUsageProvider(__int64 a1, _EX_RUNDOW
     CurrentThread = KeGetCurrentThread();
     LOBYTE(Ptr_high) = v4;
     --CurrentThread->KernelApcDisable;
-    v7 = KeAbPreAcquire((__int64)&stru_140EF78A8, 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)&stru_140EF78A8, 0LL);
     v8 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140EF78A8, 0LL);
     v9 = v7;
     if ( v8 )
@@ -106,7 +106,7 @@ LABEL_28:
   CmFcManagerFlushFeatureUsage(v3, 1, (__int64)a2);
   v12 = KeGetCurrentThread();
   --v12->KernelApcDisable;
-  v13 = KeAbPreAcquire((__int64)&stru_140EF78A8, 0LL, 0LL);
+  v13 = KeAbPreAcquire((__int64)&stru_140EF78A8, 0LL);
   v8 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140EF78A8, 0LL);
   v14 = v13;
   if ( v8 )

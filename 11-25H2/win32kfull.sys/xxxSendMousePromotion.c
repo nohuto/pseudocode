@@ -47,7 +47,7 @@ __int64 __fastcall xxxSendMousePromotion(__int64 a1, int a2, __int64 a3)
                       * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64) << 8)
      - (*(_DWORD *)(a1 + 24) << 8);
   QuadPart = PerformanceCounter.QuadPart;
-  InputTraceLogging::Mouse::InjectInput(3, PerformanceCounter.QuadPart);
+  InputTraceLogging::Mouse::InjectInput(3);
   v6 = *(unsigned int *)(a1 + 16);
   if ( (_DWORD)v6 == 3 )
   {

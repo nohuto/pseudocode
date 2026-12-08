@@ -561,7 +561,7 @@ LABEL_26:
       v26 = v25[1];
       if ( v25[3] == 1 )
       {
-        v26 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v26, (__int64)v25, (__int64)v5);
+        v26 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v26);
       }
       ExpressionTypeByteSize = GetExpressionTypeByteSize(v26);
       if ( !ExpressionTypeByteSize )

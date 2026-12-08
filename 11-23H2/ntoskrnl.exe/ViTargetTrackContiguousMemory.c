@@ -15,7 +15,7 @@
  *     ViTargetUpdateTreeAllowed
  */
 
-void __fastcall ViTargetTrackContiguousMemory(unsigned __int64 a1, __int64 a2, __int64 a3)
+void __fastcall ViTargetTrackContiguousMemory(unsigned __int64 a1, _SLIST_ENTRY *a2, __int64 a3)
 {
   _SLIST_ENTRY *Pool2; // rax
   _SLIST_ENTRY *v7; // rbx
@@ -28,13 +28,13 @@ void __fastcall ViTargetTrackContiguousMemory(unsigned __int64 a1, __int64 a2, _
   __int128 v14; // [rsp+20h] [rbp-18h] BYREF
 
   v14 = 0LL;
-  if ( ViTargetUpdateTreeAllowed(a1, a2, a3) )
+  if ( ViTargetUpdateTreeAllowed() )
   {
     Pool2 = (_SLIST_ENTRY *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x28uLL, 'aCfV');
     v7 = Pool2;
     if ( Pool2 )
     {
-      Pool2[1].Next = (_SLIST_ENTRY *)a2;
+      Pool2[1].Next = a2;
       *((_QWORD *)&Pool2[1].Next + 1) = a3;
       v8 = 0;
       Pool2[2].Next = (_SLIST_ENTRY *)a1;

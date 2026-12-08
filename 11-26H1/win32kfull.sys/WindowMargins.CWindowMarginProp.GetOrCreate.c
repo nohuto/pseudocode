@@ -15,26 +15,21 @@
 
 struct WindowMargins::CWindowMarginProp *__fastcall WindowMargins::CWindowMarginProp::GetOrCreate(
         struct tagWND *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        __int64 a2)
 {
   __int64 UserSessionState; // rax
-  char v6; // di
-  __int64 v7; // r9
-  CWindowProp *v8; // rbx
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  char v13; // si
-  __int64 v14; // rbx
-  __int64 v15; // rax
+  char v4; // di
+  CWindowProp *v5; // rbx
+  __int64 v6; // rdx
+  char v8; // si
+  __int64 v9; // rbx
+  __int64 v10; // rax
   CWindowProp *Prop; // [rsp+68h] [rbp+10h] BYREF
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  v6 = 1;
-  Prop = (CWindowProp *)GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43420), 1LL, v7);
-  v8 = Prop;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v4 = 1;
+  Prop = (CWindowProp *)GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43420), 1u);
+  v5 = Prop;
   if ( !Prop )
   {
     if ( (int)CWindowProp::CreateWindowProp<WindowMargins::CWindowMarginProp>(&Prop) < 0 )
@@ -43,35 +38,35 @@ struct WindowMargins::CWindowMarginProp *__fastcall WindowMargins::CWindowMargin
         || (WPP_GLOBAL_Control->Flags[0] & 0x100000) == 0
         || WPP_GLOBAL_Control->Level < 2u )
       {
-        v6 = 0;
+        v4 = 0;
       }
-      v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v8 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v14 = *(_QWORD *)a1;
-        v15 = W32GetUserSessionState(WPP_GLOBAL_Control, v9, v10, v11);
+        v9 = *(_QWORD *)a1;
+        v10 = W32GetUserSessionState(WPP_GLOBAL_Control, v6);
         WPP_RECORDER_AND_TRACE_SF_q(
           WPP_GLOBAL_Control->Logger,
-          v6,
-          v13,
-          *(void **)(v15 + 70528),
+          v4,
+          v8,
+          *(void **)(v10 + 70528),
           2u,
           0x15u,
           0xAu,
           (GUID *)&WPP_bb1fa0f478fe3b786470849ba966d605_Traceguids,
-          v14);
+          v9);
       }
       return Prop;
     }
     else
     {
-      v8 = Prop;
+      v5 = Prop;
       if ( !(unsigned int)CWindowProp::SetProp(Prop, (__int64)a1) )
       {
-        (**(void (__fastcall ***)(CWindowProp *))v8)(v8);
+        (**(void (__fastcall ***)(CWindowProp *))v5)(v5);
         return 0LL;
       }
     }
   }
-  return v8;
+  return v5;
 }

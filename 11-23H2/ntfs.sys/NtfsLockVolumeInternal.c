@@ -445,7 +445,7 @@ LABEL_87:
   ClearFlagInterlocked((_DWORD *)(a2 + 4), 0x1000000);
   if ( v56 < 0 )
   {
-    NtfsUpdateDeleteNotificationVolumeSetting((__int64)Context1, v44, 0LL);
+    NtfsUpdateDeleteNotificationVolumeSetting((__int64)Context1, v44);
   }
   return (unsigned int)v56;
 }

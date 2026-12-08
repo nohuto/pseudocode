@@ -34,7 +34,7 @@ __int64 __fastcall RIMIDE_InjectGenericHidInput(__int64 a1, int a2, const void *
 
   v4 = a4;
   v7 = 0;
-  InputTraceLogging::RIM::InjectInput((a1 + 72) & -(__int64)(a1 != 0), 1LL, 1LL);
+  InputTraceLogging::RIM::InjectInput((a1 + 72) & -(__int64)(a1 != 0), 1LL);
   v8 = *(_QWORD *)(a1 + 392);
   if ( !(unsigned int)Feature_2428216633__private_IsEnabledDeviceUsageNoInline() )
   {

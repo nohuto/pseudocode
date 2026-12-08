@@ -109,7 +109,7 @@ LABEL_12:
   }
   else
   {
-    v18 = MiLockTransitionLeafPageEx((ULONG_PTR)a3, 0LL, 1LL);
+    v18 = MiLockTransitionLeafPageEx((ULONG_PTR)a3, 0LL, 1);
   }
   v4 = v18;
   if ( !v18 )

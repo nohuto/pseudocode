@@ -146,9 +146,9 @@ ULONGLONG RtlGetInterruptTimePrecise(PLARGE_INTEGER PerformanceCounter)
           {
             v28 = *(_QWORD *)(v4 + 200);
             InternalData = HalpTimerGetInternalData(v4);
-            if ( *(__int64 (**)(__int64))(v4 + 112) == HalpHpetQueryCounter )
+            if ( *(__int64 (**)())(v4 + 112) == HalpHpetQueryCounter )
             {
-              Counter = HalpHpetQueryCounter(InternalData);
+              Counter = HalpHpetQueryCounter();
             }
             else
             {
@@ -281,9 +281,9 @@ LABEL_28:
           {
             v39 = *(_QWORD *)(v4 + 200);
             v40 = HalpTimerGetInternalData(v4);
-            if ( *(__int64 (**)(__int64))(v4 + 112) == HalpHpetQueryCounter )
+            if ( *(__int64 (**)())(v4 + 112) == HalpHpetQueryCounter )
             {
-              v41 = HalpHpetQueryCounter(v40);
+              v41 = HalpHpetQueryCounter();
             }
             else
             {

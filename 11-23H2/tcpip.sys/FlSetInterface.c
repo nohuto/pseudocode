@@ -42,7 +42,7 @@ __int64 __fastcall FlSetInterface(__int64 a1, __int64 a2, __int64 a3, __int64 a4
   int v24; // ecx
   int v25; // ecx
   int v26; // edx
-  __int64 v27; // rdx
+  int v27; // edx
   int v28; // edx
 
   v4 = *(_QWORD *)(a1 + 16);
@@ -167,11 +167,11 @@ LABEL_37:
         v11 = FlpSetLocalPortWakePattern(*(_QWORD *)(v4 + 48), v26, a1);
         goto LABEL_7;
       }
-      v27 = 4244701451LL;
+      v27 = -50265845;
     }
     else
     {
-      v27 = 4244701450LL;
+      v27 = -50265846;
     }
     v11 = FlpSetDirectTcpPattern(*(_QWORD *)(v4 + 48), v27, a1);
     goto LABEL_7;

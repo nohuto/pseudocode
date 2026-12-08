@@ -32,7 +32,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum winrt::Windows::Appl
   if ( result )
   {
     LOBYTE(v7) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v7, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v7);
     result = tson::read_buffer::consume_n(*(tson::read_buffer **)a1, &v8, 4uLL);
     v3 = v8;
   }

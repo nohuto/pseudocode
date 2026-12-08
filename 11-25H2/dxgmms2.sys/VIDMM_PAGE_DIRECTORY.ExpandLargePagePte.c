@@ -101,7 +101,7 @@ LABEL_16:
   LOBYTE(v24) = (*(_DWORD *)this & 0x40) != 0;
   LODWORD(v32[9]) = v25 & 0x1F;
   BYTE4(v32[9]) = v24;
-  VidMmGlobalAllocFromOwner = GetVidMmGlobalAllocFromOwner(v32[7], v21, 0LL);
+  VidMmGlobalAllocFromOwner = GetVidMmGlobalAllocFromOwner(v32[7], v21);
   v29 = v28 + 8 * v22;
   if ( VidMmGlobalAllocFromOwner )
   {

@@ -25,38 +25,37 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
   volatile signed __int32 *v8; // rsi
   RTL_SRWLOCK *v9; // rcx
   int *v10; // rax
-  __int64 v11; // r9
-  __int64 v12; // r8
-  unsigned int v13; // edx
-  unsigned int v14; // eax
-  __int128 v15; // xmm0
+  unsigned int v11; // r9d
+  int v12; // edx
+  unsigned int v13; // eax
+  __int128 v14; // xmm0
+  __int64 v15; // rax
   __int64 v16; // rax
-  __int64 v17; // rax
-  int v19; // [rsp+30h] [rbp-40h] BYREF
-  RTL_SRWLOCK *v20; // [rsp+38h] [rbp-38h] BYREF
-  __int128 v21; // [rsp+40h] [rbp-30h] BYREF
-  unsigned int v22; // [rsp+50h] [rbp-20h] BYREF
-  _DWORD *v23; // [rsp+58h] [rbp-18h]
-  _BYTE v24[16]; // [rsp+60h] [rbp-10h] BYREF
-  __int64 v25; // [rsp+A0h] [rbp+30h] BYREF
+  int v18; // [rsp+30h] [rbp-40h] BYREF
+  RTL_SRWLOCK *v19; // [rsp+38h] [rbp-38h] BYREF
+  __int128 v20; // [rsp+40h] [rbp-30h] BYREF
+  unsigned int v21; // [rsp+50h] [rbp-20h] BYREF
+  _DWORD *v22; // [rsp+58h] [rbp-18h]
+  _BYTE v23[16]; // [rsp+60h] [rbp-10h] BYREF
+  __int64 v24; // [rsp+A0h] [rbp+30h] BYREF
 
-  v25 = a3;
-  v19 = 0;
-  v23 = 0LL;
-  v22 = -2147483627;
+  v24 = a3;
+  v18 = 0;
+  v22 = 0LL;
+  v21 = -2147483627;
   XWinRT::AutoValue<XWinRT::detail::GitStorageType<Windows::ApplicationModel::Contacts::Internal::IContactActionControl>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>>::AutoValue<XWinRT::detail::GitStorageType<Windows::ApplicationModel::Contacts::Internal::IContactActionControl>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>>(
-    (__int64)&v21,
-    &v25,
-    &v19);
-  v7 = v19;
-  if ( v19 < 0 )
+    (__int64)&v20,
+    &v24,
+    &v18);
+  v7 = v18;
+  if ( v18 < 0 )
   {
-    v8 = (volatile signed __int32 *)v21;
+    v8 = (volatile signed __int32 *)v20;
     goto LABEL_31;
   }
-  XWinRT::SerializingLockPolicy::Write(&v20, (RTL_SRWLOCK *)(a1 + 120), &v19);
-  v7 = v19;
-  if ( v19 >= 0 )
+  XWinRT::SerializingLockPolicy::Write(&v19, (RTL_SRWLOCK *)(a1 + 120), &v18);
+  v7 = v18;
+  if ( v18 >= 0 )
   {
     if ( a4 )
     {
@@ -68,59 +67,56 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
       {
         v7 = -2147024882;
       }
-      v19 = v7;
+      v18 = v7;
       if ( v7 >= 0 )
       {
         v10 = (int *)XWinRT::detail::ReentrancyGuard<1>::ReentrancyGuard<1>(
-                       (__int64)v24,
+                       (__int64)v23,
                        *(_DWORD *)(a1 + 168),
                        (_DWORD *)(a1 + 172));
-        XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v22, v10);
-        v19 = XWinRT::detail::ReentrancyGuard<1>::hr(&v22);
-        v7 = v19;
-        if ( v19 >= 0 )
+        XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v21, v10);
+        v18 = XWinRT::detail::ReentrancyGuard<1>::hr(&v21);
+        v7 = v18;
+        if ( v18 >= 0 )
         {
-          v11 = *(unsigned int *)(a1 + 92);
-          if ( *(_DWORD *)(a1 + 88) + 1 > (unsigned int)v11 )
+          v11 = *(_DWORD *)(a1 + 92);
+          if ( *(_DWORD *)(a1 + 88) + 1 > v11 )
           {
-            v12 = (unsigned int)v11 >> 1;
-            v13 = 1;
-            if ( (int)v11 + 1 <= (unsigned int)(v12 + v11) )
+            v12 = 1;
+            if ( v11 + 1 <= (v11 >> 1) + v11 )
             {
-              v13 = (unsigned int)v11 >> 1;
+              v12 = v11 >> 1;
             }
             v7 = Windows::Foundation::Collections::Internal::Vector<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *,1,1,0>>::ResizeStorage(
                    a1,
-                   (unsigned int)v11 + v13,
-                   v12,
-                   v11);
-            v19 = v7;
+                   v11 + v12);
+            v18 = v7;
           }
           if ( v7 >= 0 )
           {
-            v14 = *(_DWORD *)(a1 + 88);
-            if ( a2 < v14
+            v13 = *(_DWORD *)(a1 + 88);
+            if ( a2 < v13
               && memmove_s(
                    (void *const)(*(_QWORD *)(a1 + 104) + 16LL * (a2 + 1)),
                    16LL * (*(_DWORD *)(a1 + 92) - a2 - 1),
                    (const void *const)(*(_QWORD *)(a1 + 104) + 16LL * a2),
-                   16LL * (v14 - a2)) )
+                   16LL * (v13 - a2)) )
             {
               v7 = -2147418113;
               RoOriginateError(2147549183LL, 0LL);
-              v19 = -2147418113;
+              v18 = -2147418113;
             }
             if ( v7 >= 0 )
             {
-              v15 = v21;
-              v16 = *(_QWORD *)(a1 + 104);
+              v14 = v20;
+              v15 = *(_QWORD *)(a1 + 104);
               v8 = 0LL;
-              BYTE8(v21) = 0;
-              *(_OWORD *)(v16 + 16LL * a2) = v15;
-              v17 = *(_QWORD *)(a1 + 104);
+              BYTE8(v20) = 0;
+              *(_OWORD *)(v15 + 16LL * a2) = v14;
+              v16 = *(_QWORD *)(a1 + 104);
               ++*(_DWORD *)(a1 + 88);
               ++*(_DWORD *)(a1 + 136);
-              if ( (unsigned __int8)_mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)(v17 + 16LL * a2), 8)) )
+              if ( (unsigned __int8)_mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)(v16 + 16LL * a2), 8)) )
               {
                 ++*(_DWORD *)(a1 + 96);
               }
@@ -134,15 +130,15 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
     {
       v7 = -2147483637;
       RoOriginateError(2147483659LL, 0LL);
-      v19 = -2147483637;
+      v18 = -2147483637;
     }
   }
-  v8 = (volatile signed __int32 *)v21;
+  v8 = (volatile signed __int32 *)v20;
 LABEL_8:
-  if ( v20 )
+  if ( v19 )
   {
-    v9 = v20 + 1;
-    if ( LODWORD(v20->Ptr) == 1 )
+    v9 = v19 + 1;
+    if ( LODWORD(v19->Ptr) == 1 )
     {
       LODWORD(v9->Ptr) += 0x10000000;
     }
@@ -150,20 +146,20 @@ LABEL_8:
     {
       ReleaseSRWLockExclusive(v9);
     }
-    v20 = 0LL;
+    v19 = 0LL;
   }
   if ( v7 >= 0 )
   {
     v7 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *,1,1,0>::RaiseEvent(
-           (__int64)&v22,
+           (__int64)&v21,
            a1 + 144,
            (a1 + 16) & -(__int64)(a1 != 0),
            1,
            a2);
-    v19 = v7;
+    v18 = v7;
   }
 LABEL_31:
-  if ( BYTE8(v21) )
+  if ( BYTE8(v20) )
   {
     XWinRT::detail::GitStorageType<Windows::Storage::IStorageItem>::ReferencedGitCookie::Release(v8);
   }
@@ -171,11 +167,11 @@ LABEL_31:
   {
     (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v8 + 16LL))(v8);
   }
-  *(_QWORD *)&v21 = 0LL;
-  BYTE8(v21) = 0;
-  if ( v23 )
+  *(_QWORD *)&v20 = 0LL;
+  BYTE8(v20) = 0;
+  if ( v22 )
   {
-    *v23 = 0;
+    *v22 = 0;
   }
   return (unsigned int)v7;
 }

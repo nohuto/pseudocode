@@ -10,35 +10,35 @@
  *     VfAvlLookupTreeNode
  */
 
-void __fastcall VfTargetEtwUnregister(__int64 a1, __int64 a2)
+void __fastcall VfTargetEtwUnregister(__int64 a1)
 {
-  int v3; // edi
-  void *v4; // rbx
-  unsigned __int64 v5; // r8
-  _QWORD *v6; // rax
-  __int64 v7; // rdx
-  _QWORD *v8; // rax
-  _QWORD *v9; // rcx
-  _QWORD *v10; // rdx
-  __int128 v11; // [rsp+30h] [rbp-18h] BYREF
+  int v2; // edi
+  void *v3; // rbx
+  unsigned __int64 v4; // r8
+  _QWORD *v5; // rax
+  __int64 v6; // rdx
+  _QWORD *v7; // rax
+  _QWORD *v8; // rcx
+  _QWORD *v9; // rdx
+  __int128 v10; // [rsp+30h] [rbp-18h] BYREF
 
-  v11 = 0LL;
+  v10 = 0LL;
   if ( !VfSafeMode )
   {
-    v3 = 0;
-    v4 = 0LL;
-    VfAvlInitializeLockContext((__int64)&v11, 0, a2);
-    v6 = VfAvlLookupTreeNode(ViTargetDriversAvl, (__int64)&v11, v5, 1LL);
-    if ( v6 )
+    v2 = 0;
+    v3 = 0LL;
+    VfAvlInitializeLockContext((__int64)&v10, 0);
+    v5 = VfAvlLookupTreeNode(ViTargetDriversAvl, (__int64)&v10, v4, 1LL);
+    if ( v5 )
     {
-      v7 = v6[7];
-      if ( v7 )
+      v6 = v5[7];
+      if ( v6 )
       {
-        v8 = *(_QWORD **)(v7 + 16);
-        if ( v8 == (_QWORD *)(v7 + 16) )
+        v7 = *(_QWORD **)(v6 + 16);
+        if ( v7 == (_QWORD *)(v6 + 16) )
         {
 LABEL_7:
-          if ( !dword_140C139A0 && (*(_DWORD *)(v7 + 32) & 1) == 0 && (MmVerifierData & 0x800) != 0 )
+          if ( !dword_140C139A0 && (*(_DWORD *)(v6 + 32) & 1) == 0 && (MmVerifierData & 0x800) != 0 )
           {
             VerifierBugCheckIfAppropriate(0xC4u, 0xDCuLL, 0LL, 0LL, 0LL);
           }
@@ -47,32 +47,32 @@ LABEL_7:
         {
           while ( 1 )
           {
-            v4 = v8;
-            v9 = (_QWORD *)*v8;
-            if ( v8[2] == a1 )
+            v3 = v7;
+            v8 = (_QWORD *)*v7;
+            if ( v7[2] == a1 )
             {
               break;
             }
-            v8 = (_QWORD *)*v8;
-            if ( v9 == (_QWORD *)(v7 + 16) )
+            v7 = (_QWORD *)*v7;
+            if ( v8 == (_QWORD *)(v6 + 16) )
             {
               goto LABEL_7;
             }
           }
-          v3 = 1;
-          if ( (_QWORD *)v9[1] != v8 || (v10 = (_QWORD *)v8[1], (_QWORD *)*v10 != v8) )
+          v2 = 1;
+          if ( (_QWORD *)v8[1] != v7 || (v9 = (_QWORD *)v7[1], (_QWORD *)*v9 != v7) )
           {
             __fastfail(3u);
           }
-          *v10 = v9;
-          v9[1] = v10;
+          *v9 = v8;
+          v8[1] = v9;
         }
       }
     }
-    VfAvlCleanupLockContext((__int64)&v11);
-    if ( v3 )
+    VfAvlCleanupLockContext((__int64)&v10);
+    if ( v2 )
     {
-      ExFreePoolWithTag(v4, 0);
+      ExFreePoolWithTag(v3, 0);
     }
   }
 }

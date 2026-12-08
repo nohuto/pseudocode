@@ -89,7 +89,7 @@ char __fastcall MiLogCommitRequestFailed(__int64 a1, __int64 a2, int a3)
     if ( (ProcessPartition & 0x400) == 0 )
     {
       v34 = *(_DWORD *)(a1 + 464);
-      SessionId = PsGetSessionId(a1, 1024LL);
+      SessionId = PsGetSessionId(a1);
       BootId = SharedUserData.BootId;
       v37 = *(_QWORD *)(a1 + 504);
       v8 = *(_QWORD *)(a1 + 760);

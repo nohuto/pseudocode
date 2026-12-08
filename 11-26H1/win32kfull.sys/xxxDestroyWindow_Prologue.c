@@ -15,10 +15,8 @@ __int64 __fastcall xxxDestroyWindow_Prologue(struct tagTHREADINFO **a1, struct t
   unsigned int v8; // esi
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  int v13; // eax
-  unsigned int v14; // ecx
+  int v11; // eax
+  unsigned int v12; // ecx
 
   v8 = 0;
   v10 = *(_BYTE *)(_HMPheFromObject((__int64)a1) + 25) & 1;
@@ -37,37 +35,36 @@ __int64 __fastcall xxxDestroyWindow_Prologue(struct tagTHREADINFO **a1, struct t
     *a4 = 1;
     _InterlockedOr((volatile signed __int32 *)a2 + 130, 0x10000000u);
   }
-  v13 = *((_DWORD *)a1 + 95);
-  if ( (v13 & 0x400000) != 0 )
+  v11 = *((_DWORD *)a1 + 95);
+  if ( (v11 & 0x400000) != 0 )
   {
-    *((_DWORD *)a1 + 95) = v13 & 0xFFBFFFFF;
-    QueueShutdownData((__int64)*a1, 0LL, v11, v12);
+    *((_DWORD *)a1 + 95) = v11 & 0xFFBFFFFF;
+    QueueShutdownData((__int64)*a1, 0LL);
   }
   if ( *a3 || (_InterlockedCompareExchange((volatile signed __int32 *)a2 + 130, 0, 0) & 1) != 0 )
   {
     return 1LL;
   }
-  if ( (**(_DWORD **)(W32GetUserSessionState(v10, v9, v11, v12) + 21040) & 4) != 0
-    && a1 == *((struct tagTHREADINFO ***)a2 + 102) )
+  if ( (**(_DWORD **)(W32GetUserSessionState(v10, v9) + 21040) & 4) != 0 && a1 == *((struct tagTHREADINFO ***)a2 + 102) )
   {
-    v14 = 1;
+    v12 = 1;
 LABEL_20:
-    xxxCallCtfHook(5LL, 4LL, (__int64)*a1, (__int128 *)v14);
+    xxxCallCtfHook(5LL, 4LL, (__int64)*a1, (__int128 *)v12);
     goto LABEL_21;
   }
-  v14 = IsTopLevelWindow((__int64)a1) ? 4 : 0;
+  v12 = IsTopLevelWindow((__int64)a1) ? 4 : 0;
   if ( (*((_DWORD *)a1 + 95) & 0x10000000) != 0 && *((_DWORD *)a2 + 235) == 1 )
   {
-    v14 |= 2u;
+    v12 |= 2u;
   }
-  if ( v14 )
+  if ( v12 )
   {
     goto LABEL_20;
   }
 LABEL_21:
   if ( ((*((_BYTE *)a2 + 712) | *(_BYTE *)(**((_QWORD **)a2 + 62) + 16LL)) & 0x40) != 0 )
   {
-    LOBYTE(v8) = (unsigned int)xxxCallHook(4LL, (__int64)*a1, 0LL, 5LL) == 0;
+    LOBYTE(v8) = (unsigned int)xxxCallHook(4LL, (__int64)*a1, 0LL, 5) == 0;
     return v8;
   }
   return 1LL;

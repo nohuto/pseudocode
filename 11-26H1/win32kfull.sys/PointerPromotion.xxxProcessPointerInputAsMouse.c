@@ -20,10 +20,9 @@
 void __fastcall PointerPromotion::xxxProcessPointerInputAsMouse(
         PointerPromotion *this,
         const struct tagPOINTER_INFO *a2,
-        __int64 a3,
+        unsigned __int16 a3,
         const struct UIPrivilegeIsolation::SourceSecurityIdentityStorage *a4)
 {
-  unsigned __int16 v5; // r15
   __int128 v6; // xmm1
   char v7; // r13
   struct tagMOUSE_PROMOTION_ENTRY *v8; // rbx
@@ -34,93 +33,83 @@ void __fastcall PointerPromotion::xxxProcessPointerInputAsMouse(
   unsigned __int16 pointerId; // si
   __int64 v14; // rdx
   HWND hwndTarget; // rcx
-  __int64 v16; // r8
   __int16 pointerFlags; // ax
-  __int64 v18; // r9
   __int64 UserSessionState; // rax
-  int v20; // edx
-  int v21; // ecx
-  __int64 v22; // r8
-  __int64 v23; // rax
-  int v24; // edx
-  __int64 v25; // r8
-  int v26; // r14d
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rax
+  __int64 v21; // rdx
+  int v22; // r14d
   UINT32 frameId; // esi
-  int v28; // edx
-  int v29; // ecx
-  __int64 v30; // r8
-  __int64 v31; // r9
-  __int64 v32; // rax
-  __int64 v33; // rax
-  __int64 v34; // r8
-  __int64 v35; // r9
-  int v36; // edx
-  int v37; // ecx
-  __int64 v38; // r8
-  __int64 v39; // rax
-  unsigned int v40; // eax
-  __int64 v41; // r8
-  UINT32 v42; // edx
-  tagPOINTER_INFO v43; // [rsp+38h] [rbp-29h] BYREF
-  unsigned int v44; // [rsp+C8h] [rbp+67h] BYREF
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int64 v26; // rax
+  __int64 v27; // rax
+  __int64 v28; // rdx
+  __int64 v29; // rcx
+  __int64 v30; // rax
+  unsigned int v31; // eax
+  __int64 v32; // r8
+  UINT32 v33; // edx
+  tagPOINTER_INFO v34; // [rsp+38h] [rbp-29h] BYREF
+  unsigned int v35; // [rsp+C8h] [rbp+67h] BYREF
 
-  v5 = a3;
   v6 = *((_OWORD *)this + 2);
   v7 = (char)a2;
   v8 = 0LL;
-  *(_OWORD *)&v43.pointerType = *(_OWORD *)this;
+  *(_OWORD *)&v34.pointerType = *(_OWORD *)this;
   v9 = *((_OWORD *)this + 1);
-  *(_OWORD *)&v43.ptPixelLocation.x = v6;
+  *(_OWORD *)&v34.ptPixelLocation.x = v6;
   v10 = *((_OWORD *)this + 4);
-  *(_OWORD *)&v43.sourceDevice = v9;
+  *(_OWORD *)&v34.sourceDevice = v9;
   v11 = *((_OWORD *)this + 3);
-  *(_OWORD *)&v43.dwTime = v10;
-  *(_OWORD *)&v43.ptPixelLocationRaw.x = v11;
-  *(_OWORD *)&v43.PerformanceCount = *((_OWORD *)this + 5);
-  v12 = W32GetUserSessionState((_DWORD)this, (_DWORD)a2, a3) + 17424;
-  pointerId = _mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)&v43.pointerType, 4));
+  *(_OWORD *)&v34.dwTime = v10;
+  *(_OWORD *)&v34.ptPixelLocationRaw.x = v11;
+  *(_OWORD *)&v34.PerformanceCount = *((_OWORD *)this + 5);
+  v12 = W32GetUserSessionState(this, a2) + 17424;
+  pointerId = _mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)&v34.pointerType, 4));
   InputTraceLogging::Pointer::PromoteToMouse(
-    _mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)&v43.pointerType, 8)),
+    _mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)&v34.pointerType, 8)),
     pointerId,
     0LL,
-    v5);
-  pointerFlags = _mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)&v43.pointerType, 12));
+    a3);
+  pointerFlags = _mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)&v34.pointerType, 12));
   if ( (pointerFlags & 0x2000) == 0 )
   {
-    if ( !(unsigned int)HandleLossOfPrimary(&v43, v14, v16) )
+    if ( !(unsigned int)HandleLossOfPrimary(&v34) )
     {
       goto LABEL_30;
     }
-    pointerFlags = v43.pointerFlags;
-    pointerId = v43.pointerId;
+    pointerFlags = v34.pointerFlags;
+    pointerId = v34.pointerId;
   }
   if ( pointerFlags < 0 )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)hwndTarget, v14, v16);
+    UserSessionState = W32GetUserSessionState(hwndTarget, v14);
     *(_DWORD *)(UserSessionState + 17712) &= ~8u;
   }
-  if ( pointerId != *(_WORD *)v12 || (v5 & 0x10) != 0 )
+  if ( pointerId != *(_WORD *)v12 || (a3 & 0x10) != 0 )
   {
-    v20 = *(_DWORD *)(W32GetUserSessionState((_DWORD)hwndTarget, v14, v16) + 17712);
-    if ( (v20 & 2) != 0 )
+    v18 = *(unsigned int *)(W32GetUserSessionState(hwndTarget, v14) + 17712);
+    if ( (v18 & 2) != 0 )
     {
-      CancelAutoPromotion(v21, v20, v22);
+      CancelAutoPromotion(v19, v18);
     }
-    v23 = W32GetUserSessionState(v21, v20, v22);
-    *(_DWORD *)(v23 + 17712) &= ~8u;
-    ResetMousePromotionInfo(pointerId, v24, v25);
+    v20 = W32GetUserSessionState(v19, v18);
+    *(_DWORD *)(v20 + 17712) &= ~8u;
+    ResetMousePromotionInfo(pointerId, v21);
   }
-  v26 = CoalesceMousePromotionEntry(&v43, v5, a4);
-  if ( v26 || (v8 = CreateMousePromotionEntry(&v43, v7, v5, a4)) != 0LL )
+  v22 = CoalesceMousePromotionEntry(&v34, a3, a4);
+  if ( v22 || (v8 = CreateMousePromotionEntry(&v34, v7, a3, a4)) != 0LL )
   {
-    hwndTarget = v43.hwndTarget;
-    frameId = v43.frameId;
-    *(_QWORD *)(v12 + 272) = v43.hwndTarget;
+    hwndTarget = v34.hwndTarget;
+    frameId = v34.frameId;
+    *(_QWORD *)(v12 + 272) = v34.hwndTarget;
     *(_DWORD *)(v12 + 4) = frameId;
     if ( v8 )
     {
-      v29 = *(_DWORD *)(W32GetUserSessionState((_DWORD)hwndTarget, v14, v16) + 17712);
-      if ( (v29 & 2) != 0 )
+      v25 = *(unsigned int *)(W32GetUserSessionState(hwndTarget, v14) + 17712);
+      if ( (v25 & 2) != 0 )
       {
         if ( (*(_DWORD *)(v12 + 288) & 4) != 0 )
         {
@@ -130,44 +119,44 @@ void __fastcall PointerPromotion::xxxProcessPointerInputAsMouse(
         {
           *((_DWORD *)v8 + 16) |= 0x40u;
         }
-        QueueMousePromotionEntry((struct tagMOUSE_PROMOTION_QUEUE *)(v12 + 128), v8, v30, v31);
+        QueueMousePromotionEntry((struct tagMOUSE_PROMOTION_QUEUE *)(v12 + 128), v8);
         if ( (*((_DWORD *)v8 + 5) & 0x40000) != 0 )
         {
-          v32 = W32GetUserSessionState((_DWORD)hwndTarget, v14, v16);
-          *(_DWORD *)(v32 + 17712) &= 0xFFFFFFE9;
+          v26 = W32GetUserSessionState(hwndTarget, v14);
+          *(_DWORD *)(v26 + 17712) &= 0xFFFFFFE9;
         }
         goto LABEL_30;
       }
-      v33 = W32GetUserSessionState(v29, v28, v30);
-      QueueMousePromotionEntry((struct tagMOUSE_PROMOTION_QUEUE *)(v33 + 17440), v8, v34, v35);
+      v27 = W32GetUserSessionState(v25, v24);
+      QueueMousePromotionEntry((struct tagMOUSE_PROMOTION_QUEUE *)(v27 + 17440), v8);
     }
-    if ( v26 || v8 )
+    if ( v22 || v8 )
     {
-      v44 = 0;
-      v37 = *(_DWORD *)(W32GetUserSessionState((_DWORD)hwndTarget, v14, v16) + 17712);
-      if ( (v37 & 8) != 0 )
+      v35 = 0;
+      v29 = *(unsigned int *)(W32GetUserSessionState(hwndTarget, v14) + 17712);
+      if ( (v29 & 8) != 0 )
       {
-        v39 = W32GetUserSessionState(v37, v36, v38);
-        v40 = DetectPromotionType(0LL, *(const struct tagMOUSE_PROMOTION_ENTRY **)(v39 + 17448));
-        if ( v40 == 0x10000000 )
+        v30 = W32GetUserSessionState(v29, v28);
+        v31 = DetectPromotionType(0LL, *(const struct tagMOUSE_PROMOTION_ENTRY **)(v30 + 17448));
+        if ( v31 == 0x10000000 )
         {
           goto LABEL_30;
         }
-        v41 = v40;
-        v42 = frameId;
+        v32 = v31;
+        v33 = frameId;
       }
       else
       {
-        if ( !(unsigned int)WantDirectPromotion(&v43, &v44) )
+        if ( !(unsigned int)WantDirectPromotion(&v34, &v35) )
         {
           goto LABEL_30;
         }
-        v41 = v44;
-        v42 = v43.frameId;
+        v32 = v35;
+        v33 = v34.frameId;
       }
-      PointerPromotion::xxxPromotePointer((PointerPromotion *)LOWORD(v43.pointerId), v42, v41);
+      PointerPromotion::xxxPromotePointer((PointerPromotion *)LOWORD(v34.pointerId), v33, v32);
     }
   }
 LABEL_30:
-  xxxProcessMousePromotionQueue((__int64)hwndTarget, v14, v16, v18);
+  xxxProcessMousePromotionQueue((__int64)hwndTarget, v14);
 }

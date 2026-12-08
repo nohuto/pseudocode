@@ -30,7 +30,7 @@ __int64 __fastcall PopDirectedDripsDiagNotifySessionStart(__int64 a1, int a2)
   while ( v5 != (_DWORD)result );
   if ( (result & 1) != 0 )
   {
-    v6 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
     v7 = _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL);
     v8 = v6;
     if ( v7 )

@@ -23,8 +23,6 @@ __int64 __fastcall TcpDereferenceListener(__int64 a1)
 {
   unsigned __int32 v1; // ebx
   _QWORD *v3; // rdi
-  __int64 v4; // rdx
-  __int64 v5; // r8
 
   if ( !*(_DWORD *)(a1 + 24) )
   {
@@ -41,7 +39,7 @@ __int64 __fastcall TcpDereferenceListener(__int64 a1)
     else
     {
       *v3 = 0LL;
-      TcpCleanupListenerWorkQueueRoutine(v3, v4, v5);
+      TcpCleanupListenerWorkQueueRoutine(v3);
     }
   }
   return v1;

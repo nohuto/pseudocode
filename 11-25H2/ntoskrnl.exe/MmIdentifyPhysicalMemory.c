@@ -103,7 +103,7 @@ __int64 __fastcall MmIdentifyPhysicalMemory(__int64 a1, int a2, __int16 a3, int 
         v6 = v20;
         if ( *(_WORD *)v20 != ((*(_QWORD *)(v11 + 40) >> 43) & 0x3FF) )
         {
-          PsDereferencePartition(*(_QWORD *)(v20 + 184), 1632660813LL);
+          PsDereferencePartition(*(_QWORD *)(v20 + 184));
 LABEL_14:
           MiReferencePagePartition(v11, 0, &v20);
           v6 = v20;
@@ -172,7 +172,7 @@ LABEL_33:
   }
   if ( v6 )
   {
-    PsDereferencePartition(*(_QWORD *)(v6 + 184), 1632660813LL);
+    PsDereferencePartition(*(_QWORD *)(v6 + 184));
   }
   return 0LL;
 }

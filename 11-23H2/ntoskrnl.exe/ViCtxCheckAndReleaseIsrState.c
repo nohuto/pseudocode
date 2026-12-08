@@ -11,29 +11,29 @@
  *     ViCtxEqualExtendedState
  */
 
-char __fastcall ViCtxCheckAndReleaseIsrState(__int64 a1, const void *a2, __int64 a3)
+char __fastcall ViCtxCheckAndReleaseIsrState(__int64 a1, const void *a2)
 {
   unsigned __int8 CurrentIrql; // al
-  unsigned __int8 v6; // si
+  unsigned __int8 v5; // si
+  int v6; // eax
   int v7; // eax
-  int v8; // eax
-  ULONG_PTR v9; // r9
-  ULONG_PTR v10; // rdx
-  ULONG_PTR v11; // rax
-  ULONG v12; // ecx
+  ULONG_PTR v8; // r9
+  ULONG_PTR v9; // rdx
+  ULONG_PTR v10; // rax
+  ULONG v11; // ecx
 
   CurrentIrql = KeGetCurrentIrql();
-  v6 = *(_BYTE *)(a1 + 8);
+  v5 = *(_BYTE *)(a1 + 8);
   *(_BYTE *)(a1 + 9) = CurrentIrql;
-  if ( v6 != CurrentIrql
-    || (v7 = *(_DWORD *)(a1 + 4), (v7 & 2) != 0)
-    && (RtlXSave(*(_DWORD **)(a1 + 64), ViCtxXStateEnabledMask, a3),
-        v6 = *(_BYTE *)(a1 + 8),
-        LOBYTE(v7) = ViCtxEqualExtendedState(*(_QWORD *)(a1 + 32), *(_QWORD *)(a1 + 64), v6 == 0),
-        !(_BYTE)v7) )
+  if ( v5 != CurrentIrql
+    || (v6 = *(_DWORD *)(a1 + 4), (v6 & 2) != 0)
+    && (RtlXSave(*(_DWORD **)(a1 + 64), ViCtxXStateEnabledMask),
+        v5 = *(_BYTE *)(a1 + 8),
+        LOBYTE(v6) = ViCtxEqualExtendedState(*(_QWORD *)(a1 + 32), *(_QWORD *)(a1 + 64), v5 == 0),
+        !(_BYTE)v6) )
   {
-    v8 = *(unsigned __int8 *)(a1 + 9);
-    if ( v6 == (_BYTE)v8 )
+    v7 = *(unsigned __int8 *)(a1 + 9);
+    if ( v5 == (_BYTE)v7 )
     {
       VfUtilDbgPrint(
         "Interrupt Service Routine %p has changed extended thread context.\n"
@@ -41,29 +41,29 @@ char __fastcall ViCtxCheckAndReleaseIsrState(__int64 a1, const void *a2, __int64
         a2,
         *(const void **)(a1 + 32),
         *(const void **)(a1 + 64));
-      v9 = *(_QWORD *)(a1 + 32);
-      v10 = 272LL;
-      v11 = *(_QWORD *)(a1 + 64);
+      v8 = *(_QWORD *)(a1 + 32);
+      v9 = 272LL;
+      v10 = *(_QWORD *)(a1 + 64);
     }
     else
     {
       VfUtilDbgPrint(
         "Interrupt Service Routine %p has changed IRQL.\nIRQL before executing ISR: %d. IRQL after executing ISR: %d.\n",
         a2,
-        v6,
-        v8);
-      v9 = *(unsigned __int8 *)(a1 + 8);
-      v10 = 273LL;
-      v11 = *(unsigned __int8 *)(a1 + 9);
+        v5,
+        v7);
+      v8 = *(unsigned __int8 *)(a1 + 8);
+      v9 = 273LL;
+      v10 = *(unsigned __int8 *)(a1 + 9);
     }
-    v7 = VfErrorStoreTriageInformation(196LL, v10, (ULONG_PTR)a2, v9, v11);
-    if ( v7 )
+    v6 = VfErrorStoreTriageInformation(196LL, v9, (ULONG_PTR)a2, v8, v10);
+    if ( v6 )
     {
-      VerifierBugCheckIfAppropriate(v12, qword_140D71998, qword_140D719A0, qword_140D719A8, qword_140D719B0);
-      LOBYTE(v7) = _InterlockedExchange(&VfErrorBugcheckDataReady, 0);
+      VerifierBugCheckIfAppropriate(v11, qword_140D71998, qword_140D719A0, qword_140D719A8, qword_140D719B0);
+      LOBYTE(v6) = _InterlockedExchange(&VfErrorBugcheckDataReady, 0);
     }
   }
   *(_DWORD *)(a1 + 4) &= ~2u;
   _InterlockedExchange((volatile __int32 *)a1, 0);
-  return v7;
+  return v6;
 }

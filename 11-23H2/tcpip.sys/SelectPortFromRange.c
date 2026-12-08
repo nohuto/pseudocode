@@ -58,33 +58,32 @@ __int64 __fastcall SelectPortFromRange(
   char ProcessSequenceNumber; // r12
   __int64 ProcessId; // rcx
   __int64 v39; // rcx
-  __int64 v40; // r8
-  char v42; // [rsp+50h] [rbp-79h]
-  char v43; // [rsp+51h] [rbp-78h]
-  unsigned __int16 v44; // [rsp+54h] [rbp-75h] BYREF
-  int v45; // [rsp+58h] [rbp-71h]
-  int v46; // [rsp+5Ch] [rbp-6Dh]
-  unsigned __int16 v47; // [rsp+60h] [rbp-69h] BYREF
-  int v48[2]; // [rsp+68h] [rbp-61h]
-  unsigned int v49; // [rsp+70h] [rbp-59h]
-  _WORD *v50; // [rsp+78h] [rbp-51h]
-  __int64 v51; // [rsp+80h] [rbp-49h]
-  volatile __int32 *v52; // [rsp+88h] [rbp-41h] BYREF
+  char v41; // [rsp+50h] [rbp-79h]
+  char v42; // [rsp+51h] [rbp-78h]
+  unsigned __int16 v43; // [rsp+54h] [rbp-75h] BYREF
+  int v44; // [rsp+58h] [rbp-71h]
+  int v45; // [rsp+5Ch] [rbp-6Dh]
+  unsigned __int16 v46; // [rsp+60h] [rbp-69h] BYREF
+  int v47[2]; // [rsp+68h] [rbp-61h]
+  unsigned int v48; // [rsp+70h] [rbp-59h]
+  _WORD *v49; // [rsp+78h] [rbp-51h]
+  __int64 v50; // [rsp+80h] [rbp-49h]
+  volatile __int32 *v51; // [rsp+88h] [rbp-41h] BYREF
   PEPROCESS Process; // [rsp+90h] [rbp-39h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+98h] [rbp-31h] BYREF
-  unsigned __int64 v55; // [rsp+B0h] [rbp-19h]
-  __int64 v56; // [rsp+B8h] [rbp-11h] BYREF
-  int v57; // [rsp+C0h] [rbp-9h]
+  unsigned __int64 v54; // [rsp+B0h] [rbp-19h]
+  __int64 v55; // [rsp+B8h] [rbp-11h] BYREF
+  int v56; // [rsp+C0h] [rbp-9h]
 
   v12 = 0;
   Process = a3;
-  v50 = a8;
+  v49 = a8;
   v13 = *a8;
-  v51 = a11;
-  v56 = a4;
-  v46 = a2;
-  *(_QWORD *)v48 = a1;
-  v52 = a7;
+  v50 = a11;
+  v55 = a4;
+  v45 = a2;
+  *(_QWORD *)v47 = a1;
+  v51 = a7;
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( v13 )
   {
@@ -93,29 +92,29 @@ __int64 __fastcall SelectPortFromRange(
     {
       return (unsigned int)-1073741811;
     }
-    v45 = 0;
+    v44 = 0;
     v14 = 1;
-    v42 = 1;
+    v41 = 1;
     v16 = 0;
     v17 = v18;
   }
   else
   {
-    v45 = 0;
+    v44 = 0;
     v14 = a6 - a5 + 1;
     if ( (a2 & 4) != 0 )
     {
-      v44 = 0;
-      SystemPrng((__int64)&v44, 2LL);
-      a1 = *(_QWORD *)v48;
-      v15 = v44;
+      v43 = 0;
+      SystemPrng((__int64)&v43, 2LL);
+      a1 = *(_QWORD *)v47;
+      v15 = v43;
     }
     else
     {
       v15 = *a7;
     }
     v16 = v15 - a5;
-    v42 = 0;
+    v41 = 0;
     v17 = a5 + v16 % v14;
   }
   v19 = (unsigned __int8)v17;
@@ -132,38 +131,38 @@ __int64 __fastcall SelectPortFromRange(
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     return 3221225626LL;
   }
-  v24 = v42;
-  v43 = 0;
+  v24 = v41;
+  v42 = 0;
   while ( 1 )
   {
     v25 = (int *)(*(_QWORD *)(v20 + 24) + 32 * v19);
     if ( !v24 && (unsigned int)*v25 >= 0x20 )
     {
       v26 = 1;
-      v43 = 1;
+      v42 = 1;
       goto LABEL_32;
     }
     if ( IsEmptyAssignment((__int64)v25) )
     {
-      v28 = v46;
-      if ( (v46 & 8) != 0 )
+      v28 = v45;
+      if ( (v45 & 8) != 0 )
       {
         *v25 = *v25 & 0xFFFFFFE0 | 2;
         InitializeAssignmentPerProcEndpointTable(v27);
       }
-      InsertEndpointInAssignment(*(__int64 *)v48, (__int64)v25, v51, a12, a9, a10, v28);
-      v29 = v50;
+      InsertEndpointInAssignment(*(__int64 *)v47, (__int64)v25, v50, a12, a9, a10, v28);
+      v29 = v49;
       LODWORD(v22) = 0;
       ++*(_WORD *)(v20 + 16);
       if ( !*v29 )
       {
-        _InterlockedExchange(v52, v17);
+        _InterlockedExchange(v51, v17);
       }
       *v29 = __ROR2__(v17, 8);
     }
     else
     {
-      if ( *v50 == (_WORD)v22 )
+      if ( *v49 == (_WORD)v22 )
       {
         goto LABEL_33;
       }
@@ -176,13 +175,13 @@ __int64 __fastcall SelectPortFromRange(
         v30 = v22;
       }
       v31 = IsReusableAssignment(
-              *(__int64 *)v48,
+              *(__int64 *)v47,
               (KSPIN_LOCK *)v20,
               v25,
               v17,
-              v46,
+              v45,
               Process,
-              (_KTHREAD *)v56,
+              (_KTHREAD *)v55,
               a9,
               v30,
               &LockHandle);
@@ -192,22 +191,22 @@ __int64 __fastcall SelectPortFromRange(
       {
         goto LABEL_31;
       }
-      InsertEndpointInAssignment(*(__int64 *)v48, (__int64)v25, v51, a12, a9, a10, v46);
+      InsertEndpointInAssignment(*(__int64 *)v47, (__int64)v25, v50, a12, a9, a10, v45);
       LODWORD(v22) = 0;
-      *v50 = __ROR2__(v17, 8);
+      *v49 = __ROR2__(v17, 8);
     }
     v12 = 0;
 LABEL_31:
-    v24 = v42;
-    v26 = v43;
+    v24 = v41;
+    v26 = v42;
 LABEL_32:
-    if ( *v50 != (_WORD)v22 )
+    if ( *v49 != (_WORD)v22 )
     {
       goto LABEL_47;
     }
 LABEL_33:
-    v32 = v45 + 1;
-    v45 = v32;
+    v32 = v44 + 1;
+    v44 = v32;
     if ( v32 < v14 )
     {
       goto LABEL_37;
@@ -217,21 +216,21 @@ LABEL_33:
       break;
     }
     v32 = v22;
-    v42 = 1;
-    v45 = v22;
+    v41 = 1;
+    v44 = v22;
     v24 = 1;
 LABEL_37:
     v17 = (v16 + v32) % v14 + a5;
-    v49 = (unsigned __int8)((v16 + v32) % v14 + a5);
-    v55 = (unsigned __int64)v17 >> 8;
-    if ( v20 != *(_QWORD *)(*(_QWORD *)v48 + 8 * v55 + 224) )
+    v48 = (unsigned __int8)((v16 + v32) % v14 + a5);
+    v54 = (unsigned __int64)v17 >> 8;
+    if ( v20 != *(_QWORD *)(*(_QWORD *)v47 + 8 * v54 + 224) )
     {
       if ( *(_WORD *)(v20 + 16) == (_WORD)v22 )
       {
         DereferenceAssignmentArray(v20);
       }
       KeReleaseInStackQueuedSpinLock(&LockHandle);
-      v20 = *(_QWORD *)(*(_QWORD *)v48 + 8 * v55 + 224);
+      v20 = *(_QWORD *)(*(_QWORD *)v47 + 8 * v54 + 224);
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v20, &LockHandle);
       while ( *(_DWORD *)(v20 + 8) )
       {
@@ -244,9 +243,9 @@ LABEL_37:
         v12 = -1073741670;
         goto LABEL_47;
       }
-      v24 = v42;
+      v24 = v41;
     }
-    v19 = v49;
+    v19 = v48;
   }
   v12 = -1073741303;
   if ( *(_WORD *)(v20 + 16) == (_WORD)v22 )
@@ -257,14 +256,14 @@ LABEL_47:
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( v12 >= 0 && PortTrackerEnabled )
   {
-    v34 = *(_QWORD *)v48;
-    v47 = 0;
-    v52 = 0LL;
-    LOWORD(v56) = v17;
-    HIDWORD(v56) = *(_DWORD *)(*(_QWORD *)v48 + 104LL);
-    WORD1(v56) = v17;
-    v57 = (v46 & 0x10) != 0 ? 8 : 4;
-    v12 = PtClientReservePortRange((unsigned __int16 *)&v56, (__int64 *)&v52, &v47);
+    v34 = *(_QWORD *)v47;
+    v46 = 0;
+    v51 = 0LL;
+    LOWORD(v55) = v17;
+    HIDWORD(v55) = *(_DWORD *)(*(_QWORD *)v47 + 104LL);
+    WORD1(v55) = v17;
+    v56 = (v45 & 0x10) != 0 ? 8 : 4;
+    v12 = PtClientReservePortRange((unsigned __int16 *)&v55, (__int64 *)&v51, &v46);
     if ( v12 )
     {
       if ( unk_1C0222701 < 0 )
@@ -285,7 +284,7 @@ LABEL_47:
           v36,
           ProcessId,
           v12,
-          v57,
+          v56,
           *(_DWORD *)(v34 + 104),
           v17,
           1,
@@ -296,7 +295,7 @@ LABEL_47:
       {
         ;
       }
-      RemoveEndpointFromAssignment(v25, v51);
+      RemoveEndpointFromAssignment(v25, v50);
       if ( IsEmptyAssignment((__int64)v25) )
       {
         if ( (*v25 & 2) != 0 )
@@ -308,14 +307,14 @@ LABEL_47:
         {
           DereferenceAssignmentArray(v20);
         }
-        if ( !IsPortInExclusion(*(__int64 **)(v34 + 136), v17, v40) )
+        if ( !IsPortInExclusion(*(__int64 **)(v34 + 136), v17) )
         {
           RtlClearBit((PRTL_BITMAP)(v34 + 208), v17);
         }
       }
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       v12 = -1073741670;
-      *v50 = 0;
+      *v49 = 0;
     }
     else
     {
@@ -324,7 +323,7 @@ LABEL_47:
       {
         ;
       }
-      *(_QWORD *)(v51 + 8) = v52;
+      *(_QWORD *)(v50 + 8) = v51;
       KeReleaseInStackQueuedSpinLock(&LockHandle);
     }
   }

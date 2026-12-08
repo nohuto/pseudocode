@@ -45,7 +45,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   else
   {
     v7 = -2147467262;
-    if ( InlineIsEqualGUID(a2, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4, a1 + 24) )
+    if ( InlineIsEqualGUID(a2, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4) )
     {
       *a3 = v6;
       v9 = 0;

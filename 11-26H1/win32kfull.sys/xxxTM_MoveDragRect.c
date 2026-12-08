@@ -29,55 +29,51 @@ void __fastcall xxxTM_MoveDragRect(struct MOVESIZEDATA *a1, unsigned int a2)
   int v11; // eax
   __int64 v12; // rdx
   char v13; // al
-  WPP_TRACE_CONTROL_BLOCK **v14; // r9
-  unsigned int *v15; // r8
-  struct tagRECT *v16; // r12
-  unsigned int v17; // r15d
-  char v18; // di
-  char v19; // bl
+  struct tagRECT *v14; // r12
+  unsigned int v15; // r15d
+  char v16; // di
+  char v17; // bl
   __int64 UserSessionState; // rax
-  WPP_TRACE_CONTROL_BLOCK *v21; // rcx
-  char v22; // di
-  char v23; // bl
-  __int64 v24; // rax
-  __int64 v25; // rax
-  int v26; // eax
-  struct tagWND *v27; // rcx
-  char v28; // di
-  char v29; // bl
-  __int64 v30; // rax
-  struct tagWND *v31; // rcx
-  __int64 v32; // rdx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  __int64 v35; // rcx
-  struct tagRECT *v36; // rdi
-  int v37; // r12d
-  int v38; // r13d
-  char v39; // r15
-  char v40; // r14
+  WPP_TRACE_CONTROL_BLOCK *v19; // rcx
+  char v20; // di
+  char v21; // bl
+  __int64 v22; // rax
+  __int64 v23; // rax
+  int v24; // eax
+  struct tagWND *v25; // rcx
+  char v26; // di
+  char v27; // bl
+  __int64 v28; // rax
+  struct tagWND *v29; // rcx
+  __int64 v30; // rdx
+  __int64 v31; // rcx
+  struct tagRECT *v32; // rdi
+  int v33; // r12d
+  int v34; // r13d
+  char v35; // r15
+  char v36; // r14
   LONG top; // ebx
   LONG left; // edi
-  __int64 v43; // rax
-  __int64 v44; // r8
-  __int64 v45; // r9
-  __int64 v46; // [rsp+40h] [rbp-49h]
-  unsigned int v47; // [rsp+80h] [rbp-9h] BYREF
-  unsigned int v48; // [rsp+84h] [rbp-5h] BYREF
-  struct tagPOINT v49; // [rsp+88h] [rbp-1h]
-  __int64 v50; // [rsp+90h] [rbp+7h]
-  struct tagRECT v51; // [rsp+98h] [rbp+Fh] BYREF
+  __int64 v39; // rax
+  __int64 v40; // r8
+  __int64 v41; // r9
+  __int64 v42; // [rsp+40h] [rbp-49h]
+  unsigned int v43; // [rsp+80h] [rbp-9h] BYREF
+  unsigned int v44; // [rsp+84h] [rbp-5h] BYREF
+  struct tagPOINT v45; // [rsp+88h] [rbp-1h]
+  __int64 v46; // [rsp+90h] [rbp+7h]
+  struct tagRECT v47; // [rsp+98h] [rbp+Fh] BYREF
 
   v2 = *((_QWORD *)a1 + 27);
   v4 = (Gre::Base **)*((_QWORD *)a1 + 2);
-  v50 = v2;
+  v46 = v2;
   v5 = 0;
-  v49.x = (__int16)a2;
-  v47 = 0;
-  v51 = 0LL;
+  v45.x = (__int16)a2;
+  v43 = 0;
+  v47 = 0LL;
   v7 = *v4;
-  v49.y = SHIWORD(a2);
-  v48 = 0;
+  v45.y = SHIWORD(a2);
+  v44 = 0;
   if ( GreIsWindowResizeInProgress(v7) )
   {
     *((_DWORD *)a1 + 50) |= 0x2000000u;
@@ -89,7 +85,7 @@ void __fastcall xxxTM_MoveDragRect(struct MOVESIZEDATA *a1, unsigned int a2)
   *(_OWORD *)((char *)a1 + 72) = *(_OWORD *)((char *)a1 + 56);
   if ( v9 )
   {
-    v13 = xxxSizeOrMoveRect(a1, v49, (struct tagRECT *)((char *)a1 + 40), &v47);
+    v13 = xxxSizeOrMoveRect(a1, v45, (struct tagRECT *)((char *)a1 + 40), &v43);
     v12 = 0LL;
     if ( !v13 )
     {
@@ -98,45 +94,39 @@ void __fastcall xxxTM_MoveDragRect(struct MOVESIZEDATA *a1, unsigned int a2)
   }
   else
   {
-    v11 = SizeRect(a1, a2, v8, &v48);
+    v11 = SizeRect(a1, a2, v8, &v44);
     v12 = 0LL;
     if ( !v11 )
     {
       return;
     }
-    v5 = v48;
-    v47 = 532;
+    v5 = v44;
+    v43 = 532;
   }
-  v14 = &WPP_GLOBAL_Control;
-  v15 = &WPP_RECORDER_INITIALIZED;
-  v16 = (struct tagRECT *)((char *)a1 + 40);
-  v17 = 0;
+  v14 = (struct tagRECT *)((char *)a1 + 40);
+  v15 = 0;
   if ( (*((_DWORD *)a1 + 50) & 0x20) != 0 )
   {
     if ( (v5 & 2) != 0 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v18 = 1, WPP_GLOBAL_Control->Level < 5u) )
+        || (v16 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        v18 = 0;
+        v16 = 0;
       }
       if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-        || (v19 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+        || (v17 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
       {
-        v19 = 0;
+        v17 = 0;
       }
-      if ( v18 || v19 )
+      if ( v16 || v17 )
       {
-        UserSessionState = W32GetUserSessionState(
-                             WPP_GLOBAL_Control,
-                             0LL,
-                             &WPP_RECORDER_INITIALIZED,
-                             &WPP_GLOBAL_Control);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v18,
-          v19,
+          v16,
+          v17,
           *(void **)(UserSessionState + 70528),
           5u,
           1u,
@@ -147,135 +137,135 @@ void __fastcall xxxTM_MoveDragRect(struct MOVESIZEDATA *a1, unsigned int a2)
     }
     else if ( (v5 & 1) != 0 )
     {
-      v21 = WPP_GLOBAL_Control;
+      v19 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v22 = 1, WPP_GLOBAL_Control->Level < 5u) )
+        || (v20 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        v22 = 0;
+        v20 = 0;
       }
       if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-        || (v23 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+        || (v21 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
       {
-        v23 = 0;
+        v21 = 0;
       }
-      if ( v22 || v23 )
+      if ( v20 || v21 )
       {
-        v24 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, &WPP_RECORDER_INITIALIZED, &WPP_GLOBAL_Control);
+        v22 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v22,
-          v23,
-          *(void **)(v24 + 70528),
+          v20,
+          v21,
+          *(void **)(v22 + 70528),
           5u,
           1u,
           0x35u,
           (GUID *)&WPP_a5b1b879c6cc3918d091e22d02e385cd_Traceguids);
       }
-      v25 = W32GetUserSessionState(v21, v12, v15, v14);
-      bSetDevDragRect(*(Gre::Base **)(*(_QWORD *)(v25 + 58104) + 40LL), 0LL, 0LL, 0);
+      v23 = W32GetUserSessionState(v19, v12);
+      bSetDevDragRect(*(Gre::Base **)(*(_QWORD *)(v23 + 58104) + 40LL), 0LL, 0LL, 0);
     }
   }
-  v26 = *((_DWORD *)a1 + 50);
-  if ( (v26 & 0x80000) != 0 )
+  v24 = *((_DWORD *)a1 + 50);
+  if ( (v24 & 0x80000) != 0 )
   {
-    if ( (v26 & 0x20) != 0 )
+    if ( (v24 & 0x20) != 0 )
     {
-      v27 = (struct tagWND *)*((_QWORD *)a1 + 2);
-      v51 = *(struct tagRECT *)((char *)a1 + 72);
-      xxxSendTransformableMessageTimeout(v27, v47, 0, 0, 0LL, 1, 0);
+      v25 = (struct tagWND *)*((_QWORD *)a1 + 2);
+      v47 = *(struct tagRECT *)((char *)a1 + 72);
+      xxxSendTransformableMessageTimeout(v25, v43, 0, 0, 0LL, 1, 0);
       xxxDrawDragRectEx(a1, (struct tagRECT *)((char *)a1 + 72), 0x80000000, (struct tagRECT *)((char *)a1 + 56));
     }
     else
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v28 = 1, WPP_GLOBAL_Control->Level < 5u) )
+        || (v26 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        v28 = 0;
+        v26 = 0;
       }
       if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-        || (v29 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+        || (v27 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
       {
-        v29 = 0;
+        v27 = 0;
       }
-      if ( v28 || v29 )
+      if ( v26 || v27 )
       {
-        v30 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL, &WPP_RECORDER_INITIALIZED, &WPP_GLOBAL_Control);
+        v28 = W32GetUserSessionState(WPP_GLOBAL_Control, 0LL);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v28,
-          v29,
-          *(void **)(v30 + 70528),
+          v26,
+          v27,
+          *(void **)(v28 + 70528),
           5u,
           1u,
           0x36u,
           (GUID *)&WPP_a5b1b879c6cc3918d091e22d02e385cd_Traceguids);
       }
-      v16 = (struct tagRECT *)((char *)a1 + 72);
+      v14 = (struct tagRECT *)((char *)a1 + 72);
       v10 = (struct tagRECT *)((char *)a1 + 56);
-      v17 = 0x80000000;
+      v15 = 0x80000000;
     }
   }
-  v31 = (struct tagWND *)*((_QWORD *)a1 + 2);
-  v51 = *v16;
-  xxxSendTransformableMessageTimeout(v31, v47, 0, 0, 0LL, 1, 0);
-  xxxDrawDragRectEx(a1, &v51, v17 | 3, v10);
+  v29 = (struct tagWND *)*((_QWORD *)a1 + 2);
+  v47 = *v14;
+  xxxSendTransformableMessageTimeout(v29, v43, 0, 0, 0LL, 1, 0);
+  xxxDrawDragRectEx(a1, &v47, v15 | 3, v10);
   if ( !(unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline()
     && *((_DWORD *)a1 + 44) == 9 )
   {
-    v35 = *((_QWORD *)a1 + 2);
-    if ( (*(_DWORD *)(v35 + 384) & 0x10) == 0
-      && ((*(_DWORD *)(*(_QWORD *)(v35 + 40) + 288LL) & 0xF) == 2 || *((_QWORD *)a1 + 27) == v50) )
+    v31 = *((_QWORD *)a1 + 2);
+    if ( (*(_DWORD *)(v31 + 384) & 0x10) == 0
+      && ((*(_DWORD *)(*(_QWORD *)(v31 + 40) + 288LL) & 0xF) == 2 || *((_QWORD *)a1 + 27) == v46) )
     {
-      v36 = &v51;
+      v32 = &v47;
       if ( (*((_DWORD *)a1 + 50) & 0x80020) == 0x80000 )
       {
-        v36 = (struct tagRECT *)((char *)a1 + 40);
+        v32 = (struct tagRECT *)((char *)a1 + 40);
       }
-      v37 = v36->left - v49.x;
-      v38 = v36->top - v49.y;
-      LODWORD(v50) = v37 + *((_DWORD *)a1 + 42);
-      *((_DWORD *)a1 + 42) = v50;
-      v48 = v38 + *((_DWORD *)a1 + 43);
-      *((_DWORD *)a1 + 43) = v48;
+      v33 = v32->left - v45.x;
+      v34 = v32->top - v45.y;
+      LODWORD(v46) = v33 + *((_DWORD *)a1 + 42);
+      *((_DWORD *)a1 + 42) = v46;
+      v44 = v34 + *((_DWORD *)a1 + 43);
+      *((_DWORD *)a1 + 43) = v44;
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-        || (v39 = 1, WPP_GLOBAL_Control->Level < 5u) )
+        || (v35 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        v39 = 0;
+        v35 = 0;
       }
       if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-        || (v40 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+        || (v36 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
       {
-        v40 = 0;
+        v36 = 0;
       }
-      if ( v39 || v40 )
+      if ( v35 || v36 )
       {
-        top = v36->top;
-        left = v36->left;
-        v43 = W32GetUserSessionState(WPP_GLOBAL_Control, v32, v33, v34);
-        LODWORD(v46) = v37;
+        top = v32->top;
+        left = v32->left;
+        v39 = W32GetUserSessionState(WPP_GLOBAL_Control, v30);
+        LODWORD(v42) = v33;
         WPP_RECORDER_AND_TRACE_SF_dddddddd(
           WPP_GLOBAL_Control->Logger,
-          v39,
-          v40,
-          *(void **)(v43 + 70528),
+          v35,
+          v36,
+          *(void **)(v39 + 70528),
           5u,
           1u,
           0x37u,
           (GUID *)&WPP_a5b1b879c6cc3918d091e22d02e385cd_Traceguids,
+          v42,
+          v34,
           v46,
-          v38,
-          v50,
-          v48,
+          v44,
           left,
           top,
-          v49.x,
-          v49.y);
+          v45.x,
+          v45.y);
       }
     }
   }
   MoveSizeHaptic::CheckAndEmitRequiredHaptic((struct MOVESIZEDATA *)((char *)a1 + 288));
-  DWM_ARRANGEMENT_DATA::SendShrinkWidthToDwm((struct MOVESIZEDATA *)((char *)a1 + 400), a1, v44, v45);
+  DWM_ARRANGEMENT_DATA::SendShrinkWidthToDwm((struct MOVESIZEDATA *)((char *)a1 + 400), a1, v40, v41);
 }

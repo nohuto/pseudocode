@@ -134,7 +134,7 @@ LABEL_23:
     DestinationString = 0LL;
     RtlInitUnicodeString(&DestinationString, v15);
     PnpLogEvent((const void **)&DestinationString, 0LL, v12, v24, 0x10u);
-    PnpTraceDriverBlocked((__int64)v15, (__int64)v24, v19, v12);
+    PnpTraceDriverBlocked((__int64)v15, (__int64)v24, v19);
     if ( v12 == -1073740949 )
     {
       goto LABEL_37;

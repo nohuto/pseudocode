@@ -59,11 +59,11 @@ __int64 IPSecInboundTunnelFilterCalloutClassifyCommon(
   int v28; // r12d
   unsigned int v29; // ebx
   __int64 v30; // rax
-  unsigned int v31; // eax
+  int v31; // eax
   int v32; // eax
   int *v33; // r10
   int v34; // [rsp+68h] [rbp-39h] BYREF
-  unsigned int v35; // [rsp+6Ch] [rbp-35h] BYREF
+  int v35; // [rsp+6Ch] [rbp-35h] BYREF
   __int128 v36; // [rsp+70h] [rbp-31h] BYREF
   int v37; // [rsp+80h] [rbp-21h]
   __int128 v38; // [rsp+88h] [rbp-19h] BYREF
@@ -243,7 +243,18 @@ LABEL_4:
       v36 = 0LL;
       GetAddressAndPortsFromInFixedValues((unsigned __int16 *)a2, &v35, &v38, &v36, &v34, (_DWORD **)va);
       v31 = WfpErrorToNtStatus(v13);
-      IpsecReportPacketDropToPktMon((__int64)a5, v31, v35, 0, 1, &v38, &v36, v34, (__int16)v42, 1, -536838131);
+      IpsecReportPacketDropToPktMon(
+        (__int64)a5,
+        v31,
+        v35,
+        0,
+        1,
+        (__int64)&v38,
+        (__int64)&v36,
+        v34,
+        (__int16)v42,
+        1,
+        -536838131);
     }
     if ( a8 && *(_DWORD *)(a8 + 88) )
     {

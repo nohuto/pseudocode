@@ -17,19 +17,13 @@ __int64 __fastcall IsStillWindowC(HWND a1, __int64 a2)
   __int64 v5; // rbp
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
+  __int64 v8; // rdx
+  __int64 v9; // rcx
   __int64 UserSessionState; // rbx
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // rbx
-  __int64 *v20; // r14
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rbx
+  __int64 *v14; // r14
 
   v2 = 0;
   v3 = (int)a1;
@@ -39,21 +33,21 @@ __int64 __fastcall IsStillWindowC(HWND a1, __int64 a2)
   }
   v5 = 0LL;
   PsGetCurrentThreadWin32Thread(a1, a2);
-  v11 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v8, v9) + 21040);
-  if ( (unsigned __int64)(unsigned __int16)v3 < *(_QWORD *)(v11 + 8) )
+  v9 = *(_QWORD *)(W32GetUserSessionState(v7, v6) + 21040);
+  if ( (unsigned __int64)(unsigned __int16)v3 < *(_QWORD *)(v9 + 8) )
   {
-    UserSessionState = W32GetUserSessionState(v11, v10, v12, v13);
-    v19 = *(_DWORD *)(W32GetUserSessionState(v16, v15, v17, v18) + 21064) * (unsigned int)(unsigned __int16)v3
+    UserSessionState = W32GetUserSessionState(v9, v8);
+    v13 = *(_DWORD *)(W32GetUserSessionState(v12, v11) + 21064) * (unsigned int)(unsigned __int16)v3
         + *(_QWORD *)(UserSessionState + 21056);
-    v20 = (__int64 *)HMPkheFromPhe(v19);
+    v14 = (__int64 *)HMPkheFromPhe(v13);
     LOWORD(v3) = HIWORD(v3) & 0x7FFF;
-    if ( ((HIWORD(v3) & 0x7FFF) == *(_WORD *)(v19 + 26)
+    if ( ((HIWORD(v3) & 0x7FFF) == *(_WORD *)(v13 + 26)
        || (_WORD)v3 == 0x7FFF
        || !(_WORD)v3 && PsGetCurrentProcessWow64Process())
-      && (*(_BYTE *)(v19 + 25) & 1) == 0
-      && *(_BYTE *)(v19 + 24) == 1 )
+      && (*(_BYTE *)(v13 + 25) & 1) == 0
+      && *(_BYTE *)(v13 + 24) == 1 )
     {
-      v5 = *v20;
+      v5 = *v14;
     }
   }
   LOBYTE(v2) = v5 != 0;

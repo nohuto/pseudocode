@@ -65,8 +65,7 @@ LABEL_5:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,IHostedApplication,IHostedApplicationReconnectionInterop,Microsoft::WRL::FtmBase>::CanCastTo(
                   (__int64)v10,
-                  v12,
-                  (__int64)a1);
+                  v12);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(HostedApplication *))(*(_QWORD *)*a1 + 8LL))(*a1);

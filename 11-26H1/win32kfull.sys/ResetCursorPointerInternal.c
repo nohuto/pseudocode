@@ -7,13 +7,11 @@
  *     ?SetPointerInternal@@YAX_NW4CursorImageReason@Cursor@InputTraceLogging@@@Z
  */
 
-void __fastcall ResetCursorPointerInternal(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void ResetCursorPointerInternal(void)
 {
-  __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
+  __int64 v0; // rcx
 
-  SetPointerInternal(0LL, 6LL, a3, a4);
-  LOBYTE(v4) = 1;
-  SetPointerInternal(v4, 6LL, v5, v6);
+  SetPointerInternal(0LL, 6LL);
+  LOBYTE(v0) = 1;
+  SetPointerInternal(v0, 6LL);
 }

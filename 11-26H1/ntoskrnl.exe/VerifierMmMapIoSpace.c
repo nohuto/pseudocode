@@ -45,7 +45,7 @@ __int64 __fastcall VerifierMmMapIoSpace(PHYSICAL_ADDRESS PhysicalAddress, SIZE_T
   {
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetAddToCounter(retaddr, 216LL, 0xE0u, NumberOfBytes);
+      ViTargetAddToCounter(retaddr, 0xD8u, 0xE0u, NumberOfBytes);
     }
   }
   return v9;

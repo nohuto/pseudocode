@@ -20,7 +20,7 @@ __int64 __fastcall Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNo
 
   IsEqualGUID = InlineIsEqualGUID(a2, &GUID_a24745fc_7a2e_4b7c_b092_8cb224694bbf);
   v6 = 0;
-  if ( IsEqualGUID || InlineIsEqualGUID(v3, &GUID_2754a354_56cd_4a4a_a0ed_ec256a88d6b7, v4, 0LL) )
+  if ( IsEqualGUID || InlineIsEqualGUID(v3, &GUID_2754a354_56cd_4a4a_a0ed_ec256a88d6b7) )
   {
     *v4 = v5;
   }

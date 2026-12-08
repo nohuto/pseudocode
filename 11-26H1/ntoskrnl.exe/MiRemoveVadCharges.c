@@ -93,8 +93,7 @@ _BYTE *__fastcall MiRemoveVadCharges(__int64 a1, ULONG_PTR a2)
     v13 = MiResidentPagesForSpan(
             (*(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32)) << 12,
             ((*(unsigned int *)(a1 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 33) << 32)) << 12) | 0xFFF,
-            0,
-            *(unsigned int *)(a1 + 24));
+            0);
     if ( v13 )
     {
       MiReturnResident(ProcessPartition, v13);

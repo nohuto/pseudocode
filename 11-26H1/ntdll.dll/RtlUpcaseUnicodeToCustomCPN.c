@@ -24,7 +24,7 @@ NTSTATUS RtlUpcaseUnicodeToCustomCPN(
   ULONG v14; // r12d
   __int64 v15; // rsi
   __int64 v16; // rbx
-  __int64 v17; // r11
+  unsigned __int16 v17; // ax
   int v18; // r13d
   unsigned __int16 *DBCSOffsets; // r12
   PWCH v20; // rbp
@@ -32,7 +32,7 @@ NTSTATUS RtlUpcaseUnicodeToCustomCPN(
   _WORD *WideCharTable; // r13
   unsigned __int16 v23; // cx
   __int64 v24; // rax
-  unsigned __int16 v25; // ax
+  int v25; // edx
   __int16 v26; // dx
   unsigned int v27; // eax
   int v29; // [rsp+28h] [rbp-40h]
@@ -62,13 +62,13 @@ NTSTATUS RtlUpcaseUnicodeToCustomCPN(
         v24 = HIBYTE(v23);
         if ( DBCSOffsets[v24] )
         {
-          v25 = NLS_UPCASE(v21, DBCSOffsets[(unsigned __int8)v23 + (unsigned __int64)DBCSOffsets[v24]]);
+          v25 = DBCSOffsets[(unsigned __int8)v23 + (unsigned __int64)DBCSOffsets[v24]];
         }
         else
         {
-          v25 = NLS_UPCASE(v21, CustomCP->MultiByteTable[(unsigned __int8)v23]);
+          v25 = CustomCP->MultiByteTable[(unsigned __int8)v23];
         }
-        v26 = WideCharTable[v25];
+        v26 = WideCharTable[(unsigned __int16)NLS_UPCASE(v21, v25)];
         if ( HIBYTE(v26) )
         {
           v27 = v6--;
@@ -112,7 +112,7 @@ NTSTATUS RtlUpcaseUnicodeToCustomCPN(
       do
       {
         v16 = v14;
-        v17 = (unsigned __int16)NLS_UPCASE(v15, CustomCP->MultiByteTable[(unsigned __int8)v13[UnicodeString[v14++]]]);
+        v17 = NLS_UPCASE(v15, CustomCP->MultiByteTable[(unsigned __int8)v13[UnicodeString[v14++]]]);
         v10[v16] = v13[v17];
       }
       while ( v14 < v12 );

@@ -8,14 +8,13 @@
 
 CIndirectSwapchainRenderTargetProxy *__fastcall CIndirectSwapchainRenderTargetProxy::CIndirectSwapchainRenderTargetProxy(
         CIndirectSwapchainRenderTargetProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CIndirectSwapchainRenderTargetProxy *v3; // rcx
+  CIndirectSwapchainRenderTargetProxy *v2; // rcx
   CIndirectSwapchainRenderTargetProxy *result; // rax
 
-  CBaseRenderTargetProxy::CBaseRenderTargetProxy(this, (__int64)a2, a3, 7LL);
-  result = v3;
-  *(_QWORD *)v3 = &CIndirectSwapchainRenderTargetProxy::`vftable';
+  CBaseRenderTargetProxy::CBaseRenderTargetProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CIndirectSwapchainRenderTargetProxy::`vftable';
   return result;
 }

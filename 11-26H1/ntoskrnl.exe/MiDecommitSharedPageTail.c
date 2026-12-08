@@ -167,7 +167,7 @@ LABEL_20:
       || (*(_DWORD *)(v6 - 0x21FFFFFFFFE0LL) & 0x8000000) != 0
       && (BugCheckParameter2 < 0xFFFFDE0000000000uLL
        || BugCheckParameter2 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-       || MiIsDecayPfn(v6 / 48, (__int64)((unsigned __int128)(v6 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+       || MiIsDecayPfn(v6 / 48)
        || (v26 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v37) == 9)
       || (v26 & 0x7000000u) > 0x2000000 && (v26 & 0x7000000u) <= 0x5000000 )
     {

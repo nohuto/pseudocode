@@ -16,18 +16,16 @@ __int64 __fastcall HalpDpStartProcessor(ULONG_PTR BugCheckParameter2, __int64 a2
   unsigned int v10; // edx
   ULONG_PTR v11; // rbx
   __int64 result; // rax
-  ULONG_PTR BugCheckParameter3[7]; // [rsp+30h] [rbp-38h] BYREF
 
   v5 = (unsigned int)BugCheckParameter2;
-  LODWORD(BugCheckParameter3[0]) = 0;
   MaximumRegisteredProcessorCount = (unsigned int)HalpQueryMaximumRegisteredProcessorCount();
-  if ( (int)HalGetProcessorIdByNtNumber(v5, (__int64)BugCheckParameter3) < 0 )
+  if ( (int)HalGetProcessorIdByNtNumber(v5) < 0 )
   {
     KeBugCheckEx(0x5Cu, 0x2001uLL, (unsigned int)v5, (unsigned int)MaximumRegisteredProcessorCount, 0LL);
   }
   for ( i = 0LL; (unsigned int)i < a4; i = (unsigned int)(i + 1) )
   {
-    if ( *(_DWORD *)(a2 + 4 * i) == LODWORD(BugCheckParameter3[0]) )
+    if ( !*(_DWORD *)(a2 + 4 * i) )
     {
       v10 = *(_DWORD *)(a3 + 4 * i);
       v11 = v5;
@@ -38,7 +36,7 @@ __int64 __fastcall HalpDpStartProcessor(ULONG_PTR BugCheckParameter2, __int64 a2
   v11 = v5;
   if ( (_DWORD)i == a4 )
   {
-    KeBugCheckEx(0x5Cu, 0x2001uLL, v5, LODWORD(BugCheckParameter3[0]), 1uLL);
+    KeBugCheckEx(0x5Cu, 0x2001uLL, v5, 0LL, 1uLL);
   }
 LABEL_8:
   result = HalpInterruptStartProcessor(v5, v10, 3, (const void *)(HalpHiberProcState + 1632 * v11));

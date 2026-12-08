@@ -44,7 +44,7 @@ __int64 __fastcall PsAdjustBasicEnclaveThreadList(__int64 a1, unsigned __int64 a
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v10 = KeAbPreAcquire(a1 + 112, 0LL, 0LL);
+  v10 = KeAbPreAcquire(a1 + 112, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 112), 0LL) )
   {

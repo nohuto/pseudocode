@@ -13,18 +13,18 @@ __int64 __fastcall HvlpSetupBootProcessorEarlyHypercallPages(__int64 a1)
   _QWORD *v4; // rcx
   __int64 v5; // rax
   __int64 v6; // rdx
-  __int64 v7; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v7; // [rsp+38h] [rbp+10h]
 
   v7 = 0LL;
   CurrentPrcb = KeGetCurrentPrcb();
-  EarlyPages = HvlpAllocateEarlyPages(a1, 6LL, (__int64)&v7, 4LL);
+  EarlyPages = HvlpAllocateEarlyPages(a1);
   if ( !EarlyPages )
   {
     return 3221225626LL;
   }
   CurrentPrcb->HypercallCachedPages = (void *)EarlyPages;
   v4 = (_QWORD *)(EarlyPages + 16);
-  v5 = v7;
+  v5 = 0LL;
   v6 = 2LL;
   do
   {

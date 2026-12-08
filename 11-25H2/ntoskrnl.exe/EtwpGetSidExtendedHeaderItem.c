@@ -85,7 +85,7 @@ LABEL_4:
     memmove(Src, v9, v10);
   }
   ExReleaseResourceLite(*(PERESOURCE *)(v6 + 48));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( v7 == 1 )
   {
     v11 = CurrentThread->Process;

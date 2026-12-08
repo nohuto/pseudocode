@@ -22,7 +22,7 @@ void __fastcall CInteractionTracker2::NotifyRequestIgnored(CInteractionTracker2 
   __int64 v7; // [rsp+38h] [rbp-20h]
   _QWORD v8[3]; // [rsp+40h] [rbp-18h] BYREF
 
-  if ( CInteractionTracker2::ShouldNotify(this, 23LL) )
+  if ( CInteractionTracker2::ShouldNotify(this) )
   {
     if ( (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(*((_QWORD *)this + 3) + 6424LL) + 72LL))(
            *(_QWORD *)(*((_QWORD *)this + 3) + 6424LL),

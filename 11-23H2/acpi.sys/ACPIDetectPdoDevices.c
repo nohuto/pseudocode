@@ -33,7 +33,7 @@ __int64 __fastcall ACPIDetectPdoDevices(ULONG_PTR a1, PVOID *a2)
   unsigned __int16 v12; // r9
   __int64 v14; // r8
   _QWORD *v15; // r12
-  __int64 v16; // rdx
+  KIRQL v16; // dl
   __int64 v17; // rdi
   _DWORD *Pool2; // rax
   ULONG_PTR v19; // rdi
@@ -44,7 +44,7 @@ __int64 __fastcall ACPIDetectPdoDevices(ULONG_PTR a1, PVOID *a2)
   __int64 v24; // rcx
   KIRQL v25; // al
   _QWORD *v26; // rcx
-  __int64 v27; // rdx
+  KIRQL v27; // dl
   char v28; // bp
   unsigned int v29; // eax
   unsigned int *v30; // rax
@@ -152,7 +152,7 @@ LABEL_16:
     goto LABEL_16;
   }
   v15 = (_QWORD *)(DeviceExtension + 800);
-  LOBYTE(v16) = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
+  v16 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
   v17 = *(_QWORD *)(DeviceExtension + 800);
   if ( v17 == DeviceExtension + 800 )
   {
@@ -160,7 +160,7 @@ LABEL_16:
     goto LABEL_26;
   }
   v19 = v17 - 816;
-  ACPIInitReferenceDeviceExtension(v19, v16);
+  ACPIInitReferenceDeviceExtension(v19);
   KeReleaseSpinLock(&AcpiDeviceTreeLock, v20);
   v21 = 0LL;
   v22 = 0;
@@ -224,7 +224,7 @@ LABEL_45:
 LABEL_46:
     v25 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
     v26 = *(_QWORD **)(v19 + 816);
-    LOBYTE(v27) = v25;
+    v27 = v25;
     if ( v26 == v15 )
     {
       v28 = 1;
@@ -232,7 +232,7 @@ LABEL_46:
     else
     {
       v21 = (ULONG_PTR)(v26 - 102);
-      ACPIInitReferenceDeviceExtension((__int64)(v26 - 102), v27);
+      ACPIInitReferenceDeviceExtension((__int64)(v26 - 102));
       v28 = 0;
     }
     KeReleaseSpinLock(&AcpiDeviceTreeLock, v27);

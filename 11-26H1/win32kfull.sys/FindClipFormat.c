@@ -32,17 +32,15 @@ struct tagCLIP *__fastcall FindClipFormat(struct tagWINDOWSTATION *a1, unsigned 
   __int64 v12; // xmm0_8
   int v13; // eax
   __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 v17; // rcx
-  int v18; // ebx
-  __int64 v19; // rax
-  __int64 v20; // rdx
-  __int64 v21; // [rsp+20h] [rbp-28h] BYREF
-  int v22; // [rsp+28h] [rbp-20h]
-  __int64 v23; // [rsp+30h] [rbp-18h] BYREF
-  int v24; // [rsp+38h] [rbp-10h]
-  __int64 v25; // [rsp+68h] [rbp+20h]
+  __int64 v15; // rcx
+  int v16; // ebx
+  __int64 v17; // rax
+  __int64 v18; // rdx
+  __int64 v19; // [rsp+20h] [rbp-28h] BYREF
+  int v20; // [rsp+28h] [rbp-20h]
+  __int64 v21; // [rsp+30h] [rbp-18h] BYREF
+  int v22; // [rsp+38h] [rbp-10h]
+  __int64 v23; // [rsp+68h] [rbp+20h]
 
   if ( a2 )
   {
@@ -76,14 +74,14 @@ struct tagCLIP *__fastcall FindClipFormat(struct tagWINDOWSTATION *a1, unsigned 
         if ( !(unsigned int)Feature_NTUSER_Compartment__private_IsEnabledDeviceUsageNoInline() )
         {
           v11 = *(_DWORD *)(v9 + 8);
-          v21 = *(_QWORD *)v9;
+          v19 = *(_QWORD *)v9;
           v12 = *v10;
-          v22 = v11;
+          v20 = v11;
           v13 = *(_DWORD *)(v4 + 28);
-          v23 = v12;
-          v24 = v13;
-          if ( (unsigned int)CheckClipboardAccessForIntegrityLevel(&v23, (__int64)&v21)
-            || !(unsigned int)IsFmtBlocked(a2, v14, v15, v16) )
+          v21 = v12;
+          v22 = v13;
+          if ( (unsigned int)CheckClipboardAccessForIntegrityLevel(&v21, (__int64)&v19)
+            || !(unsigned int)IsFmtBlocked(a2, v14) )
           {
             return (struct tagCLIP *)v4;
           }
@@ -92,17 +90,17 @@ struct tagCLIP *__fastcall FindClipFormat(struct tagWINDOWSTATION *a1, unsigned 
         if ( !IsClipFormatVisibleToConsumer(a2, (const struct tagUIPI_INFO *)(v4 + 20), (const struct tagUIPI_INFO *)v9) )
         {
 LABEL_16:
-          v18 = *(_DWORD *)(v4 + 28);
-          v25 = *v10;
-          v19 = PsGetCurrentProcessWin32Process(v17);
-          v20 = v19;
-          if ( v19 )
+          v16 = *(_DWORD *)(v4 + 28);
+          v23 = *v10;
+          v17 = PsGetCurrentProcessWin32Process(v15);
+          v18 = v17;
+          if ( v17 )
           {
-            v20 = -(__int64)(*(_QWORD *)v19 != 0LL) & v19;
+            v18 = -(__int64)(*(_QWORD *)v17 != 0LL) & v17;
           }
-          v23 = v25;
-          v24 = v18;
-          EtwTraceUIPIClipboardError(0LL, v20, a2, (__int64)&v23);
+          v21 = v23;
+          v22 = v16;
+          EtwTraceUIPIClipboardError(0LL, v18, a2, (__int64)&v21);
           return 0LL;
         }
       }

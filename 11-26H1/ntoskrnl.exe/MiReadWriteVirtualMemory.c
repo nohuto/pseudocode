@@ -26,7 +26,7 @@ __int64 __fastcall MiReadWriteVirtualMemory(
         __int64 a7)
 {
   char v8; // si
-  unsigned int v9; // r12d
+  int v9; // r12d
   char PreviousMode; // r13
   unsigned __int64 v11; // rax
   __int64 *v13; // rdi

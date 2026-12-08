@@ -30,42 +30,37 @@ struct VIDMM_GLOBAL *__fastcall VidMmiInit(struct ADAPTER_RENDER *a1, char a2)
   VIDMM_GLOBAL *v12; // rsi
   int v13; // eax
   struct _DXGK_QUERYSEGMENTOUT4 *v14; // rbx
-  __int64 v16; // rbx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  const wchar_t *v19; // r9
-  __int64 v20; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r8
   __int64 v21; // rcx
   __int64 v22; // r8
-  __int64 v23; // rbx
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // rcx
-  __int64 v27; // r8
-  struct _DXGK_QUERYSEGMENTOUT4 *v28; // rbx
-  _BYTE v29[80]; // [rsp+50h] [rbp-98h] BYREF
+  __int64 v23; // rcx
+  __int64 v24; // r8
+  struct _DXGK_QUERYSEGMENTOUT4 *v25; // rbx
+  _BYTE v26[80]; // [rsp+50h] [rbp-98h] BYREF
 
   v2 = *((_QWORD *)a1 + 2);
   if ( g_IsInternalReleaseOrDbg )
   {
     *(_QWORD *)(WdLogNewEntry5_WdTrace(a1) + 24) = v2;
   }
-  *(_DWORD *)v29 = 0;
+  *(_DWORD *)v26 = 0;
   SysMmQueryIommuState(
     *(const struct SYSMM_ADAPTER **)(v2 + 224),
-    (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)v29);
-  if ( (v29[0] & 2) == 0 )
+    (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)v26);
+  if ( (v26[0] & 2) == 0 )
   {
-    memset(&v29[16], 0, 0x40uLL);
-    if ( ZwQuerySystemInformation(SystemBasicInformation, &v29[16], 0x40u, 0LL) < 0
-      || *(_QWORD *)(v2 + 2216) < (unsigned __int64)*(unsigned int *)&v29[36] << 12 )
+    memset(&v26[16], 0, 0x40uLL);
+    if ( ZwQuerySystemInformation(SystemBasicInformation, &v26[16], 0x40u, 0LL) < 0
+      || *(_QWORD *)(v2 + 2216) < (unsigned __int64)*(unsigned int *)&v26[36] << 12 )
     {
-      v16 = 239LL;
       WdLogSingleEntry1(1LL, 239LL);
-      v19 = L"This adapter can't see all of available physical memory. Falling back to default driver.";
-      v20 = 0x40000LL;
+      v18 = 0x40000LL;
 LABEL_21:
-      DxgkLogInternalTriageEvent(v17, v20, v18, (__int64)v19, v16, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v16, v18, v17);
       return 0LL;
     }
   }
@@ -79,10 +74,8 @@ LABEL_21:
   if ( !v7 )
   {
     _InterlockedIncrement(&dword_1C00767EC);
-    v16 = 249LL;
     WdLogSingleEntry1(6LL, 249LL);
-    v19 = L"Failed to allocate pArgKmQuerySegmentOut4.";
-    v20 = 262145LL;
+    v18 = 262145LL;
     goto LABEL_21;
   }
   v8 = *(unsigned int *)(v2 + 288);
@@ -97,7 +90,7 @@ LABEL_21:
       }
     }
     WdLogSingleEntry1(1LL, 259LL);
-    DxgkLogInternalTriageEvent(v21, 0x40000LL, v22, (__int64)L"VidMmiQuerySegmentInfo4 failed.", 259LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v19, 0x40000LL, v20);
     goto LABEL_26;
   }
 LABEL_12:
@@ -106,15 +99,7 @@ LABEL_12:
   {
     _InterlockedIncrement(&dword_1C00767EC);
     WdLogSingleEntry1(6LL, 273LL);
-    DxgkLogInternalTriageEvent(
-      v26,
-      262145LL,
-      v27,
-      (__int64)L"Couldn't allocate VIDMM_GLOBAL object.",
-      273LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v23, 262145LL, v24);
 LABEL_25:
     if ( !(_DWORD)v8 )
     {
@@ -123,10 +108,10 @@ LABEL_28:
       return 0LL;
     }
 LABEL_26:
-    v28 = v7;
+    v25 = v7;
     do
     {
-      VidMmiFreeQuerySegmentInfo(v28++);
+      VidMmiFreeQuerySegmentInfo(v25++);
       --v8;
     }
     while ( v8 );
@@ -136,17 +121,8 @@ LABEL_26:
   if ( v13 < 0 )
   {
     _InterlockedIncrement(&dword_1C00767F0);
-    v23 = v13;
     WdLogSingleEntry1(6LL, v13);
-    DxgkLogInternalTriageEvent(
-      v24,
-      262145LL,
-      v25,
-      (__int64)L"Couldn't initialize segment: NtStatus=0x%08X",
-      v23,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v21, 262145LL, v22);
     VIDMM_GLOBAL::`scalar deleting destructor'(v12);
     goto LABEL_25;
   }

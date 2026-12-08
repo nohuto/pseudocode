@@ -19,21 +19,11 @@
  *     HWInsertAfter
  */
 
-__int64 __fastcall _DeferWindowPos(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4,
-        int a5,
-        int a6,
-        int a7,
-        int a8,
-        int a9)
+__int64 __fastcall _DeferWindowPos(__int64 a1, __int64 a2, __int64 a3, int a4, int a5, int a6, int a7, int a8, int a9)
 {
   __int64 v10; // r12
   __int64 v11; // rcx
   __int64 v13; // rdx
-  int v14; // r13d
   unsigned int v16; // ebx
   __int64 UserSessionState; // rax
   __int64 v18; // r8
@@ -64,13 +54,12 @@ __int64 __fastcall _DeferWindowPos(
   v10 = 1LL;
   v11 = *(unsigned int *)(a1 + 32);
   v13 = 0LL;
-  v14 = a4;
   if ( *(_DWORD *)(a1 + 28) + 1 > (int)v11 )
   {
     v16 = v11 + 4;
     if ( (int)v11 + 4 < (unsigned int)v11
       || v16 > 0xC30C30
-      || ((UserSessionState = W32GetUserSessionState(v11, 0LL, a3, a4),
+      || ((UserSessionState = W32GetUserSessionState(v11, 0LL),
            v18 = 168LL * v16,
            v19 = 168LL * *(int *)(a1 + 32),
            v20 = *(_QWORD *)(a1 + 40),
@@ -80,7 +69,7 @@ __int64 __fastcall _DeferWindowPos(
           v13 = 0LL,
           !v21) )
     {
-      DestroySMWP(a1, 0LL, a3, a4);
+      DestroySMWP(a1, 0LL);
       return 0LL;
     }
     *(_QWORD *)(a1 + 40) = v21;
@@ -99,7 +88,7 @@ __int64 __fastcall _DeferWindowPos(
   *(_DWORD *)(v24 + v23 + 24) = a6;
   *(_DWORD *)(v24 + v23 + 28) = a7;
   *(_QWORD *)(v24 + v23 + 8) = v10;
-  *(_DWORD *)(v24 + v23 + 16) = v14;
+  *(_DWORD *)(v24 + v23 + 16) = a4;
   *(_DWORD *)(v24 + v23 + 32) = a8;
   v25 = *(_DWORD *)(v24 + v23 + 156) & 0xFFFFFD1F;
   *(_QWORD *)(v24 + v23 + 112) = v13;

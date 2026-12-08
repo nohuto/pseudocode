@@ -42,15 +42,14 @@ __int64 __fastcall RaidAdapterGetMiniportDumpInfo(__int64 a1, __int64 a2, __int6
   __int64 v24; // r14
   int v25; // eax
   int v26; // eax
-  __int64 v27; // r8
-  _QWORD *v28; // rbp
+  _QWORD *v27; // rbp
   PLARGE_INTEGER Timeout; // [rsp+20h] [rbp-58h]
-  __int64 v31; // [rsp+30h] [rbp-48h]
-  char v32; // [rsp+88h] [rbp+10h]
+  __int64 v30; // [rsp+30h] [rbp-48h]
+  char v31; // [rsp+88h] [rbp+10h]
 
   v4 = (_QWORD *)(a2 + 24);
   v5 = *(_QWORD **)(a2 + 24);
-  v32 = 0;
+  v31 = 0;
   *a4 = 0LL;
   v8 = 0;
   v9 = 0LL;
@@ -122,7 +121,7 @@ LABEL_7:
                               ((*(_DWORD *)(a1 + 484) + 7) & 0xFFFFFFF8) + 1104,
                               v19,
                               a1);
-    v31 = (__int64)ContiguousIoResources;
+    v30 = (__int64)ContiguousIoResources;
     v23 = ContiguousIoResources;
     if ( ContiguousIoResources )
     {
@@ -142,7 +141,7 @@ LABEL_7:
         *((_DWORD *)Srb + 5) = 42;
         Srb[8] = Pool;
         *((_DWORD *)Srb + 10) = 10;
-        v32 = 1;
+        v31 = 1;
         if ( !*(_BYTE *)(a1 + 4306) )
         {
           *((_DWORD *)Srb + 6) = 192;
@@ -216,17 +215,17 @@ LABEL_7:
           v12 = -1073739509;
         }
       }
-      v28 = Srb;
-      RaidXrbDeallocateResources(v24, 0, v27);
-      StorFreeContiguousIoResources(a1, v31);
-      if ( v32 == 1 )
+      v27 = Srb;
+      RaidXrbDeallocateResources(v24, 0);
+      StorFreeContiguousIoResources(a1, v30);
+      if ( v31 == 1 )
       {
         if ( v9 )
         {
-          v28 = v9;
+          v27 = v9;
         }
-        v28[10] = 0LL;
-        v28[13] = 0LL;
+        v27[10] = 0LL;
+        v27[13] = 0LL;
 LABEL_50:
         RaidFreeSrb(Srb);
         if ( !Pool )

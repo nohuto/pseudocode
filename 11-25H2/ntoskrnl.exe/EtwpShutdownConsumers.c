@@ -24,7 +24,7 @@ __int64 __fastcall EtwpShutdownConsumers(__int64 a1)
 
   EtwpRealtimeDisconnectAllConsumers(a1);
   v2 = (signed __int64 *)(a1 + 688);
-  v3 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 688, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 688), 0LL) )
   {

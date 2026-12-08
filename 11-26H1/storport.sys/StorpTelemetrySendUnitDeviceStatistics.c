@@ -17,9 +17,9 @@ void __fastcall StorpTelemetrySendUnitDeviceStatistics(__int64 a1)
   const char *v3; // rdi
   char *Pool; // rax
   int v5; // eax
-  __int64 v6; // r8
-  int v7; // eax
-  unsigned int v8; // ebx
+  int v6; // eax
+  unsigned int v7; // ebx
+  __int64 v8; // r8
   void *v9; // rcx
   __int64 v10; // rax
   __int64 v11; // rdx
@@ -62,10 +62,10 @@ void __fastcall StorpTelemetrySendUnitDeviceStatistics(__int64 a1)
   {
     if ( v5 != -1073741670 )
     {
-      v7 = *(_DWORD *)(a1 + 2120);
-      if ( (v7 & 1) == 0 )
+      v6 = *(_DWORD *)(a1 + 2120);
+      if ( (v6 & 1) == 0 )
       {
-        *(_DWORD *)(a1 + 2120) = v7 | 4;
+        *(_DWORD *)(a1 + 2120) = v6 | 4;
       }
     }
     goto LABEL_61;
@@ -74,14 +74,14 @@ void __fastcall StorpTelemetrySendUnitDeviceStatistics(__int64 a1)
   {
     goto LABEL_61;
   }
-  v8 = 0;
-  while ( v8 <= 7 )
+  v7 = 0;
+  while ( v7 <= 7 )
   {
-    v6 = (unsigned __int8)v14[v8 + 9];
-    switch ( v14[v8 + 9] )
+    v8 = (unsigned __int8)v14[v7 + 9];
+    switch ( v14[v7 + 9] )
     {
       case 1:
-        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v15, v6) >= 0 )
+        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v15, v8) >= 0 )
         {
           LOWORD(v22) = 88;
           break;
@@ -89,7 +89,7 @@ void __fastcall StorpTelemetrySendUnitDeviceStatistics(__int64 a1)
         v9 = v15;
         goto LABEL_37;
       case 2:
-        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v16, v6) < 0 )
+        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v16, v8) < 0 )
         {
           v9 = v16;
           goto LABEL_37;
@@ -97,7 +97,7 @@ void __fastcall StorpTelemetrySendUnitDeviceStatistics(__int64 a1)
         WORD1(v22) = 24;
         break;
       case 3:
-        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v17, v6) < 0 )
+        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v17, v8) < 0 )
         {
           v9 = v17;
           goto LABEL_37;
@@ -105,7 +105,7 @@ void __fastcall StorpTelemetrySendUnitDeviceStatistics(__int64 a1)
         WORD2(v22) = 72;
         break;
       case 4:
-        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v18, v6) < 0 )
+        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v18, v8) < 0 )
         {
           v9 = v18;
           goto LABEL_37;
@@ -113,7 +113,7 @@ void __fastcall StorpTelemetrySendUnitDeviceStatistics(__int64 a1)
         WORD3(v22) = 24;
         break;
       case 5:
-        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v19, v6) < 0 )
+        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v19, v8) < 0 )
         {
           v9 = v19;
           goto LABEL_37;
@@ -121,7 +121,7 @@ void __fastcall StorpTelemetrySendUnitDeviceStatistics(__int64 a1)
         WORD4(v22) = 112;
         break;
       case 6:
-        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v20, v6) < 0 )
+        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v20, v8) < 0 )
         {
           v9 = v20;
           goto LABEL_37;
@@ -129,7 +129,7 @@ void __fastcall StorpTelemetrySendUnitDeviceStatistics(__int64 a1)
         WORD5(v22) = 32;
         break;
       case 7:
-        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v21, v6) < 0 )
+        if ( (int)StorpTelemetryDeviceStatisticsCommand(a1, (__int64)v21, v8) < 0 )
         {
           v9 = v21;
 LABEL_37:
@@ -139,7 +139,7 @@ LABEL_37:
         WORD6(v22) = 16;
         break;
     }
-    if ( ++v8 >= (unsigned __int8)v14[8] )
+    if ( ++v7 >= (unsigned __int8)v14[8] )
     {
       break;
     }
@@ -163,12 +163,12 @@ LABEL_37:
   }
   if ( g_StorpTraceLoggingCriticalEventEnabled )
   {
-    StorpTelemetryLogUnitDeviceStatisticsMeasures(a1, (__int64)&v14, v6);
+    StorpTelemetryLogUnitDeviceStatisticsMeasures(a1, (__int64)&v14);
   }
   else
   {
 LABEL_51:
-    StorpTelemetryLogUnitDeviceStatisticsCriticalData(a1, (__int64)&v14, v6);
+    StorpTelemetryLogUnitDeviceStatisticsCriticalData(a1, (__int64)&v14);
   }
   v10 = *(_QWORD *)(a1 + 160);
   if ( v10 )

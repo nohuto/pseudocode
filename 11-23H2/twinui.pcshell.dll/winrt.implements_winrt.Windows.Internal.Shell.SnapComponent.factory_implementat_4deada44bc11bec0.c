@@ -8,42 +8,40 @@
 
 __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::SnapComponent::factory_implementation::DesktopSnapLayoutManager,winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics,winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  _QWORD *v4; // rcx
   _QWORD *v5; // rcx
-  _QWORD *v6; // rcx
-  __int64 v7; // rax
-  __int64 v8; // r8
+  __int64 v6; // rax
+  __int64 v7; // r8
 
-  if ( winrt::operator==(a2, L"5", a3, a1) )
+  if ( winrt::operator==(a2, L"5") )
   {
-    v7 = v4 + 16;
+    v6 = v3 + 16;
   }
   else if ( winrt::operator==(
-              v3,
-              winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerFactory>,
-              0LL) )
+              v2,
+              winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerFactory>) )
   {
-    v7 = v4 + 24;
+    v6 = v3 + 24;
   }
   else if ( winrt::operator==(
-              v5,
+              v4,
               winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics>) )
   {
-    v7 = v4 + 32;
+    v6 = v3 + 32;
   }
   else
   {
     if ( !winrt::operator==(
-            v6,
+            v5,
             &winrt::impl::guid_v<winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>) )
     {
-      return v8;
+      return v7;
     }
-    v7 = v4 + 40;
+    v6 = v3 + 40;
   }
-  return v7 & -(__int64)(v4 != 0);
+  return v6 & -(__int64)(v3 != 0);
 }

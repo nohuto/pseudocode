@@ -8,26 +8,23 @@
  */
 
 void __fastcall std::_List_node_insert_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>::~_List_node_insert_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  _QWORD *v3; // rbx
-  _QWORD **v4; // rdx
+  _QWORD *v1; // rbx
+  _QWORD **v2; // rdx
 
   if ( *(_QWORD *)(a1 + 8) )
   {
     *(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL) = 0LL;
     **(_QWORD **)(a1 + 16) = 0LL;
-    v3 = *(_QWORD **)(a1 + 24);
-    while ( v3 )
+    v1 = *(_QWORD **)(a1 + 24);
+    while ( v1 )
     {
-      v4 = (_QWORD **)v3;
-      v3 = (_QWORD *)*v3;
+      v2 = (_QWORD **)v1;
+      v1 = (_QWORD *)*v1;
       std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>::_Freenode<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>(
         a1,
-        v4,
-        a3);
+        v2);
     }
   }
 }

@@ -13,20 +13,19 @@
 void __fastcall CTasksFolder::_ControlPanelItemLaunchedSQM(
         CTasksFolder *this,
         const struct _ITEMID_CHILD *a2,
-        unsigned __int8 a3,
-        __int64 a4)
+        unsigned __int8 a3)
 {
-  int v4; // ebx
-  unsigned __int16 *v5; // rax
-  BYTE *v6; // rcx
+  int v3; // ebx
+  unsigned __int16 *v4; // rax
+  BYTE *v5; // rcx
   LPVOID pv; // [rsp+20h] [rbp-28h] BYREF
   BYTE pbHash[4]; // [rsp+28h] [rbp-20h] BYREF
 
   *(_DWORD *)pbHash = 0;
-  v4 = 2 * (a3 ^ 1);
+  v3 = 2 * (a3 ^ 1);
   if ( a3 )
   {
-    if ( (int)CTasksFolder::_GetAppletIDListFromTaskIDList(this, a2, (LPITEMIDLIST *)&pv, a4) < 0 )
+    if ( (int)CTasksFolder::_GetAppletIDListFromTaskIDList(this, a2, (LPITEMIDLIST *)&pv) < 0 )
     {
       return;
     }
@@ -35,13 +34,13 @@ void __fastcall CTasksFolder::_ControlPanelItemLaunchedSQM(
   }
   else
   {
-    v5 = CItemIDFactory<TASKIDL,587303731>::_IsValid((unsigned __int16 *)a2);
-    v6 = (BYTE *)((unsigned __int64)(v5 + 7) & -(__int64)(v5 != 0LL));
-    if ( !v6 )
+    v4 = CItemIDFactory<TASKIDL,587303731>::_IsValid((unsigned __int16 *)a2);
+    v5 = (BYTE *)((unsigned __int64)(v4 + 7) & -(__int64)(v4 != 0LL));
+    if ( !v5 )
     {
       return;
     }
-    HashData(v6, 0x10u, pbHash, 4u);
+    HashData(v5, 0x10u, pbHash, 4u);
   }
-  ControlPanelLinkClickedSQM(v4, *(unsigned int *)pbHash, 0x68u);
+  ControlPanelLinkClickedSQM(v3, *(unsigned int *)pbHash, 0x68u);
 }

@@ -53,7 +53,7 @@ __int64 __fastcall CAudioDGModule::RunMessageLoop(HANDLE *this, __int64 a2)
       }
       *((_BYTE *)this + 148) = 1;
       v6 = AudioDgTelemetryProvider::Provider(v5);
-      if ( *(_DWORD *)v6 > 2u && tlgKeywordOn((__int64)v6, 0x400000000000LL, v6) )
+      if ( *(_DWORD *)v6 > 2u && tlgKeywordOn((__int64)v6, 0x400000000000LL) )
       {
         v17 = *((_DWORD *)this + 36);
         v18 = 0x1000000LL;
@@ -80,7 +80,7 @@ __int64 __fastcall CAudioDGModule::RunMessageLoop(HANDLE *this, __int64 a2)
   {
     MicrosoftTelemetryAssertTriggeredArgs((__int64)"AudioDg.exe", qword_1400E5C48, dword_1400E6288);
     v11 = AudioDgTelemetryProvider::Provider(v10);
-    if ( *(_DWORD *)v11 > 4u && tlgKeywordOn((__int64)v11, 4LL, v11) )
+    if ( *(_DWORD *)v11 > 4u && tlgKeywordOn((__int64)v11, 4LL) )
     {
       v17 = dword_1400E6288;
       v18 = qword_1400E5C48;

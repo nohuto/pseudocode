@@ -24,29 +24,27 @@ __int64 __fastcall MiInitializeCreateSectionPacket(
         ULONG_PTR a9,
         __int64 a10,
         char a11,
-        int a12,
-        _BYTE *a13)
+        int a12)
 {
-  unsigned int v13; // edi
-  int v15; // eax
-  __int64 v16; // rdx
-  _BYTE *v17; // r8
-  unsigned int v18; // ecx
+  unsigned int v12; // edi
+  int v14; // eax
+  unsigned int v15; // ecx
   int ProtectionMask; // eax
-  __int64 v20; // r8
+  __int64 v17; // r8
   __int64 result; // rax
-  unsigned int v22; // ecx
+  unsigned int v19; // ecx
+  int v20; // ecx
+  int v21; // eax
+  int v22; // ecx
   int v23; // ecx
-  int v24; // eax
-  int v25; // ecx
-  int v26; // ecx
-  unsigned int v27; // edi
-  int v28; // eax
-  char v29; // al
-  int v30; // eax
-  ULONG **v31; // [rsp+30h] [rbp-18h] BYREF
+  unsigned int v24; // edi
+  int v25; // eax
+  char v26; // al
+  int v27; // eax
+  _BYTE *v28; // r8
+  ULONG **v29; // [rsp+30h] [rbp-18h] BYREF
 
-  v13 = a5;
+  v12 = a5;
   if ( (a5 & 0x7F) != 0 )
   {
     return 3221225485LL;
@@ -66,15 +64,15 @@ __int64 __fastcall MiInitializeCreateSectionPacket(
   }
   if ( (a6 & 2) != 0 )
   {
-    v25 = *a1;
-    *a1 = v25 | 1;
+    v22 = *a1;
+    *a1 = v22 | 1;
     if ( (a6 & 4) != 0 )
     {
-      if ( (v25 & 0x2000000) != 0 )
+      if ( (v22 & 0x2000000) != 0 )
       {
         return 3221227793LL;
       }
-      *a1 = v25 | 0x4001;
+      *a1 = v22 | 0x4001;
     }
   }
   if ( (a6 & 0x10) != 0 )
@@ -99,8 +97,8 @@ __int64 __fastcall MiInitializeCreateSectionPacket(
     {
       return 3221225485LL;
     }
-    v26 = 20944;
-    if ( !_bittest(&v26, a8) )
+    v23 = 20944;
+    if ( !_bittest(&v23, a8) )
     {
       return 3221225485LL;
     }
@@ -110,56 +108,55 @@ __int64 __fastcall MiInitializeCreateSectionPacket(
   {
     *a1 |= 0x10000000u;
   }
-  v15 = a1[35];
-  v16 = a10;
+  v14 = a1[35];
   *((_QWORD *)a1 + 6) = a10;
-  a1[35] = v15 ^ ((unsigned __int16)a4 ^ (unsigned __int16)v15) & 0xFFF;
+  a1[35] = v14 ^ ((unsigned __int16)a4 ^ (unsigned __int16)v14) & 0xFFF;
   *((_QWORD *)a1 + 5) = a9;
   if ( (a5 & 0x1100000) == 0x1100000 )
   {
     *a1 |= 0x100u;
-    v13 = a5 & 0xFFEFFFFF;
+    v12 = a5 & 0xFFEFFFFF;
   }
-  if ( (v13 & 0x100000) != 0 )
+  if ( (v12 & 0x100000) != 0 )
   {
-    if ( (v13 & 0x200000) != 0 )
+    if ( (v12 & 0x200000) != 0 )
     {
       return 3221225485LL;
     }
-    v27 = v13 & 0xFFEFFFFF;
-    v28 = *a1 | 0x20;
-    *a1 = v28;
-    if ( (v27 & 0x400000) != 0 )
+    v24 = v12 & 0xFFEFFFFF;
+    v25 = *a1 | 0x20;
+    *a1 = v25;
+    if ( (v24 & 0x400000) != 0 )
     {
-      v27 &= ~0x400000u;
-      *a1 = v28 | 0x80;
-      v29 = 12;
+      v24 &= ~0x400000u;
+      *a1 = v25 | 0x80;
+      v26 = 12;
     }
     else
     {
-      v29 = 1;
+      v26 = 1;
     }
   }
   else
   {
-    if ( (v13 & 0x2000000) == 0 )
+    if ( (v12 & 0x2000000) == 0 )
     {
       goto LABEL_12;
     }
     *a1 |= 0x10u;
-    v30 = v13 & 0x400000;
-    if ( (v13 & 0x400000) != 0 )
+    v27 = v12 & 0x400000;
+    if ( (v12 & 0x400000) != 0 )
     {
-      v13 &= ~0x400000u;
+      v12 &= ~0x400000u;
     }
-    v29 = v30 != 0 ? 12 : 4;
-    v27 = v13 & 0xFDFFFFFF;
+    v26 = v27 != 0 ? 12 : 4;
+    v24 = v12 & 0xFDFFFFFF;
   }
-  v13 = v27 | 0x1000000;
-  *((_BYTE *)a1 + 24) = v29;
+  v12 = v24 | 0x1000000;
+  *((_BYTE *)a1 + 24) = v26;
 LABEL_12:
-  v31 = 0LL;
-  if ( (v13 & 0x40000) == 0 )
+  v29 = 0LL;
+  if ( (v12 & 0x40000) == 0 )
   {
     goto LABEL_13;
   }
@@ -167,21 +164,21 @@ LABEL_12:
   {
     return 3221225485LL;
   }
-  result = PsReferencePartitionByHandle(a9, 2LL, a3, 'pCMM', &v31);
+  result = PsReferencePartitionByHandle(a9, 2LL, a3, 'pCMM', &v29);
   if ( (int)result >= 0 )
   {
-    if ( *v31 == &MiSystemPartition )
+    if ( *v29 == &MiSystemPartition )
     {
-      PsDereferencePartition((__int64)v31, 1883458893LL);
+      PsDereferencePartition((__int64)v29);
     }
     else
     {
-      *((_QWORD *)a1 + 22) = v31;
+      *((_QWORD *)a1 + 22) = v29;
     }
     *((_QWORD *)a1 + 5) = 0LL;
-    v13 &= ~0x40000u;
+    v12 &= ~0x40000u;
 LABEL_13:
-    if ( (v13 & 0x1000000) != 0 )
+    if ( (v12 & 0x1000000) != 0 )
     {
       if ( (a6 & 8) != 0 )
       {
@@ -195,35 +192,34 @@ LABEL_13:
       {
         *a1 |= 0x8000000u;
       }
-      if ( (v13 & 0x11000000) == 0x11000000 )
+      if ( (v12 & 0x11000000) == 0x11000000 )
       {
         if ( a1[7] != 2 )
         {
           return 3221225541LL;
         }
-        v13 &= ~0x10000000u;
+        v12 &= ~0x10000000u;
       }
       else
       {
-        v23 = *a1;
-        v24 = *a1 | 0x200;
-        *a1 = v24;
-        if ( (v24 & 0x20) != 0 && (MiFlags & 0x8000) != 0 || (MiFlags & 0x80000) != 0 )
+        v20 = *a1;
+        v21 = *a1 | 0x200;
+        *a1 = v21;
+        if ( (v21 & 0x20) != 0 && (MiFlags & 0x8000) != 0 || (MiFlags & 0x80000) != 0 )
         {
-          *a1 = v23 | 0x40200;
+          *a1 = v20 | 0x40200;
         }
       }
     }
-    else if ( (v13 & 0x10000000) != 0 )
+    else if ( (v12 & 0x10000000) != 0 )
     {
       a1[7] |= 0x200u;
     }
-    else if ( (v13 & 0x40000000) != 0 )
+    else if ( (v12 & 0x40000000) != 0 )
     {
       a1[7] |= 0x400u;
     }
-    v17 = a13;
-    if ( (v13 & 0x20000) == 0 )
+    if ( (v12 & 0x20000) == 0 )
     {
       goto LABEL_18;
     }
@@ -231,28 +227,28 @@ LABEL_13:
     {
       return 3221225659LL;
     }
-    if ( v17 && *v17 )
+    if ( v28 && *v28 )
     {
 LABEL_18:
-      v18 = a1[7];
-      a1[4] = v13;
-      ProtectionMask = MiMakeProtectionMask(v18, v16, v17);
+      v15 = a1[7];
+      a1[4] = v12;
+      ProtectionMask = MiMakeProtectionMask(v15);
       a1[8] = ProtectionMask;
       if ( ProtectionMask == -1 )
       {
         return 3221225541LL;
       }
-      if ( !v20 )
+      if ( !v17 )
       {
         return 0LL;
       }
-      *((_BYTE *)a1 + 192) = *(_BYTE *)v20;
-      a1[49] = *(_DWORD *)(v20 + 4);
-      v22 = *(_DWORD *)(v20 + 8);
-      if ( v22 <= (unsigned __int16)KeNumberNodes )
+      *((_BYTE *)a1 + 192) = *(_BYTE *)v17;
+      a1[49] = *(_DWORD *)(v17 + 4);
+      v19 = *(_DWORD *)(v17 + 8);
+      if ( v19 <= (unsigned __int16)KeNumberNodes )
       {
-        a1[43] = v22;
-        if ( (*(_DWORD *)(v20 + 20) & 1) != 0 )
+        a1[43] = v19;
+        if ( (*(_DWORD *)(v17 + 20) & 1) != 0 )
         {
           *a1 |= 0x2000000u;
         }

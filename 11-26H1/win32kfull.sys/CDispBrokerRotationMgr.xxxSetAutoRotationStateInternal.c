@@ -13,18 +13,17 @@ __int64 __fastcall CDispBrokerRotationMgr::xxxSetAutoRotationStateInternal(CDisp
 {
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v4; // rbx
   unsigned int v5; // edi
-  __int64 v6; // r8
-  _BYTE v8[8]; // [rsp+30h] [rbp-38h] BYREF
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v9; // [rsp+38h] [rbp-30h] BYREF
+  _BYTE v7[8]; // [rsp+30h] [rbp-38h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v8; // [rsp+38h] [rbp-30h] BYREF
   GUID ActivityId; // [rsp+40h] [rbp-28h] BYREF
 
-  v8[0] = 0;
+  v7[0] = 0;
   ActivityId = 0LL;
   EtwActivityIdControl(3u, &ActivityId);
-  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 75LL, 0LL, (__int64)&v9, (__int64)v8);
-  v4 = v9;
+  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 75LL, 0LL, (__int64)&v8, (__int64)v7);
+  v4 = v8;
   v5 = CRotationMgr::xxxSetAutoRotationStateInternal(this, a2);
-  CDispBrokerRotationMgr::RequestAsyncRefreshOrientation(this, v4, v6);
-  CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v8);
+  CDispBrokerRotationMgr::RequestAsyncRefreshOrientation(this, v4);
+  CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v7);
   return v5;
 }

@@ -109,8 +109,8 @@ __int64 __fastcall MiZeroLocalPages(unsigned __int64 a1)
   unsigned __int64 v76; // rbx
   unsigned __int64 v77; // rdi
   __int64 v78; // rax
-  __int64 *v79; // r8
-  __int64 v80; // rdx
+  unsigned __int64 *v79; // r8
+  unsigned __int64 v80; // rdx
   unsigned __int64 v81; // rcx
   __int64 v82; // rax
   __int64 v83; // rax
@@ -660,7 +660,7 @@ LABEL_168:
       v78 = 0LL;
       while ( 1 )
       {
-        v79 = (__int64 *)(v62 + 8 * v78);
+        v79 = (unsigned __int64 *)(v62 + 8 * v78);
         v80 = v76;
         if ( (unsigned __int64)v79 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v79 <= 0xFFFFF6FB7DBED7F8uLL )
         {
@@ -671,7 +671,7 @@ LABEL_168:
               v80 |= 0x8000000000000000uLL;
             }
             *v79 = v80;
-            MiWritePteShadow((__int64)v79, v80);
+            MiWritePteShadow((__int64)v79);
             goto LABEL_180;
           }
           if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

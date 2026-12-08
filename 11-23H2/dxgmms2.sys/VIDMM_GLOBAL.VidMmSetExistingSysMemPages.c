@@ -16,124 +16,88 @@ __int64 __fastcall VIDMM_GLOBAL::VidMmSetExistingSysMemPages(
         unsigned int a5,
         unsigned __int64 *a6)
 {
-  __int64 v7; // rsi
-  __int64 v8; // r12
-  __int64 v9; // rbx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // rdi
-  DXGFASTMUTEX *v13; // r15
-  __int64 v14; // rbx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  const wchar_t *v17; // r9
+  __int64 v6; // rsi
+  __int64 v7; // r12
+  __int64 v8; // rbx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // rdi
+  DXGFASTMUTEX *v12; // r15
+  __int64 v13; // rcx
+  __int64 v14; // r8
   PVOID Pool2; // rax
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  unsigned int v21; // ebx
-  char *v23; // rdx
-  __int64 v24; // r8
-  signed __int64 v25; // rcx
-  __int64 v26; // rbx
-  __int64 v27; // rdi
-  __int64 v28; // rcx
-  __int64 v29; // r8
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  unsigned int v18; // ebx
+  char *v20; // rdx
+  __int64 v21; // r8
+  signed __int64 v22; // rcx
 
-  v7 = a4;
-  v8 = a3;
-  v9 = **a2;
-  if ( (*(_DWORD *)(v9 + 72) & 0x8000) == 0 )
+  v6 = a4;
+  v7 = a3;
+  v8 = **a2;
+  if ( (*(_DWORD *)(v8 + 72) & 0x8000) == 0 )
   {
     WdLogSingleEntry1(1LL, (__int64)a2);
-    DxgkLogInternalTriageEvent(
-      v10,
-      0x40000LL,
-      v11,
-      (__int64)L"Invalid allocation type for the operation. 0x%p",
-      (__int64)a2,
-      0LL,
-      0LL,
-      0LL);
+LABEL_20:
+    DxgkLogInternalTriageEvent(v9, 0x40000LL, v10);
     return 3221225485LL;
   }
-  v12 = *(_QWORD *)(v9 + 8) >> 12;
-  if ( a5 >= (unsigned int)v12 || (unsigned int)v12 - a5 < a4 )
+  v11 = *(_QWORD *)(v8 + 8) >> 12;
+  if ( a5 >= (unsigned int)v11 || (unsigned int)v11 - a5 < a4 )
   {
-    v26 = (unsigned int)v12;
-    v27 = a4;
-    WdLogSingleEntry3(1LL, a5, a4, (unsigned int)v26);
-    DxgkLogInternalTriageEvent(
-      v28,
-      0x40000LL,
-      v29,
-      (__int64)L"Invalid allocation offset 0x%I64x 0x%I64x 0x%I64x",
-      a5,
-      v27,
-      v26,
-      0LL);
-    return 3221225485LL;
+    WdLogSingleEntry3(1LL, a5, a4, (unsigned int)v11);
+    goto LABEL_20;
   }
-  v13 = (DXGFASTMUTEX *)(v9 + 296);
-  DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)(v9 + 296));
-  if ( *(_DWORD *)(v9 + 600) )
+  v12 = (DXGFASTMUTEX *)(v8 + 296);
+  DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)(v8 + 296));
+  if ( *(_DWORD *)(v8 + 600) )
   {
-    if ( *(_QWORD *)(v9 + 592) )
+    if ( *(_QWORD *)(v8 + 592) )
     {
       goto LABEL_11;
     }
   }
-  else if ( *(_QWORD *)(v9 + 592) )
+  else if ( *(_QWORD *)(v8 + 592) )
   {
-    v14 = 2569LL;
     WdLogSingleEntry1(1LL, 2569LL);
-    v17 = L"Invalid call to VidMmSetExistingSysMemPages";
 LABEL_13:
-    DxgkLogInternalTriageEvent(v15, 0x40000LL, v16, (__int64)v17, v14, 0LL, 0LL, 0LL);
-    v21 = -1073741811;
+    DxgkLogInternalTriageEvent(v13, 0x40000LL, v14);
+    v18 = -1073741811;
     goto LABEL_14;
   }
-  *(_DWORD *)(v9 + 600) = 0;
-  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v8 + 8LL * (unsigned int)v12, '17iV');
-  *(_QWORD *)(v9 + 592) = Pool2;
+  *(_DWORD *)(v8 + 600) = 0;
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v7 + 8LL * (unsigned int)v11, '17iV');
+  *(_QWORD *)(v8 + 592) = Pool2;
   if ( !Pool2 )
   {
     WdLogSingleEntry1(1LL, 2580LL);
-    DxgkLogInternalTriageEvent(
-      v19,
-      0x40000LL,
-      v20,
-      (__int64)L"Failed to allocated ExistingSysMemGpaRanges",
-      2580LL,
-      0LL,
-      0LL,
-      0LL);
-    v21 = -1073741801;
+    DxgkLogInternalTriageEvent(v16, 0x40000LL, v17);
+    v18 = -1073741801;
 LABEL_14:
-    DXGFASTMUTEX::Release(v13);
-    return v21;
+    DXGFASTMUTEX::Release(v12);
+    return v18;
   }
 LABEL_11:
-  *(_DWORD *)(v9 + 600) += v7;
-  if ( *(_DWORD *)(v9 + 600) > (unsigned int)v12 )
+  *(_DWORD *)(v8 + 600) += v6;
+  if ( *(_DWORD *)(v8 + 600) > (unsigned int)v11 )
   {
-    v14 = 2589LL;
     WdLogSingleEntry1(1LL, 2589LL);
-    v17 = L"Too many GPA range initializations";
     goto LABEL_13;
   }
-  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v9 + 296));
-  v23 = (char *)(v8 + *(_QWORD *)(v9 + 592) + 8LL * a5);
-  if ( (_DWORD)v7 )
+  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v8 + 296));
+  v20 = (char *)(v7 + *(_QWORD *)(v8 + 592) + 8LL * a5);
+  if ( (_DWORD)v6 )
   {
-    v24 = v7;
-    v25 = (char *)a6 - v23;
+    v21 = v6;
+    v22 = (char *)a6 - v20;
     do
     {
-      *(_QWORD *)v23 = *(_QWORD *)&v23[v25];
-      v23 += 8;
-      --v24;
+      *(_QWORD *)v20 = *(_QWORD *)&v20[v22];
+      v20 += 8;
+      --v21;
     }
-    while ( v24 );
+    while ( v21 );
   }
   return 0LL;
 }

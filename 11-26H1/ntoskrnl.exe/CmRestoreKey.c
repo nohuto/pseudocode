@@ -206,8 +206,8 @@ LABEL_172:
   memset(&v97[2], 0, 24);
   v11 = CmpCreateHive(
           &BugCheckParameter3,
-          (HANDLE)2,
-          0x8000LL,
+          2u,
+          0x8000u,
           0,
           0LL,
           (__int64)v97,

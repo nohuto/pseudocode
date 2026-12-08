@@ -68,6 +68,6 @@ LABEL_11:
     v8 = *v9;
   }
   ExReleaseAutoExpandPushLockShared(v10, 0LL);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v8;
 }

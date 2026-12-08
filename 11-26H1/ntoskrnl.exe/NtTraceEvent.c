@@ -99,31 +99,32 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
   __int64 v69; // rax
   unsigned __int16 v70; // dx
   unsigned __int16 v71; // dx
-  unsigned int v72; // [rsp+80h] [rbp-108h] BYREF
+  __int64 v72; // [rsp+38h] [rbp-150h]
+  unsigned int v73; // [rsp+80h] [rbp-108h] BYREF
   volatile void *Address; // [rsp+88h] [rbp-100h]
-  unsigned int v74; // [rsp+90h] [rbp-F8h]
-  volatile void *v75; // [rsp+98h] [rbp-F0h] BYREF
-  __int64 *v76; // [rsp+A0h] [rbp-E8h]
-  int v77; // [rsp+A8h] [rbp-E0h]
-  unsigned __int16 v78; // [rsp+ACh] [rbp-DCh]
-  __int16 v79; // [rsp+B0h] [rbp-D8h]
-  __int64 v80; // [rsp+B8h] [rbp-D0h]
-  __int64 v81; // [rsp+C0h] [rbp-C8h]
-  unsigned int v82; // [rsp+C8h] [rbp-C0h]
-  int v83; // [rsp+CCh] [rbp-BCh]
-  unsigned int v84; // [rsp+D0h] [rbp-B8h]
-  int v85; // [rsp+D4h] [rbp-B4h]
-  unsigned int v86; // [rsp+D8h] [rbp-B0h]
-  unsigned int v87; // [rsp+DCh] [rbp-ACh]
-  int v88; // [rsp+E0h] [rbp-A8h]
-  char *v89; // [rsp+E8h] [rbp-A0h]
-  volatile void *v90; // [rsp+F0h] [rbp-98h]
-  volatile void *v91; // [rsp+F8h] [rbp-90h]
-  char *v92; // [rsp+100h] [rbp-88h]
-  volatile void *v93; // [rsp+108h] [rbp-80h]
+  unsigned int v75; // [rsp+90h] [rbp-F8h]
+  volatile void *v76; // [rsp+98h] [rbp-F0h] BYREF
+  __int64 *v77; // [rsp+A0h] [rbp-E8h]
+  int v78; // [rsp+A8h] [rbp-E0h]
+  unsigned __int16 v79; // [rsp+ACh] [rbp-DCh]
+  __int16 v80; // [rsp+B0h] [rbp-D8h]
+  __int64 v81; // [rsp+B8h] [rbp-D0h]
+  __int64 v82; // [rsp+C0h] [rbp-C8h]
+  unsigned int v83; // [rsp+C8h] [rbp-C0h]
+  int v84; // [rsp+CCh] [rbp-BCh]
+  unsigned int v85; // [rsp+D0h] [rbp-B8h]
+  int v86; // [rsp+D4h] [rbp-B4h]
+  unsigned int v87; // [rsp+D8h] [rbp-B0h]
+  unsigned int v88; // [rsp+DCh] [rbp-ACh]
+  int v89; // [rsp+E0h] [rbp-A8h]
+  char *v90; // [rsp+E8h] [rbp-A0h]
+  volatile void *v91; // [rsp+F0h] [rbp-98h]
+  volatile void *v92; // [rsp+F8h] [rbp-90h]
+  char *v93; // [rsp+100h] [rbp-88h]
+  volatile void *v94; // [rsp+108h] [rbp-80h]
   PVOID Destination[2]; // [rsp+110h] [rbp-78h] BYREF
-  __int128 v95; // [rsp+120h] [rbp-68h] BYREF
-  __int128 v96; // [rsp+130h] [rbp-58h]
+  __int128 v96; // [rsp+120h] [rbp-68h] BYREF
+  __int128 v97; // [rsp+130h] [rbp-58h]
 
   v5 = FieldSize;
   PreviousMode = KeGetCurrentThread()->PreviousMode;
@@ -140,7 +141,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
       ULong64FromUser = (volatile void *)*((_QWORD *)Fields + 11);
     }
     Address = ULong64FromUser;
-    v93 = ULong64FromUser;
+    v94 = ULong64FromUser;
     if ( PreviousMode )
     {
       ULongFromUser = RtlReadULongFromUser((unsigned int *)Fields + 21);
@@ -149,8 +150,8 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
     {
       ULongFromUser = *((_DWORD *)Fields + 21);
     }
-    v72 = ULongFromUser;
-    v86 = ULongFromUser;
+    v73 = ULongFromUser;
+    v87 = ULongFromUser;
     if ( PreviousMode )
     {
       UShortFromUser = RtlReadUShortFromUser((unsigned __int16 *)Fields + 41);
@@ -159,7 +160,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
     {
       UShortFromUser = *((_WORD *)Fields + 41);
     }
-    v81 = UShortFromUser;
+    v82 = UShortFromUser;
     if ( PreviousMode )
     {
       v13 = RtlReadULongFromUser((unsigned int *)Fields + 28);
@@ -168,15 +169,15 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
     {
       v13 = *((_DWORD *)Fields + 28);
     }
-    v74 = v13;
-    v87 = v13;
+    v75 = v13;
+    v88 = v13;
     if ( PreviousMode )
     {
       RtlReadULong64FromUser((__int64)Fields + 48);
       RtlReadUCharFromUser((__int64)Fields + 44);
     }
     v14 = 0LL;
-    v89 = 0LL;
+    v90 = 0LL;
     if ( PreviousMode )
     {
       UCharFromUser = RtlReadUCharFromUser((__int64)Fields + 80);
@@ -188,21 +189,21 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
     if ( UCharFromUser )
     {
       v14 = (char *)Fields + 96;
-      v89 = (char *)Fields + 96;
+      v90 = (char *)Fields + 96;
     }
     Destination[0] = 0LL;
     v16 = ObReferenceObjectByHandle(TraceHandle, 0x800u, EtwpRegistrationObjectType, 1, Destination, 0LL);
     if ( v16 >= 0 )
     {
       v17 = (__int16 *)Destination[0];
-      v75 = 0LL;
+      v76 = 0LL;
       v18 = *((_QWORD *)Destination[0] + 4);
-      v80 = v18;
+      v81 = v18;
       v19 = (__int64 *)*((_QWORD *)Destination[0] + 5);
-      v76 = v19;
+      v77 = v19;
       v20 = Flags >> 31;
-      v95 = 0LL;
       v96 = 0LL;
+      v97 = 0LL;
       v21 = (PVOID)((*((_QWORD *)Destination[0] + 14) + 28LL) & -(__int64)(*((_QWORD *)Destination[0] + 14) != 0LL));
       Destination[0] = v21;
       v22 = v17[50];
@@ -212,21 +213,21 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                 v18,
                 v22,
                 v20,
-                v81,
-                v74,
+                v82,
+                v75,
                 (__int64)Fields,
                 v14,
-                v72,
+                v73,
                 Address,
-                (__int64)&v95,
+                (__int64)&v96,
                 0LL,
                 v17[49],
                 v21,
-                (unsigned __int64 *)&v75,
+                (unsigned __int64 *)&v76,
                 PreviousMode);
         v21 = Destination[0];
-        v18 = v80;
-        v19 = v76;
+        v18 = v81;
+        v19 = v77;
       }
       v23 = v17[51];
       if ( v23 )
@@ -235,44 +236,44 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                 v18,
                 v23,
                 v20,
-                v81,
-                v74,
+                v82,
+                v75,
                 (__int64)Fields,
                 v14,
-                v72,
+                v73,
                 Address,
-                (__int64)&v95,
+                (__int64)&v96,
                 (__int64)v19,
                 v17[49],
                 v21,
-                (unsigned __int64 *)&v75,
+                (unsigned __int64 *)&v76,
                 PreviousMode);
       }
-      v24 = v80;
-      if ( *(_QWORD *)(v80 + 656) )
+      v24 = v81;
+      if ( *(_QWORD *)(v81 + 656) )
       {
-        v95 = 0LL;
         v96 = 0LL;
+        v97 = 0LL;
         v70 = v17[52];
         if ( v70 )
         {
           v16 = EtwpWriteUserEvent(
-                  *(_QWORD *)(v80 + 656),
+                  *(_QWORD *)(v81 + 656),
                   v70,
                   v20,
                   0,
-                  v74,
+                  v75,
                   (__int64)Fields,
                   v14,
-                  v72,
+                  v73,
                   Address,
-                  (__int64)&v95,
+                  (__int64)&v96,
                   0LL,
                   v17[49],
                   Destination[0],
-                  (unsigned __int64 *)&v75,
+                  (unsigned __int64 *)&v76,
                   PreviousMode);
-          v24 = v80;
+          v24 = v81;
         }
         v71 = v17[53];
         if ( v71 )
@@ -282,16 +283,16 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                   v71,
                   v20,
                   0,
-                  v74,
+                  v75,
                   (__int64)Fields,
                   v14,
-                  v72,
+                  v73,
                   Address,
-                  (__int64)&v95,
-                  v76[82],
+                  (__int64)&v96,
+                  v77[82],
                   v17[49],
                   Destination[0],
-                  (unsigned __int64 *)&v75,
+                  (unsigned __int64 *)&v76,
                   PreviousMode);
         }
       }
@@ -305,7 +306,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
     {
       case 0x400u:
         v31 = (__int64 *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
-        v76 = v31;
+        v77 = v31;
         v32 = (unsigned __int16)TraceHandle;
         v33 = 0;
         if ( (_WORD)v32 != 0xFFFF )
@@ -321,19 +322,20 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
           if ( PreviousMode == 1 )
           {
             ProbeForRead(Fields, v5 + 32, 4u);
-            v92 = (char *)Fields + 32;
-            v78 = RtlReadUShortFromUser((unsigned __int16 *)Fields + 3);
+            v93 = (char *)Fields + 32;
+            v79 = RtlReadUShortFromUser((unsigned __int16 *)Fields + 3);
             Destination[0] = (char *)Fields + 32;
             Destination[1] = (PVOID)(unsigned int)v5;
+            LOBYTE(v72) = 1;
             EtwpLogSystemEventUnsafe(
-              (__int64)v76,
+              (__int64)v77,
               (__int64)Destination,
               (__int64)KeGetCurrentThread(),
               v33,
               1u,
-              v78,
+              v79,
               Flags & 0xC00F00FF | 0x3100,
-              1);
+              v72);
             return 0;
           }
           return STATUS_NOT_SUPPORTED;
@@ -358,7 +360,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
         {
           v39 = (volatile void *)*((_QWORD *)Fields + 11);
         }
-        v91 = v39;
+        v92 = v39;
         if ( PreviousMode )
         {
           v40 = RtlReadULongFromUser((unsigned int *)Fields + 21);
@@ -367,7 +369,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
         {
           v40 = *((_DWORD *)Fields + 21);
         }
-        v84 = v40;
+        v85 = v40;
         if ( PreviousMode )
         {
           v41 = RtlReadULongFromUser((unsigned int *)Fields + 28);
@@ -376,7 +378,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
         {
           v41 = *((_DWORD *)Fields + 28);
         }
-        v85 = v41;
+        v86 = v41;
         if ( PreviousMode )
         {
           RtlReadULong64FromUser((__int64)Fields + 48);
@@ -412,8 +414,8 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
           {
             v42 = (volatile void *)*((_QWORD *)Fields + 11);
           }
-          v75 = v42;
-          v90 = v42;
+          v76 = v42;
+          v91 = v42;
           if ( PreviousMode )
           {
             v43 = RtlReadULongFromUser((unsigned int *)Fields + 21);
@@ -422,8 +424,8 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
           {
             v43 = *((_DWORD *)Fields + 21);
           }
-          v74 = v43;
-          v82 = v43;
+          v75 = v43;
+          v83 = v43;
           if ( PreviousMode )
           {
             v44 = RtlReadULongFromUser((unsigned int *)Fields + 28);
@@ -433,7 +435,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
             v44 = *((_DWORD *)Fields + 28);
           }
           LODWORD(Address) = v44;
-          v83 = v44;
+          v84 = v44;
           if ( PreviousMode )
           {
             RtlReadULong64FromUser((__int64)Fields + 48);
@@ -454,16 +456,16 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
               v16 = EtwpAccessCheck((PSECURITY_DESCRIPTOR)GuidEntryByGuid[9], 0x800u, 0LL);
               if ( v16 >= 0 )
               {
-                LOWORD(v72) = 0;
+                LOWORD(v73) = 0;
                 CurrentThread = KeGetCurrentThread();
                 --CurrentThread->KernelApcDisable;
                 v50 = (AutoBoost *)KeAbPreAcquire((__int64)(v47 + 83), 0LL, 0LL, v66);
                 v52 = v50;
-                v76 = (__int64 *)v50;
+                v77 = (__int64 *)v50;
                 if ( _interlockedbittestandset64((volatile signed __int32 *)v47 + 166, 0LL) )
                 {
                   ExfAcquirePushLockExclusiveEx(v47 + 83, v50, (struct _KTHREAD *)(v47 + 83));
-                  v52 = (AutoBoost *)v76;
+                  v52 = (AutoBoost *)v77;
                 }
                 if ( v52 )
                 {
@@ -478,7 +480,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                   }
                 }
                 v47[84] = KeGetCurrentThread();
-                EtwpUpdateEnableMask((__int64)v47, 0, 0, 1, &v72);
+                EtwpUpdateEnableMask((__int64)v47, 0, 0, 1, &v73);
                 v47[84] = 0LL;
                 _m_prefetchw(v47 + 83);
                 v53 = v47[83];
@@ -496,14 +498,14 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                 v67 = Flags >> 31;
                 v16 = EtwpWriteUserEvent(
                         (__int64)v47,
-                        v72,
+                        v73,
                         v67,
                         0,
                         (int)Address,
                         (__int64)Fields,
                         0LL,
-                        v74,
                         v75,
+                        v76,
                         0LL,
                         0LL,
                         0,
@@ -512,16 +514,16 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                         PreviousMode);
                 if ( v47[82] )
                 {
-                  LOWORD(v72) = 0;
+                  LOWORD(v73) = 0;
                   v56 = KeGetCurrentThread();
                   --v56->KernelApcDisable;
                   v57 = (AutoBoost *)KeAbPreAcquire((__int64)(v47 + 83), 0LL, 0LL, v68);
                   v59 = v57;
-                  v76 = (__int64 *)v57;
+                  v77 = (__int64 *)v57;
                   if ( _interlockedbittestandset64((volatile signed __int32 *)v47 + 166, 0LL) )
                   {
                     ExfAcquirePushLockExclusiveEx(v47 + 83, v57, (struct _KTHREAD *)(v47 + 83));
-                    v59 = (AutoBoost *)v76;
+                    v59 = (AutoBoost *)v77;
                   }
                   if ( v59 )
                   {
@@ -536,7 +538,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                     }
                   }
                   v47[84] = KeGetCurrentThread();
-                  EtwpUpdateEnableMask(v47[82], 0, 1, 1, &v72);
+                  EtwpUpdateEnableMask(v47[82], 0, 1, 1, &v73);
                   v47[84] = 0LL;
                   _m_prefetchw(v47 + 83);
                   v60 = v47[83];
@@ -553,14 +555,14 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
                   KeLeaveCriticalRegion();
                   v16 = EtwpWriteUserEvent(
                           v47[82],
-                          v72,
+                          v73,
                           v67,
                           0,
                           (int)Address,
                           (__int64)Fields,
                           0LL,
-                          v74,
                           v75,
+                          v76,
                           0LL,
                           0LL,
                           0,
@@ -578,7 +580,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
         }
         return STATUS_INVALID_PARAMETER;
       case 0x600u:
-        LOBYTE(v72) = 0;
+        LOBYTE(v73) = 0;
         v64 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 104);
         v48 = 1;
         if ( (((_WORD)TraceHandle + 1) & 0xFFFE) != 0 )
@@ -594,7 +596,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
         {
           return STATUS_INVALID_HANDLE;
         }
-        v69 = EtwpOpenLogger(v65, v64, PreviousMode, (char *)&v72);
+        v69 = EtwpOpenLogger(v65, v64, PreviousMode, (char *)&v73);
         if ( !v69 )
         {
           return STATUS_INVALID_HANDLE;
@@ -612,7 +614,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
         {
           v16 = STATUS_INVALID_PARAMETER;
         }
-        EtwpCloseLogger((unsigned int)Address, v64, v72);
+        EtwpCloseLogger((unsigned int)Address, v64, v73);
         return v16;
       case 0x800u:
         v34 = (((int)Flags >> 31) & 0xFFF60000) - 1072365568;
@@ -628,8 +630,8 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
         return STATUS_INVALID_PARAMETER;
     }
   }
-  v76 = (__int64 *)TraceHandle;
-  v75 = 0LL;
+  v77 = (__int64 *)TraceHandle;
+  v76 = 0LL;
   if ( FieldSize != 40 )
   {
     return STATUS_INVALID_PARAMETER;
@@ -641,29 +643,29 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
   Address = Fields;
   ProbeForRead(Fields, FieldSize, 4u);
   v26 = RtlReadULongFromUser((unsigned int *)Address + 6);
-  v77 = v26;
+  v78 = v26;
   v27 = RtlReadUShortFromUser((unsigned __int16 *)Address + 2);
-  v79 = v27;
+  v80 = v27;
   v28 = (char *)Address + 32;
   if ( (Flags & 0x80000000) != 0 )
   {
-    RtlCopyFromUser(&v75, v28, 4uLL);
+    RtlCopyFromUser(&v76, v28, 4uLL);
     v26 |= 0x80u;
-    v77 = v26;
+    v78 = v26;
   }
   else
   {
-    RtlCopyFromUser(&v75, v28, 8uLL);
+    RtlCopyFromUser(&v76, v28, 8uLL);
   }
   v29 = RtlReadULongFromUser((unsigned int *)Address + 7);
   v30 = v29;
   if ( v29 > 0x10000 )
   {
     v16 = STATUS_INVALID_PARAMETER;
-    v88 = -1073741811;
+    v89 = -1073741811;
     return v16;
   }
-  ProbeForRead(v75, v29, 1u);
-  HIDWORD(v76) = v30;
-  return EtwpTraceMessageVa((unsigned __int64)v76, v26 | 0x40u, (int *)Address + 2, v27, (__int64)v75, 1u);
+  ProbeForRead(v76, v29, 1u);
+  HIDWORD(v77) = v30;
+  return EtwpTraceMessageVa((unsigned __int64)v77, v26 | 0x40u, (int *)Address + 2, v27, (__int64)v76, 1);
 }

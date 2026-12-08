@@ -42,7 +42,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetPinButton::I
   {
     v14 = a3;
     v6 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId(a2, v16);
-    v15[0] = (PVOID)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v6, v6);
+    v15[0] = (PVOID)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v6);
     v15[1] = *(PVOID *)(v7 + 16);
     winrt::hstring::operator=((volatile signed __int32 **)(a1 + 248), (__int64)v15);
     std::wstring::_Tidy_deallocate((__int64)v16);

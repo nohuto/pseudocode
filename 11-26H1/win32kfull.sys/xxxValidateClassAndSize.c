@@ -16,14 +16,7 @@
  *     xxxDefWindowProc
  */
 
-__int64 __fastcall xxxValidateClassAndSize(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4,
-        __int16 a5,
-        int a6,
-        _QWORD *a7)
+__int64 __fastcall xxxValidateClassAndSize(__int64 a1, __int64 a2, int a3, int a4, __int16 a5, int a6, _QWORD *a7)
 {
   __int64 v8; // r10
   __int16 v9; // ax
@@ -32,42 +25,32 @@ __int64 __fastcall xxxValidateClassAndSize(
   unsigned int v13; // ebx
   __int64 v14; // r14
   __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rax
-  int v23; // edi
-  int v24; // ebx
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // rax
+  int v19; // edi
+  int v20; // ebx
+  __int64 v21; // rcx
+  unsigned int v22; // ebx
+  __int64 v23; // rdx
+  __int64 v24; // rdx
   __int64 v25; // rcx
-  unsigned int v26; // ebx
+  __int64 v26; // rbx
   __int64 v27; // rdx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // r9
-  __int64 v34; // rbx
-  __int64 v35; // rdx
-  __int64 v36; // rcx
-  __int64 v37; // r8
-  __int64 v38; // r9
-  __int64 v39; // r12
-  __int64 v40; // r15
-  __int64 v41; // rdx
+  __int64 v28; // rcx
+  __int64 v29; // r12
+  __int64 v30; // r15
+  __int64 v31; // rdx
   unsigned int j; // ecx
-  __int64 v43; // rcx
-  size_t v44; // rdi
-  __int64 v45; // rdx
-  volatile void *v46; // rbx
-  __int64 v47; // rax
-  __int64 v48; // rax
-  __int64 v49; // rdx
-  __int64 v50; // rdx
-  __int64 v51; // rdx
+  __int64 v33; // rcx
+  size_t v34; // rdi
+  __int64 v35; // rdx
+  volatile void *v36; // rbx
+  __int64 v37; // rax
+  __int64 v38; // rax
+  __int64 v39; // rdx
+  __int64 v40; // rdx
+  __int64 v41; // rdx
   unsigned int i; // ecx
   ULONG_PTR BugCheckParameter2[4]; // [rsp+20h] [rbp-48h] BYREF
 
@@ -95,18 +78,18 @@ __int64 __fastcall xxxValidateClassAndSize(
     }
     *(_WORD *)(v8 + 42) = 4096;
     v11 = *(_DWORD *)(*(_QWORD *)(a1 + 40) + 248LL);
-    v12 = *(unsigned __int16 *)(W32GetUserSessionState(53248LL, a2, a3, a4) + 72444);
+    v12 = *(unsigned __int16 *)(W32GetUserSessionState(53248LL, a2) + 72444);
     v13 = v12 + v11;
     v14 = (a5 & 0x2FFFu) - 666;
-    v19 = *(_QWORD *)(W32GetUserSessionState(v12, v15, v16, v17) + 21040);
-    if ( v13 >= *(unsigned __int16 *)(v19 + 2 * v14 + 328) )
+    v17 = *(_QWORD *)(W32GetUserSessionState(v12, v15) + 21040);
+    if ( v13 >= *(unsigned __int16 *)(v17 + 2 * v14 + 328) )
     {
-      v51 = *(_QWORD *)(a1 + 280);
-      if ( v51 )
+      v41 = *(_QWORD *)(a1 + 280);
+      if ( v41 )
       {
         for ( i = 0; i < *(_DWORD *)(*(_QWORD *)(a1 + 40) + 248LL); ++i )
         {
-          if ( *(_BYTE *)(i + v51) )
+          if ( *(_BYTE *)(i + v41) )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2710);
             break;
@@ -117,35 +100,35 @@ __int64 __fastcall xxxValidateClassAndSize(
     }
     else
     {
-      v22 = *(_QWORD *)(a1 + 40);
-      v23 = *(_DWORD *)(v22 + 248);
-      v24 = *(_DWORD *)(v22 + 200);
-      v25 = *(unsigned __int16 *)(W32GetUserSessionState(v19, v18, v20, v21) + 72444);
-      v26 = v23 + v25 + v24;
-      v31 = *(_QWORD *)(W32GetUserSessionState(v25, v27, v28, v29) + 21040);
-      if ( v26 < *(unsigned __int16 *)(v31 + 2 * v14 + 328) )
+      v18 = *(_QWORD *)(a1 + 40);
+      v19 = *(_DWORD *)(v18 + 248);
+      v20 = *(_DWORD *)(v18 + 200);
+      v21 = *(unsigned __int16 *)(W32GetUserSessionState(v17, v16) + 72444);
+      v22 = v19 + v21 + v20;
+      v25 = *(_QWORD *)(W32GetUserSessionState(v21, v23) + 21040);
+      if ( v22 < *(unsigned __int16 *)(v25 + 2 * v14 + 328) )
       {
         goto LABEL_12;
       }
-      v34 = *(_QWORD *)(W32GetUserSessionState(v31, v30, v32, v33) + 21040);
-      v39 = *(unsigned __int16 *)(v34 + 2 * v14 + 328)
-          - (unsigned int)*(unsigned __int16 *)(W32GetUserSessionState(v36, v35, v37, v38) + 72444);
-      v40 = Win32AllocPoolZInit(v39, 1937208149LL);
-      if ( !v40 )
+      v26 = *(_QWORD *)(W32GetUserSessionState(v25, v24) + 21040);
+      v29 = *(unsigned __int16 *)(v26 + 2 * v14 + 328)
+          - (unsigned int)*(unsigned __int16 *)(W32GetUserSessionState(v28, v27) + 72444);
+      v30 = Win32AllocPoolZInit(v29, 1937208149LL);
+      if ( !v30 )
       {
         goto LABEL_12;
       }
       PtiCurrent();
       Win32RawLockedItemNoCleanup<_ACCESS_ALLOWED_ACE,0>::Win32RawLockedItemNoCleanup<_ACCESS_ALLOWED_ACE,0>(
         BugCheckParameter2,
-        v40,
+        v30,
         (__int64)Win32FreePool);
-      v41 = *(_QWORD *)(a1 + 280);
-      if ( v41 )
+      v31 = *(_QWORD *)(a1 + 280);
+      if ( v31 )
       {
         for ( j = 0; j < *(_DWORD *)(*(_QWORD *)(a1 + 40) + 248LL); ++j )
         {
-          if ( *(_BYTE *)(j + v41) )
+          if ( *(_BYTE *)(j + v31) )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2623);
             break;
@@ -155,15 +138,15 @@ __int64 __fastcall xxxValidateClassAndSize(
         *(_QWORD *)(a1 + 280) = 0LL;
       }
       *(_DWORD *)(*(_QWORD *)(a1 + 40) + 248LL) = 0;
-      v43 = *(_QWORD *)(a1 + 40);
-      v44 = *(unsigned int *)(v43 + 200);
-      if ( (_DWORD)v44 )
+      v33 = *(_QWORD *)(a1 + 40);
+      v34 = *(unsigned int *)(v33 + 200);
+      if ( (_DWORD)v34 )
       {
-        v46 = xxxClientAllocWindowClassExtraBytes((unsigned int)v44, v41);
-        if ( !v46 || (v43 = *(_QWORD *)(a1 + 40), (*(_WORD *)(v43 + 42) & 0xC000) != 0) )
+        v36 = xxxClientAllocWindowClassExtraBytes((unsigned int)v34, v31);
+        if ( !v36 || (v33 = *(_QWORD *)(a1 + 40), (*(_WORD *)(v33 + 42) & 0xC000) != 0) )
         {
 LABEL_23:
-          Win32RawLockedNtObject<tagDESKTOP>::~Win32RawLockedNtObject<tagDESKTOP>((__int64)BugCheckParameter2, v45);
+          Win32RawLockedNtObject<tagDESKTOP>::~Win32RawLockedNtObject<tagDESKTOP>((__int64)BugCheckParameter2, v35);
 LABEL_12:
           *(_WORD *)(*(_QWORD *)(a1 + 40) + 42LL) &= ~0x1000u;
           return 0LL;
@@ -171,20 +154,20 @@ LABEL_12:
       }
       else
       {
-        v46 = 0LL;
+        v36 = 0LL;
       }
-      v47 = *(_QWORD *)(v43 + 296);
-      if ( v47 )
+      v37 = *(_QWORD *)(v33 + 296);
+      if ( v37 )
       {
-        if ( v46 )
+        if ( v36 )
         {
-          RtlCopyVolatileMemory(v46, (const volatile void *)(v47 + v39), v44);
+          RtlCopyVolatileMemory(v36, (const volatile void *)(v37 + v29), v34);
         }
-        v48 = *(_QWORD *)(a1 + 40);
-        v49 = *(_QWORD *)(v48 + 296);
-        *(_QWORD *)(v48 + 296) = v46;
-        *(_DWORD *)(*(_QWORD *)(a1 + 40) + 200LL) = v44;
-        xxxClientFreeWindowClassExtraBytes(a1, v49);
+        v38 = *(_QWORD *)(a1 + 40);
+        v39 = *(_QWORD *)(v38 + 296);
+        *(_QWORD *)(v38 + 296) = v36;
+        *(_DWORD *)(*(_QWORD *)(a1 + 40) + 200LL) = v34;
+        xxxClientFreeWindowClassExtraBytes(a1, v39);
         if ( (*(_WORD *)(*(_QWORD *)(a1 + 40) + 42LL) & 0xC000) != 0 )
         {
           goto LABEL_23;
@@ -192,13 +175,13 @@ LABEL_12:
       }
       else
       {
-        *(_QWORD *)(v43 + 296) = v46;
-        *(_DWORD *)(*(_QWORD *)(a1 + 40) + 200LL) = v44;
+        *(_QWORD *)(v33 + 296) = v36;
+        *(_DWORD *)(*(_QWORD *)(a1 + 40) + 200LL) = v34;
       }
       Win32RawLockedItemBase<void,0,1,1,1>::UnlockWorker(BugCheckParameter2, 0LL, 0);
-      *(_QWORD *)(a1 + 280) = v40;
-      *(_DWORD *)(*(_QWORD *)(a1 + 40) + 248LL) = v39;
-      Win32RawLockedNtObject<tagDESKTOP>::~Win32RawLockedNtObject<tagDESKTOP>((__int64)BugCheckParameter2, v50);
+      *(_QWORD *)(a1 + 280) = v30;
+      *(_DWORD *)(*(_QWORD *)(a1 + 40) + 248LL) = v29;
+      Win32RawLockedNtObject<tagDESKTOP>::~Win32RawLockedNtObject<tagDESKTOP>((__int64)BugCheckParameter2, v40);
     }
     *(_WORD *)(*(_QWORD *)(a1 + 40) + 42LL) = a5;
     *(_WORD *)(*(_QWORD *)(a1 + 40) + 42LL) &= ~0x1000u;

@@ -13,7 +13,7 @@
 __int64 *__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::operator=(
         __int64 *a1)
 {
-  int cchWideChar; // edi
+  signed int cchWideChar; // edi
 
   cchWideChar = MultiByteToWideChar(
                   3u,

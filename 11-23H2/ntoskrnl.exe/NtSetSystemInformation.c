@@ -108,8 +108,8 @@ NTSTATUS NtSetSystemInformation(
   unsigned __int64 v4; // r14
   SYSTEM_INFORMATION_CLASS v5; // ebx
   void *v6; // rsi
-  unsigned int v7; // r13d
-  unsigned int v8; // r9d
+  int v7; // r13d
+  int v8; // r9d
   KPROCESSOR_MODE PreviousMode; // r12
   __int64 v10; // rax
   int updated; // edi

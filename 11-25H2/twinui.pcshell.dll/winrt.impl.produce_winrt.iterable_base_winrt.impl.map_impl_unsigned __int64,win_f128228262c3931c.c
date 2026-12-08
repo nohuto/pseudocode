@@ -21,14 +21,10 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::map_im
   *a2 = 0LL;
   winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
     &v8,
-    (a1 - 16) & ((unsigned __int128)-(__int128)a1 >> 64),
-    a1 - 16,
-    a1);
+    (a1 - 16) & ((unsigned __int128)-(__int128)a1 >> 64));
   v5 = winrt::iterable_base<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<unsigned __int64,winrt::hstring>,winrt::impl::collection_version>::iterator::Current(
          (_QWORD *)(v4 & -(__int64)(v3 != 0)),
-         &v8,
-         v4,
-         -v3);
+         &v8);
   v6 = *v5;
   *v5 = 0LL;
   *a2 = v6;

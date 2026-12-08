@@ -167,9 +167,9 @@ void __fastcall KiCaptureTotalCyclesCurrentThread(struct _KPRCB *a1, __int64 a2)
         {
           v77 = *(_QWORD *)(v8 + 200);
           InternalData = HalpTimerGetInternalData(v8);
-          if ( *(__int64 (**)(__int64))(v8 + 112) == HalpHpetQueryCounter )
+          if ( *(__int64 (**)())(v8 + 112) == HalpHpetQueryCounter )
           {
-            Counter = HalpHpetQueryCounter(InternalData);
+            Counter = HalpHpetQueryCounter();
           }
           else
           {
@@ -361,9 +361,9 @@ LABEL_77:
     {
       v65 = *(_QWORD *)(v8 + 200);
       v66 = HalpTimerGetInternalData(v8);
-      if ( *(__int64 (**)(__int64))(v8 + 112) == HalpHpetQueryCounter )
+      if ( *(__int64 (**)())(v8 + 112) == HalpHpetQueryCounter )
       {
-        v67 = HalpHpetQueryCounter(v66);
+        v67 = HalpHpetQueryCounter();
       }
       else
       {

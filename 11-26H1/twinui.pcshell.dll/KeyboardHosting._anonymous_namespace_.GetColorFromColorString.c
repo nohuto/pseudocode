@@ -45,7 +45,7 @@ __int64 __fastcall KeyboardHosting::_anonymous_namespace_::GetColorFromColorStri
   {
     while ( 1 )
     {
-      v5 = std::wstring::find((__int64)a1, (__int64)L",", v3);
+      v5 = std::wstring::find((__int64)a1, (__int64)L",");
       *(_OWORD *)String = 0LL;
       v19 = 0LL;
       if ( v5 == -1 )

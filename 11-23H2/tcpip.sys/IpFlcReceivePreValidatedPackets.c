@@ -32,12 +32,12 @@ void __fastcall IpFlcReceivePreValidatedPackets(__int64 a1, NET_BUFFER_LIST *a2)
   __int64 v15; // r9
   signed __int32 v16; // eax
   char *v17; // rdi
-  unsigned int v18; // eax
+  int v18; // eax
   __int64 AddressInAddressSet; // r15
   volatile signed __int32 *NextHopInFwdCacheOrRouteTable; // rax
   __int64 v21; // rcx
   NET_BUFFER_LIST *Alignment; // r14
-  unsigned int v23; // r8d
+  int v23; // r8d
   unsigned __int8 v24; // r9
   _BYTE *v25; // r8
   int v26; // eax
@@ -93,12 +93,12 @@ void __fastcall IpFlcReceivePreValidatedPackets(__int64 a1, NET_BUFFER_LIST *a2)
   __int64 v76; // rcx
   signed __int32 v77; // eax
   char *v78; // rdi
-  unsigned int v79; // eax
+  int v79; // eax
   int v80; // r12d
   volatile signed __int32 *v81; // rax
   __int64 v82; // rcx
   __int64 v83; // rdi
-  unsigned int v84; // r8d
+  int v84; // r8d
   _BYTE *v85; // r12
   _BYTE *v86; // r11
   char v87; // al
@@ -146,7 +146,7 @@ void __fastcall IpFlcReceivePreValidatedPackets(__int64 a1, NET_BUFFER_LIST *a2)
   NET_BUFFER_LIST *v129; // [rsp+70h] [rbp-118h]
   NET_BUFFER_LIST *v130; // [rsp+78h] [rbp-110h]
   unsigned int v131; // [rsp+80h] [rbp-108h]
-  unsigned int v132; // [rsp+84h] [rbp-104h]
+  int v132; // [rsp+84h] [rbp-104h]
   unsigned int v133; // [rsp+88h] [rbp-100h]
   int v134; // [rsp+8Ch] [rbp-FCh]
   ULONG DataOffsetDelta; // [rsp+90h] [rbp-F8h]

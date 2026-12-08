@@ -20,7 +20,7 @@ void __fastcall vSolidLine(
   int v5; // r14d
   __int64 v6; // r10
   __int64 v7; // r11
-  __int64 v9; // r9
+  unsigned int v9; // r9d
   struct _PATHOBJ *v11; // r13
   int *v12; // r8
   unsigned int v13; // ebx
@@ -67,7 +67,7 @@ void __fastcall vSolidLine(
   v5 = *((_DWORD *)a1 + 24);
   v6 = *((_QWORD *)a1 + 10);
   v7 = *((_QWORD *)a1 + 79);
-  v9 = *((unsigned int *)a1 + 22);
+  v9 = *((_DWORD *)a1 + 22);
   v38 = (__int64)a2;
   v37 = 0LL;
   v11 = a2;
@@ -99,7 +99,7 @@ LABEL_15:
   }
   if ( (unsigned int)(v5 - 5) >= 2 )
   {
-    if ( (unsigned int)Feature_3739898168__private_IsEnabledDeviceUsageNoInline((__int64)a1, (__int64)a2, 0LL, v9) )
+    if ( (unsigned int)Feature_3739898168__private_IsEnabledDeviceUsageNoInline() )
     {
       v38 = 0x103C8F2ACLL;
       v39 = v5;
@@ -110,7 +110,7 @@ LABEL_15:
     {
       return;
     }
-    LODWORD(v9) = v30;
+    v9 = v30;
     v12 = 0LL;
     v6 = v35;
     v7 = v34;

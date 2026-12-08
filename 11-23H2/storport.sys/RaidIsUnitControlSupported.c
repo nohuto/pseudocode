@@ -65,7 +65,7 @@ char __fastcall RaidIsUnitControlSupported(__int64 a1, int a2)
     {
       *v11 = 15;
     }
-    if ( (int)RaCallMiniportUnitControl(v10, 0LL, (__int64)v11) >= 0 )
+    if ( (int)RaCallMiniportUnitControl(v10) >= 0 )
     {
       *(_BYTE *)(v2 + 584) |= 8u;
       return *(_BYTE *)(v4 + v2 + 592);

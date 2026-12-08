@@ -62,7 +62,7 @@ LABEL_11:
       Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease(&v18);
       goto LABEL_12;
     }
-    HolographicPositioner::_FindViewHostItem((__int64)this, &v17, v18);
+    HolographicPositioner::_FindViewHostItem((__int64)this, &v17);
     v12 = v17;
     if ( v17 )
     {

@@ -95,7 +95,7 @@ void __fastcall MiPostInsertVad(__int64 a1, __int64 a2, unsigned __int64 a3)
     CurrentThread = KeGetCurrentThread();
     v8 = v6 + 104;
     --CurrentThread->SpecialApcDisable;
-    v9 = KeAbPreAcquire(v6 + 104, 0LL, 0LL);
+    v9 = KeAbPreAcquire(v6 + 104, 0LL);
     v11 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 104), 0LL) )
     {

@@ -29,18 +29,18 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   _DWORD *v13; // r10
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_00d0f427_ebb3_4304_b6f8_ae4fa0fa7c20)
-      || InlineIsEqualGUID(v6, &GUID_f230b678_5fc3_49f4_94b4_afdc0ef9fa13, v7, v8 + 8) )
+      || InlineIsEqualGUID(v6, &GUID_f230b678_5fc3_49f4_94b4_afdc0ef9fa13) )
     {
       *v7 = v8;
       CanCastTo = 0;
     }
     else
     {
-      if ( InlineIsEqualGUID(v10, &GUID_5b0d0ad4_9dcd_48c0_bfa0_7a407d50664d, v7, v8 + 8)
-        || InlineIsEqualGUID(v11, &GUID_2f9d0040_3b91_4ca6_937a_02bdf036be95, v7, v12 + 8) )
+      if ( InlineIsEqualGUID(v10, &GUID_5b0d0ad4_9dcd_48c0_bfa0_7a407d50664d)
+        || InlineIsEqualGUID(v11, &GUID_2f9d0040_3b91_4ca6_937a_02bdf036be95) )
       {
         *v7 = v12;
         CanCastTo = 0;
@@ -49,8 +49,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CFlowBase>>::CanCastTo(
                       v12 + 8,
-                      v13,
-                      (__int64)v7);
+                      v13);
       }
       if ( CanCastTo < 0 )
       {

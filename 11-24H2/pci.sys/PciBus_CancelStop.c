@@ -21,6 +21,6 @@ __int64 __fastcall PciBus_CancelStop(__int64 a1, __int64 a2, __int64 a3)
   {
     *(_QWORD *)(v4 + 312) = 1LL;
   }
-  PciCancelStateTransition(a3, 3, 0);
+  PciCancelStateTransition(a3, 3);
   return 0LL;
 }

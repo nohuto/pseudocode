@@ -39,25 +39,26 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
   __int64 *v12; // rax
   int v13; // eax
   const char *v14; // r9
-  __int128 v15; // [rsp+20h] [rbp-68h] BYREF
-  int v16[4]; // [rsp+30h] [rbp-58h] BYREF
-  __int64 v17; // [rsp+40h] [rbp-48h]
+  int v15[2]; // [rsp+20h] [rbp-68h] BYREF
+  int v16; // [rsp+28h] [rbp-60h]
+  int v17[4]; // [rsp+30h] [rbp-58h] BYREF
+  __int64 v18; // [rsp+40h] [rbp-48h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
-  volatile signed __int32 *v19; // [rsp+90h] [rbp+8h] BYREF
-  int v20; // [rsp+98h] [rbp+10h] BYREF
-  _QWORD *v21; // [rsp+A0h] [rbp+18h]
-  __int64 (__fastcall ***v22)(_QWORD, __int64 *, __int64 *); // [rsp+A8h] [rbp+20h] BYREF
+  volatile signed __int32 *v20; // [rsp+90h] [rbp+8h] BYREF
+  int v21; // [rsp+98h] [rbp+10h] BYREF
+  _QWORD *v22; // [rsp+A0h] [rbp+18h]
+  __int64 (__fastcall ***v23)(_QWORD, __int64 *, __int64 *); // [rsp+A8h] [rbp+20h] BYREF
 
-  v21 = a3;
-  v20 = a2;
+  v22 = a3;
+  v21 = a2;
   v3 = a3;
-  CSnapComponentTelemetry::EndGuidedSnapAssist<enum CSnapAssistControllerBase::GuidedSnapAssistResult &>(&v20);
-  *(_OWORD *)v16 = 0LL;
-  v17 = 0LL;
+  CSnapComponentTelemetry::EndGuidedSnapAssist<enum CSnapAssistControllerBase::GuidedSnapAssistResult &>(&v21);
+  *(_OWORD *)v17 = 0LL;
+  v18 = 0LL;
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 168));
   try
   {
-    v19 = (volatile signed __int32 *)(a1 + 168);
+    v20 = (volatile signed __int32 *)(a1 + 168);
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::ReportUsage(
       (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_GuidedSnapAssistContinuity>::GetImpl'::`2'::impl,
       1u,
@@ -67,9 +68,9 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
     {
       *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::operator->(
                     (volatile signed __int32 **)(a1 + 240),
-                    (__int64 *)&v19)
+                    (__int64 *)&v20)
                + 285) = a2 == 0;
-      tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(&v19);
+      tip2::test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>::~test_data_control<tip2::details::merged_data<_tip_GuidedSnapAssistTest,_tip_GuidedSnapAssistTest>>(&v20);
       tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)(a1 + 240));
     }
     std::deque<tagRECT>::_Tidy((_QWORD *)(a1 + 176));
@@ -88,13 +89,13 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
     v10 = (_DWORD *)v3[1];
     while ( v9 != v10 )
     {
-      LODWORD(v19) = *v9;
+      LODWORD(v20) = *v9;
       std::vector<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>::_Emplace_one_at_back<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>(
-        (__int64)v16,
-        &v19);
+        (__int64)v17,
+        &v20);
       v9 += 2;
     }
-    v11 = (__int64)(*(_QWORD *)&v16[2] - *(_QWORD *)v16) >> 2;
+    v11 = (__int64)(*(_QWORD *)&v17[2] - *(_QWORD *)v17) >> 2;
     if ( (_DWORD)v11 )
     {
       if ( a2 )
@@ -107,21 +108,21 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
             (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
             v8);
         }
-        LODWORD(v19) = 2;
+        LODWORD(v20) = 2;
       }
       else
       {
-        LODWORD(v19) = v11 != 1;
+        LODWORD(v20) = v11 != 1;
       }
-      *(_QWORD *)&v15 = *(_QWORD *)v16;
-      DWORD2(v15) = (__int64)(*(_QWORD *)&v16[2] - *(_QWORD *)v16) >> 2;
+      *(_QWORD *)v15 = *(_QWORD *)v17;
+      v16 = (__int64)(*(_QWORD *)&v17[2] - *(_QWORD *)v17) >> 2;
       winrt::make<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs,enum winrt::Windows::Internal::Shell::WindowSnapping::SnapAssistUsage &,winrt::array_view<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId const>>(
-        &v22,
-        (__int64)&v19,
-        &v15);
+        &v23,
+        (__int64)&v20,
+        (__int64)v15);
       v12 = winrt::Windows::Foundation::IUnknown::as<Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistCompletedArgs>(
-              &v22,
-              &v19);
+              &v23,
+              &v20);
       v13 = Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistController *,Windows::Internal::Shell::WindowSnapping::GuidedSnapAssistCompletedArgs *>,Microsoft::WRL::InvokeModeOptions<-2>>::InvokeAll<CSnapAssistControllerBase *,Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistCompletedArgs *>(
               a1 + 144,
               a1,
@@ -133,15 +134,15 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
           791LL,
           (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
           (const char *)(unsigned int)v13,
-          v15);
+          v15[0]);
       }
-      if ( v19 )
+      if ( v20 )
       {
-        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v19);
+        winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v20);
       }
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v22);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v23);
     }
-    std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((__int64)v16);
+    std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((__int64)v17);
   }
   catch ( ... )
   {
@@ -150,7 +151,7 @@ void __fastcall CSnapAssistControllerBase::EndGuidedSnapAssist(__int64 a1, int a
       (void *)0x31A,
       (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapassistcontroller.cpp",
       v14);
-    v3 = v21;
+    v3 = v22;
   }
   std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>::~_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>((__int64)v3);
 }

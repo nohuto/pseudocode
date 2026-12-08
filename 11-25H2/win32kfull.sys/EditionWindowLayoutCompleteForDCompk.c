@@ -15,37 +15,36 @@ __int64 __fastcall EditionWindowLayoutCompleteForDCompk(Gre::Base *a1)
 {
   unsigned int v2; // ebx
   __int64 v3; // rdx
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // rax
-  char v8; // [rsp+38h] [rbp+10h] BYREF
-  int v9; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v4; // rcx
+  __int64 v5; // rax
+  char v7; // [rsp+38h] [rbp+10h] BYREF
+  int v8; // [rsp+40h] [rbp+18h] BYREF
 
   v2 = 0;
   if ( (unsigned int)Feature_SynchronizedLayoutPublicApi__private_IsEnabledDeviceUsageNoInline() )
   {
-    ReEnterLeaveCritIfNotOwnedAtAll::ReEnterLeaveCritIfNotOwnedAtAll((ReEnterLeaveCritIfNotOwnedAtAll *)&v8, v3);
-    v9 = 0;
-    v2 = GreWindowLayoutComplete(a1, &v9);
+    ReEnterLeaveCritIfNotOwnedAtAll::ReEnterLeaveCritIfNotOwnedAtAll((ReEnterLeaveCritIfNotOwnedAtAll *)&v7);
+    v8 = 0;
+    v2 = GreWindowLayoutComplete(a1, &v8);
     if ( v2 )
     {
-      if ( v9 )
+      if ( v8 )
       {
-        v6 = HMValidateHandleNoSecure((int)a1, 1);
-        if ( v6 )
+        v5 = HMValidateHandleNoSecure((int)a1, 1);
+        if ( v5 )
         {
-          v5 = *(_QWORD *)(v6 + 40);
-          v4 = *(_WORD *)(v5 + 42) & 0x2FFF;
-          if ( (_DWORD)v4 != 669 )
+          v4 = *(_QWORD *)(v5 + 40);
+          v3 = *(_WORD *)(v4 + 42) & 0x2FFF;
+          if ( (_DWORD)v3 != 669 )
           {
-            HandleAsyncResizeComplete(v6);
+            HandleAsyncResizeComplete(v5);
           }
         }
       }
     }
-    if ( v8 )
+    if ( v7 )
     {
-      UserSessionSwitchLeaveCrit(v5, v4);
+      UserSessionSwitchLeaveCrit(v4, v3);
     }
   }
   else

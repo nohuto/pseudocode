@@ -430,7 +430,7 @@ LABEL_60:
       }
       goto LABEL_73;
     }
-    v14 = WfpAleMarshalFqbnValue(*(_QWORD *)(*(_QWORD *)(v31 + 8) + 32LL), v64, v27, 1LL);
+    v14 = WfpAleMarshalFqbnValue(*(_QWORD *)(*(_QWORD *)(v31 + 8) + 32LL), v64);
     if ( !v14 )
     {
       v27 = (void *)v53;

@@ -115,42 +115,41 @@ int Windows::Data::_bond_enumerators::LunarCalendarLanguageType::_dynamic_initia
   unsigned __int64 v85; // rax
   void *v86; // rax
   void *v87; // rcx
-  _QWORD *v88; // rax
-  _QWORD *v89; // rcx
-  __int64 **v90; // rax
-  __int64 v91; // rcx
-  __int64 v92; // r8
+  _QWORD *v88; // rcx
+  __int64 **v89; // rax
+  __int64 v90; // rcx
+  __int64 v91; // r8
   void *Src[3]; // [rsp+28h] [rbp-89h] BYREF
-  unsigned __int64 v95; // [rsp+40h] [rbp-71h]
-  unsigned __int64 v96; // [rsp+48h] [rbp-69h]
-  int v97; // [rsp+50h] [rbp-61h]
-  void *v98; // [rsp+58h] [rbp-59h] BYREF
+  unsigned __int64 v94; // [rsp+40h] [rbp-71h]
+  unsigned __int64 v95; // [rsp+48h] [rbp-69h]
+  int v96; // [rsp+50h] [rbp-61h]
+  void *v97; // [rsp+58h] [rbp-59h] BYREF
   void *Block; // [rsp+60h] [rbp-51h] BYREF
-  void *v100; // [rsp+68h] [rbp-49h] BYREF
-  int v101; // [rsp+70h] [rbp-41h] BYREF
-  _QWORD v102[5]; // [rsp+78h] [rbp-39h] BYREF
-  __int64 v103[3]; // [rsp+A0h] [rbp-11h] BYREF
-  _BYTE v104[6]; // [rsp+B8h] [rbp+7h] BYREF
-  __int64 v105; // [rsp+BEh] [rbp+Dh]
-  __int16 v106; // [rsp+C6h] [rbp+15h]
-  __int64 v107; // [rsp+C8h] [rbp+17h]
-  __int64 v108; // [rsp+D0h] [rbp+1Fh]
+  void *v99; // [rsp+68h] [rbp-49h] BYREF
+  int v100; // [rsp+70h] [rbp-41h] BYREF
+  _QWORD v101[5]; // [rsp+78h] [rbp-39h] BYREF
+  __int64 v102[3]; // [rsp+A0h] [rbp-11h] BYREF
+  _BYTE v103[6]; // [rsp+B8h] [rbp+7h] BYREF
+  __int64 v104; // [rsp+BEh] [rbp+Dh]
+  __int16 v105; // [rsp+C6h] [rbp+15h]
+  __int64 v106; // [rsp+C8h] [rbp+17h]
+  __int64 v107; // [rsp+D0h] [rbp+1Fh]
 
-  v101 = 0;
-  v106 = 0;
-  v107 = 7LL;
-  v108 = 15LL;
-  qmemcpy(v104, "Defaul", sizeof(v104));
-  v105 = (unsigned __int8)aDefault_0[6];
+  v100 = 0;
+  v105 = 0;
+  v106 = 7LL;
+  v107 = 15LL;
+  qmemcpy(v103, "Defaul", sizeof(v103));
+  v104 = (unsigned __int8)aDefault_0[6];
   v0 = boost::assign::map_list_of<std::string,enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource>(
-         v102,
-         v104,
-         &v101);
+         v101,
+         v103,
+         &v100);
   *(_OWORD *)&Src[1] = 0LL;
-  v95 = 4LL;
-  v96 = 15LL;
+  v94 = 4LL;
+  v95 = 15LL;
   strcpy((char *)&Src[1], "None");
-  v97 = 1;
+  v96 = 1;
   Src[0] = &Src[1];
   SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete((void *)1);
   v2 = v0[2];
@@ -230,11 +229,11 @@ LABEL_17:
   v17 = (void *)v0[1];
   if ( v17 )
   {
-    v98 = (void *)(8LL * v0[2]);
+    v97 = (void *)(8LL * v0[2]);
     Block = v17;
-    if ( (unsigned __int64)v98 >= 0x1000 )
+    if ( (unsigned __int64)v97 >= 0x1000 )
     {
-      std::_Adjust_manually_vector_aligned(&Block, (unsigned __int64 *)&v98);
+      std::_Adjust_manually_vector_aligned(&Block, (unsigned __int64 *)&v97);
       v17 = Block;
     }
     operator delete(v17);
@@ -255,14 +254,14 @@ LABEL_25:
   *(_OWORD *)v21 = 0LL;
   *(_QWORD *)(v21 + 16) = 0LL;
   *(_QWORD *)(v21 + 24) = 0LL;
-  v22 = v95;
+  v22 = v94;
   v23 = &Src[1];
-  if ( v96 > 0xF )
+  if ( v95 > 0xF )
   {
     v23 = (void **)Src[1];
   }
   v24 = 0x7FFFFFFFFFFFFFFFLL;
-  if ( v95 > 0x7FFFFFFFFFFFFFFFLL )
+  if ( v94 > 0x7FFFFFFFFFFFFFFFLL )
   {
     std::_Xlen_string();
   }
@@ -306,34 +305,34 @@ LABEL_44:
   *(_QWORD *)(v21 + 24) = v25;
   memcpy_0(v27, v23, v22 + 1);
 LABEL_45:
-  *(_DWORD *)(v21 + 32) = v97;
+  *(_DWORD *)(v21 + 32) = v96;
   ++v0[4];
-  if ( v96 > 0xF )
+  if ( v95 > 0xF )
   {
-    Src[0] = (void *)(v96 + 1);
+    Src[0] = (void *)(v95 + 1);
     v28 = Src[1];
-    v100 = Src[1];
-    if ( v96 + 1 >= 0x1000 )
+    v99 = Src[1];
+    if ( v95 + 1 >= 0x1000 )
     {
-      std::_Adjust_manually_vector_aligned(&v100, (unsigned __int64 *)Src);
-      v28 = v100;
+      std::_Adjust_manually_vector_aligned(&v99, (unsigned __int64 *)Src);
+      v28 = v99;
     }
     operator delete(v28);
   }
-  v95 = 0LL;
-  v96 = 15LL;
+  v94 = 0LL;
+  v95 = 15LL;
   LOBYTE(Src[1]) = 0;
   SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete(&Src[1]);
   *(_OWORD *)&Src[1] = 0LL;
-  v95 = 0LL;
-  v96 = 15LL;
+  v94 = 0LL;
+  v95 = 15LL;
   Src[1] = operator new(32LL);
-  v95 = 17LL;
-  v96 = 31LL;
+  v94 = 17LL;
+  v95 = 31LL;
   strcpy((char *)Src[1], "SimplifiedChinese");
   LOBYTE(v29) = aSimplifiedchin_0[16];
-  v97 = 2;
-  v98 = &Src[1];
+  v96 = 2;
+  v97 = &Src[1];
   SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete(v29);
   v30 = v0[2];
   if ( v30 <= v0[4] + 1LL )
@@ -410,11 +409,11 @@ LABEL_65:
         v49 = (void *)v0[1];
         if ( v49 )
         {
-          v100 = (void *)(8LL * v0[2]);
+          v99 = (void *)(8LL * v0[2]);
           Src[0] = v49;
-          if ( (unsigned __int64)v100 >= 0x1000 )
+          if ( (unsigned __int64)v99 >= 0x1000 )
           {
-            std::_Adjust_manually_vector_aligned(Src, (unsigned __int64 *)&v100);
+            std::_Adjust_manually_vector_aligned(Src, (unsigned __int64 *)&v99);
             v49 = Src[0];
           }
           operator delete(v49);
@@ -440,19 +439,19 @@ LABEL_73:
   *(_OWORD *)v53 = 0LL;
   *(_QWORD *)(v53 + 16) = 0LL;
   *(_QWORD *)(v53 + 24) = 0LL;
-  v54 = v95;
+  v54 = v94;
   v55 = &Src[1];
-  if ( v96 > 0xF )
+  if ( v95 > 0xF )
   {
     v55 = (void **)Src[1];
   }
-  if ( v95 > 0x7FFFFFFFFFFFFFFFLL )
+  if ( v94 > 0x7FFFFFFFFFFFFFFFLL )
   {
     std::_Xlen_string();
   }
-  if ( v95 <= 0xF )
+  if ( v94 <= 0xF )
   {
-    *(_QWORD *)(v53 + 16) = v95;
+    *(_QWORD *)(v53 + 16) = v94;
     *(_QWORD *)(v53 + 24) = 15LL;
     *(_OWORD *)v53 = *(_OWORD *)v55;
     goto LABEL_93;
@@ -491,33 +490,33 @@ LABEL_92:
   *(_QWORD *)(v53 + 24) = v56;
   memcpy_0(v58, v55, v54 + 1);
 LABEL_93:
-  *(_DWORD *)(v53 + 32) = v97;
+  *(_DWORD *)(v53 + 32) = v96;
   ++v0[4];
-  if ( v96 > 0xF )
+  if ( v95 > 0xF )
   {
-    Block = (void *)(v96 + 1);
+    Block = (void *)(v95 + 1);
     v59 = Src[1];
-    v98 = Src[1];
-    if ( v96 + 1 >= 0x1000 )
+    v97 = Src[1];
+    if ( v95 + 1 >= 0x1000 )
     {
-      std::_Adjust_manually_vector_aligned(&v98, (unsigned __int64 *)&Block);
-      v59 = v98;
+      std::_Adjust_manually_vector_aligned(&v97, (unsigned __int64 *)&Block);
+      v59 = v97;
     }
     operator delete(v59);
   }
-  v95 = 0LL;
-  v96 = 15LL;
+  v94 = 0LL;
+  v95 = 15LL;
   LOBYTE(Src[1]) = 0;
   SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete(&Src[1]);
   *(_OWORD *)&Src[1] = 0LL;
-  v95 = 0LL;
-  v96 = 15LL;
+  v94 = 0LL;
+  v95 = 15LL;
   Src[1] = operator new(32LL);
-  v95 = 18LL;
-  v96 = 31LL;
+  v94 = 18LL;
+  v95 = 31LL;
   strcpy((char *)Src[1], "TraditionalChinese");
-  v97 = 3;
-  v98 = &Src[1];
+  v96 = 3;
+  v97 = &Src[1];
   SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete((void *)*(unsigned __int16 *)"se");
   v60 = v0[2];
   if ( v60 <= v0[4] + 1LL )
@@ -595,11 +594,11 @@ LABEL_113:
         if ( v79 )
         {
           Src[0] = (void *)(8LL * v0[2]);
-          v100 = v79;
+          v99 = v79;
           if ( Src[0] >= (void *)0x1000 )
           {
-            std::_Adjust_manually_vector_aligned(&v100, (unsigned __int64 *)Src);
-            v79 = v100;
+            std::_Adjust_manually_vector_aligned(&v99, (unsigned __int64 *)Src);
+            v79 = v99;
           }
           operator delete(v79);
         }
@@ -623,13 +622,13 @@ LABEL_121:
   *(_OWORD *)v82 = 0LL;
   *(_QWORD *)(v82 + 16) = 0LL;
   *(_QWORD *)(v82 + 24) = 0LL;
-  v83 = v95;
+  v83 = v94;
   v84 = &Src[1];
-  if ( v96 > 0xF )
+  if ( v95 > 0xF )
   {
     v84 = (void **)Src[1];
   }
-  if ( v95 > 0x7FFFFFFFFFFFFFFFLL )
+  if ( v94 > 0x7FFFFFFFFFFFFFFFLL )
   {
     std::_Xlen_string();
   }
@@ -672,36 +671,35 @@ LABEL_140:
   *(_QWORD *)(v82 + 24) = v24;
   memcpy_0(v86, v84, v83 + 1);
 LABEL_141:
-  *(_DWORD *)(v82 + 32) = v97;
+  *(_DWORD *)(v82 + 32) = v96;
   ++v0[4];
-  if ( v96 > 0xF )
+  if ( v95 > 0xF )
   {
-    v98 = (void *)(v96 + 1);
+    v97 = (void *)(v95 + 1);
     v87 = Src[1];
     Block = Src[1];
-    if ( v96 + 1 >= 0x1000 )
+    if ( v95 + 1 >= 0x1000 )
     {
-      std::_Adjust_manually_vector_aligned(&Block, (unsigned __int64 *)&v98);
+      std::_Adjust_manually_vector_aligned(&Block, (unsigned __int64 *)&v97);
       v87 = Block;
     }
     operator delete(v87);
   }
-  v95 = 0LL;
-  v96 = 15LL;
+  v94 = 0LL;
+  v95 = 15LL;
   LOBYTE(Src[1]) = 0;
   SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete(&Src[1]);
-  v88 = boost::assign_detail::converter<boost::assign_detail::generic_list<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>,std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>>::end(
-          v0,
-          v103);
-  v90 = (__int64 **)boost::assign_detail::converter<boost::assign_detail::generic_list<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>,std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>>::begin(
-                      v89,
-                      &Src[1],
-                      (__int64)v88);
+  boost::assign_detail::converter<boost::assign_detail::generic_list<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>,std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>>::end(
+    v0,
+    v102);
+  v89 = (__int64 **)boost::assign_detail::converter<boost::assign_detail::generic_list<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>,std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>>::begin(
+                      v88,
+                      &Src[1]);
   std::map<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>::map<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>(
-    v91,
     v90,
-    v92);
-  boost::assign_detail::generic_list<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>::~generic_list<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>((__int64)v102);
-  std::string::_Tidy_deallocate((__int64)v104);
+    v89,
+    v91);
+  boost::assign_detail::generic_list<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>::~generic_list<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>((__int64)v101);
+  std::string::_Tidy_deallocate((__int64)v103);
   return atexit(Windows::Data::_bond_enumerators::LunarCalendarLanguageType::_dynamic_atexit_destructor_for___name_to_value_LunarCalendarLanguageType__);
 }

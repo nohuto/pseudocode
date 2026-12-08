@@ -97,7 +97,7 @@ __int64 __fastcall MiCopyOnWrite(
   unsigned int v29; // r13d
   bool v30; // zf
   unsigned __int64 v31; // r13
-  unsigned int v32; // r14d
+  __int16 v32; // r14
   __int64 v33; // r8
   int v34; // eax
   unsigned __int64 v35; // rbx
@@ -326,7 +326,7 @@ LABEL_27:
       *(_QWORD *)v26 |= 1uLL;
     }
     MiSetPfnModified(v26, 1);
-    MiFinalizePageAttribute(v26, (unsigned __int8)BYTE2(*(_DWORD *)(v8 + 32)) >> 6, 1LL);
+    MiFinalizePageAttribute(v26, (unsigned __int8)BYTE2(*(_DWORD *)(v8 + 32)) >> 6, 1);
     *(_QWORD *)(v26 + 24) = *(_QWORD *)(v26 + 24) & 0xC000000000000000uLL | 1;
     v51 = *(_DWORD *)(v26 + 32);
     HIBYTE(v51) ^= (HIBYTE(v51) ^ EffectivePagePriorityThread) & 7;
@@ -412,7 +412,7 @@ LABEL_46:
               _InterlockedExchange64(a2, v35);
               if ( MiPteInShadowRange((unsigned __int64)a2) )
               {
-                MiWritePteShadow((__int64)a2, v35);
+                MiWritePteShadow((__int64)a2);
               }
               MiFlushSingleTbEntry(v31 & 0xFFFFFFFFFFFFF000uLL, v61, v58);
             }

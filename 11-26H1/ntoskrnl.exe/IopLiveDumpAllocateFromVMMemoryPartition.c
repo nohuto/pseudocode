@@ -84,10 +84,7 @@ PVOID __fastcall IopLiveDumpAllocateFromVMMemoryPartition(__int64 a1, SIZE_T a2,
     {
       v13[1] = 4LL;
       v13[0] = &v12;
-      IopLiveDumpTrace(
-        (__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_BUFFER_ALLOCATION_FROM_VM_MEMORY_PARTITION_FAILURE,
-        1LL,
-        (__int64)v13);
+      IopLiveDumpTrace();
     }
     if ( (unsigned int)dword_140E06D80 > 5 && tlgKeywordOn((__int64)&dword_140E06D80, 0x400000000000LL) )
     {

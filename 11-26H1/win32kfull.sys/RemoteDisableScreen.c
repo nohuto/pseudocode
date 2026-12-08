@@ -32,7 +32,7 @@ __int64 __fastcall RemoteDisableScreen(__int64 a1, _QWORD *a2, __int64 a3, _DWOR
   v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(a1, (_DWORD)WPP_GLOBAL_Control, a3);
+    UserSessionState = W32GetUserSessionState(a1, WPP_GLOBAL_Control);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v9,

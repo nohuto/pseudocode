@@ -12,13 +12,11 @@ __int64 __fastcall xxxBroadcastDisplaySettingsChange(__int64 a1, int a2, __int64
 {
   __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
   __int64 UserSessionState; // rax
   __int64 result; // rax
 
   EtwTraceChangeDisplayModeBroadcast(0LL);
-  UserSessionState = W32GetUserSessionState(v8, v7, v9, v10);
+  UserSessionState = W32GetUserSessionState(v8, v7);
   result = xxxBroadcastMessageEx(
              *(struct tagWND **)(*(_QWORD *)(a1 + 8) + 24LL),
              0x7Eu,

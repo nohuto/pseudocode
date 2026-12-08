@@ -14,7 +14,7 @@ __int64 __fastcall CmpInitializeSystemHive(__int64 a1, __int64 a2, __int64 a3, _
 {
   _OWORD *Pool; // rbx
   __int64 result; // rax
-  __int64 v9; // r8
+  unsigned int v9; // r8d
   int Hive; // eax
   int v11; // ecx
   int v12; // edi
@@ -29,14 +29,14 @@ __int64 __fastcall CmpInitializeSystemHive(__int64 a1, __int64 a2, __int64 a3, _
   {
     return 3221225626LL;
   }
-  v9 = 18LL;
+  v9 = 18;
   if ( CmBugcheckRecoveryEnabled )
   {
-    v9 = 33554450LL;
+    v9 = 33554450;
   }
   Hive = CmpCreateHive(
            BugCheckParameter3,
-           (HANDLE)1,
+           1u,
            v9,
            2u,
            *(_QWORD *)(a1 + 168),

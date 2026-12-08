@@ -13,7 +13,7 @@ unsigned __int64 __fastcall MiPickClusterForMappedFileFault(
         __int64 *a1,
         __int64 a2,
         __int64 a3,
-        __int64 a4,
+        unsigned __int64 a4,
         unsigned int a5,
         __int64 a6,
         unsigned __int64 *a7,
@@ -30,31 +30,30 @@ unsigned __int64 __fastcall MiPickClusterForMappedFileFault(
   __int64 v16; // r8
   __int64 v17; // rdx
   unsigned __int64 v18; // r10
-  unsigned __int64 v19; // rcx
-  unsigned __int64 v20; // rax
-  unsigned __int64 v21; // r15
-  unsigned int v22; // r11d
-  unsigned __int64 v23; // rdx
-  __int64 v24; // rcx
-  unsigned __int64 v25; // rax
-  unsigned __int64 v26; // rcx
-  unsigned __int64 v27; // rdi
+  __int64 v19; // r9
+  unsigned __int64 v20; // rcx
+  unsigned __int64 v21; // rax
+  unsigned __int64 v22; // r15
+  unsigned int v23; // r11d
+  unsigned __int64 v24; // rdx
+  __int64 v25; // rcx
+  unsigned __int64 v26; // rax
+  unsigned __int64 v27; // rcx
+  unsigned __int64 v28; // rdi
   unsigned __int64 i; // r14
-  unsigned __int64 v29; // rdx
+  unsigned __int64 v30; // rdx
   unsigned __int64 result; // rax
-  __int64 v31; // rdx
-  int v32; // ecx
-  unsigned __int64 v33; // rdx
+  __int64 v32; // rdx
+  int v33; // ecx
+  unsigned __int64 v34; // rdx
   struct _LIST_ENTRY *Flink; // r9
-  __int64 v35; // rax
-  __int64 v36; // r9
-  struct _KTHREAD *v37; // [rsp+20h] [rbp-58h]
-  __int64 v38; // [rsp+20h] [rbp-58h]
-  __int64 v39; // [rsp+28h] [rbp-50h]
-  __int64 v40; // [rsp+30h] [rbp-48h]
-  __int64 v44; // [rsp+98h] [rbp+20h]
+  __int64 v36; // rax
+  __int64 v37; // r9
+  struct _KTHREAD *v38; // [rsp+20h] [rbp-58h]
+  __int64 v39; // [rsp+20h] [rbp-58h]
+  __int64 v40; // [rsp+28h] [rbp-50h]
+  __int64 v41; // [rsp+30h] [rbp-48h]
 
-  v44 = a4;
   v8 = *(_QWORD *)(a2 + 208);
   v9 = 0LL;
   v10 = *(_QWORD *)(a2 + 168);
@@ -62,9 +61,9 @@ unsigned __int64 __fastcall MiPickClusterForMappedFileFault(
   v12 = *(_QWORD *)(a2 + 232);
   v13 = 1LL;
   CurrentThread = KeGetCurrentThread();
-  v40 = *(_QWORD *)v8;
-  v39 = v8;
-  v37 = CurrentThread;
+  v41 = *(_QWORD *)v8;
+  v40 = v8;
+  v38 = CurrentThread;
   if ( (v10 & 0x400) == 0 )
   {
     goto LABEL_46;
@@ -83,7 +82,7 @@ unsigned __int64 __fastcall MiPickClusterForMappedFileFault(
     --dword_140C69718;
 LABEL_46:
     i = v12;
-    v21 = v12;
+    v22 = v12;
     goto LABEL_33;
   }
   if ( !(unsigned int)MiSufficientAvailablePages((__int64)a1, 0x140uLL) )
@@ -96,9 +95,9 @@ LABEL_46:
   {
     goto LABEL_46;
   }
-  v18 = v44;
-  a4 = a3;
-  v19 = v44 - 8 + 8 * (*(unsigned int *)(v8 + 44) - (unsigned __int64)(*(_DWORD *)(v8 + 52) & 0x3FFFFFFF));
+  v18 = a4;
+  v19 = a3;
+  v20 = a4 - 8 + 8 * (*(unsigned int *)(v8 + 44) - (unsigned __int64)(*(_DWORD *)(v8 + 52) & 0x3FFFFFFF));
   if ( a3 )
   {
     goto LABEL_11;
@@ -109,158 +108,158 @@ LABEL_46:
     if ( (*(_BYTE *)(v8 + 32) & 4) == 0 )
     {
 LABEL_11:
-      v38 = 8LL * (unsigned int)v17;
-      v20 = v38 + v12 - 8;
-      if ( v19 <= v20 )
+      v39 = 8LL * (unsigned int)v17;
+      v21 = v39 + v12 - 8;
+      if ( v20 <= v21 )
       {
-        v20 = v44 - 8 + 8 * (*(unsigned int *)(v8 + 44) - (unsigned __int64)(*(_DWORD *)(v8 + 52) & 0x3FFFFFFF));
+        v21 = a4 - 8 + 8 * (*(unsigned int *)(v8 + 44) - (unsigned __int64)(*(_DWORD *)(v8 + 52) & 0x3FFFFFFF));
       }
-      v21 = v20;
+      v22 = v21;
       if ( a3 )
       {
         goto LABEL_15;
       }
       goto LABEL_14;
     }
-    v20 = v12 + 56;
-    v38 = 64LL;
-    if ( v19 <= v12 + 56 )
+    v21 = v12 + 56;
+    v39 = 64LL;
+    if ( v20 <= v12 + 56 )
     {
-      v20 = v44 - 8 + 8 * (*(unsigned int *)(v8 + 44) - (unsigned __int64)(*(_DWORD *)(v8 + 52) & 0x3FFFFFFF));
+      v21 = a4 - 8 + 8 * (*(unsigned int *)(v8 + 44) - (unsigned __int64)(*(_DWORD *)(v8 + 52) & 0x3FFFFFFF));
     }
-    v21 = v20;
+    v22 = v21;
   }
   else
   {
     if ( !(_DWORD)v17 )
     {
-      v17 = (unsigned int)(LODWORD(v37[1].WaitListEntry.Flink) + 1);
+      v17 = (unsigned int)(LODWORD(v38[1].WaitListEntry.Flink) + 1);
     }
-    v31 = 8 * v17;
-    v20 = v31 + v12 - 8;
-    v38 = v31;
-    if ( v19 <= v20 )
+    v32 = 8 * v17;
+    v21 = v32 + v12 - 8;
+    v39 = v32;
+    if ( v20 <= v21 )
     {
-      v20 = v44 - 8 + 8 * (*(unsigned int *)(v8 + 44) - (unsigned __int64)(*(_DWORD *)(v8 + 52) & 0x3FFFFFFF));
+      v21 = a4 - 8 + 8 * (*(unsigned int *)(v8 + 44) - (unsigned __int64)(*(_DWORD *)(v8 + 52) & 0x3FFFFFFF));
     }
-    v21 = v20;
+    v22 = v21;
   }
 LABEL_14:
   if ( (v15 & 0x40000000) != 0 )
   {
-    v22 = MiStartingOffset(v39, v12, a5);
+    v23 = MiStartingOffset(v40, v12, a5);
     v16 = a2;
-    a4 = a3;
-    v18 = v44;
-    v32 = v22 & (dword_140C697A0 - 1);
-    if ( v21 > v12 + 8 * (((unsigned __int64)(unsigned int)(dword_140C697A0 - v32) >> 12) - 1) )
+    v19 = a3;
+    v18 = a4;
+    v33 = v23 & (dword_140C697A0 - 1);
+    if ( v22 > v12 + 8 * (((unsigned __int64)(unsigned int)(dword_140C697A0 - v33) >> 12) - 1) )
     {
-      v21 = v12 + 8 * (((unsigned __int64)(unsigned int)(dword_140C697A0 - v32) >> 12) - 1);
+      v22 = v12 + 8 * (((unsigned __int64)(unsigned int)(dword_140C697A0 - v33) >> 12) - 1);
     }
     goto LABEL_16;
   }
 LABEL_15:
-  v22 = 0;
-  v21 = v20;
+  v23 = 0;
+  v22 = v21;
 LABEL_16:
-  if ( v21 > (v12 & 0xFFFFFFFFFFFFF000uLL | 0xFF8) )
+  if ( v22 > (v12 & 0xFFFFFFFFFFFFF000uLL | 0xFF8) )
   {
-    v21 = v12 & 0xFFFFFFFFFFFFF000uLL | 0xFF8;
+    v22 = v12 & 0xFFFFFFFFFFFFF000uLL | 0xFF8;
   }
-  v23 = v21;
-  if ( v21 > v12 )
+  v24 = v22;
+  if ( v22 > v12 )
   {
     do
     {
-      v24 = *(_QWORD *)v23;
-      if ( v23 >= 0xFFFFF6FB7DBED000uLL
-        && v23 <= 0xFFFFF6FB7DBED7F8uLL
+      v25 = *(_QWORD *)v24;
+      if ( v24 >= 0xFFFFF6FB7DBED000uLL
+        && v24 <= 0xFFFFF6FB7DBED7F8uLL
         && (MiFlags & 0x600000) != 0
         && KeGetCurrentThread()->ApcState.Process->AddressPolicy != 1
-        && (v24 & 1) != 0
-        && ((v24 & 0x20) == 0 || (v24 & 0x42) == 0) )
+        && (v25 & 1) != 0
+        && ((v25 & 0x20) == 0 || (v25 & 0x42) == 0) )
       {
         Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
         if ( Flink )
         {
-          v35 = *((_QWORD *)&Flink->Flink + ((v23 >> 3) & 0x1FF));
-          v36 = v24 | 0x20;
-          if ( (v35 & 0x20) == 0 )
+          v36 = *((_QWORD *)&Flink->Flink + ((v24 >> 3) & 0x1FF));
+          v37 = v25 | 0x20;
+          if ( (v36 & 0x20) == 0 )
           {
-            v36 = *(_QWORD *)v23;
+            v37 = *(_QWORD *)v24;
           }
-          v24 = v36;
-          if ( (v35 & 0x42) != 0 )
+          v25 = v37;
+          if ( (v36 & 0x42) != 0 )
           {
-            v24 = v36 | 0x42;
+            v25 = v37 | 0x42;
           }
         }
       }
-      if ( v24 == v10 )
+      if ( v25 == v10 )
       {
         ++v13;
       }
-      else if ( v23 == v21 )
+      else if ( v24 == v22 )
       {
-        v21 -= 8LL;
+        v22 -= 8LL;
       }
-      v23 -= 8LL;
+      v24 -= 8LL;
     }
-    while ( v23 > v12 );
+    while ( v24 > v12 );
     v16 = a2;
-    a4 = a3;
+    v19 = a3;
   }
-  v25 = v21 - v38 + 8;
-  if ( v25 < v18 )
+  v26 = v22 - v39 + 8;
+  if ( v26 < v18 )
   {
-    v25 = v18;
+    v26 = v18;
   }
-  v26 = v12 & 0xFFFFFFFFFFFFF000uLL;
-  if ( v25 >= (v12 & 0xFFFFFFFFFFFFF000uLL) )
+  v27 = v12 & 0xFFFFFFFFFFFFF000uLL;
+  if ( v26 >= (v12 & 0xFFFFFFFFFFFFF000uLL) )
   {
-    v26 = v25;
+    v27 = v26;
   }
-  if ( a4 || (*(_DWORD *)(v16 + 192) & 0x40) != 0 )
+  if ( v19 || (*(_DWORD *)(v16 + 192) & 0x40) != 0 )
   {
-    v27 = v12;
+    v28 = v12;
   }
   else
   {
-    v27 = v26;
-    if ( (*(_DWORD *)(v40 + 56) & 0x40000000) != 0 )
+    v28 = v27;
+    if ( (*(_DWORD *)(v41 + 56) & 0x40000000) != 0 )
     {
-      v33 = ((unsigned __int64)v22 >> 12) & ((unsigned __int64)(unsigned int)(dword_140C697A0 - 1) >> 12);
-      if ( v26 < v12 - 8 * v33 )
+      v34 = ((unsigned __int64)v23 >> 12) & ((unsigned __int64)(unsigned int)(dword_140C697A0 - 1) >> 12);
+      if ( v27 < v12 - 8 * v34 )
       {
-        v27 = v12 - 8 * v33;
+        v28 = v12 - 8 * v34;
       }
     }
   }
-  for ( i = v27; v27 < v12; v27 += 8LL )
+  for ( i = v28; v28 < v12; v28 += 8LL )
   {
-    if ( MI_READ_PTE_LOCK_FREE(v27) == v10 )
+    if ( MI_READ_PTE_LOCK_FREE(v28) == v10 )
     {
       ++v13;
     }
-    else if ( v27 == i )
+    else if ( v28 == i )
     {
       i += 8LL;
     }
   }
   v9 = 0LL;
 LABEL_33:
-  v29 = v13 - 1;
+  v30 = v13 - 1;
   if ( a6 == -1 )
   {
-    v29 = v13;
+    v30 = v13;
   }
-  if ( v29 )
+  if ( v30 )
   {
     if ( a6 == -1 )
     {
       v11 = 3;
     }
-    v9 = MiObtainFaultCharges(a1, v29, v11, a4);
+    v9 = MiObtainFaultCharges(a1, v30, v11);
   }
   result = v9 + 1;
   if ( a6 == -1 )
@@ -268,6 +267,6 @@ LABEL_33:
     result = v9;
   }
   *a7 = i;
-  *a8 = v21;
+  *a8 = v22;
   return result;
 }

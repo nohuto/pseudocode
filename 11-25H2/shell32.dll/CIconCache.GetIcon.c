@@ -162,7 +162,7 @@ LABEL_5:
       --v44;
     }
     while ( v44 );
-    LODWORD(v53) = GetGlobalAssocCounter(v49, 0LL, (__int64)v48);
+    LODWORD(v53) = GetGlobalAssocCounter();
     v50 = (unsigned __int8 *)&v53;
     v51 = 4LL;
     do
@@ -221,7 +221,7 @@ LABEL_5:
       --v33;
     }
     while ( v33 );
-    LODWORD(v53) = GetGlobalAssocCounter(v34, 0LL, (__int64)v32);
+    LODWORD(v53) = GetGlobalAssocCounter();
     v35 = (unsigned __int8 *)&v53;
     do
     {

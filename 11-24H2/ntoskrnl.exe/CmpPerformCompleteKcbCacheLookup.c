@@ -245,7 +245,7 @@ LABEL_6:
       v13 = v16 + 37 * v13;
       v18 = (101027 * (v13 ^ (v13 >> 9))) ^ ((unsigned __int64)(101027 * (v13 ^ (v13 >> 9))) >> 9);
       v19 = (signed __int64 *)(*((_QWORD *)v10 + 206) + 24LL * ((unsigned int)v18 & (*((_DWORD *)v10 + 414) - 1)));
-      v20 = KeAbPreAcquire((__int64)v19, 0LL, 0LL);
+      v20 = KeAbPreAcquire((__int64)v19, 0LL);
       if ( _InterlockedCompareExchange64(v19, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v19, 0, v20, (__int64)v19);
@@ -413,7 +413,7 @@ LABEL_145:
                 }
                 if ( (*(_BYTE *)(v26 + 64) & 2) != 0 )
                 {
-                  v86 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL, 0LL);
+                  v86 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL);
                   CurrentIrql = KeGetCurrentIrql();
                   __writecr8(1uLL);
                   if ( KiIrqlFlags )
@@ -659,7 +659,7 @@ LABEL_200:
       v121 = (unsigned __int64 *)(*(_QWORD *)(v120 + 1648)
                                 + 24
                                 * ((unsigned int)(*(_DWORD *)(v120 + 1656) - 1) & ((101027 * (v119 ^ (v119 >> 9))) ^ ((unsigned __int64)(101027 * (v119 ^ (v119 >> 9))) >> 9))));
-      v122 = KeAbPreAcquire((__int64)v121, 0LL, 0LL);
+      v122 = KeAbPreAcquire((__int64)v121, 0LL);
       v123 = v122;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v121, 0LL) )
       {
@@ -682,7 +682,7 @@ LABEL_200:
         v124 = _InterlockedCompareExchange((volatile signed __int32 *)(v120 + 4232), v124 + 1, v124);
       }
       while ( v125 != v124 );
-      v126 = KeAbPreAcquire(BugCheckParameter4 + 48, 0LL, 0LL);
+      v126 = KeAbPreAcquire(BugCheckParameter4 + 48, 0LL);
       v127 = v126;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter4 + 48), 0LL) )
       {
@@ -705,7 +705,7 @@ LABEL_200:
         {
           v128 = *(_QWORD *)(v138 + 16);
           CmpUnlockKcb(BugCheckParameter4);
-          v139 = KeAbPreAcquire(v128 + 48, 0LL, 0LL);
+          v139 = KeAbPreAcquire(v128 + 48, 0LL);
           v140 = v139;
           if ( _interlockedbittestandset64((volatile signed __int32 *)(v128 + 48), 0LL) )
           {
@@ -717,7 +717,7 @@ LABEL_200:
           }
           v141 = (unsigned __int64 *)(BugCheckParameter2a + 48);
           *(_QWORD *)(v128 + 56) = KeGetCurrentThread();
-          v142 = KeAbPreAcquire((__int64)v141, 0LL, 0LL);
+          v142 = KeAbPreAcquire((__int64)v141, 0LL);
           v143 = v142;
           if ( _interlockedbittestandset64((volatile signed __int32 *)v141, 0LL) )
           {
@@ -879,7 +879,7 @@ LABEL_200:
     v64 = (unsigned __int64 *)(*(_QWORD *)(v63 + 1648)
                              + 24
                              * ((unsigned int)(*(_DWORD *)(v63 + 1656) - 1) & ((101027 * (v62 ^ (v62 >> 9))) ^ ((unsigned __int64)(101027 * (v62 ^ (v62 >> 9))) >> 9))));
-    v65 = KeAbPreAcquire((__int64)v64, 0LL, 0LL);
+    v65 = KeAbPreAcquire((__int64)v64, 0LL);
     v66 = v65;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v64, 0LL) )
     {
@@ -902,7 +902,7 @@ LABEL_200:
       v67 = _InterlockedCompareExchange((volatile signed __int32 *)(v63 + 4232), v67 + 1, v67);
     }
     while ( v68 != v67 );
-    v69 = KeAbPreAcquire(BugCheckParameter4 + 48, 0LL, 0LL);
+    v69 = KeAbPreAcquire(BugCheckParameter4 + 48, 0LL);
     v70 = v69;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter4 + 48), 0LL) )
     {
@@ -922,7 +922,7 @@ LABEL_200:
       {
         v71 = *(_QWORD *)(v92 + 16);
         CmpUnlockKcb(BugCheckParameter4);
-        v93 = KeAbPreAcquire(v71 + 48, 0LL, 0LL);
+        v93 = KeAbPreAcquire(v71 + 48, 0LL);
         v94 = v93;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v71 + 48), 0LL) )
         {
@@ -933,7 +933,7 @@ LABEL_200:
           *((_BYTE *)v94 + 10) = 1;
         }
         *(_QWORD *)(v71 + 56) = KeGetCurrentThread();
-        v95 = KeAbPreAcquire(BugCheckParameter4 + 48, 0LL, 0LL);
+        v95 = KeAbPreAcquire(BugCheckParameter4 + 48, 0LL);
         v96 = v95;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter4 + 48), 0LL) )
         {
@@ -994,7 +994,7 @@ LABEL_200:
         }
         else
         {
-          v77 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL, 0LL);
+          v77 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL);
           v78 = KeGetCurrentIrql();
           __writecr8(1uLL);
           if ( KiIrqlFlags )

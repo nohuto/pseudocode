@@ -14,7 +14,7 @@
  */
 
 std::_Iterator_base12 *__fastcall std::deque<std::wstring>::erase(
-        _QWORD *a1,
+        __int64 *a1,
         std::_Iterator_base12 *a2,
         const struct std::_Iterator_base12 *a3)
 {
@@ -25,49 +25,48 @@ std::_Iterator_base12 *__fastcall std::deque<std::wstring>::erase(
   __int64 v9; // rax
   unsigned __int64 v10; // r14
   __int64 v11; // rdi
-  __int64 v12; // rax
-  __int64 v13; // r8
-  __int64 **v14; // rax
-  __int64 v15; // rcx
-  const struct std::_Iterator_base12 *v16; // r9
-  __int64 v18; // rax
-  __int64 v19; // r8
-  __int64 **v20; // rax
-  const struct std::_Iterator_base12 *v21; // r9
-  __int64 v22; // rax
-  _QWORD v24[3]; // [rsp+20h] [rbp-60h] BYREF
-  __int64 v25; // [rsp+38h] [rbp-48h] BYREF
-  __int64 v26; // [rsp+40h] [rbp-40h]
-  __int64 v27; // [rsp+48h] [rbp-38h]
-  _BYTE v28[24]; // [rsp+50h] [rbp-30h] BYREF
-  _BYTE v29[24]; // [rsp+68h] [rbp-18h] BYREF
+  __int64 **v12; // rax
+  __int64 v13; // rcx
+  const struct std::_Iterator_base12 *v14; // r9
+  __int64 v16; // rcx
+  __int64 **v17; // rax
+  const struct std::_Iterator_base12 *v18; // r9
+  __int64 v19; // rax
+  __int64 v21; // [rsp+20h] [rbp-60h] BYREF
+  __int64 v22; // [rsp+28h] [rbp-58h]
+  __int64 v23; // [rsp+30h] [rbp-50h]
+  __int64 v24; // [rsp+38h] [rbp-48h] BYREF
+  __int64 v25; // [rsp+40h] [rbp-40h]
+  __int64 v26; // [rsp+48h] [rbp-38h]
+  _BYTE v27[24]; // [rsp+50h] [rbp-30h] BYREF
+  _BYTE v28[24]; // [rsp+68h] [rbp-18h] BYREF
 
-  v24[1] = 0LL;
-  v24[2] = *(_QWORD *)(std::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>(
-                         (std::_Iterator_base12 *)&v25,
-                         a3)
-                     + 16);
+  v22 = 0LL;
+  v23 = *(_QWORD *)(std::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>(
+                      (std::_Iterator_base12 *)&v24,
+                      a3)
+                  + 16);
   if ( a1 )
   {
-    v24[0] = *a1;
+    v21 = *a1;
   }
   else
   {
-    v24[0] = 0LL;
+    v21 = 0LL;
   }
   v6 = std::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>(
-         (std::_Iterator_base12 *)v28,
+         (std::_Iterator_base12 *)v27,
          v5);
-  v26 = 0LL;
+  v25 = 0LL;
   v8 = *(_QWORD *)(v6 + 16);
-  v27 = v8;
+  v26 = v8;
   if ( a1 )
   {
-    v25 = *a1;
+    v24 = *a1;
   }
   else
   {
-    v25 = 0LL;
+    v24 = 0LL;
   }
   v9 = a1[3];
   v10 = v7 - v9;
@@ -76,28 +75,27 @@ std::_Iterator_base12 *__fastcall std::deque<std::wstring>::erase(
   {
     std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>(
       a2,
-      (const struct std::_Iterator_base12 *)v24);
+      (const struct std::_Iterator_base12 *)&v21);
   }
   else
   {
     if ( v10 >= a1[4] + v9 - v8 )
     {
-      v18 = std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
-              (std::_Iterator_base12 *)v29,
-              (const struct std::_Iterator_base12 *)v24);
-      v20 = (__int64 **)std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
-                          (std::_Iterator_base12 *)v28,
-                          (const struct std::_Iterator_base12 *)&v25,
-                          v19,
-                          v18,
-                          *a1,
-                          0LL,
-                          a1[3] + a1[4]);
+      std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
+        (std::_Iterator_base12 *)v28,
+        (const struct std::_Iterator_base12 *)&v21);
+      v16 = a1[3] + a1[4];
+      v22 = 0LL;
+      v23 = v16;
+      v21 = *a1;
+      v17 = (__int64 **)std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
+                          (std::_Iterator_base12 *)v27,
+                          (const struct std::_Iterator_base12 *)&v24);
       std::move<std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>,std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>>(
-        (std::_Iterator_base12 *)&v25,
-        v20,
-        (__int64)v24,
-        v21);
+        (std::_Iterator_base12 *)&v24,
+        v17,
+        (__int64)&v21,
+        v18);
       for ( ; v11; --v11 )
       {
         std::deque<std::wstring>::pop_back(a1);
@@ -105,27 +103,25 @@ std::_Iterator_base12 *__fastcall std::deque<std::wstring>::erase(
     }
     else
     {
-      v12 = std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
-              (std::_Iterator_base12 *)v28,
-              (const struct std::_Iterator_base12 *)&v25);
-      v14 = (__int64 **)std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
-                          (std::_Iterator_base12 *)v29,
-                          (const struct std::_Iterator_base12 *)v24,
-                          v13,
-                          v12);
-      v15 = a1[3];
-      v26 = 0LL;
-      v27 = v15;
-      v25 = *a1;
+      std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
+        (std::_Iterator_base12 *)v27,
+        (const struct std::_Iterator_base12 *)&v24);
+      v12 = (__int64 **)std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
+                          (std::_Iterator_base12 *)v28,
+                          (const struct std::_Iterator_base12 *)&v21);
+      v13 = a1[3];
+      v25 = 0LL;
+      v26 = v13;
+      v24 = *a1;
       std::move_backward<std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>,std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>>(
-        (std::_Iterator_base12 *)v24,
-        (__int64)&v25,
-        v14,
-        v16);
+        (std::_Iterator_base12 *)&v21,
+        (__int64)&v24,
+        v12,
+        v14);
       for ( ; v11; --v11 )
       {
-        std::wstring::_Tidy_deallocate(*(_QWORD *)(a1[1] + 8 * (a1[3] & (a1[2] - 1LL))));
-        if ( a1[4]-- == 1LL )
+        std::wstring::_Tidy_deallocate(*(_QWORD *)(a1[1] + 8 * (a1[3] & (a1[2] - 1))));
+        if ( a1[4]-- == 1 )
         {
           a1[3] = 0LL;
         }
@@ -135,11 +131,11 @@ std::_Iterator_base12 *__fastcall std::deque<std::wstring>::erase(
         }
       }
     }
-    v22 = a1[3];
-    v26 = 0LL;
-    v27 = v22;
-    v25 = *a1;
-    std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::operator+(&v25, a2, v10);
+    v19 = a1[3];
+    v25 = 0LL;
+    v26 = v19;
+    v24 = *a1;
+    std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::operator+(&v24, a2, v10);
   }
   return a2;
 }

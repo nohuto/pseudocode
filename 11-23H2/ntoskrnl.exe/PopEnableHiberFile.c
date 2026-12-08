@@ -246,7 +246,7 @@ LABEL_42:
   PopLogSleepDisabled(v6, 8, &KeyHandle, 4uLL);
   if ( v3 )
   {
-    MmReleaseDumpHibernateResources(v3, 0x13000uLL);
+    MmReleaseDumpHibernateResources(v3, 77824LL);
   }
 LABEL_33:
   if ( v4 )

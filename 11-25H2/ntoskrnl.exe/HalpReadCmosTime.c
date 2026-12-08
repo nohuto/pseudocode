@@ -16,10 +16,9 @@ __int64 __fastcall HalpReadCmosTime(_WORD *a1)
   unsigned __int8 v5; // al
   unsigned __int8 v6; // al
   unsigned __int8 v7; // al
-  __int64 v8; // rcx
   unsigned __int8 CmosCenturyByte; // r11
-  unsigned __int8 v10; // al
-  __int16 v11; // dx
+  unsigned __int8 v9; // al
+  __int16 v10; // dx
 
   HalpAcquireCmosSpinLockAndWait();
   a1[6] = 500;
@@ -40,17 +39,16 @@ __int64 __fastcall HalpReadCmosTime(_WORD *a1)
   a1[2] = (unsigned __int8)((v6 & 0xF) + 10 * (v6 >> 4));
   __outbyte(0x70u, 8u);
   v7 = __inbyte(0x71u);
-  LOBYTE(v8) = 4 * (v7 >> 4);
   a1[1] = (unsigned __int8)((v7 & 0xF) + 10 * (v7 >> 4));
-  CmosCenturyByte = HalpGetCmosCenturyByte(v8);
+  CmosCenturyByte = HalpGetCmosCenturyByte();
   __outbyte(0x70u, 9u);
-  v10 = __inbyte(0x71u);
-  v11 = (unsigned __int8)((v10 & 0xF) + 10 * (v10 >> 4))
+  v9 = __inbyte(0x71u);
+  v10 = (unsigned __int8)((v9 & 0xF) + 10 * (v9 >> 4))
       + 100 * (unsigned __int8)((CmosCenturyByte & 0xF) + 10 * (CmosCenturyByte >> 4));
-  if ( (unsigned __int16)(v11 - 1900) <= 0x13u )
+  if ( (unsigned __int16)(v10 - 1900) <= 0x13u )
   {
-    v11 += 100;
+    v10 += 100;
   }
-  *a1 = v11;
+  *a1 = v10;
   return HalpReleaseCmosSpinLock();
 }

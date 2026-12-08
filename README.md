@@ -2,8 +2,6 @@
 
 Created via [bin-decomp](https://github.com/nohuto/bin-decomp), used for the [diff](https://noverse.dev/diff) section & [win-config](https://noverse.dev/docs/win-config/) (whenever referring functions).
 
-For now this repo only holds `11-23H2`, `11-24H2`, `11-25H2` and `11-26H1`, and only the binaries win-config uses. Run [bin-decomp](https://github.com/nohuto/bin-decomp) to get any other binary or release from the table below.
-
 ## Versions & Build Reference
 
 | Folder | Name | Build number | File version |

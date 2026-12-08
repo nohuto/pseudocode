@@ -42,7 +42,7 @@ __int64 __fastcall HalpUnregisterPmuNotification(__int64 a1)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v7 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL);
   v8 = _interlockedbittestandset64((volatile signed __int32 *)&HalpPmuArbiter, 0LL);
   v9 = v7;
   if ( v8 )
@@ -100,7 +100,7 @@ LABEL_17:
       _InterlockedExchange64((volatile __int64 *)&v1[6], 1LL);
       v13 = KeGetCurrentThread();
       --v13->KernelApcDisable;
-      v14 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL, 0LL);
+      v14 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL);
       v8 = _interlockedbittestandset64((volatile signed __int32 *)&HalpPmuArbiter, 0LL);
       v15 = v14;
       if ( v8 )

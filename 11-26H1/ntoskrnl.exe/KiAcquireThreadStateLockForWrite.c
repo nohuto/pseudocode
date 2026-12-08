@@ -183,7 +183,7 @@ LABEL_41:
                 v4 = v2 + 1;
                 if ( (((unsigned __int8)v25 ^ (unsigned __int8)_InterlockedExchange64(v26, v25)) & 4) != 0 )
                 {
-                  KeWakeAddressAll((unsigned __int64)v26, v4, KiProcessorBlock, v3);
+                  KeWakeAddressAll((unsigned __int64)v26);
                   v3 = a1;
                   v4 = v2 + 1;
                 }
@@ -196,7 +196,7 @@ LABEL_41:
                                        0LL,
                                        (signed __int64)v5) )
                 {
-                  v24 = KxWaitForLockChainValid(v5, v4, KiProcessorBlock);
+                  v24 = KxWaitForLockChainValid(v5);
                   v3 = a1;
                   v23 = v24;
                   goto LABEL_41;

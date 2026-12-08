@@ -11,14 +11,13 @@
 PPREFIX_TABLE_ENTRY PfxFindPrefix(PPREFIX_TABLE PrefixTable, PSTRING FullName)
 {
   CSHORT v4; // ax
-  int v5; // r8d
   _PREFIX_TABLE *i; // rdi
   _RTL_SPLAY_LINKS *j; // rsi
   _PREFIX_TABLE_ENTRY *p_LeftChild; // r14
-  int v9; // eax
+  int v8; // eax
   _PREFIX_TABLE_ENTRY *NextPrefixTree; // rbx
 
-  v4 = ComputeNameLength((__int64)FullName, (__int64)FullName);
+  v4 = ComputeNameLength((__int64)FullName);
   for ( i = (_PREFIX_TABLE *)PrefixTable->NextPrefixTree; i->NameLength > v4; i = (_PREFIX_TABLE *)i->NextPrefixTree )
   {
     PrefixTable = i;
@@ -39,14 +38,14 @@ LABEL_12:
         goto LABEL_12;
       }
       p_LeftChild = (_PREFIX_TABLE_ENTRY *)&j[-1].LeftChild;
-      v9 = CompareNamesCaseSensitive((__int64)j[1].Parent, (__int64)FullName, v5);
-      if ( v9 != 3 )
+      v8 = CompareNamesCaseSensitive((__int64)j[1].Parent, (__int64)FullName);
+      if ( v8 != 3 )
       {
         break;
       }
       j = j->LeftChild;
     }
-    if ( v9 )
+    if ( v8 )
     {
       break;
     }

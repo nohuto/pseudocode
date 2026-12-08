@@ -14,34 +14,33 @@
 char __fastcall WinlogonProvider::ShellStartupWaitStopReason<enum ShellStartupWaitStopReason,long>(_BYTE *a1, int *a2)
 {
   const struct _tlgProvider_t *v4; // rax
-  __int64 v5; // r8
-  __int64 v6; // r9
-  int v7; // ecx
-  _BYTE v9[4]; // [rsp+40h] [rbp-38h] BYREF
-  int v10; // [rsp+44h] [rbp-34h] BYREF
-  __int64 v11; // [rsp+48h] [rbp-30h] BYREF
-  GUID v12; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v5; // r9
+  int v6; // ecx
+  _BYTE v8[4]; // [rsp+40h] [rbp-38h] BYREF
+  int v9; // [rsp+44h] [rbp-34h] BYREF
+  __int64 v10; // [rsp+48h] [rbp-30h] BYREF
+  GUID v11; // [rsp+50h] [rbp-28h] BYREF
 
-  v12 = 0LL;
-  WLGetTSActivityId(&v12);
+  v11 = 0LL;
+  WLGetTSActivityId(&v11);
   v4 = WinlogonProvider::Provider();
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL, v5, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL);
     if ( (_BYTE)v4 )
     {
-      v7 = *a2;
-      v9[0] = *a1;
-      v10 = v7;
-      v11 = 0x1000000LL;
+      v6 = *a2;
+      v8[0] = *a1;
+      v9 = v6;
+      v10 = 0x1000000LL;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                     v6,
+                     v5,
                      byte_1400CCBB3,
-                     &v12,
-                     v6,
-                     (__int64)v9,
-                     (__int64)&v10,
-                     (__int64)&v11);
+                     &v11,
+                     v5,
+                     (__int64)v8,
+                     (__int64)&v9,
+                     (__int64)&v10);
     }
   }
   return (char)v4;

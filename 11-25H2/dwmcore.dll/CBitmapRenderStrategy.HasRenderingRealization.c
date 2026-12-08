@@ -41,7 +41,7 @@ _BOOL8 __fastcall CBitmapRenderStrategy::HasRenderingRealization(struct IBitmapR
   {
     v3 = (CGlobalCompositionSurfaceInfo **)((char *)a1 + 24);
     v4 = 0;
-    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)a1 + 3, 0LL) )
+    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)a1 + 3) )
     {
       v5 = *v3;
       v6 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *__hidden))(*(_QWORD *)v5 + 48LL);

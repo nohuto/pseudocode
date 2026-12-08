@@ -38,7 +38,7 @@ __int64 __fastcall PspStorageInsertObject(__int64 a1, unsigned int a2, char a3, 
     CurrentThread = KeGetCurrentThread();
     v9 = (unsigned __int64 *)(v18[0] + 16LL * v17);
     --CurrentThread->KernelApcDisable;
-    v10 = KeAbPreAcquire((__int64)v9, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)v9, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
     {

@@ -129,7 +129,7 @@ LABEL_41:
           throw (winrt::hresult_canceled *)pExceptionObject;
         }
         *(_QWORD *)(a1 + 40) = a1 + 32;
-        if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(a1 + 40) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_8;
         }
@@ -140,7 +140,7 @@ LABEL_41:
         return;
       case 4:
 LABEL_8:
-        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(a1 + 40);
+        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
         if ( LockScreenWidgetPackageHelperBase::IsPackageInstalled(
                v6,
                (const struct winrt::hstring *)(*(_QWORD *)(a1 + 608) + 624LL),

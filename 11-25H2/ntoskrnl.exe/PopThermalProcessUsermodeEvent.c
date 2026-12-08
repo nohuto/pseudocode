@@ -18,12 +18,11 @@ __int64 __fastcall PopThermalProcessUsermodeEvent(__int64 a1)
   unsigned __int16 v2; // bx
   int v3; // edi
   __int16 v4; // ax
-  __int64 v5; // r8
-  _WORD v7[2]; // [rsp+30h] [rbp-18h] BYREF
-  int v8; // [rsp+34h] [rbp-14h]
-  __int64 v9; // [rsp+38h] [rbp-10h]
+  _WORD v6[2]; // [rsp+30h] [rbp-18h] BYREF
+  int v7; // [rsp+34h] [rbp-14h]
+  __int64 v8; // [rsp+38h] [rbp-10h]
 
-  v8 = 0;
+  v7 = 0;
   PopDiagTraceUsermodeThermalEvent(a1);
   PopThermalEventTransitionDisableDeepSleep(*(_DWORD *)a1);
   if ( *(_DWORD *)a1 )
@@ -55,10 +54,10 @@ __int64 __fastcall PopThermalProcessUsermodeEvent(__int64 a1)
       *(unsigned int *)(a1 + 4),
       1);
     v4 = 2 * *(_WORD *)(a1 + 12);
-    v9 = a1 + 14;
-    v7[0] = v4;
-    v7[1] = v4;
-    PopThermalWriteShutdownToRegistry((__int64)v7, (void *)(a1 + 4), v5);
+    v8 = a1 + 14;
+    v6[0] = v4;
+    v6[1] = v4;
+    PopThermalWriteShutdownToRegistry((__int64)v6, (void *)(a1 + 4));
   }
   return 0LL;
 }

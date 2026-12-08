@@ -9,7 +9,7 @@
  *     PciReadDeviceConfig
  */
 
-BOOLEAN __fastcall PciEtwLogDeviceAcsCapability(__int64 a1, _WORD *a2)
+BOOLEAN __fastcall PciEtwLogDeviceAcsCapability(int *a1, _WORD *a2)
 {
   BOOLEAN result; // al
   __int64 v5; // rcx
@@ -23,7 +23,7 @@ BOOLEAN __fastcall PciEtwLogDeviceAcsCapability(__int64 a1, _WORD *a2)
   __int64 v13; // rcx
   __int64 v14; // r8
   __int64 v15; // rax
-  __int64 v16; // rcx
+  int *v16; // rcx
   int v17; // eax
   __int64 v18; // rcx
   bool v19; // zf
@@ -84,12 +84,12 @@ BOOLEAN __fastcall PciEtwLogDeviceAcsCapability(__int64 a1, _WORD *a2)
   {
     return result;
   }
-  v5 = *(_QWORD *)(a1 + 216);
+  v5 = *((_QWORD *)a1 + 27);
   if ( !v5 || !*(_WORD *)(v5 + 268) )
   {
     return result;
   }
-  v6 = *(_DWORD *)a1;
+  v6 = *a1;
   HIBYTE(v30[0].Size) = -1;
   v7 = 0LL;
   HIDWORD(v30[0].Ptr) = 0;
@@ -98,25 +98,25 @@ BOOLEAN __fastcall PciEtwLogDeviceAcsCapability(__int64 a1, _WORD *a2)
   switch ( v6 )
   {
     case 1147757392:
-      ExpressDetermineSlotNumber(v5, (_DWORD *)&v30[0].Ptr + 1, a1, 1114202960LL);
+      ExpressDetermineSlotNumber(v5, (_DWORD *)&v30[0].Ptr + 1);
       break;
     case 1114202960:
-      v10 = *(_QWORD *)(a1 + 312);
+      v10 = *((_QWORD *)a1 + 39);
       if ( v10 )
       {
-        if ( !*(_QWORD *)(a1 + 176) )
+        if ( !*((_QWORD *)a1 + 22) )
         {
           v7 = 0LL;
 LABEL_14:
-          HIBYTE(v30[0].Size) = *(_BYTE *)(a1 + 324);
+          HIBYTE(v30[0].Size) = *((_BYTE *)a1 + 324);
           break;
         }
         v7 = *(_QWORD *)(v10 + 64);
-        v11 = *(_QWORD *)(a1 + 176);
+        v11 = *((_QWORD *)a1 + 22);
       }
       else
       {
-        v11 = *(_QWORD *)(a1 + 176);
+        v11 = *((_QWORD *)a1 + 22);
         v7 = 0LL;
         if ( !v11 )
         {
@@ -138,7 +138,7 @@ LABEL_14:
       }
       break;
     case 1382638416:
-      v14 = *(_QWORD *)(a1 + 48);
+      v14 = *((_QWORD *)a1 + 6);
       if ( v14 )
       {
         v7 = *(_QWORD *)(v14 + 64);
@@ -167,10 +167,10 @@ LABEL_14:
       }
     }
   }
-  else if ( *(_DWORD *)a1 == v9 && !*(_QWORD *)(a1 + 176) )
+  else if ( *a1 == v9 && !*((_QWORD *)a1 + 22) )
   {
-    LODWORD(v30[0].Ptr) = (unsigned __int16)(*(_DWORD *)(a1 + 324) >> 8);
-    LOBYTE(v30[0].Size) = *(_BYTE *)(a1 + 324);
+    LODWORD(v30[0].Ptr) = (unsigned __int16)((unsigned int)a1[81] >> 8);
+    LOBYTE(v30[0].Size) = *((_BYTE *)a1 + 324);
   }
   v33 = 1LL;
   UserData.Ptr = (unsigned __int64)v30;
@@ -182,7 +182,7 @@ LABEL_14:
   v36 = (char *)&v30[0].Size + 2;
   v38 = (char *)&v30[0].Size + 3;
   v40 = (char *)&v30[0].Ptr + 4;
-  v17 = *(_DWORD *)a1;
+  v17 = *a1;
   v37 = 1LL;
   v39 = 1LL;
   v41 = 4LL;
@@ -190,14 +190,14 @@ LABEL_14:
   {
     if ( v17 == v9 )
     {
-      v18 = *(_QWORD *)(a1 + 312);
+      v18 = *((_QWORD *)a1 + 39);
       if ( !v18 )
       {
 LABEL_40:
         v16 = 0LL;
         goto LABEL_42;
       }
-      v19 = *(_QWORD *)(a1 + 176) == 0LL;
+      v19 = *((_QWORD *)a1 + 22) == 0LL;
     }
     else
     {
@@ -205,12 +205,12 @@ LABEL_40:
       {
         goto LABEL_42;
       }
-      v18 = *(_QWORD *)(a1 + 48);
+      v18 = *((_QWORD *)a1 + 6);
       v19 = v18 == 0;
     }
     if ( !v19 )
     {
-      v16 = *(_QWORD *)(v18 + 64);
+      v16 = *(int **)(v18 + 64);
       goto LABEL_42;
     }
     goto LABEL_40;
@@ -222,11 +222,11 @@ LABEL_42:
   v27[0] = 0;
   if ( v16 )
   {
-    v25 = *(_DWORD *)(v16 + 40);
-    v26[0] = *(_BYTE *)(v16 + 44);
-    v27[0] = *(_DWORD *)(v16 + 48);
+    v25 = v16[10];
+    v26[0] = *((_BYTE *)v16 + 44);
+    v27[0] = v16[12];
   }
-  v20 = *(_QWORD *)(a1 + 216);
+  v20 = *((_QWORD *)a1 + 27);
   v43 = 2LL;
   v42 = &v25;
   v44 = (char *)&v25 + 2;
@@ -248,7 +248,7 @@ LABEL_42:
   {
     PciReadDeviceConfig(*(_QWORD *)(v20 + 8), (unsigned __int8 *)&v28 + 4, *(unsigned __int16 *)(v20 + 268) + 4, 2u);
   }
-  v21 = *(_QWORD *)(a1 + 216);
+  v21 = *((_QWORD *)a1 + 27);
   v22 = *(unsigned __int16 *)(v21 + 268);
   v23 = v22 + 8;
   if ( !_bittest64((const signed __int64 *)(*(_QWORD *)(v21 + 8) + 1744LL), 0x30u) )

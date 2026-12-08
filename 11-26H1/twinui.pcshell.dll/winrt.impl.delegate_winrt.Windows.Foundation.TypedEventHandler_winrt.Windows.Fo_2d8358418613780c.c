@@ -16,39 +16,34 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::TypedEventH
         __int64 a2,
         __int64 a3)
 {
-  __int64 v4; // rdx
-  __int64 v5; // r8
   IUnknownVtbl *lpVtbl; // rbx
-  const char *v7; // r9
+  const char *v5; // r9
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  struct IUnknown v10; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v8; // [rsp+40h] [rbp+8h] BYREF
 
-  winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)(a1 + 16), &v10);
+  winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)(a1 + 16), &v8);
   try
   {
-    lpVtbl = v10.lpVtbl;
-    if ( v10.lpVtbl )
+    lpVtbl = v8.lpVtbl;
+    if ( v8.lpVtbl )
     {
-      if ( !winrt::impl::consume_Windows_System_IDispatcherQueue2<winrt::Windows::System::DispatcherQueue>::HasThreadAccess(&v10.lpVtbl[4]) )
+      if ( !winrt::impl::consume_Windows_System_IDispatcherQueue2<winrt::Windows::System::DispatcherQueue>::HasThreadAccess(&v8.lpVtbl[4]) )
       {
         wil::details::in1diag3::_FailFast_Unexpected(
           retaddr,
           40LL,
           (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapflyouthost.cpp",
-          v7);
+          v5);
       }
       SnapFlyoutHost::ShowSnapBarOnMonitor((__int64)lpVtbl, a3);
     }
-    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-      &v10,
-      v4,
-      v5);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(&v8);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v10);
+    return (unsigned int)*winrt::to_hresult(&v8);
   }
   return result;
 }

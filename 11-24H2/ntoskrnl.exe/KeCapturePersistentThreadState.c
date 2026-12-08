@@ -196,7 +196,7 @@ __int64 __fastcall KeCapturePersistentThreadState(
     }
     for ( i = 0; i < v29; ++i )
     {
-      if ( !MmIsAddressValidEx((__int64)v28 + i, 0LL) )
+      if ( !MmIsAddressValidEx((__int64)v28 + i) )
       {
         break;
       }

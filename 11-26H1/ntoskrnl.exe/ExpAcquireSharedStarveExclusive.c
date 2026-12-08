@@ -21,7 +21,7 @@
 
 char __fastcall ExpAcquireSharedStarveExclusive(__int64 a1, char a2)
 {
-  struct _KTHREAD *CurrentThread; // rsi
+  LegacyAutoBoost *CurrentThread; // rsi
   int v5; // r14d
   char v6; // al
   unsigned int ThreadResourceHint; // eax
@@ -40,13 +40,13 @@ char __fastcall ExpAcquireSharedStarveExclusive(__int64 a1, char a2)
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   memset_0(v19, 0, 0x40uLL);
-  CurrentThread = KeGetCurrentThread();
+  CurrentThread = (LegacyAutoBoost *)KeGetCurrentThread();
   v5 = DWORD1(PerfGlobalGroupMask[0]) & 0x20000;
   __incgsdword(0x9164u);
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 96), &LockHandle);
   while ( *(_DWORD *)(a1 + 64) )
   {
-    if ( *(char *)(a1 + 26) < 0 && *(struct _KTHREAD **)(a1 + 48) == CurrentThread )
+    if ( *(char *)(a1 + 26) < 0 && *(LegacyAutoBoost **)(a1 + 48) == CurrentThread )
     {
       v12 = *(_DWORD *)(a1 + 56) & 7 | ((*(_DWORD *)(a1 + 56) & 0xFFFFFFF8) + 8);
       *(_DWORD *)(a1 + 56) = v12;
@@ -74,7 +74,7 @@ LABEL_13:
     v11 = EmptyEntry;
     if ( EmptyEntry )
     {
-      if ( *(struct _KTHREAD **)EmptyEntry == CurrentThread )
+      if ( *(LegacyAutoBoost **)EmptyEntry == CurrentThread )
       {
         v12 = *(_DWORD *)(EmptyEntry + 8) & 7 | ((*(_DWORD *)(EmptyEntry + 8) & 0xFFFFFFF8) + 8);
         *(_DWORD *)(EmptyEntry + 8) = v12;
@@ -126,7 +126,7 @@ LABEL_13:
       ExpWaitForResource((_DWORD *)a1, (__int64)v19, 0x10244u);
 LABEL_22:
       v16 = ExpGetThreadResourceHint((__int64)CurrentThread);
-      ExpBoostIoAfterAcquire(a1, (__int64)CurrentThread, v16);
+      ExpBoostIoAfterAcquire(a1, CurrentThread, v16);
       __incgsdword(0x916Cu);
       __incgsdword(0x9124u);
       if ( !v5 )

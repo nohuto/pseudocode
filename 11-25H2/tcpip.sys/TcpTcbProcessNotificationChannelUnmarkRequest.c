@@ -12,21 +12,20 @@
 __int64 __fastcall TcpTcbProcessNotificationChannelUnmarkRequest(PKSPIN_LOCK SpinLock, KIRQL a2)
 {
   unsigned int v2; // edi
-  __int64 v5; // rdx
   _KEVENT Event; // [rsp+50h] [rbp-38h] BYREF
-  GUID v8; // [rsp+68h] [rbp-20h] BYREF
+  GUID v7; // [rsp+68h] [rbp-20h] BYREF
 
   v2 = 0;
   memset(&Event, 0, sizeof(Event));
   if ( dword_140229424 && (!TcpipTraceFiltersExist || *((char *)SpinLock + 804) < 0) && (unk_1402338A8 & 1) != 0 )
   {
     PsGetProcessId((PEPROCESS)SpinLock[106]);
-    *(_QWORD *)v8.Data4 = 0LL;
-    *(_QWORD *)&v8.Data1 = SpinLock;
+    *(_QWORD *)v7.Data4 = 0LL;
+    *(_QWORD *)&v7.Data1 = SpinLock;
     McTemplateK0ppqqqqq_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &TCP_CREATE_NOTIFICATION_CHANNEL_UNMARK_REQUEST,
-      &v8,
+      &v7,
       SpinLock);
   }
   if ( SpinLock[5] )
@@ -44,7 +43,7 @@ __int64 __fastcall TcpTcbProcessNotificationChannelUnmarkRequest(PKSPIN_LOCK Spi
         KeReleaseSpinLock(SpinLock, a2);
         KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
         KeAcquireSpinLockRaiseToDpc(SpinLock);
-        TcpDereferenceTcb((__int64)SpinLock, v5);
+        TcpDereferenceTcb((__int64)SpinLock);
         return 0;
       }
     }

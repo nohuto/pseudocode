@@ -65,7 +65,7 @@ __int64 __fastcall MiFlushDataSection(__int64 a1, _DWORD *a2)
     v8 = *(void **)(a1 + 40);
     if ( v6 )
     {
-      CcFlushCachePriv(v8, (__int64)&CcFlushForImageSection, 0LL, 0LL, 0, &v14, 0LL);
+      CcFlushCachePriv(v8, (__int64)&CcFlushForImageSection, 0, 0LL, 0, &v14, 0LL);
       return (unsigned int)v14;
     }
     else

@@ -15,9 +15,7 @@ __int64 __fastcall ProtocolBindProperties::ProtocolBindProperties(__int64 a1, __
   *(_OWORD *)a1 = *(_OWORD *)a2;
   wistd::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>::unique_ptr<_NDIS_PM_WOL_PATTERN,KFreePool<_NDIS_PM_WOL_PATTERN>>(
     (_QWORD *)(a1 + 16),
-    (__int64 *)(a2 + 16),
-    a2,
-    a1);
+    (__int64 *)(a2 + 16));
   *(_DWORD *)(v3 + 24) = *(_DWORD *)(v2 + 24);
   *(_DWORD *)(v3 + 28) = *(_DWORD *)(v2 + 28);
   *(_QWORD *)(v3 + 32) = *(_QWORD *)(v2 + 32);

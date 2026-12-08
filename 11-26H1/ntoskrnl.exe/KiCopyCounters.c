@@ -43,7 +43,6 @@ struct _KPRCB *__fastcall KiCopyCounters(__int64 a1)
   signed __int32 v7; // eax
   signed __int32 v8; // ett
   int v9; // eax
-  __int64 v10; // rdx
   struct _KPRCB *result; // rax
 
   v1 = *(_QWORD *)(a1 + 360);
@@ -89,7 +88,7 @@ struct _KPRCB *__fastcall KiCopyCounters(__int64 a1)
   result = KeGetCurrentPrcb();
   if ( (result->PairRegister & 2) != 0 )
   {
-    return (struct _KPRCB *)KiUpdateStibpPairing(0LL, v10);
+    return (struct _KPRCB *)KiUpdateStibpPairing(0LL);
   }
   return result;
 }

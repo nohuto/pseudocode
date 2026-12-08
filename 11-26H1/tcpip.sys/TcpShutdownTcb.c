@@ -99,7 +99,7 @@ char __fastcall TcpShutdownTcb(PKSPIN_LOCK SpinLock, int a2, int a3, unsigned in
   __int16 v48; // ax
   unsigned int v49; // ebx
   __int64 v50; // rax
-  void (__fastcall *v51)(__int64, __int64, int, __int64); // rax
+  void (__fastcall *v51)(__int64, int, int, __int64); // rax
   __int64 v52; // rcx
   int v53; // r12d
   int v54; // eax
@@ -623,17 +623,17 @@ LABEL_55:
                 KeQuerySystemTimePrecise(&CurrentTime);
                 v50 = *v18;
                 *(_QWORD *)&v99 = (__int64)(CurrentTime.QuadPart - SpinLock[109]) / 10000;
-                v51 = *(void (__fastcall **)(__int64, __int64, int, __int64))(*(_QWORD *)(v50 + 48) + 304LL);
+                v51 = *(void (__fastcall **)(__int64, int, int, __int64))(*(_QWORD *)(v50 + 48) + 304LL);
                 if ( v51 )
                 {
                   v52 = SpinLock[4];
                   if ( v51 == IpNlpFeatureFallbackUpdate )
                   {
-                    IpNlpFeatureFallbackUpdate(v52, 0LL, v49, (__int64)&v99);
+                    IpNlpFeatureFallbackUpdate(v52, 0, v49, (__int64)&v99);
                   }
                   else
                   {
-                    v51(v52, 0LL, v49, (__int64)&v99);
+                    v51(v52, 0, v49, (__int64)&v99);
                   }
                 }
 LABEL_62:

@@ -55,7 +55,7 @@ char __fastcall CMouseProcessor::PostMouseInputMessage(
   _DWORD v33[32]; // [rsp+120h] [rbp+20h] BYREF
 
   v5 = a3;
-  InputTraceLogging::Mouse::PostMouseInputMessage(a2, a3, (__int64)a4);
+  InputTraceLogging::Mouse::PostMouseInputMessage(a2, a3);
   v9 = CMouseProcessor::BufferedMouseInputList::ResolveIdToMessage(
          (CMouseProcessor::BufferedMouseInputList *)(a1 + 3848),
          a2);

@@ -10,84 +10,77 @@
  *     _GetTopLevelWindow
  */
 
-__int64 __fastcall AltF4Callback(int a1, int a2, __int64 a3)
+__int64 __fastcall AltF4Callback(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
-  int v7; // ebx
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // rdi
-  __int64 v11; // r8
-  struct tagWND *v12; // rdi
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 *v17; // rsi
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  int v5; // ebx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rdi
+  struct tagWND *v9; // rdi
+  __int64 *v11; // rsi
   struct tagWND *CompositionInputWindowUIOwner; // rax
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
+  __int64 v13; // rdx
   struct tagWND *TopLevelHostForComponent; // rax
   __int64 TopLevelWindow; // rax
-  __int64 v24; // rcx
-  __int64 *v25; // r8
+  __int64 v16; // rcx
+  __int64 *v17; // r8
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  v7 = 0;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v5 = 0;
   if ( !_GetShellWindow(*(struct tagDESKTOP **)(UserSessionState + 20312)) )
   {
     return 1LL;
   }
-  v10 = *(_QWORD *)(W32GetUserSessionState(v5, v4, v6) + 20056);
-  if ( !v10 )
+  v8 = *(_QWORD *)(W32GetUserSessionState(v4, v3) + 20056);
+  if ( !v8 )
   {
     return 1LL;
   }
-  v12 = *(struct tagWND **)(v10 + 144);
-  if ( !v12 )
+  v9 = *(struct tagWND **)(v8 + 144);
+  if ( !v9 )
   {
     return 1LL;
   }
-  if ( *(_DWORD *)(W32GetUserSessionState(v9, v8, v11) + 67220) )
+  if ( *(_DWORD *)(W32GetUserSessionState(v7, v6) + 67220) )
   {
-    LOBYTE(v7) = *(_DWORD *)(*((_QWORD *)v12 + 5) + 236LL) == 17;
-    return (unsigned int)(v7 + 1);
+    LOBYTE(v5) = *(_DWORD *)(*((_QWORD *)v9 + 5) + 236LL) == 17;
+    return (unsigned int)(v5 + 1);
   }
-  v17 = 0LL;
-  CompositionInputWindowUIOwner = GetCompositionInputWindowUIOwner(v12, v13, v14, v15);
+  v11 = 0LL;
+  CompositionInputWindowUIOwner = GetCompositionInputWindowUIOwner(v9);
   if ( CompositionInputWindowUIOwner )
   {
-    v12 = CompositionInputWindowUIOwner;
+    v9 = CompositionInputWindowUIOwner;
   }
-  TopLevelHostForComponent = CoreWindowProp::GetTopLevelHostForComponent(v12, v19, v20, v21);
+  TopLevelHostForComponent = CoreWindowProp::GetTopLevelHostForComponent(v9, v13);
   if ( TopLevelHostForComponent )
   {
-    v12 = TopLevelHostForComponent;
+    v9 = TopLevelHostForComponent;
   }
-  TopLevelWindow = GetTopLevelWindow((__int64)v12);
+  TopLevelWindow = GetTopLevelWindow((__int64)v9);
   if ( !TopLevelWindow )
   {
     return 1LL;
   }
   do
   {
-    v24 = *(_QWORD *)(TopLevelWindow + 40);
-    v25 = (__int64 *)TopLevelWindow;
+    v16 = *(_QWORD *)(TopLevelWindow + 40);
+    v17 = (__int64 *)TopLevelWindow;
     TopLevelWindow = *(_QWORD *)(TopLevelWindow + 120);
-    if ( *(char *)(v24 + 232) >= 0 )
+    if ( *(char *)(v16 + 232) >= 0 )
     {
-      v25 = v17;
+      v17 = v11;
     }
-    v17 = v25;
+    v11 = v17;
   }
   while ( TopLevelWindow );
-  if ( !v25 )
+  if ( !v17 )
   {
     return 1LL;
   }
-  PostIAMShellHookMessage(0x20u, *v25);
+  PostIAMShellHookMessage(0x20u, *v17);
   return 2LL;
 }

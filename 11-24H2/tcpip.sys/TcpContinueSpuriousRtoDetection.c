@@ -87,7 +87,7 @@ LABEL_10:
   TcpTcbChangeCongestionState((__int64)SpinLock, 0);
   if ( (SpinLock[99] & 7) == 6 )
   {
-    Bbr2SetCongestionState(SpinLock, 0LL);
+    Bbr2SetCongestionState(SpinLock, 0);
   }
   if ( (SpinLock[97] & 4) != 0 )
   {

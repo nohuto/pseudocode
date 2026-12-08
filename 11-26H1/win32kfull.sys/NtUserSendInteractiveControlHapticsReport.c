@@ -18,23 +18,21 @@ _BOOL8 __fastcall NtUserSendInteractiveControlHapticsReport(unsigned __int16 a1,
   __int64 v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // rcx
-  __int64 v10; // r8
+  InteractiveControlManager *v10; // rax
   __int64 v11; // r9
-  InteractiveControlManager *v12; // rax
-  __int64 v13; // r9
-  __int128 v16; // [rsp+38h] [rbp-20h] BYREF
+  __int128 v14; // [rsp+38h] [rbp-20h] BYREF
 
-  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v16, 1LL);
+  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v14, 1LL);
   if ( a2 == 16 )
   {
     ProbeForRead(a3, 0x10uLL, 1u);
-    v16 = *a3;
-    v12 = InteractiveControlManager::Instance(v9, v8, v10, v11);
+    v14 = *a3;
+    v10 = InteractiveControlManager::Instance(v9, v8);
     v5 = (int)InteractiveControlManager::SendDeviceHapticsOutput(
-                v12,
+                v10,
                 a1,
-                (const struct _SIMPLEHAPTICCTRL_FEEDBACK_DATA *)&v16,
-                v13) >= 0;
+                (const struct _SIMPLEHAPTICCTRL_FEEDBACK_DATA *)&v14,
+                v11) >= 0;
   }
   else
   {

@@ -21,7 +21,7 @@ NTSTATUS RtlUnicodeToOemN(
   _CPTABLEINFO *v9; // rcx
   signed __int32 v11[8]; // [rsp+0h] [rbp-38h] BYREF
 
-  if ( (unsigned __int8)RtlpIsUtf8Process((_BYTE)OemString) )
+  if ( RtlpIsUtf8Process() )
   {
     v9 = (_CPTABLEINFO *)&Utf8TableInfo;
   }

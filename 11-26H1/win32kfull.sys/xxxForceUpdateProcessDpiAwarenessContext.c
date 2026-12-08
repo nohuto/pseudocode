@@ -26,14 +26,12 @@ void __fastcall xxxForceUpdateProcessDpiAwarenessContext(struct tagWND *a1, unsi
   _QWORD *v9; // rbx
   struct tagBWL *v10; // r14
   __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
   _QWORD *i; // rsi
-  struct tagWND *v15; // rax
+  struct tagWND *v13; // rax
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-48h] BYREF
-  _QWORD v17[2]; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v18; // [rsp+40h] [rbp-28h]
-  _QWORD v19[3]; // [rsp+48h] [rbp-20h] BYREF
+  _QWORD v15[2]; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v16; // [rsp+40h] [rbp-28h]
+  _QWORD v17[3]; // [rsp+48h] [rbp-20h] BYREF
 
   if ( !(unsigned int)IsWindowBeingDestroyed((__int64)a1) )
   {
@@ -55,7 +53,7 @@ void __fastcall xxxForceUpdateProcessDpiAwarenessContext(struct tagWND *a1, unsi
     }
     GreIncrementDisplaySettingsUniqueness(0LL);
     v7 = *(_QWORD **)(v4 + 672);
-    Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v17, v7);
+    Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v15, v7);
     xxxForceUpdateWindowTreeDpiAwarenessContext(a1, a2, 1);
     if ( v7 )
     {
@@ -67,30 +65,30 @@ void __fastcall xxxForceUpdateProcessDpiAwarenessContext(struct tagWND *a1, unsi
     }
     while ( v9 )
     {
-      v10 = BuildHwndList(*(struct tagWND **)(v9[1] + 24LL), 1LL, 0LL, 1LL);
+      v10 = BuildHwndList(*(struct tagWND **)(v9[1] + 24LL), 1LL, 0LL, 1);
       if ( v10 )
       {
-        Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v19, v9);
+        Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v17, v9);
         for ( i = (_QWORD *)((char *)v10 + 32); *i != 1LL; ++i )
         {
-          v15 = (struct tagWND *)HMValidateHandleNoSecure(*i, 1);
-          if ( v15 && *(_QWORD *)(*((_QWORD *)v15 + 2) + 456LL) == v4 )
+          v13 = (struct tagWND *)HMValidateHandleNoSecure(*i, 1);
+          if ( v13 && *(_QWORD *)(*((_QWORD *)v13 + 2) + 456LL) == v4 )
           {
-            xxxForceUpdateWindowTreeDpiAwarenessContext(v15, a2, 1);
+            xxxForceUpdateWindowTreeDpiAwarenessContext(v13, a2, 1);
           }
         }
-        FreeHwndList(v10, v11, v12, v13);
+        FreeHwndList(v10, v11);
         v9 = (_QWORD *)v9[4];
-        if ( v19[2] != -1LL )
+        if ( v17[2] != -1LL )
         {
-          PopAndFreeW32ThreadLock((__int64)v19, v8);
+          PopAndFreeW32ThreadLock((__int64)v17, v8);
         }
       }
     }
-    if ( v18 != -1 )
+    if ( v16 != -1 )
     {
-      PopAndFreeW32ThreadLock((__int64)v17, v8);
-      v18 = -1LL;
+      PopAndFreeW32ThreadLock((__int64)v15, v8);
+      v16 = -1LL;
     }
     Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v8);
   }

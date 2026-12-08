@@ -10,56 +10,53 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall SfnINLPWINDOWPOS(__int64 *a1, __int64 a2, __int64 a3, __int128 *a4, __int64 a5, __int64 a6)
+__int64 __fastcall SfnINLPWINDOWPOS(__int64 *a1, int a2, __int64 a3, __int128 *a4, __int64 a5, __int64 a6)
 {
-  int v8; // r12d
   PERESOURCE *v10; // rax
   __int64 v11; // rdi
   __int64 *ThreadWin32Thread; // rax
   __int64 v13; // rsi
-  __int64 v14; // rdx
-  __int64 v15; // rax
+  __int64 v14; // rax
+  __int64 v15; // rcx
   __int64 v16; // rcx
-  __int64 v17; // rcx
-  PERESOURCE *v18; // rax
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  char v23; // bl
-  int v24; // esi
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  __int64 v30; // rax
-  ULONG64 v31; // rcx
-  __int64 v33; // [rsp+58h] [rbp-E0h]
-  __int128 v34; // [rsp+80h] [rbp-B8h]
-  __int128 v35; // [rsp+90h] [rbp-A8h] BYREF
-  __int64 v36; // [rsp+A0h] [rbp-98h]
-  __int64 v37; // [rsp+B0h] [rbp-88h] BYREF
-  int v38; // [rsp+B8h] [rbp-80h]
-  __int64 v39; // [rsp+C0h] [rbp-78h]
-  __int128 v40; // [rsp+C8h] [rbp-70h]
-  __int128 v41; // [rsp+D8h] [rbp-60h]
-  __int64 v42; // [rsp+E8h] [rbp-50h]
-  __int64 v43; // [rsp+F0h] [rbp-48h]
-  __int64 v44; // [rsp+F8h] [rbp-40h]
-  int v45; // [rsp+140h] [rbp+8h] BYREF
-  int v46; // [rsp+148h] [rbp+10h]
-  unsigned __int64 v47; // [rsp+150h] [rbp+18h] BYREF
+  PERESOURCE *v17; // rax
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r8
+  __int64 v21; // r9
+  char v22; // bl
+  int v23; // esi
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  __int64 v28; // r8
+  __int64 v29; // rax
+  ULONG64 v30; // rcx
+  __int64 v32; // [rsp+58h] [rbp-E0h]
+  __int128 v33; // [rsp+80h] [rbp-B8h]
+  __int128 v34; // [rsp+90h] [rbp-A8h] BYREF
+  __int64 v35; // [rsp+A0h] [rbp-98h]
+  __int64 v36; // [rsp+B0h] [rbp-88h] BYREF
+  int v37; // [rsp+B8h] [rbp-80h]
+  __int64 v38; // [rsp+C0h] [rbp-78h]
+  __int128 v39; // [rsp+C8h] [rbp-70h]
+  __int128 v40; // [rsp+D8h] [rbp-60h]
+  __int64 v41; // [rsp+E8h] [rbp-50h]
+  __int64 v42; // [rsp+F0h] [rbp-48h]
+  __int64 v43; // [rsp+F8h] [rbp-40h]
+  int v44; // [rsp+140h] [rbp+8h] BYREF
+  int v45; // [rsp+148h] [rbp+10h]
+  unsigned __int64 v46; // [rsp+150h] [rbp+18h] BYREF
 
-  v8 = a2;
-  v47 = 0LL;
-  v45 = 0;
+  v46 = 0LL;
+  v44 = 0;
+  v34 = 0LL;
   v35 = 0LL;
-  v36 = 0LL;
-  v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
+  v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
   if ( !ExIsResourceAcquiredSharedLite(*v10) )
   {
-    v46 = 0x20000;
+    v45 = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
   }
   v11 = 0LL;
@@ -76,66 +73,66 @@ __int64 __fastcall SfnINLPWINDOWPOS(__int64 *a1, __int64 a2, __int64 a3, __int12
   {
     v13 = 0LL;
   }
-  memset_0(&v37, 0, 0x50uLL);
-  v37 = v13;
-  v38 = v8;
-  v39 = a3;
+  memset_0(&v36, 0, 0x50uLL);
+  v36 = v13;
+  v37 = a2;
+  v38 = a3;
   *((_DWORD *)a4 + 9) = 0;
-  v40 = *a4;
-  v41 = a4[1];
-  v42 = *((_QWORD *)a4 + 4);
-  v43 = a5;
-  v44 = a6;
-  ThreadLock((__int64)a1, (__int64)&v35);
-  v15 = *(_QWORD *)(v11 + 488);
-  v34 = *(_OWORD *)(v15 + 64);
-  v33 = *(_QWORD *)(v15 + 80);
-  *(_QWORD *)(v15 + 72) = v13;
-  v16 = 0LL;
+  v39 = *a4;
+  v40 = a4[1];
+  v41 = *((_QWORD *)a4 + 4);
+  v42 = a5;
+  v43 = a6;
+  ThreadLock((__int64)a1, (__int64)&v34);
+  v14 = *(_QWORD *)(v11 + 488);
+  v33 = *(_OWORD *)(v14 + 64);
+  v32 = *(_QWORD *)(v14 + 80);
+  *(_QWORD *)(v14 + 72) = v13;
+  v15 = 0LL;
   if ( a1 )
   {
-    v16 = *a1;
+    v15 = *a1;
   }
-  *(_QWORD *)(*(_QWORD *)(v11 + 488) + 64LL) = v16;
+  *(_QWORD *)(*(_QWORD *)(v11 + 488) + 64LL) = v15;
   if ( a1 )
   {
-    v17 = *(_QWORD *)(a1[5] + 224);
+    v16 = *(_QWORD *)(a1[5] + 224);
   }
   else
   {
-    v17 = 0LL;
+    v16 = 0LL;
   }
-  *(_QWORD *)(*(_QWORD *)(v11 + 488) + 80LL) = v17;
-  v18 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v17, v14);
-  v23 = 1;
-  if ( ExIsResourceAcquiredExclusiveLite(*v18) == 1 || !IS_USERCRIT_OWNED_AT_ALL() )
+  *(_QWORD *)(*(_QWORD *)(v11 + 488) + 80LL) = v16;
+  v17 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  v22 = 1;
+  if ( ExIsResourceAcquiredExclusiveLite(*v17) == 1 || !IS_USERCRIT_OWNED_AT_ALL() )
   {
-    v23 = 0;
+    v22 = 0;
   }
-  UserSessionSwitchLeaveCrit(v20, v19, v21, v22);
+  UserSessionSwitchLeaveCrit(v19, v18, v20, v21);
   EtwTraceBeginCallback(17LL);
-  v24 = KeUserModeCallback(17LL, (__int64)&v37, 80LL, (__int64)&v47, (__int64)&v45);
+  v23 = KeUserModeCallback(17LL, (__int64)&v36, 80LL, (__int64)&v46, (__int64)&v44);
   EtwTraceEndCallback(17LL);
-  if ( v23 )
+  if ( v22 )
   {
-    EnterSharedCrit(v26, v25);
+    EnterSharedCrit(v25, v24);
   }
   else
   {
     EnterCrit(0LL, 0LL);
   }
-  ThreadUnlock1(v28, v27, v29);
-  v30 = *(_QWORD *)(v11 + 488);
-  *(_OWORD *)(v30 + 64) = v34;
-  *(_QWORD *)(v30 + 80) = v33;
-  if ( v24 < 0 || v45 != 24 )
+  ThreadUnlock1(v27, v26, v28);
+  v29 = *(_QWORD *)(v11 + 488);
+  *(_OWORD *)(v29 + 64) = v33;
+  *(_QWORD *)(v29 + 80) = v32;
+  if ( v23 < 0 || v44 != 24 )
   {
     return 0LL;
   }
-  v31 = v47;
-  if ( v47 + 8 < v47 || v47 + 8 > MmUserProbeAddress )
+  v30 = v46;
+  if ( v46 + 8 < v46 || v46 + 8 > MmUserProbeAddress )
   {
-    v31 = MmUserProbeAddress;
+    v30 = MmUserProbeAddress;
   }
-  return *(_QWORD *)v31;
+  return *(_QWORD *)v30;
 }

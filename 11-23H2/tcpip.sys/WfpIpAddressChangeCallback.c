@@ -33,8 +33,7 @@ void __fastcall WfpIpAddressChangeCallback(__int64 a1, __int64 a2, int a3)
           {
             do
             {
-              WfpIpAddressCheckAndAdd((__int64)&v6[20 * v5 + 2], 80LL * v5);
-              ++v5;
+              WfpIpAddressCheckAndAdd((__int64)&v6[20 * v5++ + 2]);
             }
             while ( v5 < *v6 );
           }
@@ -49,6 +48,6 @@ void __fastcall WfpIpAddressChangeCallback(__int64 a1, __int64 a2, int a3)
   }
   else
   {
-    WfpIpAddressCheckAndAdd(a2, a2);
+    WfpIpAddressCheckAndAdd(a2);
   }
 }

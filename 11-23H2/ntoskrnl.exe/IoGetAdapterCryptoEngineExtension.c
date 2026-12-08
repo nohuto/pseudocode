@@ -6,15 +6,15 @@
  *     IopIrpHasExtensionType
  */
 
-__int64 __fastcall IoGetAdapterCryptoEngineExtension(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall IoGetAdapterCryptoEngineExtension(__int64 a1)
 {
-  __int64 v3; // rcx
-  _QWORD *v4; // r9
+  __int64 v1; // rcx
+  _QWORD *v2; // r9
 
-  if ( !IopIrpHasExtensionType(a1, 7u, a3, a2) )
+  if ( !IopIrpHasExtensionType(a1, 7u) )
   {
     return 3221226021LL;
   }
-  *v4 = *(_QWORD *)(v3 + 200) + 40LL;
+  *v2 = *(_QWORD *)(v1 + 200) + 40LL;
   return 0LL;
 }

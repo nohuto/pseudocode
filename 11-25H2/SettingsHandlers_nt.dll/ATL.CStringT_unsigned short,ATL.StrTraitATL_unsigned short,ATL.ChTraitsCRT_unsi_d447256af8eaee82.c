@@ -29,8 +29,7 @@ __int64 *__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short
   int v16; // r8d
   __int64 v17; // rax
   _WORD *v18; // rsi
-  __int64 v19; // r8
-  __int64 v20; // rax
+  __int64 v19; // rax
   __int64 Manager; // rax
 
   v8 = 0;
@@ -76,18 +75,17 @@ LABEL_16:
   ATL::CSimpleStringT<unsigned short,0>::CSimpleStringT<unsigned short,0>(a2, v17);
   if ( !ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CheckImplicitLoad(
           (ATL::CAtlBaseModule *)a2,
-          (__int64)v18,
-          v19) )
+          (__int64)v18) )
   {
     if ( v18 )
     {
-      v20 = -1LL;
+      v19 = -1LL;
       do
       {
-        ++v20;
+        ++v19;
       }
-      while ( v18[v20] );
-      v8 = v20;
+      while ( v18[v19] );
+      v8 = v19;
     }
     ATL::CSimpleStringT<unsigned short,0>::SetString(a2, v18, v8);
   }

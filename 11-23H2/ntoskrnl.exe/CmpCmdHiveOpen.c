@@ -32,7 +32,7 @@ __int64 __fastcall CmpCmdHiveOpen(
   int v14; // edx
   int v15; // ecx
   int v16; // edx
-  int v17; // r15d
+  unsigned int v17; // r15d
   NTSTATUS inited; // eax
   NTSTATUS v19; // ebx
   unsigned int v20; // eax

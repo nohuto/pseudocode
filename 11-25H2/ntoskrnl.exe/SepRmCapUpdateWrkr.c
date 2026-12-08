@@ -33,7 +33,7 @@ void __fastcall SepRmCapUpdateWrkr(__int64 a1, __int64 a2)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v11 = KeAbPreAcquire((__int64)&SepRmCapTableLock, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)&SepRmCapTableLock, 0LL);
     v7 = _interlockedbittestandset64((volatile signed __int32 *)&SepRmCapTableLock, 0LL);
     v12 = v11;
     if ( v7 )
@@ -60,7 +60,7 @@ void __fastcall SepRmCapUpdateWrkr(__int64 a1, __int64 a2)
     }
     v5 = KeGetCurrentThread();
     --v5->KernelApcDisable;
-    v6 = KeAbPreAcquire((__int64)&SepRmCapTableLock, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&SepRmCapTableLock, 0LL);
     v7 = _interlockedbittestandset64((volatile signed __int32 *)&SepRmCapTableLock, 0LL);
     v8 = v6;
     if ( v7 )

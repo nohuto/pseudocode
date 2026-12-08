@@ -12,7 +12,7 @@ void RegisterSystemHotkeys(void)
 {
   char *v0; // rbx
   unsigned __int8 (*v1)(void); // rax
-  unsigned int *v2; // rbx
+  int *v2; // rbx
 
   v0 = (char *)&unk_14035EB70;
   do
@@ -33,7 +33,7 @@ void RegisterSystemHotkeys(void)
   }
   while ( v0 - 16 != (char *)&gServerHandlers );
   SetDebugHotKeys();
-  v2 = (unsigned int *)&unk_14036B5B0;
+  v2 = (int *)&unk_14036B5B0;
   do
   {
     _RegisterHotKey(
@@ -45,5 +45,5 @@ void RegisterSystemHotkeys(void)
       0LL);
     v2 += 8;
   }
-  while ( v2 != (unsigned int *)L"SystemSetupInProgress" );
+  while ( v2 != (int *)L"SystemSetupInProgress" );
 }

@@ -87,7 +87,7 @@ __int64 __fastcall HvlpSelectLpSet(unsigned int a1, __int64 a2)
   {
     v5 = KeRootProcSpecified;
   }
-  v38 = HalEnumerateProcessors((unsigned int)KeRegisteredProcessors);
+  v38 = HalEnumerateProcessors(KeRegisteredProcessors);
   for ( i = 0; i < a1; ++i )
   {
     v9 = 40LL * i;

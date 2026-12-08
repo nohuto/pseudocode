@@ -55,7 +55,7 @@ char __fastcall CInplaceResize::_WindowEnumCallback(CStoryboard *a1, __int64 a2,
           PVLTarget,
           0LL,
           0LL,
-          0xFFFFFFFF,
+          -1,
           1,
           &v29);
   v14 = (struct tagPOINT **)v29;

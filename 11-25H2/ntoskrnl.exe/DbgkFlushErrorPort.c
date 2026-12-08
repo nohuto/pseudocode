@@ -31,7 +31,7 @@ void __fastcall DbgkFlushErrorPort(__int64 a1)
     CurrentThread = KeGetCurrentThread();
     v6 = 0LL;
     --CurrentThread->KernelApcDisable;
-    v7 = KeAbPreAcquire((__int64)(ServerSiloGlobals + 117), 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)(ServerSiloGlobals + 117), 0LL);
     if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v4, 0, v7, (__int64)v4);
@@ -50,7 +50,7 @@ void __fastcall DbgkFlushErrorPort(__int64 a1)
       ExfReleasePushLockShared(v4);
     }
     KeAbPostRelease((ULONG_PTR)v4);
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
     if ( v6 )
     {
       DbgkpRemoveErrorPort((__int64)CurrentThread, (ULONG_PTR)v4, (__int64)v6);

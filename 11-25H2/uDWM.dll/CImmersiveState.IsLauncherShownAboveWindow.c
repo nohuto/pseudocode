@@ -19,7 +19,7 @@ char __fastcall CImmersiveState::IsLauncherShownAboveWindow(CImmersiveState *thi
   char v6; // r9
   int v7; // eax
 
-  IsImmersiveAppBand = CImmersiveState::IsImmersiveAppBand(*((_DWORD *)a2 + 32), (__int64)a2, (__int64)this);
+  IsImmersiveAppBand = CImmersiveState::IsImmersiveAppBand(*((_DWORD *)a2 + 32));
   v6 = 0;
   if ( IsImmersiveAppBand || v4 <= 0xC && (v7 = 4130, _bittest(&v7, v4)) )
   {

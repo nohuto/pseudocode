@@ -22,100 +22,100 @@
  *     TcpTcbIssueOrCancelPathBwEstimation
  */
 
-PVOID __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1, __int64 a2)
+PVOID __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1)
 {
-  __int64 v3; // rbx
+  __int64 v2; // rbx
+  __int64 v3; // rcx
   __int64 v4; // rcx
-  __int64 v5; // rcx
-  void *v6; // rdx
-  __int64 v7; // rdx
-  volatile signed __int64 *v8; // rdx
-  void (__fastcall *v9)(_QWORD, _QWORD); // rax
+  void *v5; // rdx
+  __int64 v6; // rdx
+  volatile signed __int64 *v7; // rdx
+  void (__fastcall *v8)(_QWORD, _QWORD); // rax
+  void *v9; // rcx
   void *v10; // rcx
   void *v11; // rcx
-  void *v12; // rcx
-  __int64 v13; // rcx
-  __int64 v14; // rdi
+  __int64 v12; // rcx
+  __int64 v13; // rdi
   int IsEnabledDeviceUsageNoInline; // eax
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
+  __int64 v15; // rdx
+  __int64 v16; // r8
+  __int64 v17; // r9
   PVOID result; // rax
-  _QWORD v20[9]; // [rsp+20h] [rbp-48h] BYREF
+  _QWORD v19[9]; // [rsp+20h] [rbp-48h] BYREF
 
   do
   {
-    v3 = (__int64)(a1 - 87);
+    v2 = (__int64)(a1 - 87);
     a1 = (_QWORD *)*a1;
-    if ( (*(_DWORD *)(v3 + 120) & 0x4000000) == 0 )
+    if ( (*(_DWORD *)(v2 + 120) & 0x4000000) == 0 )
     {
       MicrosoftTelemetryAssertTriggeredMsgKM((__int64)"TCB was cleaned up without being closed");
     }
-    if ( (*(_DWORD *)(v3 + 120) & 1) == 0 )
+    if ( (*(_DWORD *)(v2 + 120) & 1) == 0 )
     {
-      v4 = *(_QWORD *)(v3 + 824);
-      if ( v4 )
+      v3 = *(_QWORD *)(v2 + 824);
+      if ( v3 )
       {
-        TcpDereferenceListener(v4);
+        TcpDereferenceListener(v3);
       }
     }
-    v5 = *(_QWORD *)(v3 + 904);
+    v4 = *(_QWORD *)(v2 + 904);
+    if ( v4 )
+    {
+      InetInspectCleanupEndpoint(v4);
+    }
+    v5 = *(void **)(v2 + 912);
     if ( v5 )
     {
-      InetInspectCleanupEndpoint(v5, a2);
+      InetCleanupSessionInformationAf(*(_QWORD *)(v2 + 24), v5);
     }
-    v6 = *(void **)(v3 + 912);
+    if ( (*(_BYTE *)(v2 + 804) & 4) != 0 && *(_QWORD *)(v2 + 32) )
+    {
+      TcpTcbIssueOrCancelPathBwEstimation(v2, 0);
+    }
+    v6 = *(_QWORD *)(v2 + 32);
     if ( v6 )
     {
-      InetCleanupSessionInformationAf(*(_QWORD *)(v3 + 24), v6);
+      InetLeavePathAf(*(_QWORD *)(v2 + 24), v6);
     }
-    if ( (*(_BYTE *)(v3 + 804) & 4) != 0 && *(_QWORD *)(v3 + 32) )
-    {
-      TcpTcbIssueOrCancelPathBwEstimation(v3, 0);
-    }
-    v7 = *(_QWORD *)(v3 + 32);
+    v7 = *(volatile signed __int64 **)(v2 + 920);
     if ( v7 )
     {
-      InetLeavePathAf(*(_QWORD *)(v3 + 24), v7);
+      InetDereferenceNextHopAf(*(_QWORD *)(v2 + 24), v7);
     }
-    v8 = *(volatile signed __int64 **)(v3 + 920);
+    v8 = *(void (__fastcall **)(_QWORD, _QWORD))(v2 + 664);
     if ( v8 )
     {
-      InetDereferenceNextHopAf(*(_QWORD *)(v3 + 24), v8);
+      v8(*(_QWORD *)(v2 + 672), 0LL);
     }
-    v9 = *(void (__fastcall **)(_QWORD, _QWORD))(v3 + 664);
+    v9 = *(void **)(v2 + 376);
     if ( v9 )
     {
-      v9(*(_QWORD *)(v3 + 672), 0LL);
+      ExFreePoolWithTag(v9, 0);
     }
-    v10 = *(void **)(v3 + 376);
+    v10 = *(void **)(v2 + 656);
     if ( v10 )
     {
       ExFreePoolWithTag(v10, 0);
     }
-    v11 = *(void **)(v3 + 656);
+    TcpCleanupTcbEstats(v2);
+    v11 = *(void **)(v2 + 936);
     if ( v11 )
     {
       ExFreePoolWithTag(v11, 0);
     }
-    TcpCleanupTcbEstats(v3);
-    v12 = *(void **)(v3 + 936);
+    v12 = *(_QWORD *)(v2 + 856);
     if ( v12 )
     {
-      ExFreePoolWithTag(v12, 0);
+      ObDereferenceSecurityDescriptor(v12, 1LL);
     }
-    v13 = *(_QWORD *)(v3 + 856);
+    ObfDereferenceObject(*(PVOID *)(v2 + 848));
+    v13 = *(_QWORD *)(v2 + 40);
     if ( v13 )
     {
-      ObDereferenceSecurityDescriptor(v13, 1LL);
-    }
-    ObfDereferenceObject(*(PVOID *)(v3 + 848));
-    v14 = *(_QWORD *)(v3 + 40);
-    if ( v14 )
-    {
-      memset(v20, 0, 0x40uLL);
-      v20[0] = v14;
-      NetioNcmTlObjectRequest((__int64)v20, 2LL);
+      memset(v19, 0, 0x40uLL);
+      v19[0] = v13;
+      NetioNcmTlObjectRequest((__int64)v19, 2LL);
       if ( (Feature_554325304__private_featureState & 0x10) != 0 )
       {
         IsEnabledDeviceUsageNoInline = Feature_554325304__private_featureState & 1;
@@ -124,25 +124,25 @@ PVOID __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1, __int64 a2)
       {
         IsEnabledDeviceUsageNoInline = Feature_554325304__private_IsEnabledDeviceUsageNoInline();
       }
-      if ( !IsEnabledDeviceUsageNoInline && v20[6] )
+      if ( !IsEnabledDeviceUsageNoInline && v19[6] )
       {
-        ExFreePoolWithTag((PVOID)v20[6], 0);
+        ExFreePoolWithTag((PVOID)v19[6], 0);
       }
-      NetioNcmTlObjectRequest((__int64)v20, 4LL);
+      NetioNcmTlObjectRequest((__int64)v19, 4LL);
     }
-    if ( *(_QWORD *)(v3 + 1112) )
+    if ( *(_QWORD *)(v2 + 1112) )
     {
-      NetioNrtDisassociateContext(v3);
+      NetioNrtDisassociateContext(v2);
     }
-    v16 = *(_QWORD *)(v3 + 1104);
-    if ( v16 )
+    v15 = *(_QWORD *)(v2 + 1104);
+    if ( v15 )
     {
-      InetDereferenceCompartmentAf(*(_QWORD *)(v3 + 24), v16);
+      InetDereferenceCompartmentAf(*(_QWORD *)(v2 + 24), v15);
     }
-    InetDereferenceAf(*(_QWORD *)(v3 + 24));
-    InetDereferenceClient(*(_QWORD *)(v3 + 16));
-    TcpipTraceActivityIDStop(v3, 6, v17, v18);
-    PplFreeToLookasideList((__int64)TcpTcbPool, (void *)v3);
+    InetDereferenceAf(*(_QWORD *)(v2 + 24));
+    InetDereferenceClient(*(_QWORD *)(v2 + 16));
+    TcpipTraceActivityIDStop(v2, 6, v16, v17);
+    PplFreeToLookasideList((__int64)TcpTcbPool, (void *)v2);
     result = TcpipGlobalInterlockedPerProcCountersEx;
     _InterlockedIncrement64(
       (volatile signed __int64 *)TcpipGlobalInterlockedPerProcCountersEx

@@ -14,11 +14,8 @@ LONG PopNewWakeInfo()
 {
   _DWORD *Pool2; // rax
   __int64 v1; // rbx
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  _QWORD *v5; // rcx
-  _QWORD *v6; // rax
+  _QWORD *v2; // rcx
+  _QWORD *v3; // rax
   LONG result; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
@@ -37,21 +34,21 @@ LONG PopNewWakeInfo()
     PopCurrentWakeInfo = v1;
     if ( PopWakeInfoCount == 1 )
     {
-      v5 = (_QWORD *)qword_140C3E788;
-      v6 = *(_QWORD **)(qword_140C3E788 + 8);
-      if ( *(__int64 **)qword_140C3E788 != &PopWakeInfoList || *v6 != qword_140C3E788 )
+      v2 = (_QWORD *)qword_140C3E788;
+      v3 = *(_QWORD **)(qword_140C3E788 + 8);
+      if ( *(__int64 **)qword_140C3E788 != &PopWakeInfoList || *v3 != qword_140C3E788 )
       {
         __fastfail(3u);
       }
       qword_140C3E788 = *(_QWORD *)(qword_140C3E788 + 8);
-      *v6 = &PopWakeInfoList;
-      v5[1] = v5;
-      *v5 = v5;
-      PopWakeInfoDereference((__int64)v5);
+      *v3 = &PopWakeInfoList;
+      v2[1] = v2;
+      *v2 = v2;
+      PopWakeInfoDereference((__int64)v2);
       --PopWakeInfoCount;
     }
     PopWakeSourceWorkState = 0;
-    PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle, v2, v3, v4);
+    PopReleaseWakeSourceSpinLock((signed __int64)&LockHandle);
   }
   result = KeResetEvent(&PopWakeSourceAvailable);
   PopFixedWakeSourceMask = 0;

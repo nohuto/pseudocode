@@ -24,10 +24,10 @@ __int64 HalpDmaAllocateMappingResources()
   _QWORD *v9; // r8
   _QWORD *v10; // rax
   unsigned int v11; // edx
-  __int64 v12; // rdx
-  __int64 v13; // rcx
+  __int64 v12; // rcx
   __int64 i; // rbx
   __int64 ReservedMapping; // rax
+  __int64 v15; // rdx
   __int64 v16; // rbp
   __int64 v17; // r14
   __int64 v18; // rbx
@@ -77,7 +77,7 @@ LABEL_5:
     qword_140E3ECF0 = HalpMmAllocCtxAlloc(v6, 8LL * MaximumProcessorCount);
     if ( !qword_140E3ECF0 )
     {
-      HalpMmAllocCtxFree(v13, qword_140E3ECE8);
+      HalpMmAllocCtxFree(v12, qword_140E3ECE8);
       v8 = v7;
       goto LABEL_5;
     }
@@ -88,8 +88,8 @@ LABEL_5:
         byte_140E3ECB8 = 1;
         return 0LL;
       }
-      ReservedMapping = HalpDmaAllocateReservedMapping(v13, v12);
-      v12 = qword_140E3ECF0;
+      ReservedMapping = HalpDmaAllocateReservedMapping(v12);
+      v15 = qword_140E3ECF0;
       v16 = (unsigned int)i;
       *(_QWORD *)(qword_140E3ECF0 + 8 * i) = ReservedMapping;
       if ( !ReservedMapping )
@@ -102,16 +102,16 @@ LABEL_5:
       v17 = 0LL;
       do
       {
-        v18 = *(_QWORD *)(v17 + v12);
+        v18 = *(_QWORD *)(v17 + v15);
         MmFreeMappingAddress(*(PVOID *)(v18 + 16), 'DlaH');
         HalpMmAllocCtxFree(v19, v18);
-        v12 = qword_140E3ECF0;
+        v15 = qword_140E3ECF0;
         v17 += 8LL;
         --v16;
       }
       while ( v16 );
     }
-    HalpMmAllocCtxFree(v13, v12);
+    HalpMmAllocCtxFree(v12, v15);
     v11 = MaximumProcessorCount;
   }
   ReservedMappingArray = HalpDmaAllocateReservedMappingArray(MaximumProcessorCount, v11);

@@ -17,7 +17,6 @@ void __fastcall TcpSetSecurityEndpointWorkQueueRoutine(void **P)
   __int64 v6; // rsi
   __int64 v7; // rbx
   void **v8; // rbp
-  __int64 v9; // rdx
 
   do
   {
@@ -58,7 +57,7 @@ void __fastcall TcpSetSecurityEndpointWorkQueueRoutine(void **P)
       else
       {
         *(_QWORD *)(v6 + 144) = 0LL;
-        TcpCleanupEndpointWorkQueueRoutine((_QWORD *)(v6 + 144), v9);
+        TcpCleanupEndpointWorkQueueRoutine((_QWORD *)(v6 + 144));
       }
     }
     ExFreePoolWithTag(v8, 'WEcT');

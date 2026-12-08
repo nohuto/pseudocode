@@ -14,41 +14,38 @@ __int64 __fastcall BroadcastDVRComponent::GetCapturingDisabledForAnyProcess(
         unsigned __int8 *a2)
 {
   __int64 v5; // rdx
-  __int64 v6; // rdx
-  std::_Ref_count_base *v7; // rcx
-  __int64 v8; // [rsp+20h] [rbp-18h] BYREF
-  std::_Ref_count_base *v9; // [rsp+28h] [rbp-10h]
+  std::_Ref_count_base *v6; // rcx
+  __int64 v7; // [rsp+20h] [rbp-18h] BYREF
+  std::_Ref_count_base *v8; // [rsp+28h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v11; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v10; // [rsp+48h] [rbp+10h] BYREF
 
   if ( a2 )
   {
     *a2 = 0;
     v5 = **((_QWORD **)this + 33);
-    v11 = v5;
+    v10 = v5;
     while ( v5 != *((_QWORD *)this + 33) )
     {
       std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
-        &v8,
+        &v7,
         (_QWORD *)(v5 + 40));
-      v7 = v9;
-      if ( *(char *)(v8 + 56) >= 0 )
+      v6 = v8;
+      if ( *(char *)(v7 + 56) >= 0 )
       {
         *a2 = 1;
-        if ( v7 )
+        if ( v6 )
         {
-          std::_Ref_count_base::_Decref(v7);
+          std::_Ref_count_base::_Decref(v6);
         }
         return 0LL;
       }
-      if ( v9 )
+      if ( v8 )
       {
-        std::_Ref_count_base::_Decref(v9);
+        std::_Ref_count_base::_Decref(v8);
       }
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-        &v11,
-        v6);
-      v5 = v11;
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v10);
+      v5 = v10;
     }
     return 0LL;
   }

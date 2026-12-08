@@ -74,7 +74,7 @@ PSLIST_ENTRY __fastcall SmHwAcceleratorPartitionMgrGetDescriptor(__int64 a1, cha
   v41 = 0;
   v9 = 0;
   --CurrentThread->KernelApcDisable;
-  v10 = KeAbPreAcquire(a1 + 24, 0LL, 0LL);
+  v10 = KeAbPreAcquire(a1 + 24, 0LL);
   if ( _InterlockedCompareExchange64(v8, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(v3 + 24), 0, v10, v3 + 24);
@@ -128,7 +128,7 @@ LABEL_47:
         BYTE10(Object) = 6;
         *(_QWORD *)&Object = *(_QWORD *)BugCheckParameter2;
         *(_QWORD *)BugCheckParameter2 = &Object;
-        v22 = KeAbPreAcquire(v21, 0LL, 0LL);
+        v22 = KeAbPreAcquire(v21, 0LL);
         v9 = 0;
         v24 = (__int64)v22;
         if ( v22 )
@@ -152,13 +152,13 @@ LABEL_47:
         }
         if ( v24 )
         {
-          v26 = KeAbPreAcquire(v20, v24, 0LL);
+          v26 = KeAbPreAcquire(v20, v24);
           KeAbPostReleaseEx(v20, (ULONG_PTR)v26);
         }
         v27 = KeGetCurrentThread();
         v41 = 0;
         --v27->KernelApcDisable;
-        v28 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+        v28 = KeAbPreAcquire((__int64)v8, 0LL);
         if ( _InterlockedCompareExchange64(v8, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx((signed __int64 *)v8, 0, v28, (__int64)v8);
@@ -182,7 +182,7 @@ LABEL_47:
         v9 = 1;
         v41 = 1;
         --v17->KernelApcDisable;
-        v18 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+        v18 = KeAbPreAcquire((__int64)v8, 0LL);
         v19 = v18;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
         {
@@ -209,7 +209,7 @@ LABEL_26:
   v29 = v15;
   if ( (a2 & 2) == 0 )
   {
-    v30 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v30 = KeAbPreAcquire(BugCheckParameter2, 0LL);
     if ( v30 )
     {
       *((_BYTE *)v30 + 10) = 1;

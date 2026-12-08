@@ -11,14 +11,11 @@
 // Hidden C++ exception states: #wind=1
 _QWORD *winrt::impl::create_and_initialize<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel,>()
 {
-  __int64 v0; // rdx
-  _QWORD *v2; // [rsp+30h] [rbp+8h]
+  _QWORD *v1; // [rsp+30h] [rbp+8h]
 
-  v2 = operator new(296LL);
-  memset_0(v2, 0, 0x128uLL);
-  winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::RemoteSystemDataModel(
-    (winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel *)v2,
-    v0);
-  *v2 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel>::`vftable';
-  return v2;
+  v1 = operator new(296LL);
+  memset_0(v1, 0, 0x128uLL);
+  winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::RemoteSystemDataModel((winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel *)v1);
+  *v1 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel>::`vftable';
+  return v1;
 }

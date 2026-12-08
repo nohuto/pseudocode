@@ -14,14 +14,13 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 {
   BOOL IsEqualGUID; // eax
   _DWORD *v7; // rcx
-  __int64 v8; // r8
-  unsigned int v9; // r9d
+  unsigned int v8; // r9d
 
   Microsoft::WRL::ChainInterfaces<IDropFeedbackItem,ITemporaryAppVisual,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::Verify<2>();
   IsEqualGUID = InlineIsEqualGUID(a2, &GUID_60f78ac1_5edd_4b6d_9d29_b2300ef43343);
-  v9 = 0;
+  v8 = 0;
   if ( IsEqualGUID
-    || InlineIsEqualGUID(v7, &GUID_42b028e4_80cd_42b1_b817_0191712101d7, v8, 0LL)
+    || InlineIsEqualGUID(v7, &GUID_42b028e4_80cd_42b1_b817_0191712101d7)
     || (a1 += 8LL, *a2 == -62389853)
     && a2[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
     && a2[2] == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
@@ -33,5 +32,5 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   {
     return (unsigned int)-2147467262;
   }
-  return v9;
+  return v8;
 }

@@ -35,7 +35,7 @@ void __fastcall EtwpAdjustSiloTraceBuffers(__int64 a1)
     {
       if ( (v3[3] & 0x400) == 0 )
       {
-        UsedProcessorCount = EtwpQueryUsedProcessorCount((__int64)v3, v3[57]);
+        UsedProcessorCount = EtwpQueryUsedProcessorCount((__int64)v3);
         if ( v6 > *(_DWORD *)(v4 + 224) && v6 > 2 * UsedProcessorCount )
         {
           v7 = 0LL;

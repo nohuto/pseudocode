@@ -11,40 +11,38 @@
 
 __int64 HalpHvWatchdogDiscover()
 {
-  __int64 v5; // r8
-  __int64 v6; // r9
-  _DWORD v8[2]; // [rsp+20h] [rbp-59h] BYREF
-  __int64 (__fastcall *v9)(); // [rsp+28h] [rbp-51h]
-  __int64 (__fastcall *v10)(__int64, __int64, unsigned __int64); // [rsp+40h] [rbp-39h]
-  __int64 (__fastcall *v11)(); // [rsp+48h] [rbp-31h]
-  __int64 v12; // [rsp+78h] [rbp-1h]
-  int v13; // [rsp+80h] [rbp+7h]
-  int v14; // [rsp+84h] [rbp+Bh]
-  __int64 v15; // [rsp+88h] [rbp+Fh]
-  int v16; // [rsp+94h] [rbp+1Bh]
-  int v17; // [rsp+A8h] [rbp+2Fh]
-  __int128 v18; // [rsp+B0h] [rbp+37h]
+  _DWORD v6[2]; // [rsp+20h] [rbp-59h] BYREF
+  __int64 (__fastcall *v7)(); // [rsp+28h] [rbp-51h]
+  __int64 (__fastcall *v8)(__int64, __int64, unsigned __int64); // [rsp+40h] [rbp-39h]
+  __int64 (__fastcall *v9)(); // [rsp+48h] [rbp-31h]
+  __int64 v10; // [rsp+78h] [rbp-1h]
+  int v11; // [rsp+80h] [rbp+7h]
+  int v12; // [rsp+84h] [rbp+Bh]
+  __int64 v13; // [rsp+88h] [rbp+Fh]
+  int v14; // [rsp+94h] [rbp+1Bh]
+  int v15; // [rsp+A8h] [rbp+2Fh]
+  __int128 v16; // [rsp+B0h] [rbp+37h]
 
   if ( !HalpTimerWatchdogPhysicalOnly && HalpIsMicrosoftCompatibleHvLoaded() && (HalpEnlightenment & 0x20) == 0 )
   {
     _RAX = 1073741827LL;
     __asm { cpuid }
-    v18 = __PAIR64__(_RBX, _RAX);
-    if ( (_RDX & 0x400000) != 0 && (v18 & 0x100000000008LL) == 0x100000000008LL )
+    v16 = __PAIR64__(_RBX, _RAX);
+    if ( (_RDX & 0x400000) != 0 && (v16 & 0x100000000008LL) == 0x100000000008LL )
     {
-      memset_0(v8, 0, 0x90uLL);
-      v12 = 0LL;
-      v13 = 0;
-      v9 = HalpHvWatchdogInitialize;
-      v8[0] = 1;
-      v10 = HalpHvWatchdogArm;
-      v11 = HalpHvWatchdogStop;
-      v8[1] = 144;
-      v14 = 64;
-      v15 = 10000000LL;
-      v17 = 8;
-      v16 = 163872;
-      HalpTimerRegister((__int64)v8, 0LL, v5, v6);
+      memset_0(v6, 0, 0x90uLL);
+      v10 = 0LL;
+      v11 = 0;
+      v7 = HalpHvWatchdogInitialize;
+      v6[0] = 1;
+      v8 = HalpHvWatchdogArm;
+      v9 = HalpHvWatchdogStop;
+      v6[1] = 144;
+      v12 = 64;
+      v13 = 10000000LL;
+      v15 = 8;
+      v14 = 163872;
+      HalpTimerRegister((__int64)v6, 0LL);
     }
   }
   return 0LL;

@@ -17,7 +17,7 @@ __int64 __fastcall ACPIBusReenumerateSelfInterface(__int64 a1, __int64 a2)
   {
     if ( *(_WORD *)(a2 + 18) )
     {
-      v3 = ACPIInitReferenceDeviceExtension(a1, a2, *(_QWORD *)(a2 + 24), a1);
+      v3 = ACPIInitReferenceDeviceExtension(a1);
       v2 = 0;
       if ( v3 )
       {

@@ -9,7 +9,7 @@
  *     PtInRect
  */
 
-_QWORD *__fastcall Edgy::_HitTestEdgyRegion(_QWORD *a1, unsigned int *a2, __int64 a3, __int64 a4, int a5, int a6)
+_QWORD *__fastcall Edgy::_HitTestEdgyRegion(_QWORD *a1, unsigned int *a2, __int64 a3, POINT a4, int a5, int a6)
 {
   unsigned int v10; // r14d
   unsigned int v11; // r8d
@@ -31,7 +31,7 @@ _QWORD *__fastcall Edgy::_HitTestEdgyRegion(_QWORD *a1, unsigned int *a2, __int6
   *a1 = 0LL;
   a1[1] = 0LL;
   v25 = 0LL;
-  if ( (unsigned int)GetPointerDeviceRects(a3, &v25, 0LL, a4) )
+  if ( (unsigned int)GetPointerDeviceRects(a3, &v25, 0LL) )
   {
     v10 = *a2;
     v11 = 0;
@@ -89,7 +89,7 @@ _QWORD *__fastcall Edgy::_HitTestEdgyRegion(_QWORD *a1, unsigned int *a2, __int6
           {
             rc.right = left + v19;
           }
-          if ( PtInRect(&rc, (POINT)a4) )
+          if ( PtInRect(&rc, a4) )
           {
             *a1 = v21;
             a1[1] = v22;

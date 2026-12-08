@@ -103,7 +103,7 @@ LABEL_3:
     {
       v30 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 52));
     }
-    v24 = MiSplitBitmapPages(v4, v23, v29 + (v14 & 7), 1LL);
+    v24 = MiSplitBitmapPages(v4, v23, v29 + (v14 & 7));
     if ( v24 )
     {
       if ( (v8 + v26) / v7 > *(_QWORD *)a1 )
@@ -151,7 +151,7 @@ LABEL_34:
     {
       v32 = ExAcquireSpinLockExclusive(v21);
     }
-    if ( !(unsigned int)MiSplitBitmapPages(v4, v31, (v22 & 7) + 2 * v29, 1LL) )
+    if ( !(unsigned int)MiSplitBitmapPages(v4, v31, (v22 & 7) + 2 * v29) )
     {
       *(_DWORD *)(a1 + 40) &= ~4u;
     }

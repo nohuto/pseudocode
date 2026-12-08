@@ -6,19 +6,17 @@
  *     <none>
  */
 
-__int64 __fastcall InitializePointerPrediction(int a1, int a2, __int64 a3)
+__int64 __fastcall InitializePointerPrediction(__int64 a1, __int64 a2)
 {
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
-  int v6; // edx
-  int v7; // ecx
-  __int64 v8; // r8
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   __int64 result; // rax
 
-  *(_DWORD *)(W32GetUserSessionState(a1, a2, a3) + 20096) = 0;
-  *(_DWORD *)(W32GetUserSessionState(v4, v3, v5) + 20100) = 0;
-  result = W32GetUserSessionState(v7, v6, v8);
+  *(_DWORD *)(W32GetUserSessionState(a1, a2) + 20096) = 0;
+  *(_DWORD *)(W32GetUserSessionState(v3, v2) + 20100) = 0;
+  result = W32GetUserSessionState(v5, v4);
   *(_DWORD *)(result + 20104) = 0;
   return result;
 }

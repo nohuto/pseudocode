@@ -21,13 +21,11 @@ __int64 *__fastcall xxxSetClassIcon(struct tagWND *hWnd, __int64 **a2, __int64 *
   BOOL v10; // esi
   __int64 v11; // rdi
   __int64 *v12; // rax
-  __int64 v13; // r8
-  __int64 v14; // r9
-  int v15; // eax
-  __int64 v16; // rcx
-  __int64 v17; // rdx
+  int v13; // eax
+  __int64 v14; // rcx
+  __int64 v15; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-38h] BYREF
-  _QWORD v19[5]; // [rsp+30h] [rbp-28h] BYREF
+  _QWORD v17[5]; // [rsp+30h] [rbp-28h] BYREF
 
   v8 = PtiCurrent();
   if ( a4 == -14 )
@@ -61,14 +59,14 @@ __int64 *__fastcall xxxSetClassIcon(struct tagWND *hWnd, __int64 **a2, __int64 *
     }
     else
     {
-      v15 = DestroyClassSmIcon(a2);
-      v16 = 0LL;
-      if ( !v15 )
+      v13 = DestroyClassSmIcon(a2);
+      v14 = 0LL;
+      if ( !v13 )
       {
-        v16 = v11;
+        v14 = v11;
       }
-      v11 = v16;
-      *(_OWORD *)BugCheckParameter3 = *(_OWORD *)LockPointer(v19, **a2 + 112, a3);
+      v11 = v14;
+      *(_OWORD *)BugCheckParameter3 = *(_OWORD *)LockPointer(v17, **a2 + 112, a3);
     }
     HMAssignmentLock((__int64)BugCheckParameter3, 0LL);
     if ( *(_QWORD *)(**a2 + 80) && !*(_QWORD *)(**a2 + 112) )
@@ -79,7 +77,7 @@ __int64 *__fastcall xxxSetClassIcon(struct tagWND *hWnd, __int64 **a2, __int64 *
     {
       if ( *(int *)(**a2 + 72) <= 1 )
       {
-        xxxSetClassIconEnum(hWnd, **a2, v13, v14);
+        xxxSetClassIconEnum(hWnd, **a2);
       }
       else
       {
@@ -91,7 +89,7 @@ __int64 *__fastcall xxxSetClassIcon(struct tagWND *hWnd, __int64 **a2, __int64 *
           (__int64 (__fastcall *)(__int64, __int64))xxxSetClassIconEnum,
           **a2,
           2u);
-        Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v17);
+        Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v15);
       }
     }
     if ( v11 )

@@ -156,7 +156,7 @@ LABEL_19:
       {
         goto LABEL_42;
       }
-      v23 = (const __m128i *)MiLockTransitionLeafPageEx(v6, 0LL, 0LL);
+      v23 = (const __m128i *)MiLockTransitionLeafPageEx(v6, 0LL, 0);
       if ( !v23 )
       {
         goto LABEL_42;

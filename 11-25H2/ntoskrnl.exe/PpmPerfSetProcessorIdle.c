@@ -54,9 +54,7 @@ char __fastcall PpmPerfSetProcessorIdle(__int64 a1, char *a2)
         if ( (*(_DWORD *)(a1 + 236) & 0x100) == 0 )
         {
           v3 = 1;
-          if ( (unsigned int)Feature_BlockQosForShortLivedThreads__private_IsEnabledNoReportingNoInline(
-                               v10,
-                               PerformanceCounter.QuadPart) )
+          if ( (unsigned int)Feature_BlockQosForShortLivedThreads__private_IsEnabledNoReportingNoInline() )
           {
             *(_DWORD *)(a1 + 35460) = 2;
           }

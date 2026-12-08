@@ -8,23 +8,22 @@
 
 __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::factory_implementation::NetworkConnectionUtils,winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::INetworkConnectionUtilsStatics,winrt::static_lifetime>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
-  __int64 v5; // rax
-  __int64 v6; // r8
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  __int64 v4; // rax
+  __int64 v5; // r8
 
-  if ( winrt::operator==(a2, L"5", a3, a1) )
+  if ( winrt::operator==(a2, L"5") )
   {
-    v5 = v4 + 16;
-    return v5 & -(__int64)(v4 != 0);
+    v4 = v3 + 16;
+    return v4 & -(__int64)(v3 != 0);
   }
-  if ( winrt::operator==(v3, winrt::impl::guid_v<winrt::Windows::Internal::Shell::INetworkConnectionUtilsStatics>, 0LL) )
+  if ( winrt::operator==(v2, winrt::impl::guid_v<winrt::Windows::Internal::Shell::INetworkConnectionUtilsStatics>) )
   {
-    v5 = v4 + 24;
-    return v5 & -(__int64)(v4 != 0);
+    v4 = v3 + 24;
+    return v4 & -(__int64)(v3 != 0);
   }
-  return v6;
+  return v5;
 }

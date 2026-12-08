@@ -248,7 +248,7 @@ __int64 __fastcall CmGetDeviceSoftwareKeyPath(
         }
       }
       ExReleaseResourceLite(*(PERESOURCE *)(a1 + 240));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       if ( Handle )
       {
         ZwClose(Handle);

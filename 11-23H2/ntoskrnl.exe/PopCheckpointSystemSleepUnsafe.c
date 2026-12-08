@@ -36,6 +36,6 @@ NTSTATUS __fastcall PopCheckpointSystemSleepUnsafe(char a1)
            L"SystemSleepCheckpoint",
            (__int64)&SYSTEM_SLEEP_ETW_CHECKPOINT_GUID,
            (__int64)&Value,
-           1u,
+           1,
            1);
 }

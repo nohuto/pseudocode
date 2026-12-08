@@ -40,7 +40,7 @@ __int64 __fastcall CDebugVisualImage::Create(
     v11 = 38LL;
     goto LABEL_8;
   }
-  CCachedVisualImage::CCachedVisualImage((__int64)v7, (__int64)a1, 4LL);
+  CCachedVisualImage::CCachedVisualImage((__int64)v7, (__int64)a1);
   v13 = (CResource *)v8;
   *((_QWORD *)v8 + 9) = &CBackdropVisualImage::`vftable'{for `IBitmapResource'};
   *(_QWORD *)v8 = &CCachedVisualImage::`vftable'{for `CResource'};

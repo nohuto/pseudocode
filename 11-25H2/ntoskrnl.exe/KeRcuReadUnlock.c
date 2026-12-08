@@ -26,11 +26,11 @@ void KeRcuReadUnlock(void)
   int v1; // esi
   unsigned __int64 DispatchPin; // rdi
   __int64 v3; // rdx
-  unsigned __int32 *SchedulerAssist; // r8
-  __int64 v5; // r9
+  bool v4; // r8
   unsigned int NestingLevel; // eax
-  unsigned int v7; // eax
-  struct _KPRCB *v8; // rcx
+  unsigned int v6; // eax
+  struct _KPRCB *v7; // rcx
+  unsigned __int32 *SchedulerAssist; // r8
   unsigned __int32 v9; // eax
   unsigned __int32 v10; // ett
   signed __int32 v11[10]; // [rsp+0h] [rbp-28h] BYREF
@@ -38,15 +38,15 @@ void KeRcuReadUnlock(void)
   CurrentPrcb = KeGetCurrentPrcb();
   v1 = 0;
   DispatchPin = CurrentPrcb->RcuData.DispatchPin;
-  LOBYTE(SchedulerAssist) = KeDisableInterrupts();
+  v4 = KeDisableInterrupts();
   NestingLevel = CurrentPrcb->RcuData.NestingLevel;
   if ( !NestingLevel )
   {
     __fastfail(0xEu);
   }
-  v7 = NestingLevel - 1;
-  CurrentPrcb->RcuData.NestingLevel = v7;
-  if ( !v7 )
+  v6 = NestingLevel - 1;
+  CurrentPrcb->RcuData.NestingLevel = v6;
+  if ( !v6 )
   {
     if ( CurrentPrcb->RcuData.IdleState < 0 )
     {
@@ -60,10 +60,10 @@ void KeRcuReadUnlock(void)
     }
     v1 = 1;
   }
-  if ( (_BYTE)SchedulerAssist )
+  if ( v4 )
   {
-    v8 = KeGetCurrentPrcb();
-    SchedulerAssist = (unsigned __int32 *)v8->SchedulerAssist;
+    v7 = KeGetCurrentPrcb();
+    SchedulerAssist = (unsigned __int32 *)v7->SchedulerAssist;
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
@@ -78,7 +78,7 @@ void KeRcuReadUnlock(void)
       while ( v10 != v9 );
       if ( (v9 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(v8, v3, SchedulerAssist);
+        KiRemoveSystemWorkPriorityKick(v7, v3, SchedulerAssist);
       }
     }
     _enable();
@@ -87,7 +87,7 @@ void KeRcuReadUnlock(void)
   {
     if ( CurrentPrcb->RcuData.ExpediteReporting )
     {
-      KiRcuCheckQuiescent((__int64)KeGetCurrentPrcb(), v3, (__int64)SchedulerAssist, v5);
+      KiRcuCheckQuiescent((__int64)KeGetCurrentPrcb());
     }
     if ( (unsigned __int8)DispatchPin < 2u )
     {

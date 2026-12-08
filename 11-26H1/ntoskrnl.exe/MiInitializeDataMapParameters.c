@@ -18,7 +18,7 @@ __int64 __fastcall MiInitializeDataMapParameters(__int64 *a1)
   unsigned int v9; // ecx
 
   if ( (*(_DWORD *)(*a1 + 60) & 2) != 0
-    || MiAweControlArea(a1[3], a1[2], *a1)
+    || MiAweControlArea(a1[3])
     || (*(_DWORD *)(v2 + 40) & 0x2000) != 0 && !*(_QWORD *)(v3 + 64) )
   {
     return 3221225485LL;

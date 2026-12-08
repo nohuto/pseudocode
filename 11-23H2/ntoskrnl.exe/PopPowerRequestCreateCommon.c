@@ -26,7 +26,7 @@
 
 __int64 __fastcall PopPowerRequestCreateCommon(_DWORD *a1, char a2, _QWORD *a3)
 {
-  unsigned __int8 v5; // bl
+  char v5; // bl
   LONG *p_LockNV; // rdi
   LONG v7; // r12d
   int v8; // r13d

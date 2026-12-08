@@ -19,25 +19,23 @@
  *     HvUnlockHiveWriter
  */
 
-char __fastcall CmpDoLocalizeNextHive(_BYTE *a1, __int64 *a2)
+char __fastcall CmpDoLocalizeNextHive(_BYTE *a1, _QWORD *a2)
 {
-  __int64 v2; // r8
-  char v3; // si
+  char v2; // si
   _EX_RUNDOWN_REF *NextActiveHive; // rdi
   _EX_RUNDOWN_REF *Count; // rbx
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  struct _KLOCK_ENTRIES *v8; // r9
+  __int64 v5; // rdx
+  __int64 v6; // r8
+  struct _KLOCK_ENTRIES *v7; // r9
   int locked; // ebx
 
-  v2 = 10000000LL * (unsigned int)dword_140E022D4;
-  *a2 = v2;
+  *a2 = 10000000LL * (unsigned int)dword_140E022D4;
   *a1 = 0;
-  if ( !(unsigned __int8)CmpAcquireShutdownRundown(a1, a2, v2) )
+  if ( !CmpAcquireShutdownRundown() )
   {
     return 1;
   }
-  v3 = 0;
+  v2 = 0;
   NextActiveHive = 0LL;
   CmpLockHiveListShared();
   Count = (_EX_RUNDOWN_REF *)CmpHiveListHead;
@@ -57,7 +55,7 @@ char __fastcall CmpDoLocalizeNextHive(_BYTE *a1, __int64 *a2)
     CmpLockRegistry();
     if ( (NextActiveHive[32].Count & 4) != 0 )
     {
-      HvLockHiveFlusherShared((__int64)NextActiveHive, v6, v7, v8);
+      HvLockHiveFlusherShared((__int64)NextActiveHive, v5, v6, v7);
       HvLockHiveWriter((__int64)NextActiveHive);
       locked = HvpViewMapConvertLockedPagesToCOWByPolicy((ULONG_PTR)&NextActiveHive[28]);
       HvUnlockHiveWriter((__int64)NextActiveHive);
@@ -66,7 +64,7 @@ char __fastcall CmpDoLocalizeNextHive(_BYTE *a1, __int64 *a2)
       {
         CmpUnlockRegistry();
         ExReleaseRundownProtection_0(NextActiveHive + 205);
-        v3 = 1;
+        v2 = 1;
         break;
       }
     }
@@ -74,5 +72,5 @@ char __fastcall CmpDoLocalizeNextHive(_BYTE *a1, __int64 *a2)
     NextActiveHive = CmpGetNextActiveHive(NextActiveHive);
   }
   CmpReleaseShutdownRundown();
-  return v3;
+  return v2;
 }

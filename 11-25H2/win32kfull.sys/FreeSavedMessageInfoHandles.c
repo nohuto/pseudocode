@@ -23,32 +23,28 @@ void __fastcall FreeSavedMessageInfoHandles(struct tagTHREADINFO *a1)
   __int64 v8; // rcx
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // rdi
-  __int64 v14; // rdx
+  __int64 v11; // rdi
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // rdi
   __int64 v15; // rcx
-  __int64 v16; // rdi
-  __int64 v17; // rcx
-  __int64 *v18; // r14
-  __int64 v19; // rdi
+  __int64 *v16; // r14
+  __int64 v17; // rdi
+  __int64 v18; // rdx
+  __int64 v19; // rcx
   __int64 v20; // rdx
   __int64 v21; // rcx
   __int64 v22; // rdx
   __int64 v23; // rcx
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // rdx
-  __int64 v27; // rcx
   __int64 UserSessionState; // rdi
-  __int64 v29; // rdx
-  __int64 v30; // rcx
-  __int64 v31; // rdi
-  __int64 v32; // rcx
-  __int64 *v33; // r14
-  __int64 v34; // rdi
-  _BYTE v35[48]; // [rsp+28h] [rbp-70h] BYREF
-  char v36; // [rsp+58h] [rbp-40h]
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // rdi
+  __int64 v28; // rcx
+  __int64 *v29; // r14
+  __int64 v30; // rdi
+  _BYTE v31[48]; // [rsp+28h] [rbp-70h] BYREF
+  char v32; // [rsp+58h] [rbp-40h]
 
   v2 = *((_QWORD *)a1 + 144);
   if ( v2 )
@@ -66,77 +62,77 @@ void __fastcall FreeSavedMessageInfoHandles(struct tagTHREADINFO *a1)
   v3 = *((_QWORD *)a1 + 151);
   if ( v3 )
   {
-    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v35);
-    v36 = 0;
-    if ( (unsigned int)GET_USERCRIT_DISPOSITION(v21, v20) == 1 )
+    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v31);
+    v32 = 0;
+    if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
     {
-      v36 = 1;
-      DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v35);
+      v32 = 1;
+      DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v31);
     }
-    PsGetCurrentThreadWin32Thread(v23, v22);
-    v27 = *(_QWORD *)(W32GetUserSessionState(v25, v24) + 21056);
-    if ( (unsigned __int64)(unsigned __int16)v3 < *(_QWORD *)(v27 + 8) )
+    PsGetCurrentThreadWin32Thread(v19, v18);
+    v23 = *(_QWORD *)(W32GetUserSessionState(v21, v20) + 21056);
+    if ( (unsigned __int64)(unsigned __int16)v3 < *(_QWORD *)(v23 + 8) )
     {
-      UserSessionState = W32GetUserSessionState(v27, v26);
-      v31 = *(_DWORD *)(W32GetUserSessionState(v30, v29) + 21080) * (unsigned int)(unsigned __int16)v3
+      UserSessionState = W32GetUserSessionState(v23, v22);
+      v27 = *(_DWORD *)(W32GetUserSessionState(v26, v25) + 21080) * (unsigned int)(unsigned __int16)v3
           + *(_QWORD *)(UserSessionState + 21072);
-      v33 = (__int64 *)HMPkheFromPhe(v31);
+      v29 = (__int64 *)HMPkheFromPhe(v27);
       LOWORD(v3) = WORD1(v3) & 0x7FFF;
-      if ( ((WORD1(v3) & 0x7FFF) == *(_WORD *)(v31 + 26)
+      if ( ((WORD1(v3) & 0x7FFF) == *(_WORD *)(v27 + 26)
          || (_WORD)v3 == 0x7FFF
-         || !(_WORD)v3 && PsGetCurrentProcessWow64Process(v32))
-        && (*(_BYTE *)(v31 + 25) & 1) == 0
-        && *(_BYTE *)(v31 + 24) == 20 )
+         || !(_WORD)v3 && PsGetCurrentProcessWow64Process(v28))
+        && (*(_BYTE *)(v27 + 25) & 1) == 0
+        && *(_BYTE *)(v27 + 24) == 20 )
       {
-        v34 = *v33;
-        if ( *v33 )
+        v30 = *v29;
+        if ( *v29 )
         {
-          if ( *(_BYTE *)(_HMPheFromObject(*v33) + 24) == 20 )
+          if ( *(_BYTE *)(_HMPheFromObject(*v29) + 24) == 20 )
           {
-            HMDestroyObject(v34);
+            HMDestroyObject(v30);
           }
         }
       }
     }
-    SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v35);
+    SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v31);
     *((_QWORD *)a1 + 151) = 0LL;
   }
   v4 = *((_QWORD *)a1 + 152);
   if ( v4 )
   {
-    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v35);
-    v36 = 0;
-    if ( (unsigned int)GET_USERCRIT_DISPOSITION(v6, v5) == 1 )
+    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v31);
+    v32 = 0;
+    if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
     {
-      v36 = 1;
-      DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v35);
+      v32 = 1;
+      DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v31);
     }
-    PsGetCurrentThreadWin32Thread(v8, v7);
-    v12 = *(_QWORD *)(W32GetUserSessionState(v10, v9) + 21056);
-    if ( (unsigned __int64)(unsigned __int16)v4 < *(_QWORD *)(v12 + 8) )
+    PsGetCurrentThreadWin32Thread(v6, v5);
+    v10 = *(_QWORD *)(W32GetUserSessionState(v8, v7) + 21056);
+    if ( (unsigned __int64)(unsigned __int16)v4 < *(_QWORD *)(v10 + 8) )
     {
-      v13 = W32GetUserSessionState(v12, v11);
-      v16 = *(_DWORD *)(W32GetUserSessionState(v15, v14) + 21080) * (unsigned int)(unsigned __int16)v4
-          + *(_QWORD *)(v13 + 21072);
-      v18 = (__int64 *)HMPkheFromPhe(v16);
+      v11 = W32GetUserSessionState(v10, v9);
+      v14 = *(_DWORD *)(W32GetUserSessionState(v13, v12) + 21080) * (unsigned int)(unsigned __int16)v4
+          + *(_QWORD *)(v11 + 21072);
+      v16 = (__int64 *)HMPkheFromPhe(v14);
       LOWORD(v4) = WORD1(v4) & 0x7FFF;
-      if ( ((WORD1(v4) & 0x7FFF) == *(_WORD *)(v16 + 26)
+      if ( ((WORD1(v4) & 0x7FFF) == *(_WORD *)(v14 + 26)
          || (_WORD)v4 == 0x7FFF
-         || !(_WORD)v4 && PsGetCurrentProcessWow64Process(v17))
-        && (*(_BYTE *)(v16 + 25) & 1) == 0
-        && *(_BYTE *)(v16 + 24) == 21 )
+         || !(_WORD)v4 && PsGetCurrentProcessWow64Process(v15))
+        && (*(_BYTE *)(v14 + 25) & 1) == 0
+        && *(_BYTE *)(v14 + 24) == 21 )
       {
-        v19 = *v18;
-        if ( *v18 )
+        v17 = *v16;
+        if ( *v16 )
         {
-          if ( *(_BYTE *)(_HMPheFromObject(*v18) + 24) == 21 )
+          if ( *(_BYTE *)(_HMPheFromObject(*v16) + 24) == 21 )
           {
-            HMDestroyObject(v19);
+            HMDestroyObject(v17);
           }
         }
       }
     }
-    SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v35);
+    SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v31);
     *((_QWORD *)a1 + 152) = 0LL;
   }
 }

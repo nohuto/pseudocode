@@ -10,15 +10,13 @@
 
 unsigned __int64 __fastcall MenuSection::GetItemIndexFromId(MenuSection *this, const unsigned int *a2, bool *a3)
 {
-  __int64 v4; // r8
-  __int64 *v5; // rax
-  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v8; // [rsp+48h] [rbp+20h] BYREF
+  __int64 *v4; // rax
+  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v7; // [rsp+48h] [rbp+20h] BYREF
 
-  MenuSection::_GetItemById((__int64)this, (__int64)&v7, (__int64)a2, a3);
-  v5 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+  MenuSection::_GetItemById((__int64)this, (__int64)&v6, (__int64)a2, a3);
+  v4 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
          (_QWORD *)this + 1,
-         &v8,
-         v4);
-  return std::distance<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<InputDialMenuItem>>>>(*v5, v7);
+         &v7);
+  return std::distance<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<InputDialMenuItem>>>>(*v4, v6);
 }

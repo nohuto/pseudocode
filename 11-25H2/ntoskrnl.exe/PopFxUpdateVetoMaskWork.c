@@ -29,7 +29,7 @@ __int64 __fastcall PopFxUpdateVetoMaskWork(__int64 P)
   __int64 *v9; // rdi
 
   v1 = *(_QWORD *)(P + 16);
-  v3 = KeAbPreAcquire((__int64)&PopFxUpdateDripsConstraintContext, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&PopFxUpdateDripsConstraintContext, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&PopFxUpdateDripsConstraintContext, 0LL);
   v5 = v3;
   if ( v4 )
@@ -73,7 +73,7 @@ __int64 __fastcall PopFxUpdateVetoMaskWork(__int64 P)
     PopFxDereferenceDevice(v1, 2);
     ExFreePoolWithTag((PVOID)P, 'MXFP');
     ZwUpdateWnfStateData(&WNF_PO_DRIPS_DEVICE_CONSTRAINTS_UPDATED, 0LL, 0, 0LL, 0LL, 0, 0);
-    v8 = KeAbPreAcquire((__int64)&PopFxUpdateDripsConstraintContext, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)&PopFxUpdateDripsConstraintContext, 0LL);
     v4 = _interlockedbittestandset64((volatile signed __int32 *)&PopFxUpdateDripsConstraintContext, 0LL);
     v9 = v8;
     if ( v4 )

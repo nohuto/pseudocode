@@ -7,17 +7,17 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall `winrt::impl::make_marshaler'::`2'::marshaler::QueryInterface(__int64 a1, _QWORD *a2, __int64 a3)
+__int64 __fastcall `winrt::impl::make_marshaler'::`2'::marshaler::QueryInterface(__int64 a1, _QWORD *a2)
 {
-  _QWORD *v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // r11
+  _QWORD *v2; // r8
+  __int64 v3; // r9
+  __int64 v4; // r11
 
-  if ( !winrt::operator==(a2, &winrt::impl::guid_v<winrt::impl::IMarshal>, a3, a1) )
+  if ( !winrt::operator==(a2, &winrt::impl::guid_v<winrt::impl::IMarshal>) )
   {
-    return (***(__int64 (__fastcall ****)(_QWORD, __int64))(v4 + 8))(*(_QWORD *)(v4 + 8), v5);
+    return (***(__int64 (__fastcall ****)(_QWORD, __int64))(v3 + 8))(*(_QWORD *)(v3 + 8), v4);
   }
-  *v3 = v4;
-  _InterlockedExchangeAdd((volatile signed __int32 *)(v4 + 24), 1u);
+  *v2 = v3;
+  _InterlockedExchangeAdd((volatile signed __int32 *)(v3 + 24), 1u);
   return 0LL;
 }

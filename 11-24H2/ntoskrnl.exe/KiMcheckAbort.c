@@ -31,7 +31,7 @@ void __fastcall KiMcheckAbort(__int64 a1, __int64 _RDX, __int64 a3, __int64 a4)
   int v14; // eax
   int v15; // r8d
   unsigned int v16; // eax
-  __int64 v17; // rdx
+  unsigned __int64 v17; // rdx
   unsigned __int64 v18; // rax
   __int128 v19; // xmm4
   __int128 v20; // xmm5

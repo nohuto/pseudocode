@@ -20,11 +20,10 @@ InputDialMenuItem *__fastcall InputDialMenuItem::InputDialMenuItem(
         const struct InputDialMenuItem *a2)
 {
   _QWORD *v4; // rax
-  __int64 v5; // rdx
-  _QWORD *v6; // r8
-  _QWORD *v7; // rax
-  __int64 v8; // r8
-  _QWORD *v9; // r9
+  _QWORD *v5; // r8
+  _QWORD *v6; // rax
+  __int64 v7; // r8
+  _QWORD *v8; // r9
 
   InputDialToolInfo::InputDialToolInfo(this, a2);
   std::vector<unsigned char>::vector<unsigned char>((void **)this + 9, (__int64)a2 + 72);
@@ -33,11 +32,8 @@ InputDialMenuItem *__fastcall InputDialMenuItem::InputDialMenuItem(
   std::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>((__int64)this + 104);
   v4 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((_QWORD *)a2 + 13);
   std::wstring::_Construct<2,unsigned short const *>((_QWORD *)this + 13, v4, *((_QWORD *)a2 + 15));
-  std::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>(
-    (__int64)this + 136,
-    v5,
-    (char *)a2 + 136);
-  v7 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v6);
-  std::wstring::_Construct<2,unsigned short const *>(v9, v7, *(_QWORD *)(v8 + 16));
+  std::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>((__int64)this + 136);
+  v6 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v5);
+  std::wstring::_Construct<2,unsigned short const *>(v8, v6, *(_QWORD *)(v7 + 16));
   return this;
 }

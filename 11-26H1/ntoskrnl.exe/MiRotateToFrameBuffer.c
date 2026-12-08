@@ -44,22 +44,21 @@ __int64 __fastcall MiRotateToFrameBuffer(
   int v16; // edi
   __int64 v17; // rax
   int v18; // edi
-  __int64 v19; // rcx
-  int v20; // ebx
-  SIZE_T v21; // rax
+  int v19; // ebx
+  SIZE_T v20; // rax
   struct _MDL *PoolMm; // rax
-  struct _MDL *v23; // rbx
-  __int128 v24; // xmm0
+  struct _MDL *v22; // rbx
+  __int128 v23; // xmm0
   __int64 result; // rax
-  __int128 v26; // [rsp+40h] [rbp-68h] BYREF
-  __int128 v27; // [rsp+50h] [rbp-58h] BYREF
+  __int128 v25; // [rsp+40h] [rbp-68h] BYREF
+  __int128 v26; // [rsp+50h] [rbp-58h] BYREF
   struct _KTHREAD *CurrentThread; // [rsp+60h] [rbp-48h]
   int VadCacheAttribute; // [rsp+D0h] [rbp+28h]
 
-  v27 = 0LL;
+  v26 = 0LL;
   CurrentThread = 0LL;
   v9 = a5 << 12;
-  v26 = 0LL;
+  v25 = 0LL;
   if ( a5 << 12 > 0xFFFFFFFF )
   {
     return 3221225990LL;
@@ -99,10 +98,10 @@ __int64 __fastcall MiRotateToFrameBuffer(
   {
     goto LABEL_20;
   }
-  v20 = MmGetCurrentProcessorColor(v19) | 0x80000000;
-  v21 = MmSizeOfMdl((PVOID)a3, v9);
-  PoolMm = (struct _MDL *)ExAllocatePoolMm(64LL, v21, 1868983881LL, v20);
-  v23 = PoolMm;
+  v19 = MmGetCurrentProcessorColor() | 0x80000000;
+  v20 = MmSizeOfMdl((PVOID)a3, v9);
+  PoolMm = (struct _MDL *)ExAllocatePoolMm(64LL, v20, 1868983881LL, v19);
+  v22 = PoolMm;
   if ( !PoolMm )
   {
     MiReturnCommit((__int64)a1, a5, 0);
@@ -121,32 +120,32 @@ LABEL_14:
     return (unsigned int)v18;
   }
   PoolMm->Next = 0LL;
-  *(_QWORD *)&v26 = 1LL;
-  v24 = v26;
+  *(_QWORD *)&v25 = 1LL;
+  v23 = v25;
   PoolMm->ByteCount = v9;
-  v26 = v24;
+  v25 = v23;
   PoolMm->ByteOffset = a3 & 0xFFF;
   PoolMm->Size = 8 * (((v9 | a3 & 0xFFF) + 4095) >> 12) + 48;
   PoolMm->MdlFlags = 0;
   PoolMm->StartVa = (PVOID)(a3 & 0xFFFFFFFFFFFFF000uLL);
-  v18 = MiProbeAndLockPages((__int64)PoolMm, &v26);
+  v18 = MiProbeAndLockPages((__int64)PoolMm, &v25);
   if ( v18 < 0 )
   {
     MiReturnCommit((__int64)a1, a5, 0);
-    ExFreePoolWithTag(v23, 0);
+    ExFreePoolWithTag(v22, 0);
     goto LABEL_14;
   }
-  *((_QWORD *)&v27 + 1) = a2;
+  *((_QWORD *)&v26 + 1) = a2;
   CurrentThread = KeGetCurrentThread();
-  MiDeleteRotateAndStopFaults(a3, v9 + a3 - 1, &v27);
-  v23->MdlFlags |= 0x2000u;
-  if ( (int)guard_dispatch_icall_no_overrides(a4, v23, a7) < 0 )
+  MiDeleteRotateAndStopFaults(a3, v9 + a3 - 1, &v26);
+  v22->MdlFlags |= 0x2000u;
+  if ( (int)guard_dispatch_icall_no_overrides(a4, v22, a7) < 0 )
   {
-    MiSlowRotateCopy(a4, (__int64)v23, a2);
+    MiSlowRotateCopy(a4, (__int64)v22, a2);
   }
-  MiMapLockedPagesInUserSpaceHelper(a3, v13, &v23[1].Next, VadCacheAttribute, a5, a2, 16);
-  MiRotateComplete((unsigned __int64 *)&v27);
-  MmUnlockPages(v23);
-  ExFreePoolWithTag(v23, 0);
+  MiMapLockedPagesInUserSpaceHelper(a3, v13, &v22[1].Next, VadCacheAttribute, a5, a2, 16);
+  MiRotateComplete((unsigned __int64 *)&v26);
+  MmUnlockPages(v22);
+  ExFreePoolWithTag(v22, 0);
   return 0LL;
 }

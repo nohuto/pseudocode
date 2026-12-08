@@ -196,7 +196,7 @@ LABEL_47:
     {
       memset_0(v25, -1, 4 * v27);
     }
-    v28 = KeAbPreAcquire(a1 + 352, 0LL, 0LL);
+    v28 = KeAbPreAcquire(a1 + 352, 0LL);
     v29 = v28;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 352), 0LL) )
     {

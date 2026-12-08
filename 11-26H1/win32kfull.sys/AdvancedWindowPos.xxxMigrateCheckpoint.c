@@ -18,38 +18,32 @@
 void __fastcall AdvancedWindowPos::xxxMigrateCheckpoint(
         AdvancedWindowPos *this,
         struct tagWND *a2,
-        struct tagMONITOR *a3,
-        __int64 a4)
+        struct tagMONITOR *a3)
 {
   __int64 UserSessionState; // rax
-  char v7; // bl
-  __int64 v8; // r9
-  __int64 v9; // rdx
+  char v6; // bl
+  __int64 v7; // rdx
   CHECKPOINT *Prop; // rsi
-  __int64 v11; // r8
-  __int64 v12; // r9
-  char v13; // di
-  __int64 v14; // rax
-  struct tagRECT v15; // [rsp+40h] [rbp-38h] BYREF
-  CMonitorTopology *v16[4]; // [rsp+50h] [rbp-28h] BYREF
+  char v9; // di
+  __int64 v10; // rax
+  struct tagRECT v11; // [rsp+40h] [rbp-38h] BYREF
+  CMonitorTopology *v12[4]; // [rsp+50h] [rbp-28h] BYREF
 
-  UserSessionState = W32GetUserSessionState(this, a2, a3, a4);
-  v7 = 1;
-  Prop = (CHECKPOINT *)GetProp((__int64)this, *(unsigned __int16 *)(UserSessionState + 42518), 1LL, v8);
-  if ( Prop || (v15 = 0LL, GetRect(this, (__int64)&v15, 66), (Prop = CHECKPOINT::Restore(this, &v15)) != 0LL) )
+  UserSessionState = W32GetUserSessionState(this, a2);
+  v6 = 1;
+  Prop = (CHECKPOINT *)GetProp((__int64)this, *(unsigned __int16 *)(UserSessionState + 42518), 1u);
+  if ( Prop || (v11 = 0LL, GetRect(this, (__int64)&v11, 66), (Prop = CHECKPOINT::Restore(this, &v11)) != 0LL) )
   {
     CThreadLockedCurrentMonitorTopologyPtr::CThreadLockedCurrentMonitorTopologyPtr(
-      (CThreadLockedCurrentMonitorTopologyPtr *)v16,
-      v9,
-      v11,
-      v12);
-    anonymous_namespace_::xxxMigrateWindowCheckpoint(this, Prop, (__int64)a2, v16[0], 0LL, 0LL, 0, 0LL);
-    if ( v16[0] )
+      (CThreadLockedCurrentMonitorTopologyPtr *)v12,
+      v7);
+    anonymous_namespace_::xxxMigrateWindowCheckpoint(this, Prop, (__int64)a2, v12[0], 0LL, 0LL, 0, 0LL);
+    if ( v12[0] )
     {
-      *((CMonitorTopology **)PtiCurrent() + 47) = v16[1];
-      if ( v16[0] )
+      *((CMonitorTopology **)PtiCurrent() + 47) = v12[1];
+      if ( v12[0] )
       {
-        CMonitorTopology::Release(v16[0]);
+        CMonitorTopology::Release(v12[0]);
       }
     }
   }
@@ -59,17 +53,17 @@ void __fastcall AdvancedWindowPos::xxxMigrateCheckpoint(
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
       || WPP_GLOBAL_Control->Level < 2u )
     {
-      v7 = 0;
+      v6 = 0;
     }
-    v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v9 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v14 = W32GetUserSessionState(WPP_GLOBAL_Control, v9, v11, v12);
+      v10 = W32GetUserSessionState(WPP_GLOBAL_Control, v7);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v7,
-        v13,
-        *(void **)(v14 + 70528),
+        v6,
+        v9,
+        *(void **)(v10 + 70528),
         2u,
         4u,
         0x2Du,

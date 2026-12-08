@@ -66,8 +66,8 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
   _QWORD *v38; // [rsp+90h] [rbp-9h]
   DMMVIDPNTOPOLOGY *v40; // [rsp+A0h] [rbp+7h]
   _BYTE v41[72]; // [rsp+A8h] [rbp+Fh] BYREF
-  unsigned int v42; // [rsp+110h] [rbp+77h] BYREF
-  unsigned int v43; // [rsp+118h] [rbp+7Fh]
+  int v42; // [rsp+110h] [rbp+77h] BYREF
+  int v43; // [rsp+118h] [rbp+7Fh]
 
   AdapterPreference = BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_GetAdapterPreference((__int64)a1);
   if ( AdapterPreference < *(_DWORD *)(v5 + 36) )
@@ -148,7 +148,7 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
         if ( !*(_DWORD *)(v16 + 92) )
         {
           v43 = v42;
-          if ( BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_IsBetterAnchorTarget((__int64)a2, (__int64)a1, v16, v42) )
+          if ( BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_IsBetterAnchorTarget((__int64)a2, (__int64)a1, v16) )
           {
             break;
           }

@@ -19,8 +19,7 @@ __int64 __fastcall CUpdateFilesResultArray::First(__int64 a1, _QWORD *a2)
   *a2 = 0LL;
   Microsoft::WRL::Details::Make<CVectorIterator<Windows::Storage::Pickers::UpdateFilesResult *,Windows::Foundation::Collections::IVectorView<Windows::Storage::Pickers::UpdateFilesResult *>>,Windows::Foundation::Collections::IVectorView<Windows::Storage::Pickers::UpdateFilesResult *> * &>(
     &v7,
-    &v6,
-    a1 - 16);
+    &v6);
   v3 = v7;
   if ( v7 )
   {

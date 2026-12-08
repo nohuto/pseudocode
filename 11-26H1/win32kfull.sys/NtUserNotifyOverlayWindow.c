@@ -16,9 +16,7 @@ LOGICAL NtUserNotifyOverlayWindow(HWND hwnd, LOGICAL Enable)
   __int64 v7; // rcx
   LOGICAL v8; // edi
   struct tagWND *v9; // rsi
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rdx
+  __int64 v10; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = EnterCrit(0LL, 0LL);
@@ -28,8 +26,8 @@ LOGICAL NtUserNotifyOverlayWindow(HWND hwnd, LOGICAL Enable)
   if ( v5 )
   {
     Win32HM_LockIntoThread<0>(v4, v5, BugCheckParameter3);
-    v8 = NotifyOverlayWindow(v9, Enable, v10, v11);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v12);
+    v8 = NotifyOverlayWindow(v9, Enable);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
   }
   UserSessionSwitchLeaveCrit(v7, v6);
   return v8;

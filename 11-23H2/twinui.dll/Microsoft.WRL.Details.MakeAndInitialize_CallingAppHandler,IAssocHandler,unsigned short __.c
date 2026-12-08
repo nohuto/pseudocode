@@ -63,8 +63,7 @@ LABEL_5:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,IAssocHandler,IObjectWithAppUserModelID,IObjectWithShellItem>::CanCastTo(
                   v8,
-                  v12,
-                  (__int64)a1);
+                  v12);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)*a1 + 8LL))(*a1);

@@ -29,7 +29,7 @@ wint_t __cdecl fputwc_nolock(wchar_t Character, FILE *Stream)
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return -1;
   }
   return result;

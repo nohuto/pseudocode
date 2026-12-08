@@ -34,7 +34,7 @@ LABEL_3:
       LODWORD(v14) = a5;
       SecurityAttributesToken = SepInternalQuerySecurityAttributesTokenEx(a1, v11, a2, a3, 0, a4, v14, a6);
       ExReleaseResourceLite(*(PERESOURCE *)(a1 + 48));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       return SecurityAttributesToken;
     }
   }

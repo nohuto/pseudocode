@@ -15,25 +15,23 @@ __int64 __fastcall XWinRT::detail::InvalidationChecker<Windows::Foundation::Coll
         _QWORD **a4)
 {
   unsigned int v7; // ebx
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  _QWORD v11[5]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v12; // [rsp+50h] [rbp+8h] BYREF
+  _QWORD v9[5]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v10; // [rsp+50h] [rbp+8h] BYREF
 
   v7 = *a1;
   if ( (*a1 & 0x80000000) == 0 )
   {
-    v12 = *a3;
-    v11[0] = &v12;
-    v11[1] = a3[1];
-    v11[2] = a3[2];
-    v11[3] = a3[3];
+    v10 = *a3;
+    v9[0] = &v10;
+    v9[1] = a3[1];
+    v9[2] = a3[2];
+    v9[3] = a3[3];
     v7 = XWinRT::detail::AtomicUpdates::AtomicUpdate<_lambda_10b41875233deb4ac14fe791d3fb68bb_,_lambda_741a680451304bec29dc70609604352a_>(
-           (volatile signed __int32 *)(v12 + 72),
-           (__int64)v11,
+           (volatile signed __int32 *)(v10 + 72),
+           (__int64)v9,
            (_QWORD **)a3[4]);
-    XWinRT::IntVersionTag::IntVersionTag(&v12, a2);
-    if ( a1[1] != (_DWORD)v12 )
+    XWinRT::IntVersionTag::IntVersionTag(&v10, a2);
+    if ( a1[1] != (_DWORD)v10 )
     {
       *a1 = -2147483636;
       if ( (v7 & 0x80000000) != 0 )
@@ -43,7 +41,7 @@ __int64 __fastcall XWinRT::detail::InvalidationChecker<Windows::Foundation::Coll
       else
       {
         RoOriginateError(2147483660LL, 0LL);
-        _lambda_741a680451304bec29dc70609604352a_::operator()(a4, v8, v9);
+        _lambda_741a680451304bec29dc70609604352a_::operator()(a4);
       }
       return (unsigned int)-2147483636;
     }

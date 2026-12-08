@@ -58,7 +58,7 @@ __int64 __fastcall MmRegisterHotPatches(__int64 a1)
   unsigned int v34; // [rsp+58h] [rbp-60h]
   unsigned int v35; // [rsp+5Ch] [rbp-5Ch]
   int v36; // [rsp+C0h] [rbp+8h] BYREF
-  unsigned int v37; // [rsp+C8h] [rbp+10h] BYREF
+  int v37; // [rsp+C8h] [rbp+10h] BYREF
   int v38; // [rsp+D0h] [rbp+18h] BYREF
   struct _KTHREAD *v39; // [rsp+D8h] [rbp+20h]
 
@@ -81,7 +81,7 @@ __int64 __fastcall MmRegisterHotPatches(__int64 a1)
     if ( (v8 & 1) != 0 )
     {
       HotPatchRecord = MiAllocateHotPatchRecord(
-                         *((unsigned int *)i + 8),
+                         *((_DWORD *)i + 8),
                          *((_DWORD *)i + 9),
                          *((_DWORD *)i + 17),
                          (const void **)i + 2,

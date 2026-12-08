@@ -7,7 +7,7 @@
  *     HalpInterruptModel
  */
 
-__int64 __fastcall HalpInterruptQueryControllerInfo(__int64 a1, _DWORD *a2, _DWORD *a3)
+__int64 __fastcall HalpInterruptQueryControllerInfo(unsigned int a1, _DWORD *a2, _DWORD *a3)
 {
   _DWORD *v3; // rdx
   int v4; // r8d
@@ -15,14 +15,14 @@ __int64 __fastcall HalpInterruptQueryControllerInfo(__int64 a1, _DWORD *a2, _DWO
   _DWORD *v6; // r10
 
   *a3 = 0;
-  if ( (unsigned int)a1 < 4 )
+  if ( a1 < 4 )
   {
     LODWORD(v5) = -1073741789;
   }
   else
   {
     *a2 = 0;
-    v4 = HalpInterruptModel(a1, a2, a3, 0LL);
+    v4 = HalpInterruptModel();
     if ( (unsigned int)(v4 - 2) <= 1
       || v4 == 1 && ((*v3 = 1, qword_140C62588 != v5) || HalpInterruptIsRemappingRequired()) )
     {

@@ -20,7 +20,7 @@ __int64 __fastcall EditionLLMouseButtonHookWithSourceIdentity(__int64 a1, __int6
   __int64 v9; // rcx
   struct tagTHREADINFO *v10; // rax
   __int64 Valid; // r14
-  unsigned int v12; // r12d
+  char v12; // r12
   struct tagTHREADINFO *v13; // rax
   char v14; // si
   __int64 v15; // r15
@@ -59,7 +59,7 @@ __int64 __fastcall EditionLLMouseButtonHookWithSourceIdentity(__int64 a1, __int6
   {
     v10 = PtiCurrent();
   }
-  Valid = PhkFirstValid((__int64)v10, 14);
+  Valid = PhkFirstValid((__int64)v10, 14LL);
   if ( Valid )
   {
     InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(

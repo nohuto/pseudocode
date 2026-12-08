@@ -67,8 +67,7 @@ LABEL_10:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,CImmersiveShellComponentWithGITSite,IImmersiveWindowMessageNotification>::CanCastTo(
                   v4 + 8,
-                  v9,
-                  (__int64)a1);
+                  v9);
     if ( CanCastTo < 0 )
     {
       goto LABEL_5;

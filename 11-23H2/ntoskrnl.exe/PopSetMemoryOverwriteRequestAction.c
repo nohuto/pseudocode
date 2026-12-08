@@ -29,7 +29,7 @@ void PopSetMemoryOverwriteRequestAction()
       && v1 == 1 )
     {
       v0[0] &= 0xEEu;
-      HalSetEnvironmentVariableEx(L"MemoryOverwriteRequestControl", (__int64)v3, (__int64)v0, 1u, v2);
+      HalSetEnvironmentVariableEx(L"MemoryOverwriteRequestControl", (__int64)v3, (__int64)v0, 1, v2);
     }
   }
 }

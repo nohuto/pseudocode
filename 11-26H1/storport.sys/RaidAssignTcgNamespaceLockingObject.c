@@ -146,7 +146,7 @@ __int64 __fastcall RaidAssignTcgNamespaceLockingObject(
       if ( (_DWORD)i != *(_DWORD *)(v10 + 128) )
       {
 LABEL_43:
-        TcglibStopTransaction(v9, (volatile __int32 *)v26, (unsigned int)started);
+        TcglibStopTransaction(v9, (volatile __int32 *)v26, started);
         if ( started >= 0 )
         {
           TcglibCloseSession((volatile __int32 *)v9, (__int64)v26);

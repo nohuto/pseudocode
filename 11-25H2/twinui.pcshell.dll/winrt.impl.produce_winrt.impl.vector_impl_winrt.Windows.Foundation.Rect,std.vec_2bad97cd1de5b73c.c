@@ -28,8 +28,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
     std::vector<winrt::Windows::Foundation::Rect>::_Assign_counted_range<winrt::Windows::Foundation::Rect const *>(
       (void **)((v3 & -(__int64)(v3 != -40)) + 48),
       a3,
-      a2,
-      -(v3 + 40));
+      a2);
     result = 0LL;
   }
   catch ( ... )

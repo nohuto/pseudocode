@@ -28,7 +28,7 @@ void __fastcall RtlpHpAcquireReleaseLockExclusive(LONG *BugCheckParameter2, int 
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v4 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64(BugCheckParameter2, 0LL) )
     {

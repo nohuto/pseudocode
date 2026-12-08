@@ -23,34 +23,29 @@ bool __fastcall MoveSizeApi::PostAsyncMoveSize(
   char v9; // bp
   __int64 v10; // rdi
   __int64 UserSessionState; // rax
-  int v12; // edx
+  __int64 v12; // rdx
   char *v13; // rdi
-  __int64 v14; // r8
-  char v15; // bl
-  char v16; // di
-  __int64 v17; // rax
+  char v14; // bl
+  char v15; // di
+  __int64 v16; // rax
   bool result; // al
   unsigned int ThreadId; // eax
-  struct tagTHREADINFO *v20; // rdx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  int v23; // edx
-  __int64 v24; // r8
-  char v25; // si
-  char v26; // bp
-  __int64 v27; // rbx
-  __int64 v28; // rax
-  int v29; // edx
-  __int64 v30; // r8
-  char v31; // si
-  char v32; // bp
-  __int64 v33; // rbx
-  __int64 v34; // rax
-  MoveSizeApi *v35; // [rsp+90h] [rbp+8h] BYREF
-  struct tagWND *v36; // [rsp+A0h] [rbp+18h]
+  struct tagTHREADINFO *v19; // rdx
+  __int64 v20; // rdx
+  char v21; // si
+  char v22; // bp
+  __int64 v23; // rbx
+  __int64 v24; // rax
+  __int64 v25; // rdx
+  char v26; // si
+  char v27; // bp
+  __int64 v28; // rbx
+  __int64 v29; // rax
+  MoveSizeApi *v30; // [rsp+90h] [rbp+8h] BYREF
+  struct tagWND *v31; // [rsp+A0h] [rbp+18h]
 
-  v36 = a3;
-  v35 = this;
+  v31 = a3;
+  v30 = this;
   v4 = (struct tagQ **)*((_QWORD *)a2 + 2);
   x = a4.x;
   v8 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -60,7 +55,7 @@ bool __fastcall MoveSizeApi::PostAsyncMoveSize(
   if ( v8 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
     v10 = *(_QWORD *)a2;
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_qddd(
       WPP_GLOBAL_Control->Logger,
       v8,
@@ -72,24 +67,24 @@ bool __fastcall MoveSizeApi::PostAsyncMoveSize(
       (GUID *)&WPP_a5b1b879c6cc3918d091e22d02e385cd_Traceguids,
       v10,
       (_DWORD)a3,
-      HIDWORD(v36),
+      HIDWORD(v31),
       x);
   }
   v13 = (char *)Win32AllocPoolZInit(16LL, 1936549205LL);
   if ( !v13 )
   {
-    v15 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
        && WPP_GLOBAL_Control->Level >= 2u;
-    v16 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v15 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v17 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v12, v14);
+      v16 = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
+        v14,
         v15,
-        v16,
-        *(void **)(v17 + 70528),
+        *(void **)(v16 + 70528),
         2u,
         1u,
         0x7Du,
@@ -97,69 +92,69 @@ bool __fastcall MoveSizeApi::PostAsyncMoveSize(
     }
     return 0;
   }
-  ThreadId = (unsigned int)PsGetThreadId(*(PETHREAD *)v35);
+  ThreadId = (unsigned int)PsGetThreadId(*(PETHREAD *)v30);
   *(_QWORD *)(v13 + 4) = a3;
   *(_DWORD *)v13 = ThreadId;
   *((_DWORD *)v13 + 3) = x;
-  if ( !(unsigned __int8)IsCapturedByThread((__int64)&v35) )
+  if ( !(unsigned __int8)IsCapturedByThread((__int64)&v30) )
   {
-    MoveSizeApi::xxxCheckForMoveSizeTouchCapture(v35, v20, v21, v22);
+    MoveSizeApi::xxxCheckForMoveSizeTouchCapture(v30, v19);
   }
-  if ( !xxxSetForegroundWindowWithOptions((__int64)a2, 2LL, 0LL, 0LL) )
+  if ( !xxxSetForegroundWindowWithOptions((__int64)a2, 2LL, 0, 0) )
   {
-    v25 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v21 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
        && WPP_GLOBAL_Control->Level >= 3u;
-    v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v21 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v27 = *(_QWORD *)a2;
-      v28 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v23, v24);
+      v23 = *(_QWORD *)a2;
+      v24 = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
-        v25,
-        v26,
-        *(void **)(v28 + 70528),
+        v21,
+        v22,
+        *(void **)(v24 + 70528),
         3u,
         1u,
         0x7Eu,
         (GUID *)&WPP_a5b1b879c6cc3918d091e22d02e385cd_Traceguids,
-        v27);
+        v23);
     }
   }
   if ( !(unsigned int)PostEventMessageEx(
                         (struct tagTHREADINFO *)v4,
                         v4[58],
-                        32LL,
+                        0x20u,
                         a2,
                         0,
                         (unsigned __int64)v13,
                         0LL,
                         0LL) )
   {
-    v31 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v26 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
        && WPP_GLOBAL_Control->Level >= 2u;
-    v32 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v31 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v27 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v26 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v33 = *(_QWORD *)a2;
-      v34 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v29, v30);
+      v28 = *(_QWORD *)a2;
+      v29 = W32GetUserSessionState(WPP_GLOBAL_Control, v25);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
-        v31,
-        v32,
-        *(void **)(v34 + 70528),
+        v26,
+        v27,
+        *(void **)(v29 + 70528),
         2u,
         1u,
         0x7Fu,
         (GUID *)&WPP_a5b1b879c6cc3918d091e22d02e385cd_Traceguids,
-        v33);
+        v28);
     }
     Win32FreePool(v13);
     return 0;
   }
   result = 1;
-  *((_QWORD *)v35 + 170) |= 0x8000000000uLL;
+  *((_QWORD *)v30 + 170) |= 0x8000000000uLL;
   return result;
 }

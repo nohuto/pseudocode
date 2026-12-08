@@ -137,7 +137,7 @@ LABEL_14:
         *(_QWORD *)(v34 + 3056),
         (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
        * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64,
-        4LL,
+        4u,
         0,
         0,
         (*((_DWORD *)v15 + 42) & 0x2000u) >> 10);

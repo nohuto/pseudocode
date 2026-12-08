@@ -12,16 +12,16 @@
  *     PpDevCfgProcessDevices
  */
 
-__int64 __fastcall PnpBootPhaseComplete(__int64 a1, __int64 a2)
+__int64 PnpBootPhaseComplete()
 {
-  int v2; // ebx
-  void *v3; // rcx
+  int v0; // ebx
+  void *v1; // rcx
   _WORK_QUEUE_ITEM *Pool2; // rax
-  __int128 v6; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v7; // [rsp+50h] [rbp-18h]
+  __int128 v4; // [rsp+40h] [rbp-28h] BYREF
+  __int64 v5; // [rsp+50h] [rbp-18h]
 
-  v2 = PiPnpRtlInit(2, a2);
-  if ( v2 >= 0 )
+  v0 = PiPnpRtlInit(2);
+  if ( v0 >= 0 )
   {
     PnpBootMode = 0;
     if ( PnpSetupOOBEInProgress
@@ -35,19 +35,19 @@ __int64 __fastcall PnpBootPhaseComplete(__int64 a1, __int64 a2)
     {
       PnpSetupOOBEInProgress = 0;
     }
-    v2 = PiDmaGuardInitialize(2);
-    if ( v2 >= 0 )
+    v0 = PiDmaGuardInitialize(2);
+    if ( v0 >= 0 )
     {
-      *(_QWORD *)&v6 = 1LL;
-      *((_QWORD *)&v6 + 1) = AlpcMessageDeleteProcedure;
-      v7 = 0LL;
-      Pdcv2ActivationClientRegister(121LL, (__int64)&v6, (__int64)&PnpPdcClientHandle);
-      v6 = 0LL;
-      v3 = (void *)*((_QWORD *)IopRootDeviceNode + 4);
-      DWORD2(v6) = 39;
-      PnpRequestDeviceAction(v3, 2, 0, (__int64 *)&v6, 0LL, 0LL, 0LL);
-      v2 = PpDevCfgProcessDevices();
-      if ( v2 >= 0 )
+      *(_QWORD *)&v4 = 1LL;
+      *((_QWORD *)&v4 + 1) = AlpcMessageDeleteProcedure;
+      v5 = 0LL;
+      Pdcv2ActivationClientRegister(121LL, (__int64)&v4, (__int64)&PnpPdcClientHandle);
+      v4 = 0LL;
+      v1 = (void *)*((_QWORD *)IopRootDeviceNode + 4);
+      DWORD2(v4) = 39;
+      PnpRequestDeviceAction(v1, 2, 0, (__int64 *)&v4, 0LL, 0LL, 0LL);
+      v0 = PpDevCfgProcessDevices();
+      if ( v0 >= 0 )
       {
         Pool2 = (_WORK_QUEUE_ITEM *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x20uLL, 'nipP');
         if ( Pool2 )
@@ -64,5 +64,5 @@ __int64 __fastcall PnpBootPhaseComplete(__int64 a1, __int64 a2)
       }
     }
   }
-  return (unsigned int)v2;
+  return (unsigned int)v0;
 }

@@ -234,7 +234,7 @@ LABEL_46:
     }
     *(_DWORD *)(v1 + 104) &= ~1u;
     *(_DWORD *)(v1 + 12) = 1;
-    WheaRecoveryBugCheck(v1, v22, 0LL);
+    WheaRecoveryBugCheck(v1, v22);
   }
   if ( v5 >= 0 )
   {

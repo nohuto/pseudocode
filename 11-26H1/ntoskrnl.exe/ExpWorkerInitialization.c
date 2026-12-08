@@ -37,10 +37,9 @@ __int64 ExpWorkerInitialization()
   _QWORD *v16; // rdx
   const char *v17; // rcx
   __int64 v18; // rax
-  __int64 v19; // r8
+  int v19; // r8d
   __int64 v20; // rax
   __int64 v21; // rcx
-  bool v22; // zf
 
   ExpWorkerSwapinMutex.Owner = 0LL;
   ExpWorkerSwapinMutex.Event.Header.WaitListHead.Blink = &ExpWorkerSwapinMutex.Event.Header.WaitListHead;
@@ -211,19 +210,18 @@ LABEL_50:
                 while ( (unsigned __int64)v17 < qword_140E62870 + 176 );
               }
               v18 = qword_140E62830;
-              LODWORD(v19) = 8;
+              v19 = 8;
               do
               {
                 v20 = v18 - *v16++;
                 v21 = (unsigned int)qword_140E62838;
                 v18 = __ROR8__(v20, qword_140E62838);
-                v22 = (_DWORD)v19 == 1;
-                v19 = (unsigned int)(v19 - 1);
+                --v19;
               }
-              while ( !v22 );
+              while ( v19 );
               LOBYTE(v21) = 1;
               qword_140E62878 = v18;
-              qword_140E62840 = KiQueryUnbiasedInterruptTime(v21, v16, v19)
+              qword_140E62840 = KiQueryUnbiasedInterruptTime(v21)
                               + 41929663 * (__rdtsc() >> 4) % 0x12A05F2000LL
                               + 288000000000LL;
             }

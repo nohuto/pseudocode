@@ -63,7 +63,7 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
   __int64 v35; // [rsp+20h] [rbp-79h]
   char v36; // [rsp+50h] [rbp-49h]
   unsigned int v37; // [rsp+54h] [rbp-45h]
-  unsigned int v38; // [rsp+58h] [rbp-41h] BYREF
+  int v38; // [rsp+58h] [rbp-41h] BYREF
   unsigned int *v39; // [rsp+60h] [rbp-39h]
   int AdapterPreference; // [rsp+68h] [rbp-31h]
   DMMVIDPNTOPOLOGY *v41; // [rsp+70h] [rbp-29h]
@@ -154,7 +154,7 @@ __int64 __fastcall BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_FindAnchorAdaptersCa
       if ( DMMVIDEOPRESENTTARGET::IsMonitorConnected(NextTarget, (enum _DMM_VIDPN_MONITOR_TYPE *)&v38) )
       {
         if ( !*((_DWORD *)NextTarget + 23)
-          && BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_IsBetterAnchorTarget(v2, (__int64)a1, (__int64)NextTarget, v38) )
+          && BTL_TOPOLOGY_CONSTRUCTOR::_ANCHOR_INFO::_IsBetterAnchorTarget(v2, (__int64)a1, (__int64)NextTarget) )
         {
           break;
         }

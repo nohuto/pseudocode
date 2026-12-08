@@ -39,7 +39,7 @@ __int64 __fastcall KeUpdateDpcWatchdogConfiguration(void *Src, size_t Size, int 
   --CurrentThread->KernelApcDisable;
   v16 = 0LL;
   v17 = 0LL;
-  v7 = KeAbPreAcquire((__int64)&KiDpcWatchdogConfigurationLock, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&KiDpcWatchdogConfigurationLock, 0LL);
   v8 = _interlockedbittestandset64((volatile signed __int32 *)&KiDpcWatchdogConfigurationLock, 0LL);
   v9 = v7;
   if ( v8 )

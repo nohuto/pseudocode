@@ -7,10 +7,7 @@
  *     xxxCallNextHookEx
  */
 
-__int64 __fastcall NtUserfnHkINLPMOUSEHOOKSTRUCTEX(
-        unsigned int a1,
-        unsigned __int64 a2,
-        struct tagMOUSEHOOKSTRUCTEX *a3)
+__int64 __fastcall NtUserfnHkINLPMOUSEHOOKSTRUCTEX(int a1, unsigned __int64 a2, struct tagMOUSEHOOKSTRUCTEX *a3)
 {
   struct tagMOUSEHOOKSTRUCTEX v4; // [rsp+28h] [rbp-40h] BYREF
 

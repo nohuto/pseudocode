@@ -17,21 +17,20 @@ NTSTATUS WheaRemoveErrorSourceDeviceDriver(ULONG ErrorSourceId)
 {
   NTSTATUS v2; // edi
   __int64 ErrorSource; // rbx
-  __int64 v4; // rdx
-  signed __int32 v5; // eax
-  void *v6; // rcx
+  signed __int32 v4; // eax
+  void *v5; // rcx
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+20h] [rbp-58h] BYREF
   char pszDest[32]; // [rsp+40h] [rbp-38h] BYREF
 
   memset_0(&Entry, 0, 0x40uLL);
   v2 = 0;
   ErrorSource = WheaGetErrorSource(ErrorSourceId);
-  if ( WheapErrDescIsDeviceDriver(ErrorSource, v4) )
+  if ( WheapErrDescIsDeviceDriver(ErrorSource) )
   {
-    v5 = _InterlockedCompareExchange((volatile signed __int32 *)(ErrorSource + 152), -1, 0);
-    if ( v5 != -1 )
+    v4 = _InterlockedCompareExchange((volatile signed __int32 *)(ErrorSource + 152), -1, 0);
+    if ( v4 != -1 )
     {
-      if ( v5 )
+      if ( v4 )
       {
         Entry.Header.Signature = 1733060695;
         Entry.Header.Version = 1;
@@ -47,10 +46,10 @@ NTSTATUS WheaRemoveErrorSourceDeviceDriver(ULONG ErrorSourceId)
       }
       else
       {
-        v6 = *(void **)(ErrorSource + 72);
-        if ( v6 )
+        v5 = *(void **)(ErrorSource + 72);
+        if ( v5 )
         {
-          ExFreePoolWithTag(v6, 'AEHW');
+          ExFreePoolWithTag(v5, 'AEHW');
           ExFreePoolWithTag(*(PVOID *)(ErrorSource + 144), 'AEHW');
           *(_QWORD *)(ErrorSource + 72) = 0LL;
           *(_QWORD *)(ErrorSource + 144) = 0LL;

@@ -102,61 +102,30 @@ _VIDSCH_GLOBAL *__fastcall VidSchInitializeAdapter(__int64 a1, __int64 a2, __int
   unsigned int v85; // ecx
   __int64 v86; // rcx
   __int64 v87; // r8
-  __int64 v88; // rcx
-  __int64 v89; // r8
-  __int64 v90; // rcx
-  __int64 v91; // r8
-  __int64 v92; // rcx
-  __int64 v93; // r8
-  __int64 v94; // rbx
-  __int64 v95; // rcx
-  __int64 v96; // r8
-  __int64 v97; // rcx
-  __int64 v98; // r8
-  __int64 v99; // rcx
-  __int64 v100; // r8
-  __int64 v101; // rcx
-  __int64 v102; // r8
-  __int64 v103; // rcx
-  __int64 v104; // r8
-  __int64 v105; // rcx
-  __int64 v106; // r8
-  __int64 v107; // rbx
-  __int64 v108; // rcx
-  __int64 v109; // r8
-  __int64 v110; // rcx
-  __int64 v111; // r8
-  __int64 v112; // [rsp+50h] [rbp-B0h]
-  unsigned int v113; // [rsp+50h] [rbp-B0h]
-  int v114; // [rsp+58h] [rbp-A8h] BYREF
+  __int64 v88; // rdx
+  __int64 v89; // [rsp+50h] [rbp-B0h]
+  unsigned int v90; // [rsp+50h] [rbp-B0h]
+  int v91; // [rsp+58h] [rbp-A8h] BYREF
   HANDLE ThreadHandle; // [rsp+60h] [rbp-A0h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+68h] [rbp-98h] BYREF
   _RTL_QUERY_REGISTRY_TABLE QueryTable; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v118; // [rsp+D8h] [rbp-28h]
-  int v119; // [rsp+E0h] [rbp-20h]
-  __int128 v120; // [rsp+E8h] [rbp-18h]
-  __int128 v121; // [rsp+F8h] [rbp-8h]
-  __int64 v122; // [rsp+108h] [rbp+8h]
-  unsigned int v123; // [rsp+150h] [rbp+50h]
-  unsigned int v124; // [rsp+150h] [rbp+50h]
-  unsigned int v125; // [rsp+168h] [rbp+68h] BYREF
+  __int64 v95; // [rsp+D8h] [rbp-28h]
+  int v96; // [rsp+E0h] [rbp-20h]
+  __int128 v97; // [rsp+E8h] [rbp-18h]
+  __int128 v98; // [rsp+F8h] [rbp-8h]
+  __int64 v99; // [rsp+108h] [rbp+8h]
+  unsigned int v100; // [rsp+150h] [rbp+50h]
+  unsigned int v101; // [rsp+150h] [rbp+50h]
+  unsigned int v102; // [rsp+168h] [rbp+68h] BYREF
 
   if ( !a1 )
   {
     WdLogSingleEntry0(1LL);
-    DxgkLogInternalTriageEvent(
-      v83,
-      0x40000LL,
-      v84,
-      (__int64)L"NULL pointer in pDxgAdapter, returning NULL.",
-      373LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v83, 0x40000LL, v84);
     return 0LL;
   }
   v6 = *(_QWORD *)(a1 + 16);
-  v112 = v6;
+  v89 = v6;
   Pool2 = (_VIDSCH_GLOBAL *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x19F0uLL, '0aiV');
   if ( !Pool2 )
   {
@@ -251,18 +220,9 @@ _VIDSCH_GLOBAL *__fastcall VidSchInitializeAdapter(__int64 a1, __int64 a2, __int
   {
     if ( 0xFFFFFFFFFFFFFFFFuLL / (unsigned int)v16 < 8 )
     {
-LABEL_128:
+LABEL_127:
       WdLogSingleEntry1(1LL, v6);
-      DxgkLogInternalTriageEvent(
-        v110,
-        0x40000LL,
-        v111,
-        (__int64)L"Failed to allocate memory for the node arrays",
-        v6,
-        0LL,
-        0LL,
-        0LL);
-      goto LABEL_129;
+      goto LABEL_128;
     }
     *((_QWORD *)v8 + 79) = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8 * v16, '0aiV');
   }
@@ -274,7 +234,7 @@ LABEL_128:
     || !NonPagedPoolZeroedArray<unsigned __int64,2,811690326>::AllocateElements((PVOID *)v8 + 69, v17)
     || !NonPagedPoolZeroedArray<unsigned __int64,2,811690326>::AllocateElements((PVOID *)v8 + 75, v17) )
   {
-    goto LABEL_128;
+    goto LABEL_127;
   }
   RtlInitializeBitMapEx((PRTL_BITMAP_EX)((char *)v8 + 440), *((PULONG64 *)v8 + 57), *((unsigned int *)v8 + 21));
   RtlInitializeBitMapEx((PRTL_BITMAP_EX)((char *)v8 + 488), *((PULONG64 *)v8 + 63), *((unsigned int *)v8 + 21));
@@ -294,67 +254,25 @@ LABEL_128:
   *((_QWORD *)v8 + 33) = v21;
   if ( !v21 )
   {
-    WdLogSingleEntry1(1LL, v6);
-    DxgkLogInternalTriageEvent(
-      v86,
-      0x40000LL,
-      v87,
-      (__int64)L"Failed to allocate memory for paging contexts",
-      v6,
-      0LL,
-      0LL,
-      0LL);
-LABEL_129:
-    VidSchTerminateAdapter(v8);
-    return 0LL;
+    goto LABEL_127;
   }
   v23 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8LL * *((unsigned int *)v8 + 19), '0aiV');
   *((_QWORD *)v8 + 34) = v23;
   if ( !v23 )
   {
-    WdLogSingleEntry1(1LL, v6);
-    DxgkLogInternalTriageEvent(
-      v88,
-      0x40000LL,
-      v89,
-      (__int64)L"Failed to allocate memory for paging HW contexts",
-      v6,
-      0LL,
-      0LL,
-      0LL);
-    goto LABEL_129;
+    goto LABEL_127;
   }
   v24 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8LL * *((unsigned int *)v8 + 19), '0aiV');
   *((_QWORD *)v8 + 35) = v24;
   if ( !v24 )
   {
-    WdLogSingleEntry1(1LL, v6);
-    DxgkLogInternalTriageEvent(
-      v90,
-      0x40000LL,
-      v91,
-      (__int64)L"Failed to allocate memory for paging HW queues",
-      v6,
-      0LL,
-      0LL,
-      0LL);
-    goto LABEL_129;
+    goto LABEL_127;
   }
   v25 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v20, '0aiV');
   *((_QWORD *)v8 + 36) = v25;
   if ( !v25 )
   {
-    WdLogSingleEntry1(1LL, v6);
-    DxgkLogInternalTriageEvent(
-      v92,
-      0x40000LL,
-      v93,
-      (__int64)L"Failed to allocate memory for VPR paging contexts",
-      v6,
-      0LL,
-      0LL,
-      0LL);
-    goto LABEL_129;
+    goto LABEL_127;
   }
   *((_DWORD *)v8 + 78) = 0;
   VidSchiReadGlobalConfiguration((__int64)v8);
@@ -414,9 +332,11 @@ LABEL_129:
   *((_QWORD *)v8 + 23) = Timer;
   if ( !Timer )
   {
-LABEL_124:
+LABEL_123:
     WdLogSingleEntry0(3LL);
-    goto LABEL_129;
+LABEL_130:
+    VidSchTerminateAdapter(v8);
+    return 0LL;
   }
   *((_QWORD *)v8 + 38) = (char *)v8 + 296;
   *((_QWORD *)v8 + 37) = (char *)v8 + 296;
@@ -469,31 +389,23 @@ LABEL_124:
           0);
   if ( v32 < 0 )
   {
-    v94 = v32;
     WdLogSingleEntry2(1LL, (__int64)v8, v32);
-    DxgkLogInternalTriageEvent(
-      v95,
-      0x40000LL,
-      v96,
-      (__int64)L"VidSchGlobal 0x%I64x: Failed to initialize PhtDataLookasideList 0x%I64x. Status=",
-      (__int64)v8,
-      v94,
-      0LL,
-      0LL);
+LABEL_128:
+    v88 = 0x40000LL;
     goto LABEL_129;
   }
   v33 = *((_DWORD *)v8 + 10);
   v34 = 0;
-  v123 = 0;
+  v100 = 0;
   *((_BYTE *)v8 + 976) = 1;
-  for ( *((_BYTE *)v8 + 6634) = 1; v34 < v33; v123 = v34 )
+  for ( *((_BYTE *)v8 + 6634) = 1; v34 < v33; v100 = v34 )
   {
     v35 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x14410uLL, '9aiV');
     v36 = v34;
     *((_QWORD *)v8 + v34 + 400) = v35;
     if ( !v35 )
     {
-      goto LABEL_124;
+      goto LABEL_123;
     }
     *v35 = 962685270;
     *(_DWORD *)(*((_QWORD *)v8 + v34 + 400) + 44328LL) = -1;
@@ -521,17 +433,7 @@ LABEL_124:
       *(_QWORD *)(*((_QWORD *)v8 + v36 + 400) + 44248LL) = v38;
       if ( !*(_QWORD *)(*((_QWORD *)v8 + v36 + 400) + 44248LL) )
       {
-        WdLogSingleEntry0(1LL);
-        DxgkLogInternalTriageEvent(
-          v97,
-          0x40000LL,
-          v98,
-          (__int64)L"failed to allocate VSyncSmoother.",
-          806LL,
-          0LL,
-          0LL,
-          0LL);
-        goto LABEL_129;
+        goto LABEL_120;
       }
     }
     for ( i = 0; i < *((_DWORD *)v8 + 38); *(_DWORD *)(288 * v40 + *((_QWORD *)v8 + v36 + 400) + 188) = -1 )
@@ -542,7 +444,7 @@ LABEL_124:
     *((_QWORD *)v8 + v36 + 810) = v41;
     if ( !v41 )
     {
-      goto LABEL_124;
+      goto LABEL_123;
     }
     InitializeSListHead((PSLIST_HEADER)(*((_QWORD *)v8 + v36 + 400) + 44688LL));
     v42 = 0LL;
@@ -575,8 +477,8 @@ LABEL_124:
       --v46;
     }
     while ( v46 );
-    v6 = v112;
-    v47 = v123;
+    v6 = v89;
+    v47 = v100;
     *(_DWORD *)(*((_QWORD *)v8 + v36 + 400) + 128LL) = *((_DWORD *)v8 + 56);
     v48 = *(unsigned int *)(*((_QWORD *)v8 + v36 + 400) + 128LL);
     v49 = 112 * v48;
@@ -605,16 +507,7 @@ LABEL_124:
     if ( !*(_QWORD *)(v54 + 136) )
     {
       WdLogSingleEntry1(1LL, v36);
-      DxgkLogInternalTriageEvent(
-        v101,
-        0x40000LL,
-        v102,
-        (__int64)L"Failed to allocate FlipQueuesHistory buffer for VidPnSourceId: 0x%I64x",
-        v36,
-        0LL,
-        0LL,
-        0LL);
-      goto LABEL_129;
+      goto LABEL_128;
     }
     v55 = 0;
     if ( *(_DWORD *)(v54 + 128) )
@@ -631,21 +524,13 @@ LABEL_124:
         v54 = *((_QWORD *)v8 + v36 + 400);
         if ( ++v55 >= *(_DWORD *)(v54 + 128) )
         {
-          v47 = v123;
+          v47 = v100;
           goto LABEL_67;
         }
       }
+LABEL_120:
       WdLogSingleEntry0(1LL);
-      DxgkLogInternalTriageEvent(
-        v99,
-        0x40000LL,
-        v100,
-        (__int64)L"Failed to allocate memory for FlipQueueHistoryEntry's PlanePresentId",
-        2284LL,
-        0LL,
-        0LL,
-        0LL);
-      goto LABEL_129;
+      goto LABEL_128;
     }
 LABEL_67:
     v33 = *((_DWORD *)v8 + 10);
@@ -661,16 +546,10 @@ LABEL_67:
   {
     _InterlockedAdd(&dword_1C00768F0, 1u);
     WdLogSingleEntry1(6LL, 882LL);
-    DxgkLogInternalTriageEvent(
-      v103,
-      262145LL,
-      v104,
-      (__int64)L"Couldn't allocate memory for IndependentFlipState.",
-      882LL,
-      0LL,
-      0LL,
-      0LL);
-    goto LABEL_129;
+    v88 = 262145LL;
+LABEL_129:
+    DxgkLogInternalTriageEvent(v86, v88, v87);
+    goto LABEL_130;
   }
   for ( j = 0; j < *((_DWORD *)v8 + 874); v61[17] = v61 + 17 )
   {
@@ -689,10 +568,10 @@ LABEL_67:
     while ( 1 )
     {
       v64 = 0;
-      v124 = 0;
-      v113 = *(unsigned __int16 *)(344LL * (unsigned int)v22 + *(_QWORD *)(v6 + 2808));
+      v101 = 0;
+      v90 = *(unsigned __int16 *)(344LL * (unsigned int)v22 + *(_QWORD *)(v6 + 2808));
       *((_BYTE *)v8 + (unsigned int)v22 + 88) = v63;
-      if ( v113 )
+      if ( v90 )
       {
         break;
       }
@@ -723,7 +602,7 @@ LABEL_84:
       }
       if ( !*v70 )
       {
-        goto LABEL_126;
+        goto LABEL_125;
       }
       if ( v63 < v69 )
       {
@@ -731,12 +610,12 @@ LABEL_84:
       }
       if ( (int)VidSchiInitializeNode(*v68) < 0 )
       {
-        goto LABEL_129;
+        goto LABEL_130;
       }
       ++v63;
-      v64 = v124 + 1;
-      v124 = v64;
-      if ( v64 >= v113 )
+      v64 = v101 + 1;
+      v101 = v64;
+      if ( v64 >= v90 )
       {
         goto LABEL_84;
       }
@@ -773,7 +652,7 @@ LABEL_85:
       }
       if ( (int)VidSchiInitializeNode(*v74) < 0 )
       {
-        goto LABEL_129;
+        goto LABEL_130;
       }
       ++v63;
       if ( ++v71 >= *((_DWORD *)v8 + 19) )
@@ -781,26 +660,25 @@ LABEL_85:
         goto LABEL_95;
       }
     }
-LABEL_126:
+LABEL_125:
     WdLogSingleEntry2(1LL, v6, v67);
-    DxgkLogInternalTriageEvent(v105, 0x40000LL, v106, (__int64)L"Creating node failed", v6, v67, 0LL, 0LL);
-    goto LABEL_129;
+    goto LABEL_128;
   }
 LABEL_95:
-  v114 = 1;
-  v125 = 0;
+  v91 = 1;
+  v102 = 0;
   QueryTable.Name = L"PageFaultDebugMode";
   QueryTable.QueryRoutine = 0LL;
-  QueryTable.EntryContext = &v125;
+  QueryTable.EntryContext = &v102;
   QueryTable.Flags = 288;
-  QueryTable.DefaultData = &v114;
+  QueryTable.DefaultData = &v91;
   QueryTable.DefaultType = 67108868;
-  v122 = 0LL;
+  v99 = 0LL;
   QueryTable.DefaultLength = 4;
-  v118 = 0LL;
-  v119 = 0;
-  v120 = 0LL;
-  v121 = 0LL;
+  v95 = 0LL;
+  v96 = 0;
+  v97 = 0LL;
+  v98 = 0LL;
   v77 = RtlQueryRegistryValuesEx(
           0,
           L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\GraphicsDrivers",
@@ -809,15 +687,15 @@ LABEL_95:
           0LL);
   if ( v77 < 0 )
   {
-    v125 = 1;
+    v102 = 1;
     WdLogSingleEntry1(3LL, v77);
   }
-  v78 = v125;
-  if ( v125 > 1 )
+  v78 = v102;
+  if ( v102 > 1 )
   {
-    WdLogSingleEntry1(3LL, v125);
+    WdLogSingleEntry1(3LL, v102);
     v78 = 1;
-    v125 = 1;
+    v102 = 1;
   }
   g_PageFaultDebugMode = v78;
   *(_QWORD *)&ObjectAttributes.Length = 48LL;
@@ -836,18 +714,8 @@ LABEL_95:
           v8);
   if ( v79 < 0 )
   {
-    v107 = v79;
     WdLogSingleEntry2(1LL, v6, v79);
-    DxgkLogInternalTriageEvent(
-      v108,
-      0x40000LL,
-      v109,
-      (__int64)L"Creating system worker thread failed",
-      v6,
-      v107,
-      0LL,
-      0LL);
-    goto LABEL_129;
+    goto LABEL_128;
   }
   VidSchiRequestSchedulerStatus((__int64)v8, 1, 1);
   ObfReferenceObject(*((PVOID *)v8 + 21));

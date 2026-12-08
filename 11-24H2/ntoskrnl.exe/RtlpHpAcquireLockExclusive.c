@@ -89,7 +89,7 @@ char __fastcall RtlpHpAcquireLockExclusive(int *a1, int a2)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v8 = KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)a1, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64(a1, 0LL) )
     {

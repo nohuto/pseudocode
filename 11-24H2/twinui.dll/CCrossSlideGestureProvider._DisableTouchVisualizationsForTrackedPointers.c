@@ -36,8 +36,7 @@ void __fastcall CCrossSlideGestureProvider::_DisableTouchVisualizationsForTracke
       {
         v3 = CSimpleHashTable_unsigned_int_Geometry::CPoint_CDefaultHashPolicy_unsigned_int__CDefaultKeyCompare_unsigned_int__CDefaultResizePolicy_CDefaultRehashPolicy_::s_EnumAdaptor__lambda_f1ea24c5728cb504e676bd51057db6e5___(
                (__int64)&v8,
-               v5 + 1,
-               (__int64)(v5 + 2));
+               v5 + 1);
       }
       ++v4;
     }

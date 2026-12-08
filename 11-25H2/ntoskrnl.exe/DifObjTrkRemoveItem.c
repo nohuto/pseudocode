@@ -39,7 +39,7 @@ BOOLEAN __fastcall DifObjTrkRemoveItem(unsigned int a1, unsigned __int64 a2, uns
   {
     return 0;
   }
-  if ( (int)DifIsValidTrackingObject(a1, a2, a3) < 0 )
+  if ( (int)DifIsValidTrackingObject(a1, a2) < 0 )
   {
     return 0;
   }

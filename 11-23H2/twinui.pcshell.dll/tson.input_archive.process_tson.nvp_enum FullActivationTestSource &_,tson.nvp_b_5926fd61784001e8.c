@@ -64,7 +64,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum FullActivationTestSo
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v27) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v27, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v27);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v46, 4uLL);
     v22 = v46;
   }

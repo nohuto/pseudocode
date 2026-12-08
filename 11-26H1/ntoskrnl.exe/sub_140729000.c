@@ -18,59 +18,55 @@
 void __fastcall __noreturn sub_140729000(__int64 a1)
 {
   void **ThreadTerminationPort; // r14
-  unsigned int v3; // eax
-  unsigned __int64 v4; // r9
   struct _KTHREAD *CurrentThread; // rax
   _KEVENT *p_Object; // r12
-  __int64 v7; // rbx
-  __int64 v8; // rdi
-  unsigned int v9; // eax
-  int v10; // edx
-  __int64 v11; // r11
-  __int64 v12; // r13
-  __int64 v13; // rsi
-  __int64 v14; // rax
-  __int64 v15; // rdi
-  __int64 v16; // rbx
+  __int64 v5; // rbx
+  __int64 v6; // rdi
+  unsigned int v7; // eax
+  int v8; // edx
+  __int64 v9; // r11
+  __int64 v10; // r13
+  __int64 v11; // rsi
+  __int64 v12; // rax
+  __int64 v13; // rdi
+  __int64 v14; // rbx
   unsigned __int8 CurrentIrql; // r15
-  unsigned int v18; // r9d
-  __int64 v19; // r10
-  unsigned int v20; // ebx
-  unsigned __int64 v21; // r10
-  __int64 *v22; // rsi
-  __int64 v23; // rdi
-  __int64 v24; // r8
-  __int64 *v25; // r11
-  char v26; // cl
+  unsigned int v16; // r9d
+  __int64 v17; // r10
+  unsigned int v18; // ebx
+  unsigned __int64 v19; // r10
+  __int64 *v20; // rsi
+  __int64 v21; // rdi
+  __int64 v22; // r8
+  __int64 *v23; // r11
+  char v24; // cl
+  __int64 v25; // rax
+  __int64 v26; // rcx
   __int64 v27; // rax
-  __int64 v28; // rcx
+  __int64 v28; // rbx
   __int64 v29; // rax
   __int64 v30; // rbx
-  __int64 v31; // rax
-  __int64 v32; // rbx
-  __int64 v33; // rcx
-  __int64 *v34; // rax
-  unsigned __int64 v35; // rax
-  __int64 v36; // rbx
-  __int64 v37; // [rsp+30h] [rbp-38h]
-  __int64 v38; // [rsp+38h] [rbp-30h]
+  __int64 v31; // rcx
+  __int64 *v32; // rax
+  unsigned __int64 v33; // rax
+  __int64 v34; // rbx
+  __int64 v35; // [rsp+30h] [rbp-38h]
+  __int64 v36; // [rsp+38h] [rbp-30h]
   __int16 Object; // [rsp+40h] [rbp-28h] BYREF
-  char v40; // [rsp+42h] [rbp-26h]
-  int v41; // [rsp+44h] [rbp-24h]
-  _QWORD v42[4]; // [rsp+48h] [rbp-20h] BYREF
-  __int64 v43; // [rsp+B0h] [rbp+48h] BYREF
-  __int64 v44; // [rsp+B8h] [rbp+50h]
+  char v38; // [rsp+42h] [rbp-26h]
+  int v39; // [rsp+44h] [rbp-24h]
+  _QWORD v40[4]; // [rsp+48h] [rbp-20h] BYREF
+  __int64 v41; // [rsp+B0h] [rbp+48h] BYREF
+  __int64 v42; // [rsp+B8h] [rbp+50h]
   LARGE_INTEGER Interval; // [rsp+C0h] [rbp+58h] BYREF
-  __int64 v46; // [rsp+C8h] [rbp+60h]
+  __int64 v44; // [rsp+C8h] [rbp+60h]
 
   KeExitRetpoline();
   ThreadTerminationPort = PsQueryThreadTerminationPort();
-  v3 = ExGenRandom(1);
-  v4 = v3 % 0x5F5E100uLL;
-  Interval.QuadPart = -1200000000LL - v4;
+  Interval.QuadPart = -1200000000LL - (unsigned int)ExGenRandom(1) % 0x5F5E100uLL;
   if ( *(_QWORD *)(a1 + 8) == 1LL )
   {
-    KeRundownApcQueues((__int64)KeGetCurrentThread(), v3 / 0x5F5E100uLL, 100000000 * (v3 / 0x5F5E100uLL), v4);
+    KeRundownApcQueues((__int64)KeGetCurrentThread());
   }
   if ( (unsigned int)ExGenRandom(1) % 0xA < 3 )
   {
@@ -86,43 +82,43 @@ void __fastcall __noreturn sub_140729000(__int64 a1)
   else
   {
     Object = 0;
-    v42[1] = v42;
+    v40[1] = v40;
     p_Object = (_KEVENT *)&Object;
-    v40 = 6;
-    v42[0] = v42;
-    v41 = 0;
+    v38 = 6;
+    v40[0] = v40;
+    v39 = 0;
   }
-  v7 = *(_QWORD *)(a1 + 16);
+  v5 = *(_QWORD *)(a1 + 16);
   *(_QWORD *)(a1 + 16) = 0LL;
-  v8 = *(_QWORD *)(v7 + 32);
-  v9 = ExGenRandom(1);
-  v11 = 0x6A15A217BC2A27DBLL;
-  v12 = v9;
-  v13 = v9 ^ 0x6A15A217BC2A27DBLL;
+  v6 = *(_QWORD *)(v5 + 32);
+  v7 = ExGenRandom(1);
+  v9 = 0x6A15A217BC2A27DBLL;
+  v10 = v7;
+  v11 = v7 ^ 0x6A15A217BC2A27DBLL;
   *ThreadTerminationPort = 0LL;
-  v38 = v9;
-  v43 = v7 ^ v13;
-  v14 = v8 ^ v13;
-  v37 = v13;
-  v15 = v7 ^ v13;
-  v44 = v14;
-  v16 = v14;
-  v46 = v13 & 1;
+  v36 = v7;
+  v41 = v5 ^ v11;
+  v12 = v6 ^ v11;
+  v35 = v11;
+  v13 = v5 ^ v11;
+  v42 = v12;
+  v14 = v12;
+  v44 = v11 & 1;
   while ( 1 )
   {
-    if ( (v16 ^ v13) >> 47 == -1 || (v16 ^ v13) >> 47 == 0 )
+    if ( (v14 ^ v11) >> 47 == -1 || (v14 ^ v11) >> 47 == 0 )
     {
-      v43 = v15 ^ v13;
-      v44 = v16 ^ v13;
+      v41 = v13 ^ v11;
+      v42 = v14 ^ v11;
       guard_dispatch_icall_no_overrides(
-        v15 ^ v13,
-        v16 ^ v13,
-        *(_QWORD *)((v15 ^ v13) + 0x28),
-        *(_QWORD *)((v15 ^ v13) + 0x30));
-      v11 = 0x6A15A217BC2A27DBLL;
-      v44 = *(_QWORD *)((v15 ^ v13) + 0x20) ^ v12 ^ 0x6A15A217BC2A27DBLL;
-      v16 = v44;
-      v43 = v15;
+        v13 ^ v11,
+        v14 ^ v11,
+        *(_QWORD *)((v13 ^ v11) + 0x28),
+        *(_QWORD *)((v13 ^ v11) + 0x30));
+      v9 = 0x6A15A217BC2A27DBLL;
+      v42 = *(_QWORD *)((v13 ^ v11) + 0x20) ^ v10 ^ 0x6A15A217BC2A27DBLL;
+      v14 = v42;
+      v41 = v13;
     }
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
@@ -131,83 +127,83 @@ void __fastcall __noreturn sub_140729000(__int64 a1)
     }
     if ( KiIrqlFlags )
     {
-      LOBYTE(v10) = 2;
-      KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v10);
+      LOBYTE(v8) = 2;
+      KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v8);
     }
-    v18 = 0;
-    v19 = v16 ^ v11 ^ *(_QWORD *)((v15 ^ v13) + 0x40) ^ v12;
-    v20 = 25;
-    v21 = v19 | 0xFFFF800000000000uLL;
-    v22 = (__int64 *)v21;
-    v23 = __ROR8__(v21, v21 & 0x3F);
+    v16 = 0;
+    v17 = v14 ^ v9 ^ *(_QWORD *)((v13 ^ v11) + 0x40) ^ v10;
+    v18 = 25;
+    v19 = v17 | 0xFFFF800000000000uLL;
+    v20 = (__int64 *)v19;
+    v21 = __ROR8__(v19, v19 & 0x3F);
     do
     {
-      v24 = *v22;
-      v25 = v22;
-      v26 = *v22;
-      *v22 = v21 + v18 + (KiWaitAlways ^ _byteswap_uint64(v23 ^ __ROL8__(KiWaitNever ^ *v22, KiWaitNever)));
-      ++v22;
-      v23 = (v21 + __ROL8__(__ROR8__(v18 ^ (200 - v18), ~v26 & 0x3F) ^ v23, (v24 ^ 5) & 0x3F)) ^ 0x4DC0694C;
-      if ( v18 == 24 )
+      v22 = *v20;
+      v23 = v20;
+      v24 = *v20;
+      *v20 = v19 + v16 + (KiWaitAlways ^ _byteswap_uint64(v21 ^ __ROL8__(KiWaitNever ^ *v20, KiWaitNever)));
+      ++v20;
+      v21 = (v19 + __ROL8__(__ROR8__(v16 ^ (200 - v16), ~v24 & 0x3F) ^ v21, (v22 ^ 5) & 0x3F)) ^ 0x4DC0694C;
+      if ( v16 == 24 )
       {
-        v43 = 0x85131481131482ELL;
-        if ( *(_QWORD *)v21 != 0x85131481131482ELL )
+        v41 = 0x85131481131482ELL;
+        if ( *(_QWORD *)v19 != 0x85131481131482ELL )
         {
-          v27 = v43;
-          v28 = *(_QWORD *)v21 ^ v43 ^ *v25;
-          *v25 = v28;
-          v20 += *((_DWORD *)v25 + 1);
-          *v25 = *(_QWORD *)v21 ^ v27 ^ v28;
+          v25 = v41;
+          v26 = *(_QWORD *)v19 ^ v41 ^ *v23;
+          *v23 = v26;
+          v18 += *((_DWORD *)v23 + 1);
+          *v23 = *(_QWORD *)v19 ^ v25 ^ v26;
         }
       }
-      ++v18;
+      ++v16;
     }
-    while ( v18 < v20 );
-    v13 = v37;
-    v12 = v38;
-    v43 = 0xB82144C52044C52LL;
-    v29 = *(_QWORD *)v21;
-    v43 = 0x85131481131482ELL;
-    *(_BYTE *)(v21 + 3) = 17;
-    *(_BYTE *)(v21 + 2) = 49;
-    *(_BYTE *)(v21 + 1) = 72;
-    *(_BYTE *)v21 = 46;
-    guard_dispatch_icall_no_overrides(v21, v29 ^ 0x85131481131482ELL, 0LL, 0LL);
+    while ( v16 < v18 );
+    v11 = v35;
+    v10 = v36;
+    v41 = 0xB82144C52044C52LL;
+    v27 = *(_QWORD *)v19;
+    v41 = 0x85131481131482ELL;
+    *(_BYTE *)(v19 + 3) = 17;
+    *(_BYTE *)(v19 + 2) = 49;
+    *(_BYTE *)(v19 + 1) = 72;
+    *(_BYTE *)v19 = 46;
+    guard_dispatch_icall_no_overrides(v19, v27 ^ 0x85131481131482ELL, 0LL, 0LL);
     if ( KiIrqlFlags )
     {
       KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
     }
     __writecr8(CurrentIrql);
-    v30 = (__int64)*ThreadTerminationPort;
+    v28 = (__int64)*ThreadTerminationPort;
     if ( (__int64)*ThreadTerminationPort > 0 )
     {
       *ThreadTerminationPort = 0LL;
-      guard_dispatch_icall_no_overrides(*(_QWORD *)(24 - v30));
-      v31 = 32LL;
-      v32 = -v30;
+      guard_dispatch_icall_no_overrides(*(_QWORD *)(24 - v28));
+      v29 = 32LL;
+      v30 = -v28;
       do
       {
-        *(_BYTE *)v32++ = 0;
+        *(_BYTE *)v30++ = 0;
+        --v29;
+      }
+      while ( v29 );
+      v31 = 8LL;
+      v32 = &v41;
+      do
+      {
+        *(_BYTE *)v32 = 0;
+        v32 = (__int64 *)((char *)v32 + 1);
         --v31;
       }
       while ( v31 );
-      v33 = 8LL;
-      v34 = &v43;
-      do
-      {
-        *(_BYTE *)v34 = 0;
-        v34 = (__int64 *)((char *)v34 + 1);
-        --v33;
-      }
-      while ( v33 );
     }
-    v35 = (unsigned __int64)*ThreadTerminationPort;
+    v33 = (unsigned __int64)*ThreadTerminationPort;
     if ( !*ThreadTerminationPort )
     {
-      v36 = v46;
+      v34 = v44;
       do
       {
-        if ( v36 )
+        if ( v34 )
         {
           KeDelayExecutionThread(0, 0, &Interval);
         }
@@ -215,14 +211,14 @@ void __fastcall __noreturn sub_140729000(__int64 a1)
         {
           KeWaitForSingleObject(p_Object, Executive, 0, 0, &Interval);
         }
-        v35 = (unsigned __int64)*ThreadTerminationPort;
+        v33 = (unsigned __int64)*ThreadTerminationPort;
       }
       while ( !*ThreadTerminationPort );
     }
-    v15 = v35 ^ v38 ^ 0x6A15A217BC2A27DBLL;
-    v16 = *(_QWORD *)(v35 + 32) ^ v38 ^ 0x6A15A217BC2A27DBLL;
+    v13 = v33 ^ v36 ^ 0x6A15A217BC2A27DBLL;
+    v14 = *(_QWORD *)(v33 + 32) ^ v36 ^ 0x6A15A217BC2A27DBLL;
     *ThreadTerminationPort = 0LL;
-    if ( v46 )
+    if ( v44 )
     {
       KeDelayExecutionThread(0, 0, &Interval);
     }
@@ -230,6 +226,6 @@ void __fastcall __noreturn sub_140729000(__int64 a1)
     {
       KeWaitForSingleObject(p_Object, Executive, 0, 0, &Interval);
     }
-    v11 = 0x6A15A217BC2A27DBLL;
+    v9 = 0x6A15A217BC2A27DBLL;
   }
 }

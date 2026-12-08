@@ -126,7 +126,7 @@ LABEL_21:
       v10 = 259LL;
       goto LABEL_20;
     }
-    v9 = CSingleViewShellExperience::ShowBorder((__int64)this + 72, 0, 3LL, 0LL, 0LL);
+    v9 = CSingleViewShellExperience::ShowBorder((__int64)this + 72, 0);
     v5 = v9;
     if ( v9 < 0 )
     {

@@ -43,7 +43,7 @@ char __fastcall CcFetchDataForRead(
     v14 = ((a3 + *(_DWORD *)a2 + 4095) & 0xFFFFF000) - v11;
   }
   v15 = v14;
-  if ( !(unsigned int)MmHardFaultBytesRequired(v12, v11, v14) )
+  if ( !(unsigned int)MmHardFaultBytesRequired(v12, v11) )
   {
     goto LABEL_4;
   }

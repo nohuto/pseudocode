@@ -76,8 +76,7 @@ LABEL_9:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CMultitaskingViewHostBase<IPPIAllUpViewHost>>,IExternalDragHost>::CanCastTo(
                   (__int64)a8,
-                  v13,
-                  (__int64)v8);
+                  v13);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(void *))(*(_QWORD *)*v8 + 8LL))(*v8);

@@ -51,7 +51,7 @@ char __fastcall KiIpiInterruptSubDispatch()
     }
   }
   _enable();
-  result = KiIpiProcessRequests(0LL, 0LL);
+  result = KiIpiProcessRequests();
   _disable();
   return result;
 }

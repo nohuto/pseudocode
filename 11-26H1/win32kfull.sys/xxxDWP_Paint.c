@@ -12,18 +12,16 @@
 
 void __fastcall xxxDWP_Paint(struct tagWND *a1)
 {
-  __int64 v2; // r8
-  __int64 v3; // r9
-  __int64 v4; // rcx
-  __int64 v5[10]; // [rsp+20h] [rbp-68h] BYREF
+  __int64 v2; // rcx
+  __int64 v3[10]; // [rsp+20h] [rbp-68h] BYREF
 
-  memset_0(v5, 0, 0x48uLL);
-  v4 = *((_QWORD *)a1 + 5);
-  if ( (*(_BYTE *)(v4 + 20) & 4) == 0 || IsRectEmptyInl((const struct tagRECT *)(v4 + 104)) )
+  memset_0(v3, 0, 0x48uLL);
+  v2 = *((_QWORD *)a1 + 5);
+  if ( (*(_BYTE *)(v2 + 20) & 4) == 0 || IsRectEmptyInl((const struct tagRECT *)(v2 + 104)) )
   {
-    if ( xxxBeginPaint((unsigned int **)a1, (__int64)v5, v2, v3) )
+    if ( xxxBeginPaint((unsigned int **)a1, (__int64)v3) )
     {
-      xxxEndPaint(a1, v5);
+      xxxEndPaint(a1, v3);
     }
   }
 }

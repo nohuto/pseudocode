@@ -42,7 +42,7 @@ __int64 __fastcall MiReferenceIncomingPhysicalPages(
   __int64 v24; // rax
   __int64 v25; // r11
   int v27; // eax
-  unsigned int v28; // ecx
+  int v28; // ecx
   unsigned __int64 v29; // rdi
   unsigned __int64 v30; // rsi
   unsigned __int64 v31; // rdi
@@ -50,7 +50,7 @@ __int64 __fastcall MiReferenceIncomingPhysicalPages(
   __int64 AwePageSize; // [rsp+28h] [rbp-60h]
   __int64 v34; // [rsp+30h] [rbp-58h] BYREF
   unsigned __int64 v35; // [rsp+38h] [rbp-50h]
-  unsigned int VadCacheAttribute; // [rsp+B8h] [rbp+30h]
+  int VadCacheAttribute; // [rsp+B8h] [rbp+30h]
 
   v7 = 0LL;
   v8 = a2;

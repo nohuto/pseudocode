@@ -14,10 +14,9 @@ signed __int64 __fastcall std::_Sort_unchecked_detail::basic_iterator_COverlayCo
         __int64 **a1,
         __int64 **a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
   __int64 *v4; // rbx
-  char v5; // di
   __int64 *i; // rsi
   __int64 *v10; // rsi
   __int64 v11; // r9
@@ -34,7 +33,6 @@ signed __int64 __fastcall std::_Sort_unchecked_detail::basic_iterator_COverlayCo
   __int64 *v22; // [rsp+78h] [rbp+38h] BYREF
 
   v4 = *a2;
-  v5 = a4;
   for ( i = *a1; ; i = *a1 )
   {
     if ( (__int64)(((char *)v4 - (char *)i) & 0xFFFFFFFFFFFFFFF8uLL) <= 256 )
@@ -50,16 +48,14 @@ signed __int64 __fastcall std::_Sort_unchecked_detail::basic_iterator_COverlayCo
     {
       break;
     }
-    LOBYTE(a4) = v5;
     v21 = v4;
     v22 = i;
     std::_Partition_by_median_guess_unchecked_detail::basic_iterator_COverlayContext_____COverlayContext::ComputeOverlayConfiguration_::_11_::_lambda_1___(
       &v19,
       &v22,
-      &v21,
-      a4);
+      &v21);
     v10 = v19;
-    LOBYTE(v11) = v5;
+    LOBYTE(v11) = a4;
     v12 = v20;
     a3 = (a3 >> 2) + (a3 >> 1);
     if ( (__int64)(((char *)v19 - (char *)*a1) & 0xFFFFFFFFFFFFFFF8uLL) >= (__int64)(((char *)*a2 - (char *)v20) & 0xFFFFFFFFFFFFFFF8uLL) )
@@ -94,7 +90,7 @@ signed __int64 __fastcall std::_Sort_unchecked_detail::basic_iterator_COverlayCo
     do
     {
       --v15;
-      LOBYTE(v18) = v5;
+      LOBYTE(v18) = a4;
       v21 = (__int64 *)i[v15];
       std::_Pop_heap_hole_by_index_detail::basic_iterator_COverlayContext____COverlayContext____COverlayContext::ComputeOverlayConfiguration_::_11_::_lambda_1___(
         (__int64 *)&v22,
@@ -115,7 +111,7 @@ signed __int64 __fastcall std::_Sort_unchecked_detail::basic_iterator_COverlayCo
       v21 = *v17;
       *v17 = (__int64 *)*v16;
       v22 = v16;
-      LOBYTE(v18) = v5;
+      LOBYTE(v18) = a4;
       std::_Pop_heap_hole_by_index_detail::basic_iterator_COverlayContext____COverlayContext____COverlayContext::ComputeOverlayConfiguration_::_11_::_lambda_1___(
         (__int64 *)&v22,
         0LL,

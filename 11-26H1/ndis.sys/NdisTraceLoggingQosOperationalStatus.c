@@ -24,7 +24,7 @@ void __fastcall NdisTraceLoggingQosOperationalStatus(struct _NDIS_MINIPORT_BLOCK
   int v13; // [rsp+C0h] [rbp+77h] BYREF
   int v14; // [rsp+C8h] [rbp+7Fh] BYREF
 
-  if ( (unsigned int)dword_1401226F8 > 5 && tlgKeywordOn((__int64)&dword_1401226F8, 0x200000000000LL, a1) )
+  if ( (unsigned int)dword_1401226F8 > 5 && tlgKeywordOn((__int64)&dword_1401226F8, 0x200000000000LL) )
   {
     v3 = *(_DWORD **)(v1 + 4928);
     v7 = 8;

@@ -23,7 +23,7 @@ __int64 __fastcall VfSetVerifierInformationEx(__int64 a1)
   v7 = 0LL;
   v2 = *(unsigned int *)(a1 + 24);
   v3 = *(_DWORD *)a1;
-  if ( !v3 || (v4 = VfSetVerifierRunningMode(v3, v2), v4 >= 0) )
+  if ( !v3 || (v4 = VfSetVerifierRunningMode(v3), v4 >= 0) )
   {
     if ( !(_DWORD)v2 )
     {

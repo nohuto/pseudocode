@@ -22,7 +22,7 @@ bool __fastcall MOVESIZEDATA::PtInClipRegion(MOVESIZEDATA *this, const struct ta
   {
     return PtInRect((const RECT *)((char *)this + 88), *a2);
   }
-  v5 = TransformRegionBetweenCoordinateSpaces(v2, v4, &v8, v2);
+  v5 = TransformRegionBetweenCoordinateSpaces(v2, v4, &v8);
   v6 = (unsigned int)GrePtInRegion(v8, (unsigned int)a2->x, (unsigned int)a2->y) != 0;
   if ( v5 )
   {

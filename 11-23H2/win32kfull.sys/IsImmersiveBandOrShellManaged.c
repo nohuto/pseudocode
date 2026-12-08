@@ -8,17 +8,17 @@
  *     IsNonImmersiveBand
  */
 
-__int64 __fastcall IsImmersiveBandOrShellManaged(__int64 a1, __int64 a2)
+__int64 __fastcall IsImmersiveBandOrShellManaged(__int64 a1)
 {
-  BOOL v2; // eax
-  __int64 v3; // r8
-  unsigned int v4; // edx
+  BOOL v1; // eax
+  __int64 v2; // r8
+  unsigned int v3; // edx
 
-  v2 = IsNonImmersiveBand(a1, a2, a1);
-  v4 = 0;
-  if ( !v2 || (*(_BYTE *)(*(_QWORD *)(v3 + 40) + 232LL) & 0x40) != 0 )
+  v1 = IsNonImmersiveBand(a1);
+  v3 = 0;
+  if ( !v1 || (*(_BYTE *)(*(_QWORD *)(v2 + 40) + 232LL) & 0x40) != 0 )
   {
     return 1;
   }
-  return v4;
+  return v3;
 }

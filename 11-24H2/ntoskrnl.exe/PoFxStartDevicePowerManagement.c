@@ -100,7 +100,7 @@ void PoFxStartDevicePowerManagement(POHANDLE Handle)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxDeviceListLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&PopFxDeviceListLock, 0, v5, (__int64)&PopFxDeviceListLock);

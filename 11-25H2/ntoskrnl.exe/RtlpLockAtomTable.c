@@ -28,7 +28,7 @@ char __fastcall RtlpLockAtomTable(_DWORD *a1)
   CurrentThread = KeGetCurrentThread();
   v2 = (unsigned __int64 *)(a1 + 2);
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire((__int64)(a1 + 2), 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)(a1 + 2), 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

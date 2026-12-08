@@ -13,49 +13,47 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<CObservableObjectFactory>(
         _BYTE *a1,
         __int64 a2,
-        _DWORD *a3,
-        __int64 a4)
+        _DWORD *a3)
 {
-  int v8; // ebx
-  CObservableObjectFactory *v10; // rbx
-  volatile int *v11; // rdx
+  int v6; // ebx
+  CObservableObjectFactory *v8; // rbx
+  volatile int *v9; // rdx
   int CanCastTo; // esi
-  CObservableObjectFactory *v13; // [rsp+20h] [rbp-18h] BYREF
+  CObservableObjectFactory *v11; // [rsp+20h] [rbp-18h] BYREF
 
-  v13 = 0LL;
-  v8 = Microsoft::WRL::Details::MakeAndInitialize<CObservableObjectFactory,CObservableObjectFactory,>(&v13);
-  if ( v8 >= 0 )
+  v11 = 0LL;
+  v6 = Microsoft::WRL::Details::MakeAndInitialize<CObservableObjectFactory,CObservableObjectFactory,>(&v11);
+  if ( v6 >= 0 )
   {
-    v10 = v13;
+    v8 = v11;
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Windows::Internal::Storage::IObservableObjectFactoryStatics,Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                  (__int64)v13,
-                  a3,
-                  a4);
+                  (__int64)v11,
+                  a3);
     if ( CanCastTo >= 0 )
     {
       if ( (*a1 & 4) == 0 )
       {
-        Microsoft::WRL::Details::SafeUnknownIncrementReference((CObservableObjectFactory *)((char *)v10 + 52), v11);
+        Microsoft::WRL::Details::SafeUnknownIncrementReference((CObservableObjectFactory *)((char *)v8 + 52), v9);
       }
-      *((_DWORD *)v10 + 18) = *(_DWORD *)a1;
-      *((_QWORD *)v10 + 8) = a2;
+      *((_DWORD *)v8 + 18) = *(_DWORD *)a1;
+      *((_QWORD *)v8 + 8) = a2;
       return 0LL;
     }
     else
     {
-      if ( v10 )
+      if ( v8 )
       {
-        (*(void (__fastcall **)(CObservableObjectFactory *))(*(_QWORD *)v10 + 16LL))(v10);
+        (*(void (__fastcall **)(CObservableObjectFactory *))(*(_QWORD *)v8 + 16LL))(v8);
       }
       return (unsigned int)CanCastTo;
     }
   }
   else
   {
-    if ( v13 )
+    if ( v11 )
     {
-      (*(void (__fastcall **)(CObservableObjectFactory *))(*(_QWORD *)v13 + 16LL))(v13);
+      (*(void (__fastcall **)(CObservableObjectFactory *))(*(_QWORD *)v11 + 16LL))(v11);
     }
-    return (unsigned int)v8;
+    return (unsigned int)v6;
   }
 }

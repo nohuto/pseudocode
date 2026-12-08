@@ -23,16 +23,13 @@ __int64 __fastcall CEndpointVolumeStateManager::ReleaseEndpointVolumeReference(
 {
   _RTL_CRITICAL_SECTION *v7; // rdi
   _QWORD *v8; // rbp
-  __int64 v12; // r8
-  __int64 v13; // rbx
-  __int64 v14; // r8
-  float **v15; // rbx
-  bool v17; // r9
-  signed __int32 v18; // eax
-  __int64 v19; // r8
-  const char *v21; // [rsp+28h] [rbp-A0h]
-  _QWORD v22[4]; // [rsp+38h] [rbp-90h] BYREF
-  _QWORD v23[4]; // [rsp+58h] [rbp-70h] BYREF
+  __int64 v12; // rbx
+  float **v13; // rbx
+  bool v15; // r9
+  signed __int32 v16; // eax
+  const char *v18; // [rsp+28h] [rbp-A0h]
+  _QWORD v19[4]; // [rsp+38h] [rbp-90h] BYREF
+  _QWORD v20[4]; // [rsp+58h] [rbp-70h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
   v7 = (_RTL_CRITICAL_SECTION *)((char *)this + 16);
@@ -41,32 +38,30 @@ __int64 __fastcall CEndpointVolumeStateManager::ReleaseEndpointVolumeReference(
   *a4 = 0;
   *a6 = 0;
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 16));
-  std::wstring::wstring(v23, a2);
-  v13 = std::_Hash<std::_Umap_traits<std::wstring,std::unique_ptr<CEndpointVolumeState>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::unique_ptr<CEndpointVolumeState>>>,0>>::count<void>(
+  std::wstring::wstring(v20, a2);
+  v12 = std::_Hash<std::_Umap_traits<std::wstring,std::unique_ptr<CEndpointVolumeState>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::unique_ptr<CEndpointVolumeState>>>,0>>::count<void>(
           v8,
-          (__int64)v23,
-          v12);
-  std::wstring::~wstring((__int64)v23);
-  if ( v13 )
+          (__int64)v20);
+  std::wstring::~wstring((__int64)v20);
+  if ( v12 )
   {
-    std::wstring::wstring(v22, a2);
-    v15 = (float **)std::unordered_map<std::wstring,std::unique_ptr<CEndpointVolumeState>>::at(v8, (__int64)v22, v14);
-    std::wstring::~wstring((__int64)v22);
-    if ( (*((_DWORD *)*v15 + 9))-- == 1 )
+    std::wstring::wstring(v19, a2);
+    v13 = (float **)std::unordered_map<std::wstring,std::unique_ptr<CEndpointVolumeState>>::at(v8, (__int64)v19);
+    std::wstring::~wstring((__int64)v19);
+    if ( (*((_DWORD *)*v13 + 9))-- == 1 )
     {
-      *a5 = **v15;
-      *a7 = *((_BYTE *)*v15 + 8);
-      v17 = _InterlockedCompareExchange((volatile signed __int32 *)*v15 + 3, 1234, 1234) == 0;
-      v18 = _InterlockedCompareExchange((volatile signed __int32 *)*v15 + 4, 1234, 1234);
-      *a4 = v17;
-      *a6 = v18 == 0;
+      *a5 = **v13;
+      *a7 = *((_BYTE *)*v13 + 8);
+      v15 = _InterlockedCompareExchange((volatile signed __int32 *)*v13 + 3, 1234, 1234) == 0;
+      v16 = _InterlockedCompareExchange((volatile signed __int32 *)*v13 + 4, 1234, 1234);
+      *a4 = v15;
+      *a6 = v16 == 0;
       *a3 = 1;
-      std::wstring::wstring(v22, a2);
+      std::wstring::wstring(v19, a2);
       std::_Hash<std::_Umap_traits<std::wstring,std::unique_ptr<CEndpointVolumeState>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::unique_ptr<CEndpointVolumeState>>>,0>>::_Erase<std::wstring>(
         v8,
-        (__int64)v22,
-        v19);
-      std::wstring::~wstring((__int64)v22);
+        (__int64)v19);
+      std::wstring::~wstring((__int64)v19);
     }
   }
   else
@@ -77,7 +72,7 @@ __int64 __fastcall CEndpointVolumeStateManager::ReleaseEndpointVolumeReference(
       (__int64)"avcore\\audiocore\\server\\audiosrv\\endpointvolumestate\\endpointvolumestate.cpp",
       (const char *)0x8000FFFFLL,
       (__int64)"Unexpected release of reference to EndpointVolumeState.",
-      v21);
+      v18);
   }
   if ( v7 )
   {

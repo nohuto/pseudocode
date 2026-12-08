@@ -2900,7 +2900,7 @@ _lambda_cfa85ae072c89c165dff36c328ecf84d_::operator()	0x82638	.text	_lambda_cfa8
 ?Update@RollingStats@@QEAAXXZ	0x89414	.text	RollingStats.Update.c	2113ea280e483094
 ?SidebandMessageParser@@YAJPEAEIT_SB_MSG_PARSER_CONFIG@@PEAW4_SBMT_REQUEST_ID@@P6AJPEAX0I@Z3@Z	0x89540	.text	SidebandMessageParser.c	9f6d7dd3acfb1d77
 GetImageTuple	0x89654	.text	GetImageTuple.c	b344461044e1b65e
-MicrosoftTelemetryAssertTriggeredNoArgsKM	0x896A4	.text	MicrosoftTelemetryAssertTriggeredNoArgsKM.c	e26ac68841ccf916
+MicrosoftTelemetryAssertTriggeredNoArgsKM	0x896A4	.text	MicrosoftTelemetryAssertTriggeredNoArgsKM.c	7dd14e2c425a45f0
 MicrosoftTelemetryAssertTriggeredWorker	0x896D4	.text	MicrosoftTelemetryAssertTriggeredWorker.c	3fed371eaf94be66
 _tlgCreate1Sz_char	0x89C20	.text	_tlgCreate1Sz_char.c	03addd4ee3a0b5ae
 TakeTelemetryAssertsLock	0x89C54	.text	TakeTelemetryAssertsLock.c	51be4260f16f908b

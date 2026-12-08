@@ -53,11 +53,11 @@ char __fastcall ExpRefreshTimeZoneInformation(char a1)
   __int64 v8; // r8
   __int64 v9; // r9
   __int64 v10; // r14
-  __int64 v11; // rdx
   int TimeZoneInformationWorker; // ebx
-  BOOLEAN v13; // r9
+  BOOLEAN v12; // r9
   bool SiloTimeZoneMarker; // al
-  wchar_t *v15; // rcx
+  wchar_t *v14; // rcx
+  __int64 v15; // rdx
   _OWORD *v16; // rax
   __int128 v17; // xmm1
   char v18; // r9
@@ -65,59 +65,56 @@ char __fastcall ExpRefreshTimeZoneInformation(char a1)
   LARGE_INTEGER v21; // rbx
   int RegistryHandle; // edi
   int v23; // edi
-  __int64 v24; // rdx
-  BOOLEAN v25; // r9
-  LARGE_INTEGER v26; // rdi
-  BOOLEAN v27; // al
-  __int64 v28; // rdx
-  LARGE_INTEGER v29; // rbx
-  int v30; // ecx
-  int v31; // edi
-  void *v32; // r15
-  __int64 v33; // r13
-  int v34; // eax
-  int v35; // eax
-  __int64 v36; // rdi
-  wchar_t *v37; // rcx
-  _OWORD *v38; // rax
-  __int128 v39; // xmm1
-  __int128 v40; // xmm0
+  BOOLEAN v24; // r9
+  LARGE_INTEGER v25; // rdi
+  LARGE_INTEGER v26; // rbx
+  int v27; // ecx
+  int v28; // edi
+  void *v29; // r15
+  __int64 v30; // r13
+  int v31; // eax
+  int v32; // eax
+  __int64 v33; // rdi
+  wchar_t *v34; // rcx
+  _OWORD *v35; // rax
+  __int128 v36; // xmm1
+  __int128 v37; // xmm0
   __int16 Year; // di
-  __int64 v42; // rdx
-  __int64 v43; // rdx
-  __int16 v44; // bx
-  char v45; // [rsp+48h] [rbp-C0h]
+  __int64 v39; // rdx
+  __int64 v40; // rdx
+  __int16 v41; // bx
+  char v42; // [rsp+48h] [rbp-C0h]
   LARGE_INTEGER LocalTime; // [rsp+50h] [rbp-B8h] BYREF
   LARGE_INTEGER Time; // [rsp+60h] [rbp-A8h] BYREF
-  LARGE_INTEGER v48; // [rsp+68h] [rbp-A0h] BYREF
-  LARGE_INTEGER v49; // [rsp+70h] [rbp-98h] BYREF
-  __int64 v50; // [rsp+78h] [rbp-90h]
+  LARGE_INTEGER v45; // [rsp+68h] [rbp-A0h] BYREF
+  LARGE_INTEGER v46; // [rsp+70h] [rbp-98h] BYREF
+  __int64 v47; // [rsp+78h] [rbp-90h]
   unsigned __int64 Buffer; // [rsp+80h] [rbp-88h] BYREF
   HANDLE Handle; // [rsp+88h] [rbp-80h] BYREF
   LARGE_INTEGER SystemTime; // [rsp+90h] [rbp-78h] BYREF
-  LARGE_INTEGER v54; // [rsp+98h] [rbp-70h] BYREF
-  LARGE_INTEGER v55; // [rsp+A0h] [rbp-68h] BYREF
+  LARGE_INTEGER v51; // [rsp+98h] [rbp-70h] BYREF
+  LARGE_INTEGER v52; // [rsp+A0h] [rbp-68h] BYREF
   TIME_FIELDS TimeFields; // [rsp+A8h] [rbp-60h] BYREF
   ULONG BufferLengthOut[4]; // [rsp+B8h] [rbp-50h] BYREF
   wchar_t Buf2[34]; // [rsp+C8h] [rbp-40h] BYREF
   TIME_FIELDS CutoverTime; // [rsp+10Ch] [rbp+4h] BYREF
-  int v60; // [rsp+11Ch] [rbp+14h]
-  TIME_FIELDS v61; // [rsp+160h] [rbp+58h] BYREF
-  int v62; // [rsp+170h] [rbp+68h]
-  __int16 v63; // [rsp+174h] [rbp+6Ch]
-  char v64; // [rsp+274h] [rbp+16Ch]
+  int v57; // [rsp+11Ch] [rbp+14h]
+  TIME_FIELDS v58; // [rsp+160h] [rbp+58h] BYREF
+  int v59; // [rsp+170h] [rbp+68h]
+  __int16 v60; // [rsp+174h] [rbp+6Ch]
+  char v61; // [rsp+274h] [rbp+16Ch]
   WCHAR TargetPath[264]; // [rsp+278h] [rbp+170h] BYREF
 
   memset_0(Buf2, 0, 0x1B0uLL);
   TimeFields = 0LL;
   SystemTime.QuadPart = 0LL;
   v2 = 0;
-  v54.QuadPart = 0LL;
+  v51.QuadPart = 0LL;
   v3 = 1;
-  v48.QuadPart = 0LL;
+  v45.QuadPart = 0LL;
   v4 = 0LL;
   Buffer = 0LL;
-  v45 = 0;
+  v42 = 0;
   CurrentServerSilo = PsGetCurrentServerSilo();
   ServerSiloGlobals = PsGetServerSiloGlobals((__int64)CurrentServerSilo);
   v10 = ServerSiloGlobals[153];
@@ -142,41 +139,40 @@ char __fastcall ExpRefreshTimeZoneInformation(char a1)
     }
   }
   else if ( !PsIsCurrentThreadInServerSilo()
-         || (SiloTimeZoneMarker = ExpReadSiloTimeZoneMarker(), v15 = Buf2, SiloTimeZoneMarker) )
+         || (SiloTimeZoneMarker = ExpReadSiloTimeZoneMarker(), v14 = Buf2, SiloTimeZoneMarker) )
   {
     TimeZoneInformationWorker = RtlpQueryTimeZoneInformationWorker((char *)Buf2, 0x1B0uLL);
   }
   else
   {
-    v11 = 3LL;
+    v15 = 3LL;
     v16 = (_OWORD *)v10;
     do
     {
-      *(_OWORD *)v15 = *v16;
-      *((_OWORD *)v15 + 1) = v16[1];
-      *((_OWORD *)v15 + 2) = v16[2];
-      *((_OWORD *)v15 + 3) = v16[3];
-      *((_OWORD *)v15 + 4) = v16[4];
-      *((_OWORD *)v15 + 5) = v16[5];
-      *((_OWORD *)v15 + 6) = v16[6];
-      v15 += 64;
+      *(_OWORD *)v14 = *v16;
+      *((_OWORD *)v14 + 1) = v16[1];
+      *((_OWORD *)v14 + 2) = v16[2];
+      *((_OWORD *)v14 + 3) = v16[3];
+      *((_OWORD *)v14 + 4) = v16[4];
+      *((_OWORD *)v14 + 5) = v16[5];
+      *((_OWORD *)v14 + 6) = v16[6];
+      v14 += 64;
       v17 = v16[7];
       v16 += 8;
-      *((_OWORD *)v15 - 1) = v17;
-      --v11;
+      *((_OWORD *)v14 - 1) = v17;
+      --v15;
     }
-    while ( v11 );
+    while ( v15 );
     TimeZoneInformationWorker = 0;
-    *(_OWORD *)v15 = *v16;
-    *((_OWORD *)v15 + 1) = v16[1];
-    *((_OWORD *)v15 + 2) = v16[2];
+    *(_OWORD *)v14 = *v16;
+    *((_OWORD *)v14 + 1) = v16[1];
+    *((_OWORD *)v14 + 2) = v16[2];
   }
   if ( TimeZoneInformationWorker < 0 )
   {
     ++*(_DWORD *)(v10 + 1000);
-    LOBYTE(v11) = v3;
     ExpSystemIsInCmosMode = 1;
-    ExpLogRefreshTimeZoneInformationQueryFail((unsigned int)TimeZoneInformationWorker, v11);
+    ExpLogRefreshTimeZoneInformationQueryFail((unsigned int)TimeZoneInformationWorker);
     v18 = 0;
     v19 = 1;
 LABEL_17:
@@ -185,15 +181,15 @@ LABEL_17:
   }
   v21.QuadPart = *(_QWORD *)&SharedUserData.SystemTime.LowPart - *(_QWORD *)(v10 + 440);
   Time = v21;
-  if ( !v64 )
+  if ( !v61 )
   {
-    if ( v63 )
+    if ( v60 )
     {
       RtlTimeToTimeFields(&Time, &TimeFields);
       if ( RtlpCheckDynamicTimeZoneInformation((char *)Buf2, TimeFields.Year) )
       {
         v2 = 1;
-        v45 = 1;
+        v42 = 1;
 LABEL_27:
         RtlpSetTimeZoneInformationWorker(Buf2, 0x1B0u);
         goto LABEL_28;
@@ -213,7 +209,7 @@ LABEL_27:
     Handle = 0LL;
     RegistryHandle = RtlpGetRegistryHandle(0, TargetPath, 0, &Handle);
     v2 = RegistryHandle == -1073741772;
-    v45 = v2;
+    v42 = v2;
     if ( Handle )
     {
       ZwClose(Handle);
@@ -225,79 +221,75 @@ LABEL_27:
   }
 LABEL_28:
   v23 = *(_DWORD *)Buf2;
-  v49.QuadPart = -1LL;
-  v55.QuadPart = -1LL;
-  LODWORD(v50) = *(_DWORD *)Buf2;
-  if ( CutoverTime.Month && v61.Month )
+  v46.QuadPart = -1LL;
+  v52.QuadPart = -1LL;
+  LODWORD(v47) = *(_DWORD *)Buf2;
+  if ( CutoverTime.Month && v58.Month )
   {
-    if ( !RtlCutoverTimeToSystemTime(&CutoverTime, &SystemTime, &Time, v13) )
+    if ( !RtlCutoverTimeToSystemTime(&CutoverTime, &SystemTime, &Time, v12) )
     {
       ++*(_DWORD *)(v10 + 1000);
       ExpSystemIsInCmosMode = 1;
-      LOBYTE(v24) = v3;
-      ExpLogRefreshTimeZoneInformationCutoverFail((__int64)Buf2, v24, (__int64)&v49, 2LL);
-      v18 = v45;
+      ExpLogRefreshTimeZoneInformationCutoverFail((__int64)Buf2);
+      v18 = v42;
       v19 = 2;
       goto LABEL_17;
     }
-    v26 = SystemTime;
-    v49 = SystemTime;
-    v27 = RtlCutoverTimeToSystemTime(&v61, &v54, &Time, v25);
-    v28 = 0LL;
-    if ( !v27 )
+    v25 = SystemTime;
+    v46 = SystemTime;
+    if ( !RtlCutoverTimeToSystemTime(&v58, &v51, &Time, v24) )
     {
       ++*(_DWORD *)(v10 + 1000);
       ExpSystemIsInCmosMode = 1;
-      LOBYTE(v28) = v3;
-      ExpLogRefreshTimeZoneInformationCutoverFail((__int64)Buf2, v28, (__int64)&v49, 3LL);
+      ExpLogRefreshTimeZoneInformationCutoverFail((__int64)Buf2);
       v18 = v2;
       v19 = 3;
       goto LABEL_17;
     }
-    v55 = v54;
-    if ( v21.QuadPart >= v54.QuadPart && v21.QuadPart >= v26.QuadPart )
+    v52 = v51;
+    if ( v21.QuadPart >= v51.QuadPart && v21.QuadPart >= v25.QuadPart )
     {
       LocalTime.QuadPart = 0LL;
-      v29.QuadPart = 0LL;
-      v30 = (v26.QuadPart <= v54.QuadPart) + 1;
+      v26.QuadPart = 0LL;
+      v27 = (v25.QuadPart <= v51.QuadPart) + 1;
 LABEL_44:
-      v31 = v50;
-      v32 = (void *)(v10 + 432);
-      v33 = v10 + 512;
-      *(_DWORD *)(v10 + 432) = v30;
-      v34 = v60;
-      if ( v30 == 2 )
+      v28 = v47;
+      v29 = (void *)(v10 + 432);
+      v30 = v10 + 512;
+      *(_DWORD *)(v10 + 432) = v27;
+      v31 = v57;
+      if ( v27 == 2 )
       {
-        v34 = v62;
+        v31 = v59;
       }
-      v23 = v34 + v31;
+      v23 = v31 + v28;
       goto LABEL_48;
     }
-    if ( v54.QuadPart >= v26.QuadPart )
+    if ( v51.QuadPart >= v25.QuadPart )
     {
-      if ( v21.QuadPart >= v26.QuadPart && v21.QuadPart < v54.QuadPart )
+      if ( v21.QuadPart >= v25.QuadPart && v21.QuadPart < v51.QuadPart )
       {
         goto LABEL_40;
       }
     }
-    else if ( v21.QuadPart < v54.QuadPart || v21.QuadPart >= v26.QuadPart )
+    else if ( v21.QuadPart < v51.QuadPart || v21.QuadPart >= v25.QuadPart )
     {
 LABEL_40:
-      v29 = v54;
-      LocalTime = v54;
-      v30 = 1;
+      v26 = v51;
+      LocalTime = v51;
+      v27 = 1;
       goto LABEL_44;
     }
-    v29 = v26;
-    v30 = 2;
-    LocalTime = v26;
+    v26 = v25;
+    v27 = 2;
+    LocalTime = v25;
     goto LABEL_44;
   }
-  v33 = v10 + 512;
+  v30 = v10 + 512;
   KeCancelTimer((PKTIMER)(v10 + 512));
-  v32 = (void *)(v10 + 432);
+  v29 = (void *)(v10 + 432);
   *(_DWORD *)(v10 + 432) = 0;
-  v29.QuadPart = 0LL;
+  v26.QuadPart = 0LL;
   LocalTime.QuadPart = 0LL;
 LABEL_48:
   if ( *(_DWORD *)(v10 + 436) != v23 )
@@ -306,75 +298,75 @@ LABEL_48:
     ZwUpdateWnfStateData(&WNF_SEB_TIME_ZONE_CHANGE, &Buffer, 8u, 0LL, 0LL, 0, 0);
     EtwTraceTimeZoneBiasChange(v23, *(_DWORD *)(v10 + 436));
   }
-  v35 = 60 * v23;
+  v32 = 60 * v23;
   *(_DWORD *)(v10 + 436) = v23;
-  v36 = 3LL;
-  v37 = Buf2;
-  *(_QWORD *)(v10 + 440) = 10000000LL * v35;
-  v38 = (_OWORD *)v10;
+  v33 = 3LL;
+  v34 = Buf2;
+  *(_QWORD *)(v10 + 440) = 10000000LL * v32;
+  v35 = (_OWORD *)v10;
   do
   {
-    *v38 = *(_OWORD *)v37;
-    v38[1] = *((_OWORD *)v37 + 1);
-    v38[2] = *((_OWORD *)v37 + 2);
-    v38[3] = *((_OWORD *)v37 + 3);
-    v38[4] = *((_OWORD *)v37 + 4);
-    v38[5] = *((_OWORD *)v37 + 5);
-    v38[6] = *((_OWORD *)v37 + 6);
-    v38 += 8;
-    v39 = *((_OWORD *)v37 + 7);
-    v37 += 64;
-    *(v38 - 1) = v39;
-    --v36;
+    *v35 = *(_OWORD *)v34;
+    v35[1] = *((_OWORD *)v34 + 1);
+    v35[2] = *((_OWORD *)v34 + 2);
+    v35[3] = *((_OWORD *)v34 + 3);
+    v35[4] = *((_OWORD *)v34 + 4);
+    v35[5] = *((_OWORD *)v34 + 5);
+    v35[6] = *((_OWORD *)v34 + 6);
+    v35 += 8;
+    v36 = *((_OWORD *)v34 + 7);
+    v34 += 64;
+    *(v35 - 1) = v36;
+    --v33;
   }
-  while ( v36 );
-  v40 = *(_OWORD *)v37;
+  while ( v33 );
+  v37 = *(_OWORD *)v34;
   ExpSystemIsInCmosMode = 0;
-  *v38 = v40;
-  v38[1] = *((_OWORD *)v37 + 1);
-  v38[2] = *((_OWORD *)v37 + 2);
-  RtlSetSystemGlobalData(GlobalDataIdTimeZoneId, v32, 4u);
+  *v35 = v37;
+  v35[1] = *((_OWORD *)v34 + 1);
+  v35[2] = *((_OWORD *)v34 + 2);
+  RtlSetSystemGlobalData(GlobalDataIdTimeZoneId, v29, 4u);
   RtlTimeToTimeFields(&Time, &TimeFields);
-  if ( v29.QuadPart )
+  if ( v26.QuadPart )
   {
     ExLocalTimeToSystemTime(&LocalTime, (PLARGE_INTEGER)(v10 + 992));
-    KiSetTimerEx(v33, *(_QWORD *)(v10 + 992), 0, 0, v10 + 448);
+    KiSetTimerEx(v30, *(_QWORD *)(v10 + 992), 0, 0, v10 + 448);
   }
   Year = TimeFields.Year;
   *(_WORD *)(v10 + 944) = 100 * (TimeFields.Year / 100 + 1);
-  RtlTimeFieldsToTime((PTIME_FIELDS)(v10 + 944), &v48);
-  ExLocalTimeToSystemTime(&v48, (PLARGE_INTEGER)(v10 + 936));
+  RtlTimeFieldsToTime((PTIME_FIELDS)(v10 + 944), &v45);
+  ExLocalTimeToSystemTime(&v45, (PLARGE_INTEGER)(v10 + 936));
   KiSetTimerEx(v10 + 672, *(_QWORD *)(v10 + 936), 0, 0, v10 + 608);
   *(_WORD *)(v10 + 968) = Year + 1;
-  RtlTimeFieldsToTime((PTIME_FIELDS)(v10 + 968), &v48);
-  ExLocalTimeToSystemTime(&v48, (PLARGE_INTEGER)(v10 + 960));
+  RtlTimeFieldsToTime((PTIME_FIELDS)(v10 + 968), &v45);
+  ExLocalTimeToSystemTime(&v45, (PLARGE_INTEGER)(v10 + 960));
   KiSetTimerEx(v10 + 832, *(_QWORD *)(v10 + 960), 0, 0, v10 + 768);
   _InterlockedAdd((volatile signed __int32 *)(MmWriteableSharedUserData + 604), 1u);
   ExpWriteTimeZoneBias((_DWORD *)(v10 + 440));
   if ( LocalTime.QuadPart )
   {
-    v42 = *(_QWORD *)(v10 + 992);
+    v39 = *(_QWORD *)(v10 + 992);
   }
   else
   {
-    v42 = *(_QWORD *)(v10 + 960) - 10000LL;
+    v39 = *(_QWORD *)(v10 + 960) - 10000LL;
   }
-  ExpWriteTimeZoneBiasStartEnd(*(__int64 *)&SharedUserData.SystemTime.LowPart, v42);
+  ExpWriteTimeZoneBiasStartEnd(*(__int64 *)&SharedUserData.SystemTime.LowPart, v39);
   _InterlockedAdd((volatile signed __int32 *)(MmWriteableSharedUserData + 604), 1u);
   if ( !ExpRealTimeIsUniversal )
   {
     RtlSetActiveTimeBias(*(_DWORD *)(v10 + 436));
   }
-  v44 = TimeFields.Year;
+  v41 = TimeFields.Year;
   if ( TimeFields.Year != *(_WORD *)(v10 + 984) )
   {
     if ( RtlpUpdateDynamicTimeZones(TimeFields.Year) )
     {
-      *(_WORD *)(v10 + 984) = v44;
+      *(_WORD *)(v10 + 984) = v41;
     }
   }
-  LOBYTE(v43) = v3;
-  ExpLogRefreshTimeZoneInformationSuccess((__int64)Buf2, v43, (__int64)&v49, (__int64)&v55, (__int64 *)&LocalTime);
-  EtwTraceTimeZoneInformationRefresh(0, *(_DWORD *)(v10 + 436), *(_DWORD *)(v10 + 432), v45, v3);
+  LOBYTE(v40) = v3;
+  ExpLogRefreshTimeZoneInformationSuccess((__int64)Buf2, v40, (__int64)&v46, (__int64)&v52, (__int64 *)&LocalTime);
+  EtwTraceTimeZoneInformationRefresh(0, *(_DWORD *)(v10 + 436), *(_DWORD *)(v10 + 432), v42, v3);
   return 1;
 }

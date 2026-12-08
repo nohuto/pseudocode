@@ -12,50 +12,50 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall TraceLoggingWriteOidRequestQueuedActivity<1,_NDIS_MINIPORT_BLOCK>(__int64 a1, __int64 a2, __int64 a3)
+void TraceLoggingWriteOidRequestQueuedActivity<1,_NDIS_MINIPORT_BLOCK>()
 {
-  const struct _NDIS_OID_REQUEST *v3; // r9
-  __int64 v4; // r10
+  const struct _NDIS_OID_REQUEST *v0; // r9
+  __int64 v1; // r10
+  __int64 v2; // r9
+  const struct _NDIS_OID_REQUEST *v3; // rcx
+  const struct _NDIS_OID_REQUEST *v4; // rcx
   __int64 v5; // r9
-  const struct _NDIS_OID_REQUEST *v6; // rcx
-  const struct _NDIS_OID_REQUEST *v7; // rcx
-  __int64 v8; // r9
-  __int64 v9; // r10
-  __int64 v10; // rcx
+  __int64 v6; // r10
+  __int64 v7; // rcx
   int RequestVPortID; // [rsp+70h] [rbp-38h] BYREF
   int RequestSwitchID; // [rsp+74h] [rbp-34h] BYREF
-  int v13; // [rsp+78h] [rbp-30h] BYREF
-  int v14; // [rsp+7Ch] [rbp-2Ch] BYREF
-  unsigned __int16 *v15; // [rsp+80h] [rbp-28h] BYREF
+  int v10; // [rsp+78h] [rbp-30h] BYREF
+  int v11; // [rsp+7Ch] [rbp-2Ch] BYREF
+  unsigned __int16 *v12; // [rsp+80h] [rbp-28h] BYREF
   const struct _UNICODE_STRING *RequestSourceInstanceName; // [rsp+88h] [rbp-20h] BYREF
-  __int64 v17[3]; // [rsp+90h] [rbp-18h] BYREF
-  int v18; // [rsp+C0h] [rbp+18h] BYREF
+  __int64 v14[3]; // [rsp+90h] [rbp-18h] BYREF
+  int v15; // [rsp+C0h] [rbp+18h] BYREF
   int RequestFlags; // [rsp+C8h] [rbp+20h] BYREF
 
-  if ( (unsigned int)dword_1401226C0 > 4 && tlgKeywordOn((__int64)&dword_1401226C0, 1024LL, a3, a2) )
+  if ( (unsigned int)dword_1401226C0 > 4 && tlgKeywordOn((__int64)&dword_1401226C0, 1024LL) )
   {
-    v15 = *(unsigned __int16 **)(v4 + 3856);
-    RequestSourceInstanceName = GetRequestSourceInstanceName(v3);
-    v18 = *(_DWORD *)(v5 + 88);
-    RequestFlags = GetRequestFlags((const struct _NDIS_OID_REQUEST *)v5);
-    RequestVPortID = GetRequestVPortID(v6);
-    RequestSwitchID = GetRequestSwitchID(v7);
-    v13 = *(_DWORD *)(v8 + 32);
-    v14 = *(_DWORD *)(v8 + 4);
-    v17[0] = v9 + 4008;
+    v12 = *(unsigned __int16 **)(v1 + 3856);
+    RequestSourceInstanceName = GetRequestSourceInstanceName(v0);
+    v15 = *(_DWORD *)(v2 + 88);
+    RequestFlags = GetRequestFlags((const struct _NDIS_OID_REQUEST *)v2);
+    RequestVPortID = GetRequestVPortID(v3);
+    RequestSwitchID = GetRequestSwitchID(v4);
+    v10 = *(_DWORD *)(v5 + 32);
+    v11 = *(_DWORD *)(v5 + 4);
+    v14[0] = v6 + 4008;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapBuffer<_UNICODE_STRING>,_tlgWrapBuffer<_UNICODE_STRING>>(
-      v10,
+      v7,
       byte_14010A3A0,
-      (const GUID *)(v8 + 168),
-      v8,
-      v17,
-      (__int64)&v14,
-      (__int64)&v13,
+      (const GUID *)(v5 + 168),
+      v5,
+      v14,
+      (__int64)&v11,
+      (__int64)&v10,
       (__int64)&RequestSwitchID,
       (__int64)&RequestVPortID,
       (__int64)&RequestFlags,
-      (__int64)&v18,
+      (__int64)&v15,
       (unsigned __int16 **)&RequestSourceInstanceName,
-      &v15);
+      &v12);
   }
 }

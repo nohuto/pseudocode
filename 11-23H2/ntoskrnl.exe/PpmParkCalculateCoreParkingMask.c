@@ -25,7 +25,7 @@ char PpmParkCalculateCoreParkingMask()
   unsigned __int64 v7; // rax
   unsigned int v8; // r14d
   unsigned __int8 *v9; // r15
-  __int64 v10; // r13
+  unsigned __int64 v10; // r13
   int v11; // ebx
   __int64 v12; // r14
   unsigned __int64 v13; // r14
@@ -70,9 +70,9 @@ char PpmParkCalculateCoreParkingMask()
   unsigned __int64 v53; // [rsp+98h] [rbp-68h]
   unsigned __int64 v54; // [rsp+A0h] [rbp-60h]
   unsigned int i; // [rsp+A8h] [rbp-58h]
-  unsigned __int64 v56; // [rsp+B0h] [rbp-50h] BYREF
+  unsigned __int64 v56; // [rsp+B0h] [rbp-50h]
   unsigned int v57; // [rsp+B8h] [rbp-48h]
-  __int64 v58; // [rsp+C0h] [rbp-40h]
+  unsigned __int64 v58; // [rsp+C0h] [rbp-40h]
   __int64 v59; // [rsp+C8h] [rbp-38h] BYREF
   unsigned __int64 v60; // [rsp+D0h] [rbp-30h]
   __int64 v61; // [rsp+D8h] [rbp-28h]
@@ -249,14 +249,13 @@ char PpmParkCalculateCoreParkingMask()
                     }
                     while ( !(unsigned int)KeEnumerateNextProcessor(&v69, (unsigned __int16 **)&v51) );
                     v9 = (unsigned __int8 *)v54;
-                    v10 = v58;
                     v53 = v19;
                     v2 = v67;
                   }
                 }
               }
             }
-            UnparkRecommendation = KeCpuSetQueryUnparkRecommendation(*(unsigned __int16 *)(v2 + 4), v10, (__int64)&v56);
+            UnparkRecommendation = KeCpuSetQueryUnparkRecommendation(*(unsigned __int16 *)(v2 + 4));
             v23 = v56;
             v24 = UnparkRecommendation;
             v54 = UnparkRecommendation;

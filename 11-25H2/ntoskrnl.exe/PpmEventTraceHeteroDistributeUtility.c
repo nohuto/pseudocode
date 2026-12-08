@@ -28,7 +28,7 @@ void __fastcall PpmEventTraceHeteroDistributeUtility(__int64 a1, char a2, char a
 
   v15 = a3;
   v14 = a2;
-  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(a1) )
+  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
     PpmEventTraceHeteroDistributeUtilityEx(a1, v14, v15);
   }

@@ -122,7 +122,7 @@ LABEL_13:
             _InterlockedAdd((volatile signed __int32 *)(a1 + 664), 0xFFFFFFFF);
             if ( (*(_DWORD *)(v13 + 40) & 1) == 0 )
             {
-              MiFreeModWriterEntry((_QWORD *)v13, 1u);
+              MiFreeModWriterEntry((_QWORD *)v13, 1);
 LABEL_18:
               v8 = v26;
               goto LABEL_4;

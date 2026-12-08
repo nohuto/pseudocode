@@ -15,9 +15,7 @@ const __m128i *__fastcall HalpCheckLowMemoryPostSleep(_DWORD *a1, _DWORD *a2, _D
   unsigned __int64 v8; // r12
   unsigned __int64 i; // rbx
   unsigned __int64 v10; // r8
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  unsigned __int64 v13; // r9
+  unsigned __int64 v11; // r9
   _UNKNOWN *retaddr; // [rsp+38h] [rbp+0h] BYREF
 
   result = (const __m128i *)&retaddr;
@@ -44,7 +42,7 @@ const __m128i *__fastcall HalpCheckLowMemoryPostSleep(_DWORD *a1, _DWORD *a2, _D
           result = (const __m128i *)HalpMapPhysicalMemory64((_DWORD)i << 12, 1, 0, 4);
           if ( result )
           {
-            if ( (unsigned __int8)HalpSimpleCheck(result, v11, v12, (__int64)result) != HalpPhysicalMemoryCheckSums[i] )
+            if ( (unsigned __int8)HalpSimpleCheck(result) != HalpPhysicalMemoryCheckSums[i] )
             {
               if ( i < (unsigned int)*a1 )
               {
@@ -56,7 +54,7 @@ const __m128i *__fastcall HalpCheckLowMemoryPostSleep(_DWORD *a1, _DWORD *a2, _D
               }
               ++*a3;
             }
-            result = (const __m128i *)HalpUnmapVirtualAddress(v13, 1u, 0);
+            result = (const __m128i *)HalpUnmapVirtualAddress(v11, 1u, 0);
           }
         }
       }

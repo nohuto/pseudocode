@@ -169,7 +169,7 @@ LABEL_25:
           p_P = (PVOID *)v46;
         }
         v24 = (unsigned __int64 *)(a1 + 688);
-        v25 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+        v25 = KeAbPreAcquire(a1 + 688, 0LL);
         v26 = v25;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 688), 0LL) )
         {

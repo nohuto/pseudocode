@@ -46,7 +46,7 @@ __int64 __fastcall IdpCreateStateEntry(unsigned __int8 *a1, _OWORD *a2, int a3, 
       *((_QWORD *)v15 + 29) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL;
       *((_DWORD *)v5 + 60) = *a4;
       *((_DWORD *)v5 + 61) = 2;
-      *((_QWORD *)v5 + 2) = IdpComputeHashSignature(a1, (__int64)a2, 0x346DC5D63886594BLL, 0xFFFFF78000000008uLL);
+      *((_QWORD *)v5 + 2) = IdpComputeHashSignature(a1, (__int64)a2);
       started = WfpHashtableInsert(&gIdpStateTable, (_RTL_DYNAMIC_HASH_TABLE_ENTRY *)v5);
       if ( !started )
       {

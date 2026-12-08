@@ -32,7 +32,7 @@ __int64 ObpStopRuntimeStackTrace()
   CurrentThread = KeGetCurrentThread();
   Buffer = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v2 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL);
   v3 = _interlockedbittestandset64((volatile signed __int32 *)&ObpStackTraceLock, 0LL);
   v4 = v2;
   if ( v3 )

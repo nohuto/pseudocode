@@ -16,7 +16,7 @@ __int64 MiBuildPagedPool()
   char *AnyMultiplexedVm; // rax
   __int64 result; // rax
 
-  v0 = MiSystemVaToDynamicBitmap(6, qword_140C6A5B8);
+  v0 = MiSystemVaToDynamicBitmap(6);
   if ( !(unsigned int)MiBuildDynamicRegion(v0, v1, 0x100000000000uLL) )
   {
     return 0LL;

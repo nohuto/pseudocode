@@ -18,7 +18,7 @@ char __fastcall MiReplicatePteChangeToProcess(__int64 a1, unsigned __int64 a2)
   __int64 v4; // rax
   unsigned __int64 v5; // r15
   volatile signed __int64 *v6; // rdi
-  __int64 v7; // rbx
+  ULONG_PTR v7; // rbx
   __int64 v8; // rax
   BOOL HasShadow; // esi
 
@@ -74,9 +74,9 @@ LABEL_8:
   *v6 = v7;
   if ( HasShadow )
   {
-    MiWritePteShadow((__int64)v6, v7);
+    MiWritePteShadow((__int64)v6);
   }
 LABEL_4:
-  MiUnmapPageInHyperSpaceWorker(v5, 0x11u, 0x80000000LL);
+  MiUnmapPageInHyperSpaceWorker(v5, 0x11u);
   return MiShadowTopLevelPxes(a1, a2, 1);
 }

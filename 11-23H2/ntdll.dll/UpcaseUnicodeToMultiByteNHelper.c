@@ -25,7 +25,7 @@ __int64 __fastcall UpcaseUnicodeToMultiByteNHelper(
   __int64 v15; // rax
   unsigned __int16 v16; // dx
   unsigned __int64 v17; // rax
-  unsigned __int16 v18; // ax
+  int v18; // edx
   __int16 v19; // dx
   unsigned int v20; // eax
 
@@ -50,16 +50,14 @@ __int64 __fastcall UpcaseUnicodeToMultiByteNHelper(
       v17 = (unsigned __int64)v16 >> 8;
       if ( *(_WORD *)(v12 + 2 * v17) )
       {
-        v18 = NLS_UPCASE(
-                v14,
-                GlobalRtlNlsState.DBCSOffsets[(unsigned __int8)v16
-                                            + (unsigned __int64)*(unsigned __int16 *)(v12 + 2 * v17)]);
+        v18 = GlobalRtlNlsState.DBCSOffsets[(unsigned __int8)v16
+                                          + (unsigned __int64)*(unsigned __int16 *)(v12 + 2 * v17)];
       }
       else
       {
-        v18 = NLS_UPCASE(v14, MultiByteTable[(unsigned __int8)v16]);
+        v18 = MultiByteTable[(unsigned __int8)v16];
       }
-      v19 = WideCharTable[v18];
+      v19 = WideCharTable[(unsigned __int16)NLS_UPCASE(v14, v18)];
       if ( HIBYTE(v19) )
       {
         v20 = a2--;

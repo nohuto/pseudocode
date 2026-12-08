@@ -29,7 +29,7 @@ bool __fastcall KeValidateBugCheckCallbackRecord(__int64 a1, int a2, _QWORD *a3)
     v8 = a1 & 0xFFFFFFFFFFFFF000uLL;
     for ( i = ((unsigned __int64)(a1 & 0xFFF) + 4143) >> 12; i; --i )
     {
-      if ( !MmIsAddressValidEx(v8, 0LL) )
+      if ( !MmIsAddressValidEx(v8) )
       {
         goto LABEL_14;
       }
@@ -48,7 +48,7 @@ bool __fastcall KeValidateBugCheckCallbackRecord(__int64 a1, int a2, _QWORD *a3)
         v11 = *(_QWORD *)(a1 + 16);
         if ( *(_QWORD *)(a1 + 32) == v11 + v10 + *(_QWORD *)(a1 + 24) && (_DWORD)v10 == a2 )
         {
-          IsAddressValid = MmIsAddressValidEx(v11, 0LL);
+          IsAddressValid = MmIsAddressValidEx(v11);
         }
       }
     }

@@ -54,7 +54,7 @@ void __fastcall TcpTlProviderIoControlCalloutRoutine(_DWORD *Parameter)
           v9,
           *(_DWORD *)(v4 + 172));
       }
-      InetDereferenceAf(v7, v5, v6);
+      InetDereferenceAf(v7);
     }
   }
   Parameter[2] = 0;

@@ -131,7 +131,7 @@ __int64 __fastcall xxxDwmProcessShutdown(unsigned int a1)
   if ( (int)IsUserEnableConsoleModeSupported() >= 0 )
   {
     UserSessionSwitchLeaveCrit(v5);
-    v2 = UserEnableConsoleMode(1LL);
+    v2 = UserEnableConsoleMode();
     v17 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterCritInternal(0);
     gptiCurrent = v17;
     if ( v17 )

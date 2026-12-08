@@ -46,36 +46,35 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
   char *v9; // rdi
   __int64 v10; // rdx
   __int64 v11; // rcx
-  __int64 v12; // rcx
-  PVOID v13; // rbx
+  PVOID v12; // rbx
   PDRIVER_NOTIFICATION_CALLBACK_ROUTINE CallbackRoutine; // [rsp+20h] [rbp-E0h]
-  __int64 v16; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v15; // [rsp+40h] [rbp-C0h] BYREF
   PVOID P; // [rsp+48h] [rbp-B8h] BYREF
   HANDLE Handle; // [rsp+50h] [rbp-B0h] BYREF
   HANDLE KeyHandle; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v20; // [rsp+60h] [rbp-A0h] BYREF
-  PVOID v21; // [rsp+68h] [rbp-98h] BYREF
+  __int64 v19; // [rsp+60h] [rbp-A0h] BYREF
+  PVOID v20; // [rsp+68h] [rbp-98h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+70h] [rbp-90h] BYREF
-  UNICODE_STRING v23; // [rsp+A0h] [rbp-60h] BYREF
-  unsigned __int16 v24[2]; // [rsp+B0h] [rbp-50h] BYREF
-  int v25; // [rsp+B4h] [rbp-4Ch]
-  PVOID v26; // [rsp+B8h] [rbp-48h]
-  __int64 v27; // [rsp+C0h] [rbp-40h] BYREF
-  __int128 v28; // [rsp+C8h] [rbp-38h] BYREF
-  __int64 v29; // [rsp+D8h] [rbp-28h]
+  UNICODE_STRING v22; // [rsp+A0h] [rbp-60h] BYREF
+  unsigned __int16 v23[2]; // [rsp+B0h] [rbp-50h] BYREF
+  int v24; // [rsp+B4h] [rbp-4Ch]
+  PVOID v25; // [rsp+B8h] [rbp-48h]
+  __int64 v26; // [rsp+C0h] [rbp-40h] BYREF
+  __int128 v27; // [rsp+C8h] [rbp-38h] BYREF
+  __int64 v28; // [rsp+D8h] [rbp-28h]
   UNICODE_STRING DestinationString; // [rsp+E0h] [rbp-20h] BYREF
   _OWORD SystemInformation[2]; // [rsp+F0h] [rbp-10h] BYREF
 
   memset(&ObjectAttributes, 0, 44);
-  v25 = 0;
+  v24 = 0;
   P = 0LL;
   memset(SystemInformation, 0, sizeof(SystemInformation));
-  LODWORD(v16) = 0;
-  v21 = 0LL;
+  LODWORD(v15) = 0;
+  v20 = 0LL;
   DestinationString = 0LL;
-  v29 = 0LL;
-  v23 = 0LL;
   v28 = 0LL;
+  v22 = 0LL;
+  v27 = 0LL;
   wil_InitializeFeatureStaging();
   *(_QWORD *)&WPP_MAIN_CB.Type = 0LL;
   unk_1C003E6E8 = &WPP_ThisDir_CTLGUID_PciDriverTraceGuid;
@@ -144,7 +143,7 @@ LABEL_4:
   PciRegistryPath.MaximumLength = RegistryPath->MaximumLength;
   PciRegistryPath.Length = 0;
   RtlCopyUnicodeString(&PciRegistryPath, RegistryPath);
-  v27 = 0LL;
+  v26 = 0LL;
   qword_1C003F978 = (__int64)&PciEarlyRestoreList;
   PciEarlyRestoreList = &PciEarlyRestoreList;
   qword_1C003E638 = (__int64)&PciRcecList;
@@ -152,11 +151,11 @@ LABEL_4:
   qword_1C003E898 = (__int64)&PciRecoveryListHead;
   PciRecoveryListHead = (__int64)&PciRecoveryListHead;
   PciKsrShutdownContext = 0LL;
-  if ( (int)KsrGetFirmwareInformation((__int64)&v27) >= 0 )
+  if ( (int)KsrGetFirmwareInformation((__int64)&v26) >= 0 )
   {
-    v20 = 0LL;
-    KsrEnumeratePersistedMemory((__int64)&GUID_PCI_KSR_CONTEXT, (__int64)PciKsrEnumeratePersistedMemory, (__int64)&v20);
-    if ( !v20 )
+    v19 = 0LL;
+    KsrEnumeratePersistedMemory((__int64)&GUID_PCI_KSR_CONTEXT, (__int64)PciKsrEnumeratePersistedMemory, (__int64)&v19);
+    if ( !v19 )
     {
 LABEL_12:
       IoRegisterPlugPlayNotification(
@@ -169,7 +168,7 @@ LABEL_12:
         &PciKsrCallbackObject);
       goto LABEL_13;
     }
-    if ( (int)PciKsrRestorePersistentContext(v20) >= 0 )
+    if ( (int)PciKsrRestorePersistentContext(v19) >= 0 )
     {
       PciKsrBoot = 1;
       goto LABEL_12;
@@ -209,17 +208,17 @@ LABEL_13:
         if ( SystemWideHackFlags >= 0 )
         {
           PciTestSigningEnabled = PciIsTestSigningEnabled();
-          LODWORD(v20) = PciGetDebugPorts(v11, v10);
-          if ( (int)v20 < 0 )
+          LODWORD(v19) = PciGetDebugPorts(v11, v10);
+          if ( (int)v19 < 0 )
           {
             PciDebugPortsCount = 0;
           }
-          if ( PciOpenKey(L"\\Registry\\Machine\\System\\CurrentControlSet", 0LL, 0x20019u, &Handle, (NTSTATUS *)&v20) )
+          if ( PciOpenKey(L"\\Registry\\Machine\\System\\CurrentControlSet", 0LL, 0x20019u, &Handle, (NTSTATUS *)&v19) )
           {
             PciCfgGetDeviceConfigSpaceCaptureOverride(Handle);
-            if ( (int)PciGetRegistryValue(L"PciCfgLogSize", L"Control\\PnP\\PCI", Handle, 4, &P, (ULONG *)&v16) >= 0 )
+            if ( (int)PciGetRegistryValue(L"PciCfgLogSize", L"Control\\PnP\\PCI", Handle, 4, &P, (ULONG *)&v15) >= 0 )
             {
-              if ( (_DWORD)v16 == 4 && *(_DWORD *)P )
+              if ( (_DWORD)v15 == 4 && *(_DWORD *)P )
               {
                 PciCfgAccessLogSize = *(_DWORD *)P;
               }
@@ -227,38 +226,38 @@ LABEL_13:
               P = 0LL;
             }
             PciLockDeviceResources = 0;
-            if ( (int)PciGetRegistryValue(L"SystemStartOptions", L"Control", Handle, 1, &v21, (ULONG *)&v16) >= 0 )
+            if ( (int)PciGetRegistryValue(L"SystemStartOptions", L"Control", Handle, 1, &v20, (ULONG *)&v15) >= 0 )
             {
-              v13 = v21;
-              v23.Buffer = L"PCILOCK";
-              v24[1] = v16;
-              v24[0] = v16 - 2;
-              *(_DWORD *)&v23.Length = 1048590;
-              v26 = v21;
-              if ( PciUnicodeStringStrStr(v24, &v23) )
+              v12 = v20;
+              v22.Buffer = L"PCILOCK";
+              v23[1] = v15;
+              v23[0] = v15 - 2;
+              *(_DWORD *)&v22.Length = 1048590;
+              v25 = v20;
+              if ( PciUnicodeStringStrStr(v23, &v22) )
               {
                 PciLockDeviceResources = 1;
               }
-              ExFreePoolWithTag(v13, 'BicP');
+              ExFreePoolWithTag(v12, 'BicP');
             }
             if ( !PciLockDeviceResources
-              && (int)PciGetRegistryValue(L"PCILock", L"Control\\BiosInfo\\PCI", Handle, 4, &P, (ULONG *)&v16) >= 0 )
+              && (int)PciGetRegistryValue(L"PCILock", L"Control\\BiosInfo\\PCI", Handle, 4, &P, (ULONG *)&v15) >= 0 )
             {
-              if ( (_DWORD)v16 == 4 && *(_DWORD *)P == 1 )
+              if ( (_DWORD)v15 == 4 && *(_DWORD *)P == 1 )
               {
                 PciLockDeviceResources = 1;
               }
               ExFreePoolWithTag(P, 'BicP');
               P = 0LL;
             }
-            SystemWideHackFlags = PciGetSystemWideHackFlags(v12);
+            SystemWideHackFlags = PciGetSystemWideHackFlags();
             if ( SystemWideHackFlags >= 0 )
             {
               PciQueryInterruptSteeringInformation();
               PciEnableNativeModeATA = 0;
-              if ( (int)PciGetRegistryValue(L"EnableNativeModeATA", L"Control\\PnP\\PCI", Handle, 4, &P, (ULONG *)&v16) >= 0 )
+              if ( (int)PciGetRegistryValue(L"EnableNativeModeATA", L"Control\\PnP\\PCI", Handle, 4, &P, (ULONG *)&v15) >= 0 )
               {
-                if ( P && (_DWORD)v16 == 4 )
+                if ( P && (_DWORD)v15 == 4 )
                 {
                   PciEnableNativeModeATA = *(_DWORD *)P;
                   ExFreePoolWithTag(P, 'BicP');
@@ -272,9 +271,9 @@ LABEL_13:
                           Handle,
                           3,
                           &P,
-                          (ULONG *)&v16) >= 0
+                          (ULONG *)&v15) >= 0
                 && P
-                && (_DWORD)v16 == 4 )
+                && (_DWORD)v15 == 4 )
               {
                 PciUsb4SoftwareControlGranted = *(_BYTE *)P;
                 ExFreePoolWithTag(P, 'BicP');
@@ -297,9 +296,9 @@ LABEL_13:
               PciEnableLegacyPcieRuntimePme = 0;
               PciInitCfgAccessLogList();
               PciSystemMsiEnabled = 0;
-              v29 = 0LL;
               v28 = 0LL;
-              if ( (int)HalGetInterruptTargetInformation(2LL, 0LL, (__int64)&v28) >= 0 && (BYTE8(v28) & 1) != 0 )
+              v27 = 0LL;
+              if ( (int)HalGetInterruptTargetInformation(2LL, 0LL, (__int64)&v27) >= 0 && (BYTE8(v27) & 1) != 0 )
               {
                 PciSystemMsiEnabled = 1;
               }
@@ -380,7 +379,7 @@ LABEL_13:
           }
           else
           {
-            SystemWideHackFlags = v20;
+            SystemWideHackFlags = v19;
           }
         }
       }

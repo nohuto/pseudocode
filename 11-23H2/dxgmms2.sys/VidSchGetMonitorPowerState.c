@@ -24,15 +24,7 @@ __int64 __fastcall VidSchGetMonitorPowerState(__int64 a1)
   else
   {
     WdLogSingleEntry0(1LL);
-    DxgkLogInternalTriageEvent(
-      v2,
-      0x40000LL,
-      v3,
-      (__int64)L"NULL pointer in pVidSchGlobal, returning FALSE",
-      9453LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v2, 0x40000LL, v3);
     return 0LL;
   }
 }

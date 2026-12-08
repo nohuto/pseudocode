@@ -867,7 +867,7 @@ LABEL_149:
 LABEL_153:
     KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
   }
-  v84 = (_KLOCK_ENTRY *)KeAbPreAcquire((__int64)Resource, 0LL, v80 == 0);
+  v84 = (_KLOCK_ENTRY *)KeAbPreAcquire((__int64)Resource, 0LL);
   v100 = v84;
   v85 = _InterlockedCompareExchange64((volatile signed __int64 *)Resource, 1LL, 0LL);
   p_ActiveEntries = &Resource->ActiveEntries;

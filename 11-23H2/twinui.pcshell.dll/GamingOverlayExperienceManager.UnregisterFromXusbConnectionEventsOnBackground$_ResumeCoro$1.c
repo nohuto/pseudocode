@@ -34,7 +34,7 @@ void __fastcall GamingOverlayExperienceManager::UnregisterFromXusbConnectionEven
         winrt::com_ptr<GamingOverlayExperienceManager>::copy_ref((__int64 *)(a1 + 16), *(_QWORD *)(a1 + 50));
         *(_BYTE *)(a1 + 24) = 0;
         *(_QWORD *)(a1 + 32) = a1 + 24;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 32) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }

@@ -12,13 +12,11 @@ __int64 PpmParkInitialize()
 {
   int v0; // eax
   unsigned int v1; // ebx
-  __int64 v2; // rcx
   struct _KAFFINITY_EX *Pool2; // rax
-  __int64 v4; // rsi
+  __int64 v3; // rsi
   unsigned int *p_Reserved; // rdi
-  PVOID v6; // rax
-  __int64 v7; // rcx
-  __int64 v8; // rax
+  PVOID v5; // rax
+  __int64 v6; // rcx
 
   v0 = PpmHeteroMultiClassParkingRegValue;
   v1 = 0;
@@ -33,7 +31,7 @@ __int64 PpmParkInitialize()
     PpmParkNewSoftParkRankList = ExAllocatePool2(POOL_FLAG_NON_PAGED, 4LL * (unsigned int)KeMaximumProcessors, 'pMPP');
     if ( PpmParkNewSoftParkRankList )
     {
-      if ( !(unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(v2) )
+      if ( !(unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
       {
         goto LABEL_12;
       }
@@ -41,25 +39,23 @@ __int64 PpmParkInitialize()
       PpmParkPerfCheckAffinities = Pool2;
       if ( Pool2 )
       {
-        v4 = 24LL;
+        v3 = 24LL;
         p_Reserved = &Pool2->Reserved;
         do
         {
           *(_QWORD *)(p_Reserved - 1) = 2097153LL;
           memset_0(p_Reserved + 1, 0, 0x100uLL);
           p_Reserved += 66;
-          --v4;
+          --v3;
         }
-        while ( v4 );
-        v6 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)(16 * KeMaximumProcessors), 'pMPP');
-        if ( v6 )
+        while ( v3 );
+        v5 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned int)(16 * KeMaximumProcessors), 'pMPP');
+        if ( v5 )
         {
-          v7 = 4LL * (unsigned int)KeMaximumProcessors;
-          PpmHeteroPerfCheckUtilities = v6;
-          v8 = (__int64)v6 + v7;
-          v2 = v8 + v7;
-          qword_140F072D0 = v8;
-          qword_140F072C8 = v2;
+          v6 = 4LL * (unsigned int)KeMaximumProcessors;
+          PpmHeteroPerfCheckUtilities = v5;
+          qword_140F072D0 = (__int64)v5 + v6;
+          qword_140F072C8 = (__int64)v5 + v6 + v6;
           goto LABEL_12;
         }
       }
@@ -67,6 +63,6 @@ __int64 PpmParkInitialize()
   }
   v1 = -1073741670;
 LABEL_12:
-  Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(v2);
+  Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline();
   return v1;
 }

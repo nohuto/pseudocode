@@ -19,9 +19,7 @@ __int64 __fastcall _lambda_3c3447801a6b81f6d82b9f75b10e6fe9_::operator()(__int64
   v4 = a1;
   try
   {
-    winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Management::Policies::NamedPolicyData,winrt::Windows::Foundation::IInspectable>::TypedEventHandler<winrt::Windows::Management::Policies::NamedPolicyData,winrt::Windows::Foundation::IInspectable>(
-      &v4,
-      0LL);
+    winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Management::Policies::NamedPolicyData,winrt::Windows::Foundation::IInspectable>::TypedEventHandler<winrt::Windows::Management::Policies::NamedPolicyData,winrt::Windows::Foundation::IInspectable>(&v4);
     winrt::impl::consume_Windows_Management_Policies_INamedPolicyData<winrt::Windows::Management::Policies::INamedPolicyData>::Changed(
       (__int64 **)&`AIXPolicyHelper::IsC2DAllowedByITPolicy'::`5'::userPolicyData,
       &v5,
@@ -30,9 +28,7 @@ __int64 __fastcall _lambda_3c3447801a6b81f6d82b9f75b10e6fe9_::operator()(__int64
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v4);
     }
-    winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Management::Policies::NamedPolicyData,winrt::Windows::Foundation::IInspectable>::TypedEventHandler<winrt::Windows::Management::Policies::NamedPolicyData,winrt::Windows::Foundation::IInspectable>(
-      &v4,
-      0LL);
+    winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Management::Policies::NamedPolicyData,winrt::Windows::Foundation::IInspectable>::TypedEventHandler<winrt::Windows::Management::Policies::NamedPolicyData,winrt::Windows::Foundation::IInspectable>(&v4);
     winrt::impl::consume_Windows_Management_Policies_INamedPolicyData<winrt::Windows::Management::Policies::INamedPolicyData>::Changed(
       (__int64 **)&`AIXPolicyHelper::IsC2DAllowedByITPolicy'::`5'::policyData,
       &v5,

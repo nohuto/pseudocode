@@ -24,11 +24,10 @@ __int64 __fastcall ACPITableLoad(__int64 a1, int a2, __int64 a3)
   __int64 i; // rcx
   KIRQL v10; // si
   int v11; // ebx
-  __int64 v12; // rdx
-  KIRQL v13; // bl
-  int v14; // [rsp+48h] [rbp+10h] BYREF
+  KIRQL v12; // bl
+  int v13; // [rsp+48h] [rbp+10h] BYREF
 
-  v14 = 0;
+  v13 = 0;
   if ( a2 == 1 )
   {
     v4 = KeAcquireSpinLockRaiseToDpc(&AcpiBuildQueueLock);
@@ -67,14 +66,14 @@ __int64 __fastcall ACPITableLoad(__int64 a1, int a2, __int64 a3)
       }
       v10 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
       v11 = ACPIBuildRunMethodRequest(RootDeviceExtension, 0LL, 0LL, 1229867359, 7, 0);
-      ACPIQueryDeviceLockMutexSupport(&v14);
-      if ( v14 )
+      ACPIQueryDeviceLockMutexSupport(&v13);
+      if ( v13 )
       {
         v11 = ACPIBuildRunMethodRequest(RootDeviceExtension, 0LL, 0LL, 1296843871, 388, 0);
       }
       KeReleaseSpinLock(&AcpiDeviceTreeLock, v10);
       if ( v11 < 0
-        || (EnableDisableCMOSRegions(*(__int64 **)(RootDeviceExtension + 760), v12),
+        || (EnableDisableCMOSRegions(*(__int64 **)(RootDeviceExtension + 760)),
             (int)ACPIBuildSpecialSynchronizationRequest(
                    RootDeviceExtension,
                    (__int64)ACPITableLoadCallBack,
@@ -84,9 +83,9 @@ __int64 __fastcall ACPITableLoad(__int64 a1, int a2, __int64 a3)
       {
         ACPIInternalError(0x110296uLL);
       }
-      v13 = KeAcquireSpinLockRaiseToDpc(&AcpiBuildQueueLock);
+      v12 = KeAcquireSpinLockRaiseToDpc(&AcpiBuildQueueLock);
       ACPIBuildScheduleDpc();
-      KeReleaseSpinLock(&AcpiBuildQueueLock, v13);
+      KeReleaseSpinLock(&AcpiBuildQueueLock, v12);
     }
   }
   return 0LL;

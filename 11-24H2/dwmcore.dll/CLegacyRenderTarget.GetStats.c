@@ -86,7 +86,7 @@ char __fastcall CLegacyRenderTarget::GetStats(
       {
         v8 = (_QWORD *)((char *)v6 + 264);
         v54 = 0;
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v6 + 33, 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v6 + 33) )
         {
           (*(void (__fastcall **)(_QWORD, int *))(*(_QWORD *)*v8 + 120LL))(*v8, &v54);
         }

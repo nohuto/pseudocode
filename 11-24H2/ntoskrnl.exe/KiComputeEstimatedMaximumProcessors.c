@@ -10,20 +10,16 @@
 __int64 __fastcall KiComputeEstimatedMaximumProcessors(unsigned int *a1, unsigned int *a2, _DWORD *a3)
 {
   unsigned int v6; // ebx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
   unsigned int MaximumProcessorCount; // eax
-  unsigned int v12; // ecx
+  unsigned int v8; // ecx
   struct _KPRCB *CurrentPrcb; // rax
-  unsigned int v14; // edx
-  unsigned int v15; // ecx
-  bool v16; // zf
+  unsigned int v10; // edx
+  unsigned int v11; // ecx
+  bool v12; // zf
   __int64 result; // rax
 
   v6 = HalEnumerateProcessors(KeRegisteredProcessors);
-  MaximumProcessorCount = HalQueryMaximumProcessorCount(v8, v7, v9, v10);
+  MaximumProcessorCount = HalQueryMaximumProcessorCount();
   if ( KeBootprocSpecified && KeBootprocSpecified < v6 )
   {
     v6 = KeBootprocSpecified;
@@ -32,35 +28,35 @@ __int64 __fastcall KiComputeEstimatedMaximumProcessors(unsigned int *a1, unsigne
   {
     MaximumProcessorCount = 2048;
   }
-  v12 = KiMaximumGroupSize * (unsigned __int16)KiMaximumGroups;
-  if ( MaximumProcessorCount <= v12 )
+  v8 = KiMaximumGroupSize * (unsigned __int16)KiMaximumGroups;
+  if ( MaximumProcessorCount <= v8 )
   {
-    v12 = MaximumProcessorCount;
+    v8 = MaximumProcessorCount;
   }
   CurrentPrcb = KeGetCurrentPrcb();
-  v14 = KeRegisteredProcessors * CurrentPrcb->CoresPerPhysicalProcessor * CurrentPrcb->LogicalProcessorsPerCore;
-  if ( v12 <= v14 )
+  v10 = KeRegisteredProcessors * CurrentPrcb->CoresPerPhysicalProcessor * CurrentPrcb->LogicalProcessorsPerCore;
+  if ( v8 <= v10 )
   {
-    v14 = v12;
+    v10 = v8;
   }
-  if ( KeNumprocSpecified && KeNumprocSpecified < v14 )
+  if ( KeNumprocSpecified && KeNumprocSpecified < v10 )
   {
-    v14 = KeNumprocSpecified;
+    v10 = KeNumprocSpecified;
   }
-  v15 = v14;
-  if ( v6 <= v14 )
+  v11 = v10;
+  if ( v6 <= v10 )
   {
-    v15 = v6;
+    v11 = v6;
   }
   if ( !KeDynamicPartitioningSupported )
   {
-    v14 = v15;
+    v10 = v11;
   }
-  *a1 = v15;
-  v16 = KeMaxprocSpecified == 0;
-  result = v14;
-  *a2 = v14;
-  if ( !v16 )
+  *a1 = v11;
+  v12 = KeMaxprocSpecified == 0;
+  result = v10;
+  *a2 = v10;
+  if ( !v12 )
   {
     result = 2048LL;
   }

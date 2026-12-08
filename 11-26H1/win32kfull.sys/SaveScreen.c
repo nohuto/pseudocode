@@ -17,8 +17,6 @@ __int64 __fastcall SaveScreen(struct tagWND *a1, unsigned int a2, __int64 a3, in
   int v12; // eax
   __int64 v13; // rdx
   __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
   __int64 UserSessionState; // rax
   RECT rcSrc2; // [rsp+20h] [rbp-48h] BYREF
   tagRECT rcDst; // [rsp+30h] [rbp-38h] BYREF
@@ -51,6 +49,6 @@ __int64 __fastcall SaveScreen(struct tagWND *a1, unsigned int a2, __int64 a3, in
   {
     return 0LL;
   }
-  UserSessionState = W32GetUserSessionState(v14, v13, v15, v16);
+  UserSessionState = W32GetUserSessionState(v14, v13);
   return GreSaveScreenBits(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 40LL), a2, a3, (__int128 *)&rcDst.left);
 }

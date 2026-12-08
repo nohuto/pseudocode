@@ -543,7 +543,7 @@ LABEL_15:
     v50 = (unsigned __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v16 + 4));
     --CurrentThread->KernelApcDisable;
     v51 = (volatile signed __int64 *)(v50 + 1);
-    v52 = KeAbPreAcquire((__int64)v50, 0LL, 0LL);
+    v52 = KeAbPreAcquire((__int64)v50, 0LL);
     v53 = v52;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v50, 0LL) )
     {
@@ -572,7 +572,7 @@ LABEL_15:
         ExfTryToWakePushLock((volatile signed __int64 *)v50);
       }
       KeAbPostRelease((ULONG_PTR)v50);
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
       ExFreePoolWithTag(v14 - 32, 'cSbO');
     }
     else
@@ -582,7 +582,7 @@ LABEL_15:
         ExfTryToWakePushLock((volatile signed __int64 *)v50);
       }
       KeAbPostRelease((ULONG_PTR)v50);
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
     }
   }
   return (unsigned int)v10;

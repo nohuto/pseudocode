@@ -19,17 +19,16 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<EventRegis
   int v6; // edi
   int v7; // ecx
   unsigned int v8; // r9d
-  unsigned int v9; // edx
-  __int64 v10; // r8
-  RTL_SRWLOCK *v11; // rcx
-  __int64 v13; // [rsp+20h] [rbp-28h]
-  int v14; // [rsp+50h] [rbp+8h] BYREF
-  RTL_SRWLOCK *v15; // [rsp+68h] [rbp+20h] BYREF
+  unsigned int v9; // r8d
+  RTL_SRWLOCK *v10; // rcx
+  __int64 v12; // [rsp+20h] [rbp-28h]
+  int v13; // [rsp+50h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v14; // [rsp+68h] [rbp+20h] BYREF
 
-  v14 = 0;
-  XWinRT::SerializingLockPolicy::Write(&v15, (RTL_SRWLOCK *)(a1 + 80), &v14);
-  v6 = v14;
-  if ( v14 >= 0 )
+  v13 = 0;
+  XWinRT::SerializingLockPolicy::Write(&v14, (RTL_SRWLOCK *)(a1 + 80), &v13);
+  v6 = v13;
+  if ( v13 >= 0 )
   {
     if ( a3 )
     {
@@ -42,7 +41,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<EventRegis
     }
     if ( v6 >= 0 )
     {
-      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v14, *(unsigned __int8 *)(a1 + 101), a1 + 104);
+      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v13, *(unsigned __int8 *)(a1 + 101), a1 + 104);
       v7 = *(_DWORD *)(a1 + 48);
       v6 = 0;
       if ( a2 < v7 - 1
@@ -59,45 +58,41 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<EventRegis
       {
         v8 = *(_DWORD *)(a1 + 52);
         ++*(_DWORD *)(a1 + 96);
-        --*(_DWORD *)(a1 + 48);
-        v9 = v8 / 3;
-        if ( *(_DWORD *)(a1 + 48) < v8 / 3 )
+        if ( --*(_DWORD *)(a1 + 48) < v8 / 3 )
         {
-          v10 = 1LL;
-          if ( v8 - 1 >= v8 - v9 )
+          v9 = 1;
+          if ( v8 - 1 >= v8 - v8 / 3 )
           {
-            v10 = v9;
+            v9 = v8 / 3;
           }
           v6 = Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>::ResizeStorage(
                  a1,
-                 v8 - (unsigned int)v10,
-                 v10,
-                 v8 - (unsigned int)v10);
+                 v8 - v9);
         }
       }
     }
   }
-  if ( v15 )
+  if ( v14 )
   {
-    v11 = v15 + 1;
-    if ( LODWORD(v15->Ptr) == 1 )
+    v10 = v14 + 1;
+    if ( LODWORD(v14->Ptr) == 1 )
     {
-      LODWORD(v11->Ptr) += 0x10000000;
+      LODWORD(v10->Ptr) += 0x10000000;
     }
     else
     {
-      ReleaseSRWLockExclusive(v11);
+      ReleaseSRWLockExclusive(v10);
     }
   }
   if ( v6 >= 0 )
   {
-    LODWORD(v13) = a2;
+    LODWORD(v12) = a2;
     return (unsigned int)Windows::Foundation::Collections::Internal::VectorOptions<EventRegistrationToken,0,0,0>::RaiseEvent(
-                           (unsigned __int8)v14,
+                           (unsigned __int8)v13,
                            *(unsigned __int8 *)(a1 + 100),
                            a1,
                            2LL,
-                           v13);
+                           v12);
   }
   return (unsigned int)v6;
 }

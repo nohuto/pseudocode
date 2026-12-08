@@ -6,13 +6,13 @@
  *     RscLibExFlushScu
  */
 
-void __fastcall RSCLIBFlushContext(__int64 a1, __int64 *a2, _DWORD *a3)
+void __fastcall RSCLIBFlushContext(__int64 a1, __int64 ***a2, _DWORD *a3)
 {
   _DWORD *v3; // rdi
   int v7; // esi
   __int64 v8; // rdx
-  __int64 v9; // rax
-  __int64 *v10; // rcx
+  __int64 **v9; // rax
+  __int64 ***v10; // rcx
   __int16 v11; // [rsp+50h] [rbp+8h] BYREF
   int v12; // [rsp+68h] [rbp+20h] BYREF
 
@@ -32,7 +32,7 @@ void __fastcall RSCLIBFlushContext(__int64 a1, __int64 *a2, _DWORD *a3)
     *(_WORD *)(a1 + 8) += v11;
     ++v3;
     *(_DWORD *)(a1 + 12) += v12;
-    v10 = (__int64 *)*a2;
+    v10 = (__int64 ***)*a2;
     ++*(_WORD *)(a1 + 10);
     ++*a3;
     *a2 = v9;

@@ -15,28 +15,28 @@
  *     MiInitializeLargePfnList
  */
 
-__int64 __fastcall MiPruneProcessLargePageCaches(unsigned __int64 a1, int a2)
+__int64 __fastcall MiPruneProcessLargePageCaches(__int64 a1, int a2)
 {
   __int64 result; // rax
-  unsigned __int64 *v4; // r13
+  __int64 *v4; // r13
   _QWORD *v5; // rdx
   __int64 v6; // rbp
   __int64 v7; // rdx
   __int64 v8; // r8
-  unsigned __int64 v9; // rdi
-  unsigned __int64 *v10; // rbx
+  __int64 v9; // rdi
+  __int64 *v10; // rbx
   KIRQL v11; // r14
   _QWORD *v12; // rbx
   _BYTE *v13; // rdi
-  unsigned __int64 v14; // rcx
-  unsigned __int64 v15; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rdx
   int v16; // r14d
   _QWORD *v17; // r15
   char *v18; // r12
   unsigned int v19; // r10d
   __int64 *i; // r11
-  unsigned __int64 **v21; // rax
-  unsigned __int64 *v22; // rax
+  __int64 **v21; // rax
+  __int64 *v22; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
@@ -63,13 +63,13 @@ __int64 __fastcall MiPruneProcessLargePageCaches(unsigned __int64 a1, int a2)
     v9 = a1 + 16088;
     while ( 1 )
     {
-      v10 = *(unsigned __int64 **)v9;
+      v10 = *(__int64 **)v9;
       if ( *(_QWORD *)v9 == v9 )
       {
         break;
       }
       v14 = *v10;
-      if ( v10[1] != v9 || *(unsigned __int64 **)(v14 + 8) != v10 )
+      if ( v10[1] != v9 || *(__int64 **)(v14 + 8) != v10 )
       {
         goto LABEL_31;
       }
@@ -79,15 +79,15 @@ __int64 __fastcall MiPruneProcessLargePageCaches(unsigned __int64 a1, int a2)
       {
         if ( v10 == v4 )
         {
-          v22 = *(unsigned __int64 **)v9;
+          v22 = *(__int64 **)v9;
           if ( *(_QWORD *)(*(_QWORD *)v9 + 8LL) != v9 )
           {
 LABEL_31:
             __fastfail(3u);
           }
-          *v10 = (unsigned __int64)v22;
+          *v10 = (__int64)v22;
           v10[1] = v9;
-          v22[1] = (unsigned __int64)v10;
+          v22[1] = (__int64)v10;
           *(_QWORD *)v9 = v10;
           break;
         }
@@ -107,9 +107,9 @@ LABEL_31:
         do
         {
           v19 = 0;
-          for ( i = (__int64 *)&v10[2 * v16 * (unsigned __int16)KeNumberNodes
-                                  + 4
-                                  + v16 * (unsigned __int16)KeNumberNodes]; v19 < (unsigned __int16)KeNumberNodes; ++v19 )
+          for ( i = &v10[2 * v16 * (unsigned __int16)KeNumberNodes + 4 + v16 * (unsigned __int16)KeNumberNodes];
+                v19 < (unsigned __int16)KeNumberNodes;
+                ++v19 )
           {
             if ( (__int64 *)*i != i )
             {
@@ -126,13 +126,13 @@ LABEL_31:
         while ( v16 != 3 );
         ExReleaseSpinLockExclusiveFromDpcLevel(SpinLock);
       }
-      v21 = *(unsigned __int64 ***)(a1 + 16096);
-      if ( *v21 != (unsigned __int64 *)v9 )
+      v21 = *(__int64 ***)(a1 + 16096);
+      if ( *v21 != (__int64 *)v9 )
       {
         goto LABEL_31;
       }
       *v10 = v9;
-      v10[1] = (unsigned __int64)v21;
+      v10[1] = (__int64)v21;
       *v21 = v10;
       *(_QWORD *)(a1 + 16096) = v10;
     }

@@ -10,8 +10,8 @@
 
 struct tagIMEINFOEX *__fastcall xxxImmLoadLayout(__int64 a1, __int64 a2)
 {
-  ULONG_PTR v3; // rbx
-  ULONG_PTR v4; // rdi
+  _OWORD *v3; // rbx
+  _OWORD *v4; // rdi
   struct tagTHREADINFO *v6; // rax
   __int64 v7; // rdx
   ULONG_PTR BugCheckParameter2[5]; // [rsp+20h] [rbp-28h] BYREF
@@ -21,7 +21,7 @@ struct tagIMEINFOEX *__fastcall xxxImmLoadLayout(__int64 a1, __int64 a2)
     return 0LL;
   }
   v3 = 0LL;
-  v4 = Win32AllocPoolZInit(352LL, 1835627349LL);
+  v4 = (_OWORD *)Win32AllocPoolZInit(352LL, 1835627349LL);
   if ( !v4 )
   {
     return 0LL;
@@ -31,7 +31,7 @@ struct tagIMEINFOEX *__fastcall xxxImmLoadLayout(__int64 a1, __int64 a2)
   BugCheckParameter2[0] = *((_QWORD *)v6 + 48);
   *((_QWORD *)v6 + 48) = BugCheckParameter2;
   BugCheckParameter2[2] = (ULONG_PTR)Win32FreePool;
-  BugCheckParameter2[1] = v4;
+  BugCheckParameter2[1] = (ULONG_PTR)v4;
   if ( (unsigned int)ClientImmLoadLayout(a1, v4) )
   {
     Win32RawLockedItemBase<tagIMEINFOEX,0,1,1,1>::UnlockWorker(BugCheckParameter2, 0LL, 0);

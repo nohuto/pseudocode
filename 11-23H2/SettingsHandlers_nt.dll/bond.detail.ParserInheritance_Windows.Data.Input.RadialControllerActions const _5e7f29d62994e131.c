@@ -15,7 +15,7 @@ char __fastcall bond::detail::ParserInheritance<Windows::Data::Input::RadialCont
         __int64 a2,
         _QWORD **a3)
 {
-  __int64 v5; // r8
+  char v5; // r8
   __int64 v6; // rdx
   __int64 v7; // r10
   _DWORD *v8; // rax
@@ -34,32 +34,30 @@ char __fastcall bond::detail::ParserInheritance<Windows::Data::Input::RadialCont
     (__int64)*a3,
     (__int64)Windows::Data::Input::RadialControllerActions::Schema::metadata,
     *((_BYTE *)a3 + 8));
-  LOBYTE(v5) = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<std::vector<int>>(
-                 (_DWORD ***)a3,
-                 10LL,
-                 (__int64)Windows::Data::Input::RadialControllerActions::Schema::s_actions_metadata,
-                 *a1);
-  if ( !(_BYTE)v5 )
+  v5 = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<std::vector<int>>(
+         (_DWORD ***)a3,
+         10LL,
+         (__int64)Windows::Data::Input::RadialControllerActions::Schema::s_actions_metadata,
+         *a1);
+  if ( !v5 )
   {
-    LOBYTE(v5) = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<int>(
-                   (_DWORD ***)a3,
-                   20LL,
-                   (__int64)Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionIndex_metadata,
-                   (_DWORD *)*a1 + 6);
-    if ( !(_BYTE)v5 )
+    v5 = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<int>(
+           (_DWORD ***)a3,
+           20LL,
+           (__int64)Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionIndex_metadata,
+           (_DWORD *)*a1 + 6);
+    if ( !v5 )
     {
-      LOBYTE(v5) = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<int>(
-                     (_DWORD ***)a3,
-                     21LL,
-                     (__int64)Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionId_metadata,
-                     (_DWORD *)*a1 + 7);
-      if ( !(_BYTE)v5 )
+      v5 = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<int>(
+             (_DWORD ***)a3,
+             21LL,
+             (__int64)Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionId_metadata,
+             (_DWORD *)*a1 + 7);
+      if ( !v5 )
       {
-        LOBYTE(v5) = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<Windows::Data::Input::RadialControllerActionTriggers>(
-                       (_DWORD ***)a3,
-                       v6,
-                       v5,
-                       (__int64)(*a1 + 4));
+        v5 = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<Windows::Data::Input::RadialControllerActionTriggers>(
+               (_DWORD ***)a3,
+               v6);
       }
     }
   }

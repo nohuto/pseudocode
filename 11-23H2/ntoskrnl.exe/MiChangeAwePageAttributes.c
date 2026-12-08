@@ -8,7 +8,7 @@
  *     MiLockPageInline
  */
 
-__int64 __fastcall MiChangeAwePageAttributes(__int64 a1, __int64 a2, unsigned int a3)
+__int64 __fastcall MiChangeAwePageAttributes(__int64 a1, __int64 a2, int a3)
 {
   unsigned __int64 v3; // rbp
   __int64 v6; // rdi
@@ -18,14 +18,14 @@ __int64 __fastcall MiChangeAwePageAttributes(__int64 a1, __int64 a2, unsigned in
   _DWORD *SchedulerAssist; // r8
   int v11; // eax
   bool v12; // zf
-  unsigned __int64 v14; // rbx
+  __int64 v14; // rbx
   unsigned __int8 v15; // al
   struct _KPRCB *v16; // r10
   _DWORD *v17; // r8
   int v18; // eax
-  unsigned __int64 v19; // rcx
+  __int64 v19; // rcx
   unsigned __int64 v20; // rdx
-  unsigned __int64 *v21; // rax
+  __int64 *v21; // rax
 
   v3 = *(_QWORD *)(a1 + 16);
   v6 = a2 + 24;
@@ -93,7 +93,7 @@ __int64 __fastcall MiChangeAwePageAttributes(__int64 a1, __int64 a2, unsigned in
     }
     while ( v19 )
     {
-      v21 = (unsigned __int64 *)(v19 + 16);
+      v21 = (__int64 *)(v19 + 16);
       v19 = *(_QWORD *)(v19 + 16);
       *v21 = v14;
     }

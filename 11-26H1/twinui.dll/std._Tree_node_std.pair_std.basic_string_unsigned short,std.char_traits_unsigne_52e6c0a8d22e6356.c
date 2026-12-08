@@ -20,7 +20,7 @@ void *__fastcall std::_Tree_node<std::pair<std::wstring const,std::vector<Window
 
   v7[0] = a1;
   v5 = operator new(88LL);
-  std::wstring::wstring((_QWORD *)v5 + 4, a3);
+  std::wstring::wstring((_QWORD *)v5 + 4);
   std::vector<Windows::Data::Input::RadialControllerTool>::vector<Windows::Data::Input::RadialControllerTool>(
     (Windows::Data::Input::RadialControllerTool **)v5 + 8,
     (struct Windows::Data::Input::RadialControllerTool **)(a3 + 32));

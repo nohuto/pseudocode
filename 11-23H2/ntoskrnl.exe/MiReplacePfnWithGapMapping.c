@@ -68,7 +68,7 @@ LABEL_16:
     *a1 = v6;
     if ( v7 )
     {
-      MiWritePteShadow((__int64)a1, v6);
+      MiWritePteShadow((__int64)a1);
     }
     goto LABEL_19;
   }

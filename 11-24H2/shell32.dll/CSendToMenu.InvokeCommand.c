@@ -150,15 +150,14 @@ LABEL_6:
         wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
           &v24,
           0LL);
-        FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>((__int64)&v25);
+        FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>((__int64 *)&v25);
         goto LABEL_6;
       }
       if ( v25 )
       {
         wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
           &v19,
-          (__int64 *)&v25,
-          CurrentThreadId);
+          (__int64 *)&v25);
         FileExplorerTelemetryCommon::details::QueueDeferredTraceWork<_lambda_b2d34ea2af6b6ebec0d83e963ec319fb_>(
           (__int64 *)&v19,
           v16);
@@ -169,7 +168,7 @@ LABEL_6:
       wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
         &v24,
         0LL);
-      FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>((__int64)&v25);
+      FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>((__int64 *)&v25);
     }
     else
     {

@@ -38,7 +38,7 @@ __int64 __fastcall CarRegisterRuleOverride(__int64 a1, int a2, int a3, int a4, i
     v13 = RuleOverrideEntryByGlobalRuleId;
     if ( !RuleOverrideEntryByGlobalRuleId )
     {
-      v10 = CarCreateRuleOverrideEntry(&RuleOverrideEntryByGlobalRuleId, 0LL);
+      v10 = CarCreateRuleOverrideEntry(&RuleOverrideEntryByGlobalRuleId);
       if ( v10 < 0 )
       {
         return (unsigned int)v10;

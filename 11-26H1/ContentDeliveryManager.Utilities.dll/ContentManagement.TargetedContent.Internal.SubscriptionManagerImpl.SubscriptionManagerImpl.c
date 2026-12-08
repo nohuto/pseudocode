@@ -15,8 +15,6 @@ ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl *__fastcal
 {
   _QWORD *v2; // rbx
   struct Microsoft::WRL::Details::ModuleBase *v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
 
   v2 = (_QWORD *)((char *)this + 24);
   Microsoft::WRL::FtmBase::FtmBase((ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl *)((char *)this + 24));
@@ -49,8 +47,6 @@ ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl *__fastcal
   *((_DWORD *)this + 36) = 1065353216;
   std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>,0>>::_Init(
     (__int64 *)this + 11,
-    8LL,
-    v4,
-    v5);
+    8LL);
   return this;
 }

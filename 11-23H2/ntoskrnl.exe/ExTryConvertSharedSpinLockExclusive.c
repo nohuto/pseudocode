@@ -10,16 +10,14 @@
 
 LOGICAL __stdcall ExTryConvertSharedSpinLockExclusive(PEX_SPIN_LOCK SpinLock)
 {
-  __int64 v1; // r8
-  __int64 v2; // r9
   LONG i; // ecx
   __int64 retaddr; // [rsp+28h] [rbp+0h]
-  int v7; // [rsp+38h] [rbp+10h] BYREF
+  int v5; // [rsp+38h] [rbp+10h] BYREF
 
-  v7 = 0;
+  v5 = 0;
   if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
   {
-    return ExpTryConvertSharedSpinLockExclusiveInstrumented(SpinLock, retaddr, v1, v2);
+    return ExpTryConvertSharedSpinLockExclusiveInstrumented(SpinLock, retaddr);
   }
   if ( _interlockedbittestandset(SpinLock, 0x1Fu) )
   {
@@ -31,7 +29,7 @@ LOGICAL __stdcall ExTryConvertSharedSpinLockExclusive(PEX_SPIN_LOCK SpinLock)
     {
       _InterlockedOr(SpinLock, 0x40000000u);
     }
-    KeYieldProcessorEx(&v7);
+    KeYieldProcessorEx(&v5);
   }
   return 1;
 }

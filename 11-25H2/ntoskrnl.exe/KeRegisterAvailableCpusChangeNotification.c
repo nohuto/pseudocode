@@ -56,7 +56,7 @@ __int64 __fastcall KeRegisterAvailableCpusChangeNotification(
   {
     ObfReferenceObjectWithTag(Object, 'vAiK');
     v13 = Object[56] + 4;
-    v14 = KeAbPreAcquire((__int64)v13, 0LL, 0LL);
+    v14 = KeAbPreAcquire((__int64)v13, 0LL);
     v15 = v14;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v13, 0LL) )
     {
@@ -86,7 +86,7 @@ LABEL_17:
     }
     KeAbPostRelease((ULONG_PTR)(v19 + 4));
   }
-  v20 = KeAbPreAcquire((__int64)&KiAvailableCpusSubscriptionLock, 0LL, 0LL);
+  v20 = KeAbPreAcquire((__int64)&KiAvailableCpusSubscriptionLock, 0LL);
   v21 = _interlockedbittestandset64((volatile signed __int32 *)&KiAvailableCpusSubscriptionLock, 0LL);
   v22 = v20;
   if ( v21 )

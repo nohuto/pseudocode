@@ -71,7 +71,7 @@ struct tagWND *__fastcall InitSwitchWndInfo(struct tagSwitchWndInfo **a1, struct
   *a1 = 0LL;
   v9 = *(_QWORD *)(v7 + 24);
   v45[0].m128i_i64[0] = v8;
-  v10 = BuildHwndList(*(ShellWindowManagement **)(v9 + 112), (const struct tagWND *)2, 0LL, 1);
+  v10 = BuildHwndList(*(ShellWindowManagement **)(v9 + 112), 2, 0LL, 1);
   v11 = v10;
   if ( !v10 )
   {

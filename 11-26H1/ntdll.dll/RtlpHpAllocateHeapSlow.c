@@ -101,7 +101,7 @@ unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 
   int v65; // edx
   __int64 v66; // r10
   signed __int64 v67; // rcx
-  __int64 v68; // rax
+  signed __int64 v68; // rax
   unsigned int v69; // r11d
   void *v70; // rdx
   __int16 v71; // ax
@@ -425,8 +425,7 @@ LABEL_75:
     else if ( (int)RtlpHpLfhSubsegmentCommitBlock(
                      a1 + 960,
                      i & 0xFFFFFFFFFFFFF000uLL,
-                     (_DWORD)v70 * v140 + (unsigned int)HIWORD(v145),
-                     v68) < 0 )
+                     (_DWORD)v70 * v140 + (unsigned int)HIWORD(v145)) < 0 )
     {
       Slow = 0LL;
       if ( (_DWORD)Context != -1 )

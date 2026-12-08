@@ -36,7 +36,7 @@ void __fastcall tson::input_archive::process<tson::nvp<enum PropertySheetLaunchT
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v8) = 14;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v8, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v8);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v13, 2uLL);
     v6 = v13;
   }

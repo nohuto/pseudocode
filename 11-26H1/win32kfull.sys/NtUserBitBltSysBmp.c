@@ -12,20 +12,16 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall NtUserBitBltSysBmp(
-        Gre::Base *a1,
-        unsigned int a2,
-        unsigned int a3,
-        unsigned int a4,
-        unsigned int a5)
+__int64 __fastcall NtUserBitBltSysBmp(Gre::Base *a1, unsigned int a2, int a3, unsigned int a4, unsigned int a5)
 {
   int v9; // ebx
   HDC v10; // r15
   __int16 *OemBitmapInfoForCurrentThread; // r14
   __int16 *OemBitmapInfoForDpi; // rdi
   int DCDpiScaleValue; // eax
-  int v14; // r9d
-  int v15; // eax
+  __int64 v14; // rdx
+  int v15; // r9d
+  int v16; // eax
 
   v9 = 0;
   EnterCrit(0LL, 0LL);
@@ -43,19 +39,21 @@ __int64 __fastcall NtUserBitBltSysBmp(
       if ( (W32GetCurrentThreadDpiAwarenessContext() & 0xF) == 0 )
       {
         DCDpiScaleValue = GreGetDCDpiScaleValue((__int64)a1);
+        v14 = (unsigned int)DCDpiScaleValue;
         if ( DCDpiScaleValue > 1 )
         {
-          OemBitmapInfoForDpi = (__int16 *)GetOemBitmapInfoForDpi(a4, 96 * (unsigned __int16)DCDpiScaleValue);
+          LOWORD(v14) = 96 * DCDpiScaleValue;
+          OemBitmapInfoForDpi = (__int16 *)GetOemBitmapInfoForDpi(a4, v14);
         }
       }
-      v14 = OemBitmapInfoForCurrentThread[2];
+      v15 = OemBitmapInfoForCurrentThread[2];
       if ( OemBitmapInfoForDpi )
       {
-        v15 = GreStretchBlt(
+        v16 = GreStretchBlt(
                 (__int64)a1,
                 a2,
                 a3,
-                v14,
+                v15,
                 OemBitmapInfoForCurrentThread[3],
                 v10,
                 *OemBitmapInfoForDpi,
@@ -67,11 +65,11 @@ __int64 __fastcall NtUserBitBltSysBmp(
       }
       else
       {
-        v15 = GreBitBltInternal(
+        v16 = GreBitBltInternal(
                 a1,
                 a2,
                 a3,
-                v14,
+                v15,
                 OemBitmapInfoForCurrentThread[3],
                 (__int64)v10,
                 *OemBitmapInfoForCurrentThread,
@@ -80,7 +78,7 @@ __int64 __fastcall NtUserBitBltSysBmp(
                 0,
                 0);
       }
-      v9 = v15;
+      v9 = v16;
     }
   }
   UserSessionSwitchLeaveCrit();

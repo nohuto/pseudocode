@@ -86,7 +86,7 @@ LABEL_17:
     MiUnlockProtoPoolPage(v15, v13);
     return 0LL;
   }
-  MiCopyPage(a2, v12, 4u);
+  MiCopyPage(a2, v12, 4);
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v6 + 72));
   if ( v11 )
   {

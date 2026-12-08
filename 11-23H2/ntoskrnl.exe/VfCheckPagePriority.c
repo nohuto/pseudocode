@@ -26,7 +26,7 @@ void __fastcall VfCheckPagePriority(int a1, ULONG_PTR a2)
     VfReportIssueWithOptions(0xC4u, 0x2002uLL, a2, v3, 0LL, byte_140C0DDA4);
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(a2, 288LL);
+      ViTargetIncrementCounter(a2, 0x120u);
     }
     _InterlockedIncrement(&dword_140C139C0);
   }

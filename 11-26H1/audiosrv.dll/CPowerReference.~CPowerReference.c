@@ -23,7 +23,7 @@ void __fastcall CPowerReference::~CPowerReference(CPowerReference *this)
 
   if ( *((_QWORD *)this + 8) )
   {
-    std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(v10, (_QWORD *)this + 8, g_powerReferenceManager);
+    std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(v10, (_QWORD *)this + 8);
     v11[0] = (__int64)off_180180EC0;
     v11[1] = v10[0];
     v11[2] = v10[1];

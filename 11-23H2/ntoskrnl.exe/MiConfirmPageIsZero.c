@@ -30,6 +30,6 @@ _BOOL8 __fastcall MiConfirmPageIsZero(__int64 a1)
     --v3;
   }
   while ( v2 <= v3 );
-  MiUnmapPageInHyperSpaceWorker(v1, 0x11u, 0x80000000LL);
+  MiUnmapPageInHyperSpaceWorker(v1, 0x11u);
   return v2 > v3;
 }

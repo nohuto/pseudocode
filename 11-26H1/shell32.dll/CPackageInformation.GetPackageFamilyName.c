@@ -15,11 +15,7 @@ __int64 __fastcall CPackageInformation::GetPackageFamilyName(CPackageInformation
   unsigned int v5; // r9d
 
   *a2 = 0LL;
-  if ( !Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(
-          (_QWORD *)this + 6,
-          a2,
-          (char *)this + 48,
-          2147549183LL) )
+  if ( !Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty((_QWORD *)this + 6) )
   {
     return (unsigned int)_AllocString<CTCoAllocPolicy>(v3, (__int64)v2, *v4, v2);
   }

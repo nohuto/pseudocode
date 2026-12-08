@@ -15,14 +15,14 @@
  *     ?IsLockedShared@tagDomLock@@QEBA_NXZ
  */
 
-void __fastcall LockRefactorStagingAssertAny(PERESOURCE *this, __int64 a2)
+void __fastcall LockRefactorStagingAssertAny(PERESOURCE *this)
 {
-  PERESOURCE *v3; // rax
+  PERESOURCE *v2; // rax
 
   if ( !gbInDestroyHandleTableObjects )
   {
-    v3 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(this, a2);
-    if ( ExIsResourceAcquiredExclusiveLite(*v3) != 1
+    v2 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+    if ( ExIsResourceAcquiredExclusiveLite(*v2) != 1
       && (!IS_USERCRIT_OWNED_AT_ALL() || !tagDomLock::IsLockedExclusive(this) && !tagDomLock::IsLockedShared(this)) )
     {
       __int2c();

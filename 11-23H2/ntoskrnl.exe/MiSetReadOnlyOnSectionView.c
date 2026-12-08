@@ -50,7 +50,7 @@ __int64 __fastcall MiSetReadOnlyOnSectionView(__int64 a1, __int64 a2, unsigned _
   int v27; // r10d
   unsigned __int64 v28; // rbx
   int v29; // r8d
-  __int64 v30; // rdx
+  unsigned __int64 v30; // rdx
   unsigned __int8 v31; // r10
   bool v32; // zf
   __int64 v33; // rax
@@ -213,7 +213,7 @@ LABEL_43:
         *(_QWORD *)v11 = v30;
         if ( v29 )
         {
-          MiWritePteShadow(v11, v30);
+          MiWritePteShadow(v11);
         }
         v5 = a2;
 LABEL_14:
@@ -250,7 +250,7 @@ LABEL_54:
       *(_QWORD *)v11 = v35;
       if ( v34 )
       {
-        MiWritePteShadow(v11, v35);
+        MiWritePteShadow(v11);
       }
       goto LABEL_30;
     }

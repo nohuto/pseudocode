@@ -76,16 +76,14 @@ void __fastcall NtfsDeleteScb(__int64 a1, __int64 *a2)
   unsigned __int16 *v52; // rax
   __int64 v53; // r9
   _QWORD *NextChildScb; // rax
-  __int64 v55; // rdx
-  __int64 v56; // r8
-  __int64 v57; // r9
-  __int64 v58; // r13
-  _QWORD *v59; // rax
-  _WORD *v60; // [rsp+40h] [rbp-58h] BYREF
-  _WORD *v61; // [rsp+48h] [rbp-50h]
-  __int64 v62; // [rsp+50h] [rbp-48h]
-  int v63; // [rsp+A8h] [rbp+10h]
-  _QWORD *v64; // [rsp+B8h] [rbp+20h]
+  __int64 v55; // r9
+  __int64 v56; // r13
+  _QWORD *v57; // rax
+  _WORD *v58; // [rsp+40h] [rbp-58h] BYREF
+  _WORD *v59; // [rsp+48h] [rbp-50h]
+  __int64 v60; // [rsp+50h] [rbp-48h]
+  int v61; // [rsp+A8h] [rbp+10h]
+  _QWORD *v62; // [rsp+B8h] [rbp+20h]
 
   v4 = *(_QWORD *)(*a2 + 176);
   v5 = *a2 + 160;
@@ -113,8 +111,8 @@ void __fastcall NtfsDeleteScb(__int64 a1, __int64 *a2)
       }
       if ( *((_DWORD *)NextChildScb + 62) == 160 )
       {
-        NtfsUninitializeRecordAllocation(NextChildScb + 72, v55, v56, NextChildScb);
-        *(_BYTE *)(v57 + 726) = 0;
+        NtfsUninitializeRecordAllocation(NextChildScb + 72);
+        *(_BYTE *)(v55 + 726) = 0;
         break;
       }
     }
@@ -170,15 +168,15 @@ void __fastcall NtfsDeleteScb(__int64 a1, __int64 *a2)
       while ( 1 )
       {
         v25 = (_WORD *)*a2;
-        v61 = v25;
+        v59 = v25;
         v26 = v25 + 312;
         v27 = (_WORD *)*((_QWORD *)v25 + 78);
         if ( v27 == v25 + 312 )
         {
           break;
         }
-        v60 = v27 - 4;
-        NtfsFullDeleteLcb(0LL, *((_QWORD *)v27 + 2), (__int64 *)&v60);
+        v58 = v27 - 4;
+        NtfsFullDeleteLcb(0LL, *((_QWORD *)v27 + 2), (__int64 *)&v58);
       }
       if ( *((_QWORD *)v25 + 81) )
       {
@@ -187,19 +185,19 @@ void __fastcall NtfsDeleteScb(__int64 a1, __int64 *a2)
         FsRtlAcquireHeaderMutex((__int64)(v25 + 56), (__int64)(v25 + 76));
         if ( (_QWORD *)*v26 != v26 )
         {
-          v58 = *v26 - 8LL;
+          v56 = *v26 - 8LL;
           do
           {
-            if ( (*(_DWORD *)(v58 + 4) & 0x20) != 0 )
+            if ( (*(_DWORD *)(v56 + 4) & 0x20) != 0 )
             {
-              NtfsRemoveHashEntry(a1, *(_QWORD *)(*(_QWORD *)(v58 + 48) + 96LL) + 5008LL, *(_DWORD *)(v58 + 184), v58);
-              *(_DWORD *)(v58 + 184) = 0;
-              ClearFlagInterlocked((_DWORD *)(v58 + 4), 32);
+              NtfsRemoveHashEntry(a1, *(_QWORD *)(*(_QWORD *)(v56 + 48) + 96LL) + 5008LL, *(_DWORD *)(v56 + 184), v56);
+              *(_DWORD *)(v56 + 184) = 0;
+              ClearFlagInterlocked((_DWORD *)(v56 + 4), 32);
             }
-            v59 = *(_QWORD **)(v58 + 8);
-            v58 = (__int64)(v59 - 1);
+            v57 = *(_QWORD **)(v56 + 8);
+            v56 = (__int64)(v57 - 1);
           }
-          while ( v59 != v26 );
+          while ( v57 != v26 );
           v28 = (__int64)(v25 + 76);
           v29 = (__int64)(v25 + 56);
         }
@@ -214,7 +212,7 @@ void __fastcall NtfsDeleteScb(__int64 a1, __int64 *a2)
               if ( (*(_DWORD *)(v32 + 4) & 0x20) != 0 )
               {
                 v33 = *(_DWORD *)(v32 + 184);
-                v63 = v33;
+                v61 = v33;
                 v34 = *(_QWORD *)(*(_QWORD *)(v32 + 48) + 96LL) + 5008LL;
                 if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
                   && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x40000000) != 0 )
@@ -235,16 +233,16 @@ void __fastcall NtfsDeleteScb(__int64 a1, __int64 *a2)
                   v35 = v33 & (unsigned int)(2 * *(_DWORD *)v34 - 1);
                 }
                 v36 = 16 * (v35 & 0x3FF);
-                v64 = (_QWORD *)(v34 + 8 * ((v35 >> 10) + 3));
-                v37 = (unsigned __int64 *)(v36 + *v64 + 8LL);
-                v62 = v36;
+                v62 = (_QWORD *)(v34 + 8 * ((v35 >> 10) + 3));
+                v37 = (unsigned __int64 *)(v36 + *v62 + 8LL);
+                v60 = v36;
                 ExAcquirePushLockExclusiveEx(v37, 0);
-                v38 = v64;
-                v39 = (_QWORD **)(*v64 + v36);
+                v38 = v62;
+                v39 = (_QWORD **)(*v62 + v36);
                 v40 = *v39;
                 if ( *v39 )
                 {
-                  v41 = v63;
+                  v41 = v61;
                   v42 = 0;
                   do
                   {
@@ -252,7 +250,7 @@ void __fastcall NtfsDeleteScb(__int64 a1, __int64 *a2)
                     {
                       *v39 = (_QWORD *)*v40;
                       ExFreePoolWithTag(v40, 0);
-                      v41 = v63;
+                      v41 = v61;
                     }
                     else
                     {
@@ -263,21 +261,21 @@ void __fastcall NtfsDeleteScb(__int64 a1, __int64 *a2)
                   }
                   while ( *v39 );
                   v43 = v42 <= 5;
-                  v25 = v61;
+                  v25 = v59;
                   if ( v43 || *(_DWORD *)(v34 + 8) )
                   {
-                    v38 = v64;
+                    v38 = v62;
                   }
                   else
                   {
-                    v38 = v64;
+                    v38 = v62;
                     if ( *(_DWORD *)v34 < 0x8000u )
                     {
                       *(_DWORD *)(v34 + 8) = 1;
                     }
                   }
                 }
-                ExReleasePushLockEx(*v38 + v62 + 8, 0LL);
+                ExReleasePushLockEx(*v38 + v60 + 8, 0LL);
                 ExReleasePushLockEx(v34 + 16, 0LL);
                 *(_DWORD *)(v32 + 184) = 0;
                 if ( (*(_DWORD *)(v32 + 4) & 0x20) != 0 )

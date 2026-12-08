@@ -71,7 +71,7 @@ LABEL_5:
         (const char *)(unsigned int)v6);
     }
   }
-  CSingleViewShellExperience::ShowBorder((__int64)this + 88, 0, 0LL, 0LL, 0LL);
+  CSingleViewShellExperience::ShowBorder((__int64)this + 88, 0);
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_TaskbarJumplistOnHover>::__private_IsEnabled(
          `wil::Feature<__WilFeatureTraits_Feature_TaskbarJumplistOnHover>::GetImpl'::`2'::impl,
          v7,

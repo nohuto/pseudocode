@@ -9,45 +9,42 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<CMultitaskingViewHostBase<IVirtualDesktopSwitcherHost>>,IWeakReferenceSource,IVirtualDesktopSwitcherViewHostInternal>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _DWORD *v3; // rcx
-  _QWORD *v4; // r8
-  __int64 v5; // r9
-  _DWORD *v6; // r10
+  _DWORD *v2; // rcx
+  _QWORD *v3; // r8
+  __int64 v4; // r9
+  _DWORD *v5; // r10
   __int64 result; // rax
-  __int64 v8; // r8
-  __int64 v9; // r9
-  _DWORD *v10; // r10
-  _DWORD *v11; // rcx
-  _QWORD *v12; // r8
-  __int64 v13; // r9
-  unsigned int v14; // r11d
+  _DWORD *v7; // r10
+  _DWORD *v8; // rcx
+  _QWORD *v9; // r8
+  __int64 v10; // r9
+  unsigned int v11; // r11d
 
-  if ( InlineIsEqualGUID(a2, &GUID_1be71764_e771_4442_b78f_eda2c7f067f3, a3, a1)
-    || InlineIsEqualGUID(v3, &GUID_49484dfc_13ca_4d28_aa1b_981c61ed37c9) )
+  if ( InlineIsEqualGUID(a2, &GUID_1be71764_e771_4442_b78f_eda2c7f067f3)
+    || InlineIsEqualGUID(v2, &GUID_49484dfc_13ca_4d28_aa1b_981c61ed37c9) )
   {
     goto LABEL_5;
   }
   result = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveMonitorNotification>::CanCastTo(
-             v5 + 8,
-             v6,
-             v4);
+             v4 + 8,
+             v5,
+             v3);
   if ( (_DWORD)result != -2147467262 )
   {
     return result;
   }
-  if ( InlineIsEqualGUID(v10, &_uuidof__AUIWeakReferenceSource_Details_Platform__, v8, v9 + 120) )
+  if ( InlineIsEqualGUID(v7, &_uuidof__AUIWeakReferenceSource_Details_Platform__) )
   {
 LABEL_5:
-    *v4 = v5;
+    *v3 = v4;
     return 0LL;
   }
-  if ( InlineIsEqualGUID(v11, &GUID_1ed755e6_0150_4780_a937_c85c00302079) )
+  if ( InlineIsEqualGUID(v8, &GUID_1ed755e6_0150_4780_a937_c85c00302079) )
   {
-    *v12 = v13 + 8;
+    *v9 = v10 + 8;
     return 0LL;
   }
-  return v14;
+  return v11;
 }

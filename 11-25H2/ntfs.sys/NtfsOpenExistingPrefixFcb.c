@@ -335,7 +335,7 @@ LABEL_59:
               }
               else
               {
-                NtfsUpdateScbFromMemory((_LIST_ENTRY *)a1, v35, (__int64)v64);
+                NtfsUpdateScbFromMemory(a1, v35, (__int64)v64);
               }
             }
             v36 = *(_QWORD *)(v11 + 176);

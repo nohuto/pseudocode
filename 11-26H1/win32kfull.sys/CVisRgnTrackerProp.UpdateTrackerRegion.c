@@ -33,29 +33,26 @@ void __fastcall CVisRgnTrackerProp::UpdateTrackerRegion(CVisRgnTrackerProp *this
   int WindowRgn; // eax
   const struct tagWND *TopLevelWindow; // rax
   __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rdx
-  __int64 v23; // rcx
+  __int64 v20; // rcx
   unsigned int RegionData; // eax
-  __int64 v25; // r8
-  __int64 v26; // rbx
-  void *v27; // rax
-  __int64 v28; // r14
-  __int64 v29; // r15
+  __int64 v22; // r8
+  __int64 v23; // rbx
+  void *v24; // rax
+  __int64 v25; // r14
+  __int64 v26; // r15
   __int64 ProcessWin32Process; // rax
-  __int64 v31; // rdx
-  __int64 v32; // rcx
-  __int64 v33; // rbx
-  void *v34; // rax
-  int v35; // [rsp+30h] [rbp-288h]
-  _BYTE v36[8]; // [rsp+50h] [rbp-268h] BYREF
-  int v37; // [rsp+58h] [rbp-260h]
-  _OWORD v38[32]; // [rsp+70h] [rbp-248h] BYREF
+  __int64 v28; // rdx
+  __int64 v29; // rcx
+  __int64 v30; // rbx
+  void *v31; // rax
+  int v32; // [rsp+30h] [rbp-288h]
+  _BYTE v33[8]; // [rsp+50h] [rbp-268h] BYREF
+  int v34; // [rsp+58h] [rbp-260h]
+  _OWORD v35[32]; // [rsp+70h] [rbp-248h] BYREF
 
   v3 = a3;
   v4 = 0LL;
-  v35 = a3;
+  v32 = a3;
   v5 = a2;
   v7 = 0LL;
   v8 = *((_QWORD *)this + (unsigned int)a3 + 6);
@@ -107,7 +104,7 @@ void __fastcall CVisRgnTrackerProp::UpdateTrackerRegion(CVisRgnTrackerProp *this
     TopLevelWindow = (const struct tagWND *)GetTopLevelWindow((__int64)v13);
     if ( TopLevelWindow )
     {
-      if ( _GhostWindowFromHungWindow(TopLevelWindow, v19, v20, v21) )
+      if ( _GhostWindowFromHungWindow(TopLevelWindow) )
       {
         VisRgn = 1;
       }
@@ -130,10 +127,10 @@ LABEL_18:
     }
     else if ( !v7 )
     {
-      v3 = v35;
+      v3 = v32;
       goto LABEL_2;
     }
-    memset_0(v36, 0, 0x220uLL);
+    memset_0(v33, 0, 0x220uLL);
     if ( !v10 )
     {
       goto LABEL_30;
@@ -143,22 +140,22 @@ LABEL_18:
     {
       if ( RegionData )
       {
-        if ( (unsigned int)GreGetRegionData((__int64)v10, RegionData, (__int64)v36) )
+        if ( (unsigned int)GreGetRegionData((__int64)v10, RegionData, (__int64)v33) )
         {
-          if ( !v37 )
+          if ( !v34 )
           {
-            v38[0] = 0LL;
-            v37 = 1;
+            v35[0] = 0LL;
+            v34 = 1;
           }
           goto LABEL_30;
         }
         goto LABEL_35;
       }
 LABEL_30:
-      v26 = **((_QWORD **)this + 2);
-      v27 = (void *)ReferenceDwmApiPort(v23, v22);
-      v3 = v35;
-      DwmAsyncUpdateVisRgn(v27, v26, v35, (__int64)v38, v37);
+      v23 = **((_QWORD **)this + 2);
+      v24 = (void *)ReferenceDwmApiPort(v20, v19);
+      v3 = v32;
+      DwmAsyncUpdateVisRgn(v24, v23, v32, (__int64)v35, v34);
 LABEL_31:
       if ( v7 )
       {
@@ -168,28 +165,28 @@ LABEL_31:
       *((_QWORD *)this + v3 + 6) = v10;
       goto LABEL_37;
     }
-    v28 = CreateEmptyRgn(v23, v22, v25);
-    if ( (unsigned int)GreCombineRgn(v28, (__int64)v10, 0LL, 5LL) )
+    v25 = CreateEmptyRgn(v20, v19, v22);
+    if ( (unsigned int)GreCombineRgn(v25, (__int64)v10, 0LL, 5LL) )
     {
-      v29 = ReferenceDwmProcess();
-      ProcessWin32Process = PsGetProcessWin32Process(v29);
+      v26 = ReferenceDwmProcess();
+      ProcessWin32Process = PsGetProcessWin32Process(v26);
       if ( ProcessWin32Process )
       {
         ProcessWin32Process &= -(__int64)(*(_QWORD *)ProcessWin32Process != 0LL);
       }
-      if ( (unsigned int)GreSetRegionOwner(v28, *(unsigned int *)(ProcessWin32Process + 56)) )
+      if ( (unsigned int)GreSetRegionOwner(v25, *(unsigned int *)(ProcessWin32Process + 56)) )
       {
-        v33 = **((_QWORD **)this + 2);
-        v34 = (void *)ReferenceDwmApiPort(v32, v31);
-        v3 = v35;
-        DwmAsyncUpdateLargeVisRgn(v34, v33, v35, v28);
+        v30 = **((_QWORD **)this + 2);
+        v31 = (void *)ReferenceDwmApiPort(v29, v28);
+        v3 = v32;
+        DwmAsyncUpdateLargeVisRgn(v31, v30, v32, v25);
       }
       else
       {
-        GreDeleteObject(v28);
-        v3 = v35;
+        GreDeleteObject(v25);
+        v3 = v32;
       }
-      DereferenceDwmProcess(v29);
+      DereferenceDwmProcess(v26);
       goto LABEL_31;
     }
 LABEL_35:
@@ -201,7 +198,7 @@ LABEL_35:
     goto LABEL_35;
   }
 LABEL_36:
-  v3 = v35;
+  v3 = v32;
 LABEL_37:
   if ( v7 )
   {

@@ -54,7 +54,7 @@ LABEL_3:
   {
     if ( v9 != 2 )
     {
-      LOBYTE(v11) = SErrorConverterT<CEmptyType>::C_Win32Error2HR(v9, (signed int *)&v17, 0LL);
+      LOBYTE(v11) = SErrorConverterT<CEmptyType>::C_Win32Error2HR(v9, (signed int *)&v17);
       v7 = v17;
       if ( !v11 )
       {

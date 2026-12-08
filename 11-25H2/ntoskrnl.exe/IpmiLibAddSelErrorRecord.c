@@ -36,7 +36,7 @@ __int64 __fastcall IpmiLibAddSelErrorRecord(__int64 a1, __int64 a2, __int64 a3, 
     if ( a4 )
     {
       LOBYTE(v8) = -64;
-      return IpmiLibpAddSelRawData(v9, v8, a4, 12LL);
+      return IpmiLibpAddSelRawData(v9, v8, a4, 0xCu);
     }
   }
   return result;

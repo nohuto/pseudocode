@@ -21,7 +21,7 @@ __int64 __fastcall VIDMM_GLOBAL::InitDmaPools(VIDMM_GLOBAL *this)
   VIDMM_DMA_POOL *v6; // rax
   VIDMM_DMA_POOL *v7; // rax
   int v8; // eax
-  __int64 v9; // rbp
+  unsigned int v9; // ebp
   __int64 v10; // rax
   __int64 v12; // rcx
   __int64 v13; // r8
@@ -67,15 +67,7 @@ __int64 __fastcall VIDMM_GLOBAL::InitDmaPools(VIDMM_GLOBAL *this)
       {
         _InterlockedAdd(&dword_1C0076834, 1u);
         WdLogSingleEntry1(6LL, v8);
-        DxgkLogInternalTriageEvent(
-          v12,
-          262145LL,
-          v13,
-          (__int64)L"Couldn't initialize the DMA pool for the paging device, NtStatus=0x%08X",
-          v9,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v12, 262145LL, v13);
         goto LABEL_14;
       }
       VIDMM_DMA_POOL::AcquireBuffer(
@@ -92,16 +84,8 @@ __int64 __fastcall VIDMM_GLOBAL::InitDmaPools(VIDMM_GLOBAL *this)
     }
     _InterlockedAdd(&dword_1C0076830, 1u);
     WdLogSingleEntry1(6LL, 2071LL);
-    DxgkLogInternalTriageEvent(
-      v14,
-      262145LL,
-      v15,
-      (__int64)L"Couldn't allocate DMA pool for the paging device.",
-      2071LL,
-      0LL,
-      0LL,
-      0LL);
-    LODWORD(v9) = -1073741801;
+    DxgkLogInternalTriageEvent(v14, 262145LL, v15);
+    v9 = -1073741801;
 LABEL_14:
     for ( i = 0; i < *((_DWORD *)this + 1754); *((_QWORD *)this + v17 + 79) = 0LL )
     {
@@ -123,7 +107,7 @@ LABEL_14:
       }
       ++i;
     }
-    return (unsigned int)v9;
+    return v9;
   }
   else
   {

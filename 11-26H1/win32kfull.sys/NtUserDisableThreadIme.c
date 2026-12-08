@@ -12,53 +12,52 @@
 
 __int64 __fastcall NtUserDisableThreadIme(unsigned int a1)
 {
-  int v2; // edx
-  int v3; // ecx
-  __int64 v4; // r8
-  __int64 v5; // rdx
-  struct tagWND *v6; // rcx
-  __int64 v7; // rbx
-  struct tagTHREADINFO *v9; // rax
-  struct tagTHREADINFO *v10; // rdi
-  struct tagTHREADINFO *v11; // rax
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 v4; // rdx
+  struct tagWND *v5; // rcx
+  __int64 v6; // rbx
+  struct tagTHREADINFO *v8; // rax
+  struct tagTHREADINFO *v9; // rdi
+  struct tagTHREADINFO *v10; // rax
 
   EnterCrit(0LL, 0LL);
-  if ( (**(_DWORD **)(W32GetUserSessionState(v3, v2, v4) + 21040) & 4) == 0 )
+  if ( (**(_DWORD **)(W32GetUserSessionState(v3, v2) + 21040) & 4) == 0 )
   {
     UserSetLastError(120);
-    v7 = 0LL;
+    v6 = 0LL;
     goto LABEL_3;
   }
-  v9 = PtiCurrent();
-  v10 = v9;
+  v8 = PtiCurrent();
+  v9 = v8;
   if ( a1 == -1 )
   {
-    UserDisableImeForProcess(*((struct tagPROCESSINFO **)v9 + 57));
+    UserDisableImeForProcess(*((struct tagPROCESSINFO **)v8 + 57));
     goto LABEL_8;
   }
-  v7 = 0LL;
+  v6 = 0LL;
   if ( !a1 )
   {
-    _InterlockedOr((volatile signed __int32 *)v9 + 130, 0x2000000u);
-    v6 = (struct tagWND *)*((_QWORD *)v9 + 102);
-    if ( v6 )
+    _InterlockedOr((volatile signed __int32 *)v8 + 130, 0x2000000u);
+    v5 = (struct tagWND *)*((_QWORD *)v8 + 102);
+    if ( v5 )
     {
-      xxxDestroyWindow(v6);
+      xxxDestroyWindow(v5);
     }
     goto LABEL_8;
   }
-  v11 = (struct tagTHREADINFO *)PtiFromThreadId(a1);
-  if ( v11 )
+  v10 = (struct tagTHREADINFO *)PtiFromThreadId(a1);
+  if ( v10 )
   {
-    v6 = (struct tagWND *)*((_QWORD *)v10 + 57);
-    if ( *((struct tagWND **)v11 + 57) == v6 )
+    v5 = (struct tagWND *)*((_QWORD *)v9 + 57);
+    if ( *((struct tagWND **)v10 + 57) == v5 )
     {
-      UserDisableImeForThread(v11, v11 == v10);
+      UserDisableImeForThread(v10, v10 == v9);
 LABEL_8:
-      v7 = 1LL;
+      v6 = 1LL;
     }
   }
 LABEL_3:
-  UserSessionSwitchLeaveCrit(v6, v5);
-  return v7;
+  UserSessionSwitchLeaveCrit(v5, v4);
+  return v6;
 }

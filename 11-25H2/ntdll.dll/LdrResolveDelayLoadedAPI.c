@@ -30,13 +30,10 @@ PVOID LdrResolveDelayLoadedAPI(
   unsigned __int64 v14; // rax
   __int64 v15; // rax
   int v16; // eax
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  int v20; // eax
-  PVOID (__cdecl *v22)(ULONG, PDELAYLOAD_INFO); // [rsp+90h] [rbp+18h]
+  int v17; // eax
+  PVOID (__cdecl *v19)(ULONG, PDELAYLOAD_INFO); // [rsp+90h] [rbp+18h]
 
-  v22 = FailureDllHook;
+  v19 = FailureDllHook;
   v9 = 0;
   ForwarderString = 0LL;
   v11 = (Flags & 0xFFFFDFFF) == 8 || (~((LdrpPolicyBits & 4 | 0x7B) << 8) & Flags) == 0;
@@ -107,7 +104,7 @@ LABEL_16:
         }
 LABEL_22:
         RtlReleaseSRWLockShared(&LdrpModuleDatatableLock);
-        FailureDllHook = v22;
+        FailureDllHook = v19;
       }
     }
     if ( v12 )
@@ -145,13 +142,13 @@ LABEL_22:
                                       Flags);
           if ( ForwarderString )
           {
-            if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(v18, v17, v19) )
+            if ( LdrControlFlowGuardEnforcedWithExportSuppression() )
             {
-              v20 = LdrpUnsuppressAddressTakenIat(
+              v17 = LdrpUnsuppressAddressTakenIat(
                       (char *)ParentModuleBase,
                       (int)ThunkAddress - (int)ParentModuleBase,
                       (int)ThunkAddress - (int)ParentModuleBase);
-              if ( v20 < 0 )
+              if ( v17 < 0 )
               {
                 LdrpLogInternal(
                   (__int64)"minkernel\\ldr\\ldrdload.c",
@@ -161,7 +158,7 @@ LABEL_22:
                   "LdrResolveDelayLoadedAPI:Unable to unsuppress the export suppressed functions that are imported in the"
                   " DLL based at 0x%p.Status = 0x%x\n",
                   (char)ParentModuleBase,
-                  v20);
+                  v17);
               }
             }
           }

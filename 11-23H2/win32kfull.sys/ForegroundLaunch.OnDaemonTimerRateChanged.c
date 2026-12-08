@@ -20,19 +20,17 @@ void __fastcall ForegroundLaunch::OnDaemonTimerRateChanged(int a1)
   int v4; // r9d
   char v5; // dl
   char v6; // dl
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  int v9; // r9d
-  char v10; // dl
-  __int64 v11; // [rsp+40h] [rbp-78h]
-  __int64 v12; // [rsp+48h] [rbp-70h]
-  __int64 v13; // [rsp+50h] [rbp-68h]
+  int v7; // r9d
+  char v8; // dl
+  __int64 v9; // [rsp+40h] [rbp-78h]
+  __int64 v10; // [rsp+48h] [rbp-70h]
+  __int64 v11; // [rsp+50h] [rbp-68h]
   PVOID Object; // [rsp+60h] [rbp-58h] BYREF
-  unsigned int v15; // [rsp+68h] [rbp-50h]
-  __int64 v16; // [rsp+80h] [rbp-38h]
-  PULONG_PTR v17; // [rsp+C8h] [rbp+10h] BYREF
+  int v13; // [rsp+68h] [rbp-50h]
+  __int64 v14; // [rsp+80h] [rbp-38h]
+  PULONG_PTR v15; // [rsp+C8h] [rbp+10h] BYREF
 
-  CAutoPushLockEx::CAutoPushLockEx((CAutoPushLockEx *)&v17, (struct _EX_PUSH_LOCK *)&qword_1C0365628);
+  CAutoPushLockEx::CAutoPushLockEx((CAutoPushLockEx *)&v15, (struct _EX_PUSH_LOCK *)&qword_1C0365628);
   byte_1C035F1A4 = a1 != 2;
   if ( a1 == 2 )
   {
@@ -56,7 +54,7 @@ void __fastcall ForegroundLaunch::OnDaemonTimerRateChanged(int a1)
         }
         if ( v5 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          LODWORD(v13) = v2[3];
+          LODWORD(v11) = v2[3];
           WPP_RECORDER_AND_TRACE_SF_Ddd(
             WPP_GLOBAL_Control->Logger,
             v5,
@@ -68,7 +66,7 @@ void __fastcall ForegroundLaunch::OnDaemonTimerRateChanged(int a1)
             (LPGUID)&WPP_61c26a9f6da9378abf1f04fdf8202002_Traceguids,
             *v2,
             v4,
-            v13);
+            v11);
         }
         if ( v2[3] == 1 )
         {
@@ -80,7 +78,7 @@ void __fastcall ForegroundLaunch::OnDaemonTimerRateChanged(int a1)
           }
           if ( v6 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            LODWORD(v11) = *v2;
+            LODWORD(v9) = *v2;
             WPP_RECORDER_AND_TRACE_SF_D(
               WPP_GLOBAL_Control->Logger,
               v6,
@@ -90,10 +88,10 @@ void __fastcall ForegroundLaunch::OnDaemonTimerRateChanged(int a1)
               2u,
               0x21u,
               (GUID *)&WPP_61c26a9f6da9378abf1f04fdf8202002_Traceguids,
-              v11);
+              v9);
           }
-          v15 = LockProcessByClientId(*(void **)v2, (PEPROCESS *)&Object);
-          if ( HmgLockResultBase<META>::operator bool(&Object, v7, v8, v15) )
+          v13 = LockProcessByClientId(*(void **)v2, (PEPROCESS *)&Object);
+          if ( HmgLockResultBase<META>::operator bool(&Object) )
           {
             PsSetProcessPriorityByClass((__int64)Object, 0LL);
           }
@@ -101,25 +99,25 @@ void __fastcall ForegroundLaunch::OnDaemonTimerRateChanged(int a1)
           {
             if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
               || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
-              || (v10 = 1, WPP_GLOBAL_Control->Level < 4u) )
+              || (v8 = 1, WPP_GLOBAL_Control->Level < 4u) )
             {
-              v10 = 0;
+              v8 = 0;
             }
-            if ( v10 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+            if ( v8 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
             {
-              LODWORD(v12) = v9;
-              LODWORD(v11) = *v2;
+              LODWORD(v10) = v7;
+              LODWORD(v9) = *v2;
               WPP_RECORDER_AND_TRACE_SF_DD(
                 WPP_GLOBAL_Control->Logger,
-                v10,
+                v8,
                 *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
                 gFullLog,
                 4u,
                 2u,
                 0x22u,
                 (GUID *)&WPP_61c26a9f6da9378abf1f04fdf8202002_Traceguids,
-                v11,
-                v12);
+                v9,
+                v10);
             }
           }
           if ( Object )
@@ -128,7 +126,7 @@ void __fastcall ForegroundLaunch::OnDaemonTimerRateChanged(int a1)
           }
         }
         *(_OWORD *)v2 = 0LL;
-        v16 = 0LL;
+        v14 = 0LL;
         *((_QWORD *)v2 + 2) = 0LL;
       }
       v2 += 6;
@@ -136,5 +134,5 @@ void __fastcall ForegroundLaunch::OnDaemonTimerRateChanged(int a1)
     }
     while ( v3 );
   }
-  NSInstrumentation::CAutoExclusiveCReaderWriterLock<NSInstrumentation::CPlatformReaderWriterLock>::~CAutoExclusiveCReaderWriterLock<NSInstrumentation::CPlatformReaderWriterLock>(&v17);
+  NSInstrumentation::CAutoExclusiveCReaderWriterLock<NSInstrumentation::CPlatformReaderWriterLock>::~CAutoExclusiveCReaderWriterLock<NSInstrumentation::CPlatformReaderWriterLock>(&v15);
 }

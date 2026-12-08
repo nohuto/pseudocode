@@ -21,9 +21,6 @@ void __fastcall VfInitSystemNoRebootNeeded(__int64 a1, int a2)
 {
   int v3; // edi
   int v4; // eax
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
 
   v3 = KernelVerifier;
   if ( !ViFullyInitialized )
@@ -64,7 +61,7 @@ void __fastcall VfInitSystemNoRebootNeeded(__int64 a1, int a2)
       VfPoolInitPhase1();
       VfSettingsMiscellaneousChecksInitPhase1();
       VfPendingInitPhase1();
-      IoVerifierInit(MmVerifierData, v5, v6, v7);
+      IoVerifierInit(MmVerifierData);
       PsSetCreateProcessNotifyRoutine((PCREATE_PROCESS_NOTIFY_ROUTINE)ViCreateProcessCallback, 0);
       ViFaultsProcessNotifyRoutineSet = 1;
     }

@@ -112,7 +112,7 @@ LABEL_9:
       {
         goto LABEL_8;
       }
-      CurrentProcessorColor = MmGetCurrentProcessorColor(v17);
+      CurrentProcessorColor = MmGetCurrentProcessorColor();
       PoolMm = (__int64 *)ExAllocatePoolMm(256LL, v18 + 12, 1918003533LL, CurrentProcessorColor | 0x80000000);
       *v22 = PoolMm;
       if ( !PoolMm )

@@ -24,7 +24,7 @@ __int64 __fastcall MiInitializeApiSets(__int64 a1)
   MappedBase = 0LL;
   Section = 0LL;
   ViewSize = *(unsigned int *)(v1 + 2728);
-  result = MmCreateSection(&Section, 983071LL, 0LL, (__int64 *)&ViewSize, 4u, 0x8000000, 0LL, 0LL);
+  result = MmCreateSection(&Section, 983071LL, 0LL, (__int64 *)&ViewSize, 4, 0x8000000, 0LL, 0LL);
   if ( (int)result >= 0 )
   {
     v4 = Section;

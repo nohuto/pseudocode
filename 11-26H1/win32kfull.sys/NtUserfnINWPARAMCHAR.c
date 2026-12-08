@@ -17,36 +17,35 @@ __int64 __fastcall NtUserfnINWPARAMCHAR(
         char a6,
         int a7)
 {
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 UserSessionState; // rax
-  CHAR v15[24]; // [rsp+30h] [rbp-18h] BYREF
-  __int64 v16; // [rsp+60h] [rbp+18h] BYREF
+  CHAR v14[24]; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v15; // [rsp+60h] [rbp+18h] BYREF
 
-  v16 = a3;
+  v15 = a3;
   PtiCurrent();
   if ( a7 )
   {
     if ( a2 == 47 || a2 == 288 )
     {
-      *(_QWORD *)v15 = (unsigned __int16)v16;
-      RtlMBMessageWParamCharToWCS(a2, v15);
-      v11 = WORD1(v16) << 16;
-      v16 = v11 | *(unsigned __int16 *)v15;
+      *(_QWORD *)v14 = (unsigned __int16)v15;
+      RtlMBMessageWParamCharToWCS(a2, v14);
+      v11 = WORD1(v15) << 16;
+      v15 = (int)(v11 | *(unsigned __int16 *)v14);
     }
     else
     {
-      RtlMBMessageWParamCharToWCS(a2, (CHAR *)&v16);
+      RtlMBMessageWParamCharToWCS(a2, (CHAR *)&v15);
     }
   }
-  UserSessionState = W32GetUserSessionState(v11, v10, v12);
+  UserSessionState = W32GetUserSessionState(v11, v10);
   return (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, __int64, __int64))(UserSessionState
                                                                                + 8LL * ((a6 + 6) & 0x1F)
                                                                                + 72184))(
            a1,
            a2,
-           v16,
+           v15,
            a4,
            a5);
 }

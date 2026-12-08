@@ -27,15 +27,15 @@ __int64 __fastcall xxxCallMouseHook(unsigned int a1, unsigned int *a2, int a3)
     RegularHookDispatchUIPIState::Guard::Guard((__int64)v12);
     v7 = PtiCurrent();
     RegularHookDispatchUIPIState::CaptureOriginalInputTarget((__int64)v7 + 1648, *((_QWORD *)v7 + 58) + 296LL);
-    Valid = PhkFirstValid((__int64)v7, 7);
-    LOBYTE(v6) = xxxCallHook2WithTimeoutKind(Valid, a3 == 0 ? 3 : 0, (unsigned int)v5, a2, 1u, 0) != 0;
+    Valid = PhkFirstValid((__int64)v7, 7LL);
+    LOBYTE(v6) = xxxCallHook2WithTimeoutKind(Valid, a3 == 0 ? 3 : 0, (unsigned int)v5, a2, 1, 0) != 0;
     RegularHookDispatchUIPIState::Guard::~Guard((__int64)v12);
   }
   else
   {
     v9 = PtiCurrent();
-    v10 = PhkFirstValid((__int64)v9, 7);
-    LOBYTE(v6) = xxxCallHook2WithTimeoutKind(v10, a3 == 0 ? 3 : 0, v5, a2, 1u, 0) != 0;
+    v10 = PhkFirstValid((__int64)v9, 7LL);
+    LOBYTE(v6) = xxxCallHook2WithTimeoutKind(v10, a3 == 0 ? 3 : 0, v5, a2, 1, 0) != 0;
   }
   return v6;
 }

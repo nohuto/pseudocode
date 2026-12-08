@@ -72,7 +72,7 @@ _QWORD *__fastcall ObpMarkDirectoryObjectsTemporary(_QWORD **a1, _QWORD *a2)
         v20 = (PVOID)ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ *(unsigned __int8 *)(v10 + 24) ^ (unsigned __int64)BYTE1(v10)];
         CurrentThread = KeGetCurrentThread();
         --CurrentThread->KernelApcDisable;
-        v14 = KeAbPreAcquire(v10 + 16, 0LL, 0LL);
+        v14 = KeAbPreAcquire(v10 + 16, 0LL);
         v15 = v14;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 16), 0LL) )
         {

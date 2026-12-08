@@ -18,12 +18,11 @@ _DWORD *__fastcall CSwapChainRealization::CalcSourceRect(__int64 a1)
   bool v5; // dl
   int v6; // r10d
   int v7; // r11d
-  __int64 v8; // r8
   bool DoesContain; // al
-  _DWORD *v10; // rcx
-  int v11; // eax
-  _QWORD v13[3]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v14; // [rsp+40h] [rbp+8h] BYREF
+  _DWORD *v9; // rcx
+  int v10; // eax
+  _QWORD v12[3]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v13; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = 0;
   if ( *(_BYTE *)(a1 + 312) )
@@ -33,13 +32,13 @@ _DWORD *__fastcall CSwapChainRealization::CalcSourceRect(__int64 a1)
   v3 = (int *)(a1 + 132);
   (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)(*(_QWORD *)(a1 + 264) + 120LL) + 88LL))(
     *(_QWORD *)(a1 + 264) + 120LL,
-    &v14);
+    &v13);
   v4 = *(_DWORD *)(a1 + 64) == 2;
   v5 = 0;
-  v6 = v14;
-  v7 = HIDWORD(v14);
-  v13[1] = v14;
-  v13[0] = 0LL;
+  v6 = v13;
+  v7 = HIDWORD(v13);
+  v12[1] = v13;
+  v12[0] = 0LL;
   if ( v4 )
   {
     if ( v3[2] - *v3 > 0 )
@@ -48,31 +47,28 @@ _DWORD *__fastcall CSwapChainRealization::CalcSourceRect(__int64 a1)
     }
   }
   else if ( !TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IsWellOrdered(v3)
-         || (DoesContain = TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::DoesContain(
-                             (__int64)v13,
-                             v3,
-                             v8),
+         || (DoesContain = TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::DoesContain((__int64)v12, v3),
              v5 = 1,
              !DoesContain) )
   {
     v5 = 0;
   }
-  v10 = (_DWORD *)(a1 + 296);
+  v9 = (_DWORD *)(a1 + 296);
   if ( v5 )
   {
     v1 = *(_DWORD *)(a1 + 136);
     *(_DWORD *)(a1 + 304) = *(_DWORD *)(a1 + 140);
     *(_DWORD *)(a1 + 308) = *(_DWORD *)(a1 + 144);
-    v11 = *v3;
+    v10 = *v3;
   }
   else
   {
     *(_DWORD *)(a1 + 304) = v6;
-    v11 = 0;
+    v10 = 0;
     *(_DWORD *)(a1 + 308) = v7;
   }
-  *v10 = v11;
+  *v9 = v10;
   *(_DWORD *)(a1 + 300) = v1;
   *(_BYTE *)(a1 + 312) = 1;
-  return v10;
+  return v9;
 }

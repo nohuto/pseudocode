@@ -44,7 +44,7 @@ __int64 __fastcall xxxSendMinRectMessages(unsigned __int64 *a1, unsigned int *a2
   v14 = 0LL;
   if ( ((*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(**(_QWORD **)(gptiCurrent + 472LL) + 16LL)) & 0x800) != 0 )
   {
-    xxxCallHook(5LL, v3, a2, 10);
+    xxxCallHook(5, v3, a2, 10);
     v2 = 1;
   }
   v4 = *(_QWORD *)(gptiCurrent + 472LL);

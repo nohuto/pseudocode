@@ -75,7 +75,7 @@ _UNKNOWN **__fastcall RIMDevChangeDoUsermodeCallback(__int64 a1)
             }
             xxxClientRimDevCallback(
               *(_DWORD *)a1,
-              *(unsigned int *)(a1 + 4),
+              *(_DWORD *)(a1 + 4),
               *(_DWORD *)(a1 + 8),
               *(_QWORD *)(v4 + 72),
               v10,

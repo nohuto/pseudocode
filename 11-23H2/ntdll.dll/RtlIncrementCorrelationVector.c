@@ -14,36 +14,33 @@
 
 DWORD RtlIncrementCorrelationVector(PCORRELATION_VECTOR CorrelationVector)
 {
-  __int64 v1; // rdx
-  __int64 v2; // r8
   int CorrelationVectorBufferLength; // ebp
-  PCORRELATION_VECTOR v5; // rcx
-  __int64 v6; // rdx
-  int v7; // ebx
+  PCORRELATION_VECTOR v3; // rcx
+  int v4; // ebx
   int CorrelationVectorLastDotPosition; // eax
-  int v9; // esi
-  CHAR *v10; // rdi
-  int v11; // eax
-  int v13; // [rsp+30h] [rbp-28h] BYREF
+  int v6; // esi
+  CHAR *v7; // rdi
+  int v8; // eax
+  int v10; // [rsp+30h] [rbp-28h] BYREF
   char Buffer[16]; // [rsp+38h] [rbp-20h] BYREF
 
-  v13 = 0;
-  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength(CorrelationVector, v1, v2);
-  v7 = RtlValidateCorrelationVector(v5);
-  if ( v7 >= 0 )
+  v10 = 0;
+  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength(CorrelationVector);
+  v4 = RtlValidateCorrelationVector(v3);
+  if ( v4 >= 0 )
   {
-    CorrelationVectorLastDotPosition = RtlpGetCorrelationVectorLastDotPosition(CorrelationVector, v6);
-    v9 = CorrelationVectorLastDotPosition;
+    CorrelationVectorLastDotPosition = RtlpGetCorrelationVectorLastDotPosition(CorrelationVector);
+    v6 = CorrelationVectorLastDotPosition;
     if ( CorrelationVectorLastDotPosition >= 0
-      && (v10 = &CorrelationVector->Vector[CorrelationVectorLastDotPosition], sscanf_s(v10 + 1, "%d", &v13) == 1)
-      && (++v13, v11 = snprintf_s(Buffer, 0xCuLL, 0xCuLL, "%d", v13), v11 < CorrelationVectorBufferLength - v9 - 2) )
+      && (v7 = &CorrelationVector->Vector[CorrelationVectorLastDotPosition], sscanf_s(v7 + 1, "%d", &v10) == 1)
+      && (++v10, v8 = snprintf_s(Buffer, 0xCuLL, 0xCuLL, "%d", v10), v8 < CorrelationVectorBufferLength - v6 - 2) )
     {
-      strcpy_s(v10 + 1, v11 + 1, Buffer);
+      strcpy_s(v7 + 1, v8 + 1, Buffer);
     }
     else
     {
       return -2147483643;
     }
   }
-  return v7;
+  return v4;
 }

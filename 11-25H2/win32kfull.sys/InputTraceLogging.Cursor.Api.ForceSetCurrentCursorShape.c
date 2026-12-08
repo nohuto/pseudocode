@@ -13,33 +13,31 @@
 void __fastcall InputTraceLogging::Cursor::Api::ForceSetCurrentCursorShape(char a1)
 {
   bool v2; // bl
-  __int64 v3; // rdx
-  __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  char v7; // [rsp+58h] [rbp+10h] BYREF
-  bool v8; // [rsp+60h] [rbp+18h] BYREF
-  char v9; // [rsp+68h] [rbp+20h] BYREF
+  __int64 v3; // r8
+  __int64 v4; // r9
+  char v5; // [rsp+58h] [rbp+10h] BYREF
+  bool v6; // [rsp+60h] [rbp+18h] BYREF
+  char v7; // [rsp+68h] [rbp+20h] BYREF
 
   if ( InputTraceLogging::Enabled(8, 0) )
   {
     v2 = IS_USERCRIT_OWNED_AT_ALL();
-    IS_USERCRIT_OWNED_EXCLUSIVE(v4, v3);
+    IS_USERCRIT_OWNED_EXCLUSIVE();
     if ( (unsigned int)dword_1403BFC60 > 4 )
     {
       if ( tlgKeywordOn((__int64)&dword_1403BFC60, 8LL) )
       {
-        v7 = v6;
-        v8 = v2;
-        v9 = a1;
+        v5 = v4;
+        v6 = v2;
+        v7 = a1;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>>(
           (__int64)&dword_1403BFC60,
           byte_14038D22F,
-          v5,
-          v6,
-          (__int64)&v9,
-          (__int64)&v8,
-          (__int64)&v7);
+          v3,
+          v4,
+          (__int64)&v7,
+          (__int64)&v6,
+          (__int64)&v5);
       }
     }
   }

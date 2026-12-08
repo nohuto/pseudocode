@@ -22,7 +22,7 @@ _QWORD *__fastcall wil::cloud_store::validate_cloud_store_data_reference<Windows
 
   if ( a2 )
   {
-    v4 = (_WORD *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2, 0LL);
+    v4 = (_WORD *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
     if ( *v4 == v6 )
     {
       wil::details::in1diag3::_FailFast_Unexpected(

@@ -7,38 +7,38 @@
  *     DwmAsyncCreateDCompositionVisualBitmapForHwnd
  */
 
-void __fastcall CHwndBitmapProp::ReNotifyDwm(struct tagWND *a1, __int64 a2, __int64 a3)
+void __fastcall CHwndBitmapProp::ReNotifyDwm(struct tagWND *a1)
 {
-  __int64 v3; // rbx
-  __int64 v4; // rdi
+  __int64 v1; // rbx
+  __int64 v2; // rdi
+  __int64 v3; // rcx
+  __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  __int64 *v8; // rax
-  __int64 v9; // rsi
-  void *v10; // rax
-  __int64 v11; // [rsp+38h] [rbp+10h] BYREF
-  __int64 v12; // [rsp+40h] [rbp+18h] BYREF
+  __int64 *v6; // rax
+  __int64 v7; // rsi
+  void *v8; // rax
+  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v10; // [rsp+40h] [rbp+18h] BYREF
 
-  v3 = 0LL;
-  v11 = 0LL;
-  v12 = 0LL;
-  if ( CWindowProp::GetProp<CHwndBitmapProp>((__int64)a1, &v11, a3) )
+  v1 = 0LL;
+  v9 = 0LL;
+  v10 = 0LL;
+  if ( CWindowProp::GetProp<CHwndBitmapProp>((__int64)a1, &v9) )
   {
-    v4 = v11;
-    v5 = *(_QWORD *)(v11 + 24);
-    if ( v5 )
+    v2 = v9;
+    v3 = *(_QWORD *)(v9 + 24);
+    if ( v3 )
     {
-      if ( (int)CompositionObject::OpenDwmHandle(v5, (__int64)&v12) >= 0 )
+      if ( (int)CompositionObject::OpenDwmHandle(v3, (__int64)&v10) >= 0 )
       {
-        v8 = *(__int64 **)(v4 + 16);
-        v9 = v12;
-        if ( v8 )
+        v6 = *(__int64 **)(v2 + 16);
+        v7 = v10;
+        if ( v6 )
         {
-          v3 = *v8;
+          v1 = *v6;
         }
-        v10 = (void *)ReferenceDwmApiPort(v7, v6);
-        DwmAsyncCreateDCompositionVisualBitmapForHwnd(v10, v3, v9);
+        v8 = (void *)ReferenceDwmApiPort(v5, v4);
+        DwmAsyncCreateDCompositionVisualBitmapForHwnd(v8, v1, v7);
       }
     }
   }

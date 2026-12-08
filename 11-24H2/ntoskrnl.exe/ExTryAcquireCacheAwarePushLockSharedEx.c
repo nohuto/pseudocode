@@ -28,7 +28,7 @@ unsigned __int64 __fastcall ExTryAcquireCacheAwarePushLockSharedEx(
   }
   else
   {
-    v4 = KeAbPreAcquire(BugCheckParameter2, 0LL, 1LL);
+    v4 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   }
   v5 = !_InterlockedCompareExchange64(v3, 17LL, 0LL) || ExfTryAcquirePushLockSharedEx((signed __int64 *)v3, 2);
   if ( v4 )

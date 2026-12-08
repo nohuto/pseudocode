@@ -10,7 +10,7 @@
  *     PciWriteSlotConfig
  */
 
-unsigned __int16 __fastcall PciSetDeviceAcsScenarios(__int64 a1, char a2, char a3)
+__int16 __fastcall PciSetDeviceAcsScenarios(__int64 a1, char a2, char a3)
 {
   __int64 v4; // r14
   __int64 v5; // r15
@@ -27,13 +27,13 @@ unsigned __int16 __fastcall PciSetDeviceAcsScenarios(__int64 a1, char a2, char a
   unsigned int v16; // edx
   __int64 v17; // rcx
   unsigned int v18; // r9d
-  unsigned __int16 v19; // dx
-  __int64 v20; // rcx
+  __int16 v19; // dx
+  __int16 v20; // cx
   __int16 v21; // ax
   bool ShouldSkipAcsSourceValidationForAssignedDevice; // al
-  unsigned __int16 v23; // cx
+  __int16 v23; // cx
   __int16 v24; // cx
-  unsigned __int16 result; // ax
+  __int16 result; // ax
   __int64 v26; // rcx
   int v27; // r8d
   unsigned int v28; // r8d
@@ -44,7 +44,7 @@ unsigned __int16 __fastcall PciSetDeviceAcsScenarios(__int64 a1, char a2, char a
   unsigned int v33; // edx
   __int64 v34; // rcx
   unsigned int v35; // r9d
-  unsigned __int16 v37; // [rsp+80h] [rbp+50h] BYREF
+  __int16 v37; // [rsp+80h] [rbp+50h] BYREF
   __int16 v38; // [rsp+88h] [rbp+58h] BYREF
 
   v38 = 0;
@@ -87,26 +87,26 @@ unsigned __int16 __fastcall PciSetDeviceAcsScenarios(__int64 a1, char a2, char a
     PciReadDeviceConfig(*(_QWORD *)(a1 + 8), (unsigned __int8 *)&v38, v10, 2u);
   }
   v19 = 0;
-  v20 = 0LL;
+  v20 = 0;
   v21 = 0;
   if ( (a3 & 1) != 0 )
   {
     v19 = (8 * (CpuVendor != 2)) | 4;
     v37 = v19;
-    if ( v8 == 4 || (v20 = v19, v21 = (8 * (CpuVendor != 2)) | 4, v8 == 6) )
+    if ( v8 == 4 || (v20 = (8 * (CpuVendor != 2)) | 4, v21 = v20, v8 == 6) )
     {
-      ShouldSkipAcsSourceValidationForAssignedDevice = PciShouldSkipAcsSourceValidationForAssignedDevice(v20);
+      ShouldSkipAcsSourceValidationForAssignedDevice = PciShouldSkipAcsSourceValidationForAssignedDevice();
       v23 = v37;
       if ( !ShouldSkipAcsSourceValidationForAssignedDevice )
       {
         v23 = v37 | 1;
       }
-      LOWORD(v20) = v23 & 0xFCEF | 0x210;
+      v20 = v23 & 0xFCEF | 0x210;
       v19 = v20;
       v21 = v20;
       if ( v8 == 6 )
       {
-        LOWORD(v20) = v20 & 0xE3FF | 0x1800;
+        v20 = v20 & 0xE3FF | 0x1800;
         v19 = v20;
         v21 = v20;
       }
@@ -119,15 +119,15 @@ unsigned __int16 __fastcall PciSetDeviceAcsScenarios(__int64 a1, char a2, char a
     {
       v24 = 12;
     }
-    LOWORD(v20) = v19 & 0xFFF7 | v24;
+    v20 = v19 & 0xFFF7 | v24;
     if ( v8 == 4 || (v21 = v20, v8 == 6) )
     {
       v21 = v20 | 0x210;
-      LOWORD(v20) = v20 | 0x210;
+      v20 |= 0x210u;
       if ( v8 == 6 )
       {
         v21 = v21 & 0xE3FF | 0x1800;
-        LOWORD(v20) = v21;
+        v20 = v21;
       }
     }
   }

@@ -41,7 +41,7 @@ void __fastcall InputTraceLogging::Delivery::PostInputMessage(const struct tagQM
 
   v2 = *((unsigned int *)a1 + 6);
   v3 = a1;
-  if ( (unsigned int)(v2 - 577) <= 3 || IsPointerInputClientMessage(v2, a2) )
+  if ( (unsigned int)(v2 - 577) <= 3 || IsPointerInputClientMessage(v2) )
   {
     if ( (unsigned int)dword_1403BFC60 > 4
       && (qword_1403BFC70 & 0x10) != 0

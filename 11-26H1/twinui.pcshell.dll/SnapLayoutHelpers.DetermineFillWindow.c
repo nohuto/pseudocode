@@ -37,52 +37,49 @@ __int64 __fastcall SnapLayoutHelpers::DetermineFillWindow(
   __int64 v18; // r8
   const char *v19; // r9
   unsigned int AnchorLocationsFromRegion; // r14d
-  __int64 v21; // rdx
-  SnapLayoutHelpers *v23; // rax
-  const struct SnapLayoutHelpers::FillCandidate *v24; // r8
-  const enum SnapLayoutHelpers::FillRule *v25; // r9
-  char v26; // bl
-  __int64 *v27; // rbx
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 *v30; // rcx
-  __int64 *v31; // rsi
-  unsigned int BorderAnchors; // eax
-  __int64 v34; // r8
-  int v35; // eax
-  char v36; // r8
-  int v37; // edx
-  SnapLayoutHelpers *v38; // rax
-  const struct SnapLayoutHelpers::FillCandidate *v39; // r8
-  const enum SnapLayoutHelpers::FillRule *v40; // r9
-  bool v41; // bl
-  __int64 v42; // rdx
-  __int64 v43; // rcx
-  SnapLayoutHelpers *v44; // rax
-  const struct SnapLayoutHelpers::FillCandidate *v45; // r8
-  const enum SnapLayoutHelpers::FillRule *v46; // r9
-  char v47; // bl
-  __int64 v48; // rdx
-  __int64 v49; // rcx
-  __int64 v50; // [rsp+20h] [rbp-71h] BYREF
-  __int64 v51; // [rsp+28h] [rbp-69h]
-  __int64 v52; // [rsp+30h] [rbp-61h] BYREF
-  __int64 v53; // [rsp+38h] [rbp-59h] BYREF
-  __int64 v54[2]; // [rsp+40h] [rbp-51h] BYREF
-  _BYTE v55[16]; // [rsp+50h] [rbp-41h] BYREF
-  __int64 v56[2]; // [rsp+60h] [rbp-31h] BYREF
-  _BYTE v57[16]; // [rsp+70h] [rbp-21h] BYREF
-  __int64 v58[2]; // [rsp+80h] [rbp-11h] BYREF
-  _BYTE v59[64]; // [rsp+90h] [rbp-1h] BYREF
-  __int64 v60; // [rsp+E8h] [rbp+57h] BYREF
-  unsigned __int8 (__fastcall *v61)(_QWORD, _QWORD, char *); // [rsp+F8h] [rbp+67h]
+  SnapLayoutHelpers *v22; // rax
+  const struct SnapLayoutHelpers::FillCandidate *v23; // r8
+  const enum SnapLayoutHelpers::FillRule *v24; // r9
+  char v25; // bl
+  __int64 *v26; // rbx
+  __int64 v27; // rdx
+  __int64 v28; // rcx
+  __int64 *v29; // rcx
+  __int64 *v30; // rsi
+  int BorderAnchors; // eax
+  char v33; // r8
+  int v34; // edx
+  SnapLayoutHelpers *v35; // rax
+  const struct SnapLayoutHelpers::FillCandidate *v36; // r8
+  const enum SnapLayoutHelpers::FillRule *v37; // r9
+  bool v38; // bl
+  __int64 v39; // rdx
+  __int64 v40; // rcx
+  SnapLayoutHelpers *v41; // rax
+  const struct SnapLayoutHelpers::FillCandidate *v42; // r8
+  const enum SnapLayoutHelpers::FillRule *v43; // r9
+  char v44; // bl
+  __int64 v45; // rdx
+  __int64 v46; // rcx
+  __int64 v47; // [rsp+20h] [rbp-71h] BYREF
+  __int64 v48; // [rsp+28h] [rbp-69h]
+  __int64 v49; // [rsp+30h] [rbp-61h] BYREF
+  __int64 v50; // [rsp+38h] [rbp-59h] BYREF
+  __int64 v51[2]; // [rsp+40h] [rbp-51h] BYREF
+  _BYTE v52[16]; // [rsp+50h] [rbp-41h] BYREF
+  __int64 v53[2]; // [rsp+60h] [rbp-31h] BYREF
+  _BYTE v54[16]; // [rsp+70h] [rbp-21h] BYREF
+  __int64 v55[2]; // [rsp+80h] [rbp-11h] BYREF
+  _BYTE v56[64]; // [rsp+90h] [rbp-1h] BYREF
+  __int64 v57; // [rsp+E8h] [rbp+57h] BYREF
+  unsigned __int8 (__fastcall *v58)(_QWORD, _QWORD, char *); // [rsp+F8h] [rbp+67h]
 
-  v61 = a4;
+  v58 = a4;
   v9 = a1;
   v10 = 0;
   a6 = 0;
-  v53 = 0LL;
-  v52 = 0LL;
+  v50 = 0LL;
+  v49 = 0LL;
   v11 = a7;
   v12 = *a7;
   *a7 = 0LL;
@@ -91,20 +88,20 @@ __int64 __fastcall SnapLayoutHelpers::DetermineFillWindow(
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
   }
   v11[1] = 0LL;
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v52);
-  v50 = 0LL;
-  v51 = 0LL;
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v49);
+  v47 = 0LL;
+  v48 = 0LL;
   v13 = *(__int64 **)a2;
   a5 = (__int64 *)(*(_QWORD *)a2 + 8LL * *(_QWORD *)(a2 + 8));
   if ( v13 == a5 )
   {
     goto LABEL_50;
   }
-  v14 = v61;
+  v14 = v58;
   do
   {
     v15 = *v13;
-    v60 = v15;
+    v57 = v15;
     if ( v15 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 8LL))(v15);
@@ -112,48 +109,48 @@ __int64 __fastcall SnapLayoutHelpers::DetermineFillWindow(
     v16 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v15 + 72LL))(v15);
     AnchorLocationsFromRegion = SnapLayoutHelpers::GetAnchorLocationsFromRegion(v16, v17, v18, v19);
     wil::com_ptr_t<TaskViewFrame,wil::err_exception_policy>::com_ptr_t<TaskViewFrame,wil::err_exception_policy>(
-      &v52,
+      &v49,
       v15);
-    v53 = 0LL;
+    v50 = 0LL;
     if ( (_DWORD)v9 == AnchorLocationsFromRegion )
     {
       if ( !(_DWORD)v9 || ((v9 - 1) & v9) != 0 )
       {
 LABEL_13:
-        if ( !v14((unsigned int)v9, AnchorLocationsFromRegion, (char *)&v53 + 4)
-          || !a3(HIDWORD(v53))
-          || (v23 = (SnapLayoutHelpers *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v52, (__int64)v58, 3),
+        if ( !v14((unsigned int)v9, AnchorLocationsFromRegion, (char *)&v50 + 4)
+          || !a3(HIDWORD(v50))
+          || (v22 = (SnapLayoutHelpers *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v49, (__int64)v55, 3),
               v10 |= 4u,
               a6 = v10,
-              v26 = 1,
+              v25 = 1,
               !SnapLayoutHelpers::IsBetterFillCandidate(
+                 v22,
+                 (const struct SnapLayoutHelpers::FillCandidate *)&v47,
                  v23,
-                 (const struct SnapLayoutHelpers::FillCandidate *)&v50,
-                 v24,
-                 v25)) )
+                 v24)) )
         {
-          v26 = 0;
+          v25 = 0;
         }
         if ( (v10 & 4) != 0 )
         {
           v10 &= ~4u;
-          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v58);
+          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v55);
         }
-        if ( v26 )
+        if ( v25 )
         {
-          v27 = (__int64 *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v52, (__int64)v59, 3);
-          v28 = *v27;
-          *v27 = 0LL;
-          v29 = v50;
-          v50 = v28;
-          if ( v29 )
+          v26 = (__int64 *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v49, (__int64)v56, 3);
+          v27 = *v26;
+          *v26 = 0LL;
+          v28 = v47;
+          v47 = v27;
+          if ( v28 )
           {
-            (*(void (__fastcall **)(__int64))(*(_QWORD *)v29 + 16LL))(v29);
+            (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 16LL))(v28);
           }
-          v30 = (__int64 *)v59;
+          v29 = (__int64 *)v56;
 LABEL_23:
-          v51 = v27[1];
-          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v30);
+          v48 = v26[1];
+          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v29);
           goto LABEL_24;
         }
         goto LABEL_24;
@@ -161,103 +158,100 @@ LABEL_23:
     }
     else
     {
-      BorderAnchors = SnapLayoutHelpers::GetBorderAnchors(
-                        AnchorLocationsFromRegion,
-                        v21,
-                        (unsigned int)v9 & AnchorLocationsFromRegion);
-      v35 = SnapLayoutHelpers::GetBorderAnchors(v9, BorderAnchors, v34);
-      if ( (v37 & v35) == 0 || (v36 & 0xA) != 0 && (v36 & 5) != 0 )
+      SnapLayoutHelpers::GetBorderAnchors(AnchorLocationsFromRegion);
+      BorderAnchors = SnapLayoutHelpers::GetBorderAnchors(v9);
+      if ( (v34 & BorderAnchors) == 0 || (v33 & 0xA) != 0 && (v33 & 5) != 0 )
       {
         goto LABEL_13;
       }
     }
-    v41 = 0;
-    if ( v14((unsigned int)v9, AnchorLocationsFromRegion, (char *)&v53 + 4) )
+    v38 = 0;
+    if ( v14((unsigned int)v9, AnchorLocationsFromRegion, (char *)&v50 + 4) )
     {
-      if ( a3(HIDWORD(v53)) )
+      if ( a3(HIDWORD(v50)) )
       {
-        v38 = (SnapLayoutHelpers *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v52, (__int64)v54, 1);
+        v35 = (SnapLayoutHelpers *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v49, (__int64)v51, 1);
         v10 |= 1u;
         a6 = v10;
         if ( SnapLayoutHelpers::IsBetterFillCandidate(
-               v38,
-               (const struct SnapLayoutHelpers::FillCandidate *)&v50,
-               v39,
-               v40) )
+               v35,
+               (const struct SnapLayoutHelpers::FillCandidate *)&v47,
+               v36,
+               v37) )
         {
-          v41 = 1;
+          v38 = 1;
         }
       }
     }
     if ( (v10 & 1) != 0 )
     {
       v10 &= ~1u;
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v54);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v51);
     }
-    if ( v41 )
+    if ( v38 )
     {
-      v27 = (__int64 *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v52, (__int64)v55, 1);
-      v42 = *v27;
-      *v27 = 0LL;
-      v43 = v50;
-      v50 = v42;
-      if ( v43 )
+      v26 = (__int64 *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v49, (__int64)v52, 1);
+      v39 = *v26;
+      *v26 = 0LL;
+      v40 = v47;
+      v47 = v39;
+      if ( v40 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v43 + 16LL))(v43);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v40 + 16LL))(v40);
       }
-      v30 = (__int64 *)v55;
+      v29 = (__int64 *)v52;
       goto LABEL_23;
     }
-    if ( !SnapLayoutHelpers::HasNonComplementaryEdge(v9, AnchorLocationsFromRegion, (int *)&v53 + 1)
-      || !a3(HIDWORD(v53))
-      || (v44 = (SnapLayoutHelpers *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v52, (__int64)v56, 2),
+    if ( !SnapLayoutHelpers::HasNonComplementaryEdge(v9, AnchorLocationsFromRegion, (int *)&v50 + 1)
+      || !a3(HIDWORD(v50))
+      || (v41 = (SnapLayoutHelpers *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v49, (__int64)v53, 2),
           v10 |= 2u,
           a6 = v10,
-          v47 = 1,
+          v44 = 1,
           !SnapLayoutHelpers::IsBetterFillCandidate(
-             v44,
-             (const struct SnapLayoutHelpers::FillCandidate *)&v50,
-             v45,
-             v46)) )
+             v41,
+             (const struct SnapLayoutHelpers::FillCandidate *)&v47,
+             v42,
+             v43)) )
     {
-      v47 = 0;
+      v44 = 0;
     }
     if ( (v10 & 2) != 0 )
     {
       v10 &= ~2u;
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v56);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v53);
     }
-    if ( v47 )
+    if ( v44 )
     {
-      v27 = (__int64 *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v52, (__int64)v57, 2);
-      v48 = *v27;
-      *v27 = 0LL;
-      v49 = v50;
-      v50 = v48;
-      if ( v49 )
+      v26 = (__int64 *)SnapLayoutHelpers::FillCandidate::WithRule((__int64)&v49, (__int64)v54, 2);
+      v45 = *v26;
+      *v26 = 0LL;
+      v46 = v47;
+      v47 = v45;
+      if ( v46 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v49 + 16LL))(v49);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v46 + 16LL))(v46);
       }
-      v30 = (__int64 *)v57;
+      v29 = (__int64 *)v54;
       goto LABEL_23;
     }
 LABEL_24:
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v52);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v60);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v49);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v57);
     ++v13;
   }
   while ( v13 != a5 );
-  v31 = a7;
-  if ( v50 )
+  v30 = a7;
+  if ( v47 )
   {
     wil::com_ptr_t<AppViewEventHelpers::details::ApplicationViewEventRegistration,wil::err_exception_policy>::operator=<AppViewEventHelpers::details::ApplicationViewEventRegistration,void>(
       a7,
-      &v50);
-    v31[1] = v51;
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v50);
+      &v47);
+    v30[1] = v48;
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v47);
     return 0LL;
   }
 LABEL_50:
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v50);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v47);
   return 2147500037LL;
 }

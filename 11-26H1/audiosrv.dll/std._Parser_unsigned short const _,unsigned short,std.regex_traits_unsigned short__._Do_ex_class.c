@@ -14,43 +14,38 @@
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_ex_class(
         __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        int a2)
 {
-  int v4; // edi
-  __int64 v5; // rbx
-  unsigned int v6; // esi
-  unsigned int v7; // eax
-  unsigned int v8; // r14d
-  unsigned __int16 *v9; // rbp
-  unsigned __int16 v10; // ax
-  __int64 v11; // rcx
-  __int64 v12; // r9
+  __int64 v3; // rbx
+  unsigned int v4; // esi
+  unsigned int v5; // eax
+  unsigned int v6; // r14d
+  unsigned __int16 *v7; // rbp
+  unsigned __int16 v8; // ax
+  __int64 v9; // rcx
 
-  v4 = a2;
-  v5 = a1;
-  if ( (_DWORD)a2 == 58 )
+  v3 = a1;
+  if ( a2 == 58 )
   {
-    v6 = 1;
+    v4 = 1;
   }
-  else if ( (_DWORD)a2 == 61 )
+  else if ( a2 == 61 )
   {
-    v6 = 0;
+    v4 = 0;
   }
   else
   {
-    v6 = (_DWORD)a2 != 46 ? 0xE : 0;
+    v4 = a2 != 46 ? 0xE : 0;
   }
-  v7 = *(_DWORD *)(a1 + 124);
-  v8 = 0;
-  v9 = *(unsigned __int16 **)a1;
-  if ( v7 != 58 )
+  v5 = *(_DWORD *)(a1 + 124);
+  v6 = 0;
+  v7 = *(unsigned __int16 **)a1;
+  if ( v5 != 58 )
   {
-    a1 = v7;
+    a1 = v5;
     do
     {
-      v7 = a1;
+      v5 = a1;
       if ( (_DWORD)a1 == 61 )
       {
         break;
@@ -63,66 +58,62 @@ char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_tr
       {
         break;
       }
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(v5, a2, a3, a4);
-      v7 = *(_DWORD *)(v5 + 124);
-      ++v8;
-      a1 = v7;
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(v3);
+      v5 = *(_DWORD *)(v3 + 124);
+      ++v6;
+      a1 = v5;
     }
-    while ( v7 != 58 );
+    while ( v5 != 58 );
   }
-  if ( v7 != v4 )
+  if ( v5 != a2 )
   {
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(a1, v6);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(a1, v4);
     __debugbreak();
   }
-  switch ( v4 )
+  switch ( a2 )
   {
     case ':':
-      v10 = std::_Regex_traits<unsigned short>::lookup_classname<unsigned short const *>(
-              *(_QWORD *)(v5 + 104),
-              v9,
-              *(unsigned __int16 **)v5,
-              BYTE1(*(_DWORD *)(v5 + 112)) & 1);
-      if ( !v10 )
+      v8 = std::_Regex_traits<unsigned short>::lookup_classname<unsigned short const *>(
+             *(_QWORD *)(v3 + 104),
+             v7,
+             *(unsigned __int16 **)v3,
+             BYTE1(*(_DWORD *)(v3 + 112)) & 1);
+      if ( !v8 )
       {
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v11, 1u);
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v9, 1u);
         __debugbreak();
       }
       std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_named_class(
-        v5 + 64,
-        v10,
+        v3 + 64,
+        v8,
         0);
       break;
     case '=':
-      if ( v9 == *(unsigned __int16 **)v5 )
+      if ( v7 == *(unsigned __int16 **)v3 )
       {
         std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(a1, 0);
         JUMPOUT(0x18014FC37LL);
       }
       std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_equiv(
-        v5 + 64,
-        v9,
-        *(__int16 **)v5,
-        v8);
+        v3 + 64,
+        v7,
+        *(__int16 **)v3,
+        v6);
       break;
     case '.':
-      if ( v9 == *(unsigned __int16 **)v5 )
+      if ( v7 == *(unsigned __int16 **)v3 )
       {
         std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(a1, 0);
         __debugbreak();
       }
       std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Char_to_elts(
         a1,
-        (__int16 *)v9,
-        *(__int16 **)v5,
-        v8,
-        (__int64 *)(*(_QWORD *)(v5 + 72) + 32LL));
+        (__int16 *)v7,
+        *(__int16 **)v3,
+        v6,
+        (__int64 *)(*(_QWORD *)(v3 + 72) + 32LL));
       break;
   }
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(v5, a2, a3, a4);
-  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Expect(
-           v5,
-           93LL,
-           v6,
-           v12);
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(v3);
+  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Expect(v3, 93, v4);
 }

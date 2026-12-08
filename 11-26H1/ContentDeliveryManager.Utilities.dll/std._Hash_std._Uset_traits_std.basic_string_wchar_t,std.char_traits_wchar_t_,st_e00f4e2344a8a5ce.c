@@ -23,19 +23,16 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
   __int64 result; // rax
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  unsigned __int64 v17; // [rsp+20h] [rbp-38h]
-  _QWORD v18[6]; // [rsp+28h] [rbp-30h] BYREF
+  unsigned __int64 v14; // [rsp+20h] [rbp-38h]
+  _QWORD v15[6]; // [rsp+28h] [rbp-30h] BYREF
 
-  v17 = std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Hashval(
+  v14 = std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Hashval(
           (__int64)a1,
           a3);
   v8 = (__int64 *)*std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_End(
                      a1,
-                     v18,
-                     v17);
+                     v15,
+                     v14);
   v10 = 2 * v9;
   while ( v8 != (__int64 *)a1[2][v10] )
   {
@@ -44,7 +41,7 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
     {
       if ( !std::wstring::compare((__int64)(v8 + 2), (__int64)a3) )
       {
-        std::list<std::wstring>::erase(a1, v18, (__int64 *)a4);
+        std::list<std::wstring>::erase(a1, v15, (__int64 *)a4);
         *(_QWORD *)a2 = v8;
         *(_BYTE *)(a2 + 8) = 0;
         return a2;
@@ -68,14 +65,10 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
     a1,
     a4,
     v8,
-    v17);
+    v14);
   try
   {
-    std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Check_size(
-      (__int64)a1,
-      v14,
-      v15,
-      v16);
+    std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Check_size((__int64)a1);
     *(_QWORD *)a2 = a4;
     *(_BYTE *)(a2 + 8) = 1;
     result = a2;
@@ -84,7 +77,7 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
   {
     std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::erase(
       a1,
-      v18,
+      v15,
       a4);
     throw;
   }

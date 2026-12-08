@@ -32,7 +32,7 @@ __int64 __fastcall MiApplyRequiredDriverHotPatches(__int64 a1)
   HotPatchRecord = MiFindHotPatchRecord((__int64 *)&xmmword_140E36900, 0, v8, v2, 0x8664u, 0LL, &DestinationString);
   if ( HotPatchRecord >= 0 )
   {
-    v5 = MiLoadHotPatch(&DestinationString, 0, (unsigned int *)&v8, &v7);
+    v5 = MiLoadHotPatch(&DestinationString, 0, &v8, &v7);
     RtlFreeAnsiString(&DestinationString);
     return v5;
   }

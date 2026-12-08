@@ -22,8 +22,6 @@ __int64 __fastcall MiWriteCompletePfn(ULONG_PTR BugCheckParameter2, char a2)
   unsigned __int64 *v8; // r14
   int v9; // ebp
   unsigned __int64 v10; // r9
-  __int64 v11; // r8
-  __int64 v12; // r9
 
   v2 = 0LL;
   if ( (a2 & 1) != 0 )
@@ -62,11 +60,7 @@ __int64 __fastcall MiWriteCompletePfn(ULONG_PTR BugCheckParameter2, char a2)
       && (*(_QWORD *)(BugCheckParameter2 + 24) & 0x4000000000000000LL) != 0
       && !(unsigned int)MiIsPfnCommitNotCharged(BugCheckParameter2) )
     {
-      MiReturnCommit(
-        *(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(BugCheckParameter2 + 40) >> 43) & 0x3FFLL)),
-        1uLL,
-        v11,
-        v12);
+      MiReturnCommit(*(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(BugCheckParameter2 + 40) >> 43) & 0x3FFLL)), 1uLL);
     }
     if ( (a2 & 4) != 0 )
     {

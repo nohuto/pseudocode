@@ -24,7 +24,7 @@ void __fastcall CcGetNumberOfMappedPages(__int64 a1, _QWORD *a2, _QWORD *a3)
   if ( v3 )
   {
     v6 = (signed __int64 *)(v3 + 104);
-    v7 = KeAbPreAcquire(v3 + 104, 0LL, 0LL);
+    v7 = KeAbPreAcquire(v3 + 104, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v3 + 104), 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(v3 + 104), 0, v7, v3 + 104);

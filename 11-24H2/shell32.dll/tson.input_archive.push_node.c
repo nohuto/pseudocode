@@ -41,7 +41,7 @@ LABEL_9:
   else
   {
     LOBYTE(a2) = 1;
-    tson::input_archive::consume_expected_marker(this, a2, 2147944029LL);
+    tson::input_archive::consume_expected_marker(this, a2);
     v8 = *(_QWORD *)(v6 + 136);
     if ( v8 < 0x19 )
     {

@@ -104,7 +104,7 @@ __int64 __fastcall UdpConnectRedirect(__int64 a1, unsigned __int64 a2)
                                           v14);
     if ( UdpConnectRedirectCallbackContext != 259 )
     {
-      UdpConnectRedirectCallback(v15, UdpConnectRedirectCallbackContext, v14[0], (__int64)a, v18, v16);
+      UdpConnectRedirectCallback(v15, UdpConnectRedirectCallbackContext, v14[0], (__int64)a, v18);
       return 259;
     }
   }

@@ -70,7 +70,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP::Allocate(
   {
     v36 = 0;
   }
-  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v34, 8004LL);
+  DXGETWPROFILER_BASE::PushProfilerEntry();
   v12 = v9;
   WdLogSingleEntry3(4LL, (__int64)this, a2, v9);
   BlockAndRange = VIDMM_RECYCLE_HEAP::LookupSufficientRange((VIDMM_RECYCLE_HEAP *)this, a2, v9, a8);

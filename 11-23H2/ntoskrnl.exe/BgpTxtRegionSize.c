@@ -27,13 +27,13 @@ __int64 __fastcall BgpTxtRegionSize(__int64 a1)
   v3 = 112;
   if ( v2 )
   {
-    v4 = BgpGxReservePoolRectangleSize(*v2, v2[1], v2[2], a1);
+    v4 = BgpGxReservePoolRectangleSize(*v2, v2[1], v2[2]);
     v3 = v4 + v5;
   }
   v6 = *(int **)(v1 + 32);
   if ( v6 )
   {
-    v7 = BgpGxReservePoolRectangleSize(*v6, v6[1], v6[2], v1);
+    v7 = BgpGxReservePoolRectangleSize(*v6, v6[1], v6[2]);
     return (unsigned int)(v7 + v8);
   }
   return v3;

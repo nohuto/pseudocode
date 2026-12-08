@@ -14,7 +14,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::GamingOverlay::im
   __int64 v3; // r8
   __int64 v4; // rdx
 
-  v2 = winrt::operator==(a2, winrt::impl::guid_v<winrt::Windows::Internal::GamingOverlay::IGameBarWindowControl>, a1);
+  v2 = winrt::operator==(a2, winrt::impl::guid_v<winrt::Windows::Internal::GamingOverlay::IGameBarWindowControl>);
   v4 = 0LL;
   if ( v2 )
   {

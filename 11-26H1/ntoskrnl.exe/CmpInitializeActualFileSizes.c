@@ -9,36 +9,31 @@
 
 __int64 __fastcall CmpInitializeActualFileSizes(__int64 a1, _DWORD *a2)
 {
-  NTSTATUS FileSize; // eax
-  __int64 v5; // rcx
-  unsigned int v6; // edi
-  __int64 v7; // rax
-  int v8; // eax
-  NTSTATUS v9; // eax
+  __int64 v4; // rcx
+  NTSTATUS FileSize; // edi
+  __int64 v6; // rax
+  int v7; // eax
+  __int64 v8; // rcx
+  __int64 v9; // rax
   __int64 v10; // rcx
   __int64 v11; // rax
-  NTSTATUS v12; // eax
   __int64 v13; // rcx
   __int64 v14; // rax
-  NTSTATUS v16; // eax
-  __int64 v17; // rcx
-  __int64 v18; // rax
-  __int64 v19; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v15; // [rsp+30h] [rbp+8h] BYREF
 
-  v19 = 0LL;
-  FileSize = CmpGetFileSize(*(void **)(a1 + 1544), &v19);
-  v6 = FileSize;
+  v15 = 0LL;
+  FileSize = CmpGetFileSize(*(void **)(a1 + 1544), &v15);
   if ( FileSize < 0 )
   {
-    CmpLogFailureToGetFileSize(v5, 0LL, (unsigned int)FileSize);
+    CmpLogFailureToGetFileSize(v4, 0LL);
   }
   else
   {
-    v7 = v19;
-    *(_QWORD *)(a1 + 1808) = v19;
-    if ( v7 )
+    v6 = v15;
+    *(_QWORD *)(a1 + 1808) = v15;
+    if ( v6 )
     {
-      if ( v7 > 2147479552 )
+      if ( v6 > 2147479552 )
       {
         *(_QWORD *)(a1 + 1808) = 2147479552LL;
       }
@@ -51,48 +46,45 @@ __int64 __fastcall CmpInitializeActualFileSizes(__int64 a1, _DWORD *a2)
     {
       *a2 = *(_DWORD *)(a1 + 1808);
     }
-    v8 = *(_DWORD *)(a1 + 168);
-    if ( v8 == 1 )
+    v7 = *(_DWORD *)(a1 + 168);
+    if ( v7 == 1 )
     {
-      v16 = CmpGetFileSize(*(void **)(a1 + 1552), &v19);
-      if ( v16 < 0 )
+      if ( CmpGetFileSize(*(void **)(a1 + 1552), &v15) < 0 )
       {
-        CmpLogFailureToGetFileSize(v17, 1LL, (unsigned int)v16);
-        v18 = 0LL;
-      }
-      else
-      {
-        v18 = v19;
-      }
-      *(_QWORD *)(a1 + 1816) = v18;
-    }
-    else if ( (unsigned int)(v8 - 4) <= 1 )
-    {
-      v9 = CmpGetFileSize(*(void **)(a1 + 1576), &v19);
-      if ( v9 < 0 )
-      {
-        CmpLogFailureToGetFileSize(v10, 4LL, (unsigned int)v9);
-        v11 = 0LL;
-        v19 = 0LL;
-      }
-      else
-      {
-        v11 = v19;
-      }
-      *(_QWORD *)(a1 + 1816) = v11;
-      v12 = CmpGetFileSize(*(void **)(a1 + 1584), &v19);
-      if ( v12 < 0 )
-      {
-        CmpLogFailureToGetFileSize(v13, 5LL, (unsigned int)v12);
+        CmpLogFailureToGetFileSize(v13, 1LL);
         v14 = 0LL;
       }
       else
       {
-        v14 = v19;
+        v14 = v15;
       }
-      *(_QWORD *)(a1 + 1824) = v14;
+      *(_QWORD *)(a1 + 1816) = v14;
+    }
+    else if ( (unsigned int)(v7 - 4) <= 1 )
+    {
+      if ( CmpGetFileSize(*(void **)(a1 + 1576), &v15) < 0 )
+      {
+        CmpLogFailureToGetFileSize(v8, 4LL);
+        v9 = 0LL;
+        v15 = 0LL;
+      }
+      else
+      {
+        v9 = v15;
+      }
+      *(_QWORD *)(a1 + 1816) = v9;
+      if ( CmpGetFileSize(*(void **)(a1 + 1584), &v15) < 0 )
+      {
+        CmpLogFailureToGetFileSize(v10, 5LL);
+        v11 = 0LL;
+      }
+      else
+      {
+        v11 = v15;
+      }
+      *(_QWORD *)(a1 + 1824) = v11;
     }
     return 0;
   }
-  return v6;
+  return (unsigned int)FileSize;
 }

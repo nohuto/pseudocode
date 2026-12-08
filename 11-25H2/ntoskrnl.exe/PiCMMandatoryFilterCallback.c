@@ -39,7 +39,7 @@ BOOLEAN __fastcall PiCMMandatoryFilterCallback(_QWORD *a1, WCHAR *a2, int a3, st
     ExAcquireResourceSharedLite(*((PERESOURCE *)ClientToken + 6), 1u);
     v10 = *((_DWORD *)ClientToken + 30);
     ExReleaseResourceLite(*((PERESOURCE *)ClientToken + 6));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( !v10
       || (SessionById = PsGetSessionById(v10)) != 0LL
       && (v12 = *(_EJOB **)(SessionById[93] + 160LL),

@@ -22,7 +22,7 @@ __int64 __fastcall TcpComputeMssOption(__int64 a1, _DWORD *a2, __int64 a3, char 
   int v10; // ebx
   int v11; // ebx
   __int64 v13; // rax
-  __int64 (*v14)(__int64, ...); // rax
+  __int64 (__fastcall *v14)(__int64); // rax
   int PathInformation; // eax
   volatile signed __int64 *InterfaceByRequest; // rax
   void *v17; // r11
@@ -45,7 +45,7 @@ __int64 __fastcall TcpComputeMssOption(__int64 a1, _DWORD *a2, __int64 a3, char 
       *((_QWORD *)&v20 + 1) = v25;
       v13 = *(_QWORD *)(a1 + 48);
       *(_QWORD *)&v20 = 0LL;
-      v14 = *(__int64 (**)(__int64, ...))(v13 + 80);
+      v14 = *(__int64 (__fastcall **)(__int64))(v13 + 80);
       if ( v14 == IpNlpQueryPathInformation )
       {
         PathInformation = IpNlpQueryPathInformation((__int64)&v19);

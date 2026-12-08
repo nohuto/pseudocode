@@ -31,15 +31,7 @@ __int64 __fastcall VIDMM_DEVICE::ReferencePinnedAllocation(VIDMM_DEVICE *this, s
   if ( *(_BYTE *)(**(_QWORD **)a2 + 81LL) )
   {
     WdLogSingleEntry1(1LL, (__int64)a2);
-    DxgkLogInternalTriageEvent(
-      v12,
-      0x40000LL,
-      v13,
-      (__int64)L"Trying to pin an invalidated allocation 0x%I64x.\n",
-      (__int64)a2,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v12, 0x40000LL, v13);
     return 3223191814LL;
   }
   else

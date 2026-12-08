@@ -36,7 +36,7 @@ __int64 WdipSemSqmLogInflightLimitExceededDataPoints()
   v13 = 0;
   v1 = 0;
   --CurrentThread->KernelApcDisable;
-  v2 = KeAbPreAcquire((__int64)&qword_140F026C8, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&qword_140F026C8, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F026C8, 0LL);
   v5 = v2;
   if ( v4 )

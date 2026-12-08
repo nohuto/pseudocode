@@ -8,16 +8,16 @@
  *     EQoSDeleteQoSFlow
  */
 
-void __fastcall EQoSpDereferenceFlowUnit(PVOID Entry, __int64 a2)
+void __fastcall EQoSpDereferenceFlowUnit(PVOID Entry)
 {
-  __int64 v3; // rcx
+  __int64 v2; // rcx
 
   if ( _InterlockedExchangeAdd((volatile signed __int32 *)Entry + 4, 0xFFFFFFFF) == 1 )
   {
-    v3 = *((_QWORD *)Entry + 4);
-    if ( (unsigned __int64)(v3 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+    v2 = *((_QWORD *)Entry + 4);
+    if ( (unsigned __int64)(v2 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
     {
-      EQoSDeleteQoSFlow(v3, a2);
+      EQoSDeleteQoSFlow(v2);
     }
     ExFreeToNPagedLookasideList(&EQoSpQoSFlowUnitLookaside, Entry);
   }

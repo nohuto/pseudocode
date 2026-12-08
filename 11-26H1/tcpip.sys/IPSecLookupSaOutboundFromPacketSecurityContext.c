@@ -51,7 +51,7 @@ __int64 __fastcall IPSecLookupSaOutboundFromPacketSecurityContext(
   __int128 v35[4]; // [rsp+80h] [rbp-80h] BYREF
   _OWORD v36[8]; // [rsp+C0h] [rbp-40h] BYREF
   _LOCK_STATE_EX LockState; // [rsp+158h] [rbp+58h] BYREF
-  __int64 v39; // [rsp+160h] [rbp+60h] BYREF
+  __int64 v39; // [rsp+160h] [rbp+60h]
   __int64 v40; // [rsp+168h] [rbp+68h]
 
   matched = 0LL;
@@ -86,7 +86,7 @@ __int64 __fastcall IPSecLookupSaOutboundFromPacketSecurityContext(
     v40 = 0LL;
   }
   *v13 = v15 != 0;
-  *a3 = IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)a2, (__int64)&v39);
+  *a3 = IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)a2);
   CurrentIrql = KeGetCurrentIrql();
   NdisAcquireRWLockRead(gIPsecHashtableLock, &LockState, 0);
   if ( CurrentIrql != 2 && gWfpPerProContext )

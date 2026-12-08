@@ -9,13 +9,13 @@
  *     _Dnorm
  */
 
-__int64 __fastcall Dunscale(_WORD *a1, unsigned __int16 *a2, __int64 a3)
+__int64 __fastcall Dunscale(_WORD *a1, unsigned __int16 *a2)
 {
-  __int16 v4; // ax
+  __int16 v3; // ax
   __int64 result; // rax
 
-  v4 = (a2[3] >> 4) & 0x7FF;
-  if ( v4 == 2047 )
+  v3 = (a2[3] >> 4) & 0x7FF;
+  if ( v3 == 2047 )
   {
     *a1 = 0;
     if ( (a2[3] & 0xF) != 0 )
@@ -36,11 +36,11 @@ __int64 __fastcall Dunscale(_WORD *a1, unsigned __int16 *a2, __int64 a3)
       return 2LL;
     }
   }
-  else if ( v4 || (v4 = Dnorm(a2, (__int64)a2, a3), v4 <= 0) )
+  else if ( v3 || (v3 = Dnorm(a2), v3 <= 0) )
   {
     a2[3] &= 0xBFEFu;
     a2[3] |= 0x3FE0u;
-    *a1 = v4 - 1022;
+    *a1 = v3 - 1022;
     return 0xFFFFFFFFLL;
   }
   else

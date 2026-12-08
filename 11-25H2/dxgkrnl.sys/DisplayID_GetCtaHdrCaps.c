@@ -31,7 +31,7 @@ __int64 __fastcall DisplayID_GetCtaHdrCaps(const struct DisplayIDObj *a1, struct
   }
   v12 = 0LL;
   v11 = 0;
-  result = DisplayID_FindCtaExtendedDataBlock((__int64)a1, 6, &v12, &v11);
+  result = DisplayID_FindCtaExtendedDataBlock((__int64 *)a1, 6, &v12, &v11);
   if ( (int)result >= 0 )
   {
     v5 = v11;

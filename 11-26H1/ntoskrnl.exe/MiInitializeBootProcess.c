@@ -19,10 +19,9 @@ __int64 MiInitializeBootProcess()
   _QWORD *v2; // rcx
   KIRQL v3; // al
   _QWORD *v4; // rcx
-  __int64 v5; // rcx
   _QWORD *ProcessExtension; // rax
-  __int64 v8; // rdx
-  int v9; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v7; // rdx
+  int v8; // [rsp+40h] [rbp+8h] BYREF
 
   if ( !qword_140FC0248 )
   {
@@ -72,13 +71,13 @@ __int64 MiInitializeBootProcess()
   {
     ExReleaseSpinLockExclusive(&dword_140E36440, v3);
   }
-  ProcessExtension = MiAllocateProcessExtension(v5);
+  ProcessExtension = MiAllocateProcessExtension();
   if ( !ProcessExtension )
   {
     return 3221225626LL;
   }
   MiInitializeFaultClusterProcessContext(ProcessExtension + 104);
-  v9 = 0;
-  *p_SchedulingGroup = v8 + 320;
-  return MmInitializeProcessAddressSpace((ULONG_PTR)Process, 0LL, 0LL, &v9, 0);
+  v8 = 0;
+  *p_SchedulingGroup = v7 + 320;
+  return MmInitializeProcessAddressSpace((ULONG_PTR)Process, 0LL, 0LL, &v8, 0);
 }

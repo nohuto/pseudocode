@@ -47,7 +47,7 @@ char __fastcall SshpTracingRundownCollectionState(__int64 a1)
     v3 = 9LL;
     do
     {
-      v4 = KeAbPreAcquire((__int64)v2, 0LL, 0LL);
+      v4 = KeAbPreAcquire((__int64)v2, 0LL);
       v5 = v4;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
       {

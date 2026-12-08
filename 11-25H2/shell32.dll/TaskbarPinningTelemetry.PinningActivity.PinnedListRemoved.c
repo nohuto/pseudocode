@@ -27,17 +27,16 @@ void __fastcall TaskbarPinningTelemetry::PinningActivity::PinnedListRemoved(
   const unsigned __int16 *v12; // rcx
   __int64 v13; // rcx
   const struct _tlgProvider_t *v14; // rax
-  __int64 v15; // r8
-  __int64 v16; // r9
-  int v17; // [rsp+50h] [rbp-30h] BYREF
-  int v18; // [rsp+54h] [rbp-2Ch] BYREF
-  __int64 v19; // [rsp+58h] [rbp-28h] BYREF
-  __int64 v20; // [rsp+60h] [rbp-20h] BYREF
-  __int64 v21; // [rsp+68h] [rbp-18h] BYREF
-  __int64 v22; // [rsp+70h] [rbp-10h] BYREF
+  __int64 v15; // r9
+  int v16; // [rsp+50h] [rbp-30h] BYREF
+  int v17; // [rsp+54h] [rbp-2Ch] BYREF
+  __int64 v18; // [rsp+58h] [rbp-28h] BYREF
+  __int64 v19; // [rsp+60h] [rbp-20h] BYREF
+  __int64 v20; // [rsp+68h] [rbp-18h] BYREF
+  __int64 v21; // [rsp+70h] [rbp-10h] BYREF
 
-  v22 = 0LL;
-  v11 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v22);
+  v21 = 0LL;
+  v11 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v21);
   if ( a3 )
   {
     LoggingUtil::AppIdCensorUtility::CensorUnescapedUrl(v12, a3, (unsigned __int16 **)v11);
@@ -47,23 +46,23 @@ void __fastcall TaskbarPinningTelemetry::PinningActivity::PinnedListRemoved(
     LoggingUtil::AppIdCensorUtility::CensorAppIdBuffer(a2, (unsigned __int16 **)v11);
   }
   v14 = TaskbarLogging::Provider(v13);
-  if ( *(_DWORD *)v14 > 5u && tlgKeywordOn((__int64)v14, 0x400000000000LL, v15, v14) )
+  if ( *(_DWORD *)v14 > 5u && tlgKeywordOn((__int64)v14, 0x400000000000LL) )
   {
-    v17 = a7;
-    v18 = a6;
-    v19 = a5;
-    v20 = a4;
-    v21 = v22;
+    v16 = a7;
+    v17 = a6;
+    v18 = a5;
+    v19 = a4;
+    v20 = v21;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-      v16,
+      v15,
       (unsigned __int8 *)dword_1806DCA65,
       (const GUID *)(*(_QWORD *)(a1 + 272) + 8LL),
-      v16,
-      (const WCHAR **)&v21,
+      v15,
       (const WCHAR **)&v20,
       (const WCHAR **)&v19,
-      (__int64)&v18,
-      (__int64)&v17);
+      (const WCHAR **)&v18,
+      (__int64)&v17,
+      (__int64)&v16);
   }
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v22);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v21);
 }

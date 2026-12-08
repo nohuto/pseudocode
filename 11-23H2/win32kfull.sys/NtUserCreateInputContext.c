@@ -22,7 +22,7 @@ __int64 __fastcall NtUserCreateInputContext(__int64 a1)
     v6 = 0LL;
     if ( a1 )
     {
-      InputContext = CreateInputContext(a1, gpsi);
+      InputContext = CreateInputContext(a1);
       if ( InputContext )
       {
         v6 = *InputContext;

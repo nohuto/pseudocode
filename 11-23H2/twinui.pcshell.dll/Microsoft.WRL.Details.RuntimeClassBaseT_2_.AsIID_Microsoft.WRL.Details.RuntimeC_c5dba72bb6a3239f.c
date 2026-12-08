@@ -18,7 +18,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   __int64 v5; // r9
   _DWORD *v6; // rcx
   void **v7; // r8
-  char *v8; // r9
+  void *v8; // r9
   _DWORD *v9; // rcx
   unsigned int v10; // ebx
   __int64 v11; // r9
@@ -26,7 +26,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   int CanCastTo; // eax
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_81ae09de_340b_4b9f_9cba_61bb8e6a8a68)
       || InlineIsEqualGUID(v6, &GUID_0cd45e71_d927_4f15_8b0a_8fef525337bf) )
@@ -35,7 +35,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     }
     else
     {
-      if ( !InlineIsEqualGUID(v9, &GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade, v7, v8 + 8) )
+      if ( !InlineIsEqualGUID(v9, &GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade) )
       {
         CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v11 + 8), v12, v7);
         v10 = -2147467262;

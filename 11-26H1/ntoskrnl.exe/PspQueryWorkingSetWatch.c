@@ -86,7 +86,7 @@ __int64 __fastcall PspQueryWorkingSetWatch(
   }
   result = ObpReferenceObjectByHandleWithTag(
              BugCheckParameter1,
-             0x400u,
+             1024,
              (__int64)PsProcessType,
              a6,
              'yQsP',

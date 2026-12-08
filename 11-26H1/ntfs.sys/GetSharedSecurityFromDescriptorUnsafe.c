@@ -102,7 +102,7 @@ LABEL_17:
   {
     goto LABEL_17;
   }
-  v7 = NtfsHashSecurityDescriptor(v14, Size, (unsigned int)Size);
+  v7 = NtfsHashSecurityDescriptor(v14, Size);
   CachedSharedSecurityByHashUnsafe = FindCachedSharedSecurityByHashUnsafe(*(_QWORD *)(a1 + 104), v14, v15, v7);
   if ( !CachedSharedSecurityByHashUnsafe )
   {

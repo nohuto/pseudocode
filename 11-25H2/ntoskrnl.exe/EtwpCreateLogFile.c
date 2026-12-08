@@ -93,7 +93,7 @@ __int64 __fastcall EtwpCreateLogFile(__int64 a1, char a2, int *a3)
   {
     v6 = (UNICODE_STRING *)(a1 + 152);
   }
-  v7 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 688, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 688), 0LL) )
   {
@@ -215,7 +215,7 @@ LABEL_34:
   *(_QWORD *)(a1 + 800) = v13;
   if ( !v17 )
   {
-    v19 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+    v19 = KeAbPreAcquire(a1 + 688, 0LL);
     v20 = v19;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 688), 0LL) )
     {
@@ -263,7 +263,7 @@ LABEL_41:
       {
         goto LABEL_43;
       }
-      v27 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+      v27 = KeAbPreAcquire(a1 + 688, 0LL);
       v28 = v27;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 688), 0LL) )
       {

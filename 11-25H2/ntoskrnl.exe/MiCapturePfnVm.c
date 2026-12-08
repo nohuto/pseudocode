@@ -27,12 +27,10 @@ __int64 __fastcall MiCapturePfnVm(__int64 a1, ULONG_PTR a2, char a3, __int64 a4,
   int v14; // ecx
   __int64 TopLevelPfn; // r12
   PEPROCESS PageTablePfnBuddyRaw; // r14
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  BOOL v19; // eax
-  __int64 v20; // rcx
-  __int64 v21; // rbx
-  int v23; // eax
+  BOOL v17; // eax
+  __int64 v18; // rcx
+  __int64 v19; // rbx
+  int v21; // eax
 
   v5 = *(_QWORD **)a1;
   v7 = *(_DWORD *)(a1 + 136);
@@ -75,13 +73,13 @@ LABEL_6:
   {
     TopLevelPfn = MiGetTopLevelPfn(a2);
     PageTablePfnBuddyRaw = MiGetPageTablePfnBuddyRaw(TopLevelPfn);
-    v19 = MiProcessSuitableForCombining((__int64)PageTablePfnBuddyRaw, v17, v18);
-    v21 = (v20 + 1024) & -(__int64)v19;
+    v17 = MiProcessSuitableForCombining((__int64)PageTablePfnBuddyRaw);
+    v19 = (v18 + 1024) & -(__int64)v17;
     if ( !v11
       && ((HIDWORD(PageTablePfnBuddyRaw[4].ThreadListHead.Flink) & 0x1000) != 0
        || !MiCheckProcessCombineSequence((__int64)PageTablePfnBuddyRaw, *(_DWORD *)(a1 + 288))) )
     {
-      v21 = 0LL;
+      v19 = 0LL;
     }
     if ( ObReferenceObjectSafeWithTag(PageTablePfnBuddyRaw, 'bCmM') )
     {
@@ -89,7 +87,7 @@ LABEL_6:
     }
     else
     {
-      v21 = 0LL;
+      v19 = 0LL;
     }
     if ( TopLevelPfn != a2 )
     {
@@ -98,23 +96,23 @@ LABEL_6:
   }
   else
   {
-    v21 = (unsigned __int64)&unk_140E38240 & -(__int64)(v11 != 0);
+    v19 = (unsigned __int64)&unk_140E38240 & -(__int64)(v11 != 0);
   }
   MiUnlockPage(a2, v12);
-  if ( v21 )
+  if ( v19 )
   {
     if ( !v11 )
     {
-      *(_QWORD *)(a5 + 24) = MiGetCombineDomain(v13, v21);
+      *(_QWORD *)(a5 + 24) = MiGetCombineDomain(v13, v19);
     }
     if ( v13 == 1 )
     {
       if ( *(_QWORD *)(*(_QWORD *)a5 + 1648LL) )
       {
-        LOBYTE(v23) = VmCheckPageCombine(*(_QWORD *)a5, v11);
-        return -(__int64)(v23 != 0) & v21;
+        LOBYTE(v21) = VmCheckPageCombine(*(_QWORD *)a5, v11);
+        return -(__int64)(v21 != 0) & v19;
       }
     }
   }
-  return v21;
+  return v19;
 }

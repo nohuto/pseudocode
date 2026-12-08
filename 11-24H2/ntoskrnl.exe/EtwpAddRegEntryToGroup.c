@@ -133,7 +133,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
   v12 = (unsigned __int64 *)(BugCheckParameter2 + 664);
   v13 = BugCheckParameter2 + 664;
   --CurrentThread->KernelApcDisable;
-  v14 = KeAbPreAcquire(v13, 0LL, 0LL);
+  v14 = KeAbPreAcquire(v13, 0LL);
   v15 = v14;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
   {
@@ -147,7 +147,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
   v16 = KeGetCurrentThread();
   --v16->KernelApcDisable;
   v17 = (unsigned __int64 *)(*(_QWORD *)(a1 + 32) + 664LL);
-  v18 = KeAbPreAcquire((__int64)v17, 0LL, 0LL);
+  v18 = KeAbPreAcquire((__int64)v17, 0LL);
   v19 = v18;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v17, 0LL) )
   {
@@ -198,7 +198,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
         v28 = EtwpAcquireLoggerContextByLoggerId(v76, *v27, 0);
         if ( EtwpIsGuidAllowed((__int64)v28, (const void *)(*(_QWORD *)(a1 + 32) + 40LL)) )
         {
-          v30 = KeAbPreAcquire((__int64)(v28 + 172), 0LL, 0LL);
+          v30 = KeAbPreAcquire((__int64)(v28 + 172), 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)v28 + 86, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)v28 + 86, 0, v30, (__int64)(v28 + 172));
@@ -250,7 +250,7 @@ __int64 __fastcall EtwpAddRegEntryToGroup(__int64 a1, unsigned int *a2, __int64 
           v37 = EtwpAcquireLoggerContextByLoggerId(EtwpHostSiloState, *v36, 0);
           if ( EtwpIsGuidAllowed((__int64)v37, (const void *)(*(_QWORD *)(a1 + 32) + 40LL)) )
           {
-            v39 = KeAbPreAcquire((__int64)(v37 + 172), 0LL, 0LL);
+            v39 = KeAbPreAcquire((__int64)(v37 + 172), 0LL);
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)v37 + 86, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx((signed __int64 *)v37 + 86, 0, v39, (__int64)(v37 + 172));

@@ -138,8 +138,7 @@ __int64 __fastcall RtlpWalkFrameChain(__int64 a1, unsigned int a2, char a3, unsi
     }
     v68 = (_BYTE *)v9;
   }
-  LOBYTE(v9) = v9 != 0;
-  RtlpCaptureContextForStackWalk(&v79, v9);
+  RtlpCaptureContextForStackWalk(&v79);
   v56 = 0;
   if ( !RtlpGetStackLimits(&v60, (unsigned __int64 *)&v61) )
   {

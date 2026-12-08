@@ -32,7 +32,7 @@ __int64 __fastcall CCachedVisualImage::CreateForDCompSnapshot(
   v9 = (__int64)DefaultHeap::AllocClear(0x638uLL);
   if ( v9 )
   {
-    v9 = CCachedVisualImage::CCachedVisualImage(v9, (__int64)a1, 0LL);
+    v9 = CCachedVisualImage::CCachedVisualImage(v9, (__int64)a1);
   }
   wil::com_ptr_t<CCachedTexture,wil::err_returncode_policy>::com_ptr_t<CCachedTexture,wil::err_returncode_policy>(
     v16,

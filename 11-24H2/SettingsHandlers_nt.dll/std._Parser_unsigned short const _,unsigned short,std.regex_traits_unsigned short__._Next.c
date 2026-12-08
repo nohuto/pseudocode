@@ -19,29 +19,22 @@
  */
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-        unsigned __int16 **a1,
-        __int64 a2)
+        unsigned __int16 **a1)
 {
-  unsigned __int16 **v2; // r8
-  unsigned __int16 *v3; // r10
-  __int64 v4; // r9
+  unsigned __int16 **v1; // r8
+  unsigned __int16 *v2; // r10
+  __int64 v3; // r9
 
-  v2 = a1;
+  v1 = a1;
   if ( *a1 != a1[2] )
   {
-    v3 = *a1;
+    v2 = *a1;
     if ( **a1 == 92
-      && std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Is_esc(
-           (__int64)a1,
-           a2,
-           (__int64)a1) )
+      && std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Is_esc((__int64)a1) )
     {
-      v3 = (unsigned __int16 *)(v4 + 2);
+      v2 = (unsigned __int16 *)(v3 + 2);
     }
-    *v2 = v3 + 1;
+    *v1 = v2 + 1;
   }
-  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans(
-           v2,
-           a2,
-           (__int64)v2);
+  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans(v1);
 }

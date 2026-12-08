@@ -8,30 +8,14 @@
  *     IopLiveDumpTrace
  */
 
-char __fastcall IopLiveDumpTraceRemovePagesCallbackFailure(__int64 a1, __int64 a2, int a3)
+char IopLiveDumpTraceRemovePagesCallbackFailure()
 {
   char result; // al
-  int v4; // edx
-  __int64 v5; // rcx
-  __int64 v6; // [rsp+20h] [rbp-38h] BYREF
-  int v7; // [rsp+28h] [rbp-30h]
-  int v8; // [rsp+2Ch] [rbp-2Ch]
-  int *v9; // [rsp+30h] [rbp-28h]
-  int v10; // [rsp+38h] [rbp-20h]
-  int v11; // [rsp+3Ch] [rbp-1Ch]
-  int v12; // [rsp+70h] [rbp+18h] BYREF
 
-  v12 = a3;
   result = IopLiveDumpIsTracingEnabled();
   if ( result )
   {
-    v8 = 0;
-    v11 = 0;
-    v6 = v5;
-    v7 = v4;
-    v9 = &v12;
-    v10 = 4;
-    return IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_REMOVEPAGES_CALLBACK_FAILURE, 2LL, (__int64)&v6);
+    return IopLiveDumpTrace();
   }
   return result;
 }

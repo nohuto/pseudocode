@@ -19,8 +19,6 @@ _LIST_ENTRY **__fastcall TcpInspectFindAndReferenceTcb(
   _LIST_ENTRY **v8; // rdi
   __int64 v9; // rsi
   KIRQL v10; // bl
-  __int64 v11; // rdx
-  __int64 v12; // r8
 
   v8 = 0LL;
   v9 = InetFindAndReferenceAf((__int64)&TcpInetTransport, a1);
@@ -29,7 +27,7 @@ _LIST_ENTRY **__fastcall TcpInspectFindAndReferenceTcb(
     v10 = KfRaiseIrql(2u);
     v8 = TcpFindAndReferenceTcbHelper(v9, a2, a5, a3, a4);
     KeLowerIrql(v10);
-    InetDereferenceAf(v9, v11, v12);
+    InetDereferenceAf(v9);
   }
   return v8;
 }

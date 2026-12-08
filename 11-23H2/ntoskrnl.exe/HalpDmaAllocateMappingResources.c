@@ -23,11 +23,11 @@ __int64 HalpDmaAllocateMappingResources()
   _QWORD *v7; // r8
   _QWORD *v8; // rax
   unsigned int v9; // edx
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  ULONG v12; // ebx
-  __int64 v13; // rsi
+  __int64 v10; // rcx
+  ULONG v11; // ebx
+  __int64 v12; // rsi
   __int64 ReservedMapping; // rax
+  __int64 v14; // rdx
   __int64 v16; // rdx
   __int64 v17; // rsi
   __int64 v18; // r14
@@ -78,50 +78,50 @@ LABEL_14:
     qword_140C70C98 = HalpMmAllocCtxAlloc(v5, 8LL * MaximumProcessorCount);
     if ( qword_140C70C98 )
     {
-      v12 = 0;
+      v11 = 0;
       if ( !MaximumProcessorCount )
       {
 LABEL_12:
         byte_140C70C88 = 1;
         return 0LL;
       }
-      v13 = 0LL;
+      v12 = 0LL;
       while ( 1 )
       {
-        ReservedMapping = HalpDmaAllocateReservedMapping(v11, v10);
-        v10 = qword_140C70C98;
-        *(_QWORD *)(v13 + qword_140C70C98) = ReservedMapping;
+        ReservedMapping = HalpDmaAllocateReservedMapping(v10);
+        v14 = qword_140C70C98;
+        *(_QWORD *)(v12 + qword_140C70C98) = ReservedMapping;
         if ( !ReservedMapping )
         {
           break;
         }
-        ++v12;
-        v13 += 8LL;
-        if ( v12 >= MaximumProcessorCount )
+        ++v11;
+        v12 += 8LL;
+        if ( v11 >= MaximumProcessorCount )
         {
           goto LABEL_12;
         }
       }
-      if ( v12 )
+      if ( v11 )
       {
         v17 = 0LL;
-        v18 = v12;
+        v18 = v11;
         do
         {
-          v19 = *(_QWORD *)(v17 + v10);
+          v19 = *(_QWORD *)(v17 + v14);
           MmFreeMappingAddress(*(PVOID *)(v19 + 16), 'DlaH');
           HalpMmAllocCtxFree(v20, v19);
-          v10 = qword_140C70C98;
+          v14 = qword_140C70C98;
           v17 += 8LL;
           --v18;
         }
         while ( v18 );
       }
-      HalpMmAllocCtxFree(v11, v10);
+      HalpMmAllocCtxFree(v10, v14);
       v9 = MaximumProcessorCount;
       goto LABEL_21;
     }
-    HalpMmAllocCtxFree(v11, qword_140C70C90);
+    HalpMmAllocCtxFree(v10, qword_140C70C90);
     v16 = v6;
     goto LABEL_14;
   }

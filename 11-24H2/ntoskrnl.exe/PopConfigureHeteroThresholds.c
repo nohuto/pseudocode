@@ -8,7 +8,6 @@
 
 __int64 __fastcall PopConfigureHeteroThresholds(__int64 a1, unsigned __int8 a2)
 {
-  unsigned int v2; // r11d
   _BYTE *v3; // r15
   unsigned __int8 v4; // bp
   unsigned __int8 v5; // r14
@@ -19,9 +18,9 @@ __int64 __fastcall PopConfigureHeteroThresholds(__int64 a1, unsigned __int8 a2)
   __int64 v11; // r13
   __int64 v12; // r12
   unsigned __int8 v13; // r8
-  __int64 v14; // rdx
+  unsigned __int8 v14; // dl
   unsigned __int8 v15; // cl
-  __int64 v16; // rcx
+  unsigned __int8 v16; // cl
   unsigned __int8 v17; // r10
   _BYTE *v18; // r9
   unsigned int v19; // edx
@@ -36,7 +35,6 @@ __int64 __fastcall PopConfigureHeteroThresholds(__int64 a1, unsigned __int8 a2)
   __int64 v28; // rdx
   __int128 v29; // [rsp+20h] [rbp-38h]
 
-  v2 = a2;
   v3 = &unk_140E0B50C;
   v4 = 0;
   v5 = 0;
@@ -54,8 +52,8 @@ __int64 __fastcall PopConfigureHeteroThresholds(__int64 a1, unsigned __int8 a2)
       v4 = 0;
       v5 = 0;
       v6 = 0LL;
-      v9 = v2;
-      v10 = v2;
+      v9 = a2;
+      v10 = a2;
     }
     if ( !(_DWORD)v12 )
     {
@@ -134,31 +132,31 @@ LABEL_10:
     }
     v13 = v5;
     v14 = v4;
-    if ( v5 > (unsigned __int8)v2 )
+    if ( v5 > a2 )
     {
-      v13 = v2;
+      v13 = a2;
     }
     v15 = v10;
-    if ( v4 > (unsigned __int8)v2 )
+    if ( v4 > a2 )
     {
-      v14 = v2;
+      v14 = a2;
     }
-    if ( v10 > (unsigned __int8)v2 )
+    if ( v10 > a2 )
     {
-      v15 = v2;
+      v15 = a2;
     }
     v10 = v15;
     v16 = v9;
     v5 = v10;
-    if ( v9 > (unsigned __int8)v2 )
+    if ( v9 > a2 )
     {
-      v16 = v2;
+      v16 = a2;
     }
     *(_BYTE *)(a1 + 2 * v12 + 77) = v10;
     v9 = v16;
     *(_BYTE *)(a1 + 2 * v12 + 76) = v16;
     v4 = v16;
-    if ( (unsigned __int8)v14 <= (unsigned __int8)v16 )
+    if ( v14 <= v16 )
     {
       v4 = v14;
     }
@@ -172,7 +170,7 @@ LABEL_10:
     --v11;
   }
   while ( v11 );
-  Feature_UpperThresholdInheritance__private_ReportDeviceUsage(v16, v14, 0xF000000000000000uLL);
+  Feature_UpperThresholdInheritance__private_ReportDeviceUsage();
   v17 = *(_BYTE *)(a1 + 76);
   v18 = &unk_140E0B514;
   LOBYTE(v19) = *(_BYTE *)(a1 + 77);

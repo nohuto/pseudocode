@@ -42,7 +42,7 @@ void __fastcall LdrpWriteBackProtectedDelayLoad(__int64 a1, void *a2, __int64 a3
       }
     }
     ZwProtectVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, &RegionSize, 2u, &OldProtection);
-    if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression() )
+    if ( LdrControlFlowGuardEnforcedWithExportSuppression() )
     {
       v12 = LdrpUnsuppressAddressTakenIat(
               *(char **)(a1 + 48),

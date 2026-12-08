@@ -80,7 +80,7 @@ __int64 __fastcall VrpHandleIoctlCreateNamespaceNode(
   {
     return (unsigned int)-1073741811;
   }
-  v15 = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 6u, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
+  v15 = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 6, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
   v8 = Job;
   JobSilo = v15;
   if ( v15 < 0 )

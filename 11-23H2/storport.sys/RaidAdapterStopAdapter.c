@@ -19,11 +19,11 @@ __int64 __fastcall RaidAdapterStopAdapter(__int64 a1)
     return 0LL;
   }
   v2 = RaidAdapterAcquireInterruptLock(a1);
-  v3 = RaCallMiniportAdapterControl(a1 + 336, 1LL, 0LL);
+  v3 = RaCallMiniportAdapterControl(a1 + 336);
   RaidAdapterReleaseInterruptLock(a1, v2);
   if ( (unsigned int)RaidIsAdapterControlSupported(a1, 3) )
   {
-    RaCallMiniportAdapterControl(a1 + 336, 3LL, 0LL);
+    RaCallMiniportAdapterControl(a1 + 336);
   }
   if ( v3 >= 0 )
   {

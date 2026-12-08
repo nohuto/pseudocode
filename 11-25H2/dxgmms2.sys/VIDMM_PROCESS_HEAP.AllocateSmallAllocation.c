@@ -40,49 +40,48 @@ __int64 __fastcall VIDMM_PROCESS_HEAP::AllocateSmallAllocation(
   const wchar_t *v19; // r9
   struct _VIDMM_PROCESS_HEAP_BLOCK *v20; // r15
   const struct DXGK_VIRTUAL_MEMORY_INTERFACE *v21; // rax
-  __int64 v23; // r8
   _QWORD **BlockListHead; // rax
-  __int64 v25; // rcx
-  _QWORD *v26; // rsi
-  VIDMM_LINEAR_POOL *v27; // rcx
-  bool v28; // sf
-  union _LARGE_INTEGER v29; // rbx
-  int v30; // edi
-  int v31; // esi
+  __int64 v24; // rcx
+  _QWORD *v25; // rsi
+  VIDMM_LINEAR_POOL *v26; // rcx
+  bool v27; // sf
+  union _LARGE_INTEGER v28; // rbx
+  int v29; // edi
+  int v30; // esi
   const struct DXGK_VIRTUAL_MEMORY_INTERFACE *VirtualMemoryInterface; // rax
-  int v33; // edx
-  int v34; // ecx
-  __int64 (__fastcall *v35)(__int64, LONGLONG *, _QWORD, unsigned __int64 *, int, int); // rax
-  _QWORD *v36; // rax
-  _QWORD *v37; // rcx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // rax
-  char v41; // [rsp+68h] [rbp-29h]
-  struct _VIDMM_PROCESS_HEAP_BLOCK *v42; // [rsp+70h] [rbp-21h] BYREF
-  LONGLONG v43; // [rsp+78h] [rbp-19h] BYREF
-  union _LARGE_INTEGER v44; // [rsp+80h] [rbp-11h] BYREF
+  int v32; // edx
+  int v33; // ecx
+  __int64 (__fastcall *v34)(__int64, LONGLONG *, _QWORD, unsigned __int64 *, int, int); // rax
+  _QWORD *v35; // rax
+  _QWORD *v36; // rcx
+  __int64 v37; // rcx
+  __int64 v38; // r8
+  __int64 v39; // rax
+  char v40; // [rsp+68h] [rbp-29h]
+  struct _VIDMM_PROCESS_HEAP_BLOCK *v41; // [rsp+70h] [rbp-21h] BYREF
+  LONGLONG v42; // [rsp+78h] [rbp-19h] BYREF
+  union _LARGE_INTEGER v43; // [rsp+80h] [rbp-11h] BYREF
   PVOID Entry; // [rsp+88h] [rbp-9h] BYREF
-  _QWORD **v46; // [rsp+90h] [rbp-1h]
-  char v47; // [rsp+D8h] [rbp+47h]
-  unsigned __int64 v48; // [rsp+E0h] [rbp+4Fh] BYREF
-  int v49; // [rsp+F0h] [rbp+5Fh]
+  _QWORD **v45; // [rsp+90h] [rbp-1h]
+  char v46; // [rsp+D8h] [rbp+47h]
+  unsigned __int64 v47; // [rsp+E0h] [rbp+4Fh] BYREF
+  int v48; // [rsp+F0h] [rbp+5Fh]
 
-  v49 = a4;
-  v48 = a2;
+  v48 = a4;
+  v47 = a2;
   v8 = 0LL;
-  v43 = 0LL;
+  v42 = 0LL;
   v9 = a4;
   v10 = a3;
-  v42 = 0LL;
+  v41 = 0LL;
   Entry = 0LL;
-  v44.QuadPart = 0LL;
-  v47 = 0;
-  v41 = 0;
+  v43.QuadPart = 0LL;
+  v46 = 0;
+  v40 = 0;
   if ( g_IsInternalReleaseOrDbg )
   {
     v12 = (_QWORD *)WdLogNewEntry5_WdTrace(a1);
-    v12[3] = v48;
+    v12[3] = v47;
     v12[4] = v10;
     v12[5] = a1;
     WdLogGlobalForLineNumber = 627;
@@ -96,104 +95,104 @@ __int64 __fastcall VIDMM_PROCESS_HEAP::AllocateSmallAllocation(
   {
     memset(v13, 0, 0x70uLL);
     DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)(a1 + 16));
-    v41 = 1;
-    BlockListHead = (_QWORD **)VIDMM_PROCESS_HEAP::GetBlockListHead(a1, v9, v23);
-    v46 = BlockListHead;
-    v26 = *BlockListHead;
-    while ( v26 != BlockListHead )
+    v40 = 1;
+    BlockListHead = (_QWORD **)VIDMM_PROCESS_HEAP::GetBlockListHead(a1, v9);
+    v45 = BlockListHead;
+    v25 = *BlockListHead;
+    while ( v25 != BlockListHead )
     {
-      v20 = (struct _VIDMM_PROCESS_HEAP_BLOCK *)(v26 - 1);
-      v27 = (VIDMM_LINEAR_POOL *)v26[8];
-      v26 = (_QWORD *)*v26;
-      v42 = v20;
-      v28 = (int)VIDMM_LINEAR_POOL::Allocate(v27, v48, v10, 1, 0LL, 0LL, 0, 0, 0LL, &v44, &Entry) < 0;
-      BlockListHead = v46;
-      if ( !v28 )
+      v20 = (struct _VIDMM_PROCESS_HEAP_BLOCK *)(v25 - 1);
+      v26 = (VIDMM_LINEAR_POOL *)v25[8];
+      v25 = (_QWORD *)*v25;
+      v41 = v20;
+      v27 = (int)VIDMM_LINEAR_POOL::Allocate(v26, v47, v10, 1, 0LL, 0LL, 0, 0, 0LL, &v43, &Entry) < 0;
+      BlockListHead = v45;
+      if ( !v27 )
       {
         goto LABEL_22;
       }
     }
     if ( g_IsInternalReleaseOrDbg )
     {
-      WdLogNewEntry5_WdTrace(v25);
+      WdLogNewEntry5_WdTrace(v24);
       WdLogGlobalForLineNumber = 706;
     }
-    v15 = VIDMM_PROCESS_HEAP::AllocateBlock(a1, (struct VIDMM_HEAP_ALLOC *)v48, v10, v9, &v42, a8);
+    v15 = VIDMM_PROCESS_HEAP::AllocateBlock(a1, (struct VIDMM_HEAP_ALLOC *)v47, v10, v9, &v41, a8);
     if ( v15 < 0 )
     {
       goto LABEL_6;
     }
-    v20 = v42;
-    v47 = 1;
-    v15 = VIDMM_LINEAR_POOL::Allocate(*((VIDMM_LINEAR_POOL **)v42 + 9), v48, v10, 1, 0LL, 0LL, 0, 0, 0LL, &v44, &Entry);
+    v20 = v41;
+    v46 = 1;
+    v15 = VIDMM_LINEAR_POOL::Allocate(*((VIDMM_LINEAR_POOL **)v41 + 9), v47, v10, 1, 0LL, 0LL, 0, 0, 0LL, &v43, &Entry);
     if ( v15 < 0 )
     {
       if ( g_IsInternalReleaseOrDbg )
       {
-        WdLogNewEntry5_WdTrace(v25);
+        WdLogNewEntry5_WdTrace(v24);
         WdLogGlobalForLineNumber = 739;
       }
       goto LABEL_7;
     }
 LABEL_22:
-    v29 = v44;
+    v28 = v43;
     if ( !*((_QWORD *)v20 + 7) && !*((_QWORD *)v20 + 11) )
     {
-      v30 = *((_DWORD *)v20 + 20);
-      v43 = v44.QuadPart + *((_QWORD *)v20 + 4);
-      v31 = *((_DWORD *)v20 + 12);
+      v29 = *((_DWORD *)v20 + 20);
+      v42 = v43.QuadPart + *((_QWORD *)v20 + 4);
+      v30 = *((_DWORD *)v20 + 12);
       VirtualMemoryInterface = DxgkGetVirtualMemoryInterface();
-      v33 = 8392704;
-      v34 = 4096;
-      v35 = *(__int64 (__fastcall **)(__int64, LONGLONG *, _QWORD, unsigned __int64 *, int, int))VirtualMemoryInterface;
-      if ( v30 != 2 )
+      v32 = 8392704;
+      v33 = 4096;
+      v34 = *(__int64 (__fastcall **)(__int64, LONGLONG *, _QWORD, unsigned __int64 *, int, int))VirtualMemoryInterface;
+      if ( v29 != 2 )
       {
-        v34 = 8392704;
+        v33 = 8392704;
       }
       if ( !a8 )
       {
-        v33 = v34;
+        v32 = v33;
       }
-      v15 = v35(-1LL, &v43, 0LL, &v48, v33, v31);
+      v15 = v34(-1LL, &v42, 0LL, &v47, v32, v30);
       if ( v15 < 0 )
       {
-        v43 = 0LL;
+        v42 = 0LL;
         _InterlockedIncrement(&dword_14008275C);
         WdLogSingleEntry0(6LL);
         v18 = 774LL;
         v19 = L"Failed to commit reserved virtual address range from block.\n";
         goto LABEL_5;
       }
-      v9 = v49;
+      v9 = v48;
     }
     if ( g_IsInternalReleaseOrDbg )
     {
-      v36 = (_QWORD *)WdLogNewEntry5_WdTrace(v25);
-      v36[4] = v44.HighPart;
-      v36[5] = v29.LowPart;
-      v36[3] = v20;
+      v35 = (_QWORD *)WdLogNewEntry5_WdTrace(v24);
+      v35[4] = v43.HighPart;
+      v35[5] = v28.LowPart;
+      v35[3] = v20;
       WdLogGlobalForLineNumber = 786;
     }
-    *(_QWORD *)(*(_QWORD *)(a1 + 8) + 136LL) += v48;
-    v37 = *(_QWORD **)(a1 + 8);
+    *(_QWORD *)(*(_QWORD *)(a1 + 8) + 136LL) += v47;
+    v36 = *(_QWORD **)(a1 + 8);
     if ( v9 == 1 )
     {
-      v37[20] += v48;
+      v36[20] += v47;
     }
     else if ( v9 == 2 )
     {
-      v37[22] += v48;
+      v36[22] += v47;
     }
     else
     {
-      v37[24] += v48;
+      v36[24] += v47;
     }
     v14->LowPart &= ~1u;
-    v14[7].QuadPart = v48;
+    v14[7].QuadPart = v47;
     v14[3].QuadPart = (LONGLONG)Entry;
     LOBYTE(v14[9].LowPart) = 0;
     v14[1].QuadPart = (LONGLONG)v20;
-    v14[2] = v29;
+    v14[2] = v28;
     v14[4].QuadPart = 0LL;
     ++*((_DWORD *)v20 + 6);
     DXGFASTMUTEX::Release((DXGFASTMUTEX *)(a1 + 16));
@@ -207,20 +206,20 @@ LABEL_22:
     {
       if ( (unsigned int)(v9 - 3) <= 3 )
       {
-        v40 = *((_QWORD *)v20 + 11);
+        v39 = *((_QWORD *)v20 + 11);
       }
       else
       {
-        v40 = *((_QWORD *)v20 + 4);
+        v39 = *((_QWORD *)v20 + 4);
       }
       McTemplateK0qxxx_EtwWriteTransfer(
-        v38,
+        v37,
         &EventCreateProcessAllocationDetails,
-        v39,
+        v38,
         *(_DWORD *)(*(_QWORD *)(a1 + 8) + 8LL),
         (char)v14,
-        v48,
-        v40);
+        v47,
+        v39);
     }
     *a7 = 1;
     return 0LL;
@@ -236,18 +235,18 @@ LABEL_5:
     WdLogGlobalForLineNumber = v18;
     DxgkLogInternalTriageEvent(v16, 262145LL, v17, (__int64)v19, v18, 0LL, 0LL, 0LL);
 LABEL_6:
-    v20 = v42;
+    v20 = v41;
 LABEL_7:
-    if ( v43 )
+    if ( v42 )
     {
       v21 = DxgkGetVirtualMemoryInterface();
-      (*((void (__fastcall **)(__int64, LONGLONG *, unsigned __int64 *, __int64))v21 + 2))(-1LL, &v43, &v48, 0x4000LL);
+      (*((void (__fastcall **)(__int64, LONGLONG *, unsigned __int64 *, __int64))v21 + 2))(-1LL, &v42, &v47, 0x4000LL);
     }
     if ( Entry && v20 )
     {
       VIDMM_LINEAR_POOL::Free(*((VIDMM_LINEAR_POOL **)v20 + 9), Entry);
     }
-    if ( v47 == 1 )
+    if ( v46 == 1 )
     {
       VIDMM_PROCESS_HEAP::FreeBlock((VIDMM_PROCESS_HEAP *)a1, v20);
     }
@@ -255,7 +254,7 @@ LABEL_7:
     {
       ExFreeToPagedLookasideList((PPAGED_LOOKASIDE_LIST)(a1 + 64), v14);
     }
-    if ( v41 )
+    if ( v40 )
     {
       DXGFASTMUTEX::Release((DXGFASTMUTEX *)(a1 + 16));
     }

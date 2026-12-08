@@ -19,7 +19,7 @@ __int64 __fastcall MiLegitimatePageForDriversToMap(__int64 a1)
 {
   unsigned __int64 v2; // rax
   unsigned int v4; // edi
-  __int64 v5; // rdx
+  ULONG_PTR v5; // rcx
   char v6; // al
   unsigned __int8 v7; // bp
   int v8; // edi
@@ -37,7 +37,7 @@ __int64 __fastcall MiLegitimatePageForDriversToMap(__int64 a1)
     v5 = (a1 + 0x220000000000LL) / 48;
     if ( KeGetCurrentIrql() >= 2u )
     {
-      v6 = MiSafeLockPageAtDpc(v5, v5);
+      v6 = MiSafeLockPageAtDpc(v5);
     }
     else
     {

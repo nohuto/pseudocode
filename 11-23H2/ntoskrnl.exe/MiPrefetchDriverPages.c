@@ -53,7 +53,7 @@ __int64 MiPrefetchDriverPages()
     while ( v2 <= v3 );
     if ( v0 > 0x1000 )
     {
-      return MiPrefetchVirtualMemory(1uLL, (__int64)&v8, 1uLL, 45);
+      return MiPrefetchVirtualMemory(1uLL, (__int64)&v8, (char *)1, 45);
     }
   }
   return result;

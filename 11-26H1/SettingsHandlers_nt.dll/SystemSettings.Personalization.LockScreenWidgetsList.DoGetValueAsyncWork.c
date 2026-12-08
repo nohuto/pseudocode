@@ -58,95 +58,94 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::DoGetVal
   __int64 v10; // rdi
   __int64 v11; // r14
   _QWORD *v12; // rax
-  __int64 v13; // r8
+  __int64 v13; // rax
   __int64 v14; // rax
   __int64 v15; // rax
-  __int64 v16; // rax
   unsigned int WidgetInstanceType; // eax
-  __int64 v18; // r8
+  __int64 v17; // r8
+  __int64 v18; // rax
   __int64 v19; // rax
-  __int64 v20; // rax
-  __int64 v21; // rdx
-  char *v22; // rax
-  __int64 v23; // rax
-  int v24; // esi
-  int v25; // eax
+  __int64 v20; // rdx
+  char *v21; // rax
+  __int64 v22; // rax
+  int v23; // esi
+  int v24; // eax
   winrt::hstring *ConnectionCost; // rax
-  int v27[2]; // [rsp+20h] [rbp-1B8h] BYREF
-  __int64 v28; // [rsp+28h] [rbp-1B0h] BYREF
-  const WCHAR *v29; // [rsp+30h] [rbp-1A8h] BYREF
-  __int64 (__fastcall ***v30)(_QWORD, void *, __int64 *); // [rsp+38h] [rbp-1A0h] BYREF
-  __int64 *v31; // [rsp+40h] [rbp-198h] BYREF
-  __int64 v32; // [rsp+48h] [rbp-190h] BYREF
-  _BYTE v33[16]; // [rsp+50h] [rbp-188h] BYREF
-  _BYTE v34[8]; // [rsp+60h] [rbp-178h] BYREF
-  _BYTE v35[232]; // [rsp+68h] [rbp-170h] BYREF
-  __int128 v36; // [rsp+150h] [rbp-88h] BYREF
-  __int64 v37; // [rsp+160h] [rbp-78h]
-  volatile signed __int32 *v38; // [rsp+170h] [rbp-68h] BYREF
-  int v39; // [rsp+178h] [rbp-60h]
-  _QWORD v40[4]; // [rsp+190h] [rbp-48h] BYREF
+  int v26[2]; // [rsp+20h] [rbp-1B8h] BYREF
+  __int64 v27; // [rsp+28h] [rbp-1B0h] BYREF
+  const WCHAR *v28; // [rsp+30h] [rbp-1A8h] BYREF
+  __int64 (__fastcall ***v29)(_QWORD, void *, __int64 *); // [rsp+38h] [rbp-1A0h] BYREF
+  __int64 *v30; // [rsp+40h] [rbp-198h] BYREF
+  __int64 v31; // [rsp+48h] [rbp-190h] BYREF
+  _BYTE v32[16]; // [rsp+50h] [rbp-188h] BYREF
+  _BYTE v33[8]; // [rsp+60h] [rbp-178h] BYREF
+  _BYTE v34[232]; // [rsp+68h] [rbp-170h] BYREF
+  __int128 v35; // [rsp+150h] [rbp-88h] BYREF
+  __int64 v36; // [rsp+160h] [rbp-78h]
+  volatile signed __int32 *v37; // [rsp+170h] [rbp-68h] BYREF
+  int v38; // [rsp+178h] [rbp-60h]
+  _QWORD v39[4]; // [rsp+190h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1D8h] [rbp+0h]
 
-  *(_QWORD *)&v36 = L"WindowsUdk.UI.Shell.Widgets.LockWidgetManagerExtension";
-  *((_QWORD *)&v36 + 1) = 54LL;
-  winrt::param::hstring::hstring((winrt::param::hstring *)&v38, (__int64)&v36);
-  winrt::param::hstring::hstring((winrt::param::hstring *)v40, L"com.microsoft.windows.extensions.xaml.lockcanvas");
+  *(_QWORD *)&v35 = L"WindowsUdk.UI.Shell.Widgets.LockWidgetManagerExtension";
+  *((_QWORD *)&v35 + 1) = 54LL;
+  winrt::param::hstring::hstring((winrt::param::hstring *)&v37, (__int64)&v35);
+  winrt::param::hstring::hstring((winrt::param::hstring *)v39, L"com.microsoft.windows.extensions.xaml.lockcanvas");
   try
   {
     winrt::WindowsUdk::ApplicationModel::AppExtensions::ExtensionFactory::GetFactory(
-      (const struct winrt::param::hstring *)&v30,
-      (const struct winrt::param::hstring *)v40,
-      &v38);
-    v3 = v30;
-    if ( v30 )
+      (const struct winrt::param::hstring *)&v29,
+      (const struct winrt::param::hstring *)v39,
+      &v37);
+    v3 = v29;
+    if ( v29 )
     {
       v4 = (__int64 **)winrt::Windows::Foundation::IUnknown::as<winrt::WindowsUdk::UI::Shell::Widgets::ILockWidgetManagerExtensionStatics>(
-                         &v30,
-                         v27);
+                         &v29,
+                         v26);
       winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
         v4,
-        &v31);
-      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v27);
+        &v30);
+      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v26);
       v5 = winrt::impl::consume_Windows_ApplicationModel_Core_IAppListEntry<winrt::Windows::ApplicationModel::Core::IAppListEntry>::DisplayInfo(
-             &v31,
-             &v32);
+             &v30,
+             &v31);
       winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>,winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>::get(
         v5,
-        (winrt *)&v28);
-      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v32);
+        (winrt *)&v27);
+      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v31);
       Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear(*((_QWORD *)this + 26));
       v6 = 0;
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
       {
-        v38 = (volatile signed __int32 *)&v28;
-        v39 = 0;
-        NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v28);
+        v37 = (volatile signed __int32 *)&v27;
+        v38 = 0;
+        NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v27);
         while ( v6 != NetworkConnectivityLevel )
         {
           winrt::impl::fast_iterator<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>::operator*(
-            (__int64)&v38,
-            (winrt *)v27);
+            (__int64)&v37,
+            (winrt *)v26);
           SystemSettings::Personalization::LockScreenWidgetsList::AddToLockScreenWidgetSetting(
             this,
-            (struct winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance *)v27,
+            (struct winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance *)v26,
             (SystemSettings::Personalization::LockScreenWidgetsList *)((char *)this + 272),
             0);
-          _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v27);
-          v39 = ++v6;
+          _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v26);
+          v38 = ++v6;
         }
-        std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>((__int64)v33);
-        LODWORD(v29) = 0;
+        std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>((__int64)v32);
+        LODWORD(v28) = 0;
         Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::get_Size(
           *((_QWORD *)this + 26),
-          &v29);
-        for ( i = 0; i < (unsigned int)v29; ++i )
+          &v28);
+        for ( i = 0; i < (unsigned int)v28; ++i )
         {
-          *(_QWORD *)v27 = 0LL;
+          *(_QWORD *)v26 = 0LL;
           v9 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::GetAt(
                  *((_QWORD *)this + 26),
                  i,
-                 (__int64 *)v27);
+                 (__int64 *)v26);
           if ( v9 < 0 )
           {
             wil::details::in1diag3::Throw_Hr(
@@ -154,74 +153,74 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::DoGetVal
               1298LL,
               (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
               (const char *)(unsigned int)v9,
-              v27[0]);
+              v26[0]);
           }
-          v10 = *(_QWORD *)v27;
-          if ( *(_QWORD *)v27 )
+          v10 = *(_QWORD *)v26;
+          if ( *(_QWORD *)v26 )
           {
             v11 = std::operator<<<unsigned short,std::char_traits<unsigned short>>(
-                    (__int64)v34,
+                    (__int64)v33,
                     (__int64)L"{WidgetDefinitionId:");
-            v12 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId(v10, v40);
-            v14 = std::operator<<<unsigned short>(v11, (__int64)v12, v13);
-            std::operator<<<unsigned short,std::char_traits<unsigned short>>(v14, (__int64)L",");
-            std::wstring::_Tidy_deallocate((__int64)v40);
-            v15 = std::operator<<<unsigned short,std::char_traits<unsigned short>>((__int64)v34, (__int64)L"Index:");
-            v16 = std::basic_ostream<unsigned short>::operator<<(v15, i);
-            std::operator<<<unsigned short,std::char_traits<unsigned short>>(v16, (__int64)L",");
+            v12 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId(v10, v39);
+            v13 = std::operator<<<unsigned short>(v11, (__int64)v12);
+            std::operator<<<unsigned short,std::char_traits<unsigned short>>(v13, (__int64)L",");
+            std::wstring::_Tidy_deallocate((__int64)v39);
+            v14 = std::operator<<<unsigned short,std::char_traits<unsigned short>>((__int64)v33, (__int64)L"Index:");
+            v15 = std::basic_ostream<unsigned short>::operator<<(v14, i);
+            std::operator<<<unsigned short,std::char_traits<unsigned short>>(v15, (__int64)L",");
             std::operator<<<unsigned short,std::char_traits<unsigned short>>(
-              (__int64)v34,
+              (__int64)v33,
               (__int64)L"WidgetInstanceType:");
             WidgetInstanceType = SystemSettings::Personalization::LockScreenHelper::GetWidgetInstanceType(v10);
-            v19 = std::basic_ostream<unsigned short>::operator<<(v18, WidgetInstanceType);
-            std::operator<<<unsigned short,std::char_traits<unsigned short>>(v19, (__int64)L"},");
-            v10 = *(_QWORD *)v27;
+            v18 = std::basic_ostream<unsigned short>::operator<<(v17, WidgetInstanceType);
+            std::operator<<<unsigned short,std::char_traits<unsigned short>>(v18, (__int64)L"},");
+            v10 = *(_QWORD *)v26;
           }
           if ( v10 )
           {
-            winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)v27);
+            winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)v26);
           }
         }
-        std::basic_stringbuf<unsigned short>::str((__int64)v35, &v36);
-        if ( v37 )
+        std::basic_stringbuf<unsigned short>::str((__int64)v34, &v35);
+        if ( v36 )
         {
-          --v37;
-          v20 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v36);
-          *(_WORD *)(v20 + 2 * v21) = 0;
+          --v36;
+          v19 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v35);
+          *(_WORD *)(v19 + 2 * v20) = 0;
         }
-        v22 = std::operator+<unsigned short>((char *)&v38, (__int64)L"[", (__int64)&v36);
-        v23 = std::operator+<unsigned short>((__int64)v40, (__int64)v22, (__int64)L"]");
-        std::wstring::operator=(&v36, v23);
-        std::wstring::_Tidy_deallocate((__int64)v40);
-        std::wstring::_Tidy_deallocate((__int64)&v38);
-        *(_QWORD *)v27 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v36);
-        PersonalizeSettingsTelemetry::AvailableWidgetsInSettings<unsigned short const *>((const WCHAR **)v27);
-        std::wstring::_Tidy_deallocate((__int64)&v36);
-        std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v33);
+        v21 = std::operator+<unsigned short>((char *)&v37, (__int64)L"[", (__int64)&v35);
+        v22 = std::operator+<unsigned short>((__int64)v39, (__int64)v21, (__int64)L"]");
+        std::wstring::operator=(&v35, v22);
+        std::wstring::_Tidy_deallocate((__int64)v39);
+        std::wstring::_Tidy_deallocate((__int64)&v37);
+        *(_QWORD *)v26 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v35);
+        PersonalizeSettingsTelemetry::AvailableWidgetsInSettings<unsigned short const *>((const WCHAR **)v26);
+        std::wstring::_Tidy_deallocate((__int64)&v35);
+        std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v32);
       }
       else
       {
-        *(_QWORD *)&v36 = &v28;
-        DWORD2(v36) = 0;
-        v24 = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v28);
-        while ( v6 != v24 )
+        *(_QWORD *)&v35 = &v27;
+        DWORD2(v35) = 0;
+        v23 = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(&v27);
+        while ( v6 != v23 )
         {
           winrt::impl::fast_iterator<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>>::operator*(
-            (__int64)&v36,
-            (winrt *)v27);
-          v25 = SystemSettings::Personalization::LockScreenWidgetsList::AddToLockScreenWidgetSetting(
+            (__int64)&v35,
+            (winrt *)v26);
+          v24 = SystemSettings::Personalization::LockScreenWidgetsList::AddToLockScreenWidgetSetting(
                   this,
-                  (struct winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance *)v27,
+                  (struct winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance *)v26,
                   (SystemSettings::Personalization::LockScreenWidgetsList *)((char *)this + 272),
                   0);
-          if ( v25 >= 0 )
+          if ( v24 >= 0 )
           {
             ConnectionCost = (winrt::hstring *)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetConnectionCost(
-                                                 (__int64 **)v27,
-                                                 &v38);
-            v29 = winrt::hstring::c_str(ConnectionCost);
-            PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetAdded<unsigned short const *>(&v29);
-            winrt::handle_type<winrt::impl::hstring_traits>::close(&v38);
+                                                 (__int64 **)v26,
+                                                 &v37);
+            v28 = winrt::hstring::c_str(ConnectionCost);
+            PersonalizeSettingsTelemetry::LockScreenSettingsListWidgetAdded<unsigned short const *>(&v28);
+            winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);
           }
           else
           {
@@ -229,22 +228,22 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::DoGetVal
               retaddr,
               1323LL,
               (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
-              (const char *)(unsigned int)v25);
+              (const char *)(unsigned int)v24);
           }
-          _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v27);
-          DWORD2(v36) = ++v6;
+          _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v26);
+          DWORD2(v35) = ++v6;
         }
       }
       SystemSettings::Personalization::LockScreenWidgetsList::SetTrackingValuesOnSingleton(this);
       SystemSettings::DataModel::CSettingBase::OnValueChanged(this, L"Value");
       SystemSettings::DataModel::CSettingBase::OnValueChanged(this, (const unsigned __int16 *)&stru_1802F2230);
-      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v28);
-      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v31);
-      v3 = v30;
+      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v27);
+      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v30);
+      v3 = v29;
     }
     if ( v3 )
     {
-      winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v30);
+      winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v29);
     }
   }
   catch ( ... )

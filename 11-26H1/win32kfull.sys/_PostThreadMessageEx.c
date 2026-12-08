@@ -30,22 +30,17 @@ __int64 __fastcall PostThreadMessageEx(
   __int64 v11; // rax
   struct tagHIDDATA *v12; // rsi
   _SLIST_HEADER *v13; // rax
-  __int64 v14; // r9
-  _DWORD *v15; // rsi
-  __int64 v16; // rax
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // r8
-  __int64 v20; // r9
-  __int64 v21; // rcx
-  int v23; // ecx
+  _DWORD *v14; // rsi
+  __int64 v15; // rax
+  __int64 v16; // rcx
+  int v18; // ecx
 
   v8 = a1;
   if ( !a1
     || (_InterlockedCompareExchange((volatile signed __int32 *)a1 + 130, 0, 0) & 0x1000000) == 0
     || (_InterlockedCompareExchange((volatile signed __int32 *)a1 + 130, 0, 0) & 1) != 0 )
   {
-    v23 = 1444;
+    v18 = 1444;
     goto LABEL_37;
   }
   if ( a2 < 0x400 )
@@ -68,9 +63,9 @@ LABEL_7:
       goto LABEL_8;
     }
 LABEL_32:
-    v23 = 1159;
+    v18 = 1159;
 LABEL_37:
-    UserSetLastError(v23);
+    UserSetLastError(v18);
     return 0LL;
   }
 LABEL_8:
@@ -99,7 +94,7 @@ LABEL_8:
   if ( a2 == 78 )
   {
 LABEL_34:
-    v23 = 5;
+    v18 = 5;
     goto LABEL_37;
   }
 LABEL_14:
@@ -111,7 +106,7 @@ LABEL_16:
   if ( IsPointerInputMessage(a2) )
   {
 LABEL_35:
-    v23 = 1002;
+    v18 = 1002;
     goto LABEL_37;
   }
   if ( a2 == 255 )
@@ -134,14 +129,14 @@ LABEL_35:
   {
     return 0LL;
   }
-  v15 = AllocQEntryEx((__int64)v8 + 840, 0LL, 1LL, v14);
-  if ( !v15 )
+  v14 = AllocQEntryEx((__int64)v8 + 840, 0LL, 1);
+  if ( !v14 )
   {
     return 0LL;
   }
-  v16 = PtiKbdFromQ(*((_QWORD *)v8 + 58));
+  v15 = PtiKbdFromQ(*((_QWORD *)v8 + 58));
   StoreQMessage(
-    (ULONG64)v15,
+    (ULONG64)v14,
     0LL,
     a2,
     a3,
@@ -152,18 +147,18 @@ LABEL_35:
     0LL,
     0,
     a5,
-    *(_DWORD *)(*(_QWORD *)(v16 + 456) + 268LL),
+    *(_DWORD *)(*(_QWORD *)(v15 + 456) + 268LL),
     0LL,
     0LL);
-  SetWakeBit((__int64)v8, 264LL, v17, v18);
+  SetWakeBit((__int64)v8, 264LL);
   if ( a2 == 786 )
   {
-    SetWakeBit((__int64)v8, 128LL, v19, v20);
+    SetWakeBit((__int64)v8, 128LL);
   }
-  v21 = *((_QWORD *)v8 + 58);
-  if ( v8 == *(struct tagTHREADINFO **)(v21 + 88) )
+  v16 = *((_QWORD *)v8 + 58);
+  if ( v8 == *(struct tagTHREADINFO **)(v16 + 88) )
   {
-    *(_QWORD *)(v21 + 96) = v15;
+    *(_QWORD *)(v16 + 96) = v14;
   }
   return 1LL;
 }

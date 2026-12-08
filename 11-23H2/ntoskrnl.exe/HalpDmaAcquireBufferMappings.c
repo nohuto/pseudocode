@@ -33,12 +33,12 @@ __int64 __fastcall HalpDmaAcquireBufferMappings(__int64 a1, _QWORD *a2, unsigned
   __int64 v20; // rcx
   __int64 v21; // rdx
   __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rdx
+  unsigned int v23; // r9d
+  int v24; // edx
   __int64 *v25; // r10
   __int64 v26; // rax
   int v27; // ecx
-  int v28; // eax
+  unsigned int v28; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-38h] BYREF
 
   result = 0LL;
@@ -119,8 +119,8 @@ LABEL_32:
   if ( !result )
   {
     KeAcquireInStackQueuedSpinLockAtDpcLevel(&qword_140D13090, &LockHandle);
-    v23 = 1LL;
-    v24 = *(unsigned int *)(*(_QWORD *)qword_140C70C98 + 24LL);
+    v23 = 1;
+    v24 = *(_DWORD *)(*(_QWORD *)qword_140C70C98 + 24LL);
     if ( (unsigned int)dword_140D19078 > 1 )
     {
       v25 = (__int64 *)(qword_140C70C98 + 8);
@@ -129,22 +129,22 @@ LABEL_32:
         v26 = *v25;
         v27 = v24;
         ++v25;
-        v24 = *(unsigned int *)(v26 + 24);
+        v24 = *(_DWORD *)(v26 + 24);
         v28 = v23;
-        if ( (int)v24 >= v27 )
+        if ( v24 >= v27 )
         {
-          v28 = (int)v16;
+          v28 = (unsigned int)v16;
         }
-        v23 = (unsigned int)(v23 + 1);
+        ++v23;
         LODWORD(v16) = v28;
-        if ( (int)v24 >= v27 )
+        if ( v24 >= v27 )
         {
-          v24 = (unsigned int)v27;
+          v24 = v27;
         }
       }
-      while ( (unsigned int)v23 < dword_140D19078 );
+      while ( v23 < dword_140D19078 );
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v24, (unsigned int)dword_140D19078, v23);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     v16 = *(PSLIST_ENTRY *)(qword_140C70C98 + 8LL * (unsigned int)v16);
     goto LABEL_31;
   }

@@ -669,7 +669,7 @@ LABEL_145:
     {
       v54 = NtfsAcquireExclusiveVcb(a1, v4, 0);
     }
-    NtfsUpdateDeleteNotificationVolumeSetting(a1, v4, 0LL);
+    NtfsUpdateDeleteNotificationVolumeSetting(a1, v4);
   }
   if ( v54 )
   {

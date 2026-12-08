@@ -10,7 +10,7 @@
 
 __int64 __fastcall KiIsBranchConfusionPresent(__int64 a1)
 {
-  char IsAnyHypervisorPresent; // al
+  bool IsAnyHypervisorPresent; // al
   unsigned int v4; // edx
 
   if ( *(_BYTE *)(a1 + 141) != 1 || (KeFeatureBits2 & 0x1000000) != 0 )

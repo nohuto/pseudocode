@@ -14,13 +14,11 @@
  *     UdpCleanupEndpointWorkQueueRoutine
  */
 
-void __fastcall InetInspectDereferenceEndpoint(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall InetInspectDereferenceEndpoint(__int64 a1, int a2)
 {
-  _QWORD *v3; // rbx
-  __int64 v4; // rdx
-  __int64 v5; // r8
+  _QWORD *v2; // rbx
 
-  switch ( (_DWORD)a2 )
+  switch ( a2 )
   {
     case 2:
       TcpDereferenceListener(a1);
@@ -31,22 +29,22 @@ void __fastcall InetInspectDereferenceEndpoint(__int64 a1, __int64 a2, __int64 a
     case 4:
       if ( _InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 16), 0xFFFFFFFF) == 1 )
       {
-        v3 = (_QWORD *)(a1 + 200);
+        v2 = (_QWORD *)(a1 + 200);
         if ( KeGetCurrentIrql() )
         {
-          NetioInsertWorkQueue((__int64)&UdpCleanupEndpointWorkQueue, (__int64)v3);
+          NetioInsertWorkQueue((__int64)&UdpCleanupEndpointWorkQueue, (__int64)v2);
         }
         else
         {
-          *v3 = 0LL;
-          UdpCleanupEndpointWorkQueueRoutine(v3, v4, v5);
+          *v2 = 0LL;
+          UdpCleanupEndpointWorkQueueRoutine(v2);
         }
       }
       break;
     default:
-      if ( (_DWORD)a2 == 5 && _InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 16), 0xFFFFFFFF) == 1 )
+      if ( a2 == 5 && _InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 16), 0xFFFFFFFF) == 1 )
       {
-        RawCleanupEndpoint((char *)a1, a2, a3);
+        RawCleanupEndpoint((char *)a1);
       }
       break;
   }

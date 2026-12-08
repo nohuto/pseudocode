@@ -9,20 +9,20 @@
 
 void __fastcall MmAcceleratorCallbackRoutine(__int64 a1)
 {
-  __int64 v2; // rcx
+  int *v2; // rcx
 
   if ( !byte_140E368C4 )
   {
-    v2 = *(_QWORD *)(a1 + 16);
+    v2 = *(int **)(a1 + 16);
     if ( *(_DWORD *)(a1 + 4) )
     {
-      MiDeleteHardwareAccelerators(v2, 0);
+      MiDeleteHardwareAccelerators((__int64)v2, 0);
     }
-    else if ( *(int *)(v2 + 4) >= 0 && *(_DWORD *)(v2 + 8) )
+    else if ( v2[1] >= 0 && v2[2] )
     {
-      if ( *(_DWORD *)(v2 + 24) )
+      if ( v2[6] )
       {
-        MiAcceptNewAccelerators((ULONG ****)v2);
+        MiAcceptNewAccelerators((__int64)v2);
       }
     }
   }

@@ -33,5 +33,5 @@ __int64 HalpMcGetRollbackRequest()
   {
     v7 &= 1u;
   }
-  return PrExtControlOperations(11, (__int64)&v7, 1LL);
+  return PrExtControlOperations(11, (__int64)&v7, 1);
 }

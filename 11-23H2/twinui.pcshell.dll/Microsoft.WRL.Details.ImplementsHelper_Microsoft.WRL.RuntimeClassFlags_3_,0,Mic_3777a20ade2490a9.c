@@ -16,13 +16,11 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   const struct _GUID *v3; // r10
   __int64 v4; // r11
   __int64 result; // rax
-  __int64 v6; // r8
-  _DWORD *v7; // r10
-  __int64 v8; // r11
-  _DWORD *v9; // rcx
-  _QWORD *v10; // r8
-  __int64 v11; // r9
-  _DWORD *v12; // r10
+  _DWORD *v6; // r10
+  _DWORD *v7; // rcx
+  _QWORD *v8; // r8
+  __int64 v9; // r9
+  _DWORD *v10; // r10
 
   if ( InlineIsEqualGUID(a2, &GUID_00000036_0000_0000_c000_000000000046) )
   {
@@ -36,16 +34,15 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   if ( (_DWORD)result == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v7, &_uuidof__AUIWeakReferenceSource_Details_Platform__, v6, v8 + 160)
-      || InlineIsEqualGUID(v9, &GUID_3bdac52d_0c61_591a_97f2_3d8f1858840c, v10, v11 + 8) )
+    if ( InlineIsEqualGUID(v6, &_uuidof__AUIWeakReferenceSource_Details_Platform__)
+      || InlineIsEqualGUID(v7, &GUID_3bdac52d_0c61_591a_97f2_3d8f1858840c) )
     {
-      *v10 = v11;
+      *v8 = v9;
       return 0LL;
     }
     return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Internal::IAsyncOperationLocal,Microsoft::WRL::CloakedIid<Windows::Internal::IAsyncDeferral>,Microsoft::WRL::CloakedIid<Windows::Internal::IComPoolTask>,Microsoft::WRL::CloakedIid<Windows::Internal::IAsyncFireCompletion>>::CanCastTo(
-             v11 + 8,
-             v12,
-             (__int64)v10);
+             v9 + 8,
+             v10);
   }
   return result;
 }

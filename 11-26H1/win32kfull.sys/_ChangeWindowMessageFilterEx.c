@@ -26,13 +26,12 @@ __int64 __fastcall ChangeWindowMessageFilterEx(struct tagWND *a1, unsigned int a
   void **v15; // r12
   __int64 v16; // r9
   __int64 v17; // rdx
-  __int64 v18; // r8
-  struct tagVWPL **v19; // rcx
-  void **v20[7]; // [rsp+30h] [rbp-38h] BYREF
-  int v21; // [rsp+88h] [rbp+20h] BYREF
+  struct tagVWPL **v18; // rcx
+  void **v19[7]; // [rsp+30h] [rbp-38h] BYREF
+  int v20; // [rsp+88h] [rbp+20h] BYREF
 
   v4 = 0;
-  v21 = 0;
+  v20 = 0;
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(a1);
   v10 = (void *const **)CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
@@ -48,12 +47,12 @@ __int64 __fastcall ChangeWindowMessageFilterEx(struct tagWND *a1, unsigned int a
       FreeWindowMessageFilter(a1, v12, v13, v14);
       return 1LL;
     }
-    v20[0] = GetWindowMessageFilter(a1);
-    v15 = v20[0];
+    v19[0] = GetWindowMessageFilter(a1);
+    v15 = v19[0];
     if ( a3 == 1 )
     {
-      v4 = AddMessageToFilter(v20, a2, &v21);
-      if ( v4 && v21 )
+      v4 = AddMessageToFilter(v19, a2, &v20);
+      if ( v4 && v20 )
       {
         *(_DWORD *)(a4 + 4) = 1;
       }
@@ -64,30 +63,30 @@ __int64 __fastcall ChangeWindowMessageFilterEx(struct tagWND *a1, unsigned int a
       {
         return v4;
       }
-      v4 = RemoveMessageFromFilter(v20, a2, &v21);
+      v4 = RemoveMessageFromFilter(v19, a2, &v20);
       if ( v4 )
       {
         if ( (unsigned int)IsMessageAllowedByFilterEx(v10[105], a2, 0LL, 0LL)
-          || (unsigned int)IsMessageAlwaysAllowedAcrossIL(a2, v17, v18, v16) )
+          || (unsigned int)IsMessageAlwaysAllowedAcrossIL(a2, v17) )
         {
           *(_DWORD *)(a4 + 4) = 3;
         }
-        else if ( v21 )
+        else if ( v20 )
         {
           *(_DWORD *)(a4 + 4) = 2;
         }
       }
     }
-    if ( v15 != v20[0] )
+    if ( v15 != v19[0] )
     {
-      v19 = (struct tagVWPL **)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 848LL);
-      if ( v20[0] )
+      v18 = (struct tagVWPL **)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) + 848LL);
+      if ( v19[0] )
       {
-        return (unsigned int)VWPLAddBase(v19, (__int64)v20[0], a1, 5u);
+        return (unsigned int)VWPLAddBase(v18, (__int64)v19[0], a1, 5u);
       }
       else
       {
-        VWPLRemoveBase(v19, 0LL, a1, v16, 0LL);
+        VWPLRemoveBase(v18, 0LL, a1, v16, 0LL);
       }
     }
     return v4;

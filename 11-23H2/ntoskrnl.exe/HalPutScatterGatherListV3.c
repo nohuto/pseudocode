@@ -12,25 +12,25 @@
  *     MmUnmapLockedPages
  */
 
-void __fastcall HalPutScatterGatherListV3(__int64 a1, __int64 a2, char a3, __int64 a4)
+void __fastcall HalPutScatterGatherListV3(__int64 a1, __int64 a2, char a3)
 {
-  __int64 v4; // rbx
-  char v7; // r15
-  __int64 *v8; // rsi
-  struct _MDL *v9; // rdi
+  __int64 v3; // rbx
+  char v6; // r15
+  __int64 *v7; // rsi
+  struct _MDL *v8; // rdi
   struct _MDL *Next; // rbp
 
-  v4 = *(_QWORD *)(a2 + 8);
-  if ( (*(_DWORD *)v4 & 2) != 0 )
+  v3 = *(_QWORD *)(a2 + 8);
+  if ( (*(_DWORD *)v3 & 2) != 0 )
   {
-    v7 = 1;
-    v8 = (__int64 *)(v4 + 24);
-    if ( *(_QWORD *)(v4 + 24) )
+    v6 = 1;
+    v7 = (__int64 *)(v3 + 24);
+    if ( *(_QWORD *)(v3 + 24) )
     {
       while ( 1 )
       {
-        v8 = (__int64 *)(v4 + 24);
-        if ( HalpDmaStartWcb(a1, (_QWORD *)(v4 + 48), 1, a4) )
+        v7 = (__int64 *)(v3 + 24);
+        if ( HalpDmaStartWcb(a1, (_QWORD *)(v3 + 48), 1) )
         {
           break;
         }
@@ -40,38 +40,38 @@ void __fastcall HalPutScatterGatherListV3(__int64 a1, __int64 a2, char a3, __int
   }
   else
   {
-    v7 = 0;
-    v8 = (__int64 *)(v4 + 24);
+    v6 = 0;
+    v7 = (__int64 *)(v3 + 24);
   }
   HalFlushAdapterBuffersEx(
     a1,
-    *(_QWORD *)(v4 + 8),
-    *v8,
-    *(_QWORD *)(v4 + 32) - *(unsigned int *)(*(_QWORD *)(v4 + 8) + 44LL) - *(_QWORD *)(*(_QWORD *)(v4 + 8) + 32LL),
-    *(_DWORD *)(v4 + 40),
+    *(_QWORD *)(v3 + 8),
+    *v7,
+    *(_QWORD *)(v3 + 32) - *(unsigned int *)(*(_QWORD *)(v3 + 8) + 44LL) - *(_QWORD *)(*(_QWORD *)(v3 + 8) + 32LL),
+    *(_DWORD *)(v3 + 40),
     a3);
-  IoFreeMapRegistersV3(a1, *v8, *(_DWORD *)(v4 + 44));
-  v9 = *(struct _MDL **)(v4 + 16);
-  if ( v9 )
+  IoFreeMapRegistersV3(a1, *v7, *(_DWORD *)(v3 + 44));
+  v8 = *(struct _MDL **)(v3 + 16);
+  if ( v8 )
   {
     do
     {
-      Next = v9->Next;
-      if ( (v9->MdlFlags & 1) != 0 )
+      Next = v8->Next;
+      if ( (v8->MdlFlags & 1) != 0 )
       {
-        MmUnmapLockedPages(v9->MappedSystemVa, v9);
+        MmUnmapLockedPages(v8->MappedSystemVa, v8);
       }
-      IoFreeMdl(v9);
-      v9 = Next;
+      IoFreeMdl(v8);
+      v8 = Next;
     }
     while ( Next );
   }
-  if ( v7 && *v8 )
+  if ( v6 && *v7 )
   {
     HalpContinueProcessingWaitQueue(a1);
   }
-  if ( (*(_DWORD *)v4 & 1) == 0 )
+  if ( (*(_DWORD *)v3 & 1) == 0 )
   {
-    ExFreePoolWithTag(*(PVOID *)(v4 + 160), 0);
+    ExFreePoolWithTag(*(PVOID *)(v3 + 160), 0);
   }
 }

@@ -13,7 +13,7 @@
  *     WriteGenAddrHiddenEx
  */
 
-void __fastcall WriteGenAddrMaybeHiddenEx(__int64 a1, unsigned __int8 *a2, __int64 a3)
+void __fastcall WriteGenAddrMaybeHiddenEx(__int64 a1, unsigned __int8 *a2, unsigned __int64 a3)
 {
   if ( *(_DWORD *)(a1 + 80) )
   {

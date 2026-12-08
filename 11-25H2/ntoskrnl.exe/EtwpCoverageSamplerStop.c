@@ -47,7 +47,7 @@ NTSTATUS __fastcall EtwpCoverageSamplerStop(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v3 = 0LL;
-  v4 = KeAbPreAcquire((__int64)&EtwpCovSampGlobals, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&EtwpCovSampGlobals, 0LL);
   v5 = _interlockedbittestandset64((volatile signed __int32 *)&EtwpCovSampGlobals, 0LL);
   v6 = v4;
   if ( v5 )
@@ -76,7 +76,7 @@ NTSTATUS __fastcall EtwpCoverageSamplerStop(__int64 a1)
       _InterlockedExchange64((volatile __int64 *)&stru_140EFF4A0, 1LL);
       v8 = KeGetCurrentThread();
       --v8->KernelApcDisable;
-      v9 = KeAbPreAcquire((__int64)&EtwpCovSampGlobals, 0LL, 0LL);
+      v9 = KeAbPreAcquire((__int64)&EtwpCovSampGlobals, 0LL);
       v5 = _interlockedbittestandset64((volatile signed __int32 *)&EtwpCovSampGlobals, 0LL);
       v10 = v9;
       if ( v5 )
@@ -126,7 +126,7 @@ NTSTATUS __fastcall EtwpCoverageSamplerStop(__int64 a1)
         {
           v17 = KeGetCurrentThread();
           --v17->KernelApcDisable;
-          v18 = KeAbPreAcquire(v16 + 8, 0LL, 0LL);
+          v18 = KeAbPreAcquire(v16 + 8, 0LL);
           v19 = v18;
           if ( _interlockedbittestandset64((volatile signed __int32 *)(v16 + 8), 0LL) )
           {

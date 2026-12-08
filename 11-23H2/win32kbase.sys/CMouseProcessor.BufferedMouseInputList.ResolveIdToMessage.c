@@ -47,8 +47,7 @@ struct CMouseProcessor::MouseInputMessage *__fastcall CMouseProcessor::BufferedM
     }
     InputTraceLogging::Mouse::DequeueUserModeInput(
       a2,
-      (const struct CInputDest *)(((unsigned __int64)v5 + 24) & -(__int64)(v5 != 0LL)),
-      (__int64)v5 + 24);
+      (const struct CInputDest *)(((unsigned __int64)v5 + 24) & -(__int64)(v5 != 0LL)));
     return v5;
   }
 }

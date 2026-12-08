@@ -15,9 +15,7 @@ void __fastcall MiFreePartitionPhysicalPages(_QWORD *a1, unsigned __int16 *a2)
   ULONG_PTR BugCheckParameter4; // rdi
   unsigned int v5; // eax
   ULONG_PTR *v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  unsigned __int64 v9; // rbx
+  unsigned __int64 v7; // rbx
 
   BugCheckParameter4 = a1[2130];
   MiReturnPartitionPagesToParent((ULONG_PTR)a1);
@@ -57,14 +55,14 @@ void __fastcall MiFreePartitionPhysicalPages(_QWORD *a1, unsigned __int16 *a2)
     KeBugCheckEx(0x1Au, 0x41003uLL, BugCheckParameter4, a1[2160], a1[2227]);
   }
   MiReturnResident((__int64)a2, a1[2160]);
-  v9 = a1[2227];
+  v7 = a1[2227];
   if ( a2 == MiSystemPartition )
   {
-    MiReturnCommit((__int64)a2, v9, v7, v8);
-    _InterlockedExchangeAdd64(&qword_140C69A70, -(__int64)v9);
+    MiReturnCommit((__int64)a2, v7);
+    _InterlockedExchangeAdd64(&qword_140C69A70, -(__int64)v7);
   }
   else
   {
-    MiIncreaseCommitLimits((__int64)a2, v9, v9, 0, 0LL);
+    MiIncreaseCommitLimits((__int64)a2, v7, v7, 0, 0LL);
   }
 }

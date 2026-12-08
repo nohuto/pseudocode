@@ -103,7 +103,7 @@ __int64 __fastcall SendGestureMessage(
           a5);
   if ( a6 == 683 || a6 == 684 || a6 == 692 )
   {
-    FreeGestureInfo(v19, 1LL);
+    FreeGestureInfo(v19);
   }
   return 1LL;
 }

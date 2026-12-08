@@ -18,9 +18,8 @@ __int64 __fastcall winrt::impl::root_implements__anonymous_namespace_::ShellExec
   _QWORD *v8; // rcx
   __int64 v9; // rax
   _QWORD *v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // rax
-  __int64 v13; // r9
+  __int64 v11; // rax
+  __int64 v12; // r9
 
   v3 = (volatile signed __int32 *)a1;
   if ( !a1 )
@@ -44,16 +43,16 @@ LABEL_4:
   }
   if ( winrt::operator==(v8, &winrt::impl::guid_v<winrt::impl::IMarshal>) )
   {
-    v12 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v3 + 24LL))(v3);
-    return winrt::impl::make_marshaler(v12, a3);
+    v11 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v3 + 24LL))(v3);
+    return winrt::impl::make_marshaler(v11, a3);
   }
   else
   {
-    if ( winrt::operator==(v10, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>, v11, *(_QWORD *)v3) )
+    if ( winrt::operator==(v10, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>) )
     {
-      v9 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(v13 + 24))(v3);
+      v9 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(v12 + 24))(v3);
       goto LABEL_7;
     }
-    return (*(__int64 (__fastcall **)(volatile signed __int32 *, _QWORD *, __int64 *))v13)(v3, a2, a3);
+    return (*(__int64 (__fastcall **)(volatile signed __int32 *, _QWORD *, __int64 *))v12)(v3, a2, a3);
   }
 }

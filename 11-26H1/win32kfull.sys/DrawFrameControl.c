@@ -30,31 +30,28 @@ BOOL DrawFrameControl(HDC hdc, LPRECT lprc, UINT uType, UINT uState)
   int TextAlign; // r12d
   __int64 v11; // rdx
   __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
   __int64 UserSessionState; // rax
-  UINT v16; // ecx
-  unsigned int v17; // edi
-  __int16 v18; // r9
-  LONG v19; // r13d
-  __int64 v20; // r13
-  __int64 v21; // r9
+  UINT v14; // ecx
+  unsigned int v15; // edi
+  __int16 v16; // r9
+  LONG v17; // r13d
+  __int64 v18; // r13
   __int16 CaptionChar; // r9
-  __int16 v23; // r8
+  __int16 v20; // r8
   __int64 left; // rcx
   __int64 top; // rdx
-  int v27; // eax
-  int v28; // eax
-  RECT v29; // [rsp+30h] [rbp-69h] BYREF
-  __int64 v30; // [rsp+40h] [rbp-59h]
-  _DWORD v31[4]; // [rsp+48h] [rbp-51h] BYREF
-  __int64 v32; // [rsp+58h] [rbp-41h]
-  struct tagLOGFONTW v33; // [rsp+60h] [rbp-39h] BYREF
-  int v35; // [rsp+110h] [rbp+77h]
-  int v36; // [rsp+118h] [rbp+7Fh]
+  int v24; // eax
+  int v25; // eax
+  RECT v26; // [rsp+30h] [rbp-69h] BYREF
+  __int64 v27; // [rsp+40h] [rbp-59h]
+  _DWORD v28[4]; // [rsp+48h] [rbp-51h] BYREF
+  __int64 v29; // [rsp+58h] [rbp-41h]
+  struct tagLOGFONTW v30; // [rsp+60h] [rbp-39h] BYREF
+  int v32; // [rsp+110h] [rbp+77h]
+  int v33; // [rsp+118h] [rbp+7Fh]
 
-  v35 = 0;
-  v29 = *lprc;
+  v32 = 0;
+  v26 = *lprc;
   v8 = 1;
   v9 = 0;
   TextAlign = 0;
@@ -70,53 +67,53 @@ BOOL DrawFrameControl(HDC hdc, LPRECT lprc, UINT uType, UINT uState)
       }
     }
   }
-  UserSessionState = W32GetUserSessionState(v12, v11, v13, v14);
-  v16 = uState | 0x8000;
+  UserSessionState = W32GetUserSessionState(v12, v11);
+  v14 = uState | 0x8000;
   if ( *(_WORD *)(*(_QWORD *)(UserSessionState + 21040) + 6996LL) != 1 )
   {
-    v16 = uState;
+    v14 = uState;
   }
-  v17 = v16 | 0x4000;
-  if ( (v16 & 0x8000) == 0 )
+  v15 = v14 | 0x4000;
+  if ( (v14 & 0x8000) == 0 )
   {
-    v17 = v16;
+    v15 = v14;
   }
-  if ( uType != 2 && uType != 5 && (uType != 4 || (v17 & 0x10) != 0) && (uType != 3 || (v17 & 0x18) == 0) )
+  if ( uType != 2 && uType != 5 && (uType != 4 || (v15 & 0x10) != 0) && (uType != 3 || (v15 & 0x18) == 0) )
   {
-    v18 = 12288;
+    v16 = 12288;
     if ( uType == 3 )
     {
-      v18 = 0x2000;
+      v16 = 0x2000;
     }
-    DrawPushButton(hdc, &v29, v17, v17 & 0xC000 | v18);
-    if ( (v17 & 0x2000) != 0 )
+    DrawPushButton(hdc, &v26, v15, v15 & 0xC000 | v16);
+    if ( (v15 & 0x2000) != 0 )
     {
-      *lprc = v29;
+      *lprc = v26;
     }
-    v35 = 1;
+    v32 = 1;
   }
-  v36 = GreSetBkMode((__int64)hdc, 1);
-  if ( v36 )
+  v33 = GreSetBkMode((__int64)hdc, 1);
+  if ( v33 )
   {
-    v19 = v29.right - v29.left;
-    if ( v29.right - v29.left >= v29.bottom - v29.top )
+    v17 = v26.right - v26.left;
+    if ( v26.right - v26.left >= v26.bottom - v26.top )
     {
-      v19 = v29.bottom - v29.top;
+      v17 = v26.bottom - v26.top;
     }
-    if ( v19 > 0 )
+    if ( v17 > 0 )
     {
-      memset_0(&v33, 0, sizeof(v33));
-      v33.lfHeight = v19;
-      v33.lfWeight = 400;
-      wcscpy(v33.lfFaceName, L"Marlett");
-      v33.lfCharSet = 2;
-      v20 = UserCreateFontIndirectW(&v33);
-      v30 = GreSelectFont((Gre::Base *)hdc, v20);
-      if ( v35 )
+      memset_0(&v30, 0, sizeof(v30));
+      v30.lfHeight = v17;
+      v30.lfWeight = 400;
+      wcscpy(v30.lfFaceName, L"Marlett");
+      v30.lfCharSet = 2;
+      v18 = UserCreateFontIndirectW(&v30);
+      v27 = GreSelectFont((Gre::Base *)hdc, v18);
+      if ( v32 )
       {
         if ( uType == 1 )
         {
-          CaptionChar = GetCaptionChar(v17);
+          CaptionChar = GetCaptionChar(v15);
         }
         else
         {
@@ -128,13 +125,13 @@ BOOL DrawFrameControl(HDC hdc, LPRECT lprc, UINT uType, UINT uState)
             }
             goto LABEL_24;
           }
-          CaptionChar = (v17 & 2) != 0 ? 52 : 54;
-          if ( (v17 & 1) == 0 )
+          CaptionChar = (v15 & 2) != 0 ? 52 : 54;
+          if ( (v15 & 1) == 0 )
           {
-            CaptionChar = (v17 & 2) != 0 ? 51 : 53;
+            CaptionChar = (v15 & 2) != 0 ? 51 : 53;
           }
         }
-        v23 = v17;
+        v20 = v15;
       }
       else
       {
@@ -142,11 +139,11 @@ BOOL DrawFrameControl(HDC hdc, LPRECT lprc, UINT uType, UINT uState)
         {
           if ( uType == 4 )
           {
-            DrawBox(hdc, &v29, v17, v21);
+            DrawBox(hdc, &v26, v15);
           }
           else
           {
-            DrawGrip((__int64)hdc, lprc, v17, v21);
+            DrawGrip((__int64)hdc, lprc, v15);
           }
 LABEL_24:
           if ( v9 )
@@ -154,33 +151,33 @@ LABEL_24:
             GreSetGraphicsMode((__int64)hdc, v9);
             GreSetTextAlign((__int64)hdc, TextAlign);
           }
-          GreSetBkMode((__int64)hdc, v36);
-          GreSelectFont((Gre::Base *)hdc, v30);
-          GreDeleteObject(v20);
+          GreSetBkMode((__int64)hdc, v33);
+          GreSelectFont((Gre::Base *)hdc, v27);
+          GreDeleteObject(v18);
           return v8;
         }
-        if ( (v17 & 0x18) == 0 )
+        if ( (v15 & 0x18) == 0 )
         {
-          DrawMenuMark(hdc, &v29, uType, v17);
+          DrawMenuMark(hdc, &v26, uType, v15);
           goto LABEL_24;
         }
-        if ( (v17 & 0x800) == 0 )
+        if ( (v15 & 0x800) == 0 )
         {
           left = (unsigned int)lprc->left;
           top = (unsigned int)lprc->top;
-          v27 = lprc->right - left;
-          v31[0] = lprc->left;
-          v31[2] = v27;
-          v28 = lprc->bottom - top;
-          v31[1] = top;
-          v31[3] = v28;
-          v32 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(left, top, lprc, v21) + 21040) + 4728LL);
-          GrePolyPatBlt((__int64)hdc, 15728673, (struct _POLYPATBLT *)v31, 1);
+          v24 = lprc->right - left;
+          v28[0] = lprc->left;
+          v28[2] = v24;
+          v25 = lprc->bottom - top;
+          v28[1] = top;
+          v28[3] = v25;
+          v29 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(left, top) + 21040) + 4728LL);
+          GrePolyPatBlt((__int64)hdc, 15728673, (struct _POLYPATBLT *)v28, 1);
         }
-        v23 = v17 & 0x1100 | (((v17 >> 3) & 1) == 0);
-        CaptionChar = (((v17 >> 3) & 1) == 0) + 53;
+        v20 = v15 & 0x1100 | (((v15 >> 3) & 1) == 0);
+        CaptionChar = (((v15 >> 3) & 1) == 0) + 53;
       }
-      DrawIt((__int64)hdc, &v29, v23, CaptionChar);
+      DrawIt((__int64)hdc, &v26, v20, CaptionChar);
       goto LABEL_24;
     }
   }

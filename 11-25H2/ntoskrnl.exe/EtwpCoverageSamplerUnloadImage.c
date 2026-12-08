@@ -38,7 +38,7 @@ __int64 __fastcall EtwpCoverageSamplerUnloadImage(__int64 a1, unsigned __int64 a
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v8 = KeAbPreAcquire(v6 + 8, 0LL, 0LL);
+    v8 = KeAbPreAcquire(v6 + 8, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 8), 0LL) )
     {

@@ -92,11 +92,7 @@ LABEL_13:
       }
       else
       {
-        v14 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min(
-                (_QWORD *)v7,
-                a2,
-                v13,
-                v12);
+        v14 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min((_QWORD *)v7);
       }
       *v13 = v14;
     }

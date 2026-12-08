@@ -8,21 +8,21 @@
  *     VfAvlLookupTreeNode
  */
 
-void __fastcall VfDevObjMarkDeviceRemoved(__int64 a1)
+void VfDevObjMarkDeviceRemoved()
 {
-  unsigned __int64 v1; // r8
-  volatile signed __int32 *v2; // rax
-  __int128 v3; // [rsp+20h] [rbp-18h] BYREF
+  unsigned __int64 v0; // r8
+  volatile signed __int32 *v1; // rax
+  __int128 v2; // [rsp+20h] [rbp-18h] BYREF
 
-  v3 = 0LL;
+  v2 = 0LL;
   if ( (MmVerifierData & 0x10) != 0 )
   {
-    VfAvlInitializeLockContext((__int64)&v3, 1, a1);
-    v2 = (volatile signed __int32 *)VfAvlLookupTreeNode(ViDevObjAvl, (__int64)&v3, v1, 0LL);
-    if ( v2 )
+    VfAvlInitializeLockContext((__int64)&v2, 1);
+    v1 = (volatile signed __int32 *)VfAvlLookupTreeNode(ViDevObjAvl, (__int64)&v2, v0, 0LL);
+    if ( v1 )
     {
-      _InterlockedOr(v2 + 4, 2u);
+      _InterlockedOr(v1 + 4, 2u);
     }
-    VfAvlCleanupLockContext((__int64)&v3);
+    VfAvlCleanupLockContext((__int64)&v2);
   }
 }

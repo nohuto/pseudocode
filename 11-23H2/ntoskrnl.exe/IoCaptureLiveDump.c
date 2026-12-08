@@ -144,7 +144,7 @@ __int64 __fastcall IoCaptureLiveDump(int a1, __int64 a2, __int64 a3, __int64 a4,
       BufferChunkSizeInBytes.LowPart = SharedUserData.LargePageMinimum;
       BufferChunkSizeInPages = SharedUserData.LargePageMinimum >> 12;
     }
-    IopLiveDumpTraceInterfaceStart(0LL);
+    IopLiveDumpTraceInterfaceStart();
     if ( a7 )
     {
       *a7 = 0LL;
@@ -205,7 +205,7 @@ LABEL_35:
             }
             else
             {
-              IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_WRITE_DUMPDATA_TO_FILE_START);
+              IopLiveDumpTrace();
               MillisecondCounter = IopLiveDumpGetMillisecondCounter(0);
               if ( *(_QWORD *)(v11 + 192) || *(_QWORD *)(v11 + 200) )
               {

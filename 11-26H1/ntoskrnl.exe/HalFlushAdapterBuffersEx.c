@@ -25,7 +25,6 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
 {
   bool v7; // zf
   __int64 v8; // r14
-  __int64 v9; // rsi
   struct _MDL *v11; // rbx
   unsigned int v12; // ebp
   unsigned int v14; // ecx
@@ -48,7 +47,6 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
 
   v7 = *(_DWORD *)(a1 + 520) == 3;
   v8 = a3;
-  v9 = a2;
   v29 = 0;
   Mdl = 0LL;
   v30 = 0LL;
@@ -83,16 +81,16 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
   }
   while ( 1 )
   {
-    if ( !v9 )
+    if ( !a2 )
     {
       return 3221225485LL;
     }
-    v18 = *(unsigned int *)(v9 + 40);
+    v18 = *(unsigned int *)(a2 + 40);
     if ( a4 < v18 )
     {
       break;
     }
-    v9 = *(_QWORD *)v9;
+    a2 = *(_QWORD *)a2;
     a4 -= v18;
   }
   if ( !*(_BYTE *)(a1 + 441) )
@@ -105,16 +103,13 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
   }
   if ( v8 )
   {
-    if ( *(_QWORD *)v9 )
+    if ( *(_QWORD *)a2 )
     {
       v12 = *(_DWORD *)(v8 + 16);
     }
     else
     {
-      AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(
-                                a1,
-                                a2,
-                                a4 + *(unsigned int *)(v9 + 44) + (unsigned __int64)*(unsigned int *)(v8 + 16));
+      AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1);
       if ( ((AdapterCacheAlignment - 1) & (unsigned int)v21) != 0 && v23 >= (v21 & 0xFFFFFFFFFFFFF000uLL) )
       {
         v12 = v22;
@@ -129,7 +124,7 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
       }
     }
   }
-  HalpDmaCheckMdlAccessibility(a1, (__int64 *)v9, a4, v12, &v29, &Mdl);
+  HalpDmaCheckMdlAccessibility(a1, (__int64 *)a2, a4, v12, &v29, &Mdl);
   v17 = v29;
   v19 = a6;
   if ( v29 )
@@ -156,17 +151,17 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
     v17 = v29;
 LABEL_10:
     *(_QWORD *)(v8 + 56) = v8;
-    while ( v12 && v9 )
+    while ( v12 && a2 )
     {
       v14 = v12;
       v15 = v12;
-      if ( *(_DWORD *)(v9 + 40) - (int)a4 <= v12 )
+      if ( *(_DWORD *)(a2 + 40) - (int)a4 <= v12 )
       {
-        v14 = *(_DWORD *)(v9 + 40) - a4;
+        v14 = *(_DWORD *)(a2 + 40) - a4;
       }
-      v16 = a4 + *(_QWORD *)(v9 + 32) + *(unsigned int *)(v9 + 44);
+      v16 = a4 + *(_QWORD *)(a2 + 32) + *(unsigned int *)(a2 + 44);
       v12 -= v14;
-      if ( !v12 || *(_QWORD *)v9 )
+      if ( !v12 || *(_QWORD *)a2 )
       {
         v15 = v14;
       }
@@ -176,15 +171,15 @@ LABEL_10:
       }
       if ( *(_BYTE *)(a1 + 442) )
       {
-        HalpDmaFlushScatterTransferV3(a1, v9, v8, v16, v15, v19, v17, &v30);
+        HalpDmaFlushScatterTransferV3(a1, a2, v8, v16, v15, v19, v17, &v30);
       }
       else
       {
-        HalpDmaFlushContiguousTransferV3(a1, v9, v8, v16, v15, v19, v17, &v30);
+        HalpDmaFlushContiguousTransferV3(a1, a2, v8, v16, v15, v19, v17, &v30);
       }
       v8 = v30;
       a4 = 0LL;
-      v9 = *(_QWORD *)v9;
+      a2 = *(_QWORD *)a2;
       v17 = v29;
     }
     return 0LL;

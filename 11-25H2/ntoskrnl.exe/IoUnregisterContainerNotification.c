@@ -28,7 +28,7 @@ void __stdcall IoUnregisterContainerNotification(PVOID CallbackRegistration)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire((__int64)&IopSessionNotificationLock, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&IopSessionNotificationLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&IopSessionNotificationLock, 0LL);
   v5 = v3;
   if ( v4 )

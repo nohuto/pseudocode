@@ -10,64 +10,65 @@
  *     CheckGrantedAccess
  */
 
-__int64 __fastcall DoInputCheck(char a1, int a2, __int64 a3)
+__int64 __fastcall DoInputCheck(__int64 a1, __int64 a2)
 {
-  struct tagTHREADINFO *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  __int64 v8; // r8
-  struct tagTHREADINFO *v9; // rsi
-  __int64 v10; // rbx
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  struct tagTHREADINFO *v15; // rcx
+  char v2; // di
+  struct tagTHREADINFO *v4; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  struct tagTHREADINFO *v7; // rsi
+  __int64 v8; // rbx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // r9
+  struct tagTHREADINFO *v13; // rcx
 
-  if ( (a1 & 1) != 0 && (**(_DWORD **)(W32GetUserSessionState(a1, a2, a3) + 21040) & 0x2000) != 0 )
+  v2 = a1;
+  if ( (a1 & 1) != 0 && (**(_DWORD **)(W32GetUserSessionState(a1, a2) + 21040) & 0x2000) != 0 )
   {
     return 1LL;
   }
-  v5 = PtiCurrent();
-  v9 = v5;
-  if ( (a1 & 0x20) != 0 && !(unsigned __int8)Win32ProcessCapability::Injection(*((_QWORD *)v5 + 57)) )
+  v4 = PtiCurrent();
+  v7 = v4;
+  if ( (v2 & 0x20) != 0 && !(unsigned __int8)Win32ProcessCapability::Injection(*((_QWORD *)v4 + 57)) )
   {
     return 6LL;
   }
-  if ( (a1 & 2) != 0 )
+  if ( (v2 & 2) != 0 )
   {
-    v7 = *(_QWORD *)(W32GetUserSessionState((_BYTE)v7, v6, v8) + 20312);
-    if ( *((_QWORD *)v9 + 61) != v7 )
+    v6 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20312);
+    if ( *((_QWORD *)v7 + 61) != v6 )
     {
       return 2LL;
     }
   }
-  if ( (a1 & 4) != 0 && !(unsigned int)CheckGrantedAccess(*((_DWORD *)v9 + 232), 0x20u) )
+  if ( (v2 & 4) != 0 && !(unsigned int)CheckGrantedAccess(*((_DWORD *)v7 + 232), 0x20u) )
   {
-    v10 = *(_QWORD *)(W32GetUserGdiSessionState(v7) + 40);
-    if ( PsGetCurrentProcess(v12, v11, v13, v14) != v10 )
+    v8 = *(_QWORD *)(W32GetUserGdiSessionState(v6) + 40);
+    if ( PsGetCurrentProcess(v10, v9, v11, v12) != v8 )
     {
       return 3LL;
     }
   }
-  if ( (a1 & 8) != 0 )
+  if ( (v2 & 8) != 0 )
   {
-    v15 = *(struct tagTHREADINFO **)(W32GetUserSessionState((_BYTE)v7, v6, v8) + 20112);
-    if ( v15 )
+    v13 = *(struct tagTHREADINFO **)(W32GetUserSessionState(v6, v5) + 20112);
+    if ( v13 )
     {
-      if ( v15 != v9 )
+      if ( v13 != v7 )
       {
         return 4LL;
       }
     }
   }
-  if ( (a1 & 0x10) != 0 && !(unsigned int)IsGpqForegroundAccessibleCurrent(1LL, v6) )
+  if ( (v2 & 0x10) != 0 && !(unsigned int)IsGpqForegroundAccessibleCurrent(1LL, v5) )
   {
     return 5LL;
   }
-  if ( (a1 & 0x40) != 0 )
+  if ( (v2 & 0x40) != 0 )
   {
-    return (unsigned __int8)tagPROCESSINFO::CanPerformUIOperation(*((_QWORD *)v9 + 57), 512LL) == 0 ? 7 : 0;
+    return (unsigned __int8)tagPROCESSINFO::CanPerformUIOperation(*((_QWORD *)v7 + 57), 512LL) == 0 ? 7 : 0;
   }
   return 0LL;
 }

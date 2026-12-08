@@ -11,7 +11,7 @@
 __int64 __fastcall CStructDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration>::InsertAt(
         __int64 a1,
         __int64 a2,
-        __int64 a3)
+        unsigned int a3)
 {
   _DWORD *v3; // rsi
   int v4; // r9d
@@ -24,15 +24,13 @@ __int64 __fastcall CStructDynamicArray<DirectComposition::CInteractionConfigurat
 
   v3 = (_DWORD *)(a1 + 8);
   v4 = 0;
-  v5 = (unsigned int)a3;
+  v5 = a3;
   v8 = (_DWORD *)(a1 + 8);
   if ( *(_DWORD *)(a1 + 8) == *(_DWORD *)(a1 + 12) )
   {
     v4 = CDynamicArray<DirectComposition::CInteractionConfigurationGroup::ContactRangeConfiguration *,2003858261>::Grow(
            a1,
-           a2,
-           a3,
-           0LL);
+           a2);
     if ( v4 < 0 )
     {
       goto LABEL_5;

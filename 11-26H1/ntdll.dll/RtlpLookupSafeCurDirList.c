@@ -26,33 +26,31 @@ __int64 RtlpLookupSafeCurDirList()
   __int64 v5; // rax
   HANDLE v6; // rcx
   HANDLE v7; // rdi
-  __int64 v8; // r8
-  __int64 v9; // r8
   _UNICODE_STRING *p_Value; // rdx
-  HANDLE v11; // rcx
-  ULONG v12; // edi
+  HANDLE v9; // rcx
+  ULONG v10; // edi
   ULONG i; // edx
-  NTSTATUS v14; // eax
-  NTSTATUS v15; // edx
-  signed __int64 v16; // rcx
+  NTSTATUS v12; // eax
+  NTSTATUS v13; // edx
+  signed __int64 v14; // rcx
   ULONG ResultLength; // [rsp+30h] [rbp-D0h] BYREF
   HANDLE KeyHandle; // [rsp+38h] [rbp-C8h] BYREF
   _UNICODE_STRING Value; // [rsp+40h] [rbp-C0h] BYREF
   UNICODE_STRING ValueName; // [rsp+50h] [rbp-B0h] BYREF
   _UNICODE_STRING Destination; // [rsp+60h] [rbp-A0h] BYREF
   __int128 KeyValueInformation; // [rsp+70h] [rbp-90h] BYREF
-  _BYTE v23[4]; // [rsp+80h] [rbp-80h] BYREF
-  int v24; // [rsp+84h] [rbp-7Ch]
-  int v25; // [rsp+88h] [rbp-78h]
-  char v26; // [rsp+8Ch] [rbp-74h] BYREF
-  _BYTE v27[4]; // [rsp+290h] [rbp+190h] BYREF
-  int v28; // [rsp+294h] [rbp+194h]
-  char v29; // [rsp+29Ch] [rbp+19Ch] BYREF
-  char v30; // [rsp+4B0h] [rbp+3B0h] BYREF
+  _BYTE v21[4]; // [rsp+80h] [rbp-80h] BYREF
+  int v22; // [rsp+84h] [rbp-7Ch]
+  int v23; // [rsp+88h] [rbp-78h]
+  char v24; // [rsp+8Ch] [rbp-74h] BYREF
+  _BYTE v25[4]; // [rsp+290h] [rbp+190h] BYREF
+  int v26; // [rsp+294h] [rbp+194h]
+  char v27; // [rsp+29Ch] [rbp+19Ch] BYREF
+  char v28; // [rsp+4B0h] [rbp+3B0h] BYREF
 
   KeyValueInformation = 0LL;
-  memset_thunk_772440563353939046(v27, 0, 0x214uLL);
-  memset_thunk_772440563353939046(v23, 0, 0x20CuLL);
+  memset_thunk_772440563353939046(v25, 0, 0x214uLL);
+  memset_thunk_772440563353939046(v21, 0, 0x20CuLL);
   *(_QWORD *)&Destination.Length = 34078720LL;
   Destination.Buffer = 0LL;
   KeyHandle = 0LL;
@@ -64,9 +62,9 @@ __int64 RtlpLookupSafeCurDirList()
   *(_QWORD *)&ValueName.Length = 0x2000000LL;
   if ( qword_1801C37C0 == -1 )
   {
-    ValueName.Buffer = (wchar_t *)&v26;
-    Value.Buffer = (wchar_t *)&v29;
-    Destination.Buffer = (wchar_t *)&v30;
+    ValueName.Buffer = (wchar_t *)&v24;
+    Value.Buffer = (wchar_t *)&v27;
+    Destination.Buffer = (wchar_t *)&v28;
     Heap_0 = RtlAllocateHeap_0(LdrpHeap, NtdllBaseTag + 0x40000, 0x10uLL);
     v2 = Heap_0;
     if ( Heap_0 )
@@ -77,20 +75,20 @@ __int64 RtlpLookupSafeCurDirList()
       KeyHandle = qword_1801C8370;
       if ( !qword_1801C8370 )
       {
-        v15 = NtOpenKey(&KeyHandle, KEY_QUERY_VALUE, (POBJECT_ATTRIBUTES)&stru_180174D50);
-        if ( v15 >= 0 )
+        v13 = NtOpenKey(&KeyHandle, KEY_QUERY_VALUE, (POBJECT_ATTRIBUTES)&stru_180174D50);
+        if ( v13 >= 0 )
         {
-          v16 = (signed __int64)KeyHandle;
+          v14 = (signed __int64)KeyHandle;
         }
         else
         {
-          v16 = -1LL;
+          v14 = -1LL;
           KeyHandle = (HANDLE)-1LL;
         }
-        v7 = (HANDLE)_InterlockedCompareExchange64((volatile signed __int64 *)&qword_1801C8370, v16, 0LL);
+        v7 = (HANDLE)_InterlockedCompareExchange64((volatile signed __int64 *)&qword_1801C8370, v14, 0LL);
         if ( v7 )
         {
-          if ( v15 >= 0 )
+          if ( v13 >= 0 )
           {
             NtClose(KeyHandle);
           }
@@ -106,36 +104,36 @@ __int64 RtlpLookupSafeCurDirList()
         && ResultLength == 16
         && HIDWORD(KeyValueInformation) == 1
         || RtlQueryEnvironmentVariable_U(0LL, &stru_180174D30, &Value) >= 0
-        && (int)RtlpEnsureTailingSlashAndAddToList((__int64)v2, (__int64)&Value, v8) >= 0 )
+        && (int)RtlpEnsureTailingSlashAndAddToList((__int64)v2, (__int64)&Value) >= 0 )
       {
-        v11 = KeyHandle;
+        v9 = KeyHandle;
         if ( KeyHandle != (HANDLE)-1LL )
         {
-          v12 = 0;
-          for ( i = 0; ; i = v12 )
+          v10 = 0;
+          for ( i = 0; ; i = v10 )
           {
-            v14 = ZwEnumerateValueKey(v11, i, KeyValueBasicInformation, v23, 0x20Cu, &ResultLength);
-            if ( v14 == STATUS_NO_MORE_ENTRIES )
+            v12 = ZwEnumerateValueKey(v9, i, KeyValueBasicInformation, v21, 0x20Cu, &ResultLength);
+            if ( v12 == STATUS_NO_MORE_ENTRIES )
             {
               break;
             }
-            if ( v14 != STATUS_BUFFER_OVERFLOW )
+            if ( v12 != STATUS_BUFFER_OVERFLOW )
             {
-              if ( v14 < 0 )
+              if ( v12 < 0 )
               {
                 break;
               }
-              if ( v25 )
+              if ( v23 )
               {
-                if ( (unsigned int)(v24 - 1) <= 1 )
+                if ( (unsigned int)(v22 - 1) <= 1 )
                 {
-                  ValueName.Length = v25;
-                  if ( NtQueryValueKey(KeyHandle, &ValueName, KeyValuePartialInformation, v27, 0x214u, &ResultLength) >= 0
-                    && (unsigned int)(v24 - 1) <= 1 )
+                  ValueName.Length = v23;
+                  if ( NtQueryValueKey(KeyHandle, &ValueName, KeyValuePartialInformation, v25, 0x214u, &ResultLength) >= 0
+                    && (unsigned int)(v22 - 1) <= 1 )
                   {
                     p_Value = &Value;
                     Value.Length = 2 * ((ResultLength - 12) >> 1) - 2;
-                    if ( v28 == 2 )
+                    if ( v26 == 2 )
                     {
                       if ( RtlExpandEnvironmentStrings_U(0LL, &Value, &Destination, 0LL) < 0 )
                       {
@@ -143,14 +141,14 @@ __int64 RtlpLookupSafeCurDirList()
                       }
                       p_Value = &Destination;
                     }
-                    RtlpEnsureTailingSlashAndAddToList((__int64)v2, (__int64)p_Value, v9);
+                    RtlpEnsureTailingSlashAndAddToList((__int64)v2, (__int64)p_Value);
                   }
                 }
               }
             }
 LABEL_31:
-            v11 = KeyHandle;
-            ++v12;
+            v9 = KeyHandle;
+            ++v10;
           }
         }
       }

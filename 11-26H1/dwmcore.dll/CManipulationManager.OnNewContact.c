@@ -46,30 +46,28 @@ __int64 __fastcall CManipulationManager::OnNewContact(
   CManipulationContext *v19; // rax
   DWORD v20; // r9d
   unsigned int v21; // eax
-  int v22; // eax
-  __int64 v23; // r8
-  __int64 v25; // [rsp+20h] [rbp-58h]
-  CManipulationContext *v26; // [rsp+40h] [rbp-38h] BYREF
-  struct CVisualTree *v27; // [rsp+48h] [rbp-30h] BYREF
-  struct _LUID v28; // [rsp+50h] [rbp-28h] BYREF
-  __int64 v29[4]; // [rsp+58h] [rbp-20h] BYREF
-  char v30; // [rsp+C0h] [rbp+48h] BYREF
-  CInteraction *v31; // [rsp+C8h] [rbp+50h]
-  unsigned int v32; // [rsp+D0h] [rbp+58h] BYREF
-  unsigned int v33; // [rsp+D8h] [rbp+60h] BYREF
+  __int64 v23; // [rsp+20h] [rbp-58h]
+  CManipulationContext *v24; // [rsp+40h] [rbp-38h] BYREF
+  struct CVisualTree *v25; // [rsp+48h] [rbp-30h] BYREF
+  struct _LUID v26; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v27[4]; // [rsp+58h] [rbp-20h] BYREF
+  char v28; // [rsp+C0h] [rbp+48h] BYREF
+  CInteraction *v29; // [rsp+C8h] [rbp+50h]
+  unsigned int v30; // [rsp+D0h] [rbp+58h] BYREF
+  unsigned int v31; // [rsp+D8h] [rbp+60h] BYREF
 
-  v33 = a4;
-  v32 = a3;
-  v31 = a2;
-  v30 = 0;
+  v31 = a4;
+  v30 = a3;
+  v29 = a2;
+  v28 = 0;
   v8 = 0LL;
-  v26 = 0LL;
-  *(_OWORD *)v29 = 0LL;
-  std::_Atomic_storage<_LUID,8>::load((_QWORD *)a2 + 216, &v28);
+  v24 = 0LL;
+  *(_OWORD *)v27 = 0LL;
+  std::_Atomic_storage<_LUID,8>::load((_QWORD *)a2 + 216, &v26);
   v11 = *(__int64 **)(a1 + 16);
   v12 = *v11;
-  v27 = 0LL;
-  v13 = (*(__int64 (__fastcall **)(__int64 *, struct _LUID, struct CVisualTree **))(v12 + 64))(v11, v28, &v27);
+  v25 = 0LL;
+  v13 = (*(__int64 (__fastcall **)(__int64 *, struct _LUID, struct CVisualTree **))(v12 + 64))(v11, v26, &v25);
   v15 = v13;
   if ( v13 < 0 )
   {
@@ -77,37 +75,37 @@ __int64 __fastcall CManipulationManager::OnNewContact(
     v21 = 1897;
 LABEL_31:
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v20, v21, 0LL);
-    CManipulationManager::OnUp(a1, v31, a3, a4, (__int64 (__fastcall ***)(_QWORD))v8, 0, 0, a7);
+    CManipulationManager::OnUp(a1, v29, a3, a4, (__int64 (__fastcall ***)(_QWORD))v8, 0, 0, a7);
   }
   else
   {
     if ( !a5 )
     {
-      CManipulationManager::LockTree(v27, 1);
+      CManipulationManager::LockTree(v25, 1);
     }
-    CManipulationContext::BuildInteractionChainAndUpdateTree(v27, v31, v14, a4, v25, v29, &v30);
-    v16 = v30;
+    CManipulationContext::BuildInteractionChainAndUpdateTree(v25, v29, v14, a4, v23, v27, &v28);
+    v16 = v28;
     if ( *(_QWORD *)(a1 + 296) - *(_QWORD *)(a1 + 304) > 0xE4E1C0uLL )
     {
       v16 = 0;
     }
-    if ( v29[1] )
+    if ( v27[1] )
     {
       v17 = 0;
       for ( i = 0LL; i < *(int *)(a1 + 192); ++i )
       {
-        if ( v29[0] == *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 184) + 8 * i) + 48LL) )
+        if ( v27[0] == *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 184) + 8 * i) + 48LL) )
         {
           Microsoft::WRL::ComPtr<IInteractionResource>::operator=(
-            (__int64 *)&v26,
+            (__int64 *)&v24,
             (_QWORD *)(*(_QWORD *)(a1 + 184) + 8LL * v17));
-          v8 = v26;
+          v8 = v24;
           if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x4000) != 0 )
           {
             McTemplateU0pq_EventWriteTransfer(
               &Microsoft_Windows_Dwm_Core_Provider_Context,
               &MANIPULATION_CONTEXT_NEW_CONTACT,
-              (__int64)v26,
+              (__int64)v24,
               a3);
           }
           if ( v8 )
@@ -123,28 +121,25 @@ LABEL_31:
       {
         v19 = CManipulationContext::CManipulationContext(v19, *(struct CComposition **)(a1 + 16));
       }
-      Microsoft::WRL::ComPtr<CManipulationContext>::operator=(&v26, (void (__fastcall ***)(_QWORD))v19);
-      v8 = v26;
-      if ( !v26 )
+      Microsoft::WRL::ComPtr<CManipulationContext>::operator=(&v24, (void (__fastcall ***)(_QWORD))v19);
+      v8 = v24;
+      if ( !v24 )
       {
         v20 = -2147024882;
         v15 = -2147024882;
         v21 = 1942;
         goto LABEL_31;
       }
-      v22 = CManipulationContext::Initialize(v26, v16, v28);
-      v15 = v22;
-      v20 = v22;
-      if ( v22 < 0 )
+      v15 = CManipulationContext::Initialize(v24, v16, v26);
+      v20 = v15;
+      if ( v15 < 0 )
       {
         v21 = 1943;
         goto LABEL_31;
       }
       if ( !(unsigned int)CArray<Microsoft::WRL::ComPtr<CManipulationContext>,CArrayEqualHelper<Microsoft::WRL::ComPtr<CManipulationContext>>>::Add(
                             (int *)(a1 + 184),
-                            &v26,
-                            v23,
-                            (unsigned int)v22) )
+                            &v24) )
       {
         v20 = -2147024882;
         v15 = -2147024882;
@@ -162,8 +157,8 @@ LABEL_31:
 LABEL_23:
       if ( !(unsigned int)CMap<unsigned int,Microsoft::WRL::ComPtr<CManipulationContext>,CMapEqualHelper<unsigned int,Microsoft::WRL::ComPtr<CManipulationContext>>>::Add(
                             a1 + 160,
-                            &v32,
-                            &v26) )
+                            &v30,
+                            &v24) )
       {
         v20 = -2147024882;
         v15 = -2147024882;
@@ -172,15 +167,15 @@ LABEL_23:
       }
       if ( !(unsigned int)CMap<unsigned int,enum InputType,CMapEqualHelper<unsigned int,enum InputType>>::Add(
                             a1 + 200,
-                            &v32,
-                            &v33) )
+                            &v30,
+                            &v31) )
       {
         v20 = -2147024882;
         v21 = 1958;
         v15 = -2147024882;
         goto LABEL_31;
       }
-      v15 = CManipulationContext::OnNewContact((__int64)v8, v29, a3, a4, a6, a7);
+      v15 = CManipulationContext::OnNewContact((__int64)v8, v27, a3, a4, a6, a7);
       v20 = v15;
       if ( v15 < 0 )
       {
@@ -191,19 +186,19 @@ LABEL_23:
   }
   if ( !a5 )
   {
-    if ( !v27 )
+    if ( !v25 )
     {
       goto LABEL_37;
     }
-    CTreeLock::ReleaseShared((RTL_SRWLOCK *)(*((_QWORD *)v27 + 3) + 5736LL));
+    CTreeLock::ReleaseShared((RTL_SRWLOCK *)(*((_QWORD *)v25 + 3) + 5736LL));
   }
-  if ( v27 )
+  if ( v25 )
   {
-    CMILCOMBaseWeakRefSource<CResourceDeleter>::InternalRelease(v27);
+    CMILCOMBaseWeakRefSource<CResourceDeleter>::InternalRelease(v25);
   }
 LABEL_37:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v29[1]);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v29);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v27[1]);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v27);
   if ( v8 )
   {
     (*(void (__fastcall **)(CManipulationContext *))(*(_QWORD *)v8 + 8LL))(v8);

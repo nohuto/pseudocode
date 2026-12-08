@@ -21,73 +21,67 @@ __int64 __fastcall ValidatePointerPromotion(
   __int64 v9; // rdx
   __int64 v10; // rcx
   struct tagMOUSE_PROMOTION_CACHE *CacheById; // rbp
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 **v18; // rcx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 **v14; // rcx
   struct tagMOUSE_PROMOTION_ENTRY *MousePromotionEntry; // rax
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r9
-  struct tagMOUSE_PROMOTION_ENTRY *v23; // rdi
-  struct tagMOUSE_PROMOTION_ENTRY *v24; // rbx
-  __int64 v25; // r8
-  int v26; // eax
-  struct tagMOUSE_PROMOTION_ENTRY **v27; // rax
-  bool v29; // zf
-  struct tagMOUSE_PROMOTION_ENTRY *v30; // [rsp+20h] [rbp-38h] BYREF
-  struct tagMOUSE_PROMOTION_ENTRY *v31; // [rsp+28h] [rbp-30h] BYREF
-  unsigned int v32; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  struct tagMOUSE_PROMOTION_ENTRY *v18; // rdi
+  struct tagMOUSE_PROMOTION_ENTRY *v19; // rbx
+  int v20; // eax
+  struct tagMOUSE_PROMOTION_ENTRY **v21; // rax
+  int v23; // r8d
+  bool v24; // zf
+  struct tagMOUSE_PROMOTION_ENTRY *v25; // [rsp+20h] [rbp-38h] BYREF
+  struct tagMOUSE_PROMOTION_ENTRY *v26; // [rsp+28h] [rbp-30h] BYREF
+  unsigned int v27; // [rsp+70h] [rbp+18h] BYREF
 
   v5 = *a3;
-  v30 = 0LL;
-  v31 = 0LL;
-  v32 = 0;
-  CacheById = FindCacheById(a1, &v32, (__int64)a3, (__int64)a4);
+  v25 = 0LL;
+  v26 = 0LL;
+  v27 = 0;
+  CacheById = FindCacheById(a1, &v27);
   if ( !CacheById
-    || CacheById == (struct tagMOUSE_PROMOTION_CACHE *)(W32GetUserSessionState(v10, v9, v12, v13) + 17432)
-    && (*(_DWORD *)(W32GetUserSessionState(v15, v14, v16, v17) + 17712) & 2) != 0 )
+    || CacheById == (struct tagMOUSE_PROMOTION_CACHE *)(W32GetUserSessionState(v10, v9) + 17432)
+    && (*(_DWORD *)(W32GetUserSessionState(v13, v12) + 17712) & 2) != 0 )
   {
     return 0LL;
   }
-  v18 = (__int64 **)((char *)CacheById + 8);
+  v14 = (__int64 **)((char *)CacheById + 8);
   if ( v5 )
   {
-    if ( (unsigned int)FindMousePromotionInContactRange(v18, a2, &v30, &v31) )
+    if ( (unsigned int)FindMousePromotionInContactRange(v14, a2, &v25, &v26) )
     {
-      v23 = v30;
-      v24 = v31;
+      v18 = v25;
+      v19 = v26;
     }
     else
     {
-      v23 = 0LL;
-      v24 = 0LL;
+      v18 = 0LL;
+      v19 = 0LL;
     }
   }
   else
   {
-    MousePromotionEntry = FindMousePromotionEntry((struct tagMOUSE_PROMOTION_ENTRY **)v18, a2);
-    v23 = MousePromotionEntry;
+    MousePromotionEntry = FindMousePromotionEntry((struct tagMOUSE_PROMOTION_ENTRY **)v14, a2);
+    v18 = MousePromotionEntry;
     if ( MousePromotionEntry && (*((_DWORD *)MousePromotionEntry + 5) & 0x40004) != 0 )
     {
-      v23 = 0LL;
+      v18 = 0LL;
     }
-    v24 = v23;
+    v19 = v18;
   }
-  if ( !v23 )
+  if ( !v18 )
   {
     return 0LL;
   }
-  v25 = 0x10000000LL;
   if ( v5 == 0x10000000 )
   {
-    v5 = DetectPromotionType(v23, v24);
-    if ( v5 == (_DWORD)v25 )
+    v5 = DetectPromotionType(v18, v19);
+    if ( v5 == v23 )
     {
-      if ( CacheById == (struct tagMOUSE_PROMOTION_CACHE *)(W32GetUserSessionState(v21, v20, v25, v22) + 17432) )
+      if ( CacheById == (struct tagMOUSE_PROMOTION_CACHE *)(W32GetUserSessionState(v17, v16) + 17432) )
       {
         *a3 = 0x10000000;
         goto LABEL_17;
@@ -95,32 +89,32 @@ __int64 __fastcall ValidatePointerPromotion(
       return 0LL;
     }
   }
-  v26 = v5 & 0x20000;
-  if ( !v24 )
+  v20 = v5 & 0x20000;
+  if ( !v19 )
   {
-    if ( v26 )
+    if ( v20 )
     {
       return 0LL;
     }
-    v29 = CacheById == (struct tagMOUSE_PROMOTION_CACHE *)(W32GetUserSessionState(v21, v20, v25, v22) + 17432);
+    v24 = CacheById == (struct tagMOUSE_PROMOTION_CACHE *)(W32GetUserSessionState(v17, v16) + 17432);
     goto LABEL_28;
   }
-  if ( v26 )
+  if ( v20 )
   {
-    v29 = *((_DWORD *)v24 + 9) == a2;
+    v24 = *((_DWORD *)v19 + 9) == a2;
 LABEL_28:
-    if ( !v29 )
+    if ( !v24 )
     {
       return 0LL;
     }
   }
-  if ( !v24 || (v5 & 0x1000000) != 0 || (*((_DWORD *)v24 + 5) & 0x8000) == 0 )
+  if ( !v19 || (v5 & 0x1000000) != 0 || (*((_DWORD *)v19 + 5) & 0x8000) == 0 )
   {
     *a3 = v5;
 LABEL_17:
-    v27 = a5;
-    *a4 = v23;
-    *v27 = v24;
+    v21 = a5;
+    *a4 = v18;
+    *v21 = v19;
     return 1LL;
   }
   return 0LL;

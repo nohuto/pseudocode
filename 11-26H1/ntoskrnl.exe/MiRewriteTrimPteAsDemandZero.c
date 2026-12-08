@@ -139,7 +139,7 @@ __int64 __fastcall MiRewriteTrimPteAsDemandZero(__int64 a1, _QWORD *a2)
     v29 = v7;
     if ( v8 >= 0xFFFFF6FB7DBED000uLL && v8 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v24 = MiSanitizeShadowPxe(0LL, (__int64)&v29);
+      v24 = MiSanitizeShadowPxe();
       v7 = v29;
       v9 = v24;
     }

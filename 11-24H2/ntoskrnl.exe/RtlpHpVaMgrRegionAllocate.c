@@ -30,7 +30,7 @@ _BYTE *__fastcall RtlpHpVaMgrRegionAllocate(__int64 a1)
   v3 = RtlpHpVaMgrRangeCreate(a1, v8, (__int64)&v5);
   if ( !v3 )
   {
-    RtlpHpEnvFreeVA((unsigned __int64 *)&v8, &v7, 0x8000LL);
+    RtlpHpEnvFreeVA((unsigned __int64 *)&v8, &v7, 0x8000);
   }
   return v3;
 }

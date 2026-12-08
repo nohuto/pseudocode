@@ -20,7 +20,7 @@ __int64 __fastcall winrt::impl::produce_winrt::Windows::Internal::Shell::SnapCom
   }
   try
   {
-    lambda_2c25b7b9a89fbc49c9e3f36f5a02f98b_::operator()((__int64 *)v2, 24LL);
+    lambda_2c25b7b9a89fbc49c9e3f36f5a02f98b_::operator()((__int64 *)v2);
     result = 0LL;
   }
   catch ( ... )

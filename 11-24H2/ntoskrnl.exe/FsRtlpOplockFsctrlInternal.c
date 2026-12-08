@@ -54,17 +54,16 @@ __int64 __fastcall FsRtlpOplockFsctrlInternal(PFAST_MUTEX **Oplock, PIRP Irp, in
   __int64 *v30; // rcx
   char v31; // r9
   PFAST_MUTEX *v32; // rdi
-  __int64 v33; // rdx
-  PVOID *v34; // rbx
-  _QWORD **v35; // rcx
-  PVOID *v36; // rax
-  int v37; // [rsp+40h] [rbp-58h]
-  int v38; // [rsp+44h] [rbp-54h]
+  PVOID *v33; // rbx
+  _QWORD **v34; // rcx
+  PVOID *v35; // rax
+  int v36; // [rsp+40h] [rbp-58h]
+  int v37; // [rsp+44h] [rbp-54h]
   PVOID P[9]; // [rsp+50h] [rbp-48h] BYREF
-  PVOID v40; // [rsp+A8h] [rbp+10h] BYREF
-  int v41; // [rsp+B8h] [rbp+20h]
+  PVOID v39; // [rsp+A8h] [rbp+10h] BYREF
+  int v40; // [rsp+B8h] [rbp+20h]
 
-  v41 = a4;
+  v40 = a4;
   v8 = 0;
   Pool2 = 0LL;
   P[0] = 0LL;
@@ -97,7 +96,7 @@ __int64 __fastcall FsRtlpOplockFsctrlInternal(PFAST_MUTEX **Oplock, PIRP Irp, in
           v22 = (PFAST_MUTEX *)FsRtlpAllocateOplock();
           *Oplock = v22;
         }
-        v40 = v22;
+        v39 = v22;
         ExAcquireFastMutexUnsafe(v22[19]);
         v8 = FsRtlCheckOplockEx((POPLOCK)Oplock, Irp, 0x30000000u, 0LL, 0LL, 0LL);
         if ( !v8 )
@@ -203,16 +202,16 @@ LABEL_41:
   if ( (MdlAddress & 1) != 0 )
   {
     v15 = *(_DWORD *)(&MasterIrp->Size + 1);
-    v37 = (v15 & 1) << 12;
-    LODWORD(v40) = v15 & 4;
-    v38 = (v15 & 2) << 12;
-    v16 = v37 | v38 | ((_DWORD)v40 != 0 ? 0x4000 : 0);
+    v36 = (v15 & 1) << 12;
+    LODWORD(v39) = v15 & 4;
+    v37 = (v15 & 2) << 12;
+    v16 = v36 | v37 | ((_DWORD)v39 != 0 ? 0x4000 : 0);
     if ( v16 == 12288 )
     {
 LABEL_8:
       if ( !a3 && !IoIsOperationSynchronous(Irp) && (CurrentStackLocation->FileObject->Flags & 0x4000) == 0 )
       {
-        if ( v37 & 0x2000 | v38 & 0x2000 )
+        if ( v36 & 0x2000 | v37 & 0x2000 )
         {
           Pool2 = ExAllocatePool2(POOL_FLAG_RAISE_ON_FAILURE|POOL_FLAG_PAGED, 0x60uLL, 'orSF');
           P[0] = Pool2;
@@ -275,7 +274,7 @@ LABEL_43:
         return v8;
       }
       v25 = 16448;
-      if ( !(_DWORD)v40 )
+      if ( !(_DWORD)v39 )
       {
         v25 = 64;
       }
@@ -284,37 +283,37 @@ LABEL_43:
                              (__int64)CurrentStackLocation,
                              (__int64)Irp,
                              a3,
-                             v41,
-                             v38 | v37 | (unsigned int)v25,
+                             v40,
+                             v37 | v36 | (unsigned int)v25,
                              a5);
     }
     v32 = *Oplock;
     if ( *Oplock )
     {
-      v40 = 0LL;
+      v39 = 0LL;
       if ( ((_DWORD)v32[18] & 0x10000) != 0 )
       {
-        if ( FsRtlpCallerIsAtomicRequestor((__int64)v32, (__int64)CurrentStackLocation->FileObject, &v40) )
+        if ( FsRtlpCallerIsAtomicRequestor((__int64)v32, (__int64)CurrentStackLocation->FileObject, &v39) )
         {
-          v34 = (PVOID *)v40;
-          FsRtlpOplockDequeueRH((__int64)v40, v33);
-          v35 = (_QWORD **)v34[7];
-          v36 = (PVOID *)v34[8];
-          if ( v35[1] != v34 + 7 || *v36 != v34 + 7 )
+          v33 = (PVOID *)v39;
+          FsRtlpOplockDequeueRH((__int64)v39);
+          v34 = (_QWORD **)v33[7];
+          v35 = (PVOID *)v33[8];
+          if ( v34[1] != v33 + 7 || *v35 != v33 + 7 )
           {
             __fastfail(3u);
           }
-          *v36 = v35;
-          v35[1] = v36;
+          *v35 = v34;
+          v34[1] = v35;
           if ( v32[15] == (PFAST_MUTEX)(v32 + 15) )
           {
             *((_DWORD *)v32 + 36) &= 0xFFFCFFFF;
           }
-          if ( v34[5] )
+          if ( v33[5] )
           {
-            FsRtlpClearOwner((__int64)v32, (__int64)v34);
+            FsRtlpClearOwner((__int64)v32, (__int64)v33);
           }
-          FsRtlpFreeRHOpContext(v34, 1);
+          FsRtlpFreeRHOpContext(v33, 1);
           FsRtlpComputeShareableOplockState((__int64)v32);
           FsRtlpReleaseIrpsWaitingForRH((__int64)v32);
         }

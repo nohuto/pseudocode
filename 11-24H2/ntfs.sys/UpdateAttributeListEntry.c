@@ -29,7 +29,7 @@ void __fastcall UpdateAttributeListEntry(
   __int64 v11; // rax
   unsigned int v12; // ecx
   unsigned __int64 v13; // rsi
-  int v14; // eax
+  int IsEnabledDeviceUsageNoInline; // eax
   __int64 v15; // r9
   __int64 v16; // rcx
   __int64 v17; // rbx
@@ -89,9 +89,9 @@ void __fastcall UpdateAttributeListEntry(
   }
   v13 = v11 + v12;
   v44 = v13;
-  v14 = ((__int64 (*)(void))Feature_915290426__private_IsEnabledDeviceUsageNoInline)();
+  IsEnabledDeviceUsageNoInline = Feature_915290426__private_IsEnabledDeviceUsageNoInline();
   v16 = v36;
-  if ( v14 )
+  if ( IsEnabledDeviceUsageNoInline )
   {
     v17 = v36;
     v38 = v36;
@@ -100,7 +100,7 @@ void __fastcall UpdateAttributeListEntry(
     v20 = v36;
     while ( v18 < v13 )
     {
-      if ( (unsigned int)Feature_915290426__private_IsEnabledDeviceUsageNoInline(v16, v19) )
+      if ( (unsigned int)Feature_915290426__private_IsEnabledDeviceUsageNoInline() )
       {
         if ( (unsigned int)(v13 - v17) < 0x1A )
         {

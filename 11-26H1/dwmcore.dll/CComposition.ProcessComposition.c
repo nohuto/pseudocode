@@ -105,57 +105,55 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
   signed __int32 updated; // eax
   int v59; // ebx
   DWORD CurrentThreadId; // eax
-  __int64 v61; // rdx
-  __int64 v62; // rcx
-  signed __int32 v63; // eax
-  int v64; // r12d
-  __int64 v65; // r13
-  __int64 v66; // r15
-  volatile struct IUnknown *v67; // rbx
-  unsigned __int64 v68; // rax
-  unsigned int v69; // ebx
-  __int64 v70; // rax
-  __int64 v71; // rdx
-  __int64 v72; // rcx
-  bool v73; // zf
-  CDeviceManager *v74; // rcx
-  __int64 v75; // rdx
-  unsigned int v76; // r8d
-  unsigned int v77; // eax
-  __int64 v78; // rcx
-  CDisplayManager *v79; // rcx
-  unsigned int v80; // eax
-  unsigned int v81[2]; // [rsp+20h] [rbp-E0h]
-  unsigned int v82; // [rsp+20h] [rbp-E0h]
-  char v83; // [rsp+40h] [rbp-C0h]
-  bool v84; // [rsp+41h] [rbp-BFh] BYREF
-  struct ID3D11Texture2D *v85; // [rsp+48h] [rbp-B8h] BYREF
-  void *v86; // [rsp+50h] [rbp-B0h]
+  signed __int32 v61; // eax
+  int v62; // r12d
+  __int64 v63; // r13
+  __int64 v64; // r15
+  volatile struct IUnknown *v65; // rbx
+  unsigned __int64 v66; // rax
+  unsigned int v67; // ebx
+  __int64 v68; // rax
+  __int64 v69; // rdx
+  __int64 v70; // rcx
+  bool v71; // zf
+  CDeviceManager *v72; // rcx
+  __int64 v73; // rdx
+  unsigned int v74; // r8d
+  unsigned int v75; // eax
+  __int64 v76; // rcx
+  CDisplayManager *v77; // rcx
+  unsigned int v78; // eax
+  unsigned int v79[2]; // [rsp+20h] [rbp-E0h]
+  unsigned int v80; // [rsp+20h] [rbp-E0h]
+  char v81; // [rsp+40h] [rbp-C0h]
+  bool v82; // [rsp+41h] [rbp-BFh] BYREF
+  struct ID3D11Texture2D *v83; // [rsp+48h] [rbp-B8h] BYREF
+  void *v84; // [rsp+50h] [rbp-B0h]
   EXCEPTION_RECORD pExceptionRecord; // [rsp+60h] [rbp-A0h] BYREF
   _BYTE PerformanceCount[20]; // [rsp+100h] [rbp+0h] BYREF
-  __int64 v89; // [rsp+114h] [rbp+14h]
-  _EVENT_DATA_DESCRIPTOR v90; // [rsp+120h] [rbp+20h] BYREF
-  struct ID3D11Texture2D **v91; // [rsp+130h] [rbp+30h]
-  __int64 v92; // [rsp+138h] [rbp+38h]
-  _BYTE *v93; // [rsp+140h] [rbp+40h]
-  __int64 v94; // [rsp+148h] [rbp+48h]
+  __int64 v87; // [rsp+114h] [rbp+14h]
+  _EVENT_DATA_DESCRIPTOR v88; // [rsp+120h] [rbp+20h] BYREF
+  struct ID3D11Texture2D **v89; // [rsp+130h] [rbp+30h]
+  __int64 v90; // [rsp+138h] [rbp+38h]
+  _BYTE *v91; // [rsp+140h] [rbp+40h]
+  __int64 v92; // [rsp+148h] [rbp+48h]
 
   v3 = g_pDebugInspectSurface;
   v4 = 0;
   while ( v3 )
   {
-    v85 = 0LL;
-    v67 = v3;
+    v83 = 0LL;
+    v65 = v3;
     *(_QWORD *)PerformanceCount = 0LL;
-    wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)&v85);
-    if ( ((__int64 (__fastcall *)(volatile struct IUnknown *, GUID *, struct ID3D11Texture2D **))v67->lpVtbl->QueryInterface)(
-           v67,
+    wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)&v83);
+    if ( ((__int64 (__fastcall *)(volatile struct IUnknown *, GUID *, struct ID3D11Texture2D **))v65->lpVtbl->QueryInterface)(
+           v65,
            &GUID_6f15aaf2_d208_4e89_9ab4_489535d34f9c,
-           &v85) < 0 )
+           &v83) < 0 )
     {
       wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)PerformanceCount);
-      if ( ((__int64 (__fastcall *)(volatile struct IUnknown *, GUID *, _BYTE *))v67->lpVtbl->QueryInterface)(
-             v67,
+      if ( ((__int64 (__fastcall *)(volatile struct IUnknown *, GUID *, _BYTE *))v65->lpVtbl->QueryInterface)(
+             v65,
              &GUID_a898a84c_3873_4588_b08b_ebbf978df041,
              PerformanceCount) >= 0 )
       {
@@ -164,10 +162,10 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
     }
     else
     {
-      DebugInspectTexture(v85, 0);
+      DebugInspectTexture(v83, 0);
     }
     v3 = g_pDebugInspectSurface;
-    if ( g_pDebugInspectSurface == v67 )
+    if ( g_pDebugInspectSurface == v65 )
     {
       v3 = 0LL;
       g_pDebugInspectSurface = 0LL;
@@ -178,9 +176,9 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
       (*(void (__fastcall **)(_QWORD))(**(_QWORD **)PerformanceCount + 16LL))(*(_QWORD *)PerformanceCount);
       v3 = g_pDebugInspectSurface;
     }
-    if ( v85 )
+    if ( v83 )
     {
-      ((void (__fastcall *)(struct ID3D11Texture2D *))v85->lpVtbl->Release)(v85);
+      ((void (__fastcall *)(struct ID3D11Texture2D *))v83->lpVtbl->Release)(v83);
       v3 = g_pDebugInspectSurface;
     }
   }
@@ -197,39 +195,39 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
   v7 = (_QWORD *)((char *)this + 1040);
   if ( *((_BYTE *)this + 1048) && *((_BYTE *)this + 1049) )
   {
-    v68 = CDebugFrameCounter::CurrentTime((CComposition *)((char *)this + 1040));
-    *(_QWORD *)PerformanceCount = v68;
+    v66 = CDebugFrameCounter::CurrentTime((CComposition *)((char *)this + 1040));
+    *(_QWORD *)PerformanceCount = v66;
     if ( *((_BYTE *)this + 1050) )
     {
       if ( *(_DWORD *)v7 == -1 )
       {
         *v7 = 0LL;
       }
-      *((_QWORD *)this + 134) = v68;
+      *((_QWORD *)this + 134) = v66;
       *(_OWORD *)((char *)this + 16 * *((unsigned int *)this + 261) + 1080) = *(_OWORD *)((char *)this + 1064);
-      v75 = *((unsigned int *)this + 261);
-      v76 = *(_DWORD *)v7;
-      if ( *(_DWORD *)v7 != (_DWORD)v75 )
+      v73 = *((unsigned int *)this + 261);
+      v74 = *(_DWORD *)v7;
+      if ( *(_DWORD *)v7 != (_DWORD)v73 )
       {
-        v77 = *(_DWORD *)v7;
+        v75 = *(_DWORD *)v7;
         do
         {
-          if ( v7[2 * v77 + 5] >= (unsigned __int64)(*((_QWORD *)this + 134) - 10000000LL) )
+          if ( v7[2 * v75 + 5] >= (unsigned __int64)(*((_QWORD *)this + 134) - 10000000LL) )
           {
             break;
           }
-          v78 = 2 * (v76 + 3LL);
-          *((_QWORD *)this + 132) += *((_QWORD *)this + 2 * v76 + 135) - *(_QWORD *)((char *)this + v78 * 8 + 1040);
-          v7[v78] = 0LL;
-          v7[2 * v76 + 5] = 0LL;
-          v76 = (unsigned __int8)(*(_DWORD *)v7 + 1);
-          *(_DWORD *)v7 = v76;
-          v77 = v76;
-          v75 = *((unsigned int *)this + 261);
+          v76 = 2 * (v74 + 3LL);
+          *((_QWORD *)this + 132) += *((_QWORD *)this + 2 * v74 + 135) - *(_QWORD *)((char *)this + v76 * 8 + 1040);
+          v7[v76] = 0LL;
+          v7[2 * v74 + 5] = 0LL;
+          v74 = (unsigned __int8)(*(_DWORD *)v7 + 1);
+          *(_DWORD *)v7 = v74;
+          v75 = v74;
+          v73 = *((unsigned int *)this + 261);
         }
-        while ( v76 != (_DWORD)v75 );
+        while ( v74 != (_DWORD)v73 );
       }
-      *((_QWORD *)this + 132) += v7[2 * v75 + 6] - v7[2 * v75 + 5];
+      *((_QWORD *)this + 132) += v7[2 * v73 + 6] - v7[2 * v73 + 5];
       CDebugFrameCounter::IncrementLastIndex((CComposition *)((char *)this + 1040));
     }
     CDebugFrameCounter::UpdateGlitchList((CComposition *)((char *)this + 1040), (unsigned __int64 *)PerformanceCount);
@@ -259,25 +257,25 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
   v12 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v9 + 48LL))(v9);
   if ( (Microsoft_Windows_Dwm_CompositorEnableBits & 1) != 0 )
   {
-    v69 = (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
-    v70 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v9 + 24LL))(v9);
-    v81[0] = v69;
-    McTemplateU0dxt_EventWriteTransfer(v72, v71, v10, *(_QWORD *)(v70 + 8), *(_QWORD *)v81);
+    v67 = (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+    v68 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v9 + 24LL))(v9);
+    v79[0] = v67;
+    McTemplateU0dxt_EventWriteTransfer(v70, v69, v10, *(_QWORD *)(v68 + 8), *(_QWORD *)v79);
   }
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 4) != 0 )
   {
+    v90 = 4LL;
     v92 = 4LL;
-    v94 = 4LL;
-    LODWORD(v85) = v10 == 0;
+    LODWORD(v83) = v10 == 0;
     *(_DWORD *)PerformanceCount = v10 == 4;
-    v91 = &v85;
-    v93 = PerformanceCount;
+    v89 = &v83;
+    v91 = PerformanceCount;
     McGenEventWrite_EventWriteTransfer(
       &Microsoft_Windows_Dwm_Core_Provider_Context,
       &EVTDESC_SCHEDULE_WFVB_Stop,
       v11,
       3u,
-      &v90);
+      &v88);
   }
   if ( v10 == 1 )
   {
@@ -319,15 +317,15 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
     if ( !v16 )
     {
       v59 = CComposition::s_hrExpectedError;
-      LOBYTE(v85) = 1;
+      LOBYTE(v83) = 1;
       CurrentThreadId = GetCurrentThreadId();
       g_hrFailFastExpectedError = v59;
       g_dwFailFastForThreadId = CurrentThreadId;
-      CFailFastInScope::CaptureDxgkRingBuffer((CFailFastInScope *)&v85);
-      v4 = (char)v85;
+      CFailFastInScope::CaptureDxgkRingBuffer((CFailFastInScope *)&v83);
+      v4 = (char)v83;
     }
     v17 = qword_1803F99D8;
-    v83 = v4;
+    v81 = v4;
     if ( qword_1803F99D8 )
     {
       if ( !(_BYTE)word_1803F9A00 )
@@ -347,8 +345,8 @@ void __fastcall CComposition::ProcessComposition(CComposition *this, __int64 a2,
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, updated, 0x272u, 0LL);
     }
 LABEL_26:
-    v84 = 1;
-    v18 = CComposition::PreRender(this, &v84);
+    v82 = 1;
+    v18 = CComposition::PreRender(this, &v82);
     v20 = v18;
     if ( v18 < 0 )
     {
@@ -372,16 +370,14 @@ LABEL_26:
       dword_1803FDA98 = 0;
       xmmword_1803F9C90 = xmmword_1803F9C80;
       ReleaseSRWLockExclusive(&stru_1803FDA90);
-      anonymous_namespace_::SealCurrentFrameSequence(v62, v61);
+      anonymous_namespace_::SealCurrentFrameSequence();
     }
     v22 = v21 - qword_1803F9C20;
     qword_1803F9C20 = v21;
     v23 = 1000 * (v22 % g_qpcFrequency.QuadPart) / g_qpcFrequency.QuadPart + 1000 * (v22 / g_qpcFrequency.QuadPart);
     if ( v23 >= (unsigned int)CCommonRegistryData::TelemetryFramesSequenceIdleIntervalMilliseconds )
     {
-      anonymous_namespace_::SealCurrentFrameSequence(
-        g_qpcFrequency.QuadPart,
-        1000 * (v22 % g_qpcFrequency.QuadPart) % g_qpcFrequency.QuadPart);
+      anonymous_namespace_::SealCurrentFrameSequence();
     }
     if ( v23 > 0x2A )
     {
@@ -431,9 +427,9 @@ LABEL_26:
     }
     if ( CSuperWetInkManager::s_cleanupScribble )
     {
-      v73 = *v26 == 0LL;
+      v71 = *v26 == 0LL;
       CSuperWetInkManager::s_cleanupScribble = 0;
-      if ( v73 )
+      if ( v71 )
       {
         CRenderTargetManager::CleanupComputeScribble(*((CRenderTargetManager **)g_pComposition + 82), 0LL);
       }
@@ -442,30 +438,30 @@ LABEL_26:
     {
       CSuperWetInkManager::s_lostDevice = 0;
       CRenderTargetManager::CleanupComputeScribble(*((CRenderTargetManager **)g_pComposition + 82), 1LL);
-      CDeviceManager::ReleaseD3D12Resources(v74);
+      CDeviceManager::ReleaseD3D12Resources(v72);
     }
     v29 = *((_DWORD *)this + 1492);
     v30 = 0;
     if ( v29 )
     {
-      v65 = 0LL;
-      v66 = *((unsigned int *)this + 1492);
+      v63 = 0LL;
+      v64 = *((unsigned int *)this + 1492);
       do
       {
-        v63 = CCachedVisualImage::Snapshot(*(CCachedVisualImage **)(*((_QWORD *)this + 743) + v65));
-        v64 = v63;
-        if ( v63 < 0 )
+        v61 = CCachedVisualImage::Snapshot(*(CCachedVisualImage **)(*((_QWORD *)this + 743) + v63));
+        v62 = v61;
+        if ( v61 < 0 )
         {
-          MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v63, 0x7B2u, 0LL);
+          MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v61, 0x7B2u, 0LL);
         }
-        if ( !v30 || v30 >= 0 && v64 < 0 )
+        if ( !v30 || v30 >= 0 && v62 < 0 )
         {
-          v30 = v64;
+          v30 = v62;
         }
-        v65 += 8LL;
-        --v66;
+        v63 += 8LL;
+        --v64;
       }
-      while ( v66 );
+      while ( v64 );
       *((_DWORD *)this + 1492) = 0;
       DynArrayImpl<0>::ShrinkToSize((__int64)this + 5944, 8u);
       v6 = 1;
@@ -481,7 +477,7 @@ LABEL_26:
       {
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v30, 0x284u, 0LL);
       }
-      v4 = v83;
+      v4 = v81;
     }
     if ( !v20 || v20 >= 0 && v30 < 0 )
     {
@@ -509,14 +505,14 @@ LABEL_26:
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
     {
       *(_DWORD *)PerformanceCount = 1;
-      v91 = (struct ID3D11Texture2D **)PerformanceCount;
-      v92 = 4LL;
+      v89 = (struct ID3D11Texture2D **)PerformanceCount;
+      v90 = 4LL;
       McGenEventWrite_EventWriteTransfer(
         &Microsoft_Windows_Dwm_Core_Provider_Context,
         &EVTDESC_SCHEDULE_RENDER_Stop,
         v34,
         2u,
-        &v90);
+        &v88);
     }
     if ( v20 >= 0 )
     {
@@ -573,7 +569,7 @@ LABEL_67:
               {
                 LastError = (unsigned __int16)LastError | 0x80070000;
               }
-              v82 = 265;
+              v80 = 265;
               goto LABEL_180;
             }
             SetLastError(0);
@@ -586,13 +582,13 @@ LABEL_67:
               {
                 LastError = (unsigned __int16)LastError | 0x80070000;
               }
-              v82 = 269;
+              v80 = 269;
 LABEL_180:
               if ( LastError >= 0 )
               {
                 LastError = -2003304445;
               }
-              MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, LastError, v82, 0LL);
+              MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, LastError, v80, 0LL);
             }
           }
           v39 = *((_QWORD *)this + 101);
@@ -602,7 +598,7 @@ LABEL_180:
           CComposition::UpdateMmcssPartners(this);
 LABEL_73:
           *((_DWORD *)this + 226) = v6;
-          v89 = 0LL;
+          v87 = 0LL;
           v41 = *((_DWORD *)this + 248);
           *(_DWORD *)PerformanceCount = 5;
           *(_OWORD *)&PerformanceCount[4] = 0LL;
@@ -630,7 +626,7 @@ LABEL_78:
           if ( v6 != 2 )
           {
 LABEL_79:
-            v45 = CComposition::PostRender(this, v84);
+            v45 = CComposition::PostRender(this, v82);
             if ( v45 < 0 )
             {
               MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v45, 0x29Bu, 0LL);
@@ -664,12 +660,12 @@ LABEL_79:
             }
             if ( v4 )
             {
-              v51 = v86;
+              v51 = v84;
               g_dwFailFastForThreadId = 0;
               g_hrFailFastExpectedError = 0;
-              if ( v86 )
+              if ( v84 )
               {
-                MilWerUnregisterMemoryBlock(v86);
+                MilWerUnregisterMemoryBlock(v84);
                 operator delete(v51);
               }
             }
@@ -706,17 +702,17 @@ LABEL_109:
       }
       if ( v20 != -2003304442 )
       {
-        v80 = CComposition::s_cRenderFailures + 12;
+        v78 = CComposition::s_cRenderFailures + 12;
         goto LABEL_176;
       }
-      if ( CDisplayManager::RecentDisplayChange(v79) )
+      if ( CDisplayManager::RecentDisplayChange(v77) )
       {
         goto LABEL_66;
       }
     }
-    v80 = CComposition::s_cRenderFailures + 2;
+    v78 = CComposition::s_cRenderFailures + 2;
 LABEL_176:
-    CComposition::s_cRenderFailures = v80;
+    CComposition::s_cRenderFailures = v78;
     CComposition::s_hrExpectedError = v20;
     goto LABEL_66;
   }

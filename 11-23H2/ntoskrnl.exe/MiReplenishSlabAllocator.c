@@ -27,20 +27,18 @@ __int64 __fastcall MiReplenishSlabAllocator(_QWORD *a1, unsigned __int64 a2, int
   _QWORD *SlabEntry; // rsi
   unsigned int v8; // edi
   int v9; // r15d
-  __int64 v10; // r8
-  __int64 v11; // r9
-  unsigned __int64 v12; // rbx
-  struct _KPRCB *v13; // r8
+  unsigned __int64 v10; // rbx
+  struct _KPRCB *v11; // r8
   __int64 CachedResidentAvailable; // rdx
-  bool v15; // zf
-  signed __int32 v16; // eax
+  bool v13; // zf
+  signed __int32 v14; // eax
   unsigned __int8 CurrentIrql; // r15
   _DWORD *SchedulerAssist; // r9
-  __int64 v20; // rdx
-  unsigned __int8 v21; // al
+  __int64 v18; // rdx
+  unsigned __int8 v19; // al
   struct _KPRCB *CurrentPrcb; // r10
-  _DWORD *v23; // r9
-  int v24; // eax
+  _DWORD *v21; // r9
+  int v22; // eax
 
   v5 = a1[3];
   if ( a1[14] + a1[6] >= a2 )
@@ -72,26 +70,26 @@ __int64 __fastcall MiReplenishSlabAllocator(_QWORD *a1, unsigned __int64 a2, int
         SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
         if ( CurrentIrql == 2 )
         {
-          LODWORD(v20) = 4;
+          LODWORD(v18) = 4;
         }
         else
         {
-          v20 = (-1LL << (CurrentIrql + 1)) & 4;
+          v18 = (-1LL << (CurrentIrql + 1)) & 4;
         }
-        SchedulerAssist[5] |= v20;
+        SchedulerAssist[5] |= v18;
       }
       MiFreeSlabEntry((__int64)a1, (__int64)SlabEntry);
       if ( (_DWORD)KiIrqlFlags )
       {
-        v21 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v21 <= 0xFu && CurrentIrql <= 0xFu && v21 >= 2u )
+        v19 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v19 <= 0xFu && CurrentIrql <= 0xFu && v19 >= 2u )
         {
           CurrentPrcb = KeGetCurrentPrcb();
-          v23 = CurrentPrcb->SchedulerAssist;
-          v24 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-          v15 = (v24 & v23[5]) == 0;
-          v23[5] &= v24;
-          if ( v15 )
+          v21 = CurrentPrcb->SchedulerAssist;
+          v22 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+          v13 = (v22 & v21[5]) == 0;
+          v21[5] &= v22;
+          if ( v13 )
           {
             KiRemoveSystemWorkPriorityKick(CurrentPrcb);
           }
@@ -108,14 +106,14 @@ __int64 __fastcall MiReplenishSlabAllocator(_QWORD *a1, unsigned __int64 a2, int
     {
       goto LABEL_16;
     }
-    v12 = 512LL;
-    MiReturnCommit(v5, 0x200uLL, v10, v11);
+    v10 = 512LL;
+    MiReturnCommit(v5, 0x200uLL);
     if ( (unsigned __int16 *)v5 != MiSystemPartition )
     {
       goto LABEL_15;
     }
-    v13 = KeGetCurrentPrcb();
-    CachedResidentAvailable = (int)v13->CachedResidentAvailable;
+    v11 = KeGetCurrentPrcb();
+    CachedResidentAvailable = (int)v11->CachedResidentAvailable;
     if ( (_DWORD)CachedResidentAvailable == -1 )
     {
       goto LABEL_15;
@@ -124,31 +122,31 @@ __int64 __fastcall MiReplenishSlabAllocator(_QWORD *a1, unsigned __int64 a2, int
     {
       do
       {
-        v16 = _InterlockedCompareExchange(
-                (volatile signed __int32 *)&v13->CachedResidentAvailable,
+        v14 = _InterlockedCompareExchange(
+                (volatile signed __int32 *)&v11->CachedResidentAvailable,
                 CachedResidentAvailable + 512,
                 CachedResidentAvailable);
-        v15 = (_DWORD)CachedResidentAvailable == v16;
-        LODWORD(CachedResidentAvailable) = v16;
-        if ( v15 )
+        v13 = (_DWORD)CachedResidentAvailable == v14;
+        LODWORD(CachedResidentAvailable) = v14;
+        if ( v13 )
         {
           goto LABEL_16;
         }
       }
-      while ( v16 != -1 && (unsigned __int64)(v16 + 512LL) <= 0x100 );
+      while ( v14 != -1 && (unsigned __int64)(v14 + 512LL) <= 0x100 );
     }
     if ( (int)CachedResidentAvailable > 192
       && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
-                                              (volatile signed __int32 *)&v13->CachedResidentAvailable,
+                                              (volatile signed __int32 *)&v11->CachedResidentAvailable,
                                               192,
                                               CachedResidentAvailable) )
     {
-      v12 = (int)CachedResidentAvailable - 192 + 512LL;
+      v10 = (int)CachedResidentAvailable - 192 + 512LL;
     }
-    if ( v12 )
+    if ( v10 )
     {
 LABEL_15:
-      _InterlockedExchangeAdd64((volatile signed __int64 *)(v5 + 17280), v12);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)(v5 + 17280), v10);
     }
   }
   else

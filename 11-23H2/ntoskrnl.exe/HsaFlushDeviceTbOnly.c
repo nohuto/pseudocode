@@ -6,13 +6,13 @@
  *     HsaIommuSendCommand
  */
 
-__int64 __fastcall HsaFlushDeviceTbOnly(_QWORD *a1, unsigned __int16 a2, unsigned __int8 a3)
+KSPIN_LOCK __fastcall HsaFlushDeviceTbOnly(KSPIN_LOCK *a1, unsigned __int16 a2, unsigned __int8 a3)
 {
-  __int64 result; // rax
-  _QWORD v5[2]; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v6[3]; // [rsp+30h] [rbp-18h] BYREF
+  KSPIN_LOCK result; // rax
+  KSPIN_LOCK v5[2]; // [rsp+20h] [rbp-28h] BYREF
+  KSPIN_LOCK v6[3]; // [rsp+30h] [rbp-18h] BYREF
 
-  result = *(_QWORD *)(*a1 + 8224LL);
+  result = *(_QWORD *)(*a1 + 8224);
   if ( (result & 0x10) != 0 )
   {
     v5[1] = 0x7FFFFFFFFFFFF001LL;

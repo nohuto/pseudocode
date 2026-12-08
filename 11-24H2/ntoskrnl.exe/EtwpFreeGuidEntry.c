@@ -33,7 +33,7 @@ void __fastcall EtwpFreeGuidEntry(_QWORD *P)
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     v4 = (unsigned __int64 *)(P[82] + 664LL);
-    v5 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)v4, 0LL);
     v6 = v5;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
     {

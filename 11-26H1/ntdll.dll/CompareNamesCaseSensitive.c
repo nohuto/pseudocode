@@ -30,7 +30,7 @@ __int64 __fastcall CompareNamesCaseSensitive(__int64 a1, __int64 a2)
   unsigned int j; // r10d
   signed __int32 v23[26]; // [rsp+0h] [rbp-68h] BYREF
 
-  if ( (unsigned __int8)RtlpIsUtf8Process(a1) )
+  if ( RtlpIsUtf8Process() )
   {
     v7 = 0;
     v6 = 0LL;

@@ -8,13 +8,13 @@
  *     MiWritePteShadow
  */
 
-__int64 __fastcall MiProtectAweTransitionPte(__int64 a1, _QWORD *a2, __int64 a3)
+unsigned __int64 __fastcall MiProtectAweTransitionPte(__int64 a1, unsigned __int64 *a2, __int64 a3)
 {
-  __int64 result; // rax
+  unsigned __int64 result; // rax
   int v6; // ecx
-  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  unsigned __int64 v7; // [rsp+30h] [rbp+8h]
 
-  if ( a2 == *(_QWORD **)(a1 + 152) )
+  if ( a2 == *(unsigned __int64 **)(a1 + 152) )
   {
     *(_DWORD *)(a1 + 40) = 1;
   }
@@ -31,13 +31,13 @@ __int64 __fastcall MiProtectAweTransitionPte(__int64 a1, _QWORD *a2, __int64 a3)
     v6 = 0;
     if ( (unsigned __int64)a2 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)a2 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v6 = MiSanitizeShadowPxe(0LL, (__int64)&v7);
+      v6 = MiSanitizeShadowPxe();
       result = v7;
     }
     *a2 = result;
     if ( v6 )
     {
-      result = MiWritePteShadow((__int64)a2, result);
+      result = MiWritePteShadow((__int64)a2);
     }
     if ( !*(_QWORD *)(a1 + 136) )
     {

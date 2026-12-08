@@ -19,11 +19,11 @@ __int64 __fastcall CWrlLightweightHandlerBase::_GetStdMarshaler(RTL_SRWLOCK *thi
   RTL_SRWLOCK *v3; // rbp
   PVOID Ptr; // rbx
   HRESULT StdMarshal; // edi
-  __int64 (__fastcall **v8)(RTL_SRWLOCK *, GUID *, LPUNKNOWN *); // rax
-  __int64 (__fastcall *v9)(RTL_SRWLOCK *, GUID *, LPUNKNOWN *); // rbx
-  __int64 *v10; // rbx
-  DWORD v11; // eax
-  __int64 v13; // [rsp+50h] [rbp+8h] BYREF
+  __int64 (__fastcall **v7)(RTL_SRWLOCK *, GUID *, LPUNKNOWN *); // rax
+  __int64 (__fastcall *v8)(RTL_SRWLOCK *, GUID *, LPUNKNOWN *); // rbx
+  __int64 *v9; // rbx
+  DWORD v10; // eax
+  __int64 v12; // [rsp+50h] [rbp+8h] BYREF
   LPUNKNOWN pUnkOuter; // [rsp+58h] [rbp+10h] BYREF
 
   pUnkOuter = a2;
@@ -42,19 +42,19 @@ __int64 __fastcall CWrlLightweightHandlerBase::_GetStdMarshaler(RTL_SRWLOCK *thi
     }
     else
     {
-      v8 = (__int64 (__fastcall **)(RTL_SRWLOCK *, GUID *, LPUNKNOWN *))this->Ptr;
+      v7 = (__int64 (__fastcall **)(RTL_SRWLOCK *, GUID *, LPUNKNOWN *))this->Ptr;
       pUnkOuter = 0LL;
-      v9 = *v8;
+      v8 = *v7;
       Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&pUnkOuter);
-      StdMarshal = v9(this, &GUID_00000000_0000_0000_c000_000000000046, &pUnkOuter);
+      StdMarshal = v8(this, &GUID_00000000_0000_0000_c000_000000000046, &pUnkOuter);
       if ( StdMarshal >= 0 )
       {
-        v10 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
-                            (__int64)&this[4],
-                            &v13);
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v10);
-        v11 = (*((__int64 (__fastcall **)(RTL_SRWLOCK *))this->Ptr + 9))(this);
-        StdMarshal = CoGetStdMarshalEx(pUnkOuter, v11, (LPUNKNOWN *)v10);
+        v9 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
+                           (__int64)&this[4],
+                           &v12);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v9);
+        v10 = (*((__int64 (__fastcall **)(RTL_SRWLOCK *))this->Ptr + 9))(this);
+        StdMarshal = CoGetStdMarshalEx(pUnkOuter, v10, (LPUNKNOWN *)v9);
         if ( StdMarshal >= 0 )
         {
           (*((void (__fastcall **)(RTL_SRWLOCK *))this->Ptr + 12))(this);
@@ -66,10 +66,7 @@ __int64 __fastcall CWrlLightweightHandlerBase::_GetStdMarshaler(RTL_SRWLOCK *thi
   }
   if ( StdMarshal >= 0 )
   {
-    return (unsigned int)Microsoft::WRL::ComPtr<IShellTaskScheduler>::CopyTo(
-                           &this[4].Ptr,
-                           (__int64)&GUID_00000003_0000_0000_c000_000000000046,
-                           (__int64)a3);
+    return (unsigned int)Microsoft::WRL::ComPtr<IShellTaskScheduler>::CopyTo(&this[4].Ptr);
   }
   return (unsigned int)StdMarshal;
 }

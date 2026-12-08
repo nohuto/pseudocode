@@ -31,5 +31,5 @@ __int64 __fastcall CSSCrossFade::_CreateAndAddCrossfadeAnimationComponent(
   v7 = 0;
 LABEL_4:
   v8 = (*(__int64 (__fastcall **)(CSSCrossFade *, _QWORD))(*(_QWORD *)this + 112LL))(this, *((unsigned int *)a2 + 170));
-  return CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v8, 0LL, 0LL, 0xFFFFFFFF, v7, a4);
+  return CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v8, 0LL, 0LL, -1, v7, a4);
 }

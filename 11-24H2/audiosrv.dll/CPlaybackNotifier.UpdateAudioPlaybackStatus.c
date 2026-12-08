@@ -21,49 +21,43 @@ void __fastcall CPlaybackNotifier::UpdateAudioPlaybackStatus(CPlaybackNotifier *
   __int64 *v6; // rdi
   unsigned __int64 v7; // r8
   __int64 v8; // r14
-  unsigned __int64 v9; // rdx
   __int64 inserted; // rbx
-  bool v11; // al
-  __int64 v12; // rdx
-  unsigned __int64 v13; // r9
-  __int128 *v14; // r10
-  __int128 *v15; // r8
-  unsigned __int64 v16; // r15
-  __int64 *v17; // rdx
-  char *v18; // rcx
-  char *v19; // r8
-  unsigned __int64 v20; // rax
-  signed __int64 v21; // rcx
-  unsigned __int16 v22; // r11
-  _QWORD *v23; // rdx
-  char *v24; // rsi
-  char *v25; // rdx
-  char *v26; // r10
-  unsigned __int64 v27; // r11
-  unsigned __int64 v28; // rax
-  signed __int64 v29; // rsi
-  unsigned __int16 v30; // cx
-  __int64 v31; // rcx
-  const char *v32; // r9
-  char *v33; // r10
-  int v34; // eax
-  bool v35; // zf
-  int v36; // eax
-  _QWORD *v37; // rax
-  __int64 v38; // rbx
-  bool v39; // [rsp+30h] [rbp-98h]
-  __int128 v40; // [rsp+38h] [rbp-90h]
-  __int128 v41; // [rsp+50h] [rbp-78h] BYREF
-  _QWORD v42[2]; // [rsp+60h] [rbp-68h] BYREF
-  __int128 v43; // [rsp+70h] [rbp-58h] BYREF
-  unsigned __int64 v44; // [rsp+80h] [rbp-48h]
-  __int64 v45; // [rsp+88h] [rbp-40h]
+  __int64 v10; // rdx
+  unsigned __int64 v11; // r15
+  __int64 *v12; // rdx
+  char *v13; // rcx
+  char *v14; // r8
+  unsigned __int64 v15; // r9
+  unsigned __int64 v16; // rax
+  signed __int64 v17; // rcx
+  unsigned __int16 v18; // r11
+  char *v19; // rsi
+  char *v20; // rdx
+  char *v21; // r10
+  unsigned __int64 v22; // r11
+  unsigned __int64 v23; // rax
+  signed __int64 v24; // rsi
+  unsigned __int16 v25; // cx
+  __int64 v26; // rcx
+  const char *v27; // r9
+  char *v28; // r10
+  int v29; // eax
+  bool v30; // zf
+  int v31; // eax
+  _QWORD *v32; // rax
+  __int64 v33; // rbx
+  __int128 v34; // [rsp+38h] [rbp-90h]
+  __int128 v35; // [rsp+50h] [rbp-78h] BYREF
+  _QWORD v36[2]; // [rsp+60h] [rbp-68h] BYREF
+  __int128 v37; // [rsp+70h] [rbp-58h] BYREF
+  unsigned __int64 v38; // [rsp+80h] [rbp-48h]
+  __int64 v39; // [rsp+88h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
   v6 = (__int64 *)((char *)a1 + 32);
-  v43 = 0LL;
-  v44 = 0LL;
-  v45 = 0LL;
+  v37 = 0LL;
+  v38 = 0LL;
+  v39 = 0LL;
   v7 = -1LL;
   do
   {
@@ -72,161 +66,149 @@ void __fastcall CPlaybackNotifier::UpdateAudioPlaybackStatus(CPlaybackNotifier *
   while ( a3[v7] );
   try
   {
-    std::wstring::_Construct<1,unsigned short const *>((char **)&v43, a3, v7);
+    std::wstring::_Construct<1,unsigned short const *>((char **)&v37, a3, v7);
     v8 = *v6;
-    v9 = *(_QWORD *)(*v6 + 8);
-    v40 = v9;
+    v34 = *(unsigned __int64 *)(*v6 + 8);
     inserted = *v6;
-    if ( *(_BYTE *)(v9 + 25) )
+    if ( *(_BYTE *)(v34 + 25) )
     {
-      v13 = v44;
+      v15 = v38;
     }
     else
     {
-      v11 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v43);
-      v39 = v11;
-      v13 = v44;
-      v14 = (__int128 *)v43;
+      std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v37);
       do
       {
-        *(_QWORD *)&v40 = v12;
-        v15 = &v43;
-        if ( v11 )
+        *(_QWORD *)&v34 = v10;
+        v11 = *(_QWORD *)(v10 + 48);
+        if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v10 + 32) )
         {
-          v15 = v14;
+          v13 = *(char **)v13;
         }
-        v16 = *(_QWORD *)(v12 + 48);
-        if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v12 + 32, v12, v15, v13) )
+        v16 = v15;
+        if ( v15 >= v11 )
         {
-          v18 = *(char **)v18;
+          v16 = v11;
         }
-        v20 = v13;
-        if ( v13 >= v16 )
+        v17 = v13 - v14;
+        while ( v16 )
         {
-          v20 = v16;
-        }
-        v21 = v18 - v19;
-        while ( v20 )
-        {
-          v22 = *(_WORD *)&v19[v21];
-          if ( v22 != *(_WORD *)v19 )
+          v18 = *(_WORD *)&v14[v17];
+          if ( v18 != *(_WORD *)v14 )
           {
-            if ( (v22 < *(_WORD *)v19 ? -1 : 1) >= 0 )
+            if ( (v18 < *(_WORD *)v14 ? -1 : 1) >= 0 )
             {
-              goto LABEL_31;
+              goto LABEL_27;
             }
-LABEL_17:
-            DWORD2(v40) = 0;
-            v12 = v17[2];
-            goto LABEL_18;
+LABEL_15:
+            DWORD2(v34) = 0;
+            v10 = v12[2];
+            goto LABEL_16;
           }
-          --v20;
-          v19 += 2;
+          --v16;
+          v14 += 2;
         }
-        if ( v16 < v13 )
+        if ( v11 < v15 )
         {
-          goto LABEL_17;
+          goto LABEL_15;
         }
-LABEL_31:
-        DWORD2(v40) = 1;
-        inserted = (__int64)v17;
-        v12 = *v17;
-LABEL_18:
-        v11 = v39;
+LABEL_27:
+        DWORD2(v34) = 1;
+        inserted = (__int64)v12;
+        v10 = *v12;
+LABEL_16:
+        ;
       }
-      while ( !*(_BYTE *)(v12 + 25) );
+      while ( !*(_BYTE *)(v10 + 25) );
     }
     if ( *(_BYTE *)(inserted + 25) )
     {
-LABEL_33:
+LABEL_29:
       if ( v6[1] == 0x38E38E38E38E38ELL )
       {
         std::_Throw_tree_length_error();
       }
-      *(_QWORD *)&v41 = &v43;
-      v37 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,ENDPOINT_REF_DATA>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,ENDPOINT_REF_DATA>,void *>>>(
-              v42,
+      *(_QWORD *)&v35 = &v37;
+      v32 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,ENDPOINT_REF_DATA>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,ENDPOINT_REF_DATA>,void *>>>(
+              v36,
               (__int64)v6,
               v8,
-              v13,
-              (__int64 *)&v41);
-      v38 = v37[1];
-      v37[1] = 0LL;
-      std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>((__int64)v42);
-      v41 = v40;
+              v15,
+              (__int64 *)&v35);
+      v33 = v32[1];
+      v32[1] = 0LL;
+      std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>((__int64)v36);
+      v35 = v34;
       inserted = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,APPLICATION_REF_DATA>>>::_Insert_node(
                    v6,
-                   (__int64)&v41,
-                   v38);
+                   (__int64)&v35,
+                   v33);
     }
     else
     {
-      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(inserted + 32) )
+      std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(inserted + 32);
+      v19 = (char *)&v37;
+      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v37) )
       {
-        v23 = (_QWORD *)*v23;
+        v19 = v21;
       }
-      v24 = (char *)&v43;
-      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v43, v23) )
+      v23 = v22;
+      if ( v22 >= v15 )
       {
-        v24 = v26;
+        v23 = v15;
       }
-      v28 = v27;
-      if ( v27 >= v13 )
-      {
-        v28 = v13;
-      }
-      v29 = v24 - v25;
+      v24 = v19 - v20;
       while ( 1 )
       {
-        if ( !v28 )
+        if ( !v23 )
         {
-          if ( v13 >= v27 )
+          if ( v15 >= v22 )
           {
-            goto LABEL_36;
+            goto LABEL_32;
           }
-          goto LABEL_33;
+          goto LABEL_29;
         }
-        v30 = *(_WORD *)&v25[v29];
-        if ( v30 != *(_WORD *)v25 )
+        v25 = *(_WORD *)&v20[v24];
+        if ( v25 != *(_WORD *)v20 )
         {
           break;
         }
-        --v28;
-        v25 += 2;
+        --v23;
+        v20 += 2;
       }
-      if ( (v30 < *(_WORD *)v25 ? -1 : 1) < 0 )
+      if ( (v25 < *(_WORD *)v20 ? -1 : 1) < 0 )
       {
-        goto LABEL_33;
+        goto LABEL_29;
       }
     }
-LABEL_36:
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v43, v25) )
+LABEL_32:
+    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v37) )
     {
-      std::wstring::_Deallocate_for_capacity(v31, v33, v45);
+      std::wstring::_Deallocate_for_capacity(v26, v28, v39);
     }
-    v44 = 0LL;
-    v45 = 7LL;
-    LOWORD(v43) = 0;
+    v38 = 0LL;
+    v39 = 7LL;
+    LOWORD(v37) = 0;
     if ( a2 )
     {
       if ( a2 != 1 )
       {
         return;
       }
-      v34 = *(_DWORD *)(inserted + 64);
-      if ( !v34 )
+      v29 = *(_DWORD *)(inserted + 64);
+      if ( !v29 )
       {
         return;
       }
-      v36 = v34 - 1;
-      v35 = v36 == 0;
-      *(_DWORD *)(inserted + 64) = v36;
+      v31 = v29 - 1;
+      v30 = v31 == 0;
+      *(_DWORD *)(inserted + 64) = v31;
     }
     else
     {
-      v35 = ++*(_DWORD *)(inserted + 64) == 1;
+      v30 = ++*(_DWORD *)(inserted + 64) == 1;
     }
-    if ( v35 )
+    if ( v30 )
     {
       CPlaybackNotifier::PublishPlaybackAudioStatus(a1);
     }
@@ -237,6 +219,6 @@ LABEL_36:
       retaddr,
       (void *)0x2C5,
       (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\powerreference.cpp",
-      v32);
+      v27);
   }
 }

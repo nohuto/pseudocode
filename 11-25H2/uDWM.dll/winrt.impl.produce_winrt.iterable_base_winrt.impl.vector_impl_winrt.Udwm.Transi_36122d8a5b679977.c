@@ -17,28 +17,24 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::vector
   unsigned __int64 v3; // r9
   __int64 v4; // r8
   __int64 v5; // r9
-  __int64 v6; // r9
-  __int64 *v7; // rax
+  __int64 *v6; // rax
   __int64 result; // rax
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
 
   winrt::impl::clear_abi<void>(a2);
-  winrt::impl::wrap_as_result<IDXGISurface,0>(&v9, (v3 - 16) & ((unsigned __int128)-(__int128)v3 >> 64));
-  v6 = -v5;
+  winrt::impl::wrap_as_result<IDXGISurface,0>(&v8, (v3 - 16) & ((unsigned __int128)-(__int128)v3 >> 64));
   try
   {
-    v7 = (__int64 *)winrt::iterable_base<winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>,winrt::Udwm::Transitions::UserResizeVisual,winrt::impl::collection_version>::iterator::Current(
-                      (_QWORD *)(v4 & -(__int64)(v6 != 0)),
-                      (winrt::Windows::Foundation::IUnknown *)&v9,
-                      v4,
-                      v6);
-    *a2 = winrt::impl::detach_from<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper>(v7);
-    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v9);
+    v6 = (__int64 *)winrt::iterable_base<winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>,winrt::Udwm::Transitions::UserResizeVisual,winrt::impl::collection_version>::iterator::Current(
+                      (_QWORD *)(v4 & -(__int64)(v5 != 0)),
+                      (winrt::Windows::Foundation::IUnknown *)&v8);
+    *a2 = winrt::impl::detach_from<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper>(v6);
+    winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v8);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v9);
+    return (unsigned int)*winrt::to_hresult(&v8);
   }
   return result;
 }

@@ -14,12 +14,11 @@ bool __fastcall lambda_2f47a8503fc3fc182d2a5372fd29eb35_::operator()_std::pair_s
         __int64 a2,
         __int64 a3)
 {
-  __int64 v3; // rax
-  __int64 v4; // rdx
-  const WCHAR *v5; // rax
+  __int64 v3; // rdx
+  const WCHAR *v4; // rax
   PCNZWCH lpString2; // r8
 
-  v3 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3 + 32);
-  v5 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v4 + 32, v4, v3);
-  return CompareStringW(0x7Fu, 1u, v5, -1, lpString2, -1) == 1;
+  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3 + 32);
+  v4 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v3 + 32);
+  return CompareStringW(0x7Fu, 1u, v4, -1, lpString2, -1) == 1;
 }

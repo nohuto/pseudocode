@@ -16,8 +16,6 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::map_impl<unsigned int,winrt
   {
     v2 = 40LL;
   }
-  winrt::map_base<winrt::impl::map_impl<unsigned int,winrt::hstring,std::map<unsigned int,winrt::hstring>,winrt::impl::single_threaded_collection_base>,unsigned int,winrt::hstring>::Clear(
-    (volatile signed __int32 *)v2,
-    40LL);
+  winrt::map_base<winrt::impl::map_impl<unsigned int,winrt::hstring,std::map<unsigned int,winrt::hstring>,winrt::impl::single_threaded_collection_base>,unsigned int,winrt::hstring>::Clear((volatile signed __int32 *)v2);
   return 0LL;
 }

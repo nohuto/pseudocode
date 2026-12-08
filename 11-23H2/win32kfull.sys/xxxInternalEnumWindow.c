@@ -15,7 +15,7 @@ struct tagBWL *__fastcall xxxInternalEnumWindow(
         ShellWindowManagement *a1,
         __int64 (__fastcall *a2)(__int64, __int64),
         __int64 a3,
-        unsigned int a4)
+        char a4)
 {
   struct tagBWL *result; // rax
   struct tagBWL *v7; // rsi
@@ -32,7 +32,7 @@ struct tagBWL *__fastcall xxxInternalEnumWindow(
 
   v16 = 0LL;
   v17 = 0LL;
-  result = BuildHwndList(a1, (const struct tagWND *)a4, 0LL, 1);
+  result = BuildHwndList(a1, a4, 0LL, 1);
   v7 = result;
   if ( result )
   {

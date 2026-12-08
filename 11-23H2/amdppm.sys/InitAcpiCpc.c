@@ -216,7 +216,7 @@ LABEL_38:
     }
     if ( v12 )
     {
-      v22 = ExecutePccCommand(*(_QWORD *)(a1 + 256), 0LL);
+      v22 = ExecutePccCommand(*(_QWORD *)(a1 + 256));
       if ( v22 == -1073741435 )
       {
         started = 0;

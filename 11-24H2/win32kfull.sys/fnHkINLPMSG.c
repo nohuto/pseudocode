@@ -252,12 +252,12 @@ LABEL_15:
     v46 = v48;
     if ( v10 == 576 )
     {
-      FreeTouchInputInfo(v48, v10 - 576 + 1);
+      FreeTouchInputInfo(v48);
     }
     LOBYTE(v9) = ((v10 - 281) & 0xFFFFFFFD) == 0;
     if ( v9 )
     {
-      FreeGestureInfo(v46, 1LL);
+      FreeGestureInfo(v46);
     }
   }
   return v20;

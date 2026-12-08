@@ -31,7 +31,7 @@ __int64 __fastcall PopDirectedDripsDiagDestroyDeviceDiagnostic(__int64 a1)
   while ( v3 != (_DWORD)result );
   if ( (result & 1) != 0 )
   {
-    v4 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
     v5 = _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL);
     v6 = v4;
     if ( v5 )

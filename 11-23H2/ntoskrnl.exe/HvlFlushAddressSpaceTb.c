@@ -11,12 +11,12 @@
  *     HvlpUseExtendedProcessorSetHypercalls
  */
 
-char __fastcall HvlFlushAddressSpaceTb(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall HvlFlushAddressSpaceTb(LONGLONG a1, __int64 a2, char a3)
 {
   LONGLONG v3; // r9
 
   v3 = a1;
-  if ( a2 && HvlpUseExtendedProcessorSetHypercalls(a1, a2, a3, a1) )
+  if ( a2 && HvlpUseExtendedProcessorSetHypercalls() )
   {
     if ( ((HvlpFlags >> 8) & 0xF) + 5 > 0xE || (HvlEnlightenments & 0x80u) == 0 )
     {

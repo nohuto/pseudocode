@@ -6,11 +6,11 @@
  *     <none>
  */
 
-void __fastcall AssignFlickActions(struct tagFLICK_MAP *a1, int a2, __int64 a3)
+void __fastcall AssignFlickActions(struct tagFLICK_MAP *a1, __int64 a2)
 {
   _OWORD *UserSessionState; // rax
 
-  UserSessionState = (_OWORD *)W32GetUserSessionState((_DWORD)a1, a2, a3);
+  UserSessionState = (_OWORD *)W32GetUserSessionState(a1, a2);
   *(_OWORD *)a1 = *(_OWORD *)((char *)UserSessionState + 19416);
   *((_OWORD *)a1 + 1) = UserSessionState[1215];
   *((_OWORD *)a1 + 2) = *(_OWORD *)((char *)UserSessionState + 19464);

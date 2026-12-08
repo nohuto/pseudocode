@@ -9,20 +9,20 @@
  *     select_searchDict_function
  */
 
-__int64 __fastcall LZ4MID_compress(__int64 a1, unsigned __int64 a2, __int8 *a3, int *a4, int a5, int a6, int a7)
+__int64 __fastcall LZ4MID_compress(__int64 a1, const __m128i *a2, __int8 *a3, int *a4, int a5, int a6, int a7)
 {
   int v7; // r10d
   __int64 v8; // rbp
   __int8 *v9; // rbx
-  unsigned __int64 v10; // r14
+  __int8 *v10; // r14
   __int64 v11; // r15
-  __int64 v12; // r8
+  __int8 *v12; // r8
   unsigned int v13; // edi
   unsigned __int64 v14; // rcx
   unsigned __int64 v15; // r13
   int *v16; // r11
   const __m128i *v17; // r12
-  unsigned __int64 v18; // r9
+  __int8 *v18; // r9
   const __m128i *v19; // r10
   unsigned __int64 v20; // rax
   int v21; // esi
@@ -98,8 +98,8 @@ __int64 __fastcall LZ4MID_compress(__int64 a1, unsigned __int64 a2, __int8 *a3, 
   unsigned __int64 v105; // [rsp+50h] [rbp-C8h]
   unsigned int v106; // [rsp+58h] [rbp-C0h]
   const __m128i *v107; // [rsp+60h] [rbp-B8h]
-  unsigned __int64 v108; // [rsp+68h] [rbp-B0h]
-  unsigned __int64 v109; // [rsp+70h] [rbp-A8h]
+  __int8 *v108; // [rsp+68h] [rbp-B0h]
+  __int8 *v109; // [rsp+70h] [rbp-A8h]
   unsigned int v110; // [rsp+78h] [rbp-A0h]
   __int64 v111; // [rsp+80h] [rbp-98h]
   __int64 (__fastcall *v112)(int, int, int, int, __int64, int); // [rsp+88h] [rbp-90h]
@@ -111,30 +111,30 @@ __int64 __fastcall LZ4MID_compress(__int64 a1, unsigned __int64 a2, __int8 *a3, 
   unsigned int v120; // [rsp+140h] [rbp+28h]
 
   v118 = (int)a3;
-  v117 = a2;
+  v117 = (int)a2;
   v7 = a5;
   v8 = a1;
   v9 = a3;
-  v10 = a2 + *a4;
+  v10 = &a2->m128i_i8[*a4];
   v109 = v10;
-  v12 = (__int64)&a3[a5];
+  v12 = &a3[a5];
   v13 = *(_DWORD *)(a1 + 262168);
   v104 = *(_QWORD *)(a1 + 262152);
   v11 = v104;
   v106 = v13;
-  v14 = v10 - 12;
-  v110 = v13 + v10 - v104 - 8;
-  v15 = v10 - 5;
+  v14 = (unsigned __int64)(v10 - 12);
+  v110 = v13 + (_DWORD)v10 - v104 - 8;
+  v15 = (unsigned __int64)(v10 - 5);
   v16 = a4;
   v111 = *(_QWORD *)(v8 + 262160);
-  v17 = (const __m128i *)a2;
+  v17 = a2;
   v120 = *(_DWORD *)(v8 + 262172);
-  v114 = v10 - 12;
-  v113 = v10 - 5;
+  v114 = (unsigned __int64)(v10 - 12);
+  v113 = (unsigned __int64)(v10 - 5);
   if ( a7 == 1 )
   {
-    v112 = select_searchDict_function(*(_QWORD *)(v8 + 262184), a2, v12);
-    v14 = v10 - 12;
+    v112 = select_searchDict_function(*(_QWORD *)(v8 + 262184));
+    v14 = (unsigned __int64)(v10 - 12);
   }
   else
   {
@@ -145,20 +145,20 @@ __int64 __fastcall LZ4MID_compress(__int64 a1, unsigned __int64 a2, __int8 *a3, 
     return 0LL;
   }
   v18 = v12 - 5;
-  v19 = (const __m128i *)a2;
-  v103 = (const __m128i *)a2;
+  v19 = a2;
+  v103 = a2;
   if ( a6 != 2 )
   {
     v18 = v12;
   }
   v108 = v18;
-  if ( *v16 < 13 || (v103 = (const __m128i *)a2, a2 > v14) )
+  if ( *v16 < 13 || (v103 = a2, (unsigned __int64)a2 > v14) )
   {
 LABEL_178:
-    v85 = v10 - (_QWORD)v19;
+    v85 = v10 - (__int8 *)v19;
     if ( a6 == 2 )
     {
-      v18 += 5LL;
+      v18 += 5;
     }
     else if ( !a6 )
     {
@@ -188,17 +188,17 @@ LABEL_210:
       *a4 = v98 - v117;
       return (unsigned int)(v85 + (_DWORD)v99 - v118);
     }
-    if ( (unsigned __int64)&v9[(v85 + 240) / 0xFF + 1 + v85] > v18 )
+    if ( &v9[(v85 + 240) / 0xFF + 1 + v85] > v18 )
     {
       if ( a6 == 1 )
       {
         return 0LL;
       }
-      v85 = v18 - (_QWORD)v9 - 1 - ((v18 - (unsigned __int64)v9 - 1 + 241) >> 8);
+      v85 = v18 - v9 - 1 - ((unsigned __int64)(v18 - v9 - 1 + 241) >> 8);
     }
     goto LABEL_210;
   }
-  v103 = (const __m128i *)a2;
+  v103 = a2;
   while ( 1 )
   {
     v20 = (0xCF1BBCDCBFA56300uLL * v17->m128i_i64[0]) >> 50;
@@ -563,7 +563,7 @@ LABEL_141:
   v69 = (__m128i *)(v9 + 1);
   *(_DWORD *)(v8 + 4 * ((unsigned __int64)(unsigned int)(-1640531535 * *(__int32 *)((char *)v17->m128i_i32 + 1)) >> 18)) = v61;
   v70 = (char *)v17 - (char *)v19;
-  if ( !a6 || (unsigned __int64)&v65->m128i_u64[1] + v70 + v70 / 0xFFuLL <= v108 )
+  if ( !a6 || (char *)&v65->m128i_u64[1] + v70 + v70 / 0xFFuLL <= v108 )
   {
     if ( (unsigned __int64)v70 < 0xF )
     {
@@ -618,7 +618,7 @@ LABEL_141:
     v73->m128i_i16[0] = v23;
     v9 = &v73->m128i_i8[2];
     v79 = (int)_R15 - 4LL;
-    if ( !a6 || (unsigned __int64)&v9[v79 / 0xFF + 6] <= v108 )
+    if ( !a6 || &v9[v79 / 0xFF + 6] <= v108 )
     {
       v80 = *v68;
       if ( v79 < 0xF )
@@ -684,13 +684,13 @@ LABEL_141:
     v18 = v108;
     v86 = (char *)v17 - (char *)v19;
     v87 = ((char *)v17 - (char *)v19 + 240) / 0xFFuLL + (char *)v17 - (char *)v19 + 1;
-    if ( (unsigned __int64)&v66[v87] <= v108 - 3 )
+    if ( &v66[v87] <= v108 - 3 )
     {
-      if ( (unsigned int)_R15 > 255 * (v108 - 3 - v87 - (unsigned __int64)v66) + 18 )
+      if ( (unsigned int)_R15 > (unsigned __int64)(255 * (&v108[-v87 - 3] - v66) + 18) )
       {
-        LODWORD(_R15) = 255 * (v108 - 3 - v87 - (_DWORD)v66) + 18;
+        LODWORD(_R15) = 255 * ((_DWORD)v108 - 3 - v87 - (_DWORD)v66) + 18;
       }
-      if ( (__int64)(v108 + (unsigned int)_R15 - v87 - (_QWORD)v66 + 2) >= 12 )
+      if ( (__int64)&v108[(unsigned int)_R15 - v87 - (_QWORD)v66 + 2] >= 12 )
       {
         if ( (unsigned __int64)v86 < 0xF )
         {

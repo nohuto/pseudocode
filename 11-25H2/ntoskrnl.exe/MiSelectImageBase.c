@@ -30,7 +30,7 @@ __int64 __fastcall MiSelectImageBase(__int64 a1, __int64 a2, int a3, char a4, __
   int v8; // r9d
   __int64 v10; // rdi
   __int64 v11; // rcx
-  unsigned int v12; // esi
+  int v12; // esi
   int ImageWowSubsystemIndex; // esi
   __int64 v14; // r11
   unsigned __int64 v15; // rcx
@@ -143,7 +143,7 @@ LABEL_29:
       {
         if ( _bittest16((const signed __int16 *)(v14 + 44), 0xDu) )
         {
-          v10 = MiSelectOverflowDllBase(a1, v19, v12);
+          v10 = MiSelectOverflowDllBase(a1, v19);
           v6 = 1;
         }
         else
@@ -200,7 +200,7 @@ LABEL_28:
         --CurrentThread->SpecialApcDisable;
         v39 = &qword_140E2D940;
         v35 = v27;
-        v28 = (char *)KeAbPreAcquire((__int64)&qword_140E2D8A8, 0LL, 0LL);
+        v28 = (char *)KeAbPreAcquire((__int64)&qword_140E2D8A8, 0LL);
         v34 = v28;
         if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2D8A8, 0LL) )
         {

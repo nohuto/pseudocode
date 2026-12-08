@@ -18,7 +18,7 @@ __int64 __fastcall SystemSettings::NotificationsDataModel::CTraySettingsSingleto
   unsigned int v5; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( !std::_Atomic_storage<bool,1>::load((__int64)this + 241, this, a3) )
+  if ( !std::_Atomic_storage<bool,1>::load((__int64)this + 241) )
   {
     return 0LL;
   }

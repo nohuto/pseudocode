@@ -22,7 +22,7 @@ _BOOL8 __fastcall KiIsTsaMitigationSupported(__int64 a1)
   {
     return 1LL;
   }
-  if ( (unsigned __int8)HviIsAnyHypervisorPresent() )
+  if ( HviIsAnyHypervisorPresent() )
   {
     return 0LL;
   }

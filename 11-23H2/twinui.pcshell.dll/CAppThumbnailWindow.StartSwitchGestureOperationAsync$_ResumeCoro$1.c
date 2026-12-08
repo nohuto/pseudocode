@@ -88,7 +88,7 @@ void __fastcall CAppThumbnailWindow::StartSwitchGestureOperationAsync__ResumeCor
                (__int64)(a1 + 48),
                (__int64)started);
         *((_QWORD *)a1 + 4) = v6;
-        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v6) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_15;
         }

@@ -216,7 +216,7 @@ LABEL_6:
         if ( (char *)v21 == (char *)CVisualReferenceController::GetVisualNoRef )
         {
           v22 = (__int64 *)(v20 + 80);
-          if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v20 + 80), 0LL) )
+          if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v20 + 80)) )
           {
             v14 = 0LL;
             goto LABEL_18;

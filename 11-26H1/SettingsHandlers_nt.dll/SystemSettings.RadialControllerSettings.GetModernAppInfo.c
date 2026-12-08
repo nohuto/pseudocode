@@ -25,28 +25,27 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::GetModernAppInfo(
   unsigned int v9; // ebx
   char v10; // al
   __int64 v11; // rax
-  __int64 v12; // rax
-  __int64 v13; // rdx
-  const char *v14; // r9
+  __int64 v12; // rdx
+  const char *v13; // r9
   __int64 result; // rax
-  _QWORD v16[4]; // [rsp+40h] [rbp-78h] BYREF
-  _QWORD v17[4]; // [rsp+60h] [rbp-58h] BYREF
-  char v18; // [rsp+80h] [rbp-38h]
-  int v19; // [rsp+81h] [rbp-37h]
-  __int16 v20; // [rsp+85h] [rbp-33h]
-  char v21; // [rsp+87h] [rbp-31h]
+  _QWORD v15[4]; // [rsp+40h] [rbp-78h] BYREF
+  _QWORD v16[4]; // [rsp+60h] [rbp-58h] BYREF
+  char v17; // [rsp+80h] [rbp-38h]
+  int v18; // [rsp+81h] [rbp-37h]
+  __int16 v19; // [rsp+85h] [rbp-33h]
+  char v20; // [rsp+87h] [rbp-31h]
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
 
+  std::wstring::wstring(v15);
   std::wstring::wstring(v16);
-  std::wstring::wstring(v17);
+  v17 = 0;
   v18 = 0;
   v19 = 0;
   v20 = 0;
-  v21 = 0;
   LaunchableAppInfo = SystemSettings::PenSettings::GetLaunchableAppInfo(
                         this,
                         a2,
-                        (struct Windows::Internal::StateRepository::IApplicationResourceResolverStatics *)v16,
+                        (struct Windows::Internal::StateRepository::IApplicationResourceResolverStatics *)v15,
                         v7);
   v9 = LaunchableAppInfo;
   if ( LaunchableAppInfo < 0 )
@@ -58,24 +57,24 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::GetModernAppInfo(
       (const char *)(unsigned int)LaunchableAppInfo);
     goto LABEL_6;
   }
-  v10 = v18;
-  if ( v18 )
+  v10 = v17;
+  if ( v17 )
   {
     *((_DWORD *)a3 + 24) = 0;
     try
     {
-      std::wstring::operator=((__int64)a3, (__int64)v16);
-      std::wstring::operator=((__int64)a3 + 64, (__int64)v17);
-      v11 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v17);
-      v12 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v16, v11);
+      std::wstring::operator=((__int64)a3, (__int64)v15);
+      std::wstring::operator=((__int64)a3 + 64, (__int64)v16);
+      std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v16);
+      v11 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v15);
       InputDial::InputDialTraceProvider::Info(
         (const wchar_t *)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\applicationhelpers.cpp",
         (const wchar_t *)"na",
         228,
         "GetInstalledModernApps: AppId=%ws, FriendlyName=%ws",
-        v12,
-        v13);
-      v10 = v18;
+        v11,
+        v12);
+      v10 = v17;
     }
     catch ( ... )
     {
@@ -83,9 +82,9 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::GetModernAppInfo(
              retaddr,
              (void *)0xE6,
              (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\applicationhelpers.cpp",
-             v14);
+             v13);
 LABEL_6:
-      std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>((__int64)v16);
+      std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>((__int64)v15);
       result = v9;
     }
   }

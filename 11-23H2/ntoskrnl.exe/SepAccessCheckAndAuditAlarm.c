@@ -568,7 +568,7 @@ LABEL_48:
                   {
                     goto LABEL_54;
                   }
-                  v25 = SepMandatoryIntegrityCheck(&v232, (__int64)v26, 0LL, (__int64)ClientToken, 1, (__int64)&v222);
+                  v25 = SepMandatoryIntegrityCheck(&v232, (__int64)v26, 0, (__int64)ClientToken, 1, (__int64)&v222);
                   if ( v25 >= 0 )
                   {
                     v38 = SepMandatoryToDiscretionary(&v222, v37);

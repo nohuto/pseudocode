@@ -9,7 +9,7 @@
  *     LZ4HC_init_internal
  */
 
-__int64 __fastcall LZ4_compress_HC_extStateHC_fastReset(__int64 a1, __m128i *a2, __int8 *a3, int a4, int a5)
+__int64 __fastcall LZ4_compress_HC_extStateHC_fastReset(__int64 a1, const __m128i *a2, __int8 *a3, int a4, int a5)
 {
   int v9; // [rsp+68h] [rbp+20h] BYREF
 

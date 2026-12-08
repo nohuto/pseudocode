@@ -95,7 +95,7 @@ LABEL_8:
     return;
   }
 LABEL_11:
-  ProtectionMask = MiMakeProtectionMask(a10 & 0x5FFFFFFF, a11, a3, a1);
+  ProtectionMask = MiMakeProtectionMask(a10 & 0x5FFFFFFF);
   if ( (ProtectionMask & 7) == 0
     || ProtectionMask > 7
     || (ProtectionMask & 5) == 5
@@ -152,7 +152,7 @@ LABEL_11:
     goto LABEL_27;
   }
 LABEL_26:
-  MiDecommitRegion(a3, a5, a5 + 4095);
+  MiDecommitRegion(a3, a5);
 LABEL_27:
   if ( v12 )
   {

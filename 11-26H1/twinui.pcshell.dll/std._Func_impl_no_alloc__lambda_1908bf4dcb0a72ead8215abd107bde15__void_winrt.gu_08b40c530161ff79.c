@@ -15,32 +15,27 @@ void __fastcall std::_Func_impl_no_alloc__lambda_1908bf4dcb0a72ead8215abd107bde1
         __int64 a1,
         const struct winrt::guid *a2)
 {
-  __int64 v3; // rdx
-  __int64 v4; // r8
   IUnknownVtbl *lpVtbl; // rbx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
-  struct IUnknown v7; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v5; // [rsp+40h] [rbp+18h] BYREF
 
   winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(
     (__int64 *)(a1 + 8),
-    &v7);
-  lpVtbl = v7.lpVtbl;
-  if ( v7.lpVtbl )
+    &v5);
+  lpVtbl = v5.lpVtbl;
+  if ( v5.lpVtbl )
   {
     winrt::make<winrt::Windows::Internal::Shell::implementation::RemoteDesktopConnectedEventArgs,winrt::guid const &>(
-      &v6,
+      &v4,
       a2);
     winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Internal::Shell::RemoteDesktopStateChangedEventArgs>>::operator()<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager,winrt::Windows::Internal::Shell::RemoteDesktopStateChangedEventArgs>(
       (RTL_SRWLOCK *)&lpVtbl[10].Release,
       (__int64)lpVtbl,
-      &v6);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
+      &v4);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
   }
   if ( lpVtbl )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v7,
-      v3,
-      v4);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v5);
   }
 }

@@ -83,7 +83,7 @@ LABEL_3:
           v18 = v13;
           PfLogEvent(v8, 29, SharedUserData.TickCount.LowPart, v16, Size);
         }
-        PsDereferencePartition(Blink, 1951426128LL);
+        PsDereferencePartition(Blink);
       }
       return;
     }

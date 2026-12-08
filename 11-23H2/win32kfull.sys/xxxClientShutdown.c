@@ -18,7 +18,7 @@ __int64 __fastcall xxxClientShutdown(__int64 a1, __int16 a2)
   v4 = BuildHwndList(
          *(ShellWindowManagement **)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 464LL) + 8LL) + 24LL)
                                    + 112LL),
-         (const struct tagWND *)2,
+         2,
          *(_QWORD *)(a1 + 16),
          1);
   v5 = v4;

@@ -615,7 +615,7 @@ LABEL_48:
   *(_BYTE *)(a2 + 37) &= ~4u;
   if ( a3 )
   {
-    KeAbPreAcquire((__int64)v11, (__int64)a3, 0LL);
+    KeAbPreAcquire((__int64)v11, (__int64)a3);
   }
   v43 = v76;
   v6 = 1;

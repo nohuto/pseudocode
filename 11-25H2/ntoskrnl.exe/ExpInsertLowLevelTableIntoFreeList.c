@@ -56,7 +56,7 @@ void __fastcall ExpInsertLowLevelTableIntoFreeList(
   _InterlockedAdd(a1, 0x400u);
   if ( a4 )
   {
-    v12 = KeAbPreAcquire((__int64)a3, 0LL, 0LL);
+    v12 = KeAbPreAcquire((__int64)a3, 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)a3, 0LL) )
     {

@@ -8,7 +8,7 @@
  *     ?SaveSystemOperationData@@YA_NPEAUtagWND@@AEBUSystemOperationData@AdvancedWindowPos@@@Z
  */
 
-char __fastcall SaveShellRequestedOperationData(struct tagWND *a1, __int128 *a2, __int64 a3, __int64 a4)
+char __fastcall SaveShellRequestedOperationData(struct tagWND *a1, __int128 *a2, int a3, int a4)
 {
   __int128 v4; // xmm0
   int v6; // [rsp+20h] [rbp-38h] BYREF
@@ -23,5 +23,5 @@ char __fastcall SaveShellRequestedOperationData(struct tagWND *a1, __int128 *a2,
   v7 = v4;
   v8 = a3;
   v9 = a4;
-  return SaveSystemOperationData(a1, (const struct AdvancedWindowPos::SystemOperationData *)&v6, a3, a4);
+  return SaveSystemOperationData(a1, (const struct AdvancedWindowPos::SystemOperationData *)&v6);
 }

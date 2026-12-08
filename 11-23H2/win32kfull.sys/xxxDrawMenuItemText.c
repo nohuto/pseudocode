@@ -38,7 +38,7 @@ unsigned __int16 *__fastcall xxxDrawMenuItemText(
   __int64 v18; // r8
   WCHAR *v19; // r12
   __int64 ThreadWin32Thread; // rax
-  int PrefixCount; // [rsp+40h] [rbp-288h]
+  unsigned __int16 PrefixCount; // [rsp+40h] [rbp-288h]
   __int64 v22; // [rsp+50h] [rbp-278h]
   __int128 v23; // [rsp+58h] [rbp-270h] BYREF
   __int64 v24; // [rsp+68h] [rbp-260h]
@@ -64,7 +64,7 @@ unsigned __int16 *__fastcall xxxDrawMenuItemText(
     PushW32ThreadLock((__int64)result, &v23, (__int64)Win32FreePool);
   }
   PrefixCount = GetPrefixCount(a6, a7, (__int64)SourceString, a7);
-  if ( !(unsigned int)CALL_LPK(v22, HIWORD(PrefixCount), a7 - (unsigned int)HIWORD(PrefixCount)) )
+  if ( !(unsigned int)CALL_LPK(v22) )
   {
     GreExtTextOutW((__int64)a3, a4, a5, 0, 0LL, SourceString, v16);
     goto LABEL_15;
@@ -102,7 +102,7 @@ LABEL_16:
       }
       else
       {
-        xxxDrawItemUnderline(a1, a2, a3, a4, a5, SourceString, (unsigned __int16)PrefixCount);
+        xxxDrawItemUnderline(a1, a2, a3, a4, a5, SourceString, PrefixCount);
       }
     }
     goto LABEL_25;

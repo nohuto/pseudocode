@@ -22,17 +22,16 @@ void __fastcall TcpMatchControlReceive(__int64 a1, __int64 a2, __int16 a3, __int
   unsigned __int64 v14; // rbx
   const void **v15; // rdx
   __int16 v16; // ax
-  __int64 v17; // rdx
-  __int16 v19; // [rsp+28h] [rbp-60h]
+  __int16 v18; // [rsp+28h] [rbp-60h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-48h] BYREF
   _RTL_DYNAMIC_HASH_TABLE_CONTEXT Context; // [rsp+58h] [rbp-30h] BYREF
 
-  LOBYTE(v19) = 1;
+  LOBYTE(v18) = 1;
   v5 = *(_QWORD *)(a2 + 24);
   v7 = *(_QWORD *)(a2 + 32);
   memset(&LockHandle, 0, sizeof(LockHandle));
   Context.Signature = 0LL;
-  v10 = TcpComputeHashKey(a1, v7, v5, a4, a3, v19);
+  v10 = TcpComputeHashKey(a1, v7, v5, a4, a3, v18);
   v11 = TcpGetAndWriteLockPartitionAtDpcLevel(v10, &LockHandle);
   *(_OWORD *)&Context.ChainHead = 0LL;
   v12 = v11;
@@ -78,6 +77,6 @@ void __fastcall TcpMatchControlReceive(__int64 a1, __int64 a2, __int16 a3, __int
   else
   {
     KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v14);
-    TcpDereferenceTcb(v14, v17);
+    TcpDereferenceTcb(v14);
   }
 }

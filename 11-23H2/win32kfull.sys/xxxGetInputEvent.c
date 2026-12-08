@@ -57,7 +57,7 @@ LABEL_46:
     v7 = **(_QWORD **)(gptiCurrent + 472LL);
     if ( ((*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(v7 + 16)) & 0x1000) != 0 )
     {
-      xxxCallHook(0LL, 0LL, 0LL, 11);
+      xxxCallHook(0, 0LL, 0LL, 11);
     }
   }
   if ( (v1 & 0x1C0F) != 0 )

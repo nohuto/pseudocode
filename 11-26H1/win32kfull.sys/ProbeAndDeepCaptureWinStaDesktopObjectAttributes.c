@@ -33,44 +33,43 @@ __int64 __fastcall ProbeAndDeepCaptureWinStaDesktopObjectAttributes(
   USHORT v18; // ax
   USHORT v19; // ax
   unsigned __int16 *v20; // rax
-  int v21; // edx
-  int v22; // ecx
-  __int64 v23; // r8
+  __int64 v21; // rdx
+  __int64 v22; // rcx
   __int64 UserSessionState; // rax
-  struct _SECURITY_QUALITY_OF_SERVICE *v25; // rcx
-  __int64 v27; // [rsp+30h] [rbp-A8h]
+  struct _SECURITY_QUALITY_OF_SERVICE *v24; // rcx
+  __int64 v26; // [rsp+30h] [rbp-A8h]
   struct _UNICODE_STRING Destination; // [rsp+38h] [rbp-A0h] BYREF
-  __int64 v29; // [rsp+48h] [rbp-90h] BYREF
-  struct _SECURITY_QUALITY_OF_SERVICE *v30; // [rsp+50h] [rbp-88h]
-  unsigned __int16 **v31; // [rsp+58h] [rbp-80h]
-  struct _OBJECT_ATTRIBUTES v32[2]; // [rsp+60h] [rbp-78h] BYREF
+  __int64 v28; // [rsp+48h] [rbp-90h] BYREF
+  struct _SECURITY_QUALITY_OF_SERVICE *v29; // [rsp+50h] [rbp-88h]
+  unsigned __int16 **v30; // [rsp+58h] [rbp-80h]
+  struct _OBJECT_ATTRIBUTES v31[2]; // [rsp+60h] [rbp-78h] BYREF
 
-  HIDWORD(v27) = a1;
-  v30 = a5;
-  v31 = a8;
+  HIDWORD(v26) = a1;
+  v29 = a5;
+  v30 = a8;
   ProcessLuid = 0;
-  v29 = 0LL;
+  v28 = 0LL;
   *a8 = 0LL;
   *a6 = 0LL;
-  memset(v32, 0, 48);
-  RtlCopyFromUser(v32, a2, 0x30uLL);
-  *a4 = v32[0];
+  memset(v31, 0, 48);
+  RtlCopyFromUser(v31, a2, 0x30uLL);
+  *a4 = v31[0];
   a4->Attributes &= ~0x200u;
-  if ( HIDWORD(v27) && !a4->ObjectName && !a4->RootDirectory )
+  if ( HIDWORD(v26) && !a4->ObjectName && !a4->RootDirectory )
   {
-    ProcessLuid = GetProcessLuid(0LL, (__int64)&v29);
-    LODWORD(v27) = ProcessLuid;
+    ProcessLuid = GetProcessLuid(0LL, (__int64)&v28);
+    LODWORD(v26) = ProcessLuid;
     if ( ProcessLuid >= 0 )
     {
-      UserSessionState = W32GetUserSessionState(v22, v21, v23);
+      UserSessionState = W32GetUserSessionState(v22, v21);
       RtlStringCchPrintfW(
         (unsigned __int16 *)a3,
         256LL,
         L"%ws\\Service-0x%x-%x$",
         UserSessionState + 64736,
-        HIDWORD(v29),
-        v29,
-        v27);
+        HIDWORD(v28),
+        v28,
+        v26);
       RtlInitUnicodeString(DestinationString, (PCWSTR)a3);
       goto LABEL_20;
     }
@@ -145,10 +144,10 @@ LABEL_4:
       *(_QWORD *)&Destination.Length = 0LL;
       LODWORD(Destination.Buffer) = 0;
       RtlCopyFromUser(&Destination, SecurityQualityOfService, 0xCuLL);
-      v25 = v30;
-      *(_QWORD *)&v30->Length = *(_QWORD *)&Destination.Length;
-      *(_DWORD *)&v25->ContextTrackingMode = Destination.Buffer;
-      a4->SecurityQualityOfService = v25;
+      v24 = v29;
+      *(_QWORD *)&v29->Length = *(_QWORD *)&Destination.Length;
+      *(_DWORD *)&v24->ContextTrackingMode = Destination.Buffer;
+      a4->SecurityQualityOfService = v24;
     }
     SecurityDescriptor = a4->SecurityDescriptor;
     if ( SecurityDescriptor )

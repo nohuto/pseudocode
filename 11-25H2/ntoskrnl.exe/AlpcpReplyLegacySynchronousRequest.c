@@ -115,7 +115,7 @@ LABEL_14:
           goto LABEL_63;
         }
         v13 = *(_QWORD **)(v12 + 16);
-        v14 = KeAbPreAcquire((__int64)(v13 - 2), 0LL, 0LL);
+        v14 = KeAbPreAcquire((__int64)(v13 - 2), 0LL);
         v37 = v14;
         if ( _InterlockedCompareExchange64(v13 - 2, 17LL, 0LL) )
         {
@@ -191,7 +191,7 @@ LABEL_41:
         if ( v24 == 1 )
         {
           v25 = *(_QWORD *)(v21 + 16);
-          v26 = KeAbPreAcquire(v25 - 16, 0LL, 0LL);
+          v26 = KeAbPreAcquire(v25 - 16, 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v25 - 16), 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)(v25 - 16), 0, v26, v25 - 16);

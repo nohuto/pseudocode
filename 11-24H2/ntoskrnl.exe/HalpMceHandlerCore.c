@@ -14,7 +14,7 @@
  *     WheaIsAltContextAllocPossible
  */
 
-char __fastcall HalpMceHandlerCore(__int64 a1, char a2, unsigned __int64 a3)
+char __fastcall HalpMceHandlerCore(__int64 a1, char a2, __int64 a3)
 {
   char *v6; // r15
   char v7; // r14

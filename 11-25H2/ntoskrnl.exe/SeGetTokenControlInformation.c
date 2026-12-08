@@ -22,5 +22,5 @@ __int64 __fastcall SeGetTokenControlInformation(__int64 a1, __int64 a2)
   ExAcquireResourceSharedLite(*(PERESOURCE *)(a1 + 48), 1u);
   *(_QWORD *)(a2 + 16) = *(_QWORD *)(a1 + 56);
   ExReleaseResourceLite(*(PERESOURCE *)(a1 + 48));
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

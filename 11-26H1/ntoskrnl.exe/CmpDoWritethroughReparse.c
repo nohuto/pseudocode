@@ -31,40 +31,39 @@ __int64 __fastcall CmpDoWritethroughReparse(
   __int16 v14; // ax
   __int64 v15; // rbx
   unsigned int v16; // eax
-  __int64 v17; // r8
-  SIZE_T v18; // rsi
-  __int64 v19; // rdi
-  int v20; // eax
-  size_t v21; // rdx
-  ULONG v22; // r8d
-  size_t v23; // rdx
-  ULONG v24; // r8d
-  unsigned __int16 v25; // r11
-  UNICODE_STRING *v26; // rbx
-  __int64 v27; // rax
-  int v28; // eax
+  SIZE_T v17; // rsi
+  __int64 v18; // rdi
+  int v19; // eax
+  size_t v20; // rdx
+  ULONG v21; // r8d
+  size_t v22; // rdx
+  ULONG v23; // r8d
+  unsigned __int16 v24; // r11
+  UNICODE_STRING *v25; // rbx
+  __int64 v26; // rax
+  int v27; // eax
   __int64 KcbAtLayerHeight; // rax
   int started; // eax
   __int16 i; // cx
-  PPRIVILEGE_SET v32; // rdx
-  PPRIVILEGE_SET v33; // rbx
-  _WORD *v34; // r10
-  __int16 v35; // r11
+  PPRIVILEGE_SET v31; // rdx
+  PPRIVILEGE_SET v32; // rbx
+  _WORD *v33; // r10
+  __int16 v34; // r11
   _WORD *Luid; // r8
-  unsigned __int64 v37; // rdx
-  unsigned __int64 v38; // rcx
+  unsigned __int64 v36; // rdx
+  unsigned __int64 v37; // rcx
   UNICODE_STRING DestinationString; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v40; // [rsp+30h] [rbp-20h] BYREF
-  PPRIVILEGE_SET v41[2]; // [rsp+40h] [rbp-10h]
+  __int128 v39; // [rsp+30h] [rbp-20h] BYREF
+  PPRIVILEGE_SET v40[2]; // [rsp+40h] [rbp-10h]
   PPRIVILEGE_SET Privileges; // [rsp+70h] [rbp+20h] BYREF
 
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, 0LL);
   v11 = *(_DWORD *)(a1 + 40) == -1;
   Privileges = 0LL;
-  v40 = 0LL;
-  WORD1(v40) = -1;
-  *(_OWORD *)v41 = 0LL;
+  v39 = 0LL;
+  WORD1(v39) = -1;
+  *(_OWORD *)v40 = 0LL;
   if ( !v11 )
   {
 LABEL_2:
@@ -85,18 +84,18 @@ LABEL_2:
     else
     {
       KcbAtLayerHeight = CmpGetKcbAtLayerHeight(a3, *(_WORD *)(a1 + 66) - 1);
-      started = CmpStartKcbStackForTopLayerKcb((__int64)&v40, KcbAtLayerHeight);
+      started = CmpStartKcbStackForTopLayerKcb((__int64)&v39, KcbAtLayerHeight);
       v12 = started;
       if ( started >= 0 )
       {
-        for ( i = WORD1(v40); i >= 0; --i )
+        for ( i = WORD1(v39); i >= 0; --i )
         {
-          v32 = i >= 2 ? (PPRIVILEGE_SET)*((_QWORD *)v41[1] + i - 2) : v41[i - 1];
-          if ( HIWORD(v32[3].Control) && BYTE1(v32[3].Control) == 1 )
+          v31 = i >= 2 ? (PPRIVILEGE_SET)*((_QWORD *)v40[1] + i - 2) : v40[i - 1];
+          if ( HIWORD(v31[3].Control) && BYTE1(v31[3].Control) == 1 )
           {
             break;
           }
-          if ( v32[2].PrivilegeCount != -1 )
+          if ( v31[2].PrivilegeCount != -1 )
           {
             goto LABEL_12;
           }
@@ -120,7 +119,7 @@ LABEL_12:
       v15 = *(_QWORD *)(a2 + 8LL * v14 + 8);
     }
     v16 = CmpKeyFullNameLength(v15);
-    v18 = v16;
+    v17 = v16;
     if ( v16 > 0xFFFF )
     {
       v12 = -1073741811;
@@ -128,95 +127,95 @@ LABEL_12:
     }
     else
     {
-      v19 = a6;
+      v18 = a6;
       if ( (*(_DWORD *)(a6 + 160) & 1) == 0 )
       {
         CmpAttachToRegistryProcess((PRKAPC_STATE)(a6 + 168));
-        *(_DWORD *)(v19 + 160) |= 1u;
+        *(_DWORD *)(v18 + 160) |= 1u;
       }
       if ( a4 )
       {
-        v28 = CmpConstructNameWithStatus(*(_QWORD *)(v15 + 72), &Privileges, v17);
-        v12 = v28;
-        if ( v28 < 0 )
+        v27 = CmpConstructNameWithStatus(*(_QWORD *)(v15 + 72), &Privileges);
+        v12 = v27;
+        if ( v27 < 0 )
         {
-          CmpRecordParseFailure(v19, 66048, v28);
+          CmpRecordParseFailure(v18, 66048, v27);
           goto LABEL_3;
         }
       }
       else
       {
-        v20 = CmpConstructNameWithStatus(v15, &Privileges, v17);
-        v12 = v20;
-        if ( v20 < 0 )
+        v19 = CmpConstructNameWithStatus(v15, &Privileges);
+        v12 = v19;
+        if ( v19 < 0 )
         {
-          CmpRecordParseFailure(v19, 66304, v20);
+          CmpRecordParseFailure(v18, 66304, v19);
           goto LABEL_3;
         }
       }
-      DestinationString.Buffer = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v18, '66MC');
+      DestinationString.Buffer = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v17, '66MC');
       if ( DestinationString.Buffer )
       {
-        DestinationString.MaximumLength = v18;
+        DestinationString.MaximumLength = v17;
         DestinationString.Length = 0;
-        if ( RtlUnicodeStringValidateWorker_1(&DestinationString, v21, v22) >= 0 )
+        if ( RtlUnicodeStringValidateWorker_1(&DestinationString, v20, v21) >= 0 )
         {
-          v33 = Privileges;
-          if ( RtlUnicodeStringValidateWorker_1((PCUNICODE_STRING)Privileges, v23, v24) >= 0 )
+          v32 = Privileges;
+          if ( RtlUnicodeStringValidateWorker_1((PCUNICODE_STRING)Privileges, v22, v23) >= 0 )
           {
             Luid = 0LL;
-            v37 = (unsigned __int64)(unsigned __int16)v18 >> 1;
-            v38 = 0LL;
-            if ( v33 )
+            v36 = (unsigned __int64)(unsigned __int16)v17 >> 1;
+            v37 = 0LL;
+            if ( v32 )
             {
-              Luid = (_WORD *)v33->Privilege[0].Luid;
-              v38 = (unsigned __int64)LOWORD(v33->PrivilegeCount) >> 1;
+              Luid = (_WORD *)v32->Privilege[0].Luid;
+              v37 = (unsigned __int64)LOWORD(v32->PrivilegeCount) >> 1;
             }
-            if ( (unsigned __int16)v18 >= 2u )
+            if ( (unsigned __int16)v17 >= 2u )
             {
               do
               {
-                if ( !v38 )
+                if ( !v37 )
                 {
                   break;
                 }
-                --v38;
-                *v34++ = *Luid++;
-                ++v35;
                 --v37;
+                *v33++ = *Luid++;
+                ++v34;
+                --v36;
               }
-              while ( v37 );
+              while ( v36 );
             }
           }
-          v25 = 2 * v35;
-          DestinationString.Length = v25;
+          v24 = 2 * v34;
+          DestinationString.Length = v24;
         }
         if ( a4 )
         {
-          if ( (unsigned int)v25 + 2 <= (unsigned __int16)v18 )
+          if ( (unsigned int)v24 + 2 <= (unsigned __int16)v17 )
           {
-            DestinationString.Length = v25 + 2;
-            DestinationString.Buffer[(unsigned __int64)v25 >> 1] = 92;
+            DestinationString.Length = v24 + 2;
+            DestinationString.Buffer[(unsigned __int64)v24 >> 1] = 92;
           }
           RtlUnicodeStringCat(&DestinationString, SourceString);
         }
-        v26 = a7;
+        v25 = a7;
         ExFreePoolWithTag(a7->Buffer, 0);
-        *v26 = DestinationString;
+        *v25 = DestinationString;
         RtlInitUnicodeString(&DestinationString, 0LL);
-        *(_DWORD *)(v19 + 24) |= 0x10u;
+        *(_DWORD *)(v18 + 24) |= 0x10u;
         v12 = 872;
-        v27 = *(unsigned __int8 *)(v19 + 426);
-        if ( (unsigned __int8)v27 < 4u )
+        v26 = *(unsigned __int8 *)(v18 + 426);
+        if ( (unsigned __int8)v26 < 4u )
         {
-          *(_DWORD *)(v19 + 8 * v27 + 428) = 872;
-          *(_DWORD *)(v19 + 8LL * (unsigned __int8)(*(_BYTE *)(v19 + 426))++ + 432) = 66816;
+          *(_DWORD *)(v18 + 8 * v26 + 428) = 872;
+          *(_DWORD *)(v18 + 8LL * (unsigned __int8)(*(_BYTE *)(v18 + 426))++ + 432) = 66816;
         }
       }
       else
       {
         v12 = -1073741670;
-        CmpRecordParseFailure(v19, 66560, -1073741670);
+        CmpRecordParseFailure(v18, 66560, -1073741670);
       }
     }
   }
@@ -229,9 +228,9 @@ LABEL_3:
   {
     CmSiFreeMemory(Privileges);
   }
-  if ( v41[1] )
+  if ( v40[1] )
   {
-    CmSiFreeMemory(v41[1]);
+    CmSiFreeMemory(v40[1]);
   }
   return v12;
 }

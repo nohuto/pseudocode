@@ -54,7 +54,7 @@ int __fastcall KiContinuePreviousModeUser(
   int v30; // esi
   __int64 v31; // r10
   _CONTEXT_EX *v32; // rax
-  __int64 v33; // r9
+  __int64 v33; // rdx
   unsigned int Flink_high; // r12d
   unsigned int v35; // r12d
   unsigned __int8 v36; // r9
@@ -162,12 +162,12 @@ LABEL_11:
               v31 = SLODWORD(STACK[0x510]);
               v32 = (_CONTEXT_EX *)__readmsr(0x6A7u);
               ContextEx = v32;
-              v33 = *(_QWORD *)((char *)&v40 + v31 + 1232);
+              v33 = *(_QWORD *)((_BYTE *)&v40 + v31 + 1232) & 0x800LL;
               if ( (CurrentThread->MiscFlags & 0x100000) != 0 )
               {
-                if ( (v33 & 0x800) != 0 )
+                if ( v33 )
                 {
-                  result = KiVerifyContextXStateCetUEnabled(ExtendedFeature2, v32, (__int64)ExtendedFeature2, v33);
+                  result = KiVerifyContextXStateCetUEnabled(ExtendedFeature2, v32);
                   if ( result < 0 )
                   {
                     return result;
@@ -175,12 +175,12 @@ LABEL_11:
                 }
                 else
                 {
-                  *(_QWORD *)((char *)&v40 + v31 + 1232) = v33 | 0x800;
+                  *(_QWORD *)((char *)&v40 + v31 + 1232) |= 0x800uLL;
                   *ExtendedFeature2 = 1LL;
                   ExtendedFeature2[1] = v32;
                 }
               }
-              else if ( (v33 & 0x800) != 0 && (*ExtendedFeature2 || ExtendedFeature2[1]) )
+              else if ( v33 && (*ExtendedFeature2 || ExtendedFeature2[1]) )
               {
                 return -1073740278;
               }

@@ -33,7 +33,7 @@ __int64 __fastcall ChangeWindowTreeProtection(struct tagWND *a1, char a2)
 
   v20 = a1;
   v3 = 0;
-  v5 = BuildHwndList(a1, (const struct tagWND *)1, 0LL, 1);
+  v5 = BuildHwndList(a1, 1, 0LL, 1);
   if ( v5 )
   {
     v17 = 0LL;

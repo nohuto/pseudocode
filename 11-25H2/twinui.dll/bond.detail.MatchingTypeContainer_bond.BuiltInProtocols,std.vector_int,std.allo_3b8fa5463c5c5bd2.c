@@ -18,7 +18,7 @@
 // Hidden C++ exception states: #wind=3
 void __fastcall bond::detail::MatchingTypeContainer<bond::BuiltInProtocols,std::vector<int>,bond::CompactBinaryReader<bond::InputBuffer>>(
         __int64 a1,
-        unsigned int a2,
+        int a2,
         unsigned int *a3,
         unsigned int a4)
 {
@@ -35,7 +35,7 @@ void __fastcall bond::detail::MatchingTypeContainer<bond::BuiltInProtocols,std::
   v4 = a4;
   switch ( a2 )
   {
-    case 0xEu:
+    case 14:
       if ( a4 <= a3[4] - a3[6] )
       {
         v13 = a3;
@@ -60,7 +60,7 @@ void __fastcall bond::detail::MatchingTypeContainer<bond::BuiltInProtocols,std::
       }
 LABEL_17:
       bond::OutOfBoundObjectSizeException((bond *)a1);
-    case 0xFu:
+    case 15:
       if ( a4 <= a3[4] - a3[6] )
       {
         v13 = a3;
@@ -84,7 +84,7 @@ LABEL_17:
         return;
       }
       goto LABEL_17;
-    case 0x10u:
+    case 16:
       bond::detail::DeserializeElementsChecked<bond::BuiltInProtocols,std::vector<int>,int,bond::CompactBinaryReader<bond::InputBuffer>>(
         (bond *)a1,
         a3,
@@ -93,7 +93,7 @@ LABEL_17:
   }
   if ( a2 != 17 )
   {
-    bond::detail::SkipElements<bond::CompactBinaryReader<bond::InputBuffer>>(a2, (bond::InputBuffer *)a3, a4, a2);
+    bond::detail::SkipElements<bond::CompactBinaryReader<bond::InputBuffer>>(a2, (bond::InputBuffer *)a3, a4);
     return;
   }
   if ( a4 > a3[4] - a3[6] )

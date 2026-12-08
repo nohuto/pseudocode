@@ -86,7 +86,7 @@ _BOOL8 __fastcall CBitmapRenderStrategy::IsReadyToDraw(
   if ( v8 == CCompositionSurfaceBitmap::GetCurrentRenderingRealization )
   {
     v9 = 0;
-    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v24 + 3, 0LL) )
+    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v24 + 3) )
     {
       v10 = (CGlobalCompositionSurfaceInfo *)v7[3];
       v11 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *))(*(_QWORD *)v10 + 48LL);
@@ -178,12 +178,12 @@ _BOOL8 __fastcall CBitmapRenderStrategy::IsReadyToDraw(
   wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
     (__int64 *)&v21,
     (__int64)v24[2]);
-  if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v21, 0LL) )
+  if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v21) )
   {
     EnterCriticalSection((LPCRITICAL_SECTION)((char *)v21 + 16));
   }
   CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v17);
-  if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v21, 0LL) )
+  if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v21) )
   {
     LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v21 + 16));
   }

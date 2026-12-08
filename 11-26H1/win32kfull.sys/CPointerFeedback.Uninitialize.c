@@ -6,16 +6,15 @@
  *     <none>
  */
 
-void __fastcall CPointerFeedback::Uninitialize(int a1, int a2, __int64 a3)
+void __fastcall CPointerFeedback::Uninitialize(__int64 a1, __int64 a2)
 {
-  int v3; // edx
-  void *v4; // rcx
-  __int64 v5; // r8
+  __int64 v2; // rdx
+  void *v3; // rcx
 
-  v4 = *(void **)(W32GetUserSessionState(a1, a2, a3) + 37488);
-  if ( v4 )
+  v3 = *(void **)(W32GetUserSessionState(a1, a2) + 37488);
+  if ( v3 )
   {
-    Win32FreePool(v4);
+    Win32FreePool(v3);
   }
-  *(_QWORD *)(W32GetUserSessionState((_DWORD)v4, v3, v5) + 37488) = 0LL;
+  *(_QWORD *)(W32GetUserSessionState(v3, v2) + 37488) = 0LL;
 }

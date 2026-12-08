@@ -35,21 +35,21 @@ LONG __stdcall KeSetBasePriorityThread(PKTHREAD Thread, LONG Increment)
   int v14; // ecx
   int v15; // esi
   char v16; // si
-  unsigned int v17; // eax
+  int v17; // eax
   int Priority; // ecx
   unsigned __int64 updated; // rax
   struct _KPRCB *v20; // rcx
   volatile unsigned __int64 CycleTime; // rsi
   signed __int32 *SchedulerAssist; // r8
   unsigned __int64 v23; // rcx
-  unsigned __int64 *v24; // r8
+  int v24; // r8d
   _DISPATCHER_HEADER *volatile Queue; // rcx
   int v27; // ecx
   signed __int32 v28; // eax
   signed __int32 v29; // ett
   char v30; // al
   struct _SINGLE_LIST_ENTRY v31[2]; // [rsp+30h] [rbp-10h] BYREF
-  unsigned int v32; // [rsp+80h] [rbp+40h] BYREF
+  int v32; // [rsp+80h] [rbp+40h] BYREF
   int v33; // [rsp+90h] [rbp+50h] BYREF
   int v34; // [rsp+98h] [rbp+58h]
 
@@ -211,7 +211,7 @@ LONG __stdcall KeSetBasePriorityThread(PKTHREAD Thread, LONG Increment)
     {
       _interlockedbittestandreset((volatile signed __int32 *)&Thread->116 + 1, 5u);
     }
-    v24 = (unsigned __int64 *)v32;
+    v24 = v32;
     Thread->QuantumTarget = v23;
     KiSetPriorityThread((unsigned __int64)Thread, v31, v24);
   }

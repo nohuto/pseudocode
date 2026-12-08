@@ -128,7 +128,7 @@ int __fastcall PnpiBiosAddressExtendedToIoDescriptor(
     v28 = v19;
     if ( v15 )
     {
-      ACPIInitIgnoreResourceMapDescriptor(v16, v19, v15, v16);
+      ACPIInitIgnoreResourceMapDescriptor(v16, v19, v15);
       v17 = BugCheckParameter4;
       v16 = v27;
       v19 = v28;

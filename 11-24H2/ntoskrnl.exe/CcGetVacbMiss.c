@@ -238,7 +238,7 @@ __int64 *__fastcall CcGetVacbMiss(__int64 a1, __int64 a2, int a3, int a4)
     {
       ExAcquireFastMutex((PKGUARDED_MUTEX)(a1 + 288));
     }
-    v25 = KeAbPreAcquire(a1 + 104, 0LL, 0LL);
+    v25 = KeAbPreAcquire(a1 + 104, 0LL);
     v26 = v25;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 104), 0LL) )
     {

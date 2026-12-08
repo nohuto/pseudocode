@@ -18,12 +18,10 @@ __int64 __fastcall QimInspectSetQoS(__int64 a1, __int64 a2, __int64 a3)
   __int64 v5; // r9
   __int64 result; // rax
   _QWORD *Pool2; // rax
-  __int64 v8; // rdx
-  __int64 *v9; // rdx
-  __int64 v10; // rbx
-  __int64 v11; // rdx
+  __int64 *v8; // rdx
+  __int64 v9; // rbx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v13; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v11; // [rsp+70h] [rbp+8h] BYREF
 
   v3 = a1 + 632;
   v4 = *(_DWORD *)(a1 + 648);
@@ -51,8 +49,8 @@ __int64 __fastcall QimInspectSetQoS(__int64 a1, __int64 a2, __int64 a3)
       v5 = 4LL;
     }
   }
-  v13 = 0LL;
-  result = EQoSCreateQoSFlow(&v13, a2, a3, v5, a2, a3);
+  v11 = 0LL;
+  result = EQoSCreateQoSFlow(&v11, a2, a3, v5, a2, a3);
   if ( (int)result >= 0 )
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v3, &LockHandle);
@@ -67,19 +65,19 @@ __int64 __fastcall QimInspectSetQoS(__int64 a1, __int64 a2, __int64 a3)
       if ( !Pool2 )
       {
         KeReleaseInStackQueuedSpinLock(&LockHandle);
-        EQoSDeleteQoSFlow(v13, v8);
+        EQoSDeleteQoSFlow(v11);
         return 3221225495LL;
       }
       *(_OWORD *)Pool2 = 0LL;
       Pool2[2] = 0LL;
     }
-    v9 = *(__int64 **)(v3 + 24);
-    v10 = *v9;
-    *v9 = v13;
+    v8 = *(__int64 **)(v3 + 24);
+    v9 = *v8;
+    *v8 = v11;
     KeReleaseInStackQueuedSpinLock(&LockHandle);
-    if ( v10 )
+    if ( v9 )
     {
-      EQoSDereferenceQoSFlow(v10, v11);
+      EQoSDereferenceQoSFlow(v9);
     }
     return 0LL;
   }

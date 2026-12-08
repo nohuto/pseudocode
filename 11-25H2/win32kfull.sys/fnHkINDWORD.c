@@ -35,7 +35,7 @@ __int64 __fastcall fnHkINDWORD(int a1, __int64 a2, __int64 a3, __int64 a4, __int
   v14 = Destination;
   v6 = a6;
   v15 = *a6;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(40LL);
   v7 = KeUserModeCallback(40LL, (__int64)v11, 48LL, (__int64)&Source, (__int64)&v18);
   EtwTraceEndCallback(40LL);

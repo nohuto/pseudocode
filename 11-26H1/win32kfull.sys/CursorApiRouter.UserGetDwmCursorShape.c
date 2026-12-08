@@ -28,7 +28,7 @@ __int64 __fastcall CursorApiRouter::UserGetDwmCursorShape(__int64 a1, int a2, vo
       {
         if ( a4 >= (unsigned int)v10 )
         {
-          InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(0, a4, v10);
+          InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(0LL, a4, v10);
           memmove(a3, *(const void **)(a1 + 64), *(unsigned int *)(a1 + 72));
           RtlWriteULongToUser(a5, *(_DWORD *)(a1 + 72));
           Win32FreePool(*(void **)(a1 + 64));
@@ -38,19 +38,19 @@ __int64 __fastcall CursorApiRouter::UserGetDwmCursorShape(__int64 a1, int a2, vo
         else
         {
           RtlWriteULongToUser(a5, v10);
-          InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(2u, a4, *(unsigned int *)(a1 + 72));
+          InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(2LL, a4, *(unsigned int *)(a1 + 72));
           v11 = 8;
         }
       }
       else
       {
         RtlWriteULongToUser(a5, v10);
-        InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(3u, a4, *(unsigned int *)(a1 + 72));
+        InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(3LL, a4, *(unsigned int *)(a1 + 72));
       }
     }
     else
     {
-      InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(1u, a4, v10);
+      InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(1LL, a4, v10);
       v11 = 87;
     }
     W32ReleasePushLockExclusiveEx(v5, 0);
@@ -58,7 +58,7 @@ __int64 __fastcall CursorApiRouter::UserGetDwmCursorShape(__int64 a1, int a2, vo
   }
   else
   {
-    InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(4u, a4, v10);
+    InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(4LL, a4, v10);
     W32ReleasePushLockExclusiveEx(v5, 0);
     return 87LL;
   }

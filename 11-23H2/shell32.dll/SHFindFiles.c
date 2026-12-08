@@ -23,7 +23,7 @@ BOOL __stdcall SHFindFiles(LPCITEMIDLIST pidlFolder, LPCITEMIDLIST pidlSaveFile)
   {
     if ( (unsigned int)_ItemWantsFindComputer(pidlFolder) )
     {
-      return SHFindComputer((__int64)pidlFolder, (__int64)pidlSaveFile);
+      return SHFindComputer();
     }
     else if ( SHCoCreateInstance(
                 0LL,

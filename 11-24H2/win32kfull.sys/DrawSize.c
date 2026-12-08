@@ -24,7 +24,7 @@ __int64 __fastcall DrawSize(__int64 *a1, Gre::Base *a2, LONG a3, int a4)
   int v14; // edi
   int v15; // ebx
   UINT v16; // eax
-  unsigned int v17; // edi
+  LONG v17; // edi
   char v18; // dl
   char v19; // al
   UINT v20; // eax
@@ -46,7 +46,7 @@ __int64 __fastcall DrawSize(__int64 *a1, Gre::Base *a2, LONG a3, int a4)
   int v37; // [rsp+88h] [rbp-90h]
   char v38; // [rsp+B0h] [rbp-68h]
   char v39; // [rsp+B1h] [rbp-67h]
-  unsigned int v40; // [rsp+B4h] [rbp-64h]
+  LONG v40; // [rsp+B4h] [rbp-64h]
   _DWORD v41[4]; // [rsp+B8h] [rbp-60h] BYREF
   __int64 v42; // [rsp+C8h] [rbp-50h]
 

@@ -14,20 +14,18 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleSelectDeviceSetting::I
         HWND a2)
 {
   char *v2; // rbx
-  __int64 v3; // rax
-  __int64 v4; // rdx
-  const wchar_t *v5; // rax
-  const wchar_t *v6; // r8
-  __int64 v7; // rcx
+  const wchar_t *v3; // rax
+  const wchar_t *v4; // r8
+  __int64 v5; // rcx
   int updated; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   v2 = (char *)this + 216;
-  v3 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 216, a2);
-  v5 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)qword_1803A2410, v4, v3);
-  if ( !std::_Traits_equal<std::char_traits<unsigned short>>(v5, qword_1803A2420, v6, *((_QWORD *)v2 + 2)) )
+  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 216);
+  v3 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)qword_1803A2410);
+  if ( !std::_Traits_equal<std::char_traits<unsigned short>>(v3, qword_1803A2420, v4, *((_QWORD *)v2 + 2)) )
   {
-    updated = SystemSettings::Accessibility::CBrailleLogicSingleton::UpdateSelectedDevice(v7, (__int64)v2);
+    updated = SystemSettings::Accessibility::CBrailleLogicSingleton::UpdateSelectedDevice(v5, (__int64)v2);
     if ( updated < 0 )
     {
       wil::details::in1diag3::_Log_Hr(

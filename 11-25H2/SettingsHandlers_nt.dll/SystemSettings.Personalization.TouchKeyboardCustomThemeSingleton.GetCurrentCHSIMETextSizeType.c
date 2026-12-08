@@ -13,49 +13,46 @@
 __int64 SystemSettings::Personalization::TouchKeyboardCustomThemeSingleton::GetCurrentCHSIMETextSizeType()
 {
   unsigned int v0; // ebx
-  __int64 v1; // r8
-  wchar_t **v2; // rdx
-  wchar_t **v3; // r11
-  _QWORD *v4; // rax
-  _QWORD *v5; // rdx
-  unsigned int v6; // r8d
-  __int64 v7; // r10
-  int v8; // r9d
-  int v9; // ecx
-  void *v11[4]; // [rsp+20h] [rbp-38h] BYREF
+  wchar_t **v1; // rdx
+  wchar_t **v2; // r11
+  _QWORD *v3; // rax
+  _QWORD *v4; // rdx
+  unsigned int v5; // r8d
+  __int64 v6; // r10
+  int v7; // r9d
+  int v8; // ecx
+  void *v10[4]; // [rsp+20h] [rbp-38h] BYREF
 
   v0 = 0;
   if ( !*((_BYTE *)qword_180420308 + 210) )
   {
     return SystemSettings::Personalization::GetCurrentCHSIMETextSizeTypeUnvalidated();
   }
-  std::wstring::wstring(v11, *((_WORD **)qword_180420308 + 22));
-  v1 = 0LL;
-  v2 = off_1803328B8;
-  v3 = &off_1803328F8;
-  while ( (__int64)v2 < (__int64)v3 )
+  std::wstring::wstring(v10, *((_WORD **)qword_180420308 + 22));
+  v1 = off_1803328B8;
+  v2 = &off_1803328F8;
+  while ( (__int64)v1 < (__int64)v2 )
   {
-    v4 = std::wstring::c_str(v11, v2, v1);
-    v7 = *v5 - (_QWORD)v4;
+    v3 = std::wstring::c_str(v10);
+    v6 = *v4 - (_QWORD)v3;
     do
     {
-      v8 = *(unsigned __int16 *)((char *)v4 + v7);
-      v9 = *(unsigned __int16 *)v4 - v8;
-      if ( v9 )
+      v7 = *(unsigned __int16 *)((char *)v3 + v6);
+      v8 = *(unsigned __int16 *)v3 - v7;
+      if ( v8 )
       {
         break;
       }
-      v4 = (_QWORD *)((char *)v4 + 2);
+      v3 = (_QWORD *)((char *)v3 + 2);
     }
-    while ( v8 );
-    if ( !v9 )
+    while ( v7 );
+    if ( !v8 )
     {
-      v0 = v6;
+      v0 = v5;
       break;
     }
-    v1 = v6 + 1;
-    v2 = (wchar_t **)(v5 + 2);
+    v1 = (wchar_t **)(v4 + 2);
   }
-  std::wstring::_Tidy_deallocate(v11);
+  std::wstring::_Tidy_deallocate(v10);
   return v0;
 }

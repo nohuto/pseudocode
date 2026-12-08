@@ -9,29 +9,28 @@
 struct tagHID_PAGEONLY_REQUEST *__fastcall AllocateAndLinkHidPageOnlyRequest(__int16 a1)
 {
   struct tagHID_PAGEONLY_REQUEST *result; // rax
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
-  struct tagHID_PAGEONLY_REQUEST *v6; // rbx
-  __int64 v7; // rax
-  __int64 v8; // rcx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  struct tagHID_PAGEONLY_REQUEST *v5; // rbx
+  __int64 v6; // rax
+  __int64 v7; // rcx
 
   result = (struct tagHID_PAGEONLY_REQUEST *)Win32AllocPoolZInit(24LL, 1919447893LL);
-  v6 = result;
+  v5 = result;
   if ( result )
   {
     *((_WORD *)result + 8) = a1;
-    v7 = W32GetUserSessionState(v4, v3, v5) + 200;
-    v8 = *(_QWORD *)v7;
-    if ( *(_QWORD *)(*(_QWORD *)v7 + 8LL) != v7 )
+    v6 = W32GetUserSessionState(v4, v3) + 200;
+    v7 = *(_QWORD *)v6;
+    if ( *(_QWORD *)(*(_QWORD *)v6 + 8LL) != v6 )
     {
       __fastfail(3u);
     }
-    *((_QWORD *)v6 + 1) = v7;
-    *(_QWORD *)v6 = v8;
-    *(_QWORD *)(v8 + 8) = v6;
-    *(_QWORD *)v7 = v6;
-    return v6;
+    *((_QWORD *)v5 + 1) = v6;
+    *(_QWORD *)v5 = v7;
+    *(_QWORD *)(v7 + 8) = v5;
+    *(_QWORD *)v6 = v5;
+    return v5;
   }
   return result;
 }

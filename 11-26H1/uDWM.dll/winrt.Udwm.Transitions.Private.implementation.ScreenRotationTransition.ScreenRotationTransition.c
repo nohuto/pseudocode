@@ -9,36 +9,30 @@
  */
 
 __int64 __fastcall winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition::ScreenRotationTransition(
-        winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition *this,
-        __int64 a2,
-        __int64 a3)
+        winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition *this)
 {
-  __int64 v3; // r9
-  __int64 v4; // r9
+  __int64 v1; // r9
+  __int64 v2; // r9
   __int64 result; // rax
 
-  winrt::impl::producers_base<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,std::tuple<winrt::Udwm::Transitions::Private::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition>>::producers_base<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,std::tuple<winrt::Udwm::Transitions::Private::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition>>(
-    (_QWORD *)this + 2,
-    a2,
-    a3,
-    (__int64)this);
+  winrt::impl::producers_base<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,std::tuple<winrt::Udwm::Transitions::Private::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition>>::producers_base<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,std::tuple<winrt::Udwm::Transitions::Private::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition>>((_QWORD *)this + 2);
   _InterlockedIncrement((volatile signed __int32 *)winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>((__int64)&`winrt::get_module_lock'::`2'::s_lock));
-  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v3 + 8));
-  *(_QWORD *)(v4 + 32) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition>::`vftable'{for `IAnimationListener'};
-  *(_QWORD *)v4 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition>::`vftable'{for `winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition_base<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,>'};
-  *(_QWORD *)(v4 + 40) = 0LL;
-  *(_QWORD *)(v4 + 48) = 0LL;
-  *(_QWORD *)(v4 + 56) = 0LL;
-  *(_QWORD *)(v4 + 64) = 0LL;
-  *(_DWORD *)(v4 + 72) = -1;
-  *(_DWORD *)(v4 + 76) = -1;
-  result = v4;
-  *(_WORD *)(v4 + 80) = 0;
-  *(_BYTE *)(v4 + 82) = 0;
-  *(_DWORD *)(v4 + 84) = 0;
-  *(_QWORD *)(v4 + 88) = 0LL;
-  *(_QWORD *)(v4 + 96) = 0LL;
-  *(_QWORD *)(v4 + 104) = 0LL;
-  *(_DWORD *)(v4 + 112) = 0;
+  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v1 + 8));
+  *(_QWORD *)(v2 + 32) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition>::`vftable'{for `IAnimationListener'};
+  *(_QWORD *)v2 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition>::`vftable'{for `winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition_base<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,>'};
+  *(_QWORD *)(v2 + 40) = 0LL;
+  *(_QWORD *)(v2 + 48) = 0LL;
+  *(_QWORD *)(v2 + 56) = 0LL;
+  *(_QWORD *)(v2 + 64) = 0LL;
+  *(_DWORD *)(v2 + 72) = -1;
+  *(_DWORD *)(v2 + 76) = -1;
+  result = v2;
+  *(_WORD *)(v2 + 80) = 0;
+  *(_BYTE *)(v2 + 82) = 0;
+  *(_DWORD *)(v2 + 84) = 0;
+  *(_QWORD *)(v2 + 88) = 0LL;
+  *(_QWORD *)(v2 + 96) = 0LL;
+  *(_QWORD *)(v2 + 104) = 0LL;
+  *(_DWORD *)(v2 + 112) = 0;
   return result;
 }

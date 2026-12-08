@@ -53,48 +53,42 @@ __int64 __fastcall xxxSetWindowStyle(struct tagWND *a1, int a2, int a3)
   __int64 v13; // rdx
   __int64 CurrentProcessWin32Process; // rax
   __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rcx
-  int v19; // ecx
-  int v20; // edx
-  struct tagWND *v21; // rcx
-  int v22; // r10d
-  __int64 v23; // r11
-  char v24; // r14
-  int v25; // r10d
-  __int64 v26; // r11
-  int v27; // r15d
-  __int64 v28; // r8
-  unsigned int v29; // edx
-  int v30; // ebx
-  unsigned int v31; // r10d
-  unsigned int v32; // ecx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  unsigned int v35; // ebx
-  int v36; // ecx
-  int v37; // edx
-  __int64 v38; // r15
-  int v39; // ebx
-  int v40; // esi
-  int v41; // ecx
-  unsigned int v42; // edx
-  int v43; // eax
-  unsigned __int16 v44; // r10
-  __int64 v45; // rdx
-  __int64 v46; // rbx
-  __int64 v47; // rdx
-  __int64 v48; // rcx
-  void *v49; // rax
-  __int64 v50; // r8
-  __int64 v51; // r9
-  unsigned int v52; // ecx
-  unsigned int v53; // [rsp+90h] [rbp+40h]
-  bool v55; // [rsp+98h] [rbp+48h]
-  unsigned int v56; // [rsp+A0h] [rbp+50h]
-  unsigned int v57; // [rsp+A0h] [rbp+50h]
-  unsigned int v58; // [rsp+A0h] [rbp+50h]
+  __int64 v16; // rcx
+  int v17; // ecx
+  int v18; // edx
+  struct tagWND *v19; // rcx
+  int v20; // r10d
+  __int64 v21; // r11
+  char v22; // r14
+  int v23; // r10d
+  __int64 v24; // r11
+  int v25; // r15d
+  __int64 v26; // r8
+  unsigned int v27; // edx
+  int v28; // ebx
+  unsigned int v29; // r10d
+  unsigned int v30; // ecx
+  unsigned int v31; // ebx
+  int v32; // ecx
+  int v33; // edx
+  __int64 v34; // r15
+  int v35; // ebx
+  int v36; // esi
+  int v37; // ecx
+  unsigned int v38; // edx
+  int v39; // eax
+  unsigned __int16 v40; // r10
+  __int64 v41; // rdx
+  __int64 v42; // rbx
+  __int64 v43; // rdx
+  __int64 v44; // rcx
+  void *v45; // rax
+  unsigned int v46; // ecx
+  unsigned int v47; // [rsp+90h] [rbp+40h]
+  bool v49; // [rsp+98h] [rbp+48h]
+  unsigned int v50; // [rsp+A0h] [rbp+50h]
+  unsigned int v51; // [rsp+A0h] [rbp+50h]
+  unsigned int v52; // [rsp+A0h] [rbp+50h]
 
   v4 = 0;
   v6 = 0;
@@ -102,7 +96,7 @@ __int64 __fastcall xxxSetWindowStyle(struct tagWND *a1, int a2, int a3)
   v8 = (*(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL) & 0x2000000) != 0 ? 8 : 0;
   v9 = (*(_DWORD *)(*((_QWORD *)a1 + 5) + 28LL) & 0x10000000) != 0;
   v10 = (_DWORD *)*((_QWORD *)a1 + 5);
-  v56 = v8 & 0xFFFFFFFB | (v9 ? 4 : 0);
+  v50 = v8 & 0xFFFFFFFB | (v9 ? 4 : 0);
   if ( a2 == -16 )
   {
     v11 = v10[7];
@@ -120,8 +114,8 @@ __int64 __fastcall xxxSetWindowStyle(struct tagWND *a1, int a2, int a3)
   {
     return v11;
   }
-  v53 = v11;
-  v55 = IsTrayWindow(a1, 1);
+  v47 = v11;
+  v49 = IsTrayWindow(a1, 1);
   if ( a2 == -16 )
   {
     CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
@@ -130,53 +124,54 @@ __int64 __fastcall xxxSetWindowStyle(struct tagWND *a1, int a2, int a3)
       v15 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
       CurrentProcessWin32Process &= v15;
     }
-    v18 = *((_QWORD *)a1 + 2);
-    if ( CurrentProcessWin32Process != *(_QWORD *)(v18 + 456)
-      && *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v18, v15, v16, v17) + 21040) + 870LL) == *(_WORD *)(*(_QWORD *)(*((_QWORD *)a1 + 17) + 8LL) + 2LL)
+    v16 = *((_QWORD *)a1 + 2);
+    if ( CurrentProcessWin32Process != *(_QWORD *)(v16 + 456)
+      && *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v16, v15) + 21040) + 870LL) == *(_WORD *)(*(_QWORD *)(*((_QWORD *)a1 + 17) + 8LL)
+                                                                                               + 2LL)
       && (v11 & 0x20) != 0
       && (a3 & 0x20) == 0 )
     {
-      v19 = 5;
+      v17 = 5;
 LABEL_81:
-      UserSetLastError(v19);
+      UserSetLastError(v17);
       return 0LL;
     }
     if ( *((_QWORD *)a1 + 13) == GetDesktopWindow((__int64)a1) )
     {
-      v22 |= 0x4000000u;
-      a3 = v22;
+      v20 |= 0x4000000u;
+      a3 = v20;
     }
-    if ( ((v20 ^ v22) & 0x6000000) != 0 )
+    if ( ((v18 ^ v20) & 0x6000000) != 0 )
     {
-      zzzLockDisplayAreaAndInvalidateDCCache(v21, 1LL, 0LL);
-      v22 = a3;
+      zzzLockDisplayAreaAndInvalidateDCCache(v19, 1LL, 0LL);
+      v20 = a3;
     }
-    v23 = *((_QWORD *)a1 + 5);
-    if ( (*(_BYTE *)(v23 + 31) & 0x60) == 0x20 && (*(_BYTE *)(v23 + 16) & 8) == 0 && (v22 & 0x20000000) == 0 )
+    v21 = *((_QWORD *)a1 + 5);
+    if ( (*(_BYTE *)(v21 + 31) & 0x60) == 0x20 && (*(_BYTE *)(v21 + 16) & 8) == 0 && (v20 & 0x20000000) == 0 )
     {
-      a3 = v22 | 0x20000000;
+      a3 = v20 | 0x20000000;
     }
-    v24 = *(_BYTE *)(v23 + 31) & 0xC0;
-    v27 = VisWindow(a1);
-    if ( v55 && (unsigned int)IsWindowVisible((__int64)a1) )
+    v22 = *(_BYTE *)(v21 + 31) & 0xC0;
+    v25 = VisWindow(a1);
+    if ( v49 && (unsigned int)IsWindowVisible((__int64)a1) )
     {
       v4 = 1;
     }
-    *(_DWORD *)(v26 + 28) = v25;
-    v28 = *((_QWORD *)a1 + 5);
-    v29 = *(_DWORD *)(v28 + 24) | 0x800;
-    if ( (*(_DWORD *)(v28 + 28) & 0x10000000) == 0 )
+    *(_DWORD *)(v24 + 28) = v23;
+    v26 = *((_QWORD *)a1 + 5);
+    v27 = *(_DWORD *)(v26 + 24) | 0x800;
+    if ( (*(_DWORD *)(v26 + 28) & 0x10000000) == 0 )
     {
-      v29 = *(_DWORD *)(v28 + 24) & 0xFFFFF7FF;
+      v27 = *(_DWORD *)(v26 + 24) & 0xFFFFF7FF;
     }
-    *(_DWORD *)(v28 + 24) = v29;
-    v30 = VisWindow(a1);
-    v57 = v56 & 0xFFFFFFFC | (v31 >> 28) & 1 | ((*(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL) & 0x2000000) != 0 ? 2 : 0);
-    CheckWindowChildnessChanged(a1, v24 == 64);
-    funcs_1401B69F8[v57](a1);
-    if ( v27 != v30 )
+    *(_DWORD *)(v26 + 24) = v27;
+    v28 = VisWindow(a1);
+    v51 = v50 & 0xFFFFFFFC | (v29 >> 28) & 1 | ((*(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL) & 0x2000000) != 0 ? 2 : 0);
+    CheckWindowChildnessChanged(a1, v22 == 64);
+    funcs_1401B69F8[v51](a1);
+    if ( v25 != v28 )
     {
-      if ( v27 )
+      if ( v25 )
       {
         DecVisWindows(a1);
       }
@@ -192,31 +187,31 @@ LABEL_81:
     tagWND::ComputeDominantState((__int64)a1);
     if ( IsTrayWindow(a1, 1) && v4 != (unsigned int)IsWindowVisible((__int64)a1) )
     {
-      v32 = 22;
+      v30 = 22;
       if ( !v4 )
       {
-        v32 = 17;
+        v30 = 17;
       }
-      PostIAMShellHookMessage(v32, *(_QWORD *)a1);
+      PostIAMShellHookMessage(v30, *(_QWORD *)a1);
     }
 LABEL_68:
-    v43 = NeedsWindowEdge(*(_DWORD *)(*((_QWORD *)a1 + 5) + 28LL), *(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL), 1u);
-    SetOrClrWF(v43 != 0, a1, v44, 0);
+    v39 = NeedsWindowEdge(*(_DWORD *)(*((_QWORD *)a1 + 5) + 28LL), *(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL), 1u);
+    SetOrClrWF(v39 != 0, a1, v40, 0);
     if ( (unsigned int)IsWindowDesktopComposed((__int64)a1) )
     {
-      DirtyVisRgnTrackers(a1, v45);
-      v46 = *(_QWORD *)a1;
-      v49 = (void *)ReferenceDwmApiPort(v48, v47);
-      DwmAsyncChildStyleChange(v49, v46, a2, a3);
-      WindowMargins::CheckForChanges(a1, 1LL, v50, v51);
+      DirtyVisRgnTrackers(a1, v41);
+      v42 = *(_QWORD *)a1;
+      v45 = (void *)ReferenceDwmApiPort(v44, v43);
+      DwmAsyncChildStyleChange(v45, v42, a2, a3);
+      WindowMargins::CheckForChanges(a1, 1LL);
     }
-    if ( v55 == IsTrayWindow(a1, 1) )
+    if ( v49 == IsTrayWindow(a1, 1) )
     {
       goto LABEL_79;
     }
-    if ( v55 )
+    if ( v49 )
     {
-      v52 = 18;
+      v46 = 18;
     }
     else
     {
@@ -224,32 +219,32 @@ LABEL_68:
       {
 LABEL_79:
         xxxSendTransformableMessageTimeout(a1, 0x7Du, 0, 0, 0LL, 1, 1);
-        return v53;
+        return v47;
       }
-      v52 = 17;
+      v46 = 17;
     }
-    PostIAMShellHookMessage(v52, *(_QWORD *)a1);
+    PostIAMShellHookMessage(v46, *(_QWORD *)a1);
     goto LABEL_79;
   }
   if ( (GetAppCompatFlags2(1024LL, v13) & 4) != 0 )
   {
-    v35 = a3 & 0x777FF;
+    v31 = a3 & 0x777FF;
   }
   else
   {
-    v35 = a3 & 0xA7F77FF;
+    v31 = a3 & 0xA7F77FF;
   }
-  v36 = v53 & 8;
-  a3 = v35;
-  if ( v36 != (v35 & 8) )
+  v32 = v47 & 8;
+  a3 = v31;
+  if ( v32 != (v31 & 8) )
   {
-    v35 = v36 | v35 & 0xFFFFFFF7;
-    a3 = v35;
+    v31 = v32 | v31 & 0xFFFFFFF7;
+    a3 = v31;
   }
-  v37 = v35 & 0x80000;
+  v33 = v31 & 0x80000;
   if ( (((~(unsigned __int8)*(_DWORD *)(*((_QWORD *)a1 + 5) + 232LL) & 2) << 18) & *(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL)) != 0 )
   {
-    if ( v37 )
+    if ( v33 )
     {
       goto LABEL_52;
     }
@@ -261,7 +256,7 @@ LABEL_79:
   }
   else
   {
-    if ( !v37 )
+    if ( !v33 )
     {
       goto LABEL_52;
     }
@@ -270,49 +265,49 @@ LABEL_79:
       return 0LL;
     }
   }
-  v35 = a3;
+  v31 = a3;
 LABEL_52:
-  v38 = *((_QWORD *)a1 + 5);
-  if ( ((*(_DWORD *)(v38 + 24) & 0x200000) != 0) != ((v35 >> 21) & 1)
-    || (*(_DWORD *)(v38 + 24) & 0x200000) != 0 && (v35 & 0x2000000) != 0 )
+  v34 = *((_QWORD *)a1 + 5);
+  if ( ((*(_DWORD *)(v34 + 24) & 0x200000) != 0) != ((v31 >> 21) & 1)
+    || (*(_DWORD *)(v34 + 24) & 0x200000) != 0 && (v31 & 0x2000000) != 0 )
   {
-    v19 = 87;
+    v17 = 87;
     goto LABEL_81;
   }
-  v39 = v35 & 0x2000000;
-  v40 = *(_DWORD *)(v38 + 24) & 0x2000000;
-  if ( !v40 && v39 && GetStyleWindow(*((_QWORD *)a1 + 13), 2818) )
+  v35 = v31 & 0x2000000;
+  v36 = *(_DWORD *)(v34 + 24) & 0x2000000;
+  if ( !v36 && v35 && GetStyleWindow(*((_QWORD *)a1 + 13), 2818) )
   {
     return 0LL;
   }
-  v58 = (*(_DWORD *)(v38 + 28) >> 28) & 1 | v56 & 0xFFFFFFFC | (v39 != 0 ? 2 : 0);
-  if ( v40 )
+  v52 = (*(_DWORD *)(v34 + 28) >> 28) & 1 | v50 & 0xFFFFFFFC | (v35 != 0 ? 2 : 0);
+  if ( v36 )
   {
-    if ( !v39 )
+    if ( !v35 )
     {
-      UnsetRedirectedWindow(a1, 2LL, v33, v34);
+      UnsetRedirectedWindow(a1, 2LL);
       SetOrClrWF(0, a1, 0xB02u, 0);
     }
     goto LABEL_61;
   }
-  if ( !v39 )
+  if ( !v35 )
   {
 LABEL_61:
-    funcs_1401B69F8[v58](a1);
+    funcs_1401B69F8[v52](a1);
     if ( v6 )
     {
       xxxTurnOffCompositing((struct tagWND **)a1, 1LL);
     }
     *(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL) = a3 & 0xFDF7FFFF | *(_DWORD *)(*((_QWORD *)a1 + 5) + 24LL) & 0xF7888800;
-    v41 = a3;
-    v42 = v53;
-    if ( ((v53 ^ a3) & 0x407000) != 0 )
+    v37 = a3;
+    v38 = v47;
+    if ( ((v47 ^ a3) & 0x407000) != 0 )
     {
       xxxSetWindowPos(a1, 0, 0, 55);
-      v41 = a3;
-      v42 = v53;
+      v37 = a3;
+      v38 = v47;
     }
-    if ( ((v42 ^ v41) & 0x80000) != 0 && v7 )
+    if ( ((v38 ^ v37) & 0x80000) != 0 && v7 )
     {
       xxxRedrawWindow(a1, 0LL, 0LL, 1157LL);
     }

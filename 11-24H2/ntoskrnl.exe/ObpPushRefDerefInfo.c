@@ -41,7 +41,7 @@ void __fastcall ObpPushRefDerefInfo(
   v22 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v11 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL, 0LL);
+  v11 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL);
   v12 = _interlockedbittestandset64((volatile signed __int32 *)&ObpStackTraceLock, 0LL);
   v13 = v11;
   if ( v12 )

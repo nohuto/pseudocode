@@ -17,7 +17,7 @@ __int64 __fastcall std::operator+<unsigned short>(__int64 a1, __int64 a2, __int6
 {
   void **v4; // rax
 
-  v4 = std::wstring::append(a2, a3, a3);
+  v4 = std::wstring::append(a2, a3);
   std::wstring::wstring(a1, (__int64)v4);
   return a1;
 }

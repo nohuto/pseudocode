@@ -30,10 +30,7 @@ __int64 __fastcall COperationStatusTile::_CancelCore(__int64 a1, int a2)
   {
     v5 = a1;
     _InterlockedIncrement((volatile signed __int32 *)(a1 + 64));
-    if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation(
-            (__int64)&v5,
-            (unsigned int)(1 - a2),
-            7 - (unsigned int)(a2 != 1)) )
+    if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v5) )
     {
       if ( *(_DWORD *)(a1 + 208) == 2 )
       {

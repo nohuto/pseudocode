@@ -47,7 +47,7 @@ void __fastcall lambda_2b601edba18b4fdf43345f97c13ddcab___ResumeCoro_1::operator
                a1 + 72,
                (__int64)v1);
         *(_QWORD *)(a1 + 56) = v3;
-        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v3) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_6;
         }

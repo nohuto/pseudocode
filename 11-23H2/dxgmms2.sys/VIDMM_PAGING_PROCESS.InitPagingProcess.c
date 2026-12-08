@@ -19,11 +19,9 @@ __int64 __fastcall VIDMM_PAGING_PROCESS::InitPagingProcess(VIDMM_PAGING_PROCESS 
   void *KmdProcessHandle; // rax
   __int64 v7; // rcx
   __int64 v8; // rdx
-  __int64 v10; // rbx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  const wchar_t *v13; // r9
-  __int64 v14; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // rdx
 
   v2 = g_pVidMmSystemProcess;
   *((_QWORD *)this + 2) = a2;
@@ -38,9 +36,7 @@ __int64 __fastcall VIDMM_PAGING_PROCESS::InitPagingProcess(VIDMM_PAGING_PROCESS 
   {
     if ( (int)VIDMM_DEVICE::Init(v5, 1, 0LL) < 0 )
     {
-      v10 = 8413LL;
       WdLogSingleEntry1(1LL, 8413LL);
-      v13 = L"pVidMmDevice->Init failed";
     }
     else
     {
@@ -70,21 +66,17 @@ __int64 __fastcall VIDMM_PAGING_PROCESS::InitPagingProcess(VIDMM_PAGING_PROCESS 
         *((_BYTE *)a2 + 40936) |= 0x80u;
         return 0LL;
       }
-      v10 = 8434LL;
       WdLogSingleEntry1(1LL, 8434LL);
-      v13 = L"Failed to open adapter on Paging Process.\n";
     }
-    v14 = 0x40000LL;
+    v12 = 0x40000LL;
   }
   else
   {
     _InterlockedIncrement(&dword_1C0076810);
-    v10 = 8406LL;
     WdLogSingleEntry1(6LL, 8406LL);
-    v13 = L"Couldn't allocate memory for VidMmDevice.";
-    v14 = 262145LL;
+    v12 = 262145LL;
   }
-  DxgkLogInternalTriageEvent(v11, v14, v12, (__int64)v13, v10, 0LL, 0LL, 0LL);
+  DxgkLogInternalTriageEvent(v10, v12, v11);
   VIDMM_PAGING_PROCESS::DestroyPagingProcess(this);
   return 3221225473LL;
 }

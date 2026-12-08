@@ -71,7 +71,7 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
   unsigned int v45; // eax
   _MDL *Pool2; // rax
   __int64 v47; // rax
-  __int64 (*v48)(__int64, ...); // rax
+  __int64 (__fastcall *v48)(__int64); // rax
   int v49; // eax
   volatile signed __int64 *v50; // rcx
   __int64 v51; // rbx
@@ -127,7 +127,7 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
     v73[1] = a9;
     v47 = *(_QWORD *)(a4 + 48);
     v73[3] = 0LL;
-    v48 = *(__int64 (**)(__int64, ...))(v47 + 80);
+    v48 = *(__int64 (__fastcall **)(__int64))(v47 + 80);
     v49 = v48 == IpNlpQueryPathInformation ? IpNlpQueryPathInformation((__int64)v73) : v48((__int64)v73);
     v17 = v49;
     if ( v49 >= 0 )

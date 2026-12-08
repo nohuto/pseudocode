@@ -35,40 +35,39 @@ __int64 __fastcall AslpFileQueryExportName(char *Destination, __int64 a2)
   __int64 v16; // r11
   unsigned int v17; // eax
   volatile void *v18; // r14
-  __int64 v19; // rdx
-  const char *v20; // r9
-  __int64 v21; // r8
-  __int64 v22; // rcx
-  __int64 v23; // rax
-  size_t v24; // rbx
-  char *v25; // rsi
-  void *v27; // [rsp+40h] [rbp-78h] BYREF
-  __int64 v28; // [rsp+48h] [rbp-70h]
-  __int64 v29; // [rsp+50h] [rbp-68h] BYREF
-  __int64 v30; // [rsp+58h] [rbp-60h]
-  __int128 v31; // [rsp+60h] [rbp-58h] BYREF
-  volatile void *v32; // [rsp+70h] [rbp-48h] BYREF
-  __int64 v33; // [rsp+78h] [rbp-40h]
+  const char *v19; // r9
+  __int64 v20; // r8
+  __int64 v21; // rcx
+  __int64 v22; // rax
+  size_t v23; // rbx
+  char *v24; // rsi
+  void *v26; // [rsp+40h] [rbp-78h] BYREF
+  __int64 v27; // [rsp+48h] [rbp-70h]
+  __int64 v28; // [rsp+50h] [rbp-68h] BYREF
+  __int64 v29; // [rsp+58h] [rbp-60h]
+  __int128 v30; // [rsp+60h] [rbp-58h] BYREF
+  volatile void *v31; // [rsp+70h] [rbp-48h] BYREF
+  __int64 v32; // [rsp+78h] [rbp-40h]
   void *Address; // [rsp+C0h] [rbp+8h] BYREF
 
-  v31 = 0LL;
+  v30 = 0LL;
   Address = 0LL;
-  AslpMemorySpanInitViewFromFileMapping(&v31, a2);
+  AslpMemorySpanInitViewFromFileMapping(&v30, a2);
+  v26 = 0LL;
   v27 = 0LL;
   v28 = 0LL;
   v29 = 0LL;
-  v30 = 0LL;
+  v31 = 0LL;
   v32 = 0LL;
-  v33 = 0LL;
   *Destination = 0;
   ImageNtHeader = AslpFileGetImageNtHeader(&Address, v4);
   v6 = ImageNtHeader;
   if ( ImageNtHeader >= 0 )
   {
     v9 = (unsigned __int16 *)Address;
-    v27 = Address;
-    v28 = 264LL;
-    if ( !AslpMemorySpanCheckBounds((unsigned __int64 *)&v27, (unsigned __int64 *)&v31) )
+    v26 = Address;
+    v27 = 264LL;
+    if ( !AslpMemorySpanCheckBounds((unsigned __int64 *)&v26, (unsigned __int64 *)&v30) )
     {
       AslLogCallPrintf(1LL, (__int64)"AslpFileQueryExportName", 4466LL, (__int64)"Image too small to be a valid PE");
       return (unsigned int)-1073741701;
@@ -111,9 +110,9 @@ __int64 __fastcall AslpFileQueryExportName(char *Destination, __int64 a2)
       ULongFromUser = *v12;
       v15 = *v13;
     }
-    v29 = AslpImageRvaToVa(v9, a2, ULongFromUser);
-    v30 = v15;
-    if ( !AslpMemorySpanCheckBounds((unsigned __int64 *)&v29, (unsigned __int64 *)&v31) )
+    v28 = AslpImageRvaToVa(v9, a2, ULongFromUser);
+    v29 = v15;
+    if ( !AslpMemorySpanCheckBounds((unsigned __int64 *)&v28, (unsigned __int64 *)&v30) )
     {
       if ( !v15 && !v16 )
       {
@@ -135,40 +134,40 @@ __int64 __fastcall AslpFileQueryExportName(char *Destination, __int64 a2)
       v17 = *(_DWORD *)(v16 + 12);
     }
     v18 = (volatile void *)AslpImageRvaToVa(v9, a2, v17);
-    v32 = v18;
-    v33 = 256LL;
-    if ( !AslpMemorySpanCheckBounds((unsigned __int64 *)&v32, (unsigned __int64 *)&v31) )
+    v31 = v18;
+    v32 = 256LL;
+    if ( !AslpMemorySpanCheckBounds((unsigned __int64 *)&v31, (unsigned __int64 *)&v30) )
     {
       v6 = -1073741701;
-      v20 = "Export name pointer out of bounds or invalid image format";
-      v21 = 4546LL;
-      v22 = 2LL;
+      v19 = "Export name pointer out of bounds or invalid image format";
+      v20 = 4546LL;
+      v21 = 2LL;
 LABEL_27:
-      AslLogCallPrintf(v22, (__int64)"AslpFileQueryExportName", v21, (__int64)v20);
+      AslLogCallPrintf(v21, (__int64)"AslpFileQueryExportName", v20, (__int64)v19);
       return v6;
     }
     if ( IsUserAddress )
     {
-      v23 = RtlStringLengthFromUser((__int64)v18, v19);
-      v24 = v23;
-      if ( (unsigned __int64)(v23 + 1) > 0x100 )
+      v22 = RtlStringLengthFromUser((__int64)v18);
+      v23 = v22;
+      if ( (unsigned __int64)(v22 + 1) > 0x100 )
       {
         v6 = -2147483643;
-        v20 = "Export name too long";
-        v21 = 4555LL;
-        v22 = 1LL;
+        v19 = "Export name too long";
+        v20 = 4555LL;
+        v21 = 1LL;
         goto LABEL_27;
       }
-      v25 = &Destination[v23];
+      v24 = &Destination[v22];
       if ( MmIsUserAddress(Destination) )
       {
-        RtlCopyToUserFromUser(Destination, v18, v24);
-        RtlWriteUCharToUser(v25, 0);
+        RtlCopyToUserFromUser(Destination, v18, v23);
+        RtlWriteUCharToUser(v24, 0);
       }
       else
       {
-        RtlCopyFromUser(Destination, v18, v24);
-        *v25 = 0;
+        RtlCopyFromUser(Destination, v18, v23);
+        *v24 = 0;
       }
     }
     else

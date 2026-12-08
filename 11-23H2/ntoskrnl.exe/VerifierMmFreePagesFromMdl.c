@@ -19,7 +19,7 @@ __int64 __fastcall VerifierMmFreePagesFromMdl(__int64 a1)
   v4 = -(__int64)*(unsigned int *)(a1 + 40);
   if ( (MmVerifierData & 0x1000) != 0 )
   {
-    ViTargetAddToCounter(retaddr, 232LL, 0xF0u, v4);
+    ViTargetAddToCounter(retaddr, 0xE8u, 0xF0u, v4);
   }
   return ((__int64 (__fastcall *)(__int64, __int64, __int64, unsigned __int64))pXdvMmFreePagesFromMdl)(a1, v2, v3, v4);
 }

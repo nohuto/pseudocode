@@ -23,7 +23,7 @@ void __fastcall FreeHook(struct tagHOOK *a1)
 {
   int v2; // eax
   struct tagTHREADINFO *v3; // rcx
-  __int64 v4; // rdx
+  int v4; // edx
   int v5; // esi
   _BYTE *v6; // rdi
   tagDomLock *v7; // rcx
@@ -67,7 +67,7 @@ LABEL_36:
   if ( (v2 & 0x80u) == 0 )
   {
     v3 = (struct tagTHREADINFO *)*((_QWORD *)a1 + 9);
-    v4 = *((unsigned int *)a1 + 12);
+    v4 = *((_DWORD *)a1 + 12);
     *((_DWORD *)a1 + 16) = v2 | 0x80;
     if ( !v3 )
     {

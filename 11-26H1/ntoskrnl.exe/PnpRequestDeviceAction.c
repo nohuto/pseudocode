@@ -194,7 +194,7 @@ LABEL_18:
     PnpEnumerationInProgress = 1;
     KeResetEvent(&PnpEnumerationLock);
     KeReleaseSpinLock(&PnpSpinLock, v20);
-    PnpDeviceActionWorker(0LL);
+    PnpDeviceActionWorker();
   }
   else if ( PnpEnumerationInProgress || !PnPBootDriversLoaded )
   {

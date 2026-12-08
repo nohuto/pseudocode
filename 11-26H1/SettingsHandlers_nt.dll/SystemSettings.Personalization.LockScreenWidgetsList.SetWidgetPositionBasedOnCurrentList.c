@@ -47,7 +47,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::SetWidge
           &v7,
           v8);
         v3 = std::to_wstring((__int64)v11, (signed int)v5);
-        v8[0] = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v3, v3);
+        v8[0] = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v3);
         v8[1] = *(_QWORD *)(v4 + 16);
         v9[0] = *(_QWORD *)winrt::hstring::hstring((winrt::hstring *)&v5, (__int64)v8);
         winrt::param::hstring::hstring((winrt::param::hstring *)v10, L"position");

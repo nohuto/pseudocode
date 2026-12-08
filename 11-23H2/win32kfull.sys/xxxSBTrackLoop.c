@@ -20,19 +20,17 @@ void __fastcall xxxSBTrackLoop(struct tagWND *a1, __int64 a2, struct tagSBCALC *
   struct tagWND *v8; // rdx
   int v9; // ecx
   unsigned int v10; // r8d
-  __int64 v11; // r8
-  __int64 v12; // rdx
-  unsigned int v13; // eax
-  __int64 v14; // r9
-  void (__fastcall *v15)(struct tagWND *, _QWORD, _QWORD, __int64, struct tagSBCALC *); // r10
-  __int64 v16; // rdx
-  __int128 v17; // [rsp+30h] [rbp-48h] BYREF
-  __int128 v18; // [rsp+40h] [rbp-38h]
-  __int128 v19; // [rsp+50h] [rbp-28h]
+  __int64 v11; // rdx
+  unsigned int v12; // eax
+  __int64 v13; // r9
+  void (__fastcall *v14)(struct tagWND *, _QWORD, _QWORD, __int64, struct tagSBCALC *); // r10
+  __int128 v15; // [rsp+30h] [rbp-48h] BYREF
+  __int128 v16; // [rsp+40h] [rbp-38h]
+  __int128 v17; // [rsp+50h] [rbp-28h]
 
+  v15 = 0LL;
+  v16 = 0LL;
   v17 = 0LL;
-  v18 = 0LL;
-  v19 = 0LL;
   v6 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 728LL);
   if ( v6 )
   {
@@ -74,25 +72,25 @@ void __fastcall xxxSBTrackLoop(struct tagWND *a1, __int64 a2, struct tagSBCALC *
       xxxWindowEvent(0x12u, a1, v10, 0, 0);
       v7(a1, 513LL, 0LL, a2, a3);
       while ( *(struct tagWND **)(*(_QWORD *)(gptiCurrent + 440LL) + 112LL) == a1
-           && (unsigned int)xxxInternalGetMessage(&v17, 0LL, 0, 0, 1, 1) )
+           && (unsigned int)xxxInternalGetMessage(&v15, 0LL, 0, 0, 1, 1) )
       {
-        if ( !(unsigned int)xxxCallMsgFilter((unsigned int *)&v17, 5u) )
+        if ( !(unsigned int)xxxCallMsgFilter((unsigned int *)&v15, 5) )
         {
-          if ( (_QWORD)v17 == *(_QWORD *)a1
-            && ((unsigned int)(DWORD2(v17) - 512) <= 0xE || (unsigned int)(DWORD2(v17) - 256) <= 9) )
+          if ( (_QWORD)v15 == *(_QWORD *)a1
+            && ((unsigned int)(DWORD2(v15) - 512) <= 0xE || (unsigned int)(DWORD2(v15) - 256) <= 9) )
           {
-            v12 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 728LL);
-            if ( !v12 || !*(_QWORD *)(v12 + 48) )
+            v11 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 728LL);
+            if ( !v11 || !*(_QWORD *)(v11 + 48) )
             {
               return;
             }
-            v13 = SystoChar(DWORD2(v17), SDWORD2(v18), v11, *((__int64 *)&v18 + 1));
-            v15(a1, v13, v18, v14, a3);
+            v12 = SystoChar(DWORD2(v15), SDWORD2(v16));
+            v14(a1, v12, v16, v13, a3);
           }
           else
           {
-            xxxTranslateMessage((__int64)&v17, 0);
-            xxxDispatchMessage((__int64)&v17, v16);
+            xxxTranslateMessage((__int64)&v15, 0);
+            xxxDispatchMessage((__int64)&v15);
           }
         }
       }

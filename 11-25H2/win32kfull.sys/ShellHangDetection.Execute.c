@@ -11,17 +11,18 @@
 
 void __fastcall ShellHangDetection::Execute(ShellHangDetection *this)
 {
-  __int64 v1; // rdi
-  const struct tagTHREADINFO *v2; // rbx
-  __int64 v3; // rbx
+  __int64 v1; // rdx
+  __int64 v2; // rdi
+  const struct tagTHREADINFO *v3; // rbx
+  __int64 v4; // rbx
 
-  v1 = *((_QWORD *)PtiCurrent() + 62);
-  v2 = *(const struct tagTHREADINFO **)(v1 + 5432);
-  if ( v2 && IsThreadHung(*(const struct tagTHREADINFO **)(v1 + 5432))
-    || (v3 = *(_QWORD *)(*(_QWORD *)(v1 + 8) + 184LL)) != 0
-    && (v2 = *(const struct tagTHREADINFO **)(v3 + 16)) != 0LL
-    && IsThreadHung(v2) )
+  v2 = *((_QWORD *)PtiCurrent() + 62);
+  v3 = *(const struct tagTHREADINFO **)(v2 + 5432);
+  if ( v3 && IsThreadHung(*(const struct tagTHREADINFO **)(v2 + 5432), v1)
+    || (v4 = *(_QWORD *)(*(_QWORD *)(v2 + 8) + 184LL)) != 0
+    && (v3 = *(const struct tagTHREADINFO **)(v4 + 16)) != 0LL
+    && IsThreadHung(v3, v1) )
   {
-    ShellHangDetection::_anonymous_namespace_::ReportHungShellToWer((__int64)v2);
+    ShellHangDetection::_anonymous_namespace_::ReportHungShellToWer((__int64)v3);
   }
 }

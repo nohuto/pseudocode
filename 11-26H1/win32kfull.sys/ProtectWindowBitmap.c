@@ -15,9 +15,8 @@ __int64 __fastcall ProtectWindowBitmap(struct tagWND *a1, char a2)
   int v7; // eax
   Gre::Base *v8; // rdi
   int v9; // ebx
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 UserSessionState; // rax
 
   v4 = a2 & 1;
@@ -37,7 +36,7 @@ __int64 __fastcall ProtectWindowBitmap(struct tagWND *a1, char a2)
       v7 = IsWindowDesktopComposed((__int64)a1);
       v8 = *(Gre::Base **)a1;
       v9 = v7;
-      UserSessionState = W32GetUserSessionState(v11, v10, v12);
+      UserSessionState = W32GetUserSessionState(v11, v10);
       v6 = GreProtectSpriteContent(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 40LL), v8, v9, a2);
       if ( !v6 )
       {

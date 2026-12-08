@@ -288,7 +288,7 @@ $782CF2A81CAEA01CE164638178FA3227 *__fastcall MiInitializePartition(ULONG *Defer
   *((_QWORD *)DeferredContext + 219) = 1LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v39 = KeAbPreAcquire((__int64)&qword_140E300C8, 0LL, 0LL);
+  v39 = KeAbPreAcquire((__int64)&qword_140E300C8, 0LL);
   v40 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E300C8, 0LL);
   v41 = v39;
   if ( v40 )

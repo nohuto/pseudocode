@@ -73,7 +73,7 @@ NTSTATUS NtGetWriteWatch(
   unsigned __int64 v39; // r11
   char v40; // r8
   unsigned __int64 v41; // r8
-  unsigned __int64 v42; // rcx
+  __int64 v42; // rcx
   unsigned __int64 v43; // r9
   unsigned __int64 v44; // r10
   __int64 v45; // r11

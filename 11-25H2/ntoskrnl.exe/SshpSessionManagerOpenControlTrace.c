@@ -54,7 +54,7 @@ __int64 __fastcall SshpSessionManagerOpenControlTrace(void *a1)
            && (unsigned int)(v12 - HIDWORD(Buffer)) <= HIDWORD(v12)
            && HIDWORD(Buffer) < HIDWORD(v12) )
     {
-      v5 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL, 0LL);
+      v5 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL);
       v6 = v5;
       if ( _interlockedbittestandset64((volatile signed __int32 *)&SshpSessionManagerLock, 0LL) )
       {

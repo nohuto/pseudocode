@@ -44,149 +44,147 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetDefaultPrimaryProfileRenderSa
   unsigned int wFormatTag; // eax
   const struct _tlgProvider_t *v23; // rax
   __int64 v24; // r8
-  __int64 v25; // r8
-  __int64 v26; // r9
-  const struct _tlgProvider_t *v27; // rax
-  __int64 v28; // r8
-  __int64 v29; // r8
-  __int64 v30; // r9
-  struct tWAVEFORMATEX *v31; // rbx
-  const struct _tlgProvider_t *v32; // rcx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  __int64 v35; // rcx
-  unsigned int v36; // eax
-  const struct _tlgProvider_t *v37; // rax
-  const struct _tlgProvider_t *v38; // rax
-  __int64 v39; // rdi
-  struct tWAVEFORMATEX *v40; // rbx
+  __int64 v25; // r9
+  const struct _tlgProvider_t *v26; // rax
+  __int64 v27; // r8
+  __int64 v28; // r9
+  struct tWAVEFORMATEX *v29; // rbx
+  const struct _tlgProvider_t *v30; // rcx
+  __int64 v31; // r8
+  __int64 v32; // r9
+  __int64 v33; // rcx
+  unsigned int v34; // eax
+  const struct _tlgProvider_t *v35; // rax
+  const struct _tlgProvider_t *v36; // rax
+  __int64 v37; // rdi
+  struct tWAVEFORMATEX *v38; // rbx
   int SharedModeEnginePeriodicity; // eax
-  struct tWAVEFORMATEX *v42; // rbx
-  __int64 v43; // rdi
-  struct tWAVEFORMATEX *v44; // rsi
-  struct _GUID *v45; // rax
-  __int64 (__fastcall *v46)(CBtAudioResourceManagerBase *, _BYTE *); // r9
-  int v48; // [rsp+78h] [rbp-90h] BYREF
+  struct tWAVEFORMATEX *v40; // rbx
+  __int64 v41; // rdi
+  struct tWAVEFORMATEX *v42; // rsi
+  struct _GUID *v43; // rax
+  __int64 (__fastcall *v44)(CBtAudioResourceManagerBase *, _BYTE *); // r9
+  int v46; // [rsp+78h] [rbp-90h] BYREF
   DWORD nSamplesPerSec; // [rsp+7Ch] [rbp-8Ch] BYREF
-  __int64 v50; // [rsp+80h] [rbp-88h] BYREF
-  struct tWAVEFORMATEX *v51; // [rsp+88h] [rbp-80h] BYREF
-  struct tWAVEFORMATEX *v52; // [rsp+90h] [rbp-78h] BYREF
-  struct _GUID v53; // [rsp+98h] [rbp-70h] BYREF
-  void *v54; // [rsp+A8h] [rbp-60h] BYREF
-  void *v55; // [rsp+B0h] [rbp-58h] BYREF
-  struct SaDeviceParams **v56; // [rsp+B8h] [rbp-50h]
-  _BYTE v57[24]; // [rsp+C0h] [rbp-48h] BYREF
-  _BYTE v58[24]; // [rsp+D8h] [rbp-30h] BYREF
-  _BYTE v59[24]; // [rsp+F0h] [rbp-18h] BYREF
-  _BYTE v60[24]; // [rsp+108h] [rbp+0h] BYREF
-  __int64 v61[3]; // [rsp+120h] [rbp+18h] BYREF
-  struct _GUID v62; // [rsp+138h] [rbp+30h] BYREF
-  struct _GUID v63; // [rsp+148h] [rbp+40h] BYREF
-  _BYTE v64[16]; // [rsp+158h] [rbp+50h] BYREF
-  _BYTE v65[16]; // [rsp+168h] [rbp+60h] BYREF
+  __int64 v48; // [rsp+80h] [rbp-88h] BYREF
+  struct tWAVEFORMATEX *v49; // [rsp+88h] [rbp-80h] BYREF
+  struct tWAVEFORMATEX *v50; // [rsp+90h] [rbp-78h] BYREF
+  struct _GUID v51; // [rsp+98h] [rbp-70h] BYREF
+  void *v52; // [rsp+A8h] [rbp-60h] BYREF
+  void *v53; // [rsp+B0h] [rbp-58h] BYREF
+  struct SaDeviceParams **v54; // [rsp+B8h] [rbp-50h]
+  _BYTE v55[24]; // [rsp+C0h] [rbp-48h] BYREF
+  _BYTE v56[24]; // [rsp+D8h] [rbp-30h] BYREF
+  _BYTE v57[24]; // [rsp+F0h] [rbp-18h] BYREF
+  _BYTE v58[24]; // [rsp+108h] [rbp+0h] BYREF
+  __int64 v59[3]; // [rsp+120h] [rbp+18h] BYREF
+  struct _GUID v60; // [rsp+138h] [rbp+30h] BYREF
+  struct _GUID v61; // [rsp+148h] [rbp+40h] BYREF
+  _BYTE v62[16]; // [rsp+158h] [rbp+50h] BYREF
+  _BYTE v63[16]; // [rsp+168h] [rbp+60h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1E0h] [rbp+D8h]
 
-  v56 = a4;
-  v51 = 0LL;
+  v54 = a4;
+  v49 = 0LL;
+  v50 = 0LL;
+  v53 = 0LL;
   v52 = 0LL;
-  v55 = 0LL;
-  v54 = 0LL;
   v7 = (struct tWAVEFORMATEX **)(wil::out_param<wistd::unique_ptr<tWAVEFORMATEX,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>(
-                                   (__int64)v60,
-                                   (__int64)&v51)
+                                   (__int64)v58,
+                                   (__int64)&v49)
                                + 8);
   v8 = (struct tWAVEFORMATEX **)(wil::out_param<wistd::unique_ptr<tWAVEFORMATEX,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>(
-                                   (__int64)v59,
-                                   (__int64)&v52)
+                                   (__int64)v57,
+                                   (__int64)&v50)
                                + 8);
   v9 = (struct tWAVEFORMATEX **)(wil::out_param<wistd::unique_ptr<tWAVEFORMATEX,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>(
-                                   (__int64)v58,
-                                   (__int64)&v54)
+                                   (__int64)v56,
+                                   (__int64)&v52)
                                + 8);
   v10 = (struct tWAVEFORMATEX **)(wil::out_param<wistd::unique_ptr<tWAVEFORMATEX,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>(
-                                    (__int64)v57,
-                                    (__int64)&v55)
+                                    (__int64)v55,
+                                    (__int64)&v53)
                                 + 8);
   v11 = *(struct _GUID *)(*(__int64 (__fastcall **)(CBtAudioResourceManagerBase *, __int64 *))(*(_QWORD *)this + 120LL))(
                            this,
-                           v61);
+                           v59);
   v12 = (struct _GUID *)(*(__int64 (__fastcall **)(CBtAudioResourceManagerBase *, _BYTE *))(*(_QWORD *)this + 120LL))(
                           this,
-                          v65);
+                          v63);
   v13 = *(__int64 (__fastcall **)(CBtAudioResourceManagerBase *, _BYTE *))(*(_QWORD *)this + 120LL);
-  v63 = v11;
-  v62 = *v12;
-  v53 = *(struct _GUID *)v13(this, v64);
+  v61 = v11;
+  v60 = *v12;
+  v51 = *(struct _GUID *)v13(this, v62);
   v14 = DeriveDeviceGraphFormatsForStream(
           a2,
           0,
           (struct tWAVEFORMATEX *)a3,
           AUDCLNT_SHAREMODE_SHARED,
           0,
-          (IAudioMediaType *)&v53,
-          &v62,
-          &v63,
+          (IAudioMediaType *)&v51,
+          &v60,
+          &v61,
           0LL,
           v10,
           v9,
           v8,
           v7);
+  wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)v55);
+  wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)v56);
   wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)v57);
   wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)v58);
-  wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)v59);
-  wil::details::out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)v60);
   if ( v14 >= 0 )
   {
-    v18 = v52;
-    if ( v52 )
+    v18 = v50;
+    if ( v50 )
     {
-      wFormatTag = v52->wFormatTag;
+      wFormatTag = v50->wFormatTag;
       if ( (_WORD)wFormatTag == 0xFFFE )
       {
-        v27 = AudioSrvTelemetryProvider::Provider(v15);
-        if ( *(_DWORD *)v27 > 4u && tlgKeywordOn((__int64)v27, 16896LL, v28, v27) )
+        v26 = AudioSrvTelemetryProvider::Provider(v15);
+        if ( *(_DWORD *)v26 > 4u && tlgKeywordOn((__int64)v26, 16896LL) )
         {
           nSamplesPerSec = *(_DWORD *)&v18[1].nChannels;
-          *(_QWORD *)&v53.Data1 = (char *)v18 + 24;
-          LODWORD(v50) = v52->nAvgBytesPerSec;
-          LODWORD(v61[0]) = v52->nSamplesPerSec;
-          LOWORD(v48) = v52->nChannels;
-          *(_QWORD *)&v62.Data1 = L"WAVEFORMATEXTENSIBLE";
+          *(_QWORD *)&v51.Data1 = (char *)v18 + 24;
+          LODWORD(v48) = v50->nAvgBytesPerSec;
+          LODWORD(v59[0]) = v50->nSamplesPerSec;
+          LOWORD(v46) = v50->nChannels;
+          *(_QWORD *)&v60.Data1 = L"WAVEFORMATEXTENSIBLE";
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>>(
-            v30,
+            v28,
             (unsigned __int8 *)dword_1801920D0,
-            v29,
-            v30,
-            (const WCHAR **)&v62,
+            v27,
+            v28,
+            (const WCHAR **)&v60,
+            (__int64)&v46,
+            (__int64)v59,
             (__int64)&v48,
-            (__int64)v61,
-            (__int64)&v50,
-            (__int64 *)&v53,
+            (__int64 *)&v51,
             (__int64)&nSamplesPerSec);
         }
       }
       else
       {
-        v62 = GUID_00000000_0000_0010_8000_00aa00389b71;
-        v62.Data1 = wFormatTag;
+        v60 = GUID_00000000_0000_0010_8000_00aa00389b71;
+        v60.Data1 = wFormatTag;
         v23 = AudioSrvTelemetryProvider::Provider(v15);
-        if ( *(_DWORD *)v23 > 4u && tlgKeywordOn((__int64)v23, 16896LL, v24, v23) )
+        if ( *(_DWORD *)v23 > 4u && tlgKeywordOn((__int64)v23, 16896LL) )
         {
-          v61[0] = (__int64)&v62;
-          LODWORD(v50) = v52->nAvgBytesPerSec;
-          nSamplesPerSec = v52->nSamplesPerSec;
-          LOWORD(v48) = v52->nChannels;
-          *(_QWORD *)&v53.Data1 = L"WAVEFORMATEX";
+          v59[0] = (__int64)&v60;
+          LODWORD(v48) = v50->nAvgBytesPerSec;
+          nSamplesPerSec = v50->nSamplesPerSec;
+          LOWORD(v46) = v50->nChannels;
+          *(_QWORD *)&v51.Data1 = L"WAVEFORMATEX";
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>>(
-            v26,
-            (unsigned __int8 *)dword_18019216F,
             v25,
-            v26,
-            (const WCHAR **)&v53,
-            (__int64)&v48,
+            (unsigned __int8 *)dword_18019216F,
+            v24,
+            v25,
+            (const WCHAR **)&v51,
+            (__int64)&v46,
             (__int64)&nSamplesPerSec,
-            (__int64)&v50,
-            v61);
+            (__int64)&v48,
+            v59);
         }
       }
     }
@@ -195,123 +193,123 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetDefaultPrimaryProfileRenderSa
       v19 = AudioSrvTelemetryProvider::Provider(v15);
       if ( *(_DWORD *)v19 > 4u && tlgKeywordOn((__int64)v19, 16896LL) )
       {
-        v48 = 0;
+        v46 = 0;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(
           (__int64)v19,
           byte_180192201,
           v20,
           v21,
-          (__int64)&v48);
+          (__int64)&v46);
       }
     }
-    v31 = v51;
-    if ( v51 )
+    v29 = v49;
+    if ( v49 )
     {
-      v36 = v51->wFormatTag;
-      if ( (_WORD)v36 == 0xFFFE )
+      v34 = v49->wFormatTag;
+      if ( (_WORD)v34 == 0xFFFE )
       {
-        v38 = AudioSrvTelemetryProvider::Provider((__int64)v19);
-        v34 = (__int64)v38;
-        if ( *(_DWORD *)v38 > 4u && tlgKeywordOn((__int64)v38, 16896LL, v33, v38) )
+        v36 = AudioSrvTelemetryProvider::Provider((__int64)v19);
+        v32 = (__int64)v36;
+        if ( *(_DWORD *)v36 > 4u && tlgKeywordOn((__int64)v36, 16896LL) )
         {
-          LODWORD(v61[0]) = *(_DWORD *)&v31[1].nChannels;
-          *(_QWORD *)&v62.Data1 = (char *)v31 + 24;
-          nSamplesPerSec = v51->nAvgBytesPerSec;
-          LODWORD(v50) = v51->nSamplesPerSec;
-          LOWORD(v48) = v51->nChannels;
-          *(_QWORD *)&v53.Data1 = L"WAVEFORMATEXTENSIBLE";
+          LODWORD(v59[0]) = *(_DWORD *)&v29[1].nChannels;
+          *(_QWORD *)&v60.Data1 = (char *)v29 + 24;
+          nSamplesPerSec = v49->nAvgBytesPerSec;
+          LODWORD(v48) = v49->nSamplesPerSec;
+          LOWORD(v46) = v49->nChannels;
+          *(_QWORD *)&v51.Data1 = L"WAVEFORMATEXTENSIBLE";
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>>(
-            v34,
+            v32,
             (unsigned __int8 *)dword_180191F49,
-            v33,
-            v34,
-            (const WCHAR **)&v53,
+            v31,
+            v32,
+            (const WCHAR **)&v51,
+            (__int64)&v46,
             (__int64)&v48,
-            (__int64)&v50,
             (__int64)&nSamplesPerSec,
-            (__int64 *)&v62,
-            (__int64)v61);
+            (__int64 *)&v60,
+            (__int64)v59);
         }
       }
       else
       {
-        v63 = GUID_00000000_0000_0010_8000_00aa00389b71;
-        v63.Data1 = v36;
-        v37 = AudioSrvTelemetryProvider::Provider((__int64)v19);
-        v34 = (__int64)v37;
-        if ( *(_DWORD *)v37 > 4u && tlgKeywordOn((__int64)v37, 16896LL, v33, v37) )
+        v61 = GUID_00000000_0000_0010_8000_00aa00389b71;
+        v61.Data1 = v34;
+        v35 = AudioSrvTelemetryProvider::Provider((__int64)v19);
+        v32 = (__int64)v35;
+        if ( *(_DWORD *)v35 > 4u && tlgKeywordOn((__int64)v35, 16896LL) )
         {
-          *(_QWORD *)&v62.Data1 = &v63;
-          LODWORD(v61[0]) = v51->nAvgBytesPerSec;
-          nSamplesPerSec = v51->nSamplesPerSec;
-          LOWORD(v48) = v51->nChannels;
-          *(_QWORD *)&v53.Data1 = L"WAVEFORMATEX";
+          *(_QWORD *)&v60.Data1 = &v61;
+          LODWORD(v59[0]) = v49->nAvgBytesPerSec;
+          nSamplesPerSec = v49->nSamplesPerSec;
+          LOWORD(v46) = v49->nChannels;
+          *(_QWORD *)&v51.Data1 = L"WAVEFORMATEX";
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>>(
-            v34,
+            v32,
             (unsigned __int8 *)dword_180191FE7,
-            v33,
-            v34,
-            (const WCHAR **)&v53,
-            (__int64)&v48,
+            v31,
+            v32,
+            (const WCHAR **)&v51,
+            (__int64)&v46,
             (__int64)&nSamplesPerSec,
-            (__int64)v61,
-            (__int64 *)&v62);
+            (__int64)v59,
+            (__int64 *)&v60);
         }
       }
     }
     else
     {
-      v32 = AudioSrvTelemetryProvider::Provider((__int64)v19);
-      if ( *(_DWORD *)v32 > 4u && tlgKeywordOn((__int64)v32, 16896LL) )
+      v30 = AudioSrvTelemetryProvider::Provider((__int64)v19);
+      if ( *(_DWORD *)v30 > 4u && tlgKeywordOn((__int64)v30, 16896LL) )
       {
-        LODWORD(v61[0]) = 0;
+        LODWORD(v59[0]) = 0;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(
-          v35,
-          byte_180192078,
           v33,
-          v34,
-          (__int64)v61);
+          byte_180192078,
+          v31,
+          v32,
+          (__int64)v59);
       }
     }
-    v39 = *((_QWORD *)a2 + 1);
-    v40 = v51;
-    v63 = *(struct _GUID *)(*(__int64 (__fastcall **)(CBtAudioResourceManagerBase *, _BYTE *, __int64, __int64))(*(_QWORD *)this + 120LL))(
+    v37 = *((_QWORD *)a2 + 1);
+    v38 = v49;
+    v61 = *(struct _GUID *)(*(__int64 (__fastcall **)(CBtAudioResourceManagerBase *, _BYTE *, __int64, __int64))(*(_QWORD *)this + 120LL))(
                              this,
-                             v64,
-                             v33,
-                             v34);
+                             v62,
+                             v31,
+                             v32);
     SharedModeEnginePeriodicity = EffectPack::GetSharedModeEnginePeriodicity(
-                                    v39,
+                                    v37,
                                     a3,
-                                    v40,
-                                    (__int64 *)&v63,
+                                    v38,
+                                    (__int64 *)&v61,
                                     0,
-                                    v61,
+                                    v59,
+                                    &v46,
                                     &v48,
-                                    &v50,
                                     &nSamplesPerSec);
     v14 = SharedModeEnginePeriodicity;
     if ( SharedModeEnginePeriodicity >= 0 )
     {
-      v42 = v51;
-      v43 = (unsigned int)(int)((double)SLODWORD(v61[0]) * 10000000.0 / (double)(int)v51->nSamplesPerSec + 0.5);
-      v44 = v52;
-      v45 = (struct _GUID *)(*(__int64 (__fastcall **)(CBtAudioResourceManagerBase *, _BYTE *))(*(_QWORD *)this + 120LL))(
+      v40 = v49;
+      v41 = (unsigned int)(int)((double)SLODWORD(v59[0]) * 10000000.0 / (double)(int)v49->nSamplesPerSec + 0.5);
+      v42 = v50;
+      v43 = (struct _GUID *)(*(__int64 (__fastcall **)(CBtAudioResourceManagerBase *, _BYTE *))(*(_QWORD *)this + 120LL))(
                               this,
-                              v64);
-      v46 = *(__int64 (__fastcall **)(CBtAudioResourceManagerBase *, _BYTE *))(*(_QWORD *)this + 120LL);
-      v63 = *v45;
-      v62 = *(struct _GUID *)v46(this, v65);
+                              v62);
+      v44 = *(__int64 (__fastcall **)(CBtAudioResourceManagerBase *, _BYTE *))(*(_QWORD *)this + 120LL);
+      v61 = *v43;
+      v60 = *(struct _GUID *)v44(this, v63);
       SharedModeEnginePeriodicity = DeriveSaDeviceParametersForStream(
                                       (CEndpointCharacteristics ***)a2,
                                       AUDCLNT_SHAREMODE_SHARED,
                                       a3,
-                                      &v62,
-                                      &v63,
+                                      &v60,
+                                      &v61,
+                                      v40,
                                       v42,
-                                      v44,
-                                      v43,
-                                      v56);
+                                      v41,
+                                      v54);
       v14 = SharedModeEnginePeriodicity;
       if ( SharedModeEnginePeriodicity >= 0 )
       {
@@ -337,9 +335,9 @@ __int64 __fastcall CBtAudioResourceManagerBase::GetDefaultPrimaryProfileRenderSa
     (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\btaudioresourcemanagerbase.cpp",
     (const char *)v16);
 LABEL_32:
-  wistd::unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::~unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>(&v54);
-  wistd::unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::~unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>(&v55);
-  wistd::unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::~unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>((void **)&v52);
-  wistd::unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::~unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>((void **)&v51);
+  wistd::unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::~unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>(&v52);
+  wistd::unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::~unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>(&v53);
+  wistd::unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::~unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>((void **)&v50);
+  wistd::unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::~unique_ptr<SpatialAudioEncoderDescriptor,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>((void **)&v49);
   return (unsigned int)v14;
 }

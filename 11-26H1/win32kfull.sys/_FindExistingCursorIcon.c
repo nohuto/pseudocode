@@ -15,15 +15,14 @@ struct tagCURSOR *__fastcall _FindExistingCursorIcon(
   __int64 v4; // rbx
   __int16 v8; // r14
   __int64 *CurrentThreadWin32Thread; // rax
-  int v10; // edx
-  __int64 v11; // r8
-  __int64 v12; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 i; // rdi
+  int v14; // eax
   int v15; // eax
   int v16; // eax
-  int v17; // eax
-  int v18; // ecx
-  int v19; // eax
+  int v17; // ecx
+  int v18; // eax
 
   v4 = 0LL;
   v8 = a1;
@@ -32,17 +31,17 @@ struct tagCURSOR *__fastcall _FindExistingCursorIcon(
     CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(a1, a2);
     if ( CurrentThreadWin32Thread )
     {
-      v12 = *CurrentThreadWin32Thread;
+      v11 = *CurrentThreadWin32Thread;
     }
     else
     {
-      v12 = 0LL;
+      v11 = 0LL;
     }
-    if ( (*(_DWORD *)(v12 + 1360) & 0x8000000) != 0 )
+    if ( (*(_DWORD *)(v11 + 1360) & 0x8000000) != 0 )
     {
-      v12 = *(_QWORD *)(v12 + 1736);
+      v11 = *(_QWORD *)(v11 + 1736);
     }
-    for ( i = *(_QWORD *)(*(_QWORD *)(v12 + 456) + 736LL); i; i = *(_QWORD *)(i + 32) )
+    for ( i = *(_QWORD *)(*(_QWORD *)(v11 + 456) + 736LL); i; i = *(_QWORD *)(i + 32) )
     {
       if ( a3 && (struct tagCURSOR *)i == a3 )
       {
@@ -57,14 +56,14 @@ struct tagCURSOR *__fastcall _FindExistingCursorIcon(
         {
           return (struct tagCURSOR *)i;
         }
-        v15 = *((_DWORD *)a4 + 3);
-        if ( !v15 || *(_DWORD *)(i + 140) == v15 )
+        v14 = *((_DWORD *)a4 + 3);
+        if ( !v14 || *(_DWORD *)(i + 140) == v14 )
         {
-          LODWORD(v12) = *((_DWORD *)a4 + 4);
-          if ( !(_DWORD)v12 || *(_DWORD *)(i + 144) >> 1 == (_DWORD)v12 )
+          v11 = *((unsigned int *)a4 + 4);
+          if ( !(_DWORD)v11 || *(_DWORD *)(i + 144) >> 1 == (_DWORD)v11 )
           {
-            v16 = *((_DWORD *)a4 + 5);
-            if ( !v16 || *(_DWORD *)(i + 136) == v16 )
+            v15 = *((_DWORD *)a4 + 5);
+            if ( !v15 || *(_DWORD *)(i + 136) == v15 )
             {
               return (struct tagCURSOR *)i;
             }
@@ -72,7 +71,7 @@ struct tagCURSOR *__fastcall _FindExistingCursorIcon(
         }
       }
     }
-    for ( i = *(_QWORD *)(W32GetUserSessionState(v12, v10, v11) + 37448); i; i = *(_QWORD *)(i + 32) )
+    for ( i = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 37448); i; i = *(_QWORD *)(i + 32) )
     {
       if ( a3 && (struct tagCURSOR *)i == a3 )
       {
@@ -87,14 +86,14 @@ struct tagCURSOR *__fastcall _FindExistingCursorIcon(
         {
           return (struct tagCURSOR *)i;
         }
-        v17 = *((_DWORD *)a4 + 3);
-        if ( !v17 || *(_DWORD *)(i + 140) == v17 )
+        v16 = *((_DWORD *)a4 + 3);
+        if ( !v16 || *(_DWORD *)(i + 140) == v16 )
         {
-          v18 = *((_DWORD *)a4 + 4);
-          if ( !v18 || *(_DWORD *)(i + 144) >> 1 == v18 )
+          v17 = *((_DWORD *)a4 + 4);
+          if ( !v17 || *(_DWORD *)(i + 144) >> 1 == v17 )
           {
-            v19 = *((_DWORD *)a4 + 5);
-            if ( !v19 || *(_DWORD *)(i + 136) == v19 )
+            v18 = *((_DWORD *)a4 + 5);
+            if ( !v18 || *(_DWORD *)(i + 136) == v18 )
             {
               return (struct tagCURSOR *)i;
             }

@@ -48,7 +48,7 @@ __int64 __fastcall xxxClientCallWinEventProc(__int64 a1, __int64 *a2, __int64 a3
   v14 = *(_DWORD *)(a3 + 44);
   v15 = *(_DWORD *)(a3 + 48);
   v16 = *(_DWORD *)(a3 + 52);
-  v4 = GET_USERCRIT_DISPOSITION(a1, a2);
+  v4 = GET_USERCRIT_DISPOSITION();
   v5 = 1;
   if ( v4 )
   {

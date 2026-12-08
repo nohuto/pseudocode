@@ -94,7 +94,7 @@ LABEL_15:
     *(_QWORD *)v5 = v10;
     if ( v9 )
     {
-      MiWritePteShadow(v5, v10);
+      MiWritePteShadow(v5);
     }
     v5 += 8LL;
     --v1;

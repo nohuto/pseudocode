@@ -48,7 +48,7 @@ NTSTATUS __stdcall NtWriteFile(
   unsigned __int64 v25; // rcx
   __int64 v26; // rax
   void *v27; // r15
-  unsigned int v28; // r12d
+  int v28; // r12d
   int v29; // r14d
   char v30; // al
   _DWORD *v31; // rax

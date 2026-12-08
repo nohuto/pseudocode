@@ -143,8 +143,7 @@ LABEL_6:
         *(_QWORD *)(*(_QWORD *)(v4 + 880) + 8 * v29) = RtlpComputeCrcInternal(
                                                          *(_QWORD *)(*(_QWORD *)(v4 + 752) + 8 * v29),
                                                          v15 << 12,
-                                                         0LL,
-                                                         (__int64)&Crc64Ctrl);
+                                                         0LL);
       }
       v14 = (unsigned __int64 *)(v4 + 544);
       if ( (*(_DWORD *)(v4 + 80) & 0x80000) != 0 )

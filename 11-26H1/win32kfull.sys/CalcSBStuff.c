@@ -17,7 +17,7 @@
  *     WPP_RECORDER_AND_TRACE_SF_qllldddddddddddd
  */
 
-char __fastcall CalcSBStuff(const struct tagWND *a1, int *a2, __int64 a3)
+char __fastcall CalcSBStuff(const struct tagWND *a1, int *a2, int a3)
 {
   int v3; // r14d
   int *v4; // r15
@@ -57,10 +57,8 @@ char __fastcall CalcSBStuff(const struct tagWND *a1, int *a2, __int64 a3)
   int v39; // [rsp+E0h] [rbp-1h]
   int v40; // [rsp+E4h] [rbp+3h]
   __int128 v41; // [rsp+E8h] [rbp+7h] BYREF
-  int v44; // [rsp+158h] [rbp+77h]
   char v45; // [rsp+160h] [rbp+7Fh]
 
-  v44 = a3;
   v3 = a3;
   v41 = 0LL;
   v4 = a2;
@@ -92,10 +90,10 @@ char __fastcall CalcSBStuff(const struct tagWND *a1, int *a2, __int64 a3)
     v26 = *(unsigned int *)(v18 + 104);
     v37 = *(_DWORD *)(v18 + 104);
     v38 = *(_QWORD *)a1;
-    UserSessionState = W32GetUserSessionState(v26, a2, a3, WPP_GLOBAL_Control);
+    UserSessionState = W32GetUserSessionState(v26, a2);
     v34 = v20 - v19;
     v33 = v20;
-    v3 = v44;
+    v3 = a3;
     WPP_RECORDER_AND_TRACE_SF_qllldddddddddddd(
       WPP_GLOBAL_Control->Logger,
       v35,
@@ -108,7 +106,7 @@ char __fastcall CalcSBStuff(const struct tagWND *a1, int *a2, __int64 a3)
       v38,
       (v25 & 4) != 0,
       (v25 & 2) != 0,
-      v44,
+      a3,
       v37,
       v36,
       v24,
@@ -173,7 +171,7 @@ char __fastcall CalcSBStuff(const struct tagWND *a1, int *a2, __int64 a3)
       v13 = GetDpiForSystem();
       v40 = v12 + GetDpiDependentMetric(1, v13);
     }
-    v3 = v44;
+    v3 = a3;
     LODWORD(v38) = v10;
     v39 = v9;
   }

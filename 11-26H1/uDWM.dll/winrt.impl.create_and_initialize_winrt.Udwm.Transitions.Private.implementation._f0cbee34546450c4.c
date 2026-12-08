@@ -12,8 +12,6 @@ winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition *win
 {
   winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition *v0; // rax
   winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition *v1; // rbx
-  __int64 v2; // rdx
-  __int64 v3; // r8
 
   v0 = (winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition *)operator new(0x78uLL);
   v1 = v0;
@@ -22,7 +20,7 @@ winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition *win
     return 0LL;
   }
   memset_0(v0, 0, 0x78uLL);
-  winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition::ScreenRotationTransition(v1, v2, v3);
+  winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition::ScreenRotationTransition(v1);
   *((_QWORD *)v1 + 4) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition>::`vftable'{for `IAnimationListener'};
   *(_QWORD *)v1 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition>::`vftable'{for `winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition_base<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,>'};
   return v1;

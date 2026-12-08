@@ -48,7 +48,7 @@ char __fastcall StorPortResumeDevice(__int64 a1, unsigned __int8 a2, unsigned __
     LOBYTE(v17) = v6;
     LOBYTE(v16) = v7;
     LODWORD(v15) = v12;
-    McTemplateK0pquuu_EtwWriteTransfer(v12, v9, v10, a1, v15, v16, v17, v5);
+    McTemplateK0pquuu_EtwWriteTransfer(v12, v9, v10, a1, v15, v16, v17, v5, 0);
   }
   if ( v11 )
   {

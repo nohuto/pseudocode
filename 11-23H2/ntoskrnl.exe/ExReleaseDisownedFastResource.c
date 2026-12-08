@@ -11,7 +11,7 @@
 
 LONG_PTR __fastcall ExReleaseDisownedFastResource(ULONG_PTR BugCheckParameter2, ULONG_PTR a2)
 {
-  __int64 v3; // r9
+  __int16 v3; // r9
   unsigned __int8 CurrentIrql; // al
   struct _KTHREAD *CurrentThread; // r8
 
@@ -19,7 +19,7 @@ LONG_PTR __fastcall ExReleaseDisownedFastResource(ULONG_PTR BugCheckParameter2, 
   {
     return ExReleaseDisownedFastResource2(BugCheckParameter2, a2);
   }
-  v3 = *(unsigned __int16 *)(BugCheckParameter2 + 26);
+  v3 = *(_WORD *)(BugCheckParameter2 + 26);
   if ( (v3 & 1) == 0 )
   {
     KeBugCheckEx(0x1C6u, 3uLL, BugCheckParameter2, 0LL, 0LL);
@@ -42,9 +42,9 @@ LONG_PTR __fastcall ExReleaseDisownedFastResource(ULONG_PTR BugCheckParameter2, 
   {
     KeBugCheckEx(0x1C6u, 0xDuLL, a2, 0LL, 0LL);
   }
-  if ( (v3 & 0x80u) == 0LL )
+  if ( (v3 & 0x80u) == 0 )
   {
-    return ExpReleaseDisownedFastResourceShared(BugCheckParameter2, a2, CurrentThread, v3);
+    return ExpReleaseDisownedFastResourceShared(BugCheckParameter2, a2);
   }
   else
   {

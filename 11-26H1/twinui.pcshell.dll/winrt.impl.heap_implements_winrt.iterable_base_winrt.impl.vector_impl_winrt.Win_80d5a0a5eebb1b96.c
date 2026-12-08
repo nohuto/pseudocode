@@ -9,17 +9,10 @@
 
 void *__fastcall winrt::impl::heap_implements<winrt::iterable_base<winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Internal::Shell::RegistrationData,winrt::impl::collection_version>::iterator>::`scalar deleting destructor'(
         void *a1,
-        __int64 a2,
-        __int64 a3)
+        char a2)
 {
-  char v3; // bl
-
-  v3 = a2;
-  winrt::iterable_base<winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Internal::Shell::RegistrationData,winrt::impl::collection_version>::iterator::~iterator(
-    (__int64)a1,
-    a2,
-    a3);
-  if ( (v3 & 1) != 0 )
+  winrt::iterable_base<winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Internal::Shell::RegistrationData,winrt::impl::collection_version>::iterator::~iterator((__int64)a1);
+  if ( (a2 & 1) != 0 )
   {
     operator delete(a1, (const struct std::nothrow_t *)0x38);
   }

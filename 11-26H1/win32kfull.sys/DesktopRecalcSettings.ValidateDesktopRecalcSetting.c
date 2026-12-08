@@ -6,96 +6,95 @@
  *     WPP_RECORDER_AND_TRACE_SF_Ds
  */
 
-bool __fastcall DesktopRecalcSettings::ValidateDesktopRecalcSetting(
-        DesktopRecalcSettings *this,
-        unsigned int a2,
-        __int64 a3)
+bool __fastcall DesktopRecalcSettings::ValidateDesktopRecalcSetting(DesktopRecalcSettings *this, __int64 a2)
 {
-  int v4; // ecx
-  char v6; // si
-  char v7; // bp
-  const char *v8; // rdi
+  unsigned int v2; // ebx
+  int v3; // ecx
+  char v5; // si
+  char v6; // bp
+  const char *v7; // rdi
   __int64 UserSessionState; // rax
-  char v10; // si
-  char v11; // bp
-  const char *v12; // rdi
-  __int64 v13; // rax
-  __int64 v14; // [rsp+20h] [rbp-38h]
-  __int64 v15; // [rsp+28h] [rbp-30h]
-  __int64 v16; // [rsp+38h] [rbp-20h]
+  char v9; // si
+  char v10; // bp
+  const char *v11; // rdi
+  __int64 v12; // rax
+  __int64 v13; // [rsp+20h] [rbp-38h]
+  __int64 v14; // [rsp+28h] [rbp-30h]
+  __int64 v15; // [rsp+38h] [rbp-20h]
 
-  v4 = (_DWORD)this - 8235;
-  if ( v4 )
+  v2 = a2;
+  v3 = (_DWORD)this - 8235;
+  if ( v3 )
   {
-    if ( v4 != 4 )
+    if ( v3 != 4 )
     {
       return 0;
     }
-    v6 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v5 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
       && WPP_GLOBAL_Control->Level >= 4u;
-    v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v6 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      if ( a2 )
+      if ( (_DWORD)a2 )
       {
-        v8 = "disable";
-        if ( a2 != 1 )
+        v7 = "disable";
+        if ( (_DWORD)a2 != 1 )
         {
-          v8 = "unknown";
+          v7 = "unknown";
         }
       }
       else
       {
-        v8 = "enable";
+        v7 = "enable";
       }
-      UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_Ds(
         WPP_GLOBAL_Control->Logger,
+        v5,
         v6,
-        v7,
         *(void **)(UserSessionState + 70528),
+        v13,
         v14,
-        v15,
         0x96u,
-        v16,
-        a2,
-        v8);
+        v15,
+        v2,
+        v7);
     }
   }
   else
   {
-    v10 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-       && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
-       && WPP_GLOBAL_Control->Level >= 4u;
-    v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+      && WPP_GLOBAL_Control->Level >= 4u;
+    v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      if ( a2 )
+      if ( (_DWORD)a2 )
       {
-        v12 = "migrate";
-        if ( a2 != 1 )
+        v11 = "migrate";
+        if ( (_DWORD)a2 != 1 )
         {
-          v12 = "unknown";
+          v11 = "unknown";
         }
       }
       else
       {
-        v12 = "minimize";
+        v11 = "minimize";
       }
-      v13 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+      v12 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_Ds(
         WPP_GLOBAL_Control->Logger,
+        v9,
         v10,
-        v11,
-        *(void **)(v13 + 70528),
+        *(void **)(v12 + 70528),
+        v13,
         v14,
-        v15,
         0x95u,
-        v16,
-        a2,
-        v12);
+        v15,
+        v2,
+        v11);
     }
   }
-  return a2 < 2;
+  return v2 < 2;
 }

@@ -25,7 +25,7 @@ __int64 __fastcall CmpNotifyMachineHiveLoaded(unsigned int a1)
 
   v1 = 23LL * a1;
   v2 = (volatile signed __int32 *)&CmpMachineHiveList[v1 + 18];
-  v3 = KeAbPreAcquire((__int64)v2, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)v2, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64(v2, 0LL) )
   {

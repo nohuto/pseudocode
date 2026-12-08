@@ -23,12 +23,12 @@ unsigned __int64 __fastcall KiGetCurrentKernelShadowStackBounds(unsigned __int64
   if ( _RBX >= v4 || _RBX < result )
   {
     v6 = _RBX & 0xFFFFFFFFFFFFF000uLL;
-    for ( i = v6 - 4096; MmIsAddressValidEx(i, 0LL); i -= 4096LL )
+    for ( i = v6 - 4096; MmIsAddressValidEx(i); i -= 4096LL )
     {
       v6 = i;
     }
     v8 = v6;
-    for ( j = v6; MmIsAddressValidEx(j, 0LL); j = v8 )
+    for ( j = v6; MmIsAddressValidEx(j); j = v8 )
     {
       v8 += 4096LL;
     }

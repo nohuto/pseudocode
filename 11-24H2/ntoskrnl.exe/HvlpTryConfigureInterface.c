@@ -23,15 +23,13 @@ __int64 __fastcall HvlpTryConfigureInterface(__int64 a1)
   unsigned __int64 v7; // rbx
   PHYSICAL_ADDRESS PhysicalAddress; // rax
   __int64 result; // rax
-  unsigned __int64 QuadPart; // [rsp+20h] [rbp-38h] BYREF
-  __int128 v11; // [rsp+28h] [rbp-30h] BYREF
-  __int128 v12; // [rsp+38h] [rbp-20h] BYREF
+  __int128 v10; // [rsp+28h] [rbp-30h] BYREF
+  __int128 v11; // [rsp+38h] [rbp-20h] BYREF
 
-  QuadPart = 0LL;
-  v11 = 0LL;
-  HviGetHypervisorFeatures(&v11);
-  v2 = ((unsigned __int64)v11 >> 44) & 1;
-  if ( HviIsHypervisorMicrosoftCompatible() && (v12 = 0LL, HviGetHypervisorFeatures(&v12), (v12 & 0x20) != 0) )
+  v10 = 0LL;
+  HviGetHypervisorFeatures(&v10);
+  v2 = ((unsigned __int64)v10 >> 44) & 1;
+  if ( HviIsHypervisorMicrosoftCompatible() && (v11 = 0LL, HviGetHypervisorFeatures(&v11), (v11 & 0x20) != 0) )
   {
     if ( a1 )
     {
@@ -56,11 +54,7 @@ LABEL_15:
     v7 = v6 | 1;
     if ( (_BYTE)v2 || v5 )
     {
-      QuadPart = v6 & 0xFFFFFFFFFFFFF000uLL;
-      EarlyPages = (__int64 (*)(__int64, __int64, __int64))HvlpMapEarlyPages(
-                                                             v6 & 0xFFFFFFFFFFFFF000uLL,
-                                                             (unsigned __int64)HIDWORD(v6) << 32,
-                                                             32LL);
+      EarlyPages = (__int64 (*)(__int64, __int64, __int64))HvlpMapEarlyPages(v6 & 0xFFFFFFFFFFFFF000uLL);
       if ( EarlyPages )
       {
         goto LABEL_14;
@@ -72,13 +66,12 @@ LABEL_15:
       {
         PhysicalAddress = MmGetPhysicalAddress(HvlpHypercallCodeVa);
         EarlyPages = (__int64 (*)(__int64, __int64, __int64))HvlpHypercallCodeVa;
-        QuadPart = PhysicalAddress.QuadPart;
         goto LABEL_13;
       }
-      EarlyPages = (__int64 (*)(__int64, __int64, __int64))HvlpAllocateEarlyPages(a1, 1LL, (__int64)&QuadPart, 32LL);
+      EarlyPages = (__int64 (*)(__int64, __int64, __int64))HvlpAllocateEarlyPages(a1);
       if ( EarlyPages )
       {
-        PhysicalAddress.QuadPart = QuadPart;
+        PhysicalAddress.QuadPart = 0LL;
 LABEL_13:
         v7 = PhysicalAddress.QuadPart & 0xFFFFFFFFFFFFF000uLL | v7 & 0xFFF;
 LABEL_14:

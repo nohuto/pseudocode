@@ -32,7 +32,7 @@ __int64 __fastcall ScheduleDispatchNotification(struct tagWND *a1)
       return (unsigned int)PostEventMessageEx(
                              (struct tagTHREADINFO *)v1,
                              *(struct tagQ **)(v1 + 464),
-                             9LL,
+                             9u,
                              a1,
                              0x60u,
                              0LL,

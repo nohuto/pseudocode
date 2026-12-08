@@ -173,7 +173,7 @@ void __fastcall MiAcquirePageListSynchronization(__int64 a1, unsigned __int64 a2
   }
   if ( a2 < 0xFFFFDE0000000000uLL
     || a2 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-    || MiIsDecayPfn((__int64)(a2 + 0x220000000000LL) / 48, 0xFFFFDE0000000030uLL) )
+    || MiIsDecayPfn((__int64)(a2 + 0x220000000000LL) / 48) )
   {
 LABEL_143:
     v13 = 5;
@@ -206,7 +206,7 @@ LABEL_16:
   {
     if ( (*(_DWORD *)(a2 + 32) & 0x8000000) != 0 )
     {
-      SlabAllocatorRepurposedStandbyList = MiGetSlabAllocatorRepurposedStandbyList(a2, (unsigned int)v11, 0LL, v6);
+      SlabAllocatorRepurposedStandbyList = MiGetSlabAllocatorRepurposedStandbyList(a2, v11, 0);
       *(_DWORD *)(a1 + 4) |= 0x10u;
       v8 = SlabAllocatorRepurposedStandbyList;
     }
@@ -406,7 +406,7 @@ LABEL_41:
     }
     if ( (unsigned __int64)(v36 - 0x220000000000LL) < 0xFFFFDE0000000000uLL
       || v36 - 0x220000000000LL >= (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-      || MiIsDecayPfn(v36 / 48, (__int64)((unsigned __int128)(v36 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+      || MiIsDecayPfn(v36 / 48) )
     {
 LABEL_141:
       v42 = 5;

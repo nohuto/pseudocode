@@ -6,7 +6,7 @@
  *     xxxCallNextHookEx
  */
 
-__int64 __fastcall NtUserfnHkINLPMSG(int a1, unsigned int a2, unsigned __int64 a3, struct tagMSG *a4)
+__int64 __fastcall NtUserfnHkINLPMSG(int a1, int a2, unsigned __int64 a3, struct tagMSG *a4)
 {
   struct tagMSG *v6; // rax
   __int64 result; // rax

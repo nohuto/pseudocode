@@ -8,14 +8,13 @@
 
 CRectangleGeometryProxy *__fastcall CRectangleGeometryProxy::CRectangleGeometryProxy(
         CRectangleGeometryProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CRectangleGeometryProxy *v3; // rcx
+  CRectangleGeometryProxy *v2; // rcx
   CRectangleGeometryProxy *result; // rax
 
-  CBaseGeometryProxy::CBaseGeometryProxy(this, (__int64)a2, a3, 13LL);
-  result = v3;
-  *(_QWORD *)v3 = &CTransform3dGroupProxy::`vftable';
+  CBaseGeometryProxy::CBaseGeometryProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CTransform3dGroupProxy::`vftable';
   return result;
 }

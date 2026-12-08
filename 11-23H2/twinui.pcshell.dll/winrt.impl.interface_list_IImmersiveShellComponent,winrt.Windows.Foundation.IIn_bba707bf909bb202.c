@@ -17,7 +17,7 @@ __int64 __fastcall winrt::impl::interface_list<IImmersiveShellComponent,winrt::W
   bool v6; // al
   __int64 v7; // r8
 
-  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IImmersiveShellComponent>, a1) )
+  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IImmersiveShellComponent>) )
   {
     return (v3 + 32) & -(__int64)(v3 != 0);
   }

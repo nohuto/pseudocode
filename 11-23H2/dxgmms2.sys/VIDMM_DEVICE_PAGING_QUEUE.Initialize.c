@@ -15,9 +15,9 @@ __int64 __fastcall VIDMM_DEVICE_PAGING_QUEUE::Initialize(__int64 a1, __int64 a2,
   __int64 v7; // r9
   __int64 v9; // rbx
   int v10; // eax
-  __int64 v11; // rbp
+  unsigned int v11; // ebp
   int SyncObject; // eax
-  __int64 v13; // rsi
+  int v13; // esi
   __int64 result; // rax
   __int64 v15; // rcx
   __int64 v16; // r8
@@ -33,16 +33,8 @@ __int64 __fastcall VIDMM_DEVICE_PAGING_QUEUE::Initialize(__int64 a1, __int64 a2,
   if ( v10 < 0 )
   {
     WdLogSingleEntry2(1LL, a2, v10);
-    DxgkLogInternalTriageEvent(
-      v15,
-      0x40000LL,
-      v16,
-      (__int64)L"VidMmDevice 0x%I64x: Failed to initialize Device Default Paging Queue. Returned 0x%I64x",
-      a2,
-      v11,
-      0LL,
-      0LL);
-    return (unsigned int)v11;
+    DxgkLogInternalTriageEvent(v15, 0x40000LL, v16);
+    return v11;
   }
   else
   {
@@ -54,19 +46,11 @@ __int64 __fastcall VIDMM_DEVICE_PAGING_QUEUE::Initialize(__int64 a1, __int64 a2,
     if ( SyncObject < 0 )
     {
       WdLogSingleEntry2(1LL, a1, SyncObject);
-      DxgkLogInternalTriageEvent(
-        v17,
-        0x40000LL,
-        v18,
-        (__int64)L"VidMmDevice 0x%I64x: Failed to create Device Default Paging Queue Monitored Fence. Returned 0x%I64x",
-        a1,
-        v13,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v17, 0x40000LL, v18);
     }
     else if ( !*(_BYTE *)(v9 + 55)
            || a5
-           || (LODWORD(v13) = VIDMM_DEVICE_PAGING_QUEUE::MapGpuVA((VIDMM_DEVICE_PAGING_QUEUE *)a1), (int)v13 >= 0) )
+           || (v13 = VIDMM_DEVICE_PAGING_QUEUE::MapGpuVA((VIDMM_DEVICE_PAGING_QUEUE *)a1), v13 >= 0) )
     {
       *(_QWORD *)(a1 + 88) = *(_QWORD *)(a1 + 152);
       result = 0LL;

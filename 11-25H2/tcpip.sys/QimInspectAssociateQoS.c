@@ -18,17 +18,14 @@ __int64 __fastcall QimInspectAssociateQoS(__int64 a1, __int64 a2, __int64 a3)
   __int64 *v6; // r9
   __int64 v7; // rbx
   __int64 v8; // rsi
-  __int64 v9; // rdx
-  void *v10; // r9
+  void *v9; // r9
   __int64 *Pool2; // rax
-  __int64 v12; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v14; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v12; // [rsp+60h] [rbp+18h] BYREF
 
-  v14 = 0LL;
+  v12 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  if ( !a3
-    || (result = EQoSValidateAndReferenceQoSFlow(a2, a3, &v14, a2, (__int64)LockHandle.LockQueue.Next), (int)result >= 0) )
+  if ( !a3 || (result = EQoSValidateAndReferenceQoSFlow(a2, a3, &v12), (int)result >= 0) )
   {
     v5 = a1 + 632;
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v5, &LockHandle);
@@ -45,8 +42,8 @@ __int64 __fastcall QimInspectAssociateQoS(__int64 a1, __int64 a2, __int64 a3)
     {
       v7 = 0LL;
     }
-    v8 = v14;
-    if ( !v14 )
+    v8 = v12;
+    if ( !v12 )
     {
       if ( !v7 )
       {
@@ -57,7 +54,7 @@ __int64 __fastcall QimInspectAssociateQoS(__int64 a1, __int64 a2, __int64 a3)
       if ( QimIsEndpointQoSContextEmpty(v5) )
       {
         *(_QWORD *)(v5 + 24) = 0LL;
-        ExFreePoolWithTag(v10, 'eSQE');
+        ExFreePoolWithTag(v9, 'eSQE');
       }
       KeReleaseInStackQueuedSpinLock(&LockHandle);
       goto LABEL_10;
@@ -72,7 +69,7 @@ LABEL_9:
         return 0LL;
       }
 LABEL_10:
-      EQoSDereferenceQoSFlow(v7, v9);
+      EQoSDereferenceQoSFlow(v7);
       return 0LL;
     }
     Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x18uLL, 'eSQE');
@@ -85,7 +82,7 @@ LABEL_10:
       goto LABEL_9;
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);
-    EQoSDereferenceQoSFlow(v8, v12);
+    EQoSDereferenceQoSFlow(v8);
     return 3221225495LL;
   }
   return result;

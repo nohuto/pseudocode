@@ -16,94 +16,87 @@ __int64 __fastcall DeviceCDROMNotifyWorker(struct _TARGET_DEVICE_CUSTOM_NOTIFICA
 {
   __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
-  int v11; // edx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rdx
   __int64 UserSessionState; // rbp
-  __int64 v13; // r8
-  __int64 v14; // rcx
-  int v15; // eax
-  __int64 v16; // rax
-  _QWORD *v17; // rax
-  _QWORD *v18; // rsi
-  int v19; // edx
-  int v20; // ecx
-  __int64 v21; // r8
-  __int64 v22; // rax
-  __int64 v23; // r8
-  __int64 v24; // rdi
-  _QWORD *v25; // rbx
-  unsigned __int64 v26; // rcx
-  unsigned __int128 v27; // rax
-  __int64 v28; // r14
-  __int64 v29; // rax
-  __int64 v30; // rax
+  __int64 v10; // rcx
+  int v11; // eax
+  __int64 v12; // rax
+  _QWORD *v13; // rax
+  _QWORD *v14; // rsi
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // rax
+  __int64 v18; // rdi
+  _QWORD *v19; // rbx
+  unsigned __int64 v20; // rcx
+  unsigned __int128 v21; // rax
+  __int64 v22; // r14
+  __int64 v23; // rax
+  __int64 v24; // rax
+  __int64 v25; // rax
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  __int64 v28; // rax
+  __int64 v29; // rcx
+  struct _CDROM_NOTIFY **v30; // rax
   __int64 v31; // rax
-  int v32; // edx
-  int v33; // ecx
-  __int64 v34; // r8
-  __int64 v35; // rax
-  __int64 v36; // rcx
-  struct _CDROM_NOTIFY **v37; // rax
-  __int64 v38; // rax
-  __int64 v39; // rax
-  _BYTE v41[192]; // [rsp+20h] [rbp-E8h] BYREF
+  __int64 v32; // rax
+  _BYTE v34[192]; // [rsp+20h] [rbp-E8h] BYREF
 
-  CTempW32ThreadNonPaged::CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v41);
-  if ( IsRemoteConnection(v5, v4, v6, v7) )
+  CTempW32ThreadNonPaged::CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v34);
+  if ( IsRemoteConnection(v5, v4) )
   {
     goto LABEL_29;
   }
-  UserSessionState = W32GetUserSessionState(v9, v8, v10);
-  v14 = *(_QWORD *)&a1->Event.Data1 - *(_QWORD *)&GUID_IO_MEDIA_ARRIVAL.Data1;
-  if ( !v14 )
+  UserSessionState = W32GetUserSessionState(v7, v6);
+  v10 = *(_QWORD *)&a1->Event.Data1 - *(_QWORD *)&GUID_IO_MEDIA_ARRIVAL.Data1;
+  if ( !v10 )
   {
-    v14 = *(_QWORD *)a1->Event.Data4 - *(_QWORD *)GUID_IO_MEDIA_ARRIVAL.Data4;
+    v10 = *(_QWORD *)a1->Event.Data4 - *(_QWORD *)GUID_IO_MEDIA_ARRIVAL.Data4;
   }
-  if ( !v14 )
+  if ( !v10 )
   {
-    v15 = 1;
+    v11 = 1;
     goto LABEL_10;
   }
-  v16 = *(_QWORD *)&a1->Event.Data1 - *(_QWORD *)&GUID_IO_MEDIA_REMOVAL.Data1;
-  if ( !v16 )
+  v12 = *(_QWORD *)&a1->Event.Data1 - *(_QWORD *)&GUID_IO_MEDIA_REMOVAL.Data1;
+  if ( !v12 )
   {
-    v16 = *(_QWORD *)a1->Event.Data4 - *(_QWORD *)GUID_IO_MEDIA_REMOVAL.Data4;
+    v12 = *(_QWORD *)a1->Event.Data4 - *(_QWORD *)GUID_IO_MEDIA_REMOVAL.Data4;
   }
-  if ( !v16 )
+  if ( !v12 )
   {
-    v15 = 2;
+    v11 = 2;
 LABEL_10:
-    *((_DWORD *)a2 + 8) = v15;
-    v17 = (_QWORD *)Win32AllocPoolNonPagedZInit(*((unsigned int *)a2 + 4), 1886417749LL);
-    v18 = v17;
-    if ( v17 )
+    *((_DWORD *)a2 + 8) = v11;
+    v13 = (_QWORD *)Win32AllocPoolNonPagedZInit(*((unsigned int *)a2 + 4), 1886417749LL);
+    v14 = v13;
+    if ( v13 )
     {
-      memmove(v17, a2, *((unsigned int *)a2 + 4));
-      v22 = W32GetUserSessionState(v20, v19, v21);
-      ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(v22 + 71296));
-      v24 = UserSessionState + 71272;
-      v25 = (_QWORD *)(UserSessionState + 71288);
-      v26 = (unsigned __int64)SharedUserData.TickCountMultiplier << 32;
-      v27 = v26 * (unsigned __int128)(SharedUserData.TickCountQuad << 8);
-      v28 = *((_QWORD *)&v27 + 1);
-      if ( *(_QWORD *)v24 != v24 && *((_QWORD *)&v27 + 1) - *v25 > 0x1388uLL )
+      memmove(v13, a2, *((unsigned int *)a2 + 4));
+      v17 = W32GetUserSessionState(v16, v15);
+      ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(v17 + 71296));
+      v18 = UserSessionState + 71272;
+      v19 = (_QWORD *)(UserSessionState + 71288);
+      v20 = (unsigned __int64)SharedUserData.TickCountMultiplier << 32;
+      v21 = v20 * (unsigned __int128)(SharedUserData.TickCountQuad << 8);
+      v22 = *((_QWORD *)&v21 + 1);
+      if ( *(_QWORD *)v18 != v18 && *((_QWORD *)&v21 + 1) - *v19 > 0x1388uLL )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTellMeIf", 0x20000, 345);
       }
-      *v25 = v28;
-      *(_QWORD *)&v27 = *(_QWORD *)v24;
-      if ( *(_QWORD *)(*(_QWORD *)v24 + 8LL) == v24 )
+      *v19 = v22;
+      *(_QWORD *)&v21 = *(_QWORD *)v18;
+      if ( *(_QWORD *)(*(_QWORD *)v18 + 8LL) == v18 )
       {
-        *v18 = v27;
-        v18[1] = v24;
-        *(_QWORD *)(v27 + 8) = v18;
-        *(_QWORD *)v24 = v18;
-        v29 = W32GetUserSessionState(v26, DWORD2(v27), v23);
-        ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v29 + 71296));
+        *v14 = v21;
+        v14[1] = v18;
+        *(_QWORD *)(v21 + 8) = v14;
+        *(_QWORD *)v18 = v14;
+        v23 = W32GetUserSessionState(v20, *((_QWORD *)&v21 + 1));
+        ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v23 + 71296));
         KeSetEvent(*(PRKEVENT *)(UserSessionState + 71304), 1, 0);
         goto LABEL_29;
       }
@@ -112,31 +105,31 @@ LABEL_24:
     }
     goto LABEL_29;
   }
-  v30 = *(_QWORD *)&a1->Event.Data1 - *(_QWORD *)&GUID_TARGET_DEVICE_REMOVE_COMPLETE.Data1;
-  if ( !v30 )
+  v24 = *(_QWORD *)&a1->Event.Data1 - *(_QWORD *)&GUID_TARGET_DEVICE_REMOVE_COMPLETE.Data1;
+  if ( !v24 )
   {
-    v30 = *(_QWORD *)a1->Event.Data4 - *(_QWORD *)GUID_TARGET_DEVICE_REMOVE_COMPLETE.Data4;
+    v24 = *(_QWORD *)a1->Event.Data4 - *(_QWORD *)GUID_TARGET_DEVICE_REMOVE_COMPLETE.Data4;
   }
-  if ( !v30 )
+  if ( !v24 )
   {
-    v31 = W32GetUserSessionState(v14, v11, v13);
-    ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(v31 + 71296));
+    v25 = W32GetUserSessionState(v10, v8);
+    ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(v25 + 71296));
     if ( !*(_QWORD *)(UserSessionState + 71248) )
     {
-      v35 = W32GetUserSessionState(v33, v32, v34);
-      ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v35 + 71296));
+      v28 = W32GetUserSessionState(v27, v26);
+      ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v28 + 71296));
       goto LABEL_29;
     }
-    v36 = *(_QWORD *)a2;
+    v29 = *(_QWORD *)a2;
     if ( *(struct _CDROM_NOTIFY **)(*(_QWORD *)a2 + 8LL) == a2 )
     {
-      v37 = (struct _CDROM_NOTIFY **)*((_QWORD *)a2 + 1);
-      if ( *v37 == a2 )
+      v30 = (struct _CDROM_NOTIFY **)*((_QWORD *)a2 + 1);
+      if ( *v30 == a2 )
       {
-        *v37 = (struct _CDROM_NOTIFY *)v36;
-        *(_QWORD *)(v36 + 8) = v37;
-        v38 = W32GetUserSessionState(v36, v32, v34);
-        ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v38 + 71296));
+        *v30 = (struct _CDROM_NOTIFY *)v29;
+        *(_QWORD *)(v29 + 8) = v30;
+        v31 = W32GetUserSessionState(v29, v26);
+        ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v31 + 71296));
         IoUnregisterPlugPlayNotification(*((PVOID *)a2 + 3));
         Win32FreePool(a2);
         goto LABEL_29;
@@ -144,16 +137,16 @@ LABEL_24:
     }
     goto LABEL_24;
   }
-  v39 = *(_QWORD *)&a1->Event.Data1 - *(_QWORD *)&GUID_IO_DEVICE_BECOMING_READY.Data1;
-  if ( !v39 )
+  v32 = *(_QWORD *)&a1->Event.Data1 - *(_QWORD *)&GUID_IO_DEVICE_BECOMING_READY.Data1;
+  if ( !v32 )
   {
-    v39 = *(_QWORD *)a1->Event.Data4 - *(_QWORD *)GUID_IO_DEVICE_BECOMING_READY.Data4;
+    v32 = *(_QWORD *)a1->Event.Data4 - *(_QWORD *)GUID_IO_DEVICE_BECOMING_READY.Data4;
   }
-  if ( !v39 )
+  if ( !v32 )
   {
     ShowAutorunCursor(10 * a1[1].Event.Data1);
   }
 LABEL_29:
-  CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v41);
+  CTempW32ThreadNonPaged::~CTempW32ThreadNonPaged((CTempW32ThreadNonPaged *)v34);
   return 0LL;
 }

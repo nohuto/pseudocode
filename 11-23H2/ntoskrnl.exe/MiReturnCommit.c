@@ -125,35 +125,34 @@
  *     MiSyncCommitSignals
  */
 
-void __fastcall MiReturnCommit(__int64 a1, unsigned __int64 a2, __int64 CachedCommit, __int64 SchedulerAssist)
+void __fastcall MiReturnCommit(__int64 a1, unsigned __int64 a2)
 {
-  unsigned __int64 v4; // rdi
-  struct _KPRCB *v6; // rdx
-  __int64 v7; // rcx
-  unsigned __int64 v8; // rcx
+  unsigned __int64 v2; // rdi
+  struct _KPRCB *v4; // rdx
+  __int64 CachedCommit; // r8
+  __int64 v6; // rcx
+  unsigned __int64 v7; // rcx
+  unsigned __int64 v8; // rdx
   unsigned __int64 v9; // rdx
-  unsigned __int64 v10; // rdx
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
-  int v17; // eax
-  bool v18; // zf
+  _DWORD *SchedulerAssist; // r9
+  int v14; // eax
+  bool v15; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   if ( a2 )
   {
-    v4 = a2;
+    v2 = a2;
     memset(&LockHandle, 0, sizeof(LockHandle));
     if ( !*(_QWORD *)(a1 + 16440) )
     {
       goto LABEL_27;
     }
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 16424), &LockHandle);
-    v4 = MiRestockOverCommit(a1, v4);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v11, v12, v13);
+    v2 = MiRestockOverCommit(a1, v2);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -164,39 +163,38 @@ void __fastcall MiReturnCommit(__int64 a1, unsigned __int64 a2, __int64 CachedCo
         && CurrentIrql >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
-        v17 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v18 = (v17 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-        CachedCommit = (unsigned int)v17 & *(_DWORD *)(SchedulerAssist + 20);
-        *(_DWORD *)(SchedulerAssist + 20) = CachedCommit;
-        if ( v18 )
+        SchedulerAssist = CurrentPrcb->SchedulerAssist;
+        v14 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v15 = (v14 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v14;
+        if ( v15 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
       }
     }
     __writecr8(OldIrql);
-    if ( v4 )
+    if ( v2 )
     {
 LABEL_27:
       if ( (_UNKNOWN *)a1 == &MiSystemPartition
-        && (v6 = KeGetCurrentPrcb(),
-            _m_prefetchw((const void *)&v6->CachedCommit),
-            CachedCommit = v6->CachedCommit,
-            v4 + CachedCommit <= 0x100) )
+        && (v4 = KeGetCurrentPrcb(),
+            _m_prefetchw((const void *)&v4->CachedCommit),
+            CachedCommit = v4->CachedCommit,
+            v2 + CachedCommit <= 0x100) )
       {
         while ( 1 )
         {
-          v7 = _InterlockedCompareExchange(
-                 (volatile signed __int32 *)&v6->CachedCommit,
-                 v4 + CachedCommit,
+          v6 = _InterlockedCompareExchange(
+                 (volatile signed __int32 *)&v4->CachedCommit,
+                 v2 + CachedCommit,
                  CachedCommit);
-          if ( v7 == CachedCommit )
+          if ( v6 == CachedCommit )
           {
             break;
           }
-          CachedCommit = v7;
-          if ( v7 + v4 > 0x100 )
+          CachedCommit = v6;
+          if ( v6 + v2 > 0x100 )
           {
             goto LABEL_7;
           }
@@ -205,11 +203,11 @@ LABEL_27:
       else
       {
 LABEL_7:
-        v8 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17576), -(__int64)v4);
-        v9 = *(_QWORD *)(a1 + 16416);
-        if ( v8 >= v9 && v8 - v4 < v9 || (v10 = *(_QWORD *)(a1 + 16408), v8 >= v10) && v8 - v4 < v10 )
+        v7 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17576), -(__int64)v2);
+        v8 = *(_QWORD *)(a1 + 16416);
+        if ( v7 >= v8 && v7 - v2 < v8 || (v9 = *(_QWORD *)(a1 + 16408), v7 >= v9) && v7 - v2 < v9 )
         {
-          MiSyncCommitSignals(a1, 0LL, CachedCommit, SchedulerAssist);
+          MiSyncCommitSignals(a1, 0);
         }
       }
     }

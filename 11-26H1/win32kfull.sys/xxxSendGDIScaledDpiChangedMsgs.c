@@ -16,8 +16,6 @@ __int64 __fastcall xxxSendGDIScaledDpiChangedMsgs(struct tagWND *a1, struct tagB
   unsigned int v3; // esi
   int v4; // ebp
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
   HWND *i; // rdi
 
   v2 = *((_DWORD *)a1 + 95);
@@ -36,7 +34,7 @@ __int64 __fastcall xxxSendGDIScaledDpiChangedMsgs(struct tagWND *a1, struct tagB
         && (*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0x4000000F) == 0x40000000
         && IsTopLevelWindow((__int64)a1) )
       {
-        if ( a2 || (a2 = BuildHwndList(a1, 1LL, 0LL, 1LL), v4 = 1, a2) )
+        if ( a2 || (a2 = BuildHwndList(a1, 1LL, 0LL, 1), v4 = 1, a2) )
         {
           v3 = xxxSendGDIScaledDpiChangedMessage(*(HWND *)a1);
           for ( i = (HWND *)((char *)a2 + 40); (unsigned __int64)i < *((_QWORD *)a2 + 1); ++i )
@@ -45,7 +43,7 @@ __int64 __fastcall xxxSendGDIScaledDpiChangedMsgs(struct tagWND *a1, struct tagB
           }
           if ( v4 )
           {
-            FreeHwndList(a2, v8, v9, v10);
+            FreeHwndList(a2, v8);
           }
         }
       }

@@ -49,8 +49,7 @@ LABEL_5:
   v12 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v14);
   v7 = Microsoft::WRL::AsWeak<Windows::ApplicationModel::Actions::IHostedActionHandler>(
          (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))((v11 + 32) & -(__int64)(v11 != 0)),
-         v12,
-         v11 + 32);
+         v12);
   if ( v7 < 0 )
   {
     Microsoft::WRL::ComPtr<CHostedFlow>::InternalRelease((__int64 *)&v15);

@@ -26,11 +26,11 @@ __int64 __fastcall AppCustomizedMenuMap::AddMenuSection(
   int v10; // eax
   _QWORD *v11; // rax
   const char *v12; // r9
-  _QWORD *v13; // rax
+  int *v13; // rax
   int v14; // r8d
   _DWORD *v15; // rdi
   unsigned int v16; // [rsp+30h] [rbp-28h]
-  _DWORD *v17; // [rsp+38h] [rbp-20h] BYREF
+  int *v17; // [rsp+38h] [rbp-20h] BYREF
   std::_Ref_count_base *v18; // [rsp+40h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
   __int64 v20; // [rsp+68h] [rbp+10h] BYREF
@@ -92,9 +92,9 @@ __int64 __fastcall AppCustomizedMenuMap::AddMenuSection(
     }
     return v16;
   }
-  v13 = std::map<HWND__ *,unsigned int>::operator[](a1 + 2, &v20);
-  v14 = *(_DWORD *)v13;
-  *v17 = *(_DWORD *)v13;
+  v13 = (int *)std::map<HWND__ *,unsigned int>::operator[](a1 + 2, &v20);
+  v14 = *v13;
+  *v17 = *v13;
   v15 = a6;
   *a6 = v14;
   *(_DWORD *)std::map<HWND__ *,unsigned int>::operator[](a1 + 2, &v20) = v14 + 1;

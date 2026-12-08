@@ -20,14 +20,13 @@ __int64 __fastcall HmgModifyHandleType(__int64 a1)
   __int64 v5; // r14
   struct _ENTRY *Entry; // rbp
   unsigned int v7; // eax
-  unsigned __int64 v8; // rdx
-  __int64 *v9; // rbx
-  unsigned int v10; // r9d
-  __int64 v11; // r8
-  unsigned int v12; // ecx
-  __int64 v13; // rax
+  __int64 *v8; // rbx
+  unsigned int v9; // r9d
+  unsigned int v10; // r8d
+  unsigned int v11; // ecx
+  __int64 v12; // rax
   int EtwGdiHandleType; // eax
-  int v15; // r9d
+  int v14; // r9d
   __int64 result; // rax
 
   v2 = (unsigned __int16)a1 | ((unsigned int)a1 >> 8) & 0xFF0000;
@@ -36,36 +35,35 @@ __int64 __fastcall HmgModifyHandleType(__int64 a1)
   v5 = *(_QWORD *)(v3 + 16);
   Entry = GdiHandleEntryDirectory::GetEntry((GdiHandleEntryDirectory *)v5, v4, 0);
   v7 = GdiHandleManager::DecodeIndex((GdiHandleEntryDirectory **)v3, v2);
-  v9 = 0LL;
-  v10 = *(_DWORD *)(v5 + 2056);
-  v11 = v7;
-  if ( v7 < v10 + ((*(unsigned __int16 *)(v5 + 2) + 0xFFFF) << 16) )
+  v8 = 0LL;
+  v9 = *(_DWORD *)(v5 + 2056);
+  v10 = v7;
+  if ( v7 < v9 + ((*(unsigned __int16 *)(v5 + 2) + 0xFFFF) << 16) )
   {
-    v8 = 1LL;
-    if ( v7 >= v10 )
+    if ( v7 >= v9 )
     {
-      v12 = ((v7 - v10) >> 16) + 1;
+      v11 = ((v7 - v9) >> 16) + 1;
     }
     else
     {
-      v12 = 0;
+      v11 = 0;
     }
-    v13 = *(_QWORD *)(v5 + 8LL * v12 + 8);
-    if ( v12 )
+    v12 = *(_QWORD *)(v5 + 8LL * v11 + 8);
+    if ( v11 )
     {
-      v8 = ((1 - v12) << 16) - v10;
-      v11 = (unsigned int)(v8 + v11);
+      v10 += ((1 - v11) << 16) - v9;
     }
-    if ( (unsigned int)v11 < *(_DWORD *)(v13 + 20) )
+    if ( v10 < *(_DWORD *)(v12 + 20) )
     {
-      v8 = (unsigned __int64)(unsigned int)v11 >> 8;
-      v9 = *(__int64 **)(*(_QWORD *)(**(_QWORD **)(v13 + 24) + 8 * v8) + 16LL * (unsigned __int8)v11 + 8);
+      v8 = *(__int64 **)(*(_QWORD *)(**(_QWORD **)(v12 + 24) + 8 * ((unsigned __int64)v10 >> 8))
+                       + 16LL * (unsigned __int8)v10
+                       + 8);
     }
   }
-  EtwGdiHandleType = GetEtwGdiHandleType(*((_BYTE *)Entry + 14), v8, v11, *((_DWORD *)Entry + 2) & 0xFFFFFFFE);
-  EtwTraceGdiTransformHandle(*v9, a1, EtwGdiHandleType, v15);
+  EtwGdiHandleType = GetEtwGdiHandleType(*((_BYTE *)Entry + 14));
+  EtwTraceGdiTransformHandle(*v8, a1, EtwGdiHandleType, v14);
   *((_WORD *)Entry + 6) = WORD1(a1);
   result = a1;
-  *v9 = a1;
+  *v8 = a1;
   return result;
 }

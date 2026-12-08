@@ -14,8 +14,6 @@ winrt::Udwm::Transitions::implementation::TransitionState *__fastcall winrt::imp
 {
   winrt::Udwm::Transitions::implementation::TransitionState *v2; // rax
   winrt::Udwm::Transitions::implementation::TransitionState *v3; // rbx
-  __int64 v4; // rdx
-  __int64 v5; // r8
 
   v2 = (winrt::Udwm::Transitions::implementation::TransitionState *)operator new[](0x80uLL, a2);
   v3 = v2;
@@ -24,7 +22,7 @@ winrt::Udwm::Transitions::implementation::TransitionState *__fastcall winrt::imp
     return 0LL;
   }
   memset_0(v2, 0, 0x80uLL);
-  winrt::Udwm::Transitions::implementation::TransitionState::TransitionState(v3, v4, v5);
+  winrt::Udwm::Transitions::implementation::TransitionState::TransitionState(v3);
   *((_QWORD *)v3 + 1) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TransitionState>::`vftable'{for `winrt::impl::producer_convert<winrt::Udwm::Transitions::implementation::TransitionState,ITransitionStateNativePrivate,void>'};
   *(_QWORD *)v3 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TransitionState>::`vftable'{for `winrt::impl::producer_convert<winrt::Udwm::Transitions::implementation::TransitionState,ITransitionStateNative,void>'};
   *((_QWORD *)v3 + 3) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TransitionState>::`vftable';

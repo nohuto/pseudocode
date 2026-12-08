@@ -12,47 +12,43 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<CAlarmApplicationManagerStatics>(
         _BYTE *a1,
         __int64 a2,
-        _DWORD *a3,
-        __int64 a4)
+        _DWORD *a3)
 {
-  int v8; // ebx
+  int v6; // ebx
   __int64 result; // rax
-  CAlarmApplicationManagerStatics *v10; // rbx
-  volatile int *v11; // rdx
+  CAlarmApplicationManagerStatics *v8; // rbx
+  volatile int *v9; // rdx
   int CanCastTo; // esi
-  CAlarmApplicationManagerStatics *v13[3]; // [rsp+20h] [rbp-18h] BYREF
+  CAlarmApplicationManagerStatics *v11[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v13[0] = 0LL;
-  v8 = Microsoft::WRL::Details::MakeAndInitialize<CAlarmApplicationManagerStatics,CAlarmApplicationManagerStatics,>(v13);
-  if ( v8 >= 0 )
+  v11[0] = 0LL;
+  v6 = Microsoft::WRL::Details::MakeAndInitialize<CAlarmApplicationManagerStatics,CAlarmApplicationManagerStatics,>(v11);
+  if ( v6 >= 0 )
   {
-    v10 = v13[0];
+    v8 = v11[0];
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Windows::ApplicationModel::Background::IAlarmApplicationManagerStatics,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                  (__int64)v13[0],
-                  a3,
-                  a4);
+                  (__int64)v11[0],
+                  a3);
     if ( CanCastTo >= 0 )
     {
       if ( (*a1 & 4) == 0 )
       {
-        Microsoft::WRL::Details::SafeUnknownIncrementReference(
-          (CAlarmApplicationManagerStatics *)((char *)v10 + 20),
-          v11);
+        Microsoft::WRL::Details::SafeUnknownIncrementReference((CAlarmApplicationManagerStatics *)((char *)v8 + 20), v9);
       }
-      *((_DWORD *)v10 + 10) = *(_DWORD *)a1;
+      *((_DWORD *)v8 + 10) = *(_DWORD *)a1;
       result = 0LL;
-      *((_QWORD *)v10 + 4) = a2;
+      *((_QWORD *)v8 + 4) = a2;
     }
     else
     {
-      Microsoft::WRL::ComPtr<RemoteAppBrokerFactory>::~ComPtr<RemoteAppBrokerFactory>((__int64 *)v13);
+      Microsoft::WRL::ComPtr<RemoteAppBrokerFactory>::~ComPtr<RemoteAppBrokerFactory>((__int64 *)v11);
       return (unsigned int)CanCastTo;
     }
   }
   else
   {
-    Microsoft::WRL::ComPtr<RemoteAppBrokerFactory>::~ComPtr<RemoteAppBrokerFactory>((__int64 *)v13);
-    return (unsigned int)v8;
+    Microsoft::WRL::ComPtr<RemoteAppBrokerFactory>::~ComPtr<RemoteAppBrokerFactory>((__int64 *)v11);
+    return (unsigned int)v6;
   }
   return result;
 }

@@ -7,32 +7,32 @@
  *     RtlpGetCorrelationVectorBufferLength
  */
 
-__int64 __fastcall RtlpGetCorrelationVectorEndPosition(_BYTE *a1, __int64 a2)
+__int64 __fastcall RtlpGetCorrelationVectorEndPosition(_BYTE *a1)
 {
   int CorrelationVectorBufferLength; // eax
-  int v3; // r8d
-  __int64 v4; // r10
-  int v5; // r9d
+  int v2; // r8d
+  __int64 v3; // r10
+  int v4; // r9d
   __int64 i; // rdx
   __int64 result; // rax
 
-  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength(a1, a2, 0LL);
-  v5 = CorrelationVectorBufferLength;
+  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength(a1);
+  v4 = CorrelationVectorBufferLength;
   if ( CorrelationVectorBufferLength > 0 )
   {
     for ( i = 0LL; i < CorrelationVectorBufferLength; ++i )
     {
-      if ( !*(_BYTE *)(v4 + i + 1) )
+      if ( !*(_BYTE *)(v3 + i + 1) )
       {
         break;
       }
-      ++v3;
+      ++v2;
     }
   }
   result = 0xFFFFFFFFLL;
-  if ( v5 > v3 )
+  if ( v4 > v2 )
   {
-    return (unsigned int)v3;
+    return (unsigned int)v2;
   }
   return result;
 }

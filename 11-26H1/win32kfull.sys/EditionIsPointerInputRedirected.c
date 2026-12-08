@@ -7,8 +7,9 @@
  *     UpdatePointerRedirIsAlive
  */
 
-_BOOL8 __fastcall EditionIsPointerInputRedirected(__int64 a1, int a2, _OWORD *a3)
+_BOOL8 __fastcall EditionIsPointerInputRedirected(__int64 a1, __int64 a2, _OWORD *a3)
 {
+  int v4; // esi
   __int64 v6; // rbx
   __int64 v7; // rbp
   __int64 *v8; // rcx
@@ -23,13 +24,14 @@ _BOOL8 __fastcall EditionIsPointerInputRedirected(__int64 a1, int a2, _OWORD *a3
   __int128 v17; // [rsp+70h] [rbp-38h]
   __int128 v18; // [rsp+80h] [rbp-28h]
 
+  v4 = a2;
   v6 = 0LL;
-  v7 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 20312) + 8LL);
+  v7 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20312) + 8LL);
   UpdatePointerRedirIsAlive(v7);
-  if ( (unsigned int)(a2 - 2) <= 1 )
+  if ( (unsigned int)(v4 - 2) <= 1 )
   {
     v8 = (__int64 *)(v7 + 208);
-    if ( a2 != 2 )
+    if ( v4 != 2 )
     {
       v8 = (__int64 *)(v7 + 216);
     }

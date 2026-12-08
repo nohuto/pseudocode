@@ -91,7 +91,7 @@ __int64 __fastcall input_s(FILE *a1, unsigned __int8 *a2, _BYTE **a3)
   v65 = 0LL;
   if ( !a2 || !a1 )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
   v7 = *a2;
@@ -381,7 +381,7 @@ LABEL_199:
                   }
                   if ( v5 == 1 )
                   {
-                    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+                    invalid_parameter();
                     return (unsigned int)v56;
                   }
                   return result;

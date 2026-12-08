@@ -245,7 +245,7 @@ __int64 __fastcall PopPowerInformationInternal(
   BOOLEAN IsMember; // [rsp+40h] [rbp-69h] BYREF
   BOOLEAN HasCapability; // [rsp+41h] [rbp-68h] BYREF
   KPROCESSOR_MODE PreviousMode; // [rsp+42h] [rbp-67h]
-  int v143; // [rsp+44h] [rbp-65h] BYREF
+  int v143; // [rsp+44h] [rbp-65h]
   __int64 v144; // [rsp+48h] [rbp-61h] BYREF
   int v145; // [rsp+50h] [rbp-59h] BYREF
   unsigned int v146; // [rsp+54h] [rbp-55h] BYREF
@@ -1066,7 +1066,7 @@ LABEL_304:
         }
         v116 = v10->m256i_u32[2];
         v143 = 0;
-        PagesFromHiberFile = PpmPerfQueryProcMeasurementValues(v116, (__int64)&v143, 0LL, 0LL);
+        PagesFromHiberFile = PpmPerfQueryProcMeasurementValues(v116);
         if ( PagesFromHiberFile < 0 )
         {
           return (unsigned int)PagesFromHiberFile;
@@ -1085,11 +1085,7 @@ LABEL_304:
             *a9 = 1;
             *a7 = v119;
             *v119 = v143;
-            return (unsigned int)PpmPerfQueryProcMeasurementValues(
-                                   v116,
-                                   (__int64)&v143,
-                                   (__int64)(v119 + 2),
-                                   (unsigned int)(24 * v143));
+            return (unsigned int)PpmPerfQueryProcMeasurementValues(v116);
           }
           return (unsigned int)-1073741670;
         }

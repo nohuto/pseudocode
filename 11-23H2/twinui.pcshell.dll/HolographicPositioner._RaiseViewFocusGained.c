@@ -26,7 +26,7 @@ __int64 __fastcall HolographicPositioner::_RaiseViewFocusGained(
   __int64 v11; // [rsp+50h] [rbp+20h] BYREF
   __int64 v12; // [rsp+58h] [rbp+28h] BYREF
 
-  HolographicPositioner::_FindViewHostItem((__int64)this, &v12, (__int64)a2);
+  HolographicPositioner::_FindViewHostItem((__int64)this, &v12);
   if ( v12 )
   {
     v11 = 0LL;

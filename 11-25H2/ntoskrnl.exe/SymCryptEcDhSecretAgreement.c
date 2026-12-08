@@ -64,7 +64,7 @@ __int64 __fastcall SymCryptEcDhSecretAgreement(__int64 a1, __int64 a2, int a3, i
         v17 = v14 + v15;
         v18 = (_BYTE *)SymCryptEcpointCreate(v14 + v15, v12, (__int64)v8);
         Srca = &Src[v17];
-        if ( (unsigned int)SymCryptEcpointIsZero((__int64)v8, *(_QWORD *)(a2 + 16), v16, v14) )
+        if ( (unsigned int)SymCryptEcpointIsZero((__int64)v8) )
         {
           Value = 32782;
         }
@@ -80,7 +80,7 @@ __int64 __fastcall SymCryptEcDhSecretAgreement(__int64 a1, __int64 a2, int a3, i
                     v14);
           if ( !Value )
           {
-            if ( (unsigned int)SymCryptEcpointIsZero((__int64)v8, (__int64)v18, v16, v14) )
+            if ( (unsigned int)SymCryptEcpointIsZero((__int64)v8) )
             {
               Value = 32780;
             }

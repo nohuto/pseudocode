@@ -7,22 +7,21 @@
  *     RawInputRequestedForMouse
  */
 
-void __fastcall EditionHandleRawInputThrottlingTimer(int a1, int a2, __int64 a3)
+void __fastcall EditionHandleRawInputThrottlingTimer(__int64 a1, __int64 a2)
 {
-  int v3; // edx
-  int v4; // ecx
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  struct tagPROCESS_HID_TABLE **v4; // rdi
   __int64 v5; // r8
-  struct tagPROCESS_HID_TABLE **v6; // rdi
-  __int64 v7; // r8
-  __int64 v8; // r9
+  __int64 v6; // r9
   struct tagPROCESS_HID_TABLE *i; // rbx
 
-  if ( (unsigned int)RawInputRequestedForMouse(a1, a2, a3) )
+  if ( (unsigned int)RawInputRequestedForMouse(a1, a2) )
   {
-    v6 = (struct tagPROCESS_HID_TABLE **)(W32GetUserSessionState(v4, v3, v5) + 216);
-    for ( i = *v6; i != (struct tagPROCESS_HID_TABLE *)v6; i = *(struct tagPROCESS_HID_TABLE **)i )
+    v4 = (struct tagPROCESS_HID_TABLE **)(W32GetUserSessionState(v3, v2) + 216);
+    for ( i = *v4; i != (struct tagPROCESS_HID_TABLE *)v4; i = *(struct tagPROCESS_HID_TABLE **)i )
     {
-      FlushThrottledRawMouseInput(i, (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24, v7, v8);
+      FlushThrottledRawMouseInput(i, (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24, v5, v6);
     }
   }
 }

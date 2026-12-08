@@ -17,8 +17,6 @@ __int64 __fastcall RawContinueSetDestinationEndpoint(
 {
   __int64 v9; // rbp
   __int64 v10; // rsi
-  __int64 v11; // rdx
-  __int64 v12; // r8
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -40,7 +38,7 @@ __int64 __fastcall RawContinueSetDestinationEndpoint(
     InetLeavePathAf(v10, v9);
     if ( v10 != *(_QWORD *)(a1 + 120) )
     {
-      InetDereferenceAf(v10, v11, v12);
+      InetDereferenceAf(v10);
     }
   }
   if ( a4 )

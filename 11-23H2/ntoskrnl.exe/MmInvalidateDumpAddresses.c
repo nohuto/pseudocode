@@ -59,7 +59,7 @@ LABEL_8:
       *PteAddress = v7;
       if ( v8 )
       {
-        MiWritePteShadow((__int64)PteAddress, v7);
+        MiWritePteShadow((__int64)PteAddress);
       }
       ++v4;
       ++PteAddress;
@@ -114,7 +114,7 @@ LABEL_23:
     *v10 = v12;
     if ( v13 )
     {
-      LOBYTE(CurrentThread) = MiWritePteShadow((__int64)v10, v12);
+      LOBYTE(CurrentThread) = MiWritePteShadow((__int64)v10);
     }
     ++v10;
     --v11;

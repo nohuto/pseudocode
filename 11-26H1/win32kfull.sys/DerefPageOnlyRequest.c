@@ -10,45 +10,40 @@
  *     __security_check_cookie
  */
 
-void __fastcall DerefPageOnlyRequest(struct tagPROCESS_HID_REQUEST *a1, struct tagPROCESS_HID_TABLE *a2, __int64 a3)
+void __fastcall DerefPageOnlyRequest(struct tagPROCESS_HID_REQUEST *a1, struct tagPROCESS_HID_TABLE *a2, int a3)
 {
-  int v5; // esi
-  int v6; // edx
-  __int64 v7; // r8
-  __int64 v8; // rcx
-  int v9; // eax
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  int v8; // eax
+  __int64 v9; // rdx
+  __int64 v10; // rcx
   __int64 UserSessionState; // rax
-  _BYTE v14[16]; // [rsp+20h] [rbp-38h] BYREF
-  tagObjLock *v15; // [rsp+30h] [rbp-28h]
-  char v16; // [rsp+40h] [rbp-18h]
+  _BYTE v12[16]; // [rsp+20h] [rbp-38h] BYREF
+  tagObjLock *v13; // [rsp+30h] [rbp-28h]
+  char v14; // [rsp+40h] [rbp-18h]
 
-  v5 = a3;
-  SetHidPOCountToTLCInfo(*((unsigned __int16 *)a1 + 8), --*(_DWORD *)(*((_QWORD *)a1 + 3) + 20LL), a3);
-  v8 = *((_QWORD *)a1 + 3);
-  if ( !*(_DWORD *)(v8 + 20) && v5 )
+  SetHidPOCountToTLCInfo(*((unsigned __int16 *)a1 + 8), (unsigned int)--*(_DWORD *)(*((_QWORD *)a1 + 3) + 20LL), a3);
+  v7 = *((_QWORD *)a1 + 3);
+  if ( !*(_DWORD *)(v7 + 20) && a3 )
   {
-    FreeHidPageOnlyRequest((struct tagHID_PAGEONLY_REQUEST ***)v8);
+    FreeHidPageOnlyRequest((struct tagHID_PAGEONLY_REQUEST ***)v7);
     *((_QWORD *)a1 + 3) = 0LL;
   }
-  v9 = *((_DWORD *)a1 + 5);
-  if ( (v9 & 1) != 0 )
+  v8 = *((_DWORD *)a1 + 5);
+  if ( (v8 & 1) != 0 )
   {
-    *((_DWORD *)a1 + 5) = v9 & 0xFFFFFFFE;
+    *((_DWORD *)a1 + 5) = v8 & 0xFFFFFFFE;
     --*((_DWORD *)a2 + 20);
     DomainSharedRecursive<>::DomainExclusiveRecursive<>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>(
-      (__int64)v14,
-      v6,
-      v7);
-    UserSessionState = W32GetUserSessionState(v11, v10, v12);
+      (__int64)v12,
+      v6);
+    UserSessionState = W32GetUserSessionState(v10, v9);
     --*(_DWORD *)(UserSessionState + 17896);
-    if ( v16 )
+    if ( v14 )
     {
-      if ( v15 )
+      if ( v13 )
       {
-        tagObjLock::UnLockExclusive(v15);
+        tagObjLock::UnLockExclusive(v13);
       }
     }
   }

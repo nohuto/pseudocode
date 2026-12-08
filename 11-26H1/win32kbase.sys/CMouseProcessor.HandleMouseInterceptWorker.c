@@ -59,7 +59,7 @@ __int64 __fastcall CMouseProcessor::HandleMouseInterceptWorker(CMouseProcessor *
   v12 = 0;
   v11 = 0LL;
   v10 = CMouseProcessor::MouseInterceptState::CallInterceptor(v3, v13, (unsigned int *)&v11);
-  InputTraceLogging::Mouse::HandleInterception(a2[7], v10, (__int64)&v11);
+  InputTraceLogging::Mouse::HandleInterception(a2[7], v10);
   if ( v10 == 2 )
   {
     v12 &= 0x76u;

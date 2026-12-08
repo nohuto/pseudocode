@@ -17,60 +17,57 @@
 
 NTSTATUS NtCommitRegistryTransaction(HANDLE RegistryTransactionHandle, ULONG Flags)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // r8
-  NTSTATUS v7; // eax
-  PVOID v8; // rdi
-  NTSTATUS v9; // ebx
+  NTSTATUS v4; // eax
+  PVOID v5; // rdi
+  NTSTATUS v6; // ebx
   PVOID Object; // [rsp+38h] [rbp-9h] BYREF
-  __int128 v12; // [rsp+40h] [rbp-1h] BYREF
-  __int64 v13; // [rsp+50h] [rbp+Fh]
+  __int128 v9; // [rsp+40h] [rbp-1h] BYREF
+  __int64 v10; // [rsp+50h] [rbp+Fh]
   _KAPC_STATE ApcState; // [rsp+58h] [rbp+17h] BYREF
 
-  v13 = 0LL;
-  v12 = 0LL;
+  v10 = 0LL;
+  v9 = 0LL;
   memset(&ApcState, 0, sizeof(ApcState));
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v12);
-  if ( (unsigned __int8)CmpAcquireShutdownRundown(v5, v4, v6) )
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v9);
+  if ( CmpAcquireShutdownRundown() )
   {
     if ( Flags )
     {
-      v9 = STATUS_INVALID_PARAMETER;
+      v6 = STATUS_INVALID_PARAMETER;
     }
     else
     {
       Object = 0LL;
-      v7 = ObReferenceObjectByHandle(
+      v4 = ObReferenceObjectByHandle(
              RegistryTransactionHandle,
              8u,
              CmRegistryTransactionType,
              KeGetCurrentThread()->PreviousMode,
              &Object,
              0LL);
-      v8 = Object;
-      v9 = v7;
-      if ( v7 >= 0 )
+      v5 = Object;
+      v6 = v4;
+      if ( v4 >= 0 )
       {
         CmpAttachToRegistryProcess(&ApcState);
-        v9 = CmpCommitLightWeightTransaction((__int64)v8);
+        v6 = CmpCommitLightWeightTransaction((__int64)v5);
         CmpDetachFromRegistryProcess((__int64)&ApcState);
-        if ( v9 >= 0 )
+        if ( v6 >= 0 )
         {
-          v9 = 0;
+          v6 = 0;
         }
       }
-      if ( v8 )
+      if ( v5 )
       {
-        ObfDereferenceObject(v8);
+        ObfDereferenceObject(v5);
       }
     }
     CmpReleaseShutdownRundown();
   }
   else
   {
-    v9 = STATUS_TOO_LATE;
+    v6 = STATUS_TOO_LATE;
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v12);
-  return v9;
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v9);
+  return v6;
 }

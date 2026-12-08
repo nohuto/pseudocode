@@ -37,30 +37,29 @@ __int64 __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementatio
   struct IApplicationView *v9; // rdx
   __int64 (__fastcall ***v10)(ApplicationViewHelpers *, GUID *, __int64 *); // rbx
   __int64 *v11; // rdx
-  __int64 v12; // r9
-  int v14; // [rsp+28h] [rbp-59h]
-  char v15; // [rsp+38h] [rbp-49h]
-  __int64 (__fastcall ***v16)(ApplicationViewHelpers *, GUID *, __int64 *); // [rsp+40h] [rbp-41h] BYREF
+  int v13; // [rsp+28h] [rbp-59h]
+  char v14; // [rsp+38h] [rbp-49h]
+  __int64 (__fastcall ***v15)(ApplicationViewHelpers *, GUID *, __int64 *); // [rsp+40h] [rbp-41h] BYREF
   void *ppvOut; // [rsp+48h] [rbp-39h] BYREF
-  int v18; // [rsp+50h] [rbp-31h]
-  __int64 v19; // [rsp+58h] [rbp-29h] BYREF
-  bool v20[8]; // [rsp+60h] [rbp-21h] BYREF
-  SnapLayoutHelpers *v21; // [rsp+68h] [rbp-19h] BYREF
+  int v17; // [rsp+50h] [rbp-31h]
+  __int64 v18; // [rsp+58h] [rbp-29h] BYREF
+  bool v19[8]; // [rsp+60h] [rbp-21h] BYREF
+  SnapLayoutHelpers *v20; // [rsp+68h] [rbp-19h] BYREF
   IUnknown *punk; // [rsp+70h] [rbp-11h] BYREF
-  unsigned int v23; // [rsp+78h] [rbp-9h] BYREF
-  SnapLayoutHelpers *v24[2]; // [rsp+80h] [rbp-1h] BYREF
-  __int64 v25; // [rsp+90h] [rbp+Fh] BYREF
-  int v26; // [rsp+98h] [rbp+17h]
-  unsigned int v27; // [rsp+A0h] [rbp+1Fh] BYREF
-  __int128 v28; // [rsp+A8h] [rbp+27h] BYREF
-  __int64 v29; // [rsp+B8h] [rbp+37h]
-  GUID v30; // [rsp+C0h] [rbp+3Fh] BYREF
+  unsigned int v22; // [rsp+78h] [rbp-9h] BYREF
+  SnapLayoutHelpers *v23[2]; // [rsp+80h] [rbp-1h] BYREF
+  __int64 v24; // [rsp+90h] [rbp+Fh] BYREF
+  int v25; // [rsp+98h] [rbp+17h]
+  unsigned int v26; // [rsp+A0h] [rbp+1Fh] BYREF
+  __int128 v27; // [rsp+A8h] [rbp+27h] BYREF
+  __int64 v28; // [rsp+B8h] [rbp+37h]
+  GUID v29; // [rsp+C0h] [rbp+3Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E0h] [rbp+5Fh]
 
-  v29 = a1;
-  v18 = 0;
-  v30 = CLSID_ImmersiveShell;
-  winrt::create_instance<IServiceProvider>(&punk, (__int64)&v30);
+  v28 = a1;
+  v17 = 0;
+  v29 = CLSID_ImmersiveShell;
+  winrt::create_instance<IServiceProvider>(&punk, (__int64)&v29);
   v2 = punk;
   if ( !punk )
   {
@@ -69,26 +68,26 @@ __int64 __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementatio
       401LL,
       (__int64)"pcshell\\twinui\\snapcomponent\\lib\\desktopsnaplayoutmanager.cpp",
       (const char *)0x80004005LL,
-      v14);
+      v13);
   }
-  *(_QWORD *)v20 = 0LL;
+  *(_QWORD *)v19 = 0LL;
   ((void (__fastcall *)(IUnknown *, SID *, GUID *, bool *))punk->lpVtbl[1].QueryInterface)(
     punk,
     &SID_VirtualDesktopManager,
     &GUID_4970ba3d_fd4e_4647_bea3_d89076ef4b9c,
-    v20);
+    v19);
   ppvOut = 0LL;
-  v27 = 0;
-  v28 = 0LL;
+  v26 = 0;
+  v27 = 0LL;
   v3 = IUnknown_QueryService(
          v2,
          &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5,
          &winrt::impl::guid_v<IApplicationViewCollection>,
          &ppvOut);
-  winrt::check_hresult((signed int *)&v16, v3, &v27);
+  winrt::check_hresult((signed int *)&v15, v3, &v26);
   v4 = (__int64 *)ppvOut;
-  *(_QWORD *)&v30.Data1 = ppvOut;
-  v18 = 2;
+  *(_QWORD *)&v29.Data1 = ppvOut;
+  v17 = 2;
   if ( !ppvOut )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -96,16 +95,16 @@ __int64 __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementatio
       411LL,
       (__int64)"pcshell\\twinui\\snapcomponent\\lib\\desktopsnaplayoutmanager.cpp",
       (const char *)0x80004002LL,
-      v14);
+      v13);
   }
   *(_QWORD *)a1 = 0LL;
   *(_QWORD *)(a1 + 8) = 0LL;
   *(_QWORD *)(a1 + 16) = 0LL;
-  v18 = 3;
-  v19 = 0LL;
+  v17 = 3;
+  v18 = 0LL;
   v5 = *v4;
-  v19 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v5 + 32))(v4, &v19);
+  v18 = 0LL;
+  v6 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v5 + 32))(v4, &v18);
   if ( v6 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -113,40 +112,40 @@ __int64 __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementatio
       416LL,
       (__int64)"pcshell\\twinui\\snapcomponent\\lib\\desktopsnaplayoutmanager.cpp",
       (const char *)(unsigned int)v6,
-      v14);
+      v13);
   }
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>(
-    (__int64)&v25,
-    v19);
+    (__int64)&v24,
+    v18);
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::Iterator::Iterator(
-    (__int64)&v23,
-    (__int64)&v25,
+    (__int64)&v22,
+    (__int64)&v24,
     0);
   details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::Iterator::Iterator(
-    (__int64)&v27,
-    (__int64)&v25,
-    v26);
-  while ( v23 != v27 || v24[1] != *((SnapLayoutHelpers **)&v28 + 1) )
+    (__int64)&v26,
+    (__int64)&v24,
+    v25);
+  while ( v22 != v26 || v23[1] != *((SnapLayoutHelpers **)&v27 + 1) )
   {
-    v7 = (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v24[0];
-    v21 = v24[0];
-    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v21);
+    v7 = (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v23[0];
+    v20 = v23[0];
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v20);
     ppvOut = 0LL;
     v8 = (*v7)[10];
     wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&ppvOut);
     if ( ((int (__fastcall *)(__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *), void **))v8)(
            v7,
            &ppvOut) >= 0
-      && SnapLayoutHelpers::IsSnappableWindow(v7, v9, 0LL, *(__int64 **)v20) )
+      && SnapLayoutHelpers::IsSnappableWindow(v7, v9, 0LL, *(__int64 **)v19) )
     {
       v10 = 0LL;
-      v16 = 0LL;
+      v15 = 0LL;
       if ( v7 )
       {
-        winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)&v16);
+        winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)&v15);
         v10 = v7;
-        v16 = v7;
-        Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v16);
+        v15 = v7;
+        Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v15);
       }
       v11 = *(__int64 **)(a1 + 8);
       if ( v11 == *(__int64 **)(a1 + 16) )
@@ -154,7 +153,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementatio
         std::vector<winrt::com_ptr<IApplicationView>>::_Emplace_reallocate<winrt::com_ptr<IApplicationView> &>(
           (__int64 **)a1,
           v11,
-          (__int64 *)&v16);
+          (__int64 *)&v15);
       }
       else
       {
@@ -162,27 +161,26 @@ __int64 __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementatio
         Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v11);
         *(_QWORD *)(a1 + 8) += 8LL;
       }
-      winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)&v16);
+      winrt::com_ptr<ISnapComponent>::~com_ptr<ISnapComponent>((__int64 *)&v15);
     }
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppvOut);
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v21);
-    ++v23;
-    details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::Iterator::GetCurrentObject(&v23);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v20);
+    ++v22;
+    details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::Iterator::GetCurrentObject(&v22);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v28);
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)v24);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
-  LOBYTE(v12) = v15;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v27);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)v23);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
   std::_Sort_unchecked_winrt::com_ptr_IApplicationView_____lambda_6875e63b3d0ecbbc887d662ab41e20e0___(
     *(__int64 **)a1,
     *(__int64 **)(a1 + 8),
     (__int64)(*(_QWORD *)(a1 + 8) - *(_QWORD *)a1) >> 3,
-    v12);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v19);
-  winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v30);
-  if ( *(_QWORD *)v20 )
+    v14);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v18);
+  winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&v29);
+  if ( *(_QWORD *)v19 )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v20);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v19);
   }
   winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)&punk);
   return a1;

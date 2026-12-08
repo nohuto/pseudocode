@@ -19,12 +19,12 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
 {
   unsigned int v3; // ebx
   int CanCastTo; // edi
-  _DWORD *v7; // r11
-  _DWORD *v9; // rcx
+  _DWORD *v6; // r11
+  _DWORD *v8; // rcx
+  struct IUnknown *v9; // r8
   struct IUnknown *v10; // r8
-  struct IUnknown *v11; // r8
-  int v12; // r9d
-  _DWORD *v13; // r11
+  int v11; // r9d
+  _DWORD *v12; // r11
   struct IUnknown *AsSite; // rax
 
   v3 = 0;
@@ -45,24 +45,24 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v7, &GUID_af0e2761_cba5_42d2_916e_e77f4680a58c, a1 + 104) )
+    if ( InlineIsEqualGUID(v6, &GUID_af0e2761_cba5_42d2_916e_e77f4680a58c) )
     {
-      *a3 = v10;
+      *a3 = v9;
       CanCastTo = 0;
       goto LABEL_4;
     }
-    if ( InlineIsEqualGUID(v9, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, &v10[1])
-      || *v13 == 3
-      && v13[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
-      && v13[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4
-      && v13[3] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4] )
+    if ( InlineIsEqualGUID(v8, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90)
+      || *v12 == 3
+      && v12[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
+      && v12[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4
+      && v12[3] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4] )
     {
-      *a3 = v11;
+      *a3 = v10;
       CanCastTo = 0;
     }
     else
     {
-      CanCastTo = v12;
+      CanCastTo = v11;
     }
   }
   if ( CanCastTo >= 0 )

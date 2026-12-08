@@ -70,15 +70,7 @@ __int64 __fastcall CVirtualAddressAllocator::MapVadVaRange(
   {
     _InterlockedIncrement(&dword_1C00768C4);
     WdLogSingleEntry1(6LL, 2371LL);
-    DxgkLogInternalTriageEvent(
-      v29,
-      262145LL,
-      v30,
-      (__int64)L"Failed to allocate VIDMM_MAPPED_VA_RANGE",
-      2371LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v29, 262145LL, v30);
     return 0LL;
   }
   if ( (unsigned int)Feature_3828576571__private_IsEnabledDeviceUsage() )

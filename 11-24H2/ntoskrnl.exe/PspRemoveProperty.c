@@ -13,35 +13,34 @@
 
 __int64 __fastcall PspRemoveProperty(_QWORD *a1, __int64 a2, _QWORD *a3)
 {
-  __int64 v6; // r8
   PVOID *PropertySetEntry; // rax
-  KIRQL v8; // r8
-  PVOID *v9; // rbx
-  PVOID *v10; // rcx
-  PVOID **v11; // rax
+  KIRQL v7; // r8
+  PVOID *v8; // rbx
+  PVOID *v9; // rcx
+  PVOID **v10; // rax
 
-  LOBYTE(v6) = KeAcquireSpinLockRaiseToDpc(a1 + 2);
-  PropertySetEntry = (PVOID *)PspFindPropertySetEntry(a1, a2, v6);
-  v9 = PropertySetEntry;
+  KeAcquireSpinLockRaiseToDpc(a1 + 2);
+  PropertySetEntry = (PVOID *)PspFindPropertySetEntry(a1, a2);
+  v8 = PropertySetEntry;
   if ( PropertySetEntry )
   {
     if ( a3 )
     {
       *a3 = PropertySetEntry[3];
     }
-    v10 = (PVOID *)*PropertySetEntry;
-    if ( *((PVOID **)*PropertySetEntry + 1) != PropertySetEntry || (v11 = (PVOID **)PropertySetEntry[1], *v11 != v9) )
+    v9 = (PVOID *)*PropertySetEntry;
+    if ( *((PVOID **)*PropertySetEntry + 1) != PropertySetEntry || (v10 = (PVOID **)PropertySetEntry[1], *v10 != v8) )
     {
       __fastfail(3u);
     }
-    *v11 = v10;
-    v10[1] = v11;
+    *v10 = v9;
+    v9[1] = v10;
   }
-  KeReleaseSpinLock(a1 + 2, v8);
-  if ( v9 )
+  KeReleaseSpinLock(a1 + 2, v7);
+  if ( v8 )
   {
-    ObfDereferenceObjectWithTag(v9[3], 'rPsP');
-    ExFreePoolWithTag(v9, 'PspP');
+    ObfDereferenceObjectWithTag(v8[3], 'rPsP');
+    ExFreePoolWithTag(v8, 'PspP');
   }
   return 0LL;
 }

@@ -36,8 +36,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource>::CanCastTo(
                     a1 + 176,
-                    a2,
-                    (__int64)a3);
+                    a2);
     }
     if ( CanCastTo >= 0 )
     {

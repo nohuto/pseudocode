@@ -34,7 +34,7 @@ __int64 __fastcall NtUserModifyWindowTouchCapability(__int64 a1, int a2, int a3)
       {
         if ( a3 )
         {
-          v10 = SetTouchWindowFlags(v6, a2 | 0x10000u, v9, v6);
+          v10 = SetTouchWindowFlags(v6, a2 | 0x10000u);
         }
         else
         {

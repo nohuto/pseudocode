@@ -22,97 +22,95 @@ __int64 __fastcall SystemSettings::Speech::AddVoicesSingleton::QueryVoicePackage
 {
   void **v2; // rbx
   const enum PayloadType (*v3)[1]; // r8
-  __int64 v4; // r9
-  __int64 *v5; // rdx
+  __int64 *v4; // rdx
+  __int64 v5; // rcx
   __int64 v6; // rcx
   __int64 v7; // rcx
-  __int64 v8; // rcx
-  _QWORD *v9; // r8
+  _QWORD *v8; // r8
+  __int64 v9; // rcx
   __int64 v10; // rcx
   __int64 v11; // rcx
   __int64 v12; // rcx
   __int64 v13; // rcx
   __int64 v14; // rcx
   __int64 v15; // rcx
-  __int64 v16; // rcx
-  char v18; // [rsp+20h] [rbp-168h]
-  _QWORD v19[3]; // [rsp+28h] [rbp-160h] BYREF
-  const wchar_t *v20; // [rsp+40h] [rbp-148h] BYREF
-  _BYTE v21[200]; // [rsp+48h] [rbp-140h] BYREF
-  void **v22; // [rsp+110h] [rbp-78h] BYREF
-  __int128 v23; // [rsp+118h] [rbp-70h] BYREF
-  __int64 v24; // [rsp+128h] [rbp-60h]
-  int v25; // [rsp+130h] [rbp-58h] BYREF
-  __int64 v26; // [rsp+138h] [rbp-50h]
-  __int64 v27; // [rsp+140h] [rbp-48h]
-  __int64 v28; // [rsp+148h] [rbp-40h]
-  __int64 v29; // [rsp+150h] [rbp-38h]
-  __int64 v30; // [rsp+158h] [rbp-30h]
-  __int64 v31; // [rsp+160h] [rbp-28h]
-  __int64 v32; // [rsp+168h] [rbp-20h]
+  char v17; // [rsp+20h] [rbp-168h]
+  _QWORD v18[3]; // [rsp+28h] [rbp-160h] BYREF
+  const wchar_t *v19; // [rsp+40h] [rbp-148h] BYREF
+  _BYTE v20[200]; // [rsp+48h] [rbp-140h] BYREF
+  void **v21; // [rsp+110h] [rbp-78h] BYREF
+  __int128 v22; // [rsp+118h] [rbp-70h] BYREF
+  __int64 v23; // [rsp+128h] [rbp-60h]
+  int v24; // [rsp+130h] [rbp-58h] BYREF
+  __int64 v25; // [rsp+138h] [rbp-50h]
+  __int64 v26; // [rsp+140h] [rbp-48h]
+  __int64 v27; // [rsp+148h] [rbp-40h]
+  __int64 v28; // [rsp+150h] [rbp-38h]
+  __int64 v29; // [rsp+158h] [rbp-30h]
+  __int64 v30; // [rsp+160h] [rbp-28h]
+  __int64 v31; // [rsp+168h] [rbp-20h]
 
   v2 = (void **)operator new(40LL);
-  v22 = v2;
-  memset_0(v21, 0, 0xC0uLL);
-  v20 = L"LanguageFeaturesOnDemand";
+  v21 = v2;
+  memset_0(v20, 0, 0xC0uLL);
+  v19 = L"LanguageFeaturesOnDemand";
   LanguageFeaturesRegistrar::LanguageFeaturesRegistrar(
     (LanguageFeaturesRegistrar *)v2,
-    (const struct CbsLanguageSession *)&v20,
+    (const struct CbsLanguageSession *)&v19,
     v3);
-  v22 = v2;
+  v21 = v2;
+  v22 = 0LL;
   v23 = 0LL;
-  v24 = 0LL;
-  std::unordered_map<std::wstring,CbsLanguageFeature>::unordered_map<std::wstring,CbsLanguageFeature>((__int64)&v25);
-  v19[0] = this;
-  v19[1] = &v23;
-  v19[2] = &v25;
-  LanguageFeaturesRegistrar::ForEachFeature__lambda_0c21c4d63fed7423a3052121ba639055___((__int64)v2, (__int64)v19);
-  LOBYTE(v4) = v18;
+  std::unordered_map<std::wstring,CbsLanguageFeature>::unordered_map<std::wstring,CbsLanguageFeature>((__int64)&v24);
+  v18[0] = this;
+  v18[1] = &v22;
+  v18[2] = &v24;
+  LanguageFeaturesRegistrar::ForEachFeature__lambda_0c21c4d63fed7423a3052121ba639055___((__int64)v2, (__int64)v18);
   std::_Sort_unchecked_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_______lambda_4cc455746347ff45eaae3436abde72a8___(
-    (__int128 *)v23,
-    *((__int128 **)&v23 + 1),
-    (__int64)(*((_QWORD *)&v23 + 1) - v23) >> 5,
-    v4);
-  v5 = (__int64 *)((char *)this + 168);
-  if ( (__int128 *)((char *)this + 168) != &v23 )
+    (__int128 *)v22,
+    *((__int128 **)&v22 + 1),
+    (__int64)(*((_QWORD *)&v22 + 1) - v22) >> 5,
+    v17);
+  v4 = (__int64 *)((char *)this + 168);
+  if ( (__int128 *)((char *)this + 168) != &v22 )
   {
-    v6 = *v5;
-    *v5 = v23;
-    *(_QWORD *)&v23 = v6;
-    v7 = *((_QWORD *)this + 22);
-    *((_QWORD *)this + 22) = *((_QWORD *)&v23 + 1);
-    *((_QWORD *)&v23 + 1) = v7;
-    v8 = *((_QWORD *)this + 23);
-    *((_QWORD *)this + 23) = v24;
-    v24 = v8;
+    v5 = *v4;
+    *v4 = v22;
+    *(_QWORD *)&v22 = v5;
+    v6 = *((_QWORD *)this + 22);
+    *((_QWORD *)this + 22) = *((_QWORD *)&v22 + 1);
+    *((_QWORD *)&v22 + 1) = v6;
+    v7 = *((_QWORD *)this + 23);
+    *((_QWORD *)this + 23) = v23;
+    v23 = v7;
   }
-  if ( (int *)((char *)this + 312) != &v25 )
+  if ( (int *)((char *)this + 312) != &v24 )
   {
-    std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::swap((int *)this + 78, &v25);
-    v10 = v9[1];
-    v9[1] = v26;
+    std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::swap((int *)this + 78, &v24);
+    v9 = v8[1];
+    v8[1] = v25;
+    v25 = v9;
+    v10 = v8[2];
+    v8[2] = v26;
     v26 = v10;
-    v11 = v9[2];
-    v9[2] = v27;
+    v11 = v8[3];
+    v8[3] = v27;
     v27 = v11;
-    v12 = v9[3];
-    v9[3] = v28;
+    v12 = v8[4];
+    v8[4] = v28;
     v28 = v12;
-    v13 = v9[4];
-    v9[4] = v29;
+    v13 = v8[5];
+    v8[5] = v29;
     v29 = v13;
-    v14 = v9[5];
-    v9[5] = v30;
+    v14 = v8[6];
+    v8[6] = v30;
     v30 = v14;
-    v15 = v9[6];
-    v9[6] = v31;
+    v15 = v8[7];
+    v8[7] = v31;
     v31 = v15;
-    v16 = v9[7];
-    v9[7] = v32;
-    v32 = v16;
   }
-  std::_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>::~_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>((__int64)&v25);
-  std::vector<std::wstring>::_Tidy((__int64)&v23);
-  std::unique_ptr<LanguageFeaturesRegistrar>::~unique_ptr<LanguageFeaturesRegistrar>(&v22);
+  std::_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>::~_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>((__int64)&v24);
+  std::vector<std::wstring>::_Tidy((__int64)&v22);
+  std::unique_ptr<LanguageFeaturesRegistrar>::~unique_ptr<LanguageFeaturesRegistrar>(&v21);
   return 0LL;
 }

@@ -19,50 +19,44 @@ struct tagWND *__fastcall _GetNextQueueWindow(struct tagWND *a1, int a2, int a3)
   struct tagWND *LastTopMostWindow; // rax
   const struct tagWND *TopLevelWindow; // rax
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
   struct tagWND *CompositeAppFrameWindowOrSelf; // rax
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   struct tagWND *WindowWorker; // rbx
-  __int64 v17; // rdi
-  struct tagWND *v18; // r14
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rax
-  __int64 v23; // r8
-  __int64 v24; // rax
-  struct tagWND *v25; // rax
-  struct tagWND *v26; // rcx
+  __int64 v13; // rdi
+  struct tagWND *v14; // r14
+  __int64 v15; // rdx
+  __int64 v16; // rax
+  __int64 v17; // r8
+  __int64 v18; // rax
+  struct tagWND *v19; // rax
+  struct tagWND *v20; // rcx
 
   v3 = 0;
   LastTopMostWindow = a1;
   if ( a1 || (LastTopMostWindow = (struct tagWND *)GetLastTopMostWindow(0LL)) != 0LL )
   {
     TopLevelWindow = (const struct tagWND *)GetTopLevelWindow((__int64)LastTopMostWindow);
-    CompositeAppFrameWindowOrSelf = CoreWindowProp::GetCompositeAppFrameWindowOrSelf(TopLevelWindow, v8, v9, v10);
+    CompositeAppFrameWindowOrSelf = CoreWindowProp::GetCompositeAppFrameWindowOrSelf(TopLevelWindow, v8);
     WindowWorker = CompositeAppFrameWindowOrSelf;
     if ( CompositeAppFrameWindowOrSelf )
     {
-      v17 = *((_QWORD *)CompositeAppFrameWindowOrSelf + 13);
-      if ( !v17 )
+      v13 = *((_QWORD *)CompositeAppFrameWindowOrSelf + 13);
+      if ( !v13 )
       {
-        v17 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v13, v12, v14, v15) + 20312) + 8LL) + 24LL);
-        WindowWorker = *(struct tagWND **)(v17 + 112);
+        v13 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v11, v10) + 20312) + 8LL) + 24LL);
+        WindowWorker = *(struct tagWND **)(v13 + 112);
       }
-      v18 = WindowWorker;
+      v14 = WindowWorker;
       while ( WindowWorker )
       {
         WindowWorker = GetWindowWorker(WindowWorker, (unsigned int)(a2 != 0) + 2);
         if ( !WindowWorker )
         {
-          WindowWorker = *(struct tagWND **)(v17 + 112);
+          WindowWorker = *(struct tagWND **)(v13 + 112);
           if ( a2 )
           {
-            WindowWorker = GetWindowWorker(*(struct tagWND **)(v17 + 112), 1);
+            WindowWorker = GetWindowWorker(*(struct tagWND **)(v13 + 112), 1);
           }
           if ( v3 )
           {
@@ -74,30 +68,30 @@ struct tagWND *__fastcall _GetNextQueueWindow(struct tagWND *a1, int a2, int a3)
             break;
           }
         }
-        if ( WindowWorker == v18 )
+        if ( WindowWorker == v14 )
         {
           break;
         }
-        v22 = *((_QWORD *)WindowWorker + 5);
-        if ( *(char *)(v22 + 24) >= 0
-          && (*(_BYTE *)(v22 + 27) & 8) == 0
-          && !(unsigned int)IsWindowUnderActiveLockScreen((__int64)WindowWorker, v19, v20, v21)
+        v16 = *((_QWORD *)WindowWorker + 5);
+        if ( *(char *)(v16 + 24) >= 0
+          && (*(_BYTE *)(v16 + 27) & 8) == 0
+          && !(unsigned int)IsWindowUnderActiveLockScreen((__int64)WindowWorker, v15)
           && (*(_BYTE *)(*((_QWORD *)WindowWorker + 5) + 31LL) & 0x10) != 0
           && !IsWindowCloaked(WindowWorker) )
         {
-          v24 = *((_QWORD *)WindowWorker + 25);
-          if ( !v24
-            || (*(_BYTE *)(*(_QWORD *)(v24 + 40) + 31LL) & 8) == 0
-            && (!a3 || (*(_BYTE *)(v23 + 24) & 8) == 0 && (*(_BYTE *)(v23 + 20) & 0x20) == 0) )
+          v18 = *((_QWORD *)WindowWorker + 25);
+          if ( !v18
+            || (*(_BYTE *)(*(_QWORD *)(v18 + 40) + 31LL) & 8) == 0
+            && (!a3 || (*(_BYTE *)(v17 + 24) & 8) == 0 && (*(_BYTE *)(v17 + 20) & 0x20) == 0) )
           {
-            v25 = (struct tagWND *)*((_QWORD *)WindowWorker + 15);
-            v26 = WindowWorker;
-            while ( v25 )
+            v19 = (struct tagWND *)*((_QWORD *)WindowWorker + 15);
+            v20 = WindowWorker;
+            while ( v19 )
             {
-              v26 = v25;
-              v25 = (struct tagWND *)*((_QWORD *)v25 + 15);
+              v20 = v19;
+              v19 = (struct tagWND *)*((_QWORD *)v19 + 15);
             }
-            if ( WindowWorker == *((struct tagWND **)v26 + 25) )
+            if ( WindowWorker == *((struct tagWND **)v20 + 25) )
             {
               return WindowWorker;
             }

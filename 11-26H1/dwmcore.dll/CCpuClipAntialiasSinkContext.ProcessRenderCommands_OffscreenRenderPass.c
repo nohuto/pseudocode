@@ -312,7 +312,7 @@ __int64 __fastcall CCpuClipAntialiasSinkContext::ProcessRenderCommands_Offscreen
   BYTE2(v95[0]) = 1;
   *(_QWORD *)&v98.right = v97;
   v120 = v98;
-  v30 = CSurfaceDrawListBrush::CreateWithContentRect((__int64 *)&v105, (__int64)v95, &v120.left, (__int64)&v103.right);
+  v30 = CSurfaceDrawListBrush::CreateWithContentRect((__int64 *)&v105, (__int16 *)v95, &v120.left, (__int64)&v103.right);
   if ( (_BYTE)v104 )
   {
     v31 = *(_QWORD *)&v103.right;

@@ -166,7 +166,7 @@ LABEL_31:
   {
     CurrentThread = KeGetCurrentThread();
   }
-  SpinLocka = PsGetPagePriorityThread((__int64)CurrentThread, *(unsigned int *)(a3 + 16));
+  SpinLocka = PsGetPagePriorityThread((__int64)CurrentThread);
   if ( SpinLocka != v12 )
   {
     SpinLocka = PsSetPagePriorityThread((__int64)CurrentThread, v12);

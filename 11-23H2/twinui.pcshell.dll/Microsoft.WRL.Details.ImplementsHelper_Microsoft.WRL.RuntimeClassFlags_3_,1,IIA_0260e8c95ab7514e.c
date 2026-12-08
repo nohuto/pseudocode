@@ -22,14 +22,14 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _DWORD *v10; // rcx
   _DWORD *v11; // r9
 
-  if ( !InlineIsEqualGUID(a2, &GUID_5f75d642_3fd3_46f6_86d3_a4aee3c0ffee, a1)
-    && !InlineIsEqualGUID(v2, &GUID_9f3bb1ba_6ccb_4dd0_98b0_ccfa58c0ffee, v3 + 8)
-    && !InlineIsEqualGUID(v5, &GUID_940c223d_5bdc_49db_968c_e4f3ef9b9270, v3 + 8)
-    && !InlineIsEqualGUID(v6, &GUID_9886efb0_afb3_4a35_b381_329935b32d5a, v3 + 8)
-    && !InlineIsEqualGUID(v7, &GUID_7860c098_fb29_49aa_a512_adacc0ffee84, v3 + 8)
-    && !InlineIsEqualGUID(v8, &GUID_747669b9_e53c_46ce_b0d5_6629c216fafc, v3 + 8)
-    && !InlineIsEqualGUID(v9, &GUID_9c74b145_d6c6_4c32_99e9_ea297bc0ffee, v3 + 8)
-    && !InlineIsEqualGUID(v10, &GUID_237c07c9_313b_4b5a_b98d_4f613da23e8f, v3 + 8) )
+  if ( !InlineIsEqualGUID(a2, &GUID_5f75d642_3fd3_46f6_86d3_a4aee3c0ffee)
+    && !InlineIsEqualGUID(v2, &GUID_9f3bb1ba_6ccb_4dd0_98b0_ccfa58c0ffee)
+    && !InlineIsEqualGUID(v5, &GUID_940c223d_5bdc_49db_968c_e4f3ef9b9270)
+    && !InlineIsEqualGUID(v6, &GUID_9886efb0_afb3_4a35_b381_329935b32d5a)
+    && !InlineIsEqualGUID(v7, &GUID_7860c098_fb29_49aa_a512_adacc0ffee84)
+    && !InlineIsEqualGUID(v8, &GUID_747669b9_e53c_46ce_b0d5_6629c216fafc)
+    && !InlineIsEqualGUID(v9, &GUID_9c74b145_d6c6_4c32_99e9_ea297bc0ffee)
+    && !InlineIsEqualGUID(v10, &GUID_237c07c9_313b_4b5a_b98d_4f613da23e8f) )
   {
     return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IImmersiveApplicationManagerSafeForSyncCallouts2,IApplicationStateChangeHandler,IImmersiveSessionIdleNotification,IRequestTrustedComponentForegroundControlInitialization,IAppSwitchingTestability,IImmersiveApplicationPresentation,IApplicationViewReconstitution,IApplicationViewSerialization,IPrivilegedOperationsConsumer,Windows::Internal::Shell::Desktop::ViewManagerInterop::IObjectProviderForWindow,IImmersiveApplicationTerminator,IImmersiveApplicationTitleBarManager,IUncloakWindowService,IXamlIslandPopupManager,IWindowManagementShowMoveSizeEvents>::CanCastTo(
              v3 + 8,

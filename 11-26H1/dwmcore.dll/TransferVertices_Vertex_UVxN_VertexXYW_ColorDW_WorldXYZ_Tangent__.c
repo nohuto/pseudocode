@@ -224,8 +224,7 @@ __int64 __fastcall TransferVertices<Vertex_UVxN<VertexXYW_ColorDW_WorldXYZ_Tange
       VertexTransfer::Transfer_VertexTransfer::CGeneral3DOperator_Vertex_UVxN_VertexXYW_ColorDW_WorldXYZ_Tangent____0_Vertex_UVxN_VertexXYW_ColorDW_WorldXYZ_Tangent___(
         a1,
         (float *)v13,
-        v4,
-        (__int64)v14);
+        v4);
     }
     result = *(unsigned int *)(a1 + 20);
     dword_1803F978C += result;

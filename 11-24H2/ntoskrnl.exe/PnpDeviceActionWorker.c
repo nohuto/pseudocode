@@ -170,7 +170,7 @@ LABEL_6:
       CurrentThread = KeGetCurrentThread();
       v11 = (signed __int64 *)(v5 + 88);
       --CurrentThread->KernelApcDisable;
-      v12 = KeAbPreAcquire(v5 + 88, 0LL, 0LL);
+      v12 = KeAbPreAcquire(v5 + 88, 0LL);
       v13 = v12;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 88), 0LL) )
       {
@@ -439,7 +439,7 @@ LABEL_37:
             PowerRelations = PiProcessStartSystemDevices(v5);
             goto LABEL_110;
           }
-          PowerRelations = PiConfigureDevice(v5, v23, v21);
+          PowerRelations = PiConfigureDevice(v5);
           goto LABEL_38;
         }
         v3 = -1073741823;

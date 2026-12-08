@@ -17,7 +17,7 @@ __int64 __fastcall winrt::impl::root_implements<winrt::Windows::Internal::Shell:
   bool v5; // zf
   signed __int64 v6; // rax
 
-  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 32, 0LL, a1 + 32);
+  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 32, 0LL);
   do
   {
     if ( v1 < 0 )

@@ -8,16 +8,12 @@
  */
 
 __int64 __fastcall winrt::impl::producers_base<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,std::tuple<winrt::Udwm::Transitions::Private::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition>>::producers_base<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,std::tuple<winrt::Udwm::Transitions::Private::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition>>(
-        _QWORD *a1,
-        __int64 a2)
+        _QWORD *a1)
 {
-  __int64 v2; // rcx
-  __int64 v3; // r8
+  __int64 v1; // rcx
+  __int64 v2; // r8
 
-  winrt::impl::producer_convert<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,winrt::Udwm::Transitions::Private::ScreenRotationTransition,void>::producer_convert<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,winrt::Udwm::Transitions::Private::ScreenRotationTransition,void>(
-    a1,
-    a2,
-    (__int64)a1);
-  winrt::impl::producer_convert<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition,void>::producer_convert<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition,void>((_QWORD *)(v2 + 8));
-  return v3;
+  winrt::impl::producer_convert<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,winrt::Udwm::Transitions::Private::ScreenRotationTransition,void>::producer_convert<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,winrt::Udwm::Transitions::Private::ScreenRotationTransition,void>(a1);
+  winrt::impl::producer_convert<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition,void>::producer_convert<winrt::Udwm::Transitions::Private::implementation::ScreenRotationTransition,winrt::Udwm::Transitions::Private::IScreenRotationTransition,void>((_QWORD *)(v1 + 8));
+  return v2;
 }

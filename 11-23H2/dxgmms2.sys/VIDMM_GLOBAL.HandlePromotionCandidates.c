@@ -98,15 +98,7 @@ LABEL_4:
       if ( this != (VIDMM_GLOBAL *)-41072LL && *((struct _KTHREAD **)this + 5135) == KeGetCurrentThread() )
       {
         WdLogSingleEntry1(1LL, 1453LL);
-        DxgkLogInternalTriageEvent(
-          v11,
-          262146LL,
-          v12,
-          (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-          1453LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v11, 262146LL, v12);
       }
       KeEnterCriticalRegion();
       if ( !ExTryAcquirePushLockSharedEx(PushLock, 0) )

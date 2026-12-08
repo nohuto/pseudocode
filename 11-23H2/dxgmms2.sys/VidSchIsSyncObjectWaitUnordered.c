@@ -16,15 +16,7 @@ char __fastcall VidSchIsSyncObjectWaitUnordered(__int64 a1, unsigned __int64 a2)
   if ( !a1 )
   {
     WdLogSingleEntry0(1LL);
-    DxgkLogInternalTriageEvent(
-      v6,
-      0x40000LL,
-      v7,
-      (__int64)L"NULL VIDSCH_SYNC_OBJECT pointer, returning FALSE",
-      11742LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v6, 0x40000LL, v7);
     return 0;
   }
   v3 = *(_DWORD *)(a1 + 48);

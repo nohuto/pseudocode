@@ -423,7 +423,7 @@ void __fastcall TcpRtoTimeout(__int64 a1)
     TcpTcbChangeCongestionState(a1, 2);
     if ( (*(_BYTE *)(a1 + 800) & 7) == 6 )
     {
-      Bbr2SetCongestionState((_DWORD *)a1, 2LL);
+      Bbr2SetCongestionState((_DWORD *)a1, 2);
     }
     v12 = (unsigned int *)(a1 + 816);
     if ( (*(_BYTE *)(a1 + 784) & 4) != 0 )

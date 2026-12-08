@@ -49,27 +49,24 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
   char v25; // bl
   __int64 v26; // r12
   __int64 v27; // rdx
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  int *v30; // r9
-  struct CFrameInfo *v31; // rdx
-  unsigned __int64 v32; // rax
-  double v33; // xmm0_8
-  __int64 v34; // r10
-  double v35; // xmm0_8
-  double v36; // xmm4_8
-  __int64 v37; // rax
-  double v38; // xmm5_8
-  double v39; // xmm0_8
-  __int64 v40; // rcx
-  __int128 v41; // [rsp+40h] [rbp-78h] BYREF
-  __int128 v42; // [rsp+50h] [rbp-68h]
-  __int128 v43; // [rsp+60h] [rbp-58h]
-  _EVENT_DATA_DESCRIPTOR v44; // [rsp+70h] [rbp-48h] BYREF
+  __int64 v28; // r8
+  int *v29; // r9
+  struct CFrameInfo *v30; // rdx
+  __int64 v31; // r10
+  double v32; // xmm0_8
+  double v33; // xmm4_8
+  __int64 v34; // rax
+  double v35; // xmm5_8
+  double v36; // xmm0_8
+  __int64 v37; // rcx
+  __int128 v38; // [rsp+40h] [rbp-78h] BYREF
+  __int128 v39; // [rsp+50h] [rbp-68h]
+  __int128 v40; // [rsp+60h] [rbp-58h]
+  _EVENT_DATA_DESCRIPTOR v41; // [rsp+70h] [rbp-48h] BYREF
 
-  v41 = 0LL;
-  v42 = 0LL;
-  v43 = 0LL;
+  v38 = 0LL;
+  v39 = 0LL;
+  v40 = 0LL;
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
     McGenEventWrite_EventWriteTransfer(
@@ -77,7 +74,7 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
       &EVTDESC_SCHEDULE_GETPRESENTSTATS_Start,
       a3,
       1u,
-      &v44);
+      &v41);
   }
   v4 = (_OWORD *)*((_QWORD *)this + 527);
   v5 = *((_QWORD *)this + 526);
@@ -93,7 +90,7 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
   {
     v10 = (*(__int64 (__fastcall **)(struct IMonitorTarget *, __int128 *))(*(_QWORD *)PrimaryMonitorTarget + 136LL))(
             PrimaryMonitorTarget,
-            &v41);
+            &v38);
     if ( v10 < 0 )
     {
       MilInstrumentationCheckHR_MaybeFailFast(v11, &dword_1803569D0, 3u, v10, 0x303u, 0LL);
@@ -103,9 +100,9 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
       v12 = (*(__int64 (__fastcall **)(struct IMonitorTarget *))(*(_QWORD *)v9 + 88LL))(v9);
       v13 = *((_QWORD *)this + 526);
       v14 = v12;
-      *(_OWORD *)(v13 + 112) = v41;
-      *(_OWORD *)(v13 + 128) = v42;
-      v15 = v43;
+      *(_OWORD *)(v13 + 112) = v38;
+      *(_OWORD *)(v13 + 128) = v39;
+      v15 = v40;
       *(_BYTE *)(v13 + 172) = 1;
       *(_OWORD *)(v13 + 144) = v15;
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_Scheduler_VSync_Smoothing>::ReportUsage(
@@ -113,7 +110,7 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
         1u,
         v16,
         v17);
-      v18 = *((_QWORD *)&v42 + 1);
+      v18 = *((_QWORD *)&v39 + 1);
       if ( *((_BYTE *)this + 4552) && v14 )
       {
         if ( v14 < 0 )
@@ -130,14 +127,14 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
         {
           *(double *)(v20 + 32) = v19;
           LinearFitT<256>::Reset(*((_QWORD *)this + 1170));
-          v18 = *((_QWORD *)&v42 + 1);
+          v18 = *((_QWORD *)&v39 + 1);
         }
         v21 = *((_QWORD *)this + 527);
         if ( *(_BYTE *)(v21 + 172)
           && (unsigned int)(int)((double)((int)v18 - *(_DWORD *)(v21 + 136)) / v19 + 0.5) >= 5uLL )
         {
           LinearFitT<256>::Reset(*((_QWORD *)this + 1170));
-          v18 = *((_QWORD *)&v42 + 1);
+          v18 = *((_QWORD *)&v39 + 1);
         }
         v22 = (double)(int)v18 / v19 + 0.5;
         v23 = (unsigned int)(int)v22;
@@ -149,7 +146,7 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
             v24,
             &EVTDESC_SCHEDULE_VSYNC_QPC_SMOOTHING_UPDATE,
             (unsigned int)(int)v22,
-            *((_QWORD *)&v42 + 1));
+            *((_QWORD *)&v39 + 1));
           v25 = Microsoft_Windows_Dwm_CoreEnableBits;
         }
         v26 = *((_QWORD *)this + 1170);
@@ -160,46 +157,36 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
                                  + 0.5);
         if ( (v25 & 1) != 0 )
         {
-          v32 = 0LL;
-          v33 = (double)(int)v18 / (double)(int)g_qpcFrequency.LowPart * 10000000.0;
-          if ( v33 >= 9.223372036854776e18 )
+          v32 = LinearFitT<256>::ComputeAverage(v26);
+          v34 = 0LL;
+          v36 = v32 / v33 * v35;
+          if ( v36 >= 9.223372036854776e18 )
           {
-            v33 = v33 - 9.223372036854776e18;
-            if ( v33 < 9.223372036854776e18 )
+            v36 = v36 - 9.223372036854776e18;
+            if ( v36 < 9.223372036854776e18 )
             {
-              v32 = 0x8000000000000000uLL;
+              v34 = v31;
             }
           }
-          v35 = LinearFitT<256>::ComputeAverage(v26, v27, v32 + (unsigned int)(int)v33);
-          v37 = 0LL;
-          v39 = v35 / v36 * v38;
-          if ( v39 >= 9.223372036854776e18 )
-          {
-            v39 = v39 - 9.223372036854776e18;
-            if ( v39 < 9.223372036854776e18 )
-            {
-              v37 = v34;
-            }
-          }
-          v40 = 256LL;
+          v37 = 256LL;
           if ( *(_DWORD *)(v26 + 8) < 0x100u )
           {
-            v40 = *(unsigned int *)(v26 + 8);
+            v37 = *(unsigned int *)(v26 + 8);
           }
-          McTemplateU0xxxiid_EventWriteTransfer(v40, v37 + (unsigned int)(int)v39, v23);
+          McTemplateU0xxxiid_EventWriteTransfer(v37, v34 + (unsigned int)(int)v36, v23);
         }
       }
       *(_QWORD *)(*((_QWORD *)this + 526) + 160LL) = v18;
       CRateInfo::SetNominalRefreshPeriod((CRateInfo *)(*((_QWORD *)this + 526) + 232LL), v14);
-      CScheduleFrameInfoVolatileData::TracePresentStats(*((CScheduleFrameInfoVolatileData **)this + 526), v28, v29);
-      v31 = (struct CFrameInfo *)*((_QWORD *)this + 527);
-      if ( *((_BYTE *)v31 + 172) && !*((_BYTE *)this + 4548) )
+      CScheduleFrameInfoVolatileData::TracePresentStats(*((CScheduleFrameInfoVolatileData **)this + 526), v27, v28);
+      v30 = (struct CFrameInfo *)*((_QWORD *)this + 527);
+      if ( *((_BYTE *)v30 + 172) && !*((_BYTE *)this + 4548) )
       {
         CRateInfo::CalculateEffectiveRefreshRate(
           (CRateInfo *)(*((_QWORD *)this + 526) + 232LL),
-          v31,
+          v30,
           *((struct CFrameInfo **)this + 526),
-          v30);
+          v29);
       }
     }
   }
@@ -210,6 +197,6 @@ void __fastcall CPartitionVerticalBlankScheduler::GetPresentStatisticsAndAdjustR
       &EVTDESC_SCHEDULE_GETPRESENTSTATS_Stop,
       v8,
       1u,
-      &v44);
+      &v41);
   }
 }

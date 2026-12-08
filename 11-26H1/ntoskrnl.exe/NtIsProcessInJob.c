@@ -32,7 +32,7 @@ NTSTATUS NtIsProcessInJob(HANDLE ProcessHandle, HANDLE JobHandle)
   {
     result = ObpReferenceObjectByHandleWithTag(
                (ULONG_PTR)ProcessHandle,
-               0x1000u,
+               4096,
                (__int64)PsProcessType,
                PreviousMode,
                'bJsP',

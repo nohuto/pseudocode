@@ -22,22 +22,22 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StCompactionPerformEmergency(__int64 a1)
   unsigned int v6; // esi
   int v7; // r13d
   unsigned __int64 UnbiasedInterruptTime; // rax
-  __int64 v9; // r8
-  __int64 v10; // rdx
-  unsigned __int16 *v11; // r15
-  __int64 v12; // rcx
-  unsigned __int16 *v13; // r12
-  unsigned __int16 *v14; // rbx
-  unsigned __int64 v15; // rax
-  unsigned int v16; // r11d
-  __int64 v18; // rsi
+  __int64 v9; // rdx
+  _WORD *v10; // r15
+  __int64 v11; // rcx
+  _WORD *v12; // r12
+  _WORD *v13; // rbx
+  unsigned __int64 v14; // rax
+  unsigned int v15; // r11d
+  __int64 v17; // rsi
+  unsigned int v18; // r9d
   unsigned int v19; // r9d
-  unsigned int v20; // r9d
-  __int64 v21; // rax
-  __int64 v22; // r8
+  __int64 v20; // rax
+  __int64 v21; // r8
+  unsigned int v22; // r8d
   unsigned int v24; // [rsp+80h] [rbp+8h]
   int v25; // [rsp+88h] [rbp+10h]
-  unsigned __int16 *v26; // [rsp+90h] [rbp+18h]
+  _WORD *v26; // [rsp+90h] [rbp+18h]
   unsigned __int64 v27; // [rsp+98h] [rbp+20h]
 
   v1 = *(_DWORD *)(a1 + 784);
@@ -50,16 +50,16 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StCompactionPerformEmergency(__int64 a1)
   v7 = 0;
   v24 = v6;
   UnbiasedInterruptTime = KiQueryUnbiasedInterruptTime(v5);
-  v10 = *(_QWORD *)(a1 + 1032);
+  v9 = *(_QWORD *)(a1 + 1032);
   v27 = UnbiasedInterruptTime;
-  v11 = (unsigned __int16 *)(v10 + 2LL * *(unsigned int *)(a1 + 1096));
-  v12 = *(unsigned int *)(a1 + 856);
-  v26 = v11;
-  v13 = (unsigned __int16 *)(v10 + 2 * v12);
+  v10 = (_WORD *)(v9 + 2LL * *(unsigned int *)(a1 + 1096));
+  v11 = *(unsigned int *)(a1 + 856);
+  v26 = v10;
+  v12 = (_WORD *)(v9 + 2 * v11);
   while ( 2 )
   {
-    v14 = v11;
-    if ( v11 >= v13 )
+    v13 = v10;
+    if ( v10 >= v12 )
     {
       goto LABEL_29;
     }
@@ -71,32 +71,32 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StCompactionPerformEmergency(__int64 a1)
         && (v7 & 7) == 0
         && v7 )
       {
-        LOBYTE(v12) = 1;
-        v15 = KiQueryUnbiasedInterruptTime(v12) - v27;
-        if ( !(v16 >= 0x40 ? v15 < 0x1C9C380 : v15 < 0x2FAF080) )
+        LOBYTE(v11) = 1;
+        v14 = KiQueryUnbiasedInterruptTime(v11) - v27;
+        if ( !(v15 >= 0x40 ? v14 < 0x1C9C380 : v14 < 0x2FAF080) )
         {
           break;
         }
       }
-      v12 = 0x1FFFLL;
-      if ( (*v14 & 0x1FFF) == 0 || (*v14 & 0x1FFFu) > v6 )
+      v11 = 0x1FFFLL;
+      if ( (*v13 & 0x1FFF) == 0 || (*v13 & 0x1FFFu) > v6 )
       {
         goto LABEL_27;
       }
-      v18 = ((__int64)v14 - *(_QWORD *)(a1 + 1032)) >> 1;
-      if ( !SMKM_STORE<SM_TRAITS>::SmStIsRegionBusy(*(_QWORD *)(a1 + 800), v18, v9, *v14) )
+      v17 = ((__int64)v13 - *(_QWORD *)(a1 + 1032)) >> 1;
+      if ( !SMKM_STORE<SM_TRAITS>::SmStIsRegionBusy(*(_QWORD *)(a1 + 800), v17) )
       {
-        v20 = v19 >> 13;
+        v19 = v18 >> 13;
         if ( *(_BYTE *)(a1 + 776) )
         {
-          v20 = 0;
+          v19 = 0;
         }
-        if ( (_DWORD)v18 == *(_DWORD *)(a1 + 16 * (v20 + 78LL)) )
+        if ( (_DWORD)v17 == *(_DWORD *)(a1 + 16 * (v19 + 78LL)) )
         {
           goto LABEL_26;
         }
         ++v7;
-        if ( (int)ST_STORE<SM_TRAITS>::StCompactRegions(a1, 0LL, v18, 0LL, v18, 0) >= 0 )
+        if ( (int)ST_STORE<SM_TRAITS>::StCompactRegions(a1, 0LL, v17, 0LL, v17, 0) >= 0 )
         {
           goto LABEL_24;
         }
@@ -104,22 +104,22 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StCompactionPerformEmergency(__int64 a1)
         {
           break;
         }
-        v21 = ST_STORE<SM_TRAITS>::StMapAndLockRegion(a1, v18, 0, 1LL);
-        if ( v21 )
+        v20 = ST_STORE<SM_TRAITS>::StMapAndLockRegion(a1, v17, 0, 1LL);
+        if ( v20 )
         {
-          if ( v21 != -1 )
+          if ( v20 != -1 )
           {
-            if ( (int)ST_STORE<SM_TRAITS>::StCompactRegions(a1, v21, v18, v21, v18, 0) < 0 )
+            if ( (int)ST_STORE<SM_TRAITS>::StCompactRegions(a1, v20, v17, v20, v17, 0) < 0 )
             {
               NT_ASSERT("(((NTSTATUS)(Status)) >= 0)");
             }
-            ST_STORE<SM_TRAITS>::StUnlockAndUnmapRegion(a1, v18, v22);
+            ST_STORE<SM_TRAITS>::StUnlockAndUnmapRegion(a1, v17, v21);
 LABEL_24:
-            v9 = (16 * (*v14 & 0x1FFF) + 4095) & 0xFFFFF000;
-            v12 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 800) + 6216LL) + 8LL * (unsigned int)v18);
-            if ( v12 >= 0 )
+            v11 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 800) + 6216LL) + 8LL * (unsigned int)v17);
+            if ( v11 >= 0 )
             {
-              MmStoreDecommitVirtualMemory((unsigned int)v9 + (v12 & 0x7FFFFFFFFFFF0000LL), (unsigned int)(v25 - v9));
+              v22 = (16 * (*v13 & 0x1FFF) + 4095) & 0xFFFFF000;
+              MmStoreDecommitVirtualMemory(v22 + (v11 & 0x7FFFFFFFFFFF0000LL), v25 - v22);
             }
             goto LABEL_26;
           }
@@ -129,25 +129,25 @@ LABEL_24:
 LABEL_26:
       v6 = v24;
 LABEL_27:
-      ++v14;
+      ++v13;
     }
-    while ( v14 < v13 );
-    v11 = v26;
+    while ( v13 < v12 );
+    v10 = v26;
     v6 = v24;
 LABEL_29:
-    if ( v14 == v13 )
+    if ( v13 == v12 )
     {
-      if ( v11 != *(unsigned __int16 **)(a1 + 1032) )
+      if ( v10 != *(_WORD **)(a1 + 1032) )
       {
-        v13 = v11;
-        v26 = *(unsigned __int16 **)(a1 + 1032);
-        v11 = v26;
+        v12 = v10;
+        v26 = *(_WORD **)(a1 + 1032);
+        v10 = v26;
         continue;
       }
     }
     else
     {
-      v2 = ((__int64)v14 - *(_QWORD *)(a1 + 1032)) >> 1;
+      v2 = ((__int64)v13 - *(_QWORD *)(a1 + 1032)) >> 1;
     }
     break;
   }

@@ -20,53 +20,51 @@ void __fastcall StringFeedbackEngineExternal::RemoveCaptureProcessedEventHandler
         StringFeedbackEngineExternal *this,
         int a2)
 {
-  __int64 v3; // r8
-  _QWORD *v4; // rax
-  __int64 v5; // rbx
-  int v6; // eax
-  int v7[10]; // [rsp+20h] [rbp-28h] BYREF
+  _QWORD *v3; // rax
+  __int64 v4; // rbx
+  int v5; // eax
+  int v6[10]; // [rsp+20h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v9; // [rsp+50h] [rbp+8h] BYREF
-  int v10; // [rsp+58h] [rbp+10h] BYREF
-  __int64 v11; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v8; // [rsp+50h] [rbp+8h] BYREF
+  int v9; // [rsp+58h] [rbp+10h] BYREF
+  __int64 v10; // [rsp+60h] [rbp+18h] BYREF
 
-  v10 = a2;
+  v9 = a2;
   std::unique_lock<std::mutex>::unique_lock<std::mutex>(
-    (__int64)v7,
+    (__int64)v6,
     (StringFeedbackEngineExternal *)((char *)this + 16));
   std::_Hash<std::_Umap_traits<int,Microsoft::WRL::ComPtr<ShellHotkeyRegistrationImpl>,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int>>,std::allocator<std::pair<int const,Microsoft::WRL::ComPtr<ShellHotkeyRegistrationImpl>>>,0>>::find(
     (_QWORD *)this + 12,
-    &v9,
-    (const unsigned __int8 *)&v10);
-  v4 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+    &v8,
+    (const unsigned __int8 *)&v9);
+  v3 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                    (__int64)this + 96,
-                   &v11,
-                   v3);
-  if ( *v4 == v9 )
+                   &v10);
+  if ( *v3 == v8 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       105LL,
       (__int64)"shell\\twinui\\feedback\\lib\\stringfeedbackengineexternal.cpp",
       (const char *)0x80070490LL,
-      v7[0]);
+      v6[0]);
   }
-  v5 = *(_QWORD *)(std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v9)
+  v4 = *(_QWORD *)(std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v8)
                  + 8);
-  std::unique_lock<std::mutex>::unlock((__int64)v7);
-  v6 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 1) + 96LL))(*((_QWORD *)this + 1), v5);
-  if ( v6 < 0 )
+  std::unique_lock<std::mutex>::unlock((__int64)v6);
+  v5 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 1) + 96LL))(*((_QWORD *)this + 1), v4);
+  if ( v5 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       110LL,
       (__int64)"shell\\twinui\\feedback\\lib\\stringfeedbackengineexternal.cpp",
-      (const char *)(unsigned int)v6,
-      v7[0]);
+      (const char *)(unsigned int)v5,
+      v6[0]);
   }
-  std::unique_lock<std::mutex>::lock((__int64)v7);
+  std::unique_lock<std::mutex>::lock((__int64)v6);
   std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::erase(
     (_QWORD *)this + 12,
-    (const unsigned __int8 *)&v10);
-  std::unique_lock<std::mutex>::~unique_lock<std::mutex>((__int64)v7);
+    (const unsigned __int8 *)&v9);
+  std::unique_lock<std::mutex>::~unique_lock<std::mutex>((__int64)v6);
 }

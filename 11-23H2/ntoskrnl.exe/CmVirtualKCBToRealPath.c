@@ -15,53 +15,53 @@
  *     RtlFreeUnicodeString
  */
 
-__int64 __fastcall CmVirtualKCBToRealPath(__int64 a1, UNICODE_STRING *a2, __int64 a3)
+__int64 __fastcall CmVirtualKCBToRealPath(__int64 a1, UNICODE_STRING *a2)
 {
   NTSTATUS appended; // ebx
-  UNICODE_STRING *v6; // rdi
-  unsigned int v7; // ebp
-  int v8; // edx
-  unsigned __int64 v9; // rcx
-  unsigned __int16 v10; // r14
+  UNICODE_STRING *v5; // rdi
+  unsigned int v6; // ebp
+  int v7; // edx
+  unsigned __int64 v8; // rcx
+  unsigned __int16 v9; // r14
   wchar_t *Pool2; // rax
   UNICODE_STRING Source; // [rsp+20h] [rbp-28h] BYREF
-  UNICODE_STRING *v13; // [rsp+60h] [rbp+18h] BYREF
+  UNICODE_STRING *v12; // [rsp+60h] [rbp+18h] BYREF
 
   appended = STATUS_INSUFFICIENT_RESOURCES;
   if ( !CmpVEEnabled )
   {
     return 3221225485LL;
   }
-  v13 = 0LL;
-  CmpConstructNameWithStatus(a1, &v13, a3);
-  v6 = v13;
-  if ( v13 )
+  v12 = 0LL;
+  CmpConstructNameWithStatus(a1, &v12);
+  v5 = v12;
+  if ( v12 )
   {
-    v7 = 0;
-    v8 = 5;
-    v9 = 0LL;
-    while ( v13->Buffer[v9 / 2] != 92 || --v8 )
+    v6 = 0;
+    v7 = 5;
+    v8 = 0LL;
+    while ( v12->Buffer[v8 / 2] != 92 || --v7 )
     {
-      v9 = 2LL * ++v7;
-      if ( v9 >= v13->Length )
+      v8 = 2LL * ++v6;
+      if ( v8 >= v12->Length )
       {
         appended = STATUS_INVALID_PARAMETER;
         goto LABEL_14;
       }
     }
-    v10 = v13->Length + 2 * (9 - v7);
-    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v13->Length + 2 * (9 - v7), 'bNMC');
+    v9 = v12->Length + 2 * (9 - v6);
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v12->Length + 2 * (9 - v6), 'bNMC');
     a2->Buffer = Pool2;
     if ( Pool2 )
     {
-      a2->MaximumLength = v10;
+      a2->MaximumLength = v9;
       a2->Length = 0;
-      Source = *v6;
+      Source = *v5;
       Source.Length = 18;
       appended = RtlAppendUnicodeStringToString(a2, &Source);
       if ( appended < 0
-        || (Source.Length = v6->Length - 2 * v7,
-            Source.Buffer += v7,
+        || (Source.Length = v5->Length - 2 * v6,
+            Source.Buffer += v6,
             appended = RtlAppendUnicodeStringToString(a2, &Source),
             appended < 0) )
       {
@@ -69,7 +69,7 @@ __int64 __fastcall CmVirtualKCBToRealPath(__int64 a1, UNICODE_STRING *a2, __int6
       }
     }
 LABEL_14:
-    CmpFreeTransientPoolWithTag(v6, 0x624E4D43u);
+    CmpFreeTransientPoolWithTag(v5, 0x624E4D43u);
   }
   return (unsigned int)appended;
 }

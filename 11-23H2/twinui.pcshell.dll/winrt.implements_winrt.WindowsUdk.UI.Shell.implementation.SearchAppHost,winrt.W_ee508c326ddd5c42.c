@@ -8,41 +8,40 @@
 
 __int64 __fastcall winrt::implements<winrt::WindowsUdk::UI::Shell::implementation::SearchAppHost,winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::WindowsUdk::UI::Shell::ISearchAppHost2,winrt::WindowsUdk::UI::Shell::ISearchAppHost3,winrt::WindowsUdk::UI::Shell::ISearchAppHost4>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
-  _QWORD *v5; // rcx
-  __int64 v6; // r8
-  _QWORD *v7; // r10
-  __int64 v8; // rax
-  __int64 v10; // rax
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  _QWORD *v4; // rcx
+  __int64 v5; // r8
+  _QWORD *v6; // r10
+  __int64 v7; // rax
+  __int64 v9; // rax
 
-  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost>, a3, a1) )
+  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost>) )
   {
-    v10 = v4 + 16;
-    return v10 & -(__int64)(v4 != 0);
+    v9 = v3 + 16;
+    return v9 & -(__int64)(v3 != 0);
   }
-  if ( winrt::operator==(v3, winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost2>, 0LL) )
+  if ( winrt::operator==(v2, winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost2>) )
   {
-    v10 = v4 + 24;
-    return v10 & -(__int64)(v4 != 0);
+    v9 = v3 + 24;
+    return v9 & -(__int64)(v3 != 0);
   }
-  if ( winrt::operator==(v5, winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost3>) )
+  if ( winrt::operator==(v4, winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost3>) )
   {
-    v10 = v4 + 32;
-    return v10 & -(__int64)(v4 != 0);
+    v9 = v3 + 32;
+    return v9 & -(__int64)(v3 != 0);
   }
-  v8 = *v7 - winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost4>;
-  if ( *v7 == winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost4> )
+  v7 = *v6 - winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost4>;
+  if ( *v6 == winrt::impl::guid_v<winrt::WindowsUdk::UI::Shell::ISearchAppHost4> )
   {
-    v8 = v7[1] - 0x4A236E019E7CDA95LL;
+    v7 = v6[1] - 0x4A236E019E7CDA95LL;
   }
-  if ( !v8 )
+  if ( !v7 )
   {
-    v10 = v4 + 40;
-    return v10 & -(__int64)(v4 != 0);
+    v9 = v3 + 40;
+    return v9 & -(__int64)(v3 != 0);
   }
-  return v6;
+  return v5;
 }

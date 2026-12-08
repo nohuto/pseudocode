@@ -21,21 +21,22 @@ __int64 __fastcall ExPoolQueryLimits(void *Src, size_t Size, void *a3, size_t a4
   _DWORD *Pool2; // rax
   int v12; // eax
   ULONGLONG v13; // rax
-  _QWORD *v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
   __int64 i; // r10
-  __int64 v18; // rax
-  __int64 v19; // r11
-  _QWORD *v20; // rcx
-  __int64 v21; // rax
-  __int64 v22; // r11
+  __int64 v15; // r9
+  __int64 v16; // rax
+  __int64 v17; // r11
+  _QWORD *v18; // rdx
+  _QWORD *v19; // rcx
+  __int64 v20; // rax
+  _QWORD *v21; // rdx
+  _QWORD *v22; // r8
+  __int64 v23; // r11
   unsigned __int8 OldIrql; // r14
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *SchedulerAssist; // r8
-  int v27; // eax
-  bool v28; // zf
+  int v28; // eax
+  bool v29; // zf
   ULONGLONG pullResult[3]; // [rsp+28h] [rbp-50h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-38h] BYREF
 
@@ -83,63 +84,65 @@ LABEL_5:
         KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &LockHandle);
         for ( i = 0LL; (unsigned int)i < v9[1]; i = (unsigned int)(i + 1) )
         {
-          v16 = 12 * i;
-          v18 = (unsigned int)v9[12 * i + 2];
-          v19 = v18 & (-1LL << (dword_140CF8304 & 0x1F));
+          v15 = 12 * i;
+          v16 = (unsigned int)v9[12 * i + 2];
+          v17 = v16 & (-1LL << (dword_140CF8304 & 0x1F));
           if ( !((unsigned int)dword_140CF8304 >> 5) )
           {
             goto LABEL_24;
           }
-          pullResult[2] = v18 & (-1LL << (dword_140CF8304 & 0x1F));
-          v15 = 37
-              * (BYTE6(v19)
-               + 37
-               * (BYTE5(v19)
-                + 37
-                * (BYTE4(v19)
-                 + 37 * (BYTE3(v19) + 37 * (BYTE2(v19) + 37 * (BYTE1(v19) + 37 * ((unsigned __int8)v19 + 11623883LL)))))));
-          v14 = (char *)qword_140CF8308 + 8 * (((_DWORD)v15 + HIBYTE(v19)) & (((unsigned int)dword_140CF8304 >> 5) - 1));
+          pullResult[2] = v16 & (-1LL << (dword_140CF8304 & 0x1F));
+          v18 = (char *)qword_140CF8308
+              + 8
+              * ((37
+                * (BYTE6(v17)
+                 + 37
+                 * (BYTE5(v17)
+                  + 37
+                  * (BYTE4(v17)
+                   + 37 * (BYTE3(v17) + 37 * (BYTE2(v17) + 37 * (BYTE1(v17) + 37 * ((unsigned __int8)v17 + 11623883)))))))
+                + HIBYTE(v17)) & (((unsigned int)dword_140CF8304 >> 5) - 1));
           while ( 1 )
           {
-            v20 = (_QWORD *)*v14;
-            v14 = v20;
-            if ( ((unsigned __int8)v20 & 1) != 0 )
+            v19 = (_QWORD *)*v18;
+            v18 = v19;
+            if ( ((unsigned __int8)v19 & 1) != 0 )
             {
               break;
             }
-            if ( v19 == ((-1LL << (dword_140CF8304 & 0x1F)) & v20[1]) )
+            if ( v17 == ((-1LL << (dword_140CF8304 & 0x1F)) & v19[1]) )
             {
               goto LABEL_23;
             }
           }
-          v20 = 0LL;
+          v19 = 0LL;
 LABEL_23:
-          if ( v20 )
+          if ( v19 )
           {
-            v14 = &v9[v16 + 6];
-            v15 = (__int64)(v20 + 3);
-            v22 = 2LL;
+            v21 = &v9[v15 + 6];
+            v22 = v19 + 3;
+            v23 = 2LL;
             do
             {
-              *(v14 - 1) = *(_QWORD *)(v15 - 8);
-              *v14 = *(_QWORD *)v15;
-              v15 += 24LL;
-              v14 += 2;
-              --v22;
+              *(v21 - 1) = *(v22 - 1);
+              *v21 = *v22;
+              v22 += 3;
+              v21 += 2;
+              --v23;
             }
-            while ( v22 );
-            v21 = v20[8];
+            while ( v23 );
+            v20 = v19[8];
           }
           else
           {
 LABEL_24:
-            v21 = 0LL;
-            *(_OWORD *)&v9[v16 + 4] = 0LL;
-            *(_OWORD *)&v9[v16 + 8] = 0LL;
+            v20 = 0LL;
+            *(_OWORD *)&v9[v15 + 4] = 0LL;
+            *(_OWORD *)&v9[v15 + 8] = 0LL;
           }
-          *(_QWORD *)&v9[v16 + 12] = v21;
+          *(_QWORD *)&v9[v15 + 12] = v20;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, (__int64)v14, v15, v16 * 4);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -151,10 +154,10 @@ LABEL_24:
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v27 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-            v28 = (v27 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v27;
-            if ( v28 )
+            v28 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+            v29 = (v28 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v28;
+            if ( v29 )
             {
               KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }

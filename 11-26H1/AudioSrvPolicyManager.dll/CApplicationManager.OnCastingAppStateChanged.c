@@ -44,7 +44,7 @@ __int64 __fastcall CApplicationManager::OnCastingAppStateChanged(__int64 a1, __i
   if ( v7 || (CApplicationManager::Register(v5, (struct CProcess *)a2), (v7 = *(_QWORD *)(a2 + 224)) != 0) )
   {
     v9 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-    if ( *(_DWORD *)v9 > 4u && tlgKeywordOn((__int64)v9, 0x8000LL, v9) )
+    if ( *(_DWORD *)v9 > 4u && tlgKeywordOn((__int64)v9, 0x8000LL) )
     {
       LODWORD(v20) = a3;
       v21 = *(_DWORD *)(v7 + 212);

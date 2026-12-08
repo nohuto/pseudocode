@@ -66,7 +66,7 @@ char __fastcall CScribbleSwapChain::HasPendingScribble(CScribbleSwapChain *this)
       if ( (char *)v8 == (char *)CSwapChainBuffer::HasPendingScribble )
       {
         v9 = (_QWORD *)((char *)v7 + 112);
-        if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v7 + 14, 0LL) )
+        if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v7 + 14) )
         {
           goto LABEL_11;
         }

@@ -83,7 +83,7 @@ __int64 BgpTxtDisplayCharacter(__int64 a1, unsigned __int16 a2, char a3, _DWORD 
   {
     if ( v12 )
     {
-      CacheEntry = TxtpGetCacheEntry((__int64 **)&TxtpTextCache, a2, (__int64)v10, 0LL);
+      CacheEntry = TxtpGetCacheEntry((__int64 **)&TxtpTextCache, a2, (__int64)v10);
       v26 = CacheEntry;
       if ( CacheEntry )
       {

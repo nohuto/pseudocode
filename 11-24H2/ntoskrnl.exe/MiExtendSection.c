@@ -208,7 +208,7 @@ LABEL_14:
       }
       else if ( (v19 & 2) != 0 )
       {
-        MiDecrementSubsectionViewCount((__int64 *)v36, 0LL);
+        MiDecrementSubsectionViewCount((__int64 *)v36, 0);
       }
       MiSetSubsectionBase((__int64 *)v36, (__int64)v39, 3u, 0LL);
       MiUpdateSystemProtoPtesTree(v36 + 120, 1);
@@ -280,7 +280,7 @@ LABEL_45:
       {
         if ( (v19 & 2) != 0 && (*(_DWORD *)(v29 + 48) & 0x3FFFFFFF) != 0 )
         {
-          v18 += MiDecrementSubsectionViewCount((__int64 *)v29, 24LL);
+          v18 += MiDecrementSubsectionViewCount((__int64 *)v29, 24);
         }
         if ( *(_QWORD *)(v29 + 8) )
         {

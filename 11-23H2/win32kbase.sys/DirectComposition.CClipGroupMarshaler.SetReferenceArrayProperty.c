@@ -11,7 +11,7 @@
 __int64 __fastcall DirectComposition::CClipGroupMarshaler::SetReferenceArrayProperty(
         DirectComposition::CClipGroupMarshaler *this,
         struct DirectComposition::CApplicationChannel *a2,
-        __int64 a3,
+        int a3,
         struct DirectComposition::CResourceMarshaler **a4,
         unsigned __int64 a5,
         bool *a6)
@@ -24,11 +24,11 @@ __int64 __fastcall DirectComposition::CClipGroupMarshaler::SetReferenceArrayProp
 
   v7 = a2;
   *a6 = 0;
-  if ( (_DWORD)a3 == 4 && a4 )
+  if ( a3 == 4 && a4 )
   {
     for ( i = 0LL; (unsigned int)i < a5; i = (unsigned int)(v10 + 1) )
     {
-      if ( !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4[i] + 9), 67, a3, v7) )
+      if ( !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4[i] + 9), 67) )
       {
         return (unsigned int)-1073741811;
       }

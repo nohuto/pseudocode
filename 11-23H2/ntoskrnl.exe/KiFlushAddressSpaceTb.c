@@ -14,9 +14,8 @@
  *     KxSetTimeStampBusy
  */
 
-char __fastcall KiFlushAddressSpaceTb(__int64 a1, __int64 a2, __int64 a3, char a4)
+char __fastcall KiFlushAddressSpaceTb(LONGLONG a1, __int64 a2, char a3, char a4)
 {
-  char v4; // bl
   unsigned __int8 CurrentIrql; // di
   char result; // al
   _DWORD *SchedulerAssist; // r9
@@ -28,7 +27,6 @@ char __fastcall KiFlushAddressSpaceTb(__int64 a1, __int64 a2, __int64 a3, char a
   bool v13; // zf
   _QWORD v14[4]; // [rsp+40h] [rbp-48h] BYREF
 
-  v4 = a3;
   if ( a1 || a2 || !a4 )
   {
     return HvlFlushAddressSpaceTb(a1, a2, a3);
@@ -52,11 +50,11 @@ char __fastcall KiFlushAddressSpaceTb(__int64 a1, __int64 a2, __int64 a3, char a
   {
     if ( (HvlEnlightenments & 0x80u) == 0 )
     {
-      HvlpSlowFlushAddressSpaceTb(0LL, 0LL, v4);
+      HvlpSlowFlushAddressSpaceTb(0LL, 0LL, a3);
     }
     else
     {
-      HvlpPrepareFlushHeader(v14, 0LL, 0LL, v4);
+      HvlpPrepareFlushHeader(v14, 0LL, 0LL, a3);
       HvcallFastExtended(65538LL, (__int64)v14, 0x18u, 0LL, 0);
     }
     _InterlockedIncrement(&KiTbFlushTimeStamp);

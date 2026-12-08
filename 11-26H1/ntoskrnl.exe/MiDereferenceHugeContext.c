@@ -57,7 +57,7 @@ void __fastcall MiDereferenceHugeContext(__int64 a1)
         {
           v10 = 0LL;
           v11 = v9 & 0x3FFFFFFFFFLL;
-          if ( MiSafeLockPageAtDpc(v11, v4) != 17 )
+          if ( MiSafeLockPageAtDpc(v11) != 17 )
           {
             v8 = 48 * v11 - 0x220000000000LL;
           }

@@ -48,7 +48,7 @@ __int64 __fastcall CDesktopPositioner::ResizeView(
 
   cx = a3.cx;
   v24 = a3;
-  Microsoft::WRL::Details::Make<ApplicationViewOperation,>(&v23, a2, a3, a4);
+  Microsoft::WRL::Details::Make<ApplicationViewOperation,>(&v23);
   v7 = v23;
   if ( v23 )
   {

@@ -33,7 +33,7 @@ char __fastcall PropertySheetLaunchTip::_tip_ModernPropertySheetLaunchTest::seri
   if ( result )
   {
     LOBYTE(v6) = 14;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v6, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v6);
     result = tson::read_buffer::consume_n(*(tson::read_buffer **)a2, &v10, 2uLL);
     v4 = v10;
   }

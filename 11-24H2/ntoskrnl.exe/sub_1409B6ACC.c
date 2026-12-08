@@ -36,7 +36,7 @@ __int64 __fastcall sub_1409B6ACC(__int64 a1, __int64 a2, volatile signed __int64
   v19 = 0LL;
   --CurrentThread->SpecialApcDisable;
   v17 = 0LL;
-  v8 = KeAbPreAcquire(a1 + 176, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 176, 0LL);
   if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v4, 0, v8, (__int64)v4);
@@ -46,7 +46,7 @@ __int64 __fastcall sub_1409B6ACC(__int64 a1, __int64 a2, volatile signed __int64
     *((_BYTE *)v8 + 10) = 1;
   }
   v16 = 0LL;
-  v9 = sub_14090C0C0(a1 + 136, a2, 0x10u, &v16, &v18);
+  v9 = sub_14090C0C0(a1 + 136, a2, 16LL, &v16, &v18);
   if ( v9 >= 0 )
   {
     v10 = sub_1409B700C(v16);

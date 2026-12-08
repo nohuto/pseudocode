@@ -32,8 +32,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
 LABEL_3:
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ITouchpadGesture>::CanCastTo(
                   a1 + 8,
-                  a2,
-                  (__int64)a3);
+                  a2);
     if ( CanCastTo < 0 )
     {
       return (unsigned int)CanCastTo;

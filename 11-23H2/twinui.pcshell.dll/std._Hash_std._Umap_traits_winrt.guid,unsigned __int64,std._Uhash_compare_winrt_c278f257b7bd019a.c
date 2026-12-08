@@ -18,44 +18,39 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<winrt::guid,unsigned __int64,std
         _QWORD *a3,
         __int64 a4)
 {
-  __int64 v5; // r8
-  __int64 v6; // rax
-  _QWORD *v7; // r10
-  __int64 v8; // rdx
-  __int64 v9; // r9
-  bool i; // al
-  _QWORD *v12; // r8
-  _QWORD *v13; // r9
-  _QWORD *v14; // r11
+  _QWORD *v4; // r11
+  _QWORD *v5; // r10
+  __int64 v6; // rdx
+  __int64 v7; // r9
+  _QWORD *v9; // r8
+  _QWORD *v10; // r9
 
-  v5 = a1[3];
-  v6 = 2 * (a4 & a1[6]);
-  v7 = a2;
-  v8 = a1[1];
-  v9 = *(_QWORD *)(v5 + 16 * (a4 & a1[6]) + 8);
-  if ( v9 == v8 )
+  v4 = a3;
+  v5 = a2;
+  v6 = a1[1];
+  v7 = *(_QWORD *)(a1[3] + 16 * (a4 & a1[6]) + 8);
+  if ( v7 == v6 )
   {
-    *v7 = v8;
+    *v5 = v6;
   }
   else
   {
-    for ( i = winrt::operator==(a3, (_QWORD *)(v9 + 16), *(_QWORD *)(v5 + 8 * v6));
-          ;
-          i = winrt::operator==(v14, (_QWORD *)(v13[1] + 16LL), v12) )
+    while ( 1 )
     {
-      if ( i )
+      if ( winrt::operator==(v4, (_QWORD *)(v7 + 16)) )
       {
-        *v7 = *v13;
-        v7[1] = v13;
-        return v7;
+        *v5 = *v10;
+        v5[1] = v10;
+        return v5;
       }
-      if ( v13 == v12 )
+      if ( v10 == v9 )
       {
         break;
       }
+      v7 = v10[1];
     }
-    *v7 = v13;
+    *v5 = v10;
   }
-  v7[1] = 0LL;
-  return v7;
+  v5[1] = 0LL;
+  return v5;
 }

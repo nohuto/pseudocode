@@ -209,7 +209,7 @@ __int64 __fastcall TcpShutdownTcb(PKSPIN_LOCK SpinLock, unsigned int a2, int a3,
   int v153; // eax
   __int64 v154; // r10
   KSPIN_LOCK v155; // rax
-  void (__fastcall *v156)(__int64, __int64, int, __int64); // rax
+  void (__fastcall *v156)(__int64, int, int, __int64); // rax
   unsigned int v157; // r10d
   int v158; // r11d
   unsigned __int64 v159; // r12
@@ -1546,16 +1546,16 @@ LABEL_49:
       v154 = SpinLock[3];
       v155 = SpinLock[2];
       v224[0] = (__int64)(CurrentTime.QuadPart - SpinLock[110]) / 10000;
-      v156 = *(void (__fastcall **)(__int64, __int64, int, __int64))(*(_QWORD *)(v155 + 48) + 304LL);
+      v156 = *(void (__fastcall **)(__int64, int, int, __int64))(*(_QWORD *)(v155 + 48) + 304LL);
       if ( v156 )
       {
         if ( v156 == IpNlpFeatureFallbackUpdate )
         {
-          IpNlpFeatureFallbackUpdate(v154, 0LL, v152, (__int64)v224);
+          IpNlpFeatureFallbackUpdate(v154, 0, v152, (__int64)v224);
         }
         else
         {
-          v156(v154, 0LL, v152, (__int64)v224);
+          v156(v154, 0, v152, (__int64)v224);
         }
       }
     }

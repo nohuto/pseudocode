@@ -11,26 +11,25 @@
 char __fastcall ToastCenterTelemetry::ToastCenterMovedForOcclusionAPI<int &>(int *a1)
 {
   const struct _tlgProvider_t *v2; // rax
-  __int64 v3; // r8
-  __int64 v4; // r9
-  int v6; // [rsp+48h] [rbp+10h] BYREF
-  __int64 v7; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v3; // r9
+  int v5; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v6; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = ToastCenterLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v2 > 5u )
   {
-    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL, v3, v2);
+    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL);
     if ( (_BYTE)v2 )
     {
-      v6 = *a1;
-      v7 = 0x1000000LL;
+      v5 = *a1;
+      v6 = 0x1000000LL;
       LOBYTE(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                     v4,
+                     v3,
                      byte_180859B21,
                      0LL,
-                     v4,
-                     (__int64)&v6,
-                     (__int64)&v7);
+                     v3,
+                     (__int64)&v5,
+                     (__int64)&v6);
     }
   }
   return (char)v2;

@@ -27,7 +27,7 @@ PVOID *__fastcall IommupGetSystemContext(int a1)
   __int64 v9; // rcx
   _QWORD *v11; // rax
 
-  v2 = KeAbPreAcquire((__int64)&IommupSystemContextListPushLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&IommupSystemContextListPushLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&IommupSystemContextListPushLock, 0LL);
   v5 = v2;
   if ( v4 )

@@ -13,18 +13,18 @@
  *     ViTargetUpdateTreeAllowed
  */
 
-KIRQL __fastcall VerifierPortKeAcquireSpinLockNoXdv(PKSPIN_LOCK SpinLock, KIRQL *a2, unsigned __int64 a3, __int64 a4)
+KIRQL __fastcall VerifierPortKeAcquireSpinLockNoXdv(PKSPIN_LOCK SpinLock, KIRQL *a2, unsigned __int64 a3)
 {
-  char *v4; // rbx
-  int v8; // eax
-  _QWORD *v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // rax
+  char *v3; // rbx
+  int v7; // eax
+  _QWORD *v8; // rax
+  __int64 v9; // rdx
+  __int64 v10; // rax
   KIRQL result; // al
-  __int128 v13; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v14; // [rsp+30h] [rbp-18h]
+  __int128 v12; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v13; // [rsp+30h] [rbp-18h]
 
-  v4 = 0LL;
+  v3 = 0LL;
   if ( (VfRuleClasses & 0x800) != 0 )
   {
     VfMiscCheckKernelAddress((ULONG_PTR)SpinLock, 8uLL, a3);
@@ -34,36 +34,36 @@ KIRQL __fastcall VerifierPortKeAcquireSpinLockNoXdv(PKSPIN_LOCK SpinLock, KIRQL 
     ++dword_140F04BE8;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
+      v12 = 0LL;
       v13 = 0LL;
-      v14 = 0LL;
-      if ( ViTargetUpdateTreeAllowed((__int64)SpinLock) )
+      if ( ViTargetUpdateTreeAllowed() )
       {
-        LOBYTE(v8) = VfDriverIsKernelImageAddress(a3);
-        if ( !v8 )
+        LOBYTE(v7) = VfDriverIsKernelImageAddress(a3);
+        if ( !v7 )
         {
-          VfAvlInitializeLockContext((__int64)&v13, 1);
-          v9 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v13, a3, 1LL);
-          if ( v9 )
+          VfAvlInitializeLockContext((__int64)&v12, 1);
+          v8 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v12, a3, 1LL);
+          if ( v8 )
           {
-            v11 = v9[8];
-            if ( v11 )
+            v10 = v8[8];
+            if ( v10 )
             {
-              _InterlockedAdd((volatile signed __int32 *)(v11 + 164), 1u);
+              _InterlockedAdd((volatile signed __int32 *)(v10 + 164), 1u);
             }
           }
-          VfAvlCleanupLockContext((__int64)&v13, v10);
+          VfAvlCleanupLockContext((__int64)&v12, v9);
         }
       }
     }
-    v4 = ViKeIrqlLogAndTrimMemory(2, (__int64)a2, a3, a4);
+    v3 = ViKeIrqlLogAndTrimMemory(2);
   }
   result = KeAcquireSpinLockRaiseToDpc(SpinLock);
   *a2 = result;
   if ( (VfRuleClasses & 2) != 0 )
   {
-    if ( v4 )
+    if ( v3 )
     {
-      *((_WORD *)v4 + 5) = KeGetPcr()->Prcb.Number;
+      *((_WORD *)v3 + 5) = KeGetPcr()->Prcb.Number;
     }
   }
   return result;

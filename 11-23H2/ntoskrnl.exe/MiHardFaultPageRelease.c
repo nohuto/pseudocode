@@ -25,7 +25,6 @@ void __fastcall MiHardFaultPageRelease(__int64 *a1, __int64 a2)
   char v6; // al
   ULONG_PTR v7; // rbp
   __int64 v8; // rcx
-  __int64 v9; // r9
 
   v2 = *a1;
   v4 = a2;
@@ -54,7 +53,7 @@ LABEL_20:
       && (*(_DWORD *)(a2 + 16) & 0x400LL) == 0
       && !(unsigned int)MiIsPfnCommitNotCharged(a2) )
     {
-      MiChargeCommit(*(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(v4 + 40) >> 43) & 0x3FFLL)), 1uLL, 4uLL, v9);
+      MiChargeCommit(*(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(v4 + 40) >> 43) & 0x3FFLL)), 1uLL, 4);
     }
     MiHandleInPageError(v4);
     goto LABEL_23;

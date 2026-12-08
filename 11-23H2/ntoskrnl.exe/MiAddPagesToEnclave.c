@@ -147,7 +147,7 @@ LABEL_29:
         PageForEnclave = MiGetPageForEnclave(a1, v33);
         v26 = MiMapPageInHyperSpaceWorker(PageForEnclave, 0LL, 0x80000000);
         v27 = KeAddEnclavePage(v35, v34, v26, v19, v29, &v30);
-        MiUnmapPageInHyperSpaceWorker(v26, 0x11u, 0x80000000LL);
+        MiUnmapPageInHyperSpaceWorker(v26, 0x11u);
         if ( v27 < 0 )
         {
           MiReturnEnclavePage(PageForEnclave);

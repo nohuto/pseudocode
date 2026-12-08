@@ -18,7 +18,7 @@ PPREFIX_TABLE_ENTRY PfxFindPrefix(PPREFIX_TABLE PrefixTable, PSTRING FullName)
   _RTL_SPLAY_LINKS *NextPrefixTree; // rbx
   PRTL_SPLAY_LINKS v10; // rax
 
-  v4 = ComputeNameLength((char)FullName);
+  v4 = ComputeNameLength();
   for ( i = (_PREFIX_TABLE *)PrefixTable->NextPrefixTree; i->NameLength > v4; i = (_PREFIX_TABLE *)i->NextPrefixTree )
   {
     PrefixTable = i;

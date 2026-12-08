@@ -8,40 +8,21 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall TwinUI::Cortana::ShellExperienceView::ShowBorderWithRect(
-        __int64 a1,
-        unsigned int a2,
-        int a3,
-        unsigned int a4,
-        float *a5)
+__int64 __fastcall TwinUI::Cortana::ShellExperienceView::ShowBorderWithRect(__int64 a1, unsigned int a2)
 {
-  float v5; // xmm0_4
-  float v6; // xmm1_4
-  int v7; // eax
-  unsigned int v8; // ebx
-  int v10[4]; // [rsp+30h] [rbp-28h] BYREF
+  int v2; // eax
+  unsigned int v3; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
-  v5 = *a5;
-  v10[0] = (int)*a5;
-  v6 = a5[1];
-  v10[1] = (int)v6;
-  v10[2] = (int)(float)(v5 + a5[2]);
-  v10[3] = (int)(float)(v6 + a5[3]);
-  v7 = CSingleViewShellExperience::ShowBorder(
-         a1 + 48,
-         a2,
-         a3 != 0,
-         BYTE1(a4) | (BYTE2(a4) << 8) | (a4 >> 8) & 0xFF0000,
-         (__int64)v10);
-  v8 = v7;
-  if ( v7 < 0 )
+  v2 = CSingleViewShellExperience::ShowBorder(a1 + 48, a2);
+  v3 = v2;
+  if ( v2 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
       128LL,
       (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\cortanashellexperienceview.cpp",
-      (const char *)(unsigned int)v7);
+      (const char *)(unsigned int)v2);
   }
-  return v8;
+  return v3;
 }

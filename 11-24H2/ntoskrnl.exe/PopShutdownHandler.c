@@ -8,12 +8,12 @@
  *     InbvAcquireDisplayOwnership
  */
 
-void __fastcall __noreturn PopShutdownHandler(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall __noreturn PopShutdownHandler(__int64 a1)
 {
   _disable();
   if ( !KeGetCurrentPrcb()->Number )
   {
-    InbvAcquireDisplayOwnership(a1, a2, a3);
+    InbvAcquireDisplayOwnership(a1);
     BgDisplaySafeToPowerOffScreen();
   }
   while ( 1 )

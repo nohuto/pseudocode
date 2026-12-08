@@ -20,7 +20,7 @@ signed __int64 __fastcall ObpLockDirectoryShared(__int64 a1, __int64 a2)
   *(_BYTE *)(a1 + 21) = 0;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire(a2 + 296, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a2 + 296, 0LL);
   result = _InterlockedCompareExchange64(v2, 17LL, 0LL);
   if ( result )
   {

@@ -36,7 +36,6 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,CRenderEndpointDuck
 
   v6 = std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring>(
          (__int64)a1,
-         a3,
          a3);
   std::_Hash<std::_Umap_traits<std::wstring,CRenderEndpointDuckingManagerContext,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CRenderEndpointDuckingManagerContext>>,0>>::_Find_last<std::wstring>(
     a1,

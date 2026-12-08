@@ -22,7 +22,7 @@ __int64 __fastcall RaidAdapterRemoveDeviceIrp(__int64 a1, _IRP *a2)
   _DEVICE_OBJECT *v4; // rbp
   unsigned int v5; // eax
   _DEVICE_OBJECT *v6; // rsi
-  __int64 v7; // r8
+  char v7; // r8
   unsigned int v8; // ebx
 
   RaCallMiniportCompleteServiceIrp(a1);

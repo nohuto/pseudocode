@@ -8,35 +8,35 @@
  *     EQoSDereferenceQoSProfile
  */
 
-void __fastcall QimInspectCleanupEndpoint(__int64 a1, __int64 a2)
+void __fastcall QimInspectCleanupEndpoint(__int64 a1)
 {
-  __int64 *v2; // rbx
-  int v4; // ecx
+  __int64 *v1; // rbx
+  int v3; // ecx
+  __int64 v4; // rcx
   __int64 v5; // rcx
-  __int64 v6; // rcx
 
-  v2 = *(__int64 **)(a1 + 656);
-  if ( v2 )
+  v1 = *(__int64 **)(a1 + 656);
+  if ( v1 )
   {
-    if ( *v2 )
+    if ( *v1 )
     {
-      EQoSDereferenceQoSFlow(*v2, a2);
+      EQoSDereferenceQoSFlow(*v1);
     }
-    v4 = *(_DWORD *)(a1 + 648);
-    if ( (v4 & 1) != 0 || (v4 & 2) != 0 && (v4 & 0x20) == 0 )
+    v3 = *(_DWORD *)(a1 + 648);
+    if ( (v3 & 1) != 0 || (v3 & 2) != 0 && (v3 & 0x20) == 0 )
     {
-      v5 = v2[1];
+      v4 = v1[1];
+      if ( v4 )
+      {
+        EQoSDereferenceQoSProfile(v4);
+      }
+      v5 = v1[2];
       if ( v5 )
       {
-        EQoSDereferenceQoSProfile(v5, a2);
-      }
-      v6 = v2[2];
-      if ( v6 )
-      {
-        EQoSDereferenceQoSFlow(v6, a2);
+        EQoSDereferenceQoSFlow(v5);
       }
     }
-    ExFreePoolWithTag(v2, 'eSQE');
+    ExFreePoolWithTag(v1, 'eSQE');
     *(_QWORD *)(a1 + 656) = 0LL;
   }
 }

@@ -63,7 +63,7 @@ LABEL_13:
   }
   v11 = *(_QWORD *)(a3 + 16);
   *a4 = 0LL;
-  TokenData = (const void *)GetTokenData(v11, a2, *(unsigned int *)(v9 + 12));
+  TokenData = (const void *)GetTokenData(v11);
   memmove(a4, TokenData, v13);
   TcglibReverseBytes((char *)a4, 8u);
   return v6;

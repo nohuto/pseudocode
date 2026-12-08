@@ -7,36 +7,35 @@
  *     WPP_RECORDER_AND_TRACE_SF_
  */
 
-void __fastcall CTopologyManager::SessionCleanup(int a1, int a2, __int64 a3)
+void __fastcall CTopologyManager::SessionCleanup(__int64 a1, __int64 a2)
 {
-  ULONG v3; // ecx
+  __int64 v2; // rcx
   __int64 UserSessionState; // rbx
-  __int64 v5; // r8
-  char v6; // di
-  char v7; // si
-  __int64 v8; // rax
+  char v4; // di
+  char v5; // si
+  __int64 v6; // rax
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( *(_QWORD *)(UserSessionState + 72488) )
   {
-    v6 = 0;
+    v4 = 0;
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
-      v3 = WPP_GLOBAL_Control->Flags[0];
-      if ( (v3 & 0x40) != 0 && WPP_GLOBAL_Control->Level >= 4u )
+      v2 = WPP_GLOBAL_Control->Flags[0];
+      if ( (v2 & 0x40) != 0 && WPP_GLOBAL_Control->Level >= 4u )
       {
-        v6 = 1;
+        v4 = 1;
       }
     }
-    v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v8 = W32GetUserSessionState(v3, (_DWORD)WPP_GLOBAL_Control, v5);
+      v6 = W32GetUserSessionState(v2, WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v6,
-        v7,
-        *(void **)(v8 + 70528),
+        v4,
+        v5,
+        *(void **)(v6 + 70528),
         4u,
         7u,
         0x1Eu,

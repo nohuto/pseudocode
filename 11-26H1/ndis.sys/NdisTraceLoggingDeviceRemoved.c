@@ -11,24 +11,24 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall NdisTraceLoggingDeviceRemoved(__int64 a1, unsigned int a2)
+void NdisTraceLoggingDeviceRemoved()
 {
-  __int64 v2; // rcx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  int v5; // [rsp+50h] [rbp+18h] BYREF
-  __int64 v6; // [rsp+58h] [rbp+20h] BYREF
+  __int64 v0; // rcx
+  __int64 v1; // r8
+  __int64 v2; // r9
+  int v3; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v4; // [rsp+58h] [rbp+20h] BYREF
 
-  if ( (unsigned int)dword_1401226F8 > 5 && tlgKeywordOn((__int64)&dword_1401226F8, 0x400000000000LL, a1, a2) )
+  if ( (unsigned int)dword_1401226F8 > 5 && tlgKeywordOn((__int64)&dword_1401226F8, 0x400000000000LL) )
   {
-    v5 = v4;
-    v6 = v3 + 4008;
+    v3 = v2;
+    v4 = v1 + 4008;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByRef<16>>(
-      v2,
+      v0,
       byte_14010966D,
-      v3 + 4008,
-      v4,
-      (__int64)&v5,
-      &v6);
+      v1 + 4008,
+      v2,
+      (__int64)&v3,
+      &v4);
   }
 }

@@ -29,18 +29,16 @@ PSLIST_ENTRY MiCreateDecayPfn()
   unsigned int v9; // edi
   __int64 v11; // rsi
   unsigned int v12; // ebp
-  __int64 v13; // rdx
-  unsigned __int64 v14; // r14
-  __int64 v15; // r8
-  unsigned __int16 *v16; // r14
-  signed __int64 v17; // rdx
-  signed __int64 v18; // rax
+  unsigned __int64 v13; // r14
+  unsigned __int16 *v14; // r14
+  signed __int64 v15; // rdx
+  signed __int64 v16; // rax
   bool j; // zf
-  unsigned int v20; // edi
-  signed __int64 v21; // rcx
+  unsigned int v18; // edi
+  signed __int64 v19; // rcx
   __int64 retaddr; // [rsp+38h] [rbp+0h]
   int Next; // [rsp+40h] [rbp+8h]
-  int v24; // [rsp+40h] [rbp+8h]
+  int v22; // [rsp+40h] [rbp+8h]
 
   do
   {
@@ -103,12 +101,10 @@ PSLIST_ENTRY MiCreateDecayPfn()
         while ( *((__int64 *)&v0[1].Next + 1) < 0 );
       }
       ExAcquireSpinLockExclusiveAtDpcLevel(&dword_140E35CA0);
-      v13 = qword_140E35CB0;
-      v14 = (unsigned __int64)v9 >> 3;
-      v15 = (unsigned int)*(char *)(v14 + qword_140E35CB0);
-      if ( ((*(char *)(v14 + qword_140E35CB0) >> (v9 & 7)) & 1) != 0 )
+      v13 = (unsigned __int64)v9 >> 3;
+      if ( ((*(char *)(v13 + qword_140E35CB0) >> (v9 & 7)) & 1) != 0 )
       {
-        *(_BYTE *)(v14 + qword_140E35CB0) &= ~(1 << (v9 & 7));
+        *(_BYTE *)(v13 + qword_140E35CB0) &= ~(1 << (v9 & 7));
       }
       else
       {
@@ -124,38 +120,38 @@ PSLIST_ENTRY MiCreateDecayPfn()
       }
       if ( v11 != -1 )
       {
-        MiPrepareDecayNodeForReuse(v11, v13, v15);
+        MiPrepareDecayNodeForReuse(v11);
       }
       _InterlockedAnd64((volatile signed __int64 *)&v0[1].Next + 1, 0x7FFFFFFFFFFFFFFFuLL);
     }
   }
   while ( v11 == -1 );
-  v16 = (unsigned __int16 *)*((_QWORD *)qword_140E30108
+  v14 = (unsigned __int16 *)*((_QWORD *)qword_140E30108
                             + HIWORD(KeGetCurrentThread()->ApcState.Process[2].ProcessListEntry.Blink));
   v0[1].Next = (_SLIST_ENTRY *)MiSwizzleInvalidPte(((v11 & 0xFFFFFFFFFFLL) << 12) | 0x880);
-  v17 = *((_QWORD *)&v0[2].Next + 1);
-  v18 = _InterlockedCompareExchange64(
+  v15 = *((_QWORD *)&v0[2].Next + 1);
+  v16 = _InterlockedCompareExchange64(
           (volatile signed __int64 *)&v0[2].Next + 1,
-          v11 ^ (v11 ^ v17) & 0xFFFFFF0000000000uLL,
-          v17);
-  for ( j = v17 == v18; !j; j = v21 == v18 )
+          v11 ^ (v11 ^ v15) & 0xFFFFFF0000000000uLL,
+          v15);
+  for ( j = v15 == v16; !j; j = v19 == v16 )
   {
-    v21 = v18;
-    v18 = _InterlockedCompareExchange64(
+    v19 = v16;
+    v16 = _InterlockedCompareExchange64(
             (volatile signed __int64 *)&v0[2].Next + 1,
-            v11 ^ (v11 ^ v18) & 0xFFFFFF0000000000uLL,
-            v18);
+            v11 ^ (v11 ^ v16) & 0xFFFFFF0000000000uLL,
+            v16);
   }
-  v20 = 0;
+  v18 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&v0[1].Next + 2, 0x3FuLL) )
   {
     do
     {
-      if ( (++v20 & HvlLongSpinCountMask) == 0
+      if ( (++v18 & HvlLongSpinCountMask) == 0
         && (HvlEnlightenments & 0x40) != 0
         && KiCheckVpBackingLongSpinWaitHypercall() )
       {
-        HvlNotifyLongSpinWait(v20);
+        HvlNotifyLongSpinWait(v18);
       }
       else
       {
@@ -167,10 +163,10 @@ PSLIST_ENTRY MiCreateDecayPfn()
   Next = (int)v0[2].Next;
   HIBYTE(Next) |= 8u;
   LODWORD(v0[2].Next) = Next;
-  *((_QWORD *)&v0[2].Next + 1) = ((unsigned __int64)*v16 << 43) ^ (*((_QWORD *)&v0[2].Next + 1) ^ ((unsigned __int64)*v16 << 43)) & 0xFFE007FFFFFFFFFFuLL;
-  v24 = (int)v0[2].Next;
-  HIBYTE(v24) = HIBYTE(v24) & 0xF8 | 5;
-  LODWORD(v0[2].Next) = v24;
+  *((_QWORD *)&v0[2].Next + 1) = ((unsigned __int64)*v14 << 43) ^ (*((_QWORD *)&v0[2].Next + 1) ^ ((unsigned __int64)*v14 << 43)) & 0xFFE007FFFFFFFFFFuLL;
+  v22 = (int)v0[2].Next;
+  HIBYTE(v22) = HIBYTE(v22) & 0xF8 | 5;
+  LODWORD(v0[2].Next) = v22;
   MiInsertPageInList((ULONG_PTR)v0, 4u);
   _InterlockedAnd64((volatile signed __int64 *)&v0[1].Next + 1, 0x7FFFFFFFFFFFFFFFuLL);
   return v0;

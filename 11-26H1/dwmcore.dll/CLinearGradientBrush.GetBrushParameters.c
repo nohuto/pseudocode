@@ -59,7 +59,7 @@ __int64 __fastcall CLinearGradientBrush::GetBrushParameters(
   __int64 v34; // [rsp+88h] [rbp-29h] BYREF
   float v35; // [rsp+90h] [rbp-21h]
   float v36; // [rsp+94h] [rbp-1Dh]
-  __int128 v37; // [rsp+98h] [rbp-19h] BYREF
+  __int128 v37; // [rsp+98h] [rbp-19h]
   __int64 v38; // [rsp+A8h] [rbp-9h]
   float v39; // [rsp+B0h] [rbp-1h] BYREF
   unsigned __int64 v40; // [rsp+B4h] [rbp+3h]
@@ -130,7 +130,7 @@ __int64 __fastcall CLinearGradientBrush::GetBrushParameters(
     }
     v38 = 0LL;
     v37 = 0LL;
-    v6 = CGradientBrush::InferVisualToTextureTransform((__int64)this, (__int64)&v39, (__int64)&v32, (__int64)&v37);
+    v6 = CGradientBrush::InferVisualToTextureTransform((__int64)this, (__int64)&v39, (__int64)&v32);
     if ( v6 < 0 )
     {
       v23 = 73;

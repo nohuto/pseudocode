@@ -6,25 +6,25 @@
  *     <none>
  */
 
-__int64 __fastcall UpdatePointerDeviceCount(int a1, int a2, __int64 a3)
+__int64 __fastcall UpdatePointerDeviceCount(int a1, __int64 a2)
 {
-  int v3; // ecx
+  __int64 v2; // rcx
   __int64 UserSessionState; // rax
-  __int64 v5; // rax
+  __int64 v4; // rax
 
-  v3 = a1 - 1;
-  if ( v3 )
+  v2 = (unsigned int)(a1 - 1);
+  if ( (_DWORD)v2 )
   {
-    if ( v3 == 1 )
+    if ( (_DWORD)v2 == 1 )
     {
-      UserSessionState = W32GetUserSessionState(1, a2, a3);
+      UserSessionState = W32GetUserSessionState(v2, a2);
       --*(_DWORD *)(UserSessionState + 17720);
     }
   }
   else
   {
-    v5 = W32GetUserSessionState(0, a2, a3);
-    ++*(_DWORD *)(v5 + 17720);
+    v4 = W32GetUserSessionState(v2, a2);
+    ++*(_DWORD *)(v4 + 17720);
   }
-  return *(unsigned int *)(W32GetUserSessionState(v3, a2, a3) + 17720);
+  return *(unsigned int *)(W32GetUserSessionState(v2, a2) + 17720);
 }

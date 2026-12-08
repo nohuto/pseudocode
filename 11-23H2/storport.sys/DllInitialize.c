@@ -25,40 +25,34 @@
 
 __int64 DllInitialize()
 {
-  __int64 v0; // rdx
-  __int64 v1; // rcx
-  __int64 v2; // r8
-  __int64 v3; // rax
-  __int64 v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
+  __int64 v0; // rax
+  __int64 v1; // rax
   _QWORD *Pool; // rax
-  HANDLE v9; // rcx
+  HANDLE v3; // rcx
   ULONG ResultLength[2]; // [rsp+38h] [rbp-D0h] BYREF
   HANDLE DestinationString[3]; // [rsp+40h] [rbp-C8h] BYREF
   int OutputBuffer; // [rsp+58h] [rbp-B0h] BYREF
   ULONG ResultDataSize; // [rsp+5Ch] [rbp-ACh] BYREF
   int Data; // [rsp+60h] [rbp-A8h] BYREF
-  int v16; // [rsp+64h] [rbp-A4h] BYREF
+  int v10; // [rsp+64h] [rbp-A4h] BYREF
   ULONG Type; // [rsp+68h] [rbp-A0h] BYREF
   ULONG CurrentTime; // [rsp+6Ch] [rbp-9Ch] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+70h] [rbp-98h] BYREF
-  UNICODE_STRING v20; // [rsp+A0h] [rbp-68h] BYREF
+  UNICODE_STRING v14; // [rsp+A0h] [rbp-68h] BYREF
   _BYTE SystemInformation[12]; // [rsp+B8h] [rbp-50h] BYREF
-  unsigned int v22; // [rsp+C4h] [rbp-44h]
-  unsigned int v23; // [rsp+CCh] [rbp-3Ch]
+  unsigned int v16; // [rsp+C4h] [rbp-44h]
+  unsigned int v17; // [rsp+CCh] [rbp-3Ch]
   _OSVERSIONINFOW VersionInformation; // [rsp+F8h] [rbp-10h] BYREF
-  char v25; // [rsp+212h] [rbp+10Ah]
+  char v19; // [rsp+212h] [rbp+10Ah]
   _BYTE KeyValueInformation[4]; // [rsp+218h] [rbp+110h] BYREF
-  int v27; // [rsp+21Ch] [rbp+114h]
+  int v21; // [rsp+21Ch] [rbp+114h]
   unsigned int Buffer[65]; // [rsp+224h] [rbp+11Ch] BYREF
 
   memset(DestinationString, 0, sizeof(DestinationString));
   *(&ObjectAttributes.Length + 1) = 0;
   *(&ObjectAttributes.Attributes + 1) = 0;
   ResultLength[0] = 0;
-  v20 = 0LL;
+  v14 = 0LL;
   memset_0(&VersionInformation.dwMajorVersion, 0, 0x118uLL);
   LOBYTE(OutputBuffer) = 0;
   memset_0(SystemInformation, 0, 0x40uLL);
@@ -76,7 +70,7 @@ __int64 DllInitialize()
   g_OSisUpgrade = RaidpIsCurrentOsInstallationUpgrade();
   VersionInformation.dwOSVersionInfoSize = 284;
   RtlGetVersion(&VersionInformation);
-  if ( (unsigned __int8)(v25 - 2) > 1u )
+  if ( (unsigned __int8)(v19 - 2) > 1u )
   {
     g_OSisClient = 1;
   }
@@ -100,13 +94,13 @@ __int64 DllInitialize()
     StorpWheaAddErrorSource();
     wil_InitializeFeatureStaging();
   }
-  if ( (unsigned int)Feature_Servicing_UniqueTagging__private_IsEnabledDeviceUsage(v1, v0, v2) )
+  if ( (unsigned int)Feature_Servicing_UniqueTagging__private_IsEnabledDeviceUsage() )
   {
     g_MaximumProcessorCount = KeQueryMaximumProcessorCountEx(0xFFFFu);
   }
-  RtlInitUnicodeString(&v20, L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\StorPort\\");
+  RtlInitUnicodeString(&v14, L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\StorPort\\");
   ObjectAttributes.Length = 48;
-  ObjectAttributes.ObjectName = &v20;
+  ObjectAttributes.ObjectName = &v14;
   ObjectAttributes.RootDirectory = 0LL;
   ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
@@ -120,7 +114,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       DpcCompletionLimit = Buffer[0];
@@ -137,7 +131,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 3 )
+      && v21 == 3 )
     {
       HiberFileHybridPriority = RaidDecodeSmRegistryBlob((PUCHAR)Buffer);
     }
@@ -149,7 +143,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4 )
+      && v21 == 4 )
     {
       HmbAllocationPolicy = Buffer[0];
     }
@@ -161,7 +155,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4 )
+      && v21 == 4 )
     {
       HmbMaximumSize = Buffer[0];
       if ( Buffer[0] <= 0x4000000 )
@@ -184,7 +178,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4 )
+      && v21 == 4 )
     {
       MiniportBugActionPolicy = Buffer[0];
       if ( Buffer[0] >= 3 )
@@ -200,7 +194,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4 )
+      && v21 == 4 )
     {
       StorageAsyncStart = Buffer[0] != 0;
     }
@@ -212,7 +206,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       g_StorpTraceLoggingPerformanceHighResolutionTimer = Buffer[0];
@@ -225,7 +219,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       g_StorpTraceLoggingPerformanceEnabled = Buffer[0];
@@ -240,7 +234,7 @@ __int64 DllInitialize()
              KeyValueInformation,
              0x110u,
              ResultLength) >= 0
-        && v27 == 4
+        && v21 == 4
         && ResultLength[0] >= 4 )
       {
         g_StorpTraceLoggingIoSizeDistributionEnabled = Buffer[0];
@@ -254,17 +248,17 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
-      v3 = Buffer[0];
+      v0 = Buffer[0];
       if ( Buffer[0] )
       {
         if ( Buffer[0] >= 0x18uLL )
         {
-          v3 = 24LL;
+          v0 = 24LL;
         }
-        g_StorpTraceLoggingPerformancePeriod = 36000000000LL * v3;
+        g_StorpTraceLoggingPerformancePeriod = 36000000000LL * v0;
       }
     }
     RtlInitUnicodeString((PUNICODE_STRING)&DestinationString[1], L"TelemetryErrorDataEnabled");
@@ -275,7 +269,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       g_StorpTraceLoggingErrorDataEnabled = Buffer[0];
@@ -288,7 +282,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       g_StorpTraceLoggingDeviceHealthEnabled = Buffer[0];
@@ -301,18 +295,18 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
-      v4 = Buffer[0];
+      v1 = Buffer[0];
       if ( Buffer[0] )
       {
         if ( Buffer[0] >= 0x18uLL )
         {
-          v4 = 24LL;
+          v1 = 24LL;
         }
-        g_StorpTraceLoggingDeviceHealthTick = v4;
-        g_StorpTraceLoggingDeviceHealthPeriod = 36000000000LL * v4;
+        g_StorpTraceLoggingDeviceHealthTick = v1;
+        g_StorpTraceLoggingDeviceHealthPeriod = 36000000000LL * v1;
       }
     }
     RtlInitUnicodeString((PUNICODE_STRING)&DestinationString[1], L"TelemetryCriticalEventEnabled");
@@ -323,7 +317,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       g_StorpTraceLoggingCriticalEventEnabled = Buffer[0];
@@ -337,7 +331,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       g_StorpTraceLoggingCriticalEventMaximum = Buffer[0];
@@ -350,7 +344,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       ExtendedDSMCommandsSupported = Buffer[0] != 0;
@@ -363,7 +357,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       FUAEnabled = Buffer[0] != 0;
@@ -376,7 +370,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       g_QosFlags = Buffer[0];
@@ -389,7 +383,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4
       && Buffer[0] )
     {
@@ -403,7 +397,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       DFxEnabled = Buffer[0] != 0;
@@ -416,7 +410,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       OverrideDeviceUniqueIDCapability = Buffer[0] != 0;
@@ -429,7 +423,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       RuntimePowerDisabled = Buffer[0] != 0;
@@ -443,7 +437,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       g_ProcessorCountPerGateway = Buffer[0];
@@ -459,7 +453,7 @@ __int64 DllInitialize()
         g_ProcessorCountPerGateway = 4;
       }
     }
-    if ( !(unsigned int)Feature_Servicing_UniqueTagging__private_IsEnabledDeviceUsage(v6, v5, v7) )
+    if ( !(unsigned int)Feature_Servicing_UniqueTagging__private_IsEnabledDeviceUsage() )
     {
       g_MaximumProcessorCount = KeQueryMaximumProcessorCountEx(0xFFFFu);
     }
@@ -475,7 +469,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       MFNDEnabled = Buffer[0] != 0;
@@ -488,7 +482,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       CreateControlObject = Buffer[0] != 0;
@@ -501,7 +495,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       DisableIEEE1667 = Buffer[0] != 0;
@@ -514,7 +508,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       EnableNativeTcg = Buffer[0] != 0;
@@ -527,7 +521,7 @@ __int64 DllInitialize()
            KeyValueInformation,
            0x110u,
            ResultLength) >= 0
-      && v27 == 4
+      && v21 == 4
       && ResultLength[0] >= 4 )
     {
       EnableRegistryWatch = Buffer[0] != 0;
@@ -540,16 +534,16 @@ __int64 DllInitialize()
       Pool[1] = StorpUpdateDynamicRegistrySettings;
       StorpInitRegistryWatch((__int64)DestinationString[0], (__int64)Pool);
       StorpWatchForRegistryChanges((__int64)RegWatchContext);
-      v9 = 0LL;
+      v3 = 0LL;
       DestinationString[0] = 0LL;
     }
     else
     {
-      v9 = DestinationString[0];
+      v3 = DestinationString[0];
     }
-    if ( v9 )
+    if ( v3 )
     {
-      ZwClose(v9);
+      ZwClose(v3);
     }
   }
   if ( SpVrfyLevel != -1 )
@@ -572,7 +566,7 @@ __int64 DllInitialize()
              KeyValueInformation,
              0x110u,
              ResultLength) >= 0
-        && v27 == 4
+        && v21 == 4
         && ResultLength[0] >= 4 )
       {
         SpVrfyLevel |= Buffer[0];
@@ -584,9 +578,9 @@ __int64 DllInitialize()
       }
       ZwClose(DestinationString[0]);
     }
-    v16 = 1;
-    EmClientQueryRuleState((__int64)&GUID_STORAGE_DEVICE_D3_ALLOWED_RULE, (__int64)&v16);
-    if ( v16 == 2 && g_OSisClient )
+    v10 = 1;
+    EmClientQueryRuleState((__int64)&GUID_STORAGE_DEVICE_D3_ALLOWED_RULE, (__int64)&v10);
+    if ( v10 == 2 && g_OSisClient )
     {
       StorageD3AllowedOnCurrentPlatform = 1;
     }
@@ -608,7 +602,7 @@ __int64 DllInitialize()
              KeyValueInformation,
              0x110u,
              ResultLength) >= 0
-        && v27 == 4
+        && v21 == 4
         && ResultLength[0] >= 4 )
       {
         StorageD3RegistryState = Buffer[0] != 0;
@@ -617,8 +611,8 @@ __int64 DllInitialize()
     }
     if ( ZwQuerySystemInformation(SystemBasicInformation, SystemInformation, 0x40u, 0LL) >= 0 )
     {
-      HighestPhysicalAddress = (unsigned __int64)v23 << 12;
-      PhysicalMemorySize = (unsigned __int64)v22 << 12;
+      HighestPhysicalAddress = (unsigned __int64)v17 << 12;
+      PhysicalMemorySize = (unsigned __int64)v16 << 12;
     }
     ExQueryTimerResolution(&StorMaximumTimeInterval, &StorMinimumTimeInterval, &CurrentTime);
   }

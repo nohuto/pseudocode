@@ -10,13 +10,11 @@ __int64 __fastcall tip::details::test_merged_data<_tip_EISystemIconSettingsLoade
         __int64 a1,
         __int64 a2)
 {
-  __int64 v3; // [rsp+20h] [rbp-18h] BYREF
+  _QWORD v3[3]; // [rsp+20h] [rbp-18h] BYREF
 
+  v3[0] = "test";
+  v3[1] = (a1 + 176) & -(__int64)(a1 != 0);
   return cereal::InputArchive<cereal::JSONInputArchive,0>::operator()<cereal::NameValuePair<_tip_EISystemIconSettingsLoadedTest &>>(
            a2,
-           &v3,
-           a1 + 176,
-           a2,
-           (__int64)"test",
-           (a1 + 176) & -(__int64)(a1 != 0));
+           v3);
 }

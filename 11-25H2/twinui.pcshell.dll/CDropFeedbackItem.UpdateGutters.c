@@ -11,10 +11,8 @@
 __int64 __fastcall CDropFeedbackItem::UpdateGutters(CDropFeedbackItem *this)
 {
   HWND v2; // rdx
-  __int64 v3; // rdx
-  __int64 v4; // r8
   unsigned int AnimationType; // eax
-  unsigned int v6; // r8d
+  unsigned int v4; // r8d
   tagPOINT Points[2]; // [rsp+20h] [rbp-28h] BYREF
 
   if ( *((_DWORD *)this + 17) != 2 )
@@ -22,13 +20,13 @@ __int64 __fastcall CDropFeedbackItem::UpdateGutters(CDropFeedbackItem *this)
     v2 = (HWND)*((_QWORD *)this + 24);
     *(_OWORD *)&Points[0].x = *(_OWORD *)((char *)this + 76);
     MapWindowPoints(0LL, v2, Points, 2u);
-    AnimationType = CDropFeedbackItem::_GetAnimationType((__int64)this, v3, v4);
-    v6 = 0;
+    AnimationType = CDropFeedbackItem::_GetAnimationType((__int64)this);
+    v4 = 0;
     if ( (*((_DWORD *)this + 18) & 0x200) == 0 )
     {
-      v6 = AnimationType;
+      v4 = AnimationType;
     }
-    CDropFeedbackItem::_UpdateAutoGutters((__int64)this, (const struct tagRECT *)Points, v6);
+    CDropFeedbackItem::_UpdateAutoGutters((__int64)this, (const struct tagRECT *)Points, v4);
   }
   return 0LL;
 }

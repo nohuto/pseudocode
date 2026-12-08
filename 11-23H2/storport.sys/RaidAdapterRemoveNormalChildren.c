@@ -18,7 +18,6 @@ __int64 __fastcall RaidAdapterRemoveNormalChildren(__int64 a1, __int64 (__fastca
   _QWORD *v7; // rcx
   KIRQL v8; // bl
   __int64 v9; // r8
-  __int64 v10; // r9
   __int64 result; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
@@ -47,8 +46,7 @@ __int64 __fastcall RaidAdapterRemoveNormalChildren(__int64 a1, __int64 (__fastca
       StorRemoveDictionary(
         (_DWORD *)(a1 + 168),
         (unsigned __int8)BYTE2(*((_DWORD *)v6 + 24)) | (unsigned __int64)(((unsigned int)v9 | ((unsigned __int8)*((_DWORD *)v6 + 24) << 8)) << 8),
-        v9,
-        v10);
+        v9);
       RaidAdapterReleaseInterruptLock(a1, v8);
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);

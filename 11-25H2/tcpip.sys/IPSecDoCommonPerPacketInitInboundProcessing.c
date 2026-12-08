@@ -35,14 +35,14 @@ __int64 __fastcall IPSecDoCommonPerPacketInitInboundProcessing(
         _DWORD *a5,
         __int64 a6,
         __int64 a7,
-        __int64 *a8,
+        __int64 a8,
         __int64 *a9)
 {
   _QWORD *v9; // rsi
   unsigned int v11; // r10d
   int v12; // r15d
   int v14; // r13d
-  __int64 v15; // rcx
+  _DWORD *v15; // rcx
   _DWORD *v16; // rdx
   __int64 v17; // rax
   __int64 v18; // rcx
@@ -71,7 +71,7 @@ __int64 __fastcall IPSecDoCommonPerPacketInitInboundProcessing(
   v34 = a7;
   *a9 = 0LL;
   v14 = 1;
-  v15 = *a8;
+  v15 = *(_DWORD **)a8;
   v16 = a5;
   v31 = a3;
   v33 = a5;
@@ -81,19 +81,19 @@ __int64 __fastcall IPSecDoCommonPerPacketInitInboundProcessing(
   v37 = 0LL;
   if ( v15 )
   {
-    if ( (*(_DWORD *)v15 & 8) != 0 )
+    if ( (*v15 & 8) != 0 )
     {
-      if ( (*(_DWORD *)v15 & 0x20000000) == 0 )
+      if ( (*v15 & 0x20000000) == 0 )
       {
         goto LABEL_8;
       }
-      v17 = *(_QWORD *)(v15 + 8);
+      v17 = *((_QWORD *)v15 + 1);
       *a9 = v17;
     }
     else
     {
       IPSecCleanupInboundPacketState(a1);
-      *a8 = 0LL;
+      *(_QWORD *)a8 = 0LL;
       v17 = *a9;
       v16 = v33;
       v11 = a2;
@@ -134,8 +134,8 @@ LABEL_9:
       IPSecFireLpmPacketArrivalEvent(*a9, a1, a2);
     }
   }
-  v21 = (_DWORD *)*a8;
-  if ( *a8 )
+  v21 = *(_DWORD **)a8;
+  if ( *(_QWORD *)a8 )
   {
     v9 = (_QWORD *)v32;
     if ( (*v21 & 0x20000000) == 0 )
@@ -157,12 +157,12 @@ LABEL_9:
     {
       goto LABEL_45;
     }
-    *a8 = (__int64)v9;
+    *(_QWORD *)a8 = v9;
   }
-  if ( !*(_QWORD *)(*a8 + 8) )
+  if ( !*(_QWORD *)(*(_QWORD *)a8 + 8LL) )
   {
     v14 = 0;
-    *(_QWORD *)(*a8 + 8) = *a9;
+    *(_QWORD *)(*(_QWORD *)a8 + 8LL) = *a9;
   }
   if ( (*(_DWORD *)(*a9 + 504) & 0x100) != 0 )
   {
@@ -175,14 +175,14 @@ LABEL_9:
       else
       {
         IPSecSetInboundContextSiteToSiteTunnel(v24);
-        *(_DWORD *)*a8 |= 0x8000000u;
+        **(_DWORD **)a8 |= 0x8000000u;
       }
       v12 = *(_DWORD *)(*a9 + 368);
     }
-    *(_DWORD *)(*a8 + 484) = v12;
+    *(_DWORD *)(*(_QWORD *)a8 + 484LL) = v12;
   }
   v12 = 0;
-  IPSecInitCurrentTransformInboundPacketContext(*a9, *a8);
+  IPSecInitCurrentTransformInboundPacketContext(*a9);
   WfpGetNetBufferListCorrelationGuid(a1, &v37);
   if ( (unsigned int)IPSecDoLifeTimeRelatedPacketProcessing(*a9, &v37, 0LL) )
   {
@@ -204,11 +204,11 @@ LABEL_9:
       else
       {
         v27 = (_QWORD *)v34;
-        *(_DWORD *)(*a8 + 288) = v31;
+        *(_DWORD *)(*(_QWORD *)a8 + 288LL) = v31;
         v19 = IPSecOffloadReceiveSetupIndication(a1, *a9, v27);
         if ( !v19 )
         {
-          IPSecGetFilterFromIPsecIPAddr(v33, v35, *a8 + 336);
+          IPSecGetFilterFromIPsecIPAddr(v33, v35, *(_QWORD *)a8 + 336LL);
         }
       }
     }
@@ -229,7 +229,7 @@ LABEL_45:
     {
       v9[1] = 0LL;
       IPSecDestroyInboundPacketContext(v9);
-      *a8 = 0LL;
+      *(_QWORD *)a8 = 0LL;
     }
     WfpReportErrorIPSec(v19, "IPSecDoCommonPerPacketInitInboundProcessing", 4526LL);
   }

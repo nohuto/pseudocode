@@ -61,7 +61,7 @@ LABEL_6:
       if ( (KiKernelCetEnabled & 1) != 0 )
       {
         __asm { rdsspq  rdx }
-        KeKernelShadowStackRestoreContext((__int64)ContextRecord, _RDX, ExceptionRecord, (__int64)ExceptionRecord);
+        KeKernelShadowStackRestoreContext((__int64)ContextRecord, _RDX, ExceptionRecord);
         v5 = ContextRecord;
       }
       SegSs = v5->SegSs;

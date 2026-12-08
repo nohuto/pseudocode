@@ -19,16 +19,14 @@ char __fastcall tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapid
         _QWORD *a3)
 {
   int v6; // eax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // rax
+  __int64 v7; // rax
+  int v8; // eax
+  unsigned int v9; // r14d
   int v10; // eax
-  unsigned int v11; // r14d
+  __int64 v11; // r9
   int v12; // eax
-  __int64 v13; // r9
-  int v14; // eax
-  int v15; // eax
-  char v16; // dl
+  int v13; // eax
+  char v14; // dl
   _BYTE pExceptionObject[32]; // [rsp+20h] [rbp-20h] BYREF
 
   v6 = std::istream::peek(*a2);
@@ -38,116 +36,113 @@ char __fastcall tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapid
     throw (std::exception *)pExceptionObject;
   }
   tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-  if ( tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::StartObject(
-         a3,
-         v7,
-         v8) )
+  if ( tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::StartObject(a3) )
   {
-    LOBYTE(v9) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
+    LOBYTE(v7) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
     if ( *(_DWORD *)(a1 + 48) )
     {
-      return v9;
+      return v7;
     }
-    v10 = std::istream::peek(*a2);
-    if ( v10 == -1 || (_BYTE)v10 != 125 )
+    v8 = std::istream::peek(*a2);
+    if ( v8 == -1 || (_BYTE)v8 != 125 )
     {
-      v11 = 0;
+      v9 = 0;
       while ( 1 )
       {
-        v12 = std::istream::peek(*a2);
-        if ( v12 == -1 || (_BYTE)v12 != 34 )
+        v10 = std::istream::peek(*a2);
+        if ( v10 == -1 || (_BYTE)v10 != 34 )
         {
           if ( *(_DWORD *)(a1 + 48) )
           {
             std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
             throw (std::exception *)pExceptionObject;
           }
-          v9 = a2[1];
+          v7 = a2[1];
           *(_DWORD *)(a1 + 48) = 4;
           goto LABEL_6;
         }
-        LOBYTE(v13) = 1;
-        LOBYTE(v9) = tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator>::ParseString<272,tip_rapidjson::BasicIStreamWrapper<std::istream>,tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>>(
+        LOBYTE(v11) = 1;
+        LOBYTE(v7) = tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator>::ParseString<272,tip_rapidjson::BasicIStreamWrapper<std::istream>,tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>>(
                        (_QWORD *)a1,
                        a2,
                        a3,
-                       v13);
+                       v11);
         if ( *(_DWORD *)(a1 + 48) )
         {
-          return v9;
+          return v7;
         }
-        LOBYTE(v9) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
+        LOBYTE(v7) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
         if ( *(_DWORD *)(a1 + 48) )
         {
-          return v9;
+          return v7;
         }
-        v14 = std::istream::peek(*a2);
-        if ( v14 == -1 || (_BYTE)v14 != 58 )
+        v12 = std::istream::peek(*a2);
+        if ( v12 == -1 || (_BYTE)v12 != 58 )
         {
           if ( *(_DWORD *)(a1 + 48) )
           {
             std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
             throw (std::exception *)pExceptionObject;
           }
-          v9 = a2[1];
+          v7 = a2[1];
           *(_DWORD *)(a1 + 48) = 5;
           goto LABEL_6;
         }
         tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-        LOBYTE(v9) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
+        LOBYTE(v7) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
         if ( *(_DWORD *)(a1 + 48) )
         {
-          return v9;
+          return v7;
         }
-        LOBYTE(v9) = tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator>::ParseValue<272,tip_rapidjson::BasicIStreamWrapper<std::istream>,tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>>(
+        LOBYTE(v7) = tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator>::ParseValue<272,tip_rapidjson::BasicIStreamWrapper<std::istream>,tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>>(
                        a1,
                        a2,
                        a3);
         if ( *(_DWORD *)(a1 + 48) )
         {
-          return v9;
+          return v7;
         }
-        LOBYTE(v9) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
+        LOBYTE(v7) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
         if ( *(_DWORD *)(a1 + 48) )
         {
-          return v9;
+          return v7;
         }
-        ++v11;
-        v15 = std::istream::peek(*a2);
-        v16 = 0;
-        if ( v15 != -1 )
+        ++v9;
+        v13 = std::istream::peek(*a2);
+        v14 = 0;
+        if ( v13 != -1 )
         {
-          v16 = v15;
+          v14 = v13;
         }
-        if ( v16 != 44 )
+        if ( v14 != 44 )
         {
           break;
         }
         tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-        LOBYTE(v9) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
+        LOBYTE(v7) = tip_rapidjson::SkipWhitespace<tip_rapidjson::BasicIStreamWrapper<std::istream>>(a2);
         if ( *(_DWORD *)(a1 + 48) )
         {
-          return v9;
+          return v7;
         }
       }
-      if ( v16 != 125 )
+      if ( v14 != 125 )
       {
         if ( *(_DWORD *)(a1 + 48) )
         {
           std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
           throw (std::exception *)pExceptionObject;
         }
-        v9 = a2[1];
+        v7 = a2[1];
         *(_DWORD *)(a1 + 48) = 6;
         goto LABEL_6;
       }
       tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-      LOBYTE(v9) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::EndObject(
+      LOBYTE(v7) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::EndObject(
                      (__int64)a3,
-                     v11);
-      if ( (_BYTE)v9 )
+                     v9);
+      if ( (_BYTE)v7 )
       {
-        return v9;
+        return v7;
       }
       if ( *(_DWORD *)(a1 + 48) )
       {
@@ -158,12 +153,12 @@ char __fastcall tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapid
     else
     {
       tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-      LOBYTE(v9) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::EndObject(
+      LOBYTE(v7) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::EndObject(
                      (__int64)a3,
                      0);
-      if ( (_BYTE)v9 )
+      if ( (_BYTE)v7 )
       {
-        return v9;
+        return v7;
       }
       if ( *(_DWORD *)(a1 + 48) )
       {
@@ -177,9 +172,9 @@ char __fastcall tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapid
     std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
     throw (std::exception *)pExceptionObject;
   }
-  v9 = a2[1];
+  v7 = a2[1];
   *(_DWORD *)(a1 + 48) = 16;
 LABEL_6:
-  *(_QWORD *)(a1 + 56) = v9;
-  return v9;
+  *(_QWORD *)(a1 + 56) = v7;
+  return v7;
 }

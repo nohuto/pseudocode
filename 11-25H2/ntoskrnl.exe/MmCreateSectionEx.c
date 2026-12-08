@@ -112,7 +112,7 @@ __int64 __fastcall MmCreateSectionEx(
                         a7,
                         PreviousMode,
                         SessionId,
-                        v30);
+                        (__int64)v30);
       if ( SectionPacket < 0 )
       {
         break;
@@ -161,13 +161,13 @@ LABEL_13:
       }
       if ( v39 )
       {
-        PsDereferencePartition(v39, 1883458893LL);
+        PsDereferencePartition(v39);
       }
       SessionId = v43;
     }
     if ( v39 )
     {
-      PsDereferencePartition(v39, 1883458893LL);
+      PsDereferencePartition(v39);
     }
     if ( v17 )
     {

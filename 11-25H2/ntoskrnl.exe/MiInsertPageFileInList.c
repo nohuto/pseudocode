@@ -80,7 +80,7 @@ __int64 __fastcall MiInsertPageFileInList(unsigned int *a1)
   CurrentThread = KeGetCurrentThread();
   v7 = (volatile signed __int64 *)(v5 + 1088);
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire(v5 + 1088, 0LL, 0LL);
+  v8 = KeAbPreAcquire(v5 + 1088, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 1088), 0LL) )
   {
@@ -142,7 +142,7 @@ __int64 __fastcall MiInsertPageFileInList(unsigned int *a1)
     ObpReferenceObjectByHandleWithTag((ULONG_PTR)Handle, 0x1FFFFF, (__int64)PsThreadType, 0, 'fPmM', &Object, 0LL, 0LL);
     KeWaitForSingleObject(&Event[1], WrKernel, 0, 0, 0LL);
     --CurrentThread->SpecialApcDisable;
-    v12 = (char *)KeAbPreAcquire(v5 + 1088, 0LL, 0LL);
+    v12 = (char *)KeAbPreAcquire(v5 + 1088, 0LL);
     v29 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
     {

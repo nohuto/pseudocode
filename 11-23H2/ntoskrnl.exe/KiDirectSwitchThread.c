@@ -226,7 +226,7 @@ bool __fastcall KiDirectSwitchThread(__int64 a1, unsigned int a2, char a3)
   v7 = (ULONG_PTR)(v5 - 27);
   if ( (WORD2(PerfGlobalGroupMask[0]) & 0x200) != 0 )
   {
-    EtwTraceReadyThread(v7, 1LL, v3, 1);
+    EtwTraceReadyThread(v7, 1, v3, 1);
   }
   v8 = *(_QWORD *)(v7 + 104);
   v9 = *(_QWORD *)(a1 + 8);

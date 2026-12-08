@@ -19,30 +19,27 @@ __int64 __fastcall MmUpdateMdlTracker(unsigned __int64 a1, __int64 a2, __int64 a
   __int64 result; // rax
   unsigned int v5; // edi
   unsigned __int64 i; // rbx
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v17; // edx
-  bool v18; // zf
-  _KLOCK_QUEUE_HANDLE v19; // [rsp+20h] [rbp-28h] BYREF
+  int v14; // edx
+  bool v15; // zf
+  _KLOCK_QUEUE_HANDLE v16; // [rsp+20h] [rbp-28h] BYREF
 
   v3 = *(PEPROCESS *)(a1 + 16);
   result = 0LL;
   v5 = 0;
-  v19.LockQueue = 0LL;
+  v16.LockQueue = 0LL;
   if ( !v3 )
   {
     v3 = PsInitialSystemProcess;
   }
-  *(_QWORD *)&v19.OldIrql = 0LL;
+  *(_QWORD *)&v16.OldIrql = 0LL;
   i = v3[1].ActiveProcessors.StaticBitmap[11];
   if ( i )
   {
-    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(i + 24), &v19);
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(i + 24), &v16);
 LABEL_5:
     for ( i = *(_QWORD *)i; i; i = *(_QWORD *)(i + 8) )
     {
@@ -63,19 +60,19 @@ LABEL_5:
       *(_OWORD *)(i + 104) = 0LL;
       *(_OWORD *)(i + 120) = 0LL;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&v19, v10, v11, v12);
-    OldIrql = v19.OldIrql;
+    KxReleaseQueuedSpinLock((signed __int64)&v16);
+    OldIrql = v16.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       CurrentIrql = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v19.OldIrql <= 0xFu && CurrentIrql >= 2u )
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v16.OldIrql <= 0xFu && CurrentIrql >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v17 = ~(unsigned __int16)(-1LL << (v19.OldIrql + 1));
-        v18 = (v17 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v17;
-        if ( v18 )
+        v14 = ~(unsigned __int16)(-1LL << (v16.OldIrql + 1));
+        v15 = (v14 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v14;
+        if ( v15 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }

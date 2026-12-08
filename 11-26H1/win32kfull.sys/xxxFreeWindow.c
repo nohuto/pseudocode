@@ -12,12 +12,10 @@
  *     ?xxxFW_DestroyAllChildren@@YAXPEAUtagWND@@@Z
  */
 
-void __fastcall xxxFreeWindow(struct tagTHREADINFO *a1, struct tagWND *a2, __int64 a3, __int64 a4)
+void __fastcall xxxFreeWindow(struct tagTHREADINFO *a1, struct tagWND *a2, _QWORD *a3)
 {
-  __int64 v7; // r9
-
-  xxxFreeWindow_Phase1(a2, a1, a3, a4);
+  xxxFreeWindow_Phase1(a2, a1);
   xxxFW_DestroyAllChildren(a2);
   xxxFreeWindow_Phase2(a2, a1);
-  FreeWindow_Phase3(a2, (__int64)a1, a3, v7);
+  FreeWindow_Phase3(a2, (__int64)a1, a3);
 }

@@ -9,7 +9,6 @@
 
 void __stdcall ExSetResourceOwnerPointer(PERESOURCE Resource, PVOID OwnerPointer)
 {
-  ULONG_PTR v2; // r9
   USHORT Flag; // ax
 
   Flag = Resource->Flag;
@@ -27,5 +26,5 @@ LABEL_5:
     goto LABEL_5;
   }
 LABEL_3:
-  ExpSetResourceOwnerPointerEx((ULONG_PTR)Resource, (ULONG_PTR)OwnerPointer, 0, v2);
+  ExpSetResourceOwnerPointerEx((ULONG_PTR)Resource, (ULONG_PTR)OwnerPointer, 0);
 }

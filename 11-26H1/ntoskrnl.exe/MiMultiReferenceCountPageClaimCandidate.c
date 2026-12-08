@@ -10,9 +10,7 @@ __int64 __fastcall MiMultiReferenceCountPageClaimCandidate(const __m128i *a1, in
 {
   __int32 v6; // eax
 
-  MiRequestIoPageMdlCacheRelease(
-    (__int64)a1[0x22000000000LL].m128i_i64 / 48,
-    (__int64)((unsigned __int128)((__int64)a1[0x22000000000LL].m128i_i64 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3);
+  MiRequestIoPageMdlCacheRelease((__int64)a1[0x22000000000LL].m128i_i64 / 48);
   *a3 = _mm_loadu_si128(a1);
   a3[1] = _mm_loadu_si128(a1 + 1);
   a3[2] = _mm_loadu_si128(a1 + 2);

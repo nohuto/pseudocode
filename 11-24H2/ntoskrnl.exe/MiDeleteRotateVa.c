@@ -13,7 +13,7 @@
  *     MiUnmapFrameBuffer
  */
 
-__int64 __fastcall MiDeleteRotateVa(__int64 a1, unsigned __int64 a2, unsigned int a3)
+__int64 __fastcall MiDeleteRotateVa(__int64 a1, ULONG_PTR a2, unsigned int a3)
 {
   __int64 *v3; // rax
   __int64 v6; // rbx

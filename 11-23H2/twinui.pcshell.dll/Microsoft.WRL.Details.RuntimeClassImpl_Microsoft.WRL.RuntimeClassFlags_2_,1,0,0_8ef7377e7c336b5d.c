@@ -42,7 +42,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                 v5);
   if ( CanCastTo == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v8, &GUID_bed1afcc_2de8_451c_9d0f_b5e62404b714, a1 + 88) )
+    if ( InlineIsEqualGUID(v8, &GUID_bed1afcc_2de8_451c_9d0f_b5e62404b714) )
     {
       *a3 = v9;
       CanCastTo = 0;

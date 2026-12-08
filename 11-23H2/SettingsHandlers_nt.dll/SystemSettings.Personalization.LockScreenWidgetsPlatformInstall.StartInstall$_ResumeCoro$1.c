@@ -112,7 +112,7 @@ LABEL_43:
       case 2:
         Block[16] = 0;
         *((_QWORD *)Block + 3) = Block + 16;
-        if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(Block + 24) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_5;
         }
@@ -123,7 +123,7 @@ LABEL_43:
         return;
       case 4:
 LABEL_5:
-        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ((__int64)(Block + 24));
+        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
         v3 = *(RTL_SRWLOCK **)(Block + 1050);
         SystemSettings::Personalization::LockScreenWidgetsPlatformInstall::IsInstallationInProgress(v3, 1);
         SystemSettings::Personalization::LockScreenWidgetsPlatformInstall::InstallationFailed(v3, 0);

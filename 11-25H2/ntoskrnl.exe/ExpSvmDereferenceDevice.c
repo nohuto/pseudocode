@@ -37,7 +37,7 @@ __int64 __fastcall ExpSvmDereferenceDevice(PVOID P, __int64 a2)
   CurrentThread = KeGetCurrentThread();
   v5 = 0;
   --CurrentThread->SpecialApcDisable;
-  v6 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&ExpAtsSvmDeviceListLock, 0LL);
   v8 = v6;
   if ( v7 )

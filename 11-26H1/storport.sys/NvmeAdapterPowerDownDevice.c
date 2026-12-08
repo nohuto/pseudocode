@@ -59,7 +59,7 @@ __int64 __fastcall NvmeAdapterPowerDownDevice(__int64 a1, _IRP *a2)
   }
   else
   {
-    NvmeAdapterStopOnPowerdown(*(_QWORD *)(a1 + 8), a2, 0LL);
+    NvmeAdapterStopOnPowerdown(*(_QWORD *)(a1 + 8), a2);
   }
   return 259LL;
 }

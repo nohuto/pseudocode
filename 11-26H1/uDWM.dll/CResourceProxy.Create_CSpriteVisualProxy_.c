@@ -35,7 +35,7 @@ __int64 __fastcall CResourceProxy::Create<CSpriteVisualProxy>(struct IDwmChannel
     v14 = v8;
     if ( v8 )
     {
-      v9 = CSpriteVisualProxy::CSpriteVisualProxy(v8, a1, v12);
+      v9 = CSpriteVisualProxy::CSpriteVisualProxy(v8, a1);
     }
     else
     {

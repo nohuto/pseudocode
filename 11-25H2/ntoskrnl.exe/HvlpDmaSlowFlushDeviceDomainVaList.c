@@ -31,7 +31,7 @@ __int64 __fastcall HvlpDmaSlowFlushDeviceDomainVaList(int *a1, unsigned int a2, 
   v9 = v8;
   if ( !v8 )
   {
-    return HvlDmaFlushDeviceDomain(a1, 0LL);
+    return HvlDmaFlushDeviceDomain(a1);
   }
   v8[1] = 0LL;
   v8[2] = 0LL;

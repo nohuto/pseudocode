@@ -79,7 +79,7 @@ __int64 __fastcall RaUnitGetInstances(__int64 a1, unsigned int *a2)
               {
                 goto LABEL_17;
               }
-              if ( (int)RaUnitAcquireRemoveLock((__int64)(v11 - 7), 0LL, 0LL) >= 0 )
+              if ( (int)RaUnitAcquireRemoveLock((__int64)(v11 - 7), 0LL, 0) >= 0 )
               {
                 *(_QWORD *)(a1 + 8 * v2) = v11 - 7;
                 v2 = (unsigned int)(v2 + 1);

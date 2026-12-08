@@ -43,7 +43,7 @@ char __fastcall CcApplyLowIoPriorityToThread(__int64 a1, char a2, _DWORD *a3)
       return v5;
     }
     v9 = (unsigned __int64 *)(v7 + 1280);
-    v12 = KeAbPreAcquire(v7 + 1280, 0LL, 0LL);
+    v12 = KeAbPreAcquire(v7 + 1280, 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
     {
@@ -67,7 +67,7 @@ char __fastcall CcApplyLowIoPriorityToThread(__int64 a1, char a2, _DWORD *a3)
       return v5;
     }
     v9 = (unsigned __int64 *)(a1 + 1280);
-    v10 = KeAbPreAcquire(a1 + 1280, 0LL, 0LL);
+    v10 = KeAbPreAcquire(a1 + 1280, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
     {

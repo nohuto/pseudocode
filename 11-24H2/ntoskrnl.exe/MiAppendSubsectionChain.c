@@ -92,7 +92,7 @@ LABEL_4:
   {
     do
     {
-      v15 = MiDecrementSubsectionViewCount((__int64 *)v5, 24LL);
+      v15 = MiDecrementSubsectionViewCount((__int64 *)v5, 24);
       v5 = *(_QWORD *)(v5 + 16);
       v8 += v15;
     }

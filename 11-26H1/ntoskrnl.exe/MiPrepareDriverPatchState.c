@@ -20,7 +20,7 @@ __int64 __fastcall MiPrepareDriverPatchState(__int64 *a1, __int64 a2)
   __int64 v8; // rcx
 
   v2 = *((_DWORD *)a1 + 6);
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(
              64LL,
              8 * (((v2 & 0x3F) != 0) + (v2 >> 6)),

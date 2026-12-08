@@ -27,23 +27,22 @@ __int64 __fastcall EtwTraceRaw(unsigned __int16 a1, void *a2, int a3, char a4)
   _DWORD *v10; // r12
   char *v11; // rcx
   void *v12; // rax
-  __int64 v13; // r9
-  signed __int64 v15[3]; // [rsp+40h] [rbp-68h] BYREF
-  __int128 v16; // [rsp+58h] [rbp-50h] BYREF
-  __int64 v17; // [rsp+68h] [rbp-40h]
-  char v18; // [rsp+B0h] [rbp+8h] BYREF
+  signed __int64 v14[3]; // [rsp+40h] [rbp-68h] BYREF
+  __int128 v15; // [rsp+58h] [rbp-50h] BYREF
+  __int64 v16; // [rsp+68h] [rbp-40h]
+  char v17; // [rsp+B0h] [rbp+8h] BYREF
   void *Src; // [rsp+B8h] [rbp+10h]
   size_t Size; // [rsp+C0h] [rbp+18h]
-  char v21; // [rsp+C8h] [rbp+20h]
+  char v20; // [rsp+C8h] [rbp+20h]
 
-  v21 = a4;
+  v20 = a4;
   LODWORD(Size) = a3;
   Src = a2;
+  v15 = 0LL;
   v16 = 0LL;
-  v17 = 0LL;
-  v18 = 0;
+  v17 = 0;
   ReserveTraceBufferStatus = 0;
-  v15[0] = 0LL;
+  v14[0] = 0LL;
   v6 = a1;
   if ( a4 )
   {
@@ -57,14 +56,14 @@ __int64 __fastcall EtwTraceRaw(unsigned __int16 a1, void *a2, int a3, char a4)
   {
     return (unsigned int)-1073741816;
   }
-  v8 = EtwpOpenLogger(v6, v7, a4, &v18);
+  v8 = EtwpOpenLogger(v6, v7, a4, &v17);
   v9 = v8;
-  if ( (v15[1] = v8) == 0 )
+  if ( (v14[1] = v8) == 0 )
   {
     return (unsigned int)-1073741816;
   }
   v10 = (_DWORD *)(v8 + 12);
-  v15[2] = v8 + 12;
+  v14[2] = v8 + 12;
   if ( (*(_DWORD *)(v8 + 12) & 0x80u) != 0 )
   {
     ReserveTraceBufferStatus = -1073741790;
@@ -95,20 +94,19 @@ __int64 __fastcall EtwTraceRaw(unsigned __int16 a1, void *a2, int a3, char a4)
     if ( (*v10 & 0x1000000) == 0 )
     {
 LABEL_21:
-      v12 = (void *)EtwpReserveTraceBuffer(v9, Size, (__int64)&v16, v15, 0);
+      v12 = (void *)EtwpReserveTraceBuffer(v9, Size, (__int64)&v15, v14, 0);
       if ( v12 )
       {
         memmove(v12, Src, (unsigned int)Size);
         if ( (*v10 & 0x80000) != 0 && (!(_BYTE)KdDebuggerNotPresent && !KdPitchDebugger || KdEventLoggingPresent) )
         {
-          EtwpSendTraceEvent(v9, (__int64)&v16);
+          EtwpSendTraceEvent(v9, (__int64)&v15);
         }
         if ( *(_QWORD *)(v9 + 1312) )
         {
-          LOBYTE(v13) = a4;
-          EtwpInvokeEventCallback(v9, (__int64)&v16, 0LL, v13);
+          EtwpInvokeEventCallback(v9, (__int64)&v15, 0LL);
         }
-        EtwpReleaseTraceBuffer((signed __int64 *)&v16);
+        EtwpReleaseTraceBuffer((signed __int64 *)&v15);
       }
       else
       {
@@ -119,7 +117,7 @@ LABEL_21:
     ReserveTraceBufferStatus = -1073741637;
   }
 LABEL_31:
-  if ( v18 )
+  if ( v17 )
   {
     ExReleaseRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(v7 + 448) + 8LL * v6), 1u);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());

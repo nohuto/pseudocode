@@ -12,44 +12,42 @@ bool __fastcall DesktopRecalcSettings::MinimizeSettingEnabled(DesktopRecalcSetti
 {
   __int64 v1; // rdx
   int v2; // ebp
-  __int64 v3; // r8
-  __int64 v4; // r9
-  char v5; // bl
-  char v6; // di
+  char v3; // bl
+  char v4; // di
   __int64 UserSessionState; // rax
-  const char *v8; // rcx
+  const char *v6; // rcx
 
   v2 = *(_DWORD *)UPDWORDPointer(8234LL);
-  v5 = 1;
+  v3 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-    || (v6 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v4 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v6 = 0;
+    v4 = 0;
   }
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
     || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
-    v5 = 0;
+    v3 = 0;
   }
-  if ( v6 || v5 )
+  if ( v4 || v3 )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v1, v3, v4);
-    v8 = "Minimize";
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v1);
+    v6 = "Minimize";
     if ( v2 )
     {
-      v8 = "Migrate";
+      v6 = "Migrate";
     }
     WPP_RECORDER_AND_TRACE_SF_s(
       WPP_GLOBAL_Control->Logger,
-      v6,
-      v5,
+      v4,
+      v3,
       *(void **)(UserSessionState + 70528),
       5u,
       7u,
       0x93u,
       (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-      v8);
+      v6);
   }
   return v2 == 0;
 }

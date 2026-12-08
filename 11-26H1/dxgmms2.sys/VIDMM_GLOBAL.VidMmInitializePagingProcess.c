@@ -53,7 +53,7 @@ LABEL_3:
     DxgkLogInternalTriageEvent(v3, 0x40000LL, v4, (__int64)v6, v5, 0LL, 0LL, 0LL);
     goto LABEL_30;
   }
-  LODWORD(v2) = VidSchCreateSystemDevices(*(_QWORD *)(*((_QWORD *)this + 2) + 744LL));
+  LODWORD(v2) = VidSchCreateSystemDevices(*(struct _VIDSCH_GLOBAL **)(*((_QWORD *)this + 2) + 744LL));
   if ( (int)v2 < 0 )
   {
     WdLogSingleEntry0(1LL);

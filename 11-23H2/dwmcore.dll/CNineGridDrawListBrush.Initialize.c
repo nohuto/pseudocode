@@ -33,27 +33,23 @@ __int64 __fastcall CNineGridDrawListBrush::Initialize(CNineGridDrawListBrush *th
   __int64 v15; // rcx
   unsigned __int32 v16; // edi
   __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int128 v22; // xmm0
-  __int128 v23; // xmm0
-  __int64 v24; // xmm1_8
-  struct D2D_RECT_F v25; // xmm0
-  void *v26; // rcx
-  bool v27; // zf
-  __int64 v29; // rax
-  float v30; // xmm7_4
-  char v31; // [rsp+38h] [rbp-59h]
-  struct D2D_MATRIX_3X2_F v32; // [rsp+48h] [rbp-49h] BYREF
-  __int64 v33; // [rsp+60h] [rbp-31h]
-  struct D2D_RECT_F v34; // [rsp+68h] [rbp-29h] BYREF
-  _OWORD *v35; // [rsp+78h] [rbp-19h] BYREF
-  _BYTE *v36; // [rsp+80h] [rbp-11h]
-  __int64 *v37; // [rsp+88h] [rbp-9h]
-  _BYTE v38[16]; // [rsp+90h] [rbp-1h] BYREF
-  __int64 v39; // [rsp+A0h] [rbp+Fh] BYREF
+  __int128 v18; // xmm0
+  __int128 v19; // xmm0
+  __int64 v20; // xmm1_8
+  struct D2D_RECT_F v21; // xmm0
+  void *v22; // rcx
+  bool v23; // zf
+  __int64 v25; // rax
+  float v26; // xmm7_4
+  char v27; // [rsp+38h] [rbp-59h]
+  struct D2D_MATRIX_3X2_F v28; // [rsp+48h] [rbp-49h] BYREF
+  __int64 v29; // [rsp+60h] [rbp-31h]
+  struct D2D_RECT_F v30; // [rsp+68h] [rbp-29h] BYREF
+  _OWORD *v31; // [rsp+78h] [rbp-19h] BYREF
+  _BYTE *v32; // [rsp+80h] [rbp-11h]
+  __int64 *v33; // [rsp+88h] [rbp-9h]
+  _BYTE v34[16]; // [rsp+90h] [rbp-1h] BYREF
+  __int64 v35; // [rsp+A0h] [rbp+Fh] BYREF
 
   v1 = *((_QWORD *)this + 9);
   v2 = (CNineGridDrawListBrush *)((char *)this + 8);
@@ -75,34 +71,34 @@ LABEL_5:
   }
   if ( (*(unsigned __int8 (__fastcall **)(__int64, __int64))(*(_QWORD *)v6 + 8LL))(v6, 3LL) )
   {
-    v29 = *((_QWORD *)this + 9);
-    if ( *(_BYTE *)(v29 + 64) )
+    v25 = *((_QWORD *)this + 9);
+    if ( *(_BYTE *)(v25 + 64) )
     {
-      *((_QWORD *)this + 7) = *(_QWORD *)(v29 + 56);
+      *((_QWORD *)this + 7) = *(_QWORD *)(v25 + 56);
     }
-    v7 = *(_BYTE *)(v29 + 64);
+    v7 = *(_BYTE *)(v25 + 64);
     goto LABEL_5;
   }
 LABEL_6:
-  D2DMatrixHelper::DecomposeMatrixIntoScaleAndRemaining(v2, &v32, &v32.m12, &v32.m21);
-  m11 = v32.m11;
-  m12 = v32.m12;
-  v31 = *((_BYTE *)this + 568);
-  v10 = v32.m12 * *((float *)this + 9);
-  v34.left = v32.m11 * *((float *)this + 8);
-  v11 = v32.m11 * *((float *)this + 10);
-  v34.top = v10;
-  v12 = v32.m12 * *((float *)this + 11);
-  v34.right = v11;
-  v34.bottom = v12;
+  D2DMatrixHelper::DecomposeMatrixIntoScaleAndRemaining(v2, &v28, &v28.m12, &v28.m21);
+  m11 = v28.m11;
+  m12 = v28.m12;
+  v27 = *((_BYTE *)this + 568);
+  v10 = v28.m12 * *((float *)this + 9);
+  v30.left = v28.m11 * *((float *)this + 8);
+  v11 = v28.m11 * *((float *)this + 10);
+  v30.top = v10;
+  v12 = v28.m12 * *((float *)this + 11);
+  v30.right = v11;
+  v30.bottom = v12;
   v14 = CoordMap::AddNineGrid(
           (CNineGridDrawListBrush *)((char *)this + 112),
           v13,
-          &v34,
+          &v30,
           (CNineGridDrawListBrush *)((char *)this + 96),
           (const struct D2D_RECT_F *)this + 2,
           (CNineGridDrawListBrush *)((char *)this + 80),
-          v31);
+          v27);
   v16 = v14;
   if ( v14 < 0 )
   {
@@ -110,45 +106,40 @@ LABEL_6:
   }
   else if ( !CoordMap::IsEmpty((CNineGridDrawListBrush *)((char *)this + 112)) )
   {
-    v35 = v38;
-    v36 = v38;
-    v37 = &v39;
+    v31 = v34;
+    v32 = v34;
+    v33 = &v35;
     CoordMap::GetAllHollowRects<detail::vector_facade<D2D_RECT_F,detail::buffer_impl<D2D_RECT_F,1,1,detail::liberal_expansion_policy>>>(
       v17,
-      &v35,
-      v18);
-    if ( (v36 - (_BYTE *)v35) >> 4 )
+      &v31);
+    if ( (v32 - (_BYTE *)v31) >> 4 )
     {
-      v22 = *v35;
+      v18 = *v31;
       *((_BYTE *)this + 569) = 1;
-      *(_OWORD *)((char *)this + 552) = v22;
+      *(_OWORD *)((char *)this + 552) = v18;
     }
-    v23 = *(_OWORD *)&v32.m[1][0];
+    v19 = *(_OWORD *)&v28.m[1][0];
     *((_BYTE *)this + 52) = 1;
-    v24 = v33;
-    *(_OWORD *)v2 = v23;
-    v25 = v34;
-    *((_QWORD *)v2 + 2) = v24;
-    *((struct D2D_RECT_F *)this + 2) = v25;
+    v20 = v29;
+    *(_OWORD *)v2 = v19;
+    v21 = v30;
+    *((_QWORD *)v2 + 2) = v20;
+    *((struct D2D_RECT_F *)this + 2) = v21;
     if ( *((_BYTE *)this + 64) )
     {
-      v30 = m12 * *((float *)this + 15);
+      v26 = m12 * *((float *)this + 15);
       *((float *)this + 14) = m11 * *((float *)this + 14);
-      *((float *)this + 15) = v30;
+      *((float *)this + 15) = v26;
     }
-    detail::vector_facade<D2D_RECT_F,detail::buffer_impl<D2D_RECT_F,1,1,detail::liberal_expansion_policy>>::clear(
-      &v35,
-      v19,
-      v20,
-      v21);
-    v26 = v35;
-    v27 = v35 == (_OWORD *)v38;
-    v35 = 0LL;
-    if ( v27 )
+    detail::vector_facade<D2D_RECT_F,detail::buffer_impl<D2D_RECT_F,1,1,detail::liberal_expansion_policy>>::clear(&v31);
+    v22 = v31;
+    v23 = v31 == (_OWORD *)v34;
+    v31 = 0LL;
+    if ( v23 )
     {
-      v26 = 0LL;
+      v22 = 0LL;
     }
-    operator delete(v26);
+    operator delete(v22);
   }
   return v16;
 }

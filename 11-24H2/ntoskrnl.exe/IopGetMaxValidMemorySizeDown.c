@@ -22,7 +22,7 @@ __int64 __fastcall IopGetMaxValidMemorySizeDown(__int64 a1)
   }
   v4 = 0;
   v5 = 256;
-  while ( MmIsAddressValidEx(v2, 0LL) )
+  while ( MmIsAddressValidEx(v2) )
   {
     v1 += v4;
     if ( v2 )

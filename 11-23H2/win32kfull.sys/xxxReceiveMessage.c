@@ -313,7 +313,7 @@ int __fastcall xxxReceiveMessage(__int64 a1)
         v93[1] = v4[9];
         v93[0] = v4[10];
         v97 = v13;
-        xxxCallHook(0LL, 1uLL, (unsigned int *)v93, 4);
+        xxxCallHook(0, 1uLL, (unsigned int *)v93, 4);
       }
 LABEL_19:
       v15 = v4 + 12;
@@ -428,7 +428,7 @@ LABEL_19:
             v98[0] = v87;
             v13 = (__int64)(v4 - 2);
             v102 = v4 - 2;
-            xxxCallHook(0LL, 1uLL, (unsigned int *)v98, 12);
+            xxxCallHook(0, 1uLL, (unsigned int *)v98, 12);
           }
           SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v123);
           FreeDelayedHooks();
@@ -569,7 +569,7 @@ LABEL_125:
         v60 = *(__m128i **)(v84 + 16);
         break;
     }
-    v87 = xxxCallHook2(*(struct tagHOOK **)v61, *(unsigned int *)(v61 + 8), v4[9], (__int64)v60, &v88, 0);
+    v87 = xxxCallHook2(*(struct tagHOOK **)v61, *(_DWORD *)(v61 + 8), v4[9], (__int64)v60, &v88, 0);
     v68 = v83;
     if ( v83 - 13 <= 1 )
     {

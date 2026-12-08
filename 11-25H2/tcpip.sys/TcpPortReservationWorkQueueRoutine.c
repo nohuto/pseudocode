@@ -144,7 +144,7 @@ LABEL_25:
       v6 = **((_QWORD **)v3 + 5);
       if ( !v6
         || (v15 = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, **(_DWORD **)(v5 + 88)),
-            v7 = InetVerifyAccessToPortReservation(*v15, v6, *(_QWORD *)(v5 + 40)),
+            v7 = InetVerifyAccessToPortReservation(*v15, v6),
             v7 >= 0) )
       {
         KeWaitForSingleObject((PVOID)(v5 + 256), Executive, 0, 0, 0LL);

@@ -20,8 +20,8 @@
 
 char *__fastcall std::operator+<unsigned short>(char *a1, __int64 a2, __int64 a3)
 {
-  __int64 v4; // rdx
-  unsigned __int64 v5; // r11
+  unsigned __int64 v4; // rax
+  __int64 v5; // rdx
   __int64 v6; // r10
   const void *v7; // rax
   __int64 v8; // rdx
@@ -29,12 +29,12 @@ char *__fastcall std::operator+<unsigned short>(char *a1, __int64 a2, __int64 a3
   __int64 v10; // r10
   __int64 v11; // r11
 
-  v5 = std::_WChar_traits<wchar_t>::length(a3);
-  if ( 0x7FFFFFFFFFFFFFFELL - v6 < v5 )
+  v4 = std::_WChar_traits<wchar_t>::length(a3);
+  if ( 0x7FFFFFFFFFFFFFFELL - v6 < v4 )
   {
     std::_Xlen_string();
   }
-  v7 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v4);
+  v7 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v5);
   std::wstring::wstring(a1, v8, (__int64)Src, v7, v10, Src, v11);
   return a1;
 }

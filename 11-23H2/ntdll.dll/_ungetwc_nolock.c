@@ -16,7 +16,7 @@ wint_t __cdecl ungetwc_nolock(wint_t Character, FILE *Stream)
 
   if ( !Stream )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return -1;
   }
   if ( Character == 0xFFFF )

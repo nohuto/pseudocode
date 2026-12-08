@@ -92,7 +92,7 @@ __int64 __fastcall MiDeleteSectionCluster(unsigned __int16 *a1, __int64 *a2, cha
     }
     if ( v8 )
     {
-      MiTryLockLeafPage(a2, 1LL, &BugCheckParameter2);
+      MiTryLockLeafPage(a2, 1, &BugCheckParameter2);
     }
     else
     {

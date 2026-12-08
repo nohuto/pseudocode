@@ -28,17 +28,16 @@ __int64 __fastcall KeSetPriorityBoost(unsigned __int64 a1, int a2)
   char v9; // r12
   unsigned __int64 v10; // r15
   unsigned __int64 v11; // rsi
-  unsigned __int64 *v12; // r8
-  unsigned __int64 v13; // rcx
-  char v14; // di
+  unsigned __int64 v12; // rcx
+  char v13; // di
   struct _SINGLE_LIST_ENTRY *Next; // rbx
-  struct _SINGLE_LIST_ENTRY v16; // [rsp+50h] [rbp+8h] BYREF
+  struct _SINGLE_LIST_ENTRY v15; // [rsp+50h] [rbp+8h] BYREF
 
   result = (__int64)&unk_140FCAF40;
   v3 = a2;
   if ( *(_UNKNOWN **)(a1 + 544) != &unk_140FCAF40 )
   {
-    v16.Next = 0LL;
+    v15.Next = 0LL;
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
     {
@@ -79,14 +78,13 @@ __int64 __fastcall KeSetPriorityBoost(unsigned __int64 a1, int a2)
     {
       v9 = 1;
       v11 = (unsigned int)KiLockQuantumTarget;
-      v12 = (unsigned __int64 *)(unsigned int)(char)v3;
-      if ( (unsigned __int8)(*(unsigned __int16 *)(a1 + 518) >> 4) < (int)v12 )
+      if ( (unsigned __int8)(*(unsigned __int16 *)(a1 + 518) >> 4) < (char)v3 )
       {
         *(_WORD *)(a1 + 518) ^= ((16 * (char)v3) ^ *(_WORD *)(a1 + 518)) & 0xFF0;
       }
-      KiSetPriorityThread(a1, &v16, v12);
-      v13 = *(_QWORD *)(a1 + 32);
-      if ( v10 > v13 || v13 - v10 < v11 )
+      KiSetPriorityThread(a1, &v15, (char)v3);
+      v12 = *(_QWORD *)(a1 + 32);
+      if ( v10 > v12 || v12 - v10 < v11 )
       {
         *(_QWORD *)(a1 + 32) = v10 + v11;
       }
@@ -94,20 +92,20 @@ __int64 __fastcall KeSetPriorityBoost(unsigned __int64 a1, int a2)
     *(_QWORD *)(a1 + 64) = 0LL;
     if ( v9 )
     {
-      if ( v16.Next )
+      if ( v15.Next )
       {
-        v14 = 0;
-        v16.Next = v16.Next->Next;
+        v13 = 0;
+        v15.Next = v15.Next->Next;
         do
         {
           KiDeferredReadySingleThread(CurrentPrcb);
-          Next = v16.Next;
-          ++v14;
-          if ( v16.Next )
+          Next = v15.Next;
+          ++v13;
+          if ( v15.Next )
           {
-            v16.Next = v16.Next->Next;
+            v15.Next = v15.Next->Next;
           }
-          if ( (v14 & 0xF) == 0 )
+          if ( (v13 & 0xF) == 0 )
           {
             KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
           }

@@ -51,30 +51,29 @@ __int64 __fastcall MiFlushControlArea(char *P, unsigned __int8 a2, __int64 **a3,
   struct _KPRCB *v28; // r9
   _DWORD *v29; // r8
   int v30; // eax
-  __int64 v31; // r9
-  unsigned __int8 v32; // al
-  struct _KPRCB *v33; // r9
-  int v34; // eax
-  _DWORD *v35; // r8
+  unsigned __int8 v31; // al
+  struct _KPRCB *v32; // r9
+  int v33; // eax
+  _DWORD *v34; // r8
   LONG *SpinLock; // [rsp+48h] [rbp-31h]
-  struct _IO_STATUS_BLOCK v37; // [rsp+50h] [rbp-29h] BYREF
-  _QWORD *v38; // [rsp+60h] [rbp-19h] BYREF
-  __int64 v39; // [rsp+68h] [rbp-11h]
-  __int64 v40; // [rsp+70h] [rbp-9h]
-  _QWORD v41[11]; // [rsp+78h] [rbp-1h] BYREF
-  BOOL v42; // [rsp+E0h] [rbp+67h]
+  struct _IO_STATUS_BLOCK v36; // [rsp+50h] [rbp-29h] BYREF
+  _QWORD *v37; // [rsp+60h] [rbp-19h] BYREF
+  __int64 v38; // [rsp+68h] [rbp-11h]
+  __int64 v39; // [rsp+70h] [rbp-9h]
+  _QWORD v40[11]; // [rsp+78h] [rbp-1h] BYREF
+  BOOL v41; // [rsp+E0h] [rbp+67h]
 
   *((_DWORD *)P + 14) |= 0x100u;
-  v41[1] = v41;
+  v40[1] = v40;
   v4 = a2;
-  v41[0] = v41;
-  v38 = (_QWORD *)*((_QWORD *)P + 10);
-  v40 = 393479LL;
-  *((_QWORD *)P + 10) = &v38;
-  v37 = 0LL;
+  v40[0] = v40;
+  v37 = (_QWORD *)*((_QWORD *)P + 10);
+  v39 = 393479LL;
+  *((_QWORD *)P + 10) = &v37;
+  v36 = 0LL;
   *a4 = 0LL;
   *a3 = 0LL;
-  v39 = 4LL;
+  v38 = 4LL;
   v6 = (struct _FILE_OBJECT *)MiPreventControlAreaDelete((__int64)P);
   SpinLock = (LONG *)(P + 72);
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)P + 18);
@@ -100,31 +99,31 @@ __int64 __fastcall MiFlushControlArea(char *P, unsigned __int8 a2, __int64 **a3,
   __writecr8(v4);
   Pool = 0LL;
   v13 = (int)FsRtlAcquireFileForCcFlushEx(v6) >= 0;
-  v42 = v13;
+  v41 = v13;
   v14 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)P + 18);
   v15 = _InterlockedDecrement64((volatile signed __int64 *)P + 14);
   *(_QWORD *)(*(_QWORD *)(qword_140C67488 + 8LL * (*((_WORD *)P + 30) & 0x3FF)) + 1752LL) = 0LL;
   if ( !v13 || (*((_DWORD *)P + 14) & 1) != 0 )
   {
     *((_DWORD *)P + 14) &= ~0x100u;
-    HIDWORD(v39) = 1;
+    HIDWORD(v38) = 1;
     if ( !v15 )
     {
-      MiRemoveWakeListEntry((__int64)P, &v38);
+      MiRemoveWakeListEntry((__int64)P, &v37);
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)P + 18);
       if ( (_DWORD)KiIrqlFlags )
       {
-        v32 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v32 <= 0xFu && (unsigned __int8)v14 <= 0xFu && v32 >= 2u )
+        v31 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v31 <= 0xFu && (unsigned __int8)v14 <= 0xFu && v31 >= 2u )
         {
-          v33 = KeGetCurrentPrcb();
-          v34 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v14 + 1));
-          v35 = v33->SchedulerAssist;
-          v11 = (v34 & v35[5]) == 0;
-          v35[5] &= v34;
+          v32 = KeGetCurrentPrcb();
+          v33 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v14 + 1));
+          v34 = v32->SchedulerAssist;
+          v11 = (v33 & v34[5]) == 0;
+          v34[5] &= v33;
           if ( v11 )
           {
-            KiRemoveSystemWorkPriorityKick((__int64)v33);
+            KiRemoveSystemWorkPriorityKick((__int64)v32);
           }
         }
       }
@@ -161,7 +160,7 @@ __int64 __fastcall MiFlushControlArea(char *P, unsigned __int8 a2, __int64 **a3,
     }
     __writecr8(v14);
     KeGetCurrentThread()[1].TrapFrame = (_KTRAP_FRAME *)1;
-    v20 = MiFlushSectionInternal(0LL, 0LL, (__int64 *)P + 16, 0LL, 0LL, 2u, &v37);
+    v20 = MiFlushSectionInternal(0LL, 0LL, (__int64 *)P + 16, 0LL, 0LL, 2u, &v36);
     KeGetCurrentThread()[1].TrapFrame = 0LL;
     if ( v20 < 0 )
     {
@@ -173,12 +172,12 @@ __int64 __fastcall MiFlushControlArea(char *P, unsigned __int8 a2, __int64 **a3,
     *a3 = MiDecrementModifiedWriteCount((__int64)P, 1);
   }
   inserted = 0LL;
-  MiRemoveWakeListEntry((__int64)P, &v38);
+  MiRemoveWakeListEntry((__int64)P, &v37);
   if ( *((_QWORD *)P + 3) | *((_QWORD *)P + 5) | *((_DWORD *)P + 14) & 1LL )
   {
     goto LABEL_38;
   }
-  if ( !HIDWORD(v39) || !*((_QWORD *)P + 4) )
+  if ( !HIDWORD(v38) || !*((_QWORD *)P + 4) )
   {
     if ( v20 >= 0 || !*((_QWORD *)P + 4) )
     {
@@ -240,14 +239,14 @@ LABEL_38:
     }
   }
   __writecr8((unsigned __int8)v14);
-  if ( v42 )
+  if ( v41 )
   {
     FsRtlReleaseFileForCcFlush(v6);
   }
   ObfDereferenceObjectWithTag(v6, 'cSmM');
   if ( inserted )
   {
-    MiReturnCrossPartitionSectionCharges(v25, 1, inserted, v31);
+    MiReturnCrossPartitionSectionCharges(v25, 1, inserted);
   }
   if ( Pool )
   {

@@ -53,7 +53,7 @@ LABEL_10:
     else
     {
       LOBYTE(v2) = 1;
-      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v2, 2147944029LL);
+      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v2);
       v6 = *((_QWORD *)this + 17);
       if ( v6 < 0x19 )
       {

@@ -17,13 +17,11 @@ __int64 __fastcall CTileActivateBehavior::OnEvent(
 {
   _QWORD *v5; // rsi
   __int64 v6; // rcx
-  __int64 v7; // r8
-  char *v8; // r9
-  int v9; // edx
-  int v10; // eax
-  int v11; // r8d
-  __int64 *v12; // r9
-  struct DirectUI::Element *v13; // rcx
+  int v7; // edx
+  int v8; // eax
+  int v9; // r8d
+  __int64 *v10; // r9
+  struct DirectUI::Element *v11; // rcx
   IRawElementProviderSimple *pProvider; // [rsp+30h] [rbp+8h] BYREF
 
   if ( *((_BYTE *)this + 28) && *((_DWORD *)a3 + 5) <= 1u )
@@ -39,21 +37,15 @@ __int64 __fastcall CTileActivateBehavior::OnEvent(
           operator==(v5, (__int64 (__fastcall **)(char *))&pProvider))
       && (*((_BYTE *)this + 24) & 8) != 0 )
     {
-      v7 = *((unsigned int *)a3 + 12);
-      v8 = (char *)a3 + 40;
-      v9 = *((_DWORD *)a3 + 9);
+      v7 = *((_DWORD *)a3 + 9);
       *((_BYTE *)a3 + 16) = 1;
-      if ( (_DWORD)v7 != 2 )
-      {
-        v8 = 0LL;
-      }
-      v10 = CTileActivateBehavior::_TileActivationTypeFromInputModifiers(v6, v9, v7, (__int64)v8);
-      CTileActivateBehavior::_FireTileActivatedEvent((__int64)this, v10, v11, v12);
+      v8 = CTileActivateBehavior::_TileActivationTypeFromInputModifiers(v6, v7);
+      CTileActivateBehavior::_FireTileActivatedEvent((__int64)this, v8, v9, v10);
       if ( (unsigned int)DirectUI::Element::GetAccRole(*(_QWORD *)a3) == 34 )
       {
-        v13 = *(struct DirectUI::Element **)a3;
+        v11 = *(struct DirectUI::Element **)a3;
         pProvider = 0LL;
-        if ( (int)DirectUI::ElementProviderManager::GetProvider<IRawElementProviderSimple>(v13, &pProvider) >= 0 )
+        if ( (int)DirectUI::ElementProviderManager::GetProvider<IRawElementProviderSimple>(v11, &pProvider) >= 0 )
         {
           UiaRaiseAutomationEvent(pProvider, 20009);
         }

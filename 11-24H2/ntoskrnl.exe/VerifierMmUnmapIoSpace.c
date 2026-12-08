@@ -20,7 +20,7 @@ __int64 __fastcall VerifierMmUnmapIoSpace(ULONG_PTR BugCheckParameter3, __int64 
   }
   if ( (MmVerifierData & 0x1000) != 0 )
   {
-    ViTargetAddToCounter(retaddr, 216LL, 0xE0u, -a2);
+    ViTargetAddToCounter(retaddr, 0xD8u, 0xE0u, -a2);
   }
   return guard_dispatch_icall_no_overrides(BugCheckParameter3);
 }

@@ -22,7 +22,7 @@ __int64 __fastcall MiCreateSection(
         _QWORD *a1,
         __int64 a2,
         __int64 a3,
-        unsigned int a4,
+        int a4,
         unsigned int a5,
         char a6,
         __int64 a7,
@@ -30,8 +30,8 @@ __int64 __fastcall MiCreateSection(
         unsigned __int64 a9,
         __int64 a10,
         char a11,
-        unsigned int a12,
-        _BYTE *a13)
+        int a12,
+        __int64 a13)
 {
   int v17; // ebx
   int SectionPacket; // edi

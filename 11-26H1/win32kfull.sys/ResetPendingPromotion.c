@@ -7,16 +7,16 @@
  *     <none>
  */
 
-void __fastcall ResetPendingPromotion(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall ResetPendingPromotion(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  __int64 v5; // rcx
+  __int64 v3; // rcx
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  v5 = *(_QWORD *)(UserSessionState + 17680);
-  if ( v5 )
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v3 = *(_QWORD *)(UserSessionState + 17680);
+  if ( v3 )
   {
-    *(_DWORD *)(v5 + 1240) = 0;
+    *(_DWORD *)(v3 + 1240) = 0;
   }
   *(_WORD *)(UserSessionState + 17672) = 0;
   *(_DWORD *)(UserSessionState + 17676) = 0;

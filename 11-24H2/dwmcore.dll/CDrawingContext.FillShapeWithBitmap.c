@@ -435,7 +435,7 @@ LABEL_6:
   }
   if ( (char *)v35 == (char *)&CCompositionSurfaceBitmap::SetCompositionMode )
   {
-    if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)a2 + 3, 0LL) )
+    if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)a2 + 3) )
     {
       goto LABEL_26;
     }

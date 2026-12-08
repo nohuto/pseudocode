@@ -15,54 +15,52 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<Microsoft::WRL::SimpleSealedActivationFactory<Windows::Internal::Feedback::InternalFeedbackBroker,0>>(
         _BYTE *a1,
         __int64 a2,
-        const struct _GUID *a3,
-        __int64 a4)
+        const struct _GUID *a3)
 {
-  __int64 v6; // rbx
-  void *v9; // rax
-  _QWORD *v10; // rdi
+  __int64 v5; // rbx
+  void *v7; // rax
+  _QWORD *v8; // rdi
   int CanCastTo; // edi
+  volatile int *v10; // rdx
+  volatile int *v11; // rdx
   volatile int *v12; // rdx
-  volatile int *v13; // rdx
-  volatile int *v14; // rdx
   __int64 result; // rax
-  void *v16; // [rsp+20h] [rbp-28h] BYREF
+  void *v14; // [rsp+20h] [rbp-28h] BYREF
 
-  v6 = 0LL;
-  v9 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
-  v16 = v9;
-  v10 = v9;
-  if ( v9 )
+  v5 = 0LL;
+  v7 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
+  v14 = v7;
+  v8 = v7;
+  if ( v7 )
   {
-    Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>((__int64)v9);
-    v16 = 0LL;
-    *v10 = &Microsoft::WRL::SimpleSealedActivationFactory<Windows::Internal::Feedback::InternalFeedbackBroker,0>::`vftable';
+    Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>((__int64)v7);
+    v14 = 0LL;
+    *v8 = &Microsoft::WRL::SimpleSealedActivationFactory<Windows::Internal::Feedback::InternalFeedbackBroker,0>::`vftable';
     Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,2>::AddRef(
-      (__int64)v10,
-      v12);
-    v6 = (__int64)v10;
+      (__int64)v8,
+      v10);
+    v5 = (__int64)v8;
     Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(
-      (__int64)v10,
-      v13);
+      (__int64)v8,
+      v11);
     CanCastTo = 0;
   }
   else
   {
     CanCastTo = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v16);
+  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v14);
   if ( CanCastTo < 0
     || (CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                      v6,
-                      a3,
-                      a4),
+                      v5,
+                      a3),
         CanCastTo < 0) )
   {
-    if ( v6 )
+    if ( v5 )
     {
       Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(
-        v6,
-        v14);
+        v5,
+        v12);
     }
     return (unsigned int)CanCastTo;
   }
@@ -70,11 +68,11 @@ __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<Microsoft::W
   {
     if ( (*a1 & 4) == 0 )
     {
-      Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v6 + 12), v14);
+      Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v5 + 12), v12);
     }
-    *(_DWORD *)(v6 + 32) = *(_DWORD *)a1;
+    *(_DWORD *)(v5 + 32) = *(_DWORD *)a1;
     result = 0LL;
-    *(_QWORD *)(v6 + 24) = a2;
+    *(_QWORD *)(v5 + 24) = a2;
   }
   return result;
 }

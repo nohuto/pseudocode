@@ -15,7 +15,6 @@ __int64 __fastcall IopLoadFileSystemDriver(struct _DEVICE_OBJECT *BugCheckParame
   struct _DEVICE_OBJECT *AttachedDevice; // rax
   struct _DEVICE_OBJECT *v3; // rbx
   PIRP v4; // rax
-  __int64 v5; // r9
   struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+50h] [rbp-38h] BYREF
   _KEVENT Event; // [rsp+60h] [rbp-28h] BYREF
 
@@ -38,5 +37,5 @@ __int64 __fastcall IopLoadFileSystemDriver(struct _DEVICE_OBJECT *BugCheckParame
       KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
     }
   }
-  return IopDecrementDeviceObjectRef((ULONG_PTR)BugCheckParameter2, 1, 1u, v5);
+  return IopDecrementDeviceObjectRef((ULONG_PTR)BugCheckParameter2, 1, 1u);
 }

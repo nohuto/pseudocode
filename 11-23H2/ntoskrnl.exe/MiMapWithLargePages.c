@@ -136,7 +136,7 @@ LABEL_28:
     *v27 = v30;
     if ( v31 )
     {
-      MiWritePteShadow((__int64)v27, v30);
+      MiWritePteShadow((__int64)v27);
     }
     ++v27;
     ValidPte ^= (ValidPte ^ (ValidPte + 4096)) & 0xFFFFFFFFFF000LL;
@@ -221,7 +221,7 @@ LABEL_52:
       *(_QWORD *)v16 = v25;
       if ( v26 )
       {
-        MiWritePteShadow(v16, v25);
+        MiWritePteShadow(v16);
       }
       v16 += 8LL;
       v20 ^= (v20 ^ (v24 + v20)) & 0xFFFFFFFFFF000LL;

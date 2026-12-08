@@ -16,7 +16,7 @@
  *     MiUpdateSubsectionCrossPartitionRefs
  */
 
-__int64 __fastcall MiIncrementSubsectionViewCount(__int64 *BugCheckParameter2, __int64 a2)
+__int64 __fastcall MiIncrementSubsectionViewCount(__int64 *BugCheckParameter2, char a2)
 {
   __int64 v2; // rsi
   __int64 SubsectionHoldingCrossPartitionReferences; // rdi
@@ -31,7 +31,7 @@ __int64 __fastcall MiIncrementSubsectionViewCount(__int64 *BugCheckParameter2, _
   v2 = *BugCheckParameter2;
   SubsectionHoldingCrossPartitionReferences = (__int64)BugCheckParameter2;
   v4 = 2;
-  if ( (a2 & 6) == 4 && !MiControlAreaExemptFromCrossPartitionCharges(*BugCheckParameter2, a2, (unsigned int)a2) )
+  if ( (a2 & 6) == 4 && !MiControlAreaExemptFromCrossPartitionCharges(*BugCheckParameter2) )
   {
     if ( (v5 & 0x40) != 0 )
     {

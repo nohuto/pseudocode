@@ -60,63 +60,68 @@ void __fastcall HalpNumaInitializeStaticConfiguration(__int64 a1)
   unsigned int v39; // r10d
   unsigned int v40; // ecx
   char *Table; // rax
-  __int64 v42; // rdx
-  __int64 v43; // rcx
-  __int64 v44; // r9
-  unsigned int v45; // r10d
-  __int64 v46; // r8
-  unsigned int v47; // r11d
-  unsigned int v48; // ebx
-  int v49; // ebx
-  unsigned int v50; // edi
+  __int64 v42; // r9
+  unsigned int v43; // r10d
+  __int64 v44; // r8
+  unsigned int v45; // r11d
+  unsigned int v46; // edx
+  unsigned int v47; // ebx
+  int v48; // ebx
+  unsigned int v49; // edi
+  unsigned int v50; // edx
   __int16 v51; // ax
   __int64 v52; // rcx
   __int64 v53; // rax
-  unsigned int *v54; // r9
-  __int64 v55; // rax
-  unsigned int *v56; // rdi
-  unsigned int v57; // r8d
-  unsigned int *v58; // r14
-  int v59; // ebx
-  unsigned int v60; // r11d
-  _QWORD *v61; // rsi
-  unsigned int v62; // r10d
-  int v63; // edx
-  unsigned int v64; // r10d
-  unsigned int v65; // r8d
-  unsigned int v66; // edx
-  __int16 v67; // ax
-  __int64 v68; // rdx
-  unsigned int v69; // r8d
-  unsigned int v70; // eax
-  unsigned int v71; // r9d
-  __int64 v72; // rcx
-  __int64 v73; // rbx
-  unsigned int v74; // edi
-  unsigned int i; // esi
-  int v76; // r15d
+  __int64 v54; // rcx
+  unsigned int *v55; // r9
+  __int64 v56; // rax
+  unsigned int *v57; // rdi
+  unsigned int v58; // r8d
+  unsigned int *v59; // r14
+  int v60; // ebx
+  unsigned int v61; // r11d
+  _QWORD *v62; // rsi
+  unsigned int v63; // r10d
+  int v64; // edx
+  unsigned int v65; // r10d
+  unsigned int v66; // r8d
+  unsigned int i; // edx
+  __int16 v68; // ax
+  __int64 v69; // rdx
+  __int64 v70; // rcx
+  __int64 v71; // rdx
+  unsigned int v72; // r8d
+  unsigned int v73; // eax
+  unsigned int v74; // r9d
+  __int64 v75; // rcx
+  __int64 v76; // rcx
+  __int64 v77; // rbx
+  unsigned int v78; // edi
+  unsigned int j; // esi
+  int v80; // r15d
   int AvailableProximityId; // eax
-  __int64 v78; // r11
-  int v79; // r12d
-  __int64 v80; // rcx
-  unsigned int v81; // r10d
-  int v82; // r9d
-  int v83; // r9d
-  __int64 v84; // rax
-  __int64 v85; // rcx
-  __int64 v86; // r10
-  bool v87; // zf
-  unsigned int v88; // [rsp+40h] [rbp-18h] BYREF
-  unsigned int v89; // [rsp+44h] [rbp-14h] BYREF
-  unsigned int v90[4]; // [rsp+48h] [rbp-10h] BYREF
-  unsigned __int8 v92; // [rsp+A8h] [rbp+50h]
-  int v93; // [rsp+B8h] [rbp+60h] BYREF
+  __int64 v82; // r11
+  int v83; // r12d
+  __int64 v84; // rcx
+  unsigned int v85; // r10d
+  int v86; // r9d
+  int v87; // r9d
+  __int64 v88; // rax
+  __int64 v89; // rcx
+  __int64 v90; // rdx
+  __int64 v91; // r10
+  bool v92; // zf
+  unsigned int v93; // [rsp+40h] [rbp-18h] BYREF
+  unsigned int v94; // [rsp+44h] [rbp-14h] BYREF
+  unsigned int v95[4]; // [rsp+48h] [rbp-10h] BYREF
+  unsigned __int8 v97; // [rsp+A8h] [rbp+50h]
+  int v98; // [rsp+B8h] [rbp+60h] BYREF
 
   HalpNumaInitializationComplete = 1;
+  v98 = 0;
+  v95[0] = 0;
   v93 = 0;
-  v90[0] = 0;
-  v88 = 0;
-  v89 = 0;
+  v94 = 0;
   v1 = a1;
   HalpAcpiMpst = (__int64)HalpAcpiGetTable(a1, 1414746189, 0LL, 0LL);
   HalpAcpiSrat = (__int64)HalpAcpiGetTable(v1, 1413567059, 0LL, 0LL);
@@ -126,12 +131,12 @@ void __fastcall HalpNumaInitializeStaticConfiguration(__int64 a1)
     HalpInitializeConfigurationFromMadt(v1);
     return;
   }
-  v92 = *(_BYTE *)(HalpAcpiSrat + 8);
-  if ( HalpGetNumaProcMemoryCount(v90, &v89, &v88, &v93) )
+  v97 = *(_BYTE *)(HalpAcpiSrat + 8);
+  if ( HalpGetNumaProcMemoryCount(v95, &v94, &v93, &v98) )
   {
-    v2 = v88;
-    v3 = v89;
-    HalpAllocateNumaConfigData(v90[0], v89, v88, v93);
+    v2 = v93;
+    v3 = v94;
+    HalpAllocateNumaConfigData(v95[0], v94, v93, v98);
     if ( HalpNumaConfig )
     {
       if ( !v2 || (HalpNumaSratMemoryRanges = (void *)HalpMmAllocateMemoryInternal(24 * v2, 1u)) != 0LL )
@@ -182,7 +187,7 @@ LABEL_58:
               v1 = a1;
               goto LABEL_59;
             }
-            if ( HalpVerifySratEntryLengthAndFlag(v12, v92 >= 3u) )
+            if ( HalpVerifySratEntryLengthAndFlag(v12, v97 >= 3u) )
             {
               break;
             }
@@ -238,7 +243,7 @@ LABEL_57:
           switch ( *(_BYTE *)v16 )
           {
             case 0:
-              goto LABEL_126;
+              goto LABEL_124;
             case 1:
               v23 = *(_QWORD *)(v16 + 8) >> 12;
               v24 = *(_QWORD *)(v16 + 16) >> 12;
@@ -263,7 +268,7 @@ LABEL_57:
               LODWORD(v29[v28]) = v18;
               break;
             case 2:
-LABEL_126:
+LABEL_124:
               if ( *(_BYTE *)v16 )
               {
                 v22 = *(_DWORD *)(v16 + 8);
@@ -281,7 +286,7 @@ LABEL_126:
               *(_DWORD *)(*(_QWORD *)HalpNumaConfig + 4 * v31) = v22;
               *(_DWORD *)(*(_QWORD *)(v30 + 16) + 4 * v31) = v18;
               ++*(_DWORD *)(*(_QWORD *)(v30 + 40) + 4 * v20);
-              if ( v92 >= 3u )
+              if ( v97 >= 3u )
               {
                 if ( *(_BYTE *)v16 )
                 {
@@ -381,64 +386,60 @@ LABEL_71:
             *(_QWORD *)(HalpNumaConfig + 16));
         }
         Table = HalpAcpiGetTable(v1, 1414089811, 0LL, 0LL);
-        v44 = (__int64)Table;
+        v42 = (__int64)Table;
         if ( !Table )
         {
           goto LABEL_84;
         }
-        v45 = *((_DWORD *)Table + 9);
-        v43 = v45 * v45 + 44;
-        if ( (unsigned int)v43 > *((_DWORD *)Table + 1) )
+        v43 = *((_DWORD *)Table + 9);
+        if ( v43 * v43 + 44 > *((_DWORD *)Table + 1) )
         {
           goto LABEL_85;
         }
-        v46 = HalpNumaConfig;
-        v47 = 0;
-        v42 = *(unsigned int *)(HalpNumaConfig + 56);
-        if ( (_DWORD)v42 )
+        v44 = HalpNumaConfig;
+        v45 = 0;
+        v46 = *(_DWORD *)(HalpNumaConfig + 56);
+        if ( v46 )
         {
           while ( 1 )
           {
-            v43 = v47;
-            v48 = *(_DWORD *)(*(_QWORD *)(v46 + 24) + 4LL * v47);
-            if ( v48 >= v45 )
+            v47 = *(_DWORD *)(*(_QWORD *)(v44 + 24) + 4LL * v45);
+            if ( v47 >= v43 )
             {
               break;
             }
-            v49 = v45 * v48;
-            v50 = 0;
-            if ( (_DWORD)v42 )
+            v48 = v43 * v47;
+            v49 = 0;
+            if ( v46 )
             {
               do
               {
-                v43 = v50;
-                v42 = *(unsigned int *)(*(_QWORD *)(v46 + 24) + 4LL * v50);
-                if ( (unsigned int)v42 >= v45 )
+                v50 = *(_DWORD *)(*(_QWORD *)(v44 + 24) + 4LL * v49);
+                if ( v50 >= v43 )
                 {
                   goto LABEL_85;
                 }
-                v51 = *(unsigned __int8 *)((unsigned int)(v42 + v49) + v44 + 44);
+                v51 = *(unsigned __int8 *)(v50 + v48 + v42 + 44);
                 if ( (unsigned __int8)v51 < 0xAu )
                 {
                   goto LABEL_85;
                 }
-                v52 = v50 + *(_DWORD *)(v46 + 64) * v47;
-                ++v50;
-                *(_WORD *)(*(_QWORD *)(v46 + 48) + 2 * v52) = v51 << 7;
+                v52 = v49 + *(_DWORD *)(v44 + 64) * v45;
+                ++v49;
+                *(_WORD *)(*(_QWORD *)(v44 + 48) + 2 * v52) = v51 << 7;
               }
-              while ( v50 < *(_DWORD *)(v46 + 56) );
+              while ( v49 < *(_DWORD *)(v44 + 56) );
             }
-            v42 = 1280LL;
-            v53 = *(_QWORD *)(v46 + 48);
-            v43 = v47 * (*(_DWORD *)(v46 + 64) + 1);
-            if ( *(_WORD *)(v53 + 2 * v43) != 1280 )
+            v53 = *(_QWORD *)(v44 + 48);
+            v54 = v45 * (*(_DWORD *)(v44 + 64) + 1);
+            if ( *(_WORD *)(v53 + 2 * v54) != 1280 )
             {
               break;
             }
-            *(_WORD *)(v53 + 2 * v43) = 0;
-            ++v47;
-            v42 = *(unsigned int *)(v46 + 56);
-            if ( v47 >= (unsigned int)v42 )
+            *(_WORD *)(v53 + 2 * v54) = 0;
+            ++v45;
+            v46 = *(_DWORD *)(v44 + 56);
+            if ( v45 >= v46 )
             {
               goto LABEL_84;
             }
@@ -447,181 +448,168 @@ LABEL_71:
         else
         {
 LABEL_84:
-          HalpAcpiSlit = v44;
+          HalpAcpiSlit = v42;
         }
 LABEL_85:
-        v54 = *(unsigned int **)(*(_QWORD *)(v1 + 240) + 296LL);
+        v55 = *(unsigned int **)(*(_QWORD *)(v1 + 240) + 296LL);
         if ( !HalpAcpiSlit )
         {
-          if ( !v54
-            || (v42 = HalpNumaConfig,
-                v55 = *v54,
-                v56 = (unsigned int *)(HalpNumaConfig + 56),
-                v57 = *(_DWORD *)(HalpNumaConfig + 56),
-                (_DWORD)v55 != v57) )
+          if ( !v55
+            || (v56 = *v55,
+                v57 = (unsigned int *)(HalpNumaConfig + 56),
+                v58 = *(_DWORD *)(HalpNumaConfig + 56),
+                (_DWORD)v56 != v58) )
           {
-LABEL_106:
-            v42 = HalpNumaConfig;
-            v69 = 0;
-            v70 = *(_DWORD *)(HalpNumaConfig + 56);
-            if ( v70 )
+LABEL_104:
+            v71 = HalpNumaConfig;
+            v72 = 0;
+            v73 = *(_DWORD *)(HalpNumaConfig + 56);
+            if ( v73 )
             {
               do
               {
-                v71 = 0;
-                if ( v70 )
+                v74 = 0;
+                if ( v73 )
                 {
                   do
                   {
-                    v72 = v71 + *(_DWORD *)(v42 + 64) * v69;
-                    ++v71;
-                    *(_WORD *)(*(_QWORD *)(v42 + 48) + 2 * v72) = 1;
+                    v75 = v74 + *(_DWORD *)(v71 + 64) * v72;
+                    ++v74;
+                    *(_WORD *)(*(_QWORD *)(v71 + 48) + 2 * v75) = 1;
                   }
-                  while ( v71 < *(_DWORD *)(v42 + 56) );
+                  while ( v74 < *(_DWORD *)(v71 + 56) );
                 }
-                v43 = v69 * (*(_DWORD *)(v42 + 64) + 1);
-                ++v69;
-                *(_WORD *)(*(_QWORD *)(v42 + 48) + 2 * v43) = 0;
-                v70 = *(_DWORD *)(v42 + 56);
+                v76 = v72 * (*(_DWORD *)(v71 + 64) + 1);
+                ++v72;
+                *(_WORD *)(*(_QWORD *)(v71 + 48) + 2 * v76) = 0;
+                v73 = *(_DWORD *)(v71 + 56);
               }
-              while ( v69 < v70 );
+              while ( v72 < v73 );
             }
-            goto LABEL_110;
+            goto LABEL_108;
           }
-          v58 = &v54[v55];
-          v59 = 0;
+          v59 = &v55[v56];
           v60 = 0;
-          if ( v57 )
+          v61 = 0;
+          if ( v58 )
           {
-            v61 = (_QWORD *)(HalpNumaConfig + 24);
+            v62 = (_QWORD *)(HalpNumaConfig + 24);
             do
             {
-              v62 = *v54;
-              v63 = 0;
-              if ( *v54 )
+              v63 = *v55;
+              v64 = 0;
+              if ( *v55 )
               {
-                v43 = *(unsigned int *)(*v61 + 4LL * v60);
-                while ( v54[v63 + 1] != (_DWORD)v43 )
+                while ( v55[v64 + 1] != *(_DWORD *)(*v62 + 4LL * v61) )
                 {
-                  if ( ++v63 >= v62 )
+                  if ( ++v64 >= v63 )
                   {
-                    goto LABEL_96;
+                    goto LABEL_95;
                   }
                 }
-                v59 = v63 * v62;
+                v60 = v64 * v63;
               }
-LABEL_96:
-              if ( v63 == v62 )
+LABEL_95:
+              if ( v64 == v63 )
               {
-                goto LABEL_106;
+                goto LABEL_104;
               }
-              v64 = 0;
-              if ( v57 )
+              v65 = 0;
+              if ( v58 )
               {
                 do
                 {
-                  v65 = *v54;
-                  v66 = 0;
-                  if ( *v54 )
+                  v66 = *v55;
+                  for ( i = 0; i < v66; ++i )
                   {
-                    v43 = *(unsigned int *)(*v61 + 4LL * v64);
-                    do
+                    if ( v55[i + 1] == *(_DWORD *)(*v62 + 4LL * v65) )
                     {
-                      if ( v54[v66 + 1] == (_DWORD)v43 )
-                      {
-                        break;
-                      }
-                      ++v66;
+                      break;
                     }
-                    while ( v66 < v65 );
                   }
-                  if ( v66 == v65 )
+                  if ( i == v66 )
                   {
-                    goto LABEL_106;
+                    goto LABEL_104;
                   }
-                  v67 = *((_WORD *)v58 + v59 + v66 + 2);
-                  v43 = *(_QWORD *)(HalpNumaConfig + 48);
-                  v68 = v64 + *(_DWORD *)(HalpNumaConfig + 64) * v60;
-                  ++v64;
-                  *(_WORD *)(v43 + 2 * v68) = v67;
+                  v68 = *((_WORD *)v59 + v60 + i + 2);
+                  v69 = v65 + *(_DWORD *)(HalpNumaConfig + 64) * v61;
+                  ++v65;
+                  *(_WORD *)(*(_QWORD *)(HalpNumaConfig + 48) + 2 * v69) = v68;
                 }
-                while ( v64 < *v56 );
+                while ( v65 < *v57 );
               }
-              v42 = HalpNumaConfig;
-              v43 = v60 * (*(_DWORD *)(HalpNumaConfig + 64) + 1);
-              ++v60;
-              *(_WORD *)(*(_QWORD *)(HalpNumaConfig + 48) + 2 * v43) = 0;
-              v57 = *v56;
+              v70 = v61 * (*(_DWORD *)(HalpNumaConfig + 64) + 1);
+              ++v61;
+              *(_WORD *)(*(_QWORD *)(HalpNumaConfig + 48) + 2 * v70) = 0;
+              v58 = *v57;
             }
-            while ( v60 < *v56 );
+            while ( v61 < *v57 );
           }
         }
-LABEL_110:
+LABEL_108:
         if ( HalpSplitLargeNumaNodes )
         {
-          v73 = HalpNumaConfig;
+          v77 = HalpNumaConfig;
           HalpNumaSortProcessors(
             *(_DWORD *)(HalpNumaConfig + 60),
             *(_QWORD *)(HalpNumaConfig + 16),
             *(int **)HalpNumaConfig);
-          v74 = *(_DWORD *)(v73 + 56);
-          for ( i = 0; i < v74; ++i )
+          v78 = *(_DWORD *)(v77 + 56);
+          for ( j = 0; j < v78; ++j )
           {
-            v76 = HalpMaximumGroupSize;
-            if ( *(_DWORD *)(*(_QWORD *)(v73 + 40) + 4LL * i) > (unsigned int)HalpMaximumGroupSize )
+            v80 = HalpMaximumGroupSize;
+            if ( *(_DWORD *)(*(_QWORD *)(v77 + 40) + 4LL * j) > (unsigned int)HalpMaximumGroupSize )
             {
               AvailableProximityId = HalpGetAvailableProximityId();
-              v78 = HalpNumaConfig;
-              *(_DWORD *)(v73 + 56) = v74 + 1;
-              v79 = AvailableProximityId;
-              v80 = *(_QWORD *)(v73 + 40);
-              v81 = 0;
-              v82 = *(_DWORD *)(v80 + 4LL * i);
-              *(_DWORD *)(v80 + 4LL * i) = v76;
-              v83 = v82 - v76;
-              *(_DWORD *)(*(_QWORD *)(v73 + 40) + 4LL * v74) = v83;
-              *(_DWORD *)(*(_QWORD *)(v78 + 24) + 4LL * v74) = AvailableProximityId;
-              for ( *(_DWORD *)(*(_QWORD *)(v78 + 32) + 4LL * v74) = *(_DWORD *)(*(_QWORD *)(v78 + 32) + 4LL * i);
-                    v81 < v74;
-                    *(_WORD *)(*(_QWORD *)(v78 + 48) + 2 * v85) = *(_WORD *)(*(_QWORD *)(v78 + 48) + 2 * v84) )
+              v82 = HalpNumaConfig;
+              *(_DWORD *)(v77 + 56) = v78 + 1;
+              v83 = AvailableProximityId;
+              v84 = *(_QWORD *)(v77 + 40);
+              v85 = 0;
+              v86 = *(_DWORD *)(v84 + 4LL * j);
+              *(_DWORD *)(v84 + 4LL * j) = v80;
+              v87 = v86 - v80;
+              *(_DWORD *)(*(_QWORD *)(v77 + 40) + 4LL * v78) = v87;
+              *(_DWORD *)(*(_QWORD *)(v82 + 24) + 4LL * v78) = AvailableProximityId;
+              for ( *(_DWORD *)(*(_QWORD *)(v82 + 32) + 4LL * v78) = *(_DWORD *)(*(_QWORD *)(v82 + 32) + 4LL * j);
+                    v85 < v78;
+                    *(_WORD *)(*(_QWORD *)(v82 + 48) + 2 * v89) = *(_WORD *)(*(_QWORD *)(v82 + 48) + 2 * v88) )
               {
-                *(_WORD *)(*(_QWORD *)(v78 + 48) + 2LL * (v74 + *(_DWORD *)(v78 + 64) * v81)) = *(_WORD *)(*(_QWORD *)(v78 + 48) + 2LL * (*(_DWORD *)(v78 + 64) * v81 + i));
-                v84 = v81 + i * *(_DWORD *)(v78 + 64);
-                v85 = v81 + v74 * *(_DWORD *)(v78 + 64);
-                ++v81;
+                *(_WORD *)(*(_QWORD *)(v82 + 48) + 2LL * (v78 + *(_DWORD *)(v82 + 64) * v85)) = *(_WORD *)(*(_QWORD *)(v82 + 48) + 2LL * (*(_DWORD *)(v82 + 64) * v85 + j));
+                v88 = v85 + j * *(_DWORD *)(v82 + 64);
+                v89 = v85 + v78 * *(_DWORD *)(v82 + 64);
+                ++v85;
               }
-              v43 = v74 * (*(_DWORD *)(HalpNumaConfig + 64) + 1);
-              *(_WORD *)(*(_QWORD *)(HalpNumaConfig + 48) + 2 * v43) = 0;
-              v42 = (unsigned int)(*(_DWORD *)(v73 + 60) - 1);
-              if ( *(_DWORD *)(v73 + 60) != 1 )
+              *(_WORD *)(*(_QWORD *)(HalpNumaConfig + 48) + 2LL * v78 * (*(_DWORD *)(HalpNumaConfig + 64) + 1)) = 0;
+              v90 = (unsigned int)(*(_DWORD *)(v77 + 60) - 1);
+              if ( *(_DWORD *)(v77 + 60) != 1 )
               {
                 do
                 {
-                  if ( !v83 )
+                  if ( !v87 )
                   {
                     break;
                   }
-                  v86 = *(_QWORD *)(v73 + 16);
-                  v43 = *(unsigned int *)(*(_QWORD *)(v78 + 24) + 4LL * i);
-                  if ( *(_DWORD *)(v86 + 4 * v42) == (_DWORD)v43 )
+                  v91 = *(_QWORD *)(v77 + 16);
+                  if ( *(_DWORD *)(v91 + 4 * v90) == *(_DWORD *)(*(_QWORD *)(v82 + 24) + 4LL * j) )
                   {
-                    --v83;
-                    *(_DWORD *)(v86 + 4 * v42) = v79;
+                    --v87;
+                    *(_DWORD *)(v91 + 4 * v90) = v83;
                   }
-                  v87 = (_DWORD)v42 == 1;
-                  v42 = (unsigned int)(v42 - 1);
+                  v92 = (_DWORD)v90 == 1;
+                  v90 = (unsigned int)(v90 - 1);
                 }
-                while ( !v87 );
+                while ( !v92 );
               }
             }
-            v74 = *(_DWORD *)(v73 + 56);
+            v78 = *(_DWORD *)(v77 + 56);
           }
         }
         if ( HalpMaximumClockDomainCount != 1 )
         {
           HalpTimerPlatformSourceForced = 1;
         }
-        HalpChannelInitializeStaticConfiguration(v43, v42);
+        HalpChannelInitializeStaticConfiguration();
       }
     }
   }

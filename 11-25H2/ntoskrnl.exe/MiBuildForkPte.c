@@ -244,7 +244,7 @@ LABEL_97:
             MiFinalizePageAttribute(
               48 * Page - 0x220000000000LL,
               (unsigned __int8)BYTE2(*(_DWORD *)(v16 + 32)) >> 6,
-              16LL);
+              16);
             MiDuplicateCloneLeaf((__int64 *)v2[7], (unsigned __int64 *)v2[8], v98, v2[10], *((_BYTE *)v2 + 28));
             ++v2[11];
             goto LABEL_45;

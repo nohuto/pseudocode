@@ -17,19 +17,17 @@
 CAnalogCompositorManager *__fastcall CAnalogCompositorManager::CAnalogCompositorManager(CAnalogCompositorManager *this)
 {
   int v1; // eax
-  __int64 v2; // rdx
-  __int64 v3; // rax
+  __int64 v2; // rax
   int AttachWatcher; // eax
-  __int64 v5; // rdx
-  __int64 v6; // rax
+  __int64 v4; // rax
   int DetachWatcher; // eax
-  int v9[34]; // [rsp+20h] [rbp-88h] BYREF
+  int v7[34]; // [rsp+20h] [rbp-88h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
-  CAnalogCompositorManager *v11; // [rsp+B0h] [rbp+8h] BYREF
-  void *v12; // [rsp+B8h] [rbp+10h]
+  CAnalogCompositorManager *v9; // [rsp+B0h] [rbp+8h] BYREF
+  void *v10; // [rsp+B8h] [rbp+10h]
 
-  v11 = this;
-  v12 = &qword_180135000;
+  v9 = this;
+  v10 = &qword_180135000;
   qword_180135000 = 0LL;
   Windows::Mirage::HolographicDriverDetectedWatcher::HolographicDriverDetectedWatcher((Windows::Mirage::HolographicDriverDetectedWatcher *)&unk_180135008);
   qword_180135030 = 0LL;
@@ -48,14 +46,14 @@ CAnalogCompositorManager *__fastcall CAnalogCompositorManager::CAnalogCompositor
   word_18013508D = 0;
   byte_18013508F = 0;
   qword_180135090 = 0LL;
-  LODWORD(v11) = 0;
+  LODWORD(v9) = 0;
   if ( (*(int (__fastcall **)(_QWORD, const wchar_t *, CAnalogCompositorManager **))(**((_QWORD **)CDesktopManager::s_pDesktopManagerInstance
                                                                                       + 9)
                                                                                    + 8LL))(
          *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 9),
          L"DisableHologramCompositor",
-         &v11) < 0
-    || !(_DWORD)v11 )
+         &v9) < 0
+    || !(_DWORD)v9 )
   {
     v1 = Windows::Mirage::HolographicDriverDetectedWatcher::RegisterForCMNotifications((wil::details **)&unk_180135008);
     if ( v1 < 0 )
@@ -65,13 +63,10 @@ CAnalogCompositorManager *__fastcall CAnalogCompositorManager::CAnalogCompositor
         38LL,
         (__int64)"clientcore\\windows\\dwm\\udwm\\analogcompositormanager.cpp",
         (const char *)(unsigned int)v1,
-        v9[0]);
+        v7[0]);
     }
-    LOBYTE(v2) = 0;
-    v3 = wistd::function_void___cdecl_void__::function_void___cdecl_void____lambda_1fe009015b5481886de644cd00cd9360__void_(
-           (CFadeOut *)v9,
-           v2);
-    AttachWatcher = Windows::Mirage::HolographicDriverDetectedWatcher::CreateAttachWatcher((__int64)&unk_180135008, v3);
+    v2 = wistd::function_void___cdecl_void__::function_void___cdecl_void____lambda_1fe009015b5481886de644cd00cd9360__void_((CFadeOut *)v7);
+    AttachWatcher = Windows::Mirage::HolographicDriverDetectedWatcher::CreateAttachWatcher((__int64)&unk_180135008, v2);
     if ( AttachWatcher < 0 )
     {
       wil::details::in1diag3::_FailFast_Hr(
@@ -79,13 +74,10 @@ CAnalogCompositorManager *__fastcall CAnalogCompositorManager::CAnalogCompositor
         44LL,
         (__int64)"clientcore\\windows\\dwm\\udwm\\analogcompositormanager.cpp",
         (const char *)(unsigned int)AttachWatcher,
-        v9[0]);
+        v7[0]);
     }
-    LOBYTE(v5) = 0;
-    v6 = wistd::function_void___cdecl_void__::function_void___cdecl_void____lambda_68ab246ca29dbf1f5c5163cf5c63f8ba__void_(
-           (CFadeOut *)v9,
-           v5);
-    DetachWatcher = Windows::Mirage::HolographicDriverDetectedWatcher::CreateDetachWatcher((__int64)&unk_180135008, v6);
+    v4 = wistd::function_void___cdecl_void__::function_void___cdecl_void____lambda_68ab246ca29dbf1f5c5163cf5c63f8ba__void_((CFadeOut *)v7);
+    DetachWatcher = Windows::Mirage::HolographicDriverDetectedWatcher::CreateDetachWatcher((__int64)&unk_180135008, v4);
     if ( DetachWatcher < 0 )
     {
       wil::details::in1diag3::_FailFast_Hr(
@@ -93,7 +85,7 @@ CAnalogCompositorManager *__fastcall CAnalogCompositorManager::CAnalogCompositor
         50LL,
         (__int64)"clientcore\\windows\\dwm\\udwm\\analogcompositormanager.cpp",
         (const char *)(unsigned int)DetachWatcher,
-        v9[0]);
+        v7[0]);
     }
   }
   return (CAnalogCompositorManager *)&qword_180135000;

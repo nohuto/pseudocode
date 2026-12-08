@@ -41,7 +41,7 @@ char __fastcall MaliciousTextScanning::details::_tip_ScannerTest::serialize<tson
     if ( result )
     {
       LOBYTE(v5) = 18;
-      tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v5, 2147944029LL);
+      tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v5);
       return tson::read_buffer::consume_n(*(tson::read_buffer **)a2, &v6, 4uLL);
     }
   }

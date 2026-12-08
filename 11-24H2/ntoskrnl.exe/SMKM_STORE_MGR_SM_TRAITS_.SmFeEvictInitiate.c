@@ -53,7 +53,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmFeEvictInitiate(
   v27 = 0;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v10 = KeAbPreAcquire(a1 + 440, 0LL, 0LL);
+  v10 = KeAbPreAcquire(a1 + 440, 0LL);
   v12 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 440), 0LL) )
   {

@@ -24,7 +24,7 @@ _QWORD *__fastcall PopPowerRequestNotifySystemIdleStateChanged(char a1)
     else
     {
       qword_140F14168 = 0LL;
-      KeCancelTimer2((__int64)&PopPowerRequestExecutionRequiredTimeoutTimer, 0LL);
+      KeCancelTimer2((__int64)&PopPowerRequestExecutionRequiredTimeoutTimer);
     }
     PopPowerRequestHandleExecutionEnablementUpdate();
   }

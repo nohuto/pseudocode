@@ -14,33 +14,28 @@
 void winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::SetPhysicalDeviceAccessState(void)
 {
   winrt::Windows::Internal::Shell::implementation *FactoryImplObj; // rax
-  __int64 v1; // rdx
-  __int64 v2; // r8
-  RTL_SRWLOCK *v3; // rbx
-  int v4; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v5; // [rsp+38h] [rbp+10h] BYREF
-  _QWORD *v6; // [rsp+40h] [rbp+18h] BYREF
+  RTL_SRWLOCK *v1; // rbx
+  int v2; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v3; // [rsp+38h] [rbp+10h] BYREF
+  _QWORD *v4; // [rsp+40h] [rbp+18h] BYREF
 
-  FactoryImplObj = winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v6);
-  v3 = *(RTL_SRWLOCK **)FactoryImplObj;
+  FactoryImplObj = winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v4);
+  v1 = *(RTL_SRWLOCK **)FactoryImplObj;
   if ( *(_DWORD *)(*(_QWORD *)FactoryImplObj + 44LL) == 1 )
   {
-    v4 = 98;
+    v2 = 98;
     winrt::make<winrt::Windows::Internal::Shell::implementation::RemoteSystemStateChangedEventArgs,winrt::hstring const &,enum winrt::Windows::Internal::Shell::CloudPCState>(
-      &v5,
+      &v3,
       (const struct winrt::hstring *)&c_bootSystemId,
-      (const enum winrt::Windows::Internal::Shell::CloudPCState *)&v4);
+      (const enum winrt::Windows::Internal::Shell::CloudPCState *)&v2);
     winrt::event<winrt::Windows::Foundation::EventHandler<winrt::Windows::Internal::Shell::RemoteSystemDisplayInfoChangedEventArgs>>::operator()<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel,winrt::Windows::Internal::Shell::RemoteSystemDisplayInfoChangedEventArgs>(
-      v3 + 20,
-      (__int64)v3,
-      &v5);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
+      v1 + 20,
+      (__int64)v1,
+      &v3);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v3);
   }
-  if ( v6 )
+  if ( v4 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v6,
-      v1,
-      v2);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v4);
   }
 }

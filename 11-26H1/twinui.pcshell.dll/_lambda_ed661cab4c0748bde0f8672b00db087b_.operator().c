@@ -9,39 +9,33 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall lambda_ed661cab4c0748bde0f8672b00db087b_::operator()(RTL_SRWLOCK **a1)
+__int64 __fastcall lambda_ed661cab4c0748bde0f8672b00db087b_::operator()(__int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  const char *v4; // r9
-  RTL_SRWLOCK *v5; // rcx
+  const char *v2; // r9
+  RTL_SRWLOCK *v3; // rcx
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  struct IUnknown v8; // [rsp+30h] [rbp+8h] BYREF
+  struct IUnknown v6; // [rsp+30h] [rbp+8h] BYREF
 
   winrt::weak_ref<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>::get(
-    (__int64 *)a1 + 1,
-    &v8);
+    (__int64 *)(a1 + 8),
+    &v6);
   try
   {
-    if ( v8.lpVtbl )
+    if ( v6.lpVtbl )
     {
-      v2 = (__int64)*a1;
-      v5 = *a1 + 10;
-      if ( v5->Ptr )
+      v3 = (RTL_SRWLOCK *)(*(_QWORD *)a1 + 80LL);
+      if ( v3->Ptr )
       {
         winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::GamingOverlay::GameBarWindowControl,enum winrt::Windows::Internal::GamingOverlay::GameBarWindowState>>::operator()<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl,enum winrt::Windows::Internal::GamingOverlay::GameBarWindowState>(
-          v5,
-          v2,
-          (unsigned int *)a1 + 4);
+          v3,
+          *(_QWORD *)a1,
+          (unsigned int *)(a1 + 16));
       }
     }
-    if ( v8.lpVtbl )
+    if ( v6.lpVtbl )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        &v8,
-        v2,
-        v3);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v6);
     }
     result = 0LL;
   }
@@ -51,7 +45,7 @@ __int64 __fastcall lambda_ed661cab4c0748bde0f8672b00db087b_::operator()(RTL_SRWL
                            retaddr,
                            (void *)0x39F,
                            (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\GameBarWindowControl.cpp",
-                           v4);
+                           v2);
   }
   return result;
 }

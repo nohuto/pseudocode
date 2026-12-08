@@ -9,22 +9,20 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall NtUserGetPointerType(__int64 a1, _DWORD *a2)
+__int64 __fastcall NtUserGetPointerType(int a1, _DWORD *a2)
 {
-  int v3; // esi
   ULONG64 v4; // rcx
   __int64 v5; // r14
   int v6; // ebx
   __int64 v7; // rax
   unsigned int v9; // [rsp+70h] [rbp+8h] BYREF
 
-  v3 = a1;
   v9 = 0;
-  v5 = PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
-  if ( v3 && !HIWORD(v3) && a2 )
+  v5 = PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
+  if ( a1 && !HIWORD(a1) && a2 )
   {
     v6 = 1;
-    if ( v3 == 1 )
+    if ( a1 == 1 )
     {
       v9 = 4;
     }
@@ -34,7 +32,7 @@ __int64 __fastcall NtUserGetPointerType(__int64 a1, _DWORD *a2)
       if ( !CTouchProcessor::GetThreadPointerData(
               *(CTouchProcessor **)(v7 + 3424),
               (struct tagTHREADINPUTPOINTERLIST *)(v5 + 1136),
-              v3,
+              a1,
               &v9,
               0LL,
               0LL) )

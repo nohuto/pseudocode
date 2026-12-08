@@ -21,15 +21,14 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         __int64 a1)
 {
   _WORD *v2; // r14
-  _QWORD *v3; // rax
-  __int64 v4; // rcx
-  int *v5; // rbx
-  struct Geometry::CRect *v6; // r8
-  float v7; // xmm3_4
-  float v8; // xmm2_4
-  float v9; // xmm1_4
-  __int64 *v10; // rax
-  __int64 v11; // rdx
+  __int64 v3; // rcx
+  int *v4; // rbx
+  struct Geometry::CRect *v5; // r8
+  float v6; // xmm3_4
+  float v7; // xmm2_4
+  float v8; // xmm1_4
+  __int64 *v9; // rax
+  __int64 v10; // rdx
 
   v2 = (_WORD *)(a1 + 8);
   switch ( *(_WORD *)(a1 + 8) )
@@ -41,36 +40,35 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
       goto LABEL_8;
     case 2:
       *(_BYTE *)(a1 + 16) = 0;
-      v3 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
-             a1 - 112,
-             (_QWORD *)(a1 + 24),
-             a1 + 16);
-      *(_QWORD *)(a1 + 112) = v3;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)v3) )
+      *(_QWORD *)(a1 + 112) = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
+                                a1 - 112,
+                                (_QWORD *)(a1 + 24),
+                                a1 + 16);
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_4;
       }
       *v2 = 4;
       ___await_suspend_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std___experimental_std___Z(
-        v4,
+        v3,
         (void *)a1);
       break;
     case 4:
 LABEL_4:
       _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(*(_QWORD *)(a1 + 112));
-      v5 = (int *)(a1 + 32);
+      v4 = (int *)(a1 + 32);
       *(_DWORD *)(a1 + 32) = 0;
       *(_QWORD *)(a1 + 36) = 0LL;
       *(_DWORD *)(a1 + 44) = 0;
-      if ( SnapLayoutHelpers::TryGetMaximizeButtonRectFromAppWindow(*(HWND *)(a1 + 129), (tagRECT *)(a1 + 32), v6) )
+      if ( SnapLayoutHelpers::TryGetMaximizeButtonRectFromAppWindow(*(HWND *)(a1 + 129), (tagRECT *)(a1 + 32), v5) )
       {
-        v7 = (float)(*(_DWORD *)(a1 + 44) - *(_DWORD *)(a1 + 36));
-        v8 = (float)(*(_DWORD *)(a1 + 40) - *v5);
-        v9 = (float)*(int *)(a1 + 36);
-        *(float *)(a1 + 48) = (float)*v5;
-        *(float *)(a1 + 52) = v9;
-        *(float *)(a1 + 56) = v8;
-        *(float *)(a1 + 60) = v7;
+        v6 = (float)(*(_DWORD *)(a1 + 44) - *(_DWORD *)(a1 + 36));
+        v7 = (float)(*(_DWORD *)(a1 + 40) - *v4);
+        v8 = (float)*(int *)(a1 + 36);
+        *(float *)(a1 + 48) = (float)*v4;
+        *(float *)(a1 + 52) = v8;
+        *(float *)(a1 + 56) = v7;
+        *(float *)(a1 + 60) = v6;
         SnapFlyoutTelemetry::SnapFlyoutInstance_TitlebarInfoMsgMaximizeButtonRect<winrt::Windows::Foundation::Rect const &>((struct winrt::Windows::Foundation::Rect *)(a1 + 48));
         *(_OWORD *)(a1 - 16) = *(_OWORD *)(a1 + 48);
       }
@@ -79,14 +77,14 @@ LABEL_4:
         *(_OWORD *)(a1 + 64) = 0LL;
         *(_OWORD *)(a1 - 16) = 0LL;
       }
-      v10 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,LockScreenWidgetPackageHelperBase *,winrt::hstring,winrt::hstring,winrt::Windows::ApplicationModel::PackageVersion,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::final_suspend(
-              a1 - 112,
-              (_QWORD *)(a1 + 104));
-      *(_QWORD *)(a1 + 96) = v10;
+      v9 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,LockScreenWidgetPackageHelperBase *,winrt::hstring,winrt::hstring,winrt::Windows::ApplicationModel::PackageVersion,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::final_suspend(
+             a1 - 112,
+             (_QWORD *)(a1 + 104));
+      *(_QWORD *)(a1 + 96) = v9;
       *v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HWND__ *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,void>::final_suspend_awaiter::await_suspend(
-              v10,
-              v11) )
+              v9,
+              v10) )
       {
 LABEL_8:
         winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HWND__ *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,void>::~promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,HWND__ *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Rect>,void>(a1 - 112);

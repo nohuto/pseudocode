@@ -23,11 +23,11 @@ __int64 __fastcall UnlinkSendListSms(__int64 a1, __int64 a2, __int64 a3)
   v4 = *(_DWORD *)(a1 + 104);
   if ( v4 == 576 )
   {
-    FreeTouchInputInfo(*(_QWORD *)(a1 + 96), 0LL);
+    FreeTouchInputInfo(*(_QWORD *)(a1 + 96));
   }
   else if ( v4 == 281 )
   {
-    FreeGestureInfo(*(_QWORD *)(a1 + 96), 0LL);
+    FreeGestureInfo(*(_QWORD *)(a1 + 96));
   }
   if ( (*(_DWORD *)(a1 + 84) & 0x200) == 0 )
   {

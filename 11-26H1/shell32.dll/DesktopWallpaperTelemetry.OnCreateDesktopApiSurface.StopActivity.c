@@ -18,101 +18,100 @@ void __fastcall DesktopWallpaperTelemetry::OnCreateDesktopApiSurface::StopActivi
   int v3; // eax
   __int64 v4; // rcx
   const struct _tlgProvider_t *v5; // rax
-  __int64 v6; // r8
-  __int64 v7; // r9
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // rcx
-  const struct _tlgProvider_t *v11; // rax
-  __int64 v12; // rdi
+  __int64 v6; // r9
+  __int64 v7; // rcx
+  __int64 v8; // r8
+  __int64 v9; // rcx
+  const struct _tlgProvider_t *v10; // rax
+  __int64 v11; // rdi
   DWORD CurrentThreadId; // eax
-  __int64 v14; // r8
-  int v15; // [rsp+A0h] [rbp-80h] BYREF
-  int v16; // [rsp+A4h] [rbp-7Ch] BYREF
-  __int64 v17; // [rsp+A8h] [rbp-78h] BYREF
-  __int64 v18; // [rsp+B0h] [rbp-70h] BYREF
-  __int64 v19; // [rsp+B8h] [rbp-68h] BYREF
-  __int64 v20; // [rsp+C0h] [rbp-60h] BYREF
-  __int64 v21; // [rsp+C8h] [rbp-58h] BYREF
-  __int64 v22; // [rsp+D0h] [rbp-50h] BYREF
-  __int64 v23; // [rsp+D8h] [rbp-48h] BYREF
-  __int64 v24; // [rsp+E0h] [rbp-40h] BYREF
-  __int64 v25; // [rsp+E8h] [rbp-38h] BYREF
-  __int64 v26[6]; // [rsp+F0h] [rbp-30h] BYREF
-  __int64 v27; // [rsp+130h] [rbp+10h] BYREF
-  __int64 v28; // [rsp+138h] [rbp+18h] BYREF
-  __int64 v29; // [rsp+140h] [rbp+20h] BYREF
-  __int64 v30; // [rsp+148h] [rbp+28h] BYREF
+  __int64 v13; // r8
+  int v14; // [rsp+A0h] [rbp-80h] BYREF
+  int v15; // [rsp+A4h] [rbp-7Ch] BYREF
+  __int64 v16; // [rsp+A8h] [rbp-78h] BYREF
+  __int64 v17; // [rsp+B0h] [rbp-70h] BYREF
+  __int64 v18; // [rsp+B8h] [rbp-68h] BYREF
+  __int64 v19; // [rsp+C0h] [rbp-60h] BYREF
+  __int64 v20; // [rsp+C8h] [rbp-58h] BYREF
+  __int64 v21; // [rsp+D0h] [rbp-50h] BYREF
+  __int64 v22; // [rsp+D8h] [rbp-48h] BYREF
+  __int64 v23; // [rsp+E0h] [rbp-40h] BYREF
+  __int64 v24; // [rsp+E8h] [rbp-38h] BYREF
+  __int64 v25[6]; // [rsp+F0h] [rbp-30h] BYREF
+  __int64 v26; // [rsp+130h] [rbp+10h] BYREF
+  __int64 v27; // [rsp+138h] [rbp+18h] BYREF
+  __int64 v28; // [rsp+140h] [rbp+20h] BYREF
+  __int64 v29; // [rsp+148h] [rbp+28h] BYREF
 
   v1 = *((_QWORD *)this + 34);
   v3 = *(_DWORD *)(v1 + 72);
   if ( v3 >= 0 || v3 != *(_DWORD *)(v1 + 88) || v1 == -80 )
   {
     wil::ActivityBase<DesktopWallpaperProvider,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
-    v11 = DesktopWallpaperProvider::Provider(v10);
-    v12 = (__int64)v11;
-    if ( *(_DWORD *)v11 > 5u && tlgKeywordOn((__int64)v11, 0x200000000000LL) )
+    v10 = DesktopWallpaperProvider::Provider(v9);
+    v11 = (__int64)v10;
+    if ( *(_DWORD *)v10 > 5u && tlgKeywordOn((__int64)v10, 0x200000000000LL) )
     {
       CurrentThreadId = GetCurrentThreadId();
-      v14 = *((_QWORD *)this + 34);
-      LODWORD(v27) = CurrentThreadId;
-      LODWORD(v28) = *(_DWORD *)(v14 + 72);
-      v29 = 0x1000000LL;
+      v13 = *((_QWORD *)this + 34);
+      LODWORD(v26) = CurrentThreadId;
+      LODWORD(v27) = *(_DWORD *)(v13 + 72);
+      v28 = 0x1000000LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v12,
+        v11,
         byte_1806A712D,
-        (const GUID *)(v14 + 8),
+        (const GUID *)(v13 + 8),
         0LL,
-        (__int64)&v29,
         (__int64)&v28,
-        (__int64)&v27);
+        (__int64)&v27,
+        (__int64)&v26);
     }
   }
   else
   {
     wil::ActivityBase<DesktopWallpaperProvider,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
     v5 = DesktopWallpaperProvider::Provider(v4);
-    if ( *(_DWORD *)v5 > 5u && tlgKeywordOn((__int64)v5, 0x200000000000LL, v6, v5) )
+    if ( *(_DWORD *)v5 > 5u && tlgKeywordOn((__int64)v5, 0x200000000000LL) )
     {
-      v8 = *(_QWORD *)(v1 + 200);
-      v9 = *((_QWORD *)this + 34);
-      v18 = *(_QWORD *)(v1 + 192);
-      LODWORD(v27) = *(_DWORD *)(v1 + 184);
-      v19 = *(_QWORD *)(v1 + 176);
-      v20 = *(_QWORD *)(v1 + 168);
-      LODWORD(v28) = *(_DWORD *)(v1 + 160);
-      v21 = *(_QWORD *)(v1 + 152);
-      LODWORD(v29) = *(_DWORD *)(v1 + 112);
-      v22 = *(_QWORD *)(v1 + 104);
-      LODWORD(v30) = *(_DWORD *)(v1 + 80);
-      v23 = *(_QWORD *)(v1 + 208);
-      v15 = *(_DWORD *)(v1 + 144);
-      v24 = *(_QWORD *)(v1 + 136);
-      v16 = *(_DWORD *)(v1 + 88);
-      v25 = 0x1000000LL;
-      v26[0] = 0x1000000LL;
-      v17 = v8;
+      v7 = *(_QWORD *)(v1 + 200);
+      v8 = *((_QWORD *)this + 34);
+      v17 = *(_QWORD *)(v1 + 192);
+      LODWORD(v26) = *(_DWORD *)(v1 + 184);
+      v18 = *(_QWORD *)(v1 + 176);
+      v19 = *(_QWORD *)(v1 + 168);
+      LODWORD(v27) = *(_DWORD *)(v1 + 160);
+      v20 = *(_QWORD *)(v1 + 152);
+      LODWORD(v28) = *(_DWORD *)(v1 + 112);
+      v21 = *(_QWORD *)(v1 + 104);
+      LODWORD(v29) = *(_DWORD *)(v1 + 80);
+      v22 = *(_QWORD *)(v1 + 208);
+      v14 = *(_DWORD *)(v1 + 144);
+      v23 = *(_QWORD *)(v1 + 136);
+      v15 = *(_DWORD *)(v1 + 88);
+      v24 = 0x1000000LL;
+      v25[0] = 0x1000000LL;
+      v16 = v7;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>>(
-        v7,
+        v6,
         (unsigned __int8 *)dword_1806A6FFC,
-        (const GUID *)(v9 + 8),
-        v7,
-        (__int64)v26,
-        (__int64)&v25,
-        (__int64)&v16,
-        (const char **)&v24,
+        (const GUID *)(v8 + 8),
+        v6,
+        (__int64)v25,
+        (__int64)&v24,
         (__int64)&v15,
         (const char **)&v23,
-        (__int64)&v30,
-        (const WCHAR **)&v22,
+        (__int64)&v14,
+        (const char **)&v22,
         (__int64)&v29,
-        (const char **)&v21,
+        (const WCHAR **)&v21,
         (__int64)&v28,
         (const char **)&v20,
-        (const WCHAR **)&v19,
         (__int64)&v27,
-        (const char **)&v18,
-        (const WCHAR **)&v17);
+        (const char **)&v19,
+        (const WCHAR **)&v18,
+        (__int64)&v26,
+        (const char **)&v17,
+        (const WCHAR **)&v16);
     }
   }
   wil::ActivityBase<TaskbarLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread((__int64)this);

@@ -13,49 +13,46 @@
 char __fastcall CcReapPrivateVolumeCachemapWorkerThread(_QWORD *a1)
 {
   __int64 v1; // rdi
-  __int64 **v3; // r14
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 *v7; // rax
-  __int64 v8; // rdx
-  const void **v9; // r15
-  __int64 *v10; // rcx
+  _QWORD **v3; // r14
+  _QWORD *v4; // rax
+  __int64 v5; // rdx
+  const void **v6; // r15
+  _QWORD *v7; // rcx
   unsigned __int64 OldIrql; // rbp
-  _QWORD *v12; // rcx
-  unsigned __int64 v13; // rbx
+  _QWORD *v9; // rcx
+  unsigned __int64 v10; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v18; // eax
-  bool v19; // zf
-  unsigned __int8 v20; // al
-  struct _KPRCB *v21; // r9
-  _DWORD *v22; // r8
-  int v23; // eax
+  int v15; // eax
+  bool v16; // zf
+  unsigned __int8 v17; // al
+  struct _KPRCB *v18; // r9
+  _DWORD *v19; // r8
+  int v20; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
   v1 = a1[7];
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v3 = (__int64 **)(v1 + 80);
+  v3 = (_QWORD **)(v1 + 80);
   while ( 1 )
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v1 + 768), &LockHandle);
-    v7 = *v3;
-    if ( *v3 == (__int64 *)v3 )
+    v4 = *v3;
+    if ( *v3 == v3 )
     {
       break;
     }
-    v8 = *v7;
-    v9 = (const void **)(v7 - 72);
-    v10 = (__int64 *)v7[1];
-    if ( *(__int64 **)(*v7 + 8) != v7 || (__int64 *)*v10 != v7 )
+    v5 = *v4;
+    v6 = (const void **)(v4 - 72);
+    v7 = (_QWORD *)v4[1];
+    if ( *(_QWORD **)(*v4 + 8LL) != v4 || (_QWORD *)*v7 != v4 )
     {
       goto LABEL_16;
     }
-    *v10 = v8;
-    *(_QWORD *)(v8 + 8) = v10;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v8, v5, v6);
+    *v7 = v5;
+    *(_QWORD *)(v5 + 8) = v7;
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -67,46 +64,46 @@ char __fastcall CcReapPrivateVolumeCachemapWorkerThread(_QWORD *a1)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v18 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v19 = (v18 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v18;
-        if ( v19 )
+        v15 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v16 = (v15 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v15;
+        if ( v16 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
     __writecr8(OldIrql);
-    CcReapPrivateVolumeCachemap(v9);
+    CcReapPrivateVolumeCachemap(v6);
   }
-  v12 = *(_QWORD **)(v1 + 104);
-  if ( *v12 != v1 + 96 )
+  v9 = *(_QWORD **)(v1 + 104);
+  if ( *v9 != v1 + 96 )
   {
 LABEL_16:
     __fastfail(3u);
   }
-  a1[1] = v12;
+  a1[1] = v9;
   *a1 = v1 + 96;
-  *v12 = a1;
+  *v9 = a1;
   *(_QWORD *)(v1 + 104) = a1;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v4, v5, v6);
-  v13 = LockHandle.OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  v10 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v20 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v20 <= 0xFu && LockHandle.OldIrql <= 0xFu && v20 >= 2u )
+    v17 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v17 <= 0xFu && LockHandle.OldIrql <= 0xFu && v17 >= 2u )
     {
-      v21 = KeGetCurrentPrcb();
-      v22 = v21->SchedulerAssist;
-      v23 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v19 = (v23 & v22[5]) == 0;
-      v22[5] &= v23;
-      if ( v19 )
+      v18 = KeGetCurrentPrcb();
+      v19 = v18->SchedulerAssist;
+      v20 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v16 = (v20 & v19[5]) == 0;
+      v19[5] &= v20;
+      if ( v16 )
       {
-        KiRemoveSystemWorkPriorityKick((__int64)v21);
+        KiRemoveSystemWorkPriorityKick((__int64)v18);
       }
     }
   }
-  __writecr8(v13);
+  __writecr8(v10);
   return CcDereferencePartition(v1);
 }

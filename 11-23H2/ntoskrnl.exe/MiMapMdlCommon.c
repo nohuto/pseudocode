@@ -547,7 +547,7 @@ LABEL_95:
         *(_QWORD *)v52 = v62;
         if ( v63 )
         {
-          MiWritePteShadow(v52, v62);
+          MiWritePteShadow(v52);
         }
         v64 = (_QWORD *)(48
                        * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v112) >> 12) & 0xFFFFFFFFFFLL)

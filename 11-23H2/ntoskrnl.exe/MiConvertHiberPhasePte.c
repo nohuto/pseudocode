@@ -17,20 +17,19 @@ __int64 __fastcall MiConvertHiberPhasePte(__int64 a1, unsigned __int64 *a2, int 
   unsigned __int64 v7; // rdi
   unsigned __int64 v8; // rbx
   BOOL HasShadow; // edi
-  __int64 v10; // rdx
-  unsigned __int64 v11; // rbx
-  int v12; // ebp
-  unsigned __int64 v13; // rdi
-  unsigned __int64 v15; // [rsp+40h] [rbp+8h] BYREF
+  unsigned __int64 v10; // rbx
+  int v11; // ebp
+  unsigned __int64 v12; // rdi
+  unsigned __int64 v14; // [rsp+40h] [rbp+8h] BYREF
 
   v3 = *(_QWORD *)(a1 + 168);
   v6 = MI_READ_PTE_LOCK_FREE((unsigned __int64)a2);
-  v15 = v6;
+  v14 = v6;
   if ( v3 )
   {
     if ( (v6 & 1) != 0 && !a3 )
     {
-      v7 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v15) >> 12) & 0xFFFFFFFFFFLL;
+      v7 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v14) >> 12) & 0xFFFFFFFFFFLL;
       if ( (unsigned int)MiIsPfn(v7) )
       {
         if ( v7 != qword_140C697D0
@@ -39,7 +38,7 @@ __int64 __fastcall MiConvertHiberPhasePte(__int64 a1, unsigned __int64 *a2, int 
         {
           v8 = v6 & 0xFFFFFFFFFFFFFBFAuLL | 0x404;
           HasShadow = 0;
-          v15 = v8;
+          v14 = v8;
           if ( MiPteInShadowRange((unsigned __int64)a2) )
           {
             HasShadow = MiPteHasShadow();
@@ -47,10 +46,7 @@ __int64 __fastcall MiConvertHiberPhasePte(__int64 a1, unsigned __int64 *a2, int 
           *a2 = v8;
           if ( HasShadow )
           {
-            v10 = v8;
-LABEL_23:
-            MiWritePteShadow((__int64)a2, v10);
-            return 0LL;
+            goto LABEL_22;
           }
         }
       }
@@ -61,15 +57,15 @@ LABEL_23:
   {
     return 0LL;
   }
-  v11 = v6 & 0xFFFFFFFFFFFFFBFAuLL | 1;
-  v12 = 0;
-  v15 = v11;
-  v13 = v11;
+  v10 = v6 & 0xFFFFFFFFFFFFFBFAuLL | 1;
+  v11 = 0;
+  v14 = v10;
+  v12 = v10;
   if ( MiPteInShadowRange((unsigned __int64)a2) )
   {
     if ( MiPteHasShadow() )
     {
-      v12 = 1;
+      v11 = 1;
       if ( HIBYTE(word_140C66DBC) )
       {
         goto LABEL_21;
@@ -79,14 +75,14 @@ LABEL_23:
     {
       goto LABEL_21;
     }
-    v13 = v11 | 0x8000000000000000uLL;
+    v12 = v10 | 0x8000000000000000uLL;
   }
 LABEL_21:
-  *a2 = v13;
-  if ( v12 )
+  *a2 = v12;
+  if ( v11 )
   {
-    v10 = v13;
-    goto LABEL_23;
+LABEL_22:
+    MiWritePteShadow((__int64)a2);
   }
   return 0LL;
 }

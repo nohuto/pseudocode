@@ -28,7 +28,7 @@ __int64 __fastcall CmFcManagerRegisterFeatureUsageProvider(__int64 a1, __int64 a
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v8 = KeAbPreAcquire((__int64)&stru_140EF78A8, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)&stru_140EF78A8, 0LL);
     v9 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140EF78A8, 0LL);
     v10 = v8;
     if ( v9 )

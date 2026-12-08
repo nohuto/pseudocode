@@ -22,29 +22,30 @@ _QWORD *__fastcall EtwpLogRegistryEvent(
   __int64 v11; // rcx
   int v12; // eax
   __int64 v13; // rax
-  __int64 v15; // [rsp+40h] [rbp-21h] BYREF
-  int v16; // [rsp+48h] [rbp-19h]
-  int v17; // [rsp+4Ch] [rbp-15h]
-  __int64 v18; // [rsp+50h] [rbp-11h]
-  __int64 v19; // [rsp+58h] [rbp-9h]
-  __int64 *v20; // [rsp+60h] [rbp-1h] BYREF
-  int v21; // [rsp+68h] [rbp+7h]
-  int v22; // [rsp+6Ch] [rbp+Bh]
-  __int64 v23; // [rsp+70h] [rbp+Fh]
-  int v24; // [rsp+78h] [rbp+17h]
-  int v25; // [rsp+7Ch] [rbp+1Bh]
+  __int64 v15; // [rsp+38h] [rbp-29h]
+  __int64 v16; // [rsp+40h] [rbp-21h] BYREF
+  int v17; // [rsp+48h] [rbp-19h]
+  int v18; // [rsp+4Ch] [rbp-15h]
+  __int64 v19; // [rsp+50h] [rbp-11h]
+  __int64 v20; // [rsp+58h] [rbp-9h]
+  __int64 *v21; // [rsp+60h] [rbp-1h] BYREF
+  int v22; // [rsp+68h] [rbp+7h]
+  int v23; // [rsp+6Ch] [rbp+Bh]
+  __int64 v24; // [rsp+70h] [rbp+Fh]
+  int v25; // [rsp+78h] [rbp+17h]
+  int v26; // [rsp+7Ch] [rbp+1Bh]
 
-  v19 = 0LL;
-  v22 = 0;
+  v20 = 0LL;
+  v23 = 0;
   v8 = a2;
   v9 = 1;
   v10 = v8 | 0x900;
-  v16 = a3;
-  v17 = a4;
-  v21 = 24;
-  v15 = *a6;
-  v18 = a5;
-  v20 = &v15;
+  v17 = a3;
+  v18 = a4;
+  v22 = 24;
+  v16 = *a6;
+  v19 = a5;
+  v21 = &v16;
   if ( a7 )
   {
     v11 = *(_QWORD *)(a7 + 8);
@@ -53,24 +54,25 @@ _QWORD *__fastcall EtwpLogRegistryEvent(
     {
       if ( (*(_WORD *)a7 & 0xFFFE) != 0 )
       {
-        v25 = 0;
+        v26 = 0;
         v9 = 2;
-        v23 = v11;
-        v24 = v12;
+        v24 = v11;
+        v25 = v12;
       }
     }
   }
   v13 = 2LL * v9;
-  *(&v22 + 2 * v13) = 0;
-  (&v20)[v13] = &EtwpNull;
-  *(&v21 + 2 * v13) = 2;
+  LOBYTE(v15) = 0;
+  *(&v23 + 2 * v13) = 0;
+  (&v21)[v13] = &EtwpNull;
+  *(&v22 + 2 * v13) = 2;
   return EtwpLogSystemEventUnsafe(
            EtwpHostSiloState,
-           (__int64)&v20,
+           (__int64)&v21,
            (__int64)KeGetCurrentThread(),
            a1,
            v9 + 1,
            v10,
            0x501902u,
-           0);
+           v15);
 }

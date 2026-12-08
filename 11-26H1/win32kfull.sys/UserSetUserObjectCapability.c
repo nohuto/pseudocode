@@ -7,58 +7,57 @@
  *     ?RemoveCapabilityFromDescriptor@@YA_NPEAXK0@Z
  */
 
-char __fastcall UserSetUserObjectCapability(void *a1, ACCESS_MASK a2, void *a3, char a4)
+char __fastcall UserSetUserObjectCapability(void *a1, __int64 a2, void *a3, char a4)
 {
   __int64 v5; // rdi
+  ACCESS_MASK v7; // r12d
   __int64 UserSessionState; // rbx
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  __int64 v12; // rax
-  __int64 v13; // rbp
-  __int64 v14; // rsi
-  int v15; // edx
-  int v16; // ecx
-  __int64 v17; // r8
-  __int64 v18; // rbx
-  int v19; // edx
-  __int64 v20; // r8
-  __int64 v22; // rdx
-  void *v23; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rax
+  __int64 v12; // rbp
+  __int64 v13; // rsi
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rbx
+  __int64 v17; // rdx
+  __int64 v19; // rdx
+  void *v20; // rcx
 
   v5 = (unsigned __int16)a1;
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
-  v12 = W32GetUserSessionState(v10, v9, v11);
-  v13 = *(_QWORD *)(UserSessionState + 21056);
-  v14 = (unsigned int)(*(_DWORD *)(v12 + 21064) * v5);
-  v18 = *(_QWORD *)(W32GetUserSessionState(v16, v15, v17) + 21000) + 40 * v5;
-  if ( !(unsigned __int16)*(_DWORD *)(W32GetUserSessionState(5 * (int)v5, v19, v20)
-                                    + 16LL * *(unsigned __int8 *)(v14 + v13 + 24)
+  v7 = a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v11 = W32GetUserSessionState(v10, v9);
+  v12 = *(_QWORD *)(UserSessionState + 21056);
+  v13 = (unsigned int)(*(_DWORD *)(v11 + 21064) * v5);
+  v16 = *(_QWORD *)(W32GetUserSessionState(v15, v14) + 21000) + 40 * v5;
+  if ( !(unsigned __int16)*(_DWORD *)(W32GetUserSessionState(5 * v5, v17)
+                                    + 16LL * *(unsigned __int8 *)(v13 + v12 + 24)
                                     + 43748) )
   {
     return 1;
   }
-  if ( !*(_QWORD *)(v18 + 24) )
+  if ( !*(_QWORD *)(v16 + 24) )
   {
-    if ( a4 || !(unsigned int)HMAllocateObjectSecurity(v18, *(unsigned __int8 *)(v14 + v13 + 24)) )
+    if ( a4 || !(unsigned int)HMAllocateObjectSecurity(v16, *(unsigned __int8 *)(v13 + v12 + 24)) )
     {
       return 0;
     }
-    LOBYTE(v22) = *(_BYTE *)(v14 + v13 + 24);
-    if ( !(unsigned int)HMInitializeObjectSecurity(v18, v22) )
+    LOBYTE(v19) = *(_BYTE *)(v13 + v12 + 24);
+    if ( !(unsigned int)HMInitializeObjectSecurity(v16, v19) )
     {
-      Win32FreePool(*(void **)(v18 + 24));
-      *(_QWORD *)(v18 + 24) = 0LL;
+      Win32FreePool(*(void **)(v16 + 24));
+      *(_QWORD *)(v16 + 24) = 0LL;
       return 0;
     }
-    *(_BYTE *)(v14 + v13 + 25) |= 4u;
-    v23 = *(void **)(v18 + 24);
-    return AddCapabilityToDescriptor(v23, a2, a3);
+    *(_BYTE *)(v13 + v12 + 25) |= 4u;
+    v20 = *(void **)(v16 + 24);
+    return AddCapabilityToDescriptor(v20, v7, a3);
   }
-  v23 = *(void **)(v18 + 24);
+  v20 = *(void **)(v16 + 24);
   if ( !a4 )
   {
-    return AddCapabilityToDescriptor(v23, a2, a3);
+    return AddCapabilityToDescriptor(v20, v7, a3);
   }
-  return RemoveCapabilityFromDescriptor(v23, a2, a3);
+  return RemoveCapabilityFromDescriptor(v20, v7, a3);
 }

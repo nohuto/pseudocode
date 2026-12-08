@@ -27,26 +27,22 @@ __m128 __fastcall Stoldx(unsigned __int8 *a1, unsigned __int8 **a2, int a3, _DWO
   int v10; // r12d
   unsigned int v11; // eax
   __int64 v12; // rsi
-  __int64 v13; // r8
-  __int64 v14; // r8
-  __int64 v15; // r14
-  __int64 v16; // rsi
+  __int64 v13; // r14
+  __int64 v14; // rsi
+  __int64 v15; // rsi
+  __int64 v16; // r14
   __int64 v17; // rsi
-  __int64 v18; // r8
-  __int64 v19; // r8
-  __int64 v20; // r14
-  __int64 v21; // rsi
-  unsigned __int8 *v22; // [rsp+30h] [rbp-89h] BYREF
-  double v23; // [rsp+38h] [rbp-81h] BYREF
-  unsigned int v24; // [rsp+40h] [rbp-79h] BYREF
-  unsigned int v25; // [rsp+44h] [rbp-75h]
-  long double v26[3]; // [rsp+50h] [rbp-69h] BYREF
-  double v27[3]; // [rsp+68h] [rbp-51h] BYREF
-  double v28[3]; // [rsp+80h] [rbp-39h] BYREF
+  unsigned __int8 *v18; // [rsp+30h] [rbp-89h] BYREF
+  double v19; // [rsp+38h] [rbp-81h] BYREF
+  int v20; // [rsp+40h] [rbp-79h] BYREF
+  int v21; // [rsp+44h] [rbp-75h]
+  long double v22[3]; // [rsp+50h] [rbp-69h] BYREF
+  double v23[3]; // [rsp+68h] [rbp-51h] BYREF
+  double v24[3]; // [rsp+80h] [rbp-39h] BYREF
   char Src[48]; // [rsp+98h] [rbp-21h] BYREF
 
-  v22 = a1;
-  v9 = Stopfx(&v22, a2);
+  v18 = a1;
+  v9 = Stopfx(&v18, a2);
   v10 = v9 & 8;
   if ( a4 )
   {
@@ -56,58 +52,58 @@ __m128 __fastcall Stoldx(unsigned __int8 *a1, unsigned __int8 **a2, int a3, _DWO
   switch ( v11 )
   {
     case 1u:
-      v12 = (int)Stoflt(a1, v22, a2, &v24, 2);
-      LXp_setw((__int64)v27, 3, v13);
+      v12 = (int)Stoflt(a1, v18, a2, &v20, 2);
+      LXp_setw((__int64)v23, 3, 1000000000.0);
       if ( (_DWORD)v12 )
       {
-        LXp_setn((__int64)v26, 3, v25);
-        v15 = v12;
+        LXp_setn((__int64)v22, 3, v21);
+        v13 = v12;
         if ( v12 > 1 )
         {
-          v16 = 1LL;
+          v14 = 1LL;
           do
           {
-            LXp_mulx(v26, 3, v27, 3, Src);
-            ++v16;
-            LXp_setn((__int64)v28, 3, *(&v24 + v16));
-            LXp_addx(v26, 3, (__int64)v28, 3);
+            LXp_mulx(v22, 3, v23, 3, Src);
+            ++v14;
+            LXp_setn((__int64)v24, 3, *(&v20 + v14));
+            LXp_addx(v22, 3, v24, 3);
           }
-          while ( v16 < v15 );
+          while ( v14 < v13 );
         }
       }
       else
       {
-        LXp_setw((__int64)v26, 3, v14);
+        LXp_setw((__int64)v22, 3, 0.0);
       }
-      *(double *)result.m128_u64 = LDtento(v26, a3 + v24, a4);
+      *(double *)result.m128_u64 = LDtento(v22, a3 + v20, a4);
       break;
     case 2u:
-      v17 = (int)Stoxflt(a1, v22, a2, &v24, 2);
-      LXp_setw((__int64)v28, 3, v18);
-      if ( (_DWORD)v17 )
+      v15 = (int)Stoxflt(a1, v18, a2, &v20, 2);
+      LXp_setw((__int64)v24, 3, 268435456.0);
+      if ( (_DWORD)v15 )
       {
-        LXp_setn((__int64)v26, 3, v25);
-        v20 = v17;
-        if ( v17 > 1 )
+        LXp_setn((__int64)v22, 3, v21);
+        v16 = v15;
+        if ( v15 > 1 )
         {
-          v21 = 1LL;
+          v17 = 1LL;
           do
           {
-            LXp_mulx(v26, 3, v28, 3, Src);
-            ++v21;
-            LXp_setn((__int64)v27, 3, *(&v24 + v21));
-            LXp_addx(v26, 3, (__int64)v27, 3);
+            LXp_mulx(v22, 3, v24, 3, Src);
+            ++v17;
+            LXp_setn((__int64)v23, 3, *(&v20 + v17));
+            LXp_addx(v22, 3, v23, 3);
           }
-          while ( v21 < v20 );
+          while ( v17 < v16 );
         }
       }
       else
       {
-        LXp_setw((__int64)v26, 3, v19);
+        LXp_setw((__int64)v22, 3, 0.0);
       }
-      v23 = LDtento(v26, a3, a4);
-      LDscale((unsigned __int16 *)&v23, v24);
-      result = (__m128)*(unsigned __int64 *)&v23;
+      v19 = LDtento(v22, a3, a4);
+      LDscale((unsigned __int16 *)&v19, v20);
+      result = (__m128)*(unsigned __int64 *)&v19;
       break;
     case 3u:
       result = (__m128)*(unsigned __int64 *)&LInf._Double;

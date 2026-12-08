@@ -55,7 +55,7 @@ int __fastcall MiDeletePendingSlabIdentities(__int64 a1, int a2)
     CurrentThread = KeGetCurrentThread();
     v5 = (unsigned __int64 *)(a1 + 18296);
     --CurrentThread->SpecialApcDisable;
-    v6 = KeAbPreAcquire(a1 + 18296, 0LL, 0LL);
+    v6 = KeAbPreAcquire(a1 + 18296, 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
     {

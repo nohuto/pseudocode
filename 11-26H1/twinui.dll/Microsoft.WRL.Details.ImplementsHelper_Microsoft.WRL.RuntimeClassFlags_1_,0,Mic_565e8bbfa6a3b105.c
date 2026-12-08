@@ -30,12 +30,12 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   {
     goto LABEL_2;
   }
-  if ( InlineIsEqualGUID(v2, &GUID_00000114_0000_0000_c000_000000000046, v3, v4 + 8) )
+  if ( InlineIsEqualGUID(v2, &GUID_00000114_0000_0000_c000_000000000046) )
   {
     *v7 = v8;
     return 0LL;
   }
-  if ( InlineIsEqualGUID(v6, &GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352, v7, v8 + 8) )
+  if ( InlineIsEqualGUID(v6, &GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352) )
   {
     *v9 = v10;
     result = 0LL;
@@ -51,8 +51,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   {
     result = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Windows::ApplicationModel::Actions::IHostedFlyoutActivationInfo>::CanCastTo(
                v12 + 104,
-               v11,
-               (__int64)v9);
+               v11);
     if ( (_DWORD)result == -2147467262 )
     {
       if ( InlineIsEqualGUID(v13, &GUID_00000038_0000_0000_c000_000000000046) )
@@ -63,8 +62,7 @@ LABEL_2:
       }
       return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Windows::ApplicationModel::Actions::IHostedFlyoutActivationInfo>::CanCastTo(
                v4 + 8,
-               v14,
-               (__int64)v3);
+               v14);
     }
   }
   return result;

@@ -46,7 +46,7 @@ __int64 __fastcall MiTrimOrAgeWorkingSet(__int64 a1, __int64 a2, int a3)
   v4 = a3;
   if ( BYTE2(v3) == 2 && (v3 & 0xF) == 0 )
   {
-    PfLogForegroundProcess(a1, a2);
+    PfLogForegroundProcess(a1);
   }
   if ( (v4 & 0x300) != 0 )
   {

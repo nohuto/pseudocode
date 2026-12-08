@@ -27,7 +27,7 @@ __int64 __fastcall StLockAcquireExclusive(struct VLOCK *a1)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v3 = KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)a1, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a1, 0LL) )
   {

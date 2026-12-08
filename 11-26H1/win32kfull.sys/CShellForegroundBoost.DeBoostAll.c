@@ -26,7 +26,7 @@ void __fastcall CShellForegroundBoost::DeBoostAll(CShellForegroundBoost *this)
   v6 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v2, v3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v2);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v5,

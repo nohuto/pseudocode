@@ -138,7 +138,7 @@ LABEL_23:
 LABEL_26:
   --CurrentThread->KernelApcDisable;
   v21 = v20 + 1;
-  v22 = KeAbPreAcquire((__int64)v20, 0LL, 0LL);
+  v22 = KeAbPreAcquire((__int64)v20, 0LL);
   if ( _InterlockedCompareExchange64(v20, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v20, 0, v22, (__int64)v20);
@@ -162,7 +162,7 @@ LABEL_33:
         ExfReleasePushLockShared(v20);
       }
       KeAbPostRelease((ULONG_PTR)v20);
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
       if ( v5 + 40 < v5 )
       {
         return 3221225626LL;
@@ -187,7 +187,7 @@ LABEL_33:
         ExfReleasePushLockShared(v20);
       }
       KeAbPostRelease((ULONG_PTR)v20);
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
       *a2 = Pool2 + 4;
       return 0LL;
     }
@@ -219,7 +219,7 @@ LABEL_40:
     ExfReleasePushLockShared(v20);
   }
   KeAbPostRelease((ULONG_PTR)v20);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   *a2 = v23 + 32;
   if ( Pool2 )
   {

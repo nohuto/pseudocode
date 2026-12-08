@@ -14,7 +14,7 @@ void __fastcall MiMakeHyperPteDemandZero(__int64 a1, __int64 a2, __int64 a3)
 
   if ( *(_DWORD *)a3 )
   {
-    v3 = MiSwizzleInvalidPte(128LL, a1);
+    v3 = MiSwizzleInvalidPte(128LL);
     *v4 = v3;
   }
   ++*(_QWORD *)(a3 + 8);

@@ -21,6 +21,6 @@ char __fastcall IsValidQueueIndex(unsigned int a1, unsigned int a2)
     return 1;
   }
   v2 = 0;
-  AudCPTraceLoggingErrorHelper("IsValidQueueIndex", 1845LL, 2147500037LL);
+  AudCPTraceLoggingErrorHelper("IsValidQueueIndex");
   return v2;
 }

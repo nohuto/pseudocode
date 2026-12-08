@@ -44,12 +44,6 @@ void __fastcall MiRewritePteWithLockBit(__int64 a1, int a2, volatile __int64 *a3
   bool v9; // zf
   __int64 v10; // rax
   int v11; // esi
-  __int64 v12; // rcx
-  int v13; // eax
-  __int64 v14; // rcx
-  int v15; // eax
-  ULONG_PTR v16; // [rsp+50h] [rbp+8h] BYREF
-  ULONG_PTR v17; // [rsp+60h] [rbp+18h] BYREF
 
   v7 = 0;
   v8 = (unsigned __int64)a3 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)a3 <= 0xFFFFF6FB7DBEDFFFuLL;
@@ -110,13 +104,10 @@ void __fastcall MiRewritePteWithLockBit(__int64 a1, int a2, volatile __int64 *a3
       }
       goto LABEL_20;
     }
-    v16 = a4;
     v11 = 0;
     if ( MiPteInShadowRange((unsigned __int64)a3) )
     {
-      v15 = MiSanitizeShadowPxe(v14, (__int64)&v16);
-      a4 = v16;
-      v11 = v15;
+      v11 = MiSanitizeShadowPxe();
     }
     if ( _bittest64(&MiFlags, 0x24u) && (a4 & 0x20) == 0 && (unsigned __int64)a3 >= 0xFFFFF6C000000000uLL )
     {
@@ -128,19 +119,16 @@ LABEL_28:
 LABEL_10:
     if ( !v9 )
     {
-      MiWritePteShadow((__int64)a3, a4);
+      MiWritePteShadow((__int64)a3);
     }
     goto LABEL_12;
   }
   if ( v8 )
   {
-    v17 = a4;
     v11 = 0;
     if ( MiPteInShadowRange((unsigned __int64)a3) )
     {
-      v13 = MiSanitizeShadowPxe(v12, (__int64)&v17);
-      a4 = v17;
-      v11 = v13;
+      v11 = MiSanitizeShadowPxe();
     }
     goto LABEL_28;
   }

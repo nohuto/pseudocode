@@ -57,7 +57,7 @@ unsigned __int64 __fastcall MiIsExtentDangling(unsigned __int64 a1, __int64 a2, 
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v11 = KeAbPreAcquire((__int64)&qword_140E2D918, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)&qword_140E2D918, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E2D918, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E2D918, 0, v11, (__int64)&qword_140E2D918);

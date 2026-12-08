@@ -14,22 +14,22 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall COperationStatusTile::OnIndeterminate(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnIndeterminate(COperationStatusTile *this)
 {
-  COperationStatusTile *v2; // rbx
-  char *v3; // [rsp+30h] [rbp+8h] BYREF
+  COperationStatusTile *v1; // rbx
+  char *v2; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = (COperationStatusTile *)((char *)this - 56);
-  v3 = (char *)this - 56;
+  v1 = (COperationStatusTile *)((char *)this - 56);
+  v2 = (char *)this - 56;
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v3, a2, 6LL) )
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v2) )
   {
-    COperationStatusTile::_SetIndeterminateMode(v2, 1u);
-    COperationStatusTile::_SetPauseButtonEnabled(v2, 1);
-    COperationStatusTile::_SetPauseButtonExecutingOrPausing(v2);
-    COperationStatusTile::_SetCancelButtonEnabled(v2, 1);
-    COperationStatusTile::_SetProgressToNormal((OperationTileElement **)v2);
-    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v2);
+    COperationStatusTile::_SetIndeterminateMode(v1, 1u);
+    COperationStatusTile::_SetPauseButtonEnabled(v1, 1);
+    COperationStatusTile::_SetPauseButtonExecutingOrPausing(v1);
+    COperationStatusTile::_SetCancelButtonEnabled(v1, 1);
+    COperationStatusTile::_SetProgressToNormal((OperationTileElement **)v1);
+    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v1);
   }
-  COperationStatusTile::Release(v2);
+  COperationStatusTile::Release(v1);
 }

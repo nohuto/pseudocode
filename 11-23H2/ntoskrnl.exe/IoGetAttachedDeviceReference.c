@@ -26,16 +26,13 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
   volatile __int64 **v3; // rcx
   _QWORD *v4; // rdx
   struct _DEVICE_OBJECT *i; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
   _DWORD *SchedulerAssist; // r8
-  __int64 v11; // r9
-  unsigned __int8 v12; // cl
+  __int64 v8; // r9
+  unsigned __int8 v9; // cl
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v14; // r8
-  int v15; // eax
-  bool v16; // zf
+  _DWORD *v11; // r8
+  int v12; // eax
+  bool v13; // zf
 
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -44,13 +41,13 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
     if ( CurrentIrql == 2 )
     {
-      LODWORD(v11) = 4;
+      LODWORD(v8) = 4;
     }
     else
     {
-      v11 = (-1LL << (CurrentIrql + 1)) & 4;
+      v8 = (-1LL << (CurrentIrql + 1)) & 4;
     }
-    SchedulerAssist[5] |= v11;
+    SchedulerAssist[5] |= v8;
   }
   v3 = (volatile __int64 **)((char *)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
   if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
@@ -74,18 +71,18 @@ PDEVICE_OBJECT __stdcall IoGetAttachedDeviceReference(PDEVICE_OBJECT DeviceObjec
     ObpPushStackInfo((_DWORD)DeviceObject - 48);
   }
   ObpIncrPointerCount((volatile signed __int64 *)&DeviceObject[-1].DeviceLock.Header.WaitListHead);
-  KxReleaseQueuedSpinLock((signed __int64)KeGetPcr()->NtTib.ArbitraryUserPointer + 160, v6, v7, v8);
+  KxReleaseQueuedSpinLock((signed __int64)KeGetPcr()->NtTib.ArbitraryUserPointer + 160);
   if ( (_DWORD)KiIrqlFlags )
   {
-    v12 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v12 <= 0xFu && CurrentIrql <= 0xFu && v12 >= 2u )
+    v9 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v9 <= 0xFu && CurrentIrql <= 0xFu && v9 >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v14 = CurrentPrcb->SchedulerAssist;
-      v15 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-      v16 = (v15 & v14[5]) == 0;
-      v14[5] &= v15;
-      if ( v16 )
+      v11 = CurrentPrcb->SchedulerAssist;
+      v12 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+      v13 = (v12 & v11[5]) == 0;
+      v11[5] &= v12;
+      if ( v13 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

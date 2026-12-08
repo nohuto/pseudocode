@@ -16,13 +16,12 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 {
   BOOL IsEqualGUID; // eax
   _DWORD *v7; // rcx
-  __int64 v8; // r8
   unsigned int CanCastTo; // r9d
 
   Microsoft::WRL::ChainInterfaces<IApplicationViewArrangePosition,IApplicationViewPosition,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::Verify<2>();
   IsEqualGUID = InlineIsEqualGUID(a2, &GUID_3fc0257d_21c2_4ad3_8fb0_fd481cd204e2);
   CanCastTo = 0;
-  if ( IsEqualGUID || InlineIsEqualGUID(v7, &GUID_f9b8d4b3_64da_447c_b1ba_68861510eed6, v8, 0LL) )
+  if ( IsEqualGUID || InlineIsEqualGUID(v7, &GUID_f9b8d4b3_64da_447c_b1ba_68861510eed6) )
   {
     *a3 = (void *)a1;
   }

@@ -10,20 +10,18 @@ __int64 __fastcall RealizePendingRecreateTouchInjectionDevices(struct tagPROCESS
 {
   __int64 v2; // rbx
   unsigned int v5; // ebp
-  int v6; // edx
-  int v7; // ecx
-  __int64 v8; // r8
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  _QWORD *v12; // rcx
-  struct tagPROCESSINFO *v13; // rax
-  _QWORD *v14; // rdx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  _QWORD *v10; // rcx
+  struct tagPROCESSINFO *v11; // rax
+  _QWORD *v12; // rdx
 
   v2 = *((_QWORD *)a1 + 109);
   v5 = 1;
   ForceUpdatePointerDeviceSystemMetrics();
-  if ( *(_QWORD *)(W32GetUserSessionState(v7, v6, v8) + 20432) )
+  if ( *(_QWORD *)(W32GetUserSessionState(v7, v6) + 20432) )
   {
     if ( v2 )
     {
@@ -38,20 +36,20 @@ __int64 __fastcall RealizePendingRecreateTouchInjectionDevices(struct tagPROCESS
     }
     if ( a2 )
     {
-      v12 = *(_QWORD **)(W32GetUserSessionState(v10, v9, v11) + 20432);
-      if ( v12 )
+      v10 = *(_QWORD **)(W32GetUserSessionState(v9, v8) + 20432);
+      if ( v10 )
       {
         do
         {
-          v13 = (struct tagPROCESSINFO *)v12[1];
-          v14 = (_QWORD *)*v12;
-          if ( v13 != a1 )
+          v11 = (struct tagPROCESSINFO *)v10[1];
+          v12 = (_QWORD *)*v10;
+          if ( v11 != a1 )
           {
-            *(_DWORD *)(*((_QWORD *)v13 + 109) + 52LL) = 1;
+            *(_DWORD *)(*((_QWORD *)v11 + 109) + 52LL) = 1;
           }
-          v12 = v14;
+          v10 = v12;
         }
-        while ( v14 );
+        while ( v12 );
       }
     }
   }

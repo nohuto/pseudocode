@@ -310,7 +310,7 @@ LABEL_12:
           *(_BYTE *)(*(_QWORD *)(qword_140F11170 + 216) + 1268LL),
           *(_BYTE *)(*(_QWORD *)(qword_140F11170 + 216) + 1269LL),
           *(_DWORD *)(*(_QWORD *)(qword_140F11170 + 216) + 1264LL),
-          *(_QWORD *)(*(_QWORD *)(qword_140F11170 + 216) + 1256LL));
+          *(PHYSICAL_ADDRESS *)(*(_QWORD *)(qword_140F11170 + 216) + 1256LL));
       }
       if ( dword_140F11154 == 5 )
       {

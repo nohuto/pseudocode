@@ -15,9 +15,8 @@ __int64 __fastcall ExpWnfGetCurrentScopeInstance(
         unsigned int *a5,
         _DWORD *a6)
 {
-  int v7; // r8d
-  int SessionId; // eax
-  int v10; // r8d
+  int v6; // r8d
+  int v8; // r8d
 
   if ( !a3 )
   {
@@ -26,27 +25,26 @@ LABEL_15:
     *a6 = 1;
     return 0LL;
   }
-  v7 = a3 - 1;
-  if ( !v7 )
+  v6 = a3 - 1;
+  if ( !v6 )
   {
     if ( KeGetCurrentThread()->ApcStateIndex == 1 )
     {
       *a6 = 0;
-      SessionId = PsGetSessionId((__int64)KeGetCurrentThread()->ApcState.Process);
+      Process = KeGetCurrentThread()->ApcState.Process;
     }
     else
     {
       *a6 = 1;
-      SessionId = PsGetSessionId((__int64)Process);
     }
-    *a4 = SessionId;
+    *a4 = PsGetSessionId((__int64)Process);
     *a5 = 4;
     return 0LL;
   }
-  v10 = v7 - 1;
-  if ( v10 )
+  v8 = v6 - 1;
+  if ( v8 )
   {
-    if ( v10 == 1 )
+    if ( v8 == 1 )
     {
       if ( KeGetCurrentThread()->ApcStateIndex == 1 )
       {

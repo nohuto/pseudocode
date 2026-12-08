@@ -35,7 +35,7 @@ void __fastcall xxxInternalInvalidate(struct tagWND *a1, HRGN a2, unsigned int a
   unsigned int v3; // r15d
   unsigned int v4; // edi
   HRGN v5; // r13
-  struct tagWND *v6; // r14
+  HWND v6; // r14
   struct tagWND *i; // rbx
   __int64 v8; // rdx
   RECT *p_rcDst; // rax
@@ -54,7 +54,7 @@ void __fastcall xxxInternalInvalidate(struct tagWND *a1, HRGN a2, unsigned int a
   _QWORD *v22; // r8
   __int64 RectRgnIndirect; // rax
   __int64 v24; // [rsp+30h] [rbp-40h]
-  struct tagWND *v25; // [rsp+38h] [rbp-38h]
+  HWND v25; // [rsp+38h] [rbp-38h]
   RECT rcSrc2; // [rsp+40h] [rbp-30h] BYREF
   tagRECT rcDst; // [rsp+50h] [rbp-20h] BYREF
 
@@ -63,7 +63,7 @@ void __fastcall xxxInternalInvalidate(struct tagWND *a1, HRGN a2, unsigned int a
   v4 = a3;
   v24 = 0LL;
   v5 = a2;
-  v6 = a1;
+  v6 = (HWND)a1;
   i = 0LL;
   rcSrc2 = 0LL;
   if ( (a3 & 1) != 0 )
@@ -92,7 +92,7 @@ void __fastcall xxxInternalInvalidate(struct tagWND *a1, HRGN a2, unsigned int a
       }
       v25 = v6;
       v4 |= 0x80u;
-      v6 = i;
+      v6 = (HWND)i;
     }
   }
   v8 = *((_QWORD *)v6 + 5);
@@ -205,11 +205,11 @@ LABEL_35:
         if ( (unsigned int)GreGetRgnBox(v10, (__int64)&rcDst) )
         {
           IntersectRect(&rcDst, &rcDst, &rcSrc2);
-          SpbCheckRect(v6, &rcDst, 0LL);
+          SpbCheckRect((struct tagWND *)v6, &rcDst, 0LL);
         }
       }
     }
-    InternalInvalidate2(v6, (unsigned __int64)v5, v10, &rcSrc2, v4);
+    InternalInvalidate2((struct tagWND *)v6, (unsigned __int64)v5, v10, &rcSrc2, v4);
     if ( i )
     {
       v6 = v25;
@@ -220,7 +220,7 @@ LABEL_35:
     }
     if ( (v4 & 0x100) != 0 )
     {
-      xxxInternalUpdateWindow(v6, (v4 & 0x40) == 0, v22);
+      xxxInternalUpdateWindow((struct tagWND *)v6, (v4 & 0x40) == 0, v22);
     }
     else if ( (v4 & 0x200) != 0 )
     {

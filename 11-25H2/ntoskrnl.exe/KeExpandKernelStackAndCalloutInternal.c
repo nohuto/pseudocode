@@ -20,7 +20,7 @@
  */
 
 __int64 __fastcall KeExpandKernelStackAndCalloutInternal(
-        void (__fastcall *BugCheckParameter2)(unsigned int *Parameter),
+        void (__fastcall *BugCheckParameter2)(PVOID Parameter),
         ULONG_PTR BugCheckParameter3,
         unsigned __int64 a3,
         int a4,
@@ -59,7 +59,7 @@ __int64 __fastcall KeExpandKernelStackAndCalloutInternal(
     }
     else if ( BugCheckParameter2 == CmOpenKeyCallout )
     {
-      CmOpenKeyCallout((unsigned int *)BugCheckParameter3);
+      CmOpenKeyCallout((PVOID)BugCheckParameter3);
     }
     else
     {

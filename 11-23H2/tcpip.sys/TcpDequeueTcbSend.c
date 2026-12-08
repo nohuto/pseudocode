@@ -470,7 +470,7 @@ LABEL_54:
       TcpTcbChangeCongestionState(a1, 0);
       if ( (*(_BYTE *)(a1 + 800) & 7) == 6 )
       {
-        Bbr2SetCongestionState((_DWORD *)a1, 0LL);
+        Bbr2SetCongestionState((_DWORD *)a1, 0);
       }
       v10 = 1;
     }

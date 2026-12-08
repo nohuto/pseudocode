@@ -137,7 +137,7 @@ LABEL_5:
         v15 = v35;
         break;
       }
-      std::wstring::wstring(Src, v18 + 8);
+      std::wstring::wstring(Src);
       if ( !v40 )
       {
         v25 = v13++ - 3770;
@@ -169,7 +169,7 @@ LABEL_5:
         v27 = (void **)Src[0];
       }
       std::wstring::wstring((__int64)v43, v27);
-      std::wstring::wstring(v44, v18 + 40);
+      std::wstring::wstring(v44);
       ++v12;
       InputDialMenuItem::InputDialMenuItem((InputDialMenuItem *)v45, (const struct InputDialToolInfo *)v42);
       std::wstring::assign(v46, L"Segoe MDL2 Assets", 0x11uLL);

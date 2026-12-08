@@ -133,5 +133,5 @@ LABEL_24:
     }
     FsFilterCtrlFree((__int64)v17);
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
 }

@@ -7,75 +7,54 @@
  *     ?SetBallisticsLevel@InteractiveControlDefaultScroller@@AEAAXKH@Z
  */
 
-void __fastcall InteractiveControlDefaultScroller::Reset(
-        InteractiveControlDefaultScroller *this,
-        struct tagWND *a2,
-        __int64 a3)
+void __fastcall InteractiveControlDefaultScroller::Reset(InteractiveControlDefaultScroller *this, struct tagWND *a2)
 {
   _DWORD *UserSessionState; // rbx
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // r8
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r9
-  __int64 v14; // r8
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r9
-  __int64 v18; // rcx
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rcx
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // r9
-  __int64 v26; // rcx
-  __int64 v27; // rdx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  __int64 v30; // rdx
-  __int64 v31; // r8
-  __int64 v32; // r9
-  _BYTE *v33; // rdi
-  char v34; // al
-  __int64 v35; // rcx
-  char *v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // r9
-  unsigned int v41; // ebx
-  __int64 v42; // rcx
-  unsigned int v43; // eax
-  __int64 v44; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rcx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rdx
+  __int64 v17; // rdx
+  _BYTE *v18; // rdi
+  char v19; // al
+  __int64 v20; // rcx
+  char *v21; // rax
+  __int64 v22; // rdx
+  __int64 v23; // rcx
+  unsigned int v24; // ebx
+  __int64 v25; // rcx
+  unsigned int v26; // eax
+  __int64 v27; // rax
 
-  UserSessionState = (_DWORD *)W32GetUserSessionState((_DWORD)this, (_DWORD)a2, a3);
-  v10 = *((unsigned int *)InteractiveControlManager::Instance(v7, v6, v8, v9) + 55);
-  UserSessionState[4542] = v10;
-  v14 = *((unsigned int *)InteractiveControlManager::Instance(v12, v11, v10, v13) + 57);
-  UserSessionState[4544] = v14;
+  UserSessionState = (_DWORD *)W32GetUserSessionState(this, a2);
+  UserSessionState[4542] = *((_DWORD *)InteractiveControlManager::Instance(v6, v5) + 55);
+  UserSessionState[4544] = *((_DWORD *)InteractiveControlManager::Instance(v8, v7) + 57);
   UserSessionState[4546] = 0;
   UserSessionState[4548] = 0;
-  v18 = *((unsigned int *)InteractiveControlManager::Instance(v16, v15, v14, v17) + 59);
-  UserSessionState[4543] = v18;
-  v22 = *((unsigned int *)InteractiveControlManager::Instance(v18, v19, v20, v21) + 61);
-  UserSessionState[4545] = v22;
-  v26 = *((unsigned int *)InteractiveControlManager::Instance(v22, v23, v24, v25) + 63);
-  UserSessionState[4547] = v26;
-  v35 = *((unsigned int *)InteractiveControlManager::Instance(v26, v27, v28, v29) + 65);
-  UserSessionState[4549] = v35;
-  v33 = *(_BYTE **)(*((_QWORD *)a2 + 2) + 456LL);
-  v34 = v33[1009];
-  *((_BYTE *)this + 52) = v34;
-  LOBYTE(v35) = v33[1008];
-  *((_BYTE *)this + 53) = v35;
-  if ( !v34 )
+  v11 = *((unsigned int *)InteractiveControlManager::Instance(v10, v9) + 59);
+  UserSessionState[4543] = v11;
+  v13 = *((unsigned int *)InteractiveControlManager::Instance(v11, v12) + 61);
+  UserSessionState[4545] = v13;
+  v15 = *((unsigned int *)InteractiveControlManager::Instance(v13, v14) + 63);
+  UserSessionState[4547] = v15;
+  v20 = *((unsigned int *)InteractiveControlManager::Instance(v15, v16) + 65);
+  UserSessionState[4549] = v20;
+  v18 = *(_BYTE **)(*((_QWORD *)a2 + 2) + 456LL);
+  v19 = v18[1009];
+  *((_BYTE *)this + 52) = v19;
+  LOBYTE(v20) = v18[1008];
+  *((_BYTE *)this + 53) = v20;
+  if ( !v19 )
   {
-    if ( (_BYTE)v35 )
+    if ( (_BYTE)v20 )
     {
       *((_BYTE *)this + 52) = 2;
     }
@@ -85,40 +64,40 @@ void __fastcall InteractiveControlDefaultScroller::Reset(
     }
     goto LABEL_6;
   }
-  if ( v34 == 2 )
+  if ( v19 == 2 )
   {
 LABEL_6:
-    v36 = (char *)InteractiveControlManager::Instance(v35, v30, v31, v32) + 204;
+    v21 = (char *)InteractiveControlManager::Instance(v20, v17) + 204;
     goto LABEL_8;
   }
-  v36 = (char *)InteractiveControlManager::Instance(v35, v30, v31, v32) + 212;
+  v21 = (char *)InteractiveControlManager::Instance(v20, v17) + 212;
 LABEL_8:
-  v41 = *(_DWORD *)v36;
+  v24 = *(_DWORD *)v21;
   if ( *((_DWORD *)this + 14) == 1 )
   {
-    v42 = *((unsigned int *)InteractiveControlManager::Instance(v38, v37, v39, v40) + 45);
+    v25 = *((unsigned int *)InteractiveControlManager::Instance(v23, v22) + 45);
   }
   else
   {
-    v42 = v41;
+    v25 = v24;
   }
-  v43 = (unsigned __int8)v33[1010];
-  if ( v43 <= (unsigned int)v42 )
+  v26 = (unsigned __int8)v18[1010];
+  if ( v26 <= (unsigned int)v25 )
   {
     if ( *((_DWORD *)this + 14) == 1 )
     {
-      v43 = *((_DWORD *)InteractiveControlManager::Instance(v42, v37, v39, v40) + 45);
+      v26 = *((_DWORD *)InteractiveControlManager::Instance(v25, v22) + 45);
     }
     else
     {
-      v43 = v41;
+      v26 = v24;
     }
   }
-  *((_DWORD *)this + 12) = v43;
-  v44 = *((_QWORD *)this + 1);
+  *((_DWORD *)this + 12) = v26;
+  v27 = *((_QWORD *)this + 1);
   *(_QWORD *)((char *)this + 60) = 0LL;
-  *((_QWORD *)this + 5) = v44;
-  *((_QWORD *)this + 2) = v44;
+  *((_QWORD *)this + 5) = v27;
+  *((_QWORD *)this + 2) = v27;
   *((_DWORD *)this + 8) = 0;
-  InteractiveControlDefaultScroller::SetBallisticsLevel(this, 0LL, 1LL, v40);
+  InteractiveControlDefaultScroller::SetBallisticsLevel(this, 0LL, 1);
 }

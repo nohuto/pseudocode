@@ -22,18 +22,17 @@ __int64 __fastcall VIDMM_PROCESS_HEAP::MapViewOfAllocationExternal(VIDMM_PROCESS
   __int64 v13; // rcx
   __int64 v14; // r8
   int v15; // eax
-  __int64 v16; // rbx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v20; // rdi
-  __int64 v21; // rsi
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  __int64 v19; // rdi
+  __int64 v20; // rsi
   const struct DXGK_VIRTUAL_MEMORY_INTERFACE *VirtualMemoryInterface; // rax
-  __int64 v23; // [rsp+90h] [rbp+8h] BYREF
-  __int64 v24; // [rsp+98h] [rbp+10h] BYREF
-  __int64 v25; // [rsp+A0h] [rbp+18h] BYREF
+  __int64 v22; // [rsp+90h] [rbp+8h] BYREF
+  __int64 v23; // [rsp+98h] [rbp+10h] BYREF
+  __int64 v24; // [rsp+A0h] [rbp+18h] BYREF
 
-  v25 = a3;
-  v23 = 0LL;
+  v24 = a3;
+  v22 = 0LL;
   CurrentProcess = PsGetCurrentProcess(this, a2, a3);
   v8 = (_QWORD *)*((_QWORD *)this + 1);
   if ( CurrentProcess != *v8 )
@@ -58,48 +57,31 @@ __int64 __fastcall VIDMM_PROCESS_HEAP::MapViewOfAllocationExternal(VIDMM_PROCESS
       v11 = 1028;
     }
   }
-  v24 = v9;
+  v23 = v9;
   if ( (VIDMM_GLOBAL::_Config & 0x200) != 0 )
   {
     _InterlockedIncrement(&dword_1C00768A4);
     WdLogSingleEntry1(6LL, 2559LL);
-    DxgkLogInternalTriageEvent(
-      v13,
-      262145LL,
-      v14,
-      (__int64)L"Fault Injection to fail creation of Allocation VA mapping.\n",
-      2559LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v13, 262145LL, v14);
     v15 = -1073741823;
 LABEL_9:
     _InterlockedIncrement(&dword_1C00768A4);
-    v16 = v15;
     WdLogSingleEntry1(6LL, v15);
-    DxgkLogInternalTriageEvent(
-      v17,
-      262145LL,
-      v18,
-      (__int64)L"Failed creation of Allocation VA mapping. Status = 0x%I64x\n",
-      v16,
-      0LL,
-      0LL,
-      0LL);
-    return v23;
+    DxgkLogInternalTriageEvent(v16, 262145LL, v17);
+    return v22;
   }
-  v20 = v25;
-  v21 = PsGetCurrentProcess(v8, v6, v7);
+  v19 = v24;
+  v20 = PsGetCurrentProcess(v8, v6, v7);
   VirtualMemoryInterface = DxgkGetVirtualMemoryInterface();
   v15 = (*((__int64 (__fastcall **)(__int64, __int64, __int64 *, _QWORD, __int64, __int64 *, __int64 *, int, _DWORD, int))VirtualMemoryInterface
          + 3))(
           v10,
-          v21,
-          &v23,
-          0LL,
           v20,
+          &v22,
+          0LL,
+          v19,
+          &v23,
           &v24,
-          &v25,
           2,
           0,
           v11);
@@ -107,5 +89,5 @@ LABEL_9:
   {
     goto LABEL_9;
   }
-  return v9 - v24 + v23;
+  return v9 - v23 + v22;
 }

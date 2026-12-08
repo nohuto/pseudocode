@@ -15,22 +15,17 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::implementation::SwitchProvid
         __int64 **a3)
 {
   winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **FactoryImplObj; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  _QWORD *v9; // [rsp+48h] [rbp+10h] BYREF
+  _QWORD *v7; // [rsp+48h] [rbp+10h] BYREF
 
-  v9 = a2;
-  FactoryImplObj = (winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v9);
+  v7 = a2;
+  FactoryImplObj = (winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v7);
   winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::LaunchForSwitchAsync(
     *FactoryImplObj,
     (const struct winrt::Windows::Foundation::Uri *)a2,
     a3);
-  if ( v9 )
+  if ( v7 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v9,
-      v6,
-      v7);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v7);
   }
   return a2;
 }

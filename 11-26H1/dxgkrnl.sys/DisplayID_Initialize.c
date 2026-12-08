@@ -16,16 +16,15 @@
 void __fastcall DisplayID_Initialize(struct DisplayIDObj *a1, char *a2, unsigned int a3)
 {
   __int64 v3; // rsi
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  char *v8; // rsi
-  int v9; // ebp
-  char *v10; // r14
+  char *v6; // rsi
+  int v7; // ebp
+  char *v8; // r14
   int IsEnabledDeviceUsageNoInline; // eax
-  int v12; // ecx
-  unsigned int v13; // r11d
-  int v14; // r11d
-  _QWORD v15[7]; // [rsp+20h] [rbp-38h] BYREF
+  int v10; // ecx
+  unsigned int v11; // r11d
+  int v12; // r11d
+  int v13; // ecx
+  _QWORD v14[7]; // [rsp+20h] [rbp-38h] BYREF
 
   v3 = a3;
   if ( (unsigned int)Feature_DisplayIDValidationRelaxed__private_IsEnabledDeviceUsageNoInline() )
@@ -43,42 +42,40 @@ void __fastcall DisplayID_Initialize(struct DisplayIDObj *a1, char *a2, unsigned
     {
       if ( (_DWORD)v3 )
       {
-        v8 = &a2[v3];
-        v9 = 0;
-        if ( a2 + 3 < v8 )
+        v6 = &a2[v3];
+        v7 = 0;
+        if ( a2 + 3 < v6 )
         {
           while ( 1 )
           {
-            v15[0] = a2;
-            v10 = a2;
-            v15[1] = v8 - a2;
-            IsEnabledDeviceUsageNoInline = Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline(
-                                             v7,
-                                             v6);
-            v12 = (unsigned __int8)a2[1];
-            v13 = IsEnabledDeviceUsageNoInline ? v12 + 5 : (unsigned __int8)(v12 + 5);
-            a2 += v13;
-            if ( a2 > v8 || !DisplayID_Section_Parser::IsValidSection((DisplayID_Section_Parser *)v15) )
+            v14[0] = a2;
+            v8 = a2;
+            v14[1] = v6 - a2;
+            IsEnabledDeviceUsageNoInline = Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline();
+            v10 = (unsigned __int8)a2[1];
+            v11 = IsEnabledDeviceUsageNoInline ? v10 + 5 : (unsigned __int8)(v10 + 5);
+            a2 += v11;
+            if ( a2 > v6 || !DisplayID_Section_Parser::IsValidSection((DisplayID_Section_Parser *)v14) )
             {
               break;
             }
-            v7 = *((unsigned int *)a1 + 5);
-            if ( (_DWORD)v7 )
+            v13 = *((_DWORD *)a1 + 5);
+            if ( v13 )
             {
-              if ( (v10[2] & 0xF) != 0 )
+              if ( (v8[2] & 0xF) != 0 )
               {
                 return;
               }
             }
             else
             {
-              v9 = (unsigned __int8)v10[3];
-              *((_DWORD *)a1 + 3) = v14;
+              v7 = (unsigned __int8)v8[3];
+              *((_DWORD *)a1 + 3) = v12;
             }
-            *((_DWORD *)a1 + 5) = v7 + 1;
-            if ( a2 + 3 >= v8 )
+            *((_DWORD *)a1 + 5) = v13 + 1;
+            if ( a2 + 3 >= v6 )
             {
-              if ( (_DWORD)v7 == v9 )
+              if ( v13 == v7 )
               {
                 *((_BYTE *)a1 + 16) = 1;
               }

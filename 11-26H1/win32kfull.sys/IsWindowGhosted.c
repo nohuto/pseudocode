@@ -9,25 +9,21 @@
  *     ?GetGhostProp@@YAPEAUHWND__@@PEBUtagWND@@@Z
  */
 
-char __fastcall IsWindowGhosted(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+char __fastcall IsWindowGhosted(const struct tagWND *a1)
 {
-  __int16 *v5; // rdx
-  __int16 v6; // bx
-  char v7; // di
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
+  __int16 *v2; // rdx
+  __int16 v3; // bx
+  char v4; // di
+  __int64 v5; // rdx
+  __int64 v6; // rdx
 
-  v5 = *(__int16 **)(*((_QWORD *)a1 + 17) + 8LL);
-  v6 = *v5;
-  v7 = 0;
-  v8 = *(_QWORD *)(W32GetUserSessionState(a1, v5, a3, a4) + 21040);
-  if ( v6 != *(_WORD *)(v8 + 900) && (GetGhostProp(a1, v8, v9, v10) || GetFrostProp(a1, v11, v12, v13)) )
+  v2 = *(__int16 **)(*((_QWORD *)a1 + 17) + 8LL);
+  v3 = *v2;
+  v4 = 0;
+  v5 = *(_QWORD *)(W32GetUserSessionState(a1, v2) + 21040);
+  if ( v3 != *(_WORD *)(v5 + 900) && (GetGhostProp(a1, v5) || GetFrostProp(a1, v6)) )
   {
     return 1;
   }
-  return v7;
+  return v4;
 }

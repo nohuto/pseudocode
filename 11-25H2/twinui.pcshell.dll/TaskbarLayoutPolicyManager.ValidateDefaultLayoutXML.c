@@ -20,77 +20,76 @@ __int64 __fastcall TaskbarLayoutPolicyManager::ValidateDefaultLayoutXML(
   _BYTE *v5; // rcx
   _BYTE *v6; // rdx
   void **v7; // rax
-  __int64 v8; // r8
-  unsigned int v9; // ebx
-  __int128 v11; // [rsp+20h] [rbp-38h] BYREF
-  __int128 v12; // [rsp+38h] [rbp-20h] BYREF
-  _BYTE *v13; // [rsp+48h] [rbp-10h]
+  unsigned int v8; // ebx
+  __int128 v10; // [rsp+20h] [rbp-38h] BYREF
+  __int128 v11; // [rsp+38h] [rbp-20h] BYREF
+  _BYTE *v12; // [rsp+48h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  unsigned int v15; // [rsp+60h] [rbp+8h]
+  unsigned int v14; // [rsp+60h] [rbp+8h]
 
+  v11 = 0LL;
   v12 = 0LL;
-  v13 = 0LL;
-  *(_QWORD *)&v11 = L"http://schemas.microsoft.com/Start/2014/StartLayout";
-  *((_QWORD *)&v11 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::StartLayoutSchema;
+  *(_QWORD *)&v10 = L"http://schemas.microsoft.com/Start/2014/StartLayout";
+  *((_QWORD *)&v10 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::StartLayoutSchema;
   try
   {
     std::vector<std::pair<unsigned short const *,unsigned short const *>>::_Emplace_reallocate<std::pair<unsigned short const *,unsigned short const *>>(
-      (const void **)&v12,
+      (const void **)&v11,
       0LL,
-      &v11);
-    *(_QWORD *)&v11 = L"http://schemas.microsoft.com/Start/2014/TaskbarLayout";
-    *((_QWORD *)&v11 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::TaskbarLayoutSchema;
-    v4 = *((_QWORD *)&v12 + 1);
-    v5 = v13;
-    if ( *((_BYTE **)&v12 + 1) == v13 )
+      &v10);
+    *(_QWORD *)&v10 = L"http://schemas.microsoft.com/Start/2014/TaskbarLayout";
+    *((_QWORD *)&v10 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::TaskbarLayoutSchema;
+    v4 = *((_QWORD *)&v11 + 1);
+    v5 = v12;
+    if ( *((_BYTE **)&v11 + 1) == v12 )
     {
       std::vector<std::pair<unsigned short const *,unsigned short const *>>::_Emplace_reallocate<std::pair<unsigned short const *,unsigned short const *>>(
-        (const void **)&v12,
-        *((_BYTE **)&v12 + 1),
-        &v11);
-      v5 = v13;
-      v6 = (_BYTE *)*((_QWORD *)&v12 + 1);
+        (const void **)&v11,
+        *((_BYTE **)&v11 + 1),
+        &v10);
+      v5 = v12;
+      v6 = (_BYTE *)*((_QWORD *)&v11 + 1);
     }
     else
     {
-      **((_OWORD **)&v12 + 1) = v11;
+      **((_OWORD **)&v11 + 1) = v10;
       v6 = (_BYTE *)(v4 + 16);
-      *((_QWORD *)&v12 + 1) = v6;
+      *((_QWORD *)&v11 + 1) = v6;
     }
-    *(_QWORD *)&v11 = L"http://schemas.microsoft.com/Start/2014/FullDefaultLayout";
-    *((_QWORD *)&v11 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::FullDefaultLayoutSchema;
+    *(_QWORD *)&v10 = L"http://schemas.microsoft.com/Start/2014/FullDefaultLayout";
+    *((_QWORD *)&v10 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::FullDefaultLayoutSchema;
     if ( v6 == v5 )
     {
       std::vector<std::pair<unsigned short const *,unsigned short const *>>::_Emplace_reallocate<std::pair<unsigned short const *,unsigned short const *>>(
-        (const void **)&v12,
+        (const void **)&v11,
         v6,
-        &v11);
+        &v10);
     }
     else
     {
-      *(_OWORD *)v6 = v11;
-      *((_QWORD *)&v12 + 1) = v6 + 16;
+      *(_OWORD *)v6 = v10;
+      *((_QWORD *)&v11 + 1) = v6 + 16;
     }
   }
   catch ( ... )
   {
-    v15 = wil::details::in1diag3::Return_CaughtException(
+    v14 = wil::details::in1diag3::Return_CaughtException(
             retaddr,
             (void *)0x2BE,
             (unsigned int)"pcshell\\twinui\\flexibletaskbarlayout\\lib\\taskbarlayoutpolicymanager.cpp",
             v3);
-    std::vector<winrt::Windows::Foundation::Rect>::~vector<winrt::Windows::Foundation::Rect>((__int64)&v12);
-    return v15;
+    std::vector<winrt::Windows::Foundation::Rect>::~vector<winrt::Windows::Foundation::Rect>((__int64)&v11);
+    return v14;
   }
   v7 = std::vector<std::pair<unsigned short const *,unsigned short const *>>::vector<std::pair<unsigned short const *,unsigned short const *>>(
-         (void **)&v11,
-         (__int64)&v12);
-  v9 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ValidateLayoutFile((__int64)v7, a2, v8);
-  if ( (_QWORD)v12 )
+         (void **)&v10,
+         (__int64)&v11);
+  v8 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ValidateLayoutFile((__int64)v7, a2);
+  if ( (_QWORD)v11 )
   {
     std::_Deallocate<16,0>(
-      (void *)v12,
-      (const struct std::nothrow_t *)((unsigned __int64)&v13[-v12] & 0xFFFFFFFFFFFFFFF0uLL));
+      (void *)v11,
+      (const struct std::nothrow_t *)((unsigned __int64)&v12[-v11] & 0xFFFFFFFFFFFFFFF0uLL));
   }
-  return v9;
+  return v8;
 }

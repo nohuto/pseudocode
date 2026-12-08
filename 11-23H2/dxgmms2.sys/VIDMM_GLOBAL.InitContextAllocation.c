@@ -47,7 +47,8 @@ __int64 __fastcall VIDMM_GLOBAL::InitContextAllocation(
   {
     *(_QWORD *)(WdLogNewEntry5_WdTrace(v11) + 24) = v9;
   }
-  if ( a3 && (v13 = VIDMM_GLOBAL::PageInOneAllocation((__int64)this, a2, 0LL, 0, a4, a5, 0, -1LL), v14 = v13, v13 < 0) )
+  if ( a3
+    && (v13 = VIDMM_GLOBAL::PageInOneAllocation((__int64)this, (__int64)a2, 0LL, 0, a4, a5, 0, -1LL), v14 = v13, v13 < 0) )
   {
     WdLogSingleEntry2(4LL, (__int64)a2, v13);
     return v14;

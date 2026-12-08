@@ -25,7 +25,7 @@ __int64 __fastcall CComponentTransform3D::SetRotationAxis(
   unsigned int v11; // [rsp+38h] [rbp-20h]
 
   v4 = 0;
-  D3DXVec3Normalize((struct D2DVector3 *)&v10, a3, (__int64)a3);
+  D3DXVec3Normalize((struct D2DVector3 *)&v10, a3);
   v5 = v11;
   v6 = *((_QWORD *)this + 24) - v10;
   if ( !v6 )

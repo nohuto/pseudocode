@@ -64,7 +64,7 @@ NTSTATUS NtGetNextThread(
   }
   result = ObpReferenceObjectByHandleWithTag(
              BugCheckParameter1,
-             0x400u,
+             1024,
              (__int64)PsProcessType,
              AccessMode,
              'nEsP',

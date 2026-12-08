@@ -88,7 +88,7 @@ void __fastcall BroadcastDVRComponent::GetSortedUniqueProcessList(HSTRING *a1, _
     (Windows::Internal::String *)v14,
     *((Windows::Internal::String **)&v14 + 1),
     (__int64)(*((_QWORD *)&v14 + 1) - v14) >> 3,
-    0LL);
+    0);
   v11 = (HSTRING *)*((_QWORD *)&v14 + 1);
   std::unique<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<Windows::Internal::String>>>,std::equal_to<void>>(
     &v17,

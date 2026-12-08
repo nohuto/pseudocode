@@ -62,7 +62,7 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
   ULONG_PTR v31; // rbx
   unsigned __int64 v32; // rax
   unsigned __int64 v33; // rax
-  unsigned __int64 v34; // r8
+  ULONG_PTR v34; // r8
   __int64 v35; // r10
   __int64 v36; // r9
   int TopologyIdForProcessor; // eax
@@ -257,13 +257,13 @@ void __fastcall KiInitializeKernel(struct _KPROCESS *a1, __int64 a2, __int64 a3,
     }
     if ( (_BYTE)v26 == 2 && a4->CpuType == 6 && a4->CpuModel == 23 && a4->CpuStepping == 10 )
     {
-      KeGetTopologyIdForProcessor((__int64)a4, 4, v34);
+      KeGetTopologyIdForProcessor((__int64)a4, 4);
       v36 = 0LL;
       if ( (_DWORD)KeNumberProcessors_0 )
       {
         while ( 1 )
         {
-          TopologyIdForProcessor = KeGetTopologyIdForProcessor(KiProcessorBlock[v36], 4, v34);
+          TopologyIdForProcessor = KeGetTopologyIdForProcessor(KiProcessorBlock[v36], 4);
           if ( v40 == TopologyIdForProcessor )
           {
             break;

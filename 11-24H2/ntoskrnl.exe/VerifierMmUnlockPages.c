@@ -34,11 +34,11 @@ __int64 __fastcall VerifierMmUnlockPages(ULONG_PTR BugCheckParameter2)
   }
   if ( (v3 & 1) != 0 && _bittest(&MmVerifierData, 0xCu) )
   {
-    ViTargetAddToCounter(retaddr, 200LL, 0xD0u, -(__int64)*(unsigned int *)(BugCheckParameter2 + 40));
+    ViTargetAddToCounter(retaddr, 0xC8u, 0xD0u, -(__int64)*(unsigned int *)(BugCheckParameter2 + 40));
   }
   if ( _bittest(&MmVerifierData, 0xCu) )
   {
-    ViTargetAddToCounter(retaddr, 184LL, 0xC0u, -(__int64)*(unsigned int *)(BugCheckParameter2 + 40));
+    ViTargetAddToCounter(retaddr, 0xB8u, 0xC0u, -(__int64)*(unsigned int *)(BugCheckParameter2 + 40));
   }
   return guard_dispatch_icall_no_overrides(BugCheckParameter2);
 }

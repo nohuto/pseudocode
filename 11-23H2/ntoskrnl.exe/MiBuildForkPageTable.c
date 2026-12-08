@@ -16,7 +16,13 @@
  *     MiWritePteShadow
  */
 
-char __fastcall MiBuildForkPageTable(__int64 a1, __int64 a2, unsigned __int64 a3, __int64 *a4, __int64 a5, int a6)
+char __fastcall MiBuildForkPageTable(
+        __int64 a1,
+        __int64 a2,
+        unsigned __int64 a3,
+        unsigned __int64 *a4,
+        __int64 a5,
+        int a6)
 {
   __int64 v10; // rsi
   __int64 v11; // rdi
@@ -28,7 +34,7 @@ char __fastcall MiBuildForkPageTable(__int64 a1, __int64 a2, unsigned __int64 a3
   _DWORD *SchedulerAssist; // r9
   int v18; // eax
   bool v19; // zf
-  __int64 v20; // rbx
+  unsigned __int64 v20; // rbx
   int v21; // esi
   struct _KTHREAD *CurrentThread; // rax
 
@@ -154,7 +160,7 @@ LABEL_33:
   *a4 = v20;
   if ( v21 )
   {
-    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)a4, v20);
+    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)a4);
   }
   return (char)CurrentThread;
 }

@@ -25,28 +25,27 @@
 
 unsigned __int64 __fastcall PspThreadDelete(ULONG_PTR BugCheckParameter2)
 {
-  __int64 v2; // r8
+  ULONG_PTR v2; // r9
   ULONG_PTR v3; // r9
-  ULONG_PTR v4; // r9
   struct _KTHREAD *CurrentThread; // r12
-  _QWORD *v6; // rax
-  void *v7; // rcx
+  _QWORD *v5; // rax
+  void *v6; // rcx
   unsigned __int64 result; // rax
-  __int64 v9; // rcx
-  __int64 v10; // rdx
-  unsigned __int64 v11; // r8
-  __int64 *v12; // rdx
-  __int64 v13; // r9
-  __int64 v14; // r10
-  int v15; // r9d
-  _QWORD *v16; // r8
-  const char *v17; // rax
+  __int64 v8; // rcx
+  __int64 v9; // rdx
+  unsigned __int64 v10; // r8
+  __int64 *v11; // rdx
+  __int64 v12; // r9
+  __int64 v13; // r10
+  int v14; // r9d
+  _QWORD *v15; // r8
+  const char *v16; // rax
+  __int64 v17; // rax
   __int64 v18; // rax
-  __int64 v19; // rax
-  unsigned __int64 *v20; // rsi
-  __int64 *v21; // r14
-  __int64 *v22; // rcx
-  __int64 **v23; // rax
+  unsigned __int64 *v19; // rsi
+  __int64 *v20; // r14
+  __int64 *v21; // rcx
+  __int64 **v22; // rax
 
   KeCleanupThreadState(BugCheckParameter2);
   if ( *(_DWORD *)(BugCheckParameter2 + 1452) )
@@ -65,15 +64,15 @@ unsigned __int64 __fastcall PspThreadDelete(ULONG_PTR BugCheckParameter2)
   {
     KeBugCheckEx(0x13Cu, BugCheckParameter2, *(unsigned int *)(BugCheckParameter2 + 1448), 2uLL, 0LL);
   }
-  v3 = *(_QWORD *)(BugCheckParameter2 + 1656);
-  if ( v3 != BugCheckParameter2 + 1656 )
+  v2 = *(_QWORD *)(BugCheckParameter2 + 1656);
+  if ( v2 != BugCheckParameter2 + 1656 )
   {
-    KeBugCheckEx(0x1C6u, 0x14uLL, BugCheckParameter2, v3, 0LL);
+    KeBugCheckEx(0x1C6u, 0x14uLL, BugCheckParameter2, v2, 0LL);
   }
-  v4 = *(_QWORD *)(BugCheckParameter2 + 1680);
-  if ( v4 != BugCheckParameter2 + 1680 )
+  v3 = *(_QWORD *)(BugCheckParameter2 + 1680);
+  if ( v3 != BugCheckParameter2 + 1680 )
   {
-    KeBugCheckEx(0x1C6u, 0x15uLL, BugCheckParameter2, v4, 0LL);
+    KeBugCheckEx(0x1C6u, 0x15uLL, BugCheckParameter2, v3, 0LL);
   }
   if ( *(_QWORD *)(BugCheckParameter2 + 40) )
   {
@@ -86,78 +85,78 @@ unsigned __int64 __fastcall PspThreadDelete(ULONG_PTR BugCheckParameter2)
   if ( *(_QWORD *)(BugCheckParameter2 + 1232) )
   {
     --CurrentThread->KernelApcDisable;
-    v6 = (_QWORD *)ExMapHandleToPointer((unsigned int *)PspCidTable, *(_QWORD *)(BugCheckParameter2 + 1232), v2);
-    if ( !v6 )
+    v5 = (_QWORD *)ExMapHandleToPointer((unsigned int *)PspCidTable, *(_QWORD *)(BugCheckParameter2 + 1232));
+    if ( !v5 )
     {
       KeBugCheck(0x17u);
     }
-    ExDestroyHandle(PspCidTable, *(_QWORD *)(BugCheckParameter2 + 1232), v6);
+    ExDestroyHandle(PspCidTable, *(_QWORD *)(BugCheckParameter2 + 1232), v5);
     KeLeaveCriticalRegionThread((__int64)CurrentThread);
   }
   PspDeleteThreadSecurity(BugCheckParameter2);
-  v7 = *(void **)(BugCheckParameter2 + 1632);
-  if ( v7 )
+  v6 = *(void **)(BugCheckParameter2 + 1632);
+  if ( v6 )
   {
-    ExFreePoolWithTag(v7, 'mNhT');
+    ExFreePoolWithTag(v6, 'mNhT');
   }
-  LOBYTE(v7) = 1;
-  result = KiQueryUnbiasedInterruptTime((__int64)v7);
+  LOBYTE(v6) = 1;
+  result = KiQueryUnbiasedInterruptTime((__int64)v6);
   if ( result >= qword_140C64BC0 )
   {
-    v10 = qword_140C64BB0;
+    v9 = qword_140C64BB0;
     if ( qword_140C64BB0 )
     {
       if ( (_DWORD)qword_140C64BC8 )
       {
-        v11 = 0LL;
-        v12 = ObpObjectTypes;
-        v13 = (unsigned int)qword_140C64BC8;
+        v10 = 0LL;
+        v11 = ObpObjectTypes;
+        v12 = (unsigned int)qword_140C64BC8;
         do
         {
-          v14 = *v12;
-          if ( ((*(unsigned __int8 *)(*v12 + 66) >> 6) & 1) != _bittest64(qword_140C64BD0, v11) && !qword_140C64B80 )
+          v13 = *v11;
+          if ( ((*(unsigned __int8 *)(*v11 + 66) >> 6) & 1) != _bittest64(qword_140C64BD0, v10) && !qword_140C64B80 )
           {
             qword_140C64B80 = (unsigned int)__ROL4__(1207959560, 133);
             xmmword_140C64B88 = 0LL;
             qword_140C64B98 = 268LL;
-            qword_140C64BA0 = v14;
+            qword_140C64BA0 = v13;
           }
+          ++v10;
           ++v11;
-          ++v12;
-          --v13;
+          --v12;
         }
-        while ( v13 );
-        v10 = qword_140C64BB0;
+        while ( v12 );
+        v9 = qword_140C64BB0;
       }
-      v15 = 64;
-      v16 = (_QWORD *)(qword_140C64BF0 + 112);
-      v17 = (const char *)(qword_140C64BF0 + 112);
+      v14 = 64;
+      v15 = (_QWORD *)(qword_140C64BF0 + 112);
+      v16 = (const char *)(qword_140C64BF0 + 112);
       if ( qword_140C64BF0 + 112 < (unsigned __int64)(qword_140C64BF0 + 176) )
       {
         do
         {
-          _mm_prefetch(v17, 0);
-          v17 += 64;
+          _mm_prefetch(v16, 0);
+          v16 += 64;
         }
-        while ( (unsigned __int64)v17 < qword_140C64BF0 + 176 );
+        while ( (unsigned __int64)v16 < qword_140C64BF0 + 176 );
       }
-      v18 = 8LL;
+      v17 = 8LL;
       do
       {
-        v9 = (unsigned int)qword_140C64BB8;
-        v10 = __ROR8__(v10 - *v16++, qword_140C64BB8);
-        v15 -= 8;
-        --v18;
+        v8 = (unsigned int)qword_140C64BB8;
+        v9 = __ROR8__(v9 - *v15++, qword_140C64BB8);
+        v14 -= 8;
+        --v17;
       }
-      while ( v18 );
-      for ( ; v15; --v15 )
+      while ( v17 );
+      for ( ; v14; --v14 )
       {
-        v19 = *(unsigned __int8 *)v16;
-        v9 = (unsigned int)qword_140C64BB8;
-        v16 = (_QWORD *)((char *)v16 + 1);
-        v10 = __ROR8__(v10 - v19, qword_140C64BB8);
+        v18 = *(unsigned __int8 *)v15;
+        v8 = (unsigned int)qword_140C64BB8;
+        v15 = (_QWORD *)((char *)v15 + 1);
+        v9 = __ROR8__(v9 - v18, qword_140C64BB8);
       }
-      if ( qword_140C64BF8 != v10 )
+      if ( qword_140C64BF8 != v9 )
       {
         if ( qword_140C64B80 )
         {
@@ -172,8 +171,8 @@ unsigned __int64 __fastcall PspThreadDelete(ULONG_PTR BugCheckParameter2)
     if ( !qword_140C64B80 )
     {
 LABEL_31:
-      LOBYTE(v9) = 1;
-      result = KiQueryUnbiasedInterruptTime(v9) + 41929663 * (__rdtsc() >> 4) % 0x12A05F2000LL + 288000000000LL;
+      LOBYTE(v8) = 1;
+      result = KiQueryUnbiasedInterruptTime(v8) + 41929663 * (__rdtsc() >> 4) % 0x12A05F2000LL + 288000000000LL;
       qword_140C64BC0 = result;
       goto LABEL_32;
     }
@@ -187,42 +186,42 @@ LABEL_46:
     goto LABEL_31;
   }
 LABEL_32:
-  v20 = *(unsigned __int64 **)(BugCheckParameter2 + 544);
-  if ( v20 )
+  v19 = *(unsigned __int64 **)(BugCheckParameter2 + 544);
+  if ( v19 )
   {
-    v21 = (__int64 *)(BugCheckParameter2 + 1336);
+    v20 = (__int64 *)(BugCheckParameter2 + 1336);
     if ( *(_QWORD *)(BugCheckParameter2 + 1336) )
     {
       --CurrentThread->KernelApcDisable;
-      ExAcquirePushLockExclusiveEx(v20 + 135, 0);
-      ExAcquirePushLockExclusiveEx(v20 + 268, 0);
+      ExAcquirePushLockExclusiveEx(v19 + 135, 0);
+      ExAcquirePushLockExclusiveEx(v19 + 268, 0);
       KeFoldProcessStatisticsThread(BugCheckParameter2);
-      v22 = (__int64 *)*v21;
-      if ( *(__int64 **)(*v21 + 8) != v21 || (v23 = *(__int64 ***)(BugCheckParameter2 + 1344), *v23 != v21) )
+      v21 = (__int64 *)*v20;
+      if ( *(__int64 **)(*v20 + 8) != v20 || (v22 = *(__int64 ***)(BugCheckParameter2 + 1344), *v22 != v20) )
       {
         __fastfail(3u);
       }
-      *v23 = v22;
-      v22[1] = (__int64)v23;
-      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v20 + 268, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      *v22 = v21;
+      v21[1] = (__int64)v22;
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v19 + 268, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v20 + 268);
+        ExfTryToWakePushLock((volatile signed __int64 *)v19 + 268);
       }
-      KeAbPostRelease((ULONG_PTR)(v20 + 268));
-      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v20 + 135, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+      KeAbPostRelease((ULONG_PTR)(v19 + 268));
+      if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v19 + 135, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
       {
-        ExfTryToWakePushLock((volatile signed __int64 *)v20 + 135);
+        ExfTryToWakePushLock((volatile signed __int64 *)v19 + 135);
       }
-      KeAbPostRelease((ULONG_PTR)(v20 + 135));
+      KeAbPostRelease((ULONG_PTR)(v19 + 135));
       result = (unsigned __int64)KeLeaveCriticalRegionThread((__int64)CurrentThread);
     }
     if ( (*(_DWORD *)(BugCheckParameter2 + 1376) & 0x100000) != 0 )
     {
       result = ((__int64 (__fastcall *)(ULONG_PTR))xmmword_140C381B0)(BugCheckParameter2);
     }
-    if ( v20 != PsIdleProcess )
+    if ( v19 != PsIdleProcess )
     {
-      return ObfDereferenceObjectWithTag(v20, 'rCsP');
+      return ObfDereferenceObjectWithTag(v19, 'rCsP');
     }
   }
   return result;

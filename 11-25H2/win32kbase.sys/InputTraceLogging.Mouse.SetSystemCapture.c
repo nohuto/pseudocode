@@ -11,56 +11,56 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall InputTraceLogging::Mouse::SetSystemCapture(const struct CInputDest *a1, __int64 a2, __int64 a3)
+void __fastcall InputTraceLogging::Mouse::SetSystemCapture(const struct CInputDest *a1)
 {
-  CInputDest *v3; // r9
-  CInputDest *v4; // rcx
+  CInputDest *v1; // r9
+  CInputDest *v2; // rcx
   struct tagWND *UserWindow; // rax
-  __int64 v6; // r8
+  __int64 v4; // r8
   __int64 WindowDetails; // rax
-  __int128 v8; // xmm1
-  __int64 v9; // r8
-  __int64 v10; // r9
-  int v11; // [rsp+60h] [rbp-19h] BYREF
-  __int128 v12; // [rsp+68h] [rbp-11h] BYREF
-  const WCHAR *v13; // [rsp+78h] [rbp-1h] BYREF
-  __int128 v14; // [rsp+80h] [rbp+7h]
-  __int128 v15; // [rsp+90h] [rbp+17h]
-  __int64 v16; // [rsp+A0h] [rbp+27h]
-  _BYTE v17[40]; // [rsp+A8h] [rbp+2Fh] BYREF
-  int v18; // [rsp+E8h] [rbp+6Fh] BYREF
-  int v19; // [rsp+F0h] [rbp+77h] BYREF
-  int v20; // [rsp+F8h] [rbp+7Fh] BYREF
+  __int128 v6; // xmm1
+  __int64 v7; // r8
+  __int64 v8; // r9
+  int v9; // [rsp+60h] [rbp-19h] BYREF
+  __int128 v10; // [rsp+68h] [rbp-11h] BYREF
+  const WCHAR *v11; // [rsp+78h] [rbp-1h] BYREF
+  __int128 v12; // [rsp+80h] [rbp+7h]
+  __int128 v13; // [rsp+90h] [rbp+17h]
+  __int64 v14; // [rsp+A0h] [rbp+27h]
+  _BYTE v15[40]; // [rsp+A8h] [rbp+2Fh] BYREF
+  int v16; // [rsp+E8h] [rbp+6Fh] BYREF
+  int v17; // [rsp+F0h] [rbp+77h] BYREF
+  int v18; // [rsp+F8h] [rbp+7Fh] BYREF
 
-  if ( InputTraceLogging::Enabled(64, 0, a3, a1) )
+  if ( InputTraceLogging::Enabled(64, 0) )
   {
-    CInputDest::GetBaseWindow(v3);
-    UserWindow = CInputDest::GetUserWindow(v4);
-    WindowDetails = InputTraceLogging::GetWindowDetails((__int64)v17, (__int64)UserWindow, v6);
-    v8 = *(_OWORD *)(WindowDetails + 16);
-    v14 = *(_OWORD *)WindowDetails;
-    v16 = *(_QWORD *)(WindowDetails + 32);
-    v15 = v8;
+    CInputDest::GetBaseWindow(v1);
+    UserWindow = CInputDest::GetUserWindow(v2);
+    WindowDetails = InputTraceLogging::GetWindowDetails((__int64)v15, (__int64)UserWindow, v4);
+    v6 = *(_OWORD *)(WindowDetails + 16);
+    v12 = *(_OWORD *)WindowDetails;
+    v14 = *(_QWORD *)(WindowDetails + 32);
+    v13 = v6;
     if ( (unsigned int)dword_1402ADF38 > 4 && tlgKeywordOn((__int64)&dword_1402ADF38, 64LL) )
     {
-      v12 = v14;
-      v18 = HIDWORD(v16);
-      v19 = v16;
-      v20 = HIDWORD(v15);
-      v13 = (const WCHAR *)v15;
-      v11 = DWORD2(v15);
+      v10 = v12;
+      v16 = HIDWORD(v14);
+      v17 = v14;
+      v18 = HIDWORD(v13);
+      v11 = (const WCHAR *)v13;
+      v9 = DWORD2(v13);
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
         (__int64)&dword_1402ADF38,
         byte_14028F4B2,
-        v9,
-        v10,
-        &v13,
-        (__int64)&v11,
-        (__int64)&v20,
-        (__int64)&v19,
+        v7,
+        v8,
+        &v11,
+        (__int64)&v9,
         (__int64)&v18,
-        (const WCHAR **)&v12 + 1,
-        (void **)&v12);
+        (__int64)&v17,
+        (__int64)&v16,
+        (const WCHAR **)&v10 + 1,
+        (void **)&v10);
     }
   }
 }

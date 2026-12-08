@@ -25,10 +25,7 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,
   __int64 v10; // rcx
   _QWORD v12[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v5 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(
-                                  a3,
-                                  a2,
-                                  2LL * *(_QWORD *)(a3 + 16));
+  v5 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
   appended = std::_Fnv1a_append_bytes(v6, v5, v7);
   v10 = std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Find_last<std::wstring>(
           a1,

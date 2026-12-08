@@ -11,7 +11,7 @@
  *     UserSessionSwitchLeaveCrit
  */
 
-__int64 __fastcall NtUserSetInputServiceState(int a1, unsigned int a2)
+__int64 __fastcall NtUserSetInputServiceState(int a1, int a2)
 {
   struct tagTHREADINFO *v4; // rax
   __int64 v5; // rdx
@@ -22,8 +22,7 @@ __int64 __fastcall NtUserSetInputServiceState(int a1, unsigned int a2)
   __int64 *v10; // rdi
   struct tagTHREADINFO *v11; // rax
   __int64 v12; // rcx
-  __int64 v13; // r9
-  __int64 v15; // rax
+  __int64 v14; // rax
 
   v4 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterCritInternal(0);
   v8 = 0LL;
@@ -48,9 +47,9 @@ __int64 __fastcall NtUserSetInputServiceState(int a1, unsigned int a2)
           }
           gpSharedUserCritDeferredUnlockListHead = (struct tagKERNELHANDLETABLEENTRY *)*((_QWORD *)gpSharedUserCritDeferredUnlockListHead
                                                                                        + 2);
-          v15 = *v10;
+          v14 = *v10;
           v10[2] = 0LL;
-          if ( !*(_DWORD *)(v15 + 8) )
+          if ( !*(_DWORD *)(v14 + 8) )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 4237);
           }
@@ -76,7 +75,7 @@ LABEL_13:
   {
     if ( (*((_DWORD *)v11 + 320) & 0x10000000) != 0 )
     {
-      HandleDeferredInput((__int64)v11, a1, a2, v13);
+      HandleDeferredInput((__int64)v11, a1, a2);
     }
     goto LABEL_13;
   }

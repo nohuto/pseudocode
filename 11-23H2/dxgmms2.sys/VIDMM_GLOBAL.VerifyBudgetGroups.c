@@ -58,15 +58,7 @@ LABEL_13:
   if ( !VIDMM_GLOBAL::VerifySegmentSetAtLeastOneInMask(this, a2, a3, 1572864, 0LL) )
   {
     WdLogSingleEntry1(1LL, 13060LL);
-    DxgkLogInternalTriageEvent(
-      v16,
-      0x40000LL,
-      v17,
-      (__int64)L"An allocation specifies budget and non-budget segments in its supported segment set.",
-      13060LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v16, 0x40000LL, v17);
     return 0;
   }
 LABEL_9:

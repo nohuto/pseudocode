@@ -18,12 +18,10 @@ __int64 __fastcall OffsetWindow(struct tagWND *a1, __int64 a2, __int64 a3)
   HRGN ExplicitClipRgn; // rax
   __int64 result; // rax
   __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rcx
+  __int64 v10; // rcx
   __int64 UserSessionState; // rax
-  __int64 v14; // r8
-  struct tagPOINT v15; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v12; // r8
+  struct tagPOINT v13; // [rsp+70h] [rbp+8h] BYREF
 
   v4 = a3;
   v5 = a2;
@@ -54,17 +52,17 @@ __int64 __fastcall OffsetWindow(struct tagWND *a1, __int64 a2, __int64 a3)
       result = DwmChildRectChange(a1);
     }
   }
-  v12 = *((_QWORD *)a1 + 5);
-  if ( (*(_BYTE *)(v12 + 26) & 8) != 0 )
+  v10 = *((_QWORD *)a1 + 5);
+  if ( (*(_BYTE *)(v10 + 26) & 8) != 0 )
   {
-    v15 = *(struct tagPOINT *)(v12 + 88);
-    UserSessionState = W32GetUserSessionState(v12, v9, v10, v11);
+    v13 = *(struct tagPOINT *)(v10 + 88);
+    UserSessionState = W32GetUserSessionState(v10, v9);
     return UpdateSprite(
              *(HDEV *)(*(_QWORD *)(UserSessionState + 58104) + 40LL),
              a1,
-             v14,
+             v12,
              0LL,
-             &v15,
+             &v13,
              0LL,
              0LL,
              0LL,

@@ -244,7 +244,7 @@ LABEL_14:
         }
         if ( *(_QWORD *)(v16 + 1568) )
         {
-          EtwpInvokeEventCallback(v16, (__int64)&v53, 0LL, 0LL);
+          EtwpInvokeEventCallback(v16, (__int64)&v53, 0LL);
         }
         v30 = v53;
         v31 = (signed __int64 *)*((_QWORD *)&v53 + 1);

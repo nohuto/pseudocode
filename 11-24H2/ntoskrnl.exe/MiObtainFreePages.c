@@ -26,7 +26,7 @@ void __fastcall MiObtainFreePages(__int64 a1)
     if ( PsReferencePartitionSafe(v3) )
     {
       CcNotifyWriteBehindEx(1, v3);
-      PsDereferencePartition(v3, 1716481357LL);
+      PsDereferencePartition(v3);
     }
     if ( *(_QWORD *)(a1 + 19392) - *(_QWORD *)(a1 + 19616) >= 0x10uLL )
     {

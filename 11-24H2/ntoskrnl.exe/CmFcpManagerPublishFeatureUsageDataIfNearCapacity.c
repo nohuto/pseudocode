@@ -45,7 +45,7 @@ void __fastcall CmFcpManagerPublishFeatureUsageDataIfNearCapacity(__int64 a1)
     {
       goto LABEL_14;
     }
-    v9 = KeAbPreAcquire(a1 + 1544, 0LL, 1LL);
+    v9 = KeAbPreAcquire(a1 + 1544, 0LL);
     if ( !_interlockedbittestandset64((volatile signed __int32 *)(a1 + 1544), 0LL) )
     {
       if ( v9 )
@@ -71,7 +71,7 @@ LABEL_20:
       KeAbPostReleaseEx(a1 + 1544, (ULONG_PTR)v9);
     }
     RtlReleaseSwapReference(v2, v4);
-    v10 = KeAbPreAcquire(a1 + 1544, 0LL, 0LL);
+    v10 = KeAbPreAcquire(a1 + 1544, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 1544), 0LL) )
     {

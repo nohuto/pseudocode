@@ -32,7 +32,7 @@ void __fastcall VfCheckPageProtection(unsigned int a1, ULONG_PTR a2)
     VfReportIssueWithOptions(0xC4u, 0x2001uLL, a2, a1, 0LL, byte_140C0DDAC);
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(a2, 284LL);
+      ViTargetIncrementCounter(a2, 0x11Cu);
     }
     _InterlockedIncrement(&dword_140C139BC);
   }

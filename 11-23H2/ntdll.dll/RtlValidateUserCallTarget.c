@@ -13,28 +13,27 @@ void RtlValidateUserCallTarget(PVOID Address, PULONG Flags)
 {
   char v3; // di
   int v4; // eax
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  int v7; // r8d
+  int v5; // r8d
+  int v6; // eax
+  int v7; // eax
   int v8; // eax
-  int v9; // eax
 
   v3 = (char)Address;
   v4 = CfgAddressToBitState((unsigned __int64)Address, (const signed __int64 *)qword_18019C3C8);
-  v7 = 0;
+  v5 = 0;
   if ( v4 )
   {
-    v8 = v4 - 1;
-    if ( !v8 )
+    v6 = v4 - 1;
+    if ( !v6 )
     {
-      LOBYTE(v7) = (v3 & 0xF) == 0;
-      *Flags = (v7 ^ 1) + 1;
+      LOBYTE(v5) = (v3 & 0xF) == 0;
+      *Flags = (v5 ^ 1) + 1;
       return;
     }
-    v9 = v8 - 1;
-    if ( v9 )
+    v7 = v6 - 1;
+    if ( v7 )
     {
-      if ( v9 == 1 )
+      if ( v7 == 1 )
       {
         *Flags = 8;
         return;
@@ -42,7 +41,8 @@ void RtlValidateUserCallTarget(PVOID Address, PULONG Flags)
     }
     else
     {
-      if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(v6, v5, 0LL) )
+      LOBYTE(v8) = LdrControlFlowGuardEnforcedWithExportSuppression();
+      if ( v8 )
       {
         *Flags = 16;
         return;

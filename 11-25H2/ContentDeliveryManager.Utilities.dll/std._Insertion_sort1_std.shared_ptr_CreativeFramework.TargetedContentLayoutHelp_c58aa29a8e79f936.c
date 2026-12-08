@@ -14,66 +14,63 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall std::_Insertion_sort1<std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item> *,CreativeFramework::TargetedContentLayoutHelpers::less_than_rank,std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item>>(
         __int64 *a1,
-        __int64 *a2,
-        __int64 a3)
+        __int64 *a2)
 {
-  __int64 *v5; // rbx
-  __int64 *v6; // rsi
+  __int64 *v4; // rbx
+  __int64 *v5; // rsi
+  __int64 v6; // rcx
   __int64 v7; // rcx
-  __int64 v8; // rcx
-  __int64 *v9; // rcx
-  __int64 *v10; // r14
+  __int64 *v8; // rcx
+  __int64 *v9; // r14
   __int64 *i; // r8
-  char v12; // al
-  __int64 *v13; // r9
-  __int64 v14; // [rsp+20h] [rbp-18h] BYREF
-  std::_Ref_count_base *v15; // [rsp+28h] [rbp-10h]
+  char v11; // al
+  __int64 *v12; // r9
+  __int64 v13; // [rsp+20h] [rbp-18h] BYREF
+  std::_Ref_count_base *v14; // [rsp+28h] [rbp-10h]
 
   if ( a1 != a2 )
   {
-    v5 = a1 + 2;
+    v4 = a1 + 2;
     if ( a1 + 2 != a2 )
     {
-      v6 = a1;
+      v5 = a1;
       do
       {
         std::shared_ptr<ContentDeliveryManager::Background::CorrelationVectorWrapper>::shared_ptr<ContentDeliveryManager::Background::CorrelationVectorWrapper>(
-          &v14,
-          v5,
-          a3,
-          v5);
-        if ( CreativeFramework::TargetedContentLayoutHelpers::less_than_rank::operator()(v7, &v14, a1) )
+          &v13,
+          v4);
+        if ( CreativeFramework::TargetedContentLayoutHelpers::less_than_rank::operator()(v6, &v13, a1) )
         {
           std::_Move_backward<std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item> *,std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item> *>(
             a1,
-            v5,
-            v6 + 4);
-          v9 = a1;
+            v4,
+            v5 + 4);
+          v8 = a1;
         }
         else
         {
-          v10 = v6;
-          for ( i = v6; ; i = v10 )
+          v9 = v5;
+          for ( i = v5; ; i = v9 )
           {
-            v12 = CreativeFramework::TargetedContentLayoutHelpers::less_than_rank::operator()(v8, &v14, i);
-            v9 = v13;
-            if ( !v12 )
+            v11 = CreativeFramework::TargetedContentLayoutHelpers::less_than_rank::operator()(v7, &v13, i);
+            v8 = v12;
+            if ( !v11 )
             {
               break;
             }
-            std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item>::operator=(v13, v10);
-            v10 -= 2;
+            std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item>::operator=(v12, v9);
+            v9 -= 2;
           }
         }
-        std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item>::operator=(v9, &v14);
-        if ( v15 )
+        std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item>::operator=(v8, &v13);
+        if ( v14 )
         {
-          std::_Ref_count_base::_Decref(v15);
+          std::_Ref_count_base::_Decref(v14);
         }
+        v4 += 2;
         v5 += 2;
-        v6 += 2;
       }
-      while ( v5 != a2 );
+      while ( v4 != a2 );
     }
   }
 }

@@ -27,7 +27,7 @@ void __fastcall PopDirectedDripsStartDisengageTimer(int a1)
   v8[0] = 0LL;
   v2 = KeAcquireSpinLockRaiseToDpc(v1 + 1);
   v8[1] = -1LL;
-  if ( !KeCancelTimer2((__int64)(v1 + 3), 0LL) && ++*((_DWORD *)v1 + 5) == 1 )
+  if ( !KeCancelTimer2((__int64)(v1 + 3)) && ++*((_DWORD *)v1 + 5) == 1 )
   {
     PopDirectedDripsSetDisengageReason(*(_DWORD *)v1);
   }

@@ -20,51 +20,47 @@ char __fastcall std::_Lookup_equiv<unsigned short,std::regex_traits<unsigned sho
         __int64 *a3)
 {
   char v5; // bl
-  __int64 v6; // r8
-  __int64 v7; // r9
-  _QWORD *v8; // rax
+  _QWORD *v6; // rax
   __int128 *p_Src; // r8
-  _QWORD *v10; // rax
+  _QWORD *v8; // rax
   unsigned int i; // esi
-  __int64 v12; // r8
-  __int64 v13; // r9
-  _QWORD *v14; // rax
-  __int128 *v15; // r8
-  _QWORD *v16; // rax
-  __int128 *v17; // r8
-  __int128 *v18; // rcx
-  __int64 v20; // [rsp+20h] [rbp-29h] BYREF
+  _QWORD *v10; // rax
+  __int128 *v11; // r8
+  _QWORD *v12; // rax
+  __int128 *v13; // r8
+  __int128 *v14; // rcx
+  __int64 v16; // [rsp+20h] [rbp-29h] BYREF
   __int128 Src; // [rsp+28h] [rbp-21h] BYREF
-  __int64 v22; // [rsp+38h] [rbp-11h]
-  unsigned __int64 v23; // [rsp+40h] [rbp-9h]
-  __int128 v24; // [rsp+48h] [rbp-1h] BYREF
-  __int64 v25; // [rsp+58h] [rbp+Fh]
-  unsigned __int64 v26; // [rsp+60h] [rbp+17h]
-  void *v27[4]; // [rsp+68h] [rbp+1Fh] BYREF
+  __int64 v18; // [rsp+38h] [rbp-11h]
+  unsigned __int64 v19; // [rsp+40h] [rbp-9h]
+  __int128 v20; // [rsp+48h] [rbp-1h] BYREF
+  __int64 v21; // [rsp+58h] [rbp+Fh]
+  unsigned __int64 v22; // [rsp+60h] [rbp+17h]
+  void *v23[4]; // [rsp+68h] [rbp+1Fh] BYREF
 
-  v24 = 0LL;
+  v20 = 0LL;
   v5 = 0;
-  v25 = 0LL;
-  v26 = 7LL;
-  LOWORD(v24) = 0;
+  v21 = 0LL;
+  v22 = 7LL;
+  LOWORD(v20) = 0;
   Src = 0LL;
-  v22 = 0LL;
-  v23 = 7LL;
+  v18 = 0LL;
+  v19 = 7LL;
   LOWORD(Src) = 0;
   std::wstring::push_back((void **)&Src, a1);
-  v8 = std::wstring::end(&Src, &v20, v6, v7);
+  v6 = std::wstring::end(&Src, &v16);
   p_Src = &Src;
-  if ( v23 > 7 )
+  if ( v19 > 7 )
   {
     p_Src = (__int128 *)Src;
   }
-  v10 = std::_Regex_traits<unsigned short>::transform_primary<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(
-          a3,
-          v27,
-          p_Src,
-          (_BYTE *)*v8);
-  std::wstring::operator=((__int64)&Src, (__int64)v10);
-  std::wstring::_Tidy_deallocate(v27);
+  v8 = std::_Regex_traits<unsigned short>::transform_primary<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(
+         a3,
+         v23,
+         p_Src,
+         (_BYTE *)*v6);
+  std::wstring::operator=((__int64)&Src, (__int64)v8);
+  std::wstring::_Tidy_deallocate(v23);
 LABEL_4:
   if ( a2 )
   {
@@ -75,31 +71,31 @@ LABEL_4:
         a2 = (unsigned int *)*((_QWORD *)a2 + 3);
         goto LABEL_4;
       }
-      std::wstring::assign((char *)&v24, (const void *)(*((_QWORD *)a2 + 2) + 2LL * i), *a2);
-      v14 = std::wstring::end(&v24, &v20, v12, v13);
-      v15 = &v24;
-      if ( v26 > 7 )
+      std::wstring::assign((char *)&v20, (const void *)(*((_QWORD *)a2 + 2) + 2LL * i), *a2);
+      v10 = std::wstring::end(&v20, &v16);
+      v11 = &v20;
+      if ( v22 > 7 )
       {
-        v15 = (__int128 *)v24;
+        v11 = (__int128 *)v20;
       }
-      v16 = std::_Regex_traits<unsigned short>::transform_primary<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(
+      v12 = std::_Regex_traits<unsigned short>::transform_primary<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(
               a3,
-              v27,
-              v15,
-              (_BYTE *)*v14);
-      std::wstring::operator=((__int64)&v24, (__int64)v16);
-      std::wstring::_Tidy_deallocate(v27);
-      v17 = &Src;
-      if ( v23 > 7 )
+              v23,
+              v11,
+              (_BYTE *)*v10);
+      std::wstring::operator=((__int64)&v20, (__int64)v12);
+      std::wstring::_Tidy_deallocate(v23);
+      v13 = &Src;
+      if ( v19 > 7 )
       {
-        v17 = (__int128 *)Src;
+        v13 = (__int128 *)Src;
       }
-      v18 = &v24;
-      if ( v26 > 7 )
+      v14 = &v20;
+      if ( v22 > 7 )
       {
-        v18 = (__int128 *)v24;
+        v14 = (__int128 *)v20;
       }
-      if ( std::_Traits_equal<std::char_traits<unsigned short>>((__int64)v18, v25, v17, v22) )
+      if ( std::_Traits_equal<std::char_traits<unsigned short>>((__int64)v14, v21, v13, v18) )
       {
         break;
       }
@@ -107,6 +103,6 @@ LABEL_4:
     v5 = 1;
   }
   std::wstring::_Tidy_deallocate((void **)&Src);
-  std::wstring::_Tidy_deallocate((void **)&v24);
+  std::wstring::_Tidy_deallocate((void **)&v20);
   return v5;
 }

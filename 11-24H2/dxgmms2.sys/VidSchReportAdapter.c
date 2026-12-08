@@ -194,11 +194,7 @@ __int64 __fastcall VidSchReportAdapter(__int64 a1, __int64 a2, __int64 a3)
       {
         if ( bTracingEnabled )
         {
-          VidSchiSchedulerNodeToDriverEngine(
-            a1,
-            *(_DWORD *)(v22 + 88),
-            a3,
-            *(_DWORD *)(*(_QWORD *)(v22 + 104) + 48LL) >> 4);
+          VidSchiSchedulerNodeToDriverEngine(a1, *(_DWORD *)(v22 + 88));
           a2 = (unsigned int)VidSchiSchedulerNodeToDriverNode(a1, v23);
           if ( (byte_140082241 & 8) != 0 )
           {
@@ -279,11 +275,7 @@ __int64 __fastcall VidSchReportAdapter(__int64 a1, __int64 a2, __int64 a3)
           {
             goto LABEL_51;
           }
-          VidSchiSchedulerNodeToDriverEngine(
-            a1,
-            *(unsigned __int16 *)(v30[2] + 4LL),
-            a3,
-            *(_DWORD *)(v30[1] + 48LL) >> 4);
+          VidSchiSchedulerNodeToDriverEngine(a1, *(unsigned __int16 *)(v30[2] + 4LL));
           a2 = (unsigned int)VidSchiSchedulerNodeToDriverNode(a1, v31);
           if ( (byte_140082241 & 8) != 0 )
           {

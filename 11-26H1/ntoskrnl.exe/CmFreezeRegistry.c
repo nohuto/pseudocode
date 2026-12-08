@@ -22,29 +22,27 @@
  *     KiSetTimerEx
  */
 
-__int64 __fastcall CmFreezeRegistry(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall CmFreezeRegistry(int a1)
 {
-  int v3; // ebp
-  int v4; // edi
+  int v2; // edi
   _EX_RUNDOWN_REF *NextActiveHive; // rbx
   _EX_RUNDOWN_REF *Count; // rsi
-  int v7; // eax
+  int v5; // eax
   struct _KTHREAD *CurrentThread; // rax
-  _EX_RUNDOWN_REF *v9; // rbx
-  _EX_RUNDOWN_REF *v10; // rsi
+  _EX_RUNDOWN_REF *v7; // rbx
+  _EX_RUNDOWN_REF *v8; // rsi
 
-  v3 = a1;
-  if ( (unsigned __int8)CmpAcquireShutdownRundown(a1, a2, a3) )
+  if ( CmpAcquireShutdownRundown() )
   {
     CmpLockRegistryExclusive();
     if ( CmpFreezeThawState )
     {
-      v4 = -1073741431;
+      v2 = -1073741431;
       CmpUnlockRegistry();
     }
     else
     {
-      v4 = 0;
+      v2 = 0;
       NextActiveHive = 0LL;
       CmpLockHiveListShared();
       Count = (_EX_RUNDOWN_REF *)CmpHiveListHead;
@@ -78,45 +76,45 @@ __int64 __fastcall CmFreezeRegistry(__int64 a1, __int64 a2, __int64 a3)
           }
         }
       }
-      v7 = CmFreezeThawTimeoutInSeconds;
+      v5 = CmFreezeThawTimeoutInSeconds;
       CmpFreezeThawState = 1;
-      if ( v3 )
+      if ( a1 )
       {
-        v7 = v3;
+        v5 = a1;
       }
-      KiSetTimerEx((unsigned __int64)&CmpFreezeThawTimer, -10000000LL * v7, 0, 0, (__int64)&CmpFreezeThawDpc);
+      KiSetTimerEx((unsigned __int64)&CmpFreezeThawTimer, -10000000LL * v5, 0, 0, (__int64)&CmpFreezeThawDpc);
       CmpDisableLazyFlush(2u);
       CmpUnlockRegistry();
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v9 = 0LL;
+      v7 = 0LL;
       CmpLockHiveListShared();
-      v10 = (_EX_RUNDOWN_REF *)CmpHiveListHead;
-      while ( v10 != (_EX_RUNDOWN_REF *)&CmpHiveListHead )
+      v8 = (_EX_RUNDOWN_REF *)CmpHiveListHead;
+      while ( v8 != (_EX_RUNDOWN_REF *)&CmpHiveListHead )
       {
-        v9 = v10 - 201;
-        if ( ExAcquireRundownProtection_0(v10 + 4) )
+        v7 = v8 - 201;
+        if ( ExAcquireRundownProtection_0(v8 + 4) )
         {
           break;
         }
-        v10 = (_EX_RUNDOWN_REF *)v10->Count;
-        v9 = 0LL;
+        v8 = (_EX_RUNDOWN_REF *)v8->Count;
+        v7 = 0LL;
       }
       CmpUnlockHiveList();
-      while ( v9 )
+      while ( v7 )
       {
-        if ( (v9[20].Count & 3) == 0 )
+        if ( (v7[20].Count & 3) == 0 )
         {
-          v4 = CmpFlushHive((ULONG_PTR)v9, 13);
-          if ( v4 < 0 )
+          v2 = CmpFlushHive((ULONG_PTR)v7, 13);
+          if ( v2 < 0 )
           {
-            ExReleaseRundownProtection_0(v9 + 205);
+            ExReleaseRundownProtection_0(v7 + 205);
             CmThawRegistry();
-            v4 = -1073741491;
+            v2 = -1073741491;
             break;
           }
         }
-        v9 = CmpGetNextActiveHive(v9);
+        v7 = CmpGetNextActiveHive(v7);
       }
       KeLeaveCriticalRegion();
     }
@@ -126,5 +124,5 @@ __int64 __fastcall CmFreezeRegistry(__int64 a1, __int64 a2, __int64 a3)
   {
     return (unsigned int)-1073741431;
   }
-  return (unsigned int)v4;
+  return (unsigned int)v2;
 }

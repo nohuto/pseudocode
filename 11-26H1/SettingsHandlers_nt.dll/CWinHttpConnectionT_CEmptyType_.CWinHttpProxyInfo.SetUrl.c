@@ -31,27 +31,26 @@ __int64 __fastcall CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::SetUrl(__
   int v16; // eax
   __int64 v17; // rdx
   __int64 v18; // rax
-  __int64 v19; // rdx
-  _DWORD v21[2]; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v22; // [rsp+28h] [rbp-18h] BYREF
-  void *v23; // [rsp+30h] [rbp-10h] BYREF
-  int v24; // [rsp+88h] [rbp+48h] BYREF
-  int v25; // [rsp+90h] [rbp+50h] BYREF
-  void *v26; // [rsp+98h] [rbp+58h] BYREF
+  _DWORD v20[2]; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v21; // [rsp+28h] [rbp-18h] BYREF
+  void *v22; // [rsp+30h] [rbp-10h] BYREF
+  int v23; // [rsp+88h] [rbp+48h] BYREF
+  int v24; // [rsp+90h] [rbp+50h] BYREF
+  void *v25; // [rsp+98h] [rbp+58h] BYREF
 
-  v21[1] = 0;
+  v20[1] = 0;
+  v21 = 0LL;
   v22 = 0LL;
-  v23 = 0LL;
-  v26 = 0LL;
+  v25 = 0LL;
   v4 = 0;
-  v24 = 0;
-  v21[0] = *(_DWORD *)(a2 + 4);
+  v23 = 0;
+  v20[0] = *(_DWORD *)(a2 + 4);
   v5 = *(_DWORD **)(a2 + 24);
   if ( v5 )
   {
     v7 = *(v5 - 1);
     CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(0);
-    v8 = CImmutableStringsT<unsigned short,CImmutableStringsPolicyDefault>::CreateInternal(v5, v7, &v22);
+    v8 = CImmutableStringsT<unsigned short,CImmutableStringsPolicyDefault>::CreateInternal(v5, v7, &v21);
     v6 = v8;
     if ( v8 < 0 )
     {
@@ -69,10 +68,10 @@ __int64 __fastcall CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::SetUrl(__
   }
   if ( CSortedArray<CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry,CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry,CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CAdaptorProxyCache,CPoliciesDefault>::Find(
          a1 + 8,
-         (__int64)v21,
-         &v24) )
+         (__int64)v20,
+         &v23) )
   {
-    v15 = v24;
+    v15 = v23;
   }
   else
   {
@@ -84,30 +83,30 @@ __int64 __fastcall CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::SetUrl(__
     ProxyInfoForUrl = CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::GetProxyInfoForUrl(
                         *(HINTERNET *)a1,
                         v10,
-                        (WINHTTP_PROXY_INFO **)&v26);
+                        (WINHTTP_PROXY_INFO **)&v25);
     v6 = ProxyInfoForUrl;
     if ( ProxyInfoForUrl < 0 )
     {
       v9 = ProxyInfoForUrl;
       goto LABEL_7;
     }
-    v12 = v26;
-    v26 = 0LL;
-    SP<_WINHTTP_PROXY_INFO,SP_HLOCAL<_WINHTTP_PROXY_INFO>>::Reset(&v23);
-    v23 = v12;
-    v25 = 0;
+    v12 = v25;
+    v25 = 0LL;
+    SP<_WINHTTP_PROXY_INFO,SP_HLOCAL<_WINHTTP_PROXY_INFO>>::Reset(&v22);
+    v22 = v12;
+    v24 = 0;
     v6 = 0;
     v13 = CSortedArray<CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry,CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry,CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CAdaptorProxyCache,CPoliciesDefault>::Find(
             a1 + 8,
-            (__int64)v21,
-            &v25);
+            (__int64)v20,
+            &v24);
     v14 = v13;
-    v15 = v25;
+    v15 = v24;
     if ( v13
       || (v16 = CArray<CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry,CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry,CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CAdaptorProxyCache,CPoliciesDefault>::Insert(
                   a1 + 8,
-                  v25,
-                  (__int64)v21),
+                  v24,
+                  (__int64)v20),
           v6 = v16,
           v16 >= 0) )
     {
@@ -116,7 +115,7 @@ __int64 __fastcall CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::SetUrl(__
     else
     {
       CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v16);
-      v15 = v24;
+      v15 = v23;
     }
     CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v6);
     if ( v6 < 0 )
@@ -146,7 +145,7 @@ LABEL_7:
   *(_QWORD *)(a1 + 24) = v18;
 LABEL_26:
   CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v6);
-  SP<_WINHTTP_PROXY_INFO,SP_HLOCAL<_WINHTTP_PROXY_INFO>>::Reset(&v26);
-  CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry::~CProxyCacheEntry((__int64)v21, v19);
+  SP<_WINHTTP_PROXY_INFO,SP_HLOCAL<_WINHTTP_PROXY_INFO>>::Reset(&v25);
+  CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry::~CProxyCacheEntry((__int64)v20);
   return (unsigned int)v6;
 }

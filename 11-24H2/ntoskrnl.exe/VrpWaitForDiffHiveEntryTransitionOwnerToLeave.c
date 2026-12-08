@@ -28,7 +28,7 @@ char *__fastcall VrpWaitForDiffHiveEntryTransitionOwnerToLeave(__int64 a1)
   v7 = 0LL;
   RtlInsertHeadCircularList((__int64 *)(a1 + 48), v6);
   VrpUnlockDiffHiveEntry(a1);
-  v2 = KeAbPreAcquire(a1 + 40, 0LL, 0LL);
+  v2 = KeAbPreAcquire(a1 + 40, 0LL);
   v4 = (ULONG_PTR)v2;
   if ( v2 )
   {
@@ -37,7 +37,7 @@ char *__fastcall VrpWaitForDiffHiveEntryTransitionOwnerToLeave(__int64 a1)
   KeWaitForSingleObject(&v6[1], Executive, 0, 0, 0LL);
   if ( v4 )
   {
-    KeAbPreAcquire(a1 + 40, v4, 0LL);
+    KeAbPreAcquire(a1 + 40, v4);
     KeAbPostReleaseEx(a1 + 40, v4);
   }
   return VrpLockDiffHiveEntry(a1);

@@ -647,7 +647,7 @@ LABEL_114:
             *v131 = v41 & 0xFFFFFFFFFFFFFBFEuLL | 0x400;
             if ( v57 )
             {
-              MiWritePteShadow((__int64)v60, v41 & 0xFFFFFFFFFFFFFBFEuLL | 0x400);
+              MiWritePteShadow((__int64)v60);
             }
             v140 = v59;
           }
@@ -1169,7 +1169,7 @@ LABEL_283:
               *v131 = v102;
               if ( v101 )
               {
-                MiWritePteShadow((__int64)v103, v102);
+                MiWritePteShadow((__int64)v103);
               }
 LABEL_294:
               v88 = v151[1];

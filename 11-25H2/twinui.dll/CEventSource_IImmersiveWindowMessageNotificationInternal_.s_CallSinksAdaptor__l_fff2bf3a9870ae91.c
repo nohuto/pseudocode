@@ -46,11 +46,7 @@ LABEL_15:
   }
   v11 = v5;
   v13 = 0LL;
-  if ( (int)CTSimpleFixedArray<unsigned int,CSimpleArrayStandardCompareHelper<unsigned int>>::Find(
-              a1 + 2,
-              &v11,
-              &v13,
-              0LL) < 0 )
+  if ( (int)CTSimpleFixedArray<unsigned int,CSimpleArrayStandardCompareHelper<unsigned int>>::Find(a1 + 2, &v11, &v13) < 0 )
   {
     return;
   }

@@ -22,7 +22,7 @@ _QWORD *__fastcall MiGetProcessHotPatchContext(__int64 a1, int a2)
   if ( !result )
   {
     if ( a2
-      && (CurrentProcessorColor = MmGetCurrentProcessorColor(a1),
+      && (CurrentProcessorColor = MmGetCurrentProcessorColor(),
           (PoolMm = ExAllocatePoolMm(64LL, 40LL, 1129336904LL, CurrentProcessorColor | 0x80000000)) != 0LL) )
     {
       PoolMm[1] = PoolMm;

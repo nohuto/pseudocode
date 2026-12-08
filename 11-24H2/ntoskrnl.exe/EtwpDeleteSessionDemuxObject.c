@@ -34,7 +34,7 @@ void __fastcall EtwpDeleteSessionDemuxObject(_QWORD *a1)
     CurrentThread = KeGetCurrentThread();
     v5 = (signed __int64 *)(v3 + 4368);
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire(v3 + 4368, 0LL, 0LL);
+    v6 = KeAbPreAcquire(v3 + 4368, 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 4368), 0LL) )
     {

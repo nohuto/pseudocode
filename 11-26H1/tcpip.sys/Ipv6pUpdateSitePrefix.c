@@ -85,7 +85,7 @@ void __fastcall Ipv6pUpdateSitePrefix(
       *(_DWORD *)(v14 + 24) = v15;
       *(_DWORD *)(v14 + 28) = a5;
     }
-    if ( IppRefreshSitePrefixLifetimeHelper(v15, (__int64)v13, v14, 0xFFFFFFFFLL) && v17 )
+    if ( IppRefreshSitePrefixLifetimeHelper(v15, (__int64)v13, v14) && v17 )
     {
       IppNotifySitePrefixChange(v14, 0);
     }

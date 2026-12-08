@@ -66,48 +66,47 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
   unsigned int v45; // r8d
   KSPIN_LOCK *v46; // rax
   __int64 v47; // rbx
-  __int64 v48; // rdx
-  __int16 v49; // ax
-  unsigned int v50; // r8d
-  __int64 v51; // rax
-  __int16 v52; // dx
-  __int128 *v53; // rax
-  __int128 v54; // xmm0
-  _OWORD *v55; // rax
-  __int64 v56; // rcx
-  unsigned int v57; // edx
-  __int64 v58; // rax
-  __int16 v59; // dx
-  __int128 *v60; // rax
-  __int128 v61; // xmm0
-  _OWORD *v62; // rax
-  __int64 v63; // rcx
-  unsigned int v64; // edx
-  __int64 v65; // rax
-  __int16 v66; // dx
-  __int128 *v67; // rax
-  __int128 v68; // xmm0
-  _OWORD *v69; // rax
-  __int64 v70; // rcx
-  unsigned int v71; // edx
-  __int16 v72; // ax
-  __int16 v73; // r9
+  __int16 v48; // ax
+  unsigned int v49; // r8d
+  __int64 v50; // rax
+  __int16 v51; // dx
+  __int128 *v52; // rax
+  __int128 v53; // xmm0
+  _OWORD *v54; // rax
+  __int64 v55; // rcx
+  unsigned int v56; // edx
+  __int64 v57; // rax
+  __int16 v58; // dx
+  __int128 *v59; // rax
+  __int128 v60; // xmm0
+  _OWORD *v61; // rax
+  __int64 v62; // rcx
+  unsigned int v63; // edx
+  __int64 v64; // rax
+  __int16 v65; // dx
+  __int128 *v66; // rax
+  __int128 v67; // xmm0
+  _OWORD *v68; // rax
+  __int64 v69; // rcx
+  unsigned int v70; // edx
+  __int16 v71; // ax
+  __int16 v72; // r9
   __int64 PktMonContext; // rax
-  __int64 v75; // r14
-  __int16 v76; // ax
-  __int16 v77; // r9
-  __int64 v78; // rax
-  __int64 v79; // r14
-  __int16 v80; // ax
-  __int16 v81; // r9
-  __int64 v82; // rax
-  __int64 v83; // r14
+  __int64 v74; // r14
+  __int16 v75; // ax
+  __int16 v76; // r9
+  __int64 v77; // rax
+  __int64 v78; // r14
+  __int16 v79; // ax
+  __int16 v80; // r9
+  __int64 v81; // rax
+  __int64 v82; // r14
+  int v83; // eax
   int v84; // eax
   int v85; // eax
-  int v86; // eax
   __int64 AlignOffset; // [rsp+20h] [rbp-59h]
-  ULONG v88; // [rsp+60h] [rbp-19h]
-  _OWORD v89[3]; // [rsp+68h] [rbp-11h] BYREF
+  ULONG v87; // [rsp+60h] [rbp-19h]
+  _OWORD v88[3]; // [rsp+68h] [rbp-11h] BYREF
 
   v3 = a3;
   *(_DWORD *)(*(_QWORD *)(a2 + 8) + 140LL) = 0;
@@ -121,56 +120,56 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
     {
       if ( v40 )
       {
-        v72 = *v40;
-        v73 = v40[1];
+        v71 = *v40;
+        v72 = v40[1];
       }
       else
       {
+        v71 = 0;
         v72 = 0;
-        v73 = 0;
       }
-      InetLogPacketDrop(a2, *(_WORD *)(a1 + 24), 6, v73, v72, 1);
+      InetLogPacketDrop(a2, *(_WORD *)(a1 + 24), 6, v72, v71, 1);
     }
     if ( byte_140231D10 )
     {
       if ( *(_QWORD *)(a2 + 8) )
       {
         PktMonContext = InetGetPktMonContext(a1, *(_QWORD *)(a2 + 56));
-        v75 = PktMonContext;
+        v74 = PktMonContext;
         if ( PktMonContext )
         {
           if ( (*(_DWORD *)(PktMonContext + 56) & 2) != 0 )
           {
-            v51 = *(_QWORD *)(a2 + 32);
-            v52 = *(_WORD *)(a1 + 24);
-            memset(v89, 0, sizeof(v89));
-            LOWORD(v89[0]) = v52;
-            BYTE8(v89[2]) = 6;
-            v53 = **(__int128 ***)(v51 + 16);
-            if ( v52 == 23 )
+            v50 = *(_QWORD *)(a2 + 32);
+            v51 = *(_WORD *)(a1 + 24);
+            memset(v88, 0, sizeof(v88));
+            LOWORD(v88[0]) = v51;
+            BYTE8(v88[2]) = 6;
+            v52 = **(__int128 ***)(v50 + 16);
+            if ( v51 == 23 )
             {
-              v54 = *v53;
-              v55 = *(_OWORD **)(a2 + 24);
-              *(_OWORD *)((char *)v89 + 8) = v54;
-              *(_OWORD *)((char *)&v89[1] + 8) = *v55;
+              v53 = *v52;
+              v54 = *(_OWORD **)(a2 + 24);
+              *(_OWORD *)((char *)v88 + 8) = v53;
+              *(_OWORD *)((char *)&v88[1] + 8) = *v54;
             }
             else
             {
-              DWORD2(v89[0]) = *(_DWORD *)v53;
-              DWORD2(v89[1]) = **(_DWORD **)(a2 + 24);
+              DWORD2(v88[0]) = *(_DWORD *)v52;
+              DWORD2(v88[1]) = **(_DWORD **)(a2 + 24);
             }
             if ( v40 )
             {
-              v56 = *(_QWORD *)(a2 + 8);
-              v57 = *((unsigned __int8 *)v40 + 12);
-              WORD5(v89[2]) = __ROR2__(v40[1], 8);
-              WORD6(v89[2]) = __ROR2__(*v40, 8);
-              NetioRetreatNetBuffer(*(_NET_BUFFER **)(v56 + 8), 4 * (v57 >> 4), 0);
+              v55 = *(_QWORD *)(a2 + 8);
+              v56 = *((unsigned __int8 *)v40 + 12);
+              WORD5(v88[2]) = __ROR2__(v40[1], 8);
+              WORD6(v88[2]) = __ROR2__(*v40, 8);
+              NetioRetreatNetBuffer(*(_NET_BUFFER **)(v55 + 8), 4 * (v56 >> 4), 0);
             }
-            if ( byte_140231D10 && (*(_DWORD *)(v75 + 56) & 2) != 0 )
+            if ( byte_140231D10 && (*(_DWORD *)(v74 + 56) & 2) != 0 )
             {
-              v84 = InetToPktMonDropReason(1);
-              PktMonClientNblDrop(v75, *(_QWORD *)(a2 + 8), 5u, (__int64)v89, 1, 1u, v84, -536853204);
+              v83 = InetToPktMonDropReason(1);
+              PktMonClientNblDrop(v74, *(_QWORD *)(a2 + 8), 5u, (__int64)v88, 1, 1u, v83, -536853204);
             }
             if ( v40 )
             {
@@ -237,56 +236,56 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
     {
       if ( v37 )
       {
-        v76 = *v37;
-        v77 = v37[1];
+        v75 = *v37;
+        v76 = v37[1];
       }
       else
       {
+        v75 = 0;
         v76 = 0;
-        v77 = 0;
       }
-      InetLogPacketDrop(a2, *(_WORD *)(a1 + 24), 6, v77, v76, 0);
+      InetLogPacketDrop(a2, *(_WORD *)(a1 + 24), 6, v76, v75, 0);
     }
     if ( byte_140231D10 )
     {
       if ( *(_QWORD *)(a2 + 8) )
       {
-        v78 = InetGetPktMonContext(a1, *(_QWORD *)(a2 + 56));
-        v79 = v78;
-        if ( v78 )
+        v77 = InetGetPktMonContext(a1, *(_QWORD *)(a2 + 56));
+        v78 = v77;
+        if ( v77 )
         {
-          if ( (*(_DWORD *)(v78 + 56) & 2) != 0 )
+          if ( (*(_DWORD *)(v77 + 56) & 2) != 0 )
           {
-            v58 = *(_QWORD *)(a2 + 32);
-            v59 = *(_WORD *)(a1 + 24);
-            memset(v89, 0, sizeof(v89));
-            LOWORD(v89[0]) = v59;
-            BYTE8(v89[2]) = 6;
-            v60 = **(__int128 ***)(v58 + 16);
-            if ( v59 == 23 )
+            v57 = *(_QWORD *)(a2 + 32);
+            v58 = *(_WORD *)(a1 + 24);
+            memset(v88, 0, sizeof(v88));
+            LOWORD(v88[0]) = v58;
+            BYTE8(v88[2]) = 6;
+            v59 = **(__int128 ***)(v57 + 16);
+            if ( v58 == 23 )
             {
-              v61 = *v60;
-              v62 = *(_OWORD **)(a2 + 24);
-              *(_OWORD *)((char *)v89 + 8) = v61;
-              *(_OWORD *)((char *)&v89[1] + 8) = *v62;
+              v60 = *v59;
+              v61 = *(_OWORD **)(a2 + 24);
+              *(_OWORD *)((char *)v88 + 8) = v60;
+              *(_OWORD *)((char *)&v88[1] + 8) = *v61;
             }
             else
             {
-              DWORD2(v89[0]) = *(_DWORD *)v60;
-              DWORD2(v89[1]) = **(_DWORD **)(a2 + 24);
+              DWORD2(v88[0]) = *(_DWORD *)v59;
+              DWORD2(v88[1]) = **(_DWORD **)(a2 + 24);
             }
             if ( v37 )
             {
-              v63 = *(_QWORD *)(a2 + 8);
-              v64 = *((unsigned __int8 *)v37 + 12);
-              WORD5(v89[2]) = __ROR2__(v37[1], 8);
-              WORD6(v89[2]) = __ROR2__(*v37, 8);
-              NetioRetreatNetBuffer(*(_NET_BUFFER **)(v63 + 8), 4 * (v64 >> 4), 0);
+              v62 = *(_QWORD *)(a2 + 8);
+              v63 = *((unsigned __int8 *)v37 + 12);
+              WORD5(v88[2]) = __ROR2__(v37[1], 8);
+              WORD6(v88[2]) = __ROR2__(*v37, 8);
+              NetioRetreatNetBuffer(*(_NET_BUFFER **)(v62 + 8), 4 * (v63 >> 4), 0);
             }
-            if ( byte_140231D10 && (*(_DWORD *)(v79 + 56) & 2) != 0 )
+            if ( byte_140231D10 && (*(_DWORD *)(v78 + 56) & 2) != 0 )
             {
-              v85 = InetToPktMonDropReason(0);
-              PktMonClientNblDrop(v79, *(_QWORD *)(a2 + 8), 5u, (__int64)v89, 1, 1u, v85, -536853203);
+              v84 = InetToPktMonDropReason(0);
+              PktMonClientNblDrop(v78, *(_QWORD *)(a2 + 8), 5u, (__int64)v88, 1, 1u, v84, -536853203);
             }
             if ( v37 )
             {
@@ -339,9 +338,9 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
   if ( v9->DataLength < 0x14 )
   {
     TcpLogPacketDiscard(a1, (__int64 *)a2, 2, -536853202);
-    v49 = *(_WORD *)(a1 + 24);
-    v50 = *(_DWORD *)(a2 + 48);
-    if ( v49 == 2 )
+    v48 = *(_WORD *)(a1 + 24);
+    v49 = *(_DWORD *)(a2 + 48);
+    if ( v48 == 2 )
     {
       WfpInTransportShimV4Discard(
         *(_QWORD *)(a2 + 32),
@@ -350,14 +349,14 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
         0,
         0,
         *(_BYTE *)(a2 + 16) & 1,
-        v50,
+        v49,
         0,
         *(int ***)(a2 + 56),
         *(_DWORD *)(a2 + 64),
         *(_QWORD *)(a2 + 8),
         2);
     }
-    else if ( v49 == 23 )
+    else if ( v48 == 23 )
     {
       WfpInTransportShimV6Discard(
         *(_QWORD *)(a2 + 32),
@@ -366,7 +365,7 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
         0,
         0,
         *(_BYTE *)(a2 + 16) & 1,
-        v50,
+        v49,
         0,
         *(int ***)(a2 + 56),
         *(_DWORD *)(a2 + 64),
@@ -387,56 +386,56 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
     {
       if ( v43 )
       {
-        v80 = *v43;
-        v81 = v43[1];
+        v79 = *v43;
+        v80 = v43[1];
       }
       else
       {
+        v79 = 0;
         v80 = 0;
-        v81 = 0;
       }
-      InetLogPacketDrop(a2, *(_WORD *)(a1 + 24), 6, v81, v80, 2);
+      InetLogPacketDrop(a2, *(_WORD *)(a1 + 24), 6, v80, v79, 2);
     }
     if ( byte_140231D10 )
     {
       if ( *(_QWORD *)(a2 + 8) )
       {
-        v82 = InetGetPktMonContext(a1, *(_QWORD *)(a2 + 56));
-        v83 = v82;
-        if ( v82 )
+        v81 = InetGetPktMonContext(a1, *(_QWORD *)(a2 + 56));
+        v82 = v81;
+        if ( v81 )
         {
-          if ( (*(_DWORD *)(v82 + 56) & 2) != 0 )
+          if ( (*(_DWORD *)(v81 + 56) & 2) != 0 )
           {
-            v65 = *(_QWORD *)(a2 + 32);
-            v66 = *(_WORD *)(a1 + 24);
-            memset(v89, 0, sizeof(v89));
-            LOWORD(v89[0]) = v66;
-            BYTE8(v89[2]) = 6;
-            v67 = **(__int128 ***)(v65 + 16);
-            if ( v66 == 23 )
+            v64 = *(_QWORD *)(a2 + 32);
+            v65 = *(_WORD *)(a1 + 24);
+            memset(v88, 0, sizeof(v88));
+            LOWORD(v88[0]) = v65;
+            BYTE8(v88[2]) = 6;
+            v66 = **(__int128 ***)(v64 + 16);
+            if ( v65 == 23 )
             {
-              v68 = *v67;
-              v69 = *(_OWORD **)(a2 + 24);
-              *(_OWORD *)((char *)v89 + 8) = v68;
-              *(_OWORD *)((char *)&v89[1] + 8) = *v69;
+              v67 = *v66;
+              v68 = *(_OWORD **)(a2 + 24);
+              *(_OWORD *)((char *)v88 + 8) = v67;
+              *(_OWORD *)((char *)&v88[1] + 8) = *v68;
             }
             else
             {
-              DWORD2(v89[0]) = *(_DWORD *)v67;
-              DWORD2(v89[1]) = **(_DWORD **)(a2 + 24);
+              DWORD2(v88[0]) = *(_DWORD *)v66;
+              DWORD2(v88[1]) = **(_DWORD **)(a2 + 24);
             }
             if ( v43 )
             {
-              v70 = *(_QWORD *)(a2 + 8);
-              v71 = *((unsigned __int8 *)v43 + 12);
-              WORD5(v89[2]) = __ROR2__(v43[1], 8);
-              WORD6(v89[2]) = __ROR2__(*v43, 8);
-              NetioRetreatNetBuffer(*(_NET_BUFFER **)(v70 + 8), 4 * (v71 >> 4), 0);
+              v69 = *(_QWORD *)(a2 + 8);
+              v70 = *((unsigned __int8 *)v43 + 12);
+              WORD5(v88[2]) = __ROR2__(v43[1], 8);
+              WORD6(v88[2]) = __ROR2__(*v43, 8);
+              NetioRetreatNetBuffer(*(_NET_BUFFER **)(v69 + 8), 4 * (v70 >> 4), 0);
             }
-            if ( byte_140231D10 && (*(_DWORD *)(v83 + 56) & 2) != 0 )
+            if ( byte_140231D10 && (*(_DWORD *)(v82 + 56) & 2) != 0 )
             {
-              v86 = InetToPktMonDropReason(2);
-              PktMonClientNblDrop(v83, *(_QWORD *)(a2 + 8), 5u, (__int64)v89, 1, 1u, v86, -536853201);
+              v85 = InetToPktMonDropReason(2);
+              PktMonClientNblDrop(v82, *(_QWORD *)(a2 + 8), 5u, (__int64)v88, 1, 1u, v85, -536853201);
             }
             if ( v43 )
             {
@@ -501,7 +500,7 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
           *(_DWORD *)(**(_QWORD **)(v47 + 928) + 36LL) = 8;
         }
         KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v47);
-        TcpDereferenceTcb(v47, v48);
+        TcpDereferenceTcb(v47);
       }
     }
     goto LABEL_40;
@@ -512,8 +511,8 @@ __int16 *__fastcall TcpValidateReceive(__int64 a1, __int64 a2, unsigned int a3)
   }
   DataLength = v9->DataLength;
   v14 = *(_QWORD *)(a2 + 8);
-  memset(v89, 0, sizeof(v89));
-  v88 = DataLength;
+  memset(v88, 0, sizeof(v88));
+  v87 = DataLength;
   v15 = (_QWORD *)WfpNblInfoGet(v14);
   if ( v15 )
   {
@@ -550,18 +549,18 @@ LABEL_15:
     v21 = *(_QWORD *)(a2 + 32);
     v22 = *(_QWORD *)(a1 + 40);
     v23 = *(_QWORD *)(a2 + 24);
-    *(_QWORD *)&v89[0] = v22;
+    *(_QWORD *)&v88[0] = v22;
     v24 = *(_QWORD *)(v18 + 8);
-    *((_QWORD *)&v89[0] + 1) = v24;
-    *(_QWORD *)&v89[1] = v23;
+    *((_QWORD *)&v88[0] + 1) = v24;
+    *(_QWORD *)&v88[1] = v23;
     v25 = *(__int64 **)(v21 + 16);
     v26 = *(_QWORD *)(a1 + 48);
     v27 = *v25;
-    *((_QWORD *)&v89[1] + 1) = *v25;
+    *((_QWORD *)&v88[1] + 1) = *v25;
     v28 = *(_DWORD *)(v17 + 16);
-    v29 = v88;
-    DWORD2(v89[2]) = v88;
-    *(_QWORD *)&v89[2] = v28;
+    v29 = v87;
+    DWORD2(v88[2]) = v87;
+    *(_QWORD *)&v88[2] = v28;
     v30 = *(__int64 (__fastcall **)())(v26 + 8);
     if ( v30 == IpNlpChecksumDatagram )
     {
@@ -576,9 +575,9 @@ LABEL_15:
                 v23,
                 v27,
                 *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)v22 + 16LL) + 6LL),
-                v88,
+                v87,
                 AlignOffset);
-        v29 = v88;
+        v29 = v87;
       }
       if ( v24 )
       {
@@ -592,7 +591,7 @@ LABEL_15:
     }
     else
     {
-      v31 = ((__int64 (__fastcall *)(_OWORD *))v30)(v89);
+      v31 = ((__int64 (__fastcall *)(_OWORD *))v30)(v88);
     }
     if ( v31 == 0xFFFF )
     {

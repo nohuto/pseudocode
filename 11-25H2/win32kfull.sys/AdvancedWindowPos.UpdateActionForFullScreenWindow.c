@@ -47,26 +47,23 @@ void __fastcall AdvancedWindowPos::UpdateActionForFullScreenWindow(
   int v33; // r15d
   int v34; // eax
   int v35; // r12d
-  __int64 v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // r8
   const char *StateString; // rax
-  void *v40; // r9
-  char v41; // bl
-  __int64 v42; // rax
-  char v43; // bl
-  __int64 v44; // rax
-  char v45; // bl
-  __int64 v46; // rax
-  __int64 v47; // [rsp+20h] [rbp-B8h]
-  __int64 v48; // [rsp+28h] [rbp-B0h]
-  __int64 v49; // [rsp+30h] [rbp-A8h]
-  __int64 v50; // [rsp+38h] [rbp-A0h]
-  struct tagRECT v51; // [rsp+70h] [rbp-68h] BYREF
-  char v52; // [rsp+E0h] [rbp+8h]
-  int v53; // [rsp+E8h] [rbp+10h]
-  int v54; // [rsp+F0h] [rbp+18h]
-  struct CHECKPOINT *v55; // [rsp+F8h] [rbp+20h]
+  void *v37; // r9
+  char v38; // bl
+  __int64 v39; // rax
+  char v40; // bl
+  __int64 v41; // rax
+  char v42; // bl
+  __int64 v43; // rax
+  __int64 v44; // [rsp+20h] [rbp-B8h]
+  __int64 v45; // [rsp+28h] [rbp-B0h]
+  __int64 v46; // [rsp+30h] [rbp-A8h]
+  __int64 v47; // [rsp+38h] [rbp-A0h]
+  struct tagRECT v48; // [rsp+70h] [rbp-68h] BYREF
+  char v49; // [rsp+E0h] [rbp+8h]
+  int v50; // [rsp+E8h] [rbp+10h]
+  int v51; // [rsp+F0h] [rbp+18h]
+  struct CHECKPOINT *v52; // [rsp+F8h] [rbp+20h]
 
   v3 = 1;
   v5 = *(_BYTE *)(*((_QWORD *)this + 5) + 31LL);
@@ -74,7 +71,7 @@ void __fastcall AdvancedWindowPos::UpdateActionForFullScreenWindow(
   v7 = v5 & 0x20;
   IfValid = CHECKPOINT::GetIfValid(this);
   v9 = *(_DWORD *)a2;
-  v55 = IfValid;
+  v52 = IfValid;
   if ( (*(_DWORD *)a2 & 0x100) != 0 && (v9 & 6) == 0 )
   {
     if ( (v9 & 0x20) != 0 )
@@ -201,11 +198,11 @@ void __fastcall AdvancedWindowPos::UpdateActionForFullScreenWindow(
     }
     v26 = *((_DWORD *)a2 + 25);
     v27 = (CMonitorTopology *)*((_QWORD *)a2 + 21);
-    v51.top = *((_DWORD *)a2 + 26);
-    v51.bottom = v51.top;
-    v51.left = v26;
-    v51.right = v26;
-    v29 = CMonitorTopology::MonitorDataFromRect(v27, &v51, 2, 0x12u);
+    v48.top = *((_DWORD *)a2 + 26);
+    v48.bottom = v48.top;
+    v48.left = v26;
+    v48.right = v26;
+    v29 = CMonitorTopology::MonitorDataFromRect(v27, &v48, 2, 0x12u);
     v30 = *(__m128i *)((char *)v29 + 8);
     v31 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
@@ -214,21 +211,21 @@ void __fastcall AdvancedWindowPos::UpdateActionForFullScreenWindow(
     v33 = _mm_cvtsi128_si32(_mm_srli_si128(v30, 12));
     LOBYTE(v28) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     v34 = _mm_cvtsi128_si32(_mm_srli_si128(v30, 4));
-    v52 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    v53 = v34;
+    v49 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v50 = v34;
     v35 = _mm_cvtsi128_si32(_mm_srli_si128(v30, 8));
-    v54 = v32;
+    v51 = v32;
     if ( v31 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v36 = W32GetUserSessionState(v32, v28);
-      StateString = AdvancedWindowPos::GetStateString(v10, v37, v38, *(_QWORD *)(v36 + 56744));
-      WPP_RECORDER_AND_TRACE_SF_sddddd(WPP_GLOBAL_Control->Logger, v31, v52, v40, v47, v48, v49, v50, StateString);
-      v34 = v53;
-      LODWORD(v32) = v54;
+      W32GetUserSessionState(v32, v28);
+      StateString = AdvancedWindowPos::GetStateString(v10);
+      WPP_RECORDER_AND_TRACE_SF_sddddd(WPP_GLOBAL_Control->Logger, v31, v49, v37, v44, v45, v46, v47, StateString);
+      v34 = v50;
+      LODWORD(v32) = v51;
     }
     if ( v10 == 2 )
     {
-      if ( v55 && (*((_DWORD *)v55 + 4) & 2) != 0 )
+      if ( v52 && (*((_DWORD *)v52 + 4) & 2) != 0 )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -236,15 +233,15 @@ void __fastcall AdvancedWindowPos::UpdateActionForFullScreenWindow(
         {
           v3 = 0;
         }
-        v41 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        v38 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v3 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v42 = W32GetUserSessionState(WPP_GLOBAL_Control, v28);
+          v39 = W32GetUserSessionState(WPP_GLOBAL_Control, v28);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v3,
-            v41,
-            *(void **)(v42 + 56744),
+            v38,
+            *(void **)(v39 + 56744),
             4u,
             4u,
             0x9Bu,
@@ -267,15 +264,15 @@ void __fastcall AdvancedWindowPos::UpdateActionForFullScreenWindow(
         {
           v3 = 0;
         }
-        v43 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        v40 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v3 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v44 = W32GetUserSessionState(WPP_GLOBAL_Control, v28);
+          v41 = W32GetUserSessionState(WPP_GLOBAL_Control, v28);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v3,
-            v43,
-            *(void **)(v44 + 56744),
+            v40,
+            *(void **)(v41 + 56744),
             4u,
             4u,
             0x9Cu,
@@ -298,15 +295,15 @@ void __fastcall AdvancedWindowPos::UpdateActionForFullScreenWindow(
         {
           v3 = 0;
         }
-        v45 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        v42 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v3 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v46 = W32GetUserSessionState(WPP_GLOBAL_Control, v28);
+          v43 = W32GetUserSessionState(WPP_GLOBAL_Control, v28);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v3,
-            v45,
-            *(void **)(v46 + 56744),
+            v42,
+            *(void **)(v43 + 56744),
             4u,
             4u,
             0x9Du,

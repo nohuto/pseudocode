@@ -87,7 +87,7 @@ LABEL_12:
   *a4 = v16;
   if ( v15 )
   {
-    MiWritePteShadow((__int64)a4, v16);
+    MiWritePteShadow((__int64)a4);
   }
   if ( a3 != 1 )
   {

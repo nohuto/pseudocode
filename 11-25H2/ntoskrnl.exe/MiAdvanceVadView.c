@@ -44,7 +44,7 @@ __int64 __fastcall MiAdvanceVadView(__int64 a1, __int64 a2)
     v12 = *(unsigned int *)(a1 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 33) << 32);
     *(_QWORD *)(a1 + 72) = SubsectionNode;
     *(_QWORD *)(a1 + 80) = *((_QWORD *)SubsectionNode + 1) + 8 * v11;
-    result = MiComputeContiguousSubsectionPte((__int64)SubsectionNode, v12 + v11 - v5, v12);
+    result = MiComputeContiguousSubsectionPte((__int64)SubsectionNode, v12 + v11 - v5);
     *(_QWORD *)(a1 + 88) = result;
   }
   if ( a2 )

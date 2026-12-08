@@ -71,7 +71,7 @@ __int64 __fastcall EtwpCoverageSamplerSetBloomFilter(ULONG_PTR BugCheckParameter
 LABEL_15:
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v13 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+      v13 = KeAbPreAcquire(BugCheckParameter2, 0LL);
       v14 = v13;
       if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
       {

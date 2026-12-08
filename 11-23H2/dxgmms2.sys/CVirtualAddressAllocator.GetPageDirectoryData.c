@@ -39,14 +39,6 @@ void __fastcall CVirtualAddressAllocator::GetPageDirectoryData(
     *a6 = 0LL;
     *a5 = 0;
     WdLogSingleEntry2(1LL, (__int64)this, v7);
-    DxgkLogInternalTriageEvent(
-      v12,
-      0x40000LL,
-      v13,
-      (__int64)L"The root page directory is not set. CVirtualAddressAllocator:0x%p, #GPU:%0xI64x",
-      (__int64)this,
-      v7,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v12, 0x40000LL, v13);
   }
 }

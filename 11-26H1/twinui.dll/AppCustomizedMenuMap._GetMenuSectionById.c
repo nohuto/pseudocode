@@ -15,32 +15,28 @@
 _QWORD *__fastcall AppCustomizedMenuMap::_GetMenuSectionById(__int64 a1, _QWORD *a2, __int64 a3, int a4, bool *a5)
 {
   bool *v5; // rbx
-  __int64 *v7; // rax
-  _QWORD *v8; // rcx
-  _QWORD *v9; // rax
-  _DWORD **v10; // r8
-  __int64 v11; // r11
-  __int64 v13; // [rsp+30h] [rbp+8h] BYREF
-  int v14; // [rsp+48h] [rbp+20h] BYREF
+  _QWORD *v7; // rcx
+  _QWORD *v8; // rax
+  _DWORD **v9; // r8
+  __int64 v10; // r11
+  __int64 v12; // [rsp+30h] [rbp+8h] BYREF
+  int v13; // [rsp+48h] [rbp+20h] BYREF
 
-  v14 = a4;
-  v13 = a1;
+  v13 = a4;
+  v12 = a1;
   v5 = a5;
   *a5 = 0;
-  v7 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         a3,
-         &v13);
-  v9 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v8,
-         &a5,
-         *v7);
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(a3, &v12);
+  v8 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v7,
+         &a5);
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_std::shared_ptr_MenuSection_________lambda_b2bd612c1a941fe0fa689215c024006a___(
     a2,
-    (_DWORD **)*v9,
-    v10,
-    &v14);
+    (_DWORD **)*v8,
+    v9,
+    &v13);
   *v5 = *a2 != *std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-                  v11,
-                  &v13);
+                  v10,
+                  &v12);
   return a2;
 }

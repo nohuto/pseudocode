@@ -69,7 +69,7 @@ LABEL_16:
   if ( SizeInBytes )
   {
 LABEL_4:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22;
   }
   return 0;

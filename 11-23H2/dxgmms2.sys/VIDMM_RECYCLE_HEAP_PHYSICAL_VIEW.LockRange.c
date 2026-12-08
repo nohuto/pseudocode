@@ -195,15 +195,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW::LockRange(
   {
     _InterlockedIncrement(&dword_1C0076874);
     WdLogSingleEntry1(6LL, 6144LL);
-    DxgkLogInternalTriageEvent(
-      v32,
-      262145LL,
-      v33,
-      (__int64)L"Failed to allocate memory for MDL range.\n",
-      6144LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v32, 262145LL, v33);
     return 3221225495LL;
   }
 }

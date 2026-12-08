@@ -29,10 +29,9 @@ void __fastcall PerfDiagpProxyWorker(_DWORD *a1)
   signed __int8 v6; // cf
   AutoBoost *v7; // rsi
   int IsEnabledDeviceUsageNoInline; // eax
-  __int64 v9; // rdx
-  const WCHAR *v10; // r8
-  const wchar_t *v11; // rcx
-  const wchar_t *v12; // rdx
+  const WCHAR *v9; // r8
+  const wchar_t *v10; // rcx
+  const wchar_t *v11; // rdx
   NTSTATUS started; // eax
   ULONG ReturnLength; // [rsp+60h] [rbp+8h] BYREF
 
@@ -79,27 +78,27 @@ void __fastcall PerfDiagpProxyWorker(_DWORD *a1)
     }
 LABEL_16:
     IsEnabledDeviceUsageNoInline = Feature_AddMemInfoToBootTrace__private_IsEnabledDeviceUsageNoInline();
-    v10 = L"Diagnostics\\Performance\\BootCKCLSettings2";
+    v9 = L"Diagnostics\\Performance\\BootCKCLSettings2";
     if ( !IsEnabledDeviceUsageNoInline )
     {
-      v10 = L"Diagnostics\\Performance\\BootCKCLSettings";
+      v9 = L"Diagnostics\\Performance\\BootCKCLSettings";
     }
     if ( v1 != 1 )
     {
       switch ( v1 )
       {
         case 2:
-          v12 = L"WaitingForLogonEnableKernelFlags";
+          v11 = L"WaitingForLogonEnableKernelFlags";
           break;
         case 3:
-          v12 = L"EnableKernelFlags";
+          v11 = L"EnableKernelFlags";
           break;
         case 4:
           goto LABEL_26;
         case 5:
-          v11 = L"Diagnostics\\Performance\\SecondaryLogonCKCLSettings";
+          v10 = L"Diagnostics\\Performance\\SecondaryLogonCKCLSettings";
 LABEL_32:
-          started = PerfDiagpStartPerfDiagLogger(v11);
+          started = PerfDiagpStartPerfDiagLogger(v10);
 LABEL_33:
           if ( started >= 0 )
           {
@@ -114,16 +113,16 @@ LABEL_26:
           NtTraceControl(EtwStopLoggerCode, &OutputBuffer, OutputBuffer, &OutputBuffer, OutputBuffer, &ReturnLength);
           goto LABEL_34;
         case 7:
-          PerfDiagpSaveActiveDCLLogFileName((unsigned int)(v1 - 6), v9, (__int64)v10);
-          v11 = L"Diagnostics\\Performance\\ShutdownCKCLSettings";
+          PerfDiagpSaveActiveDCLLogFileName();
+          v10 = L"Diagnostics\\Performance\\ShutdownCKCLSettings";
           goto LABEL_32;
         default:
           goto LABEL_34;
       }
-      started = PerfDiagpUpdatePerfDiagLoggerEnableFlags(v10, (__int64)v12);
+      started = PerfDiagpUpdatePerfDiagLoggerEnableFlags(v9, (__int64)v11);
       goto LABEL_33;
     }
-    v11 = v10;
+    v10 = v9;
     goto LABEL_32;
   }
   if ( dword_140F04868 == 1 )

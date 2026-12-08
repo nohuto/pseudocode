@@ -106,7 +106,7 @@ LABEL_7:
     *(_QWORD *)v13 = ValidPte;
     if ( v16 )
     {
-      MiWritePteShadow(v13, ValidPte);
+      MiWritePteShadow(v13);
     }
 LABEL_9:
     CurrentThread = KeGetCurrentThread();
@@ -216,7 +216,7 @@ LABEL_55:
     *(_QWORD *)v13 = v31;
     if ( v32 )
     {
-      MiWritePteShadow(v13, v31);
+      MiWritePteShadow(v13);
     }
     KeFlushSingleTb(a2, 0, 1);
     return 0LL;

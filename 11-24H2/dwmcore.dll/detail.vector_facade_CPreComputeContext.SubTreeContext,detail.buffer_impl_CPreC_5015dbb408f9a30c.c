@@ -90,7 +90,7 @@ __int64 __fastcall detail::vector_facade<CPreComputeContext::SubTreeContext,deta
     while ( v2 != v3 )
     {
 LABEL_35:
-      CPreComputeContext::SubTreeContext::SubTreeContext((CBspPreComputeHelper *)((char *)v2 + (_QWORD)v6), (__int64)v2);
+      CPreComputeContext::SubTreeContext::SubTreeContext((CBspPreComputeHelper *)((char *)v2 + (_QWORD)v6));
       v2 = (CBspPreComputeHelper *)((char *)v2 + 352);
     }
     detail::destruct_range<CPreComputeContext::SubTreeContext>(
@@ -135,7 +135,6 @@ LABEL_35:
     v33 = v37;
     for ( i = 1LL; ; v33 = i )
     {
-      v35 = v5 - 352;
       if ( !i )
       {
         goto LABEL_23;
@@ -145,8 +144,8 @@ LABEL_35:
       {
         goto LABEL_23;
       }
-      CPreComputeContext::SubTreeContext::SubTreeContext((CBspPreComputeHelper *)(v36 + 352 * i), v35);
-      if ( v5 == v15 )
+      CPreComputeContext::SubTreeContext::SubTreeContext((CBspPreComputeHelper *)(v36 + 352 * i));
+      if ( v35 == v15 )
       {
         break;
       }

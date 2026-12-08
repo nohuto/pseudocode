@@ -52,7 +52,7 @@ __int64 __fastcall MiExtendDynamicBitMap(__int64 a1, __int64 a2, __int64 a3, int
     {
       v11 = a3;
     }
-    if ( (unsigned int)MiSplitBitmapPages(8u, v10, v11, 1LL) )
+    if ( (unsigned int)MiSplitBitmapPages(8u, v10, v11) )
     {
       v12 = v8 - v4;
       if ( v11 + v4 <= v8 )

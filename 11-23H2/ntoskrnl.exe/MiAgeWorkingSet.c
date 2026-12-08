@@ -202,7 +202,7 @@ LABEL_44:
   v34 = 0;
   if ( *(_QWORD *)&qword_140C699A8 )
   {
-    MiFillLogProcessInfo(a1, &v34, &v38, v43[4]);
+    MiFillLogProcessInfo(a1, &v34, &v38);
     if ( *(_DWORD *)v23 > 5u
       && (*(_BYTE *)(v23 + 16) & 1) != 0
       && (*(_QWORD *)(v23 + 24) & 1LL) == *(_QWORD *)(v23 + 24) )

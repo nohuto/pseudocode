@@ -28,7 +28,7 @@
  *     ViTargetUpdateTreeAllowed
  */
 
-void __fastcall ViTargetIncrementCounter(__int64 a1, __int64 a2)
+void __fastcall ViTargetIncrementCounter(__int64 a1, unsigned int a2)
 {
   __int64 v2; // rbx
   unsigned __int64 v3; // r8
@@ -39,9 +39,9 @@ void __fastcall ViTargetIncrementCounter(__int64 a1, __int64 a2)
   __int64 v8; // rcx
   __int128 v9; // [rsp+20h] [rbp-18h] BYREF
 
-  v2 = (unsigned int)a2;
+  v2 = a2;
   v9 = 0LL;
-  if ( ViTargetUpdateTreeAllowed(a1, a2, a1) )
+  if ( ViTargetUpdateTreeAllowed() )
   {
     LOBYTE(v4) = VfDriverIsKernelImageAddress(v3);
     if ( !v4 )

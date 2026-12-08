@@ -689,7 +689,7 @@ LABEL_138:
   else
   {
 LABEL_195:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
 }

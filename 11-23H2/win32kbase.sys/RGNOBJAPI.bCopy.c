@@ -34,8 +34,7 @@ __int64 __fastcall RGNOBJAPI::bCopy(struct OBJECT **this, struct RGNOBJ *a2)
   __int64 v21; // rax
   int v22; // ecx
   unsigned int v24; // esi
-  __int64 v25; // r8
-  __int128 *v26; // [rsp+40h] [rbp+8h] BYREF
+  __int128 *v25; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)a2;
   v4 = *this;
@@ -113,15 +112,15 @@ __int64 __fastcall RGNOBJAPI::bCopy(struct OBJECT **this, struct RGNOBJ *a2)
       v7 = v10;
     }
     v24 = 0;
-    v26 = 0LL;
-    RGNMEMOBJ::vInitialize((RGNMEMOBJ *)&v26, v7);
-    RGNMEMOBJ::vPushThreadGuardedObject((RGNMEMOBJ *)&v26);
-    if ( v26 )
+    v25 = 0LL;
+    RGNMEMOBJ::vInitialize((RGNMEMOBJ *)&v25, v7);
+    RGNMEMOBJ::vPushThreadGuardedObject((RGNMEMOBJ *)&v25);
+    if ( v25 )
     {
-      RGNOBJ::vCopy((RGNOBJ *)&v26, a2);
-      v24 = RGNOBJAPI::bSwap(this, &v26, v25);
+      RGNOBJ::vCopy((RGNOBJ *)&v25, a2);
+      v24 = RGNOBJAPI::bSwap(this, &v25);
     }
-    RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v26);
+    RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v25);
     return v24;
   }
 }

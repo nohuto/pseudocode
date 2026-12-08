@@ -26,10 +26,8 @@ ULONG_PTR __fastcall WmipFindISinGEbyName(__int64 a1, const wchar_t *a2, unsigne
   size_t v17; // rdi
   wchar_t *v18; // rdi
   unsigned int v19; // eax
-  unsigned int *v20; // rdx
-  unsigned int v21; // r9d
-  unsigned int v22; // r10d
-  __int64 v23; // r8
+  unsigned int v20; // r9d
+  unsigned int v21; // r10d
 
   v3 = -1LL;
   do
@@ -62,17 +60,12 @@ ULONG_PTR __fastcall WmipFindISinGEbyName(__int64 a1, const wchar_t *a2, unsigne
     {
       v18 = (wchar_t *)&a2[v17];
       v19 = wtoi(v18);
-      v20 = *(unsigned int **)(i + 88);
-      v21 = v19;
-      v22 = *v20;
-      if ( v19 >= *v20 )
+      v20 = v19;
+      v21 = **(_DWORD **)(i + 88);
+      if ( v19 >= v21 && v19 < v21 + *(_DWORD *)(i + 72) && (v19 || WmipIsNumber(v18)) )
       {
-        v23 = v22 + *(_DWORD *)(i + 72);
-        if ( v19 < (unsigned int)v23 && (v19 || WmipIsNumber(v18, (__int64)v20, v23, 0LL)) )
-        {
-          *a3 = v21 - v22;
-          goto LABEL_17;
-        }
+        *a3 = v20 - v21;
+        goto LABEL_17;
       }
     }
 LABEL_8:

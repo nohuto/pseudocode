@@ -20,143 +20,141 @@ char __fastcall wil::ActivityBase<PinManagerTelemetry,1,70368744177664,5,3355443
 {
   __int64 v4; // rcx
   const struct _tlgProvider_t *v5; // rax
-  __int64 v6; // r8
-  __int64 v7; // r9
-  RTL_SRWLOCK *v8; // rcx
-  __int64 v9; // r8
-  const struct _tlgProvider_t *v10; // rax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  const wchar_t *v13; // rcx
-  __int64 v14; // r8
-  _DWORD *v15; // rcx
-  int v16; // eax
-  int v18; // [rsp+B0h] [rbp-80h] BYREF
-  int v19; // [rsp+B4h] [rbp-7Ch] BYREF
-  int v20; // [rsp+B8h] [rbp-78h] BYREF
-  int v21; // [rsp+BCh] [rbp-74h] BYREF
-  int v22; // [rsp+C0h] [rbp-70h] BYREF
-  int v23; // [rsp+C4h] [rbp-6Ch] BYREF
-  const wchar_t *v24; // [rsp+C8h] [rbp-68h] BYREF
-  const WCHAR *v25; // [rsp+D0h] [rbp-60h] BYREF
-  const wchar_t *v26; // [rsp+D8h] [rbp-58h] BYREF
-  const wchar_t *v27; // [rsp+E0h] [rbp-50h] BYREF
-  const WCHAR *v28; // [rsp+E8h] [rbp-48h] BYREF
-  const wchar_t *v29; // [rsp+F0h] [rbp-40h] BYREF
-  const WCHAR *v30; // [rsp+F8h] [rbp-38h] BYREF
-  __int64 v31; // [rsp+100h] [rbp-30h] BYREF
-  const wchar_t *v32; // [rsp+108h] [rbp-28h] BYREF
-  const wchar_t *v33; // [rsp+110h] [rbp-20h] BYREF
-  __int64 v34; // [rsp+118h] [rbp-18h] BYREF
-  RTL_SRWLOCK *v35; // [rsp+120h] [rbp-10h] BYREF
+  __int64 v6; // r9
+  RTL_SRWLOCK *v7; // rcx
+  __int64 v8; // r8
+  const struct _tlgProvider_t *v9; // rax
+  __int64 v10; // r9
+  const wchar_t *v11; // rcx
+  __int64 v12; // r8
+  _DWORD *v13; // rcx
+  int v14; // eax
+  int v16; // [rsp+B0h] [rbp-80h] BYREF
+  int v17; // [rsp+B4h] [rbp-7Ch] BYREF
+  int v18; // [rsp+B8h] [rbp-78h] BYREF
+  int v19; // [rsp+BCh] [rbp-74h] BYREF
+  int v20; // [rsp+C0h] [rbp-70h] BYREF
+  int v21; // [rsp+C4h] [rbp-6Ch] BYREF
+  const wchar_t *v22; // [rsp+C8h] [rbp-68h] BYREF
+  const WCHAR *v23; // [rsp+D0h] [rbp-60h] BYREF
+  const wchar_t *v24; // [rsp+D8h] [rbp-58h] BYREF
+  const wchar_t *v25; // [rsp+E0h] [rbp-50h] BYREF
+  const WCHAR *v26; // [rsp+E8h] [rbp-48h] BYREF
+  const wchar_t *v27; // [rsp+F0h] [rbp-40h] BYREF
+  const WCHAR *v28; // [rsp+F8h] [rbp-38h] BYREF
+  __int64 v29; // [rsp+100h] [rbp-30h] BYREF
+  const wchar_t *v30; // [rsp+108h] [rbp-28h] BYREF
+  const wchar_t *v31; // [rsp+110h] [rbp-20h] BYREF
+  __int64 v32; // [rsp+118h] [rbp-18h] BYREF
+  RTL_SRWLOCK *v33; // [rsp+120h] [rbp-10h] BYREF
 
   if ( (a2[1] & 2) == 0 )
   {
     if ( (*(unsigned __int8 (__fastcall **)(_QWORD *, _QWORD))(*a1 + 16LL))(a1, (unsigned int)a2[4]) )
     {
-      v10 = PinManagerTelemetry::Provider(v4);
-      if ( *(_DWORD *)v10 > 2u && tlgKeywordOn((__int64)v10, 0x400000000000LL, v11, v10) )
+      v9 = PinManagerTelemetry::Provider(v4);
+      if ( *(_DWORD *)v9 > 2u && tlgKeywordOn((__int64)v9, 0x400000000000LL) )
       {
-        v13 = (const wchar_t *)*((_QWORD *)a2 + 6);
-        v22 = a2[4];
-        v30 = (const WCHAR *)*((_QWORD *)a2 + 15);
-        v14 = a1[34];
-        v29 = (const wchar_t *)*((_QWORD *)a2 + 14);
-        v21 = a2[26];
-        v28 = (const WCHAR *)*((_QWORD *)a2 + 12);
-        v27 = (const wchar_t *)*((_QWORD *)a2 + 11);
-        v20 = a2[20];
-        v26 = (const wchar_t *)*((_QWORD *)a2 + 9);
-        v19 = a2[8];
-        v25 = (const WCHAR *)*((_QWORD *)a2 + 3);
-        v18 = *a2;
-        v32 = (const wchar_t *)*((_QWORD *)a2 + 16);
-        LODWORD(v24) = a2[16];
-        v33 = (const wchar_t *)*((_QWORD *)a2 + 7);
-        LODWORD(v35) = a2[2];
-        v31 = (__int64)v13;
-        v23 = a2[17];
-        v34 = 0x1000000LL;
+        v11 = (const wchar_t *)*((_QWORD *)a2 + 6);
+        v20 = a2[4];
+        v28 = (const WCHAR *)*((_QWORD *)a2 + 15);
+        v12 = a1[34];
+        v27 = (const wchar_t *)*((_QWORD *)a2 + 14);
+        v19 = a2[26];
+        v26 = (const WCHAR *)*((_QWORD *)a2 + 12);
+        v25 = (const wchar_t *)*((_QWORD *)a2 + 11);
+        v18 = a2[20];
+        v24 = (const wchar_t *)*((_QWORD *)a2 + 9);
+        v17 = a2[8];
+        v23 = (const WCHAR *)*((_QWORD *)a2 + 3);
+        v16 = *a2;
+        v30 = (const wchar_t *)*((_QWORD *)a2 + 16);
+        LODWORD(v22) = a2[16];
+        v31 = (const wchar_t *)*((_QWORD *)a2 + 7);
+        LODWORD(v33) = a2[2];
+        v29 = (__int64)v11;
+        v21 = a2[17];
+        v32 = 0x1000000LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<char>>(
-          v12,
+          v10,
           byte_18086394E,
-          (const GUID *)(v14 + 8),
-          v12,
-          (__int64)&v34,
-          (__int64)&v35,
-          &v33,
-          (__int64)&v24,
-          &v32,
+          (const GUID *)(v12 + 8),
+          v10,
+          (__int64)&v32,
+          (__int64)&v33,
+          &v31,
+          (__int64)&v22,
+          &v30,
+          (__int64)&v16,
+          &v23,
+          (__int64)&v17,
+          &v24,
           (__int64)&v18,
           &v25,
-          (__int64)&v19,
           &v26,
-          (__int64)&v20,
+          (__int64)&v19,
           &v27,
           &v28,
+          (__int64)&v20,
           (__int64)&v21,
-          &v29,
-          &v30,
-          (__int64)&v22,
-          (__int64)&v23,
-          (const wchar_t **)&v31);
+          (const wchar_t **)&v29);
       }
     }
     else
     {
       v5 = PinManagerTelemetry::Provider(v4);
-      if ( *(_DWORD *)v5 > 2u && tlgKeywordOn((__int64)v5, 0x600000000000LL, v6, v5) )
+      if ( *(_DWORD *)v5 > 2u && tlgKeywordOn((__int64)v5, 0x600000000000LL) )
       {
-        v8 = (RTL_SRWLOCK *)*((_QWORD *)a2 + 15);
-        v9 = a1[34];
-        v18 = a2[26];
-        v25 = (const WCHAR *)*((_QWORD *)a2 + 12);
-        v26 = (const wchar_t *)*((_QWORD *)a2 + 11);
-        v19 = a2[20];
-        v27 = (const wchar_t *)*((_QWORD *)a2 + 9);
-        v20 = a2[8];
-        v28 = (const WCHAR *)*((_QWORD *)a2 + 3);
-        v21 = *a2;
-        v29 = (const wchar_t *)*((_QWORD *)a2 + 16);
-        v22 = a2[16];
-        v30 = (const WCHAR *)*((_QWORD *)a2 + 7);
-        v23 = a2[2];
-        v35 = v8;
-        v24 = (const wchar_t *)*((_QWORD *)a2 + 14);
-        v31 = 0x1000000LL;
+        v7 = (RTL_SRWLOCK *)*((_QWORD *)a2 + 15);
+        v8 = a1[34];
+        v16 = a2[26];
+        v23 = (const WCHAR *)*((_QWORD *)a2 + 12);
+        v24 = (const wchar_t *)*((_QWORD *)a2 + 11);
+        v17 = a2[20];
+        v25 = (const wchar_t *)*((_QWORD *)a2 + 9);
+        v18 = a2[8];
+        v26 = (const WCHAR *)*((_QWORD *)a2 + 3);
+        v19 = *a2;
+        v27 = (const wchar_t *)*((_QWORD *)a2 + 16);
+        v20 = a2[16];
+        v28 = (const WCHAR *)*((_QWORD *)a2 + 7);
+        v21 = a2[2];
+        v33 = v7;
+        v22 = (const wchar_t *)*((_QWORD *)a2 + 14);
+        v29 = 0x1000000LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>>(
-          v7,
+          v6,
           byte_180863A86,
-          (const GUID *)(v9 + 8),
-          v7,
-          (__int64)&v31,
-          (__int64)&v23,
-          &v30,
-          (__int64)&v22,
-          &v29,
+          (const GUID *)(v8 + 8),
+          v6,
+          (__int64)&v29,
           (__int64)&v21,
           &v28,
           (__int64)&v20,
           &v27,
           (__int64)&v19,
           &v26,
-          &v25,
           (__int64)&v18,
+          &v25,
+          (__int64)&v17,
           &v24,
-          (const WCHAR **)&v35);
+          &v23,
+          (__int64)&v16,
+          &v22,
+          (const WCHAR **)&v33);
       }
     }
   }
-  v35 = 0LL;
+  v33 = 0LL;
   wil::ActivityBase<NotificationCenterLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
     (__int64)a1,
-    &v35);
-  v15 = (_DWORD *)a1[34];
-  v16 = a2[2];
-  if ( v16 != v15[22] && (v16 != v15[18] || (int)v15[18] >= 0) )
+    &v33);
+  v13 = (_DWORD *)a1[34];
+  v14 = a2[2];
+  if ( v14 != v13[22] && (v14 != v13[18] || (int)v13[18] >= 0) )
   {
-    wil::StoredFailureInfo::SetFailureInfo((wil::StoredFailureInfo *)(v15 + 20), (const struct wil::FailureInfo *)a2);
+    wil::StoredFailureInfo::SetFailureInfo((wil::StoredFailureInfo *)(v13 + 20), (const struct wil::FailureInfo *)a2);
   }
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v35);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v33);
   return 1;
 }

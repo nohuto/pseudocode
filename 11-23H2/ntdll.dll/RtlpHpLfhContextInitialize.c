@@ -24,9 +24,8 @@ __int64 __fastcall RtlpHpLfhContextInitialize(
   __int64 i; // rcx
   __int64 v16; // rax
   int v17; // eax
-  __int64 v18; // r8
-  __int64 v19; // rdx
-  int v21; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v18; // rdx
+  int v20; // [rsp+40h] [rbp+18h] BYREF
 
   memset_thunk_772440563353939046((void *)a1, 0, 0x4C0uLL);
   v11 = a5;
@@ -49,9 +48,9 @@ __int64 __fastcall RtlpHpLfhContextInitialize(
   {
     *(_QWORD *)(a1 + 40) = a1 ^ RtlpHpHeapGlobals ^ v16;
   }
-  v17 = RtlQueryResourcePolicy(0, 0, &v21, 4LL);
-  v19 = 64LL;
-  if ( v17 >= 0 && v21 <= 10 )
+  v17 = RtlQueryResourcePolicy(0, 0, &v20, 4LL);
+  v18 = 64LL;
+  if ( v17 >= 0 && v20 <= 10 )
   {
     LOBYTE(a3) = 1;
   }
@@ -62,10 +61,10 @@ __int64 __fastcall RtlpHpLfhContextInitialize(
   *(_BYTE *)(a1 + 56) = a3;
   if ( (unsigned __int8)a3 > 1u )
   {
-    v19 = 64 - (unsigned int)(unsigned __int8)a3;
-    *(_QWORD *)(a1 + 48) = (char *)&unk_1801390C0 + ((unsigned __int64)(unsigned int)((62 - v19) * (v19 + 61)) >> 1);
+    v18 = 64 - (unsigned int)(unsigned __int8)a3;
+    *(_QWORD *)(a1 + 48) = (char *)&unk_1801390C0 + ((unsigned __int64)(unsigned int)((62 - v18) * (v18 + 61)) >> 1);
   }
   a5 = 1LL;
   memset64((void *)(a1 + 128), 1uLL, 0x81uLL);
-  return RtlpInitializeLfhRandomDataArray(0LL, v19, v18);
+  return RtlpInitializeLfhRandomDataArray(0LL, v18);
 }

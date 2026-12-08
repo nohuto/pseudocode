@@ -26,15 +26,17 @@ __int64 __fastcall NtUserPostKeyboardInputMessage(unsigned int a1, ULONG64 a2, _
   __int64 v15; // rcx
   BOOL v16; // edx
   char v18; // al
-  __int64 v19; // r8
-  __int16 v20; // r9
-  __int16 v21; // r10
+  __int16 v19; // r10
+  __int64 v20; // r8
+  __int16 v21; // r9
   __int16 v22; // r11
   unsigned __int32 v23; // ebx
   ULONG v24; // eax
   __int64 v25; // rcx
-  __int128 v26; // [rsp+68h] [rbp-50h]
-  int v27; // [rsp+78h] [rbp-40h]
+  __int64 v26; // [rsp+38h] [rbp-80h]
+  __int64 v27; // [rsp+40h] [rbp-78h]
+  __int128 v28; // [rsp+68h] [rbp-50h]
+  int v29; // [rsp+78h] [rbp-40h]
 
   v6 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterCritInternal(0);
   gptiCurrent = v6;
@@ -92,10 +94,12 @@ __int64 __fastcall NtUserPostKeyboardInputMessage(unsigned int a1, ULONG64 a2, _
     {
       a2 = MmUserProbeAddress;
     }
-    v26 = *(_OWORD *)a2;
-    v27 = *(_DWORD *)(a2 + 16);
+    v28 = *(_OWORD *)a2;
+    v29 = *(_DWORD *)(a2 + 16);
     v18 = CKeyboardProcessor::HandleLeftRightVKs(*(_QWORD *)(a2 + 8));
-    v23 = ApiSetEditionPostKeyboardInputMessage(a1, v18, v19, v26, v22, v20, v27, v19, v21, a3);
+    LOWORD(v27) = v19;
+    LODWORD(v26) = v20;
+    v23 = ApiSetEditionPostKeyboardInputMessage(a1, v18, v20, v28, v22, v21, v29, v26, v27, a3);
     v24 = RtlNtStatusToDosError(v23);
     UserSetLastError(v24);
     UserSessionSwitchLeaveCrit(v25);

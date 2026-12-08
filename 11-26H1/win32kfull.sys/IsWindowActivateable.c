@@ -13,7 +13,7 @@
  *     ?IsWindowCloaked@@YA_NPEBUtagWND@@@Z
  */
 
-bool __fastcall IsWindowActivateable(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+bool __fastcall IsWindowActivateable(const struct tagWND *a1, __int64 a2)
 {
   struct tagWND *CompositeAppFrameWindowOrSelf; // rax
 
@@ -26,6 +26,6 @@ bool __fastcall IsWindowActivateable(const struct tagWND *a1, __int64 a2, __int6
   {
     return 0;
   }
-  CompositeAppFrameWindowOrSelf = CoreWindowProp::GetCompositeAppFrameWindowOrSelf(a1, a2, a3, a4);
+  CompositeAppFrameWindowOrSelf = CoreWindowProp::GetCompositeAppFrameWindowOrSelf(a1, a2);
   return !IsWindowCloaked(CompositeAppFrameWindowOrSelf);
 }

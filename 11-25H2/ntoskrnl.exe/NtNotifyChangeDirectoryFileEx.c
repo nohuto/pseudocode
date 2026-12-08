@@ -125,7 +125,7 @@ LABEL_34:
       v32 = KeGetCurrentThread();
       --v32->KernelApcDisable;
       v33 = *(_QWORD *)&BugCheckParameter2[7];
-      v34 = (char *)KeAbPreAcquire(*(_QWORD *)&BugCheckParameter2[7] + 128LL, 0LL, 0LL);
+      v34 = (char *)KeAbPreAcquire(*(_QWORD *)&BugCheckParameter2[7] + 128LL, 0LL);
       BugCheckParameter2[0] = 0;
       if ( _InterlockedExchange((volatile __int32 *)(v33 + 116), 1) )
       {

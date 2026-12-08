@@ -9,28 +9,28 @@
  *     <none>
  */
 
-void __fastcall FreeQEntry(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall FreeQEntry(__int64 a1, __int64 a2)
 {
-  struct tagQMSG *v4; // rbx
-  __int64 v5; // rax
-  unsigned int v6; // eax
-  unsigned int v7; // eax
+  struct tagQMSG *v2; // rbx
+  __int64 v3; // rax
+  unsigned int v4; // eax
+  unsigned int v5; // eax
   __int64 UserSessionState; // rax
 
-  v4 = (struct tagQMSG *)a1;
+  v2 = (struct tagQMSG *)a1;
   if ( (*(_DWORD *)(a1 + 100) & 8) != 0 && !*(_DWORD *)(a1 + 96) )
   {
-    if ( (v6 = *(_DWORD *)(a1 + 24), v6 >= 0x241) && v6 <= 0x244
-      || (v7 = v6 - 581, v7 <= 0x12) && (a1 = 507647LL, _bittest((const int *)&a1, v7)) )
+    if ( (v4 = *(_DWORD *)(a1 + 24), v4 >= 0x241) && v4 <= 0x244
+      || (v5 = v4 - 581, v5 <= 0x12) && (a1 = 507647LL, _bittest((const int *)&a1, v5)) )
     {
-      UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+      UserSessionState = W32GetUserSessionState(a1, a2);
       CTouchProcessor::UnreferenceMsgDataExternal(
         *(_QWORD *)(UserSessionState + 3248),
-        *((_QWORD *)v4 + 5),
+        *((_QWORD *)v2 + 5),
         2LL,
-        (__int64)v4);
+        (__int64)v2);
     }
   }
-  v5 = W32GetUserSessionState(a1, a2, a3, a4);
-  Win32FreeToPagedLookasideList(*(_QWORD *)(v5 + 17912), (__int64)v4);
+  v3 = W32GetUserSessionState(a1, a2);
+  Win32FreeToPagedLookasideList(*(_QWORD *)(v3 + 17912), (__int64)v2);
 }

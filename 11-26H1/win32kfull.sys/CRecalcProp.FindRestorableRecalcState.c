@@ -13,39 +13,38 @@ struct CRecalcState *__fastcall CRecalcProp::FindRestorableRecalcState(const str
 {
   __int64 v2; // rdx
   const struct tagWND *v3; // r8
-  __int64 v4; // r9
-  char v5; // cl
+  char v4; // cl
   CRecalcState *i; // rbx
-  char v8; // bl
-  char v9; // di
+  char v7; // bl
+  char v8; // di
   __int64 UserSessionState; // rax
 
   if ( IsWindowCloaked(this[2]) )
   {
     return 0LL;
   }
-  v5 = *(_BYTE *)(*((_QWORD *)v3 + 5) + 31LL);
-  if ( (v5 & 0x10) == 0 )
+  v4 = *(_BYTE *)(*((_QWORD *)v3 + 5) + 31LL);
+  if ( (v4 & 0x10) == 0 )
   {
-    v8 = 1;
+    v7 = 1;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-      || (v9 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v8 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v9 = 0;
+      v8 = 0;
     }
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
       || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
     {
-      v8 = 0;
+      v7 = 0;
     }
-    if ( v9 || v8 )
+    if ( v8 || v7 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v2, v3, v4);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v2);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v9,
         v8,
+        v7,
         *(void **)(UserSessionState + 70528),
         5u,
         7u,
@@ -54,7 +53,7 @@ struct CRecalcState *__fastcall CRecalcProp::FindRestorableRecalcState(const str
     }
     return 0LL;
   }
-  if ( (v5 & 0x20) == 0 || !CRecalcState::ShouldRestoreWindowToState(this[4], v3) )
+  if ( (v4 & 0x20) == 0 || !CRecalcState::ShouldRestoreWindowToState(this[4], v3) )
   {
     for ( i = this[5]; i; i = (CRecalcState *)*((_QWORD *)i + 1) )
     {

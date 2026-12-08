@@ -23,77 +23,71 @@ void __fastcall std::_Builder<unsigned short const *,unsigned short,std::regex_t
   __int64 v8; // rbp
   unsigned int v9; // ebx
   unsigned __int64 v10; // rsi
-  _QWORD *v11; // rax
+  __int64 v11; // rdx
   __int64 v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // rax
-  __int64 v15; // r8
-  unsigned __int16 *v16; // r9
-  bool v17; // di
-  __int64 v18; // rcx
-  _OWORD *v19; // rdx
-  _OWORD *v20; // rax
-  __int64 v21; // [rsp+20h] [rbp-A8h]
-  __int16 v22; // [rsp+30h] [rbp-98h] BYREF
-  _BYTE v23[6]; // [rsp+32h] [rbp-96h] BYREF
-  _OWORD *v24; // [rsp+38h] [rbp-90h]
-  _BYTE v25[16]; // [rsp+40h] [rbp-88h] BYREF
-  __int64 v26; // [rsp+50h] [rbp-78h]
-  _QWORD v27[4]; // [rsp+60h] [rbp-68h] BYREF
+  __int64 v13; // r8
+  unsigned __int16 *v14; // r9
+  bool v15; // di
+  __int64 v16; // rcx
+  _OWORD *v17; // rdx
+  _OWORD *v18; // rax
+  __int64 v19; // [rsp+20h] [rbp-A8h]
+  __int16 v20; // [rsp+30h] [rbp-98h] BYREF
+  _BYTE v21[6]; // [rsp+32h] [rbp-96h] BYREF
+  _OWORD *v22; // [rsp+38h] [rbp-90h]
+  _BYTE v23[16]; // [rsp+40h] [rbp-88h] BYREF
+  __int64 v24; // [rsp+50h] [rbp-78h]
+  _QWORD v25[4]; // [rsp+60h] [rbp-68h] BYREF
 
   v8 = *(_QWORD *)(a1 + 8);
   std::_Regex_traits<unsigned short>::transform_primary<unsigned short const *>(
     *(__int64 **)(a1 + 24),
-    (__int64)v25,
+    (__int64)v23,
     a2,
     (__int64)a3,
-    v21);
+    v19);
   v9 = 0;
   v10 = 0LL;
   do
   {
-    v22 = v9;
-    v11 = std::_Regex_traits<unsigned short>::transform_primary<unsigned short *>(
-            *(__int64 **)(a1 + 24),
-            v27,
-            &v22,
-            v23);
-    v12 = std::wstring::c_str((__int64)v25, v11);
-    v14 = std::wstring::c_str(v13, v13, *(_QWORD *)(v13 + 16), v12);
-    v17 = v15 == v26 && !(unsigned int)std::_WChar_traits<unsigned short>::compare(v14, v16, v15);
-    std::wstring::_Tidy_deallocate((__int64)v27);
-    if ( v17 )
+    v20 = v9;
+    std::_Regex_traits<unsigned short>::transform_primary<unsigned short *>(*(__int64 **)(a1 + 24), v25, &v20, v21);
+    std::wstring::c_str((__int64)v23);
+    v12 = std::wstring::c_str(v11);
+    v15 = v13 == v24 && !(unsigned int)std::_WChar_traits<unsigned short>::compare(v12, v14, v13);
+    std::wstring::_Tidy_deallocate((__int64)v25);
+    if ( v15 )
     {
-      v19 = *(_OWORD **)(v8 + 40);
-      if ( !v19 )
+      v17 = *(_OWORD **)(v8 + 40);
+      if ( !v17 )
       {
-        v20 = operator new(0x20uLL);
-        v19 = v20;
-        v24 = v20;
-        if ( v20 )
+        v18 = operator new(0x20uLL);
+        v17 = v18;
+        v22 = v18;
+        if ( v18 )
         {
-          *v20 = 0LL;
-          v20[1] = 0LL;
+          *v18 = 0LL;
+          v18[1] = 0LL;
         }
         else
         {
-          v19 = 0LL;
+          v17 = 0LL;
         }
-        *(_QWORD *)(v8 + 40) = v19;
+        *(_QWORD *)(v8 + 40) = v17;
       }
-      v18 = *((unsigned __int8 *)v19 + (v10 >> 3));
-      LODWORD(v18) = v18 | (1 << (v9 & 7));
-      *((_BYTE *)v19 + (v10 >> 3)) = v18;
+      v16 = *((unsigned __int8 *)v17 + (v10 >> 3));
+      LODWORD(v16) = v16 | (1 << (v9 & 7));
+      *((_BYTE *)v17 + (v10 >> 3)) = v16;
     }
     ++v9;
     ++v10;
   }
   while ( v9 < 0x100 );
   std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Char_to_elts(
-    v18,
+    v16,
     (__int16 *)a2,
     a3,
     a4,
     (__int64 *)(v8 + 72));
-  std::wstring::_Tidy_deallocate((__int64)v25);
+  std::wstring::_Tidy_deallocate((__int64)v23);
 }

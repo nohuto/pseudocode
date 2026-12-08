@@ -18,108 +18,108 @@
  *     CmSiFreeMemory
  */
 
-__int64 __fastcall CmpConstructNameWithStatus(__int64 a1, _QWORD *a2, __int64 a3)
+__int64 __fastcall CmpConstructNameWithStatus(__int64 a1, _QWORD *a2)
 {
-  char v5; // al
-  int v6; // ebx
+  BOOLEAN v4; // al
+  int v5; // ebx
   struct _PRIVILEGE_SET *Pool; // rdi
-  char v8; // bp
-  __int16 v9; // ax
-  PPRIVILEGE_SET v10; // rcx
-  int v11; // eax
-  unsigned int v12; // ebx
-  __int64 v14; // rcx
-  struct _PRIVILEGE_SET *v15; // rdx
-  __int128 v16; // [rsp+20h] [rbp-38h] BYREF
+  BOOLEAN v7; // bp
+  __int16 v8; // ax
+  PPRIVILEGE_SET v9; // rcx
+  int v10; // eax
+  unsigned int v11; // ebx
+  __int64 v13; // rcx
+  struct _PRIVILEGE_SET *v14; // rdx
+  __int128 v15; // [rsp+20h] [rbp-38h] BYREF
   PPRIVILEGE_SET Privileges[2]; // [rsp+30h] [rbp-28h]
-  __int64 v18; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v17; // [rsp+60h] [rbp+8h] BYREF
 
-  v18 = 0LL;
-  v16 = 0LL;
-  WORD1(v16) = -1;
+  v17 = 0LL;
+  v15 = 0LL;
+  WORD1(v15) = -1;
   *(_OWORD *)Privileges = 0LL;
-  v5 = CmpAcquireShutdownRundown(a1, a2, a3);
-  v6 = *(__int16 *)(a1 + 66);
+  v4 = CmpAcquireShutdownRundown();
+  v5 = *(__int16 *)(a1 + 66);
   Pool = 0LL;
-  v8 = v5;
-  if ( v6 < 2
-    || (Pool = (struct _PRIVILEGE_SET *)CmpAllocatePool(POOL_FLAG_PAGED, 8LL * (unsigned int)(v6 - 1), 0x35364D43u)) != 0LL )
+  v7 = v4;
+  if ( v5 < 2
+    || (Pool = (struct _PRIVILEGE_SET *)CmpAllocatePool(POOL_FLAG_PAGED, 8LL * (unsigned int)(v5 - 1), 0x35364D43u)) != 0LL )
   {
-    LOWORD(v16) = v6;
+    LOWORD(v15) = v5;
     Privileges[1] = Pool;
-    v9 = *(_WORD *)(a1 + 66);
-    WORD1(v16) = v9;
-    if ( v9 )
+    v8 = *(_WORD *)(a1 + 66);
+    WORD1(v15) = v8;
+    if ( v8 )
     {
-      v14 = *(_QWORD *)(a1 + 192);
-      if ( v14 )
+      v13 = *(_QWORD *)(a1 + 192);
+      if ( v13 )
       {
         do
         {
-          v15 = *(struct _PRIVILEGE_SET **)(v14 + 16);
-          if ( v9 >= 2 )
+          v14 = *(struct _PRIVILEGE_SET **)(v13 + 16);
+          if ( v8 >= 2 )
           {
-            *((_QWORD *)Pool + v9 - 2) = v15;
+            *((_QWORD *)Pool + v8 - 2) = v14;
           }
           else
           {
-            Privileges[v9 - 1] = v15;
+            Privileges[v8 - 1] = v14;
             Pool = Privileges[1];
           }
-          v14 = *(_QWORD *)(v14 + 24);
-          --v9;
+          v13 = *(_QWORD *)(v13 + 24);
+          --v8;
         }
-        while ( v14 );
-        v9 = WORD1(v16);
+        while ( v13 );
+        v8 = WORD1(v15);
       }
     }
     else
     {
-      *((_QWORD *)&v16 + 1) = a1;
+      *((_QWORD *)&v15 + 1) = a1;
     }
-    if ( v8 && (*(_DWORD *)(a1 + 8) & 0x20000) == 0 )
+    if ( v7 && (*(_DWORD *)(a1 + 8) & 0x20000) == 0 )
     {
-      while ( v9 >= 0 )
+      while ( v8 >= 0 )
       {
-        v10 = v9 >= 2 ? (PPRIVILEGE_SET)*((_QWORD *)Pool + v9 - 2) : Privileges[v9 - 1];
-        if ( HIWORD(v10[3].Control) && BYTE1(v10[3].Control) == 1 )
+        v9 = v8 >= 2 ? (PPRIVILEGE_SET)*((_QWORD *)Pool + v8 - 2) : Privileges[v8 - 1];
+        if ( HIWORD(v9[3].Control) && BYTE1(v9[3].Control) == 1 )
         {
           break;
         }
-        if ( v10[2].PrivilegeCount != -1 )
+        if ( v9[2].PrivilegeCount != -1 )
         {
           if ( *(_DWORD *)(a1 + 40) != -1 || (*(_DWORD *)(a1 + 184) & 0x40000) == 0 )
           {
-            v11 = CmpConstructNameFromKeyNodes((__int64)&v16, &v18);
+            v10 = CmpConstructNameFromKeyNodes((__int64)&v15, &v17);
             Pool = Privileges[1];
             goto LABEL_14;
           }
           break;
         }
-        --v9;
+        --v8;
       }
     }
-    v11 = CmpConstructNameFromKcbNameBlocks(a1, &v18);
+    v10 = CmpConstructNameFromKcbNameBlocks(a1, &v17);
 LABEL_14:
-    v12 = v11;
-    if ( v11 >= 0 )
+    v11 = v10;
+    if ( v10 >= 0 )
     {
-      v12 = 0;
-      *a2 = v18;
+      v11 = 0;
+      *a2 = v17;
     }
   }
   else
   {
     Pool = Privileges[1];
-    v12 = -1073741670;
+    v11 = -1073741670;
   }
   if ( Pool )
   {
     CmSiFreeMemory(Pool);
   }
-  if ( v8 )
+  if ( v7 )
   {
     CmpReleaseShutdownRundown();
   }
-  return v12;
+  return v11;
 }

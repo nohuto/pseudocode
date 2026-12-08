@@ -27,72 +27,70 @@ __int64 *__fastcall ShareJsonResourceHelpers::GetBestEffortCategorizer_std::vect
   __int64 **v5; // rsi
   __int64 **v6; // r14
   char **v7; // rax
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 *v10; // rbx
-  __int64 *v11; // rax
-  char **v12; // rcx
-  _QWORD *v13; // rax
-  __int64 **v14; // rbx
-  __int64 *v15; // rax
+  __int64 *v8; // rbx
+  __int64 *v9; // rax
+  char **v10; // rcx
+  _QWORD *v11; // rax
+  __int64 **v12; // rbx
+  __int64 *v13; // rax
   __int64 **i; // rax
   __int64 *j; // rax
-  _QWORD v19[4]; // [rsp+38h] [rbp-91h] BYREF
-  __int64 v20; // [rsp+58h] [rbp-71h] BYREF
-  char v21[16]; // [rsp+68h] [rbp-61h] BYREF
-  char v22[16]; // [rsp+78h] [rbp-51h] BYREF
-  __int64 v23[4]; // [rsp+88h] [rbp-41h] BYREF
-  _QWORD v24[4]; // [rsp+A8h] [rbp-21h] BYREF
-  __int64 ***v25; // [rsp+C8h] [rbp-1h] BYREF
-  unsigned __int64 v26; // [rsp+D0h] [rbp+7h]
-  char *v27[4]; // [rsp+D8h] [rbp+Fh] BYREF
+  _QWORD v17[4]; // [rsp+38h] [rbp-91h] BYREF
+  __int64 v18; // [rsp+58h] [rbp-71h] BYREF
+  char v19[16]; // [rsp+68h] [rbp-61h] BYREF
+  char v20[16]; // [rsp+78h] [rbp-51h] BYREF
+  __int64 v21[4]; // [rsp+88h] [rbp-41h] BYREF
+  _QWORD v22[4]; // [rsp+A8h] [rbp-21h] BYREF
+  __int64 ***v23; // [rsp+C8h] [rbp-1h] BYREF
+  unsigned __int64 v24; // [rsp+D0h] [rbp+7h]
+  char *v25[4]; // [rsp+D8h] [rbp+Fh] BYREF
 
-  v26 = 0LL;
+  v24 = 0LL;
   v4 = operator new(0x40uLL);
   *v4 = v4;
   v4[1] = v4;
   v4[2] = v4;
   *((_WORD *)v4 + 12) = 257;
-  v25 = (__int64 ***)v4;
+  v23 = (__int64 ***)v4;
   v5 = *a2;
   v6 = a2[1];
   if ( *a2 != v6 )
   {
     do
     {
-      v7 = (char **)std::wstring::wstring(v23, v5);
-      ShareJsonResourceHelpers::ConvertWstringToLowerCase(v27, v7, v8, v9);
-      v10 = (__int64 *)&off_18061F7F0;
+      v7 = (char **)std::wstring::wstring(v21, v5);
+      ShareJsonResourceHelpers::ConvertWstringToLowerCase(v25, v7);
+      v8 = (__int64 *)&off_18061F7F0;
       do
       {
-        v11 = std::wstring::operator std::basic_string_view<unsigned short>(v27, &v20);
-        if ( std::_Traits_equal<std::char_traits<unsigned short>>(*v10, v10[1], *v11, v11[1]) )
+        v9 = std::wstring::operator std::basic_string_view<unsigned short>(v25, &v18);
+        if ( std::_Traits_equal<std::char_traits<unsigned short>>(*v8, v8[1], *v9, v9[1]) )
         {
           break;
         }
-        v10 += 4;
+        v8 += 4;
       }
-      while ( v10 != (__int64 *)&stru_18061FFB0 );
-      if ( v10 == (__int64 *)&stru_18061FFB0 )
+      while ( v8 != (__int64 *)&stru_18061FFB0 );
+      if ( v8 == (__int64 *)&stru_18061FFB0 )
       {
-        std::wstring::wstring(v19, L"Default");
+        std::wstring::wstring(v17, L"Default");
         std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>::insert<0,0>(
-          (__int64 *)&v25,
-          (__int64)v21,
-          v19);
-        v12 = (char **)v19;
+          (__int64 *)&v23,
+          (__int64)v19,
+          v17);
+        v10 = (char **)v17;
       }
       else
       {
-        v13 = std::wstring::wstring(v24, (__int64)(v10 + 2));
+        v11 = std::wstring::wstring(v22, (__int64)(v8 + 2));
         std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>::insert<0,0>(
-          (__int64 *)&v25,
-          (__int64)v22,
-          v13);
-        v12 = (char **)v24;
+          (__int64 *)&v23,
+          (__int64)v20,
+          v11);
+        v10 = (char **)v22;
       }
-      std::wstring::_Tidy_deallocate(v12);
-      std::wstring::_Tidy_deallocate(v27);
+      std::wstring::_Tidy_deallocate(v10);
+      std::wstring::_Tidy_deallocate(v25);
       v5 += 4;
     }
     while ( v5 != v6 );
@@ -100,37 +98,37 @@ __int64 *__fastcall ShareJsonResourceHelpers::GetBestEffortCategorizer_std::vect
   *a1 = 0LL;
   a1[1] = 0LL;
   a1[2] = 0LL;
-  std::vector<std::wstring>::reserve(a1, v26);
-  v14 = *v25;
-  while ( !*((_BYTE *)v14 + 25) )
+  std::vector<std::wstring>::reserve(a1, v24);
+  v12 = *v23;
+  while ( !*((_BYTE *)v12 + 25) )
   {
     if ( a1[1] == a1[2] )
     {
-      std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(a1, a1[1], v14 + 4);
+      std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(a1, a1[1], v12 + 4);
     }
     else
     {
-      std::wstring::wstring((_QWORD *)a1[1], v14 + 4);
+      std::wstring::wstring((_QWORD *)a1[1], v12 + 4);
       a1[1] += 32LL;
     }
-    v15 = v14[2];
-    if ( *((_BYTE *)v15 + 25) )
+    v13 = v12[2];
+    if ( *((_BYTE *)v13 + 25) )
     {
-      for ( i = (__int64 **)v14[1]; !*((_BYTE *)i + 25) && v14 == (__int64 **)i[2]; i = (__int64 **)i[1] )
+      for ( i = (__int64 **)v12[1]; !*((_BYTE *)i + 25) && v12 == (__int64 **)i[2]; i = (__int64 **)i[1] )
       {
-        v14 = i;
+        v12 = i;
       }
-      v14 = i;
+      v12 = i;
     }
     else
     {
-      v14 = (__int64 **)v14[2];
-      for ( j = (__int64 *)*v15; !*((_BYTE *)j + 25); j = *v14 )
+      v12 = (__int64 **)v12[2];
+      for ( j = (__int64 *)*v13; !*((_BYTE *)j + 25); j = *v12 )
       {
-        v14 = (__int64 **)*v14;
+        v12 = (__int64 **)*v12;
       }
     }
   }
-  std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>::~_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>(&v25);
+  std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>::~_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>(&v23);
   return a1;
 }

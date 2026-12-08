@@ -12,9 +12,7 @@ ULONG64 RtlGetEnabledExtendedFeatures(ULONG64 FeatureMask)
   __int64 v2; // rdx
   __int64 v3; // rax
 
-  v1 = RtlpArchContextFlagFromMachine(
-         0x8664u,
-         FeatureMask & (SharedUserData.XState.EnabledUserVisibleSupervisorFeatures | SharedUserData.XState.EnabledFeatures));
+  v1 = RtlpArchContextFlagFromMachine(0x8664u);
   if ( (v1 & 0x10000) != 0 )
   {
     v3 = 0x40000000000009FFLL;

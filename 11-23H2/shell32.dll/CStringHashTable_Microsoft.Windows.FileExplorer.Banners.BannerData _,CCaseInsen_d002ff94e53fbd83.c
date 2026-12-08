@@ -35,8 +35,7 @@ HLOCAL __fastcall CStringHashTable<Microsoft::Windows::FileExplorer::Banners::Ba
       {
         v2 = CSimpleHashTable<unsigned short const *,Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::s_EnumAdaptor<_lambda_e7b0eda57dec3d6b13b17f5a31e7eb5e_>(
                (__int64)&v7,
-               (LPVOID *)(v3 + 8 + 24 * v5),
-               v3 + 8 * (3 * v5 + 2));
+               (LPVOID *)(v3 + 8 + 24 * v5));
         v3 = *(_QWORD *)(a1 + 16);
       }
       v5 = (unsigned int)(v5 + 1);

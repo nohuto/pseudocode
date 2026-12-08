@@ -91,14 +91,10 @@
  *     ?Arm@AtomicExecutionCheck@@QEAAXXZ
  */
 
-AtomicExecutionCheck *__fastcall AtomicExecutionCheck::AtomicExecutionCheck(
-        AtomicExecutionCheck *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+AtomicExecutionCheck *__fastcall AtomicExecutionCheck::AtomicExecutionCheck(AtomicExecutionCheck *a1, __int64 a2)
 {
   *(_BYTE *)a1 = 0;
   *((_QWORD *)a1 + 1) = 0LL;
-  AtomicExecutionCheck::Arm(a1, a2, a3, a4);
+  AtomicExecutionCheck::Arm(a1, a2);
   return a1;
 }

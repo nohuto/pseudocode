@@ -34,8 +34,8 @@ void HalpNumaSwapP0NodeToFront()
   __int16 v22; // r8
   int v23; // [rsp+50h] [rbp+28h] BYREF
   unsigned int v24; // [rsp+58h] [rbp+30h] BYREF
-  int v25; // [rsp+60h] [rbp+38h] BYREF
-  int v26; // [rsp+68h] [rbp+40h] BYREF
+  unsigned int v25; // [rsp+60h] [rbp+38h] BYREF
+  unsigned int v26; // [rsp+68h] [rbp+40h] BYREF
 
   v23 = 0;
   v26 = 0;
@@ -46,7 +46,7 @@ void HalpNumaSwapP0NodeToFront()
     v0 = HalpNumaConfig;
     if ( HalpNumaConfig )
     {
-      if ( HalpGetNumaProcMemoryCount((__int64)&v26, (__int64)&v25, &v24, &v23)
+      if ( HalpGetNumaProcMemoryCount(&v26, &v25, &v24, &v23)
         && (v23 = 0, (int)HalpInterruptGetIdentifiers(0, &v23, 0LL) >= 0) )
       {
         for ( i = 0; i < *(_DWORD *)(v0 + 60); ++i )

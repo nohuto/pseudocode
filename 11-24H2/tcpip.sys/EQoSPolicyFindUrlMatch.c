@@ -18,8 +18,7 @@ __int64 __fastcall EQoSPolicyFindUrlMatch(__int64 a1, __int64 *a2)
   __int64 v7; // r8
   _QWORD *v8; // rax
   __int64 v9; // rax
-  __int64 v10; // rdx
-  PVOID v12; // rcx
+  PVOID v11; // rcx
   KIRQL NewIrql; // [rsp+40h] [rbp+8h] BYREF
 
   *a2 = 0LL;
@@ -31,12 +30,12 @@ __int64 __fastcall EQoSPolicyFindUrlMatch(__int64 a1, __int64 *a2)
   {
     for ( i = (PVOID *)EQoSPolicyTableList; i != &EQoSPolicyTableList; i = (PVOID *)*i )
     {
-      v12 = i[4];
-      if ( !v12 )
+      v11 = i[4];
+      if ( !v11 )
       {
         break;
       }
-      if ( RtlEqualSid(v12, v4) )
+      if ( RtlEqualSid(v11, v4) )
       {
         goto LABEL_4;
       }
@@ -72,7 +71,7 @@ LABEL_8:
     if ( ((v9 + 1) & 0xFFFFFFFFFFFFFFFEuLL) == 0 )
     {
       *a2 = 0LL;
-      EQoSDereferenceQoSProfile(UrlMatchInTable, v10);
+      EQoSDereferenceQoSProfile(UrlMatchInTable);
       UrlMatchInTable = 0LL;
     }
   }

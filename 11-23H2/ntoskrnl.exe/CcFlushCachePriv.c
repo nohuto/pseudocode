@@ -22,10 +22,9 @@
  *     memset
  */
 
-void __fastcall CcFlushCachePriv(const void *a1, __int64 a2, __int64 a3, _QWORD *a4, char a5, __int128 *a6, __int64 a7)
+void __fastcall CcFlushCachePriv(const void *a1, __int64 a2, int a3, _QWORD *a4, char a5, __int128 *a6, __int64 a7)
 {
   __int128 *v7; // rdi
-  int v9; // r15d
   void *PoolWithTagFromNode; // rax
   __int64 v13; // rbx
   __int64 v14; // rax
@@ -33,7 +32,6 @@ void __fastcall CcFlushCachePriv(const void *a1, __int64 a2, __int64 a3, _QWORD 
 
   v7 = &v15;
   v15 = 0LL;
-  v9 = a3;
   if ( a6 )
   {
     v7 = a6;
@@ -55,7 +53,7 @@ void __fastcall CcFlushCachePriv(const void *a1, __int64 a2, __int64 a3, _QWORD 
   }
   *(_QWORD *)(v13 + 72) = 0LL;
   *(_QWORD *)(v13 + 96) = a2;
-  *(_DWORD *)(v13 + 104) = v9;
+  *(_DWORD *)(v13 + 104) = a3;
   *(_BYTE *)(v13 + 108) = a5;
   *(_QWORD *)(v13 + 112) = v7;
   *(_QWORD *)(v13 + 24) = a1;
@@ -64,7 +62,7 @@ void __fastcall CcFlushCachePriv(const void *a1, __int64 a2, __int64 a3, _QWORD 
     *(_QWORD *)(v13 + 80) = *a4;
     *(_QWORD *)(v13 + 88) = v13 + 80;
   }
-  if ( CcFlushCachePreProcess(v13, a2, a3, (__int64)a4) )
+  if ( CcFlushCachePreProcess(v13) )
   {
     if ( *(_BYTE *)(v13 + 132) )
     {

@@ -8,9 +8,9 @@
  *     MiZeroPhysicalPage
  */
 
-void __fastcall MiPerformFinalZeroing(ULONG_PTR *a1, unsigned int a2, unsigned int a3)
+void __fastcall MiPerformFinalZeroing(ULONG_PTR *a1, unsigned int a2, int a3)
 {
-  unsigned __int64 v3; // r9
+  __int64 v3; // r9
   __int64 v5; // rdi
   ULONG_PTR *v7; // rsi
   ULONG_PTR *v8; // rdx

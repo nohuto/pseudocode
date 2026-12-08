@@ -29,7 +29,7 @@ __int64 __fastcall DirectComposition::CPathGeometryMarshaler::SetReferenceProper
              a5);
   }
   v8 = 0;
-  if ( a4 && !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 155, 0LL) )
+  if ( a4 && !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 155) )
   {
     return (unsigned int)-1073741811;
   }

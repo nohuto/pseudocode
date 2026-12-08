@@ -19,37 +19,36 @@
 
 __int64 StopFade()
 {
-  __int64 v0; // rcx
-  struct tagWND *v1; // rax
-  int v2; // ecx
-  LONG v3; // edi
+  struct tagWND *v0; // rax
+  int v1; // ecx
+  LONG v2; // edi
   HDC DCEx; // rbx
-  LONG v5; // esi
+  LONG v4; // esi
   unsigned __int8 Layout; // al
-  HDC v7; // rdx
+  HDC v6; // rdx
   __int64 StockObject; // rax
   __int64 result; // rax
 
   FindTimer(gTermIO[1], 65526LL, 2u, 1, 0LL);
-  v1 = DeleteFadeSprite(v0);
-  v2 = gfade[12];
-  if ( (v2 & 2) == 0 && (v2 & 1) != 0 )
+  v0 = DeleteFadeSprite();
+  v1 = gfade[12];
+  if ( (v1 & 2) == 0 && (v1 & 1) != 0 )
   {
-    if ( v1 )
+    if ( v0 )
     {
-      v3 = 0;
-      DCEx = _GetDCEx((HWND)v1, 0LL, 3u);
-      v5 = 0;
+      v2 = 0;
+      DCEx = _GetDCEx((HWND)v0, 0LL, 3u);
+      v4 = 0;
     }
     else
     {
-      v3 = gfade[6];
-      v5 = gfade[7];
+      v2 = gfade[6];
+      v4 = gfade[7];
       DCEx = *(HDC *)(gpDispInfo + 56LL);
     }
     Layout = GreGetLayout((__int64)DCEx);
-    NtGdiBitBltInternal(DCEx, v3, v5, gfade[8], gfade[9], *(HDC *)&gfade[2], 0, 0, (Layout << 31) + 13369376, 0, 0);
-    _ReleaseDC((HWND)DCEx, v7);
+    NtGdiBitBltInternal(DCEx, v2, v4, gfade[8], gfade[9], *(HDC *)&gfade[2], 0, 0, (Layout << 31) + 13369376, 0, 0);
+    _ReleaseDC((HWND)DCEx, v6);
   }
   StockObject = GreGetStockObject(21LL);
   GreSelectBitmap(*(_QWORD *)&gfade[2], StockObject);

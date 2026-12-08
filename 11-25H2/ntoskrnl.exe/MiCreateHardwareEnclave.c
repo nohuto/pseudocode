@@ -49,29 +49,28 @@ __int64 __fastcall MiCreateHardwareEnclave(__int64 a1, __int64 a2, unsigned __in
   __int64 v24; // rbx
   ULONG_PTR v25; // rbx
   int v26; // ebp
-  __int64 v27; // rcx
-  int v28; // eax
-  int v29; // ecx
-  __int16 v30; // ax
-  int v31; // [rsp+20h] [rbp-78h]
-  __int128 v32; // [rsp+40h] [rbp-58h] BYREF
-  __int64 v33; // [rsp+50h] [rbp-48h]
-  int v34; // [rsp+A0h] [rbp+8h] BYREF
-  int v35; // [rsp+A4h] [rbp+Ch]
-  unsigned __int64 ValidPte; // [rsp+A8h] [rbp+10h] BYREF
-  __int64 v37; // [rsp+B8h] [rbp+20h]
+  int v27; // eax
+  int v28; // ecx
+  __int16 v29; // ax
+  int v30; // [rsp+20h] [rbp-78h]
+  __int128 v31; // [rsp+40h] [rbp-58h] BYREF
+  __int64 v32; // [rsp+50h] [rbp-48h]
+  int v33; // [rsp+A0h] [rbp+8h] BYREF
+  int v34; // [rsp+A4h] [rbp+Ch]
+  unsigned __int64 ValidPte; // [rsp+A8h] [rbp+10h]
+  __int64 v36; // [rsp+B8h] [rbp+20h]
 
-  v37 = a4;
-  v35 = HIDWORD(a1);
+  v36 = a4;
+  v34 = HIDWORD(a1);
   CurrentThread = KeGetCurrentThread();
-  v34 = 0;
+  v33 = 0;
   v7 = *(unsigned __int8 *)(a2 + 32);
   v8 = *(unsigned __int8 *)(a2 + 33);
   Process = (__int64)CurrentThread->ApcState.Process;
-  v33 = 0LL;
+  v32 = 0LL;
   v11 = (*(unsigned int *)(a2 + 24) | (unsigned __int64)(v7 << 32)) << 12;
   v12 = ((*(unsigned int *)(a2 + 28) | (unsigned __int64)(v8 << 32)) << 12) | 0xFFF;
-  v32 = 0LL;
+  v31 = 0LL;
   VmPartition = MiGetVmPartition(Process + 1024);
   if ( !ExAcquireRundownProtection_0(&stru_140E37778) )
   {
@@ -79,7 +78,7 @@ __int64 __fastcall MiCreateHardwareEnclave(__int64 a1, __int64 a2, unsigned __in
   }
   *(_QWORD *)(a2 + 120) = Process;
   --CurrentThread->SpecialApcDisable;
-  v15 = KeAbPreAcquire((__int64)&qword_140E37770, 0LL, 0LL);
+  v15 = KeAbPreAcquire((__int64)&qword_140E37770, 0LL);
   v16 = v15;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E37770, 0LL) )
   {
@@ -115,10 +114,10 @@ __int64 __fastcall MiCreateHardwareEnclave(__int64 a1, __int64 a2, unsigned __in
     if ( !a3 || (v20 = MiReserveEnclavePages(a2, VmPartition, (a3 >> 12) + ((a3 & 0xFFF) != 0)), v20 >= 0) )
     {
       IdealNodeNumberThread = KeGetIdealNodeNumberThread((__int64)KeGetCurrentThread());
-      MiAllocateEnclavePages(VmPartition, IdealNodeNumberThread, 0, 1LL, (__int64 *)&v32);
-      if ( MiPageChainCount((__int64)&v32) )
+      MiAllocateEnclavePages(VmPartition, IdealNodeNumberThread, 0, 1LL, (__int64 *)&v31);
+      if ( MiPageChainCount((__int64)&v31) )
       {
-        v22 = MiUnlinkPageChainHead((__int64)&v32);
+        v22 = MiUnlinkPageChainHead((__int64)&v31);
         v23 = *(_QWORD *)(a2 + 80);
         v24 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v22 + 0x44000000000LL) >> 4);
         MiInitializeEnclavePfn(v24, v23, 4, 0);
@@ -127,9 +126,9 @@ __int64 __fastcall MiCreateHardwareEnclave(__int64 a1, __int64 a2, unsigned __in
         v26 = 0;
         if ( MiPteInShadowRange(v23) )
         {
-          v28 = MiSanitizeShadowPxe(v27, (__int64)&ValidPte);
+          v27 = MiSanitizeShadowPxe();
           v25 = ValidPte;
-          v26 = v28;
+          v26 = v27;
         }
         if ( _bittest64(&MiFlags, 0x24u) && (v25 & 0x20) == 0 && v23 >= MiGetPteAddress(0xFFFF800000000000uLL) )
         {
@@ -138,17 +137,17 @@ __int64 __fastcall MiCreateHardwareEnclave(__int64 a1, __int64 a2, unsigned __in
         *(_QWORD *)v23 = v25;
         if ( v26 )
         {
-          MiWritePteShadow(v23, v25);
+          MiWritePteShadow(v23);
         }
-        v29 = (*(_DWORD *)(a2 + 72) & 1) << 8;
-        if ( !*(_QWORD *)(Process + 784) || (v30 = *(_WORD *)(Process + 1772), v30 != 332) && v30 != 452 )
+        v28 = (*(_DWORD *)(a2 + 72) & 1) << 8;
+        if ( !*(_QWORD *)(Process + 784) || (v29 = *(_WORD *)(Process + 1772), v29 != 332) && v29 != 452 )
         {
-          LOWORD(v29) = v29 | 1;
+          LOWORD(v28) = v28 | 1;
         }
-        v20 = KeCreateEnclave((__int64)(v23 << 25) >> 16, v11, v12 - v11 + 1, v37, v31, v29, &v34, a5);
+        v20 = KeCreateEnclave((__int64)(v23 << 25) >> 16, v11, v12 - v11 + 1, v36, v30, v28, &v33, a5);
         if ( v20 >= 0 )
         {
-          if ( (v34 & 2) != 0 )
+          if ( (v33 & 2) != 0 )
           {
             *(_DWORD *)(a2 + 64) |= 4u;
           }

@@ -28,23 +28,21 @@ void __fastcall MiGetHardFaultPages(
   int v14; // r14d
   __int64 v15; // r12
   int v16; // edi
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  int v19; // eax
-  __int64 v20; // r9
-  __int64 v21; // rdx
-  __int64 v22; // xmm1_8
+  int v17; // eax
+  __int64 v18; // r9
+  __int64 v19; // rdx
+  __int64 v20; // xmm1_8
   unsigned __int64 AvailablePagesBelowPriority; // rax
-  __int64 v24; // rax
-  __int64 v25; // [rsp+78h] [rbp-69h] BYREF
-  unsigned __int64 v26; // [rsp+80h] [rbp-61h]
-  _BYTE v27[88]; // [rsp+88h] [rbp-59h] BYREF
-  __int128 v28; // [rsp+E0h] [rbp-1h]
-  __int64 v29; // [rsp+F0h] [rbp+Fh]
-  int v30; // [rsp+140h] [rbp+5Fh] BYREF
+  __int64 v22; // rax
+  __int64 v23; // [rsp+78h] [rbp-69h] BYREF
+  unsigned __int64 v24; // [rsp+80h] [rbp-61h]
+  _BYTE v25[88]; // [rsp+88h] [rbp-59h] BYREF
+  __int128 v26; // [rsp+E0h] [rbp-1h]
+  __int64 v27; // [rsp+F0h] [rbp+Fh]
+  int v28; // [rsp+140h] [rbp+5Fh] BYREF
 
   v8 = a6;
-  v30 = 0;
+  v28 = 0;
   LODWORD(a6) = (*(_DWORD *)(*(_QWORD *)(a6 + 208) + 32LL) >> 1) & 0x1F;
   if ( a4 )
   {
@@ -67,10 +65,10 @@ void __fastcall MiGetHardFaultPages(
                        *(_DWORD **)(v8 + 208),
                        a7,
                        (*(_DWORD *)(a8 + 8) >> 9) & 0x3F,
-                       &v30) )
+                       &v28) )
   {
-    v14 = v30;
-    if ( v30 == 5 )
+    v14 = v28;
+    if ( v28 == 5 )
     {
       v12 = 4097;
     }
@@ -78,50 +76,50 @@ void __fastcall MiGetHardFaultPages(
   else
   {
     v14 = 9;
-    v30 = 9;
+    v28 = 9;
   }
   v15 = a5;
   v16 = v13 + 1;
   while ( 1 )
   {
-    v26 = *(_QWORD *)(a1 + 16);
-    if ( v26 >= a2 )
+    v24 = *(_QWORD *)(a1 + 16);
+    if ( v24 >= a2 )
     {
       break;
     }
-    memset_0(v27, 0, 0x70uLL);
-    v25 = 0LL;
-    v19 = MiProtectionToCacheAttribute(a6, v17, v18, a2 - v26);
+    memset_0(v25, 0, 0x70uLL);
+    v23 = 0LL;
+    v17 = MiProtectionToCacheAttribute(a6);
     MiInitializePageChainPacket(
       (__int64)a3,
       *(unsigned int **)(v15 + 56),
       *(_BYTE *)(v15 + 69) & 1,
       *(_QWORD *)v15,
       v16,
-      v19,
+      v17,
       v12,
       -1LL,
       *(_QWORD *)(v15 + 96),
       v14,
-      &v25,
-      v20,
-      (__int64)v27);
-    MiGetPageChain((__int64)v27);
-    v21 = v29;
-    if ( v29 )
+      &v23,
+      v18,
+      (__int64)v25);
+    MiGetPageChain((__int64)v25);
+    v19 = v27;
+    if ( v27 )
     {
       if ( *(_QWORD *)a1 )
       {
-        **(_QWORD **)(a1 + 8) = v28;
-        v24 = *((_QWORD *)&v28 + 1);
-        *(_QWORD *)(a1 + 16) += v21;
-        *(_QWORD *)(a1 + 8) = v24;
+        **(_QWORD **)(a1 + 8) = v26;
+        v22 = *((_QWORD *)&v26 + 1);
+        *(_QWORD *)(a1 + 16) += v19;
+        *(_QWORD *)(a1 + 8) = v22;
       }
       else
       {
-        v22 = v29;
-        *(_OWORD *)a1 = v28;
-        *(_QWORD *)(a1 + 16) = v22;
+        v20 = v27;
+        *(_OWORD *)a1 = v26;
+        *(_QWORD *)(a1 + 16) = v20;
       }
       return;
     }
@@ -135,9 +133,9 @@ void __fastcall MiGetHardFaultPages(
       {
         return;
       }
-      if ( v25 )
+      if ( v23 )
       {
-        *(_QWORD *)(v15 + 128) = v25;
+        *(_QWORD *)(v15 + 128) = v23;
         *(_QWORD *)(v15 + 144) = a2 - *(_QWORD *)(a1 + 16);
         *(_QWORD *)(v15 + 136) = a3;
         ExAcquireRundownProtection(a3 + 2297);
@@ -146,6 +144,6 @@ void __fastcall MiGetHardFaultPages(
     }
     v14 = 9;
     v12 &= ~0x1000u;
-    v30 = 9;
+    v28 = 9;
   }
 }

@@ -152,7 +152,7 @@ LABEL_11:
                            a6,
                            a8 & -(__int64)(a7 != 0),
                            (__int64)v24);
-      TcglibStopTransaction(v16, (volatile __int32 *)v34, (unsigned int)TcgLockingObject);
+      TcglibStopTransaction(v16, (volatile __int32 *)v34, TcgLockingObject);
       if ( TcgLockingObject >= 0 )
       {
 LABEL_40:

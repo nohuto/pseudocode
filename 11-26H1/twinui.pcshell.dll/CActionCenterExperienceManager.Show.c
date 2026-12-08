@@ -144,14 +144,12 @@ __int64 __fastcall CActionCenterExperienceManager::Show(CActionCenterExperienceM
   v26 = v15;
   if ( (__int64 *)((char *)this + 712) != &v24 )
   {
-    winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::revoke((__int64)this + 712, v15);
+    winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::revoke((__int64)this + 712);
     winrt::com_ptr<winrt::impl::IWeakReference>::operator=((__int64 *)this + 89, &v24);
     *((_QWORD *)this + 90) = v25;
     *((_QWORD *)this + 91) = v26;
   }
-  winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::~event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>(
-    &v24,
-    v15);
+  winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::~event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>(&v24);
   __1__event_revoker_UIViewCoordinator_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIViewCoordinator_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BHA_AA_impl_winrt__QEAA_XZ(v23);
   winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v30);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);

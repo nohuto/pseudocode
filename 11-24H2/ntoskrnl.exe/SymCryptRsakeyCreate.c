@@ -23,7 +23,7 @@ __int64 __fastcall SymCryptRsakeyCreate(__int64 a1, unsigned __int64 a2, unsigne
   unsigned __int64 v12; // rbp
   unsigned int v13; // eax
   unsigned int i; // ebx
-  __int64 v15; // rdx
+  unsigned int v15; // edx
   __int64 v16; // rax
   unsigned int v17; // eax
   unsigned int j; // ebx
@@ -52,30 +52,29 @@ __int64 __fastcall SymCryptRsakeyCreate(__int64 a1, unsigned __int64 a2, unsigne
       *(_QWORD *)(a1 + 8LL * i++ + 64) = v12;
       v12 += (unsigned int)SymCryptSizeofModulusFromDigits(*(_DWORD *)(a1 + 20));
     }
-    v15 = 0LL;
+    v15 = 0;
     if ( v13 )
     {
       do
       {
-        v16 = (unsigned int)v15;
-        v15 = (unsigned int)(v15 + 1);
+        v16 = v15++;
         *(_QWORD *)(a1 + 8 * v16 + 80) = v12;
         v12 += ((((a3[1] & 0x1FF) + 511) >> 9) + (a3[1] >> 9)) << 6;
       }
-      while ( (unsigned int)v15 < *(_DWORD *)(a1 + 28) );
+      while ( v15 < *(_DWORD *)(a1 + 28) );
     }
     v17 = *(_DWORD *)(a1 + 24);
     for ( j = 0; j < v17; v17 = *(_DWORD *)(a1 + 24) )
     {
       *(_QWORD *)(a1 + 8LL * j++ + 96) = v12;
-      v12 += (unsigned int)SymCryptSizeofIntFromDigits(*(_DWORD *)(a1 + 20), v15);
+      v12 += (unsigned int)SymCryptSizeofIntFromDigits(*(_DWORD *)(a1 + 20));
     }
     if ( *(_DWORD *)(a1 + 28) * v17 )
     {
       do
       {
         *(_QWORD *)(a1 + 8LL * v4++ + 104) = v12;
-        v12 += (unsigned int)SymCryptSizeofIntFromDigits(*(_DWORD *)(a1 + 20), v15);
+        v12 += (unsigned int)SymCryptSizeofIntFromDigits(*(_DWORD *)(a1 + 20));
       }
       while ( v4 < *(_DWORD *)(a1 + 28) * *(_DWORD *)(a1 + 24) );
     }

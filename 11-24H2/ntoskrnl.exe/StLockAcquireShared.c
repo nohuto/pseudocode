@@ -23,7 +23,7 @@ __int64 __fastcall StLockAcquireShared(struct VLOCK *a1)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v3 = KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)a1, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)a1, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)a1, 0, v3, (__int64)a1);

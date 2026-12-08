@@ -8,10 +8,10 @@
 
 __int64 __fastcall ATL::CSimpleStringT<unsigned short,0>::Append(__int64 *a1, _WORD *a2)
 {
-  __int64 v2; // r8
+  int v2; // r8d
   __int64 v3; // rax
 
-  v2 = 0LL;
+  v2 = 0;
   if ( a2 )
   {
     v3 = -1LL;
@@ -20,7 +20,7 @@ __int64 __fastcall ATL::CSimpleStringT<unsigned short,0>::Append(__int64 *a1, _W
       ++v3;
     }
     while ( a2[v3] );
-    v2 = (unsigned int)v3;
+    v2 = v3;
   }
   return ATL::CSimpleStringT<unsigned short,0>::Append(a1, a2, v2);
 }

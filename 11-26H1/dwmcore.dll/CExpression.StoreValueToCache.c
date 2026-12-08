@@ -44,7 +44,7 @@ __int64 __fastcall CExpression::StoreValueToCache(
   v4 = *((_DWORD *)a2 + 1);
   if ( *((_DWORD *)a2 + 3) == 1 )
   {
-    v4 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v4, (__int64)a3, (__int64)a3);
+    v4 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v4);
   }
   if ( *((_DWORD *)a3 + 16) != v4 )
   {

@@ -17,6 +17,6 @@ void __fastcall UserFreeIsolatedType<NSInstrumentation::CTypeIsolation<24576,96>
   v2 = gpUserTypeIsolation[4];
   if ( v2 )
   {
-    NSInstrumentation::CTypeIsolation<24576,96>::Free((__int64)v2, a1, (__int64)a1);
+    NSInstrumentation::CTypeIsolation<24576,96>::Free((__int64)v2, a1);
   }
 }

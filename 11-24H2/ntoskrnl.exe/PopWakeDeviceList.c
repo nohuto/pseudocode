@@ -24,27 +24,25 @@ void __fastcall PopWakeDeviceList(_QWORD *a1, _DWORD *a2)
   _QWORD *v10; // rdi
   __int64 v11; // rax
   _QWORD *v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-29h] BYREF
-  _BYTE v16[4]; // [rsp+50h] [rbp-11h] BYREF
-  int v17; // [rsp+54h] [rbp-Dh]
-  _QWORD v18[2]; // [rsp+58h] [rbp-9h] BYREF
-  int v19; // [rsp+68h] [rbp+7h]
-  int v20; // [rsp+6Ch] [rbp+Bh]
+  _BYTE v14[4]; // [rsp+50h] [rbp-11h] BYREF
+  int v15; // [rsp+54h] [rbp-Dh]
+  _QWORD v16[2]; // [rsp+58h] [rbp-9h] BYREF
+  int v17; // [rsp+68h] [rbp+7h]
+  int v18; // [rsp+6Ch] [rbp+Bh]
   _BYTE Object[4]; // [rsp+70h] [rbp+Fh] BYREF
-  int v22; // [rsp+74h] [rbp+13h]
-  _QWORD v23[2]; // [rsp+78h] [rbp+17h] BYREF
-  int v24; // [rsp+88h] [rbp+27h]
-  int v25; // [rsp+8Ch] [rbp+2Bh]
+  int v20; // [rsp+74h] [rbp+13h]
+  _QWORD v21[2]; // [rsp+78h] [rbp+17h] BYREF
+  int v22; // [rsp+88h] [rbp+27h]
+  int v23; // [rsp+8Ch] [rbp+2Bh]
 
-  v16[1] = 0;
-  v16[3] = 0;
-  v20 = 0;
+  v14[1] = 0;
+  v14[3] = 0;
+  v18 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
   Object[1] = 0;
   Object[3] = 0;
-  v25 = 0;
+  v23 = 0;
   if ( (DWORD1(PopCurrentBroadcast) & 0x800000) != 0 )
   {
     v4 = -1073741779;
@@ -69,19 +67,19 @@ void __fastcall PopWakeDeviceList(_QWORD *a1, _DWORD *a2)
     ++v5;
   }
   Object[0] = 5;
-  v23[1] = v23;
-  v23[0] = v23;
-  v18[1] = v18;
-  v18[0] = v18;
+  v21[1] = v21;
+  v21[0] = v21;
+  v16[1] = v16;
+  v16[0] = v16;
   a1[4] = Object;
-  a1[5] = v16;
+  a1[5] = v14;
   Object[2] = 8;
-  v22 = v5;
-  v24 = v6;
-  v16[0] = 5;
-  v16[2] = 8;
-  v17 = 0;
-  v19 = v6;
+  v20 = v5;
+  v22 = v6;
+  v14[0] = 5;
+  v14[2] = 8;
+  v15 = 0;
+  v17 = v6;
   if ( v6 > 0 )
   {
     do
@@ -108,13 +106,13 @@ void __fastcall PopWakeDeviceList(_QWORD *a1, _DWORD *a2)
       }
       else
       {
-        PopNotifyDevice((__int64)a1, (__int64)v10, v13, v14);
+        PopNotifyDevice((__int64)a1, (__int64)v10);
       }
       if ( (PopSimulate & 0x80000) != 0 )
       {
         while ( v7 > 0 )
         {
-          KeWaitForSingleObject(v16, Executive, 0, 0, 0LL);
+          KeWaitForSingleObject(v14, Executive, 0, 0, 0LL);
           --v7;
         }
       }
@@ -122,7 +120,7 @@ void __fastcall PopWakeDeviceList(_QWORD *a1, _DWORD *a2)
     while ( v6 > 0 );
     while ( v7 > 0 )
     {
-      KeWaitForSingleObject(v16, Executive, 0, 0, 0LL);
+      KeWaitForSingleObject(v14, Executive, 0, 0, 0LL);
       --v7;
     }
   }

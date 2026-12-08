@@ -20,8 +20,7 @@ char __fastcall Windows::Internal::AsyncOperation<Windows::Foundation::IAsyncOpe
     {
       LOBYTE(v2) = Windows::Internal::AsyncOperation<Windows::Foundation::IAsyncOperation<Windows::Foundation::Collections::IVectorView<Windows::Internal::Data::Activities::GetCurrentActivityForViewOperationResults *> *>,Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Foundation::Collections::IVectorView<Windows::Internal::Data::Activities::GetCurrentActivityForViewOperationResults *> *>,Windows::Internal::CMarshaledInterfaceResult<Windows::Foundation::Collections::IVectorView<Windows::Internal::Data::Activities::GetCurrentActivityForViewOperationResults *>>,Windows::Internal::ComTaskPoolHandler,Windows::Internal::INilDelegate,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::_AfterExecute(
                      (volatile signed __int32 *)(a1 - 192),
-                     *(_DWORD *)(a1 + 84),
-                     a1);
+                     *(_DWORD *)(a1 + 84));
     }
   }
   return v2;

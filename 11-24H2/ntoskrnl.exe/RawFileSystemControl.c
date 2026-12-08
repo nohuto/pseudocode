@@ -18,7 +18,7 @@ __int64 __fastcall RawFileSystemControl(__int64 a1, IRP *a2, __int64 a3)
   {
     if ( *(_BYTE *)(a3 + 1) == 1 )
     {
-      v4 = RawMountVolume((__int64 *)a3, (__int64)a2, a3, (unsigned int)*(unsigned __int8 *)(a3 + 1) - 1);
+      v4 = RawMountVolume((__int64 *)a3);
     }
     else
     {

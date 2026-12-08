@@ -49,7 +49,7 @@ __int64 __fastcall IPSecLookupSaOutboundFromPacketSecurityContext(
   _OWORD v30[8]; // [rsp+C0h] [rbp-40h] BYREF
   _LOCK_STATE_EX v32; // [rsp+158h] [rbp+58h] BYREF
   int v33; // [rsp+160h] [rbp+60h] BYREF
-  __int64 v34; // [rsp+168h] [rbp+68h] BYREF
+  __int64 v34; // [rsp+168h] [rbp+68h]
 
   matched = 0LL;
   *(_WORD *)&v32.OldIrql = 0;
@@ -73,7 +73,7 @@ __int64 __fastcall IPSecLookupSaOutboundFromPacketSecurityContext(
     return v10;
   }
   *v13 = IPSecGetTunnelFilterIdFromOutboundContext(a2, &v27);
-  *a3 = IPSecGetTransportFilterIdFromOutboundContext(v14, (__int64)&v34);
+  *a3 = IPSecGetTransportFilterIdFromOutboundContext(v14);
   WfpAcquireFastReadLock(&gIPsecHashtableLock, &v32);
   if ( *a3 )
   {

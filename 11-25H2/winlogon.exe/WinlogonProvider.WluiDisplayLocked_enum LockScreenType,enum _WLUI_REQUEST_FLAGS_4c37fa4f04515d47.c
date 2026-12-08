@@ -16,37 +16,36 @@ char __fastcall WinlogonProvider::WluiDisplayLocked<enum LockScreenType,enum _WL
         int *a3)
 {
   const struct _tlgProvider_t *v6; // rax
-  __int64 v7; // r8
-  __int64 v8; // r9
-  int v9; // ecx
-  _BYTE v11[4]; // [rsp+40h] [rbp-38h] BYREF
-  int v12; // [rsp+44h] [rbp-34h] BYREF
-  int v13; // [rsp+48h] [rbp-30h] BYREF
-  __int64 v14; // [rsp+50h] [rbp-28h] BYREF
-  GUID v15; // [rsp+58h] [rbp-20h] BYREF
+  __int64 v7; // r9
+  int v8; // ecx
+  _BYTE v10[4]; // [rsp+40h] [rbp-38h] BYREF
+  int v11; // [rsp+44h] [rbp-34h] BYREF
+  int v12; // [rsp+48h] [rbp-30h] BYREF
+  __int64 v13; // [rsp+50h] [rbp-28h] BYREF
+  GUID v14; // [rsp+58h] [rbp-20h] BYREF
 
-  v15 = 0LL;
-  WLGetTSActivityId(&v15);
+  v14 = 0LL;
+  WLGetTSActivityId(&v14);
   v6 = WinlogonProvider::Provider();
   if ( *(_DWORD *)v6 > 5u )
   {
-    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL, v7, v6);
+    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL);
     if ( (_BYTE)v6 )
     {
-      v9 = *a3;
-      v13 = *a2;
-      v11[0] = *a1;
-      v12 = v9;
-      v14 = 0x1000000LL;
+      v8 = *a3;
+      v12 = *a2;
+      v10[0] = *a1;
+      v11 = v8;
+      v13 = 0x1000000LL;
       LOBYTE(v6) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                     v8,
+                     v7,
                      byte_1400CB7A4,
-                     &v15,
-                     v8,
-                     (__int64)v11,
-                     (__int64)&v13,
+                     &v14,
+                     v7,
+                     (__int64)v10,
                      (__int64)&v12,
-                     (__int64)&v14);
+                     (__int64)&v11,
+                     (__int64)&v13);
     }
   }
   return (char)v6;

@@ -43,7 +43,7 @@ __int64 __fastcall SmcStoreDelete(__int64 a1, unsigned int a2, int a3, unsigned 
     v11 = (unsigned __int64 *)(v8 + 160);
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v13 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+    v13 = KeAbPreAcquire((__int64)v11, 0LL);
     v14 = v13;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
     {
@@ -70,7 +70,7 @@ __int64 __fastcall SmcStoreDelete(__int64 a1, unsigned int a2, int a3, unsigned 
       SmStoreDelete(a1 - 2288, a4);
       v17 = KeGetCurrentThread();
       --v17->KernelApcDisable;
-      v18 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+      v18 = KeAbPreAcquire((__int64)v11, 0LL);
       v19 = v18;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
       {

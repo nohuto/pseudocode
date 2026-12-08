@@ -332,7 +332,7 @@ LABEL_14:
   }
   v30 = KeGetCurrentThread();
   --v30->KernelApcDisable;
-  v31 = KeAbPreAcquire((__int64)(v7 + 664), 0LL, 0LL);
+  v31 = KeAbPreAcquire((__int64)(v7 + 664), 0LL);
   v32 = v31;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v7 + 166, 0LL) )
   {
@@ -555,7 +555,7 @@ LABEL_130:
     v86 = 1;
     v100 = (char *)v102;
     --v63->KernelApcDisable;
-    v65 = KeAbPreAcquire((__int64)(v62 + 83), 0LL, 0LL);
+    v65 = KeAbPreAcquire((__int64)(v62 + 83), 0LL);
     v66 = v65;
     if ( _interlockedbittestandset64(v64, 0LL) )
     {
@@ -585,7 +585,7 @@ LABEL_130:
       v46 = (__int64)(v45 - 16);
       --v47->KernelApcDisable;
       v48 = (unsigned __int64 *)(*((_QWORD *)v45 + 2) + 664LL);
-      v49 = KeAbPreAcquire((__int64)v48, 0LL, 0LL);
+      v49 = KeAbPreAcquire((__int64)v48, 0LL);
       v50 = v49;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v48, 0LL) )
       {

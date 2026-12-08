@@ -10,7 +10,7 @@
 __int64 *__fastcall winrt::make<winrt::Udwm::Transitions::implementation::UserResizeVisual,CTopLevelWindow3D * &,bool>(
         __int64 *a1,
         struct CTopLevelWindow3D **a2,
-        _BYTE *a3)
+        __int64 a3)
 {
   winrt::Udwm::Transitions::implementation::UserResizeVisual *v4; // rax
 

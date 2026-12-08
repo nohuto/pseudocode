@@ -23,11 +23,10 @@ void __fastcall KiVirtualizationExceptionDispatchTrap(__int64 a1, __int64 a2, __
   int CurrentIrql; // eax
   _QWORD *v8; // r9
   unsigned __int64 v9; // rcx
-  __int64 v10; // rdx
   struct _KTHREAD *CurrentThread; // rcx
-  struct _KTHREAD *v12; // rcx
+  struct _KTHREAD *v11; // rcx
   unsigned __int16 BpbUserSpecCtrl; // ax
-  unsigned __int8 v16; // cf
+  unsigned __int8 v15; // cf
 
   *(_BYTE *)(v5 - 85) = 1;
   if ( (KiTrapFeatures & 8) != 0
@@ -93,16 +92,16 @@ void __fastcall KiVirtualizationExceptionDispatchTrap(__int64 a1, __int64 a2, __
       while ( (CurrentThread->Header.Reserved1 & 0x80u) != 0 && (unsigned int)KiSynchronizeUserIsolationDomainEntry() );
       if ( (KeGetPcr()->Prcb.PrcbPad12a[2] & 2) != 0 )
       {
-        KiUpdateStibpPairing(0LL, v10);
+        KiUpdateStibpPairing(0LL);
       }
       if ( (KeGetCurrentThread()->Header.LockNV & 0x8000000) != 0 )
       {
         ((void (*)(void))KiRestoreSetContextState)();
       }
-      v12 = KeGetCurrentThread();
-      if ( (v12->Header.Size & 1) != 0 )
+      v11 = KeGetCurrentThread();
+      if ( (v11->Header.Size & 1) != 0 )
       {
-        KiCopyCounters((__int64)v12);
+        KiCopyCounters((__int64)v11);
       }
       if ( *(_WORD *)(v5 + 128) )
       {
@@ -128,13 +127,13 @@ void __fastcall KiVirtualizationExceptionDispatchTrap(__int64 a1, __int64 a2, __
         __writegsword(0x926u, BpbUserSpecCtrl);
         __writemsr(0x48u, BpbUserSpecCtrl);
       }
-      v16 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
-      if ( v16 )
+      v15 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
+      if ( v15 )
       {
         __writemsr(0x49u, 1uLL);
       }
-      v16 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
-      if ( v16 )
+      v15 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
+      if ( v15 )
       {
         sub_140752322();
         sub_140752214();

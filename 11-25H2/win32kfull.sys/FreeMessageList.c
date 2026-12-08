@@ -14,6 +14,7 @@ void __fastcall FreeMessageList(struct tagQMSG **a1)
   struct tagQMSG *i; // rbx
   struct tagQMSG *v3; // rsi
   struct tagQMSG *v4; // rbx
+  __int64 v5; // rdx
 
   for ( i = *a1; i; i = *a1 )
   {
@@ -28,7 +29,7 @@ void __fastcall FreeMessageList(struct tagQMSG **a1)
       v4 = (struct tagQMSG *)*((_QWORD *)v3 + 1);
       RemoveQMsgFromDeferList((struct tagMLIST *)a1, v3);
       CleanEventMessage(v3);
-      FreeQEntry(v3);
+      FreeQEntry(v3, v5);
       v3 = v4;
     }
     while ( v4 );

@@ -84,7 +84,7 @@ NTSTATUS __stdcall MmRemovePhysicalMemory(PPHYSICAL_ADDRESS StartAddress, PLARGE
                         0LL,
                         0,
                         v4,
-                        1u,
+                        1,
                         0x80000000,
                         0x80000000,
                         202375168,

@@ -43,7 +43,7 @@ void __fastcall CmFcpManagerPublishFeatureUsageData(__int64 a1, char a2)
       CurrentThread = KeGetCurrentThread();
       v5 = (unsigned __int64 *)(a1 + 1544);
       --CurrentThread->KernelApcDisable;
-      v6 = KeAbPreAcquire(a1 + 1544, 0LL, 0LL);
+      v6 = KeAbPreAcquire(a1 + 1544, 0LL);
       v7 = v6;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
       {

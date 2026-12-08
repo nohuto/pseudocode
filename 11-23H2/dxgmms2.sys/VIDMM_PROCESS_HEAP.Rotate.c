@@ -96,7 +96,7 @@ __int64 __fastcall VIDMM_PROCESS_HEAP::Rotate(
   {
     v58 = 0;
   }
-  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v56, 8005LL);
+  DXGETWPROFILER_BASE::PushProfilerEntry();
   v14 = 0;
   CurrentProcess = PsGetCurrentProcess(v16, v15, v17);
   if ( CurrentProcess != **(_QWORD **)(a1 + 8) )
@@ -284,15 +284,7 @@ LABEL_55:
   }
   _InterlockedAdd(&dword_1C0076880, 1u);
   WdLogSingleEntry1(6LL, 1530LL);
-  DxgkLogInternalTriageEvent(
-    v27,
-    262145LL,
-    v28,
-    (__int64)L"Couldn't secure the virtual memory range for the allocation.\n",
-    1530LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v27, 262145LL, v28);
   DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v56);
   if ( v58 && byte_1C0076A41 < 0 )
   {

@@ -73,5 +73,5 @@ __int64 __fastcall winrt::impl::root_implements<winrt::impl::vector_impl<winrt::
         __int64 a1)
 {
   winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteSystemWindowAddedEventArgs,winrt::Windows::Internal::Shell::RemoteSystemWindowAddedEventArgs>::subtract_final_reference(a1);
-  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 8);
+  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
 }

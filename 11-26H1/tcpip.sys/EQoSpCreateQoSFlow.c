@@ -15,8 +15,8 @@
 
 __int64 __fastcall EQoSpCreateQoSFlow(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
-  __int64 v6; // rdx
-  char v7; // al
+  char v6; // al
+  __int64 v7; // rdx
   __int64 v8; // r8
   __int64 v9; // rcx
   char *v10; // rcx
@@ -38,7 +38,7 @@ __int64 __fastcall EQoSpCreateQoSFlow(__int64 a1, __int64 a2, __int64 a3, __int6
   v22 = a4;
   memset(v25, 0, 0x88uLL);
   RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)(a3 + 16));
-  v7 = 1;
+  v6 = 1;
   LODWORD(v25[3]) = 1;
   if ( a2 )
   {
@@ -46,7 +46,7 @@ __int64 __fastcall EQoSpCreateQoSFlow(__int64 a1, __int64 a2, __int64 a3, __int6
     {
       goto LABEL_8;
     }
-    v7 = 0;
+    v6 = 0;
   }
   else
   {
@@ -54,17 +54,17 @@ __int64 __fastcall EQoSpCreateQoSFlow(__int64 a1, __int64 a2, __int64 a3, __int6
     {
       goto LABEL_8;
     }
-    v7 = 0;
+    v6 = 0;
   }
-  v6 = *(_QWORD *)(a3 + 64);
-  if ( v6 != -1 || *(_QWORD *)(a3 + 72) != -1LL )
+  v7 = *(_QWORD *)(a3 + 64);
+  if ( v7 != -1 || *(_QWORD *)(a3 + 72) != -1LL )
   {
     v8 = *(_QWORD *)(a3 + 72);
     v9 = v8;
     v25[2] = v8;
-    if ( v6 != -1 )
+    if ( v7 != -1 )
     {
-      v9 = v6;
+      v9 = v7;
     }
     v25[0] = v9;
     v25[1] = v9;
@@ -82,13 +82,13 @@ LABEL_14:
   }
 LABEL_8:
   memset(v25, 255, 24);
-  if ( !v7 )
+  if ( !v6 )
   {
     goto LABEL_14;
   }
 LABEL_15:
   v25[10] = 0xC00000FA1LL;
-  if ( v7 )
+  if ( v6 )
   {
     v11 = 0;
   }
@@ -98,7 +98,7 @@ LABEL_15:
   }
   LODWORD(v25[11]) = v11;
   v10 = (char *)&v25[11] + 4;
-  if ( v7 )
+  if ( v6 )
   {
 LABEL_25:
     v25[9] = &v25[10];
@@ -134,7 +134,7 @@ LABEL_26:
   if ( !v22 )
   {
     v22 = 0LL;
-    if ( RoReferenceEx(&dword_140233020, v6, LODWORD(v25[8]), -1LL) )
+    if ( RoReferenceEx(&dword_140233020) )
     {
       v23 = 0LL;
       v24 = 0LL;
@@ -164,7 +164,7 @@ LABEL_26:
     v19 = 11;
     goto LABEL_43;
   }
-  if ( !RoReferenceEx(&dword_140233020, v6, v22, LODWORD(v25[8])) )
+  if ( !RoReferenceEx(&dword_140233020) )
   {
     v17 = -1073741738;
     goto LABEL_31;

@@ -23,18 +23,17 @@ __int64 __fastcall Bbr2Init(__int64 a1)
   int v12; // eax
   unsigned int v13; // eax
   unsigned int v14; // eax
-  __int64 v15; // rdx
-  int v16; // ecx
+  int v15; // ecx
+  int v16; // eax
   int v17; // eax
-  int v18; // eax
-  unsigned int v19; // ecx
-  unsigned int v20; // r8d
-  int v21; // eax
-  int v22; // r9d
-  unsigned int v23; // r9d
-  unsigned int v24; // eax
-  __int16 v25; // ax
-  unsigned __int64 v26; // rcx
+  unsigned int v18; // ecx
+  unsigned int v19; // r8d
+  int v20; // eax
+  int v21; // r9d
+  unsigned int v22; // r9d
+  unsigned int v23; // eax
+  __int16 v24; // ax
+  unsigned __int64 v25; // rcx
   __int64 result; // rax
 
   MicrosecondCount = TcpQueryMicrosecondCount(HIDWORD(KeGetPcr()[1].LockArray), 1);
@@ -71,9 +70,7 @@ __int64 __fastcall Bbr2Init(__int64 a1)
   }
   while ( v4 );
   v13 = *(_DWORD *)(a1 + 200);
-  HIDWORD(v15) = 0;
   *(_DWORD *)(a1 + 236) = 0;
-  LODWORD(v15) = v13 % *(_DWORD *)(a1 + 168);
   v14 = v13 / *(_DWORD *)(a1 + 168);
   *(_DWORD *)(a1 + 244) = 0;
   *(_DWORD *)(a1 + 224) = 0;
@@ -83,46 +80,46 @@ __int64 __fastcall Bbr2Init(__int64 a1)
     v14 = 127;
   }
   *(_DWORD *)(a1 + 220) = v8;
-  v16 = *(_DWORD *)(a1 + 252);
+  v15 = *(_DWORD *)(a1 + 252);
   *(_DWORD *)(a1 + 248) &= 0xFBBFFFFF;
   *(_DWORD *)(a1 + 204) = -1;
-  *(_DWORD *)(a1 + 252) = v16 & 0x1FFFFFF | (v14 << 25);
-  v17 = *(_DWORD *)(a1 + 728);
-  *(_DWORD *)(a1 + 228) = v17;
-  *(_DWORD *)(a1 + 216) = v17;
+  *(_DWORD *)(a1 + 252) = v15 & 0x1FFFFFF | (v14 << 25);
+  v16 = *(_DWORD *)(a1 + 728);
+  *(_DWORD *)(a1 + 228) = v16;
+  *(_DWORD *)(a1 + 216) = v16;
   *(_BYTE *)(a1 + 806) = *(_BYTE *)(a1 + 806) & 0xF1 | 8;
-  bbr_init_pacing_rate_from_rtt((unsigned int *)a1, v15, v8, 0LL);
+  bbr_init_pacing_rate_from_rtt((unsigned int *)a1);
   *(_BYTE *)(a1 + 806) &= ~0x10u;
   *(_DWORD *)(a1 + 252) &= 0xFE3FFFFF;
   *(_DWORD *)(a1 + 248) &= 0xFC5FFFF0;
   *(_DWORD *)(a1 + 260) = 0;
   *(_DWORD *)(a1 + 240) = 0;
-  v18 = TcpConvertPerformanceCounterToMicroseconds(0LL, 0LL);
-  v19 = dword_1C02277F0;
-  v20 = *(_DWORD *)(a1 + 272) & 0xFC000000;
-  *(_DWORD *)(a1 + 264) = v18;
+  v17 = TcpConvertPerformanceCounterToMicroseconds(0LL, 0LL);
+  v18 = dword_1C02277F0;
+  v19 = *(_DWORD *)(a1 + 272) & 0xFC000000;
+  *(_DWORD *)(a1 + 264) = v17;
   *(_DWORD *)(a1 + 268) = 0;
-  v21 = *(_DWORD *)(a1 + 344);
+  v20 = *(_DWORD *)(a1 + 344);
   *(_DWORD *)(a1 + 340) |= 0x20000000u;
-  v22 = *(_DWORD *)(a1 + 248);
-  *(_DWORD *)(a1 + 344) = v21 & 0xC01FFFFF | 0x28000000;
-  v23 = v22 & 0xFFFFFDFF;
+  v21 = *(_DWORD *)(a1 + 248);
+  *(_DWORD *)(a1 + 344) = v20 & 0xC01FFFFF | 0x28000000;
+  v22 = v21 & 0xFFFFFDFF;
   *(_BYTE *)(a1 + 368) = 76;
-  v24 = *(_DWORD *)(a1 + 368) & 0xFFF100FF;
+  v23 = *(_DWORD *)(a1 + 368) & 0xFFF100FF;
   *(_WORD *)(a1 + 372) = 1318;
   *(_BYTE *)(a1 + 374) = 63;
-  *(_DWORD *)(a1 + 368) = v24 | 0x110000;
+  *(_DWORD *)(a1 + 368) = v23 | 0x110000;
   *(_DWORD *)(a1 + 372) = *(_DWORD *)(a1 + 372) & 0xF0FFFFFF | 0x2000000;
   *(_DWORD *)(a1 + 376) = *(_DWORD *)(a1 + 376) & 0xFC000000 | 0x1E8480;
   *(_DWORD *)(a1 + 380) = *(_DWORD *)(a1 + 380) & 0xF8000000 | 0x40F4240;
-  if ( v19 > 3 )
+  if ( v18 > 3 )
   {
-    LOWORD(v19) = 3;
+    LOWORD(v18) = 3;
   }
-  v25 = ((_WORD)v19 << 14) | *(_WORD *)(a1 + 348) & 0x3FFF;
-  v26 = *(unsigned int *)(a1 + 168);
-  *(_WORD *)(a1 + 348) = v25;
-  result = (unsigned int)(*(_QWORD *)(a1 + 1088) / v26) + 1;
+  v24 = ((_WORD)v18 << 14) | *(_WORD *)(a1 + 348) & 0x3FFF;
+  v25 = *(unsigned int *)(a1 + 168);
+  *(_WORD *)(a1 + 348) = v24;
+  result = (unsigned int)(*(_QWORD *)(a1 + 1088) / v25) + 1;
   *(_QWORD *)(a1 + 280) = 0LL;
   *(_QWORD *)(a1 + 288) = 0LL;
   *(_DWORD *)(a1 + 332) &= 0xFFF00000;
@@ -134,8 +131,8 @@ __int64 __fastcall Bbr2Init(__int64 a1)
   *(_DWORD *)(a1 + 320) = -1;
   *(_QWORD *)(a1 + 324) = 0LL;
   *(_DWORD *)(a1 + 1100) = 0;
-  *(_DWORD *)(a1 + 272) = v20 & 0xEFFFFFFF;
-  *(_DWORD *)(a1 + 248) = v23 & 0xFFFFFE0F;
+  *(_DWORD *)(a1 + 272) = v19 & 0xEFFFFFFF;
+  *(_DWORD *)(a1 + 248) = v22 & 0xFFFFFE0F;
   *(_DWORD *)(a1 + 276) = result;
   return result;
 }

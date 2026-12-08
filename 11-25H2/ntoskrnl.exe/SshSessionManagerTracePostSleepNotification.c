@@ -26,7 +26,7 @@ __int64 __fastcall SshSessionManagerTracePostSleepNotification(
   int v13; // [rsp+20h] [rbp-C1h] BYREF
   int v14; // [rsp+24h] [rbp-BDh] BYREF
   __int64 v15; // [rsp+28h] [rbp-B9h] BYREF
-  _QWORD v16[2]; // [rsp+30h] [rbp-B1h] BYREF
+  __int64 v16; // [rsp+30h] [rbp-B1h] BYREF
   _QWORD v17[15]; // [rsp+40h] [rbp-A1h] BYREF
   int v18; // [rsp+B8h] [rbp-29h]
   int v19; // [rsp+BCh] [rbp-25h]
@@ -46,20 +46,20 @@ __int64 __fastcall SshSessionManagerTracePostSleepNotification(
   v10 = a7;
   v11 = a2;
   v15 = 0LL;
-  v16[0] = 0LL;
+  v16 = 0LL;
   v13 = *a8 >> 1;
   v14 = *a7 >> 1;
   if ( a1 )
   {
-    SshpSessionManagerInterruptTimeToSystemTime(a1, (__int64)&v15);
+    SshpSessionManagerInterruptTimeToSystemTime(a1);
   }
   if ( v11 )
   {
-    SshpSessionManagerInterruptTimeToSystemTime(v11, (__int64)v16);
+    SshpSessionManagerInterruptTimeToSystemTime(v11);
   }
   v17[1] = 8LL;
   v17[0] = &v15;
-  v17[2] = v16;
+  v17[2] = &v16;
   v17[4] = &v27;
   v17[6] = &v28;
   v17[8] = &a5;

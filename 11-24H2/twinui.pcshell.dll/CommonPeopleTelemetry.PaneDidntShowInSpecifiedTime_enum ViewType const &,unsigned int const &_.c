@@ -13,27 +13,26 @@ char __fastcall CommonPeopleTelemetry::PaneDidntShowInSpecifiedTime<enum ViewTyp
         __int64 a2)
 {
   const struct _tlgProvider_t *v3; // rax
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int64 v7; // [rsp+48h] [rbp+10h] BYREF
-  int v8; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v4; // r9
+  __int64 v6; // [rsp+48h] [rbp+10h] BYREF
+  int v7; // [rsp+50h] [rbp+18h] BYREF
 
-  v7 = a2;
+  v6 = a2;
   v3 = CommonPeopleTelemetryLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v3 > 5u )
   {
-    LOBYTE(v3) = tlgKeywordOn((__int64)v3, 0x400000000000LL, v4, v3);
+    LOBYTE(v3) = tlgKeywordOn((__int64)v3, 0x400000000000LL);
     if ( (_BYTE)v3 )
     {
-      v8 = *a1;
-      LODWORD(v7) = 5000;
+      v7 = *a1;
+      LODWORD(v6) = 5000;
       LOBYTE(v3) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-                     v5,
+                     v4,
                      byte_18086611A,
                      0LL,
-                     v5,
-                     (__int64)&v8,
-                     (__int64)&v7);
+                     v4,
+                     (__int64)&v7,
+                     (__int64)&v6);
     }
   }
   return (char)v3;

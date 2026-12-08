@@ -143,7 +143,7 @@ __int64 __fastcall CImmersiveMonitor::QueryService(RTL_SRWLOCK *this, struct _GU
     {
       Service = -2147023728;
       v23 = (_QWORD *)v33[38];
-      if ( !v23 || !Microsoft::WRL::operator!=<IImmersiveMonitorInternal>(v23, 0LL) )
+      if ( !v23 || !Microsoft::WRL::operator!=<IImmersiveMonitorInternal>(v23) )
       {
 LABEL_25:
         if ( Service >= 0 )

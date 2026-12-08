@@ -23,7 +23,7 @@ __int64 C3IdleCheck()
   {
     return 0LL;
   }
-  WriteGenAddr((unsigned __int8 *)&dword_1400192A4, 16LL);
+  WriteGenAddr((unsigned __int8 *)&dword_1400192A4, 0x10uLL);
   if ( qword_1400192B4 )
   {
     WriteGenAddr((unsigned __int8 *)&dword_1400192B0, v2);

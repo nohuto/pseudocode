@@ -6,146 +6,144 @@
  *     HalpQueryMaximumRegisteredProcessorCount
  */
 
-__int64 __fastcall HalpInterruptGetNextProcessorLocalId(__int64 a1, _DWORD *a2, __int64 a3, __int64 a4)
+__int64 __fastcall HalpInterruptGetNextProcessorLocalId(char a1, _DWORD *a2)
 {
-  char v5; // bp
-  __int64 v6; // rdi
-  ULONG_PTR v7; // rbx
+  __int64 v4; // rdi
+  ULONG_PTR v5; // rbx
   unsigned int MaximumRegisteredProcessorCount; // eax
-  unsigned int v9; // r10d
-  unsigned int v10; // edx
-  __int64 v11; // rcx
-  unsigned int v13; // ecx
-  _BYTE *v14; // rax
-  int v15; // eax
-  unsigned int v16; // ecx
+  unsigned int v7; // r10d
+  unsigned int v8; // edx
+  __int64 v9; // rcx
+  unsigned int v11; // ecx
+  _BYTE *v12; // rax
+  int v13; // eax
+  unsigned int v14; // ecx
   unsigned int i; // eax
-  __int64 v18; // rdx
+  __int64 v16; // rdx
   unsigned int j; // edx
-  unsigned __int64 v20; // rax
-  __int128 v21; // xmm0
+  unsigned __int64 v18; // rax
+  __int128 v19; // xmm0
 
-  v5 = a1;
-  v6 = 0LL;
-  v7 = 0LL;
-  MaximumRegisteredProcessorCount = HalpQueryMaximumRegisteredProcessorCount(a1, (__int64)a2, a3, a4);
-  v9 = MaximumRegisteredProcessorCount;
-  if ( (v5 & 1) != 0 )
+  v4 = 0LL;
+  v5 = 0LL;
+  MaximumRegisteredProcessorCount = HalpQueryMaximumRegisteredProcessorCount();
+  v7 = MaximumRegisteredProcessorCount;
+  if ( (a1 & 1) != 0 )
   {
-    v10 = 0;
+    v8 = 0;
     if ( MaximumRegisteredProcessorCount )
     {
-      v11 = HalpInterruptDynamicProcessorState;
+      v9 = HalpInterruptDynamicProcessorState;
       do
       {
-        v7 = v11;
-        if ( !*(_BYTE *)(v11 + 12) )
+        v5 = v9;
+        if ( !*(_BYTE *)(v9 + 12) )
         {
           break;
         }
-        if ( *(_DWORD *)v11 == *a2 )
+        if ( *(_DWORD *)v9 == *a2 )
         {
-          v6 = v11;
+          v4 = v9;
         }
-        ++v10;
-        v11 += 64LL;
+        ++v8;
+        v9 += 64LL;
       }
-      while ( v10 < MaximumRegisteredProcessorCount );
+      while ( v8 < MaximumRegisteredProcessorCount );
     }
   }
   if ( *a2 != -1 )
   {
-    v16 = -1073741275;
+    v14 = -1073741275;
     for ( i = 0; ; ++i )
     {
-      v18 = (unsigned int)HalpInterruptProcessorCount;
+      v16 = (unsigned int)HalpInterruptProcessorCount;
       if ( i >= (unsigned int)HalpInterruptProcessorCount )
       {
         break;
       }
-      v7 = HalpInterruptProcessorState + ((unsigned __int64)i << 6);
-      if ( *(_DWORD *)v7 == *a2 )
+      v5 = HalpInterruptProcessorState + ((unsigned __int64)i << 6);
+      if ( *(_DWORD *)v5 == *a2 )
       {
-        if ( *(_BYTE *)(v7 + 12) )
+        if ( *(_BYTE *)(v5 + 12) )
         {
           return 3221227272LL;
         }
-        *(_BYTE *)(v7 + 12) = 1;
-        v16 = 0;
+        *(_BYTE *)(v5 + 12) = 1;
+        v14 = 0;
         break;
       }
     }
-    if ( (v5 & 2) != 0 )
+    if ( (a1 & 2) != 0 )
     {
       return 0LL;
     }
-    if ( v16 == -1073741275 )
+    if ( v14 == -1073741275 )
     {
-      if ( (v5 & 1) == 0 )
+      if ( (a1 & 1) == 0 )
       {
-        return v16;
+        return v14;
       }
-      v7 = HalpInterruptProcessorState + (v18 << 6);
-      *(_BYTE *)(v7 + 12) = 1;
-      *(_DWORD *)v7 = *a2;
-      *(_DWORD *)(v7 + 8) = *a2;
-      if ( v6 )
+      v5 = HalpInterruptProcessorState + (v16 << 6);
+      *(_BYTE *)(v5 + 12) = 1;
+      *(_DWORD *)v5 = *a2;
+      *(_DWORD *)(v5 + 8) = *a2;
+      if ( v4 )
       {
-        *(_DWORD *)(v7 + 8) = *(_DWORD *)(v6 + 8);
+        *(_DWORD *)(v5 + 8) = *(_DWORD *)(v4 + 8);
       }
-      LODWORD(HalpInterruptProcessorCount) = v18 + 1;
-      v16 = 0;
+      LODWORD(HalpInterruptProcessorCount) = v16 + 1;
+      v14 = 0;
     }
-    else if ( (v5 & 1) == 0 )
+    else if ( (a1 & 1) == 0 )
     {
-      return v16;
+      return v14;
     }
-    if ( !v6 )
+    if ( !v4 )
     {
-      for ( j = 0; j < v9; ++j )
+      for ( j = 0; j < v7; ++j )
       {
-        v20 = HalpInterruptDynamicProcessorState + ((unsigned __int64)j << 6);
-        if ( !*(_BYTE *)(v20 + 12) )
+        v18 = HalpInterruptDynamicProcessorState + ((unsigned __int64)j << 6);
+        if ( !*(_BYTE *)(v18 + 12) )
         {
-          v21 = *(_OWORD *)v7;
+          v19 = *(_OWORD *)v5;
           ++HalpInterruptDynamicProcessorCount;
-          *(_OWORD *)v20 = v21;
-          *(_OWORD *)(v20 + 16) = *(_OWORD *)(v7 + 16);
-          *(_OWORD *)(v20 + 32) = *(_OWORD *)(v7 + 32);
-          *(_OWORD *)(v20 + 48) = *(_OWORD *)(v7 + 48);
-          return v16;
+          *(_OWORD *)v18 = v19;
+          *(_OWORD *)(v18 + 16) = *(_OWORD *)(v5 + 16);
+          *(_OWORD *)(v18 + 32) = *(_OWORD *)(v5 + 32);
+          *(_OWORD *)(v18 + 48) = *(_OWORD *)(v5 + 48);
+          return v14;
         }
       }
     }
-    return v16;
+    return v14;
   }
-  if ( (v5 & 1) != 0 )
+  if ( (a1 & 1) != 0 )
   {
     return 3221225485LL;
   }
-  v13 = 0;
+  v11 = 0;
   if ( (_DWORD)HalpInterruptProcessorCount )
   {
-    v14 = (_BYTE *)(HalpInterruptProcessorState + 56);
+    v12 = (_BYTE *)(HalpInterruptProcessorState + 56);
     do
     {
-      v7 = (ULONG_PTR)(v14 - 56);
-      if ( !*(v14 - 44) && !*v14 )
+      v5 = (ULONG_PTR)(v12 - 56);
+      if ( !*(v12 - 44) && !*v12 )
       {
         break;
       }
-      ++v13;
-      v14 += 64;
+      ++v11;
+      v12 += 64;
     }
-    while ( v13 < (unsigned int)HalpInterruptProcessorCount );
+    while ( v11 < (unsigned int)HalpInterruptProcessorCount );
   }
-  if ( v13 == (_DWORD)HalpInterruptProcessorCount )
+  if ( v11 == (_DWORD)HalpInterruptProcessorCount )
   {
     return 3221226021LL;
   }
-  v15 = *(_DWORD *)v7;
-  v16 = 0;
-  *(_BYTE *)(v7 + 12) = 1;
-  *a2 = v15;
-  return v16;
+  v13 = *(_DWORD *)v5;
+  v14 = 0;
+  *(_BYTE *)(v5 + 12) = 1;
+  *a2 = v13;
+  return v14;
 }

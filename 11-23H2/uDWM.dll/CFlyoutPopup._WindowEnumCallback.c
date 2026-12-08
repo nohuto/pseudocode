@@ -103,7 +103,7 @@ LABEL_14:
           v12,
           0LL,
           0LL,
-          0xFFFFFFFF,
+          -1,
           1,
           v37);
   v4 = v13;

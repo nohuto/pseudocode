@@ -16,12 +16,12 @@
  *     <none>
  */
 
-bool __fastcall IsGhostWindowClass(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+bool __fastcall IsGhostWindowClass(const struct tagWND *a1, __int64 a2)
 {
-  __int16 *v4; // rcx
-  __int16 v5; // bx
+  __int16 *v2; // rcx
+  __int16 v3; // bx
 
-  v4 = *(__int16 **)(*((_QWORD *)a1 + 17) + 8LL);
-  v5 = *v4;
-  return v5 == *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v4, a2, a3, a4) + 21040) + 900LL);
+  v2 = *(__int16 **)(*((_QWORD *)a1 + 17) + 8LL);
+  v3 = *v2;
+  return v3 == *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v2, a2) + 21040) + 900LL);
 }

@@ -15,43 +15,39 @@
 __int64 __fastcall DragViewTracker::UpdateOperationStates(RTL_SRWLOCK *a1, _QWORD *a2, int a3, int a4)
 {
   __int64 v5; // rbx
-  __int64 *v8; // rax
-  _QWORD *v9; // rcx
-  _QWORD *v10; // rax
-  _QWORD *v11; // r8
-  _QWORD *v12; // rax
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  unsigned int v15; // ebx
-  int v16; // eax
-  RTL_SRWLOCK *v18; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v19; // [rsp+28h] [rbp-20h] BYREF
-  _QWORD v20[3]; // [rsp+30h] [rbp-18h] BYREF
+  _QWORD *v8; // rcx
+  _QWORD *v9; // rax
+  _QWORD *v10; // r8
+  _QWORD *v11; // rax
+  __int64 v12; // rcx
+  __int64 v13; // r8
+  unsigned int v14; // ebx
+  int v15; // eax
+  RTL_SRWLOCK *v17; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v18; // [rsp+28h] [rbp-20h] BYREF
+  _QWORD v19[3]; // [rsp+30h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v22; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v21; // [rsp+50h] [rbp+8h] BYREF
 
   v5 = (__int64)a1;
-  wil::AcquireSRWLockExclusive(&v18, a1 + 9);
+  wil::AcquireSRWLockExclusive(&v17, a1 + 9);
   v5 += 48LL;
-  v8 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         v5,
-         &v19);
-  v10 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-          v9,
-          v20,
-          *v8);
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(v5, &v18);
+  v9 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v8,
+         v19);
   std::find<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<DragViewTracker::DragDropOperationInfo>>>,_GUID>(
-    &v22,
-    (_QWORD *)*v10,
-    v11,
+    &v21,
+    (_QWORD *)*v9,
+    v10,
     a2);
-  v12 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+  v11 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
           v5,
-          v20);
-  v14 = v22;
-  if ( v22 == *v12 )
+          v19);
+  v13 = v21;
+  if ( v21 == *v11 )
   {
-    v15 = -2147023728;
+    v14 = -2147023728;
     wil::details::in1diag3::Return_Hr(
       retaddr,
       103LL,
@@ -60,14 +56,14 @@ __int64 __fastcall DragViewTracker::UpdateOperationStates(RTL_SRWLOCK *a1, _QWOR
   }
   else
   {
-    v16 = a4 & a3 | *(_DWORD *)(v22 + 24) & ~a3;
-    *(_DWORD *)(v22 + 24) = v16;
-    if ( (v16 & 3) == 3 )
+    v15 = a4 & a3 | *(_DWORD *)(v21 + 24) & ~a3;
+    *(_DWORD *)(v21 + 24) = v15;
+    if ( (v15 & 3) == 3 )
     {
-      std::vector<DragViewTracker::DragDropOperationInfo>::erase(v13, &v22, v14);
+      std::vector<DragViewTracker::DragDropOperationInfo>::erase(v12, &v21, v13);
     }
-    v15 = 0;
+    v14 = 0;
   }
-  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v18);
-  return v15;
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v17);
+  return v14;
 }

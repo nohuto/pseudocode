@@ -151,7 +151,7 @@ LABEL_35:
         if ( !*(_BYTE *)(a2 + 32) )
         {
           _disable();
-          KiEndThreadCycleAccumulation(a2, *(_QWORD *)(a2 + 8), 0LL, 0LL);
+          KiEndThreadCycleAccumulation(a2, *(_QWORD *)(a2 + 8), 0LL);
           KiStartThreadCycleAccumulation(a2, v29, 0);
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;

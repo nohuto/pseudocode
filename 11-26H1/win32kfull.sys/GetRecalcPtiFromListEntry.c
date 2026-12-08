@@ -9,11 +9,11 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-_LIST_ENTRY *__fastcall GetRecalcPtiFromListEntry(struct _LIST_ENTRY *a1, __int64 a2, __int64 a3, __int64 a4)
+_LIST_ENTRY *__fastcall GetRecalcPtiFromListEntry(struct _LIST_ENTRY *a1, __int64 a2)
 {
   _LIST_ENTRY *Flink; // rbx
 
-  if ( IsPackedQueueRecalc((__int64)a1, a2, a3, a4) )
+  if ( IsPackedQueueRecalc((__int64)a1, a2) )
   {
     Flink = a1[1].Flink;
   }

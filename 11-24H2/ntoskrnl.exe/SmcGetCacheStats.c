@@ -46,7 +46,7 @@ __int64 __fastcall SmcGetCacheStats(__int64 a1, _DWORD *a2)
       CurrentThread = KeGetCurrentThread();
       v10 = 0;
       --CurrentThread->KernelApcDisable;
-      v11 = KeAbPreAcquire(v5 + 160, 0LL, 0LL);
+      v11 = KeAbPreAcquire(v5 + 160, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 160), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v5 + 160), 0, v11, v5 + 160);

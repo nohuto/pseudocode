@@ -9,21 +9,21 @@
  *     HalpGetCpuVendor
  */
 
-char __fastcall HalpCmciSetProcessorConfig(__int64 a1, __int64 a2)
+unsigned __int8 HalpCmciSetProcessorConfig()
 {
-  char result; // al
-  char v3; // dl
-  __int64 v4; // r8
-  __int64 v5; // r9
+  unsigned __int8 result; // al
+  char v1; // dl
+  __int64 v2; // r8
+  __int64 v3; // r9
 
-  result = HalpGetCpuVendor(a1, a2);
+  result = HalpGetCpuVendor();
   if ( result == 2 )
   {
-    return HalpCmciSetProcessorConfigIntel(v5, v3, v4);
+    return HalpCmciSetProcessorConfigIntel(v3, v1, v2);
   }
   if ( result == 1 )
   {
-    return HalpCmciSetProcessorConfigAMD(v5, v3, v4);
+    return HalpCmciSetProcessorConfigAMD(v3, v1, v2);
   }
   return result;
 }

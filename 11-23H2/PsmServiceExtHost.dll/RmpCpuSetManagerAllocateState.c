@@ -42,7 +42,7 @@ __int64 __fastcall RmpCpuSetManagerAllocateState(struct _RM_SERVICE_GLOBALS *a1)
         {
           v4 = 4LL;
         }
-        v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v4, 0LL);
+        v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v4);
         if ( v5 )
         {
           if ( (((_DWORD)v4 - 1) & (unsigned int)v4) != 0 )
@@ -107,7 +107,7 @@ __int64 __fastcall RmpCpuSetManagerAllocateState(struct _RM_SERVICE_GLOBALS *a1)
           *((_QWORD *)v1 + 10) = v5;
           if ( v13 )
           {
-            CempHeapFreeForHashTable(v13, 0LL);
+            CempHeapFreeForHashTable(v13);
           }
         }
         else if ( *((_DWORD *)v1 + 19) < 0x20u )

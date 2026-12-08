@@ -252,7 +252,7 @@ LABEL_49:
       v38 = ProcessHotPatchContext + 2;
       v75 = v11;
       --CurrentThread->SpecialApcDisable;
-      v39 = KeAbPreAcquire((__int64)(ProcessHotPatchContext + 2), 0LL, 0LL);
+      v39 = KeAbPreAcquire((__int64)(ProcessHotPatchContext + 2), 0LL);
       if ( _InterlockedCompareExchange64(v38, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v38, 0, v39, (__int64)v38);

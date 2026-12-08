@@ -527,7 +527,7 @@ LABEL_436:
             }
             SeUnlockSubjectContext(&v11->SubjectSecurityContext);
             ExReleaseResourceLite(&IopSecurityResource);
-            KeLeaveCriticalRegionThread((__int64)CurrentThread);
+            KeLeaveCriticalRegionThread();
             v15 = (v35 ^ v137) & 1 ^ v35;
             v18 = (struct _DEVICE_OBJECT *)Object;
             goto LABEL_49;
@@ -652,7 +652,7 @@ LABEL_89:
           &v11->GenerateOnClose);
       }
       ExReleaseResourceLite(&IopSecurityResource);
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
       goto LABEL_49;
     }
 LABEL_53:

@@ -23,11 +23,10 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
   __int16 v7; // ax
   unsigned __int64 v8; // rax
   unsigned __int64 v9; // rbx
-  _BOOL8 v10; // rcx
-  unsigned __int64 v11; // rbp
+  unsigned __int64 v10; // rbp
   int CurrentProcessorColor; // eax
   PVOID PoolMm; // r15
-  int v14; // r14d
+  int v13; // r14d
   __int64 result; // rax
 
   Process = KeGetCurrentThread()->ApcState.Process;
@@ -62,23 +61,22 @@ __int64 __fastcall MiCreateAweInfoBitMap(__int64 a1)
   {
     return 3221225626LL;
   }
-  v10 = (v9 & 0x3F) != 0;
-  v11 = v10 + (v9 >> 6);
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v10);
-  PoolMm = ExAllocatePoolMm(64LL, 8 * v11, 1281646934LL, CurrentProcessorColor | 0x80000000);
+  v10 = ((v9 & 0x3F) != 0) + (v9 >> 6);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
+  PoolMm = ExAllocatePoolMm(64LL, 8 * v10, 1281646934LL, CurrentProcessorColor | 0x80000000);
   if ( !PoolMm )
   {
     return 3221225626LL;
   }
   if ( (*(_DWORD *)(a1 + 8) & 1) != 0 )
   {
-    v14 = PsChargeProcessNonPagedPoolQuota((__int64)Process, 8 * v11);
-    if ( v14 < 0 )
+    v13 = PsChargeProcessNonPagedPoolQuota((__int64)Process, 8 * v10);
+    if ( v13 < 0 )
     {
       ExFreePoolWithTag(PoolMm, 0);
-      return (unsigned int)v14;
+      return (unsigned int)v13;
     }
-    *(_BYTE *)(a1 + 56) = ((unsigned __int8)Process >> 4) | (16 * (v11 >> 1));
+    *(_BYTE *)(a1 + 56) = ((unsigned __int8)Process >> 4) | (16 * (v10 >> 1));
   }
   *(_QWORD *)(a1 + 24) = v9;
   result = 0LL;

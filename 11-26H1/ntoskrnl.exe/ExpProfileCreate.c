@@ -136,15 +136,7 @@ LABEL_27:
   }
   if ( a2 )
   {
-    result = ObpReferenceObjectByHandleWithTag(
-               a2,
-               0x400u,
-               (__int64)PsProcessType,
-               PreviousMode,
-               'fPxE',
-               Object,
-               0LL,
-               0LL);
+    result = ObpReferenceObjectByHandleWithTag(a2, 1024, (__int64)PsProcessType, PreviousMode, 'fPxE', Object, 0LL, 0LL);
     if ( (int)result >= 0 )
     {
       goto LABEL_35;

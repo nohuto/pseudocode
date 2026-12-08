@@ -90,7 +90,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
              a1 + 88,
              (__int64)ThumbnailAsync);
       *(_QWORD *)(a1 + 288) = v5;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v5) )
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_5;
       }
@@ -129,7 +129,7 @@ LABEL_5:
                a1 + 144,
                (__int64)Async);
         *(_QWORD *)(a1 + 304) = v9;
-        if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v9) )
+        if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           *v2 = 6;
           winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStreamWithContentType>>::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::implementation::TabProxyWindow *>::promise_type>(

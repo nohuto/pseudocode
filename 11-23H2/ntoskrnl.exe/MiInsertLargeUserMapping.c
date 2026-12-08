@@ -132,7 +132,7 @@ LABEL_26:
       *(_QWORD *)v6 = v22;
       if ( v23 )
       {
-        MiWritePteShadow(v6, v22);
+        MiWritePteShadow(v6);
       }
       v21 = v30;
       v12 = v33;

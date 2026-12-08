@@ -8,14 +8,14 @@
  *     KiRcuReportQuiescentState
  */
 
-__int64 __fastcall KiRcuCheckQuiescentForIdle(unsigned __int64 *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall KiRcuCheckQuiescentForIdle(unsigned __int64 *a1)
 {
-  __int64 v5; // rsi
+  __int64 v2; // rsi
   unsigned __int8 CurrentIrql; // bl
-  __int64 v8; // rdx
-  unsigned int v9; // edi
+  __int64 v5; // rdx
+  unsigned int v6; // edi
 
-  v5 = qword_140F11E68;
+  v2 = qword_140F11E68;
   if ( *(char *)(a1[2] + 14567) <= 0 )
   {
     return 0LL;
@@ -26,12 +26,12 @@ __int64 __fastcall KiRcuCheckQuiescentForIdle(unsigned __int64 *a1, __int64 a2, 
   {
     KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
   }
-  v9 = KiRcuReportQuiescentState(a1, v5, a3, a4);
+  v6 = KiRcuReportQuiescentState(a1, v2);
   if ( KiIrqlFlags )
   {
-    LOBYTE(v8) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
+    LOBYTE(v5) = CurrentIrql;
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v5);
   }
   __writecr8(CurrentIrql);
-  return v9;
+  return v6;
 }

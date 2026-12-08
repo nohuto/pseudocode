@@ -197,7 +197,7 @@ void __fastcall xxxNotifyIMEStatus(struct tagWND *a1, __int64 a2, __int64 a3)
           v29 = *v28;
           if ( ((*(_DWORD *)(v3 + 688) | *(_DWORD *)(*v28 + 16)) & 0x800) != 0 )
           {
-            xxxCallHook(8LL, *(_QWORD *)a1, v4, 10);
+            xxxCallHook(8, *(_QWORD *)a1, v4, 10);
           }
           v30 = *(_DWORD *)(SGDGetUserSessionState(v16, v29, v17) + 13952);
           v34 = SGDGetUserSessionState(v32, v31, v33);

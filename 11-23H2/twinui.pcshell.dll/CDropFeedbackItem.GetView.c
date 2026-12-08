@@ -20,7 +20,7 @@ __int64 __fastcall CDropFeedbackItem::GetView(CDropFeedbackItem *this, const str
   {
     return 2147943568LL;
   }
-  v4 = Microsoft::WRL::ComPtr<IObjectCollection>::CopyTo(v3, (__int64)a2, (__int64)a3);
+  v4 = Microsoft::WRL::ComPtr<IObjectCollection>::CopyTo(v3);
   v5 = v4;
   if ( v4 >= 0 )
   {

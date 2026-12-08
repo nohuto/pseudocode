@@ -16,12 +16,9 @@
 
 void __cdecl RtlGuardRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD *ExceptionRecord)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // r8
-  int v7; // eax
-  unsigned __int64 v8; // rcx
-  unsigned __int64 v9; // rsi
+  int v4; // eax
+  unsigned __int64 v5; // rcx
+  unsigned __int64 v6; // rsi
 
   if ( !ExceptionRecord )
   {
@@ -31,15 +28,15 @@ void __cdecl RtlGuardRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RE
   {
     if ( ExceptionRecord->NumberParameters && LdrControlFlowGuardEnforced() )
     {
-      v7 = LdrControlFlowGuardEnforcedWithExportSuppression(v5, v4, v6);
-      v8 = ExceptionRecord->ExceptionInformation[0];
-      if ( v7 )
+      LOBYTE(v4) = LdrControlFlowGuardEnforcedWithExportSuppression();
+      v5 = ExceptionRecord->ExceptionInformation[0];
+      if ( v4 )
       {
-        LdrpValidateUserCallTargetES(v8);
+        LdrpValidateUserCallTargetES(v5);
       }
       else
       {
-        LdrpValidateUserCallTarget(v8);
+        LdrpValidateUserCallTarget(v5);
       }
     }
 LABEL_7:
@@ -61,15 +58,15 @@ LABEL_7:
     }
     goto LABEL_7;
   }
-  v9 = ExceptionRecord->ExceptionInformation[0];
-  if ( LdrControlFlowGuardEnforced() && !RtlGuardIsValidStackPointer(*(_QWORD *)(v9 + 16)) )
+  v6 = ExceptionRecord->ExceptionInformation[0];
+  if ( LdrControlFlowGuardEnforced() && !RtlGuardIsValidStackPointer(*(_QWORD *)(v6 + 16)) )
   {
 LABEL_9:
     __fastfail(0xDu);
   }
   if ( (((unsigned __int64)qword_18019C3B8 >> 60) & 3) != 1 )
   {
-    RtlGuardCheckLongJumpTarget(*(PVOID *)(v9 + 80), 0, 0LL);
+    RtlGuardCheckLongJumpTarget(*(PVOID *)(v6 + 80), 0, 0LL);
   }
 LABEL_15:
   RtlRestoreContext(ContextRecord, ExceptionRecord);

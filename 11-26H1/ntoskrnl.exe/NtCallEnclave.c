@@ -17,14 +17,13 @@ NTSTATUS NtCallEnclave(PENCLAVE_ROUTINE Routine, PVOID Reserved, ULONG Flags, PV
 {
   __int64 v4; // rbp
   __int64 v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // rdi
-  __int64 v8; // rsi
+  __int64 v6; // rdi
+  __int64 v7; // rsi
   struct _KTHREAD *CurrentThread; // rcx
-  struct _KTHREAD *v12; // rcx
+  struct _KTHREAD *v11; // rcx
   unsigned __int16 BpbUserSpecCtrl; // ax
-  unsigned __int8 v16; // cf
-  char v21; // [rsp+50h] [rbp+28h]
+  unsigned __int8 v15; // cf
+  char v20; // [rsp+50h] [rbp+28h]
 
   *(_DWORD *)(v4 - 72) = 0;
   *(_DWORD *)(v4 - 64) = 0;
@@ -40,8 +39,8 @@ NTSTATUS NtCallEnclave(PENCLAVE_ROUTINE Routine, PVOID Reserved, ULONG Flags, PV
   *(_OWORD *)(v4 + 64) = 0LL;
   v5 = PsCallEnclave((unsigned __int64)Routine, (__int64)Reserved, Flags, RoutineParamReturn);
   *(_QWORD *)(v4 - 80) = v5;
-  v7 = *(_QWORD *)(v4 + 200);
-  v8 = *(_QWORD *)(v4 + 208);
+  v6 = *(_QWORD *)(v4 + 200);
+  v7 = *(_QWORD *)(v4 + 208);
   _disable();
   __asm { rdsspq  rcx }
   if ( _RCX )
@@ -52,8 +51,8 @@ NTSTATUS NtCallEnclave(PENCLAVE_ROUTINE Routine, PVOID Reserved, ULONG Flags, PV
   if ( (KiTrapFeatures & 2) != 0 && (*(_BYTE *)(v4 + 240) & 1) != 0 )
   {
     *(_QWORD *)(v4 + 192) = *(_QWORD *)(v4 + 192);
-    *(_QWORD *)(v4 + 208) = v8;
-    *(_QWORD *)(v4 + 200) = v7;
+    *(_QWORD *)(v4 + 208) = v7;
+    *(_QWORD *)(v4 + 200) = v6;
     if ( (*(_DWORD *)(v4 + 268) & 0xF00FF) == 0x70001 )
     {
       *(_BYTE *)(v4 + 270) &= 0xF0u;
@@ -95,16 +94,16 @@ NTSTATUS NtCallEnclave(PENCLAVE_ROUTINE Routine, PVOID Reserved, ULONG Flags, PV
     while ( (CurrentThread->Header.Reserved1 & 0x80u) != 0 && (unsigned int)KiSynchronizeUserIsolationDomainEntry() );
     if ( (KeGetPcr()->Prcb.PrcbPad12a[2] & 2) != 0 )
     {
-      KiUpdateStibpPairing(0LL, v6);
+      KiUpdateStibpPairing(0LL);
     }
     if ( (KeGetCurrentThread()->Header.LockNV & 0x8000000) != 0 )
     {
       ((void (*)(void))KiRestoreSetContextState)();
     }
-    v12 = KeGetCurrentThread();
-    if ( (v12->Header.Size & 1) != 0 )
+    v11 = KeGetCurrentThread();
+    if ( (v11->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v12);
+      KiCopyCounters((__int64)v11);
     }
     if ( *(_WORD *)(v4 + 128) )
     {
@@ -130,13 +129,13 @@ NTSTATUS NtCallEnclave(PENCLAVE_ROUTINE Routine, PVOID Reserved, ULONG Flags, PV
       __writegsword(0x926u, BpbUserSpecCtrl);
       __writemsr(0x48u, BpbUserSpecCtrl);
     }
-    v16 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
-    if ( v16 )
+    v15 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
+    if ( v15 )
     {
       __writemsr(0x49u, 1uLL);
     }
-    v16 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
-    if ( v16 )
+    v15 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
+    if ( v15 )
     {
       sub_14074895B();
       LODWORD(v5) = sub_14074884D();
@@ -160,7 +159,7 @@ NTSTATUS NtCallEnclave(PENCLAVE_ROUTINE Routine, PVOID Reserved, ULONG Flags, PV
           iretq
         }
       }
-      KiKernelExit(*(_QWORD *)(v4 - 72), *(_QWORD *)(v4 - 64), *(_QWORD *)(v4 - 56), *(_QWORD *)(v4 - 48), v21);
+      KiKernelExit(*(_QWORD *)(v4 - 72), *(_QWORD *)(v4 - 64), *(_QWORD *)(v4 - 56), *(_QWORD *)(v4 - 48), v20);
     }
   }
   return v5;

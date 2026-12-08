@@ -20,11 +20,11 @@ void __fastcall MmLogSystemShareablePfnInfo(int a1, int a2)
   unsigned __int64 v5; // r15
   size_t v6; // rsi
   char *AnyMultiplexedVm; // r12
-  __int64 v8; // rbp
+  char *v8; // rbp
   unsigned __int64 AggregateWorkingSetSize; // rax
   unsigned __int64 v10; // r9
   unsigned __int64 v11; // rdi
-  char *v12; // rax
+  int v12; // ecx
   int WorkingSetInfo; // eax
   __int64 v14; // rcx
   _DWORD v16[4]; // [rsp+28h] [rbp-50h]
@@ -37,7 +37,7 @@ void __fastcall MmLogSystemShareablePfnInfo(int a1, int a2)
   v5 = 0LL;
   v6 = 0LL;
   AnyMultiplexedVm = MiGetAnyMultiplexedVm(0);
-  v8 = (__int64)AnyMultiplexedVm;
+  v8 = AnyMultiplexedVm;
   AggregateWorkingSetSize = MiGetAggregateWorkingSetSize((__int64)AnyMultiplexedVm);
   if ( AggregateWorkingSetSize <= v10 )
   {
@@ -51,13 +51,13 @@ void __fastcall MmLogSystemShareablePfnInfo(int a1, int a2)
   {
     if ( v16[v3] == 2 )
     {
-      v8 = (__int64)AnyMultiplexedVm;
+      v8 = AnyMultiplexedVm;
     }
     else
     {
       if ( v16[v3] == 3 )
       {
-        v12 = MiGetAnyMultiplexedVm(2);
+        v12 = 2;
       }
       else
       {
@@ -65,9 +65,9 @@ void __fastcall MmLogSystemShareablePfnInfo(int a1, int a2)
         {
           goto LABEL_11;
         }
-        v12 = MiGetAnyMultiplexedVm(1);
+        v12 = 1;
       }
-      v8 = (__int64)v12;
+      v8 = MiGetAnyMultiplexedVm(v12);
     }
 LABEL_11:
     if ( v5 >= v11 )
@@ -88,7 +88,7 @@ LABEL_11:
       }
       v5 = v11;
     }
-    WorkingSetInfo = MiGetWorkingSetInfoEx(v8, 0, Pool, v6);
+    WorkingSetInfo = MiGetWorkingSetInfoEx((__int64)v8, 0, Pool, v6);
     v14 = Pool[1];
     if ( WorkingSetInfo >= 0 )
     {

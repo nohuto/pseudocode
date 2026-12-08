@@ -906,6 +906,6 @@ LABEL_65:
     break;
   }
 LABEL_278:
-  GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+  GreUnlockVisRgn();
   return 0LL;
 }

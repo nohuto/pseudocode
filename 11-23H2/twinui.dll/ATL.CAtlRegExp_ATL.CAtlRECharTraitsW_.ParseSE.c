@@ -80,7 +80,7 @@ __int64 __fastcall ATL::CAtlRegExp<ATL::CAtlRECharTraitsW>::ParseSE(__int64 a1, 
       }
       else
       {
-        result = ATL::CAtlRegExp<ATL::CAtlRECharTraitsW>::ParseAbbrev((_DWORD *)a1, a2, (__int64)a3);
+        result = ATL::CAtlRegExp<ATL::CAtlRECharTraitsW>::ParseAbbrev((_DWORD *)a1, a2);
         if ( (int)result >= 0 )
         {
           return result;

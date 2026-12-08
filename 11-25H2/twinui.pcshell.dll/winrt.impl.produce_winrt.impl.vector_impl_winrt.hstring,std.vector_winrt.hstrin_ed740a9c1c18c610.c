@@ -12,20 +12,18 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::hstring,
         __int64 a3)
 {
   __int64 v4; // rcx
-  __int128 v6; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v6; // [rsp+20h] [rbp-18h] BYREF
+  int v7; // [rsp+28h] [rbp-10h]
 
   v4 = a1 + 24;
   if ( !a1 )
   {
     v4 = 40LL;
   }
-  DWORD2(v6) = a2;
+  v6 = a3;
+  v7 = a2;
   winrt::vector_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring>::ReplaceAll(
     (volatile signed __int32 *)v4,
-    (__int64)&v6,
-    a3,
-    40LL,
-    a3,
-    *((__int64 *)&v6 + 1));
+    (__int64)&v6);
   return 0LL;
 }

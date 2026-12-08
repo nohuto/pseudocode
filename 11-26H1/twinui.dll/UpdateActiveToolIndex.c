@@ -13,23 +13,21 @@
 
 __int64 __fastcall UpdateActiveToolIndex(_WORD *a1, _QWORD *a2, char a3, __int64 a4)
 {
-  __int64 v7; // r8
-  _QWORD *v8; // rax
-  __int64 v10; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-50h] BYREF
-  wchar_t v12[16]; // [rsp+30h] [rbp-48h] BYREF
+  _QWORD *v7; // rax
+  __int64 v9; // [rsp+20h] [rbp-58h] BYREF
+  __int64 v10; // [rsp+28h] [rbp-50h] BYREF
+  wchar_t v11[16]; // [rsp+30h] [rbp-48h] BYREF
 
-  std::wstring::wstring((__int64)v12, a1);
+  std::wstring::wstring((__int64)v11, a1);
   std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::find(
     (__int64)a2,
-    &v10,
-    v12);
-  std::wstring::~wstring((__int64)v12);
-  v8 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+    &v9,
+    v11);
+  std::wstring::~wstring((__int64)v11);
+  v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
          a2,
-         &v11,
-         v7);
-  if ( v10 == *v8 )
+         &v10);
+  if ( v9 == *v7 )
   {
     if ( a3 )
     {
@@ -38,7 +36,7 @@ __int64 __fastcall UpdateActiveToolIndex(_WORD *a1, _QWORD *a2, char a3, __int64
   }
   else
   {
-    *(_DWORD *)(a4 + 28) = *(_DWORD *)(std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,unsigned __int64>>>>::operator*(&v10)
+    *(_DWORD *)(a4 + 28) = *(_DWORD *)(std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,unsigned __int64>>>>::operator*(&v9)
                                      + 32);
   }
   return 0LL;

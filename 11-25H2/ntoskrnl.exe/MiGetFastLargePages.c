@@ -38,34 +38,32 @@ void __fastcall MiGetFastLargePages(__int64 a1, _QWORD *a2)
   int PfnPageSizeIndex; // r8d
   __int64 v25; // rdx
   unsigned __int64 v26; // r14
-  char v27; // r13
-  int v28; // ebp
-  unsigned int v29; // r15d
-  __int64 v30; // r12
-  __int64 v31; // r9
-  unsigned __int64 v32; // r14
-  _QWORD *v33; // rdx
-  __int64 *v34; // rcx
-  unsigned __int64 v35; // rdx
-  unsigned __int64 v36; // rax
-  __int64 v37; // r14
+  int v27; // ebp
+  __int64 v28; // r12
+  __int64 v29; // r9
+  unsigned __int64 v30; // r14
+  _QWORD *v31; // rdx
+  __int64 *v32; // rcx
+  unsigned __int64 v33; // rdx
+  unsigned __int64 v34; // rax
+  __int64 v35; // r14
+  unsigned __int64 v36; // rdx
+  int v37; // r8d
   unsigned __int64 v38; // rdx
-  int v39; // r8d
-  unsigned __int64 v40; // rdx
-  __int64 v41; // rcx
-  __int64 v42; // rdx
-  unsigned __int64 v43; // [rsp+38h] [rbp-60h]
-  _QWORD *v44; // [rsp+40h] [rbp-58h]
-  int v45; // [rsp+A0h] [rbp+8h]
+  __int64 v39; // rcx
+  __int64 v40; // rdx
+  unsigned __int64 v41; // [rsp+38h] [rbp-60h]
+  _QWORD *v42; // [rsp+40h] [rbp-58h]
+  int v43; // [rsp+A0h] [rbp+8h]
   BOOL PhysicallyContiguousPfnWorthTrying; // [rsp+B0h] [rbp+18h]
-  int v48; // [rsp+B8h] [rbp+20h]
+  char v46; // [rsp+B8h] [rbp+20h]
 
   v2 = 0;
-  v48 = 0;
+  v46 = 0;
   if ( (*(_DWORD *)a1 & 0x10) != 0 || KeGetCurrentIrql() >= 2u || (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) != 0 )
   {
     v2 = 1;
-    v48 = 1;
+    v46 = 1;
   }
   v4 = a2;
   v5 = 4LL;
@@ -81,46 +79,46 @@ void __fastcall MiGetFastLargePages(__int64 a1, _QWORD *a2)
   v6 = MiProtectionToCacheAttribute(*(_DWORD *)(a1 + 36));
   v8 = *(_QWORD *)(a1 + 16) - *(_QWORD *)(a1 + 72);
   v9 = 0LL;
-  v44 = 0LL;
+  v42 = 0LL;
   v10 = v6;
   PhysicallyContiguousPfnWorthTrying = 0;
   v11 = *(_QWORD *)(a1 + 40);
-  v45 = v6;
+  v43 = v6;
   if ( v11 != -1LL )
   {
-    v37 = *(unsigned int *)(a1 + 48);
+    v35 = *(unsigned int *)(a1 + 48);
     PhysicallyContiguousPfnWorthTrying = MiNextPhysicallyContiguousPfnWorthTrying(a1, *(_DWORD *)(a1 + 48), v6, v11);
     if ( PhysicallyContiguousPfnWorthTrying )
     {
-      v38 = *(_QWORD *)(a1 + 56);
-      v39 = MiLargePageShifts[v37];
-      if ( v38 )
+      v36 = *(_QWORD *)(a1 + 56);
+      v37 = MiLargePageShifts[v35];
+      if ( v36 )
       {
-        v40 = ((v38 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-        if ( (unsigned int)v37 < 2 )
+        v38 = ((v36 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+        if ( (unsigned int)v35 < 2 )
         {
-          v41 = (unsigned int)(2 - v37);
+          v39 = (unsigned int)(2 - v35);
           do
           {
-            v40 = ((v40 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-            --v41;
+            v38 = ((v38 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+            --v39;
           }
-          while ( v41 );
+          while ( v39 );
         }
-        v42 = (v40 >> 3) & 0x1FF;
-        if ( v8 > (512 - v42) << v39 )
+        v40 = (v38 >> 3) & 0x1FF;
+        if ( v8 > (512 - v40) << v37 )
         {
-          v8 = (512 - v42) << v39;
+          v8 = (512 - v40) << v37;
         }
       }
-      v9 = MiTryUnlinkNodeLargePages(*(_QWORD *)(a1 + 8), *(_QWORD *)(a1 + 40), v37, v8 >> v39, v2);
+      v9 = MiTryUnlinkNodeLargePages(*(_QWORD *)(a1 + 8), *(_QWORD *)(a1 + 40), v35, v8 >> v37, v2);
       if ( v9 )
       {
         goto LABEL_27;
       }
       PhysicallyContiguousPfnWorthTrying = 0;
     }
-    v10 = v45;
+    v10 = v43;
     v7 = 1;
   }
   v12 = v2;
@@ -144,7 +142,7 @@ void __fastcall MiGetFastLargePages(__int64 a1, _QWORD *a2)
   v15 = *(_QWORD *)(a1 + 72);
   v16 = 0;
   v17 = *(_QWORD *)(a1 + 16);
-  v43 = v15;
+  v41 = v15;
   if ( v15 < v17 )
   {
     v18 = 0;
@@ -153,7 +151,7 @@ void __fastcall MiGetFastLargePages(__int64 a1, _QWORD *a2)
       if ( v16 > v14 )
       {
 LABEL_26:
-        v2 = v48;
+        LOBYTE(v2) = v46;
         break;
       }
       v19 = v17 - v15;
@@ -184,17 +182,17 @@ LABEL_26:
         *LargePageDemoteAsNeeded = 0LL;
         if ( v9 )
         {
-          *v44 = LargePageDemoteAsNeeded;
+          *v42 = LargePageDemoteAsNeeded;
         }
         else
         {
           v9 = (__int64)LargePageDemoteAsNeeded;
         }
-        v44 = LargePageDemoteAsNeeded;
+        v42 = LargePageDemoteAsNeeded;
         PfnPageSizeIndex = MiGetPfnPageSizeIndex((__int64)LargePageDemoteAsNeeded);
         v25 = MiPageSizes[PfnPageSizeIndex];
-        v15 = v25 + v43;
-        v43 += v25;
+        v15 = v25 + v41;
+        v41 += v25;
         v26 = v25 - 0x5555555555555555LL * ((__int64)(v23 + 0x44000000000LL) >> 4);
         if ( v26 < 0x100000 || (v16 = v20, (v21 & 0x8000) == 0) )
         {
@@ -208,16 +206,16 @@ LABEL_24:
       {
         if ( (v21 & 0x8000) == 0 && (*(_DWORD *)a1 & 1) == 0 )
         {
-          v15 = v43;
+          v15 = v41;
           v18 = 1;
           goto LABEL_24;
         }
-        v15 = v43;
+        v15 = v41;
         v16 = v20 + 1;
         v18 = 0;
       }
       v17 = *(_QWORD *)(a1 + 16);
-      v10 = v45;
+      v10 = v43;
       if ( v15 >= v17 )
       {
         goto LABEL_26;
@@ -226,59 +224,61 @@ LABEL_24:
     }
   }
 LABEL_27:
-  v27 = 2 * v2 + 2;
-  v28 = 0;
-  v29 = 16 * v2;
+  v27 = 0;
   if ( v9 )
   {
     do
     {
-      v30 = *(_QWORD *)v9;
-      v31 = (unsigned int)MiGetPfnPageSizeIndex(v9);
-      v32 = MiPageSizes[v31];
-      v33 = &a2[3 * v31];
-      v34 = (__int64 *)v33[1];
-      if ( (_QWORD *)*v34 != v33 )
+      v28 = *(_QWORD *)v9;
+      v29 = (unsigned int)MiGetPfnPageSizeIndex(v9);
+      v30 = MiPageSizes[v29];
+      v31 = &a2[3 * v29];
+      v32 = (__int64 *)v31[1];
+      if ( (_QWORD *)*v32 != v31 )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)v9 = v33;
-      *(_QWORD *)(v9 + 8) = v34;
-      *v34 = v9;
-      v33[1] = v9;
-      ++v33[2];
-      *(_QWORD *)(a1 + 72) += v32;
-      v35 = *(_QWORD *)(a1 + 56);
-      if ( v35 )
+      *(_QWORD *)v9 = v31;
+      *(_QWORD *)(v9 + 8) = v32;
+      *v32 = v9;
+      v31[1] = v9;
+      ++v31[2];
+      *(_QWORD *)(a1 + 72) += v30;
+      v33 = *(_QWORD *)(a1 + 56);
+      if ( v33 )
       {
-        v35 += v32 << 12;
-        *(_QWORD *)(a1 + 56) = v35;
+        v33 += v30 << 12;
+        *(_QWORD *)(a1 + 56) = v33;
       }
       if ( PhysicallyContiguousPfnWorthTrying )
       {
-        v36 = *(_QWORD *)(a1 + 40);
-        if ( v36 + v32 > v36 )
+        v34 = *(_QWORD *)(a1 + 40);
+        if ( v34 + v30 > v34 )
         {
-          if ( v35 && (_DWORD)v31 && ((v35 >> 12) & MiPageSizes[(unsigned int)(v31 - 1)]) == 0 )
+          if ( v33 && (_DWORD)v29 && ((v33 >> 12) & MiPageSizes[(unsigned int)(v29 - 1)]) == 0 )
           {
-            v28 = 1;
+            v27 = 1;
           }
         }
         else
         {
-          v28 = 1;
+          v27 = 1;
         }
-        *(_QWORD *)(a1 + 40) = v36 + v32;
+        *(_QWORD *)(a1 + 40) = v34 + v30;
       }
-      if ( (unsigned __int8)BYTE2(*(_DWORD *)(v9 + 32)) >> 6 != v45 )
+      if ( (unsigned __int8)BYTE2(*(_DWORD *)(v9 + 32)) >> 6 != v43 )
       {
-        MiChangePageAttribute(v9, v45, v29);
+        MiChangePageAttribute(v9, v43);
       }
-      MiUpdateLargePageBitMap(*(_QWORD *)(a1 + 8), 0xAAAAAAAAAAAAAAABuLL * ((v9 + 0x220000000000LL) >> 4), v32, v27 | 1);
-      v9 = v30;
+      MiUpdateLargePageBitMap(
+        *(_QWORD *)(a1 + 8),
+        0xAAAAAAAAAAAAAAABuLL * ((v9 + 0x220000000000LL) >> 4),
+        v30,
+        (2 * v2 + 2) | 1);
+      v9 = v28;
     }
-    while ( v30 );
-    if ( v28 )
+    while ( v28 );
+    if ( v27 )
     {
       *(_QWORD *)(a1 + 40) = -1LL;
     }

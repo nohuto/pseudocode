@@ -24,12 +24,12 @@
  *     ?_Myptr@?$_String_val@U?$_Simple_types@_W@std@@@std@@QEBAPEB_WXZ
  */
 
-__int64 __fastcall std::_Conditionally_enabled_hash<std::wstring,1>::operator()(__int64 a1, __int64 a2)
+__int64 __fastcall std::_Conditionally_enabled_hash<std::wstring,1>::operator()(__int64 a1)
 {
-  const unsigned __int8 *v2; // rax
-  __int64 v3; // r8
-  __int64 v4; // rcx
+  const unsigned __int8 *v1; // rax
+  __int64 v2; // r8
+  __int64 v3; // rcx
 
-  v2 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1, a2, *(_QWORD *)(a1 + 16));
-  return std::_Fnv1a_append_bytes(v4, v2, 2 * v3);
+  v1 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
+  return std::_Fnv1a_append_bytes(v3, v1, 2 * v2);
 }

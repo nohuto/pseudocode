@@ -42,73 +42,71 @@ __int64 __fastcall CEMErrorHandler::GetActivationErrorDetailsFromCloud(
   int v19; // r8d
   unsigned __int16 *v20; // rcx
   int v21; // r8d
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  const WCHAR *v27; // r10
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  void (*v30)(void *); // r9
-  unsigned int v32; // [rsp+20h] [rbp-E0h]
-  unsigned int v33; // [rsp+40h] [rbp-C0h] BYREF
-  unsigned int v34; // [rsp+44h] [rbp-BCh] BYREF
+  __int64 v22; // rcx
+  __int64 v23; // r8
+  __int64 v24; // r9
+  const WCHAR *v25; // r10
+  __int64 v26; // rdx
+  __int64 v27; // r8
+  void (*v28)(void *); // r9
+  unsigned int v30; // [rsp+20h] [rbp-E0h]
+  unsigned int v31; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned int v32; // [rsp+44h] [rbp-BCh] BYREF
   DWORD TickCount; // [rsp+48h] [rbp-B8h] BYREF
-  struct ERROR_DETAILS *v36; // [rsp+50h] [rbp-B0h] BYREF
+  struct ERROR_DETAILS *v34; // [rsp+50h] [rbp-B0h] BYREF
   DWORD pdwValue; // [rsp+58h] [rbp-A8h] BYREF
-  const WCHAR *v38; // [rsp+60h] [rbp-A0h] BYREF
-  unsigned __int16 *v39; // [rsp+68h] [rbp-98h] BYREF
-  unsigned int v40; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v41; // [rsp+78h] [rbp-88h]
-  __int64 v42; // [rsp+80h] [rbp-80h]
-  __int64 v43; // [rsp+88h] [rbp-78h]
-  __int64 v44; // [rsp+90h] [rbp-70h]
-  __int64 v45; // [rsp+98h] [rbp-68h]
-  __int64 v46; // [rsp+A0h] [rbp-60h]
-  __int64 v47; // [rsp+B8h] [rbp-48h]
-  __int64 v48; // [rsp+C0h] [rbp-40h]
-  unsigned __int16 *v49; // [rsp+D0h] [rbp-30h] BYREF
-  unsigned __int16 *v50; // [rsp+D8h] [rbp-28h] BYREF
-  unsigned __int16 *v51; // [rsp+E0h] [rbp-20h] BYREF
-  unsigned __int16 *v52; // [rsp+E8h] [rbp-18h] BYREF
-  unsigned __int16 *v53; // [rsp+F0h] [rbp-10h] BYREF
-  unsigned __int16 *v54; // [rsp+F8h] [rbp-8h] BYREF
-  const wchar_t *v55; // [rsp+100h] [rbp+0h] BYREF
-  _QWORD v56[11]; // [rsp+108h] [rbp+8h] BYREF
-  _BYTE v57[528]; // [rsp+160h] [rbp+60h] BYREF
+  const WCHAR *v36; // [rsp+60h] [rbp-A0h] BYREF
+  unsigned __int16 *v37; // [rsp+68h] [rbp-98h] BYREF
+  unsigned int v38; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v39; // [rsp+78h] [rbp-88h]
+  __int64 v40; // [rsp+80h] [rbp-80h]
+  __int64 v41; // [rsp+88h] [rbp-78h]
+  __int64 v42; // [rsp+90h] [rbp-70h]
+  __int64 v43; // [rsp+98h] [rbp-68h]
+  __int64 v44; // [rsp+A0h] [rbp-60h]
+  __int64 v45; // [rsp+B8h] [rbp-48h]
+  __int64 v46; // [rsp+C0h] [rbp-40h]
+  unsigned __int16 *v47; // [rsp+D0h] [rbp-30h] BYREF
+  unsigned __int16 *v48; // [rsp+D8h] [rbp-28h] BYREF
+  unsigned __int16 *v49; // [rsp+E0h] [rbp-20h] BYREF
+  unsigned __int16 *v50; // [rsp+E8h] [rbp-18h] BYREF
+  unsigned __int16 *v51; // [rsp+F0h] [rbp-10h] BYREF
+  unsigned __int16 *v52; // [rsp+F8h] [rbp-8h] BYREF
+  const wchar_t *v53; // [rsp+100h] [rbp+0h] BYREF
+  _QWORD v54[11]; // [rsp+108h] [rbp+8h] BYREF
+  _BYTE v55[528]; // [rsp+160h] [rbp+60h] BYREF
 
-  v55 = L"Edition";
-  v56[0] = &pszDefault;
-  v56[1] = L"ProductKeyChannel";
-  v56[2] = &pszDefault;
-  v56[3] = L"NotificationId";
-  v56[4] = &pszDefault;
-  v56[5] = L"InstallType";
-  v56[6] = &pszDefault;
-  v56[7] = L"DownlevelActivation";
-  v56[8] = &pszDefault;
-  v56[9] = L"AllowStoreGetGenuine";
-  v56[10] = &pszDefault;
+  v53 = L"Edition";
+  v54[0] = &pszDefault;
+  v54[1] = L"ProductKeyChannel";
+  v54[2] = &pszDefault;
+  v54[3] = L"NotificationId";
+  v54[4] = &pszDefault;
+  v54[5] = L"InstallType";
+  v54[6] = &pszDefault;
+  v54[7] = L"DownlevelActivation";
+  v54[8] = &pszDefault;
+  v54[9] = L"AllowStoreGetGenuine";
+  v54[10] = &pszDefault;
   `vector constructor iterator'(
-    (char *)&v49,
+    (char *)&v47,
     8LL,
     6LL,
     (void (__fastcall *)(char *))Microsoft::WRL::ComPtr<IUnknown>::ComPtr<IUnknown>);
-  v39 = 0LL;
+  v37 = 0LL;
   v6 = 0;
-  LODWORD(v38) = 0;
+  LODWORD(v36) = 0;
+  v39 = 0LL;
+  v40 = 0LL;
   v41 = 0LL;
   v42 = 0LL;
   v43 = 0LL;
   v44 = 0LL;
   v45 = 0LL;
   v46 = 0LL;
-  v47 = 0LL;
-  v48 = 0LL;
-  v36 = 0LL;
+  v34 = 0LL;
   TickCount = GetTickCount();
-  v33 = 0;
+  v31 = 0;
   pdwValue = 0;
   if ( !a2 || !a3 )
   {
@@ -118,8 +116,8 @@ LABEL_32:
     CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v7);
     goto LABEL_33;
   }
-  LicensingStatus = CProviderUtils::GetLicensingStatus((struct CNameValuePairs::LICENSING_STATUS_INFO *)&v40);
-  if ( !(unsigned int)BrandingLoadString((__int64)L"Basebrd", 11LL, (__int64)v57, 260LL) )
+  LicensingStatus = CProviderUtils::GetLicensingStatus((struct CNameValuePairs::LICENSING_STATUS_INFO *)&v38);
+  if ( !(unsigned int)BrandingLoadString((__int64)L"Basebrd", 11LL, (__int64)v55, 260LL) )
   {
     LastError = GetLastError();
     Value = SErrorConverterT<CEmptyType>::C_LR2HR(LastError);
@@ -132,35 +130,35 @@ LABEL_6:
               v10,
               L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Setup\\OOBE",
               L"InstallType",
-              (int *)&v34) >= 0
-    && v34 )
+              (int *)&v32) >= 0
+    && v32 )
   {
     Value = CRegUtilT<unsigned long,CRegType,0,0>::GetValue(
               v13,
               L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Setup\\OOBE",
               L"InstallType",
-              &v38,
-              v32);
+              &v36,
+              v30);
     v8 = Value;
     if ( Value < 0 )
     {
       goto LABEL_6;
     }
-    v6 = (unsigned int)v38;
+    v6 = (unsigned int)v36;
   }
   v14 = CRegUtilT<unsigned long,CRegType,0,0>::GetValue(
           v13,
           L"Software\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform\\Activation",
           L"DownlevelActivation",
-          &v33,
-          v32);
-  v15 = STRAPI_Format(&v49, (size_t *)L"%s", v57);
+          &v31,
+          v30);
+  v15 = STRAPI_Format(&v47, (size_t *)L"%s", v55);
   v8 = v15;
   if ( v15 < 0
     || LicensingStatus >= 0
-    && ((v15 = STRAPI_Format(&v50, (size_t *)L"%s", v46), v8 = v15, v15 < 0)
-     || (v15 = STRAPI_Format(&v51, (size_t *)L"%d", v40), v8 = v15, v15 < 0)
-     || (v15 = STRAPI_Format(&v52, (size_t *)L"%d", v6), v8 = v15, v15 < 0)) )
+    && ((v15 = STRAPI_Format(&v48, (size_t *)L"%s", v44), v8 = v15, v15 < 0)
+     || (v15 = STRAPI_Format(&v49, (size_t *)L"%d", v38), v8 = v15, v15 < 0)
+     || (v15 = STRAPI_Format(&v50, (size_t *)L"%d", v6), v8 = v15, v15 < 0)) )
   {
     CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v15);
   }
@@ -168,7 +166,7 @@ LABEL_6:
   {
     if ( v14 >= 0 )
     {
-      Value = STRAPI_Format(&v53, (size_t *)L"%d", v33);
+      Value = STRAPI_Format(&v51, (size_t *)L"%d", v31);
       v8 = Value;
       if ( Value < 0 )
       {
@@ -181,21 +179,21 @@ LABEL_6:
     {
       goto LABEL_6;
     }
-    Value = STRAPI_Format(&v54, (size_t *)L"%d", pdwValue);
+    Value = STRAPI_Format(&v52, (size_t *)L"%d", pdwValue);
     v8 = Value;
     if ( Value < 0 )
     {
       goto LABEL_6;
     }
-    Value = STRAPI_Format(&v39, (size_t *)L"0x%x", a1);
+    Value = STRAPI_Format(&v37, (size_t *)L"0x%x", a1);
     v8 = Value;
     if ( Value < 0 )
     {
       goto LABEL_6;
     }
     v16 = 0;
-    v17 = (unsigned __int16 **)v56;
-    v18 = &v49;
+    v17 = (unsigned __int16 **)v54;
+    v18 = &v47;
     do
     {
       *v17 = *v18;
@@ -206,17 +204,17 @@ LABEL_6:
     while ( v16 < 6 );
     Value = GetErrorDetailsWithContext(
               0LL,
-              (__int64)v39,
+              (__int64)v37,
               (__int64)L"Microsoft-Windows-Activation",
               6LL,
-              (__int64)&v55,
-              (__int64)&v36);
+              (__int64)&v53,
+              (__int64)&v34);
     v8 = Value;
     if ( Value < 0 )
     {
       goto LABEL_6;
     }
-    if ( !v36 || *((_DWORD *)v36 + 10) || (v20 = (unsigned __int16 *)*((_QWORD *)v36 + 1), !*v20) )
+    if ( !v34 || *((_DWORD *)v34 + 10) || (v20 = (unsigned __int16 *)*((_QWORD *)v34 + 1), !*v20) )
     {
       v8 = -2147467263;
       v7 = -2147467263;
@@ -229,7 +227,7 @@ LABEL_6:
       goto LABEL_6;
     }
     Value = CImmutableStringsT<unsigned short,CImmutableStringsPolicyDefault>::Create(
-              *((unsigned __int16 **)v36 + 2),
+              *((unsigned __int16 **)v34 + 2),
               a3,
               v21);
     v8 = Value;
@@ -239,31 +237,31 @@ LABEL_6:
     }
   }
 LABEL_33:
-  v23 = GetTickCount() - TickCount;
-  if ( (unsigned int)dword_180374AA0 > 5 && tlgKeywordOn((__int64)&dword_180374AA0, 0x400000000000LL, v22, v23) )
+  GetTickCount();
+  if ( (unsigned int)dword_180374AA0 > 5 && tlgKeywordOn((__int64)&dword_180374AA0, 0x400000000000LL) )
   {
-    TickCount = v26;
-    v38 = v27;
-    v34 = v8;
-    v33 = a1;
+    TickCount = v24;
+    v36 = v25;
+    v32 = v8;
+    v31 = a1;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
-      v24,
+      v22,
       byte_180339791,
-      v25,
-      v26,
-      (__int64)&v33,
-      (__int64)&v34,
-      &v38,
+      v23,
+      v24,
+      (__int64)&v31,
+      (__int64)&v32,
+      &v36,
       (__int64)&TickCount);
   }
   CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v8);
-  if ( v36 )
+  if ( v34 )
   {
-    FreeErrorDetails(v36);
-    v36 = 0LL;
+    FreeErrorDetails(v34);
+    v34 = 0LL;
   }
-  CNameValuePairs::LICENSING_STATUS_INFO::~LICENSING_STATUS_INFO((CNameValuePairs::LICENSING_STATUS_INFO *)&v40);
-  SH<unsigned short *,SH_SSTRING>::Reset((__int64 *)&v39);
-  `vector destructor iterator'((char *)&v49, v28, v29, v30);
+  CNameValuePairs::LICENSING_STATUS_INFO::~LICENSING_STATUS_INFO((CNameValuePairs::LICENSING_STATUS_INFO *)&v38);
+  SH<unsigned short *,SH_SSTRING>::Reset((__int64 *)&v37);
+  `vector destructor iterator'((char *)&v47, v26, v27, v28);
   return v8;
 }

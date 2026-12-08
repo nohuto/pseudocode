@@ -27,19 +27,15 @@ void __fastcall WindowActions::xxxApplyActionAsync(
   __int64 UserSessionState; // rax
   __int64 v13; // rdx
   __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 v17; // r9
-  int v18; // r12d
-  int v19; // ebp
-  int v20; // esi
-  char v21; // al
-  struct tagWND *v22; // rdx
-  struct CMonitorTopology *v23; // r8
-  __int64 v24; // r9
-  char v25; // bl
-  int v26; // edi
-  _BYTE v27[104]; // [rsp+60h] [rbp-68h] BYREF
+  int v15; // r12d
+  int v16; // ebp
+  int v17; // esi
+  char v18; // al
+  struct tagWND *v19; // rdx
+  struct CMonitorTopology *v20; // r8
+  char v21; // bl
+  int v22; // edi
+  _BYTE v23[104]; // [rsp+60h] [rbp-68h] BYREF
 
   v7 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
@@ -50,7 +46,7 @@ void __fastcall WindowActions::xxxApplyActionAsync(
     v9 = *((_DWORD *)a3 + 1);
     v10 = *(_DWORD *)a3;
     v11 = *(_QWORD *)this;
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_qDD(
       WPP_GLOBAL_Control->Logger,
       v7,
@@ -64,56 +60,55 @@ void __fastcall WindowActions::xxxApplyActionAsync(
       v10,
       v9);
   }
-  CDwmWindowNotifyBatch::CDwmWindowNotifyBatch((CDwmWindowNotifyBatch *)v27, this, (__int64)a3, (__int64)a4);
-  v18 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v14, v13, v15, v16) + 20312) + 48LL) & 0x400;
-  v19 = *(_DWORD *)a3 & 0x400;
-  v20 = *((_DWORD *)this + 96) & 0x10;
-  if ( !v20 )
+  CDwmWindowNotifyBatch::CDwmWindowNotifyBatch((CDwmWindowNotifyBatch *)v23, this);
+  v15 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v14, v13) + 20312) + 48LL) & 0x400;
+  v16 = *(_DWORD *)a3 & 0x400;
+  v17 = *((_DWORD *)this + 96) & 0x10;
+  if ( !v17 )
   {
     *(_DWORD *)a3 &= ~0x400u;
   }
-  v21 = xxxApplyActionAsyncImpl(this, a2, (struct _WINDOW_ACTION *)a3, v17);
-  v25 = v21;
-  v26 = *(_DWORD *)a3 & 0x200;
-  if ( !v18 || v20 && v21 )
+  v18 = xxxApplyActionAsyncImpl(this, a2, (struct _WINDOW_ACTION *)a3);
+  v21 = v18;
+  v22 = *(_DWORD *)a3 & 0x200;
+  if ( !v15 || v17 && v18 )
   {
-    if ( !v26 )
+    if ( !v22 )
     {
       goto LABEL_22;
     }
   }
   else
   {
-    if ( v19 )
+    if ( v16 )
     {
-      CDwmWindowNotifyBatch::OnExternalSystemOperation((CDwmWindowNotifyBatch *)v27, (__int64)v22, (__int64)v23, v24);
+      CDwmWindowNotifyBatch::OnExternalSystemOperation((CDwmWindowNotifyBatch *)v23);
     }
-    if ( !v26 )
+    if ( !v22 )
     {
 LABEL_22:
-      if ( v25 )
+      if ( v21 )
       {
         goto LABEL_26;
       }
       goto LABEL_23;
     }
-    LOBYTE(v23) = v25;
-    CDwmWindowNotifyBatch::OnRecalcActionApplied((CDwmWindowNotifyBatch *)v27, *((_DWORD *)a2 + 3), (__int64)v23, v24);
+    CDwmWindowNotifyBatch::OnRecalcActionApplied((CDwmWindowNotifyBatch *)v23, *((_DWORD *)a2 + 3), v21);
   }
-  if ( v20 )
+  if ( v17 )
   {
     goto LABEL_22;
   }
-  if ( v25 )
+  if ( v21 )
   {
-    DesktopRecalc::xxxEndApplyWindowActionOld(this, a2, v23, v24);
+    DesktopRecalc::xxxEndApplyWindowActionOld(this, a2, v20);
     goto LABEL_26;
   }
 LABEL_23:
-  if ( !v19 && (*(_DWORD *)a3 & 0x400) != 0 )
+  if ( !v16 && (*(_DWORD *)a3 & 0x400) != 0 )
   {
-    WindowActions::RemoveLastSystemOperationData(this, v22, (__int64)v23, v24);
+    WindowActions::RemoveLastSystemOperationData(this, v19);
   }
 LABEL_26:
-  CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v27, (__int64)v22);
+  CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v23, (__int64)v19);
 }

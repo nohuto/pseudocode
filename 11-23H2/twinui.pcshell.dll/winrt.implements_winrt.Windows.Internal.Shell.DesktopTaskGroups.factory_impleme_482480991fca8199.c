@@ -14,7 +14,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::DesktopTas
   __int64 v3; // r8
   __int64 v4; // rdx
 
-  v2 = winrt::operator==(a2, L"5", a1);
+  v2 = winrt::operator==(a2, L"5");
   v4 = 0LL;
   if ( v2 )
   {

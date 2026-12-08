@@ -26,7 +26,7 @@ __int64 __fastcall IPSecTaskOffloadDeleteSa(__int64 a1, __int64 a2)
   int v14; // eax
 
   v4 = 0LL;
-  RefedProviderContext = IPSecGetRefedProviderContext(a1);
+  RefedProviderContext = IPSecGetRefedProviderContext();
   v9 = RefedProviderContext;
   if ( !RefedProviderContext )
   {

@@ -27,22 +27,19 @@ __int64 ExInitializePoolTracker()
   __int64 v7; // r14
   int v8; // edx
   __int64 v9; // rcx
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
   _QWORD *LimitEntry; // rax
-  __int64 v14; // rdi
-  __int64 v15; // rax
-  int v16; // ebp
-  __int64 v17; // r13
-  __int64 v18; // r12
-  int v19; // r15d
+  __int64 v11; // rdi
+  __int64 v12; // rax
+  int v13; // ebp
+  __int64 v14; // r13
+  __int64 v15; // r12
+  int v16; // r15d
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
-  struct _KPRCB *v22; // r10
+  struct _KPRCB *v19; // r10
   _DWORD *SchedulerAssist; // r9
-  int v24; // eax
-  bool v25; // zf
+  int v21; // eax
+  bool v22; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-48h] BYREF
 
   CurrentPrcb = KeGetCurrentPrcb();
@@ -78,36 +75,36 @@ __int64 ExInitializePoolTracker()
   {
     __debugbreak();
   }
-  v15 = DWORD1(PerfGlobalGroupMask[0]);
+  v12 = DWORD1(PerfGlobalGroupMask[0]);
   if ( (BYTE4(PerfGlobalGroupMask[0]) & 0x41) != 0 )
   {
-    v15 = EtwTracePool(3616, 512, 1819242320, PoolTrackTable, (80 * PoolTrackTableSize + 4095) & 0xFFFFFFFFFFFFF000uLL);
+    v12 = EtwTracePool(3616, 512, 1819242320, PoolTrackTable, (80 * PoolTrackTableSize + 4095) & 0xFFFFFFFFFFFFF000uLL);
   }
-  LODWORD(v15) = KeGetPcr()->Prcb.Number;
-  v16 = PoolTrackTableMask;
-  v17 = PoolTrackTableSize;
-  v14 = PoolTrackTableMask & 0x40DEDA5;
-  v18 = (__int64)*(&ExPoolTagTables + v15);
-  v19 = PoolTrackTableMask & 0x40DEDA5;
+  LODWORD(v12) = KeGetPcr()->Prcb.Number;
+  v13 = PoolTrackTableMask;
+  v14 = PoolTrackTableSize;
+  v11 = PoolTrackTableMask & 0x40DEDA5;
+  v15 = (__int64)*(&ExPoolTagTables + v12);
+  v16 = PoolTrackTableMask & 0x40DEDA5;
   do
   {
     while ( 1 )
     {
-      v7 = v18 + 80 * v14;
+      v7 = v15 + 80 * v11;
       if ( *(_DWORD *)v7 == 1819242320 )
       {
-        ExpPoolTrackerChargeEntry(1, v6, v18 + 80 * v14);
+        ExpPoolTrackerChargeEntry(1, v6, v15 + 80 * v11);
         return 0LL;
       }
       if ( *(_DWORD *)v7 )
       {
         break;
       }
-      v8 = *(_DWORD *)(PoolTrackTable + 80 * v14);
+      v8 = *(_DWORD *)(PoolTrackTable + 80 * v11);
       if ( v8 )
       {
         *(_DWORD *)v7 = v8;
-        v9 = *(_QWORD *)(PoolTrackTable + 80 * v14 + 72);
+        v9 = *(_QWORD *)(PoolTrackTable + 80 * v11 + 72);
         if ( v9 )
         {
           *(_QWORD *)(v7 + 72) = v9;
@@ -115,20 +112,20 @@ __int64 ExInitializePoolTracker()
       }
       else
       {
-        if ( (unsigned int)v14 == v17 - 1 )
+        if ( (unsigned int)v11 == v14 - 1 )
         {
           break;
         }
         KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &LockHandle);
-        if ( !*(_DWORD *)(PoolTrackTable + 80 * v14) )
+        if ( !*(_DWORD *)(PoolTrackTable + 80 * v11) )
         {
           LimitEntry = ExpPlFindLimitEntry(1819242320);
-          *(_QWORD *)(PoolTrackTable + 80 * v14 + 72) = LimitEntry;
+          *(_QWORD *)(PoolTrackTable + 80 * v11 + 72) = LimitEntry;
           *(_QWORD *)(v7 + 72) = LimitEntry;
-          *(_DWORD *)(PoolTrackTable + 80 * v14) = 1819242320;
+          *(_DWORD *)(PoolTrackTable + 80 * v11) = 1819242320;
           *(_DWORD *)v7 = 1819242320;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v10, v11, v12);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -138,23 +135,23 @@ __int64 ExInitializePoolTracker()
             && LockHandle.OldIrql <= 0xFu
             && CurrentIrql >= 2u )
           {
-            v22 = KeGetCurrentPrcb();
-            SchedulerAssist = v22->SchedulerAssist;
-            v24 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-            v25 = (v24 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v24;
-            if ( v25 )
+            v19 = KeGetCurrentPrcb();
+            SchedulerAssist = v19->SchedulerAssist;
+            v21 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+            v22 = (v21 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v21;
+            if ( v22 )
             {
-              KiRemoveSystemWorkPriorityKick((__int64)v22);
+              KiRemoveSystemWorkPriorityKick((__int64)v19);
             }
           }
         }
         __writecr8(OldIrql);
       }
     }
-    v14 = v16 & (unsigned int)(v14 + 1);
+    v11 = v13 & (unsigned int)(v11 + 1);
   }
-  while ( (_DWORD)v14 != v19 );
+  while ( (_DWORD)v11 != v16 );
   ExpInsertPoolTrackerExpansion(0x6C6F6F50u, v6, 0x200u);
   return 0LL;
 }

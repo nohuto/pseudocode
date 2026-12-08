@@ -24,7 +24,7 @@ void __fastcall SmmDeinitializeIommu(struct SYSMM_ADAPTER *a1)
       SmmDetachDomainFromAllDevices((__int64)a1, v2);
       if ( !*((_DWORD *)a1 + 26) )
       {
-        SmmIommuDeleteDomain(*((_QWORD *)a1 + 14));
+        SmmIommuDeleteDomain();
       }
       *((_QWORD *)a1 + 14) = 0LL;
     }

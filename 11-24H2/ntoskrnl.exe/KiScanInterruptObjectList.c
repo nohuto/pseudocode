@@ -17,16 +17,15 @@ void __fastcall KiScanInterruptObjectList()
   __int64 v1; // rsi
   unsigned __int64 v2; // rcx
   unsigned __int8 CurrentIrql; // al
-  __int64 v4; // r8
-  __int64 v5; // r12
-  bool v6; // zf
-  int v7; // edi
-  __int64 v8; // r12
+  __int64 v4; // r12
+  bool v5; // zf
+  int v6; // edi
+  __int64 v7; // r12
+  unsigned __int64 v8; // rcx
   unsigned __int64 v9; // rcx
-  unsigned __int64 v10; // rcx
-  int v11; // edx
-  unsigned __int8 v12; // [rsp+20h] [rbp-48h]
-  LARGE_INTEGER v13[8]; // [rsp+28h] [rbp-40h] BYREF
+  int v10; // edx
+  unsigned __int8 v11; // [rsp+20h] [rbp-48h]
+  LARGE_INTEGER v12[8]; // [rsp+28h] [rbp-40h] BYREF
 
   v2 = *(unsigned __int8 *)(v1 + 92);
   if ( KiIrqlFlags )
@@ -41,61 +40,61 @@ void __fastcall KiScanInterruptObjectList()
   *(_BYTE *)(v0 - 87) = CurrentIrql;
   KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 1);
   _enable();
-  v5 = v1 + 8;
-  v6 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
+  v4 = v1 + 8;
+  v5 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
   *(_BYTE *)(v0 + 243) = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) != 0;
-  if ( !v6 )
+  if ( !v5 )
   {
-    EtwGetKernelTraceTimestamp(v13, 0x20004000u);
+    EtwGetKernelTraceTimestamp(v12, 0x20004000u);
   }
   while ( 2 )
   {
-    v7 = 0;
+    v6 = 0;
     do
     {
-      v8 = v5 - 8;
-      if ( (*(_DWORD *)(v8 + 104) & 1) != 0 )
+      v7 = v4 - 8;
+      if ( (*(_DWORD *)(v7 + 104) & 1) != 0 )
       {
-        v12 = 0;
+        v11 = 0;
       }
       else
       {
-        v9 = *(unsigned __int8 *)(v8 + 93);
-        if ( !(_BYTE)v9 )
+        v8 = *(unsigned __int8 *)(v7 + 93);
+        if ( !(_BYTE)v8 )
         {
-          KiDispatchPassiveInterrupts(v8);
+          KiDispatchPassiveInterrupts(v7);
           goto LABEL_20;
         }
-        if ( (_BYTE)v9 != *(_BYTE *)(v1 + 92) )
+        if ( (_BYTE)v8 != *(_BYTE *)(v1 + 92) )
+        {
+          __writecr8(v8);
+        }
+        v11 = KiCallInterruptServiceRoutine((struct _KINTERRUPT *)v7, 1);
+        v9 = *(unsigned __int8 *)(v1 + 92);
+        if ( (_BYTE)v9 != *(_BYTE *)(v7 + 93) )
         {
           __writecr8(v9);
-        }
-        v12 = KiCallInterruptServiceRoutine((struct _KINTERRUPT *)v8, 1, v4);
-        v10 = *(unsigned __int8 *)(v1 + 92);
-        if ( (_BYTE)v10 != *(_BYTE *)(v8 + 93) )
-        {
-          __writecr8(v10);
         }
       }
       if ( *(_BYTE *)(v0 + 243) )
       {
-        v11 = v12;
-        BYTE1(v11) = *(_BYTE *)(v8 + 88);
-        PerfInfoLogInterrupt(v8, v11, (__int64)v13);
-        EtwGetKernelTraceTimestamp(v13, 0x20004000u);
+        v10 = v11;
+        BYTE1(v10) = *(_BYTE *)(v7 + 88);
+        PerfInfoLogInterrupt(v7, v10, (__int64)v12);
+        EtwGetKernelTraceTimestamp(v12, 0x20004000u);
       }
-      if ( v12 )
+      if ( v11 )
       {
-        if ( *(_WORD *)(v8 + 108) != 1 )
+        if ( *(_WORD *)(v7 + 108) != 1 )
         {
           goto LABEL_20;
         }
-        ++v7;
+        ++v6;
       }
-      v5 = *(_QWORD *)(v8 + 8);
+      v4 = *(_QWORD *)(v7 + 8);
     }
-    while ( v5 != v1 + 8 );
-    if ( v7 )
+    while ( v4 != v1 + 8 );
+    if ( v6 )
     {
       continue;
     }

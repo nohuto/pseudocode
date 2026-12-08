@@ -16,35 +16,34 @@ NTSTATUS RtlQueryAllFeatureConfigurations(
         PSIZE_T ConfigurationCount)
 {
   NTSTATUS AllFeatureConfigurationsFromBufferSet; // ebx
-  __int64 v10; // [rsp+20h] [rbp-38h] BYREF
-  ULONGLONG v11[6]; // [rsp+28h] [rbp-30h] BYREF
+  __int64 v9; // [rsp+20h] [rbp-38h] BYREF
+  ULONGLONG v10[6]; // [rsp+28h] [rbp-30h] BYREF
 
-  v11[0] = 0LL;
-  v10 = 0LL;
+  v10[0] = 0LL;
+  v9 = 0LL;
   AllFeatureConfigurationsFromBufferSet = RtlpFcReferenceFeatureConfigurationBuffers(
                                             *(__int64 *)&ConfigurationType,
                                             1,
-                                            v11,
-                                            &v10);
+                                            v10,
+                                            &v9);
   if ( AllFeatureConfigurationsFromBufferSet >= 0 )
   {
     AllFeatureConfigurationsFromBufferSet = RtlpFcQueryAllFeatureConfigurationsFromBufferSet(
-                                              v10,
+                                              v9,
                                               ConfigurationType,
-                                              (__int64)Configurations,
-                                              (__int64)ConfigurationCount);
+                                              (__int64)Configurations);
     if ( AllFeatureConfigurationsFromBufferSet >= 0 )
     {
       if ( ChangeStamp )
       {
-        *ChangeStamp = v11[0];
+        *ChangeStamp = v10[0];
       }
       AllFeatureConfigurationsFromBufferSet = 0;
     }
   }
-  if ( v10 )
+  if ( v9 )
   {
-    RtlpFcBufferManagerDereferenceBuffers((unsigned __int64 *)&xmmword_1801C9C68, v10);
+    RtlpFcBufferManagerDereferenceBuffers((unsigned __int64 *)&xmmword_1801C9C68, v9);
   }
   return AllFeatureConfigurationsFromBufferSet;
 }

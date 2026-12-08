@@ -39,49 +39,45 @@ __int64 __fastcall MiQueryMemoryPhysicalContiguity(ULONG_PTR a1, volatile void *
   __int64 v12; // r8
   SIZE_T v13; // r13
   _BYTE *v14; // r12
-  __int64 v15; // rcx
   int CurrentProcessorColor; // eax
-  __int64 v17; // rdx
+  __int64 v16; // rdx
   struct _MDL *PoolMm; // rax
-  unsigned __int64 v19; // rdx
-  unsigned __int64 v20; // r15
-  unsigned __int64 v21; // rbx
-  ULONG_PTR v22; // r8
-  ULONG_PTR v23; // r13
+  unsigned __int64 v18; // rdx
+  unsigned __int64 v19; // r15
+  unsigned __int64 v20; // rbx
+  ULONG_PTR v21; // r8
+  ULONG_PTR v22; // r13
   int VadFlags; // eax
-  __int64 v25; // r9
-  __int64 v26; // rdx
-  unsigned __int64 v27; // r8
   unsigned __int8 VaPhysicalContiguity; // al
-  ULONG_PTR v29; // r8
-  size_t v30; // r8
-  int v33; // [rsp+40h] [rbp-108h]
-  int v34; // [rsp+44h] [rbp-104h] BYREF
-  int v35; // [rsp+48h] [rbp-100h]
-  ULONG_PTR v36; // [rsp+50h] [rbp-F8h]
-  unsigned int v37; // [rsp+58h] [rbp-F0h]
+  ULONG_PTR v25; // r8
+  size_t v26; // r8
+  int v29; // [rsp+40h] [rbp-108h]
+  int v30; // [rsp+44h] [rbp-104h] BYREF
+  int v31; // [rsp+48h] [rbp-100h]
+  ULONG_PTR v32; // [rsp+50h] [rbp-F8h]
+  unsigned int v33; // [rsp+58h] [rbp-F0h]
   ULONG_PTR BugCheckParameter1; // [rsp+60h] [rbp-E8h]
-  struct _MDL *v39; // [rsp+68h] [rbp-E0h]
+  struct _MDL *v35; // [rsp+68h] [rbp-E0h]
   struct _KTHREAD *CurrentThread; // [rsp+70h] [rbp-D8h]
   __int128 Destination; // [rsp+78h] [rbp-D0h] BYREF
-  __int128 v42; // [rsp+88h] [rbp-C0h]
+  __int128 v38; // [rsp+88h] [rbp-C0h]
   volatile void *Address; // [rsp+98h] [rbp-B0h]
-  _QWORD v44[2]; // [rsp+A0h] [rbp-A8h] BYREF
-  ULONG_PTR v45; // [rsp+B0h] [rbp-98h]
-  _OWORD v46[3]; // [rsp+B8h] [rbp-90h] BYREF
+  _QWORD v40[2]; // [rsp+A0h] [rbp-A8h] BYREF
+  ULONG_PTR v41; // [rsp+B0h] [rbp-98h]
+  _OWORD v42[3]; // [rsp+B8h] [rbp-90h] BYREF
   _BYTE Source[32]; // [rsp+E8h] [rbp-60h] BYREF
 
   BugCheckParameter1 = a1;
-  v34 = 0;
+  v30 = 0;
   Destination = 0LL;
-  v42 = 0LL;
+  v38 = 0LL;
   Address = 0LL;
-  memset(v46, 0, sizeof(v46));
+  memset(v42, 0, sizeof(v42));
   v5 = 0LL;
-  v39 = 0LL;
+  v35 = 0LL;
   v6 = 0LL;
-  v36 = 0LL;
-  v33 = 0;
+  v32 = 0LL;
+  v29 = 0;
   CurrentThread = KeGetCurrentThread();
   if ( a3 != 40 )
   {
@@ -97,8 +93,8 @@ __int64 __fastcall MiQueryMemoryPhysicalContiguity(ULONG_PTR a1, volatile void *
   {
     RtlCopyVolatileMemory(&Destination, a2, 0x28uLL);
   }
-  v8 = BYTE8(v42);
-  if ( (DWORD2(v42) & 0xFFFFFFFE) != 0 )
+  v8 = BYTE8(v38);
+  if ( (DWORD2(v38) & 0xFFFFFFFE) != 0 )
   {
     goto LABEL_7;
   }
@@ -107,14 +103,14 @@ __int64 __fastcall MiQueryMemoryPhysicalContiguity(ULONG_PTR a1, volatile void *
   {
     goto LABEL_7;
   }
-  v10 = v42;
-  if ( !(_QWORD)v42 || (((_QWORD)v42 - 1LL) & (unsigned __int64)v42) != 0 || (unsigned __int64)v42 <= 0x1000 )
+  v10 = v38;
+  if ( !(_QWORD)v38 || (((_QWORD)v38 - 1LL) & (unsigned __int64)v38) != 0 || (unsigned __int64)v38 <= 0x1000 )
   {
     goto LABEL_7;
   }
   for ( i = MiGetLargestPageIndex(); ; ++i )
   {
-    v37 = i;
+    v33 = i;
     if ( i >= 3 || MiPageSizes[i] == v10 >> 12 )
     {
       break;
@@ -130,8 +126,8 @@ LABEL_17:
   {
     goto LABEL_7;
   }
-  v35 = v8 & 1;
-  v45 = *((_QWORD *)&Destination + 1) / v10;
+  v31 = v8 & 1;
+  v41 = *((_QWORD *)&Destination + 1) / v10;
   v13 = 4 * (*((_QWORD *)&Destination + 1) / v10);
   if ( v13 <= 0x20 )
   {
@@ -139,12 +135,12 @@ LABEL_17:
     if ( a4 )
     {
       ProbeForWrite(Address, 4 * (*((_QWORD *)&Destination + 1) / v10), 4u);
-      v10 = v42;
+      v10 = v38;
       v9 = Destination;
     }
     goto LABEL_32;
   }
-  v44[1] = 0LL;
+  v40[1] = 0LL;
   if ( v13 > 0xFFFFF000 )
   {
 LABEL_7:
@@ -152,24 +148,24 @@ LABEL_7:
     goto LABEL_56;
   }
   MmSizeOfMdl((PVOID)Address, v13);
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v15);
-  PoolMm = (struct _MDL *)ExAllocatePoolMm(64LL, v17, 860973389LL, CurrentProcessorColor | 0x80000000);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
+  PoolMm = (struct _MDL *)ExAllocatePoolMm(64LL, v16, 860973389LL, CurrentProcessorColor | 0x80000000);
   v5 = PoolMm;
-  v39 = PoolMm;
+  v35 = PoolMm;
   if ( !PoolMm )
   {
     goto LABEL_25;
   }
-  v19 = (unsigned __int64)Address;
+  v18 = (unsigned __int64)Address;
   PoolMm->Next = 0LL;
-  PoolMm->Size = 8 * ((v13 + (v19 & 0xFFF) + 4095) >> 12) + 48;
+  PoolMm->Size = 8 * ((v13 + (v18 & 0xFFF) + 4095) >> 12) + 48;
   PoolMm->MdlFlags = 0;
-  PoolMm->StartVa = (PVOID)(v19 & 0xFFFFFFFFFFFFF000uLL);
-  PoolMm->ByteOffset = v19 & 0xFFF;
+  PoolMm->StartVa = (PVOID)(v18 & 0xFFFFFFFFFFFFF000uLL);
+  PoolMm->ByteOffset = v18 & 0xFFF;
   PoolMm->ByteCount = v13;
-  v44[0] = a4 & 1 | 2LL;
-  v7 = MiProbeAndLockPages((__int64)PoolMm, v44);
-  v34 = v7;
+  v40[0] = a4 & 1 | 2LL;
+  v7 = MiProbeAndLockPages((__int64)PoolMm, v40);
+  v30 = v7;
   if ( v7 < 0 )
   {
     goto LABEL_56;
@@ -183,87 +179,85 @@ LABEL_25:
     v7 = -1073741670;
     goto LABEL_56;
   }
-  v10 = v42;
+  v10 = v38;
   v9 = Destination;
 LABEL_32:
-  v35 *= 2;
+  v31 *= 2;
   if ( CurrentThread->ApcState.Process != (_KPROCESS *)BugCheckParameter1 )
   {
-    KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v46);
-    v33 = 1;
-    v10 = v42;
+    KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v42);
+    v29 = 1;
+    v10 = v38;
     v9 = Destination;
   }
   CurrentThread = (struct _KTHREAD *)(BugCheckParameter1 + 1024);
-  v20 = v9 >> 12;
-  v21 = v10 >> 12;
-  v22 = 0LL;
+  v19 = v9 >> 12;
+  v20 = v10 >> 12;
+  v21 = 0LL;
   while ( 1 )
   {
-    BugCheckParameter1 = v22;
-    v23 = v45;
-    if ( v22 >= v45 )
+    BugCheckParameter1 = v21;
+    v22 = v41;
+    if ( v21 >= v41 )
     {
       break;
     }
     if ( v6
-      && (v20 < (*(unsigned int *)(v6 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v6 + 32) << 32))
-       || v20 > (*(unsigned int *)(v6 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v6 + 33) << 32))) )
+      && (v19 < (*(unsigned int *)(v6 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v6 + 32) << 32))
+       || v19 > (*(unsigned int *)(v6 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v6 + 33) << 32))) )
     {
       MiUnlockAndDereferenceVadShared(v6);
       v6 = 0LL;
-      v36 = 0LL;
+      v32 = 0LL;
     }
     if ( !v6 )
     {
-      v6 = MiObtainReferencedVadEx(v20 << 12, 2, &v34);
-      v36 = v6;
+      v6 = MiObtainReferencedVadEx(v19 << 12, 2, &v30);
+      v32 = v6;
       if ( !v6 )
       {
-        v7 = v34;
+        v7 = v30;
         goto LABEL_56;
       }
     }
     VadFlags = MiReadVadFlags(v6);
-    v26 = *(unsigned int *)(v6 + 28);
-    v27 = v26 | ((unsigned __int64)*(unsigned __int8 *)(v6 + 33) << 32);
-    if ( v20 + v21 - 1 > v27 )
+    if ( v19 + v20 - 1 > (*(unsigned int *)(v6 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v6 + 33) << 32)) )
     {
       v7 = -1073741800;
       goto LABEL_56;
     }
-    if ( !MiVadSupportsPhysicalContiguityQuery(VadFlags, v26, v27, v25) )
+    if ( !MiVadSupportsPhysicalContiguityQuery(VadFlags) )
     {
       goto LABEL_17;
     }
     *(_DWORD *)&v14[4 * BugCheckParameter1] = 0;
-    VaPhysicalContiguity = MiQueryVaPhysicalContiguity((__int64)CurrentThread, v20 << 12, v37, v35);
-    v29 = BugCheckParameter1;
+    VaPhysicalContiguity = MiQueryVaPhysicalContiguity((__int64)CurrentThread, v19 << 12, v33, v31);
+    v25 = BugCheckParameter1;
     *(_DWORD *)&v14[4 * BugCheckParameter1] ^= (VaPhysicalContiguity ^ (unsigned __int8)*(_DWORD *)&v14[4 * BugCheckParameter1]) & 3;
-    v22 = v29 + 1;
-    v20 += v21;
+    v21 = v25 + 1;
+    v19 += v20;
   }
   if ( v6 )
   {
     MiUnlockAndDereferenceVadShared(v6);
     v6 = 0LL;
-    v36 = 0LL;
+    v32 = 0LL;
   }
-  if ( v33 )
+  if ( v29 )
   {
-    KiUnstackDetachProcess((__int64)v46, 0);
-    v33 = 0;
+    KiUnstackDetachProcess((__int64)v42, 0);
+    v29 = 0;
   }
   if ( v14 == Source )
   {
-    v30 = 4 * v23;
+    v26 = 4 * v22;
     if ( a4 )
     {
-      RtlCopyToUser(Address, v14, v30);
+      RtlCopyToUser(Address, v14, v26);
     }
     else
     {
-      RtlCopyVolatileMemory(Address, v14, v30);
+      RtlCopyVolatileMemory(Address, v14, v26);
     }
   }
   v7 = 0;
@@ -272,9 +266,9 @@ LABEL_56:
   {
     MiUnlockAndDereferenceVadShared(v6);
   }
-  if ( v33 )
+  if ( v29 )
   {
-    KiUnstackDetachProcess((__int64)v46, 0);
+    KiUnstackDetachProcess((__int64)v42, 0);
   }
   if ( v5 )
   {

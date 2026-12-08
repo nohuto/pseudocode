@@ -147,7 +147,7 @@ __int64 __fastcall IoCaptureLiveDump(
       BufferChunkSizeInBytes.LowPart = SharedUserData.LargePageMinimum;
       BufferChunkSizeInPages = SharedUserData.LargePageMinimum >> 12;
     }
-    IopLiveDumpCaptureDumpStart(a6);
+    IopLiveDumpCaptureDumpStart();
     if ( a7 )
     {
       *a7 = 0LL;
@@ -286,7 +286,7 @@ LABEL_37:
     }
     if ( (*v11 & 0x10) != 0 && inited == -1073741248 && IopLiveDumpIsTracingEnabled() )
     {
-      IopLiveDumpTraceNoArgs((__int64)LIVEDUMP_EVENT_MEMORY_PRESSURE_ABORT);
+      IopLiveDumpTraceNoArgs();
     }
     if ( v31 )
     {
@@ -312,7 +312,7 @@ LABEL_37:
           }
           else
           {
-            IopLiveDumpTraceNoArgs((__int64)LIVEDUMP_EVENT_WRITE_DUMPDATA_TO_FILE_START);
+            IopLiveDumpTraceNoArgs();
             MillisecondCounter = IopLiveDumpGetMillisecondCounter(0);
             if ( *((_QWORD *)Pool2 + 24) || *((_QWORD *)Pool2 + 25) )
             {

@@ -96,199 +96,194 @@ bool __fastcall NvmeProcessPendingIoInCompletionDpc(__int64 a1, _SLIST_HEADER *a
   __int16 v74; // r12
   unsigned int v75; // edx
   char v76; // al
-  __int64 v77; // r10
-  unsigned int v78; // edx
-  unsigned __int64 v79; // rax
-  unsigned __int64 v80; // r9
+  unsigned __int64 v77; // rax
+  unsigned __int64 v78; // r9
   void *NVMePrpListBufferEntry; // r9
-  __int64 v82; // r8
-  __int64 v83; // r8
-  __int64 v84; // r10
-  int v85; // eax
-  int v86; // eax
-  __int64 v87; // r12
-  char v88; // di
-  __int64 v89; // rbx
-  __int64 v90; // rdx
+  __int64 v80; // r8
+  __int64 v81; // r10
+  int v82; // eax
+  int v83; // eax
+  __int64 v84; // r12
+  char v85; // di
+  __int64 v86; // rbx
+  __int64 v87; // rdx
+  __int64 v88; // rbx
+  __int64 v89; // rcx
+  __int64 v90; // rax
   __int64 v91; // rbx
   __int64 v92; // rcx
-  __int64 v93; // rax
-  __int64 v94; // rbx
-  __int64 v95; // rcx
-  bool v96; // zf
+  bool v93; // zf
   IO_PRIORITY_HINT IoPriorityHint; // eax
-  __int64 v98; // rbx
+  __int64 v95; // rbx
+  __int64 v96; // rax
+  __int64 v97; // rbx
+  __int64 v98; // rcx
   __int64 v99; // rax
-  __int64 v100; // rbx
-  __int64 v101; // rcx
-  __int64 v102; // rax
-  __int64 v103; // rax
-  unsigned int v104; // r12d
-  unsigned int v105; // eax
-  _DWORD *v106; // rcx
-  __int64 v107; // rax
-  __int64 v108; // r13
-  unsigned int v109; // esi
-  unsigned int v110; // edx
-  __int64 v111; // rdi
-  unsigned int v112; // eax
-  unsigned __int16 *v113; // rax
-  __int64 v114; // rbx
-  KIRQL v115; // r14
-  __int64 v116; // r9
-  signed __int32 v117; // r8d
-  __int64 v118; // rsi
-  unsigned int v119; // edx
-  unsigned int v120; // r8d
-  unsigned int v121; // edx
-  __int64 v122; // rcx
-  __int64 v123; // rax
-  __int64 v124; // rcx
-  int v125; // r15d
-  PVOID v126; // rbx
-  __int64 v127; // r14
-  __int64 v128; // rdi
-  int v129; // edx
-  unsigned __int16 *v130; // r11
-  char v131; // r9
-  __int64 v132; // r13
-  __int64 v133; // r10
-  __int64 v134; // r8
-  __int64 v135; // r12
-  unsigned int v136; // ebx
-  unsigned __int16 *v137; // rcx
-  __int64 v138; // rax
-  __int64 v139; // rdi
-  __int64 v140; // rbx
-  signed __int32 v141; // eax
-  int v142; // eax
-  __int64 v143; // rax
-  unsigned int v144; // edx
-  _SLIST_HEADER *v145; // r10
-  unsigned __int64 v146; // rdi
-  unsigned __int64 v147; // rbx
-  IO_PRIORITY_HINT v148; // eax
-  __int64 v149; // rbx
-  unsigned __int64 v150; // r8
-  unsigned __int64 v151; // r15
-  unsigned __int64 v152; // rdx
-  int v153; // eax
-  unsigned int v154; // edx
+  __int64 v100; // rax
+  unsigned int v101; // r12d
+  unsigned int v102; // eax
+  _DWORD *v103; // rcx
+  __int64 v104; // rax
+  __int64 v105; // r13
+  unsigned int v106; // esi
+  unsigned int v107; // edx
+  __int64 v108; // rdi
+  unsigned int v109; // eax
+  unsigned __int16 *v110; // rax
+  __int64 v111; // rbx
+  KIRQL v112; // r14
+  __int64 v113; // r9
+  signed __int32 v114; // r8d
+  __int64 v115; // rsi
+  unsigned int v116; // edx
+  unsigned int v117; // r8d
+  unsigned int v118; // edx
+  __int64 v119; // rcx
+  __int64 v120; // rax
+  __int64 v121; // rcx
+  int v122; // r15d
+  PVOID v123; // rbx
+  __int64 v124; // r14
+  __int64 v125; // rdi
+  int v126; // edx
+  unsigned __int16 *v127; // r11
+  char v128; // r9
+  __int64 v129; // r13
+  __int64 v130; // r10
+  __int64 v131; // r8
+  __int64 v132; // r12
+  unsigned int v133; // ebx
+  unsigned __int16 *v134; // rcx
+  __int64 v135; // rax
+  __int64 v136; // rdi
+  __int64 v137; // rbx
+  signed __int32 v138; // eax
+  int v139; // eax
+  __int64 v140; // rax
+  unsigned int v141; // edx
+  _SLIST_HEADER *v142; // r10
+  unsigned __int64 v143; // rdi
+  unsigned __int64 v144; // rbx
+  IO_PRIORITY_HINT v145; // eax
+  __int64 v146; // rbx
+  unsigned __int64 v147; // r8
+  unsigned __int64 v148; // r15
+  unsigned __int64 v149; // rdx
+  int v150; // eax
+  unsigned int v151; // edx
+  char v152; // al
+  unsigned int v153; // eax
+  _SLIST_ENTRY *v154; // rax
   char v155; // al
-  unsigned int v156; // eax
-  _SLIST_ENTRY *v157; // rax
-  char v158; // al
-  char v159; // cl
-  int v160; // eax
-  _SLIST_HEADER *v161; // rcx
-  __int64 v162; // rax
-  int v163; // ebx
-  __int64 v164; // rdi
-  __int64 v165; // r15
-  KIRQL v166; // al
-  __int64 v167; // rbx
-  __int64 v168; // rcx
-  int v169; // eax
-  unsigned __int64 v170; // r8
-  unsigned __int64 v171; // r12
-  unsigned __int64 v172; // rdx
-  __int16 v173; // r11
-  unsigned __int64 v174; // r8
-  char v175; // al
-  unsigned __int64 v176; // r10
-  unsigned int v177; // eax
+  char v156; // cl
+  int v157; // eax
+  _SLIST_HEADER *v158; // rcx
+  __int64 v159; // rax
+  int v160; // ebx
+  __int64 v161; // rdi
+  __int64 v162; // r15
+  KIRQL v163; // al
+  __int64 v164; // rbx
+  __int64 v165; // rcx
+  int v166; // eax
+  unsigned __int64 v167; // r8
+  unsigned __int64 v168; // r12
+  unsigned __int64 v169; // rdx
+  __int16 v170; // r11
+  unsigned int v171; // r8d
+  char v172; // al
+  unsigned int v173; // eax
   PHYSICAL_ADDRESS *NewNVMePrpListBufferEntry; // r9
-  PSLIST_ENTRY v179; // rax
-  __int64 v180; // r8
-  unsigned int v181; // r15d
-  unsigned __int16 *v182; // rdx
-  __int64 v183; // r8
-  __int64 v184; // r10
-  int v185; // eax
-  int v186; // eax
-  __int64 v187; // r12
-  char v188; // di
+  PSLIST_ENTRY v175; // rax
+  unsigned int v176; // r15d
+  unsigned __int16 *v177; // rdx
+  __int64 v178; // r8
+  __int64 v179; // r10
+  int v180; // eax
+  int v181; // eax
+  __int64 v182; // r12
+  char v183; // di
+  __int64 v184; // rbx
+  __int64 v185; // rdx
+  __int64 v186; // rbx
+  __int64 v187; // rcx
+  __int64 v188; // rax
   __int64 v189; // rbx
-  __int64 v190; // rdx
-  __int64 v191; // rbx
-  __int64 v192; // rcx
-  __int64 v193; // rax
-  __int64 v194; // rbx
-  __int64 v195; // rcx
-  bool v196; // zf
-  IO_PRIORITY_HINT v197; // eax
-  __int64 v198; // rbx
-  __int64 v199; // rax
-  __int64 v200; // rbx
-  __int64 v201; // rcx
-  __int64 v202; // rax
-  __int64 v203; // rax
-  __int64 v205; // [rsp+28h] [rbp-D8h]
-  int v206; // [rsp+38h] [rbp-C8h]
-  __int64 v207; // [rsp+40h] [rbp-C0h]
-  int v208; // [rsp+48h] [rbp-B8h]
-  __int16 v209; // [rsp+48h] [rbp-B8h]
-  int v210; // [rsp+48h] [rbp-B8h]
-  char v211; // [rsp+60h] [rbp-A0h]
-  bool v212; // [rsp+60h] [rbp-A0h]
-  KIRQL v213; // [rsp+60h] [rbp-A0h]
-  bool v214; // [rsp+60h] [rbp-A0h]
-  bool v215; // [rsp+60h] [rbp-A0h]
-  KIRQL v216; // [rsp+60h] [rbp-A0h]
-  char v217; // [rsp+61h] [rbp-9Fh] BYREF
-  bool v218; // [rsp+62h] [rbp-9Eh]
-  KIRQL v219; // [rsp+63h] [rbp-9Dh]
-  ULONG v220; // [rsp+64h] [rbp-9Ch]
-  unsigned int v221; // [rsp+68h] [rbp-98h]
-  char v222; // [rsp+6Ch] [rbp-94h] BYREF
-  char v223; // [rsp+6Dh] [rbp-93h] BYREF
-  __int64 v224; // [rsp+70h] [rbp-90h]
-  unsigned __int16 v225; // [rsp+78h] [rbp-88h]
-  _SLIST_HEADER *v226; // [rsp+80h] [rbp-80h]
-  unsigned __int16 *v227; // [rsp+88h] [rbp-78h]
-  int v228; // [rsp+90h] [rbp-70h]
-  __int64 v229; // [rsp+98h] [rbp-68h]
-  unsigned int v230; // [rsp+A0h] [rbp-60h]
-  _SLIST_HEADER *v231; // [rsp+A8h] [rbp-58h]
-  int v232; // [rsp+B0h] [rbp-50h]
-  _SLIST_HEADER *v233; // [rsp+B8h] [rbp-48h]
-  unsigned __int16 *v234; // [rsp+C0h] [rbp-40h]
-  __int16 v235[2]; // [rsp+C8h] [rbp-38h] BYREF
-  __int16 v236; // [rsp+CCh] [rbp-34h] BYREF
-  unsigned __int16 *v237; // [rsp+D0h] [rbp-30h]
-  __int64 v238; // [rsp+D8h] [rbp-28h]
-  __int64 v239; // [rsp+E0h] [rbp-20h]
-  __int64 v240; // [rsp+E8h] [rbp-18h]
-  _DWORD *v241; // [rsp+F0h] [rbp-10h]
-  int v242; // [rsp+F8h] [rbp-8h] BYREF
-  int v243; // [rsp+FCh] [rbp-4h] BYREF
+  __int64 v190; // rcx
+  bool v191; // zf
+  IO_PRIORITY_HINT v192; // eax
+  __int64 v193; // rbx
+  __int64 v194; // rax
+  __int64 v195; // rbx
+  __int64 v196; // rcx
+  __int64 v197; // rax
+  __int64 v198; // rax
+  __int64 v200; // [rsp+28h] [rbp-D8h]
+  int v201; // [rsp+38h] [rbp-C8h]
+  __int64 v202; // [rsp+40h] [rbp-C0h]
+  int v203; // [rsp+48h] [rbp-B8h]
+  __int16 v204; // [rsp+48h] [rbp-B8h]
+  int v205; // [rsp+48h] [rbp-B8h]
+  char v206; // [rsp+60h] [rbp-A0h]
+  bool v207; // [rsp+60h] [rbp-A0h]
+  KIRQL v208; // [rsp+60h] [rbp-A0h]
+  bool v209; // [rsp+60h] [rbp-A0h]
+  bool v210; // [rsp+60h] [rbp-A0h]
+  KIRQL v211; // [rsp+60h] [rbp-A0h]
+  char v212; // [rsp+61h] [rbp-9Fh] BYREF
+  bool v213; // [rsp+62h] [rbp-9Eh]
+  KIRQL v214; // [rsp+63h] [rbp-9Dh]
+  ULONG v215; // [rsp+64h] [rbp-9Ch]
+  unsigned int v216; // [rsp+68h] [rbp-98h]
+  char v217; // [rsp+6Ch] [rbp-94h] BYREF
+  char v218; // [rsp+6Dh] [rbp-93h] BYREF
+  __int64 v219; // [rsp+70h] [rbp-90h]
+  unsigned __int16 v220; // [rsp+78h] [rbp-88h]
+  _SLIST_HEADER *v221; // [rsp+80h] [rbp-80h]
+  unsigned __int16 *v222; // [rsp+88h] [rbp-78h]
+  int v223; // [rsp+90h] [rbp-70h]
+  __int64 v224; // [rsp+98h] [rbp-68h]
+  unsigned int v225; // [rsp+A0h] [rbp-60h]
+  _SLIST_HEADER *v226; // [rsp+A8h] [rbp-58h]
+  int v227; // [rsp+B0h] [rbp-50h]
+  _SLIST_HEADER *v228; // [rsp+B8h] [rbp-48h]
+  unsigned __int16 *v229; // [rsp+C0h] [rbp-40h]
+  __int16 v230[2]; // [rsp+C8h] [rbp-38h] BYREF
+  __int16 v231; // [rsp+CCh] [rbp-34h] BYREF
+  unsigned __int16 *v232; // [rsp+D0h] [rbp-30h]
+  __int64 v233; // [rsp+D8h] [rbp-28h]
+  __int64 v234; // [rsp+E0h] [rbp-20h]
+  __int64 v235; // [rsp+E8h] [rbp-18h]
+  _DWORD *v236; // [rsp+F0h] [rbp-10h]
+  int v237; // [rsp+F8h] [rbp-8h] BYREF
+  int v238; // [rsp+FCh] [rbp-4h] BYREF
   PVOID IoAttributionHandle; // [rsp+100h] [rbp+0h] BYREF
   PVOID OpaqueHandle; // [rsp+108h] [rbp+8h] BYREF
-  __int64 v246; // [rsp+110h] [rbp+10h]
-  __int64 v247; // [rsp+118h] [rbp+18h] BYREF
-  __int64 v248; // [rsp+120h] [rbp+20h] BYREF
+  __int64 v241; // [rsp+110h] [rbp+10h]
+  __int64 v242; // [rsp+118h] [rbp+18h] BYREF
+  __int64 v243; // [rsp+120h] [rbp+20h] BYREF
   IO_ATTRIBUTION_INFORMATION AttributionInformation; // [rsp+128h] [rbp+28h] BYREF
-  IO_ATTRIBUTION_INFORMATION v250; // [rsp+148h] [rbp+48h] BYREF
+  IO_ATTRIBUTION_INFORMATION v245; // [rsp+148h] [rbp+48h] BYREF
 
-  v227 = a4;
+  v222 = a4;
   v4 = a1;
-  v240 = a1;
-  v221 = 0;
+  v235 = a1;
+  v216 = 0;
   v5 = a2;
-  v226 = a2;
+  v221 = a2;
   CurrentProcessorNumber = KeGetCurrentProcessorNumberEx(0LL);
   v7 = *(_QWORD *)(v4 + 1104);
   v8 = CurrentProcessorNumber;
-  v220 = CurrentProcessorNumber;
-  v217 = 0;
+  v215 = CurrentProcessorNumber;
+  v212 = 0;
   v9 = *(_QWORD *)(8LL * CurrentProcessorNumber + v7);
-  v229 = 8LL * CurrentProcessorNumber;
-  v238 = v9;
+  v224 = 8LL * CurrentProcessorNumber;
+  v233 = v9;
   v10 = *(_DWORD *)(v9 + 64);
   v11 = *(_DWORD *)(v4 + 656);
-  v241 = g_CpuInfo;
-  LODWORD(v231) = v10;
-  v232 = v11;
+  v236 = g_CpuInfo;
+  LODWORD(v226) = v10;
+  v227 = v11;
   while ( 1 )
   {
     v12 = v10;
@@ -320,7 +315,7 @@ bool __fastcall NvmeProcessPendingIoInCompletionDpc(__int64 a1, _SLIST_HEADER *a
       {
         goto LABEL_180;
       }
-      LODWORD(v231) = v10;
+      LODWORD(v226) = v10;
     }
     v15 = *(_DWORD *)(v4 + 136) & 2;
     IoAttributionHandle = 0LL;
@@ -395,33 +390,33 @@ bool __fastcall NvmeProcessPendingIoInCompletionDpc(__int64 a1, _SLIST_HEADER *a
         v28 = *(_QWORD *)(v13 + 24);
         v29 = *(char **)(v19 + 184);
         v30 = 0;
-        v31 = v227;
+        v31 = v222;
         v32 = 0;
-        v222 = 0;
+        v217 = 0;
         v33 = 0LL;
         v34 = *(_QWORD *)(v28 + 16);
         v35 = 0LL;
-        v235[0] = 0;
-        v247 = 0LL;
-        v242 = 0;
+        v230[0] = 0;
+        v242 = 0LL;
+        v237 = 0;
         v36 = *((_QWORD *)v29 + 1);
         v37 = v36;
         v38 = (unsigned __int16 *)HIDWORD(*(_QWORD *)(v34 + 136));
         LOBYTE(v38) = (unsigned __int8)v38 & 1;
-        v233 = v5;
-        v224 = 0LL;
+        v228 = v5;
+        v219 = 0LL;
         v26 = 0;
-        v225 = 0;
-        v217 = 0;
-        v234 = v227;
-        v219 = 0;
-        v228 = 0;
-        v239 = v34;
-        v237 = v38;
+        v220 = 0;
+        v212 = 0;
+        v229 = v222;
+        v214 = 0;
+        v223 = 0;
+        v234 = v34;
+        v232 = v38;
         if ( v36 == 0x8765432100000003uLL )
         {
           v35 = *((_QWORD *)v29 + 3);
-          v224 = v35;
+          v219 = v35;
         }
         else if ( v36 == 0xFEDCBA9000000000uLL )
         {
@@ -429,25 +424,25 @@ bool __fastcall NvmeProcessPendingIoInCompletionDpc(__int64 a1, _SLIST_HEADER *a
         }
         if ( (unsigned int)(*(_DWORD *)(v28 + 96) - 5) <= 1 )
         {
-          v222 = 1;
+          v217 = 1;
           v26 = -1073741810;
           if ( v35 )
           {
-            v8 = v220;
+            v8 = v215;
             goto LABEL_146;
           }
         }
         else
         {
           v39 = *(_QWORD *)(v34 + 128);
-          v211 = *v29;
-          v218 = *v29 == 3;
-          v230 = *(_DWORD *)(v39 + 200);
-          if ( v224 )
+          v206 = *v29;
+          v213 = *v29 == 3;
+          v225 = *(_DWORD *)(v39 + 200);
+          if ( v219 )
           {
-            v35 = v224;
-            v40 = (__int64)v233;
-            v8 = v220;
+            v35 = v219;
+            v40 = (__int64)v228;
+            v8 = v215;
 LABEL_46:
             v41 = v35;
             while ( 2 )
@@ -468,7 +463,7 @@ LABEL_48:
                   if ( *(_DWORD *)(v41 + 104) == 1 )
                   {
                     LOWORD(v30) = v30 + 1;
-                    v228 = v30;
+                    v223 = v30;
                   }
 LABEL_61:
                   v41 = *(_QWORD *)(v41 + 96);
@@ -479,24 +474,24 @@ LABEL_61:
                   if ( !v41 )
                   {
                     v30 = 0;
-                    v228 = 0;
+                    v223 = 0;
                     goto LABEL_46;
                   }
                   goto LABEL_48;
                 }
-                v43 = NvmeSendSplitIo(v41, v8, v40, v31, (bool *)&v222, &v247, &v242, v235, v32);
+                v43 = NvmeSendSplitIo(v41, v8, v40, v31, (bool *)&v217, &v242, &v237, v230, v32);
                 v26 = v43;
                 if ( v43 == 259 )
                 {
                   v44 = *(_QWORD *)(v28 + 16);
-                  v234 = 0LL;
-                  ++v225;
+                  v229 = 0LL;
+                  ++v220;
                   v31 = 0LL;
                   v40 = 0LL;
-                  v45 = v225 % (unsigned int)*(unsigned __int8 *)(v44 + 1730);
-                  v217 = 1;
+                  v45 = v220 % (unsigned int)*(unsigned __int8 *)(v44 + 1730);
+                  v212 = 1;
                   v32 = v45 == 0;
-                  v219 = v45 == 0;
+                  v214 = v45 == 0;
                 }
                 else
                 {
@@ -508,21 +503,21 @@ LABEL_61:
                   }
                   if ( !*(_WORD *)(v41 + 34) )
                   {
-                    v35 = v224;
-                    v222 = 1;
+                    v35 = v219;
+                    v217 = 1;
                     break;
                   }
-                  if ( v222 )
+                  if ( v217 )
                   {
-                    v35 = v224;
+                    v35 = v219;
                     break;
                   }
-                  v31 = v234;
-                  v32 = v219;
+                  v31 = v229;
+                  v32 = v214;
                 }
-                v35 = v224;
-                v30 = v228;
-                LOBYTE(v38) = (_BYTE)v237;
+                v35 = v219;
+                v30 = v223;
+                LOBYTE(v38) = (_BYTE)v232;
                 goto LABEL_61;
               }
               break;
@@ -530,99 +525,99 @@ LABEL_61:
 LABEL_146:
             _interlockedbittestandreset((volatile signed __int32 *)(v35 + 108), 0);
 LABEL_147:
-            v96 = v26 == 0;
+            v93 = v26 == 0;
             if ( v26 < 0 )
             {
 LABEL_148:
               if ( v26 == -2147483631 )
               {
-                v96 = 0;
+                v93 = 0;
                 goto LABEL_150;
               }
 LABEL_125:
               if ( v33 )
               {
-                v87 = *(_QWORD *)(v33 + 24);
-                if ( v87 )
+                v84 = *(_QWORD *)(v33 + 24);
+                if ( v84 )
                 {
-                  v88 = *(_BYTE *)(v33 + 126);
-                  v89 = *(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL);
-                  v213 = KfRaiseIrql(2u);
-                  (*(void (__fastcall **)(_QWORD, __int64, bool))(*(_QWORD *)(*(_QWORD *)(v89 + 1144) + 8LL) + 96LL))(
-                    *(_QWORD *)(v89 + 1144),
-                    v87,
-                    (v88 & 1) == 0);
-                  if ( v213 < 2u )
+                  v85 = *(_BYTE *)(v33 + 126);
+                  v86 = *(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL);
+                  v208 = KfRaiseIrql(2u);
+                  (*(void (__fastcall **)(_QWORD, __int64, bool))(*(_QWORD *)(*(_QWORD *)(v86 + 1144) + 8LL) + 96LL))(
+                    *(_QWORD *)(v86 + 1144),
+                    v84,
+                    (v85 & 1) == 0);
+                  if ( v208 < 2u )
                   {
-                    KeLowerIrql(v213);
+                    KeLowerIrql(v208);
                   }
                 }
-                v90 = *(_QWORD *)(v33 + 88);
-                v91 = v229;
-                if ( v90 )
+                v87 = *(_QWORD *)(v33 + 88);
+                v88 = v224;
+                if ( v87 )
                 {
-                  v92 = *(_QWORD *)(v28 + 16);
-                  *(_QWORD *)(v90 + 88) = 0LL;
-                  *(_DWORD *)(v90 + 108) = 0;
-                  *(_DWORD *)(v90 + 104) = 0;
-                  ExpInterlockedPushEntrySList(*(PSLIST_HEADER *)(*(_QWORD *)(v92 + 888) + v91), (PSLIST_ENTRY)v90);
+                  v89 = *(_QWORD *)(v28 + 16);
+                  *(_QWORD *)(v87 + 88) = 0LL;
+                  *(_DWORD *)(v87 + 108) = 0;
+                  *(_DWORD *)(v87 + 104) = 0;
+                  ExpInterlockedPushEntrySList(*(PSLIST_HEADER *)(*(_QWORD *)(v89 + 888) + v88), (PSLIST_ENTRY)v87);
                 }
                 FreeNVMeSGLBufferContext(*(_QWORD *)(v28 + 16), v33, 1);
                 if ( FeatureFixFUAForReadIoPerf && IoGetIoPriorityHint((PIRP)v19) > IoPriorityLow )
                 {
-                  _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v28 + 680) + v91));
+                  _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v28 + 680) + v88));
                 }
                 *(_DWORD *)(v19 + 48) = v26;
                 IofCompleteRequest((PIRP)v19, 0);
-                v93 = *(_QWORD *)(v28 + 128);
-                if ( !*(_BYTE *)v93
-                  && _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v93 + 24) + v91), 0xFFFFFFFF) == 1 )
+                v90 = *(_QWORD *)(v28 + 128);
+                if ( !*(_BYTE *)v90
+                  && _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v90 + 24) + v88), 0xFFFFFFFF) == 1 )
                 {
-                  v94 = *(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL);
+                  v91 = *(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL);
                   if ( NvmeNamespaceCheckAndAcquirePoFx(v28) )
                   {
                     PoFxIdleComponent(**(POHANDLE **)(*(_QWORD *)(v28 + 128) + 8LL), 0, 2u);
                     NvmeNamespaceReleasePoFx(v28);
                   }
-                  v95 = *(_QWORD *)(v94 + 160);
-                  if ( *(_BYTE *)v95 == 1 )
+                  v92 = *(_QWORD *)(v91 + 160);
+                  if ( *(_BYTE *)v92 == 1 )
                   {
-                    PoFxIdleComponent(**(POHANDLE **)(v95 + 8), 0, 2u);
+                    PoFxIdleComponent(**(POHANDLE **)(v92 + 8), 0, 2u);
                   }
                 }
-                v8 = v220;
+                v8 = v215;
                 goto LABEL_141;
               }
               if ( v35 )
               {
-                if ( !v222 )
+                if ( !v217 )
                 {
                   goto LABEL_141;
                 }
                 FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(v28 + 16), v35);
-                FreeNVMeChainedIoSplitContext(*(_QWORD *)(v28 + 16), v8, v224, v19);
+                FreeNVMeChainedIoSplitContext(*(_QWORD *)(v28 + 16), v8, v219, v19);
                 if ( FeatureFixFUAForReadIoPerf )
                 {
                   IoPriorityHint = IoGetIoPriorityHint((PIRP)v19);
-                  v98 = v229;
+                  v95 = v224;
                   if ( IoPriorityHint > IoPriorityLow )
                   {
-                    _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v28 + 680) + v229));
+                    _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v28 + 680) + v224));
                   }
                 }
                 else
                 {
-                  v98 = v229;
+                  v95 = v224;
                 }
                 *(_DWORD *)(v19 + 48) = v26;
                 IofCompleteRequest((PIRP)v19, 0);
-                v99 = *(_QWORD *)(v28 + 128);
-                if ( *(_BYTE *)v99
-                  || _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v99 + 24) + v98), 0xFFFFFFFF) != 1 )
+                v96 = *(_QWORD *)(v28 + 128);
+                if ( *(_BYTE *)v96
+                  || _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v96 + 24) + v95), 0xFFFFFFFF) != 1 )
                 {
                   goto LABEL_141;
                 }
-                v100 = *(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL);
+                v97 = *(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL);
                 if ( NvmeNamespaceCheckAndAcquirePoFx(v28) )
                 {
 LABEL_162:
@@ -630,10 +625,10 @@ LABEL_162:
                   NvmeNamespaceReleasePoFx(v28);
                 }
 LABEL_163:
-                v101 = *(_QWORD *)(v100 + 160);
-                if ( *(_BYTE *)v101 == 1 )
+                v98 = *(_QWORD *)(v97 + 160);
+                if ( *(_BYTE *)v98 == 1 )
                 {
-                  PoFxIdleComponent(**(POHANDLE **)(v101 + 8), 0, 2u);
+                  PoFxIdleComponent(**(POHANDLE **)(v98 + 8), 0, 2u);
                 }
                 goto LABEL_141;
               }
@@ -641,25 +636,25 @@ LABEL_71:
               if ( FeatureFixFUAForReadIoPerf )
               {
                 v49 = IoGetIoPriorityHint((PIRP)v19);
-                v50 = v229;
+                v50 = v224;
                 if ( v49 > IoPriorityLow )
                 {
-                  _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v28 + 680) + v229));
+                  _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v28 + 680) + v224));
                 }
               }
               else
               {
-                v50 = v229;
+                v50 = v224;
               }
               *(_DWORD *)(v19 + 48) = v26;
               IofCompleteRequest((PIRP)v19, 0);
-              v102 = *(_QWORD *)(v28 + 128);
-              if ( *(_BYTE *)v102
-                || _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v102 + 24) + v50), 0xFFFFFFFF) != 1 )
+              v99 = *(_QWORD *)(v28 + 128);
+              if ( *(_BYTE *)v99
+                || _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v99 + 24) + v50), 0xFFFFFFFF) != 1 )
               {
                 goto LABEL_141;
               }
-              v100 = *(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL);
+              v97 = *(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL);
               if ( NvmeNamespaceCheckAndAcquirePoFx(v28) )
               {
                 goto LABEL_162;
@@ -667,16 +662,16 @@ LABEL_71:
               goto LABEL_163;
             }
 LABEL_150:
-            if ( v96 )
+            if ( v93 )
             {
               goto LABEL_125;
             }
 LABEL_141:
-            v9 = v238;
+            v9 = v233;
 LABEL_142:
             if ( v26 != 259 )
             {
-              v10 = (unsigned int)v231;
+              v10 = (unsigned int)v226;
               goto LABEL_175;
             }
             goto LABEL_200;
@@ -685,10 +680,10 @@ LABEL_142:
           {
             if ( v33 )
             {
-              v46 = v226;
+              v46 = v221;
               v47 = *(_QWORD *)(v33 + 96);
               v37 = *(_DWORD *)(v33 + 116);
-              *(_QWORD *)(v33 + 72) = v226;
+              *(_QWORD *)(v33 + 72) = v221;
               *(_QWORD *)(v33 + 64) = v31;
               goto LABEL_98;
             }
@@ -696,39 +691,39 @@ LABEL_142:
             if ( !(_DWORD)v36 )
             {
 LABEL_70:
-              v8 = v220;
+              v8 = v215;
               goto LABEL_71;
             }
             v51 = *(unsigned int *)(v28 + 64);
             if ( (unsigned int)v36 % (unsigned int)v51
               || (v52 = v48 / v51, v48 % v51)
-              || (v53 = *(_QWORD *)(v28 + 432), LODWORD(v233) = (unsigned int)v36 / (unsigned int)v51, v52 >= v53)
+              || (v53 = *(_QWORD *)(v28 + 432), LODWORD(v228) = (unsigned int)v36 / (unsigned int)v51, v52 >= v53)
               || v53 - v52 < (unsigned int)v36 / (unsigned int)v51 )
             {
               v26 = -1073741811;
               goto LABEL_70;
             }
-            v54 = v230;
-            if ( (unsigned int)v36 <= v230 )
+            v54 = v225;
+            if ( (unsigned int)v36 <= v225 )
             {
               v55 = *(_DWORD *)(v28 + 428);
               if ( !v55 )
               {
 LABEL_85:
-                NVMeSGLBufferContext = GetNVMeSGLBufferContext(v34, v220);
+                NVMeSGLBufferContext = GetNVMeSGLBufferContext(v34, v215);
                 v33 = (__int64)NVMeSGLBufferContext;
                 if ( NVMeSGLBufferContext )
                 {
                   *((_QWORD *)&NVMeSGLBufferContext[2].Next + 1) = v19;
                   v59 = *((_BYTE *)&NVMeSGLBufferContext[7].Next + 14);
                   *(_QWORD *)(v33 + 96) = v48;
-                  v60 = v59 & 0xFE | (v211 == 3);
+                  v60 = v59 & 0xFE | (v206 == 3);
                   *(_QWORD *)(v33 + 32) = v28;
-                  v61 = (int)v233;
+                  v61 = (int)v228;
                   *(_BYTE *)(v33 + 126) = v60;
-                  v62 = v226;
+                  v62 = v221;
                   *(_DWORD *)(v33 + 112) = v61;
-                  *(_QWORD *)(v33 + 64) = v227;
+                  *(_QWORD *)(v33 + 64) = v222;
                   *(_QWORD *)(v33 + 72) = v62;
                   *(_QWORD *)(v33 + 104) = v52;
                   *(_DWORD *)(v33 + 116) = v36;
@@ -742,48 +737,48 @@ LABEL_85:
                   v66 = (unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v19 + 8) + 32LL)
                                            + *(unsigned int *)(*(_QWORD *)(v19 + 8) + 44LL));
                   *(_QWORD *)(v33 + 80) = v66;
-                  v239 = *(_QWORD *)(v19 + 8);
-                  v234 = *(unsigned __int16 **)(v28 + 16);
-                  v237 = v66;
+                  v234 = *(_QWORD *)(v19 + 8);
+                  v229 = *(unsigned __int16 **)(v28 + 16);
+                  v232 = v66;
                   v67 = KfRaiseIrql(2u);
-                  v208 = v64;
-                  v68 = v239;
-                  v69 = *((_QWORD *)v234 + 16);
-                  v219 = v67;
-                  v212 = v211 != 3;
-                  LOBYTE(v206) = v212;
+                  v203 = v64;
+                  v68 = v234;
+                  v69 = *((_QWORD *)v229 + 16);
+                  v214 = v67;
+                  v207 = v206 != 3;
+                  LOBYTE(v201) = v207;
                   v26 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, unsigned __int16 *, _DWORD, __int64 (__fastcall *)(), __int64, int, __int64, int))(*(_QWORD *)(*(_QWORD *)(v69 + 1144) + 8LL) + 112LL))(
                           *(_QWORD *)(v69 + 1144),
                           *(_QWORD *)(v69 + 8),
-                          v239,
+                          v234,
                           v66,
                           v36,
                           NvmeContinueScatterGatherProcessIO,
                           v33,
-                          v206,
+                          v201,
                           v65,
-                          v208);
+                          v203);
                   if ( v26 == -1073741789 )
                   {
-                    LOBYTE(v206) = v212;
-                    v26 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, unsigned __int16 *, _DWORD, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v234 + 16) + 1144LL) + 8LL) + 88LL))(
-                            *(_QWORD *)(*((_QWORD *)v234 + 16) + 1144LL),
-                            *(_QWORD *)(*((_QWORD *)v234 + 16) + 8LL),
+                    LOBYTE(v201) = v207;
+                    v26 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, unsigned __int16 *, _DWORD, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v229 + 16) + 1144LL) + 8LL) + 88LL))(
+                            *(_QWORD *)(*((_QWORD *)v229 + 16) + 1144LL),
+                            *(_QWORD *)(*((_QWORD *)v229 + 16) + 8LL),
                             v68,
-                            v237,
+                            v232,
                             v36,
                             NvmeContinueScatterGatherProcessIO,
                             v33,
-                            v206);
+                            v201);
                   }
-                  if ( v219 < 2u )
+                  if ( v214 < 2u )
                   {
-                    KeLowerIrql(v219);
+                    KeLowerIrql(v214);
                   }
-                  v8 = v220;
+                  v8 = v215;
                   if ( v26 < 0 )
                   {
-                    v35 = v224;
+                    v35 = v219;
                     goto LABEL_148;
                   }
                   v26 = 259;
@@ -803,23 +798,23 @@ LABEL_85:
                 else
                 {
                   v57 = (unsigned int)v36 / v55 + ((unsigned int)v36 % v55 + v55 + v48 % v55 - 1) / v55;
-                  v34 = v239;
+                  v34 = v234;
                 }
                 if ( v57 <= 1 )
                 {
                   goto LABEL_85;
                 }
-                v54 = v230;
+                v54 = v225;
               }
             }
-            v70 = NvmeSplitIoParallel(v28, (_IRP *)v19, v218, v36, v48, v54, v220, v226, v227, &v217);
-            v35 = v224;
+            v70 = NvmeSplitIoParallel(v28, (_IRP *)v19, v213, v36, v48, v54, v215, v221, v222, &v212);
+            v35 = v219;
             v26 = v70;
-            v8 = v220;
+            v8 = v215;
             goto LABEL_147;
           }
           v47 = *((_QWORD *)v29 + 3);
-          v46 = v226;
+          v46 = v221;
 LABEL_98:
           if ( v37 )
           {
@@ -833,126 +828,105 @@ LABEL_98:
                 v74 = v37 / (unsigned int)v71;
                 if ( v72 < v73 && v73 - v72 >= v37 / (unsigned int)v71 )
                 {
-                  if ( v37 > *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL) + 200LL) )
+                  if ( v37 > *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v28 + 16) + 128LL) + 200LL)
+                    || (v75 = *(_DWORD *)(v28 + 428)) != 0
+                    && (v37 > v75
+                     || ((v76 = *(_BYTE *)(v28 + 427)) == 0
+                       ? (LODWORD(v78) = v37 / v75, v77 = (v37 % v75 - 1LL + v75 + v47 % v75) / v75)
+                       : (v77 = ((v37 & (v75 - 1)) + v75 + (unsigned __int64)((unsigned int)v47 & (v75 - 1)) - 1) >> v76,
+                          v78 = (unsigned __int64)v37 >> *(_BYTE *)(v28 + 427)),
+                         v46 = v221,
+                         (unsigned int)(v78 + v77) > 1)) )
                   {
-                    goto LABEL_121;
-                  }
-                  v75 = *(_DWORD *)(v28 + 428);
-                  if ( v75 )
-                  {
-                    if ( v37 > v75 )
-                    {
-                      goto LABEL_121;
-                    }
-                    v76 = *(_BYTE *)(v28 + 427);
-                    v77 = v75;
-                    if ( v76 )
-                    {
-                      v78 = v75 - 1;
-                      v71 = (unsigned int)v47 & v78;
-                      v79 = ((v37 & v78) + v77 + v71 - 1) >> v76;
-                      v80 = (unsigned __int64)v37 >> *(_BYTE *)(v28 + 427);
-                    }
-                    else
-                    {
-                      v71 = v37 % (unsigned __int64)v75;
-                      LODWORD(v80) = v37 / v75;
-                      v79 = ((unsigned int)v71 - 1LL + v75 + v47 % v75) / v75;
-                    }
-                    v46 = v226;
-                    if ( (unsigned int)(v80 + v79) > 1 )
-                    {
-LABEL_121:
-                      v8 = v220;
-                      v86 = NvmeSplitIoParallel(v28, (_IRP *)v19, v218, v37, v47, v230, v220, v46, v227, &v217);
-                      v35 = v224;
-                      v26 = v86;
-                      goto LABEL_147;
-                    }
+                    v8 = v215;
+                    v83 = NvmeSplitIoParallel(v28, (_IRP *)v19, v213, v37, v47, v225, v215, v46, v222, &v212);
+                    v35 = v219;
+                    v26 = v83;
+                    goto LABEL_147;
                   }
                   NVMePrpListBufferEntry = 0LL;
                   if ( ((v37
                        + ((*(_DWORD *)(*(_QWORD *)(v19 + 8) + 32LL) + *(_DWORD *)(*(_QWORD *)(v19 + 8) + 44LL)) & 0xFFF)
                        + 4095LL) & 0xFFFFFFFFFFFFF000uLL) > 0x2000 )
                   {
-                    NVMePrpListBufferEntry = GetNVMePrpListBufferEntry(*(_QWORD *)(v28 + 16), v220, v71, 0LL);
+                    NVMePrpListBufferEntry = GetNVMePrpListBufferEntry(*(_QWORD *)(v28 + 16), v215);
                     if ( !NVMePrpListBufferEntry )
                     {
-                      NVMePrpListBufferEntry = AllocateNewNVMePrpListBufferEntry(*(_QWORD *)(v28 + 16), v220, v82, 0LL);
+                      NVMePrpListBufferEntry = AllocateNewNVMePrpListBufferEntry(*(_QWORD *)(v28 + 16), v215);
                       if ( !NVMePrpListBufferEntry )
                       {
-                        v8 = v220;
-                        NvmeNamespaceQueueIo(v28, (_IRP *)v19, v220);
+                        v8 = v215;
+                        NvmeNamespaceQueueIo(v28, (_IRP *)v19, v215);
                         v26 = -2147483631;
                         goto LABEL_141;
                       }
                     }
-                    v46 = v226;
+                    v46 = v221;
                   }
-                  if ( v227 )
+                  if ( v222 )
                   {
-                    v83 = (__int64)v46;
+                    v80 = (__int64)v46;
                   }
                   else
                   {
-                    v84 = *(_QWORD *)(v28 + 16);
-                    if ( (*(_BYTE *)(v84 + 136) & 2) != 0 )
+                    v81 = *(_QWORD *)(v28 + 16);
+                    if ( (*(_BYTE *)(v81 + 136) & 2) != 0 )
                     {
-                      v83 = *(_QWORD *)(v84 + 728) + 192LL * v220;
+                      v80 = *(_QWORD *)(v81 + 728) + 192LL * v215;
                     }
                     else
                     {
-                      v83 = 192LL * *(unsigned __int16 *)(*(_QWORD *)(v84 + 872) + 2LL * v220)
-                          + *(_QWORD *)(v84 + 728)
+                      v80 = 192LL * *(unsigned __int16 *)(*(_QWORD *)(v81 + 872) + 2LL * v215)
+                          + *(_QWORD *)(v81 + 728)
                           - 192LL;
                     }
                   }
-                  v209 = v74;
-                  v8 = v220;
-                  LOBYTE(v205) = 0;
-                  v85 = NvmeSubmitIoToSQ(
+                  v204 = v74;
+                  v8 = v215;
+                  LOBYTE(v200) = 0;
+                  v82 = NvmeSubmitIoToSQ(
                           v28,
                           (_IRP *)v19,
-                          v83,
+                          v80,
                           (__int64)NVMePrpListBufferEntry,
-                          v220,
-                          v205,
+                          v215,
+                          v200,
                           v37,
                           v47,
                           v72,
-                          v209,
-                          v218,
-                          v227);
-                  v35 = v224;
-                  v26 = v85;
+                          v204,
+                          v213,
+                          v222);
+                  v35 = v219;
+                  v26 = v82;
                   goto LABEL_147;
                 }
               }
             }
             v26 = -1073741811;
           }
-          v35 = v224;
+          v35 = v219;
         }
-        v8 = v220;
+        v8 = v215;
         goto LABEL_125;
       }
     }
     if ( _InterlockedCompareExchange((volatile signed __int32 *)v13, 0, 1) == 1 )
     {
-      v103 = *(_QWORD *)(v13 + 24);
+      v100 = *(_QWORD *)(v13 + 24);
       if ( *(_BYTE *)(*(_QWORD *)(v13 + 16) + 20LL) == 1 )
       {
-        _InterlockedDecrement((volatile signed __int32 *)(v103 + 956));
+        _InterlockedDecrement((volatile signed __int32 *)(v100 + 956));
       }
       else
       {
-        _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v103 + 16) + 952LL));
+        _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v100 + 16) + 952LL));
       }
     }
     KeLowerIrql(v16);
     v26 = -2147483622;
 LABEL_175:
-    if ( v217 )
+    if ( v212 )
     {
       break;
     }
@@ -962,389 +936,389 @@ LABEL_175:
     }
     if ( v26 == -2147483622 )
     {
-      v11 = v232;
-      if ( v232 == 1 )
+      v11 = v227;
+      if ( v227 == 1 )
       {
-        v5 = v226;
-        v4 = v240;
+        v5 = v221;
+        v4 = v235;
 LABEL_180:
-        v104 = v221;
-        v105 = v220;
-        v106 = v241;
+        v101 = v216;
+        v102 = v215;
+        v103 = v236;
         *(_DWORD *)(v9 + 64) = v10;
         while ( 1 )
         {
-          if ( v104 >= v106[3] )
+          if ( v101 >= v103[3] )
           {
             goto LABEL_379;
           }
-          if ( v104 != v105 )
+          if ( v101 != v102 )
           {
             break;
           }
 LABEL_372:
-          v221 = ++v104;
+          v216 = ++v101;
         }
-        v107 = *(_QWORD *)(v4 + 1104);
-        v229 = 8LL * v104;
-        v108 = *(_QWORD *)(v229 + v107);
-        v246 = v108;
-        v109 = *(_DWORD *)(v108 + 64);
-        LODWORD(v233) = v109;
+        v104 = *(_QWORD *)(v4 + 1104);
+        v224 = 8LL * v101;
+        v105 = *(_QWORD *)(v224 + v104);
+        v241 = v105;
+        v106 = *(_DWORD *)(v105 + 64);
+        LODWORD(v228) = v106;
 LABEL_184:
-        v110 = v109;
+        v107 = v106;
         while ( 1 )
         {
-          v111 = *(_QWORD *)(v108 + 8LL * v109 + 264);
-          if ( v111 )
+          v108 = *(_QWORD *)(v105 + 8LL * v106 + 264);
+          if ( v108 )
           {
-            if ( **(_DWORD **)(v111 + 16) )
+            if ( **(_DWORD **)(v108 + 16) )
             {
               goto LABEL_379;
             }
-            if ( *(_DWORD *)v111 || *(_DWORD *)(v111 + 48) != *(_DWORD *)(v111 + 52) )
+            if ( *(_DWORD *)v108 || *(_DWORD *)(v108 + 48) != *(_DWORD *)(v108 + 52) )
             {
               break;
             }
           }
           if ( v11 != 1 )
           {
-            v112 = v109 + 1;
-            v109 = 0;
-            if ( v112 != *(_DWORD *)(v108 + 4) )
+            v109 = v106 + 1;
+            v106 = 0;
+            if ( v109 != *(_DWORD *)(v105 + 4) )
             {
-              v109 = v112;
+              v106 = v109;
             }
-            LODWORD(v233) = v109;
-            if ( v110 != v109 )
+            LODWORD(v228) = v106;
+            if ( v107 != v106 )
             {
               continue;
             }
           }
 LABEL_371:
-          v105 = v220;
-          v106 = v241;
+          v102 = v215;
+          v103 = v236;
           goto LABEL_372;
         }
-        v114 = *(_DWORD *)(v4 + 136) & 2;
+        v111 = *(_DWORD *)(v4 + 136) & 2;
         OpaqueHandle = 0LL;
-        v115 = KfRaiseIrql(2u);
+        v112 = KfRaiseIrql(2u);
         do
         {
-          v116 = *(unsigned int *)(v111 + 52);
-          if ( (_DWORD)v116 == *(_DWORD *)(v111 + 48) )
+          v113 = *(unsigned int *)(v108 + 52);
+          if ( (_DWORD)v113 == *(_DWORD *)(v108 + 48) )
           {
-            if ( _InterlockedCompareExchange((volatile signed __int32 *)v111, 0, 1) == 1 )
+            if ( _InterlockedCompareExchange((volatile signed __int32 *)v108, 0, 1) == 1 )
             {
-              v203 = *(_QWORD *)(v111 + 24);
-              if ( *(_BYTE *)(*(_QWORD *)(v111 + 16) + 20LL) == 1 )
+              v198 = *(_QWORD *)(v108 + 24);
+              if ( *(_BYTE *)(*(_QWORD *)(v108 + 16) + 20LL) == 1 )
               {
-                _InterlockedDecrement((volatile signed __int32 *)(v203 + 956));
+                _InterlockedDecrement((volatile signed __int32 *)(v198 + 956));
               }
               else
               {
-                _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v203 + 16) + 952LL));
+                _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v198 + 16) + 952LL));
               }
             }
-            KeLowerIrql(v115);
-            v125 = -2147483622;
+            KeLowerIrql(v112);
+            v122 = -2147483622;
             goto LABEL_366;
           }
-          v117 = 0;
-          if ( (unsigned int)(v116 + 1) < *(_DWORD *)(*(_QWORD *)(v111 + 16) + 4LL) )
+          v114 = 0;
+          if ( (unsigned int)(v113 + 1) < *(_DWORD *)(*(_QWORD *)(v108 + 16) + 4LL) )
           {
-            v117 = v116 + 1;
+            v114 = v113 + 1;
           }
         }
-        while ( (_DWORD)v116 != _InterlockedCompareExchange((volatile signed __int32 *)(v111 + 52), v117, v116) );
+        while ( (_DWORD)v113 != _InterlockedCompareExchange((volatile signed __int32 *)(v108 + 52), v114, v113) );
         do
         {
-          v118 = _InterlockedExchange64((volatile __int64 *)(8 * v116 + *(_QWORD *)(v111 + 56)), 0LL);
+          v115 = _InterlockedExchange64((volatile __int64 *)(8 * v113 + *(_QWORD *)(v108 + 56)), 0LL);
         }
-        while ( !v118 );
-        if ( !*(_DWORD *)(*(_QWORD *)(v111 + 16) + 16LL)
-          && (*(_DWORD *)v111 == 2
-           || ExQueryDepthSList((PSLIST_HEADER)(*(_QWORD *)(v111 + 32) + 16LL * *(unsigned int *)(v111 + 8)))) )
+        while ( !v115 );
+        if ( !*(_DWORD *)(*(_QWORD *)(v108 + 16) + 16LL)
+          && (*(_DWORD *)v108 == 2
+           || ExQueryDepthSList((PSLIST_HEADER)(*(_QWORD *)(v108 + 32) + 16LL * *(unsigned int *)(v108 + 8)))) )
         {
-          if ( *(_DWORD *)(v111 + 48) == *(_DWORD *)(v111 + 52)
-            || ((v119 = *(_DWORD *)(v111 + 48), v120 = *(_DWORD *)(v111 + 52), v119 != v120)
-              ? (v119 <= v120
-               ? ((v122 = *(_QWORD *)(v111 + 24), *(_BYTE *)(*(_QWORD *)(v111 + 16) + 20LL))
-                ? (v123 = *(_QWORD *)(v122 + 1024))
-                : (v123 = *(_QWORD *)(v122 + 256)),
-                  v121 = *(_DWORD *)(v123 + 4) - v120 + v119)
-               : (v121 = v119 - v120))
-              : (v121 = 0),
-                v121 <= *(_DWORD *)(*(_QWORD *)(v111 + 16) + 8LL)) )
+          if ( *(_DWORD *)(v108 + 48) == *(_DWORD *)(v108 + 52)
+            || ((v116 = *(_DWORD *)(v108 + 48), v117 = *(_DWORD *)(v108 + 52), v116 != v117)
+              ? (v116 <= v117
+               ? ((v119 = *(_QWORD *)(v108 + 24), *(_BYTE *)(*(_QWORD *)(v108 + 16) + 20LL))
+                ? (v120 = *(_QWORD *)(v119 + 1024))
+                : (v120 = *(_QWORD *)(v119 + 256)),
+                  v118 = *(_DWORD *)(v120 + 4) - v117 + v116)
+               : (v118 = v116 - v117))
+              : (v118 = 0),
+                v118 <= *(_DWORD *)(*(_QWORD *)(v108 + 16) + 8LL)) )
           {
-            if ( !_InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(v111 + 16) + 16LL), 1, 0) )
+            if ( !_InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(v108 + 16) + 16LL), 1, 0) )
             {
-              v124 = *(_QWORD *)(v111 + 24);
-              if ( *(_BYTE *)(*(_QWORD *)(v111 + 16) + 20LL) )
+              v121 = *(_QWORD *)(v108 + 24);
+              if ( *(_BYTE *)(*(_QWORD *)(v108 + 16) + 20LL) )
               {
                 IoQueueWorkItem(
-                  *(PIO_WORKITEM *)(v124 + 1032),
+                  *(PIO_WORKITEM *)(v121 + 1032),
                   NvmeControllerRefillShadowQueueRoutine,
                   DelayedWorkQueue,
-                  *(PVOID *)(v111 + 24));
+                  *(PVOID *)(v108 + 24));
               }
               else
               {
-                KeSetEvent((PRKEVENT)(v124 + 480), 0, 0);
+                KeSetEvent((PRKEVENT)(v121 + 480), 0, 0);
               }
             }
           }
         }
-        KeLowerIrql(v115);
-        if ( v114 )
+        KeLowerIrql(v112);
+        if ( v111 )
         {
-          v125 = NvmeNamespaceProcessRequest(*(_QWORD *)(v111 + 24), v118, v104);
+          v122 = NvmeNamespaceProcessRequest(*(_QWORD *)(v108 + 24), v115, v101);
           goto LABEL_333;
         }
-        if ( IoGetIoAttributionHandle((PIRP)v118, &OpaqueHandle) >= 0 )
+        if ( IoGetIoAttributionHandle((PIRP)v115, &OpaqueHandle) >= 0 )
         {
-          v126 = OpaqueHandle;
-          memset(&v250, 0, sizeof(v250));
-          v250.Version = 1;
-          v250.Flags.AllFlags = **(unsigned __int8 **)(v118 + 184) | 0x200;
-          v250.CurrentTime = KeQueryUnbiasedInterruptTimePrecise(&v250.CurrentTime);
-          IoRecordIoAttribution(v126, &v250);
+          v123 = OpaqueHandle;
+          memset(&v245, 0, sizeof(v245));
+          v245.Version = 1;
+          v245.Flags.AllFlags = **(unsigned __int8 **)(v115 + 184) | 0x200;
+          v245.CurrentTime = KeQueryUnbiasedInterruptTimePrecise(&v245.CurrentTime);
+          IoRecordIoAttribution(v123, &v245);
         }
-        v127 = *(_QWORD *)(v111 + 24);
-        v128 = *(_QWORD *)(v118 + 184);
-        v129 = 0;
-        v130 = v227;
-        v131 = 0;
+        v124 = *(_QWORD *)(v108 + 24);
+        v125 = *(_QWORD *)(v115 + 184);
+        v126 = 0;
+        v127 = v222;
+        v128 = 0;
+        v218 = 0;
+        v129 = 0LL;
+        v130 = *(_QWORD *)(v124 + 16);
+        v131 = 0LL;
+        v231 = 0;
+        v243 = 0LL;
+        v238 = 0;
+        v132 = *(_QWORD *)(v125 + 8);
+        v133 = v132;
+        v134 = (unsigned __int16 *)HIDWORD(*(_QWORD *)(v130 + 136));
+        LOBYTE(v134) = (unsigned __int8)v134 & 1;
+        v226 = v5;
+        v219 = 0LL;
+        v122 = 0;
+        v220 = 0;
+        v212 = 0;
+        v232 = v222;
+        v209 = 0;
         v223 = 0;
-        v132 = 0LL;
-        v133 = *(_QWORD *)(v127 + 16);
-        v134 = 0LL;
-        v236 = 0;
-        v248 = 0LL;
-        v243 = 0;
-        v135 = *(_QWORD *)(v128 + 8);
-        v136 = v135;
-        v137 = (unsigned __int16 *)HIDWORD(*(_QWORD *)(v133 + 136));
-        LOBYTE(v137) = (unsigned __int8)v137 & 1;
-        v231 = v5;
-        v224 = 0LL;
-        v125 = 0;
-        v225 = 0;
-        v217 = 0;
-        v237 = v227;
-        v214 = 0;
-        v228 = 0;
-        v238 = v133;
-        v234 = v137;
-        if ( v135 == 0x8765432100000003uLL )
+        v233 = v130;
+        v229 = v134;
+        if ( v132 == 0x8765432100000003uLL )
         {
-          v134 = *(_QWORD *)(v128 + 24);
-          v224 = v134;
+          v131 = *(_QWORD *)(v125 + 24);
+          v219 = v131;
         }
-        else if ( v135 == 0xFEDCBA9000000000uLL )
+        else if ( v132 == 0xFEDCBA9000000000uLL )
         {
-          v132 = *(_QWORD *)(v128 + 24);
+          v129 = *(_QWORD *)(v125 + 24);
         }
-        if ( (unsigned int)(*(_DWORD *)(v127 + 96) - 5) <= 1 )
+        if ( (unsigned int)(*(_DWORD *)(v124 + 96) - 5) <= 1 )
         {
-          v223 = 1;
-          v125 = -1073741810;
-          if ( v134 )
+          v218 = 1;
+          v122 = -1073741810;
+          if ( v131 )
           {
-            v104 = v221;
+            v101 = v216;
             goto LABEL_337;
           }
         }
         else
         {
-          v138 = *(_QWORD *)(v133 + 128);
-          v219 = *(_BYTE *)v128;
-          v218 = v219 == 3;
-          v230 = *(_DWORD *)(v138 + 200);
-          if ( v224 )
+          v135 = *(_QWORD *)(v130 + 128);
+          v214 = *(_BYTE *)v125;
+          v213 = v214 == 3;
+          v225 = *(_DWORD *)(v135 + 200);
+          if ( v219 )
           {
-            v134 = v224;
-            v139 = (__int64)v231;
-            v104 = v221;
+            v131 = v219;
+            v136 = (__int64)v226;
+            v101 = v216;
 LABEL_235:
-            v140 = v134;
+            v137 = v131;
             while ( 2 )
             {
-              if ( v140 )
+              if ( v137 )
               {
 LABEL_237:
-                v141 = _InterlockedCompareExchange((volatile signed __int32 *)(v140 + 104), 4, 3);
-                if ( (_BYTE)v137 )
+                v138 = _InterlockedCompareExchange((volatile signed __int32 *)(v137 + 104), 4, 3);
+                if ( (_BYTE)v134 )
                 {
-                  if ( v141 != 3 && _InterlockedCompareExchange((volatile signed __int32 *)(v140 + 104), 4, 1) != 1 )
+                  if ( v138 != 3 && _InterlockedCompareExchange((volatile signed __int32 *)(v137 + 104), 4, 1) != 1 )
                   {
                     goto LABEL_250;
                   }
                 }
-                else if ( v141 != 3 )
+                else if ( v138 != 3 )
                 {
-                  if ( *(_DWORD *)(v140 + 104) == 1 )
+                  if ( *(_DWORD *)(v137 + 104) == 1 )
                   {
-                    LOWORD(v129) = v129 + 1;
-                    v228 = v129;
+                    LOWORD(v126) = v126 + 1;
+                    v223 = v126;
                   }
 LABEL_250:
-                  v140 = *(_QWORD *)(v140 + 96);
-                  if ( !(_WORD)v129 )
+                  v137 = *(_QWORD *)(v137 + 96);
+                  if ( !(_WORD)v126 )
                   {
                     continue;
                   }
-                  if ( !v140 )
+                  if ( !v137 )
                   {
-                    v129 = 0;
-                    v228 = 0;
+                    v126 = 0;
+                    v223 = 0;
                     goto LABEL_235;
                   }
                   goto LABEL_237;
                 }
-                v142 = NvmeSendSplitIo(v140, v104, v139, v130, (bool *)&v223, &v248, &v243, &v236, v131);
-                v125 = v142;
-                if ( v142 == 259 )
+                v139 = NvmeSendSplitIo(v137, v101, v136, v127, (bool *)&v218, &v243, &v238, &v231, v128);
+                v122 = v139;
+                if ( v139 == 259 )
                 {
-                  v143 = *(_QWORD *)(v127 + 16);
-                  v237 = 0LL;
-                  ++v225;
-                  v130 = 0LL;
-                  v139 = 0LL;
-                  v144 = v225 % (unsigned int)*(unsigned __int8 *)(v143 + 1730);
-                  v217 = 1;
-                  v131 = v144 == 0;
-                  v214 = v144 == 0;
+                  v140 = *(_QWORD *)(v124 + 16);
+                  v232 = 0LL;
+                  ++v220;
+                  v127 = 0LL;
+                  v136 = 0LL;
+                  v141 = v220 % (unsigned int)*(unsigned __int8 *)(v140 + 1730);
+                  v212 = 1;
+                  v128 = v141 == 0;
+                  v209 = v141 == 0;
                 }
                 else
                 {
-                  if ( v142 == -2147483631 )
+                  if ( v139 == -2147483631 )
                   {
-                    _InterlockedCompareExchange((volatile signed __int32 *)(v140 + 104), 3, 4);
-                    NvmeNamespaceQueueIo(v127, *(_IRP **)(v140 + 24), v104);
+                    _InterlockedCompareExchange((volatile signed __int32 *)(v137 + 104), 3, 4);
+                    NvmeNamespaceQueueIo(v124, *(_IRP **)(v137 + 24), v101);
                     goto LABEL_332;
                   }
-                  if ( !*(_WORD *)(v140 + 34) )
+                  if ( !*(_WORD *)(v137 + 34) )
                   {
-                    v134 = v224;
-                    v223 = 1;
+                    v131 = v219;
+                    v218 = 1;
                     break;
                   }
-                  if ( v223 )
+                  if ( v218 )
                   {
-                    v134 = v224;
+                    v131 = v219;
                     break;
                   }
-                  v130 = v237;
-                  v131 = v214;
+                  v127 = v232;
+                  v128 = v209;
                 }
-                v134 = v224;
-                v129 = v228;
-                LOBYTE(v137) = (_BYTE)v234;
+                v131 = v219;
+                v126 = v223;
+                LOBYTE(v134) = (_BYTE)v229;
                 goto LABEL_250;
               }
               break;
             }
 LABEL_337:
-            _interlockedbittestandreset((volatile signed __int32 *)(v134 + 108), 0);
+            _interlockedbittestandreset((volatile signed __int32 *)(v131 + 108), 0);
 LABEL_338:
-            v196 = v125 == 0;
-            if ( v125 >= 0 )
+            v191 = v122 == 0;
+            if ( v122 >= 0 )
             {
 LABEL_341:
-              if ( v196 )
+              if ( v191 )
               {
                 goto LABEL_316;
               }
               goto LABEL_332;
             }
 LABEL_339:
-            if ( v125 == -2147483631 )
+            if ( v122 == -2147483631 )
             {
-              v196 = 0;
+              v191 = 0;
               goto LABEL_341;
             }
 LABEL_316:
-            if ( v132 )
+            if ( v129 )
             {
-              v187 = *(_QWORD *)(v132 + 24);
-              if ( v187 )
+              v182 = *(_QWORD *)(v129 + 24);
+              if ( v182 )
               {
-                v188 = *(_BYTE *)(v132 + 126);
-                v189 = *(_QWORD *)(*(_QWORD *)(v127 + 16) + 128LL);
-                v216 = KfRaiseIrql(2u);
-                (*(void (__fastcall **)(_QWORD, __int64, bool))(*(_QWORD *)(*(_QWORD *)(v189 + 1144) + 8LL) + 96LL))(
-                  *(_QWORD *)(v189 + 1144),
-                  v187,
-                  (v188 & 1) == 0);
-                if ( v216 < 2u )
+                v183 = *(_BYTE *)(v129 + 126);
+                v184 = *(_QWORD *)(*(_QWORD *)(v124 + 16) + 128LL);
+                v211 = KfRaiseIrql(2u);
+                (*(void (__fastcall **)(_QWORD, __int64, bool))(*(_QWORD *)(*(_QWORD *)(v184 + 1144) + 8LL) + 96LL))(
+                  *(_QWORD *)(v184 + 1144),
+                  v182,
+                  (v183 & 1) == 0);
+                if ( v211 < 2u )
                 {
-                  KeLowerIrql(v216);
+                  KeLowerIrql(v211);
                 }
               }
-              v190 = *(_QWORD *)(v132 + 88);
-              v191 = v229;
-              if ( v190 )
+              v185 = *(_QWORD *)(v129 + 88);
+              v186 = v224;
+              if ( v185 )
               {
-                v192 = *(_QWORD *)(v127 + 16);
-                *(_QWORD *)(v190 + 88) = 0LL;
-                *(_DWORD *)(v190 + 108) = 0;
-                *(_DWORD *)(v190 + 104) = 0;
-                ExpInterlockedPushEntrySList(*(PSLIST_HEADER *)(*(_QWORD *)(v192 + 888) + v191), (PSLIST_ENTRY)v190);
+                v187 = *(_QWORD *)(v124 + 16);
+                *(_QWORD *)(v185 + 88) = 0LL;
+                *(_DWORD *)(v185 + 108) = 0;
+                *(_DWORD *)(v185 + 104) = 0;
+                ExpInterlockedPushEntrySList(*(PSLIST_HEADER *)(*(_QWORD *)(v187 + 888) + v186), (PSLIST_ENTRY)v185);
               }
-              FreeNVMeSGLBufferContext(*(_QWORD *)(v127 + 16), v132, 1);
-              if ( FeatureFixFUAForReadIoPerf && IoGetIoPriorityHint((PIRP)v118) > IoPriorityLow )
+              FreeNVMeSGLBufferContext(*(_QWORD *)(v124 + 16), v129, 1);
+              if ( FeatureFixFUAForReadIoPerf && IoGetIoPriorityHint((PIRP)v115) > IoPriorityLow )
               {
-                _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v127 + 680) + v191));
+                _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v124 + 680) + v186));
               }
-              *(_DWORD *)(v118 + 48) = v125;
-              IofCompleteRequest((PIRP)v118, 0);
-              v193 = *(_QWORD *)(v127 + 128);
-              if ( !*(_BYTE *)v193
-                && _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v193 + 24) + v191), 0xFFFFFFFF) == 1 )
+              *(_DWORD *)(v115 + 48) = v122;
+              IofCompleteRequest((PIRP)v115, 0);
+              v188 = *(_QWORD *)(v124 + 128);
+              if ( !*(_BYTE *)v188
+                && _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v188 + 24) + v186), 0xFFFFFFFF) == 1 )
               {
-                v194 = *(_QWORD *)(*(_QWORD *)(v127 + 16) + 128LL);
-                if ( NvmeNamespaceCheckAndAcquirePoFx(v127) )
+                v189 = *(_QWORD *)(*(_QWORD *)(v124 + 16) + 128LL);
+                if ( NvmeNamespaceCheckAndAcquirePoFx(v124) )
                 {
-                  PoFxIdleComponent(**(POHANDLE **)(*(_QWORD *)(v127 + 128) + 8LL), 0, 2u);
-                  NvmeNamespaceReleasePoFx(v127);
+                  PoFxIdleComponent(**(POHANDLE **)(*(_QWORD *)(v124 + 128) + 8LL), 0, 2u);
+                  NvmeNamespaceReleasePoFx(v124);
                 }
-                v195 = *(_QWORD *)(v194 + 160);
-                if ( *(_BYTE *)v195 == 1 )
+                v190 = *(_QWORD *)(v189 + 160);
+                if ( *(_BYTE *)v190 == 1 )
                 {
-                  PoFxIdleComponent(**(POHANDLE **)(v195 + 8), 0, 2u);
+                  PoFxIdleComponent(**(POHANDLE **)(v190 + 8), 0, 2u);
                 }
               }
-              v104 = v221;
+              v101 = v216;
               goto LABEL_332;
             }
-            if ( v134 )
+            if ( v131 )
             {
-              if ( v223 )
+              if ( v218 )
               {
-                FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(v127 + 16), v134);
-                FreeNVMeChainedIoSplitContext(*(_QWORD *)(v127 + 16), v104, v224, v118);
+                FreeAllSglAndContextInChainedSplitIoContext(*(_QWORD **)(v124 + 16), v131);
+                FreeNVMeChainedIoSplitContext(*(_QWORD *)(v124 + 16), v101, v219, v115);
                 if ( FeatureFixFUAForReadIoPerf )
                 {
-                  v197 = IoGetIoPriorityHint((PIRP)v118);
-                  v198 = v229;
-                  if ( v197 > IoPriorityLow )
+                  v192 = IoGetIoPriorityHint((PIRP)v115);
+                  v193 = v224;
+                  if ( v192 > IoPriorityLow )
                   {
-                    _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v127 + 680) + v229));
+                    _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v124 + 680) + v224));
                   }
                 }
                 else
                 {
-                  v198 = v229;
+                  v193 = v224;
                 }
-                *(_DWORD *)(v118 + 48) = v125;
-                IofCompleteRequest((PIRP)v118, 0);
-                v199 = *(_QWORD *)(v127 + 128);
-                if ( !*(_BYTE *)v199
-                  && _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v199 + 24) + v198), 0xFFFFFFFF) == 1 )
+                *(_DWORD *)(v115 + 48) = v122;
+                IofCompleteRequest((PIRP)v115, 0);
+                v194 = *(_QWORD *)(v124 + 128);
+                if ( !*(_BYTE *)v194
+                  && _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v194 + 24) + v193), 0xFFFFFFFF) == 1 )
                 {
-                  v200 = *(_QWORD *)(*(_QWORD *)(v127 + 16) + 128LL);
-                  if ( NvmeNamespaceCheckAndAcquirePoFx(v127) )
+                  v195 = *(_QWORD *)(*(_QWORD *)(v124 + 16) + 128LL);
+                  if ( NvmeNamespaceCheckAndAcquirePoFx(v124) )
                   {
                     goto LABEL_353;
                   }
@@ -1356,71 +1330,71 @@ LABEL_316:
 LABEL_260:
             if ( FeatureFixFUAForReadIoPerf )
             {
-              v148 = IoGetIoPriorityHint((PIRP)v118);
-              v149 = v229;
-              if ( v148 > IoPriorityLow )
+              v145 = IoGetIoPriorityHint((PIRP)v115);
+              v146 = v224;
+              if ( v145 > IoPriorityLow )
               {
-                _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v127 + 680) + v229));
+                _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(v124 + 680) + v224));
               }
             }
             else
             {
-              v149 = v229;
+              v146 = v224;
             }
-            *(_DWORD *)(v118 + 48) = v125;
-            IofCompleteRequest((PIRP)v118, 0);
-            v202 = *(_QWORD *)(v127 + 128);
-            if ( !*(_BYTE *)v202
-              && _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v202 + 24) + v149), 0xFFFFFFFF) == 1 )
+            *(_DWORD *)(v115 + 48) = v122;
+            IofCompleteRequest((PIRP)v115, 0);
+            v197 = *(_QWORD *)(v124 + 128);
+            if ( !*(_BYTE *)v197
+              && _InterlockedExchangeAdd(*(volatile signed __int32 **)(*(_QWORD *)(v197 + 24) + v146), 0xFFFFFFFF) == 1 )
             {
-              v200 = *(_QWORD *)(*(_QWORD *)(v127 + 16) + 128LL);
-              if ( NvmeNamespaceCheckAndAcquirePoFx(v127) )
+              v195 = *(_QWORD *)(*(_QWORD *)(v124 + 16) + 128LL);
+              if ( NvmeNamespaceCheckAndAcquirePoFx(v124) )
               {
 LABEL_353:
-                PoFxIdleComponent(**(POHANDLE **)(*(_QWORD *)(v127 + 128) + 8LL), 0, 2u);
-                NvmeNamespaceReleasePoFx(v127);
+                PoFxIdleComponent(**(POHANDLE **)(*(_QWORD *)(v124 + 128) + 8LL), 0, 2u);
+                NvmeNamespaceReleasePoFx(v124);
               }
 LABEL_354:
-              v201 = *(_QWORD *)(v200 + 160);
-              if ( *(_BYTE *)v201 == 1 )
+              v196 = *(_QWORD *)(v195 + 160);
+              if ( *(_BYTE *)v196 == 1 )
               {
-                PoFxIdleComponent(**(POHANDLE **)(v201 + 8), 0, 2u);
+                PoFxIdleComponent(**(POHANDLE **)(v196 + 8), 0, 2u);
               }
             }
 LABEL_332:
-            v108 = v246;
+            v105 = v241;
 LABEL_333:
-            if ( v125 == 259 )
+            if ( v122 == 259 )
             {
               break;
             }
-            v109 = (unsigned int)v233;
+            v106 = (unsigned int)v228;
 LABEL_366:
-            if ( v217 )
+            if ( v212 )
             {
               break;
             }
-            if ( v125 == -2147483631 )
+            if ( v122 == -2147483631 )
             {
               goto LABEL_379;
             }
-            if ( v125 == -2147483622 )
+            if ( v122 == -2147483622 )
             {
-              v11 = v232;
-              if ( v232 == 1 )
+              v11 = v227;
+              if ( v227 == 1 )
               {
-                v5 = v226;
-                v4 = v240;
+                v5 = v221;
+                v4 = v235;
                 goto LABEL_371;
               }
 LABEL_374:
-              if ( ++v109 >= *(_DWORD *)(v108 + 4) )
+              if ( ++v106 >= *(_DWORD *)(v105 + 4) )
               {
-                v109 = 0;
+                v106 = 0;
               }
-              LODWORD(v233) = v109;
+              LODWORD(v228) = v106;
             }
-            else if ( v232 != 1 )
+            else if ( v227 != 1 )
             {
               goto LABEL_374;
             }
@@ -1428,283 +1402,271 @@ LABEL_374:
             {
               goto LABEL_379;
             }
-            v5 = v226;
-            v11 = v232;
-            v4 = v240;
+            v5 = v221;
+            v11 = v227;
+            v4 = v235;
             goto LABEL_184;
           }
-          if ( !(_BYTE)v137 )
+          if ( !(_BYTE)v134 )
           {
-            if ( v132 )
+            if ( v129 )
             {
-              v145 = v226;
-              v146 = *(_QWORD *)(v132 + 96);
-              v136 = *(_DWORD *)(v132 + 116);
-              *(_QWORD *)(v132 + 72) = v226;
-              *(_QWORD *)(v132 + 64) = v130;
+              v142 = v221;
+              v143 = *(_QWORD *)(v129 + 96);
+              v133 = *(_DWORD *)(v129 + 116);
+              *(_QWORD *)(v129 + 72) = v221;
+              *(_QWORD *)(v129 + 64) = v127;
               goto LABEL_287;
             }
-            v147 = *(_QWORD *)(v128 + 24);
-            if ( !(_DWORD)v135 )
+            v144 = *(_QWORD *)(v125 + 24);
+            if ( !(_DWORD)v132 )
             {
 LABEL_259:
-              v104 = v221;
+              v101 = v216;
               goto LABEL_260;
             }
-            v150 = *(unsigned int *)(v127 + 64);
-            if ( (unsigned int)v135 % (unsigned int)v150
-              || (v151 = v147 / v150, v147 % v150)
-              || (v152 = *(_QWORD *)(v127 + 432), LODWORD(v231) = (unsigned int)v135 / (unsigned int)v150, v151 >= v152)
-              || v152 - v151 < (unsigned int)v135 / (unsigned int)v150 )
+            v147 = *(unsigned int *)(v124 + 64);
+            if ( (unsigned int)v132 % (unsigned int)v147
+              || (v148 = v144 / v147, v144 % v147)
+              || (v149 = *(_QWORD *)(v124 + 432), LODWORD(v226) = (unsigned int)v132 / (unsigned int)v147, v148 >= v149)
+              || v149 - v148 < (unsigned int)v132 / (unsigned int)v147 )
             {
-              v125 = -1073741811;
+              v122 = -1073741811;
               goto LABEL_259;
             }
-            v153 = v230;
-            if ( (unsigned int)v135 <= v230 )
+            v150 = v225;
+            if ( (unsigned int)v132 <= v225 )
             {
-              v154 = *(_DWORD *)(v127 + 428);
-              if ( !v154 )
+              v151 = *(_DWORD *)(v124 + 428);
+              if ( !v151 )
               {
 LABEL_274:
-                v157 = GetNVMeSGLBufferContext(v133, v221);
-                v132 = (__int64)v157;
-                if ( v157 )
+                v154 = GetNVMeSGLBufferContext(v130, v216);
+                v129 = (__int64)v154;
+                if ( v154 )
                 {
-                  v96 = v219 == 3;
-                  *((_QWORD *)&v157[2].Next + 1) = v118;
-                  v158 = *((_BYTE *)&v157[7].Next + 14);
-                  *(_QWORD *)(v132 + 96) = v147;
-                  v159 = v158 & 0xFE | v96;
-                  *(_QWORD *)(v132 + 32) = v127;
-                  v160 = (int)v231;
-                  *(_BYTE *)(v132 + 126) = v159;
-                  v161 = v226;
-                  *(_DWORD *)(v132 + 112) = v160;
-                  *(_QWORD *)(v132 + 64) = v227;
-                  *(_QWORD *)(v132 + 72) = v161;
-                  *(_QWORD *)(v132 + 104) = v151;
-                  *(_DWORD *)(v132 + 116) = v135;
-                  *(_QWORD *)(v132 + 56) = *(_QWORD *)(v128 + 24);
-                  v162 = *(_QWORD *)(v128 + 8);
-                  *(_QWORD *)(v128 + 24) = v132;
-                  *(_QWORD *)(v132 + 48) = v162;
-                  *(_QWORD *)(v128 + 8) = 0xFEDCBA9000000000uLL;
-                  v163 = *(unsigned __int16 *)(v132 + 124);
-                  v164 = *(_QWORD *)(v132 + 16);
-                  v165 = *(_QWORD *)(*(_QWORD *)(v118 + 8) + 32LL) + *(unsigned int *)(*(_QWORD *)(v118 + 8) + 44LL);
-                  *(_QWORD *)(v132 + 80) = v165;
-                  v238 = *(_QWORD *)(v118 + 8);
-                  v234 = *(unsigned __int16 **)(v127 + 16);
-                  v239 = v165;
-                  v166 = KfRaiseIrql(2u);
-                  v210 = v163;
-                  v167 = v238;
-                  v168 = *((_QWORD *)v234 + 16);
-                  LOBYTE(v206) = v219 != 3;
-                  v218 = v166;
-                  v215 = v219 != 3;
-                  v125 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int, __int64, int))(*(_QWORD *)(*(_QWORD *)(v168 + 1144) + 8LL) + 112LL))(
-                           *(_QWORD *)(v168 + 1144),
-                           *(_QWORD *)(v168 + 8),
-                           v238,
-                           v165,
-                           v135,
-                           NvmeContinueScatterGatherProcessIO,
+                  v93 = v214 == 3;
+                  *((_QWORD *)&v154[2].Next + 1) = v115;
+                  v155 = *((_BYTE *)&v154[7].Next + 14);
+                  *(_QWORD *)(v129 + 96) = v144;
+                  v156 = v155 & 0xFE | v93;
+                  *(_QWORD *)(v129 + 32) = v124;
+                  v157 = (int)v226;
+                  *(_BYTE *)(v129 + 126) = v156;
+                  v158 = v221;
+                  *(_DWORD *)(v129 + 112) = v157;
+                  *(_QWORD *)(v129 + 64) = v222;
+                  *(_QWORD *)(v129 + 72) = v158;
+                  *(_QWORD *)(v129 + 104) = v148;
+                  *(_DWORD *)(v129 + 116) = v132;
+                  *(_QWORD *)(v129 + 56) = *(_QWORD *)(v125 + 24);
+                  v159 = *(_QWORD *)(v125 + 8);
+                  *(_QWORD *)(v125 + 24) = v129;
+                  *(_QWORD *)(v129 + 48) = v159;
+                  *(_QWORD *)(v125 + 8) = 0xFEDCBA9000000000uLL;
+                  v160 = *(unsigned __int16 *)(v129 + 124);
+                  v161 = *(_QWORD *)(v129 + 16);
+                  v162 = *(_QWORD *)(*(_QWORD *)(v115 + 8) + 32LL) + *(unsigned int *)(*(_QWORD *)(v115 + 8) + 44LL);
+                  *(_QWORD *)(v129 + 80) = v162;
+                  v233 = *(_QWORD *)(v115 + 8);
+                  v229 = *(unsigned __int16 **)(v124 + 16);
+                  v234 = v162;
+                  v163 = KfRaiseIrql(2u);
+                  v205 = v160;
+                  v164 = v233;
+                  v165 = *((_QWORD *)v229 + 16);
+                  LOBYTE(v201) = v214 != 3;
+                  v213 = v163;
+                  v210 = v214 != 3;
+                  v122 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int, __int64, int))(*(_QWORD *)(*(_QWORD *)(v165 + 1144) + 8LL) + 112LL))(
+                           *(_QWORD *)(v165 + 1144),
+                           *(_QWORD *)(v165 + 8),
+                           v233,
+                           v162,
                            v132,
-                           v206,
-                           v164,
-                           v210);
-                  if ( v125 == -1073741789 )
+                           NvmeContinueScatterGatherProcessIO,
+                           v129,
+                           v201,
+                           v161,
+                           v205);
+                  if ( v122 == -1073741789 )
                   {
-                    LOBYTE(v206) = v215;
-                    v125 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v234 + 16) + 1144LL) + 8LL) + 88LL))(
-                             *(_QWORD *)(*((_QWORD *)v234 + 16) + 1144LL),
-                             *(_QWORD *)(*((_QWORD *)v234 + 16) + 8LL),
-                             v167,
-                             v239,
-                             v135,
-                             NvmeContinueScatterGatherProcessIO,
+                    LOBYTE(v201) = v210;
+                    v122 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)v229 + 16) + 1144LL) + 8LL) + 88LL))(
+                             *(_QWORD *)(*((_QWORD *)v229 + 16) + 1144LL),
+                             *(_QWORD *)(*((_QWORD *)v229 + 16) + 8LL),
+                             v164,
+                             v234,
                              v132,
-                             v206);
+                             NvmeContinueScatterGatherProcessIO,
+                             v129,
+                             v201);
                   }
-                  if ( (unsigned __int8)v218 < 2u )
+                  if ( (unsigned __int8)v213 < 2u )
                   {
-                    KeLowerIrql(v218);
+                    KeLowerIrql(v213);
                   }
-                  v104 = v221;
-                  if ( v125 < 0 )
+                  v101 = v216;
+                  if ( v122 < 0 )
                   {
-                    v134 = v224;
+                    v131 = v219;
                     goto LABEL_339;
                   }
-                  v125 = 259;
+                  v122 = 259;
                   goto LABEL_332;
                 }
-                v125 = -1073741670;
+                v122 = -1073741670;
                 goto LABEL_259;
               }
-              if ( (unsigned int)v135 <= v154 )
+              if ( (unsigned int)v132 <= v151 )
               {
-                v155 = *(_BYTE *)(v127 + 427);
-                if ( v155 )
+                v152 = *(_BYTE *)(v124 + 427);
+                if ( v152 )
                 {
-                  v156 = ((unsigned __int64)(unsigned int)v135 >> v155)
-                       + ((((unsigned int)v135 & (v154 - 1))
-                         + v154
-                         + (unsigned __int64)((v154 - 1) & (unsigned int)v147)
-                         - 1) >> v155);
+                  v153 = ((unsigned __int64)(unsigned int)v132 >> v152)
+                       + ((((unsigned int)v132 & (v151 - 1))
+                         + v151
+                         + (unsigned __int64)((v151 - 1) & (unsigned int)v144)
+                         - 1) >> v152);
                 }
                 else
                 {
-                  v156 = (unsigned int)v135 / v154 + ((unsigned int)v135 % v154 + v154 + v147 % v154 - 1) / v154;
-                  v133 = v238;
+                  v153 = (unsigned int)v132 / v151 + ((unsigned int)v132 % v151 + v151 + v144 % v151 - 1) / v151;
+                  v130 = v233;
                 }
-                if ( v156 <= 1 )
+                if ( v153 <= 1 )
                 {
                   goto LABEL_274;
                 }
-                v153 = v230;
+                v150 = v225;
               }
             }
-            v169 = NvmeSplitIoParallel(v127, (_IRP *)v118, v218, v135, v147, v153, v221, v226, v227, &v217);
-            v134 = v224;
-            v125 = v169;
-            v104 = v221;
+            v166 = NvmeSplitIoParallel(v124, (_IRP *)v115, v213, v132, v144, v150, v216, v221, v222, &v212);
+            v131 = v219;
+            v122 = v166;
+            v101 = v216;
             goto LABEL_338;
           }
-          v146 = *(_QWORD *)(v128 + 24);
-          v145 = v226;
+          v143 = *(_QWORD *)(v125 + 24);
+          v142 = v221;
 LABEL_287:
-          if ( v136 )
+          if ( v133 )
           {
-            v170 = *(unsigned int *)(v127 + 64);
-            if ( !(v136 % (unsigned int)v170) )
+            v167 = *(unsigned int *)(v124 + 64);
+            if ( !(v133 % (unsigned int)v167) )
             {
-              v171 = v146 / v170;
-              if ( !(v146 % v170) )
+              v168 = v143 / v167;
+              if ( !(v143 % v167) )
               {
-                v172 = *(_QWORD *)(v127 + 432);
-                v173 = v136 / (unsigned int)v170;
-                LODWORD(v231) = v136 / (unsigned int)v170;
-                if ( v171 < v172 && v172 - v171 >= v136 / (unsigned int)v170 )
+                v169 = *(_QWORD *)(v124 + 432);
+                v170 = v133 / (unsigned int)v167;
+                LODWORD(v226) = v133 / (unsigned int)v167;
+                if ( v168 < v169 && v169 - v168 >= v133 / (unsigned int)v167 )
                 {
-                  if ( v136 <= *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v127 + 16) + 128LL) + 200LL) )
+                  if ( v133 <= *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v124 + 16) + 128LL) + 200LL) )
                   {
-                    v174 = *(unsigned int *)(v127 + 428);
-                    if ( !(_DWORD)v174 )
+                    v171 = *(_DWORD *)(v124 + 428);
+                    if ( !v171 )
                     {
                       goto LABEL_300;
                     }
-                    if ( v136 <= (unsigned int)v174 )
+                    if ( v133 <= v171 )
                     {
-                      v175 = *(_BYTE *)(v127 + 427);
-                      v176 = (unsigned int)v174;
-                      if ( v175 )
+                      v172 = *(_BYTE *)(v124 + 427);
+                      v173 = v172
+                           ? ((unsigned __int64)v133 >> v172)
+                           + ((((v171 - 1) & v133) + v171 + (unsigned __int64)((v171 - 1) & (unsigned int)v143) - 1) >> v172)
+                           : v133 / v171 + (unsigned int)((v133 % v171 - 1LL + v171 + v143 % v171) / v171);
+                      v142 = v221;
+                      if ( v173 <= 1 )
                       {
-                        v174 = (unsigned int)(v174 - 1);
-                        v177 = ((unsigned __int64)v136 >> v175)
-                             + ((((unsigned int)v174 & v136) + v176 + ((unsigned int)v174 & (unsigned int)v146) - 1LL) >> v175);
-                      }
-                      else
-                      {
-                        v174 = v136 % (unsigned __int64)(unsigned int)v174;
-                        v177 = v136 / v176 + (v136 % v176 - 1 + v176 + (unsigned int)(v146 % v176)) / v176;
-                      }
-                      v145 = v226;
-                      if ( v177 <= 1 )
-                      {
-                        v173 = (__int16)v231;
+                        v170 = (__int16)v226;
 LABEL_300:
                         NewNVMePrpListBufferEntry = 0LL;
-                        if ( ((v136
-                             + ((*(_DWORD *)(*(_QWORD *)(v118 + 8) + 32LL) + *(_DWORD *)(*(_QWORD *)(v118 + 8) + 44LL)) & 0xFFF)
+                        if ( ((v133
+                             + ((*(_DWORD *)(*(_QWORD *)(v115 + 8) + 32LL) + *(_DWORD *)(*(_QWORD *)(v115 + 8) + 44LL)) & 0xFFF)
                              + 4095LL) & 0xFFFFFFFFFFFFF000uLL) <= 0x2000 )
                         {
-                          v181 = v221;
+                          v176 = v216;
                         }
                         else
                         {
-                          v179 = GetNVMePrpListBufferEntry(*(_QWORD *)(v127 + 16), v221, v174, 0LL);
-                          v181 = v221;
-                          NewNVMePrpListBufferEntry = (PHYSICAL_ADDRESS *)v179;
-                          if ( !v179 )
+                          v175 = GetNVMePrpListBufferEntry(*(_QWORD *)(v124 + 16), v216);
+                          v176 = v216;
+                          NewNVMePrpListBufferEntry = (PHYSICAL_ADDRESS *)v175;
+                          if ( !v175 )
                           {
-                            NewNVMePrpListBufferEntry = AllocateNewNVMePrpListBufferEntry(
-                                                          *(_QWORD *)(v127 + 16),
-                                                          v221,
-                                                          v180,
-                                                          0LL);
+                            NewNVMePrpListBufferEntry = AllocateNewNVMePrpListBufferEntry(*(_QWORD *)(v124 + 16), v216);
                             if ( !NewNVMePrpListBufferEntry )
                             {
-                              v104 = v181;
-                              NvmeNamespaceQueueIo(v127, (_IRP *)v118, v181);
-                              v125 = -2147483631;
+                              v101 = v176;
+                              NvmeNamespaceQueueIo(v124, (_IRP *)v115, v176);
+                              v122 = -2147483631;
                               goto LABEL_332;
                             }
                           }
-                          v173 = (__int16)v231;
-                          v145 = v226;
+                          v170 = (__int16)v226;
+                          v142 = v221;
                         }
-                        v182 = v227;
-                        if ( v227 )
+                        v177 = v222;
+                        if ( v222 )
                         {
-                          v183 = (__int64)v145;
+                          v178 = (__int64)v142;
                         }
                         else
                         {
-                          v184 = *(_QWORD *)(v127 + 16);
-                          if ( (*(_BYTE *)(v184 + 136) & 2) != 0 )
+                          v179 = *(_QWORD *)(v124 + 16);
+                          if ( (*(_BYTE *)(v179 + 136) & 2) != 0 )
                           {
-                            v183 = *(_QWORD *)(v184 + 728) + 192LL * v181;
+                            v178 = *(_QWORD *)(v179 + 728) + 192LL * v176;
                           }
                           else
                           {
-                            v183 = 192LL * *(unsigned __int16 *)(*(_QWORD *)(v184 + 872) + 2LL * v181)
+                            v178 = 192LL * *(unsigned __int16 *)(*(_QWORD *)(v179 + 872) + 2LL * v176)
                                  - 192
-                                 + *(_QWORD *)(v184 + 728);
-                            v182 = v227;
+                                 + *(_QWORD *)(v179 + 728);
+                            v177 = v222;
                           }
                         }
-                        v207 = v171;
-                        v104 = v221;
-                        LOBYTE(v205) = 0;
-                        v185 = NvmeSubmitIoToSQ(
-                                 v127,
-                                 (_IRP *)v118,
-                                 v183,
+                        v202 = v168;
+                        v101 = v216;
+                        LOBYTE(v200) = 0;
+                        v180 = NvmeSubmitIoToSQ(
+                                 v124,
+                                 (_IRP *)v115,
+                                 v178,
                                  (__int64)NewNVMePrpListBufferEntry,
-                                 v221,
-                                 v205,
-                                 v136,
-                                 v146,
-                                 v207,
-                                 v173,
-                                 v218,
-                                 v182);
-                        v134 = v224;
-                        v125 = v185;
+                                 v216,
+                                 v200,
+                                 v133,
+                                 v143,
+                                 v202,
+                                 v170,
+                                 v213,
+                                 v177);
+                        v131 = v219;
+                        v122 = v180;
                         goto LABEL_338;
                       }
                     }
                   }
-                  v104 = v221;
-                  v186 = NvmeSplitIoParallel(v127, (_IRP *)v118, v218, v136, v146, v230, v221, v145, v227, &v217);
-                  v134 = v224;
-                  v125 = v186;
+                  v101 = v216;
+                  v181 = NvmeSplitIoParallel(v124, (_IRP *)v115, v213, v133, v143, v225, v216, v142, v222, &v212);
+                  v131 = v219;
+                  v122 = v181;
                   goto LABEL_338;
                 }
               }
             }
-            v125 = -1073741811;
+            v122 = -1073741811;
           }
-          v134 = v224;
+          v131 = v219;
         }
-        v104 = v221;
+        v101 = v216;
         goto LABEL_316;
       }
     }
-    else if ( v232 == 1 )
+    else if ( v227 == 1 )
     {
       goto LABEL_198;
     }
@@ -1712,19 +1674,19 @@ LABEL_300:
     {
       v10 = 0;
     }
-    LODWORD(v231) = v10;
+    LODWORD(v226) = v10;
 LABEL_198:
     if ( StorCheckDpcWatchdogTimerExpire(0xAu, 5u) )
     {
 LABEL_379:
-      v113 = v227;
-      return v113 == 0LL;
+      v110 = v222;
+      return v110 == 0LL;
     }
-    v5 = v226;
-    v11 = v232;
-    v4 = v240;
+    v5 = v221;
+    v11 = v227;
+    v4 = v235;
   }
 LABEL_200:
-  v113 = 0LL;
-  return v113 == 0LL;
+  v110 = 0LL;
+  return v110 == 0LL;
 }

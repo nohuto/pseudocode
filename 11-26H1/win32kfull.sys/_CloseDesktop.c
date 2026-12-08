@@ -15,22 +15,21 @@
 __int64 __fastcall CloseDesktop(__int64 Handle, KPROCESSOR_MODE a2)
 {
   __int64 CurrentProcessWin32Process; // rax
-  _QWORD *v5; // rbx
+  __int64 v5; // rbx
   int v6; // eax
   __int64 v7; // rcx
   unsigned int v8; // edi
   __int64 UserGdiSessionState; // rax
-  __int64 v10; // rdx
-  PVOID v11; // rdi
+  PVOID v10; // rdi
   __int64 i; // rcx
-  NTSTATUS v13; // ebx
+  NTSTATUS v12; // ebx
   PVOID Object; // [rsp+60h] [rbp+18h] BYREF
 
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(Handle);
-  v5 = (_QWORD *)CurrentProcessWin32Process;
+  v5 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {
-    v5 = (_QWORD *)(-(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process);
+    v5 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
   }
   Object = 0LL;
   v6 = ObReferenceObjectByHandle((HANDLE)Handle, 0, (POBJECT_TYPE)ExDesktopObjectType, a2, &Object, 0LL);
@@ -43,10 +42,10 @@ __int64 __fastcall CloseDesktop(__int64 Handle, KPROCESSOR_MODE a2)
   else
   {
     UserGdiSessionState = W32GetUserGdiSessionState(v7);
-    v11 = Object;
-    if ( *v5 != *(_QWORD *)(UserGdiSessionState + 40) )
+    v10 = Object;
+    if ( *(_QWORD *)v5 != *(_QWORD *)(UserGdiSessionState + 40) )
     {
-      for ( i = v5[43]; i; i = *(_QWORD *)(i + 696) )
+      for ( i = *(_QWORD *)(v5 + 344); i; i = *(_QWORD *)(i + 696) )
       {
         if ( ((*(_QWORD *)(i + 624) ^ Handle) & 0xFFFFFFFFFFFFFFFCuLL) == 0 )
         {
@@ -55,16 +54,16 @@ __int64 __fastcall CloseDesktop(__int64 Handle, KPROCESSOR_MODE a2)
           return 2147483665LL;
         }
       }
-      if ( Object == (PVOID)v5[45] && ((v5[50] ^ Handle) & 0xFFFFFFFFFFFFFFFCuLL) == 0 )
+      if ( Object == *(PVOID *)(v5 + 360) && ((*(_QWORD *)(v5 + 400) ^ Handle) & 0xFFFFFFFFFFFFFFFCuLL) == 0 )
       {
-        DeferrableUnlockObjectAssignment<tagDESKTOP>(v5 + 45, v10);
-        v5[50] = 0LL;
+        DeferrableUnlockObjectAssignment<tagDESKTOP>((_QWORD **)(v5 + 360));
+        *(_QWORD *)(v5 + 400) = 0LL;
       }
     }
     SetHandleFlag(Handle, 0LL, 0LL);
-    v13 = CloseProtectedHandle((HANDLE)Handle, a2);
-    ObfDereferenceObject(v11);
-    if ( !gbIgnoreStressedOutStuff && v13 < 0 )
+    v12 = CloseProtectedHandle((HANDLE)Handle, a2);
+    ObfDereferenceObject(v10);
+    if ( !gbIgnoreStressedOutStuff && v12 < 0 )
     {
       LODWORD(Object) = 0x20000;
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 5755);

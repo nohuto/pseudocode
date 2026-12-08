@@ -19,7 +19,7 @@ void __fastcall MiPrepareDataFileSubsectionForDeletion(__int64 *BugCheckParamete
   {
     v4 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v2 + 72));
   }
-  MiIncrementSubsectionViewCount(BugCheckParameter2, 512LL);
+  MiIncrementSubsectionViewCount(BugCheckParameter2, 0);
   if ( v4 != 17 )
   {
     ExReleaseSpinLockExclusive((PEX_SPIN_LOCK)(v2 + 72), v4);

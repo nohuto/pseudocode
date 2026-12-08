@@ -68,7 +68,7 @@ __int64 __fastcall SepSetTokenUserAndGroups(__int64 a1, unsigned __int8 **a2, un
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     v15 = (unsigned __int64 *)(*(_QWORD *)(a1 + 216) + 112LL);
-    v16 = KeAbPreAcquire((__int64)v15, 0LL, 0LL);
+    v16 = KeAbPreAcquire((__int64)v15, 0LL);
     v17 = v16;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v15, 0LL) )
     {

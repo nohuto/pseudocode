@@ -120,7 +120,7 @@ LABEL_25:
         v19 |= 0x8000000000000000uLL;
       }
       *v26 = v19;
-      MiWritePteShadow((__int64)v26, v19);
+      MiWritePteShadow((__int64)v26);
     }
 LABEL_9:
     if ( v3 )
@@ -143,7 +143,7 @@ LABEL_9:
             v20 = ZeroPte | 0x8000000000000000uLL;
           }
           *v26 = v20;
-          MiWritePteShadow((__int64)v26, v20);
+          MiWritePteShadow((__int64)v26);
           goto LABEL_28;
         }
         if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

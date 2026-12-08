@@ -46,7 +46,7 @@ void __fastcall ObHandleRevocationBlockAddObject(_EX_RUNDOWN_REF *a1, __int64 a2
     v7 = (signed __int64 *)&a1[2];
     v8 = v5;
     --CurrentThread->KernelApcDisable;
-    v9 = KeAbPreAcquire((__int64)&a1[2], 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)&a1[2], 0LL);
     v10 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&a1[2], 0LL) )
     {

@@ -35,23 +35,20 @@ struct tagWND *__fastcall xxxWindowFromPoint(struct tagPOINT a1, __int64 a2)
   ULONG_PTR v25; // rcx
   ULONG_PTR *v26; // rdx
   __int64 v27; // rcx
-  int v28; // edx
-  int v29; // ecx
-  __int64 v30; // r8
-  int v31; // edx
-  __int64 v32; // rcx
-  __int64 v33; // r8
+  __int64 v28; // rdx
+  __int64 v29; // rcx
+  __int64 v30; // rdx
+  __int64 v31; // rcx
   __int64 UserSessionState; // rbx
-  int v35; // edx
-  int v36; // ecx
-  __int64 v37; // r8
-  __int64 v38; // rbx
-  struct tagWND **v39; // r14
-  ULONG_PTR v41[2]; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v33; // rdx
+  __int64 v34; // rcx
+  __int64 v35; // rbx
+  struct tagWND **v36; // r14
+  ULONG_PTR v38[2]; // [rsp+40h] [rbp-20h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-10h] BYREF
-  struct tagPOINT v43; // [rsp+80h] [rbp+20h] BYREF
+  struct tagPOINT v40; // [rsp+80h] [rbp+20h] BYREF
 
-  v43 = a1;
+  v40 = a1;
   v3 = (__int64 *)((__int64 (__fastcall *)(_QWORD, _QWORD))PsGetCurrentThreadWin32Thread)(a1, a2);
   v6 = 0LL;
   if ( !v3 )
@@ -98,9 +95,9 @@ struct tagWND *__fastcall xxxWindowFromPoint(struct tagPOINT a1, __int64 a2)
     {
       v16 = 0LL;
     }
-    v41[0] = *(_QWORD *)(v16 + 448);
-    *(_QWORD *)(v16 + 448) = v41;
-    v41[1] = v14;
+    v38[0] = *(_QWORD *)(v16 + 448);
+    *(_QWORD *)(v16 + 448) = v38;
+    v38[1] = v14;
     if ( v14 )
     {
       HMLockObject(v14);
@@ -116,9 +113,9 @@ struct tagWND *__fastcall xxxWindowFromPoint(struct tagPOINT a1, __int64 a2)
       v21 = 0LL;
     }
     v22 = *(ULONG_PTR **)(v21 + 448);
-    if ( v22 != v41 )
+    if ( v22 != v38 )
     {
-      KeBugCheckEx(0x164u, 0x3BuLL, v21, (ULONG_PTR)v41, 0LL);
+      KeBugCheckEx(0x164u, 0x3BuLL, v21, (ULONG_PTR)v38, 0LL);
     }
     *(_QWORD *)(v21 + 448) = *v22;
     v23 = v22[1];
@@ -152,23 +149,23 @@ struct tagWND *__fastcall xxxWindowFromPoint(struct tagPOINT a1, __int64 a2)
     HMUnlockObject(v27);
   }
   PsGetCurrentThreadWin32Thread(v27, v26);
-  v32 = *(_QWORD *)(W32GetUserSessionState(v29, v28, v30) + 21040);
-  if ( (unsigned __int64)(unsigned __int16)v17 < *(_QWORD *)(v32 + 8) )
+  v31 = *(_QWORD *)(W32GetUserSessionState(v29, v28) + 21040);
+  if ( (unsigned __int64)(unsigned __int16)v17 < *(_QWORD *)(v31 + 8) )
   {
-    UserSessionState = W32GetUserSessionState(v32, v31, v33);
-    v38 = *(_DWORD *)(W32GetUserSessionState(v36, v35, v37) + 21064) * (unsigned int)(unsigned __int16)v17
+    UserSessionState = W32GetUserSessionState(v31, v30);
+    v35 = *(_DWORD *)(W32GetUserSessionState(v34, v33) + 21064) * (unsigned int)(unsigned __int16)v17
         + *(_QWORD *)(UserSessionState + 21056);
-    v39 = (struct tagWND **)HMPkheFromPhe(v38);
+    v36 = (struct tagWND **)HMPkheFromPhe(v35);
     LOWORD(v17) = HIWORD(v17) & 0x7FFF;
-    if ( ((HIWORD(v17) & 0x7FFF) == *(_WORD *)(v38 + 26)
+    if ( ((HIWORD(v17) & 0x7FFF) == *(_WORD *)(v35 + 26)
        || (_WORD)v17 == 0x7FFF
        || !(_WORD)v17 && PsGetCurrentProcessWow64Process())
-      && (*(_BYTE *)(v38 + 25) & 1) == 0
-      && *(_BYTE *)(v38 + 24) == 1 )
+      && (*(_BYTE *)(v35 + 25) & 1) == 0
+      && *(_BYTE *)(v35 + 24) == 1 )
     {
-      v6 = *v39;
+      v6 = *v36;
     }
   }
-  InputTraceLogging::Win32k::WindowFromPoint(&v43, v6);
+  InputTraceLogging::Win32k::WindowFromPoint(&v40, v6);
   return v6;
 }

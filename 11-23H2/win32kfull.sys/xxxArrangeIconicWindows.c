@@ -95,7 +95,7 @@ __int64 __fastcall xxxArrangeIconicWindows(struct tagWND **a1)
   v67 = 0;
   v64 = 0LL;
   v65 = 0LL;
-  v61 = BuildHwndList(v2, (const struct tagWND *)2, 0LL, 1);
+  v61 = BuildHwndList(v2, 2, 0LL, 1);
   v3 = v61;
   if ( !v61 )
   {

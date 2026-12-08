@@ -49,13 +49,13 @@ LABEL_7:
       v4 = 22;
 LABEL_8:
       *Destination = 0;
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return v4;
     }
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22;
   }
 }

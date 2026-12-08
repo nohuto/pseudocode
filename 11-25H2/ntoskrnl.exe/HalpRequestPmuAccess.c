@@ -40,7 +40,7 @@ __int64 HalpRequestPmuAccess()
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&HalpPmuArbiter, 0LL);
   v5 = v3;
   if ( v4 )
@@ -67,7 +67,7 @@ __int64 HalpRequestPmuAccess()
     HalpPmuArbiterNotifyActor((__int64)v6, 1);
     v7 = KeGetCurrentThread();
     --v7->KernelApcDisable;
-    v8 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL);
     v4 = _interlockedbittestandset64((volatile signed __int32 *)&HalpPmuArbiter, 0LL);
     v9 = v8;
     if ( v4 )

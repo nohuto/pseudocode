@@ -71,7 +71,7 @@ __int64 __fastcall SleepstudyHelperCreateBlockerData(__int64 a1, __int128 *a2, u
           }
           ++*((_DWORD *)v14 + 10);
         }
-        v18 = KeAbPreAcquire(a1 + 16, 0LL, 0LL);
+        v18 = KeAbPreAcquire(a1 + 16, 0LL);
         v19 = v18;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 16), 0LL) )
         {

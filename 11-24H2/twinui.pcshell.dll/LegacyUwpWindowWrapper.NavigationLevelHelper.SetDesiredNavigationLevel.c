@@ -13,44 +13,37 @@
  *     __security_check_cookie
  */
 
-void __fastcall LegacyUwpWindowWrapper::NavigationLevelHelper::SetDesiredNavigationLevel(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+void __fastcall LegacyUwpWindowWrapper::NavigationLevelHelper::SetDesiredNavigationLevel(__int64 a1)
 {
   int NavigationLevel; // r14d
   int Visibility; // ebp
   __m128i si128; // xmm2
-  __int64 v7; // r9
-  signed int v8; // edi
-  signed int v9; // edx
-  int v10; // esi
+  __int64 v5; // r9
+  signed int v6; // edi
+  signed int v7; // edx
+  int v8; // esi
   PTP_TIMER ThreadpoolTimer; // rax
   unsigned int DebounceDurationInMilliseconds; // eax
-  ThreadpoolHelpers *v13; // r9
-  _TP_TIMER *v14; // rcx
-  unsigned int v15; // eax
-  unsigned int v16[4]; // [rsp+20h] [rbp-58h]
-  __m128i v17; // [rsp+30h] [rbp-48h]
-  __m128i v18; // [rsp+40h] [rbp-38h]
+  ThreadpoolHelpers *v11; // r9
+  _TP_TIMER *v12; // rcx
+  unsigned int v13; // eax
+  unsigned int v14[4]; // [rsp+20h] [rbp-58h]
+  __m128i v15; // [rsp+30h] [rbp-48h]
+  __m128i v16; // [rsp+40h] [rbp-38h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
 
-  NavigationLevel = LegacyWindowWrapper::NavigationLevelHelper::GetNavigationLevel(
-                      (unsigned int *)a1,
-                      a2,
-                      a3,
-                      (unsigned int)a2);
+  NavigationLevel = LegacyWindowWrapper::NavigationLevelHelper::GetNavigationLevel((unsigned int *)a1);
   Visibility = LegacyWindowWrapper::NavigationLevelHelper::GetVisibility((unsigned int *)a1);
   si128 = _mm_load_si128((const __m128i *)&_xmm);
-  *(_DWORD *)a1 = v7;
-  v18 = _mm_load_si128((const __m128i *)&_xmm);
-  v17 = _mm_load_si128((const __m128i *)&_xmm);
-  *(__m128i *)v16 = si128;
-  v8 = v16[2 * v7 + 1];
-  v10 = LegacyWindowWrapper::NavigationLevelHelper::GetVisibility((unsigned int *)a1);
-  if ( v9 > v8 )
+  *(_DWORD *)a1 = v5;
+  v16 = _mm_load_si128((const __m128i *)&_xmm);
+  v15 = _mm_load_si128((const __m128i *)&_xmm);
+  *(__m128i *)v14 = si128;
+  v6 = v14[2 * v5 + 1];
+  v8 = LegacyWindowWrapper::NavigationLevelHelper::GetVisibility((unsigned int *)a1);
+  if ( v7 > v6 )
   {
-    if ( *(_DWORD *)(a1 + 4) > v9 )
+    if ( *(_DWORD *)(a1 + 4) > v7 )
     {
       goto LABEL_13;
     }
@@ -63,7 +56,7 @@ void __fastcall LegacyUwpWindowWrapper::NavigationLevelHelper::SetDesiredNavigat
     {
       DebounceDurationInMilliseconds = LegacyUwpWindowWrapper::NavigationLevelHelper::GetDebounceDurationInMilliseconds((LegacyUwpWindowWrapper::NavigationLevelHelper *)a1);
       ThreadpoolHelpers::SetRelativeThreadpoolTimerInMilliseconds(
-        v13,
+        v11,
         (struct _TP_TIMER *)DebounceDurationInMilliseconds,
         0);
       goto LABEL_13;
@@ -75,27 +68,27 @@ void __fastcall LegacyUwpWindowWrapper::NavigationLevelHelper::SetDesiredNavigat
       (const char *)0x8007000ELL);
     goto LABEL_12;
   }
-  if ( v9 < v8 && *(_DWORD *)(a1 + 4) <= v8 )
+  if ( v7 < v6 && *(_DWORD *)(a1 + 4) <= v6 )
   {
-    v14 = *(_TP_TIMER **)(a1 + 8);
-    if ( v14 && IsThreadpoolTimerSet(v14) )
+    v12 = *(_TP_TIMER **)(a1 + 8);
+    if ( v12 && IsThreadpoolTimerSet(v12) )
     {
       SetThreadpoolTimer(*(PTP_TIMER *)(a1 + 8), 0LL, 0, 0);
     }
 LABEL_12:
-    *(_DWORD *)(a1 + 4) = v8;
+    *(_DWORD *)(a1 + 4) = v6;
   }
 LABEL_13:
-  if ( Visibility != v10 )
+  if ( Visibility != v8 )
   {
-    LegacyUwpWindowWrapper::SendVisibilityToWindow(a1 - 624, v10);
+    LegacyUwpWindowWrapper::SendVisibilityToWindow(a1 - 624, v8);
   }
-  v15 = LegacyWindowWrapper::NavigationLevelHelper::GetNavigationLevel((unsigned int *)a1);
+  v13 = LegacyWindowWrapper::NavigationLevelHelper::GetNavigationLevel((unsigned int *)a1);
   if ( *(_DWORD *)(a1 - 264) )
   {
-    if ( v15 != NavigationLevel )
+    if ( v13 != NavigationLevel )
     {
-      UwpWindowWrapperBase::NavigateInternal((_DWORD *)(a1 - 616), v15);
+      UwpWindowWrapperBase::NavigateInternal((_DWORD *)(a1 - 616), v13);
     }
   }
 }

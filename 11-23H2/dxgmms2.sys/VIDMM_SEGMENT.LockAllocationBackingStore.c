@@ -46,31 +46,27 @@ __int64 __fastcall VIDMM_SEGMENT::LockAllocationBackingStore(VIDMM_SEGMENT *this
   __int64 v29; // rcx
   __int64 v30; // rbx
   PRKPROCESS *v31; // rcx
-  __int64 v32; // rcx
-  __int64 v33; // rax
-  ADAPTER_DISPLAY *v34; // rbx
-  __int64 v35; // rdx
-  __int64 v36; // rcx
-  __int64 v37; // r8
+  __int64 v32; // rax
+  ADAPTER_DISPLAY *v33; // rbx
+  __int64 v34; // rdx
+  __int64 v35; // rcx
+  __int64 v36; // r8
   PMDL Mdl; // rax
-  __int64 v39; // rdx
-  __int64 v40; // rcx
-  __int64 v41; // r8
-  int v42; // eax
-  __int64 v43; // rbx
-  __int64 v44; // rcx
+  __int64 v38; // rcx
+  __int64 v39; // r8
+  int v40; // eax
+  __int64 v41; // rcx
+  __int64 v42; // r8
+  __int64 v43; // rcx
+  __int64 v44; // r8
   __int64 v45; // r8
-  __int64 v46; // rax
-  __int64 v47; // rcx
-  __int64 v48; // r8
-  __int64 v49; // r8
-  __int64 v50; // r8
-  struct _VIDMM_LOCAL_ALLOC *v51; // [rsp+28h] [rbp-2F0h]
-  _QWORD v52[2]; // [rsp+50h] [rbp-2C8h] BYREF
-  char v53; // [rsp+60h] [rbp-2B8h]
-  _KAPC_STATE v54; // [rsp+70h] [rbp-2A8h] BYREF
+  __int64 v46; // r8
+  struct _VIDMM_LOCAL_ALLOC *v47; // [rsp+28h] [rbp-2F0h]
+  _QWORD v48[2]; // [rsp+50h] [rbp-2C8h] BYREF
+  char v49; // [rsp+60h] [rbp-2B8h]
+  _KAPC_STATE v50; // [rsp+70h] [rbp-2A8h] BYREF
   _KAPC_STATE ApcState; // [rsp+A0h] [rbp-278h] BYREF
-  _BYTE v56[512]; // [rsp+D0h] [rbp-248h] BYREF
+  _BYTE v52[512]; // [rsp+D0h] [rbp-248h] BYREF
 
   v2 = *((_QWORD *)this + 1);
   memset(&ApcState, 0, sizeof(ApcState));
@@ -81,12 +77,12 @@ __int64 __fastcall VIDMM_SEGMENT::LockAllocationBackingStore(VIDMM_SEGMENT *this
     if ( v30 && *(_QWORD *)(v30 + 24) )
     {
       v31 = *(PRKPROCESS **)(v30 + 8);
-      memset(&v54, 0, sizeof(v54));
-      KeStackAttachProcess(*v31, &v54);
+      memset(&v50, 0, sizeof(v50));
+      KeStackAttachProcess(*v31, &v50);
       (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(*(_QWORD *)(v30 + 8) + 24LL) + 152LL))(
         *(_QWORD *)(*(_QWORD *)(v30 + 8) + 24LL),
         *(_QWORD *)(v30 + 24));
-      KeUnstackDetachProcess(&v54);
+      KeUnstackDetachProcess(&v50);
     }
     return 0LL;
   }
@@ -95,8 +91,8 @@ __int64 __fastcall VIDMM_SEGMENT::LockAllocationBackingStore(VIDMM_SEGMENT *this
 LABEL_30:
     if ( (int)++*((_DWORD *)a2 + 91) > 2 )
     {
-      LOBYTE(v51) = 1;
-      DxgCreateLiveDumpWithWdLogs(403LL, 2072LL, (__int64)a2, 0LL, 0LL, (__int64)v51);
+      LOBYTE(v47) = 1;
+      DxgCreateLiveDumpWithWdLogs(403LL, 2072LL, (__int64)a2, 0LL, 0LL, (__int64)v47);
     }
     return 0LL;
   }
@@ -109,21 +105,21 @@ LABEL_30:
     v6 = *((_QWORD *)a2 + 1);
     v7 = *((_QWORD *)a2 + 11);
     v8 = **((_QWORD **)this + 1);
-    v52[1] = v8 + 304;
+    v48[1] = v8 + 304;
     if ( KeGetCurrentThread() == *(struct _KTHREAD **)(v8 + 8) )
     {
       v9 = 1;
-      v53 = 1;
+      v49 = 1;
       PerformanceCounter = KeQueryPerformanceCounter(0LL);
       ++*(_DWORD *)(v8 + 356);
       v11 = PerformanceCounter;
-      v52[0] = PerformanceCounter.QuadPart;
+      v48[0] = PerformanceCounter.QuadPart;
     }
     else
     {
-      v11 = (LARGE_INTEGER)v52[0];
+      v11 = (LARGE_INTEGER)v48[0];
       v9 = 0;
-      v53 = 0;
+      v49 = 0;
     }
     if ( *(_QWORD *)(v7 + 24) )
     {
@@ -135,7 +131,7 @@ LABEL_30:
               2,
               this,
               0);
-      VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR::~VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR((VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR *)v52);
+      VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR::~VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR((VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR *)v48);
     }
     else
     {
@@ -159,7 +155,7 @@ LABEL_30:
       }
       else
       {
-        VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR::~VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR((VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR *)v52);
+        VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR::~VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR((VIDMM_WORKER_THREAD_PAGING_TIME_ACCUMULATOR *)v48);
         v12 = -1071775487;
       }
     }
@@ -172,63 +168,37 @@ LABEL_30:
     {
       _InterlockedIncrement(&dword_1C0076794);
       WdLogSingleEntry2(6LL, (__int64)a2, *((_QWORD *)a2 + 1));
-      DxgkLogInternalTriageEvent(
-        *((_QWORD *)a2 + 1),
-        262145LL,
-        v50,
-        (__int64)L"Failed to probe and lock allocation backing store, GlobalAllocation=0x%p, Size=%d",
-        (__int64)a2,
-        *((_QWORD *)a2 + 1),
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(*((_QWORD *)a2 + 1), 262145LL, v46);
       return 3223191809LL;
     }
     v16 = (PMDL *)((char *)a2 + 568);
     goto LABEL_15;
   }
-  v32 = *(_QWORD *)(*((_QWORD *)a2 + 11) + 8LL);
-  v33 = *((unsigned int *)a2 + 150);
-  v34 = *(ADAPTER_DISPLAY **)(v32 + 32);
-  if ( (_DWORD)v33 )
+  v32 = *((unsigned int *)a2 + 150);
+  v33 = *(ADAPTER_DISPLAY **)(*(_QWORD *)(*((_QWORD *)a2 + 11) + 8LL) + 32LL);
+  if ( (_DWORD)v32 )
   {
-    v35 = *((_QWORD *)a2 + 1);
-    if ( v33 != *((_QWORD *)a2 + 1) >> 12 )
+    v34 = *((_QWORD *)a2 + 1);
+    if ( v32 != *((_QWORD *)a2 + 1) >> 12 )
     {
       WdLogSingleEntry1(1LL, 2908LL);
-      DxgkLogInternalTriageEvent(
-        v36,
-        0x40000LL,
-        v37,
-        (__int64)L"Not all GPA range pages are initialized",
-        2908LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v35, 0x40000LL, v36);
       return 3221225485LL;
     }
-    Mdl = IoAllocateMdl(0LL, v35, 0, 0, 0LL);
+    Mdl = IoAllocateMdl(0LL, v34, 0, 0, 0LL);
     v16 = (PMDL *)((char *)a2 + 568);
     *((_QWORD *)a2 + 71) = Mdl;
     if ( !Mdl )
     {
       WdLogSingleEntry1(1LL, 2914LL);
-      DxgkLogInternalTriageEvent(
-        v40,
-        0x40000LL,
-        v41,
-        (__int64)L"Failed to allocate MDL for pBackingStoreMdl",
-        2914LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v38, 0x40000LL, v39);
       return 3221225495LL;
     }
-    v42 = LockChildPages(v34, v39, *((_QWORD *)a2 + 74), *((unsigned int *)a2 + 2), (__int64)Mdl);
-    if ( v42 < 0 )
+    v40 = LockChildPages(v33);
+    if ( v40 < 0 )
     {
-      v43 = v42;
-      WdLogSingleEntry1(1LL, v42);
-      DxgkLogInternalTriageEvent(v44, 0x40000LL, v45, (__int64)L"LockChildPages failed: 0x%I64x", v43, 0LL, 0LL, 0LL);
+      WdLogSingleEntry1(1LL, v40);
+      DxgkLogInternalTriageEvent(v41, 0x40000LL, v42);
       IoFreeMdl(*v16);
       result = 3221225473LL;
       *v16 = 0LL;
@@ -282,7 +252,7 @@ LABEL_15:
           {
             v22 = i;
           }
-          v23 = (__int64 *)v56;
+          v23 = (__int64 *)v52;
           v24 = v22;
           do
           {
@@ -294,36 +264,27 @@ LABEL_15:
           while ( v24 );
           if ( (byte_1C0076A41 & 0x10) != 0 )
           {
-            LODWORD(v51) = v22;
-            McTemplateK0xxqXR2_EtwWriteTransfer(v15, v25, 0LL, v17, a2, v51, v56);
+            LODWORD(v47) = v22;
+            McTemplateK0xxqXR2_EtwWriteTransfer(v15, v25, 0LL, v17, a2, v47, v52);
           }
         }
       }
       else if ( (byte_1C0076A41 & 0x10) != 0 )
       {
-        LODWORD(v51) = 0;
-        McTemplateK0xxqXR2_EtwWriteTransfer(v15, ByteCount, v14, v17, a2, v51, 0LL);
+        LODWORD(v47) = 0;
+        McTemplateK0xxqXR2_EtwWriteTransfer(v15, ByteCount, v14, v17, a2, v47, 0LL);
       }
     }
     goto LABEL_30;
   }
-  v46 = *((_QWORD *)a2 + 74);
-  if ( !v46 )
+  if ( !*((_QWORD *)a2 + 74) )
   {
     WdLogSingleEntry1(1LL, 2932LL);
-    DxgkLogInternalTriageEvent(
-      v47,
-      0x40000LL,
-      v48,
-      (__int64)L"Allocation ExistingSysMemGpadl is not set",
-      2932LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v43, 0x40000LL, v44);
     return 3221225485LL;
   }
   v16 = (PMDL *)((char *)a2 + 568);
-  result = MapGpadl(*(_QWORD *)(v32 + 32), (unsigned int)v46, *((_QWORD *)a2 + 1), (__int64)a2 + 568);
+  result = MapGpadl();
   if ( (int)result >= 0 )
   {
     v14 = *((_QWORD *)a2 + 1);
@@ -331,16 +292,8 @@ LABEL_15:
     if ( ByteCount < v14 )
     {
       WdLogSingleEntry2(1LL, ByteCount, v14);
-      DxgkLogInternalTriageEvent(
-        (*v16)->ByteCount,
-        0x40000LL,
-        v49,
-        (__int64)L"Size of Gpadl is less that the allocation size: 0x%I64x 0x%I64x",
-        (*v16)->ByteCount,
-        *((_QWORD *)a2 + 1),
-        0LL,
-        0LL);
-      UnmapGpadl((__int64)v34, *(unsigned int *)(*((_QWORD *)a2 + 11) + 16LL), *((_QWORD *)a2 + 1));
+      DxgkLogInternalTriageEvent((*v16)->ByteCount, 0x40000LL, v45);
+      UnmapGpadl();
       result = 3221225485LL;
       *v16 = 0LL;
       return result;

@@ -21,8 +21,6 @@ LOGICAL NtUserRedrawFrameAndHook(HWND hwnd)
   struct tagWND *v7; // rsi
   __int64 v8; // rdx
   __int64 v9; // rbx
-  __int64 v10; // r8
-  __int64 v11; // r9
   ULONG_PTR BugCheckParameter3[3]; // [rsp+40h] [rbp-18h] BYREF
 
   v2 = EnterCrit(0LL, 0LL);
@@ -32,12 +30,12 @@ LOGICAL NtUserRedrawFrameAndHook(HWND hwnd)
   if ( v3 )
   {
     Win32HM_LockIntoThread<0>(v2, v3, BugCheckParameter3);
-    xxxSetWindowPos(v7, 0LL, 0LL, 0LL, 0, 0, 55);
+    xxxSetWindowPos(v7, 0LL, 0, 0, 0, 0, 55);
     if ( IsTrayWindow(v7, 1) )
     {
       v9 = *(_QWORD *)v7;
-      xxxCallHook(6LL, *(_QWORD *)v7, 0LL, 10LL);
-      PostShellHookMessagesEx((LastWokenThread *)6, v9, v10, v11);
+      xxxCallHook(6LL, *(_QWORD *)v7, 0LL, 10);
+      PostShellHookMessagesEx((LastWokenThread *)6, v9);
     }
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v8);
     v6 = 1;

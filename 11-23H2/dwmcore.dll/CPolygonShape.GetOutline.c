@@ -92,7 +92,7 @@ __int64 __fastcall CPolygonShape::GetOutline(CPolygonShape *this, struct ID2D1Ge
       }
       else
       {
-        std::vector<CMilPoint2F>::_Resize_reallocate<std::_Value_init_tag>((__int64 **)(v11 + 24), v14, v11, v12);
+        std::vector<CMilPoint2F>::_Resize_reallocate<std::_Value_init_tag>((__int64 **)(v11 + 24), v14);
       }
     }
     memcpy_0(

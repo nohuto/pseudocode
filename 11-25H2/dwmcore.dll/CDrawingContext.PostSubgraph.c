@@ -362,7 +362,7 @@ LABEL_30:
     if ( (char *)v53 == (char *)CVisualReferenceController::GetVisualNoRef )
     {
       v54 = v52 + 10;
-      if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v52 + 10, 0LL) )
+      if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v52 + 10) )
       {
         v56 = 0LL;
 LABEL_93:

@@ -73,7 +73,7 @@ __int64 __fastcall RIMIDEInjectDeviceInput(__int64 a1, __int64 a2, unsigned int 
   }
   v39 = (unsigned __int64 *)(v4 + 104);
   RIMLockExclusive((PULONG_PTR)(v4 + 104));
-  InputTraceLogging::RIM::InjectInput(v9, a4, 1LL);
+  InputTraceLogging::RIM::InjectInput(v9, a4);
   if ( *(_BYTE *)(v4 + 81) )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

@@ -11,22 +11,20 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _QWORD *v3; // r8
-  _DWORD *v4; // r10
-  __int64 v5; // r11
+  _QWORD *v2; // r8
+  _DWORD *v3; // r10
+  __int64 v4; // r11
 
   if ( (int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Foundation::Collections::Internal::IVersionedVector>::CanCastTo(
               a1,
-              a2,
-              a3) < 0 )
+              a2) < 0 )
   {
     return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<FtmBaseEnableIfAgile<1>>>::CanCastTo(
-             v5 + 8,
-             v4,
-             v3);
+             v4 + 8,
+             v3,
+             v2);
   }
   else
   {

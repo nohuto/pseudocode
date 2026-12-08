@@ -250,7 +250,7 @@ LABEL_5:
       v21 = (unsigned __int64 *)(*(_QWORD *)(v20 + 1648)
                                + 24
                                * (((101027 * ((unsigned int)a8 ^ ((unsigned int)a8 >> 9))) ^ ((unsigned __int64)(101027 * ((unsigned int)a8 ^ ((unsigned int)a8 >> 9))) >> 9)) & (unsigned int)(*(_DWORD *)(v20 + 1656) - 1)));
-      v22 = KeAbPreAcquire((__int64)v21, 0LL, 0LL);
+      v22 = KeAbPreAcquire((__int64)v21, 0LL);
       v23 = v22;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v21, 0LL) )
       {
@@ -422,7 +422,7 @@ LABEL_35:
         HvpReleaseCellPaged(v36, (unsigned int *)&v114);
       }
       v37 = (signed __int64 *)(*(_QWORD *)(v32 + 32) + 72LL);
-      v38 = KeAbPreAcquire((__int64)v37, 0LL, 0LL);
+      v38 = KeAbPreAcquire((__int64)v37, 0LL);
       if ( _InterlockedCompareExchange64(v37, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v37, 0, v38, (__int64)v37);

@@ -11,8 +11,8 @@
 __int64 __fastcall DisplayID_GetPhysicalSize(const struct DisplayIDObj *a1, unsigned int *a2, unsigned int *a3)
 {
   __int64 result; // rax
-  unsigned __int8 *v6; // rcx
-  unsigned __int8 *v7; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v6; // rcx
+  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
 
   if ( !a1 || !a2 || !a3 )
   {
@@ -25,11 +25,11 @@ __int64 __fastcall DisplayID_GetPhysicalSize(const struct DisplayIDObj *a1, unsi
     return result;
   }
   v6 = v7;
-  if ( *v7 != 33 || v7[2] != 29 )
+  if ( *(_BYTE *)v7 != 33 || *(_BYTE *)(v7 + 2) != 29 )
   {
     return 3221225485LL;
   }
-  *a2 = (*(unsigned __int16 *)(v7 + 3) + 1) * ((((char)v7[1] >> 31) & 0x384u) + 100) / 0x3E8;
-  *a3 = (*(unsigned __int16 *)(v6 + 5) + 1) * ((((char)v6[1] >> 31) & 0x384u) + 100) / 0x3E8;
+  *a2 = (*(unsigned __int16 *)(v7 + 3) + 1) * (((*(char *)(v7 + 1) >> 31) & 0x384u) + 100) / 0x3E8;
+  *a3 = (*(unsigned __int16 *)(v6 + 5) + 1) * (((*(char *)(v6 + 1) >> 31) & 0x384u) + 100) / 0x3E8;
   return 0LL;
 }

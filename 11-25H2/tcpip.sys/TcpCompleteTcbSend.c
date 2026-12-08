@@ -24,21 +24,18 @@ void __fastcall TcpCompleteTcbSend(__int64 *Entry)
   __int64 *v9; // rbp
   __int64 (__fastcall *v10)(PVOID); // r9
   __int64 v11; // r8
-  __int64 v12; // rdx
-  volatile signed __int32 *v13; // r14
-  unsigned __int64 v14; // rbx
-  _QWORD *v15; // rdi
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  _DWORD *v18; // rsi
-  unsigned __int64 v19; // rbx
-  __int64 v20; // rdx
-  _QWORD *v21; // [rsp+40h] [rbp-48h] BYREF
-  unsigned __int128 v22; // [rsp+48h] [rbp-40h] BYREF
+  volatile signed __int32 *v12; // r14
+  unsigned __int64 v13; // rbx
+  _QWORD *v14; // rdi
+  __int64 v15; // rcx
+  _DWORD *v16; // rsi
+  unsigned __int64 v17; // rbx
+  _QWORD *v18; // [rsp+40h] [rbp-48h] BYREF
+  unsigned __int128 v19; // [rsp+48h] [rbp-40h] BYREF
 
-  v1 = &v21;
+  v1 = &v18;
   v2 = 0LL;
-  v21 = 0LL;
+  v18 = 0LL;
   v3 = 0LL;
   while ( 1 )
   {
@@ -50,11 +47,11 @@ void __fastcall TcpCompleteTcbSend(__int64 *Entry)
     Entry = (__int64 *)*Entry;
     if ( dword_140229424 && (!TcpipTraceFiltersExist || *(char *)(v6 + 804) < 0) )
     {
-      v22 = 0LL;
+      v19 = 0LL;
       if ( (unk_1402338A2 & 0x40) != 0 )
       {
-        v22 = (unsigned __int64)v6;
-        McTemplateK0pzqqp_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, (__int64)L"normal", (const GUID *)&v22);
+        v19 = (unsigned __int64)v6;
+        McTemplateK0pzqqp_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, (__int64)L"normal", (const GUID *)&v19);
       }
     }
     v10 = (__int64 (__fastcall *)(PVOID))v9[4];
@@ -65,10 +62,10 @@ void __fastcall TcpCompleteTcbSend(__int64 *Entry)
         if ( v2 )
         {
           *v1 = 0LL;
-          ((void (__fastcall *)(_QWORD *, const wchar_t *))v3)(v21, v8);
-          TcpFreeSendCompletions(v21, v20);
-          v21 = 0LL;
-          v1 = &v21;
+          ((void (__fastcall *)(_QWORD *, const wchar_t *))v3)(v18, v8);
+          TcpFreeSendCompletions(v18);
+          v18 = 0LL;
+          v1 = &v18;
         }
         v3 = (__int64 (__fastcall *)(PVOID))v9[4];
       }
@@ -79,56 +76,55 @@ void __fastcall TcpCompleteTcbSend(__int64 *Entry)
     else
     {
       v11 = v7[8] - v7[3];
-      v12 = *((unsigned int *)v7 + 14);
-      v13 = (volatile signed __int32 *)v7[6];
+      v12 = (volatile signed __int32 *)v7[6];
       if ( v10 == TcpDisconnectTcbSendRequestComplete )
       {
-        *((_QWORD *)v13 + 3) = v11;
-        if ( _InterlockedExchangeAdd(v13 + 4, 0xFFFFFFFF) == 1 )
+        *((_QWORD *)v12 + 3) = v11;
+        if ( _InterlockedExchangeAdd(v12 + 4, 0xFFFFFFFF) == 1 )
         {
-          (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))v13)(
-            *((_QWORD *)v13 + 1),
-            *((unsigned int *)v13 + 5),
-            *((_QWORD *)v13 + 3));
-          ExFreePoolWithTag((PVOID)v13, 'RDcT');
+          (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD))v12)(
+            *((_QWORD *)v12 + 1),
+            *((unsigned int *)v12 + 5),
+            *((_QWORD *)v12 + 3));
+          ExFreePoolWithTag((PVOID)v12, 'RDcT');
         }
       }
       else
       {
-        ((void (__fastcall *)(__int64, __int64, __int64))v9[4])(v7[6], v12, v11);
+        ((void (__fastcall *)(__int64, _QWORD, __int64))v9[4])(v7[6], *((unsigned int *)v7 + 14), v11);
       }
-      TcpDereferenceTcb(*v5, v12);
-      v14 = TcpSendRequestPool + ((unsigned __int64)(unsigned int)(*((_DWORD *)v7 + 26) + 1) << 7);
-      if ( !*(_BYTE *)(v14 + 176) )
+      TcpDereferenceTcb(*v5);
+      v13 = TcpSendRequestPool + ((unsigned __int64)(unsigned int)(*((_DWORD *)v7 + 26) + 1) << 7);
+      if ( !*(_BYTE *)(v13 + 176) )
       {
-        PplpLazyInitializeLookasideList(TcpSendRequestPool, v14 + 64);
+        PplpLazyInitializeLookasideList(TcpSendRequestPool, v13 + 64);
       }
-      ExFreeToLookasideListEx((PLOOKASIDE_LIST_EX)(v14 + 64), v7);
+      ExFreeToLookasideListEx((PLOOKASIDE_LIST_EX)(v13 + 64), v7);
     }
     if ( !Entry )
     {
       break;
     }
-    v2 = v21;
+    v2 = v18;
   }
-  if ( v21 )
+  if ( v18 )
   {
     *v1 = 0LL;
-    v15 = v21;
-    v3(v21);
+    v14 = v18;
+    v3(v18);
     do
     {
-      v17 = v15[5];
-      v18 = v15 - 5;
-      v15 = (_QWORD *)*v15;
-      TcpDereferenceTcb(v17, v16);
-      v19 = TcpSendRequestPool + ((unsigned __int64)(unsigned int)(v18[26] + 1) << 7);
-      if ( !*(_BYTE *)(v19 + 176) )
+      v15 = v14[5];
+      v16 = v14 - 5;
+      v14 = (_QWORD *)*v14;
+      TcpDereferenceTcb(v15);
+      v17 = TcpSendRequestPool + ((unsigned __int64)(unsigned int)(v16[26] + 1) << 7);
+      if ( !*(_BYTE *)(v17 + 176) )
       {
-        PplpLazyInitializeLookasideList(TcpSendRequestPool, v19 + 64);
+        PplpLazyInitializeLookasideList(TcpSendRequestPool, v17 + 64);
       }
-      ExFreeToLookasideListEx((PLOOKASIDE_LIST_EX)(v19 + 64), v18);
+      ExFreeToLookasideListEx((PLOOKASIDE_LIST_EX)(v17 + 64), v16);
     }
-    while ( v15 );
+    while ( v14 );
   }
 }

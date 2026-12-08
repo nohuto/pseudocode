@@ -42,9 +42,7 @@ _QWORD *__fastcall PopCheckAndHandleThermalConditions(__int64 a1)
   bool v12; // cf
   void *v13; // rdx
   char v14; // al
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  char v17; // bl
+  char v15; // bl
 
   v1 = *(_QWORD **)(a1 + 48);
   v3 = 0;
@@ -151,12 +149,12 @@ LABEL_4:
     }
     if ( dword_140F10E34 )
     {
-      v17 = 1;
+      v15 = 1;
     }
     else
     {
-      v17 = 0;
-      PopThermalStandbyEndTracking(0LL, v15, v16);
+      v15 = 0;
+      PopThermalStandbyEndTracking(0LL);
       PopTraceCr3Mitigated();
       if ( HIBYTE(word_140F10E30) )
       {
@@ -165,7 +163,7 @@ LABEL_4:
         return PopReleaseRwLock((signed __int64 *)&PopSystemThermalInfo);
       }
     }
-    if ( !v4 && v17 && (_BYTE)word_140F10E30 && !HIBYTE(word_140F10E30) )
+    if ( !v4 && v15 && (_BYTE)word_140F10E30 && !HIBYTE(word_140F10E30) )
     {
       PopThermalStandbyNotify(1);
       word_140F10E30 = 256;

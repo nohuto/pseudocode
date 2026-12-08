@@ -22,8 +22,6 @@ ULONG_PTR __fastcall PnpMarkDeviceForRemove(ULONG_PTR a1, int a2, ULONG_PTR *a3)
   __int16 v11; // cx
   __int16 v12; // cx
   void *v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
 
   v5 = a1;
   if ( a2 )
@@ -51,7 +49,7 @@ ULONG_PTR __fastcall PnpMarkDeviceForRemove(ULONG_PTR a1, int a2, ULONG_PTR *a3)
             a3[1] = (ULONG_PTR)v13;
             *a3 = v5;
             ObfReferenceObjectWithTag(v13, 'tlfD');
-            IopIncrementDeviceObjectRefCount(a3[1], 1, v14, v15);
+            IopIncrementDeviceObjectRefCount(a3[1], 1);
           }
         }
         else

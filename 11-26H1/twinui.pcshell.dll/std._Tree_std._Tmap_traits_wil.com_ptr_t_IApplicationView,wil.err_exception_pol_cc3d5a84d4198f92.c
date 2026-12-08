@@ -24,7 +24,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<wil::com_ptr_t<IApplicationView,
   _QWORD *v10; // rax
   __int64 v11; // rsi
   __int64 v12; // rcx
-  __int64 v14; // r10
+  __int64 *v14; // r10
   __int64 *v15; // rax
   __int64 v16; // rcx
   __int64 i; // rcx
@@ -108,9 +108,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<wil::com_ptr_t<IApplicationView,
   {
     while ( v4 != v5 )
     {
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-        &v18,
-        (__int64)a2);
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v18);
       v15 = std::_Tree_val<std::_Tree_simple_types<std::pair<enum WindowingEnvironmentType const,wil::com_ptr_t<IWindowingEnvironmentConfigInternal,wil::err_exception_policy>>>>::_Extract(
               a1,
               v14);

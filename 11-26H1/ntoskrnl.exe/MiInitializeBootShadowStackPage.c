@@ -147,14 +147,14 @@ void __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
         v26 = 0;
         if ( a1 >= 0xFFFFF6FB7DBED000uLL && a1 <= 0xFFFFF6FB7DBED7F8uLL )
         {
-          v27 = MiSanitizeShadowPxe(0LL, (__int64)&v32);
+          v27 = MiSanitizeShadowPxe();
           v25 = v32;
           v26 = v27;
         }
         *(_QWORD *)a1 = v25;
         if ( v26 )
         {
-          MiWritePteShadow(a1, v25);
+          MiWritePteShadow(a1);
         }
         MiFlushSingleTbEntry((__int64)(a1 << 25) >> 16, 2, 32);
       }
@@ -166,14 +166,14 @@ void __fastcall MiInitializeBootShadowStackPage(unsigned __int64 a1, int a2)
       v32 = v28;
       if ( a1 >= v20 && a1 <= 0xFFFFF6FB7DBED7F8uLL )
       {
-        v30 = MiSanitizeShadowPxe(0LL, (__int64)&v32);
+        v30 = MiSanitizeShadowPxe();
         v28 = v32;
         v29 = v30;
       }
       *(_QWORD *)a1 = v28;
       if ( v29 )
       {
-        MiWritePteShadow(a1, v28);
+        MiWritePteShadow(a1);
       }
     }
     MiUnlockPageTableInternal((__int64)v15, v17);

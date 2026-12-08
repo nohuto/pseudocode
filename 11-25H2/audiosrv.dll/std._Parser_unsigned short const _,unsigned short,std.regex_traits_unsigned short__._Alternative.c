@@ -15,27 +15,18 @@
  */
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Alternative(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
   char result; // al
-  __int64 v5; // rcx
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  int v9; // edx
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  char v14; // bl
+  __int64 v3; // rcx
+  int v4; // edx
+  char v5; // bl
 
   result = 0;
-  v5 = *(unsigned int *)(a1 + 124);
-  while ( (_DWORD)v5 != -1 && (_DWORD)v5 != 124 )
+  v3 = *(unsigned int *)(a1 + 124);
+  while ( (_DWORD)v3 != -1 && (_DWORD)v3 != 124 )
   {
-    switch ( (_DWORD)v5 )
+    switch ( (_DWORD)v3 )
     {
       case ')':
         if ( *(_DWORD *)(a1 + 28) )
@@ -44,7 +35,7 @@ char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_tr
         }
         if ( (*(_DWORD *)(a1 + 128) & 0x10000000) == 0 )
         {
-          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v5, 5u);
+          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v3, 5u);
           JUMPOUT(0x180132A8FLL);
         }
         goto LABEL_6;
@@ -52,62 +43,53 @@ char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_tr
         std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_New_node(a1 + 64, 5);
         goto LABEL_9;
       case '\\':
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-          (unsigned __int16 **)a1,
-          a2,
-          a3);
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
         if ( *(char *)(a1 + 128) >= 0 )
         {
           goto LABEL_24;
         }
         if ( *(_WORD *)(a1 + 120) == 98 )
         {
-          v9 = 4;
+          v4 = 4;
           goto LABEL_20;
         }
         if ( *(_WORD *)(a1 + 120) != 66 )
         {
 LABEL_24:
-          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_AtomEscape(a1, v8);
+          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_AtomEscape(a1);
           goto LABEL_10;
         }
         std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_New_node(a1 + 64, 4);
         *(_DWORD *)(*(_QWORD *)(a1 + 72) + 12LL) ^= 1u;
 LABEL_21:
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-          (unsigned __int16 **)a1,
-          v10,
-          v11);
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
         goto LABEL_11;
       case '[':
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-          (unsigned __int16 **)a1,
-          a2,
-          a3);
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
         std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_CharacterClass(a1);
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Expect(a1, 93LL, 4LL);
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Expect(a1, 93, 4u);
         goto LABEL_10;
     }
-    if ( (_DWORD)v5 != 40 )
+    if ( (_DWORD)v3 != 40 )
     {
-      if ( (_DWORD)v5 == 94 )
+      if ( (_DWORD)v3 == 94 )
       {
-        v9 = 2;
+        v4 = 2;
       }
       else
       {
-        if ( (_DWORD)v5 != 36 )
+        if ( (_DWORD)v3 != 36 )
         {
-          if ( (unsigned int)(v5 - 42) <= 1 || (_DWORD)v5 == 63 || (_DWORD)v5 == 123 )
+          if ( (unsigned int)(v3 - 42) <= 1 || (_DWORD)v3 == 63 || (_DWORD)v3 == 123 )
           {
-            std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v5, 0xAu);
+            std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v3, 0xAu);
             __debugbreak();
           }
-          if ( (_DWORD)v5 == 125 )
+          if ( (_DWORD)v3 == 125 )
           {
             if ( (*(_DWORD *)(a1 + 128) & 0x10000000) == 0 )
             {
-              std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v5, 6u);
+              std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v3, 6u);
               __debugbreak();
             }
 LABEL_8:
@@ -115,46 +97,34 @@ LABEL_8:
               a1 + 64,
               *(_WORD *)(a1 + 120));
 LABEL_9:
-            std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-              (unsigned __int16 **)a1,
-              v6,
-              v7);
+            std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
 LABEL_10:
-            std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Quantifier(
-              a1,
-              a2,
-              a3);
+            std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Quantifier(a1);
             goto LABEL_11;
           }
 LABEL_6:
-          if ( (_DWORD)v5 == 93 && (*(_DWORD *)(a1 + 128) & 0x10000000) == 0 )
+          if ( (_DWORD)v3 == 93 && (*(_DWORD *)(a1 + 128) & 0x10000000) == 0 )
           {
-            std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v5, 4u);
+            std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v3, 4u);
             __debugbreak();
           }
           goto LABEL_8;
         }
-        v9 = 3;
+        v4 = 3;
       }
 LABEL_20:
-      std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_New_node(a1 + 64, v9);
+      std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_New_node(a1 + 64, v4);
       goto LABEL_21;
     }
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-      (unsigned __int16 **)a1,
-      a2,
-      a3);
-    v14 = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Wrapped_disjunction(
-            a1,
-            v12,
-            v13);
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Expect(a1, 41LL, 5LL);
-    if ( v14 )
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
+    v5 = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Wrapped_disjunction(a1);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Expect(a1, 41, 5u);
+    if ( v5 )
     {
       goto LABEL_10;
     }
 LABEL_11:
-    v5 = *(unsigned int *)(a1 + 124);
+    v3 = *(unsigned int *)(a1 + 124);
     result = 1;
   }
   return result;

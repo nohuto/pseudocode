@@ -26,9 +26,9 @@ char __fastcall InputTraceLogging::GestureTargeting::InteractionConfigurationUpd
   int v3; // ebx
   __int64 v4; // r14
   unsigned int v5; // esi
-  const struct _tlgProvider_t *v6; // r8
-  __int64 v7; // rdx
-  int v8; // ecx
+  int v6; // edx
+  int v7; // ecx
+  const char *v8; // rax
   const char *v9; // rax
   const char *v10; // rax
   const char *v11; // rax
@@ -43,70 +43,69 @@ char __fastcall InputTraceLogging::GestureTargeting::InteractionConfigurationUpd
   const char *v20; // rax
   const char *v21; // rax
   const char *v22; // rax
-  const char *v23; // rax
-  int v24; // ecx
+  int v23; // ecx
   const char *updated; // rax
-  const struct CInteraction *v26; // rdx
-  const char *v27; // rax
+  const struct CInteraction *v25; // rdx
+  const char *v26; // rax
+  const struct CInteraction *v27; // rdx
   const struct CInteraction *v28; // rdx
-  const struct CInteraction *v29; // rdx
-  __int64 v30; // rdx
-  unsigned __int8 v31; // al
-  int v32; // eax
-  const struct CInteraction *v33; // rdx
-  const char *v34; // rax
-  int v35; // ecx
-  const char *v36; // rdx
-  __int64 v37; // r8
-  __int64 v38; // r9
-  const char *v39; // rax
-  int v40; // ecx
-  const char *v41; // rax
-  const struct CInteraction *v42; // rdx
-  const char *v43; // rax
+  __int64 v29; // rdx
+  unsigned __int8 v30; // al
+  int v31; // eax
+  const struct CInteraction *v32; // rdx
+  const char *v33; // rax
+  int v34; // ecx
+  const char *v35; // rdx
+  __int64 v36; // r8
+  __int64 v37; // r9
+  const char *v38; // rax
+  int v39; // ecx
+  const char *v40; // rax
+  const struct CInteraction *v41; // rdx
+  const char *v42; // rax
+  const struct CInteraction *v43; // rdx
   const struct CInteraction *v44; // rdx
-  const struct CInteraction *v45; // rdx
-  __int64 v46; // rdx
-  unsigned __int8 v47; // al
-  const struct CInteraction *v48; // rdx
-  const char *v49; // rax
-  int v50; // ecx
-  const char *v51; // rdx
-  __int64 v52; // r8
-  __int64 v53; // r9
-  BOOL v55; // [rsp+130h] [rbp-80h] BYREF
-  int v56; // [rsp+134h] [rbp-7Ch] BYREF
-  int v57; // [rsp+138h] [rbp-78h] BYREF
-  BOOL v58; // [rsp+13Ch] [rbp-74h] BYREF
+  __int64 v45; // rdx
+  unsigned __int8 v46; // al
+  const struct CInteraction *v47; // rdx
+  const char *v48; // rax
+  int v49; // ecx
+  const char *v50; // rdx
+  __int64 v51; // r8
+  __int64 v52; // r9
+  BOOL v54; // [rsp+130h] [rbp-80h] BYREF
+  int v55; // [rsp+134h] [rbp-7Ch] BYREF
+  int v56; // [rsp+138h] [rbp-78h] BYREF
+  BOOL v57; // [rsp+13Ch] [rbp-74h] BYREF
   _QWORD *InputHandle; // [rsp+140h] [rbp-70h] BYREF
-  unsigned int v60; // [rsp+148h] [rbp-68h] BYREF
-  int v61; // [rsp+14Ch] [rbp-64h] BYREF
-  BOOL v62; // [rsp+150h] [rbp-60h] BYREF
-  const char *v63; // [rsp+158h] [rbp-58h] BYREF
-  const char *v64; // [rsp+160h] [rbp-50h] BYREF
-  const char *v65; // [rsp+168h] [rbp-48h] BYREF
-  const char *v66; // [rsp+170h] [rbp-40h] BYREF
-  const char *v67; // [rsp+178h] [rbp-38h] BYREF
-  const char *v68; // [rsp+180h] [rbp-30h] BYREF
-  const char *v69; // [rsp+188h] [rbp-28h] BYREF
-  const char *v70; // [rsp+190h] [rbp-20h] BYREF
-  const char *v71; // [rsp+198h] [rbp-18h] BYREF
-  const char *v72; // [rsp+1A0h] [rbp-10h] BYREF
-  const char *v73; // [rsp+1A8h] [rbp-8h] BYREF
-  const char *v74; // [rsp+1B0h] [rbp+0h] BYREF
-  const char *v75; // [rsp+1B8h] [rbp+8h] BYREF
-  const char *v76; // [rsp+1C0h] [rbp+10h] BYREF
-  const char *v77; // [rsp+1C8h] [rbp+18h] BYREF
-  const char *v78; // [rsp+1D0h] [rbp+20h] BYREF
-  const char *v79; // [rsp+1D8h] [rbp+28h] BYREF
-  const char *v80; // [rsp+1E0h] [rbp+30h] BYREF
-  const char *v81; // [rsp+1E8h] [rbp+38h] BYREF
-  const char *v82; // [rsp+1F0h] [rbp+40h] BYREF
-  const char *v83; // [rsp+1F8h] [rbp+48h] BYREF
-  const char *v84; // [rsp+200h] [rbp+50h] BYREF
-  int v85; // [rsp+258h] [rbp+A8h] BYREF
-  int v86; // [rsp+260h] [rbp+B0h] BYREF
-  int v87; // [rsp+268h] [rbp+B8h] BYREF
+  unsigned int v59; // [rsp+148h] [rbp-68h] BYREF
+  int v60; // [rsp+14Ch] [rbp-64h] BYREF
+  BOOL v61; // [rsp+150h] [rbp-60h] BYREF
+  const char *v62; // [rsp+158h] [rbp-58h] BYREF
+  const char *v63; // [rsp+160h] [rbp-50h] BYREF
+  const char *v64; // [rsp+168h] [rbp-48h] BYREF
+  const char *v65; // [rsp+170h] [rbp-40h] BYREF
+  const char *v66; // [rsp+178h] [rbp-38h] BYREF
+  const char *v67; // [rsp+180h] [rbp-30h] BYREF
+  const char *v68; // [rsp+188h] [rbp-28h] BYREF
+  const char *v69; // [rsp+190h] [rbp-20h] BYREF
+  const char *v70; // [rsp+198h] [rbp-18h] BYREF
+  const char *v71; // [rsp+1A0h] [rbp-10h] BYREF
+  const char *v72; // [rsp+1A8h] [rbp-8h] BYREF
+  const char *v73; // [rsp+1B0h] [rbp+0h] BYREF
+  const char *v74; // [rsp+1B8h] [rbp+8h] BYREF
+  const char *v75; // [rsp+1C0h] [rbp+10h] BYREF
+  const char *v76; // [rsp+1C8h] [rbp+18h] BYREF
+  const char *v77; // [rsp+1D0h] [rbp+20h] BYREF
+  const char *v78; // [rsp+1D8h] [rbp+28h] BYREF
+  const char *v79; // [rsp+1E0h] [rbp+30h] BYREF
+  const char *v80; // [rsp+1E8h] [rbp+38h] BYREF
+  const char *v81; // [rsp+1F0h] [rbp+40h] BYREF
+  const char *v82; // [rsp+1F8h] [rbp+48h] BYREF
+  const char *v83; // [rsp+200h] [rbp+50h] BYREF
+  int v84; // [rsp+258h] [rbp+A8h] BYREF
+  int v85; // [rsp+260h] [rbp+B0h] BYREF
+  int v86; // [rsp+268h] [rbp+B8h] BYREF
 
   LOBYTE(v2) = InputTraceLogging::Enabled(2048, 0);
   v3 = 0;
@@ -119,171 +118,169 @@ char __fastcall InputTraceLogging::GestureTargeting::InteractionConfigurationUpd
       do
       {
         v2 = InputTraceLogging::Provider();
-        v6 = v2;
         if ( *(_DWORD *)v2 > 4u
           && (*((_DWORD *)v2 + 4) & 0x800LL) != 0
           && (*((_QWORD *)v2 + 3) & 0x800LL) == *((_QWORD *)v2 + 3) )
         {
-          v60 = v5;
-          v7 = *(unsigned int *)(v4 + 12LL * v5 + 8);
-          v86 = *(_DWORD *)(v4 + 12LL * v5 + 4);
-          v8 = *(_DWORD *)(a1 + 44);
-          v87 = *(_DWORD *)(v4 + 12LL * v5);
-          v9 = "StopInertia";
-          if ( (v7 & 0x20000000) == 0 )
+          v59 = v5;
+          v6 = *(_DWORD *)(v4 + 12LL * v5 + 8);
+          v85 = *(_DWORD *)(v4 + 12LL * v5 + 4);
+          v7 = *(_DWORD *)(a1 + 44);
+          v86 = *(_DWORD *)(v4 + 12LL * v5);
+          v8 = "StopInertia";
+          if ( (v6 & 0x20000000) == 0 )
+          {
+            v8 = word_180342B2C;
+          }
+          v70 = v8;
+          v9 = "DisableGestures";
+          if ( (v6 & 0x10000000) == 0 )
           {
             v9 = word_180342B2C;
           }
           v71 = v9;
-          v10 = "DisableGestures";
-          if ( (v7 & 0x10000000) == 0 )
+          v10 = "Wheel";
+          if ( (v6 & 0x8000) == 0 )
           {
             v10 = word_180342B2C;
           }
           v72 = v10;
-          v11 = "Wheel";
-          if ( (v7 & 0x8000) == 0 )
+          v11 = "Hover";
+          if ( (v6 & 0x400) == 0 )
           {
             v11 = word_180342B2C;
           }
           v73 = v11;
-          v12 = "Hover";
-          if ( (v7 & 0x400) == 0 )
+          v12 = "Eraser";
+          if ( (v6 & 0x200) == 0 )
           {
             v12 = word_180342B2C;
           }
           v74 = v12;
-          v13 = "Eraser";
-          if ( (v7 & 0x200) == 0 )
+          v13 = "Button";
+          if ( (v6 & 0x100) == 0 )
           {
             v13 = word_180342B2C;
           }
           v75 = v13;
-          v14 = "Button";
-          if ( (v7 & 0x100) == 0 )
+          v14 = "Hold";
+          if ( (v6 & 0x80u) == 0 )
           {
             v14 = word_180342B2C;
           }
           v76 = v14;
-          v15 = "Hold";
-          if ( (v7 & 0x80u) == 0LL )
+          v15 = "Tap";
+          if ( (v6 & 0x40) == 0 )
           {
             v15 = word_180342B2C;
           }
           v77 = v15;
-          v16 = "Tap";
-          if ( (v7 & 0x40) == 0 )
+          v16 = "Zoom-";
+          if ( (v6 & 0x20) == 0 )
           {
             v16 = word_180342B2C;
           }
           v78 = v16;
-          v17 = "Zoom-";
-          if ( (v7 & 0x20) == 0 )
+          v17 = "Zoom+";
+          if ( (v6 & 0x10) == 0 )
           {
             v17 = word_180342B2C;
           }
           v79 = v17;
-          v18 = "Zoom+";
-          if ( (v7 & 0x10) == 0 )
+          v18 = "PanY-";
+          if ( (v6 & 8) == 0 )
           {
             v18 = word_180342B2C;
           }
           v80 = v18;
-          v19 = "PanY-";
-          if ( (v7 & 8) == 0 )
+          v19 = "PanY+";
+          if ( (v6 & 4) == 0 )
           {
             v19 = word_180342B2C;
           }
           v81 = v19;
-          v20 = "PanY+";
-          if ( (v7 & 4) == 0 )
+          v20 = "PanX-";
+          if ( (v6 & 2) == 0 )
           {
             v20 = word_180342B2C;
           }
           v82 = v20;
-          v21 = "PanX-";
-          if ( (v7 & 2) == 0 )
+          v21 = "PanX+";
+          if ( (v6 & 1) == 0 )
           {
             v21 = word_180342B2C;
           }
           v83 = v21;
-          v22 = "PanX+";
-          if ( (v7 & 1) == 0 )
+          v60 = *(_DWORD *)(a1 + 48);
+          v22 = InputTraceLogging::InteractionInputTypeToString(v7);
+          v23 = *(_DWORD *)(a1 + 40);
+          v62 = v22;
+          updated = InputTraceLogging::InteractionConfigurationUpdateTypeToString(v23);
+          v25 = *(const struct CInteraction **)(a1 + 16);
+          v63 = updated;
+          if ( v25 )
           {
-            v22 = word_180342B2C;
-          }
-          v84 = v22;
-          v61 = *(_DWORD *)(a1 + 48);
-          v23 = InputTraceLogging::InteractionInputTypeToString(v8, v7, v6);
-          v24 = *(_DWORD *)(a1 + 40);
-          v63 = v23;
-          updated = InputTraceLogging::InteractionConfigurationUpdateTypeToString(v24);
-          v26 = *(const struct CInteraction **)(a1 + 16);
-          v64 = updated;
-          if ( v26 )
-          {
-            v27 = (const char *)*((_QWORD *)v26 + 214);
+            v26 = (const char *)*((_QWORD *)v25 + 214);
           }
           else
           {
-            v27 = 0LL;
+            v26 = 0LL;
           }
-          v65 = v27;
-          v62 = InputTraceLogging::InteractionHoverSource(v26);
-          v55 = InputTraceLogging::InteractionInputTransparency(v28);
-          v56 = InputTraceLogging::InteractionFurtherProcessingForInput(v29);
-          if ( v30 )
+          v64 = v26;
+          v61 = InputTraceLogging::InteractionHoverSource(v25);
+          v54 = InputTraceLogging::InteractionInputTransparency(v27);
+          v55 = InputTraceLogging::InteractionFurtherProcessingForInput(v28);
+          if ( v29 )
           {
-            v31 = *(_BYTE *)(v30 + 200) & 1;
+            v30 = *(_BYTE *)(v29 + 200) & 1;
           }
           else
           {
+            v30 = 0;
+          }
+          v56 = v30;
+          if ( v29 )
+          {
+            v84 = *(_DWORD *)(v29 + 196);
+            InputHandle = CInteraction::GetInputHandle((CInteraction *)v29);
+            v31 = *(_DWORD *)(v29 + 1720);
+          }
+          else
+          {
+            v84 = 0;
             v31 = 0;
-          }
-          v57 = v31;
-          if ( v30 )
-          {
-            v85 = *(_DWORD *)(v30 + 196);
-            InputHandle = CInteraction::GetInputHandle((CInteraction *)v30);
-            v32 = *(_DWORD *)(v30 + 1720);
-          }
-          else
-          {
-            v85 = 0;
-            v32 = 0;
             InputHandle = 0LL;
           }
-          v58 = v32;
-          v66 = InputTraceLogging::InteractionDefaultToString((const struct CInteraction *)v30);
-          v34 = InputTraceLogging::InteractionSourceTypeToString(v33);
-          v35 = *(_DWORD *)a1;
-          v67 = v34;
-          v68 = v36;
-          v69 = v36;
-          v70 = InputTraceLogging::MidManipulationUpdateTypeToString(v35);
+          v57 = v31;
+          v65 = InputTraceLogging::InteractionDefaultToString((const struct CInteraction *)v29);
+          v33 = InputTraceLogging::InteractionSourceTypeToString(v32);
+          v34 = *(_DWORD *)a1;
+          v66 = v33;
+          v67 = v35;
+          v68 = v35;
+          v69 = InputTraceLogging::MidManipulationUpdateTypeToString(v34);
           LOBYTE(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-                         v37,
+                         v36,
                          byte_18041607C,
+                         v36,
                          v37,
-                         v38,
-                         &v70,
-                         (__int64)&v69,
+                         &v69,
                          (__int64)&v68,
-                         &v67,
+                         (__int64)&v67,
                          &v66,
-                         (__int64)&v58,
-                         (__int64)&InputHandle,
-                         (__int64)&v85,
+                         &v65,
                          (__int64)&v57,
+                         (__int64)&InputHandle,
+                         (__int64)&v84,
                          (__int64)&v56,
                          (__int64)&v55,
-                         (__int64)&v62,
-                         (__int64)&v65,
-                         &v64,
-                         &v63,
+                         (__int64)&v54,
                          (__int64)&v61,
+                         (__int64)&v64,
+                         &v63,
+                         &v62,
                          (__int64)&v60,
-                         &v84,
+                         (__int64)&v59,
                          &v83,
                          &v82,
                          &v81,
@@ -297,8 +294,9 @@ char __fastcall InputTraceLogging::GestureTargeting::InteractionConfigurationUpd
                          &v73,
                          &v72,
                          &v71,
-                         (__int64)&v87,
-                         (__int64)&v86);
+                         &v70,
+                         (__int64)&v86,
+                         (__int64)&v85);
         }
         ++v5;
       }
@@ -312,74 +310,74 @@ char __fastcall InputTraceLogging::GestureTargeting::InteractionConfigurationUpd
         LOBYTE(v2) = tlgKeywordOn((__int64)v2, 2048LL);
         if ( (_BYTE)v2 )
         {
-          v86 = *(_DWORD *)(a1 + 48);
-          v39 = InputTraceLogging::InteractionInputTypeToString(*(_DWORD *)(a1 + 44));
-          v40 = *(_DWORD *)(a1 + 40);
-          v70 = v39;
-          v41 = InputTraceLogging::InteractionConfigurationUpdateTypeToString(v40);
-          v42 = *(const struct CInteraction **)(a1 + 16);
-          v69 = v41;
-          if ( v42 )
+          v85 = *(_DWORD *)(a1 + 48);
+          v38 = InputTraceLogging::InteractionInputTypeToString(*(_DWORD *)(a1 + 44));
+          v39 = *(_DWORD *)(a1 + 40);
+          v69 = v38;
+          v40 = InputTraceLogging::InteractionConfigurationUpdateTypeToString(v39);
+          v41 = *(const struct CInteraction **)(a1 + 16);
+          v68 = v40;
+          if ( v41 )
           {
-            v43 = (const char *)*((_QWORD *)v42 + 214);
+            v42 = (const char *)*((_QWORD *)v41 + 214);
           }
           else
           {
-            v43 = 0LL;
+            v42 = 0LL;
           }
-          v68 = v43;
-          v87 = InputTraceLogging::InteractionHoverSource(v42);
-          v58 = InputTraceLogging::InteractionInputTransparency(v44);
-          v57 = InputTraceLogging::InteractionFurtherProcessingForInput(v45);
-          if ( v46 )
+          v67 = v42;
+          v86 = InputTraceLogging::InteractionHoverSource(v41);
+          v57 = InputTraceLogging::InteractionInputTransparency(v43);
+          v56 = InputTraceLogging::InteractionFurtherProcessingForInput(v44);
+          if ( v45 )
           {
-            v47 = *(_BYTE *)(v46 + 200) & 1;
-          }
-          else
-          {
-            v47 = 0;
-          }
-          v56 = v47;
-          if ( v46 )
-          {
-            v85 = *(_DWORD *)(v46 + 196);
-            InputHandle = CInteraction::GetInputHandle((CInteraction *)v46);
-            v3 = *(_DWORD *)(v46 + 1720);
+            v46 = *(_BYTE *)(v45 + 200) & 1;
           }
           else
           {
-            v85 = 0;
+            v46 = 0;
+          }
+          v55 = v46;
+          if ( v45 )
+          {
+            v84 = *(_DWORD *)(v45 + 196);
+            InputHandle = CInteraction::GetInputHandle((CInteraction *)v45);
+            v3 = *(_DWORD *)(v45 + 1720);
+          }
+          else
+          {
+            v84 = 0;
             InputHandle = 0LL;
           }
-          v55 = v3;
-          v67 = InputTraceLogging::InteractionDefaultToString((const struct CInteraction *)v46);
-          v49 = InputTraceLogging::InteractionSourceTypeToString(v48);
-          v50 = *(_DWORD *)a1;
-          v66 = v49;
-          v65 = v51;
-          v64 = v51;
-          v63 = InputTraceLogging::MidManipulationUpdateTypeToString(v50);
+          v54 = v3;
+          v66 = InputTraceLogging::InteractionDefaultToString((const struct CInteraction *)v45);
+          v48 = InputTraceLogging::InteractionSourceTypeToString(v47);
+          v49 = *(_DWORD *)a1;
+          v65 = v48;
+          v64 = v50;
+          v63 = v50;
+          v62 = InputTraceLogging::MidManipulationUpdateTypeToString(v49);
           LOBYTE(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
-                         v52,
+                         v51,
                          byte_180415F5B,
+                         v51,
                          v52,
-                         v53,
-                         &v63,
+                         &v62,
+                         (__int64)&v63,
                          (__int64)&v64,
-                         (__int64)&v65,
+                         &v65,
                          &v66,
-                         &v67,
-                         (__int64)&v55,
+                         (__int64)&v54,
                          (__int64)&InputHandle,
-                         (__int64)&v85,
+                         (__int64)&v84,
+                         (__int64)&v55,
                          (__int64)&v56,
                          (__int64)&v57,
-                         (__int64)&v58,
-                         (__int64)&v87,
-                         (__int64)&v68,
+                         (__int64)&v86,
+                         (__int64)&v67,
+                         &v68,
                          &v69,
-                         &v70,
-                         (__int64)&v86);
+                         (__int64)&v85);
         }
       }
     }

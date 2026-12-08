@@ -33,63 +33,48 @@ void __fastcall xxxRedrawHungWindow(struct tagWND *a1, __int64 a2)
   unsigned __int64 RectRgnIndirect; // rdi
   __int64 v11; // rdx
   __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
   HDC DCEx; // rax
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // rcx
-  Gre::Base *v20; // r14
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  Gre::Base *v16; // r14
   __int64 UserSessionState; // rax
-  __int16 v22; // r8
-  HDC v23; // rdx
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
+  __int16 v18; // r8
+  HDC v19; // rdx
+  __int64 v20; // rdx
+  __int64 v21; // rcx
+  __int64 v22; // rax
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // rax
+  int v26; // eax
+  __int64 v27; // rcx
   __int64 v28; // rax
-  __int64 v29; // rdx
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  __int64 v32; // r9
-  __int64 v33; // rax
-  int v34; // eax
-  __int64 v35; // rcx
-  __int64 v36; // rax
   struct tagWND *i; // r14
-  __int64 v38; // r8
-  int v39; // ebx
-  __int64 v40; // rdx
-  __int64 v41; // r8
-  __int64 v42; // r9
-  DWORD v43; // r8d
-  HDC v44; // r14
-  __int64 v45; // r9
-  __int64 v46; // r8
-  RECT v47; // xmm0
-  int v48; // edx
-  int v49; // ecx
-  __int64 v50; // rdx
-  __int64 v51; // rcx
-  unsigned __int64 v52; // rbx
+  __int64 v30; // r8
+  int v31; // ebx
+  __int64 v32; // rdx
+  DWORD v33; // r8d
+  HDC v34; // r14
+  __int64 v35; // r8
+  RECT v36; // xmm0
+  int v37; // edx
+  int v38; // ecx
+  __int64 v39; // rdx
+  __int64 v40; // rcx
+  unsigned __int64 v41; // rbx
   int ObjectOwner; // edi
-  __int64 v54; // rdx
-  __int64 v55; // rcx
+  __int64 v43; // rdx
+  __int64 v44; // rcx
   unsigned int BrushColor; // ebx
-  __int64 v57; // r8
-  __int64 v58; // r9
-  __int64 v59; // rax
-  __int64 v60; // rax
-  __int64 v61; // rdx
-  __int64 v62; // rcx
-  __int64 v63; // r8
-  __int64 v64; // r9
-  HDC v65; // rdx
-  __int64 v66; // rdx
-  HRGN v67; // [rsp+20h] [rbp-50h] BYREF
+  __int64 v46; // rax
+  __int64 v47; // rax
+  __int64 v48; // rdx
+  __int64 v49; // rcx
+  HDC v50; // rdx
+  __int64 v51; // rdx
+  HRGN v52; // [rsp+20h] [rbp-50h] BYREF
   tagRECT rcDst; // [rsp+28h] [rbp-48h] BYREF
-  _BYTE v69[16]; // [rsp+38h] [rbp-38h] BYREF
+  _BYTE v54[16]; // [rsp+38h] [rbp-38h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+48h] [rbp-28h] BYREF
   RECT rcSrc1; // [rsp+58h] [rbp-18h] BYREF
 
@@ -99,7 +84,7 @@ void __fastcall xxxRedrawHungWindow(struct tagWND *a1, __int64 a2)
     v5 = **(_QWORD **)(*((_QWORD *)PtiCurrent() + 61) + 8LL);
     if ( (*(_DWORD *)(v5 + 64) & 1) != 0 )
     {
-      LODWORD(v67) = 0x20000;
+      LODWORD(v52) = 0x20000;
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1985);
     }
   }
@@ -139,26 +124,26 @@ LABEL_15:
       return;
     }
     Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)a1);
-    if ( !IsInsideUserApiHook(v12, v11, v13, v14) )
+    if ( !IsInsideUserApiHook(v12, v11) )
     {
       DCEx = _GetDCEx((HWND)a1, (HRGN)RectRgnIndirect, 0x50481u);
-      v19 = *((_QWORD *)a1 + 5);
-      v20 = (Gre::Base *)DCEx;
-      if ( (*(_BYTE *)(v19 + 16) & 0x40) == 0
-        || (UserSessionState = W32GetUserSessionState(v19, v16, v17, v18),
-            v22 = 8193,
+      v15 = *((_QWORD *)a1 + 5);
+      v16 = (Gre::Base *)DCEx;
+      if ( (*(_BYTE *)(v15 + 16) & 0x40) == 0
+        || (UserSessionState = W32GetUserSessionState(v15, v14),
+            v18 = 8193,
             *(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL) != *(_QWORD *)(UserSessionState + 20056)) )
       {
-        v22 = 0x2000;
+        v18 = 0x2000;
       }
-      xxxDrawWindowFrame(a1, v20, v22);
-      _ReleaseDC((HWND)v20, v23);
+      xxxDrawWindowFrame(a1, v16, v18);
+      _ReleaseDC((HWND)v16, v19);
     }
     xxxInternalInvalidate(a1, (HRGN)RectRgnIndirect, 0x485u);
     rcSrc1 = *(RECT *)(*((_QWORD *)a1 + 5) + 88LL);
     xxxCalcClientRect(a1, &rcSrc1, 1);
-    v28 = W32GetUserSessionState(v25, v24, v26, v27);
-    SetRectRgnIndirect(*(_QWORD *)(v28 + 64496), (__int64)&rcSrc1);
+    v22 = W32GetUserSessionState(v21, v20);
+    SetRectRgnIndirect(*(_QWORD *)(v22 + 64496), (__int64)&rcSrc1);
     if ( RectRgnIndirect <= 1 )
     {
       if ( !RectRgnIndirect )
@@ -168,69 +153,69 @@ LABEL_15:
     }
     else
     {
-      v33 = W32GetUserSessionState(v30, v29, v31, v32);
-      v34 = GreCombineRgn(RectRgnIndirect, RectRgnIndirect, *(_QWORD *)(v33 + 64496), 1LL);
-      if ( v34 )
+      v25 = W32GetUserSessionState(v24, v23);
+      v26 = GreCombineRgn(RectRgnIndirect, RectRgnIndirect, *(_QWORD *)(v25 + 64496), 1LL);
+      if ( v26 )
       {
-        if ( v34 == 1 )
+        if ( v26 == 1 )
         {
           GreDeleteObject(RectRgnIndirect);
           RectRgnIndirect = 0LL;
 LABEL_44:
-          v43 = (4 * (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 4)) | 0x8B;
+          v33 = (4 * (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 4)) | 0x8B;
           if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 2) == 0 )
           {
-            v43 = (4 * (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 4)) | 0x83;
+            v33 = (4 * (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 4)) | 0x83;
           }
-          v44 = _GetDCEx((HWND)a1, (HRGN)RectRgnIndirect, v43);
-          GreWatchVisRgnChange((__int64)v44, 1);
-          v46 = *((_QWORD *)a1 + 5);
-          rcSrc1 = *(RECT *)(v46 + 88);
-          v47 = rcSrc1;
-          v48 = *(_DWORD *)(v46 + 92);
-          v49 = -*(_DWORD *)(v46 + 88);
-          rcSrc1.right -= *(_DWORD *)(v46 + 88);
-          v50 = (unsigned int)-v48;
-          rcSrc1.bottom += v50;
-          rcSrc1.top += v50;
-          rcSrc1.left = v49 + _mm_cvtsi128_si32((__m128i)v47);
-          v51 = *(_QWORD *)(*((_QWORD *)a1 + 17) + 8LL);
-          v52 = *(_QWORD *)(v51 + 72);
-          if ( v52 )
+          v34 = _GetDCEx((HWND)a1, (HRGN)RectRgnIndirect, v33);
+          GreWatchVisRgnChange((__int64)v34, 1);
+          v35 = *((_QWORD *)a1 + 5);
+          rcSrc1 = *(RECT *)(v35 + 88);
+          v36 = rcSrc1;
+          v37 = *(_DWORD *)(v35 + 92);
+          v38 = -*(_DWORD *)(v35 + 88);
+          rcSrc1.right -= *(_DWORD *)(v35 + 88);
+          v39 = (unsigned int)-v37;
+          rcSrc1.bottom += v39;
+          rcSrc1.top += v39;
+          rcSrc1.left = v38 + _mm_cvtsi128_si32((__m128i)v36);
+          v40 = *(_QWORD *)(*((_QWORD *)a1 + 17) + 8LL);
+          v41 = *(_QWORD *)(v40 + 72);
+          if ( v41 )
           {
-            if ( v52 <= 0x1F )
+            if ( v41 <= 0x1F )
             {
-              v52 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v51, v50, v46, v45) + 21040) + 8 * v52 + 4688);
+              v41 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v40, v39) + 21040) + 8 * v41 + 4688);
             }
           }
-          else if ( (*(_BYTE *)(v46 + 18) & 1) != 0 )
+          else if ( (*(_BYTE *)(v35 + 18) & 1) != 0 )
           {
-            v52 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v51, v50, v46, v45) + 21040) + 4816LL);
+            v41 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v40, v39) + 21040) + 4816LL);
           }
           else
           {
-            v52 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v51, v50, v46, v45) + 21040) + 4736LL);
+            v41 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v40, v39) + 21040) + 4736LL);
           }
-          ObjectOwner = GreGetObjectOwner(v52, 16LL);
+          ObjectOwner = GreGetObjectOwner(v41, 16LL);
           if ( ObjectOwner && ObjectOwner != (unsigned int)PsGetCurrentProcessId() )
           {
-            BrushColor = GreGetBrushColor(v52);
+            BrushColor = GreGetBrushColor(v41);
             if ( BrushColor == -1 )
             {
-              v59 = W32GetUserSessionState(v55, v54, v57, v58);
-              BrushColor = GreGetBrushColor(*(_QWORD *)(*(_QWORD *)(v59 + 21040) + 4736LL));
+              v46 = W32GetUserSessionState(v44, v43);
+              BrushColor = GreGetBrushColor(*(_QWORD *)(*(_QWORD *)(v46 + 21040) + 4736LL));
             }
-            v60 = W32GetUserSessionState(v55, v54, v57, v58);
-            GreSetSolidBrush(*(_QWORD *)(v60 + 44200), BrushColor);
-            v52 = *(_QWORD *)(W32GetUserSessionState(v62, v61, v63, v64) + 44200);
+            v47 = W32GetUserSessionState(v44, v43);
+            GreSetSolidBrush(*(_QWORD *)(v47 + 44200), BrushColor);
+            v41 = *(_QWORD *)(W32GetUserSessionState(v49, v48) + 44200);
           }
-          FillRect(v44, &rcSrc1, (HBRUSH)v52);
-          GreWatchVisRgnChange((__int64)v44, 0);
-          _ReleaseDC((HWND)v44, v65);
+          FillRect(v34, &rcSrc1, (HBRUSH)v41);
+          GreWatchVisRgnChange((__int64)v34, 0);
+          _ReleaseDC((HWND)v34, v50);
           SetOrClrWF(1, a1, 0x108u, 1);
           SetOrClrWF(1, a1, 0x102u, 1);
           SetOrClrWF(1, a1, 0x120u, 1);
-          Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v66);
+          Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v51);
           return;
         }
       }
@@ -240,38 +225,38 @@ LABEL_44:
         RectRgnIndirect = 1LL;
       }
     }
-    v35 = *((_QWORD *)a1 + 5);
-    if ( (*(_BYTE *)(v35 + 31) & 2) != 0 )
+    v27 = *((_QWORD *)a1 + 5);
+    if ( (*(_BYTE *)(v27 + 31) & 2) != 0 )
     {
       goto LABEL_44;
     }
-    v36 = *(_QWORD *)(v35 + 136);
+    v28 = *(_QWORD *)(v27 + 136);
     rcDst = 0LL;
-    if ( v36 != 1 )
+    if ( v28 != 1 )
     {
-      if ( (unsigned int)GreGetRgnBox(v36, (__int64)&rcSrc1) )
+      if ( (unsigned int)GreGetRgnBox(v28, (__int64)&rcSrc1) )
       {
         goto LABEL_35;
       }
-      v35 = *((_QWORD *)a1 + 5);
+      v27 = *((_QWORD *)a1 + 5);
     }
-    rcSrc1 = *(RECT *)(v35 + 88);
+    rcSrc1 = *(RECT *)(v27 + 88);
 LABEL_35:
     for ( i = (struct tagWND *)*((_QWORD *)a1 + 14); i; i = (struct tagWND *)*((_QWORD *)i + 11) )
     {
-      v38 = *((_QWORD *)i + 5);
-      if ( (*(_BYTE *)(v38 + 31) & 0x10) != 0 && ((*(_BYTE *)(v38 + 20) & 4) != 0 || !*(_QWORD *)(v38 + 136)) )
+      v30 = *((_QWORD *)i + 5);
+      if ( (*(_BYTE *)(v30 + 31) & 0x10) != 0 && ((*(_BYTE *)(v30 + 20) & 4) != 0 || !*(_QWORD *)(v30 + 136)) )
       {
-        if ( IntersectRect(&rcDst, &rcSrc1, (const RECT *)(v38 + 88)) )
+        if ( IntersectRect(&rcDst, &rcSrc1, (const RECT *)(v30 + 88)) )
         {
-          v67 = (HRGN)RectRgnIndirect;
-          v39 = PhysicalToLogicalInPlaceRgn(i, (__int64 *)&v67);
-          AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v69, v40, v41, v42);
-          xxxInternalInvalidate(i, v67, 0x485u);
-          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v69);
-          if ( v39 )
+          v52 = (HRGN)RectRgnIndirect;
+          v31 = PhysicalToLogicalInPlaceRgn(i, (__int64 *)&v52);
+          AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v54, v32);
+          xxxInternalInvalidate(i, v52, 0x485u);
+          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v54);
+          if ( v31 )
           {
-            GreDeleteObject((__int64)v67);
+            GreDeleteObject((__int64)v52);
           }
         }
       }

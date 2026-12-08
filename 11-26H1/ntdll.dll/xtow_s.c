@@ -20,12 +20,13 @@ __int64 __fastcall xtow_s(unsigned int a1, __int16 *a2, unsigned __int64 a3, uns
 
   if ( !a2 || !a3 )
   {
-    goto LABEL_20;
+    goto LABEL_19;
   }
   *a2 = 0;
   if ( a3 <= (unsigned __int64)(a5 != 0) + 1 )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+LABEL_4:
+    invalid_parameter();
     return 34LL;
   }
   if ( a4 - 2 <= 0x22 )
@@ -66,8 +67,7 @@ __int64 __fastcall xtow_s(unsigned int a1, __int16 *a2, unsigned __int64 a3, uns
     if ( v10 >= a3 )
     {
       *a2 = 0;
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
-      return 34LL;
+      goto LABEL_4;
     }
     *v12 = 0;
     do
@@ -81,8 +81,8 @@ __int64 __fastcall xtow_s(unsigned int a1, __int16 *a2, unsigned __int64 a3, uns
   }
   else
   {
-LABEL_20:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+LABEL_19:
+    invalid_parameter();
     return 22LL;
   }
 }

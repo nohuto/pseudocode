@@ -45,7 +45,7 @@ char __fastcall CcAsyncReadWorkerThread(__int64 *StartContext)
     *(_DWORD *)(v7 + 4LL * *((unsigned int *)StartContext + 10)) = 0;
     CcAsyncReadWorker(StartContext);
     *(_DWORD *)(v7 + 4LL * *((unsigned int *)StartContext + 10)) = -1;
-    v9 = KeAbPreAcquire((__int64)v6, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)v6, 0LL);
     v10 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
     {

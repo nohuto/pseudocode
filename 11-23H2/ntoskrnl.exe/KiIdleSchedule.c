@@ -14,93 +14,91 @@
 
 __int64 **__fastcall KiIdleSchedule(__int64 a1)
 {
-  __int64 v2; // r9
-  __int64 v3; // rdx
+  __int64 v2; // rdx
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
-  __int64 **v6; // rax
-  __int64 **v7; // rdi
-  __int64 v8; // rdx
-  struct _KPRCB *v9; // rcx
-  signed __int32 *v10; // r8
-  signed __int32 v12; // eax
-  signed __int32 v13; // ett
-  signed __int32 v14; // eax
-  signed __int32 v15; // ett
-  __int64 v16; // [rsp+30h] [rbp+8h] BYREF
+  __int64 **v5; // rax
+  __int64 **v6; // rdi
+  __int64 v7; // rdx
+  struct _KPRCB *v8; // rcx
+  signed __int32 *v9; // r8
+  signed __int32 v11; // eax
+  signed __int32 v12; // ett
+  signed __int32 v13; // eax
+  signed __int32 v14; // ett
+  __int64 v15; // [rsp+30h] [rbp+8h] BYREF
 
-  v16 = 0LL;
-  KiAcquirePrcbLocksForIsolationUnit(a1, 0, &v16);
+  v15 = 0LL;
+  KiAcquirePrcbLocksForIsolationUnit(a1, 0, &v15);
   *(_BYTE *)(a1 + 13243) = 0;
-  v3 = *(_QWORD *)(a1 + 24);
-  if ( *(_QWORD *)(a1 + 16) == v3 )
+  v2 = *(_QWORD *)(a1 + 24);
+  if ( *(_QWORD *)(a1 + 16) == v2 )
   {
     *(_QWORD *)(a1 + 16) = 0LL;
   }
   _disable();
-  LOBYTE(v2) = 1;
-  KiEndThreadCycleAccumulation(a1, v3, 0LL, v2);
+  KiEndThreadCycleAccumulation(a1, v2, 0LL);
   CurrentPrcb = KeGetCurrentPrcb();
   SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
   if ( SchedulerAssist )
   {
     _m_prefetchw(SchedulerAssist);
-    v12 = *SchedulerAssist;
+    v11 = *SchedulerAssist;
     do
     {
-      v13 = v12;
-      v12 = _InterlockedCompareExchange(SchedulerAssist, v12 & 0xFFDFFFFF, v12);
+      v12 = v11;
+      v11 = _InterlockedCompareExchange(SchedulerAssist, v11 & 0xFFDFFFFF, v11);
     }
-    while ( v13 != v12 );
-    if ( (v12 & 0x200000) != 0 )
+    while ( v12 != v11 );
+    if ( (v11 & 0x200000) != 0 )
     {
       KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
     }
   }
   _enable();
-  v6 = KiSearchForNewThread(a1, 1, &v16);
-  v7 = v6;
-  if ( !v6 )
+  v5 = KiSearchForNewThread(a1, 1, &v15);
+  v6 = v5;
+  if ( !v5 )
   {
     goto LABEL_5;
   }
   *(_QWORD *)(a1 + 16) = 0LL;
-  *(_QWORD *)(a1 + 8) = v6;
-  if ( *((_BYTE *)v6 + 388) == 1 )
+  *(_QWORD *)(a1 + 8) = v5;
+  if ( *((_BYTE *)v5 + 388) == 1 )
   {
-    *((_DWORD *)v6 + 33) = *((_DWORD *)v6 + 33) - *((_DWORD *)v6 + 109) + SharedUserData.TickCount.LowPart;
+    *((_DWORD *)v5 + 33) = *((_DWORD *)v5 + 33) - *((_DWORD *)v5 + 109) + SharedUserData.TickCount.LowPart;
   }
-  *((_BYTE *)v6 + 388) = 2;
-  KiReleasePrcbLocksForIsolationUnit(&v16);
-  if ( v7 == *(__int64 ***)(a1 + 24) )
+  *((_BYTE *)v5 + 388) = 2;
+  KiReleasePrcbLocksForIsolationUnit(&v15);
+  if ( v6 == *(__int64 ***)(a1 + 24) )
   {
-    v7 = 0LL;
+    v6 = 0LL;
 LABEL_5:
     if ( KeHeteroSystem && !KeHeteroSystemVirtual )
     {
       KiSendHeteroRescheduleIntRequest((_QWORD *)a1);
     }
-    v8 = *(_QWORD *)(a1 + 24);
+    v7 = *(_QWORD *)(a1 + 24);
     _disable();
-    KiStartThreadCycleAccumulation(a1, v8, 1);
-    v9 = KeGetCurrentPrcb();
-    v10 = (signed __int32 *)v9->SchedulerAssist;
-    if ( v10 )
+    KiStartThreadCycleAccumulation(a1, v7, 1);
+    v8 = KeGetCurrentPrcb();
+    v9 = (signed __int32 *)v8->SchedulerAssist;
+    if ( v9 )
     {
-      _m_prefetchw(v10);
-      v14 = *v10;
+      _m_prefetchw(v9);
+      v13 = *v9;
       do
       {
-        v15 = v14;
-        v14 = _InterlockedCompareExchange(v10, v14 & 0xFFDFFFFF, v14);
+        v14 = v13;
+        v13 = _InterlockedCompareExchange(v9, v13 & 0xFFDFFFFF, v13);
       }
-      while ( v15 != v14 );
-      if ( (v14 & 0x200000) != 0 )
+      while ( v14 != v13 );
+      if ( (v13 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick((__int64)v9);
+        KiRemoveSystemWorkPriorityKick((__int64)v8);
       }
     }
     _enable();
   }
-  return v7;
+  return v6;
 }

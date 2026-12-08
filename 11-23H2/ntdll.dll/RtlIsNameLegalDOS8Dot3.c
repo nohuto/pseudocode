@@ -14,7 +14,6 @@ BOOLEAN __stdcall RtlIsNameLegalDOS8Dot3(PUNICODE_STRING Name, POEM_STRING OemNa
   BOOLEAN v5; // si
   bool v6; // r15
   __int64 v7; // r14
-  POEM_STRING v8; // rbx
   __int64 v9; // rdx
   const UNICODE_STRING *v10; // rcx
   unsigned int Length; // ecx
@@ -32,8 +31,7 @@ BOOLEAN __stdcall RtlIsNameLegalDOS8Dot3(PUNICODE_STRING Name, POEM_STRING OemNa
   v5 = 0;
   v6 = 0;
   v7 = 0LL;
-  v8 = OemName;
-  if ( !(unsigned __int8)RtlpIsUtf8Process(Name, OemName, (_DWORD)NameContainsSpaces) )
+  if ( !RtlpIsUtf8Process() )
   {
     _InterlockedOr(v18, 0);
     v7 = qword_1801847F8;
@@ -47,20 +45,20 @@ BOOLEAN __stdcall RtlIsNameLegalDOS8Dot3(PUNICODE_STRING Name, POEM_STRING OemNa
   {
     v19 = 786432;
     v20 = &v21;
-    v8 = (POEM_STRING)&v19;
+    OemName = (POEM_STRING)&v19;
   }
-  if ( RtlUpcaseUnicodeStringToCountedOemString(v8, v10, 0) < 0 )
+  if ( RtlUpcaseUnicodeStringToCountedOemString(OemName, v10, 0) < 0 )
   {
     return 0;
   }
-  Length = v8->Length;
+  Length = OemName->Length;
   if ( (_WORD)Length != 1 )
   {
     if ( Length != 2 )
     {
       goto LABEL_9;
     }
-    Buffer = v8->Buffer;
+    Buffer = OemName->Buffer;
     if ( *Buffer != 46 || Buffer[1] != 46 )
     {
       goto LABEL_9;
@@ -72,17 +70,17 @@ LABEL_20:
     }
     return 1;
   }
-  if ( *v8->Buffer == 46 )
+  if ( *OemName->Buffer == 46 )
   {
     goto LABEL_20;
   }
 LABEL_9:
   v12 = 0;
-  if ( !v8->Length )
+  if ( !OemName->Length )
   {
     goto LABEL_38;
   }
-  v13 = v8->Buffer;
+  v13 = OemName->Buffer;
   do
   {
     v14 = (unsigned __int8)v13[v12];

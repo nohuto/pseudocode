@@ -32,58 +32,55 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::ShareTheme(
   __int64 (__fastcall *v5)(__int64, __int64 *); // rdi
   int v6; // eax
   HSTRING v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rbx
-  int v12; // edi
-  int v13; // eax
-  __int64 v14; // rdx
-  __int64 v15; // rbx
-  __int64 (__fastcall *v16)(__int64, HSTRING, __int64, _BYTE *); // rsi
-  __int64 v17; // rdi
-  HSTRING *v18; // rax
-  __int64 v19; // rbx
-  __int64 (__fastcall *v20)(__int64, HSTRING); // rdi
-  __int64 v21; // rbx
-  __int64 (__fastcall *v22)(__int64, HSTRING); // rdi
-  __int64 v23; // rbx
-  __int64 (__fastcall *v24)(__int64, HSTRING); // rdi
-  __int64 v25; // rbx
-  __int64 (__fastcall *v26)(__int64, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)); // rdi
+  __int64 v8; // rbx
+  int v9; // edi
+  int v10; // eax
+  __int64 v11; // rdx
+  __int64 v12; // rbx
+  __int64 (__fastcall *v13)(__int64, HSTRING, __int64, _BYTE *); // rsi
+  __int64 v14; // rdi
+  HSTRING *v15; // rax
+  __int64 v16; // rbx
+  __int64 (__fastcall *v17)(__int64, HSTRING); // rdi
+  __int64 v18; // rbx
+  __int64 (__fastcall *v19)(__int64, HSTRING); // rdi
+  __int64 v20; // rbx
+  __int64 (__fastcall *v21)(__int64, HSTRING); // rdi
+  __int64 v22; // rbx
+  __int64 (__fastcall *v23)(__int64, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)); // rdi
+  int v24; // eax
+  __int64 (__fastcall ***v25)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 v26; // r8
   int v27; // eax
-  __int64 (__fastcall ***v28)(_QWORD, GUID *, __int64 *); // rdi
-  __int64 v29; // r8
-  int v30; // eax
-  __int64 v31; // rdx
-  __int64 v32; // rdi
-  __int64 (__fastcall *v33)(__int64, _QWORD, PCWSTR, _QWORD); // rbx
+  __int64 v28; // rdx
+  __int64 v29; // rdi
+  __int64 (__fastcall *v30)(__int64, _QWORD, PCWSTR, _QWORD); // rbx
   PCWSTR StringRawBuffer; // rax
-  __int64 v36; // [rsp+38h] [rbp-19h] BYREF
-  __int64 v37; // [rsp+40h] [rbp-11h] BYREF
-  __int64 (__fastcall ***v38)(_QWORD, GUID *, __int64 *); // [rsp+48h] [rbp-9h] BYREF
-  __int64 (__fastcall ***v39)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-1h] BYREF
-  __int64 v40; // [rsp+58h] [rbp+7h] BYREF
-  HSTRING v41; // [rsp+60h] [rbp+Fh] BYREF
-  _BYTE v42[4]; // [rsp+68h] [rbp+17h] BYREF
-  unsigned __int16 v43; // [rsp+6Ch] [rbp+1Bh] BYREF
-  __int64 v44; // [rsp+70h] [rbp+1Fh] BYREF
+  __int64 v33; // [rsp+38h] [rbp-19h] BYREF
+  __int64 v34; // [rsp+40h] [rbp-11h] BYREF
+  __int64 (__fastcall ***v35)(_QWORD, GUID *, __int64 *); // [rsp+48h] [rbp-9h] BYREF
+  __int64 (__fastcall ***v36)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-1h] BYREF
+  __int64 v37; // [rsp+58h] [rbp+7h] BYREF
+  HSTRING v38; // [rsp+60h] [rbp+Fh] BYREF
+  _BYTE v39[4]; // [rsp+68h] [rbp+17h] BYREF
+  unsigned __int16 v40; // [rsp+6Ch] [rbp+1Bh] BYREF
+  __int64 v41; // [rsp+70h] [rbp+1Fh] BYREF
   HSTRING string; // [rsp+78h] [rbp+27h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+80h] [rbp+2Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B0h] [rbp+5Fh]
 
-  v40 = 0LL;
+  v37 = 0LL;
   v1 = *Windows::Internal::StringReference::StringReference(&string, L"Windows.Storage.Pickers.FileSavePicker");
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
-  v2 = Windows::Foundation::ActivateInstance<Windows::Storage::Pickers::IFileSavePicker>((__int64)v1, &v40);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v37);
+  v2 = Windows::Foundation::ActivateInstance<Windows::Storage::Pickers::IFileSavePicker>((__int64)v1, &v37);
   v3 = v2;
   if ( v2 >= 0 )
   {
-    v37 = 0LL;
-    v4 = v40;
-    v5 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v40 + 96LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v37);
-    v6 = v5(v4, &v37);
+    v34 = 0LL;
+    v4 = v37;
+    v5 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v37 + 96LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
+    v6 = v5(v4, &v34);
     v3 = v6;
     if ( v6 < 0 )
     {
@@ -93,153 +90,149 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::ShareTheme(
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
         (const char *)(unsigned int)v6);
 LABEL_5:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v37);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
       goto LABEL_47;
     }
-    v36 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v36);
-    v36 = 0LL;
+    v33 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v33);
+    v33 = 0LL;
     v7 = (HSTRING)operator new(136LL, (const struct std::nothrow_t *)&std::nothrow);
-    v41 = v7;
-    v11 = 0LL;
+    v38 = v7;
+    v8 = 0LL;
     if ( v7 )
     {
-      v11 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>(
-              (__int64)v7,
-              v8,
-              v9,
-              v10);
-      v41 = 0LL;
+      v8 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>((__int64)v7);
+      v38 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v41);
-    if ( v11 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v38);
+    if ( v8 )
     {
-      v36 = v11;
-      v12 = 0;
+      v33 = v8;
+      v9 = 0;
     }
     else
     {
-      v12 = -2147024882;
-      v11 = v36;
+      v9 = -2147024882;
+      v8 = v33;
     }
-    if ( v12 < 0 )
+    if ( v9 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         487LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
-        (const char *)(unsigned int)v12);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v36);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v37);
-      v3 = v12;
+        (const char *)(unsigned int)v9);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v33);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
+      v3 = v9;
       goto LABEL_47;
     }
     Windows::Internal::StringReference::_ConstructorHelper(
       (Windows::Internal::StringReference *)&string,
       L".deskthemepack");
-    v13 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>::InsertAtInternal(
-            v11,
+    v10 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>::InsertAtInternal(
+            v8,
             0,
             string,
             1);
-    v3 = v13;
-    if ( v13 < 0 )
+    v3 = v10;
+    if ( v10 < 0 )
     {
-      v14 = 488LL;
+      v11 = 488LL;
 LABEL_15:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v14,
+        v11,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
-        (const char *)(unsigned int)v13);
+        (const char *)(unsigned int)v10);
 LABEL_16:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v36);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v33);
       goto LABEL_5;
     }
-    v15 = v37;
-    v16 = *(__int64 (__fastcall **)(__int64, HSTRING, __int64, _BYTE *))(*(_QWORD *)v37 + 80LL);
-    v17 = v36;
-    v18 = Windows::Internal::StringReference::StringReference(&string, L"deskthemepack");
-    v13 = v16(v15, *v18, v17, v42);
-    v3 = v13;
-    if ( v13 < 0 )
+    v12 = v34;
+    v13 = *(__int64 (__fastcall **)(__int64, HSTRING, __int64, _BYTE *))(*(_QWORD *)v34 + 80LL);
+    v14 = v33;
+    v15 = Windows::Internal::StringReference::StringReference(&string, L"deskthemepack");
+    v10 = v13(v12, *v15, v14, v39);
+    v3 = v10;
+    if ( v10 < 0 )
     {
-      v14 = 490LL;
+      v11 = 490LL;
       goto LABEL_15;
     }
-    v43 = 0;
-    v19 = v40;
-    v20 = *(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v40 + 144LL);
-    Windows::Internal::StringReference::_ConstructorHelper((Windows::Internal::StringReference *)&string, &v43);
-    v13 = v20(v19, string);
-    v3 = v13;
-    if ( v13 < 0 )
+    v40 = 0;
+    v16 = v37;
+    v17 = *(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v37 + 144LL);
+    Windows::Internal::StringReference::_ConstructorHelper((Windows::Internal::StringReference *)&string, &v40);
+    v10 = v17(v16, string);
+    v3 = v10;
+    if ( v10 < 0 )
     {
-      v14 = 493LL;
+      v11 = 493LL;
       goto LABEL_15;
     }
-    v21 = v40;
-    v22 = *(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v40 + 112LL);
+    v18 = v37;
+    v19 = *(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v37 + 112LL);
     Windows::Internal::StringReference::_ConstructorHelper(
       (Windows::Internal::StringReference *)&string,
       L".deskthemepack");
-    v13 = v22(v21, string);
-    v3 = v13;
-    if ( v13 < 0 )
+    v10 = v19(v18, string);
+    v3 = v10;
+    if ( v10 < 0 )
     {
-      v14 = 495LL;
+      v11 = 495LL;
       goto LABEL_15;
     }
-    v13 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v40 + 72LL))(v40, 0LL);
-    v3 = v13;
-    if ( v13 < 0 )
+    v10 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v37 + 72LL))(v37, 0LL);
+    v3 = v10;
+    if ( v10 < 0 )
     {
-      v14 = 496LL;
+      v11 = 496LL;
       goto LABEL_15;
     }
-    v23 = v40;
-    v24 = *(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v40 + 56LL);
+    v20 = v37;
+    v21 = *(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v37 + 56LL);
     if ( WindowsCreateStringReference(L"SettingsThemeSavingDialog", 0x19u, &hstringHeader, &string) < 0 )
     {
       RaiseException(0xC000000D, 1u, 0, 0LL);
     }
-    v13 = v24(v23, string);
-    v3 = v13;
-    if ( v13 < 0 )
+    v10 = v21(v20, string);
+    v3 = v10;
+    if ( v10 < 0 )
     {
-      v14 = 498LL;
+      v11 = 498LL;
       goto LABEL_15;
     }
-    v39 = 0LL;
-    v25 = v40;
-    v26 = *(__int64 (__fastcall **)(__int64, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)v40
+    v36 = 0LL;
+    v22 = v37;
+    v23 = *(__int64 (__fastcall **)(__int64, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)v37
                                                                                                   + 152LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
-    v27 = v26(v25, &v39);
-    v3 = v27;
-    if ( v27 < 0 )
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v36);
+    v24 = v23(v22, &v36);
+    v3 = v24;
+    if ( v24 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         501LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
-        (const char *)(unsigned int)v27);
+        (const char *)(unsigned int)v24);
 LABEL_31:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v36);
       goto LABEL_16;
     }
-    v38 = 0LL;
-    v28 = v39;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v38);
+    v35 = 0LL;
+    v25 = v36;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
     v3 = WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *>>(
-           v28,
+           v25,
            0xFFFFFFFF,
-           v29);
+           v26);
     if ( v3 >= 0 )
     {
-      v3 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*v28)[8])(
-             v28,
-             &v38);
+      v3 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*v25)[8])(
+             v25,
+             &v35);
     }
     if ( v3 < 0 )
     {
@@ -249,52 +242,52 @@ LABEL_31:
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
         (const char *)(unsigned int)v3);
 LABEL_36:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v38);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
       goto LABEL_31;
     }
-    if ( v38 )
+    if ( v35 )
     {
+      v38 = 0LL;
       v41 = 0LL;
-      v44 = 0LL;
-      v30 = Microsoft::WRL::ComPtr<Windows::Storage::IStorageFolder>::As<Windows::Storage::IStorageItem>(&v38, &v44);
-      v3 = v30;
-      if ( v30 < 0 )
+      v27 = Microsoft::WRL::ComPtr<Windows::Storage::IStorageFolder>::As<Windows::Storage::IStorageItem>(&v35, &v41);
+      v3 = v27;
+      if ( v27 < 0 )
       {
-        v31 = 509LL;
+        v28 = 509LL;
 LABEL_40:
         wil::details::in1diag3::Return_Hr(
           retaddr,
-          v31,
+          v28,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
-          (const char *)(unsigned int)v30);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v44);
-        Windows::Internal::String::~String(&v41);
+          (const char *)(unsigned int)v27);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v41);
+        Windows::Internal::String::~String(&v38);
         goto LABEL_36;
       }
-      v30 = (*(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v44 + 96LL))(v44, &v41);
-      v3 = v30;
-      if ( v30 < 0 )
+      v27 = (*(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v41 + 96LL))(v41, &v38);
+      v3 = v27;
+      if ( v27 < 0 )
       {
-        v31 = 510LL;
+        v28 = 510LL;
         goto LABEL_40;
       }
-      v32 = qword_1803877C0;
-      v33 = *(__int64 (__fastcall **)(__int64, _QWORD, PCWSTR, _QWORD))(*(_QWORD *)qword_1803877C0 + 120LL);
-      StringRawBuffer = WindowsGetStringRawBuffer(v41, 0LL);
-      v30 = v33(v32, 0LL, StringRawBuffer, 0LL);
-      v3 = v30;
-      if ( v30 < 0 )
+      v29 = qword_1803877C0;
+      v30 = *(__int64 (__fastcall **)(__int64, _QWORD, PCWSTR, _QWORD))(*(_QWORD *)qword_1803877C0 + 120LL);
+      StringRawBuffer = WindowsGetStringRawBuffer(v38, 0LL);
+      v27 = v30(v29, 0LL, StringRawBuffer, 0LL);
+      v3 = v27;
+      if ( v27 < 0 )
       {
-        v31 = 511LL;
+        v28 = 511LL;
         goto LABEL_40;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v44);
-      Windows::Internal::String::~String(&v41);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v41);
+      Windows::Internal::String::~String(&v38);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v38);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v36);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v37);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v36);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v33);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
     v3 = 0;
     goto LABEL_47;
   }
@@ -304,6 +297,6 @@ LABEL_40:
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
     (const char *)(unsigned int)v2);
 LABEL_47:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v40);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v37);
   return (unsigned int)v3;
 }

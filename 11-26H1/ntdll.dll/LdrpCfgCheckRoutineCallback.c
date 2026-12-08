@@ -6,33 +6,33 @@
  *     LdrControlFlowGuardEnforcedWithExportSuppression
  */
 
-__int64 __fastcall LdrpCfgCheckRoutineCallback(__int64 a1, __int64 a2)
+__int64 LdrpCfgCheckRoutineCallback()
 {
-  __int16 v2; // dx
-  unsigned __int64 (__fastcall **v3)(unsigned __int64, __int64, __int64, __int64); // r8
+  __int16 v0; // dx
+  unsigned __int64 (__fastcall **v1)(unsigned __int64, __int64, __int64, __int64); // r8
   __int64 result; // rax
-  unsigned __int64 (__fastcall *v5)(unsigned __int64, __int64, __int64, __int64); // rcx
-  unsigned __int64 (__fastcall *v6)(unsigned __int64, __int64, __int64, __int64); // rdx
+  unsigned __int64 (__fastcall *v3)(unsigned __int64, __int64, __int64, __int64); // rcx
+  unsigned __int64 (__fastcall *v4)(unsigned __int64, __int64, __int64, __int64); // rdx
 
-  if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(a1, a2) && (v2 & 0x4000) != 0 )
+  if ( LdrControlFlowGuardEnforcedWithExportSuppression() && (v0 & 0x4000) != 0 )
   {
     result = qword_1801E0548;
-    v6 = LdrpValidateUserCallTargetES;
+    v4 = LdrpValidateUserCallTargetES;
     if ( qword_1801E0548 )
     {
-      v6 = (unsigned __int64 (__fastcall *)(unsigned __int64, __int64, __int64, __int64))qword_1801E0548;
+      v4 = (unsigned __int64 (__fastcall *)(unsigned __int64, __int64, __int64, __int64))qword_1801E0548;
     }
-    *v3 = v6;
+    *v1 = v4;
   }
   else
   {
     result = qword_1801E0540;
-    v5 = LdrpValidateUserCallTarget;
+    v3 = LdrpValidateUserCallTarget;
     if ( qword_1801E0540 )
     {
-      v5 = (unsigned __int64 (__fastcall *)(unsigned __int64, __int64, __int64, __int64))qword_1801E0540;
+      v3 = (unsigned __int64 (__fastcall *)(unsigned __int64, __int64, __int64, __int64))qword_1801E0540;
     }
-    *v3 = v5;
+    *v1 = v3;
   }
   return result;
 }

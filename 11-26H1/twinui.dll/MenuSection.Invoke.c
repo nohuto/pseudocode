@@ -31,7 +31,7 @@ __int64 __fastcall MenuSection::Invoke(__int64 a1, int a2, volatile signed __int
   v11[1] = a3;
   v12 = a1;
   v13 = a2;
-  std::wstring::wstring(v14, (__int64)a3);
+  std::wstring::wstring(v14);
   v5 = *(_DWORD *)(a1 + 64);
   v6 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_1fad3d85eb0805ee46143b16ff342b1e_____lambda_1fad3d85eb0805ee46143b16ff342b1e___(
          v11,

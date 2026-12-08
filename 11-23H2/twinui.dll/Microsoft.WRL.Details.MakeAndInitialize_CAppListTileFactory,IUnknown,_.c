@@ -40,8 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CAppListTileFactor
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,IItemTileFactory,IExtensionListTileFactory,ISimpleTileFactory>::CanCastTo(
                     v5,
-                    v6,
-                    (__int64)a1);
+                    v6);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(__int64))(*(_QWORD *)*a1 + 8LL))(*a1);

@@ -23,7 +23,7 @@ wchar_t *__cdecl wcslwr(wchar_t *String)
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0LL;
   }
 }

@@ -23,7 +23,6 @@ __int64 __fastcall VerifierKeTryToAcquireQueuedSpinLock(__int64 a1, __int64 a2)
   __int64 result; // rax
   __int128 v11; // [rsp+20h] [rbp-28h] BYREF
   __int64 v12; // [rsp+30h] [rbp-18h]
-  void *retaddr; // [rsp+48h] [rbp+0h]
 
   v2 = 0LL;
   if ( (VfRuleClasses & 2) != 0 )
@@ -33,7 +32,7 @@ __int64 __fastcall VerifierKeTryToAcquireQueuedSpinLock(__int64 a1, __int64 a2)
     {
       v11 = 0LL;
       v12 = 0LL;
-      if ( ViTargetUpdateTreeAllowed(a1, a2, retaddr) && !VfDriverIsKernelImageAddress(v5) )
+      if ( ViTargetUpdateTreeAllowed() && !VfDriverIsKernelImageAddress(v5) )
       {
         VfAvlInitializeLockContext((__int64)&v11, 1);
         v7 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v11, v6, 1LL);

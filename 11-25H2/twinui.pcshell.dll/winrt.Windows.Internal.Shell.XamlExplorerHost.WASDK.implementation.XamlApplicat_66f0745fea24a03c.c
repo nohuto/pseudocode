@@ -10,27 +10,24 @@
 
 // Hidden C++ exception states: #wind=2
 __int64 *__fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,>::XamlApplication_WASDK_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,>(
-        __int64 *a1,
-        __int64 a2)
+        __int64 *a1)
 {
-  __int64 (__fastcall ***v3)(__int64, __int64 *, __int64 *); // rcx
-  __int64 *v5; // [rsp+38h] [rbp+10h] BYREF
-  __int64 *v6; // [rsp+40h] [rbp+18h]
+  __int64 (__fastcall ***v2)(__int64, __int64 *, __int64 *); // rcx
+  __int64 *v4; // [rsp+38h] [rbp+10h] BYREF
+  __int64 *v5; // [rsp+40h] [rbp+18h]
 
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::XamlApplication_WASDK,winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider,winrt::Microsoft::UI::Xaml::IApplicationOverrides>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::XamlApplication_WASDK,winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider,winrt::Microsoft::UI::Xaml::IApplicationOverrides>>(
-    a1 + 3,
-    a2);
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::XamlApplication_WASDK,winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider,winrt::Microsoft::UI::Xaml::IApplicationOverrides>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::XamlApplication_WASDK,winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider,winrt::Microsoft::UI::Xaml::IApplicationOverrides>>(a1 + 3);
   a1[1] = 0LL;
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   a1[2] = 1LL;
   *a1 = (__int64)&winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,>::`vftable';
-  v5 = a1;
-  v6 = &qword_18095EDC8;
+  v4 = a1;
+  v5 = &qword_18095EDC8;
   _InterlockedIncrement64(&qword_18095EDC8);
   if ( winrt::impl::factory_cache_entry_v<winrt::Microsoft::UI::Xaml::Application,winrt::Microsoft::UI::Xaml::IApplicationFactory> )
   {
     _lambda_403c633736a1bddadba4817f5f4a752e_::operator()(
-      &v5,
+      &v4,
       &winrt::impl::factory_cache_entry_v<winrt::Microsoft::UI::Xaml::Application,winrt::Microsoft::UI::Xaml::IApplicationFactory>);
     _InterlockedDecrement64(&qword_18095EDC8);
   }
@@ -38,8 +35,8 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::im
   {
     _InterlockedDecrement64(&qword_18095EDC8);
     winrt::impl::factory_cache_entry<winrt::Microsoft::UI::Xaml::Application,winrt::Microsoft::UI::Xaml::IApplicationFactory>::call<_lambda_403c633736a1bddadba4817f5f4a752e_ &>(
-      v3,
-      &v5);
+      v2,
+      &v4);
   }
   return a1;
 }

@@ -87,5 +87,5 @@ LABEL_14:
       ++v13;
     }
   }
-  return KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  return KeLeaveCriticalRegionThread();
 }

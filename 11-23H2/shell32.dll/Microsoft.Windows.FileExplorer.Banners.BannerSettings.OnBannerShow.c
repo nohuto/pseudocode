@@ -39,15 +39,14 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerSettings::On
   Microsoft::Windows::FileExplorer::Banners::BannerSettings *v21; // rcx
   int *v22; // r9
   __int64 v23; // rdx
-  __int64 v24; // r8
-  RTL_SRWLOCK *v26; // [rsp+20h] [rbp-49h] BYREF
-  int v27; // [rsp+30h] [rbp-39h] BYREF
-  __int64 v28; // [rsp+38h] [rbp-31h] BYREF
-  __int128 v29; // [rsp+40h] [rbp-29h]
-  __time64_t v30; // [rsp+50h] [rbp-19h]
-  int v31; // [rsp+58h] [rbp-11h]
-  __int128 v32; // [rsp+60h] [rbp-9h] BYREF
-  __int64 v33; // [rsp+70h] [rbp+7h]
+  RTL_SRWLOCK *v25; // [rsp+20h] [rbp-49h] BYREF
+  int v26; // [rsp+30h] [rbp-39h] BYREF
+  __int64 v27; // [rsp+38h] [rbp-31h] BYREF
+  __int128 v28; // [rsp+40h] [rbp-29h]
+  __time64_t v29; // [rsp+50h] [rbp-19h]
+  int v30; // [rsp+58h] [rbp-11h]
+  __int128 v31; // [rsp+60h] [rbp-9h] BYREF
+  __int64 v32; // [rsp+70h] [rbp+7h]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
 
   v8 = Microsoft::Windows::FileExplorer::Banners::BannerSettings::ResetPreviousBannerUpTime(a1, a2, a3, a4);
@@ -60,18 +59,18 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerSettings::On
       (const char *)(unsigned int)v8);
   }
   AcquireSRWLockExclusive(a1 + 2);
-  v26 = a1 + 2;
+  v25 = a1 + 2;
   v10 = Microsoft::Windows::FileExplorer::Banners::BannerSettings::Find((__int64)a1, a2, a4, v9);
   v11 = (struct Microsoft::Windows::FileExplorer::Banners::BannerMetaData *)v10;
   if ( !v10 )
   {
+    v27 = 0LL;
     v28 = 0LL;
-    v29 = 0LL;
+    v31 = 0LL;
     v32 = 0LL;
-    v33 = 0LL;
-    v27 = a2;
+    v26 = a2;
     v17 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-            (__int64)&v32,
+            (__int64)&v31,
             a3,
             0xFFFFFFFFFFFFFFFFuLL);
     v18 = v17;
@@ -82,19 +81,19 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerSettings::On
         1312LL,
         (__int64)"shell\\shell32\\banners\\datamodel.cpp",
         (const char *)(unsigned int)v17);
-      Microsoft::Windows::FileExplorer::Banners::BannerMetaData::~BannerMetaData((Microsoft::Windows::FileExplorer::Banners::BannerMetaData *)&v27);
+      Microsoft::Windows::FileExplorer::Banners::BannerMetaData::~BannerMetaData((Microsoft::Windows::FileExplorer::Banners::BannerMetaData *)&v26);
       v13 = v18;
       goto LABEL_20;
     }
-    v30 = _time64(0LL);
-    v31 = 0;
+    v29 = _time64(0LL);
+    v30 = 0;
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_BannersCanTargetKnownFolders>::ReportUsage(
       `wil::Feature<__WilFeatureTraits_Feature_BannersCanTargetKnownFolders>::GetImpl'::`2'::impl,
       1u,
       0,
       v19);
     v20 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-            (__int64)&v28,
+            (__int64)&v27,
             a4,
             0xFFFFFFFFFFFFFFFFuLL);
     v13 = v20;
@@ -102,7 +101,7 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerSettings::On
     {
       v20 = Microsoft::Windows::FileExplorer::Banners::BannerSettings::Persist(
               v21,
-              (struct Microsoft::Windows::FileExplorer::Banners::BannerMetaData *)&v27,
+              (struct Microsoft::Windows::FileExplorer::Banners::BannerMetaData *)&v26,
               0,
               v22);
       v13 = v20;
@@ -110,12 +109,11 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerSettings::On
       {
         v20 = CTSimpleArray<Microsoft::Windows::FileExplorer::Banners::BannerMetaData,4294967294,CTPolicyCoTaskMem<Microsoft::Windows::FileExplorer::Banners::BannerMetaData>,CSimpleArrayStandardCompareHelper<Microsoft::Windows::FileExplorer::Banners::BannerMetaData>,CSimpleArrayStandardMergeHelper<Microsoft::Windows::FileExplorer::Banners::BannerMetaData>>::_Add<Microsoft::Windows::FileExplorer::Banners::BannerMetaData &&>(
                 &a1[3].Ptr,
-                (__int64)&v27,
-                v24);
+                (__int64)&v26);
         v13 = v20;
         if ( v20 >= 0 )
         {
-          Microsoft::Windows::FileExplorer::Banners::BannerMetaData::~BannerMetaData((Microsoft::Windows::FileExplorer::Banners::BannerMetaData *)&v27);
+          Microsoft::Windows::FileExplorer::Banners::BannerMetaData::~BannerMetaData((Microsoft::Windows::FileExplorer::Banners::BannerMetaData *)&v26);
           goto LABEL_19;
         }
         v23 = 1320LL;
@@ -134,7 +132,7 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerSettings::On
       v23,
       (__int64)"shell\\shell32\\banners\\datamodel.cpp",
       (const char *)(unsigned int)v20);
-    Microsoft::Windows::FileExplorer::Banners::BannerMetaData::~BannerMetaData((Microsoft::Windows::FileExplorer::Banners::BannerMetaData *)&v27);
+    Microsoft::Windows::FileExplorer::Banners::BannerMetaData::~BannerMetaData((Microsoft::Windows::FileExplorer::Banners::BannerMetaData *)&v26);
     goto LABEL_20;
   }
   v12 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
@@ -164,6 +162,6 @@ LABEL_8:
     (__int64)"shell\\shell32\\banners\\datamodel.cpp",
     (const char *)(unsigned int)v12);
 LABEL_20:
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v26);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v25);
   return v13;
 }

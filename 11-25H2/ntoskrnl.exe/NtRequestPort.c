@@ -28,7 +28,7 @@ NTSTATUS NtRequestPort(HANDLE PortHandle, PPORT_MESSAGE RequestMessage)
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
     v4 = AlpcpSendMessage((__int64)v7, (__m256i *)RequestMessage, 0LL, KeGetCurrentThread()->PreviousMode);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     ObfDereferenceObject(Object);
   }
   return v4;

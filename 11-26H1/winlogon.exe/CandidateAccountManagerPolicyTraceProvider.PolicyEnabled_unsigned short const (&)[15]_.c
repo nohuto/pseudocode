@@ -19,7 +19,7 @@ char __fastcall CandidateAccountManagerPolicyTraceProvider::PolicyEnabled<unsign
   v1 = CandidateAccountManagerPolicyTraceProvider::Provider((__int64)a1);
   if ( *(_DWORD *)v1 > 5u )
   {
-    LOBYTE(v1) = tlgKeywordOn((__int64)v1, 0x800000000000LL, v1);
+    LOBYTE(v1) = tlgKeywordOn((__int64)v1, 0x800000000000LL);
     if ( (_BYTE)v1 )
     {
       v5 = L"AutoAadConnect";

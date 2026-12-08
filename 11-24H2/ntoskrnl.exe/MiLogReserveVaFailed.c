@@ -75,7 +75,7 @@ char __fastcall MiLogReserveVaFailed(__int64 a1, __int64 a2, __int64 a3, __int64
     if ( ((unsigned __int16)v4 & 0x800) == 0 )
     {
       Flink = (int)Process[1].Header.WaitListHead.Flink;
-      SessionId = PsGetSessionId((__int64)Process, 2048LL);
+      SessionId = PsGetSessionId((__int64)Process);
       BootId = SharedUserData.BootId;
       v4 = Process[1].ThreadListHead.Flink;
       v27 = v4;

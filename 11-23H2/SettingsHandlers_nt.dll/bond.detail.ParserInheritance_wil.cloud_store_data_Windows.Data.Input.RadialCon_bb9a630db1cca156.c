@@ -30,9 +30,9 @@ char __fastcall bond::detail::ParserInheritance<wil::cloud_store_data<Windows::D
   unsigned int v19; // ecx
   int v20; // eax
   _QWORD *v22; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v23; // [rsp+28h] [rbp-30h]
+  char v23; // [rsp+28h] [rbp-30h]
   _QWORD *v24; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v25; // [rsp+38h] [rbp-20h]
+  char v25; // [rsp+38h] [rbp-20h]
 
   bond::CompactBinaryWriter<bond::OutputCounter>::WriteStructBegin(
     (__int64)*a3,
@@ -40,21 +40,17 @@ char __fastcall bond::detail::ParserInheritance<wil::cloud_store_data<Windows::D
     *((_BYTE *)a3 + 8));
   v5 = *a3;
   v6 = *(_QWORD **)a1;
-  LOBYTE(v23) = 0;
+  v23 = 0;
   v24 = v6;
   v7 = (_DWORD *)*v5;
-  LOBYTE(v25) = 0;
+  v25 = 0;
   ++*v7;
   ++*(_DWORD *)*v5;
+  v22 = *a3;
   bond::detail::ParserInheritance<Windows::Data::Input::RadialControllerActions const &,bond::StaticParser<Windows::Data::Input::RadialControllerActions const &>>::Read<Windows::Data::Input::RadialControllerActions::Schema,bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>>(
     &v24,
     (__int64)v5,
-    &v22,
-    (__int64)v6,
-    (__int64)*a3,
-    v23,
-    (__int64)v24,
-    v25);
+    &v22);
   v8 = *(_QWORD *)a1 + 104LL;
   if ( dword_1803957C0 || *(_DWORD *)(*(_QWORD *)a1 + 112LL) )
   {

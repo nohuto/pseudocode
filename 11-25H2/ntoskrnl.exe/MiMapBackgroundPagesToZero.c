@@ -134,7 +134,7 @@ __int64 __fastcall MiMapBackgroundPagesToZero(__int64 a1, unsigned int a2)
         v13 = 48 * v10 - 0x220000000000LL;
         if ( v47 == 1 && (HIWORD(*(_DWORD *)(v40 + 32)) & 0xC0) == 0xC0 )
         {
-          MiFinalizePageAttribute(v40, 1, 1LL);
+          MiFinalizePageAttribute(v40, 1, 1);
           v35 = *((_QWORD *)qword_140E30208 + ((*(_QWORD *)(v40 + 40) >> 43) & 0x3FFLL));
           v36 = MiPageToNode(v10);
           v37 = 0LL;

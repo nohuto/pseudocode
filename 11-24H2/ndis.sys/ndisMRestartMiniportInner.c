@@ -115,7 +115,7 @@ __int64 __fastcall ndisMRestartMiniportInner(struct _NDIS_MINIPORT_BLOCK *a1, st
       {
         a1->State = NdisMiniportPaused;
         ndisMiniportFatalError(a1, 0x49u);
-        NdisTraceLoggingRareMiniportPath((__int64)a1, 2LL, AsyncOpCompletionStatus);
+        NdisTraceLoggingRareMiniportPath((__int64)a1, 2LL);
       }
       else
       {

@@ -56,7 +56,7 @@ __int64 __fastcall CTransitionVisualController::CreateAnimationComponent(
         struct CStoryboard *a6,
         LPRECT lprc,
         tagRECT *a8,
-        unsigned int a9,
+        int a9,
         char a10,
         struct CAnimationComponent **a11)
 {

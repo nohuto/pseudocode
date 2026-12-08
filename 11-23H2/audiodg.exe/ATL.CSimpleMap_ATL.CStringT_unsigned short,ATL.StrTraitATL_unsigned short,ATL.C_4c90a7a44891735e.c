@@ -10,7 +10,7 @@
 
 __int64 __fastcall ATL::CSimpleMap<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,CSystemAudioDeviceBase *,ATL::CSimpleMapEqualHelper<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,CSystemAudioDeviceBase *>>::RemoveAt(
         __int64 a1,
-        __int64 a2)
+        int a2)
 {
   __int64 v2; // rbx
   int v3; // edx
@@ -20,14 +20,12 @@ __int64 __fastcall ATL::CSimpleMap<ATL::CStringT<unsigned short,ATL::StrTraitATL
   __int64 v7; // rax
   __int64 result; // rax
 
-  v2 = (int)a2;
-  if ( (int)a2 < 0 || (int)a2 >= (int)qword_1400D07D0 )
+  v2 = a2;
+  if ( a2 < 0 || a2 >= (int)qword_1400D07D0 )
   {
     return 0LL;
   }
-  ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::`scalar deleting destructor'(
-    (_QWORD *)(SadMap + 8LL * (int)a2),
-    a2);
+  ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::`scalar deleting destructor'((_QWORD *)(SadMap + 8LL * a2));
   v3 = qword_1400D07D0;
   if ( (_DWORD)v2 != (_DWORD)qword_1400D07D0 - 1 )
   {

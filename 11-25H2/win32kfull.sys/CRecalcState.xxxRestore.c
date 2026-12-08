@@ -25,16 +25,13 @@ void __fastcall CRecalcState::xxxRestore(CRecalcState *this, struct tagWND *a2, 
   __int64 UserSessionState; // rax
   __int64 v14; // rcx
   int WindowState; // edi
-  __int64 v16; // rax
-  __int64 v17; // rdx
-  __int64 v18; // r8
   const char *StateString; // rax
-  void *v20; // r9
-  unsigned int v21; // r8d
-  __m128i v22; // xmm1
-  __int64 v23; // rdx
-  struct tagRECT v24; // [rsp+50h] [rbp-48h] BYREF
-  __m128i v25; // [rsp+60h] [rbp-38h] BYREF
+  void *v17; // r9
+  unsigned int v18; // r8d
+  __m128i v19; // xmm1
+  __int64 v20; // rdx
+  struct tagRECT v21; // [rsp+50h] [rbp-48h] BYREF
+  __m128i v22; // [rsp+60h] [rbp-38h] BYREF
 
   v3 = 0;
   if ( *((_BYTE *)this + 61) || (*(_BYTE *)(*((_QWORD *)a2 + 5) + 20LL) & 0x40) != 0 )
@@ -99,25 +96,25 @@ void __fastcall CRecalcState::xxxRestore(CRecalcState *this, struct tagWND *a2, 
   }
   if ( v3 || v8 )
   {
-    v16 = W32GetUserSessionState(v14, WPP_GLOBAL_Control);
-    StateString = AdvancedWindowPos::GetStateString(WindowState, v17, v18, *(_QWORD *)(v16 + 56744));
+    W32GetUserSessionState(v14, WPP_GLOBAL_Control);
+    StateString = AdvancedWindowPos::GetStateString(WindowState);
     WPP_RECORDER_AND_TRACE_SF_s(
       WPP_GLOBAL_Control->Logger,
       v3,
       v8,
-      v20,
+      v17,
       5u,
       7u,
       0x26u,
       (GUID *)&WPP_fd45fc8e7c75322340850781ce4379de_Traceguids,
       StateString);
   }
-  v21 = *((_DWORD *)this + 6);
-  v22 = *(__m128i *)((char *)this + 28);
-  v23 = *((_QWORD *)this + 9);
-  v24 = *(struct tagRECT *)((char *)this + 44);
-  v25 = v22;
-  if ( AdvancedWindowPos::xxxRestoreToPosAndState((__int64)a2, v23, v21, &v25, &v24, 331, (int *)a3 + 1) )
+  v18 = *((_DWORD *)this + 6);
+  v19 = *(__m128i *)((char *)this + 28);
+  v20 = *((_QWORD *)this + 9);
+  v21 = *(struct tagRECT *)((char *)this + 44);
+  v22 = v19;
+  if ( AdvancedWindowPos::xxxRestoreToPosAndState((__int64)a2, v20, v18, &v22, &v21, 331, (int *)a3 + 1) )
   {
     *(_DWORD *)a3 = 7;
     *((_DWORD *)a3 + 4) = *(_DWORD *)(*((_QWORD *)this + 2) + 12LL);

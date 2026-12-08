@@ -686,6 +686,6 @@ LABEL_87:
 LABEL_34:
     ExReleaseRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(v29 + v16), 1u);
 LABEL_35:
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
 }

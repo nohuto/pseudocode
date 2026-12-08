@@ -94,7 +94,7 @@ __int64 __fastcall MiCopyVmReadBytes(__int64 a1)
         }
         do
         {
-          CurrentProcessorColor = MmGetCurrentProcessorColor(v5);
+          CurrentProcessorColor = MmGetCurrentProcessorColor();
           PoolMm = ExAllocatePoolMm(256LL, v6, 2001890637LL, CurrentProcessorColor | 0x80000000);
           *(_QWORD *)(a1 + 80) = PoolMm;
           if ( PoolMm )

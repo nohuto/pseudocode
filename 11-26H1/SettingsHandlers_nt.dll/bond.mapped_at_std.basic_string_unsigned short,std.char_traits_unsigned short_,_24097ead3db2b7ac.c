@@ -39,8 +39,7 @@ __int64 __fastcall bond::mapped_at<std::wstring,std::vector<Windows::Data::Input
   std::_Tree<std::_Tmap_traits<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>,0>>::_Emplace<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>(
     a1,
     (__int64)&v9,
-    v11,
-    v4);
+    v11);
   v7 = v9;
   std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>::~pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>((__int64)v11);
   std::vector<Windows::Data::Input::RadialControllerTool>::_Tidy((__int64)v10);

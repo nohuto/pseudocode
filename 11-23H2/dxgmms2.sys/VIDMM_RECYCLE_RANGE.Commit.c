@@ -36,7 +36,7 @@ __int64 __fastcall VIDMM_RECYCLE_RANGE::Commit(VIDMM_RECYCLE_RANGE *this, __int6
   __int64 v20; // rcx
   const struct DXGK_VIRTUAL_MEMORY_INTERFACE *VirtualMemoryInterface; // rax
   int VirtualMemoryFromPartition; // eax
-  int v23; // edi
+  unsigned int v23; // edi
   __int64 v24; // rdx
   __int64 v25; // rcx
   __int64 v26; // r8
@@ -186,16 +186,8 @@ __int64 __fastcall VIDMM_RECYCLE_RANGE::Commit(VIDMM_RECYCLE_RANGE *this, __int6
     {
       _InterlockedIncrement(&dword_1C0076880);
       WdLogSingleEntry1(6LL, VirtualMemoryFromPartition);
-      DxgkLogInternalTriageEvent(
-        v38,
-        262145LL,
-        v39,
-        (__int64)L"Couldn't commit virtual memory. Status = 0x%I64x\n",
-        v23,
-        0LL,
-        0LL,
-        0LL);
-      return (unsigned int)v23;
+      DxgkLogInternalTriageEvent(v38, 262145LL, v39);
+      return v23;
     }
     if ( dword_1C0076490 && *((_DWORD *)this + 20) && g_IsInternalRelease )
     {

@@ -11,7 +11,7 @@
  *     TtmpAcquireSessionById
  */
 
-__int64 __fastcall TtmSessionMonitorControl(unsigned int a1, unsigned int a2, unsigned int a3)
+__int64 __fastcall TtmSessionMonitorControl(unsigned int a1, unsigned int a2, int a3)
 {
   int v6; // eax
   __int64 v7; // rdi
@@ -44,6 +44,6 @@ LABEL_6:
     ExReleaseResourceLite(&TtmpSessionLock);
     KeLeaveCriticalRegion();
   }
-  TtmiLogSessionMonitorControl(a1, a2, a3, v8);
+  TtmiLogSessionMonitorControl(a1, a2);
   return v8;
 }

@@ -37,7 +37,7 @@ void RtlValidateUserCallTarget(PVOID Address, PULONG Flags)
     }
     else
     {
-      if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression() )
+      if ( LdrControlFlowGuardEnforcedWithExportSuppression() )
       {
         v6 = 16;
         goto LABEL_4;

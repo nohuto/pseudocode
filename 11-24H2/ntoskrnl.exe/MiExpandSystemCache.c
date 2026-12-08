@@ -53,7 +53,7 @@ LABEL_12:
   v5 = ((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   if ( !(unsigned int)MiMakeZeroedPageTables(v5, v5 + 4088, 0, 7) )
   {
-    MiReturnSystemVa(v4, v4 + 0x200000, 7LL);
+    MiReturnSystemVa(v4, v4 + 0x200000, 7);
     goto LABEL_12;
   }
   _InterlockedIncrement(a1 + 606);

@@ -169,9 +169,9 @@ LABEL_34:
           {
             v28 = *(_QWORD *)(v3 + 200);
             InternalData = HalpTimerGetInternalData(v3);
-            if ( *(__int64 (**)(__int64))(v3 + 112) == HalpHpetQueryCounter )
+            if ( *(__int64 (**)())(v3 + 112) == HalpHpetQueryCounter )
             {
-              Counter = HalpHpetQueryCounter(InternalData);
+              Counter = HalpHpetQueryCounter();
             }
             else
             {
@@ -297,9 +297,9 @@ LABEL_46:
           {
             v39 = *(_QWORD *)(v3 + 200);
             v40 = HalpTimerGetInternalData(v3);
-            if ( *(__int64 (**)(__int64))(v3 + 112) == HalpHpetQueryCounter )
+            if ( *(__int64 (**)())(v3 + 112) == HalpHpetQueryCounter )
             {
-              v41 = HalpHpetQueryCounter(v40);
+              v41 = HalpHpetQueryCounter();
             }
             else
             {

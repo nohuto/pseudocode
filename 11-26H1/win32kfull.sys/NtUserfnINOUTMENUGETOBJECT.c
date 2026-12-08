@@ -15,8 +15,8 @@ __int64 __fastcall NtUserfnINOUTMENUGETOBJECT(
         __int64 a5,
         char a6)
 {
-  int v10; // edx
-  int v11; // ecx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int128 *v12; // rax
   __int64 UserSessionState; // rax
   __int64 result; // rax
@@ -33,7 +33,7 @@ __int64 __fastcall NtUserfnINOUTMENUGETOBJECT(
   }
   v15 = *v12;
   v16 = v12[1];
-  UserSessionState = W32GetUserSessionState(v11, v10, MmUserProbeAddress);
+  UserSessionState = W32GetUserSessionState(v11, v10);
   result = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, __int128 *, __int64))(UserSessionState
                                                                                     + 8LL * ((a6 + 6) & 0x1F)
                                                                                     + 72184))(

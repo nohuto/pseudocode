@@ -18,94 +18,92 @@
  *     FreePointerMessageParams
  */
 
-void __fastcall CleanEventMessage(struct tagQMSG *this, struct tagQMSG *a2, __int64 a3, __int64 a4)
+void __fastcall CleanEventMessage(struct tagQMSG *this, struct tagQMSG *a2)
 {
+  int v3; // ecx
+  int v4; // ecx
   int v5; // ecx
   int v6; // ecx
   int v7; // ecx
   int v8; // ecx
   int v9; // ecx
   int v10; // ecx
-  int v11; // ecx
-  int v12; // ecx
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  int v16; // eax
-  CMonitorTopology **v17; // rcx
-  CMonitorTopology **v18; // rbx
-  tagDomLock *v19; // [rsp+20h] [rbp-48h] BYREF
-  char v20; // [rsp+28h] [rbp-40h]
-  char v21; // [rsp+48h] [rbp-20h]
+  __int64 v11; // rdx
+  int v12; // eax
+  CMonitorTopology **v13; // rcx
+  CMonitorTopology **v14; // rbx
+  tagDomLock *v15; // [rsp+20h] [rbp-48h] BYREF
+  char v16; // [rsp+28h] [rbp-40h]
+  char v17; // [rsp+48h] [rbp-20h]
 
-  v5 = *((_DWORD *)this + 24) - 3;
-  if ( !v5 || (v6 = v5 - 1) == 0 )
+  v3 = *((_DWORD *)this + 24) - 3;
+  if ( !v3 || (v4 = v3 - 1) == 0 )
   {
 LABEL_24:
-    v17 = (CMonitorTopology **)*((_QWORD *)this + 4);
+    v13 = (CMonitorTopology **)*((_QWORD *)this + 4);
     goto LABEL_25;
   }
-  v7 = v6 - 5;
-  if ( v7 )
+  v5 = v4 - 5;
+  if ( v5 )
   {
-    v8 = v7 - 3;
-    if ( v8 )
+    v6 = v5 - 3;
+    if ( v6 )
     {
-      v9 = v8 - 8;
-      if ( !v9 )
+      v7 = v6 - 8;
+      if ( !v7 )
       {
-        FreePointerMessageParams((__int64)this, (__int64)a2, a3, a4);
+        FreePointerMessageParams((__int64)this, (__int64)a2);
         return;
       }
-      v10 = v9 - 7;
-      if ( !v10 )
+      v8 = v7 - 7;
+      if ( !v8 )
       {
         ShellWindowPos::FreePositionEvent((void **)this, a2);
         return;
       }
-      v11 = v10 - 1;
-      if ( v11 )
+      v9 = v8 - 1;
+      if ( v9 )
       {
-        v12 = v11 - 3;
-        if ( v12 )
+        v10 = v9 - 3;
+        if ( v10 )
         {
-          if ( v12 != 1 )
+          if ( v10 != 1 )
           {
             return;
           }
           goto LABEL_24;
         }
         CMonitorTopology::Release(*((CMonitorTopology **)this + 4));
-        v17 = (CMonitorTopology **)*((_QWORD *)this + 5);
+        v13 = (CMonitorTopology **)*((_QWORD *)this + 5);
       }
       else
       {
-        v18 = (CMonitorTopology **)*((_QWORD *)this + 5);
-        CMonitorTopology::Release(v18[21]);
-        v17 = v18;
+        v14 = (CMonitorTopology **)*((_QWORD *)this + 5);
+        CMonitorTopology::Release(v14[21]);
+        v13 = v14;
       }
 LABEL_25:
-      Win32FreePool(v17);
+      Win32FreePool(v13);
       return;
     }
-    DomainSharedRecursive<>::DomainExclusiveRecursive<DLT_WINEVENT>::ObjectLockRecursive<>::ObjectLockRecursive<>((__int64)&v19);
-    DestroyNotify(*((_QWORD **)this + 5), v13, v14, v15);
-    if ( v21 && v19 )
+    DomainSharedRecursive<>::DomainExclusiveRecursive<DLT_WINEVENT>::ObjectLockRecursive<>::ObjectLockRecursive<>((__int64)&v15);
+    DestroyNotify(*((_QWORD **)this + 5), v11);
+    if ( v17 && v15 )
     {
-      if ( v20 )
+      if ( v16 )
       {
-        tagDomLock::UnLockExclusive(v19);
+        tagDomLock::UnLockExclusive(v15);
       }
       else
       {
-        tagDomLock::UnLockShared(v19);
+        tagDomLock::UnLockShared(v15);
       }
     }
   }
   else
   {
-    v16 = *((_DWORD *)this + 6);
-    if ( v16 == 26 || v16 == 27 )
+    v12 = *((_DWORD *)this + 6);
+    if ( v12 == 26 || v12 == 27 )
     {
       UserDeleteAtom(*((unsigned __int16 *)this + 20));
     }

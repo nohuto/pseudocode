@@ -93,7 +93,7 @@ __int64 __fastcall MmPrefetchPagesEx(unsigned int a1, __int64 a2, unsigned __int
     v4 = -1073741670;
     goto LABEL_28;
   }
-  v12 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+  v12 = KeAbPreAcquire((__int64)v10, 0LL);
   v42 = v12;
   v16 = (ULONG_PTR)v12;
   if ( v12 )

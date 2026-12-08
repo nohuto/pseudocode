@@ -32,7 +32,7 @@ __int64 __fastcall ExpSaAllocatorFree(
   if ( *(_DWORD *)(a2 + 40) == 1 )
   {
     v8 = 1;
-    v12 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+    v12 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
     {
@@ -61,7 +61,7 @@ __int64 __fastcall ExpSaAllocatorFree(
   else
   {
     v8 = 0;
-    v9 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)BugCheckParameter2, 0, v9, (__int64)BugCheckParameter2);

@@ -9,7 +9,7 @@
 
 __int64 __fastcall Menus::GetMenuItemStateByIndex(__int64 a1, __int64 a2, _QWORD *a3)
 {
-  __int64 v4; // rdi
+  unsigned int v4; // edi
   __int64 v5; // rbx
   __int64 v6; // rax
   __int64 *SubMenuReference; // rax
@@ -18,16 +18,16 @@ __int64 __fastcall Menus::GetMenuItemStateByIndex(__int64 a1, __int64 a2, _QWORD
   __int64 *v10; // rax
   __int64 result; // rax
 
-  v4 = (unsigned int)a2;
+  v4 = a2;
   v5 = 0LL;
   LOBYTE(a2) = 24;
   *a3 = 0LL;
   v6 = HMValidateHandleWithDescriptor(a1, a2, 0x20007u);
-  if ( !v6 || !*(_QWORD *)(v6 + 88) || (unsigned int)v4 >= *(_DWORD *)(*(_QWORD *)(v6 + 40) + 44LL) )
+  if ( !v6 || !*(_QWORD *)(v6 + 88) || v4 >= *(_DWORD *)(*(_QWORD *)(v6 + 40) + 44LL) )
   {
     return 0xFFFFFFFFLL;
   }
-  SubMenuReference = Menus::FindSubMenuReference(v6, v4, 112 * v4);
+  SubMenuReference = Menus::FindSubMenuReference(v6, v4);
   if ( SubMenuReference )
   {
     v10 = (__int64 *)SubMenuReference[3];

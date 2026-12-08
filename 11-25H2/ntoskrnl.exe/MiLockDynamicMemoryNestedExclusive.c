@@ -13,7 +13,7 @@ char *MiLockDynamicMemoryNestedExclusive()
   char *result; // rax
   char *v1; // rbx
 
-  result = (char *)KeAbPreAcquire((__int64)&qword_140E38F40, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)&qword_140E38F40, 0LL);
   v1 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E38F40, 0LL) )
   {

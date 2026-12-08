@@ -6,28 +6,28 @@
  *     <none>
  */
 
-void __fastcall FreePointerDeviceClientList(int a1, int a2, __int64 a3)
+void __fastcall FreePointerDeviceClientList(__int64 a1, __int64 a2)
 {
-  _QWORD *v3; // rdi
-  _QWORD *v4; // rbx
-  _QWORD *v5; // rbp
-  _QWORD *v6; // rsi
-  _QWORD *v7; // rax
+  _QWORD *v2; // rdi
+  _QWORD *v3; // rbx
+  _QWORD *v4; // rbp
+  _QWORD *v5; // rsi
+  _QWORD *v6; // rax
 
-  v3 = (_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 17744);
-  v4 = (_QWORD *)*v3;
-  while ( v4 != v3 )
+  v2 = (_QWORD *)(W32GetUserSessionState(a1, a2) + 17744);
+  v3 = (_QWORD *)*v2;
+  while ( v3 != v2 )
   {
-    v5 = v4 - 2;
-    v6 = v4;
-    HMAssignmentUnlock((__int64)(v4 - 2));
-    v4 = (_QWORD *)*v4;
-    if ( (_QWORD *)v4[1] != v6 || (v7 = (_QWORD *)v6[1], (_QWORD *)*v7 != v6) )
+    v4 = v3 - 2;
+    v5 = v3;
+    HMAssignmentUnlock((__int64)(v3 - 2));
+    v3 = (_QWORD *)*v3;
+    if ( (_QWORD *)v3[1] != v5 || (v6 = (_QWORD *)v5[1], (_QWORD *)*v6 != v5) )
     {
       __fastfail(3u);
     }
-    *v7 = v4;
-    v4[1] = v7;
-    Win32FreePool(v5);
+    *v6 = v3;
+    v3[1] = v6;
+    Win32FreePool(v4);
   }
 }

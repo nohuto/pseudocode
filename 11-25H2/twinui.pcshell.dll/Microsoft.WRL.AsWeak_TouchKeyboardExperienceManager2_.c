@@ -45,8 +45,7 @@ __int64 __fastcall Microsoft::WRL::AsWeak<TouchKeyboardExperienceManager2>(volat
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,IInspectable,CImmersiveShellComponentWithGITSite,IWeakReferenceSource,ITouchKeyboardExperienceManager,ITextInputHostInfoProvider,Windows::ApplicationModel::Internal::DataTransfer::IClipboardViewLauncher,Windows::Internal::Shell::KeyboardHosting::IInputExperienceHost,Microsoft::WRL::FtmBase>::CanCastTo(
                   (__int64)a1,
-                  v5,
-                  (__int64)&v17);
+                  v5);
     a1 = v17;
     if ( (CanCastTo & 0x80000000) == 0 )
     {

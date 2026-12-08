@@ -41,42 +41,41 @@ __int64 __fastcall RaUnitScsiFreeDumpPointersIoctl(__int64 a1, _IRP *a2)
   int v20; // r9d
   __int64 v21; // rcx
   void (__fastcall *v22)(_QWORD); // rax
-  __int64 v23; // r8
-  _BYTE *v24; // r14
-  _BYTE *v25; // r9
-  unsigned int v26; // edi
-  _BYTE *v27; // rdx
+  _BYTE *v23; // r14
+  _BYTE *v24; // r9
+  unsigned int v25; // edi
+  _BYTE *v26; // rdx
   _LIST_ENTRY *Flink; // rcx
-  int v30; // eax
+  int v29; // eax
   PLARGE_INTEGER Timeout; // [rsp+20h] [rbp-58h]
-  char v32; // [rsp+80h] [rbp+8h]
-  _BYTE *v33; // [rsp+88h] [rbp+10h]
-  _IRP *v34; // [rsp+90h] [rbp+18h]
-  __int64 v35; // [rsp+98h] [rbp+20h]
+  char v31; // [rsp+80h] [rbp+8h]
+  _BYTE *v32; // [rsp+88h] [rbp+10h]
+  _IRP *v33; // [rsp+90h] [rbp+18h]
+  __int64 v34; // [rsp+98h] [rbp+20h]
 
   v2 = *(_QWORD *)(a1 + 24);
   v5 = 0LL;
-  v35 = 0LL;
+  v34 = 0LL;
   v6 = 0LL;
-  v33 = 0LL;
+  v32 = 0LL;
   Srb = 0LL;
-  v32 = 0;
+  v31 = 0;
   if ( a2->RequestorMode )
   {
-    v26 = -1073741790;
-    return RaidCompleteRequestEx(a2, 0, v26);
+    v25 = -1073741790;
+    return RaidCompleteRequestEx(a2, 0, v25);
   }
   if ( a2->Tail.Overlay.CurrentStackLocation->Parameters.Create.Options < 0x68 )
   {
-    v26 = -1073741811;
-    return RaidCompleteRequestEx(a2, 0, v26);
+    v25 = -1073741811;
+    return RaidCompleteRequestEx(a2, 0, v25);
   }
   MasterIrp = a2->AssociatedIrp.MasterIrp;
-  v34 = MasterIrp;
+  v33 = MasterIrp;
   if ( *(_DWORD *)&MasterIrp->Type != 4 )
   {
-    v26 = -1073741735;
-    return RaidCompleteRequestEx(a2, 0, v26);
+    v25 = -1073741735;
+    return RaidCompleteRequestEx(a2, 0, v25);
   }
   MdlAddress = MasterIrp->MdlAddress;
   for ( i = MasterIrp->ThreadListEntry.Blink; i; i = i->Flink )
@@ -97,11 +96,11 @@ __int64 __fastcall RaUnitScsiFreeDumpPointersIoctl(__int64 a1, _IRP *a2)
     v5 = Pool;
     if ( !Pool )
     {
-      v26 = -1073741670;
-      return RaidCompleteRequestEx(a2, 0, v26);
+      v25 = -1073741670;
+      return RaidCompleteRequestEx(a2, 0, v25);
     }
     *Pool = 7340288;
-    Pool[14] = v34->AssociatedIrp.IrpCount;
+    Pool[14] = v33->AssociatedIrp.IrpCount;
     Pool[18] = HIDWORD(MdlAddress->Process);
     Pool[19] = MdlAddress->MappedSystemVa;
     Pool[20] = MdlAddress->ByteCount;
@@ -117,18 +116,18 @@ __int64 __fastcall RaUnitScsiFreeDumpPointersIoctl(__int64 a1, _IRP *a2)
     Srb = RaidAllocateSrb(*(void **)(a1 + 8), 0x27u, BYTE2(MdlAddress[2].Process), 0);
     if ( !Srb )
     {
-      v26 = -1073741670;
+      v25 = -1073741670;
       goto LABEL_35;
     }
     ContiguousIoResources = StorAllocateContiguousIoResources(
                               ((*(_DWORD *)(v2 + 484) + 7) & 0xFFFFFFF8) + 1104,
                               v12,
                               v2);
-    v35 = (__int64)ContiguousIoResources;
+    v34 = (__int64)ContiguousIoResources;
     v15 = ContiguousIoResources;
     if ( !ContiguousIoResources )
     {
-      v26 = -1073741670;
+      v25 = -1073741670;
       goto LABEL_47;
     }
     v6 = (__int64)(ContiguousIoResources + 6);
@@ -157,14 +156,14 @@ __int64 __fastcall RaUnitScsiFreeDumpPointersIoctl(__int64 a1, _IRP *a2)
       Srb[v18 + 8] = *(_BYTE *)(a1 + 96);
       Srb[v18 + 9] = *(_BYTE *)(a1 + 97);
       Srb[v18 + 10] = *(_BYTE *)(a1 + 98);
-      v32 = 1;
-      v33 = Srb;
+      v31 = 1;
+      v32 = Srb;
     }
     else
     {
       *((_DWORD *)Srb + 3) = 256;
       *(_WORD *)Srb = 88;
-      v30 = *((_DWORD *)Srb + 3);
+      v29 = *((_DWORD *)Srb + 3);
       Srb[2] = 39;
       *((_QWORD *)Srb + 3) = v5;
       *((_DWORD *)Srb + 4) = 112;
@@ -172,9 +171,9 @@ __int64 __fastcall RaUnitScsiFreeDumpPointersIoctl(__int64 a1, _IRP *a2)
       *((_DWORD *)Srb + 5) = 10;
       if ( v17 )
       {
-        v30 = 128;
+        v29 = 128;
       }
-      *((_DWORD *)Srb + 3) = v30;
+      *((_DWORD *)Srb + 3) = v29;
       Srb[5] = *(_BYTE *)(a1 + 96);
       Srb[6] = *(_BYTE *)(a1 + 97);
       Srb[7] = *(_BYTE *)(a1 + 98);
@@ -226,30 +225,30 @@ __int64 __fastcall RaUnitScsiFreeDumpPointersIoctl(__int64 a1, _IRP *a2)
     }
   }
   StorPortReleaseAdditionalCrashDumpArea((_QWORD *)(*(_QWORD *)(a1 + 24) + 760LL), (__int64)&MdlAddress->Process);
-  ExFreePoolWithTag(v34->MdlAddress, 'DCaR');
-  memset_0(v34, 0, 0x68uLL);
+  ExFreePoolWithTag(v33->MdlAddress, 'DCaR');
+  memset_0(v33, 0, 0x68uLL);
   a2->IoStatus.Information = 0LL;
-  v24 = Srb;
-  v25 = v33;
-  v26 = 0;
-  v27 = v33;
-  if ( v35 )
+  v23 = Srb;
+  v24 = v32;
+  v25 = 0;
+  v26 = v32;
+  if ( v34 )
   {
-    RaidXrbDeallocateResources(v6, 0, v23);
-    StorFreeContiguousIoResources(v2, v35);
-    v25 = v33;
-    v27 = v33;
+    RaidXrbDeallocateResources(v6, 0);
+    StorFreeContiguousIoResources(v2, v34);
+    v24 = v32;
+    v26 = v32;
   }
   if ( Srb )
   {
-    if ( v32 == 1 )
+    if ( v31 == 1 )
     {
-      if ( v27 )
+      if ( v26 )
       {
-        v24 = v25;
+        v23 = v24;
       }
-      *((_QWORD *)v24 + 10) = 0LL;
-      *((_QWORD *)v24 + 13) = 0LL;
+      *((_QWORD *)v23 + 10) = 0LL;
+      *((_QWORD *)v23 + 13) = 0LL;
       goto LABEL_33;
     }
 LABEL_47:
@@ -263,5 +262,5 @@ LABEL_33:
 LABEL_35:
     ExFreePoolWithTag(v5, 'DCaR');
   }
-  return RaidCompleteRequestEx(a2, 0, v26);
+  return RaidCompleteRequestEx(a2, 0, v25);
 }

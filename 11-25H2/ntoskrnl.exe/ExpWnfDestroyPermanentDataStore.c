@@ -23,7 +23,7 @@ void __fastcall ExpWnfDestroyPermanentDataStore(_QWORD *P)
   __int64 *v8; // rbp
   void *v9; // rcx
 
-  v2 = KeAbPreAcquire((__int64)&ExpWnfPermenentDataStoresListLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&ExpWnfPermenentDataStoresListLock, 0LL);
   v3 = _interlockedbittestandset64((volatile signed __int32 *)&ExpWnfPermenentDataStoresListLock, 0LL);
   v4 = v2;
   if ( v3 )
@@ -49,7 +49,7 @@ void __fastcall ExpWnfDestroyPermanentDataStore(_QWORD *P)
     ExfTryToWakePushLock((volatile signed __int64 *)&ExpWnfPermenentDataStoresListLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpWnfPermenentDataStoresListLock);
-  v7 = KeAbPreAcquire((__int64)(P + 1), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(P + 1), 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)P + 2, 0LL) )
   {

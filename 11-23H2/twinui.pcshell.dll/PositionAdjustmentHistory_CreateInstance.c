@@ -87,7 +87,7 @@ LABEL_7:
       (*(void (__fastcall **)(volatile int *))(*(_QWORD *)v8 + 8LL))(v8);
       goto LABEL_8;
     }
-    if ( InlineIsEqualGUID(v7, &GUID_fd10ce77_803f_4316_961f_cc6c4ac32fca, v15 + 2) )
+    if ( InlineIsEqualGUID(v7, &GUID_fd10ce77_803f_4316_961f_cc6c4ac32fca) )
     {
       *a2 = v12;
       v8 = (volatile int *)v12;

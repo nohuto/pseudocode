@@ -7,28 +7,26 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-void __fastcall anonymous_namespace_::SwitchMouseCursors(int a1, unsigned __int8 a2, __int64 a3)
+void __fastcall anonymous_namespace_::SwitchMouseCursors(int a1, __int64 a2)
 {
-  int v3; // ebx
-  int v4; // ecx
-  int v5; // ecx
-  __int64 v6; // rcx
-  char v7; // dl
-  __int64 v8; // r8
-  __int64 v9; // rcx
-  char v10; // dl
-  __int64 v11; // r8
+  int v2; // ebx
+  __int64 v3; // rcx
+  __int64 v4; // rcx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rdx
 
-  v3 = a2;
-  v4 = a1 - 2;
-  if ( v4 )
+  v2 = (unsigned __int8)a2;
+  v3 = (unsigned int)(a1 - 2);
+  if ( (_DWORD)v3 )
   {
-    v5 = v4 - 1;
-    if ( v5 )
+    v4 = (unsigned int)(v3 - 1);
+    if ( (_DWORD)v4 )
     {
-      if ( v5 == 1 )
+      if ( (_DWORD)v4 == 1 )
       {
-        _InterlockedOr((volatile signed __int32 *)(*(_QWORD *)(W32GetUserSessionState(1, a2, a3) + 37488) + 100LL), 1u);
+        _InterlockedOr((volatile signed __int32 *)(*(_QWORD *)(W32GetUserSessionState(v4, a2) + 37488) + 100LL), 1u);
       }
       else
       {
@@ -37,19 +35,17 @@ void __fastcall anonymous_namespace_::SwitchMouseCursors(int a1, unsigned __int8
     }
     else
     {
-      v6 = *(_QWORD *)(W32GetUserSessionState(0, a2, a3) + 37488);
-      _InterlockedAnd((volatile signed __int32 *)(v6 + 100), 0xFFFFF8FF);
-      _InterlockedOr(
-        (volatile signed __int32 *)(*(_QWORD *)(W32GetUserSessionState(v6, v7, v8) + 37488) + 100LL),
-        0x100u);
+      v5 = *(_QWORD *)(W32GetUserSessionState(v4, a2) + 37488);
+      _InterlockedAnd((volatile signed __int32 *)(v5 + 100), 0xFFFFF8FF);
+      _InterlockedOr((volatile signed __int32 *)(*(_QWORD *)(W32GetUserSessionState(v5, v6) + 37488) + 100LL), 0x100u);
     }
   }
   else
   {
-    v9 = *(_QWORD *)(W32GetUserSessionState(0, a2, a3) + 37488);
-    _InterlockedAnd((volatile signed __int32 *)(v9 + 100), 0xFFFFF8FF);
+    v7 = *(_QWORD *)(W32GetUserSessionState(v3, a2) + 37488);
+    _InterlockedAnd((volatile signed __int32 *)(v7 + 100), 0xFFFFF8FF);
     _InterlockedOr(
-      (volatile signed __int32 *)(*(_QWORD *)(W32GetUserSessionState(v9, v10, v11) + 37488) + 100LL),
-      (v3 + 1) << 9);
+      (volatile signed __int32 *)(*(_QWORD *)(W32GetUserSessionState(v7, v8) + 37488) + 100LL),
+      (v2 + 1) << 9);
   }
 }

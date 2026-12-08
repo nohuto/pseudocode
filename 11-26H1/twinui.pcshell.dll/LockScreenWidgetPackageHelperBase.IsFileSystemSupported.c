@@ -38,7 +38,7 @@ bool __fastcall LockScreenWidgetPackageHelperBase::IsFileSystemSupported(__int64
   v5 = 0;
   if ( GetVolumeInformationW(v4, 0LL, 0, 0LL, 0LL, 0LL, lpFileSystemNameBuffer, nFileSystemNameSize) )
   {
-    v5 = std::wstring::find((__int64)v11, (__int64)L"NTFS", 0LL) != -1;
+    v5 = std::wstring::find((__int64)v11, (__int64)L"NTFS") != -1;
   }
   winrt::handle_type<winrt::impl::hstring_traits>::close(&v9);
   std::wstring::_Tidy_deallocate((__int64)v11);

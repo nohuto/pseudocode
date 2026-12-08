@@ -26,7 +26,7 @@ NTSTATUS __fastcall RaidAdapterSurpriseRemovalIrp(__int64 a1, _IRP *a2)
   char v3; // si
   int v4; // r12d
   int v5; // r14d
-  __int64 v8; // r8
+  char v8; // r8
   _WORD *v9; // rdx
   char v10; // cl
   _WORD *v11; // rdx
@@ -78,7 +78,7 @@ NTSTATUS __fastcall RaidAdapterSurpriseRemovalIrp(__int64 a1, _IRP *a2)
     RaidAdapterDisableRpmbInterface((UNICODE_STRING *)a1);
     if ( (unsigned int)RaidIsAdapterControlSupported(a1, 16) )
     {
-      v5 = RaCallMiniportAdapterControl(a1 + 336, 16LL, 0LL);
+      v5 = RaCallMiniportAdapterControl(a1 + 336);
       v3 = 1;
     }
     RaidReleaseAdapterRemoveLockAndWait(a1);

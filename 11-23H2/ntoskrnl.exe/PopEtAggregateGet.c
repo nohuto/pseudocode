@@ -136,7 +136,7 @@ __int64 __fastcall PopEtAggregateGet(_DWORD *a1, unsigned __int8 *a2, __int64 *a
         *(_DWORD *)(v7 + 4) = v10;
         if ( v22 )
         {
-          PopEtBucketsFree(v22, 0LL);
+          PopEtBucketsFree(v22);
           v10 = *(_DWORD *)(v7 + 4);
         }
         goto LABEL_23;

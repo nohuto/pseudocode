@@ -11,101 +11,101 @@
  */
 
 // write access to const memory has been detected, the output may be wrong!
-__int64 __fastcall FreeWindowStation(__int64 *a1, __int64 a2)
+__int64 __fastcall FreeWindowStation(__int64 *a1)
 {
-  __int64 v2; // rdi
-  void *v3; // rcx
-  struct _RTL_ATOM_TABLE *v4; // rcx
-  __int64 v5; // rax
-  __int64 v6; // rsi
-  __int64 v7; // rbp
-  void *v8; // rcx
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v14; // rbx
-  _QWORD v15[7]; // [rsp+20h] [rbp-38h] BYREF
-  char v16; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v17; // [rsp+68h] [rbp+10h] BYREF
+  __int64 v1; // rdi
+  void *v2; // rcx
+  struct _RTL_ATOM_TABLE *v3; // rcx
+  __int64 v4; // rax
+  __int64 v5; // rsi
+  __int64 v6; // rbp
+  void *v7; // rcx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // r9
+  __int64 v13; // rbx
+  _QWORD v14[7]; // [rsp+20h] [rbp-38h] BYREF
+  char v15; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v16; // [rsp+68h] [rbp+10h] BYREF
 
-  v2 = *a1;
-  v17 = 0LL;
-  *(_DWORD *)(v2 + 64) |= 0x10u;
-  v3 = *(void **)(v2 + 208);
-  if ( v3 )
+  v1 = *a1;
+  v16 = 0LL;
+  *(_DWORD *)(v1 + 64) |= 0x10u;
+  v2 = *(void **)(v1 + 208);
+  if ( v2 )
   {
-    Win32FreePool(v3);
-    *(_QWORD *)(v2 + 208) = 0LL;
-    *(_DWORD *)(v2 + 200) = 0;
+    Win32FreePool(v2);
+    *(_QWORD *)(v1 + 208) = 0LL;
+    *(_DWORD *)(v1 + 200) = 0;
   }
-  if ( (*(_DWORD *)(v2 + 64) & 4) == 0 && gpEventSwitchDesktop )
+  if ( (*(_DWORD *)(v1 + 64) & 4) == 0 && gpEventSwitchDesktop )
   {
     KeSetEvent((PRKEVENT)gpEventSwitchDesktop, 1, 0);
     ObfDereferenceObject(gpEventSwitchDesktop);
     gpEventSwitchDesktop = 0LL;
   }
-  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v16, a2);
-  v4 = *(struct _RTL_ATOM_TABLE **)(v2 + 168);
-  if ( v4 )
+  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v15);
+  v3 = *(struct _RTL_ATOM_TABLE **)(v1 + 168);
+  if ( v3 )
   {
-    RtlDestroyAtomTable(v4);
+    RtlDestroyAtomTable(v3);
   }
-  *(_QWORD *)(v2 + 80) = W32GetThreadWin32Thread((__int64)KeGetCurrentThread());
-  HMAssignmentUnlock(v2 + 112);
-  HMAssignmentUnlock(v2 + 104);
-  HMAssignmentUnlock(v2 + 96);
-  xxxEmptyClipboard((void **)v2);
-  if ( (*(_DWORD *)(v2 + 64) & 0x10) == 0 )
+  *(_QWORD *)(v1 + 80) = W32GetThreadWin32Thread((__int64)KeGetCurrentThread());
+  HMAssignmentUnlock(v1 + 112);
+  HMAssignmentUnlock(v1 + 104);
+  HMAssignmentUnlock(v1 + 96);
+  xxxEmptyClipboard((void **)v1);
+  if ( (*(_DWORD *)(v1 + 64) & 0x10) == 0 )
   {
-    xxxCloseClipboard((struct tagWINDOWSTATION *)v2);
+    xxxCloseClipboard((struct tagWINDOWSTATION *)v1);
   }
-  CloseClipboardToken((struct tagWINDOWSTATION *)v2);
+  CloseClipboardToken((struct tagWINDOWSTATION *)v1);
   while ( 1 )
   {
-    v5 = *(_QWORD *)(v2 + 152);
-    if ( !v5 )
+    v4 = *(_QWORD *)(v1 + 152);
+    if ( !v4 )
     {
       break;
     }
-    v17 = *(_QWORD *)(v2 + 152);
-    *(_QWORD *)(v2 + 152) = *(_QWORD *)(v5 + 240);
-    *(_QWORD *)(v17 + 240) = 0LL;
-    *(_DWORD *)(v17 + 320) &= ~0x800000u;
-    HMAssignmentUnlock((__int64)&v17);
+    v16 = *(_QWORD *)(v1 + 152);
+    *(_QWORD *)(v1 + 152) = *(_QWORD *)(v4 + 240);
+    *(_QWORD *)(v16 + 240) = 0LL;
+    *(_DWORD *)(v16 + 320) &= ~0x800000u;
+    HMAssignmentUnlock((__int64)&v16);
   }
-  if ( (*(_DWORD *)(v2 + 64) & 4) == 0 )
+  if ( (*(_DWORD *)(v1 + 64) & 4) == 0 )
   {
-    v6 = *(_QWORD *)(v2 + 72);
-    if ( v6 )
+    v5 = *(_QWORD *)(v1 + 72);
+    if ( v5 )
     {
-      v7 = *(_QWORD *)(v6 + 24);
-      while ( v6 != v7 )
+      v6 = *(_QWORD *)(v5 + 24);
+      while ( v5 != v6 )
       {
-        v14 = *(_QWORD *)(v6 + 16);
-        HMMarkObjectDestroy(v6);
-        *(_DWORD *)(v6 + 32) |= 0x20000000u;
-        v15[0] = v2 + 72;
-        v15[1] = v14;
-        HMAssignmentLock((__int64)v15, 0LL);
-        v6 = *(_QWORD *)(v2 + 72);
+        v13 = *(_QWORD *)(v5 + 16);
+        HMMarkObjectDestroy(v5);
+        *(_DWORD *)(v5 + 32) |= 0x20000000u;
+        v14[0] = v1 + 72;
+        v14[1] = v13;
+        HMAssignmentLock((__int64)v14, 0LL);
+        v5 = *(_QWORD *)(v1 + 72);
       }
-      HMMarkObjectDestroy(v6);
-      *(_DWORD *)(v6 + 32) |= 0x20000000u;
-      HMAssignmentUnlock(v2 + 72);
+      HMMarkObjectDestroy(v5);
+      *(_DWORD *)(v5 + 32) |= 0x20000000u;
+      HMAssignmentUnlock(v1 + 72);
       gdwHydraHint |= 0x10000u;
     }
   }
-  v8 = *(void **)(v2 + 192);
-  if ( v8 )
+  v7 = *(void **)(v1 + 192);
+  if ( v7 )
   {
-    Win32FreePool(v8);
-    *(_QWORD *)(v2 + 192) = 0LL;
+    Win32FreePool(v7);
+    *(_QWORD *)(v1 + 192) = 0LL;
   }
   ExReleaseRundownProtection(gWinstaRunRef);
-  if ( !v16 )
+  if ( !v15 )
   {
-    UserSessionSwitchLeaveCrit(v10, v9, v11, v12);
+    UserSessionSwitchLeaveCrit(v9, v8, v10, v11);
   }
   return 0LL;
 }

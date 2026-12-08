@@ -24,62 +24,61 @@ __int64 __fastcall DisplayID_GetVideoModeDescriptors(
 {
   unsigned __int16 *v5; // r15
   int PhysicalSize; // ebx
-  _BYTE *v10; // rdx
-  unsigned __int64 v11; // rcx
-  bool v12; // si
-  SIZE_T v13; // rax
-  char v14; // bl
-  char v15; // al
-  unsigned __int16 v16; // di
-  __int64 v17; // r14
-  int v18; // r12d
-  unsigned int v19; // r15d
-  _BYTE *v20; // r14
-  char v21; // al
-  int v22; // r9d
-  unsigned int v23; // r10d
-  bool IsValidBlock; // al
-  unsigned __int8 v25; // r8
-  __int16 v26; // r11
-  unsigned __int8 v27; // r12
-  __int64 v28; // rax
-  const struct _DISPLAYID_DETAILED_TIMING_DESCRIPTOR *v29; // rcx
-  __int64 v30; // r8
-  unsigned __int16 v31; // dx
-  USHORT v32; // dx
+  bool v10; // si
+  SIZE_T v11; // rax
+  char v12; // bl
+  char v13; // al
+  unsigned __int16 v14; // di
+  __int64 v15; // r14
+  int v16; // r12d
+  unsigned int v17; // r15d
+  _BYTE *v18; // r14
+  char v19; // al
+  unsigned __int64 v20; // rcx
+  int v21; // r9d
+  unsigned int v22; // r10d
+  unsigned __int8 v23; // r8
+  __int16 v24; // r11
+  unsigned __int8 v25; // r12
+  __int64 v26; // rax
+  const struct _DISPLAYID_DETAILED_TIMING_DESCRIPTOR *v27; // rcx
+  __int64 v28; // r8
+  __int64 v29; // rcx
+  unsigned __int16 v30; // dx
+  USHORT v31; // dx
   USHORT *p_HorizontalImageSize; // rax
-  USHORT v34; // r8
-  __int64 v35; // rcx
-  unsigned int v36; // [rsp+38h] [rbp-91h] BYREF
+  USHORT v33; // r8
+  __int64 v34; // rcx
+  unsigned int v35; // [rsp+38h] [rbp-91h] BYREF
   int i; // [rsp+3Ch] [rbp-8Dh]
-  unsigned __int64 v38; // [rsp+40h] [rbp-89h]
-  __int64 v39; // [rsp+48h] [rbp-81h]
-  _BYTE *v40; // [rsp+50h] [rbp-79h] BYREF
-  void *v41; // [rsp+58h] [rbp-71h]
-  __int64 v42; // [rsp+60h] [rbp-69h]
-  struct _VideoModeDescriptor *v43; // [rsp+68h] [rbp-61h]
-  unsigned __int64 v44; // [rsp+70h] [rbp-59h]
-  __int64 v45; // [rsp+78h] [rbp-51h]
-  _BYTE *v46; // [rsp+80h] [rbp-49h] BYREF
-  char v47; // [rsp+88h] [rbp-41h]
-  unsigned int v50; // [rsp+138h] [rbp+6Fh] BYREF
-  unsigned __int16 *v51; // [rsp+140h] [rbp+77h]
+  unsigned __int64 v37; // [rsp+40h] [rbp-89h]
+  __int64 v38; // [rsp+48h] [rbp-81h]
+  _BYTE *v39; // [rsp+50h] [rbp-79h] BYREF
+  void *v40; // [rsp+58h] [rbp-71h]
+  __int64 v41; // [rsp+60h] [rbp-69h]
+  struct _VideoModeDescriptor *v42; // [rsp+68h] [rbp-61h]
+  unsigned __int64 v43; // [rsp+70h] [rbp-59h]
+  __int64 v44; // [rsp+78h] [rbp-51h]
+  _BYTE *v45; // [rsp+80h] [rbp-49h] BYREF
+  char v46; // [rsp+88h] [rbp-41h]
+  unsigned int v49; // [rsp+138h] [rbp+6Fh] BYREF
+  unsigned __int16 *v50; // [rsp+140h] [rbp+77h]
 
-  v51 = a4;
+  v50 = a4;
   v5 = a4;
   if ( !a3 )
   {
     return 3221225485LL;
   }
-  v39 = *a2;
-  memset(a3, 0, 56 * v39);
+  v38 = *a2;
+  memset(a3, 0, 56 * v38);
   *v5 = -1;
-  v50 = 0;
-  v36 = 0;
-  PhysicalSize = DisplayID_GetPhysicalSize(a1, &v50, &v36);
+  v49 = 0;
+  v35 = 0;
+  PhysicalSize = DisplayID_GetPhysicalSize(a1, &v49, &v35);
   if ( PhysicalSize >= 0 )
   {
-    v38 = __PAIR64__(v36, v50);
+    v37 = __PAIR64__(v35, v49);
   }
   else
   {
@@ -87,223 +86,213 @@ __int64 __fastcall DisplayID_GetVideoModeDescriptors(
     {
       return (unsigned int)PhysicalSize;
     }
-    v38 = 0LL;
+    v37 = 0LL;
   }
+  v39 = 0LL;
+  v10 = (int)DisplayID_GetBlock((__int64 *)a1, 39, &v39) >= 0;
+  LOBYTE(v49) = 0;
   v40 = 0LL;
-  v12 = (int)DisplayID_GetBlock((__int64)a1, (unsigned __int8 *)0x27, &v40) >= 0;
-  LOBYTE(v50) = 0;
-  v41 = 0LL;
   if ( !a5 )
   {
     goto LABEL_13;
   }
-  v13 = 56LL * a5;
+  v11 = 56LL * a5;
   if ( !is_mul_ok(a5, 0x38uLL) )
   {
-    v13 = -1LL;
+    v11 = -1LL;
   }
-  v41 = operator new[](v13, 0x32444944u, POOL_FLAG_PAGED);
-  if ( !v41 )
+  v40 = operator new[](v11, 0x32444944u, POOL_FLAG_PAGED);
+  if ( !v40 )
   {
     return 3221225495LL;
   }
 LABEL_13:
-  v14 = 0;
-  if ( v12 )
+  v12 = 0;
+  if ( v10 )
   {
-    v10 = v40;
-    if ( *v40 == 39 && (unsigned __int8)(v40[2] - 3) <= 0xF5u && v40[3] > 1u )
+    if ( *v39 == 39 && (unsigned __int8)(v39[2] - 3) <= 0xF5u && v39[3] > 1u )
     {
-      v15 = v40[1];
-      if ( (v15 & 7) != 0 )
+      v13 = v39[1];
+      if ( (v13 & 7) != 0 )
       {
-        if ( (v15 & 0x40) != 0 )
+        if ( (v13 & 0x40) != 0 )
         {
-          v12 = 0;
+          v10 = 0;
         }
-        else if ( v15 < 0 )
+        else if ( v13 < 0 )
         {
-          LOBYTE(v50) = 1;
-        }
-      }
-      else
-      {
-        LOBYTE(v50) = (unsigned __int8)v15 >> 7;
-      }
-      v11 = (unsigned __int8)v40[4];
-      v14 = 5;
-      if ( v40[4] )
-      {
-        v11 = (unsigned int)(v11 - 1);
-        if ( (_DWORD)v11 )
-        {
-          v11 = (unsigned int)(v11 - 1);
-          if ( (_DWORD)v11 == 1 )
-          {
-            v14 = (v40[5] != 0) + 3;
-          }
-        }
-        else
-        {
-          v14 = 6;
+          LOBYTE(v49) = 1;
         }
       }
       else
       {
-        v14 = (v40[5] != 0) + 1;
+        LOBYTE(v49) = (unsigned __int8)v13 >> 7;
+      }
+      v12 = 5;
+      if ( v39[4] )
+      {
+        if ( v39[4] == 1 )
+        {
+          v12 = 6;
+        }
+        else if ( v39[4] == 3 )
+        {
+          v12 = (v39[5] != 0) + 3;
+        }
+      }
+      else
+      {
+        v12 = (v39[5] != 0) + 1;
       }
     }
     else
     {
-      v12 = 0;
+      v10 = 0;
     }
   }
+  v14 = 0;
+  v15 = *(_QWORD *)a1;
   v16 = 0;
-  v17 = *(_QWORD *)a1;
-  v18 = 0;
-  LOWORD(v36) = 0;
-  v42 = v17;
-  for ( i = 0; v18 < *((_DWORD *)a1 + 5); i = v18 )
+  LOWORD(v35) = 0;
+  v41 = v15;
+  for ( i = 0; v16 < *((_DWORD *)a1 + 5); i = v16 )
   {
-    v19 = *(unsigned __int8 *)(v17 + 1);
-    if ( v19 >= 3 )
+    v17 = *(unsigned __int8 *)(v15 + 1);
+    if ( v17 >= 3 )
     {
-      v11 = v17 + 4;
-      v20 = (_BYTE *)((v17 + 4) & -(__int64)((_BYTE)v19 != 0));
+      v18 = (_BYTE *)((v15 + 4) & -(__int64)((_BYTE)v17 != 0));
       do
       {
-        v21 = *v20;
-        if ( !*v20 )
+        v19 = *v18;
+        if ( !*v18 )
         {
           break;
         }
-        v11 = (unsigned __int8)v20[2];
-        v22 = v11 + 3;
-        LODWORD(v40) = v11 + 3;
-        v23 = v11 + 3;
-        v45 = (unsigned int)(v11 + 3);
-        if ( (int)v19 < (int)v11 + 3 )
+        v20 = (unsigned __int8)v18[2];
+        v21 = v20 + 3;
+        LODWORD(v39) = v20 + 3;
+        v22 = v20 + 3;
+        v44 = (unsigned int)(v20 + 3);
+        if ( (int)v17 < (int)v20 + 3 )
         {
           break;
         }
-        if ( v21 == 34 )
+        if ( v19 == 34 )
         {
-          v46 = v20;
-          v44 = v11 / 0x14;
-          v47 = v11 / 0x14;
-          IsValidBlock = DisplayID_Type7Timing_Parser::IsValidBlock((DisplayID_Type7Timing_Parser *)&v46);
-          v11 = 0LL;
-          if ( IsValidBlock )
+          v45 = v18;
+          v43 = v20 / 0x14;
+          v46 = v20 / 0x14;
+          if ( DisplayID_Type7Timing_Parser::IsValidBlock((DisplayID_Type7Timing_Parser *)&v45) )
           {
-            v27 = 0;
-            if ( v25 )
+            v25 = 0;
+            if ( v23 )
             {
               while ( 1 )
               {
-                v28 = v39;
-                if ( !(_WORD)v39 )
+                v26 = v38;
+                if ( !(_WORD)v38 )
                 {
                   goto LABEL_50;
                 }
-                LOWORD(v28) = v39 - 1;
-                v39 = v28;
-                v43 = &a3[v16];
-                if ( v27 >= v25 )
+                LOWORD(v26) = v38 - 1;
+                v38 = v26;
+                v42 = &a3[v14];
+                if ( v25 >= v23 )
                 {
-                  v29 = 0LL;
+                  v27 = 0LL;
                 }
                 else
                 {
-                  v29 = (const struct _DISPLAYID_DETAILED_TIMING_DESCRIPTOR *)&v20[20 * v27 + 3];
+                  v27 = (const struct _DISPLAYID_DETAILED_TIMING_DESCRIPTOR *)&v18[20 * v25 + 3];
                 }
-                if ( (int)DisplayID_GetVideoModeFromType7Desc(v29, &a3[v16]) >= 0 )
+                if ( (int)DisplayID_GetVideoModeFromType7Desc(v27, &a3[v14]) >= 0 )
                 {
-                  if ( v12 )
+                  if ( v10 )
                   {
-                    AddVideoModesWithStereoCode(v14, v50, v30, (__int64)v41, &v36, (__int64)a3);
-                    v16 = v36;
+                    AddVideoModesWithStereoCode(v12, v49, v28, (__int64)v40, &v35, (__int64)a3);
+                    v14 = v35;
                   }
                   else
                   {
-                    v43->StereoModeType = 0;
-                    LOWORD(v36) = ++v16;
+                    v42->StereoModeType = 0;
+                    LOWORD(v35) = ++v14;
                   }
                 }
-                v25 = v44;
-                if ( ++v27 >= (unsigned __int8)v44 )
+                v23 = v43;
+                if ( ++v25 >= (unsigned __int8)v43 )
                 {
-                  v22 = (int)v40;
-                  v23 = v45;
-                  v26 = v39;
+                  v21 = (int)v39;
+                  v22 = v44;
+                  v24 = v38;
                   break;
                 }
               }
             }
-            if ( !v26 )
+            if ( !v24 )
             {
               break;
             }
           }
         }
-        v19 -= v22;
-        v20 += v23;
+        v17 -= v21;
+        v18 += v22;
       }
-      while ( v19 >= 3 );
+      while ( v17 >= 3 );
 LABEL_50:
-      v17 = v42;
-      v18 = i;
+      v15 = v41;
+      v16 = i;
     }
-    v5 = v51;
-    if ( !v18 && v16 )
+    v5 = v50;
+    if ( !v16 && v14 )
     {
-      *v51 = 0;
+      *v50 = 0;
     }
-    if ( !(_WORD)v39 )
+    if ( !(_WORD)v38 )
     {
       break;
     }
-    v11 = (unsigned int)Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline(v11, v10)
-        ? *(unsigned __int8 *)(v17 + 1) + 5LL
-        : (unsigned __int8)(*(_BYTE *)(v17 + 1) + 5);
-    v17 += v11;
-    ++v18;
-    v42 = v17;
+    v29 = (unsigned int)Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline()
+        ? *(unsigned __int8 *)(v15 + 1) + 5LL
+        : (unsigned __int8)(*(_BYTE *)(v15 + 1) + 5);
+    v15 += v29;
+    ++v16;
+    v41 = v15;
   }
-  *a2 = v16;
-  if ( v41 )
+  *a2 = v14;
+  if ( v40 )
   {
-    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v41);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v40);
   }
-  if ( !v16 )
+  if ( !v14 )
   {
     return 3221225659LL;
   }
   if ( *v5 == 0xFFFF )
   {
     *v5 = 0;
-    v31 = 0;
-    while ( !(unsigned __int16)_mm_extract_epi16(*(__m128i *)&a3[v31].HorizontalSyncPulseWidth, 2) )
+    v30 = 0;
+    while ( !(unsigned __int16)_mm_extract_epi16(*(__m128i *)&a3[v30].HorizontalSyncPulseWidth, 2) )
     {
-      if ( ++v31 >= v16 )
+      if ( ++v30 >= v14 )
       {
         goto LABEL_69;
       }
     }
-    *v5 = v31;
+    *v5 = v30;
   }
 LABEL_69:
-  v32 = v38;
+  v31 = v37;
   p_HorizontalImageSize = &a3->HorizontalImageSize;
-  v34 = WORD2(v38);
-  v35 = v16;
+  v33 = WORD2(v37);
+  v34 = v14;
   do
   {
     *((_BYTE *)p_HorizontalImageSize + 17) = 2;
-    *p_HorizontalImageSize = v32;
-    p_HorizontalImageSize[1] = v34;
+    *p_HorizontalImageSize = v31;
+    p_HorizontalImageSize[1] = v33;
     p_HorizontalImageSize += 28;
-    --v35;
+    --v34;
   }
-  while ( v35 );
+  while ( v34 );
   return 0LL;
 }

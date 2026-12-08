@@ -35,7 +35,7 @@ char *__fastcall std::__append_nine_digits<char>(unsigned int a1, char *a2)
   else
   {
     v7 = 48;
-    return std::fill_n<char *,int,char>(a2, 9, &v7, 0LL);
+    return std::fill_n<char *,int,char>(a2, 9, &v7);
   }
   return result;
 }

@@ -20,7 +20,7 @@ struct tagRECT *__fastcall WindowMargins::GetPhysicalFrameBounds(
   char v5; // bp
   char v6; // dl
   char v7; // r8
-  __int64 v8; // rdx
+  char v8; // dl
   char v9; // r8
   struct WindowMargins::CWindowMarginProp *v10; // rax
   __int64 v11; // rax
@@ -83,16 +83,16 @@ struct tagRECT *__fastcall WindowMargins::GetPhysicalFrameBounds(
     (__int64)&v36);
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x100000) == 0
-    || (LOBYTE(v8) = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v8 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    LOBYTE(v8) = 0;
+    v8 = 0;
   }
   if ( *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
     || (v9 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
   {
     v9 = 0;
   }
-  if ( (_BYTE)v8 || v9 )
+  if ( v8 || v9 )
   {
     *(_DWORD *)v29 = *(_DWORD *)this;
     WPP_RECORDER_AND_TRACE_SF_dddddd(
@@ -111,7 +111,7 @@ struct tagRECT *__fastcall WindowMargins::GetPhysicalFrameBounds(
       *(_DWORD *)this - *((_DWORD *)this + 2),
       *((_DWORD *)this + 3) - *((_DWORD *)this + 1));
   }
-  v10 = WindowMargins::CWindowMarginProp::GetOrCreate((struct tagWND *)retstr, v8);
+  v10 = WindowMargins::CWindowMarginProp::GetOrCreate((struct tagWND *)retstr);
   if ( v10 )
   {
     v11 = *(_QWORD *)((char *)v10 + 44);

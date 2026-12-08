@@ -32,11 +32,7 @@ __int64 **__fastcall std::_Tree<std::_Tmap_traits<winrt::com_ptr<IApplicationVie
   }
   else
   {
-    i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min(
-          (_QWORD *)v5,
-          0LL,
-          a3,
-          v3);
+    i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min((_QWORD *)v5);
   }
   v8 = (CWin32ApplicationView **)std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::com_ptr<IApplicationView> const,std::shared_ptr<SnapInteraction::InteractionRecord>>>>::_Extract(
                                    v3,

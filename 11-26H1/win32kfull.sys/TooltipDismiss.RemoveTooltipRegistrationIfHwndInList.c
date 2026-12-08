@@ -6,37 +6,36 @@
  *     <none>
  */
 
-char __fastcall TooltipDismiss::RemoveTooltipRegistrationIfHwndInList(TooltipDismiss *this, HWND a2, __int64 a3)
+char __fastcall TooltipDismiss::RemoveTooltipRegistrationIfHwndInList(TooltipDismiss *this, HWND a2)
 {
   __int64 UserSessionState; // rax
-  int v5; // ecx
-  __int64 v6; // r8
-  TooltipDismiss **v7; // rdx
+  __int64 v4; // rcx
+  TooltipDismiss **v5; // rdx
   TooltipDismiss **i; // rbx
-  TooltipDismiss ***v9; // rdi
+  TooltipDismiss ***v7; // rdi
 
-  UserSessionState = W32GetUserSessionState((_DWORD)this, (_DWORD)a2, a3);
-  v7 = 0LL;
-  for ( i = *(TooltipDismiss ***)(UserSessionState + 72464); ; i = *v9 )
+  UserSessionState = W32GetUserSessionState(this, a2);
+  v5 = 0LL;
+  for ( i = *(TooltipDismiss ***)(UserSessionState + 72464); ; i = *v7 )
   {
     if ( !i )
     {
       return 0;
     }
-    v9 = (TooltipDismiss ***)(i + 1);
+    v7 = (TooltipDismiss ***)(i + 1);
     if ( this == *i )
     {
       break;
     }
-    v7 = i;
+    v5 = i;
   }
-  if ( v7 )
+  if ( v5 )
   {
-    v7[1] = (TooltipDismiss *)*v9;
+    v5[1] = (TooltipDismiss *)*v7;
   }
   else
   {
-    *(_QWORD *)(W32GetUserSessionState(v5, 0, v6) + 72464) = *v9;
+    *(_QWORD *)(W32GetUserSessionState(v4, 0LL) + 72464) = *v7;
   }
   Win32FreePool(i);
   return 1;

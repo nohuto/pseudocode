@@ -11,28 +11,27 @@
 
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall std::deque<std::pair<std::string,std::string>>::_Emplace_back_internal<std::pair<std::string,std::string> const &>(
-        _QWORD *a1,
-        __int64 a2)
+        _QWORD *a1)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rbp
-  _QWORD *v6; // rbx
+  __int64 v2; // rdx
+  __int64 v3; // rbp
+  _QWORD *v4; // rbx
   _QWORD *result; // rax
 
   if ( a1[2] <= (unsigned __int64)(a1[4] + 1LL) )
   {
     std::deque<std::pair<std::string,std::string>>::_Growmap(a1);
   }
-  v4 = a1[2] - 1LL;
-  a1[3] &= v4;
-  v5 = a1[3] + a1[4];
-  if ( !*(_QWORD *)(a1[1] + 8 * (v4 & v5)) )
+  v2 = a1[2] - 1LL;
+  a1[3] &= v2;
+  v3 = a1[3] + a1[4];
+  if ( !*(_QWORD *)(a1[1] + 8 * (v2 & v3)) )
   {
-    *(_QWORD *)(a1[1] + 8 * (v4 & v5)) = operator new(64LL);
+    *(_QWORD *)(a1[1] + 8 * (v2 & v3)) = operator new(64LL);
   }
-  v6 = *(_QWORD **)(a1[1] + 8 * (v5 & (a1[2] - 1LL)));
-  std::string::string(v6, a2);
-  result = std::string::string(v6 + 4, a2 + 32);
+  v4 = *(_QWORD **)(a1[1] + 8 * (v3 & (a1[2] - 1LL)));
+  std::string::string(v4);
+  result = std::string::string(v4 + 4);
   ++a1[4];
   return result;
 }

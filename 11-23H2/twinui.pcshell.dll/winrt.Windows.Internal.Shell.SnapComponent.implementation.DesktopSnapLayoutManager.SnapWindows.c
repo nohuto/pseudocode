@@ -54,10 +54,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   v15 = 0LL;
   if ( v6 )
   {
-    std::vector<std::pair<unsigned __int64,winrt::Windows::Foundation::Rect>>::_Reallocate_exactly(
-      (__int64 *)&v14,
-      v6,
-      (__int64)this);
+    std::vector<std::pair<unsigned __int64,winrt::Windows::Foundation::Rect>>::_Reallocate_exactly((__int64 *)&v14, v6);
     v7 = v15;
     v5 = this;
   }

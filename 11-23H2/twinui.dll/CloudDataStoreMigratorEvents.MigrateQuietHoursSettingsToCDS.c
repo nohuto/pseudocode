@@ -40,55 +40,54 @@ void __fastcall CloudDataStoreMigratorEvents::MigrateQuietHoursSettingsToCDS(
   __int64 v6; // rcx
   unsigned __int32 v7; // eax
   DWORD v8; // ebx
-  __int64 v9; // r9
-  __int64 v10; // rdx
-  char *v11; // rdx
-  char v12; // bl
-  char v13; // al
+  __int64 v9; // rdx
+  char *v10; // rdx
+  char v11; // bl
+  char v12; // al
   LSTATUS ValueW; // eax
-  bool v15; // sf
-  const char *v16; // r9
+  bool v14; // sf
+  const char *v15; // r9
   PHKEY phkResult; // [rsp+20h] [rbp-3A8h]
   LPWSTR lpClass; // [rsp+28h] [rbp-3A0h]
   DWORD pulDeviceFamily; // [rsp+40h] [rbp-388h] BYREF
   DWORD cchName[2]; // [rsp+48h] [rbp-380h] BYREF
   HKEY hKey[2]; // [rsp+50h] [rbp-378h] BYREF
-  _OWORD v22[2]; // [rsp+60h] [rbp-368h] BYREF
-  __int64 v23; // [rsp+80h] [rbp-348h]
-  float v24; // [rsp+98h] [rbp-330h]
-  __int64 v25[6]; // [rsp+A0h] [rbp-328h] BYREF
-  int v26; // [rsp+D0h] [rbp-2F8h] BYREF
-  __int64 v27[4]; // [rsp+D8h] [rbp-2F0h] BYREF
-  char v28; // [rsp+F8h] [rbp-2D0h]
-  int v29; // [rsp+FCh] [rbp-2CCh]
-  const void *v30[4]; // [rsp+120h] [rbp-2A8h] BYREF
+  _OWORD v21[2]; // [rsp+60h] [rbp-368h] BYREF
+  __int64 v22; // [rsp+80h] [rbp-348h]
+  float v23; // [rsp+98h] [rbp-330h]
+  __int64 v24[6]; // [rsp+A0h] [rbp-328h] BYREF
+  int v25; // [rsp+D0h] [rbp-2F8h] BYREF
+  __int64 v26[4]; // [rsp+D8h] [rbp-2F0h] BYREF
+  char v27; // [rsp+F8h] [rbp-2D0h]
+  int v28; // [rsp+FCh] [rbp-2CCh]
+  const void *v29[4]; // [rsp+120h] [rbp-2A8h] BYREF
   __int64 Src[4]; // [rsp+140h] [rbp-288h] BYREF
-  _BYTE v32[8]; // [rsp+160h] [rbp-268h] BYREF
-  __int64 v33[4]; // [rsp+168h] [rbp-260h] BYREF
-  char v34; // [rsp+188h] [rbp-240h]
-  int v35; // [rsp+18Ch] [rbp-23Ch]
+  _BYTE v31[8]; // [rsp+160h] [rbp-268h] BYREF
+  __int64 v32[4]; // [rsp+168h] [rbp-260h] BYREF
+  char v33; // [rsp+188h] [rbp-240h]
+  int v34; // [rsp+18Ch] [rbp-23Ch]
   WCHAR Name[256]; // [rsp+1B0h] [rbp-218h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+3C8h] [rbp+0h]
 
   cchName[0] = 0;
   try
   {
-    wil::cloud_store::cloud_store(v25, a2, a3, a4, (__int64)phkResult, (__int64)lpClass, 30000);
+    wil::cloud_store::cloud_store(v24, a2, a3, a4, (__int64)phkResult, (__int64)lpClass, 30000);
     std::string::string(Src, &byte_180494117);
     wil::cloud_store::load_internal<Windows::Data::DoNotDisturb::QuietHoursSettings>(
-      (__int64)v25,
-      (__int64)&v26,
+      (__int64)v24,
+      (__int64)&v25,
       7,
       v4,
       Src);
     v5 = 2;
     std::string::~string(Src);
-    memset(v22, 0, sizeof(v22));
-    *(_QWORD *)&v22[0] = std::_List_alloc<0,std::_List_base_types<std::wstring>>::_Buynode0(v6, 0LL, 0LL);
-    v23 = 0LL;
-    v24 = FLOAT_1_0;
+    memset(v21, 0, sizeof(v21));
+    *(_QWORD *)&v21[0] = std::_List_alloc<0,std::_List_base_types<std::wstring>>::_Buynode0(v6, 0LL, 0LL);
+    v22 = 0LL;
+    v23 = FLOAT_1_0;
     std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Init(
-      (__int64 *)v22,
+      (__int64 *)v21,
       8LL);
     hKey[0] = 0LL;
     wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::reset(
@@ -102,7 +101,7 @@ void __fastcall CloudDataStoreMigratorEvents::MigrateQuietHoursSettingsToCDS(
            hKey);
     if ( v7 )
     {
-      v10 = 188LL;
+      v9 = 188LL;
     }
     else
     {
@@ -116,99 +115,97 @@ void __fastcall CloudDataStoreMigratorEvents::MigrateQuietHoursSettingsToCDS(
         {
           break;
         }
-        std::wstring::wstring((__int64 *)v30, (char *)Name);
-        LOBYTE(v9) = byte_180553F21;
+        std::wstring::wstring((__int64 *)v29, (char *)Name);
         std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Insert<std::wstring,std::_Nil>(
-          (__int64 **)v22,
+          (__int64 **)v21,
           (__int64)Src,
-          (unsigned __int8 *)v30,
-          v9);
-        std::wstring::_Tidy(v30, 1, 0LL);
+          (unsigned __int8 *)v29);
+        std::wstring::_Tidy(v29, 1, 0LL);
         ++v8;
       }
       if ( v7 == 259 )
       {
         goto LABEL_10;
       }
-      v10 = 181LL;
+      v9 = 181LL;
     }
     wil::details::in1diag3::_Log_Win32(
       retaddr,
-      v10,
+      v9,
       (__int64)"shell\\twinui\\clouddatastoremigratorevents\\lib\\clouddatastoremigratorevents.cpp",
       (const char *)v7);
 LABEL_10:
     pulDeviceFamily = 0;
     RtlGetDeviceFamilyInfoEnum(0LL, &pulDeviceFamily, 0LL);
-    if ( pulDeviceFamily != 10 || !(_BYTE)v26 )
+    if ( pulDeviceFamily != 10 || !(_BYTE)v25 )
     {
       goto LABEL_16;
     }
-    v11 = (char *)v27;
-    if ( v27[3] >= 8uLL )
+    v10 = (char *)v26;
+    if ( v26[3] >= 8uLL )
     {
-      v11 = (char *)v27[0];
+      v10 = (char *)v26[0];
     }
-    std::wstring::wstring((__int64 *)v30, v11);
+    std::wstring::wstring((__int64 *)v29, v10);
     v5 = 3;
     std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::lower_bound(
-      v22,
+      v21,
       cchName,
-      (unsigned __int8 *)v30);
-    if ( *(_QWORD *)cchName == *(_QWORD *)&v22[0] )
+      (unsigned __int8 *)v29);
+    if ( *(_QWORD *)cchName == *(_QWORD *)&v21[0] )
     {
-      v12 = 1;
+      v11 = 1;
     }
     else
     {
 LABEL_16:
-      v12 = 0;
+      v11 = 0;
       if ( (v5 & 1) == 0 )
       {
         goto LABEL_20;
       }
     }
-    std::wstring::_Tidy(v30, 1, 0LL);
-    v13 = v26;
-    if ( v12 )
+    std::wstring::_Tidy(v29, 1, 0LL);
+    v12 = v25;
+    if ( v11 )
     {
-      v13 = 0;
+      v12 = 0;
     }
-    LOBYTE(v26) = v13;
+    LOBYTE(v25) = v12;
 LABEL_20:
     if ( pulDeviceFamily == 3 )
     {
-      if ( !(_BYTE)v26 )
+      if ( !(_BYTE)v25 )
       {
         goto LABEL_25;
       }
-      if ( std::operator==<unsigned short>(v27) )
+      if ( std::operator==<unsigned short>(v26) )
       {
-        std::wstring::assign(v27, (char *)L"Microsoft.QuietHoursProfile.PriorityOnly");
+        std::wstring::assign(v26, (char *)L"Microsoft.QuietHoursProfile.PriorityOnly");
       }
     }
-    if ( (_BYTE)v26 )
+    if ( (_BYTE)v25 )
     {
 LABEL_37:
-      wil::cloud_store::save<Windows::Data::DoNotDisturb::QuietHoursSettings>((__int64)v25, Src, (__int64)&v26);
+      wil::cloud_store::save<Windows::Data::DoNotDisturb::QuietHoursSettings>((__int64)v24, Src, (__int64)&v25);
       wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(hKey);
-      std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::~_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>(v22);
-      wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>::~cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>((__int64)&v26);
-      wil::cloud_store::~cloud_store((wil::cloud_store *)v25);
+      std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::~_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>(v21);
+      wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>::~cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>((__int64)&v25);
+      wil::cloud_store::~cloud_store((wil::cloud_store *)v24);
       return;
     }
 LABEL_25:
-    wil::cloud_store::load<Windows::Data::Notifications::QuietHoursSettings>((__int64)v25, (__int64)v32, 5);
-    if ( v32[0] )
+    wil::cloud_store::load<Windows::Data::Notifications::QuietHoursSettings>((__int64)v24, (__int64)v31, 5);
+    if ( v31[0] )
     {
-      if ( pulDeviceFamily == 3 && std::operator==<unsigned short>(v33) )
+      if ( pulDeviceFamily == 3 && std::operator==<unsigned short>(v32) )
       {
-        std::wstring::assign(v33, (char *)L"Microsoft.QuietHoursProfile.PriorityOnly");
+        std::wstring::assign(v32, (char *)L"Microsoft.QuietHoursProfile.PriorityOnly");
       }
-      std::wstring::operator=(v27, v33);
+      std::wstring::operator=(v26, v32);
+      v27 = v33;
       v28 = v34;
-      v29 = v35;
-      LOBYTE(v26) = v32[0];
+      LOBYTE(v25) = v31[0];
     }
     else
     {
@@ -222,22 +219,22 @@ LABEL_25:
                  0LL,
                  Name,
                  cchName);
-      v15 = ValueW < 0;
+      v14 = ValueW < 0;
       if ( ValueW )
       {
         Name[0] = 0;
         if ( ValueW > 0 )
         {
-          v15 = 1;
+          v14 = 1;
         }
       }
-      if ( !v15 )
+      if ( !v14 )
       {
-        std::wstring::assign(v27, (char *)Name);
+        std::wstring::assign(v26, (char *)Name);
       }
-      LOBYTE(v26) = 1;
+      LOBYTE(v25) = 1;
     }
-    wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>::~cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>((__int64)v32);
+    wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>::~cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>((__int64)v31);
     goto LABEL_37;
   }
   catch ( ... )
@@ -246,6 +243,6 @@ LABEL_25:
       retaddr,
       (void *)0xF1,
       (__int64)"shell\\twinui\\clouddatastoremigratorevents\\lib\\clouddatastoremigratorevents.cpp",
-      v16);
+      v15);
   }
 }

@@ -21,175 +21,161 @@ __int64 __fastcall CreateGlobalDpiBitmapStrip(unsigned int a1)
   __int64 v1; // rbx
   __int64 v2; // rdx
   __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int64 v6; // rdx
-  __int64 v7; // rcx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   __int64 OemBitmapSetForIndex; // rsi
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  HDC v15; // rbp
-  unsigned __int16 v16; // bx
-  int v17; // r13d
-  unsigned int v18; // ebx
-  unsigned int v19; // edi
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  HDC v9; // rbp
+  unsigned __int16 v10; // bx
+  unsigned int v11; // r13d
+  unsigned int v12; // ebx
+  unsigned int v13; // edi
+  __int64 v14; // rdx
+  __int64 v15; // rcx
   __int64 UserSessionState; // rax
   __int64 result; // rax
-  __int64 v26; // rbx
-  __int64 v27; // rdx
-  __int64 v28; // r8
-  __int64 v29; // r9
+  __int64 v18; // rbx
+  __int64 v19; // rdx
+  __int64 v20; // rdx
+  __int64 v21; // rcx
+  __int16 *v22; // rsi
+  unsigned __int16 *v23; // rdi
+  __int64 v24; // r12
+  LONG v25; // r15d
+  LONG v26; // r14d
+  UINT v27; // r8d
+  UINT v28; // ebx
+  LONG v29; // eax
   __int64 v30; // rdx
   __int64 v31; // rcx
-  __int64 v32; // r9
-  __int16 *v33; // rsi
-  unsigned __int16 *v34; // rdi
-  __int64 v35; // r12
-  LONG v36; // r15d
-  LONG v37; // r14d
-  __int64 v38; // r8
-  UINT v39; // ebx
-  LONG v40; // eax
-  __int64 v41; // rdx
-  __int64 v42; // rcx
-  __int64 v43; // r8
-  __int64 v44; // r9
-  __int64 v45; // rcx
-  HBRUSH v46; // r8
-  __int64 v47; // rcx
-  unsigned int v48; // r15d
-  unsigned int v49; // r14d
+  __int64 v32; // rcx
+  HBRUSH v33; // r8
+  __int64 v34; // rcx
+  unsigned int v35; // r15d
+  int v36; // r14d
   int DpiDependentMetric; // eax
-  int v51; // ebx
-  unsigned int v52; // ebx
-  int v53; // eax
+  int v38; // ebx
+  unsigned int v39; // ebx
+  int v40; // eax
   RECT rc; // [rsp+30h] [rbp-48h] BYREF
-  _BYTE v55[8]; // [rsp+40h] [rbp-38h] BYREF
-  __int64 v56; // [rsp+48h] [rbp-30h]
+  _BYTE v42[8]; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v43; // [rsp+48h] [rbp-30h]
 
   v1 = a1;
   rc = 0LL;
   if ( (unsigned int)Feature_DpiMetricsInUserMode__private_IsEnabledDeviceUsageNoInline() )
   {
-    OemBitmapSetForIndex = GetOemBitmapSetForIndex(v1);
+    OemBitmapSetForIndex = GetOemBitmapSetForIndex((unsigned int)v1, v2);
   }
   else
   {
-    OemBitmapSetForIndex = W32GetUserSessionState(v3, v2, v4, v5) + 760 * v1 + 44424;
+    OemBitmapSetForIndex = W32GetUserSessionState(v3, v2) + 760 * v1 + 44424;
   }
-  v12 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v9, v10) + 58104);
-  v15 = *(HDC *)(v12 + 64);
+  v8 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 58104);
+  v9 = *(HDC *)(v8 + 64);
   if ( (_DWORD)v1 )
   {
-    v16 = 24 * (v1 + 3);
+    v10 = 24 * (v1 + 3);
   }
   else
   {
-    v16 = *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v12, v11, v13, v14) + 21040) + 6998LL);
+    v10 = *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v8, v7) + 21040) + 6998LL);
   }
-  v17 = v16;
-  EnsureOemBitmapInfoForDpiSlot((struct _tagOEMBITMAPSET *)OemBitmapSetForIndex, v16);
-  v18 = *(_DWORD *)(OemBitmapSetForIndex + 12);
-  v19 = *(_DWORD *)(OemBitmapSetForIndex + 8);
-  UserSessionState = W32GetUserSessionState(v21, v20, v22, v23);
+  v11 = v10;
+  EnsureOemBitmapInfoForDpiSlot((struct _tagOEMBITMAPSET *)OemBitmapSetForIndex, v10);
+  v12 = *(_DWORD *)(OemBitmapSetForIndex + 12);
+  v13 = *(_DWORD *)(OemBitmapSetForIndex + 8);
+  UserSessionState = W32GetUserSessionState(v15, v14);
   result = GreCreateCompatibleBitmapEx(
              *(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 56LL),
-             v19,
-             v18,
+             v13,
+             v12,
              0,
              0LL,
              0LL);
-  v26 = result;
+  v18 = result;
   if ( result )
   {
     GreSetBitmapOwner(result, 0LL);
-    GreSelectBitmap((__int64)v15, v26);
+    GreSelectBitmap((__int64)v9, v18);
     if ( *(_QWORD *)OemBitmapSetForIndex )
     {
       GreDeleteObject(*(_QWORD *)OemBitmapSetForIndex);
     }
-    *(_QWORD *)OemBitmapSetForIndex = v26;
-    v55[0] = 0;
-    v56 = 0LL;
-    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v55, v27, v28, v29);
-    v33 = (__int16 *)(OemBitmapSetForIndex + 16);
-    v34 = (unsigned __int16 *)&unk_1403685B2;
-    v35 = 93LL;
+    *(_QWORD *)OemBitmapSetForIndex = v18;
+    v42[0] = 0;
+    v43 = 0LL;
+    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v42, v19);
+    v22 = (__int16 *)(OemBitmapSetForIndex + 16);
+    v23 = (unsigned __int16 *)&unk_1403685B2;
+    v24 = 93LL;
     do
     {
-      if ( v33[2] )
+      if ( v22[2] )
       {
-        v36 = *v33;
-        v37 = v33[1];
-        v38 = *(v34 - 1);
-        v39 = *v34;
-        rc.right = v36 + v33[2];
-        v40 = v37 + v33[3];
-        rc.left = v36;
-        rc.top = v37;
-        rc.bottom = v40;
-        if ( (_DWORD)v38 == 0xFFFF )
+        v25 = *v22;
+        v26 = v22[1];
+        v27 = *(v23 - 1);
+        v28 = *v23;
+        rc.right = v25 + v22[2];
+        v29 = v26 + v22[3];
+        rc.left = v25;
+        rc.top = v26;
+        rc.bottom = v29;
+        if ( v27 == 0xFFFF )
         {
-          if ( (v39 & 1) != 0 )
+          if ( (v28 & 1) != 0 )
           {
-            if ( *(_DWORD *)(W32GetUserSessionState(v31, v30, v38, v32) + 44400)
-              || (v42 = *(_DWORD *)(W32GetUserSessionState(v42, v41, v43, v44) + 68148) & 0x80000010,
-                  (_DWORD)v42 != -2147483632) )
+            if ( *(_DWORD *)(W32GetUserSessionState(v21, v20) + 44400)
+              || (v31 = *(_DWORD *)(W32GetUserSessionState(v31, v30) + 68148) & 0x80000010, (_DWORD)v31 != -2147483632) )
             {
-              v47 = *(_QWORD *)(W32GetUserSessionState(v42, v41, v43, v44) + 21040);
-              if ( (v39 & 0x100) != 0 )
+              v34 = *(_QWORD *)(W32GetUserSessionState(v31, v30) + 21040);
+              if ( (v28 & 0x100) != 0 )
               {
-                v46 = *(HBRUSH *)(v47 + 4720);
+                v33 = *(HBRUSH *)(v34 + 4720);
               }
               else
               {
-                v46 = *(HBRUSH *)(v47 + 4712);
+                v33 = *(HBRUSH *)(v34 + 4712);
               }
             }
             else
             {
-              v45 = *(_QWORD *)(W32GetUserSessionState(v42, v41, v43, v44) + 21040);
-              if ( (v39 & 0x100) != 0 )
+              v32 = *(_QWORD *)(W32GetUserSessionState(v31, v30) + 21040);
+              if ( (v28 & 0x100) != 0 )
               {
-                v46 = *(HBRUSH *)(v45 + 4920);
+                v33 = *(HBRUSH *)(v32 + 4920);
               }
               else
               {
-                v46 = *(HBRUSH *)(v45 + 4912);
+                v33 = *(HBRUSH *)(v32 + 4912);
               }
             }
-            FillRect(v15, &rc, v46);
-            v48 = v36 + 2;
-            v49 = v37 + 2;
-            BitBltSysBmp((__int64)v15, v48, v49, 4, 0);
-            DpiDependentMetric = GetDpiDependentMetric(12, v17);
-            v51 = v48 + DpiDependentMetric;
-            BitBltSysBmp((__int64)v15, v48 + DpiDependentMetric - 2, v49, 14, 0);
-            v52 = GetDpiDependentMetric(12, v17) - 2 + v51;
-            BitBltSysBmp((__int64)v15, v52, v49, 0, 0);
-            v53 = GetDpiDependentMetric(12, v17);
-            BitBltSysBmp((__int64)v15, v52 + v53, v49, 11, 0);
+            FillRect(v9, &rc, v33);
+            v35 = v25 + 2;
+            v36 = v26 + 2;
+            BitBltSysBmp((__int64)v9, v35, v36, 4, 0);
+            DpiDependentMetric = GetDpiDependentMetric(12, v11);
+            v38 = v35 + DpiDependentMetric;
+            BitBltSysBmp((__int64)v9, v35 + DpiDependentMetric - 2, v36, 14, 0);
+            v39 = GetDpiDependentMetric(12, v11) - 2 + v38;
+            BitBltSysBmp((__int64)v9, v39, v36, 0, 0);
+            v40 = GetDpiDependentMetric(12, v11);
+            BitBltSysBmp((__int64)v9, v39 + v40, v36, 11, 0);
           }
         }
         else
         {
-          DrawFrameControl(v15, &rc, v38, v39);
+          DrawFrameControl(v9, &rc, v27, v28);
         }
       }
-      v33 += 4;
-      v34 += 2;
-      --v35;
+      v22 += 4;
+      v23 += 2;
+      --v24;
     }
-    while ( v35 );
-    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v55);
+    while ( v24 );
+    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v42);
     return 1LL;
   }
   return result;

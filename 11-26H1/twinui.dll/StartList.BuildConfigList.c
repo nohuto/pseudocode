@@ -44,7 +44,7 @@ void __fastcall StartList::BuildConfigList(__int64 *a1, _QWORD *a2)
       ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
         (__int64 *)&lpSubKey,
         L"Software\\Microsoft\\Windows NT\\CurrentVersion\\Accessibility\\ATs\\");
-      ATL::CSimpleStringT<unsigned short,0>::Append((__int64 *)&lpSubKey, v9, *((unsigned int *)v9 - 4));
+      ATL::CSimpleStringT<unsigned short,0>::Append((__int64 *)&lpSubKey, v9, *((_DWORD *)v9 - 4));
       memset(v12, 0, sizeof(v12));
       if ( !(unsigned int)ATL::CRegKey::Open(v12, HKEY_LOCAL_MACHINE, lpSubKey, 0x20019u) )
       {

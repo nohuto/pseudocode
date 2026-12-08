@@ -25,12 +25,11 @@ char __fastcall HalpMceHandlerCore(__int64 a1, char a2, __int64 a3)
   _QWORD *McaPcrContext; // rax
   void *v13; // rbp
   char v14; // dl
-  __int64 v15; // r8
-  int v17; // [rsp+68h] [rbp+10h] BYREF
-  int v18; // [rsp+78h] [rbp+20h] BYREF
+  int v16; // [rsp+68h] [rbp+10h] BYREF
+  int v17; // [rsp+78h] [rbp+20h] BYREF
 
+  v16 = 0;
   v17 = 0;
-  v18 = 0;
   v6 = 0;
   v7 = guard_dispatch_icall_no_overrides(a3, 378LL, 0LL);
   if ( !a2 || (v8 = v7, LOBYTE(v8) = v7 & 3, (v7 & 3) != 1) && (v7 & 4) != 0 )
@@ -50,14 +49,14 @@ char __fastcall HalpMceHandlerCore(__int64 a1, char a2, __int64 a3)
       {
         _mm_pause();
       }
-      if ( (int)HalpMcaReadError(16, v13, &v17, a1, a3) < 0 )
+      if ( (int)HalpMcaReadError(16, v13, &v16, a1, a3) < 0 )
       {
         KxReleaseSpinLock(&HalpMceLock);
         return v6;
       }
       if ( v11 )
       {
-        *(_DWORD *)(v11 + 20) = v17;
+        *(_DWORD *)(v11 + 20) = v16;
         *(_DWORD *)(v11 + 12) = 0;
       }
       if ( a1 )
@@ -68,9 +67,9 @@ char __fastcall HalpMceHandlerCore(__int64 a1, char a2, __int64 a3)
           {
             v14 = *v9 & 0x10;
             *((_DWORD *)v10 + 10) = 0;
-            if ( !WheaIsAltContextAllocPossible(a1, v14, &v18) )
+            if ( !WheaIsAltContextAllocPossible(a1, v14, &v17) )
             {
-              *((_DWORD *)v10 + 10) = v18;
+              *((_DWORD *)v10 + 10) = v17;
             }
           }
         }
@@ -82,7 +81,7 @@ char __fastcall HalpMceHandlerCore(__int64 a1, char a2, __int64 a3)
         *((_DWORD *)v10 + 10) = 0;
       }
       HalpProcessorInMceHandler = 2048;
-      HalpMcaClearError((__int64)v13, a3, v15);
+      HalpMcaClearError((__int64)v13, a3);
       if ( McaWmiCallback )
       {
         LOBYTE(HalpClockWorkUnion) = 1;

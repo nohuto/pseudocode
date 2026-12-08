@@ -23,18 +23,16 @@ char __fastcall IppCreateLoopbackSplitList(__int64 a1, char a2, __int64 a3, _QWO
   _QWORD *v15; // rdi
   _QWORD *v16; // rsi
   int PacketCount; // eax
-  __int64 v18; // rdx
-  unsigned __int64 v19; // r8
-  __int64 v20; // rbx
-  int v21; // eax
-  __int64 v22; // rdx
-  unsigned __int64 v23; // r8
-  int v24; // eax
-  __int64 v25; // r9
-  __int64 v26; // r10
-  int v27; // eax
-  __int64 v28; // r9
-  __int64 v29; // r10
+  unsigned __int64 v18; // r8
+  __int64 v19; // rbx
+  int v20; // eax
+  unsigned __int64 v21; // r8
+  int v22; // eax
+  __int64 v23; // r9
+  __int64 v24; // r10
+  int v25; // eax
+  __int64 v26; // r9
+  __int64 v27; // r10
 
   v4 = *(_QWORD *)(a1 + 8);
   *a4 = 0LL;
@@ -70,21 +68,21 @@ char __fastcall IppCreateLoopbackSplitList(__int64 a1, char a2, __int64 a3, _QWO
           do
           {
             PacketCount = IppGetPacketCount(v16[1]);
-            v19 = *(_QWORD *)(a3 + 20264) + ((unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8);
-            *(_DWORD *)(v19 + 168) += PacketCount;
+            v18 = *(_QWORD *)(a3 + 20264) + ((unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8);
+            *(_DWORD *)(v18 + 168) += PacketCount;
             if ( unk_140236826 < 0 || byte_140231D10 )
             {
-              v27 = IppGetPacketCount(v16[1], v18, v19, v16[28]);
+              v25 = IppGetPacketCount(v16[1]);
               IppLogPacketDiscard(
                 *(_WORD *)(a3 + 28),
                 *((unsigned __int16 *)v16 + 52),
                 (unsigned int *)v16[33],
                 (unsigned int *)v16[31],
                 264,
-                v27,
+                v25,
                 0,
-                v29,
-                *(_DWORD **)(v28 + 8),
+                v27,
+                *(_DWORD **)(v26 + 8),
                 3u,
                 -536854209);
             }
@@ -114,31 +112,31 @@ char __fastcall IppCreateLoopbackSplitList(__int64 a1, char a2, __int64 a3, _QWO
     }
     else
     {
-      v20 = a1;
+      v19 = a1;
       do
       {
-        v21 = IppGetPacketCount(*(_QWORD *)(v20 + 8));
-        v23 = *(_QWORD *)(a3 + 20264) + ((unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8);
-        *(_DWORD *)(v23 + 168) += v21;
+        v20 = IppGetPacketCount(*(_QWORD *)(v19 + 8));
+        v21 = *(_QWORD *)(a3 + 20264) + ((unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8);
+        *(_DWORD *)(v21 + 168) += v20;
         if ( unk_140236826 < 0 || byte_140231D10 )
         {
-          v24 = IppGetPacketCount(*(_QWORD *)(v20 + 8), v22, v23, *(_QWORD *)(v20 + 224));
+          v22 = IppGetPacketCount(*(_QWORD *)(v19 + 8));
           IppLogPacketDiscard(
             *(_WORD *)(a3 + 28),
-            *(unsigned __int16 *)(v20 + 104),
-            *(unsigned int **)(v20 + 264),
-            *(unsigned int **)(v20 + 248),
+            *(unsigned __int16 *)(v19 + 104),
+            *(unsigned int **)(v19 + 264),
+            *(unsigned int **)(v19 + 248),
             264,
-            v24,
+            v22,
             0,
-            v26,
-            *(_DWORD **)(v25 + 8),
+            v24,
+            *(_DWORD **)(v23 + 8),
             3u,
             -536854210);
         }
-        v20 = *(_QWORD *)v20;
+        v19 = *(_QWORD *)v19;
       }
-      while ( v20 );
+      while ( v19 );
       IppCompleteAndFreePacketList((_QWORD *)a1, 0);
       return 0;
     }

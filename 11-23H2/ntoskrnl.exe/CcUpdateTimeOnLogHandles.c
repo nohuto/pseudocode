@@ -12,53 +12,47 @@
 
 void __fastcall CcUpdateTimeOnLogHandles(__int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
   __int64 i; // rdi
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  int v9; // eax
+  int v3; // eax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v14; // eax
-  bool v15; // zf
-  _KLOCK_QUEUE_HANDLE v16; // [rsp+20h] [rbp-38h] BYREF
+  int v8; // eax
+  bool v9; // zf
+  _KLOCK_QUEUE_HANDLE v10; // [rsp+20h] [rbp-38h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-20h] BYREF
 
-  memset(&v16, 0, sizeof(v16));
+  memset(&v10, 0, sizeof(v10));
   memset(&LockHandle, 0, sizeof(LockHandle));
-  KeAcquireInStackQueuedSpinLock(&CcMasterLock, &v16);
+  KeAcquireInStackQueuedSpinLock(&CcMasterLock, &v10);
   for ( i = CcVolumeCacheMapList; (__int64 *)i != &CcVolumeCacheMapList; i = *(_QWORD *)i )
   {
     if ( (*(_DWORD *)(i + 168) & 1) != 0 )
     {
       KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 768), &LockHandle);
-      v9 = *(_DWORD *)(i + 168);
-      if ( (v9 & 1) != 0 )
+      v3 = *(_DWORD *)(i + 168);
+      if ( (v3 & 1) != 0 )
       {
         *(_QWORD *)(i + 160) = SharedUserData.TickCountQuad;
-        *(_DWORD *)(i + 168) = v9 & 0xFFFFFFFE;
+        *(_DWORD *)(i + 168) = v3 & 0xFFFFFFFE;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v6, v7, v8);
+      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v16, v2, v3, v4);
-  OldIrql = v16.OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)&v10);
+  OldIrql = v10.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v16.OldIrql <= 0xFu && CurrentIrql >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v10.OldIrql <= 0xFu && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v14 = ~(unsigned __int16)(-1LL << (v16.OldIrql + 1));
-      v15 = (v14 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v14;
-      if ( v15 )
+      v8 = ~(unsigned __int16)(-1LL << (v10.OldIrql + 1));
+      v9 = (v8 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v8;
+      if ( v9 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

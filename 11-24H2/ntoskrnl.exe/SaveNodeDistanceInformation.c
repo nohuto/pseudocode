@@ -14,95 +14,97 @@
  *     ZwSetValueKey
  */
 
-void __fastcall SaveNodeDistanceInformation(__int64 a1, __int64 a2, __int64 *a3, __int64 a4)
+void SaveNodeDistanceInformation()
 {
-  __int64 v4; // rbx
-  unsigned int v5; // esi
-  unsigned __int16 *v6; // rax
-  unsigned int v7; // edi
+  __int64 v0; // rbx
+  unsigned int v1; // esi
+  __int64 *v2; // r8
+  __int64 v3; // r9
+  _WORD *v4; // rax
+  unsigned int v5; // edi
   _QWORD *NumaCosts; // r13
-  int v9; // r8d
-  unsigned int v10; // r9d
-  unsigned int v11; // r10d
-  __int64 v12; // rdi
-  unsigned __int64 v13; // rcx
-  unsigned __int64 v14; // rcx
-  ULONG v15; // r14d
+  int v7; // r8d
+  unsigned int v8; // r9d
+  unsigned int v9; // r10d
+  __int64 v10; // rdi
+  unsigned __int64 v11; // rcx
+  unsigned __int64 v12; // rcx
+  ULONG v13; // r14d
   _DWORD *Pool2; // rax
-  void *v17; // r12
-  __int64 v18; // r10
-  _DWORD *v19; // r15
-  unsigned int v20; // r8d
-  __int64 *v21; // rdx
-  __int64 v22; // r9
-  __int64 v23; // rcx
-  __int64 v24; // rcx
-  _WORD *v25; // rdi
-  unsigned __int64 v26; // rcx
-  unsigned int v27; // edi
-  unsigned __int64 *v28; // rax
-  __int64 v29; // r8
-  __int64 v30; // r9
-  unsigned __int64 v31; // rcx
-  _QWORD *v32; // rax
-  unsigned __int64 v33; // r8
-  __int64 *v34; // rcx
-  __int64 v35; // rdx
-  __int64 v36; // rax
-  __int64 v37; // rdi
-  __int64 *v38; // r11
-  __int64 v39; // r10
-  __int64 v40; // rcx
-  unsigned __int16 *v41; // r9
-  int v42; // r8d
-  int v43; // edx
-  __int64 *v44; // rdi
-  __int64 v45; // r14
-  int v46; // eax
-  int v47; // ecx
-  __int64 v48; // rdx
-  __int16 v49; // ax
-  __int64 v50; // rcx
+  void *v15; // r12
+  __int64 v16; // r10
+  _DWORD *v17; // r15
+  unsigned int v18; // r8d
+  __int64 *v19; // rdx
+  __int64 v20; // r9
+  __int64 v21; // rcx
+  __int64 v22; // rcx
+  _WORD *v23; // rdi
+  unsigned __int64 v24; // rcx
+  unsigned int v25; // edi
+  unsigned __int64 *v26; // rax
+  __int64 v27; // r8
+  __int64 v28; // r9
+  unsigned __int64 v29; // rcx
+  _QWORD *v30; // rax
+  unsigned __int64 v31; // r8
+  __int64 *v32; // rcx
+  __int64 v33; // rdx
+  __int64 v34; // rax
+  __int64 v35; // rdi
+  __int64 *v36; // r11
+  __int64 v37; // r10
+  __int64 v38; // rcx
+  unsigned __int16 *v39; // r9
+  int v40; // r8d
+  int v41; // edx
+  __int64 *v42; // rdi
+  __int64 v43; // r14
+  int v44; // eax
+  int v45; // ecx
+  __int64 v46; // rdx
+  __int16 v47; // ax
+  __int64 v48; // rcx
   unsigned int i; // edx
-  __int64 v52; // rax
-  unsigned int v53; // esi
-  unsigned int v54; // r9d
-  __int64 *v55; // r10
+  __int64 v50; // rax
+  unsigned int v51; // esi
+  unsigned int v52; // r9d
+  __int64 *v53; // r10
   unsigned int j; // r8d
-  int v57; // edx
-  unsigned int v58; // edi
-  int v59; // eax
-  int v60; // r15d
-  __int64 *v61; // r11
-  unsigned int v62; // edi
-  __int64 v63; // r12
-  unsigned __int16 *v64; // r8
-  __int64 v65; // rax
-  __int64 v66; // r14
-  __int64 v67; // rdx
-  __int64 *v68; // rsi
-  unsigned __int16 v69; // r10
-  __int64 v70; // rcx
-  int v71; // eax
+  int v55; // edx
+  unsigned int v56; // edi
+  int v57; // eax
+  int v58; // r15d
+  __int64 *v59; // r11
+  unsigned int v60; // edi
+  __int64 v61; // r12
+  unsigned __int16 *v62; // r8
+  __int64 v63; // rax
+  __int64 v64; // r14
+  __int64 v65; // rdx
+  __int64 *v66; // rsi
+  unsigned __int16 v67; // r10
+  __int64 v68; // rcx
+  int v69; // eax
   HANDLE KeyHandle; // [rsp+48h] [rbp-69h] BYREF
-  ULONG v73; // [rsp+50h] [rbp-61h]
+  ULONG v71; // [rsp+50h] [rbp-61h]
   ULONG ResultLength; // [rsp+54h] [rbp-5Dh] BYREF
-  _DWORD *v75; // [rsp+58h] [rbp-59h]
-  __int64 *v76; // [rsp+60h] [rbp-51h]
-  __int64 v77; // [rsp+68h] [rbp-49h]
+  _DWORD *v73; // [rsp+58h] [rbp-59h]
+  __int64 *v74; // [rsp+60h] [rbp-51h]
+  __int64 v75; // [rsp+68h] [rbp-49h]
   UNICODE_STRING ValueName; // [rsp+70h] [rbp-41h] BYREF
-  _DWORD *v79; // [rsp+80h] [rbp-31h]
+  _DWORD *v77; // [rsp+80h] [rbp-31h]
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+88h] [rbp-29h] BYREF
   UNICODE_STRING DestinationString; // [rsp+B8h] [rbp+7h] BYREF
   char KeyValueInformation[4]; // [rsp+C8h] [rbp+17h] BYREF
-  int v83; // [rsp+CCh] [rbp+1Bh]
-  int v84; // [rsp+D0h] [rbp+1Fh]
-  unsigned int v85; // [rsp+D4h] [rbp+23h]
+  int v81; // [rsp+CCh] [rbp+1Bh]
+  int v82; // [rsp+D0h] [rbp+1Fh]
+  unsigned int v83; // [rsp+D4h] [rbp+23h]
 
   KeyHandle = (HANDLE)-1LL;
-  v4 = (unsigned __int16)KeNumberNodes;
+  v0 = (unsigned __int16)KeNumberNodes;
   ResultLength = 0;
-  v5 = 0;
+  v1 = 0;
   DestinationString = 0LL;
   memset(&ObjectAttributes, 0, 44);
   ValueName = 0LL;
@@ -110,25 +112,24 @@ void __fastcall SaveNodeDistanceInformation(__int64 a1, __int64 a2, __int64 *a3,
   {
     goto LABEL_7;
   }
-  a3 = KeNodeBlock;
-  a4 = (unsigned __int16)KeNumberNodes;
+  v2 = KeNodeBlock;
+  v3 = (unsigned __int16)KeNumberNodes;
   do
   {
-    v6 = (unsigned __int16 *)*a3;
-    v7 = v5++;
-    ++a3;
-    a2 = *v6;
-    if ( (_WORD)a2 != v6[1] )
+    v4 = (_WORD *)*v2;
+    v5 = v1++;
+    ++v2;
+    if ( *v4 != v4[1] )
     {
-      v5 = v7;
+      v1 = v5;
     }
-    --a4;
+    --v3;
   }
-  while ( a4 );
-  if ( v5 != 1 )
+  while ( v3 );
+  if ( v1 != 1 )
   {
 LABEL_7:
-    NumaCosts = KeQueryNumaCosts(a1, a2, (__int64)a3, a4);
+    NumaCosts = KeQueryNumaCosts();
     if ( !NumaCosts )
     {
 LABEL_101:
@@ -138,211 +139,211 @@ LABEL_101:
       }
       return;
     }
-    v9 = 0;
-    if ( (_DWORD)v4 != 1 )
+    v7 = 0;
+    if ( (_DWORD)v0 != 1 )
     {
       do
       {
-        v10 = v9 + 1;
-        v11 = v9 + 1;
-        if ( v9 + 1 < (unsigned int)v4 )
+        v8 = v7 + 1;
+        v9 = v7 + 1;
+        if ( v7 + 1 < (unsigned int)v0 )
         {
-          v12 = v10 + v9 * (_DWORD)v4;
+          v10 = v8 + v7 * (_DWORD)v0;
           do
           {
-            v13 = NumaCosts[v12];
-            if ( v13 != -1LL )
+            v11 = NumaCosts[v10];
+            if ( v11 != -1LL )
             {
-              v14 = (NumaCosts[v9 + v11 * (unsigned int)v4] >> 1) + (v13 >> 1);
-              NumaCosts[v12] = v14;
-              NumaCosts[v9 + v11 * (unsigned int)v4] = v14;
+              v12 = (NumaCosts[v7 + v9 * (unsigned int)v0] >> 1) + (v11 >> 1);
+              NumaCosts[v10] = v12;
+              NumaCosts[v7 + v9 * (unsigned int)v0] = v12;
             }
-            ++v11;
-            v12 = (unsigned int)(v12 + 1);
+            ++v9;
+            v10 = (unsigned int)(v10 + 1);
           }
-          while ( v11 < (unsigned int)v4 );
+          while ( v9 < (unsigned int)v0 );
         }
-        ++v9;
+        ++v7;
       }
-      while ( v10 < (int)v4 - 1 );
+      while ( v8 < (int)v0 - 1 );
     }
-    v15 = 2 * v5 * (v5 + 2) + 4;
-    v73 = v15;
-    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v15, '  eK');
-    v79 = Pool2;
-    v17 = Pool2;
+    v13 = 2 * v1 * (v1 + 2) + 4;
+    v71 = v13;
+    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v13, '  eK');
+    v77 = Pool2;
+    v15 = Pool2;
     if ( !Pool2 )
     {
 LABEL_99:
       ExFreePoolWithTag(NumaCosts, 0);
-      if ( v17 )
+      if ( v15 )
       {
-        ExFreePoolWithTag(v17, 0);
+        ExFreePoolWithTag(v15, 0);
       }
       goto LABEL_101;
     }
-    *Pool2 = v5;
-    v18 = v5 + 1;
-    v19 = &Pool2[v18];
-    v20 = 1;
-    v75 = v19;
-    if ( (_DWORD)v4 )
+    *Pool2 = v1;
+    v16 = v1 + 1;
+    v17 = &Pool2[v16];
+    v18 = 1;
+    v73 = v17;
+    if ( (_DWORD)v0 )
     {
-      v21 = KeNodeBlock;
-      v22 = v4;
+      v19 = KeNodeBlock;
+      v20 = v0;
       do
       {
-        if ( *(_WORD *)*v21 == *(_WORD *)(*v21 + 2) )
+        if ( *(_WORD *)*v19 == *(_WORD *)(*v19 + 2) )
         {
-          v23 = v20++;
-          Pool2[v23] = *(_DWORD *)(*v21 + 4);
+          v21 = v18++;
+          Pool2[v21] = *(_DWORD *)(*v19 + 4);
         }
-        ++v21;
+        ++v19;
+        --v20;
+      }
+      while ( v20 );
+    }
+    if ( v1 * v1 )
+    {
+      v22 = v1 * v1;
+      v23 = &Pool2[v16];
+      while ( v22 )
+      {
+        *v23++ = -1;
         --v22;
       }
-      while ( v22 );
     }
-    if ( v5 * v5 )
-    {
-      v24 = v5 * v5;
-      v25 = &Pool2[v18];
-      while ( v24 )
-      {
-        *v25++ = -1;
-        --v24;
-      }
-    }
-    v26 = 1LL;
-    v27 = v4 * v4;
-    if ( !((_DWORD)v4 * (_DWORD)v4) )
+    v24 = 1LL;
+    v25 = v0 * v0;
+    if ( !((_DWORD)v0 * (_DWORD)v0) )
     {
       goto LABEL_37;
     }
-    v28 = NumaCosts;
-    v29 = v27;
-    v30 = v27;
+    v26 = NumaCosts;
+    v27 = v25;
+    v28 = v25;
     do
     {
-      if ( v26 < *v28 && *v28 != -1LL )
+      if ( v24 < *v26 && *v26 != -1LL )
       {
-        v26 = *v28;
+        v24 = *v26;
       }
-      ++v28;
-      --v30;
+      ++v26;
+      --v28;
     }
-    while ( v30 );
-    if ( v26 > 0x1000000000000LL )
+    while ( v28 );
+    if ( v24 > 0x1000000000000LL )
     {
-      v31 = v26 >> 16;
-      v32 = NumaCosts;
+      v29 = v24 >> 16;
+      v30 = NumaCosts;
       do
       {
-        if ( *v32 != -1LL )
+        if ( *v30 != -1LL )
         {
-          *v32 >>= 16;
+          *v30 >>= 16;
         }
-        ++v32;
-        --v29;
+        ++v30;
+        --v27;
       }
-      while ( v29 );
-      v33 = 0x8000000000000000uLL / v31;
+      while ( v27 );
+      v31 = 0x8000000000000000uLL / v29;
     }
     else
     {
 LABEL_37:
-      v33 = 0x8000000000000000uLL / v26;
-      if ( !v27 )
+      v31 = 0x8000000000000000uLL / v24;
+      if ( !v25 )
       {
 LABEL_43:
-        LODWORD(v37) = 0;
-        if ( (_DWORD)v4 )
+        LODWORD(v35) = 0;
+        if ( (_DWORD)v0 )
         {
-          v38 = KeNodeBlock;
-          v77 = v4;
-          v76 = KeNodeBlock;
-          v39 = v4;
-          v40 = v4;
+          v36 = KeNodeBlock;
+          v75 = v0;
+          v74 = KeNodeBlock;
+          v37 = v0;
+          v38 = v0;
           do
           {
-            v41 = (unsigned __int16 *)*v38;
-            if ( *(_WORD *)*v38 == *(_WORD *)(*v38 + 2) )
+            v39 = (unsigned __int16 *)*v36;
+            if ( *(_WORD *)*v36 == *(_WORD *)(*v36 + 2) )
             {
-              v42 = 0;
+              v40 = 0;
               while ( 1 )
               {
-                v43 = v37;
-                if ( (unsigned int)v37 >= v5 )
+                v41 = v35;
+                if ( (unsigned int)v35 >= v1 )
                 {
                   break;
                 }
-                v37 = (unsigned int)(v37 + 1);
-                if ( *((_DWORD *)v17 + v37) == *((_DWORD *)v41 + 1) )
+                v35 = (unsigned int)(v35 + 1);
+                if ( *((_DWORD *)v15 + v35) == *((_DWORD *)v39 + 1) )
                 {
-                  v42 = v5 * v43;
+                  v40 = v1 * v41;
                   break;
                 }
               }
-              v44 = KeNodeBlock;
-              v45 = v39;
+              v42 = KeNodeBlock;
+              v43 = v37;
               do
               {
-                v46 = *(unsigned __int16 *)*v44;
-                if ( (_WORD)v46 == *(_WORD *)(*v44 + 2) )
+                v44 = *(unsigned __int16 *)*v42;
+                if ( (_WORD)v44 == *(_WORD *)(*v42 + 2) )
                 {
-                  if ( NumaCosts[v46 + (unsigned int)v4 * *v41] == 0xFFFFLL )
+                  if ( NumaCosts[v44 + (unsigned int)v0 * *v39] == 0xFFFFLL )
                   {
-                    v19 = v75;
+                    v17 = v73;
                   }
                   else
                   {
-                    v47 = 0;
-                    if ( v5 )
+                    v45 = 0;
+                    if ( v1 )
                     {
                       do
                       {
-                        v48 = (unsigned int)(v47 + 1);
-                        if ( *((_DWORD *)v17 + v48) == *(_DWORD *)(*v44 + 4) )
+                        v46 = (unsigned int)(v45 + 1);
+                        if ( *((_DWORD *)v15 + v46) == *(_DWORD *)(*v42 + 4) )
                         {
                           break;
                         }
-                        ++v47;
+                        ++v45;
                       }
-                      while ( (unsigned int)v48 < v5 );
+                      while ( (unsigned int)v46 < v1 );
                     }
-                    v49 = NumaCosts[v46 + (unsigned int)v4 * *v41];
-                    v50 = (unsigned int)(v42 + v47);
-                    v19 = v75;
-                    *((_WORD *)v75 + v50) = v49;
-                    if ( !v49 )
+                    v47 = NumaCosts[v44 + (unsigned int)v0 * *v39];
+                    v48 = (unsigned int)(v40 + v45);
+                    v17 = v73;
+                    *((_WORD *)v73 + v48) = v47;
+                    if ( !v47 )
                     {
-                      *((_WORD *)v19 + v50) = 2;
+                      *((_WORD *)v17 + v48) = 2;
                     }
                   }
                 }
-                ++v44;
-                --v45;
+                ++v42;
+                --v43;
               }
-              while ( v45 );
-              v38 = v76;
-              v39 = v4;
-              v40 = v77;
-              LODWORD(v37) = 0;
+              while ( v43 );
+              v36 = v74;
+              v37 = v0;
+              v38 = v75;
+              LODWORD(v35) = 0;
             }
-            ++v38;
-            --v40;
-            v76 = v38;
-            v77 = v40;
+            ++v36;
+            --v38;
+            v74 = v36;
+            v75 = v38;
           }
-          while ( v40 );
-          v15 = v73;
-          LODWORD(v18) = v5 + 1;
+          while ( v38 );
+          v13 = v71;
+          LODWORD(v16) = v1 + 1;
         }
-        for ( i = 0; i < v5; *((_WORD *)v19 + v52) = 0 )
+        for ( i = 0; i < v1; *((_WORD *)v17 + v50) = 0 )
         {
-          v52 = i * (unsigned int)v18;
+          v50 = i * (unsigned int)v16;
           ++i;
         }
-        v53 = 10;
+        v51 = 10;
         RtlInitUnicodeString(&DestinationString, L"\\registry\\machine\\SYSTEM\\CurrentControlSet\\Control\\NUMA");
         RtlInitUnicodeString(&ValueName, L"Variation Threshold");
         ObjectAttributes.ObjectName = &DestinationString;
@@ -361,113 +362,113 @@ LABEL_43:
                     KeyValueInformation,
                     0x14u,
                     &ResultLength) >= 0
-               && v83 == 4
-               && v84 == 4 )
+               && v81 == 4
+               && v82 == 4 )
         {
-          v53 = v85;
-          if ( v85 - 1 > 0x31 )
+          v51 = v83;
+          if ( v83 - 1 > 0x31 )
           {
-            v53 = 10;
+            v51 = 10;
           }
         }
-        v54 = 0;
-        if ( (_DWORD)v4 )
+        v52 = 0;
+        if ( (_DWORD)v0 )
         {
-          v55 = KeNodeBlock;
+          v53 = KeNodeBlock;
           do
           {
-            if ( *(_WORD *)*v55 == *(_WORD *)(*v55 + 2) )
+            if ( *(_WORD *)*v53 == *(_WORD *)(*v53 + 2) )
             {
-              for ( j = 0; j < (unsigned int)v4; ++j )
+              for ( j = 0; j < (unsigned int)v0; ++j )
               {
-                if ( *(_WORD *)KeNodeBlock[j] == *(_WORD *)(KeNodeBlock[j] + 2) && v54 != j )
+                if ( *(_WORD *)KeNodeBlock[j] == *(_WORD *)(KeNodeBlock[j] + 2) && v52 != j )
                 {
-                  v57 = NumaCosts[v54 * (_DWORD)v4 + j];
-                  v58 = *((_DWORD *)KeNodeDistance + j + v54 * (unsigned __int16)KeNumberNodes);
-                  v59 = v58 - v57;
-                  if ( (int)(v57 - v58) >= 0 )
+                  v55 = NumaCosts[v52 * (_DWORD)v0 + j];
+                  v56 = *((_DWORD *)KeNodeDistance + j + v52 * (unsigned __int16)KeNumberNodes);
+                  v57 = v56 - v55;
+                  if ( (int)(v55 - v56) >= 0 )
                   {
-                    v59 = v57 - v58;
+                    v57 = v55 - v56;
                   }
-                  if ( 100 * v59 / v53 > v58 )
+                  if ( 100 * v57 / v51 > v56 )
                   {
                     if ( KeyHandle != (HANDLE)-1LL )
                     {
                       RtlInitUnicodeString(&ValueName, L"Node Distance");
-                      ZwSetValueKey(KeyHandle, &ValueName, 0, 3u, v17, v15);
+                      ZwSetValueKey(KeyHandle, &ValueName, 0, 3u, v15, v13);
                     }
-                    v60 = (unsigned __int16)KeNumberNodes;
-                    v61 = KeNodeBlock;
-                    v62 = 0;
-                    v63 = v4;
+                    v58 = (unsigned __int16)KeNumberNodes;
+                    v59 = KeNodeBlock;
+                    v60 = 0;
+                    v61 = v0;
                     do
                     {
-                      v64 = (unsigned __int16 *)*v61;
-                      v65 = *(unsigned __int16 *)(*v61 + 2);
-                      if ( *(_WORD *)*v61 != (_WORD)v65 )
+                      v62 = (unsigned __int16 *)*v59;
+                      v63 = *(unsigned __int16 *)(*v59 + 2);
+                      if ( *(_WORD *)*v59 != (_WORD)v63 )
                       {
-                        v64 = (unsigned __int16 *)KeNodeBlock[v65];
+                        v62 = (unsigned __int16 *)KeNodeBlock[v63];
                       }
-                      v66 = v63;
-                      v67 = v62 * v60;
-                      v68 = KeNodeBlock;
+                      v64 = v61;
+                      v65 = v60 * v58;
+                      v66 = KeNodeBlock;
                       do
                       {
-                        v69 = *(_WORD *)*v68;
-                        v70 = *(unsigned __int16 *)(*v68 + 2);
-                        if ( v69 != (_WORD)v70 )
+                        v67 = *(_WORD *)*v66;
+                        v68 = *(unsigned __int16 *)(*v66 + 2);
+                        if ( v67 != (_WORD)v68 )
                         {
-                          v69 = *(_WORD *)KeNodeBlock[v70];
+                          v67 = *(_WORD *)KeNodeBlock[v68];
                         }
-                        v71 = *v64;
-                        if ( (_WORD)v71 == v69 )
+                        v69 = *v62;
+                        if ( (_WORD)v69 == v67 )
                         {
-                          *((_DWORD *)KeNodeDistance + v67) = 0;
+                          *((_DWORD *)KeNodeDistance + v65) = 0;
                         }
                         else
                         {
-                          *((_DWORD *)KeNodeDistance + v67) = NumaCosts[(unsigned int)v69 + (_DWORD)v4 * v71];
+                          *((_DWORD *)KeNodeDistance + v65) = NumaCosts[(unsigned int)v67 + (_DWORD)v0 * v69];
                         }
-                        v67 = (unsigned int)(v67 + 1);
-                        ++v68;
-                        --v66;
+                        v65 = (unsigned int)(v65 + 1);
+                        ++v66;
+                        --v64;
                       }
-                      while ( v66 );
-                      ++v62;
-                      ++v61;
-                      v63 = v4;
+                      while ( v64 );
+                      ++v60;
+                      ++v59;
+                      v61 = v0;
                     }
-                    while ( v62 < (unsigned int)v4 );
-                    v17 = v79;
+                    while ( v60 < (unsigned int)v0 );
+                    v15 = v77;
                     goto LABEL_99;
                   }
                 }
               }
             }
-            ++v54;
-            ++v55;
+            ++v52;
+            ++v53;
           }
-          while ( v54 < (unsigned int)v4 );
+          while ( v52 < (unsigned int)v0 );
         }
         goto LABEL_99;
       }
     }
-    v34 = NumaCosts;
-    v35 = v27;
+    v32 = NumaCosts;
+    v33 = v25;
     do
     {
-      if ( *v34 == -1 )
+      if ( *v32 == -1 )
       {
-        v36 = 0xFFFFLL;
+        v34 = 0xFFFFLL;
       }
       else
       {
-        v36 = (v33 * *v34) >> 48;
+        v34 = (v31 * *v32) >> 48;
       }
-      *v34++ = v36;
-      --v35;
+      *v32++ = v34;
+      --v33;
     }
-    while ( v35 );
+    while ( v33 );
     goto LABEL_43;
   }
 }

@@ -40,7 +40,7 @@ void SepDeleteSessionAntiTamperEntries()
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v1 = KeAbPreAcquire((__int64)&AntiTamperSessionMapLock, 0LL, 0LL);
+    v1 = KeAbPreAcquire((__int64)&AntiTamperSessionMapLock, 0LL);
     v2 = _interlockedbittestandset64((volatile signed __int32 *)&AntiTamperSessionMapLock, 0LL);
     v3 = v1;
     if ( v2 )
@@ -59,7 +59,7 @@ void SepDeleteSessionAntiTamperEntries()
       v6 = i + 3;
       v7 = (volatile signed __int64 *)*i;
       --v5->KernelApcDisable;
-      v8 = KeAbPreAcquire((__int64)(i + 3), 0LL, 0LL);
+      v8 = KeAbPreAcquire((__int64)(i + 3), 0LL);
       v9 = v8;
       if ( _interlockedbittestandset64((volatile signed __int32 *)i + 6, 0LL) )
       {

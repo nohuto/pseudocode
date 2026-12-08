@@ -26,7 +26,7 @@
 struct HOBJ__ *__fastcall HmgInsertObjectInternal(void *a1, unsigned __int16 a2, char a3)
 {
   struct HOBJ__ *v6; // r12
-  unsigned __int64 v7; // rdi
+  unsigned int v7; // edi
   __int64 CurrentThread; // rax
   __int64 v9; // rcx
   struct _W32THREAD *v10; // r15
@@ -44,7 +44,7 @@ struct HOBJ__ *__fastcall HmgInsertObjectInternal(void *a1, unsigned __int16 a2,
   __int64 v23; // [rsp+98h] [rbp+20h] BYREF
 
   v6 = 0LL;
-  v7 = (unsigned __int64)PsGetCurrentProcessId() & 0xFFFFFFFC;
+  v7 = (unsigned int)PsGetCurrentProcessId() & 0xFFFFFFFC;
   CurrentThread = W32GetCurrentThread();
   v10 = (struct _W32THREAD *)CurrentThread;
   if ( CurrentThread )
@@ -52,7 +52,7 @@ struct HOBJ__ *__fastcall HmgInsertObjectInternal(void *a1, unsigned __int16 a2,
     v9 = *(_QWORD *)(CurrentThread + 72);
     if ( v9 )
     {
-      LODWORD(v7) = *(_DWORD *)(v9 + 8);
+      v7 = *(_DWORD *)(v9 + 8);
     }
   }
   v11 = *(_QWORD *)(SGDGetSessionState(v9) + 24);
@@ -79,7 +79,7 @@ struct HOBJ__ *__fastcall HmgInsertObjectInternal(void *a1, unsigned __int16 a2,
 LABEL_15:
           if ( (a2 & 8) != 0 )
           {
-            LODWORD(v7) = 0;
+            v7 = 0;
           }
           EtwGdiHandleType = GetEtwGdiHandleType(a3);
           EtwTraceGdiCreateHandle((__int64)v6, EtwGdiHandleType, v7);

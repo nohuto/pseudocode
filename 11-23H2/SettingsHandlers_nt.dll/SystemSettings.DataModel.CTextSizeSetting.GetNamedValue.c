@@ -29,29 +29,27 @@ __int64 __fastcall SystemSettings::DataModel::CTextSizeSetting::GetNamedValue(
   int ResourceStringById; // ebx
   const unsigned __int16 *v7; // r8
   struct IInspectable *v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  struct IInspectable *v11; // rsi
-  unsigned __int64 v12; // r15
-  unsigned __int64 v13; // r14
-  unsigned __int16 **v14; // r8
-  unsigned int *v15; // rcx
-  unsigned int v16; // r14d
-  __int64 v17; // rax
-  unsigned __int16 **v18; // r8
+  struct IInspectable *v9; // rsi
+  unsigned __int64 v10; // r15
+  unsigned __int64 v11; // r14
+  unsigned __int16 **v12; // r8
+  unsigned int *v13; // rcx
+  unsigned int v14; // r14d
+  __int64 v15; // rax
+  unsigned __int16 **v16; // r8
+  int v17; // eax
+  unsigned int v18; // edi
   int v19; // eax
-  unsigned int v20; // edi
-  int v21; // eax
-  int v22; // eax
-  unsigned __int16 v24[4]; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v25; // [rsp+28h] [rbp-28h]
-  __int64 v26; // [rsp+30h] [rbp-20h]
-  unsigned __int16 *v27; // [rsp+38h] [rbp-18h] BYREF
-  __int64 v28; // [rsp+40h] [rbp-10h]
-  __int64 v29; // [rsp+48h] [rbp-8h]
+  int v20; // eax
+  unsigned __int16 v22[4]; // [rsp+20h] [rbp-30h] BYREF
+  __int64 v23; // [rsp+28h] [rbp-28h]
+  __int64 v24; // [rsp+30h] [rbp-20h]
+  unsigned __int16 *v25; // [rsp+38h] [rbp-18h] BYREF
+  __int64 v26; // [rsp+40h] [rbp-10h]
+  __int64 v27; // [rsp+48h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+38h]
-  struct IInspectable *v31; // [rsp+90h] [rbp+40h] BYREF
-  struct IInspectable *v32; // [rsp+A8h] [rbp+58h] BYREF
+  struct IInspectable *v29; // [rsp+90h] [rbp+40h] BYREF
+  struct IInspectable *v30; // [rsp+A8h] [rbp+58h] BYREF
 
   if ( *((_QWORD *)this + 28) )
   {
@@ -67,25 +65,22 @@ __int64 __fastcall SystemSettings::DataModel::CTextSizeSetting::GetNamedValue(
   }
   if ( SystemSettings::DataModel::IsHstringEqual(a2, L"PossibleValues", (const unsigned __int16 *)a3) )
   {
-    v31 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)&v31);
-    v31 = 0LL;
+    v29 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)&v29);
+    v29 = 0LL;
     ResourceStringById = 0;
     v8 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-    v32 = v8;
-    v11 = 0LL;
+    v30 = v8;
+    v9 = 0LL;
     if ( v8 )
     {
-      v11 = (struct IInspectable *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                     (__int64)v8,
-                                     v9,
-                                     v10);
-      v32 = 0LL;
+      v9 = (struct IInspectable *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v8);
+      v30 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v32);
-    if ( v11 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v30);
+    if ( v9 )
     {
-      v31 = v11;
+      v29 = v9;
     }
     else
     {
@@ -93,131 +88,131 @@ __int64 __fastcall SystemSettings::DataModel::CTextSizeSetting::GetNamedValue(
     }
     if ( ResourceStringById >= 0 )
     {
-      v12 = *((_QWORD *)this + 28);
-      v13 = 0LL;
-      while ( v13 < v12 )
+      v10 = *((_QWORD *)this + 28);
+      v11 = 0LL;
+      while ( v11 < v10 )
       {
-        *(_QWORD *)v24 = 0LL;
-        v25 = 0LL;
-        v26 = 0LL;
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
-        v25 = -1LL;
-        v26 = -1LL;
+        *(_QWORD *)v22 = 0LL;
+        v23 = 0LL;
+        v24 = 0LL;
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v22);
+        v23 = -1LL;
+        v24 = -1LL;
         ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
                                L"SystemSettings_Display_Scaling_Format",
-                               (char **)v24,
-                               v14);
+                               (char **)v22,
+                               v12);
         if ( ResourceStringById >= 0 )
         {
+          v25 = 0LL;
+          v26 = 0LL;
           v27 = 0LL;
-          v28 = 0LL;
-          v29 = 0LL;
           ResourceStringById = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                                 (__int64)&v27,
-                                 *(size_t **)v24,
-                                 *(unsigned int *)(*((_QWORD *)this + 27) + 4 * v13));
-          v32 = 0LL;
+                                 (__int64)&v25,
+                                 *(size_t **)v22,
+                                 *(unsigned int *)(*((_QWORD *)this + 27) + 4 * v11));
+          v30 = 0LL;
           if ( ResourceStringById >= 0 )
           {
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
-            ResourceStringById = SystemSettings::DataModel::PropValueHelper::CreateString(v27, &v32);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
+            ResourceStringById = SystemSettings::DataModel::PropValueHelper::CreateString(v25, &v30);
             if ( ResourceStringById >= 0 )
             {
               ResourceStringById = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                                     (__int64)v31,
+                                     (__int64)v29,
                                      0,
-                                     (__int64)v32,
+                                     (__int64)v30,
                                      1);
             }
           }
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
-          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v27);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
+          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v25);
         }
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
-        ++v13;
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v22);
+        ++v11;
         if ( ResourceStringById < 0 )
         {
           goto LABEL_22;
         }
       }
       ResourceStringById = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                             (__int64)v31,
+                             (__int64)v29,
                              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                              a3);
     }
 LABEL_22:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)&v31);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)&v29);
     return (unsigned int)ResourceStringById;
   }
   if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802DB980, v7) )
   {
-    v15 = (unsigned int *)*((_QWORD *)this + 27);
-    v16 = *v15;
-    v17 = *((unsigned int *)this + 52);
-    if ( (unsigned int)v17 < *((_DWORD *)this + 56) )
+    v13 = (unsigned int *)*((_QWORD *)this + 27);
+    v14 = *v13;
+    v15 = *((unsigned int *)this + 52);
+    if ( (unsigned int)v15 < *((_DWORD *)this + 56) )
     {
-      v16 = v15[v17];
+      v14 = v13[v15];
     }
-    *(_QWORD *)v24 = 0LL;
-    v25 = 0LL;
-    v26 = 0LL;
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
-    v25 = -1LL;
-    v26 = -1LL;
-    v19 = SystemSettings::DataModel::GetResourceStringById(
+    *(_QWORD *)v22 = 0LL;
+    v23 = 0LL;
+    v24 = 0LL;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v22);
+    v23 = -1LL;
+    v24 = -1LL;
+    v17 = SystemSettings::DataModel::GetResourceStringById(
             L"SystemSettings_Accessibility_TextSizeScale_Format",
-            (char **)v24,
-            v18);
-    v20 = v19;
-    if ( v19 < 0 )
+            (char **)v22,
+            v16);
+    v18 = v17;
+    if ( v17 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         931LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\others.cpp",
-        (const char *)(unsigned int)v19);
+        (const char *)(unsigned int)v17);
 LABEL_33:
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
-      return v20;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v22);
+      return v18;
     }
+    v25 = 0LL;
+    v26 = 0LL;
     v27 = 0LL;
-    v28 = 0LL;
-    v29 = 0LL;
-    v21 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-            (__int64)&v27,
-            *(size_t **)v24,
-            v16);
-    v20 = v21;
-    if ( v21 < 0 )
+    v19 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
+            (__int64)&v25,
+            *(size_t **)v22,
+            v14);
+    v18 = v19;
+    if ( v19 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         934LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\others.cpp",
-        (const char *)(unsigned int)v21);
+        (const char *)(unsigned int)v19);
 LABEL_32:
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v27);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v25);
       goto LABEL_33;
     }
-    v31 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
-    v22 = SystemSettings::DataModel::PropValueHelper::CreateString(v27, &v31);
-    v20 = v22;
-    if ( v22 < 0 )
+    v29 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
+    v20 = SystemSettings::DataModel::PropValueHelper::CreateString(v25, &v29);
+    v18 = v20;
+    if ( v20 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         937LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\others.cpp",
-        (const char *)(unsigned int)v22);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
+        (const char *)(unsigned int)v20);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
       goto LABEL_32;
     }
-    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v31);
-    *a3 = v31;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v27);
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v29);
+    *a3 = v29;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v29);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v25);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v22);
   }
   return (unsigned int)ResourceStringById;
 }

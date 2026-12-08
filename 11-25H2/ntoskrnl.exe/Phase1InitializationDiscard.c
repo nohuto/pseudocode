@@ -164,40 +164,37 @@ char __fastcall Phase1InitializationDiscard(ULONG_PTR BugCheckParameter3)
   __int64 v64; // rbx
   _QWORD *v65; // rcx
   NTSTATUS v66; // eax
-  __int64 v67; // rdx
   int inited; // eax
-  int v69; // eax
+  int v68; // eax
   int SystemRootLink; // eax
-  __int64 v71; // r8
-  int v72; // eax
-  __int64 v73; // rdx
-  __int64 v74; // rcx
-  __int64 v75; // r8
-  __int64 *v76; // r9
+  int v70; // eax
+  __int64 v71; // rdx
+  __int64 v72; // rcx
+  __int64 v73; // r8
+  __int64 *v74; // r9
   __int128 *DisplayContext; // rax
-  ULONG_PTR v78; // rbx
+  ULONG_PTR v76; // rbx
+  int v77; // eax
+  int v78; // eax
   int v79; // eax
   int v80; // eax
-  int v81; // eax
-  int v82; // eax
-  int v83; // ebx
-  __int64 v89; // rdx
-  __int64 v90; // rcx
-  char *v91; // rax
-  const char *v92; // rbx
-  int v93; // eax
-  ULONG v94; // r9d
-  __int16 v95; // ax
-  bool v96; // zf
-  int v97; // eax
+  int v81; // ebx
+  char *v87; // rax
+  const char *v88; // rbx
+  int v89; // eax
+  int v90; // ecx
+  ULONG v91; // r9d
+  __int16 v92; // ax
+  bool v93; // zf
+  int v94; // eax
   PMESSAGE_RESOURCE_ENTRY *MessageEntry; // [rsp+20h] [rbp-E0h]
   int pszFormat; // [rsp+28h] [rbp-D8h]
-  char v101; // [rsp+40h] [rbp-C0h] BYREF
-  char v102; // [rsp+41h] [rbp-BFh]
-  LONGLONG v103; // [rsp+48h] [rbp-B8h] BYREF
-  PMESSAGE_RESOURCE_ENTRY v104; // [rsp+50h] [rbp-B0h] BYREF
-  int v105; // [rsp+58h] [rbp-A8h]
-  PMESSAGE_RESOURCE_ENTRY v106; // [rsp+60h] [rbp-A0h] BYREF
+  char v98; // [rsp+40h] [rbp-C0h] BYREF
+  char v99; // [rsp+41h] [rbp-BFh]
+  LONGLONG v100; // [rsp+48h] [rbp-B8h] BYREF
+  PMESSAGE_RESOURCE_ENTRY v101; // [rsp+50h] [rbp-B0h] BYREF
+  int v102; // [rsp+58h] [rbp-A8h]
+  PMESSAGE_RESOURCE_ENTRY v103; // [rsp+60h] [rbp-A0h] BYREF
   ULONG ResultDataSize; // [rsp+68h] [rbp-98h] BYREF
   ULONG Type; // [rsp+6Ch] [rbp-94h] BYREF
   char *EndPtr; // [rsp+70h] [rbp-90h] BYREF
@@ -205,39 +202,39 @@ char __fastcall Phase1InitializationDiscard(ULONG_PTR BugCheckParameter3)
   int Buffer; // [rsp+80h] [rbp-80h] BYREF
   size_t pcbRemaining; // [rsp+88h] [rbp-78h] BYREF
   NTSTRSAFE_PSTR ppszDestEnd; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v114; // [rsp+98h] [rbp-68h] BYREF
-  __int128 v115; // [rsp+A0h] [rbp-60h] BYREF
-  STRING v116; // [rsp+B0h] [rbp-50h] BYREF
+  __int64 v111; // [rsp+98h] [rbp-68h] BYREF
+  __int128 v112; // [rsp+A0h] [rbp-60h] BYREF
+  STRING v113; // [rsp+B0h] [rbp-50h] BYREF
   UNICODE_STRING DestinationString; // [rsp+C0h] [rbp-40h] BYREF
-  _DWORD v118[2]; // [rsp+D0h] [rbp-30h] BYREF
-  __int64 (__fastcall *v119)(); // [rsp+D8h] [rbp-28h]
-  __int64 (__fastcall *v120)(); // [rsp+E0h] [rbp-20h]
-  __int64 (__fastcall *v121)(__int64); // [rsp+E8h] [rbp-18h]
-  __int64 (__fastcall *v122)(int, int, int, int, __int64); // [rsp+F0h] [rbp-10h]
-  __int64 (__fastcall *v123)(); // [rsp+F8h] [rbp-8h]
-  char (__fastcall *v124)(unsigned int *); // [rsp+100h] [rbp+0h]
-  __int64 (__fastcall *v125)(); // [rsp+108h] [rbp+8h]
-  __int64 (__fastcall *v126)(ULONG_PTR); // [rsp+110h] [rbp+10h]
-  __int64 (__fastcall *v127)(int, int *); // [rsp+118h] [rbp+18h]
-  __int128 v128; // [rsp+120h] [rbp+20h]
-  __int128 v129; // [rsp+130h] [rbp+30h]
-  __int64 v130; // [rsp+140h] [rbp+40h]
+  _DWORD v115[2]; // [rsp+D0h] [rbp-30h] BYREF
+  __int64 (__fastcall *v116)(); // [rsp+D8h] [rbp-28h]
+  __int64 (__fastcall *v117)(); // [rsp+E0h] [rbp-20h]
+  __int64 (__fastcall *v118)(__int64); // [rsp+E8h] [rbp-18h]
+  __int64 (__fastcall *v119)(int, int, int, int, __int64); // [rsp+F0h] [rbp-10h]
+  __int64 (__fastcall *v120)(); // [rsp+F8h] [rbp-8h]
+  char (__fastcall *v121)(unsigned int *); // [rsp+100h] [rbp+0h]
+  __int64 (__fastcall *v122)(); // [rsp+108h] [rbp+8h]
+  __int64 (__fastcall *v123)(ULONG_PTR); // [rsp+110h] [rbp+10h]
+  __int64 (__fastcall *v124)(int, int *); // [rsp+118h] [rbp+18h]
+  __int128 v125; // [rsp+120h] [rbp+20h]
+  __int128 v126; // [rsp+130h] [rbp+30h]
+  __int64 v127; // [rsp+140h] [rbp+40h]
   char pszDest[24]; // [rsp+150h] [rbp+50h] BYREF
 
-  v103 = 0LL;
+  v100 = 0LL;
   CurrentSystemTime.QuadPart = 0LL;
-  v114 = 0LL;
-  v106 = 0LL;
-  v104 = 0LL;
-  v116 = 0LL;
-  LOBYTE(v105) = 0;
-  v115 = 0LL;
+  v111 = 0LL;
+  v103 = 0LL;
+  v101 = 0LL;
+  v113 = 0LL;
+  LOBYTE(v102) = 0;
+  v112 = 0LL;
   Buffer = 0;
   ResultDataSize = 0;
   Type = 0;
   DestinationString = 0LL;
-  v118[1] = 0;
-  memset_0(v118, 0, 0x74uLL);
+  v115[1] = 0;
+  memset_0(v115, 0, 0x74uLL);
   v2 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 153);
   Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x200uLL, 'tinI');
   if ( !Pool2 )
@@ -245,7 +242,7 @@ char __fastcall Phase1InitializationDiscard(ULONG_PTR BugCheckParameter3)
     KeBugCheck(0x31u);
   }
   CurrentThread = KeGetCurrentThread();
-  v102 = 0;
+  v99 = 0;
   LODWORD(InitializationPhase) = 1;
   KeSetPriorityThread(CurrentThread, 31);
   v5 = *(char **)(BugCheckParameter3 + 216);
@@ -412,7 +409,7 @@ LABEL_224:
       }
     }
   }
-  Message = RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, 0x4000007Eu, &v106);
+  Message = RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, 0x4000007Eu, &v103);
   v30 = Pool2;
   ppszDestEnd = Pool2;
   v31 = Message;
@@ -452,7 +449,7 @@ LABEL_224:
   {
     pszFormat = (int)Pool2;
     LODWORD(MessageEntry) = (unsigned __int16)NtBuildNumber;
-    v36 = RtlStringCbPrintfA(v34, v33, (NTSTRSAFE_PCSTR)v106->Text, pszDest, MessageEntry);
+    v36 = RtlStringCbPrintfA(v34, v33, (NTSTRSAFE_PCSTR)v103->Text, pszDest, MessageEntry);
     if ( v36 < 0 )
     {
       KeBugCheckEx(0x32u, v36, 7uLL, 2uLL, 0LL);
@@ -490,13 +487,13 @@ LABEL_220:
     {
       *(_DWORD *)(v2 + 436) = ExpAltTimeZoneBias;
       v43 = ExpAltTimeZoneBias;
-      v102 = 1;
+      v99 = 1;
     }
     *(_QWORD *)(v2 + 440) = 600000000LL * v43;
     *(_DWORD *)(MmWriteableSharedUserData + 604) = 0;
     ExpWriteTimeZoneBias((_DWORD *)(v2 + 440));
   }
-  GetBootSystemTime(*(__int64 **)(BugCheckParameter3 + 240), (ULONGLONG *)&v103);
+  GetBootSystemTime(*(__int64 **)(BugCheckParameter3 + 240), (ULONGLONG *)&v100);
   if ( v7 )
   {
     v44 = strstr(v7, "YEAR");
@@ -506,26 +503,26 @@ LABEL_220:
       if ( v45 )
       {
         v46 = atol(v45 + 1);
-        RtlpTimeToTimeFields(&v103, &v115);
-        LOWORD(v115) = v46;
-        RtlpTimeFieldsToTime((__int16 *)&v115, &v103);
+        RtlpTimeToTimeFields(&v100, &v112);
+        LOWORD(v112) = v46;
+        RtlpTimeFieldsToTime((__int16 *)&v112, &v100);
       }
     }
   }
   if ( ExpRealTimeIsUniversal )
   {
-    v47.QuadPart = v103;
+    v47.QuadPart = v100;
   }
   else
   {
-    v47.QuadPart = v103 - *(_QWORD *)(*((_QWORD *)PsGetCurrentServerSiloGlobals() + 153) + 440LL);
+    v47.QuadPart = v100 - *(_QWORD *)(*((_QWORD *)PsGetCurrentServerSiloGlobals() + 153) + 440LL);
   }
   CurrentSystemTime = v47;
-  KeSetSystemTime((__int64)&v103, (__int64)&v114, 4);
+  KeSetSystemTime((__int64)&v100, (__int64)&v111, 4);
   CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
   PoNotifySystemTimeSet(
-    &v103,
-    &v114,
+    &v100,
+    &v111,
     0,
     &CurrentSystemTime,
     *(_DWORD *)(CurrentServerSiloGlobals[153] + 436LL),
@@ -599,25 +596,25 @@ LABEL_220:
   EtwTimeProfileReset();
   KeSetAffinityProcess(KeGetCurrentThread()->ApcState.Process, 0, (struct _KAFFINITY_EX *)&KeActiveProcessors);
   MakeGdtReadOnly();
-  v59 = RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, 0x40000089u, &v104) < 0
+  v59 = RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, 0x40000089u, &v101) < 0
       ? "MultiProcessor Kernel\r\n"
-      : (const char *)v104->Text;
+      : (const char *)v101->Text;
   if ( !HalAllProcessorsStarted() )
   {
 LABEL_221:
     KeBugCheck(0x61u);
   }
-  RtlInitAnsiString(&v116, v59);
-  if ( v116.Length >= 2u )
+  RtlInitAnsiString(&v113, v59);
+  if ( v113.Length >= 2u )
   {
-    v116.Length -= 2;
+    v113.Length -= 2;
   }
   v60 = 1073741981;
   if ( (unsigned int)KeNumberProcessors_0 <= 1 )
   {
     v60 = 1073741960;
   }
-  v61 = RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, v60, &v106);
+  v61 = RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, v60, &v103);
   v62 = *(unsigned int **)&KeNumberProcessorsGroup0[1];
   v63 = 0LL;
   v64 = *v62;
@@ -640,17 +637,17 @@ LABEL_221:
             "%u System Processor [%u MB Memory] %Z\n",
             (unsigned int)KeNumberProcessors_0,
             (unsigned __int64)(v63 + 255) >> 8,
-            &v116);
+            &v113);
   }
   else
   {
     v66 = RtlStringCbPrintfA(
             Pool2,
             0x100uLL,
-            (NTSTRSAFE_PCSTR)v106->Text,
+            (NTSTRSAFE_PCSTR)v103->Text,
             (unsigned int)KeNumberProcessors_0,
             (unsigned __int64)(v63 + 255) >> 8,
-            &v116);
+            &v113);
   }
   if ( v66 < 0 )
   {
@@ -671,7 +668,7 @@ LABEL_221:
   {
     KeBugCheckEx(0x32u, 0xFFFFFFFFC0000001uLL, 0LL, 4uLL, 0LL);
   }
-  if ( !KeInitSystem(1LL, v67) )
+  if ( !KeInitSystem(1) )
   {
     KeBugCheckEx(0x32u, 0xFFFFFFFFC0000001uLL, 0LL, 2uLL, 0LL);
   }
@@ -685,9 +682,9 @@ LABEL_221:
     KeBugCheckEx(0x32u, 0LL, 0LL, 0LL, 0LL);
   }
   DbgkInitialize();
-  if ( v69 < 0 )
+  if ( v68 < 0 )
   {
-    KeBugCheckEx(0x32u, v69, 0LL, 0LL, 0LL);
+    KeBugCheckEx(0x32u, v68, 0LL, 0LL, 0LL);
   }
   UcInitialize(0);
   BcdInitializeBcdSyncMutant();
@@ -710,7 +707,7 @@ LABEL_221:
     KeBugCheckEx(0x64u, SystemRootLink, 0LL, 0LL, 0LL);
   }
   qword_1410097E8 = KeQueryPerformanceCounter(0LL).QuadPart;
-  MmInitSystem(1LL, (_RTL_RB_TREE *)BugCheckParameter3, v71);
+  MmInitSystem(1, (_RTL_RB_TREE *)BugCheckParameter3);
   qword_1410097F0 = KeQueryPerformanceCounter(0LL).QuadPart;
   if ( !CcInitializeCacheManager(1) )
   {
@@ -721,13 +718,13 @@ LABEL_221:
     KeBugCheck(0x67u);
   }
   PsInitializeBootCpuPartitions();
-  v72 = ExInitializeLeapSecondData();
-  if ( v72 < 0 )
+  v70 = ExInitializeLeapSecondData();
+  if ( v70 < 0 )
   {
-    KeBugCheckEx(0x32u, v72, 0xCuLL, 0LL, 0LL);
+    KeBugCheckEx(0x32u, v70, 0xCuLL, 0LL, 0LL);
   }
-  v101 = 0;
-  if ( (int)ExIsMultiSessionSku(&v101) >= 0 && v101 )
+  v98 = 0;
+  if ( (int)ExIsMultiSessionSku(&v98) >= 0 && v98 )
   {
     *(_DWORD *)(MmWriteableSharedUserData + 752) |= 0x100u;
   }
@@ -740,57 +737,57 @@ LABEL_221:
     *(_DWORD *)(MmWriteableSharedUserData + 752) |= 0x400u;
   }
   qword_1410097B8 = KeQueryPerformanceCounter(0LL).QuadPart;
-  memset_0(v118, 0, 0x78uLL);
-  v119 = MmMapLockedRestartPages;
-  v120 = MmUnmapLockedRestartPages;
-  v121 = KeRemoveEnclavePage;
-  v122 = KdPullRemoteFileEx;
-  v123 = CmSaveKeyToBuffer;
-  v124 = KeIsBugCheckActive;
-  v125 = CmOpenKeyForBugCheckRecovery;
-  v126 = MiPageToNode;
-  v127 = MmGetNextNode;
-  v118[0] = 120;
+  memset_0(v115, 0, 0x78uLL);
+  v116 = MmMapLockedRestartPages;
+  v117 = MmUnmapLockedRestartPages;
+  v118 = KeRemoveEnclavePage;
+  v119 = KdPullRemoteFileEx;
+  v120 = CmSaveKeyToBuffer;
+  v121 = KeIsBugCheckActive;
+  v122 = CmOpenKeyForBugCheckRecovery;
+  v123 = MiPageToNode;
+  v124 = MmGetNextNode;
+  v115[0] = 120;
   if ( VslVsmEnabled )
   {
     VslpIumKsrInitContext = (__int64)VslpKsrEnterIumSecureMode;
-    v76 = &VslpIumKsrInitContext;
+    v74 = &VslpIumKsrInitContext;
     qword_141009738 = (__int64)VslpRegisterKsrCallback;
   }
   else
   {
-    v76 = 0LL;
+    v74 = 0LL;
   }
-  DisplayContext = BgGetDisplayContext(v74, v73, v75, (__int64)v76);
-  v78 = (int)KsrInitSystem(BugCheckParameter3, (__int64)v118, (__int64)DisplayContext);
+  DisplayContext = BgGetDisplayContext(v72, v71, v73, (__int64)v74);
+  v76 = (int)KsrInitSystem(BugCheckParameter3, (__int64)v115, (__int64)DisplayContext);
   qword_1410097C0 = KeQueryPerformanceCounter(0LL).QuadPart;
-  if ( (int)(v78 + 0x80000000) >= 0 && (_DWORD)v78 != -1073741637 )
+  if ( (int)(v76 + 0x80000000) >= 0 && (_DWORD)v76 != -1073741637 )
   {
-    KeBugCheckEx(0x32u, v78, 0LL, 1uLL, 0LL);
+    KeBugCheckEx(0x32u, v76, 0LL, 1uLL, 0LL);
   }
-  ExKsrInterface = v128;
-  qword_140EFF2C0 = v130;
-  xmmword_140EFF2B0 = v129;
-  v79 = EmInitSystem(0, BugCheckParameter3);
-  if ( v79 < 0 )
+  ExKsrInterface = v125;
+  qword_140EFF2C0 = v127;
+  xmmword_140EFF2B0 = v126;
+  v77 = EmInitSystem(0, BugCheckParameter3);
+  if ( v77 < 0 )
   {
-    KeBugCheckEx(0x32u, v79, 8uLL, 0LL, 0LL);
+    KeBugCheckEx(0x32u, v77, 8uLL, 0LL, 0LL);
   }
-  v80 = MfgInitSystem(BugCheckParameter3);
-  if ( v80 < 0 )
+  v78 = MfgInitSystem(BugCheckParameter3);
+  if ( v78 < 0 )
   {
-    KeBugCheckEx(0x32u, v80, 9uLL, 0LL, 0LL);
+    KeBugCheckEx(0x32u, v78, 9uLL, 0LL, 0LL);
   }
   PfInitializeSuperfetch();
-  v81 = SmInitSystem(0);
-  if ( v81 < 0 )
+  v79 = SmInitSystem(0);
+  if ( v79 < 0 )
   {
-    KeBugCheckEx(0x32u, v81, 0xBuLL, 0LL, 0LL);
+    KeBugCheckEx(0x32u, v79, 0xBuLL, 0LL, 0LL);
   }
-  v82 = VmInitSystem(1);
-  if ( v82 < 0 )
+  v80 = VmInitSystem(1);
+  if ( v80 < 0 )
   {
-    KeBugCheckEx(0x32u, v82, 0xAuLL, 0LL, 0LL);
+    KeBugCheckEx(0x32u, v80, 0xAuLL, 0LL, 0LL);
   }
   if ( (*(_BYTE *)(*(_QWORD *)(BugCheckParameter3 + 240) + 2656LL) & 2) == 0 || strstr(v7, "FORCETIMESYNC") )
   {
@@ -804,15 +801,15 @@ LABEL_221:
   ExInitializeTimeRefresh();
   ExAcquireTimeRefreshLockExclusive();
   ExInitializeUtcTimeZoneBias(&CurrentSystemTime);
-  v83 = *(_DWORD *)(v2 + 436);
+  v81 = *(_DWORD *)(v2 + 436);
   ExpRefreshTimeZoneInformation(0);
   ExReleaseTimeRefreshLockExclusive();
-  if ( v102 )
+  if ( v99 )
   {
-    v103 = *(_QWORD *)(*((_QWORD *)PsGetCurrentServerSiloGlobals() + 153) + 440LL) + CurrentSystemTime.QuadPart;
-    KeSetSystemTime((__int64)&v103, (__int64)&v114, 4);
+    v100 = *(_QWORD *)(*((_QWORD *)PsGetCurrentServerSiloGlobals() + 153) + 440LL) + CurrentSystemTime.QuadPart;
+    KeSetSystemTime((__int64)&v100, (__int64)&v111, 4);
   }
-  else if ( v83 != *(_DWORD *)(v2 + 436) )
+  else if ( v81 != *(_DWORD *)(v2 + 436) )
   {
     ZwSetSystemTime(0LL, 0LL);
   }
@@ -843,21 +840,21 @@ LABEL_221:
   }
   if ( v7 )
   {
-    v91 = strstr(v7, "SAFEBOOT:");
-    if ( v91 )
+    v87 = strstr(v7, "SAFEBOOT:");
+    if ( v87 )
     {
-      v92 = v91 + 9;
-      if ( !strncmp(v91 + 9, "MINIMAL", 7uLL) )
+      v88 = v87 + 9;
+      if ( !strncmp(v87 + 9, "MINIMAL", 7uLL) )
       {
         InitSafeBootMode = 1;
       }
       else
       {
-        if ( strncmp(v92, "NETWORK", 7uLL) )
+        if ( strncmp(v88, "NETWORK", 7uLL) )
         {
-          if ( !strncmp(v92, "DSREPAIR", 8uLL) )
+          if ( !strncmp(v88, "DSREPAIR", 8uLL) )
           {
-            v92 += 8;
+            v88 += 8;
             InitSafeBootMode = 3;
           }
           else
@@ -868,50 +865,50 @@ LABEL_221:
         }
         InitSafeBootMode = 2;
       }
-      v92 += 7;
+      v88 += 7;
 LABEL_193:
-      if ( *v92 )
+      if ( *v88 )
       {
-        v93 = strncmp(v92, "(ALTERNATESHELL)", 0x10uLL);
-        v90 = (unsigned __int8)v105;
-        if ( !v93 )
+        v89 = strncmp(v88, "(ALTERNATESHELL)", 0x10uLL);
+        v90 = (unsigned __int8)v102;
+        if ( !v89 )
         {
-          v90 = 1LL;
+          v90 = 1;
         }
-        v105 = v90;
+        v102 = v90;
       }
       if ( InitSafeBootMode )
       {
-        v104 = 0LL;
-        v94 = 0;
+        v101 = 0LL;
+        v91 = 0;
         switch ( InitSafeBootMode )
         {
           case 1:
-            v94 = 168;
+            v91 = 168;
             break;
           case 2:
-            v94 = 169;
+            v91 = 169;
             break;
           case 3:
-            v94 = 170;
+            v91 = 170;
             break;
         }
-        if ( RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, v94, &v104) >= 0 )
+        if ( RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, v91, &v101) >= 0 )
         {
-          InbvDisplayString((__int64)v104->Text);
+          InbvDisplayString((__int64)v101->Text);
         }
       }
     }
   }
   if ( (*(_DWORD *)(*(_QWORD *)(BugCheckParameter3 + 240) + 132LL) & 0x800) != 0 )
   {
-    if ( RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, 0xB7u, &v106) >= 0 )
+    if ( RtlFindMessage((PVOID)0x140000000LL, 0xBu, 0, 0xB7u, &v103) >= 0 )
     {
-      InbvDisplayString((__int64)v106->Text);
+      InbvDisplayString((__int64)v103->Text);
     }
     IopInitializeBootLogging(BugCheckParameter3, (__int64)(Pool2 + 256));
   }
-  ExpWatchProductTypeInitialization(v90, v89);
+  ExpWatchProductTypeInitialization();
   *(_DWORD *)(MmWriteableSharedUserData + 736) = -1;
   BootApplicationPersistentDataProcess(0);
   ExpMicrocodeInitialization(2LL);
@@ -919,24 +916,24 @@ LABEL_193:
   {
     ExpFreeListCount = KeMaximumProcessors;
   }
-  LODWORD(v104) = 0;
+  LODWORD(v101) = 0;
   ExpOriginalImageVersion = 0;
-  if ( (int)ExpGetOriginalImageVersionRegistryValue(&v104) >= 0 )
+  if ( (int)ExpGetOriginalImageVersionRegistryValue(&v101) >= 0 )
   {
-    ExpOriginalImageVersion = (int)v104;
+    ExpOriginalImageVersion = (int)v101;
   }
-  v95 = ExpComputeCyclesPerYield();
-  v96 = InitIsWinPEMode == 0;
-  *(_WORD *)(MmWriteableSharedUserData + 726) = v95;
-  if ( !v96 )
+  v92 = ExpComputeCyclesPerYield();
+  v93 = InitIsWinPEMode == 0;
+  *(_WORD *)(MmWriteableSharedUserData + 726) = v92;
+  if ( !v93 )
   {
     CreateMiniNtBootKey();
   }
   SymCryptEntropyAccumulatorGlobalInitFromRegistry();
-  v97 = SeCodeIntegrityInitializePolicy(BugCheckParameter3);
-  if ( v97 < 0 )
+  v94 = SeCodeIntegrityInitializePolicy(BugCheckParameter3);
+  if ( v94 < 0 )
   {
-    KeBugCheckEx(0x32u, v97, 0x69436553uLL, 0LL, 0LL);
+    KeBugCheckEx(0x32u, v94, 0x69436553uLL, 0LL, 0LL);
   }
   KdpTimeSlipPending = 0;
   qword_140EFAF08 = (__int64)&ExBootDeviceList;
@@ -960,5 +957,5 @@ LABEL_193:
   }
   RtlInitFunctionalityCache();
   KeWaitForSingleObject(&stru_140E30128, Executive, 0, 0, 0LL);
-  return v105;
+  return v102;
 }

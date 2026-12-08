@@ -45,32 +45,27 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   __int64 v20; // r9
   unsigned __int64 v21; // rax
   struct _KPRCB *v22; // rax
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // r9
   unsigned int k; // edi
   __int64 Prcb; // rbx
-  struct _KPRCB *v28; // rdx
-  __int64 v29; // r8
-  __int64 v30; // r9
-  char v31; // r14
-  int v32; // ecx
-  signed __int32 v33[8]; // [rsp+8h] [rbp-100h] BYREF
-  unsigned int v34; // [rsp+28h] [rbp-E0h] BYREF
-  int v35; // [rsp+2Ch] [rbp-DCh] BYREF
-  unsigned __int16 *v36[2]; // [rsp+30h] [rbp-D8h] BYREF
-  __int16 v37; // [rsp+40h] [rbp-C8h]
-  int v38; // [rsp+42h] [rbp-C6h]
-  __int16 v39; // [rsp+46h] [rbp-C2h]
-  struct _KAFFINITY_EX v40; // [rsp+58h] [rbp-B0h] BYREF
-  struct _KAFFINITY_EX v41; // [rsp+168h] [rbp+60h] BYREF
+  struct _KPRCB *v25; // rdx
+  char v26; // r14
+  int v27; // ecx
+  signed __int32 v28[8]; // [rsp+8h] [rbp-100h] BYREF
+  unsigned int v29; // [rsp+28h] [rbp-E0h] BYREF
+  int v30; // [rsp+2Ch] [rbp-DCh] BYREF
+  unsigned __int16 *v31[2]; // [rsp+30h] [rbp-D8h] BYREF
+  __int16 v32; // [rsp+40h] [rbp-C8h]
+  int v33; // [rsp+42h] [rbp-C6h]
+  __int16 v34; // [rsp+46h] [rbp-C2h]
+  struct _KAFFINITY_EX v35; // [rsp+58h] [rbp-B0h] BYREF
+  struct _KAFFINITY_EX v36; // [rsp+168h] [rbp+60h] BYREF
 
   v1 = a1;
-  memset_0(&v40.8, 0, sizeof(v40.8));
-  memset_0(&v41.8, 0, sizeof(v41.8));
+  memset_0(&v35.8, 0, sizeof(v35.8));
+  memset_0(&v36.8, 0, sizeof(v36.8));
   CurrentPrcb = KeGetCurrentPrcb();
-  *(_QWORD *)&v41.Count = 2097153LL;
-  memset_0(&v41.8, 0, sizeof(v41.8));
+  *(_QWORD *)&v36.Count = 2097153LL;
+  memset_0(&v36.8, 0, sizeof(v36.8));
   if ( KiForceIdlePendingDpcCount )
   {
     for ( i = 0; i < (unsigned int)KeNumberProcessors_0; ++i )
@@ -81,7 +76,7 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
       }
       else
       {
-        KeAddProcessorAffinityEx(&v41.Count, i);
+        KeAddProcessorAffinityEx(&v36.Count, i);
       }
     }
     v3 = 0;
@@ -96,79 +91,79 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   }
   if ( !(_BYTE)v1 )
   {
-    _InterlockedOr(v33, 0);
-    v40.Size = 32;
-    memset_0(&v40.8, 0, sizeof(v40.8));
-    Size = v40.Size;
+    _InterlockedOr(v28, 0);
+    v35.Size = 32;
+    memset_0(&v35.8, 0, sizeof(v35.8));
+    Size = v35.Size;
     j = 0;
     v7 = KiForceIdleUnparkRestoreMask[0];
-    v40.Reserved = 0;
-    if ( KiForceIdleUnparkRestoreMask[0] > v40.Size )
+    v35.Reserved = 0;
+    if ( KiForceIdleUnparkRestoreMask[0] > v35.Size )
     {
-      v7 = v40.Size;
+      v7 = v35.Size;
     }
-    v40.Count = v7;
+    v35.Count = v7;
     if ( !v7 )
     {
       goto LABEL_18;
     }
-    memmove(&v40.8, &unk_140E0ADC8, 8LL * v7);
+    memmove(&v35.8, &unk_140E0ADC8, 8LL * v7);
     for ( j = v7; ; ++j )
     {
-      Size = v40.Size;
+      Size = v35.Size;
 LABEL_18:
       if ( j >= Size )
       {
         break;
       }
       v8 = j;
-      v40.Bitmap[v8] = 0LL;
+      v35.Bitmap[v8] = 0LL;
     }
-    KiOrAffinityEx(&v40, &KiForceIdleSoftParkRestoreMask, &v40, Size);
+    KiOrAffinityEx(&v35, &KiForceIdleSoftParkRestoreMask, &v35, Size);
     goto LABEL_26;
   }
-  v40.Size = 32;
-  memset_0(&v40.8, 0, sizeof(v40.8));
+  v35.Size = 32;
+  memset_0(&v35.8, 0, sizeof(v35.8));
   v9 = 32;
   v10 = 0;
   Count = KeActiveProcessors.Count;
-  v40.Reserved = 0;
+  v35.Reserved = 0;
   if ( KeActiveProcessors.Count > 0x20u )
   {
     Count = 32;
   }
-  v40.Count = Count;
+  v35.Count = Count;
   if ( Count )
   {
-    memmove(&v40.8, &KeActiveProcessors.8, 8LL * Count);
-    v9 = v40.Size;
+    memmove(&v35.8, &KeActiveProcessors.8, 8LL * Count);
+    v9 = v35.Size;
     v10 = Count;
-    Count = v40.Count;
+    Count = v35.Count;
   }
   if ( v10 < v9 )
   {
     do
     {
       v12 = v10++;
-      v40.Bitmap[v12] = 0LL;
+      v35.Bitmap[v12] = 0LL;
     }
-    while ( v10 < v40.Size );
+    while ( v10 < v35.Size );
 LABEL_26:
-    Count = v40.Count;
+    Count = v35.Count;
   }
   if ( !v3 )
   {
-    KeAndAffinityEx2(&v40, &v41, (__int64)&v40);
-    Count = v40.Count;
+    KeAndAffinityEx2(&v35, &v36, (__int64)&v35);
+    Count = v35.Count;
   }
   v13 = *((_DWORD *)KiGlobalState + CurrentPrcb->Number) >> 6;
   if ( (unsigned int)v13 < Count
-    && ((v40.Bitmap[v13] >> (*((_BYTE *)KiGlobalState + 4 * CurrentPrcb->Number) & 0x3F)) & 1) != 0 )
+    && ((v35.Bitmap[v13] >> (*((_BYTE *)KiGlobalState + 4 * CurrentPrcb->Number) & 0x3F)) & 1) != 0 )
   {
     v14 = 0;
     if ( Count )
     {
-      v15 = &v40.8;
+      v15 = &v35.8;
       v16 = Count;
       do
       {
@@ -186,7 +181,7 @@ LABEL_26:
     v18 = 0;
     if ( Count )
     {
-      v19 = &v40.8;
+      v19 = &v35.8;
       v20 = Count;
       do
       {
@@ -204,12 +199,11 @@ LABEL_26:
     for ( k = 0; k < (unsigned int)KeNumberProcessors_0; ++k )
     {
       Prcb = KeGetPrcb(k);
-      if ( KiCheckPrcbAffinityEx(&v40, Prcb) )
+      if ( KiCheckPrcbAffinityEx(&v35, Prcb) )
       {
-        if ( v28 == KeGetCurrentPrcb() )
+        if ( v25 == KeGetCurrentPrcb() )
         {
-          LOBYTE(v28) = v1;
-          KiForceIdleParkUnparkProcessor((struct _KPRCB *)Prcb, (__int64)v28, v29, v30);
+          KiForceIdleParkUnparkProcessor((struct _KPRCB *)Prcb, v1);
         }
         else
         {
@@ -218,13 +212,13 @@ LABEL_26:
       }
       else if ( !(_BYTE)v1 )
       {
-        v31 = 0;
-        v35 = 0;
+        v26 = 0;
+        v30 = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)(Prcb + 48), 0LL) )
         {
           do
           {
-            KeYieldProcessorEx(&v35);
+            KeYieldProcessorEx(&v30);
           }
           while ( *(_QWORD *)(Prcb + 48) );
         }
@@ -232,15 +226,15 @@ LABEL_26:
           && (*(_DWORD *)(Prcb + 33752) | *(_DWORD *)(*(_QWORD *)(Prcb + 36424) + 8LL) || *(_QWORD *)(Prcb + 33840)) )
         {
           *(_BYTE *)(Prcb + 14523) = 1;
-          v31 = 1;
+          v26 = 1;
         }
         _InterlockedAnd64((volatile signed __int64 *)(Prcb + 48), 0LL);
-        if ( v31 )
+        if ( v26 )
         {
-          v32 = *(_DWORD *)(Prcb + 36);
-          if ( KeGetPcr()->Prcb.Number != v32 )
+          v27 = *(_DWORD *)(Prcb + 36);
+          if ( KeGetPcr()->Prcb.Number != v27 )
           {
-            KiSendSoftwareInterrupt(v32, 2);
+            KiSendSoftwareInterrupt(v27, 2);
           }
         }
       }
@@ -248,19 +242,18 @@ LABEL_26:
   }
   else
   {
-    v36[1] = (unsigned __int16 *)v40.Bitmap[0];
-    v36[0] = (unsigned __int16 *)&v40;
+    v31[1] = (unsigned __int16 *)v35.Bitmap[0];
+    v31[0] = (unsigned __int16 *)&v35;
+    v29 = 0;
+    v33 = 0;
     v34 = 0;
-    v38 = 0;
-    v39 = 0;
-    v37 = 0;
-    while ( !(unsigned int)KeEnumerateNextProcessor(&v34, v36) )
+    v32 = 0;
+    while ( !(unsigned int)KeEnumerateNextProcessor(&v29, v31) )
     {
-      v22 = (struct _KPRCB *)KeGetPrcb(v34);
+      v22 = (struct _KPRCB *)KeGetPrcb(v29);
       if ( v22 == KeGetCurrentPrcb() )
       {
-        LOBYTE(v23) = v1;
-        KiForceIdleParkUnparkProcessor(v22, v23, v24, v25);
+        KiForceIdleParkUnparkProcessor(v22, v1);
       }
       else
       {

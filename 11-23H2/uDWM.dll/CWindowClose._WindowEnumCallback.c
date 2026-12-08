@@ -35,7 +35,7 @@ char __fastcall CWindowClose::_WindowEnumCallback(CStoryboard *a1, struct CWindo
   if ( (a3 & 1) != 0 && (*((_DWORD *)a2 + 170) & 0xFFF) == 0x55 )
   {
     v8 = (*(__int64 (__fastcall **)(CStoryboard *))(*(_QWORD *)a1 + 112LL))(a1);
-    v9 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(a1, a2, 1, v8, 0LL, 0LL, 0xFFFFFFFF, 1, &v21);
+    v9 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(a1, a2, 1, v8, 0LL, 0LL, -1, 1, &v21);
     v10 = v21;
     v4 = v9;
     if ( v9 < 0 )

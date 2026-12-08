@@ -13,69 +13,67 @@
 __int64 __fastcall CitGetWindowInfo(__int64 a1, _WORD *a2)
 {
   __int64 result; // rax
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int16 v6; // bx
-  const struct tagWND *v7; // rdi
-  __int64 v8; // rcx
-  __int64 v9; // rax
-  char v10; // cl
-  __int16 v11; // si
-  __int16 v12; // dx
-  __int16 v13; // dx
-  __int128 v14; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v15; // [rsp+30h] [rbp-20h] BYREF
+  __int16 v4; // bx
+  const struct tagWND *v5; // rdi
+  __int64 v6; // rcx
+  __int64 v7; // rax
+  char v8; // cl
+  __int16 v9; // si
+  __int16 v10; // dx
+  __int16 v11; // dx
+  __int128 v12; // [rsp+20h] [rbp-30h] BYREF
+  __int128 v13; // [rsp+30h] [rbp-20h] BYREF
 
   result = GetTopLevelWindow(a1);
-  v6 = 0;
-  v7 = (const struct tagWND *)result;
+  v4 = 0;
+  v5 = (const struct tagWND *)result;
   if ( result )
   {
-    v8 = *(_QWORD *)(result + 40);
-    v14 = 0LL;
-    v15 = *(_OWORD *)(v8 + 88);
+    v6 = *(_QWORD *)(result + 40);
+    v12 = 0LL;
+    v13 = *(_OWORD *)(v6 + 88);
     if ( (*(_BYTE *)(*(_QWORD *)(result + 40) + 31LL) & 0x20) != 0
-      && (unsigned int)GetNormalRect((const struct tagWND *)result, &v14, v4, v5) )
+      && (unsigned int)GetNormalRect((const struct tagWND *)result, &v12) )
     {
-      v15 = v14;
+      v13 = v12;
     }
-    LogicalToPhysicalDPIRect((__int64)&v15, (__int64)&v15, *(unsigned int *)(*((_QWORD *)v7 + 5) + 288LL), 0LL);
-    *a2 = WORD4(v15) - v15;
-    a2[1] = WORD6(v15) - WORD2(v15);
-    v9 = MonitorFromRect((__int64)&v15, 1u, 0x12u);
-    if ( v9 )
+    LogicalToPhysicalDPIRect((__int64)&v13, (__int64)&v13, *(unsigned int *)(*((_QWORD *)v5 + 5) + 288LL), 0LL);
+    *a2 = WORD4(v13) - v13;
+    a2[1] = WORD6(v13) - WORD2(v13);
+    v7 = MonitorFromRect((__int64)&v13, 1u, 0x12u);
+    if ( v7 )
     {
-      CitGetMonitorInfo(v9, (__int64)a2);
+      CitGetMonitorInfo(v7, (__int64)a2);
     }
-    v10 = *(_BYTE *)(*((_QWORD *)v7 + 5) + 31LL);
-    if ( (v10 & 0x20) != 0 )
+    v8 = *(_BYTE *)(*((_QWORD *)v5 + 5) + 31LL);
+    if ( (v8 & 0x20) != 0 )
     {
-      v11 = 1;
+      v9 = 1;
     }
-    else if ( (v10 & 1) != 0 )
+    else if ( (v8 & 1) != 0 )
     {
-      v11 = 2;
+      v9 = 2;
     }
     else
     {
-      v11 = 0;
-      if ( IsArranged(v7) )
+      v9 = 0;
+      if ( IsArranged(v5) )
       {
-        v11 = 3;
+        v9 = 3;
       }
     }
-    v12 = 0;
-    if ( (*(_DWORD *)(*((_QWORD *)v7 + 5) + 288LL) & 0xF) == 1 )
+    v10 = 0;
+    if ( (*(_DWORD *)(*((_QWORD *)v5 + 5) + 288LL) & 0xF) == 1 )
     {
-      v12 = 1;
+      v10 = 1;
     }
-    else if ( (*(_DWORD *)(*((_QWORD *)v7 + 5) + 288LL) & 0xF) == 2 )
+    else if ( (*(_DWORD *)(*((_QWORD *)v5 + 5) + 288LL) & 0xF) == 2 )
     {
-      v12 = 2;
+      v10 = 2;
     }
-    v13 = v11 | (8 * v12);
-    a2[4] = v13;
-    result = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)v7 + 2) + 456LL) + 272LL);
+    v11 = v9 | (8 * v10);
+    a2[4] = v11;
+    result = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)v5 + 2) + 456LL) + 272LL);
     if ( (unsigned __int16)result > 0x60u )
     {
       if ( (unsigned __int16)result > 0x78u )
@@ -84,42 +82,42 @@ __int64 __fastcall CitGetWindowInfo(__int64 a1, _WORD *a2)
         {
           if ( (unsigned __int16)result > 0xA8u )
           {
-            v6 = 192;
+            v4 = 192;
             if ( (unsigned __int16)result > 0xC0u )
             {
               if ( (unsigned __int16)result > 0xF0u )
               {
                 if ( (unsigned __int16)result > 0x120u )
                 {
-                  v6 = 224;
+                  v4 = 224;
                 }
               }
               else
               {
-                v6 = 160;
+                v4 = 160;
               }
             }
             else
             {
-              v6 = 128;
+              v4 = 128;
             }
           }
           else
           {
-            v6 = 96;
+            v4 = 96;
           }
         }
         else
         {
-          v6 = 64;
+          v4 = 64;
         }
       }
       else
       {
-        v6 = 32;
+        v4 = 32;
       }
     }
-    a2[4] = v6 | v13;
+    a2[4] = v4 | v11;
   }
   return result;
 }

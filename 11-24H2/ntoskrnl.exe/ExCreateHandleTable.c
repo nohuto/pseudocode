@@ -37,7 +37,7 @@ _QWORD *__fastcall ExCreateHandleTable(ULONG_PTR a1, int a2)
     if ( a2 )
     {
       --CurrentThread->KernelApcDisable;
-      v6 = KeAbPreAcquire((__int64)&HandleTableListLock, 0LL, 0LL);
+      v6 = KeAbPreAcquire((__int64)&HandleTableListLock, 0LL);
       v7 = _interlockedbittestandset64((volatile signed __int32 *)&HandleTableListLock, 0LL);
       v8 = v6;
       if ( v7 )

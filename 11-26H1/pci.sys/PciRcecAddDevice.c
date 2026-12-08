@@ -64,7 +64,7 @@ __int64 __fastcall PciRcecAddDevice(__int64 a1, int a2, _DRIVER_OBJECT *a3, _DEV
           {
             PciRcecInitErrorReporting((__int64)DeviceExtension);
             SourceDevice->Flags &= ~0x80u;
-            PciEtwLogStateInit((__int64)DeviceExtension);
+            PciEtwLogStateInit((int *)DeviceExtension);
             return 0LL;
           }
           if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )

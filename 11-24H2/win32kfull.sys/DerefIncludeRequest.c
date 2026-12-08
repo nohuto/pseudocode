@@ -68,9 +68,7 @@ void __fastcall DerefIncludeRequest(struct tagPROCESS_HID_REQUEST *a1, struct ta
         v16 = *((_QWORD *)a1 + 3);
         if ( !(*(_DWORD *)(v16 + 20) | *(_DWORD *)(v16 + 24) | *(_DWORD *)(v16 + 32) | *(_DWORD *)(v16 + 36)) )
         {
-          FreeHidTLCInfo(
-            (_QWORD *)v16,
-            *(_DWORD *)(v16 + 20) | *(_DWORD *)(v16 + 24) | (unsigned int)(*(_DWORD *)(v16 + 32) | *(_DWORD *)(v16 + 36)));
+          FreeHidTLCInfo((_QWORD *)v16);
         }
       }
     }

@@ -9,49 +9,42 @@
  *     ?GET_USERCRIT_DISPOSITION@@YA?AW4tagUserCritDisposition@@XZ
  */
 
-void __fastcall DestroySMWP(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall DestroySMWP(__int64 a1, __int64 a2)
 {
-  char v4; // bl
-  __int64 v6; // rsi
+  char v2; // bl
+  __int64 v4; // rsi
+  __int64 v5; // rdx
+  __int64 v6; // rcx
   __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
   __int64 UserSessionState; // rax
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  BOOL v18; // esi
-  __int64 v19; // r8
-  __int64 v20; // r9
-  __int64 v21; // r14
-  int v22; // ebp
-  __int64 *v23; // r14
-  __int64 v24; // rax
-  __int64 v25; // rsi
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  BOOL v12; // esi
+  __int64 v13; // r14
+  int v14; // ebp
+  __int64 *v15; // r14
+  __int64 v16; // rax
+  __int64 v17; // rsi
 
-  v4 = 0;
+  v2 = 0;
   if ( (*(_DWORD *)(a1 + 24) & 2) != 0 )
   {
-    v6 = _HMPheFromObjectWorker(a1);
-    if ( !*(_DWORD *)(W32GetUserSessionState(v8, v7, v9, v10) + 20928)
-      && (unsigned int)GET_USERCRIT_DISPOSITION(a1, a2) == 2 )
+    v4 = _HMPheFromObjectWorker(a1);
+    if ( !*(_DWORD *)(W32GetUserSessionState(v6, v5) + 20928) && (unsigned int)GET_USERCRIT_DISPOSITION() == 2 )
     {
-      if ( *(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 20936) )
+      if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 20936) )
       {
-        if ( v6 != *(_QWORD *)(W32GetUserSessionState(v12, v11, v13, v14) + 20936) )
+        if ( v4 != *(_QWORD *)(W32GetUserSessionState(v8, v7) + 20936) )
         {
-          UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+          UserSessionState = W32GetUserSessionState(a1, a2);
           ++*(_DWORD *)(UserSessionState + 20944);
         }
       }
       else
       {
-        v4 = 1;
-        *(_QWORD *)(W32GetUserSessionState(v12, v11, v13, v14) + 20936) = v6;
+        v2 = 1;
+        *(_QWORD *)(W32GetUserSessionState(v8, v7) + 20936) = v4;
       }
     }
   }
@@ -61,32 +54,32 @@ void __fastcall DestroySMWP(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
     {
       goto LABEL_22;
     }
-    v18 = 1;
+    v12 = 1;
   }
   else
   {
-    v18 = a1 != W32GetUserSessionState(a1, a2, a3, a4) + 64376;
+    v12 = a1 != W32GetUserSessionState(a1, a2) + 64376;
   }
-  v21 = *(_QWORD *)(a1 + 40);
-  if ( v21 )
+  v13 = *(_QWORD *)(a1 + 40);
+  if ( v13 )
   {
-    v22 = *(_DWORD *)(a1 + 28) - 1;
-    if ( v22 >= 0 )
+    v14 = *(_DWORD *)(a1 + 28) - 1;
+    if ( v14 >= 0 )
     {
-      v23 = (__int64 *)(v21 + 120);
+      v15 = (__int64 *)(v13 + 120);
       do
       {
-        v17 = *v23;
-        if ( *v23 )
+        v11 = *v15;
+        if ( *v15 )
         {
-          GreDeleteObject(v17);
+          GreDeleteObject(v11);
         }
-        v23 += 21;
-        --v22;
+        v15 += 21;
+        --v14;
       }
-      while ( v22 >= 0 );
+      while ( v14 >= 0 );
     }
-    if ( v18 )
+    if ( v12 )
     {
       Win32FreePool(*(void **)(a1 + 40));
     }
@@ -95,29 +88,29 @@ void __fastcall DestroySMWP(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   {
     HMFreeObject(a1);
   }
-  else if ( v18 )
+  else if ( v12 )
   {
     Win32FreePool((void *)a1);
   }
   else
   {
-    v24 = W32GetUserSessionState(v17, v16, v19, v20);
-    *(_DWORD *)(v24 + 68144) &= ~0x20000000u;
+    v16 = W32GetUserSessionState(v11, v10);
+    *(_DWORD *)(v16 + 68144) &= ~0x20000000u;
     if ( *(int *)(a1 + 32) > 8 )
     {
-      v25 = Win32AllocPoolZInit(672LL, 2004054869LL);
-      if ( v25 )
+      v17 = Win32AllocPoolZInit(672LL, 2004054869LL);
+      if ( v17 )
       {
         Win32FreePool(*(void **)(a1 + 40));
-        *(_QWORD *)(a1 + 40) = v25;
+        *(_QWORD *)(a1 + 40) = v17;
         *(_DWORD *)(a1 + 32) = 4;
       }
     }
     *(_DWORD *)(a1 + 24) &= ~4u;
   }
 LABEL_22:
-  if ( v4 )
+  if ( v2 )
   {
-    *(_QWORD *)(W32GetUserSessionState(v17, v16, v19, v20) + 20936) = 0LL;
+    *(_QWORD *)(W32GetUserSessionState(v11, v10) + 20936) = 0LL;
   }
 }

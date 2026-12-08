@@ -23,7 +23,7 @@ __int64 __fastcall MiCreateSectionCommon(
         int a2,
         __int64 a3,
         __int64 *a4,
-        unsigned int a5,
+        int a5,
         int a6,
         unsigned __int64 a7,
         _BYTE *Address,
@@ -39,7 +39,7 @@ __int64 __fastcall MiCreateSectionCommon(
   __int64 result; // rax
   char v18; // r12
   _KPROCESS *Process; // r15
-  unsigned int SessionId; // r13d
+  int SessionId; // r13d
   int v21; // r15d
   char *v22; // rsi
   unsigned __int64 v23; // rax
@@ -168,7 +168,20 @@ LABEL_24:
     SessionId = MmGetSessionIdEx((__int64)Process);
     while ( 1 )
     {
-      v21 = MiCreateSection(&Object, a3, v26, a5, a6, v18, (__int64)v10, v35, a7, 0LL, PreviousMode, SessionId, &v29);
+      v21 = MiCreateSection(
+              &Object,
+              a3,
+              v26,
+              a5,
+              a6,
+              v18,
+              (__int64)v10,
+              v35,
+              a7,
+              0LL,
+              PreviousMode,
+              SessionId,
+              (__int64)&v29);
       if ( v21 != -1073741740 )
       {
         break;

@@ -16,21 +16,18 @@ void CcSetAdditionalCacheAttributesEx(PFILE_OBJECT FileObject, ULONG Flags)
   _DWORD *SharedCacheMap; // rsi
   unsigned int *v5; // rdi
   BOOLEAN v6; // dl
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
+  unsigned int v7; // eax
+  unsigned int v8; // eax
+  unsigned int v9; // eax
   unsigned int v10; // eax
   unsigned int v11; // eax
   unsigned int v12; // eax
-  unsigned int v13; // eax
-  unsigned int v14; // eax
-  unsigned int v15; // eax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v20; // eax
-  bool v21; // zf
+  int v17; // eax
+  bool v18; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   SectionObjectPointer = FileObject->SectionObjectPointer;
@@ -47,53 +44,53 @@ void CcSetAdditionalCacheAttributesEx(PFILE_OBJECT FileObject, ULONG Flags)
     CcSetAdditionalCacheAttributes(FileObject, v6, (Flags & 4) != 0);
   }
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*((_QWORD *)SharedCacheMap + 67) + 768LL), &LockHandle);
-  v10 = *v5;
+  v7 = *v5;
   if ( (Flags & 1) != 0 )
   {
-    v11 = v10 | 0x800000;
+    v8 = v7 | 0x800000;
   }
   else
   {
-    v11 = v10 & 0xFF7FFFFF;
+    v8 = v7 & 0xFF7FFFFF;
   }
   if ( (Flags & 8) != 0 )
   {
-    v12 = v11 | 0x4000000;
+    v9 = v8 | 0x4000000;
   }
   else
   {
-    if ( (v11 & 0x4000000) != 0 )
+    if ( (v8 & 0x4000000) != 0 )
     {
-      v11 |= 0x20000u;
+      v8 |= 0x20000u;
     }
-    v12 = v11 & 0xFBFFFFFF;
+    v9 = v8 & 0xFBFFFFFF;
   }
   if ( (Flags & 0x10) != 0 )
   {
-    v13 = v12 | 0x10000000;
+    v10 = v9 | 0x10000000;
   }
   else
   {
-    v13 = v12 & 0xEFFFFFFF;
+    v10 = v9 & 0xEFFFFFFF;
   }
   if ( (Flags & 0x20) != 0 )
   {
-    v14 = v13 | 0x8000000;
+    v11 = v10 | 0x8000000;
   }
   else
   {
-    v14 = v13 & 0xF7FFFFFF;
+    v11 = v10 & 0xF7FFFFFF;
   }
   if ( (Flags & 0x10000000) != 0 )
   {
-    v15 = v14 | 0x1000;
+    v12 = v11 | 0x1000;
   }
   else
   {
-    v15 = v14 & 0xFFFFEFFF;
+    v12 = v11 & 0xFFFFEFFF;
   }
-  *v5 = v15;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
+  *v5 = v12;
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -105,10 +102,10 @@ void CcSetAdditionalCacheAttributesEx(PFILE_OBJECT FileObject, ULONG Flags)
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v20 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v21 = (v20 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v20;
-      if ( v21 )
+      v17 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v18 = (v17 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v17;
+      if ( v18 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

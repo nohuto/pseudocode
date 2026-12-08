@@ -34,7 +34,7 @@ struct _KTHREAD *__fastcall CmpLockKcbExclusive(__int64 a1)
   __int64 *v3; // rbx
   struct _KTHREAD *result; // rax
 
-  v2 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v2 = KeAbPreAcquire(a1 + 48, 0LL);
   v3 = v2;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 48), 0LL) )
   {

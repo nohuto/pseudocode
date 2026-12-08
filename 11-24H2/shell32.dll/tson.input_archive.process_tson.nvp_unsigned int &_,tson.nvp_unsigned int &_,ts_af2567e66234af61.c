@@ -36,7 +36,7 @@ char __fastcall tson::input_archive::process<tson::nvp<unsigned int &>,tson::nvp
     goto LABEL_6;
   }
   LOBYTE(v11) = 10;
-  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v11, 2147944029LL);
+  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v11);
   v12 = *(_QWORD *)this;
   v13 = *(char **)(*(_QWORD *)this + 8LL);
   if ( (unsigned __int64)v13 < *(_QWORD *)(*(_QWORD *)this + 16LL) )

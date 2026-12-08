@@ -6,24 +6,24 @@
  *     <none>
  */
 
-struct tagWND *__fastcall GetPwndFromPointerMsgId(__int64 a1, int a2, __int64 a3)
+struct tagWND *__fastcall GetPwndFromPointerMsgId(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  __int64 v6; // [rsp+58h] [rbp+10h] BYREF
+  __int64 v5; // [rsp+58h] [rbp+10h] BYREF
 
-  v6 = 0LL;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  v5 = 0LL;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( (unsigned int)CTouchProcessor::GetPointerMessageInfo(
                        *(_QWORD *)(UserSessionState + 3248),
                        a1,
                        0LL,
-                       (__int64)&v6,
+                       (__int64)&v5,
                        0LL,
                        0LL,
                        0LL,
                        0LL) )
   {
-    return (struct tagWND *)ValidateHwnd(v6);
+    return (struct tagWND *)ValidateHwnd(v5);
   }
   else
   {

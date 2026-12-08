@@ -7,33 +7,30 @@
  *     <none>
  */
 
-bool __fastcall lambda_315ad92e5be98155a16179dc024b8a3c_::operator()(int a1, int a2, __int64 a3)
+bool __fastcall lambda_315ad92e5be98155a16179dc024b8a3c_::operator()(__int64 a1, __int64 a2, int a3)
 {
   __int64 v3; // rdi
   unsigned int v4; // ebx
-  int v5; // edx
+  __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
-  int v8; // edx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  int v11; // edx
-  __int64 v12; // rcx
-  __int64 v13; // r8
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
   bool result; // al
 
-  v3 = (int)a3;
+  v3 = a3;
   v4 = (unsigned __int8)a2;
-  v6 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 58104);
+  v6 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 58104);
   result = 0;
   if ( v4 <= *(_DWORD *)(v6 + 136) )
   {
-    v9 = *(_QWORD *)(W32GetUserSessionState(v6, v5, v7) + 64568);
-    if ( (unsigned __int8)v4 >= *(_BYTE *)(v3 + v9) )
+    v8 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 64568);
+    if ( (unsigned __int8)v4 >= *(_BYTE *)(v3 + v8) )
     {
-      v12 = *(_QWORD *)(W32GetUserSessionState(v9, v8, v10) + 64568);
-      if ( (unsigned __int8)v4 <= *(_BYTE *)(v12 + v3 + 12)
-        && (unsigned __int8)v4 <= *(_BYTE *)(*(_QWORD *)(W32GetUserSessionState(v12, v11, v13) + 64568) + v3 + 20) )
+      v10 = *(_QWORD *)(W32GetUserSessionState(v8, v7) + 64568);
+      if ( (unsigned __int8)v4 <= *(_BYTE *)(v10 + v3 + 12)
+        && (unsigned __int8)v4 <= *(_BYTE *)(*(_QWORD *)(W32GetUserSessionState(v10, v9) + 64568) + v3 + 20) )
       {
         return 1;
       }

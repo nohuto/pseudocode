@@ -37,15 +37,7 @@ LABEL_9:
     {
       _InterlockedIncrement(&dword_1C0076874);
       WdLogSingleEntry1(6LL, 4321LL);
-      DxgkLogInternalTriageEvent(
-        v11,
-        262145LL,
-        v12,
-        (__int64)L"Failed to allocate memory for MDL range.\n",
-        4321LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v11, 262145LL, v12);
       return 0LL;
     }
     Pool2[10] = a3;

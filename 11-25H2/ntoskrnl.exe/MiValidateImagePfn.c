@@ -159,7 +159,7 @@ LABEL_12:
       _InterlockedIncrement(&dword_140E2DA04);
       if ( v15 && (v32 & 2) != 0 )
       {
-        KeCopyPage(v21, (__int64)v15, 1LL);
+        KeCopyPage(v21, (__int64)v15);
       }
     }
     else

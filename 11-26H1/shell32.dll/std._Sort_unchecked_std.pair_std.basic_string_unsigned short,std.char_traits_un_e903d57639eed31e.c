@@ -16,16 +16,14 @@ __int64 __fastcall std::_Sort_unchecked<std::pair<std::wstring,unsigned __int64>
         __int128 *a1,
         unsigned __int64 a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   __int128 *v8; // rdi
   __int64 v9; // r9
   __int64 result; // rax
   unsigned __int64 v11; // [rsp+30h] [rbp-48h] BYREF
   __int128 *v12; // [rsp+38h] [rbp-40h]
 
-  v4 = a4;
   while ( 1 )
   {
     if ( (__int64)(a2 - (_QWORD)a1) < 1320 )
@@ -38,19 +36,17 @@ __int64 __fastcall std::_Sort_unchecked<std::pair<std::wstring,unsigned __int64>
     {
       break;
     }
-    LOBYTE(a4) = v4;
     std::_Guess_median_unchecked<std::pair<std::wstring,unsigned __int64> *,_lambda_c64cf85db19960042912251fc75bc007_>(
       a1,
       (__int128 *)((char *)a1 + 40 * (((__int64)(a2 - (_QWORD)a1) / 40) >> 1)),
-      (__int128 *)(a2 - 40),
-      a4);
+      (__int128 *)(a2 - 40));
     std::_Partition_by_pivot_unchecked<std::pair<std::wstring,unsigned __int64> *,_lambda_c64cf85db19960042912251fc75bc007_>(
       &v11,
       a1,
       (unsigned __int64)a1 + 40 * (((__int64)(a2 - (_QWORD)a1) / 40) >> 1),
       a2);
     v8 = v12;
-    LOBYTE(v9) = v4;
+    LOBYTE(v9) = a4;
     a3 = (a3 >> 2) + (a3 >> 1);
     if ( (__int64)(0xCCCCCCCCCCCCCCCDuLL * ((__int64)(v11 - (_QWORD)a1) >> 3)) >= (__int64)(0xCCCCCCCCCCCCCCCDuLL
                                                                                           * ((__int64)(a2 - (_QWORD)v12) >> 3)) )
@@ -75,13 +71,13 @@ __int64 __fastcall std::_Sort_unchecked<std::pair<std::wstring,unsigned __int64>
   std::_Make_heap_unchecked<std::pair<std::wstring,unsigned __int64> *,_lambda_c64cf85db19960042912251fc75bc007_>(
     (__int64)a1,
     a2,
-    v4);
+    a4);
   do
   {
     std::_Pop_heap_unchecked<std::pair<std::wstring,unsigned __int64> *,_lambda_c64cf85db19960042912251fc75bc007_>(
       (__int64)a1,
       a2,
-      v4);
+      a4);
     a2 -= 40LL;
     result = a2 - (_QWORD)a1;
   }

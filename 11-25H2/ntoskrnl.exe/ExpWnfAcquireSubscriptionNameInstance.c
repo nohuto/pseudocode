@@ -26,7 +26,7 @@ __int64 __fastcall ExpWnfAcquireSubscriptionNameInstance(__int64 a1, __int64 a2)
 
   v3 = 0LL;
   v4 = (signed __int64 *)(*(_QWORD *)&PsInitialSystemProcess[3].BasePriority + 80LL);
-  v5 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)v4, 0LL);
   if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v4, 0, v5, (__int64)v4);

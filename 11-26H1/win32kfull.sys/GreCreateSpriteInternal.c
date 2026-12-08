@@ -41,185 +41,183 @@ struct SPRITE *__fastcall GreCreateSpriteInternal(
   Gre::Base *v19; // rcx
   __int64 v20; // rdx
   __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rbx
+  __int64 v22; // rbx
   __int64 DwmSpriteObj; // rbx
-  Gre::Base *v26; // rcx
-  struct Gre::Base::SESSION_GLOBALS *v27; // rax
-  __int64 v28; // r8
-  DWMSPRITE *v29; // rdi
-  SFMLOGICALSURFACE *v30; // r15
-  struct tagRECT *v31; // rbx
-  unsigned int v32; // ecx
-  int v33; // edx
-  int v34; // edx
-  int v35; // eax
-  unsigned __int16 *v36; // rdx
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // r9
-  __int64 v41; // rcx
-  __int64 v42; // rdx
-  int v43; // ebx
-  void *v44; // rax
-  Gre::Base *v45; // rcx
-  struct Gre::Base::SESSION_GLOBALS *v46; // rax
-  __int64 v47; // rbx
-  Gre::Base *v49; // rcx
-  struct Gre::Base::SESSION_GLOBALS *v50; // rax
-  __int64 v51; // r8
-  __int64 v52; // rdx
-  __int64 v53; // rcx
-  __int64 v54; // r8
-  __int64 v55; // r9
-  void *v56; // rax
-  struct DWMSPRITE *v57; // r8
-  int v58; // [rsp+40h] [rbp-C0h]
-  __int64 v59; // [rsp+48h] [rbp-B8h]
-  struct REGION *v61; // [rsp+58h] [rbp-A8h] BYREF
-  _OWORD v62[2]; // [rsp+60h] [rbp-A0h] BYREF
-  DWMSPRITE *v63; // [rsp+80h] [rbp-80h]
+  Gre::Base *v24; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v25; // rax
+  __int64 v26; // r8
+  DWMSPRITE *v27; // rdi
+  SFMLOGICALSURFACE *v28; // r15
+  struct tagRECT *v29; // rbx
+  unsigned int v30; // ecx
+  int v31; // edx
+  int v32; // edx
+  int v33; // eax
+  unsigned __int16 *v34; // rdx
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  __int64 v37; // r8
+  __int64 v38; // r9
+  __int64 v39; // rcx
+  __int64 v40; // rdx
+  int v41; // ebx
+  void *v42; // rax
+  Gre::Base *v43; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v44; // rax
+  __int64 v45; // rbx
+  Gre::Base *v47; // rcx
+  struct Gre::Base::SESSION_GLOBALS *v48; // rax
+  __int64 v49; // r8
+  __int64 v50; // rdx
+  __int64 v51; // rcx
+  __int64 v52; // r8
+  __int64 v53; // r9
+  void *v54; // rax
+  struct DWMSPRITE *v55; // r8
+  int v56; // [rsp+40h] [rbp-C0h]
+  __int64 v57; // [rsp+48h] [rbp-B8h]
+  struct REGION *v59; // [rsp+58h] [rbp-A8h] BYREF
+  _OWORD v60[2]; // [rsp+60h] [rbp-A0h] BYREF
+  DWMSPRITE *v61; // [rsp+80h] [rbp-80h]
   __int64 NeighborSprite; // [rsp+88h] [rbp-78h]
-  _OWORD v65[2]; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v66; // [rsp+B0h] [rbp-50h]
-  _OWORD v67[2]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v68; // [rsp+E0h] [rbp-20h]
-  __int64 v69; // [rsp+E8h] [rbp-18h]
-  __int64 v70; // [rsp+F0h] [rbp-10h]
-  _BYTE v71[32]; // [rsp+150h] [rbp+50h] BYREF
-  _BYTE v72[96]; // [rsp+170h] [rbp+70h] BYREF
+  _OWORD v63[2]; // [rsp+90h] [rbp-70h] BYREF
+  __int64 v64; // [rsp+B0h] [rbp-50h]
+  _OWORD v65[2]; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v66; // [rsp+E0h] [rbp-20h]
+  __int64 v67; // [rsp+E8h] [rbp-18h]
+  __int64 v68; // [rsp+F0h] [rbp-10h]
+  _BYTE v69[32]; // [rsp+150h] [rbp+50h] BYREF
+  _BYTE v70[96]; // [rsp+170h] [rbp+70h] BYREF
 
-  v61 = a12;
+  v59 = a12;
   v14 = (HWND)a2;
   v16 = 0LL;
-  v58 = 1;
+  v56 = 1;
   v18 = (__int64 *)Gre::Base::Globals(a1);
   if ( !a6 || !IsDwmActive(v17) )
   {
     return GdiCreateSprite((HDEV)a1, v14, a3);
   }
-  ENTER_DWM_CRIT_COMMON::ENTER_DWM_CRIT_COMMON((__int64)v71, v18, (__int64)a1, 0);
+  ENTER_DWM_CRIT_COMMON::ENTER_DWM_CRIT_COMMON((__int64)v69, v18, (__int64)a1, 0);
   if ( IsDwmActive(v19) )
   {
-    memset_0(v67, 0, 0x88uLL);
-    v58 = 0;
+    memset_0(v65, 0, 0x88uLL);
+    v56 = 0;
     if ( a4 )
     {
-      v24 = *((_QWORD *)a4 + 6);
+      v22 = *((_QWORD *)a4 + 6);
     }
     else
     {
-      v24 = *(_QWORD *)(W32GetUserSessionState(v21, v20, v22, v23) + 19848);
+      v22 = *(_QWORD *)(W32GetUserSessionState(v21, v20) + 19848);
     }
-    memset(v62, 0, sizeof(v62));
+    memset(v60, 0, sizeof(v60));
     PushThreadGuardedObject(
-      (__int64)v62,
-      (__int64)v62,
+      (__int64)v60,
+      (__int64)v60,
       (__int64)UnexpectedThreadTerminationHandler<DWMSPRITEREF>::OnUnexpectedThreadTerminationStatic);
-    v63 = 0LL;
-    ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)v72);
-    DwmSpriteObj = hspCreateDwmSpriteObj((Gre::Base *)v14, v24, a1, a8);
-    v27 = Gre::Base::Globals(v26);
+    v61 = 0LL;
+    ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)v70);
+    DwmSpriteObj = hspCreateDwmSpriteObj((Gre::Base *)v14, v22, a1, a8);
+    v25 = Gre::Base::Globals(v24);
     if ( DwmSpriteObj )
     {
-      LOBYTE(v28) = 15;
-      v63 = (DWMSPRITE *)HmgLock((__int64)v27, DwmSpriteObj, v28, 0LL);
+      LOBYTE(v26) = 15;
+      v61 = (DWMSPRITE *)HmgLock((__int64)v25, DwmSpriteObj, v26, 0LL);
     }
-    ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v72);
-    v29 = v63;
-    if ( v63 )
+    ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v70);
+    v27 = v61;
+    if ( v61 )
     {
-      v30 = (SFMLOGICALSURFACE *)*((_QWORD *)v63 + 19);
-      v31 = (struct tagRECT *)((char *)v63 + 56);
-      *((_DWORD *)v63 + 31) = 0;
+      v28 = (SFMLOGICALSURFACE *)*((_QWORD *)v61 + 19);
+      v29 = (struct tagRECT *)((char *)v61 + 56);
+      *((_DWORD *)v61 + 31) = 0;
       if ( a3 )
       {
-        *v31 = *(struct tagRECT *)&a3->x;
+        *v29 = *(struct tagRECT *)&a3->x;
       }
-      v32 = *((_DWORD *)v29 + 36) & 0xFFFFFFFE | (a7 != 0);
-      *((_DWORD *)v29 + 36) = v32 ^ ((unsigned __int8)v32 ^ (unsigned __int8)(2 * a8)) & 2;
-      v33 = *((_DWORD *)v30 + 63) ^ ((unsigned __int8)*((_DWORD *)v30 + 63) ^ (unsigned __int8)(16 * a8)) & 0x10;
-      *((_DWORD *)v30 + 63) = v33 ^ ((unsigned __int8)v33 ^ (unsigned __int8)(4 * a9)) & 4;
-      v34 = *((_DWORD *)v29 + 36) ^ ((unsigned __int8)*((_DWORD *)v29 + 36) ^ (unsigned __int8)(8 * a10)) & 8;
-      v35 = v34 ^ ((unsigned __int8)v34 ^ (unsigned __int8)(a11 << 6)) & 0x40;
-      v36 = (unsigned __int16 *)v61;
-      *((_DWORD *)v29 + 36) = v35;
-      DWMSPRITE::vUpdateDpiScaling(v29, v36);
-      v59 = *(_QWORD *)v29;
-      NeighborSprite = hspGetNeighborSprite(*(Gre::Base **)v29, 0, 1);
+      v30 = *((_DWORD *)v27 + 36) & 0xFFFFFFFE | (a7 != 0);
+      *((_DWORD *)v27 + 36) = v30 ^ ((unsigned __int8)v30 ^ (unsigned __int8)(2 * a8)) & 2;
+      v31 = *((_DWORD *)v28 + 63) ^ ((unsigned __int8)*((_DWORD *)v28 + 63) ^ (unsigned __int8)(16 * a8)) & 0x10;
+      *((_DWORD *)v28 + 63) = v31 ^ ((unsigned __int8)v31 ^ (unsigned __int8)(4 * a9)) & 4;
+      v32 = *((_DWORD *)v27 + 36) ^ ((unsigned __int8)*((_DWORD *)v27 + 36) ^ (unsigned __int8)(8 * a10)) & 8;
+      v33 = v32 ^ ((unsigned __int8)v32 ^ (unsigned __int8)(a11 << 6)) & 0x40;
+      v34 = (unsigned __int16 *)v59;
+      *((_DWORD *)v27 + 36) = v33;
+      DWMSPRITE::vUpdateDpiScaling(v27, v34);
+      v57 = *(_QWORD *)v27;
+      NeighborSprite = hspGetNeighborSprite(*(Gre::Base **)v27, 0, 1);
       if ( !a2 && !a4 )
       {
-        if ( v29 != (DWMSPRITE *)-56LL )
+        if ( v27 != (DWMSPRITE *)-56LL )
         {
-          v67[0] = *v31;
-          v67[1] = v67[0];
+          v65[0] = *v29;
+          v65[1] = v65[0];
         }
-        v68 = 0LL;
-        v69 = 0LL;
-        a4 = (struct tagMINIWINDOWINFO *)v67;
-        v70 = *(_QWORD *)(W32GetUserSessionState(v38, v37, v39, v40) + 19848);
+        v66 = 0LL;
+        v67 = 0LL;
+        a4 = (struct tagMINIWINDOWINFO *)v65;
+        v68 = *(_QWORD *)(W32GetUserSessionState(v36, v35) + 19848);
       }
-      if ( (*((_DWORD *)v30 + 63) & 4) != 0 )
+      if ( (*((_DWORD *)v28 + 63) & 4) != 0 )
       {
-        RGNMEMOBJ::RGNMEMOBJ((__int64)&v61);
-        SFMLOGICALSURFACE::vDirtyRegionAccum(v30, v61);
+        RGNMEMOBJ::RGNMEMOBJ((__int64)&v59);
+        SFMLOGICALSURFACE::vDirtyRegionAccum(v28, v59);
       }
-      v41 = *((_DWORD *)v29 + 36) & 1;
-      v42 = *((_DWORD *)v30 + 63) & 0xC;
-      v43 = v42 | v41 | (2
-                       * (*((_DWORD *)v30 + 63) & 1 | *((_DWORD *)v29 + 36) & 0x40 | (4 * (*((_DWORD *)v29 + 36) & 0xE))));
-      v44 = (void *)UserReferenceDwmApiPort(v41, v42, v39, v40);
-      if ( (int)DwmAsyncCreateSprite(v44, v59, a2, (__int128 *)a3, v43, (__int128 *)a4, a5) < 0 )
+      v39 = *((_DWORD *)v27 + 36) & 1;
+      v40 = *((_DWORD *)v28 + 63) & 0xC;
+      v41 = v40 | v39 | (2
+                       * (*((_DWORD *)v28 + 63) & 1 | *((_DWORD *)v27 + 36) & 0x40 | (4 * (*((_DWORD *)v27 + 36) & 0xE))));
+      v42 = (void *)UserReferenceDwmApiPort(v39, v40, v37, v38);
+      if ( (int)DwmAsyncCreateSprite(v42, v57, a2, (__int128 *)a3, v41, (__int128 *)a4, a5) < 0 )
       {
-        v57 = v63;
-        if ( v63 )
+        v55 = v61;
+        if ( v61 )
         {
-          _InterlockedDecrement16((volatile signed __int16 *)v63 + 6);
+          _InterlockedDecrement16((volatile signed __int16 *)v61 + 6);
         }
-        v63 = 0LL;
-        vspDestroyDwmSpriteObjInternal(a1, 0LL, v57);
+        v61 = 0LL;
+        vspDestroyDwmSpriteObjInternal(a1, 0LL, v55);
       }
       else
       {
-        v46 = Gre::Base::Globals(v45);
-        v47 = NeighborSprite;
-        if ( NeighborSprite && *(_QWORD *)(*((_QWORD *)v46 + 28) + 144LL) )
+        v44 = Gre::Base::Globals(v43);
+        v45 = NeighborSprite;
+        if ( NeighborSprite && *(_QWORD *)(*((_QWORD *)v44 + 28) + 144LL) )
         {
-          memset(v65, 0, sizeof(v65));
+          memset(v63, 0, sizeof(v63));
           PushThreadGuardedObject(
-            (__int64)v65,
-            (__int64)v65,
+            (__int64)v63,
+            (__int64)v63,
             (__int64)UnexpectedThreadTerminationHandler<DWMSPRITEREF>::OnUnexpectedThreadTerminationStatic);
-          v66 = 0LL;
-          v50 = Gre::Base::Globals(v49);
-          LOBYTE(v51) = 15;
-          v66 = HmgLock((__int64)v50, v47, v51, 0LL);
-          v56 = (void *)UserReferenceDwmApiPort(v53, v52, v54, v55);
-          DwmAsyncZorderSprite(v56, v59, v47);
-          if ( v66 )
+          v64 = 0LL;
+          v48 = Gre::Base::Globals(v47);
+          LOBYTE(v49) = 15;
+          v64 = HmgLock((__int64)v48, v45, v49, 0LL);
+          v54 = (void *)UserReferenceDwmApiPort(v51, v50, v52, v53);
+          DwmAsyncZorderSprite(v54, v57, v45);
+          if ( v64 )
           {
-            _InterlockedDecrement16((volatile signed __int16 *)(v66 + 12));
+            _InterlockedDecrement16((volatile signed __int16 *)(v64 + 12));
           }
-          v66 = 0LL;
-          PopThreadGuardedObject((__int64)v65);
+          v64 = 0LL;
+          PopThreadGuardedObject((__int64)v63);
         }
-        *((_DWORD *)v29 + 30) = (unsigned int)PsGetCurrentProcessId() & 0xFFFFFFFC;
-        v16 = v59;
-        *((_BYTE *)v29 + 134) = (unsigned int)UserIsCurrentProcessImmersiveAppContainer() != 0;
+        *((_DWORD *)v27 + 30) = (unsigned int)PsGetCurrentProcessId() & 0xFFFFFFFC;
+        v16 = v57;
+        *((_BYTE *)v27 + 134) = (unsigned int)UserIsCurrentProcessImmersiveAppContainer() != 0;
       }
-      if ( v63 )
+      if ( v61 )
       {
-        _InterlockedDecrement16((volatile signed __int16 *)v63 + 6);
+        _InterlockedDecrement16((volatile signed __int16 *)v61 + 6);
       }
     }
-    v63 = 0LL;
-    PopThreadGuardedObject((__int64)v62);
+    v61 = 0LL;
+    PopThreadGuardedObject((__int64)v60);
     v14 = (HWND)a2;
   }
-  ENTER_DWM_CRIT_COMMON::~ENTER_DWM_CRIT_COMMON((ENTER_DWM_CRIT_COMMON *)v71);
-  if ( v58 )
+  ENTER_DWM_CRIT_COMMON::~ENTER_DWM_CRIT_COMMON((ENTER_DWM_CRIT_COMMON *)v69);
+  if ( v56 )
   {
     return GdiCreateSprite((HDEV)a1, v14, a3);
   }

@@ -70,45 +70,44 @@
 // Hidden C++ exception states: #wind=20 #try_helpers=3
 void __fastcall anonymous_namespace_::EnsureWebExperiencePackageInstalled__ResumeCoro_1(__int64 a1)
 {
-  _QWORD *v3; // rax
+  __int64 v3; // rcx
   __int64 v4; // rcx
-  __int64 v5; // rcx
   __int64 *WebExperiencePackage; // rax
   _QWORD *PackageVersionString; // rsi
   __int64 *FreeEntitlementAsync; // rax
   int i; // ecx
-  __int64 *v10; // rax
-  bool v11; // bl
+  __int64 *v9; // rax
+  bool v10; // bl
   __int64 *CurrentStatus; // rax
-  volatile signed __int32 **v13; // r14
-  __int64 v14; // rcx
-  __int64 *v15; // rsi
+  volatile signed __int32 **v12; // r14
+  __int64 v13; // rcx
+  __int64 *v14; // rsi
   char IsAppInstallOnMeteredNetworkAllowed; // al
   __int64 *started; // rax
-  winrt::Windows::Foundation::IUnknown *v18; // rax
-  _DWORD **v19; // rbx
-  _QWORD *v20; // rax
-  __int64 v21; // r8
-  __int64 *v22; // rax
+  winrt::Windows::Foundation::IUnknown *v17; // rax
+  _DWORD **v18; // rbx
+  _QWORD *v19; // rax
+  __int64 v20; // r8
+  __int64 *v21; // rax
+  int v22; // eax
   int v23; // eax
   int v24; // eax
-  int v25; // eax
-  char v26; // di
-  _DWORD *v27; // rcx
-  __int64 *v28; // rax
-  int v29; // edi
-  _QWORD *v30; // rax
-  int v31; // ebx
-  __int64 *v32; // rax
-  __int64 v33; // rcx
-  __int64 v34; // rbx
-  __int64 *v35; // rax
-  char *v36; // rbx
-  __int64 *v37; // rax
-  __int64 v38; // rdx
-  int v39; // [rsp+20h] [rbp-1B8h]
-  int v40; // [rsp+28h] [rbp-1B0h]
-  _QWORD *v41; // [rsp+70h] [rbp-168h]
+  char v25; // di
+  _DWORD *v26; // rcx
+  __int64 *v27; // rax
+  int v28; // edi
+  _QWORD *v29; // rax
+  int v30; // ebx
+  __int64 *v31; // rax
+  __int64 v32; // rcx
+  __int64 v33; // rbx
+  __int64 *v34; // rax
+  char *v35; // rbx
+  __int64 *v36; // rax
+  __int64 v37; // rdx
+  int v38; // [rsp+20h] [rbp-1B8h]
+  int v39; // [rsp+28h] [rbp-1B0h]
+  _QWORD *v40; // [rsp+70h] [rbp-168h]
 
   switch ( *(_WORD *)(a1 + 8) )
   {
@@ -128,17 +127,16 @@ void __fastcall anonymous_namespace_::EnsureWebExperiencePackageInstalled__Resum
         goto LABEL_36;
       }
       *(_BYTE *)(a1 + 16) = 0;
-      v3 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt___JUhstring_4__experimental_std__U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
-             a1 - 112,
-             (_QWORD *)(a1 + 24),
-             a1 + 16);
-      *(_QWORD *)(a1 + 816) = v3;
-      if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)v3) )
+      *(_QWORD *)(a1 + 816) = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt___JUhstring_4__experimental_std__U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
+                                a1 - 112,
+                                (_QWORD *)(a1 + 24),
+                                a1 + 16);
+      if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         *(_QWORD *)(a1 + 32) = a1;
         *(_WORD *)(a1 + 8) = 4;
         ___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std___experimental_std___Z(
-          v4,
+          v3,
           (void *)a1);
         return;
       }
@@ -159,7 +157,7 @@ LABEL_6:
   }
   while ( 1 )
   {
-    DashboardManagerTelemetry::WebExperienceInstallerPackageInstalledCheckStarting(v5);
+    DashboardManagerTelemetry::WebExperienceInstallerPackageInstalledCheckStarting(v4);
     if ( anonymous_namespace_::IsWebExperiencePackageInstalled() )
     {
       DashboardManagerTelemetry::WebExperienceInstallerPackageDetectedInstalled<bool &>((char *)(a1 + 40));
@@ -173,17 +171,17 @@ LABEL_6:
     }
 LABEL_34:
     *(_DWORD *)(a1 + 736) = 4;
-    v36 = (char *)winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::await_transform<std::chrono::duration<int,std::ratio<3600,1>>>(
+    v35 = (char *)winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::await_transform<std::chrono::duration<int,std::ratio<3600,1>>>(
                     a1 - 112,
                     a1 + 744,
                     (int *)(a1 + 736));
-    *(_QWORD *)(a1 + 848) = v36;
-    if ( !winrt::impl::notify_awaiter<std::chrono::duration<__int64,std::ratio<1,1>>>::await_ready((__int64)v36) )
+    *(_QWORD *)(a1 + 848) = v35;
+    if ( !winrt::impl::notify_awaiter<std::chrono::duration<__int64,std::ratio<1,1>>>::await_ready((__int64)v35) )
     {
       *(_QWORD *)(a1 + 784) = a1;
       *(_WORD *)(a1 + 8) = 6;
       winrt::impl::notify_awaiter<std::chrono::duration<int,std::ratio<60,1>>>::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::implementation::DashboardManager *>::promise_type>(
-        v36,
+        v35,
         a1);
       return;
     }
@@ -232,12 +230,12 @@ LABEL_8:
     winrt::impl::fast_iterator<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem>>::operator*(
       a1 + 248,
       (_QWORD *)(a1 + 280));
-    v10 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::PackageFamilyName(
-            (__int64 *)(a1 + 280),
-            (_QWORD *)(a1 + 288));
-    v11 = winrt::operator==(v10, (__int64)L"MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy");
+    v9 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::PackageFamilyName(
+           (__int64 *)(a1 + 280),
+           (_QWORD *)(a1 + 288));
+    v10 = winrt::operator==(v9, (__int64)L"MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy");
     winrt::hstring::~hstring((volatile signed __int32 **)(a1 + 288));
-    if ( v11 )
+    if ( v10 )
     {
       winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem::operator=(
         (winrt::Windows::Foundation::IUnknown *)(a1 + 240),
@@ -260,14 +258,14 @@ LABEL_8:
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 280));
     i = *(_DWORD *)(a1 + 256) + 1;
   }
-  v13 = (volatile signed __int32 **)(a1 + 320);
+  v12 = (volatile signed __int32 **)(a1 + 320);
   winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_Internal_IAppData<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::Internal::IAppData>::ProductId(
     (__int64 *)(a1 + 224),
     (_QWORD *)(a1 + 320));
-  v15 = (__int64 *)(a1 + 240);
-  if ( !*(_QWORD *)(a1 + 240) && *v13 )
+  v14 = (__int64 *)(a1 + 240);
+  if ( !*(_QWORD *)(a1 + 240) && *v12 )
   {
-    DashboardManagerTelemetry::WebExperienceInstallerStartingPackageInstall(v14);
+    DashboardManagerTelemetry::WebExperienceInstallerStartingPackageInstall(v13);
     *(_QWORD *)(a1 + 328) = 0LL;
     *(_QWORD *)(a1 + 360) = 0LL;
     *(_QWORD *)(a1 + 392) = 0LL;
@@ -280,20 +278,20 @@ LABEL_8:
                 (_QWORD *)(a1 + 496),
                 (_QWORD *)(a1 + 464),
                 (unsigned int *)(a1 + 456),
+                v38,
                 v39,
-                v40,
                 IsAppInstallOnMeteredNetworkAllowed,
                 (_QWORD *)(a1 + 424),
                 (_QWORD *)(a1 + 392),
                 (_QWORD *)(a1 + 360),
                 (_QWORD *)(a1 + 328));
-    v18 = (winrt::Windows::Foundation::IUnknown *)winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem>,winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem>::get(
+    v17 = (winrt::Windows::Foundation::IUnknown *)winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem>,winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem>::get(
                                                     started,
                                                     (_QWORD *)(a1 + 504));
-    v15 = (__int64 *)(a1 + 240);
+    v14 = (__int64 *)(a1 + 240);
     winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem::operator=(
       (winrt::Windows::Foundation::IUnknown *)(a1 + 240),
-      v18);
+      v17);
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 504));
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 496));
     tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>(
@@ -301,82 +299,82 @@ LABEL_8:
       (__int64 *)(a1 + 96));
     *(_BYTE *)(*(_QWORD *)(a1 + 512) + 345LL) = 1;
     tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::~test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>((volatile signed __int32 **)(a1 + 512));
-    v13 = (volatile signed __int32 **)(a1 + 320);
+    v12 = (volatile signed __int32 **)(a1 + 320);
   }
-  v19 = (_DWORD **)(a1 + 520);
+  v18 = (_DWORD **)(a1 + 520);
   std::make_shared<wil::slim_event_t<1>,>((_QWORD *)(a1 + 520));
-  v20 = lambda_8f44ff5c8977fc530aba29e054e0c967_::_lambda_8f44ff5c8977fc530aba29e054e0c967_(
+  v19 = lambda_8f44ff5c8977fc530aba29e054e0c967_::_lambda_8f44ff5c8977fc530aba29e054e0c967_(
           (_QWORD *)(a1 + 552),
           (_QWORD *)(a1 + 520));
   winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem_winrt::Windows::Foundation::IInspectable_::TypedEventHandler_winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem_winrt::Windows::Foundation::IInspectable___lambda_8f44ff5c8977fc530aba29e054e0c967___(
     (_QWORD *)(a1 + 544),
-    v20);
+    v19);
   winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::StatusChanged(
-    (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v15,
+    (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))v14,
     (__int64 *)(a1 + 576),
-    v21,
+    v20,
     (_QWORD *)(a1 + 544));
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 544));
-  v22 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::GetCurrentStatus(
-          v15,
+  v21 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::GetCurrentStatus(
+          v14,
           (_QWORD *)(a1 + 592));
-  v23 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallStatus<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallStatus>::InstallState(v22)
+  v22 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallStatus<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallStatus>::InstallState(v21)
       - 6;
-  if ( !v23 || (v24 = v23 - 1) == 0 || (v25 = v24 - 1) == 0 || (v26 = 0, v25 == 1) )
+  if ( !v22 || (v23 = v22 - 1) == 0 || (v24 = v23 - 1) == 0 || (v25 = 0, v24 == 1) )
   {
-    v26 = 1;
+    v25 = 1;
   }
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 592));
-  if ( v26 )
+  if ( v25 )
   {
-    v27 = *v19;
-    **v19 = 1;
-    WakeByAddressAll(v27);
+    v26 = *v18;
+    **v18 = 1;
+    WakeByAddressAll(v26);
   }
-  wil::slim_event_t<1>::wait(*v19);
-  v28 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::GetCurrentStatus(
-          v15,
+  wil::slim_event_t<1>::wait(*v18);
+  v27 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::GetCurrentStatus(
+          v14,
           (_QWORD *)(a1 + 608));
-  v29 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallStatus<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallStatus>::InstallState(v28);
-  *(_DWORD *)(a1 + 600) = v29;
+  v28 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallStatus<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallStatus>::InstallState(v27);
+  *(_DWORD *)(a1 + 600) = v28;
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 608));
   DashboardManagerTelemetry::WebExperienceInstallerPackageInstallWaitComplete<enum winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallState const &>((int *)(a1 + 600));
   tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>(
     (__int64 *)(a1 + 616),
     (__int64 *)(a1 + 96));
-  *(_DWORD *)(*(_QWORD *)(a1 + 616) + 336LL) = v29;
+  *(_DWORD *)(*(_QWORD *)(a1 + 616) + 336LL) = v28;
   tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::~test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>((volatile signed __int32 **)(a1 + 616));
-  v30 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::GetCurrentStatus(
-          v15,
+  v29 = winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallItem<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallItem>::GetCurrentStatus(
+          v14,
           (_QWORD *)(a1 + 632));
-  v31 = *winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallStatus<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallStatus>::ErrorCode(
-           v30,
+  v30 = *winrt::impl::consume_Windows_ApplicationModel_Store_Preview_InstallControl_IAppInstallStatus<winrt::Windows::ApplicationModel::Store::Preview::InstallControl::IAppInstallStatus>::ErrorCode(
+           v29,
            (_DWORD *)(a1 + 640));
   tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>(
     (__int64 *)(a1 + 624),
     (__int64 *)(a1 + 96));
-  *(_DWORD *)(*(_QWORD *)(a1 + 624) + 340LL) = v31;
+  *(_DWORD *)(*(_QWORD *)(a1 + 624) + 340LL) = v30;
   tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::~test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>((volatile signed __int32 **)(a1 + 624));
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 632));
-  v32 = std::chrono::steady_clock::now((_QWORD *)(a1 + 656));
+  v31 = std::chrono::steady_clock::now((_QWORD *)(a1 + 656));
   *(_QWORD *)(a1 + 832) = *(_QWORD *)(a1 + 152);
-  v33 = *v32;
-  *(_QWORD *)(a1 + 840) = *v32;
-  *(_QWORD *)(a1 + 664) = v33 - *(_QWORD *)(a1 + 152);
-  v34 = *std::chrono::duration_cast<std::chrono::duration<__int64,std::ratio<1,1000>>,__int64,std::ratio<1,1000000000>,0>(
+  v32 = *v31;
+  *(_QWORD *)(a1 + 840) = *v31;
+  *(_QWORD *)(a1 + 664) = v32 - *(_QWORD *)(a1 + 152);
+  v33 = *std::chrono::duration_cast<std::chrono::duration<__int64,std::ratio<1,1000>>,__int64,std::ratio<1,1000000000>,0>(
            (_QWORD *)(a1 + 672),
            (__int64 *)(a1 + 664));
   tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>(
     (__int64 *)(a1 + 648),
     (__int64 *)(a1 + 96));
-  *(_QWORD *)(*(_QWORD *)(a1 + 648) + 328LL) = v34;
+  *(_QWORD *)(*(_QWORD *)(a1 + 648) + 328LL) = v33;
   tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::~test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>((volatile signed __int32 **)(a1 + 648));
-  v35 = (__int64 *)anonymous_namespace_::GetWebExperiencePackage((void (__fastcall ***)(_QWORD, __int64 *, __int64 *))(a1 + 688));
-  v41 = anonymous_namespace_::GetPackageVersionString((_QWORD *)(a1 + 696), v35);
+  v34 = (__int64 *)anonymous_namespace_::GetWebExperiencePackage((void (__fastcall ***)(_QWORD, __int64 *, __int64 *))(a1 + 688));
+  v40 = anonymous_namespace_::GetPackageVersionString((_QWORD *)(a1 + 696), v34);
   tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>(
     (__int64 *)(a1 + 680),
     (__int64 *)(a1 + 96));
-  std::wstring::operator=((_OWORD *)(*(_QWORD *)(a1 + 680) + 296LL), (__int64)v41);
+  std::wstring::operator=((_OWORD *)(*(_QWORD *)(a1 + 680) + 296LL), (__int64)v40);
   tip2::test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::~test_data_control<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>((volatile signed __int32 **)(a1 + 680));
   std::wstring::_Tidy_deallocate(a1 + 696);
   tip2::test_watcher<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::complete(a1 + 48);
@@ -387,8 +385,8 @@ LABEL_8:
     {
       std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 528));
     }
-    winrt::hstring::~hstring(v13);
-    winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)v15);
+    winrt::hstring::~hstring(v12);
+    winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)v14);
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 232));
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 224));
     winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 168));
@@ -403,22 +401,22 @@ LABEL_8:
   {
     std::_Ref_count_base::_Decref(*(std::_Ref_count_base **)(a1 + 528));
   }
-  winrt::hstring::~hstring(v13);
-  winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)v15);
+  winrt::hstring::~hstring(v12);
+  winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)v14);
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 232));
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 224));
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 168));
   winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 160));
   tip2::test_watcher<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>::~test_watcher<tip2::details::merged_data<_tip_WidgetsAppInstallTIP,_tip_WidgetsAppInstallTIP>>(a1 + 48);
 LABEL_36:
-  v37 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
+  v36 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
           a1 - 112,
           (_QWORD *)(a1 + 800));
-  *(_QWORD *)(a1 + 792) = v37;
+  *(_QWORD *)(a1 + 792) = v36;
   *(_WORD *)(a1 + 8) = 0;
   if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
-          v37,
-          v38) )
+          v36,
+          v37) )
   {
 LABEL_37:
     winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::WindowsTracker *,winrt::Windows::UI::WindowId>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::~promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::WindowsTracker *,winrt::Windows::UI::WindowId>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(a1 - 112);

@@ -8,7 +8,7 @@
  *     DxgkSetDeviceCandidateTarget
  */
 
-char __fastcall ADAPTER_DISPLAY::SetPrimaryPath(__int64 a1, int a2, unsigned int a3, int a4)
+char __fastcall ADAPTER_DISPLAY::SetPrimaryPath(__int64 a1, int a2, int a3, int a4)
 {
   char result; // al
 
@@ -33,7 +33,7 @@ char __fastcall ADAPTER_DISPLAY::SetPrimaryPath(__int64 a1, int a2, unsigned int
   *(_DWORD *)(a1 + 144) = a4;
   if ( a3 != -1 )
   {
-    return DxgkSetDeviceCandidateTarget(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 216LL), a3);
+    return DxgkSetDeviceCandidateTarget(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 216LL));
   }
   return result;
 }

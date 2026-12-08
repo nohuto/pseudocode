@@ -141,7 +141,7 @@ LABEL_24:
   {
     LOBYTE(VirtualMemory) = ViTargetAddToCounter(
                               *(_QWORD *)a1,
-                              200LL,
+                              0xC8u,
                               0xD0u,
                               -(__int64)*(unsigned int *)(*(_QWORD *)(a1 + 8) + 40LL));
   }

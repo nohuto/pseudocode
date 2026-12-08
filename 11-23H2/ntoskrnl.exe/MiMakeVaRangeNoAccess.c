@@ -118,7 +118,7 @@ LABEL_32:
         *(_QWORD *)a2 = v25;
         if ( v24 )
         {
-          MiWritePteShadow(a2, v25);
+          MiWritePteShadow(a2);
         }
         v19 = v28;
         a2 += 8LL;

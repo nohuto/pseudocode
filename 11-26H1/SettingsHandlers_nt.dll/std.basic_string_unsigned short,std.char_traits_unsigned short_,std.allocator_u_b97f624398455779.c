@@ -18,19 +18,17 @@ __int64 __fastcall std::wstring::wstring(__int64 a1, __int64 a2, __int64 a3, __i
   unsigned __int64 v8; // r15
   unsigned __int64 v9; // rcx
   __int64 v10; // r13
-  __int64 v11; // rax
-  const void *v12; // rdx
-  void *v13; // rcx
-  size_t v14; // r8
-  void *v15; // rdi
-  unsigned __int64 v16; // rbx
+  const void *v11; // rdx
+  void *v12; // rcx
+  size_t v13; // r8
+  void *v14; // rdi
+  unsigned __int64 v15; // rbx
   __int64 size_of; // rax
-  char *v18; // rax
-  char *v19; // rdi
+  char *v17; // rax
+  char *v18; // rdi
+  const void *v19; // rax
   const void *v20; // rax
-  __int64 v21; // rdx
-  const void *v22; // rax
-  size_t v23; // r8
+  size_t v21; // r8
 
   *(_OWORD *)a1 = 0LL;
   *(_QWORD *)(a1 + 16) = 0LL;
@@ -46,10 +44,10 @@ __int64 __fastcall std::wstring::wstring(__int64 a1, __int64 a2, __int64 a3, __i
     *(_QWORD *)(a3 + 16) = 0LL;
     *(_QWORD *)(a3 + 24) = 7LL;
     *(_WORD *)a3 = 0;
-    v11 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a4, 0LL, 2 * v8 + 2);
-    v13 = (void *)(std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1, v11) + 2 * v6);
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a4);
+    v12 = (void *)(std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1) + 2 * v6);
 LABEL_4:
-    memcpy_0(v13, v12, v14);
+    memcpy_0(v12, v11, v13);
     *(_QWORD *)(a1 + 16) = v10;
     return a1;
   }
@@ -60,27 +58,27 @@ LABEL_4:
     *(_QWORD *)(a4 + 16) = 0LL;
     *(_WORD *)a4 = 0;
     *(_QWORD *)(a4 + 24) = 7LL;
-    v15 = *(void **)a1;
+    v14 = *(void **)a1;
     memmove_0((void *)(*(_QWORD *)a1 + 2 * v6), *(const void **)a1, 2 * v8 + 2);
-    v12 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
-    v13 = v15;
-    v14 = 2 * v6;
+    v11 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
+    v12 = v14;
+    v13 = 2 * v6;
     goto LABEL_4;
   }
   if ( 0x7FFFFFFFFFFFFFFELL - v6 < v8 )
   {
     std::_Xlen_string();
   }
-  v16 = std::wstring::_Calculate_growth(v8 + v6, 7uLL, 0x7FFFFFFFFFFFFFFEuLL);
-  size_of = std::_Get_size_of_n<2>(v16 + 1);
-  v18 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
-  *(_QWORD *)(a1 + 24) = v16;
-  v19 = v18;
-  *(_QWORD *)a1 = v18;
+  v15 = std::wstring::_Calculate_growth(v8 + v6, 7uLL, 0x7FFFFFFFFFFFFFFEuLL);
+  size_of = std::_Get_size_of_n<2>(v15 + 1);
+  v17 = (char *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
+  *(_QWORD *)(a1 + 24) = v15;
+  v18 = v17;
+  *(_QWORD *)a1 = v17;
   *(_QWORD *)(a1 + 16) = v10;
-  v20 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
-  memcpy_0(v19, v20, 2 * v6);
-  v22 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a4, v21, 2 * v8 + 2);
-  memcpy_0(&v19[2 * v6], v22, v23);
+  v19 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
+  memcpy_0(v18, v19, 2 * v6);
+  v20 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a4);
+  memcpy_0(&v18[2 * v6], v20, v21);
   return a1;
 }

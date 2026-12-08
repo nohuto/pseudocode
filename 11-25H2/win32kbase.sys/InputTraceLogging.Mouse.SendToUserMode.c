@@ -12,9 +12,8 @@
  *     _tlgKeywordOn
  */
 
-char __fastcall InputTraceLogging::Mouse::SendToUserMode(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall InputTraceLogging::Mouse::SendToUserMode(__int64 a1, __int64 a2, int a3)
 {
-  int v4; // edi
   __int64 WindowDetails; // rax
   CInputDest *v6; // r9
   CInputDest *v7; // rcx
@@ -37,8 +36,7 @@ char __fastcall InputTraceLogging::Mouse::SendToUserMode(__int64 a1, __int64 a2,
   _BYTE v25[48]; // [rsp+D0h] [rbp+27h] BYREF
   int v26; // [rsp+128h] [rbp+7Fh] BYREF
 
-  v4 = a3;
-  LOBYTE(WindowDetails) = InputTraceLogging::Enabled(64, 0, a3, a2);
+  LOBYTE(WindowDetails) = InputTraceLogging::Enabled(64, 0);
   if ( (_BYTE)WindowDetails )
   {
     CInputDest::GetBaseWindow(v6);
@@ -59,7 +57,7 @@ char __fastcall InputTraceLogging::Mouse::SendToUserMode(__int64 a1, __int64 a2,
         v15 = HIDWORD(v23);
         v16 = DWORD2(v23);
         v19 = (const WCHAR *)v23;
-        v20 = InputTraceLogging::RoutingModeToString(v4);
+        v20 = InputTraceLogging::RoutingModeToString(a3);
         v17 = *(_DWORD *)(a1 + 192);
         v21 = *(_QWORD *)(a1 + 40);
         LOBYTE(WindowDetails) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(

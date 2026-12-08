@@ -24,7 +24,7 @@ __int64 MiInitializeCfg()
     MmEnableControlFlowGuardXfg = 1;
   }
   v5 = 0x20000000000LL;
-  result = MmCreateSection(&v4, 983071LL, 0LL, &v5, 4u, 0x4000000, 0LL, 0LL);
+  result = MmCreateSection(&v4, 983071LL, 0LL, &v5, 4, 0x4000000, 0LL, 0LL);
   if ( (int)result >= 0 )
   {
     qword_140C658D8 = v4;
@@ -34,7 +34,7 @@ __int64 MiInitializeCfg()
     v5 = 0x4000000LL;
     while ( 1 )
     {
-      result = MmCreateSection(&v4, 983071LL, 0LL, &v5, 4u, 0x4000000, 0LL, 0LL);
+      result = MmCreateSection(&v4, 983071LL, 0LL, &v5, 4, 0x4000000, 0LL, 0LL);
       if ( (int)result < 0 )
       {
         break;

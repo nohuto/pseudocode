@@ -47,7 +47,7 @@ __int64 __fastcall SmcProcessListRequest(unsigned __int64 a1, int a2, _DWORD *a3
     }
     else
     {
-      v10 = SmpGetProcessPartition((__int64)KeGetCurrentThread()->ApcState.Process, 0LL) + 2128;
+      v10 = SmpGetProcessPartition((__int64)KeGetCurrentThread()->ApcState.Process) + 2128;
       v12 = v9;
       v13 = v9;
       do

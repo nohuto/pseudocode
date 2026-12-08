@@ -66,58 +66,56 @@ __int64 __fastcall SymCryptRsakeySetValueInternal(
   unsigned __int64 v40; // rcx
   unsigned __int64 v41; // rax
   unsigned __int64 v42; // r8
-  __int64 v43; // rdx
-  unsigned __int64 v44; // r8
-  int v45; // r14d
-  int v46; // r14d
-  int v47; // eax
-  _DWORD *v48; // r15
-  __int64 v49; // rax
-  __int64 v50; // rax
-  unsigned int v51; // ebp
-  __int64 v52; // rbx
-  __int64 v53; // rax
-  __int64 v54; // rdx
-  _KSEMAPHORE *v55; // rax
-  _DWORD *v56; // r13
-  __int64 v57; // rcx
-  unsigned int v58; // ebp
+  int v43; // r14d
+  int v44; // r14d
+  int v45; // eax
+  _DWORD *v46; // r15
+  __int64 v47; // rax
+  __int64 v48; // rax
+  unsigned int v49; // ebp
+  __int64 v50; // rbx
+  __int64 v51; // rax
+  __int64 v52; // rdx
+  _KSEMAPHORE *v53; // rax
+  _DWORD *v54; // r13
+  __int64 v55; // rcx
+  unsigned int v56; // ebp
+  unsigned int v57; // eax
+  __int64 v58; // rbx
   unsigned int v59; // eax
-  __int64 v60; // rbx
-  unsigned int v61; // eax
-  unsigned int v62; // eax
+  unsigned int v60; // eax
+  __int64 v61; // rax
+  __int64 v62; // rbx
   __int64 v63; // rax
-  __int64 v64; // rbx
-  __int64 v65; // rax
+  __int64 v64; // rax
+  __int64 v65; // rdi
   __int64 v66; // rax
-  __int64 v67; // rdi
-  __int64 v68; // rax
-  _DWORD *v69; // rax
-  _DWORD *v70; // r13
-  __int64 v71; // rdi
-  _DWORD *v72; // rax
-  unsigned int v73; // [rsp+40h] [rbp-78h]
-  unsigned int v74; // [rsp+40h] [rbp-78h]
+  _DWORD *v67; // rax
+  _DWORD *v68; // r13
+  __int64 v69; // rdi
+  _DWORD *v70; // rax
+  unsigned int v71; // [rsp+40h] [rbp-78h]
+  unsigned int v72; // [rsp+40h] [rbp-78h]
   int i; // [rsp+40h] [rbp-78h]
-  unsigned int v76; // [rsp+44h] [rbp-74h]
-  unsigned int v77; // [rsp+48h] [rbp-70h]
-  unsigned int v78; // [rsp+4Ch] [rbp-6Ch]
-  unsigned int v79; // [rsp+50h] [rbp-68h]
-  unsigned int v80; // [rsp+54h] [rbp-64h]
-  unsigned int v81; // [rsp+58h] [rbp-60h]
-  _KSEMAPHORE *v82; // [rsp+58h] [rbp-60h]
-  unsigned __int64 v83; // [rsp+60h] [rbp-58h]
-  unsigned __int64 v84; // [rsp+60h] [rbp-58h]
-  unsigned __int64 v85; // [rsp+68h] [rbp-50h]
-  unsigned __int64 v86; // [rsp+70h] [rbp-48h]
-  unsigned __int64 v87; // [rsp+78h] [rbp-40h]
+  unsigned int v74; // [rsp+44h] [rbp-74h]
+  unsigned int v75; // [rsp+48h] [rbp-70h]
+  unsigned int v76; // [rsp+4Ch] [rbp-6Ch]
+  unsigned int v77; // [rsp+50h] [rbp-68h]
+  unsigned int v78; // [rsp+54h] [rbp-64h]
+  int v79; // [rsp+58h] [rbp-60h]
+  _KSEMAPHORE *v80; // [rsp+58h] [rbp-60h]
+  unsigned __int64 v81; // [rsp+60h] [rbp-58h]
+  unsigned __int64 v82; // [rsp+60h] [rbp-58h]
+  unsigned __int64 v83; // [rsp+68h] [rbp-50h]
+  unsigned __int64 v84; // [rsp+70h] [rbp-48h]
+  unsigned __int64 v85; // [rsp+78h] [rbp-40h]
 
   v12 = a11;
   v13 = a2;
   v14 = a1;
-  v78 = 0;
-  v73 = 0;
-  v77 = 0;
+  v76 = 0;
+  v71 = 0;
+  v75 = 0;
   if ( (a11 & 0xFFFFCCFF) != 0 || (a11 & 0x3000) == 0 || (a11 & 0x300) == 0x200 || !a1 || !a2 || a4 != 1 || !a3 )
   {
     return 32782;
@@ -136,10 +134,10 @@ LABEL_18:
       {
         return 32782;
       }
-      v73 = SymCryptSizeofIntFromDigits(v17);
-      v77 = SymCryptSizeofIntFromDigits(2 * v17);
-      v78 = SymCryptSizeofDivisorFromDigits(v17);
-      v79 = 16 * v17;
+      v71 = SymCryptSizeofIntFromDigits(v17);
+      v75 = SymCryptSizeofIntFromDigits(2 * v17);
+      v76 = SymCryptSizeofDivisorFromDigits(v17);
+      v77 = 16 * v17;
       v19 = (unsigned int)(v17 << 7);
       v20 = v17 * (16 * v17 < (unsigned int)(32 * v17) ? 32 : 16);
       if ( (int)v19 + 64 > (unsigned int)v20 )
@@ -149,9 +147,9 @@ LABEL_18:
       v21 = (unsigned int)(v17 << 6);
       v22 = v20;
       v23 = v20 + 6 * v21 + v19 + 512;
-      v80 = v21 + 64;
+      v78 = v21 + 64;
       v24 = v21 + 64;
-      v86 = v23;
+      v84 = v23;
       if ( 16 * v17 > (unsigned int)(v21 + 64) )
       {
         v24 = 16 * v17;
@@ -164,102 +162,100 @@ LABEL_18:
       }
       v27 = v17 << 8;
       v28 = (unsigned int)((v17 << 8) + 64);
-      v76 = (v17 << 8) + 64;
+      v74 = (v17 << 8) + 64;
       if ( v23 > (unsigned int)v28 )
       {
         v28 = v23;
       }
       v29 = v28 + 2 * (v21 + 64);
       v30 = v27 + 192;
-      if ( v79 > v27 + 192 )
+      if ( v77 > v27 + 192 )
       {
         v30 = 16 * v17;
       }
-      v83 = v30;
-      v81 = v22 + ((v17 + 1) << 9);
+      v81 = v30;
+      v79 = v22 + ((v17 + 1) << 9);
       v31 = (v17 << 8) + 64;
       v32 = v26;
       if ( v29 > v26 )
       {
         v32 = v29;
       }
-      if ( v23 > v76 )
+      if ( v23 > v74 )
       {
-        v31 = v81;
+        v31 = v79;
       }
       if ( v23 > v25 )
       {
-        LODWORD(v25) = v81;
+        LODWORD(v25) = v79;
       }
       if ( v29 > v26 )
       {
         LODWORD(v25) = v31 + v19 + 128;
       }
-      if ( v83 > v32 )
+      if ( v81 > v32 )
       {
-        LODWORD(v25) = v83;
+        LODWORD(v25) = v81;
       }
-      v18 = v78 + v73 + v77 + v25;
+      v18 = v76 + v71 + v75 + v25;
       v12 = a11;
       if ( a5 )
       {
-        v33 = SymCryptSizeofIntFromDigits(v17 + 1, v81);
+        v33 = SymCryptSizeofIntFromDigits(v17 + 1);
         v34 = SymCryptSizeofIntFromDigits(v17) + v33;
         v35 = v34 + SymCryptSizeofIntFromDigits(1);
-        v36 = v80;
+        v36 = v78;
         v37 = ((*(_DWORD *)(a12 + 12) >> 9) + (((*(_DWORD *)(a12 + 12) & 0x1FFu) + 511) >> 9)) << 8;
-        if ( (unsigned int)v83 > v80 )
+        if ( (unsigned int)v81 > v78 )
         {
-          v36 = v83;
+          v36 = v81;
         }
         v38 = v36;
         v39 = v36;
-        if ( v86 > v36 )
+        if ( v84 > v36 )
         {
-          v39 = v86;
+          v39 = v84;
         }
         v40 = v39;
-        v84 = v39;
+        v82 = v39;
         if ( (unsigned int)(4480 * v17 + 64) > v39 )
         {
           v40 = (unsigned int)(4480 * v17 + 64);
         }
-        v87 = v40;
+        v85 = v40;
         v41 = v40;
-        if ( v76 > v40 )
+        if ( v74 > v40 )
         {
-          v41 = v76;
+          v41 = v74;
         }
-        v85 = v41;
+        v83 = v41;
         v42 = v41;
-        if ( v79 + 16 > v41 )
+        if ( v77 + 16 > v41 )
         {
-          v42 = v79 + 16;
+          v42 = v77 + 16;
         }
-        v43 = v37 + v35;
-        v44 = v43 + v42;
-        if ( v18 <= v44 )
+        if ( v18 <= v37 + v35 + v42 )
         {
-          v45 = SymCryptSizeofIntFromDigits(v17 + 1, v43, v44, v76);
-          v46 = SymCryptSizeofIntFromDigits(v17) + v45;
-          v47 = SymCryptSizeofIntFromDigits(1);
-          if ( v86 > v38 )
+          v43 = SymCryptSizeofIntFromDigits(v17 + 1);
+          v44 = SymCryptSizeofIntFromDigits(v17) + v43;
+          v45 = SymCryptSizeofIntFromDigits(1);
+          if ( v84 > v38 )
           {
-            LODWORD(v38) = v81;
+            LODWORD(v38) = v79;
           }
-          if ( (unsigned int)(4480 * v17 + 64) > v84 )
+          if ( (unsigned int)(4480 * v17 + 64) > v82 )
           {
             LODWORD(v38) = 4480 * v17 + 64;
           }
-          if ( v76 > v87 )
+          if ( v74 > v85 )
           {
             LODWORD(v38) = (v17 << 8) + 64;
           }
-          if ( v79 + 16 > v85 )
+          if ( v77 + 16 > v83 )
           {
-            LODWORD(v38) = v79 + 16;
+            LODWORD(v38) = v77 + 16;
           }
-          v18 = v37 + v38 + v47 + v46;
+          v18 = v37 + v38 + v45 + v44;
         }
         v14 = a1;
       }
@@ -273,56 +269,56 @@ LABEL_18:
         v18 = 16 * v17;
       }
     }
-    v48 = (_DWORD *)SymCryptCallbackAlloc(v18);
-    if ( !v48 )
+    v46 = (_DWORD *)SymCryptCallbackAlloc(v18);
+    if ( !v46 )
     {
       return 32783;
     }
-    v49 = SymCryptIntFromModulus(*(_QWORD *)(a12 + 120));
-    v15 = SymCryptIntSetValue(v14, v13, a10, v49);
+    v47 = SymCryptIntFromModulus(*(_QWORD *)(a12 + 120));
+    v15 = SymCryptIntSetValue(v14, v13, a10, v47);
     if ( v15 )
     {
 LABEL_99:
-      SymCryptWipe((__int64)v48, v18);
-      SymCryptCallbackFree((__int64)v48);
+      SymCryptWipe((__int64)v46, v18);
+      SymCryptCallbackFree((__int64)v46);
       return v15;
     }
-    v50 = SymCryptIntFromModulus(*(_QWORD *)(a12 + 120));
-    v51 = SymCryptIntBitsizeOfValue(v50);
-    *(_DWORD *)(a12 + 16) = v51;
-    if ( v51 > *(_DWORD *)(a12 + 12) )
+    v48 = SymCryptIntFromModulus(*(_QWORD *)(a12 + 120));
+    v49 = SymCryptIntBitsizeOfValue(v48);
+    *(_DWORD *)(a12 + 16) = v49;
+    if ( v49 > *(_DWORD *)(a12 + 12) )
     {
 LABEL_71:
       v15 = 32782;
       goto LABEL_99;
     }
-    if ( v51 < 0x100 )
+    if ( v49 < 0x100 )
     {
 LABEL_73:
       v15 = 32769;
       goto LABEL_99;
     }
-    v52 = *(_QWORD *)(a12 + 120);
-    v53 = SymCryptIntFromModulus(v52);
-    SymCryptIntToModulus(v53, v52, v51, 1, (__int64)v48, v18);
-    v54 = 0LL;
+    v50 = *(_QWORD *)(a12 + 120);
+    v51 = SymCryptIntFromModulus(v50);
+    SymCryptIntToModulus(v51, v50, v49, 1, (__int64)v46, v18);
+    v52 = 0LL;
     *(_DWORD *)(a12 + 24) = 1;
     do
     {
-      *(_QWORD *)(a12 + 8 * v54 + 56) = *(_QWORD *)(a3 + 8 * v54);
-      v54 = (unsigned int)(v54 + 1);
+      *(_QWORD *)(a12 + 8 * v52 + 56) = *(_QWORD *)(a3 + 8 * v52);
+      v52 = (unsigned int)(v52 + 1);
     }
-    while ( (unsigned int)v54 < *(_DWORD *)(a12 + 24) );
+    while ( (unsigned int)v52 < *(_DWORD *)(a12 + 24) );
     if ( a5 )
     {
-      v15 = SymCryptRsakeyCalculatePrimesFromPrivateExponent(a12, a5, a6, a10, v48, v18);
+      v15 = SymCryptRsakeyCalculatePrimesFromPrivateExponent(a12, a5, a6, a10, v46, v18);
       if ( v15 )
       {
         goto LABEL_99;
       }
-      v82 = (_KSEMAPHORE *)SymCryptIntCreate(v48, v73, v17);
-      v58 = v18 - v73;
-      v56 = (_DWORD *)((char *)v48 + v73);
+      v80 = (_KSEMAPHORE *)SymCryptIntCreate(v46, v71, v17);
+      v56 = v18 - v71;
+      v54 = (_DWORD *)((char *)v46 + v71);
     }
     else
     {
@@ -330,79 +326,79 @@ LABEL_73:
       {
         goto LABEL_95;
       }
-      v55 = (_KSEMAPHORE *)SymCryptIntCreate(v48, v73, v17);
+      v53 = (_KSEMAPHORE *)SymCryptIntCreate(v46, v71, v17);
       *(_DWORD *)(a12 + 48) = 0;
-      v56 = (_DWORD *)((char *)v48 + v73);
-      v82 = v55;
-      v57 = (__int64)v55;
-      v58 = v18 - v73;
-      v59 = 0;
-      v74 = 0;
+      v54 = (_DWORD *)((char *)v46 + v71);
+      v80 = v53;
+      v55 = (__int64)v53;
+      v56 = v18 - v71;
+      v57 = 0;
+      v72 = 0;
       if ( *(_DWORD *)(a12 + 28) )
       {
         while ( 1 )
         {
-          v60 = v59;
-          v15 = SymCryptIntSetValue((unsigned __int8 *)a7[v59], a8[v59], a10, v57);
+          v58 = v57;
+          v15 = SymCryptIntSetValue((unsigned __int8 *)a7[v57], a8[v57], a10, v55);
           if ( v15 )
           {
             goto LABEL_99;
           }
-          v61 = SymCryptIntBitsizeOfValue((__int64)v82);
-          *(_DWORD *)(a12 + 4 * v60 + 32) = v61;
-          v62 = SymCryptDigitsFromBits(v61);
-          *(_DWORD *)(a12 + 4 * v60 + 40) = v62;
-          if ( *(_DWORD *)(a12 + 48) > v62 )
+          v59 = SymCryptIntBitsizeOfValue((__int64)v80);
+          *(_DWORD *)(a12 + 4 * v58 + 32) = v59;
+          v60 = SymCryptDigitsFromBits(v59);
+          *(_DWORD *)(a12 + 4 * v58 + 40) = v60;
+          if ( *(_DWORD *)(a12 + 48) > v60 )
           {
-            v62 = *(_DWORD *)(a12 + 48);
+            v60 = *(_DWORD *)(a12 + 48);
           }
-          *(_DWORD *)(a12 + 48) = v62;
-          if ( *(_DWORD *)(a12 + 4 * v60 + 32) < 0x80u )
+          *(_DWORD *)(a12 + 48) = v60;
+          if ( *(_DWORD *)(a12 + 4 * v58 + 32) < 0x80u )
           {
             goto LABEL_73;
           }
-          v59 = v74 + 1;
-          v74 = v59;
-          if ( v59 >= *(_DWORD *)(a12 + 28) )
+          v57 = v72 + 1;
+          v72 = v57;
+          if ( v57 >= *(_DWORD *)(a12 + 28) )
           {
             break;
           }
-          v57 = (__int64)v82;
+          v55 = (__int64)v80;
         }
       }
       SymCryptRsakeyCreateAllObjects((_DWORD *)a12);
-      v63 = 0LL;
-      for ( i = 0; (unsigned int)v63 < *(_DWORD *)(a12 + 28); i = v63 )
+      v61 = 0LL;
+      for ( i = 0; (unsigned int)v61 < *(_DWORD *)(a12 + 28); i = v61 )
       {
-        v64 = (unsigned int)v63;
-        v65 = SymCryptIntFromModulus(*(_QWORD *)(a12 + 8 * v63 + 128));
-        v15 = SymCryptIntSetValue((unsigned __int8 *)a7[v64], a8[v64], a10, v65);
+        v62 = (unsigned int)v61;
+        v63 = SymCryptIntFromModulus(*(_QWORD *)(a12 + 8 * v61 + 128));
+        v15 = SymCryptIntSetValue((unsigned __int8 *)a7[v62], a8[v62], a10, v63);
         if ( v15 )
         {
           goto LABEL_99;
         }
-        v66 = SymCryptIntFromModulus(*(_QWORD *)(a12 + 8 * v64 + 128));
-        if ( (SymCryptIntGetValueLsbits32(v66) & 1) == 0 )
+        v64 = SymCryptIntFromModulus(*(_QWORD *)(a12 + 8 * v62 + 128));
+        if ( (SymCryptIntGetValueLsbits32(v64) & 1) == 0 )
         {
           goto LABEL_71;
         }
-        v67 = *(_QWORD *)(a12 + 8 * v64 + 128);
-        v68 = SymCryptIntFromModulus(v67);
-        SymCryptIntToModulus(v68, v67, *(unsigned int *)(a12 + 16), 10, (__int64)v56, v58);
-        v63 = (unsigned int)(i + 1);
+        v65 = *(_QWORD *)(a12 + 8 * v62 + 128);
+        v66 = SymCryptIntFromModulus(v65);
+        SymCryptIntToModulus(v66, v65, *(unsigned int *)(a12 + 16), 10, (__int64)v54, v56);
+        v61 = (unsigned int)(i + 1);
       }
     }
-    v69 = SymCryptIntCreate(v56, v77, 2 * v17);
-    v70 = (_DWORD *)((char *)v56 + v77);
-    v71 = (__int64)v69;
-    v72 = SymCryptDivisorCreate(v70, v78, v17);
+    v67 = SymCryptIntCreate(v54, v75, 2 * v17);
+    v68 = (_DWORD *)((char *)v54 + v75);
+    v69 = (__int64)v67;
+    v70 = SymCryptDivisorCreate(v68, v76, v17);
     v15 = SymCryptRsakeyCalculatePrivateFields(
             a12,
-            v72,
-            v82,
-            v71,
-            (_DWORD *)((char *)v70 + v78),
-            v58 - v77 - v78,
+            v70,
+            v80,
+            v69,
+            (_DWORD *)((char *)v68 + v76),
+            v56 - v75 - v76,
             a11 & 0x200);
     if ( v15 )
     {

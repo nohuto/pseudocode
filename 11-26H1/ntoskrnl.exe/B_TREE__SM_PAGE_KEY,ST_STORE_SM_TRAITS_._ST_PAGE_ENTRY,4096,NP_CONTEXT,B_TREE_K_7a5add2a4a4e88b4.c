@@ -27,21 +27,20 @@ __int64 __fastcall B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_ENTRY,4096,
   void *v10; // rsp
   __int64 v11; // r8
   unsigned int v12; // edx
-  __int64 v13; // r8
-  unsigned __int64 v14; // rdx
-  __int64 v15; // rax
-  void **v16; // rsi
-  unsigned __int64 v17; // rcx
-  void **v18; // rax
-  struct NP_CONTEXT::NP_CTX *v19; // rcx
-  __int128 v21; // [rsp+20h] [rbp+0h] BYREF
-  __int128 v22; // [rsp+30h] [rbp+10h]
-  __int64 v23; // [rsp+40h] [rbp+20h]
+  unsigned __int64 v13; // rdx
+  __int64 v14; // rax
+  void **v15; // rsi
+  unsigned __int64 v16; // rcx
+  void **v17; // rax
+  struct NP_CONTEXT::NP_CTX *v18; // rcx
+  __int128 v20; // [rsp+20h] [rbp+0h] BYREF
+  __int128 v21; // [rsp+30h] [rbp+10h]
+  __int64 v22; // [rsp+40h] [rbp+20h]
 
-  v23 = 0LL;
-  v1 = *a1;
-  v21 = 0LL;
   v22 = 0LL;
+  v1 = *a1;
+  v20 = 0LL;
+  v21 = 0LL;
   if ( v1 )
   {
     v4 = *((unsigned __int8 *)v1 + 2);
@@ -66,35 +65,34 @@ __int64 __fastcall B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_ENTRY,4096,
   v9 = alloca(v8);
   v10 = alloca(v8);
   B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_ENTRY,4096,NP_CONTEXT,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeSearchResultInit(
-    (__int64)&v21,
+    (__int64)&v20,
     2);
   v12 = *(_DWORD *)(v11 + 16);
-  *(_QWORD *)&v21 = &v21;
-  DWORD2(v22) = 0;
-  HIDWORD(v22) = v3;
+  *(_QWORD *)&v20 = &v20;
+  DWORD2(v21) = 0;
+  HIDWORD(v21) = v3;
   B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_ENTRY,4096,NP_CONTEXT,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeSearchKey(
     a1,
     v12,
-    (__int64)&v21);
-  v14 = *((_QWORD *)&v21 + 2 * v3 - 3);
-  v15 = *((_QWORD *)&v21 + 2 * v3 - 4);
-  v16 = (void **)(v14 - 8);
-  v17 = v15 + 16;
-  v18 = (void **)(v15 + 8);
-  if ( v14 <= v17 )
+    (__int64)&v20);
+  v13 = *((_QWORD *)&v20 + 2 * v3 - 3);
+  v14 = *((_QWORD *)&v20 + 2 * v3 - 4);
+  v15 = (void **)(v13 - 8);
+  v16 = v14 + 16;
+  v17 = (void **)(v14 + 8);
+  if ( v13 <= v16 )
   {
-    v16 = v18;
+    v15 = v17;
   }
   LeafSibling = B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_ENTRY,4096,NP_CONTEXT,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeFindLeafSiblingEx(
                   (__int64)a1,
-                  (__int64)&v21,
-                  v13);
-  if ( v16 )
+                  (__int64)&v20);
+  if ( v15 )
   {
-    v19 = (struct NP_CONTEXT::NP_CTX *)((unsigned __int64)(a1 + 2) & -(__int64)(a1 != 0LL));
-    if ( **(_DWORD **)v19 != -1 )
+    v18 = (struct NP_CONTEXT::NP_CTX *)((unsigned __int64)(a1 + 2) & -(__int64)(a1 != 0LL));
+    if ( **(_DWORD **)v18 != -1 )
     {
-      NP_CONTEXT::NpLeafDerefInternal(v19, v16);
+      NP_CONTEXT::NpLeafDerefInternal(v18, v15);
     }
   }
   return LeafSibling;

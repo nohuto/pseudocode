@@ -14,7 +14,7 @@ __int64 __fastcall xxxCalcCaptionButton(_QWORD *a1, int a2, _WORD *a3, _DWORD *a
 {
   __int64 v8; // r8
   int v10; // ecx
-  int WindowDpiLastNotify; // esi
+  unsigned int WindowDpiLastNotify; // esi
   int v12; // r9d
   _DWORD *v13; // r8
   __int64 v14; // rax

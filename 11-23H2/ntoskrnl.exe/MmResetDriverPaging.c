@@ -22,11 +22,9 @@ void __stdcall MmResetDriverPaging(PVOID AddressWithinSection)
   int NumberOfSections; // ebx
   _DWORD *i; // rdi
   unsigned int v9; // edx
-  __int64 PteAddress; // rax
-  __int64 v11; // r9
-  __int64 v12; // rdx
-  unsigned __int64 v13; // rax
-  __int64 v14; // r8
+  __int64 v10; // r9
+  unsigned __int64 PteAddress; // rax
+  __int64 v12; // r8
 
   v1 = MiImagePagable(0LL, (unsigned __int64)AddressWithinSection);
   v2 = (__int64)v1;
@@ -47,9 +45,9 @@ void __stdcall MmResetDriverPaging(PVOID AddressWithinSection)
         {
           v9 = i[2];
         }
-        PteAddress = MiGetPteAddress((unsigned __int64)v3 + i[3] + v9 - 1);
-        v13 = MiGetPteAddress((unsigned __int64)v3 + v11, v12, PteAddress);
-        MiLockCode(v2, v13, v14, 2);
+        MiGetPteAddress((unsigned __int64)v3 + i[3] + v9 - 1);
+        PteAddress = MiGetPteAddress((unsigned __int64)v3 + v10);
+        MiLockCode(v2, PteAddress, v12, 2);
       }
       i += 10;
     }

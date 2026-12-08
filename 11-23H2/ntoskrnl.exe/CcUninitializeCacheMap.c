@@ -29,68 +29,61 @@ BOOLEAN __stdcall CcUninitializeCacheMap(
         PLARGE_INTEGER TruncateSize,
         PCACHE_UNINITIALIZE_EVENT UninitializeEvent)
 {
-  __int64 v3; // r9
-  __int64 v6; // r15
-  __int64 v7; // r13
+  __int64 v5; // r15
+  __int64 v6; // r13
   unsigned __int8 CurrentIrql; // r8
   _DWORD *SchedulerAssist; // r10
-  __int64 v10; // rdx
-  _QWORD *v11; // rdx
-  PFILE_OBJECT v12; // r8
+  __int64 v9; // rdx
+  _QWORD *v10; // rdx
+  PFILE_OBJECT v11; // r8
   PFILE_OBJECT *PrivateCacheMap; // r12
   char *SharedCacheMap; // rbx
+  PFILE_OBJECT v14; // rax
   __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  PFILE_OBJECT v18; // rax
-  __int64 v19; // rdx
   _QWORD *p_Type; // rcx
-  PFILE_OBJECT **v21; // rdx
-  PVOID *v22; // rcx
-  __int64 v23; // rdx
-  __int64 v24; // rdx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  unsigned __int64 v27; // rbx
-  unsigned __int8 v28; // al
-  struct _KPRCB *v29; // r10
+  PFILE_OBJECT v17; // rdx
+  PVOID *v18; // rcx
+  unsigned __int64 v19; // rbx
+  unsigned __int8 v20; // al
+  struct _KPRCB *v21; // r10
+  _DWORD *v22; // r9
+  int v23; // eax
+  bool v24; // zf
+  unsigned __int64 v25; // rbx
+  unsigned __int8 v26; // al
+  struct _KPRCB *v27; // r10
+  _DWORD *v28; // r9
+  int v29; // eax
   int v30; // eax
-  bool v31; // zf
-  unsigned __int64 v32; // rbx
-  unsigned __int8 v33; // al
-  struct _KPRCB *v34; // r10
-  _DWORD *v35; // r9
-  int v36; // eax
-  int v37; // eax
-  bool v38; // bl
-  BOOLEAN v39; // di
-  _BYTE *v40; // rax
+  bool v31; // bl
+  BOOLEAN v32; // di
+  _BYTE *v33; // rax
   unsigned __int64 OldIrql; // rbx
-  unsigned __int8 v42; // al
+  unsigned __int8 v35; // al
   struct _KPRCB *CurrentPrcb; // r10
-  _DWORD *v44; // r9
-  int v45; // eax
-  unsigned __int64 v46; // rbx
-  unsigned __int8 v47; // al
-  struct _KPRCB *v48; // r10
-  _DWORD *v49; // r9
-  int v50; // eax
-  __int64 v51; // rcx
+  _DWORD *v37; // r9
+  int v38; // eax
+  unsigned __int64 v39; // rbx
+  unsigned __int8 v40; // al
+  struct _KPRCB *v41; // r10
+  _DWORD *v42; // r9
+  int v43; // eax
+  __int64 v44; // rcx
   PSLIST_ENTRY ListEntry; // [rsp+30h] [rbp-50h]
-  _KLOCK_QUEUE_HANDLE v54; // [rsp+38h] [rbp-48h] BYREF
+  _KLOCK_QUEUE_HANDLE v47; // [rsp+38h] [rbp-48h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-30h] BYREF
-  _KLOCK_QUEUE_HANDLE v56; // [rsp+68h] [rbp-18h] BYREF
-  bool v58; // [rsp+D8h] [rbp+58h]
+  _KLOCK_QUEUE_HANDLE v49; // [rsp+68h] [rbp-18h] BYREF
+  bool v51; // [rsp+D8h] [rbp+58h]
 
   ListEntry = 0LL;
-  *(_QWORD *)&v54.OldIrql = 0LL;
+  *(_QWORD *)&v47.OldIrql = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v54.LockQueue.Lock = &CcMasterLock;
-  memset(&v56, 0, sizeof(v56));
-  v54.LockQueue.Next = 0LL;
+  v47.LockQueue.Lock = &CcMasterLock;
+  memset(&v49, 0, sizeof(v49));
+  v47.LockQueue.Next = 0LL;
+  v5 = 0LL;
+  v51 = 0;
   v6 = 0LL;
-  v58 = 0;
-  v7 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
@@ -98,131 +91,127 @@ BOOLEAN __stdcall CcUninitializeCacheMap(
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
     if ( CurrentIrql == 2 )
     {
-      LODWORD(v10) = 4;
+      LODWORD(v9) = 4;
     }
     else
     {
-      v10 = (-1LL << (CurrentIrql + 1)) & 4;
+      v9 = (-1LL << (CurrentIrql + 1)) & 4;
     }
-    v3 = (unsigned int)v10 | SchedulerAssist[5];
-    SchedulerAssist[5] = v3;
+    SchedulerAssist[5] |= v9;
   }
-  v54.OldIrql = CurrentIrql;
+  v47.OldIrql = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)&v54, (volatile __int64 *)&CcMasterLock);
+    KiAcquireQueuedSpinLockInstrumented((__int64)&v47, (volatile __int64 *)&CcMasterLock);
   }
   else
   {
-    v11 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v54);
-    if ( v11 )
+    v10 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&CcMasterLock, (__int64)&v47);
+    if ( v10 )
     {
-      KxWaitForLockOwnerShip((__int64)&v54, v11);
+      KxWaitForLockOwnerShip((__int64)&v47, v10);
     }
   }
-  v12 = FileObject;
+  v11 = FileObject;
   PrivateCacheMap = (PFILE_OBJECT *)FileObject->PrivateCacheMap;
   SharedCacheMap = (char *)FileObject->SectionObjectPointer->SharedCacheMap;
   if ( SharedCacheMap )
   {
-    v7 = 0LL;
-    v6 = *((_QWORD *)SharedCacheMap + 67);
+    v6 = 0LL;
+    v5 = *((_QWORD *)SharedCacheMap + 67);
     if ( CcEnablePerVolumeLazyWriter )
     {
-      v7 = *((_QWORD *)SharedCacheMap + 75);
+      v6 = *((_QWORD *)SharedCacheMap + 75);
     }
-    if ( _InterlockedIncrement64((volatile signed __int64 *)(v6 + 1296)) <= 1 )
+    if ( _InterlockedIncrement64((volatile signed __int64 *)(v5 + 1296)) <= 1 )
     {
       __fastfail(0xEu);
     }
-    if ( v7 && _InterlockedIncrement64((volatile signed __int64 *)(v7 + 8)) <= 1 )
+    if ( v6 && _InterlockedIncrement64((volatile signed __int64 *)(v6 + 8)) <= 1 )
     {
       __fastfail(0xEu);
     }
-    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v6 + 768), &LockHandle);
-    v12 = FileObject;
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v5 + 768), &LockHandle);
+    v11 = FileObject;
   }
-  if ( !PrivateCacheMap )
+  if ( PrivateCacheMap )
   {
-    v23 = 0LL;
-    goto LABEL_38;
-  }
-  if ( PrivateCacheMap[1] != v12 )
-  {
-    KeBugCheckEx(0x34u, 0xAABuLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
-  }
-  if ( !v6 )
-  {
-    KeBugCheckEx(0x34u, 0xAB1uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
-  }
-  if ( PrivateCacheMap[14] )
-  {
-    KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(v6 + 832), &v56);
-    v18 = PrivateCacheMap[14];
-    if ( v18 )
+    if ( PrivateCacheMap[1] != v11 )
     {
-      v19 = *(_QWORD *)&v18->Type;
-      ++CcDbgNumberOfNoopedReadAheads;
-      p_Type = &v18->DeviceObject->Type;
-      ListEntry = (PSLIST_ENTRY)v18;
-      if ( *(PFILE_OBJECT *)(v19 + 8) != v18 || (PFILE_OBJECT)*p_Type != v18 )
+      KeBugCheckEx(0x34u, 0xAABuLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
+    }
+    if ( !v5 )
+    {
+      KeBugCheckEx(0x34u, 0xAB1uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
+    }
+    if ( PrivateCacheMap[14] )
+    {
+      KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(v5 + 832), &v49);
+      v14 = PrivateCacheMap[14];
+      if ( v14 )
       {
+        v15 = *(_QWORD *)&v14->Type;
+        ++CcDbgNumberOfNoopedReadAheads;
+        p_Type = &v14->DeviceObject->Type;
+        ListEntry = (PSLIST_ENTRY)v14;
+        if ( *(PFILE_OBJECT *)(v15 + 8) != v14 || (PFILE_OBJECT)*p_Type != v14 )
+        {
+          goto LABEL_36;
+        }
+        *p_Type = v15;
+        *(_QWORD *)(v15 + 8) = p_Type;
+        v14->DeviceObject = 0LL;
+        *(_QWORD *)&v14->Type = 0LL;
+        if ( (PFILE_OBJECT)v14->Vpb != FileObject )
+        {
+          KeBugCheckEx(0x34u, 0xAD2uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
+        }
+        --*((_DWORD *)SharedCacheMap + 1);
+        --*((_DWORD *)SharedCacheMap + 136);
+      }
+      KxReleaseQueuedSpinLock((signed __int64)&v49);
+      v11 = FileObject;
+    }
+    --*((_DWORD *)SharedCacheMap + 1);
+    v17 = PrivateCacheMap[12];
+    v18 = (PVOID *)PrivateCacheMap[13];
+    if ( (PFILE_OBJECT *)v17->DeviceObject == PrivateCacheMap + 12 && *v18 == PrivateCacheMap + 12 )
+    {
+      *v18 = v17;
+      v17->DeviceObject = (PDEVICE_OBJECT)v18;
+      if ( PrivateCacheMap == (PFILE_OBJECT *)(SharedCacheMap + 384) )
+      {
+        *(_WORD *)PrivateCacheMap = 0;
+        PrivateCacheMap = 0LL;
+      }
+      v11->PrivateCacheMap = 0LL;
+      goto LABEL_37;
+    }
 LABEL_36:
-        __fastfail(3u);
-      }
-      *p_Type = v19;
-      *(_QWORD *)(v19 + 8) = p_Type;
-      v15 = 0LL;
-      v18->DeviceObject = 0LL;
-      *(_QWORD *)&v18->Type = 0LL;
-      if ( (PFILE_OBJECT)v18->Vpb != FileObject )
-      {
-        KeBugCheckEx(0x34u, 0xAD2uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
-      }
-      --*((_DWORD *)SharedCacheMap + 1);
-      --*((_DWORD *)SharedCacheMap + 136);
-    }
-    KxReleaseQueuedSpinLock((signed __int64)&v56, v15, v16, v17);
-    v12 = FileObject;
+    __fastfail(3u);
   }
-  --*((_DWORD *)SharedCacheMap + 1);
-  v21 = (PFILE_OBJECT **)PrivateCacheMap[12];
-  v22 = (PVOID *)PrivateCacheMap[13];
-  if ( v21[1] != PrivateCacheMap + 12 || *v22 != PrivateCacheMap + 12 )
-  {
-    goto LABEL_36;
-  }
-  *v22 = v21;
-  v21[1] = (PFILE_OBJECT *)v22;
-  v23 = 0LL;
-  if ( PrivateCacheMap == (PFILE_OBJECT *)(SharedCacheMap + 384) )
-  {
-    *(_WORD *)PrivateCacheMap = 0;
-    PrivateCacheMap = 0LL;
-  }
-  v12->PrivateCacheMap = 0LL;
-LABEL_38:
+LABEL_37:
   if ( !SharedCacheMap )
   {
-    if ( TruncateSize && !TruncateSize->QuadPart && v12->SectionObjectPointer->DataSectionObject )
+    if ( TruncateSize && !TruncateSize->QuadPart && v11->SectionObjectPointer->DataSectionObject )
     {
-      if ( v6 )
+      if ( v5 )
       {
         KeBugCheckEx(0x34u, 0xBF9uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
       }
-      KxReleaseQueuedSpinLock((signed __int64)&v54, 0LL, (__int64)v12, v3);
-      OldIrql = v54.OldIrql;
+      KxReleaseQueuedSpinLock((signed __int64)&v47);
+      OldIrql = v47.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
-        v42 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v42 <= 0xFu && v54.OldIrql <= 0xFu && v42 >= 2u )
+        v35 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v35 <= 0xFu && v47.OldIrql <= 0xFu && v35 >= 2u )
         {
           CurrentPrcb = KeGetCurrentPrcb();
-          v44 = CurrentPrcb->SchedulerAssist;
-          v45 = ~(unsigned __int16)(-1LL << (v54.OldIrql + 1));
-          v31 = (v45 & v44[5]) == 0;
-          v44[5] &= v45;
-          if ( v31 )
+          v37 = CurrentPrcb->SchedulerAssist;
+          v38 = ~(unsigned __int16)(-1LL << (v47.OldIrql + 1));
+          v24 = (v38 & v37[5]) == 0;
+          v37[5] &= v38;
+          if ( v24 )
           {
             KiRemoveSystemWorkPriorityKick(CurrentPrcb);
           }
@@ -233,31 +222,31 @@ LABEL_38:
     }
     else
     {
-      KxReleaseQueuedSpinLock((signed __int64)&v54, 0LL, (__int64)v12, v3);
-      v46 = v54.OldIrql;
+      KxReleaseQueuedSpinLock((signed __int64)&v47);
+      v39 = v47.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
-        v47 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v47 <= 0xFu && v54.OldIrql <= 0xFu && v47 >= 2u )
+        v40 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v40 <= 0xFu && v47.OldIrql <= 0xFu && v40 >= 2u )
         {
-          v48 = KeGetCurrentPrcb();
-          v49 = v48->SchedulerAssist;
-          v50 = ~(unsigned __int16)(-1LL << (v54.OldIrql + 1));
-          v31 = (v50 & v49[5]) == 0;
-          v49[5] &= v50;
-          if ( v31 )
+          v41 = KeGetCurrentPrcb();
+          v42 = v41->SchedulerAssist;
+          v43 = ~(unsigned __int16)(-1LL << (v47.OldIrql + 1));
+          v24 = (v43 & v42[5]) == 0;
+          v42[5] &= v43;
+          if ( v24 )
           {
-            KiRemoveSystemWorkPriorityKick(v48);
+            KiRemoveSystemWorkPriorityKick(v41);
           }
         }
       }
-      __writecr8(v46);
+      __writecr8(v39);
     }
     if ( UninitializeEvent )
     {
       KeSetEvent(&UninitializeEvent->Event, 0, 0);
     }
-    goto LABEL_108;
+    goto LABEL_107;
   }
   if ( TruncateSize )
   {
@@ -281,14 +270,14 @@ LABEL_38:
       {
         UninitializeEvent->Next = (_CACHE_UNINITIALIZE_EVENT *)*((_QWORD *)SharedCacheMap + 35);
         *((_QWORD *)SharedCacheMap + 35) = UninitializeEvent;
-        v58 = (v12->DeviceObject->Characteristics & 0x10) != 0;
+        v51 = (v11->DeviceObject->Characteristics & 0x10) != 0;
       }
       else
       {
         KeSetEvent(&UninitializeEvent->Event, 0, 0);
       }
     }
-    goto LABEL_50;
+    goto LABEL_49;
   }
   if ( *((char **)SharedCacheMap + 29) != SharedCacheMap + 232 )
   {
@@ -298,96 +287,94 @@ LABEL_38:
   {
     UninitializeEvent->Next = (_CACHE_UNINITIALIZE_EVENT *)*((_QWORD *)SharedCacheMap + 35);
     *((_QWORD *)SharedCacheMap + 35) = UninitializeEvent;
-    v58 = (v12->DeviceObject->Characteristics & 0x10) != 0;
+    v51 = (v11->DeviceObject->Characteristics & 0x10) != 0;
   }
-  v37 = *((_DWORD *)SharedCacheMap + 38);
-  if ( (v37 & 4) != 0 || UninitializeEvent )
+  v30 = *((_DWORD *)SharedCacheMap + 38);
+  if ( (v30 & 4) != 0 || UninitializeEvent )
   {
-    if ( (v37 & 0x20) == 0 )
+    if ( (v30 & 0x20) == 0 )
     {
       if ( !*((_DWORD *)SharedCacheMap + 28)
-        && ((v37 & 0x400) == 0 || *((_QWORD *)SharedCacheMap + 5) == 0x7FFFFFFFFFFFFFFFLL) )
+        && ((v30 & 0x400) == 0 || *((_QWORD *)SharedCacheMap + 5) == 0x7FFFFFFFFFFFFFFFLL) )
       {
-        CcDeleteSharedCacheMap(SharedCacheMap, &v54, (signed __int64)&LockHandle, 0, 0LL);
-        v38 = 0;
-        v39 = 1;
-        goto LABEL_109;
+        CcDeleteSharedCacheMap(SharedCacheMap, &v47, (signed __int64)&LockHandle, 0, 0LL);
+        v31 = 0;
+        v32 = 1;
+        goto LABEL_108;
       }
-      goto LABEL_76;
+      goto LABEL_75;
     }
   }
-  else if ( (v37 & 0x20) == 0 )
+  else if ( (v30 & 0x20) == 0 )
   {
-LABEL_76:
+LABEL_75:
     CcInsertIntoDirtySharedCacheMapList((__int64)SharedCacheMap);
   }
   if ( CcEnablePerVolumeLazyWriter )
   {
-    v40 = (_BYTE *)(*((_QWORD *)SharedCacheMap + 75) + 986LL);
+    v33 = (_BYTE *)(*((_QWORD *)SharedCacheMap + 75) + 986LL);
   }
   else
   {
-    v40 = (_BYTE *)(*((_QWORD *)SharedCacheMap + 67) + 1050LL);
+    v33 = (_BYTE *)(*((_QWORD *)SharedCacheMap + 67) + 1050LL);
   }
-  *v40 = 1;
-  if ( *(_BYTE *)(v6 + 1294) )
+  *v33 = 1;
+  if ( *(_BYTE *)(v5 + 1294) )
   {
     *((_DWORD *)SharedCacheMap + 38) |= 0x10000u;
-    CcScheduleLazyWriteScan((_BYTE *)v6, (_BYTE *)v7, 1, 1);
+    CcScheduleLazyWriteScan((_BYTE *)v5, (_BYTE *)v6, 1, 1);
   }
   else if ( !UninitializeEvent || (*((_DWORD *)SharedCacheMap + 38) & 0x20) != 0 )
   {
-    CcScheduleLazyWriteScan((_BYTE *)v6, (_BYTE *)v7, 0, 0);
+    CcScheduleLazyWriteScan((_BYTE *)v5, (_BYTE *)v6, 0, 0);
   }
   else
   {
-    CcScheduleLazyWriteScan((_BYTE *)v6, (_BYTE *)v7, 1, 1);
+    CcScheduleLazyWriteScan((_BYTE *)v5, (_BYTE *)v6, 1, 1);
   }
-LABEL_50:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v23, (__int64)v12, v3);
-  v27 = LockHandle.OldIrql;
+LABEL_49:
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  v19 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v28 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v28 <= 0xFu && LockHandle.OldIrql <= 0xFu && v28 >= 2u )
+    v20 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v20 <= 0xFu && LockHandle.OldIrql <= 0xFu && v20 >= 2u )
     {
-      v29 = KeGetCurrentPrcb();
-      v26 = (__int64)v29->SchedulerAssist;
-      v24 = -1LL << (LockHandle.OldIrql + 1);
-      v30 = ~(unsigned __int16)v24;
-      v31 = (v30 & *(_DWORD *)(v26 + 20)) == 0;
-      v25 = (unsigned int)v30 & *(_DWORD *)(v26 + 20);
-      *(_DWORD *)(v26 + 20) = v25;
-      if ( v31 )
+      v21 = KeGetCurrentPrcb();
+      v22 = v21->SchedulerAssist;
+      v23 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v24 = (v23 & v22[5]) == 0;
+      v22[5] &= v23;
+      if ( v24 )
       {
-        KiRemoveSystemWorkPriorityKick(v29);
+        KiRemoveSystemWorkPriorityKick(v21);
       }
     }
   }
-  __writecr8(v27);
-  KxReleaseQueuedSpinLock((signed __int64)&v54, v24, v25, v26);
-  v32 = v54.OldIrql;
+  __writecr8(v19);
+  KxReleaseQueuedSpinLock((signed __int64)&v47);
+  v25 = v47.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v33 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v33 <= 0xFu && v54.OldIrql <= 0xFu && v33 >= 2u )
+    v26 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v26 <= 0xFu && v47.OldIrql <= 0xFu && v26 >= 2u )
     {
-      v34 = KeGetCurrentPrcb();
-      v35 = v34->SchedulerAssist;
-      v36 = ~(unsigned __int16)(-1LL << (v54.OldIrql + 1));
-      v31 = (v36 & v35[5]) == 0;
-      v35[5] &= v36;
-      if ( v31 )
+      v27 = KeGetCurrentPrcb();
+      v28 = v27->SchedulerAssist;
+      v29 = ~(unsigned __int16)(-1LL << (v47.OldIrql + 1));
+      v24 = (v29 & v28[5]) == 0;
+      v28[5] &= v29;
+      if ( v24 )
       {
-        KiRemoveSystemWorkPriorityKick(v34);
+        KiRemoveSystemWorkPriorityKick(v27);
       }
     }
   }
-  __writecr8(v32);
+  __writecr8(v25);
+LABEL_107:
+  v31 = v51;
+  v32 = 0;
 LABEL_108:
-  v38 = v58;
-  v39 = 0;
-LABEL_109:
   if ( EnableFeatureServicing_45016043 )
   {
     CcFreePrivateCacheMapIgnoreNull(PrivateCacheMap);
@@ -396,30 +383,30 @@ LABEL_109:
   {
     ExFreePoolWithTag(PrivateCacheMap, 0);
   }
-  if ( v38 )
+  if ( v31 )
   {
-    CcAdjustWriteBehindThreadPoolIfNeeded(v6, 1);
+    CcAdjustWriteBehindThreadPoolIfNeeded(v5, 1);
   }
   if ( ListEntry )
   {
     ObfDereferenceObject(FileObject);
-    v51 = *((_QWORD *)&ListEntry[1].Next + 1);
-    if ( v51 )
+    v44 = *((_QWORD *)&ListEntry[1].Next + 1);
+    if ( v44 )
     {
-      IoDiskIoAttributionDereference(v51);
+      IoDiskIoAttributionDereference(v44);
     }
     CcFreeWorkQueueEntry(ListEntry);
   }
-  if ( v6 )
+  if ( v5 )
   {
-    CcDereferencePartition(v6);
-    if ( v7 )
+    CcDereferencePartition(v5);
+    if ( v6 )
     {
-      if ( _InterlockedDecrement64((volatile signed __int64 *)(v7 + 8)) <= -1 )
+      if ( _InterlockedDecrement64((volatile signed __int64 *)(v6 + 8)) <= -1 )
       {
         __fastfail(0xEu);
       }
     }
   }
-  return v39;
+  return v32;
 }

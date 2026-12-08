@@ -21,21 +21,18 @@ char __fastcall SharedDesktopBackgroundVisualHost::StartXamlHostThread(SharedDes
   char v2; // di
   const WCHAR *v3; // rcx
   void *v5; // rdx
-  __int64 v6; // r8
-  BOOL v7; // eax
-  const WCHAR *v8; // rcx
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  const char *v11; // r9
-  int v12; // [rsp+30h] [rbp-38h] BYREF
-  __int128 v13; // [rsp+38h] [rbp-30h]
+  BOOL v6; // eax
+  const WCHAR *v7; // rcx
+  const char *v8; // r9
+  int v9; // [rsp+30h] [rbp-38h] BYREF
+  __int128 v10; // [rsp+38h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  RTL_SRWLOCK *v15; // [rsp+70h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v12; // [rsp+70h] [rbp+8h] BYREF
   void *pData; // [rsp+78h] [rbp+10h] BYREF
   HANDLE pHandle; // [rsp+80h] [rbp+18h] BYREF
-  RTL_SRWLOCK *v18; // [rsp+88h] [rbp+20h] BYREF
+  RTL_SRWLOCK *v15; // [rsp+88h] [rbp+20h] BYREF
 
-  v15 = (RTL_SRWLOCK *)this;
+  v12 = (RTL_SRWLOCK *)this;
   SharedVisualHostProvider::StartXamlHostThreadStart<unsigned short const (&)[29]>((const WCHAR *)this);
   wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&pData, (RTL_SRWLOCK *)this + 22);
   if ( *((_DWORD *)this + 46) || *((_BYTE *)this + 210) )
@@ -55,10 +52,10 @@ char __fastcall SharedDesktopBackgroundVisualHost::StartXamlHostThread(SharedDes
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)&pData);
     pHandle = 0LL;
     pData = 0LL;
-    winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref((__int64 *)&pData, (__int64)this, v6);
-    v12 = 0;
-    v13 = 0LL;
-    v7 = SHCreateThreadWithHandle(
+    winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref((__int64 *)&pData, (__int64)this);
+    v9 = 0;
+    v10 = 0LL;
+    v6 = SHCreateThreadWithHandle(
            lambda_b826e61a9471a58a2220c80ea84bd06a_::_lambda_invoker_cdecl_,
            pData,
            0xC000u,
@@ -66,18 +63,15 @@ char __fastcall SharedDesktopBackgroundVisualHost::StartXamlHostThread(SharedDes
            &pHandle);
     try
     {
-      winrt::check_bool<int>(v7, (winrt *)&v12);
+      winrt::check_bool<int>(v6, (winrt *)&v9);
       pData = 0LL;
-      wil::AcquireSRWLockExclusive(&v18, (RTL_SRWLOCK *)this + 22);
+      wil::AcquireSRWLockExclusive(&v15, (RTL_SRWLOCK *)this + 22);
       wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::reset(
         (void **)this + 31,
         pHandle);
-      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v18);
-      SharedVisualHostProvider::StartXamlHostThreadEnd<unsigned short const (&)[31]>(v8);
-      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-        (_QWORD **)&pData,
-        v9,
-        v10);
+      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v15);
+      SharedVisualHostProvider::StartXamlHostThreadEnd<unsigned short const (&)[31]>(v7);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)&pData);
     }
     catch ( ... )
     {
@@ -85,10 +79,10 @@ char __fastcall SharedDesktopBackgroundVisualHost::StartXamlHostThread(SharedDes
         retaddr,
         (void *)0x194,
         (__int64)"pcshell\\twinui\\themecoordinator\\lib\\shareddesktopbackgroundvisualhost.cpp",
-        v11);
-      wil::AcquireSRWLockExclusive(&v15, v15 + 22);
-      LODWORD(v15[23].Ptr) = 0;
-      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v15);
+        v8);
+      wil::AcquireSRWLockExclusive(&v12, v12 + 22);
+      LODWORD(v12[23].Ptr) = 0;
+      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v12);
     }
     return 1;
   }

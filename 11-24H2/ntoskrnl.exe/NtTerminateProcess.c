@@ -91,7 +91,7 @@ NTSTATUS NtTerminateProcess(HANDLE ProcessHandle, NTSTATUS ExitStatus)
       {
         _InterlockedOr((volatile signed __int32 *)&CurrentThread[1].SwapListEntry + 2, 1u);
         KeForceResumeThread((__int64)CurrentThread);
-        KeLeaveCriticalRegionThread((__int64)CurrentThread);
+        KeLeaveCriticalRegionThread();
         PspExitThread(ExitStatus);
         JUMPOUT(0x140AF580CLL);
       }

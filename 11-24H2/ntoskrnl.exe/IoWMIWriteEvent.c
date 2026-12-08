@@ -23,11 +23,9 @@ NTSTATUS __stdcall IoWMIWriteEvent(PVOID WnodeEventItem)
   NTSTATUS result; // eax
   _LIST_ENTRY *Pool2; // rbp
   int v9; // ebx
-  __int64 v10; // r8
-  __int64 v11; // rdx
   _DWORD *RegEntryByProviderId; // rax
-  KIRQL v13; // r8
-  struct _LIST_ENTRY *v14; // rbx
+  KIRQL v11; // r8
+  struct _LIST_ENTRY *v12; // rbx
 
   v1 = 0;
   if ( !WmipServiceDeviceObject )
@@ -70,16 +68,16 @@ LABEL_8:
     return STATUS_INSUFFICIENT_RESOURCES;
   }
   v9 = *((_DWORD *)WnodeEventItem + 1);
-  LOBYTE(v10) = KeAcquireSpinLockRaiseToDpc(&WmipRegistrationSpinLock);
-  RegEntryByProviderId = WmipDoFindRegEntryByProviderId(v9, v11, v10);
-  v14 = (struct _LIST_ENTRY *)RegEntryByProviderId;
+  KeAcquireSpinLockRaiseToDpc(&WmipRegistrationSpinLock);
+  RegEntryByProviderId = WmipDoFindRegEntryByProviderId(v9);
+  v12 = (struct _LIST_ENTRY *)RegEntryByProviderId;
   if ( RegEntryByProviderId )
   {
     _InterlockedIncrement(RegEntryByProviderId + 12);
   }
-  KeReleaseSpinLock(&WmipRegistrationSpinLock, v13);
+  KeReleaseSpinLock(&WmipRegistrationSpinLock, v11);
   *((_DWORD *)WnodeEventItem + 10) = *((_DWORD *)WnodeEventItem + 2);
-  Pool2[1].Flink = v14;
+  Pool2[1].Flink = v12;
   Pool2[1].Blink = (struct _LIST_ENTRY *)WnodeEventItem;
   ExInterlockedInsertTailList(&WmipNPEvent, Pool2, &WmipNPNotificationSpinlock);
   if ( _InterlockedIncrement(&WmipEventWorkItems) == 1 )

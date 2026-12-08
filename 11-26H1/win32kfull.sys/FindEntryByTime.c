@@ -68,7 +68,7 @@ LABEL_11:
   v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v11 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)v5, v10);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
     WPP_RECORDER_AND_TRACE_SF_ii(
       WPP_GLOBAL_Control->Logger,
       v11,

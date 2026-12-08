@@ -19,12 +19,10 @@ __int64 __fastcall MiSetPageZeroInProgress(__int64 *a1)
   __int64 v4; // rbp
   __int64 v5; // rdx
   __int64 v6; // r15
-  __int64 v7; // rdx
-  ULONG_PTR v8; // rsi
-  __int64 v9; // rbx
+  ULONG_PTR v7; // rsi
+  __int64 v8; // rbx
   unsigned __int8 CurrentIrql; // di
-  BOOL IsDecayPfn; // eax
-  int v13; // [rsp+50h] [rbp+8h]
+  int v11; // [rsp+50h] [rbp+8h]
 
   v1 = *((unsigned int *)a1 + 7);
   v3 = *a1;
@@ -39,39 +37,32 @@ __int64 __fastcall MiSetPageZeroInProgress(__int64 *a1)
   }
   v6 = *(_QWORD *)(v3 + 8 * (((v1 >> 18) & 3) + 4 * (v5 + 4 * (((*((_DWORD *)a1 + 7) >> 15) & 1) + 10 * v4))) + 1056)
      + 88LL * (unsigned __int8)v1;
-LABEL_4:
-  while ( 2 )
+  while ( 1 )
   {
-    v7 = 2LL;
     do
     {
-      do
+      while ( 1 )
       {
-        v8 = *(_QWORD *)(v6 + 16);
-        if ( v8 == 0x3FFFFFFFFFLL )
+        do
+        {
+          v7 = *(_QWORD *)(v6 + 16);
+          if ( v7 == 0x3FFFFFFFFFLL )
+          {
+            return 0LL;
+          }
+        }
+        while ( v7 > qword_140E2DE60 && !MiIsDecayPfn(*(_QWORD *)(v6 + 16)) );
+        v8 = 48 * v7 - 0x220000000000LL;
+        if ( (*(_DWORD *)(v8 + 32) & 0x80000) != 0 )
         {
           return 0LL;
         }
-        if ( v8 <= qword_140E2DE60 )
+        if ( (a1[4] & 0x400) != 0 )
         {
-          break;
+          CurrentIrql = MiSafeLockPage(v7);
+          goto LABEL_18;
         }
-        IsDecayPfn = MiIsDecayPfn(*(_QWORD *)(v6 + 16), 2LL);
-        v7 = 2LL;
-      }
-      while ( !IsDecayPfn );
-      v9 = 48 * v8 - 0x220000000000LL;
-      if ( (*(_DWORD *)(v9 + 32) & 0x80000) != 0 )
-      {
-        return 0LL;
-      }
-      if ( (a1[4] & 0x400) != 0 )
-      {
-        CurrentIrql = MiSafeLockPage(v8);
-      }
-      else
-      {
-        if ( *(__int64 *)(v9 + 24) < 0 )
+        if ( *(__int64 *)(v8 + 24) < 0 )
         {
           return 0LL;
         }
@@ -81,45 +72,45 @@ LABEL_4:
         {
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
         }
-        if ( (*(_QWORD *)(v9 + 40) & 0x40000000000000LL) == 0 && !MiIsDecayPfn(v8, v7) )
+        if ( (*(_QWORD *)(v8 + 40) & 0x40000000000000LL) != 0 || MiIsDecayPfn(v7) )
         {
-          if ( KiIrqlFlags )
-          {
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
-          }
-          __writecr8(CurrentIrql);
-          goto LABEL_4;
+          break;
         }
-        if ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
+        if ( KiIrqlFlags )
         {
-          if ( KiIrqlFlags )
-          {
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
-          }
-          __writecr8(CurrentIrql);
-          *((_DWORD *)a1 + 8) |= 2u;
-          return 0LL;
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
         }
+        __writecr8(CurrentIrql);
       }
-      v7 = 2LL;
+      if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
+      {
+        if ( KiIrqlFlags )
+        {
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
+        }
+        __writecr8(CurrentIrql);
+        *((_DWORD *)a1 + 8) |= 2u;
+        return 0LL;
+      }
+LABEL_18:
+      ;
     }
     while ( CurrentIrql == 17 );
-    v13 = *(_DWORD *)(v9 + 32);
-    if ( (BYTE2(v13) & 7) != 1
-      || (unsigned int)MiGetPfnPageSizeIndex(48 * v8 - 0x220000000000LL) != (_DWORD)v4
-      || *((_QWORD *)qword_140E30208 + ((*(_QWORD *)(v9 + 40) >> 43) & 0x3FFLL)) != *(_QWORD *)(v3 + 14984) )
+    v11 = *(_DWORD *)(v8 + 32);
+    if ( (BYTE2(v11) & 7) == 1
+      && (unsigned int)MiGetPfnPageSizeIndex(48 * v7 - 0x220000000000LL) == (_DWORD)v4
+      && *((_QWORD *)qword_140E30208 + ((*(_QWORD *)(v8 + 40) >> 43) & 0x3FFLL)) == *(_QWORD *)(v3 + 14984) )
     {
-      MiUnlockPage(48 * v8 - 0x220000000000LL, CurrentIrql);
-      continue;
+      break;
     }
-    break;
+    MiUnlockPage(48 * v7 - 0x220000000000LL, CurrentIrql);
   }
-  if ( (v13 & 0x80000) != 0 )
+  if ( (v11 & 0x80000) != 0 )
   {
-    MiUnlockPage(48 * v8 - 0x220000000000LL, CurrentIrql);
+    MiUnlockPage(48 * v7 - 0x220000000000LL, CurrentIrql);
     return 0LL;
   }
-  MiBeginPageAccessor(a1[5], v4, 48 * v8 - 0x220000000000LL, 0);
-  MiUnlockPage(48 * v8 - 0x220000000000LL, CurrentIrql);
-  return 48 * v8 - 0x220000000000LL;
+  MiBeginPageAccessor(a1[5], v4, 48 * v7 - 0x220000000000LL, 0);
+  MiUnlockPage(48 * v7 - 0x220000000000LL, CurrentIrql);
+  return 48 * v7 - 0x220000000000LL;
 }

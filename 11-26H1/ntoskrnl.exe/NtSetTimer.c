@@ -109,7 +109,7 @@ NTSTATUS NtSetTimer(
         }
         else
         {
-          KeCancelTimer2((__int64)v14, 0LL);
+          KeCancelTimer2((__int64)v14);
         }
         v13 = 0;
       }

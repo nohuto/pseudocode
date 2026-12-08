@@ -41,7 +41,7 @@ NTSTATUS __fastcall PspAssignPrimaryToken(__int64 a1, KPROCESSOR_MODE a2, ULONG_
       {
         IsTokenAssignableToProcess = ObpReferenceObjectByHandleWithTag(
                                        a3,
-                                       0x200u,
+                                       512,
                                        (__int64)PsProcessType,
                                        a2,
                                        'eSsP',

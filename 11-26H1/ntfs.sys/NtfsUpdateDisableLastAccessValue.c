@@ -7,20 +7,20 @@
  *     NtfsSetDWordValueKey
  */
 
-NTSTATUS __fastcall NtfsUpdateDisableLastAccessValue(__int64 a1)
+NTSTATUS NtfsUpdateDisableLastAccessValue()
 {
   NTSTATUS result; // eax
-  UNICODE_STRING v2; // [rsp+20h] [rbp-28h] BYREF
+  UNICODE_STRING v1; // [rsp+20h] [rbp-28h] BYREF
   UNICODE_STRING DestinationString; // [rsp+30h] [rbp-18h] BYREF
 
-  v2 = 0LL;
+  v1 = 0LL;
   DestinationString = 0LL;
-  result = NtfsInitializeCompatibilityModeKeyPath(a1);
+  result = NtfsInitializeCompatibilityModeKeyPath();
   if ( result >= 0 )
   {
     RtlInitUnicodeString(&DestinationString, NtfsCompatibilityModeKeyPath);
-    RtlInitUnicodeString(&v2, L"NtfsDisableLastAccessUpdate");
-    return NtfsSetDWordValueKey(&DestinationString, &v2, dword_140099CC4);
+    RtlInitUnicodeString(&v1, L"NtfsDisableLastAccessUpdate");
+    return NtfsSetDWordValueKey(&DestinationString, &v1, dword_140099CC4);
   }
   return result;
 }

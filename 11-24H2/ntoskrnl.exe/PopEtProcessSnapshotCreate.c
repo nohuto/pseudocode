@@ -128,7 +128,7 @@ __int64 __fastcall PopEtProcessSnapshotCreate(__int64 a1, __int64 **a2)
       *(_DWORD *)(v2 + 68) = (32 * v8) | v18 & 0x1F;
       if ( v24 )
       {
-        PopEtBucketsFree(v24, 0LL);
+        PopEtBucketsFree(v24);
       }
       goto LABEL_5;
     }

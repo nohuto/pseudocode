@@ -15,26 +15,24 @@ __int64 __fastcall SystemSettings::DataModel::CKeyboardAccessSPIBoolSetting::DoS
         SystemSettings::DataModel::CKeyboardAccessSPIBoolSetting *this,
         char a2)
 {
-  __int64 v4; // r8
-  int v5; // edx
+  int v4; // edx
+  const char *v5; // r9
   const char *v6; // r9
   const char *v7; // r9
   const char *v8; // r9
   const char *v9; // r9
-  const char *v10; // r9
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   __int64 pvParam; // [rsp+30h] [rbp+8h] BYREF
 
   try
   {
-    v4 = *((_QWORD *)this + 11);
-    v5 = *(_DWORD *)(v4 + 64);
-    if ( v5 )
+    v4 = *(_DWORD *)(*((_QWORD *)this + 11) + 64LL);
+    if ( v4 )
     {
-      if ( v5 == 1 )
+      if ( v4 == 1 )
       {
-        SystemSettings::DataModel::_anonymous_namespace_::SetKeyFlag_tagFILTERKEYS_50_51_(8, a2, v4);
+        SystemSettings::DataModel::_anonymous_namespace_::SetKeyFlag_tagFILTERKEYS_50_51_(8, a2);
         pvParam = SystemSettings::DataModel::_anonymous_namespace_::GetKeyState_tagSTICKYKEYS_58_();
         HIDWORD(pvParam) = SystemSettings::DataModel::_anonymous_namespace_::GetFlagsFromBool(HIDWORD(pvParam), 8, a2);
         if ( !SystemParametersInfoW(0x3Bu, 8u, &pvParam, 3u) )
@@ -43,7 +41,7 @@ __int64 __fastcall SystemSettings::DataModel::CKeyboardAccessSPIBoolSetting::DoS
             retaddr,
             (void *)0x58,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\keyboardaid.cpp",
-            v6);
+            v5);
         }
         pvParam = SystemSettings::DataModel::_anonymous_namespace_::GetKeyState_tagTOGGLEKEYS_52_();
         HIDWORD(pvParam) = SystemSettings::DataModel::_anonymous_namespace_::GetFlagsFromBool(HIDWORD(pvParam), 8, a2);
@@ -53,13 +51,13 @@ __int64 __fastcall SystemSettings::DataModel::CKeyboardAccessSPIBoolSetting::DoS
             retaddr,
             (void *)0x58,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\keyboardaid.cpp",
-            v7);
+            v6);
         }
       }
     }
     else
     {
-      SystemSettings::DataModel::_anonymous_namespace_::SetKeyFlag_tagFILTERKEYS_50_51_(16, a2, v4);
+      SystemSettings::DataModel::_anonymous_namespace_::SetKeyFlag_tagFILTERKEYS_50_51_(16, a2);
       pvParam = SystemSettings::DataModel::_anonymous_namespace_::GetKeyState_tagSTICKYKEYS_58_();
       HIDWORD(pvParam) = SystemSettings::DataModel::_anonymous_namespace_::GetFlagsFromBool(HIDWORD(pvParam), 16, a2);
       if ( !SystemParametersInfoW(0x3Bu, 8u, &pvParam, 3u) )
@@ -68,7 +66,7 @@ __int64 __fastcall SystemSettings::DataModel::CKeyboardAccessSPIBoolSetting::DoS
           retaddr,
           (void *)0x58,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\keyboardaid.cpp",
-          v8);
+          v7);
       }
       pvParam = SystemSettings::DataModel::_anonymous_namespace_::GetKeyState_tagTOGGLEKEYS_52_();
       HIDWORD(pvParam) = SystemSettings::DataModel::_anonymous_namespace_::GetFlagsFromBool(HIDWORD(pvParam), 16, a2);
@@ -78,7 +76,7 @@ __int64 __fastcall SystemSettings::DataModel::CKeyboardAccessSPIBoolSetting::DoS
           retaddr,
           (void *)0x58,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\keyboardaid.cpp",
-          v9);
+          v8);
       }
     }
     SystemSettings::DataModel::CInBoxATRegBoolSetting::DoSetValue(this, a2);
@@ -90,7 +88,7 @@ __int64 __fastcall SystemSettings::DataModel::CKeyboardAccessSPIBoolSetting::DoS
                            retaddr,
                            (void *)0x498,
                            (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\keyboardaid.cpp",
-                           v10);
+                           v9);
   }
   return result;
 }

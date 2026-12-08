@@ -175,7 +175,7 @@ LABEL_41:
     }
   }
   *(_DWORD *)(*v21 + 104) = 0;
-  v22 = MiPfPutPagesInTransition(*v21, a3, 0LL, -1, BugCheckParameter2);
+  v22 = MiPfPutPagesInTransition(*v21, a3, 0, -1, BugCheckParameter2);
   if ( v22 >= 0 )
   {
     v23 = *v21;

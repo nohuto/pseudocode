@@ -312,7 +312,7 @@ LABEL_59:
   if ( StateData >= 0 )
   {
     v35 = (signed __int64 *)(*(_QWORD *)v60 + 48LL);
-    v36 = KeAbPreAcquire(*(_QWORD *)v60 + 48LL, 0LL, 0LL);
+    v36 = KeAbPreAcquire(*(_QWORD *)v60 + 48LL, 0LL);
     if ( _InterlockedCompareExchange64(v35, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v35, 0, v36, (__int64)v35);
@@ -500,7 +500,7 @@ LABEL_89:
   {
     ExFreePoolWithTag(P, ' fnW');
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( v56 )
   {
     switch ( v56 )

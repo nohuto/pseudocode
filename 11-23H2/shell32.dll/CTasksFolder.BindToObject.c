@@ -22,7 +22,7 @@ __int64 __fastcall CTasksFolder::BindToObject(
   *a5 = 0LL;
   if ( IsEqualGUID(a4, &IID_IPropertyStore) )
   {
-    return (unsigned int)CItemIDFactory<TASKIDL,587303731>::GetPropertyStorageFromIDList(v8, v6, v5, v6);
+    return (unsigned int)CItemIDFactory<TASKIDL,587303731>::GetPropertyStorageFromIDList(v8, v6, v5);
   }
   return v7;
 }

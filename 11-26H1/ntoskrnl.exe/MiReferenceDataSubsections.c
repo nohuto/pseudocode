@@ -16,7 +16,7 @@ __int64 __fastcall MiReferenceDataSubsections(__int64 a1, unsigned __int64 *a2, 
   unsigned int *v8; // rsi
   int v9; // r12d
   unsigned __int64 v10; // r13
-  unsigned int v11; // ebx
+  int v11; // ebx
   int v12; // eax
   unsigned int v13; // edi
   int v14; // eax

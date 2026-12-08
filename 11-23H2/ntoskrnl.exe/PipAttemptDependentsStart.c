@@ -15,7 +15,6 @@ _QWORD **__fastcall PipAttemptDependentsStart(__int64 a1)
   _QWORD **result; // rax
   _QWORD *v3; // rdi
   _QWORD *v4; // rbx
-  char v5; // [rsp+30h] [rbp+8h] BYREF
   PVOID Object; // [rsp+38h] [rbp+10h] BYREF
 
   v1 = *(_QWORD *)(a1 + 32);
@@ -25,7 +24,7 @@ _QWORD **__fastcall PipAttemptDependentsStart(__int64 a1)
   v4 = *result;
   while ( v4 != v3 )
   {
-    result = (_QWORD **)PiEnumerateDependentListEntry((__int64)v4, (__int64)&Object, (__int64)&v5);
+    result = (_QWORD **)PiEnumerateDependentListEntry((__int64)v4, (__int64)&Object);
     v4 = (_QWORD *)*v4;
     if ( Object )
     {

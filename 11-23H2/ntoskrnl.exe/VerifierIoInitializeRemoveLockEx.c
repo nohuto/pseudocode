@@ -34,7 +34,7 @@ void __fastcall VerifierIoInitializeRemoveLockEx(
   {
     goto LABEL_14;
   }
-  Surrogate = ViRemLockFindSurrogate(BugCheckParameter3);
+  Surrogate = ViRemLockFindSurrogate();
   if ( Surrogate )
   {
     if ( (VfRuleClasses & 0x10) != 0 )

@@ -58,7 +58,7 @@
 __int64 __fastcall PostEventMessageEx(
         struct tagTHREADINFO *a1,
         struct tagQ *a2,
-        __int64 a3,
+        ULONG a3,
         struct tagWND *a4,
         unsigned int a5,
         unsigned __int64 a6,
@@ -66,21 +66,16 @@ __int64 __fastcall PostEventMessageEx(
         ULONG *a8)
 {
   unsigned int v8; // ebx
-  ULONG v10; // r12d
   struct tagTHREADINFO *v12; // rdi
   char *v13; // rax
-  __int64 v14; // r9
-  _DWORD *v15; // rbp
-  unsigned int v16; // ecx
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // r9
+  _DWORD *v14; // rbp
+  unsigned int v15; // ecx
+  __int64 v16; // rdx
+  __int64 v17; // rcx
   __int64 UserSessionState; // rax
   char Base[80]; // [rsp+70h] [rbp-98h] BYREF
 
   v8 = 0;
-  v10 = a3;
   v12 = a1;
   if ( a1 )
   {
@@ -88,7 +83,7 @@ __int64 __fastcall PostEventMessageEx(
   }
   else
   {
-    v13 = (char *)(W32GetUserSessionState(0LL, a2, a3, a4) + 43624);
+    v13 = (char *)(W32GetUserSessionState(0LL, a2) + 43624);
   }
   DomainShared<DLT_THREADINFO,DLT_QUEUE>::DomainExclusive<>::ObjectLock<tagObjLock,tagObjLock>::ObjectLock<tagObjLock,tagObjLock>(
     Base,
@@ -97,32 +92,32 @@ __int64 __fastcall PostEventMessageEx(
   if ( !v12
     || (_InterlockedCompareExchange((volatile signed __int32 *)v12 + 130, 0, 0) & 1) == 0
     && ((vAdjustDelegatePriority(v12), !(unsigned __int8)tagPROCESSINFO::SyncAndTestFreeze(*((_QWORD *)v12 + 57)))
-     || (unsigned int)ProcessSuspendedEventMessage((__int64)v12, v10, (HWND *)a4, a5, a6, a7)) )
+     || (unsigned int)ProcessSuspendedEventMessage((__int64)v12, a3, (HWND *)a4, a5, a6, a7)) )
   {
-    v15 = AllocQEntryEx((__int64)a2 + 40, 0LL, 1LL, v14);
-    if ( v15 )
+    v14 = AllocQEntryEx((__int64)a2 + 40, 0LL, 1);
+    if ( v14 )
     {
       if ( a4 )
       {
-        v16 = *(_DWORD *)(*((_QWORD *)a4 + 5) + 288LL);
+        v15 = *(_DWORD *)(*((_QWORD *)a4 + 5) + 288LL);
       }
       else
       {
-        v16 = *(_DWORD *)(*(_QWORD *)(PtiKbdFromQ((__int64)a2) + 456) + 268LL);
+        v15 = *(_DWORD *)(*(_QWORD *)(PtiKbdFromQ((__int64)a2) + 456) + 268LL);
       }
-      StoreQMessage((ULONG64)v15, a4, a5, a6, a7, 0, 0LL, v10, 0LL, 0, a8, v16, 0LL, 0LL);
-      *((_QWORD *)v15 + 13) = v12;
-      if ( v10 == 20 )
+      StoreQMessage((ULONG64)v14, a4, a5, a6, a7, 0, 0LL, a3, 0LL, 0, a8, v15, 0LL, 0LL);
+      *((_QWORD *)v14 + 13) = v12;
+      if ( a3 == 20 )
       {
-        UserSessionState = W32GetUserSessionState(v18, v17, v19, v20);
-        CTouchProcessor::ReferenceMsgDataExternal(*(_QWORD *)(UserSessionState + 3248), a7, 3LL, (__int64)v15);
+        UserSessionState = W32GetUserSessionState(v17, v16);
+        CTouchProcessor::ReferenceMsgDataExternal(*(_QWORD *)(UserSessionState + 3248), a7, 3LL, (__int64)v14);
       }
       if ( !v12 )
       {
-        SetWakeBit(*((_QWORD *)a2 + 14), 8256LL, v19, v20);
+        SetWakeBit(*((_QWORD *)a2 + 14), 8256LL);
         v12 = (struct tagTHREADINFO *)*((_QWORD *)a2 + 15);
       }
-      SetWakeBit((__int64)v12, 8256LL, v19, v20);
+      SetWakeBit((__int64)v12, 8256LL);
       v8 = 1;
     }
   }

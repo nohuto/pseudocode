@@ -111,7 +111,7 @@ LABEL_12:
             v14 = (unsigned __int64)NextNonGapPfnPage;
             v15 = (_QWORD *)(48 * ((unsigned __int64)(NextNonGapPfnPage + 0x44000000000LL) / 0x30) - 0x220000000000LL);
             if ( v15 != NextNonGapPfnPage
-              && MmIsAddressValidEx((__int64)v15, 0LL)
+              && MmIsAddressValidEx((__int64)v15)
               && RtlCompareMemoryUlong(v15, 0x30uLL, 0) != 48 )
             {
               v14 = (unsigned __int64)(NextNonGapPfnPage + 512);
@@ -119,7 +119,7 @@ LABEL_12:
             v16 = (unsigned __int64)NextNonGapPfnPage + (v13 & 0xFFFFFFFFFFFFF000uLL);
             v17 = (void *)(48 * ((v16 + 0x220000000000LL) / 0x30) - 0x220000000000LL);
             if ( v17 != (void *)v16
-              && MmIsAddressValidEx((__int64)v17 + 48, 0LL)
+              && MmIsAddressValidEx((__int64)v17 + 48)
               && RtlCompareMemoryUlong(v17, 0x30uLL, 0) != 48 )
             {
               v16 -= 4096LL;

@@ -16,28 +16,25 @@ __int64 __fastcall std::regex_replace<std::regex_traits<unsigned short>,unsigned
         __int64 a2,
         __int64 *a3)
 {
-  __int64 v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  unsigned __int16 *v9; // rax
-  unsigned __int16 *v10; // r9
-  __int64 v12; // [rsp+50h] [rbp-38h] BYREF
-  _BYTE v13[32]; // [rsp+58h] [rbp-30h] BYREF
+  unsigned __int16 *v6; // rax
+  unsigned __int16 *v7; // r9
+  __int64 v9; // [rsp+50h] [rbp-38h] BYREF
+  _BYTE v10[32]; // [rsp+58h] [rbp-30h] BYREF
 
   *(_OWORD *)a1 = 0LL;
   *(_QWORD *)(a1 + 16) = 0LL;
   *(_QWORD *)(a1 + 24) = 7LL;
   *(_WORD *)a1 = 0;
-  std::wstring::wstring((__int64)v13, L".*");
-  v6 = std::wstring::c_str(a2);
-  v9 = (unsigned __int16 *)std::wstring::c_str(a2, v7, v8, v6 + 2LL * *(_QWORD *)(a2 + 16));
+  std::wstring::wstring((__int64)v10, L".*");
+  std::wstring::c_str(a2);
+  v6 = (unsigned __int16 *)std::wstring::c_str(a2);
   std::regex_replace<std::back_insert_iterator<std::wstring>,std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::regex_traits<unsigned short>,unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(
-    &v12,
+    &v9,
     a1,
-    v9,
-    v10,
+    v6,
+    v7,
     a3,
-    (__int64)v13);
-  std::wstring::_Tidy_deallocate((__int64)v13);
+    (__int64)v10);
+  std::wstring::_Tidy_deallocate((__int64)v10);
   return a1;
 }

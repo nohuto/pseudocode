@@ -157,7 +157,7 @@ __int64 __fastcall ParseSuperName(__int64 a1, __int64 a2, char a3, __int64 a4)
             ConPrintf("Arg%d", v78);
           }
           *(_WORD *)(a2 + 2) = 129;
-          *(_QWORD *)(a2 + 16) = GetBaseData(*(_QWORD *)(*(_QWORD *)(a1 + 96) + 64LL) + 40 * v78, 5 * v78);
+          *(_QWORD *)(a2 + 16) = GetBaseData(*(_QWORD *)(*(_QWORD *)(a1 + 96) + 64LL) + 40 * v78);
         }
         return v5;
       }

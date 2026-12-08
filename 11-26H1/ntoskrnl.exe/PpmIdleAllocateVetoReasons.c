@@ -76,7 +76,7 @@ __int64 __fastcall PpmIdleAllocateVetoReasons(_DWORD *a1)
         v16 = 0;
         for ( PpmIdleVetoList = v7; v16 < *(_DWORD *)PpmPlatformStates; ++v16 )
         {
-          PpmIdleInstallNewVetoList(448LL * v16 + v15 + 64, v4, &Pool2[64 * (unsigned __int64)(v16 * v4)], 448LL * v16);
+          PpmIdleInstallNewVetoList(448LL * v16 + v15 + 64, v4, &Pool2[64 * (unsigned __int64)(v16 * v4)]);
           v15 = PpmPlatformStates;
         }
         ExFreePoolWithTag(v3, 'iMPP');

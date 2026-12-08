@@ -37,7 +37,7 @@ void __fastcall VfCheckPoolType(int a1, ULONG_PTR a2, unsigned int a3)
     VfReportIssueWithOptions(0xC4u, 0x2000uLL, a2, v5, v4, byte_140C0DDB0);
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(a2, 280LL);
+      ViTargetIncrementCounter(a2, 0x118u);
     }
     _InterlockedIncrement(&dword_140C139B8);
   }

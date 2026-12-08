@@ -12,15 +12,13 @@ struct tagWND *__fastcall TopLevelSpeedHitTest(struct tagDESKTOP *a1, struct tag
 {
   _QWORD *v3; // r10
   __int64 v4; // rdi
-  __int64 v6; // r9
   struct tagWND *i; // rbx
 
   v3 = (_QWORD *)*((_QWORD *)a1 + 1);
   v4 = 0LL;
-  v6 = *(unsigned int *)(*v3 + 64LL);
-  if ( (v6 & 1) != 0 )
+  if ( (*(_DWORD *)(*v3 + 64LL) & 1) != 0 )
   {
-    return DCETopLevelSpeedHitTest(a1, a2, a3, v6);
+    return DCETopLevelSpeedHitTest(a1, a2, a3);
   }
   for ( i = *(struct tagWND **)(v3[3] + 112LL); i; i = (struct tagWND *)*((_QWORD *)i + 11) )
   {

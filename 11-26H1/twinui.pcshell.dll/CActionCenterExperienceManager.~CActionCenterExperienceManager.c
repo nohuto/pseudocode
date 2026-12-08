@@ -19,10 +19,9 @@
 
 void __fastcall CActionCenterExperienceManager::~CActionCenterExperienceManager(CActionCenterExperienceManager *this)
 {
-  __int64 v2; // rdx
-  _TP_TIMER *v3; // rcx
-  struct wil::details::wnf_subscription_state_base *v4; // rdx
-  wil::details *v5; // rcx
+  _TP_TIMER *v2; // rcx
+  struct wil::details::wnf_subscription_state_base *v3; // rdx
+  wil::details *v4; // rcx
 
   *(_QWORD *)this = &CActionCenterExperienceManager::`vftable'{for `IInspectable'};
   *((_QWORD *)this + 1) = &CActionCenterExperienceManager::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,ILightDismissNotification,IWeakReferenceSource,Windows::Internal::Shell::Experience::IBaseExperienceManager,Windows::Internal::Shell::Experience::IActionCenterExperienceManager,IEdgeUiInvocation,IEdgeUiTouchInvocation,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,IImmersiveMonitorNotification,Windows::Foundation::IClosable,IInputHostLayoutChanges>'};
@@ -43,14 +42,12 @@ void __fastcall CActionCenterExperienceManager::~CActionCenterExperienceManager(
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((CActionCenterExperienceManager *)((char *)this + 816));
   Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<IInspectable *,Windows::Internal::ComposableShell::ITopLevelViewEventArgs *>,Microsoft::WRL::InvokeModeOptions<2>>::~EventSource<Windows::Foundation::ITypedEventHandler<IInspectable *,Windows::Internal::ComposableShell::ITopLevelViewEventArgs *>,Microsoft::WRL::InvokeModeOptions<2>>((volatile signed __int32 **)this + 99);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((CActionCenterExperienceManager *)((char *)this + 784));
-  winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::~event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>(
-    (__int64 *)this + 89,
-    v2);
+  winrt::event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>::~event_revoker<winrt::WindowsUdk::UI::Shell::IViewCoordinator>((__int64 *)this + 89);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 87);
-  v3 = (_TP_TIMER *)*((_QWORD *)this + 79);
-  if ( v3 )
+  v2 = (_TP_TIMER *)*((_QWORD *)this + 79);
+  if ( v2 )
   {
-    wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(v3);
+    wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(v2);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 78);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 77);
@@ -63,10 +60,10 @@ void __fastcall CActionCenterExperienceManager::~CActionCenterExperienceManager(
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 52);
   WindowsDeleteString(*((HSTRING *)this + 49));
   *((_QWORD *)this + 49) = 0LL;
-  v5 = (wil::details *)*((_QWORD *)this + 48);
-  if ( v5 )
+  v4 = (wil::details *)*((_QWORD *)this + 48);
+  if ( v4 )
   {
-    wil::details::delete_wnf_subscription_state(v5, v4);
+    wil::details::delete_wnf_subscription_state(v4, v3);
   }
   Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackage>::~ComPtr<Windows::Internal::StateRepository::IPackage>((__int64 *)this + 45);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((CActionCenterExperienceManager *)((char *)this + 352));

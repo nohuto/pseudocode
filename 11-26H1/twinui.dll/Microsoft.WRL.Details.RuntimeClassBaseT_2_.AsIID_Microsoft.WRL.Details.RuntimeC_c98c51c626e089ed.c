@@ -26,7 +26,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   _DWORD *v12; // r10
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352) )
     {
@@ -35,8 +35,8 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     }
     else
     {
-      if ( InlineIsEqualGUID(v6, &GUID_7e567aed_92f2_4ad4_be89_4be989ec6cef, v7, v8 + 24)
-        || InlineIsEqualGUID(v10, &GUID_dbe2131e_3ade_4b92_93aa_b54f672ab7a3, v7, v11 + 8) )
+      if ( InlineIsEqualGUID(v6, &GUID_7e567aed_92f2_4ad4_be89_4be989ec6cef)
+        || InlineIsEqualGUID(v10, &GUID_dbe2131e_3ade_4b92_93aa_b54f672ab7a3) )
       {
         *v7 = v11;
         CanCastTo = 0;
@@ -45,8 +45,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ITouchEdgeGripperEventHandler>::CanCastTo(
                       v11 + 8,
-                      v12,
-                      (__int64)v7);
+                      v12);
       }
       if ( CanCastTo < 0 )
       {

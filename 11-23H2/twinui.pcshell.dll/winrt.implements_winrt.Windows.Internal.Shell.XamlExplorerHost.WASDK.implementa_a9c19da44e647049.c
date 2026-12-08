@@ -8,33 +8,30 @@
 
 __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::XamlApplication_WASDK,winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider,winrt::composing,winrt::Microsoft::UI::Xaml::IApplicationOverrides>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
-  _QWORD *v5; // rcx
-  __int64 v6; // r8
-  __int64 v8; // rax
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  _QWORD *v4; // rcx
+  __int64 v5; // r8
+  __int64 v7; // rax
 
   if ( winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::IXamlApplication_WASDK>,
-         a3,
-         a1) )
+         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::IXamlApplication_WASDK>) )
   {
-    v8 = v4 + 24;
-    return v8 & -(__int64)(v4 != 0);
+    v7 = v3 + 24;
+    return v7 & -(__int64)(v3 != 0);
   }
-  if ( winrt::operator==(v3, winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider>, 0LL) )
+  if ( winrt::operator==(v2, winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider>) )
   {
-    v8 = v4 + 32;
-    return v8 & -(__int64)(v4 != 0);
+    v7 = v3 + 32;
+    return v7 & -(__int64)(v3 != 0);
   }
-  if ( winrt::operator==(v5, winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IApplicationOverrides>) )
+  if ( winrt::operator==(v4, winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IApplicationOverrides>) )
   {
-    v8 = v4 + 40;
-    return v8 & -(__int64)(v4 != 0);
+    v7 = v3 + 40;
+    return v7 & -(__int64)(v3 != 0);
   }
-  return v6;
+  return v5;
 }

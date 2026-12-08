@@ -16,33 +16,31 @@ __int64 __fastcall QuietHoursService::UnsubscribeFromOneMonitorEvents(
 {
   int v3; // eax
   unsigned int v4; // ebx
-  __int64 v6; // r8
-  _QWORD *v7; // rax
-  __int64 v8; // rcx
+  _QWORD *v6; // rax
+  __int64 v7; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v10; // [rsp+38h] [rbp+10h] BYREF
-  __int64 v11; // [rsp+40h] [rbp+18h] BYREF
-  __int64 v12; // [rsp+48h] [rbp+20h] BYREF
+  int v9; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v10; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v11; // [rsp+48h] [rbp+20h] BYREF
 
-  v10 = 0;
-  v3 = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *, int *))(*(_QWORD *)a2 + 24LL))(a2, &v10);
+  v9 = 0;
+  v3 = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *, int *))(*(_QWORD *)a2 + 24LL))(a2, &v9);
   v4 = v3;
   if ( v3 >= 0 )
   {
     std::_Tree<std::_Tmap_traits<unsigned long,Microsoft::WRL::ComPtr<IHostedApplication>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IHostedApplication>>>,0>>::find(
       (__int64 *)this + 50,
-      (__int64)&v11,
-      &v10);
-    v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+      (__int64)&v10,
+      &v9);
+    v6 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
            (_QWORD *)this + 50,
-           &v12,
-           v6);
-    if ( v11 != *v7 )
+           &v11);
+    if ( v10 != *v6 )
     {
       std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::erase<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>>>,0>(
-        v8,
-        &v11,
-        v11);
+        v7,
+        &v10,
+        v10);
     }
     return 0LL;
   }

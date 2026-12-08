@@ -129,7 +129,7 @@ __int64 __fastcall KiDeferredReadySingleThread(struct _KPRCB *a1, __int64 a2, __
   __int64 *v46; // rcx
   __int64 v47; // rdi
   unsigned __int16 *v48; // r10
-  __int64 v49; // r8
+  unsigned int v49; // r8d
   unsigned __int16 v50; // r11
   unsigned __int64 *v51; // r9
   __int64 v52; // rdi
@@ -216,7 +216,7 @@ __int64 __fastcall KiDeferredReadySingleThread(struct _KPRCB *a1, __int64 a2, __
   unsigned int v133; // r14d
   _QWORD *v134; // rcx
   _QWORD *v135; // r12
-  __int64 v136; // r8
+  unsigned __int8 v136; // r8
   char v137; // r14
   char v138; // r15
   unsigned int i; // edi
@@ -562,7 +562,7 @@ LABEL_89:
     goto LABEL_240;
   }
   v48 = *(unsigned __int16 **)(v5 + 576);
-  LODWORD(v49) = 0;
+  v49 = 0;
   v50 = *v48;
   if ( !*v48 )
   {
@@ -573,19 +573,18 @@ LABEL_89:
   do
   {
     v53 = *v51++;
-    v49 = ((unsigned int)((0x101010101010101LL
+    v49 += (unsigned int)((0x101010101010101LL
                          * ((((v53 - ((v53 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
                            + (((v53 - ((v53 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)
                            + ((((v53 - ((v53 >> 1) & 0x5555555555555555LL)) & 0x3333333333333333LL)
-                             + (((v53 - ((v53 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)) >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 32) >> 24)
-        + (unsigned int)v49;
+                             + (((v53 - ((v53 >> 1) & 0x5555555555555555LL)) >> 2) & 0x3333333333333333LL)) >> 4)) & 0xF0F0F0F0F0F0F0FLL)) >> 32) >> 24;
     --v52;
   }
   while ( v52 );
   v5 = v160;
   v41 = 0;
   v6 = v159;
-  if ( (unsigned int)v49 > 1 )
+  if ( v49 > 1 )
   {
     if ( *(_BYTE *)(v160 + 125) )
     {
@@ -605,7 +604,7 @@ LABEL_89:
     }
     else
     {
-      if ( KiPerfIsoEnabled && KiIsThreadRankBiased(v160, v159, v49, (__int64)v51) )
+      if ( KiPerfIsoEnabled && KiIsThreadRankBiased(v160, v159) )
       {
         v41 = !v40;
       }
@@ -1035,7 +1034,7 @@ LABEL_265:
     {
       KiSearchForNewThreadsForRescheduleContext((unsigned __int8 *)v176, (__int64)v135);
     }
-    v136 = LOBYTE(v176[0]);
+    v136 = v176[0];
     v137 = 0;
     v138 = 0;
     if ( (WORD2(PerfGlobalGroupMask[0]) & 0x200) != 0 )
@@ -1045,7 +1044,7 @@ LABEL_265:
     for ( i = 0; i < LOBYTE(v176[0]); ++i )
     {
       v140 = KiCommitRescheduleContextEntry((__int64)&v176[5 * i + 2], v6, v138, v135);
-      v136 = LOBYTE(v176[0]);
+      v136 = v176[0];
       v137 |= v140;
     }
     if ( LODWORD(v176[1]) == 1 )
@@ -1084,21 +1083,21 @@ LABEL_265:
       _InterlockedAnd64((volatile signed __int64 *)(v143[--v145] + 48), 0LL);
     }
     while ( v145 );
-    v136 = LOBYTE(v176[0]);
+    v136 = v176[0];
 LABEL_284:
     result = 0LL;
     *(_QWORD *)&v175 = 0LL;
     *(_QWORD *)(v5 + 64) = 0LL;
     if ( v137 )
     {
-      result = (unsigned __int8)v136;
-      if ( (_BYTE)v136 )
+      result = v136;
+      if ( v136 )
       {
         v146 = &v176[2];
-        v147 = (unsigned __int8)v136;
+        v147 = v136;
         do
         {
-          result = KiCompleteRescheduleContextEntry((__int64)v146, (__int64)v6, v136);
+          result = KiCompleteRescheduleContextEntry((__int64)v146, (__int64)v6);
           v146 += 5;
           --v147;
         }

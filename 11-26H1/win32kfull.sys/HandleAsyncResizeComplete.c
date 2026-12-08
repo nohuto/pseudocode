@@ -16,7 +16,7 @@ __int64 __fastcall HandleAsyncResizeComplete(__int64 a1)
   v2 = *(_QWORD *)(result + 704);
   if ( v2 && *(_QWORD *)(v2 + 16) == a1 )
   {
-    FindTimer(a1, 65522LL, 2LL, 1LL, 0LL);
+    FindTimer(a1, 65522LL, 2u, 1, 0LL);
     result = *(_DWORD *)(v2 + 200) & 0x2008000;
     if ( (_DWORD)result == 33587200 )
     {

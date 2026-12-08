@@ -17,10 +17,10 @@ bool TcpMppEvaluateFootprint()
   __int64 v3; // r13
   __int64 v4; // r15
   ULONG ActiveProcessorCount; // eax
-  __int64 v6; // r8
-  __int64 v7; // rdx
-  char v8; // si
-  int *v9; // rcx
+  char v6; // si
+  __int64 v7; // r8
+  int *v8; // rcx
+  __int64 v9; // r8
   int *v10; // rcx
   __int64 v11; // r9
   __int64 v12; // r8
@@ -39,25 +39,24 @@ bool TcpMppEvaluateFootprint()
   v3 = InetFindAndReferenceAf((__int64)&TcpInetTransport, 2u);
   v4 = InetFindAndReferenceAf((__int64)&TcpInetTransport, 0x17u);
   ActiveProcessorCount = KeQueryActiveProcessorCountEx(0xFFFFu);
-  v7 = ActiveProcessorCount;
-  v8 = 1;
+  v6 = 1;
   if ( v3 && ActiveProcessorCount )
   {
-    v6 = ActiveProcessorCount;
-    v9 = (int *)(*(_QWORD *)(v3 + 128) + 16LL);
+    v7 = ActiveProcessorCount;
+    v8 = (int *)(*(_QWORD *)(v3 + 128) + 16LL);
     do
     {
-      v0 += *((_QWORD *)v9 + 7);
-      v2 += *v9;
-      v1 += *((_QWORD *)v9 + 8);
-      v9 += 48;
-      --v6;
+      v0 += *((_QWORD *)v8 + 7);
+      v2 += *v8;
+      v1 += *((_QWORD *)v8 + 8);
+      v8 += 48;
+      --v7;
     }
-    while ( v6 );
+    while ( v7 );
   }
   if ( v4 && ActiveProcessorCount )
   {
-    v6 = ActiveProcessorCount;
+    v9 = ActiveProcessorCount;
     v10 = (int *)(*(_QWORD *)(v4 + 128) + 16LL);
     do
     {
@@ -65,17 +64,17 @@ bool TcpMppEvaluateFootprint()
       v2 += *v10;
       v1 += *((_QWORD *)v10 + 8);
       v10 += 48;
-      --v6;
+      --v9;
     }
-    while ( v6 );
+    while ( v9 );
   }
   if ( v3 )
   {
-    InetDereferenceAf(v3, ActiveProcessorCount, v6);
+    InetDereferenceAf(v3);
   }
   if ( v4 )
   {
-    InetDereferenceAf(v4, v7, v6);
+    InetDereferenceAf(v4);
   }
   v11 = 1216 * v2;
   v12 = (unsigned int)_InterlockedExchangeAdd(&dword_1C0221968, 0);
@@ -113,5 +112,5 @@ bool TcpMppEvaluateFootprint()
     }
     return v17 > (unsigned int)v19;
   }
-  return v8;
+  return v6;
 }

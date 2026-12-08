@@ -17,8 +17,7 @@ __int64 __fastcall SystemSettings::PenSettings::CDevicesPenEnablePenWorkspaceApp
   int v3; // eax
   unsigned int v4; // ebx
   wil::TraceLoggingProvider *v6; // rax
-  __int64 v7; // r8
-  PenSettingsTelemetry *v8; // rcx
+  PenSettingsTelemetry *v7; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   v3 = SystemSettings::DataModel::CRegBoolSetting::SetValue(this, a2);
@@ -26,10 +25,10 @@ __int64 __fastcall SystemSettings::PenSettings::CDevicesPenEnablePenWorkspaceApp
   if ( v3 >= 0 )
   {
     v6 = PenSettingsTelemetry::Instance();
-    if ( wil::TraceLoggingProvider::IsEnabled_(v6, 0, v7) )
+    if ( wil::TraceLoggingProvider::IsEnabled_(v6, 0) )
     {
       PenSettingsTelemetry::Instance();
-      PenSettingsTelemetry::ShowRecommendedAppsSettingChanged_(v8, a2);
+      PenSettingsTelemetry::ShowRecommendedAppsSettingChanged_(v7, a2);
     }
     return 0LL;
   }

@@ -21,7 +21,6 @@
 
 __int64 __fastcall NtHWCursorUpdatePointer(ULONG64 a1, ULONG64 a2)
 {
-  ULONG64 v3; // rbx
   __int64 v4; // rcx
   __int64 v6; // rax
   __int64 v7; // rcx
@@ -68,21 +67,20 @@ __int64 __fastcall NtHWCursorUpdatePointer(ULONG64 a1, ULONG64 a2)
   __int64 v48; // [rsp+160h] [rbp-48h]
   _QWORD v49[2]; // [rsp+168h] [rbp-40h] BYREF
 
-  v3 = a1;
-  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
-  if ( !v3 )
+  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
+  if ( !a1 )
   {
     UserSessionSwitchLeaveCrit(v4);
     return 3221225485LL;
   }
   v47 = 0LL;
   v48 = 0LL;
-  if ( v3 >= MmUserProbeAddress )
+  if ( a1 >= MmUserProbeAddress )
   {
-    v3 = MmUserProbeAddress;
+    a1 = MmUserProbeAddress;
   }
-  v47 = *(_OWORD *)v3;
-  v48 = *(_QWORD *)(v3 + 16);
+  v47 = *(_OWORD *)a1;
+  v48 = *(_QWORD *)(a1 + 16);
   v49[0] = *((_QWORD *)&v47 + 1);
   v49[1] = v48 & 0x1FFFFFFFFLL;
   if ( a2 )

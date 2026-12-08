@@ -10,128 +10,115 @@
 
 void __fastcall PreventInterMonitorBlts(struct tagCVR *a1)
 {
-  __int64 v2; // r8
-  __int64 v3; // r9
-  __int64 v4; // rcx
-  __int64 v5; // rdx
+  __int64 v2; // rcx
+  __int64 v3; // rdx
   __int64 i; // r14
-  RECT v7; // xmm0
-  __int64 v8; // rax
-  int v9; // eax
-  int v10; // ecx
-  __int64 v11; // rbx
-  __int64 v12; // rdi
-  unsigned int v13; // r13d
-  unsigned int v14; // r15d
-  unsigned int v15; // r12d
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // rax
-  __int64 v21; // rbx
+  RECT v5; // xmm0
+  __int64 v6; // rax
+  int v7; // eax
+  int v8; // ecx
+  __int64 v9; // rbx
+  __int64 v10; // rdi
+  unsigned int v11; // r13d
+  unsigned int v12; // r15d
+  unsigned int v13; // r12d
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // rax
+  __int64 v18; // rbx
   __int64 UserSessionState; // rax
+  __int64 v20; // rdx
+  __int64 v21; // rcx
+  __int64 v22; // rax
   __int64 v23; // rdx
   __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  __int64 v27; // rax
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // r8
-  __int64 v31; // r9
-  __int64 v32; // rdi
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  __int64 v35; // r8
-  __int64 v36; // r9
-  __int64 v37; // rbx
-  __int64 v38; // rdx
-  __int64 v39; // rcx
-  __int64 v40; // r8
-  __int64 v41; // r9
-  __int64 v42; // rax
-  __int64 v43; // rdx
-  __int64 v44; // rcx
-  __int64 v45; // r8
-  __int64 v46; // r9
-  __int64 v47; // rax
-  __int64 v48; // [rsp+28h] [rbp-39h]
-  __int64 v49; // [rsp+28h] [rbp-39h]
-  RECT v50; // [rsp+38h] [rbp-29h] BYREF
-  tagRECT v51; // [rsp+48h] [rbp-19h] BYREF
+  __int64 v25; // rdi
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  __int64 v28; // rbx
+  __int64 v29; // rdx
+  __int64 v30; // rcx
+  __int64 v31; // rax
+  __int64 v32; // rdx
+  __int64 v33; // rcx
+  __int64 v34; // rax
+  __int64 v35; // [rsp+28h] [rbp-39h]
+  __int64 v36; // [rsp+28h] [rbp-39h]
+  RECT v37; // [rsp+38h] [rbp-29h] BYREF
+  tagRECT v38; // [rsp+48h] [rbp-19h] BYREF
   RECT rcSrc1; // [rsp+58h] [rbp-9h] BYREF
   tagRECT rcDst; // [rsp+68h] [rbp+7h] BYREF
   RECT rcSrc2; // [rsp+78h] [rbp+17h] BYREF
-  __m128i v55; // [rsp+88h] [rbp+27h] BYREF
+  __m128i v42; // [rsp+88h] [rbp+27h] BYREF
 
-  v50 = 0LL;
+  v37 = 0LL;
   rcDst = 0LL;
-  v51 = 0LL;
+  v38 = 0LL;
   if ( !IsRectEmptyInl((const struct tagRECT *)((char *)a1 + 56)) )
   {
-    v4 = *((unsigned int *)a1 + 18);
-    v5 = *((unsigned int *)a1 + 19);
-    rcSrc1.left = *((_DWORD *)a1 + 14) - v4;
-    rcSrc1.right = *((_DWORD *)a1 + 16) - v4;
-    rcSrc1.top = *((_DWORD *)a1 + 15) - v5;
-    rcSrc1.bottom = *((_DWORD *)a1 + 17) - v5;
-    for ( i = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v4, v5, v2, v3) + 58104) + 104LL); i; i = *(_QWORD *)(i + 56) )
+    v2 = *((unsigned int *)a1 + 18);
+    v3 = *((unsigned int *)a1 + 19);
+    rcSrc1.left = *((_DWORD *)a1 + 14) - v2;
+    rcSrc1.right = *((_DWORD *)a1 + 16) - v2;
+    rcSrc1.top = *((_DWORD *)a1 + 15) - v3;
+    rcSrc1.bottom = *((_DWORD *)a1 + 17) - v3;
+    for ( i = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v2, v3) + 58104) + 104LL); i; i = *(_QWORD *)(i + 56) )
     {
-      v7 = (RECT)*GetMonitorRect(&v55, i);
-      v8 = *(_QWORD *)(i + 40);
-      rcSrc2 = v7;
-      if ( (*(_DWORD *)(v8 + 24) & 1) != 0 && IntersectRect(&rcDst, &rcSrc1, &rcSrc2) )
+      v5 = (RECT)*GetMonitorRect(&v42, i);
+      v6 = *(_QWORD *)(i + 40);
+      rcSrc2 = v5;
+      if ( (*(_DWORD *)(v6 + 24) & 1) != 0 && IntersectRect(&rcDst, &rcSrc1, &rcSrc2) )
       {
-        v9 = *((_DWORD *)a1 + 18);
-        v10 = *((_DWORD *)a1 + 19);
-        v11 = *(_QWORD *)&rcDst.left;
-        v12 = *(_QWORD *)&rcDst.right;
-        v13 = v10 + rcDst.top;
-        v14 = v9 + rcDst.left;
-        v50.top = v10 + rcDst.top;
-        v15 = v9 + rcDst.right;
-        v50.left = v9 + rcDst.left;
-        v50.right = v9 + rcDst.right;
-        v50.bottom = v10 + rcDst.bottom;
-        IntersectRect(&v51, &v50, &rcSrc2);
-        v20 = *(_QWORD *)&v51.left - *(_QWORD *)&v50.left;
-        if ( *(_QWORD *)&v51.left == *(_QWORD *)&v50.left )
+        v7 = *((_DWORD *)a1 + 18);
+        v8 = *((_DWORD *)a1 + 19);
+        v9 = *(_QWORD *)&rcDst.left;
+        v10 = *(_QWORD *)&rcDst.right;
+        v11 = v8 + rcDst.top;
+        v12 = v7 + rcDst.left;
+        v37.top = v8 + rcDst.top;
+        v13 = v7 + rcDst.right;
+        v37.left = v7 + rcDst.left;
+        v37.right = v7 + rcDst.right;
+        v37.bottom = v8 + rcDst.bottom;
+        IntersectRect(&v38, &v37, &rcSrc2);
+        v17 = *(_QWORD *)&v38.left - *(_QWORD *)&v37.left;
+        if ( *(_QWORD *)&v38.left == *(_QWORD *)&v37.left )
         {
-          v20 = *(_QWORD *)&v51.right - *(_QWORD *)&v50.right;
+          v17 = *(_QWORD *)&v38.right - *(_QWORD *)&v37.right;
         }
-        if ( v20 )
+        if ( v17 )
         {
           if ( !*((_QWORD *)a1 + 15) )
           {
-            *((_QWORD *)a1 + 15) = CreateEmptyRgn(v17, v16, v18);
+            *((_QWORD *)a1 + 15) = CreateEmptyRgn(v15, v14, v16);
           }
-          UserSessionState = W32GetUserSessionState(v17, v16, v18, v19);
-          LODWORD(v48) = v50.bottom;
-          GreSetRectRgn(*(_QWORD *)(UserSessionState + 64496), v14, v13, v15, v48);
-          v27 = W32GetUserSessionState(v24, v23, v25, v26);
-          LODWORD(v49) = v51.bottom;
+          UserSessionState = W32GetUserSessionState(v15, v14);
+          LODWORD(v35) = v37.bottom;
+          GreSetRectRgn(*(_QWORD *)(UserSessionState + 64496), v12, v11, v13, v35);
+          v22 = W32GetUserSessionState(v21, v20);
+          LODWORD(v36) = v38.bottom;
           GreSetRectRgn(
-            *(_QWORD *)(v27 + 44224),
-            (unsigned int)v51.left,
-            (unsigned int)v51.top,
-            (unsigned int)v51.right,
-            v49);
-          v32 = *(_QWORD *)(W32GetUserSessionState(v29, v28, v30, v31) + 44224);
-          v37 = *(_QWORD *)(W32GetUserSessionState(v34, v33, v35, v36) + 64496);
-          v42 = W32GetUserSessionState(v39, v38, v40, v41);
-          GreCombineRgn(*(_QWORD *)(v42 + 64496), v37, v32, 4LL);
-          v47 = W32GetUserSessionState(v44, v43, v45, v46);
-          GreCombineRgn(*((_QWORD *)a1 + 15), *((_QWORD *)a1 + 15), *(_QWORD *)(v47 + 64496), 2LL);
+            *(_QWORD *)(v22 + 44224),
+            (unsigned int)v38.left,
+            (unsigned int)v38.top,
+            (unsigned int)v38.right,
+            v36);
+          v25 = *(_QWORD *)(W32GetUserSessionState(v24, v23) + 44224);
+          v28 = *(_QWORD *)(W32GetUserSessionState(v27, v26) + 64496);
+          v31 = W32GetUserSessionState(v30, v29);
+          GreCombineRgn(*(_QWORD *)(v31 + 64496), v28, v25, 4LL);
+          v34 = W32GetUserSessionState(v33, v32);
+          GreCombineRgn(*((_QWORD *)a1 + 15), *((_QWORD *)a1 + 15), *(_QWORD *)(v34 + 64496), 2LL);
         }
         else
         {
-          v21 = v11 - *(_QWORD *)&rcSrc1.left;
-          if ( !v21 )
+          v18 = v9 - *(_QWORD *)&rcSrc1.left;
+          if ( !v18 )
           {
-            v21 = v12 - *(_QWORD *)&rcSrc1.right;
+            v18 = v10 - *(_QWORD *)&rcSrc1.right;
           }
-          if ( !v21 )
+          if ( !v18 )
           {
             return;
           }

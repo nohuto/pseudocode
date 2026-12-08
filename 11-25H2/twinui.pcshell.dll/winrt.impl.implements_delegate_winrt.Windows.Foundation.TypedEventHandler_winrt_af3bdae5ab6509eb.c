@@ -12,7 +12,7 @@ __int64 __fastcall winrt::impl::implements_delegate_winrt::Windows::Foundation::
 {
   __int64 result; // rax
 
-  result = winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 24);
+  result = winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   if ( *(_QWORD *)(a1 + 16) )
   {
     return winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)(a1 + 16));

@@ -31,42 +31,39 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CCustomAppToolColle
   HSTRING *v11; // r8
   int ResourceStringById; // eax
   unsigned int v13; // ebx
-  __int64 v14; // r8
-  __int64 v15; // rdi
-  HSTRING v16; // rbx
+  __int64 v14; // rdi
+  HSTRING v15; // rbx
   PCWSTR StringRawBuffer; // rax
-  __int64 v18; // rax
-  __int64 v19; // r8
-  __int64 v20; // rdi
-  PCWSTR v21; // rax
-  __int64 v22; // rax
-  __int64 v23; // r8
-  _QWORD *v24; // rax
+  __int64 v17; // rax
+  __int64 v18; // rdi
+  PCWSTR v19; // rax
+  __int64 v20; // rax
+  _QWORD *v21; // rax
   HSTRING string; // [rsp+20h] [rbp-1A8h] BYREF
-  _BYTE v26[16]; // [rsp+30h] [rbp-198h] BYREF
-  _BYTE v27[240]; // [rsp+40h] [rbp-188h] BYREF
-  _QWORD v28[4]; // [rsp+130h] [rbp-98h] BYREF
-  _QWORD v29[4]; // [rsp+150h] [rbp-78h] BYREF
-  _QWORD v30[4]; // [rsp+170h] [rbp-58h] BYREF
-  _QWORD v31[4]; // [rsp+190h] [rbp-38h] BYREF
+  _BYTE v23[16]; // [rsp+30h] [rbp-198h] BYREF
+  _BYTE v24[240]; // [rsp+40h] [rbp-188h] BYREF
+  _QWORD v25[4]; // [rsp+130h] [rbp-98h] BYREF
+  _QWORD v26[4]; // [rsp+150h] [rbp-78h] BYREF
+  _QWORD v27[4]; // [rsp+170h] [rbp-58h] BYREF
+  _QWORD v28[4]; // [rsp+190h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1C8h] [rbp+0h]
 
-  std::wstring::wstring(v30);
-  std::wstring::wstring(v29);
-  std::wstring::wstring(v28);
+  std::wstring::wstring(v27);
+  std::wstring::wstring(v26);
+  std::wstring::wstring(v25);
   ActionSummary = SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry::GetActionSummary(
                     a1 + 3,
-                    (__int64)v30);
+                    (__int64)v27);
   v5 = ActionSummary;
   if ( ActionSummary >= 0 )
   {
-    v7 = SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry::GetActionSummary(a1, (__int64)v29);
+    v7 = SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry::GetActionSummary(a1, (__int64)v26);
     v8 = v7;
     if ( v7 >= 0 )
     {
       v9 = SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry::GetActionSummary(
              a1 + 6,
-             (__int64)v28);
+             (__int64)v25);
       v10 = v9;
       if ( v9 >= 0 )
       {
@@ -79,25 +76,25 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CCustomAppToolColle
         v13 = ResourceStringById;
         if ( ResourceStringById >= 0 )
         {
-          std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>((__int64)v26);
-          v15 = std::operator<<<unsigned short>((__int64)v27, (__int64)v30, v14);
-          v16 = string;
+          std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>((__int64)v23);
+          v14 = std::operator<<<unsigned short>((__int64)v24, (__int64)v27);
+          v15 = string;
           StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-          v18 = std::operator<<<unsigned short,std::char_traits<unsigned short>>(v15, (__int64)StringRawBuffer);
-          v20 = std::operator<<<unsigned short>(v18, (__int64)v29, v19);
-          v21 = WindowsGetStringRawBuffer(v16, 0LL);
-          v22 = std::operator<<<unsigned short,std::char_traits<unsigned short>>(v20, (__int64)v21);
-          std::operator<<<unsigned short>(v22, (__int64)v28, v23);
-          v24 = std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::str(
-                  (__int64)v26,
-                  v31);
-          std::wstring::operator=(a2, (__int64)v24);
-          std::wstring::_Tidy_deallocate((__int64)v31);
-          std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v26);
-          WindowsDeleteString(v16);
+          v17 = std::operator<<<unsigned short,std::char_traits<unsigned short>>(v14, (__int64)StringRawBuffer);
+          v18 = std::operator<<<unsigned short>(v17, (__int64)v26);
+          v19 = WindowsGetStringRawBuffer(v15, 0LL);
+          v20 = std::operator<<<unsigned short,std::char_traits<unsigned short>>(v18, (__int64)v19);
+          std::operator<<<unsigned short>(v20, (__int64)v25);
+          v21 = std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::str(
+                  (__int64)v23,
+                  v28);
+          std::wstring::operator=(a2, (__int64)v21);
           std::wstring::_Tidy_deallocate((__int64)v28);
-          std::wstring::_Tidy_deallocate((__int64)v29);
-          std::wstring::_Tidy_deallocate((__int64)v30);
+          std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v23);
+          WindowsDeleteString(v15);
+          std::wstring::_Tidy_deallocate((__int64)v25);
+          std::wstring::_Tidy_deallocate((__int64)v26);
+          std::wstring::_Tidy_deallocate((__int64)v27);
           return 0LL;
         }
         else
@@ -109,9 +106,9 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CCustomAppToolColle
                      "collectionentry.cpp",
             (const char *)(unsigned int)ResourceStringById);
           WindowsDeleteString(string);
-          std::wstring::_Tidy_deallocate((__int64)v28);
-          std::wstring::_Tidy_deallocate((__int64)v29);
-          std::wstring::_Tidy_deallocate((__int64)v30);
+          std::wstring::_Tidy_deallocate((__int64)v25);
+          std::wstring::_Tidy_deallocate((__int64)v26);
+          std::wstring::_Tidy_deallocate((__int64)v27);
           return v13;
         }
       }
@@ -123,9 +120,9 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CCustomAppToolColle
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollercustomapptoolco"
                    "llectionentry.cpp",
           (const char *)(unsigned int)v9);
-        std::wstring::_Tidy_deallocate((__int64)v28);
-        std::wstring::_Tidy_deallocate((__int64)v29);
-        std::wstring::_Tidy_deallocate((__int64)v30);
+        std::wstring::_Tidy_deallocate((__int64)v25);
+        std::wstring::_Tidy_deallocate((__int64)v26);
+        std::wstring::_Tidy_deallocate((__int64)v27);
         return v10;
       }
     }
@@ -136,9 +133,9 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CCustomAppToolColle
         120LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollercustomapptoolcollectionentry.cpp",
         (const char *)(unsigned int)v7);
-      std::wstring::_Tidy_deallocate((__int64)v28);
-      std::wstring::_Tidy_deallocate((__int64)v29);
-      std::wstring::_Tidy_deallocate((__int64)v30);
+      std::wstring::_Tidy_deallocate((__int64)v25);
+      std::wstring::_Tidy_deallocate((__int64)v26);
+      std::wstring::_Tidy_deallocate((__int64)v27);
       return v8;
     }
   }
@@ -149,9 +146,9 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CCustomAppToolColle
       119LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollercustomapptoolcollectionentry.cpp",
       (const char *)(unsigned int)ActionSummary);
-    std::wstring::_Tidy_deallocate((__int64)v28);
-    std::wstring::_Tidy_deallocate((__int64)v29);
-    std::wstring::_Tidy_deallocate((__int64)v30);
+    std::wstring::_Tidy_deallocate((__int64)v25);
+    std::wstring::_Tidy_deallocate((__int64)v26);
+    std::wstring::_Tidy_deallocate((__int64)v27);
     return v5;
   }
 }

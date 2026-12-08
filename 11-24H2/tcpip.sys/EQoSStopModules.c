@@ -14,8 +14,6 @@
 
 NTSTATUS EQoSStopModules()
 {
-  __int64 v0; // rcx
-
   if ( qword_14022D8B8 )
   {
     CmUnregisterMachineHiveLoadedNotification();
@@ -34,7 +32,7 @@ NTSTATUS EQoSStopModules()
   PcwUnregister(PolicyCounterSet);
   EQoSPrepareForShutdown();
   EQoSStopUnifiedProvider();
-  EQoSCleanupPolicyTablesOnModuleStop(v0);
+  EQoSCleanupPolicyTablesOnModuleStop();
   EQoSHkeClientTerminate();
   EQoSStopPacerClient();
   EQoSCleanupPolicyGlobals();

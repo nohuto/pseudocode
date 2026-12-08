@@ -26,7 +26,7 @@ unsigned __int64 __fastcall AleReleseDeactivateNotifyContext(__int64 a1)
     AleAcquireEndpointLockEx(v3, &v4, "AleReleseDeactivateNotifyContext");
     WfpAleDisableWaitRef((unsigned __int64)(v3 + 16));
     AleReleaseEndpointLock((__int64)v3, &v4);
-    InetInspectDereferenceEndpoint(*(_QWORD *)(a1 + 16), *(unsigned int *)(a1 + 24));
+    InetInspectDereferenceEndpoint(*(_QWORD *)(a1 + 16), *(_DWORD *)(a1 + 24));
     return WfpPoolFree(&v5);
   }
   return result;

@@ -15,12 +15,9 @@ __int64 __fastcall NtfsMasterIrpSyncCompletionRoutine(__int64 a1, _IRP *a2, __in
   int Status; // edx
   __int64 v8; // rcx
   NTSTATUS v9; // ecx
-  __int64 v11; // rdx
-  __int64 v12; // r9
-  __int64 v13; // r8
   _WORD *VcbFromDeviceObject; // rax
-  unsigned int v15; // r8d
-  signed int v16; // r14d
+  unsigned int v12; // r8d
+  signed int v13; // r14d
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
   Status = a2->IoStatus.Status;
@@ -31,32 +28,30 @@ __int64 __fastcall NtfsMasterIrpSyncCompletionRoutine(__int64 a1, _IRP *a2, __in
   v8 = *(_QWORD *)(a3 + 32);
   if ( v8 && CurrentStackLocation->MajorFunction == 3 && (Status >= 1073741836 || (unsigned int)Status <= 0x40000009) )
   {
-    v16 = NtfsCopyAlignedMdlDataForRead(v8);
-    if ( v16 < 0 )
+    v13 = NtfsCopyAlignedMdlDataForRead(v8);
+    if ( v13 < 0 )
     {
       if ( NtfsStatusDebugFlags
-        && (unsigned int)v16 < 0xFFFFFFED
-        && v16 != -1073741802
-        && v16 != -1073741807
-        && (unsigned int)(v16 + 2147483643) > 1
-        && v16 != -1073741608 )
+        && (unsigned int)v13 < 0xFFFFFFED
+        && v13 != -1073741802
+        && v13 != -1073741807
+        && (unsigned int)(v13 + 2147483643) > 1
+        && v13 != -1073741608 )
       {
-        NtfsStatusTraceAndDebugInternal(0LL, v16, 0xC3D9Bu);
+        NtfsStatusTraceAndDebugInternal(0LL, v13, 0xC3D9Bu);
       }
-      a2->IoStatus.Status = v16;
+      a2->IoStatus.Status = v13;
     }
   }
   v9 = a2->IoStatus.Status;
   if ( (v9 < 0 || (unsigned int)(v9 - 1073741834) <= 1)
     && (CurrentStackLocation->MajorFunction == 4 || CurrentStackLocation->MajorFunction == 3)
-    && !FsRtlIsTotalDeviceFailure(v9) )
+    && !FsRtlIsTotalDeviceFailure(v9)
+    && a2->IoStatus.Status != STATUS_VERIFY_REQUIRED
+    && !a2->AssociatedIrp.IrpCount )
   {
-    v13 = (unsigned int)a2->IoStatus.Status;
-    if ( (_DWORD)v13 != -2147483626 && !a2->AssociatedIrp.IrpCount )
-    {
-      VcbFromDeviceObject = NtfsGetVcbFromDeviceObject(a1, v11, v13, v12);
-      NtfsIoFailurePostFileObjectError((__int64)VcbFromDeviceObject, a2, *(_QWORD *)(a3 + 88), 0LL, 0LL, v15);
-    }
+    VcbFromDeviceObject = NtfsGetVcbFromDeviceObject(a1);
+    NtfsIoFailurePostFileObjectError((__int64)VcbFromDeviceObject, a2, *(_QWORD *)(a3 + 88), 0LL, 0LL, v12);
   }
   KeSetEvent((PRKEVENT)(a3 + 8), 1, 0);
   return 3221225494LL;

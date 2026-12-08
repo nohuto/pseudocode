@@ -34,23 +34,18 @@ void __fastcall MiDeleteProcessShadow(__int64 a1, int a2)
   __int64 v12; // rbx
   unsigned __int64 v13; // rax
   __int64 v14; // rsi
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // r9
+  __int64 v15; // rcx
   struct _KPRCB *CurrentPrcb; // r8
   __int64 CachedResidentAvailable; // rdx
-  bool v23; // zf
-  signed __int32 v24; // eax
-  signed __int64 v25; // rax
-  signed __int64 v26; // rtt
+  bool v18; // zf
+  signed __int32 v19; // eax
+  signed __int64 v20; // rax
+  signed __int64 v21; // rtt
   struct _LIST_ENTRY *Flink; // rdx
-  __int64 v28; // rax
-  __int64 v29; // rdx
+  __int64 v23; // rax
+  __int64 v24; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v31; // [rsp+98h] [rbp+20h] BYREF
+  __int64 v26; // [rsp+98h] [rbp+20h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( (MiFlags & 0x600000) != 0 && *(_QWORD *)(a1 + 1928) )
@@ -83,44 +78,44 @@ void __fastcall MiDeleteProcessShadow(__int64 a1, int a2)
           Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
           if ( Flink )
           {
-            v28 = *((_QWORD *)&Flink->Flink + ((v9 >> 3) & 0x1FF));
-            v29 = v11 | 0x20;
-            if ( (v28 & 0x20) == 0 )
+            v23 = *((_QWORD *)&Flink->Flink + ((v9 >> 3) & 0x1FF));
+            v24 = v11 | 0x20;
+            if ( (v23 & 0x20) == 0 )
             {
-              v29 = v11;
+              v24 = v11;
             }
-            v11 = v29;
-            if ( (v28 & 0x42) != 0 )
+            v11 = v24;
+            if ( (v23 & 0x42) != 0 )
             {
-              v11 = v29 | 0x42;
+              v11 = v24 | 0x42;
             }
           }
         }
-        v31 = v11;
+        v26 = v11;
         if ( (v11 & 1) != 0 )
         {
-          v25 = v11;
+          v20 = v11;
           do
           {
             if ( v11 >= 0 )
             {
               break;
             }
-            v31 = v25 & 0x7FFFFFFFFFFFFFFFLL;
+            v26 = v20 & 0x7FFFFFFFFFFFFFFFLL;
             if ( (MiFlags & 0x2000000) != 0 )
             {
               _mm_lfence();
             }
-            v26 = v25;
-            v25 = _InterlockedCompareExchange64((volatile signed __int64 *)v9, v25 & 0x7FFFFFFFFFFFFFFFLL, v25);
-            v11 = v25;
-            if ( v26 == v25 )
+            v21 = v20;
+            v20 = _InterlockedCompareExchange64((volatile signed __int64 *)v9, v20 & 0x7FFFFFFFFFFFFFFFLL, v20);
+            v11 = v20;
+            if ( v21 == v20 )
             {
               break;
             }
-            v31 = v25;
+            v26 = v20;
           }
-          while ( (v25 & 1) != 0 );
+          while ( (v20 & 1) != 0 );
         }
         v9 += 8LL;
         --v10;
@@ -133,11 +128,11 @@ void __fastcall MiDeleteProcessShadow(__int64 a1, int a2)
     }
     KeAcquireInStackQueuedSpinLockAtDpcLevel(&qword_140C69880, &LockHandle);
     v12 = ((*(_QWORD *)(a1 + 1928) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    v31 = MI_READ_PTE_LOCK_FREE(v12);
-    v13 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v31);
+    v26 = MI_READ_PTE_LOCK_FREE(v12);
+    v13 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v26);
     *(_QWORD *)(a1 + 1928) = 0LL;
     v14 = (v13 >> 12) & 0xFFFFFFFFFFLL;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v15, v16, v17);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     *(_QWORD *)(a1 + 904) = KeMakeUserDirectoryTableBase(0LL);
     if ( v8 != 17 )
     {
@@ -145,9 +140,9 @@ void __fastcall MiDeleteProcessShadow(__int64 a1, int a2)
     }
     MiReleasePtes((__int64)&qword_140C69A00, v12, 1u);
     KeFlushProcessTb(v14 << 12);
-    if ( (unsigned int)MiDeleteTopLevelPage(v18, v14) != 3 )
+    if ( (unsigned int)MiDeleteTopLevelPage(v15, v14) != 3 )
     {
-      MiReturnCommit(v5, 1uLL, v19, v20);
+      MiReturnCommit(v5, 1uLL);
       if ( (unsigned __int16 *)v5 == MiSystemPartition )
       {
         CurrentPrcb = KeGetCurrentPrcb();
@@ -158,18 +153,18 @@ void __fastcall MiDeleteProcessShadow(__int64 a1, int a2)
           {
             do
             {
-              v24 = _InterlockedCompareExchange(
+              v19 = _InterlockedCompareExchange(
                       (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
                       CachedResidentAvailable + 1,
                       CachedResidentAvailable);
-              v23 = (_DWORD)CachedResidentAvailable == v24;
-              LODWORD(CachedResidentAvailable) = v24;
-              if ( v23 )
+              v18 = (_DWORD)CachedResidentAvailable == v19;
+              LODWORD(CachedResidentAvailable) = v19;
+              if ( v18 )
               {
                 return;
               }
             }
-            while ( v24 != -1 && (unsigned __int64)(v24 + 1LL) <= 0x100 );
+            while ( v19 != -1 && (unsigned __int64)(v19 + 1LL) <= 0x100 );
           }
           if ( (int)CachedResidentAvailable > 192
             && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(

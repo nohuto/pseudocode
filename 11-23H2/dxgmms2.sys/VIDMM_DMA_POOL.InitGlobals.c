@@ -47,15 +47,7 @@ __int64 VIDMM_DMA_POOL::InitGlobals(void)
       operator delete(VIDMM_DMA_POOL::_DmaPoolsAddRemoveLock);
       VIDMM_DMA_POOL::_DmaPoolsAddRemoveLock = 0LL;
       WdLogSingleEntry1(1LL, 273LL);
-      DxgkLogInternalTriageEvent(
-        v7,
-        0x40000LL,
-        v8,
-        (__int64)L"Couldn't initialize the DMA pool AddRemove lock.\n",
-        273LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v7, 0x40000LL, v8);
       return (unsigned int)v3;
     }
     else
@@ -67,15 +59,7 @@ __int64 VIDMM_DMA_POOL::InitGlobals(void)
   else
   {
     WdLogSingleEntry1(1LL, 264LL);
-    DxgkLogInternalTriageEvent(
-      v5,
-      0x40000LL,
-      v6,
-      (__int64)L"Couldn't allocate memory for the DMA pool AddRemove lock.\n",
-      264LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v5, 0x40000LL, v6);
     return 3221225495LL;
   }
 }

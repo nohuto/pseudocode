@@ -41,7 +41,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::ImeContextMenuM
                a1 + 40,
                (__int64)v1);
         *(_QWORD *)(a1 + 24) = v3;
-        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v3) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_6;
         }

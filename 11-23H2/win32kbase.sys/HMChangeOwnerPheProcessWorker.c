@@ -25,11 +25,10 @@ __int64 __fastcall HMChangeOwnerPheProcessWorker(__int64 a1, __int64 a2)
   struct _W32PROCESS *v11; // rbx
   HANDLE ProcessId; // rax
   unsigned __int8 v13; // cl
-  __int64 v14; // rdx
   int EtwUserHandleType; // eax
-  int v16; // r8d
+  int v15; // r8d
   __int64 result; // rax
-  struct Gre::Base::SESSION_GLOBALS *v18; // [rsp+50h] [rbp+30h] BYREF
+  struct Gre::Base::SESSION_GLOBALS *v17; // [rsp+50h] [rbp+30h] BYREF
 
   v2 = gpKernelHandleTable;
   v5 = (unsigned int)((a1 - (__int64)qword_1C0285EA8) >> 5);
@@ -41,33 +40,33 @@ __int64 __fastcall HMChangeOwnerPheProcessWorker(__int64 a1, __int64 a2)
   {
     if ( *(_QWORD *)(v8 + 88) )
     {
-      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v18);
+      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v17);
       --*(_DWORD *)(v7 + 60);
-      MLOCKFAST::~MLOCKFAST(&v18);
+      MLOCKFAST::~MLOCKFAST(&v17);
       v9 = *(struct _W32PROCESS **)(a2 + 432);
-      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v18);
+      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v17);
       HmgpIncProcessHandleCountEx(v9);
-      MLOCKFAST::~MLOCKFAST(&v18);
+      MLOCKFAST::~MLOCKFAST(&v17);
     }
     if ( *(_QWORD *)(v8 + 96) )
     {
-      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v18);
+      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v17);
       --*(_DWORD *)(v7 + 60);
-      MLOCKFAST::~MLOCKFAST(&v18);
+      MLOCKFAST::~MLOCKFAST(&v17);
       v10 = *(struct _W32PROCESS **)(a2 + 432);
-      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v18);
+      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v17);
       HmgpIncProcessHandleCountEx(v10);
-      MLOCKFAST::~MLOCKFAST(&v18);
+      MLOCKFAST::~MLOCKFAST(&v17);
     }
     if ( *(_QWORD *)(v8 + 128) )
     {
-      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v18);
+      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v17);
       --*(_DWORD *)(v7 + 60);
-      MLOCKFAST::~MLOCKFAST(&v18);
+      MLOCKFAST::~MLOCKFAST(&v17);
       v11 = *(struct _W32PROCESS **)(a2 + 432);
-      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v18);
+      MLOCKFAST::MLOCKFAST((MLOCKFAST *)&v17);
       HmgpIncProcessHandleCountEx(v11);
-      MLOCKFAST::~MLOCKFAST(&v18);
+      MLOCKFAST::~MLOCKFAST(&v17);
     }
   }
   *(_QWORD *)(v8 + 16) = 0LL;
@@ -79,8 +78,8 @@ __int64 __fastcall HMChangeOwnerPheProcessWorker(__int64 a1, __int64 a2)
   ProcessId = PsGetProcessId(**(PEPROCESS **)(a2 + 432));
   v13 = *(_BYTE *)(a1 + 24);
   *(_QWORD *)(a1 + 8) = ProcessId;
-  EtwUserHandleType = GetEtwUserHandleType(v13, v14, (unsigned int)ProcessId & 0xFFFFFFFC);
-  EtwTraceUserUpdateHandleOwner(*(_QWORD *)v2[v6], EtwUserHandleType, v16);
+  EtwUserHandleType = GetEtwUserHandleType(v13);
+  EtwTraceUserUpdateHandleOwner(*(_QWORD *)v2[v6], EtwUserHandleType, v15);
   result = v2[v6 + 1];
   ++*(_DWORD *)(result + 68);
   return result;

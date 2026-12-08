@@ -310,7 +310,7 @@ LABEL_8:
       }
     }
     ObFastDereferenceObjectDeferDelete((signed __int64 *)(v10 + 64), (ULONG_PTR)FileObject, 1666411853LL);
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
     return 0LL;
   }
   v22 = *(_QWORD *)(v10 + 120) & 0xFFFFFFFFFFFFFFF8uLL;
@@ -725,7 +725,7 @@ LABEL_94:
         v71 -= (unsigned int)(4096 - v55);
       }
     }
-    v48 = MiDecrementSubsectionViewCount((__int64 *)v47, 0LL);
+    v48 = MiDecrementSubsectionViewCount((__int64 *)v47, 0);
     v79 += v48;
     if ( !*(_QWORD *)(v47 + 80) && (*(_DWORD *)(v47 + 32) & 0x10000) == 0 )
     {
@@ -769,7 +769,7 @@ LABEL_100:
   {
     IoDiskIoAttributionDereference(v22);
   }
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   if ( (v18 & 1) != 0 )
   {
     v75 = 0LL;

@@ -10,7 +10,13 @@
  *     LZ4HC_init_internal
  */
 
-_WORD *__fastcall LZ4_compress_HC_extStateHC(__int64 a1, __m128i *a2, __int8 *a3, signed int a4, int a5, signed int a6)
+_WORD *__fastcall LZ4_compress_HC_extStateHC(
+        __int64 a1,
+        const __m128i *a2,
+        __int8 *a3,
+        signed int a4,
+        int a5,
+        signed int a6)
 {
   _WORD *result; // rax
   unsigned int v11; // edi

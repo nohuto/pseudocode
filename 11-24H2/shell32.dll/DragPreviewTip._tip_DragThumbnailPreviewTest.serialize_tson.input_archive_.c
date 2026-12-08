@@ -30,7 +30,7 @@ char __fastcall DragPreviewTip::_tip_DragThumbnailPreviewTest::serialize<tson::i
     goto LABEL_6;
   }
   LOBYTE(v4) = 10;
-  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v4, 2147944029LL);
+  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v4);
   v5 = *(_QWORD *)a2;
   v6 = *(char **)(*(_QWORD *)a2 + 8LL);
   if ( (unsigned __int64)v6 < *(_QWORD *)(*(_QWORD *)a2 + 16LL) )

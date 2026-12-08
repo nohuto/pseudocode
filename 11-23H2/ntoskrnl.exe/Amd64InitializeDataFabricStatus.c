@@ -67,7 +67,7 @@ __int64 Amd64InitializeDataFabricStatus()
         *(_QWORD *)(v9 + 8LL * v11) = v17;
         *(_QWORD *)(v17 + 16) = v14;
         __writemsr(v16, 0LL);
-        result = Amd64FreeCounter(v11, 0LL);
+        result = Amd64FreeCounter(v11);
         v10 = Amd64NumberCoreCounters;
         ++v11;
         v12 = Amd64NumberDataFabricCounters;

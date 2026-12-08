@@ -39,7 +39,7 @@ __int64 __fastcall VerifierIoInitializeRemoveLockEx(
   {
     goto LABEL_13;
   }
-  Surrogate = ViRemLockFindSurrogate(BugCheckParameter3);
+  Surrogate = ViRemLockFindSurrogate();
   v10 = 1;
   if ( Surrogate )
   {

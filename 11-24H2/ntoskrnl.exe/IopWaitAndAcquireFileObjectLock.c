@@ -64,7 +64,7 @@ __int64 __fastcall IopWaitAndAcquireFileObjectLock(
     v9 = IopWaitForLockAlertable((PVOID)(SiloContext + 32), v7, a3);
     if ( a4 )
     {
-      a4 = (char *)KeAbPreAcquire((__int64)(SiloContext + 32), (__int64)a4, 0LL);
+      a4 = (char *)KeAbPreAcquire((__int64)(SiloContext + 32), (__int64)a4);
     }
   }
   while ( v9 >= 0 );
@@ -79,6 +79,6 @@ __int64 __fastcall IopWaitAndAcquireFileObjectLock(
     KeAbPostReleaseEx((ULONG_PTR)(SiloContext + 32), (ULONG_PTR)a4);
   }
   *a5 = 1;
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return (unsigned int)v9;
 }

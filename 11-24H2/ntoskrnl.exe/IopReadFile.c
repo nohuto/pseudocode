@@ -266,7 +266,7 @@ LABEL_44:
     v31 = SiloContext->Flags & 4;
     v32 = KeGetCurrentThread();
     --v32->KernelApcDisable;
-    v33 = (char *)KeAbPreAcquire((__int64)&SiloContext->Lock, 0LL, 0LL);
+    v33 = (char *)KeAbPreAcquire((__int64)&SiloContext->Lock, 0LL);
     LOBYTE(v57[0]) = 0;
     if ( _InterlockedExchange((volatile __int32 *)&SiloContext->Busy, 1) )
     {

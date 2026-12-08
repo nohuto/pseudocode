@@ -14,11 +14,10 @@
 __int64 __fastcall CTargetDirtyBase<8>::CalcOcclusion(__int64 a1, _QWORD *a2)
 {
   __int64 v4; // rsi
-  __int64 (__fastcall *v5)(__int64, __int64, __int64, __int64); // rbp
-  __int64 v6; // r9
-  __int64 v7; // r8
-  int v8; // eax
-  unsigned int v9; // ebx
+  __int64 (__fastcall *v5)(__int64, __int64, __int64); // rbp
+  __int64 v6; // r8
+  int v7; // eax
+  unsigned int v8; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   *(_BYTE *)(a1 + 2273) = 0;
@@ -27,14 +26,12 @@ __int64 __fastcall CTargetDirtyBase<8>::CalcOcclusion(__int64 a1, _QWORD *a2)
     return 0LL;
   }
   v4 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 8) + 24LL))(*(_QWORD *)(a1 + 8));
-  v5 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64))(*(_QWORD *)v4 + 200LL);
+  v5 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v4 + 200LL);
   CTargetDirtyBase<8>::GetInflation(a1);
-  v7 = a1 + 472;
-  v8 = v5 == CDesktopTree::CalcOcclusion
-     ? CDesktopTree::CalcOcclusion(v4, (__int64)a2, v7, v6)
-     : ((__int64 (__fastcall *)(__int64, _QWORD *, __int64))v5)(v4, a2, v7);
-  v9 = v8;
-  if ( v8 >= 0 )
+  v6 = a1 + 472;
+  v7 = v5 == CDesktopTree::CalcOcclusion ? CDesktopTree::CalcOcclusion(v4, (__int64)a2, v6) : v5(v4, (__int64)a2, v6);
+  v8 = v7;
+  if ( v7 >= 0 )
   {
     return 0LL;
   }
@@ -42,6 +39,6 @@ __int64 __fastcall CTargetDirtyBase<8>::CalcOcclusion(__int64 a1, _QWORD *a2)
     retaddr,
     380LL,
     (__int64)"onecoreuap\\windows\\DWM\\dwmcore\\engine\\TargetDirty.h",
-    (const char *)(unsigned int)v8);
-  return v9;
+    (const char *)(unsigned int)v7);
+  return v8;
 }

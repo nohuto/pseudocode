@@ -348,82 +348,81 @@ NTSTATUS __fastcall ExpQuerySystemInformation(
   unsigned __int64 *i; // rax
   __int64 v197; // r9
   unsigned int v198; // ecx
-  PVOID *Object; // [rsp+20h] [rbp-3C8h]
   POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-3C0h]
   int ProcessorTopologyCount; // [rsp+30h] [rbp-3B8h]
   unsigned int Size; // [rsp+34h] [rbp-3B4h] BYREF
   char Size_4; // [rsp+38h] [rbp-3B0h]
   _PROCESSOR_NUMBER ProcNumber; // [rsp+3Ch] [rbp-3ACh] BYREF
-  int v205; // [rsp+40h] [rbp-3A8h]
+  int v204; // [rsp+40h] [rbp-3A8h]
   PSYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX Information; // [rsp+48h] [rbp-3A0h]
   unsigned int NumberOfBytes; // [rsp+50h] [rbp-398h] BYREF
   unsigned __int16 NumberOfBytes_4; // [rsp+54h] [rbp-394h]
-  size_t v209; // [rsp+58h] [rbp-390h] BYREF
-  char v210[4]; // [rsp+60h] [rbp-388h] BYREF
-  ULONG v211; // [rsp+64h] [rbp-384h]
+  size_t v208; // [rsp+58h] [rbp-390h] BYREF
+  char v209[4]; // [rsp+60h] [rbp-388h] BYREF
+  ULONG v210; // [rsp+64h] [rbp-384h]
   int Relationship_low; // [rsp+68h] [rbp-380h]
-  __int64 v213; // [rsp+70h] [rbp-378h]
-  unsigned __int16 v214; // [rsp+78h] [rbp-370h]
-  unsigned __int64 v215; // [rsp+80h] [rbp-368h]
+  __int64 v212; // [rsp+70h] [rbp-378h]
+  unsigned __int16 v213; // [rsp+78h] [rbp-370h]
+  unsigned __int64 v214; // [rsp+80h] [rbp-368h]
   char Data[42]; // [rsp+E6h] [rbp-302h] BYREF
-  _QWORD *v217; // [rsp+110h] [rbp-2D8h]
+  _QWORD *v216; // [rsp+110h] [rbp-2D8h]
   LOGICAL_PROCESSOR_RELATIONSHIP RelationshipType; // [rsp+118h] [rbp-2D0h]
   PEPROCESS Process; // [rsp+120h] [rbp-2C8h] BYREF
-  unsigned int v220; // [rsp+128h] [rbp-2C0h] BYREF
-  unsigned int v221; // [rsp+12Ch] [rbp-2BCh] BYREF
-  _DWORD v222[2]; // [rsp+130h] [rbp-2B8h] BYREF
-  LOGICAL_PROCESSOR_RELATIONSHIP v223; // [rsp+138h] [rbp-2B0h]
-  int v224; // [rsp+13Ch] [rbp-2ACh] BYREF
-  void *v225; // [rsp+140h] [rbp-2A8h] BYREF
-  __int64 v226; // [rsp+148h] [rbp-2A0h]
+  unsigned int v219; // [rsp+128h] [rbp-2C0h] BYREF
+  unsigned int v220; // [rsp+12Ch] [rbp-2BCh] BYREF
+  _DWORD v221[2]; // [rsp+130h] [rbp-2B8h] BYREF
+  LOGICAL_PROCESSOR_RELATIONSHIP v222; // [rsp+138h] [rbp-2B0h]
+  int v223; // [rsp+13Ch] [rbp-2ACh] BYREF
+  void *v224; // [rsp+140h] [rbp-2A8h] BYREF
+  __int64 v225; // [rsp+148h] [rbp-2A0h]
   HANDLE Handle; // [rsp+150h] [rbp-298h]
-  unsigned __int64 *v228; // [rsp+158h] [rbp-290h] BYREF
+  unsigned __int64 *v227; // [rsp+158h] [rbp-290h] BYREF
   HANDLE ProcessId[2]; // [rsp+160h] [rbp-288h]
-  void *v230; // [rsp+170h] [rbp-278h]
-  unsigned __int64 v231; // [rsp+178h] [rbp-270h] BYREF
-  __int64 v232; // [rsp+180h] [rbp-268h]
-  PVOID v233; // [rsp+188h] [rbp-260h] BYREF
-  __int64 v234; // [rsp+190h] [rbp-258h] BYREF
-  PVOID v235; // [rsp+198h] [rbp-250h] BYREF
-  __int128 v236; // [rsp+1A0h] [rbp-248h] BYREF
-  unsigned int v237; // [rsp+1B0h] [rbp-238h]
-  int v238; // [rsp+1B8h] [rbp-230h]
-  volatile void *v239; // [rsp+1C8h] [rbp-220h]
+  void *v229; // [rsp+170h] [rbp-278h]
+  unsigned __int64 v230; // [rsp+178h] [rbp-270h] BYREF
+  __int64 v231; // [rsp+180h] [rbp-268h]
+  PVOID v232; // [rsp+188h] [rbp-260h] BYREF
+  __int64 v233; // [rsp+190h] [rbp-258h] BYREF
+  PVOID Object; // [rsp+198h] [rbp-250h] BYREF
+  __int128 v235; // [rsp+1A0h] [rbp-248h] BYREF
+  unsigned int v236; // [rsp+1B0h] [rbp-238h]
+  int v237; // [rsp+1B8h] [rbp-230h]
+  volatile void *v238; // [rsp+1C8h] [rbp-220h]
   __int128 Src; // [rsp+1E0h] [rbp-208h] BYREF
-  __int128 v241; // [rsp+1F0h] [rbp-1F8h]
-  __int128 v242; // [rsp+200h] [rbp-1E8h] BYREF
-  __int128 v243; // [rsp+210h] [rbp-1D8h]
-  __int128 v244; // [rsp+220h] [rbp-1C8h]
-  __int128 v245; // [rsp+230h] [rbp-1B8h]
-  __int128 v246; // [rsp+240h] [rbp-1A8h]
-  __int128 v247; // [rsp+250h] [rbp-198h]
-  __int128 v248; // [rsp+260h] [rbp-188h]
-  __int128 v249; // [rsp+270h] [rbp-178h]
-  __int64 v250; // [rsp+280h] [rbp-168h]
-  int v251; // [rsp+288h] [rbp-160h]
-  __int128 v252; // [rsp+390h] [rbp-58h] BYREF
-  __int64 v253; // [rsp+3A0h] [rbp-48h]
+  __int128 v240; // [rsp+1F0h] [rbp-1F8h]
+  __int128 v241; // [rsp+200h] [rbp-1E8h] BYREF
+  __int128 v242; // [rsp+210h] [rbp-1D8h]
+  __int128 v243; // [rsp+220h] [rbp-1C8h]
+  __int128 v244; // [rsp+230h] [rbp-1B8h]
+  __int128 v245; // [rsp+240h] [rbp-1A8h]
+  __int128 v246; // [rsp+250h] [rbp-198h]
+  __int128 v247; // [rsp+260h] [rbp-188h]
+  __int128 v248; // [rsp+270h] [rbp-178h]
+  __int64 v249; // [rsp+280h] [rbp-168h]
+  int v250; // [rsp+288h] [rbp-160h]
+  __int128 v251; // [rsp+390h] [rbp-58h] BYREF
+  __int64 v252; // [rsp+3A0h] [rbp-48h]
 
-  v209 = a3;
+  v208 = a3;
   Information = a2;
-  v213 = (__int64)a6;
+  v212 = (__int64)a6;
   NumberOfBytes = 0;
-  v231 = 0LL;
-  v221 = 0;
-  v222[0] = 0;
-  v205 = 0;
-  v224 = 0;
-  v214 = 0;
+  v230 = 0LL;
+  v220 = 0;
+  v221[0] = 0;
+  v204 = 0;
+  v223 = 0;
+  v213 = 0;
   NumberOfBytes_4 = 0;
-  v236 = 0LL;
+  v235 = 0LL;
   Process = 0LL;
   ProcNumber = 0;
-  v228 = 0LL;
-  v225 = 0LL;
-  v223 = RelationProcessorCore;
-  v234 = 0LL;
+  v227 = 0LL;
+  v224 = 0LL;
+  v222 = RelationProcessorCore;
+  v233 = 0LL;
+  v251 = 0LL;
   v252 = 0LL;
-  v253 = 0LL;
   memset_0(&Src, 0, 0x1B0uLL);
   ProcessorTopologyCount = 0;
   Size_4 = KeGetCurrentThread()->PreviousMode;
@@ -512,18 +511,18 @@ LABEL_42:
   Size = 0;
   RelationshipType = RelationAll;
   v12 = 0LL;
-  v211 = 0;
+  v210 = 0;
   v13 = 0;
   Relationship_low = 0;
   NumberOfBytes_4 = 0;
-  v214 = 0;
-  v226 = 0LL;
+  v213 = 0;
+  v225 = 0LL;
   v14 = 0LL;
   Handle = 0LL;
-  v232 = 0LL;
+  v231 = 0LL;
   Relationship = 9LL;
-  LODWORD(v215) = 9;
-  v223 = RelationProcessorSharedComputeUnit|RelationNumaNode;
+  LODWORD(v214) = 9;
+  v222 = RelationProcessorSharedComputeUnit|RelationNumaNode;
   if ( a1 <= 100 )
   {
     if ( a1 == 100 )
@@ -547,7 +546,7 @@ LABEL_42:
           goto LABEL_60;
         }
 LABEL_74:
-        if ( (unsigned int)v209 < 2 )
+        if ( (unsigned int)v208 < 2 )
         {
           return STATUS_INVALID_PARAMETER;
         }
@@ -568,10 +567,10 @@ LABEL_60:
 LABEL_61:
       ActiveProcessorCount = KeQueryActiveProcessorCountEx(v19);
       v12 = ActiveProcessorCount;
-      v211 = ActiveProcessorCount;
+      v210 = ActiveProcessorCount;
       v13 = Relationship_low;
-      v16 = v209;
-      Relationship = (unsigned int)v215;
+      v16 = v208;
+      Relationship = (unsigned int)v214;
       v17 = (__int64)Information;
       v14 = 0LL;
       goto LABEL_96;
@@ -595,21 +594,21 @@ LABEL_69:
       if ( !v18 )
       {
 LABEL_51:
-        v16 = v209;
+        v16 = v208;
 LABEL_52:
         v17 = (__int64)Information;
         goto LABEL_96;
       }
       goto LABEL_74;
     }
-    v16 = v209;
-    if ( (_DWORD)v209 != 4 )
+    v16 = v208;
+    if ( (_DWORD)v208 != 4 )
     {
       return STATUS_INVALID_PARAMETER;
     }
     v17 = (__int64)Information;
     Relationship = (unsigned int)Information->Relationship;
-    v223 = Information->Relationship;
+    v222 = Information->Relationship;
     goto LABEL_96;
   }
   if ( a1 > 165 )
@@ -618,26 +617,26 @@ LABEL_52:
     {
       if ( a1 == 178 )
       {
-        v16 = v209;
-        if ( (_DWORD)v209 != 8 )
+        v16 = v208;
+        if ( (_DWORD)v208 != 8 )
         {
           return STATUS_INVALID_PARAMETER;
         }
         v17 = (__int64)Information;
-        v232 = *(_QWORD *)&Information->Relationship;
+        v231 = *(_QWORD *)&Information->Relationship;
 LABEL_90:
-        Relationship = (unsigned int)v215;
+        Relationship = (unsigned int)v214;
         goto LABEL_96;
       }
       if ( a1 != 181 && a1 != 230 )
       {
-        v16 = v209;
+        v16 = v208;
         if ( a1 != 231 )
         {
-          Relationship = (unsigned int)v215;
+          Relationship = (unsigned int)v214;
           goto LABEL_52;
         }
-        if ( (unsigned int)v209 < 8 )
+        if ( (unsigned int)v208 < 8 )
         {
           return STATUS_INVALID_PARAMETER;
         }
@@ -647,36 +646,36 @@ LABEL_90:
         goto LABEL_90;
       }
     }
-    v16 = v209;
-    if ( (_DWORD)v209 != 8 )
+    v16 = v208;
+    if ( (_DWORD)v208 != 8 )
     {
       return STATUS_INVALID_PARAMETER;
     }
     v17 = (__int64)Information;
     v14 = *(_QWORD *)&Information->Relationship;
     Handle = *(HANDLE *)&Information->Relationship;
-    Relationship = (unsigned int)v215;
+    Relationship = (unsigned int)v214;
     goto LABEL_96;
   }
   switch ( a1 )
   {
     case 165:
-      v16 = v209;
-      if ( !(_DWORD)v209 )
+      v16 = v208;
+      if ( !(_DWORD)v208 )
       {
-        v226 = 0LL;
+        v225 = 0LL;
         goto LABEL_52;
       }
-      if ( (_DWORD)v209 != 8 )
+      if ( (_DWORD)v208 != 8 )
       {
         return STATUS_INVALID_PARAMETER;
       }
       v17 = (__int64)Information;
-      v226 = *(_QWORD *)&Information->Relationship;
+      v225 = *(_QWORD *)&Information->Relationship;
       break;
     case 107:
-      v16 = v209;
-      if ( (unsigned int)v209 < 4 )
+      v16 = v208;
+      if ( (unsigned int)v208 < 4 )
       {
         return STATUS_INVALID_PARAMETER;
       }
@@ -686,14 +685,14 @@ LABEL_90:
     case 108:
       goto LABEL_74;
     case 121:
-      v16 = v209;
-      if ( (unsigned int)v209 < 2 )
+      v16 = v208;
+      if ( (unsigned int)v208 < 2 )
       {
         return STATUS_INVALID_PARAMETER;
       }
       v17 = (__int64)Information;
-      v214 = Information->Relationship;
-      if ( v214 >= (unsigned __int16)KeNumberNodes )
+      v213 = Information->Relationship;
+      if ( v213 >= (unsigned __int16)KeNumberNodes )
       {
         return STATUS_INVALID_PARAMETER;
       }
@@ -770,13 +769,13 @@ LABEL_592:
                   {
                     goto LABEL_290;
                   }
-                  if ( !(unsigned int)HvlQueryActiveProcessors(&v221, 0LL) )
+                  if ( !(unsigned int)HvlQueryActiveProcessors(&v220, 0LL) )
                   {
-                    ProcessorTopologyCount = HvlQueryProcessorTopologyCount(0LL, v222);
+                    ProcessorTopologyCount = HvlQueryProcessorTopologyCount(0LL, v221);
                     if ( !ProcessorTopologyCount )
                     {
-                      *(_DWORD *)a4 = v221;
-                      *(_DWORD *)(a4 + 4) = v222[0];
+                      *(_DWORD *)a4 = v220;
+                      *(_DWORD *)(a4 + 4) = v221[0];
                       goto LABEL_951;
                     }
                   }
@@ -810,16 +809,16 @@ LABEL_906:
             {
               goto LABEL_290;
             }
-            v191 = MmEnumerateBadPages(&v228);
+            v191 = MmEnumerateBadPages(&v227);
             v192 = 0LL;
             v193 = 0;
-            v194 = v228;
-            if ( v228 )
+            v194 = v227;
+            if ( v227 )
             {
-              v192 = *v228 & 0xFFFFFFFFFFFFFLL;
+              v192 = *v227 & 0xFFFFFFFFFFFFFLL;
               if ( v192 <= 0x1FFFFFFF )
               {
-                v193 = 8 * *(_DWORD *)v228;
+                v193 = 8 * *(_DWORD *)v227;
                 Size = v193;
               }
               else
@@ -833,7 +832,7 @@ LABEL_906:
               v191 = -1073741820;
             }
             ProcessorTopologyCount = v191;
-            if ( !v228 )
+            if ( !v227 )
             {
               goto LABEL_951;
             }
@@ -841,8 +840,8 @@ LABEL_906:
             {
               if ( a1 == 128 )
               {
-                v195 = v228 + 1;
-                for ( i = v228 + 1; v192; --v192 )
+                v195 = v227 + 1;
+                for ( i = v227 + 1; v192; --v192 )
                 {
                   if ( (*v195 & 0x4000000000000000LL) == 0 )
                   {
@@ -857,7 +856,7 @@ LABEL_906:
               memmove((void *)a4, v194 + 1, Size);
             }
             v100 = 0;
-            p_Count = v228;
+            p_Count = v227;
 LABEL_443:
             ExFreePoolWithTag(p_Count, v100);
             goto LABEL_951;
@@ -891,17 +890,17 @@ LABEL_443:
               {
                 goto LABEL_383;
               }
-              ProcessorTopologyCount = BgkQueryBootGraphicsInformation(1, (__int64)&v225);
+              ProcessorTopologyCount = BgkQueryBootGraphicsInformation(1, (__int64)&v224);
               if ( ProcessorTopologyCount < 0 )
               {
                 goto LABEL_951;
               }
-              v107 = (struct _KAFFINITY_EX *)v225;
-              if ( !v225 )
+              v107 = (struct _KAFFINITY_EX *)v224;
+              if ( !v224 )
               {
                 goto LABEL_438;
               }
-              memmove((void *)a4, v225, Size);
+              memmove((void *)a4, v224, Size);
               v100 = 1263093570;
               goto LABEL_442;
             case 141:
@@ -919,12 +918,12 @@ LABEL_567:
                 }
                 return STATUS_INFO_LENGTH_MISMATCH;
               }
-              LODWORD(v215) = 0;
+              LODWORD(v214) = 0;
               v131 = 0;
               while ( 1 )
               {
-                v205 = v131;
-                v217 = (_QWORD *)a4;
+                v204 = v131;
+                v216 = (_QWORD *)a4;
                 if ( v131 >= (unsigned int)v12 )
                 {
                   break;
@@ -932,17 +931,17 @@ LABEL_567:
                 ProcNumber.Group = v13;
                 ProcNumber.Number = v131;
                 ProcNumber.Reserved = 0;
-                v213 = KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)];
-                v93 = v215;
-                if ( Length < v130 + (unsigned int)v215 )
+                v212 = KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)];
+                v93 = v214;
+                if ( Length < v130 + (unsigned int)v214 )
                 {
                   goto LABEL_578;
                 }
-                LODWORD(v215) = v130 + v215;
+                LODWORD(v214) = v130 + v214;
                 PoGetIdleTimes(&ProcNumber, 0LL, (__int64)&Src);
                 v132 = KeMaximumIncrement;
-                v133 = (_DWORD *)v213;
-                *(_QWORD *)(a4 + 16) = KeMaximumIncrement * (unsigned __int64)*(unsigned int *)(v213 + 34376);
+                v133 = (_DWORD *)v212;
+                *(_QWORD *)(a4 + 16) = KeMaximumIncrement * (unsigned __int64)*(unsigned int *)(v212 + 34376);
                 *(_QWORD *)(a4 + 8) = v132 * DWORD1(Src);
                 *(_QWORD *)(a4 + 24) = v132 * (unsigned int)v133[8595];
                 *(_QWORD *)(a4 + 32) = v132 * (unsigned int)v133[8596];
@@ -956,11 +955,11 @@ LABEL_567:
                   *(_QWORD *)(a4 + 64) = 0LL;
                 }
                 a4 += v130;
-                v131 = v205 + 1;
-                LODWORD(v12) = v211;
+                v131 = v204 + 1;
+                LODWORD(v12) = v210;
                 v13 = Relationship_low;
               }
-              v93 = v215;
+              v93 = v214;
               goto LABEL_578;
             case 143:
 LABEL_566:
@@ -1221,13 +1220,13 @@ LABEL_637:
                 if ( Length < v144 )
                 {
                   LODWORD(v12) = Length >> 6;
-                  v211 = Length >> 6;
+                  v210 = Length >> 6;
                   v145 = Length < v144;
                 }
-                LODWORD(v215) = v145 ? 0xC0000004 : 0;
-                v217 = (_QWORD *)a4;
+                LODWORD(v214) = v145 ? 0xC0000004 : 0;
+                v216 = (_QWORD *)a4;
                 v146 = 0;
-                v205 = 0;
+                v204 = 0;
                 while ( v146 < (unsigned int)v12 )
                 {
                   ProcNumber.Group = v13;
@@ -1236,12 +1235,12 @@ LABEL_637:
                   v147 = KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)];
                   KeQueryCycleTimeStatsProcessor(v147, (_QWORD *)a4);
                   a4 += 64LL;
-                  v217 = (_QWORD *)a4;
-                  v205 = ++v146;
-                  LODWORD(v12) = v211;
+                  v216 = (_QWORD *)a4;
+                  v204 = ++v146;
+                  LODWORD(v12) = v210;
                   v13 = Relationship_low;
                 }
-                PageFileInformation = v215;
+                PageFileInformation = v214;
                 goto LABEL_947;
               }
               goto LABEL_383;
@@ -1273,7 +1272,7 @@ LABEL_637:
               LOBYTE(Src) = Src & 0xEF | (16 * (ExpFirmwarePageProtectionSupported & 1));
               if ( VslIsSecureKernelRunning() )
               {
-                v210[0] = 0;
+                v209[0] = 0;
                 LOBYTE(Src) = v141 | 1;
                 NestedPageProtectionFlags = VslGetNestedPageProtectionFlags(0LL);
                 if ( (NestedPageProtectionFlags & 2) != 0 )
@@ -1294,10 +1293,10 @@ LABEL_637:
                   v143 = BYTE1(Src) | 2;
                   BYTE1(Src) |= 2u;
                 }
-                if ( v226 )
+                if ( v225 )
                 {
-                  ProcessorTopologyCount = VslIsTrustletRunning(v226, v210);
-                  v143 = v210[0] & 1 | BYTE1(Src) & 0xFE;
+                  ProcessorTopologyCount = VslIsTrustletRunning(v225, v209);
+                  v143 = v209[0] & 1 | BYTE1(Src) & 0xFE;
                   BYTE1(Src) = v143;
                 }
                 if ( (NestedPageProtectionFlags & 0x800) != 0 )
@@ -1361,9 +1360,9 @@ LABEL_637:
             ProcessPartitionId = MmGetProcessPartitionId((__int64)KeGetCurrentThread()->ApcState.Process);
             *(_QWORD *)&Src = MmGetNumberOfPhysicalPages(ProcessPartitionId) << 12;
             *((_QWORD *)&Src + 1) = MmGetLowestPhysicalPage(ProcessPartitionId) << 12;
-            *(_QWORD *)&v241 = (MmGetHighestPhysicalPage(v169) << 12) + 4095;
+            *(_QWORD *)&v240 = (MmGetHighestPhysicalPage(v169) << 12) + 4095;
             *(_OWORD *)a4 = Src;
-            *(_QWORD *)(a4 + 16) = v241;
+            *(_QWORD *)(a4 + 16) = v240;
             goto LABEL_761;
           }
           v166 = v165 - 1;
@@ -1421,47 +1420,47 @@ LABEL_637:
           v156 = MmGetProcessPartitionId((__int64)KeGetCurrentThread()->ApcState.Process);
           *(_QWORD *)&Src = MmGetNumberOfPhysicalPages(v156) << 12;
           *((_QWORD *)&Src + 1) = MmGetAvailablePages(v156) << 12;
-          *(_QWORD *)&v241 = MmGetResidentAvailablePages(v157) << 12;
-          *((_QWORD *)&v241 + 1) = MmGetTotalCommittedPages(v158) << 12;
-          *((_QWORD *)&v242 + 1) = MmGetTotalCommitLimit(v159) << 12;
-          *(_QWORD *)&v243 = MmGetPeakCommitment(v160) << 12;
-          *(_QWORD *)&v242 = MmGetSharedCommit() << 12;
+          *(_QWORD *)&v240 = MmGetResidentAvailablePages(v157) << 12;
+          *((_QWORD *)&v240 + 1) = MmGetTotalCommittedPages(v158) << 12;
+          *((_QWORD *)&v241 + 1) = MmGetTotalCommitLimit(v159) << 12;
+          *(_QWORD *)&v242 = MmGetPeakCommitment(v160) << 12;
+          *(_QWORD *)&v241 = MmGetSharedCommit() << 12;
           v161 = Src;
           if ( (unsigned __int64)Src < *((_QWORD *)&Src + 1) )
           {
             v161 = *((_QWORD *)&Src + 1);
           }
           *(_QWORD *)&Src = v161;
-          v162 = *((_QWORD *)&v242 + 1);
-          if ( *((_QWORD *)&v242 + 1) < *((_QWORD *)&v241 + 1) )
+          v162 = *((_QWORD *)&v241 + 1);
+          if ( *((_QWORD *)&v241 + 1) < *((_QWORD *)&v240 + 1) )
           {
-            v162 = *((_QWORD *)&v241 + 1);
+            v162 = *((_QWORD *)&v240 + 1);
           }
-          *((_QWORD *)&v242 + 1) = v162;
-          v163 = v243;
-          if ( (unsigned __int64)v243 < *((_QWORD *)&v241 + 1) )
+          *((_QWORD *)&v241 + 1) = v162;
+          v163 = v242;
+          if ( (unsigned __int64)v242 < *((_QWORD *)&v240 + 1) )
           {
-            v163 = *((_QWORD *)&v241 + 1);
+            v163 = *((_QWORD *)&v240 + 1);
           }
-          *(_QWORD *)&v243 = v163;
+          *(_QWORD *)&v242 = v163;
           *(_OWORD *)a4 = Src;
-          *(_OWORD *)(a4 + 16) = v241;
-          *(_OWORD *)(a4 + 32) = v242;
-          *(_QWORD *)(a4 + 48) = v243;
+          *(_OWORD *)(a4 + 16) = v240;
+          *(_OWORD *)(a4 + 32) = v241;
+          *(_QWORD *)(a4 + 48) = v242;
           Size = 56;
           goto LABEL_951;
         case 175:
           if ( v14 )
           {
-            v233 = 0LL;
-            result = ObReferenceObjectByHandle(Handle, 0x1000u, (POBJECT_TYPE)PsProcessType, Size_4, &v233, 0LL);
-            v152 = v233;
-            Process = (PEPROCESS)v233;
+            v232 = 0LL;
+            result = ObReferenceObjectByHandle(Handle, 0x1000u, (POBJECT_TYPE)PsProcessType, Size_4, &v232, 0LL);
+            v152 = v232;
+            Process = (PEPROCESS)v232;
             if ( result < 0 )
             {
               return result;
             }
-            v153 = v233;
+            v153 = v232;
           }
           else
           {
@@ -1487,7 +1486,7 @@ LABEL_637:
             {
               goto LABEL_438;
             }
-            ProcessorTopologyCount = VslQuerySecureKernelProfileInformation(v232, (struct _MDL *)v154, Length, &Size);
+            ProcessorTopologyCount = VslQuerySecureKernelProfileInformation(v231, (struct _MDL *)v154, Length, &Size);
             if ( ProcessorTopologyCount >= 0 )
             {
               memmove((void *)a4, v107, Size);
@@ -1511,15 +1510,15 @@ LABEL_716:
       }
       if ( v14 )
       {
-        v235 = 0LL;
-        result = ObReferenceObjectByHandle(Handle, 0x1000u, (POBJECT_TYPE)PsProcessType, Size_4, &v235, 0LL);
-        v152 = v235;
-        Process = (PEPROCESS)v235;
+        Object = 0LL;
+        result = ObReferenceObjectByHandle(Handle, 0x1000u, (POBJECT_TYPE)PsProcessType, Size_4, &Object, 0LL);
+        v152 = Object;
+        Process = (PEPROCESS)Object;
         if ( result < 0 )
         {
           return result;
         }
-        v153 = v235;
+        v153 = Object;
       }
       else
       {
@@ -1592,7 +1591,7 @@ LABEL_459:
             {
               p_ProcNumber = 0LL;
             }
-            v215 = (unsigned __int64)p_ProcNumber;
+            v214 = (unsigned __int64)p_ProcNumber;
             v107 = (struct _KAFFINITY_EX *)Information;
             while ( 1 )
             {
@@ -1627,7 +1626,7 @@ LABEL_459:
                 break;
               }
               NumberOfBytes = Size;
-              p_ProcNumber = (_PROCESSOR_NUMBER *)v215;
+              p_ProcNumber = (_PROCESSOR_NUMBER *)v214;
             }
             ProcessorTopologyCount = -1073741670;
 LABEL_466:
@@ -1651,7 +1650,7 @@ LABEL_468:
               {
                 goto LABEL_951;
               }
-              v93 = v209;
+              v93 = v208;
               goto LABEL_578;
             }
             return STATUS_INVALID_INFO_CLASS;
@@ -1803,7 +1802,7 @@ LABEL_850:
             }
             goto LABEL_290;
           }
-          v222[1] = 0;
+          v221[1] = 0;
           guard_dispatch_icall_no_overrides(48LL);
           goto LABEL_321;
         }
@@ -1916,17 +1915,17 @@ LABEL_423:
                 v172 = 0;
                 for ( j = 0; ; j = v171 )
                 {
-                  v205 = v171;
+                  v204 = v171;
                   if ( v172 >= (unsigned __int16)KeNumberNodes )
                   {
                     break;
                   }
-                  KeInitializeSchedulerSubNodeEnumerationContext(&v252, KeNodeBlock[j]);
-                  while ( !(unsigned int)KeEnumerateNextSchedulerSubNodeInNode(&v252, &v234) )
+                  KeInitializeSchedulerSubNodeEnumerationContext(&v251, KeNodeBlock[j]);
+                  while ( !(unsigned int)KeEnumerateNextSchedulerSubNodeInNode(&v251, &v233) )
                   {
-                    NumberOfBytes_4 = *(_WORD *)(v234 + 136);
-                    *(_QWORD *)(a4 + 8LL * NumberOfBytes_4) |= *(_QWORD *)(v234 + 16);
-                    v171 = v205;
+                    NumberOfBytes_4 = *(_WORD *)(v233 + 136);
+                    *(_QWORD *)(a4 + 8LL * NumberOfBytes_4) |= *(_QWORD *)(v233 + 16);
+                    v171 = v204;
                   }
                   v172 = ++v171;
                 }
@@ -1948,14 +1947,7 @@ LABEL_423:
           }
         }
 LABEL_939:
-        LODWORD(Object) = Length;
-        PageFileInformation = SeCodeIntegrityQueryPolicyInformation(
-                                a1,
-                                (__int64)Information,
-                                v16,
-                                a4,
-                                (__int64)Object,
-                                (__int64)&Size);
+        PageFileInformation = SeCodeIntegrityQueryPolicyInformation(a1);
         goto LABEL_947;
       }
       if ( a1 <= 211 )
@@ -2027,7 +2019,7 @@ LABEL_939:
             Size = 32;
             if ( Length == 32 )
             {
-              SystemPlatformBinary = WheaQuerySystemInformation(a4, 32LL, v14);
+              SystemPlatformBinary = WheaQuerySystemInformation(a4, 32LL);
               v27 = 16;
               goto LABEL_134;
             }
@@ -2170,7 +2162,7 @@ LABEL_939:
               {
                 v71 = KiProcessorBlock;
                 v72 = (unsigned int)v12;
-                v205 = v12;
+                v204 = v12;
                 do
                 {
                   v70 += *(_DWORD *)(*v71++ + 34812);
@@ -2192,9 +2184,9 @@ LABEL_939:
                 }
                 return STATUS_INFO_LENGTH_MISMATCH;
               }
-              if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v209 + 1) )
+              if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v208 + 1) )
               {
-                SystemPlatformBinary = ExGetBigPoolInfo(SHIDWORD(v209), (_DWORD *)a4, Length, &Size);
+                SystemPlatformBinary = ExGetBigPoolInfo(SHIDWORD(v208), (_DWORD *)a4, Length, &Size);
                 v27 = 7;
                 goto LABEL_134;
               }
@@ -2236,11 +2228,11 @@ LABEL_320:
             v76 = v75 - 1;
             if ( !v76 )
             {
-              if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v209 + 1) )
+              if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v208 + 1) )
               {
                 v77 = SeSinglePrivilegeCheck(SeLoadDriverPrivilege, Size_4);
                 SystemPlatformBinary = ExpQueryModuleInformationEx(
-                                         SHIDWORD(v209),
+                                         SHIDWORD(v208),
                                          (_WORD *)a4,
                                          Length,
                                          v77 == 0,
@@ -2327,7 +2319,7 @@ LABEL_320:
               return STATUS_INVALID_INFO_CLASS;
             }
             *(_OWORD *)ProcessId = 0LL;
-            v230 = 0LL;
+            v229 = 0LL;
             Size = 24;
             if ( Length != 24 )
             {
@@ -2336,15 +2328,15 @@ LABEL_290:
               goto LABEL_951;
             }
             *(_OWORD *)ProcessId = *(_OWORD *)a4;
-            v230 = *(void **)(a4 + 16);
+            v229 = *(void **)(a4 + 16);
             if ( !LOWORD(ProcessId[1]) && (BYTE2(ProcessId[1]) & 1) == 0 )
             {
-              if ( Size_4 && WORD1(ProcessId[1]) && ((unsigned __int8)v230 & 1) != 0 )
+              if ( Size_4 && WORD1(ProcessId[1]) && ((unsigned __int8)v229 & 1) != 0 )
               {
                 ExRaiseDatatypeMisalignment();
               }
               CurrentThread = KeGetCurrentThread();
-              v220 = WORD1(ProcessId[1]);
+              v219 = WORD1(ProcessId[1]);
               --CurrentThread->KernelApcDisable;
               v80 = PsLookupProcessByProcessId(ProcessId[0], &Process);
               if ( v80 < 0 )
@@ -2352,12 +2344,12 @@ LABEL_290:
                 KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
                 return v80;
               }
-              ProcessorTopologyCount = PsQueryFullProcessImageName((__int64)Process, (_OWORD *)(a4 + 8), v230, &v220);
+              ProcessorTopologyCount = PsQueryFullProcessImageName((__int64)Process, (_OWORD *)(a4 + 8), v229, &v219);
               ObfDereferenceObjectWithTag(Process, 'tlfD');
               KiLeaveCriticalRegionUnsafe((__int64)CurrentThread);
               if ( ProcessorTopologyCount == -1073741820 )
               {
-                *(_WORD *)(a4 + 10) = v220;
+                *(_WORD *)(a4 + 10) = v219;
               }
               goto LABEL_951;
             }
@@ -2369,19 +2361,19 @@ LABEL_290:
           {
             if ( Length >= v81 )
             {
-              v82 = v211;
+              v82 = v210;
             }
             else
             {
               v82 = Length >> 3;
             }
             v83 = Length < v81 ? 0xC0000004 : 0;
-            v217 = (_QWORD *)a4;
+            v216 = (_QWORD *)a4;
             KeFlushProcessWriteBuffers(1);
             v84 = 0;
             for ( k = Relationship_low; ; k = NumberOfBytes_4 )
             {
-              v205 = v84;
+              v204 = v84;
               if ( v84 >= v82 )
               {
                 break;
@@ -2390,10 +2382,10 @@ LABEL_290:
               ProcNumber.Number = v84;
               ProcNumber.Reserved = 0;
               v86 = *(_QWORD *)(*(_QWORD *)(KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)] + 24) + 72LL);
-              v87 = v217;
-              *v217 = v86;
-              v217 = v87 + 1;
-              v84 = v205 + 1;
+              v87 = v216;
+              *v216 = v86;
+              v216 = v87 + 1;
+              v84 = v204 + 1;
             }
 LABEL_382:
             ProcessorTopologyCount = v83;
@@ -2594,10 +2586,10 @@ LABEL_321:
           ProcessorTopologyCount = -1073741637;
           goto LABEL_951;
         }
-        WORD4(v236) = v13;
-        *(_QWORD *)&v236 = KeQueryGroupAffinity(v13);
-        v215 = __popcnt(v236);
-        ProcessorTopologyCount = PpmCapturePerformanceDistribution(0LL, 0, v215, (__int64)&v236, &NumberOfBytes);
+        WORD4(v235) = v13;
+        *(_QWORD *)&v235 = KeQueryGroupAffinity(v13);
+        v214 = __popcnt(v235);
+        ProcessorTopologyCount = PpmCapturePerformanceDistribution(0LL, 0, v214, (__int64)&v235, &NumberOfBytes);
         if ( ProcessorTopologyCount != -1073741820 )
         {
           goto LABEL_951;
@@ -2619,8 +2611,8 @@ LABEL_438:
         ProcessorTopologyCount = PpmCapturePerformanceDistribution(
                                    (unsigned __int64)v107,
                                    NumberOfBytes,
-                                   v215,
-                                   (__int64)&v236,
+                                   v214,
+                                   (__int64)&v235,
                                    &Size);
         if ( ProcessorTopologyCount >= 0 )
         {
@@ -2659,15 +2651,15 @@ LABEL_442:
           if ( Length < v108 )
           {
             LODWORD(v12) = Length >> 3;
-            v211 = Length >> 3;
+            v210 = Length >> 3;
             v109 = Length < v108;
           }
           v83 = v109 ? 0xC0000004 : 0;
-          v217 = (_QWORD *)a4;
+          v216 = (_QWORD *)a4;
           v110 = 0;
           while ( 1 )
           {
-            v205 = v110;
+            v204 = v110;
             if ( v110 >= (unsigned int)v12 )
             {
               break;
@@ -2676,12 +2668,12 @@ LABEL_442:
             ProcNumber.Number = v110;
             ProcNumber.Reserved = 0;
             v111 = *(_QWORD *)(KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)] + 34680);
-            v112 = v217;
-            *v217 = v111;
-            v217 = v112 + 1;
-            v110 = v205 + 1;
+            v112 = v216;
+            *v216 = v111;
+            v216 = v112 + 1;
+            v110 = v204 + 1;
             v13 = NumberOfBytes_4;
-            LODWORD(v12) = v211;
+            LODWORD(v12) = v210;
           }
           goto LABEL_382;
         }
@@ -2752,7 +2744,7 @@ LABEL_271:
       Size = 4 * (unsigned __int16)KeNumberNodes;
       if ( Length >= Size )
       {
-        v205 = 0;
+        v204 = 0;
         v125 = 0;
         v126 = 0;
         v127 = 0;
@@ -2761,10 +2753,10 @@ LABEL_271:
         {
           *(_DWORD *)(a4 + 4LL * v126) = *((_DWORD *)KeNodeDistance
                                          + v128
-                                         + (unsigned __int16)KeNumberNodes * (unsigned int)v214);
+                                         + (unsigned __int16)KeNumberNodes * (unsigned int)v213);
           v125 = v127 + 1;
           v128 = v127 + 1;
-          v205 = v127 + 1;
+          v204 = v127 + 1;
           v126 = ++v127;
         }
         goto LABEL_951;
@@ -2789,16 +2781,16 @@ LABEL_271:
         v118 = MmGetProcessPartitionId((__int64)KeGetCurrentThread()->ApcState.Process);
         *(_QWORD *)&Src = MmGetAvailablePages(v118);
         *((_QWORD *)&Src + 1) = MmGetTotalCommittedPages(v119);
-        *(_QWORD *)&v241 = MmGetTotalCommitLimit(v120);
+        *(_QWORD *)&v240 = MmGetTotalCommitLimit(v120);
         PeakCommitment = MmGetPeakCommitment(v121);
-        *((_QWORD *)&v241 + 1) = PeakCommitment;
+        *((_QWORD *)&v240 + 1) = PeakCommitment;
         if ( PeakCommitment < *((_QWORD *)&Src + 1) )
         {
           PeakCommitment = *((_QWORD *)&Src + 1);
         }
-        *((_QWORD *)&v241 + 1) = PeakCommitment;
+        *((_QWORD *)&v240 + 1) = PeakCommitment;
         *(_OWORD *)a4 = Src;
-        *(_OWORD *)(a4 + 16) = v241;
+        *(_OWORD *)(a4 + 16) = v240;
         goto LABEL_518;
       }
       if ( v117 != 1 )
@@ -2810,8 +2802,8 @@ LABEL_271:
       {
         goto LABEL_290;
       }
-      v238 = *(_DWORD *)a4;
-      if ( v238 == 1 )
+      v237 = *(_DWORD *)a4;
+      if ( v237 == 1 )
       {
         if ( Length >= 0xC )
         {
@@ -2866,9 +2858,9 @@ LABEL_524:
     }
     if ( (a4 & 7) == 0 )
     {
-      if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v209 + 1) )
+      if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v208 + 1) )
       {
-        SystemPlatformBinary = ExpGetHandleInformationEx(HIDWORD(v209), a4, Length, &Size);
+        SystemPlatformBinary = ExpGetHandleInformationEx(HIDWORD(v208), a4, Length, &Size);
         v27 = 5;
         goto LABEL_134;
       }
@@ -2894,9 +2886,9 @@ LABEL_524:
           }
           return STATUS_INFO_LENGTH_MISMATCH;
         }
-        if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v209 + 1) )
+        if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v208 + 1) )
         {
-          SystemPlatformBinary = ExpGetLockInformation(SHIDWORD(v209), a4, Length, &Size);
+          SystemPlatformBinary = ExpGetLockInformation(SHIDWORD(v208), a4, Length, &Size);
           v27 = 2;
           goto LABEL_134;
         }
@@ -2946,11 +2938,11 @@ LABEL_524:
                 }
                 return STATUS_INFO_LENGTH_MISMATCH;
               }
-              KeQueryBootTimeValues((_QWORD *)&Src + 1, (LARGE_INTEGER *)&Src, &v242);
+              KeQueryBootTimeValues((_QWORD *)&Src + 1, (LARGE_INTEGER *)&Src, &v241);
               v23 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 153);
-              *(_QWORD *)&v241 = *(_QWORD *)(v23 + 440);
-              DWORD2(v241) = *(_DWORD *)(v23 + 432);
-              *((_QWORD *)&v242 + 1) = SharedUserData.InterruptTimeBias;
+              *(_QWORD *)&v240 = *(_QWORD *)(v23 + 440);
+              DWORD2(v240) = *(_DWORD *)(v23 + 432);
+              *((_QWORD *)&v241 + 1) = SharedUserData.InterruptTimeBias;
               memmove((void *)a4, &Src, Length);
               goto LABEL_116;
             }
@@ -2982,9 +2974,9 @@ LABEL_127:
             {
               return STATUS_NOT_IMPLEMENTED;
             }
-            if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v209 + 1) )
+            if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v208 + 1) )
             {
-              SystemPlatformBinary = ExpQueryModuleInformation(SHIDWORD(v209), (_DWORD *)a4, Length, (int *)&Size);
+              SystemPlatformBinary = ExpQueryModuleInformation(SHIDWORD(v208), (_DWORD *)a4, Length, (int *)&Size);
               v27 = 0;
 LABEL_134:
               ProcessorTopologyCount = SystemPlatformBinary;
@@ -3050,9 +3042,9 @@ LABEL_761:
                     }
                     return STATUS_INFO_LENGTH_MISMATCH;
                   }
-                  if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v209 + 1) )
+                  if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v208 + 1) )
                   {
-                    SystemPlatformBinary = ExpGetObjectInformation(SHIDWORD(v209), a4, Length, &Size);
+                    SystemPlatformBinary = ExpGetObjectInformation(SHIDWORD(v208), a4, Length, &Size);
                     v27 = 6;
                     goto LABEL_134;
                   }
@@ -3070,9 +3062,9 @@ LABEL_761:
               }
               if ( (a4 & 7) == 0 )
               {
-                if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v209 + 1) )
+                if ( !(unsigned int)ExIsRestrictedCaller(Size_4, (_DWORD *)&v208 + 1) )
                 {
-                  SystemPlatformBinary = ExpGetHandleInformation(HIDWORD(v209), a4, Length, &Size);
+                  SystemPlatformBinary = ExpGetHandleInformation(HIDWORD(v208), a4, Length, &Size);
                   v27 = 4;
                   goto LABEL_134;
                 }
@@ -3128,10 +3120,10 @@ LABEL_178:
           return STATUS_INFO_LENGTH_MISMATCH;
         }
         v32 = 0;
-        v205 = 0;
+        v204 = 0;
         while ( 1 )
         {
-          v217 = (_QWORD *)a4;
+          v216 = (_QWORD *)a4;
           if ( v32 >= (unsigned int)v12 )
           {
             break;
@@ -3147,8 +3139,8 @@ LABEL_178:
           *(_DWORD *)(a4 + 16) = 0;
           *(_DWORD *)(a4 + 20) = 0;
           a4 += 24LL;
-          v205 = ++v32;
-          LODWORD(v12) = v211;
+          v204 = ++v32;
+          LODWORD(v12) = v210;
           v13 = Relationship_low;
         }
 LABEL_234:
@@ -3187,11 +3179,11 @@ LABEL_494:
     }
     MmQuerySystemWorkingSetInformation(v8, &Src);
     *(_OWORD *)a4 = Src;
-    *(_DWORD *)(a4 + 16) = v241;
-    v205 = 64;
-    *(_QWORD *)(a4 + 24) = *((_QWORD *)&v241 + 1);
-    *(_OWORD *)(a4 + 32) = v242;
-    *(_OWORD *)(a4 + 48) = v243;
+    *(_DWORD *)(a4 + 16) = v240;
+    v204 = 64;
+    *(_QWORD *)(a4 + 24) = *((_QWORD *)&v240 + 1);
+    *(_OWORD *)(a4 + 32) = v241;
+    *(_OWORD *)(a4 + 48) = v242;
     goto LABEL_474;
   }
   if ( a1 <= 50 )
@@ -3216,7 +3208,7 @@ LABEL_494:
           {
             v46 = KiProcessorBlock;
             v47 = (unsigned int)v12;
-            v205 = v12;
+            v204 = v12;
             do
             {
               v45 += *(_DWORD *)(*v46++ + 11580);
@@ -3304,7 +3296,7 @@ LABEL_951:
             {
               v41 = KiProcessorBlock;
               v42 = (unsigned int)v12;
-              v205 = v12;
+              v204 = v12;
               do
               {
                 v39 += *(_DWORD *)(*v41 + 35768);
@@ -3373,32 +3365,32 @@ LABEL_518:
             v52 = (__int128 *)*((_QWORD *)PsGetCurrentServerSiloGlobals() + 153);
             ExAcquireTimeRefreshLockShared();
             Src = *v52;
-            v241 = v52[1];
-            v242 = v52[2];
-            v243 = v52[3];
-            v244 = v52[4];
-            v245 = v52[5];
-            v246 = v52[6];
-            v247 = v52[7];
+            v240 = v52[1];
+            v241 = v52[2];
+            v242 = v52[3];
+            v243 = v52[4];
+            v244 = v52[5];
+            v245 = v52[6];
+            v246 = v52[7];
             v52 += 8;
-            v248 = *v52;
-            v249 = v52[1];
-            v250 = *((_QWORD *)v52 + 4);
-            v251 = *((_DWORD *)v52 + 10);
+            v247 = *v52;
+            v248 = v52[1];
+            v249 = *((_QWORD *)v52 + 4);
+            v250 = *((_DWORD *)v52 + 10);
             ExReleaseTimeRefreshLockShared();
             *(_OWORD *)a4 = Src;
-            *(_OWORD *)(a4 + 16) = v241;
-            *(_OWORD *)(a4 + 32) = v242;
-            *(_OWORD *)(a4 + 48) = v243;
-            *(_OWORD *)(a4 + 64) = v244;
-            *(_OWORD *)(a4 + 80) = v245;
-            *(_OWORD *)(a4 + 96) = v246;
+            *(_OWORD *)(a4 + 16) = v240;
+            *(_OWORD *)(a4 + 32) = v241;
+            *(_OWORD *)(a4 + 48) = v242;
+            *(_OWORD *)(a4 + 64) = v243;
+            *(_OWORD *)(a4 + 80) = v244;
+            *(_OWORD *)(a4 + 96) = v245;
             v53 = a4 + 128;
-            *(_OWORD *)(v53 - 16) = v247;
-            *(_OWORD *)v53 = v248;
-            *(_OWORD *)(v53 + 16) = v249;
-            *(_QWORD *)(v53 + 32) = v250;
-            *(_DWORD *)(v53 + 40) = v251;
+            *(_OWORD *)(v53 - 16) = v246;
+            *(_OWORD *)v53 = v247;
+            *(_OWORD *)(v53 + 16) = v248;
+            *(_QWORD *)(v53 + 32) = v249;
+            *(_DWORD *)(v53 + 40) = v250;
             Size = 172;
             goto LABEL_234;
           }
@@ -3428,8 +3420,8 @@ LABEL_518:
       {
         for ( m = 0; ; ++m )
         {
-          v205 = m;
-          v217 = (_QWORD *)a4;
+          v204 = m;
+          v216 = (_QWORD *)a4;
           if ( m >= (unsigned int)v12 )
           {
             break;
@@ -3439,10 +3431,10 @@ LABEL_518:
           ProcNumber.Reserved = 0;
           PoGetIdleTimes(&ProcNumber, (__int64)&Src, 0LL);
           *(_OWORD *)a4 = Src;
-          *(_OWORD *)(a4 + 16) = v241;
-          *(_OWORD *)(a4 + 32) = v242;
+          *(_OWORD *)(a4 + 16) = v240;
+          *(_OWORD *)(a4 + 32) = v241;
           a4 += 48LL;
-          LODWORD(v12) = v211;
+          LODWORD(v12) = v210;
           v13 = Relationship_low;
         }
         goto LABEL_951;
@@ -3489,11 +3481,11 @@ LABEL_834:
           }
           return STATUS_INFO_LENGTH_MISMATCH;
         }
-        v224 = *(_DWORD *)a4;
-        v239 = *(volatile void **)(a4 + 8);
-        v237 = *(_DWORD *)(a4 + 4);
-        ProbeForWrite(v239, v237, 4u);
-        PageFileInformation = ExpGetProcessInformation((__int64)v239, v237, &Size, &v224, 5);
+        v223 = *(_DWORD *)a4;
+        v238 = *(volatile void **)(a4 + 8);
+        v236 = *(_DWORD *)(a4 + 4);
+        ProbeForWrite(v238, v236, 4u);
+        PageFileInformation = ExpGetProcessInformation((__int64)v238, v236, &Size, &v223, 5);
       }
       else if ( a1 == 55 )
       {
@@ -3537,7 +3529,7 @@ LABEL_258:
     v58 = v57 - 1;
     if ( !v58 )
     {
-      PageFileInformation = ExpQueryNumaAvailableMemory(a4, Length, (__int64)&Size);
+      PageFileInformation = ExpQueryNumaAvailableMemory(a4);
       goto LABEL_947;
     }
     v59 = v58 - 1;
@@ -3579,34 +3571,34 @@ LABEL_474:
     Size = 80 * v12;
     if ( Length >= 80 * (int)v12 )
     {
-      v217 = (_QWORD *)a4;
+      v216 = (_QWORD *)a4;
       v62 = 0;
-      v205 = 0;
+      v204 = 0;
       while ( v62 < (unsigned int)v12 )
       {
         ProcNumber.Group = v13;
         ProcNumber.Number = v62;
         ProcNumber.Reserved = 0;
-        v213 = KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)];
-        PoGetPerfStateAndParkingInfo(&ProcNumber, (__int64)&Src, 0LL, &v231);
+        v212 = KiProcessorBlock[KeGetProcessorIndexFromNumber(&ProcNumber)];
+        PoGetPerfStateAndParkingInfo(&ProcNumber, (__int64)&Src, 0LL, &v230);
         memset_0((void *)a4, 0, 0x50uLL);
         v63 = KeMaximumIncrement;
-        v64 = v213;
+        v64 = v212;
         *(_QWORD *)(a4 + 40) = KeMaximumIncrement
-                             * (unsigned __int64)(unsigned int)(*(_DWORD *)(v213 + 34372) + *(_DWORD *)(v213 + 34376));
+                             * (unsigned __int64)(unsigned int)(*(_DWORD *)(v212 + 34372) + *(_DWORD *)(v212 + 34376));
         *(_QWORD *)(a4 + 48) = v63 * *(unsigned int *)(*(_QWORD *)(v64 + 24) + 652LL);
-        if ( BYTE12(v241) )
+        if ( BYTE12(v240) )
         {
           *(_BYTE *)a4 = BYTE8(Src);
           *(_BYTE *)(a4 + 7) = BYTE12(Src);
-          *(_BYTE *)(a4 + 8) = v241;
+          *(_BYTE *)(a4 + 8) = v240;
           *(_DWORD *)(a4 + 12) = 1;
         }
-        *(_QWORD *)(a4 + 72) = v231;
+        *(_QWORD *)(a4 + 72) = v230;
         a4 += 80LL;
-        v217 = (_QWORD *)a4;
-        v205 = ++v62;
-        LODWORD(v12) = v211;
+        v216 = (_QWORD *)a4;
+        v204 = ++v62;
+        LODWORD(v12) = v210;
         v13 = Relationship_low;
       }
       goto LABEL_951;

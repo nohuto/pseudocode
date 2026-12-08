@@ -100,7 +100,7 @@ LABEL_24:
       {
         break;
       }
-      KeFreezeExecution(0LL, 0LL);
+      KeFreezeExecution();
       KeStallExecutionProcessor(0xF4240u);
       KeThawExecution(1, v14, v15, v16);
       if ( !--v1 )

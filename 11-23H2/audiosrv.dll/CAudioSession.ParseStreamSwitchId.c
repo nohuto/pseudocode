@@ -123,7 +123,7 @@ __int64 __fastcall CAudioSession::ParseStreamSwitchId(
   {
     if ( *((int *)v11 + 4) >= 0 && *(_QWORD *)v10 == *(_QWORD *)v11 )
     {
-      v12 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v10, (__int64)v9);
+      v12 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v10);
       if ( _InterlockedExchangeAdd(v11 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v11 + 8LL))(*(_QWORD *)v11, v11);
@@ -151,7 +151,7 @@ __int64 __fastcall CAudioSession::ParseStreamSwitchId(
   {
     if ( *((int *)v16 + 4) >= 0 && *(_QWORD *)v15 == *(_QWORD *)v16 )
     {
-      v17 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v15, (__int64)v14);
+      v17 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v15);
       if ( _InterlockedExchangeAdd(v16 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v16 + 8LL))(*(_QWORD *)v16, v16);
@@ -179,7 +179,7 @@ __int64 __fastcall CAudioSession::ParseStreamSwitchId(
   {
     if ( *((int *)v21 + 4) >= 0 && *(_QWORD *)v20 == *(_QWORD *)v21 )
     {
-      v22 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v20, (__int64)v19);
+      v22 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v20);
       if ( _InterlockedExchangeAdd(v21 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v21 + 8LL))(*(_QWORD *)v21, v21);
@@ -207,7 +207,7 @@ __int64 __fastcall CAudioSession::ParseStreamSwitchId(
   {
     if ( *((int *)v26 + 4) >= 0 && *(_QWORD *)v25 == *(_QWORD *)v26 )
     {
-      v27 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v25, (__int64)v24);
+      v27 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v25);
       if ( _InterlockedExchangeAdd(v26 + 4, 0xFFFFFFFF) <= 1 )
       {
         (*(void (__fastcall **)(_QWORD, volatile signed __int32 *))(**(_QWORD **)v26 + 8LL))(*(_QWORD *)v26, v26);

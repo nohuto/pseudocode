@@ -40,68 +40,62 @@ __int64 __fastcall xxxMNCompute(
   struct tagDpiKMMetricsCacheNode *DpiMetricsForDpi; // rax
   __int64 v20; // rdx
   __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // r8
-  __int64 v25; // r9
-  int v26; // ebx
-  unsigned int v27; // r13d
-  unsigned int v28; // ebp
-  __int64 *v29; // r14
-  __int64 v30; // r14
-  struct tagMENU *v31; // rcx
-  int v32; // eax
+  int v22; // ebx
+  unsigned int v23; // r13d
+  unsigned int v24; // ebp
+  __int64 *v25; // r14
+  __int64 v26; // r14
+  struct tagMENU *v27; // rcx
+  int v28; // eax
+  __int64 v29; // rdx
+  BOOL v30; // eax
+  int v31; // ebx
+  __int64 v32; // rcx
   __int64 v33; // rdx
-  BOOL v34; // eax
-  int v35; // ebx
-  __int64 v36; // rcx
-  __int64 v37; // rdx
-  __int64 v38; // r8
-  __int64 v39; // r9
-  struct tagMENU *v40; // rcx
-  _WORD *v41; // rax
-  int v42; // ebx
-  __int64 v43; // rdi
-  struct tagDpiKMMetricsCacheNode *v44; // rax
-  int v45; // r8d
-  __int64 v46; // rcx
-  int v47; // ebx
-  unsigned int v48; // eax
-  __int64 v49; // rcx
-  unsigned int v50; // ebx
-  HDC v51; // rdx
-  struct tagMENU *v53; // rcx
+  struct tagMENU *v34; // rcx
+  _WORD *v35; // rax
+  int v36; // ebx
+  __int64 v37; // rdi
+  struct tagDpiKMMetricsCacheNode *v38; // rax
+  int v39; // r8d
+  __int64 v40; // rcx
+  int v41; // ebx
+  unsigned int v42; // eax
+  __int64 v43; // rcx
+  unsigned int v44; // ebx
+  HDC v45; // rdx
+  struct tagMENU *v47; // rcx
   int DpiDependentMetric; // eax
-  int v55; // ebx
-  unsigned int v56; // ebx
-  int v57; // r8d
-  __int64 v58; // rcx
-  int v59; // r10d
-  __int64 v60; // rcx
+  int v49; // ebx
+  unsigned int v50; // ebx
+  int v51; // r8d
+  __int64 v52; // rcx
+  int v53; // r10d
+  __int64 v54; // rcx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 *v62; // rax
-  __int64 v63; // rcx
-  __int64 v64; // rbx
-  int v65; // edx
-  unsigned int v66; // r10d
+  __int64 *v56; // rax
+  __int64 v57; // rcx
+  __int64 v58; // rbx
+  int v59; // edx
+  unsigned int v60; // r10d
   __int64 *i; // r9
-  __int64 v68; // r8
-  int v69; // [rsp+40h] [rbp-98h]
-  int v70; // [rsp+44h] [rbp-94h]
-  int v71; // [rsp+48h] [rbp-90h]
-  unsigned int v72; // [rsp+4Ch] [rbp-8Ch]
-  int v73; // [rsp+50h] [rbp-88h]
-  __int64 v74; // [rsp+58h] [rbp-80h] BYREF
+  __int64 v62; // r8
+  int v63; // [rsp+40h] [rbp-98h]
+  int v64; // [rsp+44h] [rbp-94h]
+  int v65; // [rsp+48h] [rbp-90h]
+  unsigned int v66; // [rsp+4Ch] [rbp-8Ch]
+  int v67; // [rsp+50h] [rbp-88h]
+  __int64 v68; // [rsp+58h] [rbp-80h] BYREF
   Gre::Base *DCEx; // [rsp+60h] [rbp-78h]
-  __int64 v76[3]; // [rsp+70h] [rbp-68h] BYREF
-  struct tagTHREADINFO *v77; // [rsp+88h] [rbp-50h]
-  unsigned int v78; // [rsp+E0h] [rbp+8h]
-  unsigned int v80; // [rsp+F0h] [rbp+18h]
+  __int64 v70[3]; // [rsp+70h] [rbp-68h] BYREF
+  struct tagTHREADINFO *v71; // [rsp+88h] [rbp-50h]
+  unsigned int v72; // [rsp+E0h] [rbp+8h]
+  unsigned int v74; // [rsp+F0h] [rbp+18h]
 
   v8 = 0;
-  v74 = 0LL;
-  v80 = 0;
-  v77 = PtiCurrent();
+  v68 = 0LL;
+  v74 = 0;
+  v71 = PtiCurrent();
   if ( a3 )
   {
     v12 = *(_QWORD *)(a3 + 40);
@@ -140,23 +134,23 @@ __int64 __fastcall xxxMNCompute(
   }
   if ( a2 != *(_QWORD *)(**a1 + 80) )
   {
-    v62 = *a1;
-    v76[1] = a2;
-    v76[0] = *v62 + 80;
-    HMAssignmentLock((__int64)v76, 0LL);
+    v56 = *a1;
+    v70[1] = a2;
+    v70[0] = *v56 + 80;
+    HMAssignmentLock((__int64)v70, 0LL);
   }
   if ( a7 )
   {
-    v80 = *a7;
+    v74 = *a7;
   }
   if ( !*(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) )
   {
     return 0LL;
   }
-  v71 = *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 40LL) & 1;
-  if ( v71 )
+  v65 = *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 40LL) & 1;
+  if ( v65 )
   {
-    v80 = 0;
+    v74 = 0;
   }
   else if ( a2 )
   {
@@ -181,283 +175,283 @@ __int64 __fastcall xxxMNCompute(
   DCEx = (Gre::Base *)_GetDCEx(v17, 0LL, v16);
   v18 = DCEx;
   DpiMetricsForDpi = GetDpiMetricsForDpi(WindowDpiLastNotify);
-  v76[0] = GreSelectFont(DCEx, *((_QWORD *)DpiMetricsForDpi + 1));
+  v70[0] = GreSelectFont(DCEx, *((_QWORD *)DpiMetricsForDpi + 1));
+  v66 = 0;
+  v64 = 0;
   v72 = 0;
-  v70 = 0;
-  v78 = 0;
-  if ( IsInsideUserApiHook(v21, v20, v22, v23) && a2 )
+  if ( IsInsideUserApiHook(v21, v20) && a2 )
   {
     xxxSendUAHInitMenuMessage(a2, (__int64)a1, (__int64)DCEx);
   }
-  v26 = 0;
-  v69 = a5;
-  v27 = a4;
-  v28 = 0;
-  v73 = 0;
+  v22 = 0;
+  v63 = a5;
+  v23 = a4;
+  v24 = 0;
+  v67 = 0;
   *(_DWORD *)(**a1 + 72) = 0;
-  v29 = a1[2];
-  if ( !v29 )
+  v25 = a1[2];
+  if ( !v25 )
   {
-    v29 = (__int64 *)**a1;
+    v25 = (__int64 *)**a1;
   }
-  if ( *(_DWORD *)(v29[5] + 44) )
+  if ( *(_DWORD *)(v25[5] + 44) )
   {
-    v30 = v29[11];
+    v26 = v25[11];
   }
   else
   {
-    v30 = 0LL;
+    v26 = 0LL;
   }
   if ( !*(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) )
   {
     goto LABEL_59;
   }
-  while ( v30 )
+  while ( v26 )
   {
-    v31 = (struct tagMENU *)a1[2];
-    if ( !v31 )
+    v27 = (struct tagMENU *)a1[2];
+    if ( !v27 )
     {
-      v31 = (struct tagMENU *)**a1;
+      v27 = (struct tagMENU *)**a1;
     }
-    v32 = MNIsOwnerDrawItem(v31, (struct tagITEM *)v30, v24, v25);
-    v33 = *(_QWORD *)v30;
-    if ( (**(_DWORD **)v30 & 0x800) == 0 || v32 && *((_WORD *)v77 + 332) >= 0x400u )
+    v28 = MNIsOwnerDrawItem(v27, (struct tagITEM *)v26);
+    v29 = *(_QWORD *)v26;
+    if ( (**(_DWORD **)v26 & 0x800) == 0 || v28 && *((_WORD *)v71 + 332) >= 0x400u )
     {
-      v34 = *(_QWORD *)(v33 + 96) && *(_QWORD *)(v30 + 24);
-      v73 = v34 | v26;
-      v35 = v71;
-      xxxMNItemSize(a1, a2, WindowDpiLastNotify, v18, (struct tagITEM *)v30, v71, (unsigned int *)&v74);
-      v36 = (__int64)a1[2];
-      if ( !v36 )
+      v30 = *(_QWORD *)(v29 + 96) && *(_QWORD *)(v26 + 24);
+      v67 = v30 | v22;
+      v31 = v65;
+      xxxMNItemSize(a1, a2, WindowDpiLastNotify, v18, (struct tagITEM *)v26, v65, (unsigned int *)&v68);
+      v32 = (__int64)a1[2];
+      if ( !v32 )
       {
-        v36 = **a1;
+        v32 = **a1;
       }
-      if ( !MNIspItemValid(v36, v30) )
+      if ( !MNIspItemValid(v32, v26) )
       {
         break;
       }
-      *(_QWORD *)(*(_QWORD *)v30 + 72LL) = v74;
-      if ( !v71 && (!*(_QWORD *)(*(_QWORD *)v30 + 96LL) || *(_QWORD *)(v30 + 24)) )
+      *(_QWORD *)(*(_QWORD *)v26 + 72LL) = v68;
+      if ( !v65 && (!*(_QWORD *)(*(_QWORD *)v26 + 96LL) || *(_QWORD *)(v26 + 24)) )
       {
-        v40 = (struct tagMENU *)a1[2];
-        if ( !v40 )
+        v34 = (struct tagMENU *)a1[2];
+        if ( !v34 )
         {
-          v40 = (struct tagMENU *)**a1;
+          v34 = (struct tagMENU *)**a1;
         }
-        if ( !(unsigned int)MNIsUAHMenu(v40, v37, v38, v39) )
+        if ( !(unsigned int)MNIsUAHMenu(v34, v33) )
         {
-          *(_DWORD *)(*(_QWORD *)v30 + 72LL) += 2 * *((_DWORD *)GetDpiMetricsForDpi(WindowDpiLastNotify) + 4);
+          *(_DWORD *)(*(_QWORD *)v26 + 72LL) += 2 * *((_DWORD *)GetDpiMetricsForDpi(WindowDpiLastNotify) + 4);
         }
       }
     }
     else
     {
-      *(_DWORD *)(v33 + 72) = 0;
+      *(_DWORD *)(v29 + 72) = 0;
       DpiDependentMetric = GetDpiDependentMetric(26, WindowDpiLastNotify);
-      v35 = v71;
-      v37 = (unsigned int)(DpiDependentMetric >> 31);
-      LODWORD(v37) = DpiDependentMetric % 2;
-      *(_DWORD *)(*(_QWORD *)v30 + 76LL) = DpiDependentMetric / 2;
+      v31 = v65;
+      v33 = (unsigned int)(DpiDependentMetric >> 31);
+      LODWORD(v33) = DpiDependentMetric % 2;
+      *(_DWORD *)(*(_QWORD *)v26 + 76LL) = DpiDependentMetric / 2;
     }
-    if ( v80 && *(_DWORD *)(*(_QWORD *)v30 + 76LL) < v80 )
+    if ( v74 && *(_DWORD *)(*(_QWORD *)v26 + 76LL) < v74 )
     {
-      *(_DWORD *)(*(_QWORD *)v30 + 76LL) = v80;
+      *(_DWORD *)(*(_QWORD *)v26 + 76LL) = v74;
     }
-    if ( !v28 )
+    if ( !v24 )
     {
-      v8 = *(_DWORD *)(*(_QWORD *)v30 + 76LL);
+      v8 = *(_DWORD *)(*(_QWORD *)v26 + 76LL);
     }
-    if ( v35 )
+    if ( v31 )
     {
-      v55 = **(_DWORD **)v30 & 0x60;
-      if ( v55 || *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) == v28 + 1 )
+      v49 = **(_DWORD **)v26 & 0x60;
+      if ( v49 || *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) == v24 + 1 )
       {
-        v57 = v70;
-        if ( *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) == v28 + 1 && *(_DWORD *)(*(_QWORD *)v30 + 72LL) > v70 )
+        v51 = v64;
+        if ( *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) == v24 + 1 && *(_DWORD *)(*(_QWORD *)v26 + 72LL) > v64 )
         {
-          v57 = *(_DWORD *)(*(_QWORD *)v30 + 72LL);
+          v51 = *(_DWORD *)(*(_QWORD *)v26 + 72LL);
         }
-        xxxMNRecalcTabStrings(v18, (__int64)a1, v78, v28 + (v55 == 0), v57, v69);
-        v58 = (__int64)a1[2];
-        if ( !v58 )
+        xxxMNRecalcTabStrings(v18, (__int64)a1, v72, v24 + (v49 == 0), v51, v63);
+        v52 = (__int64)a1[2];
+        if ( !v52 )
         {
-          v58 = **a1;
+          v52 = **a1;
         }
-        if ( !MNIspItemValid(v58, v30) )
+        if ( !MNIspItemValid(v52, v26) )
         {
           break;
         }
-        if ( v55 )
+        if ( v49 )
         {
-          v27 = a4;
-          v50 = v28;
-          v69 = v59 + 4;
-          v78 = v28;
-          v70 = *(_DWORD *)(*(_QWORD *)v30 + 72LL);
-          if ( *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) == v28 + 1 )
+          v23 = a4;
+          v44 = v24;
+          v63 = v53 + 4;
+          v72 = v24;
+          v64 = *(_DWORD *)(*(_QWORD *)v26 + 72LL);
+          if ( *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) == v24 + 1 )
           {
-            xxxMNRecalcTabStrings(v18, (__int64)a1, v28, v28 + 1, *(_DWORD *)(*(_QWORD *)v30 + 72LL), v59 + 4);
-            v63 = (__int64)a1[2];
-            if ( !v63 )
+            xxxMNRecalcTabStrings(v18, (__int64)a1, v24, v24 + 1, *(_DWORD *)(*(_QWORD *)v26 + 72LL), v53 + 4);
+            v57 = (__int64)a1[2];
+            if ( !v57 )
             {
-              v63 = **a1;
+              v57 = **a1;
             }
-            if ( !MNIspItemValid(v63, v30) )
+            if ( !MNIspItemValid(v57, v26) )
             {
               goto LABEL_58;
             }
           }
         }
-        if ( *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) == v28 + 1 )
+        if ( *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) == v24 + 1 )
         {
-          *(_DWORD *)(**a1 + 64) = v59;
+          *(_DWORD *)(**a1 + 64) = v53;
         }
       }
-      v56 = v72;
-      *(_DWORD *)(*(_QWORD *)v30 + 64LL) = v69;
-      *(_DWORD *)(*(_QWORD *)v30 + 68LL) = v27;
-      v46 = *(_QWORD *)v30;
-      v27 += *(_DWORD *)(*(_QWORD *)v30 + 76LL);
-      if ( v72 < v27 )
+      v50 = v66;
+      *(_DWORD *)(*(_QWORD *)v26 + 64LL) = v63;
+      *(_DWORD *)(*(_QWORD *)v26 + 68LL) = v23;
+      v40 = *(_QWORD *)v26;
+      v23 += *(_DWORD *)(*(_QWORD *)v26 + 76LL);
+      if ( v66 < v23 )
       {
-        v56 = v27;
+        v50 = v23;
       }
-      v72 = v56;
+      v66 = v50;
     }
     else
     {
-      v41 = *(_WORD **)(v30 + 24);
-      if ( v41 && *v41 == 8 )
+      v35 = *(_WORD **)(v26 + 24);
+      if ( v35 && *v35 == 8 )
       {
-        v53 = (struct tagMENU *)a1[2];
-        if ( !v53 )
+        v47 = (struct tagMENU *)a1[2];
+        if ( !v47 )
         {
-          v53 = (struct tagMENU *)**a1;
+          v47 = (struct tagMENU *)**a1;
         }
-        if ( !(unsigned int)MNIsUAHMenu(v53, v37, v38, v39) )
+        if ( !(unsigned int)MNIsUAHMenu(v47, v33) )
         {
-          *(_DWORD *)(*(_QWORD *)v30 + 72LL) -= *((_DWORD *)GetDpiMetricsForDpi(WindowDpiLastNotify) + 4);
+          *(_DWORD *)(*(_QWORD *)v26 + 72LL) -= *((_DWORD *)GetDpiMetricsForDpi(WindowDpiLastNotify) + 4);
         }
       }
-      if ( (**(_DWORD **)v30 & 0x60) != 0
-        || (v42 = *(_DWORD *)(*(_QWORD *)v30 + 72LL),
-            v43 = **a1,
-            v44 = GetDpiMetricsForDpi(WindowDpiLastNotify),
-            v45 = v69,
-            v69 + v42 + *((_DWORD *)v44 + 4) > (unsigned int)(*(_DWORD *)(v43 + 64) + a5))
-        && v28 )
+      if ( (**(_DWORD **)v26 & 0x60) != 0
+        || (v36 = *(_DWORD *)(*(_QWORD *)v26 + 72LL),
+            v37 = **a1,
+            v38 = GetDpiMetricsForDpi(WindowDpiLastNotify),
+            v39 = v63,
+            v63 + v36 + *((_DWORD *)v38 + 4) > (unsigned int)(*(_DWORD *)(v37 + 64) + a5))
+        && v24 )
       {
-        v27 += v8;
-        v45 = a5;
-        v8 = *(_DWORD *)(*(_QWORD *)v30 + 76LL);
+        v23 += v8;
+        v39 = a5;
+        v8 = *(_DWORD *)(*(_QWORD *)v26 + 76LL);
       }
       v18 = DCEx;
-      *(_DWORD *)(*(_QWORD *)v30 + 68LL) = v27;
-      *(_DWORD *)(*(_QWORD *)v30 + 64LL) = v45;
-      v46 = *(_QWORD *)v30;
-      v69 = *(_DWORD *)(*(_QWORD *)v30 + 72LL) + v45;
+      *(_DWORD *)(*(_QWORD *)v26 + 68LL) = v23;
+      *(_DWORD *)(*(_QWORD *)v26 + 64LL) = v39;
+      v40 = *(_QWORD *)v26;
+      v63 = *(_DWORD *)(*(_QWORD *)v26 + 72LL) + v39;
     }
-    v47 = v70;
-    if ( v70 < *(_DWORD *)(v46 + 72) )
+    v41 = v64;
+    if ( v64 < *(_DWORD *)(v40 + 72) )
     {
-      v47 = *(_DWORD *)(v46 + 72);
+      v41 = *(_DWORD *)(v40 + 72);
     }
-    v48 = *(_DWORD *)(v46 + 76);
-    v70 = v47;
-    if ( v8 != v48 )
+    v42 = *(_DWORD *)(v40 + 76);
+    v64 = v41;
+    if ( v8 != v42 )
     {
-      if ( v8 < v48 )
+      if ( v8 < v42 )
       {
-        v8 = *(_DWORD *)(v46 + 76);
+        v8 = *(_DWORD *)(v40 + 76);
       }
-      if ( v71 )
+      if ( v65 )
       {
         goto LABEL_54;
       }
-      v80 = v8;
+      v74 = v8;
 LABEL_53:
-      v72 = v8 + v27;
+      v66 = v8 + v23;
       goto LABEL_54;
     }
-    if ( !v71 )
+    if ( !v65 )
     {
       goto LABEL_53;
     }
 LABEL_54:
-    v49 = (__int64)a1[2];
-    ++v28;
-    if ( !v49 )
+    v43 = (__int64)a1[2];
+    ++v24;
+    if ( !v43 )
     {
-      v49 = **a1;
+      v43 = **a1;
     }
-    v30 = MNGetpItemFromIndex(v49, v28);
-    v26 = v73;
-    if ( v28 >= *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) )
+    v26 = MNGetpItemFromIndex(v43, v24);
+    v22 = v67;
+    if ( v24 >= *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) )
     {
       break;
     }
   }
-  v50 = v78;
+  v44 = v72;
 LABEL_58:
-  if ( !v73 || v50 )
+  if ( !v67 || v44 )
   {
 LABEL_59:
     *(_DWORD *)(**a1 + 72) = 0;
     goto LABEL_60;
   }
-  v60 = **a1;
-  if ( *(int *)(*(_QWORD *)(v60 + 40) + 40LL) >= 0 )
+  v54 = **a1;
+  if ( *(int *)(*(_QWORD *)(v54 + 40) + 40LL) >= 0 )
   {
-    if ( (*(_DWORD *)(*(_QWORD *)(v60 + 40) + 40LL) & 0x4000000) == 0 )
+    if ( (*(_DWORD *)(*(_QWORD *)(v54 + 40) + 40LL) & 0x4000000) == 0 )
     {
       *(_DWORD *)(**a1 + 72) += *(__int16 *)(GetOemBitmapInfoForCurrentThread(63) + 4) + 2;
       goto LABEL_61;
     }
-    v64 = **a1;
-    if ( *(_DWORD *)(v64 + 72) <= (unsigned int)*(__int16 *)(GetOemBitmapInfoForCurrentThread(63) + 4) )
+    v58 = **a1;
+    if ( *(_DWORD *)(v58 + 72) <= (unsigned int)*(__int16 *)(GetOemBitmapInfoForCurrentThread(63) + 4) )
     {
-      v65 = *(__int16 *)(GetOemBitmapInfoForCurrentThread(63) + 4);
+      v59 = *(__int16 *)(GetOemBitmapInfoForCurrentThread(63) + 4);
     }
     else
     {
-      v65 = *(_DWORD *)(**a1 + 72);
+      v59 = *(_DWORD *)(**a1 + 72);
     }
-    *(_DWORD *)(**a1 + 72) = v65;
+    *(_DWORD *)(**a1 + 72) = v59;
     *(_DWORD *)(**a1 + 72) += 2;
 LABEL_60:
-    v50 = v78;
+    v44 = v72;
     goto LABEL_61;
   }
-  *(_DWORD *)(v60 + 72) += 2;
+  *(_DWORD *)(v54 + 72) += 2;
 LABEL_61:
   if ( *(_DWORD *)(**a1 + 72) )
   {
     *(_DWORD *)(**a1 + 72) += 2;
   }
-  if ( v50 )
+  if ( v44 )
   {
     if ( *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL) )
     {
       if ( (***(_DWORD ***)(**a1 + 88) & 0x4000) != 0 )
       {
-        v66 = 0;
+        v60 = 0;
         for ( i = *(__int64 **)(**a1 + 88);
-              v66 < *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL);
-              *(_DWORD *)(v68 + 64) = *(_DWORD *)(**a1 + 64) - *(_DWORD *)(v68 + 72) - *(_DWORD *)(v68 + 64) )
+              v60 < *(_DWORD *)(*(_QWORD *)(**a1 + 40) + 44LL);
+              *(_DWORD *)(v62 + 64) = *(_DWORD *)(**a1 + 64) - *(_DWORD *)(v62 + 72) - *(_DWORD *)(v62 + 64) )
         {
-          ++v66;
-          v68 = *i;
+          ++v60;
+          v62 = *i;
           i += 12;
         }
       }
     }
   }
-  GreSelectFont(v18, v76[0]);
-  _ReleaseDC((HWND)v18, v51);
-  *(_DWORD *)(**a1 + 68) = v72 - a4;
+  GreSelectFont(v18, v70[0]);
+  _ReleaseDC((HWND)v18, v45);
+  *(_DWORD *)(**a1 + 68) = v66 - a4;
   if ( a7 )
   {
-    *a7 = v80;
+    *a7 = v74;
   }
   return *(unsigned int *)(**a1 + 68);
 }

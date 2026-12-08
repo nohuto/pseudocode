@@ -7,19 +7,19 @@
  *     CreateScreenPalette
  */
 
-void __fastcall PasteScreenPalette(struct tagWINDOWSTATION *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall PasteScreenPalette(struct tagWINDOWSTATION *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  void *v6; // [rsp+48h] [rbp+10h] BYREF
-  void *v7; // [rsp+50h] [rbp+18h] BYREF
+  void *v4; // [rsp+48h] [rbp+10h] BYREF
+  void *v5; // [rsp+50h] [rbp+18h] BYREF
 
-  v7 = 0LL;
-  v6 = 0LL;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  if ( (int)CreateScreenPalette(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 56LL), &v7, (__int64 *)&v6) >= 0 )
+  v5 = 0LL;
+  v4 = 0LL;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  if ( (int)CreateScreenPalette(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 56LL), &v5, (__int64 *)&v4) >= 0 )
   {
-    InternalSetClipboardData(a1, 9u, v6, 0, 1);
-    GreSetPaletteOwner((__int64)v6, 0LL);
-    Win32FreePool(v7);
+    InternalSetClipboardData(a1, 9u, v4, 0, 1);
+    GreSetPaletteOwner((__int64)v4, 0LL);
+    Win32FreePool(v5);
   }
 }

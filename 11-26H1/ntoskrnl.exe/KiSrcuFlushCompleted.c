@@ -60,7 +60,7 @@ _QWORD **__fastcall KiSrcuFlushCompleted(__int64 *a1, int a2)
 LABEL_6:
   v7 = a1[6];
   v8 = a1 + 9;
-  while ( (__int64 *)*v8 != v8 && (int)KiSrcuCompareGraceSequence(v7, *(_QWORD *)(*v8 + 16), *v8) >= 0 )
+  while ( (__int64 *)*v8 != v8 && (int)KiSrcuCompareGraceSequence(v7, *(_QWORD *)(*v8 + 16)) >= 0 )
   {
     v10 = *v9;
     if ( *(_QWORD **)(*v9 + 8LL) != v9

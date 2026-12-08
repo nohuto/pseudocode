@@ -22,13 +22,15 @@ _QWORD *__fastcall std::vector<std::shared_ptr<WallpaperSurface>>::_Emplace_real
   __int64 v8; // r12
   __int64 v9; // r15
   SIZE_T size_of; // rax
-  _QWORD *v11; // rdi
-  _QWORD *v12; // rsi
-  char *v13; // rdx
-  _QWORD *v14; // r8
-  char *v15; // rcx
+  _QWORD *v11; // rax
+  _QWORD *v12; // rdi
+  _QWORD *v13; // rsi
+  char *v14; // rdx
+  _QWORD *v15; // r8
+  char *v16; // rcx
   _QWORD *result; // rax
-  __int64 v17; // [rsp+70h] [rbp+8h]
+  void *v18; // [rsp+20h] [rbp-48h]
+  __int64 v19; // [rsp+70h] [rbp+8h]
 
   v6 = (unsigned __int64)&a2[-*a1];
   v7 = (__int64)(a1[1] - *a1) >> 4;
@@ -40,36 +42,38 @@ _QWORD *__fastcall std::vector<std::shared_ptr<WallpaperSurface>>::_Emplace_real
   v9 = std::vector<CConflictResolutionDlg::TileIconResult>::_Calculate_growth(a1, v7 + 1);
   size_of = std::_Get_size_of_n<16>(v9);
   v11 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-  v12 = (_QWORD *)((char *)v11 + (v6 & 0xFFFFFFFFFFFFFFF0uLL));
+  v12 = v11;
+  v18 = v11;
+  v13 = (_QWORD *)((char *)v11 + (v6 & 0xFFFFFFFFFFFFFFF0uLL));
   try
   {
-    std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v12, a3);
-    v17 = (__int64)v12;
-    v13 = (char *)a1[1];
-    v14 = v11;
-    v15 = (char *)*a1;
-    if ( a2 != v13 )
+    std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v13, a3);
+    v19 = (__int64)v13;
+    v14 = (char *)a1[1];
+    v15 = v12;
+    v16 = (char *)*a1;
+    if ( a2 != v14 )
     {
       std::_Uninitialized_move<std::shared_ptr<WallpaperSurface> *,std::allocator<std::shared_ptr<WallpaperSurface>>>(
-        v15,
+        v16,
         a2,
-        v11);
-      v17 = (__int64)v11;
-      v14 = v12 + 2;
-      v13 = (char *)a1[1];
-      v15 = a2;
+        v12);
+      v19 = (__int64)v12;
+      v15 = v13 + 2;
+      v14 = (char *)a1[1];
+      v16 = a2;
     }
     std::_Uninitialized_move<std::shared_ptr<WallpaperSurface> *,std::allocator<std::shared_ptr<WallpaperSurface>>>(
-      v15,
-      v13,
-      v14);
-    std::vector<std::shared_ptr<WallpaperSurface>>::_Change_array((__int64)a1, (__int64)v11, v8, v9);
-    result = v12;
+      v16,
+      v14,
+      v15);
+    std::vector<std::shared_ptr<WallpaperSurface>>::_Change_array((__int64)a1, (__int64)v12, v8, v9);
+    result = v13;
   }
   catch ( ... )
   {
-    std::_Destroy_range<std::allocator<std::shared_ptr<WallpaperSurface>>>(v17, (__int64)(v12 + 2));
-    std::_Deallocate<16,0>(v11, (const struct std::nothrow_t *)(16 * v9));
+    std::_Destroy_range<std::allocator<std::shared_ptr<WallpaperSurface>>>(v19, (__int64)(v13 + 2));
+    std::_Deallocate<16,0>(v18, (const struct std::nothrow_t *)(16 * v9));
     throw;
   }
   return result;

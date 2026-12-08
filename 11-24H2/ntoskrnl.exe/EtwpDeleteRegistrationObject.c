@@ -67,7 +67,7 @@ __int64 __fastcall EtwpDeleteRegistrationObject(__int64 *BugCheckParameter2)
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v6 = KeAbPreAcquire((__int64)(v4 + 83), 0LL, 0LL);
+      v6 = KeAbPreAcquire((__int64)(v4 + 83), 0LL);
       v7 = v6;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v4 + 166, 0LL) )
       {
@@ -82,7 +82,7 @@ __int64 __fastcall EtwpDeleteRegistrationObject(__int64 *BugCheckParameter2)
     v8 = KeGetCurrentThread();
     --v8->KernelApcDisable;
     v9 = (signed __int64 *)(v1 + 664);
-    v10 = KeAbPreAcquire(v1 + 664, 0LL, 0LL);
+    v10 = KeAbPreAcquire(v1 + 664, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 664), 0LL) )
     {
@@ -122,7 +122,7 @@ __int64 __fastcall EtwpDeleteRegistrationObject(__int64 *BugCheckParameter2)
               ExfReleasePushLock((_QWORD *)(v1 + 664));
             }
             KeAbPostRelease(v1 + 664);
-            KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            KeLeaveCriticalRegionThread();
             if ( v4 )
             {
               v4[84] = 0LL;
@@ -138,7 +138,7 @@ __int64 __fastcall EtwpDeleteRegistrationObject(__int64 *BugCheckParameter2)
                 ExfReleasePushLock(v4 + 83);
               }
               KeAbPostRelease((ULONG_PTR)(v4 + 83));
-              KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+              KeLeaveCriticalRegionThread();
             }
             goto LABEL_36;
           }
@@ -148,7 +148,7 @@ __int64 __fastcall EtwpDeleteRegistrationObject(__int64 *BugCheckParameter2)
 LABEL_14:
     __fastfail(3u);
   }
-  v14 = KeAbPreAcquire((__int64)&EtwpReplyListLock, 0LL, 0LL);
+  v14 = KeAbPreAcquire((__int64)&EtwpReplyListLock, 0LL);
   v15 = _interlockedbittestandset64((volatile signed __int32 *)&EtwpReplyListLock, 0LL);
   v16 = v14;
   if ( v15 )

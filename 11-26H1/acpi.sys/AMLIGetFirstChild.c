@@ -12,12 +12,11 @@
 
 __int64 __fastcall AMLIGetFirstChild(_QWORD *a1)
 {
-  __int64 v2; // rdx
   __int64 ChildNoLock; // rbx
-  KIRQL v4; // dl
+  KIRQL v3; // dl
 
-  LOBYTE(v2) = ExAcquireSpinLockShared(&ACPINamespaceLock);
-  ChildNoLock = AMLIGetFirstChildNoLock(a1, v2);
-  ExReleaseSpinLockShared(&ACPINamespaceLock, v4);
+  ExAcquireSpinLockShared(&ACPINamespaceLock);
+  ChildNoLock = AMLIGetFirstChildNoLock(a1);
+  ExReleaseSpinLockShared(&ACPINamespaceLock, v3);
   return ChildNoLock;
 }

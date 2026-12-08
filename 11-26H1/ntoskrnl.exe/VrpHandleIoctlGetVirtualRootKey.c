@@ -40,7 +40,7 @@ __int64 __fastcall VrpHandleIoctlGetVirtualRootKey(
   }
   else
   {
-    JobSilo = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 4u, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
+    JobSilo = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 4, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
     if ( JobSilo >= 0 )
     {
       JobSilo = PsGetJobSilo(Job, &Silo);

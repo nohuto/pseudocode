@@ -64,7 +64,7 @@ void __fastcall MiDeleteControlArea(_DWORD *P)
       {
         MiUpdateSubsectionCrossPartitionRefs((_DWORD *)v7, 1);
         v11 = ExAcquireSpinLockExclusive(P + 18);
-        v3 += MiDecrementSubsectionViewCount((__int64 *)v7, 24LL);
+        v3 += MiDecrementSubsectionViewCount((__int64 *)v7, 24);
         MiReleaseSpinLockExclusive(P + 18, v11);
         *(_DWORD *)(v7 + 32) = v8 & 0xFFFEFFFF;
       }

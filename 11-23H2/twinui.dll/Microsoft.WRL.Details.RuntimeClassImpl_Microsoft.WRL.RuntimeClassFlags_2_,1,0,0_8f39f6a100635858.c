@@ -18,16 +18,15 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   __int64 v4; // r8
   _DWORD *v5; // r9
   _DWORD *v6; // rcx
-  __int64 v7; // r8
-  _DWORD *v8; // r9
-  __int64 v9; // r10
-  unsigned int v10; // ebx
-  __int64 v11; // r10
-  int v12; // eax
+  _DWORD *v7; // r9
+  __int64 v8; // r10
+  unsigned int v9; // ebx
+  __int64 v10; // r10
+  int v11; // eax
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     AsSite = CSourceViewSizePreference::GetAsSite(v4);
     *a3 = AsSite;
@@ -41,40 +40,40 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   {
     goto LABEL_16;
   }
-  v10 = -2147467262;
+  v9 = -2147467262;
   if ( InlineIsEqualGUID(v5, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4) )
   {
-    *a3 = v9;
-    v12 = 0;
+    *a3 = v8;
+    v11 = 0;
   }
   else
   {
     if ( InlineIsEqualGUID(v6, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa) )
     {
-      *a3 = v11;
-      v12 = 0;
+      *a3 = v10;
+      v11 = 0;
     }
     else
     {
-      v12 = -2147467262;
+      v11 = -2147467262;
     }
-    if ( v12 == -2147467262 )
+    if ( v11 == -2147467262 )
     {
-      v12 = -2147467262;
+      v11 = -2147467262;
     }
   }
-  if ( v12 != -2147467262 )
+  if ( v11 != -2147467262 )
   {
-    v10 = v12;
+    v9 = v11;
     goto LABEL_17;
   }
-  if ( InlineIsEqualGUID(v8, &GUID_06c1d185_6035_4728_81d9_ee4bd2bea71a, v7 + 88) )
+  if ( InlineIsEqualGUID(v7, &GUID_06c1d185_6035_4728_81d9_ee4bd2bea71a) )
   {
 LABEL_16:
     *a3 = v4;
-    v10 = 0;
+    v9 = 0;
 LABEL_17:
     (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
   }
-  return v10;
+  return v9;
 }

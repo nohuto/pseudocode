@@ -12,29 +12,23 @@
 char __fastcall IopLiveDumpTraceMmDuplicateMemoryFailure(__int64 a1, int a2)
 {
   char result; // al
-  __int64 v3; // rcx
-  bool v4; // zf
-  __int64 *v5; // rcx
-  BOOL v6; // [rsp+20h] [rbp-38h] BYREF
-  _QWORD v7[4]; // [rsp+28h] [rbp-30h] BYREF
+  BOOL v3; // [rsp+20h] [rbp-38h] BYREF
+  int *v4; // [rsp+28h] [rbp-30h]
+  __int64 v5; // [rsp+30h] [rbp-28h]
+  BOOL *v6; // [rsp+38h] [rbp-20h]
+  __int64 v7; // [rsp+40h] [rbp-18h]
   int v8; // [rsp+68h] [rbp+10h] BYREF
 
   v8 = a2;
-  v6 = a2 == 258;
+  v3 = a2 == 258;
   result = IopLiveDumpIsTracingEnabled();
   if ( result )
   {
-    v7[1] = 4LL;
-    v7[0] = &v8;
-    v7[3] = 4LL;
-    v7[2] = &v6;
-    v4 = (*(_DWORD *)(v3 + 80) & 1) == 0;
-    v5 = LIVEDUMP_EVENT_SIZING_WORKFLOW_MM_DUPLICATE_MEMORY_FAILURE;
-    if ( v4 )
-    {
-      v5 = LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_MM_DUPLICATE_MEMORY_FAILURE;
-    }
-    return IopLiveDumpTrace((__int64)v5, 2LL, (__int64)v7);
+    v5 = 4LL;
+    v4 = &v8;
+    v7 = 4LL;
+    v6 = &v3;
+    return IopLiveDumpTrace();
   }
   return result;
 }

@@ -34,7 +34,7 @@ _QWORD *PopPowerRequestDebounceTimerWorker()
   {
     if ( (*((_DWORD *)&PopPowerRequestAttributes + 12 * i + 3) & 8) != 0 )
     {
-      KeCancelTimer2((__int64)&PopPowerRequestDebounceTimer, 0LL);
+      KeCancelTimer2((__int64)&PopPowerRequestDebounceTimer);
       v4[0] = 0LL;
       v4[1] = -1LL;
       KeSetTimer2((__int64)&PopPowerRequestDebounceTimer, -50000000LL, 0LL, (__int64)v4);

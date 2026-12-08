@@ -41,7 +41,7 @@ __int64 __fastcall PspSchedulerSharedDataRegionSlotFree(__int64 a1)
       CurrentThread = KeGetCurrentThread();
       v8 = (v5 >> 6) + (((int)v6 / 80) << 6);
       --CurrentThread->KernelApcDisable;
-      v9 = KeAbPreAcquire(v2 + 200, 0LL, 0LL);
+      v9 = KeAbPreAcquire(v2 + 200, 0LL);
       v10 = v9;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 200), 0LL) )
       {

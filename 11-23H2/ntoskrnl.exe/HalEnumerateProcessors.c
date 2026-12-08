@@ -10,53 +10,50 @@
 
 __int64 __fastcall HalEnumerateProcessors(unsigned int a1)
 {
-  _DWORD *v2; // rcx
-  unsigned int v3; // ebx
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  unsigned int v7; // eax
-  int v8; // eax
+  unsigned int v2; // ebx
+  unsigned int v3; // edx
+  unsigned int v4; // r8d
+  int v5; // r9d
+  _DWORD *v6; // rcx
+  int v7; // eax
   unsigned int MaximumRegisteredProcessorCount; // eax
 
-  v2 = (_DWORD *)HalpInterruptProcessorState;
+  v2 = 1;
   v3 = 1;
-  v4 = 1LL;
-  v5 = ~(KeGetCurrentPrcb()->LogicalProcessorsPerCore * KeGetCurrentPrcb()->CoresPerPhysicalProcessor - 1);
-  v6 = (unsigned int)v5 & *(_DWORD *)(HalpInterruptProcessorState + 8);
+  v4 = ~(KeGetCurrentPrcb()->LogicalProcessorsPerCore * KeGetCurrentPrcb()->CoresPerPhysicalProcessor - 1);
+  v5 = v4 & *(_DWORD *)(HalpInterruptProcessorState + 8);
   if ( (unsigned int)HalpInterruptProcessorCount > 1 )
   {
-    v2 = (_DWORD *)(HalpInterruptProcessorState + 72);
+    v6 = (_DWORD *)(HalpInterruptProcessorState + 72);
     do
     {
-      v7 = v5 & *v2;
-      if ( (_DWORD)v6 != v7 )
+      if ( v5 != (v4 & *v6) )
       {
-        v4 = (unsigned int)(v4 + 1);
-        v6 = v7;
-        if ( (unsigned int)v4 > a1 )
+        ++v3;
+        v5 = v4 & *v6;
+        if ( v3 > a1 )
         {
           break;
         }
       }
-      ++v3;
-      v2 += 16;
+      ++v2;
+      v6 += 16;
     }
-    while ( v3 < (unsigned int)HalpInterruptProcessorCount );
+    while ( v2 < (unsigned int)HalpInterruptProcessorCount );
   }
-  if ( HalpInterruptProcessorCap && HalpInterruptProcessorCap < v3 )
+  if ( HalpInterruptProcessorCap && HalpInterruptProcessorCap < v2 )
   {
-    v3 = HalpInterruptProcessorCap;
+    v2 = HalpInterruptProcessorCap;
   }
-  v8 = HalpInterruptModel(v2, v4, v5, v6);
-  if ( v8 != 1 && (unsigned int)(v8 - 2) > 2 )
+  v7 = HalpInterruptModel();
+  if ( v7 != 1 && (unsigned int)(v7 - 2) > 2 )
   {
-    v3 = 1;
+    v2 = 1;
   }
   MaximumRegisteredProcessorCount = HalpQueryMaximumRegisteredProcessorCount();
-  if ( v3 >= MaximumRegisteredProcessorCount )
+  if ( v2 >= MaximumRegisteredProcessorCount )
   {
     return MaximumRegisteredProcessorCount;
   }
-  return v3;
+  return v2;
 }

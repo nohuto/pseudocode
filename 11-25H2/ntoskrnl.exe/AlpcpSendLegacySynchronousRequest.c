@@ -194,7 +194,7 @@ LABEL_21:
     v48 = *(_QWORD **)(a1 + 16);
     v17 = v48 - 2;
     v53 = v48 - 2;
-    v18 = KeAbPreAcquire((__int64)(v48 - 2), 0LL, 0LL);
+    v18 = KeAbPreAcquire((__int64)(v48 - 2), 0LL);
     if ( _InterlockedCompareExchange64(v17, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v17, 0, v18, (__int64)v17);
@@ -209,7 +209,7 @@ LABEL_21:
     if ( v19 && v20 )
     {
       v21 = v20 + 44;
-      v22 = KeAbPreAcquire((__int64)(v20 + 44), 0LL, 0LL);
+      v22 = KeAbPreAcquire((__int64)(v20 + 44), 0LL);
       v46 = v22;
       if ( _InterlockedCompareExchange64(v21, 17LL, 0LL) )
       {
@@ -237,7 +237,7 @@ LABEL_21:
           ExfReleasePushLockShared(v21);
         }
         KeAbPostRelease((ULONG_PTR)v21);
-        v23 = KeAbPreAcquire(v19 + 352, 0LL, 0LL);
+        v23 = KeAbPreAcquire(v19 + 352, 0LL);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v19 + 352), 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx((signed __int64 *)(v19 + 352), 0, v23, v19 + 352);
@@ -276,7 +276,7 @@ LABEL_21:
           v45 = 0LL;
           if ( *(_QWORD *)(v19 + 232) != v19 + 232 )
           {
-            v29 = KeAbPreAcquire(v19 + 224, 0LL, 0LL);
+            v29 = KeAbPreAcquire(v19 + 224, 0LL);
             v30 = v29;
             if ( _interlockedbittestandset64((volatile signed __int32 *)(v19 + 224), 0LL) )
             {

@@ -101,8 +101,7 @@ LABEL_31:
         {
           MostCapableColorSpaceTransform = ColorSpaceTransformConvert(
                                              (struct _D3DKMDT_GAMMA_RAMP *)(((unsigned __int64)v19 + 16) & -(__int64)(v19 != 0LL)),
-                                             (struct _D3DKMDT_GAMMA_RAMP *)(((unsigned __int64)v12 + 16) & ((unsigned __int128)-(__int128)(unsigned __int64)v12 >> 64)),
-                                             -(__int64)v19);
+                                             (struct _D3DKMDT_GAMMA_RAMP *)(((unsigned __int64)v12 + 16) & ((unsigned __int128)-(__int128)(unsigned __int64)v12 >> 64)));
           if ( MostCapableColorSpaceTransform >= 0 )
           {
             goto LABEL_12;

@@ -14,142 +14,136 @@ __int64 __fastcall CheckTopmost(struct tagCVR *a1)
 {
   __int64 v2; // rax
   __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int64 v6; // rdx
-  __int64 v7; // rbx
-  struct tagWND *v8; // rsi
+  __int64 v4; // rdx
+  __int64 v5; // rbx
+  struct tagWND *v6; // rsi
+  __int64 v7; // rax
   __int64 v9; // rax
-  __int64 v11; // rax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  _QWORD *v15; // rax
-  __int64 *v16; // rax
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 *v20; // rax
-  __int64 v21; // rax
-  __int64 v22; // rcx
-  __int64 v23; // rax
-  __int64 v24; // rcx
+  __int64 v10; // rdx
+  _QWORD *v11; // rax
+  __int64 *v12; // rax
+  __int64 v13; // rdx
+  __int64 *v14; // rax
+  __int64 v15; // rax
+  __int64 v16; // rcx
+  __int64 v17; // rax
+  __int64 v18; // rcx
   struct tagWND *WindowWorker; // rax
   __int64 *LastTopMostWindow; // rax
-  __int64 v27; // rax
+  __int64 v21; // rax
   __int64 *TopMostInsertAfter; // rax
 
   v2 = _HMObjectFromHandle(*(_QWORD *)a1);
-  v6 = *((unsigned int *)a1 + 8);
-  v7 = 0LL;
-  v8 = (struct tagWND *)v2;
-  if ( (v6 & 0x14) == 0 )
+  v4 = *((unsigned int *)a1 + 8);
+  v5 = 0LL;
+  v6 = (struct tagWND *)v2;
+  if ( (v4 & 0x14) == 0 )
   {
-    v9 = *((_QWORD *)a1 + 1);
-    if ( v9 != -1 && v9 != -2 )
+    v7 = *((_QWORD *)a1 + 1);
+    if ( v7 != -1 && v7 != -2 )
     {
-      v3 = *(_QWORD *)(*((_QWORD *)v8 + 2) + 464LL);
-      if ( v8 != *(struct tagWND **)(v3 + 144) && (*((_DWORD *)a1 + 39) & 0x400) == 0 )
+      v3 = *(_QWORD *)(*((_QWORD *)v6 + 2) + 464LL);
+      if ( v6 != *(struct tagWND **)(v3 + 144) && (*((_DWORD *)a1 + 39) & 0x400) == 0 )
       {
         *((_QWORD *)a1 + 1) = 0LL;
       }
     }
   }
-  if ( (v6 & 4) != 0 )
+  if ( (v4 & 4) != 0 )
   {
     return 0LL;
   }
-  v11 = *((_QWORD *)a1 + 1);
-  switch ( v11 )
+  v9 = *((_QWORD *)a1 + 1);
+  switch ( v9 )
   {
     case 1LL:
       return 2LL;
     case -2LL:
-      v24 = *((_QWORD *)v8 + 5);
-      if ( (*(_BYTE *)(v24 + 24) & 8) != 0 )
+      v18 = *((_QWORD *)v6 + 5);
+      if ( (*(_BYTE *)(v18 + 24) & 8) != 0 )
       {
-        LastTopMostWindow = (__int64 *)GetLastTopMostWindow((__int64)v8);
+        LastTopMostWindow = (__int64 *)GetLastTopMostWindow((__int64)v6);
         if ( LastTopMostWindow )
         {
-          v27 = *LastTopMostWindow;
+          v21 = *LastTopMostWindow;
         }
         else
         {
-          v27 = 0LL;
+          v21 = 0LL;
         }
-        *((_QWORD *)a1 + 1) = v27;
-        if ( v27 != *(_QWORD *)a1 )
+        *((_QWORD *)a1 + 1) = v21;
+        if ( v21 != *(_QWORD *)a1 )
         {
           return 2LL;
         }
-        WindowWorker = GetWindowWorker(v8, 3);
+        WindowWorker = GetWindowWorker(v6, 3);
       }
       else
       {
-        if ( (*(_WORD *)(v24 + 42) & 0x2FFF) == 0x29D )
+        if ( (*(_WORD *)(v18 + 42) & 0x2FFF) == 0x29D )
         {
 LABEL_34:
-          *((_QWORD *)a1 + 1) = v7;
+          *((_QWORD *)a1 + 1) = v5;
           return 2LL;
         }
-        WindowWorker = (struct tagWND *)*((_QWORD *)v8 + 12);
+        WindowWorker = (struct tagWND *)*((_QWORD *)v6 + 12);
       }
       if ( WindowWorker )
       {
-        v7 = *(_QWORD *)WindowWorker;
+        v5 = *(_QWORD *)WindowWorker;
       }
       goto LABEL_34;
     case -1LL:
-      if ( *(_QWORD *)(W32GetUserSessionState(v3, v6, v4, v5) + 20248) )
+      if ( *(_QWORD *)(W32GetUserSessionState(v3, v4) + 20248) )
       {
-        TopMostInsertAfter = GetTopMostInsertAfter((__int64)v8, v17, v18, v19);
+        TopMostInsertAfter = GetTopMostInsertAfter((__int64)v6, v13);
         if ( TopMostInsertAfter )
         {
-          v7 = *TopMostInsertAfter;
+          v5 = *TopMostInsertAfter;
         }
       }
-      *((_QWORD *)a1 + 1) = v7;
+      *((_QWORD *)a1 + 1) = v5;
       return 1LL;
     case 0LL:
-      if ( (*(_BYTE *)(*((_QWORD *)v8 + 5) + 24LL) & 8) == 0 )
+      if ( (*(_BYTE *)(*((_QWORD *)v6 + 5) + 24LL) & 8) == 0 )
       {
-        v16 = (__int64 *)CalcForegroundInsertAfter((__int64 *)v8, v6, v4, v5);
-        if ( v16 )
+        v12 = (__int64 *)CalcForegroundInsertAfter((__int64 *)v6);
+        if ( v12 )
         {
-          v7 = *v16;
+          v5 = *v12;
         }
-        *((_QWORD *)a1 + 1) = v7;
+        *((_QWORD *)a1 + 1) = v5;
         return 0LL;
       }
       goto LABEL_12;
   }
-  v20 = (__int64 *)GetLastTopMostWindow((__int64)v8);
-  if ( v20 )
+  v14 = (__int64 *)GetLastTopMostWindow((__int64)v6);
+  if ( v14 )
   {
-    v21 = *v20;
+    v15 = *v14;
   }
   else
   {
-    v21 = 0LL;
+    v15 = 0LL;
   }
-  v22 = *((_QWORD *)a1 + 1);
-  if ( v22 == v21 )
+  v16 = *((_QWORD *)a1 + 1);
+  if ( v16 == v15 )
   {
     return 0LL;
   }
-  v23 = _HMObjectFromHandle(v22);
-  v3 = *(unsigned __int8 *)(*((_QWORD *)v8 + 5) + 24LL);
-  if ( (*(_BYTE *)(*(_QWORD *)(v23 + 40) + 24LL) & 8) != 0 )
+  v17 = _HMObjectFromHandle(v16);
+  v3 = *(unsigned __int8 *)(*((_QWORD *)v6 + 5) + 24LL);
+  if ( (*(_BYTE *)(*(_QWORD *)(v17 + 40) + 24LL) & 8) != 0 )
   {
     if ( (v3 & 8) != 0 )
     {
 LABEL_12:
-      if ( *(_QWORD *)(W32GetUserSessionState(v3, v6, v4, v5) + 20248) )
+      if ( *(_QWORD *)(W32GetUserSessionState(v3, v4) + 20248) )
       {
-        v15 = GetTopMostInsertAfter((__int64)v8, v12, v13, v14);
-        if ( v15 )
+        v11 = GetTopMostInsertAfter((__int64)v6, v10);
+        if ( v11 )
         {
-          *((_QWORD *)a1 + 1) = *v15;
+          *((_QWORD *)a1 + 1) = *v11;
         }
       }
       return 0LL;

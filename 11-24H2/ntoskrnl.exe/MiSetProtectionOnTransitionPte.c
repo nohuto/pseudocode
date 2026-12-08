@@ -45,19 +45,18 @@ __int64 __fastcall MiSetProtectionOnTransitionPte(__int64 a1, ULONG_PTR *a2, uns
   int v27; // ecx
   ULONG_PTR v28; // rbx
   int v29; // r13d
-  __int64 v30; // rcx
-  int v31; // eax
-  unsigned int v32; // [rsp+30h] [rbp-58h]
-  int v33; // [rsp+34h] [rbp-54h] BYREF
-  unsigned __int64 ValidPte; // [rsp+38h] [rbp-50h] BYREF
-  unsigned __int64 v35; // [rsp+40h] [rbp-48h]
+  int v30; // eax
+  unsigned int v31; // [rsp+30h] [rbp-58h]
+  int v32; // [rsp+34h] [rbp-54h] BYREF
+  unsigned __int64 ValidPte; // [rsp+38h] [rbp-50h]
+  unsigned __int64 v34; // [rsp+40h] [rbp-48h]
 
   v6 = *(unsigned int *)(a1 + 48);
   if ( (v6 & 0xA00000) == 0xA00000 )
   {
     v18 = 16LL;
-    v35 = MiVadPageSizes[(v6 >> 19) & 3];
-    if ( v35 != 16 )
+    v34 = MiVadPageSizes[(v6 >> 19) & 3];
+    if ( v34 != 16 )
     {
       v18 = 1LL;
     }
@@ -65,7 +64,7 @@ __int64 __fastcall MiSetProtectionOnTransitionPte(__int64 a1, ULONG_PTR *a2, uns
     {
       v19 = 0;
       v20 = 0LL;
-      v32 = 0;
+      v31 = 0;
       for ( i = 0LL; i < v18; ++i )
       {
         if ( i )
@@ -88,12 +87,12 @@ __int64 __fastcall MiSetProtectionOnTransitionPte(__int64 a1, ULONG_PTR *a2, uns
           }
           v20 = (v22 >> 12) & 0xFFFFFFFFFFLL;
           v23 = 48 * v20 - 0x220000000000LL;
-          v33 = 0;
+          v32 = 0;
           while ( _interlockedbittestandset64((volatile signed __int32 *)(v23 + 24), 0x3FuLL) )
           {
             do
             {
-              KeYieldProcessorEx(&v33);
+              KeYieldProcessorEx(&v32);
             }
             while ( *(__int64 *)(v23 + 24) < 0 );
           }
@@ -101,7 +100,7 @@ __int64 __fastcall MiSetProtectionOnTransitionPte(__int64 a1, ULONG_PTR *a2, uns
           *(_QWORD *)(v23 + 16) = (32LL * v24) ^ (v26 ^ (32LL * v24)) & 0xFFFFFFFFFFFFFC1FuLL;
           _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           v27 = v24 | 0x4000000;
-          if ( v35 < 0x200 )
+          if ( v34 < 0x200 )
           {
             v27 = v24;
           }
@@ -110,16 +109,16 @@ __int64 __fastcall MiSetProtectionOnTransitionPte(__int64 a1, ULONG_PTR *a2, uns
           {
             v19 = v27;
           }
-          v32 = v19;
+          v31 = v19;
         }
         ValidPte = MiMakeValidPte((unsigned __int64)a2, v20, v19);
         v28 = ValidPte;
         v29 = 0;
         if ( MiPteInShadowRange((unsigned __int64)a2) )
         {
-          v31 = MiSanitizeShadowPxe(v30, (__int64)&ValidPte);
+          v30 = MiSanitizeShadowPxe();
           v28 = ValidPte;
-          v29 = v31;
+          v29 = v30;
         }
         if ( _bittest64(&MiFlags, 0x24u) && (v28 & 0x20) == 0 && (unsigned __int64)a2 >= 0xFFFFF6C000000000uLL )
         {
@@ -128,9 +127,9 @@ __int64 __fastcall MiSetProtectionOnTransitionPte(__int64 a1, ULONG_PTR *a2, uns
         *a2 = v28;
         if ( v29 )
         {
-          MiWritePteShadow((__int64)a2, v28);
+          MiWritePteShadow((__int64)a2);
         }
-        v19 = v32;
+        v19 = v31;
         ++a2;
       }
     }

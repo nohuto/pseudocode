@@ -83,7 +83,7 @@ __int64 __fastcall CreateSearchOnAnyFolder(
           v13 = 2;
         }
         v32 = v13;
-        if ( !IsAdvancedQuerySyntaxLocation(v25, 2LL) )
+        if ( !IsAdvancedQuerySyntaxLocation(v25) )
         {
           v32 |= 0x20u;
         }

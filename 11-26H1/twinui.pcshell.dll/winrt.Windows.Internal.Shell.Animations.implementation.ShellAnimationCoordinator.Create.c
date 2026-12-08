@@ -16,13 +16,11 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::Animations::implementation::
         _QWORD *a1)
 {
   _QWORD *v2; // rbx
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  _QWORD *v6; // [rsp+40h] [rbp+8h] BYREF
+  _QWORD *v4; // [rsp+40h] [rbp+8h] BYREF
 
-  v6 = a1;
+  v4 = a1;
   v2 = operator new(32LL);
-  v6 = v2;
+  v4 = v2;
   *(_OWORD *)v2 = 0LL;
   *((_OWORD *)v2 + 1) = 0LL;
   winrt::impl::producers_base<winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator,std::tuple<winrt::Windows::Internal::Shell::Animations::ShellAnimationCoordinator>>::producers_base<winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator,std::tuple<winrt::Windows::Internal::Shell::Animations::ShellAnimationCoordinator>>(v2 + 2);
@@ -30,14 +28,11 @@ _QWORD *__fastcall winrt::Windows::Internal::Shell::Animations::implementation::
   std::atomic<unsigned __int64>::atomic<unsigned __int64>(v2 + 1, 1LL);
   v2[3] = 0LL;
   *v2 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator>::`vftable';
-  v6 = v2;
+  v4 = v2;
   winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator::InitializeEdgyRelationshipManager((winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator *)v2);
   winrt::impl::as<winrt::Windows::Internal::Shell::Animations::ShellAnimationCoordinator,winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator,0>(
     a1,
     v2);
-  winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-    &v6,
-    v3,
-    v4);
+  winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v4);
   return a1;
 }

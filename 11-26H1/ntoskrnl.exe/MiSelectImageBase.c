@@ -23,7 +23,7 @@ __int64 __fastcall MiSelectImageBase(__int64 a1, __int64 a2, int a3, char a4, __
   int v6; // esi
   __int64 v7; // r10
   __int64 v9; // rcx
-  unsigned int v10; // r14d
+  int v10; // r14d
   int v11; // r9d
   char v12; // r11
   __int64 v13; // r10
@@ -202,7 +202,7 @@ LABEL_28:
           }
           goto LABEL_27;
         }
-        v16 = MiSelectOverflowDllBase(a1, v19, v10);
+        v16 = MiSelectOverflowDllBase(a1, v19);
       }
       else
       {

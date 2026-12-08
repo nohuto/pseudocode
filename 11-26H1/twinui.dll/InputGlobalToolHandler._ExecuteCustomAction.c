@@ -18,64 +18,58 @@
 __int64 __fastcall InputGlobalToolHandler::_ExecuteCustomAction(_QWORD *a1)
 {
   __int64 v1; // r9
-  __int64 *v2; // rax
-  _QWORD *v3; // rcx
-  __int16 **v4; // rax
-  __int16 *v5; // r8
-  const char *v6; // r9
-  __int64 v7; // rdx
+  _QWORD *v2; // rcx
+  __int16 **v3; // rax
+  __int16 *v4; // r8
+  const char *v5; // r9
+  __int64 v6; // rdx
   unsigned int LastError; // ebx
-  __int64 *v9; // rax
-  __int64 *v10; // rax
-  __int64 v11; // r8
+  __int64 *v8; // rax
+  __int64 v9; // r8
   LPINPUT pInputs; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v14; // [rsp+28h] [rbp-20h]
+  __int64 v12; // [rsp+28h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v16; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v17; // [rsp+58h] [rbp+10h] BYREF
-  __int64 v18; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v14; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v15; // [rsp+58h] [rbp+10h] BYREF
+  __int64 v16; // [rsp+60h] [rbp+18h] BYREF
 
   if ( (__int64)(a1[1] - *a1) >> 2 )
   {
     std::vector<InputDialMenuItem>::vector<InputDialMenuItem>(&pInputs);
-    v2 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-           v1,
-           &v16);
-    v4 = (__int16 **)std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-                       v3,
-                       &v17,
-                       *v2);
+    std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(v1, &v14);
+    v3 = (__int16 **)std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+                       v2,
+                       &v15);
     std::for_each_std::_Vector_const_iterator_std::_Vector_val_std::_Simple_types_int_______lambda_0d6f05a15d6e07c51b87c8cb4bc39ede___(
-      &v18,
-      *v4,
-      v5,
+      &v16,
+      *v3,
+      v4,
       (__int64)&pInputs);
-    if ( !SendInput(-858993459 * ((v14 - (__int64)pInputs) >> 3), pInputs, 40) )
+    if ( !SendInput(-858993459 * ((v12 - (__int64)pInputs) >> 3), pInputs, 40) )
     {
-      v7 = 406LL;
+      v6 = 406LL;
 LABEL_4:
       LastError = wil::details::in1diag3::Return_GetLastError(
                     retaddr,
-                    (void *)v7,
+                    (void *)v6,
                     (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialglobaltools.cpp",
-                    v6);
+                    v5);
       std::vector<NotesManager::PendingViewInfo>::_Tidy((__int64)&pInputs);
       return LastError;
     }
-    v9 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-           (__int64)&pInputs,
-           &v17);
-    v10 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-            &pInputs,
-            &v18,
-            *v9);
+    std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+      (__int64)&pInputs,
+      &v15);
+    v8 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+           &pInputs,
+           &v16);
     std::for_each_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_tagINPUT_______lambda_d07e7c0b25768f8104ad83c5e88ca8ad___(
-      (__int64)&v16,
-      *v10,
-      v11);
-    if ( !SendInput(-858993459 * ((v14 - (__int64)pInputs) >> 3), pInputs, 40) )
+      (__int64)&v14,
+      *v8,
+      v9);
+    if ( !SendInput(-858993459 * ((v12 - (__int64)pInputs) >> 3), pInputs, 40) )
     {
-      v7 = 413LL;
+      v6 = 413LL;
       goto LABEL_4;
     }
     std::vector<NotesManager::PendingViewInfo>::_Tidy((__int64)&pInputs);

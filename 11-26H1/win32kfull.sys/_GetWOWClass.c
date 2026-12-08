@@ -10,7 +10,7 @@
  *     UserSetLastError
  */
 
-_QWORD *__fastcall GetWOWClass(_QWORD *a1, char *a2)
+_QWORD *__fastcall GetWOWClass(__int64 a1, char *a2)
 {
   __int64 *ClassPtr; // rdi
   struct tagTHREADINFO *v4; // rsi

@@ -24,9 +24,7 @@ __int64 __fastcall CCrossProcessBaseClientEndpoint<StaticControlData_V2,Volatile
 LABEL_5:
     AudCPTraceLoggingErrorHelper(
       "CCrossProcessBaseClientEndpoint<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V2>::"
-      "GetCurrentPadding",
-      0x4D5u,
-      v4);
+      "GetCurrentPadding");
     return v4;
   }
   if ( !_InterlockedCompareExchange((volatile signed __int32 *)(a1 - 368), 1, 1) )

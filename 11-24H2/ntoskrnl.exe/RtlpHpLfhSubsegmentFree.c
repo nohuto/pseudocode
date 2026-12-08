@@ -27,9 +27,9 @@ void __fastcall RtlpHpLfhSubsegmentFree(__int64 *a1, unsigned __int64 a2, __int6
       -(__int64)((unsigned __int64)(unsigned int)(v5 << 12 << *(_BYTE *)(a2 + 38)) >> 12));
   }
   v6 = *a1;
-  if ( (void (__fastcall *)(__int64, unsigned __int64, __int64))((unsigned __int64)a1 ^ RtlpHpHeapGlobals ^ a1[2]) == RtlpHpSegLfhVsFree )
+  if ( (void (__fastcall *)(__int64, unsigned __int64))((unsigned __int64)a1 ^ RtlpHpHeapGlobals ^ a1[2]) == RtlpHpSegLfhVsFree )
   {
-    RtlpHpSegLfhVsFree(v6, a2, HIBYTE(*(unsigned __int16 *)(a2 + 38)) << 12 << *(_WORD *)(a2 + 38));
+    RtlpHpSegLfhVsFree(v6, a2);
   }
   else
   {

@@ -24,31 +24,27 @@ unsigned __int64 __fastcall MiCountSystemImageCommitment(__int64 a1)
   __int64 v3; // rcx
   unsigned __int64 v4; // r14
   unsigned __int64 v5; // rsi
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  __int64 v8; // r8
-  char *SessionVm; // rax
-  int v10; // r13d
-  __int64 v11; // r12
-  __int64 v12; // rdi
+  unsigned __int64 SessionVm; // rax
+  int v7; // r13d
+  __int64 v8; // r12
+  __int64 v9; // rdi
   LONG *SharedVm; // rbx
-  KIRQL v14; // al
-  unsigned __int64 v15; // rbx
-  __int64 *v16; // r12
-  int v17; // edx
-  unsigned __int64 v18; // rbp
-  unsigned int v19; // r14d
-  __int64 v20; // r15
-  unsigned __int64 v21; // rax
-  __int64 v22; // rdx
-  __int64 v24; // r9
-  __int64 v25; // rax
-  __int64 v26; // rax
-  __int64 v27; // [rsp+20h] [rbp-58h]
-  KIRQL v28; // [rsp+80h] [rbp+8h]
-  unsigned __int64 v29; // [rsp+88h] [rbp+10h]
-  char *v30; // [rsp+90h] [rbp+18h]
-  __int64 *v31; // [rsp+98h] [rbp+20h] BYREF
+  KIRQL v11; // al
+  unsigned __int64 v12; // rbx
+  __int64 *v13; // r12
+  int v14; // edx
+  unsigned __int64 v15; // rbp
+  unsigned int v16; // r14d
+  __int64 v17; // r15
+  unsigned __int64 v18; // rax
+  __int64 v20; // r9
+  __int64 v21; // rax
+  __int64 v22; // rax
+  __int64 v23; // [rsp+20h] [rbp-58h]
+  KIRQL v24; // [rsp+80h] [rbp+8h]
+  unsigned __int64 v25; // [rsp+88h] [rbp+10h]
+  unsigned __int64 v26; // [rsp+90h] [rbp+18h]
+  __int64 *v27; // [rsp+98h] [rbp+20h] BYREF
 
   v2 = *(_QWORD *)(a1 + 48);
   if ( (*(_DWORD *)(a1 + 196) & 0x12) != 0 )
@@ -69,83 +65,83 @@ unsigned __int64 __fastcall MiCountSystemImageCommitment(__int64 a1)
   {
     return (unsigned __int64)*(unsigned int *)(a1 + 64) >> 12;
   }
-  v27 = ((v2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v5 = v27;
+  v23 = ((v2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+  v5 = v23;
   if ( (unsigned int)MiGetSystemRegionType(v2) == 1 )
   {
-    SessionVm = (char *)MiGetSessionVm(v7, v6, v8);
+    SessionVm = MiGetSessionVm();
   }
   else
   {
-    SessionVm = MiGetAnyMultiplexedVm(1);
+    SessionVm = (unsigned __int64)MiGetAnyMultiplexedVm(1);
   }
-  v30 = SessionVm;
-  v10 = *(_DWORD *)(v4 + 56) & 0x800;
-  v11 = (__int64)SessionVm;
-  v12 = 0LL;
-  v31 = MiFreePrivateFixupEntryForSystemImage(v2, 0);
-  SharedVm = (LONG *)MiGetSharedVm(v11);
-  v14 = ExAcquireSpinLockExclusive(SharedVm);
+  v26 = SessionVm;
+  v7 = *(_DWORD *)(v4 + 56) & 0x800;
+  v8 = SessionVm;
+  v9 = 0LL;
+  v27 = MiFreePrivateFixupEntryForSystemImage(v2, 0);
+  SharedVm = (LONG *)MiGetSharedVm(v8);
+  v11 = ExAcquireSpinLockExclusive(SharedVm);
   SharedVm[1] = 0;
-  v15 = v4 + 128;
-  v28 = v14;
-  v29 = v4 + 128;
+  v12 = v4 + 128;
+  v24 = v11;
+  v25 = v4 + 128;
   if ( v4 != -128LL )
   {
-    v16 = v31;
+    v13 = v27;
     while ( 1 )
     {
-      v17 = *(_DWORD *)(v15 + 52) & 0x3FFFFFFF;
-      v18 = (unsigned int)(*(_DWORD *)(v15 + 44) - v17);
-      if ( (*(_BYTE *)(v15 + 32) & 0x3Eu) >= 8 )
+      v14 = *(_DWORD *)(v12 + 52) & 0x3FFFFFFF;
+      v15 = (unsigned int)(*(_DWORD *)(v12 + 44) - v14);
+      if ( (*(_BYTE *)(v12 + 32) & 0x3Eu) >= 8 )
       {
-        v5 += 8LL * (unsigned int)(*(_DWORD *)(v15 + 44) - v17);
+        v5 += 8LL * (unsigned int)(*(_DWORD *)(v12 + 44) - v14);
       }
       else
       {
-        if ( !MiGetSubsectionDriverProtos((_QWORD *)v15) )
+        if ( !MiGetSubsectionDriverProtos((_QWORD *)v12) )
         {
-          v19 = 0;
-          if ( !v18 )
+          v16 = 0;
+          if ( !v15 )
           {
             goto LABEL_21;
           }
           while ( 1 )
           {
-            v20 = v12;
-            if ( v16
-              && ((*(char *)(((unsigned __int64)(unsigned int)((__int64)(v5 - v27) >> 3) >> 3) + *(_QWORD *)(v16[5] + 8)) >> (((__int64)(v5 - v27) >> 3) & 7)) & 1) != 0 )
+            v17 = v9;
+            if ( v13
+              && ((*(char *)(((unsigned __int64)(unsigned int)((__int64)(v5 - v23) >> 3) >> 3) + *(_QWORD *)(v13[5] + 8)) >> (((__int64)(v5 - v23) >> 3) & 7)) & 1) != 0 )
             {
               goto LABEL_29;
             }
-            v21 = MI_READ_PTE_LOCK_FREE(v5);
-            v31 = (__int64 *)v21;
-            if ( v21 )
+            v18 = MI_READ_PTE_LOCK_FREE(v5);
+            v27 = (__int64 *)v18;
+            if ( v18 )
             {
               break;
             }
 LABEL_19:
-            ++v19;
+            ++v16;
             v5 += 8LL;
-            if ( v19 >= v18 )
+            if ( v16 >= v15 )
             {
-              v15 = v29;
+              v12 = v25;
               goto LABEL_21;
             }
           }
-          if ( !v10 )
+          if ( !v7 )
           {
-            if ( (v21 & 1) != 0 )
+            if ( (v18 & 1) != 0 )
             {
-              MI_READ_PTE_LOCK_FREE((unsigned __int64)&v31);
+              MI_READ_PTE_LOCK_FREE((unsigned __int64)&v27);
               if ( (MiGetWsleContents(0xFFFFFFFFFFLL, (__int64)(v5 << 25) >> 16) & 0xF) != 9 )
               {
-                v25 = *(_QWORD *)(v24 + 40);
-                if ( v25 < 0 )
+                v21 = *(_QWORD *)(v20 + 40);
+                if ( v21 < 0 )
                 {
-                  if ( (v25 & 0x10000000000LL) != 0 || (v26 = *(_QWORD *)(v24 + 8), v26 < 0) || !v26 )
+                  if ( (v21 & 0x10000000000LL) != 0 || (v22 = *(_QWORD *)(v20 + 8), v22 < 0) || !v22 )
                   {
-                    if ( (*(_DWORD *)(v24 + 16) & 0x400LL) != 0 )
+                    if ( (*(_DWORD *)(v20 + 16) & 0x400LL) != 0 )
                     {
                       goto LABEL_19;
                     }
@@ -153,34 +149,34 @@ LABEL_19:
                 }
               }
             }
-            else if ( (v21 & 0x400) != 0 )
+            else if ( (v18 & 0x400) != 0 )
             {
-              ++v12;
-              if ( !MI_PROTO_FORMAT_COMBINED(v21, v22) )
+              ++v9;
+              if ( !MI_PROTO_FORMAT_COMBINED(v18) )
               {
-                v12 = v20;
+                v9 = v17;
               }
               goto LABEL_19;
             }
           }
 LABEL_29:
-          ++v12;
+          ++v9;
           goto LABEL_19;
         }
-        v5 += 8 * v18;
+        v5 += 8 * v15;
       }
-      v12 += v18;
+      v9 += v15;
 LABEL_21:
-      v15 = *(_QWORD *)(v15 + 16);
-      v29 = v15;
-      if ( !v15 )
+      v12 = *(_QWORD *)(v12 + 16);
+      v25 = v12;
+      if ( !v12 )
       {
-        v11 = (__int64)v30;
-        v14 = v28;
+        v8 = v26;
+        v11 = v24;
         break;
       }
     }
   }
-  MiUnlockWorkingSetExclusive(v11, v14);
-  return v12;
+  MiUnlockWorkingSetExclusive(v8, v11);
+  return v9;
 }

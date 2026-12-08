@@ -12,8 +12,6 @@ __int64 __fastcall DestroyClassSmIcon(__int64 **a1)
 {
   __int64 v3; // rcx
   struct tagCURSOR *v4; // rax
-  __int64 v5; // r8
-  __int64 v6; // r9
 
   if ( (*(_BYTE *)(*(_QWORD *)(**a1 + 8) + 6LL) & 0x20) == 0 )
   {
@@ -24,7 +22,7 @@ __int64 __fastcall DestroyClassSmIcon(__int64 **a1)
   v4 = (struct tagCURSOR *)HMAssignmentUnlock(v3 + 112);
   if ( v4 )
   {
-    _DestroyCursor(v4, 0LL, v5, v6);
+    _DestroyCursor(v4, 0LL);
   }
   *(_WORD *)(*(_QWORD *)(**a1 + 8) + 6LL) &= ~0x20u;
   return 1LL;

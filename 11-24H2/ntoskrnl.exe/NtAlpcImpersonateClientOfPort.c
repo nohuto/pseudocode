@@ -249,7 +249,7 @@ LABEL_24:
               {
                 if ( v21 != -1 )
                 {
-                  v23 = KeAbPreAcquire(HandlePointer - 16, 0LL, 0LL);
+                  v23 = KeAbPreAcquire(HandlePointer - 16, 0LL);
                   v24 = v23;
                   if ( _interlockedbittestandset64((volatile signed __int32 *)(HandlePointer - 16), 0LL) )
                   {
@@ -386,6 +386,6 @@ LABEL_48:
   {
     ObfDereferenceObject(v6);
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v14;
 }

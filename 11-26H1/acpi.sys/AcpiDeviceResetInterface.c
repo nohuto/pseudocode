@@ -24,17 +24,16 @@ __int64 __fastcall AcpiDeviceResetInterface(__int64 a1, __int64 a2)
   __int64 v15; // rax
   __int64 v16; // rcx
   _QWORD *i; // rdx
-  __int64 v18; // rdx
   _QWORD *Pool2; // rsi
-  __int64 v20; // r8
-  int v21; // r9d
-  __int64 v22; // rax
-  __int128 v23; // xmm0
-  int v24; // edx
-  __int64 v25; // rax
-  int v26; // ecx
-  int v27; // eax
-  __int64 v28; // [rsp+68h] [rbp+10h]
+  __int64 v19; // r8
+  int v20; // r9d
+  __int64 v21; // rax
+  __int128 v22; // xmm0
+  int v23; // edx
+  __int64 v24; // rax
+  int v25; // ecx
+  int v26; // eax
+  __int64 v27; // [rsp+68h] [rbp+10h]
 
   *(_QWORD *)&xmmword_14008B6A0 = AcpiDeviceResetReference;
   *((_QWORD *)&xmmword_14008B6A0 + 1) = AcpiDeviceResetDereference;
@@ -77,8 +76,8 @@ __int64 __fastcall AcpiDeviceResetInterface(__int64 a1, __int64 a2)
   v9 = *(_QWORD **)(a1 + 64);
   v10 = *(_WORD **)(v3 + 24);
   v11 = KeAcquireSpinLockRaiseToDpc(&AcpiPowerLock);
-  v28 = v9[62];
-  v12 = v28;
+  v27 = v9[62];
+  v12 = v27;
   v13 = v11;
   if ( v9[56] )
   {
@@ -107,43 +106,43 @@ LABEL_12:
   }
 LABEL_13:
   KeReleaseSpinLock(&AcpiPowerLock, v13);
-  if ( !v28 && !v14 && !v5
+  if ( !v27 && !v14 && !v5
     || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, (unsigned __int16)*v10 + 96LL, 'QpcA')) == 0LL )
   {
     result = *(unsigned int *)(a2 + 48);
     goto LABEL_45;
   }
-  ACPIInitReferenceDeviceExtension((__int64)v9, v18, 0LL);
+  ACPIInitReferenceDeviceExtension((__int64)v9);
   Pool2[1] = v9;
-  v21 = v20 + 1;
-  *(_DWORD *)Pool2 = v20 + 1;
+  v20 = v19 + 1;
+  *(_DWORD *)Pool2 = v19 + 1;
   if ( *v10 )
   {
     memmove(Pool2 + 12, v10, (unsigned __int16)*v10);
-    v20 = 0LL;
+    v19 = 0LL;
     Pool2[10] = Pool2 + 12;
-    v12 = v28;
-    v21 = 1;
+    v12 = v27;
+    v20 = 1;
   }
-  *((_BYTE *)Pool2 + 17) = v28 != 0;
+  *((_BYTE *)Pool2 + 17) = v27 != 0;
   *((_BYTE *)Pool2 + 16) = v14;
   if ( v14 )
   {
-    v22 = v9[56];
+    v21 = v9[56];
 LABEL_30:
-    Pool2[9] = *(_QWORD *)(v22 + 8);
+    Pool2[9] = *(_QWORD *)(v21 + 8);
     goto LABEL_31;
   }
   if ( v5 )
   {
-    v22 = v9[55];
+    v21 = v9[55];
     goto LABEL_30;
   }
 LABEL_31:
   Pool2[8] = Pool2;
   Pool2[7] = AcpiDeviceResetCompleteResetWorker;
-  Pool2[5] = v20;
-  if ( v4 > (unsigned __int16)v21 )
+  Pool2[5] = v19;
+  if ( v4 > (unsigned __int16)v20 )
   {
     if ( v4 == 2 )
     {
@@ -168,29 +167,29 @@ LABEL_31:
     *(_OWORD *)v10 = xmmword_14008B690;
     *((_OWORD *)v10 + 1) = xmmword_14008B6A0;
     *((_QWORD *)v10 + 4) = xmmword_14008B6B0;
-    v23 = *(__int128 *)((char *)&xmmword_14008B6B0 + 8);
+    v22 = *(__int128 *)((char *)&xmmword_14008B6B0 + 8);
     *(_DWORD *)v10 = 65592;
-    *(_OWORD *)(v10 + 20) = v23;
+    *(_OWORD *)(v10 + 20) = v22;
   }
   *((_QWORD *)v10 + 1) = Pool2;
-  v24 = v20;
-  v25 = Pool2[10];
-  if ( v25 && *(_QWORD *)(v25 + 32) != v20 )
+  v23 = v19;
+  v24 = Pool2[10];
+  if ( v24 && *(_QWORD *)(v24 + 32) != v19 )
   {
-    v24 = *(_DWORD *)(v25 + 40);
+    v23 = *(_DWORD *)(v24 + 40);
   }
-  v26 = v21 | v24;
+  v25 = v20 | v23;
   if ( !v12 )
   {
-    v26 = v24;
+    v25 = v23;
   }
-  v27 = v26 | 2;
-  if ( Pool2[9] == v20 )
+  v26 = v25 | 2;
+  if ( Pool2[9] == v19 )
   {
-    v27 = v26;
+    v26 = v25;
   }
-  *((_DWORD *)v10 + 10) = v27;
-  result = (unsigned int)v20;
+  *((_DWORD *)v10 + 10) = v26;
+  result = (unsigned int)v19;
 LABEL_45:
   *(_DWORD *)(a2 + 48) = result;
   return result;

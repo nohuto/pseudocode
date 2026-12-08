@@ -31,7 +31,7 @@ __int64 ViDriverReApplyVerifierForAll()
       VfDriverLock();
       if ( (unsigned int)VfSuspectDriversIsLoaded((const UNICODE_STRING *)(i + 11)) )
       {
-        if ( !(unsigned int)VfUtilIsProtectedDriver((__int64)i) )
+        if ( !(unsigned int)VfUtilIsProtectedDriver() )
         {
           v0 = VfThunkApplyDriverAddedThunks((ULONG_PTR)i);
         }

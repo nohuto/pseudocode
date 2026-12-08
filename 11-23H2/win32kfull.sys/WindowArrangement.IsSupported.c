@@ -18,7 +18,7 @@ char __fastcall WindowArrangement::IsSupported(WindowArrangement *this, const st
 
   v2 = 1;
   if ( (dword_1C035F23C & 1) == 0
-    || !IsNonImmersiveBand((__int64)this, a2)
+    || !IsNonImmersiveBand((__int64)this)
     || _bittest64((const signed __int64 *)PtiCurrentShared() + 82, 0x20u) )
   {
     return 0;

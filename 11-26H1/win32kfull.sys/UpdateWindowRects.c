@@ -44,7 +44,7 @@ void __fastcall UpdateWindowRects(
       v6 = 1;
       if ( (*((_DWORD *)a1 + 95) & 0x400) != 0 )
       {
-        RemoveWindowFullScreen((__int64)a1, (__int64)a2, (__int64)a3, (__int64)a4);
+        RemoveWindowFullScreen((__int64)a1);
       }
     }
   }

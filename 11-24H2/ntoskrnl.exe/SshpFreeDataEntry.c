@@ -21,7 +21,7 @@ void __fastcall SshpFreeDataEntry(_QWORD *a1)
   _QWORD *v7; // rax
 
   v2 = (unsigned __int64 *)(a1[2] + 16LL);
-  v3 = KeAbPreAcquire((__int64)v2, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)v2, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

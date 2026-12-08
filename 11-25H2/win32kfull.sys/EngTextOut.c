@@ -162,181 +162,180 @@ BOOL __stdcall EngTextOut(
   unsigned int v128; // r14d
   struct _GLYPHPOS *v129; // rdi
   struct _FONTOBJ **v130; // rcx
-  __int64 v131; // r9
-  ULONG v132; // edx
-  bool v133; // cf
-  int v134; // ebx
-  int v135; // r10d
+  ULONG v131; // edx
+  bool v132; // cf
+  int v133; // ebx
+  int v134; // r10d
   LONG x; // eax
   LONG y; // edi
-  struct _GLYPHPOS *v138; // rdx
+  struct _GLYPHPOS *v137; // rdx
   ULONG ulCharInc; // ecx
-  __int64 v140; // rdi
-  int v141; // eax
-  int v142; // ecx
+  __int64 v139; // rdi
+  int v140; // eax
+  int v141; // ecx
   GLYPHDEF *pgdf; // rcx
   GLYPHBITS *pgb; // rdx
-  int v145; // edi
-  int v146; // r8d
-  unsigned int v147; // r8d
-  LONG v148; // ecx
-  struct _GLYPHPOS *v149; // r9
-  LONG v150; // edi
-  ULONG v151; // eax
-  __int64 v152; // rdx
-  int v153; // ecx
-  GLYPHDEF *v154; // rax
-  GLYPHBITS *v155; // rdx
-  int v156; // ecx
-  int v157; // edi
-  ULONG v158; // edx
-  int v159; // edi
-  ULONG v160; // ecx
-  int v161; // ecx
-  __int64 v162; // rax
-  int v163; // ebx
-  CLIPOBJ *v164; // rdi
-  int v165; // edi
-  struct _FONTOBJ *v166; // rdx
-  CLIPOBJ *v167; // rdi
-  unsigned int v168; // r14d
-  int v169; // edi
-  struct _FONTOBJ *v170; // rdx
-  struct SURFACE *v171; // rbx
-  __int64 v172; // rdi
-  int v173; // eax
-  __int64 v174; // rcx
-  BOOL (__stdcall *v175)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // rdi
-  char *v176; // rcx
-  char *v177; // rdx
-  int v178; // eax
-  int v179; // edi
-  unsigned int v180; // r8d
-  struct SURFACE *v181; // rax
-  __int64 v182; // rcx
-  char *v183; // rsi
-  BOOL (__stdcall *v184)(SURFOBJ *, SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *, POINTL *, BRUSHOBJ *, POINTL *, ROP4); // rdi
-  _DWORD *v185; // rbx
+  int v144; // edi
+  int v145; // r8d
+  unsigned int v146; // r8d
+  LONG v147; // ecx
+  struct _GLYPHPOS *v148; // r9
+  LONG v149; // edi
+  ULONG v150; // eax
+  __int64 v151; // rdx
+  int v152; // ecx
+  GLYPHDEF *v153; // rax
+  GLYPHBITS *v154; // rdx
+  int v155; // ecx
+  int v156; // edi
+  ULONG v157; // edx
+  int v158; // edi
+  ULONG v159; // ecx
+  int v160; // ecx
+  __int64 v161; // rax
+  int v162; // ebx
+  CLIPOBJ *v163; // rdi
+  int v164; // edi
+  struct _FONTOBJ *v165; // rdx
+  CLIPOBJ *v166; // rdi
+  unsigned int v167; // r14d
+  int v168; // edi
+  struct _FONTOBJ *v169; // rdx
+  struct SURFACE *v170; // rbx
+  __int64 v171; // rdi
+  int v172; // eax
+  __int64 v173; // rcx
+  BOOL (__stdcall *v174)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *); // rdi
+  char *v175; // rcx
+  char *v176; // rdx
+  int v177; // eax
+  int v178; // edi
+  unsigned int v179; // r8d
+  struct SURFACE *v180; // rax
+  __int64 v181; // rcx
+  char *v182; // rsi
+  BOOL (__stdcall *v183)(SURFOBJ *, SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *, POINTL *, BRUSHOBJ *, POINTL *, ROP4); // rdi
+  _DWORD *v184; // rbx
   XLATEOBJ *pxlo; // [rsp+20h] [rbp-100h]
   RECTL *prclTrg; // [rsp+28h] [rbp-F8h]
   POINTL *pptlMask; // [rsp+38h] [rbp-E8h]
   struct _POINTL *pbo; // [rsp+40h] [rbp-E0h]
   POINTL *pptlBrush; // [rsp+48h] [rbp-D8h]
   struct _RECTL *rop4; // [rsp+50h] [rbp-D0h]
-  unsigned int v192; // [rsp+80h] [rbp-A0h]
-  char v193; // [rsp+A0h] [rbp-80h]
-  unsigned int v194; // [rsp+A4h] [rbp-7Ch]
-  unsigned int v195; // [rsp+A8h] [rbp-78h] BYREF
-  int v196; // [rsp+ACh] [rbp-74h]
-  int v197; // [rsp+B0h] [rbp-70h]
-  int v198[2]; // [rsp+B8h] [rbp-68h] BYREF
-  struct _GLYPHPOS *v199; // [rsp+C0h] [rbp-60h]
+  unsigned int v191; // [rsp+80h] [rbp-A0h]
+  char v192; // [rsp+A0h] [rbp-80h]
+  unsigned int v193; // [rsp+A4h] [rbp-7Ch]
+  unsigned int v194; // [rsp+A8h] [rbp-78h] BYREF
+  int v195; // [rsp+ACh] [rbp-74h]
+  int v196; // [rsp+B0h] [rbp-70h]
+  int v197[2]; // [rsp+B8h] [rbp-68h] BYREF
+  struct _GLYPHPOS *v198; // [rsp+C0h] [rbp-60h]
   PVOID pv; // [rsp+C8h] [rbp-58h]
-  ULONG v201; // [rsp+D0h] [rbp-50h]
-  unsigned int v202; // [rsp+D4h] [rbp-4Ch]
-  struct _FONTOBJ *v203; // [rsp+D8h] [rbp-48h]
-  struct _GLYPHPOS *v204; // [rsp+E0h] [rbp-40h] BYREF
-  struct SURFACE *v205; // [rsp+E8h] [rbp-38h]
-  unsigned __int8 *v206; // [rsp+F0h] [rbp-30h] BYREF
-  int v207; // [rsp+F8h] [rbp-28h]
-  int v208; // [rsp+FCh] [rbp-24h]
+  ULONG v200; // [rsp+D0h] [rbp-50h]
+  unsigned int v201; // [rsp+D4h] [rbp-4Ch]
+  struct _FONTOBJ *v202; // [rsp+D8h] [rbp-48h]
+  struct _GLYPHPOS *v203; // [rsp+E0h] [rbp-40h] BYREF
+  struct SURFACE *v204; // [rsp+E8h] [rbp-38h]
+  unsigned __int8 *v205; // [rsp+F0h] [rbp-30h] BYREF
+  int v206; // [rsp+F8h] [rbp-28h]
+  int v207; // [rsp+FCh] [rbp-24h]
   int iSolidColor; // [rsp+100h] [rbp-20h]
   CLIPOBJ *pcoa; // [rsp+108h] [rbp-18h]
   int iDComplexity; // [rsp+110h] [rbp-10h]
-  int v212; // [rsp+114h] [rbp-Ch] BYREF
-  unsigned __int64 v213; // [rsp+118h] [rbp-8h]
-  int v214; // [rsp+120h] [rbp+0h]
-  int v215; // [rsp+124h] [rbp+4h]
-  POINTL *v216; // [rsp+128h] [rbp+8h]
-  struct SURFACE *v217; // [rsp+130h] [rbp+10h]
-  int v218; // [rsp+138h] [rbp+18h]
-  struct _BRUSHOBJ *v219; // [rsp+140h] [rbp+20h]
-  struct SURFACE *v220; // [rsp+148h] [rbp+28h] BYREF
-  char v221; // [rsp+150h] [rbp+30h]
-  int v222; // [rsp+154h] [rbp+34h]
-  struct _RECTL *v223; // [rsp+158h] [rbp+38h]
-  __int128 v224; // [rsp+160h] [rbp+40h] BYREF
-  __int128 v225; // [rsp+170h] [rbp+50h]
-  int v226; // [rsp+180h] [rbp+60h] BYREF
-  struct _RECTL v227[20]; // [rsp+184h] [rbp+64h] BYREF
-  struct SURFACE *v228; // [rsp+2D0h] [rbp+1B0h]
-  __int64 v229; // [rsp+2D8h] [rbp+1B8h]
-  struct _CLIPOBJ *v230; // [rsp+2E0h] [rbp+1C0h]
-  BRUSHOBJ *v231; // [rsp+2E8h] [rbp+1C8h]
-  int v232; // [rsp+2F0h] [rbp+1D0h]
-  _DWORD v233[17]; // [rsp+2F4h] [rbp+1D4h] BYREF
-  struct _FONTOBJ *v234; // [rsp+338h] [rbp+218h]
-  __int128 v235; // [rsp+340h] [rbp+220h] BYREF
-  RECTL v236; // [rsp+350h] [rbp+230h] BYREF
-  unsigned int v237[2]; // [rsp+360h] [rbp+240h] BYREF
-  unsigned int v238; // [rsp+368h] [rbp+248h] BYREF
-  _BYTE v239[44]; // [rsp+36Ch] [rbp+24Ch] BYREF
-  int *v240; // [rsp+398h] [rbp+278h] BYREF
-  _QWORD v241[2]; // [rsp+3A0h] [rbp+280h] BYREF
-  unsigned int v242[2]; // [rsp+3B0h] [rbp+290h] BYREF
-  unsigned int v243; // [rsp+3B8h] [rbp+298h] BYREF
-  _BYTE v244[44]; // [rsp+3BCh] [rbp+29Ch] BYREF
-  int *v245; // [rsp+3E8h] [rbp+2C8h] BYREF
-  _QWORD v246[2]; // [rsp+3F0h] [rbp+2D0h] BYREF
-  unsigned int v247[2]; // [rsp+400h] [rbp+2E0h] BYREF
-  unsigned int v248; // [rsp+408h] [rbp+2E8h] BYREF
-  _BYTE v249[44]; // [rsp+40Ch] [rbp+2ECh] BYREF
-  int *v250; // [rsp+438h] [rbp+318h] BYREF
-  _QWORD v251[2]; // [rsp+440h] [rbp+320h] BYREF
-  unsigned int v252[2]; // [rsp+450h] [rbp+330h] BYREF
-  unsigned int v253; // [rsp+458h] [rbp+338h] BYREF
-  _BYTE v254[44]; // [rsp+45Ch] [rbp+33Ch] BYREF
-  int *v255; // [rsp+488h] [rbp+368h] BYREF
-  _QWORD v256[2]; // [rsp+490h] [rbp+370h] BYREF
-  unsigned int v257[2]; // [rsp+4A0h] [rbp+380h] BYREF
-  unsigned int v258; // [rsp+4A8h] [rbp+388h] BYREF
-  _BYTE v259[44]; // [rsp+4ACh] [rbp+38Ch] BYREF
-  int *v260; // [rsp+4D8h] [rbp+3B8h] BYREF
-  _QWORD v261[2]; // [rsp+4E0h] [rbp+3C0h] BYREF
-  unsigned int v262[2]; // [rsp+4F0h] [rbp+3D0h] BYREF
-  unsigned int v263; // [rsp+4F8h] [rbp+3D8h] BYREF
-  _BYTE v264[44]; // [rsp+4FCh] [rbp+3DCh] BYREF
-  int *v265; // [rsp+528h] [rbp+408h] BYREF
-  _QWORD v266[2]; // [rsp+530h] [rbp+410h] BYREF
-  unsigned int v267[2]; // [rsp+540h] [rbp+420h] BYREF
-  unsigned int v268; // [rsp+548h] [rbp+428h] BYREF
-  _BYTE v269[44]; // [rsp+54Ch] [rbp+42Ch] BYREF
-  int *v270; // [rsp+578h] [rbp+458h] BYREF
-  _QWORD v271[2]; // [rsp+580h] [rbp+460h] BYREF
-  _BYTE v272[80]; // [rsp+590h] [rbp+470h] BYREF
+  int v211; // [rsp+114h] [rbp-Ch] BYREF
+  unsigned __int64 v212; // [rsp+118h] [rbp-8h]
+  int v213; // [rsp+120h] [rbp+0h]
+  int v214; // [rsp+124h] [rbp+4h]
+  POINTL *v215; // [rsp+128h] [rbp+8h]
+  struct SURFACE *v216; // [rsp+130h] [rbp+10h]
+  int v217; // [rsp+138h] [rbp+18h]
+  struct _BRUSHOBJ *v218; // [rsp+140h] [rbp+20h]
+  struct SURFACE *v219; // [rsp+148h] [rbp+28h] BYREF
+  char v220; // [rsp+150h] [rbp+30h]
+  int v221; // [rsp+154h] [rbp+34h]
+  struct _RECTL *v222; // [rsp+158h] [rbp+38h]
+  __int128 v223; // [rsp+160h] [rbp+40h] BYREF
+  __int128 v224; // [rsp+170h] [rbp+50h]
+  int v225; // [rsp+180h] [rbp+60h] BYREF
+  struct _RECTL v226[20]; // [rsp+184h] [rbp+64h] BYREF
+  struct SURFACE *v227; // [rsp+2D0h] [rbp+1B0h]
+  __int64 v228; // [rsp+2D8h] [rbp+1B8h]
+  struct _CLIPOBJ *v229; // [rsp+2E0h] [rbp+1C0h]
+  BRUSHOBJ *v230; // [rsp+2E8h] [rbp+1C8h]
+  int v231; // [rsp+2F0h] [rbp+1D0h]
+  _DWORD v232[17]; // [rsp+2F4h] [rbp+1D4h] BYREF
+  struct _FONTOBJ *v233; // [rsp+338h] [rbp+218h]
+  __int128 v234; // [rsp+340h] [rbp+220h] BYREF
+  RECTL v235; // [rsp+350h] [rbp+230h] BYREF
+  unsigned int v236[2]; // [rsp+360h] [rbp+240h] BYREF
+  unsigned int v237; // [rsp+368h] [rbp+248h] BYREF
+  _BYTE v238[44]; // [rsp+36Ch] [rbp+24Ch] BYREF
+  int *v239; // [rsp+398h] [rbp+278h] BYREF
+  _QWORD v240[2]; // [rsp+3A0h] [rbp+280h] BYREF
+  unsigned int v241[2]; // [rsp+3B0h] [rbp+290h] BYREF
+  unsigned int v242; // [rsp+3B8h] [rbp+298h] BYREF
+  _BYTE v243[44]; // [rsp+3BCh] [rbp+29Ch] BYREF
+  int *v244; // [rsp+3E8h] [rbp+2C8h] BYREF
+  _QWORD v245[2]; // [rsp+3F0h] [rbp+2D0h] BYREF
+  unsigned int v246[2]; // [rsp+400h] [rbp+2E0h] BYREF
+  unsigned int v247; // [rsp+408h] [rbp+2E8h] BYREF
+  _BYTE v248[44]; // [rsp+40Ch] [rbp+2ECh] BYREF
+  int *v249; // [rsp+438h] [rbp+318h] BYREF
+  _QWORD v250[2]; // [rsp+440h] [rbp+320h] BYREF
+  unsigned int v251[2]; // [rsp+450h] [rbp+330h] BYREF
+  unsigned int v252; // [rsp+458h] [rbp+338h] BYREF
+  _BYTE v253[44]; // [rsp+45Ch] [rbp+33Ch] BYREF
+  int *v254; // [rsp+488h] [rbp+368h] BYREF
+  _QWORD v255[2]; // [rsp+490h] [rbp+370h] BYREF
+  unsigned int v256[2]; // [rsp+4A0h] [rbp+380h] BYREF
+  unsigned int v257; // [rsp+4A8h] [rbp+388h] BYREF
+  _BYTE v258[44]; // [rsp+4ACh] [rbp+38Ch] BYREF
+  int *v259; // [rsp+4D8h] [rbp+3B8h] BYREF
+  _QWORD v260[2]; // [rsp+4E0h] [rbp+3C0h] BYREF
+  unsigned int v261[2]; // [rsp+4F0h] [rbp+3D0h] BYREF
+  unsigned int v262; // [rsp+4F8h] [rbp+3D8h] BYREF
+  _BYTE v263[44]; // [rsp+4FCh] [rbp+3DCh] BYREF
+  int *v264; // [rsp+528h] [rbp+408h] BYREF
+  _QWORD v265[2]; // [rsp+530h] [rbp+410h] BYREF
+  unsigned int v266[2]; // [rsp+540h] [rbp+420h] BYREF
+  unsigned int v267; // [rsp+548h] [rbp+428h] BYREF
+  _BYTE v268[44]; // [rsp+54Ch] [rbp+42Ch] BYREF
+  int *v269; // [rsp+578h] [rbp+458h] BYREF
+  _QWORD v270[2]; // [rsp+580h] [rbp+460h] BYREF
+  _BYTE v271[80]; // [rsp+590h] [rbp+470h] BYREF
   struct _RECTL si128; // [rsp+5E0h] [rbp+4C0h] BYREF
-  int v274; // [rsp+5FCh] [rbp+4DCh]
+  int v273; // [rsp+5FCh] [rbp+4DCh]
 
-  v223 = prclExtra;
-  v219 = pboFore;
-  v203 = pfo;
-  v216 = pptlOrg;
+  v222 = prclExtra;
+  v218 = pboFore;
+  v202 = pfo;
+  v215 = pptlOrg;
   pcoa = pco;
-  memset_0(&v226, 0, 0x144uLL);
-  v195 = 0;
-  v199 = 0LL;
-  v204 = 0LL;
+  memset_0(&v225, 0, 0x144uLL);
   v194 = 0;
-  v217 = 0LL;
-  v235 = 0LL;
+  v198 = 0LL;
+  v203 = 0LL;
+  v193 = 0;
+  v216 = 0LL;
+  v234 = 0LL;
   v12 = 0;
-  v236 = 0LL;
-  GetTempTextBufferMetrics(pstro, (struct ERECTL *)&v206);
+  v235 = 0LL;
+  GetTempTextBufferMetrics(pstro, (struct ERECTL *)&v205);
   p_pvScan0 = (signed __int16 *)&pso[-1].pvScan0;
   if ( !pso )
   {
     p_pvScan0 = 0LL;
   }
-  v15 = (v203->flFontType & 0x10000) == 0;
+  v15 = (v202->flFontType & 0x10000) == 0;
   v16 = (struct SURFACE *)p_pvScan0;
-  v205 = (struct SURFACE *)p_pvScan0;
+  v204 = (struct SURFACE *)p_pvScan0;
   if ( v15 )
   {
     v21 = 0;
   }
   else
   {
-    CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v203, v13);
+    CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v202, v13);
     if ( !CurrentThreadWin32Thread )
     {
       goto LABEL_9;
@@ -359,24 +358,24 @@ LABEL_9:
     }
     if ( v20 )
     {
-      v217 = *(struct SURFACE **)(*(_QWORD *)(*(_QWORD *)v20 + 48LL) + 2544LL);
+      v216 = *(struct SURFACE **)(*(_QWORD *)(*(_QWORD *)v20 + 48LL) + 2544LL);
     }
     else
     {
-      v217 = (struct SURFACE *)p_pvScan0;
+      v216 = (struct SURFACE *)p_pvScan0;
     }
     v21 = p_pvScan0[50] != 0 ? 0x10 : 0;
-    v194 = v21;
+    v193 = v21;
     if ( _bittest16(p_pvScan0 + 51, 8u) )
     {
       v21 |= 0x80u;
-      v194 = v21;
+      v193 = v21;
     }
   }
-  flFontType = v203->flFontType;
+  flFontType = v202->flFontType;
   if ( (flFontType & 2) != 0 )
   {
-    return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v198, 0);
+    return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v197, 0);
   }
   if ( pcoa )
   {
@@ -386,34 +385,34 @@ LABEL_9:
   {
     iDComplexity = 0;
   }
-  v197 = -1;
-  iSolidColor = v219->iSolidColor;
+  v196 = -1;
+  iSolidColor = v218->iSolidColor;
   if ( (flFontType & 0x10000) != 0 )
   {
     if ( *((_DWORD *)p_pvScan0 + 24) == 3 )
     {
       if ( (unsigned int)bUMPDSecurityGateEx() && !pboOpaque || pboOpaque->iSolidColor == -1 )
       {
-        return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v198, 0);
+        return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v197, 0);
       }
-      v21 = v194;
+      v21 = v193;
     }
     v23 = v21 | 8;
-    v194 = v23;
-    v24 = v203->flFontType;
+    v193 = v23;
+    v24 = v202->flFontType;
     if ( (v24 & 0x10000000) != 0 )
     {
       right = pstro->rclBkGround.right;
-      v194 = v23 | 0x20;
+      v193 = v23 | 0x20;
       v12 = 8;
       if ( right > 2147483643 )
       {
-        return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v198, 0);
+        return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v197, 0);
       }
       left = pstro->rclBkGround.left;
       if ( (unsigned int)(right - left + 4) >= 0x7FFFFFFF )
       {
-        return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v198, 0);
+        return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v197, 0);
       }
       v27 = ((right + 4) & 0xFFFFFFFC) - (left & 0xFFFFFFFC);
     }
@@ -432,39 +431,39 @@ LABEL_9:
     v12 = 1;
     v27 = (int)(((pstro->rclBkGround.right + 32) & 0xFFFFFFE0) - (pstro->rclBkGround.left & 0xFFFFFFE0)) >> 3;
   }
-  v28 = pstro->rclBkGround.left - (_DWORD)v206;
-  v214 = (int)v206;
-  v215 = v207;
-  v29 = v12 * (v207 - pstro->rclBkGround.right);
+  v28 = pstro->rclBkGround.left - (_DWORD)v205;
+  v213 = (int)v205;
+  v214 = v206;
+  v29 = v12 * (v206 - pstro->rclBkGround.right);
   v30 = v12 * v28;
-  v31 = HIDWORD(v206);
-  v218 = HIDWORD(v206);
+  v31 = HIDWORD(v205);
+  v217 = HIDWORD(v205);
   v32 = ((unsigned int)(v30 + 31) >> 3) & 0x1FFFFFFC;
   v33 = v32 + (((unsigned int)(v29 + 31) >> 3) & 0x1FFFFFFC) + v27;
-  v212 = v208;
-  v34 = v33 * (unsigned __int64)(unsigned int)(v208 - HIDWORD(v206));
-  v202 = v33;
-  v213 = v34;
+  v211 = v207;
+  v34 = v33 * (unsigned __int64)(unsigned int)(v207 - HIDWORD(v205));
+  v201 = v33;
+  v212 = v34;
   if ( v34 > 0xFFFFFFFF )
   {
-    return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v198, 0);
+    return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v197, 0);
   }
   if ( (unsigned int)v34 >= 0x10000 )
   {
-    v193 = 0;
+    v192 = 0;
     v35 = (char *)EngAllocUserMem((unsigned int)v34, 0x6F746547u);
   }
   else
   {
-    v193 = 1;
+    v192 = 1;
     v35 = (char *)AllocThreadBufferWithTag(v34, 1869899079LL, 32LL);
   }
   pv = v35;
   if ( !v35 )
   {
-    return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v198, 0);
+    return *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v197, 0);
   }
-  v206 = (unsigned __int8 *)&v35[v202 * (pstro->rclBkGround.top - v31) + v32];
+  v205 = (unsigned __int8 *)&v35[v201 * (pstro->rclBkGround.top - v31) + v32];
   flAccel = pstro->flAccel;
   if ( (flAccel & 0xA) == 2 )
   {
@@ -478,31 +477,31 @@ LABEL_9:
     {
       v38 = 2;
     }
-    v194 |= (pstro->ulCharInc != 0) | v38 | v37;
+    v193 |= (pstro->ulCharInc != 0) | v38 | v37;
   }
   v15 = *((_WORD *)v16 + 50) == 0;
   v39 = v16;
-  v228 = v16;
+  v227 = v16;
   if ( v15 )
   {
-    v229 = *((_QWORD *)v16 + 9);
+    v228 = *((_QWORD *)v16 + 9);
   }
   else
   {
-    v229 = 0LL;
+    v228 = 0LL;
   }
   v40 = pcoa;
-  v230 = pcoa;
-  v234 = v203;
-  v231 = pboOpaque;
-  v232 = 0;
+  v229 = pcoa;
+  v233 = v202;
+  v230 = pboOpaque;
+  v231 = 0;
   if ( !prclOpaque )
   {
     goto LABEL_108;
   }
   if ( (unsigned int)bUMPDSecurityGateEx() && !pboOpaque )
   {
-    if ( v193 )
+    if ( v192 )
     {
       FreeThreadBufferWithTag((__int64)pv);
     }
@@ -510,24 +509,24 @@ LABEL_9:
     {
       EngFreeUserMem(pv);
     }
-    v41 = *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v198, 0);
-    if ( v229 == v42 )
+    v41 = *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v197, 0);
+    if ( v228 == v42 )
     {
       v46 = bUMPDSecurityGateEx();
-      *(_QWORD *)v237 = 0LL;
-      v238 = 0;
-      v240 = (int *)v239;
+      *(_QWORD *)v236 = 0LL;
+      v237 = 0;
+      v239 = (int *)v238;
       v47 = 0;
-      v48 = v228;
-      v241[0] = v234;
-      v49 = *((_QWORD *)v228 + 6);
+      v48 = v227;
+      v240[0] = v233;
+      v49 = *((_QWORD *)v227 + 6);
       if ( v49 && (*(_DWORD *)(v49 + 40) & 0x8000) != 0 && v46 )
       {
-        v47 = UMPDReleaseRFONTSem((struct RFONTOBJ *)v241, 0LL, &v237[1], &v238, (void **)&v240);
-        v237[0] = v47;
-        v48 = v228;
+        v47 = UMPDReleaseRFONTSem((struct RFONTOBJ *)v240, 0LL, &v236[1], &v237, (void **)&v239);
+        v236[0] = v47;
+        v48 = v227;
       }
-      v206 = 0LL;
+      v205 = 0LL;
       v50 = (char *)v48 + 24;
       if ( !v48 )
       {
@@ -541,8 +540,8 @@ LABEL_9:
       {
         v51 = EngBitBlt;
       }
-      v52 = v233;
-      if ( v233 < &v233[4 * v232] )
+      v52 = v232;
+      if ( v232 < &v232[4 * v231] )
       {
         do
         {
@@ -550,44 +549,44 @@ LABEL_9:
             v50,
             0LL,
             0LL,
-            v230,
+            v229,
             0LL,
             v52,
             0LL,
             0LL,
-            v231,
-            &v206,
+            v230,
+            &v205,
             61680);
           v52 += 4;
         }
-        while ( v52 < &v233[4 * v232] );
-        v47 = v237[0];
+        while ( v52 < &v232[4 * v231] );
+        v47 = v236[0];
       }
       if ( v47 )
       {
-        UMPDAcquireRFONTSem((struct RFONTOBJ *)v241, 0LL, v237[1], v238, v240);
-        if ( v240 )
+        UMPDAcquireRFONTSem((struct RFONTOBJ *)v240, 0LL, v236[1], v237, v239);
+        if ( v239 )
         {
-          if ( v240 != (int *)v239 )
+          if ( v239 != (int *)v238 )
           {
-            Win32FreePool(v240);
+            Win32FreePool(v239);
           }
         }
       }
-      v241[0] = 0LL;
-      RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v241);
+      v240[0] = 0LL;
+      RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v240);
     }
     else
     {
-      v43 = v232 - 1 < 0;
-      v44 = --v232;
+      v43 = v231 - 1 < 0;
+      v44 = --v231;
       if ( !v43 )
       {
         do
         {
-          vDIBSolidBlt(v228, (struct _RECTL *)&v233[4 * v44], v230, v231->iSolidColor, 0);
-          v43 = v232 - 1 < 0;
-          v44 = --v232;
+          vDIBSolidBlt(v227, (struct _RECTL *)&v232[4 * v44], v229, v230->iSolidColor, 0);
+          v43 = v231 - 1 < 0;
+          v44 = --v231;
         }
         while ( !v43 );
         return v41;
@@ -596,25 +595,25 @@ LABEL_9:
     return v41;
   }
   v53 = pboOpaque->iSolidColor;
-  v197 = v53;
+  v196 = v53;
   if ( v53 == -1 || iSolidColor == -1 )
   {
-    if ( (v194 & 0x10) != 0 )
+    if ( (v193 & 0x10) != 0 )
     {
-      *(_QWORD *)v198 = v203;
+      *(_QWORD *)v197 = v202;
       v63 = bUMPDSecurityGateEx();
-      *(_QWORD *)v242 = 0LL;
-      v243 = 0;
-      v245 = (int *)v244;
-      v246[0] = v203;
+      *(_QWORD *)v241 = 0LL;
+      v242 = 0;
+      v244 = (int *)v243;
+      v245[0] = v202;
       v66 = *((_QWORD *)v16 + 6);
       if ( v66 && (*(_DWORD *)(v66 + 40) & 0x8000) != 0 && v63 )
       {
-        v242[0] = UMPDReleaseRFONTSem((struct RFONTOBJ *)v246, 0LL, &v242[1], &v243, (void **)&v245);
+        v241[0] = UMPDReleaseRFONTSem((struct RFONTOBJ *)v245, 0LL, &v241[1], &v242, (void **)&v244);
       }
       TextOutBitBlt(
         v16,
-        (struct RFONTOBJ *)v198,
+        (struct RFONTOBJ *)v197,
         v64,
         v65,
         v40,
@@ -623,135 +622,135 @@ LABEL_9:
         pptlMask,
         pbo,
         pboOpaque,
-        v216);
-      if ( v242[0] )
+        v215);
+      if ( v241[0] )
       {
-        UMPDAcquireRFONTSem((struct RFONTOBJ *)v246, 0LL, v242[1], v243, v245);
-        if ( v245 )
+        UMPDAcquireRFONTSem((struct RFONTOBJ *)v245, 0LL, v241[1], v242, v244);
+        if ( v244 )
         {
-          if ( v245 != (int *)v244 )
+          if ( v244 != (int *)v243 )
           {
-            Win32FreePool(v245);
+            Win32FreePool(v244);
           }
         }
       }
-      v246[0] = 0LL;
-      RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v246);
-      v67 = v198;
-      *(_QWORD *)v198 = 0LL;
+      v245[0] = 0LL;
+      RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v245);
+      v67 = v197;
+      *(_QWORD *)v197 = 0LL;
     }
     else
     {
-      v250 = (int *)v249;
-      v251[0] = v203;
+      v249 = (int *)v248;
+      v250[0] = v202;
       v68 = *((_QWORD *)v16 + 6);
-      *(_QWORD *)v247 = 0LL;
-      v248 = 0;
+      *(_QWORD *)v246 = 0LL;
+      v247 = 0;
       if ( v68 && (*(_DWORD *)(v68 + 40) & 0x8000) != 0 )
       {
-        v247[0] = UMPDReleaseRFONTSem((struct RFONTOBJ *)v251, 0LL, &v247[1], &v248, (void **)&v250);
+        v246[0] = UMPDReleaseRFONTSem((struct RFONTOBJ *)v250, 0LL, &v246[1], &v247, (void **)&v249);
       }
       v69 = (SURFOBJ *)((char *)v16 + 24);
       if ( !v16 )
       {
         v69 = 0LL;
       }
-      EngBitBlt(v69, 0LL, 0LL, v40, 0LL, prclOpaque, 0LL, 0LL, pboOpaque, v216, 0xF0F0u);
-      if ( v247[0] )
+      EngBitBlt(v69, 0LL, 0LL, v40, 0LL, prclOpaque, 0LL, 0LL, pboOpaque, v215, 0xF0F0u);
+      if ( v246[0] )
       {
-        UMPDAcquireRFONTSem((struct RFONTOBJ *)v251, 0LL, v247[1], v248, v250);
-        if ( v250 )
+        UMPDAcquireRFONTSem((struct RFONTOBJ *)v250, 0LL, v246[1], v247, v249);
+        if ( v249 )
         {
-          if ( v250 != (int *)v249 )
+          if ( v249 != (int *)v248 )
           {
-            Win32FreePool(v250);
+            Win32FreePool(v249);
           }
         }
       }
-      v67 = (int *)v251;
-      v251[0] = 0LL;
+      v67 = (int *)v250;
+      v250[0] = 0LL;
     }
     RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v67);
 LABEL_108:
-    v53 = v197;
+    v53 = v196;
     goto LABEL_109;
   }
   top = pstro->rclBkGround.top;
   v55 = prclOpaque->top;
   if ( top <= v55 )
   {
-    v56 = v232;
+    v56 = v231;
   }
   else
   {
-    v233[4 * v232] = prclOpaque->left;
-    v233[4 * v232 + 1] = v55;
-    v233[4 * v232 + 2] = prclOpaque->right;
-    v233[4 * v232 + 3] = top;
-    v56 = ++v232;
+    v232[4 * v231] = prclOpaque->left;
+    v232[4 * v231 + 1] = v55;
+    v232[4 * v231 + 2] = prclOpaque->right;
+    v232[4 * v231 + 3] = top;
+    v56 = ++v231;
   }
   v57 = pstro->rclBkGround.left;
   v58 = prclOpaque->left;
   bottom = pstro->rclBkGround.bottom;
   if ( v57 > prclOpaque->left )
   {
-    v233[4 * v56] = v58;
-    v233[4 * v232 + 1] = top;
-    v233[4 * v232 + 2] = v57;
-    v233[4 * v232 + 3] = bottom;
-    v56 = ++v232;
+    v232[4 * v56] = v58;
+    v232[4 * v231 + 1] = top;
+    v232[4 * v231 + 2] = v57;
+    v232[4 * v231 + 3] = bottom;
+    v56 = ++v231;
   }
   v60 = pstro->rclBkGround.right;
   v61 = prclOpaque->right;
   if ( v60 < v61 )
   {
-    v233[4 * v56] = v60;
-    v233[4 * v232 + 1] = top;
-    v233[4 * v232 + 2] = v61;
-    v233[4 * v232 + 3] = bottom;
-    v56 = ++v232;
+    v232[4 * v56] = v60;
+    v232[4 * v231 + 1] = top;
+    v232[4 * v231 + 2] = v61;
+    v232[4 * v231 + 3] = bottom;
+    v56 = ++v231;
   }
   v62 = prclOpaque->bottom;
   if ( bottom < v62 )
   {
-    v233[4 * v56] = v58;
-    v233[4 * v232 + 1] = bottom;
-    v233[4 * v232 + 2] = v61;
-    v233[4 * v232++ + 3] = v62;
+    v232[4 * v56] = v58;
+    v232[4 * v231 + 1] = bottom;
+    v232[4 * v231 + 2] = v61;
+    v232[4 * v231++ + 3] = v62;
   }
 LABEL_109:
-  v220 = 0LL;
+  v219 = 0LL;
+  v220 = 0;
   v221 = 0;
-  v222 = 0;
+  v223 = 0LL;
   v224 = 0LL;
-  v225 = 0LL;
-  if ( (v194 & 0x10) == 0 )
+  if ( (v193 & 0x10) == 0 )
   {
     goto LABEL_187;
   }
   v70 = pstro->rclBkGround.top;
-  LODWORD(v224) = *((_DWORD *)v16 + 24);
+  LODWORD(v223) = *((_DWORD *)v16 + 24);
   v71 = v16;
   LODWORD(rop4) = 0;
   LODWORD(pptlBrush) = 0;
   LODWORD(pbo) = 1;
   LODWORD(pptlMask) = 0;
-  v72 = pstro->rclBkGround.left & ((v194 >> 3) & 4 | 0xFFFFFFF8);
-  DWORD1(v224) = pstro->rclBkGround.right - v72;
+  v72 = pstro->rclBkGround.left & ((v193 >> 3) & 4 | 0xFFFFFFF8);
+  DWORD1(v223) = pstro->rclBkGround.right - v72;
   v73 = pstro->rclBkGround.bottom - v70;
-  *(_QWORD *)&v225 = 0LL;
+  *(_QWORD *)&v224 = 0LL;
   v15 = (*((_DWORD *)v16 + 28) & 0x40000) == 0;
-  DWORD2(v224) = v73;
+  DWORD2(v223) = v73;
   v74 = 1;
   if ( !v15 )
   {
     v74 = 262145;
   }
   LODWORD(pxlo) = 0;
-  DWORD2(v225) = v74;
+  DWORD2(v224) = v74;
   if ( (unsigned int)SURFMEM::bCreateDIB(
-                       (__int64)&v220,
-                       (__int64)&v224,
+                       (__int64)&v219,
+                       (__int64)&v223,
                        0LL,
                        0LL,
                        (__int64)pxlo,
@@ -763,7 +762,7 @@ LABEL_109:
                        (__int64)rop4) )
   {
     v83 = *((_QWORD *)v16 + 6);
-    v16 = v220;
+    v16 = v219;
     v84 = 0;
     v85 = 0;
     if ( v71 == *(struct SURFACE **)(v83 + 2544) && (*(_DWORD *)(v83 + 40) & 0x20000) != 0 )
@@ -779,31 +778,31 @@ LABEL_109:
       v86 = v84;
     }
     rclBkGround = pstro->rclBkGround;
-    LODWORD(v235) = v86;
+    LODWORD(v234) = v86;
     if ( v85 > v87 )
     {
       v87 = v85;
     }
-    v236 = rclBkGround;
+    v235 = rclBkGround;
     v90 = pso->sizlBitmap.cx + v84;
-    DWORD1(v235) = v87;
+    DWORD1(v234) = v87;
     if ( v90 < v88 )
     {
       v88 = v90;
     }
     v91 = v85 + pso->sizlBitmap.cy;
-    DWORD2(v235) = v88;
+    DWORD2(v234) = v88;
     v92 = pstro->rclBkGround.bottom;
     if ( v91 < v92 )
     {
       v92 = v91;
     }
-    HIDWORD(v235) = v92;
+    HIDWORD(v234) = v92;
     if ( iDComplexity )
     {
-      if ( !(unsigned int)bIntersect((__int64)&v235, (__int64)&pcoa->rclBounds) )
+      if ( !(unsigned int)bIntersect((__int64)&v234, (__int64)&pcoa->rclBounds) )
       {
-        if ( v193 )
+        if ( v192 )
         {
           FreeThreadBufferWithTag((__int64)pv);
         }
@@ -811,43 +810,43 @@ LABEL_109:
         {
           EngFreeUserMem(pv);
         }
-        v41 = *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(&v212, 0);
-        v198[0] = v41;
-        SURFMEM::~SURFMEM((__int64)&v220);
-        if ( v229 )
+        v41 = *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(&v211, 0);
+        v197[0] = v41;
+        SURFMEM::~SURFMEM((__int64)&v219);
+        if ( v228 )
         {
-          v43 = v232 - 1 < 0;
-          v93 = --v232;
+          v43 = v231 - 1 < 0;
+          v93 = --v231;
           if ( v43 )
           {
             return v41;
           }
           do
           {
-            vDIBSolidBlt(v228, (struct _RECTL *)&v233[4 * v93], v230, v231->iSolidColor, 0);
-            v43 = v232 - 1 < 0;
-            v93 = --v232;
+            vDIBSolidBlt(v227, (struct _RECTL *)&v232[4 * v93], v229, v230->iSolidColor, 0);
+            v43 = v231 - 1 < 0;
+            v93 = --v231;
           }
           while ( !v43 );
-          return v198[0];
+          return v197[0];
         }
         else
         {
           v94 = bUMPDSecurityGateEx();
-          *(_QWORD *)v257 = 0LL;
-          v258 = 0;
-          v260 = (int *)v259;
+          *(_QWORD *)v256 = 0LL;
+          v257 = 0;
+          v259 = (int *)v258;
           v95 = 0;
-          v96 = v228;
-          v261[0] = v234;
-          v97 = *((_QWORD *)v228 + 6);
+          v96 = v227;
+          v260[0] = v233;
+          v97 = *((_QWORD *)v227 + 6);
           if ( v97 && (*(_DWORD *)(v97 + 40) & 0x8000) != 0 && v94 )
           {
-            v95 = UMPDReleaseRFONTSem((struct RFONTOBJ *)v261, 0LL, &v257[1], &v258, (void **)&v260);
-            v257[0] = v95;
-            v96 = v228;
+            v95 = UMPDReleaseRFONTSem((struct RFONTOBJ *)v260, 0LL, &v256[1], &v257, (void **)&v259);
+            v256[0] = v95;
+            v96 = v227;
           }
-          v206 = 0LL;
+          v205 = 0LL;
           v98 = (char *)v96 + 24;
           if ( !v96 )
           {
@@ -861,8 +860,8 @@ LABEL_109:
           {
             v99 = EngBitBlt;
           }
-          v100 = v233;
-          if ( v233 < &v233[4 * v232] )
+          v100 = v232;
+          if ( v232 < &v232[4 * v231] )
           {
             do
             {
@@ -870,50 +869,50 @@ LABEL_109:
                 v98,
                 0LL,
                 0LL,
-                v230,
+                v229,
                 0LL,
                 v100,
                 0LL,
                 0LL,
-                v231,
-                &v206,
+                v230,
+                &v205,
                 61680);
               v100 += 4;
             }
-            while ( v100 < &v233[4 * v232] );
-            v95 = v257[0];
+            while ( v100 < &v232[4 * v231] );
+            v95 = v256[0];
           }
           if ( v95 )
           {
-            UMPDAcquireRFONTSem((struct RFONTOBJ *)v261, 0LL, v257[1], v258, v260);
-            if ( v260 )
+            UMPDAcquireRFONTSem((struct RFONTOBJ *)v260, 0LL, v256[1], v257, v259);
+            if ( v259 )
             {
-              if ( v260 != (int *)v259 )
+              if ( v259 != (int *)v258 )
               {
-                Win32FreePool(v260);
+                Win32FreePool(v259);
               }
             }
           }
-          v261[0] = 0LL;
-          RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v261);
+          v260[0] = 0LL;
+          RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v260);
           return v41;
         }
       }
-      v92 = HIDWORD(v235);
-      v88 = DWORD2(v235);
-      v87 = DWORD1(v235);
-      v86 = v235;
+      v92 = HIDWORD(v234);
+      v88 = DWORD2(v234);
+      v87 = DWORD1(v234);
+      v86 = v234;
     }
-    v53 = v197;
-    v236.top = DWORD1(v235) - v70;
-    v236.right = DWORD2(v235) - v72;
-    v236.bottom = HIDWORD(v235) - v70;
-    v236.left = v86 - v72;
-    if ( v197 == -1 && v86 < v88 && v87 < v92 )
+    v53 = v196;
+    v235.top = DWORD1(v234) - v70;
+    v235.right = DWORD2(v234) - v72;
+    v235.bottom = HIDWORD(v234) - v70;
+    v235.left = v86 - v72;
+    if ( v196 == -1 && v86 < v88 && v87 < v92 )
     {
       v101 = bUMPDSecurityGateEx();
       v39 = v71;
-      UMPDReleaseAcquireRFONTSem::UMPDReleaseAcquireRFONTSem((UMPDReleaseAcquireRFONTSem *)v272, v71, v203, v101);
+      UMPDReleaseAcquireRFONTSem::UMPDReleaseAcquireRFONTSem((UMPDReleaseAcquireRFONTSem *)v271, v71, v202, v101);
       v103 = Gre::Base::Globals(v102);
       if ( (*((_DWORD *)v71 + 28) & 0x400) != 0 )
       {
@@ -930,8 +929,8 @@ LABEL_109:
         v106 = 0LL;
       }
       v107 = (char *)v103 + 4552;
-      v108 = (char *)v220 + 24;
-      if ( !v220 )
+      v108 = (char *)v219 + 24;
+      if ( !v219 )
       {
         v108 = 0LL;
       }
@@ -940,13 +939,13 @@ LABEL_109:
         v106,
         0LL,
         v107,
-        &v236,
-        &v235);
-      UMPDReleaseAcquireRFONTSem::~UMPDReleaseAcquireRFONTSem((UMPDReleaseAcquireRFONTSem *)v272);
-      v53 = v197;
+        &v235,
+        &v234);
+      UMPDReleaseAcquireRFONTSem::~UMPDReleaseAcquireRFONTSem((UMPDReleaseAcquireRFONTSem *)v271);
+      v53 = v196;
       p_rclBkGround = &pstro->rclBkGround;
       v110 = pv;
-      v111 = v213;
+      v111 = v212;
       *(_QWORD *)&pstro[1].cGlyphs = 0LL;
       while ( 1 )
       {
@@ -979,11 +978,11 @@ LABEL_203:
         {
           cGlyphs = pstro->cGlyphs;
           v118 = 0;
-          v196 = 0;
+          v195 = 0;
           v119 = pgp;
-          v199 = pgp;
-          v204 = pgp;
-          v195 = cGlyphs;
+          v198 = pgp;
+          v203 = pgp;
+          v194 = cGlyphs;
           goto LABEL_267;
         }
         pwszOrg = (int)pstro[4].pwszOrg;
@@ -993,14 +992,14 @@ LABEL_203:
           {
             v122 = pstro[1].cGlyphs;
             v123 = (int)pstro[4].pwszOrg;
-            v201 = pstro[1].cGlyphs;
+            v200 = pstro[1].cGlyphs;
             if ( (v123 & 0x1400) != 0 )
             {
-              v124 = STROBJ_bEnumLinked((struct ESTROBJ *)pstro, &v195, &v204);
-              v125 = v204;
+              v124 = STROBJ_bEnumLinked((struct ESTROBJ *)pstro, &v194, &v203);
+              v125 = v203;
               v126 = v124;
-              GlyphData = v195;
-              v196 = v124;
+              GlyphData = v194;
+              v195 = v124;
               goto LABEL_222;
             }
             GlyphData = pstro->cGlyphs;
@@ -1018,176 +1017,176 @@ LABEL_203:
                 GlyphData = RFONTOBJ::cGetGlyphData(v130, v128, v129);
                 if ( GlyphData )
                 {
-                  v132 = pstro[1].cGlyphs;
-                  if ( v132 && pstro->ulCharInc )
+                  v131 = pstro[1].cGlyphs;
+                  if ( v131 && pstro->ulCharInc )
                   {
-                    vGetPosInfo((__int64)pstro, v132, &v129->ptl, v131);
+                    vGetPosInfo((__int64)pstro, v131, &v129->ptl);
                   }
                   pstro[1].cGlyphs += GlyphData;
                   v125 = v129;
-                  v133 = pstro[1].cGlyphs < pstro->cGlyphs;
-                  v195 = GlyphData;
-                  v126 = v133;
-                  v204 = v129;
-                  v196 = v133;
+                  v132 = pstro[1].cGlyphs < pstro->cGlyphs;
+                  v194 = GlyphData;
+                  v126 = v132;
+                  v203 = v129;
+                  v195 = v132;
 LABEL_222:
-                  LODWORD(v122) = v201;
+                  LODWORD(v122) = v200;
 LABEL_223:
-                  v199 = v125;
+                  v198 = v125;
                   goto LABEL_224;
                 }
               }
-              v125 = v199;
+              v125 = v198;
               GlyphData = 0;
-              LODWORD(v122) = v201;
+              LODWORD(v122) = v200;
               v126 = 0;
+              v194 = 0;
               v195 = 0;
-              v196 = 0;
             }
             else
             {
-              v125 = v199;
+              v125 = v198;
               GlyphData = 0;
-              v195 = 0;
+              v194 = 0;
               v126 = 0;
-              v196 = 0;
+              v195 = 0;
             }
 LABEL_224:
-            v198[0] = 0;
+            v197[0] = 0;
             if ( GlyphData )
             {
-              v134 = (int)pstro[4].pwszOrg;
-              v135 = v122;
+              v133 = (int)pstro[4].pwszOrg;
+              v134 = v122;
               while ( 1 )
               {
                 x = v125[v105].ptl.x;
                 y = v125[v105].ptl.y;
-                v138 = &v125[v105];
-                if ( (v134 & 0x1400) == 0 )
+                v137 = &v125[v105];
+                if ( (v133 & 0x1400) == 0 )
                 {
-                  if ( v135 )
+                  if ( v134 )
                   {
                     ulCharInc = pstro->ulCharInc;
                     if ( ulCharInc )
                     {
-                      v140 = *(_QWORD *)&pstro[1].rclBkGround.top;
-                      v141 = v135 * ulCharInc;
-                      v142 = *(_DWORD *)(v140 + 16);
-                      if ( (v134 & 0x100) != 0 )
+                      v139 = *(_QWORD *)&pstro[1].rclBkGround.top;
+                      v140 = v134 * ulCharInc;
+                      v141 = *(_DWORD *)(v139 + 16);
+                      if ( (v133 & 0x100) != 0 )
                       {
-                        v141 *= 16;
+                        v140 *= 16;
                       }
-                      y = *(_DWORD *)(v140 + 20);
-                      x = v142 + v141;
+                      y = *(_DWORD *)(v139 + 20);
+                      x = v141 + v140;
                     }
                   }
                 }
-                pgdf = v138->pgdf;
+                pgdf = v137->pgdf;
                 pgb = pgdf->pgb;
-                v145 = pgdf->pgb->ptlOrigin.y + y;
-                v146 = x + pgdf->pgb->ptlOrigin.x;
-                if ( v146 >= v214
-                  && v146 + pgb->sizlBitmap.cx <= v215
-                  && v145 >= v218
-                  && v145 + pgb->sizlBitmap.cy <= v212 )
+                v144 = pgdf->pgb->ptlOrigin.y + y;
+                v145 = x + pgdf->pgb->ptlOrigin.x;
+                if ( v145 >= v213
+                  && v145 + pgb->sizlBitmap.cx <= v214
+                  && v144 >= v217
+                  && v144 + pgb->sizlBitmap.cy <= v211 )
                 {
                   break;
                 }
                 ++v105;
-                ++v135;
-                v198[0] = v105;
+                ++v134;
+                v197[0] = v105;
                 if ( v105 >= GlyphData )
                 {
                   goto LABEL_239;
                 }
-                v125 = v199;
+                v125 = v198;
               }
               if ( v105 < GlyphData )
               {
                 cGlyphs = 1;
                 if ( v105 + 1 < GlyphData )
                 {
-                  v147 = v105 + v201 + 1;
+                  v146 = v105 + v200 + 1;
                   do
                   {
-                    v148 = v199[v147 - v201].ptl.x;
-                    v149 = &v199[v147 - v201];
-                    v150 = v149->ptl.y;
+                    v147 = v198[v146 - v200].ptl.x;
+                    v148 = &v198[v146 - v200];
+                    v149 = v148->ptl.y;
                     if ( ((__int64)pstro[4].pwszOrg & 0x1400) == 0 )
                     {
-                      if ( v147 )
+                      if ( v146 )
                       {
-                        v151 = pstro->ulCharInc;
-                        if ( v151 )
+                        v150 = pstro->ulCharInc;
+                        if ( v150 )
                         {
-                          v152 = *(_QWORD *)&pstro[1].rclBkGround.top;
-                          v153 = v151 * v147;
+                          v151 = *(_QWORD *)&pstro[1].rclBkGround.top;
+                          v152 = v150 * v146;
                           if ( ((__int64)pstro[4].pwszOrg & 0x100) != 0 )
                           {
-                            v153 *= 16;
+                            v152 *= 16;
                           }
-                          v150 = *(_DWORD *)(v152 + 20);
-                          v148 = *(_DWORD *)(v152 + 16) + v153;
+                          v149 = *(_DWORD *)(v151 + 20);
+                          v147 = *(_DWORD *)(v151 + 16) + v152;
                         }
                       }
                     }
-                    v154 = v149->pgdf;
-                    v155 = v154->pgb;
-                    v156 = v154->pgb->ptlOrigin.x + v148;
-                    v157 = v154->pgb->ptlOrigin.y + v150;
-                    if ( v156 < v214 )
+                    v153 = v148->pgdf;
+                    v154 = v153->pgb;
+                    v155 = v153->pgb->ptlOrigin.x + v147;
+                    v156 = v153->pgb->ptlOrigin.y + v149;
+                    if ( v155 < v213 )
                     {
                       break;
                     }
-                    if ( v155->sizlBitmap.cx + v156 > v215 )
+                    if ( v154->sizlBitmap.cx + v155 > v214 )
                     {
                       break;
                     }
-                    if ( v157 < v218 )
+                    if ( v156 < v217 )
                     {
                       break;
                     }
-                    if ( v157 + v155->sizlBitmap.cy > v212 )
+                    if ( v156 + v154->sizlBitmap.cy > v211 )
                     {
                       break;
                     }
-                    ++v147;
+                    ++v146;
                     ++cGlyphs;
                   }
-                  while ( v147 - v201 < GlyphData );
-                  v105 = v198[0];
+                  while ( v146 - v200 < GlyphData );
+                  v105 = v197[0];
                 }
-                v158 = v201;
-                v159 = (int)pstro[4].pwszOrg;
-                v133 = cGlyphs + v105 < GlyphData;
-                v118 = v196;
-                if ( v133 )
+                v157 = v200;
+                v158 = (int)pstro[4].pwszOrg;
+                v132 = cGlyphs + v105 < GlyphData;
+                v118 = v195;
+                if ( v132 )
                 {
                   v118 = 1;
                 }
-                v195 = cGlyphs;
-                v196 = v118;
-                pstro[1].cGlyphs = v105 + cGlyphs + v201;
-                v199 += v105;
-                v204 = v199;
-                if ( (v159 & 0x1400) == 0 && (v158 || v105) && (v160 = pstro->ulCharInc) != 0 )
+                v194 = cGlyphs;
+                v195 = v118;
+                pstro[1].cGlyphs = v105 + cGlyphs + v200;
+                v198 += v105;
+                v203 = v198;
+                if ( (v158 & 0x1400) == 0 && (v157 || v105) && (v159 = pstro->ulCharInc) != 0 )
                 {
-                  v161 = (v158 + v105) * v160;
-                  if ( (v159 & 0x100) != 0 )
+                  v160 = (v157 + v105) * v159;
+                  if ( (v158 & 0x100) != 0 )
                   {
-                    v161 *= 16;
+                    v160 *= 16;
                   }
-                  v119 = v199;
-                  v199->ptl.x = *(_DWORD *)(*(_QWORD *)&pstro[1].rclBkGround.top + 16LL) + v161;
+                  v119 = v198;
+                  v198->ptl.x = *(_DWORD *)(*(_QWORD *)&pstro[1].rclBkGround.top + 16LL) + v160;
                   v119->ptl.y = *(_DWORD *)(*(_QWORD *)&pstro[1].rclBkGround.top + 20LL);
                 }
                 else
                 {
-                  v119 = v199;
+                  v119 = v198;
                 }
-                v39 = v205;
+                v39 = v204;
 LABEL_266:
-                v53 = v197;
+                v53 = v196;
                 p_rclBkGround = &pstro->rclBkGround;
                 goto LABEL_267;
               }
@@ -1201,33 +1200,33 @@ LABEL_239:
           }
           v125 = *(struct _GLYPHPOS **)&pstro[1].rclBkGround.top;
           v126 = 0;
-          v204 = v125;
-          v195 = GlyphData;
-          v196 = 0;
+          v203 = v125;
+          v194 = GlyphData;
+          v195 = 0;
           goto LABEL_223;
         }
         if ( (pwszOrg & 0x1400) != 0 )
         {
-          v121 = STROBJ_bEnumLinked((struct ESTROBJ *)pstro, &v195, &v204);
-          v119 = v204;
+          v121 = STROBJ_bEnumLinked((struct ESTROBJ *)pstro, &v194, &v203);
+          v119 = v203;
           v118 = v121;
-          cGlyphs = v195;
-          v199 = v204;
-          v196 = v121;
+          cGlyphs = v194;
+          v198 = v203;
+          v195 = v121;
           goto LABEL_266;
         }
         v119 = *(struct _GLYPHPOS **)&pstro[1].rclBkGround.top;
         cGlyphs = pstro->cGlyphs;
         v118 = 0;
-        v199 = v119;
-        v204 = v119;
-        v196 = 0;
-        v195 = cGlyphs;
+        v198 = v119;
+        v203 = v119;
+        v195 = 0;
+        v194 = cGlyphs;
 LABEL_267:
         if ( cGlyphs )
         {
           si128 = (struct _RECTL)_mm_load_si128((const __m128i *)&_xmm);
-          v274 = 0;
+          v273 = 0;
           switch ( iDComplexity )
           {
             case 0:
@@ -1237,70 +1236,70 @@ LABEL_267:
 LABEL_284:
               bExpandAndCopyText(
                 v39,
-                v203,
+                v202,
                 v119,
                 cGlyphs,
-                v206,
-                v202,
+                v205,
+                v201,
                 pstro->ulCharInc,
                 v16,
-                v217,
+                v216,
                 p_rclBkGround,
                 rop4,
                 iSolidColor,
                 v53,
-                v194,
+                v193,
                 &si128,
-                v223,
-                v192,
-                v219,
-                v216,
+                v222,
+                v191,
+                v218,
+                v215,
                 0LL);
               break;
             case 3:
               if ( (unsigned int)Feature_2022069562__private_IsEnabledDeviceUsageNoInline()
-                && (v162 = *((_QWORD *)v39 + 6)) != 0
-                && (*(_DWORD *)(v162 + 40) & 0x8000) != 0 )
+                && (v161 = *((_QWORD *)v39 + 6)) != 0
+                && (*(_DWORD *)(v161 + 40) & 0x8000) != 0 )
               {
-                v163 = 0;
+                v162 = 0;
 LABEL_275:
-                v164 = pcoa;
-                v198[0] = v163 == 0;
+                v163 = pcoa;
+                v197[0] = v162 == 0;
                 XCLIPOBJ::cEnumStart((XCLIPOBJ *)pcoa, 0, 0, 4u, 0);
                 while ( 1 )
                 {
-                  v165 = XCLIPOBJ::bEnum((XCLIPOBJ *)v164, 0x134u, (char *)&v226, 0LL);
-                  v166 = v203;
-                  v227[v226].bottom = 0;
+                  v164 = XCLIPOBJ::bEnum((XCLIPOBJ *)v163, 0x134u, (char *)&v225, 0LL);
+                  v165 = v202;
+                  v226[v225].bottom = 0;
                   if ( !(unsigned int)bExpandAndCopyText(
-                                        v205,
-                                        v166,
+                                        v204,
+                                        v165,
                                         v119,
                                         cGlyphs,
-                                        v206,
-                                        v202,
+                                        v205,
+                                        v201,
                                         pstro->ulCharInc,
                                         v16,
-                                        v217,
+                                        v216,
                                         &pstro->rclBkGround,
                                         rop4,
                                         iSolidColor,
-                                        v197,
-                                        v194,
-                                        v227,
-                                        v223,
-                                        v192,
-                                        v219,
-                                        v216,
-                                        v198) )
+                                        v196,
+                                        v193,
+                                        v226,
+                                        v222,
+                                        v191,
+                                        v218,
+                                        v215,
+                                        v197) )
                   {
                     break;
                   }
-                  v15 = v165 == 0;
-                  v164 = pcoa;
+                  v15 = v164 == 0;
+                  v163 = pcoa;
                   if ( v15 )
                   {
-                    if ( ++v163 >= 2 )
+                    if ( ++v162 >= 2 )
                     {
                       goto LABEL_285;
                     }
@@ -1310,106 +1309,106 @@ LABEL_275:
               }
               else
               {
-                v167 = pcoa;
+                v166 = pcoa;
                 XCLIPOBJ::cEnumStart((XCLIPOBJ *)pcoa, 0, 0, 4u, 0);
-                v168 = v202;
+                v167 = v201;
                 do
                 {
-                  v169 = XCLIPOBJ::bEnum((XCLIPOBJ *)v167, 0x134u, (char *)&v226, 0LL);
-                  v170 = v203;
-                  v227[v226].bottom = 0;
+                  v168 = XCLIPOBJ::bEnum((XCLIPOBJ *)v166, 0x134u, (char *)&v225, 0LL);
+                  v169 = v202;
+                  v226[v225].bottom = 0;
                   bExpandAndCopyText(
                     v39,
-                    v170,
+                    v169,
                     v119,
                     cGlyphs,
-                    v206,
-                    v168,
+                    v205,
+                    v167,
                     pstro->ulCharInc,
                     v16,
-                    v217,
+                    v216,
                     &pstro->rclBkGround,
                     rop4,
                     iSolidColor,
-                    v197,
-                    v194,
-                    v227,
-                    v223,
-                    v192,
-                    v219,
-                    v216,
+                    v196,
+                    v193,
+                    v226,
+                    v222,
+                    v191,
+                    v218,
+                    v215,
                     0LL);
-                  v15 = v169 == 0;
-                  v167 = pcoa;
+                  v15 = v168 == 0;
+                  v166 = pcoa;
                 }
                 while ( !v15 );
-                v118 = v196;
+                v118 = v195;
               }
               break;
           }
         }
 LABEL_285:
-        v53 = v197;
+        v53 = v196;
         p_rclBkGround = &pstro->rclBkGround;
         v110 = pv;
-        v111 = v213;
+        v111 = v212;
         if ( !v118 )
         {
 LABEL_286:
-          if ( (v194 & 0x10) != 0 )
+          if ( (v193 & 0x10) != 0 )
           {
-            v171 = v205;
-            v172 = *((_QWORD *)v205 + 6);
-            v173 = bUMPDSecurityGateEx();
-            v265 = (int *)v264;
-            v266[0] = v203;
-            v174 = *((_QWORD *)v171 + 6);
-            *(_QWORD *)v262 = 0LL;
-            v263 = 0;
-            if ( v174 && (*(_DWORD *)(v174 + 40) & 0x8000) != 0 && v173 )
+            v170 = v204;
+            v171 = *((_QWORD *)v204 + 6);
+            v172 = bUMPDSecurityGateEx();
+            v264 = (int *)v263;
+            v265[0] = v202;
+            v173 = *((_QWORD *)v170 + 6);
+            *(_QWORD *)v261 = 0LL;
+            v262 = 0;
+            if ( v173 && (*(_DWORD *)(v173 + 40) & 0x8000) != 0 && v172 )
             {
-              v262[0] = UMPDReleaseRFONTSem((struct RFONTOBJ *)v266, 0LL, &v262[1], &v263, (void **)&v265);
+              v261[0] = UMPDReleaseRFONTSem((struct RFONTOBJ *)v265, 0LL, &v261[1], &v262, (void **)&v264);
             }
-            if ( (*((_DWORD *)v171 + 28) & 0x400) != 0 )
+            if ( (*((_DWORD *)v170 + 28) & 0x400) != 0 )
             {
-              v175 = *(BOOL (__stdcall **)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *))(v172 + 2832);
+              v174 = *(BOOL (__stdcall **)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *))(v171 + 2832);
             }
             else
             {
-              v175 = EngCopyBits;
+              v174 = EngCopyBits;
             }
-            v176 = (char *)v171 + 24;
-            v177 = (char *)v220 + 24;
-            if ( !v220 )
-            {
-              v177 = 0LL;
-            }
-            if ( !v171 )
+            v175 = (char *)v170 + 24;
+            v176 = (char *)v219 + 24;
+            if ( !v219 )
             {
               v176 = 0LL;
             }
-            ((void (__fastcall *)(char *, char *, CLIPOBJ *, _QWORD, __int128 *, RECTL *))v175)(
+            if ( !v170 )
+            {
+              v175 = 0LL;
+            }
+            ((void (__fastcall *)(char *, char *, CLIPOBJ *, _QWORD, __int128 *, RECTL *))v174)(
+              v175,
               v176,
-              v177,
               pcoa,
               0LL,
-              &v235,
-              &v236);
-            if ( v262[0] )
+              &v234,
+              &v235);
+            if ( v261[0] )
             {
-              UMPDAcquireRFONTSem((struct RFONTOBJ *)v266, 0LL, v262[1], v263, v265);
-              if ( v265 )
+              UMPDAcquireRFONTSem((struct RFONTOBJ *)v265, 0LL, v261[1], v262, v264);
+              if ( v264 )
               {
-                if ( v265 != (int *)v264 )
+                if ( v264 != (int *)v263 )
                 {
-                  Win32FreePool(v265);
+                  Win32FreePool(v264);
                 }
               }
             }
-            v266[0] = 0LL;
-            RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v266);
+            v265[0] = 0LL;
+            RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v265);
           }
-          if ( v193 )
+          if ( v192 )
           {
             FreeThreadBufferWithTag((__int64)pv);
           }
@@ -1417,18 +1416,18 @@ LABEL_286:
           {
             EngFreeUserMem(pv);
           }
-          SURFMEM::~SURFMEM((__int64)&v220);
-          if ( v229 )
+          SURFMEM::~SURFMEM((__int64)&v219);
+          if ( v228 )
           {
-            v43 = v232 - 1 < 0;
-            v178 = --v232;
+            v43 = v231 - 1 < 0;
+            v177 = --v231;
             if ( !v43 )
             {
               do
               {
-                vDIBSolidBlt(v228, (struct _RECTL *)&v233[4 * v178], v230, v231->iSolidColor, 0);
-                v43 = v232 - 1 < 0;
-                v178 = --v232;
+                vDIBSolidBlt(v227, (struct _RECTL *)&v232[4 * v177], v229, v230->iSolidColor, 0);
+                v43 = v231 - 1 < 0;
+                v177 = --v231;
               }
               while ( !v43 );
               return 1;
@@ -1436,73 +1435,73 @@ LABEL_286:
           }
           else
           {
-            v179 = bUMPDSecurityGateEx();
-            *(_QWORD *)v267 = 0LL;
-            v270 = (int *)v269;
-            v180 = 0;
-            v181 = v228;
-            v268 = 0;
-            v271[0] = v234;
-            v182 = *((_QWORD *)v228 + 6);
-            if ( v182 && (*(_DWORD *)(v182 + 40) & 0x8000) != 0 && v179 )
+            v178 = bUMPDSecurityGateEx();
+            *(_QWORD *)v266 = 0LL;
+            v269 = (int *)v268;
+            v179 = 0;
+            v180 = v227;
+            v267 = 0;
+            v270[0] = v233;
+            v181 = *((_QWORD *)v227 + 6);
+            if ( v181 && (*(_DWORD *)(v181 + 40) & 0x8000) != 0 && v178 )
             {
-              v180 = UMPDReleaseRFONTSem((struct RFONTOBJ *)v271, 0LL, &v267[1], &v268, (void **)&v270);
-              v267[0] = v180;
-              v181 = v228;
+              v179 = UMPDReleaseRFONTSem((struct RFONTOBJ *)v270, 0LL, &v266[1], &v267, (void **)&v269);
+              v266[0] = v179;
+              v180 = v227;
             }
-            v206 = 0LL;
-            v183 = (char *)v181 + 24;
-            if ( !v181 )
+            v205 = 0LL;
+            v182 = (char *)v180 + 24;
+            if ( !v180 )
             {
-              v183 = 0LL;
+              v182 = 0LL;
             }
-            if ( (*((_DWORD *)v181 + 28) & 1) != 0 )
+            if ( (*((_DWORD *)v180 + 28) & 1) != 0 )
             {
-              v184 = *(BOOL (__stdcall **)(SURFOBJ *, SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *, POINTL *, BRUSHOBJ *, POINTL *, ROP4))(*((_QWORD *)v181 + 6) + 2824LL);
+              v183 = *(BOOL (__stdcall **)(SURFOBJ *, SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, POINTL *, POINTL *, BRUSHOBJ *, POINTL *, ROP4))(*((_QWORD *)v180 + 6) + 2824LL);
             }
             else
             {
-              v184 = EngBitBlt;
+              v183 = EngBitBlt;
             }
-            v185 = v233;
-            if ( v233 < &v233[4 * v232] )
+            v184 = v232;
+            if ( v232 < &v232[4 * v231] )
             {
               do
               {
-                ((void (__fastcall *)(char *, _QWORD, _QWORD, struct _CLIPOBJ *, _QWORD, _DWORD *, _QWORD, _QWORD, BRUSHOBJ *, unsigned __int8 **, int))v184)(
-                  v183,
+                ((void (__fastcall *)(char *, _QWORD, _QWORD, struct _CLIPOBJ *, _QWORD, _DWORD *, _QWORD, _QWORD, BRUSHOBJ *, unsigned __int8 **, int))v183)(
+                  v182,
+                  0LL,
+                  0LL,
+                  v229,
+                  0LL,
+                  v184,
                   0LL,
                   0LL,
                   v230,
-                  0LL,
-                  v185,
-                  0LL,
-                  0LL,
-                  v231,
-                  &v206,
+                  &v205,
                   61680);
-                v185 += 4;
+                v184 += 4;
               }
-              while ( v185 < &v233[4 * v232] );
-              v180 = v267[0];
+              while ( v184 < &v232[4 * v231] );
+              v179 = v266[0];
             }
-            if ( v180 )
+            if ( v179 )
             {
-              UMPDAcquireRFONTSem((struct RFONTOBJ *)v271, 0LL, v267[1], v268, v270);
-              if ( v270 )
+              UMPDAcquireRFONTSem((struct RFONTOBJ *)v270, 0LL, v266[1], v267, v269);
+              if ( v269 )
               {
-                if ( v270 != (int *)v269 )
+                if ( v269 != (int *)v268 )
                 {
-                  Win32FreePool(v270);
+                  Win32FreePool(v269);
                 }
               }
             }
-            v271[0] = 0LL;
-            RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v271);
+            v270[0] = 0LL;
+            RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v270);
           }
           return 1;
         }
-        v39 = v205;
+        v39 = v204;
         v105 = 0;
       }
     }
@@ -1510,7 +1509,7 @@ LABEL_286:
 LABEL_187:
     v110 = pv;
     v105 = 0;
-    v111 = v213;
+    v111 = v212;
     *(_QWORD *)&pstro[1].cGlyphs = 0LL;
     if ( v53 != -1 )
     {
@@ -1528,7 +1527,7 @@ LABEL_187:
           v112 = v110 + 1;
 LABEL_192:
           memset(v112, 0, 8 * (v113 >> 1));
-          v111 = v213;
+          v111 = v212;
           v110 = pv;
           if ( (v113 & 1) != 0 )
           {
@@ -1540,7 +1539,7 @@ LABEL_192:
     p_rclBkGround = &pstro->rclBkGround;
     goto LABEL_196;
   }
-  if ( v193 )
+  if ( v192 )
   {
     FreeThreadBufferWithTag((__int64)pv);
   }
@@ -1548,21 +1547,21 @@ LABEL_192:
   {
     EngFreeUserMem(pv);
   }
-  v41 = *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v198, 0);
-  SURFMEM::~SURFMEM((__int64)&v220);
-  if ( v229 )
+  v41 = *ReturnValueTracer<unsigned long>::ReturnValueTracer<unsigned long>(v197, 0);
+  SURFMEM::~SURFMEM((__int64)&v219);
+  if ( v228 )
   {
-    v43 = v232 - 1 < 0;
-    v75 = --v232;
+    v43 = v231 - 1 < 0;
+    v75 = --v231;
     if ( v43 )
     {
       return v41;
     }
     do
     {
-      vDIBSolidBlt(v228, (struct _RECTL *)&v233[4 * v75], v230, v231->iSolidColor, 0);
-      v43 = v232 - 1 < 0;
-      v75 = --v232;
+      vDIBSolidBlt(v227, (struct _RECTL *)&v232[4 * v75], v229, v230->iSolidColor, 0);
+      v43 = v231 - 1 < 0;
+      v75 = --v231;
     }
     while ( !v43 );
     return v41;
@@ -1570,20 +1569,20 @@ LABEL_192:
   else
   {
     v76 = bUMPDSecurityGateEx();
-    *(_QWORD *)v252 = 0LL;
-    v255 = (int *)v254;
+    *(_QWORD *)v251 = 0LL;
+    v254 = (int *)v253;
     v77 = 0;
-    v78 = v228;
-    v253 = 0;
-    v256[0] = v234;
-    v79 = *((_QWORD *)v228 + 6);
+    v78 = v227;
+    v252 = 0;
+    v255[0] = v233;
+    v79 = *((_QWORD *)v227 + 6);
     if ( v79 && (*(_DWORD *)(v79 + 40) & 0x8000) != 0 && v76 )
     {
-      v77 = UMPDReleaseRFONTSem((struct RFONTOBJ *)v256, 0LL, &v252[1], &v253, (void **)&v255);
-      v252[0] = v77;
-      v78 = v228;
+      v77 = UMPDReleaseRFONTSem((struct RFONTOBJ *)v255, 0LL, &v251[1], &v252, (void **)&v254);
+      v251[0] = v77;
+      v78 = v227;
     }
-    v206 = 0LL;
+    v205 = 0LL;
     v80 = (char *)v78 + 24;
     if ( !v78 )
     {
@@ -1597,8 +1596,8 @@ LABEL_192:
     {
       v81 = EngBitBlt;
     }
-    v82 = v233;
-    if ( v233 < &v233[4 * v232] )
+    v82 = v232;
+    if ( v232 < &v232[4 * v231] )
     {
       do
       {
@@ -1606,32 +1605,32 @@ LABEL_192:
           v80,
           0LL,
           0LL,
-          v230,
+          v229,
           0LL,
           v82,
           0LL,
           0LL,
-          v231,
-          &v206,
+          v230,
+          &v205,
           61680);
         v82 += 4;
       }
-      while ( v82 < &v233[4 * v232] );
-      v77 = v252[0];
+      while ( v82 < &v232[4 * v231] );
+      v77 = v251[0];
     }
     if ( v77 )
     {
-      UMPDAcquireRFONTSem((struct RFONTOBJ *)v256, 0LL, v252[1], v253, v255);
-      if ( v255 )
+      UMPDAcquireRFONTSem((struct RFONTOBJ *)v255, 0LL, v251[1], v252, v254);
+      if ( v254 )
       {
-        if ( v255 != (int *)v254 )
+        if ( v254 != (int *)v253 )
         {
-          Win32FreePool(v255);
+          Win32FreePool(v254);
         }
       }
     }
-    v256[0] = 0LL;
-    RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v256);
+    v255[0] = 0LL;
+    RFONTOBJ::~RFONTOBJ((RFONTOBJ *)v255);
     return v41;
   }
 }

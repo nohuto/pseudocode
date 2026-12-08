@@ -34,7 +34,7 @@ __int64 __fastcall HalpDmaNextContiguousPieceV2(
   __int64 v25; // r8
   __int64 v26; // rcx
 
-  AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1, a2);
+  AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1);
   if ( v9 )
   {
     v12 = *(_BYTE *)(v9 + 153);

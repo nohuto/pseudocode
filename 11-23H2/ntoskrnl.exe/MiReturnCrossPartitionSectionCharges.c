@@ -38,21 +38,21 @@
  *     MiReturnCrossPartitionCharges
  */
 
-void __fastcall MiReturnCrossPartitionSectionCharges(__int64 a1, int a2, unsigned __int64 a3, __int64 a4)
+void __fastcall MiReturnCrossPartitionSectionCharges(__int64 a1, int a2, unsigned __int64 a3)
 {
-  char v5; // si
-  unsigned __int64 v7; // r8
+  char v4; // si
+  unsigned __int64 v6; // r8
   struct _KPRCB *CurrentPrcb; // r9
   __int64 CachedResidentAvailable; // rdx
-  bool v10; // zf
-  signed __int32 v11; // eax
+  bool v9; // zf
+  signed __int32 v10; // eax
 
-  v5 = a2;
+  v4 = a2;
   if ( a2 )
   {
-    MiReturnCommit(a1, a3, a3, a4);
+    MiReturnCommit(a1, a3);
   }
-  v7 = a3;
+  v6 = a3;
   if ( (_UNKNOWN *)a1 != &MiSystemPartition )
   {
     goto LABEL_13;
@@ -72,32 +72,32 @@ LABEL_10:
                                               192,
                                               CachedResidentAvailable) )
     {
-      v7 = a3 + (int)CachedResidentAvailable - 192;
+      v6 = a3 + (int)CachedResidentAvailable - 192;
     }
 LABEL_13:
-    if ( v7 )
+    if ( v6 )
     {
-      _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17280), v7);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17280), v6);
     }
     goto LABEL_15;
   }
   while ( 1 )
   {
-    v11 = _InterlockedCompareExchange(
+    v10 = _InterlockedCompareExchange(
             (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
             CachedResidentAvailable + a3,
             CachedResidentAvailable);
-    v10 = (_DWORD)CachedResidentAvailable == v11;
-    LODWORD(CachedResidentAvailable) = v11;
-    if ( v10 )
+    v9 = (_DWORD)CachedResidentAvailable == v10;
+    LODWORD(CachedResidentAvailable) = v10;
+    if ( v9 )
     {
       break;
     }
-    if ( v11 == -1 || a3 + v11 > 0x100 )
+    if ( v10 == -1 || a3 + v10 > 0x100 )
     {
       goto LABEL_10;
     }
   }
 LABEL_15:
-  MiReturnCrossPartitionCharges(a1, 0, v5, a3);
+  MiReturnCrossPartitionCharges(a1, 0, v4, a3);
 }

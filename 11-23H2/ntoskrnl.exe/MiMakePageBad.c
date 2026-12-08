@@ -36,7 +36,7 @@ void __fastcall MiMakePageBad(ULONG_PTR a1, char a2)
         *(void **)(qword_140C67488 + 8 * ((*(_QWORD *)(v4 + 40) >> 43) & 0x3FFLL)),
         1uLL,
         0LL,
-        1LL);
+        1u);
       MiSetPfnRemovalRequested(v4, 1, 0, (unsigned __int64)Pool);
       Pool = 0LL;
       _InterlockedIncrement(&dword_140C68054);

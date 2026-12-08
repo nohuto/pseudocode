@@ -7,12 +7,12 @@
  *     HviIsAnyHypervisorPresent
  */
 
-__int64 __fastcall HviGetHardwareFeatures(__int64 a1)
+__int64 HviGetHardwareFeatures()
 {
-  __int64 v1; // r10
+  __int64 v0; // r10
   __int64 result; // rax
 
-  if ( HviIsAnyHypervisorPresent(a1) )
+  if ( HviIsAnyHypervisorPresent() )
   {
     _RAX = 0x40000000LL;
     __asm { cpuid }
@@ -23,17 +23,17 @@ __int64 __fastcall HviGetHardwareFeatures(__int64 a1)
   }
   if ( (unsigned int)result < 0x40000006 )
   {
-    *(_QWORD *)v1 = 0LL;
-    *(_QWORD *)(v1 + 8) = 0LL;
+    *(_QWORD *)v0 = 0LL;
+    *(_QWORD *)(v0 + 8) = 0LL;
   }
   else
   {
     _RAX = 1073741830LL;
     __asm { cpuid }
-    *(_DWORD *)v1 = result;
-    *(_DWORD *)(v1 + 4) = _RBX;
-    *(_DWORD *)(v1 + 8) = _RCX;
-    *(_DWORD *)(v1 + 12) = _RDX;
+    *(_DWORD *)v0 = result;
+    *(_DWORD *)(v0 + 4) = _RBX;
+    *(_DWORD *)(v0 + 8) = _RCX;
+    *(_DWORD *)(v0 + 12) = _RDX;
   }
   return result;
 }

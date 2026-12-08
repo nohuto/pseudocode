@@ -7,30 +7,30 @@
  *     xxxDestroyWindow
  */
 
-__int64 __fastcall xxxRemoveShadow(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall xxxRemoveShadow(__int64 a1, __int64 a2)
 {
-  unsigned int v4; // ebx
+  unsigned int v2; // ebx
   _QWORD **i; // rdx
-  _QWORD *v7; // rdi
-  struct tagWND *v9; // rsi
+  _QWORD *v5; // rdi
+  struct tagWND *v7; // rsi
 
-  v4 = 0;
-  for ( i = (_QWORD **)(W32GetUserSessionState(a1, a2, a3, a4) + 64504); ; i = (_QWORD **)(v7 + 2) )
+  v2 = 0;
+  for ( i = (_QWORD **)(W32GetUserSessionState(a1, a2) + 64504); ; i = (_QWORD **)(v5 + 2) )
   {
-    v7 = *i;
+    v5 = *i;
     if ( !*i )
     {
       break;
     }
-    if ( *v7 == a1 )
+    if ( *v5 == a1 )
     {
-      *i = (_QWORD *)v7[2];
-      v9 = (struct tagWND *)HMAssignmentUnlock((__int64)(v7 + 1));
-      HMAssignmentUnlock((__int64)v7);
-      Win32FreePool(v7);
-      if ( v9 )
+      *i = (_QWORD *)v5[2];
+      v7 = (struct tagWND *)HMAssignmentUnlock((__int64)(v5 + 1));
+      HMAssignmentUnlock((__int64)v5);
+      Win32FreePool(v5);
+      if ( v7 )
       {
-        return (unsigned int)xxxDestroyWindow(v9);
+        return (unsigned int)xxxDestroyWindow(v7);
       }
       else
       {
@@ -38,5 +38,5 @@ __int64 __fastcall xxxRemoveShadow(__int64 a1, __int64 a2, __int64 a3, __int64 a
       }
     }
   }
-  return v4;
+  return v2;
 }

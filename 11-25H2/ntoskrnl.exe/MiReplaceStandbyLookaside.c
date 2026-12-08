@@ -125,7 +125,7 @@ __int64 __fastcall MiReplaceStandbyLookaside(ULONG_PTR BugCheckParameter2, ULONG
     && (v8 < 0xFFFFDE0000000000uLL
      || v8 >= 48 * qword_140E2DE60 - 0x21FFFFFFFFD0LL
      || (v44 = 0xAAAAAAAAAAAAAAABuLL * (v6 >> 4), v44 >= qword_140E35D80) && v44 < qword_140E35D80 + 2048
-     || (BYTE2(v15) & 7) != 6 && (unsigned int)MiGetPfnSlabType(v8, v44, 0xFFFFDE0000000030uLL) == 9) )
+     || (BYTE2(v15) & 7) != 6 && (unsigned int)MiGetPfnSlabType(v8) == 9) )
   {
     v16 = 5;
   }

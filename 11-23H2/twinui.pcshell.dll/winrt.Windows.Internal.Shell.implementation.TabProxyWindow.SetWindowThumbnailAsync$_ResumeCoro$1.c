@@ -61,7 +61,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
           (__int64 *)a1 + 2);
         a1[24] = 0;
         *((_QWORD *)a1 + 4) = a1 + 24;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)(a1 + 32)) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -118,7 +118,7 @@ LABEL_6:
              (__int64)(a1 + 72),
              (__int64)v4);
       *((_QWORD *)a1 + 7) = v6;
-      if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v6) )
+      if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         *((_WORD *)a1 + 4) = 6;
         winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<bool>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,CopilotHotkeyManager *>::promise_type>(

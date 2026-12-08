@@ -69,7 +69,7 @@ __int64 __fastcall DpiGdoSetupGdiParameters(__int64 a1, __int64 a2, unsigned int
   }
   else
   {
-    AdapterUniqueGUID = DpiFdoGetAdapterUniqueGUID(*(_QWORD *)(v6 + 24), a2);
+    AdapterUniqueGUID = DpiFdoGetAdapterUniqueGUID(*(_QWORD *)(v6 + 24));
     if ( !AdapterUniqueGUID )
     {
       v9 = -1073741823LL;

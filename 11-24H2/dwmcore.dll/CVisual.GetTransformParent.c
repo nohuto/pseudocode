@@ -67,7 +67,7 @@ const struct CVisual *__fastcall CVisual::GetTransformParent(CVisual *this, CVis
         goto LABEL_11;
       }
       v14 = (__int64 *)(v12 + 80);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v12 + 80), 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v12 + 80)) )
       {
         TargetResource = CWeakReference<CVisual>::GetTargetResource(*v14);
 LABEL_11:

@@ -28,11 +28,11 @@ __int64 __fastcall AppCustomizedMenuMap::StoreAppToolsIdCollection(__int64 a1, _
   v5 = (__int64 *)(a1 + 32);
   try
   {
-    v6 = std::map<HWND__ *,std::vector<unsigned int>>::operator[](v5, &v18);
+    v6 = (_QWORD *)std::map<HWND__ *,std::vector<unsigned int>>::operator[](v5, &v18);
     v6[1] = *v6;
     for ( i = 0; i < 0xCF3CF3CF3CF3CF3DuLL * ((__int64)(a3[1] - *a3) >> 3); ++i )
     {
-      v7 = std::map<HWND__ *,std::vector<unsigned int>>::operator[](v4, &v18);
+      v7 = (_QWORD *)std::map<HWND__ *,std::vector<unsigned int>>::operator[](v4, &v18);
       v9 = v7;
       v10 = (int *)(*a3 + 168LL * i);
       v11 = v7[1];

@@ -18,53 +18,52 @@ __int64 __fastcall COverlayContext::NotifyOverlayInvertedContent(
   __int64 v6; // rcx
   __int64 v7; // rsi
   __int64 v8; // rdi
-  __int64 v9; // rdx
   bool IsEmpty; // al
-  __int64 v11; // r8
-  char v12; // dl
+  __int64 v10; // r8
+  char v11; // dl
+  int v12; // eax
   int v13; // eax
   int v14; // eax
-  int v15; // eax
 
   result = COverlayContext::FindOverlayPlaneIndex(a1, a2, a3);
   if ( (_DWORD)result != -1 )
   {
     v7 = *(_QWORD *)(v6 + 12688);
     v8 = 392LL * (int)result;
-    LOBYTE(v9) = TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IsEmpty((_DWORD *)(v8 + v7 + 260));
-    IsEmpty = TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IsEmpty(a4, v9);
-    if ( v12 )
+    TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IsEmpty((_DWORD *)(v8 + v7 + 260));
+    IsEmpty = TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IsEmpty(a4);
+    if ( v11 )
     {
       if ( IsEmpty )
       {
-        *(_QWORD *)(v11 + 8) = 0LL;
-        *(_QWORD *)v11 = 0LL;
+        *(_QWORD *)(v10 + 8) = 0LL;
+        *(_QWORD *)v10 = 0LL;
       }
       else
       {
-        *(_OWORD *)v11 = *(_OWORD *)a4;
+        *(_OWORD *)v10 = *(_OWORD *)a4;
       }
     }
     else if ( !IsEmpty )
     {
-      if ( *a4 < *(_DWORD *)v11 )
+      if ( *a4 < *(_DWORD *)v10 )
       {
-        *(_DWORD *)v11 = *a4;
+        *(_DWORD *)v10 = *a4;
       }
-      v13 = a4[1];
-      if ( v13 < *(_DWORD *)(v11 + 4) )
+      v12 = a4[1];
+      if ( v12 < *(_DWORD *)(v10 + 4) )
       {
-        *(_DWORD *)(v11 + 4) = v13;
+        *(_DWORD *)(v10 + 4) = v12;
       }
-      v14 = a4[2];
-      if ( v14 > *(_DWORD *)(v11 + 8) )
+      v13 = a4[2];
+      if ( v13 > *(_DWORD *)(v10 + 8) )
       {
-        *(_DWORD *)(v11 + 8) = v14;
+        *(_DWORD *)(v10 + 8) = v13;
       }
-      v15 = a4[3];
-      if ( v15 > *(_DWORD *)(v11 + 12) )
+      v14 = a4[3];
+      if ( v14 > *(_DWORD *)(v10 + 12) )
       {
-        *(_DWORD *)(v11 + 12) = v15;
+        *(_DWORD *)(v10 + 12) = v14;
       }
     }
     result = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v8 + v7 + 16) + 320LL))(*(_QWORD *)(v8 + v7 + 16));

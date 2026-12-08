@@ -39,7 +39,7 @@ __int64 __fastcall xxxRealizePalette(__int64 *a1)
       if ( v4 )
       {
         ThreadLockAlways(v4, (__int64)&v12);
-        xxxBroadcastPaletteChanged(v5, 0LL);
+        xxxBroadcastPaletteChanged(v5);
         for ( i = grpWinStaList; i; i = *(_QWORD *)(i + 8) )
         {
           for ( j = *(_QWORD *)(i + 16); j; j = *(_QWORD *)(j + 32) )

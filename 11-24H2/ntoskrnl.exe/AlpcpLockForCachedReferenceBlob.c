@@ -40,7 +40,7 @@ __int64 __fastcall AlpcpLockForCachedReferenceBlob(ULONG_PTR BugCheckParameter2)
   __int64 *v3; // rbx
   __int64 result; // rax
 
-  v2 = KeAbPreAcquire(BugCheckParameter2 - 16, 0LL, 0LL);
+  v2 = KeAbPreAcquire(BugCheckParameter2 - 16, 0LL);
   v3 = v2;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter2 - 16), 0LL) )
   {

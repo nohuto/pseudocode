@@ -17,57 +17,56 @@ __int64 __fastcall winrt::impl::produce<SystemSettings::Keyboard::TouchKeyboardT
         volatile signed __int32 **a2)
 {
   __int64 v4; // rdx
-  __int64 v5; // rdx
-  __int64 v6; // rbx
-  int v7; // ebx
-  int v8; // ecx
-  __int64 v9; // rcx
-  const unsigned __int16 *v10; // rax
-  volatile signed __int32 *v11; // rax
+  __int64 v5; // rbx
+  int v6; // ebx
+  int v7; // ecx
+  __int64 v8; // rcx
+  const unsigned __int16 *v9; // rax
+  volatile signed __int32 *v10; // rax
   __int64 result; // rax
-  RTL_SRWLOCK *v13; // [rsp+30h] [rbp+8h] BYREF
-  volatile signed __int32 *v14; // [rsp+38h] [rbp+10h] BYREF
+  RTL_SRWLOCK *v12; // [rsp+30h] [rbp+8h] BYREF
+  volatile signed __int32 *v13; // [rsp+38h] [rbp+10h] BYREF
 
   *a2 = 0LL;
   try
   {
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_FixCsmFallbackTranslation>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_FixCsmFallbackTranslation>::GetImpl'::`2'::impl) )
     {
-      v5 = a1 + 48;
+      v4 = a1 + 48;
       if ( !a1 )
       {
-        v5 = 72LL;
+        v4 = 72LL;
       }
-      Microsoft::WRL::Wrappers::SRWLock::LockShared(&v13, (RTL_SRWLOCK *)v5);
-      v6 = a1 + 56;
+      Microsoft::WRL::Wrappers::SRWLock::LockShared(&v12, (RTL_SRWLOCK *)v4);
+      v5 = a1 + 56;
       if ( !a1 )
       {
-        v6 = 80LL;
+        v5 = 80LL;
       }
-      v7 = *(_DWORD *)v6;
-      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v13);
-      v8 = v7;
+      v6 = *(_DWORD *)v5;
+      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v12);
+      v7 = v6;
     }
     else
     {
-      v9 = a1 + 40;
+      v8 = a1 + 40;
       if ( !a1 )
       {
-        v9 = 64LL;
+        v8 = 64LL;
       }
-      v8 = *(_DWORD *)v9;
+      v7 = *(_DWORD *)v8;
     }
-    v10 = SystemSettings::Keyboard::ConvertToSettingStringValue(v8, v4);
-    winrt::hstring::hstring((winrt::hstring *)&v14, v10);
-    v11 = v14;
-    v14 = 0LL;
-    *a2 = v11;
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v14);
+    v9 = SystemSettings::Keyboard::ConvertToSettingStringValue(v7);
+    winrt::hstring::hstring((winrt::hstring *)&v13, v9);
+    v10 = v13;
+    v13 = 0LL;
+    *a2 = v10;
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v13);
+    return (unsigned int)*winrt::to_hresult(&v12);
   }
   return result;
 }

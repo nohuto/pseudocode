@@ -11,6 +11,5 @@ __int64 __fastcall Feature_TriageDumpDataExtension__private_IsEnabledFallback(__
   return wil_details_IsEnabledFallback(
            a1,
            a2,
-           (volatile signed __int32 **)&Feature_TriageDumpDataExtension__private_descriptor,
-           0LL);
+           (volatile signed __int32 **)&Feature_TriageDumpDataExtension__private_descriptor);
 }

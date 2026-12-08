@@ -73,7 +73,7 @@ LABEL_12:
   v8 = *(_QWORD *)(v2 + 104);
   if ( v8 )
   {
-    MiSwapHardFaultPage(*(__int64 **)(v2 + 232), a2, *(_QWORD *)(v2 + 104));
+    MiSwapHardFaultPage(*(unsigned __int64 **)(v2 + 232), a2, *(_QWORD *)(v2 + 104));
     *(_QWORD *)(v2 + 104) = 0LL;
     v5 = v8;
     v4 = v8;

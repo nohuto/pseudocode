@@ -42,7 +42,7 @@ int __fastcall MmDuplicateMemory(__int64 a1)
   bool v12; // zf
   int j; // ebx
   unsigned __int8 v14; // bl
-  char v15[8]; // [rsp+30h] [rbp-29h] BYREF
+  __int64 v15; // [rsp+30h] [rbp-29h] BYREF
   int v16; // [rsp+38h] [rbp-21h]
   unsigned __int8 v17; // [rsp+44h] [rbp-15h]
   unsigned __int8 v18; // [rsp+45h] [rbp-14h]
@@ -50,8 +50,8 @@ int __fastcall MmDuplicateMemory(__int64 a1)
   PLARGE_INTEGER Timeout; // [rsp+58h] [rbp-1h]
   int v21; // [rsp+70h] [rbp+17h]
 
-  memset_0(v15, 0, 0x48uLL);
-  result = MiInitializeMirrorPacket(v15, a1);
+  memset_0(&v15, 0, 0x48uLL);
+  result = MiInitializeMirrorPacket(&v15, a1);
   if ( result >= 0 )
   {
     result = KeWaitForSingleObject(&stru_140E2F070, WrVirtualMemory, 0, 0, Timeout);
@@ -106,7 +106,7 @@ int __fastcall MmDuplicateMemory(__int64 a1)
         if ( v7 >= 0 )
         {
           dword_140E2F068 = 1;
-          v7 = MiMirrorBrownPhase((__int64)v15);
+          v7 = MiMirrorBrownPhase((__int64)&v15);
           if ( v7 >= 0 )
           {
             if ( (v16 & 0x802) == 0 && (v21 & 1) != 0 )
@@ -151,7 +151,7 @@ int __fastcall MmDuplicateMemory(__int64 a1)
                 v21 &= ~1u;
               }
               dword_140E2F068 = 2;
-              v7 = MiMirrorBlackPhase((__int64)v15);
+              v7 = MiMirrorBlackPhase((__int64)&v15);
               if ( v7 >= 0 )
               {
                 v7 = MiMirrorVerify(a1);
@@ -165,11 +165,11 @@ int __fastcall MmDuplicateMemory(__int64 a1)
                   v7 = guard_dispatch_icall_no_overrides(1LL);
                   if ( v7 == 1073742484 && (v21 & 4) == 0 )
                   {
-                    MiIterateOverPartitions((__int64)MiResumeMarkPageLists, (__int64)v15);
+                    MiIterateOverPartitions((__int64)MiResumeMarkPageLists, (__int64)&v15);
                     v21 |= 2u;
                     if ( (dword_140E36988 & 8) != 0 )
                     {
-                      MiRecordPostHibernateZeroPages((__int64)v15);
+                      MiRecordPostHibernateZeroPages((__int64)&v15);
                     }
                     v7 = 0;
                   }
@@ -179,7 +179,7 @@ int __fastcall MmDuplicateMemory(__int64 a1)
           }
         }
 LABEL_48:
-        MiMirrorComplete((__int64)v15, v6);
+        MiMirrorComplete((__int64)&v15, v6);
         return v7;
       }
     }

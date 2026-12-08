@@ -96,7 +96,7 @@ LABEL_15:
   *(_DWORD *)(v9 + 4) = v12 | 0x10020000;
   if ( *(_QWORD *)(v9 + 120) )
   {
-    NtfsClearPerFileQuota((_LIST_ENTRY *)a1, v9, 0LL);
+    NtfsClearPerFileQuota((_LIST_ENTRY *)a1, v9);
   }
   Destination.MaximumLength = a4->Length + 2 + a3[40].Length;
   Destination.Buffer = (PWCH)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), Destination.MaximumLength, '0fxT');

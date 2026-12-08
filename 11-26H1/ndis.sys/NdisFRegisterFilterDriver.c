@@ -51,24 +51,23 @@ NDIS_STATUS __stdcall NdisFRegisterFilterDriver(
   __int64 v19; // rcx
   unsigned int v20; // ebx
   _NDIS_FILTER_DRIVER_BLOCK *Pool2; // rax
-  __int64 v22; // rdx
-  _NDIS_FILTER_DRIVER_BLOCK *v23; // rsi
+  _NDIS_FILTER_DRIVER_BLOCK *v22; // rsi
   size_t Length; // r8
-  __int64 v25; // rax
-  wchar_t *v26; // rdx
-  wchar_t *v27; // rax
+  __int64 v24; // rax
+  wchar_t *v25; // rdx
+  wchar_t *v26; // rax
   wchar_t *Buffer; // rdx
   struct NDIS_BIND_FILTER_DRIVER **FilterDriver; // rax
   KRef<NDIS_BIND_FILTER_DRIVER> *p_Bind; // r14
-  struct NDIS_BIND_FILTER_DRIVER *v31; // rbx
-  __int64 v32; // rdx
-  TriageData *v33; // r8
+  struct NDIS_BIND_FILTER_DRIVER *v30; // rbx
+  __int64 v31; // rdx
+  TriageData *v32; // r8
+  NDIS_STATUS v33; // eax
   NDIS_STATUS v34; // eax
-  NDIS_STATUS v35; // eax
-  KIRQL v36; // al
-  enum CallRunMode v37; // r8d
-  struct _UNICODE_STRING *v38; // [rsp+28h] [rbp-70h]
-  __int64 v39; // [rsp+30h] [rbp-68h]
+  KIRQL v35; // al
+  enum CallRunMode v36; // r8d
+  struct _UNICODE_STRING *v37; // [rsp+28h] [rbp-70h]
+  __int64 v38; // [rsp+30h] [rbp-68h]
   size_t Size; // [rsp+40h] [rbp-58h] BYREF
   GUID Guid; // [rsp+48h] [rbp-50h] BYREF
 
@@ -278,14 +277,14 @@ LABEL_57:
           }
           v18 = FilterDriverRegistry + 18;
 LABEL_56:
-          LODWORD(v38) = Flags;
+          LODWORD(v37) = Flags;
           WPP_RECORDER_SF_D(
             WPP_GLOBAL_Control->AutoLogContext,
             2u,
             1u,
             v18,
             (LPGUID)&WPP_29d650c5fa923da2a1403c5f25a6731c_Traceguids,
-            v38);
+            v37);
           goto LABEL_57;
         }
       }
@@ -318,96 +317,96 @@ LABEL_61:
         goto LABEL_6;
       }
       Pool2 = (_NDIS_FILTER_DRIVER_BLOCK *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v20, 'vfDN');
-      v23 = Pool2;
+      v22 = Pool2;
       if ( !Pool2 )
       {
         FilterDriverRegistry = -1073741670;
         goto LABEL_6;
       }
-      _NDIS_FILTER_DRIVER_BLOCK::_NDIS_FILTER_DRIVER_BLOCK(Pool2, v22);
-      *(_WORD *)&v23->Header.Type = 260;
-      v23->Header.Size = v20;
-      v23->DriverObject = DriverObject;
-      v23->FilterDriverContext = FilterDriverContext;
-      KeInitializeSpinLock(&v23->Lock);
-      ndisInitializeRef(&v23->Ref, 6u);
-      v23->DeviceList.Blink = &v23->DeviceList;
-      v23->DeviceList.Flink = &v23->DeviceList;
+      _NDIS_FILTER_DRIVER_BLOCK::_NDIS_FILTER_DRIVER_BLOCK(Pool2);
+      *(_WORD *)&v22->Header.Type = 260;
+      v22->Header.Size = v20;
+      v22->DriverObject = DriverObject;
+      v22->FilterDriverContext = FilterDriverContext;
+      KeInitializeSpinLock(&v22->Lock);
+      ndisInitializeRef(&v22->Ref, 6u);
+      v22->DeviceList.Blink = &v22->DeviceList;
+      v22->DeviceList.Flink = &v22->DeviceList;
       if ( ndisNblContextVerifierMode == 1 )
       {
         if ( !MmIsDriverVerifyingByAddress(FilterDriverCharacteristics->AttachHandler)
           || !ndisDriverVerifierNdisFlagEnabled() )
         {
 LABEL_74:
-          memmove(&v23->DefaultFilterCharacteristics, FilterDriverCharacteristics, (unsigned int)Size);
-          if ( v23->DefaultFilterCharacteristics.MajorNdisVersion <= 6u
-            && (v23->DefaultFilterCharacteristics.MajorNdisVersion != 6
-             || v23->DefaultFilterCharacteristics.MinorNdisVersion < 0x32u) )
+          memmove(&v22->DefaultFilterCharacteristics, FilterDriverCharacteristics, (unsigned int)Size);
+          if ( v22->DefaultFilterCharacteristics.MajorNdisVersion <= 6u
+            && (v22->DefaultFilterCharacteristics.MajorNdisVersion != 6
+             || v22->DefaultFilterCharacteristics.MinorNdisVersion < 0x32u) )
           {
-            v23->DefaultFilterCharacteristics.Flags &= 1u;
+            v22->DefaultFilterCharacteristics.Flags &= 1u;
           }
           Length = FilterDriverCharacteristics->FriendlyName.Length;
-          v23->Flags = v23->DefaultFilterCharacteristics.Flags;
-          v25 = FilterDriverCharacteristics->UniqueName.Length;
-          v23->DefaultFilterCharacteristics.FriendlyName.Buffer = (wchar_t *)&v23[1].Header.Type;
-          v26 = (wchar_t *)(&v23[1].Header.Type + Length);
-          v27 = (wchar_t *)((char *)v26 + v25);
-          v23->DefaultFilterCharacteristics.UniqueName.Buffer = v26;
+          v22->Flags = v22->DefaultFilterCharacteristics.Flags;
+          v24 = FilterDriverCharacteristics->UniqueName.Length;
+          v22->DefaultFilterCharacteristics.FriendlyName.Buffer = (wchar_t *)&v22[1].Header.Type;
+          v25 = (wchar_t *)(&v22[1].Header.Type + Length);
+          v26 = (wchar_t *)((char *)v25 + v24);
+          v22->DefaultFilterCharacteristics.UniqueName.Buffer = v25;
           Buffer = FilterDriverCharacteristics->FriendlyName.Buffer;
-          v23->DefaultFilterCharacteristics.ServiceName.Buffer = v27;
-          memmove(&v23[1], Buffer, Length);
+          v22->DefaultFilterCharacteristics.ServiceName.Buffer = v26;
+          memmove(&v22[1], Buffer, Length);
           RtlUpcaseUnicodeString(
-            &v23->DefaultFilterCharacteristics.UniqueName,
+            &v22->DefaultFilterCharacteristics.UniqueName,
             &FilterDriverCharacteristics->UniqueName,
             0);
           memmove(
-            v23->DefaultFilterCharacteristics.ServiceName.Buffer,
+            v22->DefaultFilterCharacteristics.ServiceName.Buffer,
             FilterDriverCharacteristics->ServiceName.Buffer,
             FilterDriverCharacteristics->ServiceName.Length);
           Guid = 0LL;
           if ( RtlGUIDFromString(&FilterDriverCharacteristics->UniqueName, &Guid) >= 0 )
           {
             FilterDriver = ndisBindGetFilterDriver((struct NDIS_BIND_FILTER_DRIVER **)&Size, &Guid, 1);
-            p_Bind = &v23->Bind;
-            if ( &v23->Bind != (KRef<NDIS_BIND_FILTER_DRIVER> *)FilterDriver )
+            p_Bind = &v22->Bind;
+            if ( &v22->Bind != (KRef<NDIS_BIND_FILTER_DRIVER> *)FilterDriver )
             {
-              v31 = *FilterDriver;
+              v30 = *FilterDriver;
               *FilterDriver = 0LL;
-              KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&v23->Bind);
-              p_Bind->_p = (KRef<NDIS_BIND_FILTER_DRIVER>::KRefHolder *)v31;
+              KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&v22->Bind);
+              p_Bind->_p = (KRef<NDIS_BIND_FILTER_DRIVER>::KRefHolder *)v30;
             }
             KRef<NDIS_BIND_FILTER_DRIVER>::unref((__int64 *)&Size);
             if ( p_Bind->_p )
             {
               if ( (unsigned int)Feature_NdisTriageData__private_IsEnabledDeviceUsageNoInline()
-                && (v34 = ndisRegisterFilterDriverTriageData((_LIST_ENTRY *)v23, v32, v33),
-                    (FilterDriverRegistry = v34) != 0) )
+                && (v33 = ndisRegisterFilterDriverTriageData((_LIST_ENTRY *)v22, v31, v32),
+                    (FilterDriverRegistry = v33) != 0) )
               {
                 if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
                 {
-                  LODWORD(v39) = v34;
+                  LODWORD(v38) = v33;
                   WPP_RECORDER_SF_qD(
                     WPP_GLOBAL_Control->AutoLogContext,
                     2u,
                     1u,
                     0x16u,
                     (LPGUID)&WPP_29d650c5fa923da2a1403c5f25a6731c_Traceguids,
-                    v23,
-                    v39);
+                    v22,
+                    v38);
                 }
               }
               else
               {
-                *NdisFilterDriverHandle = v23;
+                *NdisFilterDriverHandle = v22;
                 if ( !FilterDriverCharacteristics->SetOptionsHandler
-                  || (v35 = ndisFInvokeSetOptions(v23), (FilterDriverRegistry = v35) == 0) )
+                  || (v34 = ndisFInvokeSetOptions(v22), (FilterDriverRegistry = v34) == 0) )
                 {
-                  v36 = KeAcquireSpinLockRaiseToDpc(&ndisFilterDriverListLock);
-                  v23->NextFilterDriver = ndisFilterDriverList;
-                  ndisFilterDriverList = v23;
-                  KeReleaseSpinLock(&ndisFilterDriverListLock, v36);
+                  v35 = KeAcquireSpinLockRaiseToDpc(&ndisFilterDriverListLock);
+                  v22->NextFilterDriver = ndisFilterDriverList;
+                  ndisFilterDriverList = v22;
+                  KeReleaseSpinLock(&ndisFilterDriverListLock, v35);
                   ObfReferenceObject(ndisDriverObject);
-                  ndisQueryDriverImageName(&FilterDriverCharacteristics->ServiceName, &v23->ImageName);
+                  ndisQueryDriverImageName(&FilterDriverCharacteristics->ServiceName, &v22->ImageName);
                   ndisWriteDriverNDISVersionToServiceKey(
                     FilterDriverCharacteristics->MajorNdisVersion,
                     FilterDriverCharacteristics->MinorNdisVersion,
@@ -416,26 +415,26 @@ LABEL_74:
                     FilterDriverCharacteristics->MinorDriverVersion,
                     &FilterDriverCharacteristics->ServiceName);
                   FilterDriverRegistry = 0;
-                  NDIS_BIND_FILTER_DRIVER::SetRunningDriver(&v23->Bind._p->_t, v23, v37);
+                  NDIS_BIND_FILTER_DRIVER::SetRunningDriver(&v22->Bind._p->_t, v22, v36);
                   goto LABEL_6;
                 }
                 if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
                 {
-                  LODWORD(v38) = v35;
+                  LODWORD(v37) = v34;
                   WPP_RECORDER_SF_d(
                     WPP_GLOBAL_Control->AutoLogContext,
                     2u,
                     1u,
                     0x17u,
                     (LPGUID)&WPP_29d650c5fa923da2a1403c5f25a6731c_Traceguids,
-                    v38);
+                    v37);
                 }
                 *NdisFilterDriverHandle = 0LL;
               }
 LABEL_96:
-              ndisDereferenceRef(&v23->Ref.SpinLock, 0xFFu);
-              _NDIS_FILTER_DRIVER_BLOCK::~_NDIS_FILTER_DRIVER_BLOCK(v23);
-              ExFreePoolWithTag(v23, 0);
+              ndisDereferenceRef(&v22->Ref.SpinLock, 0xFFu);
+              _NDIS_FILTER_DRIVER_BLOCK::~_NDIS_FILTER_DRIVER_BLOCK(v22);
+              ExFreePoolWithTag(v22, 0);
               goto LABEL_6;
             }
             if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -497,14 +496,14 @@ LABEL_96:
 LABEL_6:
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
-    LODWORD(v38) = FilterDriverRegistry;
+    LODWORD(v37) = FilterDriverRegistry;
     WPP_RECORDER_SF_d(
       WPP_GLOBAL_Control->AutoLogContext,
       4u,
       1u,
       0x18u,
       (LPGUID)&WPP_29d650c5fa923da2a1403c5f25a6731c_Traceguids,
-      v38);
+      v37);
   }
   KeReleaseMutex(&ndisPnPMutex, 0);
   return FilterDriverRegistry;

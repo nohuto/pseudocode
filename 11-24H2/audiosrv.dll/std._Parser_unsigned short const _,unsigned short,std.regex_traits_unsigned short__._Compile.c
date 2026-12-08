@@ -18,30 +18,28 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
 {
   __int64 *v2; // rbx
   __int64 v3; // rsi
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // rcx
-  __int64 v7; // rbx
-  struct std::_Node_base **v9; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v4; // rcx
+  __int64 v5; // rbx
+  struct std::_Node_base **v7; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (__int64 *)(a1 + 64);
-  v9 = (struct std::_Node_base **)(a1 + 64);
+  v7 = (struct std::_Node_base **)(a1 + 64);
   v3 = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Begin_capture_group(
          a1 + 64,
          0);
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Disjunction(a1, v4, v5);
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Disjunction(a1);
   if ( *(_QWORD *)a1 != *(_QWORD *)(a1 + 16) )
   {
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v6, 0xEu);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v4, 0xEu);
     JUMPOUT(0x180131815LL);
   }
   std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_End_group((__int64)v2, v3);
   std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_New_node((__int64)v2, 21);
-  v7 = *v2;
-  *(_DWORD *)(v7 + 32) = *(_DWORD *)(a1 + 112);
-  *(_DWORD *)(v7 + 40) = *(_DWORD *)(a1 + 24) + 1;
-  std::_Calculate_loop_simplicity((struct std::_Node_base *)v7, 0LL, 0LL);
-  v9 = 0LL;
-  std::_Tidy_guard<std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>>::~_Tidy_guard<std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>>(&v9);
-  return v7;
+  v5 = *v2;
+  *(_DWORD *)(v5 + 32) = *(_DWORD *)(a1 + 112);
+  *(_DWORD *)(v5 + 40) = *(_DWORD *)(a1 + 24) + 1;
+  std::_Calculate_loop_simplicity((struct std::_Node_base *)v5, 0LL, 0LL);
+  v7 = 0LL;
+  std::_Tidy_guard<std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>>::~_Tidy_guard<std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>>(&v7);
+  return v5;
 }

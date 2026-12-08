@@ -20,16 +20,15 @@ winrt::impl::implements_delegate_base **__fastcall winrt::Windows::Internal::She
 {
   char *v5; // rax
   winrt::impl::implements_delegate_base *v6; // rbx
-  __int64 v7; // rdx
-  _QWORD *v8; // r9
-  __int64 v9; // rdi
-  signed int v10; // eax
-  __int64 v11; // r8
-  winrt::impl::implements_delegate_base *v12; // rbx
-  unsigned int v14; // [rsp+28h] [rbp-18h] BYREF
-  __int128 v15; // [rsp+30h] [rbp-10h]
-  winrt::impl::implements_delegate_base *v16; // [rsp+70h] [rbp+30h] BYREF
-  __int64 v17; // [rsp+78h] [rbp+38h] BYREF
+  _QWORD *v7; // r9
+  __int64 v8; // rdi
+  signed int v9; // eax
+  __int64 v10; // r8
+  winrt::impl::implements_delegate_base *v11; // rbx
+  unsigned int v13; // [rsp+28h] [rbp-18h] BYREF
+  __int128 v14; // [rsp+30h] [rbp-10h]
+  winrt::impl::implements_delegate_base *v15; // [rsp+70h] [rbp+30h] BYREF
+  __int64 v16; // [rsp+78h] [rbp+38h] BYREF
 
   v5 = (char *)operator new(56LL);
   *(_OWORD *)v5 = 0LL;
@@ -37,36 +36,34 @@ winrt::impl::implements_delegate_base **__fastcall winrt::Windows::Internal::She
   *((_OWORD *)v5 + 2) = 0LL;
   *((_QWORD *)v5 + 6) = 0LL;
   v6 = (winrt::impl::implements_delegate_base *)(v5 + 16);
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::SnapComponent::factory_implementation::DesktopSnapLayoutManager,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics2,winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>>::producers_base<winrt::Windows::Internal::Shell::SnapComponent::factory_implementation::DesktopSnapLayoutManager,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics2,winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>>(
-    (_QWORD *)v5 + 2,
-    v7);
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::SnapComponent::factory_implementation::DesktopSnapLayoutManager,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics2,winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>>::producers_base<winrt::Windows::Internal::Shell::SnapComponent::factory_implementation::DesktopSnapLayoutManager,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerFactory,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics,winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics2,winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics>>((_QWORD *)v5 + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  v8[1] = 1LL;
-  *v8 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::SnapComponent::factory_implementation::DesktopSnapLayoutManager>::`vftable';
-  v16 = v6;
+  v7[1] = 1LL;
+  *v7 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::SnapComponent::factory_implementation::DesktopSnapLayoutManager>::`vftable';
+  v15 = v6;
   winrt::Windows::Foundation::IUnknown::as<winrt::Windows::Internal::Shell::SnapComponent::IDesktopSnapLayoutManagerStatics>(
-    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))&v16,
-    &v17);
+    (__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))&v15,
+    &v16);
   if ( v6 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v15);
   }
-  v16 = 0LL;
-  v14 = 0;
   v15 = 0LL;
-  v9 = v17;
-  v10 = (*(__int64 (__fastcall **)(__int64, _QWORD, winrt::impl::implements_delegate_base **))(*(_QWORD *)v17 + 56LL))(
-          v17,
-          *a3,
-          &v16);
-  if ( v10 < 0 )
+  v13 = 0;
+  v14 = 0LL;
+  v8 = v16;
+  v9 = (*(__int64 (__fastcall **)(__int64, _QWORD, winrt::impl::implements_delegate_base **))(*(_QWORD *)v16 + 56LL))(
+         v16,
+         *a3,
+         &v15);
+  if ( v9 < 0 )
   {
-    winrt::throw_hresult(v10, &v14, v11);
+    winrt::throw_hresult(v9, &v13, v10);
   }
-  v12 = v16;
-  *this = (winrt::impl::implements_delegate_base *)v9;
+  v11 = v15;
+  *this = (winrt::impl::implements_delegate_base *)v8;
   winrt::Windows::Foundation::IUnknown::add_ref(this);
-  this[1] = v12;
-  winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v17);
+  this[1] = v11;
+  winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v16);
   return this;
 }

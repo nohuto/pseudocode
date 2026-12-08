@@ -99,7 +99,7 @@ LABEL_12:
         }
       }
       v13 = v29[0];
-      if ( MmIsAddressValidEx((__int64)v29[0][6], 0LL) )
+      if ( MmIsAddressValidEx((__int64)v29[0][6]) )
       {
         v14 = v13[6];
         OutHeaders = 0LL;
@@ -157,7 +157,7 @@ LABEL_26:
       }
     }
     v22 = v29[0];
-    if ( MmIsAddressValidEx((__int64)v29[0][6], 0LL) )
+    if ( MmIsAddressValidEx((__int64)v29[0][6]) )
     {
       v23 = v22[6];
       OutHeaders = 0LL;

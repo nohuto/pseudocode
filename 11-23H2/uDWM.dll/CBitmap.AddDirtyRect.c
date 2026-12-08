@@ -18,30 +18,24 @@ __int64 __fastcall CBitmap::AddDirtyRect(CBitmap *this, struct tagRECT *a2)
   _DWORD *v9; // rdx
   unsigned int v10; // r8d
   _DWORD *v11; // rcx
-  __int64 v12; // rdx
-  unsigned int v13; // eax
-  _DWORD *v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 v17; // rdx
-  _DWORD *v18; // r8
+  _DWORD *v12; // rcx
+  _DWORD *v13; // r8
   bool IsEmpty; // al
-  __int64 v20; // rdx
-  __int64 v21; // r8
-  char v22; // r9
-  unsigned int v23; // eax
-  unsigned int v24; // eax
-  unsigned int v25; // eax
-  __int64 v26; // r8
-  _DWORD *v27; // rdx
-  __int64 v28; // rdx
-  char v29; // r8
+  __int64 v15; // rdx
+  __int64 v16; // r8
+  char v17; // r9
+  unsigned int v18; // eax
+  unsigned int v19; // eax
+  unsigned int v20; // eax
+  _DWORD *v21; // rdx
+  __int64 v22; // rdx
+  char v23; // r8
   unsigned __int32 top; // eax
-  unsigned __int32 v31; // eax
-  unsigned __int32 v32; // eax
-  int v33; // eax
-  bool v34; // zf
-  int v35; // eax
+  unsigned __int32 v25; // eax
+  unsigned __int32 v26; // eax
+  int v27; // eax
+  bool v28; // zf
+  int v29; // eax
 
   v4 = 0;
   if ( a2 )
@@ -107,95 +101,92 @@ LABEL_18:
     }
     do
     {
-      v12 = *v7;
-      v13 = v10 - 1;
-      v14 = (_DWORD *)*v7;
-      v15 = *v7 + 16LL * (v10 - 1);
-      *((_DWORD *)this + 50) = v13;
-      LOBYTE(v16) = TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v14, v12, v15);
-      IsEmpty = TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v18, v17, v18, v16);
-      if ( v22 )
+      v12 = (_DWORD *)*v7;
+      *((_DWORD *)this + 50) = v10 - 1;
+      TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v12);
+      IsEmpty = TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v13);
+      if ( v17 )
       {
         if ( IsEmpty )
         {
-          *(_QWORD *)(v20 + 8) = 0LL;
-          *(_QWORD *)v20 = 0LL;
+          *(_QWORD *)(v15 + 8) = 0LL;
+          *(_QWORD *)v15 = 0LL;
         }
         else
         {
-          *(_OWORD *)v20 = *(_OWORD *)v21;
+          *(_OWORD *)v15 = *(_OWORD *)v16;
         }
       }
       else if ( !IsEmpty )
       {
-        if ( *(_DWORD *)v21 < *(_DWORD *)v20 )
+        if ( *(_DWORD *)v16 < *(_DWORD *)v15 )
         {
-          *(_DWORD *)v20 = *(_DWORD *)v21;
+          *(_DWORD *)v15 = *(_DWORD *)v16;
         }
-        v23 = *(_DWORD *)(v21 + 4);
-        if ( v23 < *(_DWORD *)(v20 + 4) )
+        v18 = *(_DWORD *)(v16 + 4);
+        if ( v18 < *(_DWORD *)(v15 + 4) )
         {
-          *(_DWORD *)(v20 + 4) = v23;
+          *(_DWORD *)(v15 + 4) = v18;
         }
-        v24 = *(_DWORD *)(v21 + 8);
-        if ( v24 > *(_DWORD *)(v20 + 8) )
+        v19 = *(_DWORD *)(v16 + 8);
+        if ( v19 > *(_DWORD *)(v15 + 8) )
         {
-          *(_DWORD *)(v20 + 8) = v24;
+          *(_DWORD *)(v15 + 8) = v19;
         }
-        v25 = *(_DWORD *)(v21 + 12);
-        if ( v25 > *(_DWORD *)(v20 + 12) )
+        v20 = *(_DWORD *)(v16 + 12);
+        if ( v20 > *(_DWORD *)(v15 + 12) )
         {
-          *(_DWORD *)(v20 + 12) = v25;
+          *(_DWORD *)(v15 + 12) = v20;
         }
       }
       v10 = *((_DWORD *)this + 50);
     }
     while ( v10 > 1 );
-    LOBYTE(v26) = TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(a2, *v7);
-    if ( TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v27, v27, v26) )
+    TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(a2);
+    if ( TMilRect<unsigned int,MilRectU,RectUniqueness::NotNeeded>::IsEmpty(v21) )
     {
-      if ( v29 )
+      if ( v23 )
       {
-        *(_QWORD *)(v28 + 8) = 0LL;
-        *(_QWORD *)v28 = 0LL;
+        *(_QWORD *)(v22 + 8) = 0LL;
+        *(_QWORD *)v22 = 0LL;
       }
       else
       {
-        *(struct tagRECT *)v28 = *a2;
+        *(struct tagRECT *)v22 = *a2;
       }
     }
-    else if ( !v29 )
+    else if ( !v23 )
     {
-      if ( a2->left < *(_DWORD *)v28 )
+      if ( a2->left < *(_DWORD *)v22 )
       {
-        *(_DWORD *)v28 = a2->left;
+        *(_DWORD *)v22 = a2->left;
       }
       top = a2->top;
-      if ( top < *(_DWORD *)(v28 + 4) )
+      if ( top < *(_DWORD *)(v22 + 4) )
       {
-        *(_DWORD *)(v28 + 4) = top;
+        *(_DWORD *)(v22 + 4) = top;
       }
-      v31 = a2->right;
-      if ( v31 > *(_DWORD *)(v28 + 8) )
+      v25 = a2->right;
+      if ( v25 > *(_DWORD *)(v22 + 8) )
       {
-        *(_DWORD *)(v28 + 8) = v31;
+        *(_DWORD *)(v22 + 8) = v25;
       }
-      v32 = a2->bottom;
-      if ( v32 > *(_DWORD *)(v28 + 12) )
+      v26 = a2->bottom;
+      if ( v26 > *(_DWORD *)(v22 + 12) )
       {
-        *(_DWORD *)(v28 + 12) = v32;
+        *(_DWORD *)(v22 + 12) = v26;
       }
     }
   }
 LABEL_56:
-  v33 = *((_DWORD *)this + 36);
-  v34 = v33 == -1;
-  v35 = v33 + 1;
-  *((_DWORD *)this + 36) = v35;
-  if ( v34 )
+  v27 = *((_DWORD *)this + 36);
+  v28 = v27 == -1;
+  v29 = v27 + 1;
+  *((_DWORD *)this + 36) = v29;
+  if ( v28 )
   {
     *((_DWORD *)this + 36) = 1;
-    v35 = 1;
+    v29 = 1;
   }
   if ( v4 < 0 )
   {
@@ -203,7 +194,7 @@ LABEL_56:
   }
   else
   {
-    *((_DWORD *)this + 52) = v35;
+    *((_DWORD *)this + 52) = v29;
   }
   return (unsigned int)v4;
 }

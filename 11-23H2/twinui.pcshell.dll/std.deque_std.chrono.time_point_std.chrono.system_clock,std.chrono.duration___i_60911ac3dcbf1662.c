@@ -40,8 +40,7 @@ _QWORD *__fastcall std::deque<std::chrono::time_point<std::chrono::system_clock,
     }
     std::deque<std::chrono::time_point<std::chrono::system_clock,std::chrono::duration<__int64,std::ratio<1,10000000>>>>::_Emplace_back_internal<std::chrono::time_point<std::chrono::system_clock,std::chrono::duration<__int64,std::ratio<1,10000000>>> const &>(
       (__int64)a1,
-      (__int64 *)(*(_QWORD *)(a2[1] + 8 * ((a2[2] - 1LL) & (v4 >> 1))) + 8 * (v4 & 1)),
-      v4 & 1);
+      (__int64 *)(*(_QWORD *)(a2[1] + 8 * ((a2[2] - 1LL) & (v4 >> 1))) + 8 * (v4 & 1)));
     v4 = v6 + 1;
   }
   return a1;

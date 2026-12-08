@@ -27,7 +27,7 @@ void PciKsrRecoveryPrepared()
         {
           for ( k = *(_QWORD *)(v2 + 136); v2 != j; k = *(_QWORD *)(k + 136) )
           {
-            PciKsrRecoveryCallback(v2, 0LL);
+            PciKsrRecoveryCallback(v2);
             NextChildBus = PciGetNextChildBus(k, v2);
             if ( NextChildBus )
             {
@@ -39,7 +39,7 @@ void PciKsrRecoveryPrepared()
         v2 = NextChildBus;
       }
       while ( NextChildBus );
-      PciKsrRecoveryCallback(j, 0LL);
+      PciKsrRecoveryCallback(j);
     }
   }
 }

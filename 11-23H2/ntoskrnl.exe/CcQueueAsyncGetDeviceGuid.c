@@ -12,10 +12,9 @@
 __int64 __fastcall CcQueueAsyncGetDeviceGuid(_DWORD *P, PVOID Object)
 {
   char *PoolWithTag; // rbx
-  __int64 v5; // r9
-  char v7; // [rsp+40h] [rbp+18h] BYREF
+  char v6; // [rsp+40h] [rbp+18h] BYREF
 
-  v7 = 0;
+  v6 = 0;
   PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)1536, 0x30uLL, 'eTcC');
   if ( PoolWithTag )
   {
@@ -30,7 +29,7 @@ __int64 __fastcall CcQueueAsyncGetDeviceGuid(_DWORD *P, PVOID Object)
   }
   else
   {
-    CcDecrementVolumeUseCountWithDelete(P, 0LL, &v7, v5);
+    CcDecrementVolumeUseCountWithDelete(P, 0, &v6);
     return 3221225626LL;
   }
 }

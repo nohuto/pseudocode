@@ -130,7 +130,7 @@ char *__fastcall MiComputeCacheAttributeSpeeds(_QWORD *a1)
       {
         if ( BYTE2(*(_DWORD *)(v11 + 32)) >= 0x40u )
         {
-          MiChangePageAttribute(v11, 0, 0LL);
+          MiChangePageAttribute(v11, 0);
         }
         v18 = &v65;
         v19 = 2LL;
@@ -159,7 +159,7 @@ char *__fastcall MiComputeCacheAttributeSpeeds(_QWORD *a1)
         }
         else
         {
-          HardwareDescriptor = MiAllocateHardwareDescriptor(a1, 0LL, (__int64)v18, (__int64)v21);
+          HardwareDescriptor = MiAllocateHardwareDescriptor(a1);
         }
         v25 = HardwareDescriptor;
         v26 = (unsigned __int64 *)v66;
@@ -184,11 +184,11 @@ char *__fastcall MiComputeCacheAttributeSpeeds(_QWORD *a1)
                 v31.QuadPart = 10000000 * v31.QuadPart / PerformanceFrequency.QuadPart;
               }
               _InterlockedOr(v47, 0);
-              MiChangePageAttribute(v11, v27, 0LL);
+              MiChangePageAttribute(v11, v27);
               v32 = (__m128i *)MiMapPageInHyperSpaceWorker(v57, (unsigned __int8 *)&v48, 0x80000000);
               MiFillMemory(v25, v32, 0x1000uLL, 0LL, v28);
               MiUnmapPageInHyperSpaceWorker((unsigned __int64)v32, v48, 0x80000000);
-              MiChangePageAttribute(v11, 0, 0LL);
+              MiChangePageAttribute(v11, 0);
               _InterlockedOr(v47, 0);
               v52.QuadPart = 0LL;
               v33 = KeQueryPerformanceCounter(&v52);

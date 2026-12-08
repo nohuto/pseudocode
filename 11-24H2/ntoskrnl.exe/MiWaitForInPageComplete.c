@@ -106,7 +106,7 @@ __int64 __fastcall MiWaitForInPageComplete(__int64 a1, ULONG_PTR a2, unsigned in
   v44 = -1LL;
   if ( (*(_QWORD *)(v4 + 40) & 0x10000000000LL) == 0
     && *(__int64 *)(v4 + 8) > 0
-    && (unsigned int)MiGetPfnSlabType(v4, a2, a1) == 9 )
+    && (unsigned int)MiGetPfnSlabType(v4) == 9 )
   {
     v36 = v33 * ((v31 - v32) >> 4);
     v37 = ~(*(_DWORD *)(v8 + 80) << 9) & 0x20000 | 0x40000000;
@@ -280,7 +280,7 @@ LABEL_82:
         if ( !IsRetryIoStatus )
         {
           v39 = BugCheckParameter1;
-          if ( MmIsAddressValidEx(BugCheckParameter1, 0LL) )
+          if ( MmIsAddressValidEx(BugCheckParameter1) )
           {
             v10 = MI_READ_PTE_LOCK_FREE(v39);
           }

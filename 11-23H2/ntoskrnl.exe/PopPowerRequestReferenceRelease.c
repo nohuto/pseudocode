@@ -24,67 +24,64 @@ __int64 __fastcall PopPowerRequestReferenceRelease(_DWORD *Object, unsigned int 
   unsigned __int8 CurrentIrql; // al
   __int64 *v5; // rdi
   int v6; // eax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  int v10; // eax
-  int v11; // ebx
+  int v7; // eax
+  int v8; // ebx
   unsigned __int64 OldIrql; // rsi
-  unsigned __int8 v14; // cl
+  unsigned __int8 v11; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v17; // eax
-  bool v18; // zf
-  __int128 v19; // [rsp+20h] [rbp-30h] BYREF
+  int v14; // eax
+  bool v15; // zf
+  __int128 v16; // [rsp+20h] [rbp-30h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
 
   v2 = (int)a2;
-  v19 = 0LL;
+  v16 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql < 2u )
   {
-    *((_QWORD *)&v19 + 1) = &v19;
-    *(_QWORD *)&v19 = &v19;
+    *((_QWORD *)&v16 + 1) = &v16;
+    *(_QWORD *)&v16 = &v16;
   }
-  v5 = (__int64 *)((unsigned __int64)&v19 & -(__int64)(CurrentIrql < 2u));
+  v5 = (__int64 *)((unsigned __int64)&v16 & -(__int64)(CurrentIrql < 2u));
   if ( a2 <= 5
     && (v6 = Object[5], _bittest(&v6, a2))
     && (a2 != 3 || (_KPROCESS *)*((_QWORD *)Object + 17) == KeGetCurrentThread()->ApcState.Process) )
   {
     KeAcquireInStackQueuedSpinLock(&PopPowerRequestSpinLock, &LockHandle);
-    v10 = Object[v2 + 10];
-    if ( v10 )
+    v7 = Object[v2 + 10];
+    if ( v7 )
     {
-      Object[v2 + 10] = v10 - 1;
+      Object[v2 + 10] = v7 - 1;
       PopPowerRequestEvaluatePendingRequestStatus(Object, v5);
       PopDiagTracePowerRequestChange((__int64)Object);
-      v11 = 0;
+      v8 = 0;
     }
     else
     {
-      v11 = -1073741637;
+      v8 = -1073741637;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
-      v14 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v14 <= 0xFu && LockHandle.OldIrql <= 0xFu && v14 >= 2u )
+      v11 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v11 <= 0xFu && LockHandle.OldIrql <= 0xFu && v11 >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v17 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v18 = (v17 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v17;
-        if ( v18 )
+        v14 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v15 = (v14 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v14;
+        if ( v15 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
       }
     }
     __writecr8(OldIrql);
-    if ( v11 >= 0 )
+    if ( v8 >= 0 )
     {
       if ( v5 )
       {
@@ -103,5 +100,5 @@ __int64 __fastcall PopPowerRequestReferenceRelease(_DWORD *Object, unsigned int 
   {
     return (unsigned int)-1073741637;
   }
-  return (unsigned int)v11;
+  return (unsigned int)v8;
 }

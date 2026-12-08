@@ -36,7 +36,7 @@ __int64 __fastcall BadgeWindowController::OnKeyDown(BadgeWindowController *this,
   __int64 v16; // rax
   int v17; // eax
   int v18; // edx
-  unsigned int v19; // [rsp+30h] [rbp-D0h] BYREF
+  int v19; // [rsp+30h] [rbp-D0h] BYREF
   _QWORD v20[3]; // [rsp+38h] [rbp-C8h] BYREF
   __int128 v21; // [rsp+50h] [rbp-B0h] BYREF
   _BYTE v22[48]; // [rsp+60h] [rbp-A0h] BYREF
@@ -141,9 +141,9 @@ LABEL_13:
     v14 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 72LL))(*((_QWORD *)this + 2));
     v15 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 64LL))(*((_QWORD *)this + 2));
     v16 = (*(__int64 (__fastcall **)(_QWORD, _BYTE *))(**((_QWORD **)this + 2) + 56LL))(*((_QWORD *)this + 2), v22);
-    if ( (int)BadgeWindowUtils::ComputeBadgeOffsetForView(*v6, v16, (int *)&v24, v15, v14, (int *)&v19) >= 0 )
+    if ( (int)BadgeWindowUtils::ComputeBadgeOffsetForView(*v6, v16, (int *)&v24, v15, v14, &v19) >= 0 )
     {
-      v17 = BadgeWindowController::PersistBadgeOffsetForView((__int64)this - 8, *v6, v19, 3LL);
+      v17 = BadgeWindowController::PersistBadgeOffsetForView((__int64)this - 8);
       if ( v17 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(

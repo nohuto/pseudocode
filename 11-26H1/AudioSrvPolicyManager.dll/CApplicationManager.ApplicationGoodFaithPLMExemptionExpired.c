@@ -27,7 +27,7 @@ __int64 __fastcall CApplicationManager::ApplicationGoodFaithPLMExemptionExpired(
   v9 = this;
   v3 = g_ApplicationManager;
   v4 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-  if ( *(_DWORD *)v4 > 4u && tlgKeywordOn((__int64)v4, 0x8000LL, v4) )
+  if ( *(_DWORD *)v4 > 4u && tlgKeywordOn((__int64)v4, 0x8000LL) )
   {
     LODWORD(v9) = *((_DWORD *)a2 + 53);
     v10 = *((_QWORD *)a2 + 87);

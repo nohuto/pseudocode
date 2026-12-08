@@ -19,7 +19,7 @@ __int64 __fastcall winrt::impl::root_implements<winrt::Windows::Internal::Shell:
   unsigned int v5; // ecx
   signed __int64 v6; // rtt
 
-  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 16, 0LL, a1 + 16);
+  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 16, 0LL);
   while ( v1 >= 0 )
   {
     v5 = v1 - 1;

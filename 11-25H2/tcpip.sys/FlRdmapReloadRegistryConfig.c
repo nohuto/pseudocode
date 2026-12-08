@@ -42,11 +42,7 @@ char FlRdmapReloadRegistryConfig()
         HIWORD(v8) = *(_WORD *)P;
         ExFreePoolWithTag(P, 0);
         P = 0LL;
-        LOBYTE(ValueKey) = FlRdmapIsVersionSupported(
-                             v8,
-                             FlRdmapFlSupportedNdkpiVersion,
-                             (unsigned int)FlRdmapFlConfiguredNdkpiVersion,
-                             (unsigned __int16)FlRdmapFlConfiguredNdkpiVersion);
+        LOBYTE(ValueKey) = FlRdmapIsVersionSupported(v8, FlRdmapFlSupportedNdkpiVersion);
         if ( (_BYTE)ValueKey )
         {
           v1 = v8;

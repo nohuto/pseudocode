@@ -21,63 +21,62 @@ char __fastcall xxxEnableChildWindowDpiMessageX(struct tagWND *a1)
   char v1; // bl
   __int64 v3; // rdx
   __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  int v7; // r10d
-  int v8; // eax
-  struct tagMONITOR *v9; // r12
-  unsigned __int16 v10; // r13
-  struct tagBWL *v11; // rax
-  struct tagBWL *v12; // r15
-  struct tagWLDBI *v13; // rsi
+  __int64 v5; // r9
+  int v6; // r10d
+  int v7; // eax
+  struct tagMONITOR *v8; // r12
+  unsigned __int16 v9; // r13
+  struct tagBWL *v10; // rax
+  struct tagBWL *v11; // r15
+  struct tagWLDBI *v12; // rsi
   _QWORD *i; // r14
-  __int64 v16; // rbp
-  __int64 v17; // rax
+  __int64 v15; // rbp
+  __int64 v16; // rax
 
   v1 = 0;
   if ( !a1 || (*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0xF) != 2 || !IsTopLevelWindow((__int64)a1) )
   {
     return 0;
   }
-  v8 = *((_DWORD *)a1 + 95);
-  if ( v7 )
+  v7 = *((_DWORD *)a1 + 95);
+  if ( v6 )
   {
-    *((_DWORD *)a1 + 95) = v8 | 0x180000;
-    v9 = (struct tagMONITOR *)ValidateHmonitorNoRip(*(_QWORD *)(v6 + 256));
+    *((_DWORD *)a1 + 95) = v7 | 0x180000;
+    v8 = (struct tagMONITOR *)ValidateHmonitorNoRip(*(_QWORD *)(v5 + 256));
   }
   else
   {
-    *((_DWORD *)a1 + 95) = v8 & 0xFFE7FFFF;
-    v9 = *(struct tagMONITOR **)(*(_QWORD *)(W32GetUserSessionState(v4, v3, v5, v6) + 58104) + 96LL);
+    *((_DWORD *)a1 + 95) = v7 & 0xFFE7FFFF;
+    v8 = *(struct tagMONITOR **)(*(_QWORD *)(W32GetUserSessionState(v4, v3) + 58104) + 96LL);
   }
-  if ( v9 )
+  if ( v8 )
   {
-    v10 = *(_WORD *)(*((_QWORD *)a1 + 5) + 284LL);
-    v11 = BuildHwndList(a1, 1LL, 0LL, 1LL);
-    v12 = v11;
-    if ( v11 )
+    v9 = *(_WORD *)(*((_QWORD *)a1 + 5) + 284LL);
+    v10 = BuildHwndList(a1, 1LL, 0LL, 1);
+    v11 = v10;
+    if ( v10 )
     {
-      v13 = BuildWindowListWithDpiBoundaryInfo(a1, *((struct tagWND **)a1 + 13), v11, 0LL);
-      for ( i = (_QWORD *)((char *)v12 + 32); *i != 1LL; ++i )
+      v12 = BuildWindowListWithDpiBoundaryInfo(a1, *((struct tagWND **)a1 + 13), v10, 0LL);
+      for ( i = (_QWORD *)((char *)v11 + 32); *i != 1LL; ++i )
       {
-        v16 = HMValidateCatHandleNoSecure(*i);
-        UpdateWindowMonitor((struct tagWND *)v16, v9);
-        if ( IsTopLevelWindow(v16) )
+        v15 = HMValidateCatHandleNoSecure(*i);
+        UpdateWindowMonitor((struct tagWND *)v15, v8);
+        if ( IsTopLevelWindow(v15) )
         {
-          v17 = *(_QWORD *)(v16 + 40);
-          if ( (*(_DWORD *)(v17 + 232) & 0x400) == 0 || (*(_BYTE *)(v17 + 16) & 0xF) == 0 )
+          v16 = *(_QWORD *)(v15 + 40);
+          if ( (*(_DWORD *)(v16 + 232) & 0x400) == 0 || (*(_BYTE *)(v16 + 16) & 0xF) == 0 )
           {
             continue;
           }
         }
-        *(_DWORD *)(v16 + 380) |= 0x40000u;
+        *(_DWORD *)(v15 + 380) |= 0x40000u;
       }
-      if ( v13 )
+      if ( v12 )
       {
-        UpdateWindowPositionsForDpiBoundaryChange(v13);
-        FreeListFree(v13);
+        UpdateWindowPositionsForDpiBoundaryChange(v12);
+        FreeListFree(v12);
       }
-      xxxNotifyMonitorChanged(a1, 0LL, v12, v10);
+      xxxNotifyMonitorChanged(a1, 0LL, v11, v9);
       return 1;
     }
   }

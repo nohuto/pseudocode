@@ -23,7 +23,7 @@ char *__fastcall CcAcquireBcbLockAndVacbLock(int a1, __int64 a2)
     ExAcquireFastMutex((PKGUARDED_MUTEX)(a2 + 288));
   }
   v3 = (unsigned __int64 *)(a2 + 104);
-  result = (char *)KeAbPreAcquire((__int64)v3, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)v3, 0LL);
   v5 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

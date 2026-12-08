@@ -17,7 +17,7 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CSurfaceDrawListBrush::CreateWithContentRect(__int64 *a1, __int64 a2, float *a3, __int64 a4)
+__int64 __fastcall CSurfaceDrawListBrush::CreateWithContentRect(__int64 *a1, __int16 *a2, float *a3, __int64 a4)
 {
   __int64 v6; // rcx
   __int64 v7; // rax
@@ -59,14 +59,14 @@ __int64 __fastcall CSurfaceDrawListBrush::CreateWithContentRect(__int64 *a1, __i
   v22 = v13;
   v24 = 0.0 - (float)(v12 * 0.0);
   v25 = 0.0 - (float)(v13 * 0.0);
-  v14 = CThreadLocalObjectCache<CSurfaceDrawListBrush,CSurfaceDrawListBrush>::Alloc((unsigned int)v7, a2);
+  v14 = CThreadLocalObjectCache<CSurfaceDrawListBrush,CSurfaceDrawListBrush>::Alloc();
   if ( !v14 )
   {
     *(_QWORD *)a4 = 0LL;
     goto LABEL_8;
   }
-  v27 = *(_WORD *)a2;
-  v28 = *(_BYTE *)(a2 + 2);
+  v27 = *a2;
+  v28 = *((_BYTE *)a2 + 2);
   v15 = CSurfaceDrawListBrush::CSurfaceDrawListBrush((__int64)v14, a1, (__int64)&v27, &v19, 1);
   *(_QWORD *)a4 = v15;
   if ( !v15 )

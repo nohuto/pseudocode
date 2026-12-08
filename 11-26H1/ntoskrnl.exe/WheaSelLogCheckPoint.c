@@ -10,20 +10,16 @@
  *     LeaveWheaIpmiContextLock
  */
 
-__int64 __fastcall WheaSelLogCheckPoint(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall WheaSelLogCheckPoint(unsigned __int16 a1)
 {
-  unsigned int v3; // edi
-  unsigned __int16 v4; // si
-  __int64 v5; // rcx
-  int v6; // ebx
+  __int64 v2; // rcx
+  int v3; // ebx
 
-  v3 = a2;
-  v4 = a1;
-  v6 = EnterWheaIpmiContextLock(a1, a2, a3);
-  if ( v6 >= 0 )
+  v3 = EnterWheaIpmiContextLock();
+  if ( v3 >= 0 )
   {
-    v6 = IpmiLibAddSelCheckpointRecord(v5, v4, v3);
+    v3 = IpmiLibAddSelCheckpointRecord(v2, a1);
     LeaveWheaIpmiContextLock();
   }
-  return (unsigned int)v6;
+  return (unsigned int)v3;
 }

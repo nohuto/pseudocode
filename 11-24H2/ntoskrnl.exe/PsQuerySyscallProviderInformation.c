@@ -15,7 +15,8 @@ __int64 __fastcall PsQuerySyscallProviderInformation(__int64 a1, int a2, __int64
   v5 = -1073741821;
   if ( !a2 )
   {
-    SyscallProviderProcessList = PspQuerySyscallProviderProcessList(a1, v8, a3, a4 >> 3, a4 >> 3);
+    v8[0] = a4 >> 3;
+    SyscallProviderProcessList = PspQuerySyscallProviderProcessList(a1, v8, a3);
     v5 = SyscallProviderProcessList;
     if ( a5 )
     {

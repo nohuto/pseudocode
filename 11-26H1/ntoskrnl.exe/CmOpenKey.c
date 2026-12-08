@@ -27,12 +27,12 @@
  *     RtlWriteULong64ToUser
  */
 
-__int64 __fastcall CmOpenKey(HANDLE *a1, __int64 a2, volatile void *a3, ULONG a4, __int64 a5, char a6)
+__int64 __fastcall CmOpenKey(HANDLE *a1, int a2, volatile void *a3, ULONG a4, __int64 a5, char a6)
 {
   struct _PRIVILEGE_SET *TransientPoolWithQuota; // rdi
   struct _PRIVILEGE_SET *v10; // rbx
   char v11; // r12
-  char v12; // r13
+  BOOLEAN v12; // r13
   __int64 v13; // rcx
   __int64 *v14; // r15
   unsigned int ULongFromUser; // edi
@@ -87,7 +87,7 @@ __int64 __fastcall CmOpenKey(HANDLE *a1, __int64 a2, volatile void *a3, ULONG a4
     EtwGetKernelTraceTimestamp((unsigned __int64 *)v45, 0x20000u);
     v11 = 1;
   }
-  v12 = CmpAcquireShutdownRundown(a1, a2, a3);
+  v12 = CmpAcquireShutdownRundown();
   if ( !v12 )
   {
     v17 = -1073741431;

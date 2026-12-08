@@ -28,18 +28,16 @@ unsigned __int64 MiDereferenceSessionFinal()
   void (__fastcall *v3)(_QWORD); // rax
   struct _KTHREAD *CurrentThread; // rax
   __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // r9
   unsigned __int64 result; // rax
-  void *v9; // rcx
-  _OWORD v10[2]; // [rsp+20h] [rbp-48h] BYREF
-  __int128 v11; // [rsp+40h] [rbp-28h]
-  __int64 v12; // [rsp+50h] [rbp-18h]
-  int v13; // [rsp+70h] [rbp+8h] BYREF
+  void *v7; // rcx
+  _OWORD v8[2]; // [rsp+20h] [rbp-48h] BYREF
+  __int128 v9; // [rsp+40h] [rbp-28h]
+  __int64 v10; // [rsp+50h] [rbp-18h]
+  int v11; // [rsp+70h] [rbp+8h] BYREF
 
-  memset(v10, 0, sizeof(v10));
-  v12 = 0LL;
-  v11 = 0LL;
+  memset(v8, 0, sizeof(v8));
+  v10 = 0LL;
+  v9 = 0LL;
   Process = KeGetCurrentThread()->ApcState.Process;
   v1 = Process[1].Affinity.StaticBitmap[25];
   v2 = MiPartitionIdToPointer(*(_WORD *)(v1 + 366));
@@ -56,25 +54,25 @@ unsigned __int64 MiDereferenceSessionFinal()
   }
   MiSessionUnloadAllImages();
   MiUnlinkSessionWorkingSet(v1);
-  v13 = *(_DWORD *)(v1 + 8);
+  v11 = *(_DWORD *)(v1 + 8);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  ExpWnfDeleteScopeById(1LL, &v13, 4u);
+  ExpWnfDeleteScopeById(1LL, &v11, 4u);
   KeLeaveCriticalRegion();
   if ( Process[1].Affinity.StaticBitmap[2] )
   {
     MiSessionUnlinkProcess(v5, (__int64)Process);
     Process[1].Affinity.StaticBitmap[2] = 0LL;
   }
-  MiDeleteSessionAddressSpace(v1, v10);
+  MiDeleteSessionAddressSpace(v1, v8);
   MiDetachProcessFromSession(0LL);
-  MiReturnCommit(v2, v11 - *((_QWORD *)&v10[0] + 1), v6, v7);
-  MiReturnResident(v2, *(unsigned __int64 *)&v10[0]);
+  MiReturnCommit(v2, v9 - *((_QWORD *)&v8[0] + 1));
+  MiReturnResident(v2, *(unsigned __int64 *)&v8[0]);
   result = MiReturnResident(v2, *(_QWORD *)(v1 + 304));
-  v9 = *(void **)(v1 + 784);
-  if ( v9 )
+  v7 = *(void **)(v1 + 784);
+  if ( v7 )
   {
-    result = ObfDereferenceObjectWithTag(v9, 'sSmM');
+    result = ObfDereferenceObjectWithTag(v7, 'sSmM');
   }
   *(_QWORD *)(v1 + 784) = 0LL;
   return result;

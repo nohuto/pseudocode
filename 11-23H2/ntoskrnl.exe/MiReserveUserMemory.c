@@ -48,7 +48,7 @@ __int64 __fastcall MiReserveUserMemory(__int64 a1, __int64 *a2, int a3, unsigned
   int v5; // r15d
   int v7; // ebp
   __int64 v8; // r14
-  __int64 v9; // r12
+  unsigned __int64 v9; // r12
   _QWORD *Pool; // rax
   unsigned __int64 v11; // rsi
   int v12; // eax
@@ -238,7 +238,7 @@ LABEL_21:
       *(_DWORD *)(v11 + 48) = v22;
       if ( !v23 )
       {
-        LargePageVad = MiCreateWriteWatchView(*(_QWORD *)(a1 + 88), v11, v9);
+        LargePageVad = MiCreateWriteWatchView(*(_QWORD *)(a1 + 88), v11);
         v28 = LargePageVad;
         if ( LargePageVad < 0 )
         {

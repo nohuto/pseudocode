@@ -11,7 +11,7 @@
 bond::Exception *__fastcall bond::Exception::Exception(bond::Exception *this, const struct bond::Exception *a2)
 {
   std::exception::exception(this, a2);
-  std::string::string((_QWORD *)this + 3, (__int64)a2 + 24);
+  std::string::string((_QWORD *)this + 3);
   *(_QWORD *)this = &bond::StreamException::`vftable';
   return this;
 }

@@ -468,7 +468,7 @@ LABEL_73:
     v68 = 4096;
   }
   LODWORD(SidArea) = v68;
-  v69 = ObCreateObject(v101, SeTokenObjectType, v122, 1u, 0, v64 + 1472, v68 + v64 + 1472, 0, &Object);
+  v69 = ObCreateObject(v101, SeTokenObjectType, v122, 1, 0, v64 + 1472, v68 + v64 + 1472, 0, &Object);
   if ( v69 >= 0 )
   {
     *((_QWORD *)Object + 6) = v62;

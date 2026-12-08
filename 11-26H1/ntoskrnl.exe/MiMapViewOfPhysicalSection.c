@@ -80,7 +80,7 @@ __int64 __fastcall MiMapViewOfPhysicalSection(__int64 a1, unsigned __int64 *a2, 
   v9 = *(_QWORD *)(a1 + 88);
   CurrentThread = KeGetCurrentThread();
   v38 = 0LL;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(64LL, 72LL, 1399087446LL, CurrentProcessorColor | 0x80000000);
   v13 = (ULONG_PTR)PoolMm;
   if ( !PoolMm )

@@ -18,7 +18,7 @@ void __fastcall MiReturnSystemImageAddress(unsigned __int64 a1, unsigned __int64
   int SystemRegionType; // eax
 
   v2 = a2 >> 12;
-  PteAddress = MiGetPteAddress(a1, a2, a1);
+  PteAddress = MiGetPteAddress(a1);
   SystemRegionType = MiGetSystemRegionType(v4);
   MiReleaseDriverPtes(SystemRegionType == 1, PteAddress, v2);
 }

@@ -12,7 +12,6 @@
 __int64 __fastcall RaidUnitSetDevicePowerIrp(PVOID Context, PIRP Irp)
 {
   __int64 v2; // rdi
-  __int64 v5; // r8
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   v2 = *((_QWORD *)Context + 3);
@@ -40,10 +39,9 @@ __int64 __fastcall RaidUnitSetDevicePowerIrp(PVOID Context, PIRP Irp)
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v2 + 80), &LockHandle);
     if ( *(int *)(v2 + 308) > 1 )
     {
-      LOBYTE(v5) = 1;
       *((_BYTE *)Context + 1961) = 1;
       *((_QWORD *)Context + 246) = Irp;
-      RaUnitAcquireRemoveLock((__int64)Context, (__int64)Irp, v5);
+      RaUnitAcquireRemoveLock((__int64)Context, (__int64)Irp, 1);
       Irp->Tail.Overlay.CurrentStackLocation->Control |= 1u;
       ExpInterlockedPushEntrySList((PSLIST_HEADER)(v2 + 4880), (PSLIST_ENTRY)Context + 124);
       KeReleaseInStackQueuedSpinLock(&LockHandle);

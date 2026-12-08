@@ -23,29 +23,28 @@ struct tagBITMAPINFOHEADER *__fastcall xxxBMPtoDIB(Gre::Base *a1, __int64 a2, un
   unsigned int v11; // edi
   unsigned int v12; // esi
   __int64 v13; // rax
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
-  unsigned int *v17; // rbx
-  __int128 v18; // xmm1
-  __int64 v19; // xmm0_8
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  unsigned int *v16; // rbx
+  __int128 v17; // xmm1
+  __int64 v18; // xmm0_8
   __int64 UserSessionState; // rax
   Gre::Base *CompatibleDC; // rsi
-  __int64 v22; // r14
-  struct tagTHREADINFO *v23; // rax
+  __int64 v21; // r14
+  struct tagTHREADINFO *v22; // rax
   int DIBitsInternal; // edi
-  int v26; // [rsp+38h] [rbp-39h]
-  _QWORD v27[5]; // [rsp+58h] [rbp-19h] BYREF
-  int v28[4]; // [rsp+80h] [rbp+Fh] BYREF
-  __int128 v29; // [rsp+90h] [rbp+1Fh]
+  int v25; // [rsp+38h] [rbp-39h]
+  _QWORD v26[5]; // [rsp+58h] [rbp-19h] BYREF
+  int v27[4]; // [rsp+80h] [rbp+Fh] BYREF
+  __int128 v28; // [rsp+90h] [rbp+1Fh]
 
-  *(_OWORD *)v28 = 0LL;
-  v29 = 0LL;
-  if ( (unsigned int)GreExtGetObjectW(a1, 32, (__int64)v28) )
+  *(_OWORD *)v27 = 0LL;
+  v28 = 0LL;
+  if ( (unsigned int)GreExtGetObjectW(a1, 32, (__int64)v27) )
   {
     v5 = 1;
-    v6 = v29 * WORD1(v29);
-    if ( (unsigned __int16)(v29 * WORD1(v29)) > 1u )
+    v6 = v28 * WORD1(v28);
+    if ( (unsigned __int16)(v28 * WORD1(v28)) > 1u )
     {
       v5 = 4;
       if ( v6 > 4u )
@@ -75,13 +74,13 @@ struct tagBITMAPINFOHEADER *__fastcall xxxBMPtoDIB(Gre::Base *a1, __int64 a2, un
         }
       }
     }
-    v7 = (unsigned int)v28[1];
-    v8 = (unsigned int)v28[2];
-    *(_QWORD *)((char *)v27 + 4) = *(_QWORD *)&v28[1];
-    WORD2(v27[1]) = 1;
-    LODWORD(v27[0]) = 40;
-    HIWORD(v27[1]) = v5;
-    memset(&v27[2], 0, 24);
+    v7 = (unsigned int)v27[1];
+    v8 = (unsigned int)v27[2];
+    *(_QWORD *)((char *)v26 + 4) = *(_QWORD *)&v27[1];
+    WORD2(v26[1]) = 1;
+    LODWORD(v26[0]) = 40;
+    HIWORD(v26[1]) = v5;
+    memset(&v26[2], 0, 24);
     if ( !(unsigned int)Feature_3331296569__private_IsEnabledDeviceUsageNoInline()
       || (v9 = v5 * (unsigned __int64)(unsigned int)v7, v9 <= 0xFFFFFFFF) && (unsigned int)v9 <= 0xFFFFFFE0 )
     {
@@ -96,7 +95,7 @@ struct tagBITMAPINFOHEADER *__fastcall xxxBMPtoDIB(Gre::Base *a1, __int64 a2, un
             if ( ((v5 - 16) & 0xFFEF) == 0 )
             {
               v11 = 12;
-              LODWORD(v27[2]) = 3;
+              LODWORD(v26[2]) = 3;
             }
           }
           else
@@ -107,56 +106,56 @@ struct tagBITMAPINFOHEADER *__fastcall xxxBMPtoDIB(Gre::Base *a1, __int64 a2, un
           if ( v12 >= v11 + 40 )
           {
             v13 = Win32AllocPoolZInit(v12, 1650684757LL);
-            v17 = (unsigned int *)v13;
+            v16 = (unsigned int *)v13;
             if ( v13 )
             {
               if ( a3 )
               {
                 *a3 = v12;
               }
-              v18 = *(_OWORD *)&v27[2];
-              *(_OWORD *)v13 = *(_OWORD *)v27;
-              v19 = v27[4];
-              *(_OWORD *)(v13 + 16) = v18;
-              *(_QWORD *)(v13 + 32) = v19;
-              UserSessionState = W32GetUserSessionState(v15, v14, v16);
+              v17 = *(_OWORD *)&v26[2];
+              *(_OWORD *)v13 = *(_OWORD *)v26;
+              v18 = v26[4];
+              *(_OWORD *)(v13 + 16) = v17;
+              *(_QWORD *)(v13 + 32) = v18;
+              UserSessionState = W32GetUserSessionState(v15, v14);
               CompatibleDC = (Gre::Base *)GreCreateCompatibleDC(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 56LL));
               if ( CompatibleDC )
               {
-                v22 = 0LL;
-                v23 = PtiCurrent();
-                v27[0] = *((_QWORD *)v23 + 47);
-                *((_QWORD *)v23 + 47) = v27;
-                v27[2] = Win32FreePool;
-                v27[1] = v17;
+                v21 = 0LL;
+                v22 = PtiCurrent();
+                v26[0] = *((_QWORD *)v22 + 47);
+                *((_QWORD *)v22 + 47) = v26;
+                v26[2] = Win32FreePool;
+                v26[1] = v16;
                 if ( a2 )
                 {
-                  v22 = SelectPalette((__int64)CompatibleDC, a2, 0LL);
+                  v21 = SelectPalette((__int64)CompatibleDC, a2, 0);
                   xxxRealizePalette(CompatibleDC);
                 }
                 DIBitsInternal = GreGetDIBitsInternal(
                                    CompatibleDC,
                                    (__int64)a1,
-                                   (__int64)v17 + *v17 + v11,
+                                   (__int64)v16 + *v16 + v11,
                                    v8,
-                                   (__int64)v17 + *v17 + v11,
-                                   v17,
-                                   v26,
+                                   (__int64)v16 + *v16 + v11,
+                                   v16,
+                                   v25,
                                    v10,
-                                   *v17 + v11);
-                if ( v22 )
+                                   *v16 + v11);
+                if ( v21 )
                 {
-                  SelectPalette((__int64)CompatibleDC, v22, 0LL);
+                  SelectPalette((__int64)CompatibleDC, v21, 0);
                   xxxRealizePalette(CompatibleDC);
                 }
                 GreDeleteDC((__int64)CompatibleDC);
-                *((_QWORD *)PtiCurrent() + 47) = v27[0];
+                *((_QWORD *)PtiCurrent() + 47) = v26[0];
                 if ( DIBitsInternal )
                 {
-                  return (struct tagBITMAPINFOHEADER *)v17;
+                  return (struct tagBITMAPINFOHEADER *)v16;
                 }
               }
-              Win32FreePool(v17);
+              Win32FreePool(v16);
             }
           }
         }

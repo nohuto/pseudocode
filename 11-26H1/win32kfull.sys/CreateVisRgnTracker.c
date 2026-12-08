@@ -12,34 +12,34 @@
  *     DirtyVisRgnTrackers
  */
 
-__int64 __fastcall CreateVisRgnTracker(struct tagWND *a1, int a2, __int64 a3, __int64 a4)
+__int64 __fastcall CreateVisRgnTracker(struct tagWND *a1, int a2)
 {
-  unsigned int v5; // edi
-  __int64 v7; // rdx
-  CWindowProp *v8; // rbx
+  unsigned int v3; // edi
+  __int64 v5; // rdx
+  CWindowProp *v6; // rbx
   __int64 result; // rax
-  CWindowProp *v10; // [rsp+40h] [rbp+18h] BYREF
+  CWindowProp *v8; // [rsp+40h] [rbp+18h] BYREF
 
-  v5 = 0;
-  v10 = 0LL;
-  CWindowProp::GetProp<CVisRgnTrackerProp>((__int64)a1, (__int64 *)&v10, a3, a4);
-  v8 = v10;
-  if ( !v10 )
+  v3 = 0;
+  v8 = 0LL;
+  CWindowProp::GetProp<CVisRgnTrackerProp>((__int64)a1, (__int64 *)&v8);
+  v6 = v8;
+  if ( !v8 )
   {
-    result = CWindowProp::CreateWindowProp<CVisRgnTrackerProp>(&v10);
-    v5 = result;
+    result = CWindowProp::CreateWindowProp<CVisRgnTrackerProp>(&v8);
+    v3 = result;
     if ( (int)result < 0 )
     {
       return result;
     }
-    v8 = v10;
-    if ( !(unsigned int)CWindowProp::SetProp(v10, (__int64)a1) )
+    v6 = v8;
+    if ( !(unsigned int)CWindowProp::SetProp(v8, (__int64)a1) )
     {
-      (**(void (__fastcall ***)(CWindowProp *))v8)(v8);
+      (**(void (__fastcall ***)(CWindowProp *))v6)(v6);
       return 3221225506LL;
     }
   }
-  *((_DWORD *)v8 + 10) |= a2;
-  DirtyVisRgnTrackers(a1, v7);
-  return v5;
+  *((_DWORD *)v6 + 10) |= a2;
+  DirtyVisRgnTrackers(a1, v5);
+  return v3;
 }

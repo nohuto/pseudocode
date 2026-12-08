@@ -25,7 +25,7 @@
  *     WPP_SF_qqq
  */
 
-__int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64 a4, int a5)
+__int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, char a3, __int64 a4, int a5)
 {
   __int64 v5; // r14
   _BYTE *v6; // r15
@@ -44,19 +44,20 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
   char v19; // cl
   char v20; // al
   int v21; // eax
-  unsigned int v22; // ebp
-  _QWORD *v23; // r14
+  __int64 v22; // r8
+  unsigned int v23; // ebp
+  _QWORD *v24; // r14
   PLARGE_INTEGER Timeout; // [rsp+20h] [rbp-68h]
-  __int64 v26; // [rsp+28h] [rbp-60h]
-  __int64 v27; // [rsp+30h] [rbp-58h]
+  __int64 v27; // [rsp+28h] [rbp-60h]
+  __int64 v28; // [rsp+30h] [rbp-58h]
   LARGE_INTEGER Interval; // [rsp+38h] [rbp-50h] BYREF
-  char v31; // [rsp+A0h] [rbp+18h] BYREF
-  __int64 v32; // [rsp+A8h] [rbp+20h]
+  char v32; // [rsp+A0h] [rbp+18h] BYREF
+  __int64 v33; // [rsp+A8h] [rbp+20h]
 
-  v32 = a4;
-  v31 = a3;
+  v33 = a4;
+  v32 = a3;
   v5 = *(_QWORD *)(a1 + 64);
-  v31 = 0;
+  v32 = 0;
   v6 = 0LL;
   v7 = 0LL;
   v8 = 0LL;
@@ -79,7 +80,7 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
   Interval.QuadPart = -1000LL;
   Srb = 0LL;
   ContiguousIoResources = 0LL;
-  v27 = 0LL;
+  v28 = 0LL;
   v12 = (*(_DWORD *)(v9 + 484) + 7) & 0xFFFFFFF8;
   v13 = 0;
   while ( 1 )
@@ -87,12 +88,12 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
     if ( !Srb )
     {
       Srb = RaidAllocateSrb(*(void **)(v9 + 8), 0x25u, *(_BYTE *)(v9 + 442), 0);
-      ContiguousIoResources = (_QWORD *)v27;
+      ContiguousIoResources = (_QWORD *)v28;
     }
     if ( !ContiguousIoResources )
     {
       ContiguousIoResources = StorAllocateContiguousIoResources(v12 + 1104, 0LL, v9);
-      v27 = (__int64)ContiguousIoResources;
+      v28 = (__int64)ContiguousIoResources;
     }
     if ( Srb && ContiguousIoResources )
     {
@@ -104,7 +105,7 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
       {
         v16 = *((unsigned int *)Srb + 13);
         v6 = Srb;
-        *((_QWORD *)Srb + 8) = v32;
+        *((_QWORD *)Srb + 8) = v33;
         v7 = &Srb[v16];
         *((_DWORD *)Srb + 15) = a5;
         *((_DWORD *)Srb + 5) = 37;
@@ -120,11 +121,11 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
       }
       else
       {
-        *((_QWORD *)Srb + 3) = v32;
+        *((_QWORD *)Srb + 3) = v33;
         *((_DWORD *)Srb + 4) = a5;
         *(_WORD *)Srb = 88;
         *((_DWORD *)Srb + 2) = a2;
-        v17 = v32;
+        v17 = v33;
         *((_QWORD *)Srb + 6) = v15;
         Srb[2] = 37;
         Srb[4] = 0;
@@ -132,7 +133,7 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
         *((_DWORD *)Srb + 5) = 10;
       }
       *(_QWORD *)(v15 + 184) = v17;
-      RaSrbSetMiniportContext(v9, (__int64)Srb, v27 + 1104);
+      RaSrbSetMiniportContext(v9, (__int64)Srb, v28 + 1104);
       v19 = *(_BYTE *)(v9 + 442);
       if ( **(_DWORD **)(a1 + 64) == 1431193940 )
       {
@@ -182,7 +183,7 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
             && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
             && WPP_GLOBAL_Control->Level >= 4u )
           {
-            LODWORD(v26) = (unsigned __int8)v7[10];
+            LODWORD(v27) = (unsigned __int8)v7[10];
             LODWORD(Timeout) = (unsigned __int8)v7[9];
             WPP_SF_DDD(
               WPP_GLOBAL_Control->Logger,
@@ -190,7 +191,7 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
               (__int64)&WPP_8c24bdd9ebcf387ab12248bfb6384bf4_Traceguids,
               (unsigned __int8)v7[8],
               Timeout,
-              v26);
+              v27);
           }
         }
       }
@@ -210,7 +211,7 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
           && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
           && WPP_GLOBAL_Control->Level >= 4u )
         {
-          LODWORD(v26) = (unsigned __int8)Srb[7];
+          LODWORD(v27) = (unsigned __int8)Srb[7];
           LODWORD(Timeout) = (unsigned __int8)Srb[6];
           WPP_SF_DDD(
             WPP_GLOBAL_Control->Logger,
@@ -218,12 +219,12 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
             (__int64)&WPP_8c24bdd9ebcf387ab12248bfb6384bf4_Traceguids,
             (unsigned __int8)Srb[5],
             Timeout,
-            v26);
+            v27);
         }
       }
       if ( v5 )
       {
-        RaidUnitPoFxActivateComponent(v5, 0, 1u, &v31);
+        RaidUnitPoFxActivateComponent(v5, 0, 1u, &v32);
       }
       else if ( *(_QWORD *)(v9 + 4896) )
       {
@@ -237,10 +238,10 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
       {
         v21 = RaidAdapterExecuteXrb(v9, (_QWORD *)v15);
       }
-      v22 = v21;
+      v23 = v21;
       if ( v21 < 0 )
       {
-        v22 = 0;
+        v23 = 0;
       }
       else
       {
@@ -253,7 +254,7 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
       }
       if ( v5 )
       {
-        RaidUnitPoFxIdleComponent(v5, 0, 0, &v31);
+        RaidUnitPoFxIdleComponent(v5, 0, 0, &v32);
         if ( (*(_BYTE *)(v15 + 17) & 2) != 0 )
         {
           RaidUnitPoFxIdleComponentFromMiniport(v5, *(_DWORD *)(v15 + 748));
@@ -268,11 +269,11 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
         && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
         && WPP_GLOBAL_Control->Level >= 4u )
       {
-        LODWORD(v26) = a2;
+        LODWORD(v27) = a2;
         LODWORD(Timeout) = 0;
-        WPP_SF_qDD(WPP_GLOBAL_Control->Logger, 0x3Eu, a3, v9, Timeout, v26);
+        WPP_SF_qDD(WPP_GLOBAL_Control->Logger, 0x3Eu, v22, v9, Timeout, v27);
       }
-      v23 = Srb + 48;
+      v24 = Srb + 48;
       goto LABEL_67;
     }
     v14 = v13++;
@@ -281,10 +282,10 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
       break;
     }
     KeDelayExecutionThread(0, 0, &Interval);
-    ContiguousIoResources = (_QWORD *)v27;
+    ContiguousIoResources = (_QWORD *)v28;
   }
-  v23 = Srb + 48;
-  v22 = -1073741801;
+  v24 = Srb + 48;
+  v23 = -1073741801;
   v15 = 0LL;
   v6 = 0LL;
   if ( !ContiguousIoResources )
@@ -292,8 +293,8 @@ __int64 __fastcall RaidPnPPassToMiniPort(__int64 a1, int a2, __int64 a3, __int64
     goto LABEL_68;
   }
 LABEL_67:
-  RaidXrbDeallocateResources(v15, 0, a3);
-  StorFreeContiguousIoResources(v9, v27);
+  RaidXrbDeallocateResources(v15, 0);
+  StorFreeContiguousIoResources(v9, v28);
 LABEL_68:
   if ( Srb )
   {
@@ -308,10 +309,10 @@ LABEL_68:
     }
     else
     {
-      *v23 = 0LL;
+      *v24 = 0LL;
       *((_QWORD *)Srb + 7) = 0LL;
     }
     ExFreePoolWithTag(Srb, 'rSaR');
   }
-  return v22;
+  return v23;
 }

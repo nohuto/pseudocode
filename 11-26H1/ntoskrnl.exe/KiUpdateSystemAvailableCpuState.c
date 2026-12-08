@@ -16,8 +16,6 @@ __int64 KiUpdateSystemAvailableCpuState()
   unsigned __int8 CurrentIrql; // bl
   signed __int64 v1; // rax
   signed __int64 v2; // rtt
-  __int64 v3; // rdx
-  __int64 v4; // rcx
   __int64 result; // rax
 
   CurrentIrql = KeGetCurrentIrql();
@@ -44,7 +42,7 @@ LABEL_14:
     goto LABEL_14;
   }
   KeQueryCpuPartitionAffinityEx((struct _KAFFINITY_EX **)KiSystemCpuPartition, &KiSystemAvailableCpus);
-  if ( KeIsForceParkingEnabled(v4, v3) )
+  if ( KeIsForceParkingEnabled() )
   {
     KiRemoveForceParkedProcessorsFromAffinity(&KiSystemAvailableCpus);
   }

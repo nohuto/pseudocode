@@ -60,7 +60,7 @@ LABEL_8:
         (*(void (__fastcall **)(BadgeWindowController *))(*(_QWORD *)v12 + 8LL))(v12);
         goto LABEL_11;
       }
-      if ( InlineIsEqualGUID(v11, &GUID_b935835d_0976_4603_ab24_ba179a71642a, (char *)v8 + 8, (char *)v8 + 8) )
+      if ( InlineIsEqualGUID(v11, &GUID_b935835d_0976_4603_ab24_ba179a71642a) )
       {
         goto LABEL_8;
       }

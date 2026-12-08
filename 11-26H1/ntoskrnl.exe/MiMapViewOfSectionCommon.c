@@ -133,7 +133,7 @@ __int64 __fastcall MiMapViewOfSectionCommon(
   {
     result = ObpReferenceObjectByHandleWithTag(
                BugCheckParameter1,
-               8u,
+               8,
                (__int64)PsProcessType,
                a9,
                'wVmM',

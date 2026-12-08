@@ -69,32 +69,31 @@ HKL __fastcall xxxLoadKeyboardLayoutEx(
   struct tagKL *v36; // rax
   __int64 v37; // rbx
   __int64 v38; // rax
-  wchar_t *Str2; // [rsp+20h] [rbp-E0h]
   int inited; // [rsp+40h] [rbp-C0h]
   PVOID Buffer[2]; // [rsp+50h] [rbp-B0h] BYREF
   PCWSTR SourceString[2]; // [rsp+60h] [rbp-A0h] BYREF
-  void *v44; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v45; // [rsp+78h] [rbp-88h]
-  __int64 v46; // [rsp+80h] [rbp-80h]
-  __int64 *v47; // [rsp+90h] [rbp-70h] BYREF
-  struct tagKBDFILE *v48; // [rsp+98h] [rbp-68h]
-  HKL v49; // [rsp+A0h] [rbp-60h]
-  __int128 v50; // [rsp+A8h] [rbp-58h] BYREF
-  __int64 v51; // [rsp+B8h] [rbp-48h]
+  void *v43; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v44; // [rsp+78h] [rbp-88h]
+  __int64 v45; // [rsp+80h] [rbp-80h]
+  __int64 *v46; // [rsp+90h] [rbp-70h] BYREF
+  struct tagKBDFILE *v47; // [rsp+98h] [rbp-68h]
+  HKL v48; // [rsp+A0h] [rbp-60h]
+  __int128 v49; // [rsp+A8h] [rbp-58h] BYREF
+  __int64 v50; // [rsp+B8h] [rbp-48h]
   UNICODE_STRING DestinationString; // [rsp+C0h] [rbp-40h] BYREF
-  __int128 v53; // [rsp+D0h] [rbp-30h] BYREF
-  __int128 v54; // [rsp+E0h] [rbp-20h]
+  __int128 v52; // [rsp+D0h] [rbp-30h] BYREF
+  __int128 v53; // [rsp+E0h] [rbp-20h]
 
   v9 = (int)a3;
   SourceString[0] = a7;
   v11 = 0LL;
-  v49 = a3;
-  v44 = a2;
-  v51 = 0LL;
-  Buffer[0] = 0LL;
-  v53 = 0LL;
-  v54 = 0LL;
+  v48 = a3;
+  v43 = a2;
   v50 = 0LL;
+  Buffer[0] = 0LL;
+  v52 = 0LL;
+  v53 = 0LL;
+  v49 = 0LL;
   DestinationString = 0LL;
   if ( !a8 || a1 && (*((_DWORD *)a1 + 16) & 4) != 0 )
   {
@@ -129,8 +128,8 @@ LABEL_19:
         {
           return 0LL;
         }
-        inited = ApiSetEditionInitSystemCharsetInfoForLayout((__int64)SourceString[0], (__int64)&v53);
-        KeyboardLayoutFile = LoadKeyboardLayoutFile(v44, a4, a5, v22, a6 + 290, 0, 0);
+        inited = ApiSetEditionInitSystemCharsetInfoForLayout((__int64)SourceString[0], (__int64)&v52);
+        KeyboardLayoutFile = LoadKeyboardLayoutFile(v43, a4, a5, v22, a6 + 290, 0, 0);
         if ( KeyboardLayoutFile )
         {
           v24 = HMAllocObject(0LL, 0LL, 0xDu, 0xA0u);
@@ -138,9 +137,9 @@ LABEL_19:
           if ( v24 )
           {
             v25 = (const WCHAR **)(v24 + 56);
-            v45 = (__int64)KeyboardLayoutFile;
-            v44 = (void *)(v24 + 56);
-            HMAssignmentLock((__int64 **)&v44, 1);
+            v44 = (__int64)KeyboardLayoutFile;
+            v43 = (void *)(v24 + 56);
+            HMAssignmentLock((__int64 **)&v43, 1);
             if ( *(_DWORD *)a6 )
             {
               v26 = Win32AllocPoolZInit(8LL * *(unsigned int *)a6, 0x746B7355u);
@@ -169,9 +168,9 @@ LABEL_19:
                         break;
                       }
                       v30 = *((_QWORD *)KbdLayoutListHead + 12);
-                      v48 = v29;
-                      v47 = (__int64 *)(v30 + 8LL * v28);
-                      HMAssignmentLock(&v47, 0);
+                      v47 = v29;
+                      v46 = (__int64 *)(v30 + 8LL * v28);
+                      HMAssignmentLock(&v46, 0);
                       ++v28;
                     }
                     ++v27;
@@ -218,9 +217,9 @@ LABEL_19:
             *((PVOID *)KbdLayoutListHead + 10) = Buffer[0];
             if ( inited )
             {
-              *((_WORD *)KbdLayoutListHead + 36) = WORD2(v53);
-              *((_DWORD *)KbdLayoutListHead + 16) = HIDWORD(v54);
-              *((_DWORD *)KbdLayoutListHead + 17) = v53;
+              *((_WORD *)KbdLayoutListHead + 36) = WORD2(v52);
+              *((_DWORD *)KbdLayoutListHead + 16) = HIDWORD(v53);
+              *((_DWORD *)KbdLayoutListHead + 17) = v52;
             }
             else
             {
@@ -273,19 +272,19 @@ LABEL_19:
       v14 = a9 & 0xFFFFFF7F;
     }
 LABEL_60:
-    *(_QWORD *)&v50 = *((_QWORD *)v12 + 53);
-    *((_QWORD *)v12 + 53) = &v50;
-    *((_QWORD *)&v50 + 1) = KbdLayoutListHead;
+    *(_QWORD *)&v49 = *((_QWORD *)v12 + 53);
+    *((_QWORD *)v12 + 53) = &v49;
+    *((_QWORD *)&v49 + 1) = KbdLayoutListHead;
     _InterlockedIncrement((volatile signed __int32 *)KbdLayoutListHead + 2);
-    if ( v49 )
+    if ( v48 )
     {
-      v37 = HKLtoPKL((__int64)v12, (__int64)v49);
+      v37 = HKLtoPKL((__int64)v12, (__int64)v48);
       if ( v37 )
       {
-        v44 = (void *)*((_QWORD *)v12 + 53);
-        *((_QWORD *)v12 + 53) = &v44;
-        v46 = 0LL;
-        v45 = v37;
+        v43 = (void *)*((_QWORD *)v12 + 53);
+        *((_QWORD *)v12 + 53) = &v43;
+        v45 = 0LL;
+        v44 = v37;
         _InterlockedIncrement((volatile signed __int32 *)(v37 + 8));
         xxxSetPKLinThreads(KbdLayoutListHead, (struct tagKL *)v37);
         xxxInternalUnloadKeyboardLayout(a1, (struct tagKL *)v37, 0x80000000);
@@ -296,8 +295,7 @@ LABEL_60:
     {
       ReorderKeyboardLayouts(a1, KbdLayoutListHead);
     }
-    LODWORD(Str2) = 0;
-    xxxWindowEvent(0x80000000LL, 0LL, 0LL, 0LL, (__int64)Str2);
+    xxxWindowEvent(0x80000000LL);
     if ( (v14 & 0x80u) == 0 )
     {
       ApiSetEditionNotifyShellLanguageHook((__int64)v12, 0LL, 0);
@@ -309,9 +307,9 @@ LABEL_60:
     if ( (v14 & 0x40000000) != 0 )
     {
       SetGlobalKeyboardTableInfo((__int64)KbdLayoutListHead);
-      v48 = KbdLayoutListHead;
-      v47 = &gspklBaseLayout;
-      HMAssignmentLock(&v47, 0);
+      v47 = KbdLayoutListHead;
+      v46 = &gspklBaseLayout;
+      HMAssignmentLock(&v46, 0);
       xxxSetPKLinThreads(KbdLayoutListHead, 0LL);
     }
     if ( v14 < 0 && !gspklBaseLayout )

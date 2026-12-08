@@ -94,10 +94,7 @@ __int64 __fastcall NtfsCleanFileAndDirectoryMetadataWorker(_LIST_ENTRY *a1, __in
         NtfsInitializeMftRecord((int)a1, v4, a2 + 8, (__int64)v27, (__int64)BcbVoid, 0);
         goto LABEL_38;
       }
-      if ( NtfsIsZeroMemory(
-             v14 + 8,
-             (unsigned int)((_DWORD)v13 - (_DWORD)v15),
-             (unsigned int)((_DWORD)v13 - (_DWORD)v15)) )
+      if ( NtfsIsZeroMemory(v14 + 8, (unsigned int)((_DWORD)v13 - (_DWORD)v15)) )
       {
         goto LABEL_38;
       }
@@ -105,7 +102,7 @@ __int64 __fastcall NtfsCleanFileAndDirectoryMetadataWorker(_LIST_ENTRY *a1, __in
     }
     else
     {
-      if ( NtfsIsZeroMemory(v27, v12, v12) )
+      if ( NtfsIsZeroMemory(v27, v12) )
       {
         goto LABEL_38;
       }

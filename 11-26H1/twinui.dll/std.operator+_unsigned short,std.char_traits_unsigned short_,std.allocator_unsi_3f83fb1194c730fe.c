@@ -10,14 +10,11 @@
 
 __int64 __fastcall std::operator+<unsigned short>(__int64 a1, void **a2, _QWORD *a3)
 {
-  void **v4; // rax
-  __int64 v5; // rdx
-  _OWORD *v6; // rcx
+  __int64 v4; // rdx
+  _OWORD *v5; // rcx
 
-  v4 = std::wstring::append(a2, a3);
-  std::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>(
-    a1,
-    v4);
-  std::wstring::_Take_contents(v6, v5);
+  std::wstring::append(a2, a3);
+  std::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>::_Compressed_pair<std::allocator<unsigned short>,std::_String_val<std::_Simple_types<unsigned short>>,1>(a1);
+  std::wstring::_Take_contents(v5, v4);
   return a1;
 }

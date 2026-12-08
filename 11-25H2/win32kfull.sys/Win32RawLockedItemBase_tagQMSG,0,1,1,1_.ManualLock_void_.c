@@ -8,10 +8,10 @@
 
 void (__fastcall *__fastcall Win32RawLockedItemBase<tagQMSG,0,1,1,1>::ManualLock<void>(
         _QWORD *BugCheckParameter2,
-        ULONG_PTR BugCheckParameter3))(struct tagQMSG *a1)
+        ULONG_PTR BugCheckParameter3))(struct tagQMSG *a1, __int64 a2)
 {
   struct tagTHREADINFO *v4; // rax
-  void (__fastcall *result)(struct tagQMSG *); // rax
+  void (__fastcall *result)(struct tagQMSG *, __int64); // rax
   struct tagTHREADINFO *BugCheckParameter4; // rax
 
   if ( BugCheckParameter2[2] != -1LL )

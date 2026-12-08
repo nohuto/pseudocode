@@ -39,7 +39,7 @@ __int64 __fastcall MiDecommitHandleTransitionPte(__int64 a1, __int16 a2)
   }
   else
   {
-    result = MiLockTransitionLeafPageEx(*(_QWORD *)(a1 + 80), 0LL, 0LL);
+    result = MiLockTransitionLeafPageEx(*(_QWORD *)(a1 + 80), 0LL, 0);
     v5 = result;
     if ( result )
     {

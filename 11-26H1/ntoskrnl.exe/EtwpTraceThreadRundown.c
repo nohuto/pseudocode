@@ -36,41 +36,42 @@ void __fastcall EtwpTraceThreadRundown(__int64 a1, __int64 a2)
   __int64 *v19; // rcx
   unsigned int v20; // edx
   unsigned __int64 v21; // rax
-  _QWORD v22[2]; // [rsp+48h] [rbp-D0h] BYREF
-  __int64 *v23; // [rsp+58h] [rbp-C0h]
-  __int64 v24; // [rsp+60h] [rbp-B8h]
-  __int64 *v25; // [rsp+68h] [rbp-B0h]
-  __int64 v26; // [rsp+70h] [rbp-A8h]
-  __int64 v27; // [rsp+78h] [rbp-A0h]
-  __int64 v28; // [rsp+80h] [rbp-98h]
-  _DWORD v29[2]; // [rsp+90h] [rbp-88h] BYREF
-  __int64 v30; // [rsp+98h] [rbp-80h]
-  __int64 v31; // [rsp+A0h] [rbp-78h]
+  __int64 v22; // [rsp+38h] [rbp-E0h]
+  _QWORD v23[2]; // [rsp+48h] [rbp-D0h] BYREF
+  __int64 *v24; // [rsp+58h] [rbp-C0h]
+  __int64 v25; // [rsp+60h] [rbp-B8h]
+  __int64 *v26; // [rsp+68h] [rbp-B0h]
+  __int64 v27; // [rsp+70h] [rbp-A8h]
+  __int64 v28; // [rsp+78h] [rbp-A0h]
+  __int64 v29; // [rsp+80h] [rbp-98h]
+  _DWORD v30[2]; // [rsp+90h] [rbp-88h] BYREF
+  __int64 v31; // [rsp+98h] [rbp-80h]
+  __int64 v32; // [rsp+A0h] [rbp-78h]
   __int64 ULong64FromUser; // [rsp+A8h] [rbp-70h]
-  __int64 v33; // [rsp+B0h] [rbp-68h]
-  __int64 v34; // [rsp+B8h] [rbp-60h]
-  __int64 v35; // [rsp+C0h] [rbp-58h]
-  unsigned int *v36; // [rsp+C8h] [rbp-50h]
+  __int64 v34; // [rsp+B0h] [rbp-68h]
+  __int64 v35; // [rsp+B8h] [rbp-60h]
+  __int64 v36; // [rsp+C0h] [rbp-58h]
+  unsigned int *v37; // [rsp+C8h] [rbp-50h]
   int ULongFromUser; // [rsp+D0h] [rbp-48h]
-  char v38; // [rsp+D4h] [rbp-44h]
+  char v39; // [rsp+D4h] [rbp-44h]
   char PagePriorityThread; // [rsp+D5h] [rbp-43h]
   char IoPriorityThread; // [rsp+D6h] [rbp-42h]
-  char v41; // [rsp+D7h] [rbp-41h]
+  char v42; // [rsp+D7h] [rbp-41h]
 
-  v27 = a1;
-  memset_0(v29, 0, 0x50uLL);
+  v28 = a1;
+  memset_0(v30, 0, 0x50uLL);
   v4 = *(_QWORD *)(a2 + 32);
-  v28 = v4;
+  v29 = v4;
   v5 = *(_DWORD *)(a2 + 40);
   v6 = 1284 - (*(_BYTE *)(a2 + 64) != 0);
   if ( (struct _KTHREAD *)a1 != KeGetCurrentThread() )
   {
     v5 &= 0xFFFFE7FF;
   }
-  v29[0] = *(_DWORD *)(a1 + 1288);
-  v29[1] = *(_DWORD *)(a1 + 1296);
-  v30 = *(_QWORD *)(a1 + 56);
-  v31 = *(_QWORD *)(a1 + 48);
+  v30[0] = *(_DWORD *)(a1 + 1288);
+  v30[1] = *(_DWORD *)(a1 + 1296);
+  v31 = *(_QWORD *)(a1 + 56);
+  v32 = *(_QWORD *)(a1 + 48);
   v7 = *(unsigned __int16 *)(a1 + 584);
   v8 = *(_WORD **)(a1 + 576);
   if ( (unsigned __int16)v7 >= *v8 )
@@ -81,17 +82,17 @@ void __fastcall EtwpTraceThreadRundown(__int64 a1, __int64 a2)
   {
     v9 = *(_QWORD *)&v8[4 * v7 + 4];
   }
-  v34 = v9;
-  v35 = *(_QWORD *)(a1 + 1376);
+  v35 = v9;
+  v36 = *(_QWORD *)(a1 + 1376);
   v10 = *(unsigned int **)(a1 + 240);
   ULong64FromUser = 0LL;
-  v33 = 0LL;
-  v36 = v10;
+  v34 = 0LL;
+  v37 = v10;
   ULongFromUser = 0;
-  v38 = *(_BYTE *)(a1 + 563);
+  v39 = *(_BYTE *)(a1 + 563);
   PagePriorityThread = PsGetPagePriorityThread(a1);
   IoPriorityThread = PsGetIoPriorityThread(a1);
-  v41 = 0;
+  v42 = 0;
   if ( (*(_BYTE *)(a1 + 1448) & 8) == 0 || *(_QWORD *)(a1 + 1240) == a1 + 1240 )
   {
     v12 = 1;
@@ -99,7 +100,7 @@ void __fastcall EtwpTraceThreadRundown(__int64 a1, __int64 a2)
   else
   {
     v12 = 1;
-    v41 |= 1u;
+    v42 |= 1u;
   }
   if ( v10 && v11 )
   {
@@ -126,11 +127,11 @@ LABEL_18:
       ULong64FromUser = RtlReadULong64FromUser((__int64)(v10 + 2));
       v15 = RtlReadULong64FromUser((__int64)(v10 + 4));
     }
-    v33 = v15;
+    v34 = v15;
   }
   v16 = 2;
-  v22[0] = v29;
-  v22[1] = 72LL;
+  v23[0] = v30;
+  v23[1] = 72LL;
   CurrentThread = KeGetCurrentThread();
   PspLockThreadSecurityShared(a1, (__int64)CurrentThread);
   v18 = *(unsigned __int16 **)(a1 + 1696);
@@ -142,20 +143,21 @@ LABEL_18:
     {
       v21 = v20;
     }
-    v23 = v19;
-    v24 = (unsigned int)v21;
+    v24 = v19;
+    v25 = (unsigned int)v21;
     if ( !(_DWORD)v21 || *((_WORD *)v19 + (v21 >> 1) - 1) )
     {
-      v25 = &EtwpNull;
-      v26 = 2LL;
+      v26 = &EtwpNull;
+      v27 = 2LL;
       v16 = 3;
     }
   }
   else
   {
-    v23 = &EtwpNull;
-    v24 = 2LL;
+    v24 = &EtwpNull;
+    v25 = 2LL;
   }
-  EtwpLogSystemEventUnsafe(*(_QWORD *)(v4 + 1360), (__int64)v22, a1, *(_DWORD *)v4, v16, v6, v5, 0);
+  LOBYTE(v22) = 0;
+  EtwpLogSystemEventUnsafe(*(_QWORD *)(v4 + 1360), (__int64)v23, a1, *(_DWORD *)v4, v16, v6, v5, v22);
   PspUnlockThreadSecurityShared(a1, (__int64)CurrentThread);
 }

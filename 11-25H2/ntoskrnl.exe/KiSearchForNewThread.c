@@ -28,20 +28,18 @@ _KTHREAD *__fastcall KiSearchForNewThread(struct _KPRCB *a1, char a2, __int64 *a
   char v8; // al
   struct _SINGLE_LIST_ENTRY *Next; // rbx
   char v10; // r14
-  __int64 v11; // rdx
-  __int64 v12; // rcx
   struct _KI_RESCHEDULE_CONTEXT_ENTRY *RescheduleContextEntryForPrcb; // r9
   unsigned __int8 AllCompareThreadStateFlags; // dl
   _KPRCB *Prcb; // rcx
   _KTHREAD *IdleThread; // rax
   __int64 i; // r8
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // rax
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  __int64 v19; // rax
   __int64 j; // r14
-  struct _SINGLE_LIST_ENTRY v23; // [rsp+40h] [rbp+8h] BYREF
+  struct _SINGLE_LIST_ENTRY v21; // [rsp+40h] [rbp+8h] BYREF
 
-  v23.Next = 0LL;
+  v21.Next = 0LL;
   NextThread = a1->NextThread;
   if ( !NextThread || NextThread == a1->IdleThread )
   {
@@ -63,26 +61,26 @@ _KTHREAD *__fastcall KiSearchForNewThread(struct _KPRCB *a1, char a2, __int64 *a
       {
         for ( i = 0LL; (unsigned int)i < StaticRescheduleContext->ProcessorCount; i = (unsigned int)(i + 1) )
         {
-          v19 = (__int64)&StaticRescheduleContext->ProcessorEntries[i];
-          if ( (struct _KI_RESCHEDULE_CONTEXT_ENTRY *)v19 != RescheduleContextEntryForPrcb )
+          v17 = (__int64)&StaticRescheduleContext->ProcessorEntries[i];
+          if ( (struct _KI_RESCHEDULE_CONTEXT_ENTRY *)v17 != RescheduleContextEntryForPrcb )
           {
-            *(_BYTE *)(v19 + 34) |= 2u;
-            v20 = *(_QWORD *)v19;
-            *(_QWORD *)(v19 + 16) = *(_QWORD *)(*(_QWORD *)v19 + 24LL);
-            *(_BYTE *)(v19 + 32) = *(_BYTE *)(v19 + 32) & 0xC0 | 5;
-            v21 = *(_QWORD *)(v20 + 24);
-            *(_BYTE *)(v19 + 33) &= ~1u;
-            *(_QWORD *)(v19 + 24) = v21;
+            *(_BYTE *)(v17 + 34) |= 2u;
+            v18 = *(_QWORD *)v17;
+            *(_QWORD *)(v17 + 16) = *(_QWORD *)(*(_QWORD *)v17 + 24LL);
+            *(_BYTE *)(v17 + 32) = *(_BYTE *)(v17 + 32) & 0xC0 | 5;
+            v19 = *(_QWORD *)(v18 + 24);
+            *(_BYTE *)(v17 + 33) &= ~1u;
+            *(_QWORD *)(v17 + 24) = v19;
           }
         }
         StaticRescheduleContext->MaximumThreadIsolationWidth = KiIsolationWidthLogicalProcessor;
       }
     }
-    KiSearchForNewThreadsForRescheduleContext(&StaticRescheduleContext->ProcessorCount, (__int64 *)&v23);
-    v8 = KiCommitRescheduleContext(&StaticRescheduleContext->ProcessorCount, a1, 1, &v23);
-    Next = v23.Next;
+    KiSearchForNewThreadsForRescheduleContext(&StaticRescheduleContext->ProcessorCount, (__int64 *)&v21);
+    v8 = KiCommitRescheduleContext(&StaticRescheduleContext->ProcessorCount, a1, 1, &v21);
+    Next = v21.Next;
     v10 = v8;
-    if ( v23.Next || v8 )
+    if ( v21.Next || v8 )
     {
       KiReleasePrcbLocksForIsolationUnit(a3);
       if ( v10 )
@@ -101,7 +99,7 @@ _KTHREAD *__fastcall KiSearchForNewThread(struct _KPRCB *a1, char a2, __int64 *a
       }
       if ( Next )
       {
-        KiReadyDeferredReadyList(a1, (__int64 *)&v23);
+        KiReadyDeferredReadyList(a1, (__int64 *)&v21);
       }
       KiAcquirePrcbLocksForIsolationUnit((__int64)a1, 0, (unsigned __int64 *)a3);
     }
@@ -116,7 +114,7 @@ _KTHREAD *__fastcall KiSearchForNewThread(struct _KPRCB *a1, char a2, __int64 *a
       {
         __fastfail(0x21u);
       }
-      if ( (unsigned __int8)KeIsForceParkingEnabled(v12, v11) && (a1->IdleState & 8) != 0 )
+      if ( KeIsForceParkingEnabled() && (a1->IdleState & 8) != 0 )
       {
         KiDisarmForceParkDutyCyclingIfNecessary((__int64)a1, 0);
       }

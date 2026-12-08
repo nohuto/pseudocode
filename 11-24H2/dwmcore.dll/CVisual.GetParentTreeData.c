@@ -86,7 +86,7 @@ const struct CTreeData *__fastcall CVisual::GetParentTreeData(
         goto LABEL_11;
       }
       v18 = (__int64 *)(v16 + 80);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v16 + 80), 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v16 + 80)) )
       {
         TargetResource = CWeakReference<CVisual>::GetTargetResource(*v18);
 LABEL_11:

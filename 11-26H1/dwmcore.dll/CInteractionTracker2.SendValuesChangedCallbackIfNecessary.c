@@ -27,7 +27,7 @@ char __fastcall CInteractionTracker2::SendValuesChangedCallbackIfNecessary(
   int v16; // [rsp+58h] [rbp-30h]
   _QWORD v17[2]; // [rsp+60h] [rbp-28h] BYREF
 
-  if ( !CInteractionTracker2::ShouldNotify(this, 66LL) )
+  if ( !CInteractionTracker2::ShouldNotify(this) )
   {
     return 0;
   }

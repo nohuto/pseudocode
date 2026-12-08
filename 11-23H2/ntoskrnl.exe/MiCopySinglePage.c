@@ -124,7 +124,7 @@ LABEL_20:
     *(_QWORD *)a5 = ValidPte;
     if ( v30 )
     {
-      MiWritePteShadow(a5, ValidPte);
+      MiWritePteShadow(a5);
     }
     v13 = (__int64)(a5 << 25) >> 16;
 LABEL_24:
@@ -132,7 +132,7 @@ LABEL_24:
     memmove(a1, v14, a4);
     if ( !a5 )
     {
-      MiUnmapPageInHyperSpaceWorker((unsigned __int64)v14, 0x11u, 0x80000000LL);
+      MiUnmapPageInHyperSpaceWorker((unsigned __int64)v14, 0x11u);
 LABEL_35:
       if ( v10 == 3 )
       {
@@ -185,7 +185,7 @@ LABEL_30:
     *(_QWORD *)a5 = v15;
     if ( v32 )
     {
-      MiWritePteShadow(a5, v15);
+      MiWritePteShadow(a5);
     }
     goto LABEL_35;
   }

@@ -39,82 +39,80 @@ __m128i *__fastcall GetPiiSafeFileExtension(__m128i *a1, __int64 *a2)
   _QWORD *v17; // rbx
   __int64 v18; // rax
   _QWORD *v19; // rax
-  __int64 v20; // r8
-  __m128i *v21; // r9
-  unsigned __int16 **v22; // rax
-  _WORD *v23; // r9
-  unsigned __int16 *v24; // rdx
-  _WORD *v26; // [rsp+30h] [rbp-D0h] BYREF
-  unsigned __int64 v27; // [rsp+38h] [rbp-C8h]
-  __m128i v28; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v29; // [rsp+58h] [rbp-A8h] BYREF
-  _BYTE v30[32]; // [rsp+68h] [rbp-98h] BYREF
-  _BYTE v31[32]; // [rsp+88h] [rbp-78h] BYREF
-  _BYTE v32[32]; // [rsp+A8h] [rbp-58h] BYREF
-  __int64 v33; // [rsp+C8h] [rbp-38h] BYREF
-  __m128i *v34; // [rsp+D0h] [rbp-30h] BYREF
-  int v35; // [rsp+D8h] [rbp-28h] BYREF
-  int v36; // [rsp+DCh] [rbp-24h] BYREF
-  __m128i v37; // [rsp+E0h] [rbp-20h] BYREF
+  unsigned __int16 **v20; // rax
+  _WORD *v21; // r9
+  unsigned __int16 *v22; // rdx
+  _WORD *v24; // [rsp+30h] [rbp-D0h] BYREF
+  unsigned __int64 v25; // [rsp+38h] [rbp-C8h]
+  __m128i v26; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 v27; // [rsp+58h] [rbp-A8h] BYREF
+  _BYTE v28[32]; // [rsp+68h] [rbp-98h] BYREF
+  _BYTE v29[32]; // [rsp+88h] [rbp-78h] BYREF
+  _BYTE v30[32]; // [rsp+A8h] [rbp-58h] BYREF
+  __int64 v31; // [rsp+C8h] [rbp-38h] BYREF
+  __m128i *v32; // [rsp+D0h] [rbp-30h] BYREF
+  int v33; // [rsp+D8h] [rbp-28h] BYREF
+  int v34; // [rsp+DCh] [rbp-24h] BYREF
+  __m128i v35; // [rsp+E0h] [rbp-20h] BYREF
   __m128i si128; // [rsp+F0h] [rbp-10h]
 
-  v34 = a1;
+  v32 = a1;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_63699087>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_63699087>::GetImpl'::`2'::impl);
-  v35 = 0;
-  if ( a2 && (*(int (__fastcall **)(__int64 *, int *))(*a2 + 56))(a2, &v35) >= 0 && v35 == 1 )
+  v33 = 0;
+  if ( a2 && (*(int (__fastcall **)(__int64 *, int *))(*a2 + 56))(a2, &v33) >= 0 && v33 == 1 )
   {
     v4 = *a2;
-    v33 = 0LL;
-    if ( (*(int (__fastcall **)(__int64 *, _QWORD, __int64 *))(v4 + 64))(a2, 0LL, &v33) >= 0 )
+    v31 = 0LL;
+    if ( (*(int (__fastcall **)(__int64 *, _QWORD, __int64 *))(v4 + 64))(a2, 0LL, &v31) >= 0 )
     {
-      v34 = 0LL;
-      v5 = v33;
-      v6 = *(int (__fastcall **)(__int64, __int64, void **))(*(_QWORD *)v33 + 40LL);
-      v7 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v34);
+      v32 = 0LL;
+      v5 = v31;
+      v6 = *(int (__fastcall **)(__int64, __int64, void **))(*(_QWORD *)v31 + 40LL);
+      v7 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v32);
       if ( v6(v5, 2147844096LL, v7) < 0 )
       {
         goto LABEL_17;
       }
-      if ( !v34 )
+      if ( !v32 )
       {
         goto LABEL_17;
       }
-      v36 = 0;
-      if ( (*(int (__fastcall **)(__int64, __int64, int *))(*(_QWORD *)v33 + 48LL))(v33, 541065216LL, &v36) < 0 )
+      v34 = 0;
+      if ( (*(int (__fastcall **)(__int64, __int64, int *))(*(_QWORD *)v31 + 48LL))(v31, 541065216LL, &v34) < 0 )
       {
         goto LABEL_17;
       }
-      if ( (v36 & 0x20400000) == 0x20000000 )
+      if ( (v34 & 0x20400000) == 0x20000000 )
       {
         goto LABEL_17;
       }
-      v26 = v34;
+      v24 = v32;
       v9 = -1LL;
       do
       {
         ++v9;
       }
-      while ( v34->m128i_i16[v9] );
-      v27 = v9;
-      v10 = std::_Traits_rfind_ch<std::char_traits<unsigned short>>(v34, v9, v8, 92);
+      while ( v32->m128i_i16[v9] );
+      v25 = v9;
+      v10 = std::_Traits_rfind_ch<std::char_traits<unsigned short>>(v32, v9, v8, 92);
       if ( v10 == -1 )
       {
-        v26 = (_WORD *)v11;
-        v27 = v13;
-        v14 = (__m128i *)&v26;
+        v24 = (_WORD *)v11;
+        v25 = v13;
+        v14 = (__m128i *)&v24;
       }
       else
       {
         v14 = (__m128i *)std::basic_string_view<unsigned short>::substr(
-                           (__int64 *)&v26,
-                           &v28,
+                           (__int64 *)&v24,
+                           &v26,
                            v10 + 1,
                            0xFFFFFFFFFFFFFFFFuLL);
       }
-      v28 = *v14;
+      v26 = *v14;
       v15 = std::_Traits_rfind_ch<std::char_traits<unsigned short>>(
-              v28.m128i_i64[0],
-              _mm_srli_si128(v28, 8).m128i_i64[0],
+              v26.m128i_i64[0],
+              _mm_srli_si128(v26, 8).m128i_i64[0],
               v12,
               46);
       if ( v15 == -1 )
@@ -127,39 +125,34 @@ LABEL_17:
       }
       else
       {
-        std::basic_string_view<unsigned short>::substr(v28.m128i_i64, &v26, v15 + 1, 0xFFFFFFFFFFFFFFFFuLL);
-        v16 = std::basic_string_view<unsigned short>::substr((__int64 *)&v26, &v29, 0LL, 4uLL);
-        v17 = (_QWORD *)std::wstring::wstring((__int64)v32, (__int64)v16);
-        v18 = std::to_wstring((__int64)v31, v27);
-        v19 = (_QWORD *)std::operator+<unsigned short>((__int64)v30, v18);
-        std::operator+<unsigned short>(v37.m128i_i64, v19, v17);
+        std::basic_string_view<unsigned short>::substr(v26.m128i_i64, &v24, v15 + 1, 0xFFFFFFFFFFFFFFFFuLL);
+        v16 = std::basic_string_view<unsigned short>::substr((__int64 *)&v24, &v27, 0LL, 4uLL);
+        v17 = (_QWORD *)std::wstring::wstring((__int64)v30, (__int64)v16);
+        v18 = std::to_wstring((__int64)v29, v25);
+        v19 = (_QWORD *)std::operator+<unsigned short>((__int64)v28, v18);
+        std::operator+<unsigned short>(v35.m128i_i64, v19, v17);
+        std::wstring::_Tidy_deallocate((__int64)v28);
+        std::wstring::_Tidy_deallocate((__int64)v29);
         std::wstring::_Tidy_deallocate((__int64)v30);
-        std::wstring::_Tidy_deallocate((__int64)v31);
-        std::wstring::_Tidy_deallocate((__int64)v32);
-        v21 = &v37;
+        v20 = (unsigned __int16 **)std::wstring::end(&v35, &v26);
+        v22 = (unsigned __int16 *)&v35;
         if ( si128.m128i_i64[1] > 7uLL )
         {
-          v21 = (__m128i *)v37.m128i_i64[0];
-        }
-        v22 = (unsigned __int16 **)std::wstring::end(&v37, &v28, v20, (__int64)v21);
-        v24 = (unsigned __int16 *)&v37;
-        if ( si128.m128i_i64[1] > 7uLL )
-        {
-          v24 = (unsigned __int16 *)v37.m128i_i64[0];
+          v22 = (unsigned __int16 *)v35.m128i_i64[0];
         }
         std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
-          &v26,
-          v24,
-          *v22,
-          v23,
+          &v24,
+          v22,
+          *v20,
+          v21,
           *(__int64 (__fastcall **)(_QWORD))&_o_towlower);
-        *a1 = v37;
+        *a1 = v35;
         a1[1] = si128;
         si128 = _mm_load_si128((const __m128i *)&_xmm);
-        v37.m128i_i16[0] = 0;
-        std::wstring::_Tidy_deallocate((__int64)&v37);
+        v35.m128i_i16[0] = 0;
+        std::wstring::_Tidy_deallocate((__int64)&v35);
       }
-      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v34);
+      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v32);
     }
     else
     {
@@ -168,7 +161,7 @@ LABEL_17:
       a1[1].m128i_i64[1] = 7LL;
       a1->m128i_i16[0] = 0;
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v33);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v31);
   }
   else
   {

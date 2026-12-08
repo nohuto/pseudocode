@@ -119,7 +119,7 @@ LABEL_10:
     }
     if ( PageInformationLength > 0x20 )
     {
-      CurrentProcessorColor = MmGetCurrentProcessorColor(ProcessHandle);
+      CurrentProcessorColor = MmGetCurrentProcessorColor();
       PoolMm = ExAllocatePoolMm(64LL, PageInformationLength, 1230007877LL, CurrentProcessorColor | 0x80000000);
       v37 = PoolMm;
       if ( !PoolMm )
@@ -162,7 +162,7 @@ LABEL_10:
   {
     LODWORD(Source) = ObpReferenceObjectByHandleWithTag(
                         BugCheckParameter1,
-                        8u,
+                        8,
                         (__int64)PsProcessType,
                         PreviousMode,
                         'mVmM',

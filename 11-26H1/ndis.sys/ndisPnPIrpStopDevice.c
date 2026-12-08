@@ -42,7 +42,7 @@ __int64 __fastcall ndisPnPIrpStopDevice(
       (char)a2,
       &a2->pAdapterInstanceName->Length);
   }
-  NdisTraceLoggingDeviceRemoved((__int64)a2, 2u);
+  NdisTraceLoggingDeviceRemoved((__int64)a2, 2LL);
   ndisLogMiniportEvent(a2, 0x27u);
   ndisPowerSaveStop(a2, 5);
   a2->PnPFlags &= ~0x10000u;

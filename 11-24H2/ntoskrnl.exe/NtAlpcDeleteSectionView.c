@@ -47,7 +47,7 @@ NTSTATUS NtAlpcDeleteSectionView(HANDLE PortHandle, ULONG Flags, PVOID ViewBase)
       BugCheckParameter2[0] = (ULONG_PTR)ViewBase;
       do
       {
-        v8 = KeAbPreAcquire((__int64)v6, 0LL, 0LL);
+        v8 = KeAbPreAcquire((__int64)v6, 0LL);
         if ( _InterlockedCompareExchange64(v6, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx(v6, 0, v8, (__int64)v6);

@@ -9,25 +9,20 @@
  */
 
 __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow_WASDK,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>::Release(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  _QWORD *v3; // rbx
-  unsigned int v4; // edi
+  _QWORD *v1; // rbx
+  unsigned int v2; // edi
 
-  v3 = (_QWORD *)(a1 + 24);
-  v4 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteSystemWindowAddedEventArgs,winrt::Windows::Internal::Shell::RemoteSystemWindowAddedEventArgs>::subtract_final_reference(
-         a1 + 24,
-         a2,
-         a3);
-  if ( !v4 )
+  v1 = (_QWORD *)(a1 + 24);
+  v2 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteSystemWindowAddedEventArgs,winrt::Windows::Internal::Shell::RemoteSystemWindowAddedEventArgs>::subtract_final_reference(a1 + 24);
+  if ( !v2 )
   {
-    std::_Atomic_storage<unsigned __int64,8>::store(v3 + 1);
-    if ( v3 )
+    std::_Atomic_storage<unsigned __int64,8>::store(v1 + 1);
+    if ( v1 )
     {
-      (*(void (__fastcall **)(_QWORD *, __int64))(*v3 + 8LL))(v3, 1LL);
+      (*(void (__fastcall **)(_QWORD *, __int64))(*v1 + 8LL))(v1, 1LL);
     }
   }
-  return v4;
+  return v2;
 }

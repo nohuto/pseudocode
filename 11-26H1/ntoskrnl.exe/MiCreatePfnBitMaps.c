@@ -19,28 +19,28 @@ __int64 __fastcall MiCreatePfnBitMaps(__int64 a1, unsigned int *a2)
   unsigned __int64 v6; // r8
   __int64 *v7; // r12
   unsigned __int64 v8; // rbp
-  unsigned __int64 v9; // rax
+  __int64 v9; // rax
   unsigned __int64 v10; // r13
   unsigned int v11; // r8d
   unsigned __int64 v12; // rdx
   unsigned __int64 v14; // rbp
-  unsigned __int64 v15; // rax
+  __int64 v15; // rax
   unsigned __int64 v16; // r12
   unsigned __int64 v17; // rsi
   unsigned __int64 v18; // r13
   unsigned __int64 v19; // rsi
-  unsigned __int64 v20; // rax
+  __int64 v20; // rax
   unsigned __int64 v21; // rbp
   __int64 j; // rbp
   unsigned __int64 v23; // r8
   unsigned __int64 v24; // r12
-  unsigned __int64 v25; // rax
+  __int64 v25; // rax
   __int64 v26; // r13
   unsigned __int64 v27; // r12
-  unsigned __int64 v28; // rax
+  __int64 v28; // rax
   unsigned __int64 v29; // rdi
   __int64 v30; // r9
-  unsigned __int64 v31; // rax
+  __int64 v31; // rax
   unsigned __int64 v32; // rbp
   unsigned __int64 v33; // rdi
   unsigned int k; // edi
@@ -79,7 +79,7 @@ __int64 __fastcall MiCreatePfnBitMaps(__int64 a1, unsigned int *a2)
     {
       goto LABEL_13;
     }
-    if ( !(unsigned int)MiInitializeDynamicBitmap((__int64)v7, (__int64)(v9 << 25) >> 16, v40 + v38, 2) )
+    if ( !(unsigned int)MiInitializeDynamicBitmap((__int64)v7, v9 << 25 >> 16, v40 + v38, 2) )
     {
       goto LABEL_11;
     }
@@ -96,7 +96,7 @@ __int64 __fastcall MiCreatePfnBitMaps(__int64 a1, unsigned int *a2)
   {
     goto LABEL_13;
   }
-  v17 = (__int64)(v15 << 25) >> 16;
+  v17 = v15 << 25 >> 16;
   if ( !(unsigned int)MiInitializeDynamicBitmap(
                         (__int64)v37,
                         v17,
@@ -117,7 +117,7 @@ LABEL_21:
     goto LABEL_13;
   }
   v36 = 16 * v18;
-  v21 = (__int64)(v20 << 25) >> 16;
+  v21 = v20 << 25 >> 16;
   if ( !(unsigned int)MiInitializeDynamicBitmap((__int64)v37, v21, 16 * v18, 2) )
   {
     v11 = v19;
@@ -143,7 +143,7 @@ LABEL_13:
       goto LABEL_13;
     }
     v26 = 16LL * (unsigned int)j;
-    if ( !(unsigned int)MiInitializeDynamicBitmap(v26 + a1 + 16776, (__int64)(v25 << 25) >> 16, v39 + v41, 2) )
+    if ( !(unsigned int)MiInitializeDynamicBitmap(v26 + a1 + 16776, v25 << 25 >> 16, v39 + v41, 2) )
     {
       v12 = v35;
       v11 = v24;
@@ -159,7 +159,7 @@ LABEL_13:
   {
     goto LABEL_13;
   }
-  v29 = (__int64)(v28 << 25) >> 16;
+  v29 = v28 << 25 >> 16;
   if ( !(unsigned int)MiInitializeDynamicBitmap((__int64)v37, v29, 32 * v27, 2) )
   {
 LABEL_11:
@@ -176,7 +176,7 @@ LABEL_11:
     {
       goto LABEL_13;
     }
-    v33 = (__int64)(v31 << 25) >> 16;
+    v33 = v31 << 25 >> 16;
     if ( !(unsigned int)MiInitializeDynamicBitmap((__int64)v37, v33, v36, 2) )
     {
       v11 = v19;

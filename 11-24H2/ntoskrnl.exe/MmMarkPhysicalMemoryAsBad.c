@@ -48,27 +48,26 @@ __int64 __fastcall MmMarkPhysicalMemoryAsBad(int *a1, _DWORD *a2)
   _QWORD *Pool; // rsi
   ULONG *v15; // rcx
   BOOL v16; // esi
-  __int64 v17; // rdx
-  ULONG *v18; // r15
+  ULONG *v17; // r15
   int ContiguousPages; // esi
-  int v20; // edx
-  char v21[8]; // [rsp+70h] [rbp-90h] BYREF
-  ULONG *v22; // [rsp+78h] [rbp-88h] BYREF
-  int v23; // [rsp+80h] [rbp-80h]
-  ULONG_PTR v24; // [rsp+88h] [rbp-78h]
-  int v25; // [rsp+90h] [rbp-70h]
-  int v26; // [rsp+94h] [rbp-6Ch]
-  ULONG_PTR v27; // [rsp+98h] [rbp-68h] BYREF
-  __int64 v28; // [rsp+A0h] [rbp-60h]
-  _QWORD *v29; // [rsp+A8h] [rbp-58h]
-  ULONG *v30; // [rsp+B0h] [rbp-50h] BYREF
-  char v31[88]; // [rsp+B8h] [rbp-48h] BYREF
-  ULONG_PTR v32; // [rsp+110h] [rbp+10h]
+  int v19; // edx
+  char v20[8]; // [rsp+70h] [rbp-90h] BYREF
+  ULONG *v21; // [rsp+78h] [rbp-88h] BYREF
+  int v22; // [rsp+80h] [rbp-80h]
+  ULONG_PTR v23; // [rsp+88h] [rbp-78h]
+  int v24; // [rsp+90h] [rbp-70h]
+  int v25; // [rsp+94h] [rbp-6Ch]
+  ULONG_PTR v26; // [rsp+98h] [rbp-68h] BYREF
+  __int64 v27; // [rsp+A0h] [rbp-60h]
+  _QWORD *v28; // [rsp+A8h] [rbp-58h]
+  ULONG *v29; // [rsp+B0h] [rbp-50h] BYREF
+  char v30[88]; // [rsp+B8h] [rbp-48h] BYREF
+  ULONG_PTR v31; // [rsp+110h] [rbp+10h]
 
   v2 = *a1;
-  v29 = a2;
-  v27 = 0LL;
-  v22 = 0LL;
+  v28 = a2;
+  v26 = 0LL;
+  v21 = 0LL;
   if ( (v2 & 0xFFFu) > 1 )
   {
     return 3221225711LL;
@@ -82,15 +81,15 @@ __int64 __fastcall MmMarkPhysicalMemoryAsBad(int *a1, _DWORD *a2)
     return 3221225474LL;
   }
   v4 = *(_QWORD *)a1 >> 12;
-  v28 = *(_QWORD *)a2 >> 12;
-  v5 = v4 + v28;
-  v24 = v4 + v28;
-  if ( v4 >= v4 + v28 )
+  v27 = *(_QWORD *)a2 >> 12;
+  v5 = v4 + v27;
+  v23 = v4 + v27;
+  if ( v4 >= v4 + v27 )
   {
     return 3221225711LL;
   }
-  v26 = 0;
   v25 = 0;
+  v24 = 0;
   v6 = (((v2 & 1) == 0) << 28) + 739246080;
   v7 = 0;
   v8 = 48 * v4 - 0x220000000000LL;
@@ -111,18 +110,18 @@ __int64 __fastcall MmMarkPhysicalMemoryAsBad(int *a1, _DWORD *a2)
       }
       if ( !_bittest64((const signed __int64 *)(v8 + 40), 0x35u) )
       {
-        MiReferencePagePartition(v8, 1, &v22);
+        MiReferencePagePartition(v8, 1, &v21);
         MiUnlockPage(v8, v11);
-        v12 = v22;
-        if ( !v22 )
+        v12 = v21;
+        if ( !v21 )
         {
           v7 = -1073741558;
 LABEL_66:
-          v5 = v24;
+          v5 = v23;
           goto LABEL_67;
         }
-        v13 = *((_QWORD *)v22 + 23);
-        if ( (int)MiAcquireNonPagedResources(v22, 2uLL, 0LL, 0) < 0 )
+        v13 = *((_QWORD *)v21 + 23);
+        if ( (int)MiAcquireNonPagedResources(v21, 2uLL, 0LL, 0) < 0 )
         {
           v7 = -1073741670;
           ContiguousPages = -1073741670;
@@ -130,17 +129,17 @@ LABEL_66:
           goto LABEL_69;
         }
         Pool = MiAllocatePool(0x40uLL, 0x20uLL, 1816291661);
-        v21[0] = MiSafeLockPage(v4);
-        if ( v21[0] == 17 )
+        v20[0] = MiSafeLockPage(v4);
+        if ( v20[0] == 17 )
         {
           v7 = -1073741584;
           v15 = v12;
           goto LABEL_22;
         }
-        if ( *((ULONG **)qword_140E30108 + ((*(_QWORD *)(v8 + 40) >> 43) & 0x3FFLL)) != v22 )
+        if ( *((ULONG **)qword_140E30108 + ((*(_QWORD *)(v8 + 40) >> 43) & 0x3FFLL)) != v21 )
         {
-          MiUnlockPage(v8, v21[0]);
-          MiReleaseNonPagedResources((__int64)v22, 2uLL);
+          MiUnlockPage(v8, v20[0]);
+          MiReleaseNonPagedResources((__int64)v21, 2uLL);
           PsDereferencePartition(v13);
           if ( Pool )
           {
@@ -152,14 +151,14 @@ LABEL_66:
         }
         if ( (v6 & 0x10000000) != 0 && *(char *)(v8 + 35) >= 0 )
         {
-          v23 = *(_DWORD *)(v8 + 32);
-          HIBYTE(v23) |= 0x80u;
-          *(_DWORD *)(v8 + 32) = v23;
+          v22 = *(_DWORD *)(v8 + 32);
+          HIBYTE(v22) |= 0x80u;
+          *(_DWORD *)(v8 + 32) = v22;
         }
         if ( (*(_DWORD *)(v8 + 32) & 0x40000000) != 0 )
         {
-          MiUnlockPage(v8, v21[0]);
-          MiReleaseNonPagedResources((__int64)v22, 2uLL);
+          MiUnlockPage(v8, v20[0]);
+          MiReleaseNonPagedResources((__int64)v21, 2uLL);
           PsDereferencePartition(v13);
           if ( Pool )
           {
@@ -171,8 +170,8 @@ LABEL_66:
         if ( (*(_BYTE *)(v8 + 34) & 7) == 5
           && (_bittest64((const signed __int64 *)(v8 + 40), 0x35u) || MiIsPageOnBadList(v8)) )
         {
-          MiUnlockPage(v8, v21[0]);
-          v15 = v22;
+          MiUnlockPage(v8, v20[0]);
+          v15 = v21;
 LABEL_22:
           MiReleaseNonPagedResources((__int64)v15, 2uLL);
           PsDereferencePartition(v13);
@@ -187,41 +186,41 @@ LABEL_22:
         v16 = 0;
         if ( (unsigned int)MiGetPfnSlabType(v8) != 9 )
         {
-          v16 = MiIsPfnFromChargedSlabAllocation(v8, v17) == 0;
+          v16 = MiIsPfnFromChargedSlabAllocation(v8) == 0;
         }
-        if ( *(char *)(v8 + 35) >= 0 || v22[301] == -1 )
+        if ( *(char *)(v8 + 35) >= 0 || v21[301] == -1 )
         {
           goto LABEL_47;
         }
-        v18 = v22;
-        if ( (v22[427] & 2) == 0 )
+        v17 = v21;
+        if ( (v21[427] & 2) == 0 )
         {
           goto LABEL_48;
         }
         if ( *(__int64 *)(v8 + 40) < 0 || !(unsigned int)MiIsPfnCommitNotCharged(v8) )
         {
 LABEL_47:
-          v18 = v22;
+          v17 = v21;
         }
         else
         {
-          v18 = v22;
-          MiStoreDiscardPoisonedPage((__int64)v22, v8, (unsigned __int8 *)v21);
+          v17 = v21;
+          MiStoreDiscardPoisonedPage((__int64)v21, v8, (unsigned __int8 *)v20);
         }
 LABEL_48:
-        if ( v21[0] != 17 )
+        if ( v20[0] != 17 )
         {
-          MiUnlockPage(v8, v21[0]);
+          MiUnlockPage(v8, v20[0]);
         }
         if ( v16 )
         {
-          memset_0(v31, 0, sizeof(v31));
-          v30 = v18;
-          v32 = v4;
-          KeGenericCallDpcEx((KDEFERRED_ROUTINE *)MiDemoteSlabEntriesDpc, (KDEFERRED_ROUTINE *)&v30);
+          memset_0(v30, 0, sizeof(v30));
+          v29 = v17;
+          v31 = v4;
+          KeGenericCallDpcEx((KDEFERRED_ROUTINE *)MiDemoteSlabEntriesDpc, (KDEFERRED_ROUTINE *)&v29);
         }
         ContiguousPages = MiFindContiguousPagesEx(
-                            (__int64)v18,
+                            (__int64)v17,
                             v4,
                             v4,
                             0LL,
@@ -234,9 +233,9 @@ LABEL_48:
                             0,
                             0LL,
                             0LL,
-                            &v27);
-        v21[0] = MiSafeLockPage(v4);
-        if ( v21[0] == 17 )
+                            &v26);
+        v20[0] = MiSafeLockPage(v4);
+        if ( v20[0] == 17 )
         {
           v7 = -1073741584;
           goto LABEL_63;
@@ -245,20 +244,20 @@ LABEL_48:
         {
           if ( (*(_DWORD *)(v8 + 32) & 0x40000000) != 0 )
           {
-            HIWORD(v23) = HIWORD(*(_DWORD *)(v8 + 32));
-            LOWORD(v23) = 0;
-            *(_DWORD *)(v8 + 32) = v23;
+            HIWORD(v22) = HIWORD(*(_DWORD *)(v8 + 32));
+            LOWORD(v22) = 0;
+            *(_DWORD *)(v8 + 32) = v22;
             MiSetPfnContainingFrame(v8, 0LL);
             MiInsertPageInList(v8, 0x20u);
 LABEL_62:
-            MiUnlockPage(v8, v21[0]);
-            v18 = v22;
+            MiUnlockPage(v8, v20[0]);
+            v17 = v21;
 LABEL_63:
-            MiReleaseNonPagedResources((__int64)v18, 1uLL);
+            MiReleaseNonPagedResources((__int64)v17, 1uLL);
           }
           else
           {
-            MiUnlockPage(v8, v21[0]);
+            MiUnlockPage(v8, v20[0]);
             MiFreeContiguousPages(v4, 1uLL, 0);
           }
           PsDereferencePartition(v13);
@@ -266,7 +265,7 @@ LABEL_63:
           {
             v7 = ContiguousPages;
 LABEL_69:
-            v5 = v24;
+            v5 = v23;
             goto LABEL_72;
           }
           goto LABEL_66;
@@ -279,9 +278,9 @@ LABEL_69:
           }
           v7 = 259;
           byte_140E302D0 = 1;
-          v25 = 1;
+          v24 = 1;
         }
-        ContiguousPages = v20;
+        ContiguousPages = v19;
         goto LABEL_62;
       }
       MiUnlockPage(v8, v10);
@@ -297,14 +296,14 @@ LABEL_67:
     ++v4;
     v8 += 48LL;
   }
-  ContiguousPages = v26;
+  ContiguousPages = v25;
 LABEL_72:
-  if ( v25 && stru_140E30028.Header.SignalState && ((unsigned __int8)MiFlags & 0x30u) >= 0x20 )
+  if ( v24 && stru_140E30028.Header.SignalState && ((unsigned __int8)MiFlags & 0x30u) >= 0x20 )
   {
     ZwUpdateWnfStateData(&WNF_MM_BAD_MEMORY_PENDING_REMOVAL, 0LL, 0, 0LL, 0LL, 0, 0);
   }
-  *v29 = (v28 + v4 - v5) << 12;
-  if ( v28 == 1 )
+  *v28 = (v27 + v4 - v5) << 12;
+  if ( v27 == 1 )
   {
     return v7;
   }

@@ -12,94 +12,85 @@
  *     zzzUpdateCursorImage
  */
 
-void __fastcall OnHideAppStartCursor(__int64 a1, int a2, __int64 a3)
+void __fastcall OnHideAppStartCursor(__int64 a1, __int64 a2)
 {
-  ULONG64 v3; // rdi
-  struct tagTHREADINFO *v4; // rbx
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  int v11; // edx
-  int v12; // ecx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  int v15; // edx
-  int v16; // ecx
-  __int64 v17; // r8
-  unsigned int v18; // edx
-  __int64 *v19; // rcx
-  __int64 v20; // r8
-  int v21; // edx
-  __int64 v22; // rax
-  int v23; // esi
-  int v24; // ecx
-  __int64 v25; // rbx
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  _BYTE v30[8]; // [rsp+30h] [rbp-18h] BYREF
-  __int64 v31; // [rsp+38h] [rbp-10h]
+  ULONG64 v2; // rdi
+  struct tagTHREADINFO *v3; // rbx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rdx
+  __int64 *v12; // rcx
+  __int64 v13; // rdx
+  __int64 v14; // rax
+  int v15; // esi
+  __int64 v16; // rcx
+  __int64 v17; // rbx
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  _BYTE v20[8]; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v21; // [rsp+38h] [rbp-10h]
 
-  v3 = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
-  if ( (unsigned int)v3 >= *(_DWORD *)(W32GetUserSessionState(4, a2, a3) + 37416) )
+  v2 = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
+  if ( (unsigned int)v2 >= *(_DWORD *)(W32GetUserSessionState(0xFFFFF78000000004uLL, a2) + 37416) )
   {
-    v4 = PtiCurrent();
-    if ( v4 != *(struct tagTHREADINFO **)(W32GetUserSessionState(v6, v5, v7) + 19840) )
+    v3 = PtiCurrent();
+    if ( v3 != *(struct tagTHREADINFO **)(W32GetUserSessionState(v5, v4) + 19840) )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2688);
     }
-    v30[0] = 0;
-    v31 = 0LL;
-    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v30, v8, v9, v10);
+    v20[0] = 0;
+    v21 = 0LL;
+    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v20, v6);
     if ( (unsigned int)Feature_StartGlassModern__private_IsEnabledDeviceUsageNoInline() )
     {
-      *(_DWORD *)(W32GetUserSessionState(v12, v11, v13) + 37416) = 0;
-      v19 = (__int64 *)(W32GetUserSessionState(v16, v15, v17) + 37400);
+      *(_DWORD *)(W32GetUserSessionState(v8, v7) + 37416) = 0;
+      v12 = (__int64 *)(W32GetUserSessionState(v10, v9) + 37400);
       while ( 1 )
       {
-        v25 = *v19;
-        if ( !*v19 )
+        v17 = *v12;
+        if ( !*v12 )
         {
           break;
         }
-        v21 = *(_DWORD *)(v25 + 12);
-        if ( (v21 & 4) == 0 )
+        v13 = *(unsigned int *)(v17 + 12);
+        if ( (v13 & 4) == 0 )
         {
           KeBugCheckEx(0x164u, 0x12uLL, 0LL, 0LL, 0LL);
         }
-        if ( (int)v3 - *(_DWORD *)(v25 + 24) <= 0 )
+        if ( (int)v2 - *(_DWORD *)(v17 + 24) <= 0 )
         {
-          v24 = *(_DWORD *)(W32GetUserSessionState((_DWORD)v19, v21, v20) + 37416);
-          if ( *(_DWORD *)(v25 + 24) - v24 > 0 )
+          v16 = *(unsigned int *)(W32GetUserSessionState(v12, v13) + 37416);
+          if ( *(_DWORD *)(v17 + 24) - (int)v16 > 0 )
           {
-            v23 = *(_DWORD *)(v25 + 24);
-            *(_DWORD *)(W32GetUserSessionState(v24, v18, v20) + 37416) = v23;
+            v15 = *(_DWORD *)(v17 + 24);
+            *(_DWORD *)(W32GetUserSessionState(v16, v11) + 37416) = v15;
           }
-          v19 = (__int64 *)(v25 + 32);
+          v12 = (__int64 *)(v17 + 32);
         }
         else
         {
-          v22 = *(_QWORD *)(v25 + 32);
-          v18 = v21 & 0xFFFFFFFB;
-          *(_DWORD *)(v25 + 12) = v18;
-          *v19 = v22;
-          *(_QWORD *)(v25 + 32) = 0LL;
+          v14 = *(_QWORD *)(v17 + 32);
+          v11 = (unsigned int)v13 & 0xFFFFFFFB;
+          *(_DWORD *)(v17 + 12) = v11;
+          *v12 = v14;
+          *(_QWORD *)(v17 + 32) = 0LL;
         }
       }
-      if ( (int)v3 - *(_DWORD *)(W32GetUserSessionState((_DWORD)v19, v18, v20) + 37416) >= 0 )
+      if ( (int)v2 - *(_DWORD *)(W32GetUserSessionState(v12, v11) + 37416) >= 0 )
       {
-        *(_DWORD *)(W32GetUserSessionState(v27, v26, v28) + 37416) = 0;
+        *(_DWORD *)(W32GetUserSessionState(v19, v18) + 37416) = 0;
       }
-      zzzUpdateCursorImage(v27, v26, v28, v29);
+      zzzUpdateCursorImage(v19, v18);
     }
     else
     {
-      zzzCalcStartCursorHide(0LL, 0LL, v13, v14);
+      zzzCalcStartCursorHide(0LL, 0LL);
     }
-    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v30);
+    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v20);
   }
 }

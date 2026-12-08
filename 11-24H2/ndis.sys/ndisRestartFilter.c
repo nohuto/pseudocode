@@ -28,7 +28,7 @@ void __fastcall ndisRestartFilter(
   __int64 v6; // rdx
   __int64 v7; // r8
   void *BindContext; // r14
-  unsigned int restarted; // esi
+  int restarted; // esi
   __int64 v10; // r8
   struct _NDIS_MINIPORT_BLOCK *v11; // rdx
   int MessageGuid; // [rsp+20h] [rbp-108h]
@@ -64,7 +64,7 @@ void __fastcall ndisRestartFilter(
   }
   if ( restarted )
   {
-    NdisTraceLoggingRareFilterPath(*((_QWORD *)BindContext + 2), 3LL, restarted);
+    NdisTraceLoggingRareFilterPath(*((_QWORD *)BindContext + 2), 3LL);
     KeEnterCriticalRegion();
     ExAcquirePushLockExclusiveEx((PULONG_PTR)&a1->BindEngine.m_lock, 0);
     this->BindState.m_LastErrorCode = restarted;

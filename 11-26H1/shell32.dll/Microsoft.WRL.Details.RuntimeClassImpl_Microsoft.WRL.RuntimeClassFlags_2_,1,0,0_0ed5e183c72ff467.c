@@ -13,7 +13,7 @@
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,Microsoft::WRL::ChainInterfaces<IContextMenu3,IContextMenu2,IContextMenu,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IShellExtInit,IFileOperationProgressSink>::QueryInterface(
         __int64 a1,
         _DWORD *a2,
-        __int64 *a3)
+        _QWORD *a3)
 {
   int CanCastTo; // ebx
 
@@ -40,7 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   if ( CanCastTo >= 0 )
   {
 LABEL_4:
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)*a3 + 8LL))(*a3);
+    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
   }
   return (unsigned int)CanCastTo;
 }

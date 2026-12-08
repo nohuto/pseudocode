@@ -59,8 +59,7 @@ void __fastcall CControlCenterExperienceManager::ShowRequested__ResumeCoro_1(cha
   __int64 v20; // rbx
   int v21; // eax
   int v22; // edx
-  __int64 v23; // rdx
-  int v24; // [rsp+20h] [rbp-D8h]
+  int v23; // [rsp+20h] [rbp-D8h]
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+0h]
 
   try
@@ -84,7 +83,7 @@ void __fastcall CControlCenterExperienceManager::ShowRequested__ResumeCoro_1(cha
                (__int64)(a1 + 40),
                (__int64 *)(v2 + 736));
         *((_QWORD *)a1 + 4) = v4;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v4) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -187,15 +186,12 @@ LABEL_6:
             1071LL,
             (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp",
             (const char *)(unsigned int)v21,
-            v24);
+            v23);
         }
         wil::ActivityBase<ControlCenterLogging,1,70368744177664,5,50331648,_TlgReflectorTag_Param0IsProviderType>::Stop(
           (__int64 *)a1 + 32,
           v22);
-        LOBYTE(v23) = 1;
-        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (_QWORD *)(*((_QWORD *)a1 + 74) + 624LL),
-          v23);
+        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result((_QWORD *)(*((_QWORD *)a1 + 74) + 624LL));
         winrt::impl::consume_Windows_Foundation_IDeferral<winrt::Windows::Foundation::IDeferral>::Complete((_QWORD *)a1 + 2);
         ControlCenterUITelemetry::ControlCenterTelemetry::LaunchControlCenterV1::~LaunchControlCenterV1((volatile signed __int32 **)a1 + 32);
         tip::test_watcher<_tip_DiscoverabilityManagerTipTest>::~test_watcher<_tip_DiscoverabilityManagerTipTest>((__int64)(a1 + 176));

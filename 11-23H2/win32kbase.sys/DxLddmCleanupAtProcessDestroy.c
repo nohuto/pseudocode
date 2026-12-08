@@ -42,7 +42,7 @@ void __fastcall DxLddmCleanupAtProcessDestroy(int a1)
       v10 = v2;
       if ( v3 == 1 && (unsigned int)PDEVOBJ::bRenderLddmDriver((PDEVOBJ *)&v10) )
       {
-        GreLockVisRgn((__int64)v2);
+        GreLockVisRgn();
         GreLockSprite((__int64)v2);
         GreLockDisplayDevice((__int64)v2);
         DxLddmPrimaryLockProcessDestroy(v2, a1, &v11);
@@ -59,7 +59,7 @@ void __fastcall DxLddmCleanupAtProcessDestroy(int a1)
         }
         GreUnlockDisplayDevice((__int64)v2);
         GreUnlockSprite((__int64)v2);
-        GreUnlockVisRgn((__int64)v2);
+        GreUnlockVisRgn();
       }
       v2 = hdevEnumerate<1>((struct PDEV **)v2);
     }

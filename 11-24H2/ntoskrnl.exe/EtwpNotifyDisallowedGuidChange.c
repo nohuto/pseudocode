@@ -72,7 +72,7 @@ _QWORD *__fastcall EtwpNotifyDisallowedGuidChange(_DWORD *a1, __int64 a2, int a3
     CurrentThread = KeGetCurrentThread();
     v9 = result + 83;
     --CurrentThread->KernelApcDisable;
-    v10 = KeAbPreAcquire((__int64)(result + 83), 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)(result + 83), 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
     {
@@ -203,7 +203,7 @@ _QWORD *__fastcall EtwpNotifyDisallowedGuidChange(_DWORD *a1, __int64 a2, int a3
           v44 = v14;
           v16 = v14;
           --v33->KernelApcDisable;
-          v34 = KeAbPreAcquire((__int64)(v14 + 83), 0LL, 0LL);
+          v34 = KeAbPreAcquire((__int64)(v14 + 83), 0LL);
           v35 = v34;
           if ( _interlockedbittestandset64((volatile signed __int32 *)v14 + 166, 0LL) )
           {

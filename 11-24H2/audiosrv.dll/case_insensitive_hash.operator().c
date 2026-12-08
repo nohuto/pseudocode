@@ -20,76 +20,70 @@ __int64 __fastcall case_insensitive_hash::operator()(__int64 a1, __int64 a2)
   unsigned __int64 v3; // r8
   char *v4; // rdi
   bool v5; // al
-  __int64 v6; // rdx
-  __int128 *v7; // rcx
-  __int64 v8; // r8
-  unsigned __int16 *v9; // rsi
-  char *v10; // rbx
-  signed __int64 v11; // rdi
-  bool v12; // al
-  char *v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  char *v16; // r9
-  __int64 v17; // rbx
-  unsigned __int64 v18; // r10
+  __int128 *v6; // rcx
+  unsigned __int16 *v7; // rsi
+  char *v8; // rbx
+  signed __int64 v9; // rdi
+  bool v10; // al
+  char *v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // r8
+  char *v14; // r9
+  __int64 v15; // rbx
+  unsigned __int64 v16; // r10
   unsigned __int64 i; // r8
-  __int128 v21; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v22; // [rsp+30h] [rbp-20h]
+  __int128 v19; // [rsp+20h] [rbp-30h] BYREF
+  __int128 v20; // [rsp+30h] [rbp-20h]
 
-  v21 = 0LL;
-  v22 = 0LL;
-  if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a2, a2, *(_QWORD *)(a2 + 16)) )
+  v19 = 0LL;
+  v20 = 0LL;
+  if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a2) )
   {
     v2 = *(_OWORD **)v2;
   }
-  std::wstring::_Construct<2,unsigned short const *>(&v21, v2, v3);
-  v4 = (char *)&v21;
-  v5 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v21);
-  v6 = v21;
+  std::wstring::_Construct<2,unsigned short const *>(&v19, v2, v3);
+  v4 = (char *)&v19;
+  v5 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v19);
   if ( v5 )
   {
-    v7 = (__int128 *)v21;
-    v4 = (char *)v21;
+    v6 = (__int128 *)v19;
+    v4 = (char *)v19;
   }
   else
   {
-    v7 = &v21;
+    v6 = &v19;
   }
-  v8 = v22;
-  v9 = (unsigned __int16 *)v7 + v22;
-  v10 = (char *)&v21;
+  v7 = (unsigned __int16 *)v6 + v20;
+  v8 = (char *)&v19;
   if ( v5 )
   {
-    v10 = (char *)v21;
+    v8 = (char *)v19;
   }
-  if ( v10 != (char *)v9 )
+  if ( v8 != (char *)v7 )
   {
-    v11 = v4 - v10;
+    v9 = v4 - v8;
     do
     {
-      *(_WORD *)&v10[v11] = _o_towlower(*(unsigned __int16 *)v10);
-      v10 += 2;
+      *(_WORD *)&v8[v9] = _o_towlower(*(unsigned __int16 *)v8);
+      v8 += 2;
     }
-    while ( v10 != (char *)v9 );
-    v8 = v22;
-    v6 = v21;
+    while ( v8 != (char *)v7 );
   }
-  v12 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v21, v6, v8, &v21);
-  if ( v12 )
+  v10 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v19);
+  if ( v10 )
   {
-    v16 = v13;
+    v14 = v11;
   }
-  v17 = 0xCBF29CE484222325uLL;
-  v18 = 2 * v15;
-  for ( i = 0LL; i < v18; ++i )
+  v15 = 0xCBF29CE484222325uLL;
+  v16 = 2 * v13;
+  for ( i = 0LL; i < v16; ++i )
   {
-    v14 = (unsigned __int8)v16[i];
-    v17 = 0x100000001B3LL * (v14 ^ v17);
+    v12 = (unsigned __int8)v14[i];
+    v15 = 0x100000001B3LL * (v12 ^ v15);
   }
-  if ( v12 )
+  if ( v10 )
   {
-    std::wstring::_Deallocate_for_capacity(v14, v13, *((__int64 *)&v22 + 1));
+    std::wstring::_Deallocate_for_capacity(v12, v11, *((__int64 *)&v20 + 1));
   }
-  return v17;
+  return v15;
 }

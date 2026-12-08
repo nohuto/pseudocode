@@ -79,7 +79,7 @@ LABEL_7:
     v22 = (unsigned __int8)*a2;
     if ( (char *)v21 == (char *)IppAddUdpEspHeader )
     {
-      v23 = IppAddUdpEspHeader(a5, a9, (__int64)NetBuffer, v22, a4);
+      v23 = IppAddUdpEspHeader(a5, a9, (__int64)NetBuffer);
     }
     else if ( (char *)v21 == (char *)IppAddEspHeader )
     {

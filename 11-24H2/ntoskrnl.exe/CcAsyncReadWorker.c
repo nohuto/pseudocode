@@ -137,7 +137,7 @@ LABEL_7:
   {
     v6 = 0;
 LABEL_25:
-    v20 = KeAbPreAcquire((__int64)v12, 0LL, 0LL);
+    v20 = KeAbPreAcquire((__int64)v12, 0LL);
     v22 = v20;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
     {
@@ -173,7 +173,7 @@ LABEL_25:
         KeAbPostRelease((ULONG_PTR)v12);
         v2 = v53;
         CcShouldSpinAsyncReadWorkerThread(v53, (_QWORD *)v4, &BugCheckParameter2, v54);
-        v41 = KeAbPreAcquire((__int64)v12, 0LL, 0LL);
+        v41 = KeAbPreAcquire((__int64)v12, 0LL);
         v42 = v41;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
         {
@@ -259,7 +259,7 @@ LABEL_55:
         CcPostWorkQueueAsyncRead((_SLIST_ENTRY *)NextWorkQueueEntry, 0LL);
       }
 LABEL_39:
-      v33 = KeAbPreAcquire((__int64)v12, 0LL, 0LL);
+      v33 = KeAbPreAcquire((__int64)v12, 0LL);
       v34 = v33;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
       {

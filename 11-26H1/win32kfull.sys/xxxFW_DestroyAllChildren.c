@@ -63,7 +63,7 @@ void __fastcall xxxFW_DestroyAllChildren(struct tagWND *a1)
     }
     else
     {
-      PostEventMessageEx((struct tagTHREADINFO *)v8, v8[58], 8LL, 0LL, 0, *(_QWORD *)v5, 0LL, 0LL);
+      PostEventMessageEx((struct tagTHREADINFO *)v8, v8[58], 8u, 0LL, 0, *(_QWORD *)v5, 0LL, 0LL);
     }
     Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, v9);
   }

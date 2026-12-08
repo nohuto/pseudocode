@@ -40,7 +40,7 @@ char __fastcall tson::input_archive::process<tson::nvp<bool &>,tson::nvp<std::ws
     goto LABEL_6;
   }
   LOBYTE(v15) = 10;
-  tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v15, 2147944029LL);
+  tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v15);
   v16 = *(_QWORD *)this;
   v17 = *(char **)(*(_QWORD *)this + 8LL);
   if ( (unsigned __int64)v17 < *(_QWORD *)(*(_QWORD *)this + 16LL) )

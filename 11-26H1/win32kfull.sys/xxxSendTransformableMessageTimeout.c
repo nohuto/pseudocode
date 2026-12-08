@@ -94,49 +94,40 @@ unsigned __int64 __fastcall xxxSendTransformableMessageTimeout(
   _SLIST_HEADER *v18; // rax
   __int64 v19; // rdx
   __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
   __int64 UserSessionState; // rbx
+  __int64 v22; // rdx
+  __int64 v23; // rcx
   __int64 v24; // rdx
   __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // r8
-  __int64 v31; // r9
-  unsigned __int64 *v32; // rax
-  unsigned int v33; // eax
-  int v34; // ecx
-  __int64 v35; // rdx
-  __int64 v36; // r8
-  __int64 v37; // r9
-  __int64 v38; // rdx
-  unsigned __int64 v39; // rsi
+  unsigned __int64 *v26; // rax
+  unsigned int v27; // eax
+  int v28; // ecx
+  __int64 v29; // rdx
+  unsigned __int64 v30; // rsi
   size_t BugCheckParameter4; // [rsp+20h] [rbp-128h]
-  char v41[8]; // [rsp+50h] [rbp-F8h] BYREF
-  struct tagTHREADINFO *v42; // [rsp+58h] [rbp-F0h]
-  unsigned __int64 v43; // [rsp+60h] [rbp-E8h]
+  char v32[8]; // [rsp+50h] [rbp-F8h] BYREF
+  struct tagTHREADINFO *v33; // [rsp+58h] [rbp-F0h]
+  unsigned __int64 v34; // [rsp+60h] [rbp-E8h]
   unsigned __int64 LowLimit; // [rsp+68h] [rbp-E0h] BYREF
   unsigned __int64 Region; // [rsp+70h] [rbp-D8h]
-  __int64 v46[2]; // [rsp+78h] [rbp-D0h] BYREF
-  __int128 v47; // [rsp+88h] [rbp-C0h]
-  __int128 v48; // [rsp+98h] [rbp-B0h]
+  __int64 v37[2]; // [rsp+78h] [rbp-D0h] BYREF
+  __int128 v38; // [rsp+88h] [rbp-C0h]
+  __int128 v39; // [rsp+98h] [rbp-B0h]
   unsigned __int64 HighLimit; // [rsp+A8h] [rbp-A0h] BYREF
-  int v50; // [rsp+B0h] [rbp-98h]
-  _QWORD v51[2]; // [rsp+B8h] [rbp-90h] BYREF
-  _BYTE v52[56]; // [rsp+C8h] [rbp-80h] BYREF
+  int v41; // [rsp+B0h] [rbp-98h]
+  _QWORD v42[2]; // [rsp+B8h] [rbp-90h] BYREF
+  _BYTE v43[56]; // [rsp+C8h] [rbp-80h] BYREF
 
-  v43 = a3;
+  v34 = a3;
   v10 = a2;
   v12 = a7;
-  v51[1] = a1;
+  v42[1] = a1;
   v13 = 0LL;
   LowLimit = 0LL;
-  v51[0] = 0LL;
-  *(_OWORD *)v46 = 0LL;
-  v47 = 0LL;
-  v48 = 0LL;
+  v42[0] = 0LL;
+  *(_OWORD *)v37 = 0LL;
+  v38 = 0LL;
+  v39 = 0LL;
   if ( a7 )
   {
     *a7 = 0LL;
@@ -150,32 +141,32 @@ unsigned __int64 __fastcall xxxSendTransformableMessageTimeout(
     {
       v18 = *a1;
     }
-    HIDWORD(v42) = HIDWORD(v18);
-    LODWORD(v42) = (unsigned __int16)v18;
-    v50 = (unsigned __int16)v18;
+    HIDWORD(v33) = HIDWORD(v18);
+    LODWORD(v33) = (unsigned __int16)v18;
+    v41 = (unsigned __int16)v18;
     Region = (unsigned __int16)v18;
-    v20 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 21040);
-    if ( (unsigned __int64)(unsigned __int16)v42 >= *(_QWORD *)(v20 + 8)
-      || (UserSessionState = W32GetUserSessionState(v20, v19, v21, v22),
+    v20 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040);
+    if ( (unsigned __int64)(unsigned __int16)v33 >= *(_QWORD *)(v20 + 8)
+      || (UserSessionState = W32GetUserSessionState(v20, v19),
           v17 = *(_QWORD *)(UserSessionState + 21056)
-              + (unsigned int)(*(_DWORD *)(W32GetUserSessionState(v25, v24, v26, v27) + 21064) * (_DWORD)v42),
-          *(_SLIST_HEADER ***)(*(_QWORD *)(W32GetUserSessionState(v29, v28, v30, v31) + 21000) + 40 * Region) != a1)
+              + (unsigned int)(*(_DWORD *)(W32GetUserSessionState(v23, v22) + 21064) * (_DWORD)v33),
+          *(_SLIST_HEADER ***)(*(_QWORD *)(W32GetUserSessionState(v25, v24) + 21000) + 40 * Region) != a1)
       || *(_BYTE *)(v17 + 24) != 1 )
     {
       KeBugCheckEx(0x197u, 1uLL, (ULONG_PTR)a1, v17, 1uLL);
     }
     if ( v10 - 992 > 8 )
     {
-      if ( IsMiPPointerMessage(v10, v43) && !IsMiPEnabledForWindow((__int64)a1) )
+      if ( IsMiPPointerMessage(v10, v34) && !IsMiPEnabledForWindow((__int64)a1) )
       {
-        LODWORD(v42) = 0x20000;
+        LODWORD(v33) = 0x20000;
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1604);
         return 0LL;
       }
     }
     else
     {
-      if ( !(unsigned int)xxxDDETrackSendHook((struct tagWND *)a1, v10, v43, (__int64)a4) )
+      if ( !(unsigned int)xxxDDETrackSendHook((struct tagWND *)a1, v10, v34, (__int64)a4) )
       {
         return 0LL;
       }
@@ -183,35 +174,35 @@ unsigned __int64 __fastcall xxxSendTransformableMessageTimeout(
       {
         a5 |= 2u;
         a6 = guDdeSendTimeout;
-        v32 = v51;
+        v26 = v42;
         if ( a7 )
         {
-          v32 = a7;
+          v26 = a7;
         }
-        v12 = v32;
+        v12 = v26;
       }
-      v33 = (unsigned int)ValidateDDEConvPair(v43, (struct tagWND *)a1);
-      v34 = 1;
-      if ( !v33 )
+      v27 = (unsigned int)ValidateDDEConvPair(v34, (struct tagWND *)a1);
+      v28 = 1;
+      if ( !v27 )
       {
-        v34 = a8;
+        v28 = a8;
       }
-      a8 = v34;
+      a8 = v28;
     }
-    v42 = PtiCurrent();
-    if ( v42 == (struct tagTHREADINFO *)a1[2] )
+    v33 = PtiCurrent();
+    if ( v33 == (struct tagTHREADINFO *)a1[2] )
     {
-      SharedUserCritOnly::DomainShared<DLT_HOOK>::DomainExclusive<>::ObjectLock<>::ObjectLock<>((__int64)v52);
-      if ( ShouldCallWndProcHook(v42, 32, v10, (struct tagWND *)a1) )
+      SharedUserCritOnly::DomainShared<DLT_HOOK>::DomainExclusive<>::ObjectLock<>::ObjectLock<>((__int64)v43);
+      if ( ShouldCallWndProcHook(v33, 32, v10, (struct tagWND *)a1) )
       {
-        *((_QWORD *)&v47 + 1) = *a1;
-        LODWORD(v47) = v10;
-        v46[1] = v43;
-        v46[0] = (__int64)a4;
-        *(_QWORD *)&v48 = 0LL;
-        xxxCallHook(0LL, 0LL, (__int64)v46, 4LL);
+        *((_QWORD *)&v38 + 1) = *a1;
+        LODWORD(v38) = v10;
+        v37[1] = v34;
+        v37[0] = (__int64)a4;
+        *(_QWORD *)&v39 = 0LL;
+        xxxCallHook(0LL, 0LL, (__int64)v37, 4);
       }
-      SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v52);
+      SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v43);
       FreeDelayedHooks();
       if ( (*((_BYTE *)&a1[5][1].HeaderX64 + 2) & 4) != 0 )
       {
@@ -227,43 +218,41 @@ unsigned __int64 __fastcall xxxSendTransformableMessageTimeout(
         {
           return 0LL;
         }
-        xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired::xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired(
-          (xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired *)v41,
-          v38);
-        v39 = ((__int64 (__fastcall *)(_SLIST_HEADER **, _QWORD, unsigned __int64, void **))(&gServerHandlers)[Region])(
+        xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired::xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired((xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired *)v32);
+        v30 = ((__int64 (__fastcall *)(_SLIST_HEADER **, _QWORD, unsigned __int64, void **))(&gServerHandlers)[Region])(
                 a1,
                 v10,
-                v43,
+                v34,
                 a4);
-        LowLimit = v39;
-        xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired::~xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired((xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired *)v41);
+        LowLimit = v30;
+        xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired::~xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired((xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired *)v32);
         if ( !v12 )
         {
-          return v39;
+          return v30;
         }
       }
       else
       {
-        xxxSendMessageToClient((struct tagWND *)a1, v10, v43, (__int64)a4, 0LL, 0, (__int64 *)&LowLimit);
-        SharedUserCritOnly::DomainShared<DLT_HOOK>::DomainExclusive<>::ObjectLock<>::ObjectLock<>((__int64)v52);
-        if ( ShouldCallWndProcHook(v42, 0x2000, v10, (struct tagWND *)a1) )
+        xxxSendMessageToClient((struct tagWND *)a1, v10, v34, (__int64)a4, 0LL, 0, (__int64 *)&LowLimit);
+        SharedUserCritOnly::DomainShared<DLT_HOOK>::DomainExclusive<>::ObjectLock<>::ObjectLock<>((__int64)v43);
+        if ( ShouldCallWndProcHook(v33, 0x2000, v10, (struct tagWND *)a1) )
         {
-          v48 = (unsigned __int64)*a1;
-          DWORD2(v47) = v10;
-          *(_QWORD *)&v47 = v43;
-          v46[1] = (__int64)a4;
-          v46[0] = LowLimit;
-          xxxCallHook(0LL, 0LL, (__int64)v46, 12LL);
+          v39 = (unsigned __int64)*a1;
+          DWORD2(v38) = v10;
+          *(_QWORD *)&v38 = v34;
+          v37[1] = (__int64)a4;
+          v37[0] = LowLimit;
+          xxxCallHook(0LL, 0LL, (__int64)v37, 12);
         }
-        SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v52);
+        SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v43);
         FreeDelayedHooks();
         if ( v10 == 576 )
         {
-          FreeTouchInputInfo((int)a4, 1LL);
+          FreeTouchInputInfo((int)a4);
         }
         else if ( v10 == 281 )
         {
-          FreeGestureInfo((int)a4, 1LL);
+          FreeGestureInfo((int)a4);
         }
         if ( !v12 )
         {
@@ -275,21 +264,21 @@ unsigned __int64 __fastcall xxxSendTransformableMessageTimeout(
     }
     if ( (*(_BYTE *)(_HMPheFromObject((__int64)a1) + 25) & 1) != 0 )
     {
-      return xxxDefWindowProc((HWND)a1, v10, (HWND)v43, (unsigned __int64)a4);
+      return xxxDefWindowProc((HWND)a1, v10, (HWND)v34, (unsigned __int64)a4);
     }
     if ( !v12 )
     {
       goto LABEL_33;
     }
-    if ( (a5 & 2) == 0 || !IsThreadHung((const struct tagTHREADINFO *)a1[2], v35, v36, v37) )
+    if ( (a5 & 2) == 0 || !IsThreadHung((const struct tagTHREADINFO *)a1[2], v29) )
     {
-      LODWORD(v46[0]) = 2;
-      *(_QWORD *)&v48 = __PAIR64__(a6, a5);
-      *((_QWORD *)&v48 + 1) = v12;
-      v13 = v46;
+      LODWORD(v37[0]) = 2;
+      *(_QWORD *)&v39 = __PAIR64__(a6, a5);
+      *((_QWORD *)&v39 + 1) = v12;
+      v13 = v37;
 LABEL_33:
       LODWORD(BugCheckParameter4) = 1;
-      return xxxInterSendMsgEx(a1, v10, v43, a4, BugCheckParameter4, a1[2], (__int64)v13, a8, a9);
+      return xxxInterSendMsgEx(a1, v10, v34, a4, BugCheckParameter4, a1[2], (__int64)v13, a8, a9);
     }
     return 0LL;
   }
@@ -298,9 +287,9 @@ LABEL_33:
   if ( a7 )
   {
     v15 = 4;
-    v46[0] = __PAIR64__(a6, a5);
-    v46[1] = (__int64)a7;
-    v14 = v46;
+    v37[0] = __PAIR64__(a6, a5);
+    v37[1] = (__int64)a7;
+    v14 = v37;
   }
   return (int)xxxBroadcastMessageEx(0LL, a2, a3, (ULONG_PTR *)a4, v15, (union tagBROADCASTMSG *)v14, a8, 0);
 }

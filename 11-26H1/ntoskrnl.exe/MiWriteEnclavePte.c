@@ -28,8 +28,6 @@ __int64 __fastcall MiWriteEnclavePte(ULONG_PTR BugCheckParameter4, __int64 a2, _
   unsigned int v16; // r8d
   __int64 result; // rax
   __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // [rsp+50h] [rbp+8h] BYREF
 
   CurrentThread = KeGetCurrentThread();
   p_Blink = (__int64)&CurrentThread->ApcState.Process[2].ReadyListHead.Blink;
@@ -52,20 +50,17 @@ __int64 __fastcall MiWriteEnclavePte(ULONG_PTR BugCheckParameter4, __int64 a2, _
     v13 = *(_QWORD *)BugCheckParameter4;
     if ( BugCheckParameter4 < 0xFFFFF6FB7DBED000uLL || BugCheckParameter4 > 0xFFFFF6FB7DBED7F8uLL )
     {
-      v20 = a2;
       v14 = 0;
     }
     else
     {
       MiReadPteShadow(BugCheckParameter4, *(_QWORD *)BugCheckParameter4);
-      v20 = a2;
-      v14 = MiSanitizeShadowPxe(v19, (__int64)&v20);
-      a2 = v20;
+      v14 = MiSanitizeShadowPxe();
     }
     *(_QWORD *)BugCheckParameter4 = a2;
     if ( v14 )
     {
-      MiWritePteShadow(BugCheckParameter4, a2);
+      MiWritePteShadow(BugCheckParameter4);
     }
     v15 = 1LL;
     if ( v13 )

@@ -22,7 +22,7 @@ void __fastcall PsDeleteVsmEnclave(__int64 a1, _QWORD *a2)
   if ( !*((_BYTE *)a2 + 76) )
   {
     v4 = (unsigned __int64 *)(a1 + 1624);
-    v5 = KeAbPreAcquire(a1 + 1624, 0LL, 0LL);
+    v5 = KeAbPreAcquire(a1 + 1624, 0LL);
     v6 = v5;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
     {

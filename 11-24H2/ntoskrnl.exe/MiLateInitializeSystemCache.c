@@ -23,7 +23,7 @@ __int64 __fastcall MiLateInitializeSystemCache(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   v2 = (unsigned __int64 *)(a1 + 2416);
   --CurrentThread->SpecialApcDisable;
-  v4 = KeAbPreAcquire(a1 + 2416, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a1 + 2416, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

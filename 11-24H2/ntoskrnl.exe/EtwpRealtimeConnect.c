@@ -201,7 +201,7 @@ LABEL_22:
               if ( inserted >= 0 )
               {
                 v27 = (signed __int64 *)(v14 + 172);
-                v28 = KeAbPreAcquire((__int64)(v14 + 172), 0LL, 0LL);
+                v28 = KeAbPreAcquire((__int64)(v14 + 172), 0LL);
                 v29 = v28;
                 if ( _interlockedbittestandset64((volatile signed __int32 *)v14 + 172, 0LL) )
                 {

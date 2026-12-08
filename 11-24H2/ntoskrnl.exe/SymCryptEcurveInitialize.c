@@ -61,7 +61,7 @@ __int64 __fastcall SymCryptEcurveInitialize(_DWORD *a1, __int64 a2, int *a3, _DW
   _BYTE *v38; // rax
   __int64 v39; // rbx
   __int64 v40; // rax
-  unsigned int *v41; // rbx
+  unsigned int *v41; // rax
   __int64 *v42; // rcx
   int v43; // eax
   unsigned int v44; // edx
@@ -221,7 +221,7 @@ __int64 __fastcall SymCryptEcurveInitialize(_DWORD *a1, __int64 a2, int *a3, _DW
   v38 = (_BYTE *)SymCryptEcpointCreate(v34, (unsigned int)a3[6], v9);
   *(_QWORD *)(v9 + 648) = v38;
   if ( !v38
-    || (unsigned int)SymCryptEcpointSetValue(v9, v23, (unsigned int)(2 * a1[3]), 2, 2, v38, 1u, a5, (unsigned int)a3[9]) )
+    || (unsigned int)SymCryptEcpointSetValue(v9, v23, (unsigned int)(2 * a1[3]), 2, 2, v38, 1, a5, (unsigned int)a3[9]) )
   {
     goto LABEL_45;
   }
@@ -255,13 +255,7 @@ __int64 __fastcall SymCryptEcurveInitialize(_DWORD *a1, __int64 a2, int *a3, _DW
       v41,
       (__int64)a5 + (unsigned int)a3[5],
       (unsigned int)(a3[9] - a3[5]));
-    SymCryptModAdd(
-      *(_DWORD **)(v9 + 616),
-      *(_QWORD *)(v9 + 632),
-      (__int64)v41,
-      *(_QWORD *)(v9 + 632),
-      (__int64)a5 + (unsigned int)a3[5],
-      (unsigned int)(a3[9] - a3[5]));
+    SymCryptModAdd(*(_DWORD **)(v9 + 616), *(_QWORD *)(v9 + 632));
     SymCryptModDivPow2(
       *(_QWORD *)(v9 + 616),
       *(_DWORD **)(v9 + 632),

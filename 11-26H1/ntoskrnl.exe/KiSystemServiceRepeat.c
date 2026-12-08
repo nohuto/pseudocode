@@ -17,8 +17,6 @@ void __fastcall KiSystemServiceRepeat(__int64 a1, __int64 a2, __int64 a3, __int6
   __int64 *v9; // r11
   bool v10; // zf
   _UNKNOWN *retaddr; // [rsp+0h] [rbp+0h]
-  __int64 v12; // [rsp+8h] [rbp+8h]
-  __int64 v13; // [rsp+10h] [rbp+10h]
 
   while ( 1 )
   {
@@ -41,8 +39,6 @@ void __fastcall KiSystemServiceRepeat(__int64 a1, __int64 a2, __int64 a3, __int6
       *(_QWORD *)(v6 - 96) = a4;
       v10 = (unsigned int)KiConvertToGuiThread() == 0;
       v4 = (unsigned int)retaddr;
-      a1 = v12;
-      a2 = v13;
       *(_QWORD *)(v5 + 144) = v6 - 128;
       a4 = *(_QWORD *)(v6 - 96);
       if ( v10 )
@@ -50,7 +46,7 @@ void __fastcall KiSystemServiceRepeat(__int64 a1, __int64 a2, __int64 a3, __int6
         continue;
       }
     }
-    KiSystemServiceExit(a1, a2);
+    KiSystemServiceExit();
     return;
   }
   if ( (_DWORD)v7 != 32 )

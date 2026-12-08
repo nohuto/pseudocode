@@ -19,7 +19,7 @@ __int64 __fastcall UpdateFrameControlMetricsSize(struct _tagOEMBITMAPSET *a1, un
   int v10; // eax
   int v11; // esi
   int v12; // ecx
-  int v13; // ebx
+  unsigned int v13; // ebx
   int v14; // ecx
   int v16; // esi
   int v17; // ecx

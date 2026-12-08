@@ -49,7 +49,7 @@ __int64 __fastcall CSlide::_SlideWindowVertically(
   v5 = *(_QWORD *)this;
   v30 = 0LL;
   v10 = (*(__int64 (__fastcall **)(CSlide *, _QWORD))(v5 + 112))(this, *((unsigned int *)a2 + 170));
-  v11 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v10, 0LL, 0LL, 0xFFFFFFFF, 1, &v30);
+  v11 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v10, 0LL, 0LL, -1, 1, &v30);
   v12 = v11;
   if ( v11 >= 0 )
   {

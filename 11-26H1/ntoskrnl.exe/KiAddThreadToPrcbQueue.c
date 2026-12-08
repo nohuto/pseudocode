@@ -67,10 +67,9 @@ int *__fastcall KiAddThreadToPrcbQueue(__int64 a1, __int64 a2, int a3, int a4, c
   bool v48; // bl
   _QWORD *v49; // rax
   _QWORD *v50; // rdx
-  __int64 v51; // rdx
-  __int64 v52; // rcx
-  __int128 v53; // [rsp+30h] [rbp-38h] BYREF
-  unsigned int v54; // [rsp+78h] [rbp+10h] BYREF
+  __int64 v51; // rcx
+  __int128 v52; // [rsp+30h] [rbp-38h] BYREF
+  unsigned int v53; // [rsp+78h] [rbp+10h] BYREF
 
   v7 = a3;
   if ( (*(_DWORD *)(a2 + 120) & 0x400000) != 0 )
@@ -119,25 +118,25 @@ int *__fastcall KiAddThreadToPrcbQueue(__int64 a1, __int64 a2, int a3, int a4, c
     {
       v15 = *(_QWORD *)(a1 + 36616);
       v16 = (_QWORD *)(v15 + 16 * (v7 + 4));
-      v53 = 0LL;
+      v52 = 0LL;
       if ( (KiVelocityFlags & 0x200000) != 0 )
       {
-        *((_QWORD *)&v53 + 1) = v15;
-        *(_QWORD *)&v53 = 0LL;
-        v17 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v15, (__int64)&v53);
+        *((_QWORD *)&v52 + 1) = v15;
+        *(_QWORD *)&v52 = 0LL;
+        v17 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v15, (__int64)&v52);
         if ( v17 )
         {
-          KxWaitForLockOwnerShip((__int64)&v53, v17);
+          KxWaitForLockOwnerShip((__int64)&v52, v17);
         }
       }
       else
       {
-        v54 = 0;
+        v53 = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)v15, 0LL) )
         {
           do
           {
-            KeYieldProcessorEx(&v54);
+            KeYieldProcessorEx(&v53);
           }
           while ( *(_QWORD *)v15 );
         }
@@ -240,23 +239,23 @@ LABEL_45:
         }
         if ( (KiVelocityFlags & 0x200000) != 0 )
         {
-          _m_prefetchw(&v53);
-          v44 = v53;
-          if ( (_QWORD)v53 )
+          _m_prefetchw(&v52);
+          v44 = v52;
+          if ( (_QWORD)v52 )
           {
             goto LABEL_70;
           }
           if ( (__int128 *)_InterlockedCompareExchange64(
-                             *((volatile signed __int64 **)&v53 + 1),
+                             *((volatile signed __int64 **)&v52 + 1),
                              0LL,
-                             (signed __int64)&v53) != &v53 )
+                             (signed __int64)&v52) != &v52 )
           {
-            v44 = KxWaitForLockChainValid((__int64 *)&v53);
+            v44 = KxWaitForLockChainValid((__int64 *)&v52);
 LABEL_70:
-            *(_QWORD *)&v53 = 0LL;
+            *(_QWORD *)&v52 = 0LL;
             v45 = (volatile __int64 *)(v44 + 8);
-            v46 = BYTE8(v53);
-            if ( ((v46 ^ (unsigned __int8)_InterlockedExchange64(v45, *((__int64 *)&v53 + 1))) & 4) != 0 )
+            v46 = BYTE8(v52);
+            if ( ((v46 ^ (unsigned __int8)_InterlockedExchange64(v45, *((__int64 *)&v52 + 1))) & 4) != 0 )
             {
               KeWakeAddressAll((unsigned __int64)v45);
             }
@@ -374,10 +373,9 @@ LABEL_15:
   ++*(_DWORD *)(v26 + 784);
   *(_QWORD *)(v26 + 792) += *(unsigned int *)(a2 + 1788);
   *(_QWORD *)(v26 + 1760) |= *(_QWORD *)(a2 + 1800);
-  v51 = *(unsigned __int8 *)(a2 + 1830) + 2LL * *(unsigned __int8 *)(a2 + 1828);
-  v52 = *(unsigned __int8 *)(a2 + 1829) + 8 * v51;
-  *(_QWORD *)(v26 + 8 * v52 + 864) += *(unsigned int *)(a2 + 1788);
-  KiScheduleSoftParkElectionIfNecessary(v26, v51);
+  v51 = *(unsigned __int8 *)(a2 + 1829) + 8 * (*(unsigned __int8 *)(a2 + 1830) + 2LL * *(unsigned __int8 *)(a2 + 1828));
+  *(_QWORD *)(v26 + 8 * v51 + 864) += *(unsigned int *)(a2 + 1788);
+  KiScheduleSoftParkElectionIfNecessary(v26);
   _InterlockedAnd64((volatile signed __int64 *)(v26 + 768), 0LL);
   if ( KiForceParkingConfiguration && (*(_BYTE *)(a1 + 35) & 0x20) != 0 && !KiIsThreadExemptFromForcePark(a2) )
   {

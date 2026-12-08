@@ -70,8 +70,7 @@ __int64 __fastcall VidMmPrepareDmaBuffer(
       ReferenceAllocationForSubmission(
         ***(_QWORD ***)(v12 + 8 * v10),
         *(_QWORD ***)(v12 + 8 * v10),
-        (*(_BYTE *)(v11 + 24 * v10 + 8) & 1) == 0,
-        3 * v10);
+        (*(_BYTE *)(v11 + 24 * v10 + 8) & 1) == 0);
       v21 = *(VIDMM_SEGMENT **)(v16 + 64);
       if ( v21 )
       {

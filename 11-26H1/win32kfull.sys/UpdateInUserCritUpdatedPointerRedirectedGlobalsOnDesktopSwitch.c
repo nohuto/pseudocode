@@ -6,78 +6,68 @@
  *     UpdatePointerRedirIsAlive
  */
 
-__int64 __fastcall UpdateInUserCritUpdatedPointerRedirectedGlobalsOnDesktopSwitch(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+__int64 __fastcall UpdateInUserCritUpdatedPointerRedirectedGlobalsOnDesktopSwitch(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  unsigned int v5; // edi
+  unsigned int v3; // edi
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 *v14; // rsi
-  __int64 v15; // rbx
-  __int64 v16; // rax
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // r9
+  __int64 *v8; // rsi
+  __int64 v9; // rbx
+  __int64 v10; // rax
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   __int64 result; // rax
-  __int64 v22; // rcx
-  int v23; // ebx
-  __int64 v24; // rcx
-  int v25; // ebx
+  __int64 v14; // rcx
+  int v15; // ebx
+  __int64 v16; // rcx
+  int v17; // ebx
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   UpdatePointerRedirIsAlive(*(_QWORD *)(*(_QWORD *)(UserSessionState + 20312) + 8LL));
-  v5 = 0;
-  v11 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v8, v9) + 20312);
-  v14 = (__int64 *)(*(_QWORD *)(v11 + 8) + 208LL);
+  v3 = 0;
+  v7 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 20312);
+  v8 = (__int64 *)(*(_QWORD *)(v7 + 8) + 208LL);
   do
   {
-    v15 = *v14;
-    v16 = W32GetUserSessionState(v11, v10, v12, v13);
-    if ( v5 )
+    v9 = *v8;
+    v10 = W32GetUserSessionState(v7, v6);
+    if ( v3 )
     {
-      if ( v15 )
+      if ( v9 )
       {
-        *(_DWORD *)(v16 + 336) = 1;
-        v24 = *(_QWORD *)(*(_QWORD *)(v15 + 16) + 456LL);
-        v25 = *(_DWORD *)(v24 + 56);
-        result = W32GetUserSessionState(v24, v17, v19, v20);
-        *(_DWORD *)(result + 340) = v25;
+        *(_DWORD *)(v10 + 336) = 1;
+        v16 = *(_QWORD *)(*(_QWORD *)(v9 + 16) + 456LL);
+        v17 = *(_DWORD *)(v16 + 56);
+        result = W32GetUserSessionState(v16, v11);
+        *(_DWORD *)(result + 340) = v17;
       }
       else
       {
-        *(_DWORD *)(v16 + 336) = 0;
-        result = W32GetUserSessionState(v18, v17, v19, v20);
+        *(_DWORD *)(v10 + 336) = 0;
+        result = W32GetUserSessionState(v12, v11);
         *(_DWORD *)(result + 340) = 0;
       }
     }
-    else if ( v15 )
+    else if ( v9 )
     {
-      *(_DWORD *)(v16 + 328) = 1;
-      v22 = *(_QWORD *)(*(_QWORD *)(v15 + 16) + 456LL);
-      v23 = *(_DWORD *)(v22 + 56);
-      result = W32GetUserSessionState(v22, v17, v19, v20);
-      *(_DWORD *)(result + 332) = v23;
+      *(_DWORD *)(v10 + 328) = 1;
+      v14 = *(_QWORD *)(*(_QWORD *)(v9 + 16) + 456LL);
+      v15 = *(_DWORD *)(v14 + 56);
+      result = W32GetUserSessionState(v14, v11);
+      *(_DWORD *)(result + 332) = v15;
     }
     else
     {
-      *(_DWORD *)(v16 + 328) = 0;
-      result = W32GetUserSessionState(v18, v17, v19, v20);
+      *(_DWORD *)(v10 + 328) = 0;
+      result = W32GetUserSessionState(v12, v11);
       *(_DWORD *)(result + 332) = 0;
     }
-    ++v5;
-    ++v14;
+    ++v3;
+    ++v8;
   }
-  while ( v5 < 2 );
+  while ( v3 < 2 );
   return result;
 }

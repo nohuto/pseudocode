@@ -11,8 +11,8 @@
 char __fastcall AdvancedWindowPos::SendShellArrangementCompletionNotification(
         const struct tagWND *a1,
         __int64 a2,
-        __int64 a3,
-        __int64 a4,
+        int a3,
+        char a4,
         unsigned int a5,
         char a6)
 {
@@ -29,7 +29,7 @@ char __fastcall AdvancedWindowPos::SendShellArrangementCompletionNotification(
   v6 = (struct tagTHREADINFO *)&retaddr;
   if ( (_DWORD)a2 == 3 )
   {
-    if ( (_DWORD)a3 != 3 || (_BYTE)a4 )
+    if ( a3 != 3 || a4 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -44,7 +44,7 @@ char __fastcall AdvancedWindowPos::SendShellArrangementCompletionNotification(
       }
       if ( v8 || v9 )
       {
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v8,
@@ -55,7 +55,7 @@ char __fastcall AdvancedWindowPos::SendShellArrangementCompletionNotification(
           0x4Fu,
           (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
       }
-      LOBYTE(v6) = NotifyShell::ArrangementCompleted(a1, a5, 1LL);
+      LOBYTE(v6) = NotifyShell::ArrangementCompleted(a1, a5, 1);
       if ( a6 )
       {
         v6 = PtiCurrent();
@@ -67,7 +67,7 @@ char __fastcall AdvancedWindowPos::SendShellArrangementCompletionNotification(
       }
     }
   }
-  else if ( (_DWORD)a3 == 3 )
+  else if ( a3 == 3 )
   {
     v12 = 1;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -83,7 +83,7 @@ char __fastcall AdvancedWindowPos::SendShellArrangementCompletionNotification(
     }
     if ( v13 || v12 )
     {
-      v14 = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+      v14 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v13,
@@ -94,7 +94,7 @@ char __fastcall AdvancedWindowPos::SendShellArrangementCompletionNotification(
         0x50u,
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
     }
-    LOBYTE(v6) = NotifyShell::ArrangementCompleted(a1, a5, 2LL);
+    LOBYTE(v6) = NotifyShell::ArrangementCompleted(a1, a5, 2);
   }
   return (char)v6;
 }

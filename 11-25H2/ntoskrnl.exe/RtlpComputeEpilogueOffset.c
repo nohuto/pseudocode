@@ -52,6 +52,6 @@ __int64 __fastcall RtlpComputeEpilogueOffset(__int64 a1, _QWORD *a2, signed __in
   {
     _mm_lfence();
   }
-  sub_140BEDDF0(a1, v3, 0LL, 0LL);
+  sub_140BEDDF0(a1, v3);
   return (*(__int64 (__fastcall **)(__int64, __int64))(v3 + 288))(v3 + 1976, 1LL);
 }

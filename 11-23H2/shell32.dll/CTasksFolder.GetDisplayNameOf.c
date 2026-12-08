@@ -19,66 +19,62 @@
 __int64 __fastcall CTasksFolder::GetDisplayNameOf(CTasksFolder *this, WCHAR *a2, unsigned int a3, struct _STRRET *a4)
 {
   unsigned __int16 *v8; // rax
-  __int64 v9; // r9
-  unsigned __int64 v10; // rdx
-  __int64 v11; // rax
-  CTasksFolder *v12; // rcx
+  unsigned __int64 v9; // rdx
+  __int64 v10; // rax
+  CTasksFolder *v11; // rcx
   int AppletNameFromTaskIDList; // ebx
-  unsigned int v14; // r9d
-  CTasksFolder *v15; // rcx
-  __int64 v16; // r9
+  unsigned int v13; // r9d
+  CTasksFolder *v14; // rcx
   LPITEMIDLIST ID; // rax
-  HRESULT v18; // eax
-  ITEMIDLIST *v19; // rcx
-  int v20; // eax
+  HRESULT v16; // eax
+  ITEMIDLIST *v17; // rcx
+  int v18; // eax
   LPCWSTR psz; // [rsp+30h] [rbp-D0h] BYREF
   LPCITEMIDLIST pidl; // [rsp+38h] [rbp-C8h] BYREF
   PROPVARIANT propvar; // [rsp+40h] [rbp-C0h] BYREF
-  char v25[80]; // [rsp+60h] [rbp-A0h] BYREF
-  _BYTE v26[80]; // [rsp+B0h] [rbp-50h] BYREF
-  WCHAR v27[264]; // [rsp+100h] [rbp+0h] BYREF
-  unsigned __int16 v28[264]; // [rsp+310h] [rbp+210h] BYREF
+  char v23[80]; // [rsp+60h] [rbp-A0h] BYREF
+  _BYTE v24[80]; // [rsp+B0h] [rbp-50h] BYREF
+  WCHAR v25[264]; // [rsp+100h] [rbp+0h] BYREF
+  unsigned __int16 v26[264]; // [rsp+310h] [rbp+210h] BYREF
 
   psz = a2;
   v8 = CItemIDFactory<TASKIDL,587303731>::_IsValid(a2);
-  v10 = (unsigned __int64)(v8 + 7);
-  v11 = -(__int64)v8;
-  v12 = (CTasksFolder *)(v10 & -(__int64)(v11 != 0));
-  if ( v12 )
+  v9 = (unsigned __int64)(v8 + 7);
+  v10 = -(__int64)v8;
+  v11 = (CTasksFolder *)(v9 & -(__int64)(v10 != 0));
+  if ( v11 )
   {
-    if ( *(_BYTE *)((v10 & -(__int64)(v11 != 0)) + 0x21) )
+    if ( *(_BYTE *)((v9 & -(__int64)(v10 != 0)) + 0x21) )
     {
       if ( (int)CTasksFolder::_GetAppletIDListFromTaskIDList(
-                  v12,
+                  v11,
                   (const struct _ITEMID_CHILD *)a2,
-                  (LPITEMIDLIST *)&pidl,
-                  v9) < 0 )
+                  (LPITEMIDLIST *)&pidl) < 0 )
       {
         AppletNameFromTaskIDList = CTasksFolder::_GetAppletNameFromTaskIDList(
-                                     v15,
+                                     v14,
                                      (const struct _ITEMID_CHILD *)a2,
-                                     (unsigned __int16 **)&psz,
-                                     v16);
+                                     (unsigned __int16 **)&psz);
         if ( AppletNameFromTaskIDList < 0 )
         {
           return (unsigned int)AppletNameFromTaskIDList;
         }
         a4->uType = 0;
-        v18 = SHStrDupW(psz, &a4->pOleStr);
-        v19 = (ITEMIDLIST *)psz;
+        v16 = SHStrDupW(psz, &a4->pOleStr);
+        v17 = (ITEMIDLIST *)psz;
       }
       else
       {
         ID = ILFindLastID(pidl);
-        v18 = (*(__int64 (__fastcall **)(_QWORD, LPITEMIDLIST, _QWORD, struct _STRRET *))(**((_QWORD **)this + 12) + 88LL))(
+        v16 = (*(__int64 (__fastcall **)(_QWORD, LPITEMIDLIST, _QWORD, struct _STRRET *))(**((_QWORD **)this + 12) + 88LL))(
                 *((_QWORD *)this + 12),
                 ID,
                 a3,
                 a4);
-        v19 = (ITEMIDLIST *)pidl;
+        v17 = (ITEMIDLIST *)pidl;
       }
-      AppletNameFromTaskIDList = v18;
-      CoTaskMemFree(v19);
+      AppletNameFromTaskIDList = v16;
+      CoTaskMemFree(v17);
     }
     else
     {
@@ -91,41 +87,41 @@ __int64 __fastcall CTasksFolder::GetDisplayNameOf(CTasksFolder *this, WCHAR *a2,
                                      &propvar);
         if ( AppletNameFromTaskIDList >= 0 )
         {
-          AppletNameFromTaskIDList = PropVariantToString(&propvar, v27, 0x104u);
+          AppletNameFromTaskIDList = PropVariantToString(&propvar, v25, 0x104u);
         }
         PropVariantClear(&propvar);
       }
       else
       {
-        AppletNameFromTaskIDList = SHStringFromGUIDW((__int64)v12, (__int64)v25, 39LL);
+        AppletNameFromTaskIDList = SHStringFromGUIDW((__int64)v11, (__int64)v23, 39LL);
         if ( AppletNameFromTaskIDList < 0 )
         {
           return (unsigned int)AppletNameFromTaskIDList;
         }
         if ( (a3 & 1) != 0 )
         {
-          v20 = StringCchCopyW((char *)v27, 260LL, v25);
+          v18 = StringCchCopyW((char *)v25, 260LL, v23);
         }
         else
         {
-          AppletNameFromTaskIDList = CPL_GetControlPanelPath(CPVIEW_CLASSIC, v28);
+          AppletNameFromTaskIDList = CPL_GetControlPanelPath(CPVIEW_CLASSIC, v26);
           if ( AppletNameFromTaskIDList < 0 )
           {
             return (unsigned int)AppletNameFromTaskIDList;
           }
-          AppletNameFromTaskIDList = SHStringFromGUIDW((__int64)&CLSID_ControlPanelTasks, (__int64)v26, 39LL);
+          AppletNameFromTaskIDList = SHStringFromGUIDW((__int64)&CLSID_ControlPanelTasks, (__int64)v24, 39LL);
           if ( AppletNameFromTaskIDList < 0 )
           {
             return (unsigned int)AppletNameFromTaskIDList;
           }
-          v20 = StringCchPrintfW(v27, 260LL, L"%s\\::%s\\%s", v28, v26, v25);
+          v18 = StringCchPrintfW(v25, 260LL, L"%s\\::%s\\%s", v26, v24, v23);
         }
-        AppletNameFromTaskIDList = v20;
+        AppletNameFromTaskIDList = v18;
       }
       if ( AppletNameFromTaskIDList >= 0 )
       {
         a4->uType = 0;
-        return (unsigned int)SHStrDupW(v27, &a4->pOleStr);
+        return (unsigned int)SHStrDupW(v25, &a4->pOleStr);
       }
     }
   }
@@ -134,7 +130,7 @@ __int64 __fastcall CTasksFolder::GetDisplayNameOf(CTasksFolder *this, WCHAR *a2,
     AppletNameFromTaskIDList = -2147024809;
     if ( (unsigned int)IsSelf(1, (const struct _ITEMIDLIST_RELATIVE **)&psz) )
     {
-      return v14;
+      return v13;
     }
   }
   return (unsigned int)AppletNameFromTaskIDList;

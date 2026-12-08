@@ -40,7 +40,7 @@ __int64 __fastcall KiFreeProcessorNumber(unsigned __int16 *a1)
   KiGroupBlock[v6] = v7;
   if ( !v7 )
   {
-    return KiUncommitGroupSubNodeAssignments(*a1, v6 * 8);
+    return KiUncommitGroupSubNodeAssignments(*a1);
   }
   return result;
 }

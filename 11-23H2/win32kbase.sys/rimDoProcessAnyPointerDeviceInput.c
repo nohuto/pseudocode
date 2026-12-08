@@ -202,7 +202,7 @@ LABEL_73:
             {
               rimProcessMissingPointerDeviceContacts((__int64)a1, (__int64)a2, v8);
               RIMAbArbitratePointerDeviceFrame(a1, (__int64)a2);
-              RIMCompletePointerDeviceFrame(a1, a2, 0);
+              RIMCompletePointerDeviceFrame(a1, a2);
             }
             v6 = v32;
 LABEL_76:

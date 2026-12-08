@@ -15,89 +15,86 @@
  *     WPP_SF_q
  */
 
-__int64 __fastcall RaUnitSetUnresponsiveAttribute(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall RaUnitSetUnresponsiveAttribute(__int64 a1)
 {
-  int v4; // ebx
-  __int64 v5; // r14
-  __int64 v6; // rax
+  int v2; // ebx
+  __int64 v3; // r14
+  __int64 v4; // rax
+  __int64 v5; // rcx
+  __int64 v6; // rcx
   __int64 v7; // rcx
-  __int64 v8; // rcx
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rcx
-  __int64 v13; // rdx
-  _OWORD v15[2]; // [rsp+70h] [rbp+7h] BYREF
-  __int128 v16; // [rsp+90h] [rbp+27h]
-  __int64 v17; // [rsp+A0h] [rbp+37h]
+  __int64 v8; // rdx
+  _OWORD v10[2]; // [rsp+70h] [rbp+7h] BYREF
+  __int128 v11; // [rsp+90h] [rbp+27h]
+  __int64 v12; // [rsp+A0h] [rbp+37h]
 
   if ( (*(_BYTE *)(a1 + 506) & 2) == 0 )
   {
-    v4 = *(_DWORD *)(a1 + 104);
-    v5 = a1 + 24;
-    memset(v15, 0, sizeof(v15));
-    v17 = 0LL;
-    v16 = 0LL;
+    v2 = *(_DWORD *)(a1 + 104);
+    v3 = a1 + 24;
+    memset(v10, 0, sizeof(v10));
+    v12 = 0LL;
+    v11 = 0LL;
     if ( (byte_140176524 & 2) != 0 )
     {
       McTemplateK0zqjuuujsssq_EtwWriteTransfer(
-        *(_QWORD *)v5 + 5064LL,
+        *(_QWORD *)v3 + 5064LL,
         &EventUnitUnresponsive,
         a1 + 177,
-        *(const wchar_t **)(*(_QWORD *)v5 + 4720LL),
-        *(_DWORD *)(*(_QWORD *)v5 + 56LL),
-        *(_QWORD *)v5 + 5064LL,
-        v4,
-        SBYTE1(v4),
-        SBYTE2(v4),
+        *(const wchar_t **)(*(_QWORD *)v3 + 4720LL),
+        *(_DWORD *)(*(_QWORD *)v3 + 56LL),
+        *(_QWORD *)v3 + 5064LL,
+        v2,
+        SBYTE1(v2),
+        SBYTE2(v2),
         a1 + 2104,
         (const char *)(a1 + 168),
         (const char *)(a1 + 177),
         (const char *)(a1 + 242),
         5);
     }
-    v6 = *(_QWORD *)v5;
+    v4 = *(_QWORD *)v3;
     *(_BYTE *)(a1 + 506) |= 2u;
-    if ( (*(_BYTE *)(v6 + 112) & 2) != 0 && RaidIsUnitControlSupported(a1, 31) )
+    if ( (*(_BYTE *)(v4 + 112) & 2) != 0 && RaidIsUnitControlSupported(a1, 31) )
     {
-      v7 = *(_QWORD *)v5;
-      *(_QWORD *)&v15[0] = 0x3800000038LL;
-      DWORD2(v15[0]) = 1;
-      BYTE12(v15[0]) = 0;
-      WORD4(v16) = 1;
-      HIDWORD(v16) = 4;
-      WORD5(v16) = *(_WORD *)(v7 + 56);
-      LOWORD(v17) = *(_WORD *)(a1 + 104);
-      BYTE2(v17) = *(_BYTE *)(a1 + 106);
-      if ( *(_DWORD *)v7 == 1094997074 )
+      v5 = *(_QWORD *)v3;
+      *(_QWORD *)&v10[0] = 0x3800000038LL;
+      DWORD2(v10[0]) = 1;
+      BYTE12(v10[0]) = 0;
+      WORD4(v11) = 1;
+      HIDWORD(v11) = 4;
+      WORD5(v11) = *(_WORD *)(v5 + 56);
+      LOWORD(v12) = *(_WORD *)(a1 + 104);
+      BYTE2(v12) = *(_BYTE *)(a1 + 106);
+      if ( *(_DWORD *)v5 == 1094997074 )
       {
-        v8 = v7 + 376;
+        v6 = v5 + 376;
       }
-      else if ( *(_DWORD *)v7 == 1314275652 )
+      else if ( *(_DWORD *)v5 == 1314275652 )
       {
-        v8 = v7 + 168;
+        v6 = v5 + 168;
       }
       else
       {
-        v8 = 0LL;
+        v6 = 0LL;
       }
-      RaCallMiniportUnitControl(v8, 31LL, (__int64)v15);
+      RaCallMiniportUnitControl(v6, 31LL, (__int64)v10);
     }
-    StorpTelemetryMarkUnitUnresponsive(a1, 0LL, a3);
+    StorpTelemetryMarkUnitUnresponsive(a1, 0LL);
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
       && WPP_GLOBAL_Control->Level >= 2u )
     {
       WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x34u, (__int64)&WPP_fbfa966872c83051eb8421b120ec15cd_Traceguids, a1);
     }
-    RiIsDeviceQueueBusy(a1 + 720, v9, v10, v11);
-    if ( (((__int64)*(unsigned int *)(v12 + 88) >> 2) & 0x3FFFFFFF) != 0 && !RaidUnitQueueHierarchicalResetWorkItem(a1) )
+    RiIsDeviceQueueBusy(a1 + 720);
+    if ( (((__int64)*(unsigned int *)(v7 + 88) >> 2) & 0x3FFFFFFF) != 0 && !RaidUnitQueueHierarchicalResetWorkItem(a1) )
     {
       if ( (byte_140176524 & 1) != 0 )
       {
         McTemplateK0zqjujssstq_EtwWriteTransfer(
           *(_BYTE *)(a1 + 506) & 1,
-          v13,
+          v8,
           a1 + 177,
           *(const wchar_t **)(*(_QWORD *)(a1 + 24) + 4720LL),
           *(_DWORD *)(*(_QWORD *)(a1 + 24) + 56LL),
@@ -110,7 +107,7 @@ __int64 __fastcall RaUnitSetUnresponsiveAttribute(__int64 a1, __int64 a2, __int6
           *(_BYTE *)(a1 + 506) & 1,
           2);
       }
-      RaidAdapterResetBus(*(_QWORD *)(a1 + 24), v4);
+      RaidAdapterResetBus(*(_QWORD *)(a1 + 24), v2);
     }
   }
   return 0LL;

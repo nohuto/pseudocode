@@ -9,93 +9,86 @@
 
 __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::unique_ptr<CEndpointVolumeState>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::unique_ptr<CEndpointVolumeState>>>,0>>::count<void>(
         _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a2)
 {
-  __int64 v3; // rdi
-  bool v5; // al
-  __int64 *v6; // rdx
-  __int64 v7; // r9
-  __int64 v8; // r8
-  __int64 v9; // rcx
+  __int64 v2; // rdi
+  bool v4; // al
+  __int64 *v5; // rdx
+  __int64 v6; // r9
+  __int64 v7; // r8
+  __int64 v8; // rcx
   unsigned __int64 i; // rdx
+  __int64 v10; // rax
   __int64 v11; // rax
-  __int64 v12; // rax
-  __int64 v13; // rcx
-  __int64 v14; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rsi
-  __int64 v17; // rbx
+  __int64 v12; // rcx
+  __int64 v13; // rax
+  __int64 v14; // rdx
+  __int64 v15; // rsi
+  __int64 v16; // rbx
+  __int64 v17; // r10
   __int64 v18; // rdx
-  __int64 v19; // r8
-  _QWORD *v20; // r9
-  __int64 v21; // r10
-  __int64 v22; // rdx
-  _WORD *v23; // r9
-  __int64 *v24; // r10
-  __int64 v25; // r11
-  __int64 v26; // rcx
-  __int64 v27; // r11
+  _WORD *v19; // r9
+  __int64 *v20; // r10
+  __int64 v21; // r11
+  __int64 v22; // rcx
+  __int64 v23; // r11
 
-  v3 = *(_QWORD *)(a2 + 16);
-  v5 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a2, a2, a3, a2);
-  v8 = 0LL;
-  if ( v5 )
+  v2 = *(_QWORD *)(a2 + 16);
+  v4 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a2);
+  v7 = 0LL;
+  if ( v4 )
   {
-    v7 = *v6;
+    v6 = *v5;
   }
-  v9 = 0xCBF29CE484222325uLL;
-  for ( i = 0LL; i < 2 * v3; v9 = 0x100000001B3LL * (v11 ^ v9) )
+  v8 = 0xCBF29CE484222325uLL;
+  for ( i = 0LL; i < 2 * v2; v8 = 0x100000001B3LL * (v10 ^ v8) )
   {
-    v11 = *(unsigned __int8 *)(i + v7);
+    v10 = *(unsigned __int8 *)(i + v6);
     ++i;
   }
-  v12 = v9 & a1[6];
-  v13 = a1[3];
-  v14 = 2 * v12;
-  v15 = *(_QWORD *)(v13 + 8 * v14 + 8);
-  if ( v15 == a1[1] )
+  v11 = v8 & a1[6];
+  v12 = a1[3];
+  v13 = 2 * v11;
+  v14 = *(_QWORD *)(v12 + 8 * v13 + 8);
+  if ( v14 == a1[1] )
   {
-LABEL_18:
-    v22 = v8;
+LABEL_16:
+    v18 = v7;
   }
   else
   {
-    v16 = *(_QWORD *)(v13 + 8 * v14);
+    v15 = *(_QWORD *)(v12 + 8 * v13);
     while ( 1 )
     {
-      v17 = *(_QWORD *)(v15 + 32);
-      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v15 + 16, v15, v8) )
+      v16 = *(_QWORD *)(v14 + 32);
+      std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v14 + 16);
+      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v17) )
       {
-        v20 = (_QWORD *)*v20;
+        v21 = *v20;
       }
-      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v21, v18, v19, v20) )
-      {
-        v25 = *v24;
-      }
-      if ( v3 == v17 )
+      if ( v2 == v16 )
       {
         break;
       }
-LABEL_16:
-      if ( v22 == v16 )
-      {
-        goto LABEL_18;
-      }
-      v15 = *(_QWORD *)(v22 + 8);
-    }
-    v26 = v3;
-    v27 = v25 - (_QWORD)v23;
-    while ( v26 )
-    {
-      if ( *(_WORD *)((char *)v23 + v27) != *v23 )
+LABEL_14:
+      if ( v18 == v15 )
       {
         goto LABEL_16;
       }
-      --v26;
-      ++v23;
+      v14 = *(_QWORD *)(v18 + 8);
+    }
+    v22 = v2;
+    v23 = v21 - (_QWORD)v19;
+    while ( v22 )
+    {
+      if ( *(_WORD *)((char *)v19 + v23) != *v19 )
+      {
+        goto LABEL_14;
+      }
+      --v22;
+      ++v19;
     }
   }
-  LOBYTE(v8) = v22 != 0;
-  return v8;
+  LOBYTE(v7) = v18 != 0;
+  return v7;
 }

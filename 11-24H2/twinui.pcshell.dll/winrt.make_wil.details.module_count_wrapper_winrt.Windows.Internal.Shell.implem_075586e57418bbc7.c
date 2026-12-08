@@ -12,17 +12,12 @@
 unsigned __int64 *__fastcall winrt::make<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::AppBackupListener>,>(
         unsigned __int64 *a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  winrt::Windows::Internal::Shell::implementation::AppBackupListener *v4; // rax
-  void *v6; // [rsp+40h] [rbp+8h]
+  winrt::Windows::Internal::Shell::implementation::AppBackupListener *v2; // rax
+  void *v4; // [rsp+40h] [rbp+8h]
 
-  v6 = operator new(496LL);
-  memset_0(v6, 0, 0x1F0uLL);
-  v4 = winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::AppBackupListener>>::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::AppBackupListener>>(
-         (winrt::Windows::Internal::Shell::implementation::AppBackupListener *)v6,
-         v2,
-         v3);
-  *a1 = ((unsigned __int64)v4 + 88) & -(__int64)(v4 != 0LL);
+  v4 = operator new(496LL);
+  memset_0(v4, 0, 0x1F0uLL);
+  v2 = winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::AppBackupListener>>::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::AppBackupListener>>((winrt::Windows::Internal::Shell::implementation::AppBackupListener *)v4);
+  *a1 = ((unsigned __int64)v2 + 88) & -(__int64)(v2 != 0LL);
   return a1;
 }

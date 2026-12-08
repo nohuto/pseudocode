@@ -32,7 +32,7 @@ __int64 __fastcall HmgAllocFast(
   int v9; // ebx
   struct OBJECT *ObjectFast; // rax
   struct OBJECT *v11; // rsi
-  unsigned __int64 v12; // rdi
+  unsigned int v12; // edi
   __int64 CurrentThread; // rax
   struct _W32THREAD *v14; // r13
   __int64 v15; // rcx
@@ -60,7 +60,7 @@ __int64 __fastcall HmgAllocFast(
   {
     return 0LL;
   }
-  v12 = (unsigned __int64)PsGetCurrentProcessId() & 0xFFFFFFFC;
+  v12 = (unsigned int)PsGetCurrentProcessId() & 0xFFFFFFFC;
   CurrentThread = W32GetCurrentThread();
   v14 = (struct _W32THREAD *)CurrentThread;
   if ( CurrentThread )
@@ -70,7 +70,7 @@ __int64 __fastcall HmgAllocFast(
       v15 = *(_QWORD *)(CurrentThread + 72);
       if ( v15 )
       {
-        LODWORD(v12) = *(_DWORD *)(v15 + 8);
+        v12 = *(_DWORD *)(v15 + 8);
       }
     }
   }

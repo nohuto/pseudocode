@@ -26,15 +26,14 @@ void __fastcall xxxNextWindow(struct tagQ *a1, int a2)
   __int64 v10; // rdx
   __int64 v11; // rax
   __int64 v12; // rax
-  __int64 v13; // r8
+  __int64 v13; // rdx
   __int64 v14; // rdx
-  __int64 v15; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-58h] BYREF
-  ULONG_PTR v17[2]; // [rsp+60h] [rbp-48h] BYREF
-  ULONG_PTR v18[2]; // [rsp+70h] [rbp-38h] BYREF
-  __int64 v19; // [rsp+B0h] [rbp+8h] BYREF
+  ULONG_PTR v16[2]; // [rsp+60h] [rbp-48h] BYREF
+  ULONG_PTR v17[2]; // [rsp+70h] [rbp-38h] BYREF
+  __int64 v18; // [rsp+B0h] [rbp+8h] BYREF
 
-  v19 = 0LL;
+  v18 = 0LL;
   v4 = PtiCurrent();
   if ( a1 )
   {
@@ -46,8 +45,8 @@ void __fastcall xxxNextWindow(struct tagQ *a1, int a2)
         || (v6 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)a1 + 15) + 488LL) + 8LL) + 24LL) + 112LL)) != 0 )
       {
         NonChildAncestor = GetNonChildAncestor(*((_QWORD *)a1 + 17));
-        Win32HM_LockIntoThread<1>((__int64)v4, NonChildAncestor, (__int64 *)v18);
-        Win32HM_LockIntoThread<0>((__int64)v4, v6, v17);
+        Win32HM_LockIntoThread<1>((__int64)v4, NonChildAncestor, (__int64 *)v17);
+        Win32HM_LockIntoThread<0>((__int64)v4, v6, v16);
         v8 = 2;
         xxxSendTransformableMessageTimeout(
           (_SLIST_HEADER **)v6,
@@ -56,7 +55,7 @@ void __fastcall xxxNextWindow(struct tagQ *a1, int a2)
           0LL,
           2u,
           0x64u,
-          (unsigned __int64 *)&v19,
+          (unsigned __int64 *)&v18,
           1,
           0);
         NextQueueWindow = (__int64 *)_GetNextQueueWindow((struct tagWND *)v6, v5, 1);
@@ -76,7 +75,7 @@ void __fastcall xxxNextWindow(struct tagQ *a1, int a2)
           }
           if ( !v5 && (*(_BYTE *)(*(_QWORD *)(v6 + 40) + 24LL) & 8) == 0 )
           {
-            xxxSetWindowPos((struct tagWND *)v6, 1LL, 0LL, 0LL, 0, 0, 25619);
+            xxxSetWindowPos((struct tagWND *)v6, 1LL, 0, 0, 0, 0, 25619);
           }
           if ( (*(_BYTE *)(NextQueueWindow[5] + 31) & 0xC0) != 0x40 )
           {
@@ -91,15 +90,15 @@ void __fastcall xxxNextWindow(struct tagQ *a1, int a2)
           {
             v8 = 0;
           }
-          xxxSwitchToThisWindow((__int64)NextQueueWindow, v8, v13);
+          xxxSwitchToThisWindow((__int64)NextQueueWindow, v8);
           if ( a2 == 9 && (*(_BYTE *)(NextQueueWindow[5] + 31) & 0x40) != 0 )
           {
-            xxxSetWindowPos((struct tagWND *)NextQueueWindow, 0LL, 0LL, 0LL, 0, 0, 16387);
+            xxxSetWindowPos((struct tagWND *)NextQueueWindow, 0LL, 0, 0, 0, 0, 16387);
           }
         }
         Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v10);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v17, v14);
-        Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)v18, v15);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v16, v13);
+        Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)v17, v14);
       }
     }
   }

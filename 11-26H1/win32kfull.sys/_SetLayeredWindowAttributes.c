@@ -23,40 +23,29 @@ __int64 __fastcall SetLayeredWindowAttributes(struct tagWND *a1, unsigned int a2
   __int64 result; // rax
   __int64 v11; // rdx
   __int64 RedirectionBitmap; // rdi
-  __int64 v13; // r8
-  __int64 v14; // r9
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  unsigned int v18; // r15d
+  __int64 v13; // rdx
+  unsigned int v14; // r15d
   __int64 UserSessionState; // rax
-  __int64 v20; // rax
-  _DWORD *v21; // r8
-  __int64 v22; // rsi
-  __int64 v23; // rcx
-  __int64 v24; // r9
-  HDC v25; // rdi
+  __int64 v16; // rax
+  _DWORD *v17; // r8
+  __int64 v18; // rsi
+  __int64 v19; // rcx
+  HDC v20; // rdi
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  __int64 v24; // r8
+  int updated; // ebx
   __int64 v26; // rdx
   __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // r9
+  __int64 v28; // rax
+  __int64 v29; // rdx
   __int64 v30; // rax
   __int64 v31; // r8
-  int updated; // ebx
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  __int64 v35; // r8
-  __int64 v36; // r9
-  __int64 v37; // rax
-  __int64 v38; // rdx
-  __int64 v39; // r8
-  __int64 v40; // r9
-  __int64 v41; // rax
-  __int64 v42; // r8
-  struct _BLENDFUNCTION v43; // [rsp+60h] [rbp-19h] BYREF
-  struct tagSIZE v44[2]; // [rsp+68h] [rbp-11h] BYREF
-  __int64 v45; // [rsp+78h] [rbp-1h] BYREF
-  __int128 v46; // [rsp+80h] [rbp+7h] BYREF
+  struct _BLENDFUNCTION v32; // [rsp+60h] [rbp-19h] BYREF
+  struct tagSIZE v33[2]; // [rsp+68h] [rbp-11h] BYREF
+  __int64 v34; // [rsp+78h] [rbp-1h] BYREF
+  __int128 v35; // [rsp+80h] [rbp+7h] BYREF
 
   v5 = 0;
   if ( (unsigned int)IsWindowDesktopComposed((__int64)a1) )
@@ -73,7 +62,7 @@ __int64 __fastcall SetLayeredWindowAttributes(struct tagWND *a1, unsigned int a2
     return 3221225485LL;
   }
   RedirectionBitmap = GetRedirectionBitmap((__int64)a1);
-  if ( !RedirectionBitmap || (GetRedirectionFlags((__int64)a1, v11, v13, v14) & 1) == 0 )
+  if ( !RedirectionBitmap || (GetRedirectionFlags((__int64)a1, v11) & 1) == 0 )
   {
     result = SetRedirectedWindow(a1, a4 & 0x10 | 1u);
     if ( (int)result < 0 )
@@ -85,61 +74,61 @@ __int64 __fastcall SetLayeredWindowAttributes(struct tagWND *a1, unsigned int a2
       v5 = 1;
     }
   }
-  *(_WORD *)&v43.BlendOp = 0;
-  v18 = a4 & 0xDFFFFFEF | 0x20000000;
-  *(_WORD *)&v43.SourceConstantAlpha = a3;
+  *(_WORD *)&v32.BlendOp = 0;
+  v14 = a4 & 0xDFFFFFEF | 0x20000000;
+  *(_WORD *)&v32.SourceConstantAlpha = a3;
   if ( RedirectionBitmap )
   {
-    v45 = 0LL;
-    v46 = 0LL;
-    UserSessionState = W32GetUserSessionState(1LL, v15, v16, v17);
-    v20 = GreSelectBitmap(*(_QWORD *)(UserSessionState + 44384), RedirectionBitmap);
-    v21 = (_DWORD *)*((_QWORD *)a1 + 5);
-    v22 = v20;
-    v44[0].cx = v21[24] - v21[22];
-    v44[0].cy = v21[25] - v21[23];
-    v25 = *(HDC *)(W32GetUserSessionState(v23, (unsigned int)v44[0].cy, v21, v24) + 44384);
-    v30 = W32GetUserSessionState(v27, v26, v28, v29);
+    v34 = 0LL;
+    v35 = 0LL;
+    UserSessionState = W32GetUserSessionState(1LL, v13);
+    v16 = GreSelectBitmap(*(_QWORD *)(UserSessionState + 44384), RedirectionBitmap);
+    v17 = (_DWORD *)*((_QWORD *)a1 + 5);
+    v18 = v16;
+    v33[0].cx = v17[24] - v17[22];
+    v33[0].cy = v17[25] - v17[23];
+    v20 = *(HDC *)(W32GetUserSessionState(v19, (unsigned int)v33[0].cy) + 44384);
+    v23 = W32GetUserSessionState(v22, v21);
+    updated = UpdateSprite(
+                *(HDEV *)(*(_QWORD *)(v23 + 58104) + 40LL),
+                a1,
+                v24,
+                0LL,
+                0LL,
+                v33,
+                v20,
+                (struct tagPOINT *)&v34,
+                a2,
+                &v32,
+                v14,
+                (struct tagRECT *)((unsigned __int64)&v35 & -(__int64)(v5 != 0)));
+    v28 = W32GetUserSessionState(v27, v26);
+    GreSelectBitmap(*(_QWORD *)(v28 + 44384), v18);
+  }
+  else
+  {
+    v30 = W32GetUserSessionState(1LL, v13);
     updated = UpdateSprite(
                 *(HDEV *)(*(_QWORD *)(v30 + 58104) + 40LL),
                 a1,
                 v31,
                 0LL,
                 0LL,
-                v44,
-                v25,
-                (struct tagPOINT *)&v45,
-                a2,
-                &v43,
-                v18,
-                (struct tagRECT *)((unsigned __int64)&v46 & -(__int64)(v5 != 0)));
-    v37 = W32GetUserSessionState(v34, v33, v35, v36);
-    GreSelectBitmap(*(_QWORD *)(v37 + 44384), v22);
-  }
-  else
-  {
-    v41 = W32GetUserSessionState(1LL, v15, v16, v17);
-    updated = UpdateSprite(
-                *(HDEV *)(*(_QWORD *)(v41 + 58104) + 40LL),
-                a1,
-                v42,
-                0LL,
-                0LL,
                 0LL,
                 0LL,
                 0LL,
                 a2,
-                &v43,
-                v18,
+                &v32,
+                v14,
                 0LL);
   }
   if ( updated >= 0 )
   {
-    LOBYTE(v44[0].cx) = 0;
-    v44[1] = 0LL;
-    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v44, v38, v39, v40);
+    LOBYTE(v33[0].cx) = 0;
+    v33[1] = 0LL;
+    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v33, v29);
     zzzLockDisplayAreaAndInvalidateDCCache(a1, 17LL, 0LL);
-    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v44);
+    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v33);
   }
   return (unsigned int)updated;
 }

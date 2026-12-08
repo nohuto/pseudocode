@@ -6,42 +6,42 @@
  *     KiRcuStartGracePeriodEnumCallback
  */
 
-__int64 __fastcall KiRcuForEachParticipatingCpu(__int64 a1, _DWORD *a2, __int64 a3, __int64 a4)
+__int64 __fastcall KiRcuForEachParticipatingCpu(__int64 a1, _DWORD *a2)
 {
   __int64 result; // rax
-  unsigned __int64 *v5; // rbp
-  __int64 v6; // rbx
-  __int64 v8; // r14
-  __int64 v9; // r15
-  unsigned __int64 v10; // rdi
+  unsigned __int64 *v3; // rbp
+  __int64 v4; // rbx
+  __int64 v6; // r14
+  __int64 v7; // r15
+  unsigned __int64 v8; // rdi
   unsigned int i; // esi
 
   result = (unsigned __int8)byte_140F11E43;
-  v5 = (unsigned __int64 *)&KiRcuData;
-  v6 = qword_140F11E50;
-  v8 = (unsigned __int8)byte_140F11E41;
-  v9 = qword_140F11E50 + 72LL * (unsigned __int8)byte_140F11E43;
-  while ( v6 != v9 )
+  v3 = (unsigned __int64 *)&KiRcuData;
+  v4 = qword_140F11E50;
+  v6 = (unsigned __int8)byte_140F11E41;
+  v7 = qword_140F11E50 + 72LL * (unsigned __int8)byte_140F11E43;
+  while ( v4 != v7 )
   {
-    v10 = *(_QWORD *)(v6 + 16) & ~*(_QWORD *)(v6 + 24);
-    if ( v10 )
+    v8 = *(_QWORD *)(v4 + 16) & ~*(_QWORD *)(v4 + 24);
+    if ( v8 )
     {
-      for ( i = 0; i < (unsigned int)v8; ++i )
+      for ( i = 0; i < (unsigned int)v6; ++i )
       {
-        if ( (v10 & 1) != 0 )
+        if ( (v8 & 1) != 0 )
         {
-          result = KiRcuStartGracePeriodEnumCallback(&v5[4 * i], a2, a3, a4);
+          result = KiRcuStartGracePeriodEnumCallback(&v3[4 * i], a2);
           if ( !(_DWORD)result )
           {
             return result;
           }
         }
-        v10 >>= 1;
+        v8 >>= 1;
       }
     }
-    v6 += 72LL;
-    result = 32 * v8;
-    v5 += 4 * v8;
+    v4 += 72LL;
+    result = 32 * v6;
+    v3 += 4 * v6;
   }
   return result;
 }

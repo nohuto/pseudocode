@@ -54,7 +54,7 @@ __int64 __fastcall ACPIThermalUpdateTemperature(_QWORD *a1, int a2)
         v6,
         v7);
     }
-    ACPIThermalLoop((char)a1, 2048LL);
+    ACPIThermalLoop((char)a1);
     result = 0xFFFFF78000000008uLL;
   }
   if ( AcpiDiagThermalTelemetryInterval
@@ -63,7 +63,7 @@ __int64 __fastcall ACPIThermalUpdateTemperature(_QWORD *a1, int a2)
   {
     *(_DWORD *)(v2 + 328) = a2;
     *(_QWORD *)(v2 + 320) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-    return ACPIThermalLoop((char)a1, 0x4000LL);
+    return ACPIThermalLoop((char)a1);
   }
   return result;
 }

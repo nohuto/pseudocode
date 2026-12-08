@@ -86,7 +86,7 @@ volatile signed __int32 *__fastcall MiIdealClusterPage(
   __int64 v49; // r13
   int v50; // r14d
   bool v51; // bl
-  __int64 *v52; // rbx
+  unsigned __int64 *v52; // rbx
   unsigned __int8 v53[8]; // [rsp+70h] [rbp-90h] BYREF
   unsigned __int64 v54; // [rsp+78h] [rbp-88h] BYREF
   __int64 v55; // [rsp+80h] [rbp-80h] BYREF
@@ -100,7 +100,7 @@ volatile signed __int32 *__fastcall MiIdealClusterPage(
   unsigned __int64 v63; // [rsp+C0h] [rbp-40h]
   volatile signed __int32 *v64; // [rsp+C8h] [rbp-38h]
   __int64 *v65; // [rsp+D0h] [rbp-30h]
-  __int64 *v66; // [rsp+D8h] [rbp-28h]
+  unsigned __int64 *v66; // [rsp+D8h] [rbp-28h]
   ULONG_PTR v67; // [rsp+E0h] [rbp-20h]
   __int128 v68; // [rsp+E8h] [rbp-18h] BYREF
   __int128 Buf1; // [rsp+F8h] [rbp-8h] BYREF
@@ -116,7 +116,7 @@ volatile signed __int32 *__fastcall MiIdealClusterPage(
   v58 = a2;
   v55 = a1;
   v13 = *(_QWORD *)(a1 + 56);
-  v66 = (__int64 *)a3;
+  v66 = (unsigned __int64 *)a3;
   v60 = a4;
   v15 = *(_DWORD *)(a1 + 80);
   v16 = *(_QWORD *)a1;

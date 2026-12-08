@@ -36,28 +36,27 @@ __int64 __fastcall CPCSettingsFolder::CallBack(
   __int64 cidl; // r14
   unsigned __int16 *v14; // rbx
   unsigned __int16 *v15; // rax
-  __int64 v16; // r9
-  int v17; // edi
+  int v16; // edi
   SHELLEXECUTEINFOW pExecInfo; // [rsp+30h] [rbp-91h] BYREF
-  __int64 v20; // [rsp+A0h] [rbp-21h] BYREF
-  const WCHAR *v21; // [rsp+A8h] [rbp-19h] BYREF
-  __int64 v22; // [rsp+B0h] [rbp-11h]
-  __int64 v23; // [rsp+B8h] [rbp-9h]
-  struct tagSTGMEDIUM v24; // [rsp+C0h] [rbp-1h] BYREF
+  __int64 v19; // [rsp+A0h] [rbp-21h] BYREF
+  const WCHAR *v20; // [rsp+A8h] [rbp-19h] BYREF
+  __int64 v21; // [rsp+B0h] [rbp-11h]
+  __int64 v22; // [rsp+B8h] [rbp-9h]
+  struct tagSTGMEDIUM v23; // [rsp+C0h] [rbp-1h] BYREF
 
   if ( a5 == 1 )
   {
-    v17 = *(_DWORD *)(a7 + 12);
+    v16 = *(_DWORD *)(a7 + 12);
     CDefFolderMenu_MergeMenu(g_hinst, 351, 0, a7);
     if ( (a6 & 0x20) == 0 )
     {
-      SetMenuDefaultItem(*(HMENU *)a7, v17 + 25, 0);
+      SetMenuDefaultItem(*(HMENU *)a7, v16 + 25, 0);
     }
     return 1;
   }
   else if ( a5 == 2 )
   {
-    HIDA = DataObj_GetHIDA(a4, &v24);
+    HIDA = DataObj_GetHIDA(a4, &v23);
     v11 = HIDA;
     if ( HIDA )
     {
@@ -80,22 +79,21 @@ __int64 __fastcall CPCSettingsFolder::CallBack(
           v15 = CItemIDFactory<PCSETTINGIDL,2226236028>::_IsValid(v14);
           if ( (-(__int64)(v15 != 0LL) & (unsigned __int64)(v15 + 7)) != 0 )
           {
-            v20 = 0LL;
-            Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v20);
+            v19 = 0LL;
+            Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v19);
             PropertyStorageFromIDList = CItemIDFactory<PCSETTINGIDL,2226236028>::GetPropertyStorageFromIDList(
                                           v14,
                                           (__int64)&GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
-                                          &v20,
-                                          v16);
+                                          &v19);
             if ( PropertyStorageFromIDList >= 0 )
             {
+              v20 = 0LL;
               v21 = 0LL;
               v22 = 0LL;
-              v23 = 0LL;
-              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v21);
+              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v20);
+              v21 = -1LL;
               v22 = -1LL;
-              v23 = -1LL;
-              PropertyStorageFromIDList = IPropertyStore_GetString(v20, (__int64)&PKEY_ParsingPath, (PWSTR *)&v21);
+              PropertyStorageFromIDList = IPropertyStore_GetString(v19, (__int64)&PKEY_ParsingPath, (PWSTR *)&v20);
               if ( PropertyStorageFromIDList >= 0 )
               {
                 pExecInfo.cbSize = 112;
@@ -103,7 +101,7 @@ __int64 __fastcall CPCSettingsFolder::CallBack(
                 pExecInfo.fMask = 134218240;
                 pExecInfo.nShow = 1;
                 pExecInfo.lpVerb = L"open";
-                pExecInfo.lpFile = v21;
+                pExecInfo.lpFile = v20;
                 pExecInfo.hInstApp = (HINSTANCE)*((_QWORD *)this + 6);
                 if ( ShellExecuteExW(&pExecInfo) )
                 {
@@ -114,9 +112,9 @@ __int64 __fastcall CPCSettingsFolder::CallBack(
                   PropertyStorageFromIDList = ResultFromKnownLastError();
                 }
               }
-              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v21);
+              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v20);
             }
-            Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v20);
+            Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v19);
           }
           else
           {
@@ -127,7 +125,7 @@ __int64 __fastcall CPCSettingsFolder::CallBack(
         }
         while ( v12 >= 0 );
       }
-      ReleaseStgMediumHGLOBAL(v10, &v24);
+      ReleaseStgMediumHGLOBAL(v10, &v23);
     }
     else
     {

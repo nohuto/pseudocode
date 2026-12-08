@@ -15,9 +15,9 @@
  *     MiWriteValidPteNewProtection
  */
 
-void __fastcall MiMakePteClean(unsigned __int64 a1, __int64 a2)
+void __fastcall MiMakePteClean(volatile __int64 *a1, __int64 a2)
 {
-  __int64 v2; // rbx
+  volatile __int64 v2; // rbx
   unsigned __int64 v5; // rbx
   int v6; // r14d
   unsigned __int64 v7; // rsi
@@ -29,8 +29,8 @@ void __fastcall MiMakePteClean(unsigned __int64 a1, __int64 a2)
   int v13; // [rsp+40h] [rbp+8h] BYREF
   unsigned __int64 v14; // [rsp+50h] [rbp+18h] BYREF
 
-  v2 = *(_QWORD *)a1;
-  if ( MiPteInShadowRange(a1)
+  v2 = *a1;
+  if ( MiPteInShadowRange((unsigned __int64)a1)
     && (MiFlags & 0x600000) != 0
     && KeGetCurrentThread()->ApcState.Process->AddressPolicy != 1
     && (v2 & 1) != 0
@@ -39,7 +39,7 @@ void __fastcall MiMakePteClean(unsigned __int64 a1, __int64 a2)
     Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
     if ( Flink )
     {
-      v11 = *((_QWORD *)&Flink->Flink + ((a1 >> 3) & 0x1FF));
+      v11 = *((_QWORD *)&Flink->Flink + (((unsigned __int64)a1 >> 3) & 0x1FF));
       if ( (v11 & 0x20) != 0 )
       {
         v2 |= 0x20uLL;
@@ -53,7 +53,7 @@ void __fastcall MiMakePteClean(unsigned __int64 a1, __int64 a2)
   v5 = v2 & 0xFFFFFFFFFFFFFFBDuLL;
   v14 = v5;
   v6 = 0;
-  v7 = (__int64)(a1 << 25) >> 16;
+  v7 = (__int64)((_QWORD)a1 << 25) >> 16;
   if ( v7 < 0xFFFFF68000000000uLL )
   {
     goto LABEL_3;
@@ -74,12 +74,12 @@ void __fastcall MiMakePteClean(unsigned __int64 a1, __int64 a2)
       (__int64)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26],
       a1,
       v14);
-    MiInsertLargeTbFlushEntry(a2, v6, a1);
+    MiInsertLargeTbFlushEntry(a2, v6, (unsigned __int64)a1);
   }
   else
   {
 LABEL_3:
-    MiWriteValidPteNewProtection(a1, v5);
+    MiWriteValidPteNewProtection((unsigned __int64)a1, v5);
     MiInsertTbFlushEntry(a2, v7, 1LL, 0);
   }
   v8 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v14) >> 12) & 0xFFFFFFFFFFLL)

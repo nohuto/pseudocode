@@ -20,7 +20,7 @@
 
 void __fastcall IppHandleAddressLifetimeTimeout(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)
 {
-  __int64 *v4; // r14
+  _QWORD *v4; // r14
   __int64 v5; // r12
   __int64 v8; // rsi
   __int64 v9; // rdi
@@ -60,9 +60,9 @@ void __fastcall IppHandleAddressLifetimeTimeout(__int64 a1, unsigned int a2, __i
   int v43; // [rsp+E0h] [rbp+18h]
   __int64 v44; // [rsp+E8h] [rbp+20h]
 
-  v4 = *(__int64 **)(a1 + 8);
+  v4 = *(_QWORD **)(a1 + 8);
   v5 = 0LL;
-  v8 = *(_QWORD *)(*v4 + 40);
+  v8 = *(_QWORD *)(*v4 + 40LL);
   v44 = v8;
   v41[0] = 0LL;
   if ( *(_WORD *)(a1 + 136) )
@@ -224,7 +224,7 @@ LABEL_17:
       }
       v37 = *(_DWORD **)(a1 + 192);
       *(_WORD *)(a1 + 56) = v25 | 4;
-      if ( (int)IppCreateLocalTemporaryAddress(**(_QWORD ***)(a1 + 16), v4, v37, a4, (__int64)v41) >= 0 )
+      if ( (int)IppCreateLocalTemporaryAddress(**(_QWORD ***)(a1 + 16), (__int64)v4, v37, a4, (__int64)v41) >= 0 )
       {
         IppDereferenceLocalAddress(v41[0]);
       }
@@ -238,7 +238,7 @@ LABEL_17:
       *(_DWORD *)(a1 + 104) = 4;
       IppTraceDadStateChangeEvent(a1, 3, 4, 0);
       IppNotifyAddressChange(a1, 0, 2);
-      _InterlockedAdd((volatile signed __int32 *)(*v4 + 20), 1u);
+      _InterlockedAdd((volatile signed __int32 *)(*v4 + 20LL), 1u);
     }
     v18 = *(_DWORD *)(a1 + 176);
     if ( v18 != -1 )
@@ -300,7 +300,7 @@ LABEL_75:
       *(_DWORD *)(a1 + 104) = 3;
       IppTraceDadStateChangeEvent(a1, 4, 3, 0);
       IppNotifyAddressChange(a1, 0, 4);
-      _InterlockedAdd((volatile signed __int32 *)(*v4 + 20), 1u);
+      _InterlockedAdd((volatile signed __int32 *)(*v4 + 20LL), 1u);
     }
     v40 = *(_DWORD *)(a1 + 172);
     if ( v40 )

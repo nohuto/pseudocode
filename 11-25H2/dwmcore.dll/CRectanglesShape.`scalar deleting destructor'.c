@@ -55,12 +55,12 @@ CRectanglesShape *__fastcall CRectanglesShape::`scalar deleting destructor'(CRec
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
         (__int64 *)&v20,
         v6[2]);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v20, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v20) )
       {
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)v20 + 16));
       }
       CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((CCachedVisualImage *)v6);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v20, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v20) )
       {
         LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v20 + 16));
       }

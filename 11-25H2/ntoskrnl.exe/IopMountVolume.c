@@ -73,7 +73,7 @@ __int64 __fastcall IopMountVolume(char *Object, UCHAR a2, char a3, char a4, ULON
   char v42; // [rsp+43h] [rbp-BDh]
   char v43; // [rsp+44h] [rbp-BCh]
   int v46; // [rsp+48h] [rbp-B8h]
-  __int64 v47; // [rsp+50h] [rbp-B0h]
+  struct _KTHREAD *v47; // [rsp+50h] [rbp-B0h]
   int v48; // [rsp+58h] [rbp-A8h]
   const GUID *ActivityIdThread; // [rsp+60h] [rbp-A0h]
   PVOID P[2]; // [rsp+68h] [rbp-98h] BYREF
@@ -104,7 +104,7 @@ __int64 __fastcall IopMountVolume(char *Object, UCHAR a2, char a3, char a4, ULON
   v60 = 0;
   memset(v58, 0, sizeof(v58));
   CurrentThread = KeGetCurrentThread();
-  v47 = (__int64)CurrentThread;
+  v47 = CurrentThread;
   if ( ExAcquireRundownProtection_0(&IopFilesystemDatabaseShutdownRundown) )
   {
     if ( IsThisAnNtAsSystem )
@@ -187,7 +187,6 @@ LABEL_42:
         if ( v18 == (__int64 **)v19 )
         {
 LABEL_35:
-          CurrentThread = (struct _KTHREAD *)v47;
           if ( v13 >= 0 )
           {
             goto LABEL_37;
@@ -196,7 +195,6 @@ LABEL_35:
         }
         if ( v13 >= 0 )
         {
-          CurrentThread = (struct _KTHREAD *)v47;
           goto LABEL_37;
         }
         v22 = *v18;
@@ -205,7 +203,7 @@ LABEL_35:
         v43 = v23;
         if ( !v20 && v22 == v19 && v18 != (__int64 **)*v19 )
         {
-          goto LABEL_45;
+          goto LABEL_36;
         }
         if ( !v21 || v22 == v19 )
         {
@@ -230,8 +228,6 @@ LABEL_20:
       if ( !IrpWithExtension )
       {
         v13 = -1073741670;
-LABEL_45:
-        CurrentThread = (struct _KTHREAD *)v47;
 LABEL_36:
         ObfDereferenceObject(v16);
         goto LABEL_37;
@@ -241,7 +237,7 @@ LABEL_36:
       IrpWithExtension->AssociatedIrp.MasterIrp = (struct _IRP *)v58;
       IrpWithExtension->UserEvent = &Event;
       IrpWithExtension->UserIosb = (PIO_STATUS_BLOCK)Status;
-      IrpWithExtension->Tail.Overlay.Thread = (PETHREAD)v47;
+      IrpWithExtension->Tail.Overlay.Thread = v47;
       IrpWithExtension->RequestorMode = 0;
       CurrentStackLocation[-1].Flags = a2;
       *(_WORD *)&CurrentStackLocation[-1].MajorFunction = 269;
@@ -296,12 +292,11 @@ LABEL_36:
               KeSetEvent((PRKEVENT)(Object + 280), 0, 0);
               v9 = 0;
             }
-            CurrentThread = (struct _KTHREAD *)v47;
-            KeLeaveCriticalRegionThread(v47);
+            KeLeaveCriticalRegionThread();
             IopLoadFileSystemDriver(v33);
             if ( !a3 )
             {
-              v13 = IopWaitForLockAlertable(Object + 280, *(_BYTE *)(v47 + 562), a4);
+              v13 = IopWaitForLockAlertable(Object + 280, v47->PreviousMode, a4);
               if ( v13 < 0 )
               {
                 ObfDereferenceObject(v16);
@@ -310,7 +305,7 @@ LABEL_36:
               }
               v9 = 1;
             }
-            --*(_WORD *)(v47 + 484);
+            --v47->KernelApcDisable;
             ExAcquireResourceSharedLite(&IopDatabaseResource, 1u);
             v39 = IopQueryVpbFlagsSafe((__int64)Object);
             if ( (v39 & 8) != 0 )
@@ -364,7 +359,7 @@ LABEL_38:
       KeSetEvent((PRKEVENT)(Object + 280), 0, 0);
       KeLeaveCriticalRegion();
     }
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
     if ( IsThisAnNtAsSystem )
     {
       v36 = P[1];

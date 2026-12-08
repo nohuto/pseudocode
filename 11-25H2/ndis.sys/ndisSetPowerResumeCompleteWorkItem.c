@@ -21,10 +21,10 @@ void __fastcall ndisSetPowerResumeCompleteWorkItem(_QWORD *a1)
 {
   __int64 v1; // rbx
   _IRP *v2; // r15
-  unsigned int v3; // edi
+  int v3; // edi
   __int64 v4; // r14
   __int64 v5; // rcx
-  unsigned int v6; // esi
+  int v6; // esi
   __int64 v7; // rcx
   __int64 v8; // rdx
   KIRQL v9; // al
@@ -77,7 +77,7 @@ void __fastcall ndisSetPowerResumeCompleteWorkItem(_QWORD *a1)
   if ( v6 )
   {
     v3 = -1073741823;
-    NdisUnexpectedSsError((struct _NDIS_MINIPORT_BLOCK *)v1, 8LL, v6);
+    NdisUnexpectedSsError((struct _NDIS_MINIPORT_BLOCK *)v1, 8);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       *(_DWORD *)v11 = v6;

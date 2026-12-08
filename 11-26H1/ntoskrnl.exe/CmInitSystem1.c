@@ -212,8 +212,8 @@ char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
   CmpInitializePreloadedHives(BugCheckParameter3, 0);
   Hive = CmpCreateHive(
            &CmpMasterHive,
-           0LL,
-           1LL,
+           0,
+           1u,
            0,
            0LL,
            0LL,
@@ -343,8 +343,8 @@ char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
   memset_0(&BugCheckParameter4.StaticBitmap[9], 0, 0x1B0uLL);
   v29 = CmpCreateHive(
           (ULONG_PTR *)v45,
-          0LL,
-          1LL,
+          0,
+          1u,
           0,
           0LL,
           0LL,

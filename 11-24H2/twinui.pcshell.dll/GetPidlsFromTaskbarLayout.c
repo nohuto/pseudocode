@@ -758,8 +758,7 @@ LABEL_150:
             || (v99 = CTSimpleArray<_ITEMIDLIST __unaligned *,4294967294,CTPolicyCoTaskMem<_ITEMIDLIST __unaligned *>,CSimpleArrayStandardCompareHelper<_ITEMIDLIST __unaligned *>,CSimpleArrayStandardMergeHelper<_ITEMIDLIST __unaligned *>>::_EnsureCapacity(
                         (__int64)v5,
                         v98 + 1,
-                        v88,
-                        0LL),
+                        v88),
                 v97 = (const char *)(unsigned int)v99,
                 v99 >= 0) )
           {
@@ -820,8 +819,7 @@ LABEL_148:
         || (v104 = CTSimpleArray<_ITEMIDLIST __unaligned *,4294967294,CTPolicyCoTaskMem<_ITEMIDLIST __unaligned *>,CSimpleArrayStandardCompareHelper<_ITEMIDLIST __unaligned *>,CSimpleArrayStandardMergeHelper<_ITEMIDLIST __unaligned *>>::_EnsureCapacity(
                      (__int64)v5,
                      v103 + 1,
-                     v87,
-                     0LL),
+                     v87),
             v102 = (const char *)(unsigned int)v104,
             v104 >= 0) )
       {

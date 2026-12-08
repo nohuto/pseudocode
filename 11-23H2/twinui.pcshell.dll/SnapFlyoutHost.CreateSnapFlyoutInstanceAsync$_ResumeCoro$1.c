@@ -81,45 +81,44 @@
 void __fastcall SnapFlyoutHost::CreateSnapFlyoutInstanceAsync__ResumeCoro_1(unsigned __int64 a1)
 {
   _WORD *v2; // r13
-  _QWORD *v3; // rax
-  __int64 v4; // rcx
-  _QWORD *v5; // rax
-  char **v6; // rdi
-  __int64 v7; // rdi
-  void *v8; // rdx
-  const char *v9; // r9
-  void *v10; // rdx
-  unsigned __int64 *v11; // rdi
-  volatile signed __int64 **v12; // rdi
-  __int64 v13; // rsi
-  __int64 *v14; // r11
-  __int64 v15; // rdi
-  std::_Ref_count_base *v16; // rcx
-  char v17; // r15
-  char v18; // di
+  __int64 v3; // rcx
+  _QWORD *v4; // rax
+  char **v5; // rdi
+  __int64 v6; // rdi
+  void *v7; // rdx
+  const char *v8; // r9
+  void *v9; // rdx
+  unsigned __int64 *v10; // rdi
+  volatile signed __int64 **v11; // rdi
+  __int64 v12; // rsi
+  __int64 *v13; // r11
+  __int64 v14; // rdi
+  std::_Ref_count_base *v15; // rcx
+  char v16; // r15
+  char v17; // di
   __int64 *weak; // rax
-  __int64 v20; // r8
+  __int64 v19; // r8
+  __int64 *v20; // rax
   __int64 *v21; // rax
-  __int64 *v22; // rax
-  __int64 v23; // r8
+  __int64 v22; // r8
+  __int64 *v23; // rax
   __int64 *v24; // rax
-  __int64 *v25; // rax
-  __int64 v26; // r8
+  __int64 v25; // r8
+  __int64 *v26; // rax
   __int64 *v27; // rax
-  __int64 *v28; // rax
-  __int64 v29; // r8
+  __int64 v28; // r8
+  __int64 *v29; // rax
   __int64 *v30; // rax
-  __int64 *v31; // rax
-  __int64 v32; // r8
+  __int64 v31; // r8
+  __int64 *v32; // rax
   __int64 *v33; // rax
-  __int64 *v34; // rax
-  __int64 v35; // r8
-  __int64 *v36; // rax
-  __int64 *v37; // rdx
-  std::_Ref_count_base *v38; // rcx
-  unsigned __int64 *v39; // rax
-  __int64 *v40; // rax
-  __int64 v41; // rdx
+  __int64 v34; // r8
+  __int64 *v35; // rax
+  __int64 *v36; // rdx
+  std::_Ref_count_base *v37; // rcx
+  unsigned __int64 *v38; // rax
+  __int64 *v39; // rax
+  __int64 v40; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+168h] [rbp+0h]
 
   v2 = (_WORD *)(a1 + 8);
@@ -136,36 +135,35 @@ void __fastcall SnapFlyoutHost::CreateSnapFlyoutInstanceAsync__ResumeCoro_1(unsi
         (_QWORD *)(a1 + 16));
       *(_BYTE *)(a1 + 24) = 0;
       *(_QWORD *)(a1 + 848) = a1 - 96;
-      v3 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
-             a1 - 96,
-             (_QWORD *)(a1 + 32),
-             a1 + 24);
-      *(_QWORD *)(a1 + 224) = v3;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)v3) )
+      *(_QWORD *)(a1 + 224) = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
+                                a1 - 96,
+                                (_QWORD *)(a1 + 32),
+                                a1 + 24);
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_5;
       }
       *v2 = 4;
       ___await_suspend_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std___experimental_std___Z(
-        v4,
+        v3,
         (void *)a1);
       return;
     case 4:
 LABEL_5:
       _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(*(_QWORD *)(a1 + 224));
-      v5 = (_QWORD *)winrt::resume_on_signal(a1 + 40, *(_QWORD *)(*(_QWORD *)(a1 + 865) + 72LL), 0LL);
-      v6 = (char **)___await_transform_Uawaitable__1__resume_on_signal_winrt__YA_PEAXV__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAVSnapFlyoutHost__PEAUHWND____W4SnapControlType_SnapComponent_Shell_Internal_34_IW4InputDeviceKind_9UI_WindowsUdk_4_PEAUHMONITOR____V__tip_test_V__merged_data_U_tip_SnapFlyoutShowTest__U1__details_tip2___tip2__W4ShowFlags_5__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_on_signal_2_YA_PEAXV__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z__Z(
+      v4 = (_QWORD *)winrt::resume_on_signal(a1 + 40, *(_QWORD *)(*(_QWORD *)(a1 + 865) + 72LL), 0LL);
+      v5 = (char **)___await_transform_Uawaitable__1__resume_on_signal_winrt__YA_PEAXV__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAVSnapFlyoutHost__PEAUHWND____W4SnapControlType_SnapComponent_Shell_Internal_34_IW4InputDeviceKind_9UI_WindowsUdk_4_PEAUHMONITOR____V__tip_test_V__merged_data_U_tip_SnapFlyoutShowTest__U1__details_tip2___tip2__W4ShowFlags_5__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_on_signal_2_YA_PEAXV__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z__Z(
                       *(_QWORD *)(a1 + 848),
                       (_QWORD *)(a1 + 96),
-                      v5);
-      *(_QWORD *)(a1 + 816) = v6;
-      if ( _await_ready___notify_awaiter_Uawaitable__1__resume_on_signal_winrt__YA_PEAXV__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z__impl_winrt__QEAA_NXZ((__int64)v6) )
+                      v4);
+      *(_QWORD *)(a1 + 816) = v5;
+      if ( _await_ready___notify_awaiter_Uawaitable__1__resume_on_signal_winrt__YA_PEAXV__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z__impl_winrt__QEAA_NXZ((__int64)v5) )
       {
         goto LABEL_8;
       }
       *v2 = 6;
       ___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__PEAVTouchEdgeGripperHost___N_experimental_std_____notify_awaiter_Uawaitable__1__resume_on_signal_winrt__YA_PEAXV__duration__JU__ratio__00_0JIJGIA__std___chrono_std___Z__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__PEAVTouchEdgeGripperHost___N_experimental_std___experimental_std___Z(
-        v6,
+        v5,
         a1);
       return;
     case 5:
@@ -181,55 +179,55 @@ LABEL_8:
       {
         goto LABEL_14;
       }
-      v7 = *(_QWORD *)(a1 + 865);
-      wil::srwlock::lock_exclusive((RTL_SRWLOCK *)(v7 + 176), (RTL_SRWLOCK **)(a1 + 120));
-      if ( !*(_DWORD *)(v7 + 168) )
+      v6 = *(_QWORD *)(a1 + 865);
+      wil::srwlock::lock_exclusive((RTL_SRWLOCK *)(v6 + 176), (RTL_SRWLOCK **)(a1 + 120));
+      if ( !*(_DWORD *)(v6 + 168) )
       {
-        wil::details::ResetEvent(*(wil::details **)(v7 + 72), v8);
-        wil::details::SetEvent(*(wil::details **)(v7 + 80), v10);
+        wil::details::ResetEvent(*(wil::details **)(v6 + 72), v7);
+        wil::details::SetEvent(*(wil::details **)(v6 + 80), v9);
         wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)(a1 + 120));
         winrt::com_ptr<SnapFlyoutHost>::release_ref((volatile signed __int64 **)(a1 + 112));
         winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>::~TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>((winrt::Windows::Foundation::IUnknown *)(a1 + 104));
         winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>::~weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>((__int64 *)(a1 + 16));
         goto LABEL_34;
       }
-      if ( !*(_QWORD *)(v7 + 96) )
+      if ( !*(_QWORD *)(v6 + 96) )
       {
         wil::details::in1diag3::_FailFast_Unexpected(
           retaddr,
           710LL,
           (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snapflyouthost.cpp",
-          v9);
+          v8);
       }
       winrt::Windows::System::DispatcherQueue::operator=(
         (winrt::Windows::Foundation::IUnknown *)(a1 + 104),
-        (winrt::Windows::Foundation::IUnknown *)(v7 + 96));
+        (winrt::Windows::Foundation::IUnknown *)(v6 + 96));
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)(a1 + 120));
 LABEL_14:
       winrt::com_ptr<SnapFlyoutHost>::release_ref((volatile signed __int64 **)(a1 + 112));
       *(_QWORD *)(a1 + 128) = a1 + 104;
       *(_DWORD *)(a1 + 136) = 0;
       *(_BYTE *)(a1 + 140) = 0;
-      v11 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
+      v10 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std__UIAsyncAction_Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
               *(_QWORD *)(a1 + 848),
               (_QWORD *)(a1 + 144),
               a1 + 128);
-      *(_QWORD *)(a1 + 832) = v11;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)v11)
+      *(_QWORD *)(a1 + 832) = v10;
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready()
         || (*v2 = 8,
             !___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__PEAVSnapFlyoutHost__AEBV__unique_any_t_V__unique_storage_U__resource_policy_PEAU_RTL_SRWLOCK__P6AXPEAU1__Z_1_ReleaseSRWLockExclusive__YAX0_ZU__integral_constant__K_00_wistd__PEAU1_PEAU1__0A___T_details_wil___details_wil___wil___experimental_std_____notify_awaiter_Uawaitable__1__resume_foreground_winrt__YA_AEBUDispatcherQueue_System_Windows_3_W4DispatcherQueuePriority_563__Z__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__PEAVSnapFlyoutHost__AEBV__unique_any_t_V__unique_storage_U__resource_policy_PEAU_RTL_SRWLOCK__P6AXPEAU1__Z_1_ReleaseSRWLockExclusive__YAX0_ZU__integral_constant__K_00_wistd__PEAU1_PEAU1__0A___T_details_wil___details_wil___wil___experimental_std___experimental_std___Z(
-               v11,
+               v10,
                a1)) )
       {
 LABEL_18:
         _await_resume___notify_awaiter_Uawaitable__1__resume_foreground_winrt__YA_AEBUDispatcherQueue_System_Windows_3_W4DispatcherQueuePriority_563__Z__impl_winrt__QEAA_XZ(*(_QWORD *)(a1 + 832));
-        v12 = (volatile signed __int64 **)(a1 + 152);
+        v11 = (volatile signed __int64 **)(a1 + 152);
         winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)(a1 + 16), (_QWORD *)(a1 + 152));
         if ( *(_QWORD *)(a1 + 152) )
         {
-          v13 = *(_QWORD *)(a1 + 865);
-          wil::srwlock::lock_shared((RTL_SRWLOCK *)(v13 + 176), (RTL_SRWLOCK **)(a1 + 160));
-          if ( *(_DWORD *)(a1 + 885) != *(_DWORD *)(v13 + 48) )
+          v12 = *(_QWORD *)(a1 + 865);
+          wil::srwlock::lock_shared((RTL_SRWLOCK *)(v12 + 176), (RTL_SRWLOCK **)(a1 + 160));
+          if ( *(_DWORD *)(a1 + 885) != *(_DWORD *)(v12 + 48) )
           {
             *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::operator->(
                           (volatile signed __int32 **)(a1 + 905),
@@ -244,41 +242,41 @@ LABEL_18:
             goto LABEL_34;
           }
           SnapFlyoutHost::TryGetVisibleFlyoutInstance<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>>(
-            v13,
+            v12,
             (_QWORD *)(a1 + 176));
-          v15 = *v14;
-          if ( *v14 )
+          v14 = *v13;
+          if ( *v13 )
           {
-            *(_DWORD *)(a1 + 192) = *(_DWORD *)(*(_QWORD *)(v15 + 8) + 320LL);
+            *(_DWORD *)(a1 + 192) = *(_DWORD *)(*(_QWORD *)(v14 + 8) + 320LL);
             SnapFlyoutTelemetry::SnapFlyout_ShutdownPrevious<unsigned int>((int *)(a1 + 192));
-            winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::Shutdown(*(winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance **)(v15 + 8));
+            winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::Shutdown(*(winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance **)(v14 + 8));
           }
-          v16 = *(std::_Ref_count_base **)(a1 + 184);
-          if ( v16 )
+          v15 = *(std::_Ref_count_base **)(a1 + 184);
+          if ( v15 )
           {
-            std::_Ref_count_base::_Decref(v16);
+            std::_Ref_count_base::_Decref(v15);
           }
           wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)(a1 + 160));
-          v17 = *(_DWORD *)(a1 + 913) & 1;
-          v18 = (*(_DWORD *)(a1 + 913) & 2) != 0;
+          v16 = *(_DWORD *)(a1 + 913) & 1;
+          v17 = (*(_DWORD *)(a1 + 913) & 2) != 0;
           winrt::make_self<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance,>((_QWORD *)(a1 + 200));
           if ( winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::Initialize(
                  *(_QWORD *)(a1 + 200),
                  *(_DWORD *)(a1 + 885),
                  *(_QWORD *)(a1 + 873),
+                 v16,
                  v17,
-                 v18,
                  *(_DWORD *)(a1 + 881),
                  *(_DWORD *)(a1 + 889),
                  *(HMONITOR *)(a1 + 897)) )
           {
-            wil::srwlock::lock_exclusive((RTL_SRWLOCK *)(v13 + 176), (RTL_SRWLOCK **)(a1 + 208));
+            wil::srwlock::lock_exclusive((RTL_SRWLOCK *)(v12 + 176), (RTL_SRWLOCK **)(a1 + 208));
             SnapFlyoutHost::FlyoutInstanceRecord::FlyoutInstanceRecord(a1 + 240, (volatile signed __int32 **)(a1 + 905));
             winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::as<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance>(
               (volatile signed __int64 **)(a1 + 200),
               (_QWORD *)(a1 + 352));
             weak = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
-                     (volatile signed __int64 *)v13,
+                     (volatile signed __int64 *)v12,
                      (_QWORD *)(a1 + 384));
             *(_QWORD *)(a1 + 368) = SnapFlyoutHost::OnFlyoutInstanceReady;
             *(_DWORD *)(a1 + 376) = 0;
@@ -287,147 +285,147 @@ LABEL_18:
               (_QWORD *)(a1 + 360),
               weak,
               (__int128 *)(a1 + 720));
-            v21 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::InstanceReady(
+            v20 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::InstanceReady(
                     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 352),
                     (__int64 *)(a1 + 392),
-                    v20,
+                    v19,
                     (_QWORD *)(a1 + 360));
             __4__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BIA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
               (__int64 *)(a1 + 256),
-              v21);
+              v20);
             __1__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BIA_AA_impl_winrt__QEAA_XZ((__int64 *)(a1 + 392));
             winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 360));
             winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>::~weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>((__int64 *)(a1 + 384));
-            v22 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
-                    (volatile signed __int64 *)v13,
+            v21 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
+                    (volatile signed __int64 *)v12,
                     (_QWORD *)(a1 + 432));
             *(_QWORD *)(a1 + 416) = SnapFlyoutHost::OnFlyoutInstanceShown;
             *(_DWORD *)(a1 + 424) = 0;
             *(_OWORD *)(a1 + 736) = *(_OWORD *)(a1 + 416);
             winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceShownHandler::SnapFlyoutInstanceShownHandler(
               (_QWORD *)(a1 + 408),
-              v22,
+              v21,
               (__int128 *)(a1 + 736));
-            v24 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::InstanceShown(
+            v23 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::InstanceShown(
                     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 352),
                     (__int64 *)(a1 + 440),
-                    v23,
+                    v22,
                     (_QWORD *)(a1 + 408));
             __4__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BJA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
               (__int64 *)(a1 + 272),
-              v24);
+              v23);
             __1__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BJA_AA_impl_winrt__QEAA_XZ((__int64 *)(a1 + 440));
             winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 408));
             winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>::~weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>((__int64 *)(a1 + 432));
-            v25 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
-                    (volatile signed __int64 *)v13,
+            v24 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
+                    (volatile signed __int64 *)v12,
                     (_QWORD *)(a1 + 480));
             *(_QWORD *)(a1 + 464) = SnapFlyoutHost::OnFlyoutInstanceShutdown;
             *(_DWORD *)(a1 + 472) = 0;
             *(_OWORD *)(a1 + 752) = *(_OWORD *)(a1 + 464);
             winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler::SnapFlyoutInstanceHandler(
               (_QWORD *)(a1 + 456),
-              v25,
+              v24,
               (__int128 *)(a1 + 752));
-            v27 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::InstanceShutdown(
+            v26 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::InstanceShutdown(
                     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 352),
                     (__int64 *)(a1 + 488),
-                    v26,
+                    v25,
                     (_QWORD *)(a1 + 456));
             __4__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BKA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
               (__int64 *)(a1 + 288),
-              v27);
+              v26);
             __1__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BKA_AA_impl_winrt__QEAA_XZ((__int64 *)(a1 + 488));
             winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 456));
             winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>::~weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>((__int64 *)(a1 + 480));
-            v28 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
-                    (volatile signed __int64 *)v13,
+            v27 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
+                    (volatile signed __int64 *)v12,
                     (_QWORD *)(a1 + 528));
             *(_QWORD *)(a1 + 512) = SnapFlyoutHost::OnFlyoutInstancePointerEntered;
             *(_DWORD *)(a1 + 520) = 0;
             *(_OWORD *)(a1 + 768) = *(_OWORD *)(a1 + 512);
             winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler::SnapFlyoutInstanceHandler(
               (_QWORD *)(a1 + 504),
-              v28,
+              v27,
               (__int128 *)(a1 + 768));
-            v30 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::PointerEntered(
+            v29 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::PointerEntered(
                     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 352),
                     (__int64 *)(a1 + 536),
-                    v29,
+                    v28,
                     (_QWORD *)(a1 + 504));
             __4__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BLA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
               (__int64 *)(a1 + 304),
-              v30);
+              v29);
             __1__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BLA_AA_impl_winrt__QEAA_XZ((__int64 *)(a1 + 536));
             winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 504));
             winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>::~weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>((__int64 *)(a1 + 528));
-            v31 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
-                    (volatile signed __int64 *)v13,
+            v30 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
+                    (volatile signed __int64 *)v12,
                     (_QWORD *)(a1 + 576));
             *(_QWORD *)(a1 + 560) = SnapFlyoutHost::OnFlyoutInstancePointerExited;
             *(_DWORD *)(a1 + 568) = 0;
             *(_OWORD *)(a1 + 784) = *(_OWORD *)(a1 + 560);
             winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler::SnapFlyoutInstanceHandler(
               (_QWORD *)(a1 + 552),
-              v31,
+              v30,
               (__int128 *)(a1 + 784));
-            v33 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::PointerExited(
+            v32 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::PointerExited(
                     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 352),
                     (__int64 *)(a1 + 584),
-                    v32,
+                    v31,
                     (_QWORD *)(a1 + 552));
             __4__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BMA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
               (__int64 *)(a1 + 320),
-              v33);
+              v32);
             __1__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BMA_AA_impl_winrt__QEAA_XZ((__int64 *)(a1 + 584));
             winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 552));
             winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>::~weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>((__int64 *)(a1 + 576));
-            v34 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
-                    (volatile signed __int64 *)v13,
+            v33 = winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_weak(
+                    (volatile signed __int64 *)v12,
                     (_QWORD *)(a1 + 624));
             *(_QWORD *)(a1 + 608) = SnapFlyoutHost::OnFlyoutInstanceDismissRequested;
             *(_DWORD *)(a1 + 616) = 0;
             *(_OWORD *)(a1 + 800) = *(_OWORD *)(a1 + 608);
             winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler::SnapFlyoutInstanceHandler(
               (_QWORD *)(a1 + 600),
-              v34,
+              v33,
               (__int128 *)(a1 + 800));
-            v36 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::DismissRequested(
+            v35 = winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::DismissRequested(
                     (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 352),
                     (__int64 *)(a1 + 632),
-                    v35,
+                    v34,
                     (_QWORD *)(a1 + 600));
             __4__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BNA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
               (__int64 *)(a1 + 336),
-              v36);
+              v35);
             __1__event_revoker_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt___MP8type___abi_UISnapFlyoutInstance_SnapComponent_Shell_Internal_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BNA_AA_impl_winrt__QEAA_XZ((__int64 *)(a1 + 632));
             winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 600));
             winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>::~weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>((__int64 *)(a1 + 624));
             winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>::operator=(
               (volatile __int64 **)(a1 + 248),
               (volatile __int64 **)(a1 + 200));
-            v37 = std::make_shared<SnapFlyoutHost::FlyoutInstanceRecord,SnapFlyoutHost::FlyoutInstanceRecord>(
+            v36 = std::make_shared<SnapFlyoutHost::FlyoutInstanceRecord,SnapFlyoutHost::FlyoutInstanceRecord>(
                     (__int64 *)(a1 + 648),
                     (__int64 *)(a1 + 240));
-            std::vector<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceRecord>>::push_back((_QWORD *)(v13 + 24), v37);
-            v38 = *(std::_Ref_count_base **)(a1 + 656);
-            if ( v38 )
+            std::vector<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceRecord>>::push_back((_QWORD *)(v12 + 24), v36);
+            v37 = *(std::_Ref_count_base **)(a1 + 656);
+            if ( v37 )
             {
-              std::_Ref_count_base::_Decref(v38);
+              std::_Ref_count_base::_Decref(v37);
             }
             if ( *(_DWORD *)(a1 + 881) == 2 )
             {
-              v39 = std::make_pair<HMONITOR__ * &,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance &>(
+              v38 = std::make_pair<HMONITOR__ * &,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance &>(
                       (_QWORD *)(a1 + 664),
                       (_QWORD *)(a1 + 897),
                       (_QWORD *)(a1 + 352));
               std::_Tree<std::_Tmap_traits<HMONITOR__ *,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance,std::less<HMONITOR__ *>,std::allocator<std::pair<HMONITOR__ * const,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance>>,0>>::emplace<std::pair<HMONITOR__ *,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance>>(
-                (__int64 *)(v13 + 144),
+                (__int64 *)(v12 + 144),
                 a1 + 680,
-                v39);
+                v38);
               std::pair<HMONITOR__ *,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance>::~pair<HMONITOR__ *,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance>((char *)(a1 + 664));
-              *(_DWORD *)(v13 + 120) = *(_DWORD *)(a1 + 889);
-              *(_QWORD *)(v13 + 128) = *(_QWORD *)(a1 + 873);
+              *(_DWORD *)(v12 + 120) = *(_DWORD *)(a1 + 889);
+              *(_QWORD *)(v12 + 128) = *(_QWORD *)(a1 + 873);
             }
             winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 352));
             SnapFlyoutHost::FlyoutInstanceRecord::~FlyoutInstanceRecord((SnapFlyoutHost::FlyoutInstanceRecord *)(a1 + 240));
@@ -438,21 +436,21 @@ LABEL_18:
             SnapFlyoutTelemetry::SnapFlyout_InstanceFailed<unsigned int &>((int *)(a1 + 885));
           }
           winrt::com_ptr<TouchEdgeGripperWindow>::release_ref((volatile __int64 **)(a1 + 200));
-          v12 = (volatile signed __int64 **)(a1 + 152);
+          v11 = (volatile signed __int64 **)(a1 + 152);
         }
-        winrt::com_ptr<SnapFlyoutHost>::release_ref(v12);
+        winrt::com_ptr<SnapFlyoutHost>::release_ref(v11);
         winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>::~TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>((winrt::Windows::Foundation::IUnknown *)(a1 + 104));
         winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>::~weak_ref<winrt::Windows::Internal::Shell::implementation::DashboardManager>((__int64 *)(a1 + 16));
 LABEL_34:
         *(_QWORD *)(a1 + 848) = a1 - 96;
-        v40 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,LockScreenWidgetPackageHelperBase *,winrt::hstring,winrt::hstring,winrt::Windows::ApplicationModel::PackageVersion,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::final_suspend(
+        v39 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,LockScreenWidgetPackageHelperBase *,winrt::hstring,winrt::hstring,winrt::Windows::ApplicationModel::PackageVersion,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>,std::function<void (winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &)>>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::final_suspend(
                 a1 - 96,
                 (_QWORD *)(a1 + 704));
-        *(_QWORD *)(a1 + 696) = v40;
+        *(_QWORD *)(a1 + 696) = v39;
         *v2 = 0;
         if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SnapFlyoutHost *,HWND__ *,enum winrt::Windows::Internal::Shell::SnapComponent::SnapControlType,unsigned int,enum winrt::WindowsUdk::UI::Shell::InputDeviceKind,HMONITOR__ *,tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>,enum SnapFlyoutHost::ShowFlags>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::final_suspend_awaiter::await_suspend(
-                v40,
-                v41) )
+                v39,
+                v40) )
         {
 LABEL_35:
           *(_QWORD *)(a1 + 848) = a1 - 96;

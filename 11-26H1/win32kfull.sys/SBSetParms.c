@@ -6,13 +6,13 @@
  *     WPP_RECORDER_AND_TRACE_SF_dlDdddddl
  */
 
-__int64 __fastcall SBSetParms(struct tagSBDATA *a1, struct tagSCROLLINFO *a2, int *a3, int *a4)
+__int64 __fastcall SBSetParms(struct tagSBDATA *a1, unsigned __int64 nPos, int *a3, int *a4)
 {
   UINT fMask; // r10d
   struct tagSCROLLINFO *v7; // r15
-  __int64 v9; // r8
-  int nMax; // ecx
-  int nMin; // eax
+  char v9; // r8
+  int v10; // ecx
+  int v11; // eax
   int v12; // eax
   UINT v13; // ecx
   UINT nPage; // eax
@@ -20,7 +20,7 @@ __int64 __fastcall SBSetParms(struct tagSBDATA *a1, struct tagSCROLLINFO *a2, in
   int v16; // eax
   int v17; // ecx
   bool v18; // cf
-  int nPos; // eax
+  int v19; // eax
   int v20; // ecx
   UINT v21; // ecx
   __int64 UserSessionState; // rax
@@ -28,33 +28,33 @@ __int64 __fastcall SBSetParms(struct tagSBDATA *a1, struct tagSCROLLINFO *a2, in
   __int64 v25; // [rsp+28h] [rbp-A0h]
   __int64 v26; // [rsp+30h] [rbp-98h]
   __int64 v27; // [rsp+38h] [rbp-90h]
-  unsigned int v28; // [rsp+90h] [rbp-38h]
+  BOOL v28; // [rsp+90h] [rbp-38h]
   char v29; // [rsp+94h] [rbp-34h]
   char v30; // [rsp+D8h] [rbp+10h]
 
-  fMask = a2->fMask;
+  fMask = *(_DWORD *)(nPos + 4);
   v28 = 0;
-  v7 = a2;
+  v7 = (struct tagSCROLLINFO *)nPos;
   if ( (fMask & 0x1000) != 0 )
   {
     *a4 = *((_DWORD *)a1 + 3);
   }
-  v9 = 1LL;
+  v9 = 1;
   v29 = 1;
   if ( (fMask & 1) != 0 )
   {
-    nMax = a2->nMax;
-    nMin = a2->nMin;
-    LODWORD(a2) = nMin == nMax;
-    v28 = (unsigned int)a2;
-    if ( nMin > nMax )
+    v10 = *(_DWORD *)(nPos + 12);
+    v11 = *(_DWORD *)(nPos + 8);
+    nPos = v11 == v10;
+    v28 = v11 == v10;
+    if ( v11 > v10 )
     {
-      v7->nMax = nMin;
-      nMax = nMin;
+      v7->nMax = v11;
+      v10 = v11;
     }
-    if ( *(_DWORD *)a1 != nMin || *((_DWORD *)a1 + 1) != nMax )
+    if ( *(_DWORD *)a1 != v11 || *((_DWORD *)a1 + 1) != v10 )
     {
-      *(_DWORD *)a1 = nMin;
+      *(_DWORD *)a1 = v11;
       *((_DWORD *)a1 + 1) = v7->nMax;
       fMask = v7->fMask;
       if ( (fMask & 2) == 0 )
@@ -111,25 +111,25 @@ LABEL_14:
     v16 = *((_DWORD *)a1 + 2);
     v17 = v16 - 1;
     v18 = v16 != 0;
-    nPos = *(_DWORD *)a1;
+    v19 = *(_DWORD *)a1;
     v20 = *((_DWORD *)a1 + 1) - (v18 ? v17 : 0);
-    LODWORD(a2) = v7->nPos;
-    if ( (int)a2 < *(_DWORD *)a1 )
+    nPos = (unsigned int)v7->nPos;
+    if ( (int)nPos < *(_DWORD *)a1 )
     {
-      v7->nPos = nPos;
+      v7->nPos = v19;
     }
     else
     {
-      nPos = v7->nPos;
-      if ( (int)a2 > v20 )
+      v19 = v7->nPos;
+      if ( (int)nPos > v20 )
       {
         v7->nPos = v20;
-        nPos = v20;
+        v19 = v20;
       }
     }
-    if ( *((_DWORD *)a1 + 3) != nPos )
+    if ( *((_DWORD *)a1 + 3) != v19 )
     {
-      *((_DWORD *)a1 + 3) = nPos;
+      *((_DWORD *)a1 + 3) = v19;
       v15 = 1;
       v28 = 1;
     }
@@ -157,13 +157,13 @@ LABEL_26:
     || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
     || WPP_GLOBAL_Control->Level < 4u )
   {
-    LOBYTE(v9) = 0;
+    v9 = 0;
     v29 = 0;
   }
   v30 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( (_BYTE)v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, v9);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, nPos);
     WPP_RECORDER_AND_TRACE_SF_dlDdddddl(
       WPP_GLOBAL_Control->Logger,
       v29,

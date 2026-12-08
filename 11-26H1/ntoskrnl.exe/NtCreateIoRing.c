@@ -36,7 +36,7 @@ NTSTATUS NtCreateIoRing(
         PVOID OutputParameters)
 {
   SIZE_T v5; // r14
-  char v8; // si
+  KPROCESSOR_MODE v8; // si
   NTSTATUS Section; // edi
   __int64 ULong64FromUser; // rax
   unsigned int v11; // edx

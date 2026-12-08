@@ -9,26 +9,23 @@
 
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall wil::ExpandEnvironmentStringsW<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
-        _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+        _QWORD *a1)
 {
-  int v4; // eax
+  int v2; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   *a1 = 0LL;
   *a1 = 0LL;
-  v4 = wil::ExpandEnvironmentStringsW<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
+  v2 = wil::ExpandEnvironmentStringsW<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
          (__int64)L"%SystemRoot%\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\DesktopSpotlight\\Assets\\Images",
-         (__int64)a1,
-         a3);
-  if ( v4 < 0 )
+         (__int64)a1);
+  if ( v2 < 0 )
   {
     wil::details::in1diag3::_Throw_Hr(
       retaddr,
       592LL,
       (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource/wil/win32_helpers.h",
-      (const char *)(unsigned int)v4,
+      (const char *)(unsigned int)v2,
       1);
   }
   return a1;

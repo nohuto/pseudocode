@@ -196,9 +196,7 @@ __int64 __fastcall NtfsSetShortNameInfo(__int64 a1, __int64 a2, _IRP *a3, __int6
   if ( v15 )
   {
     if ( (v15 & 1) != 0
-      || (IsFatNameValid = NtfsIsFatNameValid(a4, (const UNICODE_STRING *)v80, 0LL, (__int64)v12),
-          v13 = 0LL,
-          !IsFatNameValid) )
+      || (IsFatNameValid = NtfsIsFatNameValid(a4, (const UNICODE_STRING *)v80), v13 = 0LL, !IsFatNameValid) )
     {
       if ( !NtfsStatusDebugFlags )
       {

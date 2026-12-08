@@ -110,53 +110,47 @@ PVOID __fastcall ExAllocateHeapPool(
   ULONG v73; // eax
   int v74; // r11d
   __int64 v75; // rcx
-  __int64 v76; // rdx
-  __int64 v77; // r8
-  __int64 v78; // r9
-  _QWORD *v79; // rax
-  unsigned __int64 v80; // rbx
-  int v81; // r10d
-  __int64 v82; // rcx
-  __int64 v83; // rdx
-  __int64 v84; // r8
-  __int64 v85; // r9
+  _QWORD *v76; // rax
+  unsigned __int64 v77; // rbx
+  int v78; // r10d
+  __int64 v79; // rcx
   _QWORD *LimitEntry; // rax
   unsigned __int64 OldIrql; // rsi
-  unsigned __int64 v88; // r8
+  unsigned __int64 v82; // r8
   unsigned __int64 HeapSpecialPool; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v93; // eax
-  bool v94; // zf
-  __int64 v95; // r9
-  unsigned __int64 v96; // rcx
-  __int64 v97; // rax
-  unsigned __int64 v98; // rax
-  unsigned __int8 v99; // al
-  struct _KPRCB *v100; // r10
-  _DWORD *v101; // r9
-  int v102; // eax
-  int v103; // [rsp+40h] [rbp-81h]
-  unsigned int v104; // [rsp+40h] [rbp-81h]
-  __int64 *v105; // [rsp+48h] [rbp-79h]
-  __int64 v106; // [rsp+48h] [rbp-79h]
-  __int64 v107; // [rsp+48h] [rbp-79h]
-  unsigned __int64 v108; // [rsp+50h] [rbp-71h]
-  int v109; // [rsp+58h] [rbp-69h] BYREF
+  int v87; // eax
+  bool v88; // zf
+  __int64 v89; // r9
+  unsigned __int64 v90; // rcx
+  __int64 v91; // rax
+  unsigned __int64 v92; // rax
+  unsigned __int8 v93; // al
+  struct _KPRCB *v94; // r10
+  _DWORD *v95; // r9
+  int v96; // eax
+  int v97; // [rsp+40h] [rbp-81h]
+  unsigned int v98; // [rsp+40h] [rbp-81h]
+  __int64 *v99; // [rsp+48h] [rbp-79h]
+  __int64 v100; // [rsp+48h] [rbp-79h]
+  __int64 v101; // [rsp+48h] [rbp-79h]
+  unsigned __int64 v102; // [rsp+50h] [rbp-71h]
+  int v103; // [rsp+58h] [rbp-69h] BYREF
   _SLIST_ENTRY **p_Next; // [rsp+60h] [rbp-61h] BYREF
-  _SLIST_ENTRY *v111; // [rsp+68h] [rbp-59h] BYREF
-  __int64 v112; // [rsp+70h] [rbp-51h]
-  __int64 v113; // [rsp+78h] [rbp-49h]
-  __int64 v114; // [rsp+80h] [rbp-41h]
+  _SLIST_ENTRY *v105; // [rsp+68h] [rbp-59h] BYREF
+  __int64 v106; // [rsp+70h] [rbp-51h]
+  __int64 v107; // [rsp+78h] [rbp-49h]
+  __int64 v108; // [rsp+80h] [rbp-41h]
   PSLIST_ENTRY ListEnd; // [rsp+88h] [rbp-39h] BYREF
-  _KLOCK_QUEUE_HANDLE v116; // [rsp+90h] [rbp-31h] BYREF
+  _KLOCK_QUEUE_HANDLE v110; // [rsp+90h] [rbp-31h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+A8h] [rbp-19h] BYREF
-  __int128 v118; // [rsp+C0h] [rbp-1h] BYREF
-  __int64 v119; // [rsp+D0h] [rbp+Fh]
+  __int128 v112; // [rsp+C0h] [rbp-1h] BYREF
+  __int64 v113; // [rsp+D0h] [rbp+Fh]
   __int64 retaddr; // [rsp+118h] [rbp+57h]
-  unsigned int v121; // [rsp+120h] [rbp+5Fh]
-  unsigned int v122; // [rsp+130h] [rbp+6Fh]
+  unsigned int v115; // [rsp+120h] [rbp+5Fh]
+  unsigned int v116; // [rsp+130h] [rbp+6Fh]
 
   v5 = 0LL;
   v6 = (unsigned int)BugCheckParameter2;
@@ -197,16 +191,16 @@ LABEL_6:
     v14 = a5;
   }
   v15 = Tag & 0x7FFFFFFF;
-  v122 = v15;
+  v116 = v15;
   if ( !v15 )
   {
     v15 = 811884866;
-    v122 = 811884866;
+    v116 = 811884866;
   }
   if ( BugCheckParameter3 <= 0xFE0
     && (MmSpecialPoolTag
      && BugCheckParameter3
-     && ((unsigned int)ExCheckSingleFilter(v15, MmSpecialPoolTag) || v88 >= v9 + 16 && v88 < v9 + 32)
+     && ((unsigned int)ExCheckSingleFilter(v15, MmSpecialPoolTag) || v82 >= v9 + 16 && v82 < v9 + 32)
      || (v14 & 1) != 0) )
   {
     HeapSpecialPool = ExAllocateHeapSpecialPool(v13, v9, v15);
@@ -293,7 +287,7 @@ LABEL_191:
       Heap = RtlpHpSegAlloc(v67, v54, v54, v54, ((unsigned int)v13 >> 9) & 2);
     }
     v56 = Heap;
-    v108 = Heap;
+    v102 = Heap;
     if ( !Heap )
     {
       v45 = 0LL;
@@ -301,12 +295,12 @@ LABEL_191:
     }
     if ( !(unsigned int)ExpAddTagForBigPages(Heap, v15, v54, v13, 0, 0) )
     {
-      v11 = v108;
+      v11 = v102;
       v5 = 0LL;
       v45 = 0LL;
       goto LABEL_191;
     }
-    memset(&v116, 0, sizeof(v116));
+    memset(&v110, 0, sizeof(v110));
     if ( v15 == PoolHitTag )
     {
       __debugbreak();
@@ -318,14 +312,14 @@ LABEL_191:
     }
     LODWORD(v57) = KeGetPcr()->Prcb.Number;
     v58 = PoolTrackTableSize;
-    v107 = PoolTrackTableSize;
+    v101 = PoolTrackTableSize;
     v59 = (__int64)*(&ExPoolTagTables + v57);
     v60 = PoolTrackTableMask;
-    v114 = v59;
-    v113 = PoolTrackTableMask;
+    v108 = v59;
+    v107 = PoolTrackTableMask;
     v61 = PoolTrackTableMask & ((40543 * v15) ^ ((40543 * (unsigned __int64)v15) >> 32));
     v62 = v61;
-    v104 = v61;
+    v98 = v61;
     while ( 1 )
     {
       v63 = 80LL * v61;
@@ -344,20 +338,20 @@ LABEL_99:
         {
           ExpInsertPoolTrackerExpansion(v15, v54, v13 & 0xFFFFFFDF);
 LABEL_102:
-          v45 = v108;
+          v45 = v102;
           goto LABEL_61;
         }
       }
       else
       {
-        v81 = *(_DWORD *)(v63 + PoolTrackTable);
-        if ( v81 )
+        v78 = *(_DWORD *)(v63 + PoolTrackTable);
+        if ( v78 )
         {
-          *(_DWORD *)v65 = v81;
-          v82 = *(_QWORD *)(v63 + PoolTrackTable + 72);
-          if ( v82 )
+          *(_DWORD *)v65 = v78;
+          v79 = *(_QWORD *)(v63 + PoolTrackTable + 72);
+          if ( v79 )
           {
-            *(_QWORD *)(v65 + 72) = v82;
+            *(_QWORD *)(v65 + 72) = v79;
           }
         }
         else
@@ -366,42 +360,42 @@ LABEL_102:
           {
             goto LABEL_99;
           }
-          KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &v116);
-          v112 = v63 + PoolTrackTable;
+          KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &v110);
+          v106 = v63 + PoolTrackTable;
           if ( !*(_DWORD *)(v63 + PoolTrackTable) )
           {
             LimitEntry = ExpPlFindLimitEntry(v15);
-            *(_QWORD *)(v112 + 72) = LimitEntry;
+            *(_QWORD *)(v106 + 72) = LimitEntry;
             *(_QWORD *)(v65 + 72) = LimitEntry;
             *(_DWORD *)(v63 + PoolTrackTable) = v15;
             *(_DWORD *)v65 = v15;
           }
-          KxReleaseQueuedSpinLock((signed __int64)&v116, v83, v84, v85);
-          OldIrql = v116.OldIrql;
+          KxReleaseQueuedSpinLock((signed __int64)&v110);
+          OldIrql = v110.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
             CurrentIrql = KeGetCurrentIrql();
             if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
               && CurrentIrql <= 0xFu
-              && v116.OldIrql <= 0xFu
+              && v110.OldIrql <= 0xFu
               && CurrentIrql >= 2u )
             {
               CurrentPrcb = KeGetCurrentPrcb();
               SchedulerAssist = CurrentPrcb->SchedulerAssist;
-              v93 = ~(unsigned __int16)(-1LL << (v116.OldIrql + 1));
-              v94 = (v93 & SchedulerAssist[5]) == 0;
-              SchedulerAssist[5] &= v93;
-              if ( v94 )
+              v87 = ~(unsigned __int16)(-1LL << (v110.OldIrql + 1));
+              v88 = (v87 & SchedulerAssist[5]) == 0;
+              SchedulerAssist[5] &= v87;
+              if ( v88 )
               {
                 KiRemoveSystemWorkPriorityKick(CurrentPrcb);
               }
             }
           }
           __writecr8(OldIrql);
-          v60 = v113;
-          v62 = v104;
-          v59 = v114;
-          v58 = v107;
+          v60 = v107;
+          v62 = v98;
+          v59 = v108;
+          v58 = v101;
         }
       }
     }
@@ -488,23 +482,23 @@ LABEL_26:
   v23 = v21;
   if ( (v21 || (v23 = qword_140C6B3A8) != 0) && v20 > v23 )
   {
-    v95 = *(_QWORD *)(v18 + 56);
-    if ( !v95 )
+    v89 = *(_QWORD *)(v18 + 56);
+    if ( !v89 )
     {
 LABEL_136:
       v11 = 0LL;
       goto LABEL_190;
     }
-    RtlpLogHeapFailure(20, v18, 0LL, v95, v20, v21);
+    RtlpLogHeapFailure(20, v18, 0LL, v89, v20, v21);
     goto LABEL_169;
   }
-  v103 = (int)v5;
+  v97 = (int)v5;
   v24 = (unsigned __int64)v5;
-  v111 = v5;
+  v105 = v5;
   if ( (v22 & 0x1000000) == 0 )
   {
     v25 = *(_DWORD *)(v18 + 24);
-    v103 = v25;
+    v97 = v25;
     if ( v25 )
     {
       v22 |= 8u;
@@ -516,11 +510,11 @@ LABEL_136:
                   v18,
                   0LL,
                   1LL,
-                  &v111) < 0 )
+                  &v105) < 0 )
       {
         goto LABEL_169;
       }
-      v24 = (unsigned __int64)v111;
+      v24 = (unsigned __int64)v105;
       v5 = 0LL;
     }
   }
@@ -551,10 +545,10 @@ LABEL_136:
   {
     v28 = v26 + 2;
   }
-  v105 = (__int64 *)(v18
-                   + 896
-                   + 8 * (*((unsigned __int8 *)RtlpLfhBucketIndexMap + ((unsigned int)(v28 + 15) >> 4)) + 16LL));
-  if ( (*v105 & 1) != 0 )
+  v99 = (__int64 *)(v18
+                  + 896
+                  + 8 * (*((unsigned __int8 *)RtlpLfhBucketIndexMap + ((unsigned int)(v28 + 15) >> 4)) + 16LL));
+  if ( (*v99 & 1) != 0 )
   {
     updated = RtlpHpLfhBucketUpdateStats(v18 + 896, v28, 1);
     v27 = v22 & 0x13000003;
@@ -567,7 +561,7 @@ LABEL_105:
     }
   }
   v29 = 128LL;
-  v30 = *v105;
+  v30 = *v99;
   if ( (RtlpHpLfhPerfFlags & 0x400) != 0 )
   {
     v29 = 192LL;
@@ -601,28 +595,28 @@ LABEL_106:
     {
       if ( v26 > *(unsigned int *)(v18 + 528) )
       {
-        v97 = (__int64)RtlpHpLargeAlloc(v18, v20, v26, v27);
+        v91 = (__int64)RtlpHpLargeAlloc(v18, v20, v26, v27);
       }
       else
       {
-        v96 = v18 + 320;
+        v90 = v18 + 320;
         if ( v26 > *(unsigned int *)(v18 + 336) )
         {
-          v96 = v18 + 512;
+          v90 = v18 + 512;
         }
-        v97 = RtlpHpSegAlloc(v96, v20, v26, v26, v27);
+        v91 = RtlpHpSegAlloc(v90, v20, v26, v26, v27);
       }
-      v32 = v97;
+      v32 = v91;
     }
     else
     {
-      v109 = (int)v5;
-      v119 = 0LL;
-      v118 = 0LL;
-      v32 = (unsigned __int64)RtlpHpVsContextAllocateInternal(v18 + 704, v20, v34, v27, &v118, &v109);
-      if ( v109 && (v22 & 1) == 0 )
+      v103 = (int)v5;
+      v113 = 0LL;
+      v112 = 0LL;
+      v32 = (unsigned __int64)RtlpHpVsContextAllocateInternal(v18 + 704, v20, v34, v27, &v112, &v103);
+      if ( v103 && (v22 & 1) == 0 )
       {
-        RtlpHpReleaseQueuedLockExclusive(*(_DWORD *)(v18 + 712), (__int64)&v118);
+        RtlpHpReleaseQueuedLockExclusive(*(_DWORD *)(v18 + 712), (__int64)&v112);
       }
     }
   }
@@ -630,16 +624,16 @@ LABEL_106:
   {
     if ( (v22 & 0x30000F08) != 0 )
     {
-      v98 = RtlpHpExtrasAppend(v18, v32, v20, v33, (unsigned __int64)v111, v22, 0);
-      if ( v103 )
+      v92 = RtlpHpExtrasAppend(v18, v32, v20, v33, (unsigned __int64)v105, v22, 0);
+      if ( v97 )
       {
-        *(_BYTE *)(v98 + 2) ^= (*(_BYTE *)(v98 + 2) ^ v103) & 0xF;
-        if ( (_WORD)v103 != 1
+        *(_BYTE *)(v92 + 2) ^= (*(_BYTE *)(v92 + 2) ^ v97) & 0xF;
+        if ( (_WORD)v97 != 1
           || (int)((__int64 (__fastcall *)(__int64, unsigned __int64, __int64, unsigned __int64))CLFS_LSN_NULL_EXT)(
                     v18,
                     v32,
                     2LL,
-                    v98 + 16) < 0 )
+                    v92 + 16) < 0 )
         {
           RtlpHpFreeHeap((_DWORD *)v18, v32, v22, 0LL, 0LL);
           goto LABEL_169;
@@ -673,13 +667,13 @@ LABEL_50:
   LODWORD(v36) = KeGetPcr()->Prcb.Number;
   v37 = v35 & 0xFFFFFFDF;
   v38 = PoolTrackTableMask;
-  v112 = PoolTrackTableMask;
+  v106 = PoolTrackTableMask;
   v39 = (__int64)*(&ExPoolTagTables + v36);
-  v106 = PoolTrackTableSize;
-  v113 = v39;
+  v100 = PoolTrackTableSize;
+  v107 = v39;
   v40 = PoolTrackTableMask & ((40543 * v15) ^ ((40543 * (unsigned __int64)v15) >> 32));
   v41 = v40;
-  v121 = v40;
+  v115 = v40;
   do
   {
     while ( 1 )
@@ -687,7 +681,7 @@ LABEL_50:
       v42 = 80LL * v40;
       v43 = *(_DWORD *)(v39 + v42);
       v44 = v39 + v42;
-      if ( v43 == v122 )
+      if ( v43 == v116 )
       {
         v12 = ExpPoolTrackerChargeEntry((v37 & 1) == 0, v20, v39 + v42);
         goto LABEL_57;
@@ -708,48 +702,48 @@ LABEL_50:
       }
       else
       {
-        if ( v40 == v106 - 1 )
+        if ( v40 == v100 - 1 )
         {
           break;
         }
         KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &LockHandle);
-        v114 = v42 + PoolTrackTable;
+        v108 = v42 + PoolTrackTable;
         if ( !*(_DWORD *)(v42 + PoolTrackTable) )
         {
-          v79 = ExpPlFindLimitEntry(v122);
-          *(_QWORD *)(v114 + 72) = v79;
-          *(_QWORD *)(v44 + 72) = v79;
-          *(_DWORD *)(v42 + PoolTrackTable) = v122;
-          *(_DWORD *)v44 = v122;
+          v76 = ExpPlFindLimitEntry(v116);
+          *(_QWORD *)(v108 + 72) = v76;
+          *(_QWORD *)(v44 + 72) = v76;
+          *(_DWORD *)(v42 + PoolTrackTable) = v116;
+          *(_DWORD *)v44 = v116;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v76, v77, v78);
-        v80 = LockHandle.OldIrql;
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        v77 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
-          v99 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v99 <= 0xFu && LockHandle.OldIrql <= 0xFu && v99 >= 2u )
+          v93 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v93 <= 0xFu && LockHandle.OldIrql <= 0xFu && v93 >= 2u )
           {
-            v100 = KeGetCurrentPrcb();
-            v101 = v100->SchedulerAssist;
-            v102 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-            v94 = (v102 & v101[5]) == 0;
-            v101[5] &= v102;
-            if ( v94 )
+            v94 = KeGetCurrentPrcb();
+            v95 = v94->SchedulerAssist;
+            v96 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+            v88 = (v96 & v95[5]) == 0;
+            v95[5] &= v96;
+            if ( v88 )
             {
-              KiRemoveSystemWorkPriorityKick(v100);
+              KiRemoveSystemWorkPriorityKick(v94);
             }
           }
         }
-        __writecr8(v80);
-        v39 = v113;
-        v38 = v112;
-        v41 = v121;
+        __writecr8(v77);
+        v39 = v107;
+        v38 = v106;
+        v41 = v115;
       }
     }
     v40 = v38 & (v40 + 1);
   }
   while ( v40 != v41 );
-  ExpInsertPoolTrackerExpansion(v122, v20, v37);
+  ExpInsertPoolTrackerExpansion(v116, v20, v37);
   v12 = 1;
 LABEL_57:
   if ( (v13 & 4) != 0 )

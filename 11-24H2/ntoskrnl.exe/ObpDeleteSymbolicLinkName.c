@@ -51,7 +51,7 @@ LABEL_18:
     v7 = CurrentServerSiloGlobals;
     v8 = (unsigned __int64 *)(CurrentServerSiloGlobals + 120);
     --CurrentThread->SpecialApcDisable;
-    v9 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 120), 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 120), 0LL);
     v10 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
     {

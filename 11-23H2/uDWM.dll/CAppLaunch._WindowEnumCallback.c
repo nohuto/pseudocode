@@ -125,7 +125,7 @@ LABEL_7:
             v21,
             0LL,
             0LL,
-            0xFFFFFFFF,
+            -1,
             1,
             &v31);
     v11 = v22;

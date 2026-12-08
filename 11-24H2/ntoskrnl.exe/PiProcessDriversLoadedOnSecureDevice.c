@@ -12,38 +12,35 @@
 
 __int64 __fastcall PiProcessDriversLoadedOnSecureDevice(__int64 a1)
 {
-  unsigned int v1; // ebp
-  _QWORD *v3; // rcx
-  unsigned int v4; // edi
-  int v5; // ebx
-  _OWORD v7[3]; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v8; // [rsp+60h] [rbp-18h]
+  _QWORD *v2; // rcx
+  unsigned int v3; // edi
+  int v4; // ebx
+  _OWORD v6[3]; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v7; // [rsp+60h] [rbp-18h]
 
-  v1 = 0;
-  memset(v7, 0, sizeof(v7));
-  v3 = *(_QWORD **)(a1 + 32);
-  v4 = 1;
-  v8 = 0LL;
-  if ( (int)PnpQueryInterface(v3, (ULONG_PTR)&GUID_SECURE_DRIVER_INTERFACE, 1u, 0x38u, 0LL, (USHORT *)v7) < 0 )
+  memset(v6, 0, sizeof(v6));
+  v2 = *(_QWORD **)(a1 + 32);
+  v3 = 1;
+  v7 = 0LL;
+  if ( (int)PnpQueryInterface(v2, (ULONG_PTR)&GUID_SECURE_DRIVER_INTERFACE, 1u, 0x38u, 0LL, (USHORT *)v6) < 0 )
   {
-    v5 = PipUnprotectDevice(a1);
-    v1 = v5;
-    if ( v5 < 0 )
+    v4 = PipUnprotectDevice(a1);
+    if ( v4 < 0 )
     {
       PnpRequestDeviceRemoval(a1, 0, 48, -1073741790);
-      v5 = -1073741106;
-      v4 = 3;
+      v4 = -1073741106;
+      v3 = 3;
     }
     else
     {
-      v4 = 2;
+      v3 = 2;
     }
   }
   else
   {
-    guard_dispatch_icall_no_overrides(*((_QWORD *)&v7[0] + 1));
-    v5 = 0;
+    guard_dispatch_icall_no_overrides(*((_QWORD *)&v6[0] + 1));
+    v4 = 0;
   }
-  PnpTraceSecureDeviceEnumeration(a1, v4, v1);
-  return (unsigned int)v5;
+  PnpTraceSecureDeviceEnumeration(a1, v3);
+  return (unsigned int)v4;
 }

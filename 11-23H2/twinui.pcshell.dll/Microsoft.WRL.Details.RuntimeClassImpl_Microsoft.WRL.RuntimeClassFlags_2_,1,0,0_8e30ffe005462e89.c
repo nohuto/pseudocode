@@ -25,14 +25,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v4 = v5;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);
     return 0;
   }
   if ( InlineIsEqualGUID(v3, &GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade)
-    || InlineIsEqualGUID(v6, &GUID_e78f38d6_dc0c_4e82_b397_c5c8d0516858, v7, v8 + 8) )
+    || InlineIsEqualGUID(v6, &GUID_e78f38d6_dc0c_4e82_b397_c5c8d0516858) )
   {
     *v7 = v8;
     CanCastTo = 0;

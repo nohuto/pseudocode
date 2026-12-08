@@ -133,13 +133,7 @@ LABEL_3:
               if ( DeviceObjectFromAdapter >= 0 )
               {
                 AUTO_PNPPOWER_LOCK::AUTO_PNPPOWER_LOCK((AUTO_PNPPOWER_LOCK *)v31, (struct _COMMON_PNP_CONTEXT *)v26);
-                DeviceObjectFromAdapter = DpiIndirectDdiIoControl(
-                                            v26,
-                                            a2[3],
-                                            (__int64)v7,
-                                            a2[6],
-                                            (__int64)Pool2,
-                                            (__int64)(a2 + 10));
+                DeviceObjectFromAdapter = DpiIndirectDdiIoControl(v26);
                 AUTO_PNPPOWER_LOCK::Release((AUTO_PNPPOWER_LOCK *)v31);
               }
               AUTO_REMOVE_LOCK::Release((PVOID *)&DestinationString);

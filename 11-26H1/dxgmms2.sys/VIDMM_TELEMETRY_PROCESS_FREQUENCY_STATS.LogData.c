@@ -32,7 +32,7 @@ void __fastcall VIDMM_TELEMETRY_PROCESS_FREQUENCY_STATS::LogData(
 
   if ( *((_BYTE *)this + 20) && (unsigned int)dword_14008C048 > 5 )
   {
-    if ( tlgKeywordOn((__int64)&dword_14008C048, 0x400000000008LL, a3, this) )
+    if ( tlgKeywordOn((__int64)&dword_14008C048, 0x400000000008LL) )
     {
       v10 = v5[4];
       v11 = v5[3];

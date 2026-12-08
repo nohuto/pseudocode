@@ -6,44 +6,42 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-void __fastcall EditionHandleMoveSizeDataOnDestroyMonitor(__int64 a1, int a2, __int64 a3)
+void __fastcall EditionHandleMoveSizeDataOnDestroyMonitor(__int64 a1, __int64 a2)
 {
-  _QWORD *v4; // r14
-  _QWORD *v5; // rbx
-  int v6; // edx
-  int v7; // ecx
-  __int64 v8; // r8
-  __int64 v9; // rdx
-  __int64 v10; // rdi
-  int v11; // ecx
-  __int64 v12; // r8
+  _QWORD *v3; // r14
+  _QWORD *v4; // rbx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rdx
+  __int64 v8; // rdi
+  __int64 v9; // rcx
 
-  v4 = (_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 64512);
-  v5 = (_QWORD *)*v4;
-  v9 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v8) + 58104);
-  v10 = *(_QWORD *)(v9 + 96);
-  if ( !*(_DWORD *)(W32GetUserSessionState(v11, v9, v12) + 37576) && !v10 )
+  v3 = (_QWORD *)(W32GetUserSessionState(a1, a2) + 64512);
+  v4 = (_QWORD *)*v3;
+  v7 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 58104);
+  v8 = *(_QWORD *)(v7 + 96);
+  if ( !*(_DWORD *)(W32GetUserSessionState(v9, v7) + 37576) && !v8 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 156);
   }
-  if ( v10 == a1 )
+  if ( v8 == a1 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 157);
   }
-  while ( v5 != v4 )
+  while ( v4 != v3 )
   {
-    if ( v5[27] == a1 )
+    if ( v4[27] == a1 )
     {
-      v5[27] = v10;
+      v4[27] = v8;
     }
-    if ( v5[28] == a1 )
+    if ( v4[28] == a1 )
     {
-      v5[28] = v10;
+      v4[28] = v8;
     }
-    if ( v5[30] == a1 )
+    if ( v4[30] == a1 )
     {
-      v5[30] = v10;
+      v4[30] = v8;
     }
-    v5 = (_QWORD *)*v5;
+    v4 = (_QWORD *)*v4;
   }
 }

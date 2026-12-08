@@ -33,15 +33,7 @@ void __fastcall VIDMM_GLOBAL::VidMmiUpdateGpuVirtualAddress(VIDMM_DEVICE_COMMAND
   if ( (int)VIDMM_GLOBAL::QueueDeferredCommand(v3, v6, (struct _VIDMM_DEFERRED_COMMAND *)v10, 0, 0LL) < 0 )
   {
     WdLogSingleEntry1(1LL, 26668LL);
-    DxgkLogInternalTriageEvent(
-      v7,
-      0x40000LL,
-      v8,
-      (__int64)L"Failed to queue VidMmOpUpdateGpuVirtualAddress command",
-      26668LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v7, 0x40000LL, v8);
     VIDMM_DEVICE_COMMAND_UPDATEGPUVA::`scalar deleting destructor'(P, v9);
   }
 }

@@ -60,7 +60,7 @@ __int64 __fastcall EtwpUnreferenceGuidEntry(_QWORD *BugCheckParameter2)
                                                                                                + 10);
     --CurrentThread->KernelApcDisable;
     v7 = (unsigned __int64 *)(v4 + 768 + 56LL * (v6 & 0x3F));
-    v8 = KeAbPreAcquire((__int64)v7, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)v7, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
     {
@@ -83,7 +83,7 @@ __int64 __fastcall EtwpUnreferenceGuidEntry(_QWORD *BugCheckParameter2)
       ExfTryToWakePushLock((volatile signed __int64 *)v7);
     }
     KeAbPostRelease((ULONG_PTR)v7);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     EtwpFreeGuidEntry(BugCheckParameter2);
   }
   return v2;

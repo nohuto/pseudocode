@@ -19,8 +19,7 @@ __int64 __fastcall RetailDemoExperienceManager::InitializePrivilegedOperations(
   v3 = InitializePrivilegedOperationsHelper<Microsoft::WRL::ComPtr<IPrivilegedForegroundOperations>,>(
          a2,
          a3,
-         (__int64 *)this + 10,
-         (__int64)a2);
+         (__int64 *)this + 10);
   v4 = v3;
   if ( v3 >= 0 )
   {

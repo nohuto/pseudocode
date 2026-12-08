@@ -196,7 +196,7 @@ LABEL_10:
         _InterlockedIncrement((volatile signed __int32 *)(a1 + 52));
         break;
       case 10:
-        KeFlushCurrentTbImmediately(0x140000000uLL);
+        KeFlushCurrentTbImmediately();
         __wbinvd();
         _InterlockedIncrement((volatile signed __int32 *)(a1 + 52));
         break;

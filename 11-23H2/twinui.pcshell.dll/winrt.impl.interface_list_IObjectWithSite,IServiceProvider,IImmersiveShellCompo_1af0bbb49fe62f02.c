@@ -43,7 +43,7 @@ __int64 __fastcall winrt::impl::interface_list<IObjectWithSite,IServiceProvider,
       }
       if ( v6 )
       {
-        if ( winrt::operator==(v3, &winrt::impl::guid_v<IInspectable>, a1, a2) )
+        if ( winrt::operator==(v3, &winrt::impl::guid_v<IInspectable>) )
         {
           v12 = v8 + 72;
           if ( !v8 )

@@ -47,7 +47,7 @@ LABEL_16:
         goto LABEL_4;
       }
       v10 = (UNICODE_PREFIX_TABLE_ENTRY *)&i[-1];
-      v11 = CompareUnicodeStrings((__int64)i[1].Parent, &FullName->Length, 0LL);
+      v11 = CompareUnicodeStrings((__int64)i[1].Parent, &FullName->Length);
       if ( v11 != 3 )
       {
         break;
@@ -62,7 +62,7 @@ LABEL_16:
   if ( CaseInsensitiveIndex )
   {
     v12 = i - 1;
-    while ( (unsigned int)CompareUnicodeStrings((__int64)v12[2].Parent, &FullName->Length, CaseInsensitiveIndex) - 1 > 1 )
+    while ( (unsigned int)CompareUnicodeStrings((__int64)v12[2].Parent, &FullName->Length) - 1 > 1 )
     {
       v12 = v12->RightChild;
       if ( v12 == (RTL_SPLAY_LINKS *)v10 )

@@ -323,7 +323,7 @@ LABEL_35:
     Timeout = *(PLARGE_INTEGER *)(v32 + 80);
     v36 = *(_BYTE *)(v32 + 50) ^ (*(_BYTE *)(v32 + 50) ^ (2 * v54)) & 2;
     *(_BYTE *)(v32 + 50) = v36;
-    TcpBindEndpointRequestInspectComplete((_QWORD *)v32, (unsigned int)v35, (v36 & 2) != 0, v34, (__int64)Timeout);
+    TcpBindEndpointRequestInspectComplete((_QWORD *)v32, v35, (v36 & 2) != 0, v34, (__int64)Timeout);
     goto LABEL_36;
   }
   NetioInsertWorkQueue((__int64)&TcpBindEndpointWorkQueue, (__int64)v29);

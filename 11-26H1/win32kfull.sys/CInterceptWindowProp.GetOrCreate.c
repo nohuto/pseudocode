@@ -17,54 +17,46 @@
  *     WPP_RECORDER_AND_TRACE_SF_q
  */
 
-struct CInterceptWindowProp *__fastcall CInterceptWindowProp::GetOrCreate(
-        struct tagWND *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+struct CInterceptWindowProp *__fastcall CInterceptWindowProp::GetOrCreate(struct tagWND *a1)
 {
   int Window; // esi
-  __int64 v6; // r8
-  __int64 v7; // r9
-  WPP_TRACE_CONTROL_BLOCK **v8; // rcx
-  char v9; // di
-  char v10; // bl
+  WPP_TRACE_CONTROL_BLOCK **v3; // rcx
+  char v4; // di
+  char v5; // bl
   __int64 UserSessionState; // rax
-  CWindowProp *v13; // rsi
-  __int64 v14; // r8
-  __int64 v15; // r9
-  char v16; // di
-  char v17; // bp
-  __int64 v18; // rbx
-  __int64 v19; // rax
-  CWindowProp *v20; // [rsp+68h] [rbp+10h] BYREF
+  CWindowProp *v8; // rsi
+  char v9; // di
+  char v10; // bp
+  __int64 v11; // rbx
+  __int64 v12; // rax
+  CWindowProp *v13; // [rsp+68h] [rbp+10h] BYREF
 
-  v20 = 0LL;
-  if ( CWindowProp::GetProp<CInterceptWindowProp>((__int64)a1, (__int64 *)&v20, a3, a4) )
+  v13 = 0LL;
+  if ( CWindowProp::GetProp<CInterceptWindowProp>((__int64)a1, (__int64 *)&v13) )
   {
-    return v20;
+    return v13;
   }
-  Window = CWindowProp::CreateWindowProp<CInterceptWindowProp>((__int64 *)&v20);
+  Window = CWindowProp::CreateWindowProp<CInterceptWindowProp>((__int64 *)&v13);
   if ( Window < 0 )
   {
-    v8 = &WPP_GLOBAL_Control;
-    v9 = 0;
+    v3 = &WPP_GLOBAL_Control;
+    v4 = 0;
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control )
     {
-      v8 = (WPP_TRACE_CONTROL_BLOCK **)WPP_GLOBAL_Control->Flags[0];
-      if ( ((unsigned __int8)v8 & 8) != 0 && WPP_GLOBAL_Control->Level >= 2u )
+      v3 = (WPP_TRACE_CONTROL_BLOCK **)WPP_GLOBAL_Control->Flags[0];
+      if ( ((unsigned __int8)v3 & 8) != 0 && WPP_GLOBAL_Control->Level >= 2u )
       {
-        v9 = 1;
+        v4 = 1;
       }
     }
-    v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(v8, WPP_GLOBAL_Control, v6, v7);
+      UserSessionState = W32GetUserSessionState(v3, WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
-        v9,
-        v10,
+        v4,
+        v5,
         *(void **)(UserSessionState + 70528),
         2u,
         4u,
@@ -74,30 +66,30 @@ struct CInterceptWindowProp *__fastcall CInterceptWindowProp::GetOrCreate(
     }
     return 0LL;
   }
-  v13 = v20;
-  if ( !(unsigned int)CWindowProp::SetProp(v20, (__int64)a1) )
+  v8 = v13;
+  if ( !(unsigned int)CWindowProp::SetProp(v13, (__int64)a1) )
   {
-    v16 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-       && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
-       && WPP_GLOBAL_Control->Level >= 2u;
-    v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v16 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
+      && WPP_GLOBAL_Control->Level >= 2u;
+    v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v18 = *(_QWORD *)a1;
-      v19 = W32GetUserSessionState(&WPP_GLOBAL_Control, WPP_GLOBAL_Control, v14, v15);
+      v11 = *(_QWORD *)a1;
+      v12 = W32GetUserSessionState(&WPP_GLOBAL_Control, WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
-        v16,
-        v17,
-        *(void **)(v19 + 70528),
+        v9,
+        v10,
+        *(void **)(v12 + 70528),
         2u,
         4u,
         0x11u,
         (GUID *)&WPP_473e9ae1ddf83ea7c667c0d7270740cf_Traceguids,
-        v18);
+        v11);
     }
-    (**(void (__fastcall ***)(CWindowProp *))v13)(v13);
+    (**(void (__fastcall ***)(CWindowProp *))v8)(v8);
     return 0LL;
   }
-  return v13;
+  return v8;
 }

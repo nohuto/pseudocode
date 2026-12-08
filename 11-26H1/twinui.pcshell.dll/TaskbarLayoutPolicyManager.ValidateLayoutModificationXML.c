@@ -24,95 +24,94 @@ __int64 __fastcall TaskbarLayoutPolicyManager::ValidateLayoutModificationXML(
   _QWORD *v8; // rdx
   const unsigned __int16 *v9; // rax
   void **v10; // rax
-  __int64 v11; // r8
-  unsigned int v12; // ebx
-  __int128 v14; // [rsp+20h] [rbp-38h] BYREF
-  __int128 v15; // [rsp+38h] [rbp-20h] BYREF
-  _QWORD *v16; // [rsp+48h] [rbp-10h]
+  unsigned int v11; // ebx
+  __int128 v13; // [rsp+20h] [rbp-38h] BYREF
+  __int128 v14; // [rsp+38h] [rbp-20h] BYREF
+  _QWORD *v15; // [rsp+48h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  unsigned int v18; // [rsp+60h] [rbp+8h]
+  unsigned int v17; // [rsp+60h] [rbp+8h]
 
+  v14 = 0LL;
   v15 = 0LL;
-  v16 = 0LL;
-  *(_QWORD *)&v14 = L"http://schemas.microsoft.com/Start/2014/StartLayout";
-  *((_QWORD *)&v14 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::StartLayoutSchema;
+  *(_QWORD *)&v13 = L"http://schemas.microsoft.com/Start/2014/StartLayout";
+  *((_QWORD *)&v13 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::StartLayoutSchema;
   try
   {
     std::vector<std::pair<unsigned short const *,unsigned short const *>>::_Emplace_reallocate<std::pair<unsigned short const *,unsigned short const *>>(
-      (void **)&v15,
+      (void **)&v14,
       0LL,
-      &v14);
-    *(_QWORD *)&v14 = L"http://schemas.microsoft.com/Start/2014/TaskbarLayout";
+      &v13);
+    *(_QWORD *)&v13 = L"http://schemas.microsoft.com/Start/2014/TaskbarLayout";
     v4 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::TaskbarLayoutSchema;
-    *((_QWORD *)&v14 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::TaskbarLayoutSchema;
-    v5 = *((_QWORD *)&v15 + 1);
-    if ( *((_QWORD **)&v15 + 1) == v16 )
+    *((_QWORD *)&v13 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::TaskbarLayoutSchema;
+    v5 = *((_QWORD *)&v14 + 1);
+    if ( *((_QWORD **)&v14 + 1) == v15 )
     {
       std::vector<std::pair<unsigned short const *,unsigned short const *>>::_Emplace_reallocate<std::pair<unsigned short const *,unsigned short const *>>(
-        (void **)&v15,
-        *((__int64 *)&v15 + 1),
-        &v14);
-      v6 = (_QWORD *)*((_QWORD *)&v15 + 1);
+        (void **)&v14,
+        *((__int64 *)&v14 + 1),
+        &v13);
+      v6 = (_QWORD *)*((_QWORD *)&v14 + 1);
     }
     else
     {
-      **((_QWORD **)&v15 + 1) = L"http://schemas.microsoft.com/Start/2014/TaskbarLayout";
+      **((_QWORD **)&v14 + 1) = L"http://schemas.microsoft.com/Start/2014/TaskbarLayout";
       *(_QWORD *)(v5 + 8) = v4;
-      v6 = (_QWORD *)(*((_QWORD *)&v15 + 1) + 16LL);
-      *((_QWORD *)&v15 + 1) += 16LL;
+      v6 = (_QWORD *)(*((_QWORD *)&v14 + 1) + 16LL);
+      *((_QWORD *)&v14 + 1) += 16LL;
     }
-    *(_QWORD *)&v14 = L"http://schemas.microsoft.com/Start/2014/FullDefaultLayout";
+    *(_QWORD *)&v13 = L"http://schemas.microsoft.com/Start/2014/FullDefaultLayout";
     v7 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::FullDefaultLayoutSchema;
-    *((_QWORD *)&v14 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::FullDefaultLayoutSchema;
-    if ( v6 == v16 )
+    *((_QWORD *)&v13 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::FullDefaultLayoutSchema;
+    if ( v6 == v15 )
     {
       std::vector<std::pair<unsigned short const *,unsigned short const *>>::_Emplace_reallocate<std::pair<unsigned short const *,unsigned short const *>>(
-        (void **)&v15,
+        (void **)&v14,
         (__int64)v6,
-        &v14);
-      v8 = (_QWORD *)*((_QWORD *)&v15 + 1);
+        &v13);
+      v8 = (_QWORD *)*((_QWORD *)&v14 + 1);
     }
     else
     {
       *v6 = L"http://schemas.microsoft.com/Start/2014/FullDefaultLayout";
       v6[1] = v7;
-      v8 = (_QWORD *)(*((_QWORD *)&v15 + 1) + 16LL);
-      *((_QWORD *)&v15 + 1) += 16LL;
+      v8 = (_QWORD *)(*((_QWORD *)&v14 + 1) + 16LL);
+      *((_QWORD *)&v14 + 1) += 16LL;
     }
-    *(_QWORD *)&v14 = L"http://schemas.microsoft.com/Start/2014/LayoutModification";
+    *(_QWORD *)&v13 = L"http://schemas.microsoft.com/Start/2014/LayoutModification";
     v9 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::LayoutModificationSchema;
-    *((_QWORD *)&v14 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::LayoutModificationSchema;
-    if ( v8 == v16 )
+    *((_QWORD *)&v13 + 1) = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::Schemas::LayoutModificationSchema;
+    if ( v8 == v15 )
     {
       std::vector<std::pair<unsigned short const *,unsigned short const *>>::_Emplace_reallocate<std::pair<unsigned short const *,unsigned short const *>>(
-        (void **)&v15,
+        (void **)&v14,
         (__int64)v8,
-        &v14);
+        &v13);
     }
     else
     {
       *v8 = L"http://schemas.microsoft.com/Start/2014/LayoutModification";
       v8[1] = v9;
-      *((_QWORD *)&v15 + 1) += 16LL;
+      *((_QWORD *)&v14 + 1) += 16LL;
     }
   }
   catch ( ... )
   {
-    v18 = wil::details::in1diag3::Return_CaughtException(
+    v17 = wil::details::in1diag3::Return_CaughtException(
             retaddr,
             (void *)0x2D3,
             (__int64)"pcshell\\twinui\\flexibletaskbarlayout\\lib\\taskbarlayoutpolicymanager.cpp",
             v3);
-    std::vector<winrt::Windows::Foundation::Rect>::~vector<winrt::Windows::Foundation::Rect>((__int64)&v15);
-    return v18;
+    std::vector<winrt::Windows::Foundation::Rect>::~vector<winrt::Windows::Foundation::Rect>((__int64)&v14);
+    return v17;
   }
   v10 = std::vector<std::pair<unsigned short const *,unsigned short const *>>::vector<std::pair<unsigned short const *,unsigned short const *>>(
-          (void **)&v14,
-          (void **)&v15);
-  v12 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ValidateLayoutFile(v10, a2, v11);
-  if ( (_QWORD)v15 )
+          (void **)&v13,
+          (void **)&v14);
+  v11 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ValidateLayoutFile(v10, a2);
+  if ( (_QWORD)v14 )
   {
-    std::_Deallocate<16>((void *)v15, (struct std::nothrow_t *)(((unsigned __int64)v16 - v15) & 0xFFFFFFFFFFFFFFF0uLL));
+    std::_Deallocate<16>((void *)v14, (struct std::nothrow_t *)(((unsigned __int64)v15 - v14) & 0xFFFFFFFFFFFFFFF0uLL));
   }
-  return v12;
+  return v11;
 }

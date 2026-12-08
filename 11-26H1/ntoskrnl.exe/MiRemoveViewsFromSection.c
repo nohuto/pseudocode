@@ -16,7 +16,7 @@
 __int64 __fastcall MiRemoveViewsFromSection(ULONG_PTR BugCheckParameter2, unsigned __int64 a2, int a3)
 {
   ULONG_PTR v4; // rbx
-  _BOOL8 v5; // rdx
+  BOOL v5; // edx
   int v6; // r14d
   __int64 v7; // rdi
   __int64 v8; // rsi
@@ -34,7 +34,7 @@ __int64 __fastcall MiRemoveViewsFromSection(ULONG_PTR BugCheckParameter2, unsign
   v5 = *(_QWORD *)(*(_QWORD *)BugCheckParameter2 + 64LL) != 0LL;
   v6 = a3 | 0x200;
   v7 = 0LL;
-  v18 = *(_QWORD *)(*(_QWORD *)BugCheckParameter2 + 64LL) != 0LL;
+  v18 = v5;
   do
   {
     v8 = *(_QWORD *)v4;
@@ -61,7 +61,7 @@ __int64 __fastcall MiRemoveViewsFromSection(ULONG_PTR BugCheckParameter2, unsign
       {
         v11 = (ULONG_PTR *)*((_QWORD *)qword_140E2EF88
                            + HIWORD(KeGetCurrentThread()->ApcState.Process[2].ProcessListEntry.Blink));
-        LODWORD(v5) = v18;
+        v5 = v18;
       }
       if ( v11 != *((ULONG_PTR **)qword_140E2EF88 + (*(_DWORD *)(v8 + 60) & 0x3FF)) )
       {
@@ -75,7 +75,7 @@ __int64 __fastcall MiRemoveViewsFromSection(ULONG_PTR BugCheckParameter2, unsign
             v9 = MiComputeCrossPartitionSectionCharges((__int64 *)SubsectionHoldingCrossPartitionReferences);
           }
         }
-        LODWORD(v5) = v18;
+        v5 = v18;
       }
     }
     if ( *(_QWORD *)(v8 + 64)
@@ -93,7 +93,7 @@ __int64 __fastcall MiRemoveViewsFromSection(ULONG_PTR BugCheckParameter2, unsign
     if ( v5 && !*(_QWORD *)(v4 + 80) && (*(_DWORD *)(v4 + 32) & 0x10000) == 0 )
     {
       inserted = MiInsertUnusedSubsectionInternal(v4, 0LL);
-      LODWORD(v5) = v18;
+      v5 = v18;
       v7 += inserted;
     }
     if ( a2 )

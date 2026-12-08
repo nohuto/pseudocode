@@ -172,7 +172,7 @@ LABEL_20:
       *((_QWORD *)Block + 21) = v16;
       *((_QWORD *)Block + 22) = v15;
       *((_QWORD *)Block + 23) = v14;
-      v17 = SystemSettings::DataModel::CMagnifierVoicesSetting::ApplySharedVoiceList(v9, (__int64 *)Block + 21, v14);
+      v17 = SystemSettings::DataModel::CMagnifierVoicesSetting::ApplySharedVoiceList(v9, (__int64 *)Block + 21);
       if ( v17 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(

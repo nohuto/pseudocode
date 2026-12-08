@@ -261,7 +261,7 @@ __int64 __fastcall sub_140C84E10(
   }
   else
   {
-    v14 = sub_140C867A8(v7, v13, v10, 0LL);
+    v14 = sub_140C867A8(v7, v13, v10);
     if ( !v14 )
     {
       return 3221225626LL;

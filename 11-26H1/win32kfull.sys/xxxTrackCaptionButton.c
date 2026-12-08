@@ -26,7 +26,7 @@ __int64 __fastcall xxxTrackCaptionButton(HWND hWnd, int a2)
   int v7; // ebx
   int v8; // ebx
   int v9; // ebx
-  unsigned int v10; // esi
+  int v10; // esi
   int v11; // eax
   HDC DCEx; // rbx
   HDC v13; // rdx
@@ -103,7 +103,7 @@ __int64 __fastcall xxxTrackCaptionButton(HWND hWnd, int a2)
     v22 = 1;
     v14 = 1;
     SetOrClrWF(1, (struct tagWND *)hWnd, v5, 1);
-    xxxWindowEvent(0x800Au, (__int64 *)hWnd, 0xFFFFFFFE, v10, 0);
+    xxxWindowEvent(0x800Au, (__int64 *)hWnd, -2, v10, 0);
   }
   else
   {
@@ -134,7 +134,7 @@ __int64 __fastcall xxxTrackCaptionButton(HWND hWnd, int a2)
             BitBltSysBmp((__int64)v15, v25, v24, v23 + v27, 1);
             _ReleaseDC((HWND)v15, v16);
             SetOrClrWF(v28, (struct tagWND *)hWnd, v5, 1);
-            xxxWindowEvent(0x800Au, (__int64 *)hWnd, 0xFFFFFFFE, v10, 0);
+            xxxWindowEvent(0x800Au, (__int64 *)hWnd, -2, v10, 0);
           }
         }
       }
@@ -167,7 +167,7 @@ __int64 __fastcall xxxTrackCaptionButton(HWND hWnd, int a2)
       BitBltSysBmp((__int64)v17, v25, v24, v23, 1);
       _ReleaseDC((HWND)v17, v18);
       SetOrClrWF(0, (struct tagWND *)hWnd, v5, 1);
-      xxxWindowEvent(0x800Au, (__int64 *)hWnd, 0xFFFFFFFE, v10, 0);
+      xxxWindowEvent(0x800Au, (__int64 *)hWnd, -2, v10, 0);
     }
     if ( v26 && PtInRect(&rc, v30.pt) )
     {

@@ -107,7 +107,7 @@ LABEL_13:
   v20 = 1 << v19;
   if ( (v4 & 8) != 0 && v15 <= v13 >> 6 )
   {
-    v21 = RtlpCalculateSubsegmentSizeIndex(v13, 12LL);
+    v21 = RtlpCalculateSubsegmentSizeIndex(v13);
     if ( v21 <= v22 )
     {
       LOBYTE(v21) = v22;

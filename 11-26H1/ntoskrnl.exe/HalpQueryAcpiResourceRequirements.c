@@ -10,86 +10,86 @@
  *     HalQueryMaximumProcessorCount
  */
 
-__int64 __fastcall HalpQueryAcpiResourceRequirements(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall HalpQueryAcpiResourceRequirements(_QWORD *a1)
 {
+  int v2; // eax
+  int v3; // eax
+  int v4; // eax
   int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
-  unsigned int v9; // ebx
-  unsigned int v10; // edi
-  int v11; // ebp
+  unsigned int v6; // ebx
+  unsigned int v7; // edi
+  int v8; // ebp
   __int64 result; // rax
-  unsigned int v13; // r15d
-  unsigned int v14; // esi
-  unsigned int v15; // r14d
-  unsigned int v16; // ebp
+  unsigned int v10; // r15d
+  unsigned int v11; // esi
+  unsigned int v12; // r14d
+  unsigned int v13; // ebp
   _DWORD *Pool2; // rax
-  _DWORD *v18; // rcx
-  __int64 v19; // rax
-  __int64 v20; // [rsp+20h] [rbp-48h] BYREF
-  int v21; // [rsp+28h] [rbp-40h]
+  _DWORD *v15; // rcx
+  __int64 v16; // rax
+  __int64 v17; // [rsp+20h] [rbp-48h] BYREF
+  int v18; // [rsp+28h] [rbp-40h]
 
-  v20 = 0LL;
-  v21 = 0;
-  v5 = HalpInterruptModel(a1, a2, a3, a4) - 1;
-  if ( v5 && (v6 = v5 - 1) != 0 && (v7 = v6 - 1) != 0 && (v8 = v7 - 1) != 0 && v8 != 4092 )
+  v17 = 0LL;
+  v18 = 0;
+  v2 = HalpInterruptModel() - 1;
+  if ( v2 && (v3 = v2 - 1) != 0 && (v4 = v3 - 1) != 0 && (v5 = v4 - 1) != 0 && v5 != 4092 )
   {
-    v9 = 0;
-    v10 = 0;
-    v11 = 0;
+    v6 = 0;
+    v7 = 0;
+    v8 = 0;
   }
   else
   {
-    result = HalpInterruptGetIrtInfo((__int64)&v20);
-    v9 = 0;
+    result = HalpInterruptGetIrtInfo((__int64)&v17);
+    v6 = 0;
     if ( (int)result < 0 )
     {
       return result;
     }
-    v11 = 205;
-    v10 = 205 - HIDWORD(v20) / (unsigned int)HalQueryMaximumProcessorCount();
+    v8 = 205;
+    v7 = 205 - HIDWORD(v17) / (unsigned int)HalQueryMaximumProcessorCount();
   }
   if ( SecondaryIcServicesEnabled )
   {
-    v13 = v11;
-    v14 = 256;
+    v10 = v8;
+    v11 = 256;
   }
   else
   {
-    v13 = -1;
-    v14 = 0;
+    v10 = -1;
+    v11 = 0;
   }
-  v15 = v11 + v14 - v10;
-  v16 = 32 * (v15 - 1) + 72;
-  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v16, 'AlaH');
-  v18 = Pool2;
+  v12 = v8 + v11 - v7;
+  v13 = 32 * (v12 - 1) + 72;
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v13, 'AlaH');
+  v15 = Pool2;
   if ( !Pool2 )
   {
     return 3221225626LL;
   }
-  *Pool2 = v16;
+  *Pool2 = v13;
   Pool2[7] = 1;
   Pool2[1] = 15;
   Pool2[2] = -1;
   Pool2[8] = 65537;
-  Pool2[9] = v15;
-  if ( v15 )
+  Pool2[9] = v12;
+  if ( v12 )
   {
     do
     {
-      if ( v10 >= v13 && v10 < v14 )
+      if ( v7 >= v10 && v7 < v11 )
       {
-        v10 = v14;
+        v7 = v11;
       }
-      v19 = v9++;
-      v19 *= 32LL;
-      *(_DWORD *)((char *)v18 + v19 + 48) = v10;
-      *(_DWORD *)((char *)v18 + v19 + 52) = v10++;
-      *(_WORD *)((char *)v18 + v19 + 41) = 258;
+      v16 = v6++;
+      v16 *= 32LL;
+      *(_DWORD *)((char *)v15 + v16 + 48) = v7;
+      *(_DWORD *)((char *)v15 + v16 + 52) = v7++;
+      *(_WORD *)((char *)v15 + v16 + 41) = 258;
     }
-    while ( v9 < v15 );
+    while ( v6 < v12 );
   }
-  *a1 = v18;
+  *a1 = v15;
   return 0LL;
 }

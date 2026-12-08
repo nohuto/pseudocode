@@ -29,20 +29,19 @@ __int64 __fastcall EtwpCompressBuffer(__int64 a1, __int64 a2)
   ULONG v16; // r10d
   PVOID *v17; // rcx
   unsigned int v18; // ebx
-  PVOID *v19; // r9
-  PVOID *v20; // rax
+  PVOID *v19; // rax
+  PVOID *v20; // r9
   ULONG v21; // eax
   ULONG v23; // eax
   ULONG v24; // [rsp+40h] [rbp-28h]
   ULONG v25; // [rsp+44h] [rbp-24h]
   __int64 v26; // [rsp+48h] [rbp-20h]
-  __int64 v27; // [rsp+50h] [rbp-18h]
   ULONG FinalCompressedSize; // [rsp+B8h] [rbp+50h] BYREF
-  unsigned int v30; // [rsp+C0h] [rbp+58h] BYREF
-  int v31; // [rsp+C8h] [rbp+60h]
+  unsigned int v29; // [rsp+C0h] [rbp+58h] BYREF
+  int v30; // [rsp+C8h] [rbp+60h]
 
   FinalCompressedSize = 0;
-  v30 = 0;
+  v29 = 0;
   v3 = a1;
   if ( *(_DWORD *)(a2 + 8) <= *(_DWORD *)a2 )
   {
@@ -106,35 +105,33 @@ __int64 __fastcall EtwpCompressBuffer(__int64 a1, __int64 a2)
       }
     }
     LOBYTE(v13) = 1;
-    v31 = 1;
+    v30 = 1;
     if ( *(_DWORD *)(v3 + 1176) )
     {
-      v27 = v3 + 1160;
       v26 = v3 + 1160;
       do
       {
         v14 = v5 + (v6 >> v13);
-        NextEventOffsetType = EtwpGetNextEventOffsetType((unsigned int *)a2, v5, &v30);
+        NextEventOffsetType = EtwpGetNextEventOffsetType((unsigned int *)a2, v5, &v29);
         if ( !NextEventOffsetType )
         {
           goto LABEL_23;
         }
         v17 = (PVOID *)v26;
         v18 = v5;
-        v19 = (PVOID *)v27;
         do
         {
-          v20 = v17;
+          v19 = v17;
           v26 = (__int64)v17;
-          if ( v18 + v30 > v14 )
+          if ( v18 + v29 > v14 )
           {
             break;
           }
-          v18 = v30 + v16 + v5;
-          NextEventOffsetType = EtwpGetNextEventOffsetType((unsigned int *)a2, v18, &v30, v19);
-          v17 = v19;
-          v20 = v19;
-          v26 = (__int64)v19;
+          v18 = v29 + v16 + v5;
+          NextEventOffsetType = EtwpGetNextEventOffsetType((unsigned int *)a2, v18, &v29);
+          v17 = v20;
+          v19 = v20;
+          v26 = (__int64)v20;
         }
         while ( NextEventOffsetType );
         v3 = a1;
@@ -149,7 +146,7 @@ __int64 __fastcall EtwpCompressBuffer(__int64 a1, __int64 a2)
                  v24,
                  0,
                  &FinalCompressedSize,
-                 *v20) >= 0 )
+                 *v19) >= 0 )
           {
             *(_OWORD *)(v11 + v10) = *(_OWORD *)a2;
             *(_OWORD *)(v11 + v10 + 16) = *(_OWORD *)(a2 + 16);
@@ -168,7 +165,7 @@ __int64 __fastcall EtwpCompressBuffer(__int64 a1, __int64 a2)
             *(_DWORD *)(*(_QWORD *)(a1 + 1152) + 8LL) += FinalCompressedSize;
             break;
           }
-          v13 = ++v31;
+          v13 = ++v30;
         }
         else
         {
@@ -183,7 +180,7 @@ LABEL_23:
             return (unsigned int)-1073741566;
           }
           EtwpUpdateEventsLostCount(v3);
-          v5 += v30;
+          v5 += v29;
           if ( v5 == v4 )
           {
             return 0;
@@ -192,7 +189,7 @@ LABEL_23:
           {
             return (unsigned int)-1073741566;
           }
-          v13 = v31;
+          v13 = v30;
           v26 = v3 + 1160;
         }
         v6 = v4 - v5;

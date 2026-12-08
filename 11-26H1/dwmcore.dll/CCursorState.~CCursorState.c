@@ -38,13 +38,11 @@ void __fastcall CCursorState::~CCursorState(CCursorState *this)
     {
       v4 = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,CCursorState *>>>::_Extract(
              &xmmword_1803F9900,
-             v3);
+             (__int64 *)v3);
       std::_Deallocate<16>(v4, 0x30uLL);
       break;
     }
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(
-      &v8,
-      v3);
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v8);
     v3 = v8;
   }
   CGuard<CCriticalSection>::~CGuard<CCriticalSection>(&v9);

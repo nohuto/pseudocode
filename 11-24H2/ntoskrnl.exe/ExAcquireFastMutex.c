@@ -219,7 +219,7 @@ void __stdcall ExAcquireFastMutex(PKGUARDED_MUTEX Mutex)
   signed __int32 v9; // ett
   signed __int32 v10; // ett
 
-  v3 = KeAbPreAcquire((__int64)Mutex, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)Mutex, 0LL);
   CurrentIrql = KeGetCurrentIrql();
   v5 = 1;
   __writecr8(1uLL);
@@ -258,7 +258,7 @@ void __stdcall ExAcquireFastMutex(PKGUARDED_MUTEX Mutex)
       v5 = 3;
       if ( v6 )
       {
-        v6 = KeAbPreAcquire((__int64)Mutex, (__int64)v6, 0LL);
+        v6 = KeAbPreAcquire((__int64)Mutex, (__int64)v6);
       }
     }
   }

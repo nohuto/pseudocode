@@ -46,21 +46,19 @@
  *     ?GET_USERCRIT_DISPOSITION@@YA?AW4tagUserCritDisposition@@XZ
  */
 
-void __fastcall AtomicExecutionCheck::Arm(AtomicExecutionCheck *this, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall AtomicExecutionCheck::Arm(AtomicExecutionCheck *this, __int64 a2)
 {
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 CurrentThreadWin32Thread; // rax
 
   if ( !*(_BYTE *)this )
   {
-    if ( !*(_QWORD *)W32GetUserSessionState(this, a2, a3, a4) || !(unsigned int)GET_USERCRIT_DISPOSITION(v6, v5) )
+    if ( !*(_QWORD *)W32GetUserSessionState(this, a2) || !(unsigned int)GET_USERCRIT_DISPOSITION() )
     {
       KeBugCheckEx(0x164u, 0x2AuLL, 0LL, 0LL, 0LL);
     }
-    CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread(v8, v7);
+    CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread(v4, v3);
     *((_QWORD *)this + 1) = CurrentThreadWin32Thread;
     ++*(_DWORD *)(CurrentThreadWin32Thread + 28);
     *(_BYTE *)this = 1;

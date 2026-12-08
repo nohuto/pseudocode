@@ -15,7 +15,7 @@ signed __int64 ExpAcquirePoolListLockShared()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v1 = KeAbPreAcquire((__int64)&qword_140E6C060, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&qword_140E6C060, 0LL);
   result = _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E6C060, 17LL, 0LL);
   if ( result )
   {

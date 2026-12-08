@@ -33,7 +33,7 @@ __int64 __fastcall CcPostDeferredWrites(__int64 a1, __int64 a2)
   KIRQL v8; // al
   _QWORD *v9; // rdi
   unsigned __int64 v10; // r12
-  __int64 v11; // r9
+  unsigned int v11; // r9d
   __int64 v12; // rcx
   _QWORD *v13; // rax
   __int64 result; // rax
@@ -70,9 +70,9 @@ __int64 __fastcall CcPostDeferredWrites(__int64 a1, __int64 a2)
         }
         goto LABEL_13;
       }
-      v11 = *((unsigned int *)v7 + 4);
+      v11 = *((_DWORD *)v7 + 4);
       v2 += v11;
-      if ( CcCanIWriteStreamEx(a1, a2, v7[1], v11, v19, 2u, 0LL)
+      if ( CcCanIWriteStreamEx(a1, a2, v7[1], v11, v19, 2, 0LL)
         && (!*((_BYTE *)v7 + 88)
          || (__int64)SharedUserData.TickCountQuad >= (__int64)((unsigned int)(10000 * CcSoftThrottleDelay)
                                                              / (unsigned __int64)KeMaximumIncrement

@@ -21,7 +21,7 @@ void __fastcall UserDetachQueueFromInputWindow(int a1, struct IInputQueue *a2)
   char v9; // [rsp+40h] [rbp+18h] BYREF
   CInputQueueProp *v10; // [rsp+48h] [rbp+20h] BYREF
 
-  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v9, (__int64)a2);
+  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v9);
   v5 = HMValidateHandleNoSecure(a1, 1);
   if ( v5 )
   {

@@ -44,7 +44,7 @@ void *__fastcall VIDMM_GLOBAL::ETWAllocationHandle(VIDMM_GLOBAL *this, unsigned 
   if ( v7 != 5 )
   {
     WdLogSingleEntry1(2LL, 316LL);
-    DxgkLogInternalTriageEvent(v10, 0x40000LL, v11, (__int64)L"Handle type mismatch", 316LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v10, 0x40000LL, v11);
 LABEL_9:
     _InterlockedDecrement((volatile signed __int32 *)Current + 66);
     ExReleasePushLockSharedEx(v4, 0);

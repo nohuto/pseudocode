@@ -18,15 +18,11 @@ char __fastcall RaidBusEnumeratorProcessNewUnit(__int64 a1, __int64 a2)
   __int64 v2; // rbx
   __int64 v5; // rax
   char v6; // al
-  __int64 v7; // rax
+  int v7; // eax
   __int64 v8; // r8
   __int64 v9; // r9
   const wchar_t *v10; // rcx
   size_t v11; // r8
-  __int64 v12; // rcx
-  __int128 *v14; // [rsp+78h] [rbp+7h] BYREF
-  __int64 v15; // [rsp+80h] [rbp+Fh]
-  __int128 v16; // [rsp+88h] [rbp+17h] BYREF
 
   v2 = *(_QWORD *)(a2 + 8);
   *(_DWORD *)(v2 + 96) = *(_DWORD *)(a2 + 4);
@@ -70,27 +66,10 @@ char __fastcall RaidBusEnumeratorProcessNewUnit(__int64 a1, __int64 a2)
   LOBYTE(v7) = RaidIsUnitControlSupported(v2, 12);
   if ( (_BYTE)v7 )
   {
-    v12 = *(_QWORD *)(v2 + 24);
-    v15 = 0LL;
-    v16 = 0LL;
-    LOWORD(v16) = 1;
-    DWORD1(v16) = 4;
-    WORD1(v16) = *(_WORD *)(v12 + 56);
-    WORD4(v16) = *(_WORD *)(v2 + 96);
-    BYTE10(v16) = *(_BYTE *)(v2 + 98);
-    v14 = &v16;
-    LODWORD(v7) = RaCallMiniportUnitControl(v12 + 336, 12LL, (__int64)&v14);
-    if ( (int)v7 >= 0 )
+    v7 = RaCallMiniportUnitControl(*(_QWORD *)(v2 + 24) + 336LL);
+    if ( v7 >= 0 )
     {
-      LOBYTE(v7) = v15 - 1;
-      if ( (unsigned int)(v15 - 1) <= 0x12 )
-      {
-        v7 = *(_QWORD *)(v2 + 24);
-        if ( (_DWORD)v15 != *(_DWORD *)(v7 + 4212) )
-        {
-          *(_DWORD *)(v2 + 3344) = v15;
-        }
-      }
+      LOBYTE(v7) = -1;
     }
   }
   if ( (byte_1C0093A06 & 2) != 0 )

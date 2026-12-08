@@ -26,7 +26,7 @@ void __fastcall InputTraceLogging::Pointer::SendFrameToContainer(
   int v12; // [rsp+80h] [rbp+20h] BYREF
   __int64 v13; // [rsp+88h] [rbp+28h] BYREF
 
-  if ( !(unsigned int)RIMIsTouchPointerDevice(*((_QWORD *)a1 + 60), a2, a2, a1) )
+  if ( !(unsigned int)RIMIsTouchPointerDevice(*((_QWORD *)a1 + 60)) )
   {
     if ( (unsigned int)RIMIsPenPointerDevice(v2) )
     {

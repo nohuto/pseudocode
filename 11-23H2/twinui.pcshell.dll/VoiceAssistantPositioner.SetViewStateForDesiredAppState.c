@@ -23,11 +23,10 @@ __int64 __fastcall VoiceAssistantPositioner::SetViewStateForDesiredAppState(
   unsigned __int64 v7; // r9
   __int64 v8; // rdx
   int v9; // eax
-  __int64 v10; // r8
-  int v11; // ebx
-  __int64 v12; // r9
-  __int64 v13; // rdx
-  int v14; // eax
+  int v10; // ebx
+  __int64 v11; // r9
+  __int64 v12; // rdx
+  int v13; // eax
   void *ppvOut[2]; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
   IUnknown *punk; // [rsp+78h] [rbp+38h] BYREF
@@ -44,33 +43,32 @@ __int64 __fastcall VoiceAssistantPositioner::SetViewStateForDesiredAppState(
         (const char *)0x8000FFFFLL);
       return Service;
     }
-    v10 = -a3;
-    v11 = ((_DWORD)v10 != 0) + 1;
-    Microsoft::WRL::Details::Make<ApplicationViewOperation,>((__int64 *)&punk, a2, v10);
+    v10 = (a3 != 0) + 1;
+    Microsoft::WRL::Details::Make<ApplicationViewOperation,>((__int64 *)&punk);
     if ( punk )
     {
-      LODWORD(punk[10].lpVtbl) = v11;
-      v14 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*a2)[40])(a2);
-      Service = v14;
-      if ( v14 >= 0 )
+      LODWORD(punk[10].lpVtbl) = v10;
+      v13 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*a2)[40])(a2);
+      Service = v13;
+      if ( v13 >= 0 )
       {
         Service = 0;
         goto LABEL_17;
       }
-      v12 = (unsigned int)v14;
-      v13 = 620LL;
+      v11 = (unsigned int)v13;
+      v12 = 620LL;
     }
     else
     {
       Service = -2147024882;
-      v12 = 2147942414LL;
-      v13 = 618LL;
+      v11 = 2147942414LL;
+      v12 = 618LL;
     }
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v13,
+      v12,
       (__int64)"pcshell\\twinui\\shellpositioners\\lib\\voiceassistantpositioner.cpp",
-      (const char *)v12);
+      (const char *)v11);
 LABEL_17:
     Microsoft::WRL::ComPtr<ApplicationViewOperation>::InternalRelease((__int64 *)&punk);
     return Service;

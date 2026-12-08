@@ -18,8 +18,7 @@ __int64 __fastcall RaAdapterStartPowerIo(__int64 a1, __int64 a2, __int64 a3, __i
   __int64 v10; // r15
   char v11; // al
   int v12; // eax
-  __int64 v13; // r8
-  unsigned int v14; // esi
+  unsigned int v13; // esi
 
   v5 = *(_QWORD *)(a4 + 16);
   v7 = *(_QWORD *)(a1 + 64);
@@ -55,7 +54,7 @@ __int64 __fastcall RaAdapterStartPowerIo(__int64 a1, __int64 a2, __int64 a3, __i
   {
     v12 = RaidAdapterExecuteXrb(v7, (_QWORD *)v5);
   }
-  v14 = v12;
+  v13 = v12;
   if ( v12 < 0 )
   {
     if ( *(_BYTE *)(a3 + 2) == 40 )
@@ -67,7 +66,7 @@ __int64 __fastcall RaAdapterStartPowerIo(__int64 a1, __int64 a2, __int64 a3, __i
       *(_QWORD *)(a3 + 48) = *(_QWORD *)(v5 + 176);
       *(_QWORD *)(a3 + 24) = *(_QWORD *)(v5 + 184);
     }
-    RaidXrbDeallocateResources(v5, 0, v13);
+    RaidXrbDeallocateResources(v5, 0);
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
       && WPP_GLOBAL_Control->Level >= 2u )
@@ -81,5 +80,5 @@ __int64 __fastcall RaAdapterStartPowerIo(__int64 a1, __int64 a2, __int64 a3, __i
         *(_DWORD *)(a2 + 48));
     }
   }
-  return v14;
+  return v13;
 }

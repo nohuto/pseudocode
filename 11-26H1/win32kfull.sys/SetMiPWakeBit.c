@@ -7,7 +7,7 @@
  *     SetWakeBit
  */
 
-void __fastcall SetMiPWakeBit(struct tagTHREADINFO *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall SetMiPWakeBit(struct tagTHREADINFO *a1)
 {
-  SetWakeBit((__int64)a1, (**((_DWORD **)a1 + 192) & 0x20) != 0 ? 4 : 2, a3, a4);
+  SetWakeBit((__int64)a1, (**((_DWORD **)a1 + 192) & 0x20) != 0 ? 4 : 2);
 }

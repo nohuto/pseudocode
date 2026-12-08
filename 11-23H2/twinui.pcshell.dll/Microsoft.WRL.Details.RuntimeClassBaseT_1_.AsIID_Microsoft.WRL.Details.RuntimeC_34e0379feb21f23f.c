@@ -26,10 +26,10 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
   _DWORD *v12; // r10
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1)
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
-    if ( InlineIsEqualGUID(v7, v6) || InlineIsEqualGUID(v8, &GUID_00000000_0000_0000_c000_000000000046, v9, v10 + 8) )
+    if ( InlineIsEqualGUID(v7, v6) || InlineIsEqualGUID(v8, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       *v9 = v10;
       CanCastTo = 0;
@@ -38,8 +38,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource>::CanCastTo(
                     v10 + 16,
-                    v12,
-                    (__int64)v9);
+                    v12);
       if ( CanCastTo < 0 )
       {
         return (unsigned int)CanCastTo;

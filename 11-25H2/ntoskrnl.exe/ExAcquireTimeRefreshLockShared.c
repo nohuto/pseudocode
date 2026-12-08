@@ -18,7 +18,7 @@ signed __int64 ExAcquireTimeRefreshLockShared()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v1 = KeAbPreAcquire((__int64)&ExpTimeRefreshLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&ExpTimeRefreshLock, 0LL);
   result = _InterlockedCompareExchange64((volatile signed __int64 *)&ExpTimeRefreshLock, 17LL, 0LL);
   if ( result )
   {

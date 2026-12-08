@@ -321,7 +321,7 @@ LABEL_25:
             v33 = v18 | 0x8000000000000000uLL;
           }
           *(_QWORD *)a2 = v33;
-          MiWritePteShadow(a2, v33);
+          MiWritePteShadow(a2);
           v35 = a7;
           goto LABEL_34;
         }

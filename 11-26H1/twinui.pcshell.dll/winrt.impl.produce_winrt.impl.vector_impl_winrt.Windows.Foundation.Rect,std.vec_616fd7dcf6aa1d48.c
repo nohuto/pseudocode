@@ -21,7 +21,6 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
   winrt::vector_base<winrt::impl::vector_impl<winrt::Windows::Foundation::Rect,std::vector<winrt::Windows::Foundation::Rect>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Rect>::SetAt(
     (volatile signed __int32 *)v4,
     a2,
-    a3,
-    40LL);
+    a3);
   return 0LL;
 }

@@ -248,7 +248,7 @@ void __fastcall TcpCreateAndAcceptTcbComplete(__int64 SpinLock, unsigned int *a2
     }
     TcpLeaveTcbDelivery((LARGE_INTEGER *)SpinLock, v12, 0);
     KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)SpinLock);
-    TcpCloseTcb((unsigned __int16 *)SpinLock, 0LL);
+    TcpCloseTcb(SpinLock, 0LL);
     KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)SpinLock);
   }
   else

@@ -6,9 +6,9 @@
  *     _lambda_2b89108f8e380a56e0b1b303a75ceab9_::operator()
  */
 
-bool __fastcall lambda_2b89108f8e380a56e0b1b303a75ceab9_::_lambda_invoker_cdecl_(int a1, unsigned int a2)
+bool __fastcall lambda_2b89108f8e380a56e0b1b303a75ceab9_::_lambda_invoker_cdecl_(__int64 a1, __int64 a2)
 {
-  __int64 v2; // r8
+  int v2; // r8d
 
   v2 = a2;
   LOBYTE(a2) = a1;

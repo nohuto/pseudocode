@@ -19,14 +19,13 @@ __int64 __fastcall NtUserfnINLPHLPSTRUCT(__int64 a1, unsigned int a2, __int64 a3
   _WORD *v13; // rdi
   struct tagTHREADINFO *BugCheckParameter4; // rax
   struct tagTHREADINFO *v15; // rax
-  int v16; // edx
-  int v17; // ecx
-  __int64 v18; // r8
+  __int64 v16; // rdx
+  __int64 v17; // rcx
   __int64 UserSessionState; // rax
-  __int64 v20; // rdx
+  __int64 v19; // rdx
   ULONG_PTR BugCheckParameter2[2]; // [rsp+48h] [rbp-60h] BYREF
-  void (*v23)(void *); // [rsp+58h] [rbp-50h]
-  __int64 v24; // [rsp+70h] [rbp-38h]
+  void (*v22)(void *); // [rsp+58h] [rbp-50h]
+  __int64 v23; // [rsp+70h] [rbp-38h]
 
   PtiCurrent();
   tagTLBLOCK::_unnamed_type_list_::_unnamed_type_list_((tagTLBLOCK::_unnamed_type_list_ *)BugCheckParameter2);
@@ -35,7 +34,7 @@ __int64 __fastcall NtUserfnINLPHLPSTRUCT(__int64 a1, unsigned int a2, __int64 a3
   {
     v10 = MmUserProbeAddress;
   }
-  v24 = *(_QWORD *)(v10 + 16);
+  v23 = *(_QWORD *)(v10 + 16);
   v11 = *(_DWORD *)v10;
   if ( (unsigned __int16)*(_DWORD *)v10 >= 0x18u )
   {
@@ -44,7 +43,7 @@ __int64 __fastcall NtUserfnINLPHLPSTRUCT(__int64 a1, unsigned int a2, __int64 a3
     {
       ExRaiseStatus(STATUS_NO_MEMORY);
     }
-    if ( v23 != (void (*)(void *))-1LL )
+    if ( v22 != (void (*)(void *))-1LL )
     {
       BugCheckParameter4 = PtiCurrent();
       KeBugCheckEx(0x164u, 0x12uLL, (ULONG_PTR)BugCheckParameter2, (ULONG_PTR)v13, (ULONG_PTR)BugCheckParameter4);
@@ -53,10 +52,10 @@ __int64 __fastcall NtUserfnINLPHLPSTRUCT(__int64 a1, unsigned int a2, __int64 a3
     BugCheckParameter2[0] = *((_QWORD *)v15 + 47);
     *((_QWORD *)v15 + 47) = BugCheckParameter2;
     BugCheckParameter2[1] = (ULONG_PTR)v13;
-    v23 = Win32FreePool;
+    v22 = Win32FreePool;
     memmove(v13, a4, (unsigned __int16)v11);
     *v13 = v11;
-    UserSessionState = W32GetUserSessionState(v17, v16, v18);
+    UserSessionState = W32GetUserSessionState(v17, v16);
     v12 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, _WORD *, __int64))(UserSessionState
                                                                                 + 8LL * ((a6 + 6) & 0x1F)
                                                                                 + 72184))(
@@ -65,7 +64,7 @@ __int64 __fastcall NtUserfnINLPHLPSTRUCT(__int64 a1, unsigned int a2, __int64 a3
             a3,
             v13,
             a5);
-    Win32RawLockedNtObject<tagDESKTOP>::~Win32RawLockedNtObject<tagDESKTOP>((__int64)BugCheckParameter2, v20);
+    Win32RawLockedNtObject<tagDESKTOP>::~Win32RawLockedNtObject<tagDESKTOP>((__int64)BugCheckParameter2, v19);
   }
   else
   {

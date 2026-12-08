@@ -15,65 +15,63 @@
 __int64 __fastcall AgileProfferServiceImpl::RevokeService(RTL_SRWLOCK *this, int a2)
 {
   RTL_SRWLOCK *v4; // rdi
-  __int64 *v5; // rax
-  _QWORD *v6; // rcx
-  __int64 *v7; // rax
-  __int64 v8; // r8
-  __int64 v9; // r10
-  _QWORD *v10; // rax
-  __int64 v11; // r10
-  __int64 v12; // r8
-  __int64 v13; // rbx
-  const char *v14; // r9
+  _QWORD *v5; // rcx
+  __int64 *v6; // rax
+  __int64 v7; // r8
+  __int64 v8; // r10
+  _QWORD *v9; // rax
+  __int64 v10; // r10
+  __int64 v11; // r8
+  __int64 v12; // rbx
+  const char *v13; // r9
   __int64 result; // rax
-  __int64 v16; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v17[4]; // [rsp+28h] [rbp-20h] BYREF
+  __int64 v15; // [rsp+20h] [rbp-28h] BYREF
+  _QWORD v16[4]; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v19; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v20; // [rsp+60h] [rbp+18h]
-  RTL_SRWLOCK *v21; // [rsp+68h] [rbp+20h]
+  __int64 v18; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v19; // [rsp+60h] [rbp+18h]
+  RTL_SRWLOCK *v20; // [rsp+68h] [rbp+20h]
 
-  v20 = 0LL;
+  v19 = 0LL;
   v4 = this + 5;
   AcquireSRWLockExclusive(this + 5);
-  v21 = v4;
-  v5 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         (__int64)&this[2],
-         &v16);
-  v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v6,
-         v17,
-         *v5);
+  v20 = v4;
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    (__int64)&this[2],
+    &v15);
+  v6 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v5,
+         v16);
   std::find_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AgileProfferServiceImpl::ServiceItem>>>,_lambda_6cb1298e35fe8b4fe7bf7380aa855e7b_>(
-    &v19,
-    *v7,
-    v8,
+    &v18,
+    *v6,
+    v7,
     a2);
-  v10 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-          v9,
-          v17);
+  v9 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+         v8,
+         v16);
   try
   {
-    v12 = v19;
-    if ( v19 == *v10 )
+    v11 = v18;
+    if ( v18 == *v9 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         45LL,
         (__int64)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
         (const char *)0x80070057LL,
-        v16);
+        v15);
     }
-    v13 = *(_QWORD *)(v19 + 24);
-    *(_QWORD *)(v19 + 24) = 0LL;
-    std::vector<AgileProfferServiceImpl::ServiceItem>::erase(v11, &v19, v12);
+    v12 = *(_QWORD *)(v18 + 24);
+    *(_QWORD *)(v18 + 24) = 0LL;
+    std::vector<AgileProfferServiceImpl::ServiceItem>::erase(v10, &v18, v11);
     if ( v4 )
     {
       ReleaseSRWLockExclusive(v4);
     }
-    if ( v13 )
+    if ( v12 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
     }
     result = 0LL;
   }
@@ -83,7 +81,7 @@ __int64 __fastcall AgileProfferServiceImpl::RevokeService(RTL_SRWLOCK *this, int
                            retaddr,
                            (void *)0x33,
                            (unsigned int)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
-                           v14);
+                           v13);
   }
   return result;
 }

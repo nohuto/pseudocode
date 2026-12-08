@@ -89,7 +89,7 @@ __int64 __fastcall BgpTxtDisplayCharacter(
   }
   if ( v14 )
   {
-    CacheEntry = TxtpGetCacheEntry((__int64 **)&TxtpTextCache, a2, (__int64)v12, 0LL);
+    CacheEntry = TxtpGetCacheEntry((__int64 **)&TxtpTextCache, a2, (__int64)v12);
     v30 = CacheEntry;
     if ( CacheEntry )
     {

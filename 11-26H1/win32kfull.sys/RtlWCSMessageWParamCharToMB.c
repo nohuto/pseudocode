@@ -22,14 +22,10 @@ __int64 __fastcall RtlWCSMessageWParamCharToMB(int a1, __int64 a2)
   unsigned int v12; // edi
   __int64 v13; // rdx
   __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
   ULONG BytesInUnicodeString; // r8d
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  unsigned __int64 v22; // rcx
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  unsigned __int64 v18; // rcx
   unsigned int MultiByteString; // [rsp+40h] [rbp+8h] BYREF
 
   v3 = a1 - 47;
@@ -70,7 +66,7 @@ __int64 __fastcall RtlWCSMessageWParamCharToMB(int a1, __int64 a2)
   }
   v12 = (unsigned __int16)THREAD_CODEPAGE();
   MultiByteString = 0;
-  BytesInUnicodeString = (**(_DWORD **)(W32GetUserSessionState(v14, v13, v15, v16) + 21040) & 2) != 0 ? 2 : 4;
+  BytesInUnicodeString = (**(_DWORD **)(W32GetUserSessionState(v14, v13) + 21040) & 2) != 0 ? 2 : 4;
   if ( (_WORD)v12 == NlsAnsiCodePage || !(_WORD)v12 )
   {
     if ( RtlUnicodeToMultiByteN((PCHAR)&MultiByteString, 4u, 0LL, (PCWCH)a2, BytesInUnicodeString) >= 0 )
@@ -92,17 +88,17 @@ LABEL_13:
     goto LABEL_13;
   }
 LABEL_16:
-  if ( (**(_DWORD **)(W32GetUserSessionState(v19, v18, v20, v21) + 21040) & 2) != 0 )
+  if ( (**(_DWORD **)(W32GetUserSessionState(v17, v16) + 21040) & 2) != 0 )
   {
     if ( (MultiByteString & 0xFF00) != 0 )
     {
-      v22 = ((unsigned __int64)(unsigned __int16)MultiByteString >> 8) | (((unsigned __int8)MultiByteString | ((unsigned __int64)*(unsigned __int16 *)(a2 + 2) << 8)) << 8);
+      v18 = ((unsigned __int64)(unsigned __int16)MultiByteString >> 8) | (((unsigned __int8)MultiByteString | ((unsigned __int64)*(unsigned __int16 *)(a2 + 2) << 8)) << 8);
     }
     else
     {
-      v22 = (unsigned __int8)MultiByteString;
+      v18 = (unsigned __int8)MultiByteString;
     }
-    *(_QWORD *)a2 = v22;
+    *(_QWORD *)a2 = v18;
   }
   else
   {

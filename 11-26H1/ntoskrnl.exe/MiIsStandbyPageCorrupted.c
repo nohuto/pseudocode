@@ -17,11 +17,8 @@ _BOOL8 __fastcall MiIsStandbyPageCorrupted(__int64 a1)
   __int64 v5; // r10
   __int64 v6; // rcx
 
-  if ( (unsigned int)MiIsPartitionCachingMemory(
-                       *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(48 * a1 - 0x220000000000LL + 40) >> 43) & 0x3FFLL)),
-                       *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(48 * a1 - 0x220000000000LL + 40) >> 43) & 0x3FFLL)),
-                       6 * a1,
-                       a1) )
+  if ( (unsigned int)MiIsPartitionCachingMemory(*((_QWORD *)qword_140E2EF88
+                                                + ((*(_QWORD *)(48 * a1 - 0x220000000000LL + 40) >> 43) & 0x3FFLL))) )
   {
     CachedMemoryPartitionSource = MiGetCachedMemoryPartitionSource(v2, CachedMemoryPartitionSource);
   }

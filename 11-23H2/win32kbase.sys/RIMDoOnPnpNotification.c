@@ -48,7 +48,7 @@ __int64 __fastcall RIMDoOnPnpNotification(__int64 a1, __int64 a2, __int64 a3)
       v9 = (_QWORD *)a1;
       if ( (*(_DWORD *)(a2 + 184) & 0x40) != 0 )
       {
-        rimDoRimDevChange(a1, a2, 2LL);
+        rimDoRimDevChange(a1, a2, 2);
         return (unsigned int)v6;
       }
 LABEL_17:
@@ -81,7 +81,7 @@ LABEL_17:
         }
         if ( (unsigned int)rimOnPnpRemoveCompleteInUserCrit(a1, a2) )
         {
-          rimDoRimDevChange(a1, a2, 3LL);
+          rimDoRimDevChange(a1, a2, 3);
           RIMFreeDev(a1, a2);
         }
       }

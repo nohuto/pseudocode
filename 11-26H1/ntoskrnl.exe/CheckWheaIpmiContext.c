@@ -7,7 +7,7 @@
  *     IpmiHwContextInitialized
  */
 
-__int64 __fastcall CheckWheaIpmiContext(__int64 a1, __int64 a2, __int64 a3)
+__int64 CheckWheaIpmiContext()
 {
-  return IpmiHwContextInitialized((__int64)&WheaIpmiContext, a2, a3) == 0 ? 0xC0000001 : 0;
+  return IpmiHwContextInitialized((__int64)&WheaIpmiContext) == 0 ? 0xC0000001 : 0;
 }

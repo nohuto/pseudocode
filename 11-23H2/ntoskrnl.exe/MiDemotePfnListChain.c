@@ -82,7 +82,7 @@ LABEL_40:
         0xAAAAAAAAAAAAAAABuLL * ((__int64)(v8 + 0x88000000000LL) >> 4),
         v10,
         0,
-        1u);
+        1);
     }
     v11 = j + 1;
     v12 = MiLargePageSizes[v11];

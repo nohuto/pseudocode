@@ -84,7 +84,7 @@ NTSTATUS NtCreateThreadEx(
     v15 = 0LL;
     Thread = ObpReferenceObjectByHandleWithTag(
                (ULONG_PTR)ProcessHandle,
-               2u,
+               2,
                (__int64)PsProcessType,
                KeGetCurrentThread()->PreviousMode,
                'rCsP',

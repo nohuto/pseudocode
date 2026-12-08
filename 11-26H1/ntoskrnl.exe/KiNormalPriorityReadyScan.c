@@ -171,7 +171,7 @@ unsigned __int8 *__fastcall KiNormalPriorityReadyScan(struct _KPRCB *a1)
           if ( (int)(v45 - *((_DWORD *)v29 + 55)) > 0 && v32 < 11 )
           {
             LOBYTE(v43) = 1;
-            KiSetPriorityBoost(0LL, v31, (unsigned __int64 *)0xB, v40, v38);
+            KiSetPriorityBoost(0LL, v31, 11, v40, v38);
           }
           v33 = (_BYTE)v43 == 0;
           *((_QWORD *)v30 - 19) = 0LL;

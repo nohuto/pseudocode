@@ -21,71 +21,70 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_
 {
   _QWORD *v5; // rsi
   __int64 v6; // rcx
-  __int64 v7; // rdx
-  __int64 v8; // rdi
-  unsigned __int64 v9; // rdx
-  float v10; // xmm0_4
-  __int64 v11; // rcx
-  float v12; // xmm1_4
-  unsigned __int64 v13; // rax
+  __int64 v7; // rdi
+  unsigned __int64 v8; // rdx
+  float v9; // xmm0_4
+  __int64 v10; // rcx
+  float v11; // xmm1_4
+  unsigned __int64 v12; // rax
+  __int64 v13; // rcx
   __int64 v14; // rcx
-  __int64 v15; // rcx
-  __int64 *v17; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD *v18; // [rsp+28h] [rbp-20h]
-  __int64 v19[3]; // [rsp+30h] [rbp-18h] BYREF
+  __int64 *v16; // [rsp+20h] [rbp-28h] BYREF
+  _QWORD *v17; // [rsp+28h] [rbp-20h]
+  __int64 v18[3]; // [rsp+30h] [rbp-18h] BYREF
 
   if ( qword_1803B5820 == 0x333333333333333LL )
   {
     std::_Xlength_error((__int64)"unordered_map/set too long");
   }
-  v17 = &qword_1803B5818;
+  v16 = &qword_1803B5818;
   v5 = std::_Allocate<16,std::_Default_allocate_traits>(80LL);
-  v18 = v5;
+  v17 = v5;
   std::_Default_allocator_traits<std::allocator<std::_List_node<std::pair<std::wstring const,std::wstring>,void *>>>::construct<std::pair<std::wstring const,std::wstring>,std::pair<std::wstring,std::wstring>>(
     v6,
     (__int64)(v5 + 2),
     a3);
-  v8 = std::_Conditionally_enabled_hash<std::wstring,1>::operator()((__int64)(v5 + 2), v7);
-  v9 = qword_1803B5820 + 1;
+  v7 = std::_Conditionally_enabled_hash<std::wstring,1>::operator()((__int64)(v5 + 2));
+  v8 = qword_1803B5820 + 1;
   if ( qword_1803B5820 + 1 < 0 )
   {
-    v10 = (float)(int)(v9 & 1 | (v9 >> 1)) + (float)(int)(v9 & 1 | (v9 >> 1));
+    v9 = (float)(int)(v8 & 1 | (v8 >> 1)) + (float)(int)(v8 & 1 | (v8 >> 1));
   }
   else
   {
-    v10 = (float)(int)v9;
+    v9 = (float)(int)v8;
   }
-  v11 = qword_1803B5848;
+  v10 = qword_1803B5848;
   if ( qword_1803B5848 < 0 )
   {
-    v11 = qword_1803B5848 & 1;
-    v12 = (float)(int)(v11 | ((unsigned __int64)qword_1803B5848 >> 1))
-        + (float)(int)(v11 | ((unsigned __int64)qword_1803B5848 >> 1));
+    v10 = qword_1803B5848 & 1;
+    v11 = (float)(int)(v10 | ((unsigned __int64)qword_1803B5848 >> 1))
+        + (float)(int)(v10 | ((unsigned __int64)qword_1803B5848 >> 1));
   }
   else
   {
-    v12 = (float)(int)qword_1803B5848;
+    v11 = (float)(int)qword_1803B5848;
   }
-  if ( (float)(v10 / v12) > *(float *)&dword_1803B5810 )
+  if ( (float)(v9 / v11) > *(float *)&dword_1803B5810 )
   {
-    v13 = std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::_Desired_grow_bucket_count(
-            v11,
-            v9);
+    v12 = std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::_Desired_grow_bucket_count(
+            v10,
+            v8);
     std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::_Forced_rehash(
-      v14,
-      v13);
+      v13,
+      v12);
   }
   std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::_Find_last<std::wstring>(
-    v11,
-    v19,
+    v10,
+    v18,
     (__int64)(v5 + 2),
-    v8);
-  v18 = 0LL;
+    v7);
+  v17 = 0LL;
   *a2 = std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,1>>::_Insert_new_node_before(
-          v15,
-          v8,
-          v19[0],
+          v14,
+          v7,
+          v18[0],
           v5);
-  std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::wstring>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::wstring>,void *>>>((__int64)&v17);
+  std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::wstring>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::wstring>,void *>>>((__int64)&v16);
   return a2;
 }

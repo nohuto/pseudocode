@@ -22,7 +22,7 @@ __int64 __fastcall HalpDmaAllocateNewTranslationBuffer(__int64 a1, unsigned int 
   unsigned int v8; // esi
   unsigned int v9; // ebx
   __int64 v10; // rax
-  __int64 v11; // rsi
+  unsigned __int64 v11; // rsi
   unsigned int v12; // r15d
   _QWORD *v13; // r12
   PHYSICAL_ADDRESS *v14; // rbx
@@ -32,7 +32,7 @@ __int64 __fastcall HalpDmaAllocateNewTranslationBuffer(__int64 a1, unsigned int 
   unsigned int v18; // eax
   __int64 v19; // r14
   __int64 v20; // rcx
-  __int64 v21; // rbx
+  unsigned __int64 v21; // rbx
   unsigned int v23; // [rsp+70h] [rbp+8h] BYREF
   PHYSICAL_ADDRESS *v24; // [rsp+80h] [rbp+18h]
 
@@ -114,7 +114,7 @@ LABEL_31:
     }
     else
     {
-      v11 = (__int64)v14;
+      v11 = (unsigned __int64)v14;
     }
     v15 = v14[6];
     ++v12;

@@ -37,36 +37,35 @@ char __fastcall CCursorState::EnsureMonitorData(
   std::_Ref_count_base *v15; // rcx
   char v16; // di
   bool v17; // zf
-  __int64 v18; // r9
-  __m128 v19; // xmm0
-  __int32 v20; // eax
-  float v21; // xmm2_4
-  __m128 v22; // xmm1
-  __m128 v23; // xmm0
-  CCursorState *v24; // rcx
+  __m128 v18; // xmm0
+  __int32 v19; // eax
+  float v20; // xmm2_4
+  __m128 v21; // xmm1
+  __m128 v22; // xmm0
+  CCursorState *v23; // rcx
   int Rotation; // r14d
-  int v26; // eax
-  float v27; // xmm0_4
+  int v25; // eax
+  float v26; // xmm0_4
   __int64 *Shape; // rax
-  __int64 v30; // [rsp+30h] [rbp-D0h] BYREF
-  int v31; // [rsp+38h] [rbp-C8h]
-  __int64 v32; // [rsp+40h] [rbp-C0h]
-  __m128 v33[4]; // [rsp+50h] [rbp-B0h] BYREF
-  __int32 v34; // [rsp+90h] [rbp-70h]
-  __m128 v35[4]; // [rsp+A0h] [rbp-60h] BYREF
-  int v36; // [rsp+E0h] [rbp-20h]
-  std::_Ref_count_base *v37[2]; // [rsp+F0h] [rbp-10h] BYREF
-  char v38[120]; // [rsp+100h] [rbp+0h] BYREF
-  std::_Ref_count_base *v39; // [rsp+178h] [rbp+78h]
+  __int64 v29; // [rsp+30h] [rbp-D0h] BYREF
+  int v30; // [rsp+38h] [rbp-C8h]
+  __int64 v31; // [rsp+40h] [rbp-C0h]
+  __m128 v32[4]; // [rsp+50h] [rbp-B0h] BYREF
+  __int32 v33; // [rsp+90h] [rbp-70h]
+  __m128 v34[4]; // [rsp+A0h] [rbp-60h] BYREF
+  int v35; // [rsp+E0h] [rbp-20h]
+  std::_Ref_count_base *v36[2]; // [rsp+F0h] [rbp-10h] BYREF
+  char v37[120]; // [rsp+100h] [rbp+0h] BYREF
+  std::_Ref_count_base *v38; // [rsp+178h] [rbp+78h]
 
-  v32 = a2;
+  v31 = a2;
   v11 = 0;
   EnterCriticalSection(&g_CursorManager);
-  CCursorState::FindMonitorData(a1, &v30, a2, a3);
-  v12 = v30;
-  if ( v30 == *(_QWORD *)(a1 + 104) )
+  CCursorState::FindMonitorData(a1, &v29, a2, a3);
+  v12 = v29;
+  if ( v29 == *(_QWORD *)(a1 + 104) )
   {
-    v13 = CCursorState::MonitorData::MonitorData((CCursorState::MonitorData *)v38, (struct _LUID)a2, a3);
+    v13 = CCursorState::MonitorData::MonitorData((CCursorState::MonitorData *)v37, (struct _LUID)a2, a3);
     v14 = *(_QWORD *)(a1 + 104);
     if ( v14 == *(_QWORD *)(a1 + 112) )
     {
@@ -80,10 +79,10 @@ char __fastcall CCursorState::EnsureMonitorData(
       CCursorState::MonitorData::MonitorData(v14, (__int64)v13);
       *(_QWORD *)(a1 + 104) += 160LL;
     }
-    v15 = v39;
-    if ( v39 )
+    v15 = v38;
+    if ( v38 )
     {
-      std::_Ref_count_base::_Decref(v39);
+      std::_Ref_count_base::_Decref(v38);
     }
     v12 = *(_QWORD *)(a1 + 104) - 160LL;
     if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20000000) != 0 )
@@ -91,7 +90,7 @@ char __fastcall CCursorState::EnsureMonitorData(
       McTemplateU0xq_EventWriteTransfer(
         (__int64)v15,
         &EVTDESC_CURSOR_MONITOR_TRACKED,
-        (unsigned int)a2 | (unsigned __int64)((__int64)SHIDWORD(v32) << 32),
+        (unsigned int)a2 | (unsigned __int64)((__int64)SHIDWORD(v31) << 32),
         a3);
     }
     v11 = 1;
@@ -107,48 +106,48 @@ char __fastcall CCursorState::EnsureMonitorData(
   *(_OWORD *)(v12 + 96) = *(_OWORD *)(a1 + 136);
   if ( *(_QWORD *)(a1 + 184) )
   {
-    v19 = *a7;
-    v20 = a7[4].m128_i32[0];
-    v21 = *(float *)(a1 + 200);
-    v33[1] = a7[1];
-    v22 = a7[3];
-    v33[0] = v19;
-    v23 = a7[2];
-    v33[3] = v22;
-    v33[2] = v23;
-    v34 = v20;
-    if ( COERCE_FLOAT(LODWORD(v21) & _xmm) >= 0.0000011920929 )
+    v18 = *a7;
+    v19 = a7[4].m128_i32[0];
+    v20 = *(float *)(a1 + 200);
+    v32[1] = a7[1];
+    v21 = a7[3];
+    v32[0] = v18;
+    v22 = a7[2];
+    v32[3] = v21;
+    v32[2] = v22;
+    v33 = v19;
+    if ( COERCE_FLOAT(LODWORD(v20) & _xmm) >= 0.0000011920929 )
     {
-      v30 = 0LL;
-      v36 = 0;
-      v31 = 1065353216;
-      CMILMatrix::SetRotation((CMILMatrix *)v35, (const struct Windows::Foundation::Numerics::float3 *)&v30, v21, v18);
-      CMILMatrix::Multiply(v33, v35);
+      v29 = 0LL;
+      v35 = 0;
+      v30 = 1065353216;
+      CMILMatrix::SetRotation((CMILMatrix *)v34, (const struct Windows::Foundation::Numerics::float3 *)&v29, v20);
+      CMILMatrix::Multiply(v32, v34);
     }
-    Rotation = CMILMatrix::GetRotation((CMILMatrix *)v33);
+    Rotation = CMILMatrix::GetRotation((CMILMatrix *)v32);
     if ( Rotation )
     {
-      *(_OWORD *)v37 = 0LL;
-      CMILMatrix::Transform2DBoundsHelper<0>((__int64)v33, (const struct D2D_RECT_F *)(a1 + 136), (float *)v37);
-      v26 = *(_DWORD *)(a1 + 256);
-      v27 = (float)(*(float *)&v37[1] - *(float *)v37) + 6291456.25;
-      LODWORD(v30) = (int)(LODWORD(v27) << 10) >> 11;
-      *(float *)&v32 = (float)(*((float *)&v37[1] + 1) - *((float *)v37 + 1)) + 6291456.25;
-      HIDWORD(v30) = (int)((_DWORD)v32 << 10) >> 11;
-      if ( *(_DWORD *)(v12 + 148) != v26
-        || *(_DWORD *)(v12 + 132) != (int)(LODWORD(v27) << 10) >> 11
-        || *(_DWORD *)(v12 + 136) != (int)((_DWORD)v32 << 10) >> 11
+      *(_OWORD *)v36 = 0LL;
+      CMILMatrix::Transform2DBoundsHelper<0>((__int64)v32, (const struct D2D_RECT_F *)(a1 + 136), (float *)v36);
+      v25 = *(_DWORD *)(a1 + 256);
+      v26 = (float)(*(float *)&v36[1] - *(float *)v36) + 6291456.25;
+      LODWORD(v29) = (int)(LODWORD(v26) << 10) >> 11;
+      *(float *)&v31 = (float)(*((float *)&v36[1] + 1) - *((float *)v36 + 1)) + 6291456.25;
+      HIDWORD(v29) = (int)((_DWORD)v31 << 10) >> 11;
+      if ( *(_DWORD *)(v12 + 148) != v25
+        || *(_DWORD *)(v12 + 132) != (int)(LODWORD(v26) << 10) >> 11
+        || *(_DWORD *)(v12 + 136) != (int)((_DWORD)v31 << 10) >> 11
         || *(_DWORD *)(v12 + 128) != Rotation )
       {
-        Shape = (__int64 *)CCursorState::TryGetShape(a1, v37, (int *)&v30, Rotation, *(_BYTE *)(a1 + 121));
+        Shape = (__int64 *)CCursorState::TryGetShape(a1, v36, (int *)&v29, Rotation, *(_BYTE *)(a1 + 121));
         std::shared_ptr<CRegion>::operator=((_QWORD *)(v12 + 112), Shape);
-        if ( v37[1] )
+        if ( v36[1] )
         {
-          std::_Ref_count_base::_Decref(v37[1]);
+          std::_Ref_count_base::_Decref(v36[1]);
         }
         v16 = 1;
         *(_DWORD *)(v12 + 148) = *(_DWORD *)(a1 + 256);
-        *(_QWORD *)(v12 + 132) = v30;
+        *(_QWORD *)(v12 + 132) = v29;
         *(_DWORD *)(v12 + 128) = Rotation;
       }
     }
@@ -156,7 +155,7 @@ char __fastcall CCursorState::EnsureMonitorData(
     {
       if ( *(int *)(v12 + 152) >= 1 )
       {
-        CCursorState::ForceSoftwareShape(v24, (int *)v12, 2);
+        CCursorState::ForceSoftwareShape(v23, (int *)v12, 2);
       }
       *(_DWORD *)(v12 + 148) = 0;
     }
@@ -165,17 +164,17 @@ char __fastcall CCursorState::EnsureMonitorData(
   {
     if ( *(_QWORD *)(v12 + 112) )
     {
-      *(_OWORD *)v37 = 0LL;
-      std::shared_ptr<CRegion>::operator=((_QWORD *)(v12 + 112), (__int64 *)v37);
-      if ( v37[1] )
+      *(_OWORD *)v36 = 0LL;
+      std::shared_ptr<CRegion>::operator=((_QWORD *)(v12 + 112), (__int64 *)v36);
+      if ( v36[1] )
       {
-        std::_Ref_count_base::_Decref(v37[1]);
+        std::_Ref_count_base::_Decref(v36[1]);
       }
       v16 = 1;
     }
     *(_DWORD *)(v12 + 148) = *(_DWORD *)(a1 + 256);
     *(_QWORD *)(v12 + 132) = 0LL;
-    v30 = 0LL;
+    v29 = 0LL;
     *(_DWORD *)(v12 + 128) = 0;
   }
   LeaveCriticalSection(&g_CursorManager);

@@ -24,11 +24,8 @@ __int64 __fastcall DT_DrawStr(
 {
   unsigned int v13; // r15d
   struct tagTHREADINFO *v14; // rax
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
   __int64 result; // rax
-  int v19; // [rsp+20h] [rbp-48h]
+  int v16; // [rsp+20h] [rbp-48h]
 
   v13 = a2 - 1;
   if ( (GreGetLayout((__int64)a1) & 1) == 0 )
@@ -38,7 +35,7 @@ __int64 __fastcall DT_DrawStr(
   if ( *((_DWORD *)a8 + 15) )
   {
     v14 = PtiCurrent();
-    result = CALL_LPK(v14, v15, v16, v17);
+    result = CALL_LPK(v14);
     if ( (_DWORD)result )
     {
       return xxxClientLpkDrawTextEx(a1, v13, a3, a4, a5, a6, a7, (__int64)a8, 1, a9);
@@ -48,10 +45,10 @@ __int64 __fastcall DT_DrawStr(
   {
     if ( a6 )
     {
-      v19 = a5;
+      v16 = a5;
       (*((void (__fastcall **)(Gre::Base *, _QWORD, _QWORD, WCHAR *))a8 + 6))(a1, v13, a3, a4);
     }
-    return (unsigned int)DT_GetExtentMinusPrefixes(a1, a4, a5, a7, v19, a8, a9) - *((_DWORD *)a8 + 14);
+    return (unsigned int)DT_GetExtentMinusPrefixes(a1, a4, a5, a7, v16, a8, a9) - *((_DWORD *)a8 + 14);
   }
   return result;
 }

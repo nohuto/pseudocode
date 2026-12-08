@@ -17,84 +17,84 @@
  *     MmUnmapLockedPages
  */
 
-void __fastcall HalpDmaFreeChildAdapter(__int64 a1, __int64 a2, __int64 a3, __int64 SchedulerAssist)
+void __fastcall HalpDmaFreeChildAdapter(__int64 a1)
 {
-  struct _MDL *v5; // rcx
-  __int64 v6; // rbx
-  KIRQL v7; // al
-  _QWORD *v8; // rdx
-  unsigned __int64 v9; // rsi
-  __int64 v10; // rax
+  struct _MDL *v2; // rcx
+  __int64 v3; // rbx
+  KIRQL v4; // al
+  _QWORD *v5; // rdx
+  unsigned __int64 v6; // rsi
+  __int64 v7; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
-  int v13; // eax
-  bool v14; // zf
-  __int64 v15; // rcx
-  __int64 v16; // rsi
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  void *v19; // rbx
-  void *v20; // rcx
+  _DWORD *SchedulerAssist; // r9
+  int v11; // eax
+  bool v12; // zf
+  __int64 v13; // rcx
+  __int64 v14; // rsi
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  void *v17; // rbx
+  void *v18; // rcx
   __int64 i; // rbx
-  __int64 v22; // rbx
-  __int64 v23; // rdx
-  unsigned int v24; // eax
-  unsigned __int64 v25; // rdx
-  __int64 v26; // rsi
-  unsigned __int64 v27; // rbx
-  void *v28; // rbx
-  void *v29; // rcx
-  __int64 v30; // rdx
+  __int64 v20; // rbx
+  __int64 v21; // rdx
+  unsigned int v22; // eax
+  unsigned __int64 v23; // rdx
+  __int64 v24; // rsi
+  unsigned __int64 v25; // rbx
+  void *v26; // rbx
+  void *v27; // rcx
+  __int64 v28; // rdx
 
-  v5 = *(struct _MDL **)(a1 + 304);
-  if ( v5 )
+  v2 = *(struct _MDL **)(a1 + 304);
+  if ( v2 )
   {
-    IoFreeMdl(v5);
+    IoFreeMdl(v2);
     *(_QWORD *)(a1 + 304) = 0LL;
   }
-  v6 = a1 + 464;
+  v3 = a1 + 464;
   if ( *(_QWORD *)(a1 + 464) )
   {
-    v7 = KeAcquireSpinLockRaiseToDpc(&HalpDmaAdapterListLock);
-    v8 = *(_QWORD **)(a1 + 472);
-    v9 = v7;
-    v10 = *(_QWORD *)v6;
-    if ( *(_QWORD *)(*(_QWORD *)v6 + 8LL) != v6 || *v8 != v6 )
+    v4 = KeAcquireSpinLockRaiseToDpc(&HalpDmaAdapterListLock);
+    v5 = *(_QWORD **)(a1 + 472);
+    v6 = v4;
+    v7 = *(_QWORD *)v3;
+    if ( *(_QWORD *)(*(_QWORD *)v3 + 8LL) != v3 || *v5 != v3 )
     {
       __fastfail(3u);
     }
-    *v8 = v10;
-    *(_QWORD *)(v10 + 8) = v8;
+    *v5 = v7;
+    *(_QWORD *)(v7 + 8) = v5;
     KxReleaseSpinLock((volatile signed __int64 *)&HalpDmaAdapterListLock);
     if ( (_DWORD)KiIrqlFlags )
     {
       CurrentIrql = KeGetCurrentIrql();
       if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
         && CurrentIrql <= 0xFu
-        && (unsigned __int8)v9 <= 0xFu
+        && (unsigned __int8)v6 <= 0xFu
         && CurrentIrql >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
-        v13 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v9 + 1));
-        v14 = (v13 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-        a3 = (unsigned int)v13 & *(_DWORD *)(SchedulerAssist + 20);
-        *(_DWORD *)(SchedulerAssist + 20) = a3;
-        if ( v14 )
+        SchedulerAssist = CurrentPrcb->SchedulerAssist;
+        v11 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
+        v12 = (v11 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v11;
+        if ( v12 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
-    __writecr8(v9);
+    __writecr8(v6);
   }
   if ( *(_QWORD *)(a1 + 512) )
   {
     *(_BYTE *)(a1 + 524) = 0;
     HalpLeaveDmaDomain(a1);
   }
-  v15 = *(_QWORD *)(a1 + 544);
-  if ( v15 )
+  v13 = *(_QWORD *)(a1 + 544);
+  if ( v13 )
   {
     (*(void (**)(void))(HalpDmaIommuInterfaceFcnTable + 168))();
     *(_QWORD *)(a1 + 544) = 0LL;
@@ -103,38 +103,38 @@ void __fastcall HalpDmaFreeChildAdapter(__int64 a1, __int64 a2, __int64 a3, __in
   {
     if ( !*(_BYTE *)(a1 + 442) )
     {
-      v16 = *(_QWORD *)(a1 + 48);
-      v17 = *(_QWORD *)(v16 + 16);
-      if ( (*(_BYTE *)(v17 + 48) & 1) != 0 )
+      v14 = *(_QWORD *)(a1 + 48);
+      v15 = *(_QWORD *)(v14 + 16);
+      if ( (*(_BYTE *)(v15 + 48) & 1) != 0 )
       {
         do
         {
-          for ( i = 0LL; (unsigned int)i < *(_DWORD *)(v16 + 8); i = (unsigned int)(i + 1) )
+          for ( i = 0LL; (unsigned int)i < *(_DWORD *)(v14 + 8); i = (unsigned int)(i + 1) )
           {
-            HalpDmaReturnPageToSource(a1, *(_QWORD *)(v16 + 16) + 72 * i, a3, SchedulerAssist);
+            HalpDmaReturnPageToSource(a1, *(_QWORD *)(v14 + 16) + 72 * i);
           }
-          v22 = *(_QWORD *)v16;
-          HalpMmAllocCtxFree(v15, v16);
-          v16 = v22;
+          v20 = *(_QWORD *)v14;
+          HalpMmAllocCtxFree(v13, v14);
+          v14 = v20;
         }
-        while ( v22 );
+        while ( v20 );
       }
       else
       {
-        HalpMmAllocCtxFree(v15, v17);
-        HalpMmAllocCtxFree(v18, v16);
-        v19 = *(void **)(a1 + 328);
+        HalpMmAllocCtxFree(v13, v15);
+        HalpMmAllocCtxFree(v16, v14);
+        v17 = *(void **)(a1 + 328);
         if ( *(_BYTE *)(a1 + 344) )
         {
-          if ( v19 )
+          if ( v17 )
           {
-            v20 = *(void **)(a1 + 336);
-            if ( v20 )
+            v18 = *(void **)(a1 + 336);
+            if ( v18 )
             {
-              MmUnmapLockedPages(v20, *(PMDL *)(a1 + 328));
+              MmUnmapLockedPages(v18, *(PMDL *)(a1 + 328));
             }
-            MiFreePagesFromMdl((ULONG_PTR)v19, 0);
-            ExFreePoolWithTag(v19, 0);
+            MiFreePagesFromMdl((ULONG_PTR)v17, 0);
+            ExFreePoolWithTag(v17, 0);
           }
         }
         else
@@ -142,41 +142,41 @@ void __fastcall HalpDmaFreeChildAdapter(__int64 a1, __int64 a2, __int64 a3, __in
           MmFreeContiguousMemory(*(PVOID *)(a1 + 328));
         }
       }
-      v23 = *(_QWORD *)(a1 + 24);
+      v21 = *(_QWORD *)(a1 + 24);
       goto LABEL_42;
     }
-    v24 = *(_DWORD *)(a1 + 40);
-    v25 = *(_QWORD *)(a1 + 32);
-    if ( v24 )
+    v22 = *(_DWORD *)(a1 + 40);
+    v23 = *(_QWORD *)(a1 + 32);
+    if ( v22 )
     {
-      v26 = v24;
+      v24 = v22;
       do
       {
-        v27 = *(_QWORD *)(v25 + 8);
-        HalpDmaReturnPageToSource(a1, v25, a3, SchedulerAssist);
-        v25 = v27;
-        --v26;
+        v25 = *(_QWORD *)(v23 + 8);
+        HalpDmaReturnPageToSource(a1, v23);
+        v23 = v25;
+        --v24;
       }
-      while ( v26 );
+      while ( v24 );
     }
-    v28 = *(void **)(a1 + 328);
+    v26 = *(void **)(a1 + 328);
+    if ( v26 )
+    {
+      v27 = *(void **)(a1 + 336);
+      if ( v27 )
+      {
+        MmUnmapLockedPages(v27, *(PMDL *)(a1 + 328));
+      }
+      MiFreePagesFromMdl((ULONG_PTR)v26, 0);
+      ExFreePoolWithTag(v26, 0);
+    }
+    v28 = *(_QWORD *)(a1 + 56);
     if ( v28 )
     {
-      v29 = *(void **)(a1 + 336);
-      if ( v29 )
-      {
-        MmUnmapLockedPages(v29, *(PMDL *)(a1 + 328));
-      }
-      MiFreePagesFromMdl((ULONG_PTR)v28, 0);
-      ExFreePoolWithTag(v28, 0);
-    }
-    v30 = *(_QWORD *)(a1 + 56);
-    if ( v30 )
-    {
-      HalpMmAllocCtxFree(v15, *(_QWORD *)(v30 + 16));
-      v23 = *(_QWORD *)(a1 + 56);
+      HalpMmAllocCtxFree(v13, *(_QWORD *)(v28 + 16));
+      v21 = *(_QWORD *)(a1 + 56);
 LABEL_42:
-      HalpMmAllocCtxFree(v15, v23);
+      HalpMmAllocCtxFree(v13, v21);
     }
   }
 }

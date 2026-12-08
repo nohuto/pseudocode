@@ -21,9 +21,9 @@ __int64 __fastcall AdtpWriteToEtw(__int64 a1, _BYTE *a2)
   int v5; // esi
   __int16 v6; // r12
   char v7; // bl
-  __int64 v8; // rdx
-  int v9; // ecx
-  __int16 v10; // si
+  int v8; // ecx
+  __int16 v9; // si
+  unsigned int v10; // eax
   unsigned int v11; // eax
   unsigned int v12; // eax
   unsigned int v13; // eax
@@ -35,20 +35,20 @@ __int64 __fastcall AdtpWriteToEtw(__int64 a1, _BYTE *a2)
   unsigned int v19; // eax
   unsigned int v20; // eax
   unsigned int v21; // eax
-  unsigned int v22; // eax
-  bool v23; // zf
+  bool v22; // zf
+  unsigned int v23; // eax
   unsigned int v24; // eax
   unsigned int v25; // eax
-  unsigned int v26; // eax
-  bool v27; // zf
-  unsigned int v28; // eax
+  bool v26; // zf
+  unsigned int v27; // eax
   int IsEnabledDeviceUsageNoInline; // eax
+  unsigned int v29; // eax
   unsigned int v30; // eax
   unsigned int v31; // eax
-  unsigned int v32; // eax
-  unsigned __int64 v33; // rax
-  unsigned __int16 v34; // cx
-  char *v35; // rax
+  unsigned __int64 v32; // rax
+  unsigned __int16 v33; // cx
+  char *v34; // rax
+  __int64 v35; // rdx
   unsigned int v36; // eax
   unsigned int v37; // eax
   unsigned int v38; // eax
@@ -90,7 +90,7 @@ __int64 __fastcall AdtpWriteToEtw(__int64 a1, _BYTE *a2)
   {
     v5 = -1073741811;
 LABEL_88:
-    v34 = v56[0];
+    v33 = v56[0];
     goto LABEL_89;
   }
   v6 = *(_WORD *)(a1 + 18);
@@ -101,51 +101,51 @@ LABEL_88:
     goto LABEL_88;
   }
   if ( *(_WORD *)(a1 + 16)
-    && (v9 = *(unsigned __int16 *)(a1 + 16), v57 = 0, v58 = 0, (int)AdtpGetCategoryAndSubCategoryId(v9, &v57, &v58) >= 0) )
+    && (v8 = *(unsigned __int16 *)(a1 + 16), v57 = 0, v58 = 0, (int)AdtpGetCategoryAndSubCategoryId(v8, &v57, &v58) >= 0) )
   {
-    v10 = v58 + (((_WORD)v57 + 48) << 8);
+    v9 = v58 + (((_WORD)v57 + 48) << 8);
   }
   else
   {
-    v10 = -256;
+    v9 = -256;
   }
-  v11 = *(_DWORD *)(a1 + 4);
-  if ( v11 <= 0x1349 )
+  v10 = *(_DWORD *)(a1 + 4);
+  if ( v10 <= 0x1349 )
   {
-    if ( v11 == 4937 )
+    if ( v10 == 4937 )
     {
       goto LABEL_41;
     }
-    if ( v11 <= 0x12A0 )
+    if ( v10 <= 0x12A0 )
     {
-      if ( v11 != 4768 )
+      if ( v10 != 4768 )
       {
-        if ( v11 <= 0x1259 )
+        if ( v10 <= 0x1259 )
         {
-          if ( v11 != 4697 )
+          if ( v10 != 4697 )
           {
-            v12 = v11 - 4616;
-            if ( v12 )
+            v11 = v10 - 4616;
+            if ( v11 )
             {
-              v13 = v12 - 8;
-              if ( !v13 )
+              v12 = v11 - 8;
+              if ( !v12 )
               {
                 v7 = 3;
                 goto LABEL_42;
               }
-              v14 = v13 - 30;
-              if ( v14 )
+              v13 = v12 - 30;
+              if ( v13 )
               {
-                v15 = v14 - 2;
-                if ( v15 )
+                v14 = v13 - 2;
+                if ( v14 )
                 {
-                  v16 = v15 - 5;
-                  if ( v16 )
+                  v15 = v14 - 5;
+                  if ( v15 )
                   {
-                    v17 = v16 - 2;
-                    if ( v17 )
+                    v16 = v15 - 2;
+                    if ( v16 )
                     {
-                      if ( v17 == 25 )
+                      if ( v16 == 25 )
                       {
                         goto LABEL_42;
                       }
@@ -160,7 +160,12 @@ LABEL_41:
           v7 = 1;
           goto LABEL_42;
         }
-        v18 = v11 - 4698;
+        v17 = v10 - 4698;
+        if ( !v17 )
+        {
+          goto LABEL_41;
+        }
+        v18 = v17 - 1;
         if ( !v18 )
         {
           goto LABEL_41;
@@ -180,19 +185,19 @@ LABEL_41:
         {
           goto LABEL_41;
         }
-        v22 = v21 - 1;
-        if ( !v22 )
-        {
-          goto LABEL_41;
-        }
-        v23 = v22 == 17;
+        v22 = v21 == 17;
         goto LABEL_83;
       }
       goto LABEL_35;
     }
-    if ( v11 > 0x1319 )
+    if ( v10 > 0x1319 )
     {
-      v30 = v11 - 4928;
+      v29 = v10 - 4928;
+      if ( !v29 )
+      {
+        goto LABEL_41;
+      }
+      v30 = v29 - 1;
       if ( !v30 )
       {
         goto LABEL_41;
@@ -202,22 +207,17 @@ LABEL_41:
       {
         goto LABEL_41;
       }
-      v32 = v31 - 1;
-      if ( !v32 )
-      {
-        goto LABEL_41;
-      }
-      v28 = v32 - 1;
-      v27 = v28 == 0;
+      v27 = v31 - 1;
+      v26 = v27 == 0;
     }
     else
     {
-      if ( v11 == 4889 )
+      if ( v10 == 4889 )
       {
         goto LABEL_41;
       }
-      v24 = v11 - 4769;
-      if ( !v24 )
+      v23 = v10 - 4769;
+      if ( !v23 )
       {
 LABEL_35:
         IsEnabledDeviceUsageNoInline = Feature_Servicing_EnhancedAuditingForKerberosEtypes__private_IsEnabledDeviceUsageNoInline();
@@ -225,39 +225,39 @@ LABEL_65:
         v7 = (IsEnabledDeviceUsageNoInline != 0) + 1;
         goto LABEL_42;
       }
-      v25 = v24 - 1;
+      v24 = v23 - 1;
+      if ( !v24 )
+      {
+        goto LABEL_41;
+      }
+      v25 = v24 - 46;
       if ( !v25 )
       {
         goto LABEL_41;
       }
-      v26 = v25 - 46;
-      if ( !v26 )
-      {
-        goto LABEL_41;
-      }
-      v28 = v26 - 70;
-      v27 = v28 == 0;
+      v27 = v25 - 70;
+      v26 = v27 == 0;
     }
-    if ( v27 )
+    if ( v26 )
     {
       goto LABEL_41;
     }
     goto LABEL_80;
   }
-  if ( v11 <= 0x1425 )
+  if ( v10 <= 0x1425 )
   {
-    if ( v11 == 5157 )
+    if ( v10 == 5157 )
     {
       v7 = ((unsigned int)Feature_Netsec_WFP_Audit_Event_Enrichment__private_IsEnabledDeviceUsageNoInline() != 0) + 3;
       goto LABEL_42;
     }
-    if ( v11 <= 0x141E )
+    if ( v10 <= 0x141E )
     {
-      if ( v11 == 5150 )
+      if ( v10 == 5150 )
       {
         goto LABEL_41;
       }
-      v36 = v11 - 5058;
+      v36 = v10 - 5058;
       if ( !v36 )
       {
         goto LABEL_41;
@@ -281,7 +281,7 @@ LABEL_65:
       v40 = v41 == 0;
       goto LABEL_81;
     }
-    v42 = v11 - 5151;
+    v42 = v10 - 5151;
     if ( !v42 )
     {
       goto LABEL_41;
@@ -310,13 +310,13 @@ LABEL_75:
     v7 = (unsigned int)Feature_Netsec_WFP_Audit_Event_Enrichment__private_IsEnabledDeviceUsageNoInline() != 0;
     goto LABEL_42;
   }
-  if ( v11 <= 0x154C )
+  if ( v10 <= 0x154C )
   {
-    if ( v11 == 5452 )
+    if ( v10 == 5452 )
     {
       goto LABEL_41;
     }
-    v47 = v11 - 5158;
+    v47 = v10 - 5158;
     if ( v47 )
     {
       v48 = v47 - 1;
@@ -335,9 +335,9 @@ LABEL_75:
           {
             goto LABEL_41;
           }
-          v23 = v51 == 74;
+          v22 = v51 == 74;
 LABEL_83:
-          if ( v23 )
+          if ( v22 )
           {
             goto LABEL_41;
           }
@@ -349,7 +349,7 @@ LABEL_84:
     }
     goto LABEL_75;
   }
-  v52 = v11 - 5632;
+  v52 = v10 - 5632;
   if ( !v52 )
   {
     goto LABEL_41;
@@ -363,51 +363,51 @@ LABEL_84:
   v54 = v53 - 560;
   if ( v54 )
   {
-    v28 = v54 - 1;
-    if ( v28 )
+    v27 = v54 - 1;
+    if ( v27 )
     {
 LABEL_80:
-      v41 = v28 - 1;
+      v41 = v27 - 1;
       v40 = v41 == 0;
 LABEL_81:
       if ( v40 )
       {
         goto LABEL_41;
       }
-      v23 = v41 == 1;
+      v22 = v41 == 1;
       goto LABEL_83;
     }
   }
 LABEL_42:
   LOWORD(v59) = *(_WORD *)(a1 + 4);
-  v33 = 0x8020000000000000uLL;
+  v32 = 0x8020000000000000uLL;
   BYTE2(v59) = v7;
   if ( v6 != 8 )
   {
-    v33 = 0x8010000000000000uLL;
+    v32 = 0x8010000000000000uLL;
   }
   *(_WORD *)((char *)&v59 + 3) = 10;
-  v34 = v56[0];
-  WORD3(v59) = v10;
+  v33 = v56[0];
+  WORD3(v59) = v9;
   BYTE5(v59) = 0;
-  *((_QWORD *)&v59 + 1) = v33;
+  *((_QWORD *)&v59 + 1) = v32;
   if ( !v56[0] )
   {
     goto LABEL_86;
   }
-  v35 = &v62;
-  v8 = v56[0];
+  v34 = &v62;
+  v35 = v56[0];
   do
   {
-    v4 += *(_DWORD *)v35;
-    v35 += 16;
-    --v8;
+    v4 += *(_DWORD *)v34;
+    v34 += 16;
+    --v35;
   }
-  while ( v8 );
+  while ( v35 );
   if ( v4 <= 0xDC00 )
   {
 LABEL_86:
-    v5 = EtwWriteKMSecurityEvent((__int64)&v59, v8, v56[0], (unsigned __int64)&v61 & -(__int64)(v56[0] != 0));
+    v5 = EtwWriteKMSecurityEvent((__int64)&v59);
     if ( v5 == -1073741058 )
     {
       *a2 = 1;
@@ -417,6 +417,6 @@ LABEL_86:
   *a2 = 1;
   v5 = -2147483643;
 LABEL_89:
-  AdtpCleanupParameterAllocations(v63, &v61, v34);
+  AdtpCleanupParameterAllocations(v63, &v61, v33);
   return (unsigned int)v5;
 }

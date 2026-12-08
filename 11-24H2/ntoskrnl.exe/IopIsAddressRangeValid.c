@@ -36,7 +36,7 @@ char __fastcall IopIsAddressRangeValid(__int64 a1, __int64 a2)
     {
       return 1;
     }
-    if ( v2 < 0x10000 || !MmIsAddressValidEx(v2, 0LL) )
+    if ( v2 < 0x10000 || !MmIsAddressValidEx(v2) )
     {
       break;
     }

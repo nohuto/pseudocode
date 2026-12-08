@@ -14,12 +14,12 @@ __int64 __fastcall DisplayID_GetColorimetryData(
         struct DISPLAY_COLOR_DEPTHS *a3)
 {
   __int64 result; // rax
-  unsigned __int8 *v6; // rax
+  _BYTE *v6; // rax
   __int64 v7; // r8
   unsigned int v8; // ecx
   __m128i v9; // xmm1
   unsigned int v10; // ecx
-  unsigned __int8 *v11; // [rsp+30h] [rbp+8h] BYREF
+  _BYTE *v11; // [rsp+30h] [rbp+8h] BYREF
 
   if ( a1 && a2 && a3 )
   {
@@ -35,7 +35,7 @@ __int64 __fastcall DisplayID_GetColorimetryData(
     v6 = v11;
     if ( *v11 == 38 )
     {
-      v7 = v11[2];
+      v7 = (unsigned __int8)v11[2];
       if ( (unsigned __int8)v7 >= 9u && v7 == (v11[11] & 7) + 9LL && (unsigned __int8)v7 <= 0xF8u )
       {
         *(_BYTE *)a2 = v11[9];

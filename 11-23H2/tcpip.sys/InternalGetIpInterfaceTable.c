@@ -47,7 +47,7 @@ __int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _QWORD *a
   __int128 v37; // [rsp+98h] [rbp-29h] BYREF
   __int128 v38; // [rsp+A8h] [rbp-19h]
   __int128 v39; // [rsp+B8h] [rbp-9h] BYREF
-  _OWORD v40[5]; // [rsp+C8h] [rbp+7h] BYREF
+  _OWORD v40[5]; // [rsp+C8h] [rbp+7h]
   int v41; // [rsp+128h] [rbp+67h]
   NET_IF_COMPARTMENT_ID CurrentThreadCompartmentId; // [rsp+140h] [rbp+7Fh]
 
@@ -75,11 +75,7 @@ __int64 __fastcall InternalGetIpInterfaceTable(__int64 a1, __int16 a2, _QWORD *a
   {
     if ( v4 != FamilyTable[1 - v7] )
     {
-      ModuleIdFromFamily = GetModuleIdFromFamily(
-                             *(_WORD *)v34,
-                             FamilyTable,
-                             (char *)&v33 + 4 * v7,
-                             (char *)v40 + 8 * v7);
+      ModuleIdFromFamily = GetModuleIdFromFamily(*(_WORD *)v34);
       LOBYTE(v32) = 0;
       LODWORD(v31) = 32;
       LODWORD(v30) = 88;

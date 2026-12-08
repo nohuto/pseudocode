@@ -101,7 +101,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
     v5 = 1000 * ((pvData - 116444736000000000LL) / 10000000);
     if ( v5 > winrt::Windows::Internal::Shell::implementation::GetLastCompatBackupTime((winrt::Windows::Internal::Shell::implementation *)(pvData - 116444736000000000LL)) )
     {
-      wil::ExpandEnvironmentStringsW<std::wstring,256>(v19, (__int64)L"%windir%\\appcompat\\Backup");
+      wil::ExpandEnvironmentStringsW<std::wstring,256>(v19);
       v6 = v16;
       if ( v16[3] > (void *)7 )
       {

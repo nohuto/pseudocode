@@ -98,9 +98,7 @@ LABEL_12:
       *a2 = *(_QWORD *)(a1 + 200);
       AudCPTraceLoggingErrorHelper(
         "CCrossProcessClientOutputEndpoint<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V"
-        "2>::GetPosition_NonOffload",
-        0x128u,
-        v4);
+        "2>::GetPosition_NonOffload");
       return v4;
     }
   }

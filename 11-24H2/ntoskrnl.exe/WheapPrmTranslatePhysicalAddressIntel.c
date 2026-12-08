@@ -11,76 +11,75 @@
 __int64 __fastcall WheapPrmTranslatePhysicalAddressIntel(__int64 a1, _OWORD *a2)
 {
   __int64 v4; // rsi
-  __int64 v5; // rcx
-  int v6; // ecx
-  _OWORD *v7; // rax
-  __int128 v8; // xmm1
-  __int128 v9; // xmm0
-  __int128 v10; // xmm1
-  __int128 v11; // xmm0
-  __int128 v12; // xmm1
-  __int128 v13; // xmm0
+  int v5; // ecx
+  _OWORD *v6; // rax
+  __int128 v7; // xmm1
+  __int128 v8; // xmm0
+  __int128 v9; // xmm1
+  __int128 v10; // xmm0
+  __int128 v11; // xmm1
+  __int128 v12; // xmm0
+  __int128 v13; // xmm1
   __int128 v14; // xmm1
-  __int128 v15; // xmm1
-  __int128 v16; // xmm0
-  int v17; // eax
-  _BYTE v19[4]; // [rsp+40h] [rbp-158h] BYREF
-  int v20; // [rsp+44h] [rbp-154h]
-  int v21; // [rsp+48h] [rbp-150h]
-  __int64 v22; // [rsp+4Ch] [rbp-14Ch]
+  __int128 v15; // xmm0
+  int v16; // eax
+  _BYTE v18[4]; // [rsp+40h] [rbp-158h] BYREF
+  int v19; // [rsp+44h] [rbp-154h]
+  int v20; // [rsp+48h] [rbp-150h]
+  __int64 v21; // [rsp+4Ch] [rbp-14Ch]
 
-  memset_0(v19, 255, 0x134uLL);
-  v22 = a1;
+  memset_0(v18, 255, 0x134uLL);
+  v21 = a1;
   v4 = 2LL;
-  v20 = 2;
-  v6 = WheapPrmInvokeHandler(v5, (__int64)v19);
-  if ( v6 >= 0 )
+  v19 = 2;
+  v5 = WheapPrmInvokeHandler();
+  if ( v5 >= 0 )
   {
-    if ( v21 == 2 )
+    if ( v20 == 2 )
     {
       return (unsigned int)-1073741811;
     }
-    else if ( v21 == 3 )
+    else if ( v20 == 3 )
     {
       return (unsigned int)-1073741595;
     }
-    else if ( v21 )
+    else if ( v20 )
     {
       return (unsigned int)-1073741823;
     }
     else
     {
-      v7 = v19;
+      v6 = v18;
       do
       {
-        v8 = v7[1];
-        *a2 = *v7;
-        v9 = v7[2];
-        a2[1] = v8;
-        v10 = v7[3];
-        a2[2] = v9;
-        v11 = v7[4];
-        a2[3] = v10;
-        v12 = v7[5];
-        a2[4] = v11;
-        v13 = v7[6];
-        a2[5] = v12;
-        v14 = v7[7];
-        v7 += 8;
-        a2[6] = v13;
+        v7 = v6[1];
+        *a2 = *v6;
+        v8 = v6[2];
+        a2[1] = v7;
+        v9 = v6[3];
+        a2[2] = v8;
+        v10 = v6[4];
+        a2[3] = v9;
+        v11 = v6[5];
+        a2[4] = v10;
+        v12 = v6[6];
+        a2[5] = v11;
+        v13 = v6[7];
+        v6 += 8;
+        a2[6] = v12;
         a2 += 8;
-        *(a2 - 1) = v14;
+        *(a2 - 1) = v13;
         --v4;
       }
       while ( v4 );
-      v15 = v7[1];
-      *a2 = *v7;
-      v16 = v7[2];
-      v17 = *((_DWORD *)v7 + 12);
-      a2[1] = v15;
-      a2[2] = v16;
-      *((_DWORD *)a2 + 12) = v17;
+      v14 = v6[1];
+      *a2 = *v6;
+      v15 = v6[2];
+      v16 = *((_DWORD *)v6 + 12);
+      a2[1] = v14;
+      a2[2] = v15;
+      *((_DWORD *)a2 + 12) = v16;
     }
   }
-  return (unsigned int)v6;
+  return (unsigned int)v5;
 }

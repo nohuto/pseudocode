@@ -140,8 +140,7 @@ LABEL_9:
         v9 = DirectComposition::CPropertySetMarshaler::EmitSetProperty<PropertySetScalarValue,float>(
                (__int64)this,
                a2,
-               i,
-               (unsigned int)i);
+               i);
       }
     }
     else

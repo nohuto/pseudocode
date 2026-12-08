@@ -49,9 +49,8 @@ NDIS_STATUS __stdcall NdisMSetMiniportAttributes(
   UCHAR *p_Revision; // r14
   __int64 v22; // r8
   __int64 v23; // r9
-  __int64 v24; // r8
-  __int64 v25; // rdx
-  __int64 v27; // [rsp+30h] [rbp-38h]
+  __int64 v24; // rdx
+  __int64 v26; // [rsp+30h] [rbp-38h]
 
   Type = MiniportAttributes->Header.Type;
   DefaultTcpConnectionOffloadConfiguration = 0LL;
@@ -346,15 +345,15 @@ LABEL_86:
       _InterlockedDecrement((volatile signed __int32 *)&ndisPkgs);
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        LODWORD(v27) = Type;
+        LODWORD(v26) = Type;
         WPP_RECORDER_SF_qLL(
           WPP_GLOBAL_Control->AutoLogContext,
-          v25,
+          v24,
           1u,
           0x76u,
           (LPGUID)&WPP_4e3a1d252147367e336140ea5d9d8397_Traceguids,
           NdisMiniportHandle,
-          v27,
+          v26,
           (_DWORD)DefaultTcpConnectionOffloadConfiguration);
       }
       return (int)DefaultTcpConnectionOffloadConfiguration;
@@ -364,7 +363,7 @@ LABEL_86:
                                                             MiniportAttributes);
       if ( !(_DWORD)DefaultTcpConnectionOffloadConfiguration && dword_14011F7E8 )
       {
-        NdisTraceLoggingNDKCapabilities((struct _NDIS_MINIPORT_BLOCK *)NdisMiniportHandle, MiniportAttributes, v24);
+        NdisTraceLoggingNDKCapabilities((struct _NDIS_MINIPORT_BLOCK *)NdisMiniportHandle, MiniportAttributes);
       }
       goto LABEL_86;
     case 197:

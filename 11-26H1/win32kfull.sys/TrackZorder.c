@@ -20,76 +20,68 @@ struct tagWND *__fastcall TrackZorder(
 {
   struct tagWND *result; // rax
   __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  HWND v14; // rbx
-  __int64 *v15; // rdi
-  HWND v16; // rcx
-  __int64 v17; // rbp
+  HWND v12; // rbx
+  __int64 *v13; // rdi
+  HWND v14; // rcx
+  __int64 v15; // rbp
+  __int64 v16; // rdx
+  __int64 v17; // rcx
   __int64 v18; // rdx
   __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  __int64 v25; // r9
-  __int64 v26; // rbp
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  __int64 v30; // r9
+  __int64 v20; // rbp
+  __int64 v21; // rdx
+  __int64 v22; // rcx
   HWND hwnd; // rax
 
   result = (struct tagWND *)_HMObjectFromHandle((__int64)a1->hwnd);
-  v14 = 0LL;
-  v15 = (__int64 *)result;
+  v12 = 0LL;
+  v13 = (__int64 *)result;
   if ( result )
   {
-    v16 = *a6;
+    v14 = *a6;
     if ( *a6 )
     {
-      v17 = _HMObjectFromHandle((__int64)v16);
+      v15 = _HMObjectFromHandle((__int64)v14);
     }
     else
     {
-      v17 = 0LL;
+      v15 = 0LL;
     }
     if ( a2
-      && v15[2] != *(_QWORD *)(W32GetUserSessionState(v16, v11, v12, v13) + 20072)
+      && v13[2] != *(_QWORD *)(W32GetUserSessionState(v14, v11) + 20072)
       && ((*(_BYTE *)(*((_QWORD *)a2 + 5) + 19LL) & 4 ^ (*(unsigned __int8 *)(*((_QWORD *)a2 + 5) + 24LL) >> 1) & 4) & 0xFFFFFFFC) != 0
-      && (*(_BYTE *)(v15[5] + 24) & 8) == 0 )
+      && (*(_BYTE *)(v13[5] + 24) & 8) == 0 )
     {
       if ( (unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline()
         || !LastTopMostWindow )
       {
-        LastTopMostWindow = (HWND *)CalcForegroundInsertAfter(v15, v18, v20, v21);
+        LastTopMostWindow = (HWND *)CalcForegroundInsertAfter(v13);
         if ( !LastTopMostWindow )
         {
           goto LABEL_22;
         }
       }
-      if ( !v17
-        || *(_QWORD *)(v15[2] + 464) != *(_QWORD *)(W32GetUserSessionState(v19, v18, v20, v21) + 20056)
+      if ( !v15
+        || *(_QWORD *)(v13[2] + 464) != *(_QWORD *)(W32GetUserSessionState(v17, v16) + 20056)
         || !(unsigned int)IsLastTopMostWindow((const struct tagWND *)LastTopMostWindow) )
       {
         if ( (unsigned int)IsLastTopMostWindow((const struct tagWND *)LastTopMostWindow)
-          || a4 != GetRootOwner((struct tagWND *)v15)
-          || (v26 = *((_QWORD *)a4 + 2), !*(_QWORD *)(v26 + 1640))
-          || (v28 = *(_QWORD *)(W32GetUserSessionState(v23, v22, v24, v25) + 20056), *(_QWORD *)(v26 + 464) != v28)
-          || a4 != *(struct tagWND **)(*(_QWORD *)(W32GetUserSessionState(v28, v27, v29, v30) + 20056) + 144LL)
-          || (LastTopMostWindow = (HWND *)GetLastTopMostWindow((__int64)v15)) != 0LL )
+          || a4 != GetRootOwner((struct tagWND *)v13)
+          || (v20 = *((_QWORD *)a4 + 2), !*(_QWORD *)(v20 + 1640))
+          || (v22 = *(_QWORD *)(W32GetUserSessionState(v19, v18) + 20056), *(_QWORD *)(v20 + 464) != v22)
+          || a4 != *(struct tagWND **)(*(_QWORD *)(W32GetUserSessionState(v22, v21) + 20056) + 144LL)
+          || (LastTopMostWindow = (HWND *)GetLastTopMostWindow((__int64)v13)) != 0LL )
         {
-          v14 = *LastTopMostWindow;
+          v12 = *LastTopMostWindow;
         }
 LABEL_22:
         hwnd = a1->hwnd;
-        a1->hwndInsertAfter = v14;
+        a1->hwndInsertAfter = v12;
         *a6 = hwnd;
-        return (struct tagWND *)v15;
+        return (struct tagWND *)v13;
       }
     }
-    if ( (*(_BYTE *)(v15[5] + 19) & 4) == ((*(_BYTE *)(v15[5] + 24) >> 1) & 4) )
+    if ( (*(_BYTE *)(v13[5] + 19) & 4) == ((*(_BYTE *)(v13[5] + 24) >> 1) & 4) )
     {
       a5 = a6;
     }
@@ -98,7 +90,7 @@ LABEL_22:
       a1->hwndInsertAfter = *a5;
     }
     *a5 = a1->hwnd;
-    return (struct tagWND *)v15;
+    return (struct tagWND *)v13;
   }
   return result;
 }

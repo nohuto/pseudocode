@@ -176,7 +176,7 @@ LABEL_18:
     v16 |= 0x8000000000000000uLL;
   }
   *(_QWORD *)BugCheckParameter2 = v16;
-  MiWritePteShadow(BugCheckParameter2, v16);
+  MiWritePteShadow(BugCheckParameter2);
 LABEL_19:
   if ( v17 == 4 )
   {

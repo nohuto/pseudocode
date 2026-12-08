@@ -13,41 +13,39 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<CObservableObjectFactory>(
         _BYTE *a1,
         __int64 a2,
-        _DWORD *a3,
-        __int64 a4)
+        _DWORD *a3)
 {
   int CanCastTo; // edi
-  volatile int *v10; // rdx
-  __int64 v11; // r11
-  __int64 v12[7]; // [rsp+20h] [rbp-38h] BYREF
+  volatile int *v8; // rdx
+  __int64 v9; // r11
+  __int64 v10[7]; // [rsp+20h] [rbp-38h] BYREF
 
-  v12[0] = 0LL;
-  CanCastTo = Microsoft::WRL::Details::MakeAndInitialize<CObservableObjectFactory,CObservableObjectFactory,>(v12);
+  v10[0] = 0LL;
+  CanCastTo = Microsoft::WRL::Details::MakeAndInitialize<CObservableObjectFactory,CObservableObjectFactory,>(v10);
   if ( CanCastTo < 0 )
   {
-    if ( v12[0] )
+    if ( v10[0] )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v12[0] + 16LL))(v12[0]);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v10[0] + 16LL))(v10[0]);
     }
     return (unsigned int)CanCastTo;
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Windows::Internal::Storage::IObservableObjectFactoryStatics,Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                v12[0],
-                a3,
-                a4);
+                v10[0],
+                a3);
   if ( CanCastTo < 0 )
   {
-    if ( v11 )
+    if ( v9 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
     }
     return (unsigned int)CanCastTo;
   }
   if ( (*a1 & 4) == 0 )
   {
-    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v11 + 52), v10);
+    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v9 + 52), v8);
   }
-  *(_DWORD *)(v11 + 72) = *(_DWORD *)a1;
-  *(_QWORD *)(v11 + 64) = a2;
+  *(_DWORD *)(v9 + 72) = *(_DWORD *)a1;
+  *(_QWORD *)(v9 + 64) = a2;
   return 0LL;
 }

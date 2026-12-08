@@ -122,7 +122,7 @@ __int64 *__fastcall winrt::Udwm::Transitions::implementation::TransitionState::T
         winrt::make<winrt::Udwm::Transitions::implementation::UserResizeVisual,CTopLevelWindow3D * &,bool>(
           (__int64 *)&v32,
           (struct CTopLevelWindow3D **)&i[28],
-          &v30);
+          (__int64)&v30);
         winrt::impl::as<IUserResizeVisualNative,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
           &v23,
           v32);

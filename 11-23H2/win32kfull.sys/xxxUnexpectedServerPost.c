@@ -25,7 +25,7 @@ __int64 __fastcall xxxUnexpectedServerPost(unsigned int *a1, __int64 *a2, struct
   {
     if ( *a1 == 996 )
     {
-      xxxClientFreeDDEHandle(*a2, 1LL);
+      xxxClientFreeDDEHandle(*a2, 1);
       return 3LL;
     }
     if ( *a1 == 997 )

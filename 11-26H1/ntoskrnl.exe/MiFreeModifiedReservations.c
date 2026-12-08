@@ -25,8 +25,6 @@ void __fastcall MiFreeModifiedReservations(__int64 a1, int a2)
   unsigned __int64 v10; // rdi
   ULONG_PTR v11; // rsi
   unsigned __int64 v12; // rbx
-  __int64 v13; // r8
-  __int64 v14; // r9
 
   v2 = *(_WORD *)(a1 + 172);
   if ( (v2 & 0x40) == 0 )
@@ -54,7 +52,7 @@ void __fastcall MiFreeModifiedReservations(__int64 a1, int a2)
           v12 = *(_QWORD *)(v11 + 16);
           *(_QWORD *)(v11 + 16) = v12 & 0xFFFFFFFFFFFFFFFBuLL;
           ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v5 + v4 + 4640));
-          MiInsertPageInList(v11, 8u, v13, v14);
+          MiInsertPageInList(v11, 8u);
           _InterlockedAnd64((volatile signed __int64 *)(v11 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           MiReleasePageFileInfo(v4, v12, 1);
           if ( KiIrqlFlags )

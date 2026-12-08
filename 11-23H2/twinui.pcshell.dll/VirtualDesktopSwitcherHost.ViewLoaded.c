@@ -37,197 +37,191 @@ __int64 __fastcall VirtualDesktopSwitcherHost::ViewLoaded(VirtualDesktopSwitcher
 {
   __int64 **v2; // r15
   __int64 (__fastcall ***v3)(_QWORD, GUID *, __int64 *); // rbx
-  __int64 v4; // rdx
-  void (__fastcall ***v5)(_QWORD, __int64 *, __int64 *); // rax
-  __int64 v6; // r8
-  __int64 *v7; // rax
-  __int64 v8; // r8
-  __int64 *v9; // rax
-  __int64 v10; // r8
-  __int64 *v11; // rax
-  __int64 (__fastcall ***v12)(_QWORD, __int64, __int64 *); // r14
-  int v13; // ebx
-  __int64 (__fastcall ***v14)(_QWORD, __int64, __int64 *); // rsi
-  char v15; // r12
-  int v16; // ebx
-  __int64 (__fastcall ***v17)(_QWORD, GUID *, __int64 *); // rsi
+  void (__fastcall ***v4)(_QWORD, __int64 *, __int64 *); // rax
+  __int64 v5; // r8
+  __int64 *v6; // rax
+  __int64 v7; // r8
+  __int64 *v8; // rax
+  __int64 v9; // r8
+  __int64 *v10; // rax
+  __int64 (__fastcall ***v11)(_QWORD, __int64, __int64 *); // r14
+  int v12; // ebx
+  __int64 (__fastcall ***v13)(_QWORD, __int64, __int64 *); // rsi
+  char v14; // r12
+  int v15; // ebx
+  __int64 (__fastcall ***v16)(_QWORD, GUID *, __int64 *); // rsi
   double QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ; // xmm0_8
-  int v19; // ebx
-  int v20; // ecx
-  int v21; // edx
-  __int128 v23; // [rsp+20h] [rbp-18h] BYREF
-  __int64 (__fastcall ***v24)(_QWORD, GUID *, __int64 *); // [rsp+80h] [rbp+48h] BYREF
-  void (__fastcall ***v25)(_QWORD, __int64 *, __int64 *); // [rsp+88h] [rbp+50h] BYREF
-  __int64 (__fastcall ***v26)(_QWORD, __int64, __int64 *); // [rsp+90h] [rbp+58h] BYREF
-  __int64 (__fastcall ***v27)(_QWORD, __int64, __int64 *); // [rsp+98h] [rbp+60h] BYREF
+  int v18; // ebx
+  int v19; // ecx
+  int v20; // edx
+  __int128 v22; // [rsp+20h] [rbp-18h] BYREF
+  __int64 (__fastcall ***v23)(_QWORD, GUID *, __int64 *); // [rsp+80h] [rbp+48h] BYREF
+  void (__fastcall ***v24)(_QWORD, __int64 *, __int64 *); // [rsp+88h] [rbp+50h] BYREF
+  __int64 (__fastcall ***v25)(_QWORD, __int64, __int64 *); // [rsp+90h] [rbp+58h] BYREF
+  __int64 (__fastcall ***v26)(_QWORD, __int64, __int64 *); // [rsp+98h] [rbp+60h] BYREF
 
-  LODWORD(v24) = 0;
+  LODWORD(v23) = 0;
   v2 = (__int64 **)((char *)this + 88);
   if ( !*((_QWORD *)this + 11) )
   {
     return 0LL;
   }
   v3 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))WindowsInternal::ComposableShell::Experiences::Switcher::__IVirtualDesktopBarElementPublicNonVirtuals::VirtualDesktopList::get(*((_QWORD *)this + 4));
-  v24 = v3;
+  v23 = v3;
   from_cx<winrt::Windows::UI::Xaml::Controls::ListViewBase>(
-    &v25,
+    &v24,
     (__int64 (__fastcall ***)(_QWORD, void *, _QWORD *))v3);
   if ( v3 )
   {
     ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v3)[2])(v3);
   }
-  v5 = v25;
-  if ( !v25 )
+  v4 = v24;
+  if ( !v24 )
   {
     goto LABEL_32;
   }
-  v24 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))((char *)this - 136);
-  wil::com_weak_query_failfast<VirtualDesktopSwitcherHost *>(&v26, &v24);
-  v27 = v26;
-  if ( v26 )
+  v23 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))((char *)this - 136);
+  wil::com_weak_query_failfast<VirtualDesktopSwitcherHost *>(&v25, &v23);
+  v26 = v25;
+  if ( v25 )
   {
-    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v26)[1])(v26);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v25)[1])(v25);
   }
   winrt::Windows::UI::Xaml::Controls::DragItemsStartingEventHandler::DragItemsStartingEventHandler__lambda_72e1dcf1d191a1fe628d31ef24d41038___(
-    &v24,
-    (__int64 *)&v27);
-  v7 = winrt::impl::consume_Windows_UI_Xaml_Controls_IListViewBase<winrt::Windows::UI::Xaml::Controls::IListViewBase>::DragItemsStarting(
-         &v25,
-         (__int64 *)&v23,
-         v6,
-         &v24);
+    &v23,
+    (__int64 *)&v26);
+  v6 = winrt::impl::consume_Windows_UI_Xaml_Controls_IListViewBase<winrt::Windows::UI::Xaml::Controls::IListViewBase>::DragItemsStarting(
+         &v24,
+         (__int64 *)&v22,
+         v5,
+         &v23);
   __4__event_revoker_UIListViewBase_Controls_Xaml_UI_Windows_winrt___MP8type___abi_UIListViewBase_Controls_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BNA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)this + 21,
-    v7);
-  __1__event_revoker_UIListViewBase_Controls_Xaml_UI_Windows_winrt___MP8type___abi_UIListViewBase_Controls_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BNA_AA_impl_winrt__QEAA_XZ((__int64 *)&v23);
-  if ( v24 )
+    v6);
+  __1__event_revoker_UIListViewBase_Controls_Xaml_UI_Windows_winrt___MP8type___abi_UIListViewBase_Controls_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BNA_AA_impl_winrt__QEAA_XZ((__int64 *)&v22);
+  if ( v23 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v24);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v23);
   }
-  v27 = v26;
-  if ( v26 )
+  v26 = v25;
+  if ( v25 )
   {
-    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v26)[1])(v26);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v25)[1])(v25);
   }
   winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Xaml::UIElement_winrt::Windows::UI::Xaml::DragStartingEventArgs_::TypedEventHandler_winrt::Windows::UI::Xaml::UIElement_winrt::Windows::UI::Xaml::DragStartingEventArgs___lambda_941eca72fc43b2c4835a5fc6680f0a4a___(
-    &v24,
-    (__int64 *)&v27);
-  v9 = (__int64 *)winrt::impl::consume_Windows_UI_Xaml_IUIElement3<winrt::Windows::UI::Xaml::Controls::ListViewBase>::DragStarting(
-                    (__int64 *)&v25,
-                    (__int64)&v23,
-                    v8,
-                    &v24);
+    &v23,
+    (__int64 *)&v26);
+  v8 = (__int64 *)winrt::impl::consume_Windows_UI_Xaml_IUIElement3<winrt::Windows::UI::Xaml::Controls::ListViewBase>::DragStarting(
+                    (__int64 *)&v24,
+                    (__int64)&v22,
+                    v7,
+                    &v23);
   __4__event_revoker_UIUIElement3_Xaml_UI_Windows_winrt___MP8type___abi_UIUIElement3_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BFI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)this + 18,
-    v9);
-  __1__event_revoker_UIUIElement3_Xaml_UI_Windows_winrt___MP8type___abi_UIUIElement3_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BFI_AA_impl_winrt__QEAA_XZ((__int64 *)&v23);
-  if ( v24 )
+    v8);
+  __1__event_revoker_UIUIElement3_Xaml_UI_Windows_winrt___MP8type___abi_UIUIElement3_Xaml_UI_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BFI_AA_impl_winrt__QEAA_XZ((__int64 *)&v22);
+  if ( v23 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v24);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v23);
   }
-  v27 = v26;
-  if ( v26 )
+  v26 = v25;
+  if ( v25 )
   {
-    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v26)[1])(v26);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v25)[1])(v25);
   }
   winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Xaml::Controls::ListViewBase_winrt::Windows::UI::Xaml::Controls::DragItemsCompletedEventArgs_::TypedEventHandler_winrt::Windows::UI::Xaml::Controls::ListViewBase_winrt::Windows::UI::Xaml::Controls::DragItemsCompletedEventArgs___lambda_95528747bebe02d956eab525d53e8eb3___(
-    &v24,
-    (__int64 *)&v27);
-  v11 = (__int64 *)winrt::impl::consume_Windows_UI_Xaml_Controls_IListViewBase4<winrt::Windows::UI::Xaml::Controls::ListViewBase>::DragItemsCompleted(
-                     (__int64 *)&v25,
-                     (__int64)&v23,
-                     v10,
-                     &v24);
+    &v23,
+    (__int64 *)&v26);
+  v10 = (__int64 *)winrt::impl::consume_Windows_UI_Xaml_Controls_IListViewBase4<winrt::Windows::UI::Xaml::Controls::ListViewBase>::DragItemsCompleted(
+                     (__int64 *)&v24,
+                     (__int64)&v22,
+                     v9,
+                     &v23);
   __4__event_revoker_UIListViewBase4_Controls_Xaml_UI_Windows_winrt___MP8type___abi_UIListViewBase4_Controls_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
     (__int64 *)this + 23,
-    v11);
-  __1__event_revoker_UIListViewBase4_Controls_Xaml_UI_Windows_winrt___MP8type___abi_UIListViewBase4_Controls_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ((__int64 *)&v23);
-  if ( v24 )
+    v10);
+  __1__event_revoker_UIListViewBase4_Controls_Xaml_UI_Windows_winrt___MP8type___abi_UIListViewBase4_Controls_Xaml_UI_Windows_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BFA_AA_impl_winrt__QEAA_XZ((__int64 *)&v22);
+  if ( v23 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v24);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v23);
   }
-  v12 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))__abi_winrt_cast_to(
+  v11 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))__abi_winrt_cast_to(
                                                                 0,
                                                                 *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this
                                                                 + 4),
                                                                 (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
-  *(_QWORD *)&v23 = v12;
-  v13 = 1;
-  LODWORD(v24) = 1;
-  if ( _get__QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ(v12) == 0.0 )
+  *(_QWORD *)&v22 = v11;
+  v12 = 1;
+  LODWORD(v23) = 1;
+  if ( _get__QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ(v11) == 0.0 )
   {
-    v14 = v27;
+    v13 = v26;
   }
   else
   {
-    v14 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))__abi_winrt_cast_to(
+    v13 = (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))__abi_winrt_cast_to(
                                                                   0,
                                                                   *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this
                                                                   + 4),
                                                                   (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
-    v27 = v14;
-    v13 = 3;
-    LODWORD(v24) = 3;
-    if ( _get__QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ(v14) != 0.0 )
+    v26 = v13;
+    v12 = 3;
+    LODWORD(v23) = 3;
+    if ( _get__QIFrameworkElement_Xaml_UI_Windows__ActualWidth_FrameworkElement_234_UE_AAANXZ(v13) != 0.0 )
     {
-      v15 = 1;
+      v14 = 1;
       goto LABEL_22;
     }
   }
-  v15 = 0;
+  v14 = 0;
 LABEL_22:
-  if ( (v13 & 2) != 0 )
+  if ( (v12 & 2) != 0 )
   {
-    v13 &= ~2u;
-    LODWORD(v24) = v13;
-    if ( v14 )
+    v12 &= ~2u;
+    LODWORD(v23) = v12;
+    if ( v13 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v14)[2])(v14);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v13)[2])(v13);
     }
   }
-  if ( (v13 & 1) != 0 && v12 )
+  if ( (v12 & 1) != 0 && v11 )
   {
-    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v12)[2])(v12);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, __int64, __int64 *)))(*v11)[2])(v11);
   }
-  if ( v15 )
+  if ( v14 )
   {
-    v16 = *((_DWORD *)this + 82);
-    v17 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))__abi_winrt_cast_to(
+    v15 = *((_DWORD *)this + 82);
+    v16 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))__abi_winrt_cast_to(
                                                                  0,
                                                                  *((__int64 (__fastcall ****)(_QWORD, __int64, __int64 *))this
                                                                  + 4),
                                                                  (__int64)&_uuidof__AUIFrameworkElement_Xaml_UI_Windows__);
-    v24 = v17;
-    QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ = _get__QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ((__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))v17);
-    v19 = MulDiv((int)QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ, v16, 96);
-    if ( v17 )
+    v23 = v16;
+    QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ = _get__QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ((__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))v16);
+    v18 = MulDiv((int)QIFrameworkElement_Xaml_UI_Windows__ActualHeight_FrameworkElement_234_UE_AAANXZ, v15, 96);
+    if ( v16 )
     {
-      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v17)[2])(v17);
+      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v16)[2])(v16);
     }
-    *((_DWORD *)this + 87) = *((_DWORD *)this + 89) - 2 * MulDiv(12, *((_DWORD *)this + 82), 96) - v19;
-    v20 = *((_DWORD *)this + 86);
-    *(float *)&v23 = (float)v20;
-    v21 = *((_DWORD *)this + 87);
-    *((float *)&v23 + 1) = (float)v21;
-    *((float *)&v23 + 2) = (float)(*((_DWORD *)this + 88) - v20);
-    *((float *)&v23 + 3) = (float)(*((_DWORD *)this + 89) - v21);
+    *((_DWORD *)this + 87) = *((_DWORD *)this + 89) - 2 * MulDiv(12, *((_DWORD *)this + 82), 96) - v18;
+    v19 = *((_DWORD *)this + 86);
+    *(float *)&v22 = (float)v19;
+    v20 = *((_DWORD *)this + 87);
+    *((float *)&v22 + 1) = (float)v20;
+    *((float *)&v22 + 2) = (float)(*((_DWORD *)this + 88) - v19);
+    *((float *)&v22 + 3) = (float)(*((_DWORD *)this + 89) - v20);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupWindowInformation<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupWindowInformation>::Position(
       v2,
-      &v23);
-    wil::com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>::~com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>((__int64 *)&v26);
-    v5 = v25;
+      &v22);
+    wil::com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>::~com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>((__int64 *)&v25);
+    v4 = v24;
 LABEL_32:
-    if ( v5 )
+    if ( v4 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v25);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v24);
     }
-    LOBYTE(v4) = 1;
-    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsVisible(
-      v2,
-      v4);
-    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(
-      v2,
-      0LL);
+    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsVisible(v2);
+    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(v2);
     if ( (*((_BYTE *)this + 376) & 2) != 0 )
     {
       winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::TryActivate(v2);
@@ -238,10 +232,10 @@ LABEL_32:
     }
     return 0LL;
   }
-  wil::com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>::~com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>((__int64 *)&v26);
-  if ( v25 )
+  wil::com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>::~com_ptr_t<Windows::Internal::FamilySafety::AppLimits::IAppStateManager,wil::err_exception_policy>((__int64 *)&v25);
+  if ( v24 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v25);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v24);
   }
   return 0LL;
 }

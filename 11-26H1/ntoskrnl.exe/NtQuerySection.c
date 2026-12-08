@@ -68,7 +68,7 @@ NTSTATUS NtQuerySection(
   }
   v13 = ObpReferenceObjectByHandleWithTag(
           (ULONG_PTR)SectionHandle,
-          1u,
+          1,
           (__int64)MmSectionObjectType,
           PreviousMode,
           'mVmM',

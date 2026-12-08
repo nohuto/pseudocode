@@ -50,7 +50,7 @@ char __fastcall PopDirectedDripsDiagTraceNotifyDevices(unsigned __int8 a1, int a
   v4 = a1;
   if ( a2 >= 0 )
   {
-    v5 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
     v6 = _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL);
     v7 = v5;
     if ( v6 )

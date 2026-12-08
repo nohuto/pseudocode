@@ -11,17 +11,13 @@
  *     _anonymous_namespace_::WindowSizingUpdate
  */
 
-void __fastcall NotifyShell::PositioningChanged(
-        NotifyShell *this,
-        struct tagWND *a2,
-        const struct tagCVR *a3,
-        __int64 a4)
+void __fastcall NotifyShell::PositioningChanged(NotifyShell *this, struct tagWND *a2, const struct tagCVR *a3)
 {
-  __int64 v6; // rdx
+  __int64 v5; // rdx
 
   if ( (*((_DWORD *)a2 + 8) & 0x80u) != 0 )
   {
-    NotifyShell::CuratedWindowHidden((__int64)this, (__int64)a2, (__int64)a3, a4);
+    NotifyShell::CuratedWindowHidden((__int64)this, (__int64)a2);
   }
   if ( (*((_DWORD *)a2 + 8) & 0x1000C0) == 0
     && (*((_DWORD *)a2 + 8) & 3) != 3
@@ -32,7 +28,7 @@ void __fastcall NotifyShell::PositioningChanged(
     {
       NotifyShell::TrackedWindowPosChanged(this, 0LL);
     }
-    if ( IsShellParticipatesInSizing(this, v6) )
+    if ( IsShellParticipatesInSizing(this, v5) )
     {
       anonymous_namespace_::WindowSizingUpdate(this);
     }

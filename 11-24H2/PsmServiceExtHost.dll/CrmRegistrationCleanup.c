@@ -11,14 +11,14 @@
  *     CrmRegistrationRemoveActivity
  */
 
-int __fastcall CrmRegistrationCleanup(PRTL_SRWLOCK SRWLock, __int64 a2)
+int __fastcall CrmRegistrationCleanup(PRTL_SRWLOCK SRWLock, int a2)
 {
   volatile signed __int64 **i; // rdi
   PVOID Ptr; // rcx
 
-  if ( (_DWORD)a2 && SRWLock[6].Ptr != (PVOID)-1LL )
+  if ( a2 && SRWLock[6].Ptr != (PVOID)-1LL )
   {
-    CrmGlobalsRegistrationRemove((__int64)SRWLock, a2);
+    CrmGlobalsRegistrationRemove((__int64)SRWLock);
   }
   for ( i = (volatile signed __int64 **)&SRWLock[7];
         *i != (volatile signed __int64 *)i;

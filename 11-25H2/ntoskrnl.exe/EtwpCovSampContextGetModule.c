@@ -184,7 +184,7 @@ __int64 __fastcall EtwpCovSampContextGetModule(
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v16 = (volatile signed __int64 *)(a1 + 1176);
-  v17 = KeAbPreAcquire(a1 + 1176, 0LL, 0LL);
+  v17 = KeAbPreAcquire(a1 + 1176, 0LL);
   v81 = v17;
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 1176), 17LL, 0LL) )
   {
@@ -331,7 +331,7 @@ LABEL_42:
   }
   v34 = KeGetCurrentThread();
   --v34->KernelApcDisable;
-  v35 = (char *)KeAbPreAcquire((__int64)v16, 0LL, 0LL);
+  v35 = (char *)KeAbPreAcquire((__int64)v16, 0LL);
   v106 = v35;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v16, 0LL) )
   {

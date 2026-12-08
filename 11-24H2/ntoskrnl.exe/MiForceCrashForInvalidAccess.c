@@ -114,5 +114,5 @@ __int64 __fastcall MiForceCrashForInvalidAccess(PEPROCESS Process)
   {
     KeRequestTerminationProcess((__int64)CurrentThread, 2);
   }
-  return KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  return KeLeaveCriticalRegionThread();
 }

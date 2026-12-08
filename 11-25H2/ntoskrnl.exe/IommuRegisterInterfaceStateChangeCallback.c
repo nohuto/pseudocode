@@ -45,7 +45,7 @@ __int64 __fastcall IommuRegisterInterfaceStateChangeCallback(__int64 a1, __int64
       v12 = (volatile signed __int64 *)(a3 + 416);
       v10[3] = a2;
       v10[4] = a3;
-      v13 = KeAbPreAcquire(a3 + 416, 0LL, 0LL);
+      v13 = KeAbPreAcquire(a3 + 416, 0LL);
       v14 = v13;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(a3 + 416), 0LL) )
       {
@@ -69,7 +69,7 @@ __int64 __fastcall IommuRegisterInterfaceStateChangeCallback(__int64 a1, __int64
       {
         ObfReferenceObjectWithTag(*(PVOID *)(a3 + 8), 'DlaH');
         *(_QWORD *)(a3 + 80) = v11;
-        v16 = KeAbPreAcquire((__int64)&IommuInterfaceStateChangeCallbackPushLock, 0LL, 0LL);
+        v16 = KeAbPreAcquire((__int64)&IommuInterfaceStateChangeCallbackPushLock, 0LL);
         v17 = v16;
         if ( _interlockedbittestandset64((volatile signed __int32 *)&IommuInterfaceStateChangeCallbackPushLock, 0LL) )
         {

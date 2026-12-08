@@ -34,7 +34,7 @@ __int64 __fastcall PsRegisterAltSystemCallHandler(__int64 a1, unsigned int a2)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire((__int64)&PsAltSystemCallRegistrationLock, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&PsAltSystemCallRegistrationLock, 0LL);
   v6 = _interlockedbittestandset64((volatile signed __int32 *)&PsAltSystemCallRegistrationLock, 0LL);
   v7 = v5;
   if ( v6 )

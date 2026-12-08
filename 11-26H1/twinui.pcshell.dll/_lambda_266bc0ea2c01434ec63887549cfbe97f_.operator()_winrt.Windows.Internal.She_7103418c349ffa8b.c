@@ -51,9 +51,6 @@ void __fastcall _lambda_266bc0ea2c01434ec63887549cfbe97f_::operator()<winrt::Win
   }
   if ( v8 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v12,
-      (__int64)a2,
-      a3);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v12);
   }
 }

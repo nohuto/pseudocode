@@ -115,7 +115,7 @@ unsigned __int8 __fastcall MiUnmapMdlCommon(
   else
   {
     v38 = 512LL;
-    DemandZeroPte = MiMakeDemandZeroPte(16, 0xFFFFF68000000000uLL);
+    DemandZeroPte = MiMakeDemandZeroPte(16);
   }
   v13 = 0;
   v49 = 0;

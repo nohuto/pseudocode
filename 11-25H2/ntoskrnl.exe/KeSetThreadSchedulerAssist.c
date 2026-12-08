@@ -140,7 +140,7 @@ LABEL_14:
       }
       else
       {
-        KeCheckAndApplyBamQosV1((__int64)CurrentPrcb, 0LL, BugCheckParameter1);
+        KeCheckAndApplyBamQosV1((__int64)CurrentPrcb, 0LL);
       }
       if ( KiIrqlFlags )
       {

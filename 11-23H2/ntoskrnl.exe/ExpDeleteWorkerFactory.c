@@ -18,37 +18,34 @@ void __fastcall ExpDeleteWorkerFactory(PVOID *a1)
   _QWORD *v3; // rax
   void *v4; // rsi
   char v5; // bp
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
   unsigned __int64 OldIrql; // rdi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v13; // eax
-  bool v14; // zf
-  _KLOCK_QUEUE_HANDLE v15; // [rsp+20h] [rbp-28h] BYREF
+  int v10; // eax
+  bool v11; // zf
+  _KLOCK_QUEUE_HANDLE v12; // [rsp+20h] [rbp-28h] BYREF
 
   v2 = (KSPIN_LOCK *)a1[2];
-  memset(&v15, 0, sizeof(v15));
-  KeAcquireInStackQueuedSpinLock(v2, &v15);
+  memset(&v12, 0, sizeof(v12));
+  KeAcquireInStackQueuedSpinLock(v2, &v12);
   *((_BYTE *)a1[2] + 34) = 1;
   v3 = a1[2];
   v4 = (void *)v3[1];
   v5 = *((_BYTE *)v3 + 32);
-  KxReleaseQueuedSpinLock((signed __int64)&v15, v6, v7, v8);
-  OldIrql = v15.OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)&v12);
+  OldIrql = v12.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v15.OldIrql <= 0xFu && CurrentIrql >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v12.OldIrql <= 0xFu && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v13 = ~(unsigned __int16)(-1LL << (v15.OldIrql + 1));
-      v14 = (v13 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v13;
-      if ( v14 )
+      v10 = ~(unsigned __int16)(-1LL << (v12.OldIrql + 1));
+      v11 = (v10 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v10;
+      if ( v11 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

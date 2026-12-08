@@ -140,7 +140,7 @@ void ViIovInitialization()
     if ( (int)VfAvlInitializeTree(
                 &ViRemLockAvl,
                 32LL,
-                136LL,
+                136,
                 (void (__cdecl *)(_RTL_AVL_TABLE *, PVOID))ViRemLockDelayFreeAvlNode) < 0 )
     {
       _InterlockedExchange(&ViRemLockAllocationFailures, 1);
@@ -155,7 +155,7 @@ void ViIovInitialization()
     if ( (int)VfAvlInitializeTree(
                 ViDevObjAvl,
                 336LL,
-                24LL,
+                24,
                 (void (__cdecl *)(_RTL_AVL_TABLE *, PVOID))ViRemLockDelayFreeAvlNode) < 0 )
     {
       _InterlockedExchange(&ViDevObjAllocationFailures, 1);

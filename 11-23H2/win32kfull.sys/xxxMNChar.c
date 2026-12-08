@@ -217,7 +217,7 @@ LABEL_47:
       if ( !*(_QWORD *)(**a1 + 8)
         || (v21 = **a1, v22 = gptiCurrent, *(_QWORD *)(gptiCurrent + 1440LL) != *(_QWORD *)(v21 + 8)) )
       {
-        xxxMessageBeep(0LL);
+        xxxMessageBeep(0);
       }
       if ( (v23 & 0x10) != 0 )
       {

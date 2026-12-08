@@ -25,12 +25,9 @@ __int64 __fastcall PnpBootDeviceWait(__int64 a1, int a2, __int64 a3, __int64 a4)
   NTSTATUS RegistryValue; // esi
   int v10; // eax
   ULONG_PTR v11; // rbx
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
   PVOID P; // [rsp+30h] [rbp-38h] BYREF
   UNICODE_STRING UnicodeString; // [rsp+38h] [rbp-30h] BYREF
-  UNICODE_STRING v18; // [rsp+48h] [rbp-20h] BYREF
+  UNICODE_STRING v15; // [rsp+48h] [rbp-20h] BYREF
   HANDLE Handle; // [rsp+C0h] [rbp+58h] BYREF
 
   v4 = 0;
@@ -39,10 +36,10 @@ __int64 __fastcall PnpBootDeviceWait(__int64 a1, int a2, __int64 a3, __int64 a4)
   Handle = 0LL;
   *(_QWORD *)&UnicodeString.Length = 0LL;
   UnicodeString.Buffer = 0LL;
-  v18.Buffer = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\PnP";
-  *(_QWORD *)&v18.Length = 7209068LL;
+  v15.Buffer = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\PnP";
+  *(_QWORD *)&v15.Length = 7209068LL;
   v8 = 0;
-  RegistryValue = IopOpenRegistryKeyEx(&Handle, 0LL, &v18, 0x20019u);
+  RegistryValue = IopOpenRegistryKeyEx(&Handle, 0LL, &v15, 0x20019u);
   if ( RegistryValue >= 0 )
   {
     RegistryValue = IopGetRegistryValue(Handle, L"PollBootPartitionTimeout", 0, &P);
@@ -88,7 +85,7 @@ __int64 __fastcall PnpBootDeviceWait(__int64 a1, int a2, __int64 a3, __int64 a4)
     if ( v4 <= 0 )
     {
       HeadlessKernelAddLogEntry(0x15u, 0LL);
-      PnpLogBootFailuresSel(v13, v12, v14);
+      PnpLogBootFailuresSel();
       KeBugCheckEx(0x7Bu, (ULONG_PTR)&UnicodeString, v11, 0LL, BugCheckParameter4);
     }
     KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&P);

@@ -125,7 +125,7 @@ NTSTATUS __fastcall rimEndAllActiveContactsWorker(HANDLE *a1, __int64 a2, _WORD 
   if ( v9 )
   {
     RIMAbArbitratePointerDeviceFrame(a1, (__int64)v4);
-    result = RIMCompletePointerDeviceFrame(a1, v4, 3u);
+    result = RIMCompletePointerDeviceFrame(a1, v4);
     goto LABEL_26;
   }
 LABEL_24:

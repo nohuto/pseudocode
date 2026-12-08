@@ -26,29 +26,26 @@ void __fastcall InteractionSourceManager::CleanupManipulationMap(
   __int64 *v9; // r14
   CMILRefCountImpl **v10; // rcx
   CMILRefCountImpl **v11; // r14
-  __int64 v12; // rdx
-  __int64 v13; // r8
+  __int64 v12; // r10
+  unsigned __int64 v13; // r8
   __int64 v14; // r9
-  __int64 v15; // r10
-  unsigned __int64 v16; // r8
-  __int64 v17; // r9
-  __int128 v18; // [rsp+20h] [rbp-60h] BYREF
-  __int64 *v19; // [rsp+30h] [rbp-50h]
-  _QWORD v20[3]; // [rsp+38h] [rbp-48h] BYREF
-  _QWORD v21[2]; // [rsp+50h] [rbp-30h] BYREF
-  __int64 v22; // [rsp+60h] [rbp-20h]
-  __int64 *v23; // [rsp+68h] [rbp-18h] BYREF
-  CMILRefCountImpl ***v24; // [rsp+C0h] [rbp+40h]
-  _QWORD *v25; // [rsp+C8h] [rbp+48h]
+  __int128 v15; // [rsp+20h] [rbp-60h] BYREF
+  __int64 *v16; // [rsp+30h] [rbp-50h]
+  _QWORD v17[3]; // [rsp+38h] [rbp-48h] BYREF
+  _QWORD v18[2]; // [rsp+50h] [rbp-30h] BYREF
+  __int64 v19; // [rsp+60h] [rbp-20h]
+  __int64 *v20; // [rsp+68h] [rbp-18h] BYREF
+  CMILRefCountImpl ***v21; // [rsp+C0h] [rbp+40h]
+  _QWORD *v22; // [rsp+C8h] [rbp+48h]
 
-  v25 = (_QWORD *)((char *)this + 8);
+  v22 = (_QWORD *)((char *)this + 8);
   v2 = 0LL;
   v3 = (CMILRefCountImpl ***)*((_QWORD *)this + 2);
-  v18 = 0LL;
+  v15 = 0LL;
   v5 = 0LL;
-  v19 = 0LL;
+  v16 = 0LL;
   v7 = *v3;
-  v24 = v3;
+  v21 = v3;
   while ( v7 != (CMILRefCountImpl **)v3 )
   {
     v10 = *a2;
@@ -64,67 +61,67 @@ void __fastcall InteractionSourceManager::CleanupManipulationMap(
     if ( v5 == v2 )
     {
       std::vector<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>::_Emplace_reallocate<wil::com_ptr_t<CManipulation,wil::err_returncode_policy> const &>(
-        (__int64 **)&v18,
+        (__int64 **)&v15,
         v5,
         v7 + 2);
-      v2 = v19;
-      v5 = (__int64 *)*((_QWORD *)&v18 + 1);
+      v2 = v16;
+      v5 = (__int64 *)*((_QWORD *)&v15 + 1);
     }
     else
     {
       wil::com_ptr_t<CManipulation,wil::err_returncode_policy>::com_ptr_t<CManipulation,wil::err_returncode_policy>(
         (CMILRefCountImpl **)v5++,
         *v11);
-      *((_QWORD *)&v18 + 1) = v5;
+      *((_QWORD *)&v15 + 1) = v5;
     }
     if ( InteractionSourceManager::IsManipulationActive(this, *v11) )
     {
-      CChainingHelper::ClearAllConfigurations(v7[3], v12, v13, v14);
-      v15 = *((_QWORD *)this + 12);
-      v16 = 0LL;
-      v17 = *((_QWORD *)this + 9);
-      while ( v16 < *((_QWORD *)this + 13) )
+      CChainingHelper::ClearAllConfigurations(v7[3]);
+      v12 = *((_QWORD *)this + 12);
+      v13 = 0LL;
+      v14 = *((_QWORD *)this + 9);
+      while ( v13 < *((_QWORD *)this + 13) )
       {
         if ( *(CMILRefCountImpl **)(*(_QWORD *)(*((_QWORD *)this + 10)
-                                              + 8 * (((v15 + v16) >> 1) & (*((_QWORD *)this + 11) - 1LL)))
-                                  + 8LL * (((_DWORD)v15 + (_DWORD)v16) & 1)) == *v11 )
+                                              + 8 * (((v12 + v13) >> 1) & (*((_QWORD *)this + 11) - 1LL)))
+                                  + 8LL * (((_DWORD)v12 + (_DWORD)v13) & 1)) == *v11 )
         {
           goto LABEL_21;
         }
-        ++v16;
+        ++v13;
       }
-      LODWORD(v16) = *((_DWORD *)this + 26);
+      LODWORD(v13) = *((_DWORD *)this + 26);
 LABEL_21:
-      v20[1] = 0LL;
-      v21[1] = 0LL;
-      v20[0] = v17;
-      v21[0] = v17;
-      v22 = v15 + (int)v16;
-      v20[2] = v22 + 1;
+      v17[1] = 0LL;
+      v18[1] = 0LL;
+      v17[0] = v14;
+      v18[0] = v14;
+      v19 = v12 + (int)v13;
+      v17[2] = v19 + 1;
       std::deque<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>::erase(
         (__int64 *)this + 9,
-        &v23,
-        (__int64)v21,
-        (__int64)v20);
+        &v20,
+        (__int64)v18,
+        (__int64)v17);
       *((_BYTE *)this + 112) = 1;
     }
     CResource::UnRegisterNotifierInternal(*(CResource **)this, *v11);
 LABEL_10:
     v7 = (CMILRefCountImpl **)*v7;
-    v3 = v24;
+    v3 = v21;
   }
-  v8 = (__int64 *)v18;
-  v9 = (__int64 *)v18;
-  if ( (__int64 *)v18 != v5 )
+  v8 = (__int64 *)v15;
+  v9 = (__int64 *)v15;
+  if ( (__int64 *)v15 != v5 )
   {
     do
     {
       std::_Hash<std::_Umap_traits<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>,std::unique_ptr<CChainingHelper>,std::_Uhash_compare<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>,std::hash<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>,std::equal_to<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>>,std::allocator<std::pair<wil::com_ptr_t<CManipulation,wil::err_returncode_policy> const,std::unique_ptr<CChainingHelper>>>,0>>::_Erase<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>(
-        v25,
+        v22,
         v9++);
     }
     while ( v9 != v5 );
-    v8 = (__int64 *)v18;
+    v8 = (__int64 *)v15;
   }
   if ( v8 )
   {

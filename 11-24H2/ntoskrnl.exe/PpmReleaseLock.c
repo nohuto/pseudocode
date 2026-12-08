@@ -73,7 +73,7 @@ LONG __fastcall PpmReleaseLock(__int64 *a1)
     KiClearPriorityFloor(CurrentThread, &v5, 22, 1);
     CurrentThread->ThreadLock = 0LL;
     KiProcessDeferredReadyList(KeGetCurrentPrcb());
-    return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    return KeLeaveCriticalRegionThread();
   }
   return result;
 }

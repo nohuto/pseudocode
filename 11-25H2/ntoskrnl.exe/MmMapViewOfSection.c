@@ -110,7 +110,7 @@ __int64 __fastcall MmMapViewOfSection(
       v24 = 4096LL;
     }
   }
-  result = MiMapViewOfSection(a1, (__int64)v22, a3, a5, a6, a8, 1u);
+  result = MiMapViewOfSection(a1, (__int64)v22, a3, a5, a6, a8, 1);
   if ( (int)result < 0 )
   {
     if ( *a3 )

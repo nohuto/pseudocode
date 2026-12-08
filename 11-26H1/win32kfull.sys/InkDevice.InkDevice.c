@@ -6,20 +6,19 @@
  *     <none>
  */
 
-InkDevice *__fastcall InkDevice::InkDevice(InkDevice *this, int a2, __int64 a3)
+InkDevice *__fastcall InkDevice::InkDevice(InkDevice *this, __int64 a2)
 {
-  int v4; // edx
-  signed __int32 v5; // ecx
-  __int64 v6; // r8
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   InkDevice *result; // rax
 
   *(_QWORD *)this = &RimBackedDeviceBase::`vftable';
-  v5 = _InterlockedIncrement((volatile signed __int32 *)(W32GetUserSessionState((_DWORD)this, a2, a3) + 17872));
-  if ( !v5 )
+  v4 = (unsigned int)_InterlockedIncrement((volatile signed __int32 *)(W32GetUserSessionState(this, a2) + 17872));
+  if ( !(_DWORD)v4 )
   {
-    v5 = _InterlockedIncrement((volatile signed __int32 *)(W32GetUserSessionState(0, v4, v6) + 17872));
+    LODWORD(v4) = _InterlockedIncrement((volatile signed __int32 *)(W32GetUserSessionState(v4, v3) + 17872));
   }
-  *((_DWORD *)this + 2) = v5;
+  *((_DWORD *)this + 2) = v4;
   *((_BYTE *)this + 12) = 0;
   *((_QWORD *)this + 2) = 0LL;
   *((_QWORD *)this + 3) = 0LL;

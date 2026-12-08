@@ -35,7 +35,7 @@ __int64 __fastcall ndisWdfPreReleaseHardware(struct _NDIS_MINIPORT_BLOCK *a1)
   while ( v4 != InterlockedFlags );
   if ( (InterlockedFlags & 0x200) == 0 )
   {
-    NdisTraceLoggingDeviceRemoved((__int64)a1, 4u);
+    NdisTraceLoggingDeviceRemoved((__int64)a1, 4LL);
     ndisPowerSaveStop(a1, 2);
     ndisWaitForKernelObject(&a1->PowerD0CompleteEvent);
     if ( (a1->PnPFlags & 0x100) == 0 && a1->CurrentDevicePowerState > PowerDeviceD0 )

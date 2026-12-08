@@ -66,7 +66,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
 
   v1 = Object + 17;
   v3 = Object + 18;
-  v4 = KeAbPreAcquire((__int64)(Object + 17), 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)(Object + 17), 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {
@@ -99,7 +99,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
     {
       AlpcpUnlockMessage(v6);
     }
-    v27 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+    v27 = KeAbPreAcquire((__int64)v1, 0LL);
     v28 = v27;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
     {
@@ -118,7 +118,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
   v7 = Object + 20;
   while ( 1 )
   {
-    v8 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)v1, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
     {
@@ -159,7 +159,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
   v12 = (volatile signed __int32 *)(Object + 22);
   while ( 1 )
   {
-    v13 = KeAbPreAcquire((__int64)(Object + 22), 0LL, 0LL);
+    v13 = KeAbPreAcquire((__int64)(Object + 22), 0LL);
     v14 = v13;
     if ( _interlockedbittestandset64(v12, 0LL) )
     {
@@ -200,7 +200,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
   v17 = (volatile signed __int32 *)(Object + 25);
   while ( 1 )
   {
-    v18 = KeAbPreAcquire((__int64)(Object + 25), 0LL, 0LL);
+    v18 = KeAbPreAcquire((__int64)(Object + 25), 0LL);
     v19 = v18;
     if ( _interlockedbittestandset64(v17, 0LL) )
     {
@@ -243,7 +243,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
   {
     v22 = (__int64 *)Object[2];
     v23 = v22 - 2;
-    v24 = KeAbPreAcquire((__int64)(v22 - 2), 0LL, 0LL);
+    v24 = KeAbPreAcquire((__int64)(v22 - 2), 0LL);
     if ( _InterlockedCompareExchange64(v22 - 2, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v22 - 2, 0, v24, (__int64)(v22 - 2));
@@ -275,7 +275,7 @@ __int64 __fastcall AlpcpFlushMessagesPort(unsigned __int64 *Object)
         v29 = (ULONG_PTR *)(v25 + 160);
         v30 = (volatile signed __int32 *)(v25 + 136);
 LABEL_72:
-        v31 = KeAbPreAcquire(v25 + 136, 0LL, 0LL);
+        v31 = KeAbPreAcquire(v25 + 136, 0LL);
         v32 = v31;
         if ( _interlockedbittestandset64(v30, 0LL) )
         {
@@ -318,7 +318,7 @@ LABEL_72:
           v34 = (ULONG_PTR *)(v25 + 184);
           v35 = (volatile signed __int32 *)(v25 + 176);
 LABEL_85:
-          v36 = KeAbPreAcquire(v25 + 176, 0LL, 0LL);
+          v36 = KeAbPreAcquire(v25 + 176, 0LL);
           v37 = v36;
           if ( _interlockedbittestandset64(v35, 0LL) )
           {
@@ -360,7 +360,7 @@ LABEL_85:
         v39 = (ULONG_PTR *)(v25 + 208);
         v40 = (volatile signed __int32 *)(v25 + 200);
 LABEL_98:
-        v41 = KeAbPreAcquire(v25 + 200, 0LL, 0LL);
+        v41 = KeAbPreAcquire(v25 + 200, 0LL);
         v42 = v41;
         if ( _interlockedbittestandset64(v40, 0LL) )
         {

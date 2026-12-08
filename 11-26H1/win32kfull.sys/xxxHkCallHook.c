@@ -94,105 +94,101 @@ __int64 __fastcall xxxHkCallHook(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   _ERESOURCE *v7; // rbx
   __int64 v8; // rdx
   __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  ULONG_PTR v14; // r15
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  ULONG_PTR v12; // r15
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v16; // rdx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  unsigned int *v16; // rbx
   __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  unsigned int *v20; // rbx
-  __int64 v21; // rcx
-  __int64 v22; // rdx
-  __int64 v23; // rax
-  __int64 *v24; // r12
-  int v25; // esi
-  __int64 v26; // rax
-  _QWORD *v28; // r12
+  __int64 v18; // rdx
+  __int64 v19; // rax
+  __int64 *v20; // r12
+  int v21; // esi
+  __int64 v22; // rax
+  _QWORD *v24; // r12
+  __int64 v25; // rax
+  __int64 v26; // rcx
+  __int64 v27; // rax
+  __int64 *v28; // rax
   __int64 v29; // rax
-  __int64 v30; // rcx
-  __int64 v31; // rax
-  __int64 *v32; // rax
-  __int64 v33; // rax
-  unsigned int v34; // r12d
-  unsigned int v35; // esi
-  int v36; // ebx
-  __int64 v37; // rcx
-  __int64 v38; // rbx
-  __int64 v39; // rdi
-  __int64 *v40; // rax
-  __int64 v41; // rax
+  unsigned int v30; // r12d
+  unsigned int v31; // esi
+  int v32; // ebx
+  __int64 v33; // rcx
+  __int64 v34; // rbx
+  __int64 v35; // rdi
+  __int64 *v36; // rax
+  __int64 v37; // rax
   _QWORD *CurrentThreadWin32Thread; // rax
-  __int64 v43; // rcx
-  __int64 v44; // rax
-  __int64 v45; // rdx
-  __int64 *v46; // rax
+  __int64 v39; // rcx
+  __int64 v40; // rax
+  __int64 v41; // rdx
+  __int64 *v42; // rax
+  __int64 v43; // rax
+  int v44; // ecx
+  unsigned __int16 v45; // r8
+  __int64 (__fastcall *v46)(int, int, int, int, __int64, __int64); // rsi
   __int64 v47; // rax
-  int v48; // ecx
-  unsigned __int16 v49; // r8
-  __int64 (__fastcall *v50)(int, int, int, int, __int64, __int64); // rsi
-  __int64 v51; // rax
-  __int64 v52; // rdx
-  __int64 v53; // rcx
-  unsigned int v54; // r13d
-  __int64 *v55; // rax
-  unsigned int v56; // ebx
-  int v57; // ecx
-  int v58; // [rsp+50h] [rbp-108h]
-  int v59; // [rsp+50h] [rbp-108h]
-  __int64 v61; // [rsp+60h] [rbp-F8h] BYREF
-  __int64 v62; // [rsp+68h] [rbp-F0h]
-  int v63[2]; // [rsp+70h] [rbp-E8h]
-  __int64 v64; // [rsp+78h] [rbp-E0h]
-  unsigned int v65; // [rsp+80h] [rbp-D8h]
-  __int64 v66; // [rsp+88h] [rbp-D0h]
-  __int64 v67; // [rsp+90h] [rbp-C8h]
-  _QWORD *v68; // [rsp+98h] [rbp-C0h]
-  __int64 v69; // [rsp+A0h] [rbp-B8h]
-  __int64 v70; // [rsp+A8h] [rbp-B0h] BYREF
-  int v71; // [rsp+B0h] [rbp-A8h]
-  ULONG_PTR v72; // [rsp+B8h] [rbp-A0h]
-  _BYTE v73[56]; // [rsp+E0h] [rbp-78h] BYREF
+  __int64 v48; // rdx
+  __int64 v49; // rcx
+  unsigned int v50; // r13d
+  __int64 *v51; // rax
+  unsigned int v52; // ebx
+  int v53; // ecx
+  int v54; // [rsp+50h] [rbp-108h]
+  int v55; // [rsp+50h] [rbp-108h]
+  __int64 v57; // [rsp+60h] [rbp-F8h] BYREF
+  __int64 v58; // [rsp+68h] [rbp-F0h]
+  int v59[2]; // [rsp+70h] [rbp-E8h]
+  __int64 v60; // [rsp+78h] [rbp-E0h]
+  unsigned int v61; // [rsp+80h] [rbp-D8h]
+  __int64 v62; // [rsp+88h] [rbp-D0h]
+  __int64 v63; // [rsp+90h] [rbp-C8h]
+  _QWORD *v64; // [rsp+98h] [rbp-C0h]
+  __int64 v65; // [rsp+A0h] [rbp-B8h]
+  __int64 v66; // [rsp+A8h] [rbp-B0h] BYREF
+  int v67; // [rsp+B0h] [rbp-A8h]
+  ULONG_PTR v68; // [rsp+B8h] [rbp-A0h]
+  _BYTE v69[56]; // [rsp+E0h] [rbp-78h] BYREF
 
   v4 = a4;
-  v64 = a4;
-  v58 = a2;
+  v60 = a4;
+  v54 = a2;
   v6 = 0LL;
-  v67 = 0LL;
-  v66 = 0LL;
-  v7 = *(_ERESOURCE **)(W32GetUserSessionState(a1, a2, a3, a4) + 43480);
-  if ( !*(_DWORD *)(W32GetUserSessionState(v9, v8, v10, v11) + 20928)
-    && (unsigned int)GET_USERCRIT_DISPOSITION(v13, v12) != 2
-    && (!(unsigned int)GET_USERCRIT_DISPOSITION(v13, v12)
+  v63 = 0LL;
+  v62 = 0LL;
+  v7 = *(_ERESOURCE **)(W32GetUserSessionState(a1, a2) + 43480);
+  if ( !*(_DWORD *)(W32GetUserSessionState(v9, v8) + 20928)
+    && (unsigned int)GET_USERCRIT_DISPOSITION() != 2
+    && (!(unsigned int)GET_USERCRIT_DISPOSITION()
      || ExIsResourceAcquiredExclusiveLite(v7) != 1 && !ExIsResourceAcquiredSharedLite(v7)) )
   {
     __int2c();
   }
-  v14 = *(_QWORD *)(a1 + 56);
-  if ( v14 )
+  v12 = *(_QWORD *)(a1 + 56);
+  if ( v12 )
   {
     if ( *(_DWORD *)(a1 + 68) != -1 )
     {
-      CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v13, v12);
-      v44 = CurrentThreadWin32Thread ? *CurrentThreadWin32Thread : 0LL;
-      v45 = *(int *)(a1 + 68);
-      v14 = *(_QWORD *)(a1 + 56) + *(_QWORD *)(*(_QWORD *)(v44 + 456) + 8 * v45 + 416);
-      if ( (_DWORD)v45 != -1 )
+      CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v11, v10);
+      v40 = CurrentThreadWin32Thread ? *CurrentThreadWin32Thread : 0LL;
+      v41 = *(int *)(a1 + 68);
+      v12 = *(_QWORD *)(a1 + 56) + *(_QWORD *)(*(_QWORD *)(v40 + 456) + 8 * v41 + 416);
+      if ( (_DWORD)v41 != -1 )
       {
-        v46 = (__int64 *)PsGetCurrentThreadWin32Thread(v43, v45);
-        if ( v46 )
+        v42 = (__int64 *)PsGetCurrentThreadWin32Thread(v39, v41);
+        if ( v42 )
         {
-          v47 = *v46;
+          v43 = *v42;
         }
         else
         {
-          v47 = 0LL;
+          v43 = 0LL;
         }
-        *(_QWORD *)v63 = *(_QWORD *)(v47 + 512);
-        *(_QWORD *)(*(_QWORD *)v63 + 224LL) |= 0x200uLL;
+        *(_QWORD *)v59 = *(_QWORD *)(v43 + 512);
+        *(_QWORD *)(*(_QWORD *)v59 + 224LL) |= 0x200uLL;
       }
     }
     CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
@@ -200,262 +196,262 @@ __int64 __fastcall xxxHkCallHook(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
     {
       CurrentProcessWin32Process = 0LL;
     }
-    v65 = W32SetCurrentThreadDpiAwarenessContext(*(unsigned int *)(CurrentProcessWin32Process + 268));
-    v20 = (unsigned int *)(a1 + 64);
+    v61 = W32SetCurrentThreadDpiAwarenessContext(*(unsigned int *)(CurrentProcessWin32Process + 268));
+    v16 = (unsigned int *)(a1 + 64);
     if ( (*(_DWORD *)(a1 + 64) & 2) != 0 )
     {
-      v53 = *(_QWORD *)(W32GetUserSessionState(v17, v16, v18, v19) + 21040);
-      *(_QWORD *)v63 = v53 + 536;
-      v23 = v53 + 528;
-      v24 = (__int64 *)(v53 + 544);
+      v49 = *(_QWORD *)(W32GetUserSessionState(v15, v14) + 21040);
+      *(_QWORD *)v59 = v49 + 536;
+      v19 = v49 + 528;
+      v20 = (__int64 *)(v49 + 544);
     }
     else
     {
-      v21 = *(_QWORD *)(W32GetUserSessionState(v17, v16, v18, v19) + 21040);
-      v22 = v21 + 728;
-      *(_QWORD *)v63 = v21 + 728;
-      v23 = v21 + 720;
-      v24 = (__int64 *)(v21 + 736);
+      v17 = *(_QWORD *)(W32GetUserSessionState(v15, v14) + 21040);
+      v18 = v17 + 728;
+      *(_QWORD *)v59 = v17 + 728;
+      v19 = v17 + 720;
+      v20 = (__int64 *)(v17 + 736);
     }
-    v62 = v23;
-    v25 = *(_DWORD *)(a1 + 48);
-    if ( v25 != 12 )
+    v58 = v19;
+    v21 = *(_DWORD *)(a1 + 48);
+    if ( v21 != 12 )
     {
-      if ( v25 == 3 )
+      if ( v21 == 3 )
       {
-        LODWORD(v61) = *v20;
-        v26 = fnHkINLPMSG(
-                (unsigned __int16)v58 | 0x30000u,
+        LODWORD(v57) = *v16;
+        v22 = fnHkINLPMSG(
+                (unsigned __int16)v54 | 0x30000u,
                 a3,
                 (__int128 *)v4,
-                v14,
-                *v24,
-                ((unsigned int)v61 >> 1) & 1,
-                &v61);
+                v12,
+                *v20,
+                ((unsigned int)v57 >> 1) & 1,
+                &v57);
       }
       else
       {
-        if ( v25 == 11 )
+        if ( v21 == 11 )
         {
-          v48 = 720896;
-          v49 = v58;
+          v44 = 720896;
+          v45 = v54;
         }
         else
         {
-          switch ( v25 )
+          switch ( v21 )
           {
             case -1:
             case 6:
-              v56 = *v20;
-              SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::UnlockObjectLock<>((__int64)v73);
-              LODWORD(v61) = v56;
+              v52 = *v16;
+              SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::UnlockObjectLock<>((__int64)v69);
+              LODWORD(v57) = v52;
               v6 = fnHkINLPMSG(
-                     (unsigned __int16)v58 | ((unsigned __int16)v25 << 16),
+                     (unsigned __int16)v54 | ((unsigned __int16)v21 << 16),
                      a3,
                      (__int128 *)v4,
-                     v14,
-                     *v24,
-                     (v56 >> 1) & 1,
-                     &v61);
-              SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)v73);
+                     v12,
+                     *v20,
+                     (v52 >> 1) & 1,
+                     &v57);
+              SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)v69);
               goto LABEL_18;
             case 2:
-              v49 = v58;
+              v45 = v54;
               goto LABEL_70;
             case 4:
               goto LABEL_19;
             case 5:
-              v49 = v58;
-              switch ( v58 )
+              v45 = v54;
+              switch ( v54 )
               {
                 case 3:
-                  v26 = fnHkINLPCBTCREATESTRUCT(
-                          ((unsigned __int16)v25 << 16) | 3u,
+                  v22 = fnHkINLPCBTCREATESTRUCT(
+                          ((unsigned __int16)v21 << 16) | 3u,
                           a3,
                           (__int64 *)v4,
-                          v14,
-                          (*v20 >> 1) & 1);
+                          v12,
+                          (*v16 >> 1) & 1);
                   goto LABEL_17;
                 case 0:
-                  v57 = (unsigned __int16)v25 << 16;
+                  v53 = (unsigned __int16)v21 << 16;
 LABEL_65:
-                  v26 = fnHkINLPRECT(v57, a3, (__int128 *)v4, v14, *v24);
+                  v22 = fnHkINLPRECT(v53, a3, (__int128 *)v4, v12, *v20);
                   goto LABEL_17;
                 case 5:
-                  v26 = fnHkINLPCBTACTIVATESTRUCT(((unsigned __int16)v25 << 16) | 5u, a3, (__int128 *)v4, v14, *v24);
+                  v22 = fnHkINLPCBTACTIVATESTRUCT(((unsigned __int16)v21 << 16) | 5u, a3, (__int128 *)v4, v12, *v20);
                   goto LABEL_17;
                 case 6:
 LABEL_60:
-                  v26 = (__int64)fnHkINLPMOUSEHOOKSTRUCTEX(
-                                   v49 | ((unsigned __int16)v25 << 16),
+                  v22 = (__int64)fnHkINLPMOUSEHOOKSTRUCTEX(
+                                   v45 | ((unsigned __int16)v21 << 16),
                                    a3,
                                    (__int128 *)v4,
-                                   v14,
-                                   *v24,
+                                   v12,
+                                   *v20,
                                    (int *)(a1 + 64));
                   goto LABEL_17;
               }
 LABEL_70:
-              v48 = (unsigned __int16)v25 << 16;
+              v44 = (unsigned __int16)v21 << 16;
               break;
             case 7:
-              v49 = v58;
+              v45 = v54;
               goto LABEL_60;
             case 9:
-              SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::UnlockObjectLock<>((__int64)v73);
+              SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::UnlockObjectLock<>((__int64)v69);
               v6 = (__int64)fnHkINLPDEBUGHOOKSTRUCT(
-                              (unsigned __int16)v58 | ((unsigned __int16)v25 << 16),
+                              (unsigned __int16)v54 | ((unsigned __int16)v21 << 16),
                               a3,
                               (struct tagDEBUGHOOKINFO *)v4,
-                              v14,
-                              *v24);
-              SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)v73);
+                              v12,
+                              *v20);
+              SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)v69);
               goto LABEL_18;
             case 10:
-              v49 = v58;
-              if ( v58 != 5 )
+              v45 = v54;
+              if ( v54 != 5 )
               {
                 goto LABEL_70;
               }
-              v57 = ((unsigned __int16)v25 << 16) | 5;
+              v53 = ((unsigned __int16)v21 << 16) | 5;
               goto LABEL_65;
             case 13:
-              v70 = (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
+              v66 = (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
                    * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64;
-              v71 = v25;
-              v72 = v14;
+              v67 = v21;
+              v68 = v12;
               v6 = (__int64)fnHkINLPKBDLLHOOKSTRUCT(
-                              (unsigned __int16)v58 | (*(unsigned __int16 *)(a1 + 48) << 16),
+                              (unsigned __int16)v54 | (*(unsigned __int16 *)(a1 + 48) << 16),
                               a3,
                               (__int128 *)v4,
-                              v14,
-                              *v24);
-              CCheckLLHookTime::~CCheckLLHookTime((CCheckLLHookTime *)&v70);
+                              v12,
+                              *v20);
+              CCheckLLHookTime::~CCheckLLHookTime((CCheckLLHookTime *)&v66);
               goto LABEL_18;
             case 14:
               v6 = (__int64)fnHkINLPMSLLHOOKSTRUCT(
-                              (unsigned __int16)v58 | (*(unsigned __int16 *)(a1 + 48) << 16),
+                              (unsigned __int16)v54 | (*(unsigned __int16 *)(a1 + 48) << 16),
                               a3,
                               (__int128 *)v4,
-                              v14,
-                              *v24);
+                              v12,
+                              *v20);
               goto LABEL_18;
             default:
               KeBugCheckEx(0x164u, 0xFFFFFFFFC00000E5uLL, 0LL, 0LL, 0LL);
           }
         }
-        v26 = fnHkINDWORD(v49 | (unsigned int)v48, a3, v4, v14, *v24, (_DWORD *)(a1 + 64));
+        v22 = fnHkINDWORD(v45 | (unsigned int)v44, a3, v4, v12, *v20, (_DWORD *)(a1 + 64));
       }
 LABEL_17:
-      v6 = v26;
+      v6 = v22;
       goto LABEL_18;
     }
 LABEL_19:
-    v28 = 0LL;
-    if ( v25 != 4 )
+    v24 = 0LL;
+    if ( v21 != 4 )
     {
-      v28 = (_QWORD *)v4;
+      v24 = (_QWORD *)v4;
     }
-    v68 = v28;
-    if ( v25 != 4 )
+    v64 = v24;
+    if ( v21 != 4 )
     {
       v4 = 0LL;
     }
-    v29 = 32LL;
-    if ( v25 != 4 )
+    v25 = 32LL;
+    if ( v21 != 4 )
     {
-      v29 = 40LL;
+      v25 = 40LL;
     }
-    v30 = v64;
-    v31 = *(_QWORD *)(v29 + v64);
-    v64 = v31;
-    if ( v31 && (*(_DWORD *)(v31 + 84) & 5) != 0 )
+    v26 = v60;
+    v27 = *(_QWORD *)(v25 + v60);
+    v60 = v27;
+    if ( v27 && (*(_DWORD *)(v27 + 84) & 5) != 0 )
     {
 LABEL_18:
-      W32SetCurrentThreadDpiAwarenessContext(v65);
+      W32SetCurrentThreadDpiAwarenessContext(v61);
       return v6;
     }
-    v32 = (__int64 *)PsGetCurrentThreadWin32Thread(v30, v22);
-    if ( v32 )
+    v28 = (__int64 *)PsGetCurrentThreadWin32Thread(v26, v18);
+    if ( v28 )
     {
-      v33 = *v32;
+      v29 = *v28;
     }
     else
     {
-      v33 = 0LL;
+      v29 = 0LL;
     }
-    v61 = *(_QWORD *)(v33 + 512);
+    v57 = *(_QWORD *)(v29 + 512);
     if ( *(_DWORD *)(a1 + 48) == 4 )
     {
-      v62 = *(_QWORD *)v62;
+      v58 = *(_QWORD *)v58;
     }
     else
     {
-      v62 = **(_QWORD **)v63;
-      *(_QWORD *)(v61 + 104) = *v28;
+      v58 = **(_QWORD **)v59;
+      *(_QWORD *)(v57 + 104) = *v24;
     }
-    v34 = *(_DWORD *)v61 & 0x10;
-    v66 = v34;
-    v69 = *(_QWORD *)(v61 + 104);
-    v67 = v69;
+    v30 = *(_DWORD *)v57 & 0x10;
+    v62 = v30;
+    v65 = *(_QWORD *)(v57 + 104);
+    v63 = v65;
     if ( a3 )
     {
-      *(_QWORD *)v61 |= 0x10uLL;
+      *(_QWORD *)v57 |= 0x10uLL;
     }
     else
     {
-      *(_QWORD *)v61 &= ~0x10uLL;
+      *(_QWORD *)v57 &= ~0x10uLL;
     }
-    v35 = *v20;
-    v36 = *(_DWORD *)(a1 + 48);
-    SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::UnlockObjectLock<>((__int64)v73);
-    v59 = v35 & 2;
-    if ( v36 == 4 )
+    v31 = *v16;
+    v32 = *(_DWORD *)(a1 + 48);
+    SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::UnlockObjectLock<>((__int64)v69);
+    v55 = v31 & 2;
+    if ( v32 == 4 )
     {
-      v37 = *(unsigned int *)(v4 + 16);
-      *(_QWORD *)v63 = v37;
-      v38 = *(_QWORD *)v4;
-      v39 = *(_QWORD *)(v4 + 8);
-      if ( ((unsigned int)v37 & 0x1FFFF) >= 0x400 )
+      v33 = *(unsigned int *)(v4 + 16);
+      *(_QWORD *)v59 = v33;
+      v34 = *(_QWORD *)v4;
+      v35 = *(_QWORD *)(v4 + 8);
+      if ( ((unsigned int)v33 & 0x1FFFF) >= 0x400 )
       {
-        v40 = (__int64 *)_HMObjectFromHandle(*(_QWORD *)(v4 + 24));
-        v41 = SfnDWORD(v40, (unsigned int)v63[0], v39, v38, v14, v62);
+        v36 = (__int64 *)_HMObjectFromHandle(*(_QWORD *)(v4 + 24));
+        v37 = SfnDWORD(v36, (unsigned int)v59[0], v35, v34, v12, v58);
 LABEL_36:
-        v6 = v41;
-        SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)v73);
-        *(_QWORD *)v61 ^= (*(_DWORD *)v61 ^ v34) & 0x10;
-        *(_QWORD *)(v61 + 104) = v69;
+        v6 = v37;
+        SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)v69);
+        *(_QWORD *)v57 ^= (*(_DWORD *)v57 ^ v30) & 0x10;
+        *(_QWORD *)(v57 + 104) = v65;
         goto LABEL_18;
       }
-      v50 = gapfnScSendMessage[(unsigned __int8)MessageTable[(unsigned __int16)v37]];
-      v51 = _HMObjectFromHandle(*(_QWORD *)(v4 + 24));
-      v52 = (unsigned int)v63[0];
+      v46 = gapfnScSendMessage[(unsigned __int8)MessageTable[(unsigned __int16)v33]];
+      v47 = _HMObjectFromHandle(*(_QWORD *)(v4 + 24));
+      v48 = (unsigned int)v59[0];
     }
     else
     {
-      v54 = *((_DWORD *)v68 + 6);
-      v38 = v68[1];
-      v39 = v68[2];
-      if ( (v54 & 0x1FFFF) >= 0x400 )
+      v50 = *((_DWORD *)v64 + 6);
+      v34 = v64[1];
+      v35 = v64[2];
+      if ( (v50 & 0x1FFFF) >= 0x400 )
       {
-        v55 = (__int64 *)_HMObjectFromHandle(v68[4]);
-        v41 = SfnDWORD(v55, v54, v39, v38, v14, v62);
+        v51 = (__int64 *)_HMObjectFromHandle(v64[4]);
+        v37 = SfnDWORD(v51, v50, v35, v34, v12, v58);
         goto LABEL_36;
       }
-      v50 = gapfnScSendMessage[(unsigned __int8)MessageTable[(unsigned __int16)v54]];
-      v51 = _HMObjectFromHandle(v68[4]);
-      v52 = v54;
+      v46 = gapfnScSendMessage[(unsigned __int8)MessageTable[(unsigned __int16)v50]];
+      v47 = _HMObjectFromHandle(v64[4]);
+      v48 = v50;
     }
-    LOBYTE(v6) = v59 != 0;
-    v41 = ((__int64 (__fastcall *)(__int64, __int64, __int64, __int64, ULONG_PTR, __int64, int, __int64))v50)(
-            v51,
-            v52,
-            v39,
-            v38,
-            v14,
-            v62,
+    LOBYTE(v6) = v55 != 0;
+    v37 = ((__int64 (__fastcall *)(__int64, __int64, __int64, __int64, ULONG_PTR, __int64, int, __int64))v46)(
+            v47,
+            v48,
+            v35,
+            v34,
+            v12,
+            v58,
             (int)v6 + 2,
-            v64);
+            v60);
     goto LABEL_36;
   }
   return 0LL;

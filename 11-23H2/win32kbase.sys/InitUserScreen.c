@@ -242,7 +242,7 @@ __int64 __fastcall InitUserScreen(__int64 a1, unsigned __int64 a2)
           }
           ghrgnGDC = (HRGN)CreateEmptyRgnPublic();
           LOBYTE(v8) = v33 & (ghrgnGDC != 0LL);
-          GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+          GreLockVisRgn();
           v34 = 5LL;
           do
           {
@@ -250,7 +250,7 @@ __int64 __fastcall InitUserScreen(__int64 a1, unsigned __int64 a2)
             --v34;
           }
           while ( v34 );
-          GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+          GreUnlockVisRgn();
           if ( v8 )
           {
             GreMarkDCUnreadable(*((struct HOBJ__ **)gpDispInfo + 7));

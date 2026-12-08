@@ -58,7 +58,7 @@ LABEL_16:
         v12 = v11 + 24LL * v10;
         if ( v12 )
         {
-          CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry::~CProxyCacheEntry(v12, v11);
+          CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry::~CProxyCacheEntry(v12);
         }
         ++v10;
       }

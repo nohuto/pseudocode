@@ -14,29 +14,28 @@ char __fastcall CorpDeviceManagementSettingsTelemetry::GenericFailure<unsigned s
 {
   const struct _tlgProvider_t *v3; // rax
   __int64 v4; // r8
-  __int64 v5; // r8
-  __int64 v6; // r9
-  int v7; // ecx
-  __int64 v9; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v10; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v5; // r9
+  int v6; // ecx
+  __int64 v8; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v9; // [rsp+50h] [rbp+18h] BYREF
 
-  v9 = a1;
+  v8 = a1;
   v3 = CorpDeviceManagementSettingsLogging::Provider(a1);
   if ( *(_DWORD *)v3 > 5u )
   {
-    LOBYTE(v3) = tlgKeywordOn((__int64)v3, 0x200000000000LL, v4, v3);
+    LOBYTE(v3) = tlgKeywordOn((__int64)v3, 0x200000000000LL);
     if ( (_BYTE)v3 )
     {
-      v7 = *a2;
-      v10 = (__int64)L"Initialize";
-      LODWORD(v9) = v7;
+      v6 = *a2;
+      v9 = (__int64)L"Initialize";
+      LODWORD(v8) = v6;
       LOBYTE(v3) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
-                     v6,
-                     (unsigned __int8 *)dword_180336690,
                      v5,
-                     v6,
-                     (const WCHAR **)&v10,
-                     (__int64)&v9);
+                     (unsigned __int8 *)dword_180336690,
+                     v4,
+                     v5,
+                     (const WCHAR **)&v9,
+                     (__int64)&v8);
     }
   }
   return (char)v3;

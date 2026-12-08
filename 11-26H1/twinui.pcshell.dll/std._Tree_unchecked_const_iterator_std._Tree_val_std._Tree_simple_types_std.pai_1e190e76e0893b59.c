@@ -19,30 +19,26 @@
  */
 
 _QWORD *__fastcall std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(
-        _QWORD *a1,
-        __int64 a2)
+        _QWORD *a1)
 {
-  _QWORD *v2; // r8
-  _QWORD *v3; // rcx
+  _QWORD *v1; // r8
+  _QWORD *v2; // rcx
   _QWORD *i; // rax
 
-  v2 = a1;
-  v3 = (_QWORD *)*a1;
-  if ( *(_BYTE *)(v3[2] + 25LL) )
+  v1 = a1;
+  v2 = (_QWORD *)*a1;
+  if ( *(_BYTE *)(v2[2] + 25LL) )
   {
-    for ( i = (_QWORD *)v3[1]; !*((_BYTE *)i + 25) && v3 == (_QWORD *)i[2]; i = (_QWORD *)i[1] )
+    for ( i = (_QWORD *)v2[1]; !*((_BYTE *)i + 25) && v2 == (_QWORD *)i[2]; i = (_QWORD *)i[1] )
     {
-      *v2 = i;
-      v3 = i;
+      *v1 = i;
+      v2 = i;
     }
   }
   else
   {
-    i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min(
-          (_QWORD *)v3[2],
-          a2,
-          v2);
+    i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min((_QWORD *)v2[2]);
   }
-  *v2 = i;
-  return v2;
+  *v1 = i;
+  return v1;
 }

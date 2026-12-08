@@ -209,7 +209,7 @@ __int64 __fastcall RtlpHpVaMgrAlloc(ULONG_PTR BugCheckParameter2, unsigned __int
         *a2 = v10;
         return v8;
       }
-      RtlpHpEnvFreeVA((unsigned __int64 *)&v32, &v33, 0x8000LL);
+      RtlpHpEnvFreeVA((unsigned __int64 *)&v32, &v33, 0x8000);
       return 0LL;
     }
   }

@@ -68,7 +68,7 @@ __int64 __fastcall CActionCenterExperienceManager::OnViewUncloaking(
       1u,
       3u,
       v9);
-    v10 = CSingleViewShellExperience::ShowBorder((__int64)this + 16, 0, 0LL, 0LL, 0LL);
+    v10 = CSingleViewShellExperience::ShowBorder((__int64)this + 16, 0);
     if ( v10 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(

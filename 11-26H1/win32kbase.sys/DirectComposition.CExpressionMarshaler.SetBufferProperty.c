@@ -91,7 +91,7 @@ __int64 __fastcall DirectComposition::CExpressionMarshaler::SetBufferProperty(
   while ( v13 < (unsigned int)v10 )
   {
     v16 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(a2, *(v15 - 2));
-    if ( !v16 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v16 + 9), 131, v16) )
+    if ( !v16 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v16 + 9), 131) )
     {
       v6 = -1073741811;
       GreDeleteFastMutex(v12);

@@ -59,7 +59,7 @@ unsigned __int8 __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
   if ( (*(_BYTE *)(a1 + 100) & 4) != 0 )
   {
     v16 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    DemandZeroPte = MiMakeDemandZeroPte(24, *(_QWORD *)v16);
+    DemandZeroPte = MiMakeDemandZeroPte(24);
     if ( v18 != DemandZeroPte )
     {
       v23 = MiMakeDemandZeroPte(16);

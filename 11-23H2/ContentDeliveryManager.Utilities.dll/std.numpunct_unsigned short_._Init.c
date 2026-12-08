@@ -40,7 +40,7 @@ wchar_t *__fastcall std::numpunct<unsigned short>::_Init(mbstate_t a1, __int64 a
   }
   try
   {
-    *(_QWORD *)(*(_QWORD *)&a1 + 16LL) = std::_Maklocstr<char>(grouping, 0LL, (__int64)&v13);
+    *(_QWORD *)(*(_QWORD *)&a1 + 16LL) = std::_Maklocstr<char>(grouping);
     *(_QWORD *)(*(_QWORD *)&a1 + 32LL) = std::_Maklocstr<unsigned short>("false", 0LL, (const _Cvtvec *)v12);
     *(_QWORD *)(*(_QWORD *)&a1 + 40LL) = std::_Maklocstr<unsigned short>("true", 0LL, (const _Cvtvec *)v12);
   }

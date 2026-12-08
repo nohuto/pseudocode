@@ -74,7 +74,7 @@ void __fastcall InputTraceLogging::Pointer::SendFrameToUserMode(
   __int128 v60; // [rsp+220h] [rbp+D0h]
   __int128 v61; // [rsp+230h] [rbp+E0h]
 
-  if ( InputTraceLogging::Enabled(32, 0, a3, a1) )
+  if ( InputTraceLogging::Enabled(32, 0) )
   {
     if ( (unsigned int)dword_1402ADF38 > 4 && tlgKeywordOn((__int64)&dword_1402ADF38, v4) )
     {

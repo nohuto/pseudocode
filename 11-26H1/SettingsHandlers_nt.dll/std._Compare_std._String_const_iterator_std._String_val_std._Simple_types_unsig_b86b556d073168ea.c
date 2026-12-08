@@ -65,7 +65,7 @@ LABEL_16:
           goto LABEL_23;
         }
         v18 = *a4++;
-        if ( !std::_WChar_traits<unsigned short>::eq_int_type(*v17, v18, v17 + 1) )
+        if ( !std::_WChar_traits<unsigned short>::eq_int_type(*v17, v18) )
         {
           goto LABEL_24;
         }

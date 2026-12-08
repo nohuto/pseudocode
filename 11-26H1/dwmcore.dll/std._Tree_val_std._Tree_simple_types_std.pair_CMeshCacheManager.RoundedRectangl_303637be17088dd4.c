@@ -11,7 +11,7 @@
 
 __int64 *__fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<CMeshCacheManager::RoundedRectangleCacheKey const,wil::com_ptr_t<Mesh::VertexAAOffsetsResource,wil::err_returncode_policy>>>>::_Extract(
         _QWORD *a1,
-        __int64 a2)
+        __int64 *a2)
 {
   __int64 *v3; // r11
   __int64 v4; // r10
@@ -29,10 +29,8 @@ __int64 *__fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<CMeshCacheM
   __int64 v17; // rax
   __int64 *v18; // [rsp+38h] [rbp+10h] BYREF
 
-  v18 = (__int64 *)a2;
-  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(
-    &v18,
-    a2);
+  v18 = a2;
+  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v18);
   v4 = v3[2];
   if ( *(_BYTE *)(*v3 + 25) )
   {

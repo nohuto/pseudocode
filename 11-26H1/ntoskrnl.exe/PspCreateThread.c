@@ -81,7 +81,7 @@ __int64 __fastcall PspCreateThread(
   {
     inserted = ObpReferenceObjectByHandleWithTag(
                  a4,
-                 2u,
+                 2,
                  (__int64)PsProcessType,
                  KeGetCurrentThread()->PreviousMode,
                  'rCsP',

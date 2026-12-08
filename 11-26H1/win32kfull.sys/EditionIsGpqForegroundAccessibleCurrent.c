@@ -15,8 +15,6 @@ __int64 __fastcall EditionIsGpqForegroundAccessibleCurrent(__int64 a1, __int64 a
   struct tagTHREADINFO *v4; // rcx
   struct tagTHREADINFO *v6; // rax
   __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
 
   v2 = a1;
   CurrentThreadWin32Thread = (struct tagTHREADINFO **)PsGetCurrentThreadWin32Thread(a1, a2);
@@ -33,6 +31,6 @@ __int64 __fastcall EditionIsGpqForegroundAccessibleCurrent(__int64 a1, __int64 a
     return 1LL;
   }
   v6 = PtiCurrent();
-  MSGLUA_GPQFOREGROUNDPTI(v6, v7, v8, v9);
+  MSGLUA_GPQFOREGROUNDPTI(v6, v7);
   return 0LL;
 }

@@ -23,54 +23,53 @@ char __fastcall CalcSBStuff2(int *a1, int *a2, int *a3, int a4)
   int v16; // r10d
   int v17; // edx
   UINT DpiForSystem; // eax
-  unsigned int DpiDependentMetric; // eax
-  __int64 v20; // r8
+  INT DpiDependentMetric; // eax
+  INT v20; // r8d
   char v21; // di
-  __int64 v22; // r9
+  int v22; // r9d
   int v23; // r10d
   int v24; // eax
   int v25; // ebx
   INT v26; // ebx
   int v27; // ebp
   INT v28; // edx
-  int v29; // eax
-  int v30; // ecx
-  int v31; // r15d
-  int v32; // edx
-  INT v33; // edx
-  INT v34; // ebx
-  INT v35; // eax
-  int v36; // eax
-  int v37; // ecx
+  int v29; // ecx
+  int v30; // r15d
+  int v31; // edx
+  INT v32; // edx
+  INT v33; // ebx
+  INT v34; // eax
+  int v35; // eax
+  int v36; // ecx
   char result; // al
-  int *v39; // rcx
-  int v40; // r15d
-  int v41; // ebx
-  int v42; // edi
-  int v43; // esi
-  int v44; // ebp
-  int v45; // r14d
-  int v46; // r12d
-  int v47; // r13d
+  int *v38; // rcx
+  int v39; // r15d
+  int v40; // ebx
+  int v41; // edi
+  int v42; // esi
+  int v43; // ebp
+  int v44; // r14d
+  int v45; // r12d
+  int v46; // r13d
   __int64 UserSessionState; // rax
-  __int64 v49; // [rsp+20h] [rbp-108h]
-  __int64 v50; // [rsp+28h] [rbp-100h]
-  __int64 v51; // [rsp+30h] [rbp-F8h]
-  __int64 v52; // [rsp+38h] [rbp-F0h]
-  char v53; // [rsp+C0h] [rbp-68h]
-  char v54; // [rsp+C4h] [rbp-64h]
-  char v55; // [rsp+C8h] [rbp-60h]
-  char v56; // [rsp+CCh] [rbp-5Ch]
-  char v57; // [rsp+D0h] [rbp-58h]
-  int v58; // [rsp+D4h] [rbp-54h]
-  int v59; // [rsp+D8h] [rbp-50h]
-  int *v60; // [rsp+E0h] [rbp-48h]
-  int v61; // [rsp+E0h] [rbp-48h]
-  int v63; // [rsp+130h] [rbp+8h]
-  char v64; // [rsp+140h] [rbp+18h]
-  char v65; // [rsp+148h] [rbp+20h]
+  __int64 v48; // [rsp+20h] [rbp-108h]
+  __int64 v49; // [rsp+28h] [rbp-100h]
+  __int64 v50; // [rsp+30h] [rbp-F8h]
+  __int64 v51; // [rsp+38h] [rbp-F0h]
+  char v52; // [rsp+C0h] [rbp-68h]
+  char v53; // [rsp+C4h] [rbp-64h]
+  char v54; // [rsp+C8h] [rbp-60h]
+  char v55; // [rsp+CCh] [rbp-5Ch]
+  char v56; // [rsp+D0h] [rbp-58h]
+  int v57; // [rsp+D4h] [rbp-54h]
+  int v58; // [rsp+D8h] [rbp-50h]
+  int *v59; // [rsp+E0h] [rbp-48h]
+  int v60; // [rsp+E0h] [rbp-48h]
+  int v62; // [rsp+130h] [rbp+8h]
+  char v63; // [rsp+140h] [rbp+18h]
+  char v64; // [rsp+148h] [rbp+20h]
 
-  v65 = a4;
+  v64 = a4;
   v4 = a1 + 7;
   v6 = a1 + 4;
   v7 = a1 + 7;
@@ -78,7 +77,7 @@ char __fastcall CalcSBStuff2(int *a1, int *a2, int *a3, int a4)
   v9 = a1 + 4;
   v10 = a1 + 6;
   v11 = a1 + 5;
-  v60 = a1 + 6;
+  v59 = a1 + 6;
   if ( a4 )
   {
     v13 = a2[2];
@@ -104,7 +103,7 @@ char __fastcall CalcSBStuff2(int *a1, int *a2, int *a3, int a4)
   a1[8] = DpiDependentMetric;
   v20 = DpiDependentMetric;
   v21 = 1;
-  v22 = (unsigned int)*v8;
+  v22 = *v8;
   v23 = *v6;
   a1[3] = a3[3];
   a1[2] = a3[2];
@@ -112,10 +111,10 @@ char __fastcall CalcSBStuff2(int *a1, int *a2, int *a3, int a4)
   *a1 = *a3;
   v25 = a3[1];
   a1[1] = v25;
-  v54 = 1;
+  v53 = 1;
   v26 = v25 - v24 + 1;
-  v27 = ((int)v22 - v23) / 2;
-  if ( v27 >= (int)v20 )
+  v27 = (v22 - v23) / 2;
+  if ( v27 >= v20 )
   {
     v27 = v20;
   }
@@ -124,95 +123,94 @@ char __fastcall CalcSBStuff2(int *a1, int *a2, int *a3, int a4)
   v28 = a3[2];
   if ( v28 && v26 )
   {
-    v20 = (unsigned int)EngMulDiv(v22 - 2 * v27 - v23, v28, v26);
-    v29 = a1[8] / 2;
-    if ( v29 > (int)v20 )
+    v20 = EngMulDiv(v22 - 2 * v27 - v23, v28, v26);
+    if ( a1[8] / 2 > v20 )
     {
-      v20 = (unsigned int)v29;
+      v20 = a1[8] / 2;
     }
     a1[8] = v20;
   }
-  v30 = 1;
-  v31 = v27 + *v6;
-  v32 = *v8 - v31;
-  a1[15] = v31;
-  v55 = v31;
-  v33 = v32 - v27 - v20;
-  a1[14] = v33;
+  v29 = 1;
+  v30 = v27 + *v6;
+  v31 = *v8 - v30;
+  a1[15] = v30;
+  v54 = v30;
+  v32 = v31 - v27 - v20;
+  a1[14] = v32;
   if ( a3[2] )
   {
-    v30 = a3[2];
+    v29 = a3[2];
   }
-  v34 = v26 - v30;
-  if ( v34 )
+  v33 = v26 - v29;
+  if ( v33 )
   {
-    v35 = EngMulDiv(a3[3] - *a3, v33, v34);
+    v34 = EngMulDiv(a3[3] - *a3, v32, v33);
   }
   else
   {
-    v35 = -1;
+    v34 = -1;
   }
-  v53 = v35;
-  v36 = v31 + v35;
-  a1[13] = v36;
-  v37 = a1[8];
-  v56 = v37 + v36;
-  a1[12] = v37 + v36;
-  v57 = v37;
+  v52 = v34;
+  v35 = v30 + v34;
+  a1[13] = v35;
+  v36 = a1[8];
+  v55 = v36 + v35;
+  a1[12] = v36 + v35;
+  v56 = v36;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
     || (result = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
     result = 0;
   }
-  v64 = result;
+  v63 = result;
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
     || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
     v21 = 0;
-    v54 = 0;
+    v53 = 0;
   }
   if ( result || v21 )
   {
-    v39 = a1;
-    v40 = *v4;
-    v41 = a1[15];
-    v42 = a1[14];
-    v43 = a1[11];
-    v44 = a1[10];
-    v45 = a1[9];
-    v46 = *v60;
-    v47 = *v8;
-    v63 = a1[3];
-    v58 = v39[2];
-    v59 = v39[1];
-    v61 = *v39;
-    UserSessionState = W32GetUserSessionState(v39, &WPP_RECORDER_INITIALIZED, v20, v22);
+    v38 = a1;
+    v39 = *v4;
+    v40 = a1[15];
+    v41 = a1[14];
+    v42 = a1[11];
+    v43 = a1[10];
+    v44 = a1[9];
+    v45 = *v59;
+    v46 = *v8;
+    v62 = a1[3];
+    v57 = v38[2];
+    v58 = v38[1];
+    v60 = *v38;
+    UserSessionState = W32GetUserSessionState(v38, &WPP_RECORDER_INITIALIZED);
     return WPP_RECORDER_AND_TRACE_SF_lddddddddddddddd(
              WPP_GLOBAL_Control->Logger,
-             v64,
-             v54,
+             v63,
+             v53,
              *(void **)(UserSessionState + 70528),
+             v48,
              v49,
              v50,
              v51,
-             v52,
-             v65,
-             v61,
-             v59,
+             v64,
+             v60,
              v58,
-             v63,
-             v47,
-             v46,
-             v40,
              v57,
+             v62,
+             v46,
              v45,
+             v39,
+             v56,
              v44,
              v43,
-             v56,
-             v53 + v55,
              v42,
-             v41);
+             v55,
+             v52 + v54,
+             v41,
+             v40);
   }
   return result;
 }

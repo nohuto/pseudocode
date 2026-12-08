@@ -39,24 +39,23 @@ void __fastcall TcpPtoTimeout(PKSPIN_LOCK SpinLock)
   int v17; // eax
   __int64 v18; // r8
   volatile signed __int64 *v19; // rdi
-  __int64 v20; // rdx
-  char v21[4]; // [rsp+A0h] [rbp-80h] BYREF
-  _WORD v22[6]; // [rsp+A4h] [rbp-7Ch] BYREF
-  __int128 *v23; // [rsp+B0h] [rbp-70h]
-  __int128 v24; // [rsp+B8h] [rbp-68h] BYREF
-  __int128 v25; // [rsp+C8h] [rbp-58h]
-  __int64 v26; // [rsp+D8h] [rbp-48h]
-  unsigned __int128 v27; // [rsp+E0h] [rbp-40h] BYREF
+  char v20[4]; // [rsp+A0h] [rbp-80h] BYREF
+  _WORD v21[6]; // [rsp+A4h] [rbp-7Ch] BYREF
+  __int128 *v22; // [rsp+B0h] [rbp-70h]
+  __int128 v23; // [rsp+B8h] [rbp-68h] BYREF
+  __int128 v24; // [rsp+C8h] [rbp-58h]
+  __int64 v25; // [rsp+D8h] [rbp-48h]
+  unsigned __int128 v26; // [rsp+E0h] [rbp-40h] BYREF
 
   LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
   MicrosecondCount = TcpQueryMicrosecondCount(LockArray_high, 0);
   v4 = *((_DWORD *)SpinLock + 36);
   v5 = *((_DWORD *)SpinLock + 34);
-  v22[0] = 0;
   v21[0] = 0;
-  LODWORD(v26) = 0;
+  v20[0] = 0;
+  LODWORD(v25) = 0;
+  v23 = 0LL;
   v24 = 0LL;
-  v25 = 0LL;
   if ( v5 == v4 )
   {
     if ( TcpCanTcbSend((__int64)SpinLock) )
@@ -96,26 +95,26 @@ void __fastcall TcpPtoTimeout(PKSPIN_LOCK SpinLock)
     }
     if ( v8 == v7 )
     {
-      v23 = 0LL;
+      v22 = 0LL;
     }
     else
     {
-      v24 = 0LL;
-      v26 = 0LL;
-      LODWORD(v24) = v8;
+      v23 = 0LL;
       v25 = 0LL;
-      TcpLocateTcbSend((__int64)SpinLock, 0LL, (__int64)&v24);
+      LODWORD(v23) = v8;
+      v24 = 0LL;
+      TcpLocateTcbSend((__int64)SpinLock, 0LL, (__int64)&v23);
       v4 = *((_DWORD *)SpinLock + 36);
       v6 = *((_DWORD *)SpinLock + 112);
-      v23 = &v24;
+      v22 = &v23;
     }
     if ( dword_14022C424 && (!TcpipTraceFiltersExist || *((char *)SpinLock + 804) < 0) && unk_140236822 < 0 )
     {
-      v27 = (unsigned __int64)SpinLock;
+      v26 = (unsigned __int64)SpinLock;
       McTemplateK0pqqqqqqu_EtwWriteTransfer(
         MICROSOFT_TCPIP_PROVIDER_Context,
         v10,
-        (const GUID *)&v27,
+        (const GUID *)&v26,
         SpinLock,
         v5,
         v4,
@@ -130,10 +129,10 @@ void __fastcall TcpPtoTimeout(PKSPIN_LOCK SpinLock)
     {
       ++*(_DWORD *)(*(_QWORD *)(SpinLock[116] + 16) + 132LL);
     }
-    v13 = v23;
+    v13 = v22;
     *((_DWORD *)SpinLock + 30) |= 0x40000u;
     v14 = v12 - v8;
-    v15 = TcpBeginTcbSend((__int64)SpinLock, v13, v14, v9, v22, v21, LockArray_high, v11, 0LL, 0LL);
+    v15 = TcpBeginTcbSend((__int64)SpinLock, v13, v14, v9, v21, v20, LockArray_high, v11, 0LL, 0LL);
     *((_DWORD *)SpinLock + 30) &= ~0x40000u;
     v16 = v15;
     *((_WORD *)SpinLock + 64) |= 0x80u;
@@ -163,9 +162,9 @@ void __fastcall TcpPtoTimeout(PKSPIN_LOCK SpinLock)
         6,
         (PKSPIN_LOCK)SpinLock[113],
         (unsigned __int16 *)SpinLock + 58,
-        (unsigned __int8)v21[0],
+        (unsigned __int8)v20[0],
         16,
-        v22[0] & 2,
+        v21[0] & 2,
         *((unsigned __int16 *)SpinLock + 406),
         *((_WORD *)SpinLock + 91),
         *((_DWORD *)SpinLock + 111),
@@ -178,7 +177,7 @@ void __fastcall TcpPtoTimeout(PKSPIN_LOCK SpinLock)
         InetDereferenceNextHopAf(SpinLock[3], v19);
       }
       KeAcquireSpinLockAtDpcLevel(SpinLock);
-      TcpDereferenceTcb((__int64)SpinLock, v20);
+      TcpDereferenceTcb((__int64)SpinLock);
     }
     else if ( unk_140236823 < 0 )
     {

@@ -25,7 +25,7 @@ void WheaUnregisterErrorSourceOverride(WHEA_ERROR_SOURCE_TYPE Type, ULONG32 Over
     v4 = (unsigned __int64 *)((char *)&WheapSourceConfigOverride + 64 * (__int64)(int)Type);
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)v4, 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
     {

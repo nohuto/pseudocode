@@ -35,7 +35,7 @@ int __fastcall CmFcpManagerPublishChangeNotifications(__int64 a1, unsigned __int
   v6 = 0;
   v8[0] = 0LL;
   v12 = 0;
-  v2 = KeAbPreAcquire((__int64)&stru_140EF7778, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&stru_140EF7778, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&stru_140EF7778, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&stru_140EF7778, 0, v2, (__int64)&stru_140EF7778);

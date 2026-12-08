@@ -14,37 +14,35 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorView<
         volatile int **a2)
 {
   void *v4; // rax
-  __int64 v5; // r8
-  volatile int *v6; // rdi
-  unsigned int v7; // ebx
-  volatile int *v9; // [rsp+38h] [rbp+10h] BYREF
-  void *v10; // [rsp+40h] [rbp+18h] BYREF
+  volatile int *v5; // rdi
+  unsigned int v6; // ebx
+  volatile int *v8; // [rsp+38h] [rbp+10h] BYREF
+  void *v9; // [rsp+40h] [rbp+18h] BYREF
 
   *a2 = 0LL;
-  v9 = 0LL;
+  v8 = 0LL;
   v4 = operator new(56LL, (const struct std::nothrow_t *)&std::nothrow);
-  v6 = 0LL;
-  v10 = v4;
+  v5 = 0LL;
+  v9 = v4;
   if ( v4 )
   {
-    v6 = (volatile int *)Windows::Foundation::Collections::Internal::SimpleVectorView<EventRegistrationToken,Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>,XWinRT::PodLifetimeTraits,XWinRT::IntVersionTag,0>::SimpleVectorView<EventRegistrationToken,Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>,XWinRT::PodLifetimeTraits,XWinRT::IntVersionTag,0>(
+    v5 = (volatile int *)Windows::Foundation::Collections::Internal::SimpleVectorView<EventRegistrationToken,Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>,XWinRT::PodLifetimeTraits,XWinRT::IntVersionTag,0>::SimpleVectorView<EventRegistrationToken,Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>,XWinRT::PodLifetimeTraits,XWinRT::IntVersionTag,0>(
                            (__int64)v4,
-                           a1,
-                           v5);
-    v9 = v6;
-    v10 = 0LL;
-  }
-  Microsoft::WRL::Details::MakeAllocator<GraphStreamingResourceManager>::~MakeAllocator<GraphStreamingResourceManager>(&v10);
-  if ( v6 )
-  {
-    v7 = 0;
-    *a2 = v6;
+                           a1);
+    v8 = v5;
     v9 = 0LL;
+  }
+  Microsoft::WRL::Details::MakeAllocator<GraphStreamingResourceManager>::~MakeAllocator<GraphStreamingResourceManager>(&v9);
+  if ( v5 )
+  {
+    v6 = 0;
+    *a2 = v5;
+    v8 = 0LL;
   }
   else
   {
-    v7 = -2147024882;
+    v6 = -2147024882;
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::SimpleVectorView<EventRegistrationToken,Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>,XWinRT::PodLifetimeTraits,XWinRT::IntVersionTag,0>>::InternalRelease(&v9);
-  return v7;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::SimpleVectorView<EventRegistrationToken,Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>,XWinRT::PodLifetimeTraits,XWinRT::IntVersionTag,0>>::InternalRelease(&v8);
+  return v6;
 }

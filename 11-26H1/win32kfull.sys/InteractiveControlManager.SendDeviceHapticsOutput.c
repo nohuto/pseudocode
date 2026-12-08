@@ -41,7 +41,7 @@ __int64 __fastcall InteractiveControlManager::SendDeviceHapticsOutput(
     v10 = *v8;
     if ( *v8 && (!a2 || a2 == *((_DWORD *)v10 + 2)) )
     {
-      v11 = InteractiveControlDevice::SendHapticFeedbackOutput(v10, a3, (__int64)a3, a4);
+      v11 = InteractiveControlDevice::SendHapticFeedbackOutput(v10, a3);
       v4 = v11;
       if ( v11 < 0 && (unsigned int)dword_1403B0B68 > 2 )
       {

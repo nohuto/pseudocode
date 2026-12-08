@@ -53,7 +53,7 @@ NTSTATUS __fastcall PspSendReliableJobNotification(__int64 Object, ULONG_PTR IoS
     ObfReferenceObjectWithTag((PVOID)Object, 'bJsP');
     if ( (PerfGlobalGroupMask & 0x80000) != 0 )
     {
-      EtwTraceJobSendNotification(Object, v2);
+      EtwTraceJobSendNotification(Object, (unsigned int)v2);
     }
     result = IoSetIoCompletionEx(
                *(PVOID *)(Object + 552),

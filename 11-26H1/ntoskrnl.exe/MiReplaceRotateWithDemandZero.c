@@ -24,22 +24,20 @@
 
 __int64 __fastcall MiReplaceRotateWithDemandZero(__int64 a1, __int64 a2, SIZE_T a3, __int64 a4, __int64 a5, SIZE_T *a6)
 {
-  __int64 v9; // rcx
   struct _MDL *p_MemoryDescriptorList; // r14
   struct _MDL *p_P; // r15
-  CSHORT v12; // di
+  CSHORT v11; // di
   __int16 VadFlags; // ax
   unsigned int VadCacheAttribute; // eax
-  unsigned int v15; // eax
+  unsigned int v14; // eax
   __int64 ByteCount; // rcx
-  unsigned int v17; // esi
-  __int64 *v18; // rbx
-  unsigned __int64 v19; // rdi
-  int v21; // ebx
-  SIZE_T v22; // rax
-  __int64 v23; // rcx
-  int v24; // ebx
-  SIZE_T v25; // rax
+  unsigned int v16; // esi
+  __int64 *v17; // rbx
+  unsigned __int64 v18; // rdi
+  int v20; // ebx
+  SIZE_T v21; // rax
+  int v22; // ebx
+  SIZE_T v23; // rax
   struct _MDL MemoryDescriptorList; // [rsp+40h] [rbp-1D8h] BYREF
   struct _MDL P; // [rsp+100h] [rbp-118h] BYREF
 
@@ -50,9 +48,9 @@ __int64 __fastcall MiReplaceRotateWithDemandZero(__int64 a1, __int64 a2, SIZE_T 
     goto LABEL_2;
   }
   if ( a3 > 0xFFFFFFFF
-    || (v21 = MmGetCurrentProcessorColor(v9) | 0x80000000,
-        v22 = MmSizeOfMdl((PVOID)a2, a3),
-        (p_MemoryDescriptorList = (struct _MDL *)ExAllocatePoolMm(64LL, v22, 1868983881LL, v21)) == 0LL) )
+    || (v20 = MmGetCurrentProcessorColor() | 0x80000000,
+        v21 = MmSizeOfMdl((PVOID)a2, a3),
+        (p_MemoryDescriptorList = (struct _MDL *)ExAllocatePoolMm(64LL, v21, 1868983881LL, v20)) == 0LL) )
   {
     a3 = 0x10000LL;
 LABEL_2:
@@ -61,9 +59,9 @@ LABEL_3:
     p_P = &P;
     goto LABEL_4;
   }
-  v24 = MmGetCurrentProcessorColor(v23) | 0x80000000;
-  v25 = MmSizeOfMdl((PVOID)a2, a3);
-  p_P = (struct _MDL *)ExAllocatePoolMm(64LL, v25, 1868983881LL, v24);
+  v22 = MmGetCurrentProcessorColor() | 0x80000000;
+  v23 = MmSizeOfMdl((PVOID)a2, a3);
+  p_P = (struct _MDL *)ExAllocatePoolMm(64LL, v23, 1868983881LL, v22);
   if ( !p_P )
   {
     a3 = 0x10000LL;
@@ -74,22 +72,22 @@ LABEL_4:
   p_MemoryDescriptorList->ByteCount = a3;
   p_MemoryDescriptorList->MdlFlags = 0;
   p_MemoryDescriptorList->ByteOffset = a2 & 0xFFF;
-  v12 = 8 * ((a3 + (a2 & 0xFFF) + 4095) >> 12) + 48;
+  v11 = 8 * ((a3 + (a2 & 0xFFF) + 4095) >> 12) + 48;
   p_MemoryDescriptorList->StartVa = (PVOID)(a2 & 0xFFFFFFFFFFFFF000uLL);
-  p_MemoryDescriptorList->Size = v12;
+  p_MemoryDescriptorList->Size = v11;
   MmBuildMdlForNonPagedPool(p_MemoryDescriptorList);
   p_MemoryDescriptorList->MdlFlags |= 0x2000u;
   p_P->Next = 0LL;
-  p_P->Size = v12;
+  p_P->Size = v11;
   p_P->StartVa = (PVOID)(a2 & 0xFFFFFFFFFFFFF000uLL);
   p_P->ByteOffset = a2 & 0xFFF;
   p_P->ByteCount = a3;
   p_P->MdlFlags = 0x2000;
   VadFlags = MiReadVadFlags(a1);
   VadCacheAttribute = MiGetVadCacheAttribute(VadFlags);
-  v15 = MiSwitchToTransition((ULONG_PTR)p_P, a1, VadCacheAttribute);
+  v14 = MiSwitchToTransition((ULONG_PTR)p_P, a1, VadCacheAttribute);
   ByteCount = p_P->ByteCount;
-  v17 = v15;
+  v16 = v14;
   if ( ByteCount != a3 )
   {
     a3 = p_P->ByteCount;
@@ -102,20 +100,20 @@ LABEL_4:
       MiSlowRotateCopy((__int64)p_P, (__int64)p_MemoryDescriptorList, a1);
     }
     MiMarkMdlComplete((__int64)p_P, a1);
-    v18 = (__int64 *)&p_MemoryDescriptorList[1];
-    v19 = (unsigned __int64)p_MemoryDescriptorList->ByteCount >> 12;
+    v17 = (__int64 *)&p_MemoryDescriptorList[1];
+    v18 = (unsigned __int64)p_MemoryDescriptorList->ByteCount >> 12;
     if ( p_MemoryDescriptorList->ByteCount >= 0x1000 )
     {
       do
       {
-        if ( !MiIsPfn(*v18) )
+        if ( !MiIsPfn(*v17) )
         {
-          MiDereferenceIoPages(1, *v18, 1uLL);
+          MiDereferenceIoPages(1, *v17, 1uLL);
         }
-        ++v18;
-        --v19;
+        ++v17;
+        --v18;
       }
-      while ( v19 );
+      while ( v18 );
     }
   }
   if ( (WORD2(PerfGlobalGroupMask[0]) & 0x8000) != 0 && a3 )
@@ -135,5 +133,5 @@ LABEL_4:
     ExFreePoolWithTag(p_P, 0);
   }
   *a6 = a3;
-  return v17;
+  return v16;
 }

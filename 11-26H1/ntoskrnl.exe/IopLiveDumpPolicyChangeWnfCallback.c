@@ -28,7 +28,7 @@ __int64 __fastcall IopLiveDumpPolicyChangeWnfCallback(__int64 a1, _QWORD *a2)
   UNICODE_STRING ValueName; // [rsp+60h] [rbp-A0h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+70h] [rbp-90h] BYREF
   UNICODE_STRING DestinationString; // [rsp+A0h] [rbp-60h] BYREF
-  const char *p_Data; // [rsp+B0h] [rbp-50h] BYREF
+  const char *p_Data; // [rsp+B0h] [rbp-50h]
   __int64 v14; // [rsp+B8h] [rbp-48h]
   NTSTATUS *v15; // [rsp+C0h] [rbp-40h]
   __int64 v16; // [rsp+C8h] [rbp-38h]
@@ -50,7 +50,7 @@ __int64 __fastcall IopLiveDumpPolicyChangeWnfCallback(__int64 a1, _QWORD *a2)
   memset(&ObjectAttributes, 0, 44);
   if ( v2 )
   {
-    IopInitializeDumpPolicySettings(0LL, (__int64)a2);
+    IopInitializeDumpPolicySettings(0);
     Data = (unsigned __int8)AllowLiveDump;
     if ( RtlIsStateSeparationEnabled() )
     {
@@ -75,7 +75,7 @@ __int64 __fastcall IopLiveDumpPolicyChangeWnfCallback(__int64 a1, _QWORD *a2)
       p_Data = (const char *)&Data;
       v16 = 4LL;
       v15 = &v5;
-      IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_LIVEDUMP_POLICY_VALUE_CHANGED, 2LL, (__int64)&p_Data);
+      IopLiveDumpTrace();
     }
     if ( (unsigned int)dword_140E06D80 > 5 && tlgKeywordOn((__int64)&dword_140E06D80, 0x400000000000LL) )
     {
@@ -102,7 +102,7 @@ __int64 __fastcall IopLiveDumpPolicyChangeWnfCallback(__int64 a1, _QWORD *a2)
     {
       v14 = 31LL;
       p_Data = "Invalid notification state name";
-      IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_LIVEDUMP_POLICY_OPERATION_FAILURE, 2LL, (__int64)&p_Data);
+      IopLiveDumpTrace();
     }
     if ( (unsigned int)dword_140E06D80 > 5 && tlgKeywordOn((__int64)&dword_140E06D80, 0x400000000000LL) )
     {

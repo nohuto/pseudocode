@@ -19,53 +19,51 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall NotesManager::UnRegisterCallback(RTL_SRWLOCK *this, int a2)
 {
-  __int64 *v4; // rax
-  _QWORD *v5; // rcx
-  _QWORD *v6; // rax
-  _DWORD *v7; // r8
-  _QWORD *v8; // rax
-  __int64 v9; // rcx
-  unsigned int v10; // ebx
-  RTL_SRWLOCK *v12; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v13; // [rsp+28h] [rbp-D8h] BYREF
-  __int64 v14; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 v15; // [rsp+38h] [rbp-C8h] BYREF
-  volatile signed __int32 *v16[42]; // [rsp+40h] [rbp-C0h] BYREF
+  _QWORD *v4; // rcx
+  _QWORD *v5; // rax
+  _DWORD *v6; // r8
+  _QWORD *v7; // rax
+  __int64 v8; // rcx
+  unsigned int v9; // ebx
+  RTL_SRWLOCK *v11; // [rsp+20h] [rbp-E0h] BYREF
+  __int64 v12; // [rsp+28h] [rbp-D8h] BYREF
+  __int64 v13; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 v14; // [rsp+38h] [rbp-C8h] BYREF
+  volatile signed __int32 *v15[42]; // [rsp+40h] [rbp-C0h] BYREF
 
   wil::ActivityBase<NotesManagerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<NotesManagerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)v16,
+    (struct wil::details::IFailureCallback *)v15,
     (__int64)"UnRegisterCallback");
-  v16[0] = (volatile signed __int32 *)&NotesManagerTelemetry::UnRegisterCallback::`vftable';
-  NotesManagerTelemetry::UnRegisterCallback::StartActivity((NotesManagerTelemetry::UnRegisterCallback *)v16, a2);
-  CAutoSRWExclusiveLock::CAutoSRWExclusiveLock((CAutoSRWExclusiveLock *)&v12, this + 42);
+  v15[0] = (volatile signed __int32 *)&NotesManagerTelemetry::UnRegisterCallback::`vftable';
+  NotesManagerTelemetry::UnRegisterCallback::StartActivity((NotesManagerTelemetry::UnRegisterCallback *)v15, a2);
+  CAutoSRWExclusiveLock::CAutoSRWExclusiveLock((CAutoSRWExclusiveLock *)&v11, this + 42);
   this += 50;
-  v4 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         (__int64)this,
-         &v15);
-  v6 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v5,
-         &v13,
-         *v4);
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    (__int64)this,
+    &v14);
+  v5 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v4,
+         &v12);
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_std::pair_unsigned_long_Microsoft::WRL::ComPtr_INotesManagerCallback___________lambda_8272a876f7f54b990ef725eb01ce0746___(
-    &v14,
-    (_DWORD *)*v6,
-    v7,
+    &v13,
+    (_DWORD *)*v5,
+    v6,
     a2);
-  v8 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+  v7 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
          (__int64)this,
-         &v13);
-  if ( v14 == *v8 )
+         &v12);
+  if ( v13 == *v7 )
   {
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v12);
-    v10 = -2147467259;
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v11);
+    v9 = -2147467259;
   }
   else
   {
-    std::vector<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>>::erase(v9, &v13, v14);
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v12);
-    wil::ActivityBase<NotesManagerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v16);
-    v10 = 0;
+    std::vector<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>>::erase(v8, &v12, v13);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v11);
+    wil::ActivityBase<NotesManagerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v15);
+    v9 = 0;
   }
-  NotesManagerTelemetry::UnRegisterCallback::~UnRegisterCallback(v16);
-  return v10;
+  NotesManagerTelemetry::UnRegisterCallback::~UnRegisterCallback(v15);
+  return v9;
 }

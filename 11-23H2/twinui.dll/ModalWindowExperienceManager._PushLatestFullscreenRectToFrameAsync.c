@@ -62,7 +62,7 @@ __int64 __fastcall ModalWindowExperienceManager::_PushLatestFullscreenRectToFram
     v10 = *((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + (unsigned int)tls_index);
     if ( dword_180555630 > *(_DWORD *)(v10 + 4) )
     {
-      Init_thread_header(&dword_180555630, 4LL);
+      Init_thread_header(&dword_180555630);
       if ( dword_180555630 == -1 )
       {
         dword_180553F70 = SHTaskPoolGetUniqueContext(v10);

@@ -77,7 +77,7 @@ void __fastcall EtwpCoverageRecord(int **a1, __int64 a2)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v8 = KeAbPreAcquire((__int64)&EtwpCoverageLock, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)&EtwpCoverageLock, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&EtwpCoverageLock, 0LL) )
     {

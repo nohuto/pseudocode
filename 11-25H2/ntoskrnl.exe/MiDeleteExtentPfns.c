@@ -25,7 +25,7 @@ __int64 __fastcall MiDeleteExtentPfns(__int64 a1)
 
   if ( a1 )
   {
-    v2 = KeAbPreAcquire((__int64)&qword_140E2D860, 0LL, 0LL);
+    v2 = KeAbPreAcquire((__int64)&qword_140E2D860, 0LL);
     if ( v2 )
     {
       *((_BYTE *)v2 + 10) = 1;

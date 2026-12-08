@@ -35,12 +35,10 @@ __int64 __fastcall NtUserGetDC(__int64 a1, __int64 a2, __int64 a3)
   unsigned __int64 RectRgnIndirect; // rbx
   __int64 v17; // rdx
   __int64 v18; // rcx
-  __int64 UserSessionState; // rax
-  __int64 v20; // r9
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  __int64 v23; // rax
-  __int128 v24; // [rsp+28h] [rbp-30h] BYREF
+  __int64 v19; // r9
+  __int64 v20; // rdx
+  __int64 v21; // rcx
+  __int128 v22; // [rsp+28h] [rbp-30h] BYREF
 
   v4 = 1;
   v5 = EnterSharedCrit(0LL, 1LL, a3);
@@ -86,13 +84,13 @@ __int64 __fastcall NtUserGetDC(__int64 a1, __int64 a2, __int64 a3)
   DC = GetDC(v8);
   if ( !v4 )
   {
-    v24 = 0LL;
-    RectRgnIndirect = GreCreateRectRgnIndirect((struct REGION_CORE *)&v24, v6, v9, v11);
-    UserSessionState = W32GetUserSessionState(v18, v17);
-    GreLockVisRgn(*(_QWORD *)(*(_QWORD *)(UserSessionState + 44480) + 48LL));
-    GreSelectVisRgn(DC, RectRgnIndirect, 1LL, v20);
-    v23 = W32GetUserSessionState(v22, v21);
-    GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v23 + 44480) + 48LL));
+    v22 = 0LL;
+    RectRgnIndirect = GreCreateRectRgnIndirect((struct REGION_CORE *)&v22, v6, v9, v11);
+    W32GetUserSessionState(v18, v17);
+    GreLockVisRgn();
+    GreSelectVisRgn(DC, RectRgnIndirect, 1LL, v19);
+    W32GetUserSessionState(v21, v20);
+    GreUnlockVisRgn();
   }
 LABEL_8:
   UserSessionSwitchLeaveCritWithNonPaged(v7, v6, v9);

@@ -24,12 +24,11 @@ __int64 __fastcall ndisRequestNicActive(struct _NDIS_MINIPORT_BLOCK *a1, enum Ca
   _KEVENT *p_PowerD0CompleteEvent; // r15
   __int64 v10; // rcx
   bool v11; // zf
-  unsigned int v12; // eax
-  unsigned int v13; // ebx
+  unsigned int v12; // ebx
   _DEVICE_POWER_STATE DeviceWake; // eax
-  KIRQL v16; // al
-  KIRQL v17; // si
-  __int64 v18; // rcx
+  KIRQL v15; // al
+  KIRQL v16; // si
+  __int64 v17; // rcx
 
   AoAc = a1->AoAc;
   v5 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)AoAc);
@@ -67,10 +66,9 @@ LABEL_3:
         KeClearEvent(&a1->PowerD0CompleteEvent);
         KeReleaseSpinLock((PKSPIN_LOCK)AoAc, v8);
         v12 = ndisRequestDevicePowerD0(a1, NdisMEventD0_NicActive);
-        v13 = v12;
         if ( v12 != 259 )
         {
-          NdisUnexpectedAoAcError(a1, 1LL, v12);
+          NdisUnexpectedAoAcError(a1, 1);
           if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
             WPP_RECORDER_SF_Lq(
@@ -79,10 +77,10 @@ LABEL_3:
               0xEu,
               0x14u,
               (LPGUID)&WPP_64b491f4d22c35747c5821aad1f382d9_Traceguids,
-              v13,
+              v12,
               a1);
           }
-          return v13;
+          return v12;
         }
         goto LABEL_8;
       }
@@ -93,14 +91,14 @@ LABEL_3:
       {
         KeReleaseSpinLock((PKSPIN_LOCK)AoAc, v6);
         p_PowerD0CompleteEvent = &a1->PowerD0CompleteEvent;
-        v13 = 259;
+        v12 = 259;
 LABEL_8:
         if ( a2 == RunSynchronous )
         {
           ndisWaitForKernelObject(p_PowerD0CompleteEvent);
           return 0;
         }
-        return v13;
+        return v12;
       }
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
@@ -118,24 +116,24 @@ LABEL_8:
   }
   ndisWaitForKernelObject((char *)AoAc + 416);
   ndisCancelIdleRequestSync(a1, 7u, 0, 0);
-  v16 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)AoAc);
-  v17 = v16;
+  v15 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)AoAc);
+  v16 = v15;
   if ( *((_BYTE *)AoAc + 384) )
   {
-    KeReleaseSpinLock((PKSPIN_LOCK)AoAc, v16);
+    KeReleaseSpinLock((PKSPIN_LOCK)AoAc, v15);
     goto LABEL_3;
   }
   *((_DWORD *)AoAc + 94) = 0;
   KeSetEvent((PRKEVENT)((char *)AoAc + 392), 0, 0);
-  v18 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+  v17 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
   v11 = *((_BYTE *)AoAc + 1081) == 0;
   *((_QWORD *)AoAc + 104) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
   if ( v11 )
   {
-    v18 = 0LL;
+    v17 = 0LL;
   }
-  *((_QWORD *)AoAc + 105) = v18;
-  KeReleaseSpinLock((PKSPIN_LOCK)AoAc, v17);
+  *((_QWORD *)AoAc + 105) = v17;
+  KeReleaseSpinLock((PKSPIN_LOCK)AoAc, v16);
   if ( a1->SelectiveSuspend )
   {
     ndisSelectiveSuspendClearStop(a1, 7);

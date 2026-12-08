@@ -181,30 +181,13 @@ LABEL_56:
           if ( v37 < v44 + v43[8] - v43[7] && v70 != (VIDMM_MAPPED_VA_RANGE *)(v43[5] & 0x7FFFFFFFFFFFFFFFLL) )
           {
             WdLogSingleEntry4(1LL, v43[7], v43[8], v43[5], (__int64)v70);
-            DxgkLogInternalTriageEvent(
-              v45,
-              0x40000LL,
-              v46,
-              (__int64)L"Attempt to map a different protection to a range with unique driver protection. Start: 0x%I64x En"
-                        "d: 0x%I64x Protection: 0x%I64x New protection: 0x%I64x",
-              v43[7],
-              v43[8],
-              v43[5],
-              (__int64)v70);
+            DxgkLogInternalTriageEvent(v45, 0x40000LL, v46);
             v36[1] = 0LL;
             v21 = -1073741811;
             ExReleasePushLockExclusiveEx(v36, 0);
             KeLeaveCriticalRegion();
             WdLogSingleEntry1(1LL, 10566LL);
-            DxgkLogInternalTriageEvent(
-              v47,
-              0x40000LL,
-              v48,
-              (__int64)L"CheckUniqueGpuVaMapping failed",
-              10566LL,
-              0LL,
-              0LL,
-              0LL);
+            DxgkLogInternalTriageEvent(v47, 0x40000LL, v48);
             goto LABEL_77;
           }
           LOBYTE(v40) = v72;

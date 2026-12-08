@@ -41,161 +41,153 @@ __int64 __fastcall RtlGetFullPathName_Ustr(__m128i *a1, unsigned int a2, _WORD *
   bool v15; // al
   unsigned int v16; // r14d
   unsigned __int16 v17; // r13
-  __int64 v18; // rdx
-  __int64 v19; // r8
   unsigned int IsDosDeviceName_Ustr; // r14d
-  _WORD *v21; // rax
-  __int16 v22; // cx
-  __int16 v23; // cx
-  unsigned int v24; // r13d
-  int v25; // eax
-  int v26; // ecx
-  unsigned int v27; // r10d
-  HANDLE *v28; // r8
-  char v29; // r9
-  unsigned int v30; // ebx
-  unsigned int v31; // r12d
-  unsigned __int16 v32; // r9
-  bool v33; // r11
-  unsigned int v34; // r14d
-  __int64 v35; // rdx
+  _WORD *v19; // rax
+  __int16 v20; // cx
+  __int16 v21; // cx
+  unsigned int v22; // r13d
+  int v23; // eax
+  int v24; // ecx
+  unsigned int v25; // r10d
+  HANDLE *v26; // r8
+  char v27; // r9
+  unsigned int v28; // ebx
+  unsigned int v29; // r12d
+  unsigned __int16 v30; // r9
+  bool v31; // r11
+  unsigned int v32; // r14d
+  __int64 v33; // rdx
   unsigned int i; // ecx
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int16 v39; // ax
-  __int16 v40; // r8
-  __int64 v41; // r8
-  __int64 v42; // rcx
-  unsigned int v43; // ebx
-  __int16 v44; // cx
-  __int64 v45; // r9
-  __int16 v46; // r8
-  __int64 v47; // rax
-  __int16 v48; // cx
-  __int64 v49; // rcx
-  __int64 v50; // r9
-  __int16 v51; // cx
-  unsigned __int16 v52; // dx
-  unsigned __int64 v53; // rax
-  __int16 v54; // r8
-  int v55; // r14d
-  int v56; // r8d
-  _WORD *v57; // r10
-  unsigned __int64 v58; // rdx
-  __int64 v59; // r9
-  unsigned __int64 v60; // xmm0_8
-  _WORD *v61; // r8
-  unsigned __int64 v62; // rcx
-  unsigned __int16 *v63; // rax
-  __int64 v64; // rdx
-  _CURDIR *v65; // rcx
-  __m128i v66; // xmm1
-  __int64 v67; // r13
-  __int64 v68; // rdx
-  __int64 v69; // r8
-  __int64 v70; // rdx
-  __int64 v71; // r8
-  _WORD *v72; // r14
-  int v73; // eax
-  __int64 v74; // r9
-  unsigned __int64 v75; // r10
-  _WORD *v76; // r11
-  int v77; // eax
-  unsigned __int16 *v78; // rax
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  __int16 v37; // ax
+  __int16 v38; // r8
+  __int64 v39; // r8
+  __int64 v40; // rcx
+  unsigned int v41; // ebx
+  __int16 v42; // cx
+  __int64 v43; // r9
+  __int16 v44; // r8
+  __int64 v45; // rax
+  __int16 v46; // cx
+  __int64 v47; // rcx
+  __int64 v48; // r9
+  __int16 v49; // cx
+  unsigned __int16 v50; // dx
+  unsigned __int64 v51; // rax
+  __int16 v52; // r8
+  int v53; // r14d
+  int v54; // r8d
+  _WORD *v55; // r10
+  unsigned __int64 v56; // rdx
+  __int64 v57; // r9
+  unsigned __int64 v58; // xmm0_8
+  _WORD *v59; // r8
+  unsigned __int64 v60; // rcx
+  unsigned __int16 *v61; // rax
+  _CURDIR *v62; // rcx
+  __m128i v63; // xmm1
+  __int64 v64; // r13
+  _WORD *v65; // r14
+  int v66; // eax
+  __int64 v67; // r9
+  unsigned __int64 v68; // r10
+  _WORD *v69; // r11
+  int v70; // eax
+  unsigned __int16 *v71; // rax
   _CURDIR *p_CurrentDirectory; // rbx
-  wchar_t v80; // r14
-  __int64 v81; // r11
-  size_t v82; // rax
-  NTSTATUS v83; // eax
-  __int16 v84; // cx
-  unsigned __int16 v85; // cx
-  unsigned __int64 v86; // rax
-  __m128i v87; // xmm0
-  unsigned __int16 *v88; // rax
-  __int64 v89; // rdx
-  _CURDIR *v90; // r11
-  int v91; // eax
-  _UNICODE_STRING *v92; // r11
+  wchar_t v73; // r14
+  __int64 v74; // r11
+  size_t v75; // rax
+  NTSTATUS v76; // eax
+  __int16 v77; // cx
+  unsigned __int16 v78; // cx
+  unsigned __int64 v79; // rax
+  __m128i v80; // xmm0
+  unsigned __int16 *v81; // rax
+  _CURDIR *v82; // r11
+  int v83; // eax
+  _UNICODE_STRING *v84; // r11
+  int v85; // eax
+  int v86; // r8d
+  __int16 v87; // dx
+  __int64 v88; // r11
+  wchar_t *v89; // rbx
+  unsigned __int64 v90; // r10
+  wchar_t *v91; // rcx
+  __int64 v92; // r9
   int v93; // eax
-  int v94; // r8d
-  __int16 v95; // dx
-  __int64 v96; // r11
-  wchar_t *v97; // rbx
-  unsigned __int64 v98; // r10
-  wchar_t *v99; // rcx
-  __int64 v100; // r9
-  int v101; // eax
   __int64 result; // rax
-  unsigned int v103; // edi
-  unsigned __int64 v104; // r12
-  unsigned int v105; // ebx
-  unsigned __int64 v106; // r14
-  int v107; // r11d
-  int v108; // eax
-  __int64 v109; // r9
-  _WORD *v110; // r10
-  __int16 v111; // r11
-  const wchar_t *v112; // rcx
-  int v113; // eax
-  unsigned __int16 v114; // r11
-  unsigned __int64 v115; // rdx
-  __int16 v116; // dx
-  __int16 v117; // dx
-  __int16 v118; // dx
-  char v119; // [rsp+30h] [rbp-1B8h]
-  bool v120; // [rsp+31h] [rbp-1B7h]
-  unsigned int v121; // [rsp+34h] [rbp-1B4h]
-  unsigned __int16 v122; // [rsp+44h] [rbp-1A4h]
-  __int64 v123; // [rsp+50h] [rbp-198h] BYREF
-  _WORD *v124; // [rsp+58h] [rbp-190h]
+  unsigned int v95; // edi
+  unsigned __int64 v96; // r12
+  unsigned int v97; // ebx
+  unsigned __int64 v98; // r14
+  int v99; // r11d
+  int v100; // eax
+  __int64 v101; // r9
+  _WORD *v102; // r10
+  __int16 v103; // r11
+  const wchar_t *v104; // rcx
+  int v105; // eax
+  unsigned __int16 v106; // r11
+  unsigned __int64 v107; // rdx
+  __int16 v108; // dx
+  __int16 v109; // dx
+  __int16 v110; // dx
+  char v111; // [rsp+30h] [rbp-1B8h]
+  bool v112; // [rsp+31h] [rbp-1B7h]
+  unsigned int v113; // [rsp+34h] [rbp-1B4h]
+  unsigned __int16 v114; // [rsp+44h] [rbp-1A4h]
+  __int64 v115; // [rsp+50h] [rbp-198h] BYREF
+  _WORD *v116; // [rsp+58h] [rbp-190h]
   PVOID BaseAddress; // [rsp+60h] [rbp-188h]
   _UNICODE_STRING DosPath; // [rsp+68h] [rbp-180h] BYREF
-  __int64 v127; // [rsp+78h] [rbp-170h]
+  __int64 v119; // [rsp+78h] [rbp-170h]
   unsigned int Size; // [rsp+80h] [rbp-168h]
   int Size_4; // [rsp+84h] [rbp-164h]
-  int v130; // [rsp+88h] [rbp-160h]
-  int v131; // [rsp+8Ch] [rbp-15Ch]
-  int v132; // [rsp+90h] [rbp-158h]
+  int v122; // [rsp+88h] [rbp-160h]
+  int v123; // [rsp+8Ch] [rbp-15Ch]
+  int v124; // [rsp+90h] [rbp-158h]
   ULONG_PTR ReturnLength; // [rsp+98h] [rbp-150h] BYREF
-  int v134; // [rsp+A0h] [rbp-148h]
-  int v135; // [rsp+A4h] [rbp-144h]
-  int v136; // [rsp+A8h] [rbp-140h]
-  int v137; // [rsp+ACh] [rbp-13Ch]
-  unsigned int v138; // [rsp+B0h] [rbp-138h]
-  unsigned __int64 v139; // [rsp+B8h] [rbp-130h]
-  unsigned __int64 v140; // [rsp+C0h] [rbp-128h]
-  unsigned __int64 v141; // [rsp+C8h] [rbp-120h]
-  _WORD *v142; // [rsp+D0h] [rbp-118h]
-  unsigned __int64 v143; // [rsp+D8h] [rbp-110h]
-  _WORD *v144; // [rsp+E0h] [rbp-108h]
-  unsigned __int64 v145; // [rsp+E8h] [rbp-100h]
-  _WORD *v146; // [rsp+F0h] [rbp-F8h]
-  unsigned __int64 v147; // [rsp+F8h] [rbp-F0h]
-  _QWORD *v148; // [rsp+100h] [rbp-E8h] BYREF
-  _WORD *v149; // [rsp+108h] [rbp-E0h]
-  unsigned __int64 v150; // [rsp+110h] [rbp-D8h]
-  unsigned __int64 v151; // [rsp+118h] [rbp-D0h]
-  __int64 v152; // [rsp+120h] [rbp-C8h]
-  wchar_t *v153; // [rsp+128h] [rbp-C0h]
-  wchar_t *v154; // [rsp+130h] [rbp-B8h]
-  unsigned __int64 v155; // [rsp+138h] [rbp-B0h]
-  __int64 v156; // [rsp+140h] [rbp-A8h]
-  __int64 v157; // [rsp+148h] [rbp-A0h]
-  _WORD *v158; // [rsp+150h] [rbp-98h]
-  _WORD *v159; // [rsp+158h] [rbp-90h]
-  __int64 v160; // [rsp+160h] [rbp-88h]
-  unsigned __int64 v161; // [rsp+168h] [rbp-80h]
-  __int64 v162; // [rsp+170h] [rbp-78h]
-  unsigned __int64 v163; // [rsp+178h] [rbp-70h]
-  _WORD *v164; // [rsp+180h] [rbp-68h]
-  _WORD *v165; // [rsp+188h] [rbp-60h]
-  __int16 v166; // [rsp+190h] [rbp-58h]
-  __int16 v167; // [rsp+192h] [rbp-56h]
+  int v126; // [rsp+A0h] [rbp-148h]
+  int v127; // [rsp+A4h] [rbp-144h]
+  int v128; // [rsp+A8h] [rbp-140h]
+  int v129; // [rsp+ACh] [rbp-13Ch]
+  unsigned int v130; // [rsp+B0h] [rbp-138h]
+  unsigned __int64 v131; // [rsp+B8h] [rbp-130h]
+  unsigned __int64 v132; // [rsp+C0h] [rbp-128h]
+  unsigned __int64 v133; // [rsp+C8h] [rbp-120h]
+  _WORD *v134; // [rsp+D0h] [rbp-118h]
+  unsigned __int64 v135; // [rsp+D8h] [rbp-110h]
+  _WORD *v136; // [rsp+E0h] [rbp-108h]
+  unsigned __int64 v137; // [rsp+E8h] [rbp-100h]
+  _WORD *v138; // [rsp+F0h] [rbp-F8h]
+  unsigned __int64 v139; // [rsp+F8h] [rbp-F0h]
+  _QWORD *v140; // [rsp+100h] [rbp-E8h] BYREF
+  _WORD *v141; // [rsp+108h] [rbp-E0h]
+  unsigned __int64 v142; // [rsp+110h] [rbp-D8h]
+  unsigned __int64 v143; // [rsp+118h] [rbp-D0h]
+  __int64 v144; // [rsp+120h] [rbp-C8h]
+  wchar_t *v145; // [rsp+128h] [rbp-C0h]
+  wchar_t *v146; // [rsp+130h] [rbp-B8h]
+  unsigned __int64 v147; // [rsp+138h] [rbp-B0h]
+  __int64 v148; // [rsp+140h] [rbp-A8h]
+  __int64 v149; // [rsp+148h] [rbp-A0h]
+  _WORD *v150; // [rsp+150h] [rbp-98h]
+  _WORD *v151; // [rsp+158h] [rbp-90h]
+  __int64 v152; // [rsp+160h] [rbp-88h]
+  unsigned __int64 v153; // [rsp+168h] [rbp-80h]
+  __int64 v154; // [rsp+170h] [rbp-78h]
+  unsigned __int64 v155; // [rsp+178h] [rbp-70h]
+  _WORD *v156; // [rsp+180h] [rbp-68h]
+  _WORD *v157; // [rsp+188h] [rbp-60h]
+  __int16 v158; // [rsp+190h] [rbp-58h]
+  __int16 v159; // [rsp+192h] [rbp-56h]
   wchar_t *p_String; // [rsp+198h] [rbp-50h]
   wchar_t String; // [rsp+1A0h] [rbp-48h] BYREF
-  _BYTE v170[6]; // [rsp+1A2h] [rbp-46h]
+  _BYTE v162[6]; // [rsp+1A2h] [rbp-46h]
 
-  v148 = a4;
+  v140 = a4;
   ReturnLength = a6;
   if ( a4 )
   {
@@ -222,7 +214,7 @@ __int64 __fastcall RtlGetFullPathName_Ustr(__m128i *a1, unsigned int a2, _WORD *
   {
     return 0LL;
   }
-  v137 = a1->m128i_u16[0];
+  v129 = a1->m128i_u16[0];
   v11 = v9 >> 1;
   v12 = v9 >> 1;
   if ( v9 >> 1 )
@@ -245,25 +237,25 @@ __int64 __fastcall RtlGetFullPathName_Ustr(__m128i *a1, unsigned int a2, _WORD *
   }
   v14 = v10[v11 - 1];
   v15 = v14 != 92 && v14 != 47;
-  v120 = v15;
+  v112 = v15;
   v16 = (unsigned int)v8 >> 1;
-  v121 = (unsigned int)v8 >> 1;
-  v163 = (unsigned int)v8;
+  v113 = (unsigned int)v8 >> 1;
+  v155 = (unsigned int)v8;
   memset_thunk_772440563353939046(a3, 0, v8);
-  v123 = 0LL;
+  v115 = 0LL;
   v17 = 2 * v16;
-  v122 = 2 * v16;
-  *(_DWORD *)((char *)&v123 + 2) = (unsigned __int16)(2 * v16);
-  v124 = a3;
+  v114 = 2 * v16;
+  *(_DWORD *)((char *)&v115 + 2) = (unsigned __int16)(2 * v16);
+  v116 = a3;
   IsDosDeviceName_Ustr = RtlpIsDosDeviceName_Ustr(a1);
   if ( IsDosDeviceName_Ustr )
   {
-    v103 = HIWORD(IsDosDeviceName_Ustr);
-    if ( !a5 || !v103 || (int)RtlpCheckDeviceName((const void **)a1, v103, a5) >= 0 && !*a5 )
+    v95 = HIWORD(IsDosDeviceName_Ustr);
+    if ( !a5 || !v95 || (int)RtlpCheckDeviceName((const void **)a1, v95, a5) >= 0 && !*a5 )
     {
-      v104 = (unsigned __int16)IsDosDeviceName_Ustr;
-      v105 = (unsigned __int16)IsDosDeviceName_Ustr + 8;
-      if ( v105 >= v17 )
+      v96 = (unsigned __int16)IsDosDeviceName_Ustr;
+      v97 = (unsigned __int16)IsDosDeviceName_Ustr + 8;
+      if ( v97 >= v17 )
       {
         result = 0LL;
         if ( (unsigned int)(unsigned __int16)IsDosDeviceName_Ustr + 10 <= 0xFFFF )
@@ -273,609 +265,605 @@ __int64 __fastcall RtlGetFullPathName_Ustr(__m128i *a1, unsigned int a2, _WORD *
       }
       else
       {
-        v106 = 0LL;
-        v107 = 0;
+        v98 = 0LL;
+        v99 = 0;
         if ( !a3 && v17 )
         {
-          v107 = -1073741811;
+          v99 = -1073741811;
         }
-        if ( v107 >= 0 )
+        if ( v99 >= 0 )
         {
-          v108 = RtlUnicodeStringValidateWorker_0(
-                   (unsigned __int16 *)&RtlpSlashSlashDot,
-                   v18,
-                   v19,
-                   (unsigned __int64)v17 >> 1);
-          if ( v108 < 0 )
+          v100 = RtlUnicodeStringValidateWorker_0((unsigned __int16 *)&RtlpSlashSlashDot);
+          if ( v100 < 0 )
           {
-            v112 = 0LL;
+            v104 = 0LL;
           }
           else
           {
-            v112 = L"\\\\.\\";
-            v106 = 4LL;
+            v104 = L"\\\\.\\";
+            v98 = 4LL;
           }
-          if ( v108 >= 0 && v109 )
+          if ( v100 >= 0 && v101 )
           {
             do
             {
-              if ( !v106 )
+              if ( !v98 )
               {
                 break;
               }
-              *v110++ = *v112++;
-              --v106;
-              ++v111;
-              --v109;
+              *v102++ = *v104++;
+              --v98;
+              ++v103;
+              --v101;
             }
-            while ( v109 );
+            while ( v101 );
           }
-          LOWORD(v123) = 2 * v111;
-          v106 = 0LL;
+          LOWORD(v115) = 2 * v103;
+          v98 = 0LL;
         }
-        v113 = RtlUnicodeStringValidateWorker((unsigned __int16 *)&v123);
-        if ( v113 < 0 )
+        v105 = RtlUnicodeStringValidateWorker((unsigned __int16 *)&v115);
+        if ( v105 < 0 )
         {
           a3 = 0LL;
-          v115 = 0LL;
+          v107 = 0LL;
         }
         else
         {
-          v115 = (unsigned __int64)v17 >> 1;
-          v106 = (unsigned __int64)v114 >> 1;
+          v107 = (unsigned __int64)v17 >> 1;
+          v98 = (unsigned __int64)v106 >> 1;
         }
-        if ( v113 >= 0 )
+        if ( v105 >= 0 )
         {
           RtlWideCharArrayCopyStringWorker(
-            &a3[v106],
-            v115 - v106,
-            &v148,
-            (_WORD *)(a1->m128i_i64[1] + 2 * ((unsigned __int64)v103 >> 1)),
-            v104 >> 1);
+            &a3[v98],
+            v107 - v98,
+            &v140,
+            (_WORD *)(a1->m128i_i64[1] + 2 * ((unsigned __int64)v95 >> 1)),
+            v96 >> 1);
         }
-        return v105;
+        return v97;
       }
       return result;
     }
     return 0LL;
   }
-  v138 = v121;
-  v21 = (_WORD *)a1->m128i_i64[1];
-  v22 = a1->m128i_i16[0];
-  if ( a1->m128i_i16[0] >= 2u && (*v21 == 92 || *v21 == 47) )
+  v130 = v113;
+  v19 = (_WORD *)a1->m128i_i64[1];
+  v20 = a1->m128i_i16[0];
+  if ( a1->m128i_i16[0] >= 2u && (*v19 == 92 || *v19 == 47) )
   {
-    if ( (unsigned __int16)v22 >= 4u && ((v116 = v21[1], v116 == 92) || v116 == 47) )
+    if ( (unsigned __int16)v20 >= 4u && ((v108 = v19[1], v108 == 92) || v108 == 47) )
     {
-      if ( (unsigned __int16)v22 >= 6u && ((v117 = v21[2], v117 == 46) || v117 == 63) )
+      if ( (unsigned __int16)v20 >= 6u && ((v109 = v19[2], v109 == 46) || v109 == 63) )
       {
-        if ( (unsigned __int16)v22 >= 8u && ((v118 = v21[3], v118 == 92) || v118 == 47) )
+        if ( (unsigned __int16)v20 >= 8u && ((v110 = v19[3], v110 == 92) || v110 == 47) )
         {
-          v25 = 6;
-          v26 = 5;
-          v27 = 3;
-          v24 = 2;
+          v23 = 6;
+          v24 = 5;
+          v25 = 3;
+          v22 = 2;
         }
         else
         {
-          v27 = 3;
-          v24 = 2;
-          if ( v22 == 6 )
+          v25 = 3;
+          v22 = 2;
+          if ( v20 == 6 )
           {
-            v25 = 7;
-            v26 = 6;
+            v23 = 7;
+            v24 = 6;
           }
           else
           {
-            v25 = 1;
-            v26 = 0;
+            v23 = 1;
+            v24 = 0;
           }
         }
       }
       else
       {
-        v25 = 1;
-        v26 = 0;
-        v27 = 3;
-        v24 = 2;
+        v23 = 1;
+        v24 = 0;
+        v25 = 3;
+        v22 = 2;
       }
     }
     else
     {
-      v25 = 4;
-      v27 = 3;
-      v26 = 3;
-      v24 = 2;
+      v23 = 4;
+      v25 = 3;
+      v24 = 3;
+      v22 = 2;
     }
   }
-  else if ( (unsigned __int16)v22 >= 4u && *v21 && v21[1] == 58 )
+  else if ( (unsigned __int16)v20 >= 4u && *v19 && v19[1] == 58 )
   {
-    if ( (unsigned __int16)v22 >= 6u && ((v23 = v21[2], v23 == 92) || v23 == 47) )
+    if ( (unsigned __int16)v20 >= 6u && ((v21 = v19[2], v21 == 92) || v21 == 47) )
     {
-      v24 = 2;
-      v25 = 2;
-      v26 = 1;
-      v27 = 3;
+      v22 = 2;
+      v23 = 2;
+      v24 = 1;
+      v25 = 3;
     }
     else
     {
-      v27 = 3;
       v25 = 3;
+      v23 = 3;
+      v22 = 2;
       v24 = 2;
-      v26 = 2;
     }
   }
   else
   {
-    v25 = 5;
-    v26 = 4;
-    v27 = 3;
-    v24 = 2;
+    v23 = 5;
+    v24 = 4;
+    v25 = 3;
+    v22 = 2;
   }
-  *(_DWORD *)a6 = v25;
+  *(_DWORD *)a6 = v23;
   DosPath = 0LL;
-  v28 = 0LL;
+  v26 = 0LL;
   BaseAddress = 0LL;
-  v29 = 0;
-  v119 = 0;
-  v30 = 0;
-  if ( v25 == 2 )
+  v27 = 0;
+  v111 = 0;
+  v28 = 0;
+  if ( v23 == 2 )
   {
-    LOWORD(v31) = DosPath.Length;
+    LOWORD(v29) = DosPath.Length;
 LABEL_29:
-    v32 = v123;
+    v30 = v115;
     goto LABEL_30;
   }
-  switch ( v26 )
+  switch ( v24 )
   {
     case 0:
-      v94 = 0;
+      v86 = 0;
       Size_4 = 0;
-      v30 = 2;
-      while ( v24 < v11 )
+      v28 = 2;
+      while ( v22 < v11 )
       {
-        v95 = *(_WORD *)(a1->m128i_i64[1] + 2LL * v24);
-        if ( v95 == 92 || v95 == 47 )
+        v87 = *(_WORD *)(a1->m128i_i64[1] + 2LL * v22);
+        if ( v87 == 92 || v87 == 47 )
         {
-          Size_4 = ++v94;
-          if ( v94 == 2 )
+          Size_4 = ++v86;
+          if ( v86 == 2 )
           {
             break;
           }
         }
-        v30 = ++v24;
+        v28 = ++v22;
       }
       DosPath.Buffer = (wchar_t *)a1->m128i_i64[1];
-      LOWORD(v31) = 2 * v24;
-      DosPath.Length = 2 * v24;
+      LOWORD(v29) = 2 * v22;
+      DosPath.Length = 2 * v22;
       DosPath.MaximumLength = a1->m128i_u16[1];
-      RtlUnicodeStringCopy((__int64)&v123, &DosPath.Length);
-      v27 = v24;
-      a3 = v124;
+      RtlUnicodeStringCopy((__int64)&v115, &DosPath.Length);
+      v25 = v22;
+      a3 = v116;
       goto LABEL_29;
     case 1:
-      v34 = 0;
-      v43 = v121;
+      v32 = 0;
+      v41 = v113;
       goto LABEL_210;
     case 2:
-      v78 = RtlpReferenceCurrentDirectory(0);
-      BaseAddress = v78;
-      v119 = 1;
-      if ( v78 )
+      v71 = RtlpReferenceCurrentDirectory(0);
+      BaseAddress = v71;
+      v111 = 1;
+      if ( v71 )
       {
-        p_CurrentDirectory = (_CURDIR *)(v78 + 12);
+        p_CurrentDirectory = (_CURDIR *)(v71 + 12);
       }
       else
       {
         p_CurrentDirectory = &NtCurrentPeb()->ProcessParameters->CurrentDirectory;
       }
-      v80 = NLS_UPCASE(qword_1801C3038, *(unsigned __int16 *)a1->m128i_i64[1]);
-      if ( (unsigned __int16)NLS_UPCASE(v81, *p_CurrentDirectory->DosPath.Buffer) == v80 )
+      v73 = NLS_UPCASE(qword_1801C3038, *(unsigned __int16 *)a1->m128i_i64[1]);
+      if ( (unsigned __int16)NLS_UPCASE(v74, *p_CurrentDirectory->DosPath.Buffer) == v73 )
       {
         DosPath = p_CurrentDirectory->DosPath;
-        v87 = (__m128i)DosPath;
-        RtlUnicodeStringCopy((__int64)&v123, &DosPath.Length);
-        LOWORD(v31) = _mm_cvtsi128_si32(v87);
-        a3 = v124;
-        v32 = v123;
+        v80 = (__m128i)DosPath;
+        RtlUnicodeStringCopy((__int64)&v115, &DosPath.Length);
+        LOWORD(v29) = _mm_cvtsi128_si32(v80);
+        a3 = v116;
+        v30 = v115;
 LABEL_159:
-        v30 = 2;
-        v27 = 3;
+        v28 = 2;
+        v25 = 3;
         goto LABEL_30;
       }
-      RtlpCheckRelativeDrive(v80);
+      RtlpCheckRelativeDrive(v73);
       String = 61;
-      *(_WORD *)v170 = v80;
-      *(_DWORD *)&v170[2] = 58;
+      *(_WORD *)v162 = v73;
+      *(_DWORD *)&v162[2] = 58;
       p_String = &String;
-      v82 = 2 * wcslen(&String);
-      v127 = v82;
-      if ( v82 >= 0xFFFE )
+      v75 = 2 * wcslen(&String);
+      v119 = v75;
+      if ( v75 >= 0xFFFE )
       {
-        LOWORD(v82) = -4;
-        v127 = 65532LL;
+        LOWORD(v75) = -4;
+        v119 = 65532LL;
       }
-      v166 = v82;
-      v167 = v82 + 2;
+      v158 = v75;
+      v159 = v75 + 2;
       ReturnLength = 0LL;
-      v83 = RtlQueryEnvironmentVariable(
+      v76 = RtlQueryEnvironmentVariable(
               0LL,
               &String,
-              (unsigned __int64)(unsigned __int16)v82 >> 1,
+              (unsigned __int64)(unsigned __int16)v75 >> 1,
               a3,
-              (unsigned __int64)v122 >> 1,
+              (unsigned __int64)v114 >> 1,
               &ReturnLength);
-      v132 = v83;
-      v84 = ReturnLength;
+      v124 = v76;
+      v77 = ReturnLength;
       if ( ReturnLength > 0x7FFF )
       {
-        v132 = -1073741801;
+        v124 = -1073741801;
       }
       else
       {
-        if ( v83 == STATUS_BUFFER_TOO_SMALL )
+        if ( v76 == STATUS_BUFFER_TOO_SMALL )
         {
-          v84 = ReturnLength - 1;
+          v77 = ReturnLength - 1;
         }
-        v85 = 2 * v84;
-        LOWORD(v123) = v85;
-        v32 = v85;
-        if ( v83 >= 0 )
+        v78 = 2 * v77;
+        LOWORD(v115) = v78;
+        v30 = v78;
+        if ( v76 >= 0 )
         {
-          v86 = (unsigned __int64)v85 >> 1;
-          if ( (unsigned int)v86 <= 3 || (unsigned int)v86 >= v121 )
+          v79 = (unsigned __int64)v78 >> 1;
+          if ( (unsigned int)v79 <= 3 || (unsigned int)v79 >= v113 )
           {
-            LOWORD(v31) = v85;
-            DosPath.Length = v85;
+            LOWORD(v29) = v78;
+            DosPath.Length = v78;
           }
           else
           {
-            a3[(unsigned int)v86] = 92;
-            v32 = v85 + 2;
-            LOWORD(v123) = v85 + 2;
-            LOWORD(v31) = v85 + 2;
-            DosPath.Length = v85 + 2;
+            a3[(unsigned int)v79] = 92;
+            v30 = v78 + 2;
+            LOWORD(v115) = v78 + 2;
+            LOWORD(v29) = v78 + 2;
+            DosPath.Length = v78 + 2;
           }
           goto LABEL_159;
         }
-        if ( v83 == STATUS_BUFFER_TOO_SMALL )
+        if ( v76 == STATUS_BUFFER_TOO_SMALL )
         {
-          v31 = v85 + 2;
-          if ( v31 > 0xFFFF )
+          v29 = v78 + 2;
+          if ( v29 > 0xFFFF )
           {
-            v34 = 0;
-            v43 = v121;
-            v29 = 1;
-            v28 = (HANDLE *)BaseAddress;
+            v32 = 0;
+            v41 = v113;
+            v27 = 1;
+            v26 = (HANDLE *)BaseAddress;
             goto LABEL_210;
           }
           goto LABEL_198;
         }
       }
-      LOWORD(v123) = 0;
-      String = v80;
-      *(_DWORD *)v170 = 6029370;
-      *(_WORD *)&v170[4] = 0;
-      v142 = 0LL;
-      v143 = 0LL;
-      if ( (int)RtlUnicodeStringValidateWorker((unsigned __int16 *)&v123) >= 0 )
+      LOWORD(v115) = 0;
+      String = v73;
+      *(_DWORD *)v162 = 6029370;
+      *(_WORD *)&v162[4] = 0;
+      v134 = 0LL;
+      v135 = 0LL;
+      if ( (int)RtlUnicodeStringValidateWorker((unsigned __int16 *)&v115) >= 0 )
       {
-        v97 = a3;
-        v142 = a3;
-        v98 = (unsigned __int64)v122 >> 1;
-        v143 = v98;
-        v156 = v96;
-        v99 = &String;
-        v154 = &String;
-        v155 = v98;
-        v153 = a3;
-        v135 = 0;
-        v157 = 0LL;
-        v100 = 0LL;
-        while ( v98 )
+        v89 = a3;
+        v134 = a3;
+        v90 = (unsigned __int64)v114 >> 1;
+        v135 = v90;
+        v148 = v88;
+        v91 = &String;
+        v146 = &String;
+        v147 = v90;
+        v145 = a3;
+        v127 = 0;
+        v149 = 0LL;
+        v92 = 0LL;
+        while ( v90 )
         {
-          if ( !v96 || !*v99 )
+          if ( !v88 || !*v91 )
           {
             goto LABEL_196;
           }
-          *v97++ = *v99;
-          v153 = v97;
-          v154 = ++v99;
-          v155 = --v98;
-          v156 = --v96;
-          v157 = ++v100;
+          *v89++ = *v91;
+          v145 = v89;
+          v146 = ++v91;
+          v147 = --v90;
+          v148 = --v88;
+          v149 = ++v92;
         }
-        if ( v96 )
+        if ( v88 )
         {
-          v101 = 0;
-          if ( *v99 )
+          v93 = 0;
+          if ( *v91 )
           {
-            v101 = -2147483643;
+            v93 = -2147483643;
           }
-          v135 = v101;
+          v127 = v93;
         }
 LABEL_196:
-        v32 = 2 * v100;
-        LOWORD(v123) = v32;
+        v30 = 2 * v92;
+        LOWORD(v115) = v30;
       }
-      LOWORD(v31) = 8;
+      LOWORD(v29) = 8;
 LABEL_198:
-      DosPath.Length = v31;
-      v30 = 2;
-      v27 = 3;
+      DosPath.Length = v29;
+      v28 = 2;
+      v25 = 3;
       goto LABEL_30;
     case 3:
-      v88 = RtlpReferenceCurrentDirectory(1);
-      BaseAddress = v88;
-      v119 = 1;
-      if ( v88 )
+      v81 = RtlpReferenceCurrentDirectory(1);
+      BaseAddress = v81;
+      v111 = 1;
+      if ( v81 )
       {
-        v90 = (_CURDIR *)(v88 + 12);
+        v82 = (_CURDIR *)(v81 + 12);
       }
       else
       {
-        v90 = &NtCurrentPeb()->ProcessParameters->CurrentDirectory;
+        v82 = &NtCurrentPeb()->ProcessParameters->CurrentDirectory;
       }
-      v91 = RtlpComputeBackupIndex(&v90->DosPath.Length, v89);
-      LODWORD(v127) = v91;
-      DosPath = *v92;
-      if ( v91 == 3 )
+      v83 = RtlpComputeBackupIndex(&v82->DosPath.Length);
+      LODWORD(v119) = v83;
+      DosPath = *v84;
+      if ( v83 == 3 )
       {
-        LOWORD(v31) = 4;
+        LOWORD(v29) = 4;
         DosPath.Length = 4;
       }
       else
       {
-        LOWORD(v31) = 2 * v91;
-        DosPath.Length = 2 * v91;
+        LOWORD(v29) = 2 * v83;
+        DosPath.Length = 2 * v83;
       }
-      RtlUnicodeStringCopy((__int64)&v123, &DosPath.Length);
-      a3 = v124;
-      v27 = v127;
+      RtlUnicodeStringCopy((__int64)&v115, &DosPath.Length);
+      a3 = v116;
+      v25 = v119;
       goto LABEL_29;
     case 4:
-      v63 = RtlpReferenceCurrentDirectory(0);
-      BaseAddress = v63;
-      v119 = 1;
-      if ( v63 )
+      v61 = RtlpReferenceCurrentDirectory(0);
+      BaseAddress = v61;
+      v111 = 1;
+      if ( v61 )
       {
-        v65 = (_CURDIR *)(v63 + 12);
-        *(_DWORD *)(a6 + 4) = *((_DWORD *)v63 + 10);
+        v62 = (_CURDIR *)(v61 + 12);
+        *(_DWORD *)(a6 + 4) = *((_DWORD *)v61 + 10);
       }
       else
       {
-        v65 = &NtCurrentPeb()->ProcessParameters->CurrentDirectory;
+        v62 = &NtCurrentPeb()->ProcessParameters->CurrentDirectory;
       }
-      v66 = (__m128i)v65->DosPath;
-      DosPath = v65->DosPath;
-      LODWORD(v127) = RtlpComputeBackupIndex(&v65->DosPath.Length, v64);
-      v67 = 0LL;
-      v144 = 0LL;
-      v145 = 0LL;
-      if ( (int)RtlUnicodeStringValidateWorker_0((unsigned __int16 *)&v123, v68, v69, 0LL) >= 0 )
+      v63 = (__m128i)v62->DosPath;
+      DosPath = v62->DosPath;
+      LODWORD(v119) = RtlpComputeBackupIndex(&v62->DosPath.Length);
+      v64 = 0LL;
+      v136 = 0LL;
+      v137 = 0LL;
+      if ( (int)RtlUnicodeStringValidateWorker_0((unsigned __int16 *)&v115) >= 0 )
       {
-        v72 = a3;
-        v144 = a3;
-        v145 = (unsigned __int64)v122 >> 1;
-        v146 = 0LL;
-        v147 = 0LL;
-        v73 = RtlUnicodeStringValidateWorker_0(&DosPath.Length, v70, v71, v145);
-        if ( v73 < 0 )
+        v65 = a3;
+        v136 = a3;
+        v137 = (unsigned __int64)v114 >> 1;
+        v138 = 0LL;
+        v139 = 0LL;
+        v66 = RtlUnicodeStringValidateWorker_0(&DosPath.Length);
+        if ( v66 < 0 )
         {
-          LOWORD(v31) = DosPath.Length;
+          LOWORD(v29) = DosPath.Length;
         }
         else
         {
-          v76 = (_WORD *)_mm_srli_si128(v66, 8).m128i_u64[0];
-          v146 = v76;
-          LOWORD(v31) = _mm_cvtsi128_si32(v66);
-          v75 = (unsigned __int64)(unsigned __int16)v31 >> 1;
-          v147 = v75;
+          v69 = (_WORD *)_mm_srli_si128(v63, 8).m128i_u64[0];
+          v138 = v69;
+          LOWORD(v29) = _mm_cvtsi128_si32(v63);
+          v68 = (unsigned __int64)(unsigned __int16)v29 >> 1;
+          v139 = v68;
         }
-        if ( v73 >= 0 )
+        if ( v66 >= 0 )
         {
-          v161 = v75;
-          v159 = v76;
-          v160 = v74;
-          v158 = a3;
-          v136 = 0;
-          v162 = 0LL;
-          while ( v74 )
+          v153 = v68;
+          v151 = v69;
+          v152 = v67;
+          v150 = a3;
+          v128 = 0;
+          v154 = 0LL;
+          while ( v67 )
           {
-            if ( !v75 )
+            if ( !v68 )
             {
               goto LABEL_143;
             }
-            *v72++ = *v76;
-            v158 = v72;
-            v159 = ++v76;
-            v160 = --v74;
-            v161 = --v75;
-            v162 = ++v67;
+            *v65++ = *v69;
+            v150 = v65;
+            v151 = ++v69;
+            v152 = --v67;
+            v153 = --v68;
+            v154 = ++v64;
           }
-          v93 = 0;
-          if ( v75 )
+          v85 = 0;
+          if ( v68 )
           {
-            v93 = -2147483643;
+            v85 = -2147483643;
           }
-          v136 = v93;
+          v128 = v85;
         }
 LABEL_143:
-        v32 = 2 * v67;
-        LOWORD(v123) = 2 * v67;
-        v27 = v127;
+        v30 = 2 * v64;
+        LOWORD(v115) = 2 * v64;
+        v25 = v119;
         goto LABEL_30;
       }
-      LOWORD(v31) = DosPath.Length;
-      v32 = v123;
-      v33 = v120;
+      LOWORD(v29) = DosPath.Length;
+      v30 = v115;
+      v31 = v112;
       goto LABEL_31;
     case 5:
     case 6:
-      LODWORD(v127) = 4;
-      v30 = 4;
+      LODWORD(v119) = 4;
+      v28 = 4;
       if ( v11 < 4 )
       {
-        v30 = v11;
+        v28 = v11;
       }
       DosPath = *(_UNICODE_STRING *)&RtlpSlashSlashDot;
-      v55 = 0;
-      v149 = 0LL;
-      v139 = 0LL;
-      v56 = 0;
-      v131 = 0;
-      v32 = v123;
-      if ( ((v122 | (unsigned __int16)v123) & 1) != 0 || (unsigned __int16)v123 > v122 || v122 == 0xFFFF )
+      v53 = 0;
+      v141 = 0LL;
+      v131 = 0LL;
+      v54 = 0;
+      v123 = 0;
+      v30 = v115;
+      if ( ((v114 | (unsigned __int16)v115) & 1) != 0 || (unsigned __int16)v115 > v114 || v114 == 0xFFFF )
       {
-        v131 = -1073741811;
+        v123 = -1073741811;
       }
       else
       {
-        if ( !a3 && ((_WORD)v123 || v122) )
+        if ( !a3 && ((_WORD)v115 || v114) )
         {
-          v56 = -1073741811;
-          v131 = -1073741811;
+          v54 = -1073741811;
+          v123 = -1073741811;
         }
-        if ( v56 >= 0 )
+        if ( v54 >= 0 )
         {
-          v57 = a3;
-          v149 = a3;
-          v58 = (unsigned __int64)v122 >> 1;
-          v139 = v58;
-          v59 = 0LL;
-          v140 = 0LL;
-          v141 = 0LL;
-          v130 = 0;
+          v55 = a3;
+          v141 = a3;
+          v56 = (unsigned __int64)v114 >> 1;
+          v131 = v56;
+          v57 = 0LL;
+          v132 = 0LL;
+          v133 = 0LL;
+          v122 = 0;
           if ( (_mm_cvtsi128_si32(*(__m128i *)&RtlpSlashSlashDot) & 1) != 0
-            || (LOWORD(v31) = RtlpSlashSlashDot, (RtlpSlashSlashDot & 0x10000) != 0) )
+            || (LOWORD(v29) = RtlpSlashSlashDot, (RtlpSlashSlashDot & 0x10000) != 0) )
           {
-            LOWORD(v31) = DosPath.Length;
+            LOWORD(v29) = DosPath.Length;
           }
           else if ( (unsigned __int16)RtlpSlashSlashDot <= WORD1(RtlpSlashSlashDot)
                  && WORD1(RtlpSlashSlashDot) != 0xFFFF )
           {
-            v60 = _mm_srli_si128(*(__m128i *)&RtlpSlashSlashDot, 8).m128i_u64[0];
-            if ( !v60 && (_DWORD)RtlpSlashSlashDot )
+            v58 = _mm_srli_si128(*(__m128i *)&RtlpSlashSlashDot, 8).m128i_u64[0];
+            if ( !v58 && (_DWORD)RtlpSlashSlashDot )
             {
-              v55 = -1073741811;
-              v130 = -1073741811;
+              v53 = -1073741811;
+              v122 = -1073741811;
             }
-            if ( v55 >= 0 )
+            if ( v53 >= 0 )
             {
-              v61 = (_WORD *)v60;
-              v140 = v60;
-              v62 = (unsigned __int64)(unsigned __int16)RtlpSlashSlashDot >> 1;
-              v141 = v62;
-              v151 = v62;
-              v165 = (_WORD *)v60;
-              v150 = (unsigned __int64)v122 >> 1;
-              v164 = a3;
-              v134 = 0;
-              v152 = 0LL;
-              while ( v58 )
+              v59 = (_WORD *)v58;
+              v132 = v58;
+              v60 = (unsigned __int64)(unsigned __int16)RtlpSlashSlashDot >> 1;
+              v133 = v60;
+              v143 = v60;
+              v157 = (_WORD *)v58;
+              v142 = (unsigned __int64)v114 >> 1;
+              v156 = a3;
+              v126 = 0;
+              v144 = 0LL;
+              while ( v56 )
               {
-                if ( !v62 )
+                if ( !v60 )
                 {
                   goto LABEL_128;
                 }
-                *v57++ = *v61;
-                v164 = v57;
-                v165 = ++v61;
-                v150 = --v58;
-                v151 = --v62;
-                v152 = ++v59;
+                *v55++ = *v59;
+                v156 = v55;
+                v157 = ++v59;
+                v142 = --v56;
+                v143 = --v60;
+                v144 = ++v57;
               }
-              v77 = 0;
-              if ( v62 )
+              v70 = 0;
+              if ( v60 )
               {
-                v77 = -2147483643;
+                v70 = -2147483643;
               }
-              v134 = v77;
+              v126 = v70;
             }
 LABEL_128:
-            v32 = 2 * v59;
-            LOWORD(v123) = v32;
+            v30 = 2 * v57;
+            LOWORD(v115) = v30;
             goto LABEL_129;
           }
-          v130 = -1073741811;
+          v122 = -1073741811;
           goto LABEL_128;
         }
       }
-      LOWORD(v31) = DosPath.Length;
+      LOWORD(v29) = DosPath.Length;
 LABEL_129:
-      if ( v32 >= 6u )
+      if ( v30 >= 6u )
       {
         a3[2] = *(_WORD *)(a1->m128i_i64[1] + 4);
       }
-      v27 = v127;
+      v25 = v119;
       if ( *(_DWORD *)ReturnLength == 7 )
       {
-        v33 = 0;
+        v31 = 0;
         goto LABEL_31;
       }
 LABEL_30:
-      v33 = v120;
+      v31 = v112;
 LABEL_31:
-      v34 = (unsigned __int16)v31;
-      v35 = v137 + (unsigned __int16)v31 - 2 * v30;
-      if ( v35 + 2 > v163 )
+      v32 = (unsigned __int16)v29;
+      v33 = v129 + (unsigned __int16)v29 - 2 * v28;
+      if ( v33 + 2 > v155 )
       {
         if ( v11 > 1 || *(_WORD *)a1->m128i_i64[1] != 46 )
         {
-          v34 = 0;
-          if ( (unsigned int)(v35 + 2) <= 0xFFFF )
+          v32 = 0;
+          if ( (unsigned int)(v33 + 2) <= 0xFFFF )
           {
-            v34 = v35 + 2;
+            v32 = v33 + 2;
           }
-          v43 = v121;
-          v29 = v119;
-          v28 = (HANDLE *)BaseAddress;
+          v41 = v113;
+          v27 = v111;
+          v26 = (HANDLE *)BaseAddress;
           goto LABEL_210;
         }
         if ( v11 != 1 )
         {
-          v34 = 0;
-          if ( (unsigned int)v35 <= 0xFFFF )
+          v32 = 0;
+          if ( (unsigned int)v33 <= 0xFFFF )
           {
-            v34 = v137 + (unsigned __int16)v31 - 2 * v30;
+            v32 = v129 + (unsigned __int16)v29 - 2 * v28;
           }
-          v43 = v121;
-          v29 = v119;
-          v28 = (HANDLE *)BaseAddress;
+          v41 = v113;
+          v27 = v111;
+          v26 = (HANDLE *)BaseAddress;
           goto LABEL_210;
         }
-        if ( (_WORD)v31 == 8 )
+        if ( (_WORD)v29 == 8 )
         {
-          if ( Size <= (unsigned __int16)v31 )
+          if ( Size <= (unsigned __int16)v29 )
           {
-            v34 = (unsigned __int16)v31 + 2;
-            v43 = v121;
-            v29 = v119;
-            v28 = (HANDLE *)BaseAddress;
+            v32 = (unsigned __int16)v29 + 2;
+            v41 = v113;
+            v27 = v111;
+            v26 = (HANDLE *)BaseAddress;
             goto LABEL_210;
           }
         }
         else
         {
-          if ( Size < (unsigned __int16)v31 )
+          if ( Size < (unsigned __int16)v29 )
           {
-            v43 = v121;
-            v29 = v119;
-            v28 = (HANDLE *)BaseAddress;
+            v41 = v113;
+            v27 = v111;
+            v26 = (HANDLE *)BaseAddress;
             goto LABEL_210;
           }
-          v52 = v32;
-          v53 = (unsigned __int64)v32 >> 1;
-          if ( (_DWORD)v53 && a3[(unsigned int)(v53 - 1)] == 92 )
+          v50 = v30;
+          v51 = (unsigned __int64)v30 >> 1;
+          if ( (_DWORD)v51 && a3[(unsigned int)(v51 - 1)] == 92 )
           {
-            v32 -= 2;
-            LOWORD(v123) = v52 - 2;
+            v30 -= 2;
+            LOWORD(v115) = v50 - 2;
           }
         }
       }
       for ( i = 0; ; ++i )
       {
-        v37 = v32 >> 1;
-        if ( i >= (unsigned int)v37 )
+        v35 = v30 >> 1;
+        if ( i >= (unsigned int)v35 )
         {
           break;
         }
@@ -884,156 +872,156 @@ LABEL_31:
           a3[i] = 92;
         }
       }
-      while ( v30 < v11 )
+      while ( v28 < v11 )
       {
-        v38 = a1->m128i_i64[1];
-        v39 = *(_WORD *)(v38 + 2LL * v30);
-        if ( v39 == 47 )
+        v36 = a1->m128i_i64[1];
+        v37 = *(_WORD *)(v36 + 2LL * v28);
+        if ( v37 == 47 )
         {
           goto LABEL_45;
         }
-        if ( v39 != 46 )
+        if ( v37 != 46 )
         {
-          if ( v39 != 92 )
+          if ( v37 != 92 )
           {
             goto LABEL_38;
           }
 LABEL_45:
-          if ( !(_DWORD)v37 || a3[(unsigned int)(v37 - 1)] != 92 )
+          if ( !(_DWORD)v35 || a3[(unsigned int)(v35 - 1)] != 92 )
           {
-            a3[v37] = 92;
-            v37 = (unsigned int)(v37 + 1);
+            a3[v35] = 92;
+            v35 = (unsigned int)(v35 + 1);
           }
           goto LABEL_44;
         }
-        v45 = v30 + 1;
-        if ( (_DWORD)v45 == v11 )
+        v43 = v28 + 1;
+        if ( (_DWORD)v43 == v11 )
         {
           goto LABEL_44;
         }
-        v46 = *(_WORD *)(v38 + 2 * v45);
-        if ( v46 == 92 || v46 == 47 )
+        v44 = *(_WORD *)(v36 + 2 * v43);
+        if ( v44 == 92 || v44 == 47 )
         {
           goto LABEL_89;
         }
-        if ( v46 == 46 )
+        if ( v44 == 46 )
         {
-          v47 = v30 + 2;
-          if ( (_DWORD)v47 == v11 || (v54 = *(_WORD *)(v38 + 2 * v47), v54 == 47) || v54 == 92 )
+          v45 = v28 + 2;
+          if ( (_DWORD)v45 == v11 || (v52 = *(_WORD *)(v36 + 2 * v45), v52 == 47) || v52 == 92 )
           {
-            while ( (unsigned int)v37 >= v27 )
+            while ( (unsigned int)v35 >= v25 )
             {
-              v48 = a3[v37];
-              a3[v37] = 0;
-              if ( v48 == 92 )
+              v46 = a3[v35];
+              a3[v35] = 0;
+              if ( v46 == 92 )
               {
-                while ( (unsigned int)v37 >= v27 )
+                while ( (unsigned int)v35 >= v25 )
                 {
-                  v51 = a3[v37];
-                  a3[v37] = 0;
-                  if ( v51 == 92 )
+                  v49 = a3[v35];
+                  a3[v35] = 0;
+                  if ( v49 == 92 )
                   {
-                    if ( (unsigned int)v37 >= v27 )
+                    if ( (unsigned int)v35 >= v25 )
                     {
                       goto LABEL_89;
                     }
                     goto LABEL_88;
                   }
-                  v37 = (unsigned int)(v37 - 1);
+                  v35 = (unsigned int)(v35 - 1);
                 }
                 break;
               }
-              v37 = (unsigned int)(v37 - 1);
+              v35 = (unsigned int)(v35 - 1);
             }
 LABEL_88:
-            v37 = (unsigned int)(v37 + 1);
+            v35 = (unsigned int)(v35 + 1);
 LABEL_89:
-            ++v30;
+            ++v28;
             goto LABEL_44;
           }
         }
 LABEL_38:
-        while ( v30 < v11 )
+        while ( v28 < v11 )
         {
-          v40 = *(_WORD *)(a1->m128i_i64[1] + 2LL * v30);
-          if ( v40 == 92 || v40 == 47 )
+          v38 = *(_WORD *)(a1->m128i_i64[1] + 2LL * v28);
+          if ( v38 == 92 || v38 == 47 )
           {
-            if ( v30 < v11 && (unsigned int)v37 >= 2 )
+            if ( v28 < v11 && (unsigned int)v35 >= 2 )
             {
-              v41 = (unsigned int)(v37 - 1);
-              if ( a3[v41] == 46 && a3[(unsigned int)(v37 - 2)] != 46 )
+              v39 = (unsigned int)(v35 - 1);
+              if ( a3[v39] == 46 && a3[(unsigned int)(v35 - 2)] != 46 )
               {
-                v37 = (unsigned int)v41;
+                v35 = (unsigned int)v39;
               }
             }
             break;
           }
-          a3[v37] = v40;
-          v37 = (unsigned int)(v37 + 1);
-          ++v30;
+          a3[v35] = v38;
+          v35 = (unsigned int)(v35 + 1);
+          ++v28;
         }
-        --v30;
+        --v28;
 LABEL_44:
-        ++v30;
+        ++v28;
       }
-      if ( v33 && (unsigned int)v37 > v27 )
+      if ( v31 && (unsigned int)v35 > v25 )
       {
-        v42 = (unsigned int)(v37 - 1);
-        if ( a3[v42] == 92 )
+        v40 = (unsigned int)(v35 - 1);
+        if ( a3[v40] == 92 )
         {
-          v37 = (unsigned int)v42;
+          v35 = (unsigned int)v40;
         }
       }
-      v43 = v121;
-      if ( (unsigned int)v37 < v121 )
+      v41 = v113;
+      if ( (unsigned int)v35 < v113 )
       {
-        a3[v37] = 0;
+        a3[v35] = 0;
       }
-      while ( (_DWORD)v37 )
+      while ( (_DWORD)v35 )
       {
-        v37 = (unsigned int)(v37 - 1);
-        v44 = a3[v37];
-        if ( v44 != 32 && v44 != 46 )
+        v35 = (unsigned int)(v35 - 1);
+        v42 = a3[v35];
+        if ( v42 != 32 && v42 != 46 )
         {
-          LODWORD(v37) = v37 + 1;
+          LODWORD(v35) = v35 + 1;
           break;
         }
-        a3[v37] = 0;
+        a3[v35] = 0;
       }
-      LOWORD(v123) = 2 * v37;
-      if ( v148 )
+      LOWORD(v115) = 2 * v35;
+      if ( v140 )
       {
-        LODWORD(v49) = v37;
+        LODWORD(v47) = v35;
         do
         {
-          v50 = (unsigned int)v49;
-          if ( !(_DWORD)v49 )
+          v48 = (unsigned int)v47;
+          if ( !(_DWORD)v47 )
           {
             break;
           }
-          v49 = (unsigned int)(v49 - 1);
+          v47 = (unsigned int)(v47 - 1);
         }
-        while ( a3[v49] != 92 );
-        if ( (unsigned int)v50 < v27 || (unsigned int)v50 >= (unsigned int)v37 )
+        while ( a3[v47] != 92 );
+        if ( (unsigned int)v48 < v25 || (unsigned int)v48 >= (unsigned int)v35 )
         {
-          *v148 = 0LL;
+          *v140 = 0LL;
         }
         else
         {
-          *v148 = &a3[v50];
+          *v140 = &a3[v48];
         }
       }
-      v34 = (unsigned __int16)(2 * v37);
-      v29 = v119;
-      v28 = (HANDLE *)BaseAddress;
+      v32 = (unsigned __int16)(2 * v35);
+      v27 = v111;
+      v26 = (HANDLE *)BaseAddress;
 LABEL_210:
-      if ( v29 )
+      if ( v27 )
       {
-        if ( v28 )
+        if ( v26 )
         {
-          if ( _InterlockedExchangeAdd((volatile signed __int32 *)v28, 0xFFFFFFFF) == 1 )
+          if ( _InterlockedExchangeAdd((volatile signed __int32 *)v26, 0xFFFFFFFF) == 1 )
           {
-            NtClose(v28[1]);
+            NtClose(v26[1]);
             RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, BaseAddress);
           }
         }
@@ -1042,10 +1030,10 @@ LABEL_210:
           RtlLeaveCriticalSection(&FastPebLock);
         }
       }
-      if ( v34 >= 2 * (unsigned __int64)v43 && v43 )
+      if ( v32 >= 2 * (unsigned __int64)v41 && v41 )
       {
         *a3 = 0;
       }
-      return v34;
+      return v32;
   }
 }

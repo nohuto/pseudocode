@@ -55,7 +55,7 @@ __int64 __fastcall MiSetReadOnlyOnSectionView(__int64 a1, __int64 a2, unsigned _
 
   v30 = 0LL;
   v5 = a2;
-  if ( MiVadPureReserve(a2, a2, a3, a1) )
+  if ( MiVadPureReserve(a2) )
   {
     return 3221225541LL;
   }

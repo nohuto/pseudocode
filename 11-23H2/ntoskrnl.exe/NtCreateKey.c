@@ -24,7 +24,7 @@ NTSTATUS NtCreateKey(
   __int64 v12[3]; // [rsp+40h] [rbp-18h] BYREF
 
   *(_OWORD *)v12 = 0LL;
-  CmpInitializeThreadInfo((__int64)v12, DesiredAccess, ObjectAttributes, DesiredAccess);
+  CmpInitializeThreadInfo((__int64)v12);
   CmCreateKey(v9, v8, v7, v8, (__m128i *)Class, CreateOptions, Disposition, 0LL);
   CmCleanupThreadInfo(v12);
   return v10;

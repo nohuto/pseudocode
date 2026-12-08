@@ -29,7 +29,6 @@ __int64 __fastcall MiInsertLargeVadMapping(
   unsigned __int64 ValidPte; // rbx
   __int64 result; // rax
   int v18; // eax
-  unsigned __int64 v19; // [rsp+60h] [rbp+8h] BYREF
 
   v10 = 0;
   Process = KeGetCurrentThread()->ApcState.Process;
@@ -52,17 +51,15 @@ __int64 __fastcall MiInsertLargeVadMapping(
     }
     v10 = 1;
   }
-  v19 = ValidPte;
   v18 = 0;
   if ( (unsigned __int64)a4 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)a4 <= 0xFFFFF6FB7DBED7F8uLL )
   {
-    v18 = MiSanitizeShadowPxe(0xFFFFF6FB7DBED7F8uLL, (__int64)&v19);
-    ValidPte = v19;
+    v18 = MiSanitizeShadowPxe();
   }
   *a4 = ValidPte;
   if ( v18 )
   {
-    MiWritePteShadow((__int64)a4, ValidPte);
+    MiWritePteShadow((__int64)a4);
   }
   if ( v10 )
   {

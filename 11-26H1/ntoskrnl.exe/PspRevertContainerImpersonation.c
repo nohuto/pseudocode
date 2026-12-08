@@ -329,7 +329,7 @@ __int64 __fastcall PspRevertContainerImpersonation(ULONG_PTR BugCheckParameter1)
 LABEL_105:
     if ( v32 < *(char *)(BugCheckParameter1 + 195) )
     {
-      KiSetPriorityThread(BugCheckParameter1, &v42, (unsigned __int64 *)(unsigned int)v32);
+      KiSetPriorityThread(BugCheckParameter1, &v42, v32);
     }
 LABEL_107:
     *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;

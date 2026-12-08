@@ -41,7 +41,7 @@
  *     MmAccessFault
  */
 
-__int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, unsigned int a3, char *a4)
+__int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, int a3, char *a4)
 {
   char v4; // si
   __int64 v5; // r12
@@ -88,30 +88,35 @@ __int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, unsi
   unsigned int *TransitionHeatBatch; // rbx
   __int64 v47; // rdx
   __int64 v48; // r8
-  __int64 v49; // [rsp+20h] [rbp-128h] BYREF
-  char v50; // [rsp+28h] [rbp-120h]
-  int v51; // [rsp+2Ch] [rbp-11Ch]
+  unsigned __int8 v49; // [rsp+20h] [rbp-128h] BYREF
+  char v50; // [rsp+21h] [rbp-127h]
+  int v51; // [rsp+24h] [rbp-124h]
+  int v52; // [rsp+28h] [rbp-120h]
+  int v53; // [rsp+2Ch] [rbp-11Ch]
   ULONG_PTR BugCheckParameter2; // [rsp+30h] [rbp-118h]
-  __int64 v53; // [rsp+38h] [rbp-110h]
-  __int64 v54; // [rsp+40h] [rbp-108h]
-  __int64 v55; // [rsp+48h] [rbp-100h]
-  __int64 v56; // [rsp+50h] [rbp-F8h]
-  __int64 v57; // [rsp+58h] [rbp-F0h]
-  char *v58; // [rsp+60h] [rbp-E8h]
-  __int128 v59; // [rsp+68h] [rbp-E0h] BYREF
-  _QWORD v60[16]; // [rsp+80h] [rbp-C8h] BYREF
+  __int64 v55; // [rsp+38h] [rbp-110h]
+  __int64 v56; // [rsp+40h] [rbp-108h]
+  __int64 v57; // [rsp+48h] [rbp-100h]
+  __int64 v58; // [rsp+50h] [rbp-F8h]
+  __int64 v59; // [rsp+58h] [rbp-F0h]
+  char *v60; // [rsp+60h] [rbp-E8h]
+  __int128 v61; // [rsp+68h] [rbp-E0h] BYREF
+  _QWORD v62[16]; // [rsp+80h] [rbp-C8h] BYREF
 
   v4 = 1;
   v5 = 0LL;
-  v58 = a4;
+  v60 = a4;
   v6 = 0LL;
-  v59 = 0LL;
+  v52 = a3;
+  v61 = 0LL;
+  v50 = 1;
   v7 = 0LL;
-  LOWORD(v49) = 273;
+  v53 = 0;
+  v49 = 17;
   v8 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v9 = (((a1 + a2 - 1) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v53 = MiSystemCacheVaControlArea(a1, (v8 >> 9) & 0x7FFFFFFFF8LL, 0LL, a3, v49, a3);
-  v55 = *((_QWORD *)qword_140E30108 + (*(_WORD *)(v53 + 60) & 0x3FF));
+  v55 = MiSystemCacheVaControlArea(a1);
+  v57 = *((_QWORD *)qword_140E30108 + (*(_WORD *)(v55 + 60) & 0x3FF));
   if ( v8 > v9 )
   {
     goto LABEL_2;
@@ -135,7 +140,7 @@ __int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, unsi
     }
     v15 = v6;
     v16 = *(_QWORD *)v8;
-    v57 = *(_QWORD *)v8 & 8LL;
+    v59 = *(_QWORD *)v8 & 8LL;
     if ( qword_140E2DD00 )
     {
       if ( (v13 & 0x10) != 0 )
@@ -160,7 +165,7 @@ __int64 __fastcall MmCheckCachedPageStates(unsigned __int64 a1, __int64 a2, unsi
 LABEL_20:
       if ( v18 != v17 && (_DWORD)v5 )
       {
-        MiMakeSystemCacheRangeValid(v8 - 8LL * (unsigned int)v5, (__int64)v60, v5);
+        MiMakeSystemCacheRangeValid(v8 - 8LL * (unsigned int)v5, (__int64)v62, v5);
         v5 = 0LL;
       }
       v19 = *(_QWORD *)v6;
@@ -173,20 +178,20 @@ LABEL_59:
         {
           v31 = v19 & ~qword_140E2DD00;
         }
-        v56 = v31 >> 16;
-        if ( (*(_BYTE *)(v53 + 62) & 0xC) != 0
-          || (v50 & 1) == 0
-          || (MiInitializePageColorBase(0LL, 3, (*(_DWORD *)(v53 + 56) >> 20) & 0x7F, (__int64)&v59),
-              v32 = _InterlockedExchangeAdd((volatile signed __int32 *)v59, 1u),
+        v58 = v31 >> 16;
+        if ( (*(_BYTE *)(v55 + 62) & 0xC) != 0
+          || (v52 & 1) == 0
+          || (MiInitializePageColorBase(0LL, 3, (*(_DWORD *)(v55 + 56) >> 20) & 0x7F, (__int64)&v61),
+              v32 = _InterlockedExchangeAdd((volatile signed __int32 *)v61, 1u),
               Page = MiGetPage(
-                       v55,
-                       DWORD2(v59) ^ (unsigned int)(unsigned __int8)(BYTE8(v59) ^ (v32
-                                                                                 % dword_140E2DD40[(*((_QWORD *)&v59 + 1) >> 16) & 3LL])),
+                       v57,
+                       DWORD2(v61) ^ (unsigned int)(unsigned __int8)(BYTE8(v61) ^ (v32
+                                                                                 % dword_140E2DD40[(*((_QWORD *)&v61 + 1) >> 16) & 3LL])),
                        (unsigned int)(v7 != 0) + 16),
               BugCheckParameter2 = Page,
               Page == -1LL) )
         {
-          if ( (v50 & 2) == 0 )
+          if ( (v52 & 2) == 0 )
           {
             if ( v7 )
             {
@@ -210,35 +215,35 @@ LABEL_59:
             v43 = MmAccessFault(0LL, (__int64)(v8 << 25) >> 16);
             if ( v43 < 0 )
             {
-              v45 = v51;
-              if ( v51 >= 0 )
+              v45 = v53;
+              if ( v53 >= 0 )
               {
                 v45 = v43;
               }
-              v51 = v45;
+              v53 = v45;
             }
             LODWORD(CurrentThread[1].WaitListEntry.Flink) = v41 >> 1;
             BYTE4(CurrentThread[1].Queue) = v41 & 1;
           }
-          BYTE1(v49) = 0;
+          v50 = 0;
           goto LABEL_7;
         }
         v34 = 48 * Page - 0x220000000000LL;
-        HIDWORD(v49) = MiProtectionToCacheAttribute((v19 >> 5) & 0x1F);
-        if ( MiPfnZeroingNeeded(v34, SHIDWORD(v49)) )
+        v51 = MiProtectionToCacheAttribute((v19 >> 5) & 0x1F);
+        if ( MiPfnZeroingNeeded(v34, v51) )
         {
           if ( v7 )
           {
             MiUnlockProtoPoolPage(v7, v49);
           }
-          MiZeroPhysicalPage(0LL, BugCheckParameter2, 0, SHIDWORD(v49));
+          MiZeroPhysicalPage(0LL, BugCheckParameter2, 0, v51);
           *(_QWORD *)(v34 + 16) &= 0xFFFFFFFFFFFFFC1FuLL;
         }
         else if ( v7 )
         {
           goto LABEL_67;
         }
-        v44 = MiLockProtoPoolPageForce(v6, (unsigned __int8 *)&v49);
+        v44 = MiLockProtoPoolPageForce(v6, &v49);
         v19 = *(_QWORD *)v6;
         v7 = v44;
         if ( (*(_QWORD *)v6 & 1) != 0 || (v19 & 0x800) != 0 && (v19 & 0x400) == 0 )
@@ -247,15 +252,15 @@ LABEL_59:
           MiReleaseFreshPageAtDpc(v34);
           if ( KiIrqlFlags )
           {
-            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)v49);
+            KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v49);
           }
-          __writecr8((unsigned __int8)v49);
+          __writecr8(v49);
           v7 = 0LL;
           v6 = 0LL;
           goto LABEL_10;
         }
 LABEL_67:
-        MiReferenceControlAreaPfn(v53, v56, 1u);
+        MiReferenceControlAreaPfn(v55, v58, 1u);
         v35 = (v19 >> 5) & 0x1F;
         MiInitializePfn(v34, v6, (unsigned int)v35, 18LL);
         ValidPte = MiMakeValidPte(v8, BugCheckParameter2, (unsigned int)v35 | 0x20000000);
@@ -266,20 +271,20 @@ LABEL_67:
         }
         *(_QWORD *)v6 = v19;
 LABEL_72:
-        if ( v57 )
+        if ( v59 )
         {
           v19 = MiMakeValidPte(v8, (v19 >> 12) & 0xFFFFFFFFFFLL, 536870913);
         }
-        else if ( (v50 & 4) != 0 && (v19 & 0x42) == 0 && (v19 & 0x800) != 0 )
+        else if ( (v52 & 4) != 0 && (v19 & 0x42) == 0 && (v19 & 0x800) != 0 )
         {
           v19 |= 0x42uLL;
         }
         v14 = v19 & 0xFFFFFFFFFFFFFEFBuLL | ((unsigned __int64)(word_140E2EF04 & 1) << 8);
         goto LABEL_8;
       }
-      v7 = MiLockProtoPoolPageForce(v6, (unsigned __int8 *)&v49);
+      v7 = MiLockProtoPoolPageForce(v6, &v49);
     }
-    v54 = 0LL;
+    v56 = 0LL;
     v19 = *(_QWORD *)v6;
     if ( (*(_QWORD *)v6 & 1) == 0 && (*(_QWORD *)v6 & 0xC00LL) != 0x800 )
     {
@@ -418,11 +423,11 @@ LABEL_39:
         BugCheckParameter2 = *(_QWORD *)(v23 + 8) | 0x8000000000000000uLL;
         v26 = *(_DWORD *)(v23 + 32);
         LOWORD(v26) = v26 + 1;
-        HIDWORD(v49) = v26;
+        v51 = v26;
         *(_DWORD *)(v23 + 32) = v26;
-        HIDWORD(v49) = *(_DWORD *)(v23 + 32);
-        BYTE6(v49) = BYTE6(v49) & 0xF8 | 6;
-        *(_DWORD *)(v23 + 32) = HIDWORD(v49);
+        v51 = *(_DWORD *)(v23 + 32);
+        BYTE2(v51) = BYTE2(v51) & 0xF8 | 6;
+        *(_DWORD *)(v23 + 32) = v51;
         v27 = (*(_DWORD *)(v23 + 16) >> 5) & 7;
         v28 = (unsigned __int8)BYTE2(*(_DWORD *)(v23 + 32)) >> 6;
         if ( v28 != 1 )
@@ -460,7 +465,7 @@ LABEL_8:
     v8 += 8LL;
     if ( (_DWORD)v5 || v14 )
     {
-      v60[v5] = v14;
+      v62[v5] = v14;
       v5 = (unsigned int)(v5 + 1);
       if ( (_DWORD)v5 == 16 )
       {
@@ -469,12 +474,12 @@ LABEL_8:
           MiUnlockProtoPoolPage(v7, v49);
           v7 = 0LL;
         }
-        MiMakeSystemCacheRangeValid(v8 - 128, (__int64)v60, 0x10u);
+        MiMakeSystemCacheRangeValid(v8 - 128, (__int64)v62, 0x10u);
         v5 = 0LL;
       }
     }
 LABEL_10:
-    v11 = v50;
+    v11 = v52;
   }
   while ( v8 <= v9 );
   if ( v7 )
@@ -483,15 +488,15 @@ LABEL_10:
   }
   if ( (_DWORD)v5 )
   {
-    MiMakeSystemCacheRangeValid(v8 - 8LL * (unsigned int)v5, (__int64)v60, v5);
+    MiMakeSystemCacheRangeValid(v8 - 8LL * (unsigned int)v5, (__int64)v62, v5);
   }
-  v4 = BYTE1(v49);
-  v10 = v51;
+  v4 = v50;
+  v10 = v53;
 LABEL_2:
   result = v10;
-  if ( v58 )
+  if ( v60 )
   {
-    *v58 = v4;
+    *v60 = v4;
   }
   return result;
 }

@@ -18,7 +18,7 @@ int __fastcall ImmersiveIconsLoggingTelemetry::LoadIconW::ImmersiveIcons_MrtCont
   __int64 v8; // r9
   int v9; // r8d
   const GUID *v10; // r8
-  const WCHAR *v12[3]; // [rsp+40h] [rbp-18h] BYREF
+  const WCHAR *v12; // [rsp+40h] [rbp-18h] BYREF
   const WCHAR *v13; // [rsp+60h] [rbp+8h] BYREF
   __int64 v14; // [rsp+68h] [rbp+10h] BYREF
   __int64 v15; // [rsp+70h] [rbp+18h] BYREF
@@ -28,7 +28,7 @@ int __fastcall ImmersiveIconsLoggingTelemetry::LoadIconW::ImmersiveIcons_MrtCont
   v7 = ImmersiveIconsLogging::Provider(a1);
   if ( *(_DWORD *)v7 > 5u )
   {
-    v12[0] = L"lightunplated";
+    v12 = L"lightunplated";
     v9 = *a5;
     LODWORD(v14) = *a4;
     LODWORD(v15) = v9;
@@ -39,13 +39,10 @@ int __fastcall ImmersiveIconsLoggingTelemetry::LoadIconW::ImmersiveIcons_MrtCont
                     byte_1804878CC,
                     v10,
                     v8,
-                    v12,
+                    &v12,
                     &v13,
                     (__int64)&v14,
-                    (__int64)&v15,
-                    (__int64)L"lightunplated",
-                    (__int64)v12[1],
-                    (__int64)v12[2]);
+                    (__int64)&v15);
   }
   return (int)v7;
 }

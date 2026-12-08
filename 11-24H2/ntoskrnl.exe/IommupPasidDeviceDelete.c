@@ -31,7 +31,7 @@ __int64 __fastcall IommupPasidDeviceDelete(__int64 a1)
     return 3221227272LL;
   }
   v4 = (unsigned __int64 *)(*(_QWORD *)(a1 + 16) + 376LL);
-  v5 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)v4, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

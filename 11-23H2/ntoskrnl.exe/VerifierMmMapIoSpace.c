@@ -55,7 +55,7 @@ PVOID __fastcall VerifierMmMapIoSpace(ULONG_PTR BugCheckParameter3, ULONG_PTR a2
   {
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetAddToCounter(retaddr, 216LL, 0xE0u, a2);
+      ViTargetAddToCounter(retaddr, 0xD8u, 0xE0u, a2);
     }
   }
   return v9;

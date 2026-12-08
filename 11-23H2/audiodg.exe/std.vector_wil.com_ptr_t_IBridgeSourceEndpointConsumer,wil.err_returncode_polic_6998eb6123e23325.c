@@ -19,7 +19,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IBridgeSourceEndpointConsumer,wil
   unsigned __int64 v7; // rbx
   unsigned __int64 v8; // r15
   unsigned __int64 v9; // rcx
-  __int64 v10; // rdx
+  unsigned __int64 v10; // rdx
   __int64 size_of; // rax
   __int64 *v12; // rax
   __int64 v13; // rdi
@@ -50,7 +50,7 @@ __int64 *__fastcall std::vector<wil::com_ptr_t<IBridgeSourceEndpointConsumer,wil
       v7 = v6 + 1;
     }
   }
-  size_of = std::_Get_size_of_n<8>(v7, v10);
+  size_of = std::_Get_size_of_n<8>(v7);
   v12 = (__int64 *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
   v13 = (__int64)v12;
   v20 = v12;

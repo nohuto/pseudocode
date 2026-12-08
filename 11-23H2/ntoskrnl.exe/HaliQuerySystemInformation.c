@@ -36,21 +36,20 @@ __int64 __fastcall HaliQuerySystemInformation(int a1, unsigned int a2, LARGE_INT
 {
   __int64 v8; // rdx
   __int64 v9; // r8
-  __int64 v10; // r9
   unsigned int PerDeviceMsiLimitInformation; // ebx
-  unsigned int v12; // edi
-  __int64 (__fastcall ****v13)(); // r15
+  unsigned int v11; // edi
+  __int64 (__fastcall ****v12)(); // r15
   unsigned int PlatformTimerInformation; // eax
+  int v15; // edi
   int v16; // edi
   int v17; // edi
   int v18; // edi
   int v19; // edi
   int v20; // edi
   int v21; // edi
-  int v22; // edi
-  int v24; // edi
+  int v23; // edi
   int WatchdogType; // eax
-  bool v26; // cc
+  bool v25; // cc
   int Src[64]; // [rsp+20h] [rbp-E0h] BYREF
 
   memset(Src, 0, sizeof(Src));
@@ -66,16 +65,16 @@ __int64 __fastcall HaliQuerySystemInformation(int a1, unsigned int a2, LARGE_INT
       switch ( a1 )
       {
         case '-':
-          v12 = 8;
+          v11 = 8;
           if ( a2 == 8 )
           {
-            v13 = (__int64 (__fastcall ****)())Src;
+            v12 = (__int64 (__fastcall ****)())Src;
             *(_QWORD *)Src = HalpHvQueryHyperlaunchEntrypoint();
             goto LABEL_12;
           }
           return (unsigned int)-1073741820;
         case '.':
-          v24 = 4;
+          v23 = 4;
           if ( a2 < 4 )
           {
             return (unsigned int)-1073741820;
@@ -83,9 +82,9 @@ __int64 __fastcall HaliQuerySystemInformation(int a1, unsigned int a2, LARGE_INT
           WatchdogType = HalpTimerQueryWatchdogType(a3);
           break;
         case '/':
-          return (unsigned int)HalpDmaGetRemappingInformation(a2, a4, (__int64)a3);
+          return (unsigned int)HalpDmaGetRemappingInformation(a2, a4);
         case '1':
-          v24 = 8;
+          v23 = 8;
           if ( a2 != 8 )
           {
             return (unsigned int)-1073741820;
@@ -116,32 +115,32 @@ __int64 __fastcall HaliQuerySystemInformation(int a1, unsigned int a2, LARGE_INT
     {
       return (unsigned int)HalpQueryProfileInformation(a1, a2, (int *)a3, (unsigned int *)a4);
     }
-    v16 = a1 - 33;
-    if ( !v16 )
+    v15 = a1 - 33;
+    if ( !v15 )
     {
       return (unsigned int)HalpQueryDebuggerInformation(a3, a2, (unsigned int *)a4);
     }
-    v17 = v16 - 1;
-    if ( v17 )
+    v16 = v15 - 1;
+    if ( v16 )
     {
-      v18 = v17 - 1;
-      if ( v18 )
+      v17 = v16 - 1;
+      if ( v17 )
       {
-        v19 = v18 - 1;
-        if ( !v19 )
+        v18 = v17 - 1;
+        if ( !v18 )
         {
           return (unsigned int)HalpChannelPowerRequest((__int64)a3, a2, a4);
         }
-        v20 = v19 - 1;
-        if ( v20 )
+        v19 = v18 - 1;
+        if ( v19 )
         {
-          v21 = v20 - 2;
-          if ( !v21 )
+          v20 = v19 - 2;
+          if ( !v20 )
           {
             return (unsigned int)HalpInterruptQueryControllerInfo(a2, a3, a4);
           }
-          v22 = v21 - 1;
-          if ( !v22 )
+          v21 = v20 - 1;
+          if ( !v21 )
           {
             if ( a2 < 0x10 )
             {
@@ -154,11 +153,11 @@ __int64 __fastcall HaliQuerySystemInformation(int a1, unsigned int a2, LARGE_INT
             }
             return PerDeviceMsiLimitInformation;
           }
-          if ( v22 != 3 )
+          if ( v21 != 3 )
           {
             return (unsigned int)-1073741496;
           }
-          v24 = 4;
+          v23 = 4;
           if ( (HalpPlatformFlags & 4) != 0 )
           {
             return (unsigned int)-1073741637;
@@ -176,41 +175,41 @@ LABEL_55:
           }
           goto LABEL_56;
         }
-        v13 = &off_14000A3C0;
+        v12 = &off_14000A3C0;
         if ( a2 < 0x10 )
         {
-          v13 = 0LL;
+          v12 = 0LL;
         }
-        v12 = a2 < 0x10 ? 0 : 0x10;
+        v11 = a2 < 0x10 ? 0 : 0x10;
         PerDeviceMsiLimitInformation = a2 < 0x10 ? 0xC0000004 : 0;
 LABEL_71:
-        if ( !v12 )
+        if ( !v11 )
         {
           return PerDeviceMsiLimitInformation;
         }
         goto LABEL_34;
       }
-      v13 = (__int64 (__fastcall ****)())HalpFwS3PerformanceTable;
+      v12 = (__int64 (__fastcall ****)())HalpFwS3PerformanceTable;
       if ( !HalpFwS3PerformanceTable )
       {
         return (unsigned int)-1073741822;
       }
-      v12 = *(_DWORD *)(HalpFwS3PerformanceTable + 4);
-      v26 = v12 <= HalpFwS3PerformanceTableMaximumLength;
+      v11 = *(_DWORD *)(HalpFwS3PerformanceTable + 4);
+      v25 = v11 <= HalpFwS3PerformanceTableMaximumLength;
     }
     else
     {
-      v13 = (__int64 (__fastcall ****)())HalpFwBootPerformanceTable;
+      v12 = (__int64 (__fastcall ****)())HalpFwBootPerformanceTable;
       if ( !HalpFwBootPerformanceTable )
       {
         return (unsigned int)-1073741822;
       }
-      v12 = *(_DWORD *)(HalpFwBootPerformanceTable + 4);
-      v26 = v12 <= HalpFwBootPerformanceTableMaximumLength;
+      v11 = *(_DWORD *)(HalpFwBootPerformanceTable + 4);
+      v25 = v11 <= HalpFwBootPerformanceTableMaximumLength;
     }
-    if ( v26 )
+    if ( v25 )
     {
-      if ( a2 < v12 )
+      if ( a2 < v11 )
       {
         goto LABEL_61;
       }
@@ -235,8 +234,8 @@ LABEL_71:
         case 8:
           return (unsigned int)-1073741496;
         case 9:
-          v13 = (__int64 (__fastcall ****)())Src;
-          v12 = 4;
+          v12 = (__int64 (__fastcall ****)())Src;
+          v11 = 4;
           Src[0] = HalpGetDisplayBiosInformation();
           goto LABEL_34;
         case 11:
@@ -247,7 +246,7 @@ LABEL_71:
           PerDeviceMsiLimitInformation = -1073741496;
           if ( HalpNumaConfig )
           {
-            PerDeviceMsiLimitInformation = HalpGetAcpiStaticNumaTopology((__int64)a3, v8, v9, v10);
+            PerDeviceMsiLimitInformation = HalpGetAcpiStaticNumaTopology((__int64)a3);
             if ( (PerDeviceMsiLimitInformation & 0x80000000) == 0 )
             {
               *a4 = 64;
@@ -255,14 +254,14 @@ LABEL_71:
           }
           return PerDeviceMsiLimitInformation;
         case 12:
-          v13 = (__int64 (__fastcall ****)())Src;
+          v12 = (__int64 (__fastcall ****)())Src;
           Src[0] = a3->LowPart;
-          v12 = 144;
+          v11 = 144;
           PerDeviceMsiLimitInformation = xHalAllocatePmcCounterSet();
 LABEL_34:
-          if ( a2 < v12 )
+          if ( a2 < v11 )
           {
-            v12 = a2;
+            v11 = a2;
           }
           goto LABEL_12;
         case 13:
@@ -272,24 +271,24 @@ LABEL_34:
       {
         return (unsigned int)-1073741496;
       }
-      v12 = 456;
+      v11 = 456;
       if ( a2 >= 0x1C8 )
       {
-        v13 = (__int64 (__fastcall ****)())&BadIOAddrList;
+        v12 = (__int64 (__fastcall ****)())&BadIOAddrList;
         goto LABEL_12;
       }
 LABEL_61:
-      *a4 = v12;
+      *a4 = v11;
       return (unsigned int)-1073741820;
     }
-    v24 = 8;
+    v23 = 8;
     if ( a2 != 8 )
     {
       return (unsigned int)-1073741820;
     }
     a3->QuadPart = HalpDpQueryMaxHotPlugMemoryAddress();
 LABEL_56:
-    *a4 = v24;
+    *a4 = v23;
     return PerDeviceMsiLimitInformation;
   }
   switch ( a1 )
@@ -299,42 +298,42 @@ LABEL_56:
     case 23:
       return (unsigned int)HalpGetProcessorBrandString(a2, (__int64)a3, a4);
     case 25:
-      v12 = 12;
+      v11 = 12;
       if ( a2 >= 0xC )
       {
-        v13 = (__int64 (__fastcall ****)())Src;
+        v12 = (__int64 (__fastcall ****)())Src;
         PlatformTimerInformation = HalpGetPlatformTimerInformation(Src);
 LABEL_11:
         PerDeviceMsiLimitInformation = PlatformTimerInformation;
 LABEL_12:
-        *a4 = v12;
-        memmove(a3, v13, v12);
+        *a4 = v11;
+        memmove(a3, v12, v11);
         return PerDeviceMsiLimitInformation;
       }
       return (unsigned int)-1073741820;
     case 26:
-      v12 = 8;
+      v11 = 8;
       if ( a2 >= 8 )
       {
-        v13 = (__int64 (__fastcall ****)())Src;
+        v12 = (__int64 (__fastcall ****)())Src;
         PlatformTimerInformation = HalpAuditQueryResults(Src);
         goto LABEL_11;
       }
       return (unsigned int)-1073741820;
     case 27:
-      v12 = 12;
+      v11 = 12;
       if ( a2 >= 0xC )
       {
-        v13 = (__int64 (__fastcall ****)())Src;
+        v12 = (__int64 (__fastcall ****)())Src;
         PlatformTimerInformation = HalpInterruptGetIrtInfo(Src);
         goto LABEL_11;
       }
       return (unsigned int)-1073741820;
     case 28:
-      v12 = 56;
+      v11 = 56;
       if ( a2 >= 0x38 )
       {
-        v13 = (__int64 (__fastcall ****)())Src;
+        v12 = (__int64 (__fastcall ****)())Src;
         PlatformTimerInformation = HalpQuerySecondaryInterruptInformation((__int64)Src);
         goto LABEL_11;
       }

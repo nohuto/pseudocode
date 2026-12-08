@@ -82,7 +82,7 @@ char __fastcall CLauncherDismiss::_WindowEnumCallback(__int64 a1, __int64 a2, ch
                     PVLTarget,
                     v36,
                     0LL,
-                    0xFFFFFFFF,
+                    -1,
                     1,
                     &v35);
             v10 = v25;
@@ -180,7 +180,7 @@ LABEL_23:
                   v21,
                   0LL,
                   0LL,
-                  0xFFFFFFFF,
+                  -1,
                   1,
                   &v35);
           v10 = v22;

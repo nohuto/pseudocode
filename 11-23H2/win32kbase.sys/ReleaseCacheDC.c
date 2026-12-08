@@ -43,8 +43,6 @@ __int64 __fastcall ReleaseCacheDC(__int64 a1, int a2)
   _ERESOURCE *v22; // rcx
   _ERESOURCE *v23; // rcx
   _ERESOURCE *v24; // rcx
-  int v26; // eax
-  __int64 v27; // rcx
 
   v4 = *(__int64 **)(SGDGetSessionState(a1) + 24);
   if ( v4[10] )
@@ -70,8 +68,8 @@ __int64 __fastcall ReleaseCacheDC(__int64 a1, int a2)
   v9 = (__int64 *)*((_QWORD *)gpDispInfo + 3);
   if ( !v9 )
   {
-LABEL_69:
-    GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+LABEL_68:
+    GreUnlockVisRgn();
     UserSetLastError(1425);
     return 2LL;
   }
@@ -86,26 +84,24 @@ LABEL_69:
     v9 = (__int64 *)*v9;
     if ( !v9 )
     {
-      goto LABEL_69;
+      goto LABEL_68;
     }
   }
   v11 = *((_DWORD *)v9 + 16);
   if ( v11 < 0 )
   {
-    v26 = DestroyCacheDC(v8, v10);
-    v27 = *((_QWORD *)gpDispInfo + 5);
-    if ( v26 )
+    if ( (unsigned int)DestroyCacheDC(v8, v10) )
     {
-      GreUnlockVisRgn(v27);
+LABEL_51:
+      GreUnlockVisRgn();
       return 1LL;
     }
-    goto LABEL_62;
+    goto LABEL_67;
   }
   if ( (v11 & 0x401800) != 0x1000 )
   {
-    v27 = *((_QWORD *)gpDispInfo + 5);
-LABEL_62:
-    GreUnlockVisRgn(v27);
+LABEL_67:
+    GreUnlockVisRgn();
     return 2LL;
   }
   if ( (v11 & 0x4000) != 0 )
@@ -122,74 +118,74 @@ LABEL_62:
     {
       qword_1C028CEC0(a1, 0LL, 0LL, 0LL, 0);
     }
-    if ( !GreCleanDCAndSetOwnerEx((struct HOBJ__ *)v9[1], -2147483630, 0, 0) )
+    if ( GreCleanDCAndSetOwnerEx((struct HOBJ__ *)v9[1], -2147483630, 0, 0) )
     {
-      GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
-      return 2LL;
-    }
-    v12 = v9[9];
-    if ( v12 )
-    {
-      v13 = *(_QWORD *)(v12 + 432);
-    }
-    else
-    {
-      v13 = v9[10];
-    }
-    if ( !bDCEInUseTelemetryDisabled )
-    {
-      if ( (dword_1C0286990 & 1) == 0 )
+      v12 = v9[9];
+      if ( v12 )
       {
-        dword_1C0286990 |= 1u;
-        qword_1C0286998 = 60 * llEventIntervalMinute * gliQpcFreq.QuadPart;
-      }
-      --*(_DWORD *)(v13 + 1112);
-      --gnInUseDCECount;
-      PerformanceCounter = KeQueryPerformanceCounter(0LL);
-      v15 = PerformanceCounter;
-      v16 = *(_DWORD *)(v13 + 1116);
-      if ( ulProcessThresholdDCEInUse == 100 )
-      {
-        v17 = v16 % 0x64;
+        v13 = *(_QWORD *)(v12 + 432);
       }
       else
       {
-        v17 = v16 % ulProcessThresholdDCEInUse;
+        v13 = v9[10];
       }
-      if ( !v17 && PerformanceCounter.QuadPart - unk_1C0286880 >= qword_1C0286998 )
+      if ( !bDCEInUseTelemetryDisabled )
       {
-        TraceLoggingProcessDCsInUse();
-        unk_1C0286880 = v15.QuadPart;
+        if ( (dword_1C0286990 & 1) == 0 )
+        {
+          dword_1C0286990 |= 1u;
+          qword_1C0286998 = 60 * llEventIntervalMinute * gliQpcFreq.QuadPart;
+        }
+        --*(_DWORD *)(v13 + 1112);
+        --gnInUseDCECount;
+        PerformanceCounter = KeQueryPerformanceCounter(0LL);
+        v15 = PerformanceCounter;
+        v16 = *(_DWORD *)(v13 + 1116);
+        if ( ulProcessThresholdDCEInUse == 100 )
+        {
+          v17 = v16 % 0x64;
+        }
+        else
+        {
+          v17 = v16 % ulProcessThresholdDCEInUse;
+        }
+        if ( !v17 && PerformanceCounter.QuadPart - unk_1C0286880 >= qword_1C0286998 )
+        {
+          TraceLoggingProcessDCsInUse();
+          unk_1C0286880 = v15.QuadPart;
+        }
+        if ( ulGlobalThresholdDCEInUse == 1000 )
+        {
+          v18 = unk_1C0286888 % 0x3E8u;
+        }
+        else
+        {
+          v18 = unk_1C0286888 % ulGlobalThresholdDCEInUse;
+        }
+        if ( !v18 && v15.QuadPart - unk_1C0286878 >= qword_1C0286998 )
+        {
+          TraceLoggingGlobalDCsInUse();
+          unk_1C0286878 = v15.QuadPart;
+        }
       }
-      if ( ulGlobalThresholdDCEInUse == 1000 )
+      v19 = (struct HOBJ__ *)v9[1];
+      *((_DWORD *)v9 + 16) &= ~0x1000u;
+      v9[9] = 0LL;
+      v9[10] = 0LL;
+      GreValidateVisrgn(v19, 0);
+      if ( (v9[8] & 0x4000) != 0 && qword_1C028CE98 && (int)qword_1C028CE98() >= 0 && qword_1C028CEA0 )
       {
-        v18 = unk_1C0286888 % 0x3E8u;
+        qword_1C028CEA0(v9[1], 0LL);
       }
-      else
+      if ( ++gnDCECount > 32 && (unsigned int)DestroyCacheDC(v8, v9[1]) )
       {
-        v18 = unk_1C0286888 % ulGlobalThresholdDCEInUse;
+        goto LABEL_51;
       }
-      if ( !v18 && v15.QuadPart - unk_1C0286878 >= qword_1C0286998 )
-      {
-        TraceLoggingGlobalDCsInUse();
-        unk_1C0286878 = v15.QuadPart;
-      }
+      goto LABEL_36;
     }
-    v19 = (struct HOBJ__ *)v9[1];
-    *((_DWORD *)v9 + 16) &= ~0x1000u;
-    v9[9] = 0LL;
-    v9[10] = 0LL;
-    GreValidateVisrgn(v19, 0);
-    if ( (v9[8] & 0x4000) != 0 && qword_1C028CE98 && (int)qword_1C028CE98() >= 0 && qword_1C028CEA0 )
-    {
-      qword_1C028CEA0(v9[1], 0LL);
-    }
-    if ( ++gnDCECount > 32 && (unsigned int)DestroyCacheDC(v8, v9[1]) )
-    {
-      GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
-      return 1LL;
-    }
+    goto LABEL_67;
   }
+LABEL_36:
   v20 = *((_DWORD *)v9 + 16);
   if ( (v20 & 0xC0) != 0 && ((v20 & 2) != 0 || a2) && (int)IsDeleteHrgnClipSupported() >= 0 && qword_1C028DAD0 )
   {

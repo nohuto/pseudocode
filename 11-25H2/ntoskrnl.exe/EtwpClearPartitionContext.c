@@ -13,7 +13,7 @@ __int64 __fastcall EtwpClearPartitionContext(__int64 *a1)
   v2 = *a1;
   if ( v2 )
   {
-    PsDereferencePartition(v2, 1870099525LL);
+    PsDereferencePartition(v2);
     *a1 = 0LL;
   }
   return 0LL;

@@ -18,8 +18,7 @@ void __fastcall BroadcastDVRComponent::RemoveKnownProcessesFromProcessList(__int
     if ( std::binary_search<std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<Windows::Internal::String>>>,Windows::Internal::String,std::less<void>>(
            *a2,
            a2[1],
-           v3,
-           0LL) )
+           v3) )
     {
       std::_Move_unchecked<Windows::Internal::String *,Windows::Internal::String *>(v3 + 1, a3[1], v3);
       v6 = *(a3[1] - 1);

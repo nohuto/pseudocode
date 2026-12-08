@@ -25,8 +25,7 @@ _QWORD *__fastcall PsGetNextPartition(_QWORD *a1)
   __int64 v1; // rbx
   _QWORD *v2; // rdi
   _UNKNOWN **NextPartitionUnsafe; // rax
-  __int64 v4; // rdx
-  _QWORD *v5; // r8
+  _QWORD *v4; // r8
 
   v1 = (__int64)a1;
   v2 = 0LL;
@@ -37,12 +36,12 @@ _QWORD *__fastcall PsGetNextPartition(_QWORD *a1)
     {
       break;
     }
-    if ( PsReferencePartitionSafe((__int64)NextPartitionUnsafe, v4, NextPartitionUnsafe) )
+    if ( PsReferencePartitionSafe((__int64)NextPartitionUnsafe) )
     {
-      v2 = v5;
+      v2 = v4;
       break;
     }
-    a1 = v5;
+    a1 = v4;
   }
   if ( v1 )
   {

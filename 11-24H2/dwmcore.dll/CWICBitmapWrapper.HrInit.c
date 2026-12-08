@@ -22,7 +22,7 @@ __int64 __fastcall CWICBitmapWrapper::HrInit(CWICBitmapWrapper *this, struct IWI
   signed __int32 v10; // eax
   signed __int32 v11; // eax
   float v12; // xmm1_4
-  unsigned int v14; // [rsp+30h] [rbp-30h] BYREF
+  int v14; // [rsp+30h] [rbp-30h] BYREF
   double v15; // [rsp+38h] [rbp-28h] BYREF
   double v16; // [rsp+40h] [rbp-20h] BYREF
   struct _GUID v17; // [rsp+48h] [rbp-18h] BYREF

@@ -14,7 +14,7 @@ __int64 __fastcall IsMiPActive(__int64 a1, __int64 a2)
   __int64 v2; // r8
   int v4; // eax
 
-  if ( a2 == 1 || *(_QWORD *)(a1 + 616) || !IsMiPEnabledForThread(a1, a2, a2) )
+  if ( a2 == 1 || *(_QWORD *)(a1 + 616) || !IsMiPEnabledForThread(a1) )
   {
     return 0LL;
   }

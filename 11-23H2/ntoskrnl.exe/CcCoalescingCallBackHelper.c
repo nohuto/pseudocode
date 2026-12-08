@@ -17,23 +17,17 @@ char __fastcall CcCoalescingCallBackHelper(__int64 a1, _BYTE *a2, int *a3)
   int v5; // ecx
   int v7; // ecx
   int v8; // ecx
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
   unsigned __int64 OldIrql; // rbx
-  unsigned __int8 v13; // al
-  struct _KPRCB *v14; // r9
-  _DWORD *v15; // r8
-  int v16; // eax
-  bool v17; // zf
-  __int64 v18; // rcx
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
+  unsigned __int8 v10; // al
+  struct _KPRCB *v11; // r9
+  _DWORD *v12; // r8
+  int v13; // eax
+  bool v14; // zf
+  __int64 v15; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r11
   _DWORD *SchedulerAssist; // r9
-  int v25; // edx
+  int v19; // edx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-20h] BYREF
 
   v3 = a2 + 1172;
@@ -47,9 +41,9 @@ char __fastcall CcCoalescingCallBackHelper(__int64 a1, _BYTE *a2, int *a3)
   if ( !v7 )
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 768), &LockHandle);
-    v17 = CcEnablePerVolumeLazyWriter == 0;
+    v14 = CcEnablePerVolumeLazyWriter == 0;
     *v3 = 1;
-    if ( v17 )
+    if ( v14 )
     {
       *(_BYTE *)(a1 + 1049) = 0;
     }
@@ -61,7 +55,7 @@ char __fastcall CcCoalescingCallBackHelper(__int64 a1, _BYTE *a2, int *a3)
     {
       CcScheduleLazyWriteScan((_BYTE *)a1, a2, 1, 0);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v19, v20, v21);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -86,14 +80,14 @@ char __fastcall CcCoalescingCallBackHelper(__int64 a1, _BYTE *a2, int *a3)
     }
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = CurrentPrcb->SchedulerAssist;
-    v25 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-    v17 = (v25 & SchedulerAssist[5]) == 0;
-    SchedulerAssist[5] &= v25;
-    if ( !v17 )
+    v19 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+    v14 = (v19 & SchedulerAssist[5]) == 0;
+    SchedulerAssist[5] &= v19;
+    if ( !v14 )
     {
       goto LABEL_30;
     }
-    v18 = (__int64)CurrentPrcb;
+    v15 = (__int64)CurrentPrcb;
     goto LABEL_29;
   }
   v8 = v7 - 1;
@@ -116,18 +110,18 @@ char __fastcall CcCoalescingCallBackHelper(__int64 a1, _BYTE *a2, int *a3)
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 768), &LockHandle);
     CcScheduleLazyWriteScan((_BYTE *)a1, a2, 1, 0);
 LABEL_7:
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v9, v10, v11);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
       goto LABEL_30;
     }
-    v13 = KeGetCurrentIrql();
+    v10 = KeGetCurrentIrql();
     if ( ((unsigned __int8)KiIrqlFlags & 1) == 0 )
     {
       goto LABEL_30;
     }
-    if ( v13 > 0xFu )
+    if ( v10 > 0xFu )
     {
       goto LABEL_30;
     }
@@ -135,22 +129,22 @@ LABEL_7:
     {
       goto LABEL_30;
     }
-    if ( v13 < 2u )
+    if ( v10 < 2u )
     {
       goto LABEL_30;
     }
-    v14 = KeGetCurrentPrcb();
-    v15 = v14->SchedulerAssist;
-    v16 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-    v17 = (v16 & v15[5]) == 0;
-    v15[5] &= v16;
-    if ( !v17 )
+    v11 = KeGetCurrentPrcb();
+    v12 = v11->SchedulerAssist;
+    v13 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+    v14 = (v13 & v12[5]) == 0;
+    v12[5] &= v13;
+    if ( !v14 )
     {
       goto LABEL_30;
     }
-    v18 = (__int64)v14;
+    v15 = (__int64)v11;
 LABEL_29:
-    KiRemoveSystemWorkPriorityKick(v18);
+    KiRemoveSystemWorkPriorityKick(v15);
 LABEL_30:
     __writecr8(OldIrql);
   }

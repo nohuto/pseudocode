@@ -20,60 +20,59 @@ __int64 __fastcall HalpInterruptSwapProcessorIdentifiers(
   int updated; // esi
   __int64 v4; // r9
   unsigned int j; // r8d
-  __int64 v10; // rcx
   __int64 i; // rbx
-  ULONG_PTR *v12; // rdi
-  ULONG_PTR *v13; // r12
-  _QWORD **v14; // r12
-  _QWORD *v15; // r15
-  __int64 v16; // rcx
-  __int128 v17; // [rsp+30h] [rbp-58h] BYREF
-  int v18; // [rsp+40h] [rbp-48h]
-  __int128 v19; // [rsp+48h] [rbp-40h] BYREF
-  int v20; // [rsp+58h] [rbp-30h]
+  ULONG_PTR *v11; // rdi
+  ULONG_PTR *v12; // r12
+  _QWORD **v13; // r12
+  _QWORD *v14; // r15
+  __int64 v15; // rcx
+  __int128 v16; // [rsp+30h] [rbp-58h] BYREF
+  int v17; // [rsp+40h] [rbp-48h]
+  __int128 v18; // [rsp+48h] [rbp-40h] BYREF
+  int v19; // [rsp+58h] [rbp-30h]
 
   updated = 0;
-  v18 = 0;
-  v17 = 0LL;
-  v20 = 0;
+  v17 = 0;
+  v16 = 0LL;
+  v19 = 0;
   v4 = 0LL;
-  v19 = 0LL;
+  v18 = 0LL;
 LABEL_2:
   if ( (unsigned int)v4 >= a3 )
   {
     if ( HalpInterruptIsRemappingRequired() )
     {
-      HalpUpdateIrtDestinationId(v10, BugCheckParameter3, BugCheckParameter4, a3);
+      HalpUpdateIrtDestinationId();
     }
     for ( i = 0LL; (unsigned int)i < a3; i = (unsigned int)(i + 1) )
     {
       updated = HalpInterruptUpdateLocalUnitIdentifier(
                   *(_DWORD *)(BugCheckParameter3 + 4 * i),
                   *(_DWORD *)(BugCheckParameter4 + 4 * i),
-                  (__int64)&v19,
-                  (__int64)&v17);
+                  (__int64)&v18,
+                  (__int64)&v16);
       if ( updated < 0 )
       {
 LABEL_22:
         KeBugCheckEx(0x5Cu, 0x4000uLL, HalpInterruptProcessorState, BugCheckParameter3, BugCheckParameter4);
       }
-      v12 = (ULONG_PTR *)HalpRegisteredInterruptControllers;
-      while ( v12 != &HalpRegisteredInterruptControllers )
+      v11 = (ULONG_PTR *)HalpRegisteredInterruptControllers;
+      while ( v11 != &HalpRegisteredInterruptControllers )
       {
-        v13 = v12;
-        v12 = (ULONG_PTR *)*v12;
-        v14 = (_QWORD **)(v13 + 33);
-        v15 = *v14;
-        while ( v15 != v14 )
+        v12 = v11;
+        v11 = (ULONG_PTR *)*v11;
+        v13 = (_QWORD **)(v12 + 33);
+        v14 = *v13;
+        while ( v14 != v13 )
         {
-          v16 = (__int64)v15;
-          v15 = (_QWORD *)*v15;
+          v15 = (__int64)v14;
+          v14 = (_QWORD *)*v14;
           updated = HalpInterruptUpdateLinesPostSwap(
-                      v16,
+                      v15,
                       *(_DWORD *)(BugCheckParameter3 + 4 * i),
                       *(_DWORD *)(BugCheckParameter4 + 4 * i),
-                      &v19,
-                      &v17);
+                      &v18,
+                      &v16);
           if ( updated < 0 )
           {
             goto LABEL_22;

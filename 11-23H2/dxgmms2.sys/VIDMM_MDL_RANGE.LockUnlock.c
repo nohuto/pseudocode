@@ -30,15 +30,7 @@ __int64 __fastcall VIDMM_MDL_RANGE::LockUnlock(PMDL *this, void *a2, _MDL *a3, _
   {
     _InterlockedIncrement((volatile signed __int32 *)&gVidMmLowResourceAccumulated);
     WdLogSingleEntry1(6LL, 5968LL);
-    DxgkLogInternalTriageEvent(
-      v10,
-      262145LL,
-      v11,
-      (__int64)L"Failed to allocate memory for Mdl.\n",
-      5968LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v10, 262145LL, v11);
     return 3223191809LL;
   }
 }

@@ -9,7 +9,7 @@
  *     RtlpNameprepAsciiRealWorker
  */
 
-__int64 __fastcall RtlpNameprepAsciiWorker(int a1, const WCHAR *a2, unsigned int a3, __int64 a4, LONG *a5, char a6)
+__int64 __fastcall RtlpNameprepAsciiWorker(int a1, const WCHAR *a2, int a3, void *a4, LONG *a5, char a6)
 {
   PVOID Pool2; // rsi
   wchar_t *v11; // rax

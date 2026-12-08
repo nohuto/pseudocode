@@ -56,7 +56,7 @@ __int64 ExpWnfDispatchKernelSubscription()
   v0 = *(_QWORD *)&PsInitialSystemProcess[3].BasePriority;
   v26 = v0;
   v1 = (volatile signed __int64 *)(v0 + 104);
-  v2 = KeAbPreAcquire(v0 + 104, 0LL, 0LL);
+  v2 = KeAbPreAcquire(v0 + 104, 0LL);
   v3 = v2;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v0 + 104), 0LL) )
   {
@@ -97,7 +97,7 @@ LABEL_6:
         ExfTryToWakePushLock(v1);
       }
       KeAbPostRelease((ULONG_PTR)v1);
-      v13 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+      v13 = KeAbPreAcquire((__int64)v11, 0LL);
       if ( _InterlockedCompareExchange64(v11, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v11, 0, v13, (__int64)v11);
@@ -157,9 +157,9 @@ LABEL_27:
         }
         v19 = 0LL;
 LABEL_36:
-        if ( *(__int64 (__fastcall **)(__int64, __int64, __int64))(v6 + 80) == PopWnfSprActiveSessionChangeCallback )
+        if ( *(__int64 (__fastcall **)(__int64))(v6 + 80) == PopWnfSprActiveSessionChangeCallback )
         {
-          PopWnfSprActiveSessionChangeCallback(v6, (__int64)&v28, v12);
+          PopWnfSprActiveSessionChangeCallback(v6);
         }
         else
         {
@@ -179,7 +179,7 @@ LABEL_36:
             ExfReleaseRundownProtection((PEX_RUNDOWN_REF)(v14 + 8));
           }
         }
-        v21 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+        v21 = KeAbPreAcquire((__int64)v1, 0LL);
         v22 = v21;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
         {
@@ -214,7 +214,7 @@ LABEL_36:
         {
           ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(v14 + 8));
         }
-        v24 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+        v24 = KeAbPreAcquire((__int64)v1, 0LL);
         v25 = v24;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
         {

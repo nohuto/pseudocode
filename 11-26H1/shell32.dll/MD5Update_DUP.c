@@ -56,7 +56,7 @@ __int64 __fastcall MD5Update_DUP(unsigned int *a1, char *a2, unsigned int a3)
           v11 = (unsigned int)(v11 + 4);
           v16[i] = v13 | ((*((unsigned __int8 *)a1 + v14 + 24) | v15) << 8);
         }
-        result = MD5_Transform((int *)a1 + 2, v16, v11);
+        result = MD5_Transform((int *)a1 + 2, v16);
         v9 = 0;
       }
       else

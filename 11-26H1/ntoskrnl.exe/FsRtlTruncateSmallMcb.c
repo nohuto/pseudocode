@@ -25,9 +25,6 @@
 
 __int64 __fastcall FsRtlTruncateSmallMcb(__int64 a1, unsigned int *a2, __int64 a3, unsigned __int64 a4)
 {
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
   __int64 result; // rax
 
   KeExitRetpoline();
@@ -38,7 +35,7 @@ __int64 __fastcall FsRtlTruncateSmallMcb(__int64 a1, unsigned int *a2, __int64 a
     *(_QWORD *)(a1 + 32) = a4 >> 8;
     *(_QWORD *)(a1 + 40) ^= a4;
     *(_QWORD *)(a1 + 48) ^= a3;
-    KiCustomAccessRoutine0(a2, v8, v9, v10);
+    KiCustomAccessRoutine0(a2);
     return 7LL;
   }
   return result;

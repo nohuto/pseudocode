@@ -72,7 +72,7 @@ void __fastcall IoSaveBugCheckProgress(int a1)
         v4 = *(_DWORD *)(CrashdmpDumpBlock + 1404);
         v5 = 0;
         v7 = v4;
-        IopWheaSelLogCheckPointEx(2147483683LL, &v5, 10LL);
+        IopWheaSelLogCheckPointEx(0x80000023, &v5, 0xAu);
       }
     }
   }

@@ -29,37 +29,35 @@ struct _KPRCB *__fastcall PopRestoreHiberContext(ULONG_PTR BugCheckParameter3)
   _DWORD *v10; // rsi
   int v11; // ebp
   __int64 v12; // rdi
-  __int64 v13; // rdx
-  __int64 v14; // rdx
-  int v15; // eax
-  ULONG_PTR v16; // rdi
-  unsigned __int64 v17; // rax
-  __int64 v18; // rax
-  __int64 v19; // rax
-  unsigned __int64 v20; // r12
-  __int64 v21; // rcx
-  __int64 v22; // rsi
-  __int64 v23; // rbp
-  __int64 v24; // r11
-  __int64 v25; // rdi
-  unsigned __int64 v26; // rax
-  __int64 v27; // rax
-  unsigned int v28; // r12d
-  unsigned int v29; // r10d
-  __int64 v30; // r9
-  unsigned __int64 v31; // rdx
-  __int64 v32; // r8
-  __int64 v33; // r9
-  __int64 v34; // rax
-  __int64 v35; // rax
-  unsigned __int64 v36; // rax
-  __int128 v37; // [rsp+30h] [rbp-58h] BYREF
-  __int64 v38; // [rsp+40h] [rbp-48h]
-  unsigned __int64 v39; // [rsp+90h] [rbp+8h]
-  void *v40; // [rsp+98h] [rbp+10h]
+  int v13; // eax
+  ULONG_PTR v14; // rdi
+  unsigned __int64 v15; // rax
+  __int64 v16; // rax
+  __int64 v17; // rax
+  unsigned __int64 v18; // r12
+  __int64 v19; // rcx
+  __int64 v20; // rsi
+  __int64 v21; // rbp
+  __int64 v22; // r11
+  __int64 v23; // rdi
+  unsigned __int64 v24; // rax
+  __int64 v25; // rax
+  unsigned int v26; // r12d
+  unsigned int v27; // r10d
+  __int64 v28; // r9
+  unsigned __int64 v29; // rdx
+  __int64 v30; // r8
+  __int64 v31; // r9
+  __int64 v32; // rax
+  __int64 v33; // rax
+  unsigned __int64 v34; // rax
+  __int128 v35; // [rsp+30h] [rbp-58h] BYREF
+  __int64 v36; // [rsp+40h] [rbp-48h]
+  unsigned __int64 v37; // [rsp+90h] [rbp+8h]
+  void *v38; // [rsp+98h] [rbp+10h]
 
-  v37 = 0LL;
-  v38 = 0LL;
+  v35 = 0LL;
+  v36 = 0LL;
   result = KeGetCurrentPrcb();
   Number = result->Number;
   if ( (unsigned int)Number < *(_DWORD *)(BugCheckParameter3 + 288) )
@@ -80,10 +78,10 @@ struct _KPRCB *__fastcall PopRestoreHiberContext(ULONG_PTR BugCheckParameter3)
     }
     if ( !(_DWORD)Number )
     {
-      v40 = qword_140F0C888;
+      v38 = qword_140F0C888;
       v8 = 0LL;
       v9 = *(_QWORD **)(BugCheckParameter3 + 216);
-      v39 = __rdtsc();
+      v37 = __rdtsc();
       if ( v9[11] == v9[73] )
       {
         v8 = v9[76];
@@ -98,40 +96,40 @@ struct _KPRCB *__fastcall PopRestoreHiberContext(ULONG_PTR BugCheckParameter3)
       v10[2] = v11;
       *((_QWORD *)v10 + 2) = v8;
       *(_BYTE *)(BugCheckParameter3 + 3) = 1;
-      IoNotifyDump(2, v13);
+      IoNotifyDump(2);
       if ( *(_QWORD *)(BugCheckParameter3 + 432) )
       {
         *(_DWORD *)(BugCheckParameter3 + 200) = 9;
-        *(_QWORD *)(BugCheckParameter3 + 176) = &v37;
-        *(_QWORD *)&v37 = qword_140F0C7F8;
-        *((_QWORD *)&v37 + 1) = qword_140F0C7F8;
-        v38 = 0LL;
+        *(_QWORD *)(BugCheckParameter3 + 176) = &v35;
+        *(_QWORD *)&v35 = qword_140F0C7F8;
+        *((_QWORD *)&v35 + 1) = qword_140F0C7F8;
+        v36 = 0LL;
         guard_dispatch_icall_no_overrides(0LL);
-        v15 = IoInitializeDumpStack(*(_QWORD *)(BugCheckParameter3 + 184));
-        v16 = v15;
-        if ( v15 < 0 || PopSimulateHiberBugcheck == 4 )
+        v13 = IoInitializeDumpStack(*(_QWORD *)(BugCheckParameter3 + 184));
+        v14 = v13;
+        if ( v13 < 0 || PopSimulateHiberBugcheck == 4 )
         {
           PopCheckpointSystemSleep(28);
           PopInternalAddToDumpFile(*(_QWORD *)(BugCheckParameter3 + 184), 0x178u, 0LL);
-          KeBugCheckEx(0xA0u, 0xCuLL, v16, *(_QWORD *)(BugCheckParameter3 + 184), 0LL);
+          KeBugCheckEx(0xA0u, 0xCuLL, v14, *(_QWORD *)(BugCheckParameter3 + 184), 0LL);
         }
-        v17 = __rdtsc();
-        qword_140F0CCC0 = (((unsigned __int64)HIDWORD(v17) << 32) | (unsigned int)v17) - v39;
-        v18 = *(_QWORD *)(BugCheckParameter3 + 184);
+        v15 = __rdtsc();
+        qword_140F0CCC0 = (((unsigned __int64)HIDWORD(v15) << 32) | (unsigned int)v15) - v37;
+        v16 = *(_QWORD *)(BugCheckParameter3 + 184);
         *(_DWORD *)(BugCheckParameter3 + 360) = 0;
         *(_QWORD *)(BugCheckParameter3 + 376) = 0LL;
-        if ( *(_QWORD *)(v18 + 128) )
+        if ( *(_QWORD *)(v16 + 128) )
         {
           *(_BYTE *)(BugCheckParameter3 + 424) = 1;
         }
         PopHiberReadChecksums(BugCheckParameter3);
-        v19 = *(_QWORD *)(BugCheckParameter3 + 216);
+        v17 = *(_QWORD *)(BugCheckParameter3 + 216);
         *(_DWORD *)(BugCheckParameter3 + 200) = 10;
-        *(_QWORD *)(BugCheckParameter3 + 408) = *(_QWORD *)(v19 + 112) << 12;
-        v20 = __rdtsc();
+        *(_QWORD *)(BugCheckParameter3 + 408) = *(_QWORD *)(v17 + 112) << 12;
+        v18 = __rdtsc();
         while ( *(_QWORD *)(BugCheckParameter3 + 432) )
         {
-          PopRequestRead(BugCheckParameter3, (__int64)v40, 1);
+          PopRequestRead(BugCheckParameter3, (__int64)v38, 1);
           if ( (unsigned int)PopDecompressHiberBlocks(BugCheckParameter3, v5, 1, 0, (__int64)PopDecompressCallback) == -2147483614
             && !*(_DWORD *)(BugCheckParameter3 + 360) )
           {
@@ -141,71 +139,71 @@ struct _KPRCB *__fastcall PopRestoreHiberContext(ULONG_PTR BugCheckParameter3)
         PopDecompressHiberBlocks(BugCheckParameter3, v5, 1, 1, 0LL);
         if ( *(_QWORD *)(*(_QWORD *)(BugCheckParameter3 + 184) + 72LL) )
         {
-          guard_dispatch_icall_no_overrides(v21);
+          guard_dispatch_icall_no_overrides(v19);
         }
       }
       else
       {
-        v20 = 0LL;
+        v18 = 0LL;
       }
-      IoNotifyDump(3, v14);
+      IoNotifyDump(3);
       guard_dispatch_icall_no_overrides(1LL);
       _InterlockedAdd((volatile signed __int32 *)(BugCheckParameter3 + 12), 1u);
       while ( *(_DWORD *)(BugCheckParameter3 + 12) != *(_DWORD *)(BugCheckParameter3 + 288) )
       {
         _mm_pause();
       }
+      v20 = 0LL;
+      v21 = 0LL;
       v22 = 0LL;
       v23 = 0LL;
-      v24 = 0LL;
-      v25 = 0LL;
-      v26 = __rdtsc();
-      v27 = (((unsigned __int64)HIDWORD(v26) << 32) | (unsigned int)v26) - v20;
-      v28 = 0;
-      qword_140F0CE50 = v27;
-      v29 = *(_DWORD *)(BugCheckParameter3 + 288);
-      if ( v29 )
+      v24 = __rdtsc();
+      v25 = (((unsigned __int64)HIDWORD(v24) << 32) | (unsigned int)v24) - v18;
+      v26 = 0;
+      qword_140F0CE50 = v25;
+      v27 = *(_DWORD *)(BugCheckParameter3 + 288);
+      if ( v27 )
       {
-        v30 = *(_QWORD *)(BugCheckParameter3 + 296);
+        v28 = *(_QWORD *)(BugCheckParameter3 + 296);
         do
         {
-          v31 = v4;
-          v32 = 168LL * v28;
-          qword_140F0CCA0 += *(_QWORD *)(v32 + v30 + 64);
-          qword_140F0CCB0 += *(_QWORD *)(*(_QWORD *)(BugCheckParameter3 + 296) + v32 + 72);
-          qword_140F0CCD8 += *(_QWORD *)(*(_QWORD *)(BugCheckParameter3 + 296) + v32 + 80);
-          v30 = *(_QWORD *)(BugCheckParameter3 + 296);
-          v29 = *(_DWORD *)(BugCheckParameter3 + 288);
-          v4 = *(_QWORD *)(v30 + v32 + 64) + *(_QWORD *)(v30 + v32 + 72);
-          if ( v4 <= v31 )
+          v29 = v4;
+          v30 = 168LL * v26;
+          qword_140F0CCA0 += *(_QWORD *)(v30 + v28 + 64);
+          qword_140F0CCB0 += *(_QWORD *)(*(_QWORD *)(BugCheckParameter3 + 296) + v30 + 72);
+          qword_140F0CCD8 += *(_QWORD *)(*(_QWORD *)(BugCheckParameter3 + 296) + v30 + 80);
+          v28 = *(_QWORD *)(BugCheckParameter3 + 296);
+          v27 = *(_DWORD *)(BugCheckParameter3 + 288);
+          v4 = *(_QWORD *)(v28 + v30 + 64) + *(_QWORD *)(v28 + v30 + 72);
+          if ( v4 <= v29 )
           {
-            v4 = v31;
+            v4 = v29;
           }
-          v22 += *(_QWORD *)(v30 + v32 + 128);
-          v23 += *(_QWORD *)(v30 + v32 + 136);
-          ++v28;
-          v24 += *(_QWORD *)(v30 + v32 + 144);
-          v25 += *(_QWORD *)(v30 + v32 + 152);
+          v20 += *(_QWORD *)(v28 + v30 + 128);
+          v21 += *(_QWORD *)(v28 + v30 + 136);
+          ++v26;
+          v22 += *(_QWORD *)(v28 + v30 + 144);
+          v23 += *(_QWORD *)(v28 + v30 + 152);
         }
-        while ( v28 < v29 );
+        while ( v26 < v27 );
       }
-      v33 = v22 / (v24 + 1);
-      v34 = v23 / (v25 + 1);
-      if ( v34 > v33 )
+      v31 = v20 / (v22 + 1);
+      v32 = v21 / (v23 + 1);
+      if ( v32 > v31 )
       {
-        v35 = 100 * (qword_140F0CCA8 * v29 / (v24 + v25 + 1) - v33) / (v34 - v33);
-        if ( v35 > 99 )
+        v33 = 100 * (qword_140F0CCA8 * v27 / (v22 + v23 + 1) - v31) / (v32 - v31);
+        if ( v33 > 99 )
         {
           dword_140F0C824 = 99;
 LABEL_39:
-          v36 = __rdtsc();
-          qword_140F0CCC8 = (((unsigned __int64)HIDWORD(v36) << 32) | (unsigned int)v36) - v39;
+          v34 = __rdtsc();
+          qword_140F0CCC8 = (((unsigned __int64)HIDWORD(v34) << 32) | (unsigned int)v34) - v37;
           result = (struct _KPRCB *)(qword_140F0CCC8 - qword_140F0CCC0 - v4);
           qword_140F0CC98 = (__int64)result;
           return result;
         }
-        dword_140F0C824 = v35;
-        if ( (int)v35 >= 1 )
+        dword_140F0C824 = v33;
+        if ( (int)v33 >= 1 )
         {
           goto LABEL_39;
         }

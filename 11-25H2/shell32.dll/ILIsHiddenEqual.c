@@ -15,13 +15,12 @@
 
 _BOOL8 __fastcall ILIsHiddenEqual(const ITEMIDLIST *a1, const ITEMIDLIST *a2, int a3)
 {
-  __int64 (__fastcall **v4)(const ITEMIDLIST *, const ITEMIDLIST *, __int64); // rbx
+  __int64 (__fastcall **v4)(const ITEMIDLIST *, const ITEMIDLIST *); // rbx
   _BOOL8 result; // rax
   unsigned int i; // edi
-  __int64 v9; // r8
-  int v10; // eax
+  int v9; // eax
 
-  v4 = (__int64 (__fastcall **)(const ITEMIDLIST *, const ITEMIDLIST *, __int64))&off_180617AB8;
+  v4 = (__int64 (__fastcall **)(const ITEMIDLIST *, const ITEMIDLIST *))&off_180617AB8;
   result = 1LL;
   for ( i = 0; i < 9; ++i )
   {
@@ -31,16 +30,18 @@ _BOOL8 __fastcall ILIsHiddenEqual(const ITEMIDLIST *a1, const ITEMIDLIST *a2, in
     }
     if ( (a3 & (_DWORD)v4[1]) != 0 )
     {
-      v9 = *((unsigned int *)v4 - 2);
       if ( *v4 == ILCompareHiddenStackData )
       {
-        v10 = ILCompareHiddenStackData(a1, a2, v9);
+        v9 = ILCompareHiddenStackData(a1, a2);
       }
       else
       {
-        v10 = (*v4)(a1, a2, v9);
+        v9 = ((__int64 (__fastcall *)(const ITEMIDLIST *, const ITEMIDLIST *, _QWORD))*v4)(
+               a1,
+               a2,
+               *((unsigned int *)v4 - 2));
       }
-      result = v10 == 0;
+      result = v9 == 0;
     }
     v4 += 3;
   }

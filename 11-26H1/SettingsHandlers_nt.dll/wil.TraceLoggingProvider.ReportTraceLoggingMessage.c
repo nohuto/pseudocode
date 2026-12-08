@@ -24,7 +24,7 @@ void __fastcall wil::TraceLoggingProvider::ReportTraceLoggingMessage(
   const WCHAR *v9; // [rsp+30h] [rbp-1028h] BYREF
   _BYTE v10[4096]; // [rsp+40h] [rbp-1018h] BYREF
 
-  if ( wil::TraceLoggingProvider::IsEnabled_(this, 5u, (__int64)a3) )
+  if ( wil::TraceLoggingProvider::IsEnabled_(this, 5u) )
   {
     wil::details::PrintLoggingMessage((wil::details *)v10, v4, v5, v6);
     v8 = (_DWORD *)*((_QWORD *)this + 1);

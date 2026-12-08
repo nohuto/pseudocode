@@ -9,17 +9,17 @@
 
 __int64 __fastcall DbgkpLkmdSnapPendingIrps(__int64 a1, __int64 a2, _DWORD *a3)
 {
-  __int64 v3; // r14
-  __int64 v5; // rbx
+  __int64 *v3; // r14
+  __int64 *v5; // rbx
   __int64 result; // rax
   __int64 v8; // rsi
   _WORD *v9; // rdx
   _WORD *v10; // rdx
   _WORD *v11; // rdx
 
-  v3 = a2 + 1344;
-  v5 = *(_QWORD *)(a2 + 1344);
-  if ( v5 == a2 + 1344 )
+  v3 = (__int64 *)(a2 + 1344);
+  v5 = *(__int64 **)(a2 + 1344);
+  if ( v5 == (__int64 *)(a2 + 1344) )
   {
     a3[1] |= 8u;
     return 0LL;
@@ -29,26 +29,26 @@ __int64 __fastcall DbgkpLkmdSnapPendingIrps(__int64 a1, __int64 a2, _DWORD *a3)
     while ( 1 )
     {
       ++a3[2];
-      result = DbgkpLkmdSnapData(a1, v5, 16LL);
+      result = DbgkpLkmdSnapData(a1);
       if ( (int)result < 0 )
       {
         break;
       }
-      if ( *(_WORD *)(v5 - 32) != 6 )
+      if ( *((_WORD *)v5 - 16) != 6 )
       {
         result = 3221225793LL;
         break;
       }
-      result = DbgkpLkmdSnapData(a1, v5 - 32, *(unsigned __int16 *)(v5 - 30));
+      result = DbgkpLkmdSnapData(a1);
       if ( (int)result < 0 )
       {
         break;
       }
       ++a3[3];
-      if ( *(_BYTE *)(v5 + 35) <= *(_BYTE *)(v5 + 34) )
+      if ( *((_BYTE *)v5 + 35) <= *((_BYTE *)v5 + 34) )
       {
-        v8 = *(_QWORD *)(v5 + 152);
-        result = DbgkpLkmdSnapData(a1, v8, 72LL);
+        v8 = v5[19];
+        result = DbgkpLkmdSnapData(a1);
         if ( (_DWORD)result != -1073741819 )
         {
           if ( (_DWORD)result == -1073741670 )
@@ -72,7 +72,7 @@ __int64 __fastcall DbgkpLkmdSnapPendingIrps(__int64 a1, __int64 a2, _DWORD *a3)
           }
         }
       }
-      v5 = *(_QWORD *)v5;
+      v5 = (__int64 *)*v5;
       if ( v5 == v3 )
       {
         a3[1] |= 8u;

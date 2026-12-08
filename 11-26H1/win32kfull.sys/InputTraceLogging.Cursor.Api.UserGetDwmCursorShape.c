@@ -8,77 +8,77 @@
  *     _tlgKeywordOn
  */
 
-char __fastcall InputTraceLogging::Cursor::Api::UserGetDwmCursorShape(unsigned int a1)
+char InputTraceLogging::Cursor::Api::UserGetDwmCursorShape()
 {
   char result; // al
-  unsigned int v2; // r8d
-  __int64 v3; // r8
-  __int64 v4; // r9
-  int v5; // r10d
-  int v6; // r11d
-  const char *v7; // rax
-  int v8; // [rsp+40h] [rbp-18h] BYREF
-  const char *v9; // [rsp+48h] [rbp-10h] BYREF
-  int v10; // [rsp+78h] [rbp+20h] BYREF
+  unsigned int v1; // r8d
+  __int64 v2; // r8
+  __int64 v3; // r9
+  int v4; // r10d
+  int v5; // r11d
+  const char *v6; // rax
+  int v7; // [rsp+40h] [rbp-18h] BYREF
+  const char *v8; // [rsp+48h] [rbp-10h] BYREF
+  int v9; // [rsp+78h] [rbp+20h] BYREF
 
-  result = InputTraceLogging::Enabled(8, 0, 8LL, a1);
+  result = InputTraceLogging::Enabled(8, 0);
   if ( result )
   {
     if ( (unsigned int)dword_1403B0AC0 > 4 )
     {
-      result = tlgKeywordOn((__int64)&dword_1403B0AC0, v2);
+      result = tlgKeywordOn((__int64)&dword_1403B0AC0, v1);
       if ( result )
       {
-        v10 = v5;
-        v8 = v6;
-        if ( (_DWORD)v4 )
+        v9 = v4;
+        v7 = v5;
+        if ( (_DWORD)v3 )
         {
-          v4 = (unsigned int)(v4 - 1);
-          if ( (_DWORD)v4 )
+          v3 = (unsigned int)(v3 - 1);
+          if ( (_DWORD)v3 )
           {
-            v4 = (unsigned int)(v4 - 1);
-            if ( (_DWORD)v4 )
+            v3 = (unsigned int)(v3 - 1);
+            if ( (_DWORD)v3 )
             {
-              v4 = (unsigned int)(v4 - 1);
-              if ( (_DWORD)v4 )
+              v3 = (unsigned int)(v3 - 1);
+              if ( (_DWORD)v3 )
               {
-                if ( (_DWORD)v4 == 1 )
+                if ( (_DWORD)v3 == 1 )
                 {
-                  v7 = "NoCursor";
+                  v6 = "NoCursor";
                 }
                 else
                 {
-                  v7 = "UNKNOWN VALUE";
+                  v6 = "UNKNOWN VALUE";
                 }
               }
               else
               {
-                v7 = "AskedForSize";
+                v6 = "AskedForSize";
               }
             }
             else
             {
-              v7 = "BufferTooSmall";
+              v6 = "BufferTooSmall";
             }
           }
           else
           {
-            v7 = "Expired";
+            v6 = "Expired";
           }
         }
         else
         {
-          v7 = "Ok";
+          v6 = "Ok";
         }
-        v9 = v7;
+        v8 = v6;
         return _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
                  (__int64)&dword_1403B0AC0,
                  byte_14037DB53,
+                 v2,
                  v3,
-                 v4,
-                 &v9,
-                 (__int64)&v8,
-                 (__int64)&v10);
+                 &v8,
+                 (__int64)&v7,
+                 (__int64)&v9);
       }
     }
   }

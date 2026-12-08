@@ -33,7 +33,7 @@ char __fastcall SynthesizeTouchInputContainer(struct RIMCOMPLETEFRAME *a1)
   {
 LABEL_6:
     v3 = HMValidateHandleNoSecure((int)TouchExtensibility::hDeviceUser, 19);
-    InputTraceLogging::RIM::InjectInput(v3, 0LL, 1LL);
+    InputTraceLogging::RIM::InjectInput(v3, 0LL);
     v4 = 0;
     v5 = (_QWORD *)*((_QWORD *)a1 + 29);
     *((_QWORD *)a1 + 4) = TouchExtensibility::ghInjectionDevice;

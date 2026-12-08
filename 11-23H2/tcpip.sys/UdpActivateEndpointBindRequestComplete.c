@@ -15,8 +15,6 @@ void __fastcall UdpActivateEndpointBindRequestComplete(_QWORD *P, __int64 a2, __
   unsigned int v5; // esi
   KSPIN_LOCK *v7; // rcx
   __int64 v8; // rbx
-  __int64 v9; // rdx
-  __int64 v10; // r8
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   v3 = P[1];
@@ -65,7 +63,7 @@ void __fastcall UdpActivateEndpointBindRequestComplete(_QWORD *P, __int64 a2, __
     else
     {
       *(_QWORD *)(v8 + 200) = 0LL;
-      UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v8 + 200), v9, v10);
+      UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v8 + 200));
     }
   }
   if ( a3 != -1 )

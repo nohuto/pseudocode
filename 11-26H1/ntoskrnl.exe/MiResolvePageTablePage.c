@@ -26,12 +26,12 @@ __int64 __fastcall MiResolvePageTablePage(__int64 a1, int a2)
   int v9; // r13d
   int v10; // r12d
   unsigned __int64 v11; // r8
-  __int64 v12; // rdx
-  unsigned __int64 v13; // r14
-  unsigned __int64 v14; // r10
-  __int64 v15; // rax
-  _KPROCESS *v16; // rax
+  unsigned __int64 v12; // r14
+  unsigned __int64 v13; // r10
+  __int64 v14; // rax
+  _KPROCESS *v15; // rax
   unsigned __int64 KernelWaitTime; // rcx
+  __int64 v17; // rdx
   __int64 v18; // rax
   __int64 *v19; // rcx
   __int64 PteShadow; // rax
@@ -71,47 +71,42 @@ __int64 __fastcall MiResolvePageTablePage(__int64 a1, int a2)
   }
   v10 = 3;
   v11 = 0xFFFFF6FB7DBED7F8uLL;
-  while ( 1 )
+  while ( v10 )
   {
-    v12 = 0xFFFFF6FB7DBED000uLL;
-    if ( !v10 )
-    {
-      break;
-    }
-    v13 = *(_QWORD *)(a1 + 8LL * v10 + 24);
-    v14 = *(_QWORD *)v13;
-    if ( v13 < 0xFFFFF6FB7DBED000uLL || v13 > v11 )
+    v12 = *(_QWORD *)(a1 + 8LL * v10 + 24);
+    v13 = *(_QWORD *)v12;
+    if ( v12 < 0xFFFFF6FB7DBED000uLL || v12 > v11 )
     {
       goto LABEL_16;
     }
-    if ( (v14 & 1) != 0 )
+    if ( (v13 & 1) != 0 )
     {
-      if ( (v14 & 0x20) == 0 || (v14 & 0x42) == 0 )
+      if ( (v13 & 0x20) == 0 || (v13 & 0x42) == 0 )
       {
-        v16 = MiPteHasShadow();
-        if ( v16 )
+        v15 = MiPteHasShadow();
+        if ( v15 )
         {
-          KernelWaitTime = v16[2].KernelWaitTime;
+          KernelWaitTime = v15[2].KernelWaitTime;
           if ( KernelWaitTime )
           {
-            v12 = *(_QWORD *)(KernelWaitTime + 8 * ((v13 >> 3) & 0x1FF));
-            if ( (v12 & 0x20) != 0 )
+            v17 = *(_QWORD *)(KernelWaitTime + 8 * ((v12 >> 3) & 0x1FF));
+            if ( (v17 & 0x20) != 0 )
             {
-              LOBYTE(v14) = v14 | 0x20;
+              LOBYTE(v13) = v13 | 0x20;
             }
-            if ( (v12 & 0x42) != 0 )
+            if ( (v17 & 0x42) != 0 )
             {
-              LOBYTE(v14) = v14 | 0x42;
+              LOBYTE(v13) = v13 | 0x42;
             }
           }
         }
       }
 LABEL_16:
-      if ( (v14 & 1) == 0 )
+      if ( (v13 & 1) == 0 )
       {
         goto LABEL_37;
       }
-      if ( (v14 & 0x80u) != 0LL )
+      if ( (v13 & 0x80u) != 0LL )
       {
         v24 = *(_QWORD *)(a1 + 16);
         if ( (v24 & 1) == 0 || *(_BYTE *)(v24 & 0xFFFFFFFFFFFFFFFEuLL) != 1 )
@@ -122,22 +117,22 @@ LABEL_16:
             KeBugCheckEx(0x50u, v25, *(_QWORD *)(a1 + 8), v24, 8uLL);
           }
         }
-        v9 = MiLargePageFault(a1, v13);
+        v9 = MiLargePageFault(a1, v12);
         if ( v9 >= 0 )
         {
           v9 = -1073740748;
         }
         goto LABEL_41;
       }
-      v15 = *(_QWORD *)(a1 + 72);
-      if ( v15 )
+      v14 = *(_QWORD *)(a1 + 72);
+      if ( v14 )
       {
-        if ( v13 != v15 )
+        if ( v12 != v14 )
         {
-          MiLockNestedPageTable(v3, v13);
+          MiLockNestedPageTable(v3, v12);
           MiUnlockPageTableInternal(v3, *(_QWORD *)(a1 + 72));
           v11 = 0xFFFFF6FB7DBED7F8uLL;
-          *(_QWORD *)(a1 + 72) = v13;
+          *(_QWORD *)(a1 + 72) = v12;
         }
       }
       --v10;
@@ -145,7 +140,7 @@ LABEL_16:
     else
     {
 LABEL_37:
-      if ( !MiIsPdeOrAboveAccessible((unsigned __int64 *)v13, v12, v11) )
+      if ( !MiIsPdeOrAboveAccessible((unsigned __int64 *)v12) )
       {
         goto LABEL_46;
       }

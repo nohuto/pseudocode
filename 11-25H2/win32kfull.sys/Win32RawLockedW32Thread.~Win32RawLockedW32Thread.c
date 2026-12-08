@@ -15,7 +15,7 @@ void __fastcall Win32RawLockedW32Thread::~Win32RawLockedW32Thread(Win32RawLocked
   __int64 *CurrentThreadWin32Thread; // rax
   __int64 v4; // rcx
   struct tagQMSG *v5; // rcx
-  void (__fastcall *v6)(struct tagQMSG *); // rax
+  void (__fastcall *v6)(struct tagQMSG *, __int64); // rax
 
   if ( *((_QWORD *)this + 2) != -1LL )
   {
@@ -32,8 +32,8 @@ void __fastcall Win32RawLockedW32Thread::~Win32RawLockedW32Thread(Win32RawLocked
     v5 = (struct tagQMSG *)*((_QWORD *)this + 1);
     if ( v5 )
     {
-      v6 = (void (__fastcall *)(struct tagQMSG *))*((_QWORD *)this + 2);
-      if ( v6 == Win32RawLockedW32Thread::Deref )
+      v6 = (void (__fastcall *)(struct tagQMSG *, __int64))*((_QWORD *)this + 2);
+      if ( (char *)v6 == (char *)Win32RawLockedW32Thread::Deref )
       {
         DereferenceW32Thread();
       }
@@ -41,7 +41,7 @@ void __fastcall Win32RawLockedW32Thread::~Win32RawLockedW32Thread(Win32RawLocked
       {
         if ( v6 == FreeQEntry )
         {
-          FreeQEntry(v5);
+          FreeQEntry(v5, (__int64)FreeQEntry);
           *((_QWORD *)this + 2) = -1LL;
           return;
         }

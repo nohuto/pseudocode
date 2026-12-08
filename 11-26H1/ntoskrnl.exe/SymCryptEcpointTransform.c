@@ -19,7 +19,7 @@ __int64 __fastcall SymCryptEcpointTransform(
         _BYTE *a3,
         int a4,
         char a5,
-        unsigned int a6,
+        int a6,
         __int64 a7,
         __int64 a8)
 {
@@ -31,26 +31,15 @@ __int64 __fastcall SymCryptEcpointTransform(
   int v16; // ecx
   __int64 v17; // r12
   __int64 v18; // rax
-  _BYTE *v19; // r15
-  __int64 v20; // rax
-  __int64 v21; // rax
-  _BYTE *v22; // r13
-  __int64 v23; // r12
-  __int64 v24; // r13
-  __int64 v25; // rax
-  __int64 v26; // r12
-  __int64 v27; // rcx
-  __int64 v28; // r13
-  __int64 v29; // rbp
-  __int64 v30; // rax
-  __int64 v31; // r13
-  __int64 v32; // r12
-  __int64 v33; // rbp
-  __int128 v35; // [rsp+30h] [rbp-58h]
-  __int64 v36; // [rsp+40h] [rbp-48h]
+  _BYTE *v19; // r13
+  __int64 v20; // rcx
+  __int64 v21; // r12
+  __int64 v22; // rbp
+  __int128 v24; // [rsp+30h] [rbp-58h]
+  __int64 v25; // [rsp+40h] [rbp-48h]
 
   v8 = a7;
-  v35 = 0LL;
+  v24 = 0LL;
   v12 = a4 - 1;
   if ( v12 )
   {
@@ -96,7 +85,7 @@ __int64 __fastcall SymCryptEcpointTransform(
         SymCryptModElementCopy(*(_QWORD *)(a1 + 616), a2 + 32, a3 + 32);
         goto LABEL_22;
       }
-      goto LABEL_51;
+      goto LABEL_49;
     case 34:
       if ( v15 == 17 || (unsigned int)(v15 - 67) <= 0x1F && (v16 = -2147352575, _bittest(&v16, v15 - 67)) )
       {
@@ -104,9 +93,10 @@ __int64 __fastcall SymCryptEcpointTransform(
         SymCryptModElementCopy(*(_QWORD *)(a1 + 616), a2 + 32, a3 + 32);
         if ( v15 == 67 || v15 == 84 )
         {
-          v18 = *(unsigned int *)(a1 + 36);
-          v19 = &a2[v18];
-          SymCryptModElementCopy(*(_QWORD *)(a1 + 616), v19 + 32, &a3[v18 + 32]);
+          SymCryptModElementCopy(
+            *(_QWORD *)(a1 + 616),
+            &a2[*(unsigned int *)(a1 + 36) + 32],
+            &a3[*(unsigned int *)(a1 + 36) + 32]);
           SymCryptModElementSetValueUint32(
             1u,
             *(_DWORD **)(a1 + 616),
@@ -115,13 +105,7 @@ __int64 __fastcall SymCryptEcpointTransform(
             a8);
           if ( v15 == 84 )
           {
-            SymCryptModMul(
-              *(_DWORD **)(a1 + 616),
-              v17,
-              (__int64)(v19 + 32),
-              (__int64)&a3[3 * *(_DWORD *)(a1 + 36) + 32],
-              a7,
-              a8);
+            SymCryptModMul(*(_DWORD **)(a1 + 616), v17);
           }
           goto LABEL_25;
         }
@@ -140,113 +124,93 @@ LABEL_25:
         *a3 = 1;
         return (unsigned int)v13;
       }
-LABEL_51:
+LABEL_49:
       LODWORD(v13) = 32779;
       return (unsigned int)v13;
     case 67:
       if ( v15 != 17 && v15 != 34 )
       {
-        goto LABEL_51;
+        goto LABEL_49;
       }
       do
       {
-        *((_QWORD *)&v35 + v13++) = SymCryptModElementCreate(v8, *(unsigned int *)(a1 + 36), *(_QWORD *)(a1 + 616));
-        v20 = *(unsigned int *)(a1 + 36);
-        v8 += v20;
+        *((_QWORD *)&v24 + v13++) = SymCryptModElementCreate(v8, *(unsigned int *)(a1 + 36), *(_QWORD *)(a1 + 616));
+        v18 = *(unsigned int *)(a1 + 36);
+        v8 += v18;
       }
       while ( v13 != 2 );
-      v21 = (unsigned int)(2 * v20);
-      v13 = (unsigned int)v21;
-      v22 = &a2[v21];
-      if ( (unsigned int)SymCryptModElementIsZero(*(_QWORD *)(a1 + 616), (__int64)&a2[v21 + 32]) )
+      v19 = &a2[(unsigned int)(2 * v18)];
+      if ( (unsigned int)SymCryptModElementIsZero(*(_QWORD *)(a1 + 616), (__int64)(v19 + 32)) )
       {
 LABEL_31:
         LODWORD(v13) = 32785;
         return (unsigned int)v13;
       }
-      v23 = a8 - v13;
-      LODWORD(v13) = SymCryptModInv(*(_DWORD **)(a1 + 616), (__int64)(v22 + 32), v35, a6, v8, a8 - v13);
+      LODWORD(v13) = SymCryptModInv(*(_DWORD **)(a1 + 616), (__int64)(v19 + 32));
       if ( !(_DWORD)v13 )
       {
-        v24 = *((_QWORD *)&v35 + 1);
-        SymCryptModMul(*(_DWORD **)(a1 + 616), v35, v35, *((__int64 *)&v35 + 1), v8, v23);
-        SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32), v24, (__int64)(a3 + 32), v8, v23);
+        SymCryptModMul(*(_DWORD **)(a1 + 616), v24);
+        SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32));
         if ( v15 == 34 )
         {
-          SymCryptModMul(*(_DWORD **)(a1 + 616), v35, v24, v24, v8, v23);
-          SymCryptModMul(
-            *(_DWORD **)(a1 + 616),
-            (__int64)&a2[*(unsigned int *)(a1 + 36) + 32],
-            v24,
-            (__int64)&a3[*(unsigned int *)(a1 + 36) + 32],
-            v8,
-            v23);
+          SymCryptModMul(*(_DWORD **)(a1 + 616), v24);
+          goto LABEL_41;
         }
       }
       break;
     case 84:
       if ( v15 != 17 && v15 != 34 )
       {
-        goto LABEL_51;
+        goto LABEL_49;
       }
-      v25 = SymCryptModElementCreate(a7, *(unsigned int *)(a1 + 36), *(_QWORD *)(a1 + 616));
-      v13 = *(unsigned int *)(a1 + 36);
-      v26 = v25;
-      v27 = *(_QWORD *)(a1 + 616);
-      v36 = (unsigned int)(2 * v13);
-      *(_QWORD *)&v35 = &a2[v36 + 32];
-      if ( (unsigned int)SymCryptModElementIsZero(v27, v35) )
+      SymCryptModElementCreate(a7, *(unsigned int *)(a1 + 36), *(_QWORD *)(a1 + 616));
+      v20 = *(_QWORD *)(a1 + 616);
+      v25 = (unsigned int)(2 * *(_DWORD *)(a1 + 36));
+      *(_QWORD *)&v24 = &a2[v25 + 32];
+      if ( (unsigned int)SymCryptModElementIsZero(v20, v24) )
       {
         goto LABEL_31;
       }
-      v28 = v13 + a7;
-      v29 = a8 - v36;
-      LODWORD(v13) = SymCryptModInv(*(_DWORD **)(a1 + 616), v35, v26, a6, v13 + a7, a8 - v36);
+      LODWORD(v13) = SymCryptModInv(*(_DWORD **)(a1 + 616), v24);
       if ( !(_DWORD)v13 )
       {
-        SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32), v26, (__int64)(a3 + 32), v28, v29);
+        SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32));
         if ( v15 == 34 )
         {
-          SymCryptModMul(
-            *(_DWORD **)(a1 + 616),
-            (__int64)&a2[*(unsigned int *)(a1 + 36) + 32],
-            v26,
-            (__int64)&a3[*(unsigned int *)(a1 + 36) + 32],
-            v28,
-            v29);
+LABEL_41:
+          SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)&a2[*(unsigned int *)(a1 + 36) + 32]);
         }
       }
       break;
     case 98:
       if ( v15 == 17 || v15 == 34 )
       {
-        v30 = SymCryptModElementCreate(a7, *(unsigned int *)(a1 + 36), *(_QWORD *)(a1 + 616));
+        SymCryptModElementCreate(a7, *(unsigned int *)(a1 + 36), *(_QWORD *)(a1 + 616));
         v13 = *(unsigned int *)(a1 + 36);
-        v31 = v30;
         if ( (unsigned int)SymCryptModElementIsZero(*(_QWORD *)(a1 + 616), (__int64)&a2[v13 + 32]) )
         {
           goto LABEL_31;
         }
-        v32 = v13 + a7;
-        v33 = a8 - v13;
-        LODWORD(v13) = SymCryptModInv(*(_DWORD **)(a1 + 616), (__int64)&a2[v13 + 32], v31, a6, v13 + a7, a8 - v13);
+        v21 = v13 + a7;
+        v22 = a8 - v13;
+        LODWORD(v13) = SymCryptModInv(*(_DWORD **)(a1 + 616), (__int64)&a2[v13 + 32]);
         if ( !(_DWORD)v13 )
         {
-          SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32), v31, (__int64)(a3 + 32), v32, v33);
+          SymCryptModMul(*(_DWORD **)(a1 + 616), (__int64)(a2 + 32));
           if ( v15 == 34 )
           {
             SymCryptModElementSetValueUint32(
               0,
               *(_DWORD **)(a1 + 616),
               (unsigned int *)&a3[*(unsigned int *)(a1 + 36) + 32],
-              v32,
-              v33);
+              v21,
+              v22);
           }
         }
       }
       break;
     default:
-      goto LABEL_51;
+      goto LABEL_49;
   }
   return (unsigned int)v13;
 }

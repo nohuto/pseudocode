@@ -44,7 +44,7 @@ __int64 __fastcall ExpSetTimerObject2(__int64 a1, _QWORD *a2, __int64 a3, __int6
   }
   else
   {
-    KeCancelTimer2(v4, 0LL);
+    KeCancelTimer2(v4);
   }
   return 0LL;
 }

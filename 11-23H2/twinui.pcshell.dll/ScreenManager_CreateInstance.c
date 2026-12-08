@@ -80,7 +80,7 @@ LABEL_8:
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a2 + 8LL))(*a2);
       goto LABEL_9;
     }
-    if ( InlineIsEqualGUID(v9, &GUID_859cc9da_cb27_4a90_b8fa_749bb1944473, v17 + 2) )
+    if ( InlineIsEqualGUID(v9, &GUID_859cc9da_cb27_4a90_b8fa_749bb1944473) )
     {
       *a2 = v13;
       goto LABEL_7;

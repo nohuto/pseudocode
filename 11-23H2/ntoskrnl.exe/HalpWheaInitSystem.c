@@ -8,22 +8,22 @@
  *     HalpWheaInitDiscard
  */
 
-__int64 __fastcall HalpWheaInitSystem(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 HalpWheaInitSystem()
 {
-  int v4; // edx
-  __int64 v5; // r8
+  int v0; // edx
+  __int64 v1; // r8
 
-  if ( (unsigned int)HalpInterruptModel(a1, (unsigned int)a1, a3, a4) != 1 )
+  if ( (unsigned int)HalpInterruptModel() != 1 )
   {
     return 0LL;
   }
-  if ( v4 == 19 )
+  if ( v0 == 19 )
   {
     goto LABEL_7;
   }
-  if ( v4 != 12 )
+  if ( v0 != 12 )
   {
-    if ( v4 != 17 )
+    if ( v0 != 17 )
     {
       return 0LL;
     }
@@ -33,9 +33,9 @@ LABEL_7:
     HalpMcaInitializePcrContext();
     return 0LL;
   }
-  if ( v5 )
+  if ( v1 )
   {
-    HalpWheaInitDiscard(v5);
+    HalpWheaInitDiscard(v1);
     return 0LL;
   }
   return 3221225473LL;

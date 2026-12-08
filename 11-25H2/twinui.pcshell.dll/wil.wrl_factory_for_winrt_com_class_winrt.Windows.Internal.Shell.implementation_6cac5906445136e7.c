@@ -20,36 +20,35 @@ __int64 __fastcall wil::wrl_factory_for_winrt_com_class<winrt::Windows::Internal
         _QWORD *a4)
 {
   void *v6; // rbx
-  __int64 v7; // rdx
-  winrt::Windows::Internal::Shell::implementation::CloudPCComponent *v8; // rax
-  __int64 v9; // r12
-  char v10; // r8
-  char v11; // r10
-  char v12; // r11
-  char v13; // di
-  char v14; // si
-  char v15; // r14
-  char v16; // r15
-  __int16 v17; // dx
-  __int16 v18; // cx
-  unsigned int v19; // ebx
-  int v20; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v21; // [rsp+28h] [rbp-50h] BYREF
-  _QWORD *v22; // [rsp+30h] [rbp-48h]
-  int v23; // [rsp+38h] [rbp-40h] BYREF
-  __int16 v24; // [rsp+3Ch] [rbp-3Ch]
-  __int16 v25; // [rsp+3Eh] [rbp-3Ah]
-  char v26; // [rsp+40h] [rbp-38h]
-  char v27; // [rsp+41h] [rbp-37h]
-  char v28; // [rsp+42h] [rbp-36h]
-  char v29; // [rsp+43h] [rbp-35h]
-  char v30; // [rsp+44h] [rbp-34h]
-  char v31; // [rsp+45h] [rbp-33h]
-  char v32; // [rsp+46h] [rbp-32h]
-  char v33; // [rsp+47h] [rbp-31h]
+  winrt::Windows::Internal::Shell::implementation::CloudPCComponent *v7; // rax
+  __int64 v8; // r12
+  char v9; // r8
+  char v10; // r10
+  char v11; // r11
+  char v12; // di
+  char v13; // si
+  char v14; // r14
+  char v15; // r15
+  __int16 v16; // dx
+  __int16 v17; // cx
+  unsigned int v18; // ebx
+  int v19; // [rsp+20h] [rbp-58h] BYREF
+  __int64 v20; // [rsp+28h] [rbp-50h] BYREF
+  _QWORD *v21; // [rsp+30h] [rbp-48h]
+  int v22; // [rsp+38h] [rbp-40h] BYREF
+  __int16 v23; // [rsp+3Ch] [rbp-3Ch]
+  __int16 v24; // [rsp+3Eh] [rbp-3Ah]
+  char v25; // [rsp+40h] [rbp-38h]
+  char v26; // [rsp+41h] [rbp-37h]
+  char v27; // [rsp+42h] [rbp-36h]
+  char v28; // [rsp+43h] [rbp-35h]
+  char v29; // [rsp+44h] [rbp-34h]
+  char v30; // [rsp+45h] [rbp-33h]
+  char v31; // [rsp+46h] [rbp-32h]
+  char v32; // [rsp+47h] [rbp-31h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
 
-  v22 = a4;
+  v21 = a4;
   *a4 = 0LL;
   if ( a2 )
   {
@@ -64,37 +63,35 @@ __int64 __fastcall wil::wrl_factory_for_winrt_com_class<winrt::Windows::Internal
   {
     v6 = operator new(184LL);
     memset_0(v6, 0, 0xB8uLL);
-    v8 = winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::CloudPCComponent>>::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::CloudPCComponent>>(
-           (winrt::Windows::Internal::Shell::implementation::CloudPCComponent *)v6,
-           v7);
-    v9 = ((unsigned __int64)v8 + 88) & -(__int64)(v8 != 0LL);
-    v21 = v9;
-    v10 = *((_BYTE *)a3 + 8);
-    v11 = *((_BYTE *)a3 + 9);
-    v12 = *((_BYTE *)a3 + 10);
+    v7 = winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::CloudPCComponent>>::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::CloudPCComponent>>((winrt::Windows::Internal::Shell::implementation::CloudPCComponent *)v6);
+    v8 = ((unsigned __int64)v7 + 88) & -(__int64)(v7 != 0LL);
+    v20 = v8;
+    v9 = *((_BYTE *)a3 + 8);
+    v10 = *((_BYTE *)a3 + 9);
+    v11 = *((_BYTE *)a3 + 10);
     LOBYTE(v6) = *((_BYTE *)a3 + 11);
-    v13 = *((_BYTE *)a3 + 12);
-    v14 = *((_BYTE *)a3 + 13);
-    v15 = *((_BYTE *)a3 + 14);
-    v16 = *((_BYTE *)a3 + 15);
-    v17 = *((_WORD *)a3 + 3);
-    v18 = *((_WORD *)a3 + 2);
-    v23 = *a3;
-    v24 = v18;
-    v25 = v17;
+    v12 = *((_BYTE *)a3 + 12);
+    v13 = *((_BYTE *)a3 + 13);
+    v14 = *((_BYTE *)a3 + 14);
+    v15 = *((_BYTE *)a3 + 15);
+    v16 = *((_WORD *)a3 + 3);
+    v17 = *((_WORD *)a3 + 2);
+    v22 = *a3;
+    v23 = v17;
+    v24 = v16;
+    v25 = v9;
     v26 = v10;
     v27 = v11;
-    v28 = v12;
-    v29 = (char)v6;
+    v28 = (char)v6;
+    v29 = v12;
     v30 = v13;
     v31 = v14;
     v32 = v15;
-    v33 = v16;
-    v19 = *winrt::Windows::Foundation::IUnknown::as(&v21, &v20, (__int64)&v23, (__int64)v22);
-    if ( v9 )
+    v18 = *winrt::Windows::Foundation::IUnknown::as(&v20, &v19, (__int64)&v22, (__int64)v21);
+    if ( v8 )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v21);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v20);
     }
-    return v19;
+    return v18;
   }
 }

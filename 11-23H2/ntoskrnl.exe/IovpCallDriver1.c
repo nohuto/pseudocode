@@ -261,7 +261,7 @@ LABEL_16:
             {
               *(_DWORD *)(a1 + 24) |= 0x10000000u;
             }
-            VfDevObjMarkDeviceRemoved((__int64)v28);
+            VfDevObjMarkDeviceRemoved();
           }
           if ( v47 )
           {

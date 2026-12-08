@@ -142,7 +142,7 @@ char __fastcall PopBatteryApplyCompositeState(int *a1, int a2, int a3)
     {
       v12 = (*(_QWORD *)&SharedUserData.InterruptTime.LowPart - qword_140F11610 + 5000) / 0x2710uLL;
     }
-    PopSqmBatteryUpdate(v11, v10, v7, (unsigned int)v12);
+    PopSqmBatteryUpdate(v11, v10);
     PopBatteryTracePercentageRemaining(v11, v10, v7, v12);
     qword_140F11610 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
   }

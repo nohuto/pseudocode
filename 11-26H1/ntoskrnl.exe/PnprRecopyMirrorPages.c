@@ -13,18 +13,16 @@ __int64 PnprRecopyMirrorPages()
 {
   __int64 Number; // rcx
   __int64 i; // rbx
-  int v2; // eax
-  int v3; // edx
-  int v4; // eax
-  int v5; // r8d
-  __int64 v6; // rcx
-  int v7; // eax
-  int v8; // eax
+  int v2; // edx
+  int v3; // r8d
+  __int64 v4; // rcx
+  int v5; // eax
+  int v6; // eax
   __int64 result; // rax
-  int v10; // r8d
-  __int64 v11; // rdx
-  int v12; // ecx
-  int v13; // ecx
+  int v8; // r8d
+  __int64 v9; // rdx
+  int v10; // ecx
+  int v11; // ecx
 
   Number = KeGetPcr()->Prcb.Number;
   PnprGetStackLimits((char **)(PnprContext + 216 + 8 * Number), (unsigned __int64 *)(PnprContext + 16600 + 8 * Number));
@@ -33,40 +31,38 @@ __int64 PnprRecopyMirrorPages()
     v2 = PnprRecopyAddress(
            *(_QWORD *)(PnprContext + 8 * i + 216),
            *(_DWORD *)(PnprContext + 8 * i + 16600) - (unsigned int)*(_QWORD *)(PnprContext + 8 * i + 216));
-    v3 = v2;
     if ( v2 < 0 )
     {
-      v5 = 5085;
+      v3 = 5085;
       goto LABEL_11;
     }
     if ( (_DWORD)i != *(_DWORD *)(PnprContext + 180) )
     {
-      v4 = PnprRecopyMappingReserve((__int64 *)(*(_QWORD *)(PnprContext + 144) + 24 * i), (unsigned int)v2);
-      v3 = v4;
-      if ( v4 < 0 )
+      v2 = PnprRecopyMappingReserve((__int64 *)(*(_QWORD *)(PnprContext + 144) + 24 * i));
+      if ( v2 < 0 )
       {
-        v5 = 5101;
+        v3 = 5101;
         goto LABEL_11;
       }
-      v3 = PnprRecopyMappingReserve((__int64 *)(*(_QWORD *)(PnprContext + 136) + 24 * i), (unsigned int)v4);
-      if ( v3 < 0 )
+      v2 = PnprRecopyMappingReserve((__int64 *)(*(_QWORD *)(PnprContext + 136) + 24 * i));
+      if ( v2 < 0 )
       {
-        v5 = 5109;
+        v3 = 5109;
 LABEL_11:
-        v6 = PnprContext;
-        v7 = *(_DWORD *)(PnprContext + 33288);
-        if ( !v7 )
+        v4 = PnprContext;
+        v5 = *(_DWORD *)(PnprContext + 33288);
+        if ( !v5 )
         {
-          v7 = v5;
+          v5 = v3;
         }
-        *(_DWORD *)(PnprContext + 33288) = v7;
-        v8 = *(_DWORD *)(v6 + 33292);
-        if ( !v8 )
+        *(_DWORD *)(PnprContext + 33288) = v5;
+        v6 = *(_DWORD *)(v4 + 33292);
+        if ( !v6 )
         {
-          v8 = 1;
+          v6 = 1;
         }
-        *(_DWORD *)(v6 + 33292) = v8;
-        return (unsigned int)v3;
+        *(_DWORD *)(v4 + 33292) = v6;
+        return (unsigned int)v2;
       }
     }
   }
@@ -78,24 +74,24 @@ LABEL_11:
     {
       return 0LL;
     }
-    v10 = 5133;
+    v8 = 5133;
   }
   else
   {
-    v10 = 5121;
+    v8 = 5121;
   }
-  v11 = PnprContext;
-  v12 = *(_DWORD *)(PnprContext + 33288);
-  if ( !v12 )
+  v9 = PnprContext;
+  v10 = *(_DWORD *)(PnprContext + 33288);
+  if ( !v10 )
   {
-    v12 = v10;
+    v10 = v8;
   }
-  *(_DWORD *)(PnprContext + 33288) = v12;
-  v13 = *(_DWORD *)(v11 + 33292);
-  if ( !v13 )
+  *(_DWORD *)(PnprContext + 33288) = v10;
+  v11 = *(_DWORD *)(v9 + 33292);
+  if ( !v11 )
   {
-    v13 = 1;
+    v11 = 1;
   }
-  *(_DWORD *)(v11 + 33292) = v13;
+  *(_DWORD *)(v9 + 33292) = v11;
   return result;
 }

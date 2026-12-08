@@ -110,6 +110,6 @@ LABEL_7:
   }
   if ( (MmVerifierData & 0x1000) != 0 )
   {
-    ViTargetAddToCounter(*(_QWORD *)a1, 200LL, 0xD0u, -(__int64)*(unsigned int *)(*(_QWORD *)(a1 + 8) + 40LL));
+    ViTargetAddToCounter(*(_QWORD *)a1, 0xC8u, 0xD0u, -(__int64)*(unsigned int *)(*(_QWORD *)(a1 + 8) + 40LL));
   }
 }

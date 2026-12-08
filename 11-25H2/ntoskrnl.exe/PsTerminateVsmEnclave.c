@@ -40,7 +40,7 @@ NTSTATUS __fastcall PsTerminateVsmEnclave(__int64 a1, int a2)
   v16 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v6 = KeAbPreAcquire(a1 + 48, 0LL);
   if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v2, 0, v6, (__int64)v2);
@@ -56,7 +56,7 @@ NTSTATUS __fastcall PsTerminateVsmEnclave(__int64 a1, int a2)
     {
       *(_DWORD *)(a1 + 40) = 0;
       *(_DWORD *)(a1 + 44) = 2;
-      v8 = KeAbPreAcquire(a1 + 112, 0LL, 0LL);
+      v8 = KeAbPreAcquire(a1 + 112, 0LL);
       v9 = v8;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 112), 0LL) )
       {

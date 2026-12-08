@@ -39,7 +39,7 @@ void *__fastcall NvmeAllocateContiguousMemoryWithPreferredNode(
   HighestAcceptableAddress = a2[176];
   v21.QuadPart = 0LL;
   LowestAcceptableAddress = v6;
-  if ( IsDmarEnabled((__int64)a2, v6.QuadPart, HighestAcceptableAddress.QuadPart, (unsigned int)NumberOfBytes) )
+  if ( IsDmarEnabled((__int64)a2) )
   {
     ContiguousNodeMemory = (PVOID)(*(__int64 (__fastcall **)(PHYSICAL_ADDRESS, PHYSICAL_ADDRESS *, PHYSICAL_ADDRESS *))(*(_QWORD *)(v4.QuadPart + 8) + 272LL))(
                                     v4,

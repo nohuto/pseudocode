@@ -25,15 +25,14 @@ __int64 __fastcall VfSuspectApplyDifVolatileVerification(__int64 a1, unsigned __
   if ( (unsigned int)VfTargetDriversEnableVerifier(v2, a2) )
   {
     _InterlockedExchange(&ViLookasideAlreadyLoadedDrivers, 1);
-    v5 = ViThunkApplyWdmThunksCurrentSession(
-           a1,
-           (unsigned int)_InterlockedExchange(&ViResourcesAlreadyLoadedDrivers, 1));
+    _InterlockedExchange(&ViResourcesAlreadyLoadedDrivers, 1);
+    v5 = ViThunkApplyWdmThunksCurrentSession(a1);
     if ( v5 >= 0 )
     {
       if ( VfDifCallbackReplacementRequested() && (v5 = VfTargetReplaceIoCallbacks(v2, v6), v5 < 0) )
       {
         VfThunkApplyPristineToAllSession(a1);
-        VfTargetDriversDisableVerifier(a1);
+        VfTargetDriversDisableVerifier();
       }
       else
       {

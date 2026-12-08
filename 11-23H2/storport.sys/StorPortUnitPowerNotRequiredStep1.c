@@ -43,7 +43,7 @@ void __fastcall StorPortUnitPowerNotRequiredStep1(__int64 Context)
     {
       if ( RaidIsUnitControlSupported(Context, 5) )
       {
-        RaidUnitSendPoFxPowerRequiredToMiniport(Context, 0);
+        RaidUnitSendPoFxPowerRequiredToMiniport(Context, 0LL);
       }
     }
     StorPortUnitPowerNotRequiredStep2((char *)Context);

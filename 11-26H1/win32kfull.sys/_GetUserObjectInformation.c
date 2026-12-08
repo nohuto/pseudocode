@@ -143,7 +143,7 @@ LABEL_16:
               v9 = 4;
               if ( a4 >= 4 )
               {
-                LOBYTE(v8) = v18 == *(_QWORD ****)(W32GetUserSessionState(v15, v14, v16) + 20312);
+                LOBYTE(v8) = v18 == *(_QWORD ****)(W32GetUserSessionState(v15, v14) + 20312);
                 *(_DWORD *)a3 = v8;
                 goto LABEL_44;
               }

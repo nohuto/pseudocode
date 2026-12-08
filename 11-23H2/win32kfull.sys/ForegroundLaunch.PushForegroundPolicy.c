@@ -117,7 +117,7 @@ LABEL_9:
       else
       {
         v19 = LockProcessByClientId(a1, &Process);
-        if ( HmgLockResultBase<META>::operator bool(&Process, 0LL) && v22 == 1 )
+        if ( HmgLockResultBase<META>::operator bool(&Process) && v22 == 1 )
         {
           if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             && (WPP_GLOBAL_Control->Flags[0] & 2) != 0

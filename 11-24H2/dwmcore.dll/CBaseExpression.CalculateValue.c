@@ -745,8 +745,7 @@ LABEL_54:
                 {
                   gsl::span<AnimationHelper::AnimatedProperty const * const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
                     v182,
-                    (__int64)&CComponentTransform3D::k_rgAnimDef,
-                    v170);
+                    (__int64)&CComponentTransform3D::k_rgAnimDef);
                   AnimatablePropertyInfo = (const struct AnimationHelper::AnimatedProperty *)AnimationHelper::FindAnimatablePropertyInfo(
                                                                                                v182,
                                                                                                v174,
@@ -1025,8 +1024,7 @@ LABEL_106:
                       {
                         gsl::span<AnimationHelper::AnimatedProperty const * const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
                           v181,
-                          (__int64)&CComponentTransform2D::k_rgAnimDef,
-                          v170);
+                          (__int64)&CComponentTransform2D::k_rgAnimDef);
                         v74 = (const struct AnimationHelper::AnimatedProperty *)AnimationHelper::FindAnimatablePropertyInfo(
                                                                                   v181,
                                                                                   v71,
@@ -1240,8 +1238,7 @@ LABEL_58:
                 {
                   gsl::span<AnimationHelper::AnimatedProperty const * const,-1>::storage_type<gsl::details::extent_type<-1>>::storage_type<gsl::details::extent_type<-1>>(
                     v180,
-                    (__int64)&CComponentTransform3D::k_rgAnimDef,
-                    v170);
+                    (__int64)&CComponentTransform3D::k_rgAnimDef);
                   v47 = (const struct AnimationHelper::AnimatedProperty *)AnimationHelper::FindAnimatablePropertyInfo(
                                                                             v180,
                                                                             v46,

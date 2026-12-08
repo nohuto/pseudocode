@@ -139,7 +139,7 @@ __int64 __fastcall CRenderTargetManager::RenderAndPresent(CRenderTargetManager *
           &v32,
           &v31,
           ((char *)v34 - (_BYTE *)lpMem) >> 4,
-          0LL);
+          0);
         Ptr = (CRenderTargetManager *)v37.Ptr;
       }
     }

@@ -21,7 +21,7 @@
  *     memset
  */
 
-unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, unsigned int a2, char a3, char a4)
+unsigned __int8 __fastcall KiProcessThreadWaitList(struct _KPRCB *a1, char a2, char a3, char a4)
 {
   struct _SINGLE_LIST_ENTRY *Next; // rbx
   struct _SINGLE_LIST_ENTRY *v6; // rdi

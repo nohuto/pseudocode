@@ -168,7 +168,7 @@ LABEL_39:
               v16 = Pa;
               goto LABEL_33;
             }
-            v15 = PnpProcessCustomDeviceEvent((__int64 *)&Pa, (__int64)Pa);
+            v15 = PnpProcessCustomDeviceEvent((__int64 *)&Pa);
           }
           else
           {

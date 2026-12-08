@@ -87,7 +87,7 @@ __int64 __fastcall _ComputeThumbailIDFromRecoveryEntry(const unsigned __int8 **a
         --v15;
       }
       while ( v15 );
-      GlobalAssocCounter = GetGlobalAssocCounter(v16, 0LL, 0LL);
+      GlobalAssocCounter = GetGlobalAssocCounter();
       p_GlobalAssocCounter = (unsigned __int8 *)&GlobalAssocCounter;
       do
       {
@@ -124,7 +124,7 @@ __int64 __fastcall _ComputeThumbailIDFromRecoveryEntry(const unsigned __int8 **a
         --v24;
       }
       while ( v24 );
-      GlobalAssocCounter = GetGlobalAssocCounter(v28, 0LL, 0LL);
+      GlobalAssocCounter = GetGlobalAssocCounter();
       v29 = (unsigned __int8 *)&GlobalAssocCounter;
       v30 = 4LL;
       do

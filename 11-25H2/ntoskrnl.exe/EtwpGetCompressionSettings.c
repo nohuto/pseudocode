@@ -31,7 +31,7 @@ __int64 __fastcall EtwpGetCompressionSettings(unsigned __int16 *a1, unsigned int
   {
     *a2 = v2;
     v8 = (signed __int64 *)(v6 + 352);
-    v9 = KeAbPreAcquire((__int64)(v6 + 352), 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)(v6 + 352), 0LL);
     if ( _InterlockedCompareExchange64(v8, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v8, 0, v9, (__int64)v8);

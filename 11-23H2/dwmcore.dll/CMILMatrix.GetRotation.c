@@ -12,47 +12,43 @@ __int64 __fastcall CMILMatrix::GetRotation(CMILMatrix *this)
 {
   unsigned int v2; // ebx
   __int64 v3; // rdx
-  __int64 v4; // r8
+  __int64 v4; // rdx
   __int64 v5; // rdx
-  __int64 v6; // r8
-  unsigned int v7; // eax
-  __int64 v8; // rdx
-  unsigned int v9; // eax
-  __int64 v10; // r8
-  int v11; // eax
-  int v12; // edx
-  int v13; // r8d
-  int v14; // r9d
+  unsigned int v6; // eax
+  int v7; // eax
+  int v8; // edx
+  int v9; // r8d
+  int v10; // r9d
 
   v2 = 0;
   if ( CMILMatrix::Is2DAxisAlignedPreserving(this) )
   {
-    CalcMatrixEpsilonValue(*(float *)this, v3, v4);
-    v7 = CalcMatrixEpsilonValue(*((float *)this + 1), v5, v6);
-    v9 = CalcMatrixEpsilonValue(*((float *)this + 4), v8, v7);
-    v11 = CalcMatrixEpsilonValue(*((float *)this + 5), v9, v10);
-    if ( v14 == 1 )
+    CalcMatrixEpsilonValue(*(float *)this, v3);
+    CalcMatrixEpsilonValue(*((float *)this + 1), v4);
+    v6 = CalcMatrixEpsilonValue(*((float *)this + 4), v5);
+    v7 = CalcMatrixEpsilonValue(*((float *)this + 5), v6);
+    if ( v10 == 1 )
     {
-      if ( !v13 && !v12 )
+      if ( !v9 && !v8 )
       {
-        return v11 == 1;
+        return v7 == 1;
       }
     }
-    else if ( v14 )
+    else if ( v10 )
     {
-      if ( v14 == -1 && !v13 && !v12 && v11 == -1 )
+      if ( v10 == -1 && !v9 && !v8 && v7 == -1 )
       {
         return 3;
       }
     }
-    else if ( v13 == 1 )
+    else if ( v9 == 1 )
     {
-      if ( v12 == -1 && !v11 )
+      if ( v8 == -1 && !v7 )
       {
         return 2;
       }
     }
-    else if ( v13 == -1 && v12 == 1 && !v11 )
+    else if ( v9 == -1 && v8 == 1 && !v7 )
     {
       return 4;
     }

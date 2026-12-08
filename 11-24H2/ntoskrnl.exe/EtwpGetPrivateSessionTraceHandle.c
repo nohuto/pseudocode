@@ -52,7 +52,7 @@ __int64 __fastcall EtwpGetPrivateSessionTraceHandle(_DWORD *a1, unsigned int a2,
   CurrentThread = KeGetCurrentThread();
   v8 = v6 + 4352;
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire(v8 + 16, 0LL, 0LL);
+  v9 = KeAbPreAcquire(v8 + 16, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 16), 0LL) )
   {

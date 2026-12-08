@@ -122,7 +122,7 @@ LABEL_48:
     }
     return v15;
   }
-  v13 = KeAbPreAcquire(v12 - 16, 0LL, 0LL);
+  v13 = KeAbPreAcquire(v12 - 16, 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v12 - 16), 0LL) )
   {

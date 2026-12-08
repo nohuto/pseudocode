@@ -36,7 +36,7 @@ __int64 __fastcall MiInitializeSystemImageRegion(__int64 a1)
 
   v1 = qword_140E38048;
   v3 = qword_140E38040;
-  if ( !(unsigned int)MiInitializeDynamicRegion(11, qword_140E38040, qword_140E38048) )
+  if ( !(unsigned int)MiInitializeDynamicRegion(11) )
   {
     return 0LL;
   }

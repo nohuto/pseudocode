@@ -29,7 +29,7 @@ __int64 __fastcall KiComputeNewPriorityNonStacking(struct _KTHREAD *a1, __int64 
       v8 = 7;
       if ( a3 )
       {
-        KiClearForegroundBoost((__int64)a1, 7LL);
+        KiClearForegroundBoost((__int64)a1);
       }
     }
     else

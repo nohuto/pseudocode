@@ -18,12 +18,11 @@
  *     IppSendErrorListForDiscardReason
  */
 
-void __fastcall IppDiscardSendPackets(__int64 a1, __int64 a2, __int64 a3, char a4, char a5, int a6, int a7, int a8)
+void __fastcall IppDiscardSendPackets(__int64 a1, __int64 a2, int a3, char a4, char a5, int a6, int a7, int a8)
 {
   __int64 v8; // rax
   __int64 v10; // r10
   _QWORD *v12; // rcx
-  int v13; // edi
   __int64 v15; // r11
   _QWORD *v16; // r9
   int SegmentationOffloadPacketCount; // eax
@@ -34,7 +33,6 @@ void __fastcall IppDiscardSendPackets(__int64 a1, __int64 a2, __int64 a3, char a
   LODWORD(v8) = HIDWORD(KeGetPcr()[1].LockArray);
   v10 = *(_QWORD *)(a1 + 20232);
   v12 = *(_QWORD **)(a2 + 8);
-  v13 = a3;
   v15 = 192 * v8;
   v16 = (_QWORD *)v12[1];
   if ( v12[20] || v12[40] )
@@ -53,13 +51,13 @@ void __fastcall IppDiscardSendPackets(__int64 a1, __int64 a2, __int64 a3, char a
   *(_DWORD *)(v15 + v10 + 152) += SegmentationOffloadPacketCount;
   if ( (unk_1C0222706 & 0x40) != 0 || byte_1C0222880 )
   {
-    PacketCount = IppGetPacketCount(*(_QWORD **)(a2 + 8), a2, a3, *(_QWORD *)(a2 + 216));
+    PacketCount = IppGetPacketCount(*(_QWORD **)(a2 + 8));
     IppLogPacketDiscard(
       *(_WORD *)(a1 + 28),
       *(unsigned __int16 *)(a2 + 104),
       *(unsigned int **)(a2 + 256),
       *(unsigned int **)(a2 + 240),
-      v13,
+      a3,
       PacketCount,
       0,
       v20,
@@ -67,9 +65,9 @@ void __fastcall IppDiscardSendPackets(__int64 a1, __int64 a2, __int64 a3, char a
       a7,
       a8);
   }
-  if ( v13 != 2 && v13 != 9 && v13 != 130 && a4 )
+  if ( a3 != 2 && a3 != 9 && a3 != 130 && a4 )
   {
-    IppSendErrorListForDiscardReason(0, (int *)a1, (_QWORD *)a2, v13, a6);
+    IppSendErrorListForDiscardReason(0, (int *)a1, (_QWORD *)a2, a3, a6);
   }
   if ( a5 )
   {

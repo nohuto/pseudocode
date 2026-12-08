@@ -28,7 +28,7 @@ void __fastcall IoUnregisterIoTracking(_QWORD *P)
   IopIrpExtensionControl(2, 0);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v3 = KeAbPreAcquire((__int64)&IopPerfIoTrackingLock, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&IopPerfIoTrackingLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&IopPerfIoTrackingLock, 0LL);
   v5 = v3;
   if ( v4 )

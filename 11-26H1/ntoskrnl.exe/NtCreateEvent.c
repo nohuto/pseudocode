@@ -32,7 +32,7 @@ NTSTATUS NtCreateEvent(
         EVENT_TYPE EventType,
         BOOLEAN InitialState)
 {
-  unsigned __int8 PreviousMode; // si
+  char PreviousMode; // si
   POBJECT_TYPE *v9; // r15
   struct _KPRCB *CurrentPrcb; // r14
   _GENERAL_LOOKASIDE *P; // rdi

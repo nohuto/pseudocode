@@ -31,7 +31,7 @@ void __fastcall KeUnregisterAvailableCpusChangeNotification(_EX_RUNDOWN_REF *P)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire((__int64)&KiAvailableCpusSubscriptionLock, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&KiAvailableCpusSubscriptionLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&KiAvailableCpusSubscriptionLock, 0LL);
   v5 = v3;
   if ( v4 )
@@ -66,7 +66,7 @@ void __fastcall KeUnregisterAvailableCpusChangeNotification(_EX_RUNDOWN_REF *P)
   if ( P->Count )
   {
     v9 = (unsigned __int64 *)(v8[56] + 32LL);
-    v10 = KeAbPreAcquire((__int64)v9, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)v9, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
     {

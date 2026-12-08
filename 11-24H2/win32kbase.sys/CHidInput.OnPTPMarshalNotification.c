@@ -18,7 +18,7 @@ __int64 __fastcall CHidInput::OnPTPMarshalNotification(CHidInput *this)
   _BYTE v4[24]; // [rsp+58h] [rbp-30h] BYREF
 
   InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v3, "OnPTPMarshalNotification", 0LL);
-  InputTraceLogging::Mouse::InjectInput(1, *((_QWORD *)this + 174));
+  InputTraceLogging::Mouse::InjectInput(1);
   if ( (unsigned int)Feature_NTUSER_Compartment__private_IsEnabledDeviceUsageNoInline() )
   {
     UIPrivilegeIsolation::SourceSecurityIdentityStorage::Deserialize((unsigned int *)this + 351, (ULONG_PTR)v4);

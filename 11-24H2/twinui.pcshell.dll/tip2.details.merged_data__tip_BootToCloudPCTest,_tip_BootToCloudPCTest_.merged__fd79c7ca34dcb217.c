@@ -10,16 +10,8 @@
 __int64 __fastcall tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>(
         __int64 a1)
 {
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  _OWORD v4[3]; // [rsp+50h] [rbp-30h] BYREF
-
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *(_QWORD *)&v3 = 0x4015027B8CA5LL;
-  *((_QWORD *)&v3 + 1) = "BootToCloudPCTest";
-  v4[0] = v3;
-  v4[1] = 0x601uLL;
-  v4[2] = 0uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v4);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   _tip_BootToCloudPCTest::_tip_BootToCloudPCTest((_tip_BootToCloudPCTest *)(a1 + 256));
   *(_QWORD *)a1 = &tip2::details::merged_data<_tip_BootToCloudPCTest,_tip_BootToCloudPCTest>::`vftable';
   *(_DWORD *)(a1 + 368) = 1;

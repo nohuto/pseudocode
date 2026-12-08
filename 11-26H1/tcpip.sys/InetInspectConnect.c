@@ -41,73 +41,71 @@ __int64 __fastcall InetInspectConnect(
   __int64 v24; // rcx
   __int64 v25; // rsi
   __int64 v26; // r8
-  __int64 v27; // rdx
-  __int64 v28; // rdx
-  int v29; // ecx
-  __int64 v30; // rcx
+  int v27; // ecx
+  __int64 v28; // rcx
   __int64 Next_high; // rax
   ULONG LowPart; // eax
-  __int64 v33; // rcx
-  int *v34; // r12
-  int v35; // ecx
-  _DWORD *v36; // r14
-  KIRQL v37[8]; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v38; // [rsp+68h] [rbp-98h]
-  __int64 v39; // [rsp+70h] [rbp-90h]
-  __int64 v40; // [rsp+78h] [rbp-88h]
-  __int64 v41; // [rsp+80h] [rbp-80h]
-  __int128 v42; // [rsp+88h] [rbp-78h] BYREF
-  __int128 v43; // [rsp+98h] [rbp-68h]
-  __int16 v44; // [rsp+B0h] [rbp-50h] BYREF
-  int v45; // [rsp+B2h] [rbp-4Eh]
-  __int16 v46; // [rsp+B6h] [rbp-4Ah]
-  __int64 v47; // [rsp+B8h] [rbp-48h]
-  int v48; // [rsp+C0h] [rbp-40h]
-  __int16 v49; // [rsp+C4h] [rbp-3Ch]
-  __int16 v50; // [rsp+C6h] [rbp-3Ah]
-  __int16 v51; // [rsp+C8h] [rbp-38h]
-  __int16 v52; // [rsp+CAh] [rbp-36h]
-  int v53; // [rsp+CCh] [rbp-34h]
-  __int64 v54; // [rsp+D0h] [rbp-30h]
-  __int64 v55; // [rsp+D8h] [rbp-28h]
-  __int64 v56; // [rsp+E0h] [rbp-20h]
-  __int64 v57; // [rsp+E8h] [rbp-18h]
-  __int64 v58; // [rsp+F0h] [rbp-10h]
+  __int64 v31; // rcx
+  int *v32; // r12
+  int v33; // ecx
+  _DWORD *v34; // r14
+  KIRQL v35[8]; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v36; // [rsp+68h] [rbp-98h]
+  __int64 v37; // [rsp+70h] [rbp-90h]
+  __int64 v38; // [rsp+78h] [rbp-88h]
+  __int64 v39; // [rsp+80h] [rbp-80h]
+  __int128 v40; // [rsp+88h] [rbp-78h] BYREF
+  __int128 v41; // [rsp+98h] [rbp-68h]
+  __int16 v42; // [rsp+B0h] [rbp-50h] BYREF
+  int v43; // [rsp+B2h] [rbp-4Eh]
+  __int16 v44; // [rsp+B6h] [rbp-4Ah]
+  __int64 v45; // [rsp+B8h] [rbp-48h]
+  int v46; // [rsp+C0h] [rbp-40h]
+  __int16 v47; // [rsp+C4h] [rbp-3Ch]
+  __int16 v48; // [rsp+C6h] [rbp-3Ah]
+  __int16 v49; // [rsp+C8h] [rbp-38h]
+  __int16 v50; // [rsp+CAh] [rbp-36h]
+  int v51; // [rsp+CCh] [rbp-34h]
+  __int64 v52; // [rsp+D0h] [rbp-30h]
+  __int64 v53; // [rsp+D8h] [rbp-28h]
+  __int64 v54; // [rsp+E0h] [rbp-20h]
+  __int64 v55; // [rsp+E8h] [rbp-18h]
+  __int64 v56; // [rsp+F0h] [rbp-10h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+100h] [rbp+0h] BYREF
-  GUID v60; // [rsp+118h] [rbp+18h] BYREF
+  GUID v58; // [rsp+118h] [rbp+18h] BYREF
 
   v12 = 0;
-  *(_QWORD *)&v60.Data1 = a11;
+  *(_QWORD *)&v58.Data1 = a11;
   v15 = *(_QWORD *)a5;
-  v40 = a12;
-  v39 = *(_QWORD *)(a5 + 16);
-  v45 = 0;
-  v46 = 0;
-  v52 = 0;
-  v41 = a1;
+  v38 = a12;
+  v37 = *(_QWORD *)(a5 + 16);
+  v43 = 0;
+  v44 = 0;
+  v50 = 0;
+  v39 = a1;
   v16 = *(_DWORD *)(a4 + 652);
-  v37[0] = 0;
+  v35[0] = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v42 = 0LL;
-  v43 = 0LL;
+  v40 = 0LL;
+  v41 = 0LL;
   if ( v16 != EQoSPolicyEpoch )
   {
-    RtlAcquireReadLock((volatile signed __int32 *)&EQoSPolicyTableListLock, v37);
+    RtlAcquireReadLock((volatile signed __int32 *)&EQoSPolicyTableListLock, v35);
     if ( EQoSPolicyTableList == &EQoSPolicyTableList )
     {
       _InterlockedDecrement(&dword_140233098);
-      KeLowerIrql(v37[0]);
+      KeLowerIrql(v35[0]);
       *(_DWORD *)(a4 + 652) = EQoSPolicyEpoch;
       goto LABEL_2;
     }
     _InterlockedDecrement(&dword_140233098);
     v20 = 0LL;
     v21 = *(_DWORD *)(a4 + 48);
-    v38 = 0LL;
+    v36 = 0LL;
     if ( (v21 & 0x200) == 0 )
     {
       InitializeEndpointContextFromParentContext((PKSPIN_LOCK)a4);
-      v20 = v38;
+      v20 = v36;
     }
     v22 = *(_QWORD *)(a4 + 480) + 8LL;
     v23 = **(_QWORD **)(*(_QWORD *)(*(_QWORD *)(a4 + 488) + 224LL) + 8LL);
@@ -118,50 +116,50 @@ __int64 __fastcall InetInspectConnect(
     if ( v15 )
     {
       v24 = *(_QWORD *)(v15 + 8);
-      v47 = *(_QWORD *)(v24 + 16);
-      v48 = *(_DWORD *)(v24 + 56);
+      v45 = *(_QWORD *)(v24 + 16);
+      v46 = *(_DWORD *)(v24 + 56);
     }
     else
     {
-      v47 = 0LL;
-      v48 = 0;
+      v45 = 0LL;
+      v46 = 0;
     }
-    v58 = v20;
-    v44 = 127;
-    v49 = a6;
-    v55 = v39;
-    v54 = v15;
-    v50 = a7;
-    v51 = a8;
-    v53 = 6;
-    v56 = v22;
-    v57 = v23;
-    EQoSPolicyFindExactMatch((__int64)&v44, (__int64)&v42);
-    v25 = *((_QWORD *)&v42 + 1);
-    if ( *((_QWORD *)&v42 + 1) )
+    v56 = v20;
+    v42 = 127;
+    v47 = a6;
+    v53 = v37;
+    v52 = v15;
+    v48 = a7;
+    v49 = a8;
+    v51 = 6;
+    v54 = v22;
+    v55 = v23;
+    EQoSPolicyFindExactMatch((__int64)&v42, (__int64)&v40);
+    v25 = *((_QWORD *)&v40 + 1);
+    if ( *((_QWORD *)&v40 + 1) )
     {
       KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(a4 + 632), &LockHandle);
       while ( *(_DWORD *)(a4 + 640) )
       {
         ;
       }
-      v26 = v43;
-      *(_DWORD *)(a4 + 652) = DWORD2(v43);
+      v26 = v41;
+      *(_DWORD *)(a4 + 652) = DWORD2(v41);
       if ( !QimAttachEQoSProfileToQimContext(a4 + 632, v25, v26) )
       {
         KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
-        KeLowerIrql(v37[0]);
-        EQoSDereferenceQoSProfile(v25, v27);
-        EQoSDereferenceQoSFlow(v43, v28);
+        KeLowerIrql(v35[0]);
+        EQoSDereferenceQoSProfile(v25);
+        EQoSDereferenceQoSFlow(v41);
         goto LABEL_2;
       }
       KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
     }
     else
     {
-      *(_DWORD *)(a4 + 652) = DWORD2(v43);
+      *(_DWORD *)(a4 + 652) = DWORD2(v41);
     }
-    KeLowerIrql(v37[0]);
+    KeLowerIrql(v35[0]);
   }
 LABEL_2:
   _InterlockedOr((volatile signed __int32 *)(a4 + 648), 0x80u);
@@ -170,46 +168,46 @@ LABEL_2:
   {
     goto LABEL_3;
   }
-  v34 = *(int **)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
-  v35 = *v34;
-  if ( *v34 == 1 )
+  v32 = *(int **)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
+  v33 = *v32;
+  if ( *v32 == 1 )
   {
     memset(&LockHandle, 0, 20);
     KeQueryDpcWatchdogInformation((PKDPC_WATCHDOG_INFORMATION)&LockHandle);
     Next_high = HIDWORD(LockHandle.LockQueue.Next);
-    v30 = 20LL;
+    v28 = 20LL;
     goto LABEL_30;
   }
-  if ( !v35 )
+  if ( !v33 )
   {
-    *v34 = 3;
-    *(_OWORD *)(v34 + 14) = 0LL;
-    *(_OWORD *)(v34 + 18) = 0LL;
-    *(_OWORD *)(v34 + 22) = 0LL;
-    *(_OWORD *)(v34 + 2) = 0LL;
-    *(_OWORD *)(v34 + 6) = 0LL;
-    *(_OWORD *)(v34 + 10) = 0LL;
-    v34[26] = 1;
+    *v32 = 3;
+    *(_OWORD *)(v32 + 14) = 0LL;
+    *(_OWORD *)(v32 + 18) = 0LL;
+    *(_OWORD *)(v32 + 22) = 0LL;
+    *(_OWORD *)(v32 + 2) = 0LL;
+    *(_OWORD *)(v32 + 6) = 0LL;
+    *(_OWORD *)(v32 + 10) = 0LL;
+    v32[26] = 1;
 LABEL_29:
-    v30 = 2LL;
+    v28 = 2LL;
     Next_high = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
 LABEL_30:
-    *(_QWORD *)&v34[v30] = Next_high;
+    *(_QWORD *)&v32[v28] = Next_high;
     goto LABEL_31;
   }
-  v29 = v35 - 2;
-  if ( v29 )
+  v27 = v33 - 2;
+  if ( v27 )
   {
-    if ( v29 != 1 )
+    if ( v27 != 1 )
     {
 LABEL_31:
       v12 = 1;
       goto LABEL_3;
     }
-    ++v34[26];
+    ++v32[26];
     goto LABEL_29;
   }
-  *((_QWORD *)v34 + 8) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+  *((_QWORD *)v32 + 8) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
   v12 = 1;
 LABEL_3:
   v18 = WfpAleAuthorizeConnect(
@@ -222,40 +220,40 @@ LABEL_3:
           (int)TcpCreateAndConnectTcbInspectConnectComplete,
           a3,
           a9,
-          *(__int64 *)&v60.Data1,
-          v40);
+          *(__int64 *)&v58.Data1,
+          v38);
   if ( !v12 )
   {
     goto LABEL_4;
   }
-  v36 = *(_DWORD **)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
-  if ( *v36 == 1 )
+  v34 = *(_DWORD **)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
+  if ( *v34 == 1 )
   {
     memset(&LockHandle, 0, 20);
     KeQueryDpcWatchdogInformation((PKDPC_WATCHDOG_INFORMATION)&LockHandle);
     LowPart = HIDWORD(LockHandle.LockQueue.Next);
-    v33 = 22LL;
+    v31 = 22LL;
     v17 = 20LL;
 LABEL_39:
-    v36[v33] += LowPart - v36[v17];
+    v34[v31] += LowPart - v34[v17];
     goto LABEL_4;
   }
-  if ( *v36 != 2 )
+  if ( *v34 != 2 )
   {
-    if ( *v36 != 3 )
+    if ( *v34 != 3 )
     {
       goto LABEL_4;
     }
-    --v36[26];
+    --v34[26];
     LowPart = SharedUserData.InterruptTime.LowPart;
-    if ( !v36[26] )
+    if ( !v34[26] )
     {
-      *v36 = 0;
+      *v34 = 0;
     }
-    v33 = 4LL;
+    v31 = 4LL;
     goto LABEL_39;
   }
-  v36[18] += SharedUserData.InterruptTime.LowPart - v36[16];
+  v34[18] += SharedUserData.InterruptTime.LowPart - v34[16];
 LABEL_4:
   if ( dword_14022C424 )
   {
@@ -264,9 +262,9 @@ LABEL_4:
     {
       return result;
     }
-    *(_QWORD *)v60.Data4 = 0LL;
-    *(_QWORD *)&v60.Data1 = v41;
-    McTemplateK0ppqqq_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &INET_INSPECT, &v60);
+    *(_QWORD *)v58.Data4 = 0LL;
+    *(_QWORD *)&v58.Data1 = v39;
+    McTemplateK0ppqqq_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &INET_INSPECT, &v58);
   }
   return v18;
 }

@@ -158,7 +158,7 @@ NTSTATUS NtSetUuidSeed(PCHAR Seed)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v15 = KeAbPreAcquire((__int64)&ExpUuidLock, 0LL, 0LL);
+    v15 = KeAbPreAcquire((__int64)&ExpUuidLock, 0LL);
     v16 = v15;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpUuidLock, 0LL) )
     {

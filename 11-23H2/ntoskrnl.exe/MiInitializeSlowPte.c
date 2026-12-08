@@ -70,7 +70,7 @@ LABEL_16:
   *a1 = ValidPte;
   if ( v8 )
   {
-    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)a1, ValidPte);
+    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)a1);
   }
   return (char)CurrentThread;
 }

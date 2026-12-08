@@ -51,9 +51,7 @@ __int64 __fastcall CCrossProcessClientInputEndpoint<StaticControlData_V1,Volatil
     v3 = -2147467261;
     AudCPTraceLoggingErrorHelper(
       "CCrossProcessClientInputEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>:"
-      ":GetDevicePosition",
-      444LL,
-      2147500035LL);
+      ":GetDevicePosition");
   }
   return v3;
 }

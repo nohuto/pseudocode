@@ -68,7 +68,7 @@ unsigned __int8 __fastcall KiRestoreClockTickRate(unsigned __int64 a1, _QWORD *a
       {
         v13 = KiClockOwnerOneShotCorrectiveRequest;
       }
-      *a2 = (unsigned int)KiGetClockIntervalOneShot(v13, a1, (__int64)a3);
+      *a2 = (unsigned int)KiGetClockIntervalOneShot(v13, a1);
       guard_dispatch_icall_no_overrides(1LL);
       KiLastRequestedTimeIncrement = *(_DWORD *)a2;
       KeTimeIncrement = *a3;

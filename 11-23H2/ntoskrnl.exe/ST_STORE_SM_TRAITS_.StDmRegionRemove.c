@@ -37,7 +37,7 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmRegionRemove(__int64 a1, int *a2)
   {
     return 3221226021LL;
   }
-  result = ST_STORE<SM_TRAITS>::StDmRegionEvict(a1, a1 + 936, (unsigned int)v7, v5, *(_DWORD *)(a1 + 808) + 1);
+  result = ST_STORE<SM_TRAITS>::StDmRegionEvict(a1, a1 + 936, v7, v5, *(_DWORD *)(a1 + 808) + 1);
   if ( (int)result >= 0 )
   {
 LABEL_6:

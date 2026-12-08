@@ -23,7 +23,7 @@ __int64 __fastcall AlpcpInvokeLogCallbacks(__int64 a1)
   __int64 *v2; // rbx
   PVOID *i; // rbx
 
-  v2 = KeAbPreAcquire((__int64)&AlpcpLogLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&AlpcpLogLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&AlpcpLogLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&AlpcpLogLock, 0, v2, (__int64)&AlpcpLogLock);

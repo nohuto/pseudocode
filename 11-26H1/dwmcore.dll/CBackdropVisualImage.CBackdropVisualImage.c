@@ -14,7 +14,7 @@ CBackdropVisualImage *__fastcall CBackdropVisualImage::CBackdropVisualImage(
         __int128 **a4,
         bool a5)
 {
-  CCachedVisualImage::CCachedVisualImage((__int64)this, (__int64)a2, 3LL);
+  CCachedVisualImage::CCachedVisualImage((__int64)this, (__int64)a2);
   *((_QWORD *)this + 199) = a3;
   *((_QWORD *)this + 9) = &CBackdropVisualImage::`vftable'{for `IBitmapResource'};
   *(_QWORD *)this = &CBackdropVisualImage::`vftable'{for `CResource'};

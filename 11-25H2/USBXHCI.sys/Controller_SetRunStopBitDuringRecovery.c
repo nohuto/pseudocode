@@ -20,55 +20,49 @@ void __fastcall Controller_SetRunStopBitDuringRecovery(__int64 a1)
   unsigned int *v3; // rsi
   unsigned int v4; // edx
   const char *v5; // r9
-  unsigned int Ulong; // eax
-  __int64 v7; // rdx
-  __int64 v8; // r8
   bool ExtendedTBCEnable; // al
-  __int64 v10; // r10
-  int v11; // ebx
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
+  __int64 v7; // r10
+  int v8; // ebx
   bool ExtendedTBCTRBStatusEnable; // al
-  int v16; // r9d
-  __int64 v17; // r10
-  int v18; // r8d
-  int v19; // ebx
-  unsigned int v20; // ebx
-  int v21; // [rsp+28h] [rbp-20h]
-  int v22; // [rsp+30h] [rbp-18h]
-  int v23; // [rsp+38h] [rbp-10h]
+  int v10; // r9d
+  __int64 v11; // r10
+  int v12; // r8d
+  int v13; // ebx
+  unsigned int v14; // ebx
+  int v15; // [rsp+28h] [rbp-20h]
+  int v16; // [rsp+30h] [rbp-18h]
+  int v17; // [rsp+38h] [rbp-10h]
 
   v2 = *(_QWORD *)(a1 + 88);
   v3 = *(unsigned int **)(v2 + 32);
   if ( (XilRegister_ReadUlong(v2, v3 + 1) & 1) != 0 )
   {
-    Ulong = XilRegister_ReadUlong(*(_QWORD *)(a1 + 88), v3);
-    ExtendedTBCEnable = Register_GetExtendedTBCEnable(*(_QWORD *)(a1 + 88), v7, v8, Ulong);
-    v11 = (*(_DWORD *)(v10 + 108) & 2 | (4 * ExtendedTBCEnable)) << 12;
-    ExtendedTBCTRBStatusEnable = Register_GetExtendedTBCTRBStatusEnable(v10, v12, v13, v14);
-    v18 = v16 | 0x10000;
-    v19 = (ExtendedTBCTRBStatusEnable ? 32769 : 1) | v11;
-    if ( *(_DWORD *)(v17 + 80) != 3 )
+    XilRegister_ReadUlong(*(_QWORD *)(a1 + 88), v3);
+    ExtendedTBCEnable = Register_GetExtendedTBCEnable(*(_QWORD *)(a1 + 88));
+    v8 = (*(_DWORD *)(v7 + 108) & 2 | (4 * ExtendedTBCEnable)) << 12;
+    ExtendedTBCTRBStatusEnable = Register_GetExtendedTBCTRBStatusEnable(v7);
+    v12 = v10 | 0x10000;
+    v13 = (ExtendedTBCTRBStatusEnable ? 32769 : 1) | v8;
+    if ( *(_DWORD *)(v11 + 80) != 3 )
     {
-      v18 = v16;
+      v12 = v10;
     }
-    v20 = v18 & 0xFFFF1FFF | v19;
-    XilRegister_WriteUlong(v17, v3, v20);
+    v14 = v12 & 0xFFFF1FFF | v13;
+    XilRegister_WriteUlong(v11, v3, v14);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v23 = (v20 >> 15) & 1;
-      v22 = (v20 >> 14) & 1;
-      v21 = (v20 >> 13) & 1;
+      v17 = (v14 >> 15) & 1;
+      v16 = (v14 >> 14) & 1;
+      v15 = (v14 >> 13) & 1;
       WPP_RECORDER_SF_ddL(
         *(PVOID *)(a1 + 72),
         4u,
         4u,
         0x8Au,
         (LPGUID)&WPP_718a992ea4b836d485a9fdb068624f6e_Traceguids,
-        v21,
-        v22,
-        v23);
+        v15,
+        v16,
+        v17);
     }
     if ( *(_DWORD *)(a1 + 644) == 1 )
     {

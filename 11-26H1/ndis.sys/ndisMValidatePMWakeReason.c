@@ -30,7 +30,7 @@ bool __fastcall ndisMValidatePMWakeReason(
   StatusBufferSize = a2->StatusBufferSize;
   if ( (unsigned int)StatusBufferSize < 0x14 )
   {
-    NdisTraceLoggingMiniportWakeBufferTooLarge(a1, StatusBufferSize);
+    NdisTraceLoggingMiniportWakeBufferTooLarge(a1);
     a1->LastWakeReason = 0xFFFF;
     return 0;
   }

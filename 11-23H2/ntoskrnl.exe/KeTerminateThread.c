@@ -47,24 +47,22 @@ struct _KPRCB *__fastcall KeTerminateThread(ULONG_PTR BugCheckParameter1)
   __int64 v21; // rsi
   char v22; // al
   __int64 v23; // r8
-  __int64 v24; // r8
-  __int64 v25; // r9
-  __int64 v26; // rdx
-  __int64 *v27; // rcx
-  __int64 v28; // rbp
-  unsigned __int8 v29; // cl
-  struct _KPRCB *v30; // r13
+  __int64 v24; // rdx
+  _QWORD *v25; // rcx
+  __int64 v26; // rbp
+  unsigned __int8 v27; // cl
+  struct _KPRCB *v28; // r13
   __int64 CurrentThread; // r15
-  _QWORD *v32; // rcx
-  int v33; // r8d
-  __int64 *v34; // rdx
+  _QWORD *v30; // rcx
+  int v31; // r8d
+  __int64 *v32; // rdx
   char IsThreadRunning; // al
-  _DWORD *v36; // r9
-  __int64 v37; // rdx
-  signed __int32 v38[8]; // [rsp+0h] [rbp-78h] BYREF
+  _DWORD *v34; // r9
+  __int64 v35; // rdx
+  signed __int32 v36[8]; // [rsp+0h] [rbp-78h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-48h] BYREF
-  int v40; // [rsp+80h] [rbp+8h] BYREF
-  __int64 v41; // [rsp+88h] [rbp+10h]
+  int v38; // [rsp+80h] [rbp+8h] BYREF
+  __int64 v39; // [rsp+88h] [rbp+10h]
 
   v1 = (*(_DWORD *)(BugCheckParameter1 + 116) & 0x1000) == 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -99,16 +97,16 @@ struct _KPRCB *__fastcall KeTerminateThread(ULONG_PTR BugCheckParameter1)
   if ( *(_QWORD *)(BugCheckParameter1 + 760) == *(_QWORD *)(BugCheckParameter1 + 768) )
   {
     KeAcquireInStackQueuedSpinLockAtDpcLevel(&KiProcessListLock, &LockHandle);
-    v26 = *(_QWORD *)(v4 + 848);
-    v27 = *(__int64 **)(v4 + 856);
-    if ( *(_QWORD *)(v26 + 8) != v4 + 848 || *v27 != v4 + 848 )
+    v24 = *(_QWORD *)(v4 + 848);
+    v25 = *(_QWORD **)(v4 + 856);
+    if ( *(_QWORD *)(v24 + 8) != v4 + 848 || *v25 != v4 + 848 )
     {
 LABEL_59:
       __fastfail(3u);
     }
-    *v27 = v26;
-    *(_QWORD *)(v26 + 8) = v27;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v26, v24, v25);
+    *v25 = v24;
+    *(_QWORD *)(v24 + 8) = v25;
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   }
   KiAcquireKobjectLockSafe((volatile signed __int32 *)v4);
   v7 = (__int64 *)*v6;
@@ -134,10 +132,10 @@ LABEL_59:
   KiAcquireKobjectLockSafe((volatile signed __int32 *)BugCheckParameter1);
   v12 = (_QWORD *)(BugCheckParameter1 + 8);
   *(_DWORD *)(BugCheckParameter1 + 4) = 1;
-  for ( i = *(_QWORD *)(BugCheckParameter1 + 8); (_QWORD *)i != v12; i = v41 )
+  for ( i = *(_QWORD *)(BugCheckParameter1 + 8); (_QWORD *)i != v12; i = v39 )
   {
     v21 = i;
-    v41 = *(_QWORD *)i;
+    v39 = *(_QWORD *)i;
     v22 = *(_BYTE *)(i + 16);
     if ( v22 == 1 )
     {
@@ -149,63 +147,63 @@ LABEL_32:
     if ( v22 == 2 )
     {
       *(_BYTE *)(v21 + 17) = 5;
-      v28 = *(_QWORD *)(v21 + 24);
+      v26 = *(_QWORD *)(v21 + 24);
       *(_QWORD *)v21 = 0LL;
-      v29 = KeGetCurrentIrql();
+      v27 = KeGetCurrentIrql();
       __writecr8(2uLL);
-      if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v29 <= 0xFu )
+      if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v27 <= 0xFu )
       {
-        v36 = KeGetCurrentPrcb()->SchedulerAssist;
-        if ( v29 == 2 )
+        v34 = KeGetCurrentPrcb()->SchedulerAssist;
+        if ( v27 == 2 )
         {
-          LODWORD(v37) = 4;
+          LODWORD(v35) = 4;
         }
         else
         {
-          v37 = (-1LL << (v29 + 1)) & 4;
+          v35 = (-1LL << (v27 + 1)) & 4;
         }
-        v36[5] |= v37;
+        v34[5] |= v35;
       }
-      v30 = KeGetCurrentPrcb();
-      CurrentThread = (__int64)v30->CurrentThread;
+      v28 = KeGetCurrentPrcb();
+      CurrentThread = (__int64)v28->CurrentThread;
       if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
       {
-        IsThreadRunning = KeIsThreadRunning((__int64)v30->CurrentThread);
+        IsThreadRunning = KeIsThreadRunning((__int64)v28->CurrentThread);
         EtwTraceEnqueueWork(CurrentThread, v21, IsThreadRunning);
       }
-      KiAcquireKobjectLockSafe((volatile signed __int32 *)v28);
-      v32 = (_QWORD *)(v28 + 8);
-      if ( (_QWORD *)*v32 == v32
-        || *(_DWORD *)(v28 + 40) >= *(_DWORD *)(v28 + 44)
-        || *(_QWORD *)(CurrentThread + 232) == v28 && *(_BYTE *)(CurrentThread + 643) == 15 )
+      KiAcquireKobjectLockSafe((volatile signed __int32 *)v26);
+      v30 = (_QWORD *)(v26 + 8);
+      if ( (_QWORD *)*v30 == v30
+        || *(_DWORD *)(v26 + 40) >= *(_DWORD *)(v26 + 44)
+        || *(_QWORD *)(CurrentThread + 232) == v26 && *(_BYTE *)(CurrentThread + 643) == 15 )
       {
 LABEL_50:
-        v33 = *(_DWORD *)(v28 + 4);
-        *(_DWORD *)(v28 + 4) = v33 + 1;
-        v34 = *(__int64 **)(v28 + 32);
-        if ( *v34 != v28 + 24 )
+        v31 = *(_DWORD *)(v26 + 4);
+        *(_DWORD *)(v26 + 4) = v31 + 1;
+        v32 = *(__int64 **)(v26 + 32);
+        if ( *v32 != v26 + 24 )
         {
           goto LABEL_59;
         }
-        *(_QWORD *)v21 = v28 + 24;
-        *(_QWORD *)(v21 + 8) = v34;
-        *v34 = v21;
-        *(_QWORD *)(v28 + 32) = v21;
-        if ( !v33 && (_QWORD *)*v32 != v32 )
+        *(_QWORD *)v21 = v26 + 24;
+        *(_QWORD *)(v21 + 8) = v32;
+        *v32 = v21;
+        *(_QWORD *)(v26 + 32) = v21;
+        if ( !v31 && (_QWORD *)*v30 != v30 )
         {
-          KiWakeOtherQueueWaiters((__int64)v30, v28);
+          KiWakeOtherQueueWaiters((__int64)v28, v26);
         }
       }
       else
       {
-        if ( !KiWakeQueueWaiter((__int64)v30, v28, v21) )
+        if ( !KiWakeQueueWaiter((__int64)v28, v26, v21) )
         {
-          v32 = (_QWORD *)(v28 + 8);
+          v30 = (_QWORD *)(v26 + 8);
           goto LABEL_50;
         }
         *(_QWORD *)v21 = 0LL;
       }
-      _InterlockedAnd((volatile signed __int32 *)v28, 0xFFFFFF7F);
+      _InterlockedAnd((volatile signed __int32 *)v26, 0xFFFFFF7F);
       continue;
     }
     if ( v22 != 4 )
@@ -252,15 +250,15 @@ LABEL_20:
       _interlockedbittestandset((volatile signed __int32 *)&qword_140C38358, 0);
     }
   }
-  _InterlockedOr(v38, 0);
+  _InterlockedOr(v36, 0);
   if ( *(_QWORD *)(BugCheckParameter1 + 64) )
   {
-    v40 = 0;
+    v38 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 64), 0LL) )
     {
       do
       {
-        KeYieldProcessorEx(&v40);
+        KeYieldProcessorEx(&v38);
       }
       while ( *(_QWORD *)(BugCheckParameter1 + 64) );
     }

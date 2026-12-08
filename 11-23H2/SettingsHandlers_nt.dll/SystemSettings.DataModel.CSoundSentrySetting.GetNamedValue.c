@@ -26,20 +26,18 @@ __int64 __fastcall SystemSettings::DataModel::CSoundSentrySetting::GetNamedValue
   unsigned int v5; // ebx
   __int64 *v6; // rsi
   struct IInspectable *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // rdi
-  int v11; // edi
-  __int64 v12; // rdx
-  WCHAR **v14; // rdi
-  __int64 v15; // r14
-  unsigned __int16 **v16; // r8
+  __int64 v8; // rdi
+  int v9; // edi
+  __int64 v10; // rdx
+  WCHAR **v12; // rdi
+  __int64 v13; // r14
+  unsigned __int16 **v14; // r8
   int ResourceStringById; // eax
-  unsigned __int16 *v18; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v19; // [rsp+28h] [rbp-18h]
-  __int64 v20; // [rsp+30h] [rbp-10h]
+  unsigned __int16 *v16; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v17; // [rsp+28h] [rbp-18h]
+  __int64 v18; // [rsp+30h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
-  struct IInspectable *v22; // [rsp+70h] [rbp+30h] BYREF
+  struct IInspectable *v20; // [rsp+70h] [rbp+30h] BYREF
 
   v5 = 0;
   *a3 = 0LL;
@@ -48,13 +46,13 @@ __int64 __fastcall SystemSettings::DataModel::CSoundSentrySetting::GetNamedValue
     v6 = (__int64 *)((char *)this + 224);
     if ( *v6 )
     {
-      v11 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-              *v6,
-              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-              a3);
-      if ( v11 < 0 )
+      v9 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
+             *v6,
+             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
+             a3);
+      if ( v9 < 0 )
       {
-        v12 = 668LL;
+        v10 = 668LL;
         goto LABEL_10;
       }
     }
@@ -63,74 +61,71 @@ __int64 __fastcall SystemSettings::DataModel::CSoundSentrySetting::GetNamedValue
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v6);
       *v6 = 0LL;
       v7 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-      v22 = v7;
-      v10 = 0LL;
+      v20 = v7;
+      v8 = 0LL;
       if ( v7 )
       {
-        v10 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                (__int64)v7,
-                v8,
-                v9);
-        v22 = 0LL;
+        v8 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v7);
+        v20 = 0LL;
       }
-      Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v22);
-      if ( v10 )
+      Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v20);
+      if ( v8 )
       {
-        *v6 = v10;
-        v11 = 0;
+        *v6 = v8;
+        v9 = 0;
       }
       else
       {
-        v11 = -2147024882;
+        v9 = -2147024882;
       }
-      if ( v11 < 0 )
+      if ( v9 < 0 )
       {
-        v12 = 648LL;
+        v10 = 648LL;
 LABEL_10:
         wil::details::in1diag3::Return_Hr(
           retaddr,
-          v12,
+          v10,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\others.cpp",
-          (const char *)(unsigned int)v11);
-        return (unsigned int)v11;
+          (const char *)(unsigned int)v9);
+        return (unsigned int)v9;
       }
-      v14 = &off_1802AB520;
-      v15 = 4LL;
+      v12 = &off_1802AB520;
+      v13 = 4LL;
       do
       {
+        v16 = 0LL;
+        v17 = 0LL;
         v18 = 0LL;
-        v19 = 0LL;
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
+        v17 = -1LL;
+        v18 = -1LL;
+        ResourceStringById = SystemSettings::DataModel::GetResourceStringById(*v12, (char **)&v16, v14);
         v20 = 0LL;
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v18);
-        v19 = -1LL;
-        v20 = -1LL;
-        ResourceStringById = SystemSettings::DataModel::GetResourceStringById(*v14, (char **)&v18, v16);
-        v22 = 0LL;
         if ( ResourceStringById >= 0 )
         {
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
-          if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(v18, &v22) >= 0 )
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
+          if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(v16, &v20) >= 0 )
           {
             Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
               *v6,
               0,
-              (__int64)v22,
+              (__int64)v20,
               1);
           }
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v18);
-        v14 += 2;
-        --v15;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
+        v12 += 2;
+        --v13;
       }
-      while ( v15 );
-      v11 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-              *v6,
-              &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-              a3);
-      if ( v11 < 0 )
+      while ( v13 );
+      v9 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
+             *v6,
+             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
+             a3);
+      if ( v9 < 0 )
       {
-        v12 = 663LL;
+        v10 = 663LL;
         goto LABEL_10;
       }
     }

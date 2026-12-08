@@ -39,7 +39,7 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
   _QWORD *v7; // r10
   int v8; // r11d
   __int64 v9; // rax
-  __int64 v10; // rdx
+  HWND v10; // rdx
   __int64 v11; // rdi
   __int64 v12; // rax
   __int64 v13; // rax

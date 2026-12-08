@@ -34,14 +34,13 @@ __int64 __fastcall DestroyClass(struct tagPROCESSINFO *a1, struct _CALLPROCDATA 
   __int64 v15; // rdi
   __int64 *v16; // rax
   _QWORD *v17; // rax
-  __int64 v18; // r8
-  __int64 v19; // rdx
-  bool v20; // zf
-  struct _CALLPROCDATA *v22; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v23; // [rsp+28h] [rbp-18h] BYREF
-  struct _CALLPROCDATA *v24; // [rsp+30h] [rbp-10h] BYREF
-  __int64 v25; // [rsp+38h] [rbp-8h] BYREF
-  struct _CALLPROCDATA *v26; // [rsp+58h] [rbp+18h] BYREF
+  __int64 v18; // rdx
+  bool v19; // zf
+  struct _CALLPROCDATA *v21; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v22; // [rsp+28h] [rbp-18h] BYREF
+  struct _CALLPROCDATA *v23; // [rsp+30h] [rbp-10h] BYREF
+  __int64 v24; // [rsp+38h] [rbp-8h] BYREF
+  struct _CALLPROCDATA *v25; // [rsp+58h] [rbp+18h] BYREF
 
   v2 = *a2;
   *a2 = (struct _CALLPROCDATA **)**a2;
@@ -77,19 +76,19 @@ __int64 __fastcall DestroyClass(struct tagPROCESSINFO *a1, struct _CALLPROCDATA 
     {
       v8 = *ThreadWin32Thread;
     }
-    v22 = (struct _CALLPROCDATA *)gSmartObjNullRef;
-    v22 = v2[16];
+    v21 = (struct _CALLPROCDATA *)gSmartObjNullRef;
+    v21 = v2[16];
     ++*((_DWORD *)v2[16] + 2);
-    v23 = *(_QWORD *)(v8 + 1520);
-    *(_QWORD *)(v8 + 1520) = &v23;
-    DestroyClassBrush((__int64)&v22);
+    v22 = *(_QWORD *)(v8 + 1520);
+    *(_QWORD *)(v8 + 1520) = &v22;
+    DestroyClassBrush((__int64)&v21);
     v10 = 0LL;
     v11 = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
     if ( v11 )
     {
       v10 = *v11;
     }
-    SmartObjStackRefBase<tagCLS>::DecrementCountAndTryFree((__int64 *)&v22);
+    SmartObjStackRefBase<tagCLS>::DecrementCountAndTryFree((__int64 *)&v21);
     v12 = *(_QWORD **)(v10 + 1520);
     if ( v12 )
     {
@@ -102,19 +101,19 @@ __int64 __fastcall DestroyClass(struct tagPROCESSINFO *a1, struct _CALLPROCDATA 
   {
     v13 = *v14;
   }
-  v24 = (struct _CALLPROCDATA *)gSmartObjNullRef;
-  v24 = v2[16];
+  v23 = (struct _CALLPROCDATA *)gSmartObjNullRef;
+  v23 = v2[16];
   ++*((_DWORD *)v2[16] + 2);
-  v25 = *(_QWORD *)(v13 + 1520);
-  *(_QWORD *)(v13 + 1520) = &v25;
-  DestroyClassSmIcon((__int64 **)&v24);
+  v24 = *(_QWORD *)(v13 + 1520);
+  *(_QWORD *)(v13 + 1520) = &v24;
+  DestroyClassSmIcon((__int64 **)&v23);
   v15 = 0LL;
   v16 = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
   if ( v16 )
   {
     v15 = *v16;
   }
-  SmartObjStackRefBase<tagCLS>::DecrementCountAndTryFree((__int64 *)&v24);
+  SmartObjStackRefBase<tagCLS>::DecrementCountAndTryFree((__int64 *)&v23);
   v17 = *(_QWORD **)(v15 + 1520);
   if ( v17 )
   {
@@ -128,38 +127,38 @@ __int64 __fastcall DestroyClass(struct tagPROCESSINFO *a1, struct _CALLPROCDATA 
   {
     UnlockAndFreeCPDs(v2 + 6);
   }
-  v26 = v2[4];
+  v25 = v2[4];
   v2[4] = 0LL;
-  if ( v26 )
+  if ( v25 )
   {
-    RtlFreeHeap(*((PVOID *)v26 + 17), 0, v2[13]);
+    RtlFreeHeap(*((PVOID *)v25 + 17), 0, v2[13]);
   }
   else
   {
     Win32FreePool(v2[13]);
   }
-  if ( v26 )
+  if ( v25 )
   {
-    RtlFreeHeap(*((PVOID *)v26 + 17), 0, v2[1]);
+    RtlFreeHeap(*((PVOID *)v25 + 17), 0, v2[1]);
   }
   else
   {
     Win32FreePool(v2[1]);
   }
-  v19 = (__int64)v2[16];
-  if ( v19 )
+  v18 = (__int64)v2[16];
+  if ( v18 )
   {
-    *(_QWORD *)v19 = 0LL;
-    v20 = *(_DWORD *)(v19 + 8) == 0;
-    *(_BYTE *)(v19 + 12) = 1;
-    if ( v20 )
+    *(_QWORD *)v18 = 0LL;
+    v19 = *(_DWORD *)(v18 + 8) == 0;
+    *(_BYTE *)(v18 + 12) = 1;
+    if ( v19 )
     {
-      Win32FreeToPagedLookasideList((__int64)gpStackRefLookAside, v19);
+      Win32FreeToPagedLookasideList((__int64)gpStackRefLookAside, v18);
     }
   }
   if ( *gpUserTypeIsolation )
   {
-    NSInstrumentation::CTypeIsolation<36864,144>::Free((__int64)*gpUserTypeIsolation, v2, v18);
+    NSInstrumentation::CTypeIsolation<36864,144>::Free((__int64)*gpUserTypeIsolation, v2);
   }
-  return UnlockObjectAssignment((__int64)&v26);
+  return UnlockObjectAssignment((__int64)&v25);
 }

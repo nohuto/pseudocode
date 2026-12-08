@@ -80,7 +80,7 @@ __int64 __fastcall NtMITSynthesizeMouseInput(volatile void *Source, unsigned int
       v7 = v32;
       v25 = v32;
     }
-    InputTraceLogging::Mouse::InjectInput(0, v28);
+    InputTraceLogging::Mouse::InjectInput(0);
     v18 = (_QWORD *)((unsigned __int64)&v25 & -(__int64)(v7 != 0));
     MouseProcessor = (LARGE_INTEGER *)anonymous_namespace_::GetMouseProcessor(v20, v19, v21);
     if ( MouseProcessor )

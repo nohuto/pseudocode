@@ -29,7 +29,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   __int64 result; // rax
   KIRQL v5; // r13
   unsigned __int16 *v6; // rsi
-  __int64 v7; // r9
+  unsigned int v7; // r9d
   IN_ADDR *v8; // r14
   __int64 v9; // r15
   __int64 v10; // r8
@@ -79,9 +79,9 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   int v54; // ebx
   IN_ADDR *v55; // rax
   int v56; // r11d
-  __int64 *v57; // r9
+  _QWORD *v57; // r9
   __int64 v58; // r8
-  __int64 *v59; // r10
+  _QWORD *v59; // r10
   int v60; // eax
   __int64 v61; // r8
   __int64 v62; // rax
@@ -157,13 +157,13 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
     {
       if ( SpinLock[37] )
       {
-        v7 = *(unsigned int *)(a2 + 56);
+        v7 = *(_DWORD *)(a2 + 56);
         v8 = 0LL;
         v9 = SpinLock[39];
         v91 = 0;
-        if ( (_DWORD)v7 )
+        if ( v7 )
         {
-          v91 = InetInspectAncillaryData(SpinLock[9], *(_WORD *)(v9 + 24), *(__int64 **)(a2 + 48), v7);
+          v91 = InetInspectAncillaryData(SpinLock[9], *(_WORD *)(v9 + 24), *(_QWORD **)(a2 + 48), v7);
           if ( v91 < 0 )
           {
             _InterlockedDecrement((volatile signed __int32 *)SpinLock + 2);
@@ -506,7 +506,7 @@ LABEL_50:
             if ( v33 )
             {
               v56 = 0;
-              v57 = *(__int64 **)(a2 + 48);
+              v57 = *(_QWORD **)(a2 + 48);
               if ( *(_WORD *)(v9 + 24) != 2 )
               {
                 v56 = 41;
@@ -514,7 +514,7 @@ LABEL_50:
               while ( v33 >= 0x10 )
               {
                 v58 = *v57;
-                if ( (unsigned __int64)*v57 < 0x10 )
+                if ( *v57 < 0x10uLL )
                 {
                   goto LABEL_136;
                 }
@@ -529,14 +529,14 @@ LABEL_50:
                   goto LABEL_136;
                 }
                 v59 = v57;
-                v57 = (__int64 *)((char *)v57 + v19);
+                v57 = (_QWORD *)((char *)v57 + v19);
                 v33 -= (v58 + 7) & 0xFFFFFFF8;
                 v60 = *((_DWORD *)v59 + 2);
                 if ( v60 == v56 )
                 {
                   if ( *((_DWORD *)v59 + 3) == 60 )
                   {
-                    v93 = AleBfeEngineAccessCheck(SpinLock[9], v19, v58, (__int64)v57);
+                    v93 = AleBfeEngineAccessCheck(SpinLock[9]);
                     if ( v93 < 0 )
                     {
                       goto LABEL_60;

@@ -34,5 +34,5 @@ __int64 __fastcall KeSetPagePrivilege(__int64 a1, __int64 a2, __int128 *a3, __in
   {
     return VslRemoveProtectedPage(a1, a3, (a4 & 4) != 0);
   }
-  return VslMakeProtectedPageExecutable(a1, a2, a4 & 0x400, a4 & 0x400);
+  return VslMakeProtectedPageExecutable(a1, a2, a4 & 0x400);
 }

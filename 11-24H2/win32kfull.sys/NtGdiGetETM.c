@@ -30,41 +30,40 @@ __int64 __fastcall NtGdiGetETM(__int64 a1, __int64 a2)
   HDEV v9; // rbx
   struct _SURFOBJ *v10; // r8
   struct _SURFOBJ *v11; // rdx
-  __int64 v12; // rdx
-  __int64 v13; // r9
-  unsigned int v15; // [rsp+20h] [rbp-238h]
-  unsigned int v16; // [rsp+28h] [rbp-230h]
-  struct _FONTOBJ *v17; // [rsp+50h] [rbp-208h] BYREF
+  __int64 v12; // r9
+  unsigned int v14; // [rsp+20h] [rbp-238h]
+  unsigned int v15; // [rsp+28h] [rbp-230h]
+  struct _FONTOBJ *v16; // [rsp+50h] [rbp-208h] BYREF
   HDEV pvProducer; // [rsp+58h] [rbp-200h] BYREF
-  _QWORD v19[2]; // [rsp+60h] [rbp-1F8h] BYREF
-  _QWORD v20[10]; // [rsp+70h] [rbp-1E8h] BYREF
-  _BYTE v21[64]; // [rsp+C0h] [rbp-198h] BYREF
-  _BYTE v22[32]; // [rsp+100h] [rbp-158h] BYREF
-  __int64 v23; // [rsp+120h] [rbp-138h]
-  _OWORD v24[3]; // [rsp+1A0h] [rbp-B8h] BYREF
-  int v25; // [rsp+1D0h] [rbp-88h]
-  _BYTE v26[96]; // [rsp+1E0h] [rbp-78h] BYREF
+  _QWORD v18[2]; // [rsp+60h] [rbp-1F8h] BYREF
+  _QWORD v19[10]; // [rsp+70h] [rbp-1E8h] BYREF
+  _BYTE v20[64]; // [rsp+C0h] [rbp-198h] BYREF
+  _BYTE v21[32]; // [rsp+100h] [rbp-158h] BYREF
+  __int64 v22; // [rsp+120h] [rbp-138h]
+  _OWORD v23[3]; // [rsp+1A0h] [rbp-B8h] BYREF
+  int v24; // [rsp+1D0h] [rbp-88h]
+  _BYTE v25[96]; // [rsp+1E0h] [rbp-78h] BYREF
 
-  memset(v24, 0, sizeof(v24));
-  v25 = 0;
+  memset(v23, 0, sizeof(v23));
+  v24 = 0;
   v3 = 0;
-  UAPIDCOBJ::UAPIDCOBJ((UAPIDCOBJ *)v20, a1);
-  if ( a2 && v20[0] )
+  UAPIDCOBJ::UAPIDCOBJ((UAPIDCOBJ *)v19, a1);
+  if ( a2 && v19[0] )
   {
     SessionState = W32GetSessionState(v5, v4);
     EUDCCountRegion::EUDCCountRegion(
-      (EUDCCountRegion *)v21,
+      (EUDCCountRegion *)v20,
       (struct Gre::Font::GLOBALS *)(*(_QWORD *)(SessionState + 96) + 4872LL));
-    if ( v21[48] )
+    if ( v20[48] )
     {
-      v7 = *(unsigned __int16 *)(v20[0] + 12LL);
+      v7 = *(unsigned __int16 *)(v19[0] + 12LL);
       LODWORD(pvProducer) = 1;
       HIDWORD(pvProducer) = v7;
-      v17 = 0LL;
-      RFONTOBJ::vInit((RFONTOBJ *)&v17, (struct UDCOBJ *)v20, 0, 2u, (const struct RFONTOBJ::Tag *)&pvProducer);
-      if ( v17 )
+      v16 = 0LL;
+      RFONTOBJ::vInit((RFONTOBJ *)&v16, (struct UDCOBJ *)v19, 0, 2u, (const struct RFONTOBJ::Tag *)&pvProducer);
+      if ( v16 )
       {
-        PUBLIC_PFTOBJ::PUBLIC_PFTOBJ((PUBLIC_PFTOBJ *)&pvProducer, *(struct PFT **)&v17[1].sizLogResPpi);
+        PUBLIC_PFTOBJ::PUBLIC_PFTOBJ((PUBLIC_PFTOBJ *)&pvProducer, *(struct PFT **)&v16[1].sizLogResPpi);
         v9 = pvProducer;
         if ( *((_QWORD *)pvProducer + 382) )
         {
@@ -74,63 +73,63 @@ __int64 __fastcall NtGdiGetETM(__int64 a1, __int64 a2)
           {
             v10 = (struct _SURFOBJ *)*((_QWORD *)v9 + 223);
           }
-          if ( (unsigned int)GetETMFontManagement((struct RFONTOBJ *)&v17, v9, v10, v8, v15, v16, &pvProducer) )
+          if ( (unsigned int)GetETMFontManagement((struct RFONTOBJ *)&v16, v9, v10, v8, v14, v15, &pvProducer) )
           {
-            v19[0] = *(_QWORD *)&v17[2].iUniq;
+            v18[0] = *(_QWORD *)&v16[2].iUniq;
             v11 = (struct _SURFOBJ *)((*((_QWORD *)v9 + 318) + 24LL) & ((unsigned __int128)-(__int128)*((unsigned __int64 *)v9 + 318) >> 64));
             if ( v11 )
             {
-              v3 = PFFOBJ::FontManagement((PFFOBJ *)v19, v11, v17, 0x100u, 0, 0LL, 0x34u, v24);
+              v3 = PFFOBJ::FontManagement((PFFOBJ *)v18, v11, v16, 0x100u, 0, 0LL, 0x34u, v23);
             }
             else
             {
-              ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)v26);
+              ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)v25);
               SURFFAKEOBJ::SURFFAKEOBJ(
-                (SURFFAKEOBJ *)v22,
-                *(HDEV *)&v17[1].ulStyleSize,
-                (struct DHPDEV__ *)v17[1].pvConsumer);
-              if ( v23 )
+                (SURFFAKEOBJ *)v21,
+                *(HDEV *)&v16[1].ulStyleSize,
+                (struct DHPDEV__ *)v16[1].pvConsumer);
+              if ( v22 )
               {
                 v3 = PFFOBJ::FontManagement(
-                       (PFFOBJ *)v19,
-                       (struct _SURFOBJ *)((v23 + 24) & -(__int64)(v23 != 0)),
-                       v17,
+                       (PFFOBJ *)v18,
+                       (struct _SURFOBJ *)((v22 + 24) & -(__int64)(v22 != 0)),
+                       v16,
                        0x100u,
                        0,
                        0LL,
                        0x34u,
-                       v24);
+                       v23);
               }
-              SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v22, v12);
-              ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v26);
+              SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v21);
+              ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v25);
             }
           }
         }
         if ( !v3 )
         {
-          pvProducer = (HDEV)v17[1].pvProducer;
+          pvProducer = (HDEV)v16[1].pvProducer;
           if ( pvProducer )
           {
             if ( (PFEOBJ::flFontType((PFEOBJ *)&pvProducer) & 4) != 0 )
             {
               vIFIMetricsToETM(
-                (struct _EXTTEXTMETRIC *)v24,
-                (struct RFONTOBJ *)&v17,
-                (struct UDCOBJ *)v20,
-                *(struct _IFIMETRICS **)(v13 + 32));
+                (struct _EXTTEXTMETRIC *)v23,
+                (struct RFONTOBJ *)&v16,
+                (struct UDCOBJ *)v19,
+                *(struct _IFIMETRICS **)(v12 + 32));
               v3 = 1;
             }
           }
         }
       }
-      RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v17);
+      RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v16);
     }
-    EUDCCountRegion::~EUDCCountRegion((EUDCCountRegion *)v21);
+    EUDCCountRegion::~EUDCCountRegion((EUDCCountRegion *)v20);
   }
   if ( v3 )
   {
-    GreProbeAndWriteToUntrustedVa(a2, 52LL, (__int64)v24, 52LL, 4LL);
+    GreProbeAndWriteToUntrustedVa(a2, 52LL, (__int64)v23, 52LL, 4LL);
   }
-  DCOBJ::~DCOBJ((DCOBJ *)v20);
+  DCOBJ::~DCOBJ((DCOBJ *)v19);
   return v3;
 }

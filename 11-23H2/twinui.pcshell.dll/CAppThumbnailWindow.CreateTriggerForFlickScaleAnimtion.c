@@ -28,192 +28,189 @@ _QWORD *__fastcall CAppThumbnailWindow::CreateTriggerForFlickScaleAnimtion(
         _QWORD *a4)
 {
   __int64 (__fastcall ****v8)(_QWORD, void *, __int64 *); // r15
-  __int64 v9; // rdx
-  __int64 *v10; // rbx
-  __int64 v11; // r8
-  __int64 *v12; // rbx
-  __int64 v13; // r8
-  __int64 *v14; // rbx
-  void (__fastcall ****v15)(_QWORD, void *, struct winrt::impl::shared_hstring_header **); // rdi
-  __int64 *v16; // rbx
-  void (__fastcall ***v17)(_QWORD, void *, struct winrt::impl::shared_hstring_header **); // rcx
-  struct winrt::impl::shared_hstring_header *v18; // rbx
-  void (__fastcall ***v19)(_QWORD, _QWORD, _QWORD); // rbx
-  __int64 v20; // rsi
-  void (__fastcall ***v21)(_QWORD, void *, struct winrt::impl::shared_hstring_header **); // rcx
-  struct winrt::impl::shared_hstring_header *v22; // rdi
-  struct winrt::impl::shared_hstring_header *v24; // [rsp+38h] [rbp-31h] BYREF
-  _QWORD v25[4]; // [rsp+40h] [rbp-29h] BYREF
-  _QWORD v26[12]; // [rsp+60h] [rbp-9h] BYREF
-  __int64 v27; // [rsp+D0h] [rbp+67h] BYREF
-  void (__fastcall ***v28)(_QWORD, void *, struct winrt::impl::shared_hstring_header **); // [rsp+D8h] [rbp+6Fh] BYREF
-  struct winrt::impl::shared_hstring_header *v29; // [rsp+E0h] [rbp+77h] BYREF
-  __int64 v30; // [rsp+E8h] [rbp+7Fh] BYREF
+  __int64 *v9; // rbx
+  __int64 v10; // r8
+  __int64 *v11; // rbx
+  __int64 v12; // r8
+  __int64 *v13; // rbx
+  void (__fastcall ****v14)(_QWORD, void *, struct winrt::impl::shared_hstring_header **); // rdi
+  __int64 *v15; // rbx
+  void (__fastcall ***v16)(_QWORD, void *, struct winrt::impl::shared_hstring_header **); // rcx
+  struct winrt::impl::shared_hstring_header *v17; // rbx
+  void (__fastcall ***v18)(_QWORD, _QWORD, _QWORD); // rbx
+  __int64 v19; // rsi
+  void (__fastcall ***v20)(_QWORD, void *, struct winrt::impl::shared_hstring_header **); // rcx
+  struct winrt::impl::shared_hstring_header *v21; // rdi
+  struct winrt::impl::shared_hstring_header *v23; // [rsp+38h] [rbp-31h] BYREF
+  _QWORD v24[4]; // [rsp+40h] [rbp-29h] BYREF
+  _QWORD v25[12]; // [rsp+60h] [rbp-9h] BYREF
+  __int64 v26; // [rsp+D0h] [rbp+67h] BYREF
+  void (__fastcall ***v27)(_QWORD, void *, struct winrt::impl::shared_hstring_header **); // [rsp+D8h] [rbp+6Fh] BYREF
+  struct winrt::impl::shared_hstring_header *v28; // [rsp+E0h] [rbp+77h] BYREF
+  __int64 v29; // [rsp+E8h] [rbp+7Fh] BYREF
 
-  v28 = (void (__fastcall ***)(_QWORD, void *, struct winrt::impl::shared_hstring_header **))a2;
+  v27 = (void (__fastcall ***)(_QWORD, void *, struct winrt::impl::shared_hstring_header **))a2;
   v8 = (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 384);
   winrt::impl::consume_Windows_UI_Composition_ICompositor4<winrt::Windows::UI::Composition::Compositor>::CreateSpringScalarAnimation(
     (__int64 *)(a1 + 384),
-    &v28);
-  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"operation", 9);
-  winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation4<winrt::Windows::UI::Composition::ExpressionAnimation>::SetExpressionReferenceParameter(
-    (__int64 *)&v28,
-    v25,
-    (_QWORD *)(a1 + 464));
-  v27 = 250000LL;
-  winrt::impl::consume_Windows_UI_Composition_ISpringScalarNaturalMotionAnimation<winrt::Windows::UI::Composition::ISpringScalarNaturalMotionAnimation>::Period(
-    &v28,
     &v27);
-  winrt::impl::consume_Windows_UI_Composition_ISpringScalarNaturalMotionAnimation<winrt::Windows::UI::Composition::ISpringScalarNaturalMotionAnimation>::DampingRatio(
-    &v28,
-    v9);
-  v10 = winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
-          (__int64 *)&v28,
-          &v27);
-  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"operation.Velocity.X * growthRate", 33);
-  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v26, L"InitialVelocity", 15);
+  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v24, L"operation", 9);
+  winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation4<winrt::Windows::UI::Composition::ExpressionAnimation>::SetExpressionReferenceParameter(
+    (__int64 *)&v27,
+    v24,
+    (_QWORD *)(a1 + 464));
+  v26 = 250000LL;
+  winrt::impl::consume_Windows_UI_Composition_ISpringScalarNaturalMotionAnimation<winrt::Windows::UI::Composition::ISpringScalarNaturalMotionAnimation>::Period(
+    &v27,
+    &v26);
+  winrt::impl::consume_Windows_UI_Composition_ISpringScalarNaturalMotionAnimation<winrt::Windows::UI::Composition::ISpringScalarNaturalMotionAnimation>::DampingRatio(&v27);
+  v9 = winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
+         (__int64 *)&v27,
+         &v26);
+  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v24, L"operation.Velocity.X * growthRate", 33);
+  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"InitialVelocity", 15);
   winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::hstring>,winrt::hstring,winrt::hstring>::Insert(
-    v10,
-    v26,
-    v25);
-  if ( v27 )
-  {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v27);
-  }
-  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v26, L"growthRate", 10);
-  winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::ExpressionAnimation>::SetScalarParameter(
-    (__int64 *)&v28,
-    v26,
-    v11);
-  v12 = winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
-          (__int64 *)&v28,
-          &v27);
-  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v26, L"finalScaleFactor", 16);
-  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"FinalValue", 10);
-  winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::hstring>,winrt::hstring,winrt::hstring>::Insert(
-    v12,
+    v9,
     v25,
-    v26);
-  if ( v27 )
+    v24);
+  if ( v26 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v27);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v26);
   }
-  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v26, L"finalScaleFactor", 16);
+  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"growthRate", 10);
   winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::ExpressionAnimation>::SetScalarParameter(
-    (__int64 *)&v28,
-    v26,
-    v13);
+    (__int64 *)&v27,
+    v25,
+    v10);
+  v11 = winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
+          (__int64 *)&v27,
+          &v26);
+  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"finalScaleFactor", 16);
+  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v24, L"FinalValue", 10);
+  winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::hstring>,winrt::hstring,winrt::hstring>::Insert(
+    v11,
+    v24,
+    v25);
+  if ( v26 )
+  {
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v26);
+  }
+  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"finalScaleFactor", 16);
+  winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::ExpressionAnimation>::SetScalarParameter(
+    (__int64 *)&v27,
+    v25,
+    v12);
   if ( *a3 )
   {
-    v16 = winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
-            (__int64 *)&v28,
-            &v27);
-    v26[0] = *winrt::operator+(&v29, (__int64)L"m_compPropertySet.", a3);
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"InitialValue", 12);
+    v15 = winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
+            (__int64 *)&v27,
+            &v26);
+    v25[0] = *winrt::operator+(&v28, (__int64)L"m_compPropertySet.", a3);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v24, L"InitialValue", 12);
     winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::hstring>,winrt::hstring,winrt::hstring>::Insert(
-      v16,
-      v25,
-      v26);
-    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v29);
-    if ( v27 )
+      v15,
+      v24,
+      v25);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v28);
+    if ( v26 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v27);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v26);
     }
-    v15 = (void (__fastcall ****)(_QWORD, void *, struct winrt::impl::shared_hstring_header **))(a1 + 392);
-    v17 = *v15;
-    if ( *v15 )
+    v14 = (void (__fastcall ****)(_QWORD, void *, struct winrt::impl::shared_hstring_header **))(a1 + 392);
+    v16 = *v14;
+    if ( *v14 )
     {
-      v29 = 0LL;
-      (**v17)(v17, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionObject>, &v29);
-      v18 = v29;
-      v27 = (__int64)v29;
+      v28 = 0LL;
+      (**v16)(v16, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionObject>, &v28);
+      v17 = v28;
+      v26 = (__int64)v28;
     }
     else
     {
-      v27 = 0LL;
-      v18 = 0LL;
+      v26 = 0LL;
+      v17 = 0LL;
     }
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v26, L"m_compPropertySet", 17);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"m_compPropertySet", 17);
     winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::SetReferenceParameter(
-      (__int64 *)&v28,
-      v26,
-      &v27);
-    if ( v18 )
+      (__int64 *)&v27,
+      v25,
+      &v26);
+    if ( v17 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v27);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v26);
     }
   }
   else
   {
-    v14 = winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
-            (__int64 *)&v28,
-            &v27);
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v26, L"1.0f", 4);
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"InitialValue", 12);
+    v13 = winrt::impl::consume_Windows_UI_Composition_ICompositionAnimation3<winrt::Windows::UI::Composition::SpringScalarNaturalMotionAnimation>::InitialValueExpressions(
+            (__int64 *)&v27,
+            &v26);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, L"1.0f", 4);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v24, L"InitialValue", 12);
     winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<winrt::hstring,winrt::hstring>,winrt::hstring,winrt::hstring>::Insert(
-      v14,
-      v25,
-      v26);
-    if ( v27 )
+      v13,
+      v24,
+      v25);
+    if ( v26 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v27);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v26);
     }
-    v15 = (void (__fastcall ****)(_QWORD, void *, struct winrt::impl::shared_hstring_header **))(a1 + 392);
+    v14 = (void (__fastcall ****)(_QWORD, void *, struct winrt::impl::shared_hstring_header **))(a1 + 392);
   }
   winrt::impl::as<winrt::Windows::UI::Composition::Internal::ICompositorInternal,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
-    &v30,
+    &v29,
     *v8);
-  v19 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v28;
-  if ( v28 )
+  v18 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v27;
+  if ( v27 )
   {
-    v27 = 0LL;
-    (**v28)(
-      v28,
+    v26 = 0LL;
+    (**v27)(
+      v27,
       &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionAnimationBase>,
-      (struct winrt::impl::shared_hstring_header **)&v27);
-    v20 = v27;
-    v29 = (struct winrt::impl::shared_hstring_header *)v27;
+      (struct winrt::impl::shared_hstring_header **)&v26);
+    v19 = v26;
+    v28 = (struct winrt::impl::shared_hstring_header *)v26;
   }
   else
   {
-    v29 = 0LL;
-    v20 = 0LL;
+    v28 = 0LL;
+    v19 = 0LL;
   }
-  v21 = *v15;
-  if ( *v15 )
+  v20 = *v14;
+  if ( *v14 )
   {
-    v24 = 0LL;
-    (**v21)(v21, &winrt::impl::guid_v<winrt::Windows::UI::Composition::IAnimationObject>, &v24);
-    v22 = v24;
-    v27 = (__int64)v24;
+    v23 = 0LL;
+    (**v20)(v20, &winrt::impl::guid_v<winrt::Windows::UI::Composition::IAnimationObject>, &v23);
+    v21 = v23;
+    v26 = (__int64)v23;
   }
   else
   {
-    v27 = 0LL;
-    v22 = 0LL;
+    v26 = 0LL;
+    v21 = 0LL;
   }
-  v26[0] = *a4;
+  v25[0] = *a4;
   winrt::impl::consume_Windows_UI_Composition_Internal_ICompositorInternal<winrt::Windows::UI::Composition::Internal::ICompositorInternal>::CreateAnimationTriggerValuePartner(
-    &v30,
+    &v29,
     a2,
-    v26,
-    &v27,
-    &v29);
-  if ( v22 )
+    v25,
+    &v26,
+    &v28);
+  if ( v21 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v27);
-  }
-  if ( v20 )
-  {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v29);
-  }
-  if ( v30 )
-  {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v30);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v26);
   }
   if ( v19 )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v28);
+  }
+  if ( v29 )
+  {
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v29);
+  }
+  if ( v18 )
+  {
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v27);
   }
   return a2;
 }

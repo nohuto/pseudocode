@@ -76,10 +76,7 @@ __int64 *__fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<_LUID const
   }
   else
   {
-    v10 = std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>>::_Min(
-            (_QWORD *)a2[2],
-            a2,
-            v5);
+    v10 = std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>>::_Min((_QWORD *)a2[2]);
   }
   if ( !*((_BYTE *)*v6 + 25) )
   {

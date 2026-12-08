@@ -27,7 +27,7 @@ void __fastcall Command_ProcessUnknownTRBTypeOnEventRing(__int64 a1, _QWORD *a2)
     v6 = 0;
     if ( v4 )
     {
-      CommandRingBufferLogicalAddress = XilCommand_GetCommandRingBufferLogicalAddress(a1, 0LL, a1);
+      CommandRingBufferLogicalAddress = XilCommand_GetCommandRingBufferLogicalAddress(a1);
       if ( v4 == 16LL * v8 + CommandRingBufferLogicalAddress )
       {
         v6 = 1;

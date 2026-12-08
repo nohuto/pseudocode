@@ -9,12 +9,12 @@
  *     ViTargetIncrementCounter
  */
 
-unsigned int __fastcall ViKeAcquireSpinLockCommon(ULONG_PTR a1, __int64 a2, _BYTE *a3, __int64 a4)
+unsigned int __fastcall ViKeAcquireSpinLockCommon(ULONG_PTR a1, __int64 a2, _BYTE *a3)
 {
-  char *v4; // rbx
+  char *v3; // rbx
   unsigned int result; // eax
 
-  v4 = 0LL;
+  v3 = 0LL;
   if ( (VfRuleClasses & 0x800) != 0 )
   {
     VfMiscCheckKernelAddress(a1, 8uLL);
@@ -24,18 +24,18 @@ unsigned int __fastcall ViKeAcquireSpinLockCommon(ULONG_PTR a1, __int64 a2, _BYT
     ++dword_140C13928;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(a2, 164LL);
+      ViTargetIncrementCounter(a2, 0xA4u);
     }
-    v4 = ViKeIrqlLogAndTrimMemory(2, a2, (__int64)a3, a4);
+    v3 = ViKeIrqlLogAndTrimMemory(2);
   }
   result = ((__int64 (__fastcall *)(ULONG_PTR))pXdvKeAcquireSpinLockRaiseToDpc)(a1);
   *a3 = result;
   if ( (VfRuleClasses & 2) != 0 )
   {
-    if ( v4 )
+    if ( v3 )
     {
       result = KeGetPcr()->Prcb.Number;
-      *((_WORD *)v4 + 5) = result;
+      *((_WORD *)v3 + 5) = result;
     }
   }
   return result;

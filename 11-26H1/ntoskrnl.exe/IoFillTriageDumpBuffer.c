@@ -41,8 +41,8 @@ __int64 __fastcall IoFillTriageDumpBuffer(
   int v13; // edi
   __int16 v14; // r15
   char v15; // r12
-  int v18; // eax
-  unsigned int v19; // r8d
+  int v18; // r8d
+  unsigned int v19; // ecx
   __int64 v20; // rdx
   int v21; // ecx
   unsigned int v22; // eax
@@ -64,7 +64,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
   unsigned int *v38; // rcx
   unsigned int LoadedDriverInfo; // eax
   int v40; // edx
-  int v41; // ebp
+  signed int v41; // ebp
   int v42; // edx
   int v43; // eax
   __int64 v44; // rdx
@@ -89,19 +89,20 @@ __int64 __fastcall IoFillTriageDumpBuffer(
   unsigned __int64 v63; // r13
   int v64; // ecx
   __int64 v65; // rax
-  int v67; // [rsp+30h] [rbp-48h] BYREF
-  unsigned int v68; // [rsp+34h] [rbp-44h]
-  unsigned __int64 v69; // [rsp+38h] [rbp-40h]
-  int v70; // [rsp+80h] [rbp+8h] BYREF
-  char v71; // [rsp+90h] [rbp+18h]
-  int v72; // [rsp+98h] [rbp+20h]
+  int v66; // r8d
+  int v68; // [rsp+30h] [rbp-48h] BYREF
+  unsigned int v69; // [rsp+34h] [rbp-44h]
+  unsigned __int64 v70; // [rsp+38h] [rbp-40h]
+  int v71; // [rsp+80h] [rbp+8h] BYREF
+  char v72; // [rsp+90h] [rbp+18h]
+  int v73; // [rsp+98h] [rbp+20h]
 
-  v72 = a4;
-  v71 = a3;
+  v73 = a4;
+  v72 = a3;
   v13 = CmNtCSDVersion;
-  v67 = 0;
+  v68 = 0;
   v14 = a4;
-  v70 = 0;
+  v71 = 0;
   v15 = a3;
   if ( a13 )
   {
@@ -113,10 +114,11 @@ __int64 __fastcall IoFillTriageDumpBuffer(
   }
   if ( a1 < 0x84 )
   {
-    v18 = DumpCtlCheckErrorLocation(0xC0000017, 17104897);
+    v18 = 17104897;
+    v19 = -1073741801;
     goto LABEL_113;
   }
-  v68 = a1;
+  v69 = a1;
   a8 = 17104896;
   memset_0(a2, 0, 0x80uLL);
   v20 = a6;
@@ -126,7 +128,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
   v23 = a1 - 4;
   *((_DWORD *)a2 + 2) = v22;
   v24 = (unsigned int)v23;
-  v69 = (unsigned int)v23;
+  v70 = (unsigned int)v23;
   *(_DWORD *)((char *)a2 + v23) = 0;
   *((_DWORD *)a2 + 16) = 0;
   *(_DWORD *)a2 = v13;
@@ -204,7 +206,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
         if ( IopIsAddressRangeValid((__int64)DpcStack, 80LL) )
         {
           v31 = DpcStack[8];
-          v14 = v72;
+          v14 = v73;
           if ( v28 <= v31 && v31 < v29 )
           {
             v27 = v31;
@@ -212,7 +214,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
         }
         else
         {
-          v14 = v72;
+          v14 = v73;
         }
       }
     }
@@ -225,7 +227,7 @@ __int64 __fastcall IoFillTriageDumpBuffer(
       v32 = v29 - v27;
     }
     MaxValidMemorySize = IopGetMaxValidMemorySize(v27, v32);
-    v15 = v71;
+    v15 = v72;
     v24 = (unsigned int)v23;
     if ( MaxValidMemorySize )
     {
@@ -283,18 +285,18 @@ __int64 __fastcall IoFillTriageDumpBuffer(
     v41 = 0;
     goto LABEL_59;
   }
-  LoadedDriverInfo = IoGetLoadedDriverInfo(v36, &v70, &v67);
+  LoadedDriverInfo = IoGetLoadedDriverInfo(v36, &v71, &v68);
   v41 = DumpCtlCheckErrorLocation(LoadedDriverInfo, 17104898);
   if ( v41 < 0 )
   {
     a8 = v40;
 LABEL_59:
-    v42 = v70;
+    v42 = v71;
     goto LABEL_60;
   }
-  v42 = v70;
-  v43 = 144 * v70;
-  if ( 144 * v70 )
+  v42 = v71;
+  v43 = 144 * v71;
+  if ( 144 * v71 )
   {
     if ( v25 + v43 >= (unsigned int)v23 )
     {
@@ -309,7 +311,7 @@ LABEL_59:
     }
   }
 LABEL_60:
-  v44 = (v67 + 7 + 6 * v42) & 0xFFFFFFF8;
+  v44 = (v68 + 7 + 6 * v42) & 0xFFFFFFF8;
   if ( (_DWORD)v44 )
   {
     if ( v25 + (unsigned int)v44 >= (unsigned int)v23 )
@@ -346,7 +348,7 @@ LABEL_60:
   }
   v49 = a11;
   v50 = a10;
-  if ( (v72 & 0x800) != 0 )
+  if ( (v73 & 0x800) != 0 )
   {
     IopAddRunTimeTriageDataBlocks(a10, a11, a12, a6, a2[9], a2[9] + *((unsigned int *)a2 + 11));
     v51 = 0;
@@ -415,8 +417,8 @@ LABEL_72:
     }
   }
   v62 = *((unsigned int *)a2 + 28);
-  v63 = v69;
-  if ( (_DWORD)v62 && v62 + 936 <= v69 )
+  v63 = v70;
+  if ( (_DWORD)v62 && v62 + 936 <= v70 )
   {
     KdCopyDataBlock((__int64)v34 + (unsigned int)v62);
   }
@@ -424,7 +426,7 @@ LABEL_72:
   {
     IopFillTriageDumpDataBlocks((unsigned int *)a2, v50, v49, (__int64)(a2 - 1024));
   }
-  if ( v68 != 253952 || a13 )
+  if ( v69 != 253952 || a13 )
   {
     v64 = v25 + 4;
     if ( a13 )
@@ -445,10 +447,11 @@ LABEL_72:
   *((_DWORD *)a2 + 2) = v65;
   if ( v65 - 0x2000 > v63 )
   {
-    v18 = DumpCtlCheckErrorLocation(0xC000009A, 17104900);
+    v18 = 17104900;
+    v19 = -1073741670;
 LABEL_113:
-    v41 = v18;
-    if ( v18 < 0 )
+    v41 = DumpCtlCheckErrorLocation(v19, v18);
+    if ( v41 < 0 )
     {
       goto LABEL_114;
     }
@@ -457,9 +460,9 @@ LABEL_113:
   *(_DWORD *)((char *)a2 + v65 - 0x2000) = 1145524820;
   if ( v41 < 0 )
   {
-    v19 = a8;
+    v66 = a8;
 LABEL_114:
-    DumpCtlCheckExitStatus(v19, (unsigned int)v41);
+    DumpCtlCheckExitStatus(v66, v41);
   }
   return (unsigned int)v41;
 }

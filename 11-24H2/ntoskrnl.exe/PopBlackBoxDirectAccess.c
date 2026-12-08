@@ -37,7 +37,7 @@ __int64 __fastcall PopBlackBoxDirectAccess(__int64 a1, _QWORD *a2)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire((__int64)&PopBlackBoxLock, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&PopBlackBoxLock, 0LL);
     v8 = _interlockedbittestandset64((volatile signed __int32 *)&PopBlackBoxLock, 0LL);
     v9 = v6;
     if ( v8 )

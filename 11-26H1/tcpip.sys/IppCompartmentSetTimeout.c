@@ -82,7 +82,7 @@ void __fastcall IppCompartmentSetTimeout(__int64 a1, unsigned int a2)
               do
               {
                 v14 = (_QWORD *)*v12;
-                IppRefreshSitePrefixLifetimeHelper(a2, (__int64)(v7 + 86), (__int64)v12, 0xFFFFFFFFLL);
+                IppRefreshSitePrefixLifetimeHelper(a2, (__int64)(v7 + 86), (__int64)v12);
                 v12 = v14;
               }
               while ( v14 != v7 + 87 );

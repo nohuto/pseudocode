@@ -66,7 +66,7 @@ LABEL_12:
           }
           if ( !v5 )
           {
-            v5 = (unsigned int)CmpCleanUpHigherLayerKcbCachesPostCallback(v8, (__int64)v9, 0LL) == 1;
+            v5 = (unsigned int)CmpCleanUpHigherLayerKcbCachesPostCallback(v8) == 1;
           }
           CmpDelayDerefKeyControlBlock(v8, (__int64)v9);
           if ( !v5 )

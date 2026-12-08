@@ -22,12 +22,10 @@ HTOUCHINPUT __fastcall AllocTouchInputInfo(
   HTOUCHINPUT result; // rax
   unsigned int v10; // ebx
   unsigned int v11; // edi
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // rbx
-  _BYTE v16[48]; // [rsp+20h] [rbp-68h] BYREF
-  char v17; // [rsp+50h] [rbp-38h]
+  __int64 v12; // r8
+  __int64 v13; // rbx
+  _BYTE v14[48]; // [rsp+20h] [rbp-68h] BYREF
+  char v15; // [rsp+50h] [rbp-38h]
 
   if ( !a2
     || (v8 = 48LL * (a2 - 1), v8 > 0xFFFFFFFF)
@@ -37,23 +35,23 @@ HTOUCHINPUT __fastcall AllocTouchInputInfo(
     SetLastNtError(STATUS_INTEGER_OVERFLOW);
     return 0LL;
   }
-  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v16);
-  v17 = 0;
-  if ( IS_USERCRIT_OWNED_SHAREDONLY(v13, v12) )
+  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v14);
+  v15 = 0;
+  if ( IS_USERCRIT_OWNED_SHAREDONLY() )
   {
-    v17 = 1;
-    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v16);
+    v15 = 1;
+    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v14);
   }
-  LOBYTE(v14) = 20;
-  v15 = HMAllocObject((__int64)a1, 0LL, v14, v10);
-  SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v16);
-  if ( !v15 )
+  LOBYTE(v12) = 20;
+  v13 = HMAllocObject((__int64)a1, 0LL, v12, v10);
+  SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v14);
+  if ( !v13 )
   {
     return 0LL;
   }
-  *(_DWORD *)(v15 + 24) = a2;
-  memmove((void *)(v15 + 32), a3, v11);
-  result = *(HTOUCHINPUT *)v15;
-  *(_DWORD *)(v15 + 28) = a4;
+  *(_DWORD *)(v13 + 24) = a2;
+  memmove((void *)(v13 + 32), a3, v11);
+  result = *(HTOUCHINPUT *)v13;
+  *(_DWORD *)(v13 + 28) = a4;
   return result;
 }

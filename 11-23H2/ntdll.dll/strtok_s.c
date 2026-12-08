@@ -92,7 +92,7 @@ LABEL_20:
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0LL;
   }
 }

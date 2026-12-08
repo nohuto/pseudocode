@@ -46,7 +46,7 @@ __int64 __fastcall MiJoinHugeContext(__int64 a1, __int64 a2, int a3)
   v9 = 48 * v8 - 0x220000000000LL;
   BYTE8(v14) = 1;
   *(_QWORD *)&v14 = v9;
-  v10 = MiSafeLockPageAtDpc(v8, v8);
+  v10 = MiSafeLockPageAtDpc(v8);
   v11 = *(_QWORD *)(a1 + 24);
   if ( (v11 & 1) != 0 )
   {

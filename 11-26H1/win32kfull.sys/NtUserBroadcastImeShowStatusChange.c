@@ -17,9 +17,8 @@ LOGICAL NtUserBroadcastImeShowStatusChange(HWND Ime, LOGICAL Show)
   LOGICAL v8; // edi
   struct tagWND *v9; // rsi
   __int64 v10; // rdx
-  __int64 v11; // r8
-  int v12; // edx
-  __int64 v13; // r8
+  __int64 v11; // rcx
+  __int64 v12; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = EnterCrit(0LL, 0LL);
@@ -29,11 +28,12 @@ LOGICAL NtUserBroadcastImeShowStatusChange(HWND Ime, LOGICAL Show)
   if ( v5 )
   {
     Win32HM_LockIntoThread<0>(v4, v5, BugCheckParameter3);
-    if ( (*(_WORD *)(*((_QWORD *)v9 + 5) + 42LL) & 0x2FFF) == 0x2A9 )
+    v11 = *(_WORD *)(*((_QWORD *)v9 + 5) + 42LL) & 0x2FFF;
+    if ( (_DWORD)v11 == 681 )
     {
       LOBYTE(v8) = Show != 0;
-      *(_DWORD *)(W32GetUserSessionState(681, v10, v11) + 15312) = v8;
-      xxxNotifyImeShowStatus(v9, v12, v13);
+      *(_DWORD *)(W32GetUserSessionState(v11, v10) + 15312) = v8;
+      xxxNotifyImeShowStatus(v9, v12);
     }
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
     v8 = 1;

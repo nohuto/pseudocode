@@ -7,70 +7,70 @@
  *     IsDesktopWindow
  */
 
-__int64 __fastcall ValidateParentDepth(_QWORD *a1, __int64 a2, __int64 a3)
+__int64 __fastcall ValidateParentDepth(_QWORD *a1, __int64 a2)
 {
-  unsigned int v3; // ebx
-  __int64 v4; // r11
-  _QWORD *v5; // r9
+  unsigned int v2; // ebx
+  __int64 v3; // r11
+  _QWORD *v4; // r9
   unsigned int i; // r10d
-  int v7; // eax
-  __int64 v8; // r11
-  unsigned int v9; // edi
-  _QWORD *v11; // rax
-  unsigned int v12; // eax
+  int v6; // eax
+  __int64 v7; // r11
+  unsigned int v8; // edi
+  _QWORD *v10; // rax
+  unsigned int v11; // eax
 
-  v3 = 0;
-  v4 = a2;
-  v5 = a1;
-  for ( i = 1; v4; ++i )
+  v2 = 0;
+  v3 = a2;
+  v4 = a1;
+  for ( i = 1; v3; ++i )
   {
-    LOBYTE(v7) = IsDesktopWindow(v4, a2, a3, v5);
-    if ( v7 )
+    LOBYTE(v6) = IsDesktopWindow(v3);
+    if ( v6 )
     {
       break;
     }
-    v4 = *(_QWORD *)(v8 + 104);
+    v3 = *(_QWORD *)(v7 + 104);
   }
-  v9 = i;
-  if ( v5 && v5[14] )
+  v8 = i;
+  if ( v4 && v4[14] )
   {
-    a1 = v5;
+    a1 = v4;
     while ( 1 )
     {
-      while ( v5[14] )
+      while ( v4[14] )
       {
-        v5 = (_QWORD *)v5[14];
+        v4 = (_QWORD *)v4[14];
         ++i;
       }
-      v11 = (_QWORD *)v5[11];
-      if ( !v11 )
+      v10 = (_QWORD *)v4[11];
+      if ( !v10 )
       {
         break;
       }
 LABEL_16:
-      v5 = v11;
+      v4 = v10;
     }
-    v12 = i;
-    if ( i <= v9 )
+    v11 = i;
+    if ( i <= v8 )
     {
-      v12 = v9;
+      v11 = v8;
     }
-    v9 = v12;
+    v8 = v11;
     while ( 1 )
     {
-      v5 = (_QWORD *)v5[13];
+      v4 = (_QWORD *)v4[13];
       --i;
-      if ( v5 == a1 )
+      if ( v4 == a1 )
       {
         break;
       }
-      v11 = (_QWORD *)v5[11];
-      if ( v11 )
+      v10 = (_QWORD *)v4[11];
+      if ( v10 )
       {
         goto LABEL_16;
       }
     }
   }
-  LOBYTE(v3) = v9 <= *(_DWORD *)(W32GetUserSessionState(a1) + 50744);
-  return v3;
+  LOBYTE(v2) = v8 <= *(_DWORD *)(W32GetUserSessionState(a1) + 50744);
+  return v2;
 }

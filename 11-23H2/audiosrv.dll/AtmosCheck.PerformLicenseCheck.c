@@ -38,64 +38,63 @@ __int64 __fastcall AtmosCheck::PerformLicenseCheck(AtmosCheck *this, char a2)
   __int64 v9; // rbx
   AtmosCheck *v10; // r15
   AtmosCheck *v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  unsigned int v14; // ebx
-  int v15; // eax
-  const char *v16; // r9
-  const char *v17; // r10
-  int v18; // eax
-  int v19; // ecx
-  __int64 v20; // rax
-  __int64 v21; // rcx
-  __int64 v23; // rcx
-  __int64 v24; // r8
-  const CHAR *v25; // r9
-  const CHAR *v26; // r10
+  __int64 v12; // r9
+  unsigned int v13; // ebx
+  int v14; // eax
+  const char *v15; // r9
+  const char *v16; // r10
+  int v17; // eax
+  int v18; // ecx
+  __int64 v19; // rax
+  __int64 v20; // rcx
+  __int64 v22; // rcx
+  __int64 v23; // r8
+  const CHAR *v24; // r9
+  const CHAR *v25; // r10
   unsigned __int8 IsLogLicenseResult; // bl
-  int v28; // ecx
-  char v29; // [rsp+50h] [rbp-B0h] BYREF
-  int v30; // [rsp+54h] [rbp-ACh] BYREF
+  int v27; // ecx
+  char v28; // [rsp+50h] [rbp-B0h] BYREF
+  int v29; // [rsp+54h] [rbp-ACh] BYREF
   APTTYPE pAptType; // [rsp+58h] [rbp-A8h] BYREF
-  unsigned int v32; // [rsp+5Ch] [rbp-A4h] BYREF
-  unsigned int v33; // [rsp+60h] [rbp-A0h] BYREF
-  int v34; // [rsp+64h] [rbp-9Ch] BYREF
-  unsigned int v35; // [rsp+68h] [rbp-98h] BYREF
+  unsigned int v31; // [rsp+5Ch] [rbp-A4h] BYREF
+  unsigned int v32; // [rsp+60h] [rbp-A0h] BYREF
+  int v33; // [rsp+64h] [rbp-9Ch] BYREF
+  unsigned int v34; // [rsp+68h] [rbp-98h] BYREF
   APTTYPEQUALIFIER pAptQualifier; // [rsp+6Ch] [rbp-94h] BYREF
-  const CHAR *v37; // [rsp+70h] [rbp-90h] BYREF
-  const CHAR *v38; // [rsp+78h] [rbp-88h] BYREF
+  const CHAR *v36; // [rsp+70h] [rbp-90h] BYREF
+  const CHAR *v37; // [rsp+78h] [rbp-88h] BYREF
   __m128i si128; // [rsp+80h] [rbp-80h] BYREF
-  int v40; // [rsp+90h] [rbp-70h]
-  int v41; // [rsp+94h] [rbp-6Ch]
-  int v42; // [rsp+98h] [rbp-68h]
+  int v39; // [rsp+90h] [rbp-70h]
+  int v40; // [rsp+94h] [rbp-6Ch]
+  int v41; // [rsp+98h] [rbp-68h]
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v44; // [rsp+B0h] [rbp-50h]
-  int v45; // [rsp+B8h] [rbp-48h]
+  __int64 v43; // [rsp+B0h] [rbp-50h]
+  int v44; // [rsp+B8h] [rbp-48h]
   _EVENT_DATA_DESCRIPTOR UserData; // [rsp+C0h] [rbp-40h] BYREF
-  void *v47; // [rsp+D0h] [rbp-30h]
-  int v48; // [rsp+D8h] [rbp-28h]
-  int v49; // [rsp+DCh] [rbp-24h]
-  int *v50; // [rsp+E0h] [rbp-20h]
-  __int64 v51; // [rsp+E8h] [rbp-18h]
-  char *v52; // [rsp+F0h] [rbp-10h]
-  __int64 v53; // [rsp+F8h] [rbp-8h]
-  const char *v54; // [rsp+100h] [rbp+0h]
-  int v55; // [rsp+108h] [rbp+8h]
-  int v56; // [rsp+10Ch] [rbp+Ch]
-  const char *v57; // [rsp+110h] [rbp+10h]
-  int v58; // [rsp+118h] [rbp+18h]
-  int v59; // [rsp+11Ch] [rbp+1Ch]
-  unsigned int *v60; // [rsp+120h] [rbp+20h]
-  __int64 v61; // [rsp+128h] [rbp+28h]
+  void *v46; // [rsp+D0h] [rbp-30h]
+  int v47; // [rsp+D8h] [rbp-28h]
+  int v48; // [rsp+DCh] [rbp-24h]
+  int *v49; // [rsp+E0h] [rbp-20h]
+  __int64 v50; // [rsp+E8h] [rbp-18h]
+  char *v51; // [rsp+F0h] [rbp-10h]
+  __int64 v52; // [rsp+F8h] [rbp-8h]
+  const char *v53; // [rsp+100h] [rbp+0h]
+  int v54; // [rsp+108h] [rbp+8h]
+  int v55; // [rsp+10Ch] [rbp+Ch]
+  const char *v56; // [rsp+110h] [rbp+10h]
+  int v57; // [rsp+118h] [rbp+18h]
+  int v58; // [rsp+11Ch] [rbp+1Ch]
+  unsigned int *v59; // [rsp+120h] [rbp+20h]
+  __int64 v60; // [rsp+128h] [rbp+28h]
   wil::details::in1diag3 *retaddr; // [rsp+168h] [rbp+68h]
 
-  v30 = 0;
+  v29 = 0;
   pAptType = APTTYPE_MTA;
   si128 = _mm_load_si128((const __m128i *)&_xmm);
+  v39 = -2147023728;
   v40 = -2147023728;
   v41 = -2147023728;
-  v42 = -2147023728;
-  v29 = 0;
+  v28 = 0;
   if ( !*((_BYTE *)this + 96) )
   {
     wil::details::in1diag3::Return_Hr(
@@ -134,8 +133,8 @@ LABEL_52:
     {
       *((_DWORD *)this + 47) = 2;
       EventDescriptor = 0LL;
-      v44 = 0LL;
-      v45 = 0;
+      v43 = 0LL;
+      v44 = 0;
       IsLogLicenseResult = AtmosCheck::IsLogLicenseResult(this, (struct SpatialLicenseResult *)&EventDescriptor);
       AtmosCheck::EnableAllSpatialCapabilities(this);
       goto LABEL_52;
@@ -170,8 +169,8 @@ LABEL_52:
       v10 = 0LL;
       *(_QWORD *)(v9 + 16) = this;
       *(_QWORD *)(v9 + 24) = &si128;
-      *(_QWORD *)(v9 + 32) = &v30;
-      *(_QWORD *)(v9 + 40) = &v29;
+      *(_QWORD *)(v9 + 32) = &v29;
+      *(_QWORD *)(v9 + 40) = &v28;
       *(_BYTE *)(v9 + 48) = a2;
       *(_QWORD *)v9 = &off_18016DDA0;
     }
@@ -190,141 +189,141 @@ LABEL_52:
       (*(void (__fastcall **)(AtmosCheck *))(*(_QWORD *)v10 + 16LL))(v10);
     }
     (*(void (__fastcall **)(AtmosCheck *))(*(_QWORD *)this + 16LL))(this);
-    v14 = v30;
-    if ( v30 >= 0 )
+    v13 = v29;
+    if ( v29 >= 0 )
     {
       if ( a2 )
       {
-        if ( v29 || (v15 = *((_DWORD *)this + 46), v15 == 8) || v15 == 3 )
+        if ( v28 || (v14 = *((_DWORD *)this + 46), v14 == 8) || v14 == 3 )
         {
           if ( *((_QWORD *)this + 5) )
           {
-            AtmosCheck::Trace(v11, "Calling AtmosCodecsStatusChanged callback", 0LL, v13);
+            AtmosCheck::Trace(v11, "Calling AtmosCodecsStatusChanged callback", 0LL, v12);
             (***((void (__fastcall ****)(_QWORD))this + 5))(*((_QWORD *)this + 5));
-            v14 = v30;
+            v13 = v29;
           }
         }
       }
     }
+    v15 = "None";
     v16 = "None";
-    v17 = "None";
-    v18 = *((_DWORD *)this + 46);
-    if ( v18 == 2 )
+    v17 = *((_DWORD *)this + 46);
+    if ( v17 == 2 )
     {
-      v16 = "AppInstallation";
+      v15 = "AppInstallation";
     }
     else
     {
-      switch ( v18 )
+      switch ( v17 )
       {
         case 1:
-          v16 = "Initialization";
+          v15 = "Initialization";
           break;
         case 3:
-          v16 = "AppUninstallation";
+          v15 = "AppUninstallation";
           break;
         case 4:
-          v16 = "AppUpdating";
+          v15 = "AppUpdating";
           break;
         case 5:
-          v16 = "TimerCallback";
+          v15 = "TimerCallback";
           break;
         case 6:
-          v16 = "LicenseRefreshTimerCallback";
+          v15 = "LicenseRefreshTimerCallback";
           break;
         case 7:
-          v16 = "ForceLicenseRefresh";
+          v15 = "ForceLicenseRefresh";
           break;
         case 8:
-          v16 = "ClientEventFired";
+          v15 = "ClientEventFired";
           break;
         default:
           break;
       }
     }
-    v19 = *((_DWORD *)this + 47);
-    if ( v19 )
+    v18 = *((_DWORD *)this + 47);
+    if ( v18 )
     {
-      v28 = v19 - 1;
-      if ( v28 )
+      v27 = v18 - 1;
+      if ( v27 )
       {
-        if ( v28 == 1 )
+        if ( v27 == 1 )
         {
-          v17 = "Skipped";
+          v16 = "Skipped";
         }
       }
       else
       {
-        v17 = "Disabled";
+        v16 = "Disabled";
       }
     }
     else
     {
-      v17 = "Enabled";
+      v16 = "Enabled";
     }
-    if ( !*((_BYTE *)this + 98) || v29 )
+    if ( !*((_BYTE *)this + 98) || v28 )
     {
-      if ( (unsigned int)dword_1801CD2B8 > 4 && tlgKeywordOn((__int64)&dword_1801CD2B8, 0x400000000000LL, v12, v16) )
+      if ( (unsigned int)dword_1801CD2B8 > 4 && tlgKeywordOn((__int64)&dword_1801CD2B8, 0x400000000000LL) )
       {
-        v35 = v14;
-        v37 = v26;
-        v38 = v25;
+        v34 = v13;
+        v36 = v25;
+        v37 = v24;
         *(_QWORD *)&EventDescriptor.Id = (char *)this + 168;
-        v32 = 3;
+        v31 = 3;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
-          v23,
+          v22,
           byte_180198CA7,
-          v24,
-          (__int64)v25,
-          (__int64)&v32,
+          v23,
+          (__int64)v24,
+          (__int64)&v31,
           (__int64 *)&EventDescriptor,
-          &v38,
           &v37,
-          (__int64)&v35);
+          &v36,
+          (__int64)&v34);
       }
       *((_BYTE *)this + 98) = 1;
     }
     else if ( (unsigned int)dword_1801CD2B8 > 4 )
     {
-      v33 = v14;
-      v34 = 3;
-      v60 = &v33;
-      v61 = 4LL;
+      v32 = v13;
+      v33 = 3;
+      v59 = &v32;
+      v60 = 4LL;
+      v19 = -1LL;
       v20 = -1LL;
-      v21 = -1LL;
-      do
-      {
-        ++v21;
-      }
-      while ( v17[v21] );
-      v57 = v17;
-      v58 = v21 + 1;
-      v59 = 0;
       do
       {
         ++v20;
       }
       while ( v16[v20] );
-      v54 = v16;
-      v55 = v20 + 1;
-      v56 = 0;
-      v52 = (char *)this + 168;
-      v53 = 16LL;
-      v50 = &v34;
-      v51 = 4LL;
+      v56 = v16;
+      v57 = v20 + 1;
+      v58 = 0;
+      do
+      {
+        ++v19;
+      }
+      while ( v15[v19] );
+      v53 = v15;
+      v54 = v19 + 1;
+      v55 = 0;
+      v51 = (char *)this + 168;
+      v52 = 16LL;
+      v49 = &v33;
+      v50 = 4LL;
       *(_DWORD *)&EventDescriptor.Id = 184549376;
       *(_DWORD *)&EventDescriptor.Level = 4;
       EventDescriptor.Keyword = 0LL;
       UserData.Ptr = (ULONGLONG)off_1801CD2C0;
       UserData.Size = *(unsigned __int16 *)off_1801CD2C0;
       UserData.Reserved = 2;
-      v47 = &unk_180198D99;
-      v48 = 86;
-      v49 = 1;
-      v32 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
+      v46 = &unk_180198D99;
+      v47 = 86;
+      v48 = 1;
+      v31 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
       EventWriteTransfer(RegHandle, &EventDescriptor, 0LL, 0LL, 7u, &UserData);
     }
     *((_DWORD *)this + 46) = 7;
-    return v14;
+    return v13;
   }
 }

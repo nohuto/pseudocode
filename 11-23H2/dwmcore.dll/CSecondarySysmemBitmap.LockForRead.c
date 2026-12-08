@@ -33,7 +33,7 @@ __int64 __fastcall CSecondarySysmemBitmap::LockForRead(__int64 a1, _DWORD *a2, C
 
   v4 = 0LL;
   v20 = 0LL;
-  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(a1 + 32, a2, (__int64)a3)
+  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(a1 + 32, a2)
     || TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(v7) )
   {
     v16 = -2147024809;

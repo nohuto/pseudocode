@@ -112,7 +112,7 @@ LABEL_3:
     v10 = ExpLookupHandleTableEntry(a2, v8 - 1024);
     v12 = 255;
     v13 = (_DWORD *)(v10 + 4080);
-    while ( (*v13 & 0x40000LL) == 0 )
+    while ( (*v13 & 0x40000) == 0 )
     {
       v13 -= 4;
       if ( !--v12 )

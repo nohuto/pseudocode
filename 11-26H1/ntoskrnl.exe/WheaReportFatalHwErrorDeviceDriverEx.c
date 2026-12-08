@@ -30,19 +30,17 @@ __int64 __fastcall WheaReportFatalHwErrorDeviceDriverEx(
   _DWORD *HwErrorReportDeviceDriver; // rax
   _DWORD *v14; // rdi
   NTSTATUS v15; // ebx
-  void *v17; // [rsp+20h] [rbp-58h] BYREF
   _WHEA_DRIVER_BUFFER_SET BufferSet; // [rsp+28h] [rbp-50h] BYREF
 
   v11 = a4;
   memset(&BufferSet, 0, sizeof(BufferSet));
-  v17 = 0LL;
   HwErrorReportDeviceDriver = WheaCreateHwErrorReportDeviceDriver(a1, a2);
   v14 = HwErrorReportDeviceDriver;
   if ( HwErrorReportDeviceDriver )
   {
     WheaHwErrorReportSetFatalSeverityDeviceDriver((__int64)HwErrorReportDeviceDriver, a11);
-    WheaHwErrorReportGetLogDataBufferDeviceDriver(v14, Size, (__int64)&v17);
-    memmove(v17, Src, Size);
+    WheaHwErrorReportGetLogDataBufferDeviceDriver(v14);
+    memmove(0LL, Src, Size);
     v15 = WheaAddHwErrorReportSectionDeviceDriver(v14, v11, &BufferSet);
     if ( v15 >= 0 )
     {

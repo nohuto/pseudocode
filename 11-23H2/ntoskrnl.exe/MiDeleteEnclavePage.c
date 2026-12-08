@@ -62,7 +62,7 @@ LABEL_9:
   *(_QWORD *)a1 = v4;
   if ( v6 )
   {
-    MiWritePteShadow(a1, v4);
+    MiWritePteShadow(a1);
   }
   if ( a2 )
   {

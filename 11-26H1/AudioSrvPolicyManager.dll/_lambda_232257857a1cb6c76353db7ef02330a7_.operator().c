@@ -86,7 +86,7 @@ LABEL_20:
     McTemplateU0qtt_EventWriteTransfer(v9, &EVT_Console_Locked, v6, v11, v10 != v11);
   }
   v12 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-  if ( *(_DWORD *)v12 > 4u && tlgKeywordOn((__int64)v12, 0x20000LL, v12) )
+  if ( *(_DWORD *)v12 > 4u && tlgKeywordOn((__int64)v12, 0x20000LL) )
   {
     v22 = v10 != v11;
     LODWORD(v23) = *((_DWORD *)v8 + 254);

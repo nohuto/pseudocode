@@ -86,8 +86,7 @@ LABEL_9:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CMultitaskingViewHostBase<IAltTabViewHost>>,IAltTabViewHostInternal>::CanCastTo(
                   (__int64)a12,
-                  v17,
-                  (__int64)v12);
+                  v17);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(void *))(*(_QWORD *)*v12 + 8LL))(*v12);

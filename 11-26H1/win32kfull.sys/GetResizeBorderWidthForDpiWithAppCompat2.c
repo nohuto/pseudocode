@@ -12,49 +12,49 @@
  *     GetDpiDependentMetric
  */
 
-__int64 __fastcall GetResizeBorderWidthForDpiWithAppCompat2(int a1, int a2)
+__int64 __fastcall GetResizeBorderWidthForDpiWithAppCompat2(__int64 a1, __int64 a2)
 {
+  int v2; // esi
+  unsigned int v3; // edi
   __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  unsigned int v8; // ebx
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
+  unsigned int v6; // ebx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   int DpiDependentMetric; // eax
 
+  v2 = a2;
+  v3 = a1;
   if ( (a2 & 0x10000000) != 0 )
   {
     return 1;
   }
   else
   {
-    v5 = (unsigned int)(*(_DWORD *)(Get96DpiServerInfo() + 4) * a1 + 48);
-    v8 = (int)v5 / 96;
-    if ( (a2 & 0x20000000) != 0 )
+    v5 = (unsigned int)(*(_DWORD *)(Get96DpiServerInfo(a1, a2) + 4) * a1 + 48);
+    v6 = (int)v5 / 96;
+    if ( (v2 & 0x20000000) != 0 )
     {
       LODWORD(v4) = (unsigned __int64)(715827883LL * (int)v5) >> 32;
-      v10 = *(_QWORD *)(W32GetUserSessionState(v5, v4, v6, v7) + 21040);
-      if ( a1 == *(unsigned __int16 *)(v10 + 6998) )
+      v8 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 21040);
+      if ( v3 == *(unsigned __int16 *)(v8 + 6998) )
       {
-        DpiDependentMetric = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v10, v9, v11, v12) + 21040) + 2400LL);
+        DpiDependentMetric = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v8, v7) + 21040) + 2400LL);
       }
-      else if ( a1 == 96 )
+      else if ( v3 == 96 )
       {
-        DpiDependentMetric = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v10, v9, v11, v12) + 21040) + 2520LL);
+        DpiDependentMetric = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v8, v7) + 21040) + 2520LL);
       }
-      else if ( (unsigned int)GetDpiCacheIndex(a1) == -1 )
+      else if ( (unsigned int)GetDpiCacheIndex(v3, v7) == -1 )
       {
-        DpiDependentMetric = ScaleSystemMetricForDPIWithoutCache(29, a1);
+        DpiDependentMetric = ScaleSystemMetricForDPIWithoutCache(29, v3);
       }
       else
       {
-        DpiDependentMetric = GetDpiDependentMetric(29, a1);
+        DpiDependentMetric = GetDpiDependentMetric(29, v3);
       }
-      v8 += DpiDependentMetric;
+      v6 += DpiDependentMetric;
     }
   }
-  return v8;
+  return v6;
 }

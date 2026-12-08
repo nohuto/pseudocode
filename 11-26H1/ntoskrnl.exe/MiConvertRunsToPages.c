@@ -10,7 +10,7 @@
 _QWORD *__fastcall MiConvertRunsToPages(__int64 a1, __int64 a2, _QWORD *a3, unsigned int *a4)
 {
   unsigned int v4; // ebp
-  __int64 v6; // rcx
+  unsigned int v6; // ecx
   __int64 v7; // rdi
   unsigned int v8; // r10d
   unsigned __int64 v11; // r11
@@ -29,18 +29,18 @@ _QWORD *__fastcall MiConvertRunsToPages(__int64 a1, __int64 a2, _QWORD *a3, unsi
   unsigned __int64 v24; // rax
 
   v4 = *(_DWORD *)(a1 + 4);
-  v6 = 0LL;
+  v6 = 0;
   v7 = 0LL;
   v8 = 0;
   if ( v4 )
   {
     do
     {
-      v11 = *(_QWORD *)(a1 + 16LL * (unsigned int)v6 + 16);
+      v11 = *(_QWORD *)(a1 + 16LL * v6 + 16);
       v7 += v11;
       if ( v8 <= 1 )
       {
-        v12 = *(_QWORD *)(a1 + 16LL * (unsigned int)v6 + 8);
+        v12 = *(_QWORD *)(a1 + 16LL * v6 + 8);
         if ( v12 == 0x8000000000000000uLL )
         {
           v8 = -1;
@@ -71,9 +71,9 @@ _QWORD *__fastcall MiConvertRunsToPages(__int64 a1, __int64 a2, _QWORD *a3, unsi
           while ( v15 < 3 );
         }
       }
-      v6 = (unsigned int)(v6 + 1);
+      ++v6;
     }
-    while ( (unsigned int)v6 < v4 );
+    while ( v6 < v4 );
     if ( v8 > 1 )
     {
       v8 = 3;
@@ -81,7 +81,7 @@ _QWORD *__fastcall MiConvertRunsToPages(__int64 a1, __int64 a2, _QWORD *a3, unsi
   }
   *a4 = v8;
   *a3 = v7;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v6);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   result = ExAllocatePoolMm(64LL, 8 * v7, 826698061LL, CurrentProcessorColor | 0x80000000);
   v19 = result;
   if ( result )

@@ -44,7 +44,7 @@ void __fastcall RmpCpuSetManagerApplyWorkloadAllowedMasks(_RTL_SRWLOCK *a1)
   int v27; // [rsp+A8h] [rbp+48h] BYREF
   NTSTATUS v28; // [rsp+B0h] [rbp+50h] BYREF
 
-  if ( !(unsigned __int8)IsNotifyGameModeExtensionRecipientsPresentPresent() )
+  if ( !IsNotifyGameModeExtensionRecipientsPresentPresent() )
   {
     memset_0(&a1[107], 0, 0x200uLL);
     v2 = 0;

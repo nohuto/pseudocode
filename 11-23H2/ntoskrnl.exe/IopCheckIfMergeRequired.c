@@ -19,16 +19,15 @@ char __fastcall IopCheckIfMergeRequired(unsigned int **a1, int **a2)
   __int64 *v9; // r11
   __int64 v11; // [rsp+30h] [rbp-18h] BYREF
   __int64 v12; // [rsp+38h] [rbp-10h] BYREF
-  char v13; // [rsp+60h] [rbp+18h] BYREF
-  int v14; // [rsp+68h] [rbp+20h] BYREF
-  int v15; // [rsp+6Ch] [rbp+24h]
+  int v13; // [rsp+68h] [rbp+20h] BYREF
+  int v14; // [rsp+6Ch] [rbp+24h]
 
   v11 = 0LL;
   v12 = 0LL;
+  v13 = 0;
   v14 = 0;
-  v15 = 0;
 LABEL_2:
-  while ( IopEnumerateRelations(a1, &v14, &v11, 0LL, 0LL) )
+  while ( IopEnumerateRelations(a1, &v13, &v11, 0LL, 0LL) )
   {
     if ( PipIsDeviceInDeviceObjectList(*a2, v11, 0LL) )
     {
@@ -49,7 +48,7 @@ LABEL_2:
     {
       while ( 1 )
       {
-        PiEnumerateProviderListEntry(v8, (__int64)&v12, (__int64)&v13);
+        PiEnumerateProviderListEntry(v8, (__int64)&v12);
         v8 = *v9;
         if ( v12 )
         {

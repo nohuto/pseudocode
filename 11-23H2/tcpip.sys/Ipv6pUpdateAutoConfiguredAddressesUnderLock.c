@@ -340,7 +340,7 @@ LABEL_2:
       }
     }
     if ( (*a2 != -2 || (a2[1] & 0xC0) != 0xC0)
-      && (int)IppCreateLocalTemporaryAddress(a2, (__int64 *)a1, v48, v45, (__int64)&v54) >= 0 )
+      && (int)IppCreateLocalTemporaryAddress(a2, a1, v48, v45, (__int64)&v54) >= 0 )
     {
       IppDereferenceLocalAddress(v54);
     }

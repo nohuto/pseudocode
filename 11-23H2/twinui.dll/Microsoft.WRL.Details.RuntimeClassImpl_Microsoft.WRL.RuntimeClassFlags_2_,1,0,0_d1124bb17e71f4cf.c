@@ -34,13 +34,11 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   _DWORD *v7; // rdx
   int CanCastTo; // ebx
   __int64 v9; // r11
-  __int64 v10; // rbp
-  __int64 v11; // r8
-  _DWORD *v12; // rcx
-  _QWORD *v13; // r8
+  _DWORD *v10; // rcx
+  _QWORD *v11; // r8
+  __int64 v12; // r9
+  char *v13; // r8
   __int64 v14; // r9
-  char *v15; // r8
-  __int64 v16; // r9
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
@@ -59,26 +57,25 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                   v5);
     if ( CanCastTo == -2147467262 )
     {
-      v10 = v9 + 104;
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IConnectedSearchLogger,IConnectedSearchLogger2,IConnectedSearchContextManager,IConnectedSearchAuthManager,IConnectedSearchSettingsManager,IConnectedSearchTemplateDownloader,IConnectedSearchImageDownloader,IConnectedSearchZeroInputCache>::CanCastTo(
                     v9 + 104,
                     v7);
       if ( CanCastTo == -2147467262 )
       {
-        if ( InlineIsEqualGUID((_DWORD *)a2, &GUID_4e982fed_d14b_440c_b8d6_bb386453d386, v11, v10 + 72) )
+        if ( InlineIsEqualGUID((_DWORD *)a2, &GUID_4e982fed_d14b_440c_b8d6_bb386453d386) )
         {
-          *v13 = v14;
+          *v11 = v12;
           CanCastTo = 0;
         }
         else
         {
-          if ( InlineIsEqualGUID(v12, &GUID_71ba143f_598e_49d0_84eb_8febaedcc195, v14 + 8)
-            || (v15 += 8, *(_DWORD *)a2 == 938517830)
+          if ( InlineIsEqualGUID(v10, &GUID_71ba143f_598e_49d0_84eb_8febaedcc195)
+            || (v13 += 8, *(_DWORD *)a2 == 938517830)
             && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_37f0a546_1749_42e4_96ce_2c6c4863ee9d.Data2
             && *(_DWORD *)(a2 + 8) == *(_DWORD *)GUID_37f0a546_1749_42e4_96ce_2c6c4863ee9d.Data4
             && *(_DWORD *)(a2 + 12) == *(_DWORD *)&GUID_37f0a546_1749_42e4_96ce_2c6c4863ee9d.Data4[4] )
           {
-            *a3 = v15;
+            *a3 = v13;
             CanCastTo = 0;
           }
           else
@@ -88,7 +85,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
           if ( CanCastTo == -2147467262 )
           {
             CanCastTo = Microsoft::WRL::FtmBase::CanCastTo(
-                          (Microsoft::WRL::FtmBase *)(v16 + 32),
+                          (Microsoft::WRL::FtmBase *)(v14 + 32),
                           (const struct _GUID *)a2,
                           a3);
             if ( CanCastTo == -2147467262 )

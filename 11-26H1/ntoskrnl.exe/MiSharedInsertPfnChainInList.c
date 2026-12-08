@@ -100,9 +100,7 @@ signed __int64 __fastcall MiSharedInsertPfnChainInList(__int64 a1, _QWORD *a2)
       {
         goto LABEL_60;
       }
-      if ( v21 >= 0xFFFFDE0000000000uLL
-        && v21 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-        && !MiIsDecayPfn(v8 / 48, (__int64)((unsigned __int128)(v8 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+      if ( v21 >= 0xFFFFDE0000000000uLL && v21 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL && !MiIsDecayPfn(v8 / 48) )
       {
         if ( (v50 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v21) == 9 )
         {
@@ -128,9 +126,7 @@ LABEL_15:
           {
             goto LABEL_19;
           }
-          if ( v21 >= 0xFFFFDE0000000000uLL
-            && v21 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-            && !MiIsDecayPfn(v8 / 48, (__int64)((unsigned __int128)(v8 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+          if ( v21 >= 0xFFFFDE0000000000uLL && v21 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL && !MiIsDecayPfn(v8 / 48) )
           {
             if ( (v24 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v48) == 9 )
             {
@@ -164,7 +160,7 @@ LABEL_20:
   *(_QWORD *)(v8 - 0x21FFFFFFFFE8LL) = v15 ^ (v15 ^ *(_QWORD *)(v8 - 0x21FFFFFFFFE8LL)) & 0xFFFFFF0000000000uLL;
   if ( ((v14 >> 12) & 0xFFFFFFFFFFLL) == v13 )
   {
-    *(_QWORD *)(v4 + 16) = MiSwizzleInvalidPte(((*(_QWORD *)a1 & 0xFFFFFFFFFFLL) << 12) | 0x880, 0xFFFFFFFFFFLL);
+    *(_QWORD *)(v4 + 16) = MiSwizzleInvalidPte(((*(_QWORD *)a1 & 0xFFFFFFFFFFLL) << 12) | 0x880);
   }
   else
   {
@@ -196,7 +192,7 @@ LABEL_21:
         && ((*(_DWORD *)(v27 - 0x21FFFFFFFFE0LL) & 0x8000000) == 0
          || (unsigned __int64)(v27 - 0x220000000000LL) >= 0xFFFFDE0000000000uLL
          && v27 - 0x220000000000LL < (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-         && !MiIsDecayPfn(v27 / 48, (__int64)((unsigned __int128)(v27 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+         && !MiIsDecayPfn(v27 / 48)
          && ((v29 & 0x70000) == 0x60000 || (unsigned int)MiGetPfnSlabType(v47) != 9)) )
       {
         v12 = HIBYTE(v29) & 7;

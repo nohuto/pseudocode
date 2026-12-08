@@ -26,12 +26,7 @@
  *     MiWritePteShadow
  */
 
-__int64 __fastcall MiCreateHardwareEnclave(
-        unsigned __int64 a1,
-        __int64 a2,
-        unsigned __int64 a3,
-        _QWORD *a4,
-        _DWORD *a5)
+__int64 __fastcall MiCreateHardwareEnclave(__int64 a1, __int64 a2, unsigned __int64 a3, _QWORD *a4, _DWORD *a5)
 {
   struct _KTHREAD *CurrentThread; // rbx
   __int64 v6; // r13
@@ -59,20 +54,18 @@ __int64 __fastcall MiCreateHardwareEnclave(
   unsigned int v31; // [rsp+48h] [rbp-60h]
   __int128 v32; // [rsp+50h] [rbp-58h] BYREF
   __int64 v33; // [rsp+60h] [rbp-48h]
-  unsigned __int64 v34; // [rsp+B0h] [rbp+8h] BYREF
-  unsigned __int8 v35; // [rsp+B8h] [rbp+10h]
-  _QWORD *v36; // [rsp+C8h] [rbp+20h]
+  unsigned __int8 v34; // [rsp+B0h] [rbp+8h]
+  unsigned __int64 v35; // [rsp+B0h] [rbp+8h]
+  unsigned __int8 v36; // [rsp+B8h] [rbp+10h]
 
-  v36 = a4;
-  v34 = a1;
   CurrentThread = KeGetCurrentThread();
   v6 = *(unsigned int *)(a2 + 24);
   v30 = 0;
   Process = (__int64)CurrentThread->ApcState.Process;
   v33 = 0LL;
-  LOBYTE(v34) = *(_BYTE *)(a2 + 32);
+  v34 = *(_BYTE *)(a2 + 32);
   v31 = *(_DWORD *)(a2 + 28);
-  v35 = *(_BYTE *)(a2 + 33);
+  v36 = *(_BYTE *)(a2 + 33);
   v32 = 0LL;
   VmPartition = MiGetVmPartition(Process + 1024);
   if ( !ExAcquireRundownProtection_0(&stru_140E36980) )
@@ -126,31 +119,31 @@ __int64 __fastcall MiCreateHardwareEnclave(
       MiAllocateEnclavePages(VmPartition, IdealNodeNumberThread, 0, 1LL, (__int64 *)&v32);
       if ( MiPageChainCount((__int64)&v32) )
       {
-        v20 = ((v31 | ((unsigned __int64)v35 << 32)) << 12) | 0xFFF;
-        v21 = (v6 | ((unsigned __int64)(unsigned __int8)v34 << 32)) << 12;
+        v20 = ((v31 | ((unsigned __int64)v36 << 32)) << 12) | 0xFFF;
+        v21 = (v6 | ((unsigned __int64)v34 << 32)) << 12;
         v22 = MiUnlinkPageChainHead((__int64)&v32);
         v23 = *(_QWORD *)(a2 + 88);
         v24 = (__int64)(v22 + 0x44000000000LL);
         MiInitializeEnclavePfn((__int64)(v22 + 0x44000000000LL) / 48, v23, 4, 0);
         ValidPte = MiMakeValidPte(v23, v24 / 48, -1610612732);
-        v34 = ValidPte;
+        v35 = ValidPte;
         v26 = 0;
         if ( v23 >= 0xFFFFF6FB7DBED000uLL && v23 <= 0xFFFFF6FB7DBED7F8uLL )
         {
-          v26 = MiSanitizeShadowPxe(0LL, (__int64)&v34);
-          ValidPte = v34;
+          v26 = MiSanitizeShadowPxe();
+          ValidPte = v35;
         }
         *(_QWORD *)v23 = ValidPte;
         if ( v26 )
         {
-          MiWritePteShadow(v23, ValidPte);
+          MiWritePteShadow(v23);
         }
         v27 = (*(_DWORD *)(a2 + 80) & 1) << 8;
         if ( !*(_QWORD *)(Process + 784) || (v28 = *(_WORD *)(Process + 1772), v28 != 332) && v28 != 452 )
         {
           LOWORD(v27) = v27 | 1;
         }
-        v18 = KeCreateEnclave((__int64)(v23 << 25) >> 16, v21, v20 - v21 + 1, v36, v29, v27, &v30, a5);
+        v18 = KeCreateEnclave((__int64)(v23 << 25) >> 16, v21, v20 - v21 + 1, a4, v29, v27, &v30, a5);
         if ( v18 >= 0 )
         {
           if ( (v30 & 2) != 0 )

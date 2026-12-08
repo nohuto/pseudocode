@@ -35,7 +35,7 @@ void __fastcall TxfUndoDeleteFile(
   LOBYTE(v19) = 0;
   if ( v7 )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   if ( (*(_DWORD *)(a2 + 16) & 0x1000) != 0 )
   {

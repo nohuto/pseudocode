@@ -34,44 +34,43 @@ __int64 __fastcall DxgMonitor::MonitorGammaState::_SetColorSpaceTransform(DXGMON
   int v14; // r15d
   enum _D3DDDI_GAMMARAMP_TYPE v15; // r13d
   char *v16; // r15
-  __int64 v17; // r8
-  int v18; // r14d
-  __int64 v19; // rax
+  int v17; // r14d
+  __int64 v18; // rax
+  DXGMONITOR *v19; // rdx
   DXGMONITOR *v20; // rdx
-  DXGMONITOR *v21; // rdx
-  struct DXGK_GAMMA_RAMP **v22; // rax
-  int v23; // r14d
-  float v25; // xmm1_4
-  __int64 v26; // rax
-  int v27; // esi
-  ReferenceCounted *v28; // [rsp+20h] [rbp-50h] BYREF
-  int v29; // [rsp+28h] [rbp-48h]
-  char v30; // [rsp+2Ch] [rbp-44h]
-  _BYTE v31[8]; // [rsp+30h] [rbp-40h] BYREF
-  _BYTE v32[8]; // [rsp+38h] [rbp-38h] BYREF
-  _BYTE v33[8]; // [rsp+40h] [rbp-30h] BYREF
-  _BYTE v34[8]; // [rsp+48h] [rbp-28h] BYREF
-  struct _D3DKMDT_GAMMA_RAMP v35; // [rsp+50h] [rbp-20h] BYREF
-  enum _D3DDDI_GAMMARAMP_TYPE v36; // [rsp+C0h] [rbp+50h] BYREF
-  ReferenceCounted *v37; // [rsp+C8h] [rbp+58h] BYREF
+  struct DXGK_GAMMA_RAMP **v21; // rax
+  int v22; // r14d
+  float v24; // xmm1_4
+  __int64 v25; // rax
+  int v26; // esi
+  ReferenceCounted *v27; // [rsp+20h] [rbp-50h] BYREF
+  int v28; // [rsp+28h] [rbp-48h]
+  char v29; // [rsp+2Ch] [rbp-44h]
+  _BYTE v30[8]; // [rsp+30h] [rbp-40h] BYREF
+  _BYTE v31[8]; // [rsp+38h] [rbp-38h] BYREF
+  _BYTE v32[8]; // [rsp+40h] [rbp-30h] BYREF
+  _BYTE v33[8]; // [rsp+48h] [rbp-28h] BYREF
+  struct _D3DKMDT_GAMMA_RAMP v34; // [rsp+50h] [rbp-20h] BYREF
+  enum _D3DDDI_GAMMARAMP_TYPE v35; // [rsp+C0h] [rbp+50h] BYREF
+  ReferenceCounted *v36; // [rsp+C8h] [rbp+58h] BYREF
 
   if ( !a3 )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 481;
   }
-  v36 = D3DDDI_GAMMARAMP_UNINITIALIZED;
-  v28 = 0LL;
-  v37 = 0LL;
-  MostCapableColorSpaceTransform = DxgMonitor::MonitorGammaState::_GetMostCapableColorSpaceTransform(this, &v36);
+  v35 = D3DDDI_GAMMARAMP_UNINITIALIZED;
+  v27 = 0LL;
+  v36 = 0LL;
+  MostCapableColorSpaceTransform = DxgMonitor::MonitorGammaState::_GetMostCapableColorSpaceTransform(this, &v35);
   v7 = MostCapableColorSpaceTransform;
   if ( MostCapableColorSpaceTransform < 0 )
   {
     WdLogSingleEntry1(3LL, MostCapableColorSpaceTransform);
     WdLogGlobalForLineNumber = 490;
 LABEL_57:
-    auto_rc<DXGK_GAMMA_RAMP>::reset(&v37, 0LL);
-    auto_rc<DXGK_GAMMA_RAMP>::reset(&v28, 0LL);
+    auto_rc<DXGK_GAMMA_RAMP>::reset(&v36, 0LL);
+    auto_rc<DXGK_GAMMA_RAMP>::reset(&v27, 0LL);
     return v7;
   }
   if ( a2 < 0x18040 )
@@ -96,11 +95,11 @@ LABEL_9:
     WdLogGlobalForLineNumber = 519;
     goto LABEL_9;
   }
-  v9 = v36;
+  v9 = v35;
   v10 = a3[3];
-  if ( v36 < D3DDDI_GAMMARAMP_MATRIX_3x4 && v10 != v36 && (v36 == D3DDDI_GAMMARAMP_DXGI_1 || v10 > v36) )
+  if ( v35 < D3DDDI_GAMMARAMP_MATRIX_3x4 && v10 != v35 && (v35 == D3DDDI_GAMMARAMP_DXGI_1 || v10 > v35) )
   {
-    WdLogSingleEntry2(3LL, a3[3], v36);
+    WdLogSingleEntry2(3LL, a3[3], v35);
     WdLogGlobalForLineNumber = 527;
     goto LABEL_9;
   }
@@ -121,7 +120,7 @@ LABEL_9:
   v11[4] = 1;
   *((_QWORD *)v11 + 3) = 0LL;
   *((_QWORD *)v11 + 4) = 0LL;
-  v28 = (ReferenceCounted *)v11;
+  v27 = (ReferenceCounted *)v11;
   v14 = DXGK_GAMMA_RAMP::Initialize((DXGK_GAMMA_RAMP *)v11, v9, 0LL);
   if ( v14 < 0 )
   {
@@ -130,24 +129,24 @@ LABEL_9:
     v7 = v14;
     goto LABEL_57;
   }
-  *(_QWORD *)&v35.Type = 0LL;
+  *(_QWORD *)&v34.Type = 0LL;
   v15 = a3[3];
-  v35.Type = v15;
-  v35.DataSize = GetSizeFromGammaRampType(v15);
+  v34.Type = v15;
+  v34.DataSize = GetSizeFromGammaRampType(v15);
   v16 = (char *)(a3 + 4);
-  v35.Data.pRgb256x3x16 = (D3DDDI_GAMMA_RAMP_RGB256x3x16 *)(a3 + 4);
-  v29 = 0;
-  v30 = 1;
-  v18 = ColorSpaceTransformConvert(&v35, (struct _D3DKMDT_GAMMA_RAMP *)((char *)v12 + 16), v17);
-  if ( v18 < 0 )
+  v34.Data.pRgb256x3x16 = (D3DDDI_GAMMA_RAMP_RGB256x3x16 *)(a3 + 4);
+  v28 = 0;
+  v29 = 1;
+  v17 = ColorSpaceTransformConvert(&v34, (struct _D3DKMDT_GAMMA_RAMP *)((char *)v12 + 16));
+  if ( v17 < 0 )
   {
     WdLogSingleEntry0(3LL);
     WdLogGlobalForLineNumber = 561;
-    v7 = v18;
+    v7 = v17;
     goto LABEL_57;
   }
-  v19 = (*(__int64 (__fastcall **)(DXGMONITOR *))(*(_QWORD *)*this + 32LL))(*this);
-  if ( (*(_DWORD *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v19 + 32LL))(v19) & 0x400000) != 0 && *v13 == 2 )
+  v18 = (*(__int64 (__fastcall **)(DXGMONITOR *))(*(_QWORD *)*this + 32LL))(*this);
+  if ( (*(_DWORD *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v18 + 32LL))(v18) & 0x400000) != 0 && *v13 == 2 )
   {
     *(_WORD *)(*((_QWORD *)v12 + 4) + 510LL) ^= *((_BYTE *)this + 204) == 0;
     *((_BYTE *)this + 204) = *((_BYTE *)this + 204) == 0;
@@ -156,76 +155,76 @@ LABEL_9:
   {
     if ( !*((_DWORD *)v16 + 12289) )
     {
+      MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)v30, (struct DXGFASTMUTEX *)(this + 12));
+      v19 = this[18];
+      if ( v19 && *((_DWORD *)v19 + 4) == 4 )
+      {
+        memmove(*((void **)v12 + 4), *((const void **)v19 + 4), 0x30uLL);
+        *(_DWORD *)(*((_QWORD *)v12 + 4) + 48LL) = *(_DWORD *)(*((_QWORD *)this[18] + 4) + 48LL);
+      }
+      MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)v30);
+    }
+    if ( !*((_DWORD *)v16 + 12299) )
+    {
       MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)v31, (struct DXGFASTMUTEX *)(this + 12));
       v20 = this[18];
       if ( v20 && *((_DWORD *)v20 + 4) == 4 )
       {
-        memmove(*((void **)v12 + 4), *((const void **)v20 + 4), 0x30uLL);
-        *(_DWORD *)(*((_QWORD *)v12 + 4) + 48LL) = *(_DWORD *)(*((_QWORD *)this[18] + 4) + 48LL);
+        memmove((void *)(*((_QWORD *)v12 + 4) + 52LL), (const void *)(*((_QWORD *)v20 + 4) + 52LL), 0xC000uLL);
       }
       MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)v31);
     }
-    if ( !*((_DWORD *)v16 + 12299) )
-    {
-      MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)v32, (struct DXGFASTMUTEX *)(this + 12));
-      v21 = this[18];
-      if ( v21 && *((_DWORD *)v21 + 4) == 4 )
-      {
-        memmove((void *)(*((_QWORD *)v12 + 4) + 52LL), (const void *)(*((_QWORD *)v21 + 4) + 52LL), 0xC000uLL);
-      }
-      MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)v32);
-    }
   }
-  v22 = (struct DXGK_GAMMA_RAMP **)auto_rc<DXGK_GAMMA_RAMP>::put(&v37);
-  v23 = DxgMonitor::MonitorGammaState::_CombineDXGIGammaRamp((DxgMonitor::MonitorGammaState *)this, v12, v22);
-  if ( v23 >= 0 )
+  v21 = (struct DXGK_GAMMA_RAMP **)auto_rc<DXGK_GAMMA_RAMP>::put(&v36);
+  v22 = DxgMonitor::MonitorGammaState::_CombineDXGIGammaRamp((DxgMonitor::MonitorGammaState *)this, v12, v21);
+  if ( v22 >= 0 )
   {
-    if ( !v37 )
+    if ( !v36 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 619;
     }
     if ( (unsigned int)Feature_ScalarMultiplierForBrightness__private_IsEnabledDeviceUsageNoInline()
-      && *((_DWORD *)v37 + 4) == 4 )
+      && *((_DWORD *)v36 + 4) == 4 )
     {
-      MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)v33, (struct DXGFASTMUTEX *)(this + 19));
-      v25 = *((float *)this + 50);
-      if ( v25 >= *((float *)this + 21) && *((float *)this + 22) >= v25 )
+      MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)v32, (struct DXGFASTMUTEX *)(this + 19));
+      v24 = *((float *)this + 50);
+      if ( v24 >= *((float *)this + 21) && *((float *)this + 22) >= v24 )
       {
-        *(float *)(*((_QWORD *)v37 + 4) + 48LL) = v25;
+        *(float *)(*((_QWORD *)v36 + 4) + 48LL) = v24;
       }
-      MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)v33);
+      MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)v32);
     }
-    v26 = (*(__int64 (__fastcall **)(DXGMONITOR *))(*(_QWORD *)*this + 24LL))(*this);
-    v27 = (*(__int64 (__fastcall **)(__int64, ReferenceCounted *))(*(_QWORD *)v26 + 96LL))(v26, v37);
-    MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)v34, (struct DXGFASTMUTEX *)(this + 12));
-    if ( v27 >= 0 )
+    v25 = (*(__int64 (__fastcall **)(DXGMONITOR *))(*(_QWORD *)*this + 24LL))(*this);
+    v26 = (*(__int64 (__fastcall **)(__int64, ReferenceCounted *))(*(_QWORD *)v25 + 96LL))(v25, v36);
+    MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)v33, (struct DXGFASTMUTEX *)(this + 12));
+    if ( v26 >= 0 )
     {
-      auto_rc<DXGK_GAMMA_RAMP>::operator=(this + 18, &v28);
-      v12 = v28;
+      auto_rc<DXGK_GAMMA_RAMP>::operator=(this + 18, &v27);
+      v12 = v27;
     }
-    MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)v34);
-    if ( v37 )
+    MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)v33);
+    if ( v36 )
     {
-      ReferenceCounted::Release(v37);
+      ReferenceCounted::Release(v36);
     }
-    v37 = 0LL;
+    v36 = 0LL;
     if ( v12 )
     {
       ReferenceCounted::Release(v12);
     }
-    return (unsigned int)v27;
+    return (unsigned int)v26;
   }
   else
   {
     WdLogSingleEntry0(3LL);
     WdLogGlobalForLineNumber = 614;
-    if ( v37 )
+    if ( v36 )
     {
-      ReferenceCounted::Release(v37);
+      ReferenceCounted::Release(v36);
     }
-    v37 = 0LL;
+    v36 = 0LL;
     ReferenceCounted::Release(v12);
-    return (unsigned int)v23;
+    return (unsigned int)v22;
   }
 }

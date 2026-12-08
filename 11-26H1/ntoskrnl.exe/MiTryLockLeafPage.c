@@ -12,29 +12,27 @@
  *     MiLockPartitionCachedPage
  */
 
-__int64 __fastcall MiTryLockLeafPage(__int64 *a1, char a2, ULONG_PTR *a3)
+__int64 __fastcall MiTryLockLeafPage(__int64 *a1, __int64 a2, ULONG_PTR *a3)
 {
   __int64 *v4; // r8
-  __int64 v5; // r9
-  __int64 v6; // rcx
+  __int64 v5; // rcx
+  unsigned __int64 v6; // rax
   unsigned __int64 v7; // rax
-  unsigned __int64 v8; // rax
-  __int64 v9; // rdx
-  ULONG_PTR v10; // rbx
-  __int64 v11; // rdx
-  char v12; // r9
-  char v13; // r10
-  __int64 v14; // r11
+  __int64 v8; // rdx
+  ULONG_PTR v9; // rbx
+  __int64 v10; // rdx
+  char v11; // r9
+  char v12; // r10
+  __int64 v13; // r11
 
   v4 = a1;
-  v5 = a2 & 1;
   *a3 = 0LL;
   while ( 1 )
   {
     while ( 1 )
     {
+      v5 = *v4;
       v6 = *v4;
-      v7 = *v4;
       if ( (*v4 & 1) != 0 )
       {
         goto LABEL_8;
@@ -43,58 +41,54 @@ __int64 __fastcall MiTryLockLeafPage(__int64 *a1, char a2, ULONG_PTR *a3)
       {
         return 3221226548LL;
       }
-      if ( MiInvalidPteConforms(v6) )
+      if ( MiInvalidPteConforms(v5) )
       {
-        v7 = v6;
+        v6 = v5;
         if ( qword_140E2DB00 )
         {
-          if ( (v6 & 0x10) != 0 )
+          if ( (v5 & 0x10) != 0 )
           {
-            v7 = v6 & 0xFFFFFFFFFFFFFFEFuLL;
+            v6 = v5 & 0xFFFFFFFFFFFFFFEFuLL;
           }
           else
           {
-            v7 = v6 & qword_140E2DB08;
+            v6 = v5 & qword_140E2DB08;
           }
         }
 LABEL_8:
-        v8 = (v7 >> 12) & 0xFFFFFFFFFFLL;
-        if ( v8 <= qword_140E2DB60 )
+        v7 = (v6 >> 12) & 0xFFFFFFFFFFLL;
+        if ( v7 <= qword_140E2DB60 )
         {
-          v9 = 48 * v8;
-          if ( ((*(_QWORD *)(48 * v8 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
+          v8 = 48 * v7;
+          if ( ((*(_QWORD *)(48 * v7 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
           {
             break;
           }
         }
       }
     }
-    if ( _interlockedbittestandset64((volatile signed __int32 *)(v9 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
+    if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
     {
       return 3221225557LL;
     }
-    v10 = v9 - 0x220000000000LL;
-    if ( *v4 == v6 )
+    v9 = v8 - 0x220000000000LL;
+    if ( *v4 == v5 )
     {
       break;
     }
-    _InterlockedAnd64((volatile signed __int64 *)(v9 - 0x21FFFFFFFFE8LL), 0x7FFFFFFFFFFFFFFFuLL);
+    _InterlockedAnd64((volatile signed __int64 *)(v8 - 0x21FFFFFFFFE8LL), 0x7FFFFFFFFFFFFFFFuLL);
   }
-  if ( !(unsigned int)MiIsPartitionCachingMemory(
-                        *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v10 + 40) >> 43) & 0x3FFLL)),
-                        v9,
-                        v4,
-                        v5) )
+  if ( !(unsigned int)MiIsPartitionCachingMemory(*((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v9 + 40) >> 43) & 0x3FFLL))) )
   {
 LABEL_13:
-    *a3 = v10;
+    *a3 = v9;
     return 0LL;
   }
-  if ( (v13 & 2) != 0 )
+  if ( (v12 & 2) != 0 )
   {
-    MiLockPartitionCachedPage(v10, v12 | 2);
+    MiLockPartitionCachedPage(v9, v11 | 2);
     goto LABEL_13;
   }
-  _InterlockedAnd64((volatile signed __int64 *)(v11 + v14), 0x7FFFFFFFFFFFFFFFuLL);
+  _InterlockedAnd64((volatile signed __int64 *)(v10 + v13), 0x7FFFFFFFFFFFFFFFuLL);
   return 3221225557LL;
 }

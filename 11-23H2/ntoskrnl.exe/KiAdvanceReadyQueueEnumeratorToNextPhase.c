@@ -10,7 +10,7 @@
 __int64 __fastcall KiAdvanceReadyQueueEnumeratorToNextPhase(__int64 a1)
 {
   unsigned __int8 v2; // bl
-  __int64 v3; // rdx
+  char v3; // dl
   int ready; // eax
   __int64 result; // rax
 
@@ -19,10 +19,10 @@ __int64 __fastcall KiAdvanceReadyQueueEnumeratorToNextPhase(__int64 a1)
   {
     while ( v2 != 1 )
     {
-      v3 = (unsigned int)v2 - 2;
+      v3 = v2 - 2;
       if ( v2 == 2 )
       {
-        ready = KiReadyQueueEnumeratorStartScbQueuesPhase(a1, v3);
+        ready = KiReadyQueueEnumeratorStartScbQueuesPhase(a1);
         goto LABEL_7;
       }
       if ( v2 == 3 )
@@ -35,7 +35,7 @@ LABEL_8:
         goto LABEL_9;
       }
     }
-    LOBYTE(v3) = 0;
+    v3 = 0;
 LABEL_6:
     ready = KiReadyQueueEnumeratorStartNormalQueuesPhase(a1, v3);
 LABEL_7:

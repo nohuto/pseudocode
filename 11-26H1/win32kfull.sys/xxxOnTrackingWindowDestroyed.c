@@ -15,7 +15,7 @@ void __fastcall xxxOnTrackingWindowDestroyed(struct tagTHREADINFO *a1, struct ta
   v3 = *((_QWORD *)a2 + 15);
   if ( v3 )
   {
-    FindTimer(0LL, v3, 4LL, 1LL, 0LL);
+    FindTimer(0LL, v3, 4u, 1, 0LL);
     *((_QWORD *)a2 + 15) = 0LL;
   }
   v5 = *((_DWORD *)a2 + 12);

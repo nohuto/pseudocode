@@ -136,9 +136,7 @@ __int64 __fastcall MiPfnShareCountIsZero(unsigned __int64 a1, __int64 a2)
           && ((*(_DWORD *)(a1 + 32) & 0x8000000) == 0
            || a1 >= 0xFFFFDE0000000000uLL
            && a1 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-           && !MiIsDecayPfn(
-                 (__int64)(a1 + 0x220000000000LL) / 48,
-                 (__int64)((unsigned __int128)((__int64)(a1 + 0x220000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+           && !MiIsDecayPfn((__int64)(a1 + 0x220000000000LL) / 48)
            && ((v17 & 0x70000) == 0x60000 || (unsigned int)MiGetPfnSlabType(a1) != 9))
           && (v17 & 0x7000000u) < 0x5000000 )
         {

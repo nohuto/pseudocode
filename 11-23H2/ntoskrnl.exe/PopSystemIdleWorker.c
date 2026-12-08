@@ -17,7 +17,7 @@
 __int64 PopSystemIdleWorker()
 {
   bool v0; // si
-  __int64 v2; // rcx
+  int v2; // ecx
   int v3; // ebx
   unsigned __int8 IsSystemIdle; // di
   unsigned __int64 v6; // [rsp+38h] [rbp+10h] BYREF
@@ -32,12 +32,12 @@ __int64 PopSystemIdleWorker()
   while ( _BitScanForward((unsigned int *)&v2, PopPendingSystemIdleResetMask) )
   {
     _InterlockedAnd(&PopPendingSystemIdleResetMask, ~(1 << v2));
-    if ( (_DWORD)v2 == 2 )
+    if ( v2 == 2 )
     {
       PopPulseSystemIdleEvent(2u);
     }
   }
-  PopUpdateLastUserInputTime(v2);
+  PopUpdateLastUserInputTime();
   v3 = dword_140C09804;
   IsSystemIdle = PopIsSystemIdle((int *)&unk_140C09818, dword_140C09804, &v6, (__int64)&unk_140C09918);
   dword_140C098F8 = PopSystemIdleContext;

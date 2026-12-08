@@ -19,7 +19,7 @@ void __fastcall TooltipRitHideTimerCallback(struct tagWND *a1)
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 272);
   }
-  FindTimer(0LL, *(_QWORD *)(v1 + 120), 4LL, 1LL, 0LL);
+  FindTimer(0LL, *(_QWORD *)(v1 + 120), 4u, 1, 0LL);
   *(_QWORD *)(v1 + 120) = 0LL;
   *(_DWORD *)(v1 + 48) &= ~0x100u;
   v2 = *(struct tagTHREADINFO ***)(v1 + 192);

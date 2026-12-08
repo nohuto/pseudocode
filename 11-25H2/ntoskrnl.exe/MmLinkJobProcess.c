@@ -50,7 +50,7 @@ $782CF2A81CAEA01CE164638178FA3227 *__fastcall MmLinkJobProcess(__int64 a1, unsig
   v27 = (__int64 *)&v27;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v7 = KeAbPreAcquire(a2 + 1712, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a2 + 1712, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

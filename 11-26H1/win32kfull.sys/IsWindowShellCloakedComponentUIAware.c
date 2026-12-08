@@ -8,20 +8,20 @@
  *     ?IsComponent@CoreWindowProp@@SAHPEBUtagWND@@@Z
  */
 
-char __fastcall IsWindowShellCloakedComponentUIAware(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+char __fastcall IsWindowShellCloakedComponentUIAware(const struct tagWND *a1, __int64 a2)
 {
-  char v4; // si
-  char v5; // di
+  char v2; // si
+  char v3; // di
   struct tagWND *TopLevelHostForComponent; // rbx
 
-  v4 = a2;
-  v5 = 0;
+  v2 = a2;
+  v3 = 0;
   while ( 1 )
   {
     TopLevelHostForComponent = a1;
-    if ( (unsigned int)CoreWindowProp::IsComponent(a1, a2, a3, a4) )
+    if ( (unsigned int)CoreWindowProp::IsComponent(a1, a2) )
     {
-      TopLevelHostForComponent = CoreWindowProp::GetTopLevelHostForComponent(TopLevelHostForComponent, a2, a3, a4);
+      TopLevelHostForComponent = CoreWindowProp::GetTopLevelHostForComponent(TopLevelHostForComponent, a2);
     }
     if ( !TopLevelHostForComponent )
     {
@@ -31,11 +31,11 @@ char __fastcall IsWindowShellCloakedComponentUIAware(const struct tagWND *a1, __
     {
       return 1;
     }
-    if ( v4 )
+    if ( v2 )
     {
-      return v5;
+      return v3;
     }
     a1 = (const struct tagWND *)*((_QWORD *)TopLevelHostForComponent + 13);
   }
-  return v5;
+  return v3;
 }

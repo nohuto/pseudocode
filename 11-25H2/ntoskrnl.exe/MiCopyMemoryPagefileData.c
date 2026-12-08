@@ -26,27 +26,24 @@ char __fastcall MiCopyMemoryPagefileData(_QWORD *a1, __int64 a2, __int64 a3, __i
   int v15; // ebx
   __int64 v16; // rbp
   _QWORD *v17; // rdi
-  __int64 v18; // rdx
-  int v19; // ecx
   int ProtectionPfnCompatible; // eax
-  __int64 v21; // r9
-  ULONG_PTR v22; // rax
-  ULONG_PTR v23; // rbx
-  unsigned __int64 v24; // rdi
-  int v25; // eax
-  ULONG_PTR v26; // rax
-  ULONG_PTR v27; // rbx
-  __int64 v28; // rcx
-  __int64 v29; // rdi
-  __int64 v30; // rdx
-  char v32; // [rsp+20h] [rbp-68h]
-  unsigned __int64 v33; // [rsp+30h] [rbp-58h]
-  __int128 v34; // [rsp+48h] [rbp-40h] BYREF
+  __int64 v19; // r9
+  ULONG_PTR v20; // rax
+  ULONG_PTR v21; // rbx
+  unsigned __int64 v22; // rdi
+  int v23; // eax
+  ULONG_PTR v24; // rax
+  ULONG_PTR v25; // rbx
+  __int64 v26; // rcx
+  __int64 v27; // rdi
+  __int64 v28; // rdx
+  char v30; // [rsp+20h] [rbp-68h]
+  unsigned __int64 v31; // [rsp+30h] [rbp-58h]
+  __int128 v32; // [rsp+48h] [rbp-40h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+58h] [rbp-30h]
-  unsigned int v37; // [rsp+98h] [rbp+10h]
 
   v7 = a2;
-  v34 = 0LL;
+  v32 = 0LL;
   BugCheckParameter2 = 0LL;
   if ( a2 && (v9 = MiReservePtes(&qword_140E377E8, (unsigned int)a4), (v10 = v9) != 0) )
   {
@@ -83,58 +80,51 @@ char __fastcall MiCopyMemoryPagefileData(_QWORD *a1, __int64 a2, __int64 a3, __i
   else
   {
     v14 = &a1[a4];
-    v33 = (unsigned __int64)v14;
+    v31 = (unsigned __int64)v14;
     if ( a1 < v14 )
     {
       v15 = a5 != 0 ? 4 : 1;
-      v32 = v15;
+      v30 = v15;
       v16 = 48 * a3 - 0x220000000000LL;
       do
       {
-        MiGetPteMappingSet(0, 2LL, (__int64)&v34);
+        MiGetPteMappingSet(0, 2LL, (__int64)&v32);
         v17 = (_QWORD *)BugCheckParameter2;
-        v18 = 48LL * *a1 - 0x220000000000LL;
-        v19 = 1;
-        if ( (HIWORD(*(_DWORD *)(v18 + 32)) & 0xC0) != 0x40 )
+        ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(v15, 48LL * *a1 - 0x220000000000LL);
+        v20 = MiMakeValidPte((unsigned __int64)v17, v19, ProtectionPfnCompatible | 0xA0000000);
+        v21 = v20;
+        if ( _bittest64(&MiFlags, 0x24u) && (v20 & 0x20) == 0 && (unsigned __int64)v17 >= 0xFFFFF6C000000000uLL )
         {
-          v19 = -1;
+          MiCheckLinearProtectedPteAccessedBit((ULONG_PTR)v17, v20, 128);
         }
-        v37 = v19;
-        ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(v15, v18);
-        v22 = MiMakeValidPte((unsigned __int64)v17, v21, ProtectionPfnCompatible | 0xA0000000);
-        v23 = v22;
-        if ( _bittest64(&MiFlags, 0x24u) && (v22 & 0x20) == 0 && (unsigned __int64)v17 >= 0xFFFFF6C000000000uLL )
+        *v17 = v21;
+        v22 = (unsigned __int64)(v17 + 1);
+        v23 = MiMakeProtectionPfnCompatible(a5 != 0 ? 1 : 4, v16);
+        v24 = MiMakeValidPte(v22, a3, v23 | 0xA0000000);
+        v25 = v24;
+        if ( _bittest64(&MiFlags, 0x24u) && (v24 & 0x20) == 0 && v22 >= 0xFFFFF6C000000000uLL )
         {
-          MiCheckLinearProtectedPteAccessedBit((ULONG_PTR)v17, v22, 128);
+          MiCheckLinearProtectedPteAccessedBit(v22, v24, 128);
         }
-        *v17 = v23;
-        v24 = (unsigned __int64)(v17 + 1);
-        v25 = MiMakeProtectionPfnCompatible(a5 != 0 ? 1 : 4, v16);
-        v26 = MiMakeValidPte(v24, a3, v25 | 0xA0000000);
-        v27 = v26;
-        if ( _bittest64(&MiFlags, 0x24u) && (v26 & 0x20) == 0 && v24 >= 0xFFFFF6C000000000uLL )
-        {
-          MiCheckLinearProtectedPteAccessedBit(v24, v26, 128);
-        }
-        *(_QWORD *)v24 = v27;
-        v28 = (__int64)((v24 - 8) << 25) >> 16;
-        v29 = (__int64)(v24 << 25) >> 16;
-        v30 = v29;
+        *(_QWORD *)v22 = v25;
+        v26 = (__int64)((v22 - 8) << 25) >> 16;
+        v27 = (__int64)(v22 << 25) >> 16;
+        v28 = v27;
         if ( !a5 )
         {
-          v30 = v28;
-          v28 = v29;
+          v28 = v26;
+          v26 = v27;
         }
-        KeCopyPage(v28, v30, v37);
+        KeCopyPage(v26, v28);
         *(_QWORD *)BugCheckParameter2 = CLFS_LSN_NULL_EXT;
         *(_QWORD *)(BugCheckParameter2 + 8) = CLFS_LSN_NULL_EXT;
-        LOBYTE(v14) = MiReturnPteMappingSet((__int64)&v34);
-        LOBYTE(v15) = v32;
+        LOBYTE(v14) = MiReturnPteMappingSet((__int64)&v32);
+        LOBYTE(v15) = v30;
         ++a1;
         ++a3;
         v16 += 48LL;
       }
-      while ( (unsigned __int64)a1 < v33 );
+      while ( (unsigned __int64)a1 < v31 );
     }
   }
   return (char)v14;

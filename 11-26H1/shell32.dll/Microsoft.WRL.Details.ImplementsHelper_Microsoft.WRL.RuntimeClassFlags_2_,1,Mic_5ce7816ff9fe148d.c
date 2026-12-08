@@ -12,47 +12,46 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLExecuteCommandBase>>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _DWORD *v3; // rcx
-  _QWORD *v4; // r8
-  __int64 v5; // r9
+  _DWORD *v2; // rcx
+  _QWORD *v3; // r8
+  __int64 v4; // r9
   unsigned int CanCastTo; // eax
-  _DWORD *v7; // rcx
-  _QWORD *v8; // r8
-  __int64 v9; // r9
-  _QWORD *v10; // r8
-  __int64 v11; // r9
-  _DWORD *v12; // r10
-  unsigned int v13; // ecx
+  _DWORD *v6; // rcx
+  _QWORD *v7; // r8
+  __int64 v8; // r9
+  _QWORD *v9; // r8
+  __int64 v10; // r9
+  _DWORD *v11; // r10
+  unsigned int v12; // ecx
 
-  if ( InlineIsEqualGUID(a2, &GUID_7f9185b0_cb92_43c5_80a9_92277a4f7b54, a3, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_7f9185b0_cb92_43c5_80a9_92277a4f7b54) )
   {
-    *v4 = v5;
+    *v3 = v4;
     return 0;
   }
-  if ( InlineIsEqualGUID(v3, &GUID_e157c3a1_a532_4de2_9480_1452b7426eee) )
+  if ( InlineIsEqualGUID(v2, &GUID_e157c3a1_a532_4de2_9480_1452b7426eee) )
   {
-    *v8 = v9 + 8;
+    *v7 = v8 + 8;
     return 0;
   }
-  if ( InlineIsEqualGUID(v7, &GUID_1c9cd5bb_98e9_4491_a60f_31aacc72b83c) )
+  if ( InlineIsEqualGUID(v6, &GUID_1c9cd5bb_98e9_4491_a60f_31aacc72b83c) )
   {
-    *v10 = v11 + 16;
+    *v9 = v10 + 16;
     CanCastTo = 0;
   }
   else
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>>::CanCastTo(
-                  v11 + 24,
-                  v12,
-                  v10);
+                  v10 + 24,
+                  v11,
+                  v9);
   }
-  v13 = -2147467262;
+  v12 = -2147467262;
   if ( CanCastTo != -2147467262 )
   {
     return CanCastTo;
   }
-  return v13;
+  return v12;
 }

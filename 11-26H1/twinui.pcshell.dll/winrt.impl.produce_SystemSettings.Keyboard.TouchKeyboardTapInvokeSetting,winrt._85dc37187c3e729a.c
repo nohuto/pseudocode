@@ -25,7 +25,7 @@ __int64 __fastcall winrt::impl::produce<SystemSettings::Keyboard::TouchKeyboardT
   {
     v4 = 96LL;
   }
-  v5 = SystemSettings::Keyboard::ConvertToDeviceConvertibilityStringValue(*(_DWORD *)v4, 96LL);
+  v5 = SystemSettings::Keyboard::ConvertToDeviceConvertibilityStringValue(*(_DWORD *)v4);
   try
   {
     winrt::hstring::hstring((winrt::hstring *)&v8, v5);

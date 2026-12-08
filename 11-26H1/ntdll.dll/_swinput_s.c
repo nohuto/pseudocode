@@ -24,7 +24,7 @@ __int64 __fastcall swinput_s(char *a1, unsigned __int64 a2, wint_t *a3, _BYTE **
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
 }

@@ -29,7 +29,7 @@ __int64 __fastcall PspStorageEmptyArrayNonReadonly(unsigned __int64 *BugCheckPar
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v6 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+      v6 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
       v7 = v6;
       if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
       {

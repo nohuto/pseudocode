@@ -79,336 +79,334 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
   void (__fastcall ***v20)(_QWORD, _QWORD, _QWORD); // rbx
   winrt::Windows::Foundation::IUnknown *v21; // rcx
   struct IInspectable v22; // rax
-  __int64 v23; // rdx
+  __int64 v23; // rbx
   __int64 v24; // rbx
-  __int64 v25; // rbx
-  struct IInspectable v26; // rax
-  void (__fastcall ***v27)(_QWORD, __int64 *, __int64 *); // rcx
-  __int64 v28; // rdx
-  struct IInspectable v29; // rax
-  __int64 v30; // rdx
+  struct IInspectable v25; // rax
+  void (__fastcall ***v26)(_QWORD, __int64 *, __int64 *); // rcx
+  __int64 v27; // rdx
+  struct IInspectable v28; // rax
+  __int64 v29; // rdx
+  __int64 v30; // rbx
   __int64 v31; // rbx
-  __int64 v32; // rdx
-  __int64 v33; // rbx
-  _QWORD *v34; // rbx
-  _QWORD *v35; // rbx
+  _QWORD *v32; // rbx
+  _QWORD *v33; // rbx
+  int v34; // edi
+  int v35; // edi
   int v36; // edi
   int v37; // edi
-  int v38; // edi
-  int v39; // edi
-  volatile signed __int32 **v40; // rax
-  __int64 v41; // r8
-  __int64 v42; // r9
-  __int64 *v43; // rax
-  volatile signed __int32 **v44; // rax
-  __int64 v45; // r8
-  __int64 v46; // r9
-  __int64 *v47; // rax
-  _OWORD *v48; // rdx
-  volatile signed __int32 **v49; // rax
-  __int64 v50; // r8
-  __int64 v51; // r9
-  __int64 *v52; // rax
-  volatile signed __int32 **v53; // rax
-  __int64 v54; // r8
-  __int64 v55; // r9
-  __int64 *v56; // rax
-  volatile signed __int32 **v57; // rax
-  __int64 v58; // r8
-  __int64 v59; // r9
-  __int64 *v60; // rax
-  volatile signed __int32 **v61; // rax
-  __int64 v62; // r8
-  __int64 v63; // r9
-  __int64 *v64; // rax
-  volatile signed __int32 **v65; // rax
-  __int64 v66; // r8
-  __int64 v67; // r9
-  __int64 *v68; // rax
-  volatile signed __int32 **v69; // rax
-  __int64 v70; // r8
-  __int64 v71; // r9
-  __int64 *v72; // rax
-  void (__fastcall ***v73)(_QWORD, void *, __int64 *); // rax
-  _QWORD *v74; // rax
-  void (__fastcall ***v75)(__int64 *, void *, __int64 *); // [rsp+38h] [rbp-D0h] BYREF
-  void (__fastcall ***v76)(_QWORD, void *, __int64 *); // [rsp+40h] [rbp-C8h] BYREF
-  void (__fastcall ***v77)(_QWORD, void *, __int64 *); // [rsp+48h] [rbp-C0h] BYREF
-  void (__fastcall ***v78[2])(_QWORD, void *, __int64 *); // [rsp+50h] [rbp-B8h] BYREF
-  _QWORD *v79; // [rsp+60h] [rbp-A8h] BYREF
-  void (__fastcall ***v80)(_QWORD, void *, __int64 *); // [rsp+68h] [rbp-A0h] BYREF
-  void (__fastcall ***v81)(_QWORD, void *, __int64 *); // [rsp+70h] [rbp-98h] BYREF
-  void (__fastcall ***v82)(_QWORD, void *, __int64 *); // [rsp+78h] [rbp-90h] BYREF
-  unsigned int v83; // [rsp+80h] [rbp-88h] BYREF
-  unsigned int v84; // [rsp+84h] [rbp-84h] BYREF
-  unsigned int v85; // [rsp+88h] [rbp-80h] BYREF
-  unsigned int v86; // [rsp+8Ch] [rbp-7Ch] BYREF
-  unsigned int v87; // [rsp+90h] [rbp-78h] BYREF
-  __int64 v88; // [rsp+98h] [rbp-70h] BYREF
-  __int64 v89; // [rsp+A0h] [rbp-68h] BYREF
-  void (__fastcall ***v90)(_QWORD, void *, __int64 *); // [rsp+A8h] [rbp-60h] BYREF
-  __int64 v91; // [rsp+B0h] [rbp-58h] BYREF
-  void (__fastcall ***v92)(_QWORD, void *, __int64 *); // [rsp+B8h] [rbp-50h] BYREF
-  unsigned int v93; // [rsp+C0h] [rbp-48h] BYREF
-  unsigned int v94; // [rsp+C4h] [rbp-44h] BYREF
-  unsigned int v95; // [rsp+C8h] [rbp-40h] BYREF
-  unsigned int v96; // [rsp+CCh] [rbp-3Ch] BYREF
-  unsigned int v97; // [rsp+D0h] [rbp-38h] BYREF
-  unsigned int v98; // [rsp+D4h] [rbp-34h] BYREF
-  unsigned int v99; // [rsp+D8h] [rbp-30h] BYREF
-  unsigned int v100; // [rsp+DCh] [rbp-2Ch] BYREF
-  unsigned int v101; // [rsp+E0h] [rbp-28h] BYREF
-  unsigned int v102; // [rsp+E4h] [rbp-24h] BYREF
-  unsigned int v103; // [rsp+E8h] [rbp-20h] BYREF
-  unsigned int v104; // [rsp+ECh] [rbp-1Ch] BYREF
-  unsigned int v105; // [rsp+F0h] [rbp-18h] BYREF
-  unsigned int v106; // [rsp+F4h] [rbp-14h] BYREF
-  unsigned int v107; // [rsp+F8h] [rbp-10h] BYREF
-  unsigned int v108; // [rsp+FCh] [rbp-Ch] BYREF
-  unsigned int v109; // [rsp+100h] [rbp-8h] BYREF
-  unsigned int v110; // [rsp+104h] [rbp-4h] BYREF
-  unsigned int v111; // [rsp+108h] [rbp+0h] BYREF
-  unsigned int v112; // [rsp+10Ch] [rbp+4h] BYREF
-  unsigned int v113; // [rsp+110h] [rbp+8h] BYREF
-  unsigned int v114; // [rsp+114h] [rbp+Ch] BYREF
-  unsigned int v115; // [rsp+118h] [rbp+10h] BYREF
-  unsigned int v116; // [rsp+11Ch] [rbp+14h] BYREF
-  unsigned int v117; // [rsp+120h] [rbp+18h] BYREF
-  __int64 v118; // [rsp+128h] [rbp+20h] BYREF
-  __int64 v119; // [rsp+130h] [rbp+28h] BYREF
-  __int64 v120; // [rsp+138h] [rbp+30h] BYREF
-  unsigned int v121; // [rsp+140h] [rbp+38h] BYREF
-  __int64 v122; // [rsp+148h] [rbp+40h] BYREF
-  __int64 v123; // [rsp+150h] [rbp+48h] BYREF
-  __int64 v124; // [rsp+158h] [rbp+50h] BYREF
-  __int64 v125; // [rsp+160h] [rbp+58h] BYREF
-  unsigned int v126; // [rsp+168h] [rbp+60h] BYREF
-  __int64 v127; // [rsp+170h] [rbp+68h] BYREF
-  __int64 v128; // [rsp+178h] [rbp+70h] BYREF
-  __int64 v129; // [rsp+180h] [rbp+78h] BYREF
-  __int64 (__fastcall ***v130)(_QWORD, void *, _QWORD **); // [rsp+188h] [rbp+80h] BYREF
-  __int64 v131; // [rsp+190h] [rbp+88h] BYREF
-  __int64 v132; // [rsp+198h] [rbp+90h] BYREF
-  __int64 v133; // [rsp+1A0h] [rbp+98h] BYREF
-  __int64 v134; // [rsp+1A8h] [rbp+A0h] BYREF
-  __int64 v135; // [rsp+1B0h] [rbp+A8h] BYREF
-  __int64 v136; // [rsp+1B8h] [rbp+B0h] BYREF
-  __int64 v137; // [rsp+1C0h] [rbp+B8h] BYREF
-  __int64 v138; // [rsp+1C8h] [rbp+C0h] BYREF
-  __int64 v139; // [rsp+1D0h] [rbp+C8h] BYREF
-  __int64 v140; // [rsp+1D8h] [rbp+D0h] BYREF
-  __int64 v141; // [rsp+1E0h] [rbp+D8h] BYREF
-  __int64 v142; // [rsp+1E8h] [rbp+E0h] BYREF
-  __int64 v143; // [rsp+1F0h] [rbp+E8h] BYREF
-  __int64 v144; // [rsp+1F8h] [rbp+F0h] BYREF
-  __int64 v145; // [rsp+200h] [rbp+F8h] BYREF
-  __int64 v146; // [rsp+208h] [rbp+100h] BYREF
-  __int64 v147; // [rsp+210h] [rbp+108h] BYREF
-  __int64 v148; // [rsp+218h] [rbp+110h] BYREF
-  __int64 v149; // [rsp+220h] [rbp+118h] BYREF
-  __int64 v150; // [rsp+228h] [rbp+120h] BYREF
-  __int64 v151; // [rsp+230h] [rbp+128h] BYREF
-  __int64 v152; // [rsp+238h] [rbp+130h] BYREF
-  __int64 v153; // [rsp+240h] [rbp+138h] BYREF
-  __int64 v154; // [rsp+248h] [rbp+140h] BYREF
-  __int64 v155; // [rsp+250h] [rbp+148h] BYREF
-  __int64 v156; // [rsp+258h] [rbp+150h] BYREF
-  __int64 v157; // [rsp+260h] [rbp+158h] BYREF
-  __int64 v158; // [rsp+268h] [rbp+160h] BYREF
-  __int64 v159; // [rsp+270h] [rbp+168h] BYREF
-  __int64 v160; // [rsp+278h] [rbp+170h] BYREF
-  __int64 v161; // [rsp+280h] [rbp+178h] BYREF
-  float v162; // [rsp+288h] [rbp+180h]
-  __int64 (__fastcall *v163)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+290h] [rbp+188h] BYREF
-  __int64 (__fastcall *v164)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+298h] [rbp+190h] BYREF
-  __int64 (__fastcall ***v165)(_QWORD, void *, __int64 *); // [rsp+2A0h] [rbp+198h] BYREF
-  unsigned int *v166; // [rsp+2A8h] [rbp+1A0h] BYREF
-  __int64 (__fastcall ***v167)(_QWORD, void *, __int64 *); // [rsp+2B0h] [rbp+1A8h] BYREF
-  __int64 (__fastcall ***v168)(_QWORD, void *, __int64 *); // [rsp+2B8h] [rbp+1B0h] BYREF
-  unsigned int *v169; // [rsp+2C0h] [rbp+1B8h] BYREF
-  __int64 (__fastcall ***v170)(_QWORD, void *, __int64 *); // [rsp+2C8h] [rbp+1C0h] BYREF
-  __int64 (__fastcall ***v171)(_QWORD, void *, __int64 *); // [rsp+2D0h] [rbp+1C8h] BYREF
-  unsigned int *v172; // [rsp+2D8h] [rbp+1D0h] BYREF
-  __int64 (__fastcall ***v173)(_QWORD, void *, __int64 *); // [rsp+2E0h] [rbp+1D8h] BYREF
-  _BYTE v174[8]; // [rsp+2E8h] [rbp+1E0h] BYREF
-  _BYTE v175[8]; // [rsp+2F0h] [rbp+1E8h] BYREF
-  _BYTE v176[8]; // [rsp+2F8h] [rbp+1F0h] BYREF
-  _BYTE v177[8]; // [rsp+300h] [rbp+1F8h] BYREF
-  _BYTE v178[8]; // [rsp+308h] [rbp+200h] BYREF
-  _BYTE v179[8]; // [rsp+310h] [rbp+208h] BYREF
-  _BYTE v180[8]; // [rsp+318h] [rbp+210h] BYREF
-  _BYTE v181[8]; // [rsp+320h] [rbp+218h] BYREF
-  __int64 (__fastcall *v182)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+328h] [rbp+220h] BYREF
-  _QWORD v183[6]; // [rsp+330h] [rbp+228h] BYREF
-  _QWORD v184[2]; // [rsp+360h] [rbp+258h] BYREF
-  _BYTE v185[32]; // [rsp+370h] [rbp+268h] BYREF
-  _BYTE v186[32]; // [rsp+390h] [rbp+288h] BYREF
-  _BYTE v187[32]; // [rsp+3B0h] [rbp+2A8h] BYREF
-  _BYTE v188[32]; // [rsp+3D0h] [rbp+2C8h] BYREF
-  _BYTE v189[32]; // [rsp+3F0h] [rbp+2E8h] BYREF
-  _BYTE v190[32]; // [rsp+410h] [rbp+308h] BYREF
-  _OWORD v191[2]; // [rsp+430h] [rbp+328h] BYREF
-  _OWORD v192[2]; // [rsp+450h] [rbp+348h] BYREF
-  _OWORD v193[2]; // [rsp+470h] [rbp+368h] BYREF
-  _OWORD v194[2]; // [rsp+490h] [rbp+388h] BYREF
-  _OWORD v195[2]; // [rsp+4B0h] [rbp+3A8h] BYREF
-  _OWORD v196[2]; // [rsp+4D0h] [rbp+3C8h] BYREF
-  _OWORD v197[2]; // [rsp+4F0h] [rbp+3E8h] BYREF
-  _OWORD v198[2]; // [rsp+510h] [rbp+408h] BYREF
+  volatile signed __int32 **v38; // rax
+  __int64 v39; // r8
+  __int64 v40; // r9
+  __int64 *v41; // rax
+  volatile signed __int32 **v42; // rax
+  __int64 v43; // r8
+  __int64 v44; // r9
+  __int64 *v45; // rax
+  _OWORD *v46; // rdx
+  volatile signed __int32 **v47; // rax
+  __int64 v48; // r8
+  __int64 v49; // r9
+  __int64 *v50; // rax
+  volatile signed __int32 **v51; // rax
+  __int64 v52; // r8
+  __int64 v53; // r9
+  __int64 *v54; // rax
+  volatile signed __int32 **v55; // rax
+  __int64 v56; // r8
+  __int64 v57; // r9
+  __int64 *v58; // rax
+  volatile signed __int32 **v59; // rax
+  __int64 v60; // r8
+  __int64 v61; // r9
+  __int64 *v62; // rax
+  volatile signed __int32 **v63; // rax
+  __int64 v64; // r8
+  __int64 v65; // r9
+  __int64 *v66; // rax
+  volatile signed __int32 **v67; // rax
+  __int64 v68; // r8
+  __int64 v69; // r9
+  __int64 *v70; // rax
+  void (__fastcall ***v71)(_QWORD, void *, __int64 *); // rax
+  _QWORD *v72; // rax
+  void (__fastcall ***v73)(__int64 *, void *, __int64 *); // [rsp+38h] [rbp-D0h] BYREF
+  void (__fastcall ***v74)(_QWORD, void *, __int64 *); // [rsp+40h] [rbp-C8h] BYREF
+  void (__fastcall ***v75)(_QWORD, void *, __int64 *); // [rsp+48h] [rbp-C0h] BYREF
+  void (__fastcall ***v76[2])(_QWORD, void *, __int64 *); // [rsp+50h] [rbp-B8h] BYREF
+  _QWORD *v77; // [rsp+60h] [rbp-A8h] BYREF
+  void (__fastcall ***v78)(_QWORD, void *, __int64 *); // [rsp+68h] [rbp-A0h] BYREF
+  void (__fastcall ***v79)(_QWORD, void *, __int64 *); // [rsp+70h] [rbp-98h] BYREF
+  void (__fastcall ***v80)(_QWORD, void *, __int64 *); // [rsp+78h] [rbp-90h] BYREF
+  unsigned int v81; // [rsp+80h] [rbp-88h] BYREF
+  unsigned int v82; // [rsp+84h] [rbp-84h] BYREF
+  unsigned int v83; // [rsp+88h] [rbp-80h] BYREF
+  unsigned int v84; // [rsp+8Ch] [rbp-7Ch] BYREF
+  unsigned int v85; // [rsp+90h] [rbp-78h] BYREF
+  __int64 v86; // [rsp+98h] [rbp-70h] BYREF
+  __int64 v87; // [rsp+A0h] [rbp-68h] BYREF
+  void (__fastcall ***v88)(_QWORD, void *, __int64 *); // [rsp+A8h] [rbp-60h] BYREF
+  __int64 v89; // [rsp+B0h] [rbp-58h] BYREF
+  void (__fastcall ***v90)(_QWORD, void *, __int64 *); // [rsp+B8h] [rbp-50h] BYREF
+  unsigned int v91; // [rsp+C0h] [rbp-48h] BYREF
+  unsigned int v92; // [rsp+C4h] [rbp-44h] BYREF
+  unsigned int v93; // [rsp+C8h] [rbp-40h] BYREF
+  unsigned int v94; // [rsp+CCh] [rbp-3Ch] BYREF
+  unsigned int v95; // [rsp+D0h] [rbp-38h] BYREF
+  unsigned int v96; // [rsp+D4h] [rbp-34h] BYREF
+  unsigned int v97; // [rsp+D8h] [rbp-30h] BYREF
+  unsigned int v98; // [rsp+DCh] [rbp-2Ch] BYREF
+  unsigned int v99; // [rsp+E0h] [rbp-28h] BYREF
+  unsigned int v100; // [rsp+E4h] [rbp-24h] BYREF
+  unsigned int v101; // [rsp+E8h] [rbp-20h] BYREF
+  unsigned int v102; // [rsp+ECh] [rbp-1Ch] BYREF
+  unsigned int v103; // [rsp+F0h] [rbp-18h] BYREF
+  unsigned int v104; // [rsp+F4h] [rbp-14h] BYREF
+  unsigned int v105; // [rsp+F8h] [rbp-10h] BYREF
+  unsigned int v106; // [rsp+FCh] [rbp-Ch] BYREF
+  unsigned int v107; // [rsp+100h] [rbp-8h] BYREF
+  unsigned int v108; // [rsp+104h] [rbp-4h] BYREF
+  unsigned int v109; // [rsp+108h] [rbp+0h] BYREF
+  unsigned int v110; // [rsp+10Ch] [rbp+4h] BYREF
+  unsigned int v111; // [rsp+110h] [rbp+8h] BYREF
+  unsigned int v112; // [rsp+114h] [rbp+Ch] BYREF
+  unsigned int v113; // [rsp+118h] [rbp+10h] BYREF
+  unsigned int v114; // [rsp+11Ch] [rbp+14h] BYREF
+  unsigned int v115; // [rsp+120h] [rbp+18h] BYREF
+  __int64 v116; // [rsp+128h] [rbp+20h] BYREF
+  __int64 v117; // [rsp+130h] [rbp+28h] BYREF
+  __int64 v118; // [rsp+138h] [rbp+30h] BYREF
+  unsigned int v119; // [rsp+140h] [rbp+38h] BYREF
+  __int64 v120; // [rsp+148h] [rbp+40h] BYREF
+  __int64 v121; // [rsp+150h] [rbp+48h] BYREF
+  __int64 v122; // [rsp+158h] [rbp+50h] BYREF
+  __int64 v123; // [rsp+160h] [rbp+58h] BYREF
+  unsigned int v124; // [rsp+168h] [rbp+60h] BYREF
+  __int64 v125; // [rsp+170h] [rbp+68h] BYREF
+  __int64 v126; // [rsp+178h] [rbp+70h] BYREF
+  __int64 v127; // [rsp+180h] [rbp+78h] BYREF
+  __int64 (__fastcall ***v128)(_QWORD, void *, _QWORD **); // [rsp+188h] [rbp+80h] BYREF
+  __int64 v129; // [rsp+190h] [rbp+88h] BYREF
+  __int64 v130; // [rsp+198h] [rbp+90h] BYREF
+  __int64 v131; // [rsp+1A0h] [rbp+98h] BYREF
+  __int64 v132; // [rsp+1A8h] [rbp+A0h] BYREF
+  __int64 v133; // [rsp+1B0h] [rbp+A8h] BYREF
+  __int64 v134; // [rsp+1B8h] [rbp+B0h] BYREF
+  __int64 v135; // [rsp+1C0h] [rbp+B8h] BYREF
+  __int64 v136; // [rsp+1C8h] [rbp+C0h] BYREF
+  __int64 v137; // [rsp+1D0h] [rbp+C8h] BYREF
+  __int64 v138; // [rsp+1D8h] [rbp+D0h] BYREF
+  __int64 v139; // [rsp+1E0h] [rbp+D8h] BYREF
+  __int64 v140; // [rsp+1E8h] [rbp+E0h] BYREF
+  __int64 v141; // [rsp+1F0h] [rbp+E8h] BYREF
+  __int64 v142; // [rsp+1F8h] [rbp+F0h] BYREF
+  __int64 v143; // [rsp+200h] [rbp+F8h] BYREF
+  __int64 v144; // [rsp+208h] [rbp+100h] BYREF
+  __int64 v145; // [rsp+210h] [rbp+108h] BYREF
+  __int64 v146; // [rsp+218h] [rbp+110h] BYREF
+  __int64 v147; // [rsp+220h] [rbp+118h] BYREF
+  __int64 v148; // [rsp+228h] [rbp+120h] BYREF
+  __int64 v149; // [rsp+230h] [rbp+128h] BYREF
+  __int64 v150; // [rsp+238h] [rbp+130h] BYREF
+  __int64 v151; // [rsp+240h] [rbp+138h] BYREF
+  __int64 v152; // [rsp+248h] [rbp+140h] BYREF
+  __int64 v153; // [rsp+250h] [rbp+148h] BYREF
+  __int64 v154; // [rsp+258h] [rbp+150h] BYREF
+  __int64 v155; // [rsp+260h] [rbp+158h] BYREF
+  __int64 v156; // [rsp+268h] [rbp+160h] BYREF
+  __int64 v157; // [rsp+270h] [rbp+168h] BYREF
+  __int64 v158; // [rsp+278h] [rbp+170h] BYREF
+  __int64 v159; // [rsp+280h] [rbp+178h] BYREF
+  float v160; // [rsp+288h] [rbp+180h]
+  __int64 (__fastcall *v161)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+290h] [rbp+188h] BYREF
+  __int64 (__fastcall *v162)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+298h] [rbp+190h] BYREF
+  __int64 (__fastcall ***v163)(_QWORD, void *, __int64 *); // [rsp+2A0h] [rbp+198h] BYREF
+  unsigned int *v164; // [rsp+2A8h] [rbp+1A0h] BYREF
+  __int64 (__fastcall ***v165)(_QWORD, void *, __int64 *); // [rsp+2B0h] [rbp+1A8h] BYREF
+  __int64 (__fastcall ***v166)(_QWORD, void *, __int64 *); // [rsp+2B8h] [rbp+1B0h] BYREF
+  unsigned int *v167; // [rsp+2C0h] [rbp+1B8h] BYREF
+  __int64 (__fastcall ***v168)(_QWORD, void *, __int64 *); // [rsp+2C8h] [rbp+1C0h] BYREF
+  __int64 (__fastcall ***v169)(_QWORD, void *, __int64 *); // [rsp+2D0h] [rbp+1C8h] BYREF
+  unsigned int *v170; // [rsp+2D8h] [rbp+1D0h] BYREF
+  __int64 (__fastcall ***v171)(_QWORD, void *, __int64 *); // [rsp+2E0h] [rbp+1D8h] BYREF
+  _BYTE v172[8]; // [rsp+2E8h] [rbp+1E0h] BYREF
+  _BYTE v173[8]; // [rsp+2F0h] [rbp+1E8h] BYREF
+  _BYTE v174[8]; // [rsp+2F8h] [rbp+1F0h] BYREF
+  _BYTE v175[8]; // [rsp+300h] [rbp+1F8h] BYREF
+  _BYTE v176[8]; // [rsp+308h] [rbp+200h] BYREF
+  _BYTE v177[8]; // [rsp+310h] [rbp+208h] BYREF
+  _BYTE v178[8]; // [rsp+318h] [rbp+210h] BYREF
+  _BYTE v179[8]; // [rsp+320h] [rbp+218h] BYREF
+  __int64 (__fastcall *v180)(const struct winrt::Windows::Foundation::IActivationFactory *); // [rsp+328h] [rbp+220h] BYREF
+  _QWORD v181[6]; // [rsp+330h] [rbp+228h] BYREF
+  _QWORD v182[2]; // [rsp+360h] [rbp+258h] BYREF
+  _BYTE v183[32]; // [rsp+370h] [rbp+268h] BYREF
+  _BYTE v184[32]; // [rsp+390h] [rbp+288h] BYREF
+  _BYTE v185[32]; // [rsp+3B0h] [rbp+2A8h] BYREF
+  _BYTE v186[32]; // [rsp+3D0h] [rbp+2C8h] BYREF
+  _BYTE v187[32]; // [rsp+3F0h] [rbp+2E8h] BYREF
+  _BYTE v188[32]; // [rsp+410h] [rbp+308h] BYREF
+  _OWORD v189[2]; // [rsp+430h] [rbp+328h] BYREF
+  _OWORD v190[2]; // [rsp+450h] [rbp+348h] BYREF
+  _OWORD v191[2]; // [rsp+470h] [rbp+368h] BYREF
+  _OWORD v192[2]; // [rsp+490h] [rbp+388h] BYREF
+  _OWORD v193[2]; // [rsp+4B0h] [rbp+3A8h] BYREF
+  _OWORD v194[2]; // [rsp+4D0h] [rbp+3C8h] BYREF
+  _OWORD v195[2]; // [rsp+4F0h] [rbp+3E8h] BYREF
+  _OWORD v196[2]; // [rsp+510h] [rbp+408h] BYREF
 
   v4 = 0LL;
   if ( !a1[12] )
   {
     return;
   }
-  v5 = winrt::Windows::UI::Xaml::Controls::Grid::Grid((winrt::Windows::UI::Xaml::Controls::Grid *)&v79);
+  v5 = winrt::Windows::UI::Xaml::Controls::Grid::Grid((winrt::Windows::UI::Xaml::Controls::Grid *)&v77);
   winrt::Windows::Foundation::IUnknown::operator=((winrt::Windows::Foundation::IUnknown *)(a1 + 15), v5);
-  if ( v79 )
+  if ( v77 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v79);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v77);
   }
-  v183[1] = &qword_180991768;
+  v181[1] = &qword_180991768;
   _InterlockedIncrement64(&qword_180991768);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Controls::Border,winrt::Windows::Foundation::IActivationFactory> )
   {
     winrt::Windows::Foundation::IActivationFactory::ActivateInstance<winrt::Windows::UI::Xaml::Controls::Border>(
       &winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Controls::Border,winrt::Windows::Foundation::IActivationFactory>,
-      &v76);
+      &v74);
     _InterlockedDecrement64(&qword_180991768);
   }
   else
   {
     _InterlockedDecrement64(&qword_180991768);
-    v182 = _lambda_7aae303e005f6a87cfdeea1995a82529_::_lambda_invoker_cdecl_;
+    v180 = _lambda_7aae303e005f6a87cfdeea1995a82529_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Controls::Border,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::UI::Xaml::Controls::Border (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       v6,
-      (__int64)&v76,
-      (void (__fastcall **)(__int64, __int64 *))&v182);
+      (__int64)&v74,
+      (void (__fastcall **)(__int64, __int64 *))&v180);
   }
-  v184[1] = &qword_180991768;
+  v182[1] = &qword_180991768;
   _InterlockedIncrement64(&qword_180991768);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Controls::Border,winrt::Windows::Foundation::IActivationFactory> )
   {
     winrt::Windows::Foundation::IActivationFactory::ActivateInstance<winrt::Windows::UI::Xaml::Controls::Border>(
       &winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Controls::Border,winrt::Windows::Foundation::IActivationFactory>,
-      &v75);
+      &v73);
     _InterlockedDecrement64(&qword_180991768);
   }
   else
   {
     _InterlockedDecrement64(&qword_180991768);
-    v163 = _lambda_7aae303e005f6a87cfdeea1995a82529_::_lambda_invoker_cdecl_;
+    v161 = _lambda_7aae303e005f6a87cfdeea1995a82529_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Controls::Border,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::UI::Xaml::Controls::Border (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       v7,
-      (__int64)&v75,
-      (void (__fastcall **)(__int64, __int64 *))&v163);
+      (__int64)&v73,
+      (void (__fastcall **)(__int64, __int64 *))&v161);
   }
-  v183[5] = &qword_180991ED8;
+  v181[5] = &qword_180991ED8;
   _InterlockedIncrement64(&qword_180991ED8);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Shapes::Rectangle,winrt::Windows::Foundation::IActivationFactory> )
   {
     winrt::Windows::Foundation::IActivationFactory::ActivateInstance<winrt::Windows::UI::Xaml::Shapes::Rectangle>(
       &winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Shapes::Rectangle,winrt::Windows::Foundation::IActivationFactory>,
-      &v77);
+      &v75);
     _InterlockedDecrement64(&qword_180991ED8);
   }
   else
   {
     _InterlockedDecrement64(&qword_180991ED8);
-    v164 = _lambda_d9e9c424cde1bb067c1645bccadee844_::_lambda_invoker_cdecl_;
+    v162 = _lambda_d9e9c424cde1bb067c1645bccadee844_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Shapes::Rectangle,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::UI::Xaml::Shapes::Rectangle (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       v8,
-      (__int64)&v77,
-      (void (__fastcall **)(__int64, __int64 *))&v164);
+      (__int64)&v75,
+      (void (__fastcall **)(__int64, __int64 *))&v162);
   }
-  winrt::Windows::UI::Xaml::Media::ThemeShadow::ThemeShadow((winrt::Windows::UI::Xaml::Media::ThemeShadow *)&v92);
-  if ( v92 )
+  winrt::Windows::UI::Xaml::Media::ThemeShadow::ThemeShadow((winrt::Windows::UI::Xaml::Media::ThemeShadow *)&v90);
+  if ( v90 )
   {
-    v160 = 0LL;
-    (**v92)(v92, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IShadow>, &v160);
-    v9 = v160;
-    v118 = v160;
+    v158 = 0LL;
+    (**v90)(v90, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IShadow>, &v158);
+    v9 = v158;
+    v116 = v158;
   }
   else
   {
-    v118 = 0LL;
+    v116 = 0LL;
     v9 = 0LL;
   }
   winrt::impl::consume_Windows_UI_Xaml_IUIElement10<winrt::Windows::UI::Xaml::Controls::Border>::Shadow(
-    (__int64 *)&v75,
-    &v118);
+    (__int64 *)&v73,
+    &v116);
   if ( v9 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v118);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v116);
   }
   v10 = winrt::impl::consume_Windows_UI_Xaml_Media_IThemeShadow<winrt::Windows::UI::Xaml::Media::IThemeShadow>::Receivers(
-          (__int64 *)&v92,
-          &v129);
-  if ( v76 )
+          (__int64 *)&v90,
+          &v127);
+  if ( v74 )
   {
-    v128 = 0LL;
-    (**v76)(v76, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IUIElement>, &v128);
-    v89 = v128;
+    v126 = 0LL;
+    (**v74)(v74, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IUIElement>, &v126);
+    v87 = v126;
   }
   else
   {
-    v89 = 0LL;
+    v87 = 0LL;
   }
   winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::UI::Xaml::UIElementWeakCollection,winrt::Windows::UI::Xaml::UIElement>::Append(
     v10,
-    &v89);
-  if ( v89 )
+    &v87);
+  if ( v87 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v89);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v87);
   }
-  if ( v129 )
+  if ( v127 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v129);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v127);
   }
-  v161 = 0LL;
-  v162 = FLOAT_36_0;
+  v159 = 0LL;
+  v160 = FLOAT_36_0;
   winrt::impl::consume_Windows_UI_Xaml_IUIElement9<winrt::Windows::UI::Xaml::Controls::Border>::Translation(
-    (void (__fastcall ****)(_QWORD, void *, _QWORD *))&v75,
-    &v161);
-  winrt::impl::make_factory<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication>(&v130);
-  v11 = v130;
+    (void (__fastcall ****)(_QWORD, void *, _QWORD *))&v73,
+    &v159);
+  winrt::impl::make_factory<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication>(&v128);
+  v11 = v128;
   winrt::impl::as<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplicationStatics,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
-    &v119,
-    v130);
+    &v117,
+    v128);
   winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlApplicationStatics<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplicationStatics>::Current(
-    &v119,
-    &v120);
-  if ( v119 )
+    &v117,
+    &v118);
+  if ( v117 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v119);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v117);
   }
   if ( v11 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v130);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v128);
   }
   winrt::impl::consume_Windows_UI_Xaml_IApplication<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication>::Resources(
-    &v120,
-    v78);
-  if ( v120 )
+    &v118,
+    v76);
+  if ( v118 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v120);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v118);
   }
-  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v185, L"ControlStrongFillColorDefault", 29);
-  v12.lpVtbl = winrt::box_value((winrt *)&v132, (const struct winrt::param::hstring *)v185).lpVtbl;
-  v165 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
-                                                                  v78,
-                                                                  (winrt::Windows::Foundation::IUnknown *)&v131,
+  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v183, L"ControlStrongFillColorDefault", 29);
+  v12.lpVtbl = winrt::box_value((winrt *)&v130, (const struct winrt::param::hstring *)v183).lpVtbl;
+  v163 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
+                                                                  v76,
+                                                                  (winrt::Windows::Foundation::IUnknown *)&v129,
                                                                   v12.lpVtbl);
-  v86 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v165);
-  v166 = &v86;
-  v183[4] = &qword_180991D58;
+  v84 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v163);
+  v164 = &v84;
+  v181[4] = &qword_180991D58;
   _InterlockedIncrement64(&qword_180991D58);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory> )
   {
     winrt::impl::consume_Windows_UI_Xaml_Media_ISolidColorBrushFactory<winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>::CreateInstanceWithColor(
       &winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>,
-      &v82,
-      &v86);
+      &v80,
+      &v84);
     _InterlockedDecrement64(&qword_180991D58);
   }
   else
@@ -416,32 +414,69 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
     _InterlockedDecrement64(&qword_180991D58);
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>::call<_lambda_f6412da80843da22cf270b1b12cf80a7_ &>(
       v13,
-      &v82,
-      &v166);
+      &v80,
+      &v164);
   }
-  if ( v131 )
+  if ( v129 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v131);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v129);
   }
-  if ( v132 )
+  if ( v130 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v132);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v130);
   }
   winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-    (__int64 *)&v82,
+    (__int64 *)&v80,
     v14);
   if ( winrt::impl::consume_Windows_UI_ViewManagement_IAccessibilitySettings<winrt::Windows::UI::ViewManagement::IAccessibilitySettings>::HighContrast(a1 + 16) )
   {
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v187, L"SystemColorWindowTextColor", 26);
-    v15.lpVtbl = winrt::box_value((winrt *)&v134, (const struct winrt::param::hstring *)v187).lpVtbl;
-    v167 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
-                                                                    v78,
-                                                                    (winrt::Windows::Foundation::IUnknown *)&v133,
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v185, L"SystemColorWindowTextColor", 26);
+    v15.lpVtbl = winrt::box_value((winrt *)&v132, (const struct winrt::param::hstring *)v185).lpVtbl;
+    v165 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
+                                                                    v76,
+                                                                    (winrt::Windows::Foundation::IUnknown *)&v131,
                                                                     v15.lpVtbl);
-    v105 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v167);
+    v103 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v165);
     winrt::impl::consume_Windows_UI_Xaml_Media_ISolidColorBrush<winrt::Windows::UI::Xaml::Media::ISolidColorBrush>::Color(
-      &v82,
-      &v105);
+      &v80,
+      &v103);
+    if ( v131 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v131);
+    }
+    if ( v132 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v132);
+    }
+    winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
+      (__int64 *)&v80,
+      v16);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v186, L"SystemColorWindowColor", 22);
+    v17.lpVtbl = winrt::box_value((winrt *)&v134, (const struct winrt::param::hstring *)v186).lpVtbl;
+    v166 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
+                                                                    v76,
+                                                                    (winrt::Windows::Foundation::IUnknown *)&v133,
+                                                                    v17.lpVtbl);
+    v81 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v166);
+    v167 = &v81;
+    v181[2] = &qword_180991D58;
+    _InterlockedIncrement64(&qword_180991D58);
+    if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory> )
+    {
+      winrt::impl::consume_Windows_UI_Xaml_Media_ISolidColorBrushFactory<winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>::CreateInstanceWithColor(
+        &winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>,
+        &v88,
+        &v81);
+      _InterlockedDecrement64(&qword_180991D58);
+    }
+    else
+    {
+      _InterlockedDecrement64(&qword_180991D58);
+      winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>::call<_lambda_f6412da80843da22cf270b1b12cf80a7_ &>(
+        v18,
+        &v88,
+        &v167);
+    }
     if ( v133 )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v133);
@@ -451,603 +486,562 @@ void __fastcall TouchEdgeGripperWindow::CreateXamlContent(__int64 *a1, int a2)
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v134);
     }
     winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-      (__int64 *)&v82,
-      v16);
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v188, L"SystemColorWindowColor", 22);
-    v17.lpVtbl = winrt::box_value((winrt *)&v136, (const struct winrt::param::hstring *)v188).lpVtbl;
-    v168 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
-                                                                    v78,
-                                                                    (winrt::Windows::Foundation::IUnknown *)&v135,
-                                                                    v17.lpVtbl);
-    v83 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v168);
-    v169 = &v83;
-    v183[2] = &qword_180991D58;
-    _InterlockedIncrement64(&qword_180991D58);
-    if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory> )
-    {
-      winrt::impl::consume_Windows_UI_Xaml_Media_ISolidColorBrushFactory<winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>::CreateInstanceWithColor(
-        &winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>,
-        &v90,
-        &v83);
-      _InterlockedDecrement64(&qword_180991D58);
-    }
-    else
-    {
-      _InterlockedDecrement64(&qword_180991D58);
-      winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>::call<_lambda_f6412da80843da22cf270b1b12cf80a7_ &>(
-        v18,
-        &v90,
-        &v169);
-    }
-    if ( v135 )
-    {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v135);
-    }
-    if ( v136 )
-    {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v136);
-    }
-    winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-      (__int64 *)&v90,
+      (__int64 *)&v88,
       v19);
-    v20 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v90;
-    if ( v90 )
+    v20 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v88;
+    if ( v88 )
     {
-      v137 = 0LL;
-      (**v90)(v90, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v137);
-      v4 = v137;
+      v135 = 0LL;
+      (**v88)(v88, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v135);
+      v4 = v135;
     }
-    v127 = v4;
+    v125 = v4;
     winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Background(
-      &v75,
-      &v127);
+      &v73,
+      &v125);
     if ( v4 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v127);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v125);
     }
     if ( !v20 )
     {
       goto LABEL_68;
     }
-    v21 = (winrt::Windows::Foundation::IUnknown *)&v90;
+    v21 = (winrt::Windows::Foundation::IUnknown *)&v88;
   }
   else
   {
-    winrt::Windows::UI::Xaml::Media::AcrylicBrush::AcrylicBrush((winrt::Windows::UI::Xaml::Media::AcrylicBrush *)&v80);
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v189, L"SolidBackgroundFillColorBase", 28);
-    v22.lpVtbl = winrt::box_value((winrt *)&v139, (const struct winrt::param::hstring *)v189).lpVtbl;
-    v170 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
-                                                                    v78,
-                                                                    (winrt::Windows::Foundation::IUnknown *)&v138,
+    winrt::Windows::UI::Xaml::Media::AcrylicBrush::AcrylicBrush((winrt::Windows::UI::Xaml::Media::AcrylicBrush *)&v78);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v187, L"SolidBackgroundFillColorBase", 28);
+    v22.lpVtbl = winrt::box_value((winrt *)&v137, (const struct winrt::param::hstring *)v187).lpVtbl;
+    v168 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
+                                                                    v76,
+                                                                    (winrt::Windows::Foundation::IUnknown *)&v136,
                                                                     v22.lpVtbl);
-    v84 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v170);
-    if ( v138 )
+    v82 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v168);
+    if ( v136 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v138);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v136);
     }
-    if ( v139 )
+    if ( v137 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v139);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v137);
     }
     winrt::impl::consume_Windows_UI_Xaml_Media_IAcrylicBrush<winrt::Windows::UI::Xaml::Media::IAcrylicBrush>::TintColor(
-      &v80,
-      &v84);
-    winrt::impl::consume_Windows_UI_Xaml_Media_IAcrylicBrush<winrt::Windows::UI::Xaml::Media::IAcrylicBrush>::TintOpacity(
-      &v80,
-      v23);
+      &v78,
+      &v82);
+    winrt::impl::consume_Windows_UI_Xaml_Media_IAcrylicBrush<winrt::Windows::UI::Xaml::Media::IAcrylicBrush>::TintOpacity(&v78);
     winrt::impl::consume_Windows_UI_Xaml_Media_IXamlCompositionBrushBase<winrt::Windows::UI::Xaml::Media::AcrylicBrush>::FallbackColor(
-      (__int64 *)&v80,
-      &v84);
-    v108 = 1;
+      (__int64 *)&v78,
+      &v82);
+    v106 = 1;
     winrt::impl::consume_Windows_UI_Xaml_Media_IAcrylicBrush<winrt::Windows::UI::Xaml::Media::IAcrylicBrush>::BackgroundSource(
-      &v80,
-      &v108);
-    if ( v80 )
+      &v78,
+      &v106);
+    if ( v78 )
     {
-      v140 = 0LL;
-      (**v80)(v80, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v140);
-      v24 = v140;
-      v122 = v140;
+      v138 = 0LL;
+      (**v78)(v78, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v138);
+      v23 = v138;
+      v120 = v138;
     }
     else
     {
-      v122 = 0LL;
-      v24 = 0LL;
+      v120 = 0LL;
+      v23 = 0LL;
     }
     winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Background(
-      &v75,
-      &v122);
-    if ( v24 )
+      &v73,
+      &v120);
+    if ( v23 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v122);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v120);
     }
-    if ( !v80 )
+    if ( !v78 )
     {
       goto LABEL_68;
     }
-    v21 = (winrt::Windows::Foundation::IUnknown *)&v80;
+    v21 = (winrt::Windows::Foundation::IUnknown *)&v78;
   }
   winrt::Windows::Foundation::IUnknown::unconditional_release_ref(v21);
 LABEL_68:
-  if ( v82 )
+  if ( v80 )
   {
-    v141 = 0LL;
-    (**v82)(v82, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v141);
-    v25 = v141;
-    v123 = v141;
+    v139 = 0LL;
+    (**v80)(v80, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v139);
+    v24 = v139;
+    v121 = v139;
   }
   else
   {
-    v123 = 0LL;
-    v25 = 0LL;
+    v121 = 0LL;
+    v24 = 0LL;
   }
   winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::BorderBrush(
-    &v75,
-    &v123);
-  if ( v25 )
+    &v73,
+    &v121);
+  if ( v24 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v123);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v121);
   }
-  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v190, L"ControlStrongFillColorDefault", 29);
-  v26.lpVtbl = winrt::box_value((winrt *)&v143, (const struct winrt::param::hstring *)v190).lpVtbl;
-  v171 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
-                                                                  v78,
-                                                                  (winrt::Windows::Foundation::IUnknown *)&v142,
-                                                                  v26.lpVtbl);
-  v85 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v171);
-  v172 = &v85;
-  v183[3] = &qword_180991D58;
+  winrt::param::hstring::create_string_reference((winrt::param::hstring *)v188, L"ControlStrongFillColorDefault", 29);
+  v25.lpVtbl = winrt::box_value((winrt *)&v141, (const struct winrt::param::hstring *)v188).lpVtbl;
+  v169 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
+                                                                  v76,
+                                                                  (winrt::Windows::Foundation::IUnknown *)&v140,
+                                                                  v25.lpVtbl);
+  v83 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v169);
+  v170 = &v83;
+  v181[3] = &qword_180991D58;
   _InterlockedIncrement64(&qword_180991D58);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory> )
   {
     winrt::impl::consume_Windows_UI_Xaml_Media_ISolidColorBrushFactory<winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>::CreateInstanceWithColor(
       &winrt::impl::factory_cache_entry_v<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>,
-      &v81,
-      &v85);
+      &v79,
+      &v83);
     _InterlockedDecrement64(&qword_180991D58);
   }
   else
   {
     _InterlockedDecrement64(&qword_180991D58);
     winrt::impl::factory_cache_entry<winrt::Windows::UI::Xaml::Media::SolidColorBrush,winrt::Windows::UI::Xaml::Media::ISolidColorBrushFactory>::call<_lambda_f6412da80843da22cf270b1b12cf80a7_ &>(
-      v27,
-      &v81,
-      &v172);
+      v26,
+      &v79,
+      &v170);
   }
-  if ( v142 )
+  if ( v140 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v142);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v140);
   }
-  if ( v143 )
+  if ( v141 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v143);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v141);
   }
   winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-    (__int64 *)&v81,
-    v28);
+    (__int64 *)&v79,
+    v27);
   if ( winrt::impl::consume_Windows_UI_ViewManagement_IAccessibilitySettings<winrt::Windows::UI::ViewManagement::IAccessibilitySettings>::HighContrast(a1 + 16) )
   {
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v186, L"SystemColorButtonTextColor", 26);
-    v29.lpVtbl = winrt::box_value((winrt *)&v145, (const struct winrt::param::hstring *)v186).lpVtbl;
-    v173 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
-                                                                    v78,
-                                                                    (winrt::Windows::Foundation::IUnknown *)&v144,
-                                                                    v29.lpVtbl);
-    v101 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v173);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v184, L"SystemColorButtonTextColor", 26);
+    v28.lpVtbl = winrt::box_value((winrt *)&v143, (const struct winrt::param::hstring *)v184).lpVtbl;
+    v171 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::UI::Xaml::ResourceDictionary,winrt::Windows::Foundation::IInspectable,winrt::Windows::Foundation::IInspectable>::Lookup(
+                                                                    v76,
+                                                                    (winrt::Windows::Foundation::IUnknown *)&v142,
+                                                                    v28.lpVtbl);
+    v99 = winrt::impl::unbox_value_type<winrt::Windows::UI::Color,winrt::Windows::Foundation::IUnknown const &>(&v171);
     winrt::impl::consume_Windows_UI_Xaml_Media_ISolidColorBrush<winrt::Windows::UI::Xaml::Media::ISolidColorBrush>::Color(
-      &v81,
-      &v101);
-    if ( v144 )
+      &v79,
+      &v99);
+    if ( v142 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v144);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v142);
     }
-    if ( v145 )
+    if ( v143 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v145);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v143);
     }
     winrt::impl::consume_Windows_UI_Xaml_Media_IBrush<winrt::Windows::UI::Xaml::Media::SolidColorBrush>::Opacity(
-      (__int64 *)&v81,
-      v30);
+      (__int64 *)&v79,
+      v29);
   }
-  if ( v81 )
+  if ( v79 )
   {
-    v146 = 0LL;
-    (**v81)(v81, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v146);
-    v31 = v146;
-    v124 = v146;
+    v144 = 0LL;
+    (**v79)(v79, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::Media::IBrush>, &v144);
+    v30 = v144;
+    v122 = v144;
   }
   else
   {
-    v124 = 0LL;
-    v31 = 0LL;
+    v122 = 0LL;
+    v30 = 0LL;
   }
   winrt::impl::consume_Windows_UI_Xaml_Shapes_IShape<winrt::Windows::UI::Xaml::Shapes::Rectangle>::Fill(
-    (__int64 *)&v77,
-    &v124);
+    (__int64 *)&v75,
+    &v122);
+  if ( v30 )
+  {
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v122);
+  }
+  v107 = 1;
+  winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+    (__int64 *)&v75,
+    &v107);
+  winrt::impl::consume_Windows_UI_Xaml_Shapes_IRectangle<winrt::Windows::UI::Xaml::Shapes::IRectangle>::RadiusX(&v75);
+  winrt::impl::consume_Windows_UI_Xaml_Shapes_IRectangle<winrt::Windows::UI::Xaml::Shapes::IRectangle>::RadiusY(&v75);
+  if ( v75 )
+  {
+    v145 = 0LL;
+    (**v75)(v75, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IUIElement>, &v145);
+    v31 = v145;
+    v123 = v145;
+  }
+  else
+  {
+    v123 = 0LL;
+    v31 = 0LL;
+  }
+  winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Child(&v73, &v123);
   if ( v31 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v124);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v123);
   }
-  v109 = 1;
-  winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-    (__int64 *)&v77,
-    &v109);
-  winrt::impl::consume_Windows_UI_Xaml_Shapes_IRectangle<winrt::Windows::UI::Xaml::Shapes::IRectangle>::RadiusX(&v77);
-  winrt::impl::consume_Windows_UI_Xaml_Shapes_IRectangle<winrt::Windows::UI::Xaml::Shapes::IRectangle>::RadiusY(
-    &v77,
-    v32);
-  if ( v77 )
-  {
-    v147 = 0LL;
-    (**v77)(v77, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IUIElement>, &v147);
-    v33 = v147;
-    v125 = v147;
-  }
-  else
-  {
-    v125 = 0LL;
-    v33 = 0LL;
-  }
-  winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::Child(&v75, &v125);
-  if ( v33 )
-  {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v125);
-  }
-  v34 = winrt::impl::consume_Windows_UI_Xaml_Controls_IPanel<winrt::Windows::UI::Xaml::Controls::Grid>::Children(
+  v32 = winrt::impl::consume_Windows_UI_Xaml_Controls_IPanel<winrt::Windows::UI::Xaml::Controls::Grid>::Children(
           a1 + 15,
-          &v149);
-  if ( v76 )
+          &v147);
+  if ( v74 )
   {
-    v148 = 0LL;
-    (**v76)(v76, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IUIElement>, &v148);
-    v88 = v148;
+    v146 = 0LL;
+    (**v74)(v74, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IUIElement>, &v146);
+    v86 = v146;
   }
   else
   {
-    v88 = 0LL;
+    v86 = 0LL;
   }
   winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::Xaml::UIElement>,winrt::Windows::UI::Xaml::UIElement>::Append(
-    v34,
-    &v88);
-  if ( v88 )
+    v32,
+    &v86);
+  if ( v86 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v88);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v86);
+  }
+  if ( v147 )
+  {
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v147);
+  }
+  v33 = winrt::impl::consume_Windows_UI_Xaml_Controls_IPanel<winrt::Windows::UI::Xaml::Controls::Grid>::Children(
+          a1 + 15,
+          &v149);
+  if ( v73 )
+  {
+    v148 = 0LL;
+    (**v73)((__int64 *)v73, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IUIElement>, &v148);
+    v89 = v148;
+  }
+  else
+  {
+    v89 = 0LL;
+  }
+  winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::Xaml::UIElement>,winrt::Windows::UI::Xaml::UIElement>::Append(
+    v33,
+    &v89);
+  if ( v89 )
+  {
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v89);
   }
   if ( v149 )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v149);
   }
-  v35 = winrt::impl::consume_Windows_UI_Xaml_Controls_IPanel<winrt::Windows::UI::Xaml::Controls::Grid>::Children(
-          a1 + 15,
-          &v151);
-  if ( v75 )
+  v34 = a2 - 1;
+  if ( !v34 )
   {
-    v150 = 0LL;
-    (**v75)((__int64 *)v75, &winrt::impl::guid_v<winrt::Windows::UI::Xaml::IUIElement>, &v150);
-    v91 = v150;
-  }
-  else
-  {
-    v91 = 0LL;
-  }
-  winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::Xaml::UIElement>,winrt::Windows::UI::Xaml::UIElement>::Append(
-    v35,
-    &v91);
-  if ( v91 )
-  {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v91);
-  }
-  if ( v151 )
-  {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v151);
-  }
-  v36 = a2 - 1;
-  if ( !v36 )
-  {
+    v98 = 0;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      a1 + 15,
+      &v98);
+    v105 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      a1 + 15,
+      &v105);
     v100 = 0;
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      a1 + 15,
+      (__int64 *)&v74,
       &v100);
-    v107 = 1;
+    v101 = 1;
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      a1 + 15,
-      &v107);
+      (__int64 *)&v74,
+      &v101);
     v102 = 0;
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      (__int64 *)&v76,
+      (__int64 *)&v73,
       &v102);
-    v103 = 1;
+    v85 = 1;
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      (__int64 *)&v76,
-      &v103);
-    v104 = 0;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      (__int64 *)&v75,
-      &v104);
-    v87 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      (__int64 *)&v75,
-      &v87);
-    v196[0] = 0LL;
-    v196[1] = _xmm;
+      (__int64 *)&v73,
+      &v85);
+    v194[0] = 0LL;
+    v194[1] = _xmm;
     winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
-      (__int64 **)&v75,
-      v196);
-    v65 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v180, L"Translation.Y");
-    v68 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v158, v66, v67, v65, 333);
-    winrt::Windows::Foundation::IUnknown::operator=(
-      (winrt::Windows::Foundation::IUnknown *)(a1 + 17),
-      (winrt::Windows::Foundation::IUnknown *)v68);
-    if ( v158 )
-    {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v158);
-    }
-    v69 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v181, L"Translation.Y");
-    v72 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v159, v70, v71, v69, 167);
-    winrt::Windows::Foundation::IUnknown::operator=(
-      (winrt::Windows::Foundation::IUnknown *)(a1 + 18),
-      (winrt::Windows::Foundation::IUnknown *)v72);
-    if ( v159 )
-    {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v159);
-    }
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width(a1 + 15);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(a1 + 15);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v76);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v76);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v75);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v75);
-    v197[0] = _xmm;
-    v197[1] = _xmm;
-    v48 = v197;
-    goto LABEL_135;
-  }
-  v37 = v36 - 1;
-  if ( !v37 )
-  {
-    goto LABEL_115;
-  }
-  v38 = v37 - 2;
-  if ( !v38 )
-  {
-    v116 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      a1 + 15,
-      &v116);
-    v117 = 0;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      a1 + 15,
-      &v117);
-    v106 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      (__int64 *)&v76,
-      &v106);
-    v126 = 0;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      (__int64 *)&v76,
-      &v126);
-    v93 = 0;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      (__int64 *)&v75,
-      &v93);
-    v94 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      (__int64 *)&v75,
-      &v94);
-    v193[0] = _xmm;
-    v193[1] = _xmm;
-    winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
-      (__int64 **)&v75,
-      v193);
-    v57 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v176, L"Translation.X");
-    v60 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v154, v58, v59, v57, 333);
-    winrt::Windows::Foundation::IUnknown::operator=(
-      (winrt::Windows::Foundation::IUnknown *)(a1 + 17),
-      (winrt::Windows::Foundation::IUnknown *)v60);
-    if ( v154 )
-    {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v154);
-    }
-    v61 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v177, L"Translation.X");
-    v64 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v155, v62, v63, v61, 167);
-    winrt::Windows::Foundation::IUnknown::operator=(
-      (winrt::Windows::Foundation::IUnknown *)(a1 + 18),
-      (winrt::Windows::Foundation::IUnknown *)v64);
-    if ( v155 )
-    {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v155);
-    }
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width(a1 + 15);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(a1 + 15);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v76);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v76);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v75);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v75);
-    v198[0] = _xmm;
-    v198[1] = _xmm;
-    v48 = v198;
-    goto LABEL_135;
-  }
-  v39 = v38 - 4;
-  if ( !v39 )
-  {
-    v110 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      a1 + 15,
-      &v110);
-    v111 = 2;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      a1 + 15,
-      &v111);
-    v112 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      (__int64 *)&v76,
-      &v112);
-    v113 = 2;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      (__int64 *)&v76,
-      &v113);
-    v114 = 2;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      (__int64 *)&v75,
-      &v114);
-    v115 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      (__int64 *)&v75,
-      &v115);
-    v191[0] = _xmm;
-    v191[1] = _xmm;
-    winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
-      (__int64 **)&v75,
-      v191);
-    v49 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v174, L"Translation.X");
-    v52 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v152, v50, v51, v49, 333);
-    winrt::Windows::Foundation::IUnknown::operator=(
-      (winrt::Windows::Foundation::IUnknown *)(a1 + 17),
-      (winrt::Windows::Foundation::IUnknown *)v52);
-    if ( v152 )
-    {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v152);
-    }
-    v53 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v175, L"Translation.X");
-    v56 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v153, v54, v55, v53, 167);
-    winrt::Windows::Foundation::IUnknown::operator=(
-      (winrt::Windows::Foundation::IUnknown *)(a1 + 18),
-      (winrt::Windows::Foundation::IUnknown *)v56);
-    if ( v153 )
-    {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v153);
-    }
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width(a1 + 15);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(a1 + 15);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v76);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v76);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v75);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v75);
-    v192[0] = _xmm;
-    v192[1] = _xmm;
-    v48 = v192;
-    goto LABEL_135;
-  }
-  if ( v39 == 8 )
-  {
-LABEL_115:
-    v95 = 2;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      a1 + 15,
-      &v95);
-    v121 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      a1 + 15,
-      &v121);
-    v96 = 2;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      (__int64 *)&v76,
-      &v96);
-    v97 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      (__int64 *)&v76,
-      &v97);
-    v98 = 2;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
-      (__int64 *)&v75,
-      &v98);
-    v99 = 1;
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
-      (__int64 *)&v75,
-      &v99);
-    v194[0] = _xmm;
-    v194[1] = 0LL;
-    winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
-      (__int64 **)&v75,
+      (__int64 **)&v73,
       v194);
-    v40 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v178, L"Translation.Y");
-    v43 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v156, v41, v42, v40, 333);
+    v63 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v178, L"Translation.Y");
+    v66 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v156, v64, v65, v63, 333);
     winrt::Windows::Foundation::IUnknown::operator=(
       (winrt::Windows::Foundation::IUnknown *)(a1 + 17),
-      (winrt::Windows::Foundation::IUnknown *)v43);
+      (winrt::Windows::Foundation::IUnknown *)v66);
     if ( v156 )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v156);
     }
-    v44 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v179, L"Translation.Y");
-    v47 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v157, v45, v46, v44, 167);
+    v67 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v179, L"Translation.Y");
+    v70 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v157, v68, v69, v67, 167);
     winrt::Windows::Foundation::IUnknown::operator=(
       (winrt::Windows::Foundation::IUnknown *)(a1 + 18),
-      (winrt::Windows::Foundation::IUnknown *)v47);
+      (winrt::Windows::Foundation::IUnknown *)v70);
     if ( v157 )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v157);
     }
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width(a1 + 15);
     winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(a1 + 15);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v76);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v76);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v75);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v75);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v74);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v74);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v73);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v73);
     v195[0] = _xmm;
     v195[1] = _xmm;
-    v48 = v195;
+    v46 = v195;
+    goto LABEL_135;
+  }
+  v35 = v34 - 1;
+  if ( !v35 )
+  {
+    goto LABEL_115;
+  }
+  v36 = v35 - 2;
+  if ( !v36 )
+  {
+    v114 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      a1 + 15,
+      &v114);
+    v115 = 0;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      a1 + 15,
+      &v115);
+    v104 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      (__int64 *)&v74,
+      &v104);
+    v124 = 0;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      (__int64 *)&v74,
+      &v124);
+    v91 = 0;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      (__int64 *)&v73,
+      &v91);
+    v92 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      (__int64 *)&v73,
+      &v92);
+    v191[0] = _xmm;
+    v191[1] = _xmm;
+    winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
+      (__int64 **)&v73,
+      v191);
+    v55 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v174, L"Translation.X");
+    v58 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v152, v56, v57, v55, 333);
+    winrt::Windows::Foundation::IUnknown::operator=(
+      (winrt::Windows::Foundation::IUnknown *)(a1 + 17),
+      (winrt::Windows::Foundation::IUnknown *)v58);
+    if ( v152 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v152);
+    }
+    v59 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v175, L"Translation.X");
+    v62 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v153, v60, v61, v59, 167);
+    winrt::Windows::Foundation::IUnknown::operator=(
+      (winrt::Windows::Foundation::IUnknown *)(a1 + 18),
+      (winrt::Windows::Foundation::IUnknown *)v62);
+    if ( v153 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v153);
+    }
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width(a1 + 15);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(a1 + 15);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v74);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v74);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v73);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v73);
+    v196[0] = _xmm;
+    v196[1] = _xmm;
+    v46 = v196;
+    goto LABEL_135;
+  }
+  v37 = v36 - 4;
+  if ( !v37 )
+  {
+    v108 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      a1 + 15,
+      &v108);
+    v109 = 2;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      a1 + 15,
+      &v109);
+    v110 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      (__int64 *)&v74,
+      &v110);
+    v111 = 2;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      (__int64 *)&v74,
+      &v111);
+    v112 = 2;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      (__int64 *)&v73,
+      &v112);
+    v113 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      (__int64 *)&v73,
+      &v113);
+    v189[0] = _xmm;
+    v189[1] = _xmm;
+    winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
+      (__int64 **)&v73,
+      v189);
+    v47 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v172, L"Translation.X");
+    v50 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v150, v48, v49, v47, 333);
+    winrt::Windows::Foundation::IUnknown::operator=(
+      (winrt::Windows::Foundation::IUnknown *)(a1 + 17),
+      (winrt::Windows::Foundation::IUnknown *)v50);
+    if ( v150 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v150);
+    }
+    v51 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v173, L"Translation.X");
+    v54 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v151, v52, v53, v51, 167);
+    winrt::Windows::Foundation::IUnknown::operator=(
+      (winrt::Windows::Foundation::IUnknown *)(a1 + 18),
+      (winrt::Windows::Foundation::IUnknown *)v54);
+    if ( v151 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v151);
+    }
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width(a1 + 15);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(a1 + 15);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v74);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v74);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v73);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v73);
+    v190[0] = _xmm;
+    v190[1] = _xmm;
+    v46 = v190;
+    goto LABEL_135;
+  }
+  if ( v37 == 8 )
+  {
+LABEL_115:
+    v93 = 2;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      a1 + 15,
+      &v93);
+    v119 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      a1 + 15,
+      &v119);
+    v94 = 2;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      (__int64 *)&v74,
+      &v94);
+    v95 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      (__int64 *)&v74,
+      &v95);
+    v96 = 2;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Shapes::Rectangle>::VerticalAlignment(
+      (__int64 *)&v73,
+      &v96);
+    v97 = 1;
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::HorizontalAlignment(
+      (__int64 *)&v73,
+      &v97);
+    v192[0] = _xmm;
+    v192[1] = 0LL;
+    winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::CornerRadius(
+      (__int64 **)&v73,
+      v192);
+    v38 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v176, L"Translation.Y");
+    v41 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v154, v39, v40, v38, 333);
+    winrt::Windows::Foundation::IUnknown::operator=(
+      (winrt::Windows::Foundation::IUnknown *)(a1 + 17),
+      (winrt::Windows::Foundation::IUnknown *)v41);
+    if ( v154 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v154);
+    }
+    v42 = (volatile signed __int32 **)winrt::hstring::hstring((winrt::hstring *)v177, L"Translation.Y");
+    v45 = TouchEdgeGripperWindow::CreateAnimation((__int64)a1, &v155, v43, v44, v42, 167);
+    winrt::Windows::Foundation::IUnknown::operator=(
+      (winrt::Windows::Foundation::IUnknown *)(a1 + 18),
+      (winrt::Windows::Foundation::IUnknown *)v45);
+    if ( v155 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v155);
+    }
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width(a1 + 15);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height(a1 + 15);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v74);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v74);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v73);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v73);
+    v193[0] = _xmm;
+    v193[1] = _xmm;
+    v46 = v193;
 LABEL_135:
     winrt::impl::consume_Windows_UI_Xaml_Controls_IBorder<winrt::Windows::UI::Xaml::Controls::IBorder>::BorderThickness(
-      (__int64 **)&v75,
-      v48);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v77);
-    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v77);
+      (__int64 **)&v73,
+      v46);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Border>::Width((__int64 *)&v75);
+    winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Height((__int64 *)&v75);
   }
-  v73 = (void (__fastcall ***)(_QWORD, void *, __int64 *))operator new(24LL);
-  v78[1] = v73;
-  v73[1] = (void (__fastcall **)(_QWORD, void *, __int64 *))a1;
+  v71 = (void (__fastcall ***)(_QWORD, void *, __int64 *))operator new(24LL);
+  v76[1] = v71;
+  v71[1] = (void (__fastcall **)(_QWORD, void *, __int64 *))a1;
   _InterlockedExchangeAdd(&`winrt::get_module_lock'::`2'::s_lock, 1u);
-  *((_DWORD *)v73 + 4) = 1;
-  *v73 = (void (__fastcall **)(_QWORD, void *, __int64 *))off_1807C8668;
-  v79 = v73;
+  *((_DWORD *)v71 + 4) = 1;
+  *v71 = (void (__fastcall **)(_QWORD, void *, __int64 *))off_1807C8668;
+  v77 = v71;
   winrt::impl::consume_Windows_UI_Xaml_IFrameworkElement<winrt::Windows::UI::Xaml::Controls::Grid>::Loaded(
     a1 + 15,
-    v183,
-    &v79);
-  winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v79);
-  v74 = operator new(24LL);
-  v183[0] = v74;
-  v74[1] = a1;
+    v181,
+    &v77);
+  winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v77);
+  v72 = operator new(24LL);
+  v181[0] = v72;
+  v72[1] = a1;
   _InterlockedExchangeAdd(&`winrt::get_module_lock'::`2'::s_lock, 1u);
-  *((_DWORD *)v74 + 4) = 1;
-  *v74 = off_1807C8688;
-  v79 = v74;
+  *((_DWORD *)v72 + 4) = 1;
+  *v72 = off_1807C8688;
+  v77 = v72;
   winrt::impl::consume_Windows_UI_Xaml_IUIElement<winrt::Windows::UI::Xaml::Controls::Grid>::PointerPressed(
     a1 + 15,
-    v184,
-    &v79);
-  winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v79);
+    v182,
+    &v77);
+  winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v77);
   winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::XamlContent(
     a1 + 12,
     a1 + 15);
-  if ( v81 )
+  if ( v79 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v81);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v79);
   }
-  if ( v82 )
+  if ( v80 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v82);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v80);
   }
-  if ( v78[0] )
+  if ( v76[0] )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)v78);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)v76);
   }
-  if ( v92 )
+  if ( v90 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v92);
-  }
-  if ( v77 )
-  {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v77);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v90);
   }
   if ( v75 )
   {
     winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v75);
   }
-  if ( v76 )
+  if ( v73 )
   {
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v76);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v73);
+  }
+  if ( v74 )
+  {
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v74);
   }
 }

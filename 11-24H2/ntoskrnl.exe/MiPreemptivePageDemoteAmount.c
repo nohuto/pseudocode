@@ -16,7 +16,7 @@ __int64 __fastcall MiPreemptivePageDemoteAmount(__int64 a1, unsigned int a2)
   switch ( a2 & 0x30000 )
   {
     case 0x30000u:
-      if ( MiCacheAttributeHasValue((a2 >> 18) & 3, (a2 >> 18) & 3, 1LL) )
+      if ( MiCacheAttributeHasValue((a2 >> 18) & 3) )
       {
         v4 = *(int *)(*(_QWORD *)(v3 + 14984) + 16976LL);
         if ( v4 >= 0x10 )

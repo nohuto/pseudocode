@@ -1172,7 +1172,7 @@ LABEL_267:
             }
             if ( *(_QWORD *)(v22 + 1312) )
             {
-              EtwpInvokeEventCallback(v22, (__int64)&v202, (__int64)(v182 + 5), 0LL);
+              EtwpInvokeEventCallback(v22, (__int64)&v202, (__int64)(v182 + 5));
             }
             v20 = v156;
             v29 = v159;

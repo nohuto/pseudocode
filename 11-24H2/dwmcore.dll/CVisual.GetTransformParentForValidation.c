@@ -154,7 +154,7 @@ LABEL_31:
     if ( (char *)v19 == (char *)CVisualReferenceController::GetVisualNoRef )
     {
       v20 = (__int64 *)(v18 + 80);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v18 + 80), 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v18 + 80)) )
       {
         TargetResource = CWeakReference<CVisual>::GetTargetResource(*v20);
       }

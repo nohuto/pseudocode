@@ -16,7 +16,7 @@
 __int64 __fastcall NtfsPrepareCompressedWriteBuffer(
         _LIST_ENTRY *a1,
         __int64 a2,
-        __int64 a3,
+        LARGE_INTEGER a3,
         __int64 a4,
         ULONG UncompressedBufferSize,
         __int64 a6)
@@ -87,7 +87,7 @@ __int64 __fastcall NtfsPrepareCompressedWriteBuffer(
   else
   {
     v11 = UncompressedBufferSize;
-    NtfsMapStream(a1, a2, (LARGE_INTEGER)a3, UncompressedBufferSize, &Bcb, (PVOID *)&UncompressedBuffer);
+    NtfsMapStream(a1, a2, a3, UncompressedBufferSize, &Bcb, (PVOID *)&UncompressedBuffer);
     v12 = UncompressedBuffer;
   }
   v13 = STATUS_BUFFER_TOO_SMALL;
@@ -106,7 +106,7 @@ __int64 __fastcall NtfsPrepareCompressedWriteBuffer(
     v18 = v13;
     v12 = UncompressedBuffer;
   }
-  else if ( (*(_DWORD *)(a2 + 200) & 0x80000) != 0 && NtfsIsZeroMemory(v12, v11, a3) )
+  else if ( (*(_DWORD *)(a2 + 200) & 0x80000) != 0 && NtfsIsZeroMemory(v12, v11) )
   {
     if ( NtfsStatusDebugFlags )
     {

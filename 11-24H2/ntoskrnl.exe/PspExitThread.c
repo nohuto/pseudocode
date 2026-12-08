@@ -166,7 +166,7 @@ __int64 __fastcall PspExitThread(int a1)
   {
     PspCallThreadNotifyRoutines((__int64)BugCheckParameter4, 0, 0);
   }
-  v7 = (char *)KeAbPreAcquire(v3 + 456, 0LL, 0LL);
+  v7 = (char *)KeAbPreAcquire(v3 + 456, 0LL);
   v37 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 456), 0LL) )
   {

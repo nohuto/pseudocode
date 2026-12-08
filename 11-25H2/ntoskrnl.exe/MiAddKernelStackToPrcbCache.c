@@ -17,7 +17,7 @@ _BOOL8 __fastcall MiAddKernelStackToPrcbCache(int *a1, __int64 a2)
 {
   __int64 v2; // r15
   __int64 v3; // r15
-  __int64 CurrentIrql; // rdx
+  int CurrentIrql; // edx
   unsigned __int64 v5; // r8
   unsigned __int64 v6; // r9
   __int64 v7; // r10
@@ -40,7 +40,7 @@ _BOOL8 __fastcall MiAddKernelStackToPrcbCache(int *a1, __int64 a2)
   ULONG_PTR v25; // rsi
   __int64 v26; // rdx
   unsigned int v27; // edi
-  __int64 i; // [rsp+20h] [rbp-58h]
+  int i; // [rsp+20h] [rbp-58h]
   int v31; // [rsp+90h] [rbp+18h]
   __int64 v32; // [rsp+98h] [rbp+20h]
 
@@ -81,14 +81,12 @@ _BOOL8 __fastcall MiAddKernelStackToPrcbCache(int *a1, __int64 a2)
           LOBYTE(CurrentIrql) = 2;
           KiRaiseIrqlProcessIrqlFlags(v12, CurrentIrql);
           v10 = v32;
-          v5 = 2LL;
-          v6 = 0xFFFFDE0000000000uLL;
         }
         if ( (*(_QWORD *)(v10 + 40) & 0x40000000000000LL) != 0 )
         {
           goto LABEL_10;
         }
-        if ( MiIsDecayPfn(v9, CurrentIrql, v5, v6) )
+        if ( MiIsDecayPfn(v9) )
         {
           break;
         }

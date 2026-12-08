@@ -9,37 +9,37 @@
  *     KiEnumerateNmiSxCallback
  */
 
-__int64 __fastcall MmIsVerifierApplicableToImage(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall MmIsVerifierApplicableToImage(__int64 a1)
 {
-  unsigned __int64 v4; // rsi
-  __int64 v5; // rdx
-  unsigned __int64 v6; // rdi
-  int v7; // ebx
+  unsigned __int64 v1; // rsi
+  __int64 v2; // rdx
+  unsigned __int64 v3; // rdi
+  int v4; // ebx
   unsigned __int8 CurrentIrql; // [rsp+40h] [rbp+8h] BYREF
-  unsigned __int64 v10; // [rsp+48h] [rbp+10h] BYREF
-  PVOID *v11; // [rsp+50h] [rbp+18h] BYREF
+  unsigned __int64 v7; // [rsp+48h] [rbp+10h] BYREF
+  PVOID *v8; // [rsp+50h] [rbp+18h] BYREF
 
   if ( (MiFlags & 0x20000) != 0 )
   {
     return 0LL;
   }
-  v4 = *(_QWORD *)(a1 + 48);
-  v5 = *(unsigned int *)(a1 + 64);
-  v10 = 0LL;
+  v1 = *(_QWORD *)(a1 + 48);
+  v2 = *(unsigned int *)(a1 + 64);
+  v7 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   if ( !KiNmiCallbackListHead )
   {
     return 0LL;
   }
-  v6 = v4 + v5;
-  v11 = 0LL;
-  v7 = 0;
-  while ( (unsigned int)KiEnumerateNmiSxCallback(&v11, &CurrentIrql, &v10, a4) )
+  v3 = v1 + v2;
+  v8 = 0LL;
+  v4 = 0;
+  while ( (unsigned int)KiEnumerateNmiSxCallback(&v8, &CurrentIrql, &v7) )
   {
-    if ( v10 >= v4 && v10 < v6 )
+    if ( v7 >= v1 && v7 < v3 )
     {
-      v7 = 1;
+      v4 = 1;
     }
   }
-  return v7 != 0 ? 0xC0000C0E : 0;
+  return v4 != 0 ? 0xC0000C0E : 0;
 }

@@ -48,7 +48,7 @@ __int64 __fastcall CmpTransSearchAddTransFromKeyBody(__int64 a1, char **a2)
   }
   if ( (v2 & 1) != 0 )
   {
-    v8 = CmpTransReferenceTransaction(v2, a2, v7);
+    v8 = CmpTransReferenceTransaction(v2);
     if ( v8 >= 0 )
     {
       v3 = *(char **)((v2 & 0xFFFFFFFFFFFFFFFEuLL) + 16);

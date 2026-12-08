@@ -83,7 +83,7 @@ void __fastcall StorPortUnitActiveConditionStep1(__int64 a1, int a2)
       {
         *v14 = 15;
       }
-      if ( (int)RaCallMiniportUnitControl(v13, 0LL, (__int64)v14) < 0 )
+      if ( (int)RaCallMiniportUnitControl(v13) < 0 )
       {
         goto LABEL_13;
       }

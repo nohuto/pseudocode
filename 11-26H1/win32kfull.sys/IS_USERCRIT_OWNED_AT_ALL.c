@@ -15,7 +15,7 @@
  *     ?GET_USERCRIT_DISPOSITION@@YA?AW4tagUserCritDisposition@@XZ
  */
 
-bool __fastcall IS_USERCRIT_OWNED_AT_ALL(__int64 a1, __int64 a2)
+bool IS_USERCRIT_OWNED_AT_ALL(void)
 {
-  return (unsigned int)GET_USERCRIT_DISPOSITION(a1, a2) != 0;
+  return (unsigned int)GET_USERCRIT_DISPOSITION() != 0;
 }

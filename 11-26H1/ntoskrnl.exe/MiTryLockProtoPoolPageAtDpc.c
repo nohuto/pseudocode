@@ -62,7 +62,7 @@ __int64 __fastcall MiTryLockProtoPoolPageAtDpc(ULONG_PTR BugCheckParameter4, __i
     {
       MiWriteValidPteVolatile(v8, 1, 0);
     }
-    if ( !a4 || (v12 = MiTryLockLeafPage((__int64 *)BugCheckParameter4, 1, a4), v12 >= 0) )
+    if ( !a4 || (v12 = MiTryLockLeafPage((__int64 *)BugCheckParameter4, 1LL, a4), v12 >= 0) )
     {
       if ( v8 )
       {

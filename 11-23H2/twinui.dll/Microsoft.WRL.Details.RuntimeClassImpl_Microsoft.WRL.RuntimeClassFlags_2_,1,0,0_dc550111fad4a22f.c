@@ -23,11 +23,11 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
 {
   unsigned int v3; // ebx
   int CanCastTo; // edi
-  _DWORD *v7; // r11
-  _DWORD *v8; // rcx
+  _DWORD *v6; // r11
+  _DWORD *v7; // rcx
+  struct IUnknown *v8; // r8
   struct IUnknown *v9; // r8
-  struct IUnknown *v10; // r8
-  _DWORD *v11; // r11
+  _DWORD *v10; // r11
   struct IUnknown *AsSite; // rax
 
   v3 = 0;
@@ -48,22 +48,22 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v7, &GUID_e535b915_429c_4e9f_b0e9_94819002d685, a1 + 104) )
+    if ( InlineIsEqualGUID(v6, &GUID_e535b915_429c_4e9f_b0e9_94819002d685) )
     {
-      *a3 = v9;
+      *a3 = v8;
       CanCastTo = 0;
       goto LABEL_7;
     }
-    if ( InlineIsEqualGUID(v8, &GUID_c59a546b_412b_40f3_b151_9b3202e2835f, &v9[1]) )
+    if ( InlineIsEqualGUID(v7, &GUID_c59a546b_412b_40f3_b151_9b3202e2835f) )
     {
-      *a3 = v10;
+      *a3 = v9;
       CanCastTo = 0;
     }
     else
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IApplicationViewChangeListener,IShellTargetingTrackerPrivate,Microsoft::WRL::FtmBase>::CanCastTo(
-                    (__int64)&v10[1],
-                    v11,
+                    (__int64)&v9[1],
+                    v10,
                     a3);
     }
   }

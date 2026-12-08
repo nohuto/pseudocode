@@ -19,25 +19,22 @@ NTSTATUS NtCreateRegistryTransaction(
         POBJECT_ATTRIBUTES ObjAttributes,
         ULONG CreateOptions)
 {
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  char v11; // r14
+  BOOLEAN v8; // r14
   char PreviousMode; // r15
-  __int64 v13; // rax
+  __int64 v10; // rax
   NTSTATUS inserted; // edi
-  _OWORD *v15; // rcx
-  __int64 v17; // [rsp+20h] [rbp-78h]
+  _OWORD *v12; // rcx
+  __int64 v14; // [rsp+20h] [rbp-78h]
   HANDLE Handle; // [rsp+58h] [rbp-40h] BYREF
   PVOID Object; // [rsp+60h] [rbp-38h] BYREF
-  __int64 v20[3]; // [rsp+68h] [rbp-30h] BYREF
+  __int64 v17[3]; // [rsp+68h] [rbp-30h] BYREF
 
-  *(_OWORD *)v20 = 0LL;
+  *(_OWORD *)v17 = 0LL;
   Object = 0LL;
   Handle = 0LL;
-  CmpInitializeThreadInfo((__int64)v20);
-  v11 = CmpAcquireShutdownRundown(v9, v8, v10);
-  if ( v11 )
+  CmpInitializeThreadInfo((__int64)v17);
+  v8 = CmpAcquireShutdownRundown();
+  if ( v8 )
   {
     if ( CreateOptions )
     {
@@ -48,12 +45,12 @@ NTSTATUS NtCreateRegistryTransaction(
       PreviousMode = KeGetCurrentThread()->PreviousMode;
       if ( PreviousMode == 1 )
       {
-        v13 = 0x7FFFFFFF0000LL;
+        v10 = 0x7FFFFFFF0000LL;
         if ( (unsigned __int64)RegistryTransactionHandle < 0x7FFFFFFF0000LL )
         {
-          v13 = (__int64)RegistryTransactionHandle;
+          v10 = (__int64)RegistryTransactionHandle;
         }
-        *(_QWORD *)v13 = 0LL;
+        *(_QWORD *)v10 = 0LL;
       }
       else
       {
@@ -64,7 +61,7 @@ NTSTATUS NtCreateRegistryTransaction(
                    CmRegistryTransactionType,
                    (__int64)ObjAttributes,
                    PreviousMode,
-                   v17,
+                   v14,
                    32,
                    0,
                    0,
@@ -72,11 +69,11 @@ NTSTATUS NtCreateRegistryTransaction(
                    0LL);
       if ( inserted >= 0 )
       {
-        v15 = Object;
+        v12 = Object;
         *(_OWORD *)Object = 0LL;
-        v15[1] = 0LL;
-        *((_QWORD *)v15 + 1) = 0LL;
-        inserted = ObInsertObjectEx((char *)v15, 0LL, DesiredAccess, 0, 0, 0LL, (__int64 *)&Handle);
+        v12[1] = 0LL;
+        *((_QWORD *)v12 + 1) = 0LL;
+        inserted = ObInsertObjectEx((char *)v12, 0LL, DesiredAccess, 0, 0, 0LL, (__int64 *)&Handle);
         Object = 0LL;
         if ( inserted >= 0 )
         {
@@ -99,10 +96,10 @@ NTSTATUS NtCreateRegistryTransaction(
   {
     ObfDereferenceObject(Object);
   }
-  if ( v11 )
+  if ( v8 )
   {
     CmpReleaseShutdownRundown();
   }
-  CmCleanupThreadInfo(v20);
+  CmCleanupThreadInfo(v17);
   return inserted;
 }

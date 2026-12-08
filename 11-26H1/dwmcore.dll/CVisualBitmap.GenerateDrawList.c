@@ -78,7 +78,7 @@ __int64 __fastcall CVisualBitmap::GenerateDrawList(
   v14 = v12;
   v15 = v13;
   v20 = (float)SHIDWORD(v16);
-  v9 = CSurfaceDrawListBrush::CreateWithContentRect(v24, (__int64)&v14, (float *)&v18, (__int64)&v22);
+  v9 = CSurfaceDrawListBrush::CreateWithContentRect(v24, &v14, (float *)&v18, (__int64)&v22);
   wil::details::out_param_t<std::unique_ptr<CSurfaceDrawListBrush>>::~out_param_t<std::unique_ptr<CSurfaceDrawListBrush>>((__int64)&v21);
   if ( v9 < 0 )
   {

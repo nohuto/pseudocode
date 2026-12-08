@@ -32,7 +32,7 @@ __int64 __fastcall MiTransferPartitionPageRun(unsigned __int64 a1, ULONG_PTR *a2
   unsigned int v13; // r8d
   char v14; // cl
   int v15; // rcx^4
-  __int64 PfnPageSizeIndex; // rsi
+  int PfnPageSizeIndex; // esi
   __int64 v17; // r12
   unsigned int v18; // r13d
   unsigned __int64 v19; // rsi
@@ -111,7 +111,7 @@ LABEL_43:
         {
           goto LABEL_43;
         }
-        PfnPageSizeIndex = (unsigned int)MiGetPfnPageSizeIndex(48 * v8 - 0x220000000000LL);
+        PfnPageSizeIndex = MiGetPfnPageSizeIndex(48 * v8 - 0x220000000000LL);
         v17 = MiPageSizes[PfnPageSizeIndex];
         MiUnlinkFreeOrZeroedPage(v8, 0LL, 0);
         if ( a2 != &MiSystemPartition )
@@ -121,7 +121,7 @@ LABEL_43:
         MiUpdatePhysicalPages(a1, -v17, 0);
         v18 = ((*(_QWORD *)(v12 + 16) & 0x3E0LL) != 0) + 1;
         v22 = v18;
-        if ( (_DWORD)PfnPageSizeIndex == 3 )
+        if ( PfnPageSizeIndex == 3 )
         {
           if ( (*(_DWORD *)(v12 + 32) & 0x40000000) != 0 )
           {

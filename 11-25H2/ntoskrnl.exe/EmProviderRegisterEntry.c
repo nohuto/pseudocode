@@ -36,7 +36,7 @@ __int64 __fastcall EmProviderRegisterEntry(__int64 a1, _QWORD *a2, __int64 a3, _
 
   v8 = 0LL;
   v9 = 0;
-  v10 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL, 0LL);
+  v10 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&EmpDatabaseLock, 0LL) )
   {

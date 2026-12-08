@@ -87,7 +87,7 @@ __int64 __fastcall Fl6tpTeredoShuntSendPackets(__int64 a1, char a2, __int64 *a3)
     v10 = *((unsigned int *)Interface + 274);
     if ( (_DWORD)v10 != *(_DWORD *)(v7 + 18) )
     {
-      Fl6tpTeredoShuntSendPacketsAndDereferenceInterface((__int64)Interface, v39, v4, 1LL);
+      Fl6tpTeredoShuntSendPacketsAndDereferenceInterface((__int64)Interface, v39, v4);
       v39 = 0LL;
       v40 = &v39;
 LABEL_5:
@@ -224,7 +224,7 @@ LABEL_34:
   while ( a3 );
   if ( Interface )
   {
-    Fl6tpTeredoShuntSendPacketsAndDereferenceInterface((__int64)Interface, v39, v4, 1LL);
+    Fl6tpTeredoShuntSendPacketsAndDereferenceInterface((__int64)Interface, v39, v4);
   }
   return v45;
 }

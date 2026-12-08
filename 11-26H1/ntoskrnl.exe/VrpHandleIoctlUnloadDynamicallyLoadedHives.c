@@ -45,7 +45,7 @@ __int64 __fastcall VrpHandleIoctlUnloadDynamicallyLoadedHives(
   {
     return (unsigned int)-1073741811;
   }
-  JobSilo = ObpReferenceObjectByHandleWithTag(*a1, 6u, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
+  JobSilo = ObpReferenceObjectByHandleWithTag(*a1, 6, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
   if ( JobSilo >= 0 )
   {
     JobSilo = PsGetJobSilo(Job, &Silo);

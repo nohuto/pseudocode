@@ -21,7 +21,7 @@ __int64 __fastcall tson::input_archive::operator()<tson::nvp<double &>>(__int64 
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v5) = 21;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v5, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v5);
     tson::read_buffer::consume_n(*(tson::read_buffer **)a1, v4, 8uLL);
   }
   else

@@ -53,7 +53,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     }
     else
     {
-      if ( !InlineIsEqualGUID(v8, &GUID_48dda676_f8a4_4f9e_911c_1c32b3c13dbc, a1 + 96) )
+      if ( !InlineIsEqualGUID(v8, &GUID_48dda676_f8a4_4f9e_911c_1c32b3c13dbc) )
       {
         CanCastTo = v10;
         goto LABEL_7;

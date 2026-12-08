@@ -103,7 +103,7 @@ __int64 __fastcall CActivationObjectManager::AddActivationObjectToHashTable(
       *(_DWORD *)(this + 4) = v19;
       if ( v18 )
       {
-        UserRtlFreeMem(v18, 0LL);
+        UserRtlFreeMem(v18);
       }
     }
     else if ( *(_DWORD *)(this + 4) < 0x20u )

@@ -85,7 +85,7 @@ __int64 __fastcall MiSharePagesLockPageTable(__int64 a1, __int64 a2)
     {
       return 3221225473LL;
     }
-    v16 = (const __m128i *)MiLockTransitionLeafPageEx(v7, 0LL, 0LL);
+    v16 = (const __m128i *)MiLockTransitionLeafPageEx(v7, 0LL, 0);
     if ( !v16 )
     {
       return 3221225473LL;

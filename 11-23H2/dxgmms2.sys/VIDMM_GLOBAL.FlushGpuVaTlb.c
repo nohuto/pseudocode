@@ -683,7 +683,7 @@ void __fastcall VIDMM_GLOBAL::FlushGpuVaTlb(
         {
           v58 = 0;
         }
-        DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v56, 8010LL);
+        DXGETWPROFILER_BASE::PushProfilerEntry();
         VIDMM_GLOBAL::FlushPagingBufferInternal(this, v9, 0, 0LL, 0LL, 0, 0);
         VIDMM_GLOBAL::WaitForAllPagingEnginesIdle(this, v9);
         if ( (*((_DWORD *)v42 + 24) & 4) == 0 )

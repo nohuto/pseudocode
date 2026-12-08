@@ -125,8 +125,7 @@ LABEL_17:
     }
     if ( !(unsigned int)MiReserveBootDriverPtes(
                           ((*(_QWORD *)(v15 + 48) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL,
-                          (unsigned int)(v16 + 4095) >> 12,
-                          v16) )
+                          (unsigned int)(v16 + 4095) >> 12) )
     {
       return 0LL;
     }

@@ -27,7 +27,7 @@ BOOLEAN __stdcall RtlIsNameLegalDOS8Dot3(PUNICODE_STRING Name, POEM_STRING OemNa
   char v20; // [rsp+30h] [rbp-58h] BYREF
 
   v19 = 0LL;
-  if ( (unsigned __int8)RtlpIsUtf8Process((_BYTE)Name) )
+  if ( RtlpIsUtf8Process() )
   {
     v8 = 0;
     v7 = 0LL;

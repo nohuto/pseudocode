@@ -16,17 +16,16 @@ __int64 __fastcall KeProcessorProfileControlArea(__int64 a1, __int64 a2, char a3
   unsigned __int8 CurrentIrql; // si
   _DWORD *SchedulerAssist; // r9
   int v9; // eax
-  struct _KPRCB *CurrentPrcb; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r10
-  unsigned __int8 v13; // r11
-  unsigned int v14; // edi
-  __int64 v15; // rax
-  unsigned __int8 v16; // cl
-  struct _KPRCB *v17; // r9
-  _DWORD *v18; // r8
-  int v19; // eax
-  bool v20; // zf
+  __int64 v10; // r8
+  __int64 v11; // r10
+  unsigned __int8 v12; // r11
+  unsigned int v13; // edi
+  __int64 v14; // rax
+  unsigned __int8 v15; // cl
+  struct _KPRCB *CurrentPrcb; // r9
+  _DWORD *v17; // r8
+  int v18; // eax
+  bool v19; // zf
 
   if ( a3 )
   {
@@ -60,50 +59,49 @@ __int64 __fastcall KeProcessorProfileControlArea(__int64 a1, __int64 a2, char a3
     }
     SchedulerAssist[5] |= v9;
   }
-  CurrentPrcb = KeGetCurrentPrcb();
-  if ( !KiIsIntelPebsSupported((__int64)CurrentPrcb, a2, (__int64)CurrentPrcb) )
+  if ( !KiIsIntelPebsSupported((__int64)KeGetCurrentPrcb(), a2) )
   {
     *(_QWORD *)a1 = 0LL;
-    v14 = -1073741637;
+    v13 = -1073741637;
     goto LABEL_21;
   }
   if ( v5 )
   {
-    v15 = *(_QWORD *)(v11 + 34968);
-    if ( v15 )
+    v14 = *(_QWORD *)(v10 + 34968);
+    if ( v14 )
     {
-      *(_QWORD *)a1 = v15;
-      v14 = -1073741302;
+      *(_QWORD *)a1 = v14;
+      v13 = -1073741302;
       goto LABEL_21;
     }
-    *(_QWORD *)(v11 + 34968) = Pool2;
-    *(_QWORD *)(v11 + 34976) = Pool2 + 40;
+    *(_QWORD *)(v10 + 34968) = Pool2;
+    *(_QWORD *)(v10 + 34976) = Pool2 + 40;
     *(_QWORD *)a1 = Pool2;
     Pool2 = 0LL;
     goto LABEL_20;
   }
   *(_QWORD *)a1 = 0LL;
-  if ( *(_QWORD *)(v11 + 34968) )
+  if ( *(_QWORD *)(v10 + 34968) )
   {
 LABEL_20:
-    v14 = 0;
+    v13 = 0;
     goto LABEL_21;
   }
-  v14 = -1073741664;
+  v13 = -1073741664;
 LABEL_21:
   if ( (_DWORD)KiIrqlFlags )
   {
-    v16 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v16 <= v13 && CurrentIrql <= v13 && v16 >= 2u )
+    v15 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v15 <= v12 && CurrentIrql <= v12 && v15 >= 2u )
     {
-      v17 = KeGetCurrentPrcb();
-      v18 = v17->SchedulerAssist;
-      v19 = ~(unsigned __int16)(v12 << (CurrentIrql + 1));
-      v20 = (v19 & v18[5]) == 0;
-      v18[5] &= v19;
-      if ( v20 )
+      CurrentPrcb = KeGetCurrentPrcb();
+      v17 = CurrentPrcb->SchedulerAssist;
+      v18 = ~(unsigned __int16)(v11 << (CurrentIrql + 1));
+      v19 = (v18 & v17[5]) == 0;
+      v17[5] &= v18;
+      if ( v19 )
       {
-        KiRemoveSystemWorkPriorityKick((__int64)v17);
+        KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
@@ -112,5 +110,5 @@ LABEL_21:
   {
     ExFreePoolWithTag(Pool2, 0);
   }
-  return v14;
+  return v13;
 }

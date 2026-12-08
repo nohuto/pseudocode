@@ -29,6 +29,6 @@ _BOOL8 __fastcall MiCheckContiguityTradeEligible(__int64 a1)
     {
       return 0LL;
     }
-    return (unsigned int)MiGetPfnSlabType(a1, a1) == 9;
+    return (unsigned int)MiGetPfnSlabType(a1) == 9;
   }
 }

@@ -32,22 +32,19 @@ NTSTATUS __fastcall MmPrefetchVirtualMemory(char *Handle, unsigned __int64 a2, _
   int v12; // edi
   NTSTATUS result; // eax
   _KPROCESS *v14; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
   ULONG_PTR BugCheckParameter1; // [rsp+40h] [rbp-49h] BYREF
   PVOID Object; // [rsp+48h] [rbp-41h] BYREF
-  __int64 v20; // [rsp+50h] [rbp-39h]
-  unsigned __int64 v21; // [rsp+58h] [rbp-31h]
-  _OWORD v22[3]; // [rsp+60h] [rbp-29h] BYREF
+  __int64 v17; // [rsp+50h] [rbp-39h]
+  unsigned __int64 v18; // [rsp+58h] [rbp-31h]
+  _OWORD v19[3]; // [rsp+60h] [rbp-29h] BYREF
 
-  v20 = a3;
-  v21 = a2;
+  v17 = a3;
+  v18 = a2;
   BugCheckParameter1 = 0LL;
   v6 = 0;
   v7 = 0LL;
   v8 = 0LL;
-  memset(v22, 0, sizeof(v22));
+  memset(v19, 0, sizeof(v19));
   CurrentThread = KeGetCurrentThread();
   if ( !Handle )
   {
@@ -63,7 +60,7 @@ NTSTATUS __fastcall MmPrefetchVirtualMemory(char *Handle, unsigned __int64 a2, _
       {
         return STATUS_NOT_MAPPED_VIEW;
       }
-      SessionVm = MiGetSessionVm(-3LL, a2, a3);
+      SessionVm = MiGetSessionVm();
       goto LABEL_6;
     }
     if ( !ObIsKernelHandle(Handle) )
@@ -83,7 +80,7 @@ NTSTATUS __fastcall MmPrefetchVirtualMemory(char *Handle, unsigned __int64 a2, _
       p_LockNV = (_DWORD *)BugCheckParameter1;
       if ( CurrentThread->ApcState.Process != (_KPROCESS *)BugCheckParameter1 )
       {
-        KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v22);
+        KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v19);
         v6 = 1;
       }
       goto LABEL_15;
@@ -103,12 +100,12 @@ LABEL_27:
       ObfDereferenceObject(v7);
       return 0;
     }
-    if ( (int)MmAttachSession(v14, (__int64)v22) < 0 )
+    if ( (int)MmAttachSession(v14, (__int64)v19) < 0 )
     {
       ObfDereferenceObject(v8);
       goto LABEL_27;
     }
-    SessionVm = MiGetSessionVm(v16, v15, v17);
+    SessionVm = MiGetSessionVm();
 LABEL_29:
     p_LockNV = (_DWORD *)BugCheckParameter1;
     goto LABEL_6;
@@ -117,14 +114,14 @@ LABEL_29:
 LABEL_15:
   SessionVm = (unsigned __int64)(p_LockNV + 416);
 LABEL_6:
-  v12 = MiPrefetchVirtualMemory(v21, v20, SessionVm, a4);
+  v12 = MiPrefetchVirtualMemory(v18, v17, (char *)SessionVm, a4);
   if ( v6 )
   {
-    KiUnstackDetachProcess((__int64 *)v22, 0);
+    KiUnstackDetachProcess((__int64 *)v19, 0);
   }
   if ( v8 )
   {
-    MmDetachSession((__int64)v8, (__int64 *)v22);
+    MmDetachSession((__int64)v8, (__int64 *)v19);
     ObfDereferenceObject(v8);
   }
   if ( (unsigned __int64)(Handle - 1) <= 0xFFFFFFFFFFFFFFFBuLL || Handle == (char *)-2LL )

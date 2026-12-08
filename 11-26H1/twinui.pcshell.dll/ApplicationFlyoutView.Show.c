@@ -23,7 +23,6 @@ __int64 *__fastcall ApplicationFlyoutView::Show(
   _QWORD *v10; // rax
   __int64 v11; // rdi
   _QWORD *v12; // rbx
-  __int64 v13; // rdx
 
   v10 = operator new(256LL);
   v11 = (__int64)(v10 + 14);
@@ -36,9 +35,7 @@ __int64 *__fastcall ApplicationFlyoutView::Show(
   *((_DWORD *)v10 + 30) = 65538;
   v12 = v10;
   memset_0(v10, 0, 0x68uLL);
-  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,FallbackFlyoutView *,winrt::Windows::Foundation::Rect const &,enum winrt::WindowsUdk::UI::Shell::TaskbarLocation const &,__int64,CorrelationVector const &>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,FallbackFlyoutView *,winrt::Windows::Foundation::Rect const &,enum winrt::WindowsUdk::UI::Shell::TaskbarLocation const &,__int64,CorrelationVector const &>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(
-    v11 - 112,
-    v13);
+  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,FallbackFlyoutView *,winrt::Windows::Foundation::Rect const &,enum winrt::WindowsUdk::UI::Shell::TaskbarLocation const &,__int64,CorrelationVector const &>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,FallbackFlyoutView *,winrt::Windows::Foundation::Rect const &,enum winrt::WindowsUdk::UI::Shell::TaskbarLocation const &,__int64,CorrelationVector const &>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(v11 - 112);
   *v12 = &std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp *>::promise_type::`vftable';
   *a2 = (__int64)(v12 + 2);
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);

@@ -11,6 +11,6 @@
 __int64 __fastcall winrt::impl::implements_delegate_winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::ShowShellViewRequestedEventArgs___lambda_bfd7f7d74285c0e137cc068ee642404e___::_implements_delegate_winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::ShellViewCoordinator_winrt::WindowsUdk::UI::Shell::ShowShellViewRequestedEventArgs___lambda_bfd7f7d74285c0e137cc068ee642404e___(
         __int64 a1)
 {
-  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 32);
+  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 24));
 }

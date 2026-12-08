@@ -91,15 +91,7 @@ __int64 __fastcall VidSchCreateProcess(__int64 a1)
   else
   {
     WdLogSingleEntry0(1LL);
-    DxgkLogInternalTriageEvent(
-      v12,
-      0x40000LL,
-      v13,
-      (__int64)L"NULL pointer in pDxgProcess, returning NULL",
-      3236LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v12, 0x40000LL, v13);
   }
   return 0LL;
 }

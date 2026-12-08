@@ -24,7 +24,7 @@ void __fastcall MiProtoFaultGetProtection(__int64 a1)
   unsigned __int64 v6; // r15
   unsigned __int64 v7; // rbx
   unsigned __int64 v8; // rdi
-  __int64 v9; // rbx
+  int v9; // ebx
   int v10; // eax
   __int64 v11; // rbp
   unsigned __int64 v12; // rdi
@@ -104,7 +104,7 @@ void __fastcall MiProtoFaultGetProtection(__int64 a1)
     {
       LODWORD(v22) = 1;
     }
-    LODWORD(v9) = v22;
+    v9 = v22;
     if ( (v21 & 0x40) != 0 && (v22 & 4) == 0 )
     {
       *(_DWORD *)(a1 + 64) = v21 & 0xFFFFFFBF;
@@ -119,7 +119,7 @@ void __fastcall MiProtoFaultGetProtection(__int64 a1)
     if ( (PagePrivilege & 1) != 0 )
     {
 LABEL_81:
-      LODWORD(v9) = 3;
+      v9 = 3;
 LABEL_82:
       *(_DWORD *)(a1 + 64) &= ~0x40u;
       goto LABEL_5;
@@ -128,7 +128,7 @@ LABEL_82:
     {
       if ( (PagePrivilege & 8) != 0 )
       {
-        LODWORD(v9) = 1;
+        v9 = 1;
         goto LABEL_82;
       }
     }
@@ -136,15 +136,15 @@ LABEL_82:
     {
       goto LABEL_81;
     }
-    LODWORD(v9) = v9 & 0xFFFFFFFD;
-    if ( !(_DWORD)v9 )
+    v9 &= ~2u;
+    if ( !v9 )
     {
-      LODWORD(v9) = 1;
+      v9 = 1;
     }
   }
 LABEL_5:
   v10 = *(_DWORD *)(v4 + 32);
-  v11 = (unsigned int)v9 & 0xFFFFFFE7;
+  v11 = v9 & 0xFFFFFFE7;
   *(_DWORD *)(a1 + 52) = v9;
   if ( (v10 & 0xC00000) != 0x400000 )
   {
@@ -170,7 +170,7 @@ LABEL_5:
   if ( v6 >= 0xFFFFF6FB40000000uLL && v6 <= 0xFFFFF6FB7FFFFFFFuLL )
   {
     v17 = v6 == 0xFFFFF6FB7DBEDF68uLL ? v12 | 0x8000000000000021uLL : v12 & 0x7FFFFFFFFFFFFFDELL | 0x21;
-    if ( (unsigned int)MiUserPdeOrAbove(v6, 0xFFFFF6FFFFFFFFFFuLL) )
+    if ( (unsigned int)MiUserPdeOrAbove(v6) )
     {
       v17 |= 4uLL;
     }

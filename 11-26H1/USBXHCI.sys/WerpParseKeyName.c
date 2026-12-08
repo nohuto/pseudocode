@@ -19,15 +19,14 @@ __int64 __fastcall WerpParseKeyName(
   __int64 v10; // r9
   _QWORD *v11; // r10
   _DWORD *v12; // r11
-  __int64 v14; // r9
-  _WORD *v15; // rax
-  __int64 v16; // r8
+  _WORD *v14; // rax
+  __int64 v15; // r8
 
   if ( !a1 || !a2 || !a3 || !a4 || !a5 || !a6 )
   {
     return 3221225485LL;
   }
-  ReverseCharPosition = WerpGetReverseCharPosition(a1, (_WORD *)(2LL * a2 + a1 - 2), (__int64)a3, 2LL * a2);
+  ReverseCharPosition = WerpGetReverseCharPosition(a1, (_WORD *)(2LL * a2 + a1 - 2));
   if ( !ReverseCharPosition )
   {
     DbgPrintEx(
@@ -37,16 +36,15 @@ __int64 __fastcall WerpParseKeyName(
       409LL);
     return 3221225485LL;
   }
-  v14 = v10 - (_QWORD)ReverseCharPosition;
   *v11 = ReverseCharPosition + 1;
-  *v12 = (__int64)(v14 + v9 - 2) >> 1;
+  *v12 = (__int64)(v10 - (_QWORD)ReverseCharPosition + v9 - 2) >> 1;
   if ( (unsigned __int64)ReverseCharPosition <= v9 )
   {
     DbgPrintEx(0x96u, 0, "WERLIVEKERNELREPORTING:%u: ERROR No report type can be detected\n", 423LL);
     return 3221225485LL;
   }
-  v15 = WerpGetReverseCharPosition(v9, ReverseCharPosition - 1, (__int64)ReverseCharPosition, v14);
-  if ( !v15 )
+  v14 = WerpGetReverseCharPosition(v9, ReverseCharPosition - 1);
+  if ( !v14 )
   {
     DbgPrintEx(
       0x96u,
@@ -55,7 +53,7 @@ __int64 __fastcall WerpParseKeyName(
       433LL);
     return 3221225485LL;
   }
-  *a3 = v15 + 1;
-  *a4 = ((v16 - (__int64)v15) >> 1) - 1;
+  *a3 = v14 + 1;
+  *a4 = ((v15 - (__int64)v14) >> 1) - 1;
   return 0LL;
 }

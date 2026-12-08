@@ -17,7 +17,6 @@ __int64 __fastcall EQoSProcessPolicyChangeNotification(unsigned int *a1, unsigne
   int v6; // r9d
   unsigned int v7; // edx
   unsigned int v8; // ebx
-  __int64 v9; // rcx
 
   if ( a2 < 0x14 || *a1 > 1 || (a1[1] & 3) == 0 || (a1[1] & 0xFFFFFFFC) != 0 || (a1[1] & 3) == 3 )
   {
@@ -76,7 +75,7 @@ __int64 __fastcall EQoSProcessPolicyChangeNotification(unsigned int *a1, unsigne
 LABEL_20:
     v8 = EQoSpProcessPolicyChange(v4, a1[1], v5, v6);
     EQoSHkeUpdateLayerRegistration();
-    EQoSpReportUrlApplicationCollision(v9);
+    EQoSpReportUrlApplicationCollision();
     return v8;
   }
   return 3221225485LL;

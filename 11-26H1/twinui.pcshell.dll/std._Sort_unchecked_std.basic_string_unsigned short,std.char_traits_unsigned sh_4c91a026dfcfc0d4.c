@@ -18,9 +18,8 @@ const wchar_t *__fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(
         wchar_t *a1,
         wchar_t *a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   __int128 *v8; // r14
   wchar_t *v9; // rsi
   __int64 v10; // r9
@@ -30,7 +29,6 @@ const wchar_t *__fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(
   __int128 *v15; // [rsp+30h] [rbp-68h] BYREF
   wchar_t *v16; // [rsp+38h] [rbp-60h]
 
-  v4 = a4;
   while ( 1 )
   {
     if ( ((char *)a2 - (char *)a1) >> 5 <= 32 )
@@ -41,12 +39,11 @@ const wchar_t *__fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(
     {
       break;
     }
-    LOBYTE(a4) = v4;
-    std::_Partition_by_median_guess_unchecked<std::wstring *,std::less<void>>(&v15, (__int128 *)a1, a2, a4);
+    std::_Partition_by_median_guess_unchecked<std::wstring *,std::less<void>>(&v15, (__int128 *)a1, a2);
     v8 = v15;
     v9 = v16;
     a3 = (a3 >> 2) + (a3 >> 1);
-    LOBYTE(v10) = v4;
+    LOBYTE(v10) = a4;
     if ( (__int64)(((char *)v15 - (char *)a1) & 0xFFFFFFFFFFFFFFE0uLL) >= (__int64)(((char *)a2 - (char *)v16) & 0xFFFFFFFFFFFFFFE0uLL) )
     {
       std::_Sort_unchecked<std::wstring *,std::less<void>>(v16, a2, a3, v10);
@@ -67,7 +64,7 @@ const wchar_t *__fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(
       v12 -= 32LL;
       --v11;
       std::wstring::wstring((__int64)&v15, v12);
-      LOBYTE(v14) = v4;
+      LOBYTE(v14) = a4;
       std::_Pop_heap_hole_by_index<std::wstring *,std::wstring,std::less<void>>(
         (__int64)a1,
         v11,
@@ -78,5 +75,5 @@ const wchar_t *__fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(
     }
     while ( v11 > 0 );
   }
-  return (const wchar_t *)std::_Sort_heap_unchecked<std::wstring *,std::less<void>>((__int64)a1, (__int64)a2, v4);
+  return (const wchar_t *)std::_Sort_heap_unchecked<std::wstring *,std::less<void>>((__int64)a1, (__int64)a2, a4);
 }

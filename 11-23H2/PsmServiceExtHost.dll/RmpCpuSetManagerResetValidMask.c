@@ -24,13 +24,13 @@
 __int64 __fastcall RmpCpuSetManagerResetValidMask(struct _RM_CPU_SET_MANAGER *a1)
 {
   int CpuSetInformation; // edi
-  unsigned __int64 v3; // rdx
-  __int64 v4; // rcx
-  _DWORD *v5; // r8
-  unsigned int v6; // r10d
-  __int64 i; // r9
-  int v8; // eax
-  unsigned int v9; // eax
+  __int64 v3; // rcx
+  unsigned int v4; // r10d
+  unsigned int i; // r9d
+  _DWORD *v6; // r8
+  int v7; // eax
+  unsigned int v8; // eax
+  unsigned __int64 v9; // rdx
   __int64 v10; // r13
   _RTL_SRWLOCK *v11; // rax
   _RTL_SRWLOCK *v12; // r14
@@ -64,25 +64,25 @@ __int64 __fastcall RmpCpuSetManagerResetValidMask(struct _RM_CPU_SET_MANAGER *a1
   else
   {
     memset_0(v33, 0, sizeof(v33));
-    v6 = v29;
-    for ( i = 0LL; (unsigned int)i < v6; i = (unsigned int)(*v5 + i) )
+    v4 = v29;
+    for ( i = 0; i < v4; i += *v6 )
     {
-      v5 = (char *)P + (unsigned int)i;
-      if ( !v5[1] )
+      v6 = (char *)P + i;
+      if ( !v6[1] )
       {
-        v8 = v5[2];
-        if ( v8 != *((_DWORD *)a1 + 348) )
+        v7 = v6[2];
+        if ( v7 != *((_DWORD *)a1 + 348) )
         {
-          v9 = v8 - 256;
-          v3 = (unsigned __int64)v9 >> 16;
-          v4 = v33[v3] | (1LL << v9);
-          v33[v3] = v4;
+          v8 = v7 - 256;
+          v9 = (unsigned __int64)v8 >> 16;
+          v3 = v33[v9] | (1LL << v8);
+          v33[v9] = v3;
         }
       }
     }
-    LOBYTE(v4) = 0;
+    LOBYTE(v3) = 0;
     v10 = 0LL;
-    v29 = v4;
+    v29 = v3;
     v11 = (_RTL_SRWLOCK *)((char *)v33 - (char *)a1);
     v12 = (_RTL_SRWLOCK *)((char *)a1 + 88);
     v31 = (_RTL_SRWLOCK *)((char *)v33 - (char *)a1);
@@ -103,18 +103,18 @@ __int64 __fastcall RmpCpuSetManagerResetValidMask(struct _RM_CPU_SET_MANAGER *a1
           *((_QWORD *)a1 + v10 + 43) |= v23;
           *((_DWORD *)a1 + 350) += v24;
           *((_DWORD *)a1 + 353) |= 1u;
-          LOBYTE(v4) = v29;
+          LOBYTE(v3) = v29;
         }
         v25 = *v13 & ~v15;
         if ( v25 )
         {
-          LODWORD(v4) = (unsigned __int8)v4;
+          LODWORD(v3) = (unsigned __int8)v3;
           if ( (~v13[32] & v25) != 0 )
           {
-            LODWORD(v4) = 1;
+            LODWORD(v3) = 1;
           }
           v12[v10].Ptr = (PVOID)((ULONG_PTR)v12[v10].Ptr & ~v25);
-          v29 = v4;
+          v29 = v3;
           *((_DWORD *)a1 + 349) -= RtlNumberOfSetBitsUlongPtr(v25);
           v26 = v25 & *((_QWORD *)a1 + v10 + 43);
           if ( v26 )
@@ -126,12 +126,12 @@ __int64 __fastcall RmpCpuSetManagerResetValidMask(struct _RM_CPU_SET_MANAGER *a1
         }
       }
       v11 = v31;
-      LOBYTE(v4) = v29;
+      LOBYTE(v3) = v29;
       v10 = (unsigned int)(v10 + 1);
       ++v13;
     }
     while ( (unsigned int)v10 < 0x20 );
-    if ( !(unsigned __int8)IsNotifyGameModeExtensionRecipientsPresentPresent(v29, v3, v5, i) )
+    if ( !IsNotifyGameModeExtensionRecipientsPresentPresent() )
     {
       CurrentProcess = GetCurrentProcess();
       RmpSystemSetProcessAllowedCpuSets(CurrentProcess, (char *)a1 + 88);

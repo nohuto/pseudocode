@@ -10,7 +10,7 @@
  */
 
 // attributes: thunk
-__int16 __fastcall LDscale(unsigned __int16 *a1, __int64 a2)
+__int16 __fastcall LDscale(unsigned __int16 *a1, int a2)
 {
   return Dscale(a1, a2);
 }

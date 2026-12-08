@@ -34,18 +34,16 @@ void __fastcall JsonGameMruManager::AddMruItem(__int64 a1, _QWORD *a2)
   std::_Ref_count_base *v16; // rcx
   _QWORD *v17; // rcx
   char v18; // dl
-  __int64 v19; // r8
-  __int64 v20; // r9
-  char v21; // dl
-  const char *v22; // r9
-  std::_Ref_count_base *v23; // rcx
+  char v19; // dl
+  const char *v20; // r9
+  std::_Ref_count_base *v21; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  RTL_SRWLOCK *v25; // [rsp+50h] [rbp+8h] BYREF
-  _QWORD *v26; // [rsp+58h] [rbp+10h]
+  RTL_SRWLOCK *v23; // [rsp+50h] [rbp+8h] BYREF
+  _QWORD *v24; // [rsp+58h] [rbp+10h]
 
-  v26 = a2;
+  v24 = a2;
   v2 = a2;
-  wil::AcquireSRWLockExclusive(&v25, (RTL_SRWLOCK *)(a1 + 48));
+  wil::AcquireSRWLockExclusive(&v23, (RTL_SRWLOCK *)(a1 + 48));
   v4 = *(__int64 **)(a1 + 56);
   v5 = v4 + 2;
   while ( v4 != *(__int64 **)(a1 + 64) )
@@ -122,10 +120,10 @@ LABEL_20:
       std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(v17, v2);
       *(_QWORD *)(a1 + 64) += 16LL;
     }
-    JsonGameMruManager::SortNewestToOldest(a1, v18, v19, v20);
+    JsonGameMruManager::SortNewestToOldest(a1, v18);
     JsonGameMruManager::TrimItemsToMaxSize((unsigned __int8 *)a1);
-    JsonGameMruManager::SerializeToJsonFile(a1, v21);
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v25);
+    JsonGameMruManager::SerializeToJsonFile(a1, v19);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v23);
   }
   catch ( ... )
   {
@@ -133,12 +131,12 @@ LABEL_20:
       retaddr,
       (void *)0x92,
       (unsigned int)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
-      v22);
-    v2 = v26;
+      v20);
+    v2 = v24;
   }
-  v23 = (std::_Ref_count_base *)v2[1];
-  if ( v23 )
+  v21 = (std::_Ref_count_base *)v2[1];
+  if ( v21 )
   {
-    std::_Ref_count_base::_Decref(v23);
+    std::_Ref_count_base::_Decref(v21);
   }
 }

@@ -24,7 +24,7 @@ __int64 __fastcall SmHwAcceleratorMgrPartitionRegister(ULONG_PTR BugCheckParamet
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+  v5 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
   {

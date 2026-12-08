@@ -42,7 +42,7 @@ __int64 __fastcall ExpWnfCreateProcessContext(__int64 a1, _QWORD *a2)
     v7[14] = v7 + 14;
     v7[16] = 0LL;
     v7[1] = a1;
-    v8 = KeAbPreAcquire((__int64)&ExpWnfProcessesListLock, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)&ExpWnfProcessesListLock, 0LL);
     v9 = _interlockedbittestandset64((volatile signed __int32 *)&ExpWnfProcessesListLock, 0LL);
     v10 = v8;
     if ( v9 )

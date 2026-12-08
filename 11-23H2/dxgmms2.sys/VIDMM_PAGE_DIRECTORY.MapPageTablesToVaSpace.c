@@ -123,15 +123,7 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::MapPageTablesToVaSpace(
     if ( v20 < 0 )
     {
       WdLogSingleEntry1(1LL, 3662LL);
-      DxgkLogInternalTriageEvent(
-        v24,
-        0x40000LL,
-        v25,
-        (__int64)L"Failed to commit virtual addresss for page table",
-        3662LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v24, 0x40000LL, v25);
       return (unsigned int)v20;
     }
 LABEL_6:
@@ -141,14 +133,6 @@ LABEL_6:
     }
   }
   WdLogSingleEntry1(1LL, 3624LL);
-  DxgkLogInternalTriageEvent(
-    v22,
-    0x40000LL,
-    v23,
-    (__int64)L"Failed to allocate virtual addresss for page table",
-    3624LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v22, 0x40000LL, v23);
   return 3221225473LL;
 }

@@ -42,83 +42,82 @@ __int64 __fastcall MiWalkVaRange(unsigned __int64 a1, unsigned __int64 a2, __int
   int v16; // r14d
   unsigned __int64 ProtoPteAddress; // rdi
   unsigned __int64 v18; // rax
-  __int64 v19; // rdx
-  unsigned __int64 v20; // rbx
-  __int64 v21; // rbx
-  unsigned __int64 v22; // r13
-  int v23; // eax
-  int v24; // edi
-  int v25; // ebx
-  unsigned __int64 v26; // rdx
-  int v27; // r13d
+  unsigned __int64 v19; // rbx
+  __int64 v20; // rbx
+  unsigned __int64 v21; // r13
+  int v22; // eax
+  int v23; // edi
+  int v24; // ebx
+  unsigned __int64 v25; // rdx
+  int v26; // r13d
+  __int64 v27; // rdx
   __int64 v28; // rdx
-  __int64 v29; // rdx
-  __int64 v31; // rdi
-  int v32; // r9d
-  unsigned __int64 v33; // rax
-  __int64 v34; // rcx
-  __int64 v35; // rdi
-  __int64 v36; // rdx
-  unsigned __int8 v37; // [rsp+40h] [rbp-C0h] BYREF
-  char v38; // [rsp+41h] [rbp-BFh]
+  __int64 v30; // rdi
+  int v31; // r9d
+  unsigned __int64 v32; // rax
+  __int64 v33; // rcx
+  __int64 v34; // rdi
+  __int64 v35; // rdx
+  unsigned __int8 v36; // [rsp+40h] [rbp-C0h] BYREF
+  char v37; // [rsp+41h] [rbp-BFh]
   int ProtoLeafValid; // [rsp+44h] [rbp-BCh]
-  int v40; // [rsp+48h] [rbp-B8h]
-  unsigned __int64 v41; // [rsp+50h] [rbp-B0h]
-  int v42; // [rsp+58h] [rbp-A8h]
-  int v43; // [rsp+5Ch] [rbp-A4h]
-  __int64 v44; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v45; // [rsp+68h] [rbp-98h]
-  unsigned __int64 *v46; // [rsp+70h] [rbp-90h]
-  unsigned __int64 v47; // [rsp+78h] [rbp-88h]
-  int v48; // [rsp+80h] [rbp-80h] BYREF
-  unsigned __int64 v49; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v50; // [rsp+90h] [rbp-70h] BYREF
+  int v39; // [rsp+48h] [rbp-B8h]
+  unsigned __int64 v40; // [rsp+50h] [rbp-B0h]
+  int v41; // [rsp+58h] [rbp-A8h]
+  int v42; // [rsp+5Ch] [rbp-A4h]
+  __int64 v43; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v44; // [rsp+68h] [rbp-98h]
+  unsigned __int64 *v45; // [rsp+70h] [rbp-90h]
+  unsigned __int64 v46; // [rsp+78h] [rbp-88h]
+  int v47; // [rsp+80h] [rbp-80h] BYREF
+  unsigned __int64 v48; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v49; // [rsp+90h] [rbp-70h] BYREF
   _KPROCESS *Process; // [rsp+98h] [rbp-68h]
-  _QWORD v52[24]; // [rsp+A0h] [rbp-60h] BYREF
+  _QWORD v51[24]; // [rsp+A0h] [rbp-60h] BYREF
 
-  v45 = a3;
+  v44 = a3;
   v5 = a3;
+  v48 = 0LL;
+  v47 = 0;
   v49 = 0LL;
-  v48 = 0;
-  v50 = 0LL;
-  v42 = a4;
-  memset(v52, 0, 0xB8uLL);
+  v41 = a4;
+  memset(v51, 0, 0xB8uLL);
   ProtoLeafValid = 0;
   v8 = 0;
-  v41 = 0LL;
+  v40 = 0LL;
   v9 = 0LL;
-  v37 = 17;
+  v36 = 17;
   v10 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  LODWORD(v52[0]) = 1;
-  WORD2(v52[0]) = 0;
+  LODWORD(v51[0]) = 1;
+  WORD2(v51[0]) = 0;
   v11 = 0LL;
-  v52[2] = 0LL;
-  LODWORD(v52[1]) = 20;
-  v52[3] = 0LL;
-  v47 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+  v51[2] = 0LL;
+  LODWORD(v51[1]) = 20;
+  v51[3] = 0LL;
+  v46 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   Process = KeGetCurrentThread()->ApcState.Process;
   v12 = (__int64)&Process[1].ActiveProcessors.StaticBitmap[26];
-  v46 = &Process[1].ActiveProcessors.StaticBitmap[26];
+  v45 = &Process[1].ActiveProcessors.StaticBitmap[26];
   v13 = MiLockWorkingSetShared((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
-  v38 = v13;
-  v14 = v47;
-  if ( v10 <= v47 )
+  v37 = v13;
+  v14 = v46;
+  if ( v10 <= v46 )
   {
     while ( 1 )
     {
-      NextPageTable = MiGetNextPageTable(v10, v14, (__int64)v52, v13, 0, &v48);
+      NextPageTable = MiGetNextPageTable(v10, v14, (__int64)v51, v13, 0, &v47);
       v16 = 1;
       if ( NextPageTable != v10 )
       {
         if ( (*(_DWORD *)(v5 + 48) & 0x200000) != 0
           || !*(_QWORD *)(v5 + 80)
-          || !MiGetProtoPteAddress(v5, (unsigned __int64)((__int64)(v10 << 25) >> 16) >> 12, 0, &v44) )
+          || !MiGetProtoPteAddress(v5, (unsigned __int64)((__int64)(v10 << 25) >> 16) >> 12, 0, &v43) )
         {
           v8 = -1073740748;
           ProtoLeafValid = -1073740748;
           if ( !NextPageTable )
           {
-            v12 = (__int64)v46;
+            v12 = (__int64)v45;
             goto LABEL_28;
           }
           v10 = NextPageTable;
@@ -136,47 +135,47 @@ LABEL_5:
       while ( 1 )
       {
         ProtoPteAddress = 0LL;
-        v43 = 0;
-        v40 = 0;
+        v42 = 0;
+        v39 = 0;
         if ( !v16 )
         {
           break;
         }
         v18 = MI_READ_PTE_LOCK_FREE(v10);
-        v20 = v18;
+        v19 = v18;
         if ( !v18 )
         {
           break;
         }
         if ( (v18 & 1) != 0 || (v18 & 0x400) == 0 )
         {
-          v21 = v45;
+          v20 = v44;
           goto LABEL_9;
         }
-        if ( v42 == 2 && MI_PROTO_FORMAT_COMBINED(v18, v19) )
+        if ( v41 == 2 && MI_PROTO_FORMAT_COMBINED(v18) )
         {
-          v31 = v20;
-          if ( qword_140C65C00 && (v20 & 0x10) == 0 )
+          v30 = v19;
+          if ( qword_140C65C00 && (v19 & 0x10) == 0 )
           {
-            v31 = v20 & ~qword_140C65C00;
+            v30 = v19 & ~qword_140C65C00;
           }
-          ProtoPteAddress = v31 >> 16;
+          ProtoPteAddress = v30 >> 16;
           goto LABEL_52;
         }
-        if ( MI_PROTO_FORMAT_COMBINED(v20, v19) )
+        if ( MI_PROTO_FORMAT_COMBINED(v19) )
         {
-          if ( v32 == 1 )
+          if ( v31 == 1 )
           {
             goto LABEL_64;
           }
           if ( v9 )
           {
-            MiUnlockProtoPoolPage(v9, v37);
+            MiUnlockProtoPoolPage(v9, v36);
             v9 = 0LL;
-            v41 = 0LL;
+            v40 = 0LL;
           }
-          MiFlushTbList(v52);
-          ProtoLeafValid = MiMakeProtoLeafValid(v10, 24LL, v38);
+          MiFlushTbList(v51);
+          ProtoLeafValid = MiMakeProtoLeafValid(v10, 24LL, v37);
           if ( ProtoLeafValid < 0 )
           {
 LABEL_64:
@@ -189,48 +188,48 @@ LABEL_64:
           v8 = ProtoLeafValid;
           goto LABEL_83;
         }
-        v33 = ((__int64)(v10 << 25) >> 16) & 0xFFFFFFFFFFFFF000uLL;
-        if ( (v33 == 2147352576 || v33 == qword_140C65AF8 && qword_140C65AF8)
+        v32 = ((__int64)(v10 << 25) >> 16) & 0xFFFFFFFFFFFFF000uLL;
+        if ( (v32 == 2147352576 || v32 == qword_140C65AF8 && qword_140C65AF8)
           && (HIDWORD(Process[2].Header.WaitListHead.Flink) & 1) == 0 )
         {
           goto LABEL_82;
         }
-        if ( (*(_DWORD *)(v45 + 48) & 0x200000) == 0 && *(_QWORD *)(v45 + 80) )
+        if ( (*(_DWORD *)(v44 + 48) & 0x200000) == 0 && *(_QWORD *)(v44 + 80) )
         {
-          ProtoPteAddress = MiGetProtoPteAddress(v45, (unsigned __int64)((__int64)(v10 << 25) >> 16) >> 12, 0, &v44);
-          if ( MiIsPrototypePteVadLookup(v20) )
+          ProtoPteAddress = MiGetProtoPteAddress(v44, (unsigned __int64)((__int64)(v10 << 25) >> 16) >> 12, 0, &v43);
+          if ( MiIsPrototypePteVadLookup(v19) )
           {
             goto LABEL_52;
           }
-          v34 = v20;
-          if ( qword_140C65C00 && (v20 & 0x10) == 0 )
+          v33 = v19;
+          if ( qword_140C65C00 && (v19 & 0x10) == 0 )
           {
-            v34 = v20 & ~qword_140C65C00;
+            v33 = v19 & ~qword_140C65C00;
           }
-          if ( ProtoPteAddress == v34 >> 16 )
+          if ( ProtoPteAddress == v33 >> 16 )
           {
             goto LABEL_52;
           }
-          v32 = v42;
+          v31 = v41;
         }
-        v35 = v20;
-        if ( qword_140C65C00 && (v20 & 0x10) == 0 )
+        v34 = v19;
+        if ( qword_140C65C00 && (v19 & 0x10) == 0 )
         {
-          v35 = v20 & ~qword_140C65C00;
+          v34 = v19 & ~qword_140C65C00;
         }
-        ProtoPteAddress = v35 >> 16;
-        if ( v32 != 2 )
+        ProtoPteAddress = v34 >> 16;
+        if ( v31 != 2 )
         {
 LABEL_82:
           v8 = -1073740748;
           ProtoLeafValid = -1073740748;
 LABEL_83:
-          v27 = v40;
+          v26 = v39;
           v10 += 8LL;
           goto LABEL_17;
         }
 LABEL_52:
-        v21 = v45;
+        v20 = v44;
         if ( ProtoPteAddress )
         {
           goto LABEL_53;
@@ -238,108 +237,108 @@ LABEL_52:
 LABEL_9:
         if ( v9 )
         {
-          MiUnlockProtoPoolPage(v9, v37);
+          MiUnlockProtoPoolPage(v9, v36);
           v9 = 0LL;
-          v22 = 0LL;
-          v41 = 0LL;
+          v21 = 0LL;
+          v40 = 0LL;
         }
         else
         {
-          v22 = v41;
+          v21 = v40;
         }
 LABEL_11:
-        v23 = MiActOnPte(v21, v16, v10, (__int64 *)ProtoPteAddress, v42, a5, &v50, (__int64 *)&v49);
-        if ( v23 )
+        v22 = MiActOnPte(v20, v16, v10, (__int64 *)ProtoPteAddress, v41, a5, &v49, (__int64 *)&v48);
+        if ( v22 )
         {
-          if ( v23 == 274 )
+          if ( v22 == 274 )
           {
-            v24 = 1;
-            MiInsertTbFlushEntry((__int64)v52, (__int64)(v10 << 25) >> 16, 1LL, 0);
-            MiFlushTbList(v52);
-            v40 = MiCopyOnWrite((__int64)(v10 << 25) >> 16, v10, 0xFFFFFFFFFFFFFFFFuLL, 0);
+            v23 = 1;
+            MiInsertTbFlushEntry((__int64)v51, (__int64)(v10 << 25) >> 16, 1LL, 0);
+            MiFlushTbList(v51);
+            v39 = MiCopyOnWrite((__int64)(v10 << 25) >> 16, v10, 0xFFFFFFFFFFFFFFFFuLL, 0);
             v10 -= 8LL;
             goto LABEL_13;
           }
-          if ( v23 != -1073741791 )
+          if ( v22 != -1073741791 )
           {
-            v24 = v43;
-            v25 = v23;
-            ProtoLeafValid = v23;
+            v23 = v42;
+            v24 = v22;
+            ProtoLeafValid = v22;
             goto LABEL_14;
           }
-          MiInsertTbFlushEntry((__int64)v52, (__int64)(v10 << 25) >> 16, 1LL, 0);
+          MiInsertTbFlushEntry((__int64)v51, (__int64)(v10 << 25) >> 16, 1LL, 0);
         }
-        v24 = v43;
+        v23 = v42;
 LABEL_13:
-        v25 = ProtoLeafValid;
+        v24 = ProtoLeafValid;
 LABEL_14:
-        v26 = v49;
-        if ( v49 )
+        v25 = v48;
+        if ( v48 )
         {
           if ( v9 )
           {
-            MiUnlockProtoPoolPage(v9, v37);
-            v26 = v49;
+            MiUnlockProtoPoolPage(v9, v36);
+            v25 = v48;
             v9 = 0LL;
-            v22 = 0LL;
-            v41 = 0LL;
+            v21 = 0LL;
+            v40 = 0LL;
           }
-          MiReleasePageFileInfo(v50, v26, 1);
+          MiReleasePageFileInfo(v49, v25, 1);
         }
         v10 += 8LL;
-        if ( v24 )
+        if ( v23 )
         {
-          v27 = v40;
+          v26 = v39;
           goto LABEL_96;
         }
-        v41 = v22;
-        v27 = v40;
-        ProtoLeafValid = v25;
-        v8 = v25;
-        if ( v40 < 0 )
+        v40 = v21;
+        v26 = v39;
+        ProtoLeafValid = v24;
+        v8 = v24;
+        if ( v39 < 0 )
         {
           goto LABEL_21;
         }
 LABEL_17:
-        if ( v10 > v47
+        if ( v10 > v46
           || (v10 & 0xFFF) == 0
-          || (v10 & 0x78) == 0 && MiWorkingSetIsContended((__int64)v46)
+          || (v10 & 0x78) == 0 && MiWorkingSetIsContended((__int64)v45)
           || KeShouldYieldProcessor() )
         {
           goto LABEL_21;
         }
       }
-      v21 = v45;
-      if ( (*(_DWORD *)(v45 + 48) & 0x200000) != 0 || !*(_QWORD *)(v45 + 80) )
+      v20 = v44;
+      if ( (*(_DWORD *)(v44 + 48) & 0x200000) != 0 || !*(_QWORD *)(v44 + 80) )
       {
         goto LABEL_9;
       }
-      ProtoPteAddress = MiGetProtoPteAddress(v45, (unsigned __int64)((__int64)(v10 << 25) >> 16) >> 12, 0, &v44);
+      ProtoPteAddress = MiGetProtoPteAddress(v44, (unsigned __int64)((__int64)(v10 << 25) >> 16) >> 12, 0, &v43);
       if ( !ProtoPteAddress )
       {
         if ( !v16 )
         {
-          v27 = v40;
+          v26 = v39;
 LABEL_96:
           v8 = ProtoLeafValid;
 LABEL_21:
           if ( v9 )
           {
-            MiUnlockProtoPoolPage(v9, v37);
+            MiUnlockProtoPoolPage(v9, v36);
             v9 = 0LL;
-            v41 = 0LL;
+            v40 = 0LL;
           }
-          MiFlushTbList(v52);
-          v12 = (__int64)v46;
+          MiFlushTbList(v51);
+          v12 = (__int64)v45;
           if ( v11 )
           {
-            MiUnlockPageTableInternal((__int64)v46, v11);
+            MiUnlockPageTableInternal((__int64)v45, v11);
             v11 = 0LL;
           }
-          v13 = v38;
-          LOBYTE(v28) = v38;
-          MiUnlockWorkingSetShared(v12, v28);
-          if ( v27 == -1073740748 )
+          v13 = v37;
+          LOBYTE(v27) = v37;
+          MiUnlockWorkingSetShared(v12, v27);
+          if ( v26 == -1073740748 )
           {
             MiCopyOnWriteCheckConditions(v12, -1073740748);
           }
@@ -348,49 +347,49 @@ LABEL_21:
         goto LABEL_9;
       }
 LABEL_53:
-      v22 = v41;
-      if ( ((ProtoPteAddress ^ v41) & 0xFFFFFFFFFFFFF000uLL) == 0 )
+      v21 = v40;
+      if ( ((ProtoPteAddress ^ v40) & 0xFFFFFFFFFFFFF000uLL) == 0 )
       {
         goto LABEL_11;
       }
       if ( v9 )
       {
-        MiUnlockProtoPoolPage(v9, v37);
-        v41 = 0LL;
+        MiUnlockProtoPoolPage(v9, v36);
+        v40 = 0LL;
       }
-      v9 = MiLockProtoPoolPage(ProtoPteAddress, &v37);
+      v9 = MiLockProtoPoolPage(ProtoPteAddress, &v36);
       if ( v9 )
       {
-        v22 = ProtoPteAddress;
-        v41 = ProtoPteAddress;
+        v21 = ProtoPteAddress;
+        v40 = ProtoPteAddress;
         goto LABEL_11;
       }
-      MiFlushTbList(v52);
-      v12 = (__int64)v46;
+      MiFlushTbList(v51);
+      v12 = (__int64)v45;
       if ( v11 )
       {
-        MiUnlockPageTableInternal((__int64)v46, v11);
+        MiUnlockPageTableInternal((__int64)v45, v11);
         v11 = 0LL;
       }
-      v13 = v38;
-      LOBYTE(v36) = v38;
-      MiUnlockWorkingSetShared(v12, v36);
+      v13 = v37;
+      LOBYTE(v35) = v37;
+      MiUnlockWorkingSetShared(v12, v35);
       MmAccessFault(2uLL, ProtoPteAddress);
       v8 = ProtoLeafValid;
 LABEL_27:
       MiLockWorkingSetShared(v12);
-      v14 = v47;
-      v5 = v45;
-      if ( v10 > v47 )
+      v14 = v46;
+      v5 = v44;
+      if ( v10 > v46 )
       {
 LABEL_28:
-        v13 = v38;
+        v13 = v37;
         break;
       }
     }
   }
-  MiFlushTbList(v52);
-  LOBYTE(v29) = v13;
-  MiUnlockWorkingSetShared(v12, v29);
+  MiFlushTbList(v51);
+  LOBYTE(v28) = v13;
+  MiUnlockWorkingSetShared(v12, v28);
   return v8;
 }

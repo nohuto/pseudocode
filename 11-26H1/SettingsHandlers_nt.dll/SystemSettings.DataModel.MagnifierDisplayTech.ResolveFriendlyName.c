@@ -47,7 +47,7 @@ __int64 __fastcall SystemSettings::DataModel::MagnifierDisplayTech::ResolveFrien
         if ( v15 )
         {
           memset_0(v16, 0, sizeof(v16));
-          v6 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v14, *(unsigned __int16 *)(a2 + 30));
+          v6 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v14);
           StringCchPrintfW(v16, 0x20uLL, (size_t *)L"%s %04X", v6, v7);
           std::wstring::wstring(a1, (__int64)v16);
           std::wstring::_Tidy_deallocate((__int64)v14);

@@ -12,25 +12,21 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-void __fastcall cereal::JSONOutputArchive::~JSONOutputArchive(cereal::JSONOutputArchive *this, __int64 a2)
+void __fastcall cereal::JSONOutputArchive::~JSONOutputArchive(cereal::JSONOutputArchive *this)
 {
-  unsigned __int64 v3; // r9
-  __int64 v4; // r8
-  __int64 v5; // rax
+  unsigned __int64 v2; // r9
+  __int64 v3; // r8
+  __int64 v4; // rax
 
   *(_QWORD *)this = &cereal::JSONOutputArchive::`vftable';
-  v3 = (unsigned __int64)(*((_QWORD *)this + 61) + *((_QWORD *)this + 60) - 1LL) >> 2;
-  v4 = (*((_DWORD *)this + 122) + *((_DWORD *)this + 120) - 1) & 3;
-  v5 = *((_QWORD *)this + 58);
-  if ( *(_DWORD *)(*(_QWORD *)(v5 + 8 * (v3 & (*((_QWORD *)this + 59) - 1LL))) + 4 * v4) == 1 )
+  v2 = (unsigned __int64)(*((_QWORD *)this + 61) + *((_QWORD *)this + 60) - 1LL) >> 2;
+  v3 = (*((_DWORD *)this + 122) + *((_DWORD *)this + 120) - 1) & 3;
+  v4 = *((_QWORD *)this + 58);
+  if ( *(_DWORD *)(*(_QWORD *)(v4 + 8 * (v2 & (*((_QWORD *)this + 59) - 1LL))) + 4 * v3) == 1 )
   {
-    tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::EndObject(
-      (__int64)this + 328,
-      a2,
-      v4,
-      v3);
+    tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::EndObject((__int64)this + 328);
   }
-  else if ( *(_DWORD *)(*(_QWORD *)(v5 + 8 * (v3 & (*((_QWORD *)this + 59) - 1LL))) + 4 * v4) == 3 )
+  else if ( *(_DWORD *)(*(_QWORD *)(v4 + 8 * (v2 & (*((_QWORD *)this + 59) - 1LL))) + 4 * v3) == 3 )
   {
     tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::EndArray((__int64)this + 328);
   }

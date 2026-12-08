@@ -55,7 +55,7 @@ __int64 __fastcall MiQuerySpecialPurposeMemoryInformation(__int64 a1, volatile v
     }
     --CurrentThread->SpecialApcDisable;
     v10 = (signed __int64 *)(v4 + 17672);
-    v11 = KeAbPreAcquire(v4 + 17672, 0LL, 0LL);
+    v11 = KeAbPreAcquire(v4 + 17672, 0LL);
     if ( _InterlockedCompareExchange64(v10, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v10, 0, v11, (__int64)v10);

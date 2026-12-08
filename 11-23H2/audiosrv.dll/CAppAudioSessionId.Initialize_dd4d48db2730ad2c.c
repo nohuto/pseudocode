@@ -81,7 +81,7 @@ LABEL_12:
   ATL::CSimpleStringT<unsigned short,0>::SetString((const void **)this, v13, (unsigned int)v11);
 LABEL_7:
   *(_DWORD *)this[2].Data4 = a4;
-  v8 = CAppAudioSessionId::CalculateStaticId(this, (__int64)a2);
+  v8 = CAppAudioSessionId::CalculateStaticId(this);
   if ( v8 < 0 )
   {
 LABEL_20:

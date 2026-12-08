@@ -60,8 +60,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<LaunchSettingsPage
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLExecuteCommandBase>>::CanCastTo(
                     v11 + 8,
-                    v7,
-                    (__int64)a1);
+                    v7);
       if ( CanCastTo < 0 )
       {
         goto LABEL_9;

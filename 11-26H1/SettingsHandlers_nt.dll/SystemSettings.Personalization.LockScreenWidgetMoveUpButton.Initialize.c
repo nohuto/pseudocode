@@ -32,7 +32,7 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetMoveUpButton
   try
   {
     v4 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId((__int64)a2, v11);
-    v12[0] = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v4, v4);
+    v12[0] = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v4);
     v12[1] = *(_QWORD *)(v5 + 16);
     winrt::hstring::operator=(this + 31, (__int64)v12);
     std::wstring::_Tidy_deallocate((__int64)v11);

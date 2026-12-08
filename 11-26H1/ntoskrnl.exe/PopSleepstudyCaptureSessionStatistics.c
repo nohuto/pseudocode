@@ -33,26 +33,25 @@ struct _KTHREAD *__fastcall PopSleepstudyCaptureSessionStatistics(
   __int64 v15; // r13
   __int64 *v16; // r9
   unsigned __int64 v17; // rbx
-  unsigned __int128 v18; // rax
-  unsigned __int64 v19; // r15
+  unsigned __int64 v18; // r15
   int IsEnabledDeviceUsageNoInline; // eax
-  unsigned __int64 v21; // rdx
-  unsigned __int64 v22; // rcx
-  __int64 v23; // rax
-  __int64 v24; // rcx
-  int v25; // eax
-  __int64 *v26; // rbx
-  int v28; // [rsp+60h] [rbp+8h] BYREF
-  int v29; // [rsp+64h] [rbp+Ch]
-  __int64 v30; // [rsp+68h] [rbp+10h]
-  __int64 v31; // [rsp+78h] [rbp+20h]
+  unsigned __int64 v20; // rdx
+  unsigned __int64 v21; // rcx
+  __int64 v22; // rax
+  __int64 v23; // rcx
+  int v24; // eax
+  __int64 *v25; // rbx
+  int v27; // [rsp+60h] [rbp+8h] BYREF
+  int v28; // [rsp+64h] [rbp+Ch]
+  __int64 v29; // [rsp+68h] [rbp+10h]
+  __int64 v30; // [rsp+78h] [rbp+20h]
 
-  v31 = a4;
-  v29 = HIDWORD(a1);
+  v30 = a4;
+  v28 = HIDWORD(a1);
   v5 = a5;
   PopWdiCurrentScenario = (__int64)a2;
   PopWdiCurrentScenarioInstanceId = a3;
-  v28 = 0;
+  v27 = 0;
   v8 = a4;
   memset_0(a5, 0, 0x1F0uLL);
   v12 = *a2 - *(_QWORD *)&GUID_SPM_DEFAULT.Data1;
@@ -78,29 +77,26 @@ struct _KTHREAD *__fastcall PopSleepstudyCaptureSessionStatistics(
     {
       v17 = 15LL * (((_BYTE)dword_140F10068 - (_BYTE)v14) & 7);
       v5[388] = BYTE2(v16[v17 + 33]);
-      v18 = (unsigned __int64)(v16[v17 + 29] - v16[v17 + 28]) * (unsigned __int128)0xCCCCCCCCCCCCCCCDuLL;
-      v19 = (v16[v17 + 29] - v16[v17 + 28]) / 0xAuLL;
-      v30 = v16[v17 + 39] - v16[v17 + 37];
-      IsEnabledDeviceUsageNoInline = Feature_Servicing_SWDripsDiagnostics__private_IsEnabledDeviceUsageNoInline(
-                                       v30,
-                                       *((_QWORD *)&v18 + 1));
-      v21 = PopSleepstudySessionContext[v17 + 38];
-      v22 = PopSleepstudySessionContext[v17 + 36];
+      v18 = (v16[v17 + 29] - v16[v17 + 28]) / 0xAuLL;
+      v29 = v16[v17 + 39] - v16[v17 + 37];
+      IsEnabledDeviceUsageNoInline = Feature_Servicing_SWDripsDiagnostics__private_IsEnabledDeviceUsageNoInline();
+      v20 = PopSleepstudySessionContext[v17 + 38];
+      v21 = PopSleepstudySessionContext[v17 + 36];
       if ( IsEnabledDeviceUsageNoInline )
       {
-        v23 = PopCalculateTotalHwDripsResidencyV1(v22, v21, v19, &v28);
+        v22 = PopCalculateTotalHwDripsResidencyV1(v21, v20, v18, &v27);
         v16 = PopSleepstudySessionContext;
       }
       else
       {
-        v23 = PopCalculateTotalHwDripsResidencyV0(v22, v21, v19);
+        v22 = PopCalculateTotalHwDripsResidencyV0(v21, v20, v18);
       }
-      v24 = v23;
-      v25 = v16[v17 + 26];
-      if ( v25 == 2 )
+      v23 = v22;
+      v24 = v16[v17 + 26];
+      if ( v24 == 2 )
       {
         v5[288] = 1;
-        *((_QWORD *)v5 + 40) = v19;
+        *((_QWORD *)v5 + 40) = v18;
         v15 = (__int64)&v16[v17 + 26];
         *((_DWORD *)v5 + 82) = v16[v17 + 31];
         *((_DWORD *)v5 + 84) = v16[v17 + 32];
@@ -108,12 +104,12 @@ struct _KTHREAD *__fastcall PopSleepstudyCaptureSessionStatistics(
         *((_DWORD *)v5 + 85) = HIDWORD(v16[v17 + 32]);
         *((_DWORD *)v5 + 110) = HIDWORD(v16[v17 + 34]);
         *((_DWORD *)v5 + 111) = v16[v17 + 35];
-        *((_QWORD *)v5 + 52) = v30;
-        *((_QWORD *)v5 + 53) = v24;
+        *((_QWORD *)v5 + 52) = v29;
+        *((_QWORD *)v5 + 53) = v23;
       }
-      else if ( v25 == 1 )
+      else if ( v24 == 1 )
       {
-        *((_QWORD *)v5 + 37) = v19;
+        *((_QWORD *)v5 + 37) = v18;
         v13 = (__int64)&v16[v17 + 26];
         *((_DWORD *)v5 + 76) = v16[v17 + 31];
         *((_DWORD *)v5 + 78) = v16[v17 + 32];
@@ -121,19 +117,19 @@ struct _KTHREAD *__fastcall PopSleepstudyCaptureSessionStatistics(
         *((_DWORD *)v5 + 79) = HIDWORD(v16[v17 + 32]);
         *((_DWORD *)v5 + 108) = HIDWORD(v16[v17 + 34]);
         *((_DWORD *)v5 + 109) = v16[v17 + 35];
-        *((_QWORD *)v5 + 50) = v30;
-        *((_QWORD *)v5 + 51) = v24;
+        *((_QWORD *)v5 + 50) = v29;
+        *((_QWORD *)v5 + 51) = v23;
         break;
       }
       ++v14;
     }
-    v26 = &v16[15 * (unsigned int)dword_140F10068];
-    SshSessionManagerTraceCsExitReason(v13, v15, (__int64)(v26 + 26));
-    if ( *((_DWORD *)v26 + 52) == 3 && *((_QWORD *)&xmmword_140E67BF0 + 1) )
+    v25 = &v16[15 * (unsigned int)dword_140F10068];
+    SshSessionManagerTraceCsExitReason(v13, v15, (__int64)(v25 + 26));
+    if ( *((_DWORD *)v25 + 52) == 3 && *((_QWORD *)&xmmword_140E67BF0 + 1) )
     {
       guard_dispatch_icall_no_overrides(1LL);
     }
-    v8 = v31;
+    v8 = v30;
   }
   PopReleaseRwLock((signed __int64 *)&PopSleepstudySessionLock);
   PopCaptureSleepStudyStatistics(a2, a3, v8, (__int64)v5);

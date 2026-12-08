@@ -16,7 +16,7 @@ _BOOL8 MiBuildSystemDataViews()
   __int64 *v3; // rcx
 
   v0 = qword_140E38038;
-  if ( !(unsigned int)MiInitializeDynamicRegion(17, qword_140E38030, qword_140E38038) )
+  if ( !(unsigned int)MiInitializeDynamicRegion(17) )
   {
     return 0LL;
   }

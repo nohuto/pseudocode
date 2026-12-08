@@ -12,10 +12,9 @@
 
 __int64 __fastcall HalpInitializeCmc(int a1, _DWORD *a2)
 {
-  __int64 v4; // rcx
-  __int64 v5; // [rsp+40h] [rbp+18h]
+  __int64 v4; // [rsp+40h] [rbp+18h]
 
-  HIDWORD(v5) = 0;
+  HIDWORD(v4) = 0;
   if ( a1 )
   {
     if ( a1 == 1 )
@@ -28,15 +27,15 @@ __int64 __fastcall HalpInitializeCmc(int a1, _DWORD *a2)
         _InterlockedIncrement(&HalpCmciRevertToPolledMode);
       }
       HalpCmcInitializePolling((__int64)a2);
-      HalpCmcStartPolling(v4);
+      HalpCmcStartPolling();
     }
     else
     {
-      LODWORD(v5) = KeGetPcr()->Prcb.Number;
+      LODWORD(v4) = KeGetPcr()->Prcb.Number;
       if ( HalpIsCmciImplemented() )
       {
-        HalpCmciInitializeErrorPacket((__int64)a2, v5);
-        HalpCmciInitProcessor((__int64)a2, v5);
+        HalpCmciInitializeErrorPacket((__int64)a2, v4);
+        HalpCmciInitProcessor((__int64)a2, v4);
       }
     }
   }

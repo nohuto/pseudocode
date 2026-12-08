@@ -31,7 +31,7 @@ __int64 __fastcall PopNetResiliencyPhaseStateChanged(char a1)
   else
   {
     PopNetResiliencyEngaged = 0;
-    KeCancelTimer2((__int64)&PopNetEvaluationTimer, 0LL);
+    KeCancelTimer2((__int64)&PopNetEvaluationTimer);
     _InterlockedExchange(&PopNetGracePeriodState, 0);
     PopQueueWorkItem((__int64)&unk_140F0D6C8, DelayedWorkQueue);
   }

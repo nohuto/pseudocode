@@ -12,18 +12,13 @@ void __fastcall SystemSettings::NotificationsDataModel::CTrayIconList::DoGetValu
 {
   wil::details::runtime_init_wrapper *v2; // rcx
   int v3; // ebx
-  __int64 v4; // rdx
-  __int64 v5; // r8
 
   v3 = RoInitialize(1LL);
   if ( v3 >= 0
     && (int)SystemSettings::DataModel::CSingletonHelper<int>::GetInitResultWait((__int64)&SystemSettings::NotificationsDataModel::g_TraySettingsSingleton) >= 0 )
   {
     CoIncrementMTAUsage(this + 38);
-    SystemSettings::NotificationsDataModel::CTrayIconListHelper::EnumerateTrayItems(
-      (SystemSettings::NotificationsDataModel::CTrayIconListHelper *)(this + 39),
-      v4,
-      v5);
+    SystemSettings::NotificationsDataModel::CTrayIconListHelper::EnumerateTrayItems((SystemSettings::NotificationsDataModel::CTrayIconListHelper *)(this + 39));
   }
   if ( v3 >= 0 )
   {

@@ -300,7 +300,7 @@ LABEL_81:
           *(_QWORD *)v33 = v42;
           if ( v43 )
           {
-            MiWritePteShadow(v33, v42);
+            MiWritePteShadow(v33);
           }
           if ( HIDWORD(v66[1]) )
           {

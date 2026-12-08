@@ -8,9 +8,8 @@
  *     ?PtiCurrentShared@@YAPEAUtagTHREADINFO@@XZ
  */
 
-__int64 __fastcall ClientImmLoadLayout(__int64 a1, __int64 a2)
+__int64 __fastcall ClientImmLoadLayout(__int64 a1, _OWORD *a2)
 {
-  _OWORD *v2; // rdi
   int v3; // ebx
   __int64 *v4; // rcx
   unsigned int v5; // ebx
@@ -26,11 +25,10 @@ __int64 __fastcall ClientImmLoadLayout(__int64 a1, __int64 a2)
   int v16; // [rsp+1D0h] [rbp+18h] BYREF
   unsigned __int64 v17; // [rsp+1D8h] [rbp+20h] BYREF
 
-  v2 = (_OWORD *)a2;
   v17 = 0LL;
   v16 = 0;
   v13[0] = a1;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v15, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v15);
   EtwTraceBeginCallback(92LL);
   v3 = KeUserModeCallback(92LL, (__int64)v13, 8LL, (__int64)&v17, (__int64)&v16);
   EtwTraceEndCallback(92LL);
@@ -49,7 +47,7 @@ __int64 __fastcall ClientImmLoadLayout(__int64 a1, __int64 a2)
       return v5;
     }
     v6 = *((_QWORD *)PtiCurrentShared() + 65);
-    if ( !v6 || (*(_DWORD *)(v6 + 84) & 1) == 0 || *(_OWORD **)(v6 + 96) != v2 )
+    if ( !v6 || (*(_DWORD *)(v6 + 84) & 1) == 0 || *(_OWORD **)(v6 + 96) != a2 )
     {
       v7 = *(_OWORD **)(v17 + 16);
       if ( v7 + 22 < v7 || (unsigned __int64)(v7 + 22) > MmUserProbeAddress )
@@ -83,25 +81,25 @@ __int64 __fastcall ClientImmLoadLayout(__int64 a1, __int64 a2)
       v11 = v14;
       do
       {
-        *v2 = *v11;
-        v2[1] = v11[1];
-        v2[2] = v11[2];
-        v2[3] = v11[3];
-        v2[4] = v11[4];
-        v2[5] = v11[5];
-        v2[6] = v11[6];
-        v2 += 8;
-        *(v2 - 1) = v11[7];
+        *a2 = *v11;
+        a2[1] = v11[1];
+        a2[2] = v11[2];
+        a2[3] = v11[3];
+        a2[4] = v11[4];
+        a2[5] = v11[5];
+        a2[6] = v11[6];
+        a2 += 8;
+        *(a2 - 1) = v11[7];
         v11 += 8;
         --v9;
       }
       while ( v9 );
-      *v2 = *v11;
-      v2[1] = v11[1];
-      v2[2] = v11[2];
-      v2[3] = v11[3];
-      v2[4] = v11[4];
-      v2[5] = v11[5];
+      *a2 = *v11;
+      a2[1] = v11[1];
+      a2[2] = v11[2];
+      a2[3] = v11[3];
+      a2[4] = v11[4];
+      a2[5] = v11[5];
       return v5;
     }
   }

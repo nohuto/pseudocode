@@ -53,7 +53,7 @@ void __fastcall HalpFlushMapBuffers(__int64 a1, __int64 a2, __int64 a3, unsigned
   v42 = a3;
   v6 = a5;
   v8 = a3;
-  AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1, a2);
+  AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1);
   v12 = v11 & 0xFFF;
   v41 = AdapterCacheAlignment;
   v13 = AdapterCacheAlignment;

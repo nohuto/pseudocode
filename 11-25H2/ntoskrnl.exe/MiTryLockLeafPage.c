@@ -12,9 +12,9 @@
  *     MiLockSpecialPurposeMemoryCachedPage
  */
 
-__int64 __fastcall MiTryLockLeafPage(__int64 *a1, __int64 a2, ULONG_PTR *a3)
+__int64 __fastcall MiTryLockLeafPage(__int64 *a1, char a2, ULONG_PTR *a3)
 {
-  __int64 v4; // r9
+  char v4; // r9
   __int64 *v5; // r8
   unsigned __int64 v6; // r10
   __int64 v7; // rcx
@@ -22,7 +22,7 @@ __int64 __fastcall MiTryLockLeafPage(__int64 *a1, __int64 a2, ULONG_PTR *a3)
   unsigned __int64 v9; // rax
   ULONG_PTR v10; // rbx
 
-  v4 = (unsigned int)a2;
+  v4 = a2;
   v5 = a1;
   v6 = 0x7FFFFFFFFFFFFFFFLL;
   *a3 = 0LL;
@@ -40,7 +40,7 @@ __int64 __fastcall MiTryLockLeafPage(__int64 *a1, __int64 a2, ULONG_PTR *a3)
       {
         return 3221226548LL;
       }
-      if ( MiInvalidPteConforms(v7, a2, v5, v4) )
+      if ( MiInvalidPteConforms(v7) )
       {
         v8 = v7;
         if ( qword_140E2DE00 )
@@ -55,20 +55,14 @@ __int64 __fastcall MiTryLockLeafPage(__int64 *a1, __int64 a2, ULONG_PTR *a3)
           }
         }
 LABEL_8:
-        a2 = 0xFFFFFFFFFFLL;
         v9 = (v8 >> 12) & 0xFFFFFFFFFFLL;
-        if ( v9 <= qword_140E2DE60 )
+        if ( v9 <= qword_140E2DE60 && ((*(_QWORD *)(48 * v9 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
         {
-          a2 = 6 * v9;
-          if ( ((*(_QWORD *)(48 * v9 - 0x21FFFFFFFFD8LL) >> 54) & 1) != 0 )
-          {
-            break;
-          }
+          break;
         }
       }
     }
     v10 = 48 * v9 - 0x220000000000LL;
-    a2 = v4 & 1;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
     {
       return 3221225557LL;
@@ -87,7 +81,7 @@ LABEL_13:
   }
   if ( (v4 & 2) != 0 )
   {
-    MiLockSpecialPurposeMemoryCachedPage(v10, a2 | 2);
+    MiLockSpecialPurposeMemoryCachedPage(v10, v4 & 1 | 2);
     goto LABEL_13;
   }
   _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), v6);

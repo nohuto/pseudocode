@@ -35,8 +35,8 @@ __int64 __fastcall bCvtPts1(__int64 a1, __int64 a2, __int64 a3)
   double v27; // xmm1_8
   double v28; // xmm0_8
   unsigned int v29; // r8d
-  double v30; // xmm3_8
-  float v31; // xmm1_4
+  float v30; // xmm2_4
+  double v31; // xmm3_8
   double v32; // xmm0_8
   unsigned int v33; // r8d
   _DWORD *v34; // rbx
@@ -123,13 +123,13 @@ __int64 __fastcall bCvtPts1(__int64 a1, __int64 a2, __int64 a3)
         {
           for ( ; v4; --v4 )
           {
-            *(_QWORD *)&v30 = COERCE_UNSIGNED_INT((float)v5[1]);
-            v31 = (float)*v5;
+            v30 = (float)*v5;
+            *(_QWORD *)&v31 = COERCE_UNSIGNED_INT((float)v5[1]);
             HIDWORD(v32) = 0;
-            *(float *)&v32 = (float)(*(float *)&v30 * *(float *)(a1 + 8)) + (float)(v31 * *(float *)a1);
+            *(float *)&v32 = (float)(*(float *)&v31 * *(float *)(a1 + 8)) + (float)(v30 * *(float *)a1);
             bFToL(v32, &v39, 6u);
-            *(float *)&v30 = (float)(*(float *)&v30 * *(float *)(a1 + 12)) + (float)(v31 * *(float *)(a1 + 4));
-            bFToL(v30, &v40, v33);
+            *(float *)&v31 = (float)(*(float *)&v31 * *(float *)(a1 + 12)) + (float)(v30 * *(float *)(a1 + 4));
+            bFToL(v31, &v40, v33);
             *v5 = (((*(_DWORD *)(a1 + 24) + v39) >> 3) + 1) >> 1;
             v5[1] = (((v40 + *(_DWORD *)(a1 + 28)) >> 3) + 1) >> 1;
             v5 += 2;

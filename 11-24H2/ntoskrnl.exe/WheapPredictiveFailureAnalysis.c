@@ -81,7 +81,7 @@ void __fastcall WheapPredictiveFailureAnalysis(__int64 a1)
               {
                 CurrentThread = KeGetCurrentThread();
                 --CurrentThread->KernelApcDisable;
-                v13 = KeAbPreAcquire((__int64)&WheapPfaLock, 0LL, 0LL);
+                v13 = KeAbPreAcquire((__int64)&WheapPfaLock, 0LL);
                 v15 = _interlockedbittestandset64((volatile signed __int32 *)&WheapPfaLock, 0LL);
                 v16 = v13;
                 if ( v15 )

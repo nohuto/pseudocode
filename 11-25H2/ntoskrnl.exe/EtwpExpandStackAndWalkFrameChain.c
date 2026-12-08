@@ -46,7 +46,7 @@ __int64 __fastcall EtwpExpandStackAndWalkFrameChain(
   CurrentThread[1].Spare18 = a3;
   v12 = CurrentThread->SameThreadTransientFlags & 1;
   v10 = KeExpandKernelStackAndCalloutInternal(
-          (void (__fastcall *)(unsigned int *))EtwpExpandedStackWalk,
+          (void (__fastcall *)(PVOID))EtwpExpandedStackWalk,
           (ULONG_PTR)BugCheckParameter3,
           0x6000uLL,
           1073741832,

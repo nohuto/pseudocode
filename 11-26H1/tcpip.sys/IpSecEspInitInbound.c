@@ -148,7 +148,7 @@ __int64 __fastcall IpSecEspInitInbound(
   {
     if ( (dword_1402329D8 & 2) != 0 )
     {
-      IpsecReportPacketDropToPktMon(a1, (unsigned int)inited, 50LL, 0, 1, &v31, &v34, 0, 0, 0, -536838143);
+      IpsecReportPacketDropToPktMon(a1, inited, 50, 0, 1, (__int64)&v31, (__int64)&v34, 0, 0, 0, -536838143);
     }
   }
   IPSecFireDiagEvent(v39, 0LL, 0LL, 1, _byteswap_ulong(*a3), inited, a1);

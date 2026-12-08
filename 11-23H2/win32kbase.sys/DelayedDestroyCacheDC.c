@@ -24,7 +24,7 @@ int __fastcall DelayedDestroyCacheDC(int a1)
   __int64 v12; // rax
 
   v2 = 1;
-  GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+  GreLockVisRgn();
   v6 = (char *)gpDispInfo + 24;
   v7 = (__int64 *)*((_QWORD *)gpDispInfo + 3);
   if ( !v7 )
@@ -36,7 +36,7 @@ LABEL_8:
       CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
     }
     *(_DWORD *)(CurrentProcessWin32Process + 12) &= ~0x200u;
-    return GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+    return GreUnlockVisRgn();
   }
   do
   {
@@ -81,5 +81,5 @@ LABEL_4:
   {
     goto LABEL_8;
   }
-  return GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+  return GreUnlockVisRgn();
 }

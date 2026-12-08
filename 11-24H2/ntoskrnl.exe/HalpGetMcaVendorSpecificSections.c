@@ -7,7 +7,7 @@
  *     HalpGetCpuVendor
  */
 
-_BOOL8 __fastcall HalpGetMcaVendorSpecificSections(__int64 a1, __int64 a2)
+_BOOL8 HalpGetMcaVendorSpecificSections()
 {
-  return (unsigned __int8)HalpGetCpuVendor(a1, a2) == 2;
+  return HalpGetCpuVendor() == 2;
 }

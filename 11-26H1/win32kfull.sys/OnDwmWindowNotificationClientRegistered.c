@@ -10,76 +10,70 @@
  *     DwmAsyncWindowNotificationsStateSynced
  */
 
-__int64 __fastcall OnDwmWindowNotificationClientRegistered(int a1, int a2, __int64 a3)
+__int64 __fastcall OnDwmWindowNotificationClientRegistered(__int64 a1, __int64 a2)
 {
-  __int64 v3; // rcx
-  int v4; // edx
-  __int64 v5; // r8
-  int v6; // edx
-  __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // rcx
-  __int64 v10; // rbx
-  __int64 v11; // rdx
-  void *v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
+  __int64 v2; // rcx
+  __int64 v3; // rdx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rcx
+  __int64 v7; // rbx
+  __int64 v8; // rdx
+  void *v9; // rax
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 *i; // rsi
+  __int64 v13; // rdi
+  int v14; // ebx
+  void *v15; // rax
   __int64 v16; // rdi
   int v17; // ebx
-  void *v18; // rax
-  __int64 v19; // rdi
-  int v20; // ebx
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  void *v20; // rax
   __int64 v21; // rdx
-  __int64 v22; // rcx
+  CHECKPOINT *v22; // rax
   void *v23; // rax
-  __int64 v24; // rdx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  CHECKPOINT *v27; // rax
-  __int64 v28; // r8
-  __int64 v29; // r9
-  void *v30; // rax
   __int64 UserSessionState; // rax
 
-  if ( a1 )
+  if ( (_DWORD)a1 )
   {
-    v3 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 20312);
-    *(_DWORD *)(v3 + 48) |= 0x400u;
-    if ( *(_QWORD *)(W32GetUserSessionState(v3, v4, v5) + 20056) )
+    v2 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 20312);
+    *(_DWORD *)(v2 + 48) |= 0x400u;
+    if ( *(_QWORD *)(W32GetUserSessionState(v2, v3) + 20056) )
     {
-      v7 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v8) + 20056);
-      if ( *(_QWORD *)(v7 + 144) )
+      v5 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 20056);
+      if ( *(_QWORD *)(v5 + 144) )
       {
-        v9 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v8) + 20056);
-        v10 = **(_QWORD **)(v9 + 144);
-        v12 = (void *)ReferenceDwmApiPort(v9, v11);
-        DwmAsyncNotifyForegroundChange(v12, v10);
+        v6 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 20056);
+        v7 = **(_QWORD **)(v6 + 144);
+        v9 = (void *)ReferenceDwmApiPort(v6, v8);
+        DwmAsyncNotifyForegroundChange(v9, v7);
       }
     }
-    v14 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v7, v6, v8) + 20312) + 8LL) + 24LL);
-    for ( i = *(__int64 **)(v14 + 112); i; i = (__int64 *)i[11] )
+    v11 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v5, v4) + 20312) + 8LL) + 24LL);
+    for ( i = *(__int64 **)(v11 + 112); i; i = (__int64 *)i[11] )
     {
+      v13 = *i;
+      v14 = *(_DWORD *)(i[5] + 28);
+      v15 = (void *)ReferenceDwmApiPort(v11, v10);
+      DwmAsyncChildStyleChange(v15, v13, -16, v14);
       v16 = *i;
-      v17 = *(_DWORD *)(i[5] + 28);
-      v18 = (void *)ReferenceDwmApiPort(v14, v13);
-      DwmAsyncChildStyleChange(v18, v16, -16, v17);
-      v19 = *i;
-      v20 = *(_DWORD *)(i[5] + 24);
-      v23 = (void *)ReferenceDwmApiPort(v22, v21);
-      DwmAsyncChildStyleChange(v23, v19, -20, v20);
-      v27 = CHECKPOINT::Get((const struct tagWND *)i, v24, v25, v26);
-      if ( v27 )
+      v17 = *(_DWORD *)(i[5] + 24);
+      v20 = (void *)ReferenceDwmApiPort(v19, v18);
+      DwmAsyncChildStyleChange(v20, v16, -20, v17);
+      v22 = CHECKPOINT::Get((const struct tagWND *)i, v21);
+      if ( v22 )
       {
-        CHECKPOINT::SendNormalToDwm(v27, (const struct tagWND *)i, v28, v29);
+        CHECKPOINT::SendNormalToDwm(v22, (const struct tagWND *)i);
       }
     }
-    v30 = (void *)ReferenceDwmApiPort(v14, v13);
-    DwmAsyncWindowNotificationsStateSynced(v30);
+    v23 = (void *)ReferenceDwmApiPort(v11, v10);
+    DwmAsyncWindowNotificationsStateSynced(v23);
   }
   else
   {
-    UserSessionState = W32GetUserSessionState(0, a2, a3);
+    UserSessionState = W32GetUserSessionState(a1, a2);
     *(_DWORD *)(*(_QWORD *)(UserSessionState + 20312) + 48LL) &= ~0x400u;
   }
   return 0LL;

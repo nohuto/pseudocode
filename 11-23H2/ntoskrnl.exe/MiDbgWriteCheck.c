@@ -148,7 +148,7 @@ LABEL_17:
       *v6 = v14;
       if ( v13 )
       {
-        MiWritePteShadow((__int64)v6, v14);
+        MiWritePteShadow((__int64)v6);
       }
       _InterlockedDecrement(&dword_140C68114);
       goto LABEL_12;

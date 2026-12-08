@@ -55,28 +55,27 @@ __int64 __fastcall EQoSpCounterSetCallback(int a1, __int64 a2)
   NTSTATUS v34; // eax
   NTSTATUS v35; // eax
   __int64 *v36; // rbx
-  __int64 v37; // rdx
-  void *v38; // rcx
+  void *v37; // rcx
   PPCW_DATA Data; // [rsp+28h] [rbp-69h]
-  KIRQL v41[8]; // [rsp+38h] [rbp-59h] BYREF
+  KIRQL v40[8]; // [rsp+38h] [rbp-59h] BYREF
   UNICODE_STRING Name; // [rsp+40h] [rbp-51h] BYREF
-  int v43; // [rsp+50h] [rbp-41h]
-  unsigned int v44; // [rsp+54h] [rbp-3Dh]
-  ULONG v45; // [rsp+58h] [rbp-39h]
-  int v46; // [rsp+5Ch] [rbp-35h] BYREF
-  int v47; // [rsp+60h] [rbp-31h] BYREF
+  int v42; // [rsp+50h] [rbp-41h]
+  unsigned int v43; // [rsp+54h] [rbp-3Dh]
+  ULONG v44; // [rsp+58h] [rbp-39h]
+  int v45; // [rsp+5Ch] [rbp-35h] BYREF
+  int v46; // [rsp+60h] [rbp-31h] BYREF
   PPCW_BUFFER Buffer; // [rsp+68h] [rbp-29h] BYREF
-  unsigned __int16 *v49; // [rsp+70h] [rbp-21h]
+  unsigned __int16 *v48; // [rsp+70h] [rbp-21h]
   UNICODE_STRING String; // [rsp+78h] [rbp-19h] BYREF
-  _PCW_DATA v51; // [rsp+88h] [rbp-9h] BYREF
-  __int128 v52; // [rsp+98h] [rbp+7h] BYREF
-  __int128 v53; // [rsp+A8h] [rbp+17h]
+  _PCW_DATA v50; // [rsp+88h] [rbp-9h] BYREF
+  __int128 v51; // [rsp+98h] [rbp+7h] BYREF
+  __int128 v52; // [rsp+A8h] [rbp+17h]
 
-  v41[0] = 0;
+  v40[0] = 0;
   v2 = 0LL;
-  v49 = 0LL;
+  v48 = 0LL;
   v3 = 0;
-  v45 = 0;
+  v44 = 0;
   v4 = 0;
   v5 = 0;
   if ( (unsigned int)(a1 - 2) > 1 )
@@ -85,8 +84,8 @@ __int64 __fastcall EQoSpCounterSetCallback(int a1, __int64 a2)
   }
   Buffer = *(PPCW_BUFFER *)(a2 + 24);
   v6 = 0;
-  v43 = 0;
-  RtlAcquireReadLock((volatile signed __int32 *)&EQoSPolicyTableListLock, v41);
+  v42 = 0;
+  RtlAcquireReadLock((volatile signed __int32 *)&EQoSPolicyTableListLock, v40);
   v7 = (PVOID *)EQoSPolicyTableList;
   if ( EQoSPolicyTableList != &EQoSPolicyTableList )
   {
@@ -99,7 +98,7 @@ __int64 __fastcall EQoSpCounterSetCallback(int a1, __int64 a2)
         do
         {
           v10 = 0;
-          v44 = 0;
+          v43 = 0;
           if ( *((_DWORD *)v9 + 8) )
           {
             while ( 1 )
@@ -107,7 +106,7 @@ __int64 __fastcall EQoSpCounterSetCallback(int a1, __int64 a2)
               v11 = 18LL * v10;
               if ( v4 >= v3 )
               {
-                v45 = v4 + 32;
+                v44 = v4 + 32;
                 v12 = EQoSAllocatePoolWithTagPriority(POOL_FLAG_NON_PAGED, 40LL * (v4 + 32), 0x63435145u);
                 if ( !v12 )
                 {
@@ -119,7 +118,7 @@ __int64 __fastcall EQoSpCounterSetCallback(int a1, __int64 a2)
                   ExFreePoolWithTag(v2, 'cCQE');
                 }
                 v2 = (unsigned __int16 *)v12;
-                v49 = (unsigned __int16 *)v12;
+                v48 = (unsigned __int16 *)v12;
               }
               v13 = 5LL * v4;
               *(_QWORD *)&v2[4 * v13 + 12] = v9;
@@ -135,7 +134,7 @@ __int64 __fastcall EQoSpCounterSetCallback(int a1, __int64 a2)
                 {
 LABEL_25:
                   v6 = -1073741801;
-                  v43 = -1073741801;
+                  v42 = -1073741801;
                   goto LABEL_21;
                 }
                 v17 = LOWORD(v9[v11 + 5]);
@@ -156,9 +155,9 @@ LABEL_25:
               }
               RoReferenceEx((volatile signed __int32 *)v9[v11 + 22] + 8);
               *(_QWORD *)&v2[20 * v4++ + 16] = v9[v11 + 22];
-              v3 = v45;
-              v10 = v44 + 1;
-              v44 = v10;
+              v3 = v44;
+              v10 = v43 + 1;
+              v43 = v10;
               if ( v10 >= *((_DWORD *)v9 + 8) )
               {
                 v8 = v7 + 5;
@@ -173,13 +172,13 @@ LABEL_25:
       v7 = (PVOID *)*v7;
       if ( v7 == &EQoSPolicyTableList )
       {
-        v6 = v43;
+        v6 = v42;
         break;
       }
     }
   }
 LABEL_21:
-  RtlReleaseReadLock((__int64)&EQoSPolicyTableListLock, v41[0]);
+  RtlReleaseReadLock((__int64)&EQoSPolicyTableListLock, v40[0]);
   if ( !v2 )
   {
     return (unsigned int)v6;
@@ -220,20 +219,20 @@ LABEL_21:
   do
   {
     v24 = (volatile signed __int32 *)(*((_QWORD *)v23 + 3) + 16LL);
+    v51 = 0LL;
     v52 = 0LL;
-    v53 = 0LL;
-    RtlAcquireReadLock(v24, v41);
+    RtlAcquireReadLock(v24, v40);
     v25 = (_QWORD *)(*((_QWORD *)v23 + 3) + 88LL);
     v26 = (_QWORD *)*v25;
     while ( v26 != v25 )
     {
       v27 = v26[4];
-      v46 = 0;
+      v45 = 0;
       Buffer = 0LL;
-      v47 = 0;
+      v46 = 0;
       if ( (unsigned __int64)(v27 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
       {
-        v28 = EQoSQueryQoSFlowStatistics(v27, &v46, &Buffer, &v47);
+        v28 = EQoSQueryQoSFlowStatistics(v27, &v45, &Buffer, &v46);
         if ( v28 < 0 )
         {
           if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -244,20 +243,20 @@ LABEL_21:
           }
           break;
         }
-        LODWORD(v52) = v46 + v52;
-        *((_QWORD *)&v52 + 1) += Buffer;
-        DWORD2(v53) += v47;
+        LODWORD(v51) = v45 + v51;
+        *((_QWORD *)&v51 + 1) += Buffer;
+        DWORD2(v52) += v46;
       }
       v26 = (_QWORD *)*v26;
       v25 = (_QWORD *)(*((_QWORD *)v23 + 3) + 88LL);
     }
-    RtlReleaseReadLock(*((_QWORD *)v23 + 3) + 16LL, v41[0]);
+    RtlReleaseReadLock(*((_QWORD *)v23 + 3) + 16LL, v40[0]);
     if ( v26 == (_QWORD *)(*((_QWORD *)v23 + 3) + 88LL) )
     {
       Length = 0;
-      DWORD1(v52) = v52;
-      *(_QWORD *)&v53 = *((_QWORD *)&v52 + 1);
-      HIDWORD(v53) = DWORD2(v53);
+      DWORD1(v51) = v51;
+      *(_QWORD *)&v52 = *((_QWORD *)&v51 + 1);
+      HIDWORD(v52) = DWORD2(v52);
       v30 = *((_QWORD *)v23 - 1);
       Name.Length = 0;
       v31 = *(_WORD *)(v30 + 40);
@@ -278,9 +277,9 @@ LABEL_21:
         memmove((char *)Name.Buffer + Length, v32, *v23);
         Name.Length += *v23;
 LABEL_56:
-        v51.Size = 32;
-        v51.Data = &v52;
-        v35 = PcwAddInstance(v22, &Name, v21, 1u, &v51);
+        v50.Size = 32;
+        v50.Data = &v51;
+        v35 = PcwAddInstance(v22, &Name, v21, 1u, &v50);
         if ( v35 < 0
           && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           && WPP_GLOBAL_Control->Level >= 2u
@@ -328,8 +327,8 @@ LABEL_61:
   }
   while ( v21 < v4 );
   Pool2 = Name.Buffer;
-  v2 = v49;
-  v6 = v43;
+  v2 = v48;
+  v6 = v42;
 LABEL_63:
   ExFreePoolWithTag(Pool2, 'cCQE');
 LABEL_64:
@@ -341,12 +340,12 @@ LABEL_64:
       v36 -= 5;
       --v4;
       EQoSDereferencePolicyOwner(*(v36 - 4));
-      v38 = (void *)*(v36 - 2);
-      if ( v38 )
+      v37 = (void *)*(v36 - 2);
+      if ( v37 )
       {
-        ExFreePoolWithTag(v38, 'cCQE');
+        ExFreePoolWithTag(v37, 'cCQE');
       }
-      EQoSDereferenceQoSProfile(*v36, v37);
+      EQoSDereferenceQoSProfile(*v36);
     }
     while ( v4 );
   }

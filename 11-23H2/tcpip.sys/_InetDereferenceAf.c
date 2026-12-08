@@ -59,12 +59,12 @@
  *     InetCleanupAf
  */
 
-void __fastcall InetDereferenceAf(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall InetDereferenceAf(__int64 a1)
 {
-  __int64 v3; // r9
+  __int64 v1; // r9
 
-  if ( CarReleaseCacheAwareReference(*(_QWORD *)(a1 + 16), a2, a3, a1) )
+  if ( CarReleaseCacheAwareReference(*(_QWORD *)(a1 + 16)) )
   {
-    InetCleanupAf(v3);
+    InetCleanupAf(v1);
   }
 }

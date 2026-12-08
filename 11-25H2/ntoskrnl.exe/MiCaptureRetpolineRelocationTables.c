@@ -23,44 +23,40 @@ __int64 __fastcall MiCaptureRetpolineRelocationTables(
 {
   char *v9; // rbx
   PVOID v10; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  unsigned int v14; // eax
-  unsigned int v15; // r12d
-  __int64 v16; // rsi
-  __int64 v17; // rcx
-  char *v18; // r15
-  __int64 v19; // r13
-  unsigned int v20; // eax
-  int v21; // ebx
-  __int64 *v23; // rbx
+  unsigned int v11; // eax
+  unsigned int v12; // r12d
+  __int64 v13; // rsi
+  char *v14; // r15
+  __int64 v15; // r13
+  unsigned int v16; // eax
+  int v17; // ebx
+  __int64 *v19; // rbx
   void *Pool; // rax
-  __int64 v25; // rax
-  char IsRetpolineEnabled; // al
-  __int64 v27; // rcx
-  unsigned int v28; // [rsp+20h] [rbp-58h] BYREF
-  ULONG v29; // [rsp+24h] [rbp-54h] BYREF
-  char *v30; // [rsp+28h] [rbp-50h]
-  __int64 v31; // [rsp+30h] [rbp-48h]
-  char v35; // [rsp+A8h] [rbp+30h]
+  __int64 v21; // rax
+  bool IsRetpolineEnabled; // al
+  __int64 v23; // rcx
+  unsigned int v24; // [rsp+20h] [rbp-58h] BYREF
+  ULONG v25; // [rsp+24h] [rbp-54h] BYREF
+  char *v26; // [rsp+28h] [rbp-50h]
+  __int64 v27; // [rsp+30h] [rbp-48h]
+  char v31; // [rsp+A8h] [rbp+30h]
 
   v9 = a1;
-  v30 = 0LL;
-  v28 = 0;
-  v35 = 0;
-  v10 = RtlImageDirectoryEntryToData(a1, 1u, 0xCu, &v29);
+  v26 = 0LL;
+  v24 = 0;
+  v31 = 0;
+  v10 = RtlImageDirectoryEntryToData(a1, 1u, 0xCu, &v25);
   if ( v10 )
   {
-    v14 = (_DWORD)v10 - (_DWORD)v9;
-    *(_DWORD *)a7 = v14;
-    if ( v14 > a2 )
+    v11 = (_DWORD)v10 - (_DWORD)v9;
+    *(_DWORD *)a7 = v11;
+    if ( v11 > a2 )
     {
 LABEL_8:
-      v21 = -1073741701;
+      v17 = -1073741701;
 LABEL_9:
       MiFreeImageRetpolineContext((_QWORD *)a7);
-      return (unsigned int)v21;
+      return (unsigned int)v17;
     }
   }
   else
@@ -69,86 +65,85 @@ LABEL_9:
   }
   if ( *a5 != 1 )
   {
-    v21 = -1073741637;
+    v17 = -1073741637;
     goto LABEL_9;
   }
-  v15 = a4 + a5[1] + 8;
-  v16 = (unsigned int)(a4 + 8);
-  while ( (unsigned int)v16 < v15 )
+  v12 = a4 + a5[1] + 8;
+  v13 = (unsigned int)(a4 + 8);
+  while ( (unsigned int)v13 < v12 )
   {
-    v17 = v16 + 12;
-    if ( v16 + 12 > (unsigned __int64)v15 )
+    if ( v13 + 12 > (unsigned __int64)v12 )
     {
       goto LABEL_8;
     }
-    v18 = &v9[v16];
-    v30 = &v9[v16];
-    v31 = *(_QWORD *)&v9[v16];
-    v19 = *(unsigned int *)&v9[v16 + 8];
-    v20 = v16 + 12;
-    if ( (int)v16 + 12 < (unsigned int)v16 )
+    v14 = &v9[v13];
+    v26 = &v9[v13];
+    v27 = *(_QWORD *)&v9[v13];
+    v15 = *(unsigned int *)&v9[v13 + 8];
+    v16 = v13 + 12;
+    if ( (int)v13 + 12 < (unsigned int)v13 )
     {
       goto LABEL_8;
     }
-    v16 = v20 + (unsigned int)v19;
-    if ( (unsigned int)v16 < v20 || (unsigned int)v16 > v15 )
+    v13 = v16 + (unsigned int)v15;
+    if ( (unsigned int)v13 < v16 || (unsigned int)v13 > v12 )
     {
       goto LABEL_8;
     }
-    v23 = 0LL;
-    if ( v31 == 3 )
+    v19 = 0LL;
+    if ( v27 == 3 )
     {
-      v23 = (__int64 *)(a7 + 8);
+      v19 = (__int64 *)(a7 + 8);
     }
     else
     {
-      if ( v31 == 4 )
+      if ( v27 == 4 )
       {
-        IsRetpolineEnabled = MiIsRetpolineEnabled(v17, v11, v12, v13);
-        v27 = a7 + 16;
+        IsRetpolineEnabled = MiIsRetpolineEnabled();
+        v23 = a7 + 16;
       }
       else
       {
-        if ( v31 != 5 )
+        if ( v27 != 5 )
         {
           goto LABEL_19;
         }
-        IsRetpolineEnabled = MiIsRetpolineEnabled(v17, v11, v12, v13);
-        v27 = a7 + 24;
+        IsRetpolineEnabled = MiIsRetpolineEnabled();
+        v23 = a7 + 24;
       }
-      v23 = (__int64 *)(v27 & -(__int64)(IsRetpolineEnabled != 0));
+      v19 = (__int64 *)(v23 & -(__int64)IsRetpolineEnabled);
     }
 LABEL_19:
-    if ( v23 )
+    if ( v19 )
     {
-      v35 = 1;
-      if ( *v23 )
+      v31 = 1;
+      if ( *v19 )
       {
         goto LABEL_8;
       }
-      Pool = (void *)MiAllocatePool(0x100uLL, v19 + 12);
-      *v23 = (__int64)Pool;
+      Pool = (void *)MiAllocatePool(0x100uLL, v15 + 12);
+      *v19 = (__int64)Pool;
       if ( !Pool )
       {
-        v21 = -1073741670;
+        v17 = -1073741670;
         goto LABEL_9;
       }
-      memmove(Pool, v18, v19 + 12);
-      v25 = *v23;
-      *(_QWORD *)v25 = v31;
-      *(_DWORD *)(v25 + 8) = v19;
-      v21 = RtlValidateDynamicFixupRelocation(*v23, a2, a3, &v28);
-      if ( v21 < 0 )
+      memmove(Pool, v14, v15 + 12);
+      v21 = *v19;
+      *(_QWORD *)v21 = v27;
+      *(_DWORD *)(v21 + 8) = v15;
+      v17 = RtlValidateDynamicFixupRelocation(*v19, a2, a3, &v24);
+      if ( v17 < 0 )
       {
         goto LABEL_9;
       }
-      *(_DWORD *)(a7 + 4) += v28;
+      *(_DWORD *)(a7 + 4) += v24;
     }
     v9 = a1;
   }
-  if ( !v35 )
+  if ( !v31 )
   {
-    v21 = -1073741637;
+    v17 = -1073741637;
     goto LABEL_9;
   }
   return 0;

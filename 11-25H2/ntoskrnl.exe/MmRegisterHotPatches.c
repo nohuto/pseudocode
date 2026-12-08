@@ -87,7 +87,7 @@ __int64 __fastcall MmRegisterHotPatches(__int64 a1)
       {
         goto LABEL_14;
       }
-      if ( (unsigned int)MiInsertHotPatchRecord((unsigned __int64 *)&qword_140E376F8, HotPatchRecord, 0LL) == 255 )
+      if ( (unsigned int)MiInsertHotPatchRecord((unsigned __int64 *)&qword_140E376F8, HotPatchRecord, 0) == 255 )
       {
         ExFreePoolWithTag(v9, 0);
       }

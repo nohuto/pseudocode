@@ -16,12 +16,11 @@
  *     VfWdInit
  */
 
-void __fastcall ViIovInitialization(__int64 a1, __int64 a2)
+void ViIovInitialization()
 {
   _QWORD *Pool2; // rax
-  int v3; // ecx
+  int v1; // ecx
 
-  LOBYTE(a1) = 15;
   IovIrpTrackerCount = 0;
   IovIrpStackTrackerCount = 0;
   if ( ((unsigned __int8)&IovIrpTrackerPageHead & 0xF) != 0
@@ -32,7 +31,7 @@ void __fastcall ViIovInitialization(__int64 a1, __int64 a2)
     RtlRaiseStatus(STATUS_DATATYPE_MISALIGNMENT);
   }
   IovIrpStackTrackerHead = 0LL;
-  IovExpandIrpTracker(a1, a2);
+  IovExpandIrpTracker();
   IovExpandIrpStackTracker();
   IovInitAiDb();
   IovRundown.Count = 0LL;
@@ -43,15 +42,15 @@ void __fastcall ViIovInitialization(__int64 a1, __int64 a2)
     ViIrpDatabase = Pool2;
     if ( Pool2 )
     {
-      v3 = 256;
+      v1 = 256;
       do
       {
         Pool2[1] = Pool2;
         *Pool2 = Pool2;
         Pool2 += 2;
-        --v3;
+        --v1;
       }
-      while ( v3 );
+      while ( v1 );
       ViIrpDatabaseAddressRanges = (__int64)Pool2;
       _InterlockedExchange(&VfIrpDatabaseInitialized, 1);
     }

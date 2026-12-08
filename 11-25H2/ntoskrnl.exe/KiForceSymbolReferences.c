@@ -22,7 +22,7 @@ __int64 KiForceSymbolReferences()
   BugCheckParameter2 = 0LL;
   if ( !KeGetPcr()->Prcb.Number )
   {
-    v0 = KeAbPreAcquire((__int64)&BugCheckParameter2, 0LL, 1LL);
+    v0 = KeAbPreAcquire((__int64)&BugCheckParameter2, 0LL);
     v1 = _interlockedbittestandset64((volatile signed __int32 *)&BugCheckParameter2, 0LL);
     if ( v0 )
     {

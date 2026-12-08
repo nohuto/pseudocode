@@ -17,9 +17,9 @@ __int64 __fastcall winrt::impl::interface_list<IImmersiveShellComponent,winrt::W
   __int64 v6; // r9
   __int64 v8; // rax
 
-  if ( !winrt::operator==(*a2, &winrt::impl::guid_v<IImmersiveShellComponent>, a1) )
+  if ( !winrt::operator==(*a2, &winrt::impl::guid_v<IImmersiveShellComponent>) )
   {
-    if ( winrt::operator==(v2, &winrt::impl::guid_v<IInspectable>, v3, 0LL) )
+    if ( winrt::operator==(v2, &winrt::impl::guid_v<IInspectable>) )
     {
       v8 = v5 + 24;
     }

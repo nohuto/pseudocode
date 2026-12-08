@@ -79,7 +79,7 @@ void __fastcall VIDMM_GLOBAL::DestroyOneAllocation(
   __int64 i; // rdi
   __int64 v46; // rax
   __int64 v47; // r8
-  struct _D3DDDICB_DESTROYALLOCATION2FLAGS v48[2]; // [rsp+20h] [rbp-208h]
+  __int64 v48; // [rsp+20h] [rbp-208h]
   struct _KEVENT **v49; // [rsp+28h] [rbp-200h]
   int v50; // [rsp+48h] [rbp-1E0h]
   int v51; // [rsp+60h] [rbp-1C8h]
@@ -116,15 +116,9 @@ void __fastcall VIDMM_GLOBAL::DestroyOneAllocation(
     if ( this != (VIDMM_GLOBAL *)-39976LL && *((struct _KTHREAD **)this + 4998) == KeGetCurrentThread() )
     {
       WdLogSingleEntry1(1LL, 1453LL);
-      DxgkLogInternalTriageEvent(
-        v38,
-        262146LL,
-        v39,
-        (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-        1453LL,
-        0LL,
-        0LL,
-        0LL);
+      v49 = 0LL;
+      v48 = 1453LL;
+      DxgkLogInternalTriageEvent(v38, 262146LL, v39);
     }
     KeEnterCriticalRegion();
     if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)this + 4997, 0) )
@@ -241,8 +235,8 @@ void __fastcall VIDMM_GLOBAL::DestroyOneAllocation(
     if ( (_WORD)v18 && (byte_1C0076A41 & 1) != 0 )
     {
       LOBYTE(v49) = *((_BYTE *)a3 + 472);
-      *(_BYTE *)&v48[0].0 = *(_WORD *)(*((_QWORD *)a3 + 69) + 4LL);
-      McTemplateK0puu_EtwWriteTransfer(v18, &EventReportOfferAllocation, v16, a3, *(_QWORD *)&v48[0].0, v49);
+      LOBYTE(v48) = *(_WORD *)(*((_QWORD *)a3 + 69) + 4LL);
+      McTemplateK0puu_EtwWriteTransfer(v18, &EventReportOfferAllocation, v16, a3, v48, v49);
     }
     if ( bTracingEnabled )
     {

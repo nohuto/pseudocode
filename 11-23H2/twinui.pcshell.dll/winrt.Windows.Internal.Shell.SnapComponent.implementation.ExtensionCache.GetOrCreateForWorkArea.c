@@ -83,8 +83,7 @@ LABEL_8:
     v10 = std::remove_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<winrt::weak_ref<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager>>>>,_lambda_ec733d4b7bc4a75c52677f9b176b6cf3_>(
             (__int64 **)&v17,
             *(__int64 **)(a1 + 8),
-            v9,
-            0LL);
+            v9);
     std::vector<winrt::weak_ref<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager>>::erase(
       a1 + 8,
       &v16,

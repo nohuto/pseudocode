@@ -109,58 +109,57 @@ NTSTATUS NtQueryInformationThread(
   unsigned __int16 v66; // ax
   __int64 v67; // rsi
   int v68; // edi
-  __int64 v69; // rdx
   int ThreadPpmPolicy; // eax
+  int v70; // eax
   int v71; // eax
   int v72; // eax
-  int v73; // eax
   PVOID Object; // [rsp+40h] [rbp-3C8h] BYREF
-  KPROCESSOR_MODE v75; // [rsp+48h] [rbp-3C0h]
-  char v76; // [rsp+49h] [rbp-3BFh]
-  char v77; // [rsp+4Ah] [rbp-3BEh]
-  NTSTATUS v78; // [rsp+4Ch] [rbp-3BCh]
-  unsigned __int16 v79; // [rsp+54h] [rbp-3B4h]
-  _PROCESSOR_NUMBER v80[6]; // [rsp+58h] [rbp-3B0h] BYREF
-  _WORD *v81; // [rsp+70h] [rbp-398h]
-  int v82; // [rsp+78h] [rbp-390h] BYREF
+  KPROCESSOR_MODE v74; // [rsp+48h] [rbp-3C0h]
+  char v75; // [rsp+49h] [rbp-3BFh]
+  char v76; // [rsp+4Ah] [rbp-3BEh]
+  NTSTATUS v77; // [rsp+4Ch] [rbp-3BCh]
+  unsigned __int16 v78; // [rsp+54h] [rbp-3B4h]
+  _PROCESSOR_NUMBER v79[6]; // [rsp+58h] [rbp-3B0h] BYREF
+  _WORD *v80; // [rsp+70h] [rbp-398h]
+  int v81; // [rsp+78h] [rbp-390h] BYREF
   PEX_RUNDOWN_REF RunRef; // [rsp+80h] [rbp-388h]
-  PULONG v84; // [rsp+88h] [rbp-380h]
+  PULONG v83; // [rsp+88h] [rbp-380h]
   unsigned __int64 CycleTimeStamp; // [rsp+90h] [rbp-378h] BYREF
-  ULONG v86; // [rsp+98h] [rbp-370h]
-  HANDLE v87; // [rsp+A0h] [rbp-368h]
-  __int128 v88; // [rsp+A8h] [rbp-360h] BYREF
-  __int128 v89; // [rsp+B8h] [rbp-350h] BYREF
-  _OWORD v90[2]; // [rsp+C8h] [rbp-340h] BYREF
-  __int128 v91; // [rsp+E8h] [rbp-320h]
-  ULONG v92; // [rsp+F8h] [rbp-310h]
-  __int64 v93[5]; // [rsp+100h] [rbp-308h] BYREF
-  _OWORD v94[2]; // [rsp+130h] [rbp-2D8h] BYREF
-  __int128 v95; // [rsp+150h] [rbp-2B8h] BYREF
-  int v96; // [rsp+160h] [rbp-2A8h]
-  __m128i v97[3]; // [rsp+168h] [rbp-2A0h] BYREF
-  _DWORD v98[68]; // [rsp+1A0h] [rbp-268h] BYREF
+  ULONG v85; // [rsp+98h] [rbp-370h]
+  HANDLE v86; // [rsp+A0h] [rbp-368h]
+  __int128 v87; // [rsp+A8h] [rbp-360h] BYREF
+  __int128 v88; // [rsp+B8h] [rbp-350h] BYREF
+  _OWORD v89[2]; // [rsp+C8h] [rbp-340h] BYREF
+  __int128 v90; // [rsp+E8h] [rbp-320h]
+  ULONG v91; // [rsp+F8h] [rbp-310h]
+  __int64 v92[5]; // [rsp+100h] [rbp-308h] BYREF
+  _OWORD v93[2]; // [rsp+130h] [rbp-2D8h] BYREF
+  __int128 v94; // [rsp+150h] [rbp-2B8h] BYREF
+  int v95; // [rsp+160h] [rbp-2A8h]
+  __m128i v96[3]; // [rsp+168h] [rbp-2A0h] BYREF
+  _DWORD v97[68]; // [rsp+1A0h] [rbp-268h] BYREF
   _QWORD Src[32]; // [rsp+2B0h] [rbp-158h] BYREF
 
   v5 = ThreadInformationLength;
-  v87 = ThreadHandle;
-  v84 = ReturnLength;
-  DWORD1(v90[0]) = 0;
+  v86 = ThreadHandle;
+  v83 = ReturnLength;
+  DWORD1(v89[0]) = 0;
   v9 = 0LL;
-  v93[0] = 0LL;
-  v95 = 0LL;
-  v96 = 0;
-  v88 = 0LL;
-  memset(v97, 0, sizeof(v97));
-  memset(&v80[2], 0, 12);
+  v92[0] = 0LL;
+  v94 = 0LL;
+  v95 = 0;
+  v87 = 0LL;
+  memset(v96, 0, sizeof(v96));
+  memset(&v79[2], 0, 12);
   Object = 0LL;
-  memset(&v98[2], 0, 0x100uLL);
+  memset(&v97[2], 0, 0x100uLL);
   CycleTimeStamp = 0LL;
-  memset(v94, 0, sizeof(v94));
+  memset(v93, 0, sizeof(v93));
   CurrentThread = KeGetCurrentThread();
-  v81 = CurrentThread;
+  v80 = CurrentThread;
   RunRef = (PEX_RUNDOWN_REF)CurrentThread;
   PreviousMode = CurrentThread->PreviousMode;
-  v75 = PreviousMode;
+  v74 = PreviousMode;
   if ( PreviousMode )
   {
     v12 = 1;
@@ -176,7 +175,7 @@ NTSTATUS NtQueryInformationThread(
     {
       v13 = (_PROCESSOR_NUMBER)1;
     }
-    v80[1] = v13;
+    v79[1] = v13;
     if ( (_DWORD)v5 )
     {
       if ( ((*(_DWORD *)&v13 - 1) & (unsigned int)ThreadInformation) != 0 )
@@ -198,15 +197,15 @@ NTSTATUS NtQueryInformationThread(
       }
       *(_DWORD *)v14 = *(_DWORD *)v14;
     }
-    PreviousMode = v75;
+    PreviousMode = v74;
   }
   else
   {
     v12 = 1;
   }
-  DWORD1(v90[0]) = 0;
-  v90[1] = 0LL;
-  v91 = 0uLL;
+  DWORD1(v89[0]) = 0;
+  v89[1] = 0LL;
+  v90 = 0uLL;
   if ( ThreadInformationClass == ThreadActualBasePriority )
   {
     if ( (_DWORD)v5 == 4 )
@@ -260,16 +259,16 @@ NTSTATUS NtQueryInformationThread(
         v17 = (char *)Object;
         if ( *((_BYTE *)Object + 4) )
         {
-          LODWORD(v90[0]) = PsGetThreadExitStatus((PETHREAD)Object);
+          LODWORD(v89[0]) = PsGetThreadExitStatus((PETHREAD)Object);
         }
         else
         {
-          LODWORD(v90[0]) = 259;
+          LODWORD(v89[0]) = 259;
         }
-        *((_QWORD *)&v90[0] + 1) = *((_QWORD *)v17 + 30);
+        *((_QWORD *)&v89[0] + 1) = *((_QWORD *)v17 + 30);
         if ( (IoThreadToProcess((PETHREAD)v17)->SecureState.SecureHandle & 1) != 0 )
         {
-          VslGetSecureTebAddress((__int64)v17, (_QWORD *)v90 + 1);
+          VslGetSecureTebAddress((__int64)v17, (_QWORD *)v89 + 1);
         }
         v18 = *(_OWORD *)(v17 + 1224);
         v19 = *((unsigned __int16 *)v17 + 280);
@@ -278,13 +277,13 @@ NTSTATUS NtQueryInformationThread(
         {
           v9 = *(_QWORD *)&v20[4 * v19 + 4];
         }
-        *(_QWORD *)&v91 = v9;
-        DWORD2(v91) = v17[195];
-        HIDWORD(v91) = KeQueryBasePriorityThread((__int64)v17);
+        *(_QWORD *)&v90 = v9;
+        DWORD2(v90) = v17[195];
+        HIDWORD(v90) = KeQueryBasePriorityThread((__int64)v17);
         ObfDereferenceObjectWithTag(v17, 'yQsP');
-        *(_OWORD *)ThreadInformation = v90[0];
+        *(_OWORD *)ThreadInformation = v89[0];
         *((_OWORD *)ThreadInformation + 1) = v18;
-        *((_OWORD *)ThreadInformation + 2) = v91;
+        *((_OWORD *)ThreadInformation + 2) = v90;
         if ( ReturnLength )
         {
           *ReturnLength = 48;
@@ -571,7 +570,7 @@ LABEL_124:
                    0LL,
                    0LL);
         LODWORD(v9) = result;
-        v78 = result;
+        v77 = result;
         if ( result < 0 )
         {
           return result;
@@ -634,10 +633,10 @@ LABEL_124:
         }
         if ( PreviousMode )
         {
-          v97[0] = *(__m128i *)ThreadInformation;
-          ProbeForWrite((volatile void *)v97[0].m128i_i64[0], HIDWORD(_mm_srli_si128(v97[0], 8).m128i_u64[0]), 1u);
-          ThreadInformation = v97;
-          PreviousMode = v75;
+          v96[0] = *(__m128i *)ThreadInformation;
+          ProbeForWrite((volatile void *)v96[0].m128i_i64[0], HIDWORD(_mm_srli_si128(v96[0], 8).m128i_u64[0]), 1u);
+          ThreadInformation = v96;
+          PreviousMode = v74;
         }
         result = ObpReferenceObjectByHandleWithTag(
                    (ULONG_PTR)ThreadHandle,
@@ -648,7 +647,7 @@ LABEL_124:
                    &Object,
                    0LL,
                    0LL);
-        v78 = result;
+        v77 = result;
         if ( result < 0 )
         {
           return result;
@@ -687,7 +686,7 @@ LABEL_124:
                   *(void **)ThreadInformation,
                   (const void *)(*((_QWORD *)Object + 30) + *((unsigned int *)ThreadInformation + 2)),
                   *v46);
-                ContextThread = v78;
+                ContextThread = v77;
               }
               else
               {
@@ -697,8 +696,8 @@ LABEL_124:
                                   (ULONG_PTR)Process,
                                   *(void **)ThreadInformation,
                                   *v46,
-                                  v75,
-                                  (size_t *)v93,
+                                  v74,
+                                  (size_t *)v92,
                                   0);
               }
               ExReleaseRundownProtection_0(RunRef);
@@ -710,7 +709,7 @@ LABEL_124:
                   *ReturnLength = *v46;
                 }
                 ContextThread = 0;
-                v78 = 0;
+                v77 = 0;
               }
               return ContextThread;
             }
@@ -740,7 +739,7 @@ LABEL_124:
         {
           return result;
         }
-        ContextThread = PspWow64GetContextThread((__int64)Object, (ULONG *)ThreadInformation, v5, v75);
+        ContextThread = PspWow64GetContextThread((__int64)Object, (ULONG *)ThreadInformation, v5, v74);
         ObfDereferenceObjectWithTag(Object, 'yQsP');
         if ( ContextThread >= 0 && ReturnLength )
         {
@@ -764,18 +763,18 @@ LABEL_124:
         v33 = result;
         if ( result >= 0 )
         {
-          v98[0] = 2097153;
-          memset(&v98[1], 0, 0x104uLL);
+          v97[0] = 2097153;
+          memset(&v97[1], 0, 0x104uLL);
           v34 = (unsigned __int16 *)Object;
-          KeQueryUserAffinityThread((__int64)Object, (__int64)v98);
+          KeQueryUserAffinityThread((__int64)Object, (__int64)v97);
           v35 = v34[280];
-          WORD4(v88) = v35;
-          if ( (unsigned __int16)v35 < LOWORD(v98[0]) )
+          WORD4(v87) = v35;
+          if ( (unsigned __int16)v35 < LOWORD(v97[0]) )
           {
-            v9 = *(_QWORD *)&v98[2 * v35 + 2];
+            v9 = *(_QWORD *)&v97[2 * v35 + 2];
           }
-          *(_QWORD *)&v88 = v9;
-          *(_OWORD *)ThreadInformation = v88;
+          *(_QWORD *)&v87 = v9;
+          *(_OWORD *)ThreadInformation = v87;
           if ( ReturnLength )
           {
             *ReturnLength = 16;
@@ -829,10 +828,10 @@ LABEL_124:
         {
           return result;
         }
-        v80[0] = (_PROCESSOR_NUMBER)0x400000;
-        KeSetIdealProcessorThreadByNumber((struct _KTHREAD *)Object, v80, v80);
+        v79[0] = (_PROCESSOR_NUMBER)0x400000;
+        KeSetIdealProcessorThreadByNumber((struct _KTHREAD *)Object, v79, v79);
         ObfDereferenceObjectWithTag(Object, 'yQsP');
-        *(_PROCESSOR_NUMBER *)ThreadInformation = v80[0];
+        *(_PROCESSOR_NUMBER *)ThreadInformation = v79[0];
         if ( ReturnLength )
         {
           *ReturnLength = 4;
@@ -852,7 +851,7 @@ LABEL_124:
                    &Object,
                    0LL,
                    0LL);
-        v78 = result;
+        v77 = result;
         if ( result < 0 )
         {
           return result;
@@ -862,7 +861,7 @@ LABEL_124:
         {
           *ReturnLength = 1;
         }
-        LODWORD(v9) = v78;
+        LODWORD(v9) = v77;
         goto LABEL_125;
       case ThreadSuspendCount:
         if ( (_DWORD)v5 != 4 )
@@ -925,10 +924,10 @@ LABEL_124:
         {
           return STATUS_INVALID_PARAMETER;
         }
-        result = PsGetEffectiveContainerId(4, CurrentThread, (__int64)&v95);
+        result = PsGetEffectiveContainerId(4, CurrentThread, (__int64)&v94);
         if ( result >= 0 )
         {
-          *(_OWORD *)ThreadInformation = v95;
+          *(_OWORD *)ThreadInformation = v94;
           if ( ReturnLength )
           {
             *ReturnLength = 16;
@@ -936,9 +935,9 @@ LABEL_124:
         }
         return result;
       case ThreadCpuAccountingInformation|ThreadAffinityMask:
-        v77 = 0;
-        v60 = 0;
         v76 = 0;
+        v60 = 0;
+        v75 = 0;
         v53 = ObpReferenceObjectByHandleWithTag(
                 (ULONG_PTR)ThreadHandle,
                 2048,
@@ -948,57 +947,57 @@ LABEL_124:
                 &Object,
                 0LL,
                 0LL);
-        v78 = v53;
+        v77 = v53;
         if ( v53 < 0 )
         {
           v61 = (signed __int64 *)Object;
-          v67 = (__int64)v81;
+          v67 = (__int64)v80;
         }
         else
         {
-          v77 = 1;
-          --v81[242];
+          v76 = 1;
+          --v80[242];
           v61 = (signed __int64 *)Object;
           ExAcquirePushLockSharedEx((PULONG_PTR)Object + 170, 0);
           v60 = 1;
-          v76 = 1;
+          v75 = 1;
           v62 = v61[204];
           if ( v62 )
           {
             v63 = *(const WCHAR **)(v62 + 8);
             v64 = *(_WORD *)v62;
-            v79 = v64;
+            v78 = v64;
           }
           else
           {
             v63 = &word_14088DF10;
             v64 = 0;
-            v79 = 0;
+            v78 = 0;
           }
-          v93[2] = (__int64)v63;
+          v92[2] = (__int64)v63;
           v65 = v64 + 16;
-          LODWORD(v84) = v65;
-          v92 = v65;
+          LODWORD(v83) = v65;
+          v91 = v65;
           if ( v65 <= (unsigned int)v5 )
           {
             memmove((char *)ThreadInformation + 16, v63, v64);
-            v66 = v79;
-            *(_WORD *)ThreadInformation = v79;
+            v66 = v78;
+            *(_WORD *)ThreadInformation = v78;
             *((_WORD *)ThreadInformation + 1) = v66;
             *((_QWORD *)ThreadInformation + 1) = (char *)ThreadInformation + 16;
-            v65 = (unsigned int)v84;
-            v60 = v76;
+            v65 = (unsigned int)v83;
+            v60 = v75;
           }
           else
           {
             v53 = STATUS_BUFFER_TOO_SMALL;
-            v78 = STATUS_BUFFER_TOO_SMALL;
+            v77 = STATUS_BUFFER_TOO_SMALL;
           }
           if ( ReturnLength )
           {
             *ReturnLength = v65;
           }
-          v67 = (__int64)v81;
+          v67 = (__int64)v80;
         }
         if ( v60 )
         {
@@ -1008,10 +1007,10 @@ LABEL_124:
           }
           KeAbPostRelease((ULONG_PTR)(v61 + 170));
           KeLeaveCriticalRegionThread(v67);
-          v53 = v78;
+          v53 = v77;
           v61 = (signed __int64 *)Object;
         }
-        if ( v77 )
+        if ( v76 )
         {
           ObfDereferenceObjectWithTag(v61, 'yQsP');
         }
@@ -1030,12 +1029,12 @@ LABEL_124:
                 &Object,
                 0LL,
                 0LL);
-        v78 = v53;
+        v77 = v53;
         if ( v53 >= 0 )
         {
           v54 = 8 * KeQueryCpuSetsThread((__int64)Object, Src);
           ObfDereferenceObjectWithTag(Object, 'yQsP');
-          v86 = v54;
+          v85 = v54;
           if ( ReturnLength )
           {
             *ReturnLength = v54;
@@ -1044,7 +1043,7 @@ LABEL_124:
           {
             v54 = v5;
           }
-          v86 = v54;
+          v85 = v54;
           memmove(ThreadInformation, Src, v54);
         }
         return v53;
@@ -1066,17 +1065,17 @@ LABEL_124:
         if ( result >= 0 )
         {
           v56 = (unsigned int *)Object;
-          KeQueryValuesThread((__int64)Object, (__int64)v94);
+          KeQueryValuesThread((__int64)Object, (__int64)v93);
           ThreadStartAddress = PsQueryThreadStartAddress((__int64)v56, 1);
           if ( ThreadStartAddress > 0x7FFFFFFEFFFFLL )
           {
             ThreadStartAddress = 0LL;
           }
-          *((_DWORD *)ThreadInformation + 17) = BYTE8(v94[0]);
-          *((_DWORD *)ThreadInformation + 18) = BYTE9(v94[0]);
-          *((_DWORD *)ThreadInformation + 15) = SBYTE11(v94[0]);
-          *((_DWORD *)ThreadInformation + 14) = SBYTE10(v94[0]);
-          *((_DWORD *)ThreadInformation + 6) = v94[0];
+          *((_DWORD *)ThreadInformation + 17) = BYTE8(v93[0]);
+          *((_DWORD *)ThreadInformation + 18) = BYTE9(v93[0]);
+          *((_DWORD *)ThreadInformation + 15) = SBYTE11(v93[0]);
+          *((_DWORD *)ThreadInformation + 14) = SBYTE10(v93[0]);
+          *((_DWORD *)ThreadInformation + 6) = v93[0];
           v58 = KeMaximumIncrement;
           *(_QWORD *)ThreadInformation = KeMaximumIncrement * (unsigned __int64)v56[163];
           *((_QWORD *)ThreadInformation + 1) = v58 * v56[183];
@@ -1112,8 +1111,8 @@ LABEL_124:
           return result;
         }
         v59 = Object;
-        KeQueryPrimaryGroupAffinityThread((__int64)Object, (__int64)&v88);
-        *(_OWORD *)ThreadInformation = v88;
+        KeQueryPrimaryGroupAffinityThread((__int64)Object, (__int64)&v87);
+        *(_OWORD *)ThreadInformation = v87;
         if ( ReturnLength )
         {
           *ReturnLength = 16;
@@ -1160,7 +1159,7 @@ LABEL_124:
                    &Object,
                    0LL,
                    0LL);
-        v78 = result;
+        v77 = result;
         if ( result < 0 )
         {
           return result;
@@ -1170,12 +1169,12 @@ LABEL_124:
         {
           *ReturnLength = 4;
         }
-        LODWORD(v9) = v78;
+        LODWORD(v9) = v77;
 LABEL_125:
         v28 = Object;
         goto LABEL_71;
       case ThreadCounterProfiling|ThreadAmILastThread:
-        v82 = 0;
+        v81 = 0;
         if ( (_DWORD)v5 != 16 )
         {
           return STATUS_INFO_LENGTH_MISMATCH;
@@ -1184,22 +1183,22 @@ LABEL_125:
         {
           return STATUS_INVALID_PARAMETER;
         }
-        v89 = 0LL;
-        WorkOnBehalfThread = PsGetWorkOnBehalfThread(CurrentThread, &v82);
+        v88 = 0LL;
+        WorkOnBehalfThread = PsGetWorkOnBehalfThread(CurrentThread, &v81);
         if ( WorkOnBehalfThread )
         {
-          PsEncodeThreadWorkOnBehalfTicket((__int64)WorkOnBehalfThread, &v89);
-          if ( v82 )
+          PsEncodeThreadWorkOnBehalfTicket((__int64)WorkOnBehalfThread, &v88);
+          if ( v81 )
           {
             ObfDereferenceObject(v32);
           }
         }
         else
         {
-          PsEncodeThreadWorkOnBehalfTicket((__int64)v81, &v89);
-          DWORD2(v89) |= 1u;
+          PsEncodeThreadWorkOnBehalfTicket((__int64)v80, &v88);
+          DWORD2(v88) |= 1u;
         }
-        *(_OWORD *)ThreadInformation = v89;
+        *(_OWORD *)ThreadInformation = v88;
         if ( ReturnLength )
         {
           *ReturnLength = 16;
@@ -1246,9 +1245,9 @@ LABEL_61:
           }
           return STATUS_INFO_LENGTH_MISMATCH;
         }
-        *(_QWORD *)&v80[2].Group = *(_QWORD *)ThreadInformation;
+        *(_QWORD *)&v79[2].Group = *(_QWORD *)ThreadInformation;
         v68 = *((_DWORD *)ThreadInformation + 2);
-        if ( *(_DWORD *)&v80[2] != 1 )
+        if ( *(_DWORD *)&v79[2] != 1 )
         {
           return STATUS_INVALID_PARAMETER;
         }
@@ -1273,31 +1272,31 @@ LABEL_61:
         {
           return result;
         }
-        ThreadPpmPolicy = PspGetThreadPpmPolicy((__int64)Object, v69, (__int64)Object);
-        if ( ThreadPpmPolicy && (v71 = ThreadPpmPolicy - 1) != 0 && (v72 = v71 - 1) != 0 )
+        ThreadPpmPolicy = PspGetThreadPpmPolicy((__int64)Object);
+        if ( ThreadPpmPolicy && (v70 = ThreadPpmPolicy - 1) != 0 && (v71 = v70 - 1) != 0 )
         {
-          v73 = v72 - 1;
-          if ( v73 )
+          v72 = v71 - 1;
+          if ( v72 )
           {
-            if ( v73 == 5 )
+            if ( v72 == 5 )
             {
-              v80[3] = (_PROCESSOR_NUMBER)1;
+              v79[3] = (_PROCESSOR_NUMBER)1;
               v68 = 1;
-              v80[4] = (_PROCESSOR_NUMBER)1;
+              v79[4] = (_PROCESSOR_NUMBER)1;
             }
 LABEL_278:
-            *(_QWORD *)ThreadInformation = *(_QWORD *)&v80[2].Group;
+            *(_QWORD *)ThreadInformation = *(_QWORD *)&v79[2].Group;
             *((_DWORD *)ThreadInformation + 2) = v68;
-            v78 = 0;
+            v77 = 0;
 LABEL_70:
             v28 = v26;
             goto LABEL_71;
           }
-          *(_QWORD *)&v80[3].Group = 1LL;
+          *(_QWORD *)&v79[3].Group = 1LL;
         }
         else
         {
-          *(_QWORD *)&v80[3].Group = 0LL;
+          *(_QWORD *)&v79[3].Group = 0LL;
         }
         v68 = 0;
         goto LABEL_278;
@@ -1323,7 +1322,7 @@ LABEL_25:
     {
       return v9;
     }
-    v28 = v81;
+    v28 = v80;
 LABEL_71:
     ObfDereferenceObjectWithTag(v28, 'yQsP');
     return v9;
@@ -1341,7 +1340,7 @@ LABEL_71:
   if ( result >= 0 )
   {
     CurrentThread = (struct _KTHREAD *)Object;
-    v81 = Object;
+    v80 = Object;
     goto LABEL_25;
   }
   return result;

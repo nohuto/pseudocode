@@ -173,7 +173,7 @@ LABEL_28:
   }
 LABEL_40:
   RaidXrbDeallocateResources(v15, 0);
-  NVMeFreeContiguousIoResources(v3, (__int64)ContiguousIoResources);
+  NVMeFreeContiguousIoResources(v3);
 LABEL_41:
   if ( StorMQSrb )
   {

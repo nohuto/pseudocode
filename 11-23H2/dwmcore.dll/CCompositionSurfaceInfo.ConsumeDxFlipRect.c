@@ -13,7 +13,7 @@ bool __fastcall CCompositionSurfaceInfo::ConsumeDxFlipRect(CCompositionSurfaceIn
   __int64 v3; // rcx
   bool result; // al
 
-  if ( TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty((_DWORD *)this + 12, a2) )
+  if ( TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty((_DWORD *)this + 12) )
   {
     return 0;
   }

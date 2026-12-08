@@ -32,7 +32,7 @@ __int64 __fastcall CWindowsPolicyManager::OnPowerResumeSuspend(CWindowsPolicyMan
       g_AppTypesBlockedTillConsoleUnlocked |= 3u;
     }
     v3 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-    if ( *(_DWORD *)v3 > 4u && tlgKeywordOn((__int64)v3, 0x8000LL, v3) )
+    if ( *(_DWORD *)v3 > 4u && tlgKeywordOn((__int64)v3, 0x8000LL) )
     {
       LOBYTE(v9) = g_bApmSuspended;
       v10 = g_AppTypesBlockedTillConsoleUnlocked;

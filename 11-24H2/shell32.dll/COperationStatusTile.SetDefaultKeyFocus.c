@@ -8,5 +8,5 @@
 
 __int64 __fastcall COperationStatusTile::SetDefaultKeyFocus(COperationStatusTile *this)
 {
-  return COperationStatusTile::_SetDefaultKeyFocus((COperationStatusTile *)((char *)this - 24), 0LL);
+  return COperationStatusTile::_SetDefaultKeyFocus((COperationStatusTile *)((char *)this - 24), 0);
 }

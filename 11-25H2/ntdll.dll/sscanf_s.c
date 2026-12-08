@@ -25,7 +25,7 @@ int sscanf_s(const char *const Buffer, const char *const Format, ...)
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return -1;
   }
 }

@@ -13,8 +13,7 @@ void __fastcall UpdateMoveSizeDataForCancelation(struct MOVESIZEDATA *this)
   __int64 v3; // r10
   _DWORD *v5; // rcx
   _DWORD *v6; // rdx
-  __int64 v7; // r9
-  __int64 v8; // r8
+  int v7; // r9d
 
   v1 = *((_DWORD *)this + 50);
   v2 = *(_OWORD *)((char *)this + 136);
@@ -32,17 +31,15 @@ void __fastcall UpdateMoveSizeDataForCancelation(struct MOVESIZEDATA *this)
     v5 = (_DWORD *)((char *)this + 232);
     if ( *v6 == *v5 )
     {
-      v7 = 0LL;
+      v7 = 0;
       goto LABEL_4;
     }
   }
-  v7 = 0x4000LL;
+  v7 = 0x4000;
 LABEL_4:
   *v6 = *v5;
-  v8 = (unsigned int)v7 | v1 & 0xFFFFBFFF;
-  LODWORD(v8) = v8 | 0x400;
   *((_QWORD *)this + 30) = v3;
-  *((_DWORD *)this + 50) = v8 ^ (v8 ^ ((unsigned int)v8 >> 1)) & 0x10000000;
-  MOVESIZEDATA::SHData_ResetRuntimeState(this, (__int64)v6, v8, v7);
+  *((_DWORD *)this + 50) = (v7 | v1 & 0xFFFFBFFF | 0x400) ^ ((v7 | v1 & 0xFFFFBFFF | 0x400) ^ ((v7 | v1 & 0xFFFFBFFF | 0x400) >> 1)) & 0x10000000;
+  MOVESIZEDATA::SHData_ResetRuntimeState(this, (__int64)v6);
   *((_DWORD *)this + 50) &= ~0x8000u;
 }

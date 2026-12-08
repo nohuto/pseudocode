@@ -6891,8 +6891,8 @@ unsafe_cast_fnid_or_class_to_PLBWND_LISTBOX	0x29913C	.text	unsafe_cast_fnid_or_c
 ?ShouldCallLowLevelHookOwner@@YA_NPEAUtagTHREADINFO@@PEAUtagHOOK@@W4CallHookHints@@@Z	0x2997B0	.text	ShouldCallLowLevelHookOwner.c	95eb13f2bf0de83f
 ?_Pause@LowLevelHookAccounting@@AEAAXXZ	0x299968	.text	LowLevelHookAccounting._Pause.c	9dac204f012e79fd
 ?_UpdateMitigationState@LowLevelHookAccounting@@AEAAX_K@Z	0x2999A0	.text	LowLevelHookAccounting._UpdateMitigationState.c	570d4a882dce5c4d
-?xxxCallHook2Core@@YA_JPEAUtagHOOK@@H_K_JW4CallHookHints@@W4LowLevelHookTimeoutKind@@@Z	0x299C88	.text	xxxCallHook2Core.c	aa9c2ed4d84d8f9e
-?xxxCallHook2WithTimeoutKind@@YA_JPEAUtagHOOK@@H_K_JW4CallHookHints@@W4LowLevelHookTimeoutKind@@@Z	0x29AC9C	.text	xxxCallHook2WithTimeoutKind.c	2f62d5c9a8a21b89
+?xxxCallHook2Core@@YA_JPEAUtagHOOK@@H_K_JW4CallHookHints@@W4LowLevelHookTimeoutKind@@@Z	0x299C88	.text	xxxCallHook2Core.c	6c106e17b2923aa9
+?xxxCallHook2WithTimeoutKind@@YA_JPEAUtagHOOK@@H_K_JW4CallHookHints@@W4LowLevelHookTimeoutKind@@@Z	0x29AC9C	.text	xxxCallHook2WithTimeoutKind.c	1b7b4ac620c40af9
 ?zzzSetWindowsHookEx@@YAPEAUHHOOK__@@PEAXPEBGPEAUtagTHREADINFO@@HP6A_JXZW4tagHookFlags@@PEAH@Z	0x29AD74	.text	zzzSetWindowsHookEx.c	2b1b9ea38d2695fe
 ?zzzUnhookWindowsHook@@YAHHP6A_JXZ@Z	0x29B7B4	.text	zzzUnhookWindowsHook.c	7706961aa86be9aa
 Feature_2659080504__private_IsEnabledDeviceUsageNoInline	0x29BA7C	.text	Feature_2659080504__private_IsEnabledDeviceUsageNoInline.c	77e53850804bf4d2

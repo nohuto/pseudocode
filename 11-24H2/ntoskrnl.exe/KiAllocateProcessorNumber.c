@@ -19,13 +19,11 @@ __int64 __fastcall KiAllocateProcessorNumber(int a1, __int64 a2)
   __int64 v7; // rbp
   __int64 v8; // rdx
   _WORD *SchedulerSubNode; // rax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  unsigned int v12; // r9d
-  __int64 *v13; // r8
-  unsigned __int64 v14; // rax
-  unsigned __int64 v15; // rcx
-  int v17; // [rsp+50h] [rbp+8h]
+  unsigned int v10; // r9d
+  __int64 *v11; // r8
+  unsigned __int64 v12; // rax
+  unsigned __int64 v13; // rcx
+  int v15; // [rsp+50h] [rbp+8h]
 
   v3 = 0;
   v4 = -1;
@@ -63,21 +61,21 @@ __int64 __fastcall KiAllocateProcessorNumber(int a1, __int64 a2)
     *(_QWORD *)(KiSubNodes + 8LL * v4) = SchedulerSubNode;
     *(_QWORD *)(v7 + 8LL * *(unsigned __int16 *)(v5 + 6) + 32) = SchedulerSubNode;
 LABEL_15:
-    v13 = &KiGroupBlock[4 * *(unsigned __int16 *)(v5 + 6)];
-    LOWORD(v17) = *(_WORD *)(v5 + 6);
-    v12 = 0;
-    v14 = *v13 + 1;
-    _BitScanReverse64(&v15, v14);
-    *v13 |= v14;
-    HIWORD(v17) = (unsigned __int8)v15;
-    *(_DWORD *)a2 = v17;
+    v11 = &KiGroupBlock[4 * *(unsigned __int16 *)(v5 + 6)];
+    LOWORD(v15) = *(_WORD *)(v5 + 6);
+    v10 = 0;
+    v12 = *v11 + 1;
+    _BitScanReverse64(&v13, v12);
+    *v11 |= v12;
+    HIWORD(v15) = (unsigned __int8)v13;
+    *(_DWORD *)a2 = v15;
     *(_QWORD *)(v5 + 16) |= 1LL << *(_BYTE *)(a2 + 2);
-    return v12;
+    return v10;
   }
-  v12 = -1073741670;
+  v10 = -1073741670;
   if ( v3 )
   {
-    KiUncommitGroupSubNodeAssignments(*(_WORD *)(v5 + 6), v10, v11, 3221225626LL);
+    KiUncommitGroupSubNodeAssignments(*(_WORD *)(v5 + 6));
   }
-  return v12;
+  return v10;
 }

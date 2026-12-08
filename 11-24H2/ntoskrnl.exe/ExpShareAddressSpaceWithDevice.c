@@ -100,7 +100,7 @@ __int64 __fastcall ExpShareAddressSpaceWithDevice(
   if ( v10 >= 0 )
   {
     --CurrentThread->KernelApcDisable;
-    v11 = KeAbPreAcquire(Process + 1552, 0LL, 0LL);
+    v11 = KeAbPreAcquire(Process + 1552, 0LL);
     v13 = v11;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(Process + 1552), 0LL) )
     {
@@ -161,7 +161,7 @@ LABEL_80:
       }
       __writecr8(CurrentIrql);
     }
-    v19 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL, 0LL);
+    v19 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL);
     v21 = v19;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpAtsSvmDeviceListLock, 0LL) )
     {

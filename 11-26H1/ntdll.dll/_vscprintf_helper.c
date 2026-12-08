@@ -31,7 +31,7 @@ __int64 __fastcall vscprintf_helper(__int64 (__fastcall *a1)(__int64 *), __int64
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
 }

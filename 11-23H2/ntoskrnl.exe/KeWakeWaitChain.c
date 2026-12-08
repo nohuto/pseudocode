@@ -29,7 +29,7 @@ __int64 __fastcall KeWakeWaitChain(volatile signed __int32 **a1, int a2, char a3
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r12
   int v12; // ecx
-  unsigned int Priority; // edx
+  char Priority; // dl
   volatile signed __int32 *v14; // rax
   volatile signed __int32 *v15; // r13
   __int64 v16; // rcx
@@ -59,7 +59,7 @@ __int64 __fastcall KeWakeWaitChain(volatile signed __int32 **a1, int a2, char a3
   __int64 v40; // [rsp+58h] [rbp-50h]
   volatile signed __int32 *v41; // [rsp+60h] [rbp-48h]
   char v42; // [rsp+68h] [rbp-40h]
-  unsigned int i; // [rsp+C8h] [rbp+20h]
+  char i; // [rsp+C8h] [rbp+20h]
 
   v3 = *a1;
   v5 = 0;

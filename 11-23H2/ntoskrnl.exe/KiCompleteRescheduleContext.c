@@ -37,10 +37,7 @@ __int64 __fastcall KiCompleteRescheduleContext(_BYTE *a1, __int64 a2)
   {
     do
     {
-      KiCompleteRescheduleContextEntry(
-        (__int64)&a1[32 * v2 + 16 + 8 * (unsigned int)v2],
-        a2,
-        (unsigned int)v2 + 2LL + 4 * v2);
+      KiCompleteRescheduleContextEntry((__int64)&a1[32 * v2 + 16 + 8 * (unsigned int)v2], a2);
       result = (unsigned __int8)*a1;
       v2 = (unsigned int)(v2 + 1);
     }

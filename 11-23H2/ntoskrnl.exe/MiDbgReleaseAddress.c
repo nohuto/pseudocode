@@ -18,7 +18,7 @@ void __fastcall MiDbgReleaseAddress(unsigned __int64 a1, __int64 *a2, char a3)
   __int64 v3; // rbx
   __int64 v6; // rdi
   unsigned __int64 v7; // rax
-  __int64 *v8; // rdi
+  _QWORD *v8; // rdi
   int v9; // ebp
   unsigned __int64 LeafVa; // rax
   unsigned int v11; // edx
@@ -39,7 +39,7 @@ void __fastcall MiDbgReleaseAddress(unsigned __int64 a1, __int64 *a2, char a3)
     v6 = (a1 >> 9) & 0x7FFFFFFFF8LL;
     v7 = 0xFFFFF68000000000uLL;
   }
-  v8 = (__int64 *)(v7 + v6);
+  v8 = (_QWORD *)(v7 + v6);
   _InterlockedIncrement(&dword_140C68114);
   v9 = 0;
   if ( MiPteInShadowRange((unsigned __int64)v8) )
@@ -70,7 +70,7 @@ LABEL_5:
   *v8 = v3;
   if ( v9 )
   {
-    MiWritePteShadow((__int64)v8, v3);
+    MiWritePteShadow((__int64)v8);
   }
   _InterlockedDecrement(&dword_140C68114);
   LeafVa = MiGetLeafVa(a1);

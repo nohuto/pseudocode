@@ -32,7 +32,7 @@
  *     PsReferencePartitionSafe
  */
 
-LARGE_INTEGER __fastcall MiWorkingSetManager(unsigned __int64 a1, int a2)
+LARGE_INTEGER __fastcall MiWorkingSetManager(__int64 a1, int a2)
 {
   __int64 v4; // rdi
   int v5; // ebp

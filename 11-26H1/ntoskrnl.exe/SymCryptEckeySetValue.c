@@ -64,21 +64,29 @@ __int64 __fastcall SymCryptEckeySetValue(
   __int64 v27; // rdi
   unsigned int v28; // ecx
   __int64 v29; // rdx
-  __int64 v30; // rdi
-  unsigned int v31; // [rsp+50h] [rbp-58h]
+  unsigned int v30; // [rsp+50h] [rbp-58h]
+  int v31; // [rsp+54h] [rbp-54h]
   __int64 v32; // [rsp+58h] [rbp-50h]
   _QWORD *v33; // [rsp+58h] [rbp-50h]
   _DWORD *v34; // [rsp+60h] [rbp-48h]
   __int64 v35; // [rsp+60h] [rbp-48h]
   char v39[8]; // [rsp+E0h] [rbp+38h]
   unsigned int v40; // [rsp+E8h] [rbp+40h]
-  __int64 v41; // [rsp+E8h] [rbp+40h]
 
   v9 = a4;
   v11 = *(_QWORD *)(a8 + 8);
   v40 = *(_DWORD *)(v11 + 36);
   v13 = SymCryptEcurveDigitsofScalarMultiplier(v11);
-  if ( (a7 & 0xFFFFCCFF) != 0 || (a7 & 0x3000) == 0 || (a7 & 0x100) == 0 && (a7 & 0x200) != 0 )
+  if ( (a7 & 0xFFFFCCFF) != 0 )
+  {
+    return 32782;
+  }
+  if ( (a7 & 0x3000) == 0 )
+  {
+    return 32782;
+  }
+  v31 = a7 & 0x100;
+  if ( (a7 & 0x100) == 0 && (a7 & 0x200) != 0 )
   {
     return 32782;
   }
@@ -100,9 +108,9 @@ LABEL_12:
       }
       if ( a1 )
       {
-        v31 = SymCryptSizeofIntFromDigits(v13);
-        v18 = SymCryptIntCreate(v17, v31, v13);
-        v32 = (__int64)v17 + v31;
+        v30 = SymCryptSizeofIntFromDigits(v13);
+        v18 = SymCryptIntCreate(v17, v30, v13);
+        v32 = (__int64)v17 + v30;
         v34 = (_DWORD *)SymCryptModElementCreate(v32, v40, *(_QWORD *)(v11 + 624));
         v14 = SymCryptIntSetValue(a1, a2, a5, (__int64)v18);
         if ( v14 )
@@ -140,7 +148,7 @@ LABEL_54:
           }
         }
         v22 = (_QWORD *)(v40 + v32);
-        v23 = v16 - v40 - v31;
+        v23 = v16 - v40 - v30;
         v24 = *(_DWORD *)(v11 + 64);
         v33 = v22;
         if ( v24 )
@@ -173,7 +181,7 @@ LABEL_19:
       v35 = (__int64)v26;
       if ( a3 )
       {
-        v14 = SymCryptEcpointSetValue(v11, a3, v9, a5, a6, v26, 1u, v17, v16);
+        v14 = SymCryptEcpointSetValue(v11, a3, v9, a5, a6, v26, 1, v17, v16);
         if ( v14 )
         {
           goto LABEL_54;
@@ -201,8 +209,6 @@ LABEL_19:
         v28 = v16;
         v29 = (__int64)v17;
       }
-      v30 = v28;
-      v41 = v29;
       v14 = SymCryptEcpointScalarMul(v11, *(_QWORD *)(a8 + 24), 0LL, 0x20u, (__int64)v26, v29, v28);
       if ( v14 )
       {
@@ -210,7 +216,7 @@ LABEL_19:
       }
       if ( a3 )
       {
-        if ( !(unsigned int)SymCryptEcpointIsEqual(v11, v35, *(_QWORD *)(a8 + 16), 0LL, v41, v30) )
+        if ( !(unsigned int)SymCryptEcpointIsEqual(v11, v35) )
         {
           goto LABEL_19;
         }
@@ -225,7 +231,7 @@ LABEL_19:
       }
 LABEL_46:
       *(_DWORD *)a8 = a7;
-      if ( (a7 & 0x100) == 0 )
+      if ( !v31 )
       {
         if ( (a7 & 0x1000) != 0 )
         {

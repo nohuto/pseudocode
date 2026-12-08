@@ -33,15 +33,7 @@ void __fastcall VIDMM_DEVICE::EnsureSchedulable(VIDMM_DEVICE *this, char a2)
     if ( v4 && *(struct _KTHREAD **)(v4 + 8) == KeGetCurrentThread() )
     {
       WdLogSingleEntry1(1LL, 1453LL);
-      DxgkLogInternalTriageEvent(
-        v8,
-        262146LL,
-        v9,
-        (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-        1453LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v8, 262146LL, v9);
     }
     KeEnterCriticalRegion();
     if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v4, 0) )

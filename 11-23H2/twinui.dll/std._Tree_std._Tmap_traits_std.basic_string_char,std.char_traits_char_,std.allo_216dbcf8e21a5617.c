@@ -24,7 +24,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::string,std::string,std::les
   _QWORD *v8; // r13
   __int64 v9; // rbx
   __int64 v10; // rdi
-  unsigned __int8 v11; // r15
+  char v11; // r15
   _QWORD *v12; // rdx
   unsigned __int64 v13; // r15
   const void *v14; // rcx

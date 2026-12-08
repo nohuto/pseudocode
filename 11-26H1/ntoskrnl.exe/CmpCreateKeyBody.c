@@ -44,7 +44,7 @@ __int64 __fastcall CmpCreateKeyBody(
         _QWORD *a7,
         __int64 a8)
 {
-  unsigned __int8 v8; // r12
+  char v8; // r12
   volatile signed __int64 *v9; // r15
   signed __int64 v10; // rax
   __int64 v11; // rdi

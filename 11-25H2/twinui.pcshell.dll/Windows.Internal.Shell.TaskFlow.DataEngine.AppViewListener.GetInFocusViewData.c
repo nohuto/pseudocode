@@ -35,7 +35,7 @@ __int64 __fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListen
       Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListener::TryCreateAppExecutionDataForAppState(
         (__int64)this - 24,
         (__int64 *)&v11,
-        2u,
+        2,
         v10);
       if ( v11 )
       {

@@ -132,7 +132,7 @@ NTSTATUS NtSetInformationProcess(
   __int128 *v5; // rbx
   __int64 v7; // r14
   struct _KTHREAD *CurrentThread; // r11
-  unsigned __int8 PreviousMode; // r12
+  char PreviousMode; // r12
   int v10; // eax
   unsigned __int64 v11; // rcx
   NTSTATUS result; // eax
@@ -341,12 +341,12 @@ NTSTATUS NtSetInformationProcess(
   signed int v218; // ebx
   void *v219; // rbx
   void *v220; // rbx
-  _QWORD *CurrentProcess; // rax
-  __int64 v222; // rdx
+  _KPROCESS *CurrentProcess; // rax
+  struct _LIST_ENTRY *Blink; // rdx
   __int64 v223; // rcx
   __int64 *v224; // r8
   int v225; // ebx
-  int v226; // eax
+  int Flink; // eax
   unsigned int v227; // eax
   int v228; // eax
   unsigned int v229; // eax
@@ -354,16 +354,16 @@ NTSTATUS NtSetInformationProcess(
   unsigned int v231; // eax
   const void *v232; // rbx
   SIZE_T v233; // rdi
-  PVOID v234; // rax
+  _KPROCESS *v234; // rax
   PVOID v235; // rcx
   _QWORD *v236; // rax
   unsigned int v237; // ecx
   const void *v238; // rbx
   SIZE_T v239; // rdi
-  PVOID v240; // rax
+  _KPROCESS *v240; // rax
   _QWORD *v241; // rax
   unsigned __int64 v242; // rbx
-  _QWORD *v243; // rax
+  _KPROCESS *v243; // rax
   _DWORD *v244; // rax
   _DWORD *v245; // r15
   signed __int32 v246[8]; // [rsp+0h] [rbp-508h] BYREF
@@ -375,7 +375,7 @@ NTSTATUS NtSetInformationProcess(
   __int64 v252; // [rsp+60h] [rbp-4A8h] BYREF
   PVOID P; // [rsp+68h] [rbp-4A0h]
   char v254; // [rsp+71h] [rbp-497h]
-  unsigned __int8 v255; // [rsp+74h] [rbp-494h]
+  char v255; // [rsp+74h] [rbp-494h]
   unsigned __int16 v256; // [rsp+78h] [rbp-490h] BYREF
   ULONG v257; // [rsp+80h] [rbp-488h]
   void *Src[2]; // [rsp+88h] [rbp-480h] BYREF
@@ -2765,30 +2765,30 @@ LABEL_82:
       {
         return STATUS_INVALID_PARAMETER;
       }
-      CurrentProcess = (_QWORD *)PsGetCurrentProcess();
+      CurrentProcess = PsGetCurrentProcess();
       Object = CurrentProcess;
-      v222 = CurrentProcess[92];
-      if ( !v222 )
+      Blink = CurrentProcess[1].ProcessListEntry.Blink;
+      if ( !Blink )
       {
         return STATUS_ACCESS_DENIED;
       }
       v223 = 0LL;
-      v224 = (__int64 *)CurrentProcess[98];
+      v224 = (__int64 *)CurrentProcess[1].ReadyTime;
       if ( v224 )
       {
         v223 = *v224;
       }
       v225 = (unsigned __int8)v220 & 1;
-      v226 = *(_DWORD *)(v222 + 1984);
+      Flink = (int)Blink[124].Flink;
       if ( v225 )
       {
-        v227 = v226 | 1;
+        v227 = Flink | 1;
       }
       else
       {
-        v227 = v226 & 0xFFFFFFFE;
+        v227 = Flink & 0xFFFFFFFE;
       }
-      *(_DWORD *)(v222 + 1984) = v227;
+      LODWORD(Blink[124].Flink) = v227;
       if ( v223 )
       {
         v228 = *(_DWORD *)(v223 + 1140);
@@ -2896,7 +2896,7 @@ LABEL_82:
       {
         return result;
       }
-      v234 = (PVOID)PsGetCurrentProcess();
+      v234 = PsGetCurrentProcess();
       v235 = Object;
       if ( Object == v234 && (*((_DWORD *)Object + 469) & 0x40000000) != 0 )
       {
@@ -2973,7 +2973,7 @@ LABEL_82:
       {
         return result;
       }
-      v240 = (PVOID)PsGetCurrentProcess();
+      v240 = PsGetCurrentProcess();
       v235 = Object;
       if ( Object == v240 && (*((_DWORD *)Object + 469) & 0x40000000) != 0 )
       {
@@ -3058,14 +3058,14 @@ LABEL_1007:
         return result;
       }
       ObfDereferenceObjectWithTag(Object, 'yQsP');
-      if ( Object != (PVOID)PsGetCurrentProcess() )
+      if ( Object != PsGetCurrentProcess() )
       {
         return STATUS_INVALID_PARAMETER;
       }
 LABEL_1036:
-      v243 = (_QWORD *)PsGetCurrentProcess();
+      v243 = PsGetCurrentProcess();
       Object = v243;
-      if ( v243[98] )
+      if ( v243[1].ReadyTime )
       {
         return STATUS_INVALID_PARAMETER;
       }
@@ -3241,7 +3241,7 @@ LABEL_105:
       {
         return STATUS_NOT_SUPPORTED;
       }
-      KeChangeMemoryAttributes(PreviousMode);
+      KeChangeMemoryAttributes();
       return 0;
     default:
       return STATUS_INVALID_INFO_CLASS;
@@ -3320,7 +3320,7 @@ LABEL_532:
         v13 = STATUS_INVALID_PARAMETER;
         goto LABEL_532;
       }
-      if ( PsIsSystemWideMitigationOptionSet(9LL, 2LL) )
+      if ( PsIsSystemWideMitigationOptionSet() )
       {
         v126 = (unsigned __int8 *)Object;
         goto LABEL_531;

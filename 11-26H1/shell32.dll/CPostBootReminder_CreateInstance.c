@@ -9,7 +9,7 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall CPostBootReminder_CreateInstance(__int64 a1, _DWORD *a2, __int64 *a3)
+__int64 __fastcall CPostBootReminder_CreateInstance(__int64 a1, _DWORD *a2, _QWORD *a3)
 {
   unsigned int v5; // edi
   volatile int *v6; // rdx

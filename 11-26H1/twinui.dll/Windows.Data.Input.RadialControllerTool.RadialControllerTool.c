@@ -16,8 +16,8 @@ Windows::Data::Input::RadialControllerTool *__fastcall Windows::Data::Input::Rad
         const struct Windows::Data::Input::RadialControllerTool *a2)
 {
   *(_DWORD *)this = *(_DWORD *)a2;
-  std::wstring::wstring((_QWORD *)this + 1, (__int64)a2 + 8);
-  std::wstring::wstring((_QWORD *)this + 5, (__int64)a2 + 40);
+  std::wstring::wstring((_QWORD *)this + 1);
+  std::wstring::wstring((_QWORD *)this + 5);
   std::vector<int>::vector<int>((void **)this + 9, (__int64)a2 + 72);
   std::vector<int>::vector<int>((void **)this + 12, (__int64)a2 + 96);
   std::vector<int>::vector<int>((void **)this + 15, (__int64)a2 + 120);

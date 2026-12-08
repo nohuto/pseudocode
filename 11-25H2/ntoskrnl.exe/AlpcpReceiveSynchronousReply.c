@@ -52,7 +52,7 @@ __int64 __fastcall AlpcpReceiveSynchronousReply(
     }
     return 3221227265LL;
   }
-  v11 = KeAbPreAcquire(v10 - 16, 0LL, 0LL);
+  v11 = KeAbPreAcquire(v10 - 16, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v10 - 16), 0LL) )
   {
@@ -142,7 +142,7 @@ LABEL_19:
     }
   }
   *(_WORD *)(v10 + 244) |= 0x2000u;
-  v19 = KeAbPreAcquire(v8 + 352, 0LL, 0LL);
+  v19 = KeAbPreAcquire(v8 + 352, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v8 + 352), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(v8 + 352), 0, v19, v8 + 352);

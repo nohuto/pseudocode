@@ -16,33 +16,28 @@ __int64 NtUserRemoteRedrawScreen()
   __int64 v5; // r9
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  unsigned int v9; // ebx
-  __int64 v10; // r8
+  unsigned int v8; // ebx
   __int64 UserSessionState; // rax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
+  __int64 v10; // rdx
 
   EnterCrit(0LL, 0LL);
   v1 = *(_QWORD *)(W32GetUserGdiSessionState(v0) + 40);
   if ( PsGetCurrentProcess(v3, v2, v4, v5) == v1 )
   {
-    if ( *(_DWORD *)(W32GetUserSessionState(v7, v6, v8) + 70272)
-      || *(_DWORD *)(W32GetUserSessionState(v7, v6, v10) + 70124) )
+    if ( *(_DWORD *)(W32GetUserSessionState(v7, v6) + 70272) || *(_DWORD *)(W32GetUserSessionState(v7, v6) + 70124) )
     {
-      UserSessionState = W32GetUserSessionState(v7, v6, v10);
-      v9 = RemoteRedrawScreen((void **)(UserSessionState + 20320), v12, v13, v14);
+      UserSessionState = W32GetUserSessionState(v7, v6);
+      v8 = RemoteRedrawScreen((void **)(UserSessionState + 20320), v10);
     }
     else
     {
-      v9 = -1073741823;
+      v8 = -1073741823;
     }
   }
   else
   {
-    v9 = -1073741790;
+    v8 = -1073741790;
   }
   UserSessionSwitchLeaveCrit(v7, v6);
-  return v9;
+  return v8;
 }

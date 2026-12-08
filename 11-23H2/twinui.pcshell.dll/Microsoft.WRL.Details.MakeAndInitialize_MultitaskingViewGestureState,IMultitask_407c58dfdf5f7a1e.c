@@ -37,8 +37,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<MultitaskingViewGe
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,IMultitaskingViewGestureState,IMultitaskingViewGestureStateInternal,Microsoft::WRL::FtmBase>::CanCastTo(
                     (__int64)v3,
-                    v4,
-                    (__int64)a1);
+                    v4);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(MultitaskingViewGestureState *))(*(_QWORD *)*a1 + 8LL))(*a1);

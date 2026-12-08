@@ -10,7 +10,7 @@
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::ChainInterfaces<IContextMenu3,IContextMenu2,IContextMenu,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IShellExtInit,IFileOperationProgressSink>::CanCastTo(
         __int64 a1,
         _DWORD *a2,
-        __int64 *a3)
+        _QWORD *a3)
 {
   unsigned int v3; // r10d
   __int64 v4; // r9
@@ -48,7 +48,7 @@ LABEL_10:
     goto LABEL_20;
   }
 LABEL_5:
-  if ( InlineIsEqualGUID(a2, &GUID_04b0f1a7_9490_44bc_96e1_4296a31252e2, a3, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_04b0f1a7_9490_44bc_96e1_4296a31252e2) )
   {
     v5 = v4 + 16;
 LABEL_20:

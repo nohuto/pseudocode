@@ -25,52 +25,51 @@ char __fastcall CDWMDisplaySet::IsEquivalentRotated(__m128i *this, __m128i *a2)
   const struct CDWMDisplay *v8; // r10
   int v9; // r15d
   int v10; // ecx
-  __int64 v12; // rdx
-  int v13; // edx
-  __m128i v14; // xmm2
-  bool v15; // si
-  __m128i v16; // xmm6
-  int v17; // r8d
-  __int32 v18; // r9d
-  __int64 v19; // rdx
-  int v20; // ecx
-  __m128i v21; // [rsp+38h] [rbp-D0h] BYREF
-  __m128i v22; // [rsp+48h] [rbp-C0h] BYREF
-  void *v23[3]; // [rsp+58h] [rbp-B0h] BYREF
-  __int64 v24; // [rsp+70h] [rbp-98h]
-  void *v25[3]; // [rsp+78h] [rbp-90h] BYREF
-  int v26; // [rsp+90h] [rbp-78h]
-  _BYTE v27[56]; // [rsp+98h] [rbp-70h] BYREF
-  __m128i v28; // [rsp+D0h] [rbp-38h]
-  int v29; // [rsp+174h] [rbp+6Ch]
-  int v30; // [rsp+178h] [rbp+70h]
-  int v31; // [rsp+190h] [rbp+88h]
+  int v12; // edx
+  __m128i v13; // xmm2
+  bool v14; // si
+  __m128i v15; // xmm6
+  int v16; // r8d
+  __int32 v17; // r9d
+  int v18; // edx
+  int v19; // ecx
+  __m128i v20; // [rsp+38h] [rbp-D0h] BYREF
+  __m128i v21; // [rsp+48h] [rbp-C0h] BYREF
+  void *v22[3]; // [rsp+58h] [rbp-B0h] BYREF
+  __int64 v23; // [rsp+70h] [rbp-98h]
+  void *v24[3]; // [rsp+78h] [rbp-90h] BYREF
+  int v25; // [rsp+90h] [rbp-78h]
+  _BYTE v26[56]; // [rsp+98h] [rbp-70h] BYREF
+  __m128i v27; // [rsp+D0h] [rbp-38h]
+  int v28; // [rsp+174h] [rbp+6Ch]
+  int v29; // [rsp+178h] [rbp+70h]
+  int v30; // [rsp+190h] [rbp+88h]
 
-  DynArrayImpl<0>::DynArrayImpl<0>((__int64)v25, 0LL, 0);
-  DynArrayImpl<0>::DynArrayImpl<0>((__int64)v23, v4, v5);
+  DynArrayImpl<0>::DynArrayImpl<0>((__int64)v24, 0LL, 0);
+  DynArrayImpl<0>::DynArrayImpl<0>((__int64)v22, v4, v5);
   if ( this[4].m128i_i32[0] != a2[4].m128i_i32[0] )
   {
     goto LABEL_8;
   }
   v6 = 0;
-  if ( (int)CDWMDisplaySet::GetClonePrimaryDisplaysNoRef((__int64)this, (__int64)v25) < 0 )
+  if ( (int)CDWMDisplaySet::GetClonePrimaryDisplaysNoRef((__int64)this, (__int64)v24) < 0 )
   {
     goto LABEL_8;
   }
-  if ( (int)CDWMDisplaySet::GetClonePrimaryDisplaysNoRef((__int64)a2, (__int64)v23) < 0 )
+  if ( (int)CDWMDisplaySet::GetClonePrimaryDisplaysNoRef((__int64)a2, (__int64)v22) < 0 )
   {
     goto LABEL_8;
   }
-  if ( v26 != 1 )
+  if ( v25 != 1 )
   {
     goto LABEL_8;
   }
-  if ( (_DWORD)v24 != 1 )
+  if ( (_DWORD)v23 != 1 )
   {
     goto LABEL_8;
   }
-  v7 = *(CDWMDisplay **)v25[0];
-  if ( !CDWMDisplay::IsRenderTargetEquivalentTo(*(CDWMDisplay **)v25[0], *(const struct CDWMDisplay **)v23[0]) )
+  v7 = *(CDWMDisplay **)v24[0];
+  if ( !CDWMDisplay::IsRenderTargetEquivalentTo(*(CDWMDisplay **)v24[0], *(const struct CDWMDisplay **)v22[0]) )
   {
     goto LABEL_8;
   }
@@ -80,65 +79,63 @@ char __fastcall CDWMDisplaySet::IsEquivalentRotated(__m128i *this, __m128i *a2)
   {
     goto LABEL_8;
   }
-  v14 = this[1];
-  v22 = v14;
-  v15 = ((v9 - 2) & 0xFFFFFFFD) == 0;
+  v13 = this[1];
+  v21 = v13;
+  v14 = ((v9 - 2) & 0xFFFFFFFD) == 0;
   if ( ((v10 - 2) & 0xFFFFFFFD) == 0 )
   {
-    v15 = ((v9 - 2) & 0xFFFFFFFD) != 0;
+    v14 = ((v9 - 2) & 0xFFFFFFFD) != 0;
   }
-  if ( v15 )
+  if ( v14 )
   {
-    v20 = a2[1].m128i_i32[1];
-    v21.m128i_i32[0] = v20;
-    v19 = a2[1].m128i_u32[0];
-    v21.m128i_i32[1] = a2[1].m128i_i32[0];
-    v18 = a2[1].m128i_i32[3];
-    v21.m128i_i32[2] = v18;
-    v17 = a2[1].m128i_i32[2];
-    v21.m128i_i32[3] = v17;
-    v16 = v21;
+    v19 = a2[1].m128i_i32[1];
+    v20.m128i_i32[0] = v19;
+    v18 = a2[1].m128i_i32[0];
+    v20.m128i_i32[1] = v18;
+    v17 = a2[1].m128i_i32[3];
+    v20.m128i_i32[2] = v17;
+    v16 = a2[1].m128i_i32[2];
+    v20.m128i_i32[3] = v16;
+    v15 = v20;
   }
   else
   {
-    v16 = a2[1];
-    v21 = v16;
-    v17 = _mm_cvtsi128_si32(_mm_srli_si128(v16, 12));
-    v18 = a2[1].m128i_i32[2];
-    v19 = (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v16, 4));
-    v20 = _mm_cvtsi128_si32(v16);
+    v15 = a2[1];
+    v20 = v15;
+    v16 = _mm_cvtsi128_si32(_mm_srli_si128(v15, 12));
+    v17 = a2[1].m128i_i32[2];
+    v18 = _mm_cvtsi128_si32(_mm_srli_si128(v15, 4));
+    v19 = _mm_cvtsi128_si32(v15);
   }
-  if ( v14.m128i_i32[0] == v20
-    && v14.m128i_i32[1] == (_DWORD)v19
-    && _mm_srli_si128(v14, 8).m128i_u64[0] == __PAIR64__(v17, v18)
-    || TMilRect<int,tagRECT,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(&v22, v19)
-    && TMilRect<int,tagRECT,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(&v21, v12)
-    || TMilRect<int,tagRECT,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(&v22)
-    && TMilRect<int,tagRECT,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(&v21) )
+  if ( v13.m128i_i32[0] == v19 && v13.m128i_i32[1] == v18 && _mm_srli_si128(v13, 8).m128i_u64[0] == __PAIR64__(v16, v17)
+    || TMilRect<int,tagRECT,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(&v21)
+    && TMilRect<int,tagRECT,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(&v20)
+    || TMilRect<int,tagRECT,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(&v21)
+    && TMilRect<int,tagRECT,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(&v20) )
   {
-    CDWMDisplay::CDWMDisplay((CDWMDisplay *)v27, v8);
-    v31 = v9;
-    if ( v15 )
+    CDWMDisplay::CDWMDisplay((CDWMDisplay *)v26, v8);
+    v30 = v9;
+    if ( v14 )
     {
-      v28 = v16;
-      v13 = v29;
-      v29 = v30;
-      v30 = v13;
+      v27 = v15;
+      v12 = v28;
+      v28 = v29;
+      v29 = v12;
     }
-    if ( CDWMDisplay::IsEquivalentTo(v7, (const struct CDWMDisplay *)v27) )
+    if ( CDWMDisplay::IsEquivalentTo(v7, (const struct CDWMDisplay *)v26) )
     {
       v6 = 1;
     }
-    CDWMDisplay::~CDWMDisplay((CDWMDisplay *)v27);
-    DynArrayImpl<0>::~DynArrayImpl<0>(v23);
-    DynArrayImpl<0>::~DynArrayImpl<0>(v25);
+    CDWMDisplay::~CDWMDisplay((CDWMDisplay *)v26);
+    DynArrayImpl<0>::~DynArrayImpl<0>(v22);
+    DynArrayImpl<0>::~DynArrayImpl<0>(v24);
     return v6;
   }
   else
   {
 LABEL_8:
-    DynArrayImpl<0>::~DynArrayImpl<0>(v23);
-    DynArrayImpl<0>::~DynArrayImpl<0>(v25);
+    DynArrayImpl<0>::~DynArrayImpl<0>(v22);
+    DynArrayImpl<0>::~DynArrayImpl<0>(v24);
     return 0;
   }
 }

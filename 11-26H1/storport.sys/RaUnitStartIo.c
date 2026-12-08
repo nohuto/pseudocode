@@ -1023,7 +1023,7 @@ LABEL_86:
     if ( !v208 )
     {
 LABEL_105:
-      v70 = StorRemoveIoGatewayItem(*(__int64 *)&Guid.Data1, 0LL, 0LL);
+      v70 = StorRemoveIoGatewayItem(*(__int64 *)&Guid.Data1, 0LL);
       v61->IoStatus.Information = 0LL;
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         && (WPP_GLOBAL_Control->Flags[0] & 8) != 0

@@ -16,11 +16,10 @@ __int64 __fastcall winrt::impl::produce<SystemSettings::Keyboard::TouchKeyboardT
 {
   __int64 v4; // rcx
   int v5; // eax
-  __int64 v6; // rdx
-  const unsigned __int16 *v7; // rax
-  volatile signed __int32 *v8; // rax
+  const unsigned __int16 *v6; // rax
+  volatile signed __int32 *v7; // rax
   __int64 result; // rax
-  volatile signed __int32 *v10; // [rsp+30h] [rbp+8h] BYREF
+  volatile signed __int32 *v9; // [rsp+30h] [rbp+8h] BYREF
 
   *a2 = 0LL;
   v4 = a1 + 68;
@@ -29,19 +28,19 @@ __int64 __fastcall winrt::impl::produce<SystemSettings::Keyboard::TouchKeyboardT
     v4 = 92LL;
   }
   v5 = std::_Atomic_storage<enum KeyboardHosting::PreloadPreference,4>::load((unsigned int *)v4);
-  v7 = SystemSettings::Keyboard::ConvertToSettingStringValue(v5, v6);
+  v6 = SystemSettings::Keyboard::ConvertToSettingStringValue(v5);
   try
   {
-    winrt::hstring::hstring((winrt::hstring *)&v10, v7);
-    v8 = v10;
-    v10 = 0LL;
-    *a2 = v8;
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v10);
+    winrt::hstring::hstring((winrt::hstring *)&v9, v6);
+    v7 = v9;
+    v9 = 0LL;
+    *a2 = v7;
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v9);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v10);
+    return (unsigned int)*winrt::to_hresult(&v9);
   }
   return result;
 }

@@ -6,35 +6,34 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall LockWindowStation(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall LockWindowStation(__int64 a1, __int64 a2)
 {
-  int v4; // edi
-  HANDLE v5; // rbx
-  int v6; // edx
-  int v7; // ecx
-  __int64 v8; // r8
+  int v3; // edi
+  HANDLE v4; // rbx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
   __int64 i; // rbx
-  int v10; // eax
+  int v8; // eax
 
-  v4 = 0;
-  v5 = *(HANDLE *)(W32GetUserSessionState(a1, a2, a3) + 64672);
-  if ( PsGetCurrentProcessId() == v5 )
+  v3 = 0;
+  v4 = *(HANDLE *)(W32GetUserSessionState(a1, a2) + 64672);
+  if ( PsGetCurrentProcessId() == v4 )
   {
     *(_DWORD *)(a1 + 32) |= 1u;
     for ( i = *(_QWORD *)(a1 + 16); i; i = *(_QWORD *)(i + 32) )
     {
-      if ( i != *(_QWORD *)(W32GetUserSessionState(v7, v6, v8) + 64104) && *(_QWORD *)(i - 40) )
+      if ( i != *(_QWORD *)(W32GetUserSessionState(v6, v5) + 64104) && *(_QWORD *)(i - 40) )
       {
-        v4 = 1;
+        v3 = 1;
         break;
       }
     }
-    v10 = *(_DWORD *)(a1 + 32);
-    if ( (v10 & 8) != 0 )
+    v8 = *(_DWORD *)(a1 + 32);
+    if ( (v8 & 8) != 0 )
     {
-      *(_DWORD *)(a1 + 32) = v10 | 2;
+      *(_DWORD *)(a1 + 32) = v8 | 2;
     }
-    return 2 - (unsigned int)(v4 != 0);
+    return 2 - (unsigned int)(v3 != 0);
   }
   else
   {

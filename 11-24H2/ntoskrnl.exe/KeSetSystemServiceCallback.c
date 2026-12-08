@@ -59,7 +59,7 @@ __int64 __fastcall KeSetSystemServiceCallback(_BYTE *a1, char a2, __int64 a3, __
       }
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v15 = KeAbPreAcquire((__int64)&KiSystemServiceTraceCallbackLock, 0LL, 0LL);
+      v15 = KeAbPreAcquire((__int64)&KiSystemServiceTraceCallbackLock, 0LL);
       v16 = _interlockedbittestandset64((volatile signed __int32 *)&KiSystemServiceTraceCallbackLock, 0LL);
       v17 = v15;
       if ( v16 )

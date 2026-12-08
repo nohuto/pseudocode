@@ -14,10 +14,6 @@
 void __fastcall CcReapPrivateVolumeCachemap(const void **P)
 {
   __int64 v2; // rsi
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // r8
-  __int64 v6; // r9
 
   DbgPrintEx(
     0x7Fu,
@@ -33,8 +29,8 @@ void __fastcall CcReapPrivateVolumeCachemap(const void **P)
   CcNotifyWriteBehindVolume((__int64)P, 2);
   while ( P[76] != P + 76 || !CcIsDirtyCachemapListEmptyForVolume((__int64)P) )
   {
-    CcDeleteSectionsForPartition((_QWORD **)P + 80, v2, v3, v4);
-    CcDeleteSectionsForPartition((_QWORD **)P + 76, v2, v5, v6);
+    CcDeleteSectionsForPartition((_QWORD **)P + 80, v2);
+    CcDeleteSectionsForPartition((_QWORD **)P + 76, v2);
   }
   CcPostDeferredWrites(v2, (__int64)P);
   DbgPrintEx(

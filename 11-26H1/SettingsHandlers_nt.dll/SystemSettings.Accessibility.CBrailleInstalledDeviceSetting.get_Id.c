@@ -8,13 +8,12 @@
 
 HRESULT __fastcall SystemSettings::Accessibility::CBrailleInstalledDeviceSetting::get_Id(
         SystemSettings::Accessibility::CBrailleInstalledDeviceSetting *this,
-        HSTRING *a2,
-        __int64 a3)
+        HSTRING *a2)
 {
-  const WCHAR *v3; // rax
-  __int64 v4; // r9
-  HSTRING *v5; // rdx
+  const WCHAR *v2; // rax
+  __int64 v3; // r9
+  HSTRING *v4; // rdx
 
-  v3 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 216, a2, a3, this);
-  return WindowsCreateString(v3, *(_DWORD *)(v4 + 232), v5);
+  v2 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 216);
+  return WindowsCreateString(v2, *(_DWORD *)(v3 + 232), v4);
 }

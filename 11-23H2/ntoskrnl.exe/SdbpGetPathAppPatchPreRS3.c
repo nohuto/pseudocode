@@ -14,12 +14,12 @@
 __int64 __fastcall SdbpGetPathAppPatchPreRS3(wchar_t *a1, size_t a2, const wchar_t *a3, __int16 *a4)
 {
   int ProcessHostGuestArchitectures; // eax
-  unsigned int v10; // ebx
-  const char *v11; // r9
-  __int64 v12; // r8
-  int v13; // [rsp+20h] [rbp-E0h]
-  __int16 v14[2]; // [rsp+30h] [rbp-D0h] BYREF
-  __int16 v15; // [rsp+34h] [rbp-CCh] BYREF
+  unsigned int v9; // ebx
+  const char *v10; // r9
+  __int64 v11; // r8
+  int v12; // [rsp+20h] [rbp-E0h]
+  __int16 v13[2]; // [rsp+30h] [rbp-D0h] BYREF
+  __int16 v14; // [rsp+34h] [rbp-CCh] BYREF
   wchar_t pszSrc[12]; // [rsp+38h] [rbp-C8h] BYREF
   wchar_t pszDest[264]; // [rsp+50h] [rbp-B0h] BYREF
 
@@ -28,25 +28,25 @@ __int64 __fastcall SdbpGetPathAppPatchPreRS3(wchar_t *a1, size_t a2, const wchar
   {
     return 3221225507LL;
   }
-  v15 = -1;
+  v14 = -1;
   pszDest[0] = 0;
-  v14[0] = -1;
-  ProcessHostGuestArchitectures = SdbpGetProcessHostGuestArchitectures(&v15, v14, a4);
-  v10 = ProcessHostGuestArchitectures;
+  v13[0] = -1;
+  ProcessHostGuestArchitectures = SdbpGetProcessHostGuestArchitectures(&v14, v13, a4);
+  v9 = ProcessHostGuestArchitectures;
   if ( ProcessHostGuestArchitectures >= 0 )
   {
-    if ( v14[0] == 9 || v14[0] == 12 )
+    if ( v13[0] == 9 || v13[0] == 12 )
     {
       if ( !a3 )
       {
         a3 = &word_14001F134;
       }
       ProcessHostGuestArchitectures = AslPathCombine(pszSrc, (__int64)a3, pszDest, 0x104uLL);
-      v10 = ProcessHostGuestArchitectures;
+      v9 = ProcessHostGuestArchitectures;
       if ( ProcessHostGuestArchitectures < 0 )
       {
-        v11 = "AslPathCombine failed [%x]";
-        v12 = 1017LL;
+        v10 = "AslPathCombine failed [%x]";
+        v11 = 1017LL;
         goto LABEL_5;
       }
     }
@@ -57,20 +57,20 @@ __int64 __fastcall SdbpGetPathAppPatchPreRS3(wchar_t *a1, size_t a2, const wchar
         a3 = &word_14001F134;
       }
       ProcessHostGuestArchitectures = RtlStringCchCopyW(pszDest, 0x104uLL, a3);
-      v10 = ProcessHostGuestArchitectures;
+      v9 = ProcessHostGuestArchitectures;
       if ( ProcessHostGuestArchitectures < 0 )
       {
-        v11 = "RtlStringCchCopyW failed to copy FileName [%x]";
-        v12 = 1023LL;
+        v10 = "RtlStringCchCopyW failed to copy FileName [%x]";
+        v11 = 1023LL;
         goto LABEL_5;
       }
     }
-    return (unsigned int)SdbpGetPathAppPatch(a1, a2, pszDest, (__int64)a4);
+    return (unsigned int)SdbpGetPathAppPatch(a1, a2, pszDest);
   }
-  v11 = "SdbpGetProcessHostGuestArchitectures failed [%x]";
-  v12 = 1005LL;
+  v10 = "SdbpGetProcessHostGuestArchitectures failed [%x]";
+  v11 = 1005LL;
 LABEL_5:
-  v13 = ProcessHostGuestArchitectures;
-  AslLogCallPrintf(1LL, (__int64)"SdbpGetPathAppPatchPreRS3", v12, (__int64)v11, v13);
-  return v10;
+  v12 = ProcessHostGuestArchitectures;
+  AslLogCallPrintf(1LL, (__int64)"SdbpGetPathAppPatchPreRS3", v11, (__int64)v10, v12);
+  return v9;
 }

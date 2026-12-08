@@ -19,7 +19,7 @@ void __fastcall VIDMM_LINEAR_POOL::ReclaimBlock(VIDMM_LINEAR_POOL *this, _QWORD 
   if ( !*((_DWORD *)this + 4) )
   {
     WdLogSingleEntry1(1LL, 2320LL);
-    DxgkLogInternalTriageEvent(v4, 0x40000LL, v5, (__int64)L"Trying to decrement beyond 0.", 2320LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v4, 0x40000LL, v5);
   }
   --*((_DWORD *)this + 4);
   v6 = a2 + 3;

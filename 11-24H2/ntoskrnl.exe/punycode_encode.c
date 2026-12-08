@@ -35,7 +35,7 @@ __int64 __fastcall punycode_encode(wchar_t *Str1, int a2, wchar_t *a3, int *a4, 
   wchar_t *j; // rcx
   const wchar_t *v26; // rdx
   int v27; // eax
-  __int64 v28; // rdx
+  int v28; // edx
   int v29; // r15d
   int v30; // r10d
   int v31; // r11d
@@ -64,7 +64,7 @@ __int64 __fastcall punycode_encode(wchar_t *Str1, int a2, wchar_t *a3, int *a4, 
   wchar_t *v55; // [rsp+58h] [rbp-70h]
   wchar_t *v56; // [rsp+60h] [rbp-68h]
   wchar_t *v57; // [rsp+68h] [rbp-60h]
-  unsigned int v59; // [rsp+D8h] [rbp+10h]
+  int v59; // [rsp+D8h] [rbp+10h]
   NTSTRSAFE_PWSTR ppszDestEnd; // [rsp+E0h] [rbp+18h] BYREF
   _DWORD *v61; // [rsp+E8h] [rbp+20h]
 
@@ -193,8 +193,8 @@ LABEL_89:
           goto LABEL_92;
         }
       }
-      v28 = (unsigned int)pcchRemaining;
-      v59 = (unsigned int)pcchRemaining;
+      v28 = (int)pcchRemaining;
+      v59 = (int)pcchRemaining;
       if ( v19 > 0 )
       {
         if ( v7 >= v14 )
@@ -215,7 +215,7 @@ LABEL_89:
         {
           do
           {
-            UTF32 = GetUTF32(v32, v28, (__int64)i, (__int64)v32);
+            UTF32 = GetUTF32(v32);
             if ( UTF32 >= v29 && UTF32 < v31 )
             {
               v31 = UTF32;
@@ -234,7 +234,7 @@ LABEL_89:
         v37 = (v31 - v29) * (v19 - v28 + 1) + v30;
         while ( v36 < v9 )
         {
-          v38 = GetUTF32(v36, v28, (__int64)i, (unsigned int)(v37 + 1));
+          v38 = GetUTF32(v36);
           v53 = v38;
           if ( v38 >= v31 )
           {

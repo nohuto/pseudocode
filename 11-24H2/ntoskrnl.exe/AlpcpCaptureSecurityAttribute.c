@@ -90,7 +90,7 @@ __int64 __fastcall AlpcpCaptureSecurityAttribute(char *SiloContext, __int64 a2, 
       {
         v14 = v24 - 16;
         v15 = (volatile signed __int64 *)(v10 + 48);
-        v16 = KeAbPreAcquire(v10 + 48, 0LL, 0LL);
+        v16 = KeAbPreAcquire(v10 + 48, 0LL);
         if ( _InterlockedCompareExchange64(v15, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx(v13 + 1, 0, v16, (__int64)(v13 + 1));

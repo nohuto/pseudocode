@@ -30,8 +30,7 @@ void __fastcall VIDMM_GLOBAL::NotifyContextAllocationEviction(VIDMM_GLOBAL *this
     v4 = *(_QWORD *)(v2 + 256);
     if ( v4 )
     {
-      LOBYTE(a2) = 1;
-      VidSchSwitchFromContext(v4, (__int64)a2);
+      VidSchSwitchFromContext(v4);
     }
   }
 }

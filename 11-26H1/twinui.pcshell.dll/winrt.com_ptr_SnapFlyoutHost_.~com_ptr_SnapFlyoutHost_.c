@@ -22,10 +22,7 @@
  */
 
 // attributes: thunk
-void __fastcall winrt::com_ptr<SnapFlyoutHost>::~com_ptr<SnapFlyoutHost>(_QWORD **a1, __int64 a2, __int64 a3)
+void __fastcall winrt::com_ptr<SnapFlyoutHost>::~com_ptr<SnapFlyoutHost>(_QWORD **a1)
 {
-  winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-    a1,
-    a2,
-    a3);
+  winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(a1);
 }

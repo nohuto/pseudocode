@@ -63,6 +63,6 @@ char __fastcall ObpAuditObjectAccess(unsigned int *a1, unsigned __int64 a2, __in
     }
     ExUnlockHandleTableEntry((__int64)a1, a3);
   }
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return (char)P;
 }

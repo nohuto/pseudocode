@@ -13,121 +13,117 @@
  *     WPP_RECORDER_AND_TRACE_SF_D
  */
 
-void __fastcall CRecalcProp::PruneRecalcStateList(
-        const struct tagWND **this,
-        struct CRecalcState *a2,
-        __int64 a3,
-        __int64 a4)
+void __fastcall CRecalcProp::PruneRecalcStateList(const struct tagWND **this, struct CRecalcState *a2)
 {
-  CRecalcState **v4; // rdi
-  unsigned int v5; // r14d
-  unsigned int *v8; // r8
-  char v9; // bp
-  char v10; // si
-  CRecalcState *v11; // rcx
-  CRecalcState *v12; // rdx
-  __int64 v13; // rcx
-  int v14; // ebx
+  CRecalcState **v2; // rdi
+  unsigned int v3; // r14d
+  unsigned int *v6; // r8
+  char v7; // bp
+  char v8; // si
+  CRecalcState *v9; // rcx
+  CRecalcState *v10; // rdx
+  __int64 v11; // rcx
+  int v12; // ebx
   __int64 UserSessionState; // rax
-  char v16; // bp
-  char v17; // si
-  int v18; // ebx
-  __int64 v19; // rax
-  __int64 v20; // [rsp+40h] [rbp-38h]
+  char v14; // bp
+  char v15; // si
+  int v16; // ebx
+  __int64 v17; // rax
+  __int64 v18; // [rsp+40h] [rbp-38h]
 
-  v4 = this + 5;
-  v5 = 0;
+  v2 = this + 5;
+  v3 = 0;
   while ( 1 )
   {
-    v8 = &WPP_RECORDER_INITIALIZED;
-    if ( !*v4 || v5 >= 3 )
+    v6 = &WPP_RECORDER_INITIALIZED;
+    if ( !*v2 || v3 >= 3 )
     {
       break;
     }
-    if ( *v4 == a2 )
+    if ( *v2 == a2 )
     {
 LABEL_7:
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-        || (v9 = 1, WPP_GLOBAL_Control->Level < 5u) )
+        || (v7 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        v9 = 0;
+        v7 = 0;
       }
       if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-        || (v10 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+        || (v8 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
       {
-        v10 = 0;
+        v8 = 0;
       }
-      if ( v9 || v10 )
+      if ( v7 || v8 )
       {
-        v13 = *((_QWORD *)*v4 + 2);
-        v14 = *(_DWORD *)(v13 + 12);
-        UserSessionState = W32GetUserSessionState(v13, a2, &WPP_RECORDER_INITIALIZED, a4);
-        LODWORD(v20) = v14;
+        v11 = *((_QWORD *)*v2 + 2);
+        v12 = *(_DWORD *)(v11 + 12);
+        UserSessionState = W32GetUserSessionState(v11, a2);
+        LODWORD(v18) = v12;
         WPP_RECORDER_AND_TRACE_SF_D(
           WPP_GLOBAL_Control->Logger,
-          v9,
-          v10,
+          v7,
+          v8,
           *(void **)(UserSessionState + 70528),
           5u,
           7u,
           0x8Bu,
           (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-          v20);
+          v18);
       }
-      v11 = *v4;
-      *v4 = (CRecalcState *)*((_QWORD *)*v4 + 1);
-      *((_QWORD *)v11 + 1) = 0LL;
-      if ( v11 )
+      v9 = *v2;
+      *v2 = (CRecalcState *)*((_QWORD *)*v2 + 1);
+      *((_QWORD *)v9 + 1) = 0LL;
+      if ( v9 )
       {
-        (**(void (__fastcall ***)(CRecalcState *, __int64, unsigned int *))v11)(v11, 1LL, v8);
+        (**(void (__fastcall ***)(CRecalcState *, __int64, unsigned int *))v9)(v9, 1LL, v6);
       }
     }
     else
     {
-      if ( !CRecalcState::ShouldStoreAfterProcessing(*v4, this[2]) )
+      if ( !CRecalcState::ShouldStoreAfterProcessing(*v2, this[2]) )
       {
-        v8 = &WPP_RECORDER_INITIALIZED;
+        v6 = &WPP_RECORDER_INITIALIZED;
         goto LABEL_7;
       }
-      ++v5;
-      v4 = (CRecalcState **)((char *)*v4 + 8);
+      ++v3;
+      v2 = (CRecalcState **)((char *)*v2 + 8);
     }
   }
-  v12 = *v4;
-  if ( *v4 )
+  v10 = *v2;
+  if ( *v2 )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-      || (v16 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v14 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v16 = 0;
+      v14 = 0;
     }
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-      || (v17 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+      || (v15 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
     {
-      v17 = 0;
+      v15 = 0;
     }
-    if ( v16 || v17 )
+    if ( v14 || v15 )
     {
-      v18 = *(_DWORD *)(*((_QWORD *)v12 + 2) + 12LL);
-      v19 = W32GetUserSessionState(WPP_GLOBAL_Control, v12, &WPP_RECORDER_INITIALIZED, a4);
-      LODWORD(v20) = v18;
+      v16 = *(_DWORD *)(*((_QWORD *)v10 + 2) + 12LL);
+      v17 = W32GetUserSessionState(WPP_GLOBAL_Control, v10);
+      LODWORD(v18) = v16;
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
-        v16,
-        v17,
-        *(void **)(v19 + 70528),
+        v14,
+        v15,
+        *(void **)(v17 + 70528),
         5u,
         7u,
         0x8Cu,
         (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-        v20);
+        v18);
     }
-    if ( *v4 )
+    if ( *v2 )
     {
-      (**(void (__fastcall ***)(CRecalcState *, __int64, unsigned int *))*v4)(*v4, 1LL, v8);
+      (**(void (__fastcall ***)(CRecalcState *, __int64, unsigned int *))*v2)(*v2, 1LL, v6);
     }
-    *v4 = 0LL;
+    *v2 = 0LL;
   }
 }

@@ -97,7 +97,7 @@ __int64 __fastcall MiProtectAweRegion(__int64 a1, __int64 a2, int a3, _DWORD *a4
           }
           else if ( (v12 & 0xC00) == 0x800 )
           {
-            MiProtectAweTransitionPte((__int64)v17, (_QWORD *)v10, v12);
+            MiProtectAweTransitionPte((__int64)v17, (unsigned __int64 *)v10, v12);
           }
         }
       }

@@ -10,7 +10,7 @@
  *     bbr2_is_probing_bandwidth
  */
 
-void __fastcall Bbr2SetCongestionState(_DWORD *a1, __int64 a2)
+void __fastcall Bbr2SetCongestionState(_DWORD *a1, int a2)
 {
   int v3; // eax
   __int64 v4; // r9
@@ -20,13 +20,13 @@ void __fastcall Bbr2SetCongestionState(_DWORD *a1, __int64 a2)
   unsigned int v8; // ecx
   unsigned int v9; // eax
 
-  if ( (_DWORD)a2 == 2 )
+  if ( a2 == 2 )
   {
     v3 = a1[42];
     a1[65] = 0;
     a1[50] = v3;
     a1[61] = 2;
-    if ( !bbr2_is_probing_bandwidth((__int64)a1, a2) && *(_DWORD *)(v4 + 312) == -1 )
+    if ( !bbr2_is_probing_bandwidth((__int64)a1) && *(_DWORD *)(v4 + 312) == -1 )
     {
       v5 = *(_DWORD *)(v4 + 256);
       if ( !v5 )

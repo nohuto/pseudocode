@@ -31,7 +31,7 @@ __int64 __fastcall xxxClientGetCharsetInfo(int a1, _OWORD *a2)
   v15 = 0LL;
   v16 = 0LL;
   v14 = a1;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, (__int64)a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(69LL);
   v3 = KeUserModeCallback(69LL, (__int64)&v14, 36LL, (__int64)&Source, (__int64)&v8);
   EtwTraceEndCallback(69LL);

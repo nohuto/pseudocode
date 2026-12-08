@@ -12,9 +12,9 @@ __int64 __fastcall DisplayID_GetColorDataRaw(
         enum DISPLAY_NATIVE_COLOR_DEPTH *a3,
         bool *a4)
 {
-  unsigned __int8 *v8; // rax
+  _BYTE *v8; // rax
   bool v9; // zf
-  unsigned __int8 *v10; // [rsp+30h] [rbp+8h] BYREF
+  _BYTE *v10; // [rsp+30h] [rbp+8h] BYREF
 
   if ( a1 && a2 && a3 && a4 )
   {
@@ -30,14 +30,14 @@ __int64 __fastcall DisplayID_GetColorDataRaw(
     v8 = v10;
     if ( *v10 == 33 && v10[2] == 29 )
     {
-      *(_DWORD *)a2 = v10[12] | ((v10[13] & 0xF) << 8);
-      *((_DWORD *)a2 + 1) = (v8[13] >> 4) | (16 * v8[14]);
-      *((_DWORD *)a2 + 2) = v8[15] | ((v8[16] & 0xF) << 8);
-      *((_DWORD *)a2 + 3) = (v8[16] >> 4) | (16 * v8[17]);
-      *((_DWORD *)a2 + 4) = v8[18] | ((v8[19] & 0xF) << 8);
-      *((_DWORD *)a2 + 5) = (v8[19] >> 4) | (16 * v8[20]);
-      *((_DWORD *)a2 + 6) = v8[21] | ((v8[22] & 0xF) << 8);
-      *((_DWORD *)a2 + 7) = (v8[22] >> 4) | (16 * v8[23]);
+      *(_DWORD *)a2 = (unsigned __int8)v10[12] | ((v10[13] & 0xF) << 8);
+      *((_DWORD *)a2 + 1) = ((unsigned __int8)v8[13] >> 4) | (16 * (unsigned __int8)v8[14]);
+      *((_DWORD *)a2 + 2) = (unsigned __int8)v8[15] | ((v8[16] & 0xF) << 8);
+      *((_DWORD *)a2 + 3) = ((unsigned __int8)v8[16] >> 4) | (16 * (unsigned __int8)v8[17]);
+      *((_DWORD *)a2 + 4) = (unsigned __int8)v8[18] | ((v8[19] & 0xF) << 8);
+      *((_DWORD *)a2 + 5) = ((unsigned __int8)v8[19] >> 4) | (16 * (unsigned __int8)v8[20]);
+      *((_DWORD *)a2 + 6) = (unsigned __int8)v8[21] | ((v8[22] & 0xF) << 8);
+      *((_DWORD *)a2 + 7) = ((unsigned __int8)v8[22] >> 4) | (16 * (unsigned __int8)v8[23]);
       v9 = (v8[11] & 0x40) == 0;
       *(_DWORD *)a3 = v8[30] & 7;
       *a4 = !v9;

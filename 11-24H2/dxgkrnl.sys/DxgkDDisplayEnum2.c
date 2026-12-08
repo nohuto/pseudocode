@@ -9,7 +9,7 @@
 
 __int64 __fastcall DxgkDDisplayEnum2(struct _D3DKMT_DDISPLAY_ENUM2 *a1)
 {
-  if ( (unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline(a1) )
+  if ( (unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline() )
   {
     return DxgkDDisplayEnumInternal(a1);
   }

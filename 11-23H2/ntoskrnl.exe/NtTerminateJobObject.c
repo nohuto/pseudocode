@@ -28,7 +28,7 @@ NTSTATUS NtTerminateJobObject(HANDLE JobHandle, NTSTATUS ExitStatus)
   {
     if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
     {
-      EtwTraceJob(0LL, 0, (unsigned int)v3, 0x721u);
+      EtwTraceJob(0LL, 0LL, (unsigned int)v3, 0x721u);
     }
   }
   else

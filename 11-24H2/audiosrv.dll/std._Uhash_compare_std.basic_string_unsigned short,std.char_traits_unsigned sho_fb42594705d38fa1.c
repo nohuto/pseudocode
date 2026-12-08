@@ -11,12 +11,11 @@ bool __fastcall std::_Uhash_compare<std::wstring,case_insensitive_hash,case_inse
         __int64 a2,
         __int64 a3)
 {
-  __int64 v3; // rax
-  __int64 v4; // r9
-  __int64 v5; // rax
-  __int64 v6; // rdx
+  __int64 v3; // r9
+  __int64 v4; // rax
+  __int64 v5; // rdx
 
-  v3 = std::wstring::c_str(a3, a2, a3, a2);
-  v5 = std::wstring::c_str(v4, v3);
-  return (unsigned int)_o__wcsicmp(v5, v6) != 0;
+  std::wstring::c_str(a3);
+  v4 = std::wstring::c_str(v3);
+  return (unsigned int)_o__wcsicmp(v4, v5) != 0;
 }

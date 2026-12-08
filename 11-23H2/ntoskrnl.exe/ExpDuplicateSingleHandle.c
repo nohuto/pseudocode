@@ -31,7 +31,7 @@ __int64 __fastcall ExpDuplicateSingleHandle(
   *(_QWORD *)a6 |= 1uLL;
   if ( *(_DWORD *)(a3 + 4) )
   {
-    HandleExtraInfo = ExpGetHandleExtraInfo((unsigned int *)a3, a2, a3);
+    HandleExtraInfo = ExpGetHandleExtraInfo((unsigned int *)a3, a2);
     if ( HandleExtraInfo )
     {
       if ( *(_DWORD *)HandleExtraInfo || *(_DWORD *)(HandleExtraInfo + 4) )

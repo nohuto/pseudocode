@@ -43,33 +43,29 @@ NTSTATUS __fastcall IoPageReadEx(
   KIRQL v16; // al
   _QWORD *v17; // rcx
   unsigned __int64 v18; // rsi
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // r9
   int BaseIoPriorityThread; // r8d
-  __int64 v23; // r9
-  __int64 v24; // r10
-  unsigned int v25; // eax
+  __int64 v20; // r9
+  __int64 v21; // r10
+  unsigned int v22; // eax
   LIST_ENTRY *p_ThreadListEntry; // rbx
   PETHREAD Thread; // rbp
   struct _LIST_ENTRY *p_SystemCallNumber; // rsi
-  unsigned __int8 v29; // r14
+  unsigned __int8 v26; // r14
   struct _LIST_ENTRY *Flink; // rax
   struct _KTHREAD *CurrentThread; // rax
-  struct _KTHREAD *v32; // rcx
-  _DWORD *v34; // r8
-  __int64 v35; // r9
-  LARGE_INTEGER v36; // rcx
+  struct _KTHREAD *v29; // rcx
+  _DWORD *v31; // r8
+  __int64 v32; // r9
+  LARGE_INTEGER v33; // rcx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v40; // eax
-  bool v41; // zf
-  unsigned __int8 v42; // cl
-  struct _KPRCB *v43; // r9
-  _DWORD *v44; // r8
-  int v45; // eax
-  char v46; // [rsp+20h] [rbp-48h]
+  int v37; // eax
+  bool v38; // zf
+  unsigned __int8 v39; // cl
+  struct _KPRCB *v40; // r9
+  _DWORD *v41; // r8
+  int v42; // eax
   struct _DEVICE_OBJECT *DeviceObject; // [rsp+28h] [rbp-40h]
   __int64 retaddr; // [rsp+68h] [rbp+0h]
 
@@ -101,7 +97,7 @@ NTSTATUS __fastcall IoPageReadEx(
     if ( (unsigned int)MmIsFileObjectAPagingFile((unsigned __int64)FileObject) )
     {
       _InterlockedIncrement(&IoPageReadIrpAllocationFailure);
-      Irp = IopAllocateReserveIrp(v36, RelatedDeviceObject->StackSize, 0);
+      Irp = IopAllocateReserveIrp(v33, RelatedDeviceObject->StackSize, 0);
       if ( Irp )
       {
         goto LABEL_10;
@@ -159,13 +155,11 @@ LABEL_18:
       && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v19 = -1LL << ((unsigned __int8)v18 + 1);
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v40 = ~(unsigned __int16)v19;
-      v41 = (v40 & SchedulerAssist[5]) == 0;
-      v20 = (unsigned int)v40 & SchedulerAssist[5];
-      SchedulerAssist[5] = v20;
-      if ( v41 )
+      v37 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v18 + 1));
+      v38 = (v37 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v37;
+      if ( v38 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }
@@ -176,21 +170,15 @@ LABEL_18:
   {
     Irp->AllocationFlags |= 0x20u;
   }
-  CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   Irp->Flags = v12;
-  BaseIoPriorityThread = PsGetBaseIoPriorityThread(
-                           (__int64)KeGetCurrentThread(),
-                           v19,
-                           v20,
-                           CurrentStackLocation,
-                           a6 & 1);
+  BaseIoPriorityThread = PsGetBaseIoPriorityThread((__int64)KeGetCurrentThread());
   if ( BaseIoPriorityThread < 2 )
   {
-    if ( (struct _KTHREAD *)v24 == KeGetCurrentThread() && *(_DWORD *)(v24 + 1440) )
+    if ( (struct _KTHREAD *)v21 == KeGetCurrentThread() && *(_DWORD *)(v21 + 1440) )
     {
       BaseIoPriorityThread = 2;
     }
-    else if ( (v10 & 1) == 0 || v46 == 1 || ((__int64)KeGetCurrentThread()[1].Queue & 0x40) != 0 )
+    else if ( (v10 & 1) == 0 || (a6 & 1) == 1 || ((__int64)KeGetCurrentThread()[1].Queue & 0x40) != 0 )
     {
       ++IoPagingReadLowPriorityCount;
     }
@@ -204,19 +192,19 @@ LABEL_18:
   {
     BaseIoPriorityThread = 3;
   }
-  v25 = Irp->Flags & 0xFFF1FFFF;
+  v22 = Irp->Flags & 0xFFF1FFFF;
   Irp->MdlAddress = a2;
   Irp->RequestorMode = 0;
   Irp->UserIosb = a5;
   Irp->UserEvent = a4;
-  Irp->Flags = v25 | ((BaseIoPriorityThread + 1) << 17);
+  Irp->Flags = v22 | ((BaseIoPriorityThread + 1) << 17);
   Irp->UserBuffer = (char *)a2->StartVa + a2->ByteOffset;
   Irp->Tail.Overlay.OriginalFileObject = FileObject;
   Irp->Tail.Overlay.Thread = KeGetCurrentThread();
-  *(_BYTE *)(v23 - 72) = 3;
-  *(_QWORD *)(v23 - 24) = FileObject;
-  *(_DWORD *)(v23 - 64) = a2->ByteCount;
-  *(_QWORD *)(v23 - 48) = *a3;
+  *(_BYTE *)(v20 - 72) = 3;
+  *(_QWORD *)(v20 - 24) = FileObject;
+  *(_DWORD *)(v20 - 64) = a2->ByteCount;
+  *(_QWORD *)(v20 - 48) = *a3;
   if ( a7 )
   {
     IopSetDiskIoAttributionExtension((__int64)Irp, *(_QWORD *)(a7 + 24), (__int64)Irp->Tail.Overlay.Thread, 0);
@@ -233,20 +221,20 @@ LABEL_18:
   p_ThreadListEntry = &Irp->ThreadListEntry;
   Thread = Irp->Tail.Overlay.Thread;
   p_SystemCallNumber = (struct _LIST_ENTRY *)&Thread[1].SystemCallNumber;
-  v29 = KeGetCurrentIrql();
+  v26 = KeGetCurrentIrql();
   __writecr8(2uLL);
-  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v29 <= 0xFu )
+  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v26 <= 0xFu )
   {
-    v34 = KeGetCurrentPrcb()->SchedulerAssist;
-    if ( v29 == 2 )
+    v31 = KeGetCurrentPrcb()->SchedulerAssist;
+    if ( v26 == 2 )
     {
-      LODWORD(v35) = 4;
+      LODWORD(v32) = 4;
     }
     else
     {
-      v35 = (-1LL << (v29 + 1)) & 4;
+      v32 = (-1LL << (v26 + 1)) & 4;
     }
-    v34[5] |= v35;
+    v31[5] |= v32;
   }
   KxAcquireSpinLock((PKSPIN_LOCK)&Thread[1].WaitBlock[0].Thread);
   Flink = p_SystemCallNumber->Flink;
@@ -268,26 +256,26 @@ LABEL_18:
   }
   if ( (_DWORD)KiIrqlFlags )
   {
-    v42 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v42 <= 0xFu && v29 <= 0xFu && v42 >= 2u )
+    v39 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v39 <= 0xFu && v26 <= 0xFu && v39 >= 2u )
     {
-      v43 = KeGetCurrentPrcb();
-      v44 = v43->SchedulerAssist;
-      v45 = ~(unsigned __int16)(-1LL << (v29 + 1));
-      v41 = (v45 & v44[5]) == 0;
-      v44[5] &= v45;
-      if ( v41 )
+      v40 = KeGetCurrentPrcb();
+      v41 = v40->SchedulerAssist;
+      v42 = ~(unsigned __int16)(-1LL << (v26 + 1));
+      v38 = (v42 & v41[5]) == 0;
+      v41[5] &= v42;
+      if ( v38 )
       {
-        KiRemoveSystemWorkPriorityKick(v43);
+        KiRemoveSystemWorkPriorityKick(v40);
       }
     }
   }
-  __writecr8(v29);
+  __writecr8(v26);
   CurrentThread = KeGetCurrentThread();
   if ( BYTE5(CurrentThread[1].Queue) || BYTE4(CurrentThread[1].Queue) == 1 )
   {
-    v32 = KeGetCurrentThread();
-    v32[1].Timer.DueTime.HighPart += (a2->ByteCount + 4095) >> 12;
+    v29 = KeGetCurrentThread();
+    v29[1].Timer.DueTime.HighPart += (a2->ByteCount + 4095) >> 12;
   }
   return IofCallDriver(DeviceObject, Irp);
 }

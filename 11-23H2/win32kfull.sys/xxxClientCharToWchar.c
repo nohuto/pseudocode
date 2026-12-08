@@ -7,7 +7,7 @@
  *     ??1LeaveEnterCritProperDisposition@@QEAA@XZ
  */
 
-__int64 __fastcall xxxClientCharToWchar(__int16 a1, __int64 a2)
+__int64 __fastcall xxxClientCharToWchar(__int16 a1, __int16 a2)
 {
   int v2; // ebx
   ULONG64 v3; // rcx
@@ -21,7 +21,7 @@ __int64 __fastcall xxxClientCharToWchar(__int16 a1, __int64 a2)
   v8 = 0;
   v6 = a1;
   v7 = a2;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v5, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v5);
   EtwTraceBeginCallback(82LL);
   v2 = KeUserModeCallback(82LL, (__int64)&v6, 4LL, (__int64)&v9, (__int64)&v8);
   EtwTraceEndCallback(82LL);

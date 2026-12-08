@@ -79,7 +79,7 @@ __int64 __fastcall KiSetTimerEx(unsigned __int64 a1, __int64 a2, int a3, unsigne
   char v19; // [rsp+80h] [rbp+18h]
 
   v18 = 0;
-  v19 = KiObjTrkTimerPend(a1);
+  v19 = KiObjTrkTimerPend();
   v9 = KiWaitNever ^ __ROR8__(a1 ^ _byteswap_uint64(KiWaitAlways ^ a5), KiWaitNever);
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 2 )

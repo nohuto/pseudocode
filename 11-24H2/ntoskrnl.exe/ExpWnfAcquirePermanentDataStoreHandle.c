@@ -28,7 +28,7 @@ NTSTATUS __fastcall ExpWnfAcquirePermanentDataStoreHandle(__int64 a1, _QWORD *a2
   v2 = (signed __int64 *)(a1 + 8);
   while ( 1 )
   {
-    v5 = KeAbPreAcquire((__int64)v2, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)v2, 0LL);
     if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v2, 0, v5, (__int64)v2);
@@ -58,7 +58,7 @@ NTSTATUS __fastcall ExpWnfAcquirePermanentDataStoreHandle(__int64 a1, _QWORD *a2
     {
       return result;
     }
-    v8 = KeAbPreAcquire((__int64)v2, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)v2, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
     {

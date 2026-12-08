@@ -9,7 +9,7 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall NdisTraceLoggingDeviceStarted(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall NdisTraceLoggingDeviceStarted(__int64 a1, __int64 a2, int a3)
 {
   __int64 v3; // rcx
   __int64 v4; // r8
@@ -23,10 +23,9 @@ void __fastcall NdisTraceLoggingDeviceStarted(__int64 a1, __int64 a2, __int64 a3
   int v12; // [rsp+70h] [rbp+18h] BYREF
   int v13; // [rsp+78h] [rbp+20h] BYREF
 
-  if ( (int)a3 < 0 )
+  if ( a3 < 0 )
   {
-    if ( (unsigned int)dword_14011F7E8 > 5
-      && tlgKeywordOn((__int64)&dword_14011F7E8, 0x200000000000LL, a3, (unsigned int)a2) )
+    if ( (unsigned int)dword_14011F7E8 > 5 && tlgKeywordOn((__int64)&dword_14011F7E8, 0x200000000000LL) )
     {
       v12 = v8;
       v11[0] = v9 + 4008;
@@ -48,7 +47,7 @@ void __fastcall NdisTraceLoggingDeviceStarted(__int64 a1, __int64 a2, __int64 a3
     v11[0] = a1 + 4008;
     LOBYTE(v12) = *(_BYTE *)(a1 + 33);
     LOBYTE(v13) = *(_BYTE *)(a1 + 32);
-    v10 = NdisTraceLoggingDiscoverOperationalStatus(a1, a2, a3, (unsigned int)a2);
+    v10 = NdisTraceLoggingDiscoverOperationalStatus(a1);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByRef<16>>(
       v3,
       byte_1401073F8,

@@ -14,29 +14,28 @@ char __fastcall DashboardManagerTelemetry::DashboardManager_LogBrokerCallerValue
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
-  __int64 v6; // r8
-  __int64 v7; // r9
-  const WCHAR *v9; // [rsp+40h] [rbp-18h] BYREF
-  char v10; // [rsp+70h] [rbp+18h] BYREF
-  __int64 v11; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v6; // r9
+  const WCHAR *v8; // [rsp+40h] [rbp-18h] BYREF
+  char v9; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v10; // [rsp+78h] [rbp+20h] BYREF
 
   v4 = DashboardManagerTelemetry::Provider((__int64)a1);
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL, v5, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL);
     if ( (_BYTE)v4 )
     {
-      v10 = *a1;
-      v11 = 0x2000000LL;
-      v9 = a2;
+      v9 = *a1;
+      v10 = 0x2000000LL;
+      v8 = a2;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
-                     v7,
-                     byte_18089A493,
                      v6,
-                     v7,
-                     (__int64)&v10,
-                     &v9,
-                     (__int64)&v11);
+                     byte_18089A493,
+                     v5,
+                     v6,
+                     (__int64)&v9,
+                     &v8,
+                     (__int64)&v10);
     }
   }
   return (char)v4;

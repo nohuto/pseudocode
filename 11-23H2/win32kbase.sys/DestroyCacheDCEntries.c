@@ -15,7 +15,7 @@ int __fastcall DestroyCacheDCEntries(__int64 a1)
   char *v3; // rbx
   char *v4; // rax
 
-  GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+  GreLockVisRgn();
   v2 = (char *)gpDispInfo + 24;
   v3 = (char *)*((_QWORD *)gpDispInfo + 3);
   if ( v3 )
@@ -36,5 +36,5 @@ int __fastcall DestroyCacheDCEntries(__int64 a1)
     }
     while ( v4 );
   }
-  return GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+  return GreUnlockVisRgn();
 }

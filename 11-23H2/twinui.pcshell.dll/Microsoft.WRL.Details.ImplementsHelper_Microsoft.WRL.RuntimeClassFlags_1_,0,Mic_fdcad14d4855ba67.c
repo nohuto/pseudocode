@@ -15,14 +15,12 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   const struct _GUID *v3; // r10
   __int64 v4; // r11
   __int64 result; // rax
-  __int64 v6; // r8
-  _DWORD *v7; // r10
-  __int64 v8; // r11
-  _DWORD *v9; // rcx
+  _DWORD *v6; // r10
+  _DWORD *v7; // rcx
+  _QWORD *v8; // r8
+  __int64 v9; // r9
   _QWORD *v10; // r8
   __int64 v11; // r9
-  _QWORD *v12; // r8
-  __int64 v13; // r9
 
   if ( InlineIsEqualGUID(a2, &GUID_fd9e009a_061f_45df_a623_54eb80d770a5) )
   {
@@ -36,14 +34,14 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   if ( (_DWORD)result == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v7, &_uuidof__AUIWeakReferenceSource_Details_Platform__, v6, v8 + 64) )
+    if ( InlineIsEqualGUID(v6, &_uuidof__AUIWeakReferenceSource_Details_Platform__) )
     {
-      *v10 = v11;
+      *v8 = v9;
       return 0LL;
     }
-    if ( InlineIsEqualGUID(v9, &GUID_9e9bf7a6_7bfc_48e0_87e5_259b27939cd4) )
+    if ( InlineIsEqualGUID(v7, &GUID_9e9bf7a6_7bfc_48e0_87e5_259b27939cd4) )
     {
-      *v12 = v13 + 8;
+      *v10 = v11 + 8;
       return 0LL;
     }
     return 2147500034LL;

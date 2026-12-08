@@ -17,9 +17,8 @@ struct PNDIS_PER_PROCESSOR_SLOT__ *__fastcall ndisAllocatePerProcessorSlot(int a
   KIRQL v2; // si
   __int64 FreeSlot; // rdi
   _DWORD *PerProcessorPageDescriptor; // rax
-  __int64 v6; // r8
-  _QWORD *v7; // r9
-  _QWORD *v8; // rax
+  _QWORD *v6; // r9
+  _QWORD *v7; // rax
 
   if ( (a1 & 0xFE000000) == 0xFE000000 )
   {
@@ -32,20 +31,16 @@ struct PNDIS_PER_PROCESSOR_SLOT__ *__fastcall ndisAllocatePerProcessorSlot(int a
     PerProcessorPageDescriptor = ndisAllocatePerProcessorPageDescriptor();
     if ( PerProcessorPageDescriptor )
     {
-      FreeSlot = ndisAllocateFreeSlotFromDescriptor(
-                   (__int64)PerProcessorPageDescriptor,
-                   a1,
-                   v6,
-                   (__int64)PerProcessorPageDescriptor);
-      v8 = ndisPerProcessorDescriptorList;
+      FreeSlot = ndisAllocateFreeSlotFromDescriptor((__int64)PerProcessorPageDescriptor, a1);
+      v7 = ndisPerProcessorDescriptorList;
       if ( *((void ***)ndisPerProcessorDescriptorList + 1) != &ndisPerProcessorDescriptorList )
       {
         __fastfail(3u);
       }
-      *v7 = ndisPerProcessorDescriptorList;
-      v7[1] = &ndisPerProcessorDescriptorList;
-      v8[1] = v7;
-      ndisPerProcessorDescriptorList = v7;
+      *v6 = ndisPerProcessorDescriptorList;
+      v6[1] = &ndisPerProcessorDescriptorList;
+      v7[1] = v6;
+      ndisPerProcessorDescriptorList = v6;
     }
   }
   KeReleaseSpinLock(&ndisPerProcessorDescriptorLock, v2);

@@ -13,7 +13,7 @@ __int64 __fastcall CExpression::PopulateCacheFromInitialValue(
         CExpression *this,
         __int64 a2,
         const void *a3,
-        __int64 a4)
+        unsigned int a4)
 {
   unsigned int v5; // ebx
   __int64 v6; // rdx
@@ -28,7 +28,7 @@ __int64 __fastcall CExpression::PopulateCacheFromInitialValue(
   __int64 v15; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( (unsigned int)a4 >= *((_DWORD *)this + 94) )
+  if ( a4 >= *((_DWORD *)this + 94) )
   {
     v5 = -2147024809;
     v6 = 1638LL;
@@ -40,11 +40,11 @@ LABEL_13:
       (const char *)v5);
     return v5;
   }
-  v7 = *((_QWORD *)this + 44) + 28LL * (unsigned int)a4;
+  v7 = *((_QWORD *)this + 44) + 28LL * a4;
   v8 = *(_DWORD *)(v7 + 4);
   if ( *(_DWORD *)(v7 + 12) == 1 )
   {
-    v8 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v8, v7, a4);
+    v8 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v8);
   }
   ExpressionTypeByteSize = GetExpressionTypeByteSize(v8);
   v12 = ExpressionTypeByteSize;

@@ -22,7 +22,7 @@ void ExAcquirePushLockExclusiveEx(PULONG_PTR PushLock, ULONG Flags)
   }
   else
   {
-    v3 = (char *)KeAbPreAcquire((__int64)PushLock, 0LL, 0LL);
+    v3 = (char *)KeAbPreAcquire((__int64)PushLock, 0LL);
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)PushLock, 0LL) )
   {

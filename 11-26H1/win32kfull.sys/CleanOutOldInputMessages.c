@@ -15,11 +15,9 @@ void __fastcall CleanOutOldInputMessages(struct tagTHREADINFO *a1)
   __int64 v5; // r14
   __int64 i; // rdi
   __int64 v7; // rbp
-  __int64 v8; // r9
-  __int64 v9; // rbx
-  __int64 v10; // rsi
-  void *v11; // rbx
-  __int64 v12; // r9
+  __int64 v8; // rbx
+  __int64 v9; // rsi
+  void *v10; // rbx
 
   EnterCrit(1LL, 0LL);
   v4 = (_QWORD *)*((_QWORD *)a1 + 58);
@@ -44,7 +42,7 @@ void __fastcall CleanOutOldInputMessages(struct tagTHREADINFO *a1)
       {
         v4[13] = 0LL;
       }
-      DelQEntry((__int64)(v4 + 5), i, 1LL, v8);
+      DelQEntry((__int64)(v4 + 5), i, 1);
     }
   }
   i = v4[6];
@@ -60,15 +58,15 @@ LABEL_11:
     {
       break;
     }
+    v8 = i;
     v9 = i;
-    v10 = i;
     i = *(_QWORD *)(i + 8);
-    if ( *(_DWORD *)(v9 + 96) == 4 && *(_DWORD *)(v3 + 96) == 4 )
+    if ( *(_DWORD *)(v8 + 96) == 4 && *(_DWORD *)(v3 + 96) == 4 )
     {
-      v11 = *(void **)(v9 + 32);
-      CoalesceUpdateKeyStateEventMsg(v3, (__int64)v11, (__int64)v11 + 64);
-      Win32FreePool(v11);
-      DelQEntry(v5, v10, 1LL, v12);
+      v10 = *(void **)(v8 + 32);
+      CoalesceUpdateKeyStateEventMsg(v3, (__int64)v10, (__int64)v10 + 64);
+      Win32FreePool(v10);
+      DelQEntry(v5, v9, 1);
     }
   }
 LABEL_15:

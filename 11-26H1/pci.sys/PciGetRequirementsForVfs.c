@@ -59,7 +59,7 @@ __int64 __fastcall PciGetRequirementsForVfs(__int64 a1, __int64 a2)
   PciProbeDeviceConfig(a1, (unsigned __int8 *)&v26[25], &v26[9], v5 + 36, 0x18u);
   *(_OWORD *)(v4 + 420) = *(_OWORD *)&v26[9];
   *(_QWORD *)(v4 + 436) = *(_QWORD *)&v26[13];
-  PciEtwLogDeviceSriovProbedBars(a1);
+  PciEtwLogDeviceSriovProbedBars((int *)a1);
   for ( i = 0; ; ++i )
   {
     if ( i >= 6 )

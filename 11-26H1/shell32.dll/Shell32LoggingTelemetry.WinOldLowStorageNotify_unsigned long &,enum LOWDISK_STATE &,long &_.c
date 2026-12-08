@@ -15,34 +15,33 @@ char __fastcall Shell32LoggingTelemetry::WinOldLowStorageNotify<unsigned long &,
 {
   const struct _tlgProvider_t *v6; // rax
   __int64 v7; // r8
-  __int64 v8; // r8
-  __int64 v9; // r9
-  int v10; // ecx
-  int v12; // [rsp+40h] [rbp-18h] BYREF
-  int v13; // [rsp+44h] [rbp-14h] BYREF
-  __int64 v14; // [rsp+48h] [rbp-10h] BYREF
-  char v15; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v8; // r9
+  int v9; // ecx
+  int v11; // [rsp+40h] [rbp-18h] BYREF
+  int v12; // [rsp+44h] [rbp-14h] BYREF
+  __int64 v13; // [rsp+48h] [rbp-10h] BYREF
+  char v14; // [rsp+78h] [rbp+20h] BYREF
 
   v6 = Shell32Logging::Provider((__int64)a1);
   if ( *(_DWORD *)v6 > 5u )
   {
-    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x200000000000LL, v7, v6);
+    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x200000000000LL);
     if ( (_BYTE)v6 )
     {
-      v10 = *a3;
-      v13 = *a2;
-      v15 = *a1;
-      v12 = v10;
-      v14 = 0x1000000LL;
+      v9 = *a3;
+      v12 = *a2;
+      v14 = *a1;
+      v11 = v9;
+      v13 = 0x1000000LL;
       LOBYTE(v6) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                     v9,
-                     byte_180699C56,
                      v8,
-                     v9,
-                     (__int64)&v15,
-                     (__int64)&v13,
+                     byte_180699C56,
+                     v7,
+                     v8,
+                     (__int64)&v14,
                      (__int64)&v12,
-                     (__int64)&v14);
+                     (__int64)&v11,
+                     (__int64)&v13);
     }
   }
   return (char)v6;

@@ -27,8 +27,6 @@ __int64 __fastcall CCrossProcessBaseEndpoint<StaticControlData_V1,VolatileContro
     v2 = -2005139437;
   }
   AudCPTraceLoggingErrorHelper(
-    "CCrossProcessBaseEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetFramesPerPacket",
-    0x1EDu,
-    v2);
+    "CCrossProcessBaseEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetFramesPerPacket");
   return v2;
 }

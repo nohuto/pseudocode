@@ -54,91 +54,90 @@ __int64 __fastcall WindowEventDispatcher::ApplyWindowingEnvironmentSettingsReque
   int i; // eax
   std::_Ref_count_base *v10; // rdi
   __int64 *v11; // rax
-  __int64 v12; // r8
-  __int64 *v13; // rbx
-  __int64 (__fastcall ***v14)(_QWORD, _QWORD, _QWORD); // rcx
-  int v15; // eax
-  __int64 (__fastcall ***v16)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 *v12; // rbx
+  __int64 (__fastcall ***v13)(_QWORD, _QWORD, _QWORD); // rcx
+  int v14; // eax
+  __int64 (__fastcall ***v15)(_QWORD, GUID *, __int64 *); // rdi
+  int v16; // eax
   int v17; // eax
   int v18; // eax
-  int v19; // eax
   int j; // eax
-  __int64 *v21; // rdi
-  int v22; // eax
-  __int64 v23; // rdi
-  int v24; // eax
-  __int64 (__fastcall ***v26)(_QWORD, GUID *, _QWORD *); // r14
-  __int64 (__fastcall *v27)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), __int64 *); // rbx
+  __int64 *v20; // rdi
+  int v21; // eax
+  __int64 v22; // rdi
+  int v23; // eax
+  __int64 (__fastcall ***v25)(_QWORD, GUID *, _QWORD *); // r14
+  __int64 (__fastcall *v26)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), __int64 *); // rbx
+  int v27; // eax
   int v28; // eax
-  int v29; // eax
-  __int64 v30; // rbx
-  __int64 (__fastcall *v31)(__int64, GUID **); // r14
-  __int64 v32; // rcx
-  int v33; // eax
-  __int64 v34; // rbx
-  std::_Ref_count_base *v35; // r14
-  __int64 v36; // rax
+  __int64 v29; // rbx
+  __int64 (__fastcall *v30)(__int64, GUID **); // r14
+  __int64 v31; // rcx
+  int v32; // eax
+  __int64 v33; // rbx
+  std::_Ref_count_base *v34; // r14
+  __int64 v35; // rax
+  __int64 *v36; // rax
   __int64 *v37; // rax
-  __int64 *v38; // rax
-  __int64 v39; // rdx
-  __int64 v40; // rcx
-  __int64 *v41; // rax
-  int v42; // eax
-  _QWORD *v43; // rbx
-  __int64 (__fastcall *v44)(_QWORD *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)); // r14
-  int v45; // eax
-  __int64 (__fastcall ***v46)(_QWORD, GUID *, __int64 *); // rcx
-  __int64 *v47; // rax
-  __int64 v48; // rdx
-  __int64 v49; // rcx
+  __int64 v38; // rdx
+  __int64 v39; // rcx
+  __int64 *v40; // rax
+  int v41; // eax
+  _QWORD *v42; // rbx
+  __int64 (__fastcall *v43)(_QWORD *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)); // r14
+  int v44; // eax
+  __int64 (__fastcall ***v45)(_QWORD, GUID *, __int64 *); // rcx
+  __int64 *v46; // rax
+  __int64 v47; // rdx
+  __int64 v48; // rcx
+  int v49; // eax
   int v50; // eax
-  int v51; // eax
-  __int64 *v52; // rdx
-  int v53; // eax
-  int v54; // [rsp+20h] [rbp-1A8h] BYREF
-  GUID *v55; // [rsp+28h] [rbp-1A0h] BYREF
-  _QWORD *v56; // [rsp+30h] [rbp-198h] BYREF
-  unsigned int v57; // [rsp+38h] [rbp-190h] BYREF
-  __int64 (__fastcall ***v58)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp-188h] BYREF
-  __int64 *v59; // [rsp+48h] [rbp-180h] BYREF
-  __int64 (__fastcall ***v60)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-178h] BYREF
-  __int64 (__fastcall ***v61)(_QWORD, GUID *, __int64 *); // [rsp+58h] [rbp-170h] BYREF
-  __int64 v62; // [rsp+60h] [rbp-168h] BYREF
-  _QWORD *v63; // [rsp+68h] [rbp-160h] BYREF
-  __int64 (__fastcall ***v64)(_QWORD, GUID *, _QWORD *); // [rsp+70h] [rbp-158h] BYREF
-  int v65; // [rsp+78h] [rbp-150h]
-  __int64 v66; // [rsp+80h] [rbp-148h] BYREF
-  void *v67; // [rsp+88h] [rbp-140h] BYREF
-  __int128 v68; // [rsp+90h] [rbp-138h] BYREF
-  int v69; // [rsp+A0h] [rbp-128h] BYREF
-  __int64 (__fastcall ***v70)(_QWORD, GUID *, _QWORD *); // [rsp+A8h] [rbp-120h] BYREF
-  __int64 v71[2]; // [rsp+B0h] [rbp-118h] BYREF
-  __int64 v72; // [rsp+C0h] [rbp-108h] BYREF
-  int v73; // [rsp+C8h] [rbp-100h]
-  __int64 v74; // [rsp+D0h] [rbp-F8h] BYREF
-  std::_Ref_count_base *v75[2]; // [rsp+D8h] [rbp-F0h] BYREF
-  RTL_SRWLOCK *v76; // [rsp+E8h] [rbp-E0h]
-  __int64 v77; // [rsp+F0h] [rbp-D8h] BYREF
-  __int64 v78[2]; // [rsp+F8h] [rbp-D0h] BYREF
-  __int64 v79; // [rsp+108h] [rbp-C0h] BYREF
-  __int64 v80; // [rsp+110h] [rbp-B8h] BYREF
-  char v81[8]; // [rsp+118h] [rbp-B0h] BYREF
-  std::_Ref_count_base *v82; // [rsp+120h] [rbp-A8h]
-  RTL_SRWLOCK *v83; // [rsp+128h] [rbp-A0h]
-  char v84[8]; // [rsp+130h] [rbp-98h] BYREF
-  std::_Ref_count_base *v85; // [rsp+138h] [rbp-90h]
-  char v86[16]; // [rsp+140h] [rbp-88h] BYREF
-  __int64 v87[7]; // [rsp+150h] [rbp-78h] BYREF
-  __int64 *v88; // [rsp+188h] [rbp-40h]
+  __int64 *v51; // rdx
+  int v52; // eax
+  int v53; // [rsp+20h] [rbp-1A8h] BYREF
+  GUID *v54; // [rsp+28h] [rbp-1A0h] BYREF
+  _QWORD *v55; // [rsp+30h] [rbp-198h] BYREF
+  unsigned int v56; // [rsp+38h] [rbp-190h] BYREF
+  __int64 (__fastcall ***v57)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp-188h] BYREF
+  __int64 *v58; // [rsp+48h] [rbp-180h] BYREF
+  __int64 (__fastcall ***v59)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-178h] BYREF
+  __int64 (__fastcall ***v60)(_QWORD, GUID *, __int64 *); // [rsp+58h] [rbp-170h] BYREF
+  __int64 v61; // [rsp+60h] [rbp-168h] BYREF
+  _QWORD *v62; // [rsp+68h] [rbp-160h] BYREF
+  __int64 (__fastcall ***v63)(_QWORD, GUID *, _QWORD *); // [rsp+70h] [rbp-158h] BYREF
+  int v64; // [rsp+78h] [rbp-150h]
+  __int64 v65; // [rsp+80h] [rbp-148h] BYREF
+  void *v66; // [rsp+88h] [rbp-140h] BYREF
+  __int128 v67; // [rsp+90h] [rbp-138h] BYREF
+  int v68; // [rsp+A0h] [rbp-128h] BYREF
+  __int64 (__fastcall ***v69)(_QWORD, GUID *, _QWORD *); // [rsp+A8h] [rbp-120h] BYREF
+  __int64 v70[2]; // [rsp+B0h] [rbp-118h] BYREF
+  __int64 v71; // [rsp+C0h] [rbp-108h] BYREF
+  int v72; // [rsp+C8h] [rbp-100h]
+  __int64 v73; // [rsp+D0h] [rbp-F8h] BYREF
+  std::_Ref_count_base *v74[2]; // [rsp+D8h] [rbp-F0h] BYREF
+  RTL_SRWLOCK *v75; // [rsp+E8h] [rbp-E0h]
+  __int64 v76; // [rsp+F0h] [rbp-D8h] BYREF
+  __int64 v77[2]; // [rsp+F8h] [rbp-D0h] BYREF
+  __int64 v78; // [rsp+108h] [rbp-C0h] BYREF
+  __int64 v79; // [rsp+110h] [rbp-B8h] BYREF
+  char v80[8]; // [rsp+118h] [rbp-B0h] BYREF
+  std::_Ref_count_base *v81; // [rsp+120h] [rbp-A8h]
+  RTL_SRWLOCK *v82; // [rsp+128h] [rbp-A0h]
+  char v83[8]; // [rsp+130h] [rbp-98h] BYREF
+  std::_Ref_count_base *v84; // [rsp+138h] [rbp-90h]
+  char v85[16]; // [rsp+140h] [rbp-88h] BYREF
+  __int64 v86[7]; // [rsp+150h] [rbp-78h] BYREF
+  __int64 *v87; // [rsp+188h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+1C8h] [rbp+0h]
 
-  v76 = this;
-  v71[1] = (__int64)a2;
+  v75 = this;
+  v70[1] = (__int64)a2;
   v4 = *(_QWORD *)a2;
-  v70 = 0LL;
+  v69 = 0LL;
   v5 = (*(__int64 (__fastcall **)(struct Windows::Internal::ApplicationModel::WindowManagement::IAppViewApplyWindowingEnvironmentSettingsRequestedEventArgs *, __int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *)))(v4 + 48))(
          a2,
-         &v70);
+         &v69);
   if ( v5 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -146,11 +145,11 @@ __int64 __fastcall WindowEventDispatcher::ApplyWindowingEnvironmentSettingsReque
       1272LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
       (const char *)(unsigned int)v5,
-      v54);
+      v53);
   }
   v6 = (*(__int64 (__fastcall **)(struct Windows::Internal::ApplicationModel::WindowManagement::IAppViewApplyWindowingEnvironmentSettingsRequestedEventArgs *, int *))(*(_QWORD *)a2 + 56LL))(
          a2,
-         &v69);
+         &v68);
   if ( v6 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
@@ -158,173 +157,188 @@ __int64 __fastcall WindowEventDispatcher::ApplyWindowingEnvironmentSettingsReque
       1275LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
       (const char *)(unsigned int)v6,
-      v54);
+      v53);
   }
-  *(_OWORD *)v75 = 0LL;
-  v68 = 0LL;
-  *(_QWORD *)&v68 = std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>::_Buyheadnode<std::allocator<std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>>>((__int64)retaddr);
+  *(_OWORD *)v74 = 0LL;
+  v67 = 0LL;
+  *(_QWORD *)&v67 = std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>::_Buyheadnode<std::allocator<std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>>>();
   v7 = 0LL;
-  v71[0] = 0LL;
+  v70[0] = 0LL;
   v8 = this + 57;
   AcquireSRWLockExclusive(this + 57);
-  v83 = this + 57;
+  v82 = this + 57;
   wil::com_ptr_t<Windows::Foundation::Collections::IMapView<Windows::Internal::ApplicationModel::WindowManagement::AppViewId,Windows::Foundation::Collections::IVectorView<Windows::Internal::ApplicationModel::WindowingEnvironment::ISetting *> *>,wil::err_exception_policy>::query<Windows::Foundation::Collections::IIterable<Windows::Foundation::Collections::IKeyValuePair<Windows::Internal::ApplicationModel::WindowManagement::AppViewId,Windows::Foundation::Collections::IVectorView<Windows::Internal::ApplicationModel::WindowingEnvironment::ISetting *> *> *>>(
-    &v70,
-    &v60);
+    &v69,
+    &v59);
   wil::iterable_range<Windows::Foundation::Collections::IKeyValuePair<Windows::Internal::ApplicationModel::WindowManagement::AppViewId,Windows::Foundation::Collections::IVectorView<Windows::Internal::ApplicationModel::WindowingEnvironment::ISetting *> *> *,wil::err_exception_policy>::iterable_iterator::iterable_iterator(
-    (__int64 *)&v64,
-    (__int64)v60);
-  v72 = 0LL;
-  v73 = -1;
-  v74 = 0LL;
-  for ( i = v65; i != -1; v65 = i )
+    (__int64 *)&v63,
+    (__int64)v59);
+  v71 = 0LL;
+  v72 = -1;
+  v73 = 0LL;
+  for ( i = v64; i != -1; v64 = i )
   {
-    v26 = v64;
-    v27 = (__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), __int64 *))(*v64)[6];
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v66);
-    v28 = v27(v26, &v66);
-    if ( v28 < 0 )
+    v25 = v63;
+    v26 = (__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), __int64 *))(*v63)[6];
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v65);
+    v27 = v26(v25, &v65);
+    if ( v27 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         6165LL,
         (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\result_macros.h",
-        (const char *)(unsigned int)v28,
-        v54);
+        (const char *)(unsigned int)v27,
+        v53);
     }
-    v55 = 0LL;
-    v29 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v66 + 48LL))(v66, &v57);
-    if ( v29 < 0 )
+    v54 = 0LL;
+    v28 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v65 + 48LL))(v65, &v56);
+    if ( v28 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         1293LL,
         (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
-        (const char *)(unsigned int)v29,
-        v54);
+        (const char *)(unsigned int)v28,
+        v53);
     }
-    v30 = v66;
-    v31 = *(__int64 (__fastcall **)(__int64, GUID **))(*(_QWORD *)v66 + 56LL);
-    v32 = (__int64)v55;
-    v55 = 0LL;
-    if ( v32 )
+    v29 = v65;
+    v30 = *(__int64 (__fastcall **)(__int64, GUID **))(*(_QWORD *)v65 + 56LL);
+    v31 = (__int64)v54;
+    v54 = 0LL;
+    if ( v31 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v32 + 16LL))(v32);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v31 + 16LL))(v31);
     }
-    v33 = v31(v30, &v55);
-    if ( v33 < 0 )
+    v32 = v30(v29, &v54);
+    if ( v32 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         1294LL,
         (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
-        (const char *)(unsigned int)v33,
-        v54);
+        (const char *)(unsigned int)v32,
+        v53);
     }
-    if ( v55 )
+    if ( v54 )
     {
-      v34 = (__int64)&v76[-2];
-      WindowEventDispatcher::GetCachedView((__int64)&v76[-2], (__int64 *)&v56, v57);
-      if ( !v56 )
+      v33 = (__int64)&v75[-2];
+      WindowEventDispatcher::GetCachedView((__int64)&v75[-2], (__int64 *)&v55, v56);
+      if ( !v55 )
       {
         wil::details::in1diag3::Throw_Hr(
           retaddr,
           1300LL,
           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
           (const char *)0x80070057LL,
-          v54);
+          v53);
       }
-      v35 = v75[0];
-      v36 = *v56;
-      if ( v75[0] )
+      v34 = v74[0];
+      v35 = *v55;
+      if ( v74[0] )
       {
-        if ( v35 != *(std::_Ref_count_base **)(*(__int64 (__fastcall **)(_QWORD *, char *))(v36 + 264))(v56, v81) )
+        if ( v34 != *(std::_Ref_count_base **)(*(__int64 (__fastcall **)(_QWORD *, char *))(v35 + 264))(v55, v80) )
         {
           wil::details::in1diag3::Throw_Hr(
             retaddr,
             1310LL,
             (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
             (const char *)0x80070057LL,
-            v54);
+            v53);
         }
-        if ( v82 )
+        if ( v81 )
         {
-          std::_Ref_count_base::_Decref(v82);
+          std::_Ref_count_base::_Decref(v81);
         }
       }
       else
       {
-        v37 = (__int64 *)(*(__int64 (__fastcall **)(_QWORD *, char *))(v36 + 264))(v56, v84);
-        std::shared_ptr<ViewEventRegistration>::operator=(v75, v37);
-        if ( v85 )
+        v36 = (__int64 *)(*(__int64 (__fastcall **)(_QWORD *, char *))(v35 + 264))(v55, v83);
+        std::shared_ptr<ViewEventRegistration>::operator=(v74, v36);
+        if ( v84 )
         {
-          std::_Ref_count_base::_Decref(v85);
+          std::_Ref_count_base::_Decref(v84);
         }
-        v38 = wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>::query<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>(
-                (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v56,
-                &v77);
-        v39 = *v38;
-        *v38 = 0LL;
-        v40 = v7;
-        v7 = v39;
-        v71[0] = v39;
-        if ( v40 )
+        v37 = wil::com_ptr_t<IWindowWrapperInternal,wil::err_exception_policy>::query<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>(
+                (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))&v55,
+                &v76);
+        v38 = *v37;
+        *v37 = 0LL;
+        v39 = v7;
+        v7 = v38;
+        v70[0] = v38;
+        if ( v39 )
         {
-          (*(void (__fastcall **)(__int64))(*(_QWORD *)v40 + 16LL))(v40);
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v39 + 16LL))(v39);
         }
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v77);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v76);
       }
-      v62 = 0LL;
-      v59 = &v62;
-      v41 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v59);
-      v42 = Microsoft::WRL::AsWeak<WindowEventDispatcher>(v34, v41);
-      if ( v42 < 0 )
+      v61 = 0LL;
+      v58 = &v61;
+      v40 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v58);
+      v41 = Microsoft::WRL::AsWeak<WindowEventDispatcher>(v33, v40);
+      if ( v41 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
           retaddr,
           1314LL,
           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
-          (const char *)(unsigned int)v42,
-          v54);
+          (const char *)(unsigned int)v41,
+          v53);
       }
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::com_ptr_t<IDataObject,wil::err_exception_policy>(v78, &v62);
-      v78[1] = v34;
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::com_ptr_t<IDataObject,wil::err_exception_policy>(v77, &v61);
+      v77[1] = v33;
       std::function_wil::com_ptr_t_Windows::Internal::Shell::ViewManagerInterop::IViewWrapper_wil::err_exception_policy____cdecl_unsigned_int__::function_wil::com_ptr_t_Windows::Internal::Shell::ViewManagerInterop::IViewWrapper_wil::err_exception_policy____cdecl_unsigned_int____lambda_7161037552807ecb21c9cc43a3bfdd2b__0_(
-        v87,
-        v78);
-      v58 = 0LL;
-      v43 = v56;
-      v44 = *(__int64 (__fastcall **)(_QWORD *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*v56 + 400LL);
-      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v58);
-      v45 = v44(v43, &v58);
-      if ( v45 < 0 )
+        v86,
+        v77);
+      v57 = 0LL;
+      v42 = v55;
+      v43 = *(__int64 (__fastcall **)(_QWORD *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*v55 + 400LL);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)&v57);
+      v44 = v43(v42, &v57);
+      if ( v44 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
           retaddr,
           1326LL,
           (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
-          (const char *)(unsigned int)v45,
-          v54);
+          (const char *)(unsigned int)v44,
+          v53);
       }
-      v46 = v58;
-      if ( !v58 )
+      v45 = v57;
+      if ( !v57 )
       {
-        v47 = wil::MakeOrThrow<WindowingEnvironmentSettings,>((__int64 *)&v63);
-        v48 = *v47;
-        *v47 = 0LL;
+        v46 = wil::MakeOrThrow<WindowingEnvironmentSettings,>((__int64 *)&v62);
+        v47 = *v46;
+        *v46 = 0LL;
         wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>::attach(
-          (__int64 *)&v58,
-          v48);
-        v49 = (__int64)v63;
-        if ( v63 )
+          (__int64 *)&v57,
+          v47);
+        v48 = (__int64)v62;
+        if ( v62 )
         {
-          v63 = 0LL;
-          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::ChainInterfaces<IUwpWindowingEnvironmentSettingsInternal,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>::Release(v49);
+          v62 = 0LL;
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::ChainInterfaces<IUwpWindowingEnvironmentSettingsInternal,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>::Release(v48);
         }
-        v46 = v58;
+        v45 = v57;
       }
-      v61 = 0LL;
-      v50 = (**v46)(v46, &GUID_d50bd2c8_5fb9_4688_b4e3_fd9d1ae52730, (__int64 *)&v61);
+      v60 = 0LL;
+      v49 = (**v45)(v45, &GUID_d50bd2c8_5fb9_4688_b4e3_fd9d1ae52730, (__int64 *)&v60);
+      if ( v49 < 0 )
+      {
+        wil::details::in1diag3::Throw_Hr(
+          retaddr,
+          6165LL,
+          (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\result_macros.h",
+          (const char *)(unsigned int)v49,
+          v53);
+      }
+      (*v60)[18](v60, v54, v86);
+      v58 = 0LL;
+      v50 = (*(__int64 (__fastcall **)(_QWORD *, GUID *, __int64 **))*v55)(
+              v55,
+              &GUID_79eaeb1a_4280_4be7_b345_9f7a790149f5,
+              &v58);
       if ( v50 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
@@ -332,238 +346,222 @@ __int64 __fastcall WindowEventDispatcher::ApplyWindowingEnvironmentSettingsReque
           6165LL,
           (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\result_macros.h",
           (const char *)(unsigned int)v50,
-          v54);
-      }
-      (*v61)[18](v61, v55, v87);
-      v59 = 0LL;
-      v51 = (*(__int64 (__fastcall **)(_QWORD *, GUID *, __int64 **))*v56)(
-              v56,
-              &GUID_79eaeb1a_4280_4be7_b345_9f7a790149f5,
-              &v59);
-      if ( v51 < 0 )
-      {
-        wil::details::in1diag3::Throw_Hr(
-          retaddr,
-          6165LL,
-          (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\result_macros.h",
-          (const char *)(unsigned int)v51,
-          v54);
+          v53);
       }
       std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>(
-        &v79,
-        (__int64 *)&v59,
-        (__int64 *)&v58);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v59);
+        &v78,
+        (__int64 *)&v58,
+        (__int64 *)&v57);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v58);
       std::_Tree<std::_Tmap_traits<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>,std::less<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>>,std::allocator<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>>,0>>::_Emplace<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>> const &>(
-        (__int64 *)&v68,
-        (__int64)v86,
-        (unsigned __int64 *)&v79);
-      wil::com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>::~com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>(&v80);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v79);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v61);
-      wil::com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>::~com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>((__int64 *)&v58);
-      if ( v88 )
+        (__int64 *)&v67,
+        (__int64)v85,
+        (unsigned __int64 *)&v78);
+      wil::com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>::~com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>(&v79);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v78);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v60);
+      wil::com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>::~com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>((__int64 *)&v57);
+      if ( v87 )
       {
-        v52 = v87;
-        LOBYTE(v52) = v88 != v87;
-        (*(void (__fastcall **)(__int64 *, __int64 *))(*v88 + 32))(v88, v52);
-        v88 = 0LL;
+        v51 = v86;
+        LOBYTE(v51) = v87 != v86;
+        (*(void (__fastcall **)(__int64 *, __int64 *))(*v87 + 32))(v87, v51);
+        v87 = 0LL;
       }
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v62);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v56);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v61);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v55);
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v55);
-    v53 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), char *))(*v64)[8])(
-            v64,
-            (char *)&v54 + 1);
-    if ( v53 < 0 )
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v54);
+    v52 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *), char *))(*v63)[8])(
+            v63,
+            (char *)&v53 + 1);
+    if ( v52 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         6165LL,
         (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\result_macros.h",
-        (const char *)(unsigned int)v53,
-        v54);
+        (const char *)(unsigned int)v52,
+        v53);
     }
-    if ( BYTE1(v54) )
+    if ( BYTE1(v53) )
     {
-      i = v65 + 1;
+      i = v64 + 1;
     }
     else
     {
       i = -1;
     }
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v74);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v72);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v66);
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v64);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v60);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v73);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v71);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v65);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v63);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v59);
   if ( v8 )
   {
     ReleaseSRWLockExclusive(v8);
   }
-  v10 = v75[0];
-  if ( !v75[0] )
+  v10 = v74[0];
+  if ( !v74[0] )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       1345LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
       (const char *)0x80070057LL,
-      v54);
+      v53);
   }
   v11 = wil::MakeOrThrow<ViewEventArgsForWindowingSettings,std::map<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>> &,Windows::Internal::ApplicationModel::WindowingEnvironment::WindowingEnvironmentId &>(
-          (__int64 *)&v60,
-          &v68,
-          &v69);
-  v13 = (__int64 *)*v11;
+          (__int64 *)&v59,
+          &v67,
+          &v68);
+  v12 = (__int64 *)*v11;
   *v11 = 0LL;
-  v59 = v13;
-  v14 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v60;
-  if ( v60 )
+  v58 = v12;
+  v13 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v59;
+  if ( v59 )
   {
-    v60 = 0LL;
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewHostItemEventArgsBase,Windows::Internal::Shell::Holographic::IViewHostItemPropertyChangedArgs>::Release((__int64)v14);
+    v59 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewHostItemEventArgsBase,Windows::Internal::Shell::Holographic::IViewHostItemPropertyChangedArgs>::Release((__int64)v13);
   }
   wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs,wil::err_exception_policy>::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewEventArgs,wil::err_exception_policy>(
-    (__int64 *)&v61,
-    (__int64)v13,
-    v12);
-  v67 = 0LL;
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v67);
-  v15 = AgileGitPtr::CopyLocal(
+    (__int64 *)&v60,
+    (__int64)v12);
+  v66 = 0LL;
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v66);
+  v14 = AgileGitPtr::CopyLocal(
           (std::_Ref_count_base *)((char *)v10 + 24),
           &GUID_c1659867_0cf6_5f3b_99df_4f036280926c,
-          &v67);
-  if ( v15 < 0 )
+          &v66);
+  if ( v14 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       1352LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
-      (const char *)(unsigned int)v15,
-      v54);
+      (const char *)(unsigned int)v14,
+      v53);
   }
-  v16 = v61;
-  v17 = (*(__int64 (__fastcall **)(void *, __int64, __int64))(*(_QWORD *)v67 + 24LL))(v67, v7, (__int64)v61);
-  if ( v17 < 0 )
+  v15 = v60;
+  v16 = (*(__int64 (__fastcall **)(void *, __int64, __int64))(*(_QWORD *)v66 + 24LL))(v66, v7, (__int64)v60);
+  if ( v16 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
       retaddr,
       1353LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
-      (const char *)(unsigned int)v17);
+      (const char *)(unsigned int)v16);
   }
-  LOBYTE(v54) = 0;
-  v55 = 0LL;
-  v18 = (**v16)(v16, &GUID_559064cb_9dc0_4491_9a6c_ace3cd4e51c8, (__int64 *)&v55);
-  if ( v18 < 0 )
+  LOBYTE(v53) = 0;
+  v54 = 0LL;
+  v17 = (**v15)(v15, &GUID_559064cb_9dc0_4491_9a6c_ace3cd4e51c8, (__int64 *)&v54);
+  if ( v17 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       6165LL,
       (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\result_macros.h",
-      (const char *)(unsigned int)v18,
-      v54);
+      (const char *)(unsigned int)v17,
+      v53);
   }
-  v19 = (*(__int64 (__fastcall **)(GUID *, int *))(*(_QWORD *)&v55->Data1 + 56LL))(v55, &v54);
-  if ( v19 < 0 )
+  v18 = (*(__int64 (__fastcall **)(GUID *, int *))(*(_QWORD *)&v54->Data1 + 56LL))(v54, &v53);
+  if ( v18 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       1356LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
-      (const char *)(unsigned int)v19,
-      v54);
+      (const char *)(unsigned int)v18,
+      v53);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v55);
-  if ( (_BYTE)v54 )
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v54);
+  if ( (_BYTE)v53 )
   {
-    v56 = 0LL;
+    v55 = 0LL;
     wil::com_ptr_t<Windows::Foundation::Collections::IVectorView<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *>,wil::err_exception_policy>::copy_to<Windows::Foundation::Collections::IVectorView<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *>>(
-      v13 + 16,
-      &v56);
-    if ( v56 )
+      v12 + 16,
+      &v55);
+    if ( v55 )
     {
-      v63 = v56;
-      v64 = (__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *))v56;
-      v65 = 0;
-      v66 = 0LL;
+      v62 = v55;
+      v63 = (__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD *))v55;
+      v64 = 0;
+      v65 = 0LL;
       wil::vector_range<Windows::Foundation::Collections::IVectorView<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *>,wil::err_exception_policy>::end(
-        &v63,
-        (__int64)&v72);
-      for ( j = v65; j != v73; j = ++v65 )
+        &v62,
+        (__int64)&v71);
+      for ( j = v64; j != v72; j = ++v64 )
       {
-        v21 = wil::vector_range<Windows::Foundation::Collections::IVectorView<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *>,wil::err_exception_policy>::vector_iterator::operator*((__int64 *)&v64);
+        v20 = wil::vector_range<Windows::Foundation::Collections::IVectorView<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *>,wil::err_exception_policy>::vector_iterator::operator*((__int64 *)&v63);
         wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>(
-          &v60,
-          *v21);
-        v55 = 0LL;
-        v22 = (**v60)(v60, &GUID_175d1cfe_6fbc_42ba_81e5_e3bc56d5aae9, (__int64 *)&v55);
-        if ( v22 < 0 )
+          &v59,
+          *v20);
+        v54 = 0LL;
+        v21 = (**v59)(v59, &GUID_175d1cfe_6fbc_42ba_81e5_e3bc56d5aae9, (__int64 *)&v54);
+        if ( v21 < 0 )
         {
           wil::details::in1diag3::Throw_Hr(
             retaddr,
             6165LL,
             (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\result_macros.h",
-            (const char *)(unsigned int)v22,
-            v54);
+            (const char *)(unsigned int)v21,
+            v53);
         }
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v60);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v59);
         wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>(
-          &v62,
-          *v21);
-        v23 = *(_QWORD *)(*(_QWORD *)std::map<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>::_Try_emplace<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,>(
-                                       (__int64 *)&v68,
-                                       (__int64)v81,
-                                       (unsigned __int64 *)&v62)
+          &v61,
+          *v20);
+        v22 = *(_QWORD *)(*(_QWORD *)std::map<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>::_Try_emplace<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy>,>(
+                                       (__int64 *)&v67,
+                                       (__int64)v80,
+                                       (unsigned __int64 *)&v61)
                         + 40LL);
-        v63 = (_QWORD *)v23;
-        if ( v23 )
+        v62 = (_QWORD *)v22;
+        if ( v22 )
         {
-          (*(void (__fastcall **)(__int64))(*(_QWORD *)v23 + 8LL))(v23);
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 8LL))(v22);
         }
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v62);
-        (*(void (__fastcall **)(GUID *, __int64))(*(_QWORD *)&v55->Data1 + 392LL))(v55, v23);
-        if ( (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v23 + 48LL))(v23, &v57) >= 0 )
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v61);
+        (*(void (__fastcall **)(GUID *, __int64))(*(_QWORD *)&v54->Data1 + 392LL))(v54, v22);
+        if ( (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v22 + 48LL))(v22, &v56) >= 0 )
         {
-          (*(void (__fastcall **)(GUID *, _QWORD))(*(_QWORD *)&v55->Data1 + 112LL))(v55, v57);
+          (*(void (__fastcall **)(GUID *, _QWORD))(*(_QWORD *)&v54->Data1 + 112LL))(v54, v56);
         }
-        wil::com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>::~com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>((__int64 *)&v63);
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v55);
+        wil::com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>::~com_ptr_t<IImmersiveComponentCreator,wil::err_exception_policy>((__int64 *)&v62);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v54);
       }
-      Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v74);
-      Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v66);
+      Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v73);
+      Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease(&v65);
     }
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v56);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v55);
   }
-  v24 = (*(__int64 (__fastcall **)(struct Windows::Internal::ApplicationModel::WindowManagement::IAppViewApplyWindowingEnvironmentSettingsRequestedEventArgs *))(*(_QWORD *)a2 + 72LL))(a2);
-  if ( v24 < 0 )
+  v23 = (*(__int64 (__fastcall **)(struct Windows::Internal::ApplicationModel::WindowManagement::IAppViewApplyWindowingEnvironmentSettingsRequestedEventArgs *))(*(_QWORD *)a2 + 72LL))(a2);
+  if ( v23 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       1388LL,
       (__int64)"pcshell\\twinui\\viewmanagerinterop\\lib\\windoweventdispatcher.cpp",
-      (const char *)(unsigned int)v24,
-      v54);
+      (const char *)(unsigned int)v23,
+      v53);
   }
-  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v67);
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v61);
-  if ( v13 )
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v66);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v60);
+  if ( v12 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewHostItemEventArgsBase,Windows::Internal::Shell::Holographic::IViewHostItemPropertyChangedArgs>::Release((__int64)v13);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,ViewHostItemEventArgsBase,Windows::Internal::Shell::Holographic::IViewHostItemPropertyChangedArgs>::Release((__int64)v12);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v71);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v70);
   std::_Tree_val<std::_Tree_simple_types<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>>>::_Erase_tree_and_orphan<std::allocator<std::_Tree_node<std::pair<wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper,wil::err_exception_policy> const,wil::com_ptr_t<Windows::Internal::Shell::ViewManagerInterop::IWindowingEnvironmentSettings,wil::err_exception_policy>>,void *>>>(
-    (__int64)&v68,
-    (__int64)&v68,
-    *(_QWORD *)(v68 + 8));
-  std::_Deallocate<16,0>((void *)v68, 0x30uLL);
-  if ( v75[1] )
+    (__int64)&v67,
+    (__int64)&v67,
+    *(_QWORD *)(v67 + 8));
+  std::_Deallocate<16,0>((void *)v67, 0x30uLL);
+  if ( v74[1] )
   {
-    std::_Ref_count_base::_Decref(v75[1]);
+    std::_Ref_count_base::_Decref(v74[1]);
   }
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v70);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v69);
   return 0LL;
 }

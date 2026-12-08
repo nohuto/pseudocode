@@ -54,7 +54,7 @@ LABEL_9:
       *v5 = PrototypePteDirect;
       if ( v8 )
       {
-        MiWritePteShadow((__int64)v5, PrototypePteDirect);
+        MiWritePteShadow((__int64)v5);
       }
       ++v5;
       --v3;

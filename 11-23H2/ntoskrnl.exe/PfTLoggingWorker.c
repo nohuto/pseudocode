@@ -20,21 +20,18 @@ LONG __fastcall PfTLoggingWorker(__int64 a1)
   NTSTATUS v3; // eax
   int v4; // ebx
   LONG result; // eax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  int v8; // ebx
-  int v9; // ebx
-  unsigned int v10; // ebx
-  unsigned __int8 v11; // al
-  int v12; // edi
-  int v13; // ebx
-  int v14; // eax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  unsigned int v17; // ebx
-  unsigned __int8 v18; // al
-  int v19; // edi
-  int v20; // eax
+  int v6; // ebx
+  int v7; // ebx
+  unsigned int v8; // ebx
+  unsigned __int8 v9; // al
+  __int64 v10; // rcx
+  int v11; // edi
+  int v12; // ebx
+  int v13; // eax
+  unsigned int v14; // ebx
+  unsigned __int8 v15; // al
+  int v16; // edi
+  int v17; // eax
   LARGE_INTEGER Interval; // [rsp+48h] [rbp-C0h] BYREF
   LARGE_INTEGER Timeout; // [rsp+50h] [rbp-B8h] BYREF
   PVOID Object[4]; // [rsp+58h] [rbp-B0h] BYREF
@@ -80,33 +77,33 @@ LABEL_4:
     }
     else
     {
-      v8 = v4 - 1;
-      if ( v8 )
+      v6 = v4 - 1;
+      if ( v6 )
       {
-        v9 = v8 - 1;
-        if ( v9 )
+        v7 = v6 - 1;
+        if ( v7 )
         {
-          if ( v9 == 1 )
+          if ( v7 == 1 )
           {
-            v10 = 0;
+            v8 = 0;
             while ( 1 )
             {
-              v11 = PfpFlushBuffers(v7, v6);
-              v12 = v11;
-              if ( !v11 && (unsigned int)PfTGenerateTrace() == -1073741670 )
+              v9 = PfpFlushBuffers();
+              v11 = v9;
+              if ( !v9 && (unsigned int)PfTGenerateTrace() == -1073741670 )
               {
                 break;
               }
-              ++v10;
-              if ( v12 || v10 >= 0x3E8 )
+              ++v8;
+              if ( v11 || v8 >= 0x3E8 )
               {
                 goto LABEL_12;
               }
             }
             KeDelayExecutionThread(0, 0, &Interval);
 LABEL_12:
-            LOBYTE(v7) = 1;
-            if ( KiQueryUnbiasedInterruptTime(v7) - qword_140C652C0 > 0xB2D05E00 )
+            LOBYTE(v10) = 1;
+            if ( KiQueryUnbiasedInterruptTime(v10) - qword_140C652C0 > 0xB2D05E00 )
             {
               PfTGenerateTrace();
             }
@@ -114,37 +111,37 @@ LABEL_12:
         }
         else
         {
-          v13 = (unsigned __int8)PfpFlushBuffers(v7, v6);
-          v14 = PfTGenerateTrace();
-          if ( !v13 )
+          v12 = (unsigned __int8)PfpFlushBuffers();
+          v13 = PfTGenerateTrace();
+          if ( !v12 )
           {
-            if ( v14 == -1073741670 )
+            if ( v13 == -1073741670 )
             {
               KeDelayExecutionThread(0, 0, &Interval);
             }
-            PfpFlushBuffers(v16, v15);
+            PfpFlushBuffers();
           }
         }
       }
       else
       {
-        v17 = 0;
+        v14 = 0;
         do
         {
-          v18 = PfpFlushBuffers(v7, v6);
-          v19 = v18;
-          if ( (!v18 || *(_DWORD *)(a1 + 80)) && (unsigned int)PfTGenerateTrace() == -1073741670 )
+          v15 = PfpFlushBuffers();
+          v16 = v15;
+          if ( (!v15 || *(_DWORD *)(a1 + 80)) && (unsigned int)PfTGenerateTrace() == -1073741670 )
           {
             KeDelayExecutionThread(0, 0, &Interval);
-            v20 = 1000;
+            v17 = 1000;
           }
           else
           {
-            v20 = 1;
+            v17 = 1;
           }
-          v17 += v20;
+          v14 += v17;
         }
-        while ( !v19 && v17 < 0x2710 );
+        while ( !v16 && v14 < 0x2710 );
 LABEL_19:
         KeSetEvent((PRKEVENT)(a1 + 56), 0, 0);
       }

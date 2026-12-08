@@ -13,9 +13,8 @@
 
 __int64 __fastcall UnredirectDCEs(struct tagWND *a1)
 {
-  __int64 v2; // r8
   __int64 i; // rbx
-  __int16 v4; // r11
+  __int16 v3; // r11
 
   if ( GetStyleWindow((__int64)a1, 2848) )
   {
@@ -26,8 +25,8 @@ __int64 __fastcall UnredirectDCEs(struct tagWND *a1)
   {
     if ( (*(_DWORD *)(i + 64) & 0x4400800) == 0
       && *(_QWORD *)(i + 16)
-      && (unsigned int)WindowMatchesDCE(a1, (const struct tagDCE *)i, v2)
-      && (v4 & 0x1002) != 2 )
+      && (unsigned int)WindowMatchesDCE(a1, (const struct tagDCE *)i)
+      && (v3 & 0x1002) != 2 )
     {
       UpdateRedirectedDCE(i, 0);
     }

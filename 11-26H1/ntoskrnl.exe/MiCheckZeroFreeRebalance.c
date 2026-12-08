@@ -18,8 +18,7 @@ void __fastcall MiCheckZeroFreeRebalance(__int64 a1, unsigned int a2)
   __int64 v4; // rsi
   __int64 v5; // rcx
   int v6; // edi
-  __int64 v7; // rdx
-  __int64 v8; // r8
+  KIRQL v7; // r8
 
   v3 = 0;
   v4 = (a2 >> 9) & 0x3F;
@@ -34,23 +33,21 @@ void __fastcall MiCheckZeroFreeRebalance(__int64 a1, unsigned int a2)
     && (*(_DWORD *)(a1 + 4) & 1) == 0 )
   {
     v6 = 0;
-    LOBYTE(v8) = ExAcquireSpinLockExclusive(&dword_140E2EF40);
-    if ( !*(_QWORD *)(a1 + 17320)
-      && (*(_DWORD *)(a1 + 4) & 1) == 0
-      && PsReferencePartitionSafe(*(_QWORD *)(a1 + 256), v7, v8) )
+    v7 = ExAcquireSpinLockExclusive(&dword_140E2EF40);
+    if ( !*(_QWORD *)(a1 + 17320) && (*(_DWORD *)(a1 + 4) & 1) == 0 && PsReferencePartitionSafe(*(_QWORD *)(a1 + 256)) )
     {
       *(_QWORD *)(a1 + 17304) = 0LL;
       *(_QWORD *)(a1 + 17320) = MiRebalanceZeroFreeLists;
       v6 = 1;
       *(_QWORD *)(a1 + 17328) = a1;
     }
-    if ( (_BYTE)v8 == 17 )
+    if ( v7 == 17 )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E2EF40);
     }
     else
     {
-      ExReleaseSpinLockExclusive(&dword_140E2EF40, v8);
+      ExReleaseSpinLockExclusive(&dword_140E2EF40, v7);
     }
     if ( v6 )
     {

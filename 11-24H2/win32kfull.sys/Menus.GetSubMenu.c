@@ -17,7 +17,7 @@ __int64 __fastcall Menus::GetSubMenu(__int64 a1, int a2)
   {
     return 0LL;
   }
-  SubMenuReference = Menus::FindSubMenuReference(a1, a2, 0LL);
+  SubMenuReference = Menus::FindSubMenuReference(a1, a2);
   if ( SubMenuReference )
   {
     return SubMenuReference[3];

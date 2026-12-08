@@ -21,7 +21,7 @@ tson::read_buffer **__fastcall tson::input_archive::operator()<int &>(tson::read
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v4) = 15;
-    tson::input_archive::consume_expected_marker(a1, v4, 2147944029LL);
+    tson::input_archive::consume_expected_marker(a1, v4);
     tson::read_buffer::consume_n(*a1, a2, 4uLL);
   }
   else

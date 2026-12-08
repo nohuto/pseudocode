@@ -43,7 +43,7 @@ __int64 __fastcall AlpcpDispatchConnectionRequest(__int64 a1)
   v5 = v1[2];
   v17 = v1;
   v6 = (volatile signed __int64 *)(v5 - 2);
-  v7 = KeAbPreAcquire((__int64)(v5 - 2), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(v5 - 2), 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)v5 - 2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)v5 - 2, 0, v7, (__int64)(v5 - 2));
@@ -56,7 +56,7 @@ __int64 __fastcall AlpcpDispatchConnectionRequest(__int64 a1)
   if ( *v5 && ObReferenceObjectSafe(*v5) )
   {
     v10 = (volatile signed __int64 *)(v8 + 352);
-    v11 = KeAbPreAcquire((__int64)(v8 + 352), 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)(v8 + 352), 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)v8 + 44, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)v8 + 44, 0, v11, (__int64)(v8 + 352));

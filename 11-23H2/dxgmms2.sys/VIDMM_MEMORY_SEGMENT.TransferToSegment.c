@@ -79,63 +79,61 @@ __int64 __fastcall VIDMM_MEMORY_SEGMENT::TransferToSegment(
   SIZE_T v39; // rdx
   SIZE_T v40; // rbx
   _QWORD *v41; // rax
-  __int64 v42; // rcx
-  __int64 v43; // r8
-  bool v44; // [rsp+60h] [rbp-118h] BYREF
-  bool v45; // [rsp+61h] [rbp-117h] BYREF
-  struct _VIDMM_LOCAL_ALLOC *v46; // [rsp+68h] [rbp-110h]
-  unsigned int v47; // [rsp+70h] [rbp-108h]
-  _DWORD v48[7]; // [rsp+74h] [rbp-104h]
+  bool v42; // [rsp+60h] [rbp-118h] BYREF
+  bool v43; // [rsp+61h] [rbp-117h] BYREF
+  struct _VIDMM_LOCAL_ALLOC *v44; // [rsp+68h] [rbp-110h]
+  unsigned int v45; // [rsp+70h] [rbp-108h]
+  _DWORD v46[7]; // [rsp+74h] [rbp-104h]
   size_t Size; // [rsp+90h] [rbp-E8h]
-  union _LARGE_INTEGER v50; // [rsp+98h] [rbp-E0h] BYREF
-  SIZE_T v51; // [rsp+A0h] [rbp-D8h]
-  void *v52[5]; // [rsp+A8h] [rbp-D0h] BYREF
-  unsigned __int64 v53; // [rsp+D0h] [rbp-A8h]
+  union _LARGE_INTEGER v48; // [rsp+98h] [rbp-E0h] BYREF
+  SIZE_T v49; // [rsp+A0h] [rbp-D8h]
+  void *v50[5]; // [rsp+A8h] [rbp-D0h] BYREF
+  unsigned __int64 v51; // [rsp+D0h] [rbp-A8h]
   _KAPC_STATE ApcState; // [rsp+D8h] [rbp-A0h] BYREF
-  _DXGKARG_SETVIDEOPROTECTEDREGION v55; // [rsp+108h] [rbp-70h] BYREF
+  _DXGKARG_SETVIDEOPROTECTEDREGION v53; // [rsp+108h] [rbp-70h] BYREF
 
-  v44 = a4;
-  *(_QWORD *)&v48[1] = a3;
-  v52[1] = this;
-  v52[4] = a2;
-  v48[3] = 0;
-  v45 = 0;
+  v42 = a4;
+  *(_QWORD *)&v46[1] = a3;
+  v50[1] = this;
+  v50[4] = a2;
+  v46[3] = 0;
+  v43 = 0;
   memset(&ApcState, 0, sizeof(ApcState));
-  v46 = (struct _VIDMM_LOCAL_ALLOC *)*((_QWORD *)a2 + 11);
-  v52[2] = v46;
+  v44 = (struct _VIDMM_LOCAL_ALLOC *)*((_QWORD *)a2 + 11);
+  v50[2] = v44;
   v6 = (VIDMM_GLOBAL **)((char *)this + 8);
-  v52[3] = (char *)this + 8;
+  v50[3] = (char *)this + 8;
   VIDMM_GLOBAL::RecordVaPagingHistoryEvictCommitAlloc(*((VIDMM_GLOBAL **)this + 1), a2, 1);
   if ( !VIDMM_GLOBAL::IsTdrPending(*v6) )
   {
     LODWORD(v9) = -1073741823;
     if ( *((_BYTE *)a2 + 80) )
     {
-      v10 = v46;
+      v10 = v44;
       if ( *((int *)a2 + 91) > 0 )
       {
-        VIDMM_GLOBAL::UnlockAllocation(v7, v46, 0LL, *((_QWORD *)a2 + 1), 0, 0);
+        VIDMM_GLOBAL::UnlockAllocation(v7, v44, 0LL, *((_QWORD *)a2 + 1), 0, 0);
         VIDMM_GLOBAL::ReturnPinnedBackingStore(*v6, *((_QWORD *)a2 + 1));
         *((_DWORD *)a2 + 19) &= ~2u;
         VidMmiRemoveProbeAndLockReference(a2);
       }
-      *(SIZE_T *)((char *)&v55.CurrentSize + 4) = 0LL;
-      HIDWORD(v55.NewStartOffset) = 0;
-      *(_QWORD *)&v55.VprIndex = this;
-      v55.CurrentStartOffset = *((_QWORD *)a2 + 24);
-      *(_QWORD *)&v55.PhysicalAdapterIndex = a2;
-      LODWORD(v55.CurrentSize) = 0;
+      *(SIZE_T *)((char *)&v53.CurrentSize + 4) = 0LL;
+      HIDWORD(v53.NewStartOffset) = 0;
+      *(_QWORD *)&v53.VprIndex = this;
+      v53.CurrentStartOffset = *((_QWORD *)a2 + 24);
+      *(_QWORD *)&v53.PhysicalAdapterIndex = a2;
+      LODWORD(v53.CurrentSize) = 0;
       KeStackAttachProcess(**((PRKPROCESS **)v10 + 1), &ApcState);
       v9 = (int)VIDMM_GLOBAL::Rotate(
                   (__int64)*v6,
                   *(_QWORD *)(*((_QWORD *)v10 + 1) + 24LL),
                   *((_QWORD *)v10 + 3),
                   0,
-                  *(__int64 *)&v48[1],
+                  *(__int64 *)&v46[1],
                   *((_QWORD *)a2 + 2),
                   (__int64)VIDMM_MEMORY_SEGMENT::RotateFrameBufferCopyCallback,
-                  (__int64)&v55,
-                  2 * (unsigned int)v44,
+                  (__int64)&v53,
+                  2 * (unsigned int)v42,
                   (__int64)a2);
       KeUnstackDetachProcess(&ApcState);
       v12 = *((_QWORD *)a2 + 30);
@@ -143,7 +141,7 @@ __int64 __fastcall VIDMM_MEMORY_SEGMENT::TransferToSegment(
       {
         (*(void (__fastcall **)(_QWORD, struct _VIDMM_GLOBAL_ALLOC *))(*(_QWORD *)v12 + 88LL))(*((_QWORD *)a2 + 30), a2);
       }
-      if ( v44 )
+      if ( v42 )
       {
         if ( (int)v9 >= 0 )
         {
@@ -157,41 +155,33 @@ __int64 __fastcall VIDMM_MEMORY_SEGMENT::TransferToSegment(
           v11,
           *((struct VIDMM_SEGMENT **)a2 + 25),
           (union _LARGE_INTEGER *)a2 + 24);
-      }
-      else
-      {
+LABEL_16:
         if ( (int)v9 < 0 )
         {
-          WdLogSingleEntry1(1LL, v9);
-          DxgkLogInternalTriageEvent(
-            v13,
-            0x40000LL,
-            v14,
-            (__int64)L"Failed to rotate VAD to CpuHostAperture. Status=%x\n",
-            v9,
-            0LL,
-            0LL,
-            0LL);
-          return (unsigned int)v9;
-        }
-        LODWORD(v9) = 0;
-      }
-      if ( (int)v9 < 0 )
-      {
 LABEL_18:
-        *((_BYTE *)a2 + 83) = 1;
-        v45 = 1;
-        goto LABEL_19;
-      }
+          *((_BYTE *)a2 + 83) = 1;
+          v43 = 1;
+          goto LABEL_19;
+        }
 LABEL_17:
-      *((_BYTE *)v10 + 32) |= 1u;
-      goto LABEL_18;
+        *((_BYTE *)v10 + 32) |= 1u;
+        goto LABEL_18;
+      }
+      if ( (int)v9 >= 0 )
+      {
+        LODWORD(v9) = 0;
+        goto LABEL_16;
+      }
+      WdLogSingleEntry1(1LL, v9);
+LABEL_14:
+      DxgkLogInternalTriageEvent(v13, 0x40000LL, v14);
+      return (unsigned int)v9;
     }
     if ( !*((_BYTE *)a2 + 82) )
     {
-      if ( *((_QWORD *)v46 + 3) )
+      if ( *((_QWORD *)v44 + 3) )
       {
-        (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(*((_QWORD *)v46 + 1) + 24LL) + 144LL))(*(_QWORD *)(*((_QWORD *)v46 + 1) + 24LL));
+        (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(*((_QWORD *)v44 + 1) + 24LL) + 144LL))(*(_QWORD *)(*((_QWORD *)v44 + 1) + 24LL));
       }
       if ( (*((_DWORD *)a2 + 17) & 0x100) == 0 && (*((_DWORD *)a2 + 18) & 0x800) == 0 )
       {
@@ -204,20 +194,20 @@ LABEL_17:
           (union _LARGE_INTEGER *)a2 + 24);
       }
       LODWORD(v9) = 0;
-      v45 = 1;
+      v43 = 1;
     }
     if ( (int)v9 < 0 )
     {
-      v44 = 0;
+      v42 = 0;
       LODWORD(v9) = VIDMM_MEMORY_SEGMENT::TransferMemory(
                       (VIDMM_GLOBAL **)this,
                       a2,
                       DXGK_MEMORY_TRANSFER_SYSTEM_TO_LOCAL,
                       *((struct VIDMM_SEGMENT **)a2 + 25),
                       *(union _LARGE_INTEGER *)((char *)a2 + 192),
-                      &v44,
-                      &v45);
-      if ( v44 )
+                      &v42,
+                      &v43);
+      if ( v42 )
       {
         (*(void (__fastcall **)(_QWORD, struct _VIDMM_GLOBAL_ALLOC *))(**((_QWORD **)a2 + 30) + 88LL))(
           *((_QWORD *)a2 + 30),
@@ -234,40 +224,40 @@ LABEL_17:
         {
           McTemplateK0q_EtwWriteTransfer(v20, &EventPerformanceWarning, v21, 2);
         }
-        v51 = (SIZE_T)a2 + 552;
+        v49 = (SIZE_T)a2 + 552;
         if ( (**((_DWORD **)a2 + 69) & 8) == 0 )
         {
-          KeStackAttachProcess(**((PRKPROCESS **)v46 + 1), &ApcState);
+          KeStackAttachProcess(**((PRKPROCESS **)v44 + 1), &ApcState);
         }
         v22 = Use64KbPagesForTransfer(a2, *((struct VIDMM_SEGMENT **)a2 + 25));
         v23 = *((_QWORD *)a2 + 1);
         v24 = v22 ? 0x10000 : 4096;
-        v48[0] = v24;
+        v46[0] = v24;
         v25 = v23 >> 12;
         v26 = v23 >> 16;
         if ( !v22 )
         {
           v26 = (unsigned int)v25;
         }
-        *(_QWORD *)&v48[1] = v26;
-        v48[5] = v26;
-        v50 = *(union _LARGE_INTEGER *)((char *)a2 + 192);
+        *(_QWORD *)&v46[1] = v26;
+        v46[5] = v26;
+        v48 = *(union _LARGE_INTEGER *)((char *)a2 + 192);
         v27 = 0;
         while ( 1 )
         {
-          v47 = v27;
+          v45 = v27;
           if ( v27 >= (unsigned int)v26 )
           {
             break;
           }
-          v52[0] = 0LL;
+          v50[0] = 0LL;
           Size = v24;
-          v53 = v24 * v27;
-          v28 = VidMmMapViewOfAllocation(v46, (LARGE_INTEGER)(unsigned int)v53, v24, v52, 0);
+          v51 = v24 * v27;
+          v28 = VidMmMapViewOfAllocation(v44, (LARGE_INTEGER)(unsigned int)v51, v24, v50, 0);
           if ( v28 )
           {
             memmove(*((void **)this + 32), v28, Size);
-            VidMmUnmapViewOfAllocation(v46, v52[0]);
+            VidMmUnmapViewOfAllocation(v44, v50[0]);
           }
           else
           {
@@ -277,22 +267,22 @@ LABEL_17:
             *v6,
             a2,
             Size,
-            (char *)v53,
+            (char *)v51,
             0LL,
             0LL,
             *(struct _MDL **)(*((_QWORD *)this + 33) + 8LL),
             this,
-            &v50,
+            &v48,
             0LL,
             0);
           VIDMM_GLOBAL::WaitForAllPagingEngines(*v6, a2);
-          v50.QuadPart += Size;
-          v27 = v47 + 1;
-          v24 = v48[0];
-          LODWORD(v26) = v48[1];
+          v48.QuadPart += Size;
+          v27 = v45 + 1;
+          v24 = v46[0];
+          LODWORD(v26) = v46[1];
         }
-        v45 = 1;
-        if ( (**(_DWORD **)v51 & 8) == 0 )
+        v43 = 1;
+        if ( (**(_DWORD **)v49 & 8) == 0 )
         {
           KeUnstackDetachProcess(&ApcState);
         }
@@ -303,10 +293,10 @@ LABEL_17:
       goto LABEL_19;
     }
     v29 = *((_QWORD *)a2 + 2);
-    v51 = v29;
-    memset(&v55, 0, sizeof(v55));
-    v55.PhysicalAdapterIndex = *((_DWORD *)this + 95);
-    v55.SegmentIndex = VIDMM_SEGMENT::DriverId(this);
+    v49 = v29;
+    memset(&v53, 0, sizeof(v53));
+    v53.PhysicalAdapterIndex = *((_DWORD *)this + 95);
+    v53.SegmentIndex = VIDMM_SEGMENT::DriverId(this);
     if ( *((_DWORD *)this + 103) )
     {
       v35 = *((_QWORD *)a2 + 24) & ~*((_QWORD *)this + 50);
@@ -324,11 +314,11 @@ LABEL_17:
         VIDMM_SEGMENT::ReclaimScrubRegionResources(this, a2);
         VIDMM_GLOBAL::EvictAllReclaimedAllocation(*v6, 0LL);
         VIDMM_GLOBAL::WaitForAllPagingEnginesIdle(*v6, *((_DWORD *)this + 95));
-        v55.CurrentStartOffset = *((_QWORD *)this + 52);
-        v55.CurrentSize = *((_QWORD *)this + 54);
-        v55.NewStartOffset = v35;
+        v53.CurrentStartOffset = *((_QWORD *)this + 52);
+        v53.CurrentSize = *((_QWORD *)this + 54);
+        v53.NewStartOffset = v35;
         v39 = *((_QWORD *)this + 53) - v35;
-        v55.NewSize = v39;
+        v53.NewSize = v39;
         *((_QWORD *)this + 54) = v39;
         *((_QWORD *)this + 52) = v35;
         if ( bTracingEnabled && (byte_1C0076A41 & 1) != 0 )
@@ -337,16 +327,16 @@ LABEL_17:
             *((_QWORD *)*v6 + 3),
             v39,
             v38,
-            v55.PhysicalAdapterIndex,
-            v55.SegmentIndex,
-            v55.VprIndex,
+            v53.PhysicalAdapterIndex,
+            v53.SegmentIndex,
+            v53.VprIndex,
             v35,
             v39,
             *((_QWORD *)*v6 + 3));
         }
         LODWORD(v9) = ADAPTER_RENDER::DdiSetVideoProtectedRegion(
                         *(ADAPTER_RENDER **)(*((_QWORD *)*v6 + 3) + 2928LL),
-                        (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)&v55);
+                        (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)&v53);
         if ( (int)v9 < 0 && g_IsInternalRelease )
         {
           g_DxgMmsBugcheckExportIndex = 1;
@@ -355,11 +345,13 @@ LABEL_17:
       }
       if ( (int)v9 < 0 )
       {
-        goto LABEL_87;
+LABEL_87:
+        WdLogSingleEntry1(1LL, 1033LL);
+        goto LABEL_14;
       }
       *((_DWORD *)a2 + 18) |= 0x200u;
-      v40 = v51;
-      *((_QWORD *)this + 55) += v51;
+      v40 = v49;
+      *((_QWORD *)this + 55) += v49;
       if ( g_IsInternalReleaseOrDbg )
       {
         v41 = (_QWORD *)WdLogNewEntry5_WdTrace(v30);
@@ -381,24 +373,24 @@ LABEL_17:
       VIDMM_GLOBAL::EvictAllReclaimedAllocation(*v6, 0LL);
       VIDMM_GLOBAL::WaitForAllPagingEnginesIdle(*v6, *((_DWORD *)this + 95));
       v34 = *((_QWORD *)a2 + 24);
-      v55.NewStartOffset = v34;
-      v55.NewSize = v29;
+      v53.NewStartOffset = v34;
+      v53.NewSize = v29;
       if ( bTracingEnabled && (byte_1C0076A41 & 1) != 0 )
       {
         McTemplateK0qqqxxp_EtwWriteTransfer(
           *((_QWORD *)*v6 + 3),
           v34,
           v33,
-          v55.PhysicalAdapterIndex,
-          v55.SegmentIndex,
-          v55.VprIndex,
+          v53.PhysicalAdapterIndex,
+          v53.SegmentIndex,
+          v53.VprIndex,
           v34,
           v29,
           *((_QWORD *)*v6 + 3));
       }
       LODWORD(v9) = ADAPTER_RENDER::DdiSetVideoProtectedRegion(
                       *(ADAPTER_RENDER **)(*((_QWORD *)*v6 + 3) + 2928LL),
-                      (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)&v55);
+                      (struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 *)&v53);
       if ( (int)v9 < 0 && g_IsInternalRelease )
       {
         g_DxgMmsBugcheckExportIndex = 1;
@@ -409,21 +401,10 @@ LABEL_17:
     {
       goto LABEL_19;
     }
-LABEL_87:
-    WdLogSingleEntry1(1LL, 1033LL);
-    DxgkLogInternalTriageEvent(
-      v42,
-      0x40000LL,
-      v43,
-      (__int64)L"Failed to set video protected region",
-      1033LL,
-      0LL,
-      0LL,
-      0LL);
-    return (unsigned int)v9;
+    goto LABEL_87;
   }
   LODWORD(v9) = -1073741130;
-  if ( !v44 )
+  if ( !v42 )
   {
     WdLogSingleEntry1(4LL, (__int64)a2);
     return (unsigned int)v9;
@@ -443,7 +424,7 @@ LABEL_19:
     *((_DWORD *)a2 + 19) &= ~2u;
     v16 = *((_DWORD *)a2 + 19);
   }
-  if ( v45 && (v16 & 8) == 0 && !*((_QWORD *)a2 + 30) )
+  if ( v43 && (v16 & 8) == 0 && !*((_QWORD *)a2 + 30) )
   {
     VIDMM_GLOBAL::ResetBackingStore(*v6, a2);
   }

@@ -12,22 +12,19 @@
 __int64 CmInitSiloNamespace()
 {
   _EJOB *v0; // r9
-  int ContextForSiloNoRef; // eax
-  __int64 v2; // rdx
-  unsigned int v3; // r8d
-  __int128 v5; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v6; // [rsp+30h] [rbp-18h]
-  __int64 v7; // [rsp+58h] [rbp+10h] BYREF
+  unsigned int v1; // r8d
+  __int128 v3; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v4; // [rsp+30h] [rbp-18h]
+  __int64 v5; // [rsp+58h] [rbp+10h] BYREF
 
-  v6 = 0LL;
-  v7 = 0LL;
+  v4 = 0LL;
   v5 = 0LL;
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v5);
-  ContextForSiloNoRef = CmpGetOrCreateContextForSiloNoRef(v0, (PVOID *)&v7);
-  if ( ContextForSiloNoRef >= 0 )
+  v3 = 0LL;
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v3);
+  if ( (int)CmpGetOrCreateContextForSiloNoRef(v0, (PVOID *)&v5) >= 0 )
   {
-    CmpStartSiloRegistryNamespace(v7, v2, (unsigned int)ContextForSiloNoRef);
+    CmpStartSiloRegistryNamespace(v5);
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v5);
-  return v3;
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v3);
+  return v1;
 }

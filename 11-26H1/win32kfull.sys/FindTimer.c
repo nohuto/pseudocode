@@ -43,13 +43,11 @@
  *     FreeTimer
  */
 
-__int64 __fastcall FindTimer(__int64 a1, __int64 a2, __int64 a3, __int64 a4, _QWORD *a5)
+__int64 __fastcall FindTimer(__int64 a1, __int64 a2, unsigned __int8 a3, int a4, _QWORD *a5)
 {
   _QWORD *v5; // rbx
-  int v6; // r12d
   _QWORD *v7; // rdi
   unsigned int v8; // ebp
-  unsigned __int8 v9; // r15
   _QWORD **v12; // rax
   _QWORD *i; // rsi
   int v14; // ecx
@@ -58,11 +56,9 @@ __int64 __fastcall FindTimer(__int64 a1, __int64 a2, __int64 a3, __int64 a4, _QW
   _QWORD **v18; // [rsp+50h] [rbp+8h]
 
   v5 = 0LL;
-  v6 = a4;
   v7 = 0LL;
   v8 = 0;
-  v9 = a3;
-  v12 = (_QWORD **)(W32GetUserSessionState(a1, a2, a3, a4) + 16 * ((((_BYTE)a2 + BYTE1(a1)) & 0x3F) + 3924LL));
+  v12 = (_QWORD **)(W32GetUserSessionState(a1, a2) + 16 * ((((_BYTE)a2 + BYTE1(a1)) & 0x3F) + 3924LL));
   v18 = v12;
   for ( i = *v12; i != v12; i = (_QWORD *)*i )
   {
@@ -70,7 +66,7 @@ __int64 __fastcall FindTimer(__int64 a1, __int64 a2, __int64 a3, __int64 a4, _QW
     if ( *(i - 2) == a1 && v7[14] == a2 )
     {
       v14 = *((_DWORD *)v7 + 12);
-      if ( ((v9 ^ *((_BYTE *)v7 + 48)) & 6) == 0 && (v14 & 0x1000) == 0 )
+      if ( ((a3 ^ *((_BYTE *)v7 + 48)) & 6) == 0 && (v14 & 0x1000) == 0 )
       {
         if ( (v14 & 0x40) != 0 )
         {
@@ -82,10 +78,10 @@ __int64 __fastcall FindTimer(__int64 a1, __int64 a2, __int64 a3, __int64 a4, _QW
         {
           v16 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
         }
-        if ( v16 == *(_QWORD *)(v7[3] + 456LL) || !a1 && ((*((_BYTE *)v7 + 48) ^ v9) & 4) == 0 )
+        if ( v16 == *(_QWORD *)(v7[3] + 456LL) || !a1 && ((*((_BYTE *)v7 + 48) ^ a3) & 4) == 0 )
         {
 LABEL_12:
-          if ( v6 )
+          if ( a4 )
           {
             FreeTimer((struct tagTIMER *)(i - 15));
             v7 = 0LL;

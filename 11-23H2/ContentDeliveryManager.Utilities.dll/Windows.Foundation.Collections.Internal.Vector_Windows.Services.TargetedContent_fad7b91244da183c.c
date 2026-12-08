@@ -24,32 +24,31 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::S
   int v7; // ebx
   volatile signed __int32 *v8; // rsi
   RTL_SRWLOCK *v9; // rcx
-  __int64 v10; // r9
-  __int64 v11; // r8
-  unsigned int v12; // edx
-  unsigned int v13; // eax
-  __int64 v15; // [rsp+20h] [rbp-30h]
-  _BYTE v16[4]; // [rsp+30h] [rbp-20h] BYREF
-  int v17; // [rsp+34h] [rbp-1Ch] BYREF
-  RTL_SRWLOCK *v18; // [rsp+38h] [rbp-18h] BYREF
-  __int128 v19; // [rsp+40h] [rbp-10h] BYREF
-  __int64 (__fastcall ***v20)(_QWORD, GUID *, __int64); // [rsp+80h] [rbp+30h] BYREF
+  unsigned int v10; // r9d
+  int v11; // edx
+  unsigned int v12; // eax
+  __int64 v14; // [rsp+20h] [rbp-30h]
+  _BYTE v15[4]; // [rsp+30h] [rbp-20h] BYREF
+  int v16; // [rsp+34h] [rbp-1Ch] BYREF
+  RTL_SRWLOCK *v17; // [rsp+38h] [rbp-18h] BYREF
+  __int128 v18; // [rsp+40h] [rbp-10h] BYREF
+  __int64 (__fastcall ***v19)(_QWORD, GUID *, __int64); // [rsp+80h] [rbp+30h] BYREF
 
-  v20 = a3;
-  v17 = 0;
+  v19 = a3;
+  v16 = 0;
   XWinRT::AutoValue<XWinRT::detail::GitStorageType<Windows::Services::TargetedContent::Internal::ITargetedContentTriggerStateTransition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>>::AutoValue<XWinRT::detail::GitStorageType<Windows::Services::TargetedContent::Internal::ITargetedContentTriggerStateTransition>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>>(
-    (__int64)&v19,
-    &v20,
-    &v17);
-  v7 = v17;
-  if ( v17 < 0 )
+    (__int64)&v18,
+    &v19,
+    &v16);
+  v7 = v16;
+  if ( v16 < 0 )
   {
-    v8 = (volatile signed __int32 *)v19;
+    v8 = (volatile signed __int32 *)v18;
     goto LABEL_28;
   }
-  XWinRT::SerializingLockPolicy::Write(&v18, (_DWORD *)(a1 + 104), &v17);
-  v7 = v17;
-  if ( v17 >= 0 )
+  XWinRT::SerializingLockPolicy::Write(&v17, (_DWORD *)(a1 + 104), &v16);
+  v7 = v16;
+  if ( v16 >= 0 )
   {
     if ( a4 )
     {
@@ -63,43 +62,40 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::S
       }
       if ( v7 >= 0 )
       {
-        XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)v16, *(unsigned __int8 *)(a1 + 125), a1 + 128);
+        XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)v15, *(unsigned __int8 *)(a1 + 125), a1 + 128);
         v7 = 0;
-        v10 = *(unsigned int *)(a1 + 76);
-        if ( *(_DWORD *)(a1 + 72) + 1 <= (unsigned int)v10 )
+        v10 = *(_DWORD *)(a1 + 76);
+        if ( *(_DWORD *)(a1 + 72) + 1 <= v10 )
         {
           goto LABEL_18;
         }
-        v11 = (unsigned int)v10 >> 1;
-        v12 = 1;
-        if ( (int)v10 + 1 <= (unsigned int)(v11 + v10) )
+        v11 = 1;
+        if ( v10 + 1 <= (v10 >> 1) + v10 )
         {
-          v12 = (unsigned int)v10 >> 1;
+          v11 = v10 >> 1;
         }
         v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,0,1,0>>::ResizeStorage(
                a1,
-               (unsigned int)v10 + v12,
-               v11,
-               v10);
+               v10 + v11);
         if ( v7 >= 0 )
         {
 LABEL_18:
-          v13 = *(_DWORD *)(a1 + 72);
-          if ( a2 < v13
+          v12 = *(_DWORD *)(a1 + 72);
+          if ( a2 < v12
             && memmove_s(
                  (void *const)(*(_QWORD *)(a1 + 88) + 16LL * (a2 + 1)),
                  16LL * (*(_DWORD *)(a1 + 76) - a2 - 1),
                  (const void *const)(*(_QWORD *)(a1 + 88) + 16LL * a2),
-                 16LL * (v13 - a2)) )
+                 16LL * (v12 - a2)) )
           {
             v7 = -2147418113;
             RoOriginateError(2147549183LL, 0LL);
           }
           if ( v7 >= 0 )
           {
-            *(_OWORD *)(*(_QWORD *)(a1 + 88) + 16LL * a2) = v19;
+            *(_OWORD *)(*(_QWORD *)(a1 + 88) + 16LL * a2) = v18;
             v8 = 0LL;
-            BYTE8(v19) = 0;
+            BYTE8(v18) = 0;
             ++*(_DWORD *)(a1 + 72);
             ++*(_DWORD *)(a1 + 120);
             if ( (unsigned __int8)_mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)(*(_QWORD *)(a1 + 88) + 16LL * a2), 8)) )
@@ -117,12 +113,12 @@ LABEL_18:
       RoOriginateError(2147483659LL, 0LL);
     }
   }
-  v8 = (volatile signed __int32 *)v19;
+  v8 = (volatile signed __int32 *)v18;
 LABEL_8:
-  if ( v18 )
+  if ( v17 )
   {
-    v9 = v18 + 1;
-    if ( LODWORD(v18->Ptr) == 1 )
+    v9 = v17 + 1;
+    if ( LODWORD(v17->Ptr) == 1 )
     {
       LODWORD(v9->Ptr) += 0x10000000;
     }
@@ -133,16 +129,16 @@ LABEL_8:
   }
   if ( v7 >= 0 )
   {
-    LODWORD(v15) = a2;
+    LODWORD(v14) = a2;
     v7 = Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,0,1,0>::RaiseEvent(
-           v16[0],
+           v15[0],
            *(unsigned __int8 *)(a1 + 124),
            a1,
            1LL,
-           v15);
+           v14);
   }
 LABEL_28:
-  if ( BYTE8(v19) )
+  if ( BYTE8(v18) )
   {
     XWinRT::detail::GitStorageType<Windows::Services::TargetedContent::Internal::ITargetedContentTriggerInternal>::ReferencedGitCookie::Release(v8);
   }

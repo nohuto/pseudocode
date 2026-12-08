@@ -17,8 +17,7 @@ __int64 __fastcall MiInitializeCommitment(__int64 a1)
   __int64 v6; // r8
   unsigned __int64 v7; // rdx
   __int64 result; // rax
-  __int64 v9; // r9
-  __int64 v10; // rdx
+  __int64 v9; // rdx
 
   if ( (unsigned __int16 *)a1 == MiSystemPartition )
   {
@@ -59,10 +58,10 @@ __int64 __fastcall MiInitializeCommitment(__int64 a1)
   v7 = *(_QWORD *)(a1 + 17040);
   *(_QWORD *)(a1 + 17280) = v3;
   result = MiIncreaseCommitLimits(a1, v7, v7, 0, 0LL);
-  v10 = *(_QWORD *)(a1 + 17040);
-  if ( v10 != v3 )
+  v9 = *(_QWORD *)(a1 + 17040);
+  if ( v9 != v3 )
   {
-    result = MiChargeCommit(a1, v10 - v3, 2uLL, v9);
+    result = MiChargeCommit(a1, v9 - v3, 2);
   }
   if ( (unsigned __int16 *)a1 == MiSystemPartition )
   {

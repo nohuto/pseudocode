@@ -93,7 +93,7 @@ char __fastcall EtwpWriteProcessStarted(
       v28 = 8LL;
       v30 = 4LL;
       v32 = 4LL;
-      SessionId = PsGetSessionId((__int64)Process, 0LL);
+      SessionId = PsGetSessionId((__int64)Process);
       v34 = 4LL;
       p_SessionId = &SessionId;
       v36 = 2LL;

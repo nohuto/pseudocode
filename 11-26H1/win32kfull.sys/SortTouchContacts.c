@@ -6,132 +6,134 @@
  *     WPP_RECORDER_AND_TRACE_SF_D
  */
 
-__int64 __fastcall SortTouchContacts(struct tagPOINTER_TOUCH_INFO *a1, unsigned int a2, __int64 a3)
+__int64 __fastcall SortTouchContacts(struct tagPOINTER_TOUCH_INFO *a1, __int64 a2)
 {
-  char v5; // bl
-  char v6; // si
-  __int64 v7; // rax
-  char v8; // bl
-  __int64 v9; // r8
-  int v10; // r10d
-  struct tagPOINTER_TOUCH_INFO *v11; // r9
-  __int64 v12; // r14
-  int v13; // r12d
-  __int64 v14; // rbx
-  struct tagPOINTER_TOUCH_INFO *v15; // rsi
-  struct tagPOINTER_TOUCH_INFO *v16; // rdx
-  __int128 v17; // xmm0
-  __int64 v18; // rcx
-  struct tagPOINTER_TOUCH_INFO *v19; // rdx
-  unsigned int i; // edx
+  unsigned int v2; // edi
+  char v4; // bl
+  char v5; // si
+  __int64 v6; // rax
+  char v7; // bl
+  unsigned int v8; // r8d
+  int v9; // r10d
+  struct tagPOINTER_TOUCH_INFO *v10; // r9
+  __int64 v11; // r14
+  int v12; // r12d
+  __int64 v13; // rbx
+  struct tagPOINTER_TOUCH_INFO *v14; // rsi
+  struct tagPOINTER_TOUCH_INFO *v15; // rdx
+  __int128 v16; // xmm0
+  __int64 v17; // rcx
+  struct tagPOINTER_TOUCH_INFO *v18; // rdx
+  __int64 i; // rdx
   UINT32 pointerId; // esi
-  char v22; // di
+  char v21; // di
   __int64 UserSessionState; // rax
-  __int128 v25; // [rsp+50h] [rbp-B8h]
-  __int128 v26; // [rsp+60h] [rbp-A8h]
-  __int128 v27; // [rsp+70h] [rbp-98h]
-  __int128 v28; // [rsp+80h] [rbp-88h]
-  __int128 v29; // [rsp+90h] [rbp-78h]
-  __int128 v30; // [rsp+A0h] [rbp-68h]
-  __int128 v31; // [rsp+B0h] [rbp-58h]
-  __int128 v32; // [rsp+C0h] [rbp-48h]
-  __int128 v33; // [rsp+D0h] [rbp-38h]
+  __int128 v24; // [rsp+50h] [rbp-B8h]
+  __int128 v25; // [rsp+60h] [rbp-A8h]
+  __int128 v26; // [rsp+70h] [rbp-98h]
+  __int128 v27; // [rsp+80h] [rbp-88h]
+  __int128 v28; // [rsp+90h] [rbp-78h]
+  __int128 v29; // [rsp+A0h] [rbp-68h]
+  __int128 v30; // [rsp+B0h] [rbp-58h]
+  __int128 v31; // [rsp+C0h] [rbp-48h]
+  __int128 v32; // [rsp+D0h] [rbp-38h]
 
-  if ( a2 )
+  v2 = a2;
+  if ( (_DWORD)a2 )
   {
+    v7 = 1;
     v8 = 1;
-    LODWORD(v9) = 1;
-    if ( a2 / 9 <= 1 )
+    if ( (unsigned int)a2 / 9 <= 1 )
     {
       goto LABEL_39;
     }
     do
     {
-      v9 = (unsigned int)(3 * v9 + 1);
+      v8 = 3 * v8 + 1;
     }
-    while ( (unsigned int)v9 < a2 / 9 );
-    if ( (_DWORD)v9 )
+    while ( v8 < (unsigned int)a2 / 9 );
+    if ( v8 )
     {
 LABEL_39:
       do
       {
-        if ( (unsigned int)v9 < a2 )
+        if ( v8 < v2 )
         {
-          v10 = 0;
-          v11 = &a1[(unsigned int)v9];
+          v9 = 0;
+          v10 = &a1[v8];
           do
           {
-            v12 = v10;
-            v13 = v10;
-            v25 = *(_OWORD *)&v11->pointerInfo.pointerType;
-            v26 = *(_OWORD *)&v11->pointerInfo.sourceDevice;
-            v27 = *(_OWORD *)&v11->pointerInfo.ptPixelLocation.x;
-            v28 = *(_OWORD *)&v11->pointerInfo.ptPixelLocationRaw.x;
-            v29 = *(_OWORD *)&v11->pointerInfo.dwTime;
-            v30 = *(_OWORD *)&v11->pointerInfo.PerformanceCount;
-            v31 = *(_OWORD *)&v11->touchFlags;
-            v32 = *(_OWORD *)&v11->rcContact.right;
-            v33 = *(_OWORD *)&v11->rcContactRaw.right;
-            if ( v10 >= 0 )
+            v11 = v9;
+            v12 = v9;
+            v24 = *(_OWORD *)&v10->pointerInfo.pointerType;
+            v25 = *(_OWORD *)&v10->pointerInfo.sourceDevice;
+            v26 = *(_OWORD *)&v10->pointerInfo.ptPixelLocation.x;
+            v27 = *(_OWORD *)&v10->pointerInfo.ptPixelLocationRaw.x;
+            v28 = *(_OWORD *)&v10->pointerInfo.dwTime;
+            v29 = *(_OWORD *)&v10->pointerInfo.PerformanceCount;
+            v30 = *(_OWORD *)&v10->touchFlags;
+            v31 = *(_OWORD *)&v10->rcContact.right;
+            v32 = *(_OWORD *)&v10->rcContactRaw.right;
+            if ( v9 >= 0 )
             {
-              v14 = (unsigned int)(v10 + v9);
-              v15 = &a1[v10];
+              v13 = v9 + v8;
+              v14 = &a1[v9];
               do
               {
-                if ( v15->pointerInfo.pointerId <= DWORD1(v25) )
+                if ( v14->pointerInfo.pointerId <= DWORD1(v24) )
                 {
                   break;
                 }
-                v13 -= v9;
-                v16 = &a1[v14];
-                v14 = (unsigned int)(v14 - v9);
-                *(_OWORD *)&v16->pointerInfo.pointerType = *(_OWORD *)&v15->pointerInfo.pointerType;
-                *(_OWORD *)&v16->pointerInfo.sourceDevice = *(_OWORD *)&v15->pointerInfo.sourceDevice;
-                *(_OWORD *)&v16->pointerInfo.ptPixelLocation.x = *(_OWORD *)&v15->pointerInfo.ptPixelLocation.x;
-                *(_OWORD *)&v16->pointerInfo.ptPixelLocationRaw.x = *(_OWORD *)&v15->pointerInfo.ptPixelLocationRaw.x;
-                *(_OWORD *)&v16->pointerInfo.dwTime = *(_OWORD *)&v15->pointerInfo.dwTime;
-                *(_OWORD *)&v16->pointerInfo.PerformanceCount = *(_OWORD *)&v15->pointerInfo.PerformanceCount;
-                *(_OWORD *)&v16->touchFlags = *(_OWORD *)&v15->touchFlags;
-                *(_OWORD *)&v16->rcContact.right = *(_OWORD *)&v15->rcContact.right;
-                v17 = *(_OWORD *)&v15->rcContactRaw.right;
-                v15 -= (int)v9;
-                v12 -= (int)v9;
-                *(_OWORD *)&v16->rcContactRaw.right = v17;
+                v12 -= v8;
+                v15 = &a1[v13];
+                v13 = (unsigned int)v13 - v8;
+                *(_OWORD *)&v15->pointerInfo.pointerType = *(_OWORD *)&v14->pointerInfo.pointerType;
+                *(_OWORD *)&v15->pointerInfo.sourceDevice = *(_OWORD *)&v14->pointerInfo.sourceDevice;
+                *(_OWORD *)&v15->pointerInfo.ptPixelLocation.x = *(_OWORD *)&v14->pointerInfo.ptPixelLocation.x;
+                *(_OWORD *)&v15->pointerInfo.ptPixelLocationRaw.x = *(_OWORD *)&v14->pointerInfo.ptPixelLocationRaw.x;
+                *(_OWORD *)&v15->pointerInfo.dwTime = *(_OWORD *)&v14->pointerInfo.dwTime;
+                *(_OWORD *)&v15->pointerInfo.PerformanceCount = *(_OWORD *)&v14->pointerInfo.PerformanceCount;
+                *(_OWORD *)&v15->touchFlags = *(_OWORD *)&v14->touchFlags;
+                *(_OWORD *)&v15->rcContact.right = *(_OWORD *)&v14->rcContact.right;
+                v16 = *(_OWORD *)&v14->rcContactRaw.right;
+                v14 -= (int)v8;
+                v11 -= (int)v8;
+                *(_OWORD *)&v15->rcContactRaw.right = v16;
               }
-              while ( v12 >= 0 );
-              v8 = 1;
+              while ( v11 >= 0 );
+              v7 = 1;
             }
-            v18 = (unsigned int)(v13 + v9);
-            if ( v10 + (_DWORD)v9 != (_DWORD)v18 )
+            v17 = v12 + v8;
+            if ( v9 + v8 != (_DWORD)v17 )
             {
-              v19 = &a1[v18];
-              *(_OWORD *)&v19->pointerInfo.pointerType = v25;
-              *(_OWORD *)&v19->pointerInfo.sourceDevice = v26;
-              *(_OWORD *)&v19->pointerInfo.ptPixelLocation.x = v27;
-              *(_OWORD *)&v19->pointerInfo.ptPixelLocationRaw.x = v28;
-              *(_OWORD *)&v19->pointerInfo.dwTime = v29;
-              *(_OWORD *)&v19->pointerInfo.PerformanceCount = v30;
-              *(_OWORD *)&v19->touchFlags = v31;
-              *(_OWORD *)&v19->rcContact.right = v32;
-              *(_OWORD *)&v19->rcContactRaw.right = v33;
+              v18 = &a1[v17];
+              *(_OWORD *)&v18->pointerInfo.pointerType = v24;
+              *(_OWORD *)&v18->pointerInfo.sourceDevice = v25;
+              *(_OWORD *)&v18->pointerInfo.ptPixelLocation.x = v26;
+              *(_OWORD *)&v18->pointerInfo.ptPixelLocationRaw.x = v27;
+              *(_OWORD *)&v18->pointerInfo.dwTime = v28;
+              *(_OWORD *)&v18->pointerInfo.PerformanceCount = v29;
+              *(_OWORD *)&v18->touchFlags = v30;
+              *(_OWORD *)&v18->rcContact.right = v31;
+              *(_OWORD *)&v18->rcContactRaw.right = v32;
             }
+            ++v9;
             ++v10;
-            ++v11;
           }
-          while ( v10 + (int)v9 < a2 );
+          while ( v9 + v8 < v2 );
         }
-        v9 = (unsigned int)v9 / 3;
+        v8 /= 3u;
       }
-      while ( (_DWORD)v9 );
+      while ( v8 );
     }
-    for ( i = 1; ; ++i )
+    for ( i = 1LL; ; i = (unsigned int)(i + 1) )
     {
-      if ( i >= a2 )
+      if ( (unsigned int)i >= v2 )
       {
         return 1LL;
       }
-      pointerId = a1[i].pointerInfo.pointerId;
-      if ( pointerId == a1[i - 1].pointerInfo.pointerId )
+      pointerId = a1[(unsigned int)i].pointerInfo.pointerId;
+      if ( pointerId == a1[(unsigned int)(i - 1)].pointerInfo.pointerId )
       {
         break;
       }
@@ -140,16 +142,16 @@ LABEL_39:
       || (WPP_GLOBAL_Control->Flags[0] & 0x80000) == 0
       || WPP_GLOBAL_Control->Level < 2u )
     {
-      v8 = 0;
+      v7 = 0;
     }
-    v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v8 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, i, v9);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, i);
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
-        v8,
-        v22,
+        v7,
+        v21,
         *(void **)(UserSessionState + 70528),
         2u,
         0x14u,
@@ -160,23 +162,23 @@ LABEL_39:
   }
   else
   {
-    v5 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v4 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 0x80000) != 0
       && WPP_GLOBAL_Control->Level >= 2u;
-    v6 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v7 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, 0, a3);
+      v6 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
+        v4,
         v5,
-        v6,
-        *(void **)(v7 + 70528),
+        *(void **)(v6 + 70528),
         2u,
         0x14u,
         0x11u,
         (GUID *)&WPP_55ba7c72b52f3516807b7b0ca8c19821_Traceguids,
-        a2);
+        v2);
     }
   }
   return 0LL;

@@ -23,14 +23,13 @@ __int64 __fastcall CCompositionSpotLight::GetLightInfo(
   __int64 v11; // rdx
   signed __int32 v12; // eax
   __int64 v13; // rcx
-  __int64 v14; // r9
-  unsigned __int32 v15; // esi
-  CCompositionLight *v17; // rcx
-  float v18; // xmm4_4
-  float v19; // xmm6_4
-  float v20; // xmm0_4
-  float v21; // xmm1_4
-  _BYTE v22[16]; // [rsp+30h] [rbp-28h] BYREF
+  unsigned __int32 v14; // esi
+  CCompositionLight *v16; // rcx
+  float v17; // xmm4_4
+  float v18; // xmm6_4
+  float v19; // xmm0_4
+  float v20; // xmm1_4
+  _BYTE v21[16]; // [rsp+30h] [rbp-28h] BYREF
 
   *(_DWORD *)a4 = 3;
   v5 = this - a4;
@@ -59,44 +58,40 @@ __int64 __fastcall CCompositionSpotLight::GetLightInfo(
           *((struct CVisual **)this + 38),
           (struct LightInfo *)((char *)a4 + 104),
           (struct LightInfo *)((char *)a4 + 172));
-  v15 = v12;
+  v14 = v12;
   if ( v12 >= 0 )
   {
-    *((_OWORD *)a4 + 5) = *(_OWORD *)CCompositionLight::CalcEyePointOrVector(
-                                       v13,
-                                       (__int64)v22,
-                                       *((_QWORD *)this + 38),
-                                       v14);
+    *((_OWORD *)a4 + 5) = *(_OWORD *)CCompositionLight::CalcEyePointOrVector(v13, (__int64)v21, *((_QWORD *)this + 38));
     *(_QWORD *)((char *)a4 + 36) = *(_QWORD *)((char *)this + 356);
     *((_DWORD *)a4 + 11) = *((_DWORD *)this + 91);
     *((_QWORD *)a4 + 6) = *((_QWORD *)this + 46);
     *((_DWORD *)a4 + 14) = *((_DWORD *)this + 94);
     CCompositionLight::TransformAttenuation(
-      v17,
+      v16,
       (CCompositionSpotLight *)((char *)this + 344),
       (CCompositionSpotLight *)((char *)this + 388),
       a4);
-    v18 = *((float *)this + 95);
-    v19 = 0.0;
-    if ( v18 < 0.0 )
+    v17 = *((float *)this + 95);
+    v18 = 0.0;
+    if ( v17 < 0.0 )
     {
-      v20 = 0.0;
+      v19 = 0.0;
     }
     else
     {
-      v20 = fminf(1.5707964, v18);
+      v19 = fminf(1.5707964, v17);
     }
-    *((float *)a4 + 18) = cosf_0(v20);
-    v21 = *((float *)this + 96);
-    if ( v21 >= 0.0 )
+    *((float *)a4 + 18) = cosf_0(v19);
+    v20 = *((float *)this + 96);
+    if ( v20 >= 0.0 )
     {
-      v19 = fminf(1.5707964, v21);
+      v18 = fminf(1.5707964, v20);
     }
-    *((float *)a4 + 19) = cosf_0(v19);
+    *((float *)a4 + 19) = cosf_0(v18);
   }
   else
   {
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v12, 0x64u, 0LL);
   }
-  return v15;
+  return v14;
 }

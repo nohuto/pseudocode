@@ -900,7 +900,7 @@ LABEL_195:
       if ( v178 == 3 )
       {
         LOBYTE(v50) = 1;
-        UnbiasedInterruptTime = KiQueryUnbiasedInterruptTime(v50, 0xFFFFFFFFLL, 1LL, 0xFFFFFFFFLL);
+        UnbiasedInterruptTime = KiQueryUnbiasedInterruptTime(v50);
         LOBYTE(v49) = v187[0];
         if ( UnbiasedInterruptTime >= 0x11E1A300 )
         {

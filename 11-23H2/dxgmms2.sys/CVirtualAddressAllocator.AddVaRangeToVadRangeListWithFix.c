@@ -113,15 +113,7 @@ LABEL_9:
   {
     _InterlockedIncrement(&dword_1C0076910);
     WdLogSingleEntry2(6LL, (__int64)v11, (__int64)v12);
-    DxgkLogInternalTriageEvent(
-      v48,
-      262145LL,
-      v49,
-      (__int64)L"Failed to allocate memory needed for VA range management",
-      (__int64)v11,
-      (__int64)v13,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v48, 262145LL, v49);
     v15 = -1073741801;
     goto LABEL_53;
   }

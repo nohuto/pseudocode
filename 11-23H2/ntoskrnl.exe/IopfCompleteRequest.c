@@ -119,86 +119,85 @@ LONG_PTR __fastcall IopfCompleteRequest(IRP *BugCheckParameter1, unsigned __int8
   __int64 v65; // rdi
   __int64 *v66; // rax
   __int64 v67; // r13
-  volatile __int64 *v68; // r9
-  __int64 v69; // r8
-  __int64 v70; // rdi
-  _DWORD *v71; // r11
-  __int64 v72; // rdx
-  _QWORD *v73; // rdx
-  char v74; // di
-  int v75; // r10d
+  unsigned __int8 v68; // r8
+  __int64 v69; // rdi
+  _DWORD *v70; // r11
+  __int64 v71; // rdx
+  _QWORD *v72; // rdx
+  char v73; // di
+  int v74; // r10d
   struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *p_ListEntry; // r15
-  __int64 v77; // rcx
-  _DWORD *v78; // r9
-  struct _KPRCB *v79; // r12
+  __int64 v76; // rcx
+  _DWORD *v77; // r9
+  struct _KPRCB *v78; // r12
   __int64 CurrentThread; // rsi
   char IsThreadRunning; // al
-  unsigned int v82; // edi
-  _QWORD *v83; // r8
-  _QWORD *v84; // r12
-  _QWORD *v85; // r15
-  _QWORD *v86; // rax
-  char v87; // si
-  __int64 v88; // rdi
-  char v89; // al
-  int v90; // ecx
-  __int64 v91; // rdx
-  __int64 v92; // rax
-  __int64 v93; // rsi
-  __int64 v94; // rdx
-  _QWORD *v95; // rcx
-  char v96; // al
-  __int64 v97; // rcx
-  struct _KPRCB *v98; // rdx
-  int v99; // edx
-  struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 **v100; // rcx
-  __int64 v101; // rax
-  unsigned __int8 v102; // cl
-  unsigned __int64 v103; // rbx
-  unsigned __int8 v104; // al
-  struct _KPRCB *v105; // r9
-  _DWORD *v106; // r8
-  int v107; // eax
-  ULONG_PTR v108; // rdx
-  IRP *v109; // rcx
-  unsigned __int8 v110; // cl
-  struct _KPRCB *v111; // r10
-  _DWORD *v112; // r9
-  int v113; // eax
-  unsigned __int8 v114; // bl
-  unsigned __int8 v115; // al
-  struct _KPRCB *v116; // r9
-  _DWORD *v117; // r8
-  int v118; // eax
-  PIRP v119; // rax
+  unsigned int v81; // edi
+  _QWORD *v82; // r8
+  _QWORD *v83; // r12
+  _QWORD *v84; // r15
+  _QWORD *v85; // rax
+  char v86; // si
+  __int64 v87; // rdi
+  char v88; // al
+  int v89; // ecx
+  __int64 v90; // rdx
+  __int64 v91; // rax
+  __int64 v92; // rsi
+  __int64 v93; // rdx
+  _QWORD *v94; // rcx
+  char v95; // al
+  __int64 v96; // rcx
+  struct _KPRCB *v97; // rdx
+  int v98; // edx
+  struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 **v99; // rcx
+  __int64 v100; // rax
+  unsigned __int8 v101; // cl
+  unsigned __int64 v102; // rbx
+  unsigned __int8 v103; // al
+  struct _KPRCB *v104; // r9
+  _DWORD *v105; // r8
+  int v106; // eax
+  ULONG_PTR v107; // rdx
+  IRP *v108; // rcx
+  unsigned __int8 v109; // cl
+  struct _KPRCB *v110; // r10
+  _DWORD *v111; // r9
+  int v112; // eax
+  unsigned __int8 v113; // bl
+  unsigned __int8 v114; // al
+  struct _KPRCB *v115; // r9
+  _DWORD *v116; // r8
+  int v117; // eax
+  PIRP v118; // rax
   CCHAR ApcEnvironment; // cl
-  CHAR *v121; // r8
-  ULONG_PTR v122; // rdx
-  KIRQL v123; // di
-  __int64 v124; // rdx
-  PETHREAD v125; // r10
-  __int64 *v126; // r8
-  __int64 **v127; // rax
+  CHAR *v120; // r8
+  ULONG_PTR v121; // rdx
+  KIRQL v122; // di
+  __int64 v123; // rdx
+  PETHREAD v124; // r10
+  __int64 *v125; // r8
+  __int64 **v126; // rax
   LONG_PTR result; // rax
-  signed __int32 v129[6]; // [rsp+8h] [rbp-99h] BYREF
+  signed __int32 v128[6]; // [rsp+8h] [rbp-99h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+48h] [rbp-59h] BYREF
-  __int128 v131; // [rsp+50h] [rbp-51h] BYREF
-  __int64 v132; // [rsp+60h] [rbp-41h]
+  __int128 v130; // [rsp+50h] [rbp-51h] BYREF
+  __int64 v131; // [rsp+60h] [rbp-41h]
   CHAR *AuxiliaryBuffer; // [rsp+68h] [rbp-39h] BYREF
-  struct _KPRCB *v134; // [rsp+70h] [rbp-31h]
-  __int64 v135; // [rsp+78h] [rbp-29h] BYREF
+  struct _KPRCB *v133; // [rsp+70h] [rbp-31h]
+  __int64 v134; // [rsp+78h] [rbp-29h] BYREF
   PVOID Object; // [rsp+80h] [rbp-21h]
-  __int64 v137; // [rsp+90h] [rbp-11h]
-  __int64 v138; // [rsp+98h] [rbp-9h] BYREF
-  __int64 v139; // [rsp+A0h] [rbp-1h] BYREF
-  __int64 v140; // [rsp+A8h] [rbp+7h] BYREF
+  __int64 v136; // [rsp+90h] [rbp-11h]
+  __int64 v137; // [rsp+98h] [rbp-9h] BYREF
+  __int64 v138; // [rsp+A0h] [rbp-1h] BYREF
+  __int64 v139; // [rsp+A8h] [rbp+7h] BYREF
   __int64 retaddr; // [rsp+100h] [rbp+5Fh]
   PIRP Irp; // [rsp+108h] [rbp+67h] BYREF
-  int v143; // [rsp+110h] [rbp+6Fh] BYREF
-  int v144; // [rsp+118h] [rbp+77h]
-  int v145; // [rsp+120h] [rbp+7Fh] BYREF
+  int v142; // [rsp+110h] [rbp+6Fh] BYREF
+  int v143; // [rsp+118h] [rbp+77h]
+  int v144; // [rsp+120h] [rbp+7Fh] BYREF
 
-  LOBYTE(v143) = a2;
+  LOBYTE(v142) = a2;
   Irp = BugCheckParameter1;
   CurrentIrql = 0;
   v3 = BugCheckParameter1;
@@ -320,7 +319,7 @@ LABEL_32:
       v10 = Irp;
       if ( Irp->CurrentLocation > (char)(Irp->StackCount + 1) )
       {
-        v5 = v143;
+        v5 = v142;
         break;
       }
     }
@@ -401,11 +400,11 @@ LABEL_64:
                     if ( v33 == 8 || v33 == 20 )
                     {
                       v5 = 1;
-                      LOBYTE(v143) = 1;
+                      LOBYTE(v142) = 1;
                     }
                     else
                     {
-                      v5 = v143;
+                      v5 = v142;
                     }
                     goto LABEL_68;
                   }
@@ -572,7 +571,7 @@ LABEL_74:
           }
         }
         __writecr8(CurrentIrql);
-        KeSetEvent(Irp->UserEvent, (unsigned __int8)v143, 0);
+        KeSetEvent(Irp->UserEvent, (unsigned __int8)v142, 0);
 LABEL_119:
         if ( IopDispatchFreeIrp )
         {
@@ -584,7 +583,7 @@ LABEL_119:
         }
         goto LABEL_306;
       }
-      v5 = v143;
+      v5 = v142;
 LABEL_118:
       KeSetEvent(Irp->UserEvent, v5, 0);
       if ( !v39 )
@@ -699,17 +698,17 @@ LABEL_149:
       }
       if ( (_DWORD)KiIrqlFlags )
       {
-        v110 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v110 <= 0xFu && v63 <= 0xFu && v110 >= 2u )
+        v109 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v109 <= 0xFu && v63 <= 0xFu && v109 >= 2u )
         {
-          v111 = KeGetCurrentPrcb();
-          v112 = v111->SchedulerAssist;
-          v113 = ~(unsigned __int16)(-1LL << (v63 + 1));
-          v61 = (v113 & v112[5]) == 0;
-          v112[5] &= v113;
+          v110 = KeGetCurrentPrcb();
+          v111 = v110->SchedulerAssist;
+          v112 = ~(unsigned __int16)(-1LL << (v63 + 1));
+          v61 = (v112 & v111[5]) == 0;
+          v111[5] &= v112;
           if ( v61 )
           {
-            KiRemoveSystemWorkPriorityKick(v111);
+            KiRemoveSystemWorkPriorityKick(v110);
           }
         }
       }
@@ -720,64 +719,64 @@ LABEL_149:
     {
       if ( v60 != KeGetCurrentThread() || KeAreAllApcsDisabled() || KeIsAttachedProcess() )
       {
-        v119 = Irp;
+        v118 = Irp;
         ApcEnvironment = Irp->ApcEnvironment;
         Irp->Tail.Apc.Type = 18;
-        v119->Tail.Apc.Size = 88;
+        v118->Tail.Apc.Size = 88;
         if ( ApcEnvironment == 2 )
         {
           ApcEnvironment = v60->ApcStateIndex;
         }
-        v119->Tail.Apc.ApcStateIndex = ApcEnvironment;
-        v121 = AuxiliaryBuffer;
-        v119->Tail.Overlay.Thread = (PETHREAD)IopCompleteRequest;
-        v119->Tail.Overlay.AuxiliaryBuffer = (PCHAR)IopAbortRequest;
-        v122 = BugCheckParameter2;
-        v119->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink = (struct _LIST_ENTRY *)v60;
-        v119->Tail.Overlay.ListEntry.Flink = 0LL;
-        *(_WORD *)((char *)&v119->Tail.CompletionKey + 81) = 0;
-        v119->Tail.Overlay.ListEntry.Blink = 0LL;
-        v119->Tail.Apc.SpareByte0 = 0;
-        KeInsertQueueApc(&Irp->Tail, v122, v121, v37);
+        v118->Tail.Apc.ApcStateIndex = ApcEnvironment;
+        v120 = AuxiliaryBuffer;
+        v118->Tail.Overlay.Thread = (PETHREAD)IopCompleteRequest;
+        v118->Tail.Overlay.AuxiliaryBuffer = (PCHAR)IopAbortRequest;
+        v121 = BugCheckParameter2;
+        v118->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Blink = (struct _LIST_ENTRY *)v60;
+        v118->Tail.Overlay.ListEntry.Flink = 0LL;
+        *(_WORD *)((char *)&v118->Tail.CompletionKey + 81) = 0;
+        v118->Tail.Overlay.ListEntry.Blink = 0LL;
+        v118->Tail.Apc.SpareByte0 = 0;
+        KeInsertQueueApc(&Irp->Tail, v121, v120, v37);
       }
       else
       {
-        v140 = 0LL;
-        v139 = 1LL;
-        v114 = KeGetCurrentIrql();
+        v139 = 0LL;
+        v138 = 1LL;
+        v113 = KeGetCurrentIrql();
         __writecr8(1uLL);
-        IopCompleteRequest((char **)&Irp->Tail, (__int64)&v140, &v139, &BugCheckParameter2, &AuxiliaryBuffer);
+        IopCompleteRequest((char **)&Irp->Tail, (__int64)&v139, &v138, &BugCheckParameter2, &AuxiliaryBuffer);
         if ( (_DWORD)KiIrqlFlags )
         {
-          v115 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v115 <= 0xFu && v114 <= 0xFu && v115 >= 2u )
+          v114 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v114 <= 0xFu && v113 <= 0xFu && v114 >= 2u )
           {
-            v116 = KeGetCurrentPrcb();
-            v117 = v116->SchedulerAssist;
-            v118 = ~(unsigned __int16)(-1LL << (v114 + 1));
-            v61 = (v118 & v117[5]) == 0;
-            v117[5] &= v118;
+            v115 = KeGetCurrentPrcb();
+            v116 = v115->SchedulerAssist;
+            v117 = ~(unsigned __int16)(-1LL << (v113 + 1));
+            v61 = (v117 & v116[5]) == 0;
+            v116[5] &= v117;
             if ( v61 )
             {
-              KiRemoveSystemWorkPriorityKick(v116);
+              KiRemoveSystemWorkPriorityKick(v115);
             }
           }
         }
-        __writecr8(v114);
+        __writecr8(v113);
       }
       goto LABEL_306;
     }
-    v123 = KeAcquireQueuedSpinLock(0xBuLL);
-    v124 = IopDeadIrps;
-    v125 = Irp->Tail.Overlay.Thread;
+    v122 = KeAcquireQueuedSpinLock(0xBuLL);
+    v123 = IopDeadIrps;
+    v124 = Irp->Tail.Overlay.Thread;
     if ( (__int64 *)IopDeadIrps == &IopDeadIrps )
     {
 LABEL_299:
-      if ( v125 )
+      if ( v124 )
       {
         KeInitializeApc(
           (__int64)&Irp->Tail,
-          (__int64)v125,
+          (__int64)v124,
           Irp->ApcEnvironment,
           (__int64)IopCompleteRequest,
           (__int64)IopAbortRequest,
@@ -785,7 +784,7 @@ LABEL_299:
           0,
           0LL);
         KeInsertQueueApc(&Irp->Tail, BugCheckParameter2, AuxiliaryBuffer, v37);
-        KeReleaseQueuedSpinLock(0xBuLL, v123);
+        KeReleaseQueuedSpinLock(0xBuLL, v122);
         goto LABEL_306;
       }
     }
@@ -793,41 +792,41 @@ LABEL_299:
     {
       while ( 1 )
       {
-        v126 = *(__int64 **)v124;
-        if ( (PIRP)(v124 - 32) == Irp )
+        v125 = *(__int64 **)v123;
+        if ( (PIRP)(v123 - 32) == Irp )
         {
           break;
         }
-        v124 = *(_QWORD *)v124;
-        if ( v126 == &IopDeadIrps )
+        v123 = *(_QWORD *)v123;
+        if ( v125 == &IopDeadIrps )
         {
           goto LABEL_299;
         }
       }
-      v127 = *(__int64 ***)(v124 + 8);
-      if ( v126[1] != v124 || *v127 != (__int64 *)v124 )
+      v126 = *(__int64 ***)(v123 + 8);
+      if ( v125[1] != v123 || *v126 != (__int64 *)v123 )
       {
         goto LABEL_310;
       }
-      *v127 = v126;
-      v126[1] = (__int64)v127;
-      *(_QWORD *)(v124 + 8) = v124;
-      *(_QWORD *)v124 = v124;
-      ObfDereferenceObject(v125);
+      *v126 = v125;
+      v125[1] = (__int64)v126;
+      *(_QWORD *)(v123 + 8) = v123;
+      *(_QWORD *)v123 = v123;
+      ObfDereferenceObject(v124);
     }
-    KeReleaseQueuedSpinLock(0xBuLL, v123);
-    v108 = BugCheckParameter2;
-    v109 = Irp;
+    KeReleaseQueuedSpinLock(0xBuLL, v122);
+    v107 = BugCheckParameter2;
+    v108 = Irp;
 LABEL_305:
-    IopDropIrp(v109, v108);
+    IopDropIrp(v108, v107);
     goto LABEL_306;
   }
   if ( (v57 & 0x2000) == 0 )
   {
     goto LABEL_149;
   }
-  v138 = 0LL;
-  v135 = 0LL;
+  v137 = 0LL;
+  v134 = 0LL;
   if ( !v10->PendingReturned
     && ((v10->IoStatus.Status & 0xC0000000) == 0xC0000000
      || (*(_DWORD *)(v59 + 80) & 0x2000000) != 0 && v10->IoStatus.Status >= 0) )
@@ -841,99 +840,98 @@ LABEL_305:
     {
       IopCompleteRequest(
         (char **)&v10->Tail,
-        (__int64)&v138,
-        &v135,
+        (__int64)&v137,
+        &v134,
         (ULONG_PTR *)&v10->Tail.Overlay.OriginalFileObject,
-        &v135);
+        &v134);
       goto LABEL_306;
     }
     goto LABEL_149;
   }
+  v130 = 0LL;
   v131 = 0LL;
-  v132 = 0LL;
   v67 = *v66;
   v10->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink = (struct _LIST_ENTRY *)v66[1];
   v10->Tail.Overlay.PacketType = 0;
-  v68 = (volatile __int64 *)(v67 + 64);
-  *(_QWORD *)&v131 = 0LL;
-  *((_QWORD *)&v131 + 1) = v67 + 64;
-  v69 = KeGetCurrentIrql();
+  *(_QWORD *)&v130 = 0LL;
+  *((_QWORD *)&v130 + 1) = v67 + 64;
+  v68 = KeGetCurrentIrql();
   __writecr8(2uLL);
-  LODWORD(v70) = 4;
-  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)v69 <= 0xFu )
+  LODWORD(v69) = 4;
+  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v68 <= 0xFu )
   {
-    v71 = KeGetCurrentPrcb()->SchedulerAssist;
-    if ( (_BYTE)v69 == 2 )
+    v70 = KeGetCurrentPrcb()->SchedulerAssist;
+    if ( v68 == 2 )
     {
-      LODWORD(v72) = 4;
+      LODWORD(v71) = 4;
     }
     else
     {
-      v72 = (-1LL << ((unsigned __int8)v69 + 1)) & 4;
+      v71 = (-1LL << (v68 + 1)) & 4;
     }
-    v71[5] |= v72;
+    v70[5] |= v71;
   }
-  LOBYTE(v132) = v69;
+  LOBYTE(v131) = v68;
   if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)&v131, (volatile __int64 *)(v67 + 64));
+    KiAcquireQueuedSpinLockInstrumented((__int64)&v130, (volatile __int64 *)(v67 + 64));
   }
   else
   {
-    v73 = (_QWORD *)_InterlockedExchange64(v68, (__int64)&v131);
-    if ( v73 )
+    v72 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)(v67 + 64), (__int64)&v130);
+    if ( v72 )
     {
-      KxWaitForLockOwnerShip((__int64)&v131, v73);
+      KxWaitForLockOwnerShip((__int64)&v130, v72);
     }
   }
   v10->Flags |= 0x10000u;
   if ( *(_BYTE *)(v67 + 72) )
   {
-    v74 = 1;
+    v73 = 1;
     goto LABEL_245;
   }
-  v75 = (char)v143;
+  v74 = (char)v142;
   p_ListEntry = (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)&v10->Tail.Overlay.ListEntry;
-  v144 = (char)v143;
-  v77 = KeGetCurrentIrql();
-  v137 = v77;
+  v143 = (char)v142;
+  v76 = KeGetCurrentIrql();
+  v136 = v76;
   __writecr8(2uLL);
-  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)v77 <= 0xFu )
+  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)v76 <= 0xFu )
   {
-    v78 = KeGetCurrentPrcb()->SchedulerAssist;
-    if ( (_BYTE)v77 != 2 )
+    v77 = KeGetCurrentPrcb()->SchedulerAssist;
+    if ( (_BYTE)v76 != 2 )
     {
-      v70 = (-1LL << ((unsigned __int8)v77 + 1)) & 4;
+      v69 = (-1LL << ((unsigned __int8)v76 + 1)) & 4;
     }
-    v78[5] |= v70;
+    v77[5] |= v69;
   }
-  v79 = KeGetCurrentPrcb();
-  v134 = v79;
-  CurrentThread = (__int64)v79->CurrentThread;
+  v78 = KeGetCurrentPrcb();
+  v133 = v78;
+  CurrentThread = (__int64)v78->CurrentThread;
   if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
   {
-    IsThreadRunning = KeIsThreadRunning((__int64)v79->CurrentThread);
+    IsThreadRunning = KeIsThreadRunning((__int64)v78->CurrentThread);
     EtwTraceEnqueueWork(CurrentThread, (__int64)&v10->Tail.Overlay.ListEntry, IsThreadRunning);
-    v75 = (char)v143;
+    v74 = (char)v142;
   }
-  if ( v75 )
+  if ( v74 )
   {
     if ( (*(_BYTE *)(v67 + 1) & 2) != 0 )
     {
-      v75 = 0;
+      v74 = 0;
     }
-    v144 = v75;
+    v143 = v74;
   }
-  v82 = 0;
+  v81 = 0;
   if ( _interlockedbittestandset((volatile signed __int32 *)v67, 7u) )
   {
     do
     {
-      if ( (++v82 & HvlLongSpinCountMask) == 0
+      if ( (++v81 & HvlLongSpinCountMask) == 0
         && (HvlEnlightenments & 0x40) != 0
         && KiCheckVpBackingLongSpinWaitHypercall() )
       {
-        HvlNotifyLongSpinWait(v82);
+        HvlNotifyLongSpinWait(v81);
       }
       else
       {
@@ -942,217 +940,217 @@ LABEL_305:
     }
     while ( (*(_DWORD *)v67 & 0x80u) != 0 || _interlockedbittestandset((volatile signed __int32 *)v67, 7u) );
   }
-  v83 = (_QWORD *)(v67 + 8);
-  if ( (_QWORD *)*v83 != v83
+  v82 = (_QWORD *)(v67 + 8);
+  if ( (_QWORD *)*v82 != v82
     && *(_DWORD *)(v67 + 40) < *(_DWORD *)(v67 + 44)
     && (*(_QWORD *)(CurrentThread + 232) != v67 || *(_BYTE *)(CurrentThread + 643) != 15) )
   {
-    v84 = (_QWORD *)*v83;
+    v83 = (_QWORD *)*v82;
     while ( 1 )
     {
-      v85 = v84;
-      v84 = (_QWORD *)*v84;
-      if ( *((_BYTE *)v85 + 16) != 3 )
+      v84 = v83;
+      v83 = (_QWORD *)*v83;
+      if ( *((_BYTE *)v84 + 16) != 3 )
       {
 LABEL_239:
-        v79 = v134;
+        v78 = v133;
         p_ListEntry = (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)&v10->Tail.Overlay.ListEntry;
         break;
       }
-      v86 = (_QWORD *)v85[1];
-      if ( (_QWORD *)v84[1] != v85 || (_QWORD *)*v86 != v85 )
+      v85 = (_QWORD *)v84[1];
+      if ( (_QWORD *)v83[1] != v84 || (_QWORD *)*v85 != v84 )
       {
         goto LABEL_310;
       }
-      *v86 = v84;
-      v87 = 0;
-      v84[1] = v86;
-      v88 = v85[3];
-      v143 = 0;
-      while ( _interlockedbittestandset64((volatile signed __int32 *)(v88 + 64), 0LL) )
+      *v85 = v83;
+      v86 = 0;
+      v83[1] = v85;
+      v87 = v84[3];
+      v142 = 0;
+      while ( _interlockedbittestandset64((volatile signed __int32 *)(v87 + 64), 0LL) )
       {
         do
         {
-          KeYieldProcessorEx(&v143);
+          KeYieldProcessorEx(&v142);
         }
-        while ( *(_QWORD *)(v88 + 64) );
+        while ( *(_QWORD *)(v87 + 64) );
       }
-      if ( *(_BYTE *)(v88 + 388) == 5 )
+      if ( *(_BYTE *)(v87 + 388) == 5 )
       {
-        v89 = *(_BYTE *)(v88 + 112);
-        v90 = v89 & 7;
-        if ( v90 == 1 || v90 == 4 )
+        v88 = *(_BYTE *)(v87 + 112);
+        v89 = v88 & 7;
+        if ( v89 == 1 || v89 == 4 )
         {
-          v91 = *(_QWORD *)(v88 + 232);
-          if ( v91 )
+          v90 = *(_QWORD *)(v87 + 232);
+          if ( v90 )
           {
-            if ( (*(_BYTE *)v91 & 0x7F) == 0x15 )
+            if ( (*(_BYTE *)v90 & 0x7F) == 0x15 )
             {
-              v92 = (unsigned __int8)*(_DWORD *)(v88 + 540);
-              *(_DWORD *)(v88 + 540) = v92;
-              _InterlockedIncrement((volatile signed __int32 *)(v91 + 4 * v92 + 536));
+              v91 = (unsigned __int8)*(_DWORD *)(v87 + 540);
+              *(_DWORD *)(v87 + 540) = v91;
+              _InterlockedIncrement((volatile signed __int32 *)(v90 + 4 * v91 + 536));
             }
             else
             {
-              _InterlockedIncrement((volatile signed __int32 *)(v91 + 40));
+              _InterlockedIncrement((volatile signed __int32 *)(v90 + 40));
             }
           }
-          v93 = *(_QWORD *)(v88 + 712);
-          if ( v93 )
+          v92 = *(_QWORD *)(v87 + 712);
+          if ( v92 )
           {
-            v145 = 0;
-            while ( _interlockedbittestandset64((volatile signed __int32 *)(v93 + 32464), 0LL) )
+            v144 = 0;
+            while ( _interlockedbittestandset64((volatile signed __int32 *)(v92 + 32464), 0LL) )
             {
               do
               {
-                KeYieldProcessorEx(&v145);
+                KeYieldProcessorEx(&v144);
               }
-              while ( *(_QWORD *)(v93 + 32464) );
+              while ( *(_QWORD *)(v92 + 32464) );
             }
-            if ( *(_QWORD *)(v88 + 712) )
+            if ( *(_QWORD *)(v87 + 712) )
             {
-              v94 = *(_QWORD *)(v88 + 216);
-              v95 = *(_QWORD **)(v88 + 224);
-              if ( *(_QWORD *)(v94 + 8) != v88 + 216 || *v95 != v88 + 216 )
+              v93 = *(_QWORD *)(v87 + 216);
+              v94 = *(_QWORD **)(v87 + 224);
+              if ( *(_QWORD *)(v93 + 8) != v87 + 216 || *v94 != v87 + 216 )
               {
                 goto LABEL_310;
               }
-              *v95 = v94;
-              *(_QWORD *)(v94 + 8) = v95;
-              *(_QWORD *)(v88 + 712) = 0LL;
+              *v94 = v93;
+              *(_QWORD *)(v93 + 8) = v94;
+              *(_QWORD *)(v87 + 712) = 0LL;
             }
-            _InterlockedAnd64((volatile signed __int64 *)(v93 + 32464), 0LL);
+            _InterlockedAnd64((volatile signed __int64 *)(v92 + 32464), 0LL);
           }
-          v96 = *(_BYTE *)(v88 + 388);
-          if ( v96 == 1 )
+          v95 = *(_BYTE *)(v87 + 388);
+          if ( v95 == 1 )
           {
-            *(_DWORD *)(v88 + 116) |= 2u;
+            *(_DWORD *)(v87 + 116) |= 2u;
           }
-          else if ( v96 == 5 )
+          else if ( v95 == 5 )
           {
-            v97 = SharedUserData.TickCount.LowPart - *(_DWORD *)(v88 + 436);
-            if ( *(_BYTE *)(v88 + 391) )
+            v96 = SharedUserData.TickCount.LowPart - *(_DWORD *)(v87 + 436);
+            if ( *(_BYTE *)(v87 + 391) )
             {
-              *(_QWORD *)(v88 + 1000) += v97;
+              *(_QWORD *)(v87 + 1000) += v96;
             }
             else
             {
-              *(_QWORD *)(v88 + 992) += v97;
+              *(_QWORD *)(v87 + 992) += v96;
             }
           }
-          v98 = v134;
-          *(_BYTE *)(v88 + 388) = 7;
-          *(_QWORD *)(v88 + 216) = v98->DeferredReadyListHead.Next;
-          v98->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)(v88 + 216);
-          *(_QWORD *)(v88 + 200) = &v10->Tail.Overlay.ListEntry;
-          *(_QWORD *)(v88 + 976) = 0LL;
+          v97 = v133;
+          *(_BYTE *)(v87 + 388) = 7;
+          *(_QWORD *)(v87 + 216) = v97->DeferredReadyListHead.Next;
+          v97->DeferredReadyListHead.Next = (struct _SINGLE_LIST_ENTRY *)(v87 + 216);
+          *(_QWORD *)(v87 + 200) = &v10->Tail.Overlay.ListEntry;
+          *(_QWORD *)(v87 + 976) = 0LL;
           goto LABEL_236;
         }
-        if ( (*(_BYTE *)(v88 + 112) & 7) == 0 )
+        if ( (*(_BYTE *)(v87 + 112) & 7) == 0 )
         {
-          *(_BYTE *)(v88 + 112) = v89 & 0xF8 | 2;
-          *(_QWORD *)(v88 + 200) = &v10->Tail.Overlay.ListEntry;
-          *(_QWORD *)(v88 + 976) = 0LL;
-          *((_BYTE *)v85 + 17) = 0;
+          *(_BYTE *)(v87 + 112) = v88 & 0xF8 | 2;
+          *(_QWORD *)(v87 + 200) = &v10->Tail.Overlay.ListEntry;
+          *(_QWORD *)(v87 + 976) = 0LL;
+          *((_BYTE *)v84 + 17) = 0;
 LABEL_236:
-          v87 = 1;
+          v86 = 1;
           goto LABEL_237;
         }
-        if ( v90 == 5 )
+        if ( v89 == 5 )
         {
-          *(_BYTE *)(v88 + 112) = v89 & 0xF8 | 6;
+          *(_BYTE *)(v87 + 112) = v88 & 0xF8 | 6;
         }
-        else if ( v90 == 3 )
+        else if ( v89 == 3 )
         {
-          *((_BYTE *)v85 + 17) = 2;
+          *((_BYTE *)v84 + 17) = 2;
         }
       }
 LABEL_237:
-      *(_QWORD *)(v88 + 64) = 0LL;
-      ++*((_BYTE *)v85 + 17);
-      if ( v87 )
+      *(_QWORD *)(v87 + 64) = 0LL;
+      ++*((_BYTE *)v84 + 17);
+      if ( v86 )
       {
-        LODWORD(v79) = (_DWORD)v134;
+        LODWORD(v78) = (_DWORD)v133;
         v10->Tail.Overlay.ListEntry.Flink = 0LL;
         goto LABEL_244;
       }
-      v83 = (_QWORD *)(v67 + 8);
-      if ( v84 == (_QWORD *)(v67 + 8) )
+      v82 = (_QWORD *)(v67 + 8);
+      if ( v83 == (_QWORD *)(v67 + 8) )
       {
         goto LABEL_239;
       }
     }
   }
-  v99 = *(_DWORD *)(v67 + 4);
-  *(_DWORD *)(v67 + 4) = v99 + 1;
-  v100 = *(struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 ***)(v67 + 32);
-  if ( *v100 != (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)(v67 + 24) )
+  v98 = *(_DWORD *)(v67 + 4);
+  *(_DWORD *)(v67 + 4) = v98 + 1;
+  v99 = *(struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 ***)(v67 + 32);
+  if ( *v99 != (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)(v67 + 24) )
   {
     goto LABEL_310;
   }
   p_ListEntry->ListEntry.Flink = (struct _LIST_ENTRY *)(v67 + 24);
-  p_ListEntry->ListEntry.Blink = (struct _LIST_ENTRY *)v100;
-  *v100 = p_ListEntry;
+  p_ListEntry->ListEntry.Blink = (struct _LIST_ENTRY *)v99;
+  *v99 = p_ListEntry;
   *(_QWORD *)(v67 + 32) = p_ListEntry;
-  if ( !v99 && (_QWORD *)*v83 != v83 )
+  if ( !v98 && (_QWORD *)*v82 != v82 )
   {
-    KiWakeOtherQueueWaiters((__int64)v79, v67);
+    KiWakeOtherQueueWaiters((__int64)v78, v67);
   }
 LABEL_244:
   _InterlockedAnd((volatile signed __int32 *)v67, 0xFFFFFF7F);
-  KiExitDispatcher((_DWORD)v79, 0, 1, v144, v137);
-  v74 = 0;
+  KiExitDispatcher((_DWORD)v78, 0, 1, v143, v136);
+  v73 = 0;
 LABEL_245:
   if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
   {
-    KiReleaseQueuedSpinLockInstrumented((__int64 *)&v131, retaddr, v69, (__int64)v68);
+    KiReleaseQueuedSpinLockInstrumented((__int64 *)&v130, retaddr);
   }
   else
   {
-    _m_prefetchw(&v131);
-    v101 = v131;
-    if ( !(_QWORD)v131 )
+    _m_prefetchw(&v130);
+    v100 = v130;
+    if ( !(_QWORD)v130 )
     {
       if ( (__int128 *)_InterlockedCompareExchange64(
-                         *((volatile signed __int64 **)&v131 + 1),
+                         *((volatile signed __int64 **)&v130 + 1),
                          0LL,
-                         (signed __int64)&v131) == &v131 )
+                         (signed __int64)&v130) == &v130 )
       {
         goto LABEL_253;
       }
-      v101 = KxWaitForLockChainValid((__int64 *)&v131);
+      v100 = KxWaitForLockChainValid((__int64 *)&v130);
     }
-    *(_QWORD *)&v131 = 0LL;
-    v102 = BYTE8(v131);
-    if ( ((v102 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v101 + 8), *((__int64 *)&v131 + 1))) & 4) != 0 )
+    *(_QWORD *)&v130 = 0LL;
+    v101 = BYTE8(v130);
+    if ( ((v101 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v100 + 8), *((__int64 *)&v130 + 1))) & 4) != 0 )
     {
-      _InterlockedOr(v129, 0);
-      KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v101 + 8) >> 5) & 0x7F], 0LL));
+      _InterlockedOr(v128, 0);
+      KiHaltOnAddressWakeEntireList(_InterlockedExchange64(&KiHaltOnAddressHashTable[((unsigned __int64)(v100 + 8) >> 5) & 0x7F], 0LL));
     }
   }
 LABEL_253:
-  v103 = (unsigned __int8)v132;
+  v102 = (unsigned __int8)v131;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v104 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v104 <= 0xFu && (unsigned __int8)v132 <= 0xFu && v104 >= 2u )
+    v103 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v103 <= 0xFu && (unsigned __int8)v131 <= 0xFu && v103 >= 2u )
     {
-      v105 = KeGetCurrentPrcb();
-      v106 = v105->SchedulerAssist;
-      v107 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v132 + 1));
-      v61 = (v107 & v106[5]) == 0;
-      v106[5] &= v107;
+      v104 = KeGetCurrentPrcb();
+      v105 = v104->SchedulerAssist;
+      v106 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v131 + 1));
+      v61 = (v106 & v105[5]) == 0;
+      v105[5] &= v106;
       if ( v61 )
       {
-        KiRemoveSystemWorkPriorityKick(v105);
+        KiRemoveSystemWorkPriorityKick(v104);
       }
     }
   }
-  __writecr8(v103);
-  if ( v74 )
+  __writecr8(v102);
+  if ( v73 )
   {
-    v108 = (ULONG_PTR)v10->Tail.Overlay.OriginalFileObject;
-    v109 = v10;
+    v107 = (ULONG_PTR)v10->Tail.Overlay.OriginalFileObject;
+    v108 = v10;
     goto LABEL_305;
   }
 LABEL_306:

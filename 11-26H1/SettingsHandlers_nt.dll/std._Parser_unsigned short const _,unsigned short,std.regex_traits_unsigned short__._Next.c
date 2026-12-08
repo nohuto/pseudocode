@@ -19,31 +19,20 @@
  */
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        __int64 a1)
 {
-  unsigned __int16 *v4; // r8
+  unsigned __int16 *v1; // r9
+  __int64 v2; // r8
 
-  v4 = *(unsigned __int16 **)a1;
   if ( *(_QWORD *)a1 != *(_QWORD *)(a1 + 16) )
   {
-    a4 = *(_QWORD *)a1;
-    if ( *v4 == 92
-      && std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Is_esc(
-           a1,
-           a2,
-           (__int64)v4,
-           a4) )
+    v1 = *(unsigned __int16 **)a1;
+    if ( **(_WORD **)a1 == 92
+      && std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Is_esc(a1) )
     {
-      a4 = (__int64)(v4 + 1);
+      v1 = (unsigned __int16 *)(v2 + 2);
     }
-    *(_QWORD *)a1 = a4 + 2;
+    *(_QWORD *)a1 = v1 + 1;
   }
-  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans(
-           (unsigned __int16 **)a1,
-           a2,
-           (__int64)v4,
-           a4);
+  return std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans((unsigned __int16 **)a1);
 }

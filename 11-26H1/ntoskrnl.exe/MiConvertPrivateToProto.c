@@ -46,7 +46,7 @@ LABEL_7:
   }
   v9 = FlushList;
   v10 = v12;
-  v8 = MiCombineWithExisting((__int64)v2, (__int64)a2, (__int64)v12, v9);
+  v8 = MiCombineWithExisting(v2, (__int64)a2, (__int64)v12, v9);
   if ( v8 >= 0 )
   {
     goto LABEL_7;

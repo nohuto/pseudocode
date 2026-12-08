@@ -58,15 +58,14 @@ __int64 __fastcall xxxCallHook(__int64 a1, __int64 a2, __int64 a3, int a4)
   __int64 v14; // rcx
   __int64 v15; // rdx
   __int64 v16; // rdi
-  BOOL v17; // eax
   __int64 *CurrentThreadWin32Thread; // rax
-  __int64 v19; // rcx
-  _ERESOURCE *v20; // rbx
-  __int64 v21; // rcx
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  __int64 v24; // rdx
-  __int64 v25; // rcx
+  __int64 v18; // rcx
+  _ERESOURCE *v19; // rbx
+  __int64 v20; // rcx
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rdx
+  __int64 v24; // rcx
   __int64 Valid; // rax
 
   v4 = a4;
@@ -93,13 +92,13 @@ __int64 __fastcall xxxCallHook(__int64 a1, __int64 a2, __int64 a3, int a4)
     if ( (_DWORD)v4 != 3 && (_DWORD)v4 != -1 )
     {
       v16 = 0LL;
-      v17 = IsPointerInputClientMessage(0, 0LL);
-LABEL_8:
-      if ( !v17 )
+      LODWORD(v14) = 0;
+LABEL_7:
+      if ( !IsPointerInputClientMessage(v14) )
       {
-        goto LABEL_10;
+        goto LABEL_9;
       }
-      goto LABEL_9;
+      goto LABEL_8;
     }
 LABEL_4:
     v14 = *(unsigned int *)(a3 + 8);
@@ -113,15 +112,14 @@ LABEL_6:
   v16 = 0LL;
   if ( (unsigned int)(v14 - 577) > 3 )
   {
-    v17 = IsPointerInputClientMessage(v14, v15);
-    goto LABEL_8;
+    goto LABEL_7;
   }
-LABEL_9:
+LABEL_8:
   if ( (_DWORD)v14 != 595 )
   {
     return xxxPointerCallHook(v7, a2, (__int128 *)a3, v4);
   }
-LABEL_10:
+LABEL_9:
   if ( (_DWORD)v14 == 528 && (_WORD)v15 == 582 )
   {
     return xxxPointerCallHook(v7, a2, (__int128 *)a3, v4);
@@ -131,14 +129,14 @@ LABEL_10:
   {
     v16 = *CurrentThreadWin32Thread;
   }
-  v20 = *(_ERESOURCE **)(W32GetUserSessionState(v19) + 43512);
-  if ( !*(_DWORD *)(W32GetUserSessionState(v21) + 20944) )
+  v19 = *(_ERESOURCE **)(W32GetUserSessionState(v18) + 43512);
+  if ( !*(_DWORD *)(W32GetUserSessionState(v20) + 20944) )
   {
-    v25 = *(unsigned int *)(PsGetCurrentThreadWin32Thread(v23, v22) + 24);
-    LOBYTE(v25) = v25 & 0xC;
-    if ( (_BYTE)v25 != 8
-      && ((*(_DWORD *)(PsGetCurrentThreadWin32Thread(v25, v24) + 24) & 0xC) == 0
-       || ExIsResourceAcquiredExclusiveLite(v20) != 1 && !ExIsResourceAcquiredSharedLite(v20)) )
+    v24 = *(unsigned int *)(PsGetCurrentThreadWin32Thread(v22, v21) + 24);
+    LOBYTE(v24) = v24 & 0xC;
+    if ( (_BYTE)v24 != 8
+      && ((*(_DWORD *)(PsGetCurrentThreadWin32Thread(v24, v23) + 24) & 0xC) == 0
+       || ExIsResourceAcquiredExclusiveLite(v19) != 1 && !ExIsResourceAcquiredSharedLite(v19)) )
     {
       __int2c();
     }
@@ -149,5 +147,5 @@ LABEL_10:
   {
     Valid = PhkNextValid(Valid);
   }
-  return xxxCallHook2(Valid, v7, a2, (unsigned int *)a3, 1u);
+  return xxxCallHook2(Valid, v7, a2, (unsigned int *)a3, 1);
 }

@@ -120,7 +120,7 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
     v15 = v30;
     --CurrentThread->SpecialApcDisable;
     v16 = (unsigned __int64 *)(v15 + 40);
-    v17 = KeAbPreAcquire(v15 + 40, 0LL, 0LL);
+    v17 = KeAbPreAcquire(v15 + 40, 0LL);
     v18 = v17;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v16, 0LL) )
     {
@@ -190,7 +190,7 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
       {
         goto LABEL_45;
       }
-      v22 = MiDecrementSubsectionViewCount(v13, 24LL);
+      v22 = MiDecrementSubsectionViewCount(v13, 24);
     }
     else
     {

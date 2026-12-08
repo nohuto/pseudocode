@@ -15,7 +15,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::XamlExplor
   bool v5; // zf
   signed __int64 v6; // rax
 
-  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 32, 0LL, a1 + 32);
+  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 32, 0LL);
   while ( v1 >= 0 )
   {
     v3 = v1 + 1;

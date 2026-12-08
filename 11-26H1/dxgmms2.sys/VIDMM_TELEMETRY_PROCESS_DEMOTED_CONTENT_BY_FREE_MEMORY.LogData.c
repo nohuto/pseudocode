@@ -32,7 +32,7 @@ void __fastcall VIDMM_TELEMETRY_PROCESS_DEMOTED_CONTENT_BY_FREE_MEMORY::LogData(
 
   if ( *((_BYTE *)this + 348) && (unsigned int)dword_14008C048 > 5 )
   {
-    if ( tlgKeywordOn((__int64)&dword_14008C048, 0x400000000008LL, a3, this) )
+    if ( tlgKeywordOn((__int64)&dword_14008C048, 0x400000000008LL) )
     {
       v14 = v5;
       v16 = v5 + 232;

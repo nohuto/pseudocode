@@ -49,7 +49,7 @@ void __fastcall MiDereferenceIoPages(int a1, __int64 a2, ULONG_PTR a3)
   unsigned __int64 v20; // r15
   _WORD *v21; // r11
   __int16 v22; // ax
-  __int64 v23; // rdx
+  unsigned int v23; // edx
   int v24; // eax
   unsigned __int64 v25; // r10
   int v26; // eax
@@ -212,13 +212,13 @@ LABEL_83:
             *v21 = v22;
             if ( !v22 )
             {
-              v23 = *(unsigned int *)(v3 + 32);
-              if ( (_DWORD)v23 == 0 || (unsigned int)v23 > 0x200 )
+              v23 = *(_DWORD *)(v3 + 32);
+              if ( v23 == 0 || v23 > 0x200 )
               {
                 KeBugCheckEx(0x1Au, 0x6194BuLL, v3, *(unsigned int *)(v3 + 32), BugCheckParameter4);
               }
               *(_DWORD *)(v3 + 32) = v23 - 1;
-              if ( (_DWORD)v23 == 1 )
+              if ( v23 == 1 )
               {
                 if ( *(_BYTE *)(v3 + 40) )
                 {
@@ -226,7 +226,7 @@ LABEL_83:
                   *(_DWORD *)(v3 + 36) = KiCacheFlushTimeStamp;
                 }
                 _InterlockedExchangeAdd64(&MiState[v40 + 2082], 1uLL);
-                LOBYTE(v24) = MiIsPageInIoHugeRangeTransition(*(_QWORD *)(v3 + 24), v23);
+                LOBYTE(v24) = MiIsPageInIoHugeRangeTransition(*(_QWORD *)(v3 + 24));
                 if ( v24 )
                 {
                   _InterlockedAdd64(&qword_140C69660, 1uLL);

@@ -36,292 +36,262 @@ void __fastcall PiDevCfgLogDeviceConfigured(
   __int64 v7; // r12
   char v8; // bl
   int v11; // r14d
-  __int64 v12; // r9
-  void *v13; // r9
-  unsigned __int16 *v14; // rdx
+  void *v12; // r9
+  unsigned __int16 *v13; // rdx
   wchar_t *Buffer; // r8
   unsigned __int16 Length; // cx
-  unsigned int v17; // r9d
-  __int64 v18; // rdx
-  int v19; // r13d
-  int **v20; // rsi
-  int *v21; // rdx
-  int v22; // r8d
-  __int64 v23; // rcx
-  __int64 v24; // rax
-  unsigned __int16 v25; // ax
+  unsigned int v16; // r9d
+  __int64 v17; // rdx
+  int v18; // r13d
+  int **v19; // rsi
+  int *v20; // rdx
+  int v21; // r8d
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  unsigned __int16 v24; // ax
   wchar_t *Pool2; // rax
-  UNICODE_STRING v27; // xmm0
-  int *v28; // rbx
-  NTSTATUS v29; // eax
-  char v30; // bl
-  const wchar_t *v31; // r14
-  __int64 v32; // rdx
-  __int64 *v33; // rsi
-  __int64 v34; // r15
+  UNICODE_STRING v26; // xmm0
+  int *v27; // rbx
+  NTSTATUS v28; // eax
+  char v29; // bl
+  const wchar_t *v30; // r14
+  __int64 *v31; // rsi
+  __int64 v32; // r15
+  __int64 v33; // rdx
   int *LogString; // rax
-  __int64 v36; // rdx
-  __int64 v37; // r8
-  __int64 v38; // rdx
-  int *v39; // rax
-  __int64 v40; // rdx
-  int *v41; // rax
-  int *v42; // rax
-  int v43; // r15d
-  const wchar_t *v44; // rdx
-  const wchar_t *v45; // r8
-  const wchar_t *v46; // r9
-  const wchar_t *v47; // r10
-  const wchar_t *v48; // r11
-  char v49; // bl
-  const wchar_t *v50; // r14
-  __int64 v51; // rdx
-  __int64 *v52; // rsi
-  __int64 v53; // r15
-  int *v54; // rax
-  __int64 v55; // rdx
-  __int64 v56; // r8
-  __int64 v57; // rdx
-  int *v58; // rax
-  __int64 v59; // rdx
-  int *v60; // rax
-  int *v61; // rax
-  const wchar_t *v62; // rdx
-  const wchar_t *v63; // r8
-  const wchar_t *v64; // r9
-  const wchar_t *v65; // r10
-  const wchar_t *v66; // r11
-  char v67; // bl
-  const wchar_t *v68; // r14
-  __int64 v69; // rdx
-  __int64 *v70; // rsi
-  __int64 v71; // r15
-  int *v72; // rax
-  __int64 v73; // rdx
-  __int64 v74; // r8
-  __int64 v75; // rdx
-  int *v76; // rax
-  __int64 v77; // rdx
-  int *v78; // rax
-  int *v79; // rax
-  const wchar_t *v80; // rdx
-  const wchar_t *v81; // r8
-  const wchar_t *v82; // r9
-  const wchar_t *v83; // r10
-  const wchar_t *v84; // r11
-  char v85; // bl
-  const wchar_t *v86; // r14
-  __int64 v87; // rdx
-  __int64 *v88; // rsi
-  __int64 v89; // r15
-  int *v90; // rax
-  __int64 v91; // rdx
-  __int64 v92; // r8
-  __int64 v93; // rdx
-  int *v94; // rax
-  __int64 v95; // rdx
-  int *v96; // rax
-  int *v97; // rax
-  const wchar_t *v98; // rdx
-  const wchar_t *v99; // r8
-  const wchar_t *v100; // r9
-  const wchar_t *v101; // r10
-  const wchar_t *v102; // r11
-  const wchar_t *v103; // r13
-  _QWORD *v104; // rax
-  unsigned __int16 v105; // bx
-  wchar_t *v106; // rax
-  __int64 *v107; // rsi
-  int v108; // r14d
-  int v109; // r9d
-  void *v110; // r9
-  unsigned __int16 *v111; // rdx
-  unsigned __int16 v112; // cx
-  unsigned int v113; // r8d
-  __int64 v114; // rdx
-  UNICODE_STRING *v115; // r8
-  UNICODE_STRING *v116; // rdx
-  const wchar_t *v117; // rcx
-  NTSTATUS v118; // ebx
-  __int64 v119; // r12
-  const wchar_t *v120; // rsi
-  __int64 v121; // r14
-  __int64 v122; // rax
-  __int64 v123; // rax
-  __int64 v124; // r14
-  wchar_t *v125; // rbx
-  unsigned __int16 v126; // dx
-  unsigned int v127; // r8d
-  unsigned __int64 v128; // rax
-  wchar_t *v129; // r9
-  __int64 v130; // rcx
-  unsigned __int16 v131; // dx
-  unsigned int v132; // r8d
-  unsigned __int64 v133; // rax
-  wchar_t *v134; // r9
-  __int64 v135; // rcx
-  unsigned __int16 v136; // dx
-  unsigned int v137; // r8d
-  unsigned __int64 v138; // rax
-  wchar_t *v139; // r9
-  __int64 v140; // rcx
-  unsigned __int16 v141; // dx
-  unsigned int v142; // r9d
-  unsigned __int64 v143; // rax
-  wchar_t *v144; // r8
-  __int64 v145; // rcx
-  void *v146; // r9
-  unsigned __int16 *v147; // rdx
-  __int64 v148; // rcx
-  wchar_t *v149; // r11
-  unsigned __int16 v150; // cx
-  unsigned int v151; // r8d
-  __int64 v152; // rdx
-  __int64 v153; // [rsp+20h] [rbp-140h]
-  __int64 v154; // [rsp+20h] [rbp-140h]
-  __int64 v155; // [rsp+20h] [rbp-140h]
-  __int64 v156; // [rsp+28h] [rbp-138h]
-  __int64 v157; // [rsp+28h] [rbp-138h]
-  __int64 v158; // [rsp+30h] [rbp-130h]
-  char v159; // [rsp+E0h] [rbp-80h] BYREF
-  BOOL v160; // [rsp+E4h] [rbp-7Ch]
-  int v161; // [rsp+E8h] [rbp-78h]
-  int v162; // [rsp+ECh] [rbp-74h]
+  int v35; // r15d
+  const wchar_t *v36; // rdx
+  const wchar_t *v37; // r8
+  const wchar_t *v38; // r9
+  const wchar_t *v39; // r10
+  const wchar_t *v40; // r11
+  char v41; // bl
+  const wchar_t *v42; // r14
+  __int64 *v43; // rsi
+  __int64 v44; // r15
+  __int64 v45; // rdx
+  int *v46; // rax
+  const wchar_t *v47; // rdx
+  const wchar_t *v48; // r8
+  const wchar_t *v49; // r9
+  const wchar_t *v50; // r10
+  const wchar_t *v51; // r11
+  char v52; // bl
+  const wchar_t *v53; // r14
+  __int64 *v54; // rsi
+  __int64 v55; // r15
+  __int64 v56; // rdx
+  int *v57; // rax
+  const wchar_t *v58; // rdx
+  const wchar_t *v59; // r8
+  const wchar_t *v60; // r9
+  const wchar_t *v61; // r10
+  const wchar_t *v62; // r11
+  char v63; // bl
+  const wchar_t *v64; // r14
+  __int64 *v65; // rsi
+  __int64 v66; // r15
+  __int64 v67; // rdx
+  int *v68; // rax
+  const wchar_t *v69; // rdx
+  const wchar_t *v70; // r8
+  const wchar_t *v71; // r9
+  const wchar_t *v72; // r10
+  const wchar_t *v73; // r11
+  const wchar_t *v74; // r13
+  _QWORD *v75; // rax
+  unsigned __int16 v76; // bx
+  wchar_t *v77; // rax
+  __int64 *v78; // rsi
+  int v79; // r14d
+  int v80; // r9d
+  void *v81; // r9
+  unsigned __int16 *v82; // rdx
+  unsigned __int16 v83; // cx
+  unsigned int v84; // r8d
+  __int64 v85; // rdx
+  UNICODE_STRING *v86; // r8
+  UNICODE_STRING *v87; // rdx
+  const wchar_t *v88; // rcx
+  NTSTATUS v89; // ebx
+  __int64 v90; // r12
+  const wchar_t *v91; // rsi
+  __int64 v92; // r14
+  __int64 v93; // rax
+  __int64 v94; // rax
+  __int64 v95; // r14
+  wchar_t *v96; // rbx
+  unsigned __int16 v97; // dx
+  unsigned int v98; // r8d
+  unsigned __int64 v99; // rax
+  wchar_t *v100; // r9
+  __int64 v101; // rcx
+  unsigned __int16 v102; // dx
+  unsigned int v103; // r8d
+  unsigned __int64 v104; // rax
+  wchar_t *v105; // r9
+  __int64 v106; // rcx
+  unsigned __int16 v107; // dx
+  unsigned int v108; // r8d
+  unsigned __int64 v109; // rax
+  wchar_t *v110; // r9
+  __int64 v111; // rcx
+  unsigned __int16 v112; // dx
+  unsigned int v113; // r9d
+  unsigned __int64 v114; // rax
+  wchar_t *v115; // r8
+  __int64 v116; // rcx
+  void *v117; // r9
+  unsigned __int16 *v118; // rdx
+  __int64 v119; // rcx
+  wchar_t *v120; // r11
+  unsigned __int16 v121; // cx
+  unsigned int v122; // r8d
+  __int64 v123; // rdx
+  __int64 v124; // [rsp+20h] [rbp-140h]
+  __int64 v125; // [rsp+20h] [rbp-140h]
+  __int64 v126; // [rsp+20h] [rbp-140h]
+  __int64 v127; // [rsp+28h] [rbp-138h]
+  __int64 v128; // [rsp+28h] [rbp-138h]
+  __int64 v129; // [rsp+30h] [rbp-130h]
+  char v130; // [rsp+E0h] [rbp-80h] BYREF
+  BOOL v131; // [rsp+E4h] [rbp-7Ch]
+  int v132; // [rsp+E8h] [rbp-78h]
+  int v133; // [rsp+ECh] [rbp-74h]
   TIME_FIELDS TimeFields; // [rsp+F0h] [rbp-70h] BYREF
-  __int64 v164; // [rsp+100h] [rbp-60h]
+  __int64 v135; // [rsp+100h] [rbp-60h]
   UNICODE_STRING UnicodeString; // [rsp+108h] [rbp-58h] BYREF
-  UNICODE_STRING v166; // [rsp+118h] [rbp-48h] BYREF
-  __int64 v167; // [rsp+128h] [rbp-38h]
-  UNICODE_STRING v168; // [rsp+130h] [rbp-30h] BYREF
-  UNICODE_STRING v169; // [rsp+140h] [rbp-20h] BYREF
-  UNICODE_STRING v170; // [rsp+150h] [rbp-10h] BYREF
+  UNICODE_STRING v137; // [rsp+118h] [rbp-48h] BYREF
+  __int64 v138; // [rsp+128h] [rbp-38h]
+  UNICODE_STRING v139; // [rsp+130h] [rbp-30h] BYREF
+  UNICODE_STRING v140; // [rsp+140h] [rbp-20h] BYREF
+  UNICODE_STRING v141; // [rsp+150h] [rbp-10h] BYREF
   UNICODE_STRING DestinationString; // [rsp+160h] [rbp+0h] BYREF
-  UNICODE_STRING v172; // [rsp+170h] [rbp+10h] BYREF
-  UNICODE_STRING v173; // [rsp+180h] [rbp+20h] BYREF
-  UNICODE_STRING v174; // [rsp+190h] [rbp+30h] BYREF
-  UNICODE_STRING v175; // [rsp+1A0h] [rbp+40h] BYREF
+  UNICODE_STRING v143; // [rsp+170h] [rbp+10h] BYREF
+  UNICODE_STRING v144; // [rsp+180h] [rbp+20h] BYREF
+  UNICODE_STRING v145; // [rsp+190h] [rbp+30h] BYREF
+  UNICODE_STRING v146; // [rsp+1A0h] [rbp+40h] BYREF
   UNICODE_STRING GuidString; // [rsp+1B0h] [rbp+50h] BYREF
-  UNICODE_STRING v177; // [rsp+1C0h] [rbp+60h] BYREF
-  int *v178; // [rsp+1D8h] [rbp+78h]
-  UNICODE_STRING v179; // [rsp+1E0h] [rbp+80h] BYREF
-  UNICODE_STRING v180; // [rsp+1F0h] [rbp+90h] BYREF
+  UNICODE_STRING v148; // [rsp+1C0h] [rbp+60h] BYREF
+  int *v149; // [rsp+1D8h] [rbp+78h]
+  UNICODE_STRING v150; // [rsp+1E0h] [rbp+80h] BYREF
+  UNICODE_STRING v151; // [rsp+1F0h] [rbp+90h] BYREF
   GUID Guid; // [rsp+200h] [rbp+A0h] BYREF
-  __int64 *v182; // [rsp+210h] [rbp+B0h] BYREF
-  int v183; // [rsp+218h] [rbp+B8h]
+  __int64 *v153; // [rsp+210h] [rbp+B0h] BYREF
+  int v154; // [rsp+218h] [rbp+B8h]
   UNICODE_STRING *p_DestinationString; // [rsp+220h] [rbp+C0h]
-  int v185; // [rsp+22Ch] [rbp+CCh]
-  int v186; // [rsp+230h] [rbp+D0h]
-  __int64 *v187; // [rsp+238h] [rbp+D8h]
-  int v188; // [rsp+240h] [rbp+E0h]
+  int v156; // [rsp+22Ch] [rbp+CCh]
+  int v157; // [rsp+230h] [rbp+D0h]
+  __int64 *v158; // [rsp+238h] [rbp+D8h]
+  int v159; // [rsp+240h] [rbp+E0h]
   void *p_UnicodeString; // [rsp+248h] [rbp+E8h]
-  int v190; // [rsp+250h] [rbp+F0h]
-  int v191; // [rsp+254h] [rbp+F4h]
-  int v192; // [rsp+258h] [rbp+F8h]
-  __int64 *v193; // [rsp+260h] [rbp+100h]
-  int v194; // [rsp+268h] [rbp+108h]
-  UNICODE_STRING *v195; // [rsp+270h] [rbp+110h]
-  int v196; // [rsp+27Ch] [rbp+11Ch]
-  int v197; // [rsp+280h] [rbp+120h]
-  __int64 *v198; // [rsp+288h] [rbp+128h]
-  int v199; // [rsp+290h] [rbp+130h]
-  UNICODE_STRING *v200; // [rsp+298h] [rbp+138h]
-  int v201; // [rsp+2A0h] [rbp+140h]
-  int v202; // [rsp+2A4h] [rbp+144h]
-  int v203; // [rsp+2A8h] [rbp+148h]
+  int v161; // [rsp+250h] [rbp+F0h]
+  int v162; // [rsp+254h] [rbp+F4h]
+  int v163; // [rsp+258h] [rbp+F8h]
+  __int64 *v164; // [rsp+260h] [rbp+100h]
+  int v165; // [rsp+268h] [rbp+108h]
+  UNICODE_STRING *v166; // [rsp+270h] [rbp+110h]
+  int v167; // [rsp+27Ch] [rbp+11Ch]
+  int v168; // [rsp+280h] [rbp+120h]
+  __int64 *v169; // [rsp+288h] [rbp+128h]
+  int v170; // [rsp+290h] [rbp+130h]
+  UNICODE_STRING *v171; // [rsp+298h] [rbp+138h]
+  int v172; // [rsp+2A0h] [rbp+140h]
+  int v173; // [rsp+2A4h] [rbp+144h]
+  int v174; // [rsp+2A8h] [rbp+148h]
   wchar_t pszDest[12]; // [rsp+2B0h] [rbp+150h] BYREF
-  wchar_t v205[24]; // [rsp+2C8h] [rbp+168h] BYREF
+  wchar_t v176[24]; // [rsp+2C8h] [rbp+168h] BYREF
 
   v7 = 0LL;
-  v178 = a7;
-  v164 = a2;
-  v167 = a1;
+  v149 = a7;
+  v135 = a2;
+  v138 = a1;
   v8 = a4;
-  v162 = a4;
+  v133 = a4;
   *(_QWORD *)&DestinationString.Length = 0LL;
   DestinationString.Buffer = 0LL;
   *(_QWORD *)&UnicodeString.Length = 0LL;
   v11 = 0;
   UnicodeString.Buffer = 0LL;
-  *(_QWORD *)&v177.Length = 0LL;
-  v177.Buffer = 0LL;
-  v159 = 0;
-  *(_QWORD *)&v172.Length = 0LL;
-  v172.Buffer = 0LL;
-  *(_QWORD *)&v173.Length = 0LL;
-  v173.Buffer = 0LL;
-  *(_QWORD *)&v174.Length = 0LL;
-  v174.Buffer = 0LL;
-  *(_QWORD *)&v166.Length = 0LL;
-  v166.Buffer = 0LL;
-  *(_QWORD *)&v175.Length = 0LL;
-  v175.Buffer = 0LL;
-  v160 = 1;
-  *(_QWORD *)&v169.Length = 0LL;
-  v169.Buffer = 0LL;
+  *(_QWORD *)&v148.Length = 0LL;
+  v148.Buffer = 0LL;
+  v130 = 0;
+  *(_QWORD *)&v143.Length = 0LL;
+  v143.Buffer = 0LL;
+  *(_QWORD *)&v144.Length = 0LL;
+  v144.Buffer = 0LL;
+  *(_QWORD *)&v145.Length = 0LL;
+  v145.Buffer = 0LL;
+  *(_QWORD *)&v137.Length = 0LL;
+  v137.Buffer = 0LL;
+  *(_QWORD *)&v146.Length = 0LL;
+  v146.Buffer = 0LL;
+  v131 = 1;
+  *(_QWORD *)&v140.Length = 0LL;
+  v140.Buffer = 0LL;
   *(_QWORD *)&GuidString.Length = 0LL;
   GuidString.Buffer = 0LL;
-  v161 = 0;
-  *(_QWORD *)&v170.Length = 0LL;
-  v170.Buffer = 0LL;
+  v132 = 0;
+  *(_QWORD *)&v141.Length = 0LL;
+  v141.Buffer = 0LL;
   TimeFields = 0LL;
-  v179 = 0LL;
+  v150 = 0LL;
   Guid = 0LL;
-  v168 = 0LL;
-  v180 = 0LL;
+  v139 = 0LL;
+  v151 = 0LL;
   if ( (byte_140EF0312 & 0x30) == 0x30 )
   {
-    v12 = 65534LL;
     if ( a3 )
     {
-      memset_0(&v182, 0, 0xA0uLL);
-      v13 = *(void **)(a3 + 16);
-      v182 = (__int64 *)&DEVPKEY_DriverPackage_OriginalInfName;
-      v183 = 18;
-      v185 = 6;
+      memset_0(&v153, 0, 0xA0uLL);
+      v12 = *(void **)(a3 + 16);
+      v153 = (__int64 *)&DEVPKEY_DriverPackage_OriginalInfName;
+      v154 = 18;
+      v156 = 6;
       p_DestinationString = &DestinationString;
-      v187 = DEVPKEY_DriverPackage_DriverFlightIds;
+      v158 = DEVPKEY_DriverPackage_DriverFlightIds;
       p_UnicodeString = &UnicodeString;
-      v193 = DEVPKEY_DriverPackage_SubmissionId;
-      v195 = &v177;
-      v198 = &DEVPKEY_DriverPackage_Isolated;
-      v200 = (UNICODE_STRING *)&v159;
-      v191 = 6;
-      v196 = 6;
-      v14 = *(unsigned __int16 **)(a3 + 64);
-      v188 = 8210;
-      v194 = 18;
-      v199 = 17;
-      v201 = 1;
-      if ( (int)PiDevCfgQueryObjectProperties(18LL, v14, 8u, v13, (__int64)&v182, 4u) < 0 )
+      v164 = DEVPKEY_DriverPackage_SubmissionId;
+      v166 = &v148;
+      v169 = &DEVPKEY_DriverPackage_Isolated;
+      v171 = (UNICODE_STRING *)&v130;
+      v162 = 6;
+      v167 = 6;
+      v13 = *(unsigned __int16 **)(a3 + 64);
+      v159 = 8210;
+      v165 = 18;
+      v170 = 17;
+      v172 = 1;
+      if ( (int)PiDevCfgQueryObjectProperties(18LL, v13, 8u, v12, (__int64)&v153, 4u) < 0 )
       {
         goto LABEL_207;
       }
-      if ( v186 < 0 )
+      if ( v157 < 0 )
       {
         RtlInitUnicodeString(&DestinationString, 0LL);
       }
-      if ( v192 < 0 )
+      if ( v163 < 0 )
       {
         RtlInitUnicodeString(&UnicodeString, 0LL);
       }
       Buffer = UnicodeString.Buffer;
       if ( UnicodeString.Buffer && (Length = UnicodeString.Length, UnicodeString.Length > 4u) )
       {
-        v17 = 0;
+        v16 = 0;
         if ( (unsigned __int64)UnicodeString.Length >> 1 != 2 )
         {
-          v18 = 0LL;
+          v17 = 0LL;
           do
           {
-            if ( !Buffer[v18] )
+            if ( !Buffer[v17] )
             {
-              Buffer[v18] = 59;
+              Buffer[v17] = 59;
               Buffer = UnicodeString.Buffer;
               Length = UnicodeString.Length;
             }
-            v18 = ++v17;
+            v17 = ++v16;
           }
-          while ( v17 < ((unsigned __int64)Length >> 1) - 2 );
+          while ( v16 < ((unsigned __int64)Length >> 1) - 2 );
           v11 = 0;
         }
         UnicodeString.Length = Length - 2;
@@ -331,111 +301,110 @@ void __fastcall PiDevCfgLogDeviceConfigured(
         RtlFreeAnsiString(&UnicodeString);
         RtlInitUnicodeString(&UnicodeString, 0LL);
       }
-      if ( v197 < 0 )
+      if ( v168 < 0 )
       {
-        RtlInitUnicodeString(&v177, 0LL);
+        RtlInitUnicodeString(&v148, 0LL);
       }
-      if ( v203 < 0 )
+      if ( v174 < 0 )
       {
-        v159 = 0;
+        v130 = 0;
       }
       if ( DestinationString.Buffer )
       {
-        v160 = RtlEqualUnicodeString((PCUNICODE_STRING)(a3 + 40), &DestinationString, 1u) != 0;
+        v131 = RtlEqualUnicodeString((PCUNICODE_STRING)(a3 + 40), &DestinationString, 1u) != 0;
       }
       RtlTimeToTimeFields((PLARGE_INTEGER)(a3 + 112), &TimeFields);
-      LODWORD(v156) = TimeFields.Year;
-      LODWORD(v153) = TimeFields.Day;
-      if ( RtlStringCchPrintfW(pszDest, 0xBuLL, L"%02d/%02d/%04d", (unsigned int)TimeFields.Month, v153, v156) < 0 )
+      LODWORD(v127) = TimeFields.Year;
+      LODWORD(v124) = TimeFields.Day;
+      if ( RtlStringCchPrintfW(pszDest, 0xBuLL, L"%02d/%02d/%04d", (unsigned int)TimeFields.Month, v124, v127) < 0 )
       {
         pszDest[0] = 0;
       }
-      LODWORD(v157) = *(unsigned __int16 *)(a3 + 122);
-      LODWORD(v154) = *(unsigned __int16 *)(a3 + 124);
+      LODWORD(v128) = *(unsigned __int16 *)(a3 + 122);
+      LODWORD(v125) = *(unsigned __int16 *)(a3 + 124);
       if ( RtlStringCchPrintfW(
-             v205,
+             v176,
              0x18uLL,
              L"%u.%u.%u.%u",
              (unsigned __int16)HIWORD(*(_DWORD *)(a3 + 124)),
-             v154,
-             v157,
+             v125,
+             v128,
              *(unsigned __int16 *)(a3 + 120)) < 0 )
       {
-        v205[0] = 0;
+        v176[0] = 0;
       }
-      v19 = *(_DWORD *)(a3 + 108);
-      v12 = 65534LL;
-      if ( v19 == -1 )
+      v18 = *(_DWORD *)(a3 + 108);
+      if ( v18 == -1 )
       {
-        LOBYTE(v19) = 0;
+        LOBYTE(v18) = 0;
       }
     }
     else
     {
       pszDest[0] = 0;
-      LOBYTE(v19) = 0;
-      v205[0] = 0;
-      v160 = 0;
+      LOBYTE(v18) = 0;
+      v176[0] = 0;
+      v131 = 0;
     }
-    v20 = (int **)(a2 + 24);
-    v21 = *v20;
-    if ( *v20 == (int *)v20 )
+    v19 = (int **)(a2 + 24);
+    v20 = *v19;
+    if ( *v19 == (int *)v19 )
     {
       goto LABEL_56;
     }
-    v22 = 0;
+    v21 = 0;
     do
     {
-      v23 = *((_QWORD *)v21 + 22);
-      v22 += *((unsigned __int16 *)v21 + 20) + *((unsigned __int16 *)v21 + 36) + 22;
-      if ( v23 )
+      v22 = *((_QWORD *)v20 + 22);
+      v21 += *((unsigned __int16 *)v20 + 20) + *((unsigned __int16 *)v20 + 36) + 22;
+      if ( v22 )
       {
-        v24 = -1LL;
+        v23 = -1LL;
         do
         {
-          ++v24;
+          ++v23;
         }
-        while ( *(_WORD *)(v23 + 2 * v24) );
-        v22 += 2 * v24 + 2;
+        while ( *(_WORD *)(v22 + 2 * v23) );
+        v21 += 2 * v23 + 2;
       }
-      else if ( v21[108] < 0 )
+      else if ( v20[108] < 0 )
       {
-        v22 += 22;
+        v21 += 22;
       }
-      v21 = *(int **)v21;
+      v20 = *(int **)v20;
     }
-    while ( v21 != (int *)v20 );
-    v25 = v22 + 2;
-    if ( (unsigned int)(v22 + 2) > 0xFFFE )
+    while ( v20 != (int *)v19 );
+    v24 = v21 + 2;
+    if ( (unsigned int)(v21 + 2) > 0xFFFE )
     {
-      v25 = -2;
+      v24 = -2;
     }
-    v169.MaximumLength = v25;
-    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v25, 'grtS');
-    v169.Buffer = Pool2;
+    v140.MaximumLength = v24;
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v24, 'grtS');
+    v140.Buffer = Pool2;
     if ( Pool2 )
     {
-      v27 = v169;
+      v26 = v140;
       *Pool2 = 0;
-      v28 = *v20;
-      TimeFields = (TIME_FIELDS)v27;
+      v27 = *v19;
+      TimeFields = (TIME_FIELDS)v26;
       while ( 1 )
       {
-        if ( v28 == (int *)v20
-          || v28 != *v20
+        if ( v27 == (int *)v19
+          || v27 != *v19
           && RtlUnicodeStringCopyStringEx((PUNICODE_STRING)&TimeFields, L" ", (PUNICODE_STRING)&TimeFields, 0x800u) < 0
-          || (LODWORD(v158) = v28[27],
+          || (LODWORD(v129) = v27[27],
               RtlUnicodeStringPrintfEx(
                 (PUNICODE_STRING)&TimeFields,
                 (PUNICODE_STRING)&TimeFields,
                 0x800u,
                 L"%wZ:%wZ:%08X",
-                v28 + 10,
-                v28 + 18,
-                v158) < 0) )
+                v27 + 10,
+                v27 + 18,
+                v129) < 0) )
         {
 LABEL_55:
-          v8 = v162;
+          v8 = v133;
 LABEL_56:
           if ( a5 >= 0 )
           {
@@ -443,275 +412,272 @@ LABEL_56:
             {
               if ( (byte_140EF0312 & 0x10) != 0 )
               {
-                v30 = v8 & 1;
+                v29 = v8 & 1;
                 if ( a3 )
                 {
-                  v31 = *(const wchar_t **)(a3 + 64);
+                  v30 = *(const wchar_t **)(a3 + 64);
                   if ( *(_DWORD *)(a3 + 108) != -1 )
                   {
-                    v32 = a3 + 72;
-                    goto LABEL_64;
+LABEL_64:
+                    v31 = (__int64 *)(a3 + 224);
+                    v32 = a3 + 256;
+                    v7 = a3 + 88;
+                    goto LABEL_66;
                   }
                 }
                 else
                 {
-                  v31 = L"null";
+                  v30 = L"null";
                 }
-                v32 = 0LL;
                 if ( a3 )
                 {
-LABEL_64:
-                  v33 = (__int64 *)(a3 + 224);
-                  v34 = a3 + 256;
-                  v7 = a3 + 88;
+                  goto LABEL_64;
                 }
-                else
-                {
-                  v33 = PiDevCfgNullGuid;
-                  v34 = 0LL;
-                }
-                LogString = PnpGetLogString(*(_QWORD *)(v167 + 16) + 40LL, v32, a3, v12);
-                PnpGetLogString((__int64)&v169, v36, v37, LogString);
-                v39 = PnpGetLogString(v38);
-                v41 = PnpGetLogString(v7, v40, v39);
-                v42 = PnpGetLogString(v34, v41);
-                v43 = a5;
+                v31 = PiDevCfgNullGuid;
+                v32 = 0LL;
+LABEL_66:
+                PnpGetLogString(*(_QWORD *)(v138 + 16) + 40LL);
+                PnpGetLogString((__int64)&v140);
+                PnpGetLogString(v33);
+                PnpGetLogString(v7);
+                LogString = PnpGetLogString(v32);
+                v35 = a5;
                 McTemplateK0zzjzzztzdzztdzz_EtwWriteTransfer(
-                  v160,
+                  v131,
                   (const EVENT_DESCRIPTOR *)&KMPnPEvt_DeviceConfig_Success,
-                  (__int64)v45,
-                  *(const wchar_t **)(v164 + 8),
-                  v48,
-                  (__int64)v33,
+                  (__int64)v37,
+                  *(const wchar_t **)(v135 + 8),
+                  v40,
+                  (__int64)v31,
                   pszDest,
-                  v205,
-                  (const wchar_t *)v42,
-                  v160,
-                  v44,
-                  v19,
-                  v45,
-                  v47,
-                  v30,
+                  v176,
+                  (const wchar_t *)LogString,
+                  v131,
+                  v36,
+                  v18,
+                  v37,
+                  v39,
+                  v29,
                   a5,
-                  v46,
-                  v31);
+                  v38,
+                  v30);
 LABEL_86:
-                v11 = v161;
+                v11 = v132;
 LABEL_97:
                 if ( a3 )
                 {
-                  v103 = a6;
-                  v104 = *(_QWORD **)(a3 + 208);
-                  if ( v104 == (_QWORD *)(a3 + 208) )
+                  v74 = a6;
+                  v75 = *(_QWORD **)(a3 + 208);
+                  if ( v75 == (_QWORD *)(a3 + 208) )
                   {
                     goto LABEL_139;
                   }
                   do
                   {
-                    v104 = (_QWORD *)*v104;
+                    v75 = (_QWORD *)*v75;
                     ++v11;
                   }
-                  while ( v104 != (_QWORD *)(a3 + 208) );
+                  while ( v75 != (_QWORD *)(a3 + 208) );
                   if ( !v11 )
                   {
                     goto LABEL_139;
                   }
-                  v105 = 0x7FFF;
+                  v76 = 0x7FFF;
                   if ( (unsigned int)(1646 * v11 + 2) <= 0x7FFF )
                   {
-                    v105 = 1646 * v11 + 2;
-                    v170.MaximumLength = v105;
+                    v76 = 1646 * v11 + 2;
+                    v141.MaximumLength = v76;
                   }
                   else
                   {
-                    v170.MaximumLength = 0x7FFF;
+                    v141.MaximumLength = 0x7FFF;
                   }
-                  v170.Length = 0;
-                  v106 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v105, 'grtS');
-                  v170.Buffer = v106;
-                  if ( v106 )
+                  v141.Length = 0;
+                  v77 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v76, 'grtS');
+                  v141.Buffer = v77;
+                  if ( v77 )
                   {
-                    memset_0(v106, 0, v105);
-                    v107 = *(__int64 **)(a3 + 208);
-                    v170.MaximumLength = v105 - 2;
-                    TimeFields = (TIME_FIELDS)v170;
-                    if ( v107 != (__int64 *)(a3 + 208) )
+                    memset_0(v77, 0, v76);
+                    v78 = *(__int64 **)(a3 + 208);
+                    v141.MaximumLength = v76 - 2;
+                    TimeFields = (TIME_FIELDS)v141;
+                    if ( v78 != (__int64 *)(a3 + 208) )
                     {
-                      v108 = v162 & 1;
+                      v79 = v133 & 1;
                       do
                       {
-                        v109 = v108 | 0x10;
-                        if ( !*((_DWORD *)v107 + 101) )
+                        v80 = v79 | 0x10;
+                        if ( !*((_DWORD *)v78 + 101) )
                         {
-                          v109 = v108;
+                          v80 = v79;
                         }
-                        PiDevCfgLogDeviceConfigured(v167, v164, (_DWORD)v107, v109, a5, (__int64)v103, (__int64)v178);
-                        memset_0(&v182, 0, 0xA0uLL);
-                        v110 = (void *)v107[2];
-                        v182 = (__int64 *)&DEVPKEY_DriverPackage_OriginalInfName;
-                        p_DestinationString = &v179;
-                        v187 = DEVPKEY_DriverPackage_ExtensionId;
+                        PiDevCfgLogDeviceConfigured(v138, v135, (_DWORD)v78, v80, a5, (__int64)v74, (__int64)v149);
+                        memset_0(&v153, 0, 0xA0uLL);
+                        v81 = (void *)v78[2];
+                        v153 = (__int64 *)&DEVPKEY_DriverPackage_OriginalInfName;
+                        p_DestinationString = &v150;
+                        v158 = DEVPKEY_DriverPackage_ExtensionId;
                         p_UnicodeString = &Guid;
-                        v185 = 6;
-                        v193 = DEVPKEY_DriverPackage_DriverFlightIds;
-                        v196 = 6;
-                        v195 = &v168;
-                        v198 = DEVPKEY_DriverPackage_SubmissionId;
-                        v200 = &v180;
-                        v202 = 6;
-                        v111 = (unsigned __int16 *)v107[8];
-                        v183 = 18;
-                        v188 = 13;
-                        v190 = 16;
-                        v194 = 8210;
-                        v199 = 18;
-                        if ( (int)PiDevCfgQueryObjectProperties(18LL, v111, 8u, v110, (__int64)&v182, 4u) >= 0 )
+                        v156 = 6;
+                        v164 = DEVPKEY_DriverPackage_DriverFlightIds;
+                        v167 = 6;
+                        v166 = &v139;
+                        v169 = DEVPKEY_DriverPackage_SubmissionId;
+                        v171 = &v151;
+                        v173 = 6;
+                        v82 = (unsigned __int16 *)v78[8];
+                        v154 = 18;
+                        v159 = 13;
+                        v161 = 16;
+                        v165 = 8210;
+                        v170 = 18;
+                        if ( (int)PiDevCfgQueryObjectProperties(18LL, v82, 8u, v81, (__int64)&v153, 4u) >= 0 )
                         {
-                          if ( v186 < 0 && !RtlCreateUnicodeString(&v179, (PCWSTR)v107[6]) )
+                          if ( v157 < 0 && !RtlCreateUnicodeString(&v150, (PCWSTR)v78[6]) )
                           {
-                            RtlInitUnicodeString(&v179, 0LL);
+                            RtlInitUnicodeString(&v150, 0LL);
                           }
-                          if ( v192 < 0 || RtlStringFromGUIDEx(&Guid, &GuidString, 1u) < 0 )
+                          if ( v163 < 0 || RtlStringFromGUIDEx(&Guid, &GuidString, 1u) < 0 )
                           {
                             RtlInitUnicodeString(&GuidString, 0LL);
                           }
-                          if ( v197 < 0 )
+                          if ( v168 < 0 )
                           {
-                            RtlInitUnicodeString(&v168, 0LL);
+                            RtlInitUnicodeString(&v139, 0LL);
                           }
-                          if ( v168.Buffer && (v112 = v168.Length, v168.Length > 4u) )
+                          if ( v139.Buffer && (v83 = v139.Length, v139.Length > 4u) )
                           {
-                            v113 = 0;
-                            if ( (unsigned __int64)v168.Length >> 1 != 2 )
+                            v84 = 0;
+                            if ( (unsigned __int64)v139.Length >> 1 != 2 )
                             {
-                              v114 = 0LL;
+                              v85 = 0LL;
                               do
                               {
-                                if ( !v168.Buffer[v114] )
+                                if ( !v139.Buffer[v85] )
                                 {
-                                  v168.Buffer[v114] = 59;
-                                  v112 = v168.Length;
+                                  v139.Buffer[v85] = 59;
+                                  v83 = v139.Length;
                                 }
-                                v114 = ++v113;
+                                v85 = ++v84;
                               }
-                              while ( v113 < ((unsigned __int64)v112 >> 1) - 2 );
-                              v103 = a6;
+                              while ( v84 < ((unsigned __int64)v83 >> 1) - 2 );
+                              v74 = a6;
                             }
-                            v168.Length = v112 - 2;
+                            v139.Length = v83 - 2;
                           }
                           else
                           {
-                            RtlFreeAnsiString(&v168);
-                            RtlInitUnicodeString(&v168, 0LL);
+                            RtlFreeAnsiString(&v139);
+                            RtlInitUnicodeString(&v139, 0LL);
                           }
-                          if ( v203 < 0 )
+                          if ( v174 < 0 )
                           {
-                            RtlInitUnicodeString(&v180, 0LL);
+                            RtlInitUnicodeString(&v151, 0LL);
                           }
-                          v115 = &v180;
-                          if ( !v180.Buffer )
+                          v86 = &v151;
+                          if ( !v151.Buffer )
                           {
-                            v115 = (UNICODE_STRING *)&PiDevCfgEmptyString;
+                            v86 = (UNICODE_STRING *)&PiDevCfgEmptyString;
                           }
-                          v116 = &v168;
-                          v117 = L",";
-                          if ( !v168.Buffer )
+                          v87 = &v139;
+                          v88 = L",";
+                          if ( !v139.Buffer )
                           {
-                            v116 = (UNICODE_STRING *)&PiDevCfgEmptyString;
+                            v87 = (UNICODE_STRING *)&PiDevCfgEmptyString;
                           }
-                          if ( v107 == *(__int64 **)(a3 + 208) )
+                          if ( v78 == *(__int64 **)(a3 + 208) )
                           {
-                            v117 = &word_140B02D10;
+                            v88 = &word_140B02D10;
                           }
-                          v118 = RtlUnicodeStringPrintfEx(
-                                   (PUNICODE_STRING)&TimeFields,
-                                   (PUNICODE_STRING)&TimeFields,
-                                   0x800u,
-                                   L"%ws%wZ:%wZ:%wZ:%wZ",
-                                   v117,
-                                   &v179,
-                                   &GuidString,
-                                   v116,
-                                   v115);
+                          v89 = RtlUnicodeStringPrintfEx(
+                                  (PUNICODE_STRING)&TimeFields,
+                                  (PUNICODE_STRING)&TimeFields,
+                                  0x800u,
+                                  L"%ws%wZ:%wZ:%wZ:%wZ",
+                                  v88,
+                                  &v150,
+                                  &GuidString,
+                                  v87,
+                                  v86);
                           RtlFreeAnsiString(&GuidString);
-                          RtlFreeAnsiString(&v168);
-                          RtlFreeAnsiString(&v179);
-                          RtlFreeAnsiString(&v180);
-                          if ( v118 < 0 )
+                          RtlFreeAnsiString(&v139);
+                          RtlFreeAnsiString(&v150);
+                          RtlFreeAnsiString(&v151);
+                          if ( v89 < 0 )
                           {
                             break;
                           }
                         }
-                        v107 = (__int64 *)*v107;
+                        v78 = (__int64 *)*v78;
                       }
-                      while ( v107 != (__int64 *)(a3 + 208) );
-                      v43 = a5;
+                      while ( v78 != (__int64 *)(a3 + 208) );
+                      v35 = a5;
                     }
 LABEL_139:
-                    v119 = v164;
-                    v120 = 0LL;
-                    if ( *(_QWORD *)(v164 + 48) )
+                    v90 = v135;
+                    v91 = 0LL;
+                    if ( *(_QWORD *)(v135 + 48) )
                     {
-                      v120 = *(const wchar_t **)(v164 + 48);
+                      v91 = *(const wchar_t **)(v135 + 48);
                     }
-                    if ( *(_QWORD *)(v164 + 64) && *(_WORD *)(v164 + 56) > 2u )
+                    if ( *(_QWORD *)(v135 + 64) && *(_WORD *)(v135 + 56) > 2u )
                     {
-                      v121 = *(_QWORD *)(v164 + 64);
-                      v122 = -1LL;
+                      v92 = *(_QWORD *)(v135 + 64);
+                      v93 = -1LL;
                       do
                       {
-                        ++v122;
+                        ++v93;
                       }
-                      while ( *(_WORD *)(v121 + 2 * v122) );
-                      while ( *(_WORD *)(v121 + 2 * v122 + 2) )
+                      while ( *(_WORD *)(v92 + 2 * v93) );
+                      while ( *(_WORD *)(v92 + 2 * v93 + 2) )
                       {
-                        v123 = -1LL;
+                        v94 = -1LL;
                         do
                         {
-                          ++v123;
+                          ++v94;
                         }
-                        while ( *(_WORD *)(v121 + 2 * v123) );
-                        v124 = v121 + 2 * v123;
-                        v122 = -1LL;
-                        v121 = v124 + 2;
+                        while ( *(_WORD *)(v92 + 2 * v94) );
+                        v95 = v92 + 2 * v94;
+                        v93 = -1LL;
+                        v92 = v95 + 2;
                         do
                         {
-                          ++v122;
+                          ++v93;
                         }
-                        while ( *(_WORD *)(v121 + 2 * v122) );
+                        while ( *(_WORD *)(v92 + 2 * v93) );
                       }
                     }
                     else
                     {
-                      v121 = 0LL;
+                      v92 = 0LL;
                     }
-                    v125 = DestinationString.Buffer;
+                    v96 = DestinationString.Buffer;
                     if ( !DestinationString.Buffer )
                     {
-                      v125 = *(wchar_t **)(a3 + 48);
+                      v96 = *(wchar_t **)(a3 + 48);
                     }
                     if ( *(_QWORD *)(a3 + 296) && *(_WORD *)(a3 + 288) > 4u )
                     {
-                      if ( PnpDuplicateUnicodeString((__int64)&v172, a3 + 288) )
+                      if ( PnpDuplicateUnicodeString((__int64)&v143, a3 + 288) )
                       {
-                        v126 = v172.Length;
-                        v127 = 0;
-                        v128 = ((unsigned __int64)v172.Length >> 1) - 2;
-                        if ( (unsigned __int64)v172.Length >> 1 != 2 )
+                        v97 = v143.Length;
+                        v98 = 0;
+                        v99 = ((unsigned __int64)v143.Length >> 1) - 2;
+                        if ( (unsigned __int64)v143.Length >> 1 != 2 )
                         {
-                          v129 = v172.Buffer;
-                          v130 = 0LL;
+                          v100 = v143.Buffer;
+                          v101 = 0LL;
                           do
                           {
-                            if ( !v129[v130] )
+                            if ( !v100[v101] )
                             {
-                              v129[v130] = 59;
+                              v100[v101] = 59;
                             }
-                            v130 = ++v127;
+                            v101 = ++v98;
                           }
-                          while ( v127 < v128 );
+                          while ( v98 < v99 );
                         }
-                        v172.Length = v126 - 2;
+                        v143.Length = v97 - 2;
                         goto LABEL_164;
                       }
                     }
@@ -720,155 +686,155 @@ LABEL_139:
 LABEL_164:
                       if ( *(_QWORD *)(a3 + 312) && *(_WORD *)(a3 + 304) > 4u )
                       {
-                        if ( !PnpDuplicateUnicodeString((__int64)&v173, a3 + 304) )
+                        if ( !PnpDuplicateUnicodeString((__int64)&v144, a3 + 304) )
                         {
                           break;
                         }
-                        v131 = v173.Length;
-                        v132 = 0;
-                        v133 = ((unsigned __int64)v173.Length >> 1) - 2;
-                        if ( (unsigned __int64)v173.Length >> 1 != 2 )
+                        v102 = v144.Length;
+                        v103 = 0;
+                        v104 = ((unsigned __int64)v144.Length >> 1) - 2;
+                        if ( (unsigned __int64)v144.Length >> 1 != 2 )
                         {
-                          v134 = v173.Buffer;
-                          v135 = 0LL;
+                          v105 = v144.Buffer;
+                          v106 = 0LL;
                           do
                           {
-                            if ( !v134[v135] )
+                            if ( !v105[v106] )
                             {
-                              v134[v135] = 59;
+                              v105[v106] = 59;
                             }
-                            v135 = ++v132;
+                            v106 = ++v103;
                           }
-                          while ( v132 < v133 );
+                          while ( v103 < v104 );
                         }
-                        v173.Length = v131 - 2;
+                        v144.Length = v102 - 2;
                       }
                       if ( *(_QWORD *)(a3 + 328) && *(_WORD *)(a3 + 320) > 4u )
                       {
-                        if ( !PnpDuplicateUnicodeString((__int64)&v174, a3 + 320) )
+                        if ( !PnpDuplicateUnicodeString((__int64)&v145, a3 + 320) )
                         {
                           break;
                         }
-                        v136 = v174.Length;
-                        v137 = 0;
-                        v138 = ((unsigned __int64)v174.Length >> 1) - 2;
-                        if ( (unsigned __int64)v174.Length >> 1 != 2 )
+                        v107 = v145.Length;
+                        v108 = 0;
+                        v109 = ((unsigned __int64)v145.Length >> 1) - 2;
+                        if ( (unsigned __int64)v145.Length >> 1 != 2 )
                         {
-                          v139 = v174.Buffer;
-                          v140 = 0LL;
+                          v110 = v145.Buffer;
+                          v111 = 0LL;
                           do
                           {
-                            if ( !v139[v140] )
+                            if ( !v110[v111] )
                             {
-                              v139[v140] = 59;
+                              v110[v111] = 59;
                             }
-                            v140 = ++v137;
+                            v111 = ++v108;
                           }
-                          while ( v137 < v138 );
-                          v103 = a6;
+                          while ( v108 < v109 );
+                          v74 = a6;
                         }
-                        v174.Length = v136 - 2;
+                        v145.Length = v107 - 2;
                       }
                       if ( *(_QWORD *)(a3 + 392) && *(_WORD *)(a3 + 384) > 4u )
                       {
-                        if ( !PnpDuplicateUnicodeString((__int64)&v175, a3 + 384) )
+                        if ( !PnpDuplicateUnicodeString((__int64)&v146, a3 + 384) )
                         {
                           break;
                         }
-                        v141 = v175.Length;
-                        v142 = 0;
-                        v143 = ((unsigned __int64)v175.Length >> 1) - 2;
-                        if ( (unsigned __int64)v175.Length >> 1 != 2 )
+                        v112 = v146.Length;
+                        v113 = 0;
+                        v114 = ((unsigned __int64)v146.Length >> 1) - 2;
+                        if ( (unsigned __int64)v146.Length >> 1 != 2 )
                         {
-                          v144 = v175.Buffer;
-                          v145 = 0LL;
+                          v115 = v146.Buffer;
+                          v116 = 0LL;
                           do
                           {
-                            if ( !v144[v145] )
+                            if ( !v115[v116] )
                             {
-                              v144[v145] = 59;
+                              v115[v116] = 59;
                             }
-                            v145 = ++v142;
+                            v116 = ++v113;
                           }
-                          while ( v142 < v143 );
-                          v43 = a5;
+                          while ( v113 < v114 );
+                          v35 = a5;
                         }
-                        v175.Length = v141 - 2;
+                        v146.Length = v112 - 2;
                       }
-                      memset_0(&v182, 0, 0xA0uLL);
-                      v146 = *(void **)(v119 + 16);
-                      v147 = *(unsigned __int16 **)(v119 + 8);
-                      v182 = DEVPKEY_Device_DriverSoftwareLinks;
-                      p_DestinationString = &v166;
-                      v187 = DEVPKEY_Device_PendingSoftwareInstall;
+                      memset_0(&v153, 0, 0xA0uLL);
+                      v117 = *(void **)(v90 + 16);
+                      v118 = *(unsigned __int16 **)(v90 + 8);
+                      v153 = DEVPKEY_Device_DriverSoftwareLinks;
+                      p_DestinationString = &v137;
+                      v158 = DEVPKEY_Device_PendingSoftwareInstall;
                       p_UnicodeString = 0LL;
-                      v190 = 0;
-                      v183 = 8210;
-                      v185 = 6;
-                      v188 = 17;
-                      if ( (int)PiDevCfgQueryObjectProperties(v148, v147, 1u, v146, (__int64)&v182, 2u) >= 0 )
+                      v161 = 0;
+                      v154 = 8210;
+                      v156 = 6;
+                      v159 = 17;
+                      if ( (int)PiDevCfgQueryObjectProperties(v119, v118, 1u, v117, (__int64)&v153, 2u) >= 0 )
                       {
-                        if ( v186 < 0 )
+                        if ( v157 < 0 )
                         {
-                          RtlInitUnicodeString(&v166, 0LL);
+                          RtlInitUnicodeString(&v137, 0LL);
                         }
-                        v149 = v166.Buffer;
-                        if ( v166.Buffer && (v150 = v166.Length, v166.Length > 4u) )
+                        v120 = v137.Buffer;
+                        if ( v137.Buffer && (v121 = v137.Length, v137.Length > 4u) )
                         {
-                          v151 = 0;
-                          if ( (unsigned __int64)v166.Length >> 1 != 2 )
+                          v122 = 0;
+                          if ( (unsigned __int64)v137.Length >> 1 != 2 )
                           {
-                            v152 = 0LL;
+                            v123 = 0LL;
                             do
                             {
-                              if ( !v149[v152] )
+                              if ( !v120[v123] )
                               {
-                                v149[v152] = 59;
-                                v149 = v166.Buffer;
-                                v150 = v166.Length;
+                                v120[v123] = 59;
+                                v120 = v137.Buffer;
+                                v121 = v137.Length;
                               }
-                              v152 = ++v151;
+                              v123 = ++v122;
                             }
-                            while ( v151 < ((unsigned __int64)v150 >> 1) - 2 );
-                            v103 = a6;
+                            while ( v122 < ((unsigned __int64)v121 >> 1) - 2 );
+                            v74 = a6;
                           }
-                          v166.Length = v150 - 2;
+                          v137.Length = v121 - 2;
                         }
                         else
                         {
-                          RtlFreeAnsiString(&v166);
-                          RtlInitUnicodeString(&v166, 0LL);
-                          v149 = v166.Buffer;
+                          RtlFreeAnsiString(&v137);
+                          RtlInitUnicodeString(&v137, 0LL);
+                          v120 = v137.Buffer;
                         }
                         PnpTraceDeviceConfig(
-                          (unsigned __int16 *)(v167 + 40),
-                          (unsigned __int16 *)(*(_QWORD *)(v167 + 16) + 40LL),
-                          v120,
-                          v121,
+                          (unsigned __int16 *)(v138 + 40),
+                          (unsigned __int16 *)(*(_QWORD *)(v138 + 16) + 40LL),
+                          v91,
+                          v92,
                           *(_QWORD *)(a3 + 248),
                           *(const wchar_t **)(a3 + 64),
-                          v125,
+                          v96,
                           *(const wchar_t **)(a3 + 264),
                           pszDest,
-                          v205,
-                          v177.Buffer,
+                          v176,
+                          v148.Buffer,
                           *(const wchar_t **)(a3 + 80),
                           *(const wchar_t **)(a3 + 280),
-                          v172.Buffer,
-                          v173.Buffer,
-                          v174.Buffer,
-                          v149,
-                          v192 == -1073741789,
-                          v170.Buffer,
-                          v175.Buffer,
-                          v160,
-                          v159 != 0,
+                          v143.Buffer,
+                          v144.Buffer,
+                          v145.Buffer,
+                          v120,
+                          v163 == -1073741789,
+                          v141.Buffer,
+                          v146.Buffer,
+                          v131,
+                          v130 != 0,
                           &UnicodeString.Length,
                           PnpSetupInProgress != 0,
-                          (v162 & 0x70) != 0,
-                          v103,
-                          v43,
-                          v178);
+                          (v133 & 0x70) != 0,
+                          v74,
+                          v35,
+                          v149);
                       }
                     }
                   }
@@ -876,65 +842,62 @@ LABEL_164:
                 break;
               }
 LABEL_96:
-              v43 = a5;
+              v35 = a5;
               goto LABEL_97;
             }
             if ( (byte_140EF0312 & 0x40) == 0 )
             {
               goto LABEL_96;
             }
-            v49 = v8 & 1;
+            v41 = v8 & 1;
             if ( a3 )
             {
-              v50 = *(const wchar_t **)(a3 + 64);
+              v42 = *(const wchar_t **)(a3 + 64);
               if ( *(_DWORD *)(a3 + 108) != -1 )
               {
-                v51 = a3 + 72;
-                goto LABEL_73;
+LABEL_73:
+                v43 = (__int64 *)(a3 + 224);
+                v44 = a3 + 256;
+                v7 = a3 + 88;
+                goto LABEL_75;
               }
             }
             else
             {
-              v50 = L"null";
+              v42 = L"null";
             }
-            v51 = 0LL;
             if ( a3 )
             {
-LABEL_73:
-              v52 = (__int64 *)(a3 + 224);
-              v53 = a3 + 256;
-              v7 = a3 + 88;
+              goto LABEL_73;
             }
-            else
-            {
-              v52 = PiDevCfgNullGuid;
-              v53 = 0LL;
-            }
-            v54 = PnpGetLogString(*(_QWORD *)(v167 + 16) + 40LL, v51, a3, v12);
-            PnpGetLogString((__int64)&v169, v55, v56, v54);
-            v58 = PnpGetLogString(v57);
-            v60 = PnpGetLogString(v7, v59, v58);
-            v61 = PnpGetLogString(v53, v60);
-            v43 = a5;
+            v43 = PiDevCfgNullGuid;
+            v44 = 0LL;
+LABEL_75:
+            PnpGetLogString(*(_QWORD *)(v138 + 16) + 40LL);
+            PnpGetLogString((__int64)&v140);
+            PnpGetLogString(v45);
+            PnpGetLogString(v7);
+            v46 = PnpGetLogString(v44);
+            v35 = a5;
             McTemplateK0zzjzzztzdzztdzz_EtwWriteTransfer(
-              v160,
+              v131,
               (const EVENT_DESCRIPTOR *)KMPnPEvt_DeviceConfig_RebootRequired,
-              (__int64)v63,
-              *(const wchar_t **)(v164 + 8),
-              v66,
-              (__int64)v52,
+              (__int64)v48,
+              *(const wchar_t **)(v135 + 8),
+              v51,
+              (__int64)v43,
               pszDest,
-              v205,
-              (const wchar_t *)v61,
-              v160,
-              v62,
-              v19,
-              v63,
-              v65,
-              v49,
+              v176,
+              (const wchar_t *)v46,
+              v131,
+              v47,
+              v18,
+              v48,
+              v50,
+              v41,
               a5,
-              v64,
-              v50);
+              v49,
+              v42);
             goto LABEL_86;
           }
           if ( a5 == -1073740959 )
@@ -943,159 +906,153 @@ LABEL_73:
             {
               goto LABEL_96;
             }
-            v67 = v8 & 1;
+            v52 = v8 & 1;
             if ( a3 )
             {
-              v68 = *(const wchar_t **)(a3 + 64);
+              v53 = *(const wchar_t **)(a3 + 64);
               if ( *(_DWORD *)(a3 + 108) != -1 )
               {
-                v69 = a3 + 72;
-                goto LABEL_83;
+LABEL_83:
+                v54 = (__int64 *)(a3 + 224);
+                v55 = a3 + 256;
+                v7 = a3 + 88;
+                goto LABEL_85;
               }
             }
             else
             {
-              v68 = L"null";
+              v53 = L"null";
             }
-            v69 = 0LL;
             if ( a3 )
             {
-LABEL_83:
-              v70 = (__int64 *)(a3 + 224);
-              v71 = a3 + 256;
-              v7 = a3 + 88;
+              goto LABEL_83;
             }
-            else
-            {
-              v70 = PiDevCfgNullGuid;
-              v71 = 0LL;
-            }
-            v72 = PnpGetLogString(*(_QWORD *)(v167 + 16) + 40LL, v69, a3, v12);
-            PnpGetLogString((__int64)&v169, v73, v74, v72);
-            v76 = PnpGetLogString(v75);
-            v78 = PnpGetLogString(v7, v77, v76);
-            v79 = PnpGetLogString(v71, v78);
+            v54 = PiDevCfgNullGuid;
+            v55 = 0LL;
+LABEL_85:
+            PnpGetLogString(*(_QWORD *)(v138 + 16) + 40LL);
+            PnpGetLogString((__int64)&v140);
+            PnpGetLogString(v56);
+            PnpGetLogString(v7);
+            v57 = PnpGetLogString(v55);
             McTemplateK0zzjzzztzdzztdzz_EtwWriteTransfer(
-              v160,
+              v131,
               (const EVENT_DESCRIPTOR *)KMPnPEvt_DeviceConfig_Blocked,
-              (__int64)v81,
-              *(const wchar_t **)(v164 + 8),
-              v84,
-              (__int64)v70,
+              (__int64)v59,
+              *(const wchar_t **)(v135 + 8),
+              v62,
+              (__int64)v54,
               pszDest,
-              v205,
-              (const wchar_t *)v79,
-              v160,
-              v80,
-              v19,
-              v81,
-              v83,
-              v67,
+              v176,
+              (const wchar_t *)v57,
+              v131,
+              v58,
+              v18,
+              v59,
+              v61,
+              v52,
               97,
-              v82,
-              v68);
-            v43 = a5;
+              v60,
+              v53);
+            v35 = a5;
             goto LABEL_86;
           }
           if ( (byte_140EF0312 & 0x20) == 0 )
           {
             goto LABEL_96;
           }
-          v85 = v8 & 1;
+          v63 = v8 & 1;
           if ( a3 )
           {
-            v86 = *(const wchar_t **)(a3 + 64);
+            v64 = *(const wchar_t **)(a3 + 64);
             if ( *(_DWORD *)(a3 + 108) != -1 )
             {
-              v87 = a3 + 72;
-              goto LABEL_93;
+LABEL_93:
+              v65 = (__int64 *)(a3 + 224);
+              v66 = a3 + 256;
+              v7 = a3 + 88;
+              goto LABEL_95;
             }
           }
           else
           {
-            v86 = L"null";
+            v64 = L"null";
           }
-          v87 = 0LL;
           if ( a3 )
           {
-LABEL_93:
-            v88 = (__int64 *)(a3 + 224);
-            v89 = a3 + 256;
-            v7 = a3 + 88;
+            goto LABEL_93;
           }
-          else
-          {
-            v88 = PiDevCfgNullGuid;
-            v89 = 0LL;
-          }
-          v90 = PnpGetLogString(*(_QWORD *)(v167 + 16) + 40LL, v87, a3, v12);
-          PnpGetLogString((__int64)&v169, v91, v92, v90);
-          v94 = PnpGetLogString(v93);
-          v96 = PnpGetLogString(v7, v95, v94);
-          v97 = PnpGetLogString(v89, v96);
-          v43 = a5;
+          v65 = PiDevCfgNullGuid;
+          v66 = 0LL;
+LABEL_95:
+          PnpGetLogString(*(_QWORD *)(v138 + 16) + 40LL);
+          PnpGetLogString((__int64)&v140);
+          PnpGetLogString(v67);
+          PnpGetLogString(v7);
+          v68 = PnpGetLogString(v66);
+          v35 = a5;
           McTemplateK0zzjzzztzdzztdzz_EtwWriteTransfer(
-            v160,
+            v131,
             (const EVENT_DESCRIPTOR *)KMPnPEvt_DeviceConfig_Failure,
-            (__int64)v99,
-            *(const wchar_t **)(v164 + 8),
-            v102,
-            (__int64)v88,
+            (__int64)v70,
+            *(const wchar_t **)(v135 + 8),
+            v73,
+            (__int64)v65,
             pszDest,
-            v205,
-            (const wchar_t *)v97,
-            v160,
-            v98,
-            v19,
-            v99,
-            v101,
-            v85,
+            v176,
+            (const wchar_t *)v68,
+            v131,
+            v69,
+            v18,
+            v70,
+            v72,
+            v63,
             a5,
-            v100,
-            v86);
+            v71,
+            v64);
           goto LABEL_86;
         }
-        if ( *((_QWORD *)v28 + 22) )
+        if ( *((_QWORD *)v27 + 22) )
         {
-          v29 = RtlUnicodeStringPrintfEx(
+          v28 = RtlUnicodeStringPrintfEx(
                   (PUNICODE_STRING)&TimeFields,
                   (PUNICODE_STRING)&TimeFields,
                   0x800u,
                   L":%ws",
-                  *((_QWORD *)v28 + 22));
+                  *((_QWORD *)v27 + 22));
         }
         else
         {
-          if ( v28[108] >= 0 )
+          if ( v27[108] >= 0 )
           {
             goto LABEL_54;
           }
-          LODWORD(v155) = v28[108];
-          v29 = RtlUnicodeStringPrintfEx(
+          LODWORD(v126) = v27[108];
+          v28 = RtlUnicodeStringPrintfEx(
                   (PUNICODE_STRING)&TimeFields,
                   (PUNICODE_STRING)&TimeFields,
                   0x800u,
                   L":0x%08X",
-                  v155);
+                  v126);
         }
-        if ( v29 < 0 )
+        if ( v28 < 0 )
         {
           goto LABEL_55;
         }
 LABEL_54:
-        v28 = *(int **)v28;
+        v27 = *(int **)v27;
       }
     }
   }
 LABEL_207:
   RtlFreeAnsiString(&DestinationString);
-  RtlFreeAnsiString(&v169);
+  RtlFreeAnsiString(&v140);
   RtlFreeAnsiString(&UnicodeString);
-  RtlFreeAnsiString(&v177);
-  RtlFreeAnsiString(&v170);
-  RtlFreeAnsiString(&v172);
-  RtlFreeAnsiString(&v173);
-  RtlFreeAnsiString(&v174);
-  RtlFreeAnsiString(&v166);
-  RtlFreeAnsiString(&v175);
+  RtlFreeAnsiString(&v148);
+  RtlFreeAnsiString(&v141);
+  RtlFreeAnsiString(&v143);
+  RtlFreeAnsiString(&v144);
+  RtlFreeAnsiString(&v145);
+  RtlFreeAnsiString(&v137);
+  RtlFreeAnsiString(&v146);
 }

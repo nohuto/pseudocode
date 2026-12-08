@@ -319,7 +319,7 @@ LABEL_8:
                 {
 LABEL_69:
                   v47 = *(_DWORD **)(a1 + 48);
-                  if ( *v47 > 2u && tlgKeywordOn((__int64)v47, 16LL, v30, v32) )
+                  if ( *v47 > 2u && tlgKeywordOn((__int64)v47, 16LL) )
                   {
                     v65 = v63;
                     v76.Ptr = v19;

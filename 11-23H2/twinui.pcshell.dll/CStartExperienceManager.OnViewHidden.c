@@ -50,7 +50,7 @@ __int64 __fastcall CStartExperienceManager::OnViewHidden(
   }
   else
   {
-    CSingleViewShellExperience::ShowBorder((__int64)this + 224, 0, 0LL, 0LL, 0LL);
+    CSingleViewShellExperience::ShowBorder((__int64)this + 224, 0);
     v8 = Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::StartExperienceManager *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<2>>::InvokeAll<CStartExperienceManager *,std::nullptr_t>(
            (__int64)this + 32,
            (__int64)this - 96);

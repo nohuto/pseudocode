@@ -23,7 +23,7 @@ errno_t __cdecl wmakepath_s(
 
   if ( !Buffer || !BufferCount )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22;
   }
   v7 = 0LL;
@@ -106,7 +106,7 @@ LABEL_25:
     }
 LABEL_30:
     *Buffer = 0;
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 34;
   }
 LABEL_29:

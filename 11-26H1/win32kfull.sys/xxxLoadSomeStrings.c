@@ -7,38 +7,36 @@
  *     xxxClientLoadStringW
  */
 
-void __fastcall xxxLoadSomeStrings(int a1, int a2, __int64 a3)
+void __fastcall xxxLoadSomeStrings(__int64 a1, __int64 a2)
 {
-  int v3; // esi
-  __int64 v4; // rbp
-  __int64 v5; // rdx
-  int v6; // ecx
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  int v9; // ecx
-  __int64 v10; // r8
+  int v2; // esi
+  __int64 v3; // rbp
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   __int64 UserSessionState; // rax
-  __int64 v12; // rbx
+  __int64 v9; // rbx
 
-  v3 = 0;
-  v4 = 0LL;
+  v2 = 0;
+  v3 = 0LL;
   do
   {
-    v5 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 21040);
-    *(_DWORD *)(v5 + v4 + 968) = v3 + 800;
-    v8 = *(_QWORD *)(W32GetUserSessionState(v6, v5, v7) + 21040);
-    *(_DWORD *)(v8 + v4 + 964) = v3 + 1;
-    UserSessionState = W32GetUserSessionState(v9, v8, v10);
-    xxxClientLoadStringW(v3 + 800, *(_QWORD *)(UserSessionState + 21040) + 932LL + 40LL * (unsigned int)v3, 15);
-    v4 += 40LL;
-    ++v3;
+    v4 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040);
+    *(_DWORD *)(v4 + v3 + 968) = v2 + 800;
+    v6 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 21040);
+    *(_DWORD *)(v6 + v3 + 964) = v2 + 1;
+    UserSessionState = W32GetUserSessionState(v7, v6);
+    xxxClientLoadStringW(v2 + 800, *(_QWORD *)(UserSessionState + 21040) + 932LL + 40LL * (unsigned int)v2, 15);
+    v3 += 40LL;
+    ++v2;
   }
-  while ( v3 < 11 );
-  v12 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 21040) + 7088LL;
-  xxxClientLoadStringW(900, v12, 15);
-  xxxClientLoadStringW(901, v12 + 30, 15);
-  xxxClientLoadStringW(902, v12 + 60, 20);
-  xxxClientLoadStringW(903, v12 + 100, 20);
-  xxxClientLoadStringW(905, v12 + 180, 15);
-  xxxClientLoadStringW(904, v12 + 140, 20);
+  while ( v2 < 11 );
+  v9 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040) + 7088LL;
+  xxxClientLoadStringW(900, v9, 15);
+  xxxClientLoadStringW(901, v9 + 30, 15);
+  xxxClientLoadStringW(902, v9 + 60, 20);
+  xxxClientLoadStringW(903, v9 + 100, 20);
+  xxxClientLoadStringW(905, v9 + 180, 15);
+  xxxClientLoadStringW(904, v9 + 140, 20);
 }

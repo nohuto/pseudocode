@@ -26,7 +26,7 @@ __int64 __fastcall IpmiLibAddSelErrorRecord(__int64 a1, __int64 a2, __int64 a3, 
   v16 = a1;
   LOWORD(v16) = 0;
   BYTE2(v16) = 0;
-  if ( !IpmiHwContextInitialized((__int64)&WheaIpmiContext, a2, a3, (unsigned __int16)a2) )
+  if ( !IpmiHwContextInitialized((__int64)&WheaIpmiContext) )
   {
     return 3221225473LL;
   }

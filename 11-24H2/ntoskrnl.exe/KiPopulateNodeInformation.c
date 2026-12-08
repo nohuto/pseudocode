@@ -54,7 +54,7 @@ _DWORD *__fastcall KiPopulateNodeInformation(_DWORD *a1, int *a2)
       if ( KiNumaQueryProximityId )
       {
         guard_dispatch_icall_no_overrides(v6);
-        KiQueryProximityNode(0LL, (__int64)(v7 + 1));
+        KiQueryProximityNode(0LL);
         if ( !*v8 )
         {
           ++v5;

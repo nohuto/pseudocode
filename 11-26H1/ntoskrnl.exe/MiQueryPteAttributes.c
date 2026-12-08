@@ -250,9 +250,7 @@ LABEL_63:
       }
       if ( v38 >= 0xFFFFDE0000000000uLL
         && v38 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-        && !MiIsDecayPfn(
-              (__int64)(v38 + 0x220000000000LL) / 48,
-              (__int64)((unsigned __int128)((__int64)(v38 + 0x220000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+        && !MiIsDecayPfn((__int64)(v38 + 0x220000000000LL) / 48) )
       {
         if ( (v31 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v37) == 9 )
         {
@@ -300,7 +298,7 @@ LABEL_75:
     }
     goto LABEL_41;
   }
-  v14 = MiLockTransitionLeafPageEx((ULONG_PTR)a3, 0LL, 0LL);
+  v14 = MiLockTransitionLeafPageEx((ULONG_PTR)a3, 0LL, 0);
   if ( v14 )
   {
     PteShadow = *a3;

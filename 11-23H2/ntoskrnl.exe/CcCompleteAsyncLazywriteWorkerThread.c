@@ -18,15 +18,12 @@ char __fastcall CcCompleteAsyncLazywriteWorkerThread(__int64 a1)
   __int64 v4; // r14
   __int64 v6; // rsi
   __int64 v7; // rdi
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 *v11; // rax
+  __int64 *v8; // rax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v16; // eax
+  int v13; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   v1 = *(_QWORD *)(a1 + 72);
@@ -40,17 +37,17 @@ char __fastcall CcCompleteAsyncLazywriteWorkerThread(__int64 a1)
   {
     CcCompleteAsyncLazywriteWorker(a1);
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v4 + 832), &LockHandle);
-    v11 = *(__int64 **)(v1 + 408);
-    if ( *v11 != v7 )
+    v8 = *(__int64 **)(v1 + 408);
+    if ( *v8 != v7 )
     {
       __fastfail(3u);
     }
     *(_QWORD *)a1 = v7;
-    *(_QWORD *)(a1 + 8) = v11;
-    *v11 = a1;
+    *(_QWORD *)(a1 + 8) = v8;
+    *v8 = a1;
     *(_QWORD *)(v1 + 408) = a1;
     --*(_DWORD *)(v1 + 416);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v8, v9, v10);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -62,9 +59,9 @@ char __fastcall CcCompleteAsyncLazywriteWorkerThread(__int64 a1)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v16 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v3 = (v16 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v16;
+        v13 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v3 = (v13 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v13;
         if ( v3 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);

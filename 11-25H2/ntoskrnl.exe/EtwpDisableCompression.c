@@ -22,7 +22,7 @@ void __fastcall EtwpDisableCompression(__int64 a1)
     && !*(_DWORD *)(a1 + 1400)
     && ObGetCurrentIrql() < 2u )
   {
-    v2 = KeAbPreAcquire(a1 + 1408, 0LL, 0LL);
+    v2 = KeAbPreAcquire(a1 + 1408, 0LL);
     v3 = v2;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 1408), 0LL) )
     {

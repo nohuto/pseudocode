@@ -12,7 +12,7 @@ __int64 __fastcall IopSetEnvironmentVariableHal(
         const wchar_t *a3,
         __int64 a4,
         __int64 a5,
-        unsigned int a6,
+        int a6,
         int a7)
 {
   return HalSetEnvironmentVariableEx(a3, a4, a5, a6, a7);

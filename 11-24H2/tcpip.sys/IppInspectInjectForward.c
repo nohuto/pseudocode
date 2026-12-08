@@ -30,50 +30,45 @@ void __fastcall IppInspectInjectForward(int a1, int a2, int a3, char a4, __int64
   int v11; // r13d
   unsigned __int16 *v12; // rsi
   PVOID v13; // rax
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 v17; // rdi
-  int v18; // eax
+  __int64 v14; // r8
+  __int64 v15; // rdi
+  int v16; // eax
   int ForwardInjectionParameters; // eax
-  __int64 v20; // rdx
-  __int64 v21; // r8
-  __int64 v22; // r9
   int PacketCount; // eax
-  PVOID v24; // r12
-  PVOID v25; // rsi
-  volatile signed __int64 *v26; // r14
-  __int64 v27; // r14
+  PVOID v19; // r12
+  PVOID v20; // rsi
+  volatile signed __int64 *v21; // r14
+  __int64 v22; // r14
   __int64 i; // rax
-  int v29; // eax
-  int v30; // eax
-  char v31; // cl
-  _DWORD *v32; // r8
-  PVOID v33; // rdx
-  __int64 v34; // rax
-  int v35; // edx
-  char *v36; // rdx
-  char *v37; // rdx
-  int v38; // [rsp+30h] [rbp-41h]
-  int v39; // [rsp+60h] [rbp-11h] BYREF
-  int v40; // [rsp+64h] [rbp-Dh] BYREF
+  int v24; // eax
+  int v25; // eax
+  char v26; // cl
+  _DWORD *v27; // r8
+  PVOID v28; // rdx
+  __int64 v29; // rax
+  int v30; // edx
+  char *v31; // rdx
+  char *v32; // rdx
+  int v33; // [rsp+30h] [rbp-41h]
+  int v34; // [rsp+60h] [rbp-11h] BYREF
+  int v35; // [rsp+64h] [rbp-Dh] BYREF
   PVOID P; // [rsp+68h] [rbp-9h] BYREF
-  PVOID v42; // [rsp+70h] [rbp-1h] BYREF
+  PVOID v37; // [rsp+70h] [rbp-1h] BYREF
   PVOID Context; // [rsp+78h] [rbp+7h] BYREF
-  __int64 v44; // [rsp+80h] [rbp+Fh] BYREF
-  PVOID v45[7]; // [rsp+88h] [rbp+17h] BYREF
+  __int64 v39; // [rsp+80h] [rbp+Fh] BYREF
+  PVOID v40[7]; // [rsp+88h] [rbp+17h] BYREF
 
   v5 = a5;
   v6 = (__int64 *)&Ipv4Global;
-  v44 = 0LL;
+  v39 = 0LL;
   LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
-  v42 = 0LL;
-  v45[0] = 0LL;
+  v37 = 0LL;
+  v40[0] = 0LL;
   Context = 0LL;
   v10 = *((_QWORD *)qword_14022D8E8 + LockArray_high);
   P = 0LL;
-  v39 = 0;
-  v40 = 0;
+  v34 = 0;
+  v35 = 0;
   v11 = *(_DWORD *)(v10 + 21508);
   if ( a1 )
   {
@@ -93,137 +88,136 @@ void __fastcall IppInspectInjectForward(int a1, int a2, int a3, char a4, __int64
       0);
   }
   v13 = PplAllocateFromLookasideList((__int64)IppControlPool);
-  v17 = (__int64)v13;
+  v15 = (__int64)v13;
   if ( v13 )
   {
     memset(v13, 0, 0x150uLL);
-    *(_BYTE *)(v17 + 185) |= 1u;
+    *(_BYTE *)(v15 + 185) |= 1u;
     ForwardInjectionParameters = IppGetForwardInjectionParameters(
                                    (__int64)v6,
                                    *(_QWORD *)(a5 + 8),
                                    a2,
                                    a3,
                                    v11 != 0,
-                                   &v42,
-                                   v45,
+                                   &v37,
+                                   v40,
                                    &Context,
                                    &P,
-                                   &v39);
+                                   &v34);
     *(_DWORD *)(a5 + 140) = ForwardInjectionParameters;
     if ( ForwardInjectionParameters >= 0 )
     {
       *(_DWORD *)(a5 + 136) |= 0x1000000u;
-      *(_BYTE *)(v17 + 184) |= 0x40u;
-      v25 = Context;
-      v24 = v42;
-      *(_QWORD *)(v17 + 224) = Context;
-      *(_QWORD *)(v17 + 200) = v24;
-      *(_QWORD *)(v17 + 8) = a5;
-      v27 = *(_QWORD *)(a5 + 8);
-      LODWORD(v44) = v44 | 0x20;
-      for ( i = v27; i; *(_QWORD *)(a5 + 8) = i )
+      *(_BYTE *)(v15 + 184) |= 0x40u;
+      v20 = Context;
+      v19 = v37;
+      *(_QWORD *)(v15 + 224) = Context;
+      *(_QWORD *)(v15 + 200) = v19;
+      *(_QWORD *)(v15 + 8) = a5;
+      v22 = *(_QWORD *)(a5 + 8);
+      LODWORD(v39) = v39 | 0x20;
+      for ( i = v22; i; *(_QWORD *)(a5 + 8) = i )
       {
-        v29 = ((__int64 (__fastcall *)(__int64, __int64 *))v6[11])(v17, &v44);
-        *(_DWORD *)(a5 + 140) = v29;
-        if ( v29 < 0 )
+        v24 = ((__int64 (__fastcall *)(__int64, __int64 *))v6[11])(v15, &v39);
+        *(_DWORD *)(a5 + 140) = v24;
+        if ( v24 < 0 )
         {
-          *(_QWORD *)(a5 + 8) = v27;
+          *(_QWORD *)(a5 + 8) = v22;
           goto LABEL_11;
         }
         i = **(_QWORD **)(a5 + 8);
       }
-      *(_QWORD *)(a5 + 8) = v27;
-      v30 = ((__int64 (__fastcall *)(_QWORD))v6[22])(*(_QWORD *)(v17 + 248));
-      v31 = *(_BYTE *)(v17 + 185);
-      *(_BYTE *)(v17 + 184) |= 0x80u;
-      v26 = (volatile signed __int64 *)P;
-      v32 = P;
-      v33 = v45[0];
-      *(_DWORD *)(v17 + 256) = v30;
-      *(_QWORD *)(v17 + 216) = v32;
-      *(_BYTE *)(v17 + 185) = (a4 != 0 ? 0 : 0x20) | v31 & 0xDF;
-      if ( IppForwardPacketsPostInspection((__int64)v6, (__int64)v33, v32, v17, &v39, &v40) )
+      *(_QWORD *)(a5 + 8) = v22;
+      v25 = ((__int64 (__fastcall *)(_QWORD))v6[22])(*(_QWORD *)(v15 + 248));
+      v26 = *(_BYTE *)(v15 + 185);
+      *(_BYTE *)(v15 + 184) |= 0x80u;
+      v21 = (volatile signed __int64 *)P;
+      v27 = P;
+      v28 = v40[0];
+      *(_DWORD *)(v15 + 256) = v25;
+      *(_QWORD *)(v15 + 216) = v27;
+      *(_BYTE *)(v15 + 185) = (a4 != 0 ? 0 : 0x20) | v26 & 0xDF;
+      if ( IppForwardPacketsPostInspection((int *)v6, (__int64)v28, v27, v15, &v34, &v35) )
       {
         if ( v11 )
         {
-          LODWORD(v34) = HIDWORD(KeGetPcr()[1].LockArray);
+          LODWORD(v29) = HIDWORD(KeGetPcr()[1].LockArray);
           if ( v6 == (__int64 *)&Ipv4Global )
           {
-            v36 = (char *)ForwardInjectionPerProcessorState + 88;
+            v31 = (char *)ForwardInjectionPerProcessorState + 88;
           }
           else
           {
-            v36 = (char *)ForwardInjectionPerProcessorState + 104;
+            v31 = (char *)ForwardInjectionPerProcessorState + 104;
           }
-          v24 = v42;
-          v37 = &v36[112 * v34];
-          **(_QWORD **)v37 = v17;
-          *(_QWORD *)v37 = v17;
+          v19 = v37;
+          v32 = &v31[112 * v29];
+          **(_QWORD **)v32 = v15;
+          *(_QWORD *)v32 = v15;
         }
         else
         {
-          IppFragmentPackets((__int64)v6, (_QWORD *)v17);
+          IppFragmentPackets((__int64)v6, (_QWORD *)v15);
         }
-        v26 = 0LL;
-        v25 = 0LL;
+        v21 = 0LL;
+        v20 = 0LL;
         v5 = 0LL;
-        v17 = 0LL;
+        v15 = 0LL;
       }
       else
       {
-        v35 = v39;
-        v38 = v40;
+        v30 = v34;
+        v33 = v35;
         *(_DWORD *)(a5 + 140) = -1073741670;
-        IppDiscardReceivedPackets((__int64)v6, v35, 0LL, (__int64)v25, a5, 3, v38);
+        IppDiscardReceivedPackets((__int64)v6, v30, 0LL, (__int64)v20, a5, 3, v33);
       }
     }
     else
     {
-      PacketCount = IppGetPacketCount(a5, v20, v21, v22);
-      IppLogPacketDiscard(*v12, 256, 0LL, 0LL, v39, PacketCount, 1, a5, 0LL, 3, -536854225);
-      v24 = v42;
-      v25 = Context;
+      PacketCount = IppGetPacketCount(a5);
+      IppLogPacketDiscard(*v12, 256, 0LL, 0LL, v34, PacketCount, 1, a5, 0LL, 3, -536854225);
+      v19 = v37;
+      v20 = Context;
 LABEL_11:
-      v26 = (volatile signed __int64 *)P;
+      v21 = (volatile signed __int64 *)P;
     }
-    if ( v26 )
+    if ( v21 )
     {
-      IppDereferenceNeighbor(v26);
+      IppDereferenceNeighbor(v21);
     }
-    if ( v25 )
+    if ( v20 )
     {
-      IppDereferenceSubInterface(v25);
+      IppDereferenceSubInterface(v20);
     }
-    if ( v45[0] )
+    if ( v40[0] )
     {
-      IppDereferenceInterface(v45[0]);
+      IppDereferenceInterface(v40[0]);
     }
-    if ( v24 )
+    if ( v19 )
     {
-      IppDereferenceCompartment(v24);
+      IppDereferenceCompartment(v19);
     }
   }
   else
   {
-    LOBYTE(v14) = unk_1402339C3;
     if ( unk_1402339C3 < 0 )
     {
       McTemplateK0z_EtwWriteTransfer(
         MICROSOFT_TCPIP_PROVIDER_Context,
         &TCPIP_MEMORY_FAILURES,
-        v15,
+        v14,
         L"inspect inject control (IPNG)");
     }
     *(_DWORD *)(a5 + 140) = -1073741670;
-    v18 = IppGetPacketCount(a5, v14, v15, v16);
-    IppLogPacketDiscard(*v12, 256, 0LL, 0LL, 264, v18, 1, a5, 0LL, 3, -536854226);
+    v16 = IppGetPacketCount(a5);
+    IppLogPacketDiscard(*v12, 256, 0LL, 0LL, 264, v16, 1, a5, 0LL, 3, -536854226);
   }
   if ( v5 )
   {
     NetioDereferenceNetBufferList(v5, 0LL);
   }
-  if ( v17 )
+  if ( v15 )
   {
-    PplFreeToLookasideList((__int64)IppControlPool, (void *)v17);
+    PplFreeToLookasideList((__int64)IppControlPool, (void *)v15);
   }
 }

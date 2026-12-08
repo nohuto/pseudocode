@@ -26,14 +26,13 @@ __int64 __fastcall MicrocodeUpdate(_DWORD *a1, unsigned __int64 a2, int a3)
   int v19; // r9d
   unsigned __int64 v20; // rax
   unsigned __int64 v21; // rbx
-  __int64 v22; // r8
-  unsigned int v23; // r9d
-  unsigned int v29[8]; // [rsp+20h] [rbp-20h] BYREF
-  _DWORD *v30; // [rsp+88h] [rbp+48h] BYREF
+  unsigned int v22; // r9d
+  unsigned int v28[8]; // [rsp+20h] [rbp-20h] BYREF
+  _DWORD *v29; // [rsp+88h] [rbp+48h] BYREF
 
-  *(_QWORD *)v29 = 0LL;
+  *(_QWORD *)v28 = 0LL;
   v4 = 0LL;
-  v30 = 0LL;
+  v29 = 0LL;
   _RAX = 1LL;
   __asm { cpuid }
   v12 = _RAX;
@@ -59,10 +58,10 @@ LABEL_8:
       v18 = 0;
       goto LABEL_14;
     }
-    if ( (int)AMDMicrocodeGetRecordData(a1, a2, v29, &v30) >= 0 )
+    if ( (int)AMDMicrocodeGetRecordData(a1, a2, v28, &v29) >= 0 )
     {
-      v4 = v30;
-      v18 = v30[1];
+      v4 = v29;
+      v18 = v29[1];
 LABEL_14:
       if ( (int)MicrocodePrePatchCheckAndLogging(v17, v18) < 0 )
       {
@@ -92,12 +91,12 @@ LABEL_26:
   v21 = __readmsr(0x8Bu) >> 32;
   if ( a1 )
   {
-    if ( (int)IntelMicrocodeGetRecordData((__int64)a1, a2, v29, &v30) < 0 )
+    if ( (int)IntelMicrocodeGetRecordData((__int64)a1, a2, v28, &v29) < 0 )
     {
       goto LABEL_26;
     }
-    v4 = v30;
-    result = IntelMicrocodeChecksumValidate(v30, v29[0], v22, (unsigned int)v30[1]);
+    v4 = v29;
+    result = IntelMicrocodeChecksumValidate(v29, v28[0]);
     if ( (int)result < 0 )
     {
       HIDWORD(qword_140EF7F20) = 8;
@@ -106,9 +105,9 @@ LABEL_26:
   }
   else
   {
-    v23 = 0;
+    v22 = 0;
   }
-  if ( (int)MicrocodePrePatchCheckAndLogging(v21, v23) < 0 )
+  if ( (int)MicrocodePrePatchCheckAndLogging(v21, v22) < 0 )
   {
     return 3221225659LL;
   }

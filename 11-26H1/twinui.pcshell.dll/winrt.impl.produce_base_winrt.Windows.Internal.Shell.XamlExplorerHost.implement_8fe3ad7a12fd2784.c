@@ -21,7 +21,7 @@ __int64 __fastcall winrt::impl::produce_base<winrt::Windows::Internal::Shell::Xa
   {
     v1 = 16LL;
   }
-  v2 = std::_Atomic_storage<unsigned __int64,8>::load(v1, 0LL, v1);
+  v2 = std::_Atomic_storage<unsigned __int64,8>::load(v1, 0LL);
   while ( v2 >= 0 )
   {
     v4 = v2 + 1;

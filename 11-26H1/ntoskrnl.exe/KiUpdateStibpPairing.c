@@ -31,115 +31,113 @@
  *     KiFlushCurrentRsb
  */
 
-__int64 __fastcall KiUpdateStibpPairing(__int64 Process, __int64 a2)
+__int64 __fastcall KiUpdateStibpPairing(_KPROCESS *Process)
 {
   struct _KPRCB *CurrentPrcb; // rbx
-  int v3; // r12d
-  int v4; // r14d
-  int v5; // eax
-  int v6; // r13d
-  __int64 v7; // rsi
+  int v2; // r12d
+  int v3; // r14d
+  int v4; // eax
+  int v5; // r13d
+  __int64 v6; // rsi
   _KPRCB *PairPrcb; // rbp
-  int v9; // r15d
-  int v10; // edi
-  _KPRCB_BPB_STATE v11; // ax
+  int v8; // r15d
+  int v9; // edi
+  _KPRCB_BPB_STATE v10; // ax
   signed __int16 PairRegister; // r9
-  bool v13; // zf
-  signed __int16 v14; // ax
+  bool v12; // zf
+  signed __int16 v13; // ax
   __int64 TrappedSecurityDomain; // rax
-  _KPRCB *v16; // r8
-  int v17; // edx
-  signed __int16 v18; // ax
-  signed __int16 v19; // dx
-  __int16 v20; // ax
-  signed __int16 v21; // cx
-  unsigned int v22; // r8d
+  _KPRCB *v15; // r8
+  int v16; // edx
+  signed __int16 v17; // ax
+  signed __int16 v18; // dx
+  __int16 v19; // ax
+  signed __int16 v20; // cx
+  unsigned int v21; // r8d
   unsigned __int16 BpbKernelSpecCtrl; // dx
-  signed __int16 v25; // ax
-  signed __int16 v26; // tt
-  signed __int16 v27; // ax
-  signed __int16 v28; // tt
+  signed __int16 v24; // ax
+  signed __int16 v25; // tt
+  signed __int16 v26; // ax
+  signed __int16 v27; // tt
 
   CurrentPrcb = KeGetCurrentPrcb();
-  v3 = 0;
+  v2 = 0;
   if ( Process )
   {
-    v4 = 1;
+    v3 = 1;
   }
   else
   {
-    v4 = 0;
-    Process = (__int64)KeGetCurrentThread()->Process;
+    v3 = 0;
+    Process = KeGetCurrentThread()->Process;
   }
-  v5 = *(_DWORD *)(Process + 1532);
-  v6 = 0;
-  v7 = *(_QWORD *)(Process + 1888);
+  v4 = HIDWORD(Process[3].ActiveGroupsMask.Masks[1]);
+  v5 = 0;
+  v6 = *(_QWORD *)&Process[4].ProcessLock;
   PairPrcb = CurrentPrcb->PairPrcb;
-  v9 = v5 & 0x800000;
-  v10 = v5 & 0xC00000;
-  if ( v4 )
+  v8 = v4 & 0x800000;
+  v9 = v4 & 0xC00000;
+  if ( v3 )
   {
-    if ( (v5 & 0x400000) != 0 && CurrentPrcb->TrappedSecurityDomain )
+    if ( (v4 & 0x400000) != 0 && CurrentPrcb->TrappedSecurityDomain )
     {
       __writemsr(0x49u, 1uLL);
       if ( (KiSpeculationFeatures & 8) == 0 )
       {
-        KiFlushCurrentRsb(73LL, 0LL);
+        KiFlushCurrentRsb();
         CurrentPrcb->BpbState.AllFlags &= ~0x20u;
         CurrentPrcb->BpbTrappedBpbState.AllFlags &= ~0x40u;
       }
       CurrentPrcb->BpbState.AllFlags &= ~4u;
       _InterlockedOr16(&PairPrcb->PairRegister, 0x20u);
-      CurrentPrcb->TrappedSecurityDomain = v7;
+      CurrentPrcb->TrappedSecurityDomain = v6;
       CurrentPrcb->BpbRetpolineState.AllFlags |= 2u;
-      v3 = 1;
+      v2 = 1;
       CurrentPrcb->BpbTrappedBpbState.AllFlags &= ~0x10u;
-      v6 = 1;
+      v5 = 1;
     }
   }
   else
   {
-    if ( v7 != CurrentPrcb->TrappedSecurityDomain )
+    if ( v6 != CurrentPrcb->TrappedSecurityDomain )
     {
       _InterlockedOr16(&PairPrcb->PairRegister, 0x20u);
-      CurrentPrcb->TrappedSecurityDomain = v7;
-      v3 = 1;
+      CurrentPrcb->TrappedSecurityDomain = v6;
+      v2 = 1;
       CurrentPrcb->BpbState.AllFlags |= 4u;
       if ( (KiSpeculationFeatures & 8) == 0 )
       {
         CurrentPrcb->BpbState.AllFlags |= 0x20u;
       }
     }
-    v11.0 = ($D0BDAFF3B03FD62472FDEF8CE1200EC8)CurrentPrcb->BpbState;
-    if ( (*(_BYTE *)&v11.0 & 4) != 0 )
+    v10.0 = ($D0BDAFF3B03FD62472FDEF8CE1200EC8)CurrentPrcb->BpbState;
+    if ( (*(_BYTE *)&v10.0 & 4) != 0 )
     {
-      a2 = 0LL;
-      Process = 73LL;
       __writemsr(0x49u, 1uLL);
       CurrentPrcb->BpbState.AllFlags &= ~4u;
-      v11.0 = ($D0BDAFF3B03FD62472FDEF8CE1200EC8)CurrentPrcb->BpbState;
+      v10.0 = ($D0BDAFF3B03FD62472FDEF8CE1200EC8)CurrentPrcb->BpbState;
     }
-    if ( (*(_BYTE *)&v11.0 & 0x20) != 0 )
+    if ( (*(_BYTE *)&v10.0 & 0x20) != 0 )
     {
-      KiFlushCurrentRsb(Process, a2);
+      KiFlushCurrentRsb();
       CurrentPrcb->BpbState.AllFlags &= ~0x20u;
     }
   }
-  if ( v10 == 0x400000 )
+  if ( v9 == 0x400000 )
   {
     _m_prefetchw(&CurrentPrcb->PrcbPad12a[2]);
     PairRegister = CurrentPrcb->PairRegister;
     do
     {
-      v14 = _InterlockedCompareExchange16(&CurrentPrcb->PairRegister, PairRegister & 0xFEFD, PairRegister);
-      v13 = PairRegister == v14;
-      PairRegister = v14;
+      v13 = _InterlockedCompareExchange16(&CurrentPrcb->PairRegister, PairRegister & 0xFEFD, PairRegister);
+      v12 = PairRegister == v13;
+      PairRegister = v13;
     }
-    while ( !v13 );
+    while ( !v12 );
   }
   else
   {
-    if ( v9 )
+    if ( v8 )
     {
       PairRegister = CurrentPrcb->PairRegister;
     }
@@ -147,12 +145,12 @@ __int64 __fastcall KiUpdateStibpPairing(__int64 Process, __int64 a2)
     {
       do
       {
-        v27 = CurrentPrcb->PairRegister;
-        PairRegister = v27 & 0xFEFD | 2;
+        v26 = CurrentPrcb->PairRegister;
+        PairRegister = v26 & 0xFEFD | 2;
       }
-      while ( v27 != _InterlockedCompareExchange16(&CurrentPrcb->PairRegister, PairRegister, v27) );
+      while ( v26 != _InterlockedCompareExchange16(&CurrentPrcb->PairRegister, PairRegister, v26) );
     }
-    v7 = 2LL;
+    v6 = 2LL;
   }
   TrappedSecurityDomain = PairPrcb->TrappedSecurityDomain;
   if ( !TrappedSecurityDomain && (PairRegister & 0x10) != 0 )
@@ -160,30 +158,30 @@ __int64 __fastcall KiUpdateStibpPairing(__int64 Process, __int64 a2)
     TrappedSecurityDomain = 1LL;
     _InterlockedOr16(&CurrentPrcb->PairRegister, 2u);
   }
-  if ( v7 == TrappedSecurityDomain || (PairRegister & 8) != 0 )
+  if ( v6 == TrappedSecurityDomain || (PairRegister & 8) != 0 )
   {
     do
     {
-      v19 = PairPrcb->PairRegister;
-      v20 = 17;
-      if ( !v7 )
+      v18 = PairPrcb->PairRegister;
+      v19 = 17;
+      if ( !v6 )
       {
-        v20 = 1;
+        v19 = 1;
       }
       if ( (PairRegister & 1) == 0 )
       {
-        v20 = 19;
-        if ( !v7 )
+        v19 = 19;
+        if ( !v6 )
         {
-          v20 = 3;
+          v19 = 3;
         }
       }
-      v21 = v20 | v19 & 0xFFEF;
+      v20 = v19 | v18 & 0xFFEF;
     }
-    while ( !(v20 & 0x100 | v19 & 0x100)
-         && v21 != v19
-         && v19 != _InterlockedCompareExchange16(&PairPrcb->PairRegister, v21, v19) );
-    if ( (v19 & 0x100) == 0 )
+    while ( !(v19 & 0x100 | v18 & 0x100)
+         && v20 != v18
+         && v18 != _InterlockedCompareExchange16(&PairPrcb->PairRegister, v20, v18) );
+    if ( (v18 & 0x100) == 0 )
     {
       TrappedSecurityDomain = PairPrcb->TrappedSecurityDomain;
       if ( TrappedSecurityDomain || (PairRegister & 0x10) == 0 )
@@ -195,16 +193,16 @@ __int64 __fastcall KiUpdateStibpPairing(__int64 Process, __int64 a2)
     TrappedSecurityDomain = 1LL;
   }
 LABEL_19:
-  if ( TrappedSecurityDomain != v7 && (PairRegister & 8) == 0 || v9 || TrappedSecurityDomain == 1 )
+  if ( TrappedSecurityDomain != v6 && (PairRegister & 8) == 0 || v8 || TrappedSecurityDomain == 1 )
   {
-    v16 = PairPrcb;
-    v17 = 0;
+    v15 = PairPrcb;
+    v16 = 0;
     do
     {
-      v18 = PairPrcb->PairRegister;
+      v17 = PairPrcb->PairRegister;
     }
-    while ( (((unsigned __int8)v18 | (unsigned __int8)PairRegister) & 1) != 0
-         && v18 != _InterlockedCompareExchange16(&PairPrcb->PairRegister, v18 & 0xFFEC | 2, v18) );
+    while ( (((unsigned __int8)v17 | (unsigned __int8)PairRegister) & 1) != 0
+         && v17 != _InterlockedCompareExchange16(&PairPrcb->PairRegister, v17 & 0xFFEC | 2, v17) );
     CurrentPrcb->BpbUserSpecCtrl |= 2u;
     if ( (KiSpeculationFeatures & 0x20000000000LL) != 0 )
     {
@@ -218,33 +216,33 @@ LABEL_19:
     {
       CurrentPrcb->BpbKernelSpecCtrl &= ~2u;
     }
-    v17 = 1;
-    v16 = PairPrcb;
+    v16 = 1;
+    v15 = PairPrcb;
   }
-  if ( v3 )
+  if ( v2 )
   {
     do
     {
-      v28 = PairPrcb->PairRegister;
+      v27 = PairPrcb->PairRegister;
     }
-    while ( v28 != _InterlockedCompareExchange16(&v16->PairRegister, v28 & 0xFFDD | 2, v28) );
+    while ( v27 != _InterlockedCompareExchange16(&v15->PairRegister, v27 & 0xFFDD | 2, v27) );
   }
-  v22 = 0;
-  if ( !v17 )
+  v21 = 0;
+  if ( !v16 )
   {
-    if ( v9 )
+    if ( v8 )
     {
       _m_prefetchw(&CurrentPrcb->PrcbPad12a[2]);
-      v25 = CurrentPrcb->PairRegister;
+      v24 = CurrentPrcb->PairRegister;
       do
       {
-        v26 = v25;
-        v25 = _InterlockedCompareExchange16(&CurrentPrcb->PairRegister, v25 | 0x100, v25);
+        v25 = v24;
+        v24 = _InterlockedCompareExchange16(&CurrentPrcb->PairRegister, v24 | 0x100, v24);
       }
-      while ( v26 != v25 );
-      if ( (v25 & 1) != 0 && v4 )
+      while ( v25 != v24 );
+      if ( (v24 & 1) != 0 && v3 )
       {
-        v22 = 1;
+        v21 = 1;
       }
     }
   }
@@ -253,7 +251,7 @@ LABEL_19:
   {
     BpbKernelSpecCtrl = CurrentPrcb->BpbRetpolineExitSpecCtrl;
   }
-  if ( !v7 )
+  if ( !v6 )
   {
     if ( (PairRegister & 0x10) == 0 )
     {
@@ -284,10 +282,10 @@ LABEL_74:
     }
   }
 LABEL_53:
-  if ( v6 )
+  if ( v5 )
   {
     CurrentPrcb->BpbTrappedRetpolineExitSpecCtrl = BpbKernelSpecCtrl;
     CurrentPrcb->BpbTrappedBpbState.AllFlags &= ~0x10u;
   }
-  return v22;
+  return v21;
 }

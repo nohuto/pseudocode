@@ -59,7 +59,7 @@ void __fastcall TppCallbackEpilog(unsigned int *a1)
   _DWORD WorkerFactoryInformation[2]; // [rsp+28h] [rbp-81h] BYREF
   EXCEPTION_RECORD ExceptionRecord; // [rsp+30h] [rbp-79h] BYREF
 
-  TppCallbackCheckThreadAfterCallback((char *)a1);
+  TppCallbackCheckThreadAfterCallback((__int64)a1);
   while ( 1 )
   {
     while ( 1 )

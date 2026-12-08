@@ -20,7 +20,7 @@ __int64 __fastcall MiFillGapPtes(__int64 a1, unsigned __int64 *a2, int a3)
   int v10; // ecx
   ULONG_PTR ContainingPageTable; // rax
   __int64 v12; // r11
-  unsigned __int64 v13; // [rsp+30h] [rbp+8h] BYREF
+  unsigned __int64 v13; // [rsp+30h] [rbp+8h]
 
   v3 = 0;
   v4 = *(_QWORD *)(a1 + 184);
@@ -49,13 +49,13 @@ __int64 __fastcall MiFillGapPtes(__int64 a1, unsigned __int64 *a2, int a3)
     v10 = 0;
     if ( (unsigned __int64)a2 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)a2 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v10 = MiSanitizeShadowPxe(0LL, (__int64)&v13);
+      v10 = MiSanitizeShadowPxe();
       ValidPte = v13;
     }
     *a2 = ValidPte;
     if ( v10 )
     {
-      MiWritePteShadow((__int64)a2, ValidPte);
+      MiWritePteShadow((__int64)a2);
     }
     ContainingPageTable = MiGetContainingPageTable((ULONG_PTR)a2);
     MiIncreaseUsedPtesInPfn(48 * ContainingPageTable - 0x220000000000LL, 1);

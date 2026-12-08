@@ -113,7 +113,7 @@ void __fastcall MiRemoveFromSystemSpace(ULONG_PTR BugCheckParameter1, int a2)
   {
 LABEL_2:
     --CurrentThread->SpecialApcDisable;
-    v6 = KeAbPreAcquire((__int64)&qword_140E361C0, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&qword_140E361C0, 0LL);
     v7 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E361C0, 0LL);
     v8 = v6;
     if ( v7 )
@@ -155,7 +155,7 @@ LABEL_2:
     v15 = **((_QWORD **)v10 + 6);
     v16 = KeGetCurrentThread();
     --v16->SpecialApcDisable;
-    v17 = KeAbPreAcquire(v15 + 104, 0LL, 0LL);
+    v17 = KeAbPreAcquire(v15 + 104, 0LL);
     v19 = v17;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v15 + 104), 0LL) )
     {

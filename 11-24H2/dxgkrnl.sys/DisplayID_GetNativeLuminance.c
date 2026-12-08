@@ -38,7 +38,7 @@ __int64 __fastcall DisplayID_GetNativeLuminance(
               return 3223126019LL;
             }
             v13 = 0LL;
-            if ( (int)DisplayID_GetBlock((__int64)a1, (unsigned __int8 *)0x21, &v13) < 0 )
+            if ( (int)DisplayID_GetBlock((__int64 *)a1, 33, &v13) < 0 )
             {
               return 3221226021LL;
             }

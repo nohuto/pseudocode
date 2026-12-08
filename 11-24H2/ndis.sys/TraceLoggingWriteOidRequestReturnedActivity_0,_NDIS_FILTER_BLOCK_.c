@@ -10,46 +10,46 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall TraceLoggingWriteOidRequestReturnedActivity<0,_NDIS_FILTER_BLOCK>(__int64 a1, __int64 a2)
+void TraceLoggingWriteOidRequestReturnedActivity<0,_NDIS_FILTER_BLOCK>()
 {
-  __int64 v2; // r8
-  __int64 v3; // r9
-  const struct _NDIS_OID_REQUEST *v4; // rcx
-  const struct _NDIS_OID_REQUEST *v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  __int64 v8; // rcx
+  __int64 v0; // r8
+  __int64 v1; // r9
+  const struct _NDIS_OID_REQUEST *v2; // rcx
+  const struct _NDIS_OID_REQUEST *v3; // rcx
+  __int64 v4; // r8
+  __int64 v5; // r9
+  __int64 v6; // rcx
   int RequestVPortID; // [rsp+60h] [rbp-20h] BYREF
   int RequestSwitchID; // [rsp+64h] [rbp-1Ch] BYREF
-  int v11; // [rsp+68h] [rbp-18h] BYREF
-  int v12; // [rsp+6Ch] [rbp-14h] BYREF
-  unsigned __int16 *v13; // [rsp+70h] [rbp-10h] BYREF
-  __int64 v14; // [rsp+78h] [rbp-8h] BYREF
-  int v15; // [rsp+A0h] [rbp+20h] BYREF
+  int v9; // [rsp+68h] [rbp-18h] BYREF
+  int v10; // [rsp+6Ch] [rbp-14h] BYREF
+  unsigned __int16 *v11; // [rsp+70h] [rbp-10h] BYREF
+  __int64 v12; // [rsp+78h] [rbp-8h] BYREF
+  int v13; // [rsp+A0h] [rbp+20h] BYREF
   int RequestFlags; // [rsp+A8h] [rbp+28h] BYREF
 
-  if ( (unsigned int)dword_14011F7B0 > 4 && tlgKeywordOn((__int64)&dword_14011F7B0, 1024LL, a2, a1) )
+  if ( (unsigned int)dword_14011F7B0 > 4 && tlgKeywordOn((__int64)&dword_14011F7B0, 1024LL) )
   {
-    v13 = *(unsigned __int16 **)(v3 + 48);
-    v15 = *(_DWORD *)(v2 + 88);
-    RequestFlags = GetRequestFlags((const struct _NDIS_OID_REQUEST *)v2);
-    RequestVPortID = GetRequestVPortID(v4);
-    RequestSwitchID = GetRequestSwitchID(v5);
-    v11 = *(_DWORD *)(v6 + 32);
-    v12 = *(_DWORD *)(v6 + 4);
-    v14 = *(_QWORD *)(v7 + 32) + 4008LL;
+    v11 = *(unsigned __int16 **)(v1 + 48);
+    v13 = *(_DWORD *)(v0 + 88);
+    RequestFlags = GetRequestFlags((const struct _NDIS_OID_REQUEST *)v0);
+    RequestVPortID = GetRequestVPortID(v2);
+    RequestSwitchID = GetRequestSwitchID(v3);
+    v9 = *(_DWORD *)(v4 + 32);
+    v10 = *(_DWORD *)(v4 + 4);
+    v12 = *(_QWORD *)(v5 + 32) + 4008LL;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapBuffer<_UNICODE_STRING>>(
-      v8,
+      v6,
       byte_140107EC5,
-      (const GUID *)(v6 + 168),
-      v7,
-      &v14,
-      (__int64)&v12,
-      (__int64)&v11,
+      (const GUID *)(v4 + 168),
+      v5,
+      &v12,
+      (__int64)&v10,
+      (__int64)&v9,
       (__int64)&RequestSwitchID,
       (__int64)&RequestVPortID,
       (__int64)&RequestFlags,
-      (__int64)&v15,
-      &v13);
+      (__int64)&v13,
+      &v11);
   }
 }

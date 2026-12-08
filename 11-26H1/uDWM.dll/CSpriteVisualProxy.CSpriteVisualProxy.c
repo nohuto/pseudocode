@@ -10,37 +10,34 @@
  */
 
 // Hidden C++ exception states: #wind=3
-CSpriteVisualProxy *__fastcall CSpriteVisualProxy::CSpriteVisualProxy(
-        CSpriteVisualProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+CSpriteVisualProxy *__fastcall CSpriteVisualProxy::CSpriteVisualProxy(CSpriteVisualProxy *this, struct IDwmChannel *a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // rax
-  __int64 (__fastcall *v7)(__int64, GUID *, __int64); // r9
-  __int64 v8; // r10
-  int v9; // eax
-  int v11; // [rsp+20h] [rbp-8h]
+  __int64 v3; // rdx
+  __int64 v4; // r8
+  __int64 v5; // rax
+  __int64 (__fastcall *v6)(__int64, GUID *, __int64); // r9
+  __int64 v7; // r10
+  int v8; // eax
+  int v10; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  CVisualProxy::CVisualProxy((unsigned int *)this, (__int64)a2, a3, 19LL);
+  CVisualProxy::CVisualProxy((unsigned int *)this);
   *(_QWORD *)this = &CSpriteVisualProxy::`vftable';
   *((_QWORD *)this + 5) = 0LL;
-  v6 = winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>(
+  v5 = winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>(
          (__int64)this + 40,
+         v3,
          v4,
-         v5,
          ***((_QWORD ***)this + 4));
-  v9 = v7(v8, &GUID_08e05581_1ad1_4f97_9757_402d76e4233b, v6);
-  if ( v9 < 0 )
+  v8 = v6(v7, &GUID_08e05581_1ad1_4f97_9757_402d76e4233b, v5);
+  if ( v8 < 0 )
   {
     wil::details::in1diag3::_FailFast_Hr(
       retaddr,
       13LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\spritevisualproxy.cpp",
-      (const char *)(unsigned int)v9,
-      v11);
+      (const char *)(unsigned int)v8,
+      v10);
   }
   return this;
 }

@@ -17,80 +17,80 @@
  *     RtlInitUnicodeString
  */
 
-char __fastcall IopErrorLogThread(__int64 a1, __int64 a2)
+char IopErrorLogThread()
 {
   __int64 Entry; // rax
-  __int64 v3; // rbx
-  __int64 v4; // r12
-  int v5; // r13d
+  __int64 v1; // rbx
+  __int64 v2; // r12
+  int v3; // r13d
   unsigned __int16 Length; // si
   wchar_t *Buffer; // rdi
-  wchar_t *v8; // rcx
-  __int16 v9; // ax
-  const WCHAR *v10; // rdx
-  UNICODE_STRING *v11; // r14
-  volatile signed __int64 *v12; // rcx
-  char v13; // r15
-  wchar_t *v14; // rdx
-  unsigned __int64 v15; // rax
-  __int64 v16; // r8
-  wchar_t *v17; // rcx
-  wchar_t *v18; // rcx
-  wchar_t *v19; // rdx
-  unsigned __int64 v20; // rax
-  __int64 v21; // r8
-  void *v22; // rcx
-  int v23; // eax
+  wchar_t *v6; // rcx
+  __int16 v7; // ax
+  const WCHAR *v8; // rdx
+  UNICODE_STRING *v9; // r14
+  volatile signed __int64 *v10; // rcx
+  char v11; // r15
+  wchar_t *v12; // rdx
+  unsigned __int64 v13; // rax
+  __int64 v14; // r8
+  wchar_t *v15; // rcx
+  wchar_t *v16; // rcx
+  wchar_t *v17; // rdx
+  unsigned __int64 v18; // rax
+  __int64 v19; // r8
+  void *v20; // rcx
+  int v21; // eax
   UNICODE_STRING *Pool2; // rax
-  __int16 v25; // ax
+  __int16 v23; // ax
   SIZE_T NumberOfBytes; // [rsp+40h] [rbp-C0h] BYREF
   UNICODE_STRING DestinationString; // [rsp+48h] [rbp-B8h] BYREF
-  int v29; // [rsp+58h] [rbp-A8h]
-  __int64 v30; // [rsp+60h] [rbp-A0h]
-  UNICODE_STRING v31; // [rsp+68h] [rbp-98h] BYREF
-  UNICODE_STRING v32; // [rsp+80h] [rbp-80h] BYREF
+  int v27; // [rsp+58h] [rbp-A8h]
+  __int64 v28; // [rsp+60h] [rbp-A0h]
+  UNICODE_STRING v29; // [rsp+68h] [rbp-98h] BYREF
+  UNICODE_STRING v30; // [rsp+80h] [rbp-80h] BYREF
   _BYTE P[272]; // [rsp+190h] [rbp+90h] BYREF
   wchar_t Str1[256]; // [rsp+2A0h] [rbp+1A0h] BYREF
-  _WORD v35[256]; // [rsp+4A0h] [rbp+3A0h] BYREF
+  _WORD v33[256]; // [rsp+4A0h] [rbp+3A0h] BYREF
 
   LODWORD(NumberOfBytes) = 0;
   DestinationString = 0LL;
-  v29 = 0;
-  v31 = 0LL;
-  v30 = 0LL;
-  LOBYTE(Entry) = IopErrorLogConnectSession(a1, a2);
+  v27 = 0;
+  v29 = 0LL;
+  v28 = 0LL;
+  LOBYTE(Entry) = IopErrorLogConnectSession();
   if ( (_BYTE)Entry )
   {
     while ( 1 )
     {
       LODWORD(NumberOfBytes) = 0;
       Entry = IopErrorLogGetEntry();
-      v3 = Entry;
+      v1 = Entry;
       if ( !Entry )
       {
         return Entry;
       }
-      v4 = *(_QWORD *)(Entry + 24);
-      v5 = *(unsigned __int16 *)(Entry - 6);
-      if ( !v4 )
+      v2 = *(_QWORD *)(Entry + 24);
+      v3 = *(unsigned __int16 *)(Entry - 6);
+      if ( !v2 )
       {
         break;
       }
       RtlInitUnicodeString(&DestinationString, 0LL);
-      if ( *(_QWORD *)(v4 + 64) )
+      if ( *(_QWORD *)(v2 + 64) )
       {
-        DestinationString = *(UNICODE_STRING *)(v4 + 56);
+        DestinationString = *(UNICODE_STRING *)(v2 + 56);
       }
       Length = DestinationString.Length;
       if ( !DestinationString.Length )
       {
         LODWORD(NumberOfBytes) = 0;
-        if ( (int)ObQueryNameStringMode((volatile signed __int64 *)v4, (__int64)&v32, 0x110u, &NumberOfBytes, 0) >= 0
+        if ( (int)ObQueryNameStringMode((volatile signed __int64 *)v2, (__int64)&v30, 0x110u, &NumberOfBytes, 0) >= 0
           && (_DWORD)NumberOfBytes )
         {
-          Length = v32.Length;
-          Buffer = v32.Buffer;
-          DestinationString = v32;
+          Length = v30.Length;
+          Buffer = v30.Buffer;
+          DestinationString = v30;
 LABEL_16:
           if ( !Length )
           {
@@ -98,76 +98,76 @@ LABEL_16:
           }
           goto LABEL_8;
         }
-        v10 = &word_140B9AE10;
+        v8 = &word_140B9AE10;
 LABEL_15:
-        RtlInitUnicodeString(&DestinationString, v10);
+        RtlInitUnicodeString(&DestinationString, v8);
         Length = DestinationString.Length;
         Buffer = DestinationString.Buffer;
         goto LABEL_16;
       }
       Buffer = DestinationString.Buffer;
 LABEL_8:
-      v8 = &Buffer[((unsigned __int64)Length >> 1) - 1];
-      if ( *v8 == 92 )
+      v6 = &Buffer[((unsigned __int64)Length >> 1) - 1];
+      if ( *v6 == 92 )
       {
         goto LABEL_12;
       }
       do
       {
-        if ( v8 == Buffer )
+        if ( v6 == Buffer )
         {
           break;
         }
-        --v8;
+        --v6;
       }
-      while ( *v8 != 92 );
-      if ( *v8 == 92 )
+      while ( *v6 != 92 );
+      if ( *v6 == 92 )
       {
 LABEL_12:
-        ++v8;
+        ++v6;
       }
-      Buffer = v8;
-      v9 = LOWORD(DestinationString.Buffer) - (_WORD)v8;
-      DestinationString.Buffer = v8;
-      Length += v9;
+      Buffer = v6;
+      v7 = LOWORD(DestinationString.Buffer) - (_WORD)v6;
+      DestinationString.Buffer = v6;
+      Length += v7;
       DestinationString.Length = Length;
 LABEL_17:
       LODWORD(NumberOfBytes) = 0;
-      v11 = (UNICODE_STRING *)P;
-      v12 = *(volatile signed __int64 **)(v3 + 16);
-      v13 = 0;
-      if ( v12
-        && ((v23 = ObQueryNameStringMode(v12, (__int64)P, 0x110u, &NumberOfBytes, 0), v23 != -1073741820)
+      v9 = (UNICODE_STRING *)P;
+      v10 = *(volatile signed __int64 **)(v1 + 16);
+      v11 = 0;
+      if ( v10
+        && ((v21 = ObQueryNameStringMode(v10, (__int64)P, 0x110u, &NumberOfBytes, 0), v21 != -1073741820)
          || (Pool2 = (UNICODE_STRING *)ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)NumberOfBytes, '  oI'),
-             v13 = 0,
-             (v11 = Pool2) != 0LL)
-         && (v13 = 1,
-             v23 = ObQueryNameStringMode(
-                     *(volatile signed __int64 **)(v3 + 16),
+             v11 = 0,
+             (v9 = Pool2) != 0LL)
+         && (v11 = 1,
+             v21 = ObQueryNameStringMode(
+                     *(volatile signed __int64 **)(v1 + 16),
                      (__int64)Pool2,
                      NumberOfBytes,
                      &NumberOfBytes,
                      0),
-             v23 != -1073741820))
-        && v23 >= 0
+             v21 != -1073741820))
+        && v21 >= 0
         && (_DWORD)NumberOfBytes )
       {
-        v31 = *v11;
+        v29 = *v9;
       }
       else
       {
-        RtlInitUnicodeString(&v31, &word_140B9AE10);
+        RtlInitUnicodeString(&v29, &word_140B9AE10);
       }
       Str1[0] = 0;
-      v35[0] = 0;
+      v33[0] = 0;
       if ( Buffer )
       {
-        v14 = Str1;
-        v15 = (unsigned __int64)Length >> 1;
-        v16 = 256LL;
+        v12 = Str1;
+        v13 = (unsigned __int64)Length >> 1;
+        v14 = 256LL;
         do
         {
-          if ( !v15 )
+          if ( !v13 )
           {
             break;
           }
@@ -175,76 +175,76 @@ LABEL_17:
           {
             break;
           }
-          *v14++ = *Buffer++;
-          --v15;
-          --v16;
+          *v12++ = *Buffer++;
+          --v13;
+          --v14;
         }
-        while ( v16 );
-        v17 = v14 - 1;
-        if ( v16 )
+        while ( v14 );
+        v15 = v12 - 1;
+        if ( v14 )
         {
-          v17 = v14;
+          v15 = v12;
         }
-        *v17 = 0;
+        *v15 = 0;
       }
-      v18 = v31.Buffer;
-      if ( v31.Buffer )
+      v16 = v29.Buffer;
+      if ( v29.Buffer )
       {
-        v19 = v35;
-        v20 = (unsigned __int64)v31.Length >> 1;
-        v21 = 256LL;
+        v17 = v33;
+        v18 = (unsigned __int64)v29.Length >> 1;
+        v19 = 256LL;
         do
         {
-          if ( !v20 )
+          if ( !v18 )
           {
             break;
           }
-          if ( !*v18 )
+          if ( !*v16 )
           {
             break;
           }
-          *v19++ = *v18++;
-          --v20;
-          --v21;
+          *v17++ = *v16++;
+          --v18;
+          --v19;
         }
-        while ( v21 );
-        v18 = v19 - 1;
-        if ( v21 )
+        while ( v19 );
+        v16 = v17 - 1;
+        if ( v19 )
         {
-          v18 = v19;
+          v16 = v17;
         }
-        *v18 = 0;
+        *v16 = 0;
       }
-      if ( v13 == 1 )
+      if ( v11 == 1 )
       {
-        ExFreePoolWithTag(v11, 0);
+        ExFreePoolWithTag(v9, 0);
       }
-      if ( (unsigned int)(*(_DWORD *)(v3 + 52) - 1074004004) <= 1 && !wcsicmp(Str1, L"NTFS") )
+      if ( (unsigned int)(*(_DWORD *)(v1 + 52) - 1074004004) <= 1 && !wcsicmp(Str1, L"NTFS") )
       {
-        v30 = v3 + 120;
-        v25 = *(_WORD *)(v3 + 84);
-        *(_WORD *)(v3 + 42) -= v25;
-        LOWORD(v29) = v25;
+        v28 = v1 + 120;
+        v23 = *(_WORD *)(v1 + 84);
+        *(_WORD *)(v1 + 42) -= v23;
+        LOWORD(v27) = v23;
       }
-      if ( (int)EtwWriteErrorLogEntry((__int64)v18, v3 + 40, v5 - 48, v3 + 32, (__int64)Str1, (__int64)v35, v29, v30) < 0 )
+      if ( (int)EtwWriteErrorLogEntry((__int64)v16, v1 + 40, v3 - 48, v1 + 32, (__int64)Str1, (__int64)v33, v27, v28) < 0 )
       {
-        IopErrorLogRequeueEntry((_QWORD *)v3);
+        IopErrorLogRequeueEntry((_QWORD *)v1);
         LOBYTE(Entry) = IopErrorLogQueueRequest();
         return Entry;
       }
-      _InterlockedAdd(&IopErrorLogAllocation, -*(unsigned __int16 *)(v3 - 6));
-      v22 = *(void **)(v3 + 16);
-      if ( v22 )
+      _InterlockedAdd(&IopErrorLogAllocation, -*(unsigned __int16 *)(v1 - 6));
+      v20 = *(void **)(v1 + 16);
+      if ( v20 )
       {
-        ObfDereferenceObject(v22);
+        ObfDereferenceObject(v20);
       }
-      if ( v4 )
+      if ( v2 )
       {
-        ObfDereferenceObject(*(PVOID *)(v3 + 24));
+        ObfDereferenceObject(*(PVOID *)(v1 + 24));
       }
-      ExFreePoolWithTag((PVOID)(v3 - 8), 0);
+      ExFreePoolWithTag((PVOID)(v1 - 8), 0);
     }
-    v10 = L"Application Popup";
+    v8 = L"Application Popup";
     goto LABEL_15;
   }
   return Entry;

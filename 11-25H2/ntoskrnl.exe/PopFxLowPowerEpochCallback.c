@@ -32,7 +32,7 @@ __int64 __fastcall PopFxLowPowerEpochCallback(_QWORD *a1, char *a2, int a3)
     PopFxLowPowerEpoch = *a2;
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxPluginLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&PopFxPluginLock, 0, v6, (__int64)&PopFxPluginLock);

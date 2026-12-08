@@ -191,7 +191,7 @@ __int64 __fastcall VIDPN_MGR::SetTimingsFromVidPn(
   __int64 v104; // r8
   int MostImportantVidPnPathTargetsFromSource; // eax
   unsigned int v106; // r10d
-  char v107; // r12
+  unsigned __int8 v107; // r12
   struct DXGADAPTERALLOCATION *DisplayedPrimaryAllocation; // rax
   __int64 v109; // r8
   __int64 v110; // rdi

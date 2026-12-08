@@ -8,32 +8,30 @@
  *     WPP_RECORDER_AND_TRACE_SF_
  */
 
-bool __fastcall DesktopRecalc::BeginApplyWindowAction(DesktopRecalc *this, struct tagWND *a2, __int64 a3, __int64 a4)
+bool __fastcall DesktopRecalc::BeginApplyWindowAction(DesktopRecalc *this, struct tagWND *a2)
 {
   CRecalcProp *RecalcProperty; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  char v9; // bl
-  char v10; // di
+  __int64 v4; // rdx
+  char v5; // bl
+  char v6; // di
   __int64 UserSessionState; // rax
 
-  RecalcProperty = CRecalcProp::GetRecalcProperty(this, (__int64)a2, a3, a4);
+  RecalcProperty = CRecalcProp::GetRecalcProperty(this, (__int64)a2);
   if ( RecalcProperty )
   {
-    return CRecalcProp::BeginApplyWindowAction(RecalcProperty, this, v7, v8);
+    return CRecalcProp::BeginApplyWindowAction(RecalcProperty, this);
   }
-  v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v5 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
     && WPP_GLOBAL_Control->Level >= 3u;
-  v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v6 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v6, v7, v8);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v4);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v9,
-      v10,
+      v5,
+      v6,
       *(void **)(UserSessionState + 70528),
       3u,
       7u,

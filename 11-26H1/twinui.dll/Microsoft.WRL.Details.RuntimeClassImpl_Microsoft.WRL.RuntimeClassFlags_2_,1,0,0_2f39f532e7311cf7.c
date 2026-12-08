@@ -25,14 +25,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   _QWORD *v11; // r8
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v4 = v5;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);
     return 0;
   }
   if ( InlineIsEqualGUID(v3, &GUID_ba8e2d49_2e77_4442_bf1c_34c22bedf42e)
-    || InlineIsEqualGUID(v8, &GUID_4ad1c2dd_6dcf_4003_a9f3_4fa7c330cc0b, v6, v7 + 8) )
+    || InlineIsEqualGUID(v8, &GUID_4ad1c2dd_6dcf_4003_a9f3_4fa7c330cc0b) )
   {
     *v6 = v7;
     v9 = 0;
@@ -40,7 +40,7 @@ LABEL_9:
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 8LL))(v7);
     return (unsigned int)v9;
   }
-  if ( InlineIsEqualGUID(v10, &GUID_85f2d97e_7e94_444c_bc1a_3cfa14695648, v6, v7 + 8) )
+  if ( InlineIsEqualGUID(v10, &GUID_85f2d97e_7e94_444c_bc1a_3cfa14695648) )
   {
     *v11 = v7;
     v9 = 0;

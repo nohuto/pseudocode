@@ -14,46 +14,42 @@
 __int64 __fastcall NtUserSetActivationFilter(__int64 a1, int a2)
 {
   __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  const struct tagTHREADINFO *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  int v11; // eax
-  int v12; // ecx
-  int v13; // ebx
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v17; // rax
-  __int64 v18; // r8
-  _BYTE v19[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v20; // [rsp+28h] [rbp-10h]
+  const struct tagTHREADINFO *v5; // rax
+  __int64 v6; // rdx
+  int v7; // eax
+  int v8; // ecx
+  int v9; // ebx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v13; // rax
+  __int64 v14; // r8
+  _BYTE v15[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v16; // [rsp+28h] [rbp-10h]
 
   EnterCrit(0LL, 1LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v19, v4, v5, v6);
-  v7 = PtiCurrent();
-  LOBYTE(v11) = IAMThreadAccessGranted(v7, v8, v9, v10);
-  if ( !v11 )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v15, v4);
+  v5 = PtiCurrent();
+  LOBYTE(v7) = IAMThreadAccessGranted(v5, v6);
+  if ( !v7 )
   {
-    v12 = 5;
+    v8 = 5;
 LABEL_3:
-    v13 = 0;
-    UserSetLastError(v12);
+    v9 = 0;
+    UserSetLastError(v8);
     goto LABEL_4;
   }
-  v17 = ValidateHwnd(a1);
-  if ( !v17 || !IsIAMThread(*(_QWORD *)(v17 + 16)) )
+  v13 = ValidateHwnd(a1);
+  if ( !v13 || !IsIAMThread(*(_QWORD *)(v13 + 16)) )
   {
-    v12 = 87;
+    v8 = 87;
     goto LABEL_3;
   }
-  v13 = SetActivationFilter(v18, a2);
+  v9 = SetActivationFilter(v14, a2);
 LABEL_4:
-  if ( v19[0] )
+  if ( v15[0] )
   {
-    --*(_DWORD *)(v20 + 28);
+    --*(_DWORD *)(v16 + 28);
   }
-  UserSessionSwitchLeaveCrit(v15, v14);
-  return v13;
+  UserSessionSwitchLeaveCrit(v11, v10);
+  return v9;
 }

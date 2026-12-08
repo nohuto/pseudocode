@@ -218,7 +218,7 @@ __int64 __fastcall MmSetAddressRangeModifiedEx(unsigned __int64 a1, __int64 a2)
             v33 = v20 | 0x8000000000000000uLL;
           }
           *(_QWORD *)v6 = v33;
-          MiWritePteShadow(v6, v33);
+          MiWritePteShadow(v6);
         }
         else
         {

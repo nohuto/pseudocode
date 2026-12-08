@@ -44,38 +44,39 @@ __int64 __fastcall MiDeleteKernelShadowStack(ULONG_PTR a1, int a2, __int64 a3)
   _DWORD *SchedulerAssist; // r9
   int v17; // eax
   _BOOL8 v18; // r14
-  struct _KPRCB *v19; // r9
-  unsigned __int8 v20; // al
+  unsigned __int8 v19; // al
   struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *v21; // r9
   int v22; // eax
   bool v23; // zf
   unsigned __int64 v24; // r8
+  struct _KPRCB *v25; // r9
   __int64 CachedResidentAvailable; // rdx
-  signed __int32 v26; // eax
-  int v29; // [rsp+88h] [rbp+10h] BYREF
-  __int64 v30; // [rsp+90h] [rbp+18h]
-  int v31; // [rsp+98h] [rbp+20h]
+  signed __int32 v27; // eax
+  int v30; // [rsp+88h] [rbp+10h] BYREF
+  __int64 v31; // [rsp+90h] [rbp+18h]
+  int v32; // [rsp+98h] [rbp+20h]
 
-  v30 = a3;
-  v29 = a2;
+  v31 = a3;
+  v30 = a2;
   v3 = a1 + 8;
   LODWORD(v4) = 4;
   AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
-  LOBYTE(v29) = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
+  LOBYTE(v30) = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
   MiLockPageTableInternal((__int64)AnyMultiplexedVm, ((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, 0);
   v6 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE(v3) >> 12) & 0xFFFFFFFFFFLL);
   v7 = v6 - 0x220000000000LL;
   MiValidateKernelShadowStackPage(v3, v6 - 0x220000000000LL);
   v8 = *(_QWORD *)(v6 - 0x220000000000LL + 40);
   v9 = ZeroPte;
-  v31 = 0;
+  v32 = 0;
   v10 = *(_QWORD *)(qword_140C67488 + 8 * ((v8 >> 43) & 0x3FF));
   *(_QWORD *)(v6 - 0x220000000000LL) = 0LL;
   v11 = MiPteInShadowRange(v3);
   v12 = 1LL;
   if ( !v11 )
   {
-    v13 = v31;
+    v13 = v32;
     goto LABEL_9;
   }
   if ( MiPteHasShadow() )
@@ -88,7 +89,7 @@ __int64 __fastcall MiDeleteKernelShadowStack(ULONG_PTR a1, int a2, __int64 a3)
   }
   else
   {
-    v13 = v31;
+    v13 = v32;
     if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) == 0 )
     {
       goto LABEL_9;
@@ -102,19 +103,19 @@ LABEL_9:
   *(_QWORD *)v3 = v9;
   if ( v13 )
   {
-    MiWritePteShadow(v3, v9);
+    MiWritePteShadow(v3);
   }
   if ( ((v3 >> 9) & 0x7FFFFFFFF8LL) != 0x98000000000LL )
   {
     MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, ((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   }
-  LOBYTE(v12) = v29;
+  LOBYTE(v12) = v30;
   MiUnlockWorkingSetShared(AnyMultiplexedVm, v12);
-  if ( v30 )
+  if ( v31 )
   {
     if ( (_BYTE)KiKernelCetEnabled )
     {
-      v14 = VslFreeKernelShadowStack(v30);
+      v14 = VslFreeKernelShadowStack(v31);
       if ( v14 < 0 )
       {
         KeBugCheckEx(0x1Au, 0x3501uLL, a1, v14, 0LL);
@@ -133,13 +134,13 @@ LABEL_9:
     SchedulerAssist[5] |= v4;
   }
   v17 = MiCheckSlabPfnBitmap(v6 - 0x220000000000LL, 1LL, 1);
-  v29 = 0;
+  v30 = 0;
   v18 = v17 == 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v29);
+      KeYieldProcessorEx(&v30);
     }
     while ( *(__int64 *)(v7 + 24) < 0 );
   }
@@ -150,14 +151,14 @@ LABEL_9:
   _InterlockedAnd64((volatile signed __int64 *)(v7 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( (_DWORD)KiIrqlFlags )
   {
-    v20 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v20 <= 0xFu && CurrentIrql <= 0xFu && v20 >= 2u )
+    v19 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v19 <= 0xFu && CurrentIrql <= 0xFu && v19 >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v19 = (struct _KPRCB *)CurrentPrcb->SchedulerAssist;
+      v21 = CurrentPrcb->SchedulerAssist;
       v22 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-      v23 = (v22 & HIDWORD(v19->NextThread)) == 0;
-      HIDWORD(v19->NextThread) &= v22;
+      v23 = (v22 & v21[5]) == 0;
+      v21[5] &= v22;
       if ( v23 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
@@ -170,30 +171,30 @@ LABEL_9:
     v24 = v18;
     if ( (_UNKNOWN *)v10 == &MiSystemPartition )
     {
-      v19 = KeGetCurrentPrcb();
-      CachedResidentAvailable = (int)v19->CachedResidentAvailable;
+      v25 = KeGetCurrentPrcb();
+      CachedResidentAvailable = (int)v25->CachedResidentAvailable;
       if ( (_DWORD)CachedResidentAvailable != -1 )
       {
         if ( (unsigned __int64)(v18 + CachedResidentAvailable) <= 0x100 )
         {
           do
           {
-            v26 = _InterlockedCompareExchange(
-                    (volatile signed __int32 *)&v19->CachedResidentAvailable,
+            v27 = _InterlockedCompareExchange(
+                    (volatile signed __int32 *)&v25->CachedResidentAvailable,
                     v18 + CachedResidentAvailable,
                     CachedResidentAvailable);
-            v23 = (_DWORD)CachedResidentAvailable == v26;
-            LODWORD(CachedResidentAvailable) = v26;
+            v23 = (_DWORD)CachedResidentAvailable == v27;
+            LODWORD(CachedResidentAvailable) = v27;
             if ( v23 )
             {
               goto LABEL_45;
             }
           }
-          while ( v26 != -1 && (unsigned __int64)(v18 + v26) <= 0x100 );
+          while ( v27 != -1 && (unsigned __int64)(v18 + v27) <= 0x100 );
         }
         if ( (int)CachedResidentAvailable > 192
           && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
-                                                  (volatile signed __int32 *)&v19->CachedResidentAvailable,
+                                                  (volatile signed __int32 *)&v25->CachedResidentAvailable,
                                                   192,
                                                   CachedResidentAvailable) )
         {
@@ -203,10 +204,10 @@ LABEL_9:
     }
     if ( v24 )
     {
-      v24 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v10 + 17280), v24);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)(v10 + 17280), v24);
     }
 LABEL_45:
-    MiReturnCommit(v10, v18, v24, (__int64)v19);
+    MiReturnCommit(v10, v18);
   }
   _InterlockedExchangeAdd64((volatile signed __int64 *)(v10 + 17888), 0xFFFFFFFFFFFFFFFFuLL);
   return MiReleasePtes(&unk_140C68520, a1, 3LL);

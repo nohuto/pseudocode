@@ -10,19 +10,15 @@
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall winrt::make<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs,enum winrt::Windows::Internal::Shell::WindowSnapping::SnapAssistUsage &,winrt::array_view<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId const>>(
         _QWORD *a1,
-        __int64 a2,
-        __int128 *a3)
+        __int64 a2)
 {
-  __int128 v7; // [rsp+30h] [rbp-18h] BYREF
-  _QWORD *v8; // [rsp+50h] [rbp+8h]
+  _QWORD *v5; // [rsp+50h] [rbp+8h]
 
-  v8 = operator new(56LL);
-  v7 = *a3;
+  v5 = operator new(56LL);
   winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs::GuidedSnapAssistCompletedArgs(
-    (__int64)v8,
-    a2,
-    (__int64)&v7);
-  *v8 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs>::`vftable';
-  *a1 = v8 + 2;
+    (__int64)v5,
+    a2);
+  *v5 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs>::`vftable';
+  *a1 = v5 + 2;
   return a1;
 }

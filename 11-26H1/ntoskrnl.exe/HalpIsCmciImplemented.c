@@ -11,25 +11,22 @@
  *     HalpInterruptIsDeferredErrorSupported
  */
 
-char __fastcall HalpIsCmciImplemented(__int64 a1, __int64 a2, __int64 a3)
+char HalpIsCmciImplemented()
 {
-  char CpuVendor; // al
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // r8
+  unsigned __int8 CpuVendor; // al
   bool IsCmciSupported; // bl
-  signed __int32 v9[10]; // [rsp+0h] [rbp-28h] BYREF
+  signed __int32 v3[10]; // [rsp+0h] [rbp-28h] BYREF
 
   if ( !HalpCmciImplementationChecked )
   {
-    CpuVendor = HalpGetCpuVendor(a1, a2, a3);
+    CpuVendor = HalpGetCpuVendor();
     if ( CpuVendor == 2 )
     {
-      IsCmciSupported = HalpInterruptIsCmciSupported(v5, v4, v6);
+      IsCmciSupported = HalpInterruptIsCmciSupported();
     }
     else if ( CpuVendor == 1 )
     {
-      IsCmciSupported = HalpInterruptIsCmciSupported(v5, v4, v6);
+      IsCmciSupported = HalpInterruptIsCmciSupported();
       if ( IsCmciSupported )
       {
         HalpDeferredErrorInterruptPresent = HalpInterruptIsDeferredErrorSupported();
@@ -40,7 +37,7 @@ char __fastcall HalpIsCmciImplemented(__int64 a1, __int64 a2, __int64 a3)
       IsCmciSupported = 0;
     }
     HalpCmciImplementationPresent = IsCmciSupported;
-    _InterlockedOr(v9, 0);
+    _InterlockedOr(v3, 0);
     HalpCmciImplementationChecked = 1;
   }
   return HalpCmciImplementationPresent;

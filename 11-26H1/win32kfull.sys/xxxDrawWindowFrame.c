@@ -36,28 +36,19 @@ void __fastcall xxxDrawWindowFrame(struct tagWND *a1, Gre::Base *a2, __int16 a3)
   char v15; // r8
   bool v16; // cl
   __int16 v17; // r8
-  __int64 v18; // rdx
-  struct tagTHREADINFO *v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  LONG v22; // r14d
-  __int64 v23; // rax
-  __int64 v24; // rdx
-  Scrollbar::NonClient *v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  __int64 v28; // rdx
-  Scrollbar::NonClient *v29; // rcx
-  __int64 v30; // r8
-  __int64 v31; // r9
-  __int64 v32; // rdx
-  Scrollbar::NonClient *v33; // rcx
-  __int64 v34; // r8
-  __int64 v35; // r9
+  LONG v18; // r14d
+  __int64 v19; // rax
+  unsigned __int8 v20; // dl
+  __int64 v21; // rdx
+  Scrollbar::NonClient *v22; // rcx
+  __int64 v23; // rdx
+  Scrollbar::NonClient *v24; // rcx
+  __int64 v25; // rdx
+  Scrollbar::NonClient *v26; // rcx
   tagRECT qrc; // [rsp+20h] [rbp-30h] BYREF
-  __int128 v37; // [rsp+30h] [rbp-20h] BYREF
+  __int128 v28; // [rsp+30h] [rbp-20h] BYREF
 
-  v37 = 0LL;
+  v28 = 0LL;
   if ( (unsigned int)IsVisible((__int64)a1) )
   {
     v6 = *((_QWORD *)a1 + 5);
@@ -69,7 +60,7 @@ void __fastcall xxxDrawWindowFrame(struct tagWND *a1, Gre::Base *a2, __int16 a3)
       {
         v8 = *(_QWORD *)(v6 + 96) - *(_QWORD *)(v6 + 112);
       }
-      if ( v8 && (*(_QWORD *)(v6 + 136) || (unsigned int)GreGetClipBox((__int64)a2, (__int64)&v37, 1LL) != 1) )
+      if ( v8 && (*(_QWORD *)(v6 + 136) || (unsigned int)GreGetClipBox((__int64)a2, (__int64)&v28, 1LL) != 1) )
       {
         v9 = *((_QWORD *)a1 + 5);
         qrc = 0LL;
@@ -107,29 +98,23 @@ LABEL_23:
             }
             xxxDrawCaptionBar(a1, a2, v17 | 0x800);
           }
-          v22 = GetCaptionHeight((__int64)a1) + v13;
-          v23 = *((_QWORD *)a1 + 5);
-          qrc.top = v22;
-          if ( (*(_BYTE *)(v23 + 20) & 0x10) != 0 )
+          v18 = GetCaptionHeight((__int64)a1) + v13;
+          v19 = *((_QWORD *)a1 + 5);
+          qrc.top = v18;
+          if ( (*(_BYTE *)(v19 + 20) & 0x10) != 0 )
           {
             WindowBorders += 2;
             DrawEdge((HDC)a2, &qrc, 0xAu, 0x200Fu);
           }
-          LOBYTE(v18) = *(_BYTE *)(*((_QWORD *)a1 + 5) + 16LL);
-          LOBYTE(v19) = ((a3 & 0x2000) == 0) & ((unsigned __int8)v18 >> 1);
-          if ( (_BYTE)v19 )
+          v20 = *(_BYTE *)(*((_QWORD *)a1 + 5) + 16LL);
+          if ( (((a3 & 0x2000) == 0) & (v20 >> 1)) != 0 )
           {
-            if ( (v18 & 4) != 0 )
+            if ( (v20 & 4) != 0 )
             {
-              if ( (unsigned int)Feature_UserModeNonClientScrollBars2__private_IsEnabledDeviceUsageNoInline(
-                                   v19,
-                                   v18,
-                                   v20,
-                                   v21)
-                && Scrollbar::NonClient::UserModeSupportsUserModeScrollBars(v25, v24, v26, v27) )
+              if ( (unsigned int)Feature_UserModeNonClientScrollBars2__private_IsEnabledDeviceUsageNoInline()
+                && Scrollbar::NonClient::UserModeSupportsUserModeScrollBars(v22, v21) )
               {
-                v19 = PtiCurrent();
-                if ( (_InterlockedCompareExchange((volatile signed __int32 *)v19 + 130, 0, 0) & 1) == 0 )
+                if ( (_InterlockedCompareExchange((volatile signed __int32 *)PtiCurrent() + 130, 0, 0) & 1) == 0 )
                 {
                   xxxClientDrawSize(*(_QWORD *)a1, (__int64)a2, WindowBorders, WindowBorders);
                 }
@@ -139,33 +124,23 @@ LABEL_23:
                 DrawSize((__int64 *)a1, (__int64)a2, WindowBorders, WindowBorders);
               }
             }
-            if ( (unsigned int)Feature_UserModeNonClientScrollBars2__private_IsEnabledDeviceUsageNoInline(
-                                 v19,
-                                 v18,
-                                 v20,
-                                 v21)
-              && Scrollbar::NonClient::UserModeSupportsUserModeScrollBars(v29, v28, v30, v31) )
+            if ( (unsigned int)Feature_UserModeNonClientScrollBars2__private_IsEnabledDeviceUsageNoInline()
+              && Scrollbar::NonClient::UserModeSupportsUserModeScrollBars(v24, v23) )
             {
-              v19 = PtiCurrent();
-              if ( (_InterlockedCompareExchange((volatile signed __int32 *)v19 + 130, 0, 0) & 1) == 0 )
+              if ( (_InterlockedCompareExchange((volatile signed __int32 *)PtiCurrent() + 130, 0, 0) & 1) == 0 )
               {
                 xxxClientDrawScrollBar(*(_QWORD *)a1, (__int64)a2, 1);
               }
             }
             else
             {
-              xxxDrawScrollBar(a1, (HDC)a2, 1u);
+              xxxDrawScrollBar(a1, (HDC)a2, 1);
             }
           }
           if ( (((a3 & 0x2000) == 0) & (*(_BYTE *)(*((_QWORD *)a1 + 5) + 16LL) >> 2)) != 0 )
           {
-            LOBYTE(v19) = ((a3 & 0x2000) == 0) & (*(_BYTE *)(*((_QWORD *)a1 + 5) + 16LL) >> 2);
-            if ( (unsigned int)Feature_UserModeNonClientScrollBars2__private_IsEnabledDeviceUsageNoInline(
-                                 v19,
-                                 v18,
-                                 v20,
-                                 v21)
-              && Scrollbar::NonClient::UserModeSupportsUserModeScrollBars(v33, v32, v34, v35) )
+            if ( (unsigned int)Feature_UserModeNonClientScrollBars2__private_IsEnabledDeviceUsageNoInline()
+              && Scrollbar::NonClient::UserModeSupportsUserModeScrollBars(v26, v25) )
             {
               if ( (_InterlockedCompareExchange((volatile signed __int32 *)PtiCurrent() + 130, 0, 0) & 1) == 0 )
               {

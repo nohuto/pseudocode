@@ -108,105 +108,103 @@ __int64 __fastcall xxxDestroyWindow(__int64 *a1)
   int v14; // eax
   unsigned int v15; // eax
   __int64 ThreadpMenuState; // rax
-  __int64 v18; // r8
+  __int64 v18; // rdx
   __int64 v19; // rdx
   __int64 v20; // rdx
-  __int64 v21; // rdx
-  __int64 v22; // rdx
-  __int64 v23; // r15
-  __int64 v24; // rax
-  __int64 v25; // r9
+  __int64 v21; // r15
+  __int64 v22; // rax
+  __int64 v23; // r9
+  __int64 v24; // rcx
+  __int64 v25; // rax
   __int64 v26; // rcx
-  __int64 v27; // rax
-  __int64 v28; // rcx
+  __int64 v27; // r9
+  __int64 v28; // rax
   __int64 v29; // r9
-  __int64 v30; // rax
-  __int64 v31; // r9
-  __int64 v32; // rcx
-  __int64 v33; // rax
-  ULONG_PTR v34; // rax
-  __int64 v35; // r8
-  __int64 v36; // rdx
-  __int64 v37; // rcx
-  __int64 v38; // r8
-  struct tagWND *v39; // rcx
-  __int64 v40; // rax
+  __int64 v30; // rcx
+  __int64 v31; // rax
+  ULONG_PTR v32; // rax
+  __int64 v33; // r8
+  __int64 v34; // rdx
+  __int64 v35; // rcx
+  __int64 v36; // r8
+  struct tagWND *v37; // rcx
+  __int64 v38; // rax
   struct tagWND *i; // rbx
-  char v42; // cl
-  __int64 v43; // rcx
-  __int64 v44; // rcx
-  __int64 v45; // rax
-  int *v46; // rax
-  __int64 v47; // r8
-  struct tagWND *v48; // rbx
-  unsigned int v49; // eax
-  unsigned int v50; // eax
-  unsigned int v51; // r15d
-  unsigned __int8 v52; // r14
+  char v40; // cl
+  __int64 v41; // rcx
+  __int64 v42; // rcx
+  __int64 v43; // rax
+  int *v44; // rax
+  __int64 v45; // r8
+  struct tagWND *v46; // rbx
+  unsigned int v47; // eax
+  unsigned int v48; // eax
+  unsigned int v49; // r15d
+  unsigned __int8 v50; // r14
+  tagQ *v51; // rax
+  __int64 v52; // rcx
   tagQ *v53; // rax
-  __int64 v54; // rcx
-  tagQ *v55; // rax
-  struct tagWND *v56; // r8
-  __int64 v57; // rdx
-  __int64 v58; // rcx
-  char v59; // bl
-  __int64 v60; // r8
-  tagQ *v61; // rax
-  struct tagQ *v62; // rax
-  struct tagQ *v63; // rax
-  __int64 v64; // rax
-  struct tagWND *v65; // rbx
-  __int64 v66; // rdx
-  __int64 v67; // rcx
-  __int64 v68; // r8
-  __int64 v69; // rax
-  __int64 v70; // rdx
-  __int64 v71; // rcx
-  __int64 v72; // rax
-  EPOINTFIX *v73; // rcx
-  EPOINTFIX *v74; // rbx
-  __int64 v75; // rdx
-  __int64 v76; // rax
+  struct tagWND *v54; // r8
+  __int64 v55; // rdx
+  __int64 v56; // rcx
+  char v57; // bl
+  __int64 v58; // r8
+  tagQ *v59; // rax
+  struct tagQ *v60; // rax
+  struct tagQ *v61; // rax
+  __int64 v62; // rax
+  struct tagWND *v63; // rbx
+  __int64 v64; // rdx
+  __int64 v65; // rcx
+  __int64 v66; // r8
+  __int64 v67; // rax
+  __int64 v68; // rdx
+  __int64 v69; // rcx
+  __int64 v70; // rax
+  EPOINTFIX *v71; // rcx
+  EPOINTFIX *v72; // rbx
+  __int64 v73; // rdx
+  __int64 v74; // rax
+  __int64 v75; // rax
+  __int64 v76; // rcx
   __int64 v77; // rax
-  __int64 v78; // rcx
-  __int64 v79; // rax
-  __int64 v80; // r8
+  __int64 v78; // r8
   int CanDestroyDefIME; // ebx
-  __int64 v82; // rcx
-  struct tagWND *v83; // r9
-  __int64 v84; // r8
-  _LIST_ENTRY *v85; // r14
-  EPOINTFIX *v86; // rax
+  __int64 v80; // rcx
+  struct tagWND *v81; // r9
+  __int64 v82; // r8
+  _LIST_ENTRY *v83; // r14
+  EPOINTFIX *v84; // rax
+  __int64 v85; // rax
+  __int64 v86; // r9
   __int64 v87; // rax
   __int64 v88; // r9
-  __int64 v89; // rax
-  __int64 v90; // r9
-  __int64 *v91; // rax
-  int v92; // eax
-  unsigned int v93; // eax
-  __int128 v94; // [rsp+40h] [rbp-49h] BYREF
-  __int64 v95; // [rsp+50h] [rbp-39h]
-  _QWORD v96[3]; // [rsp+58h] [rbp-31h] BYREF
-  __int128 v97; // [rsp+70h] [rbp-19h] BYREF
-  __int64 v98; // [rsp+80h] [rbp-9h]
-  __int128 v99; // [rsp+88h] [rbp-1h] BYREF
-  __int64 v100; // [rsp+98h] [rbp+Fh]
-  __int128 v101; // [rsp+A0h] [rbp+17h] BYREF
-  struct tagMENUSTATE *v102; // [rsp+F0h] [rbp+67h] BYREF
-  int v103; // [rsp+F8h] [rbp+6Fh]
+  __int64 *v89; // rax
+  int v90; // eax
+  unsigned int v91; // eax
+  __int128 v92; // [rsp+40h] [rbp-49h] BYREF
+  __int64 v93; // [rsp+50h] [rbp-39h]
+  _QWORD v94[3]; // [rsp+58h] [rbp-31h] BYREF
+  __int128 v95; // [rsp+70h] [rbp-19h] BYREF
+  __int64 v96; // [rsp+80h] [rbp-9h]
+  __int128 v97; // [rsp+88h] [rbp-1h] BYREF
+  __int64 v98; // [rsp+98h] [rbp+Fh]
+  __int128 v99; // [rsp+A0h] [rbp+17h] BYREF
+  struct tagMENUSTATE *v100; // [rsp+F0h] [rbp+67h] BYREF
+  int v101; // [rsp+F8h] [rbp+6Fh]
 
   v3 = PtiCurrent();
   v4 = 0;
-  v96[2] = 0LL;
-  v100 = 0LL;
+  v94[2] = 0LL;
   v98 = 0LL;
-  v103 = 0;
+  v96 = 0LL;
+  v101 = 0;
   v5 = 0;
-  v99 = 0LL;
   v97 = 0LL;
-  v96[0] = *((_QWORD *)v3 + 53);
-  *((_QWORD *)v3 + 53) = v96;
-  v96[1] = v2;
+  v95 = 0LL;
+  v94[0] = *((_QWORD *)v3 + 53);
+  *((_QWORD *)v3 + 53) = v94;
+  v94[1] = v2;
   if ( v2 )
   {
     HMLockObject(v2);
@@ -235,8 +233,8 @@ LABEL_22:
   {
 LABEL_9:
     v10 = (unsigned int *)((char *)v3 + 496);
-    v103 = operator&(*((_DWORD *)v3 + 124), 0x10000000);
-    v5 = v103;
+    v101 = operator&(*((_DWORD *)v3 + 124), 0x10000000);
+    v5 = v101;
     operator|=((_DWORD *)v3 + 124, v11);
     goto LABEL_11;
   }
@@ -255,7 +253,7 @@ LABEL_11:
       xxxCallCtfHook(5, 4, *a1, 0LL);
     }
     if ( ((*((_BYTE *)v3 + 688) | (unsigned __int8)tagKERNELDESKTOPINFO::RedirectedFieldfsHooks<unsigned long>::operator unsigned long(*((_QWORD *)v3 + 59) + 32LL)) & 0x40) != 0
-      && (unsigned int)xxxCallHook(4LL, *a1, 0LL, 5) )
+      && (unsigned int)xxxCallHook(4, *a1, 0LL, 5) )
     {
       goto LABEL_22;
     }
@@ -269,20 +267,20 @@ LABEL_11:
   {
     if ( a1 == *(__int64 **)(*(_QWORD *)ThreadpMenuState + 8LL) )
     {
-      v19 = ThreadpMenuState;
+      v18 = ThreadpMenuState;
       do
       {
         *(_DWORD *)(ThreadpMenuState + 8) &= ~4u;
         ThreadpMenuState = *(_QWORD *)(ThreadpMenuState + 48);
       }
       while ( ThreadpMenuState );
-      if ( (*(_DWORD *)(v19 + 8) & 0x100) == 0 )
+      if ( (*(_DWORD *)(v18 + 8) & 0x100) == 0 )
       {
         MenuStateOwnerLockxxxUnlock::MenuStateOwnerLockxxxUnlock(
-          (MenuStateOwnerLockxxxUnlock *)&v102,
-          (struct tagMENUSTATE *)v19);
-        xxxEndMenu(v20);
-        MenuStateOwnerLockxxxUnlock::~MenuStateOwnerLockxxxUnlock(&v102);
+          (MenuStateOwnerLockxxxUnlock *)&v100,
+          (struct tagMENUSTATE *)v18);
+        xxxEndMenu(v19);
+        MenuStateOwnerLockxxxUnlock::~MenuStateOwnerLockxxxUnlock(&v100);
       }
     }
   }
@@ -290,51 +288,50 @@ LABEL_11:
   {
     ghwndSwitch = 0LL;
   }
-  v21 = a1[5];
-  if ( (*(_BYTE *)(v21 + 31) & 0x40) == 0
-    && SharedPointerBase<tagWND>::operator==(a1 + 15, v21, v18, v21)
-    && (*(_BYTE *)(v22 + 18) & 0x20) != 0 )
+  if ( (*(_BYTE *)(a1[5] + 31) & 0x40) == 0
+    && SharedPointerBase<tagWND>::operator==(a1 + 15)
+    && (*(_BYTE *)(v20 + 18) & 0x20) != 0 )
   {
     xxxFlushPalette(a1);
   }
-  v23 = (__int64)(a1 + 17);
-  v24 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 17));
-  if ( tagCLS::RedirectedFieldatomClassName<unsigned short>::operator!=(v24 + 24, (_WORD *)(gpsi + 898LL))
-    && (*(_BYTE *)(v25 + 31) & 0xC0) != 0x40
+  v21 = (__int64)(a1 + 17);
+  v22 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 17));
+  if ( tagCLS::RedirectedFieldatomClassName<unsigned short>::operator!=(v22 + 24, (_WORD *)(gpsi + 898LL))
+    && (*(_BYTE *)(v23 + 31) & 0xC0) != 0x40
     && HmgLockResultBase<META>::operator bool(a1 + 15) )
   {
-    v27 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v26);
-    if ( *(_QWORD *)(v27 + 16) != v29 )
+    v25 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v24);
+    if ( *(_QWORD *)(v25 + 16) != v27 )
     {
-      v30 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v28);
-      zzzAttachThreadInput(v31, *(_QWORD *)(v30 + 16), 0);
+      v28 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v26);
+      zzzAttachThreadInput(v29, *(_QWORD *)(v28 + 16), 0);
     }
   }
-  v32 = a1[5];
-  if ( (*(_BYTE *)(v32 + 31) & 0x40) != 0
-    && (*(_BYTE *)(v32 + 24) & 4) == 0
+  v30 = a1[5];
+  if ( (*(_BYTE *)(v30 + 31) & 0x40) != 0
+    && (*(_BYTE *)(v30 + 24) & 4) == 0
     && !IsTopLevelWindow((__int64)a1)
     && HmgLockResultBase<META>::operator bool(a1 + 13) )
   {
-    v33 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
-    *(_QWORD *)&v97 = *((_QWORD *)v3 + 53);
-    *((_QWORD *)v3 + 53) = &v97;
-    *((_QWORD *)&v97 + 1) = v33;
-    HMLockObject(v33);
+    v31 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
+    *(_QWORD *)&v95 = *((_QWORD *)v3 + 53);
+    *((_QWORD *)v3 + 53) = &v95;
+    *((_QWORD *)&v95 + 1) = v31;
+    HMLockObject(v31);
     tagWND::RedirectedFieldulpChildWindowID<unsigned __int64>::operator unsigned __int64((__int64)a1 + 306);
-    v34 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
-    xxxSendTransformableMessage(v34, 528LL, v35, *a1, 0);
-    ThreadUnlock1(v37, v36, v38);
+    v32 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
+    xxxSendTransformableMessage(v32, 528LL, v33, *a1, 0);
+    ThreadUnlock1(v35, v34, v36);
   }
   if ( !(unsigned int)IsMotherDesktopWindow((__int64)a1) )
   {
-    SetWF(v39, 0x480u);
+    SetWF(v37, 0x480u);
   }
   xxxHandleGhostRelatedWindowDestruction((struct tagWND *)a1);
   if ( IsTopLevelWindow((__int64)a1) )
   {
-    v40 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(*(_QWORD *)(a1[3] + 8) + 24LL);
-    for ( i = (struct tagWND *)SharedPointerBase<tagSBINFO>::operator unsigned __int64(v40 + 112);
+    v38 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(*(_QWORD *)(a1[3] + 8) + 24LL);
+    for ( i = (struct tagWND *)SharedPointerBase<tagSBINFO>::operator unsigned __int64(v38 + 112);
           i;
           i = (struct tagWND *)SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)i + 88) )
     {
@@ -345,10 +342,10 @@ LABEL_11:
       }
     }
   }
-  v42 = *(_BYTE *)(a1[5] + 31);
-  if ( (v42 & 0x10) != 0 )
+  v40 = *(_BYTE *)(a1[5] + 31);
+  if ( (v40 & 0x10) != 0 )
   {
-    if ( (v42 & 0x40) != 0 )
+    if ( (v40 & 0x40) != 0 )
     {
       xxxShowWindow((struct tagWND *)a1, gdwPUDFlags & 0x10000);
     }
@@ -359,18 +356,18 @@ LABEL_11:
     if ( (*(_BYTE *)(a1[5] + 31) & 0x10) != 0 )
     {
       SetVisible((struct tagWND *)a1, 0);
-      v43 = *((_QWORD *)v3 + 58);
-      if ( v43 )
+      v41 = *((_QWORD *)v3 + 58);
+      if ( v41 )
       {
-        if ( SharedPointerBase<tagSBINFO>::operator unsigned __int64(*(_QWORD *)(v43 + 8) + 24LL) )
+        if ( SharedPointerBase<tagSBINFO>::operator unsigned __int64(*(_QWORD *)(v41 + 8) + 24LL) )
         {
           if ( SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13)) )
           {
-            v45 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v44);
-            zzzLockDisplayAreaAndInvalidateDCCache(v45, 16, 0LL);
+            v43 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v42);
+            zzzLockDisplayAreaAndInvalidateDCCache(v43, 16, 0LL);
           }
-          v46 = (int *)tagWND::RedirectedRecttagWNDrcWindow::operator&((__int64)(a1 + 16));
-          xxxRedrawWindow(0LL, v46, 0LL, 133);
+          v44 = (int *)tagWND::RedirectedRecttagWNDrcWindow::operator&((__int64)(a1 + 16));
+          xxxRedrawWindow(0LL, v44, 0LL, 133);
         }
       }
     }
@@ -382,117 +379,117 @@ LABEL_11:
   if ( (*(_BYTE *)(a1[5] + 31) & 0x40) == 0 )
   {
     xxxDW_DestroyOwnedWindows((__int64)a1);
-    DWP_SetHotKey((struct tagWND *)a1, 0LL, v47);
+    DWP_SetHotKey((struct tagWND *)a1, 0LL, v45);
   }
   if ( !v6 )
   {
-    v48 = 0LL;
-    v95 = 0LL;
-    v94 = 0LL;
-    v49 = operator|(0x10u, 2);
-    v50 = operator|(v49, 32);
-    LODWORD(v102) = operator|(v50, 8);
-    v51 = (unsigned int)v102;
-    v52 = 0;
-    v53 = tagTHREADINFO::GetQ(v3);
-    if ( a1 == (__int64 *)tagQ::GetActiveWindow(v53) )
+    v46 = 0LL;
+    v93 = 0LL;
+    v92 = 0LL;
+    v47 = operator|(0x10u, 2);
+    v48 = operator|(v47, 32);
+    LODWORD(v100) = operator|(v48, 8);
+    v49 = (unsigned int)v100;
+    v50 = 0;
+    v51 = tagTHREADINFO::GetQ(v3);
+    if ( a1 == (__int64 *)tagQ::GetActiveWindow(v51) )
     {
       if ( *(char *)(a1[5] + 31) < 0 && SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 15)) )
       {
-        v48 = (struct tagWND *)SharedPointerBase<tagSBINFO>::operator unsigned __int64(v54);
-        v52 = 1;
+        v46 = (struct tagWND *)SharedPointerBase<tagSBINFO>::operator unsigned __int64(v52);
+        v50 = 1;
       }
       else
       {
-        v48 = (struct tagWND *)a1;
+        v46 = (struct tagWND *)a1;
       }
     }
     else
     {
-      v55 = tagTHREADINFO::GetQ(v3);
-      if ( !tagQ::GetActiveWindow(v55) && (struct tagQ *)gpqForeground == tagTHREADINFO::GetQ(v3) )
+      v53 = tagTHREADINFO::GetQ(v3);
+      if ( !tagQ::GetActiveWindow(v53) && (struct tagQ *)gpqForeground == tagTHREADINFO::GetQ(v3) )
       {
-        v48 = (struct tagWND *)a1;
-        operator|=(&v102);
-        v51 = (unsigned int)v102;
+        v46 = (struct tagWND *)a1;
+        operator|=(&v100);
+        v49 = (unsigned int)v100;
       }
     }
-    if ( !v48 )
+    if ( !v46 )
     {
       goto LABEL_108;
     }
-    if ( !v52 )
+    if ( !v50 )
     {
       goto LABEL_93;
     }
-    if ( IsImmersiveBand((__int64)v48)
-      && *(char *)(*((_QWORD *)v48 + 5) + 20LL) < 0
-      && SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)v48 + 120) )
+    if ( IsImmersiveBand((__int64)v46)
+      && *(char *)(*((_QWORD *)v46 + 5) + 20LL) < 0
+      && SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)v46 + 120) )
     {
-      while ( !tagWND::HasState((__int64)a1, 256) || *(char *)(*((_QWORD *)v56 + 5) + 20LL) < 0 )
+      while ( !tagWND::HasState((__int64)a1, 256) || *(char *)(*((_QWORD *)v54 + 5) + 20LL) < 0 )
       {
-        if ( !SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)v56 + 120) )
+        if ( !SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)v54 + 120) )
         {
           goto LABEL_91;
         }
       }
-      v48 = v56;
+      v46 = v54;
     }
 LABEL_91:
-    *(_QWORD *)&v94 = *((_QWORD *)v3 + 53);
-    *((_QWORD *)v3 + 53) = &v94;
-    *((_QWORD *)&v94 + 1) = v48;
-    HMLockObject((__int64)v48);
+    *(_QWORD *)&v92 = *((_QWORD *)v3 + 53);
+    *((_QWORD *)v3 + 53) = &v92;
+    *((_QWORD *)&v92 + 1) = v46;
+    HMLockObject((__int64)v46);
     if ( tagWND::HasState((__int64)a1, 256) )
     {
-      xxxEnableWindow(v48, 1);
-      v59 = xxxActivateWindowWithOptions(v48, v52 + 2, v51, 1LL);
+      xxxEnableWindow(v46, 1);
+      v57 = xxxActivateWindowWithOptions(v46, v50 + 2, v49, 1LL);
     }
     else
     {
 LABEL_93:
-      v59 = xxxActivateWindowWithOptions(v48, v52 + 2, v51, 1LL);
-      if ( !v52 )
+      v57 = xxxActivateWindowWithOptions(v46, v50 + 2, v49, 1LL);
+      if ( !v50 )
       {
         goto LABEL_95;
       }
     }
-    ThreadUnlock1(v58, v57, v60);
+    ThreadUnlock1(v56, v55, v58);
 LABEL_95:
-    if ( v59 )
+    if ( v57 )
     {
-      if ( v52 )
+      if ( v50 )
       {
         goto LABEL_108;
       }
     }
-    else if ( !v52 )
+    else if ( !v50 )
     {
       goto LABEL_100;
     }
-    v61 = tagTHREADINFO::GetQ(v3);
-    if ( a1 == (__int64 *)tagQ::GetActiveWindow(v61) )
+    v59 = tagTHREADINFO::GetQ(v3);
+    if ( a1 == (__int64 *)tagQ::GetActiveWindow(v59) )
     {
 LABEL_100:
-      v62 = tagTHREADINFO::GetQ(v3);
-      tagQ::SetActiveWindow((__int64)v62, 0LL);
-      v63 = tagTHREADINFO::GetQ(v3);
-      v64 = tagQ::UnlockFocusWnd((__int64)v63);
-      v65 = (struct tagWND *)v64;
-      if ( (*gpsi & 4) != 0 && v64 )
+      v60 = tagTHREADINFO::GetQ(v3);
+      tagQ::SetActiveWindow((__int64)v60, 0LL);
+      v61 = tagTHREADINFO::GetQ(v3);
+      v62 = tagQ::UnlockFocusWnd((__int64)v61);
+      v63 = (struct tagWND *)v62;
+      if ( (*gpsi & 4) != 0 && v62 )
       {
-        *(_QWORD *)&v99 = *((_QWORD *)v3 + 53);
-        *((_QWORD *)v3 + 53) = &v99;
-        *((_QWORD *)&v99 + 1) = v64;
-        HMLockObject(v64);
-        xxxFocusSetInputContext(v65, 0, 0);
-        v65 = (struct tagWND *)ThreadUnlock1(v67, v66, v68);
+        *(_QWORD *)&v97 = *((_QWORD *)v3 + 53);
+        *((_QWORD *)v3 + 53) = &v97;
+        *((_QWORD *)&v97 + 1) = v62;
+        HMLockObject(v62);
+        xxxFocusSetInputContext(v63, 0, 0);
+        v63 = (struct tagWND *)ThreadUnlock1(v65, v64, v66);
       }
       if ( tagTHREADINFO::GetQ(v3) == (struct tagQ *)gpqForeground )
       {
-        if ( v65 )
+        if ( v63 )
         {
-          zzzInputFocusLostWindowEvent(v65, 9);
+          zzzInputFocusLostWindowEvent(v63, 9);
         }
         xxxWindowEvent(0x8005u, 0LL, -4, 0, 0);
         xxxWindowEvent(3u, 0LL, 0, 0, 1);
@@ -500,32 +497,32 @@ LABEL_100:
       zzzInternalDestroyCaret();
     }
 LABEL_108:
-    v23 = (__int64)(a1 + 17);
+    v21 = (__int64)(a1 + 17);
   }
-  v69 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 15));
-  if ( v69 )
+  v67 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 15));
+  if ( v67 )
   {
-    if ( HmgLockResultBase<META>::operator bool((_QWORD *)(v69 + 120), v69) )
+    if ( HmgLockResultBase<META>::operator bool((_QWORD *)(v67 + 120)) )
     {
       do
       {
-        v72 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v71);
+        v70 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v69);
       }
-      while ( HmgLockResultBase<META>::operator bool((_QWORD *)(v72 + 120), v72) );
+      while ( HmgLockResultBase<META>::operator bool((_QWORD *)(v70 + 120)) );
     }
-    if ( a1 == (__int64 *)SharedPointerBase<tagSBINFO>::operator unsigned __int64(v70 + 200) )
+    if ( a1 == (__int64 *)SharedPointerBase<tagSBINFO>::operator unsigned __int64(v68 + 200) )
     {
-      v74 = EPOINTFIX::EPOINTFIX(v73);
-      if ( (*(_BYTE *)(_HMPheFromObject(v75) + 25) & 1) != 0 )
+      v72 = EPOINTFIX::EPOINTFIX(v71);
+      if ( (*(_BYTE *)(_HMPheFromObject(v73) + 25) & 1) != 0 )
       {
-        v76 = UnlockPointer((__int64)v74);
-        HMAssignmentUnlock(v76);
+        v74 = UnlockPointer((__int64)v72);
+        HMAssignmentUnlock(v74);
       }
       else
       {
-        v77 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 15));
-        v101 = *(_OWORD *)LockPointer(&v94, (__int64)v74, v77);
-        HMAssignmentLock((__int64)&v101, 0LL);
+        v75 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 15));
+        v99 = *(_OWORD *)LockPointer(&v92, (__int64)v72, v75);
+        HMAssignmentLock((__int64)&v99, 0LL);
       }
     }
   }
@@ -553,23 +550,23 @@ LABEL_108:
   {
     goto LABEL_139;
   }
-  if ( (*(_BYTE *)(*(_QWORD *)(SharedPointerBase<tagSBINFO>::operator unsigned __int64(v23) + 8) + 10LL) & 1) != 0 )
+  if ( (*(_BYTE *)(*(_QWORD *)(SharedPointerBase<tagSBINFO>::operator unsigned __int64(v21) + 8) + 10LL) & 1) != 0 )
   {
     goto LABEL_139;
   }
-  v79 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v78);
-  if ( !tagCLS::RedirectedFieldatomClassName<unsigned short>::operator!=(v79 + 24, (_WORD *)(v80 + 898)) || v6 )
+  v77 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v76);
+  if ( !tagCLS::RedirectedFieldatomClassName<unsigned short>::operator!=(v77 + 24, (_WORD *)(v78 + 898)) || v6 )
   {
     goto LABEL_139;
   }
   if ( (*(_BYTE *)(a1[5] + 31) & 0x40) != 0 )
   {
     if ( HmgLockResultBase<META>::operator bool(a1 + 13)
-      && (unsigned int)ImeCanDestroyDefIMEforChild(v83, (struct tagWND *)a1) )
+      && (unsigned int)ImeCanDestroyDefIMEforChild(v81, (struct tagWND *)a1) )
     {
-      v82 = *((_QWORD *)v3 + 99);
+      v80 = *((_QWORD *)v3 + 99);
 LABEL_134:
-      xxxDestroyWindow(v82);
+      xxxDestroyWindow(v80);
     }
   }
   else
@@ -579,8 +576,8 @@ LABEL_134:
     zzzEndDeferWinEventNotify();
     if ( CanDestroyDefIME )
     {
-      v82 = *((_QWORD *)v3 + 99);
-      if ( v82 )
+      v80 = *((_QWORD *)v3 + 99);
+      if ( v80 )
       {
         goto LABEL_134;
       }
@@ -588,46 +585,46 @@ LABEL_134:
   }
   if ( *((_QWORD *)v3 + 99) && *((_DWORD *)v3 + 230) == 1 && tagWND::HasState((__int64)a1, 0x10000000) )
   {
-    xxxDestroyWindow(v84);
+    xxxDestroyWindow(v82);
   }
 LABEL_139:
   if ( !SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13)) || v6 )
   {
     goto LABEL_149;
   }
-  v85 = *(_LIST_ENTRY **)(SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13)) + 16);
-  if ( (__int64 *)v85[90].Blink == a1 )
+  v83 = *(_LIST_ENTRY **)(SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13)) + 16);
+  if ( (__int64 *)v83[90].Blink == a1 )
   {
-    v86 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)&v85[90].Blink);
-    HMAssignmentUnlock((__int64)v86);
-    DisassociateShellFrameAppThreads2(v85, (__int64)v3);
+    v84 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)&v83[90].Blink);
+    HMAssignmentUnlock((__int64)v84);
+    DisassociateShellFrameAppThreads2(v83, (__int64)v3);
   }
   if ( (*(_BYTE *)(a1[5] + 31) & 0xC0) == 0x40 && !IsTopLevelWindow((__int64)a1) )
   {
-    v87 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
-    if ( v88 != *(_QWORD *)(v87 + 16) )
+    v85 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
+    if ( v86 != *(_QWORD *)(v85 + 16) )
     {
-      v89 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
-      zzzAttachThreadInput(v90, *(_QWORD *)(v89 + 16), 0);
+      v87 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
+      zzzAttachThreadInput(v88, *(_QWORD *)(v87 + 16), 0);
     }
   }
   if ( SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13)) )
   {
-    v91 = (__int64 *)SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
-    UnlinkWindow((__int64)a1, v91);
+    v89 = (__int64 *)SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)(a1 + 13));
+    UnlinkWindow((__int64)a1, v89);
     SetWF((struct tagWND *)a1, 0x380u);
-    xxxFreeWindow((struct tagDESKTOP *)a1, (__int64)v96);
+    xxxFreeWindow((struct tagDESKTOP *)a1, (__int64)v94);
   }
   else
   {
 LABEL_149:
     SetWF((struct tagWND *)a1, 0x380u);
-    xxxFreeWindow((struct tagDESKTOP *)a1, (__int64)v96);
+    xxxFreeWindow((struct tagDESKTOP *)a1, (__int64)v94);
     if ( v6 )
     {
-      v92 = operator~(0x10000000);
-      v93 = operator&(*((_DWORD *)v3 + 124), v92);
-      *((_DWORD *)v3 + 124) = operator|(v93, v103);
+      v90 = operator~(0x10000000);
+      v91 = operator&(*((_DWORD *)v3 + 124), v90);
+      *((_DWORD *)v3 + 124) = operator|(v91, v101);
     }
   }
   return 1LL;

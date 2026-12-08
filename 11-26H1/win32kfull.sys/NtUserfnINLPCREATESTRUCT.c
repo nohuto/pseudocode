@@ -19,93 +19,92 @@ __int64 __fastcall NtUserfnINLPCREATESTRUCT(
         int a7)
 {
   __int64 v10; // rsi
-  int v11; // edx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // rbx
-  _OWORD *v15; // rax
-  _BYTE *v16; // rax
-  __int64 v17; // rdi
-  _WORD *v18; // rax
-  __int64 v19; // rdi
-  _BYTE *v20; // rax
+  __int64 v11; // rdx
+  ULONG64 v12; // rcx
+  __int64 v13; // rbx
+  _OWORD *v14; // rax
+  _BYTE *v15; // rax
+  __int64 v16; // rdi
+  _WORD *v17; // rax
+  __int64 v18; // rdi
+  _BYTE *v19; // rax
   __int64 UserSessionState; // rax
-  _OWORD v23[3]; // [rsp+30h] [rbp-B8h] BYREF
+  _OWORD v22[3]; // [rsp+30h] [rbp-B8h] BYREF
   volatile void *Address[2]; // [rsp+60h] [rbp-88h]
-  volatile void *v25[2]; // [rsp+70h] [rbp-78h]
-  unsigned __int64 v26; // [rsp+80h] [rbp-68h]
-  _BYTE *v27; // [rsp+88h] [rbp-60h]
-  unsigned __int64 v28; // [rsp+90h] [rbp-58h]
-  _BYTE *v29; // [rsp+98h] [rbp-50h]
-  __int64 v30; // [rsp+A0h] [rbp-48h]
-  __int64 v31; // [rsp+A8h] [rbp-40h]
+  volatile void *v24[2]; // [rsp+70h] [rbp-78h]
+  unsigned __int64 v25; // [rsp+80h] [rbp-68h]
+  _BYTE *v26; // [rsp+88h] [rbp-60h]
+  unsigned __int64 v27; // [rsp+90h] [rbp-58h]
+  _BYTE *v28; // [rsp+98h] [rbp-50h]
+  __int64 v29; // [rsp+A0h] [rbp-48h]
+  __int64 v30; // [rsp+A8h] [rbp-40h]
 
   v10 = a1;
-  memset_0(v23, 0, 0x70uLL);
+  memset_0(v22, 0, 0x70uLL);
   PtiCurrent();
-  v14 = 0LL;
+  v13 = 0LL;
   if ( a4 )
   {
-    LODWORD(v12) = MmUserProbeAddress;
-    v15 = (_OWORD *)a4;
+    v12 = MmUserProbeAddress;
+    v14 = (_OWORD *)a4;
     if ( a4 >= MmUserProbeAddress )
     {
-      v15 = (_OWORD *)MmUserProbeAddress;
+      v14 = (_OWORD *)MmUserProbeAddress;
     }
-    v23[0] = *v15;
-    v23[1] = v15[1];
-    v23[2] = v15[2];
-    *(_OWORD *)Address = v15[3];
-    *(_OWORD *)v25 = v15[4];
-    v16 = Address[1];
+    v22[0] = *v14;
+    v22[1] = v14[1];
+    v22[2] = v14[2];
+    *(_OWORD *)Address = v14[3];
+    *(_OWORD *)v24 = v14[4];
+    v15 = Address[1];
     if ( a7 )
     {
       if ( Address[1] )
       {
         RtlReadUCharFromUser(Address[1]);
-        v16 = Address[1];
+        v15 = Address[1];
       }
-      v27 = v16;
-      HIDWORD(v26) |= 0x80000000;
-      v19 = -1LL;
-      if ( v16 )
+      v26 = v15;
+      HIDWORD(v25) |= 0x80000000;
+      v18 = -1LL;
+      if ( v15 )
       {
         v12 = -1LL;
         do
         {
           ++v12;
         }
-        while ( v16[v12] );
-        LODWORD(v26) = v12;
-        HIDWORD(v26) = (v12 + 1) | 0x80000000;
+        while ( v15[v12] );
+        LODWORD(v25) = v12;
+        HIDWORD(v25) = (v12 + 1) | 0x80000000;
       }
       else
       {
-        v26 = 0x8000000000000000uLL;
+        v25 = 0x8000000000000000uLL;
       }
-      v20 = v25[0];
-      if ( ((unsigned __int64)v25[0] & 0xFFFFFFFFFFFF0000uLL) != 0 )
+      v19 = v24[0];
+      if ( ((unsigned __int64)v24[0] & 0xFFFFFFFFFFFF0000uLL) != 0 )
       {
-        if ( v25[0] )
+        if ( v24[0] )
         {
-          RtlReadUCharFromUser(v25[0]);
-          v20 = v25[0];
+          RtlReadUCharFromUser(v24[0]);
+          v19 = v24[0];
         }
-        v29 = v20;
-        HIDWORD(v28) |= 0x80000000;
-        if ( v20 )
+        v28 = v19;
+        HIDWORD(v27) |= 0x80000000;
+        if ( v19 )
         {
           do
           {
-            ++v19;
+            ++v18;
           }
-          while ( v20[v19] );
-          LODWORD(v28) = v19;
-          HIDWORD(v28) = (v19 + 1) | 0x80000000;
+          while ( v19[v18] );
+          LODWORD(v27) = v18;
+          HIDWORD(v27) = (v18 + 1) | 0x80000000;
         }
         else
         {
-          v28 = 0x8000000000000000uLL;
+          v27 = 0x8000000000000000uLL;
         }
       }
     }
@@ -113,54 +112,54 @@ __int64 __fastcall NtUserfnINLPCREATESTRUCT(
     {
       if ( Address[1] )
       {
-        v30 = 1LL;
+        v29 = 1LL;
         ProbeForRead(Address[1], 1uLL, 2u);
-        v16 = Address[1];
+        v15 = Address[1];
       }
-      v27 = v16;
-      v11 = 0x7FFFFFFF;
-      HIDWORD(v26) &= ~0x80000000;
-      v17 = -1LL;
-      if ( v16 )
+      v26 = v15;
+      v11 = 0x7FFFFFFFLL;
+      HIDWORD(v25) &= ~0x80000000;
+      v16 = -1LL;
+      if ( v15 )
       {
         v12 = -1LL;
         do
         {
           ++v12;
         }
-        while ( *(_WORD *)&v16[2 * v12] );
-        LODWORD(v26) = 2 * v12;
-        HIDWORD(v26) = (2 * v12 + 2) & 0x7FFFFFFF;
+        while ( *(_WORD *)&v15[2 * v12] );
+        LODWORD(v25) = 2 * v12;
+        HIDWORD(v25) = (2 * v12 + 2) & 0x7FFFFFFF;
       }
       else
       {
-        v26 = 0LL;
+        v25 = 0LL;
       }
-      v18 = v25[0];
-      if ( ((unsigned __int64)v25[0] & 0xFFFFFFFFFFFF0000uLL) != 0 )
+      v17 = v24[0];
+      if ( ((unsigned __int64)v24[0] & 0xFFFFFFFFFFFF0000uLL) != 0 )
       {
-        if ( v25[0] )
+        if ( v24[0] )
         {
-          v31 = 1LL;
-          ProbeForRead(v25[0], 1uLL, 2u);
-          v18 = v25[0];
-          v11 = 0x7FFFFFFF;
+          v30 = 1LL;
+          ProbeForRead(v24[0], 1uLL, 2u);
+          v17 = v24[0];
+          v11 = 0x7FFFFFFFLL;
         }
-        v29 = v18;
-        HIDWORD(v28) &= ~0x80000000;
-        if ( v18 )
+        v28 = v17;
+        HIDWORD(v27) &= ~0x80000000;
+        if ( v17 )
         {
           do
           {
-            ++v17;
+            ++v16;
           }
-          while ( v18[v17] );
-          LODWORD(v28) = 2 * v17;
-          HIDWORD(v28) = (2 * v17 + 2) & 0x7FFFFFFF;
+          while ( v17[v16] );
+          LODWORD(v27) = 2 * v16;
+          HIDWORD(v27) = (2 * v16 + 2) & 0x7FFFFFFF;
         }
         else
         {
-          v28 = 0LL;
+          v27 = 0LL;
         }
       }
       v10 = a1;
@@ -168,15 +167,15 @@ __int64 __fastcall NtUserfnINLPCREATESTRUCT(
   }
   else if ( a2 == 129 )
   {
-    return v14;
+    return v13;
   }
-  UserSessionState = W32GetUserSessionState(v12, v11, v13);
+  UserSessionState = W32GetUserSessionState(v12, v11);
   return (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, unsigned __int64, __int64))(UserSessionState
                                                                                         + 8LL * ((a6 + 6) & 0x1F)
                                                                                         + 72184))(
            v10,
            a2,
            a3,
-           (unsigned __int64)v23 & -(__int64)(a4 != 0),
+           (unsigned __int64)v22 & -(__int64)(a4 != 0),
            a5);
 }

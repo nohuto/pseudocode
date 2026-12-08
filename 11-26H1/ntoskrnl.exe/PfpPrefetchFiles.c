@@ -40,12 +40,12 @@ __int64 __fastcall PfpPrefetchFiles(__int64 *a1, char a2)
   __int64 v25; // rdx
   char v26; // r8
   int v27; // r11d
-  int v28; // r10d
+  signed int v28; // r10d
   __int64 i; // rdi
   __int64 v30; // r9
   __int64 v31; // rdx
   int v32; // ecx
-  int j; // edi
+  signed int j; // edi
   __int64 v34; // rdi
   int v35; // [rsp+30h] [rbp-68h]
   __int64 v36; // [rsp+40h] [rbp-58h]
@@ -196,7 +196,7 @@ LABEL_2:
         {
           *(_DWORD *)(v2 + 96) += v27;
         }
-        v7 = MmPrefetchPagesEx((unsigned int)v19, i, 0LL);
+        v7 = MmPrefetchPagesEx(v19, i, 0LL);
       }
       for ( j = 0; j < v19; ++j )
       {

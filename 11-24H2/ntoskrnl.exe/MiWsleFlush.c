@@ -28,14 +28,13 @@ __int64 __fastcall MiWsleFlush(__int64 a1, unsigned __int64 a2, char a3, __int64
   __int64 v9; // rsi
   __int64 v10; // rbp
   unsigned __int64 v11; // rbx
-  __int64 v12; // rdx
-  ULONG_PTR v13; // rax
-  int v14; // edx
-  unsigned int v15; // edi
-  __int64 v16; // rax
+  ULONG_PTR v12; // rax
+  int v13; // edx
+  unsigned int v14; // edi
+  __int64 v15; // rax
   __int64 result; // rax
-  unsigned int v18; // ebx
-  ULONG_PTR v19; // rax
+  unsigned int v17; // ebx
+  ULONG_PTR v18; // rax
 
   v4 = a4;
   v5 = a2;
@@ -48,16 +47,16 @@ __int64 __fastcall MiWsleFlush(__int64 a1, unsigned __int64 a2, char a3, __int64
     if ( (*(_DWORD *)(a1 + 184) & 0xF) != 0 )
     {
       v10 = 48 * ((v8 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-      v18 = 0;
+      v17 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 24), 0x3FuLL) )
       {
         do
         {
-          if ( (++v18 & HvlLongSpinCountMask) == 0
+          if ( (++v17 & HvlLongSpinCountMask) == 0
             && (HvlEnlightenments & 0x40) != 0
             && KiCheckVpBackingLongSpinWaitHypercall() )
           {
-            HvlNotifyLongSpinWait(v18);
+            HvlNotifyLongSpinWait(v17);
           }
           else
           {
@@ -90,10 +89,9 @@ __int64 __fastcall MiWsleFlush(__int64 a1, unsigned __int64 a2, char a3, __int64
       }
     }
     v11 = v8 & 0xFFFFFFFFFFFFFFFBuLL;
-    v12 = 0LL;
     if ( *(__int64 *)(v9 + 40) < 0 )
     {
-      v13 = MiPteForTrimmedProto(a1, v5, a3);
+      v12 = MiPteForTrimmedProto(a1, v5, a3);
     }
     else
     {
@@ -101,14 +99,14 @@ __int64 __fastcall MiWsleFlush(__int64 a1, unsigned __int64 a2, char a3, __int64
       {
         if ( ((*(_QWORD *)(v9 + 40) >> 60) & 7) == 4 && (_UNKNOWN *)a1 == &unk_140E38140 )
         {
-          v19 = MiPteForProtoPoolMadeDemandFill(v9);
+          v18 = MiPteForProtoPoolMadeDemandFill(v9);
           v11 |= 4uLL;
-          v15 = MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(v7, v19, v10 != 0 ? 66 : 2);
-          if ( v15 )
+          v14 = MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(v7, v18, v10 != 0 ? 66 : 2);
+          if ( v14 )
           {
             v5 &= 0xFFFFFFFFFFFFF000uLL;
             MiFlushSingleTbEntry(v5, 1, 1);
-            v15 = 0;
+            v14 = 0;
           }
           _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           goto LABEL_19;
@@ -127,17 +125,16 @@ __int64 __fastcall MiWsleFlush(__int64 a1, unsigned __int64 a2, char a3, __int64
           }
           return 0LL;
         }
-        v12 = 1LL;
       }
-      v13 = MiSwizzleInvalidPte(v8 & 0xFFFFFFFFFF000LL | (32 * ((*(_DWORD *)(v9 + 16) >> 5) & 0x1F | 0x40LL)), v12);
-      if ( v14 )
+      v12 = MiSwizzleInvalidPte(v8 & 0xFFFFFFFFFF000LL | (32 * ((*(_DWORD *)(v9 + 16) >> 5) & 0x1F | 0x40LL)));
+      if ( v13 )
       {
-        MiUnlockNestedPageTableWritePte(a1, (unsigned __int64)v7, v13, 0);
-        v15 = 1;
+        MiUnlockNestedPageTableWritePte(a1, (unsigned __int64)v7, v12, 0);
+        v14 = 1;
         goto LABEL_15;
       }
     }
-    v15 = MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(v7, v13, v10 != 0 ? 0x40 : 0) != 0;
+    v14 = MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(v7, v12, v10 != 0 ? 0x40 : 0) != 0;
 LABEL_15:
     if ( v10 )
     {
@@ -149,10 +146,10 @@ LABEL_15:
     }
 LABEL_19:
     *(_QWORD *)(v4 + 8LL * *(unsigned int *)(v4 + 12376) + 12384) = v11;
-    v16 = *(unsigned int *)(v4 + 16488);
+    v15 = *(unsigned int *)(v4 + 16488);
     ++*(_DWORD *)(v4 + 12376);
-    *(_QWORD *)(v4 + 8 * v16 + 16496) = v5;
-    result = v15;
+    *(_QWORD *)(v4 + 8 * v15 + 16496) = v5;
+    result = v14;
     ++*(_DWORD *)(v4 + 16488);
     return result;
   }

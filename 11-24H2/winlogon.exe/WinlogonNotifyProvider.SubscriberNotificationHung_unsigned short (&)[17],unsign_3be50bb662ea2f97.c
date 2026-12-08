@@ -15,34 +15,33 @@ char __fastcall WinlogonNotifyProvider::SubscriberNotificationHung<unsigned shor
 {
   const struct _tlgProvider_t *v6; // rax
   __int64 v7; // r8
-  __int64 v8; // r8
-  __int64 v9; // r9
-  int v10; // ecx
-  __int64 v12; // [rsp+40h] [rbp-28h] BYREF
-  const BYTE *v13; // [rsp+48h] [rbp-20h] BYREF
-  const BYTE *v14; // [rsp+50h] [rbp-18h] BYREF
-  int v15; // [rsp+88h] [rbp+20h] BYREF
+  __int64 v8; // r9
+  int v9; // ecx
+  __int64 v11; // [rsp+40h] [rbp-28h] BYREF
+  const BYTE *v12; // [rsp+48h] [rbp-20h] BYREF
+  const BYTE *v13; // [rsp+50h] [rbp-18h] BYREF
+  int v14; // [rsp+88h] [rbp+20h] BYREF
 
   v6 = WinlogonNotifyProvider::Provider();
   if ( *(_DWORD *)v6 > 5u )
   {
-    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL, v7, v6);
+    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL);
     if ( (_BYTE)v6 )
     {
-      v10 = *a3;
-      v13 = *a2;
-      v15 = v10;
-      v12 = 0x1000000LL;
-      v14 = a1;
+      v9 = *a3;
+      v12 = *a2;
+      v14 = v9;
+      v11 = 0x1000000LL;
+      v13 = a1;
       LOBYTE(v6) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                     v9,
-                     byte_1400CF1D5,
                      v8,
-                     v9,
-                     &v14,
+                     byte_1400CF1D5,
+                     v7,
+                     v8,
                      &v13,
-                     (__int64)&v15,
-                     (__int64)&v12);
+                     &v12,
+                     (__int64)&v14,
+                     (__int64)&v11);
     }
   }
   return (char)v6;

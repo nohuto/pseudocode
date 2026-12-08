@@ -21,7 +21,7 @@
 
 void __fastcall PopTraceThermalRequestPassiveHistogram(__int64 a1)
 {
-  __int64 *v2; // rbx
+  unsigned __int64 *v2; // rbx
   _QWORD *DeviceAttachmentBaseRefWithTag; // rax
   void *v4; // rdi
   __int64 v5; // r14
@@ -70,10 +70,10 @@ void __fastcall PopTraceThermalRequestPassiveHistogram(__int64 a1)
   }
   PoStoreDiagnosticContext(*(_QWORD *)(a1 + 24), 0LL, NumberOfBytes);
   Pool2 = (unsigned __int64 *)ExAllocatePool2(POOL_FLAG_PAGED, NumberOfBytes[0], 'PEVT');
-  v2 = (__int64 *)Pool2;
+  v2 = Pool2;
   if ( Pool2
     && (int)PoStoreDiagnosticContext(*(_QWORD *)(a1 + 24), Pool2, NumberOfBytes) >= 0
-    && (PopDiagSnapPassiveHistogram(a1 + 40, (__int64)v24, v2[2]) || PopThermalTelemetryVerbosity) )
+    && (PopDiagSnapPassiveHistogram(a1 + 40, (__int64)v24) || PopThermalTelemetryVerbosity) )
   {
     v8 = (const WCHAR *)((char *)v2 + v7);
     if ( (unsigned int)Feature_Servicing_CoolingFrameworkDeviceCleanupFix__private_IsEnabledDeviceUsageNoInline() )

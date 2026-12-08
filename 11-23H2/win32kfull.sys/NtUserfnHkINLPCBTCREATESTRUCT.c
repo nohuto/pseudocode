@@ -9,11 +9,7 @@
  *     xxxCallNextHookEx
  */
 
-__int64 __fastcall NtUserfnHkINLPCBTCREATESTRUCT(
-        unsigned int a1,
-        unsigned __int64 a2,
-        struct tagCBT_CREATEWNDW *a3,
-        int a4)
+__int64 __fastcall NtUserfnHkINLPCBTCREATESTRUCT(int a1, unsigned __int64 a2, struct tagCBT_CREATEWNDW *a3, int a4)
 {
   struct tagCBT_CREATEWNDW *v8; // rcx
   _BYTE *lpcs; // rcx

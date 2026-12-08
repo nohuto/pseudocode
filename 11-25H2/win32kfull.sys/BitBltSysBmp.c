@@ -20,7 +20,7 @@
  *     PrepareHDCBITSBitmap
  */
 
-__int64 __fastcall BitBltSysBmp(__int64 a1, LONG a2, unsigned int a3, int a4, int a5)
+__int64 __fastcall BitBltSysBmp(__int64 a1, LONG a2, LONG a3, int a4, int a5)
 {
   __int16 *OemBitmapInfoForDpi; // rdi
   __int16 *OemBitmapInfoForCurrentThread; // rsi
@@ -35,7 +35,7 @@ __int64 __fastcall BitBltSysBmp(__int64 a1, LONG a2, unsigned int a3, int a4, in
   LONG v20; // r15d
   int v21; // ecx
   int v22; // r9d
-  unsigned int v23; // r8d
+  LONG v23; // r8d
   int DCDpiScaleValue; // eax
 
   OemBitmapInfoForDpi = 0LL;

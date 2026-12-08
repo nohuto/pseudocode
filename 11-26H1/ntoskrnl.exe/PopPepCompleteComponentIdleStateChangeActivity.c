@@ -21,9 +21,8 @@ void __fastcall PopPepCompleteComponentIdleStateChangeActivity(__int64 a1, __int
   __int64 v6; // r14
   __int64 v7; // rbx
   unsigned __int64 v8; // rdi
-  __int64 v9; // r9
-  __int64 v10; // rax
-  unsigned int v11; // edx
+  __int64 v9; // rax
+  unsigned int v10; // edx
 
   if ( a2 )
   {
@@ -33,8 +32,8 @@ void __fastcall PopPepCompleteComponentIdleStateChangeActivity(__int64 a1, __int
     {
       if ( *(_BYTE *)(a1 + 124) )
       {
-        v10 = *(_QWORD *)(a2 + 24);
-        if ( (v10 & 4) != 0 || *(_DWORD *)(a2 + 180) && !*(_DWORD *)(a2 + 176) && (v10 & 2) != 0 )
+        v9 = *(_QWORD *)(a2 + 24);
+        if ( (v9 & 4) != 0 || *(_DWORD *)(a2 + 180) && !*(_DWORD *)(a2 + 176) && (v9 & 2) != 0 )
         {
           PopFxUpdateComponentPerfStateNominalChange(
             *(_QWORD *)(a1 + 32),
@@ -77,10 +76,10 @@ LABEL_13:
     v8 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v7 + 200));
     if ( *(_DWORD *)(v7 + 216) == 2 )
     {
-      v11 = *(_DWORD *)(v7 + 212);
-      if ( v11 != -1 && (unsigned int)v6 >= v11 )
+      v10 = *(_DWORD *)(v7 + 212);
+      if ( v10 != -1 && (unsigned int)v6 >= v10 )
       {
-        PopFxUpdateAccountingActiveTime(v7 + 200, *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart, 0LL, v9);
+        PopFxUpdateAccountingActiveTime(v7 + 200, *(unsigned __int64 *)&SharedUserData.InterruptTime.LowPart, 0LL);
         *(_BYTE *)(v7 + 208) = 0;
       }
     }

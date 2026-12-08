@@ -53,7 +53,7 @@ char *__fastcall CCrossProcessBaseEndpoint<StaticControlData_V2,VolatileControlD
       v18 = 1;
       goto LABEL_8;
     }
-    AudCPTraceLoggingErrorHelper("IsValidQueueIndex", 0x2Cu, 2147500037LL);
+    AudCPTraceLoggingErrorHelper("IsValidQueueIndex");
   }
   *a2 = a1[17];
   v15 = (unsigned int *)a1[11];

@@ -376,9 +376,9 @@ LABEL_8:
         {
           v94 = (struct CMILMatrix *)(v15 + 80);
           v95 = *(void (__fastcall **)(CMatrixTransform3D *, const struct D2D_SIZE_F *, struct CMILMatrix *))(*(_QWORD *)v15 + 200LL);
-          if ( (char *)v95 == (char *)CComponentTransform3D::GetRealization )
+          if ( v95 == CComponentTransform3D::GetRealization )
           {
-            CComponentTransform3D::GetRealization((CComponentTransform3D *)v15, v37, v94, (__int64)v95);
+            CComponentTransform3D::GetRealization((CComponentTransform3D *)v15, v37, v94);
           }
           else if ( v95 == CMatrixTransform::GetRealization )
           {
@@ -419,9 +419,9 @@ LABEL_8:
       {
         v40 = (struct CMILMatrix *)(v15 + 80);
         v41 = *(void (__fastcall **)(CMatrixTransform3D *, const struct D2D_SIZE_F *, struct CMILMatrix *))(*(_QWORD *)v15 + 200LL);
-        if ( (char *)v41 == (char *)CComponentTransform3D::GetRealization )
+        if ( v41 == CComponentTransform3D::GetRealization )
         {
-          CComponentTransform3D::GetRealization((CComponentTransform3D *)v15, v37, v40, (__int64)v41);
+          CComponentTransform3D::GetRealization((CComponentTransform3D *)v15, v37, v40);
         }
         else if ( v41 == CMatrixTransform::GetRealization )
         {
@@ -1040,7 +1040,7 @@ LABEL_97:
       *a4 = 1;
       if ( v16 )
       {
-        Matrix = (__m128 *)CTransform3D::GetMatrix(v16, (const struct D2D_SIZE_F *)this + 18, (__int64)v16, v8);
+        Matrix = (__m128 *)CTransform3D::GetMatrix(v16, (const struct D2D_SIZE_F *)this + 18);
         CMILMatrix::Multiply(Matrix, (__m128 *)a5, a5);
         *a4 = 1;
       }

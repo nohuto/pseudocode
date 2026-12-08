@@ -41,7 +41,7 @@ __int64 __fastcall SepDereferenceAntiTamperEntry(unsigned int a1, __int64 a2)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire((__int64)&AntiTamperSessionMapLock, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&AntiTamperSessionMapLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&AntiTamperSessionMapLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&AntiTamperSessionMapLock, 0, v6, (__int64)&AntiTamperSessionMapLock);
@@ -66,7 +66,7 @@ __int64 __fastcall SepDereferenceAntiTamperEntry(unsigned int a1, __int64 a2)
   v8 = (volatile signed __int32 *)BugCheckParameter2;
   v9 = BugCheckParameter2;
   --v7->KernelApcDisable;
-  v10 = KeAbPreAcquire(v9, 0LL, 0LL);
+  v10 = KeAbPreAcquire(v9, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64(v8, 0LL) )
   {

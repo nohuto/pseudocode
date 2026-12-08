@@ -8,77 +8,75 @@
  *     EtwpQueryUsedProcessorCount
  */
 
-__int64 __fastcall EtwpAllocateTraceBufferPool(_DWORD *a1)
+__int64 __fastcall EtwpAllocateTraceBufferPool(unsigned int *a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
   unsigned int SystemMaximumBufferCount; // eax
-  int v5; // r10d
-  int v6; // edx
-  unsigned int v7; // r8d
-  unsigned int v8; // edi
+  int v3; // r10d
+  unsigned int v4; // edx
+  unsigned int v5; // r8d
+  unsigned int v6; // edi
+  unsigned int v7; // eax
+  unsigned int v8; // ecx
   unsigned int v9; // eax
-  unsigned int v10; // ecx
-  unsigned int v11; // eax
-  unsigned int v12; // eax
-  unsigned int v14; // ecx
+  unsigned int v10; // eax
+  unsigned int v12; // ecx
 
   EtwpQueryUsedProcessorCount((__int64)a1);
-  SystemMaximumBufferCount = EtwpGetSystemMaximumBufferCount((__int64)a1, v2, v3);
-  v6 = a1[3];
-  v7 = 2 * v5;
-  if ( (v6 & 0x4000000) != 0 && (v6 & 0x400) != 0 )
+  SystemMaximumBufferCount = EtwpGetSystemMaximumBufferCount(a1);
+  v4 = a1[3];
+  v5 = 2 * v3;
+  if ( (v4 & 0x4000000) != 0 && (v4 & 0x400) != 0 )
   {
-    v7 += 4;
+    v5 += 4;
   }
-  v8 = v7;
-  if ( SystemMaximumBufferCount >= v7 )
+  v6 = v5;
+  if ( SystemMaximumBufferCount >= v5 )
   {
-    v8 = SystemMaximumBufferCount;
+    v6 = SystemMaximumBufferCount;
   }
-  v9 = a1[59];
-  v10 = v8;
-  if ( v9 <= v7 )
+  v7 = a1[59];
+  v8 = v6;
+  if ( v7 <= v5 )
   {
-    v9 = v7;
+    v7 = v5;
   }
-  if ( v9 < v8 )
+  if ( v7 < v6 )
   {
-    v10 = v9;
+    v8 = v7;
   }
-  v11 = a1[56];
-  a1[59] = v10;
-  if ( v11 <= v7 )
+  v9 = a1[56];
+  a1[59] = v8;
+  if ( v9 <= v5 )
   {
-    v11 = v7;
+    v9 = v5;
   }
-  if ( v11 < v8 )
+  if ( v9 < v6 )
   {
-    v8 = v11;
+    v6 = v9;
   }
-  a1[56] = v8;
-  if ( v8 > v10 )
+  a1[56] = v6;
+  if ( v6 > v8 )
   {
-    a1[59] = v8;
-    v10 = v8;
+    a1[59] = v6;
+    v8 = v6;
   }
-  if ( (v6 & 0x400) != 0 )
+  if ( (v4 & 0x400) != 0 )
   {
-    a1[59] = v8;
-    v10 = v8;
+    a1[59] = v6;
+    v8 = v6;
   }
-  if ( (v6 & 0x40000) != 0 )
+  if ( (v4 & 0x40000) != 0 )
   {
     return 0LL;
   }
-  v12 = a1[53];
-  if ( v12 )
+  v10 = a1[53];
+  if ( v10 )
   {
-    v14 = v10 - v5 - 1;
-    if ( v12 > v14 )
+    v12 = v8 - v3 - 1;
+    if ( v10 > v12 )
     {
-      a1[53] = v14;
+      a1[53] = v12;
     }
   }
-  return (unsigned int)EtwpAllocateFreeBuffers((__int64)a1, v8) < v8 ? 0xC0000017 : 0;
+  return (unsigned int)EtwpAllocateFreeBuffers((__int64)a1, v6) < v6 ? 0xC0000017 : 0;
 }

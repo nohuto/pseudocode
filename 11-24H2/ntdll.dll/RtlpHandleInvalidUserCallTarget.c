@@ -11,7 +11,7 @@
  *     RtlpUnsuppressForwardReferencingCallTarget
  */
 
-int __fastcall RtlpHandleInvalidUserCallTarget(PVOID Address, __int64 a2, __int64 a3)
+int __fastcall RtlpHandleInvalidUserCallTarget(PVOID Address)
 {
   int result; // eax
 
@@ -19,7 +19,7 @@ int __fastcall RtlpHandleInvalidUserCallTarget(PVOID Address, __int64 a2, __int6
   {
     return RtlpGuardGrantSuppressedCallAccess((__int64)Address, 1u);
   }
-  if ( !(unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(Address, a2, a3)
+  if ( !LdrControlFlowGuardEnforcedWithExportSuppression()
     || !RtlGuardIsExportSuppressedAddress(Address)
     || (result = RtlpUnsuppressForwardReferencingCallTarget(Address), result < 0) )
   {

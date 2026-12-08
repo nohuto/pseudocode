@@ -12,80 +12,76 @@
  *     KxReleaseQueuedSpinLock
  */
 
-__int64 __fastcall IopUpdateFunctionPointers(int a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall IopUpdateFunctionPointers(int a1, char a2, char a3)
 {
-  char v4; // si
-  char v5; // di
-  int v7; // ebx
-  volatile __int32 *v8; // rcx
+  int v6; // ebx
+  volatile __int32 *v7; // rcx
+  __int32 v8; // eax
   __int32 v9; // eax
-  __int32 v10; // eax
   __int64 result; // rax
   unsigned __int64 OldIrql; // rbx
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  bool v15; // zf
-  _KLOCK_QUEUE_HANDLE v16; // [rsp+20h] [rbp-28h] BYREF
+  bool v14; // zf
+  _KLOCK_QUEUE_HANDLE v15; // [rsp+20h] [rbp-28h] BYREF
 
-  v4 = a3;
-  v5 = a2;
-  memset(&v16, 0, sizeof(v16));
-  if ( !(_BYTE)a3 )
+  memset(&v15, 0, sizeof(v15));
+  if ( !a3 )
   {
-    KeAcquireInStackQueuedSpinLock(&IopFunctionPointerLock, &v16);
+    KeAcquireInStackQueuedSpinLock(&IopFunctionPointerLock, &v15);
   }
-  if ( v5 )
+  if ( a2 )
   {
-    v7 = IopFunctionPointerMask | a1;
+    v6 = IopFunctionPointerMask | a1;
   }
   else
   {
-    v7 = IopFunctionPointerMask & ~a1;
+    v6 = IopFunctionPointerMask & ~a1;
   }
-  IopFunctionPointerMask = v7;
-  if ( (v7 & 1) != 0 )
+  IopFunctionPointerMask = v6;
+  if ( (v6 & 1) != 0 )
   {
     _InterlockedExchange(&IopDispatchAllocateIrp, 1);
     _InterlockedExchange(&IopDispatchCallDriver, 1);
-    v8 = &IopDispatchFreeIrp;
+    v7 = &IopDispatchFreeIrp;
     _InterlockedExchange(&IopDispatchCompleteRequest, 1);
-    v9 = 1;
+    v8 = 1;
   }
   else
   {
     _InterlockedExchange(&IopDispatchFreeIrp, 0);
-    v8 = &IopDispatchAllocateIrp;
-    v10 = (IopFunctionPointerMask & 2) != 0 ? 3 : 0;
-    _InterlockedExchange(&IopDispatchCallDriver, v10);
-    a2 = (unsigned int)_InterlockedExchange(&IopDispatchCompleteRequest, v10);
+    v7 = &IopDispatchAllocateIrp;
+    v9 = (IopFunctionPointerMask & 2) != 0 ? 3 : 0;
+    _InterlockedExchange(&IopDispatchCallDriver, v9);
+    _InterlockedExchange(&IopDispatchCompleteRequest, v9);
     if ( (IopFunctionPointerMask & 4) != 0 )
     {
-      v9 = 2;
+      v8 = 2;
     }
     else
     {
-      v9 = 0;
+      v8 = 0;
     }
   }
-  result = (unsigned int)_InterlockedExchange(v8, v9);
-  if ( !v4 )
+  result = (unsigned int)_InterlockedExchange(v7, v8);
+  if ( !a3 )
   {
-    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v16, a2, a3, a4);
-    OldIrql = v16.OldIrql;
+    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&v15);
+    OldIrql = v15.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       result = KeGetCurrentIrql();
       if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
         && (unsigned __int8)result <= 0xFu
-        && v16.OldIrql <= 0xFu
+        && v15.OldIrql <= 0xFu
         && (unsigned __int8)result >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        result = ~(unsigned __int16)(-1LL << (v16.OldIrql + 1));
-        v15 = ((unsigned int)result & SchedulerAssist[5]) == 0;
+        result = ~(unsigned __int16)(-1LL << (v15.OldIrql + 1));
+        v14 = ((unsigned int)result & SchedulerAssist[5]) == 0;
         SchedulerAssist[5] &= result;
-        if ( v15 )
+        if ( v14 )
         {
           result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }

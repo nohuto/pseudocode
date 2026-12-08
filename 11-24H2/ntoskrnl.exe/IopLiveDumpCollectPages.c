@@ -174,9 +174,9 @@ __int64 __fastcall IopLiveDumpCollectPages(__int64 a1)
           IopLiveDumpPopulateBitmapForDump(a1, v23);
           v27 = 0LL;
           KdDecodeDataBlock();
-          IopLiveDumpTraceNoArgs((__int64)LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_BUFFERING_START);
+          IopLiveDumpTraceNoArgs();
           IopLiveDumpInitiateCorralStateChange(a1 + 312, 4, &v27, v24);
-          IopLiveDumpTraceNoArgs((__int64)LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_BUFFERING_END);
+          IopLiveDumpTraceNoArgs();
           KdEncodeDataBlock();
           *(_QWORD *)(a1 + 528) = v27;
         }

@@ -19,7 +19,6 @@ char __fastcall COperationStatusTile::_ProcessBubbledOrDirectEvent(
         const struct DirectUI::Event *a2)
 {
   char v2; // di
-  const struct DirectUI::Event *v3; // rsi
   void **v5; // rbx
   void *v6; // rax
   __int64 v7; // rbx
@@ -46,14 +45,12 @@ char __fastcall COperationStatusTile::_ProcessBubbledOrDirectEvent(
   struct UID (__high *v29)(void); // [rsp+38h] [rbp+10h] BYREF
 
   v2 = 0;
-  v3 = a2;
   if ( (*((_DWORD *)a2 + 5) & 0xFFFFFFFD) == 0 )
   {
     v5 = (void **)((char *)a2 + 8);
     if ( *((_UNKNOWN **)a2 + 1) == OperationTileElement::SetDefaultFocus )
     {
-      LOBYTE(a2) = *((_BYTE *)a2 + 32);
-      COperationStatusTile::_SetDefaultKeyFocus(this, (__int64)a2);
+      COperationStatusTile::_SetDefaultKeyFocus(this, *((_BYTE *)a2 + 32));
       return 1;
     }
     if ( *((_DWORD *)a2 + 5) == 2 )
@@ -61,9 +58,9 @@ char __fastcall COperationStatusTile::_ProcessBubbledOrDirectEvent(
       v29 = DirectUI::Element::KeyboardNavigate;
       if ( operator==(v5, (__int64 (__fastcall **)(char *))&v29) )
       {
-        if ( ((*((_DWORD *)v3 + 8) - 8) & 0xFFFFFFFD) == 0 )
+        if ( ((*((_DWORD *)a2 + 8) - 8) & 0xFFFFFFFD) == 0 )
         {
-          DirectUI::Element::EnsureVisible(*(_QWORD *)v3);
+          DirectUI::Element::EnsureVisible(*(_QWORD *)a2);
         }
         return v2;
       }
@@ -77,8 +74,8 @@ char __fastcall COperationStatusTile::_ProcessBubbledOrDirectEvent(
         Selected = (unsigned __int8)DirectUI::Element::GetSelected(v10);
         *((_QWORD *)this + 47) = ConflictItemTile::s_CreateAggregatedInterruptResponseFromSingle(
                                    Selected,
-                                   *((_DWORD *)v3 + 8));
-        if ( (*((_BYTE *)v3 + 32) & 1) != 0 )
+                                   *((_DWORD *)a2 + 8));
+        if ( (*((_BYTE *)a2 + 32) & 1) != 0 )
         {
           SHRegSetBOOL(
             HKEY_CURRENT_USER,
@@ -86,7 +83,7 @@ char __fastcall COperationStatusTile::_ProcessBubbledOrDirectEvent(
             L"ConfirmationCheckBoxDoForAll",
             Selected);
         }
-        v12 = (((*((_DWORD *)v3 + 8) - 4) & 0xFFFFFFFB) != 0) + 1;
+        v12 = (((*((_DWORD *)a2 + 8) - 4) & 0xFFFFFFFB) != 0) + 1;
 LABEL_19:
         COperationStatusTile::_SetStateMachineUserEvent((__int64)this, v12);
         return 1;
@@ -99,9 +96,9 @@ LABEL_19:
         if ( v15 )
         {
           v16 = element_cast<CheckboxElement>(v15);
-          **((_DWORD **)v3 + 4) = (unsigned __int8)DirectUI::Element::GetSelected(v16);
+          **((_DWORD **)a2 + 4) = (unsigned __int8)DirectUI::Element::GetSelected(v16);
         }
-        v17 = *((_QWORD *)v3 + 4);
+        v17 = *((_QWORD *)a2 + 4);
         v18 = 0;
         *((_QWORD *)this + 47) = v17;
         for ( i = 0; i < *(_DWORD *)(v17 + 16); v18 = *(_DWORD *)(*(_QWORD *)(v17 + 8) + 4LL * i++) == 4 )
@@ -128,7 +125,7 @@ LABEL_19:
         v29 = DirectUI::Button::Click;
         if ( operator==(v5, (__int64 (__fastcall **)(char *))&v29) )
         {
-          v25 = *(_QWORD *)v3;
+          v25 = *(_QWORD *)a2;
           ID = DirectUI::Element::GetID(v25);
           if ( ID == (unsigned __int16)StrToID((__int64)L"eltCancelButton") )
           {

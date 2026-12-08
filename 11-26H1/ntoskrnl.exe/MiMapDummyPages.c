@@ -33,7 +33,6 @@ void MiMapDummyPages()
   __int64 v11; // rcx
   unsigned __int64 v12; // rax
   __int64 v13; // r8
-  unsigned __int64 v14; // [rsp+70h] [rbp+8h] BYREF
 
   v0 = MiReservePtes((__int64)&qword_140E369E8, 3u);
   if ( !v0 )
@@ -58,21 +57,19 @@ void MiMapDummyPages()
     v7 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
     MiLockPageTableInternal((__int64)AnyMultiplexedVm, v6, 0);
     v8 = 0;
-    v14 = ValidPte;
     v9 = 0xFFFFF6FB7DBED000uLL;
     if ( v0 >= 0xFFFFF6FB7DBED000uLL )
     {
       v9 = 0xFFFFF6FB7DBED7F8uLL;
       if ( v0 <= 0xFFFFF6FB7DBED7F8uLL )
       {
-        v8 = MiSanitizeShadowPxe(0xFFFFF6FB7DBED7F8uLL, (__int64)&v14);
-        ValidPte = v14;
+        v8 = MiSanitizeShadowPxe();
       }
     }
     *(_QWORD *)v0 = ValidPte;
     if ( v8 )
     {
-      MiWritePteShadow(v0, ValidPte);
+      MiWritePteShadow(v0);
     }
     MiIncreaseUsedPtes(v9, v6, 1u, 6);
     MiUnlockPageTableInternal((__int64)AnyMultiplexedVm, v6);

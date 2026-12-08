@@ -30,7 +30,7 @@ void __fastcall ForegroundBoost::UpdateProcessPriorityForSpinning(ForegroundBoos
       *(_DWORD *)(v3 + 12) = v4 | 0x800;
       if ( (*(_DWORD *)(*((_QWORD *)this + 54) + 824LL) & 0x60000) == 0x20000 )
       {
-        anonymous_namespace_::SetForegroundPriorityProcess(v3, (__int64)this, 2LL);
+        anonymous_namespace_::SetForegroundPriorityProcess(v3, (__int64)this, 2);
         v5 = WPP_GLOBAL_Control;
         v6 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           && (WPP_GLOBAL_Control->Flags[0] & 0x1000) != 0
@@ -70,7 +70,7 @@ LABEL_10:
       if ( (*(_DWORD *)(*((_QWORD *)this + 54) + 824LL) & 0x60000) == 0x40000 )
       {
         v6 = 1;
-        anonymous_namespace_::SetForegroundPriorityProcess(v3, (__int64)this, 1LL);
+        anonymous_namespace_::SetForegroundPriorityProcess(v3, (__int64)this, 1);
         v5 = WPP_GLOBAL_Control;
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x1000) == 0

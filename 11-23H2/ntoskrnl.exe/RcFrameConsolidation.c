@@ -29,21 +29,20 @@ void __fastcall RcFrameConsolidation(
         int a18,
         unsigned __int64 a19)
 {
-  __int64 v19; // r9
   _UNKNOWN *retaddr; // [rsp+0h] [rbp+0h] BYREF
-  void *v34; // [rsp+F8h] [rbp+F8h]
+  void *v33; // [rsp+F8h] [rbp+F8h]
 
-  v34 = (void *)(*(__int64 (**)(void))(a1 + 32))();
+  v33 = (void *)(*(__int64 (**)(void))(a1 + 32))();
   if ( (a6 & 0xFFFFFF3F) == 0x10000F )
   {
     _mm_setcsr(HIDWORD(a6));
-    KeCheckStackAndTargetAddress((signed __int64)v34, a19);
+    KeCheckStackAndTargetAddress((signed __int64)v33, a19);
     if ( (KiKernelCetEnabled & 1) != 0 )
     {
       __asm { rdsspq  rdx }
-      KeKernelShadowStackRestoreContext((__int64)&retaddr, _RDX, 0LL, v19);
+      KeKernelShadowStackRestoreContext((__int64)&retaddr, _RDX, 0LL);
     }
-    retaddr = v34;
+    retaddr = v33;
     _disable();
     __asm { iretq }
   }

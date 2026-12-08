@@ -538,7 +538,7 @@ LABEL_29:
   }
   else if ( (char *)v28 == (char *)PopPepTriggerComponentActiveActivity )
   {
-    PopPepTriggerComponentActiveActivity(v9, v6, 0LL);
+    PopPepTriggerComponentActiveActivity(v9, v6);
   }
   else if ( v28 == PopPepTriggerComponentIdleStateChangeActivity )
   {

@@ -144,7 +144,7 @@ LABEL_4:
     }
   }
   *(_BYTE *)(BugCheckParameter2 + 5187) = 0;
-  v28 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+  v28 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   v2 = (unsigned __int64)v28;
   if ( v28 )
   {
@@ -196,5 +196,5 @@ LABEL_5:
   {
     KeAbPostRelease(BugCheckParameter2);
   }
-  PsDereferencePartition(*(_QWORD *)(v1 + 184), 1884056909LL);
+  PsDereferencePartition(*(_QWORD *)(v1 + 184));
 }

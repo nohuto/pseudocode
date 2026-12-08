@@ -49,7 +49,7 @@ __int64 __fastcall CCrossProcessServerOutputEndpoint<StaticControlData_V2,Volati
   v14 = v13[37];
   if ( (unsigned int)v10 >= v14 )
   {
-    AudCPTraceLoggingErrorHelper("IsValidQueueIndex", 0x2Cu, 2147500037LL);
+    AudCPTraceLoggingErrorHelper("IsValidQueueIndex");
     v15 = 444LL;
 LABEL_5:
     v16 = -2005139387;
@@ -62,7 +62,7 @@ LABEL_5:
   }
   if ( *(_DWORD *)(v11 + 184) >= v14 )
   {
-    AudCPTraceLoggingErrorHelper("IsValidQueueIndex", 0x2Cu, 2147500037LL);
+    AudCPTraceLoggingErrorHelper("IsValidQueueIndex");
     v15 = 445LL;
     goto LABEL_5;
   }

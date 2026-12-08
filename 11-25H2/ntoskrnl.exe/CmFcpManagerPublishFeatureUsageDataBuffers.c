@@ -58,7 +58,7 @@ LABEL_5:
     goto LABEL_5;
   }
   v6 = a1 + 193;
-  v7 = KeAbPreAcquire((__int64)(a1 + 193), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(a1 + 193), 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 386, 0LL) )
   {
@@ -82,7 +82,7 @@ LABEL_5:
       goto LABEL_30;
     }
     *((_DWORD *)i + 6) = i[3] & 0xFFFFFFF8 | 2;
-    v10 = KeAbPreAcquire((__int64)(a1 + 193), 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)(a1 + 193), 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
     {

@@ -8,171 +8,169 @@
  *     memset
  */
 
-__int64 __fastcall DisplayID_UpdateForTelemetry(struct DisplayIDObj *a1, _BYTE *a2)
+__int64 __fastcall DisplayID_UpdateForTelemetry(struct DisplayIDObj *a1)
 {
-  struct DisplayIDObj *v2; // rsi
-  _BYTE *v3; // rbx
-  int v4; // r12d
+  _BYTE *v2; // rbx
+  int v3; // r12d
   int IsEnabledDeviceUsageNoInline; // eax
-  BOOL v6; // r9d
+  BOOL v5; // r9d
+  unsigned __int8 v6; // cl
   unsigned int v7; // ebp
   bool v8; // r13
-  int v9; // r14d
-  _BYTE *v10; // r15
-  unsigned __int8 *v11; // rdi
-  size_t v12; // r8
-  int v13; // edx
-  char v14; // al
+  _BYTE *v9; // rdx
+  int v10; // r14d
+  _BYTE *v11; // r15
+  unsigned __int8 *v12; // rdi
+  size_t v13; // r8
+  int v14; // edx
   char v15; // al
-  bool v16; // zf
-  char v17; // al
-  _BYTE *v19; // [rsp+60h] [rbp+8h]
-  unsigned int v20; // [rsp+68h] [rbp+10h]
-  unsigned __int8 *v21; // [rsp+70h] [rbp+18h] BYREF
+  char v16; // al
+  bool v17; // zf
+  char v18; // al
+  _BYTE *v20; // [rsp+60h] [rbp+8h]
+  unsigned int v21; // [rsp+68h] [rbp+10h]
+  unsigned __int8 *v22; // [rsp+70h] [rbp+18h] BYREF
 
-  v2 = a1;
   if ( !a1 )
   {
     return 3221225485LL;
   }
-  v3 = *(_BYTE **)a1;
+  v2 = *(_BYTE **)a1;
   if ( !*(_QWORD *)a1 )
   {
     return 3221225485LL;
   }
-  v4 = 0;
+  v3 = 0;
   if ( *((int *)a1 + 5) <= 0 )
   {
     return 0LL;
   }
   while ( 2 )
   {
-    IsEnabledDeviceUsageNoInline = Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline(a1, a2);
-    v6 = 0;
-    LOBYTE(a1) = v3[1];
+    IsEnabledDeviceUsageNoInline = Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline();
+    v5 = 0;
+    v6 = v2[1];
     if ( IsEnabledDeviceUsageNoInline )
     {
-      v7 = (unsigned __int8)v3[1] + 5;
+      v7 = (unsigned __int8)v2[1] + 5;
     }
     else
     {
-      v7 = (unsigned __int8)((_BYTE)a1 + 5);
+      v7 = (unsigned __int8)(v6 + 5);
     }
     v8 = 1;
-    a2 = &v3[v7];
-    v9 = (unsigned __int8)a1;
-    v19 = a2;
-    v10 = a2 - 1;
-    if ( (unsigned __int8)a1 < 3u )
+    v9 = &v2[v7];
+    v10 = v6;
+    v20 = v9;
+    v11 = v9 - 1;
+    if ( v6 < 3u )
     {
       goto LABEL_40;
     }
-    LOBYTE(a1) = -(char)a1;
-    v11 = (unsigned __int8 *)((unsigned __int64)(v3 + 4) & -(__int64)((_BYTE)a1 != 0));
+    v12 = (unsigned __int8 *)((unsigned __int64)(v2 + 4) & -(__int64)(v6 != 0));
     while ( 1 )
     {
-      v12 = v11[2];
-      v20 = v12 + 3;
-      if ( v9 < (int)v12 + 3 )
+      v13 = v12[2];
+      v21 = v13 + 3;
+      if ( v10 < (int)v13 + 3 )
       {
         break;
       }
-      v13 = *v11;
-      if ( !(_BYTE)v13 )
+      v14 = *v12;
+      if ( !(_BYTE)v14 )
       {
-        v14 = *v3 >> 4;
-        if ( v14 == 2 )
+        v15 = *v2 >> 4;
+        if ( v15 == 2 )
         {
           goto LABEL_39;
         }
-        if ( v14 == 1 && (unsigned __int8 *)(*(_QWORD *)v2 + 4LL) != v11 )
+        if ( v15 == 1 && (unsigned __int8 *)(*(_QWORD *)a1 + 4LL) != v12 )
         {
           v8 = v7 == 127;
           goto LABEL_39;
         }
       }
-      v15 = *v3 >> 4;
-      if ( v15 == 2 )
+      v16 = *v2 >> 4;
+      if ( v16 == 2 )
       {
-        if ( v13 == 32 )
+        if ( v14 == 32 )
         {
-          v21 = v11;
-          if ( DisplayID_ProductId_Parser::IsValidBlock((DisplayID_ProductId_Parser *)&v21) )
+          v22 = v12;
+          if ( DisplayID_ProductId_Parser::IsValidBlock((DisplayID_ProductId_Parser *)&v22) )
           {
             goto LABEL_34;
           }
         }
         else
         {
-          a1 = (struct DisplayIDObj *)(unsigned int)(v13 - 40);
-          if ( v13 == 40 )
+          if ( v14 == 40 )
           {
-            v16 = 1;
+            v17 = 1;
 LABEL_27:
-            if ( v16 && (_BYTE)v12 == 22 )
+            if ( v17 && (_BYTE)v13 == 22 )
             {
-              *(_DWORD *)(v11 + 21) = v6;
+              *(_DWORD *)(v12 + 21) = v5;
             }
             goto LABEL_35;
           }
-          if ( v13 == 41 && (_BYTE)v12 == 16 )
+          if ( v14 == 41 && (_BYTE)v13 == 16 )
           {
-            *(_OWORD *)(v11 + 3) = 0LL;
+            *(_OWORD *)(v12 + 3) = 0LL;
           }
         }
       }
       else
       {
-        if ( v15 != 1 )
+        if ( v16 != 1 )
         {
           return 3221225659LL;
         }
-        if ( (_BYTE)v13 )
+        if ( (_BYTE)v14 )
         {
-          if ( (_BYTE)v13 == 10 )
+          if ( (_BYTE)v14 == 10 )
           {
-            if ( v9 >= (int)v12 + 4 && (_BYTE)v12 )
+            if ( v10 >= (int)v13 + 4 && (_BYTE)v13 )
             {
-              memset(v11 + 4, 0, v12);
-              v6 = 0;
+              memset(v12 + 4, 0, v13);
+              v5 = 0;
             }
             goto LABEL_35;
           }
-          v16 = (_BYTE)v13 == 18;
+          v17 = (_BYTE)v14 == 18;
           goto LABEL_27;
         }
-        if ( v9 >= 14 )
+        if ( v10 >= 14 )
         {
 LABEL_34:
-          *((_DWORD *)v11 + 2) = v6;
+          *((_DWORD *)v12 + 2) = v5;
         }
       }
 LABEL_35:
-      v9 -= v20;
-      v11 += v20;
-      if ( (unsigned int)v9 < 3 )
+      v10 -= v21;
+      v12 += v21;
+      if ( (unsigned int)v10 < 3 )
       {
         goto LABEL_39;
       }
     }
-    v8 = v6;
+    v8 = v5;
 LABEL_39:
-    a2 = v19;
+    v9 = v20;
 LABEL_40:
-    *v10 = v6;
-    v17 = v6;
-    while ( v3 < v10 )
+    *v11 = v5;
+    v18 = v5;
+    while ( v2 < v11 )
     {
-      v17 += *v3;
-      *v10 = v17;
-      ++v3;
+      v18 += *v2;
+      *v11 = v18;
+      ++v2;
     }
-    *v10 = -v17;
+    *v11 = -v18;
     if ( v8 )
     {
-      ++v4;
-      v3 = a2;
-      if ( v4 >= *((_DWORD *)v2 + 5) )
+      ++v3;
+      v2 = v9;
+      if ( v3 >= *((_DWORD *)a1 + 5) )
       {
         return 0LL;
       }

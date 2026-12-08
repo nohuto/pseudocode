@@ -19,7 +19,6 @@ __int64 __fastcall EtwpTrackProviderBinary(__int64 a1)
   __int64 v3; // rsi
   NTSTATUS v4; // eax
   unsigned __int32 v5; // edi
-  struct _TEB *v6; // rdx
   int UniqueThread; // r8d
   ULONG ReturnLength; // [rsp+48h] [rbp+10h] BYREF
   __int64 InputBuffer; // [rsp+50h] [rbp+18h] BYREF
@@ -48,11 +47,10 @@ LABEL_10:
   v5 = 0;
 LABEL_5:
   RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(v3 + 64));
-  v6 = NtCurrentTeb();
-  UniqueThread = (int)v6->ClientId.UniqueThread;
+  UniqueThread = (int)NtCurrentTeb()->ClientId.UniqueThread;
   *(_WORD *)(v3 + 86) |= 0x8000u;
   *(_DWORD *)(v3 + 80) = UniqueThread;
-  EtwpTrackRegBinaryInfo(v3, (__int64)v6);
+  EtwpTrackRegBinaryInfo(v3);
   *(_DWORD *)(v3 + 80) = 0;
   RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(v3 + 64));
   return v5;

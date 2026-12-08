@@ -9,39 +9,37 @@
  */
 
 unsigned __int64 __fastcall tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator>::NumberStream<tip_rapidjson::BasicIStreamWrapper<std::istream>,1,0>::Pop(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  __int64 v3; // rbx
-  _BYTE *v5; // rax
-  __int64 v6; // rdx
-  unsigned __int64 v7; // r8
-  unsigned __int64 v8; // rcx
+  __int64 v1; // rbx
+  _BYTE *v3; // rax
+  __int64 v4; // rdx
+  unsigned __int64 v5; // r8
+  unsigned __int64 v6; // rcx
   _BYTE pExceptionObject[40]; // [rsp+20h] [rbp-28h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 8);
-  if ( (unsigned __int64)(*(_QWORD *)(v3 + 24) + 1LL) > *(_QWORD *)(v3 + 32) )
+  v1 = *(_QWORD *)(a1 + 8);
+  if ( (unsigned __int64)(*(_QWORD *)(v1 + 24) + 1LL) > *(_QWORD *)(v1 + 32) )
   {
-    tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>(*(_QWORD **)(a1 + 8), a2, a3);
+    tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>(*(_QWORD **)(a1 + 8));
   }
-  v5 = *(_BYTE **)(v3 + 24);
-  if ( (unsigned __int64)(v5 + 1) > *(_QWORD *)(v3 + 32) )
+  v3 = *(_BYTE **)(v1 + 24);
+  if ( (unsigned __int64)(v3 + 1) > *(_QWORD *)(v1 + 32) )
   {
     std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
     throw (std::exception *)pExceptionObject;
   }
-  *(_QWORD *)(v3 + 24) = v5 + 1;
-  *v5 = 0;
+  *(_QWORD *)(v1 + 24) = v3 + 1;
+  *v3 = 0;
   ++*(_DWORD *)(a1 + 16);
-  v6 = *(_QWORD *)(a1 + 8);
-  v7 = *(unsigned int *)(a1 + 16);
-  if ( *(_QWORD *)(v6 + 24) - *(_QWORD *)(v6 + 16) < v7 )
+  v4 = *(_QWORD *)(a1 + 8);
+  v5 = *(unsigned int *)(a1 + 16);
+  if ( *(_QWORD *)(v4 + 24) - *(_QWORD *)(v4 + 16) < v5 )
   {
     std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
     throw (std::exception *)pExceptionObject;
   }
-  v8 = *(_QWORD *)(v6 + 24) - v7;
-  *(_QWORD *)(v6 + 24) = v8;
-  return v8;
+  v6 = *(_QWORD *)(v4 + 24) - v5;
+  *(_QWORD *)(v4 + 24) = v6;
+  return v6;
 }

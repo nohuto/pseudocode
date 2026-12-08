@@ -94,7 +94,7 @@ void __fastcall ndisNblTrackerRecordEventInternal(
   v10 = a1;
   for ( i = 0LL; v10; v10 = *v11 )
   {
-    v7 += (ndisIsPossibleSmuggling(v8, (__int64)v10->NetBufferListInfo[27], (__int64)v10->SourceHandle) != 0) + 1;
+    v7 += (ndisIsPossibleSmuggling(v8, (__int64)v10->NetBufferListInfo[27]) != 0) + 1;
     if ( v7 > v13 )
     {
       return;
@@ -200,7 +200,7 @@ void __fastcall ndisNblTrackerRecordEventInternal(
           v32 = v30;
         }
         v30 = v32;
-        if ( ndisIsPossibleSmuggling(v8, *(_QWORD *)(v5 + 360), *(_QWORD *)(v5 + 120)) )
+        if ( ndisIsPossibleSmuggling(v8, *(_QWORD *)(v5 + 360)) )
         {
           v14 += 8;
           if ( v14 >= v16 )

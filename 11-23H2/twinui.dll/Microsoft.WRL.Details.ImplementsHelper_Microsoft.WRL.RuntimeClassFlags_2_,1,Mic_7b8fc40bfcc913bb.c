@@ -13,15 +13,14 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _DWORD *a2,
         _QWORD *a3)
 {
-  __int64 v5; // r8
   unsigned int CanCastTo; // r11d
   BOOL IsEqualGUID; // eax
-  _DWORD *v8; // rcx
+  _DWORD *v6; // rcx
+  _QWORD *v7; // r8
+  __int64 v8; // r9
   _QWORD *v9; // r8
   __int64 v10; // r9
-  _QWORD *v11; // r8
-  __int64 v12; // r9
-  unsigned int v13; // r10d
+  unsigned int v11; // r10d
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                 a1,
@@ -29,19 +28,19 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_3a67c20b_df2d_4437_a761_0c41b441ac25, v5, a1 + 104);
+    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_3a67c20b_df2d_4437_a761_0c41b441ac25);
     CanCastTo = 0;
     if ( IsEqualGUID )
     {
-      *v9 = v10;
+      *v7 = v8;
     }
-    else if ( InlineIsEqualGUID(v8, &GUID_260b6f30_f9bc_452d_be7e_d8bdc0ea3a0a) )
+    else if ( InlineIsEqualGUID(v6, &GUID_260b6f30_f9bc_452d_be7e_d8bdc0ea3a0a) )
     {
-      *v11 = v12 + 8;
+      *v9 = v10 + 8;
     }
     else
     {
-      return v13;
+      return v11;
     }
   }
   return CanCastTo;

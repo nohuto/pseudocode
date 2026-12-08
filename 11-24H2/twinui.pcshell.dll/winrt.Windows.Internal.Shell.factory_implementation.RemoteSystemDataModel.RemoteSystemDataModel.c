@@ -22,38 +22,35 @@
 
 // Hidden C++ exception states: #wind=15
 winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel *__fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::RemoteSystemDataModel(
-        winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel *this,
-        __int64 a2)
+        winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel *this)
 {
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper *v3; // rax
-  CloudPCHelpers *v4; // rcx
-  _QWORD *v5; // rax
-  __int64 v6; // r8
-  __int64 v7; // r9
-  const unsigned __int16 *v8; // r8
-  volatile signed __int32 *v10[3]; // [rsp+28h] [rbp-240h] BYREF
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper *v2; // rax
+  CloudPCHelpers *v3; // rcx
+  _QWORD *v4; // rax
+  __int64 v5; // r8
+  __int64 v6; // r9
+  const unsigned __int16 *v7; // r8
+  volatile signed __int32 *v9[3]; // [rsp+28h] [rbp-240h] BYREF
   unsigned __int16 pvData[264]; // [rsp+40h] [rbp-228h] BYREF
 
-  v10[1] = (volatile signed __int32 *)this;
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::IRemoteSystemDataModelStatics>>::producers_base<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::IRemoteSystemDataModelStatics>>(
-    (_QWORD *)this + 2,
-    a2);
+  v9[1] = (volatile signed __int32 *)this;
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::IRemoteSystemDataModelStatics>>::producers_base<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::IRemoteSystemDataModelStatics>>((_QWORD *)this + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *((_QWORD *)this + 1) = 1LL;
   *(_QWORD *)this = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel>::`vftable';
-  v3 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper *)operator new(264LL);
-  *((_QWORD *)this + 4) = winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper::RemoteSessionPersistenceHelper(v3);
+  v2 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper *)operator new(264LL);
+  *((_QWORD *)this + 4) = winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper::RemoteSessionPersistenceHelper(v2);
   *((_BYTE *)this + 40) = 0;
-  *((_DWORD *)this + 11) = CloudPCHelpers::GetCloudPCMode(v4);
+  *((_DWORD *)this + 11) = CloudPCHelpers::GetCloudPCMode(v3);
   *((_DWORD *)this + 12) = 0;
   *((_QWORD *)this + 7) = 0LL;
   *((_DWORD *)this + 16) = 0;
   *((_QWORD *)this + 9) = 0LL;
   *((_QWORD *)this + 10) = 0LL;
-  v5 = std::_Allocate<16,std::_Default_allocate_traits,0>(32LL);
-  *v5 = v5;
-  v5[1] = v5;
-  *((_QWORD *)this + 9) = v5;
+  v4 = std::_Allocate<16,std::_Default_allocate_traits,0>(32LL);
+  *v4 = v4;
+  v4[1] = v4;
+  *((_QWORD *)this + 9) = v4;
   *((_QWORD *)this + 11) = 0LL;
   *((_QWORD *)this + 12) = 0LL;
   *((_QWORD *)this + 13) = 0LL;
@@ -89,17 +86,17 @@ winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel *
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_Engineering_Improvements>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_W365Boot_Engineering_Improvements>::GetImpl'::`2'::impl,
     1u,
-    v6,
-    v7);
+    v5,
+    v6);
   if ( *((_DWORD *)this + 11) == 1 )
   {
-    CloudPCHelpers::GetCorrelationId(pvData, (wchar_t *)L"SystemId_boot", v8);
-    winrt::hstring::hstring((winrt::hstring *)v10, pvData);
+    CloudPCHelpers::GetCorrelationId(pvData, (wchar_t *)L"SystemId_boot", v7);
+    winrt::hstring::hstring((winrt::hstring *)v9, pvData);
     winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::SetCorrelationId(
       this,
       (const struct winrt::hstring *)&c_bootSystemId,
-      (const struct winrt::hstring *)v10);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(v10);
+      (const struct winrt::hstring *)v9);
+    winrt::handle_type<winrt::impl::hstring_traits>::close(v9);
   }
   return this;
 }

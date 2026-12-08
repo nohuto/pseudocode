@@ -11,11 +11,10 @@
 
 void SmmLoadConfiguration(void)
 {
-  __int64 v0; // rcx
-  unsigned __int8 v1; // [rsp+30h] [rbp+8h]
+  unsigned __int8 v0; // [rsp+30h] [rbp+8h]
 
   SmmQueryRegistry();
-  if ( DxgkGpuVaIoMmuEnabled(v0) )
+  if ( DxgkGpuVaIoMmuEnabled() )
   {
     dword_14016D780 |= 0x200u;
   }
@@ -23,13 +22,13 @@ void SmmLoadConfiguration(void)
   {
     if ( (Feature_IommuInterfaceV2_Smm__private_featureState & 0x10) == 0 )
     {
-      v1 = Feature_IommuInterfaceV2_Smm__private_featureState | 1;
+      v0 = Feature_IommuInterfaceV2_Smm__private_featureState | 1;
       wil_details_FeatureReporting_ReportUsageToService(
         (__int64)&Feature_IommuInterfaceV2_Smm__private_descriptor,
         Feature_IommuInterfaceV2_Smm__private_featureState | 1,
         3);
       wil_details_FeatureStateCache_TryEnableDeviceUsageFastPath(
-        v1,
+        v0,
         3,
         (__int64)&Feature_IommuInterfaceV2_Smm__private_descriptor);
     }

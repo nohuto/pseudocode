@@ -16,9 +16,6 @@ void ViIovInitialization()
 {
   _QWORD *Pool2; // rax
   __int64 v1; // rcx
-  __int64 v2; // r8
-  __int64 v3; // r9
-  __int64 v4; // rdx
 
   ExSetPoolFlags(0x10u);
   if ( !VfIrpDatabaseInitialized )
@@ -140,7 +137,6 @@ void ViIovInitialization()
     (__int64)ViGenericVerifyNewRequest,
     0LL,
     (__int64)ViGenericBuildIrpLogEntry);
-  v4 = (unsigned int)ViRemLockInitialized;
   if ( !ViRemLockInitialized )
   {
     if ( (int)VfAvlInitializeTree(
@@ -185,5 +181,5 @@ void ViIovInitialization()
     _InterlockedExchange(&ViIoCallbacksInitialized, 1);
   }
   IovUtilVerifierEnabled = 1;
-  IoVerifierInit(MmVerifierData, v4, v2, v3);
+  IoVerifierInit(MmVerifierData);
 }

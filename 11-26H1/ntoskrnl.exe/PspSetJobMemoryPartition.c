@@ -28,7 +28,7 @@ __int64 __fastcall PspSetJobMemoryPartition(_EJOB *a1, char a2, ULONG_PTR a3)
 
   Object = 0LL;
   v4 = 0;
-  v5 = PsReferencePartitionByHandle(a3, 1u, a2, 'bJsP', &Object);
+  v5 = PsReferencePartitionByHandle(a3, 1, a2, 'bJsP', &Object);
   v6 = Object;
   Partition = v5;
   if ( v5 < 0 )

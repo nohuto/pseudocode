@@ -218,7 +218,7 @@ LABEL_61:
           v38 = v57;
           if ( v9 )
           {
-            IppDiscardSendPackets((__int64)v57, (__int64)v9, 260LL, 0, 0, 0, 3, -536854212);
+            IppDiscardSendPackets((__int64)v57, (__int64)v9, 260, 0, 0, 0, 3, -536854212);
             v39 = &v56;
             *(_DWORD *)(v9[1] + 140LL) = 0;
             v56 = 0LL;

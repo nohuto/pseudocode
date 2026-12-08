@@ -85,7 +85,7 @@ LABEL_28:
   }
   v17 = (v14 >> 12) - ((unsigned int)v15[9] | ((unsigned __int64)(v15[8] & 0xFFC0) << 26));
 LABEL_7:
-  if ( !v12[26] || (int)MiReferenceSubsection((__int64 *)v12, 0LL) <= 1 )
+  if ( !v12[26] || (int)MiReferenceSubsection((__int64 *)v12, 0) <= 1 )
   {
     for ( i = v12[11] - v13; v12 != (_DWORD *)LastSubsection; i += v12[11] )
     {
@@ -94,7 +94,7 @@ LABEL_7:
       {
         break;
       }
-      if ( v12[26] && (int)MiReferenceSubsection((__int64 *)v12, 0LL) > 1 )
+      if ( v12[26] && (int)MiReferenceSubsection((__int64 *)v12, 0) > 1 )
       {
         v19 = *((_QWORD *)v12 + 1);
         goto LABEL_10;
@@ -116,7 +116,7 @@ LABEL_30:
   i = 0;
   v19 = *((_QWORD *)v12 + 1) + 8 * v13;
 LABEL_10:
-  if ( !*(_DWORD *)(LastSubsection + 104) || (int)MiReferenceSubsection((__int64 *)LastSubsection, 0LL) <= 1 )
+  if ( !*(_DWORD *)(LastSubsection + 104) || (int)MiReferenceSubsection((__int64 *)LastSubsection, 0) <= 1 )
   {
     v29 = *((_QWORD *)v12 + 2);
     v30 = 0LL;
@@ -133,7 +133,7 @@ LABEL_10:
     {
       LastSubsection = v30;
     }
-    MiReferenceSubsection((__int64 *)LastSubsection, 0LL);
+    MiReferenceSubsection((__int64 *)LastSubsection, 0);
     v17 = (unsigned int)(*(_DWORD *)(LastSubsection + 44) - *(_DWORD *)(LastSubsection + 52) - 1);
   }
   ++*(_QWORD *)(a1 + 40);

@@ -42,8 +42,7 @@ ATL::CAtlBaseModule *__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<un
   {
     ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::LoadStringW(
       a1,
-      (unsigned __int16)a2,
-      v7);
+      (unsigned __int16)a2);
     return a1;
   }
   v9 = -1LL;

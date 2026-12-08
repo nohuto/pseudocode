@@ -26,24 +26,19 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned int,WindowManagementEve
   v7 = *(_QWORD *)(*a1 + 8);
   v8 = *a1;
   v9 = 1;
-  if ( !*(_BYTE *)(v7 + 25) )
+  while ( !*(_BYTE *)(v7 + 25) )
   {
-    a3 = (unsigned int)*a4;
-    do
+    v8 = v7;
+    if ( *a4 >= *(_DWORD *)(v7 + 28) )
     {
-      v8 = v7;
-      if ( (unsigned int)a3 >= *(_DWORD *)(v7 + 28) )
-      {
-        v9 = 0;
-        v7 = *(_QWORD *)(v7 + 16);
-      }
-      else
-      {
-        v9 = 1;
-        v7 = *(_QWORD *)v7;
-      }
+      v9 = 0;
+      v7 = *(_QWORD *)(v7 + 16);
     }
-    while ( !*(_BYTE *)(v7 + 25) );
+    else
+    {
+      v9 = 1;
+      v7 = *(_QWORD *)v7;
+    }
   }
   try
   {
@@ -52,11 +47,10 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned int,WindowManagementEve
     {
       if ( v8 == *(_QWORD *)*a1 )
       {
-        LOBYTE(a3) = 1;
         *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<unsigned int,WindowManagementEventsTelemetry::InputCount,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,WindowManagementEventsTelemetry::InputCount>>,0>>::_Insert_at<std::pair<unsigned int const,WindowManagementEventsTelemetry::InputCount> &,std::_Tree_node<std::pair<unsigned int const,WindowManagementEventsTelemetry::InputCount>,void *> *>(
                            a1,
                            &v15,
-                           a3,
+                           1,
                            (_QWORD *)v8,
                            v14,
                            a5);
@@ -100,11 +94,10 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned int,WindowManagementEve
     }
     else
     {
-      LOBYTE(a3) = v9;
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<unsigned int,WindowManagementEventsTelemetry::InputCount,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,WindowManagementEventsTelemetry::InputCount>>,0>>::_Insert_at<std::pair<unsigned int const,WindowManagementEventsTelemetry::InputCount> &,std::_Tree_node<std::pair<unsigned int const,WindowManagementEventsTelemetry::InputCount>,void *> *>(
                          a1,
                          &v15,
-                         a3,
+                         v9,
                          (_QWORD *)v8,
                          v14,
                          a5);

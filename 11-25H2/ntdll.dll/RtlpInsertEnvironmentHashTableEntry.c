@@ -37,7 +37,7 @@ __int64 __fastcall RtlpInsertEnvironmentHashTableEntry(__int64 a1, __int64 a2)
     {
       v5 = 4LL;
     }
-    EnvironmentHashTable = (char *)RtlpAllocateEnvironmentHashTable(8LL * (unsigned int)v5, 0LL);
+    EnvironmentHashTable = (char *)RtlpAllocateEnvironmentHashTable(8LL * (unsigned int)v5);
     if ( EnvironmentHashTable )
     {
       if ( (((_DWORD)v5 - 1) & (unsigned int)v5) != 0 )

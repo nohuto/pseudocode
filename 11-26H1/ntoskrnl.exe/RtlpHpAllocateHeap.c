@@ -279,7 +279,7 @@ LABEL_40:
       }
       RtlpHpLfhSubsegmentPrefetch(a1 + 960, v83, v54, (unsigned __int16)v80);
     }
-    else if ( (int)RtlpHpLfhSubsegmentCommitBlock(a1 + 960, v83, v54, (unsigned __int16)v80) < 0 )
+    else if ( (int)RtlpHpLfhSubsegmentCommitBlock(a1 + 960, v83, v54) < 0 )
     {
       Slow = 0LL;
       if ( v82 != -1 )

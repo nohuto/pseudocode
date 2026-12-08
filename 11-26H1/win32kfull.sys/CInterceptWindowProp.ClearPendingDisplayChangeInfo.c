@@ -8,28 +8,24 @@
  *     ?Release@CMonitorTopology@@QEAAXXZ
  */
 
-void __fastcall CInterceptWindowProp::ClearPendingDisplayChangeInfo(
-        struct tagWND *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+void __fastcall CInterceptWindowProp::ClearPendingDisplayChangeInfo(struct tagWND *a1)
 {
-  struct CInterceptWindowProp *v4; // rax
-  struct CInterceptWindowProp *v5; // rbx
-  CMonitorTopology *v6; // rcx
+  struct CInterceptWindowProp *v1; // rax
+  struct CInterceptWindowProp *v2; // rbx
+  CMonitorTopology *v3; // rcx
 
-  v4 = CInterceptWindowProp::GetOrCreate(a1, a2, a3, a4);
-  v5 = v4;
-  if ( v4 )
+  v1 = CInterceptWindowProp::GetOrCreate(a1);
+  v2 = v1;
+  if ( v1 )
   {
-    v6 = (CMonitorTopology *)*((_QWORD *)v4 + 8);
-    if ( v6 )
+    v3 = (CMonitorTopology *)*((_QWORD *)v1 + 8);
+    if ( v3 )
     {
-      CMonitorTopology::Release(v6);
-      *((_QWORD *)v5 + 8) = 0LL;
+      CMonitorTopology::Release(v3);
+      *((_QWORD *)v2 + 8) = 0LL;
     }
-    *((_WORD *)v5 + 28) = 0;
-    *(_OWORD *)((char *)v5 + 72) = 0LL;
-    *((_DWORD *)v5 + 22) = 0;
+    *((_WORD *)v2 + 28) = 0;
+    *(_OWORD *)((char *)v2 + 72) = 0LL;
+    *((_DWORD *)v2 + 22) = 0;
   }
 }

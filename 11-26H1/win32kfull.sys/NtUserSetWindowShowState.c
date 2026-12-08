@@ -28,28 +28,25 @@ _BOOL8 __fastcall NtUserSetWindowShowState(__int64 a1, unsigned int a2, int a3, 
   struct tagWND *v13; // rsi
   int v14; // eax
   __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  const struct tagWND *v18; // r15
-  int v19; // ecx
+  const struct tagWND *v16; // r15
+  int v17; // ecx
+  __int64 v18; // rdx
+  int v19; // eax
   __int64 v20; // rdx
-  int v21; // eax
-  __int64 v22; // rdx
-  __int64 v23; // r9
-  const struct tagTHREADINFO *v24; // rax
-  __int64 v25; // rbx
-  struct tagMONITOR *v26; // rax
-  __int64 v27; // rcx
-  __int64 v28; // rax
+  const struct tagTHREADINFO *v21; // rax
+  __int64 v22; // rbx
+  struct tagMONITOR *v23; // rax
+  __int64 v24; // rcx
+  __int64 v25; // rax
   unsigned int CurrentThreadDpiAwarenessContext; // eax
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-98h] BYREF
-  unsigned int v32; // [rsp+30h] [rbp-88h]
+  unsigned int v29; // [rsp+30h] [rbp-88h]
   tagRECT rcDst; // [rsp+48h] [rbp-70h] BYREF
   RECT rcSrc2; // [rsp+58h] [rbp-60h] BYREF
-  RECT *v35; // [rsp+68h] [rbp-50h]
+  RECT *v32; // [rsp+68h] [rbp-50h]
   RECT rcSrc1; // [rsp+70h] [rbp-48h] BYREF
 
-  v32 = a2;
+  v29 = a2;
   v7 = 0;
   p_rcSrc1 = 0LL;
   v9 = (const struct tagTHREADINFO *)EnterCrit(0LL, 1LL);
@@ -62,26 +59,26 @@ _BOOL8 __fastcall NtUserSetWindowShowState(__int64 a1, unsigned int a2, int a3, 
     if ( v14 != 669 && v14 != 671 )
     {
       Win32HMThreadLockAlways<tagHOOK>::Win32HMThreadLockAlways<tagHOOK>(BugCheckParameter3, (__int64)v9, (__int64)v13);
-      v18 = *(const struct tagWND **)(*((_QWORD *)PtiCurrent() + 61) + 5480LL);
-      if ( v18
-        && (LOBYTE(v21) = IAMThreadAccessGranted(v9, v15, v16, v17), v21)
-        && *((_QWORD *)v9 + 57) == *(_QWORD *)(*((_QWORD *)v18 + 2) + 456LL) )
+      v16 = *(const struct tagWND **)(*((_QWORD *)PtiCurrent() + 61) + 5480LL);
+      if ( v16
+        && (LOBYTE(v19) = IAMThreadAccessGranted(v9, v15), v19)
+        && *((_QWORD *)v9 + 57) == *(_QWORD *)(*((_QWORD *)v16 + 2) + 456LL) )
       {
-        v24 = (const struct tagTHREADINFO *)*((_QWORD *)v13 + 2);
-        if ( v24 != v9 )
+        v21 = (const struct tagTHREADINFO *)*((_QWORD *)v13 + 2);
+        if ( v21 != v9 )
         {
-          if ( *((_QWORD *)v24 + 88) )
+          if ( *((_QWORD *)v21 + 88) )
           {
-            v19 = 5023;
+            v17 = 5023;
             goto LABEL_6;
           }
           if ( a3 )
           {
-            v19 = 1004;
+            v17 = 1004;
             goto LABEL_6;
           }
-          v25 = v32;
-          if ( v32 <= 5 )
+          v22 = v29;
+          if ( v29 <= 5 )
           {
             if ( !a4 )
             {
@@ -89,32 +86,32 @@ _BOOL8 __fastcall NtUserSetWindowShowState(__int64 a1, unsigned int a2, int a3, 
             }
             rcSrc1 = (RECT)*UmpDetail::ReadFromUser<tagRECT>(&rcSrc2, a4);
             p_rcSrc1 = &rcSrc1;
-            v35 = &rcSrc1;
-            v26 = _MonitorFromWindowInternal(v13, 2u, 1);
-            if ( v26 )
+            v32 = &rcSrc1;
+            v23 = _MonitorFromWindowInternal(v13, 2u, 1);
+            if ( v23 )
             {
-              rcSrc2 = (RECT)*GetMonitorWorkRectForWindow((__m128i *)&rcSrc2, (__int64)v26, v18);
+              rcSrc2 = (RECT)*GetMonitorWorkRectForWindow((__m128i *)&rcSrc2, (__int64)v23, v16);
               rcDst = 0LL;
               if ( IntersectRect(&rcDst, &rcSrc1, &rcSrc2) )
               {
-                v28 = *(_QWORD *)&rcDst.left - *(_QWORD *)&rcSrc1.left;
+                v25 = *(_QWORD *)&rcDst.left - *(_QWORD *)&rcSrc1.left;
                 if ( *(_QWORD *)&rcDst.left == *(_QWORD *)&rcSrc1.left )
                 {
-                  v28 = *(_QWORD *)&rcDst.right - *(_QWORD *)&rcSrc1.right;
+                  v25 = *(_QWORD *)&rcDst.right - *(_QWORD *)&rcSrc1.right;
                 }
-                if ( !v28 )
+                if ( !v25 )
                 {
-                  CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext(v27);
+                  CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext(v24);
                   if ( !(unsigned __int8)ShouldVirtualizeWindowRect((__int64)v13, CurrentThreadDpiAwarenessContext)
                     || (unsigned int)TransformRectBetweenCoordinateSpaces(
                                        (__int64)&rcSrc1,
                                        (__int64)&rcSrc1,
                                        (__int64)v13,
-                                       (__int64)v18) )
+                                       (__int64)v16) )
                   {
 LABEL_24:
-                    LOBYTE(v22) = byte_14036E658[v25];
-                    v7 = xxxSetWindowShowState(v13, v22, p_rcSrc1, v23);
+                    LOBYTE(v20) = byte_14036E658[v22];
+                    v7 = xxxSetWindowShowState(v13, v20, p_rcSrc1);
                     goto LABEL_25;
                   }
                 }
@@ -122,16 +119,16 @@ LABEL_24:
             }
           }
         }
-        v19 = 87;
+        v17 = 87;
       }
       else
       {
-        v19 = 5;
+        v17 = 5;
       }
 LABEL_6:
-      UserSetLastError(v19);
+      UserSetLastError(v17);
 LABEL_25:
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v20);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v18);
     }
   }
   UserSessionSwitchLeaveCrit(v12, v11);

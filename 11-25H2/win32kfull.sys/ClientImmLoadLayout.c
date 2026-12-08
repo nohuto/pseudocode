@@ -9,9 +9,8 @@
  *     RtlCopyFromUser
  */
 
-__int64 __fastcall ClientImmLoadLayout(__int64 a1, __int64 a2)
+__int64 __fastcall ClientImmLoadLayout(__int64 a1, _OWORD *a2)
 {
-  _OWORD *v2; // rdi
   int v3; // ebx
   unsigned int v4; // esi
   __int64 v5; // rcx
@@ -24,11 +23,10 @@ __int64 __fastcall ClientImmLoadLayout(__int64 a1, __int64 a2)
   _QWORD v13[4]; // [rsp+48h] [rbp-190h] BYREF
   _BYTE v14[360]; // [rsp+68h] [rbp-170h] BYREF
 
-  v2 = (_OWORD *)a2;
   Source = 0LL;
   v11 = 0;
   v13[0] = a1;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(92LL);
   v3 = KeUserModeCallback(92LL, (__int64)v13, 8LL, (__int64)&Source, (__int64)&v11);
   EtwTraceEndCallback(92LL);
@@ -54,7 +52,7 @@ __int64 __fastcall ClientImmLoadLayout(__int64 a1, __int64 a2)
       return v4;
     }
     v5 = *((_QWORD *)PtiCurrent() + 70);
-    if ( !v5 || (*(_DWORD *)(v5 + 84) & 1) == 0 || *(_OWORD **)(v5 + 96) != v2 )
+    if ( !v5 || (*(_DWORD *)(v5 + 84) & 1) == 0 || *(_OWORD **)(v5 + 96) != a2 )
     {
       v6 = (volatile void *)*((_QWORD *)Source + 2);
       memset_0(v14, 0, 0x160uLL);
@@ -63,25 +61,25 @@ __int64 __fastcall ClientImmLoadLayout(__int64 a1, __int64 a2)
       v8 = 2LL;
       do
       {
-        *v2 = *v7;
-        v2[1] = v7[1];
-        v2[2] = v7[2];
-        v2[3] = v7[3];
-        v2[4] = v7[4];
-        v2[5] = v7[5];
-        v2[6] = v7[6];
-        v2 += 8;
-        *(v2 - 1) = v7[7];
+        *a2 = *v7;
+        a2[1] = v7[1];
+        a2[2] = v7[2];
+        a2[3] = v7[3];
+        a2[4] = v7[4];
+        a2[5] = v7[5];
+        a2[6] = v7[6];
+        a2 += 8;
+        *(a2 - 1) = v7[7];
         v7 += 8;
         --v8;
       }
       while ( v8 );
-      *v2 = *v7;
-      v2[1] = v7[1];
-      v2[2] = v7[2];
-      v2[3] = v7[3];
-      v2[4] = v7[4];
-      v2[5] = v7[5];
+      *a2 = *v7;
+      a2[1] = v7[1];
+      a2[2] = v7[2];
+      a2[3] = v7[3];
+      a2[4] = v7[4];
+      a2[5] = v7[5];
       return v4;
     }
   }

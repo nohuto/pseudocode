@@ -83,7 +83,7 @@ void __fastcall CTargetStats::GetStats(CTargetStats *this, LARGE_INTEGER a2, str
       {
         v8 = (_QWORD *)((char *)v6 + 264);
         v53 = 0;
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v6 + 33, 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v6 + 33) )
         {
           (*(void (__fastcall **)(_QWORD, int *))(*(_QWORD *)*v8 + 120LL))(*v8, &v53);
         }

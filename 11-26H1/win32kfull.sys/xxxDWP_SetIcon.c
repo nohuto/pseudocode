@@ -22,12 +22,8 @@ HICON __fastcall xxxDWP_SetIcon(struct tagWND *hWnd, unsigned __int64 a2, HICON 
   int v10; // ebp
   int v11; // r12d
   __int64 v12; // rax
-  __int64 v13; // r8
-  __int64 v14; // r9
-  HICON v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
+  HICON v13; // rax
+  __int64 v14; // rdx
 
   if ( a2 > 3 )
   {
@@ -55,7 +51,7 @@ HICON __fastcall xxxDWP_SetIcon(struct tagWND *hWnd, unsigned __int64 a2, HICON 
     if ( v12 && (*(_DWORD *)(v12 + 80) & 0x80u) != 0 )
     {
       v11 = 1;
-      _DestroyCursor((struct tagCURSOR *)v12, 0LL, v13, v14);
+      _DestroyCursor((struct tagCURSOR *)v12, 0LL);
     }
     if ( a2 )
     {
@@ -71,13 +67,13 @@ HICON __fastcall xxxDWP_SetIcon(struct tagWND *hWnd, unsigned __int64 a2, HICON 
     }
     else
     {
-      v15 = 0LL;
+      v13 = 0LL;
       v8 = a3;
       if ( !v11 )
       {
-        v15 = v9;
+        v13 = v9;
       }
-      v9 = v15;
+      v9 = v13;
     }
     *(_QWORD *)(*((_QWORD *)hWnd + 5) + 272LL) = v7;
     *(_QWORD *)(*((_QWORD *)hWnd + 5) + 264LL) = v8;
@@ -87,11 +83,11 @@ HICON __fastcall xxxDWP_SetIcon(struct tagWND *hWnd, unsigned __int64 a2, HICON 
     }
     if ( (unsigned int)IsToplevelWindowDesktopComposed((__int64)hWnd) )
     {
-      SendDwmIconChange(hWnd, v16, v17, v18);
+      SendDwmIconChange(hWnd, v14);
     }
     if ( v10 )
     {
-      xxxRedrawTitle((HWND)hWnd, 8204LL, v17, v18);
+      xxxRedrawTitle((HWND)hWnd, 8204LL);
     }
   }
   return v9;

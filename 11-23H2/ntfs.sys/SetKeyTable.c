@@ -22,7 +22,7 @@ bool __fastcall SetKeyTable(unsigned int *a1, _DWORD *a2, unsigned int *a3)
   __int64 v7; // r11
   char v8; // r8
   __int64 v9; // rcx
-  __int64 v10; // r9
+  int v10; // r9d
   unsigned int KeySize; // eax
   char *v12; // r9
   UCHAR *pbSecret; // rbx
@@ -80,7 +80,7 @@ bool __fastcall SetKeyTable(unsigned int *a1, _DWORD *a2, unsigned int *a3)
       desxkey((__int64)(a1 + 20), (__int64)v19);
       return 1;
   }
-  v10 = 10LL;
+  v10 = 10;
   if ( a3[1] == 26126 || a3[1] == 26128 )
   {
     v17 = a1[20];
@@ -90,9 +90,9 @@ bool __fastcall SetKeyTable(unsigned int *a1, _DWORD *a2, unsigned int *a3)
       {
         if ( (_DWORD)v9 != 26126 )
         {
-          v10 = 14LL;
+          v10 = 14;
         }
-        aeskey((__int64)(a1 + 22), a3 + 14, v10, v10);
+        aeskey((__int64)(a1 + 22), a3 + 14, v10);
         return 1;
       }
       return 0;

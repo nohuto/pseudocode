@@ -12,7 +12,7 @@
 __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
         __int64 *a1,
         __int64 *a2,
-        __int64 a3,
+        char a3,
         _QWORD *a4,
         int a5,
         __int64 a6)
@@ -49,7 +49,7 @@ LABEL_9:
     *(_QWORD *)(v10 + 16) = a6;
     goto LABEL_10;
   }
-  if ( (_BYTE)a3 )
+  if ( a3 )
   {
     *a4 = a6;
     if ( a4 == *(_QWORD **)*a1 )
@@ -83,9 +83,7 @@ LABEL_10:
       {
         std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Lrotate(
           (__int64)v7,
-          v13,
-          a3,
-          *(_QWORD *)(v12 + 8));
+          v13);
       }
       *(_BYTE *)(*(_QWORD *)(v12 + 8) + 24LL) = 1;
       *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL) + 24LL) = 0;
@@ -108,9 +106,7 @@ LABEL_17:
       {
         std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Rrotate(
           (__int64)v7,
-          (_QWORD *)v13,
-          a3,
-          *(_QWORD *)(v12 + 8));
+          (_QWORD *)v13);
       }
       *(_BYTE *)(*(_QWORD *)(v12 + 8) + 24LL) = 1;
       *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL) + 24LL) = 0;

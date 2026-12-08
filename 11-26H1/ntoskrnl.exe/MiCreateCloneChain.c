@@ -30,7 +30,7 @@ __int64 __fastcall MiCreateCloneChain(__int64 *a1)
   v5 = 0LL;
   for ( i = 0LL; i < v3; ++i )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, 112LL, 1682140493LL, CurrentProcessorColor | 0x80000000);
     if ( !PoolMm )
     {

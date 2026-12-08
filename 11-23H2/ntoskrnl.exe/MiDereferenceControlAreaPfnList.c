@@ -28,11 +28,11 @@ void __fastcall MiDereferenceControlAreaPfnList(__int64 a1, __int64 a2, __int64 
   LONG *v10; // r14
   LONG *v11; // rcx
   KIRQL v12; // bp
-  __int64 SchedulerAssist; // r9
-  bool v14; // zf
-  __int64 v15; // rbx
+  bool v13; // zf
+  __int64 v14; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *SchedulerAssist; // r9
   int v18; // eax
   __int64 retaddr; // [rsp+48h] [rbp+0h]
 
@@ -64,8 +64,8 @@ LABEL_5:
   }
   if ( v8 )
   {
-    v14 = (*(_DWORD *)(v8 + 104))-- == 1;
-    if ( v14 && !*(_QWORD *)(v8 + 96) && (*(_BYTE *)(a2 + 34) & 1) == 0 && (*(_BYTE *)(v8 + 34) & 8) != 0 )
+    v13 = (*(_DWORD *)(v8 + 104))-- == 1;
+    if ( v13 && !*(_QWORD *)(v8 + 96) && (*(_BYTE *)(a2 + 34) & 1) == 0 && (*(_BYTE *)(v8 + 34) & 8) != 0 )
     {
       MiRemoveUnusedSubsection((unsigned int *)v8);
       inserted = MiInsertUnusedSubsection(v8);
@@ -78,11 +78,11 @@ LABEL_5:
   }
   if ( inserted )
   {
-    v15 = *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(a1 + 60) & 0x3FF));
+    v14 = *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(a1 + 60) & 0x3FF));
   }
   else
   {
-    v15 = 0LL;
+    v14 = 0LL;
   }
   if ( v12 == 17 )
   {
@@ -104,11 +104,11 @@ LABEL_5:
       if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v12 <= 0xFu && CurrentIrql >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
+        SchedulerAssist = CurrentPrcb->SchedulerAssist;
         v18 = ~(unsigned __int16)(-1LL << (v12 + 1));
-        v14 = (v18 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-        *(_DWORD *)(SchedulerAssist + 20) &= v18;
-        if ( v14 )
+        v13 = (v18 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v18;
+        if ( v13 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
@@ -118,6 +118,6 @@ LABEL_5:
   }
   if ( inserted )
   {
-    MiReturnCrossPartitionSectionCharges(v15, v9, inserted, SchedulerAssist);
+    MiReturnCrossPartitionSectionCharges(v14, v9, inserted);
   }
 }

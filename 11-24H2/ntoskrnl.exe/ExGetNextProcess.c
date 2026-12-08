@@ -33,7 +33,7 @@ __int64 *__fastcall ExGetNextProcess(__int64 *Object, char a2)
     v5 = 0LL;
     v6 = 0;
     --CurrentThread->SpecialApcDisable;
-    v7 = KeAbPreAcquire((__int64)&PspActiveProcessLock, 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)&PspActiveProcessLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PspActiveProcessLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&PspActiveProcessLock, 0, v7, (__int64)&PspActiveProcessLock);

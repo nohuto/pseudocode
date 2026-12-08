@@ -40,38 +40,36 @@ struct _HANDLEENTRY *__fastcall xxxDDETrackGetMessageHook(__int64 a1)
   __int64 ThreadWin32Thread; // rax
   __int64 v20; // rbx
   int v21; // esi
-  __int64 v22; // r8
-  __int64 v23; // r9
-  void *v24; // rax
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // r8
-  __int128 v28; // [rsp+20h] [rbp-50h] BYREF
-  __int64 v29; // [rsp+30h] [rbp-40h]
-  __int128 v30; // [rsp+38h] [rbp-38h] BYREF
-  __int64 v31; // [rsp+48h] [rbp-28h]
-  __int128 v32; // [rsp+50h] [rbp-20h] BYREF
-  __int64 v33; // [rsp+60h] [rbp-10h]
-  void *v34; // [rsp+80h] [rbp+10h] BYREF
+  void *v22; // rax
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // r8
+  __int128 v26; // [rsp+20h] [rbp-50h] BYREF
+  __int64 v27; // [rsp+30h] [rbp-40h]
+  __int128 v28; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v29; // [rsp+48h] [rbp-28h]
+  __int128 v30; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v31; // [rsp+60h] [rbp-10h]
+  void *v32; // [rsp+80h] [rbp+10h] BYREF
 
-  v34 = 0LL;
-  v12 = *(_DWORD *)(a1 + 8) == 993;
-  v29 = 0LL;
-  v33 = 0LL;
-  v28 = 0LL;
   v32 = 0LL;
+  v12 = *(_DWORD *)(a1 + 8) == 993;
+  v27 = 0LL;
+  v31 = 0LL;
+  v26 = 0LL;
+  v30 = 0LL;
   if ( v12 )
   {
     v2 = *(_QWORD *)a1;
-    v30 = 0LL;
-    v31 = 0LL;
+    v28 = 0LL;
+    v29 = 0LL;
     result = (struct _HANDLEENTRY *)ValidateHwnd(v2);
     v4 = result;
     if ( !result )
     {
       return result;
     }
-    ThreadLockAlways((__int64)result, (__int64)&v30);
+    ThreadLockAlways((__int64)result, (__int64)&v28);
     v5 = (struct tagWND *)HMValidateCatHandleNoSecure(*(_QWORD *)(a1 + 16));
     if ( !v5 )
     {
@@ -102,7 +100,7 @@ struct _HANDLEENTRY *__fastcall xxxDDETrackGetMessageHook(__int64 a1)
     }
     if ( !v12 )
     {
-      ThreadLockAlways((__int64)DdeConv, (__int64)&v28);
+      ThreadLockAlways((__int64)DdeConv, (__int64)&v26);
       v13 = (struct tagFREELIST *)*((_QWORD *)DdeConv + 9);
       if ( v13 )
       {
@@ -150,14 +148,14 @@ LABEL_22:
   if ( result )
   {
     v21 = *((_DWORD *)result + 16);
-    ThreadLockAlways((__int64)result, (__int64)&v32);
-    v24 = xxxCopyDDEOut(*(struct tagINTDDEINFO **)(v20 + 56), &v34, v22, v23);
-    *(_QWORD *)(a1 + 24) = v24;
-    if ( !v24 )
+    ThreadLockAlways((__int64)result, (__int64)&v30);
+    v22 = xxxCopyDDEOut(*(struct tagINTDDEINFO **)(v20 + 56), &v32);
+    *(_QWORD *)(a1 + 24) = v22;
+    if ( !v22 )
     {
       *(_DWORD *)(a1 + 8) = 993;
     }
-    result = (struct _HANDLEENTRY *)ThreadUnlock1(v26, v25, v27);
+    result = (struct _HANDLEENTRY *)ThreadUnlock1(v24, v23, v25);
     if ( result )
     {
       if ( (v21 & 0x200) != 0 )
@@ -166,14 +164,14 @@ LABEL_22:
       }
       else
       {
-        result = (struct _HANDLEENTRY *)v34;
+        result = (struct _HANDLEENTRY *)v32;
         if ( *(_QWORD *)(v20 + 40) )
         {
-          *(_QWORD *)(v20 + 48) = v34;
+          *(_QWORD *)(v20 + 48) = v32;
         }
         else
         {
-          *(_QWORD *)(v20 + 40) = v34;
+          *(_QWORD *)(v20 + 40) = v32;
         }
       }
     }

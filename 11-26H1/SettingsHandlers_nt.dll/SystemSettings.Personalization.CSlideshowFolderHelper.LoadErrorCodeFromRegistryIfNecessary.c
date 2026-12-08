@@ -16,21 +16,19 @@
 __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::LoadErrorCodeFromRegistryIfNecessary(
         SystemSettings::Personalization::CSlideshowFolderHelper *this)
 {
-  __int64 v2; // rax
-  __int64 v3; // rdx
-  const unsigned __int16 *v4; // rax
-  const unsigned __int16 *v5; // r8
-  unsigned int v7; // [rsp+30h] [rbp+8h] BYREF
+  const unsigned __int16 *v2; // rax
+  const unsigned __int16 *v3; // r8
+  unsigned int v5; // [rsp+30h] [rbp+8h] BYREF
 
   if ( !*((_DWORD *)this + 130) )
   {
     *((_DWORD *)this + 130) = 1;
-    v7 = 0;
-    v2 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 664);
-    v4 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 728, v3, v2);
-    if ( SHRegGetDWORD(HKEY_CURRENT_USER, v4, v5, &v7) >= 0 && v7 - 4 <= 2 )
+    v5 = 0;
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 664);
+    v2 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 728);
+    if ( SHRegGetDWORD(HKEY_CURRENT_USER, v2, v3, &v5) >= 0 && v5 - 4 <= 2 )
     {
-      *((_DWORD *)this + 130) = v7;
+      *((_DWORD *)this + 130) = v5;
     }
   }
   return 0LL;

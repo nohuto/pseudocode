@@ -11,7 +11,6 @@ _QWORD *__fastcall _lambda_24df58806cc5abd3d861a8c193996bf4_::operator()(__int64
 {
   winrt::impl::consume_Windows_Data_Json_IJsonValueStatics<winrt::Windows::Data::Json::IJsonValueStatics>::CreateNumberValue(
     a3,
-    a2,
-    (__int64)a3);
+    a2);
   return a2;
 }

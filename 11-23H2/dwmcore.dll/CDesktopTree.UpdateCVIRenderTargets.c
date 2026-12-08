@@ -199,7 +199,7 @@ void __fastcall CDesktopTree::UpdateCVIRenderTargets(
         if ( !OcclusionInfo
           || (v22 = *((_DWORD *)OcclusionInfo + 7),
               v46 = *((_OWORD *)BackdropVisualImage + 6),
-              !COcclusionContext::IsOccluded(v9, (float *)&v46, v22, 0LL)) )
+              !COcclusionContext::IsOccluded(v9, (float *)&v46, v22)) )
         {
           v35 = 0LL;
           if ( (int)CCachedVisualImage::GetDeviceTexture((struct D2D_SIZE_U *)BackdropVisualImage + 9, a2, &v35) >= 0 )
@@ -228,7 +228,7 @@ LABEL_21:
               (const struct CBackdropVisualImageKey *)&CBackdropVisualImageKey::sc_NoBVIKey);
       if ( !*(_BYTE *)(v13 + 32)
         || !v25
-        || !COcclusionContext::IsOccluded(v9, (float *)(v13 + 16), *((_DWORD *)v25 + 7), 0LL) )
+        || !COcclusionContext::IsOccluded(v9, (float *)(v13 + 16), *((_DWORD *)v25 + 7)) )
       {
         v26 = (__int64 *)(*(_QWORD *)(v13 + 8) + 72LL);
         v27 = *v26;

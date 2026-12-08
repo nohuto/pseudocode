@@ -21,87 +21,79 @@
 
 __int64 __fastcall AppCustomizedMenuMap::_AddAndRemoveDynamicGlobalTools(__int64 a1, __int64 a2)
 {
-  __int64 *v4; // rax
-  _QWORD *v5; // rcx
-  _QWORD *v6; // rax
-  _DWORD *v7; // r8
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  unsigned int v11; // r9d
+  _QWORD *v4; // rcx
+  _QWORD *v5; // rax
+  _DWORD *v6; // r8
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // r8
+  unsigned int v10; // r9d
+  _QWORD *v11; // rax
   _QWORD *v12; // rax
-  _QWORD *v13; // rax
-  const char *v14; // r9
-  __int64 *v15; // rax
-  _QWORD *v16; // rcx
+  const char *v13; // r9
+  _QWORD *v14; // rcx
+  _QWORD *v15; // rax
+  _DWORD *v16; // r8
   _QWORD *v17; // rax
-  _DWORD *v18; // r8
-  _QWORD *v19; // rax
-  __int64 v20; // rcx
+  __int64 v18; // rcx
   int IsMediaPlaying; // eax
-  __int64 *v22; // rax
+  _QWORD *v20; // rcx
+  _QWORD *v21; // rax
+  _DWORD *v22; // r8
   _QWORD *v23; // rcx
   _QWORD *v24; // rax
   _DWORD *v25; // r8
-  __int64 *v26; // rax
-  _QWORD *v27; // rcx
+  _QWORD *v26; // rax
+  __int64 v27; // rcx
   _QWORD *v28; // rax
-  _DWORD *v29; // r8
-  _QWORD *v30; // rax
-  __int64 v31; // rcx
-  _QWORD *v32; // rax
-  __int64 v33; // r8
-  int v34; // r10d
-  _QWORD *v35; // rax
-  const char *v36; // r9
-  __int64 *v37; // rax
-  _QWORD *v38; // rcx
-  _QWORD *v39; // rax
-  _DWORD *v40; // r8
-  _QWORD *v41; // rax
-  __int64 v42; // rcx
-  __int64 v44; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v45; // [rsp+28h] [rbp-20h] BYREF
-  __int64 v46; // [rsp+30h] [rbp-18h] BYREF
-  char *v47[2]; // [rsp+38h] [rbp-10h] BYREF
+  __int64 v29; // r8
+  int v30; // r10d
+  _QWORD *v31; // rax
+  const char *v32; // r9
+  _QWORD *v33; // rcx
+  _QWORD *v34; // rax
+  _DWORD *v35; // r8
+  _QWORD *v36; // rax
+  __int64 v37; // rcx
+  __int64 v39; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v40; // [rsp+28h] [rbp-20h] BYREF
+  __int64 v41; // [rsp+30h] [rbp-18h] BYREF
+  char *v42[2]; // [rsp+38h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  __int64 v49; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v44; // [rsp+60h] [rbp+18h] BYREF
   int pvParam; // [rsp+68h] [rbp+20h] BYREF
 
-  LODWORD(v49) = 9;
-  v4 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         a2,
-         &v45);
-  v6 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v5,
-         &v46,
-         *v4);
+  LODWORD(v44) = 9;
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(a2, &v40);
+  v5 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v4,
+         &v41);
   std::find<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<enum InputDialCommon::InputDialMenuGlobalTool>>>,enum InputDialCommon::InputDialMenuGlobalTool>(
-    &v44,
-    (_DWORD *)*v6,
-    v7,
-    &v49);
+    &v39,
+    (_DWORD *)*v5,
+    v6,
+    &v44);
   try
   {
-    if ( InputGlobalToolHandler::IsNarratorOn(v9, v8, v10, v11) )
+    if ( InputGlobalToolHandler::IsNarratorOn(v8, v7, v9, v10) )
     {
-      v12 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+      v11 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
               a2,
-              &v49);
-      if ( v44 == *v12 )
+              &v44);
+      if ( v39 == *v11 )
       {
-        LODWORD(v49) = 9;
-        std::vector<unsigned long>::push_back(a2, (int *)&v49);
+        LODWORD(v44) = 9;
+        std::vector<unsigned long>::push_back(a2, (int *)&v44);
       }
     }
     else
     {
-      v13 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+      v12 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
               a2,
-              &v49);
-      if ( v44 != *v13 )
+              &v44);
+      if ( v39 != *v12 )
       {
-        std::vector<enum InputDialCommon::InputDialMenuGlobalTool>::erase(a2, &v49, v44);
+        std::vector<enum InputDialCommon::InputDialMenuGlobalTool>::erase(a2, &v44, v39);
       }
     }
     pvParam = 0;
@@ -111,34 +103,31 @@ __int64 __fastcall AppCustomizedMenuMap::_AddAndRemoveDynamicGlobalTools(__int64
         retaddr,
         (void *)0x29D,
         (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
-        v14);
+        v13);
     }
-    LODWORD(v49) = 8;
-    v15 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-            a2,
-            &v46);
-    v17 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-            v16,
-            &v45,
-            *v15);
+    LODWORD(v44) = 8;
+    std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(a2, &v41);
+    v15 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+            v14,
+            &v40);
     std::find<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<enum InputDialCommon::InputDialMenuGlobalTool>>>,enum InputDialCommon::InputDialMenuGlobalTool>(
-      &v44,
-      (_DWORD *)*v17,
-      v18,
-      &v49);
+      &v39,
+      (_DWORD *)*v15,
+      v16,
+      &v44);
     if ( !pvParam && !AppCustomizedMenuMap::_IsActionInDefaultTools(a1) )
     {
       InputGlobalToolHandler::IsTaskViewVisible(*(InputGlobalToolHandler **)(a1 + 296));
     }
-    v19 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    v17 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
             a2,
-            &v49);
-    if ( v44 != *v19 )
+            &v44);
+    if ( v39 != *v17 )
     {
-      std::vector<enum InputDialCommon::InputDialMenuGlobalTool>::erase(v20, &v49, v44);
+      std::vector<enum InputDialCommon::InputDialMenuGlobalTool>::erase(v18, &v44, v39);
     }
-    LOBYTE(v49) = 0;
-    IsMediaPlaying = InputGlobalToolHandler::IsMediaPlaying((bool *)&v49);
+    LOBYTE(v44) = 0;
+    IsMediaPlaying = InputGlobalToolHandler::IsMediaPlaying((bool *)&v44);
     if ( IsMediaPlaying < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
@@ -147,95 +136,86 @@ __int64 __fastcall AppCustomizedMenuMap::_AddAndRemoveDynamicGlobalTools(__int64
         (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
         (const char *)(unsigned int)IsMediaPlaying);
     }
-    LODWORD(v44) = 5;
-    v22 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-            a2,
-            &v46);
-    v24 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-            v23,
-            v47,
-            *v22);
+    LODWORD(v39) = 5;
+    std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(a2, &v41);
+    v21 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+            v20,
+            v42);
     std::find<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<enum InputDialCommon::InputDialMenuGlobalTool>>>,enum InputDialCommon::InputDialMenuGlobalTool>(
-      &v45,
-      (_DWORD *)*v24,
-      v25,
-      &v44);
-    if ( (_BYTE)v49 )
+      &v40,
+      (_DWORD *)*v21,
+      v22,
+      &v39);
+    if ( (_BYTE)v44 )
     {
-      LODWORD(v49) = 0;
+      LODWORD(v44) = 0;
+      std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(a2, v42);
+      v24 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+              v23,
+              &v41);
+      std::find<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<enum InputDialCommon::InputDialMenuGlobalTool>>>,enum InputDialCommon::InputDialMenuGlobalTool>(
+        &v39,
+        (_DWORD *)*v24,
+        v25,
+        &v44);
       v26 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
               a2,
-              v47);
-      v28 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-              v27,
-              &v46,
-              *v26);
-      std::find<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<enum InputDialCommon::InputDialMenuGlobalTool>>>,enum InputDialCommon::InputDialMenuGlobalTool>(
-        &v44,
-        (_DWORD *)*v28,
-        v29,
-        &v49);
-      v30 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-              a2,
-              &v49);
-      if ( v44 != *v30 )
+              &v44);
+      if ( v39 != *v26 )
       {
-        v32 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-                v31,
-                &v49);
-        if ( v45 == *v32 )
+        v28 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+                v27,
+                &v44);
+        if ( v40 == *v28 )
         {
-          LODWORD(v49) = v34;
+          LODWORD(v44) = v30;
           std::vector<enum InputDialCommon::InputDialMenuGlobalTool>::emplace<enum InputDialCommon::InputDialMenuGlobalTool>(
             a2,
-            v47,
-            (int *)(v33 + 4),
-            (int *)&v49);
+            v42,
+            (int *)(v29 + 4),
+            (int *)&v44);
         }
       }
     }
     else
     {
-      v35 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+      v31 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
               a2,
-              &v49);
-      if ( v45 != *v35 )
+              &v44);
+      if ( v40 != *v31 )
       {
-        std::vector<enum InputDialCommon::InputDialMenuGlobalTool>::erase(a2, &v49, v45);
+        std::vector<enum InputDialCommon::InputDialMenuGlobalTool>::erase(a2, &v44, v40);
       }
     }
     if ( !InputGlobalToolHandler::IsBrightnessToolSupported(*(InputGlobalToolHandler **)(a1 + 296)) )
     {
-      LODWORD(v49) = 3;
-      v37 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-              a2,
-              v47);
-      v39 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-              v38,
-              &v46,
-              *v37);
+      LODWORD(v44) = 3;
+      std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(a2, v42);
+      v34 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+              v33,
+              &v41);
       std::find<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<enum InputDialCommon::InputDialMenuGlobalTool>>>,enum InputDialCommon::InputDialMenuGlobalTool>(
-        &v45,
-        (_DWORD *)*v39,
-        v40,
-        &v49);
-      v41 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+        &v40,
+        (_DWORD *)*v34,
+        v35,
+        &v44);
+      v36 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
               a2,
-              &v49);
-      if ( v45 != *v41 )
+              &v44);
+      if ( v40 != *v36 )
       {
-        std::vector<enum InputDialCommon::InputDialMenuGlobalTool>::erase(v42, &v49, v45);
+        std::vector<enum InputDialCommon::InputDialMenuGlobalTool>::erase(v37, &v44, v40);
       }
     }
   }
   catch ( ... )
   {
-    LODWORD(v49) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v44) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x2DD,
                      (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
-                     v36);
-    return (unsigned int)v49;
+                     v32);
+    return (unsigned int)v44;
   }
   return 0LL;
 }

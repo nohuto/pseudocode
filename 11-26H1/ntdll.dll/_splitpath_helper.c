@@ -221,6 +221,6 @@ LABEL_8:
   {
     return 34LL;
   }
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+  invalid_parameter();
   return 22LL;
 }

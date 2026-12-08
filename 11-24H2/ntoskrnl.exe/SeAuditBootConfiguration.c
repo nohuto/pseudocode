@@ -19,116 +19,90 @@ void __fastcall SeAuditBootConfiguration(__int64 a1)
   _QWORD *PrimaryToken; // r8
   _QWORD **ClientToken; // rax
   unsigned __int16 Length; // r10
-  int BootOptionBoolean; // eax
-  char v6; // cl
-  int BootOptionInteger; // eax
-  __int64 v8; // rcx
-  int v9; // eax
-  __int64 v10; // r9
-  char v11; // cl
-  int v12; // eax
-  __int64 v13; // r9
-  char v14; // cl
-  int v15; // eax
-  __int64 v16; // rcx
-  int v17; // eax
-  __int64 v18; // r9
-  char v19; // cl
-  int v20; // eax
-  __int64 v21; // r9
-  char v22; // cl
-  int v23; // eax
-  __int64 v24; // r9
-  char v25; // di
-  __int16 v26; // r10
-  unsigned __int16 v27; // ax
-  int v28; // eax
-  __int64 v29; // rdx
-  int v30; // r8d
-  char v31; // al
-  int v32; // eax
-  char v33; // cl
-  __int64 v34; // [rsp+28h] [rbp-E0h] BYREF
-  __int64 DestinationString; // [rsp+30h] [rbp-D8h] BYREF
+  __int64 v5; // r9
+  __int64 v6; // r9
+  __int64 v7; // r9
+  __int64 v8; // r9
+  __int64 v9; // r9
+  __int16 v10; // r10
+  unsigned __int16 v11; // ax
   UNICODE_STRING DestinationString_8; // [rsp+38h] [rbp-D0h] BYREF
-  UNICODE_STRING v37; // [rsp+48h] [rbp-C0h] BYREF
+  UNICODE_STRING v13; // [rsp+48h] [rbp-C0h] BYREF
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+58h] [rbp-B0h] BYREF
   _DWORD Src[12]; // [rsp+78h] [rbp-90h] BYREF
-  __int64 v40; // [rsp+A8h] [rbp-60h]
-  int v41; // [rsp+B0h] [rbp-58h]
-  int v42; // [rsp+B4h] [rbp-54h]
-  const int *v43; // [rsp+C8h] [rbp-40h]
-  int v44; // [rsp+D0h] [rbp-38h]
-  int v45; // [rsp+D4h] [rbp-34h]
-  __int64 v46; // [rsp+D8h] [rbp-30h]
-  int v47; // [rsp+F0h] [rbp-18h]
-  int v48; // [rsp+F4h] [rbp-14h]
+  __int64 v16; // [rsp+A8h] [rbp-60h]
+  int v17; // [rsp+B0h] [rbp-58h]
+  int v18; // [rsp+B4h] [rbp-54h]
+  const int *v19; // [rsp+C8h] [rbp-40h]
+  int v20; // [rsp+D0h] [rbp-38h]
+  int v21; // [rsp+D4h] [rbp-34h]
+  __int64 v22; // [rsp+D8h] [rbp-30h]
+  int v23; // [rsp+F0h] [rbp-18h]
+  int v24; // [rsp+F4h] [rbp-14h]
   UNICODE_STRING *p_DestinationString_8; // [rsp+108h] [rbp+0h]
-  int v50; // [rsp+110h] [rbp+8h]
-  int v51; // [rsp+114h] [rbp+Ch]
-  __int64 v52; // [rsp+118h] [rbp+10h]
-  int v53; // [rsp+130h] [rbp+28h]
-  int v54; // [rsp+134h] [rbp+2Ch]
-  __int64 v55; // [rsp+138h] [rbp+30h]
-  int v56; // [rsp+150h] [rbp+48h]
-  int v57; // [rsp+154h] [rbp+4Ch]
-  __int64 v58; // [rsp+158h] [rbp+50h]
-  int v59; // [rsp+170h] [rbp+68h]
-  int v60; // [rsp+174h] [rbp+6Ch]
-  __int64 v61; // [rsp+178h] [rbp+70h]
-  int v62; // [rsp+190h] [rbp+88h]
-  int v63; // [rsp+194h] [rbp+8Ch]
-  __int64 v64; // [rsp+198h] [rbp+90h]
-  int v65; // [rsp+1B0h] [rbp+A8h]
-  int v66; // [rsp+1B4h] [rbp+ACh]
-  __int64 v67; // [rsp+1B8h] [rbp+B0h]
-  int v68; // [rsp+1D0h] [rbp+C8h]
-  int v69; // [rsp+1D4h] [rbp+CCh]
-  __int64 v70; // [rsp+1D8h] [rbp+D0h]
-  int v71; // [rsp+1F0h] [rbp+E8h]
-  int v72; // [rsp+1F4h] [rbp+ECh]
-  __int64 v73; // [rsp+1F8h] [rbp+F0h]
-  int v74; // [rsp+210h] [rbp+108h]
-  int v75; // [rsp+214h] [rbp+10Ch]
-  UNICODE_STRING *v76; // [rsp+228h] [rbp+120h]
-  int v77; // [rsp+230h] [rbp+128h]
-  int v78; // [rsp+234h] [rbp+12Ch]
-  __int64 v79; // [rsp+238h] [rbp+130h]
-  int v80; // [rsp+250h] [rbp+148h]
-  int v81; // [rsp+254h] [rbp+14Ch]
-  __int64 v82; // [rsp+258h] [rbp+150h]
+  int v26; // [rsp+110h] [rbp+8h]
+  int v27; // [rsp+114h] [rbp+Ch]
+  __int64 v28; // [rsp+118h] [rbp+10h]
+  int v29; // [rsp+130h] [rbp+28h]
+  int v30; // [rsp+134h] [rbp+2Ch]
+  __int64 v31; // [rsp+138h] [rbp+30h]
+  int v32; // [rsp+150h] [rbp+48h]
+  int v33; // [rsp+154h] [rbp+4Ch]
+  __int64 v34; // [rsp+158h] [rbp+50h]
+  int v35; // [rsp+170h] [rbp+68h]
+  int v36; // [rsp+174h] [rbp+6Ch]
+  __int64 v37; // [rsp+178h] [rbp+70h]
+  int v38; // [rsp+190h] [rbp+88h]
+  int v39; // [rsp+194h] [rbp+8Ch]
+  __int64 v40; // [rsp+198h] [rbp+90h]
+  int v41; // [rsp+1B0h] [rbp+A8h]
+  int v42; // [rsp+1B4h] [rbp+ACh]
+  __int64 v43; // [rsp+1B8h] [rbp+B0h]
+  int v44; // [rsp+1D0h] [rbp+C8h]
+  int v45; // [rsp+1D4h] [rbp+CCh]
+  __int64 v46; // [rsp+1D8h] [rbp+D0h]
+  int v47; // [rsp+1F0h] [rbp+E8h]
+  int v48; // [rsp+1F4h] [rbp+ECh]
+  __int64 v49; // [rsp+1F8h] [rbp+F0h]
+  int v50; // [rsp+210h] [rbp+108h]
+  int v51; // [rsp+214h] [rbp+10Ch]
+  UNICODE_STRING *v52; // [rsp+228h] [rbp+120h]
+  int v53; // [rsp+230h] [rbp+128h]
+  int v54; // [rsp+234h] [rbp+12Ch]
+  __int64 v55; // [rsp+238h] [rbp+130h]
+  int v56; // [rsp+250h] [rbp+148h]
+  int v57; // [rsp+254h] [rbp+14Ch]
+  __int64 v58; // [rsp+258h] [rbp+150h]
 
   SubjectContext.ImpersonationLevel = 0x80000000;
   memset(&SubjectContext.ImpersonationLevel + 1, 0, 20);
   SubjectContext.ClientToken = 0LL;
   memset_0(Src, 0, 0x418uLL);
-  LOBYTE(v34) = 0;
-  DestinationString = 0LL;
   Src[0] = 6;
   DestinationString_8 = 0LL;
   Src[4] = 524433;
-  v37 = 0LL;
+  v13 = 0LL;
   Src[1] = 4826;
   SeCaptureSubjectContext(&SubjectContext);
   PrimaryToken = SubjectContext.PrimaryToken;
   Src[6] = 4;
   ClientToken = (_QWORD **)SubjectContext.PrimaryToken;
-  v41 = 1;
+  v17 = 1;
   if ( SubjectContext.ClientToken )
   {
     ClientToken = (_QWORD **)SubjectContext.ClientToken;
   }
-  v42 = 32;
+  v18 = 32;
   if ( SubjectContext.ClientToken )
   {
     PrimaryToken = SubjectContext.ClientToken;
   }
-  v44 = 5;
-  v45 = 8;
-  v40 = *ClientToken[19];
-  Src[7] = 4 * *(unsigned __int8 *)(v40 + 1) + 8;
-  v43 = &SeSubsystemName;
-  v46 = PrimaryToken[3];
+  v20 = 5;
+  v21 = 8;
+  v16 = *ClientToken[19];
+  Src[7] = 4 * *(unsigned __int8 *)(v16 + 1) + 8;
+  v19 = &SeSubsystemName;
+  v22 = PrimaryToken[3];
   if ( (int)BcdUtilGetBootOptionString(a1, 0x12000030u, (__int64)&DestinationString_8) >= 0
     && (Length = DestinationString_8.Length) != 0 )
   {
@@ -143,129 +117,65 @@ void __fastcall SeAuditBootConfiguration(__int64 a1)
     RtlInitUnicodeString(&DestinationString_8, L"-");
     Length = DestinationString_8.Length;
   }
-  v47 = 1;
-  v48 = Length + 16;
+  v23 = 1;
+  v24 = Length + 16;
   p_DestinationString_8 = &DestinationString_8;
-  BootOptionBoolean = BcdUtilGetBootOptionBoolean(a1, 0x16000040u, (__int64)&v34);
-  v6 = v34;
-  v51 = 4;
-  if ( BootOptionBoolean < 0 )
+  BcdUtilGetBootOptionBoolean(a1, 0x16000040u);
+  v27 = 4;
+  v26 = 21;
+  v28 = 1843LL;
+  BcdUtilGetBootOptionInteger(a1, 0x15000047u);
+  v29 = 21;
+  v30 = 4;
+  v31 = 1846LL;
+  BcdUtilGetBootOptionBoolean(a1, 0x26000141u);
+  v32 = 21;
+  v33 = 4;
+  v34 = v5;
+  BcdUtilGetBootOptionBoolean(a1, 0x260000A0u);
+  v35 = 21;
+  v36 = 4;
+  v37 = v6;
+  BcdUtilGetBootOptionInteger(a1, 0x25000142u);
+  v38 = 21;
+  v39 = 4;
+  v40 = 1848LL;
+  BcdUtilGetBootOptionBoolean(a1, 0x16000049u);
+  v41 = 21;
+  v42 = 4;
+  v43 = v7;
+  BcdUtilGetBootOptionBoolean(a1, 0x1600007Eu);
+  v44 = 21;
+  v45 = 4;
+  v46 = v8;
+  BcdUtilGetBootOptionBoolean(a1, 0x16000048u);
+  v47 = 21;
+  v48 = 4;
+  v49 = v9;
+  if ( (int)BcdUtilGetBootOptionString(a1, 0x22000117u, (__int64)&v13) >= 0 && (v11 = v13.Length) != 0 )
   {
-    v6 = 0;
-  }
-  v50 = 21;
-  LOBYTE(v34) = v6;
-  v52 = 1843LL - (v6 != 0);
-  BootOptionInteger = BcdUtilGetBootOptionInteger(a1, 0x15000047u, (__int64)&DestinationString);
-  v8 = DestinationString;
-  v53 = 21;
-  v54 = 4;
-  if ( BootOptionInteger < 0 )
-  {
-    v8 = 0LL;
-  }
-  DestinationString = v8;
-  v55 = 1847LL - (v8 != 1);
-  v9 = BcdUtilGetBootOptionBoolean(a1, 0x26000141u, (__int64)&v34);
-  v11 = v34;
-  v56 = 21;
-  v57 = 4;
-  if ( v9 < 0 )
-  {
-    v11 = 0;
-  }
-  LOBYTE(v34) = v11;
-  v58 = v10 - (v11 != 0);
-  v12 = BcdUtilGetBootOptionBoolean(a1, 0x260000A0u, (__int64)&v34);
-  v14 = v34;
-  v59 = 21;
-  v60 = 4;
-  if ( v12 < 0 )
-  {
-    v14 = 0;
-  }
-  LOBYTE(v34) = v14;
-  v61 = v13 - (v14 != 0);
-  v15 = BcdUtilGetBootOptionInteger(a1, 0x25000142u, (__int64)&DestinationString);
-  v16 = DestinationString;
-  v62 = 21;
-  v63 = 4;
-  if ( v15 < 0 )
-  {
-    v16 = 0LL;
-  }
-  DestinationString = v16;
-  v64 = 1849LL - (v16 != 1);
-  v17 = BcdUtilGetBootOptionBoolean(a1, 0x16000049u, (__int64)&v34);
-  v19 = v34;
-  v65 = 21;
-  v66 = 4;
-  if ( v17 < 0 )
-  {
-    v19 = 0;
-  }
-  LOBYTE(v34) = v19;
-  v67 = v18 - (v19 != 0);
-  v20 = BcdUtilGetBootOptionBoolean(a1, 0x1600007Eu, (__int64)&v34);
-  v22 = v34;
-  v68 = 21;
-  v69 = 4;
-  if ( v20 < 0 )
-  {
-    v22 = 0;
-  }
-  LOBYTE(v34) = v22;
-  v70 = v21 - (v22 != 0);
-  v23 = BcdUtilGetBootOptionBoolean(a1, 0x16000048u, (__int64)&v34);
-  v25 = v34;
-  v71 = 21;
-  v72 = 4;
-  if ( v23 < 0 )
-  {
-    v25 = 0;
-  }
-  v73 = v24 - (v25 != 0);
-  if ( (int)BcdUtilGetBootOptionString(a1, 0x22000117u, (__int64)&v37) >= 0 && (v27 = v37.Length) != 0 )
-  {
-    if ( v37.Length == v37.MaximumLength )
+    if ( v13.Length == v13.MaximumLength )
     {
-      DestinationString_8.Length = v26 - 2;
+      DestinationString_8.Length = v10 - 2;
     }
   }
   else
   {
-    RtlInitUnicodeString(&v37, L"-");
-    v27 = v37.Length;
+    RtlInitUnicodeString(&v13, L"-");
+    v11 = v13.Length;
   }
-  v74 = 1;
-  v75 = v27 + 16;
-  v76 = &v37;
-  v28 = BcdUtilGetBootOptionInteger(a1, 0x250000F0u, (__int64)&DestinationString);
-  v29 = DestinationString;
-  v30 = v28;
-  v77 = 21;
-  if ( v28 < 0 )
-  {
-    v29 = 0LL;
-  }
-  v31 = v25;
-  v78 = 4;
-  v79 = (__PAIR128__(1849LL, 1LL) - (unsigned __int64)(v29 - 1)) >> 64;
-  if ( v30 < 0 )
-  {
-    v31 = 0;
-  }
-  LOBYTE(v34) = v31;
-  v32 = BcdUtilGetBootOptionBoolean(a1, 0x260000F2u, (__int64)&v34);
-  v33 = v34;
-  v80 = 21;
-  if ( v32 < 0 )
-  {
-    v33 = 0;
-  }
-  v81 = 4;
+  v50 = 1;
+  v51 = v11 + 16;
+  v52 = &v13;
+  BcdUtilGetBootOptionInteger(a1, 0x250000F0u);
+  v53 = 21;
+  v54 = 4;
+  v55 = (__PAIR128__(1849LL, 1LL) - 0xFFFFFFFFFFFFFFFFuLL) >> 64;
+  BcdUtilGetBootOptionBoolean(a1, 0x260000F2u);
+  v56 = 21;
+  v57 = 4;
   Src[2] = 15;
-  v82 = 1843LL - (v33 != 0);
+  v58 = 1843LL;
   SepAdtLogAuditRecord(Src);
   SeReleaseSubjectContext(&SubjectContext);
 }

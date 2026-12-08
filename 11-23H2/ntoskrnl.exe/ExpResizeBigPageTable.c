@@ -45,18 +45,15 @@ __int64 __fastcall ExpResizeBigPageTable(__int64 a1, __int64 a2, _QWORD *a3)
   __int64 v29; // rax
   int v30; // edx
   __int64 v31; // rcx
-  __int64 v32; // rdx
-  __int64 v33; // r8
-  __int64 v34; // r9
   _QWORD *LimitEntry; // rax
   unsigned __int64 OldIrql; // rdi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v40; // eax
-  bool v41; // zf
+  int v37; // eax
+  bool v38; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-58h] BYREF
-  __int64 v44; // [rsp+A8h] [rbp+20h]
+  __int64 v41; // [rsp+A8h] [rbp+20h]
 
   *a3 = 0LL;
   v3 = PoolBigPageTableSize;
@@ -165,7 +162,7 @@ __int64 __fastcall ExpResizeBigPageTable(__int64 a1, __int64 a2, _QWORD *a3)
   v19 = PoolTrackTableMask & 0x40DEDA5;
   v20 = PoolTrackTableMask & 0x40DEDA5;
   v21 = (__int64)*(&ExPoolTagTables + KeGetPcr()->Prcb.Number);
-  v44 = v21;
+  v41 = v21;
   do
   {
     while ( 1 )
@@ -185,7 +182,7 @@ __int64 __fastcall ExpResizeBigPageTable(__int64 a1, __int64 a2, _QWORD *a3)
       {
         *(_DWORD *)v22 = v30;
         v31 = *(_QWORD *)(PoolTrackTable + 80 * v19 + 72);
-        v21 = v44;
+        v21 = v41;
         if ( v31 )
         {
           *(_QWORD *)(v22 + 72) = v31;
@@ -206,7 +203,7 @@ __int64 __fastcall ExpResizeBigPageTable(__int64 a1, __int64 a2, _QWORD *a3)
           *(_DWORD *)(PoolTrackTable + 80 * v19) = 1819242320;
           *(_DWORD *)v22 = 1819242320;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v32, v33, v34);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -218,20 +215,20 @@ __int64 __fastcall ExpResizeBigPageTable(__int64 a1, __int64 a2, _QWORD *a3)
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v40 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-            v41 = (v40 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v40;
-            if ( v41 )
+            v37 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+            v38 = (v37 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v37;
+            if ( v38 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
             }
           }
         }
         __writecr8(OldIrql);
-        v21 = v44;
+        v21 = v41;
       }
     }
-    v21 = v44;
+    v21 = v41;
     v19 = v17 & (unsigned int)(v19 + 1);
   }
   while ( (_DWORD)v19 != v20 );

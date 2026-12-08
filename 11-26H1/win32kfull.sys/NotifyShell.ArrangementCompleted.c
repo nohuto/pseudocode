@@ -15,7 +15,7 @@
  *     WPP_RECORDER_AND_TRACE_SF_qs
  */
 
-bool __fastcall NotifyShell::ArrangementCompleted(const struct tagWND *a1, __int64 a2, __int64 a3)
+bool __fastcall NotifyShell::ArrangementCompleted(const struct tagWND *a1, __int64 a2, int a3)
 {
   unsigned __int16 v3; // si
   char v6; // bp
@@ -37,20 +37,20 @@ bool __fastcall NotifyShell::ArrangementCompleted(const struct tagWND *a1, __int
   v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    if ( (_DWORD)a3 == 1 )
+    if ( a3 == 1 )
     {
       v8 = "ACR_ARRANGED";
     }
     else
     {
       v8 = "ACR_DISARRANGED";
-      if ( (_DWORD)a3 != 2 )
+      if ( a3 != 2 )
       {
         v8 = "ACR_NONE";
       }
     }
     v9 = *(_QWORD *)a1;
-    UserSessionState = W32GetUserSessionState(2LL, a2, a3, WPP_GLOBAL_Control);
+    UserSessionState = W32GetUserSessionState(2LL, a2);
     WPP_RECORDER_AND_TRACE_SF_qs(
       WPP_GLOBAL_Control->Logger,
       v6,

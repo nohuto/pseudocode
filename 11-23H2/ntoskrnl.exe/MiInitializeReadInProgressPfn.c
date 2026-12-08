@@ -106,7 +106,7 @@ char __fastcall MiInitializeReadInProgressPfn(
           v16 = (a6 & 0x40) != 0;
           if ( (a6 & 0x40) != 0 )
           {
-            v33 = !MiIsPrototypePteVadLookup(v15, 0xFFFFFFFFFFLL, 1LL, v12);
+            v33 = !MiIsPrototypePteVadLookup(v15);
             v34 = v15;
             if ( v33 )
             {

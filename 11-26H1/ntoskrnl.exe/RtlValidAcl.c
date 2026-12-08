@@ -56,12 +56,11 @@ BOOLEAN RtlValidAcl(PACL Acl)
   __int64 v22; // rcx
   __int64 v23; // rdx
   int Sbz1; // ecx
-  __int64 v25; // r8
-  __int16 v26; // cx
-  __int64 v27; // rdx
-  int v29; // ecx
-  __int64 v30; // rcx
-  int v31; // ecx
+  __int16 v25; // cx
+  __int64 v26; // rdx
+  int v28; // ecx
+  __int64 v29; // rcx
+  int v30; // ecx
 
   if ( (unsigned __int8)(Acl->AclRevision - 2) > 2u )
   {
@@ -203,16 +202,11 @@ BOOLEAN RtlValidAcl(PACL Acl)
           return 0;
         }
         Sbz1 = v4[1].Sbz1;
-        if ( (unsigned __int8)Sbz1 > 0xFu )
-        {
-          return 0;
-        }
-        v25 = (unsigned int)(4 * Sbz1);
-        if ( v9 < (unsigned __int64)(unsigned int)(v25 + 16) + 20
+        if ( (unsigned __int8)Sbz1 > 0xFu
+          || v9 < (unsigned __int64)(unsigned int)(4 * Sbz1 + 16) + 20
           || !RtlpValidRelativeAttribute(
-                (unsigned int *)((char *)&v4[1] + (unsigned int)(v25 + 8)),
-                v9 - (v25 + 8) - 8,
-                v25) )
+                (unsigned int *)((char *)&v4[1] + (unsigned int)(4 * Sbz1 + 8)),
+                v9 - (4 * Sbz1 + 8) - 8) )
         {
           return 0;
         }
@@ -235,26 +229,26 @@ BOOLEAN RtlValidAcl(PACL Acl)
             {
               return 0;
             }
-            v29 = v4[1].Sbz1;
-            if ( (unsigned __int8)v29 > 0xFu )
+            v28 = v4[1].Sbz1;
+            if ( (unsigned __int8)v28 > 0xFu )
             {
               return 0;
             }
-            if ( v9 < (unsigned __int64)(unsigned int)(4 * v29 + 16) + 12 )
+            if ( v9 < (unsigned __int64)(unsigned int)(4 * v28 + 16) + 12 )
             {
               return 0;
             }
-            v30 = (unsigned int)(4 * v29 + 8);
-            if ( *(&v4[1].AclRevision + v30) != 1 )
+            v29 = (unsigned int)(4 * v28 + 8);
+            if ( *(&v4[1].AclRevision + v29) != 1 )
             {
               return 0;
             }
-            v31 = *(&v4[1].Sbz1 + v30);
-            if ( (unsigned __int8)v31 > 0xFu )
+            v30 = *(&v4[1].Sbz1 + v29);
+            if ( (unsigned __int8)v30 > 0xFu )
             {
               return 0;
             }
-            v12 = (unsigned int)v9 < 4 * ((unsigned int)v4[1].Sbz1 + v31) + 24;
+            v12 = (unsigned int)v9 < 4 * ((unsigned int)v4[1].Sbz1 + v30) + 24;
           }
           else
           {
@@ -274,13 +268,13 @@ BOOLEAN RtlValidAcl(PACL Acl)
         {
           return 0;
         }
-        v26 = v4[1].Sbz1;
-        if ( (unsigned __int8)v26 > 0xFu )
+        v25 = v4[1].Sbz1;
+        if ( (unsigned __int8)v25 > 0xFu )
         {
           return 0;
         }
-        v27 = (unsigned __int16)(4 * (v26 + 2));
-        if ( (int)v9 - (int)v27 - 8 < 6 || *(_DWORD *)(&v4[1].AclRevision + v27) != 2020897377 )
+        v26 = (unsigned __int16)(4 * (v25 + 2));
+        if ( (int)v9 - (int)v26 - 8 < 6 || *(_DWORD *)(&v4[1].AclRevision + v26) != 2020897377 )
         {
           return 0;
         }

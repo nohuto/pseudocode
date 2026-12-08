@@ -27,7 +27,7 @@ __int64 __fastcall SmGetRegistrationInfo(__int64 a1, KPROCESSOR_MODE a2, __int64
   CurrentThread = KeGetCurrentThread();
   v4 = (unsigned __int64 *)(a1 + 2152);
   --CurrentThread->KernelApcDisable;
-  v8 = KeAbPreAcquire(a1 + 2152, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 2152, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

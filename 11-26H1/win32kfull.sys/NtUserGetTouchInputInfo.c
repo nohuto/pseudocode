@@ -61,7 +61,7 @@ LABEL_11:
   v10 = *((_QWORD *)v7 + 149);
   if ( v10 == a1 )
   {
-    FreeTouchInputInfo(v10, 1LL);
+    FreeTouchInputInfo(v10);
     *((_QWORD *)v7 + 149) = 0LL;
   }
 LABEL_9:

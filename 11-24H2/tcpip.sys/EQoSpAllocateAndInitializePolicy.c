@@ -18,7 +18,7 @@ void **__fastcall EQoSpAllocateAndInitializePolicy(__int64 a1)
   char *v7; // rdx
   __int64 v8; // rcx
   __int64 v9; // rcx
-  __int64 v10; // r11
+  char *v10; // r11
   __int64 v11; // r9
   __int64 v12; // rax
   _WORD *v13; // rsi
@@ -59,19 +59,19 @@ void **__fastcall EQoSpAllocateAndInitializePolicy(__int64 a1)
     *(_DWORD *)&v7[v8] = 2098159;
     *(_OWORD *)&v7[v8 + 16] = *(_OWORD *)*(_QWORD *)(a1 + 24);
     v9 = (__int64)*v3;
-    v10 = (__int64)*v3 + *((_QWORD *)*v3 + 9);
-    v11 = v10;
+    v10 = (char *)*v3 + *((_QWORD *)*v3 + 9);
+    v11 = (__int64)v10;
     if ( (*(_DWORD *)(a1 + 32) & 0x10) != 0 )
     {
-      v12 = EQoSpInitializePolicyObjectHeader(v9, (__int64)*v3 + *((_QWORD *)*v3 + 9), 2003, v10);
+      v12 = EQoSpInitializePolicyObjectHeader(v9, (__int64)*v3 + *((_QWORD *)*v3 + 9), 2003);
       v9 = (__int64)*v3;
       v11 = v12;
     }
     if ( (*(_DWORD *)(a1 + 32) & 8) != 0 )
     {
-      EQoSpInitializePolicyObjectHeader(v9, v11, 2001, v11);
+      EQoSpInitializePolicyObjectHeader(v9, v11, 2001);
     }
-    *(_QWORD *)(v10 + 8) = 0LL;
+    *((_QWORD *)v10 + 1) = 0LL;
     *((_QWORD *)*v3 + 2) = *((_QWORD *)*v3 + 9) + v4;
     v13 = (char *)*v3 + *((_QWORD *)*v3 + 2);
     if ( RtlStringFromGUID(*(const GUID *const *)(a1 + 24), &GuidString) < 0 )

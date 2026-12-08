@@ -17,93 +17,89 @@
  *     SendDwmIconChange
  */
 
-void __fastcall DwmNotifyChildrenCreateDestroy(const struct tagDESKTOP *a1, int a2, __int64 a3)
+void __fastcall DwmNotifyChildrenCreateDestroy(const struct tagDESKTOP *a1, __int64 a2)
 {
+  int v2; // r14d
   __int64 UserSessionState; // rdi
-  __int64 v6; // rbx
-  int v7; // edx
-  int v8; // ecx
-  __int64 v9; // r8
-  unsigned __int64 v10; // rbp
-  int v11; // edx
-  int v12; // ecx
-  __int64 v13; // r8
-  __int64 v14; // rax
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  unsigned __int64 v18; // rdi
-  __int64 *v19; // rsi
-  struct tagWND *v20; // rbx
-  __int64 v21; // rcx
-  int v22; // eax
-  __int64 v23; // rcx
-  int v24; // eax
-  __int64 v25; // rcx
+  __int64 v5; // rbx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  unsigned __int64 v8; // rbp
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rax
+  __int64 v12; // rdx
+  unsigned __int64 v13; // rdi
+  __int64 *v14; // rsi
+  struct tagWND *v15; // rbx
+  __int64 v16; // rcx
+  int v17; // eax
+  __int64 v18; // rcx
+  int v19; // eax
+  __int64 v20; // rcx
   const struct tagWND *DesktopWindow; // rax
-  __int64 v27; // rdx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  __int64 v30; // rbx
-  __int64 v31; // rdx
-  __int64 v32; // rcx
-  void *v33; // rax
-  __int64 v34; // rbx
-  void *v35; // rax
+  __int64 v22; // rdx
+  __int64 v23; // rbx
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  void *v26; // rax
+  __int64 v27; // rbx
+  void *v28; // rax
 
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
-  v6 = *(_QWORD *)(UserSessionState + 21056);
-  v10 = v6 + 32LL * *(unsigned int *)(W32GetUserSessionState(v8, v7, v9) + 20984);
-  v14 = W32GetUserSessionState(v12, v11, v13);
-  v18 = *(_QWORD *)(UserSessionState + 21056);
-  v19 = *(__int64 **)(v14 + 21000);
-  while ( v18 <= v10 )
+  v2 = a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v5 = *(_QWORD *)(UserSessionState + 21056);
+  v8 = v5 + 32LL * *(unsigned int *)(W32GetUserSessionState(v7, v6) + 20984);
+  v11 = W32GetUserSessionState(v10, v9);
+  v13 = *(_QWORD *)(UserSessionState + 21056);
+  v14 = *(__int64 **)(v11 + 21000);
+  while ( v13 <= v8 )
   {
-    if ( *(_BYTE *)(v18 + 24) == 1 )
+    if ( *(_BYTE *)(v13 + 24) == 1 )
     {
-      v20 = (struct tagWND *)*v19;
-      if ( *(const struct tagDESKTOP **)(*v19 + 24) == a1 && !(unsigned int)IsMotherDesktopWindow(*v19, v15, v16, v17) )
+      v15 = (struct tagWND *)*v14;
+      if ( *(const struct tagDESKTOP **)(*v14 + 24) == a1 && !(unsigned int)IsMotherDesktopWindow(*v14, v12) )
       {
-        if ( a2 )
+        if ( v2 )
         {
-          LOBYTE(v22) = IsDesktopWindow((__int64)v20);
-          if ( v22 )
+          LOBYTE(v17) = IsDesktopWindow((__int64)v15);
+          if ( v17 )
           {
             DesktopWindow = 0LL;
           }
           else
           {
-            LOBYTE(v24) = IsMessageParentWindow(v23);
-            if ( v24 )
+            LOBYTE(v19) = IsMessageParentWindow(v18);
+            if ( v19 )
             {
-              DesktopWindow = (const struct tagWND *)GetDesktopWindow(v25);
+              DesktopWindow = (const struct tagWND *)GetDesktopWindow(v20);
             }
             else
             {
-              DesktopWindow = (const struct tagWND *)*((_QWORD *)v20 + 13);
+              DesktopWindow = (const struct tagWND *)*((_QWORD *)v15 + 13);
             }
           }
-          DwmWindowCreate(v20, DesktopWindow, (const struct tagRECT *)(*((_QWORD *)v20 + 5) + 88LL));
-          DwmChildRectChange(v20);
-          DirtyVisRgnTrackers(v20, v27);
-          WindowMargins::CheckForChanges(v20, 0LL, v28, v29);
-          if ( (*(_BYTE *)(*((_QWORD *)v20 + 5) + 26LL) & 8) != 0 && IsTopLevelWindow((__int64)v20) )
+          DwmWindowCreate(v15, DesktopWindow, (const struct tagRECT *)(*((_QWORD *)v15 + 5) + 88LL));
+          DwmChildRectChange(v15);
+          DirtyVisRgnTrackers(v15, v22);
+          WindowMargins::CheckForChanges(v15, 0LL);
+          if ( (*(_BYTE *)(*((_QWORD *)v15 + 5) + 26LL) & 8) != 0 && IsTopLevelWindow((__int64)v15) )
           {
-            SendDwmIconChange(v20, v15, v16, v17);
-            v30 = *(_QWORD *)v20;
-            v33 = (void *)ReferenceDwmApiPort(v32, v31);
-            DwmAsyncTextChange(v33, v30);
+            SendDwmIconChange(v15, v12);
+            v23 = *(_QWORD *)v15;
+            v26 = (void *)ReferenceDwmApiPort(v25, v24);
+            DwmAsyncTextChange(v26, v23);
           }
         }
         else
         {
-          v34 = *(_QWORD *)v20;
-          v35 = (void *)ReferenceDwmApiPort(v21, v15);
-          DwmAsyncChildDestroy(v35, v34);
+          v27 = *(_QWORD *)v15;
+          v28 = (void *)ReferenceDwmApiPort(v16, v12);
+          DwmAsyncChildDestroy(v28, v27);
         }
       }
     }
-    v18 += 32LL;
-    v19 += 5;
+    v13 += 32LL;
+    v14 += 5;
   }
 }

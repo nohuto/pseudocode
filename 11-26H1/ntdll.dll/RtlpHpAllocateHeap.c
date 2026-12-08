@@ -20,11 +20,11 @@
  *     RtlpHpVsContextAllocate
  */
 
-_OWORD *__fastcall RtlpHpAllocateHeap(__int64 a1, unsigned __int64 a2, int a3)
+_OWORD *__fastcall RtlpHpAllocateHeap(__int64 a1, unsigned __int64 a2, __int16 a3)
 {
   unsigned int *v4; // rcx
-  int v6; // edi
-  unsigned int v7; // ebp
+  __int16 v6; // di
+  int v7; // ebp
   unsigned __int64 v8; // r12
   int v9; // eax
   __int64 v10; // r8
@@ -49,7 +49,7 @@ _OWORD *__fastcall RtlpHpAllocateHeap(__int64 a1, unsigned __int64 a2, int a3)
   __int64 v29; // rcx
   volatile signed __int64 *v30; // r8
   signed __int64 v31; // r9
-  __int64 v32; // rax
+  signed __int64 v32; // rax
   int v36; // edx
   __int64 v37; // r10
   signed __int64 v38; // rcx
@@ -102,7 +102,7 @@ _OWORD *__fastcall RtlpHpAllocateHeap(__int64 a1, unsigned __int64 a2, int a3)
   v4 = (unsigned int *)(a1 + 20);
   __writegsqword(0x250u, (unsigned __int64)v4);
   v6 = *v4 | a3;
-  v7 = ((unsigned __int16)*v4 | (unsigned __int16)a3) & 0x3FFA;
+  v7 = v6 & 0x3FFA;
   if ( (v6 & 0x3FF8) != 0 )
   {
     if ( (v6 & 0x10) != 0 && *(_DWORD *)(a1 + 224) != (unsigned int)NtCurrentTeb()->ClientId.UniqueThread )
@@ -160,13 +160,13 @@ LABEL_10:
 LABEL_57:
     if ( v8 <= 0x20000 )
     {
-      HeapSlow = RtlpHpVsContextAllocate((unsigned __int16 *)(a1 + 704), a2, v8, v7);
+      HeapSlow = RtlpHpVsContextAllocate((unsigned __int16 *)(a1 + 704), a2, v8, v6 & 0xFA);
     }
     else
     {
       if ( v8 > *(unsigned int *)(a1 + 528) )
       {
-        v61 = RtlpHpLargeAlloc(a1, a2, v8, v7);
+        v61 = RtlpHpLargeAlloc(a1, a2, v8, v6 & 0xFA);
       }
       else
       {
@@ -310,7 +310,7 @@ LABEL_20:
       }
       RtlpHpLfhSubsegmentPrefetch(a1 + 960, i & 0xFFFFFFFFFFFFF000uLL, v40, (unsigned __int16)v92);
     }
-    else if ( (int)RtlpHpLfhSubsegmentCommitBlock(a1 + 960, i & 0xFFFFFFFFFFFFF000uLL, v40, v32) < 0 )
+    else if ( (int)RtlpHpLfhSubsegmentCommitBlock(a1 + 960, i & 0xFFFFFFFFFFFFF000uLL, v40) < 0 )
     {
       HeapSlow = 0LL;
       if ( v89 != -1 )
@@ -459,7 +459,7 @@ LABEL_31:
   else
   {
 LABEL_63:
-    HeapSlow = RtlpHpLfhSlotAllocateSlow(a1 + 960, v17 + a1 + 960, a2, v7);
+    HeapSlow = RtlpHpLfhSlotAllocateSlow(a1 + 960, v17 + a1 + 960, a2, v6 & 0x3FFA);
   }
 LABEL_54:
   if ( HeapSlow == (_OWORD *)-1LL )

@@ -154,7 +154,7 @@ LABEL_42:
         v23 = 0;
         goto LABEL_20;
       }
-      v23 = MmFreePoolMemory(&v32, (ULONG_PTR *)&v31, v10);
+      v23 = MmFreePoolMemory(&v32, (ULONG_PTR *)&v31);
     }
     else
     {

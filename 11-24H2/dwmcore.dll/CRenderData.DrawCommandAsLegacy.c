@@ -17,9 +17,9 @@ __int64 __fastcall CRenderData::DrawCommandAsLegacy(__int64 a1, __int64 a2, __in
   int v10; // r9d
   int v11; // r9d
   int v12; // r9d
-  __int64 v13; // r9
+  int v13; // r9d
   __int64 v14; // rcx
-  __int64 (__fastcall *v15)(__int64, float *, __int64, __int64); // rax
+  __int64 (__fastcall *v15)(__int64, float *, __int64); // rax
   __int64 v16; // r8
   signed __int32 v17; // eax
   signed __int32 v19; // eax
@@ -111,8 +111,8 @@ __int64 __fastcall CRenderData::DrawCommandAsLegacy(__int64 a1, __int64 a2, __in
     v29 = 856;
     goto LABEL_29;
   }
-  v13 = (unsigned int)(v12 - 1);
-  if ( (_DWORD)v13 )
+  v13 = v12 - 1;
+  if ( v13 )
   {
     v20 = v13 - 1;
     if ( v20 )
@@ -147,16 +147,16 @@ LABEL_29:
     return v5;
   }
   v14 = *(_QWORD *)(a5 + 8);
-  v15 = *(__int64 (__fastcall **)(__int64, float *, __int64, __int64))(*(_QWORD *)a2 + 16LL);
+  v15 = *(__int64 (__fastcall **)(__int64, float *, __int64))(*(_QWORD *)a2 + 16LL);
   v16 = v14 + 20;
   v30 = *(_OWORD *)(v14 + 4);
   if ( v15 == COcclusionContext::DrawSolidRectangle )
   {
-    v17 = COcclusionContext::DrawSolidRectangle(a2, (float *)&v30, v16, v13);
+    v17 = COcclusionContext::DrawSolidRectangle(a2, (float *)&v30, v16);
   }
   else
   {
-    v17 = ((__int64 (__fastcall *)(__int64, __int128 *, __int64))v15)(a2, &v30, v16);
+    v17 = v15(a2, (float *)&v30, v16);
   }
   v5 = v17;
   if ( v17 < 0 )

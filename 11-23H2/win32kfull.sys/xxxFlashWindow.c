@@ -149,7 +149,7 @@ LABEL_23:
     {
       v13 = v9 != 0 && v10;
     }
-    xxxCallHook(6LL, *BugCheckParameter2, (unsigned int *)v13, 10);
+    xxxCallHook(6, *BugCheckParameter2, (unsigned int *)v13, 10);
     PostShellHookMessagesEx(v13 != 0 ? 32774 : 6, v12, 0LL);
   }
   if ( v9 )

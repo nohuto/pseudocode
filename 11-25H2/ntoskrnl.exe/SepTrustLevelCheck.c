@@ -151,7 +151,7 @@ LABEL_28:
               if ( a4 )
               {
                 ExReleaseResourceLite(*(PERESOURCE *)(a4 + 48));
-                KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+                KeLeaveCriticalRegionThread();
               }
               else
               {

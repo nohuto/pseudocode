@@ -23,9 +23,7 @@ __int64 __fastcall MiUpdateOldPteWorker(__int64 a1, unsigned __int64 a2, unsigne
     || (*(_DWORD *)(a3 + 32) & 0x8000000) != 0
     && (a3 < 0xFFFFDE0000000000uLL
      || a3 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-     || MiIsDecayPfn(
-          (__int64)(a3 + 0x220000000000LL) / 48,
-          (__int64)((unsigned __int128)((__int64)(a3 + 0x220000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+     || MiIsDecayPfn((__int64)(a3 + 0x220000000000LL) / 48)
      || (v4 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(a3) == 9) )
   {
     v8 = 5;

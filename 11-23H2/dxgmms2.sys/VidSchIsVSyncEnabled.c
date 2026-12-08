@@ -40,15 +40,7 @@ char __fastcall VidSchIsVSyncEnabled(struct _VIDSCH_GLOBAL *a1, unsigned int a2)
     if ( a2 >= *((_DWORD *)a1 + 10) )
     {
       WdLogSingleEntry1(1LL, a2);
-      DxgkLogInternalTriageEvent(
-        v15,
-        0x40000LL,
-        v16,
-        (__int64)L"Invalid VidPnSourceId (0x%I64x) specified, returning FALSE",
-        v2,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v15, 0x40000LL, v16);
       return 0;
     }
     else
@@ -58,15 +50,7 @@ char __fastcall VidSchIsVSyncEnabled(struct _VIDSCH_GLOBAL *a1, unsigned int a2)
       if ( (unsigned int)v2 >= *((_DWORD *)a1 + 10) )
       {
         WdLogSingleEntry1(1LL, v2);
-        DxgkLogInternalTriageEvent(
-          v17,
-          0x40000LL,
-          v18,
-          (__int64)L"Invalid VidPnSourceId (0x%I64x) specified, returning FALSE",
-          v2,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v17, 0x40000LL, v18);
       }
       else
       {
@@ -146,15 +130,7 @@ char __fastcall VidSchIsVSyncEnabled(struct _VIDSCH_GLOBAL *a1, unsigned int a2)
   else
   {
     WdLogSingleEntry0(1LL);
-    DxgkLogInternalTriageEvent(
-      v13,
-      0x40000LL,
-      v14,
-      (__int64)L"NULL pointer in pVidSchGlobal, returning FALSE",
-      9769LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v13, 0x40000LL, v14);
     return 0;
   }
 }

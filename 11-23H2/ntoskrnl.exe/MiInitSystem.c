@@ -105,7 +105,7 @@ char __fastcall MiInitSystem(int a1, __int64 a2)
             MiInitializeCacheFlushing();
             if ( MiInitializeMemoryEvents(MiSystemPartition) )
             {
-              if ( (int)MiAcquireNonPagedResources(MiSystemPartition, 0x20uLL, 0LL, 6LL) < 0 )
+              if ( (int)MiAcquireNonPagedResources(MiSystemPartition, 0x20uLL, 0LL, 6u) < 0 )
               {
                 byte_140C68002 = 0x80;
               }

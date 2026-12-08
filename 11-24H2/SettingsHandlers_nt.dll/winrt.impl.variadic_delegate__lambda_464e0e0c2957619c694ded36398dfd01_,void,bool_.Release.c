@@ -16,7 +16,7 @@ __int64 __fastcall winrt::impl::variadic_delegate<_lambda_464e0e0c2957619c694ded
   v2 = winrt::impl::implements_delegate_base::decrement_reference(Block + 2);
   if ( !v2 && Block )
   {
-    winrt::impl::module_lock_updater<1>::~module_lock_updater<1>((__int64)(Block + 10));
+    winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
     operator delete((void *)Block);
   }
   return v2;

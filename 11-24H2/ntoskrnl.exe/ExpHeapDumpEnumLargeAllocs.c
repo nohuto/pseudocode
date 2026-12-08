@@ -21,7 +21,7 @@ __int64 __fastcall ExpHeapDumpEnumLargeAllocs(__int64 a1)
   __int64 *v10; // rcx
 
   v2 = 0;
-  if ( !MmIsAddressValidEx(a1, 0LL) || *(_DWORD *)(a1 + 16) != -571548178 )
+  if ( !MmIsAddressValidEx(a1) || *(_DWORD *)(a1 + 16) != -571548178 )
   {
     return (unsigned int)-1073740940;
   }

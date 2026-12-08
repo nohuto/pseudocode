@@ -65,7 +65,7 @@ unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 
   signed __int64 v40; // rcx
   signed __int64 v41; // rax
   unsigned int v42; // ecx
-  __int64 v43; // r8
+  unsigned int v43; // r8d
   __int64 v44; // r15
   unsigned __int64 Slow; // r15
   __int16 v46; // cx
@@ -549,17 +549,17 @@ LABEL_34:
         Slow = v133 + v44;
         if ( (v6 & 2) != 0 )
         {
-          RtlHeapZero((_OWORD *)Slow, ((unsigned int)a2 + 15LL) & 0xFFFFFFFFFFFFFFF0uLL, v43, v35);
-          LODWORD(v43) = (unsigned __int16)v131;
+          RtlHeapZero((_OWORD *)Slow, ((unsigned int)a2 + 15LL) & 0xFFFFFFFFFFFFFFF0uLL);
+          v43 = (unsigned __int16)v131;
         }
-        if ( (unsigned int)a2 < (unsigned int)v43 )
+        if ( (unsigned int)a2 < v43 )
         {
           v46 = v43 - a2;
-          if ( (_DWORD)v43 - (_DWORD)a2 == 1 )
+          if ( v43 - (_DWORD)a2 == 1 )
           {
             v46 = 0x8000;
           }
-          *(_WORD *)((unsigned int)v43 + Slow - 2) = v46;
+          *(_WORD *)(v43 + Slow - 2) = v46;
         }
         goto LABEL_40;
       }

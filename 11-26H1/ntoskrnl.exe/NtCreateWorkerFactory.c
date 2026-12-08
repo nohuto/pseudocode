@@ -38,7 +38,7 @@ NTSTATUS NtCreateWorkerFactory(
         SIZE_T StackReserve,
         SIZE_T StackCommit)
 {
-  char PreviousMode; // r14
+  KPROCESSOR_MODE PreviousMode; // r14
   _QWORD *Pool2; // rax
   PVOID v16; // rsi
   NTSTATUS inserted; // ebx
@@ -91,7 +91,7 @@ LABEL_23:
   KeDisableQueueingPriorityIncrement(v18);
   inserted = ObpReferenceObjectByHandleWithTag(
                (ULONG_PTR)WorkerProcessHandle,
-               0x2Au,
+               42,
                (__int64)PsProcessType,
                PreviousMode,
                'fWxE',

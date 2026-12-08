@@ -35,15 +35,7 @@ __int64 __fastcall VidSchReportContext(__int64 a1)
   else
   {
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v1,
-      0x40000LL,
-      v2,
-      (__int64)L"NULL pointer in pVidSchContext, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v1, 0x40000LL, v2);
     return 3221225485LL;
   }
 }

@@ -336,7 +336,7 @@ LABEL_24:
       }
       if ( *(_QWORD *)(v15 + 1312) )
       {
-        EtwpInvokeEventCallback(v15, (__int64)&v58, 0LL, 0LL);
+        EtwpInvokeEventCallback(v15, (__int64)&v58, 0LL);
       }
       v38 = (signed __int64 *)*((_QWORD *)&v58 + 1);
       _m_prefetchw(*((const void **)&v58 + 1));

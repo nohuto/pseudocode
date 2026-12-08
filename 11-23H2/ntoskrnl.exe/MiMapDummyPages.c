@@ -62,7 +62,7 @@ LABEL_3:
   *(_QWORD *)v1 = v3;
   if ( v4 )
   {
-    MiWritePteShadow(v1, v3);
+    MiWritePteShadow(v1);
   }
   qword_140C697D8 = (void *)((__int64)(v1 << 25) >> 16);
   v5 = MiComputeHash64((__int64)(v1 << 25) >> 16);
@@ -96,7 +96,7 @@ LABEL_6:
   *(_QWORD *)v6 = v7;
   if ( v8 )
   {
-    MiWritePteShadow(v6, v7);
+    MiWritePteShadow(v6);
   }
   qword_140C697E0 = (PVOID)((__int64)(v6 << 25) >> 16);
   qword_140C697F0 = MiComputeHash64((__int64)qword_140C697E0);

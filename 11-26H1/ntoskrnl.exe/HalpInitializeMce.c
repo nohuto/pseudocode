@@ -16,28 +16,28 @@
  *     KeSetSystemGroupAffinityThread
  */
 
-__int64 __fastcall HalpInitializeMce(__int64 a1, _DWORD *a2, __int64 a3)
+__int64 __fastcall HalpInitializeMce(int a1, _DWORD *a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // rdi
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // r8
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // r8
+  __int64 v9; // rdi
   ULONG ActiveProcessorCount; // esi
-  unsigned int v12; // edx
-  _GROUP_AFFINITY *v13; // rdx
+  unsigned int v11; // edx
+  _GROUP_AFFINITY *v12; // rdx
   __int64 i; // rbx
-  signed __int32 v16[8]; // [rsp+0h] [rbp-58h] BYREF
+  signed __int32 v15[8]; // [rsp+0h] [rbp-58h] BYREF
   _GROUP_AFFINITY Affinity; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v18; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v17; // [rsp+30h] [rbp-28h] BYREF
 
-  v18 = 0LL;
+  v17 = 0LL;
   Affinity = 0LL;
-  if ( (_DWORD)a1 )
+  if ( a1 )
   {
-    if ( (_DWORD)a1 == 1 )
+    if ( a1 == 1 )
     {
       HalpMceErrorSourceId = a2[7];
       HalpMceErrorSource = a2;
@@ -50,11 +50,11 @@ __int64 __fastcall HalpInitializeMce(__int64 a1, _DWORD *a2, __int64 a3)
       {
         HalpHandlePreviousMcaErrors(HalpMcaBanksValidOnBoot != 0);
       }
-      _InterlockedOr(v16, 0);
-      if ( (unsigned __int8)PshedInitAvailable(v5, v4, v6) )
+      _InterlockedOr(v15, 0);
+      if ( (unsigned __int8)PshedInitAvailable(v4, v3, v5) )
       {
-        PshedInitGlobal(v8, v7, v9);
-        v10 = 0LL;
+        PshedInitGlobal(v7, v6, v8);
+        v9 = 0LL;
         ActiveProcessorCount = KeQueryActiveProcessorCountEx(0xFFFFu);
         if ( ActiveProcessorCount )
         {
@@ -62,41 +62,41 @@ __int64 __fastcall HalpInitializeMce(__int64 a1, _DWORD *a2, __int64 a3)
           {
             *(_DWORD *)Affinity.Reserved = 0;
             Affinity.Reserved[2] = 0;
-            v12 = *((_DWORD *)KiGlobalState + v10);
-            *(_DWORD *)&Affinity.Group = (unsigned __int16)(v12 >> 6);
-            Affinity.Mask = 1LL << v12;
-            if ( (_DWORD)v10 )
+            v11 = *((_DWORD *)KiGlobalState + v9);
+            *(_DWORD *)&Affinity.Group = (unsigned __int16)(v11 >> 6);
+            Affinity.Mask = 1LL << v11;
+            if ( (_DWORD)v9 )
             {
-              v13 = 0LL;
+              v12 = 0LL;
             }
             else
             {
-              v13 = (_GROUP_AFFINITY *)&v18;
+              v12 = (_GROUP_AFFINITY *)&v17;
             }
-            KeSetSystemGroupAffinityThread(&Affinity, v13);
+            KeSetSystemGroupAffinityThread(&Affinity, v12);
             for ( i = *(_QWORD *)&KeGetPcr()->HalReserved[6]; i; i = *(_QWORD *)(i + 184) )
             {
               PshedInitProc(*(unsigned int *)(i + 172));
             }
-            v10 = (unsigned int)(v10 + 1);
+            v9 = (unsigned int)(v9 + 1);
           }
-          while ( (unsigned int)v10 < ActiveProcessorCount );
+          while ( (unsigned int)v9 < ActiveProcessorCount );
         }
       }
       HalpMcaWheaReady = 1;
     }
     else
     {
-      LODWORD(v18) = KeGetPcr()->Prcb.Number;
-      HalpMceInitProcessor(a2, v18);
-      HalpHandlePreviousMcaErrorsOnProcessor(0LL, 0LL, v18);
+      LODWORD(v17) = KeGetPcr()->Prcb.Number;
+      HalpMceInitProcessor(a2, v17);
+      HalpHandlePreviousMcaErrorsOnProcessor(0LL, 0LL, v17);
     }
   }
   else
   {
     HalpMceErrorSourceId = a2[7];
     HalpMceErrorSource = a2;
-    HalpMcaSetFeatureFlags(a1, (__int64)a2, a3);
+    HalpMcaSetFeatureFlags();
     HalpInitializeGhesRecovery();
     HalpMceInitializeRecovery();
     HalpMceInit(a2);

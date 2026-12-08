@@ -32,12 +32,11 @@ __int64 __fastcall EtwpEnableMetaProviderGuid(
   int v19; // r8d
   unsigned __int64 v20; // rcx
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v22; // r9
   unsigned int updated; // ebx
-  _OWORD v24[2]; // [rsp+30h] [rbp-78h] BYREF
-  _OWORD v25[2]; // [rsp+50h] [rbp-58h] BYREF
+  _OWORD v23[2]; // [rsp+30h] [rbp-78h] BYREF
+  _OWORD v24[2]; // [rsp+50h] [rbp-58h] BYREF
 
-  memset(v24, 0, sizeof(v24));
+  memset(v23, 0, sizeof(v23));
   MetaProviderContext = EtwpGetMetaProviderContext(a2);
   if ( !MetaProviderContext )
   {
@@ -79,28 +78,28 @@ __int64 __fastcall EtwpEnableMetaProviderGuid(
     }
   }
   v15 = -1LL;
-  v25[0] = 0LL;
+  v24[0] = 0LL;
   if ( a4 )
   {
     v15 = a4;
   }
   v16 = 0;
-  for ( v25[1] = 0LL; v16 < *((_DWORD *)MetaProviderContext + 2); ++v16 )
+  for ( v24[1] = 0LL; v16 < *((_DWORD *)MetaProviderContext + 2); ++v16 )
   {
     v17 = (__int64 *)*MetaProviderContext;
     v18 = LODWORD((*MetaProviderContext)[v16][1]);
     v19 = v18 & 0x1FFFFFFF;
     v20 = v18 >> 29;
-    *((_DWORD *)v25 + v20) |= v19;
+    *((_DWORD *)v24 + v20) |= v19;
     if ( a3 == 1 && (v15 & v17[2 * v16]) != 0 )
     {
-      *((_DWORD *)v24 + v20) |= v19;
+      *((_DWORD *)v23 + v20) |= v19;
     }
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   KeWaitForSingleObject((PVOID)(a1 + 632), Executive, 0, 0, 0LL);
-  updated = EtwpUpdateSelectedGroupMasks(a1, v25, v24, v22);
+  updated = EtwpUpdateSelectedGroupMasks(a1, v24, v23);
   KeReleaseMutant((PRKMUTANT)(a1 + 632), 1, 0, 0);
   KeLeaveCriticalRegion();
   return updated;

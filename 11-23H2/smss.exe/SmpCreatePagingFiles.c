@@ -19,38 +19,38 @@
  *     SmpSaveOldPageFiles
  */
 
-void __fastcall SmpCreatePagingFiles(__int64 a1)
+void SmpCreatePagingFiles()
 {
   int VolumeDescriptors; // edx
-  signed __int32 v2; // ecx
-  __int64 v3; // rax
+  signed __int32 v1; // ecx
+  __int64 v2; // rax
   const UNICODE_STRING *i; // rbx
-  PVOID *v5; // rbx
-  _UNICODE_STRING *v6; // rdi
-  PVOID *v7; // rax
+  PVOID *v4; // rbx
+  _UNICODE_STRING *v5; // rdi
+  PVOID *v6; // rax
   _UNICODE_STRING **Buffer; // rcx
-  signed __int32 v9; // ecx
-  PVOID *v10; // rsi
-  char v11; // di
+  signed __int32 v8; // ecx
+  PVOID *v9; // rsi
+  char v10; // di
+  int v11; // eax
   int v12; // eax
-  int v13; // eax
-  __int16 v14; // dx
+  __int16 v13; // dx
   _UNICODE_STRING BaseAddress; // [rsp+20h] [rbp-28h] BYREF
-  __int64 *v16; // [rsp+50h] [rbp+8h] BYREF
+  __int64 *v15; // [rsp+50h] [rbp+8h] BYREF
   int SystemInformation; // [rsp+58h] [rbp+10h] BYREF
 
   SystemInformation = 0;
   BaseAddress = 0LL;
-  SmpCreateDedicatedMemoryPagefile(a1);
+  SmpCreateDedicatedMemoryPagefile();
   VolumeDescriptors = SmpBuildFilesStringFromList((const UNICODE_STRING *)&SmpExistingPageFilesList, &BaseAddress);
   if ( VolumeDescriptors < 0 )
   {
-    v2 = _InterlockedIncrement(SmpGlobalLog) % 64;
-    v3 = 2LL * v2;
-    SmpGlobalLog[4 * v2 + 2] = 2881;
+    v1 = _InterlockedIncrement(SmpGlobalLog) % 64;
+    v2 = 2LL * v1;
+    SmpGlobalLog[4 * v1 + 2] = 2881;
 LABEL_3:
-    SmpGlobalLog[2 * v3 + 3] = VolumeDescriptors;
-    *(_QWORD *)&SmpGlobalLog[2 * v3 + 4] = 0LL;
+    SmpGlobalLog[2 * v2 + 3] = VolumeDescriptors;
+    *(_QWORD *)&SmpGlobalLog[2 * v2 + 4] = 0LL;
     goto LABEL_32;
   }
   SmpSaveOldPageFiles();
@@ -62,20 +62,20 @@ LABEL_3:
   }
   SystemInformation = 2;
   NtSetSystemInformation(SystemCrashDumpStateInformation, &SystemInformation, 4u);
-  v5 = (PVOID *)SmpPagingFileList;
-  while ( v5 != &SmpPagingFileList )
+  v4 = (PVOID *)SmpPagingFileList;
+  while ( v4 != &SmpPagingFileList )
   {
-    v6 = (_UNICODE_STRING *)v5;
-    SmpCreatePagingFileDescriptor((__int128 *)v5 + 1);
-    v7 = (PVOID *)*v5;
-    v5 = v7;
-    if ( v7[1] != v6 || (Buffer = (_UNICODE_STRING **)v6->Buffer, *Buffer != v6) )
+    v5 = (_UNICODE_STRING *)v4;
+    SmpCreatePagingFileDescriptor((__int128 *)v4 + 1);
+    v6 = (PVOID *)*v4;
+    v4 = v6;
+    if ( v6[1] != v5 || (Buffer = (_UNICODE_STRING **)v5->Buffer, *Buffer != v5) )
     {
       __fastfail(3u);
     }
-    *Buffer = (_UNICODE_STRING *)v7;
-    v7[1] = Buffer;
-    SmpDeallocSavedRegistryEntry(v6);
+    *Buffer = (_UNICODE_STRING *)v6;
+    v6[1] = Buffer;
+    SmpDeallocSavedRegistryEntry(v5);
   }
   if ( !SmpNumberOfPagefileDescriptors && !SmpRegistrySpecifierPresent )
   {
@@ -85,27 +85,27 @@ LABEL_3:
   VolumeDescriptors = SmpCreateVolumeDescriptors();
   if ( VolumeDescriptors < 0 )
   {
-    v9 = _InterlockedIncrement(SmpGlobalLog) % 64;
-    v3 = 2LL * v9;
-    SmpGlobalLog[4 * v9 + 2] = 2963;
+    v8 = _InterlockedIncrement(SmpGlobalLog) % 64;
+    v2 = 2LL * v8;
+    SmpGlobalLog[4 * v8 + 2] = 2963;
     goto LABEL_3;
   }
   SmpAdjustPagefileSizeforLowStorage();
-  v10 = (PVOID *)SmpPagingFileDescriptorList;
-  v11 = 0;
+  v9 = (PVOID *)SmpPagingFileDescriptorList;
+  v10 = 0;
   if ( SmpPagingFileDescriptorList != &SmpPagingFileDescriptorList )
   {
     do
     {
-      v12 = SmpProcessPagefileDescriptor((__int64)v10);
-      v10 = (PVOID *)*v10;
-      if ( v12 >= 0 )
+      v11 = SmpProcessPagefileDescriptor((__int64)v9);
+      v9 = (PVOID *)*v9;
+      if ( v11 >= 0 )
       {
-        v11 = 1;
+        v10 = 1;
       }
     }
-    while ( v10 != &SmpPagingFileDescriptorList );
-    if ( v11 )
+    while ( v9 != &SmpPagingFileDescriptorList );
+    if ( v10 )
     {
       goto LABEL_24;
     }
@@ -113,26 +113,26 @@ LABEL_3:
   if ( (int)SmpCreateEmergencyPagingFile() >= 0 )
   {
 LABEL_24:
-    v13 = SmpCreateWorkingSetSwapPagingFile(&v16);
-    if ( v13 < 0 )
+    v12 = SmpCreateWorkingSetSwapPagingFile(&v15);
+    if ( v12 < 0 )
     {
-      if ( v13 != -1073741710 || SmpNumberOfPagefilesCreated != 1 )
+      if ( v12 != -1073741710 || SmpNumberOfPagefilesCreated != 1 )
       {
         goto LABEL_31;
       }
-      v14 = 63;
+      v13 = 63;
       goto LABEL_30;
     }
-    if ( (v16[2] & 0x10) != 0 )
+    if ( (v15[2] & 0x10) != 0 )
     {
-      v14 = *((_WORD *)v16 + 14);
+      v13 = *((_WORD *)v15 + 14);
 LABEL_30:
-      SmpEnableSwapOnPagingFiles((__int64 **)&SmpPagingFileDescriptorList, v14);
+      SmpEnableSwapOnPagingFiles((__int64 **)&SmpPagingFileDescriptorList, v13);
     }
   }
 LABEL_31:
   SmpCleanupStalePageFiles();
-  SmpRecordCreatedPageFiles(v11 == 0, (__int64)&BaseAddress);
+  SmpRecordCreatedPageFiles(v10 == 0, (__int64)&BaseAddress);
 LABEL_32:
   if ( BaseAddress.Buffer )
   {

@@ -37,190 +37,175 @@ char __fastcall tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapid
   int v15; // eax
   __int64 v16; // rcx
   int v17; // eax
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  _BYTE *v20; // rax
-  __int64 v21; // rcx
-  unsigned __int64 v22; // r14
-  int v23; // r12d
+  _BYTE *v18; // rax
+  __int64 v19; // rcx
+  unsigned __int64 v20; // r14
+  int v21; // r12d
+  int v22; // eax
+  int v23; // eax
   int v24; // eax
   int v25; // eax
   int v26; // eax
   int v27; // eax
-  int v28; // eax
-  int v29; // eax
-  __int64 v30; // r8
-  char v31; // si
-  unsigned __int64 v32; // rcx
-  __int64 v33; // rdx
-  LPVOID v34; // rax
-  unsigned __int64 v35; // rcx
+  __int64 v28; // r8
+  char v29; // si
+  unsigned __int64 v30; // rcx
+  __int64 v31; // rdx
+  LPVOID v32; // rax
+  unsigned __int64 v33; // rcx
+  int v34; // eax
+  int v35; // eax
   int v36; // eax
-  int v37; // eax
+  _BYTE *v37; // rax
   int v38; // eax
-  __int64 v39; // rdx
-  __int64 v40; // r8
-  _BYTE *v41; // rax
-  int v42; // eax
-  int v43; // eax
+  int v39; // eax
+  int v40; // eax
+  int v41; // eax
+  char v42; // si
+  _BYTE *v43; // rax
   int v44; // eax
   int v45; // eax
-  __int64 v46; // rdx
-  __int64 v47; // r8
+  int v46; // eax
+  int v47; // eax
   char v48; // si
   _BYTE *v49; // rax
-  int v50; // eax
+  char v50; // al
   int v51; // eax
   int v52; // eax
   int v53; // eax
-  __int64 v54; // rdx
+  int v54; // eax
   __int64 v55; // r8
   char v56; // si
-  _BYTE *v57; // rax
-  char v58; // al
-  int v59; // eax
-  int v60; // eax
-  int v61; // eax
-  int v62; // eax
-  __int64 v63; // r8
-  char v64; // si
-  unsigned __int64 v65; // rcx
-  __int64 v66; // rdx
-  LPVOID v67; // rax
-  unsigned __int64 v68; // rcx
-  __int64 v69; // r8
-  __int64 v70; // rdx
-  _BYTE *v71; // rax
-  __int64 v72; // rsi
-  int v73; // eax
-  int v74; // eax
-  int v75; // eax
+  unsigned __int64 v57; // rcx
+  __int64 v58; // rdx
+  LPVOID v59; // rax
+  unsigned __int64 v60; // rcx
+  unsigned __int64 v61; // rdx
+  _BYTE *v62; // rax
+  __int64 v63; // rsi
+  int v64; // eax
+  int v65; // eax
+  int v66; // eax
+  int v67; // eax
+  __int64 v68; // r8
+  char v69; // si
+  unsigned __int64 v70; // rcx
+  __int64 v71; // rdx
+  LPVOID v72; // rax
+  unsigned __int64 v73; // rcx
+  unsigned __int64 v74; // rdx
+  _BYTE *v75; // rax
   int v76; // eax
-  __int64 v77; // r8
-  char v78; // si
-  unsigned __int64 v79; // rcx
-  __int64 v80; // rdx
-  LPVOID v81; // rax
-  unsigned __int64 v82; // rcx
-  __int64 v83; // r8
-  __int64 v84; // rdx
-  _BYTE *v85; // rax
-  int v86; // eax
-  int v87; // eax
+  int v77; // eax
+  int v78; // eax
+  __int64 v79; // r8
+  char v80; // si
+  unsigned __int64 v81; // rcx
+  __int64 v82; // rdx
+  LPVOID v83; // rax
+  unsigned __int64 v84; // rcx
+  unsigned __int64 v85; // rdx
+  _BYTE *v86; // rax
+  __int64 v87; // rax
   int v88; // eax
-  __int64 v89; // r8
-  char v90; // si
-  unsigned __int64 v91; // rcx
-  __int64 v92; // rdx
-  LPVOID v93; // rax
-  unsigned __int64 v94; // rcx
-  __int64 v95; // r8
-  __int64 v96; // rdx
-  _BYTE *v97; // rax
-  __int64 v98; // rax
+  int v89; // eax
+  int v90; // eax
+  int v91; // eax
+  int v92; // eax
+  int v93; // eax
+  int v94; // eax
+  int v95; // eax
+  int v96; // eax
+  int v97; // eax
+  int v98; // eax
   int v99; // eax
   int v100; // eax
   int v101; // eax
-  int v102; // eax
-  int v103; // eax
+  unsigned __int64 v102; // rdx
+  _BYTE *v103; // rax
   int v104; // eax
   int v105; // eax
   int v106; // eax
-  int v107; // eax
-  int v108; // eax
-  int v109; // eax
-  int v110; // eax
-  int v111; // eax
-  int v112; // eax
-  __int64 v113; // r8
-  __int64 v114; // rdx
-  _BYTE *v115; // rax
-  int v116; // eax
-  int v117; // eax
-  int v118; // eax
-  __int64 v119; // r8
-  char v120; // si
-  unsigned __int64 v121; // rcx
-  __int64 v122; // rdx
-  LPVOID v123; // rax
-  unsigned __int64 v124; // rcx
-  __int64 v125; // r8
-  __int64 v126; // rdx
-  _BYTE *v127; // rax
-  unsigned __int64 v128; // rcx
-  __int64 v129; // rdx
-  LPVOID v130; // rax
-  unsigned __int64 v131; // rcx
-  __int64 v132; // r8
-  __int64 v133; // rdx
-  _BYTE *v134; // rax
-  unsigned __int64 v135; // r12
-  int v136; // esi
-  int v137; // eax
-  int v138; // eax
-  __int64 v139; // rdx
-  __int64 v140; // r8
-  char v141; // r14
-  int v142; // eax
-  int v143; // eax
-  int v144; // eax
-  int v145; // eax
-  int v146; // eax
-  int v147; // eax
-  int v148; // eax
-  int v149; // eax
-  unsigned int v150; // edi
-  tip_rapidjson::internal *v151; // rax
-  __int64 v152; // rdx
-  tip_rapidjson::internal *v153; // rcx
-  __int64 v154; // r8
-  int v155; // eax
-  int v156; // eax
-  unsigned __int64 v158; // [rsp+30h] [rbp-61h]
-  char v159; // [rsp+38h] [rbp-59h]
-  char v160; // [rsp+39h] [rbp-58h]
-  char v161; // [rsp+3Ah] [rbp-57h]
-  unsigned int v162; // [rsp+3Ch] [rbp-55h]
-  int v163; // [rsp+40h] [rbp-51h]
+  __int64 v107; // r8
+  char v108; // si
+  unsigned __int64 v109; // rcx
+  __int64 v110; // rdx
+  LPVOID v111; // rax
+  unsigned __int64 v112; // rcx
+  unsigned __int64 v113; // rdx
+  _BYTE *v114; // rax
+  unsigned __int64 v115; // rcx
+  __int64 v116; // rdx
+  LPVOID v117; // rax
+  unsigned __int64 v118; // rcx
+  unsigned __int64 v119; // rdx
+  _BYTE *v120; // rax
+  unsigned __int64 v121; // r12
+  int v122; // esi
+  int v123; // eax
+  int v124; // eax
+  __int64 v125; // rcx
+  char v126; // r14
+  int v127; // eax
+  int v128; // eax
+  int v129; // eax
+  int v130; // eax
+  int v131; // eax
+  int v132; // eax
+  int v133; // eax
+  int v134; // eax
+  unsigned int v135; // edi
+  tip_rapidjson::internal *v136; // rax
+  tip_rapidjson::internal *v137; // rcx
+  double v138; // xmm0_8
+  double v139; // xmm1_8
+  int v140; // eax
+  int v141; // eax
+  unsigned __int64 v143; // [rsp+30h] [rbp-61h]
+  char v144; // [rsp+38h] [rbp-59h]
+  char v145; // [rsp+39h] [rbp-58h]
+  char v146; // [rsp+3Ah] [rbp-57h]
+  unsigned int v147; // [rsp+3Ch] [rbp-55h]
+  int v148; // [rsp+40h] [rbp-51h]
   _BYTE pExceptionObject[24]; // [rsp+48h] [rbp-49h] BYREF
-  int v165; // [rsp+60h] [rbp-31h]
-  _QWORD *v166; // [rsp+68h] [rbp-29h]
-  __int64 v167; // [rsp+70h] [rbp-21h]
-  _QWORD v168[2]; // [rsp+78h] [rbp-19h] BYREF
-  char *v169; // [rsp+88h] [rbp-9h]
+  int v150; // [rsp+60h] [rbp-31h]
+  _QWORD *v151; // [rsp+68h] [rbp-29h]
+  __int64 v152; // [rsp+70h] [rbp-21h]
+  _QWORD v153[2]; // [rsp+78h] [rbp-19h] BYREF
+  char *v154; // [rsp+88h] [rbp-9h]
 
   v4 = a2[1];
-  v168[1] = a1;
+  v153[1] = a1;
   v6 = 0;
   v7 = *a2;
-  LODWORD(v169) = 0;
+  LODWORD(v154) = 0;
   v9 = 0.0;
-  v167 = v4;
-  v159 = 0;
-  v166 = a3;
-  v168[0] = a2;
+  v152 = v4;
+  v144 = 0;
+  v151 = a3;
+  v153[0] = a2;
   v10 = std::istream::peek(v7);
   if ( v10 == -1 || (_BYTE)v10 != 45 )
   {
-    v161 = 0;
+    v146 = 0;
   }
   else
   {
     tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-    v161 = 1;
+    v146 = 1;
   }
   v11 = 0;
   v12 = 0;
-  v162 = 0;
+  v147 = 0;
   v13 = 0;
-  v160 = 0;
-  v163 = 0;
+  v145 = 0;
+  v148 = 0;
   v14 = 0LL;
   v15 = std::istream::peek(*a2);
   v16 = *a2;
   if ( v15 != -1 && (_BYTE)v15 == 48 )
   {
-    v162 = 0;
+    v147 = 0;
     v17 = std::istream::peek(v16);
     if ( v17 != -1 )
     {
@@ -228,28 +213,28 @@ char __fastcall tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapid
     }
     if ( (unsigned __int64)(*(_QWORD *)(a1 + 24) + 1LL) > *(_QWORD *)(a1 + 32) )
     {
-      tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>((_QWORD *)a1, v18, v19);
+      tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>((_QWORD *)a1);
     }
-    v20 = *(_BYTE **)(a1 + 24);
-    if ( (unsigned __int64)(v20 + 1) > *(_QWORD *)(a1 + 32) )
+    v18 = *(_BYTE **)(a1 + 24);
+    if ( (unsigned __int64)(v18 + 1) > *(_QWORD *)(a1 + 32) )
     {
       std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
       throw (std::exception *)pExceptionObject;
     }
-    *(_QWORD *)(a1 + 24) = v20 + 1;
+    *(_QWORD *)(a1 + 24) = v18 + 1;
     v6 = 1;
-    LODWORD(v169) = 1;
-    *v20 = v11;
+    LODWORD(v154) = 1;
+    *v18 = v11;
     tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
 LABEL_13:
-    v11 = v162;
+    v11 = v147;
     goto LABEL_14;
   }
-  v36 = std::istream::peek(v16);
-  if ( v36 == -1 || (char)v36 < 49 || (v37 = std::istream::peek(*a2), v37 != -1) && (char)v37 > 57 )
+  v34 = std::istream::peek(v16);
+  if ( v34 == -1 || (char)v34 < 49 || (v35 = std::istream::peek(*a2), v35 != -1) && (char)v35 > 57 )
   {
-    v99 = std::istream::peek(*a2);
-    if ( (v99 == -1 || (_BYTE)v99 != 73) && ((v100 = std::istream::peek(*a2), v100 == -1) || (_BYTE)v100 != 78) )
+    v88 = std::istream::peek(*a2);
+    if ( (v88 == -1 || (_BYTE)v88 != 73) && ((v89 = std::istream::peek(*a2), v89 == -1) || (_BYTE)v89 != 78) )
     {
       if ( *(_DWORD *)(a1 + 48) )
       {
@@ -259,17 +244,17 @@ LABEL_13:
     }
     else
     {
-      v159 = 1;
-      v101 = std::istream::peek(*a2);
-      if ( v101 != -1 && (_BYTE)v101 == 78 )
+      v144 = 1;
+      v90 = std::istream::peek(*a2);
+      if ( v90 != -1 && (_BYTE)v90 == 78 )
       {
         tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-        v102 = std::istream::peek(*a2);
-        if ( v102 != -1 && (_BYTE)v102 == 97 )
+        v91 = std::istream::peek(*a2);
+        if ( v91 != -1 && (_BYTE)v91 == 97 )
         {
           tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-          v103 = std::istream::peek(*a2);
-          if ( v103 != -1 && (_BYTE)v103 == 78 )
+          v92 = std::istream::peek(*a2);
+          if ( v92 != -1 && (_BYTE)v92 == 78 )
           {
             tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
             v9 = DOUBLE_NaN;
@@ -279,13 +264,13 @@ LABEL_162:
           }
         }
       }
-      v104 = std::istream::peek(*a2);
-      if ( v104 == -1
-        || (_BYTE)v104 != 73
-        || (tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2), v105 = std::istream::peek(*a2), v105 == -1)
-        || (_BYTE)v105 != 110
-        || (tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2), v106 = std::istream::peek(*a2), v106 == -1)
-        || (_BYTE)v106 != 102 )
+      v93 = std::istream::peek(*a2);
+      if ( v93 == -1
+        || (_BYTE)v93 != 73
+        || (tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2), v94 = std::istream::peek(*a2), v94 == -1)
+        || (_BYTE)v94 != 110
+        || (tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2), v95 = std::istream::peek(*a2), v95 == -1)
+        || (_BYTE)v95 != 102 )
       {
         if ( *(_DWORD *)(a1 + 48) )
         {
@@ -296,7 +281,7 @@ LABEL_162:
       else
       {
         tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-        if ( v161 )
+        if ( v146 )
         {
           v9 = DOUBLE_NInf;
         }
@@ -304,29 +289,29 @@ LABEL_162:
         {
           v9 = DOUBLE__Inf;
         }
-        v107 = std::istream::peek(*a2);
-        if ( v107 == -1 || (_BYTE)v107 != 105 )
+        v96 = std::istream::peek(*a2);
+        if ( v96 == -1 || (_BYTE)v96 != 105 )
         {
           goto LABEL_162;
         }
-        v108 = std::istream::peek(*a2);
-        if ( v108 != -1 && (_BYTE)v108 == 105 )
+        v97 = std::istream::peek(*a2);
+        if ( v97 != -1 && (_BYTE)v97 == 105 )
         {
           tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-          v109 = std::istream::peek(*a2);
-          if ( v109 != -1 && (_BYTE)v109 == 110 )
+          v98 = std::istream::peek(*a2);
+          if ( v98 != -1 && (_BYTE)v98 == 110 )
           {
             tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-            v110 = std::istream::peek(*a2);
-            if ( v110 != -1 && (_BYTE)v110 == 105 )
+            v99 = std::istream::peek(*a2);
+            if ( v99 != -1 && (_BYTE)v99 == 105 )
             {
               tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-              v111 = std::istream::peek(*a2);
-              if ( v111 != -1 && (_BYTE)v111 == 116 )
+              v100 = std::istream::peek(*a2);
+              if ( v100 != -1 && (_BYTE)v100 == 116 )
               {
                 tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-                v112 = std::istream::peek(*a2);
-                if ( v112 != -1 && (_BYTE)v112 == 121 )
+                v101 = std::istream::peek(*a2);
+                if ( v101 != -1 && (_BYTE)v101 == 121 )
                 {
                   tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
                   goto LABEL_162;
@@ -342,48 +327,48 @@ LABEL_162:
         }
       }
     }
-    v98 = a2[1];
+    v87 = a2[1];
     *(_DWORD *)(a1 + 48) = 3;
-LABEL_293:
-    *(_QWORD *)(a1 + 56) = v98;
-    return v98;
+LABEL_301:
+    *(_QWORD *)(a1 + 56) = v87;
+    return v87;
   }
-  v38 = std::istream::peek(*a2);
-  if ( v38 != -1 )
+  v36 = std::istream::peek(*a2);
+  if ( v36 != -1 )
   {
-    LOBYTE(v11) = v38;
+    LOBYTE(v11) = v36;
   }
   if ( (unsigned __int64)(*(_QWORD *)(a1 + 24) + 1LL) > *(_QWORD *)(a1 + 32) )
   {
-    tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>((_QWORD *)a1, v39, v40);
+    tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>((_QWORD *)a1);
   }
-  v41 = *(_BYTE **)(a1 + 24);
-  if ( (unsigned __int64)(v41 + 1) > *(_QWORD *)(a1 + 32) )
+  v37 = *(_BYTE **)(a1 + 24);
+  if ( (unsigned __int64)(v37 + 1) > *(_QWORD *)(a1 + 32) )
   {
     std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
     throw (std::exception *)pExceptionObject;
   }
-  *(_QWORD *)(a1 + 24) = v41 + 1;
+  *(_QWORD *)(a1 + 24) = v37 + 1;
   v6 = 1;
-  LODWORD(v169) = 1;
-  *v41 = v11;
+  LODWORD(v154) = 1;
+  *v37 = v11;
   v11 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) - 48;
-  v162 = v11;
-  if ( v161 )
+  v147 = v11;
+  if ( v146 )
   {
     while ( 1 )
     {
-      v42 = std::istream::peek(*a2);
-      if ( v42 == -1 )
+      v38 = std::istream::peek(*a2);
+      if ( v38 == -1 )
       {
         break;
       }
-      if ( (char)v42 < 48 )
+      if ( (char)v38 < 48 )
       {
         break;
       }
-      v43 = std::istream::peek(*a2);
-      if ( v43 != -1 && (char)v43 > 57 )
+      v39 = std::istream::peek(*a2);
+      if ( v39 != -1 && (char)v39 > 57 )
       {
         break;
       }
@@ -393,21 +378,73 @@ LABEL_293:
         {
           goto LABEL_75;
         }
-        v44 = std::istream::peek(*a2);
-        if ( v44 != -1 && (char)v44 > 56 )
+        v40 = std::istream::peek(*a2);
+        if ( v40 != -1 && (char)v40 > 56 )
         {
           goto LABEL_75;
         }
       }
-      v45 = std::istream::peek(*a2);
-      v48 = 0;
-      if ( v45 != -1 )
+      v41 = std::istream::peek(*a2);
+      v42 = 0;
+      if ( v41 != -1 )
       {
-        v48 = v45;
+        v42 = v41;
       }
       if ( (unsigned __int64)(*(_QWORD *)(a1 + 24) + 1LL) > *(_QWORD *)(a1 + 32) )
       {
-        tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>((_QWORD *)a1, v46, v47);
+        tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>((_QWORD *)a1);
+      }
+      v43 = *(_BYTE **)(a1 + 24);
+      if ( (unsigned __int64)(v43 + 1) > *(_QWORD *)(a1 + 32) )
+      {
+        std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
+        throw (std::exception *)pExceptionObject;
+      }
+      *(_QWORD *)(a1 + 24) = v43 + 1;
+      LODWORD(v154) = ++v6;
+      *v43 = v42;
+      ++v13;
+      v11 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) + 2 * (5 * v147 - 24);
+      v147 = v11;
+    }
+  }
+  else
+  {
+    while ( 1 )
+    {
+      v44 = std::istream::peek(*a2);
+      if ( v44 == -1 )
+      {
+        break;
+      }
+      if ( (char)v44 < 48 )
+      {
+        break;
+      }
+      v45 = std::istream::peek(*a2);
+      if ( v45 != -1 && (char)v45 > 57 )
+      {
+        break;
+      }
+      if ( v11 >= 0x19999999 )
+      {
+        if ( v11 != 429496729 || (v46 = std::istream::peek(*a2), v46 != -1) && (char)v46 > 53 )
+        {
+LABEL_75:
+          v14 = v11;
+          v12 = 1;
+          break;
+        }
+      }
+      v47 = std::istream::peek(*a2);
+      v48 = 0;
+      if ( v47 != -1 )
+      {
+        v48 = v47;
+      }
+      if ( (unsigned __int64)(*(_QWORD *)(a1 + 24) + 1LL) > *(_QWORD *)(a1 + 32) )
+      {
+        tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>((_QWORD *)a1);
       }
       v49 = *(_BYTE **)(a1 + 24);
       if ( (unsigned __int64)(v49 + 1) > *(_QWORD *)(a1 + 32) )
@@ -416,156 +453,103 @@ LABEL_293:
         throw (std::exception *)pExceptionObject;
       }
       *(_QWORD *)(a1 + 24) = v49 + 1;
-      LODWORD(v169) = ++v6;
+      LODWORD(v154) = ++v6;
       *v49 = v48;
       ++v13;
-      v11 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) + 2 * (5 * v162 - 24);
-      v162 = v11;
+      v11 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) + 2 * (5 * v147 - 24);
+      v147 = v11;
     }
   }
-  else
-  {
-    while ( 1 )
-    {
-      v50 = std::istream::peek(*a2);
-      if ( v50 == -1 )
-      {
-        break;
-      }
-      if ( (char)v50 < 48 )
-      {
-        break;
-      }
-      v51 = std::istream::peek(*a2);
-      if ( v51 != -1 && (char)v51 > 57 )
-      {
-        break;
-      }
-      if ( v11 >= 0x19999999 )
-      {
-        if ( v11 != 429496729 || (v52 = std::istream::peek(*a2), v52 != -1) && (char)v52 > 53 )
-        {
-LABEL_75:
-          v14 = v11;
-          v12 = 1;
-          break;
-        }
-      }
-      v53 = std::istream::peek(*a2);
-      v56 = 0;
-      if ( v53 != -1 )
-      {
-        v56 = v53;
-      }
-      if ( (unsigned __int64)(*(_QWORD *)(a1 + 24) + 1LL) > *(_QWORD *)(a1 + 32) )
-      {
-        tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<char>((_QWORD *)a1, v54, v55);
-      }
-      v57 = *(_BYTE **)(a1 + 24);
-      if ( (unsigned __int64)(v57 + 1) > *(_QWORD *)(a1 + 32) )
-      {
-        std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
-        throw (std::exception *)pExceptionObject;
-      }
-      *(_QWORD *)(a1 + 24) = v57 + 1;
-      LODWORD(v169) = ++v6;
-      *v57 = v56;
-      ++v13;
-      v11 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) + 2 * (5 * v162 - 24);
-      v162 = v11;
-    }
-  }
-  v160 = v12;
+  v145 = v12;
   v9 = 0.0;
-  v58 = v12;
+  v50 = v12;
   v12 = 0;
-  v163 = v13;
-  v159 = 0;
-  if ( v58 )
+  v148 = v13;
+  v144 = 0;
+  if ( v50 )
   {
     v12 = 0;
-    v162 = v11;
-    v160 = v58;
-    v163 = v13;
-    if ( v161 )
+    v147 = v11;
+    v145 = v50;
+    v148 = v13;
+    if ( v146 )
     {
       while ( 1 )
       {
-        v59 = std::istream::peek(*a2);
-        v159 = 0;
-        if ( v59 == -1 )
+        v51 = std::istream::peek(*a2);
+        v144 = 0;
+        if ( v51 == -1 )
         {
           break;
         }
-        if ( (char)v59 < 48 )
+        if ( (char)v51 < 48 )
         {
           break;
         }
-        v60 = std::istream::peek(*a2);
-        if ( v60 != -1 )
+        v52 = std::istream::peek(*a2);
+        if ( v52 != -1 )
         {
           v12 = 0;
-          v159 = 0;
-          if ( (char)v60 > 57 )
+          v144 = 0;
+          if ( (char)v52 > 57 )
           {
             break;
           }
         }
         if ( v14 >= 0xCCCCCCCCCCCCCCCLL )
         {
-          if ( v14 != 0xCCCCCCCCCCCCCCCLL || (v61 = std::istream::peek(*a2), v61 != -1) && (char)v61 > 56 )
+          if ( v14 != 0xCCCCCCCCCCCCCCCLL || (v53 = std::istream::peek(*a2), v53 != -1) && (char)v53 > 56 )
           {
-            v72 = v14;
+            v63 = v14;
             goto LABEL_101;
           }
         }
-        v62 = std::istream::peek(*a2);
-        v63 = *(_QWORD *)(a1 + 24);
+        v54 = std::istream::peek(*a2);
+        v55 = *(_QWORD *)(a1 + 24);
         v12 = 0;
-        v64 = 0;
-        if ( v62 != -1 )
+        v56 = 0;
+        if ( v54 != -1 )
         {
-          v64 = v62;
+          v56 = v54;
         }
-        v65 = *(_QWORD *)(a1 + 32);
-        if ( v63 + 1 > v65 )
+        v57 = *(_QWORD *)(a1 + 32);
+        if ( v55 + 1 > v57 )
         {
-          v66 = *(_QWORD *)(a1 + 16);
-          if ( v66 )
+          v58 = *(_QWORD *)(a1 + 16);
+          if ( v58 )
           {
-            v68 = ((v65 - v66 + 1) >> 1) + v65 - v66;
+            v60 = ((v57 - v58 + 1) >> 1) + v57 - v58;
           }
           else
           {
-            v66 = 0LL;
+            v58 = 0LL;
             if ( !*(_QWORD *)a1 )
             {
-              v67 = operator new(1uLL);
-              v63 = *(_QWORD *)(a1 + 24);
-              v66 = *(_QWORD *)(a1 + 16);
-              *(_QWORD *)a1 = v67;
-              *(_QWORD *)(a1 + 8) = v67;
+              v59 = operator new(1uLL);
+              v55 = *(_QWORD *)(a1 + 24);
+              v58 = *(_QWORD *)(a1 + 16);
+              *(_QWORD *)a1 = v59;
+              *(_QWORD *)(a1 + 8) = v59;
             }
-            v68 = *(_QWORD *)(a1 + 40);
+            v60 = *(_QWORD *)(a1 + 40);
           }
-          v69 = v63 - v66;
-          v70 = v69 + 1;
-          if ( v68 >= v69 + 1 )
+          v61 = v55 - v58 + 1;
+          if ( v60 >= v61 )
           {
-            v70 = v68;
+            v61 = v60;
           }
-          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v70, v69);
+          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v61);
         }
-        v71 = *(_BYTE **)(a1 + 24);
-        if ( (unsigned __int64)(v71 + 1) > *(_QWORD *)(a1 + 32) )
+        v62 = *(_BYTE **)(a1 + 24);
+        if ( (unsigned __int64)(v62 + 1) > *(_QWORD *)(a1 + 32) )
         {
           std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
           throw (std::exception *)pExceptionObject;
         }
-        *(_QWORD *)(a1 + 24) = v71 + 1;
-        LODWORD(v169) = ++v6;
-        *v71 = v64;
-        v163 = ++v13;
+        *(_QWORD *)(a1 + 24) = v62 + 1;
+        LODWORD(v154) = ++v6;
+        *v62 = v56;
+        v148 = ++v13;
         v14 = (unsigned int)(tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) - 48) + 10 * v14;
       }
     }
@@ -573,56 +557,56 @@ LABEL_75:
     {
       while ( 1 )
       {
-        v72 = v14;
-        v73 = std::istream::peek(*a2);
-        v159 = 0;
-        if ( v73 == -1 )
+        v63 = v14;
+        v64 = std::istream::peek(*a2);
+        v144 = 0;
+        if ( v64 == -1 )
         {
           break;
         }
-        if ( (char)v73 < 48 )
+        if ( (char)v64 < 48 )
         {
           break;
         }
-        v74 = std::istream::peek(*a2);
-        if ( v74 != -1 )
+        v65 = std::istream::peek(*a2);
+        if ( v65 != -1 )
         {
           v12 = 0;
-          v159 = 0;
-          if ( (char)v74 > 57 )
+          v144 = 0;
+          if ( (char)v65 > 57 )
           {
             break;
           }
         }
         if ( v14 >= 0x1999999999999999LL )
         {
-          if ( v14 != 0x1999999999999999LL || (v75 = std::istream::peek(*a2), v75 != -1) && (char)v75 > 53 )
+          if ( v14 != 0x1999999999999999LL || (v66 = std::istream::peek(*a2), v66 != -1) && (char)v66 > 53 )
           {
 LABEL_101:
-            v159 = 0;
+            v144 = 0;
             v12 = 1;
-            if ( v72 < 0 )
+            if ( v63 < 0 )
             {
-              v9 = (double)(int)(v72 & 1 | ((unsigned __int64)v72 >> 1))
-                 + (double)(int)(v72 & 1 | ((unsigned __int64)v72 >> 1));
+              v9 = (double)(int)(v63 & 1 | ((unsigned __int64)v63 >> 1))
+                 + (double)(int)(v63 & 1 | ((unsigned __int64)v63 >> 1));
             }
             else
             {
-              v9 = (double)(int)v72;
+              v9 = (double)(int)v63;
             }
             while ( 1 )
             {
-              v86 = std::istream::peek(*a2);
-              if ( v86 == -1 )
+              v76 = std::istream::peek(*a2);
+              if ( v76 == -1 )
               {
                 goto LABEL_13;
               }
-              if ( (char)v86 < 48 )
+              if ( (char)v76 < 48 )
               {
                 goto LABEL_13;
               }
-              v87 = std::istream::peek(*a2);
-              if ( v87 != -1 && (char)v87 > 57 )
+              v77 = std::istream::peek(*a2);
+              if ( v77 != -1 && (char)v77 > 57 )
               {
                 goto LABEL_13;
               }
@@ -637,146 +621,144 @@ LABEL_146:
                 *(_DWORD *)(a1 + 48) = 13;
                 goto LABEL_147;
               }
-              v88 = std::istream::peek(*a2);
-              v89 = *(_QWORD *)(a1 + 24);
-              v90 = 0;
-              if ( v88 != -1 )
+              v78 = std::istream::peek(*a2);
+              v79 = *(_QWORD *)(a1 + 24);
+              v80 = 0;
+              if ( v78 != -1 )
               {
-                v90 = v88;
+                v80 = v78;
               }
-              v91 = *(_QWORD *)(a1 + 32);
-              if ( v89 + 1 > v91 )
+              v81 = *(_QWORD *)(a1 + 32);
+              if ( v79 + 1 > v81 )
               {
-                v92 = *(_QWORD *)(a1 + 16);
-                if ( v92 )
+                v82 = *(_QWORD *)(a1 + 16);
+                if ( v82 )
                 {
-                  v94 = ((v91 - v92 + 1) >> 1) + v91 - v92;
+                  v84 = ((v81 - v82 + 1) >> 1) + v81 - v82;
                 }
                 else
                 {
                   if ( !*(_QWORD *)a1 )
                   {
-                    v93 = operator new(1uLL);
-                    v89 = *(_QWORD *)(a1 + 24);
-                    v92 = *(_QWORD *)(a1 + 16);
-                    *(_QWORD *)a1 = v93;
-                    *(_QWORD *)(a1 + 8) = v93;
+                    v83 = operator new(1uLL);
+                    v79 = *(_QWORD *)(a1 + 24);
+                    v82 = *(_QWORD *)(a1 + 16);
+                    *(_QWORD *)a1 = v83;
+                    *(_QWORD *)(a1 + 8) = v83;
                   }
-                  v94 = *(_QWORD *)(a1 + 40);
+                  v84 = *(_QWORD *)(a1 + 40);
                 }
-                v95 = v89 - v92;
-                v96 = v95 + 1;
-                if ( v94 >= v95 + 1 )
+                v85 = v79 - v82 + 1;
+                if ( v84 >= v85 )
                 {
-                  v96 = v94;
+                  v85 = v84;
                 }
-                tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v96, v95);
+                tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v85);
               }
-              v97 = *(_BYTE **)(a1 + 24);
-              if ( (unsigned __int64)(v97 + 1) > *(_QWORD *)(a1 + 32) )
+              v86 = *(_BYTE **)(a1 + 24);
+              if ( (unsigned __int64)(v86 + 1) > *(_QWORD *)(a1 + 32) )
               {
                 std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
                 throw (std::exception *)pExceptionObject;
               }
-              *(_QWORD *)(a1 + 24) = v97 + 1;
-              LODWORD(v169) = ++v6;
-              *v97 = v90;
+              *(_QWORD *)(a1 + 24) = v86 + 1;
+              LODWORD(v154) = ++v6;
+              *v86 = v80;
               v9 = v9 * 10.0 + (double)(tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) - 48);
             }
           }
         }
-        v76 = std::istream::peek(*a2);
-        v77 = *(_QWORD *)(a1 + 24);
+        v67 = std::istream::peek(*a2);
+        v68 = *(_QWORD *)(a1 + 24);
         v12 = 0;
-        v78 = 0;
-        if ( v76 != -1 )
+        v69 = 0;
+        if ( v67 != -1 )
         {
-          v78 = v76;
+          v69 = v67;
         }
-        v79 = *(_QWORD *)(a1 + 32);
-        if ( v77 + 1 > v79 )
+        v70 = *(_QWORD *)(a1 + 32);
+        if ( v68 + 1 > v70 )
         {
-          v80 = *(_QWORD *)(a1 + 16);
-          if ( v80 )
+          v71 = *(_QWORD *)(a1 + 16);
+          if ( v71 )
           {
-            v82 = ((v79 - v80 + 1) >> 1) + v79 - v80;
+            v73 = ((v70 - v71 + 1) >> 1) + v70 - v71;
           }
           else
           {
-            v80 = 0LL;
+            v71 = 0LL;
             if ( !*(_QWORD *)a1 )
             {
-              v81 = operator new(1uLL);
-              v77 = *(_QWORD *)(a1 + 24);
-              v80 = *(_QWORD *)(a1 + 16);
-              *(_QWORD *)a1 = v81;
-              *(_QWORD *)(a1 + 8) = v81;
+              v72 = operator new(1uLL);
+              v68 = *(_QWORD *)(a1 + 24);
+              v71 = *(_QWORD *)(a1 + 16);
+              *(_QWORD *)a1 = v72;
+              *(_QWORD *)(a1 + 8) = v72;
             }
-            v82 = *(_QWORD *)(a1 + 40);
+            v73 = *(_QWORD *)(a1 + 40);
           }
-          v83 = v77 - v80;
-          v84 = v83 + 1;
-          if ( v82 >= v83 + 1 )
+          v74 = v68 - v71 + 1;
+          if ( v73 >= v74 )
           {
-            v84 = v82;
+            v74 = v73;
           }
-          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v84, v83);
+          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v74);
         }
-        v85 = *(_BYTE **)(a1 + 24);
-        if ( (unsigned __int64)(v85 + 1) > *(_QWORD *)(a1 + 32) )
+        v75 = *(_BYTE **)(a1 + 24);
+        if ( (unsigned __int64)(v75 + 1) > *(_QWORD *)(a1 + 32) )
         {
           std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
           throw (std::exception *)pExceptionObject;
         }
-        *(_QWORD *)(a1 + 24) = v85 + 1;
-        LODWORD(v169) = ++v6;
-        *v85 = v78;
-        v163 = ++v13;
+        *(_QWORD *)(a1 + 24) = v75 + 1;
+        LODWORD(v154) = ++v6;
+        *v75 = v69;
+        v148 = ++v13;
         v14 = (unsigned int)(tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) - 48) + 10 * v14;
       }
     }
     goto LABEL_13;
   }
 LABEL_14:
-  v21 = *a2;
-  v22 = v6;
-  v23 = 0;
-  v165 = 0;
-  v24 = std::istream::peek(v21);
-  if ( v24 != -1 && (_BYTE)v24 == 46 )
+  v19 = *a2;
+  v20 = v6;
+  v21 = 0;
+  v150 = 0;
+  v22 = std::istream::peek(v19);
+  if ( v22 != -1 && (_BYTE)v22 == 46 )
   {
     tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-    v25 = std::istream::peek(*a2);
-    if ( v25 == -1 || (char)v25 < 48 || (v26 = std::istream::peek(*a2), v26 != -1) && (char)v26 > 57 )
+    v23 = std::istream::peek(*a2);
+    if ( v23 == -1 || (char)v23 < 48 || (v24 = std::istream::peek(*a2), v24 != -1) && (char)v24 > 57 )
     {
       if ( *(_DWORD *)(a1 + 48) )
       {
         std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
         throw (std::exception *)pExceptionObject;
       }
-      v98 = a2[1];
+      v87 = a2[1];
       *(_DWORD *)(a1 + 48) = 14;
-      goto LABEL_293;
+      goto LABEL_301;
     }
     if ( !v12 )
     {
-      if ( !v160 )
+      if ( !v145 )
       {
         v14 = v11;
       }
       while ( 1 )
       {
-        v27 = std::istream::peek(*a2);
-        if ( v27 == -1 )
+        v25 = std::istream::peek(*a2);
+        if ( v25 == -1 )
         {
           break;
         }
-        if ( (char)v27 < 48 )
+        if ( (char)v25 < 48 )
         {
           break;
         }
-        v28 = std::istream::peek(*a2);
-        if ( v28 != -1 && (char)v28 > 57 )
+        v26 = std::istream::peek(*a2);
+        if ( v26 != -1 && (char)v26 > 57 )
         {
           break;
         }
@@ -784,55 +766,54 @@ LABEL_14:
         {
           break;
         }
-        v29 = std::istream::peek(*a2);
-        v30 = *(_QWORD *)(a1 + 24);
-        v31 = 0;
-        if ( v29 != -1 )
+        v27 = std::istream::peek(*a2);
+        v28 = *(_QWORD *)(a1 + 24);
+        v29 = 0;
+        if ( v27 != -1 )
         {
-          v31 = v29;
+          v29 = v27;
         }
-        v32 = *(_QWORD *)(a1 + 32);
-        if ( v30 + 1 > v32 )
+        v30 = *(_QWORD *)(a1 + 32);
+        if ( v28 + 1 > v30 )
         {
-          v33 = *(_QWORD *)(a1 + 16);
-          if ( v33 )
+          v31 = *(_QWORD *)(a1 + 16);
+          if ( v31 )
           {
-            v35 = ((v32 - v33 + 1) >> 1) + v32 - v33;
+            v33 = ((v30 - v31 + 1) >> 1) + v30 - v31;
           }
           else
           {
             if ( !*(_QWORD *)a1 )
             {
-              v34 = operator new(1uLL);
-              v30 = *(_QWORD *)(a1 + 24);
-              v33 = *(_QWORD *)(a1 + 16);
-              *(_QWORD *)a1 = v34;
-              *(_QWORD *)(a1 + 8) = v34;
+              v32 = operator new(1uLL);
+              v28 = *(_QWORD *)(a1 + 24);
+              v31 = *(_QWORD *)(a1 + 16);
+              *(_QWORD *)a1 = v32;
+              *(_QWORD *)(a1 + 8) = v32;
             }
-            v35 = *(_QWORD *)(a1 + 40);
+            v33 = *(_QWORD *)(a1 + 40);
           }
-          v113 = v30 - v33;
-          v114 = v113 + 1;
-          if ( v35 >= v113 + 1 )
+          v102 = v28 - v31 + 1;
+          if ( v33 >= v102 )
           {
-            v114 = v35;
+            v102 = v33;
           }
-          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v114, v113);
+          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v102);
         }
-        v115 = *(_BYTE **)(a1 + 24);
-        if ( (unsigned __int64)(v115 + 1) > *(_QWORD *)(a1 + 32) )
+        v103 = *(_BYTE **)(a1 + 24);
+        if ( (unsigned __int64)(v103 + 1) > *(_QWORD *)(a1 + 32) )
         {
           std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
           throw (std::exception *)pExceptionObject;
         }
-        LODWORD(v169) = (_DWORD)v169 + 1;
-        *(_QWORD *)(a1 + 24) = v115 + 1;
-        *v115 = v31;
-        v165 = --v23;
+        LODWORD(v154) = (_DWORD)v154 + 1;
+        *(_QWORD *)(a1 + 24) = v103 + 1;
+        *v103 = v29;
+        v150 = --v21;
         v14 = (unsigned int)(tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) - 48) + 10 * v14;
         if ( v14 )
         {
-          ++v163;
+          ++v148;
         }
       }
       if ( (v14 & 0x8000000000000000uLL) != 0LL )
@@ -847,198 +828,210 @@ LABEL_14:
     }
     while ( 1 )
     {
-      v116 = std::istream::peek(*a2);
-      if ( v116 == -1 )
+      v104 = std::istream::peek(*a2);
+      if ( v104 == -1 )
       {
         break;
       }
-      if ( (char)v116 < 48 )
+      if ( (char)v104 < 48 )
       {
         break;
       }
-      v117 = std::istream::peek(*a2);
-      if ( v117 != -1 && (char)v117 > 57 )
+      v105 = std::istream::peek(*a2);
+      if ( v105 != -1 && (char)v105 > 57 )
       {
         break;
       }
-      v118 = std::istream::peek(*a2);
-      v119 = *(_QWORD *)(a1 + 24);
-      v120 = 0;
-      if ( v163 >= 17 )
+      v106 = std::istream::peek(*a2);
+      v107 = *(_QWORD *)(a1 + 24);
+      v108 = 0;
+      if ( v148 >= 17 )
       {
-        if ( v118 != -1 )
+        if ( v106 != -1 )
         {
-          v120 = v118;
+          v108 = v106;
         }
-        v128 = *(_QWORD *)(a1 + 32);
-        if ( v119 + 1 > v128 )
+        v115 = *(_QWORD *)(a1 + 32);
+        if ( v107 + 1 > v115 )
         {
-          v129 = *(_QWORD *)(a1 + 16);
-          if ( v129 )
+          v116 = *(_QWORD *)(a1 + 16);
+          if ( v116 )
           {
-            v131 = ((v128 - v129 + 1) >> 1) + v128 - v129;
+            v118 = ((v115 - v116 + 1) >> 1) + v115 - v116;
           }
           else
           {
             if ( !*(_QWORD *)a1 )
             {
-              v130 = operator new(1uLL);
-              v119 = *(_QWORD *)(a1 + 24);
-              v129 = *(_QWORD *)(a1 + 16);
-              *(_QWORD *)a1 = v130;
-              *(_QWORD *)(a1 + 8) = v130;
+              v117 = operator new(1uLL);
+              v107 = *(_QWORD *)(a1 + 24);
+              v116 = *(_QWORD *)(a1 + 16);
+              *(_QWORD *)a1 = v117;
+              *(_QWORD *)(a1 + 8) = v117;
             }
-            v131 = *(_QWORD *)(a1 + 40);
+            v118 = *(_QWORD *)(a1 + 40);
           }
-          v132 = v119 - v129;
-          v133 = v132 + 1;
-          if ( v131 >= v132 + 1 )
+          v119 = v107 - v116 + 1;
+          if ( v118 >= v119 )
           {
-            v133 = v131;
+            v119 = v118;
           }
-          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v133, v132);
+          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v119);
         }
-        v134 = *(_BYTE **)(a1 + 24);
-        if ( (unsigned __int64)(v134 + 1) > *(_QWORD *)(a1 + 32) )
+        v120 = *(_BYTE **)(a1 + 24);
+        if ( (unsigned __int64)(v120 + 1) > *(_QWORD *)(a1 + 32) )
         {
           std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
           throw (std::exception *)pExceptionObject;
         }
-        LODWORD(v169) = (_DWORD)v169 + 1;
-        *(_QWORD *)(a1 + 24) = v134 + 1;
-        *v134 = v120;
+        LODWORD(v154) = (_DWORD)v154 + 1;
+        *(_QWORD *)(a1 + 24) = v120 + 1;
+        *v120 = v108;
         tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
       }
       else
       {
-        if ( v118 != -1 )
+        if ( v106 != -1 )
         {
-          v120 = v118;
+          v108 = v106;
         }
-        v121 = *(_QWORD *)(a1 + 32);
-        if ( v119 + 1 > v121 )
+        v109 = *(_QWORD *)(a1 + 32);
+        if ( v107 + 1 > v109 )
         {
-          v122 = *(_QWORD *)(a1 + 16);
-          if ( v122 )
+          v110 = *(_QWORD *)(a1 + 16);
+          if ( v110 )
           {
-            v124 = ((v121 - v122 + 1) >> 1) + v121 - v122;
+            v112 = ((v109 - v110 + 1) >> 1) + v109 - v110;
           }
           else
           {
             if ( !*(_QWORD *)a1 )
             {
-              v123 = operator new(1uLL);
-              v119 = *(_QWORD *)(a1 + 24);
-              v122 = *(_QWORD *)(a1 + 16);
-              *(_QWORD *)a1 = v123;
-              *(_QWORD *)(a1 + 8) = v123;
+              v111 = operator new(1uLL);
+              v107 = *(_QWORD *)(a1 + 24);
+              v110 = *(_QWORD *)(a1 + 16);
+              *(_QWORD *)a1 = v111;
+              *(_QWORD *)(a1 + 8) = v111;
             }
-            v124 = *(_QWORD *)(a1 + 40);
+            v112 = *(_QWORD *)(a1 + 40);
           }
-          v125 = v119 - v122;
-          v126 = v125 + 1;
-          if ( v124 >= v125 + 1 )
+          v113 = v107 - v110 + 1;
+          if ( v112 >= v113 )
           {
-            v126 = v124;
+            v113 = v112;
           }
-          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v126, v125);
+          tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize((_QWORD *)a1, v113);
         }
-        v127 = *(_BYTE **)(a1 + 24);
-        if ( (unsigned __int64)(v127 + 1) > *(_QWORD *)(a1 + 32) )
+        v114 = *(_BYTE **)(a1 + 24);
+        if ( (unsigned __int64)(v114 + 1) > *(_QWORD *)(a1 + 32) )
         {
           std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
           throw (std::exception *)pExceptionObject;
         }
-        LODWORD(v169) = (_DWORD)v169 + 1;
-        *(_QWORD *)(a1 + 24) = v127 + 1;
-        *v127 = v120;
-        v165 = --v23;
+        LODWORD(v154) = (_DWORD)v154 + 1;
+        *(_QWORD *)(a1 + 24) = v114 + 1;
+        *v114 = v108;
+        v150 = --v21;
         v9 = (double)(tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) - 48) + v9 * 10.0;
         if ( v9 > 0.0 )
         {
-          ++v163;
+          ++v148;
         }
       }
     }
   }
-  v135 = v22;
-  v136 = 0;
-  v137 = std::istream::peek(*a2);
-  if ( v137 == -1 || (_BYTE)v137 != 101 )
+  v121 = v20;
+  v122 = 0;
+  v123 = std::istream::peek(*a2);
+  if ( v123 == -1 || (_BYTE)v123 != 101 )
   {
-    v138 = std::istream::peek(*a2);
-    if ( v138 == -1 || (_BYTE)v138 != 69 )
+    v124 = std::istream::peek(*a2);
+    if ( v124 == -1 || (_BYTE)v124 != 69 )
     {
-      goto LABEL_264;
+      goto LABEL_269;
     }
   }
   tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
   if ( !v12 )
   {
+    v125 = v14;
+    if ( !v145 )
+    {
+      v125 = v147;
+    }
+    if ( v125 < 0 )
+    {
+      v9 = (double)(int)(v125 & 1 | ((unsigned __int64)v125 >> 1))
+         + (double)(int)(v125 & 1 | ((unsigned __int64)v125 >> 1));
+    }
+    else
+    {
+      v9 = (double)(int)v125;
+    }
     v12 = 1;
   }
-  v141 = 0;
-  v142 = std::istream::peek(*a2);
-  if ( v142 == -1 || (_BYTE)v142 != 43 )
+  v126 = 0;
+  v127 = std::istream::peek(*a2);
+  if ( v127 == -1 || (_BYTE)v127 != 43 )
   {
-    v143 = std::istream::peek(*a2);
-    if ( v143 != -1 && (_BYTE)v143 == 45 )
+    v128 = std::istream::peek(*a2);
+    if ( v128 != -1 && (_BYTE)v128 == 45 )
     {
       tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
-      v141 = 1;
+      v126 = 1;
     }
   }
   else
   {
     tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2);
   }
-  v144 = std::istream::peek(*a2);
-  if ( v144 == -1 || (char)v144 < 48 || (v145 = std::istream::peek(*a2), v145 != -1) && (char)v145 > 57 )
+  v129 = std::istream::peek(*a2);
+  if ( v129 == -1 || (char)v129 < 48 || (v130 = std::istream::peek(*a2), v130 != -1) && (char)v130 > 57 )
   {
     if ( *(_DWORD *)(a1 + 48) )
     {
       std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
       throw (std::exception *)pExceptionObject;
     }
-    v98 = a2[1];
+    v87 = a2[1];
     *(_DWORD *)(a1 + 48) = 15;
-    goto LABEL_293;
+    goto LABEL_301;
   }
-  v136 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) - 48;
-  if ( v141 )
+  v122 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) - 48;
+  if ( v126 )
   {
     while ( 1 )
     {
-      v146 = std::istream::peek(*a2);
-      if ( v146 == -1 )
+      v131 = std::istream::peek(*a2);
+      if ( v131 == -1 )
       {
         break;
       }
-      if ( (char)v146 < 48 )
+      if ( (char)v131 < 48 )
       {
         break;
       }
-      v147 = std::istream::peek(*a2);
-      if ( v147 != -1 && (char)v147 > 57 )
+      v132 = std::istream::peek(*a2);
+      if ( v132 != -1 && (char)v132 > 57 )
       {
         break;
       }
-      v136 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) + 2 * (5 * v136 - 24);
-      if ( v136 >= 214748364 )
+      v122 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) + 2 * (5 * v122 - 24);
+      if ( v122 >= 214748364 )
       {
         while ( 1 )
         {
-          v148 = std::istream::peek(*a2);
-          if ( v148 == -1 )
+          v133 = std::istream::peek(*a2);
+          if ( v133 == -1 )
           {
             break;
           }
-          if ( (char)v148 < 48 )
+          if ( (char)v133 < 48 )
           {
             break;
           }
-          v149 = std::istream::peek(*a2);
-          if ( v149 != -1 && (char)v149 > 57 )
+          v134 = std::istream::peek(*a2);
+          if ( v134 != -1 && (char)v134 > 57 )
           {
             break;
           }
@@ -1046,28 +1039,28 @@ LABEL_14:
         }
       }
     }
-    v136 = -v136;
+    v122 = -v122;
   }
   else
   {
     while ( 1 )
     {
-      v155 = std::istream::peek(*a2);
-      if ( v155 == -1 )
+      v140 = std::istream::peek(*a2);
+      if ( v140 == -1 )
       {
         break;
       }
-      if ( (char)v155 < 48 )
+      if ( (char)v140 < 48 )
       {
         break;
       }
-      v156 = std::istream::peek(*a2);
-      if ( v156 != -1 && (char)v156 > 57 )
+      v141 = std::istream::peek(*a2);
+      if ( v141 != -1 && (char)v141 > 57 )
       {
         break;
       }
-      v136 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) + 2 * (5 * v136 - 24);
-      if ( v136 > 308 - v165 )
+      v122 = tip_rapidjson::BasicIStreamWrapper<std::istream>::Take(a2) + 2 * (5 * v122 - 24);
+      if ( v122 > 308 - v150 )
       {
         if ( *(_DWORD *)(a1 + 48) )
         {
@@ -1078,60 +1071,58 @@ LABEL_14:
       }
     }
   }
-LABEL_264:
-  v150 = (unsigned int)v169;
-  v151 = (tip_rapidjson::internal *)tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator>::NumberStream<tip_rapidjson::BasicIStreamWrapper<std::istream>,1,0>::Pop(
-                                      (__int64)v168,
-                                      v139,
-                                      v140);
+LABEL_269:
+  v135 = (unsigned int)v154;
+  v136 = (tip_rapidjson::internal *)tip_rapidjson::GenericReader<tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator>::NumberStream<tip_rapidjson::BasicIStreamWrapper<std::istream>,1,0>::Pop((__int64)v153);
   if ( v12 )
   {
-    LODWORD(v158) = v136;
-    tip_rapidjson::internal::StrtodFullPrecision(v153, v3, v151, (double *)v150, v135, v158);
-LABEL_277:
-    LOBYTE(v98) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Double(
-                    v166,
-                    v152,
-                    v154);
+    LODWORD(v143) = v122;
+    v138 = tip_rapidjson::internal::StrtodFullPrecision(v137, v3, v136, (double *)v135, v121, v143);
+    if ( v146 )
+    {
+      *(_QWORD *)&v138 ^= _xmm;
+    }
+    v139 = v138;
     goto LABEL_285;
   }
-  if ( v159 )
+  if ( v144 )
   {
-    goto LABEL_277;
+    v139 = v9;
+LABEL_285:
+    LOBYTE(v87) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Double(
+                    v151,
+                    v139);
+    goto LABEL_293;
   }
-  if ( v160 )
+  if ( v145 )
   {
-    if ( v161 )
+    if ( v146 )
     {
-      LOBYTE(v98) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Int64(
-                      v166,
-                      -(__int64)v14,
-                      v154);
+      LOBYTE(v87) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Int64(
+                      v151,
+                      -(__int64)v14);
     }
     else
     {
-      LOBYTE(v98) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Uint64(
-                      v166,
-                      v14,
-                      v154);
+      LOBYTE(v87) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Uint64(
+                      v151,
+                      v14);
     }
   }
-  else if ( v161 )
+  else if ( v146 )
   {
-    LOBYTE(v98) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Int(
-                    v166,
-                    -v162,
-                    v154);
+    LOBYTE(v87) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Int(
+                    v151,
+                    -v147);
   }
   else
   {
-    LOBYTE(v98) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Uint(
-                    v166,
-                    v162,
-                    v154);
+    LOBYTE(v87) = tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Uint(
+                    v151,
+                    v147);
   }
-LABEL_285:
-  if ( !(_BYTE)v98 )
+LABEL_293:
+  if ( !(_BYTE)v87 )
   {
     if ( *(_DWORD *)(a1 + 48) )
     {
@@ -1140,8 +1131,8 @@ LABEL_285:
     }
     *(_DWORD *)(a1 + 48) = 16;
 LABEL_147:
-    v98 = v167;
-    goto LABEL_293;
+    v87 = v152;
+    goto LABEL_301;
   }
-  return v98;
+  return v87;
 }

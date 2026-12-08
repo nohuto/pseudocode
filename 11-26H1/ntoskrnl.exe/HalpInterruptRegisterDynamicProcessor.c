@@ -6,15 +6,15 @@
  *     HalpInterruptModel
  */
 
-__int64 __fastcall HalpInterruptRegisterDynamicProcessor(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 HalpInterruptRegisterDynamicProcessor()
 {
-  unsigned int v4; // r8d
-  int v5; // r10d
-  unsigned int v7; // ecx
-  unsigned int v8; // edx
-  unsigned __int64 v9; // rax
+  unsigned int v0; // r8d
+  int v1; // r10d
+  unsigned int v3; // ecx
+  unsigned int v4; // edx
+  unsigned __int64 v5; // rax
 
-  if ( (unsigned int)HalpInterruptModel(a1, a2, (unsigned int)a1, a4) == 1 )
+  if ( (unsigned int)HalpInterruptModel() == 1 )
   {
     if ( !HalpInterruptPhysicalModeOnly
       && !HalpInterruptClusterModeEnabled
@@ -22,23 +22,23 @@ __int64 __fastcall HalpInterruptRegisterDynamicProcessor(__int64 a1, __int64 a2,
     {
       return 3221225496LL;
     }
-    if ( HalpInterruptPackagesStarted <= v4 )
+    if ( HalpInterruptPackagesStarted <= v0 )
     {
-      if ( HalpInterruptPackagesStarted < v4 )
+      if ( HalpInterruptPackagesStarted < v0 )
       {
         return 0LL;
       }
-      v7 = 0;
-      v8 = -(KeGetCurrentPrcb()->LogicalProcessorsPerCore * KeGetCurrentPrcb()->CoresPerPhysicalProcessor);
-      while ( v7 < (unsigned int)HalpInterruptProcessorCount )
+      v3 = 0;
+      v4 = -(KeGetCurrentPrcb()->LogicalProcessorsPerCore * KeGetCurrentPrcb()->CoresPerPhysicalProcessor);
+      while ( v3 < (unsigned int)HalpInterruptProcessorCount )
       {
-        v9 = (unsigned __int64)v7 << 6;
-        if ( *(_BYTE *)(v9 + HalpInterruptProcessorState + 13)
-          && (v8 & *(_DWORD *)(v9 + HalpInterruptProcessorState + 8)) == (v5 & v8) )
+        v5 = (unsigned __int64)v3 << 6;
+        if ( *(_BYTE *)(v5 + HalpInterruptProcessorState + 13)
+          && (v4 & *(_DWORD *)(v5 + HalpInterruptProcessorState + 8)) == (v1 & v4) )
         {
           return 0LL;
         }
-        ++v7;
+        ++v3;
       }
     }
   }

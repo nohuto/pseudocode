@@ -32,22 +32,21 @@ __int64 __fastcall MiInitializeDriverPtes(__int64 a1)
   _QWORD *i; // rax
   __int64 v16; // rdx
   ULONG_PTR v17; // r9
-  __int64 v18; // r8
-  _QWORD **v19; // rax
+  _QWORD **v18; // rax
+  _QWORD *v19; // rcx
   _QWORD *v20; // rcx
-  _QWORD *v21; // rcx
   _QWORD *k; // rbx
   _QWORD *m; // rbx
-  _QWORD **v25; // rax
-  void *v26; // rdi
+  _QWORD **v24; // rax
+  void *v25; // rdi
+  _QWORD *v26; // rcx
   _QWORD *v27; // rcx
-  _QWORD *v28; // rcx
-  _QWORD *v29; // [rsp+40h] [rbp+8h] BYREF
+  _QWORD *v28; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = 0LL;
   v2 = (__int64 *)(a1 + 16);
   v3 = *(__int64 **)(a1 + 16);
-  v29 = 0LL;
+  v28 = 0LL;
   while ( v3 != v2 )
   {
     v4 = (PVOID)v3[6];
@@ -66,7 +65,7 @@ __int64 __fastcall MiInitializeDriverPtes(__int64 a1)
     {
       return 0LL;
     }
-    v8 = v29;
+    v8 = v28;
     v9 = 0;
     Pool[3] = v3;
     v10 = v3[6];
@@ -98,10 +97,10 @@ LABEL_14:
     }
     v9 = 1;
 LABEL_16:
-    RtlAvlInsertNodeEx((unsigned __int64 *)&v29, (unsigned __int64)v8, v9, v7);
+    RtlAvlInsertNodeEx((unsigned __int64 *)&v28, (unsigned __int64)v8, v9, v7);
 LABEL_17:
     v3 = (__int64 *)*v3;
-    v1 = v29;
+    v1 = v28;
   }
   j = 0LL;
   for ( i = v1; i; i = (_QWORD *)*i )
@@ -112,27 +111,29 @@ LABEL_17:
   {
     v16 = j[3];
     v17 = *(unsigned int *)(v16 + 64);
-    v18 = (((*(_QWORD *)(v16 + 48) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) << 25 >> 16;
     if ( ((*(_QWORD *)(v16 + 48) >> 9) & 0xFFF8) << 9 )
     {
-      KeBugCheckEx(0x1Au, 0x1019uLL, v18, v17, 0LL);
+      KeBugCheckEx(
+        0x1Au,
+        0x1019uLL,
+        (((*(_QWORD *)(v16 + 48) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) << 25 >> 16,
+        v17,
+        0LL);
     }
     if ( !(unsigned int)MiReserveBootDriverPtes(
                           ((*(_QWORD *)(v16 + 48) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL,
-                          (unsigned int)(v17 + 4095) >> 12,
-                          v18,
-                          v17) )
+                          (unsigned int)(v17 + 4095) >> 12) )
     {
       return 0LL;
     }
-    v19 = (_QWORD **)j[1];
-    v20 = j;
-    if ( v19 )
+    v18 = (_QWORD **)j[1];
+    v19 = j;
+    if ( v18 )
     {
-      v21 = *v19;
-      for ( j = (_QWORD *)j[1]; v21; v21 = (_QWORD *)*v21 )
+      v20 = *v18;
+      for ( j = (_QWORD *)j[1]; v20; v20 = (_QWORD *)*v20 )
       {
-        j = v21;
+        j = v20;
       }
     }
     else
@@ -140,11 +141,11 @@ LABEL_17:
       while ( 1 )
       {
         j = (_QWORD *)(j[2] & 0xFFFFFFFFFFFFFFFCuLL);
-        if ( !j || (_QWORD *)*j == v20 )
+        if ( !j || (_QWORD *)*j == v19 )
         {
           break;
         }
-        v20 = j;
+        v19 = j;
       }
     }
   }
@@ -168,15 +169,15 @@ LABEL_17:
   }
   while ( m )
   {
-    v25 = (_QWORD **)m[1];
+    v24 = (_QWORD **)m[1];
+    v25 = m;
     v26 = m;
-    v27 = m;
-    if ( v25 )
+    if ( v24 )
     {
-      v28 = *v25;
-      for ( m = (_QWORD *)m[1]; v28; v28 = (_QWORD *)*v28 )
+      v27 = *v24;
+      for ( m = (_QWORD *)m[1]; v27; v27 = (_QWORD *)*v27 )
       {
-        m = v28;
+        m = v27;
       }
     }
     else
@@ -184,15 +185,15 @@ LABEL_17:
       while ( 1 )
       {
         m = (_QWORD *)(m[2] & 0xFFFFFFFFFFFFFFFCuLL);
-        if ( !m || (_QWORD *)*m == v27 )
+        if ( !m || (_QWORD *)*m == v26 )
         {
           break;
         }
-        v27 = m;
+        v26 = m;
       }
     }
-    RtlAvlRemoveNode((unsigned __int64 *)&v29, (__int64)v26);
-    ExFreePoolWithTag(v26, 0);
+    RtlAvlRemoveNode((unsigned __int64 *)&v28, (__int64)v25);
+    ExFreePoolWithTag(v25, 0);
   }
   return 1LL;
 }

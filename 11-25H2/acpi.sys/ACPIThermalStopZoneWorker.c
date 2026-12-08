@@ -84,7 +84,7 @@ LONG __fastcall ACPIThermalStopZoneWorker(__int64 a1)
     *(_QWORD *)(v11 + 8) = v12;
     KeReleaseSpinLock(&AcpiThermalConstraintLock, v10);
   }
-  ACPIUnregisterForDeviceNotifications(*(_QWORD *)(a1 + 768), (__int64)ACPIThermalEvent);
+  ACPIUnregisterForDeviceNotifications(*(_QWORD *)(a1 + 768));
   if ( *(_QWORD *)(a1 + 224) )
   {
     IoWMIRegistrationControl(*(PDEVICE_OBJECT *)(a1 + 768), 2u);

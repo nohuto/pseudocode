@@ -48,7 +48,7 @@ __int64 __fastcall UdpSetDestinationEndpoint(PKSPIN_LOCK SpinLock, SOCKADDR *a, 
   int v23; // r9d
   int v24; // ebx
   int v25; // eax
-  __int64 (*v26)(__int64, ...); // rax
+  __int64 (__fastcall *v26)(__int64); // rax
   int PathInformation; // eax
   int v28; // ecx
   __int64 v29; // rdx
@@ -289,7 +289,7 @@ LABEL_31:
     v63 = 0LL;
     v61 = 0LL;
     v62 = v69;
-    v26 = *(__int64 (**)(__int64, ...))(*(_QWORD *)(v7 + 48) + 80LL);
+    v26 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(v7 + 48) + 80LL);
     if ( v26 == IpNlpQueryPathInformation )
     {
       PathInformation = IpNlpQueryPathInformation((__int64)&v60);

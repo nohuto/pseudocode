@@ -49,7 +49,7 @@ LABEL_23:
       return v3;
     case 5u:
     case 6u:
-      v9 = KeAbPreAcquire((__int64)&stru_140F06C08, 0LL, 0LL);
+      v9 = KeAbPreAcquire((__int64)&stru_140F06C08, 0LL);
       v7 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140F06C08, 0LL);
       v10 = v9;
       if ( v7 )
@@ -73,7 +73,7 @@ LABEL_23:
       *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
       memset_0(&PortAttributes, 0, sizeof(PortAttributes));
       PortAttributes.MaxMessageLength = 64LL;
-      v6 = KeAbPreAcquire((__int64)&stru_140F06C08, 0LL, 0LL);
+      v6 = KeAbPreAcquire((__int64)&stru_140F06C08, 0LL);
       v7 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140F06C08, 0LL);
       v8 = v6;
       if ( v7 )

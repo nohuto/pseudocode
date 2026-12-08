@@ -42,13 +42,10 @@ __int64 __fastcall RaidAdapterStartMiniport(unsigned __int64 a1, _DWORD *a2, __i
   KIRQL v12; // si
   int v13; // edi
   unsigned __int8 (__fastcall *v14)(__int64); // rax
-  __int64 v15; // rdx
+  PVOID *v15; // rdi
   __int64 v16; // rcx
-  __int64 v17; // r8
-  PVOID *v18; // rdi
-  __int64 v19; // rcx
-  int v20; // [rsp+20h] [rbp-58h]
-  int v21; // [rsp+28h] [rbp-50h]
+  int v17; // [rsp+20h] [rbp-58h]
+  int v18; // [rsp+28h] [rbp-50h]
 
   if ( !a2 )
   {
@@ -144,9 +141,9 @@ LABEL_24:
           RaidInitializePerfOptsPassive(a1);
           if ( (unsigned int)RaidIsAdapterControlSupported(*(_QWORD *)v5, 23) )
           {
-            RaCallMiniportAdapterControl((__int64)v5, 23LL, 0LL);
+            RaCallMiniportAdapterControl((__int64)v5);
           }
-          if ( (unsigned int)Feature_Servicing_UniqueTagging__private_IsEnabledDeviceUsage(v16, v15, v17)
+          if ( (unsigned int)Feature_Servicing_UniqueTagging__private_IsEnabledDeviceUsage()
             && *(char *)(a1 + 110) >= 0
             && (*(_DWORD *)(a1 + 564) & 0x80u) != 0
             && (*(_DWORD *)(*(_QWORD *)(a1 + 568) + 188LL) & 2) != 0 )
@@ -155,24 +152,24 @@ LABEL_24:
           }
           if ( (*(_DWORD *)(*(_QWORD *)(a1 + 568) + 184LL) & 0x4000) != 0 )
           {
-            v18 = (PVOID *)(a1 + 5912);
-            if ( *(char *)(a1 + 110) >= 0 || !*v18 )
+            v15 = (PVOID *)(a1 + 5912);
+            if ( *(char *)(a1 + 110) >= 0 || !*v15 )
             {
-              *v18 = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x1000uLL, 0x49436152u, *(void **)(a1 + 8));
+              *v15 = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x1000uLL, 0x49436152u, *(void **)(a1 + 8));
             }
-            if ( *v18 && (int)StorGetNVMeIdentifyInfo(a1, 0LL, 0, 1, v20, v21, 0, *v18) < 0 && *v18 )
+            if ( *v15 && (int)StorGetNVMeIdentifyInfo(a1, 0LL, 0, 1, v17, v18, 0, *v15) < 0 && *v15 )
             {
-              ExFreePoolWithTag(*v18, 'ICaR');
-              *v18 = 0LL;
+              ExFreePoolWithTag(*v15, 'ICaR');
+              *v15 = 0LL;
             }
             if ( MFNDEnabled )
             {
               if ( (int)StorGetMFNDCapabilities(a1, 0) >= 0 )
               {
-                v19 = *(_QWORD *)(a1 + 5968);
-                if ( v19 )
+                v16 = *(_QWORD *)(a1 + 5968);
+                if ( v16 )
                 {
-                  if ( StorValidateMFNDCapabilities(v19) )
+                  if ( StorValidateMFNDCapabilities(v16) )
                   {
                     *(_BYTE *)(a1 + 111) |= 1u;
                     if ( (int)StorQueryAndUpdateCachedMFNDOperationInfo(a1) >= 0 )

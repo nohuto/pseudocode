@@ -34,99 +34,97 @@
 
 _QWORD *__fastcall xxxMNCloseHierarchy(__int64 a1, __int64 a2)
 {
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // rdx
-  __int64 *v6; // rbx
-  struct tagTHREADINFO *v7; // rax
-  __int64 v8; // rdx
+  __int64 v3; // rdx
+  __int64 *v4; // rbx
+  struct tagTHREADINFO *v5; // rax
+  __int64 v6; // rdx
+  __int64 v7; // rdx
+  struct tagMENUWND *v8; // rax
   __int64 v9; // rdx
-  struct tagMENUWND *v10; // rax
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // rax
-  struct tagWND *v14; // rsi
-  int v15; // ebx
+  __int64 v10; // rcx
+  __int64 v11; // rax
+  struct tagWND *v12; // rsi
+  int v13; // ebx
+  __int64 v14; // rdx
+  __int64 v15; // rdx
   __int64 v16; // rdx
   __int64 v17; // rdx
-  __int64 v18; // rdx
-  __int64 v19; // rdx
-  __int64 v21[2]; // [rsp+38h] [rbp-9h] BYREF
-  ULONG_PTR v22[2]; // [rsp+48h] [rbp+7h] BYREF
+  __int64 v19[2]; // [rsp+38h] [rbp-9h] BYREF
+  ULONG_PTR v20[2]; // [rsp+48h] [rbp+7h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+58h] [rbp+17h] BYREF
-  ULONG_PTR v24[2]; // [rsp+68h] [rbp+27h] BYREF
-  __int64 *v25[4]; // [rsp+78h] [rbp+37h] BYREF
+  ULONG_PTR v22[2]; // [rsp+68h] [rbp+27h] BYREF
+  __int64 *v23[4]; // [rsp+78h] [rbp+37h] BYREF
 
-  SmartObjStackRefBase<tagPOPUPMENU>::Init(v21, a1);
-  MNAnimate(a2, 0LL, v3, v4);
-  if ( (**(_DWORD **)v21[0] & 0x20) != 0 )
+  SmartObjStackRefBase<tagPOPUPMENU>::Init(v19, a1);
+  MNAnimate(a2, 0LL);
+  if ( (**(_DWORD **)v19[0] & 0x20) != 0 )
   {
-    if ( (**(_DWORD **)v21[0] & 0x4000) != 0 )
+    if ( (**(_DWORD **)v19[0] & 0x4000) != 0 )
     {
-      FindTimer(*(_QWORD *)(*(_QWORD *)v21[0] + 16LL), 0xFFFFLL, 0LL, 1LL, 0LL);
-      **(_DWORD **)v21[0] &= ~0x4000u;
+      FindTimer(*(_QWORD *)(*(_QWORD *)v19[0] + 16LL), 0xFFFFLL, 0, 1, 0LL);
+      **(_DWORD **)v19[0] &= ~0x4000u;
     }
-    v6 = *(__int64 **)(*(_QWORD *)v21[0] + 24LL);
-    if ( v6 )
+    v4 = *(__int64 **)(*(_QWORD *)v19[0] + 24LL);
+    if ( v4 )
     {
-      v7 = PtiCurrent();
-      Win32HM_LockIntoThread<0>((__int64)v7, (__int64)v6, v22);
-      xxxSendMessage(v6, 484LL, 0LL, 0LL);
-      if ( (*(_DWORD *)(a2 + 8) & 0x104) == 0x104 && (**(_DWORD **)v21[0] & 1) == 0 )
+      v5 = PtiCurrent();
+      Win32HM_LockIntoThread<0>((__int64)v5, (__int64)v4, v20);
+      xxxSendMessage(v4, 484LL, 0LL, 0LL);
+      if ( (*(_DWORD *)(a2 + 8) & 0x104) == 0x104 && (**(_DWORD **)v19[0] & 1) == 0 )
       {
         Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(
           BugCheckParameter3,
-          *(_QWORD *)(*(_QWORD *)v21[0] + 16LL));
-        xxxActivateWindowWithOptions(*(_QWORD *)(*(_QWORD *)v21[0] + 16LL), 0LL, 0LL, 1LL, 0);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v8);
+          *(_QWORD *)(*(_QWORD *)v19[0] + 16LL));
+        xxxActivateWindowWithOptions(*(_QWORD *)(*(_QWORD *)v19[0] + 16LL), 0LL, 0LL, 1LL, 0);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v6);
       }
-      xxxWindowEvent(7u, v6, 0xFFFFFFFC, 0, 0);
-      if ( Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(v22, v9) )
+      xxxWindowEvent(7u, v4, -4, 0, 0);
+      if ( Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(v20, v7) )
       {
-        if ( !(unsigned int)xxxDestroyWindow((struct tagWND *)v6) )
+        if ( !(unsigned int)xxxDestroyWindow((struct tagWND *)v4) )
         {
-          v10 = (struct tagMENUWND *)safe_cast_fnid_to_PMENUWND((__int64)v6);
-          if ( v10 )
+          v8 = (struct tagMENUWND *)safe_cast_fnid_to_PMENUWND((__int64)v4);
+          if ( v8 )
           {
-            xxxMNDestroyHandler(v10);
+            xxxMNDestroyHandler(v8);
           }
         }
       }
-      HMAssignmentUnlock(*(_QWORD *)v21[0] + 24LL);
-      **(_DWORD **)v21[0] &= ~0x20u;
-      Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(v22, v11);
+      HMAssignmentUnlock(*(_QWORD *)v19[0] + 24LL);
+      **(_DWORD **)v19[0] &= ~0x20u;
+      Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(v20, v9);
     }
-    v12 = *(_QWORD *)v21[0];
-    if ( (**(_DWORD **)v21[0] & 1) != 0 )
+    v10 = *(_QWORD *)v19[0];
+    if ( (**(_DWORD **)v19[0] & 1) != 0 )
     {
-      HMAssignmentUnlock(v12 + 56);
+      HMAssignmentUnlock(v10 + 56);
     }
     else
     {
-      v22[1] = *(_QWORD *)(v12 + 16);
-      v22[0] = *(_QWORD *)(*(_QWORD *)v21[0] + 64LL) + 56LL;
-      HMAssignmentLock((__int64)v22, 0LL);
+      v20[1] = *(_QWORD *)(v10 + 16);
+      v20[0] = *(_QWORD *)(*(_QWORD *)v19[0] + 64LL) + 56LL;
+      HMAssignmentLock((__int64)v20, 0LL);
     }
-    if ( (*(_DWORD *)(a2 + 8) & 4) != 0 && *(_DWORD *)(*(_QWORD *)v21[0] + 80LL) != -1 )
+    if ( (*(_DWORD *)(a2 + 8) & 4) != 0 && *(_DWORD *)(*(_QWORD *)v19[0] + 80LL) != -1 )
     {
-      v13 = *(_QWORD *)(*(_QWORD *)v21[0] + 64LL);
-      v14 = *(struct tagWND **)(v13 + 8);
-      if ( v14 )
+      v11 = *(_QWORD *)(*(_QWORD *)v19[0] + 64LL);
+      v12 = *(struct tagWND **)(v11 + 8);
+      if ( v12 )
       {
-        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v24, *(_QWORD *)(v13 + 8));
-        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v22, *(_QWORD *)(*(_QWORD *)v21[0] + 16LL));
+        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v22, *(_QWORD *)(v11 + 8));
+        Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v20, *(_QWORD *)(*(_QWORD *)v19[0] + 16LL));
         Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(
           BugCheckParameter3,
-          *(_QWORD *)(*(_QWORD *)v21[0] + 40LL));
-        v15 = *(_DWORD *)(*(_QWORD *)v21[0] + 80LL);
-        SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v25, *(_QWORD *)(*(_QWORD *)v21[0] + 40LL));
-        xxxSendMenuSelect(v14, *(struct tagWND **)(*(_QWORD *)v21[0] + 16LL), v25, v15, a2);
-        SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v25, v16);
-        Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v17);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v22, v18);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v24, v19);
+          *(_QWORD *)(*(_QWORD *)v19[0] + 40LL));
+        v13 = *(_DWORD *)(*(_QWORD *)v19[0] + 80LL);
+        SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v23, *(_QWORD *)(*(_QWORD *)v19[0] + 40LL));
+        xxxSendMenuSelect(v12, *(struct tagWND **)(*(_QWORD *)v19[0] + 16LL), v23, v13, a2);
+        SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v23, v14);
+        Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v15);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v20, v16);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v22, v17);
       }
     }
   }
-  return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v21, v5);
+  return SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v19, v3);
 }

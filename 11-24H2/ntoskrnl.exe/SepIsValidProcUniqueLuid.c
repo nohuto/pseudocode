@@ -25,7 +25,7 @@ __int64 __fastcall SepIsValidProcUniqueLuid(struct _LIST_ENTRY **a1)
   v3 = -1073741275;
   --CurrentThread->KernelApcDisable;
   v4 = (signed __int64 *)SeLuidToIndexMapping;
-  v5 = KeAbPreAcquire(SeLuidToIndexMapping, 0LL, 0LL);
+  v5 = KeAbPreAcquire(SeLuidToIndexMapping, 0LL);
   if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v4, 0, v5, (__int64)v4);

@@ -33,22 +33,17 @@ void __fastcall IopDeleteFile(ULONG_PTR BugCheckParameter1)
   struct _DEVICE_OBJECT *v5; // r15
   IRP *IrpMustSucceed; // rdi
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // rbp
-  __int64 v11; // r8
-  __int64 v12; // r9
-  ULONG_PTR v13; // rcx
-  char v14; // r14
-  __int64 v15; // r9
-  ULONG_PTR v16; // rcx
-  __int128 v17; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v8; // rbp
+  ULONG_PTR v9; // rcx
+  char v10; // r14
+  ULONG_PTR v11; // rcx
+  __int128 v12; // [rsp+30h] [rbp-48h] BYREF
   _KEVENT Event; // [rsp+40h] [rbp-38h] BYREF
 
   v2 = *(struct _DEVICE_OBJECT **)(BugCheckParameter1 + 8);
   v3 = 0LL;
   memset(&Event, 0, sizeof(Event));
-  v17 = 0LL;
+  v12 = 0LL;
   if ( v2 )
   {
     if ( (*(_DWORD *)(BugCheckParameter1 + 80) & 0x800) != 0 )
@@ -73,35 +68,35 @@ void __fastcall IopDeleteFile(ULONG_PTR BugCheckParameter1)
     CurrentStackLocation = IrpMustSucceed->Tail.Overlay.CurrentStackLocation;
     CurrentStackLocation[-1].MajorFunction = 2;
     CurrentStackLocation[-1].FileObject = (PFILE_OBJECT)BugCheckParameter1;
-    IrpMustSucceed->UserIosb = (PIO_STATUS_BLOCK)&v17;
+    IrpMustSucceed->UserIosb = (PIO_STATUS_BLOCK)&v12;
     IrpMustSucceed->UserEvent = &Event;
     IrpMustSucceed->Tail.Overlay.OriginalFileObject = (PFILE_OBJECT)BugCheckParameter1;
     IrpMustSucceed->Tail.Overlay.Thread = KeGetCurrentThread();
     IrpMustSucceed->AssociatedIrp.MasterIrp = 0LL;
     IrpMustSucceed->Flags = 1028;
     IopQueueThreadIrp((__int64)IrpMustSucceed);
-    v10 = *(_QWORD *)(BugCheckParameter1 + 16);
-    if ( v10 )
+    v8 = *(_QWORD *)(BugCheckParameter1 + 16);
+    if ( v8 )
     {
       if ( (*(_DWORD *)(BugCheckParameter1 + 80) & 0x800) == 0 )
       {
-        IopDecrementVpbRefCount(*(_QWORD *)(BugCheckParameter1 + 16), 1, v8, v9);
-        v3 = *(_QWORD *)(v10 + 8);
+        IopDecrementVpbRefCount(*(_QWORD *)(BugCheckParameter1 + 16), 1);
+        v3 = *(_QWORD *)(v8 + 8);
         if ( v3 )
         {
-          IopIncrementDeviceObjectRefCount(*(_QWORD *)(v10 + 8), 1, v11, v12);
+          IopIncrementDeviceObjectRefCount(*(_QWORD *)(v8 + 8), 1);
         }
       }
     }
-    v13 = *(_QWORD *)(BugCheckParameter1 + 8);
-    if ( (*(_DWORD *)(v13 + 48) & 0x400) != 0 )
+    v9 = *(_QWORD *)(BugCheckParameter1 + 8);
+    if ( (*(_DWORD *)(v9 + 48) & 0x400) != 0 )
     {
-      IopDecrementDeviceObjectRefCount(v13, 1);
-      v14 = 1;
+      IopDecrementDeviceObjectRefCount(v9, 1);
+      v10 = 1;
     }
     else
     {
-      v14 = 0;
+      v10 = 0;
     }
     if ( IofCallDriver(v5, IrpMustSucceed) == STATUS_PENDING )
     {
@@ -114,31 +109,30 @@ void __fastcall IopDeleteFile(ULONG_PTR BugCheckParameter1)
     {
       ExFreePoolWithTag(*(PVOID *)(BugCheckParameter1 + 96), 0);
     }
-    v16 = *(_QWORD *)(BugCheckParameter1 + 176);
-    if ( v16 )
+    v11 = *(_QWORD *)(BugCheckParameter1 + 176);
+    if ( v11 )
     {
-      if ( *(_QWORD *)(v16 + 16) )
+      if ( *(_QWORD *)(v11 + 16) )
       {
-        KeBugCheckEx(0x18u, BugCheckParameter1, v16, 0x80uLL, *(_QWORD *)(v16 + 16));
+        KeBugCheckEx(0x18u, BugCheckParameter1, v11, 0x80uLL, *(_QWORD *)(v11 + 16));
       }
-      ObfDereferenceObject(*(PVOID *)v16);
+      ObfDereferenceObject(*(PVOID *)v11);
       ExFreePoolWithTag(*(PVOID *)(BugCheckParameter1 + 176), 0);
     }
     if ( *(_QWORD *)(BugCheckParameter1 + 208) )
     {
       FsRtlPTeardownPerFileObjectContexts(BugCheckParameter1);
     }
-    if ( !v14 )
+    if ( !v10 )
     {
       IopDecrementDeviceObjectRef(
         *(_QWORD *)(BugCheckParameter1 + 8),
         0,
-        (unsigned __int8)~*(_BYTE *)(BugCheckParameter1 - 21) >> 7,
-        v15);
+        (unsigned __int8)~*(_BYTE *)(BugCheckParameter1 - 21) >> 7);
     }
-    if ( v3 && v10 )
+    if ( v3 && v8 )
     {
-      IopDecrementDeviceObjectRef(v3, 0, (unsigned __int8)~*(_BYTE *)(BugCheckParameter1 - 21) >> 7, v15);
+      IopDecrementDeviceObjectRef(v3, 0, (unsigned __int8)~*(_BYTE *)(BugCheckParameter1 - 21) >> 7);
     }
   }
   if ( *(_QWORD *)(BugCheckParameter1 + 208) )

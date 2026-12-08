@@ -47,35 +47,32 @@ __int64 __fastcall NvmeProcessIoIrp(__int64 a1, _IRP *a2)
   unsigned int v28; // r13d
   unsigned int v29; // edx
   char v30; // al
-  __int64 v31; // r9
-  unsigned int v32; // edx
-  unsigned int v33; // eax
+  unsigned int v31; // eax
   _SLIST_ENTRY *NVMeSGLBufferContext; // rax
-  __int64 v35; // r13
-  char v36; // al
+  __int64 v33; // r13
+  char v34; // al
   _IO_SECURITY_CONTEXT *SecurityContext; // rax
-  __int64 v38; // rdi
-  char v39; // r12
+  __int64 v36; // rdi
+  char v37; // r12
   _MDL *MdlAddress; // rbx
   void *NVMePrpListBufferEntry; // r9
-  __int64 v42; // r8
-  __int64 v43; // r10
-  __int64 v44; // r8
-  unsigned int v45; // eax
-  __int64 v46; // rax
-  __int64 v47; // rbx
-  __int64 v48; // rcx
-  __int64 v50; // [rsp+28h] [rbp-80h]
-  int v51; // [rsp+38h] [rbp-70h]
-  int v52; // [rsp+48h] [rbp-60h]
-  unsigned int v53; // [rsp+B0h] [rbp+8h]
-  KIRQL v54; // [rsp+B0h] [rbp+8h]
-  _IO_STACK_LOCATION *v55; // [rsp+B8h] [rbp+10h]
-  __int64 v56; // [rsp+B8h] [rbp+10h]
-  __int64 v57; // [rsp+C0h] [rbp+18h]
+  __int64 v40; // r10
+  __int64 v41; // r8
+  unsigned int v42; // eax
+  __int64 v43; // rax
+  __int64 v44; // rbx
+  __int64 v45; // rcx
+  __int64 v47; // [rsp+28h] [rbp-80h]
+  int v48; // [rsp+38h] [rbp-70h]
+  int v49; // [rsp+48h] [rbp-60h]
+  unsigned int v50; // [rsp+B0h] [rbp+8h]
+  KIRQL v51; // [rsp+B0h] [rbp+8h]
+  _IO_STACK_LOCATION *v52; // [rsp+B8h] [rbp+10h]
+  __int64 v53; // [rsp+B8h] [rbp+10h]
+  __int64 v54; // [rsp+C0h] [rbp+18h]
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v55 = CurrentStackLocation;
+  v52 = CurrentStackLocation;
   v5 = 0;
   v6 = 259;
   CurrentProcessorNumber = KeGetCurrentProcessorNumberEx(0LL);
@@ -164,7 +161,7 @@ LABEL_29:
     NvmeNamespaceProcessIoForDeviceIdle(a1, a2, CurrentProcessorNumber);
     return v6;
   }
-  CurrentStackLocation = v55;
+  CurrentStackLocation = v52;
 LABEL_32:
   if ( v5 )
   {
@@ -197,7 +194,7 @@ LABEL_32:
     {
       v25 = *(_QWORD *)(a1 + 432);
       v26 = (unsigned int)Length / (unsigned int)v23;
-      v53 = (unsigned int)Length / (unsigned int)v23;
+      v50 = (unsigned int)Length / (unsigned int)v23;
       if ( v24 < v25 && v25 - v24 >= (unsigned int)Length / (unsigned int)v23 )
       {
         v27 = *(_QWORD *)(a1 + 16);
@@ -211,68 +208,68 @@ LABEL_49:
             if ( (*(_QWORD *)(v27 + 136) & 0x100000000LL) == 0 )
             {
               NVMeSGLBufferContext = GetNVMeSGLBufferContext(*(_QWORD *)(a1 + 16), CurrentProcessorNumber);
-              v35 = (__int64)NVMeSGLBufferContext;
+              v33 = (__int64)NVMeSGLBufferContext;
               if ( !NVMeSGLBufferContext )
               {
                 v6 = -1073741670;
                 goto LABEL_74;
               }
               *((_QWORD *)&NVMeSGLBufferContext[2].Next + 1) = a2;
-              v36 = *((_BYTE *)&NVMeSGLBufferContext[7].Next + 14) & 0xFE;
-              *(_QWORD *)(v35 + 96) = QuadPart;
-              *(_QWORD *)(v35 + 104) = v24;
-              *(_BYTE *)(v35 + 126) = v22 | v36;
-              *(_DWORD *)(v35 + 112) = v53;
-              *(_QWORD *)(v35 + 64) = 0LL;
-              *(_QWORD *)(v35 + 72) = 0LL;
-              *(_QWORD *)(v35 + 32) = a1;
-              *(_DWORD *)(v35 + 116) = Length;
-              *(_QWORD *)(v35 + 56) = v55->Parameters.Read.ByteOffset.QuadPart;
-              SecurityContext = v55->Parameters.Create.SecurityContext;
-              v55->Parameters.Read.ByteOffset.QuadPart = v35;
-              *(_QWORD *)(v35 + 48) = SecurityContext;
-              *(_QWORD *)(v35 + 80) = (char *)a2->MdlAddress->StartVa + a2->MdlAddress->ByteOffset;
-              v55->Parameters.WMI.ProviderId = 0xFEDCBA9000000000uLL;
-              v38 = *(_QWORD *)(v35 + 16);
-              v57 = *(_QWORD *)(v35 + 80);
-              v56 = *(_QWORD *)(a1 + 16);
-              v52 = *(unsigned __int16 *)(v35 + 124);
-              v39 = v22 ^ 1;
+              v34 = *((_BYTE *)&NVMeSGLBufferContext[7].Next + 14) & 0xFE;
+              *(_QWORD *)(v33 + 96) = QuadPart;
+              *(_QWORD *)(v33 + 104) = v24;
+              *(_BYTE *)(v33 + 126) = v22 | v34;
+              *(_DWORD *)(v33 + 112) = v50;
+              *(_QWORD *)(v33 + 64) = 0LL;
+              *(_QWORD *)(v33 + 72) = 0LL;
+              *(_QWORD *)(v33 + 32) = a1;
+              *(_DWORD *)(v33 + 116) = Length;
+              *(_QWORD *)(v33 + 56) = v52->Parameters.Read.ByteOffset.QuadPart;
+              SecurityContext = v52->Parameters.Create.SecurityContext;
+              v52->Parameters.Read.ByteOffset.QuadPart = v33;
+              *(_QWORD *)(v33 + 48) = SecurityContext;
+              *(_QWORD *)(v33 + 80) = (char *)a2->MdlAddress->StartVa + a2->MdlAddress->ByteOffset;
+              v52->Parameters.WMI.ProviderId = 0xFEDCBA9000000000uLL;
+              v36 = *(_QWORD *)(v33 + 16);
+              v54 = *(_QWORD *)(v33 + 80);
+              v53 = *(_QWORD *)(a1 + 16);
+              v49 = *(unsigned __int16 *)(v33 + 124);
+              v37 = v22 ^ 1;
               MdlAddress = a2->MdlAddress;
-              v54 = KfRaiseIrql(2u);
-              v6 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, __int64, _DWORD, __int64 (__fastcall *)(), __int64, char, __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v56 + 128) + 1144LL) + 8LL) + 112LL))(
-                     *(_QWORD *)(*(_QWORD *)(v56 + 128) + 1144LL),
-                     *(_QWORD *)(*(_QWORD *)(v56 + 128) + 8LL),
+              v51 = KfRaiseIrql(2u);
+              v6 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, __int64, _DWORD, __int64 (__fastcall *)(), __int64, char, __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL) + 8LL) + 112LL))(
+                     *(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL),
+                     *(_QWORD *)(*(_QWORD *)(v53 + 128) + 8LL),
                      MdlAddress,
-                     v57,
+                     v54,
                      Length,
                      NvmeContinueScatterGatherProcessIO,
-                     v35,
-                     v39,
-                     v38,
-                     v52);
+                     v33,
+                     v37,
+                     v36,
+                     v49);
               if ( v6 == -1073741789 )
               {
-                LOBYTE(v51) = v39;
-                v6 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v56 + 128) + 1144LL) + 8LL) + 88LL))(
-                       *(_QWORD *)(*(_QWORD *)(v56 + 128) + 1144LL),
-                       *(_QWORD *)(*(_QWORD *)(v56 + 128) + 8LL),
+                LOBYTE(v48) = v37;
+                v6 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _MDL *, __int64, _DWORD, __int64 (__fastcall *)(), __int64, int))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL) + 8LL) + 88LL))(
+                       *(_QWORD *)(*(_QWORD *)(v53 + 128) + 1144LL),
+                       *(_QWORD *)(*(_QWORD *)(v53 + 128) + 8LL),
                        MdlAddress,
-                       v57,
+                       v54,
                        Length,
                        NvmeContinueScatterGatherProcessIO,
-                       v35,
-                       v51);
+                       v33,
+                       v48);
               }
-              if ( v54 < 2u )
+              if ( v51 < 2u )
               {
-                KeLowerIrql(v54);
+                KeLowerIrql(v51);
               }
               if ( (v6 & 0x80000000) == 0 )
               {
                 return 259;
               }
-              FreeNVMeSGLBufferContext(*(_QWORD *)(a1 + 16), v35, 1);
+              FreeNVMeSGLBufferContext(*(_QWORD *)(a1 + 16), v33, 1);
 LABEL_70:
               if ( v6 != -2147483631 )
               {
@@ -287,41 +284,37 @@ LABEL_70:
             NVMePrpListBufferEntry = 0LL;
             if ( ((Length + ((LODWORD(a2->MdlAddress->StartVa) + a2->MdlAddress->ByteOffset) & 0xFFF) + 4095LL) & 0xFFFFFFFFFFFFF000uLL) > 0x2000 )
             {
-              NVMePrpListBufferEntry = GetNVMePrpListBufferEntry(*(_QWORD *)(a1 + 16), CurrentProcessorNumber, v23, 0LL);
+              NVMePrpListBufferEntry = GetNVMePrpListBufferEntry(*(_QWORD *)(a1 + 16), CurrentProcessorNumber);
               if ( !NVMePrpListBufferEntry )
               {
-                NVMePrpListBufferEntry = AllocateNewNVMePrpListBufferEntry(
-                                           *(_QWORD *)(a1 + 16),
-                                           CurrentProcessorNumber,
-                                           v42,
-                                           0LL);
+                NVMePrpListBufferEntry = AllocateNewNVMePrpListBufferEntry(*(_QWORD *)(a1 + 16), CurrentProcessorNumber);
                 if ( !NVMePrpListBufferEntry )
                 {
                   NvmeNamespaceQueueIo(a1, a2, CurrentProcessorNumber);
                   return 259;
                 }
               }
-              v26 = v53;
+              v26 = v50;
             }
-            v43 = *(_QWORD *)(a1 + 16);
-            if ( (*(_BYTE *)(v43 + 136) & 2) != 0 )
+            v40 = *(_QWORD *)(a1 + 16);
+            if ( (*(_BYTE *)(v40 + 136) & 2) != 0 )
             {
-              v44 = *(_QWORD *)(v43 + 728) + 192 * CurrentProcessorNumber;
+              v41 = *(_QWORD *)(v40 + 728) + 192 * CurrentProcessorNumber;
             }
             else
             {
-              v44 = 192LL * *(unsigned __int16 *)(*(_QWORD *)(v43 + 872) + 2 * CurrentProcessorNumber)
-                  + *(_QWORD *)(v43 + 728)
+              v41 = 192LL * *(unsigned __int16 *)(*(_QWORD *)(v40 + 872) + 2 * CurrentProcessorNumber)
+                  + *(_QWORD *)(v40 + 728)
                   - 192LL;
             }
-            LOBYTE(v50) = 0;
-            v45 = NvmeSubmitIoToSQ(
+            LOBYTE(v47) = 0;
+            v42 = NvmeSubmitIoToSQ(
                     a1,
                     a2,
-                    v44,
+                    v41,
                     (__int64)NVMePrpListBufferEntry,
                     CurrentProcessorNumber,
-                    v50,
+                    v47,
                     Length,
                     QuadPart,
                     v24,
@@ -329,32 +322,26 @@ LABEL_70:
                     v22,
                     0LL);
 LABEL_69:
-            v6 = v45;
+            v6 = v42;
             goto LABEL_70;
           }
           if ( (unsigned int)Length <= v29 )
           {
             v30 = *(_BYTE *)(a1 + 427);
-            v31 = v29;
-            if ( v30 )
+            v31 = v30
+                ? (Length >> v30)
+                + ((((unsigned int)QuadPart & (v29 - 1)) + ((unsigned int)Length & (v29 - 1))
+                                                         + (unsigned __int64)v29
+                                                         - 1) >> v30)
+                : (unsigned int)(Length / v29) + (unsigned int)((Length % v29 + v29 + QuadPart % v29 - 1) / v29);
+            if ( v31 <= 1 )
             {
-              v32 = v29 - 1;
-              v23 = (unsigned int)Length & v32;
-              v33 = (Length >> v30) + ((((unsigned int)QuadPart & v32) + v23 + v31 - 1) >> v30);
-            }
-            else
-            {
-              v23 = Length / v29;
-              v33 = v23 + (Length % v29 + v29 + QuadPart % v29 - 1) / v29;
-            }
-            if ( v33 <= 1 )
-            {
-              v26 = v53;
+              v26 = (unsigned int)Length / (unsigned int)v23;
               goto LABEL_49;
             }
           }
         }
-        v45 = NvmeSplitIoParallel(a1, a2, v19, Length, QuadPart, v28, CurrentProcessorNumber, 0LL, 0LL, 0LL);
+        v42 = NvmeSplitIoParallel(a1, a2, v19, Length, QuadPart, v28, CurrentProcessorNumber, 0LL, 0LL, 0LL);
         goto LABEL_69;
       }
     }
@@ -365,22 +352,22 @@ LABEL_74:
   {
     _InterlockedDecrement(*(volatile signed __int32 **)(*(_QWORD *)(a1 + 680) + 8 * CurrentProcessorNumber));
   }
-  v46 = *(_QWORD *)(a1 + 128);
-  if ( !*(_BYTE *)v46
+  v43 = *(_QWORD *)(a1 + 128);
+  if ( !*(_BYTE *)v43
     && _InterlockedExchangeAdd(
-         *(volatile signed __int32 **)(*(_QWORD *)(v46 + 24) + 8 * CurrentProcessorNumber),
+         *(volatile signed __int32 **)(*(_QWORD *)(v43 + 24) + 8 * CurrentProcessorNumber),
          0xFFFFFFFF) == 1 )
   {
-    v47 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 128LL);
+    v44 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 128LL);
     if ( NvmeNamespaceCheckAndAcquirePoFx(a1) )
     {
       PoFxIdleComponent(**(POHANDLE **)(*(_QWORD *)(a1 + 128) + 8LL), 0, 2u);
       NvmeNamespaceReleasePoFx(a1);
     }
-    v48 = *(_QWORD *)(v47 + 160);
-    if ( *(_BYTE *)v48 == 1 )
+    v45 = *(_QWORD *)(v44 + 160);
+    if ( *(_BYTE *)v45 == 1 )
     {
-      PoFxIdleComponent(**(POHANDLE **)(v48 + 8), 0, 2u);
+      PoFxIdleComponent(**(POHANDLE **)(v45 + 8), 0, 2u);
     }
   }
   return v6;

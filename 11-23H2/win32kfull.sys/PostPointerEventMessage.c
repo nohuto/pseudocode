@@ -20,7 +20,7 @@ __int64 __fastcall PostPointerEventMessage(__int64 a1, __int64 a2, unsigned __in
   __int64 v10; // r8
   _QWORD *v11; // rdi
   _QWORD *v12; // rbx
-  unsigned __int64 v13; // rcx
+  struct tagWND *v13; // rcx
   __int64 v14; // rsi
   bool v15; // zf
   __int64 *v16; // rax
@@ -42,8 +42,8 @@ __int64 __fastcall PostPointerEventMessage(__int64 a1, __int64 a2, unsigned __in
   }
   while ( v12 != v11 )
   {
-    v13 = *(v12 - 2);
-    v14 = *(_QWORD *)(v13 + 16);
+    v13 = (struct tagWND *)*(v12 - 2);
+    v14 = *((_QWORD *)v13 + 2);
     if ( a4 )
     {
       if ( v6 == 568 && v5 - 1 <= 1 )

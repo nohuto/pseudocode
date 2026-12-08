@@ -19,10 +19,9 @@
 char __fastcall ThemeSettingsTelemetry::IsEnabled(__int64 a1)
 {
   __int64 *v1; // rax
-  __int64 v2; // r8
 
   v1 = wil::details::static_lazy<ThemeSettingsTelemetry>::get(
          a1,
          (void (__cdecl *)())_lambda_216a908e562374e75946d2a70ed63b6e_::_lambda_invoker_cdecl_);
-  return wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v1, 0, v2);
+  return wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v1, 0);
 }

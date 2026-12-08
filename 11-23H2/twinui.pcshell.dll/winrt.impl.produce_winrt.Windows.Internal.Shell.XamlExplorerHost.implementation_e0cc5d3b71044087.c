@@ -19,7 +19,6 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExp
   }
   winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::remove(
     v3,
-    a2,
-    80LL);
+    a2);
   return 0LL;
 }

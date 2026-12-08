@@ -447,7 +447,7 @@ LABEL_21:
             }
             else if ( *(_BYTE *)(v51 + 16) == 4 )
             {
-              if ( !ReclaimAllocationForVPRCallback(0LL, *(__int64 **)(v51 - 24), v52) )
+              if ( !ReclaimAllocationForVPRCallback(0LL, *(__int64 **)(v51 - 24)) )
               {
                 break;
               }

@@ -202,8 +202,7 @@ void __fastcall DXGGLOBAL::StartCoreDripsBlockerTracking(
                       (__int64)a4,
                       v14,
                       &v33,
-                      &v32,
-                      (__int64)&v36) >= 0
+                      &v32) >= 0
             && !(_BYTE)v36 )
           {
             v22 = v32;

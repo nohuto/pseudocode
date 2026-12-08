@@ -68,7 +68,7 @@ unsigned __int64 __fastcall PspChargeProcessWakeCounter(
   v29 = 0;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire(Object + 456, 0LL, 0LL);
+  v9 = KeAbPreAcquire(Object + 456, 0LL);
   if ( _InterlockedCompareExchange64(v7, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v7, 0, v9, (__int64)v7);
@@ -197,7 +197,7 @@ LABEL_15:
     ExfReleasePushLockShared(v7);
   }
   KeAbPostRelease((ULONG_PTR)v7);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   if ( v35 )
   {
     ZwUpdateWnfStateData((PCWNF_STATE_NAME)(Object + 1824), 0LL, 0, 0LL, 0LL, 0, 0);

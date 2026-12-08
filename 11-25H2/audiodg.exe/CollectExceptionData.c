@@ -43,7 +43,7 @@ __int64 __fastcall CollectExceptionData(
         __int64 a1,
         int a2,
         void *a3,
-        unsigned int a4,
+        int a4,
         __int128 *pvData,
         const unsigned __int16 *a6)
 {

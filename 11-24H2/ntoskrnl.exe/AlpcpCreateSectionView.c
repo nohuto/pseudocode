@@ -39,7 +39,7 @@ __int64 __fastcall AlpcpCreateSectionView(
   {
     return (unsigned int)Region;
   }
-  v10 = KeAbPreAcquire((__int64)(SiloContext + 44), 0LL, 0LL);
+  v10 = KeAbPreAcquire((__int64)(SiloContext + 44), 0LL);
   if ( _InterlockedCompareExchange64(SiloContext + 44, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(SiloContext + 44, 0, v10, (__int64)(SiloContext + 44));

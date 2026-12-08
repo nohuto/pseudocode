@@ -114,7 +114,7 @@ LABEL_4:
     }
     return (unsigned int)WnfNameSubscription;
   }
-  if ( (unsigned int)RtlpInitializeWnf((__int64)&RunOnce) )
+  if ( (unsigned int)RtlpInitializeWnf() )
   {
     WnfNameSubscription = RtlRunOnceComplete(&RunOnce, 0, 0LL);
     if ( WnfNameSubscription >= 0 )

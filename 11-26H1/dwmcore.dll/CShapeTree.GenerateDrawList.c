@@ -328,11 +328,7 @@ __int64 __fastcall CShapeTree::GenerateDrawList(
             v60 = 1;
             v57 = 257;
             v58 = 1;
-            v9 = CSurfaceDrawListBrush::CreateWithContentRect(
-                   (__int64 *)&v64,
-                   (__int64)&v57,
-                   (float *)&v66,
-                   (__int64)&v59[1]);
+            v9 = CSurfaceDrawListBrush::CreateWithContentRect((__int64 *)&v64, &v57, (float *)&v66, (__int64)&v59[1]);
             if ( v60 )
             {
               v36 = v59[0];

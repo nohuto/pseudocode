@@ -60,7 +60,13 @@ __int64 __fastcall NtfsCleanQuotaFileMetadata(_LIST_ENTRY *a1)
         {
           NtfsReleaseFcbEx((__int64)a1, *(_QWORD *)(*(_QWORD *)(Flink + 136) + 184LL), 0);
         }
-        v6 = NtfsIterateMft((__int64)a1, Flink, (__int64 *)&Blink[5], 0, NtfsClearPerFileQuota, 0LL);
+        v6 = NtfsIterateMft(
+               (__int64)a1,
+               Flink,
+               (__int64 *)&Blink[5],
+               0,
+               (__int64 (__fastcall *)(_LIST_ENTRY *, __int64, __int64))NtfsClearPerFileQuota,
+               0LL);
         v7 = 0;
         if ( v6 != -1073741807 )
         {

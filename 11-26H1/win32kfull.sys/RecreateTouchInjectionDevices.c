@@ -6,8 +6,8 @@
  *     <none>
  */
 
-__int64 __fastcall RecreateTouchInjectionDevices(int a1, int a2, __int64 a3)
+__int64 __fastcall RecreateTouchInjectionDevices(__int64 a1, __int64 a2)
 {
-  *(_DWORD *)(W32GetUserSessionState(a1, a2, a3) + 20440) = 1;
+  *(_DWORD *)(W32GetUserSessionState(a1, a2) + 20440) = 1;
   return 1LL;
 }

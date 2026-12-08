@@ -54,7 +54,7 @@ LABEL_13:
         default:
           break;
       }
-      if ( !_PostTransformableMessageExtended((unsigned __int64)a2, v8 + 744, v9, (__int128 *)v7, &v11, 1) )
+      if ( !_PostTransformableMessageExtended(a2, v8 + 744, v9, (__int128 *)v7, &v11, 1) )
       {
         return (unsigned int)-1073740030;
       }

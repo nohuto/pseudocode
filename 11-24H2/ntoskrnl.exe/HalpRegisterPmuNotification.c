@@ -47,7 +47,7 @@ __int64 __fastcall HalpRegisterPmuNotification(__int64 a1)
   *((_DWORD *)v4 + 8) = v5;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v7 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&HalpPmuArbiter, 0LL);
   v8 = _interlockedbittestandset64((volatile signed __int32 *)&HalpPmuArbiter, 0LL);
   v9 = v7;
   if ( v8 )

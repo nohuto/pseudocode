@@ -18,125 +18,121 @@ char __fastcall COperationStatusTile::_ProcessEventTerminateAnimation(
 {
   bool v6; // r15
   char v7; // di
-  unsigned int v8; // ebp
-  __int64 v9; // rdx
-  void **v10; // r14
+  void **v8; // r14
+  void *v9; // rax
+  _QWORD *v10; // rcx
   void *v11; // rax
-  _QWORD *v12; // rcx
-  void *v13; // rax
-  __int64 v14; // rax
-  __int64 v15; // rcx
-  __int64 v16; // rcx
-  __int64 v17; // rax
-  CopyTileAnimationUtils *v18; // rcx
-  struct UID (__high *v20)(void); // [rsp+50h] [rbp+8h] BYREF
-  COperationStatusTile *v21; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v12; // rax
+  __int64 v13; // rcx
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  CopyTileAnimationUtils *v16; // rcx
+  struct UID (__high *v18)(void); // [rsp+50h] [rbp+8h] BYREF
+  COperationStatusTile *v19; // [rsp+60h] [rbp+18h] BYREF
 
-  v21 = this;
+  v19 = this;
   _InterlockedIncrement((volatile signed __int32 *)this + 16);
   v6 = 0;
   v7 = 0;
   if ( !**((_QWORD **)this + 64) )
   {
-    goto LABEL_31;
+    goto LABEL_30;
   }
-  v8 = 3;
   if ( IsAnimationElement(*(struct DirectUI::Element **)a2) )
   {
-    v20 = DirectUI::Button::Click;
-    if ( operator==((_QWORD *)a2 + 1, (__int64 (__fastcall **)(char *))&v20) )
+    v18 = DirectUI::Button::Click;
+    if ( operator==((_QWORD *)a2 + 1, (__int64 (__fastcall **)(char *))&v18) )
     {
-      goto LABEL_30;
+      goto LABEL_29;
     }
   }
-  v10 = (void **)((char *)a2 + 8);
-  v20 = DirectUI::Element::KeyboardNavigate;
-  if ( operator==((_QWORD *)a2 + 1, (__int64 (__fastcall **)(char *))&v20) )
+  v8 = (void **)((char *)a2 + 8);
+  v18 = DirectUI::Element::KeyboardNavigate;
+  if ( operator==((_QWORD *)a2 + 1, (__int64 (__fastcall **)(char *))&v18) )
   {
-    goto LABEL_30;
+    goto LABEL_29;
   }
   if ( *((_DWORD *)a2 + 5) == 2 )
   {
-    v11 = *v10;
-    if ( *v10 == InterruptButton::InterruptClick )
+    v9 = *v8;
+    if ( *v8 == InterruptButton::InterruptClick )
     {
-      goto LABEL_30;
+      goto LABEL_29;
     }
-    if ( v11 == ConflictItemTile::InterruptClick )
+    if ( v9 == ConflictItemTile::InterruptClick )
     {
-      goto LABEL_30;
+      goto LABEL_29;
     }
-    if ( v11 == ConflictItemTile::LaunchDialog )
+    if ( v9 == ConflictItemTile::LaunchDialog )
     {
-      goto LABEL_30;
+      goto LABEL_29;
     }
-    v20 = DirectUI::Button::Click;
-    if ( operator==((_QWORD *)a2 + 1, (__int64 (__fastcall **)(char *))&v20) )
+    v18 = DirectUI::Button::Click;
+    if ( operator==((_QWORD *)a2 + 1, (__int64 (__fastcall **)(char *))&v18) )
     {
-      goto LABEL_30;
+      goto LABEL_29;
     }
-    v12 = (_QWORD *)((char *)a2 + 8);
+    v10 = (_QWORD *)((char *)a2 + 8);
   }
   else
   {
-    v12 = (_QWORD *)((char *)a2 + 8);
+    v10 = (_QWORD *)((char *)a2 + 8);
   }
-  v13 = *v10;
-  if ( *v10 != NotifyTileChangingFocusUID )
+  v11 = *v8;
+  if ( *v8 != NotifyTileChangingFocusUID )
   {
-    if ( v13 == NotifyTileLostFocusUID )
+    if ( v11 == NotifyTileLostFocusUID )
     {
       *((_DWORD *)a2 + 12) = *((_DWORD *)this + 54);
       *((_BYTE *)a2 + 52) = 1;
-      v14 = *((_QWORD *)this + 64);
-      v15 = *(_QWORD *)(v14 + 8);
-      if ( v15 )
+      v12 = *((_QWORD *)this + 64);
+      v13 = *(_QWORD *)(v12 + 8);
+      if ( v13 )
       {
-        *(_BYTE *)(v15 + 96) = 0;
-        *(_QWORD *)(*(_QWORD *)(v14 + 8) + 88LL) = 0LL;
+        *(_BYTE *)(v13 + 96) = 0;
+        *(_QWORD *)(*(_QWORD *)(v12 + 8) + 88LL) = 0LL;
       }
-LABEL_18:
-      v7 = 1;
-      goto LABEL_31;
-    }
-    if ( v13 == NotifyTileReceivedFocusUID )
-    {
-      if ( !*((_BYTE *)a2 + 40) && ((*((_DWORD *)a2 + 11) - 13) & 0xFFFFFFFD) == 0 )
-      {
-        goto LABEL_18;
-      }
-      v16 = *(_QWORD *)(*((_QWORD *)this + 64) + 8LL);
-      if ( !v16 )
-      {
-        goto LABEL_18;
-      }
-      v17 = *((_QWORD *)a2 + 4);
-      if ( !v17 || *(_BYTE *)(v16 + 96) && *(_QWORD *)(v16 + 88) == v17 )
-      {
-        goto LABEL_18;
-      }
-      v7 = 1;
     }
     else
     {
-      v20 = DirectUI::HWNDElement::ThemeChange;
-      if ( !operator==(v12, (__int64 (__fastcall **)(char *))&v20)
-        || CopyTileAnimationUtils::IsTileAnimationAllowed(v18) )
+      if ( v11 != NotifyTileReceivedFocusUID )
       {
-        goto LABEL_31;
+        v18 = DirectUI::HWNDElement::ThemeChange;
+        if ( operator==(v10, (__int64 (__fastcall **)(char *))&v18)
+          && !CopyTileAnimationUtils::IsTileAnimationAllowed(v16) )
+        {
+          goto LABEL_29;
+        }
+        goto LABEL_30;
       }
-      v8 = 5;
+      if ( *((_BYTE *)a2 + 40) || ((*((_DWORD *)a2 + 11) - 13) & 0xFFFFFFFD) != 0 )
+      {
+        v14 = *(_QWORD *)(*((_QWORD *)this + 64) + 8LL);
+        if ( v14 )
+        {
+          v15 = *((_QWORD *)a2 + 4);
+          if ( v15 )
+          {
+            if ( !*(_BYTE *)(v14 + 96) || *(_QWORD *)(v14 + 88) != v15 )
+            {
+              v7 = 1;
+LABEL_29:
+              v6 = COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v19);
+              goto LABEL_30;
+            }
+          }
+        }
+      }
     }
-LABEL_30:
-    v6 = COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v21, v9, v8);
-    goto LABEL_31;
+    v7 = 1;
+    goto LABEL_30;
   }
   v7 = 1;
   if ( *(_QWORD *)a2 == *((_QWORD *)this + 19) )
   {
-    goto LABEL_30;
+    goto LABEL_29;
   }
-LABEL_31:
+LABEL_30:
   *a3 = v6;
   COperationStatusTile::Release(this);
   return v7;

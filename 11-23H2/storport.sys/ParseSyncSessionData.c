@@ -62,7 +62,7 @@ LABEL_13:
   }
   v10 = *v5;
   *(_DWORD *)(a2 + 8) = 0;
-  TokenData = (const void *)GetTokenData(v10, a2, *(unsigned int *)(v6 + 12));
+  TokenData = (const void *)GetTokenData(v10);
   memmove(v13, TokenData, v12);
   return v3;
 }

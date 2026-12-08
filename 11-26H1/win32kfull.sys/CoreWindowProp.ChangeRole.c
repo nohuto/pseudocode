@@ -8,24 +8,24 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall CoreWindowProp::ChangeRole(struct tagWND *a1, int a2, __int64 a3, __int64 a4)
+__int64 __fastcall CoreWindowProp::ChangeRole(struct tagWND *a1, int a2, unsigned __int8 a3)
 {
-  int v5; // edi
-  int v6; // edx
-  int v8; // ebx
-  struct CoreWindowProp *v9; // [rsp+48h] [rbp+20h] BYREF
+  int v4; // edi
+  int v5; // edx
+  int v7; // ebx
+  struct CoreWindowProp *v8; // [rsp+48h] [rbp+20h] BYREF
 
-  v5 = (unsigned __int8)a3;
-  v9 = 0LL;
-  v6 = CoreWindowProp::GetOrCreate(a1, &v9, a3, a4);
-  if ( v6 >= 0 )
+  v4 = a3;
+  v8 = 0LL;
+  v5 = CoreWindowProp::GetOrCreate(a1, &v8);
+  if ( v5 >= 0 )
   {
-    v8 = a2 - 1;
-    if ( v8 )
+    v7 = a2 - 1;
+    if ( v7 )
     {
-      if ( v8 == 1 )
+      if ( v7 == 1 )
       {
-        *((_DWORD *)v9 + 6) = v5;
+        *((_DWORD *)v8 + 6) = v4;
       }
       else
       {
@@ -35,8 +35,8 @@ __int64 __fastcall CoreWindowProp::ChangeRole(struct tagWND *a1, int a2, __int64
     }
     else
     {
-      *((_DWORD *)v9 + 7) = v5;
+      *((_DWORD *)v8 + 7) = v4;
     }
   }
-  return (unsigned int)v6;
+  return (unsigned int)v5;
 }

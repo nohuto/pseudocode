@@ -36,7 +36,7 @@ __int64 __fastcall std::vector<ShellExperienceListener>::_Reserve(__int64 *a1)
     {
       v5 = v7;
     }
-    return std::vector<ShellExperienceListener>::_Reallocate(a1, v5, v6, (__int64)a1);
+    return std::vector<ShellExperienceListener>::_Reallocate(a1, v5);
   }
   return result;
 }

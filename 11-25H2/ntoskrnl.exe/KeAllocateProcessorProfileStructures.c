@@ -29,11 +29,10 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
   unsigned int v15; // edi
   _PROCESSOR_PROFILE_CONTROL_AREA *v16; // r15
   __int64 v17; // rdx
-  struct _KPRCB *v18; // rcx
-  __int64 v19; // r8
-  _PROCESSOR_PROFILE_CONTROL_AREA *v20; // rax
+  __int64 v18; // r8
+  _PROCESSOR_PROFILE_CONTROL_AREA *v19; // rax
   unsigned __int64 *PebsGpCounterReset; // rax
-  char v22; // [rsp+68h] [rbp+20h]
+  char v21; // [rsp+68h] [rbp+20h]
 
   CurrentIrql = KeGetCurrentIrql();
   if ( !a4 )
@@ -55,7 +54,7 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
   }
   *a3 = 0LL;
   v10 = a2 * a1;
-  v22 = 0;
+  v21 = 0;
   v11 = a1;
   v12 = v10 + 160LL * a1;
   if ( KiKvaShadow )
@@ -74,7 +73,7 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
         v15 = -1073741670;
         goto LABEL_25;
       }
-      v22 = 1;
+      v21 = 1;
     }
     v16 = (_PROCESSOR_PROFILE_CONTROL_AREA *)(v14 + v10);
     CurrentIrql = KeGetCurrentIrql();
@@ -84,13 +83,12 @@ __int64 __fastcall KeAllocateProcessorProfileStructures(
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
     }
-    v18 = KeGetCurrentPrcb();
-    if ( KiIsIntelPebsSupported((__int64)v18, v17, (__int64)v18) )
+    if ( KiIsIntelPebsSupported((__int64)KeGetCurrentPrcb(), v17) )
     {
-      v20 = *(_PROCESSOR_PROFILE_CONTROL_AREA **)(v19 + 36504);
-      if ( v20 )
+      v19 = *(_PROCESSOR_PROFILE_CONTROL_AREA **)(v18 + 36504);
+      if ( v19 )
       {
-        *a3 = v20;
+        *a3 = v19;
         v15 = -1073741302;
       }
       else
@@ -127,7 +125,7 @@ LABEL_25:
   __writecr8(CurrentIrql);
   if ( v14 )
   {
-    if ( v22 )
+    if ( v21 )
     {
       MmDeleteShadowMapping(v14, v12);
     }

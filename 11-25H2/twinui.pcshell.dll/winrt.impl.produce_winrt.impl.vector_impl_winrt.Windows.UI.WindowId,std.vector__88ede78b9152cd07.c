@@ -24,7 +24,6 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
   std::vector<winrt::Windows::UI::WindowId>::_Assign_counted_range<winrt::Windows::UI::WindowId const *>(
     (void **)((v3 & -(__int64)(v3 != -40)) + 48),
     a3,
-    a2,
-    -(v3 + 40));
+    a2);
   return 0LL;
 }

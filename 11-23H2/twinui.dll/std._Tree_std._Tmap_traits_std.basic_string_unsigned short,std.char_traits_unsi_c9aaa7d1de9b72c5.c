@@ -25,10 +25,9 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::
   __int64 v15; // rax
   __int64 i; // rax
   int v17; // eax
-  __int64 v18; // r8
-  __int64 v19; // rdi
-  int v20; // [rsp+20h] [rbp-28h]
-  __int64 v21; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v18; // rdi
+  int v19; // [rsp+20h] [rbp-28h]
+  __int64 v20; // [rsp+50h] [rbp+8h] BYREF
 
   v8 = *a1;
   v9 = *(_QWORD *)(*a1 + 8);
@@ -53,13 +52,12 @@ LABEL_2:
     {
       if ( v8 == *(_QWORD *)*a1 )
       {
-        LOBYTE(a3) = 1;
         *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Insert_at<std::pair<std::wstring const,int> &,std::_Tree_node<std::pair<std::wstring const,int>,void *> *>(
                            a1,
-                           &v21,
-                           a3,
+                           &v20,
+                           1,
                            (_QWORD *)v8,
-                           v20,
+                           v19,
                            a5);
         *(_BYTE *)(a2 + 8) = 1;
         return a2;
@@ -96,21 +94,20 @@ LABEL_2:
     LOBYTE(v17) = std::wstring::compare((_QWORD *)(v12 + 32), (__int64)a4);
     if ( v17 >= 0 )
     {
-      v19 = a5;
+      v18 = a5;
       std::wstring::_Tidy((const void **)(a5 + 32), 1, 0LL);
-      operator delete(v19);
+      operator delete(v18);
       *(_QWORD *)a2 = v12;
       *(_BYTE *)(a2 + 8) = 0;
     }
     else
     {
-      LOBYTE(v18) = v10;
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Insert_at<std::pair<std::wstring const,int> &,std::_Tree_node<std::pair<std::wstring const,int>,void *> *>(
                          a1,
-                         &v21,
-                         v18,
+                         &v20,
+                         v10,
                          (_QWORD *)v8,
-                         v20,
+                         v19,
                          a5);
       *(_BYTE *)(a2 + 8) = 1;
     }

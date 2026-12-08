@@ -54,7 +54,7 @@ __int64 __fastcall DirectComposition::CWindowNodeMarshaler::SetReferenceProperty
       }
       v8 = 0;
       v9 = (DirectComposition::CResourceMarshaler **)((char *)this + 528);
-      if ( !a4 || DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 128, 0LL) )
+      if ( !a4 || DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 128) )
       {
         if ( v5 == *v9
           || (v8 = DirectComposition::CApplicationChannel::ReplaceResource<DirectComposition::CResourceMarshaler>(

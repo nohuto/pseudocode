@@ -11,45 +11,45 @@
  *     xxxSetWindowPos
  */
 
-struct tagSHADOW *__fastcall xxxUpdateShadowZorder(struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+struct tagSHADOW *__fastcall xxxUpdateShadowZorder(struct tagWND *a1, __int64 a2)
 {
   struct tagSHADOW *result; // rax
-  struct tagWND *v6; // rbx
-  __int64 v7; // rdx
-  int v8; // ecx
-  unsigned int v9; // edx
-  __int64 v10; // rdx
+  struct tagWND *v4; // rbx
+  __int64 v5; // rdx
+  int v6; // ecx
+  unsigned int v7; // edx
+  __int64 v8; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+40h] [rbp-18h] BYREF
 
-  result = FindShadow(a1, a2, a3, a4);
+  result = FindShadow(a1, a2);
   if ( !result )
   {
     return result;
   }
-  v6 = (struct tagWND *)*((_QWORD *)result + 1);
-  v7 = *((_QWORD *)v6 + 5);
+  v4 = (struct tagWND *)*((_QWORD *)result + 1);
+  v5 = *((_QWORD *)v4 + 5);
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 24LL) & 8) != 0 )
   {
-    if ( (*(_BYTE *)(v7 + 24) & 8) == 0 )
+    if ( (*(_BYTE *)(v5 + 24) & 8) == 0 )
     {
-      v8 = 1;
+      v6 = 1;
 LABEL_7:
-      SetOrClrWF(v8, v6, 0x808u, 1);
+      SetOrClrWF(v6, v4, 0x808u, 1);
     }
   }
-  else if ( (*(_BYTE *)(v7 + 24) & 8) != 0 )
+  else if ( (*(_BYTE *)(v5 + 24) & 8) != 0 )
   {
-    v8 = 0;
+    v6 = 0;
     goto LABEL_7;
   }
-  v9 = *(_DWORD *)(*((_QWORD *)a1 + 5) + 236LL);
-  if ( *(_DWORD *)(*((_QWORD *)v6 + 5) + 236LL) != v9 )
+  v7 = *(_DWORD *)(*((_QWORD *)a1 + 5) + 236LL);
+  if ( *(_DWORD *)(*((_QWORD *)v4 + 5) + 236LL) != v7 )
   {
-    SetWindowGroupBand(v6, v9, 0);
+    SetWindowGroupBand(v4, v7, 0);
   }
-  Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v6);
-  xxxSetWindowPos(v6, 0, 0, 19);
+  Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v4);
+  xxxSetWindowPos(v4, 0, 0, 19);
   return (struct tagSHADOW *)Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>(
                                (__int64 *)BugCheckParameter3,
-                               v10);
+                               v8);
 }

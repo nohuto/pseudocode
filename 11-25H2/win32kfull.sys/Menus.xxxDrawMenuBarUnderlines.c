@@ -27,7 +27,7 @@ void __fastcall Menus::xxxDrawMenuBarUnderlines(struct tagWND *a1, unsigned __in
   v5 = 0;
   v3 = v2;
   v4 = a2;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&v8, 0LL);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&v8);
   EtwTraceBeginCallback(142LL);
   KeUserModeCallback(142LL, (__int64)&v3, 16LL, (__int64)&v6, (__int64)&v7);
   EtwTraceEndCallback(142LL);

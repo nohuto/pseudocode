@@ -115,7 +115,7 @@ LABEL_13:
   v26 = v24;
   v27 = 0LL;
   v29[1] = 0LL;
-  v9 = CSurfaceDrawListBrush::CreateWithContentRect(v31, (__int64)&v25, &v37.left, (__int64)&v29[1]);
+  v9 = CSurfaceDrawListBrush::CreateWithContentRect(v31, &v25, &v37.left, (__int64)&v29[1]);
   wil::details::out_param_t<std::unique_ptr<CSurfaceDrawListBrush>>::~out_param_t<std::unique_ptr<CSurfaceDrawListBrush>>((__int64)v29);
   if ( v9 < 0 )
   {

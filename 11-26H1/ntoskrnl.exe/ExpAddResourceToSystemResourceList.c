@@ -73,7 +73,7 @@ char __fastcall ExpAddResourceToSystemResourceList(_QWORD *a1)
     LOBYTE(v6) = DifIsPluginEnabled(0x30u);
     if ( (_BYTE)v6 )
     {
-      LOBYTE(v6) = DifObjTrkInsertItem(v7, (unsigned __int64)a1, v7 + 56, 0LL);
+      LOBYTE(v6) = DifObjTrkInsertItem(v7, (unsigned __int64)a1, v7 + 56);
     }
   }
   return (char)v6;

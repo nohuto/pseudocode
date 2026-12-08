@@ -21,7 +21,7 @@ volatile signed __int64 *__fastcall PspClearProcessThreadCidRefs(__int64 a1, __i
   __int128 v12; // [rsp+20h] [rbp-18h]
 
   --*(_WORD *)(a1 + 486);
-  result = (volatile signed __int64 *)ExMapHandleToPointer((unsigned int *)PspCidTable, a2, a3);
+  result = (volatile signed __int64 *)ExMapHandleToPointer((unsigned int *)PspCidTable, a2);
   v12 = 0LL;
   v6 = (unsigned __int64)*result >> 1;
   *(_QWORD *)&v12 = *result & 0xFFFFFFFFFFFE0001uLL;

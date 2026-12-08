@@ -7,12 +7,12 @@
  *     HalpHvLpReadMcaStatusMsr
  */
 
-unsigned __int64 __fastcall HalpHvEpReadMsr(__int64 a1, __int64 a2, _QWORD *a3)
+unsigned __int64 __fastcall HalpHvEpReadMsr(__int64 a1, unsigned int a2, _QWORD *a3)
 {
   unsigned __int64 result; // rax
   unsigned int v4; // ebx
   __int64 v5; // [rsp+40h] [rbp+8h] BYREF
-  int v6; // [rsp+48h] [rbp+10h] BYREF
+  unsigned int v6; // [rsp+48h] [rbp+10h] BYREF
 
   v6 = a2;
   v5 = 0LL;

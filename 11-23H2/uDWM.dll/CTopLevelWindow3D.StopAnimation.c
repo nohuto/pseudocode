@@ -114,9 +114,7 @@ __int64 __fastcall CTopLevelWindow3D::StopAnimation(CTopLevelWindow3D *this, __i
     winrt::impl::as<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
       &v46,
       v48[0]);
-    winrt::impl::consume_Udwm_Transitions_Private_IAnimationsTransitionManager<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>::EnsureWorkAreaChangeTransitionRemoved(
-      &v46,
-      *(_QWORD *)(*((_QWORD *)this + 42) + 40LL));
+    winrt::impl::consume_Udwm_Transitions_Private_IAnimationsTransitionManager<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>::EnsureWorkAreaChangeTransitionRemoved(&v46);
     if ( v46 )
     {
       winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v46);

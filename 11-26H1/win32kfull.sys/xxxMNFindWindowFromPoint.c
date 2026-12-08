@@ -21,70 +21,68 @@
  *     xxxSendMessage
  */
 
-__int64 __fastcall xxxMNFindWindowFromPoint(__int64 **a1, _DWORD *a2, int a3, __int64 a4)
+__int64 __fastcall xxxMNFindWindowFromPoint(__int64 **a1, _DWORD *a2, int a3)
 {
-  LONG v4; // edi
-  unsigned __int16 v5; // bx
-  __int64 *v6; // rax
-  __int64 v9; // r8
-  __int64 v10; // rcx
-  __int64 v11; // rbp
-  __int64 *v12; // rax
-  int v13; // eax
-  __int64 v15; // rdx
-  int v16; // eax
-  int v17; // ecx
+  LONG v3; // edi
+  unsigned __int16 v4; // bx
+  __int64 *v5; // rax
+  __int64 v8; // rcx
+  __int64 v9; // rbp
+  __int64 *v10; // rax
+  int v11; // eax
+  __int64 v13; // rdx
+  int v14; // eax
+  int v15; // ecx
+  __int64 v16; // rax
+  __int64 v17; // rax
   __int64 v18; // rax
-  __int64 v19; // rax
-  __int64 v20; // rax
-  __int64 *v21; // rax
-  LONG v22; // r15d
-  int v23; // r12d
-  __int64 v24; // rcx
-  int v25; // edx
+  __int64 *v19; // rax
+  LONG v20; // r15d
+  int v21; // r12d
+  __int64 v22; // rcx
+  int v23; // edx
   unsigned int WindowDpiLastNotify; // r14d
   int DpiDependentMetric; // edi
-  int v28; // ebx
-  __int64 v29; // r8
-  __int64 v30; // r9
+  int v26; // ebx
+  __int64 v27; // r8
+  __int64 v28; // r9
   int WindowBordersForDpi; // eax
-  __int64 v32; // r8
-  int v33; // r11d
-  LONG v34; // r9d
-  int v35; // ecx
-  int v36; // edi
-  int v37; // edx
-  __int64 v38; // rax
-  int v39; // [rsp+30h] [rbp-58h] BYREF
+  __int64 v30; // r8
+  int v31; // r11d
+  LONG v32; // r9d
+  int v33; // ecx
+  int v34; // edi
+  int v35; // edx
+  __int64 v36; // rax
+  int v37; // [rsp+30h] [rbp-58h] BYREF
   POINT pt; // [rsp+38h] [rbp-50h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+40h] [rbp-48h] BYREF
 
-  v4 = SHIWORD(a3);
+  v3 = SHIWORD(a3);
   *a2 = 0;
-  v5 = a3;
-  v6 = *a1;
-  v39 = 0;
+  v4 = a3;
+  v5 = *a1;
+  v37 = 0;
   pt = 0LL;
-  v9 = *v6;
-  if ( *(_QWORD *)(*v6 + 24) )
+  if ( *(_QWORD *)(*v5 + 24) )
   {
     Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, *(_QWORD *)(**a1 + 24));
-    v11 = xxxSendMessage(*(_QWORD *)(**a1 + 24), 491LL, &v39, v5 | ((unsigned __int16)v4 << 16));
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
-    LOBYTE(v16) = IsMFMWFPWindow(v11);
-    if ( v16 )
+    v9 = xxxSendMessage(*(_QWORD *)(**a1 + 24), 491LL, &v37, v4 | ((unsigned __int16)v3 << 16));
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
+    LOBYTE(v14) = IsMFMWFPWindow(v9);
+    if ( v14 )
     {
-      v18 = HMValidateHandleNoSecure(v17, 1);
-      v11 = v18;
-      if ( v18 )
+      v16 = HMValidateHandleNoSecure(v15, 1);
+      v9 = v16;
+      if ( v16 )
       {
-        v19 = safe_cast_fnid_to_PMENUWND(v18);
-        if ( v19 )
+        v17 = safe_cast_fnid_to_PMENUWND(v16);
+        if ( v17 )
         {
-          v20 = *(_QWORD *)(v19 + 8);
-          if ( v20 )
+          v18 = *(_QWORD *)(v17 + 8);
+          if ( v18 )
           {
-            if ( *(_QWORD *)(v20 + 40) )
+            if ( *(_QWORD *)(v18 + 40) )
             {
               goto LABEL_5;
             }
@@ -93,54 +91,54 @@ __int64 __fastcall xxxMNFindWindowFromPoint(__int64 **a1, _DWORD *a2, int a3, __
         return 0LL;
       }
     }
-    else if ( v11 )
+    else if ( v9 )
     {
       goto LABEL_5;
     }
   }
-  v10 = **a1;
-  if ( (*(_DWORD *)v10 & 1) == 0 )
+  v8 = **a1;
+  if ( (*(_DWORD *)v8 & 1) == 0 )
   {
-    v11 = *(_QWORD *)(v10 + 16);
-    pt.x = (__int16)v5;
-    pt.y = v4;
-    if ( PtInRect((const RECT *)(*(_QWORD *)(v11 + 40) + 88LL), pt) )
+    v9 = *(_QWORD *)(v8 + 16);
+    pt.x = (__int16)v4;
+    pt.y = v3;
+    if ( PtInRect((const RECT *)(*(_QWORD *)(v9 + 40) + 88LL), pt) )
     {
       goto LABEL_4;
     }
     return 0LL;
   }
-  v11 = *(_QWORD *)(v10 + 8);
-  if ( !v11 )
+  v9 = *(_QWORD *)(v8 + 8);
+  if ( !v9 )
   {
     return 0LL;
   }
-  v21 = *a1;
-  v22 = v4;
-  v23 = (__int16)v5;
-  pt.x = (__int16)v5;
-  pt.y = v4;
-  if ( (*(_DWORD *)*v21 & 4) == 0 )
+  v19 = *a1;
+  v20 = v3;
+  v21 = (__int16)v4;
+  pt.x = (__int16)v4;
+  pt.y = v3;
+  if ( (*(_DWORD *)*v19 & 4) == 0 )
   {
     if ( !*(_QWORD *)(**a1 + 8) || (*(_BYTE *)(*(_QWORD *)(*(_QWORD *)(**a1 + 8) + 40LL) + 31LL) & 0x20) == 0 )
     {
 LABEL_4:
-      pt.x = (__int16)v5;
-      v12 = *a1;
-      pt.y = v4;
-      v39 = MNItemHitTest(*(struct tagMENU **)(*v12 + 40), (struct tagWND *)v11, pt);
+      pt.x = (__int16)v4;
+      v10 = *a1;
+      pt.y = v3;
+      v37 = MNItemHitTest(*(struct tagMENU **)(*v10 + 40), (struct tagWND *)v9, pt);
       if ( (*(_DWORD *)**a1 & 1) == 0 )
       {
 LABEL_5:
-        v13 = v39;
+        v11 = v37;
 LABEL_6:
-        *a2 = v13;
-        return v11;
+        *a2 = v11;
+        return v9;
       }
-      v13 = v39;
-      if ( v39 != -1 )
+      v11 = v37;
+      if ( v37 != -1 )
       {
-        v11 = 0xFFFFFFFFLL;
+        v9 = 0xFFFFFFFFLL;
         goto LABEL_6;
       }
       if ( !*(_QWORD *)(**a1 + 48) )
@@ -151,67 +149,67 @@ LABEL_6:
     }
     return 0LL;
   }
-  if ( !(unsigned int)HasCaptionIcon(v11, (__int64)a2, v9, a4) )
+  if ( !(unsigned int)HasCaptionIcon(v9) )
   {
     return 0LL;
   }
-  v24 = *(_QWORD *)(v11 + 40);
-  if ( (*(_BYTE *)(v24 + 31) & 0x20) != 0 )
+  v22 = *(_QWORD *)(v9 + 40);
+  if ( (*(_BYTE *)(v22 + 31) & 0x20) != 0 )
   {
-    if ( !PtInRect((const RECT *)(v24 + 88), pt) )
+    if ( !PtInRect((const RECT *)(v22 + 88), pt) )
     {
       return 0LL;
     }
   }
   else
   {
-    v25 = *(_DWORD *)(v24 + 288) & 0xF;
-    if ( v25 == 3 )
+    v23 = *(_DWORD *)(v22 + 288) & 0xF;
+    if ( v23 == 3 )
     {
-      WindowDpiLastNotify = (*(_DWORD *)(v24 + 288) >> 8) & 0x1FF;
+      WindowDpiLastNotify = (*(_DWORD *)(v22 + 288) >> 8) & 0x1FF;
     }
-    else if ( (*(_DWORD *)(v24 + 232) & 0x400) != 0 )
+    else if ( (*(_DWORD *)(v22 + 232) & 0x400) != 0 )
     {
-      WindowDpiLastNotify = GetWindowDpiLastNotify(v11);
+      WindowDpiLastNotify = GetWindowDpiLastNotify(v9);
     }
-    else if ( !v25
-           && (v38 = *(_QWORD *)(*(_QWORD *)(v11 + 16) + 488LL)) != 0
-           && (*(_DWORD *)(**(_QWORD **)(v38 + 8) + 64LL) & 1) != 0 )
+    else if ( !v23
+           && (v36 = *(_QWORD *)(*(_QWORD *)(v9 + 16) + 488LL)) != 0
+           && (*(_DWORD *)(**(_QWORD **)(v36 + 8) + 64LL) & 1) != 0 )
     {
       WindowDpiLastNotify = 96;
     }
     else
     {
-      WindowDpiLastNotify = *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v11 + 16) + 456LL) + 272LL);
+      WindowDpiLastNotify = *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v9 + 16) + 456LL) + 272LL);
     }
     DpiDependentMetric = GetDpiDependentMetric(12, WindowDpiLastNotify);
-    v28 = GetDpiDependentMetric(13, WindowDpiLastNotify);
+    v26 = GetDpiDependentMetric(13, WindowDpiLastNotify);
     WindowBordersForDpi = GetWindowBordersForDpi(
-                            *(_DWORD *)(*(_QWORD *)(v11 + 40) + 28LL),
-                            *(unsigned int *)(*(_QWORD *)(v11 + 40) + 24LL),
-                            v29,
-                            v30,
+                            *(_DWORD *)(*(_QWORD *)(v9 + 40) + 28LL),
+                            *(unsigned int *)(*(_QWORD *)(v9 + 40) + 24LL),
+                            v27,
+                            v28,
                             WindowDpiLastNotify);
-    v32 = *(_QWORD *)(v11 + 40);
-    v33 = *(_DWORD *)(v32 + 88);
-    v34 = WindowBordersForDpi + *(_DWORD *)(v32 + 92);
-    v35 = v33 + WindowBordersForDpi;
-    v36 = v33 + WindowBordersForDpi + DpiDependentMetric;
-    v37 = v36;
-    if ( (*(_BYTE *)(v32 + 26) & 0x40) != 0 )
+    v30 = *(_QWORD *)(v9 + 40);
+    v31 = *(_DWORD *)(v30 + 88);
+    v32 = WindowBordersForDpi + *(_DWORD *)(v30 + 92);
+    v33 = v31 + WindowBordersForDpi;
+    v34 = v31 + WindowBordersForDpi + DpiDependentMetric;
+    v35 = v34;
+    if ( (*(_BYTE *)(v30 + 26) & 0x40) != 0 )
     {
-      v37 = *(_DWORD *)(v32 + 96) - WindowBordersForDpi;
-      v35 = v33 + *(_DWORD *)(v32 + 96) - v36;
+      v35 = *(_DWORD *)(v30 + 96) - WindowBordersForDpi;
+      v33 = v31 + *(_DWORD *)(v30 + 96) - v34;
     }
-    if ( v22 >= v28 + v34 || v23 >= v37 || v22 < v34 || v23 < v35 )
+    if ( v20 >= v26 + v32 || v21 >= v35 || v20 < v32 || v21 < v33 )
     {
       if ( *(_QWORD *)(**a1 + 48) )
       {
 LABEL_34:
-        v13 = MNItemHitTest(*(struct tagMENU **)(**a1 + 48), (struct tagWND *)v11, pt);
-        if ( v13 != -1 )
+        v11 = MNItemHitTest(*(struct tagMENU **)(**a1 + 48), (struct tagWND *)v9, pt);
+        if ( v11 != -1 )
         {
-          v11 = 4294967291LL;
+          v9 = 4294967291LL;
           goto LABEL_6;
         }
         return 0LL;

@@ -19,7 +19,7 @@ __int64 __fastcall RaUnitStorageDumpControl(_QWORD *a1, int a2, __int64 a3)
   v6 = *(_QWORD *)(v3 + 8);
   if ( a2 == 2 )
   {
-    v7 = RaUnitAcquireRemoveLock(*(_QWORD *)(v3 + 8), 0LL, 0LL);
+    v7 = RaUnitAcquireRemoveLock(*(_QWORD *)(v3 + 8), 0LL, 0);
     if ( v7 >= 0 )
     {
       v7 = RaidAdapterPopulateMiniportDumpInfo(*(_QWORD *)(v6 + 24), a1[7], a3);

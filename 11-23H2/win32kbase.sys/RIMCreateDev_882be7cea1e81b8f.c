@@ -381,7 +381,7 @@ LABEL_111:
   {
     if ( v7 || ((__int64)Dev[11].Buffer & 0x20) != 0 )
     {
-      rimDoRimDevChange((__int64)Object, (__int64)Dev, 1LL);
+      rimDoRimDevChange((__int64)Object, (__int64)Dev, 1);
     }
     else
     {
@@ -410,7 +410,7 @@ LABEL_111:
   }
   if ( !Object[104] && !*((_DWORD *)Object + 264) && v7 )
   {
-    rimDoRimDevChange((__int64)Object, (__int64)Dev, 2LL);
+    rimDoRimDevChange((__int64)Object, (__int64)Dev, 2);
   }
   RimTelemetry::ReportRimDevice(1, -__CFSHR__(Dev[12].Buffer, 8), (struct RIMDEV *const)Dev);
   *a7 = Dev;

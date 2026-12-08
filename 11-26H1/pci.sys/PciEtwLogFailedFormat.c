@@ -8,7 +8,7 @@
  *     ExpressDetermineSlotNumber
  */
 
-char __fastcall PciEtwLogFailedFormat(int a1, __int64 a2, unsigned __int64 a3, int a4)
+char __fastcall PciEtwLogFailedFormat(int a1, int *a2, unsigned __int64 a3, int a4)
 {
   unsigned int v4; // ebx
   int v8; // eax
@@ -22,7 +22,7 @@ char __fastcall PciEtwLogFailedFormat(int a1, __int64 a2, unsigned __int64 a3, i
   unsigned int v16; // r10d
   const wchar_t *v17; // rax
   const wchar_t *v18; // rax
-  __int64 v19; // r8
+  int *v19; // r8
   __int64 v20; // rcx
   __int64 v21; // r8
   __int64 v22; // rcx
@@ -30,7 +30,7 @@ char __fastcall PciEtwLogFailedFormat(int a1, __int64 a2, unsigned __int64 a3, i
   __int64 v24; // rcx
   __int64 v25; // r8
   __int64 v26; // rax
-  __int64 v27; // rcx
+  int *v27; // rcx
   __int64 v28; // rcx
   bool v29; // zf
   __int64 v30; // rax
@@ -73,12 +73,12 @@ char __fastcall PciEtwLogFailedFormat(int a1, __int64 a2, unsigned __int64 a3, i
   {
     goto LABEL_10;
   }
-  v8 = *(_DWORD *)a2;
-  if ( *(_DWORD *)a2 != 1147757392 && v8 != 1382638416 )
+  v8 = *a2;
+  if ( *a2 != 1147757392 && v8 != 1382638416 )
   {
     if ( v8 == 1114202960 )
     {
-      if ( *(_QWORD *)(a2 + 176) )
+      if ( *((_QWORD *)a2 + 22) )
       {
         v9 = (const EVENT_DESCRIPTOR *)&PCI_ETW_EVENT_LOG_FAILED_FORMAT_BUS;
       }
@@ -127,17 +127,17 @@ LABEL_11:
     {
       goto LABEL_22;
     }
-    switch ( *(_DWORD *)a2 )
+    switch ( *a2 )
     {
-      case 0x44696350:
+      case 1147757392:
         DWORD2(v46) = 2;
         v17 = L"PDO";
 LABEL_27:
         *(_QWORD *)&v47 = v17;
         DWORD2(v47) = 4;
         goto LABEL_22;
-      case 0x42696350:
-        if ( *(_QWORD *)(a2 + 176) )
+      case 1114202960:
+        if ( *((_QWORD *)a2 + 22) )
         {
           DWORD2(v46) = 3;
           v17 = L"FDO";
@@ -146,7 +146,7 @@ LABEL_27:
         DWORD2(v46) = 1;
         v18 = L"ROOT";
         break;
-      case 0x52696350:
+      case 1382638416:
         DWORD2(v46) = 4;
         v18 = L"RCEC";
         break;
@@ -157,32 +157,32 @@ LABEL_22:
         DWORD1(v45) = 0;
         if ( a2 )
         {
-          switch ( *(_DWORD *)a2 )
+          switch ( *a2 )
           {
-            case 0x44696350:
-              v20 = *(_QWORD *)(a2 + 216);
+            case 1147757392:
+              v20 = *((_QWORD *)a2 + 27);
               v19 = a2;
               if ( v20 )
               {
-                ExpressDetermineSlotNumber(v20, (_DWORD *)&v45 + 1, a2, 2LL);
+                ExpressDetermineSlotNumber(v20, (_DWORD *)&v45 + 1);
               }
               break;
-            case 0x42696350:
-              v21 = *(_QWORD *)(a2 + 312);
-              if ( v21 && *(_QWORD *)(a2 + 176) )
+            case 1114202960:
+              v21 = *((_QWORD *)a2 + 39);
+              if ( v21 && *((_QWORD *)a2 + 22) )
               {
-                v19 = *(_QWORD *)(v21 + 64);
+                v19 = *(int **)(v21 + 64);
               }
               else
               {
                 v19 = 0LL;
               }
-              v22 = *(_QWORD *)(a2 + 176);
+              v22 = *((_QWORD *)a2 + 22);
               if ( v22 )
               {
                 if ( v19 )
                 {
-                  v23 = *(_QWORD *)(v19 + 144);
+                  v23 = *((_QWORD *)v19 + 18);
                   if ( v23 )
                   {
                     BYTE11(v45) = *(_BYTE *)(v23 + 324);
@@ -196,14 +196,14 @@ LABEL_22:
               }
               else
               {
-                BYTE11(v45) = *(_BYTE *)(a2 + 324);
+                BYTE11(v45) = *((_BYTE *)a2 + 324);
               }
               break;
-            case 0x52696350:
-              v25 = *(_QWORD *)(a2 + 48);
+            case 1382638416:
+              v25 = *((_QWORD *)a2 + 6);
               if ( v25 )
               {
-                v19 = *(_QWORD *)(v25 + 64);
+                v19 = *(int **)(v25 + 64);
               }
               else
               {
@@ -217,23 +217,23 @@ LABEL_22:
         BYTE10(v45) = 0;
         if ( v19 )
         {
-          LODWORD(v45) = (unsigned __int16)(*(_DWORD *)(v19 + 32) >> 8);
-          BYTE8(v45) = *(_BYTE *)(v19 + 32);
-          BYTE9(v45) = *(_BYTE *)(v19 + 36) & 0x1F;
-          BYTE10(v45) = (*(_DWORD *)(v19 + 36) >> 5) & 7;
+          LODWORD(v45) = (unsigned __int16)((unsigned int)v19[8] >> 8);
+          BYTE8(v45) = *((_BYTE *)v19 + 32);
+          BYTE9(v45) = v19[9] & 0x1F;
+          BYTE10(v45) = ((unsigned int)v19[9] >> 5) & 7;
           if ( BYTE11(v45) == 0xFF )
           {
-            v26 = *(_QWORD *)(v19 + 144);
+            v26 = *((_QWORD *)v19 + 18);
             if ( v26 )
             {
               BYTE11(v45) = *(_BYTE *)(v26 + 324);
             }
           }
         }
-        else if ( a2 && *(_DWORD *)a2 == v15 && !*(_QWORD *)(a2 + 176) )
+        else if ( a2 && *a2 == v15 && !*((_QWORD *)a2 + 22) )
         {
-          LODWORD(v45) = (unsigned __int16)(*(_DWORD *)(a2 + 324) >> 8);
-          BYTE8(v45) = *(_BYTE *)(a2 + 324);
+          LODWORD(v45) = (unsigned __int16)((unsigned int)a2[81] >> 8);
+          BYTE8(v45) = *((_BYTE *)a2 + 324);
         }
         *(_QWORD *)&UserData.Size = 4LL;
         UserData.Ptr = (unsigned __int64)&v45;
@@ -261,7 +261,7 @@ LABEL_22:
         {
           goto LABEL_69;
         }
-        if ( *(_DWORD *)a2 == 1147757392 )
+        if ( *a2 == 1147757392 )
         {
           v27 = a2;
 LABEL_69:
@@ -270,9 +270,9 @@ LABEL_69:
           *(_DWORD *)((char *)&v46 + 2) = 0;
           if ( v27 )
           {
-            HIDWORD(v45) = *(_DWORD *)(v27 + 40);
-            LOBYTE(v46) = *(_BYTE *)(v27 + 44);
-            *(_DWORD *)((char *)&v46 + 2) = *(_DWORD *)(v27 + 48);
+            HIDWORD(v45) = v27[10];
+            LOBYTE(v46) = *((_BYTE *)v27 + 44);
+            *(_DWORD *)((char *)&v46 + 2) = v27[12];
           }
           if ( v4 < v13 )
           {
@@ -321,29 +321,29 @@ LABEL_69:
           }
           goto LABEL_79;
         }
-        if ( *(_DWORD *)a2 == v15 )
+        if ( *a2 == v15 )
         {
-          v28 = *(_QWORD *)(a2 + 312);
+          v28 = *((_QWORD *)a2 + 39);
           if ( !v28 )
           {
 LABEL_67:
             v27 = 0LL;
             goto LABEL_69;
           }
-          v29 = *(_QWORD *)(a2 + 176) == 0LL;
+          v29 = *((_QWORD *)a2 + 22) == 0LL;
         }
         else
         {
-          if ( *(_DWORD *)a2 != 1382638416 )
+          if ( *a2 != 1382638416 )
           {
             goto LABEL_69;
           }
-          v28 = *(_QWORD *)(a2 + 48);
+          v28 = *((_QWORD *)a2 + 6);
           v29 = v28 == 0;
         }
         if ( !v29 )
         {
-          v27 = *(_QWORD *)(v28 + 64);
+          v27 = *(int **)(v28 + 64);
           goto LABEL_69;
         }
         goto LABEL_67;

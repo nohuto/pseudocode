@@ -21,20 +21,18 @@ __int64 __fastcall MiValidateExistingImage(unsigned int *a1)
   int v7; // edx
   int v8; // ecx
   __int64 v9; // r13
-  unsigned int v10; // ebp
+  int v10; // ebp
   int v11; // ecx
   _BYTE *v12; // rdi
   int Flink; // r15d
   char v14; // r8
   char v15; // r9
   unsigned int v16; // edi
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  char v19; // bp
-  int v20; // eax
-  char v21; // cl
-  int v22; // eax
-  __int64 v23; // [rsp+90h] [rbp+8h] BYREF
+  __int64 v17; // rcx
+  char v18; // bp
+  int v19; // eax
+  char v20; // cl
+  __int64 v21; // [rsp+90h] [rbp+8h] BYREF
   PVOID Object; // [rsp+98h] [rbp+10h]
 
   v1 = *((_QWORD *)a1 + 8);
@@ -86,8 +84,8 @@ __int64 __fastcall MiValidateExistingImage(unsigned int *a1)
     Flink = (int)KeGetCurrentThread()->ApcState.Process[4].ThreadListHead.Flink;
     v14 = *((_BYTE *)a1 + 24);
     v15 = *(_BYTE *)(v9 + 15) & 0xF;
-    LOBYTE(v23) = 0;
-    result = SeGetImageRequiredSigningLevel((__int64)Object, v10, v14, v15, (char *)&v23);
+    LOBYTE(v21) = 0;
+    result = SeGetImageRequiredSigningLevel((__int64)Object, v10, v14, v15, (char *)&v21);
     if ( (int)result < 0 )
     {
       dword_140E2D878 = 14;
@@ -111,7 +109,7 @@ __int64 __fastcall MiValidateExistingImage(unsigned int *a1)
       }
     }
     v3 = Object;
-    *v12 = v23;
+    *v12 = v21;
   }
   if ( (v11 & 0x40000) != 0 )
   {
@@ -132,29 +130,27 @@ __int64 __fastcall MiValidateExistingImage(unsigned int *a1)
   }
   if ( (*a1 & 0x200) != 0 )
   {
-    v18 = *a1;
-    v19 = *(_BYTE *)(v9 + 15) & 0xF;
-    if ( (v18 & 0x10) != 0
-      || (v18 = *((_QWORD *)a1 + 20), LOBYTE(v17) = *((_BYTE *)a1 + 24), qword_140F05098)
-      && (v22 = guard_dispatch_icall_no_overrides(v16), LOBYTE(v17) = *((_BYTE *)a1 + 24), v22)
-      || (LOBYTE(v18) = v19, !(unsigned int)SeCompareSigningLevels(v18, v17))
+    v17 = *a1;
+    v18 = *(_BYTE *)(v9 + 15) & 0xF;
+    if ( (v17 & 0x10) != 0
+      || (v17 = *((_QWORD *)a1 + 20), qword_140F05098) && (unsigned int)guard_dispatch_icall_no_overrides(v16)
+      || (LOBYTE(v17) = v18, !(unsigned int)SeCompareSigningLevels(v17))
       || (v16 & 0x40000000) != 0 && (*(_DWORD *)(v1 + 92) & 0xC0000) != 0x80000
-      || !v19 && *(char *)(*(_QWORD *)(v9 + 56) + 46LL) < 0 )
+      || !v18 && *(char *)(*(_QWORD *)(v9 + 56) + 46LL) < 0 )
     {
       v4 |= 2u;
     }
-    LOBYTE(v17) = v2;
-    LOBYTE(v18) = v19;
-    v20 = SeCompareSigningLevels(v18, v17);
-    v21 = v4 | 4;
-    if ( v20 )
+    LOBYTE(v17) = v18;
+    v19 = SeCompareSigningLevels(v17);
+    v20 = v4 | 4;
+    if ( v19 )
     {
-      v21 = v4;
+      v20 = v4;
     }
-    v4 = v21;
+    v4 = v20;
     if ( (*a1 & 0x4000000) != 0 )
     {
-      v4 = v21 | 8;
+      v4 = v20 | 8;
     }
   }
   result = MiValidateSectionSigningPolicy(

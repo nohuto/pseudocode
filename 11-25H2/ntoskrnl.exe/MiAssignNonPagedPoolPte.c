@@ -152,7 +152,7 @@ __int64 __fastcall MiAssignNonPagedPoolPte(__int64 a1, unsigned __int64 a2)
     *(_QWORD *)v14 = 0LL;
     if ( (HIWORD(*(_DWORD *)(v14 + 32)) & 0xC0) != 0x40 )
     {
-      MiChangePageAttribute(v14, 1, 1LL);
+      MiChangePageAttribute(v14, 1);
     }
     *(_QWORD *)(v14 + 24) = *(_QWORD *)(v14 + 24) & 0xC000000000000000uLL | 1;
     HIWORD(v28) = HIWORD(*(_DWORD *)(v14 + 32));

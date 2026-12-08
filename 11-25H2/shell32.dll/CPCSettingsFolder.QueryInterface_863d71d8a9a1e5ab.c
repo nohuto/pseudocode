@@ -23,13 +23,12 @@ __int64 __fastcall CPCSettingsFolder::QueryInterface(CPCSettingsFolder *this, st
   _DWORD *v5; // r10
   int CanCastTo; // ebx
   _QWORD *v7; // r8
-  __int64 v8; // r9
-  _DWORD *v9; // r10
-  __int64 v10; // r9
-  _DWORD *v11; // r10
+  _DWORD *v8; // r10
+  __int64 v9; // r9
+  _DWORD *v10; // r10
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, this) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v3 = v4;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
@@ -41,18 +40,17 @@ __int64 __fastcall CPCSettingsFolder::QueryInterface(CPCSettingsFolder *this, st
                 v3);
   if ( CanCastTo < 0 )
   {
-    if ( InlineIsEqualGUID(v9, &GUID_37d84f60_42cb_11ce_8135_00aa004bb851, v7, v8 + 8) )
+    if ( InlineIsEqualGUID(v8, &GUID_37d84f60_42cb_11ce_8135_00aa004bb851) )
     {
-      *v7 = v10;
+      *v7 = v9;
       CanCastTo = 0;
 LABEL_7:
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v7 + 8LL))(*v7);
       return (unsigned int)CanCastTo;
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IContextMenuCB,Microsoft::WRL::ChainInterfaces<IPersistPropertyBag,IPersist,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::ChainInterfaces<IPersistFolder2,IPersistFolder,IPersist,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IThumbnailHandlerFactory,CWRLObjectWithSite>::CanCastTo(
-                  v10 + 8,
-                  v11,
-                  (__int64)v7);
+                  v9 + 8,
+                  v10);
   }
   if ( CanCastTo >= 0 )
   {

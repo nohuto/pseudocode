@@ -30,7 +30,7 @@ __int64 __fastcall HalpMcaReadErrorPresence(__int64 a1, __int64 a2)
   v9 = 0LL;
   while ( v4 < v5 )
   {
-    if ( (unsigned __int8)HalpGetCpuVendor() == 1 && HalpMcaScalableRasSupported )
+    if ( HalpGetCpuVendor() == 1 && HalpMcaScalableRasSupported )
     {
       v7 = 16 * v4 - 1073733631;
     }

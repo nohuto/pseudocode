@@ -15,35 +15,31 @@ void ClearKeyboardStates()
 {
   __int64 v0; // rdx
   __int64 v1; // rcx
-  __int64 v2; // r8
-  __int64 v3; // r9
-  __int64 v4; // rbx
+  __int64 v2; // rbx
   __int64 UserSessionState; // rax
-  __int64 v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  _BYTE v11[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v12; // [rsp+28h] [rbp-10h]
+  __int64 v4; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  _BYTE v7[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v8; // [rsp+28h] [rbp-10h]
 
-  v4 = 0LL;
+  v2 = 0LL;
   if ( (unsigned int)Feature_CopilotKeyRemap__private_IsEnabledDeviceUsageNoInline() )
   {
-    v11[0] = 0;
-    v12 = 0LL;
-    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v11, v0, v2, v3);
+    v7[0] = 0;
+    v8 = 0LL;
+    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v7, v0);
     xxxCompletePendingCopilotKeyBreak(0);
-    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v11);
+    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v7);
   }
   do
   {
-    UserSessionState = W32GetUserSessionState(v1, v0, v2, v3);
-    *(_BYTE *)(UserSessionState + v4++ + 15344) &= 0xAAu;
+    UserSessionState = W32GetUserSessionState(v1, v0);
+    *(_BYTE *)(UserSessionState + v2++ + 15344) &= 0xAAu;
   }
-  while ( v4 < 64 );
-  v6 = W32GetUserSessionState(v1, v0, v2, v3);
-  ++*(_DWORD *)(*(_QWORD *)(v6 + 21040) + 6988LL);
+  while ( v2 < 64 );
+  v4 = W32GetUserSessionState(v1, v0);
+  ++*(_DWORD *)(*(_QWORD *)(v4 + 21040) + 6988LL);
   ClearKeyboardToggleStates();
-  ClearCachedHotkeyModifiers(v8, v7, v9, v10);
+  ClearCachedHotkeyModifiers(v6, v5);
 }

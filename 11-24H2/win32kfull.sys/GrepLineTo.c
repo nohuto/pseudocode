@@ -266,7 +266,7 @@ LABEL_12:
       v76 = v28;
       if ( v54 != 67 )
       {
-        bCvtPts1((__int64)v86, (__int64)&pco, 2LL, EngLineTo);
+        bCvtPts1((__int64)v86, (__int64)&pco, 2LL);
         v29 = v77;
         v28 = v76;
       }
@@ -275,7 +275,7 @@ LABEL_12:
     {
       if ( v54 != 67 )
       {
-        bCvtPts1((__int64)v86, (__int64)&pco, 1LL, EngLineTo);
+        bCvtPts1((__int64)v86, (__int64)&pco, 1LL);
       }
       v56 = *(_QWORD *)(*(_QWORD *)a1 + 976LL);
       v28 = *(int *)(v56 + 8) >> 4;

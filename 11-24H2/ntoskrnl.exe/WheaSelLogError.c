@@ -24,7 +24,7 @@ __int64 __fastcall WheaSelLogError(__int64 a1, unsigned int a2, __int64 a3)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire((__int64)&WheaIpmiContextLock, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&WheaIpmiContextLock, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&WheaIpmiContextLock, 0LL);
   v8 = v6;
   if ( v7 )

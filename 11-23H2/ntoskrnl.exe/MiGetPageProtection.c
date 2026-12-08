@@ -39,29 +39,28 @@ __int64 __fastcall MiGetPageProtection(ULONG_PTR BugCheckParameter2, ULONG_PTR a
   __int64 v22; // rax
   __int64 v23; // r8
   __int64 v24; // rdi
-  __int64 v25; // rdx
-  int v26; // r9d
-  unsigned __int64 v27; // r10
+  int v25; // r9d
+  unsigned __int64 v26; // r10
   _KPROCESS *Process; // rcx
-  __int64 v29; // rdi
-  unsigned __int64 v30; // rbx
+  __int64 v28; // rdi
+  unsigned __int64 v29; // rbx
   __int64 *ProtoPteAddress; // rsi
-  _QWORD *v32; // rdx
-  __int64 v33; // rbx
+  _QWORD *v31; // rdx
+  __int64 v32; // rbx
   struct _LIST_ENTRY *Flink; // rdx
-  __int64 v35; // rax
-  __int64 v36; // rdx
-  unsigned int v37; // esi
-  int v38; // eax
-  int v39; // edx
-  struct _LIST_ENTRY *v40; // r9
-  __int64 v41; // rcx
-  _WORD *v42; // rcx
+  __int64 v34; // rax
+  __int64 v35; // rdx
+  unsigned int v36; // esi
+  int v37; // eax
+  int v38; // edx
+  struct _LIST_ENTRY *v39; // r9
+  __int64 v40; // rcx
+  _WORD *v41; // rcx
   _QWORD *CloneAddress; // rax
-  __int64 v44; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v43; // [rsp+60h] [rbp+8h] BYREF
 
   v5 = a5;
-  v44 = 0LL;
+  v43 = 0LL;
   a5 = 0LL;
   v9 = *(_QWORD *)a2;
   *v5 = 0;
@@ -77,16 +76,16 @@ __int64 __fastcall MiGetPageProtection(ULONG_PTR BugCheckParameter2, ULONG_PTR a
     Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
     if ( Flink )
     {
-      v35 = *((_QWORD *)&Flink->Flink + ((a2 >> 3) & 0x1FF));
-      v36 = v9 | 0x20;
-      if ( (v35 & 0x20) == 0 )
+      v34 = *((_QWORD *)&Flink->Flink + ((a2 >> 3) & 0x1FF));
+      v35 = v9 | 0x20;
+      if ( (v34 & 0x20) == 0 )
       {
-        v36 = v9;
+        v35 = v9;
       }
-      v9 = v36;
-      if ( (v35 & 0x42) != 0 )
+      v9 = v35;
+      if ( (v34 & 0x42) != 0 )
       {
-        v9 = v36 | 0x42;
+        v9 = v35 | 0x42;
       }
     }
   }
@@ -129,64 +128,64 @@ __int64 __fastcall MiGetPageProtection(ULONG_PTR BugCheckParameter2, ULONG_PTR a
     }
     if ( !MiIsPrototypePteVadLookup(v9) )
     {
-      if ( MI_PROTO_FORMAT_COMBINED(v9, v25) )
+      if ( MI_PROTO_FORMAT_COMBINED(v9) )
       {
-        v42 = **(_WORD ***)(((v27 - 32) & 0xFFFFFFFFFFFFF000uLL) + 0x10);
+        v41 = **(_WORD ***)(((v26 - 32) & 0xFFFFFFFFFFFFF000uLL) + 0x10);
       }
       else
       {
         Process = KeGetCurrentThread()->ApcState.Process;
         if ( !Process[1].Affinity.StaticBitmap[12]
-          || (CloneAddress = MiLocateCloneAddress((__int64)Process, v27)) == 0LL )
+          || (CloneAddress = MiLocateCloneAddress((__int64)Process, v26)) == 0LL )
         {
-          if ( v26 != 32 || (v11 & 0xF80) != 0x380 )
+          if ( v25 != 32 || (v11 & 0xF80) != 0x380 )
           {
             KeBugCheckEx(0x1Au, 0x41202uLL, a2, v9, BugCheckParameter2);
           }
           *v5 = **(_WORD **)(qword_140C67488 + 8LL * (*(_WORD *)(**(_QWORD **)(BugCheckParameter2 + 72) + 60LL) & 0x3FF));
-          return MiGetImageProtoProtection(BugCheckParameter2, v27, 1023LL);
+          return MiGetImageProtoProtection(BugCheckParameter2, v26);
         }
-        v42 = *(_WORD **)(CloneAddress[7] + 24LL);
+        v41 = *(_WORD **)(CloneAddress[7] + 24LL);
       }
-      *v5 = *v42;
-      return (unsigned int)MmMakeProtectNotWriteCopy[(unsigned int)MiCaptureProtectionFromLockedProto(v27)];
+      *v5 = *v41;
+      return (unsigned int)MmMakeProtectNotWriteCopy[(unsigned int)MiCaptureProtectionFromLockedProto(v26)];
     }
-    v29 = (v9 >> 5) & 0x1F;
+    v28 = (v9 >> 5) & 0x1F;
     if ( (v11 & 0x200000) == 0 )
     {
       *v5 = **(_WORD **)(qword_140C67488 + 8LL * (*(_WORD *)(**(_QWORD **)(BugCheckParameter2 + 72) + 60LL) & 0x3FF));
-      v30 = (unsigned __int64)((__int64)(a2 << 25) >> 16) >> 12;
-      ProtoPteAddress = (__int64 *)MiGetProtoPteAddress(BugCheckParameter2, v30, 4, &a5);
+      v29 = (unsigned __int64)((__int64)(a2 << 25) >> 16) >> 12;
+      ProtoPteAddress = (__int64 *)MiGetProtoPteAddress(BugCheckParameter2, v29, 4, &a5);
       if ( !ProtoPteAddress )
       {
         return 0LL;
       }
-      v32 = *(_QWORD **)(BugCheckParameter2 + 120);
-      if ( (__int64)v32 < 0
-        && v30
-         - (*(unsigned int *)(BugCheckParameter2 + 24) | ((unsigned __int64)*(unsigned __int8 *)(BugCheckParameter2 + 32) << 32)) > (unsigned __int64)(*v32 - 1LL) >> 12 )
+      v31 = *(_QWORD **)(BugCheckParameter2 + 120);
+      if ( (__int64)v31 < 0
+        && v29
+         - (*(unsigned int *)(BugCheckParameter2 + 24) | ((unsigned __int64)*(unsigned __int8 *)(BugCheckParameter2 + 32) << 32)) > (unsigned __int64)(*v31 - 1LL) >> 12 )
       {
         return 0LL;
       }
       if ( !*(_QWORD *)(*(_QWORD *)a5 + 64LL) && (*(_DWORD *)(*(_QWORD *)a5 + 56LL) & 0x2000) == 0 )
       {
-        if ( (int)MiTryLockProtoPoolPageAtDpc(ProtoPteAddress, (__int64)v32, &v44, 0LL) < 0 )
+        if ( (int)MiTryLockProtoPoolPageAtDpc(ProtoPteAddress, (__int64)v31, &v43, 0LL) < 0 )
         {
           *a3 = ProtoPteAddress;
-          LODWORD(v29) = 256;
+          LODWORD(v28) = 256;
         }
         else
         {
-          v33 = *ProtoPteAddress;
-          MiUnlockProtoPoolPage(v44, 2u);
-          if ( !v33 )
+          v32 = *ProtoPteAddress;
+          MiUnlockProtoPoolPage(v43, 2u);
+          if ( !v32 )
           {
             return 0LL;
           }
         }
       }
     }
-    return (unsigned int)v29;
+    return (unsigned int)v28;
   }
   v13 = (v9 >> 12) & 0xFFFFFFFFFFLL;
   v14 = 6 * v13;
@@ -196,35 +195,35 @@ __int64 __fastcall MiGetPageProtection(ULONG_PTR BugCheckParameter2, ULONG_PTR a
     {
       *v5 = (*(_QWORD *)(48 * v13 - 0x220000000000LL + 40) >> 43) & 0x3FF;
     }
-    v37 = (v11 >> 7) & 0x1F;
+    v36 = (v11 >> 7) & 0x1F;
     if ( (v9 & 0x18) == 8 )
     {
-      v37 |= 0x18u;
+      v36 |= 0x18u;
     }
     else if ( (v9 & 0x10) != 0 )
     {
-      v37 |= 8u;
+      v36 |= 8u;
     }
-    return v37;
+    return v36;
   }
   else
   {
     if ( v12 == 64 )
     {
-      LOBYTE(v38) = MiRotatedToFrameBuffer(a2);
-      if ( v38 )
+      LOBYTE(v37) = MiRotatedToFrameBuffer(a2);
+      if ( v37 )
       {
         LODWORD(v20) = 4;
         if ( (v9 & 0x800) == 0 )
         {
           LODWORD(v20) = 1;
         }
-        v39 = v11 & 0xC00;
-        if ( (v11 & 0x380) != 0 && v39 == 3072 )
+        v38 = v11 & 0xC00;
+        if ( (v11 & 0x380) != 0 && v38 == 3072 )
         {
           LODWORD(v20) = v20 | 0x18;
         }
-        else if ( v39 == 1024 )
+        else if ( v38 == 1024 )
         {
           LODWORD(v20) = v20 | 8;
         }
@@ -254,15 +253,15 @@ __int64 __fastcall MiGetPageProtection(ULONG_PTR BugCheckParameter2, ULONG_PTR a
           && (v17 & 1) != 0
           && ((v17 & 0x20) == 0 || (v17 & 0x42) == 0) )
         {
-          v40 = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
-          if ( v40 )
+          v39 = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
+          if ( v39 )
           {
-            v41 = *((_QWORD *)&v40->Flink + ((v16 >> 3) & 0x1FF));
-            if ( (v41 & 0x20) != 0 )
+            v40 = *((_QWORD *)&v39->Flink + ((v16 >> 3) & 0x1FF));
+            if ( (v40 & 0x20) != 0 )
             {
               v17 |= 0x20uLL;
             }
-            if ( (v41 & 0x42) != 0 )
+            if ( (v40 & 0x42) != 0 )
             {
               v17 |= 0x42uLL;
             }

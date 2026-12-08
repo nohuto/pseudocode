@@ -39,15 +39,15 @@ __int64 __fastcall NtUserRegisterClassExWOW(
   unsigned int *v16; // rbx
   unsigned __int16 v17; // cx
   ULONG64 v18; // r8
-  unsigned __int64 *v19; // rdx
+  ULONG64 v19; // rdx
   ULONG_PTR v20; // rax
   char *v21; // r12
-  unsigned __int64 v22; // r8
-  unsigned __int16 v23; // cx
-  unsigned __int64 v24; // r9
-  __int16 v25; // r15
-  ULONG_PTR v26; // rax
-  char *v27; // r12
+  unsigned __int16 v22; // cx
+  unsigned __int64 v23; // r9
+  __int16 v24; // r15
+  ULONG_PTR v25; // rax
+  char *v26; // r12
+  unsigned __int64 v27; // r8
   __int64 v28; // rdx
   __int64 v29; // rcx
   __int16 Atom; // r15
@@ -146,7 +146,7 @@ __int64 __fastcall NtUserRegisterClassExWOW(
         }
         v17 = Src;
         v18 = ULong64FromUser + (unsigned __int16)Src + 2LL;
-        if ( v18 <= ULong64FromUser || (v19 = (unsigned __int64 *)MmUserProbeAddress, v18 >= MmUserProbeAddress) )
+        if ( v18 <= ULong64FromUser || (v19 = MmUserProbeAddress, v18 >= MmUserProbeAddress) )
         {
           ExRaiseAccessViolation();
         }
@@ -162,7 +162,7 @@ __int64 __fastcall NtUserRegisterClassExWOW(
       else
       {
         v17 = Src;
-        v19 = (unsigned __int64 *)MmUserProbeAddress;
+        v19 = MmUserProbeAddress;
       }
       if ( (ULong64FromUser & 0xFFFFFFFFFFFF0000uLL) != 0 )
       {
@@ -184,18 +184,17 @@ __int64 __fastcall NtUserRegisterClassExWOW(
           (__int64)Win32FreePool);
         memmove(v21, Src_8, Size);
         *(_WORD *)&v21[Size & 0xFFFFFFFFFFFFFFFEuLL] = 0;
-        v19 = (unsigned __int64 *)MmUserProbeAddress;
+        v19 = MmUserProbeAddress;
       }
-      v22 = v15 & 0xFFFFFFFFFFFF0000uLL;
       if ( (v15 & 0xFFFFFFFFFFFF0000uLL) != 0 )
       {
         if ( (v15 & 1) != 0 )
         {
           ExRaiseDatatypeMisalignment();
         }
-        v23 = (unsigned __int16)v38[0];
-        v24 = v15 + LOWORD(v38[0]) + 2LL;
-        if ( v24 <= v15 || v24 >= *v19 )
+        v22 = (unsigned __int16)v38[0];
+        v23 = v15 + LOWORD(v38[0]) + 2LL;
+        if ( v23 <= v15 || v23 >= *(_QWORD *)v19 )
         {
           ExRaiseAccessViolation();
         }
@@ -210,31 +209,31 @@ __int64 __fastcall NtUserRegisterClassExWOW(
       }
       else
       {
-        v23 = (unsigned __int16)v38[0];
+        v22 = (unsigned __int16)v38[0];
       }
-      if ( v22 )
+      if ( (v15 & 0xFFFFFFFFFFFF0000uLL) != 0 )
       {
-        Sizea = v23;
-        v25 = v23 + 2;
-        if ( (unsigned __int16)(v23 + 2) < v23 )
+        Sizea = v22;
+        v24 = v22 + 2;
+        if ( (unsigned __int16)(v22 + 2) < v22 )
         {
           ExRaiseStatus(STATUS_INTEGER_OVERFLOW);
         }
-        v26 = Win32AllocPoolWithQuotaZInit((unsigned __int16)(v23 + 2), 2020897621LL);
-        v27 = (char *)v26;
-        *((_QWORD *)&v45 + 1) = v26;
-        if ( !v26 )
+        v25 = Win32AllocPoolWithQuotaZInit((unsigned __int16)(v22 + 2), 2020897621LL);
+        v26 = (char *)v25;
+        *((_QWORD *)&v45 + 1) = v25;
+        if ( !v25 )
         {
           ExRaiseStatus(STATUS_NO_MEMORY);
         }
         Win32RawLockedItemBase<unsigned short,&void Win32FreePool(void *),1,1,1>::ManualLock<void>(
           v46,
-          v26,
+          v25,
           (__int64)Win32FreePool);
-        memmove(v27, v38[1], Sizea);
-        *(_WORD *)&v27[Sizea & 0xFFFFFFFFFFFFFFFEuLL] = 0;
-        WORD1(v45) = v25;
-        v19 = (unsigned __int64 *)MmUserProbeAddress;
+        memmove(v26, v38[1], Sizea);
+        *(_WORD *)&v26[Sizea & 0xFFFFFFFFFFFFFFFEuLL] = 0;
+        WORD1(v45) = v24;
+        v19 = MmUserProbeAddress;
       }
       if ( (*((_QWORD *)&v41 + 1) & 0xFFFFFFFFFFFF0000uLL) != 0 )
       {
@@ -242,8 +241,8 @@ __int64 __fastcall NtUserRegisterClassExWOW(
         {
           ExRaiseDatatypeMisalignment();
         }
-        v22 = *((_QWORD *)&v41 + 1) + (unsigned __int16)v41 + 2LL;
-        if ( v22 <= *((_QWORD *)&v41 + 1) || v22 >= *v19 )
+        v27 = *((_QWORD *)&v41 + 1) + (unsigned __int16)v41 + 2LL;
+        if ( v27 <= *((_QWORD *)&v41 + 1) || v27 >= *(_QWORD *)v19 )
         {
           ExRaiseAccessViolation();
         }
@@ -261,7 +260,7 @@ __int64 __fastcall NtUserRegisterClassExWOW(
       *((_QWORD *)&v51 + 1) = *((_QWORD *)&v41 + 1);
       if ( (*(_DWORD *)(*((_QWORD *)v37 + 57) + 12LL) & 0x2000) != 0 || (unsigned int)RegisterDefaultClass(Str1_8) )
       {
-        LODWORD(v29) = v53;
+        v29 = v53;
         if ( (v53 & 0xFFFFFFFFFFFF0000uLL) != 0 )
         {
           Atom = UserFindAtom(v53);
@@ -275,8 +274,8 @@ __int64 __fastcall NtUserRegisterClassExWOW(
         {
           for ( j = 0; j < 5; ++j )
           {
-            v29 = *(_QWORD *)(W32GetUserSessionState(v29, (_DWORD)v19, v22) + 21040);
-            LODWORD(v19) = 6 * j;
+            v29 = *(_QWORD *)(W32GetUserSessionState(v29, v19) + 21040);
+            v19 = 6LL * j;
             if ( Atom == *(_WORD *)(v29 + 2LL * (((unsigned int)gDefaultServerClasses[12 * j] >> 3) & 0x1F) + 868) )
             {
               v32 = HIWORD(gDefaultServerClasses[12 * j + 1]);
@@ -303,7 +302,7 @@ __int64 __fastcall NtUserRegisterClassExWOW(
         v12 = RegisterClassEx((__int64)&v48, &v55, a5, v10);
       }
 LABEL_63:
-      Win32RawLockedNtObject<tagDESKTOP>::~Win32RawLockedNtObject<tagDESKTOP>((__int64)v46, (__int64)v19);
+      Win32RawLockedNtObject<tagDESKTOP>::~Win32RawLockedNtObject<tagDESKTOP>((__int64)v46, v19);
       Win32RawLockedNtObject<tagDESKTOP>::~Win32RawLockedNtObject<tagDESKTOP>((__int64)BugCheckParameter2, v28);
     }
   }

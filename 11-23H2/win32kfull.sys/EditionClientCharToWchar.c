@@ -6,7 +6,7 @@
  *     xxxClientCharToWchar
  */
 
-__int64 __fastcall EditionClientCharToWchar(__int16 a1, __int64 a2)
+__int64 __fastcall EditionClientCharToWchar(__int16 a1, __int16 a2)
 {
   return xxxClientCharToWchar(a1, a2);
 }

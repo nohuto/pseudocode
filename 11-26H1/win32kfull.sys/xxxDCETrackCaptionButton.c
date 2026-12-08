@@ -87,7 +87,7 @@ __int64 __fastcall xxxDCETrackCaptionButton(struct tagWND *a1, int a2)
     v21 = 1;
     v12 = 1;
     SetOrClrWF(1, a1, v6, 1);
-    xxxWindowEvent(0x800Au, (__int64 *)a1, 0xFFFFFFFE, v5, 0);
+    xxxWindowEvent(0x800Au, (__int64 *)a1, -2, v5, 0);
   }
   else
   {
@@ -122,7 +122,7 @@ __int64 __fastcall xxxDCETrackCaptionButton(struct tagWND *a1, int a2)
             v12 = v20 == a2;
             v21 = v20 == a2;
             SetOrClrWF(v21, a1, v6, 1);
-            xxxWindowEvent(0x800Au, (__int64 *)a1, 0xFFFFFFFE, v5, 0);
+            xxxWindowEvent(0x800Au, (__int64 *)a1, -2, v5, 0);
           }
         }
       }
@@ -151,7 +151,7 @@ __int64 __fastcall xxxDCETrackCaptionButton(struct tagWND *a1, int a2)
     if ( v12 && v11 != 0xF180 )
     {
       SetOrClrWF(0, a1, v6, 1);
-      xxxWindowEvent(0x800Au, (__int64 *)a1, 0xFFFFFFFE, v5, 0);
+      xxxWindowEvent(0x800Au, (__int64 *)a1, -2, v5, 0);
     }
     if ( HIDWORD(v22) )
     {

@@ -62,8 +62,8 @@ __int16 __fastcall xxxCallJournalRecordHook(__int64 a1)
   {
     *(_QWORD *)&v10[1] = *(_QWORD *)(a1 + 52);
   }
-  GlobalValid = (struct tagHOOK *)PhkFirstGlobalValid(gptiCurrent, 0LL);
-  xxxCallHook2(GlobalValid, 0LL, 0LL, (__int64)v10, &v12, 0);
+  GlobalValid = (struct tagHOOK *)PhkFirstGlobalValid(gptiCurrent, 0);
+  xxxCallHook2(GlobalValid, 0, 0LL, (__int64)v10, &v12, 0);
   v8 = *(_DWORD *)(a1 + 24);
   if ( (unsigned int)(v8 - 512) > 0xE )
   {

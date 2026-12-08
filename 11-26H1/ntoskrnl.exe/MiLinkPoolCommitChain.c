@@ -51,7 +51,7 @@ char __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
   if ( (*(_BYTE *)(a1 + 100) & 4) != 0 )
   {
     v12 = ((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-    DemandZeroPte = MiMakeDemandZeroPte(24, *(_QWORD *)v12);
+    DemandZeroPte = MiMakeDemandZeroPte(24);
     if ( v14 != DemandZeroPte )
     {
       v18 = MiMakeDemandZeroPte(16);

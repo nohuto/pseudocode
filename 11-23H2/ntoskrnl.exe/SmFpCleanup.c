@@ -42,7 +42,7 @@ void __fastcall SmFpCleanup(__int64 a1)
         }
         else if ( v3 == 3 )
         {
-          SmAcquireReleaseCharges(*(_QWORD *)(a1 + 32), (unsigned __int64)*v2 << 12, 1, 1LL);
+          SmAcquireReleaseCharges(*(_QWORD *)(a1 + 32), (unsigned __int64)*v2 << 12, 1, 1);
         }
         else
         {

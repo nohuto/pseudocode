@@ -11,5 +11,5 @@ void __fastcall CRefUnRefPointerMsgId::UnReferenceOnThreadTermination(__int64 a1
   __int64 v2; // rax
 
   v2 = SGDGetUserSessionState(a1);
-  CTouchProcessor::UnreferenceMsgDataExternal(*(struct _KTHREAD ***)(v2 + 3424), a1, 8, 0LL);
+  CTouchProcessor::UnreferenceMsgDataExternal(*(struct _KTHREAD ***)(v2 + 3424), a1, 8);
 }

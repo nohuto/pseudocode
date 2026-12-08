@@ -95,7 +95,7 @@ NTSTATUS NtWaitForKeyedEvent(HANDLE KeyedEventHandle, PVOID KeyValue, BOOLEAN Al
   v12 = (unsigned __int64 *)&v11[24 * (((unsigned __int64)KeyValue >> 5) & 0x3F)];
   v13 = (struct _LIST_ENTRY *)(v12 + 1);
   --CurrentThread->KernelApcDisable;
-  v14 = KeAbPreAcquire((__int64)v12, 0LL, 0LL);
+  v14 = KeAbPreAcquire((__int64)v12, 0LL);
   v15 = v14;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
   {
@@ -159,7 +159,7 @@ LABEL_18:
     goto LABEL_22;
   }
   --CurrentThread->KernelApcDisable;
-  v22 = KeAbPreAcquire((__int64)v12, 0LL, 0LL);
+  v22 = KeAbPreAcquire((__int64)v12, 0LL);
   v23 = v22;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
   {

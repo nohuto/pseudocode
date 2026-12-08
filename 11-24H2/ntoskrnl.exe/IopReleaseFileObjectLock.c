@@ -266,5 +266,5 @@ LABEL_36:
       ObpRemoveObjectRoutine(BugCheckParameter2 - 48, 0LL);
     }
   }
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

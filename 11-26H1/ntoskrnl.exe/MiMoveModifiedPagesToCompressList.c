@@ -16,8 +16,7 @@ void __fastcall MiMoveModifiedPagesToCompressList(__int64 a1)
   unsigned __int8 v3; // al
   unsigned __int64 v4; // rdi
   __int64 v5; // rbp
-  __int64 v6; // r9
-  __int64 v7; // r8
+  int v6; // r9d
 
   for ( i = *(_QWORD *)(a1 + 4352); i != 0x3FFFFFFFFFLL; i = *(_QWORD *)(a1 + 4352) )
   {
@@ -34,7 +33,7 @@ void __fastcall MiMoveModifiedPagesToCompressList(__int64 a1)
                                  *(_QWORD *)(a1 + 8LL * *(unsigned int *)(a1 + 1316) + 22304),
                                  3u,
                                  0);
-        MiInsertPageInList(48 * i - 0x220000000000LL, v6 + 8, v7, v6);
+        MiInsertPageInList(48 * i - 0x220000000000LL, v6 + 8);
       }
       _InterlockedAnd64((volatile signed __int64 *)(v5 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       if ( (unsigned __int8)v4 < 2u )

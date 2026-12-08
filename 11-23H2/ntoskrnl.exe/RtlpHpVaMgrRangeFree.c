@@ -27,5 +27,5 @@ __int64 __fastcall RtlpHpVaMgrRangeFree(__int64 a1, __int64 a2)
   }
   v5 = v3 << 20;
   RtlpHpVaMgrRangeCleanup(a1, (char *)a2);
-  return RtlpHpEnvFreeVA(&v6, (ULONG_PTR *)&v5, 0x8000LL);
+  return RtlpHpEnvFreeVA(&v6, (ULONG_PTR *)&v5, 0x8000);
 }

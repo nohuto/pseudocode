@@ -6,8 +6,7 @@
  *     ?xxxUserBeep@@YAHKK_N@Z
  */
 
-__int64 __fastcall EditionUserBeep(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall EditionUserBeep(__int64 a1, __int64 a2)
 {
-  LOBYTE(a3) = 1;
-  return xxxUserBeep(a1, a2, a3, a4);
+  return xxxUserBeep(a1, a2, 1);
 }

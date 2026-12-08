@@ -6,7 +6,7 @@
  *     KeCopyPageNoOverride
  */
 
-__int64 __fastcall KeCopyPageMfence(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall KeCopyPageMfence(__int64 a1, __int64 a2, int a3)
 {
   __int64 result; // rax
   __int64 v4; // rdx
@@ -15,10 +15,10 @@ __int64 __fastcall KeCopyPageMfence(__int64 a1, __int64 a2, __int64 a3)
   __m128i v7; // xmm2
   __m128i v8; // xmm3
 
-  if ( (_DWORD)a3 == 2 )
+  if ( a3 == 2 )
   {
     _mm_mfence();
-    return KeCopyPageNoOverride(a1, a2, a3);
+    return KeCopyPageNoOverride(a1, a2);
   }
   else
   {

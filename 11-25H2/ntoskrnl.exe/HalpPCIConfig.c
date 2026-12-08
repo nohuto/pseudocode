@@ -46,34 +46,33 @@ ULONG_PTR __fastcall HalpPCIConfig(
   __int16 v21; // r11
   unsigned __int8 v22; // r10
   __int64 v23; // rbx
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // rdx
-  unsigned __int64 v27; // rdi
-  char *v28; // r13
-  unsigned int v29; // eax
-  unsigned int v30; // r8d
-  signed __int32 v41[8]; // [rsp+0h] [rbp-100h] BYREF
+  __int64 v24; // rcx
+  __int64 v25; // rdx
+  unsigned __int64 v26; // rdi
+  char *v27; // r13
+  unsigned int v28; // eax
+  unsigned int v29; // r8d
+  signed __int32 v40[8]; // [rsp+0h] [rbp-100h] BYREF
   ULONG_PTR BugCheckParameter4; // [rsp+20h] [rbp-E0h]
-  __int64 v43; // [rsp+28h] [rbp-D8h]
-  __int64 v44; // [rsp+30h] [rbp-D0h]
-  unsigned __int8 v45; // [rsp+50h] [rbp-B0h]
-  __int16 v46; // [rsp+52h] [rbp-AEh]
-  void *v47; // [rsp+58h] [rbp-A8h]
-  __int128 v48; // [rsp+60h] [rbp-A0h] BYREF
-  unsigned int v49; // [rsp+70h] [rbp-90h]
-  int v50; // [rsp+74h] [rbp-8Ch]
-  int v51; // [rsp+78h] [rbp-88h]
-  unsigned int v52; // [rsp+7Ch] [rbp-84h]
+  __int64 v42; // [rsp+28h] [rbp-D8h]
+  __int64 v43; // [rsp+30h] [rbp-D0h]
+  unsigned __int8 v44; // [rsp+50h] [rbp-B0h]
+  __int16 v45; // [rsp+52h] [rbp-AEh]
+  void *v46; // [rsp+58h] [rbp-A8h]
+  __int128 v47; // [rsp+60h] [rbp-A0h] BYREF
+  unsigned int v48; // [rsp+70h] [rbp-90h]
+  int v49; // [rsp+74h] [rbp-8Ch]
+  int v50; // [rsp+78h] [rbp-88h]
+  unsigned int v51; // [rsp+7Ch] [rbp-84h]
   _OWORD Src[4]; // [rsp+80h] [rbp-80h] BYREF
-  __int64 v54; // [rsp+C0h] [rbp-40h]
-  __int128 v55; // [rsp+D0h] [rbp-30h]
+  __int64 v53; // [rsp+C0h] [rbp-40h]
+  __int128 v54; // [rsp+D0h] [rbp-30h]
 
   v7 = a2;
   v8 = (unsigned __int16)a1;
-  v45 = a2;
-  v46 = a1;
-  v47 = a4;
+  v44 = a2;
+  v45 = a1;
+  v46 = a4;
   v9 = a3;
   if ( HalpIommuSkipPciConfigDisabled )
   {
@@ -92,10 +91,10 @@ ULONG_PTR __fastcall HalpPCIConfig(
     a1 = v12[116];
     if ( (a1 & 8) != 0 && v12[118] == v8 && v12[119] == v7 )
     {
-      v30 = v12[120];
-      a1 = (unsigned int)v9 ^ v30;
+      v29 = v12[120];
+      a1 = (unsigned int)v9 ^ v29;
       if ( (((unsigned __int8)v9 ^ *((_BYTE *)v12 + 480)) & 0x1F) == 0
-        && (((unsigned __int8)v9 ^ (unsigned __int8)v30) & 0xE0) == 0 )
+        && (((unsigned __int8)v9 ^ (unsigned __int8)v29) & 0xE0) == 0 )
       {
         v11 = 1;
       }
@@ -113,16 +112,16 @@ LABEL_6:
       if ( (__int64 (__fastcall *)(int, int, int, int, int, int, size_t, void *))qword_140FC20E8 == VslAccessPciDevice )
       {
         v15 = a4;
-        v54 = 0LL;
+        v53 = 0LL;
         v16 = Size;
-        v52 = BugCheckParameter3;
+        v51 = BugCheckParameter3;
         v17 = 0;
-        v49 = v7;
-        v50 = v9 & 0x1F;
-        v51 = (unsigned __int8)v9 >> 5;
-        v48 = 0LL;
-        BYTE8(v48) = a7 == 1;
-        HIDWORD(v48) = v8;
+        v48 = v7;
+        v49 = v9 & 0x1F;
+        v50 = (unsigned __int8)v9 >> 5;
+        v47 = 0LL;
+        BYTE8(v47) = a7 == 1;
+        HIDWORD(v47) = v8;
         memset(Src, 0, sizeof(Src));
         if ( Size )
         {
@@ -142,7 +141,7 @@ LABEL_6:
             {
               memmove((char *)Src + 8, v15, v18);
             }
-            result = VslpEnterIumSecureMode(2u, 269, 0, (__int64)&v48);
+            result = VslpEnterIumSecureMode(2u, 269, 0, (__int64)&v47);
             v17 = result;
             if ( (result & 0x80000000) == 0LL )
             {
@@ -152,23 +151,23 @@ LABEL_6:
               }
               v15 += LODWORD(Src[0]);
               v16 -= LODWORD(Src[0]);
-              v52 += LODWORD(Src[0]);
+              v51 += LODWORD(Src[0]);
             }
           }
           while ( v16 );
-          LOBYTE(v7) = v45;
+          LOBYTE(v7) = v44;
         }
         v19 = BugCheckParameter3;
       }
       else
       {
         v19 = BugCheckParameter3;
-        LODWORD(v44) = Size;
-        LODWORD(v43) = BugCheckParameter3;
+        LODWORD(v43) = Size;
+        LODWORD(v42) = BugCheckParameter3;
         LODWORD(BugCheckParameter4) = (unsigned __int8)v9 >> 5;
         LOBYTE(a1) = a7 == 1;
-        result = guard_dispatch_icall_no_overrides(a1, v8, v7, v9 & 0x1F, BugCheckParameter4, v43, v44, a4);
-        LOBYTE(v7) = v45;
+        result = guard_dispatch_icall_no_overrides(a1, v8, v7, v9 & 0x1F, BugCheckParameter4, v42, v43, a4);
+        LOBYTE(v7) = v44;
         v17 = result;
       }
       if ( v17 >= 0 )
@@ -211,18 +210,18 @@ LABEL_6:
     }
     if ( v19 + Size > 0x1000 )
     {
-      v22 = v45;
-      v21 = v46;
+      v22 = v44;
+      v21 = v45;
     }
     else
     {
-      v55 = 0LL;
+      v54 = 0LL;
       if ( HalpPciAmdK8SpecialLocationHack == -1 )
       {
         _RAX = 0LL;
         __asm { cpuid }
-        *(_QWORD *)&v55 = __PAIR64__(_RBX, _RAX);
-        *((_QWORD *)&v55 + 1) = __PAIR64__(_RDX, _RCX);
+        *(_QWORD *)&v54 = __PAIR64__(_RBX, _RAX);
+        *((_QWORD *)&v54 + 1) = __PAIR64__(_RDX, _RCX);
         if ( (_DWORD)_RBX != 1752462657 )
         {
           goto LABEL_73;
@@ -237,9 +236,9 @@ LABEL_6:
         }
         _RAX = 1LL;
         __asm { cpuid }
-        LODWORD(v55) = _RAX;
-        *(_QWORD *)((char *)&v55 + 4) = __PAIR64__(_RCX, _RBX);
-        HIDWORD(v55) = _RDX;
+        LODWORD(v54) = _RAX;
+        *(_QWORD *)((char *)&v54 + 4) = __PAIR64__(_RCX, _RBX);
+        HIDWORD(v54) = _RDX;
         if ( (((unsigned int)_RAX >> 8) & 0xF) != 0xF || (_RAX & 0xFF00000) != 0 )
         {
 LABEL_73:
@@ -251,13 +250,13 @@ LABEL_73:
       else if ( HalpPciAmdK8SpecialLocationHack != 1 )
       {
 LABEL_33:
-        v21 = v46;
-        v22 = v45;
+        v21 = v45;
+        v22 = v44;
         goto LABEL_34;
       }
-      v21 = v46;
-      v22 = v45;
-      if ( v46 || v45 || (v9 & 0x1F) < 0x18 )
+      v21 = v45;
+      v22 = v44;
+      if ( v45 || v44 || (v9 & 0x1F) < 0x18 )
       {
 LABEL_34:
         while ( v14 < HalpPciMcfgTableCount )
@@ -265,37 +264,36 @@ LABEL_34:
           v23 = HalpPciMcfgTable + 16LL * v14;
           if ( v21 == *(_WORD *)(v23 + 52) && v22 >= *(_BYTE *)(v23 + 54) && v22 <= *(_BYTE *)(v23 + 55) )
           {
-            v24 = (unsigned __int8)v9 >> 5;
-            v25 = *(_QWORD *)(v23 + 44) + ((v24 + 8 * ((v9 & 0x1F) + 32LL * v22)) << 12);
-            if ( !v25 )
+            v24 = *(_QWORD *)(v23 + 44) + ((((unsigned __int8)v9 >> 5) + 8 * ((v9 & 0x1F) + 32LL * v22)) << 12);
+            if ( !v24 )
             {
               break;
             }
-            v27 = HalpPciMapMmConfigPhysicalAddress(v25, v24);
+            v26 = HalpPciMapMmConfigPhysicalAddress(v24);
             if ( Size )
             {
-              v28 = (char *)v47;
+              v27 = (char *)v46;
               do
               {
-                v29 = guard_dispatch_icall_no_overrides(v27, v28, v19);
-                v19 += v29;
-                v28 += v29;
-                v13 -= v29;
+                v28 = guard_dispatch_icall_no_overrides(v26, v27, v19);
+                v19 += v28;
+                v27 += v28;
+                v13 -= v28;
               }
               while ( v13 );
             }
-            _InterlockedOr(v41, 0);
-            return HalpPCIReleaseConfigSpaceLock(CurrentIrql, v26);
+            _InterlockedOr(v40, 0);
+            return HalpPCIReleaseConfigSpaceLock(CurrentIrql, v25);
           }
           ++v14;
         }
       }
     }
-    if ( !HalpPciAccessIoConfigSpace(v21, v22, v9, (__int64)v47, v19, Size, a7) && !a7 )
+    if ( !HalpPciAccessIoConfigSpace(v21, v22, v9, (__int64)v46, v19, Size, a7) && !a7 )
     {
-      memset_0(v47, 255, Size);
+      memset_0(v46, 255, Size);
     }
-    return HalpPCIReleaseConfigSpaceLock(CurrentIrql, v26);
+    return HalpPCIReleaseConfigSpaceLock(CurrentIrql, v25);
   }
   else if ( !a7 )
   {

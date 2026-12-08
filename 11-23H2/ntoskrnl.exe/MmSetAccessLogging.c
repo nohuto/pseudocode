@@ -14,18 +14,15 @@
 
 __int64 __fastcall MmSetAccessLogging(int a1, int a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
   __int64 result; // rax
   unsigned __int64 OldIrql; // rbx
-  unsigned __int64 v9; // rbx
+  unsigned __int64 v6; // rbx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r8
-  bool v13; // zf
-  struct _KPRCB *v14; // r10
-  _DWORD *v15; // r8
+  bool v10; // zf
+  struct _KPRCB *v11; // r10
+  _DWORD *v12; // r8
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -34,7 +31,7 @@ __int64 __fastcall MmSetAccessLogging(int a1, int a2)
   dword_140C680AC = a2;
   if ( a1 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v4, v5, v6);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     result = (unsigned int)KiIrqlFlags;
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
@@ -48,9 +45,9 @@ __int64 __fastcall MmSetAccessLogging(int a1, int a2)
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
         result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v13 = ((unsigned int)result & SchedulerAssist[5]) == 0;
+        v10 = ((unsigned int)result & SchedulerAssist[5]) == 0;
         SchedulerAssist[5] &= result;
-        if ( v13 )
+        if ( v10 )
         {
           result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
@@ -78,8 +75,8 @@ __int64 __fastcall MmSetAccessLogging(int a1, int a2)
       stru_140C68088.Parameter = (void *)1;
       ExQueueWorkItem(&stru_140C68088, DelayedWorkQueue);
     }
-    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v4, v5, v6);
-    v9 = LockHandle.OldIrql;
+    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    v6 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       result = KeGetCurrentIrql();
@@ -88,18 +85,18 @@ __int64 __fastcall MmSetAccessLogging(int a1, int a2)
         && LockHandle.OldIrql <= 0xFu
         && (unsigned __int8)result >= 2u )
       {
-        v14 = KeGetCurrentPrcb();
-        v15 = v14->SchedulerAssist;
+        v11 = KeGetCurrentPrcb();
+        v12 = v11->SchedulerAssist;
         result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v13 = ((unsigned int)result & v15[5]) == 0;
-        v15[5] &= result;
-        if ( v13 )
+        v10 = ((unsigned int)result & v12[5]) == 0;
+        v12[5] &= result;
+        if ( v10 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v14);
+          result = KiRemoveSystemWorkPriorityKick(v11);
         }
       }
     }
-    __writecr8(v9);
+    __writecr8(v6);
   }
   return result;
 }

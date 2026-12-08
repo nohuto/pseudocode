@@ -262,7 +262,7 @@ __int64 __fastcall PiDmObjectGetCachedObjectProperty(
     {
       _InterlockedIncrement(v48 + 2);
       ExReleaseResourceLite(v32);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       v49 = BugCheckParameter2;
       v50 = 3;
       if ( a1 == 3 && *(_DWORD *)(BugCheckParameter2 + 16) == 2 )
@@ -352,7 +352,7 @@ LABEL_28:
       v16 = (volatile signed __int64 *)BugCheckParameter2;
       v17 = BugCheckParameter2;
       --v15->KernelApcDisable;
-      v18 = KeAbPreAcquire(v17, 0LL, 0LL);
+      v18 = KeAbPreAcquire(v17, 0LL);
       v19 = _InterlockedCompareExchange64(v16, 17LL, 0LL);
       v20 = (signed __int64 *)BugCheckParameter2;
       if ( v19 )
@@ -479,7 +479,7 @@ LABEL_21:
         v31 = BugCheckParameter2;
       }
       KeAbPostRelease(v31);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       if ( v51 )
       {
         PiDmObjectRelease((char *)BugCheckParameter2);
@@ -489,6 +489,6 @@ LABEL_21:
   }
 LABEL_59:
   ExReleaseResourceLite(v32);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return 3221225524LL;
 }

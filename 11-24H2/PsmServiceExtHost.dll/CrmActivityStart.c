@@ -42,48 +42,47 @@ __int64 __fastcall CrmActivityStart(__int64 a1, __int64 a2, unsigned int a3, __i
   __int128 v28; // xmm0
   PVOID Heap; // rax
   int PublisherSid; // esi
-  __int64 v32; // rdx
-  unsigned int v33; // edi
-  int v34; // eax
-  __int64 v35; // r8
-  int v36; // r9d
-  __int128 *v37; // r10
-  __int64 v38; // rcx
-  __int128 v39; // xmm0
+  unsigned int v32; // edi
+  int v33; // eax
+  __int64 v34; // r8
+  int v35; // r9d
+  __int128 *v36; // r10
+  __int64 v37; // rcx
+  __int128 v38; // xmm0
   int Buffer; // [rsp+30h] [rbp-D0h] BYREF
-  int v41; // [rsp+34h] [rbp-CCh] BYREF
-  int v42; // [rsp+38h] [rbp-C8h] BYREF
-  unsigned __int64 v43; // [rsp+40h] [rbp-C0h]
-  int v44; // [rsp+48h] [rbp-B8h]
-  unsigned __int64 v45; // [rsp+50h] [rbp-B0h] BYREF
-  int v46; // [rsp+58h] [rbp-A8h]
+  int v40; // [rsp+34h] [rbp-CCh] BYREF
+  int v41; // [rsp+38h] [rbp-C8h] BYREF
+  unsigned __int64 v42; // [rsp+40h] [rbp-C0h]
+  int v43; // [rsp+48h] [rbp-B8h]
+  unsigned __int64 v44; // [rsp+50h] [rbp-B0h] BYREF
+  int v45; // [rsp+58h] [rbp-A8h]
   unsigned __int64 Key; // [rsp+60h] [rbp-A0h] BYREF
-  int v48; // [rsp+68h] [rbp-98h]
+  int v47; // [rsp+68h] [rbp-98h]
   _OWORD Source2[4]; // [rsp+70h] [rbp-90h] BYREF
-  int v50; // [rsp+B0h] [rbp-50h]
-  _EVENT_DATA_DESCRIPTOR v51; // [rsp+C0h] [rbp-40h] BYREF
-  UUID *v52; // [rsp+E0h] [rbp-20h]
-  __int64 v53; // [rsp+E8h] [rbp-18h]
+  int v49; // [rsp+B0h] [rbp-50h]
+  _EVENT_DATA_DESCRIPTOR v50; // [rsp+C0h] [rbp-40h] BYREF
+  UUID *v51; // [rsp+E0h] [rbp-20h]
+  __int64 v52; // [rsp+E8h] [rbp-18h]
   unsigned __int64 *p_Key; // [rsp+F0h] [rbp-10h]
-  __int64 v55; // [rsp+F8h] [rbp-8h]
-  int *v56; // [rsp+100h] [rbp+0h]
-  __int64 v57; // [rsp+108h] [rbp+8h]
-  unsigned __int64 *v58; // [rsp+110h] [rbp+10h]
-  __int64 v59; // [rsp+118h] [rbp+18h]
-  int *v60; // [rsp+120h] [rbp+20h]
-  __int64 v61; // [rsp+128h] [rbp+28h]
-  unsigned int v62[180]; // [rsp+130h] [rbp+30h] BYREF
+  __int64 v54; // [rsp+F8h] [rbp-8h]
+  int *v55; // [rsp+100h] [rbp+0h]
+  __int64 v56; // [rsp+108h] [rbp+8h]
+  unsigned __int64 *v57; // [rsp+110h] [rbp+10h]
+  __int64 v58; // [rsp+118h] [rbp+18h]
+  int *v59; // [rsp+120h] [rbp+20h]
+  __int64 v60; // [rsp+128h] [rbp+28h]
+  _DWORD v61[180]; // [rsp+130h] [rbp+30h] BYREF
 
   Buffer = 0;
-  memset_0(v62, 0, sizeof(v62));
+  memset_0(v61, 0, sizeof(v61));
   v9 = *(_DWORD *)(a2 + 24);
   Key = __PAIR64__(a3, v9);
   v10 = 0;
-  v45 = 0LL;
-  v46 = 0;
-  v48 = 0;
-  v43 = 0LL;
-  v44 = 0;
+  v44 = 0LL;
+  v45 = 0;
+  v47 = 0;
+  v42 = 0LL;
+  v43 = 0;
   v11 = (unsigned __int64 *)bsearch(&Key, &CrmActivityToPolicyTable, 0x5DuLL, 0xCuLL, CrmActivityPolicyTableCompare);
   if ( !v11 )
   {
@@ -91,19 +90,19 @@ __int64 __fastcall CrmActivityStart(__int64 a1, __int64 a2, unsigned int a3, __i
     {
       goto LABEL_6;
     }
-    v45 = __PAIR64__(a3, v9);
-    v11 = &v45;
-    v46 = 17;
+    v44 = __PAIR64__(a3, v9);
+    v11 = &v44;
+    v45 = 17;
   }
   v10 = *((_DWORD *)v11 + 2);
-  v43 = *v11;
-  v44 = v10;
+  v42 = *v11;
+  v43 = v10;
 LABEL_6:
   *(_DWORD *)(a1 + 68) = v10;
   *(_DWORD *)(a1 + 64) = a3;
   if ( a4 )
   {
-    v15 = CrmPolicyComparisonPairsGet((int *)a4, (__int64)v62);
+    v15 = CrmPolicyComparisonPairsGet((int *)a4, (__int64)v61);
     *(_BYTE *)(a1 + 364) = *(_BYTE *)a4;
     *(_BYTE *)(a1 + 365) = *(_BYTE *)(a4 + 4);
     *(_BYTE *)(a1 + 366) = *(_BYTE *)(a4 + 8);
@@ -116,7 +115,7 @@ LABEL_6:
   else
   {
     v12 = CrmPolicyTableEntryGet(v10);
-    v13 = (__int128 *)v62;
+    v13 = (__int128 *)v61;
     v14 = 5LL;
     v15 = *((_DWORD *)v12 + 1);
     v16 = (__int128 *)(v12 + 8);
@@ -155,7 +154,7 @@ LABEL_6:
   }
   *(_QWORD *)(a1 + 56) = _InterlockedIncrement64(&qword_1800EBB80);
   memset(Source2, 0, sizeof(Source2));
-  v50 = 0;
+  v49 = 0;
   if ( RtlCompareMemory(Source1, Source2, 0x44uLL) == 68 )
   {
     if ( a3 == 17 )
@@ -193,31 +192,31 @@ LABEL_6:
   {
     *(_DWORD *)(a1 + 96) = v15;
     *(_QWORD *)(a1 + 128) = CempQueryUnbiasedInterruptTimeMs64();
-    v33 = 0;
+    v32 = 0;
     *(_QWORD *)(a1 + 240) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-    while ( v33 < v15 )
+    while ( v32 < v15 )
     {
-      v34 = CrmStateMonitorTrackedStateNotificationMethod(v62[4 * v33], v32, v33, v62[4 * v33]);
-      if ( v34 > *(_DWORD *)(a1 + 120) )
+      v33 = CrmStateMonitorTrackedStateNotificationMethod(v61[4 * v32]);
+      if ( v33 > *(_DWORD *)(a1 + 120) )
       {
-        *(_DWORD *)(a1 + 120) = v34;
+        *(_DWORD *)(a1 + 120) = v33;
       }
-      v38 = *(_QWORD *)(a1 + 112) + 56 * v35;
-      *(_QWORD *)(v38 + 16) = 0LL;
-      *(_QWORD *)(v38 + 48) = 0LL;
-      v39 = *v37;
-      *(_QWORD *)(v38 + 24) = a1;
-      *(_OWORD *)(v38 + 32) = v39;
-      *(_QWORD *)(v38 + 16) = v38 + 8;
-      *(_QWORD *)(v38 + 8) = v38 + 8;
-      *(_QWORD *)v38 = CrmActivityListenerCallback;
-      PublisherSid = CrmRegisterToStateMonitor(v38, v36);
+      v37 = *(_QWORD *)(a1 + 112) + 56 * v34;
+      *(_QWORD *)(v37 + 16) = 0LL;
+      *(_QWORD *)(v37 + 48) = 0LL;
+      v38 = *v36;
+      *(_QWORD *)(v37 + 24) = a1;
+      *(_OWORD *)(v37 + 32) = v38;
+      *(_QWORD *)(v37 + 16) = v37 + 8;
+      *(_QWORD *)(v37 + 8) = v37 + 8;
+      *(_QWORD *)v37 = CrmActivityListenerCallback;
+      PublisherSid = CrmRegisterToStateMonitor(v37, v35);
       if ( PublisherSid < 0 )
       {
         goto LABEL_22;
       }
       ++*(_DWORD *)(a1 + 108);
-      ++v33;
+      ++v32;
     }
     RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 80));
     *(_DWORD *)(a1 + 88) = GetCurrentThreadId();
@@ -245,21 +244,21 @@ LABEL_6:
 LABEL_22:
   if ( (unsigned int)dword_1800E92E8 > 5 && (qword_1800E92F8 & 4) != 0 && (qword_1800E9300 & 4) == qword_1800E9300 )
   {
-    v53 = 16LL;
-    v52 = &Uuid;
+    v52 = 16LL;
+    v51 = &Uuid;
     Key = *(_QWORD *)(a1 + 56);
-    v55 = 8LL;
+    v54 = 8LL;
     p_Key = &Key;
-    v41 = *(_DWORD *)(a1 + 68);
-    v56 = &v41;
-    v45 = *(_QWORD *)(a2 + 16);
-    v58 = &v45;
-    v60 = &v42;
-    v57 = 4LL;
-    v59 = 8LL;
-    v42 = PublisherSid;
-    v61 = 4LL;
-    tlgWriteTransfer_EventWriteTransfer((__int64)&dword_1800E92E8, byte_1800D348E, 0LL, 0LL, 7u, &v51);
+    v40 = *(_DWORD *)(a1 + 68);
+    v55 = &v40;
+    v44 = *(_QWORD *)(a2 + 16);
+    v57 = &v44;
+    v59 = &v41;
+    v56 = 4LL;
+    v58 = 8LL;
+    v41 = PublisherSid;
+    v60 = 4LL;
+    tlgWriteTransfer_EventWriteTransfer((__int64)&dword_1800E92E8, byte_1800D348E, 0LL, 0LL, 7u, &v50);
   }
   return (unsigned int)PublisherSid;
 }

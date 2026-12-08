@@ -516,14 +516,14 @@ LABEL_16:
       v98 = 0LL;
       if ( BugCheckParameter2 >= v67 && BugCheckParameter2 <= v69 )
       {
-        v85 = MiSanitizeShadowPxe(0LL, (__int64)&v98);
+        v85 = MiSanitizeShadowPxe();
         v71 = v98;
         v72 = v85;
       }
       *(_QWORD *)BugCheckParameter2 = v71;
       if ( v72 )
       {
-        MiWritePteShadow((__int64)v25, v71);
+        MiWritePteShadow((__int64)v25);
       }
     }
     else
@@ -535,7 +535,7 @@ LABEL_16:
       v83 = _InterlockedExchange64((volatile __int64 *)BugCheckParameter2, 0LL);
       if ( BugCheckParameter2 >= v67 && BugCheckParameter2 <= v69 )
       {
-        MiWritePteShadow(BugCheckParameter2, 0LL);
+        MiWritePteShadow(BugCheckParameter2);
       }
       v84 = (v83 & 0x20) == 0;
       v22 = v100;

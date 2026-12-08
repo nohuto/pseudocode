@@ -6,25 +6,23 @@
  *     <none>
  */
 
-_QWORD *__fastcall InitializeHidRequestList(int a1, int a2, __int64 a3)
+_QWORD *__fastcall InitializeHidRequestList(__int64 a1, __int64 a2)
 {
-  _QWORD *v3; // rax
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
-  _QWORD *v7; // rax
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
+  _QWORD *v2; // rax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  _QWORD *v5; // rax
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   _QWORD *result; // rax
 
-  v3 = (_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 184);
-  v3[1] = v3;
-  *v3 = v3;
-  v7 = (_QWORD *)(W32GetUserSessionState(v5, v4, v6) + 200);
-  v7[1] = v7;
-  *v7 = v7;
-  result = (_QWORD *)(W32GetUserSessionState(v9, v8, v10) + 216);
+  v2 = (_QWORD *)(W32GetUserSessionState(a1, a2) + 184);
+  v2[1] = v2;
+  *v2 = v2;
+  v5 = (_QWORD *)(W32GetUserSessionState(v4, v3) + 200);
+  v5[1] = v5;
+  *v5 = v5;
+  result = (_QWORD *)(W32GetUserSessionState(v7, v6) + 216);
   result[1] = result;
   *result = result;
   return result;

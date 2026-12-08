@@ -9,61 +9,55 @@
  *     WPP_RECORDER_AND_TRACE_SF_HDdd
  */
 
-void __fastcall QueueMousePromotionEntry(
-        struct tagMOUSE_PROMOTION_QUEUE *a1,
-        struct tagMOUSE_PROMOTION_ENTRY *a2,
-        __int64 a3,
-        __int64 a4)
+void __fastcall QueueMousePromotionEntry(struct tagMOUSE_PROMOTION_QUEUE *a1, struct tagMOUSE_PROMOTION_ENTRY *a2)
 {
-  _QWORD *v4; // rax
-  char v6; // r15
-  char v7; // r12
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  _QWORD *v2; // rax
+  char v4; // r15
+  char v5; // r12
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   __int64 UserSessionState; // rax
-  __int64 v13; // [rsp+20h] [rbp-68h]
-  __int64 v14; // [rsp+28h] [rbp-60h]
-  __int64 v15; // [rsp+38h] [rbp-50h]
+  __int64 v9; // [rsp+20h] [rbp-68h]
+  __int64 v10; // [rsp+28h] [rbp-60h]
+  __int64 v11; // [rsp+38h] [rbp-50h]
 
-  v4 = (_QWORD *)*((_QWORD *)a1 + 1);
-  if ( v4 )
+  v2 = (_QWORD *)*((_QWORD *)a1 + 1);
+  if ( v2 )
   {
-    *v4 = a2;
+    *v2 = a2;
   }
   else
   {
     *(_QWORD *)a1 = a2;
   }
   *((_QWORD *)a1 + 1) = a2;
-  v6 = 1;
+  v4 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x200) == 0
-    || (v7 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v5 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v7 = 0;
+    v5 = 0;
   }
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
     || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
-    v6 = 0;
+    v4 = 0;
   }
-  if ( v7 || v6 )
+  if ( v5 || v4 )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_HDdd(
       WPP_GLOBAL_Control->Logger,
-      v7,
-      v6,
+      v5,
+      v4,
       *(void **)(UserSessionState + 70528),
-      v13,
-      v14,
+      v9,
+      v10,
       0xAu,
-      v15);
+      v11);
   }
-  if ( IsPromotionQueue(a1, (__int64)a2, a3, a4) )
+  if ( IsPromotionQueue(a1, (__int64)a2) )
   {
-    SaveLastEntryPromotionQueued(v9, v8, v10, v11);
+    SaveLastEntryPromotionQueued(v7, v6);
   }
 }

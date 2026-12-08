@@ -25,7 +25,7 @@ __int64 __fastcall xxxClientMenuBarDraw(__int64 a1, __int64 a2, int a3, int a4)
   v6[1] = a2;
   v7 = a3;
   v8 = a4;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(140LL);
   v4 = KeUserModeCallback(140LL, (__int64)v6, 24LL, (__int64)&Source, (__int64)&v11);
   EtwTraceEndCallback(140LL);

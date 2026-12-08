@@ -13,21 +13,17 @@ winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper *__fas
         const struct std::nothrow_t *a2)
 {
   winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper *v3; // rax
-  __int64 v4; // r8
-  winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper *v5; // rbx
+  winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper *v4; // rbx
 
   v3 = (winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper *)operator new[](0x40uLL, a2);
-  v5 = v3;
+  v4 = v3;
   if ( !v3 )
   {
     return 0LL;
   }
-  winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper::AnimatedTransitionVisualWrapper(
-    v3,
-    *a1,
-    v4);
-  *(_QWORD *)v5 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper>::`vftable'{for `winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,std::tuple<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>>'};
-  *((_QWORD *)v5 + 2) = &winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper::`vftable'{for `winrt::impl::root_implements<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>'};
-  *((_QWORD *)v5 + 4) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper>::`vftable';
-  return v5;
+  winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper::AnimatedTransitionVisualWrapper(v3, *a1);
+  *(_QWORD *)v4 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper>::`vftable'{for `winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,std::tuple<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>>'};
+  *((_QWORD *)v4 + 2) = &winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper::`vftable'{for `winrt::impl::root_implements<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>'};
+  *((_QWORD *)v4 + 4) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper>::`vftable';
+  return v4;
 }

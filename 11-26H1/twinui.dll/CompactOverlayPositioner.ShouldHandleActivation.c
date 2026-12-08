@@ -32,7 +32,7 @@ _BOOL8 __fastcall CompactOverlayPositioner::ShouldHandleActivation(
   enum PositionerPropertySetHelpers::ActivationPropertyFlags *v8; // r9
   __int64 v9; // rcx
   char v11; // bl
-  unsigned int lpVtbl; // r14d
+  int lpVtbl; // r14d
   HRESULT (__cdecl *v13)(IUnknown *, const IID *const, void **); // rdi
   int v14; // eax
   bool *v15; // r9
@@ -146,7 +146,7 @@ _BOOL8 __fastcall CompactOverlayPositioner::ShouldHandleActivation(
       }
       v16 = 0;
       v11 = v34;
-      lpVtbl = (unsigned int)v31.lpVtbl;
+      lpVtbl = (int)v31.lpVtbl;
     }
     else
     {

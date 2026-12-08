@@ -26,27 +26,25 @@ char __fastcall std::_Lookup_equiv<unsigned short,std::regex_traits<unsigned sho
   unsigned int i; // esi
   void *v10; // rax
   _QWORD *v11; // rax
-  __int64 v12; // rax
-  __int64 v13; // rdx
-  const wchar_t *v14; // rax
-  const wchar_t *v15; // r8
-  __int128 v17; // [rsp+20h] [rbp-29h] BYREF
-  __int64 v18; // [rsp+30h] [rbp-19h]
-  __int128 v19; // [rsp+40h] [rbp-9h] BYREF
-  size_t v20; // [rsp+50h] [rbp+7h]
-  _QWORD v21[4]; // [rsp+60h] [rbp+17h] BYREF
+  const wchar_t *v12; // rax
+  const wchar_t *v13; // r8
+  __int128 v15; // [rsp+20h] [rbp-29h] BYREF
+  __int64 v16; // [rsp+30h] [rbp-19h]
+  __int128 v17; // [rsp+40h] [rbp-9h] BYREF
+  size_t v18; // [rsp+50h] [rbp+7h]
+  _QWORD v19[4]; // [rsp+60h] [rbp+17h] BYREF
 
-  std::wstring::wstring(&v19);
   std::wstring::wstring(&v17);
-  std::wstring::push_back((__int64)&v17, a1);
-  v6 = (void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v17);
+  std::wstring::wstring(&v15);
+  std::wstring::push_back((__int64)&v15, a1);
+  v6 = (void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v15);
   v7 = std::_Regex_traits<unsigned short>::transform_primary<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(
          a3,
-         v21,
+         v19,
          v6,
-         (__int64)v6 + 2 * v18);
-  std::wstring::operator=(&v17, (__int64)v7);
-  std::wstring::_Tidy_deallocate((__int64)v21);
+         (__int64)v6 + 2 * v16);
+  std::wstring::operator=(&v15, (__int64)v7);
+  std::wstring::_Tidy_deallocate((__int64)v19);
   v8 = 0;
 LABEL_2:
   if ( a2 )
@@ -58,25 +56,25 @@ LABEL_2:
         a2 = (unsigned int *)*((_QWORD *)a2 + 3);
         goto LABEL_2;
       }
-      std::wstring::assign((__int64)&v19, (const void *)(*((_QWORD *)a2 + 2) + 2LL * i), *a2);
-      v10 = (void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v19);
+      std::wstring::assign((__int64)&v17, (const void *)(*((_QWORD *)a2 + 2) + 2LL * i), *a2);
+      v10 = (void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v17);
       v11 = std::_Regex_traits<unsigned short>::transform_primary<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(
               a3,
-              v21,
+              v19,
               v10,
-              (__int64)v10 + 2 * v20);
-      std::wstring::operator=(&v19, (__int64)v11);
-      std::wstring::_Tidy_deallocate((__int64)v21);
-      v12 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v17);
-      v14 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v19, v13, v12);
-      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v14, v20, v15, v18) )
+              (__int64)v10 + 2 * v18);
+      std::wstring::operator=(&v17, (__int64)v11);
+      std::wstring::_Tidy_deallocate((__int64)v19);
+      std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v15);
+      v12 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v17);
+      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v12, v18, v13, v16) )
       {
         break;
       }
     }
     v8 = 1;
   }
+  std::wstring::_Tidy_deallocate((__int64)&v15);
   std::wstring::_Tidy_deallocate((__int64)&v17);
-  std::wstring::_Tidy_deallocate((__int64)&v19);
   return v8;
 }

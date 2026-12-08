@@ -21,7 +21,7 @@ void __fastcall DrawThumb2(struct tagWND *a1, struct tagSBCALC *a2, HDC a3, HBRU
   struct tagWND *v9; // r13
   char v10; // bp
   char v11; // al
-  unsigned int v12; // esi
+  int v12; // esi
   char v13; // r15
   int v14; // ecx
   RECT *p_top; // rax
@@ -103,7 +103,7 @@ void __fastcall DrawThumb2(struct tagWND *a1, struct tagSBCALC *a2, HDC a3, HBRU
     v29 = *((_DWORD *)v8 + 11);
     v30 = *((_DWORD *)v8 + 4);
     v49 = v29;
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, &WPP_RECORDER_INITIALIZED, 0LL);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     v41 = v24;
     v13 = a6;
     v40 = v26;
@@ -155,7 +155,7 @@ void __fastcall DrawThumb2(struct tagWND *a1, struct tagSBCALC *a2, HDC a3, HBRU
     v34 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v35 = W32GetUserSessionState(WPP_GLOBAL_Control, a2, &WPP_RECORDER_INITIALIZED, 0LL);
+      v35 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_ql(WPP_GLOBAL_Control->Logger, v10, v34, *(void **)(v35 + 70528), 3u, v37, 0x15u, v39);
     }
   }

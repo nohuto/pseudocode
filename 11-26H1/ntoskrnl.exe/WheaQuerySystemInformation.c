@@ -6,20 +6,20 @@
  *     IpmiHwContextInitialized
  */
 
-__int64 __fastcall WheaQuerySystemInformation(__int64 a1, __int64 a2)
+__int64 WheaQuerySystemInformation()
 {
-  _OWORD *v2; // r8
-  unsigned int v3; // r9d
+  _OWORD *v0; // r8
+  unsigned int v1; // r9d
 
-  if ( !IpmiHwContextInitialized((__int64)&WheaIpmiContext, a2, a1, (unsigned int)a2) )
+  if ( !IpmiHwContextInitialized((__int64)&WheaIpmiContext) )
   {
     return 3221225473LL;
   }
-  if ( v3 < 0x20 )
+  if ( v1 < 0x20 )
   {
     return 3221225507LL;
   }
-  *v2 = WheaIpmiContext;
-  v2[1] = *(_OWORD *)&stru_140EFEC70.LowPart;
+  *v0 = WheaIpmiContext;
+  v0[1] = *(_OWORD *)&stru_140EFEC70.LowPart;
   return 0LL;
 }

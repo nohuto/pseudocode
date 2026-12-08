@@ -15,7 +15,7 @@ __int64 __fastcall MiTrimAllSystemPagableMemory(int a1, int a2)
 {
   _DWORD *v2; // r14
   _DWORD *v3; // rsi
-  __int64 SessionVm; // rbx
+  unsigned __int64 SessionVm; // rbx
   __int64 v6; // r12
   unsigned int v7; // r8d
   _DWORD *v8; // rdx
@@ -23,11 +23,8 @@ __int64 __fastcall MiTrimAllSystemPagableMemory(int a1, int a2)
   unsigned int v11; // ebp
   struct _KTHREAD *CurrentThread; // rdi
   int v13; // r13d
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // rcx
-  unsigned __int16 *v18; // rcx
+  __int64 v14; // rcx
+  unsigned __int16 *v15; // rcx
 
   v2 = &unk_140C698A8;
   v3 = &unk_140C69AC0;
@@ -40,7 +37,7 @@ __int64 __fastcall MiTrimAllSystemPagableMemory(int a1, int a2)
     v9 = &unk_140C69AC0;
     do
     {
-      SessionVm = (__int64)v9;
+      SessionVm = (unsigned __int64)v9;
       if ( v9 && *v8 != v9[1] )
       {
         break;
@@ -71,7 +68,7 @@ __int64 __fastcall MiTrimAllSystemPagableMemory(int a1, int a2)
     {
       do
       {
-        SessionVm = (__int64)v3;
+        SessionVm = (unsigned __int64)v3;
         if ( v3 && *v2 != v3[1] )
         {
           v11 = 1;
@@ -87,8 +84,8 @@ __int64 __fastcall MiTrimAllSystemPagableMemory(int a1, int a2)
     }
     if ( a1 == 1 )
     {
-      SessionVm = (__int64)&CurrentThread->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
-      v17 = SessionVm;
+      SessionVm = (unsigned __int64)&CurrentThread->ApcState.Process[1].ActiveProcessors.StaticBitmap[26];
+      v14 = SessionVm;
     }
     else
     {
@@ -99,20 +96,20 @@ LABEL_22:
         {
           if ( a1 == 1 )
           {
-            v18 = *(unsigned __int16 **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(SessionVm + 174));
+            v15 = *(unsigned __int16 **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(SessionVm + 174));
           }
           else
           {
-            v18 = MiSystemPartition;
+            v15 = MiSystemPartition;
           }
-          MiPurgePartitionStandby((__int64)v18, 8u);
+          MiPurgePartitionStandby((__int64)v15, 8u);
         }
         goto LABEL_28;
       }
-      SessionVm = MiGetSessionVm(v15, v14, v16);
-      v17 = SessionVm;
+      SessionVm = MiGetSessionVm();
+      v14 = SessionVm;
     }
-    MiEmptyTargetedWorkingSet(v17);
+    MiEmptyTargetedWorkingSet(v14);
     v11 = 1;
     goto LABEL_22;
   }

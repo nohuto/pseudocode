@@ -8,20 +8,20 @@
  *     VfKeIrqlTransitionReserveLogEntry
  */
 
-void __fastcall VerifierPortKeReleaseSpinLockNoXdv(__int64 SpinLock, char a2, __int64 a3)
+void __fastcall VerifierPortKeReleaseSpinLockNoXdv(PKSPIN_LOCK SpinLock, char a2)
 {
-  char *v3; // rbx
-  KSPIN_LOCK *v4; // r9
+  char *v2; // rbx
+  KSPIN_LOCK *v3; // r9
 
-  v3 = 0LL;
-  v4 = (KSPIN_LOCK *)SpinLock;
+  v2 = 0LL;
+  v3 = SpinLock;
   if ( (MmVerifierData & 1) != 0 )
   {
-    v3 = VfKeIrqlTransitionReserveLogEntry(KeGetCurrentIrql(), a2, a3, SpinLock);
+    v2 = VfKeIrqlTransitionReserveLogEntry(KeGetCurrentIrql(), a2);
   }
-  KeReleaseSpinLock(v4, a2);
+  KeReleaseSpinLock(v3, a2);
   if ( (MmVerifierData & 1) != 0 )
   {
-    VfKeIrqlLogLower((__int64)v3);
+    VfKeIrqlLogLower((__int64)v2);
   }
 }

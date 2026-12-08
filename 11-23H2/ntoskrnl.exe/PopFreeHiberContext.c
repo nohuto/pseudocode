@@ -114,7 +114,7 @@ _UNKNOWN **PopFreeHiberContext()
       PopClearHiberFileSignature();
     }
     *(_BYTE *)(v1 + 28) = 0;
-    MmUnlockPreChargedPagedPool((unsigned __int64)qword_140C3CE50, Length);
+    MmUnlockPreChargedPagedPool((unsigned __int64)qword_140C3CE50);
     v9 = *(void **)(v1 + 288);
     if ( v9 )
     {

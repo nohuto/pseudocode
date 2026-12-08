@@ -40,7 +40,7 @@ __int64 __fastcall MiCreatePrototypePtes(ULONG_PTR BugCheckParameter2, __int16 a
   KIRQL v17; // al
   int v18; // edx
   unsigned __int8 v19; // r13
-  unsigned int v20; // ebp
+  __int16 v20; // bp
   int v21; // eax
   int v22; // edx
   unsigned __int64 *v24; // rdi
@@ -59,7 +59,7 @@ __int64 __fastcall MiCreatePrototypePtes(ULONG_PTR BugCheckParameter2, __int16 a
   __int64 v37; // r9
   __int64 v38; // rbp
   int v39; // [rsp+30h] [rbp-68h]
-  int v40; // [rsp+34h] [rbp-64h]
+  __int16 v40; // [rsp+34h] [rbp-64h]
   __int16 v41; // [rsp+38h] [rbp-60h]
   int v42; // [rsp+3Ch] [rbp-5Ch]
   PVOID Pool; // [rsp+40h] [rbp-58h]
@@ -148,7 +148,7 @@ LABEL_35:
         --CurrentThread->SpecialApcDisable;
         v48 = 1;
         v24 = (unsigned __int64 *)(*(_QWORD *)v6 + 40LL);
-        v25 = KeAbPreAcquire((__int64)v24, 0LL, 0LL);
+        v25 = KeAbPreAcquire((__int64)v24, 0LL);
         v26 = v25;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v24, 0LL) )
         {
@@ -282,7 +282,7 @@ LABEL_66:
           SubsectionCharges = -1073741302;
           if ( v46 == 2 )
           {
-            v20 |= 0x10u;
+            LOBYTE(v20) = v20 | 0x10;
           }
           v38 = MiDecrementSubsectionViewCount((__int64 *)BugCheckParameter2, v20);
           MiReleaseSpinLockExclusive((_DWORD *)(v6 + 72), v19);

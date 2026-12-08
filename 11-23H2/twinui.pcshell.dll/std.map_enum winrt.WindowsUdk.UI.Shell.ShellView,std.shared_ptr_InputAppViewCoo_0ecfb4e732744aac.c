@@ -43,7 +43,7 @@ __int64 __fastcall std::map<enum winrt::WindowsUdk::UI::Shell::ShellView,std::sh
     v8[1] = 0LL;
     std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,std::shared_ptr<InputAppViewCoodinatorHandler>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,std::shared_ptr<InputAppViewCoodinatorHandler>>,void *>>>((__int64)v11);
     *(_QWORD *)a2 = std::_Tree_val<std::_Tree_simple_types<std::pair<enum winrt::WindowsUdk::UI::Shell::ShellView const,std::shared_ptr<InputAppViewCoodinatorHandler>>>>::_Insert_node(
-                      (__int64 **)a1,
+                      a1,
                       (__int64)&v12,
                       v9);
     *(_BYTE *)(a2 + 8) = 1;

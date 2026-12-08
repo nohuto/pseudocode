@@ -9,7 +9,7 @@
  *     HMValidateHandleNoSecure
  */
 
-__int64 __fastcall ValidateAndAttachQueueToInputWindow(__int64 a1, struct IInputQueue *a2)
+__int64 __fastcall ValidateAndAttachQueueToInputWindow(HWND a1, struct IInputQueue *a2)
 {
   int v3; // edi
   bool v4; // bl
@@ -19,20 +19,19 @@ __int64 __fastcall ValidateAndAttachQueueToInputWindow(__int64 a1, struct IInput
   __int64 v8; // r8
   struct tagWND *v9; // rsi
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 *v13; // rdi
-  __int64 v14; // rbp
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  unsigned int v17; // edi
-  __int64 v18; // r8
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // rax
+  __int64 *v11; // rdi
+  __int64 v12; // rbp
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  unsigned int v15; // edi
+  __int64 v16; // r8
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r8
+  __int64 v21; // rax
 
-  v3 = a1;
-  v4 = IS_USERCRIT_OWNED_EXCLUSIVE(a1, (__int64)a2);
+  v3 = (int)a1;
+  v4 = IS_USERCRIT_OWNED_EXCLUSIVE();
   if ( !v4 )
   {
     EnterCrit(1LL, 0LL);
@@ -50,31 +49,30 @@ __int64 __fastcall ValidateAndAttachQueueToInputWindow(__int64 a1, struct IInput
   else
   {
     CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v7);
-    v13 = (__int64 *)CurrentProcessWin32Process;
+    v11 = (__int64 *)CurrentProcessWin32Process;
     if ( CurrentProcessWin32Process )
     {
-      v11 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-      v13 = (__int64 *)(v11 & CurrentProcessWin32Process);
+      v11 = (__int64 *)(-(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process);
     }
-    v14 = *((_QWORD *)v9 + 2);
-    if ( v13 == *(__int64 **)(v14 + 456)
-      || (unsigned int)IsProcessDwm(*v13)
-      || *(_QWORD **)(v14 + 1640) == GetAncestor(v9, 1)
-      && (v22 = *(_QWORD *)(v14 + 1648)) != 0
-      && v13 == *(__int64 **)(*(_QWORD *)(v22 + 16) + 456LL) )
+    v12 = *((_QWORD *)v9 + 2);
+    if ( v11 == *(__int64 **)(v12 + 456)
+      || (unsigned int)IsProcessDwm(*v11)
+      || *(_QWORD **)(v12 + 1640) == GetAncestor(v9, 1)
+      && (v21 = *(_QWORD *)(v12 + 1648)) != 0
+      && v11 == *(__int64 **)(*(_QWORD *)(v21 + 16) + 456LL) )
     {
-      v17 = AttachInputQueueToWindow(v9, a2, v11, v12);
+      v15 = AttachInputQueueToWindow(v9, a2);
       if ( !v4 )
       {
-        UserSessionSwitchLeaveCritWithNonPaged(v16, v15, v18);
+        UserSessionSwitchLeaveCritWithNonPaged(v14, v13, v16);
       }
-      return v17;
+      return v15;
     }
     else
     {
       if ( !v4 )
       {
-        UserSessionSwitchLeaveCritWithNonPaged(v21, v20, v11);
+        UserSessionSwitchLeaveCritWithNonPaged(v19, v18, v20);
       }
       return 3221225506LL;
     }

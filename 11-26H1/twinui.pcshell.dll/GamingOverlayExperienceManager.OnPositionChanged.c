@@ -19,17 +19,15 @@ __int64 __fastcall GamingOverlayExperienceManager::OnPositionChanged(RTL_SRWLOCK
   winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl **v6; // rbp
   winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl *v7; // rcx
   int v9; // eax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  unsigned int v12; // ebx
-  RTL_SRWLOCK *v13; // [rsp+20h] [rbp-28h] BYREF
-  winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl *v14; // [rsp+28h] [rbp-20h] BYREF
+  unsigned int v10; // ebx
+  RTL_SRWLOCK *v11; // [rsp+20h] [rbp-28h] BYREF
+  winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl *v12; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   v2 = 0LL;
-  v14 = 0LL;
-  v13 = 0LL;
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v13, this + 188);
+  v12 = 0LL;
+  v11 = 0LL;
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v11, this + 188);
   Ptr = (winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl **)this[189].Ptr;
   v6 = (winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl **)this[190].Ptr;
   while ( Ptr != v6
@@ -43,17 +41,17 @@ __int64 __fastcall GamingOverlayExperienceManager::OnPositionChanged(RTL_SRWLOCK
     if ( *Ptr )
     {
       v2 = *Ptr;
-      v14 = *Ptr;
+      v12 = *Ptr;
       winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef((__int64)v7);
     }
   }
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v13);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v11);
   if ( !v2 )
   {
     return 2147943568LL;
   }
   v9 = winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl::OnPositionChanged((RTL_SRWLOCK *)v2);
-  v12 = v9;
+  v10 = v9;
   if ( v9 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -62,9 +60,6 @@ __int64 __fastcall GamingOverlayExperienceManager::OnPositionChanged(RTL_SRWLOCK
       (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\GamingOverlayExperienceManager.cpp",
       (const char *)(unsigned int)v9);
   }
-  winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-    (_QWORD **)&v14,
-    v10,
-    v11);
-  return v12;
+  winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)&v12);
+  return v10;
 }

@@ -13,7 +13,6 @@ PVOID __fastcall TcpNotificationChannelTcbWorkQueueRoutine(PVOID *P)
   PVOID *v2; // rax
   char *v3; // rdx
   KSPIN_LOCK *v4; // rdi
-  __int64 v5; // rdx
   PVOID result; // rax
 
   do
@@ -30,7 +29,7 @@ PVOID __fastcall TcpNotificationChannelTcbWorkQueueRoutine(PVOID *P)
     {
       TcpTcbProcessNotificationChannelSetup(v4, v3);
     }
-    result = TcpDereferenceTcb((__int64)v4, v5);
+    result = TcpDereferenceTcb((__int64)v4);
   }
   while ( P );
   return result;

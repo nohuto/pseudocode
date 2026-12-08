@@ -13,17 +13,15 @@
 bool __fastcall DesktopRecalc::WindowHasPendingRecalc(DesktopRecalc *this, const struct tagWND *a2)
 {
   __int64 v3; // rdx
-  __int64 v4; // r8
-  __int64 v5; // r9
   struct CRecalcProp *RecalcProperty; // rdi
   int IsEnabledDeviceUsageNoInline; // eax
-  char v8; // al
+  char v6; // al
   bool result; // al
 
   result = 1;
   if ( !(unsigned int)UserIsDisconnectConnection(this, a2) )
   {
-    RecalcProperty = CRecalcProp::GetRecalcProperty(this, v3, v4, v5);
+    RecalcProperty = CRecalcProp::GetRecalcProperty(this, v3);
     if ( !RecalcProperty )
     {
       return 0;
@@ -33,10 +31,10 @@ bool __fastcall DesktopRecalc::WindowHasPendingRecalc(DesktopRecalc *this, const
     {
       return 0;
     }
-    v8 = IsEnabledDeviceUsageNoInline
+    v6 = IsEnabledDeviceUsageNoInline
        ? CRecalcProp::IsWindowEligibleForRecalc(this)
        : CRecalcProp::ShouldSkipRecalcForWindow(this, *((struct CRecalcState **)RecalcProperty + 4));
-    if ( v8 && (*((_DWORD *)this + 95) & 0x10) == 0 )
+    if ( v6 && (*((_DWORD *)this + 95) & 0x10) == 0 )
     {
       return 0;
     }

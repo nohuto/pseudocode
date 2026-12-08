@@ -32,31 +32,30 @@ void __fastcall xxxDrawMenuItemText(
   ULONG_PTR v12; // rax
   __int64 v13; // rdx
   unsigned __int16 *SourceString; // rbx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 v17; // rcx
+  __int64 v15; // rcx
+  __int64 v16; // rcx
+  __int64 v17; // rdx
   __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  __int64 v21; // rcx
-  __int64 v22; // rcx
-  int v23; // [rsp+30h] [rbp-D0h]
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  __int64 v21; // rdx
+  int v22; // [rsp+30h] [rbp-D0h]
   int PrefixCount; // [rsp+40h] [rbp-C0h]
   ULONG_PTR BugCheckParameter2[2]; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v26; // [rsp+58h] [rbp-A8h]
-  unsigned __int64 v27; // [rsp+60h] [rbp-A0h]
-  struct tagTHREADINFO *v28; // [rsp+68h] [rbp-98h]
-  unsigned __int16 *v29; // [rsp+70h] [rbp-90h]
-  char v30; // [rsp+90h] [rbp-70h] BYREF
+  __int64 v25; // [rsp+58h] [rbp-A8h]
+  unsigned __int64 v26; // [rsp+60h] [rbp-A0h]
+  struct tagTHREADINFO *v27; // [rsp+68h] [rbp-98h]
+  unsigned __int16 *v28; // [rsp+70h] [rbp-90h]
+  char v29; // [rsp+90h] [rbp-70h] BYREF
 
-  v29 = a6;
-  v28 = PtiCurrent();
-  v27 = *(_QWORD *)(a2 + 88);
-  v26 = -1LL;
+  v28 = a6;
+  v27 = PtiCurrent();
+  v26 = *(_QWORD *)(a2 + 88);
+  v25 = -1LL;
   *(_OWORD *)BugCheckParameter2 = 0LL;
   if ( a7 < 255 )
   {
-    SourceString = (unsigned __int16 *)&v30;
+    SourceString = (unsigned __int16 *)&v29;
   }
   else
   {
@@ -72,20 +71,20 @@ void __fastcall xxxDrawMenuItemText(
       (__int64)Win32FreePool);
   }
   PrefixCount = GetPrefixCount((__int16 *)a6, a7, (__int64)SourceString, a7);
-  v23 = a7 - HIWORD(PrefixCount);
-  if ( !(unsigned int)CALL_LPK(v28, HIWORD(PrefixCount), v15, v16) )
+  v22 = a7 - HIWORD(PrefixCount);
+  if ( !(unsigned int)CALL_LPK(v27) )
   {
-    GreExtTextOutW((__int64)a3, a4, a5, 0, 0LL, SourceString, v23);
+    GreExtTextOutW((__int64)a3, a4, a5, 0, 0LL, SourceString, v22);
 LABEL_17:
     if ( a8
-      || (*(_DWORD *)(W32GetUserSessionState(v18, v13, v19, v20) + 68144) & 0x20000) != 0
-      || (v22 = *(unsigned int *)(W32GetUserSessionState(v21, v13, v19, v20) + 68148), (v22 & 0x20) != 0)
-      || *(int *)(W32GetUserSessionState(v22, v13, v19, v20) + 68148) >= 0
-      || (GetAppCompatFlags2(1024LL, v13) & 2) != 0 )
+      || (*(_DWORD *)(W32GetUserSessionState(v16, v13) + 68144) & 0x20000) != 0
+      || (v20 = *(unsigned int *)(W32GetUserSessionState(v18, v17) + 68148), (v20 & 0x20) != 0)
+      || *(int *)(W32GetUserSessionState(v20, v19) + 68148) >= 0
+      || (GetAppCompatFlags2(1024LL, v21) & 2) != 0 )
     {
-      if ( (unsigned int)CALL_LPK(v28, v13, v19, v20) )
+      if ( (unsigned int)CALL_LPK(v27) )
       {
-        xxxPSMTextOut(a3, a4, a5, v29, a7, 0x200000);
+        xxxPSMTextOut(a3, a4, a5, v28, a7, 0x200000);
       }
       else
       {
@@ -94,29 +93,29 @@ LABEL_17:
     }
     goto LABEL_13;
   }
-  xxxClientExtTextOutW(a3, a4, a5, 0, 0LL, SourceString, v23);
-  v17 = (__int64)a1[2];
-  if ( !v17 )
+  xxxClientExtTextOutW(a3, a4, a5, 0, 0LL, SourceString, v22);
+  v15 = (__int64)a1[2];
+  if ( !v15 )
   {
-    v17 = **a1;
+    v15 = **a1;
   }
-  if ( MNIspItemValid(v17, a2) )
+  if ( MNIspItemValid(v15, a2) )
   {
     if ( (unsigned int)Feature_2497680696__private_IsEnabledDeviceUsageNoInline() )
     {
-      if ( !MNIspItemStringUnchanged((struct tagITEM *)a2, v29, v27) )
+      if ( !MNIspItemStringUnchanged((struct tagITEM *)a2, v28, v26) )
       {
         goto LABEL_13;
       }
     }
-    else if ( v27 != *(_QWORD *)(a2 + 88) )
+    else if ( v26 != *(_QWORD *)(a2 + 88) )
     {
       goto LABEL_13;
     }
     goto LABEL_17;
   }
 LABEL_13:
-  if ( v26 != -1 )
+  if ( v25 != -1 )
   {
     PopAndFreeW32ThreadLock((__int64)BugCheckParameter2, v13);
   }

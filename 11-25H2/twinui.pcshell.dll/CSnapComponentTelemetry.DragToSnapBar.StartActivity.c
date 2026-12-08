@@ -25,21 +25,20 @@ void __fastcall CSnapComponentTelemetry::DragToSnapBar::StartActivity(
   __int64 v11; // rdi
   LONG bottom; // ecx
   LONG left; // eax
-  DWORD CurrentThreadId; // eax
-  const GUID *v15; // rax
-  int v16; // [rsp+78h] [rbp+17h] BYREF
-  LONG v17; // [rsp+7Ch] [rbp+1Bh] BYREF
+  const GUID *v14; // rax
+  int v15; // [rsp+78h] [rbp+17h] BYREF
+  LONG v16; // [rsp+7Ch] [rbp+1Bh] BYREF
   LONG right; // [rsp+80h] [rbp+1Fh] BYREF
   LONG top; // [rsp+84h] [rbp+23h] BYREF
-  LONG v20; // [rsp+88h] [rbp+27h] BYREF
-  DWORD v21; // [rsp+8Ch] [rbp+2Bh] BYREF
-  __int64 v22; // [rsp+90h] [rbp+2Fh] BYREF
-  __int64 v23; // [rsp+98h] [rbp+37h] BYREF
-  RTL_SRWLOCK *v24; // [rsp+C8h] [rbp+67h] BYREF
+  LONG v19; // [rsp+88h] [rbp+27h] BYREF
+  DWORD CurrentThreadId; // [rsp+8Ch] [rbp+2Bh] BYREF
+  __int64 v21; // [rsp+90h] [rbp+2Fh] BYREF
+  __int64 v22; // [rsp+98h] [rbp+37h] BYREF
+  RTL_SRWLOCK *v23; // [rsp+C8h] [rbp+67h] BYREF
 
   wil::ActivityBase<NotificationCenterLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
     (__int64)this,
-    &v24);
+    &v23);
   v8 = *((_QWORD *)this + 34);
   v9 = WindowManagementLogging::Provider();
   if ( *(_DWORD *)v9 > 5u && tlgKeywordOn((__int64)v9, 0x400000000000LL) )
@@ -51,7 +50,7 @@ void __fastcall CSnapComponentTelemetry::DragToSnapBar::StartActivity(
     *(_OWORD *)(v8 + 8) = 0LL;
   }
   *(_DWORD *)v8 = 1;
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v24);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v23);
   v10 = WindowManagementLogging::Provider();
   v11 = (__int64)v10;
   if ( *(_DWORD *)v10 > 5u && tlgKeywordOn((__int64)v10, 0x400000000000LL) )
@@ -60,29 +59,28 @@ void __fastcall CSnapComponentTelemetry::DragToSnapBar::StartActivity(
     right = a3->right;
     top = a3->top;
     left = a3->left;
+    v21 = 0x2000000LL;
+    LODWORD(v23) = a4;
+    v15 = a2;
+    v16 = bottom;
+    v19 = left;
     v22 = 0x2000000LL;
-    LODWORD(v24) = a4;
-    v16 = a2;
-    v17 = bottom;
-    v20 = left;
     CurrentThreadId = GetCurrentThreadId();
-    v23 = 0x2000000LL;
-    v21 = CurrentThreadId;
-    v15 = (const GUID *)wil::ActivityBase<CortanaProactiveLogging,1,0,4,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((__int64)this);
+    v14 = (const GUID *)wil::ActivityBase<CortanaProactiveLogging,1,0,4,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((__int64)this);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
       v11,
       byte_180896041,
       (const GUID *)(*((_QWORD *)this + 34) + 8LL),
-      v15,
-      (__int64)&v23,
-      (__int64)&v21,
+      v14,
       (__int64)&v22,
-      (__int64)&v20,
+      (__int64)&CurrentThreadId,
+      (__int64)&v21,
+      (__int64)&v19,
       (__int64)&top,
       (__int64)&right,
-      (__int64)&v17,
       (__int64)&v16,
-      (__int64)&v24);
+      (__int64)&v15,
+      (__int64)&v23);
   }
   if ( !*((_DWORD *)this + 78) )
   {

@@ -67,6 +67,6 @@ __int64 __fastcall VIDMM_PAGE_TABLE::UncommitVirtualAddressRange(
     return 0LL;
   }
   WdLogSingleEntry1(1LL, 7246LL);
-  DxgkLogInternalTriageEvent(v19, 0x40000LL, v20, (__int64)L"UpdatePageTableInvalidate failed", 7246LL, 0LL, 0LL, 0LL);
+  DxgkLogInternalTriageEvent(v19, 0x40000LL, v20);
   return (unsigned int)updated;
 }

@@ -36,7 +36,7 @@ __int64 __fastcall xxxClientCallDelegateThread(__int64 a1, __int64 a2, __int64 a
   v9 = *(_QWORD *)(a2 + 24);
   v10 = *(_DWORD *)(a2 + 32);
   v11 = *(_QWORD *)(a2 + 36);
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(50LL);
   v3 = KeUserModeCallback(50LL, (__int64)v5, 64LL, (__int64)&Source, (__int64)&v13);
   EtwTraceEndCallback(50LL);

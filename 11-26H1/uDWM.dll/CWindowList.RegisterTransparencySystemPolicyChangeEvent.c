@@ -19,9 +19,7 @@ __int64 __fastcall CWindowList::RegisterTransparencySystemPolicyChangeEvent(wil:
   wil::details *v6; // [rsp+20h] [rbp-98h] BYREF
   _BYTE v7[120]; // [rsp+28h] [rbp-90h] BYREF
 
-  wistd::function_void___cdecl_int_const____::function_void___cdecl_int_const______CWindowList::RegisterTransparencySystemPolicyChangeEvent_::_2_::_lambda_1__void_(
-    (CFadeOut *)v7,
-    (__int64)this);
+  wistd::function_void___cdecl_int_const____::function_void___cdecl_int_const______CWindowList::RegisterTransparencySystemPolicyChangeEvent_::_2_::_lambda_1__void_((CFadeOut *)v7);
   wnf_subscription = (wil::details **)wil::make_wnf_subscription_nothrow<int>(
                                         &v6,
                                         v2,

@@ -42,7 +42,7 @@ __int64 __fastcall ExpPartitionCreatePool(__int64 a1, __int64 a2, __int64 a3, un
   }
   while ( !_interlockedbittestandreset((volatile signed __int32 *)(a1 + 24), v6) );
   CurrentNode = (unsigned __int16 *)KeGetCurrentNode();
-  IsNodeInitialized = KeIsNodeInitialized(*CurrentNode, CurrentNode);
+  IsNodeInitialized = KeIsNodeInitialized(*CurrentNode);
   v10 = (unsigned __int16 *)(v9 & -(__int64)IsNodeInitialized);
   v11 = *((_DWORD *)v10 + 30);
   Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 8LL * v11, 'lWxE');

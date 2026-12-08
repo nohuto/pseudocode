@@ -21,7 +21,7 @@ __int64 __fastcall MiComputeCombineHash(__int64 a1, _QWORD *a2)
   _QWORD *v3; // rsi
   unsigned __int64 UltraMapping; // rax
   int v7; // r12d
-  __int64 *v8; // r14
+  unsigned __int64 *v8; // r14
   __int64 v9; // rbx
   __int64 v10; // rdi
   __int64 v11; // rbx
@@ -30,7 +30,7 @@ __int64 __fastcall MiComputeCombineHash(__int64 a1, _QWORD *a2)
   char v14; // al
   int v15; // r8d
   unsigned __int64 ValidPte; // rax
-  __int64 v17; // rbx
+  unsigned __int64 v17; // rbx
   __int64 v18; // r8
   unsigned __int8 v19; // bl
   __int64 v20; // rcx
@@ -69,7 +69,7 @@ __int64 __fastcall MiComputeCombineHash(__int64 a1, _QWORD *a2)
   v3 = (_QWORD *)(a1 + 16);
   UltraMapping = MiGetUltraMapping((unsigned __int64 *)(a1 + 256), 3u, 1LL, 0);
   v7 = *(_DWORD *)(a1 + 140);
-  v8 = (__int64 *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+  v8 = (unsigned __int64 *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v9 = 48LL * a2[2];
   v10 = v9 - 0x220000000000LL;
   v3[9] = v8;
@@ -210,7 +210,7 @@ LABEL_9:
     v17 |= v43;
   }
   *v8 = v17;
-  MiWritePteShadow((__int64)v8, v17);
+  MiWritePteShadow((__int64)v8);
 LABEL_10:
   _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   v19 = v50;
@@ -291,7 +291,7 @@ LABEL_16:
     v26 = ZeroPte | 0x8000000000000000uLL;
   }
   *v25 = v26;
-  MiWritePteShadow((__int64)v25, v26);
+  MiWritePteShadow((__int64)v25);
 LABEL_17:
   v3[7] = 0LL;
   _InterlockedAnd64((volatile signed __int64 *)(v22 + 24), 0x7FFFFFFFFFFFFFFFuLL);

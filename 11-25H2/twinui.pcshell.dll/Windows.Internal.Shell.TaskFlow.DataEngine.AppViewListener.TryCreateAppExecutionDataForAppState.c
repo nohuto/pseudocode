@@ -33,7 +33,7 @@
 __int64 *__fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListener::TryCreateAppExecutionDataForAppState(
         __int64 a1,
         __int64 *a2,
-        unsigned int a3,
+        int a3,
         __int64 (__fastcall ***a4)(CWin32ApplicationView *this, struct _GUID *a2, void **a3))
 {
   __int64 **v8; // r13
@@ -80,7 +80,7 @@ __int64 *__fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListe
   void *Src; // [rsp+A8h] [rbp-B0h] BYREF
   void *v51; // [rsp+B0h] [rbp-A8h] BYREF
   HWND v52[2]; // [rsp+B8h] [rbp-A0h] BYREF
-  unsigned int v53; // [rsp+C8h] [rbp-90h] BYREF
+  int v53; // [rsp+C8h] [rbp-90h] BYREF
   __int128 v54; // [rsp+D0h] [rbp-88h] BYREF
   __int64 v55; // [rsp+E0h] [rbp-78h]
   __int64 *v56; // [rsp+E8h] [rbp-70h]
@@ -326,7 +326,7 @@ LABEL_25:
     &v53,
     (__int64 *)&v46,
     (__int64 *)&v41,
-    (__int64 *)&v49);
+    &v49);
   LOBYTE(v39[0]) = 1;
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&pszPath);
   ListenerTelemetrySignalTracker::~ListenerTelemetrySignalTracker((ListenerTelemetrySignalTracker *)v39);

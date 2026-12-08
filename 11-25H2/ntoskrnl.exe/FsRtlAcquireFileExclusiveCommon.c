@@ -126,7 +126,7 @@ LABEL_13:
       }
       if ( v8 < 0 )
       {
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
       }
       return (unsigned int)v8;
     }

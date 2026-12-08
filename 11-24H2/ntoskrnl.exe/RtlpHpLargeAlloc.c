@@ -149,7 +149,7 @@ LABEL_25:
     }
     v9 = 0;
     v33 = *a1;
-    RtlpHpFreeVA((unsigned __int64 *)&v28, (ULONG_PTR *)&v31, 0x8000LL, &v33);
+    RtlpHpFreeVA((unsigned __int64 *)&v28, (ULONG_PTR *)&v31, 0x8000, &v33);
     v4 = 0LL;
     v28 = 0LL;
     v10 = 0;
@@ -232,7 +232,7 @@ LABEL_26:
   if ( v4 )
   {
     v33 = *a1;
-    RtlpHpFreeVA((unsigned __int64 *)&v28, (ULONG_PTR *)&v31, 0x8000LL, &v33);
+    RtlpHpFreeVA((unsigned __int64 *)&v28, (ULONG_PTR *)&v31, 0x8000, &v33);
   }
   return v7;
 }

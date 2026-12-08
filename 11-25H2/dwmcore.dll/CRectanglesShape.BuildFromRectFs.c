@@ -82,12 +82,12 @@ detail::liberal_expansion_policy *__fastcall CRectanglesShape::BuildFromRectFs(
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
         (__int64 *)&v44,
         v8[2]);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v44, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v44) )
       {
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)v44 + 16));
       }
       CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v8);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v44, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v44) )
       {
         LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v44 + 16));
       }

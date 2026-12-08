@@ -276,7 +276,7 @@ __int64 __fastcall TsSessionCreate(DWORD SessionId, struct TSSession **a2)
       TsSessionConsiderForPrimaryConsoleAudioSession(v41);
       LeaveCriticalSection(&stru_180069A18);
       v42 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-      if ( *(_DWORD *)v42 > 4u && tlgKeywordOn((__int64)v42, 0x20000LL, v42) )
+      if ( *(_DWORD *)v42 > 4u && tlgKeywordOn((__int64)v42, 0x20000LL) )
       {
         LODWORD(v48) = v47;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(

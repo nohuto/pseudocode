@@ -391,7 +391,7 @@ LABEL_83:
   v17 = v16 - 2;
   if ( !v17 )
   {
-    return (__int64)bDeleteFont((__int64)a1, 0LL);
+    return (__int64)bDeleteFont();
   }
   if ( v17 == 6 )
   {

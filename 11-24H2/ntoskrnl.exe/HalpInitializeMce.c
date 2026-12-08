@@ -16,7 +16,7 @@
  *     KeSetSystemGroupAffinityThread
  */
 
-__int64 __fastcall HalpInitializeMce(__int64 a1, _DWORD *a2)
+__int64 __fastcall HalpInitializeMce(int a1, _DWORD *a2)
 {
   __int64 v3; // rdx
   __int64 v4; // rcx
@@ -29,16 +29,16 @@ __int64 __fastcall HalpInitializeMce(__int64 a1, _DWORD *a2)
   _GROUP_AFFINITY *v11; // rdx
   __int64 i; // rbx
   signed __int32 v14[8]; // [rsp+0h] [rbp-58h] BYREF
-  unsigned __int64 v15; // [rsp+20h] [rbp-38h]
+  __int64 v15; // [rsp+20h] [rbp-38h]
   _GROUP_AFFINITY Affinity; // [rsp+28h] [rbp-30h] BYREF
   __int128 v17; // [rsp+38h] [rbp-20h] BYREF
 
   v15 = 0LL;
   Affinity = 0LL;
   v17 = 0LL;
-  if ( (_DWORD)a1 )
+  if ( a1 )
   {
-    if ( (_DWORD)a1 == 1 )
+    if ( a1 == 1 )
     {
       HalpMceErrorSourceId = a2[7];
       HalpMceErrorSource = a2;
@@ -99,7 +99,7 @@ __int64 __fastcall HalpInitializeMce(__int64 a1, _DWORD *a2)
   {
     HalpMceErrorSourceId = a2[7];
     HalpMceErrorSource = a2;
-    HalpMcaSetFeatureFlags(a1, (__int64)a2);
+    HalpMcaSetFeatureFlags();
     HalpInitializeGhesRecovery();
     HalpMceInitializeRecovery();
     HalpMceInit((__int64)a2);

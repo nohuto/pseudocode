@@ -141,7 +141,7 @@ __int64 __fastcall EtwpNotifyGuid(__int64 a1, __int64 a2, char a3)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v16 = KeAbPreAcquire((__int64)(v12 + 83), 0LL, 0LL);
+  v16 = KeAbPreAcquire((__int64)(v12 + 83), 0LL);
   v17 = v16;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v12 + 166, 0LL) )
   {

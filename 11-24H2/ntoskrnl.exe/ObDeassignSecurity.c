@@ -58,7 +58,7 @@ __int64 __fastcall ObDeassignSecurity(__int64 *a1)
   v10 = (unsigned __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v4 + 4));
   --CurrentThread->KernelApcDisable;
   v11 = (_QWORD **)(v10 + 1);
-  v12 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+  v12 = KeAbPreAcquire((__int64)v10, 0LL);
   v13 = v12;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
   {
@@ -76,7 +76,7 @@ __int64 __fastcall ObDeassignSecurity(__int64 *a1)
       ExfTryToWakePushLock((volatile signed __int64 *)v10);
     }
     KeAbPostRelease((ULONG_PTR)v10);
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
   }
   else
   {
@@ -94,7 +94,7 @@ __int64 __fastcall ObDeassignSecurity(__int64 *a1)
       ExfTryToWakePushLock((volatile signed __int64 *)v10);
     }
     KeAbPostRelease((ULONG_PTR)v10);
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
     ExFreePoolWithTag(v4, 'cSbO');
   }
   return 0LL;

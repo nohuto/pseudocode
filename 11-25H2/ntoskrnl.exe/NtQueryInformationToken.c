@@ -96,213 +96,209 @@ NTSTATUS __stdcall NtQueryInformationToken(
   PVOID v29; // rcx
   PVOID v30; // rcx
   int v31; // r9d
-  __int64 v32; // rcx
+  __int64 v32; // rdx
   __int64 v33; // rdx
-  __int64 v34; // rdx
   NTSTATUS MandatoryPolicyToken; // ebx
-  _QWORD *v36; // rsi
-  PVOID v37; // rcx
-  struct _KTHREAD *v38; // rax
-  PVOID v39; // r14
-  __int64 v40; // rax
-  char *v41; // rcx
+  _QWORD *v35; // rsi
+  PVOID v36; // rcx
+  struct _KTHREAD *v37; // rax
+  PVOID v38; // r14
+  __int64 v39; // rax
+  char *v40; // rcx
+  __int32 v41; // r14d
   __int32 v42; // r14d
   __int32 v43; // r14d
   __int32 v44; // r14d
-  __int32 v45; // r14d
-  struct _KTHREAD *v46; // rax
-  _QWORD *v47; // rsi
-  unsigned int v48; // ecx
-  ULONG v49; // r8d
-  __int64 v50; // rdx
-  __int64 v51; // r9
-  struct _KTHREAD *v52; // rax
-  int v53; // edx
-  __int64 v54; // rax
-  _DWORD *v55; // r8
+  struct _KTHREAD *v45; // rax
+  _QWORD *v46; // rsi
+  unsigned int v47; // ecx
+  ULONG v48; // r8d
+  __int64 v49; // rdx
+  __int64 v50; // r9
+  struct _KTHREAD *v51; // rax
+  int v52; // edx
+  __int64 v53; // rax
+  _DWORD *v54; // r8
+  __int32 v55; // r14d
   __int32 v56; // r14d
   __int32 v57; // r14d
   __int32 v58; // r14d
-  __int32 v59; // r14d
-  int v60; // r9d
+  int v59; // r9d
+  struct _KTHREAD *v60; // rax
   struct _KTHREAD *v61; // rax
-  struct _KTHREAD *v62; // rax
-  int v63; // r11d
-  unsigned int v64; // ecx
-  unsigned int v65; // r10d
-  unsigned int v66; // r8d
-  __int64 v67; // rdx
-  __int64 v68; // r9
-  unsigned int v69; // eax
-  unsigned int v70; // r13d
-  unsigned int v71; // r14d
-  int v72; // ecx
-  __int64 v73; // rdx
-  __int64 v74; // r9
-  ULONG v75; // ecx
-  _SID_AND_ATTRIBUTES *v76; // r9
-  _SID_AND_ATTRIBUTES *v77; // rbx
-  __int64 v78; // r12
-  bool v79; // r14
-  char v80; // bl
+  int v62; // r11d
+  unsigned int v63; // ecx
+  unsigned int v64; // r10d
+  unsigned int v65; // r8d
+  __int64 v66; // rdx
+  __int64 v67; // r9
+  unsigned int v68; // eax
+  unsigned int v69; // r13d
+  unsigned int v70; // r14d
+  int v71; // ecx
+  __int64 v72; // rdx
+  __int64 v73; // r9
+  ULONG v74; // ecx
+  _SID_AND_ATTRIBUTES *v75; // r9
+  _SID_AND_ATTRIBUTES *v76; // rbx
+  __int64 v77; // r12
+  bool v78; // r14
+  char v79; // bl
+  _QWORD *v80; // r14
   __int64 v81; // rcx
-  _QWORD *v82; // r14
-  __int64 v83; // rcx
   int inserted; // eax
-  PVOID v85; // rbx
-  int v86; // r12d
-  _QWORD *v87; // rbx
-  _QWORD *v88; // rbx
-  __int64 v89; // rcx
-  int v90; // esi
-  int v91; // esi
-  __int64 v92; // rcx
-  int v93; // r14d
-  __int64 v94; // rsi
-  unsigned int v95; // ebx
-  struct _KTHREAD *v96; // rax
-  int v97; // r12d
+  PVOID v83; // rbx
+  int v84; // r12d
+  _QWORD *v85; // rbx
+  _QWORD *v86; // rbx
+  int v87; // esi
+  int v88; // esi
+  int v89; // r14d
+  __int64 v90; // rsi
+  unsigned int v91; // ebx
+  struct _KTHREAD *v92; // rax
+  int v93; // r12d
   PSID **PrimaryToken; // r14
-  __int64 v99; // rsi
-  struct _KTHREAD *v100; // rax
+  __int64 v95; // rsi
+  struct _KTHREAD *v96; // rax
   const UNICODE_STRING *LastRebalanceQpc; // r14
-  PVOID v102; // rcx
-  struct _KTHREAD *v103; // rax
-  PSID v104; // rbx
-  char v105; // si
+  PVOID v98; // rcx
+  struct _KTHREAD *v99; // rax
+  PSID v100; // rbx
+  char v101; // si
   ULONG TokenAccessInformationBufferSize; // eax
-  struct _KTHREAD *v107; // rax
+  struct _KTHREAD *v103; // rax
   int TokenElevation; // ebx
-  struct _KTHREAD *v109; // rax
-  unsigned __int8 *v110; // r8
-  ULONG v111; // eax
-  struct _KTHREAD *v112; // rax
-  unsigned int v113; // ecx
-  ULONG v114; // r8d
-  __int64 v115; // rdx
-  __int64 v116; // r9
-  struct _KTHREAD *v117; // rax
-  __int64 v118; // r9
-  unsigned int v119; // ecx
-  unsigned int v120; // r10d
-  __int64 v121; // r8
-  __int64 v122; // r8
-  ULONG v123; // eax
-  ULONG v124; // esi
+  struct _KTHREAD *v105; // rax
+  unsigned __int8 *v106; // r8
+  ULONG v107; // eax
+  struct _KTHREAD *v108; // rax
+  unsigned int v109; // ecx
+  ULONG v110; // r8d
+  __int64 v111; // rdx
+  __int64 v112; // r9
+  struct _KTHREAD *v113; // rax
+  __int64 v114; // r9
+  unsigned int v115; // ecx
+  unsigned int v116; // r10d
+  __int64 v117; // r8
+  __int64 v118; // r8
+  ULONG v119; // eax
+  ULONG v120; // esi
   struct _KTHREAD *CurrentThread; // rax
-  __int64 v126; // rcx
-  char *v127; // rdx
-  struct _KTHREAD *v128; // rax
-  unsigned int *v129; // rcx
-  ULONG v130; // r12d
-  struct _KTHREAD *v131; // rax
-  __int64 v132; // rax
-  ULONG v133; // r11d
-  ULONG v134; // r8d
-  __int64 v135; // rdx
-  __int64 v136; // r9
-  struct _KTHREAD *v137; // rax
-  __int64 v138; // rbx
-  unsigned int *v139; // rax
-  unsigned int *v140; // rbx
+  __int64 v122; // rcx
+  char *v123; // rdx
+  struct _KTHREAD *v124; // rax
+  unsigned int *v125; // rcx
+  ULONG v126; // r12d
+  struct _KTHREAD *v127; // rax
+  __int64 v128; // rax
+  ULONG v129; // r11d
+  ULONG v130; // r8d
+  __int64 v131; // rdx
+  __int64 v132; // r9
+  struct _KTHREAD *v133; // rax
+  __int64 v134; // rbx
+  unsigned int *v135; // rax
+  unsigned int *v136; // rbx
+  ULONG v137; // r12d
+  struct _KTHREAD *v138; // rax
+  __int64 v139; // rax
+  struct _KTHREAD *v140; // rax
   ULONG v141; // r12d
-  struct _KTHREAD *v142; // rax
-  __int64 v143; // rax
-  struct _KTHREAD *v144; // rax
-  ULONG v145; // r12d
-  __int64 v146; // rax
-  struct _KTHREAD *v147; // rax
-  PERESOURCE *v148; // rdi
-  ULONG v149; // esi
-  struct _KTHREAD *v150; // rax
-  PSID v151; // r8
-  unsigned __int8 *v152; // rcx
-  char *v153; // rdx
-  int v154; // r9d
-  struct _KTHREAD *v155; // rax
-  void *v156; // rbx
+  __int64 v142; // rax
+  struct _KTHREAD *v143; // rax
+  PERESOURCE *v144; // rdi
+  ULONG v145; // esi
+  struct _KTHREAD *v146; // rax
+  PSID v147; // r8
+  unsigned __int8 *v148; // rcx
+  char *v149; // rdx
+  int v150; // r9d
+  struct _KTHREAD *v151; // rax
+  void *v152; // rbx
   NTSTATUS AgentIdDescriptor; // r14d
-  size_t v158; // r14
-  ULONG v159; // ebx
-  int v160; // r9d
-  struct _KTHREAD *v161; // rax
+  size_t v154; // r14
+  ULONG v155; // ebx
+  int v156; // r9d
+  struct _KTHREAD *v157; // rax
   int AgentIdClaimValue; // r14d
   size_t Length; // r14
-  ULONG v164; // ebx
-  int v165; // r9d
-  ULONG v166; // esi
-  struct _KTHREAD *v167; // rax
-  __int64 v168; // rcx
-  char v169; // r8
-  int v170; // r9d
-  ULONG v171; // esi
-  struct _KTHREAD *v172; // rax
-  __int64 v173; // rcx
-  __int64 v174; // rcx
-  char *v175; // rdx
-  int v176; // r9d
-  ULONG v177; // esi
-  struct _KTHREAD *v178; // rax
-  __int64 *v179; // rcx
-  __int64 v180; // rcx
-  char *v181; // rdx
-  int v182; // edi
+  ULONG v160; // ebx
+  int v161; // r9d
+  ULONG v162; // esi
+  struct _KTHREAD *v163; // rax
+  __int64 v164; // rcx
+  char v165; // r8
+  int v166; // r9d
+  ULONG v167; // esi
+  struct _KTHREAD *v168; // rax
+  __int64 v169; // rcx
+  __int64 v170; // rcx
+  char *v171; // rdx
+  int v172; // r9d
+  ULONG v173; // esi
+  struct _KTHREAD *v174; // rax
+  __int64 *v175; // rcx
+  __int64 v176; // rcx
+  char *v177; // rdx
+  int v178; // edi
   bool IsSandboxedToken; // al
   PSID SidArea; // [rsp+20h] [rbp-1E8h]
   PULONG RemainingSidAreaSize; // [rsp+30h] [rbp-1D8h]
-  __int64 v186; // [rsp+80h] [rbp-188h] BYREF
+  __int64 v182; // [rsp+80h] [rbp-188h] BYREF
   PVOID Object; // [rsp+88h] [rbp-180h] BYREF
   PSID DestinationSid; // [rsp+90h] [rbp-178h] BYREF
-  char v189; // [rsp+98h] [rbp-170h]
-  unsigned int v190[3]; // [rsp+9Ch] [rbp-16Ch] BYREF
+  char v185; // [rsp+98h] [rbp-170h]
+  unsigned int v186[3]; // [rsp+9Ch] [rbp-16Ch] BYREF
   PSID RemainingSidArea; // [rsp+A8h] [rbp-160h] BYREF
   _RTL_ELEVATION_FLAGS Flags; // [rsp+B0h] [rbp-158h] BYREF
-  NTSTATUS v193; // [rsp+B4h] [rbp-154h]
+  NTSTATUS v189; // [rsp+B4h] [rbp-154h]
   ULONG SessionId; // [rsp+B8h] [rbp-150h] BYREF
-  int v195; // [rsp+BCh] [rbp-14Ch] BYREF
-  HANDLE v196; // [rsp+C0h] [rbp-148h] BYREF
+  int v191; // [rsp+BCh] [rbp-14Ch] BYREF
+  HANDLE v192; // [rsp+C0h] [rbp-148h] BYREF
   HANDLE Handle; // [rsp+C8h] [rbp-140h] BYREF
-  char v198; // [rsp+D0h] [rbp-138h]
-  int v199; // [rsp+D4h] [rbp-134h]
-  int v200; // [rsp+D8h] [rbp-130h] BYREF
-  PVOID v201; // [rsp+E0h] [rbp-128h] BYREF
+  char v194; // [rsp+D0h] [rbp-138h]
+  int v195; // [rsp+D4h] [rbp-134h]
+  int v196; // [rsp+D8h] [rbp-130h] BYREF
+  PVOID v197; // [rsp+E0h] [rbp-128h] BYREF
   PVOID Sid[2]; // [rsp+E8h] [rbp-120h] BYREF
-  unsigned int v203; // [rsp+F8h] [rbp-110h] BYREF
-  unsigned int v204; // [rsp+FCh] [rbp-10Ch] BYREF
+  unsigned int v199; // [rsp+F8h] [rbp-110h] BYREF
+  unsigned int v200; // [rsp+FCh] [rbp-10Ch] BYREF
   volatile void *Source[2]; // [rsp+100h] [rbp-108h] BYREF
   UNICODE_STRING DestinationString; // [rsp+110h] [rbp-F8h] BYREF
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+120h] [rbp-E8h] BYREF
-  __int128 v208; // [rsp+140h] [rbp-C8h]
-  __int128 v209; // [rsp+150h] [rbp-B8h] BYREF
-  __int128 v210; // [rsp+160h] [rbp-A8h]
-  __int128 v211; // [rsp+170h] [rbp-98h] BYREF
-  _SID_AND_ATTRIBUTES *v212; // [rsp+180h] [rbp-88h]
+  __int128 v204; // [rsp+140h] [rbp-C8h]
+  __int128 v205; // [rsp+150h] [rbp-B8h] BYREF
+  __int128 v206; // [rsp+160h] [rbp-A8h]
+  __int128 v207; // [rsp+170h] [rbp-98h] BYREF
+  _SID_AND_ATTRIBUTES *v208; // [rsp+180h] [rbp-88h]
   _SID_AND_ATTRIBUTES Src; // [rsp+188h] [rbp-80h] BYREF
-  _DWORD v214[2]; // [rsp+198h] [rbp-70h] BYREF
-  __int64 v215; // [rsp+1A0h] [rbp-68h]
-  __int64 v216; // [rsp+1A8h] [rbp-60h]
-  int v217; // [rsp+1B0h] [rbp-58h]
-  int v218; // [rsp+1B4h] [rbp-54h]
-  __int128 v219; // [rsp+1B8h] [rbp-50h]
-  __int128 v220; // [rsp+1C8h] [rbp-40h]
+  _DWORD v210[2]; // [rsp+198h] [rbp-70h] BYREF
+  __int64 v211; // [rsp+1A0h] [rbp-68h]
+  __int64 v212; // [rsp+1A8h] [rbp-60h]
+  int v213; // [rsp+1B0h] [rbp-58h]
+  int v214; // [rsp+1B4h] [rbp-54h]
+  __int128 v215; // [rsp+1B8h] [rbp-50h]
+  __int128 v216; // [rsp+1C8h] [rbp-40h]
 
   v9 = 0;
   Object = 0LL;
-  v190[0] = 0;
-  v204 = 0;
-  v203 = 0;
-  v212 = 0LL;
-  v195 = 0;
+  v186[0] = 0;
+  v200 = 0;
+  v199 = 0;
+  v208 = 0LL;
+  v191 = 0;
   Src = 0LL;
   RemainingSidArea = 0LL;
   SessionId = 0;
-  v198 = 0;
-  v220 = 0LL;
-  v209 = 0LL;
-  v210 = 0LL;
-  v211 = 0LL;
-  v189 = 0;
-  LOBYTE(v186) = 0;
+  v194 = 0;
+  v216 = 0LL;
+  v205 = 0LL;
+  v206 = 0LL;
+  v207 = 0LL;
+  v185 = 0;
+  LOBYTE(v182) = 0;
   DestinationSid = 0LL;
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   if ( PreviousMode )
@@ -333,40 +329,40 @@ NTSTATUS __stdcall NtQueryInformationToken(
         switch ( TokenInformationClass )
         {
           case TokenAppContainerSid:
-            v124 = 8;
+            v120 = 8;
             result = SepReferenceTokenByHandle(
                        TokenHandle,
                        8u,
                        PreviousMode,
                        TokenInformationLength,
                        &Object,
-                       &v186,
+                       &v182,
                        &DestinationSid);
             if ( result >= 0 )
             {
               CurrentThread = KeGetCurrentThread();
               --CurrentThread->KernelApcDisable;
-              v39 = Object;
+              v38 = Object;
               ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-              v126 = *((_QWORD *)v39 + 98);
-              if ( v126 )
+              v122 = *((_QWORD *)v38 + 98);
+              if ( v122 )
               {
-                v124 = 4 * *(unsigned __int8 *)(v126 + 1) + 16;
+                v120 = 4 * *(unsigned __int8 *)(v122 + 1) + 16;
               }
-              *v12 = v124;
-              if ( TokenInformationLength < v124 )
+              *v12 = v120;
+              if ( TokenInformationLength < v120 )
               {
                 goto LABEL_69;
               }
-              v127 = (char *)TokenInformation + 8;
-              if ( !v126 )
+              v123 = (char *)TokenInformation + 8;
+              if ( !v122 )
               {
-                v127 = 0LL;
+                v123 = 0LL;
               }
-              *(_QWORD *)TokenInformation = v127;
-              if ( v127 )
+              *(_QWORD *)TokenInformation = v123;
+              if ( v123 )
               {
-                RtlCopySid(v124 - 8, v127, *((PSID *)v39 + 98));
+                RtlCopySid(v120 - 8, v123, *((PSID *)v38 + 98));
               }
               goto LABEL_73;
             }
@@ -380,7 +376,7 @@ NTSTATUS __stdcall NtQueryInformationToken(
                        PreviousMode,
                        TokenInformationLength,
                        &Object,
-                       &v186,
+                       &v182,
                        &DestinationSid);
             if ( result >= 0 )
             {
@@ -388,7 +384,7 @@ NTSTATUS __stdcall NtQueryInformationToken(
               if ( TokenInformationLength >= 4 )
               {
                 MandatoryPolicyToken = SeQueryMandatoryPolicyToken((__int64)Object, TokenInformation);
-                v193 = MandatoryPolicyToken;
+                v189 = MandatoryPolicyToken;
                 goto LABEL_193;
               }
               goto LABEL_104;
@@ -407,49 +403,49 @@ NTSTATUS __stdcall NtQueryInformationToken(
                      PreviousMode,
                      TokenInformationLength,
                      &Object,
-                     &v186,
+                     &v182,
                      &DestinationSid);
           if ( result < 0 )
           {
             return result;
           }
-          v112 = KeGetCurrentThread();
-          --v112->KernelApcDisable;
-          v47 = Object;
+          v108 = KeGetCurrentThread();
+          --v108->KernelApcDisable;
+          v46 = Object;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-          v113 = *((_DWORD *)v47 + 200);
-          v114 = 16 * v113 + 8;
-          if ( v113 )
+          v109 = *((_DWORD *)v46 + 200);
+          v110 = 16 * v109 + 8;
+          if ( v109 )
           {
-            v115 = v47[99];
-            v116 = v113;
+            v111 = v46[99];
+            v112 = v109;
             do
             {
-              v114 += 4 * *(unsigned __int8 *)(*(_QWORD *)v115 + 1LL) + 8;
-              v115 += 16LL;
-              --v116;
+              v110 += 4 * *(unsigned __int8 *)(*(_QWORD *)v111 + 1LL) + 8;
+              v111 += 16LL;
+              --v112;
             }
-            while ( v116 );
+            while ( v112 );
           }
-          *ReturnLength = v114;
-          if ( TokenInformationLength < v114 )
+          *ReturnLength = v110;
+          if ( TokenInformationLength < v110 )
           {
             goto LABEL_84;
           }
-          *(_DWORD *)TokenInformation = *((_DWORD *)v47 + 200);
+          *(_DWORD *)TokenInformation = *((_DWORD *)v46 + 200);
           RtlCopySidAndAttributesArray(
-            *((_DWORD *)v47 + 200),
-            (PSID_AND_ATTRIBUTES)v47[99],
-            v114,
+            *((_DWORD *)v46 + 200),
+            (PSID_AND_ATTRIBUTES)v46[99],
+            v110,
             (PSID_AND_ATTRIBUTES)((char *)TokenInformation + 8),
-            (char *)TokenInformation + (unsigned int)(16 * *((_DWORD *)v47 + 200)) + 8,
+            (char *)TokenInformation + (unsigned int)(16 * *((_DWORD *)v46 + 200)) + 8,
             &RemainingSidArea,
             (PULONG)&RemainingSidArea);
 LABEL_86:
-          ExReleaseResourceLite((PERESOURCE)v47[6]);
+          ExReleaseResourceLite((PERESOURCE)v46[6]);
           KeLeaveCriticalRegion();
 LABEL_87:
-          v30 = v47;
+          v30 = v46;
           goto LABEL_44;
         }
         result = SepReferenceTokenByHandle(
@@ -458,46 +454,46 @@ LABEL_87:
                    PreviousMode,
                    TokenInformationLength,
                    &Object,
-                   &v186,
+                   &v182,
                    &DestinationSid);
         if ( result < 0 )
         {
           return result;
         }
-        v117 = KeGetCurrentThread();
-        --v117->KernelApcDisable;
-        v47 = Object;
+        v113 = KeGetCurrentThread();
+        --v113->KernelApcDisable;
+        v46 = Object;
         ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-        v118 = 0LL;
-        v119 = 0;
-        v120 = *((_DWORD *)v47 + 31);
-        if ( v120 )
+        v114 = 0LL;
+        v115 = 0;
+        v116 = *((_DWORD *)v46 + 31);
+        if ( v116 )
         {
-          v121 = v47[19];
-          while ( (*(_DWORD *)(v121 + 16LL * v119 + 8) & 0xC0000000) != 0xC0000000 )
+          v117 = v46[19];
+          while ( (*(_DWORD *)(v117 + 16LL * v115 + 8) & 0xC0000000) != 0xC0000000 )
           {
-            if ( ++v119 >= v120 )
+            if ( ++v115 >= v116 )
             {
               goto LABEL_236;
             }
           }
-          v118 = *(_QWORD *)(v121 + 16LL * v119);
+          v114 = *(_QWORD *)(v117 + 16LL * v115);
         }
 LABEL_236:
-        if ( v118 )
+        if ( v114 )
         {
-          v122 = 16LL * v119;
-          v123 = 4 * *(unsigned __int8 *)(*(_QWORD *)(v122 + v47[19]) + 1LL) + 32;
-          *v12 = v123;
-          if ( TokenInformationLength < v123 )
+          v118 = 16LL * v115;
+          v119 = 4 * *(unsigned __int8 *)(*(_QWORD *)(v118 + v46[19]) + 1LL) + 32;
+          *v12 = v119;
+          if ( TokenInformationLength < v119 )
           {
             goto LABEL_84;
           }
           *(_DWORD *)TokenInformation = 1;
           RtlCopySidAndAttributesArray(
             1u,
-            (PSID_AND_ATTRIBUTES)(v122 + v47[19]),
-            4 * *(unsigned __int8 *)(*(_QWORD *)(v122 + v47[19]) + 1LL) + 8,
+            (PSID_AND_ATTRIBUTES)(v118 + v46[19]),
+            4 * *(unsigned __int8 *)(*(_QWORD *)(v118 + v46[19]) + 1LL) + 8,
             (PSID_AND_ATTRIBUTES)((char *)TokenInformation + 8),
             (char *)TokenInformation + 24,
             &RemainingSidArea,
@@ -505,9 +501,9 @@ LABEL_236:
           goto LABEL_86;
         }
 LABEL_237:
-        ExReleaseResourceLite((PERESOURCE)v47[6]);
+        ExReleaseResourceLite((PERESOURCE)v46[6]);
         KeLeaveCriticalRegion();
-        ObfDereferenceObjectWithTag(v47, 'trhS');
+        ObfDereferenceObjectWithTag(v46, 'trhS');
         return STATUS_NOT_FOUND;
       }
       switch ( TokenInformationClass )
@@ -519,23 +515,23 @@ LABEL_237:
                      PreviousMode,
                      TokenInformationLength,
                      &Object,
-                     &v186,
+                     &v182,
                      &DestinationSid);
           if ( result >= 0 )
           {
             *v12 = 4;
             if ( TokenInformationLength >= 4 )
             {
-              v142 = KeGetCurrentThread();
-              --v142->KernelApcDisable;
-              v47 = Object;
+              v138 = KeGetCurrentThread();
+              --v138->KernelApcDisable;
+              v46 = Object;
               ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-              v143 = v47[135];
-              if ( v143 )
+              v139 = v46[135];
+              if ( v139 )
               {
-                v9 = *(_DWORD *)(v143 + 40);
+                v9 = *(_DWORD *)(v139 + 40);
               }
-              ExReleaseResourceLite((PERESOURCE)v47[6]);
+              ExReleaseResourceLite((PERESOURCE)v46[6]);
               KeLeaveCriticalRegion();
               *(_DWORD *)TokenInformation = v9;
               goto LABEL_87;
@@ -551,49 +547,49 @@ LABEL_237:
                      PreviousMode,
                      TokenInformationLength,
                      &Object,
-                     &v186,
+                     &v182,
                      &DestinationSid);
           if ( result < 0 )
           {
             return result;
           }
-          v137 = KeGetCurrentThread();
-          --v137->KernelApcDisable;
-          v47 = Object;
+          v133 = KeGetCurrentThread();
+          --v133->KernelApcDisable;
+          v46 = Object;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-          v138 = v47[137];
-          if ( v138
-            && ((v139 = *(unsigned int **)(v138 + 576)) != 0LL || TokenInformationClass != TokenUserClaimAttributes)
-            && ((v140 = *(unsigned int **)(v138 + 584)) != 0LL || TokenInformationClass != TokenDeviceClaimAttributes) )
+          v134 = v46[137];
+          if ( v134
+            && ((v135 = *(unsigned int **)(v134 + 576)) != 0LL || TokenInformationClass != TokenUserClaimAttributes)
+            && ((v136 = *(unsigned int **)(v134 + 584)) != 0LL || TokenInformationClass != TokenDeviceClaimAttributes) )
           {
             if ( TokenInformationClass == TokenUserClaimAttributes )
             {
-              v140 = v139;
+              v136 = v135;
             }
-            AuthzBasepQueryClaimAttributesToken(v140, 0LL, 0, v190);
-            v141 = v190[0];
+            AuthzBasepQueryClaimAttributesToken(v136, 0LL, 0, v186);
+            v137 = v186[0];
           }
           else
           {
-            v141 = 16;
-            *(_QWORD *)&v210 = (char *)&v209 + 8;
-            *((_QWORD *)&v209 + 1) = (char *)&v209 + 8;
-            DWORD2(v210) = 0;
-            *((_QWORD *)&v211 + 1) = &v211;
-            *(_QWORD *)&v211 = &v211;
-            v140 = (unsigned int *)&v209;
+            v137 = 16;
+            *(_QWORD *)&v206 = (char *)&v205 + 8;
+            *((_QWORD *)&v205 + 1) = (char *)&v205 + 8;
+            DWORD2(v206) = 0;
+            *((_QWORD *)&v207 + 1) = &v207;
+            *(_QWORD *)&v207 = &v207;
+            v136 = (unsigned int *)&v205;
           }
-          *ReturnLength = v141;
-          if ( TokenInformationLength < v141 )
+          *ReturnLength = v137;
+          if ( TokenInformationLength < v137 )
           {
             goto LABEL_84;
           }
           MandatoryPolicyToken = AuthzBasepQueryClaimAttributesToken(
-                                   v140,
+                                   v136,
                                    TokenInformation,
                                    TokenInformationLength,
-                                   v190);
-          v193 = MandatoryPolicyToken;
+                                   v186);
+          v189 = MandatoryPolicyToken;
           break;
         case TokenDeviceGroups:
           result = SepReferenceTokenByHandle(
@@ -602,52 +598,52 @@ LABEL_237:
                      PreviousMode,
                      TokenInformationLength,
                      &Object,
-                     &v186,
+                     &v182,
                      &DestinationSid);
           if ( result >= 0 )
           {
-            v131 = KeGetCurrentThread();
-            --v131->KernelApcDisable;
-            v39 = Object;
+            v127 = KeGetCurrentThread();
+            --v127->KernelApcDisable;
+            v38 = Object;
             ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-            v132 = *((_QWORD *)v39 + 137);
-            if ( v132 && (v133 = *(_DWORD *)v132) != 0 )
+            v128 = *((_QWORD *)v38 + 137);
+            if ( v128 && (v129 = *(_DWORD *)v128) != 0 )
             {
-              v134 = 16 * v133 + 8;
+              v130 = 16 * v129 + 8;
             }
             else
             {
-              v133 = 0;
-              v134 = 24;
+              v129 = 0;
+              v130 = 24;
             }
-            if ( v133 )
+            if ( v129 )
             {
-              v135 = *(_QWORD *)(v132 + 8);
-              v136 = v133;
+              v131 = *(_QWORD *)(v128 + 8);
+              v132 = v129;
               do
               {
-                v134 += 4 * *(unsigned __int8 *)(*(_QWORD *)v135 + 1LL) + 8;
-                v135 += 16LL;
-                --v136;
+                v130 += 4 * *(unsigned __int8 *)(*(_QWORD *)v131 + 1LL) + 8;
+                v131 += 16LL;
+                --v132;
               }
-              while ( v136 );
+              while ( v132 );
             }
-            *ReturnLength = v134;
-            if ( TokenInformationLength < v134 )
+            *ReturnLength = v130;
+            if ( TokenInformationLength < v130 )
             {
               goto LABEL_69;
             }
             *(_OWORD *)TokenInformation = 0LL;
             *((_QWORD *)TokenInformation + 2) = 0LL;
-            *(_DWORD *)TokenInformation = v133;
-            if ( v133 )
+            *(_DWORD *)TokenInformation = v129;
+            if ( v129 )
             {
               RtlCopySidAndAttributesArray(
-                v133,
-                *(PSID_AND_ATTRIBUTES *)(*((_QWORD *)v39 + 137) + 8LL),
-                v134,
+                v129,
+                *(PSID_AND_ATTRIBUTES *)(*((_QWORD *)v38 + 137) + 8LL),
+                v130,
                 (PSID_AND_ATTRIBUTES)((char *)TokenInformation + 8),
-                (char *)TokenInformation + 16 * v133 + 8,
+                (char *)TokenInformation + 16 * v129 + 8,
                 &RemainingSidArea,
                 (PULONG)&RemainingSidArea);
             }
@@ -661,41 +657,41 @@ LABEL_237:
                      PreviousMode,
                      TokenInformationLength,
                      &Object,
-                     &v186,
+                     &v182,
                      &DestinationSid);
           if ( result < 0 )
           {
             return result;
           }
-          v128 = KeGetCurrentThread();
-          --v128->KernelApcDisable;
-          v47 = Object;
+          v124 = KeGetCurrentThread();
+          --v124->KernelApcDisable;
+          v46 = Object;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-          v129 = (unsigned int *)v47[97];
-          if ( v129 )
+          v125 = (unsigned int *)v46[97];
+          if ( v125 )
           {
             LODWORD(SidArea) = 0;
-            AuthzBasepQuerySecurityAttributesToken(v129, 0LL, 0, 0LL, (size_t)SidArea, v190);
-            v130 = v190[0];
+            AuthzBasepQuerySecurityAttributesToken(v125, 0LL, 0, 0LL, (size_t)SidArea, v186);
+            v126 = v186[0];
           }
           else
           {
-            v130 = 16;
+            v126 = 16;
           }
-          *ReturnLength = v130;
-          if ( TokenInformationLength < v130 )
+          *ReturnLength = v126;
+          if ( TokenInformationLength < v126 )
           {
             goto LABEL_84;
           }
           LODWORD(SidArea) = TokenInformationLength;
           MandatoryPolicyToken = AuthzBasepQuerySecurityAttributesToken(
-                                   (unsigned int *)v47[97],
+                                   (unsigned int *)v46[97],
                                    0LL,
                                    0,
                                    TokenInformation,
                                    (size_t)SidArea,
-                                   v190);
-          v193 = MandatoryPolicyToken;
+                                   v186);
+          v189 = MandatoryPolicyToken;
           break;
         default:
           return STATUS_INVALID_INFO_CLASS;
@@ -709,49 +705,49 @@ LABEL_237:
         case TokenIsAppSilo:
           goto LABEL_199;
         case TokenProcessTrustLevel:
-          v149 = 8;
+          v145 = 8;
           result = SepReferenceTokenByHandle(
                      TokenHandle,
                      8u,
                      PreviousMode,
                      TokenInformationLength,
                      &Object,
-                     &v186,
+                     &v182,
                      &DestinationSid);
           if ( result >= 0 )
           {
-            v150 = KeGetCurrentThread();
-            --v150->KernelApcDisable;
-            v39 = Object;
+            v146 = KeGetCurrentThread();
+            --v146->KernelApcDisable;
+            v38 = Object;
             ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-            v151 = DestinationSid;
-            v152 = (unsigned __int8 *)DestinationSid;
-            if ( !(_BYTE)v186 )
+            v147 = DestinationSid;
+            v148 = (unsigned __int8 *)DestinationSid;
+            if ( !(_BYTE)v182 )
             {
-              v152 = (unsigned __int8 *)*((_QWORD *)v39 + 138);
+              v148 = (unsigned __int8 *)*((_QWORD *)v38 + 138);
             }
-            if ( v152 )
+            if ( v148 )
             {
-              v149 = 4 * v152[1] + 16;
+              v145 = 4 * v148[1] + 16;
             }
-            *v12 = v149;
-            if ( TokenInformationLength < v149 )
+            *v12 = v145;
+            if ( TokenInformationLength < v145 )
             {
               goto LABEL_69;
             }
-            v153 = (char *)TokenInformation + 8;
-            if ( !v152 )
+            v149 = (char *)TokenInformation + 8;
+            if ( !v148 )
             {
-              v153 = 0LL;
+              v149 = 0LL;
             }
-            *(_QWORD *)TokenInformation = v153;
-            if ( v153 )
+            *(_QWORD *)TokenInformation = v149;
+            if ( v149 )
             {
-              if ( !(_BYTE)v186 )
+              if ( !(_BYTE)v182 )
               {
-                v151 = (PSID)*((_QWORD *)v39 + 138);
+                v147 = (PSID)*((_QWORD *)v38 + 138);
               }
-              RtlCopySid(v149 - 8, v153, v151);
+              RtlCopySid(v145 - 8, v149, v147);
             }
             goto LABEL_73;
           }
@@ -765,17 +761,17 @@ LABEL_237:
                      PreviousMode,
                      TokenInformationLength,
                      &Object,
-                     &v186,
+                     &v182,
                      &DestinationSid);
           if ( result >= 0 )
           {
-            v147 = KeGetCurrentThread();
-            --v147->KernelApcDisable;
-            v148 = (PERESOURCE *)Object;
+            v143 = KeGetCurrentThread();
+            --v143->KernelApcDisable;
+            v144 = (PERESOURCE *)Object;
             ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
             LODWORD(RemainingSidAreaSize) = TokenInformationLength;
             MandatoryPolicyToken = SepInternalQuerySecurityAttributesTokenEx(
-                                     (__int64)v148,
+                                     (__int64)v144,
                                      TokenInformationLength,
                                      0LL,
                                      0,
@@ -783,10 +779,10 @@ LABEL_237:
                                      TokenInformation,
                                      (size_t)RemainingSidAreaSize,
                                      (__int64)v12);
-            v193 = MandatoryPolicyToken;
-            ExReleaseResourceLite(v148[6]);
+            v189 = MandatoryPolicyToken;
+            ExReleaseResourceLite(v144[6]);
             KeLeaveCriticalRegion();
-            v102 = v148;
+            v98 = v144;
             goto LABEL_193;
           }
           return result;
@@ -805,46 +801,46 @@ LABEL_237:
                  PreviousMode,
                  TokenInformationLength,
                  &Object,
-                 &v186,
+                 &v182,
                  &DestinationSid);
       if ( result < 0 )
       {
         return result;
       }
-      v144 = KeGetCurrentThread();
-      --v144->KernelApcDisable;
-      v39 = Object;
+      v140 = KeGetCurrentThread();
+      --v140->KernelApcDisable;
+      v38 = Object;
       ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-      v145 = 16;
-      v146 = *((_QWORD *)v39 + 144);
-      if ( v146 )
+      v141 = 16;
+      v142 = *((_QWORD *)v38 + 144);
+      if ( v142 )
       {
-        v145 = *(unsigned __int16 *)(v146 + 42) + 16;
+        v141 = *(unsigned __int16 *)(v142 + 42) + 16;
       }
-      *ReturnLength = v145;
-      if ( TokenInformationLength < v145 )
+      *ReturnLength = v141;
+      if ( TokenInformationLength < v141 )
       {
         goto LABEL_69;
       }
-      if ( *((_QWORD *)v39 + 144) )
+      if ( *((_QWORD *)v38 + 144) )
       {
         *((_BYTE *)TokenInformation + 8) = 1;
         *(_QWORD *)TokenInformation = (char *)TokenInformation + 16;
         memmove(
           (char *)TokenInformation + 16,
-          *(const void **)(*((_QWORD *)v39 + 144) + 48LL),
-          *(unsigned __int16 *)(*((_QWORD *)v39 + 144) + 42LL));
+          *(const void **)(*((_QWORD *)v38 + 144) + 48LL),
+          *(unsigned __int16 *)(*((_QWORD *)v38 + 144) + 42LL));
       }
       else
       {
         *((_BYTE *)TokenInformation + 8) = 0;
         *(_QWORD *)TokenInformation = 0LL;
       }
-      ExReleaseResourceLite(*((PERESOURCE *)v39 + 6));
+      ExReleaseResourceLite(*((PERESOURCE *)v38 + 6));
       v9 = 0;
 LABEL_402:
       KeLeaveCriticalRegion();
-      v37 = v39;
+      v36 = v38;
       goto LABEL_121;
     }
     switch ( TokenInformationClass )
@@ -856,41 +852,41 @@ LABEL_402:
         {
           return STATUS_INVALID_INFO_CLASS;
         }
-        v177 = 8;
-        result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v176, &Object, &v186, &DestinationSid);
+        v173 = 8;
+        result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v172, &Object, &v182, &DestinationSid);
         if ( result < 0 )
         {
           return result;
         }
-        v178 = KeGetCurrentThread();
-        --v178->KernelApcDisable;
-        v39 = Object;
+        v174 = KeGetCurrentThread();
+        --v174->KernelApcDisable;
+        v38 = Object;
         ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-        v179 = (__int64 *)*((_QWORD *)v39 + 147);
-        if ( v179 && *((_DWORD *)v39 + 296) )
+        v175 = (__int64 *)*((_QWORD *)v38 + 147);
+        if ( v175 && *((_DWORD *)v38 + 296) )
         {
-          v180 = *v179;
-          if ( v180 )
+          v176 = *v175;
+          if ( v176 )
           {
-            v177 = 4 * *(unsigned __int8 *)(v180 + 1) + 16;
+            v173 = 4 * *(unsigned __int8 *)(v176 + 1) + 16;
           }
-          *v12 = v177;
-          if ( TokenInformationLength < v177 )
+          *v12 = v173;
+          if ( TokenInformationLength < v173 )
           {
             goto LABEL_69;
           }
-          v181 = (char *)TokenInformation + 8;
-          if ( !v180 )
+          v177 = (char *)TokenInformation + 8;
+          if ( !v176 )
           {
-            v181 = 0LL;
+            v177 = 0LL;
           }
-          *(_QWORD *)TokenInformation = v181;
-          if ( v181 )
+          *(_QWORD *)TokenInformation = v177;
+          if ( v177 )
           {
-            RtlCopySid(v177 - 8, v181, **((PSID **)v39 + 147));
+            RtlCopySid(v173 - 8, v177, **((PSID **)v38 + 147));
           }
 LABEL_400:
-          ExReleaseResourceLite(*((PERESOURCE *)v39 + 6));
+          ExReleaseResourceLite(*((PERESOURCE *)v38 + 6));
           goto LABEL_402;
         }
         break;
@@ -899,38 +895,38 @@ LABEL_400:
         {
           return STATUS_INVALID_INFO_CLASS;
         }
-        v171 = 8;
-        result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v170, &Object, &v186, &DestinationSid);
+        v167 = 8;
+        result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v166, &Object, &v182, &DestinationSid);
         if ( result < 0 )
         {
           return result;
         }
-        v172 = KeGetCurrentThread();
-        --v172->KernelApcDisable;
-        v39 = Object;
+        v168 = KeGetCurrentThread();
+        --v168->KernelApcDisable;
+        v38 = Object;
         ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-        v173 = *((_QWORD *)v39 + 147);
-        if ( v173 && *((_DWORD *)v39 + 296) >= 2u )
+        v169 = *((_QWORD *)v38 + 147);
+        if ( v169 && *((_DWORD *)v38 + 296) >= 2u )
         {
-          v174 = *(_QWORD *)(v173 + 16);
-          if ( v174 )
+          v170 = *(_QWORD *)(v169 + 16);
+          if ( v170 )
           {
-            v171 = 4 * *(unsigned __int8 *)(v174 + 1) + 16;
+            v167 = 4 * *(unsigned __int8 *)(v170 + 1) + 16;
           }
-          *v12 = v171;
-          if ( TokenInformationLength < v171 )
+          *v12 = v167;
+          if ( TokenInformationLength < v167 )
           {
             goto LABEL_69;
           }
-          v175 = (char *)TokenInformation + 8;
-          if ( !v174 )
+          v171 = (char *)TokenInformation + 8;
+          if ( !v170 )
           {
-            v175 = 0LL;
+            v171 = 0LL;
           }
-          *(_QWORD *)TokenInformation = v175;
-          if ( v175 )
+          *(_QWORD *)TokenInformation = v171;
+          if ( v171 )
           {
-            RtlCopySid(v171 - 8, v175, *(PSID *)(*((_QWORD *)v39 + 147) + 16LL));
+            RtlCopySid(v167 - 8, v171, *(PSID *)(*((_QWORD *)v38 + 147) + 16LL));
           }
           goto LABEL_400;
         }
@@ -940,46 +936,46 @@ LABEL_400:
         {
           return STATUS_INVALID_INFO_CLASS;
         }
-        v166 = 8;
-        result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v165, &Object, &v186, &DestinationSid);
+        v162 = 8;
+        result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v161, &Object, &v182, &DestinationSid);
         if ( result < 0 )
         {
           return result;
         }
-        v167 = KeGetCurrentThread();
-        --v167->KernelApcDisable;
-        v39 = Object;
+        v163 = KeGetCurrentThread();
+        --v163->KernelApcDisable;
+        v38 = Object;
         ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-        v168 = *((_QWORD *)v39 + 147);
-        if ( v168 )
+        v164 = *((_QWORD *)v38 + 147);
+        if ( v164 )
         {
-          if ( *((_DWORD *)v39 + 296) >= 3u && SepIsAppSuiteSid(*(_QWORD *)(v168 + 32)) )
+          if ( *((_DWORD *)v38 + 296) >= 3u && SepIsAppSuiteSid(*(_QWORD *)(v164 + 32)) )
           {
-            v169 = 1;
-            v166 = 4 * *(unsigned __int8 *)(*(_QWORD *)(*((_QWORD *)v39 + 147) + 32LL) + 1LL) + 16;
+            v165 = 1;
+            v162 = 4 * *(unsigned __int8 *)(*(_QWORD *)(*((_QWORD *)v38 + 147) + 32LL) + 1LL) + 16;
           }
           else
           {
-            v169 = v189;
+            v165 = v185;
           }
-          *v12 = v166;
-          if ( TokenInformationLength < v166 )
+          *v12 = v162;
+          if ( TokenInformationLength < v162 )
           {
             goto LABEL_69;
           }
-          if ( v169 )
+          if ( v165 )
           {
             *(_QWORD *)TokenInformation = (char *)TokenInformation + 8;
             if ( TokenInformation != (PVOID)-8LL )
             {
-              RtlCopySid(v166 - 8, (char *)TokenInformation + 8, *(PSID *)(*((_QWORD *)v39 + 147) + 32LL));
+              RtlCopySid(v162 - 8, (char *)TokenInformation + 8, *(PSID *)(*((_QWORD *)v38 + 147) + 32LL));
             }
             goto LABEL_73;
           }
           *(_QWORD *)TokenInformation = 0LL;
-          ExReleaseResourceLite(*((PERESOURCE *)v39 + 6));
+          ExReleaseResourceLite(*((PERESOURCE *)v38 + 6));
           KeLeaveCriticalRegion();
-          ObfDereferenceObjectWithTag(v39, 'trhS');
+          ObfDereferenceObjectWithTag(v38, 'trhS');
           return 0;
         }
         break;
@@ -991,84 +987,84 @@ LABEL_400:
           {
             return STATUS_INVALID_INFO_CLASS;
           }
-          result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v154, &Object, &v186, &DestinationSid);
+          result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v150, &Object, &v182, &DestinationSid);
           if ( result < 0 )
           {
             return result;
           }
-          v155 = KeGetCurrentThread();
-          --v155->KernelApcDisable;
-          v47 = Object;
+          v151 = KeGetCurrentThread();
+          --v151->KernelApcDisable;
+          v46 = Object;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-          if ( (v47[146] & 2) == 0 )
+          if ( (v46[146] & 2) == 0 )
           {
             goto LABEL_237;
           }
-          v156 = (void *)v47[149];
-          if ( v156 )
+          v152 = (void *)v46[149];
+          if ( v152 )
           {
-            SepReferenceAgentIdDescriptor(v47[149]);
-            ExReleaseResourceLite((PERESOURCE)v47[6]);
+            SepReferenceAgentIdDescriptor(v46[149]);
+            ExReleaseResourceLite((PERESOURCE)v46[6]);
             KeLeaveCriticalRegion();
             AgentIdDescriptor = SepQueryAgentIdDescriptor(
-                                  (__int64)v156,
+                                  (__int64)v152,
                                   (char *)TokenInformation,
                                   TokenInformationLength,
                                   PreviousMode,
-                                  v190);
-            v193 = AgentIdDescriptor;
-            SepDereferenceAgentIdDescriptor(v156);
+                                  v186);
+            v189 = AgentIdDescriptor;
+            SepDereferenceAgentIdDescriptor(v152);
             if ( PreviousMode )
             {
-              RtlWriteULongToUser(v12, v190[0]);
+              RtlWriteULongToUser(v12, v186[0]);
             }
             else
             {
-              *v12 = v190[0];
+              *v12 = v186[0];
             }
-            ObfDereferenceObjectWithTag(v47, 'trhS');
+            ObfDereferenceObjectWithTag(v46, 'trhS');
             return AgentIdDescriptor;
           }
-          MandatoryPolicyToken = SepGetAgentIdClaimValue((__int64)v47, Source);
-          v193 = MandatoryPolicyToken;
+          MandatoryPolicyToken = SepGetAgentIdClaimValue((__int64)v46, Source);
+          v189 = MandatoryPolicyToken;
           if ( MandatoryPolicyToken < 0 )
           {
 LABEL_287:
-            ExReleaseResourceLite((PERESOURCE)v47[6]);
+            ExReleaseResourceLite((PERESOURCE)v46[6]);
             goto LABEL_288;
           }
-          v158 = LOWORD(Source[0]);
-          v159 = LOWORD(Source[0]) + 2;
-          v190[0] = v159;
+          v154 = LOWORD(Source[0]);
+          v155 = LOWORD(Source[0]) + 2;
+          v186[0] = v155;
           if ( PreviousMode )
           {
-            RtlWriteULongToUser(v12, v159);
+            RtlWriteULongToUser(v12, v155);
           }
           else
           {
-            *v12 = v159;
+            *v12 = v155;
           }
-          if ( TokenInformationLength < v159 )
+          if ( TokenInformationLength < v155 )
           {
             goto LABEL_84;
           }
           if ( PreviousMode )
           {
-            RtlCopyToUser(TokenInformation, Source[1], v158);
+            RtlCopyToUser(TokenInformation, Source[1], v154);
           }
           else
           {
-            RtlCopyVolatileMemory(TokenInformation, Source[1], v158);
+            RtlCopyVolatileMemory(TokenInformation, Source[1], v154);
           }
           if ( PreviousMode )
           {
-            RtlWriteUShortToUser((_WORD *)TokenInformation + (v158 >> 1), 0);
+            RtlWriteUShortToUser((_WORD *)TokenInformation + (v154 >> 1), 0);
           }
           else
           {
-            *((_WORD *)TokenInformation + (v158 >> 1)) = 0;
+            *((_WORD *)TokenInformation + (v154 >> 1)) = 0;
           }
-          ExReleaseResourceLite((PERESOURCE)v47[6]);
+          ExReleaseResourceLite((PERESOURCE)v46[6]);
           MandatoryPolicyToken = 0;
         }
         else
@@ -1078,39 +1074,39 @@ LABEL_287:
           {
             return STATUS_INVALID_INFO_CLASS;
           }
-          result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v160, &Object, &v186, &DestinationSid);
+          result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v156, &Object, &v182, &DestinationSid);
           if ( result < 0 )
           {
             return result;
           }
-          v161 = KeGetCurrentThread();
-          --v161->KernelApcDisable;
-          v47 = Object;
+          v157 = KeGetCurrentThread();
+          --v157->KernelApcDisable;
+          v46 = Object;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-          if ( (v47[146] & 2) != 0 )
+          if ( (v46[146] & 2) != 0 )
           {
-            AgentIdClaimValue = SepGetAgentIdClaimValue((__int64)v47, &DestinationString);
-            v193 = AgentIdClaimValue;
+            AgentIdClaimValue = SepGetAgentIdClaimValue((__int64)v46, &DestinationString);
+            v189 = AgentIdClaimValue;
             if ( AgentIdClaimValue == -1073741275 )
             {
               RtlInitUnicodeString(&DestinationString, L"PROVENANCE:WINDOWS!<unknown>");
               AgentIdClaimValue = 0;
-              v193 = 0;
+              v189 = 0;
             }
             if ( AgentIdClaimValue >= 0 )
             {
               Length = DestinationString.Length;
-              v164 = DestinationString.Length + 2;
-              v190[0] = v164;
+              v160 = DestinationString.Length + 2;
+              v186[0] = v160;
               if ( PreviousMode )
               {
-                RtlWriteULongToUser(v12, v164);
+                RtlWriteULongToUser(v12, v160);
               }
               else
               {
-                *v12 = v164;
+                *v12 = v160;
               }
-              if ( TokenInformationLength < v164 )
+              if ( TokenInformationLength < v160 )
               {
                 goto LABEL_84;
               }
@@ -1118,23 +1114,23 @@ LABEL_287:
               *((_WORD *)TokenInformation + (Length >> 1)) = 0;
               goto LABEL_86;
             }
-            ExReleaseResourceLite((PERESOURCE)v47[6]);
+            ExReleaseResourceLite((PERESOURCE)v46[6]);
             MandatoryPolicyToken = AgentIdClaimValue;
           }
           else
           {
-            ExReleaseResourceLite((PERESOURCE)v47[6]);
+            ExReleaseResourceLite((PERESOURCE)v46[6]);
             MandatoryPolicyToken = STATUS_NOT_FOUND;
           }
         }
 LABEL_288:
         KeLeaveCriticalRegion();
-        v102 = v47;
+        v98 = v46;
         goto LABEL_193;
       default:
         return STATUS_INVALID_INFO_CLASS;
     }
-    ExReleaseResourceLite(*((PERESOURCE *)v39 + 6));
+    ExReleaseResourceLite(*((PERESOURCE *)v38 + 6));
     v9 = STATUS_INVALID_PARAMETER;
     goto LABEL_402;
   }
@@ -1146,24 +1142,24 @@ LABEL_288:
                PreviousMode,
                TokenInformationLength,
                &Object,
-               &v186,
+               &v182,
                &DestinationSid);
     if ( result >= 0 )
     {
-      v109 = KeGetCurrentThread();
-      --v109->KernelApcDisable;
+      v105 = KeGetCurrentThread();
+      --v105->KernelApcDisable;
       v15 = (unsigned int *)Object;
       ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
       SepCopyTokenIntegrity((__int64)v15, (__int64)&Src);
-      v110 = (unsigned __int8 *)Src.Sid;
-      v111 = 4 * *((unsigned __int8 *)Src.Sid + 1) + 24;
-      *v12 = v111;
-      if ( TokenInformationLength >= v111 )
+      v106 = (unsigned __int8 *)Src.Sid;
+      v107 = 4 * *((unsigned __int8 *)Src.Sid + 1) + 24;
+      *v12 = v107;
+      if ( TokenInformationLength >= v107 )
       {
         RtlCopySidAndAttributesArray(
           1u,
           &Src,
-          4 * v110[1] + 8,
+          4 * v106[1] + 8,
           (PSID_AND_ATTRIBUTES)TokenInformation,
           (char *)TokenInformation + 16,
           &RemainingSidArea,
@@ -1193,7 +1189,7 @@ LABEL_288:
                            PreviousMode,
                            TokenInformationLength,
                            &Object,
-                           &v186,
+                           &v182,
                            &DestinationSid);
                 if ( result < 0 )
                 {
@@ -1225,7 +1221,7 @@ LABEL_288:
                            PreviousMode,
                            TokenInformationLength,
                            &Object,
-                           &v186,
+                           &v182,
                            &DestinationSid);
                 if ( result < 0 )
                 {
@@ -1271,7 +1267,7 @@ LABEL_288:
                            PreviousMode,
                            TokenInformationLength,
                            &Object,
-                           &v186,
+                           &v182,
                            &DestinationSid);
                 if ( result < 0 )
                 {
@@ -1304,7 +1300,7 @@ LABEL_288:
                            PreviousMode,
                            TokenInformationLength,
                            &Object,
-                           &v186,
+                           &v182,
                            &DestinationSid);
                 if ( result < 0 )
                 {
@@ -1330,7 +1326,7 @@ LABEL_288:
                            PreviousMode,
                            TokenInformationLength,
                            &Object,
-                           &v186,
+                           &v182,
                            &DestinationSid);
                 if ( result < 0 )
                 {
@@ -1371,16 +1367,16 @@ LABEL_39:
           {
             return STATUS_INVALID_INFO_CLASS;
           }
-          v196 = 0LL;
+          v192 = 0LL;
           Handle = 0LL;
-          *(_QWORD *)&v190[1] = 0LL;
+          *(_QWORD *)&v186[1] = 0LL;
           HIDWORD(SubjectContext.ClientToken) = 0;
           HIDWORD(SubjectContext.ProcessAuditId) = 0;
           if ( !SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode) )
           {
             return STATUS_INVALID_INFO_CLASS;
           }
-          result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v31, &Object, &v186, &DestinationSid);
+          result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v31, &Object, &v182, &DestinationSid);
           if ( result < 0 )
           {
             return result;
@@ -1388,61 +1384,61 @@ LABEL_39:
           *v12 = 8;
           if ( TokenInformationLength == 8 )
           {
-            if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline(v32) )
+            if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline() )
             {
               Flags.Flags = 0;
               RtlQueryElevationFlags(&Flags);
               if ( (Flags.Flags & 0x18) == 0x10 && (unsigned int)SepGetTokenElevationType((__int64)Object) == 2 )
               {
-                v34 = *(_QWORD *)(v33 + 216);
-                if ( *(_QWORD *)(v34 + 24) )
+                v33 = *(_QWORD *)(v32 + 216);
+                if ( *(_QWORD *)(v33 + 24) )
                 {
                   MandatoryPolicyToken = SepReferenceLogonSessionSilo(
-                                           (_DWORD *)(v34 + 24),
-                                           *(_QWORD *)(v34 + 192),
-                                           (__int64 *)&v196);
+                                           (_DWORD *)(v33 + 24),
+                                           *(_QWORD *)(v33 + 192),
+                                           (__int64 *)&v192);
                   if ( MandatoryPolicyToken < 0 )
                   {
 LABEL_192:
-                    v102 = Object;
+                    v98 = Object;
 LABEL_193:
-                    ObfDereferenceObjectWithTag(v102, 'trhS');
+                    ObfDereferenceObjectWithTag(v98, 'trhS');
                     return MandatoryPolicyToken;
                   }
                   LODWORD(SubjectContext.ClientToken) = 48;
                   *(_QWORD *)&SubjectContext.ImpersonationLevel = 0LL;
                   LODWORD(SubjectContext.ProcessAuditId) = PreviousMode == 0 ? 0x200 : 0;
                   SubjectContext.PrimaryToken = 0LL;
-                  v208 = 0LL;
+                  v204 = 0LL;
                   SeQuerySessionIdToken(Object, &SessionId);
-                  v36 = v196;
-                  MandatoryPolicyToken = SeSetSessionIdToken(*((PACCESS_TOKEN *)v196 + 7), SessionId);
+                  v35 = v192;
+                  MandatoryPolicyToken = SeSetSessionIdToken(*((PACCESS_TOKEN *)v192 + 7), SessionId);
                   if ( MandatoryPolicyToken < 0 )
                   {
-                    SepDeReferenceLogonSessionDirect(v36);
+                    SepDeReferenceLogonSessionDirect(v35);
                     goto LABEL_192;
                   }
                   MandatoryPolicyToken = SepDuplicateToken(
-                                           v36[7],
+                                           v35[7],
                                            (__int64)&SubjectContext,
                                            0,
                                            1,
                                            1u,
                                            0,
                                            0,
-                                           (char **)&v190[1]);
-                  SepDeReferenceLogonSessionDirect(v36);
+                                           (char **)&v186[1]);
+                  SepDeReferenceLogonSessionDirect(v35);
                   if ( MandatoryPolicyToken < 0 )
                   {
                     goto LABEL_192;
                   }
                   MandatoryPolicyToken = SepReferenceLogonSession(
-                                           (_DWORD *)(*(_QWORD *)(*(_QWORD *)&v190[1] + 216LL) + 16LL),
-                                           (__int64 *)&v196);
+                                           (_DWORD *)(*(_QWORD *)(*(_QWORD *)&v186[1] + 216LL) + 16LL),
+                                           (__int64 *)&v192);
                   if ( MandatoryPolicyToken < 0
-                    || (*(_DWORD *)(*(_QWORD *)&v190[1] + 200LL) |= 0x10000000u,
+                    || (*(_DWORD *)(*(_QWORD *)&v186[1] + 200LL) |= 0x10000000u,
                         MandatoryPolicyToken = ObInsertObjectEx(
-                                                 *(_QWORD **)&v190[1],
+                                                 *(_QWORD **)&v186[1],
                                                  0LL,
                                                  983551,
                                                  0,
@@ -1451,7 +1447,7 @@ LABEL_193:
                                                  (__int64)&Handle),
                         MandatoryPolicyToken < 0) )
                   {
-                    ObfDereferenceObject(*(PVOID *)&v190[1]);
+                    ObfDereferenceObject(*(PVOID *)&v186[1]);
                     goto LABEL_192;
                   }
                   *(_QWORD *)TokenInformation = Handle;
@@ -1474,49 +1470,49 @@ LABEL_149:
                    PreviousMode,
                    TokenInformationLength,
                    &Object,
-                   &v186,
+                   &v182,
                    &DestinationSid);
         if ( result < 0 )
         {
           return result;
         }
-        v190[0] = 8;
-        v38 = KeGetCurrentThread();
-        --v38->KernelApcDisable;
-        v39 = Object;
+        v186[0] = 8;
+        v37 = KeGetCurrentThread();
+        --v37->KernelApcDisable;
+        v38 = Object;
         ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-        v40 = *((_QWORD *)v39 + 23);
-        if ( v40 )
+        v39 = *((_QWORD *)v38 + 23);
+        if ( v39 )
         {
-          v190[0] = *(unsigned __int16 *)(v40 + 2) + 8;
+          v186[0] = *(unsigned __int16 *)(v39 + 2) + 8;
         }
-        *v12 = v190[0];
-        if ( TokenInformationLength < v190[0] )
+        *v12 = v186[0];
+        if ( TokenInformationLength < v186[0] )
         {
 LABEL_69:
-          ExReleaseResourceLite(*((PERESOURCE *)v39 + 6));
+          ExReleaseResourceLite(*((PERESOURCE *)v38 + 6));
           KeLeaveCriticalRegion();
-          v29 = v39;
+          v29 = v38;
           goto LABEL_39;
         }
-        v41 = (char *)TokenInformation + 8;
-        if ( *((_QWORD *)v39 + 23) )
+        v40 = (char *)TokenInformation + 8;
+        if ( *((_QWORD *)v38 + 23) )
         {
-          *(_QWORD *)TokenInformation = v41;
-          memmove(v41, *((const void **)v39 + 23), *(unsigned __int16 *)(*((_QWORD *)v39 + 23) + 2LL));
+          *(_QWORD *)TokenInformation = v40;
+          memmove(v40, *((const void **)v38 + 23), *(unsigned __int16 *)(*((_QWORD *)v38 + 23) + 2LL));
         }
         else
         {
           *(_QWORD *)TokenInformation = 0LL;
         }
 LABEL_73:
-        ExReleaseResourceLite(*((PERESOURCE *)v39 + 6));
+        ExReleaseResourceLite(*((PERESOURCE *)v38 + 6));
         KeLeaveCriticalRegion();
-        v30 = v39;
+        v30 = v38;
         goto LABEL_44;
       }
-      v42 = TokenInformationClass - 7;
-      if ( !v42 )
+      v41 = TokenInformationClass - 7;
+      if ( !v41 )
       {
         result = SepReferenceTokenByHandle(
                    TokenHandle,
@@ -1524,7 +1520,7 @@ LABEL_73:
                    PreviousMode,
                    TokenInformationLength,
                    &Object,
-                   &v186,
+                   &v182,
                    &DestinationSid);
         if ( result < 0 )
         {
@@ -1539,8 +1535,8 @@ LABEL_73:
         }
         goto LABEL_104;
       }
-      v43 = v42 - 1;
-      if ( !v43 )
+      v42 = v41 - 1;
+      if ( !v42 )
       {
         result = SepReferenceTokenByHandle(
                    TokenHandle,
@@ -1548,7 +1544,7 @@ LABEL_73:
                    PreviousMode,
                    TokenInformationLength,
                    &Object,
-                   &v186,
+                   &v182,
                    &DestinationSid);
         if ( result < 0 )
         {
@@ -1563,13 +1559,13 @@ LABEL_73:
         }
         goto LABEL_104;
       }
-      v44 = v43 - 1;
-      if ( v44 )
+      v43 = v42 - 1;
+      if ( v43 )
       {
-        v45 = v44 - 1;
-        if ( v45 )
+        v44 = v43 - 1;
+        if ( v44 )
         {
-          if ( v45 != 1 )
+          if ( v44 != 1 )
           {
             return STATUS_INVALID_INFO_CLASS;
           }
@@ -1579,46 +1575,46 @@ LABEL_73:
                      PreviousMode,
                      TokenInformationLength,
                      &Object,
-                     &v186,
+                     &v182,
                      &DestinationSid);
           if ( result < 0 )
           {
             return result;
           }
-          v46 = KeGetCurrentThread();
-          --v46->KernelApcDisable;
-          v47 = Object;
+          v45 = KeGetCurrentThread();
+          --v45->KernelApcDisable;
+          v46 = Object;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-          v48 = *((_DWORD *)v47 + 32);
-          v49 = 16 * v48 + 8;
-          if ( v48 )
+          v47 = *((_DWORD *)v46 + 32);
+          v48 = 16 * v47 + 8;
+          if ( v47 )
           {
-            v50 = v47[20];
-            v51 = v48;
+            v49 = v46[20];
+            v50 = v47;
             do
             {
-              v49 += 4 * *(unsigned __int8 *)(*(_QWORD *)v50 + 1LL) + 8;
-              v50 += 16LL;
-              --v51;
+              v48 += 4 * *(unsigned __int8 *)(*(_QWORD *)v49 + 1LL) + 8;
+              v49 += 16LL;
+              --v50;
             }
-            while ( v51 );
+            while ( v50 );
           }
-          *ReturnLength = v49;
-          if ( TokenInformationLength < v49 )
+          *ReturnLength = v48;
+          if ( TokenInformationLength < v48 )
           {
 LABEL_84:
-            ExReleaseResourceLite((PERESOURCE)v47[6]);
+            ExReleaseResourceLite((PERESOURCE)v46[6]);
             KeLeaveCriticalRegion();
-            v29 = v47;
+            v29 = v46;
             goto LABEL_39;
           }
-          *(_DWORD *)TokenInformation = *((_DWORD *)v47 + 32);
+          *(_DWORD *)TokenInformation = *((_DWORD *)v46 + 32);
           RtlCopySidAndAttributesArray(
-            *((_DWORD *)v47 + 32),
-            (PSID_AND_ATTRIBUTES)v47[20],
-            v49,
+            *((_DWORD *)v46 + 32),
+            (PSID_AND_ATTRIBUTES)v46[20],
+            v48,
             (PSID_AND_ATTRIBUTES)((char *)TokenInformation + 8),
-            (char *)TokenInformation + (unsigned int)(16 * *((_DWORD *)v47 + 32)) + 8,
+            (char *)TokenInformation + (unsigned int)(16 * *((_DWORD *)v46 + 32)) + 8,
             &RemainingSidArea,
             (PULONG)&RemainingSidArea);
           goto LABEL_86;
@@ -1629,7 +1625,7 @@ LABEL_84:
                    PreviousMode,
                    TokenInformationLength,
                    &Object,
-                   &v186,
+                   &v182,
                    &DestinationSid);
         if ( result < 0 )
         {
@@ -1638,29 +1634,29 @@ LABEL_84:
         *v12 = 56;
         if ( TokenInformationLength >= 0x38 )
         {
-          v52 = KeGetCurrentThread();
-          --v52->KernelApcDisable;
-          v39 = Object;
+          v51 = KeGetCurrentThread();
+          --v51->KernelApcDisable;
+          v38 = Object;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-          v199 = 0;
-          *(_QWORD *)TokenInformation = *((_QWORD *)v39 + 2);
-          *((_QWORD *)TokenInformation + 1) = *((_QWORD *)v39 + 3);
-          *((_QWORD *)TokenInformation + 2) = *((_QWORD *)v39 + 5);
-          *((_DWORD *)TokenInformation + 6) = *((_DWORD *)v39 + 48);
-          *((_DWORD *)TokenInformation + 7) = *((_DWORD *)v39 + 49);
-          *((_DWORD *)TokenInformation + 8) = *((_DWORD *)v39 + 34);
-          v53 = *((_DWORD *)v39 + 34) - 4 * *(unsigned __int8 *)(*((_QWORD *)v39 + 21) + 1LL) - 8;
-          v199 = v53;
-          v54 = *((_QWORD *)v39 + 23);
-          if ( v54 )
+          v195 = 0;
+          *(_QWORD *)TokenInformation = *((_QWORD *)v38 + 2);
+          *((_QWORD *)TokenInformation + 1) = *((_QWORD *)v38 + 3);
+          *((_QWORD *)TokenInformation + 2) = *((_QWORD *)v38 + 5);
+          *((_DWORD *)TokenInformation + 6) = *((_DWORD *)v38 + 48);
+          *((_DWORD *)TokenInformation + 7) = *((_DWORD *)v38 + 49);
+          *((_DWORD *)TokenInformation + 8) = *((_DWORD *)v38 + 34);
+          v52 = *((_DWORD *)v38 + 34) - 4 * *(unsigned __int8 *)(*((_QWORD *)v38 + 21) + 1LL) - 8;
+          v195 = v52;
+          v53 = *((_QWORD *)v38 + 23);
+          if ( v53 )
           {
-            v53 -= *(unsigned __int16 *)(v54 + 2);
-            v199 = v53;
+            v52 -= *(unsigned __int16 *)(v53 + 2);
+            v195 = v52;
           }
-          *((_DWORD *)TokenInformation + 9) = v53;
-          *((_DWORD *)TokenInformation + 10) = *((_DWORD *)v39 + 31) - 1;
-          *((_DWORD *)TokenInformation + 11) = SepTokenPrivilegeCount((__int64)v39);
-          *((_QWORD *)TokenInformation + 6) = *((_QWORD *)v39 + 7);
+          *((_DWORD *)TokenInformation + 9) = v52;
+          *((_DWORD *)TokenInformation + 10) = *((_DWORD *)v38 + 31) - 1;
+          *((_DWORD *)TokenInformation + 11) = SepTokenPrivilegeCount((__int64)v38);
+          *((_QWORD *)TokenInformation + 6) = *((_QWORD *)v38 + 7);
           goto LABEL_73;
         }
         goto LABEL_104;
@@ -1671,23 +1667,23 @@ LABEL_84:
                  PreviousMode,
                  TokenInformationLength,
                  &Object,
-                 &v186,
+                 &v182,
                  &DestinationSid);
       if ( result < 0 )
       {
         return result;
       }
-      v55 = Object;
+      v54 = Object;
       if ( *((_DWORD *)Object + 48) == 2 )
       {
         *v12 = 4;
         if ( TokenInformationLength >= 4 )
         {
-          *(_DWORD *)TokenInformation = v55[49];
-          v30 = v55;
+          *(_DWORD *)TokenInformation = v54[49];
+          v30 = v54;
           goto LABEL_44;
         }
-        v29 = v55;
+        v29 = v54;
         goto LABEL_39;
       }
       v9 = STATUS_INVALID_INFO_CLASS;
@@ -1699,7 +1695,7 @@ LABEL_84:
                PreviousMode,
                TokenInformationLength,
                &Object,
-               &v186,
+               &v182,
                &DestinationSid);
     if ( result < 0 )
     {
@@ -1734,12 +1730,12 @@ LABEL_109:
                    PreviousMode,
                    TokenInformationLength,
                    &Object,
-                   &v186,
+                   &v182,
                    &DestinationSid);
         if ( result >= 0 )
         {
-          v107 = KeGetCurrentThread();
-          --v107->KernelApcDisable;
+          v103 = KeGetCurrentThread();
+          --v103->KernelApcDisable;
           v15 = (unsigned int *)Object;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
           TokenElevation = SepGetTokenElevation((__int64)v15);
@@ -1756,7 +1752,7 @@ LABEL_109:
                    PreviousMode,
                    TokenInformationLength,
                    &Object,
-                   &v186,
+                   &v182,
                    &DestinationSid);
         if ( result >= 0 )
         {
@@ -1771,12 +1767,12 @@ LABEL_109:
         }
         return result;
       case TokenAccessInformation:
-        v190[1] = 0;
+        v186[1] = 0;
         LODWORD(Handle) = 0;
-        LODWORD(v196) = 0;
+        LODWORD(v192) = 0;
         LODWORD(Sid[0]) = 0;
-        LODWORD(v201) = 0;
-        v200 = 0;
+        LODWORD(v197) = 0;
+        v196 = 0;
         Flags.Flags = 0;
         result = SepReferenceTokenByHandle(
                    TokenHandle,
@@ -1784,29 +1780,29 @@ LABEL_109:
                    PreviousMode,
                    TokenInformationLength,
                    &Object,
-                   &v186,
+                   &v182,
                    &DestinationSid);
         if ( result >= 0 )
         {
-          v103 = KeGetCurrentThread();
-          --v103->KernelApcDisable;
+          v99 = KeGetCurrentThread();
+          --v99->KernelApcDisable;
           v15 = (unsigned int *)Object;
           ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-          v104 = DestinationSid;
-          v105 = v186;
+          v100 = DestinationSid;
+          v101 = v182;
           TokenAccessInformationBufferSize = SepGetTokenAccessInformationBufferSize(
                                                (__int64)v15,
-                                               v186,
+                                               v182,
                                                (__int64)DestinationSid,
-                                               &v195,
-                                               (int *)&v204,
-                                               (int *)&v190[1],
-                                               (int *)&v203,
+                                               &v191,
+                                               (int *)&v200,
+                                               (int *)&v186[1],
+                                               (int *)&v199,
                                                (int *)&Handle,
-                                               (unsigned int *)&v196,
+                                               (unsigned int *)&v192,
                                                (int *)Sid,
-                                               (int *)&v201,
-                                               (unsigned int *)&v200,
+                                               (int *)&v197,
+                                               (unsigned int *)&v196,
                                                &Flags.Flags);
           *v12 = TokenAccessInformationBufferSize;
           if ( TokenInformationLength >= TokenAccessInformationBufferSize )
@@ -1815,18 +1811,18 @@ LABEL_109:
               (__int64)v15,
               (__int64)TokenInformation,
               TokenInformationLength,
-              v195,
-              v204,
-              v190[1],
-              v203,
-              (unsigned int)Handle,
-              (unsigned int)v196,
-              (unsigned int)Sid[0],
-              (unsigned int)v201,
+              v191,
               v200,
+              v186[1],
+              v199,
+              (unsigned int)Handle,
+              (unsigned int)v192,
+              (unsigned int)Sid[0],
+              (unsigned int)v197,
+              v196,
               Flags.Flags,
-              v105,
-              v104);
+              v101,
+              v100);
             goto LABEL_42;
           }
           goto LABEL_38;
@@ -1844,7 +1840,7 @@ LABEL_199:
                PreviousMode,
                TokenInformationLength,
                &Object,
-               &v186,
+               &v182,
                &DestinationSid);
     if ( result < 0 )
     {
@@ -1858,13 +1854,13 @@ LABEL_199:
     }
     if ( TokenInformationClass == TokenVirtualizationAllowed )
     {
-      v47 = Object;
-      v182 = *((_DWORD *)Object + 50) >> 9;
+      v46 = Object;
+      v178 = *((_DWORD *)Object + 50) >> 9;
     }
     else if ( TokenInformationClass == TokenVirtualizationEnabled )
     {
-      v47 = Object;
-      v182 = *((_DWORD *)Object + 50) >> 10;
+      v46 = Object;
+      v178 = *((_DWORD *)Object + 50) >> 10;
     }
     else
     {
@@ -1872,7 +1868,7 @@ LABEL_199:
       {
         if ( TokenInformationClass == TokenIsRestricted )
         {
-          v47 = Object;
+          v46 = Object;
           LOBYTE(v9) = (*((_DWORD *)Object + 50) & 0x18) != 0;
         }
         else
@@ -1880,15 +1876,15 @@ LABEL_199:
           switch ( TokenInformationClass )
           {
             case TokenPrivateNameSpace:
-              v47 = Object;
-              LOWORD(v182) = *((_WORD *)Object + 101);
+              v46 = Object;
+              LOWORD(v178) = *((_WORD *)Object + 101);
               goto LABEL_422;
             case TokenIsSandboxed:
-              v47 = Object;
+              v46 = Object;
               IsSandboxedToken = SepIsSandboxedToken(Object, PreviousMode);
               break;
             case TokenIsAppSilo:
-              v47 = Object;
+              v46 = Object;
               IsSandboxedToken = SepSidInTokenSidHash(
                                    (__int64)Object + 808,
                                    0LL,
@@ -1903,17 +1899,17 @@ LABEL_199:
 LABEL_63:
                 v9 = STATUS_INVALID_INFO_CLASS;
 LABEL_64:
-                v37 = Object;
+                v36 = Object;
 LABEL_121:
-                ObfDereferenceObjectWithTag(v37, 'trhS');
+                ObfDereferenceObjectWithTag(v36, 'trhS');
                 return v9;
               }
-              v47 = Object;
+              v46 = Object;
               IsSandboxedToken = SeHasTamperProtection((__int64)Object);
               break;
             default:
-              v47 = Object;
-              v182 = *((_DWORD *)Object + 50) >> 14;
+              v46 = Object;
+              v178 = *((_DWORD *)Object + 50) >> 14;
               goto LABEL_422;
           }
           v9 = IsSandboxedToken;
@@ -1922,29 +1918,29 @@ LABEL_423:
         *(_DWORD *)TokenInformation = v9;
         goto LABEL_87;
       }
-      v47 = Object;
-      v182 = *((_DWORD *)Object + 50) >> 12;
+      v46 = Object;
+      v178 = *((_DWORD *)Object + 50) >> 12;
     }
 LABEL_422:
-    v9 = v182 & 1;
+    v9 = v178 & 1;
     goto LABEL_423;
   }
   if ( TokenInformationClass == TokenLinkedToken )
   {
-    *(_QWORD *)&v190[1] = 0LL;
-    v196 = 0LL;
-    v201 = 0LL;
-    v214[1] = 0;
-    v218 = 0;
-    v79 = 0;
-    v189 = 0;
+    *(_QWORD *)&v186[1] = 0LL;
+    v192 = 0LL;
+    v197 = 0LL;
+    v210[1] = 0;
+    v214 = 0;
+    v78 = 0;
+    v185 = 0;
     result = SepReferenceTokenByHandle(
                TokenHandle,
                8u,
                PreviousMode,
                TokenInformationLength,
                &Object,
-               &v186,
+               &v182,
                &DestinationSid);
     if ( result < 0 )
     {
@@ -1955,24 +1951,23 @@ LABEL_422:
     {
       goto LABEL_149;
     }
-    if ( (unsigned int)((__int64 (*)(void))Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline)() )
+    if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline() )
     {
       Flags.Flags = 0;
       RtlQueryElevationFlags(&Flags);
-      v79 = (Flags.Flags & 0x18) == 16;
-      v189 = v79;
+      v78 = (Flags.Flags & 0x18) == 16;
+      v185 = v78;
     }
-    v80 = SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode);
-    LOBYTE(v186) = v80;
-    LOBYTE(v81) = -v80;
-    v195 = 2 - (v80 != 0);
-    if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline(v81)
-      && v79
-      && (v82 = Object, (unsigned int)SepGetTokenElevationType((__int64)Object) == 3)
-      && (v83 = v82[27], !*(_QWORD *)(v83 + 16)) )
+    v79 = SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode);
+    LOBYTE(v182) = v79;
+    v191 = 2 - (v79 != 0);
+    if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline()
+      && v78
+      && (v80 = Object, (unsigned int)SepGetTokenElevationType((__int64)Object) == 3)
+      && (v81 = v80[27], !*(_QWORD *)(v81 + 16)) )
     {
       Handle = 0LL;
-      inserted = SepLogonSystemManagedAdmin(*(_QWORD *)(v83 + 8), (__int64)&Handle);
+      inserted = SepLogonSystemManagedAdmin(*(_QWORD *)(v81 + 8), (__int64)&Handle);
       if ( inserted < 0 )
       {
         goto LABEL_191;
@@ -1984,81 +1979,80 @@ LABEL_422:
       {
         goto LABEL_192;
       }
-      v85 = Sid[0];
-      v86 = SepReferenceLogonSessionSilo((_DWORD *)Sid[0] + 6, *(_QWORD *)(v82[27] + 192LL), (__int64 *)&v190[1]);
-      ObfDereferenceObject(v85);
-      if ( v86 < 0 )
+      v83 = Sid[0];
+      v84 = SepReferenceLogonSessionSilo((_DWORD *)Sid[0] + 6, *(_QWORD *)(v80[27] + 192LL), (__int64 *)&v186[1]);
+      ObfDereferenceObject(v83);
+      if ( v84 < 0 )
       {
 LABEL_159:
-        MandatoryPolicyToken = v86;
+        MandatoryPolicyToken = v84;
         goto LABEL_192;
       }
       SeQuerySessionIdToken(Object, &SessionId);
-      v87 = *(_QWORD **)&v190[1];
-      v86 = SeSetSessionIdToken(*(PACCESS_TOKEN *)(*(_QWORD *)&v190[1] + 56LL), SessionId);
-      if ( v86 < 0 )
+      v85 = *(_QWORD **)&v186[1];
+      v84 = SeSetSessionIdToken(*(PACCESS_TOKEN *)(*(_QWORD *)&v186[1] + 56LL), SessionId);
+      if ( v84 < 0 )
       {
-        SepDeReferenceLogonSessionDirect(v87);
+        SepDeReferenceLogonSessionDirect(v85);
         goto LABEL_159;
       }
-      v88 = *(_QWORD **)&v190[1];
-      *(_QWORD *)(*(_QWORD *)&v190[1] + 16LL) = *(_QWORD *)(v82[27] + 8LL);
-      v90 = SepReferenceLogonSession((_DWORD *)(v82[27] + 8LL), (__int64 *)Sid);
-      if ( v90 < 0 )
+      v86 = *(_QWORD **)&v186[1];
+      *(_QWORD *)(*(_QWORD *)&v186[1] + 16LL) = *(_QWORD *)(v80[27] + 8LL);
+      v87 = SepReferenceLogonSession((_DWORD *)(v80[27] + 8LL), (__int64 *)Sid);
+      if ( v87 < 0 )
       {
-        SepDeReferenceLogonSessionDirect(v88);
-        MandatoryPolicyToken = v90;
+        SepDeReferenceLogonSessionDirect(v86);
+        MandatoryPolicyToken = v87;
         goto LABEL_192;
       }
-      v80 = v186;
+      v79 = v182;
     }
     else
     {
       inserted = SepReferenceLogonSessionSilo(
                    (_DWORD *)(*((_QWORD *)Object + 27) + 16LL),
                    *(_QWORD *)(*((_QWORD *)Object + 27) + 192LL),
-                   (__int64 *)&v190[1]);
+                   (__int64 *)&v186[1]);
       if ( inserted < 0 )
       {
         goto LABEL_191;
       }
     }
-    v91 = 0;
-    if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline(v89) && v189 && !v80 )
+    v88 = 0;
+    if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline() && v185 && !v79 )
     {
-      v93 = 0;
-      v92 = *((_QWORD *)Object + 27);
-      v94 = *(_QWORD *)(v92 + 56);
-      v95 = 1;
-      if ( v94 )
+      v89 = 0;
+      v90 = *(_QWORD *)(*((_QWORD *)Object + 27) + 56LL);
+      v91 = 1;
+      if ( v90 )
       {
-        v96 = KeGetCurrentThread();
-        --v96->KernelApcDisable;
-        ExAcquireResourceSharedLite(*(PERESOURCE *)(v94 + 48), 1u);
-        v93 = *(_DWORD *)(v94 + 200);
-        ExReleaseResourceLite(*(PERESOURCE *)(v94 + 48));
+        v92 = KeGetCurrentThread();
+        --v92->KernelApcDisable;
+        ExAcquireResourceSharedLite(*(PERESOURCE *)(v90 + 48), 1u);
+        v89 = *(_DWORD *)(v90 + 200);
+        ExReleaseResourceLite(*(PERESOURCE *)(v90 + 48));
         KeLeaveCriticalRegion();
       }
-      v91 = 0;
-      if ( (v93 & 0x8000000) != 0 )
+      v88 = 0;
+      if ( (v89 & 0x8000000) != 0 )
       {
-        v97 = 0;
+        v93 = 0;
         memset(&SubjectContext, 0, sizeof(SubjectContext));
         SeCaptureSubjectContext(&SubjectContext);
         PrimaryToken = (PSID **)SubjectContext.PrimaryToken;
-        v99 = *(_QWORD *)(*((_QWORD *)SubjectContext.PrimaryToken + 27) + 56LL);
-        if ( v99 )
+        v95 = *(_QWORD *)(*((_QWORD *)SubjectContext.PrimaryToken + 27) + 56LL);
+        if ( v95 )
         {
-          v100 = KeGetCurrentThread();
-          --v100->KernelApcDisable;
-          ExAcquireResourceSharedLite(*(PERESOURCE *)(v99 + 48), 1u);
-          v97 = *(_DWORD *)(v99 + 200);
-          ExReleaseResourceLite(*(PERESOURCE *)(v99 + 48));
+          v96 = KeGetCurrentThread();
+          --v96->KernelApcDisable;
+          ExAcquireResourceSharedLite(*(PERESOURCE *)(v95 + 48), 1u);
+          v93 = *(_DWORD *)(v95 + 200);
+          ExReleaseResourceLite(*(PERESOURCE *)(v95 + 48));
           KeLeaveCriticalRegion();
           PrimaryToken = (PSID **)SubjectContext.PrimaryToken;
         }
-        v91 = 0;
-        if ( (v97 & 0x8000000) != 0 )
+        v88 = 0;
+        if ( (v93 & 0x8000000) != 0 )
         {
           if ( RtlEqualSid(**((PSID **)Object + 19), *PrimaryToken[19]) )
           {
@@ -2070,17 +2064,17 @@ LABEL_159:
             {
               LastRebalanceQpc = (const UNICODE_STRING *)KeGetCurrentThread()->ApcState.Process[1].LastRebalanceQpc;
               while ( !RtlSuffixUnicodeString(
-                         (PCUNICODE_STRING)&g_ImpersonationTokenAllowedList[8 * v91],
+                         (PCUNICODE_STRING)&g_ImpersonationTokenAllowedList[8 * v88],
                          LastRebalanceQpc,
                          1u) )
               {
-                if ( ++v91 )
+                if ( ++v88 )
                 {
-                  v91 = 0;
+                  v88 = 0;
                   goto LABEL_185;
                 }
               }
-              v91 = 1;
+              v88 = 1;
             }
           }
         }
@@ -2090,43 +2084,43 @@ LABEL_185:
     }
     else
     {
-      v95 = 1;
+      v91 = 1;
     }
-    v214[0] = 48;
+    v210[0] = 48;
+    v211 = 0LL;
+    v213 = PreviousMode == 0 ? 0x200 : 0;
+    v212 = 0LL;
     v215 = 0LL;
-    v217 = PreviousMode == 0 ? 0x200 : 0;
-    v216 = 0LL;
-    v219 = 0LL;
-    if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline(v92) )
+    if ( (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline() )
     {
-      v95 = v91 + 1;
+      v91 = v88 + 1;
     }
     MandatoryPolicyToken = SepDuplicateToken(
-                             *(_QWORD *)(*(_QWORD *)&v190[1] + 56LL),
-                             (__int64)v214,
+                             *(_QWORD *)(*(_QWORD *)&v186[1] + 56LL),
+                             (__int64)v210,
                              0,
-                             v195,
-                             v95,
+                             v191,
+                             v91,
                              0,
                              0,
-                             (char **)&v201);
-    SepDeReferenceLogonSessionDirect(*(_QWORD **)&v190[1]);
+                             (char **)&v197);
+    SepDeReferenceLogonSessionDirect(*(_QWORD **)&v186[1]);
     if ( MandatoryPolicyToken < 0 )
     {
       goto LABEL_192;
     }
-    inserted = ObInsertObjectEx(v201, 0LL, 983551, 0, 0, 0LL, (__int64)&v196);
+    inserted = ObInsertObjectEx(v197, 0LL, 983551, 0, 0, 0LL, (__int64)&v192);
     if ( inserted >= 0 )
     {
-      *(_QWORD *)TokenInformation = v196;
+      *(_QWORD *)TokenInformation = v192;
       goto LABEL_109;
     }
 LABEL_191:
     MandatoryPolicyToken = inserted;
     goto LABEL_192;
   }
-  v56 = TokenInformationClass - 13;
-  if ( !v56 )
+  v55 = TokenInformationClass - 13;
+  if ( !v55 )
   {
     result = SepReferenceTokenByHandle(
                TokenHandle,
@@ -2134,107 +2128,107 @@ LABEL_191:
                PreviousMode,
                TokenInformationLength,
                &Object,
-               &v186,
+               &v182,
                &DestinationSid);
     if ( result < 0 )
     {
       return result;
     }
-    v62 = KeGetCurrentThread();
-    --v62->KernelApcDisable;
-    v47 = Object;
+    v61 = KeGetCurrentThread();
+    --v61->KernelApcDisable;
+    v46 = Object;
     ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
-    v195 = SepTokenPrivilegeCount((__int64)v47);
-    v63 = 12 * v195;
-    v64 = *((_DWORD *)v47 + 31);
-    v65 = v64;
-    v66 = 16 * v64;
-    if ( v64 )
+    v191 = SepTokenPrivilegeCount((__int64)v46);
+    v62 = 12 * v191;
+    v63 = *((_DWORD *)v46 + 31);
+    v64 = v63;
+    v65 = 16 * v63;
+    if ( v63 )
     {
-      v67 = v47[19];
-      v68 = v64;
+      v66 = v46[19];
+      v67 = v63;
       do
       {
-        v66 += (4 * *(unsigned __int8 *)(*(_QWORD *)v67 + 1LL) + 15) & 0xFFFFFFF8;
-        v67 += 16LL;
-        --v68;
+        v65 += (4 * *(unsigned __int8 *)(*(_QWORD *)v66 + 1LL) + 15) & 0xFFFFFFF8;
+        v66 += 16LL;
+        --v67;
       }
-      while ( v68 );
+      while ( v67 );
     }
-    v69 = *((_DWORD *)v47 + 32);
-    v70 = v69;
-    v71 = 16 * v69;
-    v72 = 16 * v69;
-    if ( v69 )
+    v68 = *((_DWORD *)v46 + 32);
+    v69 = v68;
+    v70 = 16 * v68;
+    v71 = 16 * v68;
+    if ( v68 )
     {
-      v73 = v47[20];
-      v74 = v69;
+      v72 = v46[20];
+      v73 = v68;
       do
       {
-        v71 += (4 * *(unsigned __int8 *)(*(_QWORD *)v73 + 1LL) + 15) & 0xFFFFFFF8;
-        v72 = v71;
-        v73 += 16LL;
-        --v74;
+        v70 += (4 * *(unsigned __int8 *)(*(_QWORD *)v72 + 1LL) + 15) & 0xFFFFFFF8;
+        v71 = v70;
+        v72 += 16LL;
+        --v73;
       }
-      while ( v74 );
+      while ( v73 );
     }
-    v75 = v66 + v63 + v72 + 56;
-    *ReturnLength = v75;
-    if ( TokenInformationLength < v75 )
+    v74 = v65 + v62 + v71 + 56;
+    *ReturnLength = v74;
+    if ( TokenInformationLength < v74 )
     {
       goto LABEL_84;
     }
-    *((_QWORD *)TokenInformation + 6) = v47[3];
-    *((_DWORD *)TokenInformation + 1) = v66;
-    *(_DWORD *)TokenInformation = *((_DWORD *)v47 + 31);
-    v76 = (_SID_AND_ATTRIBUTES *)((char *)TokenInformation + 56);
+    *((_QWORD *)TokenInformation + 6) = v46[3];
+    *((_DWORD *)TokenInformation + 1) = v65;
+    *(_DWORD *)TokenInformation = *((_DWORD *)v46 + 31);
+    v75 = (_SID_AND_ATTRIBUTES *)((char *)TokenInformation + 56);
     *((_QWORD *)TokenInformation + 1) = (char *)TokenInformation + 56;
-    *((_DWORD *)TokenInformation + 5) = v71;
-    *((_DWORD *)TokenInformation + 4) = *((_DWORD *)v47 + 32);
-    if ( *((_DWORD *)v47 + 32) )
+    *((_DWORD *)TokenInformation + 5) = v70;
+    *((_DWORD *)TokenInformation + 4) = *((_DWORD *)v46 + 32);
+    if ( *((_DWORD *)v46 + 32) )
     {
-      v77 = (_SID_AND_ATTRIBUTES *)((char *)v76 + ((v66 + 7LL) & 0xFFFFFFFFFFFFFFF8uLL));
-      *((_QWORD *)TokenInformation + 3) = v77;
+      v76 = (_SID_AND_ATTRIBUTES *)((char *)v75 + ((v65 + 7LL) & 0xFFFFFFFFFFFFFFF8uLL));
+      *((_QWORD *)TokenInformation + 3) = v76;
     }
     else
     {
       *((_QWORD *)TokenInformation + 3) = 0LL;
-      v77 = v212;
+      v76 = v208;
     }
-    *((_DWORD *)TokenInformation + 9) = v63;
-    *((_DWORD *)TokenInformation + 8) = v195;
-    v78 = (__int64)v76 + v71 + v66;
-    *((_QWORD *)TokenInformation + 5) = v78;
+    *((_DWORD *)TokenInformation + 9) = v62;
+    *((_DWORD *)TokenInformation + 8) = v191;
+    v77 = (__int64)v75 + v70 + v65;
+    *((_QWORD *)TokenInformation + 5) = v77;
     RtlCopySidAndAttributesArray(
-      *((_DWORD *)v47 + 31),
-      (PSID_AND_ATTRIBUTES)v47[19],
-      v66 - v65 * 16,
-      v76,
-      &v76[v65],
+      *((_DWORD *)v46 + 31),
+      (PSID_AND_ATTRIBUTES)v46[19],
+      v65 - v64 * 16,
+      v75,
+      &v75[v64],
       &RemainingSidArea,
       (PULONG)&RemainingSidArea);
-    if ( v77 )
+    if ( v76 )
     {
       RtlCopySidAndAttributesArray(
-        *((_DWORD *)v47 + 32),
-        (PSID_AND_ATTRIBUTES)v47[20],
-        v71 - v70 * 16,
-        v77,
-        &v77[v70],
+        *((_DWORD *)v46 + 32),
+        (PSID_AND_ATTRIBUTES)v46[20],
+        v70 - v69 * 16,
+        v76,
+        &v76[v69],
         &RemainingSidArea,
         (PULONG)&RemainingSidArea);
     }
-    SepConvertTokenPrivilegesToLuidAndAttributes(v47, v78);
+    SepConvertTokenPrivilegesToLuidAndAttributes(v46, v77);
     goto LABEL_86;
   }
-  v57 = v56 - 2;
-  if ( v57 )
+  v56 = v55 - 2;
+  if ( v56 )
   {
-    v58 = v57 - 1;
-    if ( v58 )
+    v57 = v56 - 1;
+    if ( v57 )
     {
-      v59 = v58 - 1;
-      if ( !v59 )
+      v58 = v57 - 1;
+      if ( !v58 )
       {
         result = SepReferenceTokenByHandle(
                    TokenHandle,
@@ -2242,7 +2236,7 @@ LABEL_191:
                    PreviousMode,
                    TokenInformationLength,
                    &Object,
-                   &v186,
+                   &v182,
                    &DestinationSid);
         if ( result < 0 )
         {
@@ -2257,7 +2251,7 @@ LABEL_191:
         }
         goto LABEL_104;
       }
-      if ( v59 != 1 )
+      if ( v58 != 1 )
       {
         return STATUS_INVALID_INFO_CLASS;
       }
@@ -2267,7 +2261,7 @@ LABEL_191:
                  PreviousMode,
                  TokenInformationLength,
                  &Object,
-                 &v186,
+                 &v182,
                  &DestinationSid);
       if ( result < 0 )
       {
@@ -2282,21 +2276,21 @@ LABEL_104:
       }
       *(_DWORD *)TokenInformation = SepGetTokenElevationType((__int64)Object);
 LABEL_120:
-      v37 = v55;
+      v36 = v54;
       goto LABEL_121;
     }
     if ( !SeSinglePrivilegeCheck(SeSecurityPrivilege, PreviousMode) )
     {
       return STATUS_PRIVILEGE_NOT_HELD;
     }
-    result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v60, &Object, &v186, &DestinationSid);
+    result = SepReferenceTokenByHandle(TokenHandle, 8u, PreviousMode, v59, &Object, &v182, &DestinationSid);
     if ( result >= 0 )
     {
       *v12 = 31;
       if ( TokenInformationLength >= 0x1F )
       {
-        v61 = KeGetCurrentThread();
-        --v61->KernelApcDisable;
+        v60 = KeGetCurrentThread();
+        --v60->KernelApcDisable;
         v15 = (unsigned int *)Object;
         ExAcquireResourceSharedLite(*((PERESOURCE *)Object + 6), 1u);
         *(_OWORD *)TokenInformation = *(_OWORD *)(v15 + 22);
@@ -2317,7 +2311,7 @@ LABEL_120:
                PreviousMode,
                TokenInformationLength,
                &Object,
-               &v186,
+               &v182,
                &DestinationSid);
     if ( result >= 0 )
     {

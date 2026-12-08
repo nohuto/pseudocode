@@ -87,64 +87,60 @@ __int64 __fastcall DirectComposition::GeneratedCreatePrivateMarshaler(
   void ***v65; // rax
   DirectComposition::CRegionGeometryMarshaler *v66; // rax
   PVOID v67; // rax
-  __int64 v68; // r8
-  __int64 v69; // r9
-  void **v70; // r9
-  PVOID v71; // rax
-  void ***v72; // rax
-  void ***v73; // rax
-  PVOID v74; // rax
-  PVOID v75; // rax
-  __int64 v76; // r8
-  __int64 v77; // r9
-  void ***v78; // rax
+  void **v68; // r9
+  PVOID v69; // rax
+  void ***v70; // rax
+  void ***v71; // rax
+  PVOID v72; // rax
+  PVOID v73; // rax
+  void ***v74; // rax
+  __int64 v75; // rcx
+  __int64 v76; // rcx
+  __int64 v77; // rcx
+  __int64 v78; // rcx
   __int64 v79; // rcx
   __int64 v80; // rcx
   __int64 v81; // rcx
-  __int64 v82; // rcx
-  __int64 v83; // rcx
-  __int64 v84; // rcx
-  __int64 v85; // rcx
+  void ***v82; // rax
+  void ***v83; // rax
+  void ***v84; // rax
+  void ***v85; // rax
   void ***v86; // rax
   void ***v87; // rax
-  void ***v88; // rax
+  PVOID v88; // rax
   void ***v89; // rax
   void ***v90; // rax
-  void ***v91; // rax
-  PVOID v92; // rax
-  void ***v93; // rax
-  void ***v94; // rax
-  __int64 v95; // rcx
+  __int64 v91; // rcx
+  __int64 v92; // rcx
+  __int64 v93; // rcx
+  __int64 v94; // rcx
+  int v95; // ecx
   __int64 v96; // rcx
   __int64 v97; // rcx
-  __int64 v98; // rcx
-  int v99; // ecx
-  __int64 v100; // rcx
-  __int64 v101; // rcx
+  void ***v98; // rax
+  DirectComposition::CTableTransferEffectMarshaler *v99; // rax
+  void ***v100; // rax
+  void ***v101; // rax
   void ***v102; // rax
-  DirectComposition::CTableTransferEffectMarshaler *v103; // rax
+  PVOID v103; // rax
   void ***v104; // rax
-  void ***v105; // rax
+  PVOID v105; // rax
   void ***v106; // rax
-  PVOID v107; // rax
-  void ***v108; // rax
-  PVOID v109; // rax
-  void ***v110; // rax
-  __int64 v111; // rcx
-  __int64 v112; // rcx
-  __int64 v113; // rcx
-  int v114; // ecx
-  int v115; // ecx
-  int v116; // ecx
-  int v117; // ecx
-  DirectComposition::CWindowNodeMarshaler *v119; // rax
-  void ***v120; // rax
+  __int64 v107; // rcx
+  __int64 v108; // rcx
+  __int64 v109; // rcx
+  int v110; // ecx
+  int v111; // ecx
+  int v112; // ecx
+  int v113; // ecx
+  DirectComposition::CWindowNodeMarshaler *v115; // rax
+  void ***v116; // rax
+  void ***v117; // rax
+  DirectComposition::CVisualGroupMarshaler *v118; // rax
+  void ***v119; // rax
+  PVOID v120; // rax
   void ***v121; // rax
-  DirectComposition::CVisualGroupMarshaler *v122; // rax
-  void ***v123; // rax
-  PVOID v124; // rax
-  void ***v125; // rax
-  void ***v126; // rax
+  void ***v122; // rax
 
   if ( (unsigned int)this <= 0x42 )
   {
@@ -615,275 +611,275 @@ LABEL_46:
   {
     if ( (unsigned int)this > 0x94 )
     {
-      v111 = (unsigned int)((_DWORD)this - 149);
-      if ( !(_DWORD)v111 )
+      v107 = (unsigned int)((_DWORD)this - 149);
+      if ( !(_DWORD)v107 )
       {
-        v126 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v111, 0x50uLL, 1953776452LL);
-        v11 = v126;
-        if ( v126 )
+        v122 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v107, 0x50uLL, 1953776452LL);
+        v11 = v122;
+        if ( v122 )
         {
-          *((_DWORD *)v126 + 8) = 0;
-          v126[6] = 0LL;
-          v126[3] = (void **)1;
-          *((_DWORD *)v126 + 9) = 149;
-          *((_DWORD *)v126 + 5) = ~(_DWORD)v126 ^ 1;
+          *((_DWORD *)v122 + 8) = 0;
+          v122[6] = 0LL;
+          v122[3] = (void **)1;
+          *((_DWORD *)v122 + 9) = 149;
+          *((_DWORD *)v122 + 5) = ~(_DWORD)v122 ^ 1;
           v12 = &DirectComposition::CTranslateTransformMarshaler::`vftable';
           goto LABEL_207;
         }
         goto LABEL_208;
       }
-      v112 = (unsigned int)(v111 - 1);
-      if ( !(_DWORD)v112 )
+      v108 = (unsigned int)(v107 - 1);
+      if ( !(_DWORD)v108 )
       {
-        v125 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v112, 0x58uLL, 863257412LL);
-        v11 = v125;
-        if ( v125 )
+        v121 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v108, 0x58uLL, 863257412LL);
+        v11 = v121;
+        if ( v121 )
         {
-          *((_DWORD *)v125 + 8) = 0;
-          v125[6] = 0LL;
-          v125[3] = (void **)1;
-          *((_DWORD *)v125 + 9) = 150;
-          *((_DWORD *)v125 + 5) = ~(_DWORD)v125 ^ 1;
+          *((_DWORD *)v121 + 8) = 0;
+          v121[6] = 0LL;
+          v121[3] = (void **)1;
+          *((_DWORD *)v121 + 9) = 150;
+          *((_DWORD *)v121 + 5) = ~(_DWORD)v121 ^ 1;
           v12 = &DirectComposition::CTranslateTransform3DMarshaler::`vftable';
           goto LABEL_207;
         }
         goto LABEL_208;
       }
-      v113 = (unsigned int)(v112 - 1);
-      if ( !(_DWORD)v113 )
+      v109 = (unsigned int)(v108 - 1);
+      if ( !(_DWORD)v109 )
       {
-        v124 = Win32AllocPoolWithQuotaZInitImpl(v113, 0x128uLL, 1970553668LL);
-        if ( v124 )
+        v120 = Win32AllocPoolWithQuotaZInitImpl(v109, 0x128uLL, 1970553668LL);
+        if ( v120 )
         {
-          DirectComposition::CFilterEffectMarshaler::CFilterEffectMarshaler((__int64)v124, 151);
+          DirectComposition::CFilterEffectMarshaler::CFilterEffectMarshaler((__int64)v120, 151);
           v12 = &DirectComposition::CTurbulenceEffectMarshaler::`vftable';
           goto LABEL_207;
         }
         goto LABEL_208;
       }
-      v114 = v113 - 4;
-      if ( !v114 )
+      v110 = v109 - 4;
+      if ( !v110 )
       {
-        v123 = (void ***)DirectComposition::Memory::AllocateAndClear_2(0x40uLL, 0x78764344u);
-        v11 = v123;
-        if ( v123 )
+        v119 = (void ***)DirectComposition::Memory::AllocateAndClear_2(0x40uLL, 0x78764344u);
+        v11 = v119;
+        if ( v119 )
         {
-          *((_DWORD *)v123 + 8) = 0;
-          v123[6] = 0LL;
-          v123[3] = (void **)1;
-          *((_DWORD *)v123 + 9) = 155;
-          *((_DWORD *)v123 + 5) = ~(_DWORD)v123 ^ 1;
+          *((_DWORD *)v119 + 8) = 0;
+          v119[6] = 0LL;
+          v119[3] = (void **)1;
+          *((_DWORD *)v119 + 9) = 155;
+          *((_DWORD *)v119 + 5) = ~(_DWORD)v119 ^ 1;
           v12 = &DirectComposition::CVisualBitmapMarshaler::`vftable';
           goto LABEL_207;
         }
         goto LABEL_208;
       }
-      v115 = v114 - 2;
-      if ( v115 )
+      v111 = v110 - 2;
+      if ( v111 )
       {
-        v116 = v115 - 2;
-        if ( !v116 )
+        v112 = v111 - 2;
+        if ( !v112 )
         {
-          v121 = (void ***)DirectComposition::Memory::AllocateAndClear_2(0x40uLL, 0x66724344u);
-          v11 = v121;
-          if ( v121 )
+          v117 = (void ***)DirectComposition::Memory::AllocateAndClear_2(0x40uLL, 0x66724344u);
+          v11 = v117;
+          if ( v117 )
           {
-            *((_DWORD *)v121 + 8) = 0;
-            v121[6] = 0LL;
-            v121[3] = (void **)1;
-            *((_DWORD *)v121 + 9) = 159;
-            *((_DWORD *)v121 + 5) = ~(_DWORD)v121 ^ 1;
+            *((_DWORD *)v117 + 8) = 0;
+            v117[6] = 0LL;
+            v117[3] = (void **)1;
+            *((_DWORD *)v117 + 9) = 159;
+            *((_DWORD *)v117 + 5) = ~(_DWORD)v117 ^ 1;
             v12 = &DirectComposition::CVisualReferenceControllerMarshaler::`vftable';
             goto LABEL_207;
           }
           goto LABEL_208;
         }
-        v117 = v116 - 2;
-        if ( !v117 )
+        v113 = v112 - 2;
+        if ( !v113 )
         {
           LOBYTE(a3) = 1;
-          v120 = (void ***)DirectComposition::Memory::AllocateAndClear_0(0x38uLL, 2003452740LL, (__int64)a3);
-          v11 = v120;
-          if ( v120 )
+          v116 = (void ***)DirectComposition::Memory::AllocateAndClear_0(0x38uLL, 2003452740LL, (__int64)a3);
+          v11 = v116;
+          if ( v116 )
           {
-            *((_DWORD *)v120 + 8) = 0;
-            v120[6] = 0LL;
-            v120[3] = (void **)1;
-            *((_DWORD *)v120 + 9) = 161;
-            *((_DWORD *)v120 + 5) = ~(_DWORD)v120 ^ 1;
+            *((_DWORD *)v116 + 8) = 0;
+            v116[6] = 0LL;
+            v116[3] = (void **)1;
+            *((_DWORD *)v116 + 9) = 161;
+            *((_DWORD *)v116 + 5) = ~(_DWORD)v116 ^ 1;
             v12 = &DirectComposition::CBlurredWallpaperBackdropBrushMarshaler::`vftable';
             goto LABEL_207;
           }
           goto LABEL_208;
         }
-        if ( v117 != 1 )
+        if ( v113 != 1 )
         {
           return 3221225485LL;
         }
         LOBYTE(a3) = 1;
-        v119 = (DirectComposition::CWindowNodeMarshaler *)DirectComposition::Memory::AllocateAndClear_0(
+        v115 = (DirectComposition::CWindowNodeMarshaler *)DirectComposition::Memory::AllocateAndClear_0(
                                                             0x208uLL,
                                                             1853309764LL,
                                                             (__int64)a3);
-        if ( !v119 )
+        if ( !v115 )
         {
           goto LABEL_208;
         }
-        v30 = (void ***)DirectComposition::CWindowNodeMarshaler::CWindowNodeMarshaler(v119);
+        v30 = (void ***)DirectComposition::CWindowNodeMarshaler::CWindowNodeMarshaler(v115);
       }
       else
       {
-        v122 = (DirectComposition::CVisualGroupMarshaler *)DirectComposition::Memory::AllocateAndClear_2(
+        v118 = (DirectComposition::CVisualGroupMarshaler *)DirectComposition::Memory::AllocateAndClear_2(
                                                              0x50uLL,
                                                              0x67764344u);
-        if ( !v122 )
+        if ( !v118 )
         {
           goto LABEL_208;
         }
-        v30 = (void ***)DirectComposition::CVisualGroupMarshaler::CVisualGroupMarshaler(v122);
+        v30 = (void ***)DirectComposition::CVisualGroupMarshaler::CVisualGroupMarshaler(v118);
       }
       goto LABEL_46;
     }
     if ( (_DWORD)this == 148 )
     {
-      v110 = (void ***)Win32AllocPoolWithQuotaZInitImpl((__int64)this, 0x60uLL, 1735672644LL);
-      v11 = v110;
-      if ( !v110 )
+      v106 = (void ***)Win32AllocPoolWithQuotaZInitImpl((__int64)this, 0x60uLL, 1735672644LL);
+      v11 = v106;
+      if ( !v106 )
       {
         goto LABEL_208;
       }
-      *((_DWORD *)v110 + 8) = 0;
-      v110[6] = 0LL;
-      v110[3] = (void **)1;
-      *((_DWORD *)v110 + 9) = 148;
-      *((_DWORD *)v110 + 5) = ~(_DWORD)v110 ^ 1;
+      *((_DWORD *)v106 + 8) = 0;
+      v106[6] = 0LL;
+      v106[3] = (void **)1;
+      *((_DWORD *)v106 + 9) = 148;
+      *((_DWORD *)v106 + 5) = ~(_DWORD)v106 ^ 1;
       v12 = &DirectComposition::CTransformGroupMarshaler::`vftable';
     }
     else
     {
-      v95 = (unsigned int)((_DWORD)this - 129);
-      if ( !(_DWORD)v95 )
+      v91 = (unsigned int)((_DWORD)this - 129);
+      if ( !(_DWORD)v91 )
       {
-        v109 = Win32AllocPoolWithQuotaZInitImpl(v95, 0x118uLL, 1769161540LL);
-        if ( v109 )
+        v105 = Win32AllocPoolWithQuotaZInitImpl(v91, 0x118uLL, 1769161540LL);
+        if ( v105 )
         {
-          DirectComposition::CFilterEffectMarshaler::CFilterEffectMarshaler((__int64)v109, 129);
+          DirectComposition::CFilterEffectMarshaler::CFilterEffectMarshaler((__int64)v105, 129);
           v12 = &DirectComposition::CShadowEffectMarshaler::`vftable';
           goto LABEL_207;
         }
         goto LABEL_208;
       }
-      v96 = (unsigned int)(v95 - 5);
-      if ( !(_DWORD)v96 )
+      v92 = (unsigned int)(v91 - 5);
+      if ( !(_DWORD)v92 )
       {
-        v108 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v96, 0x58uLL, 1953186628LL);
-        v11 = v108;
-        if ( v108 )
-        {
-          *((_DWORD *)v108 + 8) = 0;
-          v108[6] = 0LL;
-          v108[3] = (void **)1;
-          *((_DWORD *)v108 + 9) = 134;
-          *((_DWORD *)v108 + 5) = ~(_DWORD)v108 ^ 1;
-          v12 = &DirectComposition::CSkewTransformMarshaler::`vftable';
-          goto LABEL_207;
-        }
-        goto LABEL_208;
-      }
-      v97 = (unsigned int)(v96 - 3);
-      if ( !(_DWORD)v97 )
-      {
-        v107 = Win32AllocPoolWithQuotaZInitImpl(v97, 0xD8uLL, 1886602052LL);
-        if ( !v107 )
-        {
-          goto LABEL_208;
-        }
-        DirectComposition::CLightMarshaler::CLightMarshaler((__int64)v107, 137);
-        v18 = &DirectComposition::CSpotLightMarshaler::`vftable';
-        goto LABEL_27;
-      }
-      v98 = (unsigned int)(v97 - 3);
-      if ( !(_DWORD)v98 )
-      {
-        v106 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v98, 0x160uLL, 1970488132LL);
-        v11 = v106;
-        if ( v106 )
-        {
-          *((_DWORD *)v106 + 8) = 0;
-          v106[6] = 0LL;
-          v106[3] = (void **)1;
-          *((_DWORD *)v106 + 9) = 140;
-          *((_DWORD *)v106 + 82) = 0;
-          *((_DWORD *)v106 + 5) = ~(_DWORD)v106 ^ 1;
-          v12 = &DirectComposition::CSuperWetInkVisualMarshaler::`vftable';
-          goto LABEL_207;
-        }
-        goto LABEL_208;
-      }
-      v99 = v98 - 2;
-      if ( !v99 )
-      {
-        LOBYTE(a3) = 1;
-        v105 = (void ***)DirectComposition::Memory::AllocateAndClear_0(0x88uLL, 1936343876LL, (__int64)a3);
-        v11 = v105;
-        if ( v105 )
-        {
-          *((_DWORD *)v105 + 8) = 0;
-          v105[6] = 0LL;
-          v105[3] = (void **)1;
-          *((_DWORD *)v105 + 9) = 142;
-          *((_DWORD *)v105 + 5) = ~(_DWORD)v105 ^ 1;
-          v12 = &DirectComposition::CSurfaceBrushMarshaler::`vftable';
-          goto LABEL_207;
-        }
-        goto LABEL_208;
-      }
-      v100 = (unsigned int)(v99 - 1);
-      if ( !(_DWORD)v100 )
-      {
-        v104 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v100, 0x78uLL, 2037596996LL);
+        v104 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v92, 0x58uLL, 1953186628LL);
         v11 = v104;
         if ( v104 )
         {
           *((_DWORD *)v104 + 8) = 0;
           v104[6] = 0LL;
           v104[3] = (void **)1;
-          *((_DWORD *)v104 + 9) = 143;
+          *((_DWORD *)v104 + 9) = 134;
           *((_DWORD *)v104 + 5) = ~(_DWORD)v104 ^ 1;
+          v12 = &DirectComposition::CSkewTransformMarshaler::`vftable';
+          goto LABEL_207;
+        }
+        goto LABEL_208;
+      }
+      v93 = (unsigned int)(v92 - 3);
+      if ( !(_DWORD)v93 )
+      {
+        v103 = Win32AllocPoolWithQuotaZInitImpl(v93, 0xD8uLL, 1886602052LL);
+        if ( !v103 )
+        {
+          goto LABEL_208;
+        }
+        DirectComposition::CLightMarshaler::CLightMarshaler((__int64)v103, 137);
+        v18 = &DirectComposition::CSpotLightMarshaler::`vftable';
+        goto LABEL_27;
+      }
+      v94 = (unsigned int)(v93 - 3);
+      if ( !(_DWORD)v94 )
+      {
+        v102 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v94, 0x160uLL, 1970488132LL);
+        v11 = v102;
+        if ( v102 )
+        {
+          *((_DWORD *)v102 + 8) = 0;
+          v102[6] = 0LL;
+          v102[3] = (void **)1;
+          *((_DWORD *)v102 + 9) = 140;
+          *((_DWORD *)v102 + 82) = 0;
+          *((_DWORD *)v102 + 5) = ~(_DWORD)v102 ^ 1;
+          v12 = &DirectComposition::CSuperWetInkVisualMarshaler::`vftable';
+          goto LABEL_207;
+        }
+        goto LABEL_208;
+      }
+      v95 = v94 - 2;
+      if ( !v95 )
+      {
+        LOBYTE(a3) = 1;
+        v101 = (void ***)DirectComposition::Memory::AllocateAndClear_0(0x88uLL, 1936343876LL, (__int64)a3);
+        v11 = v101;
+        if ( v101 )
+        {
+          *((_DWORD *)v101 + 8) = 0;
+          v101[6] = 0LL;
+          v101[3] = (void **)1;
+          *((_DWORD *)v101 + 9) = 142;
+          *((_DWORD *)v101 + 5) = ~(_DWORD)v101 ^ 1;
+          v12 = &DirectComposition::CSurfaceBrushMarshaler::`vftable';
+          goto LABEL_207;
+        }
+        goto LABEL_208;
+      }
+      v96 = (unsigned int)(v95 - 1);
+      if ( !(_DWORD)v96 )
+      {
+        v100 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v96, 0x78uLL, 2037596996LL);
+        v11 = v100;
+        if ( v100 )
+        {
+          *((_DWORD *)v100 + 8) = 0;
+          v100[6] = 0LL;
+          v100[3] = (void **)1;
+          *((_DWORD *)v100 + 9) = 143;
+          *((_DWORD *)v100 + 5) = ~(_DWORD)v100 ^ 1;
           v12 = &DirectComposition::CSynchronousSuperWetInkMarshaler::`vftable';
           goto LABEL_207;
         }
         goto LABEL_208;
       }
-      v101 = (unsigned int)(v100 - 1);
-      if ( !(_DWORD)v101 )
+      v97 = (unsigned int)(v96 - 1);
+      if ( !(_DWORD)v97 )
       {
-        v103 = (DirectComposition::CTableTransferEffectMarshaler *)Win32AllocPoolWithQuotaZInitImpl(
-                                                                     v101,
-                                                                     0x168uLL,
-                                                                     1635009348LL);
-        if ( !v103 )
+        v99 = (DirectComposition::CTableTransferEffectMarshaler *)Win32AllocPoolWithQuotaZInitImpl(
+                                                                    v97,
+                                                                    0x168uLL,
+                                                                    1635009348LL);
+        if ( !v99 )
         {
           goto LABEL_208;
         }
-        v30 = (void ***)DirectComposition::CTableTransferEffectMarshaler::CTableTransferEffectMarshaler(v103);
+        v30 = (void ***)DirectComposition::CTableTransferEffectMarshaler::CTableTransferEffectMarshaler(v99);
         goto LABEL_46;
       }
-      if ( (_DWORD)v101 != 3 )
+      if ( (_DWORD)v97 != 3 )
       {
         return 3221225485LL;
       }
-      v102 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v101, 0x60uLL, 862405444LL);
-      v11 = v102;
-      if ( !v102 )
+      v98 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v97, 0x60uLL, 862405444LL);
+      v11 = v98;
+      if ( !v98 )
       {
         goto LABEL_208;
       }
-      *((_DWORD *)v102 + 8) = 0;
-      v102[6] = 0LL;
-      v102[3] = (void **)1;
-      *((_DWORD *)v102 + 9) = 147;
-      *((_DWORD *)v102 + 5) = ~(_DWORD)v102 ^ 1;
+      *((_DWORD *)v98 + 8) = 0;
+      v98[6] = 0LL;
+      v98[3] = (void **)1;
+      *((_DWORD *)v98 + 9) = 147;
+      *((_DWORD *)v98 + 5) = ~(_DWORD)v98 ^ 1;
       v12 = &DirectComposition::CTransform3DGroupMarshaler::`vftable';
     }
     v11[9] = 0LL;
@@ -893,16 +889,16 @@ LABEL_46:
   }
   if ( (_DWORD)this == 128 )
   {
-    v94 = (void ***)Win32AllocPoolWithQuotaZInitImpl((__int64)this, 0x160uLL, 1987724100LL);
-    v11 = v94;
-    if ( v94 )
+    v90 = (void ***)Win32AllocPoolWithQuotaZInitImpl((__int64)this, 0x160uLL, 1987724100LL);
+    v11 = v90;
+    if ( v90 )
     {
-      *((_DWORD *)v94 + 8) = 0;
-      v94[6] = 0LL;
-      v94[3] = (void **)1;
-      *((_DWORD *)v94 + 9) = 128;
-      *((_DWORD *)v94 + 82) = 0;
-      *((_DWORD *)v94 + 5) = ~(_DWORD)v94 ^ 1;
+      *((_DWORD *)v90 + 8) = 0;
+      v90[6] = 0LL;
+      v90[3] = (void **)1;
+      *((_DWORD *)v90 + 9) = 128;
+      *((_DWORD *)v90 + 82) = 0;
+      *((_DWORD *)v90 + 5) = ~(_DWORD)v90 ^ 1;
       v12 = &DirectComposition::CSceneVisualMarshaler::`vftable';
       goto LABEL_207;
     }
@@ -910,136 +906,136 @@ LABEL_46:
   }
   if ( (unsigned int)this > 0x6E )
   {
-    v79 = (unsigned int)((_DWORD)this - 111);
-    if ( !(_DWORD)v79 )
+    v75 = (unsigned int)((_DWORD)this - 111);
+    if ( !(_DWORD)v75 )
     {
-      v93 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v79, 0x68uLL, 863126340LL);
-      v11 = v93;
-      if ( v93 )
-      {
-        *((_DWORD *)v93 + 8) = 0;
-        v93[6] = 0LL;
-        v93[3] = (void **)1;
-        *((_DWORD *)v93 + 9) = 111;
-        *((_DWORD *)v93 + 5) = ~(_DWORD)v93 ^ 1;
-        v12 = &DirectComposition::CRotateTransform3DMarshaler::`vftable';
-        goto LABEL_207;
-      }
-      goto LABEL_208;
-    }
-    v80 = (unsigned int)(v79 - 1);
-    if ( !(_DWORD)v80 )
-    {
-      v92 = Win32AllocPoolWithQuotaZInitImpl(v80, 0x108uLL, 1651721028LL);
-      if ( v92 )
-      {
-        DirectComposition::CFilterEffectMarshaler::CFilterEffectMarshaler((__int64)v92, 112);
-        v12 = &DirectComposition::CSaturationEffectMarshaler::`vftable';
-        goto LABEL_207;
-      }
-      goto LABEL_208;
-    }
-    v81 = (unsigned int)(v80 - 2);
-    if ( !(_DWORD)v81 )
-    {
-      v91 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v81, 0x58uLL, 1953710916LL);
-      v11 = v91;
-      if ( v91 )
-      {
-        *((_DWORD *)v91 + 8) = 0;
-        v91[6] = 0LL;
-        v91[3] = (void **)1;
-        *((_DWORD *)v91 + 9) = 114;
-        *((_DWORD *)v91 + 5) = ~(_DWORD)v91 ^ 1;
-        v12 = &DirectComposition::CScaleTransformMarshaler::`vftable';
-        goto LABEL_207;
-      }
-      goto LABEL_208;
-    }
-    v82 = (unsigned int)(v81 - 1);
-    if ( !(_DWORD)v82 )
-    {
-      v90 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v82, 0x60uLL, 863191876LL);
-      v11 = v90;
-      if ( v90 )
-      {
-        *((_DWORD *)v90 + 8) = 0;
-        v90[6] = 0LL;
-        v90[3] = (void **)1;
-        *((_DWORD *)v90 + 9) = 115;
-        *((_DWORD *)v90 + 5) = ~(_DWORD)v90 ^ 1;
-        v12 = &DirectComposition::CScaleTransform3DMarshaler::`vftable';
-        goto LABEL_207;
-      }
-      goto LABEL_208;
-    }
-    v83 = (unsigned int)(v82 - 4);
-    if ( !(_DWORD)v83 )
-    {
-      v89 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v83, 0x98uLL, 1702511428LL);
+      v89 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v75, 0x68uLL, 863126340LL);
       v11 = v89;
       if ( v89 )
       {
         *((_DWORD *)v89 + 8) = 0;
         v89[6] = 0LL;
         v89[3] = (void **)1;
-        *((_DWORD *)v89 + 9) = 119;
+        *((_DWORD *)v89 + 9) = 111;
         *((_DWORD *)v89 + 5) = ~(_DWORD)v89 ^ 1;
-        v12 = &DirectComposition::CSceneMeshMarshaler::`vftable';
+        v12 = &DirectComposition::CRotateTransform3DMarshaler::`vftable';
         goto LABEL_207;
       }
       goto LABEL_208;
     }
-    v84 = (unsigned int)(v83 - 2);
-    if ( !(_DWORD)v84 )
+    v76 = (unsigned int)(v75 - 1);
+    if ( !(_DWORD)v76 )
     {
-      v88 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v84, 0xA8uLL, 1919763268LL);
-      v11 = v88;
+      v88 = Win32AllocPoolWithQuotaZInitImpl(v76, 0x108uLL, 1651721028LL);
       if ( v88 )
       {
-        *((_DWORD *)v88 + 8) = 0;
-        v88[6] = 0LL;
-        v88[3] = (void **)1;
-        *((_DWORD *)v88 + 9) = 121;
-        *((_DWORD *)v88 + 5) = ~(_DWORD)v88 ^ 1;
-        v12 = &DirectComposition::CSceneMetallicRoughnessMaterialMarshaler::`vftable';
+        DirectComposition::CFilterEffectMarshaler::CFilterEffectMarshaler((__int64)v88, 112);
+        v12 = &DirectComposition::CSaturationEffectMarshaler::`vftable';
         goto LABEL_207;
       }
       goto LABEL_208;
     }
-    v85 = (unsigned int)(v84 - 1);
-    if ( !(_DWORD)v85 )
+    v77 = (unsigned int)(v76 - 2);
+    if ( !(_DWORD)v77 )
     {
-      v87 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v85, 0x40uLL, 2054832964LL);
+      v87 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v77, 0x58uLL, 1953710916LL);
       v11 = v87;
       if ( v87 )
       {
         *((_DWORD *)v87 + 8) = 0;
         v87[6] = 0LL;
         v87[3] = (void **)1;
-        *((_DWORD *)v87 + 9) = 122;
+        *((_DWORD *)v87 + 9) = 114;
         *((_DWORD *)v87 + 5) = ~(_DWORD)v87 ^ 1;
+        v12 = &DirectComposition::CScaleTransformMarshaler::`vftable';
+        goto LABEL_207;
+      }
+      goto LABEL_208;
+    }
+    v78 = (unsigned int)(v77 - 1);
+    if ( !(_DWORD)v78 )
+    {
+      v86 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v78, 0x60uLL, 863191876LL);
+      v11 = v86;
+      if ( v86 )
+      {
+        *((_DWORD *)v86 + 8) = 0;
+        v86[6] = 0LL;
+        v86[3] = (void **)1;
+        *((_DWORD *)v86 + 9) = 115;
+        *((_DWORD *)v86 + 5) = ~(_DWORD)v86 ^ 1;
+        v12 = &DirectComposition::CScaleTransform3DMarshaler::`vftable';
+        goto LABEL_207;
+      }
+      goto LABEL_208;
+    }
+    v79 = (unsigned int)(v78 - 4);
+    if ( !(_DWORD)v79 )
+    {
+      v85 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v79, 0x98uLL, 1702511428LL);
+      v11 = v85;
+      if ( v85 )
+      {
+        *((_DWORD *)v85 + 8) = 0;
+        v85[6] = 0LL;
+        v85[3] = (void **)1;
+        *((_DWORD *)v85 + 9) = 119;
+        *((_DWORD *)v85 + 5) = ~(_DWORD)v85 ^ 1;
+        v12 = &DirectComposition::CSceneMeshMarshaler::`vftable';
+        goto LABEL_207;
+      }
+      goto LABEL_208;
+    }
+    v80 = (unsigned int)(v79 - 2);
+    if ( !(_DWORD)v80 )
+    {
+      v84 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v80, 0xA8uLL, 1919763268LL);
+      v11 = v84;
+      if ( v84 )
+      {
+        *((_DWORD *)v84 + 8) = 0;
+        v84[6] = 0LL;
+        v84[3] = (void **)1;
+        *((_DWORD *)v84 + 9) = 121;
+        *((_DWORD *)v84 + 5) = ~(_DWORD)v84 ^ 1;
+        v12 = &DirectComposition::CSceneMetallicRoughnessMaterialMarshaler::`vftable';
+        goto LABEL_207;
+      }
+      goto LABEL_208;
+    }
+    v81 = (unsigned int)(v80 - 1);
+    if ( !(_DWORD)v81 )
+    {
+      v83 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v81, 0x40uLL, 2054832964LL);
+      v11 = v83;
+      if ( v83 )
+      {
+        *((_DWORD *)v83 + 8) = 0;
+        v83[6] = 0LL;
+        v83[3] = (void **)1;
+        *((_DWORD *)v83 + 9) = 122;
+        *((_DWORD *)v83 + 5) = ~(_DWORD)v83 ^ 1;
         v12 = &DirectComposition::CSceneModelTransformMarshaler::`vftable';
         goto LABEL_207;
       }
       goto LABEL_208;
     }
-    if ( (_DWORD)v85 != 1 )
+    if ( (_DWORD)v81 != 1 )
     {
       return 3221225485LL;
     }
-    v86 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v85, 0x70uLL, 1954169668LL);
-    v11 = v86;
-    if ( !v86 )
+    v82 = (void ***)Win32AllocPoolWithQuotaZInitImpl(v81, 0x70uLL, 1954169668LL);
+    v11 = v82;
+    if ( !v82 )
     {
       goto LABEL_208;
     }
-    *((_DWORD *)v86 + 8) = 0;
-    v86[6] = 0LL;
-    v86[3] = (void **)1;
-    *((_DWORD *)v86 + 9) = 123;
-    v86[7] = 0LL;
-    *((_DWORD *)v86 + 5) = ~(_DWORD)v86 ^ 1;
+    *((_DWORD *)v82 + 8) = 0;
+    v82[6] = 0LL;
+    v82[3] = (void **)1;
+    *((_DWORD *)v82 + 9) = 123;
+    v82[7] = 0LL;
+    *((_DWORD *)v82 + 5) = ~(_DWORD)v82 ^ 1;
     v12 = &DirectComposition::CSceneNodeMarshaler::`vftable';
     v11[8] = 0LL;
     v11[9] = 0LL;
@@ -1047,15 +1043,15 @@ LABEL_46:
   }
   if ( (_DWORD)this == 110 )
   {
-    v78 = (void ***)Win32AllocPoolWithQuotaZInitImpl((__int64)this, 0x58uLL, 1869759300LL);
-    v11 = v78;
-    if ( v78 )
+    v74 = (void ***)Win32AllocPoolWithQuotaZInitImpl((__int64)this, 0x58uLL, 1869759300LL);
+    v11 = v74;
+    if ( v74 )
     {
-      *((_DWORD *)v78 + 8) = 0;
-      v78[6] = 0LL;
-      v78[3] = (void **)1;
-      *((_DWORD *)v78 + 9) = 110;
-      *((_DWORD *)v78 + 5) = ~(_DWORD)v78 ^ 1;
+      *((_DWORD *)v74 + 8) = 0;
+      v74[6] = 0LL;
+      v74[3] = (void **)1;
+      *((_DWORD *)v74 + 9) = 110;
+      *((_DWORD *)v74 + 5) = ~(_DWORD)v74 ^ 1;
       v12 = &DirectComposition::CRotateTransformMarshaler::`vftable';
       goto LABEL_207;
     }
@@ -1065,22 +1061,22 @@ LABEL_46:
   if ( !v58 )
   {
     LOBYTE(a3) = 1;
-    v75 = DirectComposition::Memory::AllocateAndClear_0(0x78uLL, 1818903364LL, (__int64)a3);
-    if ( !v75 )
+    v73 = DirectComposition::Memory::AllocateAndClear_0(0x78uLL, 1818903364LL, (__int64)a3);
+    if ( !v73 )
     {
       goto LABEL_208;
     }
-    DirectComposition::CGradientBrushMarshaler::CGradientBrushMarshaler((__int64)v75, 76, v76, v77);
-    v70 = &DirectComposition::CLinearGradientBrushMarshaler::`vftable';
+    DirectComposition::CGradientBrushMarshaler::CGradientBrushMarshaler((__int64)v73, 76);
+    v68 = &DirectComposition::CLinearGradientBrushMarshaler::`vftable';
     goto LABEL_114;
   }
   v59 = (unsigned int)(v58 - 1);
   if ( !(_DWORD)v59 )
   {
-    v74 = Win32AllocPoolWithQuotaZInitImpl(v59, 0x130uLL, 1634485060LL);
-    if ( v74 )
+    v72 = Win32AllocPoolWithQuotaZInitImpl(v59, 0x130uLL, 1634485060LL);
+    if ( v72 )
     {
-      DirectComposition::CFilterEffectMarshaler::CFilterEffectMarshaler((__int64)v74, 77);
+      DirectComposition::CFilterEffectMarshaler::CFilterEffectMarshaler((__int64)v72, 77);
       v12 = &DirectComposition::CLinearTransferEffectMarshaler::`vftable';
       goto LABEL_207;
     }
@@ -1090,15 +1086,15 @@ LABEL_46:
   if ( !v60 )
   {
     LOBYTE(a3) = 1;
-    v73 = (void ***)DirectComposition::Memory::AllocateAndClear_0(0x48uLL, 1835680580LL, (__int64)a3);
-    v11 = v73;
-    if ( v73 )
+    v71 = (void ***)DirectComposition::Memory::AllocateAndClear_0(0x48uLL, 1835680580LL, (__int64)a3);
+    v11 = v71;
+    if ( v71 )
     {
-      *((_DWORD *)v73 + 8) = 0;
-      v73[6] = 0LL;
-      v73[3] = (void **)1;
-      *((_DWORD *)v73 + 9) = 83;
-      *((_DWORD *)v73 + 5) = ~(_DWORD)v73 ^ 1;
+      *((_DWORD *)v71 + 8) = 0;
+      v71[6] = 0LL;
+      v71[3] = (void **)1;
+      *((_DWORD *)v71 + 9) = 83;
+      *((_DWORD *)v71 + 5) = ~(_DWORD)v71 ^ 1;
       v12 = &DirectComposition::CMaskBrushMarshaler::`vftable';
       goto LABEL_207;
     }
@@ -1108,15 +1104,15 @@ LABEL_46:
   if ( !v61 )
   {
     LOBYTE(a3) = 1;
-    v72 = (void ***)DirectComposition::Memory::AllocateAndClear_0(0x68uLL, 1852457796LL, (__int64)a3);
-    v11 = v72;
-    if ( v72 )
+    v70 = (void ***)DirectComposition::Memory::AllocateAndClear_0(0x68uLL, 1852457796LL, (__int64)a3);
+    v11 = v70;
+    if ( v70 )
     {
-      *((_DWORD *)v72 + 8) = 0;
-      v72[6] = 0LL;
-      v72[3] = (void **)1;
-      *((_DWORD *)v72 + 9) = 87;
-      *((_DWORD *)v72 + 5) = ~(_DWORD)v72 ^ 1;
+      *((_DWORD *)v70 + 8) = 0;
+      v70[6] = 0LL;
+      v70[3] = (void **)1;
+      *((_DWORD *)v70 + 9) = 87;
+      *((_DWORD *)v70 + 5) = ~(_DWORD)v70 ^ 1;
       v12 = &DirectComposition::CNineGridBrushMarshaler::`vftable';
       goto LABEL_207;
     }
@@ -1163,18 +1159,18 @@ LABEL_46:
     {
       goto LABEL_208;
     }
-    DirectComposition::CGradientBrushMarshaler::CGradientBrushMarshaler((__int64)v67, 101, v68, v69);
-    v70 = &DirectComposition::CRadialGradientBrushMarshaler::`vftable';
+    DirectComposition::CGradientBrushMarshaler::CGradientBrushMarshaler((__int64)v67, 101);
+    v68 = &DirectComposition::CRadialGradientBrushMarshaler::`vftable';
 LABEL_114:
-    *v11 = v70;
+    *v11 = v68;
     goto LABEL_209;
   }
-  v71 = Win32AllocPoolWithQuotaZInitImpl(v62, 0xB0uLL, 1869628228LL);
-  if ( !v71 )
+  v69 = Win32AllocPoolWithQuotaZInitImpl(v62, 0xB0uLL, 1869628228LL);
+  if ( !v69 )
   {
     goto LABEL_208;
   }
-  DirectComposition::CLightMarshaler::CLightMarshaler((__int64)v71, 90);
+  DirectComposition::CLightMarshaler::CLightMarshaler((__int64)v69, 90);
   v18 = &DirectComposition::CPointLightMarshaler::`vftable';
 LABEL_27:
   *v11 = v18;

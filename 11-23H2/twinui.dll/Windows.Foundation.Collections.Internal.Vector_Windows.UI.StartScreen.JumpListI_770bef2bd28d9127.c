@@ -24,30 +24,29 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::U
   char v9; // r15
   volatile signed __int32 *v10; // r14
   RTL_SRWLOCK *v11; // rcx
-  __int64 v12; // r9
-  __int64 v13; // r8
-  unsigned int v14; // edx
-  unsigned int v15; // eax
-  RTL_SRWLOCK *v16; // rcx
-  __int64 v18; // [rsp+20h] [rbp-58h]
-  __int128 v19; // [rsp+38h] [rbp-40h] BYREF
-  unsigned __int8 v20; // [rsp+90h] [rbp+18h] BYREF
+  unsigned int v12; // r9d
+  int v13; // edx
+  unsigned int v14; // eax
+  RTL_SRWLOCK *v15; // rcx
+  __int64 v17; // [rsp+20h] [rbp-58h]
+  __int128 v18; // [rsp+38h] [rbp-40h] BYREF
+  unsigned __int8 v19; // [rsp+90h] [rbp+18h] BYREF
 
-  *(_QWORD *)&v19 = 0LL;
-  BYTE8(v19) = 0;
-  v7 = XWinRT::detail::GitStorageType<Windows::UI::StartScreen::IJumpListItem>::Initialize((__int64)&v19, a3);
+  *(_QWORD *)&v18 = 0LL;
+  BYTE8(v18) = 0;
+  v7 = XWinRT::detail::GitStorageType<Windows::UI::StartScreen::IJumpListItem>::Initialize((__int64)&v18, a3);
   v8 = v7;
   if ( v7 < 0 )
   {
     v10 = 0LL;
-    *(_QWORD *)&v19 = 0LL;
+    *(_QWORD *)&v18 = 0LL;
     v9 = 0;
-    BYTE8(v19) = 0;
+    BYTE8(v18) = 0;
   }
   else
   {
-    v9 = BYTE8(v19);
-    v10 = (volatile signed __int32 *)v19;
+    v9 = BYTE8(v18);
+    v10 = (volatile signed __int32 *)v18;
   }
   if ( v7 < 0 )
   {
@@ -80,36 +79,33 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::U
       v8 = -2147024882;
       goto LABEL_17;
     }
-    XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v20, *(unsigned __int8 *)(a1 + 125), a1 + 128);
+    XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v19, *(unsigned __int8 *)(a1 + 125), a1 + 128);
     v8 = 0;
-    v12 = *(unsigned int *)(a1 + 76);
-    if ( *(_DWORD *)(a1 + 72) + 1 > (unsigned int)v12 )
+    v12 = *(_DWORD *)(a1 + 76);
+    if ( *(_DWORD *)(a1 + 72) + 1 > v12 )
     {
-      v13 = (unsigned int)v12 >> 1;
-      v14 = 1;
-      if ( (int)v12 + 1 <= (unsigned int)(v13 + v12) )
+      v13 = 1;
+      if ( v12 + 1 <= (v12 >> 1) + v12 )
       {
-        v14 = (unsigned int)v12 >> 1;
+        v13 = v12 >> 1;
       }
       v8 = Windows::Foundation::Collections::Internal::Vector<Windows::UI::StartScreen::JumpListItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::UI::StartScreen::JumpListItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::UI::StartScreen::JumpListItem *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::UI::StartScreen::JumpListItem *,0,1,0>>::ResizeStorage(
              a1,
-             (unsigned int)v12 + v14,
-             v13,
-             v12);
+             v12 + v13);
       if ( v8 < 0 )
       {
         goto LABEL_17;
       }
     }
-    v15 = *(_DWORD *)(a1 + 72);
-    if ( a2 >= v15
+    v14 = *(_DWORD *)(a1 + 72);
+    if ( a2 >= v14
       || !memmove_s(
             (void *const)(*(_QWORD *)(a1 + 88) + 16LL * (a2 + 1)),
             16LL * (*(_DWORD *)(a1 + 76) - a2 - 1),
             (const void *const)(*(_QWORD *)(a1 + 88) + 16LL * a2),
-            16LL * (v15 - a2)) )
+            16LL * (v14 - a2)) )
     {
-      *(_OWORD *)(*(_QWORD *)(a1 + 88) + 16LL * a2) = v19;
+      *(_OWORD *)(*(_QWORD *)(a1 + 88) + 16LL * a2) = v18;
       v10 = 0LL;
       v9 = 0;
       ++*(_DWORD *)(a1 + 72);
@@ -126,25 +122,25 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::U
 LABEL_17:
   if ( a1 != -104 )
   {
-    v16 = (RTL_SRWLOCK *)(a1 + 112);
+    v15 = (RTL_SRWLOCK *)(a1 + 112);
     if ( *(_DWORD *)(a1 + 104) == 1 )
     {
-      LODWORD(v16->Ptr) += 0x10000000;
+      LODWORD(v15->Ptr) += 0x10000000;
     }
     else
     {
-      ReleaseSRWLockExclusive(v16);
+      ReleaseSRWLockExclusive(v15);
     }
   }
   if ( v8 >= 0 )
   {
-    LODWORD(v18) = a2;
+    LODWORD(v17) = a2;
     v8 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::Feedback::FeedbackItem *,0,1,0>::RaiseEvent(
-           v20,
+           v19,
            *(unsigned __int8 *)(a1 + 124),
            a1,
            1LL,
-           v18);
+           v17);
   }
 LABEL_22:
   if ( v9 )

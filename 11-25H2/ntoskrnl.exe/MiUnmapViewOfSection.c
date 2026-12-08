@@ -120,7 +120,7 @@ __int64 __fastcall MiUnmapViewOfSection(PRKPROCESS PROCESS, __int64 a2, int a3, 
       }
       v5 = *(_QWORD *)(LockedVadEvent + 8);
       *(_QWORD *)(LockedVadEvent + 8) = 0LL;
-      v24 = KeAbPreAcquire(v5 + 40, 0LL, 0LL);
+      v24 = KeAbPreAcquire(v5 + 40, 0LL);
       v25 = v24;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 40), 0LL) )
       {

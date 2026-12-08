@@ -81,7 +81,7 @@ LABEL_40:
 LABEL_23:
         v13 = xmmword_1400E58A8;
         v14 = qword_1400E58B8;
-        TopCallout(&v13, v3);
+        TopCallout(&v13);
 LABEL_38:
         if ( !phNewTimer )
         {

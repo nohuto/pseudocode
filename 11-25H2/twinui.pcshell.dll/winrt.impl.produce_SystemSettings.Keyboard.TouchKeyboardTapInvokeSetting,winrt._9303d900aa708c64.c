@@ -26,7 +26,7 @@ __int64 __fastcall winrt::impl::produce<SystemSettings::Keyboard::TouchKeyboardT
   {
     v4 = 92LL;
   }
-  v5 = SystemSettings::Keyboard::ConvertToSettingStringValue(*(_DWORD *)v4, 92LL);
+  v5 = SystemSettings::Keyboard::ConvertToSettingStringValue(*(_DWORD *)v4);
   try
   {
     winrt::hstring::hstring((winrt::hstring *)&v9, v5);

@@ -16,66 +16,44 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Virt
         __int64 a1,
         __int64 a2,
         __int64 a3,
-        void **a4,
-        __int128 *a5,
-        char a6,
-        char a7,
-        __int64 a8)
+        void **a4)
 {
-  unsigned int v8; // ebx
   int ActivationFactoryByPCWSTR; // eax
   __int64 Instance; // rdi
-  __int64 v13; // rbx
-  __int64 v14; // rdi
-  __int64 v16; // [rsp+28h] [rbp-38h]
-  __int64 v17; // [rsp+30h] [rbp-30h]
-  __int128 v18; // [rsp+40h] [rbp-20h] BYREF
-  _DWORD v19[4]; // [rsp+50h] [rbp-10h] BYREF
-  __int64 v20; // [rsp+70h] [rbp+10h] BYREF
+  __int64 v6; // rbx
+  __int64 v7; // rdi
+  _DWORD v9[4]; // [rsp+50h] [rbp-10h] BYREF
+  __int64 v10; // [rsp+70h] [rbp+10h] BYREF
 
-  v8 = (unsigned int)a4;
-  v19[0] = 567974803;
-  v19[1] = 965197782;
-  v19[2] = -405099375;
-  v19[3] = 1050706698;
-  v20 = 0LL;
+  v9[0] = 567974803;
+  v9[1] = 965197782;
+  v9[2] = -405099375;
+  v9[3] = 1050706698;
+  v10 = 0LL;
   ActivationFactoryByPCWSTR = __winRT::__getActivationFactoryByPCWSTR(
                                 L"WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElementViewModel",
-                                (struct Platform::Guid *)v19,
-                                (void **)&v20,
+                                (struct Platform::Guid *)v9,
+                                (void **)&v10,
                                 a4);
   if ( ActivationFactoryByPCWSTR < 0 )
   {
     __abi_WinRTraiseException(ActivationFactoryByPCWSTR);
     __debugbreak();
   }
-  v18 = *a5;
-  LOBYTE(v17) = a7;
-  LOBYTE(v16) = a6;
-  Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__IVirtualDesktopBarElementViewModelFactory::CreateInstance(
-               v20,
-               a2,
-               a3,
-               v8,
-               (__int64)&v18,
-               v16,
-               v17,
-               a8);
-  *(_QWORD *)&v18 = Instance;
-  v13 = __abi_winrt_ptr_ctor(Instance);
-  *(_QWORD *)&v18 = v13;
+  Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__IVirtualDesktopBarElementViewModelFactory::CreateInstance(v10);
+  v6 = __abi_winrt_ptr_ctor(Instance);
   if ( Instance )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)Instance + 16LL))(Instance);
   }
-  v14 = __abi_winrt_ptr_ctor(v13);
-  if ( v13 )
+  v7 = __abi_winrt_ptr_ctor(v6);
+  if ( v6 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
   }
-  if ( v20 )
+  if ( v10 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v20 + 16LL))(v20);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
   }
-  return v14;
+  return v7;
 }

@@ -38,7 +38,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum AppDefaults::HashRot
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v14) = 18;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v14, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v14);
     tson::read_buffer::consume_n(*(tson::read_buffer **)a1, &v20, 4uLL);
     v9 = v20;
   }

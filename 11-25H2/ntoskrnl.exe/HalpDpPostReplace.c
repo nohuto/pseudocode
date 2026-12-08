@@ -43,7 +43,7 @@ void __fastcall HalpDpPostReplace(__int64 a1, __int64 a2, __int64 a3)
   {
     if ( (HalpPlatformFlags & 4) != 0 )
     {
-      HalpSetClockAfterSleep(a1, a2, a3, a1);
+      HalpSetClockAfterSleep();
     }
     LOBYTE(a1) = 1;
     guard_dispatch_icall_no_overrides(a1, a2, a3, v3);

@@ -26,7 +26,7 @@ char *LOCK_HIVE_LOAD()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  result = (char *)KeAbPreAcquire((__int64)&CmpLoadHiveLock, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)&CmpLoadHiveLock, 0LL);
   v2 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&CmpLoadHiveLock, 0LL) )
   {

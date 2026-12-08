@@ -22,7 +22,7 @@ void __fastcall IppPreProcessSetInterfaceProperty(__int64 a1, __int64 a2)
   {
     v2 = *(_QWORD *)(a2 + 8);
     *(_DWORD *)(v2 + 64) = 0;
-    AddressInAddressSet = IppFindAddressInAddressSet(a1, v2 + 4, 1u);
+    AddressInAddressSet = IppFindAddressInAddressSet(a1, v2 + 4, 1);
     v4 = AddressInAddressSet;
     if ( AddressInAddressSet )
     {

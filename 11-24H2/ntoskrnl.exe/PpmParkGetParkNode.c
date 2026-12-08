@@ -9,41 +9,37 @@
  *     Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline
  */
 
-__int64 __fastcall PpmParkGetParkNode(__int64 a1, unsigned __int16 a2)
+__int64 __fastcall PpmParkGetParkNode(__int16 a1, unsigned __int16 a2)
 {
   __int64 v2; // rbx
-  unsigned int v4; // esi
-  unsigned __int16 v5; // bp
+  unsigned int i; // esi
   __int64 v6; // rdi
   int IsEnabledDeviceUsageNoInline; // eax
-  bool v8; // zf
+  __int16 v8; // cx
+  bool v9; // zf
 
   v2 = 0LL;
-  v4 = 0;
-  v5 = a1;
-  while ( v4 < PpmParkNumNodes )
+  for ( i = 0; i < PpmParkNumNodes; ++i )
   {
-    v6 = PpmParkNodes + 1296LL * v4;
-    IsEnabledDeviceUsageNoInline = Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(a1);
-    a1 = *(unsigned __int16 *)(v6 + 6);
+    v6 = PpmParkNodes + 1296LL * i;
+    IsEnabledDeviceUsageNoInline = Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline();
+    v8 = *(_WORD *)(v6 + 6);
     if ( IsEnabledDeviceUsageNoInline )
     {
-      v8 = (_WORD)a1 == v5;
+      v9 = v8 == a1;
     }
     else
     {
-      if ( (_WORD)a1 != v5 )
+      if ( v8 != a1 )
       {
-        goto LABEL_8;
+        continue;
       }
-      v8 = *(_WORD *)(v6 + 8) == a2;
+      v9 = *(_WORD *)(v6 + 8) == a2;
     }
-    if ( v8 )
+    if ( v9 )
     {
       return v6;
     }
-LABEL_8:
-    ++v4;
   }
   return v2;
 }

@@ -43,7 +43,7 @@ __int64 __fastcall SymCryptMlDsakeySetValue(_OWORD *a1, __int64 a2, int a3, unsi
   }
   else if ( a2 == 32 )
   {
-    return SymCryptMlDsaKeyGenerateEx(a5, a1, 0x20uLL, a4);
+    return SymCryptMlDsaKeyGenerateEx(a5, a1, 0x20uLL);
   }
   else
   {

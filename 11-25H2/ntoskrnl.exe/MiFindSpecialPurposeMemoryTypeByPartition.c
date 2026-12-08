@@ -37,7 +37,7 @@ _QWORD *__fastcall MiFindSpecialPurposeMemoryTypeByPartition(__int64 a1, __int64
     v9 = *v5;
     --CurrentThread->SpecialApcDisable;
     v10 = (volatile signed __int64 *)(v9 + 17672);
-    v11 = KeAbPreAcquire(v9 + 17672, 0LL, 0LL);
+    v11 = KeAbPreAcquire(v9 + 17672, 0LL);
     v12 = v11;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 17672), 0LL) )
     {

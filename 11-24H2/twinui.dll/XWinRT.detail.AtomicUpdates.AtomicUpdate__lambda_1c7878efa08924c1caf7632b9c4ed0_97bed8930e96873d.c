@@ -13,11 +13,9 @@ __int64 __fastcall XWinRT::detail::AtomicUpdates::AtomicUpdate<_lambda_1c7878efa
         __int64 a3)
 {
   unsigned __int32 v3; // edi
-  int v7; // eax
-  __int64 v8; // r8
-  __int64 v9; // rdx
-  bool v10; // zf
-  signed __int32 v11; // eax
+  int v7; // r8d
+  bool v8; // zf
+  signed __int32 v9; // eax
 
   v3 = *a1;
   while ( 1 )
@@ -29,20 +27,18 @@ __int64 __fastcall XWinRT::detail::AtomicUpdates::AtomicUpdate<_lambda_1c7878efa
            **(unsigned int **)(a2 + 8),
            **(_QWORD **)(a2 + 16),
            **(_QWORD **)(a2 + 24));
-    v8 = (unsigned int)v7;
     if ( v7 < 0 )
     {
       break;
     }
-    v9 = v3 + ***(_DWORD ***)(a2 + 24);
-    v11 = _InterlockedCompareExchange(a1, v9, v3);
-    v10 = v3 == v11;
-    v3 = v11;
-    if ( v10 )
+    v9 = _InterlockedCompareExchange(a1, v3 + ***(_DWORD ***)(a2 + 24), v3);
+    v8 = v3 == v9;
+    v3 = v9;
+    if ( v8 )
     {
       break;
     }
-    _lambda_b1525447a3cb411df713008b2f581e93_::operator()(a3, v9, v8);
+    _lambda_b1525447a3cb411df713008b2f581e93_::operator()(a3);
   }
-  return (unsigned int)v8;
+  return (unsigned int)v7;
 }

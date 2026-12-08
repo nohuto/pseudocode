@@ -45,17 +45,17 @@ void __fastcall CSynchronousSuperWetInk::PullNewPerFrameData(CSynchronousSuperWe
   unsigned __int8 v21; // r12
   unsigned __int64 LatestLookupId; // rax
   bool v23; // cf
-  void *v24; // r13
-  std::_Ref_count_base *v25; // rax
-  std::_Ref_count_base *v26; // r15
-  __int64 v27; // rdx
-  __int64 v28; // r9
-  __int64 v29; // r8
-  __int64 *v30; // rcx
-  __int64 v31; // rax
-  __int64 v32; // rcx
-  bool v33; // sf
-  __int64 v34; // [rsp+20h] [rbp-59h]
+  unsigned __int8 v24; // r13
+  void *v25; // r13
+  std::_Ref_count_base *v26; // rax
+  std::_Ref_count_base *v27; // r15
+  __int64 *v28; // rcx
+  __int64 v29; // rax
+  __int64 v30; // rcx
+  bool v31; // sf
+  __int64 v32; // [rsp+20h] [rbp-59h]
+  __int64 v33; // [rsp+28h] [rbp-51h]
+  __int64 v34; // [rsp+30h] [rbp-49h]
   unsigned int Size; // [rsp+40h] [rbp-39h]
   int Size_4; // [rsp+44h] [rbp-35h]
   void *v37; // [rsp+50h] [rbp-29h] BYREF
@@ -125,6 +125,7 @@ LABEL_7:
         v20 = (unsigned __int64 *)(*v4 + (unsigned int)(v16 * v18));
         if ( *((_DWORD *)v20 + 4) > v17 )
         {
+          v24 = 0;
           v21 = 0;
         }
         else
@@ -141,98 +142,100 @@ LABEL_7:
           {
             goto LABEL_20;
           }
+          v24 = 1;
           if ( v21 )
           {
             v23 = *v20 < LatestLookupId;
 LABEL_20:
             LOBYTE(v42) = !v23;
             v45 = v19;
-            v24 = operator new[]((unsigned int)v16);
-            v40[0] = v24;
+            v25 = operator new[]((unsigned int)v16);
+            v40[0] = v25;
             v40[1] = &v45;
-            v25 = (std::_Ref_count_base *)operator new(0x18uLL);
-            v26 = v25;
-            if ( v25 )
+            v26 = (std::_Ref_count_base *)operator new(0x18uLL);
+            v27 = v26;
+            if ( v26 )
             {
-              *((_DWORD *)v25 + 2) = 1;
-              *((_DWORD *)v25 + 3) = 1;
-              *(_QWORD *)v25 = &std::_Ref_count_resource<unsigned char *,std::default_delete<unsigned char [0]>>::`vftable';
-              *((_QWORD *)v25 + 2) = v24;
+              *((_DWORD *)v26 + 2) = 1;
+              *((_DWORD *)v26 + 3) = 1;
+              *(_QWORD *)v26 = &std::_Ref_count_resource<unsigned char *,std::default_delete<unsigned char [0]>>::`vftable';
+              *((_QWORD *)v26 + 2) = v25;
             }
             else
             {
-              v26 = 0LL;
+              v27 = 0LL;
             }
-            v37 = v24;
-            v38 = (__int64)v26;
+            v37 = v25;
+            v38 = (__int64)v27;
             v41 = 0;
             std::_Temporary_owner_del<unsigned char *,std::default_delete<unsigned char [0]>>::~_Temporary_owner_del<unsigned char *,std::default_delete<unsigned char [0]>>((__int64)v40);
             v45 = 1;
-            v29 = Size;
             if ( Size )
             {
-              if ( v24 )
+              if ( v25 )
               {
-                memcpy_0(v24, v20, Size);
+                memcpy_0(v25, v20, Size);
               }
               else
               {
                 *_errno() = 22;
                 _invalid_parameter_noinfo();
               }
+              v24 = 1;
             }
-            v30 = (__int64 *)((char *)this + 224);
+            else
+            {
+              v24 = v45;
+            }
+            v28 = (__int64 *)((char *)this + 224);
             if ( v21 )
             {
-              std::_Tree<std::_Tmap_traits<unsigned __int64,std::shared_ptr<unsigned char [0]>,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>>,0>>::clear(
-                v30,
-                v27,
-                v29,
-                v28,
-                v34);
-              goto LABEL_30;
+              std::_Tree<std::_Tmap_traits<unsigned __int64,std::shared_ptr<unsigned char [0]>,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>>,0>>::clear(v28);
+              goto LABEL_32;
             }
-            v31 = std::map<unsigned __int64,std::shared_ptr<unsigned char [0]>>::_Try_emplace<unsigned __int64 const &,>(
-                    v30,
+            v29 = std::map<unsigned __int64,std::shared_ptr<unsigned char [0]>>::_Try_emplace<unsigned __int64 const &,>(
+                    v28,
                     (__int64)v39,
                     v20);
-            std::shared_ptr<CRegion>::operator=((_QWORD *)(*(_QWORD *)v31 + 40LL), &v37);
+            std::shared_ptr<CRegion>::operator=((_QWORD *)(*(_QWORD *)v29 + 40LL), &v37);
             if ( *v20 == v43 )
             {
-LABEL_30:
+LABEL_32:
               std::shared_ptr<CRegion>::operator=((_QWORD *)this + 31, &v37);
             }
             if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x100000) != 0 )
             {
               McTemplateU0xx_EventWriteTransfer(
-                v32,
+                v30,
                 &EVTDESC_SYNCHRONOUSSUPERWETINK_LOOKUPPERFRAMEDATA_NEW_FROM_GUEST,
                 this,
                 *v20);
             }
             *v44 = 1;
-            if ( v26 )
+            if ( v27 )
             {
-              std::_Ref_count_base::_Decref(v26);
+              std::_Ref_count_base::_Decref(v27);
             }
             if ( (_BYTE)v42 || v21 )
             {
-              goto LABEL_41;
+              goto LABEL_43;
             }
           }
         }
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x100000) != 0 )
         {
-          LODWORD(v34) = 0;
-          McTemplateU0pxttt_EventWriteTransfer(v21, v16, this, *v20);
+          LODWORD(v34) = v24;
+          LODWORD(v33) = v21;
+          LODWORD(v32) = 0;
+          McTemplateU0pxttt_EventWriteTransfer(v21, v16, this, *v20, v32, v33, v34);
         }
-LABEL_41:
+LABEL_43:
         v16 = Size;
-        v33 = Size_4 - 1 < 0;
+        v31 = Size_4 - 1 < 0;
         v18 = --Size_4;
         v17 = Size - 24;
       }
-      while ( !v33 );
+      while ( !v31 );
     }
   }
 }

@@ -18,10 +18,7 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
         int a5)
 {
   _QWORD *v7; // rbx
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  _QWORD *v12; // [rsp+50h] [rbp+18h]
+  _QWORD *v9; // [rsp+50h] [rbp+18h]
 
   *(_QWORD *)a1 = L"([^.]+)\\.([^.]+)(\\.[^.]+)?(\\.[^.]+)?";
   *(_QWORD *)(a1 + 8) = L"([^.]+)\\.([^.]+)(\\.[^.]+)?(\\.[^.]+)?";
@@ -35,15 +32,15 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
   std::vector<unsigned int>::_Construct_n<unsigned int const &>((_DWORD **)(a1 + 32), 0LL, &a5);
   v7[3] = 0LL;
   std::vector<bool>::_Trim(v7, 0LL);
-  v12 = operator new(48LL);
-  v12[1] = 20LL;
-  v12[2] = 0LL;
-  v12[3] = 0LL;
-  *v12 = &std::_Root_node::`vftable';
-  *(_QWORD *)((char *)v12 + 36) = 0LL;
-  *((_DWORD *)v12 + 11) = 0;
-  *(_QWORD *)(a1 + 64) = v12;
-  *(_QWORD *)(a1 + 72) = v12;
+  v9 = operator new(48LL);
+  v9[1] = 20LL;
+  v9[2] = 0LL;
+  v9[3] = 0LL;
+  *v9 = &std::_Root_node::`vftable';
+  *(_QWORD *)((char *)v9 + 36) = 0LL;
+  *((_DWORD *)v9 + 11) = 0;
+  *(_QWORD *)(a1 + 64) = v9;
+  *(_QWORD *)(a1 + 72) = v9;
   *(_DWORD *)(a1 + 80) = 1;
   *(_QWORD *)(a1 + 88) = a2;
   *(_DWORD *)(a1 + 96) = 256;
@@ -51,10 +48,6 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
   *(_QWORD *)(a1 + 104) = a2;
   *(_DWORD *)(a1 + 112) = 1;
   *(_DWORD *)(a1 + 128) = 142040571;
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans(
-    (unsigned __int16 **)a1,
-    v8,
-    v9,
-    v10);
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans((unsigned __int16 **)a1);
   return a1;
 }

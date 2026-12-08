@@ -26,7 +26,7 @@ ULONG_PTR __fastcall PspReferenceSystemDll(signed __int64 *a1)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v5 = KeAbPreAcquire((__int64)(a1 + 1), 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)(a1 + 1), 0LL);
     if ( _InterlockedCompareExchange64(a1 + 1, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(a1 + 1, 0, v5, (__int64)(a1 + 1));

@@ -16,7 +16,7 @@ NTSTATUS MmSetPermanentCacheAttribute(
         ULONG Flags)
 {
   NTSTATUS result; // eax
-  int v7; // eax
+  int CurrentProcessorColor; // eax
   PVOID PoolMm; // rax
   void *v9; // rsi
   unsigned __int64 v10; // rdi
@@ -45,8 +45,8 @@ NTSTATUS MmSetPermanentCacheAttribute(
   {
     return STATUS_INVALID_PARAMETER_3;
   }
-  v7 = ((__int64 (__fastcall *)(_QWORD))MmGetCurrentProcessorColor)((PHYSICAL_ADDRESS)StartAddress.QuadPart);
-  PoolMm = ExAllocatePoolMm(64LL, 48LL, 1867082061LL, v7 | 0x80000000);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
+  PoolMm = ExAllocatePoolMm(64LL, 48LL, 1867082061LL, CurrentProcessorColor | 0x80000000);
   v9 = PoolMm;
   if ( !PoolMm )
   {

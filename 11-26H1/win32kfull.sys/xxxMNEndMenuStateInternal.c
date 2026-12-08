@@ -20,20 +20,16 @@ void __fastcall xxxMNEndMenuStateInternal(__int64 a1, __int64 a2)
   _QWORD *v5; // rcx
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  int v10; // eax
+  int v8; // eax
   __int64 UserSessionState; // rax
-  __int64 v12; // rdx
-  __int64 v13; // rsi
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rax
-  __int64 v17; // rcx
-  __int64 v18; // rbx
-  __int64 v19; // rdx
-  __int64 v20[3]; // [rsp+30h] [rbp-18h] BYREF
-  char v21; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v10; // rdx
+  __int64 v11; // rsi
+  __int64 v12; // rax
+  __int64 v13; // rcx
+  __int64 v14; // rbx
+  __int64 v15; // rdx
+  __int64 v16[3]; // [rsp+30h] [rbp-18h] BYREF
+  char v17; // [rsp+50h] [rbp+8h] BYREF
 
   UnlockMFMWFPWindow((__int64 *)(a2 + 64));
   UnlockMFMWFPWindow((__int64 *)(a2 + 80));
@@ -59,49 +55,49 @@ void __fastcall xxxMNEndMenuStateInternal(__int64 a1, __int64 a2)
   {
     *(_QWORD *)(*(_QWORD *)(a1 + 464) + 592LL) = 0LL;
   }
-  v10 = *(_DWORD *)(a2 + 8);
-  if ( (v10 & 0x100) == 0 && (v10 & 0x2000000) != 0 )
+  v8 = *(_DWORD *)(a2 + 8);
+  if ( (v8 & 0x100) == 0 && (v8 & 0x2000000) != 0 )
   {
-    *(_DWORD *)(a2 + 8) = v10 & 0xFDFFFFFF;
-    UserSessionState = W32GetUserSessionState(v7, v6, v8, v9);
+    *(_DWORD *)(a2 + 8) = v8 & 0xFDFFFFFF;
+    UserSessionState = W32GetUserSessionState(v7, v6);
     --*(_DWORD *)(UserSessionState + 20024);
   }
   if ( *(_QWORD *)(a2 + 128) )
   {
     MNDestroyAnimationBitmap(a2);
   }
-  v13 = W32GetUserSessionState(v7, v6, v8, v9);
-  if ( a2 == v13 + 67016 )
+  v11 = W32GetUserSessionState(v7, v6);
+  if ( a2 == v11 + 67016 )
   {
-    v16 = W32GetUserSessionState(v13 + 67016, v12, v14, v15);
-    *(_DWORD *)(v16 + 68144) &= ~0x2000000u;
-    GreCleanDCAndSetOwnerEx(*(_QWORD *)(v13 + 67152), 2147483666LL, 0LL, 1LL);
+    v12 = W32GetUserSessionState(v11 + 67016, v10);
+    *(_DWORD *)(v12 + 68144) &= ~0x2000000u;
+    GreCleanDCAndSetOwnerEx(*(_QWORD *)(v11 + 67152), 2147483666LL, 0LL, 1LL);
   }
   else
   {
-    v17 = *(_QWORD *)(a2 + 136);
-    if ( v17 )
+    v13 = *(_QWORD *)(a2 + 136);
+    if ( v13 )
     {
-      GreDeleteDC(v17);
+      GreDeleteDC(v13);
     }
     Win32FreePool((void *)a2);
   }
-  v18 = *(_QWORD *)(a1 + 640);
-  if ( v18 )
+  v14 = *(_QWORD *)(a1 + 640);
+  if ( v14 )
   {
     MenuStateOwnerLockxxxUnlock::MenuStateOwnerLockxxxUnlock(
-      (MenuStateOwnerLockxxxUnlock *)&v21,
+      (MenuStateOwnerLockxxxUnlock *)&v17,
       *(struct tagTHREADINFO ***)(a1 + 640));
-    if ( (*(_DWORD *)(v18 + 8) & 0x100) != 0 )
+    if ( (*(_DWORD *)(v14 + 8) & 0x100) != 0 )
     {
-      xxxActivateWindowWithOptions(*(_QWORD *)(*(_QWORD *)v18 + 56LL), 0LL, 0LL, 1LL, 0);
+      xxxActivateWindowWithOptions(*(_QWORD *)(*(_QWORD *)v14 + 56LL), 0LL, 0LL, 1LL, 0);
     }
     else
     {
-      SmartObjStackRefBase<tagPOPUPMENU>::Init(v20, *(_QWORD *)v18);
-      xxxMNSetCapture((__int64)v20, v18);
-      SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v20, v19);
+      SmartObjStackRefBase<tagPOPUPMENU>::Init(v16, *(_QWORD *)v14);
+      xxxMNSetCapture((__int64)v16, v14);
+      SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v16, v15);
     }
-    MenuStateOwnerLockxxxUnlock::~MenuStateOwnerLockxxxUnlock((MenuStateOwnerLockxxxUnlock *)&v21);
+    MenuStateOwnerLockxxxUnlock::~MenuStateOwnerLockxxxUnlock((MenuStateOwnerLockxxxUnlock *)&v17);
   }
 }

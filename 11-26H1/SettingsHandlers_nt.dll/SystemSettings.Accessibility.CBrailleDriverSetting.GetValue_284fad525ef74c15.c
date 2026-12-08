@@ -23,7 +23,7 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleDriverSetting::GetValu
     _InterlockedIncrement((volatile signed __int32 *)*(&xmmword_1803A2550 + 1) + 2);
     v2 = *(&xmmword_1803A2550 + 1);
   }
-  v3 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)xmmword_1803A2550, a2);
+  v3 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)xmmword_1803A2550);
   String = SystemSettings::DataModel::PropValueHelper::CreateString(v3, v4);
   if ( v2 )
   {

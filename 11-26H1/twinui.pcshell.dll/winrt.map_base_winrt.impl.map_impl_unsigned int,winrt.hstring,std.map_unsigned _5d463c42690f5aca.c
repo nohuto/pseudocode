@@ -19,7 +19,7 @@ void __fastcall winrt::map_base<winrt::impl::map_impl<unsigned int,winrt::hstrin
         _DWORD *a2)
 {
   __int64 v3; // rdi
-  __int64 v4; // rax
+  __int64 *v4; // rax
   const struct winrt::impl::slim_source_location *v5; // rax
   _BYTE v6[24]; // [rsp+20h] [rbp-58h] BYREF
   void *v7; // [rsp+38h] [rbp-40h] BYREF
@@ -33,10 +33,10 @@ void __fastcall winrt::map_base<winrt::impl::map_impl<unsigned int,winrt::hstrin
   {
     v3 = 48LL;
   }
-  v4 = std::_Tree<std::_Tmap_traits<unsigned int,winrt::hstring,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,winrt::hstring>>,0>>::_Find<unsigned int>(
-         (__int64 *)v3,
-         a2);
-  if ( v4 == *(_QWORD *)v3 )
+  v4 = (__int64 *)std::_Tree<std::_Tmap_traits<unsigned int,winrt::hstring,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,winrt::hstring>>,0>>::_Find<unsigned int>(
+                    (__int64 *)v3,
+                    a2);
+  if ( v4 == *(__int64 **)v3 )
   {
     v5 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current((__int64)v6);
     winrt::hresult_out_of_bounds::hresult_out_of_bounds((winrt::hresult_out_of_bounds *)pExceptionObject, v5);

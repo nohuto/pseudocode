@@ -11,7 +11,7 @@ int __fastcall IopParseFile(
         struct _FILE_OBJECT *a1,
         POBJECT_TYPE *a2,
         struct _ACCESS_STATE *a3,
-        unsigned __int8 a4,
+        char a4,
         int a5,
         UNICODE_STRING *a6,
         const UNICODE_STRING *a7,

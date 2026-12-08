@@ -11,49 +11,44 @@
  *     xxxRedrawWindow
  */
 
-__int64 __fastcall DwmLockScreenUpdates(int a1, int a2, __int64 a3)
+__int64 __fastcall DwmLockScreenUpdates(__int64 a1, __int64 a2)
 {
-  HANDLE v4; // rbx
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
-  int v8; // ebx
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  int v12; // edx
-  int v13; // ecx
-  __int64 v14; // r8
-  int v15; // edx
-  int v16; // ecx
-  __int64 v17; // r8
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  int v22; // edx
-  int v23; // ecx
-  __int64 v24; // r8
-  struct tagWND *v25; // rbx
-  struct tagTHREADINFO *v26; // rax
-  __int64 v27; // rdx
+  int v2; // edi
+  HANDLE v3; // rbx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  int v6; // ebx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  struct tagWND *v17; // rbx
+  struct tagTHREADINFO *v18; // rax
+  __int64 v19; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v4 = *(HANDLE *)(W32GetUserSessionState(a1, a2, a3) + 64672);
-  if ( PsGetCurrentProcessId() == v4 )
+  v2 = a1;
+  v3 = *(HANDLE *)(W32GetUserSessionState(a1, a2) + 64672);
+  if ( PsGetCurrentProcessId() == v3 )
   {
-    v8 = *(_DWORD *)(W32GetUserSessionState(v6, v5, v7) + 71836);
-    *(_DWORD *)(W32GetUserSessionState(v10, v9, v11) + 71836) = a1;
-    if ( *(_QWORD *)(W32GetUserSessionState(v13, v12, v14) + 20312)
-      && v8
-      && !*(_DWORD *)(W32GetUserSessionState(v16, v15, v17) + 71836)
-      && !(unsigned int)IsCurrentDesktopComposed(v19, v18, v20, v21) )
+    v6 = *(_DWORD *)(W32GetUserSessionState(v5, v4) + 71836);
+    *(_DWORD *)(W32GetUserSessionState(v8, v7) + 71836) = v2;
+    if ( *(_QWORD *)(W32GetUserSessionState(v10, v9) + 20312)
+      && v6
+      && !*(_DWORD *)(W32GetUserSessionState(v12, v11) + 71836)
+      && !(unsigned int)IsCurrentDesktopComposed(v14, v13) )
     {
-      v25 = *(struct tagWND **)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v23, v22, v24) + 20312) + 8LL) + 24LL);
-      v26 = PtiCurrent();
-      Win32HM_LockIntoThread<1>((__int64)v26, (__int64)v25, (__int64 *)BugCheckParameter3);
-      xxxRedrawWindow(v25, 0LL, 0LL, 133LL);
-      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v27);
+      v17 = *(struct tagWND **)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v16, v15) + 20312) + 8LL) + 24LL);
+      v18 = PtiCurrent();
+      Win32HM_LockIntoThread<1>((__int64)v18, (__int64)v17, (__int64 *)BugCheckParameter3);
+      xxxRedrawWindow(v17, 0LL, 0LL, 133);
+      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v19);
     }
   }
   else

@@ -12,40 +12,42 @@
 
 char __fastcall CSnapComponentTelemetry::SnapRegionDetected_(__int64 a1, __int64 a2, int a3, int a4, __int64 a5)
 {
-  __int64 DistanceFromScreenEdge; // rbx
-  const struct _tlgProvider_t *v8; // rax
-  __int64 v9; // r10
-  int v11; // [rsp+50h] [rbp-28h] BYREF
-  int v12; // [rsp+54h] [rbp-24h] BYREF
-  __int64 v13; // [rsp+58h] [rbp-20h] BYREF
-  __int64 v14; // [rsp+60h] [rbp-18h] BYREF
-  __int64 v15; // [rsp+80h] [rbp+8h] BYREF
+  __int64 DistanceFromScreenEdge; // rax
+  int v8; // ebx
+  const struct _tlgProvider_t *v9; // rax
+  __int64 v10; // r10
+  int v12; // [rsp+50h] [rbp-28h] BYREF
+  int v13; // [rsp+54h] [rbp-24h] BYREF
+  __int64 v14; // [rsp+58h] [rbp-20h] BYREF
+  __int64 v15; // [rsp+60h] [rbp-18h] BYREF
+  __int64 v16; // [rsp+80h] [rbp+8h] BYREF
 
-  v15 = a1;
+  v16 = a1;
   DistanceFromScreenEdge = CSnapComponentTelemetry::GetDistanceFromScreenEdge(a2, a3, a5);
-  v13 = DistanceFromScreenEdge;
-  v8 = WindowManagementLogging::Provider();
-  if ( *(_DWORD *)v8 > 5u )
+  v8 = DistanceFromScreenEdge;
+  v14 = DistanceFromScreenEdge;
+  v9 = WindowManagementLogging::Provider();
+  if ( *(_DWORD *)v9 > 5u )
   {
-    LOBYTE(v8) = tlgKeywordOn((__int64)v8, 0x400000000000LL);
-    if ( (_BYTE)v8 )
+    LOBYTE(v9) = tlgKeywordOn((__int64)v9, 0x400000000000LL);
+    if ( (_BYTE)v9 )
     {
-      v11 = HIDWORD(v13);
-      LODWORD(v15) = a4;
-      v12 = DistanceFromScreenEdge;
-      LODWORD(v13) = CSnapComponentTelemetry::GetTelemetrySnapRegion(a3);
-      v14 = 0x2000000LL;
-      LOBYTE(v8) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-                     v9,
+      v12 = HIDWORD(v14);
+      LODWORD(v16) = a4;
+      v13 = v8;
+      LODWORD(v14) = CSnapComponentTelemetry::GetTelemetrySnapRegion(a3);
+      v15 = 0x2000000LL;
+      LOBYTE(v9) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+                     v10,
                      byte_180896466,
                      0LL,
                      0LL,
+                     (__int64)&v15,
                      (__int64)&v14,
                      (__int64)&v13,
                      (__int64)&v12,
-                     (__int64)&v11,
-                     (__int64)&v15);
+                     (__int64)&v16);
     }
   }
-  return (char)v8;
+  return (char)v9;
 }

@@ -9,14 +9,14 @@
  *     IsRemoteConnection
  */
 
-void InitKeyboard()
+void __fastcall InitKeyboard(__int64 a1, __int64 a2)
 {
-  __int64 v0; // rdx
-  __int64 v1; // rcx
+  __int64 v2; // rdx
+  __int64 v3; // rcx
 
-  if ( !IsRemoteConnection() )
+  if ( !IsRemoteConnection(a1, a2) )
   {
     GetBiosNumLockStatus();
-    ClearCachedHotkeyModifiers(v1, v0);
+    ClearCachedHotkeyModifiers(v3, v2);
   }
 }

@@ -147,7 +147,7 @@ LABEL_21:
         *(_QWORD *)v11 = v21;
         if ( v22 )
         {
-          MiWritePteShadow(v11, v21);
+          MiWritePteShadow(v11);
         }
         if ( v20 )
         {

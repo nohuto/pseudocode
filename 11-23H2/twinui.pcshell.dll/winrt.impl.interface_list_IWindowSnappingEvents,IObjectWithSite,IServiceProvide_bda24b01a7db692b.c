@@ -16,7 +16,7 @@ __int64 __fastcall winrt::impl::interface_list<IWindowSnappingEvents,IObjectWith
   __int64 v5; // r8
   _QWORD **v6; // r9
 
-  if ( winrt::operator==(*a2, winrt::impl::guid_v<IWindowSnappingEvents>, a1) )
+  if ( winrt::operator==(*a2, winrt::impl::guid_v<IWindowSnappingEvents>) )
   {
     return (v3 + 8) & -(__int64)(v3 != 0);
   }

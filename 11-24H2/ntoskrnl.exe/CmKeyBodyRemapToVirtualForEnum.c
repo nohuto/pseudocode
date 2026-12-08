@@ -61,75 +61,74 @@ __int64 __fastcall CmKeyBodyRemapToVirtualForEnum(__int64 *a1, char a2, int a3, 
   void (__fastcall *v24)(__int64, __int64); // rax
   __int64 v25; // rcx
   __int64 v26; // rax
-  __int64 v27; // r8
-  int v28; // edx
-  int v29; // r15d
-  _DWORD *v30; // rdi
-  __int64 v31; // r9
+  int v27; // edx
+  int v28; // r15d
+  _DWORD *v29; // rdi
+  __int64 v30; // r9
+  int v31; // eax
   int v32; // eax
-  int v33; // eax
-  __int64 v34; // rdx
-  bool v35; // al
-  char v36; // [rsp+48h] [rbp-C0h]
-  char v38; // [rsp+4Ah] [rbp-BEh]
-  PVOID v39; // [rsp+50h] [rbp-B8h] BYREF
+  __int64 v33; // rdx
+  bool v34; // al
+  char v35; // [rsp+48h] [rbp-C0h]
+  char v37; // [rsp+4Ah] [rbp-BEh]
+  PVOID v38; // [rsp+50h] [rbp-B8h] BYREF
   PVOID TokenInformation; // [rsp+58h] [rbp-B0h] BYREF
   _QWORD *Object; // [rsp+60h] [rbp-A8h] BYREF
   PVOID Object_8[2]; // [rsp+68h] [rbp-A0h]
-  __int64 v43; // [rsp+78h] [rbp-90h]
-  __int64 *v44; // [rsp+80h] [rbp-88h]
-  _QWORD *v45; // [rsp+88h] [rbp-80h]
+  __int64 v42; // [rsp+78h] [rbp-90h]
+  __int64 *v43; // [rsp+80h] [rbp-88h]
+  _QWORD *v44; // [rsp+88h] [rbp-80h]
   UNICODE_STRING DestinationString; // [rsp+90h] [rbp-78h] BYREF
-  struct _KTHREAD *v47; // [rsp+A0h] [rbp-68h]
-  _DWORD v48[2]; // [rsp+A8h] [rbp-60h] BYREF
-  __int64 v49; // [rsp+B0h] [rbp-58h]
+  struct _KTHREAD *v46; // [rsp+A0h] [rbp-68h]
+  _DWORD v47[2]; // [rsp+A8h] [rbp-60h] BYREF
+  __int64 v48; // [rsp+B0h] [rbp-58h]
   UNICODE_STRING *p_DestinationString; // [rsp+B8h] [rbp-50h]
-  int v51; // [rsp+C0h] [rbp-48h]
-  int v52; // [rsp+C4h] [rbp-44h]
-  __int128 v53; // [rsp+C8h] [rbp-40h]
-  __int128 v54; // [rsp+D8h] [rbp-30h]
-  __int128 v55; // [rsp+E8h] [rbp-20h]
-  _DWORD v56[4]; // [rsp+F8h] [rbp-10h] BYREF
-  int v57; // [rsp+108h] [rbp+0h]
-  __int64 v58; // [rsp+140h] [rbp+38h]
+  int v50; // [rsp+C0h] [rbp-48h]
+  int v51; // [rsp+C4h] [rbp-44h]
+  __int128 v52; // [rsp+C8h] [rbp-40h]
+  __int128 v53; // [rsp+D8h] [rbp-30h]
+  __int128 v54; // [rsp+E8h] [rbp-20h]
+  _DWORD v55[4]; // [rsp+F8h] [rbp-10h] BYREF
+  int v56; // [rsp+108h] [rbp+0h]
+  __int64 v57; // [rsp+140h] [rbp+38h]
   ULONG_PTR BugCheckParameter2; // [rsp+150h] [rbp+48h]
-  int v60; // [rsp+158h] [rbp+50h]
-  _QWORD v61[30]; // [rsp+188h] [rbp+80h] BYREF
-  __int128 v62; // [rsp+278h] [rbp+170h]
-  __int128 v63; // [rsp+288h] [rbp+180h]
-  __int128 v64; // [rsp+298h] [rbp+190h]
-  __int128 v65; // [rsp+2A8h] [rbp+1A0h]
-  __int128 v66; // [rsp+2B8h] [rbp+1B0h]
+  int v59; // [rsp+158h] [rbp+50h]
+  _QWORD v60[30]; // [rsp+188h] [rbp+80h] BYREF
+  __int128 v61; // [rsp+278h] [rbp+170h]
+  __int128 v62; // [rsp+288h] [rbp+180h]
+  __int128 v63; // [rsp+298h] [rbp+190h]
+  __int128 v64; // [rsp+2A8h] [rbp+1A0h]
+  __int128 v65; // [rsp+2B8h] [rbp+1B0h]
   _KAPC_STATE ApcState; // [rsp+2C8h] [rbp+1C0h] BYREF
-  _QWORD v68[20]; // [rsp+2F8h] [rbp+1F0h] BYREF
-  _QWORD v69[28]; // [rsp+398h] [rbp+290h] BYREF
+  _QWORD v67[20]; // [rsp+2F8h] [rbp+1F0h] BYREF
+  _QWORD v68[28]; // [rsp+398h] [rbp+290h] BYREF
 
   HIDWORD(TokenInformation) = a3;
-  v44 = a1;
+  v43 = a1;
   DestinationString = 0LL;
-  v45 = a4;
+  v44 = a4;
+  memset_0(v67, 0, sizeof(v67));
   memset_0(v68, 0, sizeof(v68));
-  memset_0(v69, 0, sizeof(v69));
   v6 = 0;
-  v38 = 0;
-  v48[1] = 0;
-  v52 = 0;
+  v37 = 0;
+  v47[1] = 0;
+  v51 = 0;
   RtlInitUnicodeString(&DestinationString, 0LL);
   v7 = *a1;
-  v39 = 0LL;
+  v38 = 0LL;
   memset(&ApcState, 0, sizeof(ApcState));
-  memset_0(v56, 0, 0x1D0uLL);
-  v60 = -1;
+  memset_0(v55, 0, 0x1D0uLL);
+  v59 = -1;
   *a4 = 0LL;
-  v61[1] = v61;
+  v60[1] = v60;
   v8 = 0;
+  v61 = 0LL;
+  v35 = 0;
+  v60[0] = v60;
   v62 = 0LL;
-  v36 = 0;
-  v61[0] = v61;
   v63 = 0LL;
   v64 = 0LL;
   v65 = 0LL;
-  v66 = 0LL;
   v9 = *(_QWORD *)(v7 + 8);
   *(_OWORD *)Object_8 = 0LL;
   if ( *(_WORD *)(v9 + 66) || (*(_DWORD *)(v7 + 48) & 0x10) != 0 || !CmpVEEnabled )
@@ -139,7 +138,7 @@ __int64 __fastcall CmKeyBodyRemapToVirtualForEnum(__int64 *a1, char a2, int a3, 
   v10 = *(_DWORD *)(v9 + 184);
   if ( (v10 & 0x2000000) == 0 && CmpIsKcbInsideVirtualizedHive(v9) )
   {
-    v36 = 1;
+    v35 = 1;
     goto LABEL_7;
   }
   if ( (v10 & 0x1000000) == 0 )
@@ -152,11 +151,11 @@ LABEL_72:
 LABEL_7:
   CurrentThread = KeGetCurrentThread();
   Process = (__int64)CurrentThread->ApcState.Process;
-  v43 = *(_QWORD *)(Process + 464);
+  v42 = *(_QWORD *)(Process + 464);
   if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 8) != 0 )
   {
-    v47 = KeGetCurrentThread();
-    PspLockThreadSecurityShared((__int64)CurrentThread, (__int64)v47);
+    v46 = KeGetCurrentThread();
+    PspLockThreadSecurityShared((__int64)CurrentThread, (__int64)v46);
     if ( (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 8) != 0 )
     {
       v13 = (_QWORD *)(*(_QWORD *)((char *)&CurrentThread[1].116 + 4) & 0xFFFFFFFFFFFFFFF8uLL);
@@ -167,7 +166,7 @@ LABEL_7:
     {
       v13 = 0LL;
     }
-    PspUnlockThreadSecurityShared((__int64)CurrentThread, (__int64)v47);
+    PspUnlockThreadSecurityShared((__int64)CurrentThread, (__int64)v46);
   }
   else
   {
@@ -197,16 +196,16 @@ LABEL_7:
       }
     }
   }
+  v53 = 0LL;
   v54 = 0LL;
-  v55 = 0LL;
   if ( !CmpVEEnabled )
   {
     goto LABEL_18;
   }
-  v15 = v57;
-  if ( (v57 & 1) != 0 )
+  v15 = v56;
+  if ( (v56 & 1) != 0 )
   {
-    if ( (v57 & 2) != 0 )
+    if ( (v56 & 2) != 0 )
     {
       goto LABEL_18;
     }
@@ -225,28 +224,28 @@ LABEL_19:
     if ( v13 )
     {
 LABEL_16:
-      v57 = v15 | 3;
+      v56 = v15 | 3;
       goto LABEL_18;
     }
     SeQueryInformationToken(Object_8[1], TokenVirtualizationEnabled, &TokenInformation);
     if ( !(_DWORD)TokenInformation )
     {
-      v15 = v57;
+      v15 = v56;
       goto LABEL_16;
     }
-    v57 |= 5u;
+    v56 |= 5u;
   }
-  if ( v36 && (*(_DWORD *)(v9 + 184) & 0x800000) == 0 )
+  if ( v35 && (*(_DWORD *)(v9 + 184) & 0x800000) == 0 )
   {
     goto LABEL_18;
   }
   CmpAttachToRegistryProcess(&ApcState);
-  v38 = 1;
+  v37 = 1;
   CmpLockRegistry();
   CmpLockKcbShared(v9);
-  if ( !v36 )
+  if ( !v35 )
   {
-    if ( (int)CmVirtualKCBToRealPath(v9, &DestinationString, v27) >= 0 )
+    if ( (int)CmVirtualKCBToRealPath(v9, &DestinationString) >= 0 )
     {
       goto LABEL_59;
     }
@@ -262,9 +261,9 @@ LABEL_70:
     CmpUnlockRegistry();
     goto LABEL_20;
   }
-  v35 = CmpReparseToVirtualPath(v9, v34, (__int64)&Object, &DestinationString);
+  v34 = CmpReparseToVirtualPath(v9, v33, (__int64)&Object, &DestinationString);
   v13 = Object;
-  if ( !v35 )
+  if ( !v34 )
   {
 LABEL_93:
     v16 = 0;
@@ -273,22 +272,22 @@ LABEL_93:
 LABEL_59:
   CmpUnlockKcb(v9);
   CmpUnlockRegistry();
-  v28 = 8;
-  v29 = HIDWORD(TokenInformation);
-  v56[0] = 8;
+  v27 = 8;
+  v28 = HIDWORD(TokenInformation);
+  v55[0] = 8;
   if ( !HIDWORD(TokenInformation) )
   {
-    v28 = 4104;
+    v27 = 4104;
   }
-  v58 = *(_QWORD *)(*v44 + 56);
-  v30 = (_DWORD *)CmKeyObjectType + 19;
-  v56[0] = v28;
+  v57 = *(_QWORD *)(*v43 + 56);
+  v29 = (_DWORD *)CmKeyObjectType + 19;
+  v55[0] = v27;
   if ( v13 )
   {
     PsReferenceSiloContext(v13);
   }
   PsReferenceSiloContext(Object_8[1]);
-  v16 = SepCreateAccessStateFromSubjectContext(&Object, v68, v69, v29, v30);
+  v16 = SepCreateAccessStateFromSubjectContext(&Object, v67, v68, v28, v29);
   if ( v16 < 0 )
   {
     if ( v13 )
@@ -298,38 +297,38 @@ LABEL_59:
     ObfDereferenceObject(Object_8[1]);
     goto LABEL_19;
   }
-  v32 = 1600;
-  v48[0] = 48;
-  v49 = 0LL;
+  v31 = 1600;
+  v47[0] = 48;
+  v48 = 0LL;
   v17 = 1;
-  v53 = 0LL;
+  v52 = 0LL;
   if ( a2 != 1 )
   {
-    v32 = 576;
+    v31 = 576;
   }
-  v51 = v32;
+  v50 = v31;
   p_DestinationString = &DestinationString;
-  v33 = CmObReferenceObjectByName((__int64)v48, (__int64)v68, SHIDWORD(TokenInformation), v31, 0, (__int64)v56, &v39);
-  v16 = v33;
-  if ( v33 >= 0 )
+  v32 = CmObReferenceObjectByName((__int64)v47, (__int64)v67, SHIDWORD(TokenInformation), v30, 0, (__int64)v55, &v38);
+  v16 = v32;
+  if ( v32 >= 0 )
   {
     CmpLockRegistry();
-    if ( !*(_WORD *)(*((_QWORD *)v39 + 1) + 66LL) )
+    if ( !*(_WORD *)(*((_QWORD *)v38 + 1) + 66LL) )
     {
       CmpUnlockRegistry();
-      if ( v36 )
+      if ( v35 )
       {
-        *v45 = v39;
+        *v44 = v38;
       }
       else
       {
-        *v44 = (__int64)v39;
-        *v45 = v7;
+        *v43 = (__int64)v38;
+        *v44 = v7;
       }
-      v39 = 0LL;
+      v38 = 0LL;
       v16 = 0;
 LABEL_98:
-      SeDeleteAccessState((__int64)v68);
+      SeDeleteAccessState((__int64)v67);
       goto LABEL_23;
     }
     if ( v8 )
@@ -340,20 +339,20 @@ LABEL_98:
   }
   if ( !v8 )
   {
-    v6 = v33;
+    v6 = v32;
   }
   v16 = v6;
 LABEL_20:
-  if ( v39 )
+  if ( v38 )
   {
-    ObfDereferenceObject(v39);
+    ObfDereferenceObject(v38);
   }
   if ( v17 )
   {
     goto LABEL_98;
   }
 LABEL_23:
-  if ( v38 )
+  if ( v37 )
   {
     CmpDetachFromRegistryProcess((__int64)&ApcState);
   }
@@ -414,15 +413,15 @@ LABEL_33:
     CmpDereferenceKeyControlBlock(BugCheckParameter2);
     CmpUnlockRegistry();
   }
-  v21 = (_QWORD *)v61[0];
-  v22 = *(_QWORD *)v61[0];
-  if ( *(_QWORD **)(v61[0] + 8LL) != v61 || *(_QWORD *)(v22 + 8) != v61[0] )
+  v21 = (_QWORD *)v60[0];
+  v22 = *(_QWORD *)v60[0];
+  if ( *(_QWORD **)(v60[0] + 8LL) != v60 || *(_QWORD *)(v22 + 8) != v60[0] )
   {
     goto LABEL_53;
   }
-  v61[0] = *(_QWORD *)v61[0];
-  *(_QWORD *)(v22 + 8) = v61;
-  if ( v21 != v61 )
+  v60[0] = *(_QWORD *)v60[0];
+  *(_QWORD *)(v22 + 8) = v60;
+  if ( v21 != v60 )
   {
     while ( 1 )
     {
@@ -440,15 +439,15 @@ LABEL_33:
         }
       }
       CmpFreeTransientPoolWithTag(v21, 0x50454D43u);
-      v21 = (_QWORD *)v61[0];
-      v26 = *(_QWORD *)v61[0];
-      if ( *(_QWORD **)(v61[0] + 8LL) != v61 || *(_QWORD *)(v26 + 8) != v61[0] )
+      v21 = (_QWORD *)v60[0];
+      v26 = *(_QWORD *)v60[0];
+      if ( *(_QWORD **)(v60[0] + 8LL) != v60 || *(_QWORD *)(v26 + 8) != v60[0] )
       {
         break;
       }
-      v61[0] = *(_QWORD *)v61[0];
-      *(_QWORD *)(v26 + 8) = v61;
-      if ( v21 == v61 )
+      v60[0] = *(_QWORD *)v60[0];
+      *(_QWORD *)(v26 + 8) = v60;
+      if ( v21 == v60 )
       {
         return (unsigned int)v16;
       }

@@ -86,7 +86,7 @@ _QWORD *__fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Br
       v16 = L"SystemSettings_Accessibility_Braille_TableType_ComputerBraille";
     }
     std::wstring::assign(v7, v16, v15);
-    v17 = anonymous_namespace_::SetStringKey((__int64)L"Software\\Microsoft\\Narrator\\NoRoam", a1[8], (__int64)a1);
+    v17 = anonymous_namespace_::SetStringKey((__int64)L"Software\\Microsoft\\Narrator\\NoRoam", a1[8], a1);
     if ( v17 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
@@ -95,7 +95,7 @@ _QWORD *__fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Br
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
         (const char *)(unsigned int)v17);
     }
-    v18 = anonymous_namespace_::SetStringKey((__int64)L"Software\\Microsoft\\Narrator\\NoRoam", a1[10], (__int64)v7);
+    v18 = anonymous_namespace_::SetStringKey((__int64)L"Software\\Microsoft\\Narrator\\NoRoam", a1[10], v7);
     if ( v18 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(

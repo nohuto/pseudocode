@@ -32,11 +32,7 @@ void __fastcall KeInvalidateRangeAllCachesNoIpi(__int64 a1, unsigned int a2)
     v4 = (char *)(a1 & ~(CFlushSize - 1));
     if ( _bittest64(&KeFeatureBits, 0x23u) )
     {
-      KiFlushCacheLines(
-        (__int64)v4,
-        (~(CFlushSize - 1) & (CFlushSize + v2 - 1)) - (_QWORD)v4,
-        CFlushSize,
-        ~(CFlushSize - 1));
+      KiFlushCacheLines((__int64)v4, (~(CFlushSize - 1) & (CFlushSize + v2 - 1)) - (_QWORD)v4, CFlushSize);
     }
     else
     {

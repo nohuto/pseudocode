@@ -25,17 +25,14 @@ unsigned __int64 __fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int6
   _QWORD *v10; // rdx
   bool v11; // r8
   _QWORD *v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
   unsigned __int64 OldIrql; // rbx
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  bool v19; // zf
+  bool v16; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-58h] BYREF
   _UNKNOWN *retaddr; // [rsp+88h] [rbp+0h]
   ULONG BackTraceHash; // [rsp+90h] [rbp+8h] BYREF
-  __int64 v23; // [rsp+A8h] [rbp+20h] BYREF
+  __int64 v20; // [rsp+A8h] [rbp+20h] BYREF
 
   v3 = *(PEPROCESS *)(BugCheckParameter3 + 16);
   result = 0LL;
@@ -57,9 +54,9 @@ unsigned __int64 __fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int6
           *(_DWORD *)(result + 48) = *(_DWORD *)(BugCheckParameter3 + 44);
           *(_DWORD *)(result + 52) = *(_DWORD *)(BugCheckParameter3 + 40);
           *(_QWORD *)(result + 64) = *(_QWORD *)(BugCheckParameter3 + 48);
-          v23 = 0LL;
-          MetroHash64::Hash((const unsigned __int8 *)(BugCheckParameter3 + 48), 8 * a2, (unsigned __int8 *const)&v23);
-          *(_DWORD *)(v9 + 60) = v23;
+          v20 = 0LL;
+          MetroHash64::Hash((const unsigned __int8 *)(BugCheckParameter3 + 48), 8 * a2, (unsigned __int8 *const)&v20);
+          *(_DWORD *)(v9 + 60) = v20;
           BackTraceHash = 0;
           memset((void *)(v9 + 72), 0, 0x40uLL);
           if ( !RtlCaptureStackBackTrace(0, 8u, (PVOID *)(v9 + 72), &BackTraceHash) )
@@ -102,7 +99,7 @@ unsigned __int64 __fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int6
           }
           RtlAvlInsertNodeEx((unsigned __int64 *)v8, (unsigned __int64)v10, v11, v9);
           *(_QWORD *)(v8 + 16) += a2;
-          result = (unsigned __int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v13, v14, v15);
+          result = (unsigned __int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
           OldIrql = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -115,9 +112,9 @@ unsigned __int64 __fastcall MiAddMdlTracker(ULONG_PTR BugCheckParameter3, __int6
               CurrentPrcb = KeGetCurrentPrcb();
               SchedulerAssist = CurrentPrcb->SchedulerAssist;
               result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-              v19 = ((unsigned int)result & SchedulerAssist[5]) == 0;
+              v16 = ((unsigned int)result & SchedulerAssist[5]) == 0;
               SchedulerAssist[5] &= result;
-              if ( v19 )
+              if ( v16 )
               {
                 result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
               }

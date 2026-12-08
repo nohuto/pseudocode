@@ -14,8 +14,8 @@
 
 void __fastcall RaidAdapterSetDevicePowerCompletionRoutine(
         __int64 DeviceObject,
-        __int64 MinorFunction,
-        __int64 PowerState,
+        UCHAR MinorFunction,
+        POWER_STATE PowerState,
         _BYTE *Context,
         PIO_STATUS_BLOCK IoStatus)
 {
@@ -55,7 +55,7 @@ void __fastcall RaidAdapterSetDevicePowerCompletionRoutine(
   unsigned int v39; // [rsp+68h] [rbp-60h]
   GUID Guid; // [rsp+70h] [rbp-58h] BYREF
 
-  RaidAdapter = GetRaidAdapter(DeviceObject, MinorFunction, PowerState);
+  RaidAdapter = GetRaidAdapter(DeviceObject);
   v7 = RaidAdapter;
   if ( v8 == 1 )
   {

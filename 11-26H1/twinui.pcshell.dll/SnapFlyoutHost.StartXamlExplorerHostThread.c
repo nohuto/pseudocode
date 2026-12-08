@@ -21,22 +21,19 @@ __int64 __fastcall SnapFlyoutHost::StartXamlExplorerHostThread(__int64 a1, __int
   volatile signed __int32 **v3; // rbx
   _DWORD *v5; // rsi
   const char *v6; // r9
-  __int64 v7; // r8
-  BOOL v8; // eax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  const char *v11; // r9
-  int v13; // [rsp+30h] [rbp-38h] BYREF
-  __int128 v14; // [rsp+38h] [rbp-30h]
+  BOOL v7; // eax
+  const char *v8; // r9
+  int v10; // [rsp+30h] [rbp-38h] BYREF
+  __int128 v11; // [rsp+38h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  volatile signed __int32 *v16; // [rsp+70h] [rbp+8h] BYREF
-  volatile signed __int32 **v17; // [rsp+78h] [rbp+10h]
+  volatile signed __int32 *v13; // [rsp+70h] [rbp+8h] BYREF
+  volatile signed __int32 **v14; // [rsp+78h] [rbp+10h]
   void *pData; // [rsp+80h] [rbp+18h] BYREF
   HANDLE pHandle; // [rsp+88h] [rbp+20h] BYREF
 
   pData = a3;
-  v17 = (volatile signed __int32 **)a2;
-  v16 = (volatile signed __int32 *)a1;
+  v14 = (volatile signed __int32 **)a2;
+  v13 = (volatile signed __int32 *)a1;
   v3 = (volatile signed __int32 **)a2;
   v5 = (_DWORD *)(a1 + 168);
   SnapFlyoutTelemetry::SnapFlyout_StartXamlExplorerHostThread<enum SnapFlyoutHost::ThreadState &>((int *)(a1 + 168));
@@ -55,10 +52,10 @@ __int64 __fastcall SnapFlyoutHost::StartXamlExplorerHostThread(__int64 a1, __int
            + 281) = 1;
   tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>((volatile signed __int32 **)&pData);
   pHandle = 0LL;
-  winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_strong(a1, (__int64 *)&pData, v7);
-  v13 = 0;
-  v14 = 0LL;
-  v8 = SHCreateThreadWithHandle(
+  winrt::implements<SnapFlyoutHost,winrt::Windows::Foundation::IInspectable>::get_strong(a1, (__int64 *)&pData);
+  v10 = 0;
+  v11 = 0LL;
+  v7 = SHCreateThreadWithHandle(
          lambda_bfb9c683e4ebe68c910af62690c76974_::_lambda_invoker_cdecl_,
          pData,
          0xC000u,
@@ -66,15 +63,12 @@ __int64 __fastcall SnapFlyoutHost::StartXamlExplorerHostThread(__int64 a1, __int
          &pHandle);
   try
   {
-    winrt::check_bool<int>(v8, (winrt *)&v13);
+    winrt::check_bool<int>(v7, (winrt *)&v10);
     pData = 0LL;
     wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::reset(
       (void **)(a1 + 88),
       pHandle);
-    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-      (_QWORD **)&pData,
-      v9,
-      v10);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)&pData);
   }
   catch ( ... )
   {
@@ -82,15 +76,15 @@ __int64 __fastcall SnapFlyoutHost::StartXamlExplorerHostThread(__int64 a1, __int
       retaddr,
       (void *)0x253,
       (unsigned int)"pcshell\\twinui\\snapcomponent\\lib\\snapflyouthost.cpp",
-      v11);
-    *((_DWORD *)v16 + 42) = 0;
+      v8);
+    *((_DWORD *)v13 + 42) = 0;
     *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::operator->(
-                  v17,
-                  (__int64 *)&v16)
+                  v14,
+                  (__int64 *)&v13)
              + 278) = 1;
-    tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(&v16);
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)v17);
-    v3 = v17;
+    tip2::test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>::~test_data_control<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>(&v13);
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)v14);
+    v3 = v14;
   }
   return wil::com_ptr_t<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>,wil::err_returncode_policy>(v3);
 }

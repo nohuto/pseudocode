@@ -41,7 +41,7 @@ __int64 __fastcall ClientGetMessageMPH(_OWORD *a1, __int64 a2, int a3, int a4, i
   v22 = a4;
   v23 = a5;
   v24 = a6;
-  v7 = GET_USERCRIT_DISPOSITION(a1, a2);
+  v7 = GET_USERCRIT_DISPOSITION();
   v8 = 1;
   if ( v7 )
   {

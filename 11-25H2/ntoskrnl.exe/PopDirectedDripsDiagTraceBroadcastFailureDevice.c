@@ -18,7 +18,7 @@ __int64 __fastcall PopDirectedDripsDiagTraceBroadcastFailureDevice(__int64 a1)
   __int64 v5; // rdi
   PVOID *i; // rbx
 
-  v2 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
   v3 = _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL);
   v4 = v2;
   if ( v3 )

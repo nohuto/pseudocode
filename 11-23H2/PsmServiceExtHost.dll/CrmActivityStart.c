@@ -47,52 +47,50 @@ __int64 __fastcall CrmActivityStart(__int64 a1, __int64 a2, unsigned int a3, int
   HANDLE CurrentProcess; // rax
   int StateNameForIpc; // edi
   PVOID Heap; // rax
-  __int64 v29; // rdx
-  int *v30; // r13
-  __int64 v31; // rdi
-  int v32; // eax
-  __int64 v33; // r8
-  __int64 v34; // r9
-  __int64 v35; // r14
-  unsigned int *v36; // rsi
-  __int128 v37; // xmm0
-  _RTL_SRWLOCK *v38; // r15
+  int *v29; // r13
+  __int64 v30; // rdi
+  int v31; // eax
+  __int64 v32; // r8
+  __int64 v33; // r9
+  __int64 v34; // r14
+  unsigned int *v35; // rsi
+  __int128 v36; // xmm0
+  _RTL_SRWLOCK *v37; // r15
   _RTL_SRWLOCK *Ptr; // r12
-  unsigned int **v40; // rcx
-  unsigned __int64 v42; // r9
-  unsigned int v43; // r8d
-  unsigned int v44; // eax
-  _RTL_SRWLOCK *v45; // rax
-  _RTL_SRWLOCK *v46; // rsi
-  __int64 v47; // r8
-  unsigned int v49; // [rsp+30h] [rbp-D0h] BYREF
+  unsigned int **v39; // rcx
+  unsigned __int64 v41; // r9
+  unsigned int v42; // r8d
+  unsigned int v43; // eax
+  _RTL_SRWLOCK *v44; // rax
+  _RTL_SRWLOCK *v45; // rsi
+  unsigned int v47; // [rsp+30h] [rbp-D0h] BYREF
   ULONG ReturnLength; // [rsp+34h] [rbp-CCh] BYREF
-  _RTL_SRWLOCK *v51; // [rsp+38h] [rbp-C8h] BYREF
+  _RTL_SRWLOCK *v49; // [rsp+38h] [rbp-C8h] BYREF
   _DWORD Buffer[8]; // [rsp+40h] [rbp-C0h] BYREF
   PSID TokenInformation[12]; // [rsp+60h] [rbp-A0h] BYREF
   HANDLE Key[2]; // [rsp+C0h] [rbp-40h] BYREF
-  unsigned __int64 v55; // [rsp+D0h] [rbp-30h] BYREF
-  int v56; // [rsp+D8h] [rbp-28h]
+  unsigned __int64 v53; // [rsp+D0h] [rbp-30h] BYREF
+  int v54; // [rsp+D8h] [rbp-28h]
   _EVENT_DATA_DESCRIPTOR Source2[2]; // [rsp+E0h] [rbp-20h] BYREF
-  __int128 v58; // [rsp+100h] [rbp+0h]
-  __int128 v59; // [rsp+110h] [rbp+10h]
-  int v60; // [rsp+120h] [rbp+20h]
+  __int128 v56; // [rsp+100h] [rbp+0h]
+  __int128 v57; // [rsp+110h] [rbp+10h]
+  int v58; // [rsp+120h] [rbp+20h]
   _BYTE DestinationSid[80]; // [rsp+130h] [rbp+30h] BYREF
-  _EVENT_DATA_DESCRIPTOR v62; // [rsp+180h] [rbp+80h] BYREF
-  UUID *v63; // [rsp+1A0h] [rbp+A0h]
-  __int64 v64; // [rsp+1A8h] [rbp+A8h]
-  unsigned __int64 *v65; // [rsp+1B0h] [rbp+B0h]
-  __int64 v66; // [rsp+1B8h] [rbp+B8h]
+  _EVENT_DATA_DESCRIPTOR v60; // [rsp+180h] [rbp+80h] BYREF
+  UUID *v61; // [rsp+1A0h] [rbp+A0h]
+  __int64 v62; // [rsp+1A8h] [rbp+A8h]
+  unsigned __int64 *v63; // [rsp+1B0h] [rbp+B0h]
+  __int64 v64; // [rsp+1B8h] [rbp+B8h]
   ULONG *p_ReturnLength; // [rsp+1C0h] [rbp+C0h]
-  __int64 v68; // [rsp+1C8h] [rbp+C8h]
-  _RTL_SRWLOCK **v69; // [rsp+1D0h] [rbp+D0h]
-  __int64 v70; // [rsp+1D8h] [rbp+D8h]
-  unsigned int *v71; // [rsp+1E0h] [rbp+E0h]
-  __int64 v72; // [rsp+1E8h] [rbp+E8h]
-  _BYTE v73[672]; // [rsp+1F0h] [rbp+F0h] BYREF
+  __int64 v66; // [rsp+1C8h] [rbp+C8h]
+  _RTL_SRWLOCK **v67; // [rsp+1D0h] [rbp+D0h]
+  __int64 v68; // [rsp+1D8h] [rbp+D8h]
+  unsigned int *v69; // [rsp+1E0h] [rbp+E0h]
+  __int64 v70; // [rsp+1E8h] [rbp+E8h]
+  _BYTE v71[672]; // [rsp+1F0h] [rbp+F0h] BYREF
 
   v5 = *(_DWORD *)(a2 + 24);
-  v51 = (_RTL_SRWLOCK *)a2;
+  v49 = (_RTL_SRWLOCK *)a2;
   v8 = (_RTL_SRWLOCK *)a2;
   Key[0] = (HANDLE)__PAIR64__(a3, v5);
   v10 = (unsigned __int64 *)bsearch(Key, &CrmActivityToPolicyTable, 0x4CuLL, 0xCuLL, CrmActivityPolicyTableCompare);
@@ -102,9 +100,9 @@ __int64 __fastcall CrmActivityStart(__int64 a1, __int64 a2, unsigned int a3, int
   }
   if ( v5 - 9 <= 0x79 && a3 - 301 <= 0x79 )
   {
-    v55 = __PAIR64__(a3, v5);
-    v10 = &v55;
-    v56 = 17;
+    v53 = __PAIR64__(a3, v5);
+    v10 = &v53;
+    v54 = 17;
 LABEL_5:
     v11 = *((_DWORD *)v10 + 2);
     goto LABEL_6;
@@ -115,8 +113,8 @@ LABEL_6:
   *(_DWORD *)(a1 + 64) = a3;
   if ( a4 )
   {
-    v14 = CrmPolicyComparisonPairsGet(a4, (__int64)v73);
-    v49 = v14;
+    v14 = CrmPolicyComparisonPairsGet(a4, (__int64)v71);
+    v47 = v14;
   }
   else
   {
@@ -124,8 +122,8 @@ LABEL_6:
     v13 = 5LL;
     v14 = *((_DWORD *)v12 + 1);
     v15 = (__int128 *)(v12 + 8);
-    v49 = v14;
-    v16 = (__int128 *)v73;
+    v47 = v14;
+    v16 = (__int128 *)v71;
     do
     {
       v16 += 8;
@@ -155,9 +153,9 @@ LABEL_6:
   }
   *(_QWORD *)(a1 + 56) = _InterlockedIncrement64(&qword_1800DC1A8);
   memset(Source2, 0, sizeof(Source2));
-  v60 = 0;
-  v58 = 0LL;
-  v59 = 0LL;
+  v58 = 0;
+  v56 = 0LL;
+  v57 = 0LL;
   if ( RtlCompareMemory(Source1, Source2, 0x44uLL) == 68 )
   {
     if ( a3 == 17 )
@@ -212,55 +210,55 @@ LABEL_6:
     LODWORD(Key[0]) = 0;
     if ( v14 )
     {
-      v55 = 0LL;
-      v30 = (int *)v73;
+      v53 = 0LL;
+      v29 = (int *)v71;
       while ( 1 )
       {
-        v31 = *v30;
-        v32 = CrmStateMonitorTrackedStateNotificationMethod(*v30, v29, (__int64)CrmActivityListenerCallback);
-        if ( v32 > *(_DWORD *)(a1 + 120) )
+        v30 = *v29;
+        v31 = CrmStateMonitorTrackedStateNotificationMethod(*v29);
+        if ( v31 > *(_DWORD *)(a1 + 120) )
         {
-          *(_DWORD *)(a1 + 120) = v32;
+          *(_DWORD *)(a1 + 120) = v31;
         }
-        v35 = v34 + *(_QWORD *)(a1 + 112);
-        *(_QWORD *)(v35 + 16) = 0LL;
-        v36 = (unsigned int *)(v35 + 8);
-        *(_QWORD *)(v35 + 48) = 0LL;
-        v37 = *(_OWORD *)v30;
-        *(_QWORD *)(v35 + 24) = a1;
-        *(_OWORD *)(v35 + 32) = v37;
-        *(_QWORD *)(v35 + 16) = v35 + 8;
-        *(_QWORD *)(v35 + 8) = v35 + 8;
-        *(_QWORD *)v35 = v33;
+        v34 = v33 + *(_QWORD *)(a1 + 112);
+        *(_QWORD *)(v34 + 16) = 0LL;
+        v35 = (unsigned int *)(v34 + 8);
+        *(_QWORD *)(v34 + 48) = 0LL;
+        v36 = *(_OWORD *)v29;
+        *(_QWORD *)(v34 + 24) = a1;
+        *(_OWORD *)(v34 + 32) = v36;
+        *(_QWORD *)(v34 + 16) = v34 + 8;
+        *(_QWORD *)(v34 + 8) = v34 + 8;
+        *(_QWORD *)v34 = v32;
         RtlAcquireSRWLockShared(&CrmGlobals);
-        v38 = &CrmGlobals + v31;
-        Ptr = (_RTL_SRWLOCK *)v38[2].Ptr;
+        v37 = &CrmGlobals + v30;
+        Ptr = (_RTL_SRWLOCK *)v37[2].Ptr;
         if ( Ptr )
         {
           RtlAcquireSRWLockExclusive(Ptr + 1);
           LODWORD(Ptr[2].Ptr) = GetCurrentThreadId();
-          v40 = (unsigned int **)Ptr[4].Ptr;
-          if ( *v40 != (unsigned int *)&Ptr[3] )
+          v39 = (unsigned int **)Ptr[4].Ptr;
+          if ( *v39 != (unsigned int *)&Ptr[3] )
           {
             __fastfail(3u);
           }
-          *(_QWORD *)(v35 + 16) = v40;
-          *(_QWORD *)v36 = Ptr + 3;
-          *v40 = v36;
-          Ptr[4].Ptr = v36;
+          *(_QWORD *)(v34 + 16) = v39;
+          *(_QWORD *)v35 = Ptr + 3;
+          *v39 = v35;
+          Ptr[4].Ptr = v35;
           RtlReleaseSRWLockShared(&CrmGlobals);
-          (*(void (__fastcall **)(__int64, _QWORD, PVOID))v35)(v35, LODWORD(Ptr->Ptr), Ptr[5].Ptr);
+          (*(void (__fastcall **)(__int64, _QWORD, PVOID))v34)(v34, LODWORD(Ptr->Ptr), Ptr[5].Ptr);
           LODWORD(Ptr[2].Ptr) = 0;
           RtlReleaseSRWLockExclusive(Ptr + 1);
           if ( (unsigned int)dword_1800DB250 > 5
             && (qword_1800DB260 & 8) != 0
             && (qword_1800DB268 & 8) == qword_1800DB268 )
           {
-            *((_QWORD *)&v58 + 1) = 16LL;
-            *(_QWORD *)&v58 = &Uuid;
+            *((_QWORD *)&v56 + 1) = 16LL;
+            *(_QWORD *)&v56 = &Uuid;
             ReturnLength = (ULONG)Ptr->Ptr;
-            *((_QWORD *)&v59 + 1) = 4LL;
-            *(_QWORD *)&v59 = &ReturnLength;
+            *((_QWORD *)&v57 + 1) = 4LL;
+            *(_QWORD *)&v57 = &ReturnLength;
             tlgWriteTransfer_EventWriteTransfer(
               (__int64)&dword_1800DB250,
               (unsigned __int8 *)dword_1800BF070,
@@ -273,44 +271,44 @@ LABEL_6:
         else
         {
           RtlReleaseSRWLockShared(&CrmGlobals);
-          v44 = CrmStateMonitorSizeGet(v31);
-          v45 = (_RTL_SRWLOCK *)RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, v44);
-          v46 = v45;
-          if ( !v45 )
+          v43 = CrmStateMonitorSizeGet(v30);
+          v44 = (_RTL_SRWLOCK *)RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, v43);
+          v45 = v44;
+          if ( !v44 )
           {
             goto LABEL_24;
           }
-          CrmStateMonitorInitialize((__int64)v45, v31);
-          StateNameForIpc = CrmStateMonitorStart(v46, v35, v47);
+          CrmStateMonitorInitialize((__int64)v44, v30);
+          StateNameForIpc = CrmStateMonitorStart(v45, v34);
           if ( StateNameForIpc < 0 )
           {
-            CrmStateMonitorCleanup((__int64)v46);
-            RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v46);
+            CrmStateMonitorCleanup((__int64)v45);
+            RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v45);
             goto LABEL_53;
           }
           RtlAcquireSRWLockExclusive(&CrmGlobals);
           dword_1800DC048 = GetCurrentThreadId();
-          if ( v38[2].Ptr )
+          if ( v37[2].Ptr )
           {
-            CrmStateMonitorListenerRemove(v46, v35, 1);
-            CrmStateMonitorListenerAdd((_RTL_SRWLOCK *)v38[2].Ptr, v35, 1);
+            CrmStateMonitorListenerRemove(v45, v34, 1);
+            CrmStateMonitorListenerAdd((_RTL_SRWLOCK *)v37[2].Ptr, v34, 1);
           }
           else
           {
-            v38[2].Ptr = v46;
+            v37[2].Ptr = v45;
             dword_1800DC048 = 0;
             RtlReleaseSRWLockExclusive(&CrmGlobals);
           }
         }
-        v30 += 4;
-        v42 = v55;
-        v43 = LODWORD(Key[0]) + 1;
+        v29 += 4;
+        v41 = v53;
+        v42 = LODWORD(Key[0]) + 1;
         ++*(_DWORD *)(a1 + 108);
-        LODWORD(Key[0]) = v43;
-        v55 = v42 + 56;
-        if ( v43 >= v49 )
+        LODWORD(Key[0]) = v42;
+        v53 = v41 + 56;
+        if ( v42 >= v47 )
         {
-          v8 = v51;
+          v8 = v49;
           break;
         }
       }
@@ -342,27 +340,27 @@ LABEL_24:
 LABEL_53:
   if ( (unsigned int)dword_1800DB250 > 5 && (qword_1800DB260 & 4) != 0 && (qword_1800DB268 & 4) == qword_1800DB268 )
   {
-    v64 = 16LL;
-    v63 = &Uuid;
-    v55 = *(_QWORD *)(a1 + 56);
-    v66 = 8LL;
-    v65 = &v55;
+    v62 = 16LL;
+    v61 = &Uuid;
+    v53 = *(_QWORD *)(a1 + 56);
+    v64 = 8LL;
+    v63 = &v53;
     ReturnLength = *(_DWORD *)(a1 + 68);
     p_ReturnLength = &ReturnLength;
-    v68 = 4LL;
-    v70 = 8LL;
-    v49 = StateNameForIpc;
-    v51 = (_RTL_SRWLOCK *)v51[2].Ptr;
-    v69 = &v51;
-    v71 = &v49;
-    v72 = 4LL;
+    v66 = 4LL;
+    v68 = 8LL;
+    v47 = StateNameForIpc;
+    v49 = (_RTL_SRWLOCK *)v49[2].Ptr;
+    v67 = &v49;
+    v69 = &v47;
+    v70 = 4LL;
     tlgWriteTransfer_EventWriteTransfer(
       (__int64)&dword_1800DB250,
       (unsigned __int8 *)dword_1800BEA82,
       0LL,
       0LL,
       7u,
-      &v62);
+      &v60);
   }
   return (unsigned int)StateNameForIpc;
 }

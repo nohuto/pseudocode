@@ -49,7 +49,7 @@ void __fastcall anonymous_namespace_::GetIsAadAccountAttachedFromTokenBrokerAsyn
              a1 + 32,
              (__int64)AllAccountsAsync);
       *(_QWORD *)(a1 + 144) = v3;
-      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready(v3) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
       {
         goto LABEL_5;
       }

@@ -13,7 +13,7 @@
  *     xxxSoundSentry
  */
 
-__int64 __fastcall xxxMessageBeep(__int64 a1)
+__int64 __fastcall xxxMessageBeep(char a1)
 {
   int v1; // edx
   int v2; // r8d
@@ -21,7 +21,7 @@ __int64 __fastcall xxxMessageBeep(__int64 a1)
   v1 = 4;
   if ( (*(_DWORD *)(gptiCurrent + 496LL) & 4) != 0 )
   {
-    xxxOldMessageBeep(a1, 4LL, (unsigned int)a1);
+    xxxOldMessageBeep();
   }
   else
   {

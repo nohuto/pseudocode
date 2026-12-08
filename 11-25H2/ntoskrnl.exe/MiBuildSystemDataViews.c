@@ -18,7 +18,7 @@ __int64 MiBuildSystemDataViews()
 
   v0 = qword_140E38E30;
   v1 = 0;
-  if ( !(unsigned int)MiInitializeDynamicRegion(17, qword_140E38E28, qword_140E38E30) )
+  if ( !(unsigned int)MiInitializeDynamicRegion(17) )
   {
     return 0LL;
   }

@@ -83,7 +83,7 @@ __int64 __fastcall MmAllocateUserStack(unsigned __int64 *a1, __int64 a2, __int64
     }
     else
     {
-      v17 = PsReferencePartitionByHandle(v26, 2u, 0, 'aVmM', &v18);
+      v17 = PsReferencePartitionByHandle(v26, 2, 0, 'aVmM', &v18);
       v13 = v18;
       VirtualMemoryPrepare = v17;
       if ( v17 < 0 )

@@ -58,7 +58,7 @@ __int64 __fastcall PfCalculateProcessHash(__int64 a1, unsigned __int64 a2)
 LABEL_17:
         if ( v4 )
         {
-          PfpLogApplicationEvent(a1, (__int64)v6, 0LL);
+          PfpLogApplicationEvent(a1, (__int64)v6);
         }
         if ( v2 )
         {

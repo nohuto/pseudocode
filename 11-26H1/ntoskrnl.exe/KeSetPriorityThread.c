@@ -48,7 +48,7 @@ KPRIORITY __stdcall KeSetPriorityThread(PKTHREAD Thread, KPRIORITY Priority)
   signed __int32 *SchedulerAssist; // r8
   unsigned __int64 v13; // rcx
   KPRIORITY BasePriority; // eax
-  unsigned int v15; // ebx
+  int v15; // ebx
   char v16; // al
   __int64 v17; // r8
   int IsEnabledNoReportingNoInline; // eax
@@ -151,7 +151,7 @@ LABEL_32:
     }
   }
   v15 = KiComputeThreadPriority(Thread, 0, 0);
-  v16 = KiSetPriorityThread((unsigned __int64)Thread, &v24, (unsigned __int64 *)v15);
+  v16 = KiSetPriorityThread((unsigned __int64)Thread, &v24, v15);
   Thread->ThreadLock = 0LL;
   LOBYTE(v17) = CurrentIrql;
   if ( v16 )

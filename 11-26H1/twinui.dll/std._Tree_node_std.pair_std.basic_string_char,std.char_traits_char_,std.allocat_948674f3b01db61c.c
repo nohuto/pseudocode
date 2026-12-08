@@ -11,21 +11,20 @@
 // Hidden C++ exception states: #wind=2
 _QWORD *__fastcall std::_Tree_node<std::pair<std::string const,std::string>,void *>::_Buynode<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>,std::pair<std::string const,std::string> &>(
         __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a2)
 {
-  _QWORD *v5; // rsi
-  _QWORD v7[3]; // [rsp+20h] [rbp-18h] BYREF
+  _QWORD *v3; // rsi
+  _QWORD v5[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v7[0] = a1;
-  v5 = operator new(96LL);
-  std::string::string(v5 + 4, a3);
-  std::string::string(v5 + 8, a3 + 32);
-  *v5 = a2;
-  v5[1] = a2;
-  v5[2] = a2;
-  *((_WORD *)v5 + 12) = 0;
-  v7[1] = 0LL;
-  std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>((__int64)v7);
-  return v5;
+  v5[0] = a1;
+  v3 = operator new(96LL);
+  std::string::string(v3 + 4);
+  std::string::string(v3 + 8);
+  *v3 = a2;
+  v3[1] = a2;
+  v3[2] = a2;
+  *((_WORD *)v3 + 12) = 0;
+  v5[1] = 0LL;
+  std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>((__int64)v5);
+  return v3;
 }

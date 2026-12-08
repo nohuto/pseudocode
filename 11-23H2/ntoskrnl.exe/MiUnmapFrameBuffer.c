@@ -12,114 +12,104 @@
  *     MiWritePteShadow
  */
 
-__int64 __fastcall MiUnmapFrameBuffer(__int64 *BugCheckParameter2, int a2, unsigned int a3, _QWORD *a4)
+__int64 __fastcall MiUnmapFrameBuffer(unsigned __int64 *BugCheckParameter2, int a2, unsigned int a3, _QWORD *a4)
 {
   unsigned int v5; // ebp
   ULONG_PTR v9; // rdi
-  unsigned __int64 v10; // r10
-  __int64 v11; // rdx
-  __int64 v12; // rax
-  int v13; // edx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // r10
-  __int64 v17; // rbx
+  __int64 v10; // rax
+  int v11; // edx
+  __int64 v12; // r8
+  __int64 v13; // r9
+  __int64 v14; // r10
+  unsigned __int64 v15; // rbx
   ULONG_PTR BugCheckParameter4; // rcx
-  __int64 v19; // rax
-  unsigned __int16 v20; // dx
-  int v21; // edi
-  __int64 v23; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v17; // rax
+  unsigned __int16 v18; // dx
+  int v19; // edi
+  __int64 v21; // [rsp+78h] [rbp+20h] BYREF
 
   *a4 = -1LL;
   v5 = a3;
-  v23 = MI_READ_PTE_LOCK_FREE((unsigned __int64)BugCheckParameter2);
-  v9 = v23;
-  v10 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v23) >> 12) & 0xFFFFFFFFFFLL;
-  if ( v10 <= qword_140C65C60 )
-  {
-    v11 = (*(_QWORD *)(48 * v10 - 0x21FFFFFFFFD8LL) >> 54) & 1LL;
-  }
-  else
-  {
-    v11 = 0LL;
-  }
-  v12 = MiSwizzleInvalidPte(128LL, v11, 6 * v10);
-  v17 = v12;
+  v21 = MI_READ_PTE_LOCK_FREE((unsigned __int64)BugCheckParameter2);
+  v9 = v21;
+  MI_READ_PTE_LOCK_FREE((unsigned __int64)&v21);
+  v10 = MiSwizzleInvalidPte(128LL);
+  v15 = v10;
   if ( a2 == 2 )
   {
-    v17 = v12 | 0x300;
-    goto LABEL_6;
+    v15 = v10 | 0x300;
+    goto LABEL_3;
   }
   if ( !a2 )
   {
-    v17 = v12 | 0x100;
-    goto LABEL_6;
+    v15 = v10 | 0x100;
+    goto LABEL_3;
   }
   if ( a2 != 3 )
   {
-LABEL_6:
-    BugCheckParameter4 = 8 * v14 - 0x220000000000LL;
-    if ( v13 )
+LABEL_3:
+    BugCheckParameter4 = 8 * v12 - 0x220000000000LL;
+    if ( v11 )
     {
-      goto LABEL_7;
+      goto LABEL_4;
     }
-LABEL_18:
-    *a4 = v16;
-    goto LABEL_19;
+LABEL_15:
+    *a4 = v14;
+    goto LABEL_16;
   }
-  if ( !v13 )
+  if ( !v11 )
   {
-    v17 = v9 & 0xFFFFFFFFFFFFFBFEuLL | 0x400;
-    goto LABEL_18;
+    v15 = v9 & 0xFFFFFFFFFFFFFBFEuLL | 0x400;
+    goto LABEL_15;
   }
-  v17 = 0LL;
-  BugCheckParameter4 = 8 * v14 - 0x220000000000LL;
-LABEL_7:
-  v19 = *(_QWORD *)(BugCheckParameter4 + 40);
-  v20 = 1;
-  if ( (v19 & 0x10000000000LL) != 0 || (v15 & v19) == 0x3FFFFFFFFELL )
+  v15 = 0LL;
+  BugCheckParameter4 = 8 * v12 - 0x220000000000LL;
+LABEL_4:
+  v17 = *(_QWORD *)(BugCheckParameter4 + 40);
+  v18 = 1;
+  if ( (v17 & 0x10000000000LL) != 0 || (v13 & v17) == 0x3FFFFFFFFELL )
   {
-    v20 = 2;
+    v18 = 2;
   }
-  if ( *(_WORD *)(BugCheckParameter4 + 32) < v20 )
+  if ( *(_WORD *)(BugCheckParameter4 + 32) < v18 )
   {
     KeBugCheckEx(0x1Au, 0x41301uLL, (ULONG_PTR)BugCheckParameter2, v9, BugCheckParameter4);
   }
   v5 = 1;
-  if ( *(_WORD *)(BugCheckParameter4 + 32) <= v20 )
+  if ( *(_WORD *)(BugCheckParameter4 + 32) <= v18 )
   {
     v5 = a3;
   }
-LABEL_19:
+LABEL_16:
   if ( a2 != 3 )
   {
-    v17 = (v17 & 0xFF1F ^ (unsigned __int16)(v17 & 0xFF1F | ((v9 & 0x800) != 0 ? 128 : 32))) & 0x3E0 ^ v17 & 0xFFFFFFFFFFFFFF1FuLL;
+    v15 = (v15 & 0xFF1F ^ (v15 & 0xFF1F | (unsigned __int16)((v9 & 0x800) != 0 ? 128 : 32))) & 0x3E0 ^ v15 & 0xFFFFFFFFFFFFFF1FuLL;
   }
-  v21 = 0;
+  v19 = 0;
   if ( MiPteInShadowRange((unsigned __int64)BugCheckParameter2) )
   {
     if ( MiPteHasShadow() )
     {
-      v21 = 1;
+      v19 = 1;
       if ( HIBYTE(word_140C66DBC) )
       {
-        goto LABEL_31;
+        goto LABEL_28;
       }
     }
     else if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) == 0 )
     {
-      goto LABEL_31;
+      goto LABEL_28;
     }
-    if ( (v17 & 1) != 0 )
+    if ( (v15 & 1) != 0 )
     {
-      v17 |= 0x8000000000000000uLL;
+      v15 |= 0x8000000000000000uLL;
     }
   }
-LABEL_31:
-  *BugCheckParameter2 = v17;
-  if ( v21 )
+LABEL_28:
+  *BugCheckParameter2 = v15;
+  if ( v19 )
   {
-    MiWritePteShadow((__int64)BugCheckParameter2, v17);
+    MiWritePteShadow((__int64)BugCheckParameter2);
   }
   return v5;
 }

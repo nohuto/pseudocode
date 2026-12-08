@@ -30,15 +30,14 @@ __int64 __fastcall NewNameSpaceObject(_QWORD *a1, _QWORD *a2)
   __int64 v18; // rcx
   _QWORD *v19; // rdx
   unsigned int v20; // eax
-  __int64 v21; // rdx
-  _QWORD *v22; // [rsp+48h] [rbp+10h] BYREF
+  _QWORD *v21; // [rsp+48h] [rbp+10h] BYREF
 
-  v22 = a2;
+  v21 = a2;
   v3 = 0LL;
   v4 = 0LL;
   v5 = KeAcquireSpinLockRaiseToDpc(&gmutHeap);
   v6 = (__int64)a1;
-  v22 = a1;
+  v21 = a1;
   byte_14008BB30 = v5;
   v7 = a1;
   while ( 2 )
@@ -84,7 +83,7 @@ LABEL_6:
       {
         v7 = *(_QWORD **)(v6 + 24);
         v6 = (__int64)v7;
-        v22 = v7;
+        v21 = v7;
         continue;
       }
       v3 = *(_QWORD *)(v6 + 32);
@@ -101,22 +100,17 @@ LABEL_6:
   {
     if ( (unsigned int)gdwGlobalHeapBlkSize < 0xE8 )
     {
-      v21 = 0xB0 % (unsigned int)gdwGlobalHeapBlkSize;
       LODWORD(gdwGlobalHeapBlkSize) = gdwGlobalHeapBlkSize * (0xB0 / (unsigned int)gdwGlobalHeapBlkSize + 1);
       if ( (unsigned int)gdwGlobalHeapBlkSize > 0x800000 )
       {
         LODWORD(gdwGlobalHeapBlkSize) = 176;
       }
-      v17 = NewGlobalHeap(&v22, v21);
     }
-    else
-    {
-      v17 = NewGlobalHeap(&v22, v7);
-    }
+    v17 = NewGlobalHeap(&v21);
   }
   else
   {
-    v17 = NewLocalHeap(&v22);
+    v17 = NewLocalHeap(&v21);
   }
   if ( v17 )
   {
@@ -124,8 +118,8 @@ LABEL_6:
   }
   else
   {
-    v6 = (__int64)v22;
-    v22[2] = a1;
+    v6 = (__int64)v21;
+    v21[2] = a1;
     v4[3] = v6;
     v3 = *(_QWORD *)(v6 + 32);
     *(_QWORD *)(v6 + 32) = v3 + 176;

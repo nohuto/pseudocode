@@ -48,5 +48,5 @@ __int64 *__fastcall HsaSetDevicePasidTable(__int64 a1, __int64 a2, char a3, char
     }
     v8 = &v12;
   }
-  return HsaUpdateDeviceTableEntry(a1, *(int **)(a2 + 40), *(_QWORD *)(a2 + 48), 0LL, (__int64)v8, 0, 0, v10, v11, 0LL);
+  return HsaUpdateDeviceTableEntry(a1, *(int **)(a2 + 40), *(_QWORD *)(a2 + 48), 0, (__int64)v8, 0, 0, v10, v11, 0LL);
 }

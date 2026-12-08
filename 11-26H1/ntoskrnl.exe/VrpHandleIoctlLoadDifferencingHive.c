@@ -106,7 +106,7 @@ __int64 __fastcall VrpHandleIoctlLoadDifferencingHive(
   v15 = (wchar_t *)(v14 + 2 * ((v10 >> 1) + 20));
   v16 = *(_QWORD *)a1;
   v28.Buffer = v15;
-  JobSilo = ObpReferenceObjectByHandleWithTag(v16, 6u, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
+  JobSilo = ObpReferenceObjectByHandleWithTag(v16, 6, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
   if ( JobSilo >= 0 )
   {
     JobSilo = PsGetJobSilo(Job, &Silo);

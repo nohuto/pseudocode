@@ -11,7 +11,7 @@
 
 __int64 __fastcall VIDMM_GLOBAL::FindResourcesForOneAllocation(
         __int64 a1,
-        __int64 a2,
+        __int64 **a2,
         int a3,
         __int64 a4,
         unsigned int a5,
@@ -22,25 +22,24 @@ __int64 __fastcall VIDMM_GLOBAL::FindResourcesForOneAllocation(
   int v10; // eax
   int v11; // eax
   int v12; // esi
-  __int64 v13; // rdx
-  __int64 v15; // r8
-  bool v16; // al
-  unsigned __int64 v17; // rcx
+  int v13; // edx
+  bool v15; // al
+  unsigned __int64 v16; // rcx
   unsigned int BucketIdForAllocationSizePow2; // eax
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  bool v22; // zf
-  __int64 v23; // rax
-  unsigned int v24; // eax
-  __int64 v25; // r8
-  __int64 v26; // r9
-  _QWORD *v27; // rax
-  __int64 v28; // [rsp+20h] [rbp-28h]
+  __int64 v18; // rcx
+  __int64 v19; // r8
+  __int64 v20; // r9
+  bool v21; // zf
+  __int64 v22; // rax
+  unsigned int v23; // eax
+  __int64 v24; // r8
+  __int64 v25; // r9
+  _QWORD *v26; // rax
+  __int64 v27; // [rsp+20h] [rbp-28h]
 
   v6 = a3;
-  v9 = **(_QWORD **)a2;
-  if ( (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 8) + 8LL) + 112LL) & 8) != 0 && (*(_DWORD *)(v9 + 68) & 0x440) == 0x40 )
+  v9 = **a2;
+  if ( (*(_DWORD *)(a2[1][1] + 112) & 8) != 0 && (*(_DWORD *)(v9 + 68) & 0x440) == 0x40 )
   {
     v6 = 2;
 LABEL_10:
@@ -58,52 +57,51 @@ LABEL_10:
   }
   if ( !(_BYTE)a4 || (v10 & 0x1F) == 0 && (v10 & 0x7C0) == 0 )
   {
-    v12 = VIDMM_GLOBAL::AcquireGPUResourcesFromPreferredSegmentSet(a1, **(_QWORD **)a2, a3, a4, 4u);
+    v12 = VIDMM_GLOBAL::AcquireGPUResourcesFromPreferredSegmentSet(a1, **a2, a3, a4, 4u);
     if ( v12 >= 0 )
     {
       goto LABEL_8;
     }
     goto LABEL_10;
   }
-  v11 = VIDMM_GLOBAL::AcquireGPUResourcesFromPreferredSegmentSet(a1, **(_QWORD **)a2, a3, a4, 1u);
+  v11 = VIDMM_GLOBAL::AcquireGPUResourcesFromPreferredSegmentSet(a1, **a2, a3, a4, 1u);
 LABEL_7:
   v12 = v11;
 LABEL_8:
-  v13 = *(unsigned int *)(v9 + 68);
+  v13 = *(_DWORD *)(v9 + 68);
   if ( (v13 & 0x4000000) != 0 && v12 >= 0 )
   {
-    v15 = *(_QWORD *)(*(_QWORD *)(a2 + 8) + 16LL);
-    v16 = (*(_DWORD *)(*(_QWORD *)(v9 + 200) + 80LL) & 0x1001) != 0 && (v13 & 0x400) == 0;
-    v17 = *(_QWORD *)(v9 + 16);
-    if ( v16 )
+    v15 = (*(_DWORD *)(*(_QWORD *)(v9 + 200) + 80LL) & 0x1001) != 0 && (v13 & 0x400) == 0;
+    v16 = *(_QWORD *)(v9 + 16);
+    if ( v15 )
     {
-      BucketIdForAllocationSizePow2 = GetBucketIdForAllocationSizePow2(v17, v13, v15);
-      *(_QWORD *)(v20 + 8LL * BucketIdForAllocationSizePow2 + 2400) += v21;
-      ++*(_DWORD *)(v20 + 4LL * BucketIdForAllocationSizePow2 + 2664);
-      ++*(_DWORD *)(v20 + 1780);
-      v22 = bTracingEnabled == 0;
-      *(_BYTE *)(v20 + 2752) = 1;
-      if ( !v22 && (byte_1C0076A41 & 1) != 0 )
+      BucketIdForAllocationSizePow2 = GetBucketIdForAllocationSizePow2(v16);
+      *(_QWORD *)(v19 + 8LL * BucketIdForAllocationSizePow2 + 2400) += v20;
+      ++*(_DWORD *)(v19 + 4LL * BucketIdForAllocationSizePow2 + 2664);
+      ++*(_DWORD *)(v19 + 1780);
+      v21 = bTracingEnabled == 0;
+      *(_BYTE *)(v19 + 2752) = 1;
+      if ( !v21 && (byte_1C0076A41 & 1) != 0 )
       {
-        LODWORD(v28) = -1073741823;
-        McTemplateK0pq_EtwWriteTransfer(v19, &EventCompleteAllocationMigration, v20, v9, v28);
+        LODWORD(v27) = -1073741823;
+        McTemplateK0pq_EtwWriteTransfer(v18, &EventCompleteAllocationMigration, v19, v9, v27);
       }
-      v23 = *(_QWORD *)(v9 + 16);
+      v22 = *(_QWORD *)(v9 + 16);
       ++*(_DWORD *)(a1 + 7728);
-      *(_QWORD *)(a1 + 7736) += v23;
+      *(_QWORD *)(a1 + 7736) += v22;
     }
     else
     {
-      v24 = GetBucketIdForAllocationSizePow2(v17, v13, v15);
-      *(_QWORD *)(v25 + 8LL * v24 + 2224) += v26;
-      ++*(_DWORD *)(v25 + 4LL * v24 + 2576);
-      ++*(_DWORD *)(v25 + 1776);
-      v22 = bTracingEnabled == 0;
-      *(_BYTE *)(v25 + 2752) = 1;
-      if ( !v22 && (byte_1C0076A41 & 1) != 0 )
+      v23 = GetBucketIdForAllocationSizePow2(v16);
+      *(_QWORD *)(v24 + 8LL * v23 + 2224) += v25;
+      ++*(_DWORD *)(v24 + 4LL * v23 + 2576);
+      ++*(_DWORD *)(v24 + 1776);
+      v21 = bTracingEnabled == 0;
+      *(_BYTE *)(v24 + 2752) = 1;
+      if ( !v21 && (byte_1C0076A41 & 1) != 0 )
       {
-        LODWORD(v28) = 0;
-        McTemplateK0pq_EtwWriteTransfer(v19, &EventCompleteAllocationMigration, v25, v9, v28);
+        LODWORD(v27) = 0;
+        McTemplateK0pq_EtwWriteTransfer(v18, &EventCompleteAllocationMigration, v24, v9, v27);
       }
       *(_QWORD *)(a1 + 7720) += *(_QWORD *)(v9 + 16);
       ++*(_DWORD *)(a1 + 7712);
@@ -111,10 +109,10 @@ LABEL_8:
     }
     if ( g_IsInternalReleaseOrDbg )
     {
-      v27 = (_QWORD *)WdLogNewEntry5_WdTrace(v19);
-      v27[3] = a2;
-      v27[4] = *(_QWORD *)(v9 + 120);
-      v27[5] = *(_QWORD *)(v9 + 200);
+      v26 = (_QWORD *)WdLogNewEntry5_WdTrace(v18);
+      v26[3] = a2;
+      v26[4] = *(_QWORD *)(v9 + 120);
+      v26[5] = *(_QWORD *)(v9 + 200);
     }
     *(_DWORD *)(v9 + 68) &= 0xF9FFFFFF;
   }

@@ -19,7 +19,7 @@ __int64 __fastcall ValidateInjectedTouchFrame(
   struct tagPOINTER_TOUCH_INFO *v7; // r11
   char v9; // di
   POINT ptPixelLocation; // rbx
-  int v11; // edx
+  __int64 v11; // rdx
   int v12; // r10d
   char v13; // si
   void *v14; // r9
@@ -28,7 +28,7 @@ __int64 __fastcall ValidateInjectedTouchFrame(
   char v17; // si
   __int64 UserSessionState; // rax
   __int64 k; // r8
-  int v20; // edx
+  __int64 v20; // rdx
   POINTER_FLAGS pointerFlags; // ecx
   __int64 pointerId; // r9
   unsigned int v23; // ecx
@@ -81,7 +81,7 @@ __int64 __fastcall ValidateInjectedTouchFrame(
           v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
           if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, j, a3);
+            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, j);
             WPP_RECORDER_AND_TRACE_SF_D(
               WPP_GLOBAL_Control->Logger,
               v9,
@@ -118,7 +118,7 @@ LABEL_20:
           if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
             v30 = v7[k].pointerInfo.pointerFlags;
-            v31 = W32GetUserSessionState(18 * (int)k, v20, k);
+            v31 = W32GetUserSessionState(18 * k, v20);
             WPP_RECORDER_AND_TRACE_SF_D(
               WPP_GLOBAL_Control->Logger,
               v9,
@@ -156,7 +156,7 @@ LABEL_20:
           {
             v42 = *((_DWORD *)a3 + 3 * pointerId + 2);
             v38 = v7[k].pointerInfo.pointerFlags;
-            v28 = *(void **)(W32GetUserSessionState(18 * (int)k, v20, k) + 70528);
+            v28 = *(void **)(W32GetUserSessionState(18 * k, v20) + 70528);
             WPP_RECORDER_AND_TRACE_SF_DD(
               WPP_GLOBAL_Control->Logger,
               v9,
@@ -187,7 +187,7 @@ LABEL_57:
           {
             y = v7[k].pointerInfo.ptPixelLocation.y;
             x = v7[k].pointerInfo.ptPixelLocation.x;
-            v33 = *(void **)(W32GetUserSessionState(18 * (int)k, v20, k) + 70528);
+            v33 = *(void **)(W32GetUserSessionState(18 * k, v20) + 70528);
             WPP_RECORDER_AND_TRACE_SF_DD(
               WPP_GLOBAL_Control->Logger,
               v9,
@@ -222,7 +222,7 @@ LABEL_54:
           {
             v44 = *((_DWORD *)a3 + 3 * pointerId + 2);
             v40 = v7[k].pointerInfo.pointerFlags;
-            v35 = *(void **)(W32GetUserSessionState(18 * (int)k, v20, k) + 70528);
+            v35 = *(void **)(W32GetUserSessionState(18 * k, v20) + 70528);
             WPP_RECORDER_AND_TRACE_SF_DD(
               WPP_GLOBAL_Control->Logger,
               v9,
@@ -252,7 +252,7 @@ LABEL_54:
         {
           v41 = *((_DWORD *)a3 + 3 * pointerId + 2);
           v37 = v7[k].pointerInfo.pointerFlags;
-          v26 = *(void **)(W32GetUserSessionState(18 * (int)k, v20, k) + 70528);
+          v26 = *(void **)(W32GetUserSessionState(18 * k, v20) + 70528);
           WPP_RECORDER_AND_TRACE_SF_DD(
             WPP_GLOBAL_Control->Logger,
             v9,
@@ -291,7 +291,7 @@ LABEL_54:
   v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    v14 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v11, a3) + 70528);
+    v14 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v11) + 70528);
     WPP_RECORDER_AND_TRACE_SF_DD(
       WPP_GLOBAL_Control->Logger,
       v9,

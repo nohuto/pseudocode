@@ -241,7 +241,7 @@ LONG_PTR __fastcall AlpcpCompleteDispatchMessage(__int64 a1)
     if ( *v15 != (volatile signed __int32 *)v15 )
     {
       v16 = (volatile signed __int64 *)(v2 + 224);
-      v17 = KeAbPreAcquire(v2 + 224, 0LL, 0LL);
+      v17 = KeAbPreAcquire(v2 + 224, 0LL);
       v18 = v17;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 224), 0LL) )
       {
@@ -536,7 +536,7 @@ LABEL_116:
                 goto LABEL_168;
               }
               v65 = (unsigned __int64 *)(*(_QWORD *)(v2 + 360) + 24LL);
-              v66 = (char *)KeAbPreAcquire((__int64)v65, 0LL, 0LL);
+              v66 = (char *)KeAbPreAcquire((__int64)v65, 0LL);
               v116 = v66;
               if ( _interlockedbittestandset64((volatile signed __int32 *)v65, 0LL) )
               {
@@ -609,7 +609,7 @@ LABEL_139:
                   {
                     *(_WORD *)(v4 + 244) |= 0x2000u;
                     ++*(_WORD *)(v4 - 30);
-                    v72 = KeAbPreAcquire(v2 + 176, 0LL, 0LL);
+                    v72 = KeAbPreAcquire(v2 + 176, 0LL);
                     v73 = v72;
                     if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 176), 0LL) )
                     {
@@ -701,7 +701,7 @@ LABEL_69:
                     AlpcpExposeViewAttributeInSenderContext((_DWORD *)v2, v4);
                   }
                   ++*(_WORD *)(v4 - 30);
-                  v32 = KeAbPreAcquire(v2 + 136, 0LL, 0LL);
+                  v32 = KeAbPreAcquire(v2 + 136, 0LL);
                   v33 = v32;
                   if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 136), 0LL) )
                   {
@@ -862,7 +862,7 @@ LABEL_193:
     AlpcpExposeViewAttributeInSenderContext((_DWORD *)v2, v4);
   }
   ++*(_WORD *)(v4 - 30);
-  v25 = KeAbPreAcquire(v2 + 200, 0LL, 0LL);
+  v25 = KeAbPreAcquire(v2 + 200, 0LL);
   v26 = v25;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 200), 0LL) )
   {

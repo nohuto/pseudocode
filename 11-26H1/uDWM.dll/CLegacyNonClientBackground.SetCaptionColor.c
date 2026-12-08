@@ -21,7 +21,7 @@ __int64 __fastcall CLegacyNonClientBackground::SetCaptionColor(
   struct _D3DCOLORVALUE v9; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  if ( !operator!=(&a2->r, (float *)this + 52, (__int64)a2, (__int64)this) )
+  if ( !operator!=(&a2->r, (float *)this + 52) )
   {
     return 0LL;
   }

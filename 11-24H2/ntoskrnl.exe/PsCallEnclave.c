@@ -143,7 +143,7 @@ LABEL_4:
     {
       --CurrentThread->KernelApcDisable;
       v20 = (unsigned __int64 *)((char *)v42 + 112);
-      v21 = KeAbPreAcquire((__int64)v42 + 112, 0LL, 0LL);
+      v21 = KeAbPreAcquire((__int64)v42 + 112, 0LL);
       v22 = v21;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v20, 0LL) )
       {
@@ -208,7 +208,7 @@ LABEL_40:
     }
     --CurrentThread->KernelApcDisable;
     v13 = (unsigned __int64 *)((char *)v42 + 112);
-    v14 = KeAbPreAcquire((__int64)v42 + 112, 0LL, 0LL);
+    v14 = KeAbPreAcquire((__int64)v42 + 112, 0LL);
     v15 = v14;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v13, 0LL) )
     {
@@ -284,7 +284,7 @@ LABEL_39:
             {
               --CurrentThread->KernelApcDisable;
               v24 = (unsigned __int64 *)(v19 + 112);
-              v25 = (char *)KeAbPreAcquire((__int64)v24, 0LL, 0LL);
+              v25 = (char *)KeAbPreAcquire((__int64)v24, 0LL);
               v45 = (struct _KTHREAD *)v25;
               if ( _interlockedbittestandset64((volatile signed __int32 *)v24, 0LL) )
               {
@@ -338,7 +338,7 @@ LABEL_39:
               *(_DWORD *)(v16 + 32) = v44;
               --CurrentThread->KernelApcDisable;
               v33 = (unsigned __int64 *)((char *)v42 + 112);
-              v34 = KeAbPreAcquire((__int64)v42 + 112, 0LL, 0LL);
+              v34 = KeAbPreAcquire((__int64)v42 + 112, 0LL);
               v43 = (unsigned __int64 *)v34;
               if ( _interlockedbittestandset64((volatile signed __int32 *)v33, 0LL) )
               {
@@ -399,7 +399,7 @@ LABEL_39:
             {
               --CurrentThread->KernelApcDisable;
               v39 = (unsigned __int64 *)((char *)v42 + 112);
-              v40 = (char *)KeAbPreAcquire((__int64)v42 + 112, 0LL, 0LL);
+              v40 = (char *)KeAbPreAcquire((__int64)v42 + 112, 0LL);
               v45 = (struct _KTHREAD *)v40;
               if ( _interlockedbittestandset64((volatile signed __int32 *)v39, 0LL) )
               {
@@ -491,7 +491,7 @@ LABEL_74:
       goto LABEL_40;
     }
     --CurrentThread->KernelApcDisable;
-    v31 = KeAbPreAcquire((__int64)v13, 0LL, 0LL);
+    v31 = KeAbPreAcquire((__int64)v13, 0LL);
     v32 = v31;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v13, 0LL) )
     {

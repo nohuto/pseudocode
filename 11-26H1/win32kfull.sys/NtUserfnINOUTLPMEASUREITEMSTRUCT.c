@@ -16,30 +16,29 @@ __int64 __fastcall NtUserfnINOUTLPMEASUREITEMSTRUCT(
         __int64 a5,
         char a6)
 {
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 UserSessionState; // rax
   __int64 result; // rax
-  __int128 v15; // [rsp+48h] [rbp-50h] BYREF
-  __int128 v16; // [rsp+58h] [rbp-40h]
+  __int128 v14; // [rsp+48h] [rbp-50h] BYREF
+  __int128 v15; // [rsp+58h] [rbp-40h]
 
+  v14 = 0LL;
   v15 = 0LL;
-  v16 = 0LL;
   PtiCurrent();
   ProbeForWrite(a4, 0x20uLL, 1u);
-  v15 = *a4;
-  v16 = a4[1];
-  UserSessionState = W32GetUserSessionState(v11, v10, v12);
+  v14 = *a4;
+  v15 = a4[1];
+  UserSessionState = W32GetUserSessionState(v11, v10);
   result = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, __int128 *, __int64))(UserSessionState
                                                                                     + 8LL * ((a6 + 6) & 0x1F)
                                                                                     + 72184))(
              a1,
              a2,
              a3,
-             &v15,
+             &v14,
              a5);
-  *a4 = v15;
-  a4[1] = v16;
+  *a4 = v14;
+  a4[1] = v15;
   return result;
 }

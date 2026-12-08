@@ -16,9 +16,8 @@
 unsigned __int64 __fastcall CemRcTableGetFirst(_RTL_SRWLOCK *a1)
 {
   _RTL_SRWLOCK *v1; // rdi
-  __int64 v3; // rdx
   unsigned __int64 Ptr; // rax
-  unsigned __int64 v5; // rbx
+  unsigned __int64 v4; // rbx
   unsigned __int64 FirstActiveObject; // rbx
 
   v1 = a1 + 2;
@@ -28,18 +27,18 @@ unsigned __int64 __fastcall CemRcTableGetFirst(_RTL_SRWLOCK *a1)
   {
     if ( Ptr == 1 )
     {
-      v5 = 0LL;
+      v4 = 0LL;
     }
     else
     {
-      v5 = Ptr ^ ((unsigned __int64)a1 | 1);
+      v4 = Ptr ^ ((unsigned __int64)a1 | 1);
     }
   }
   else
   {
-    v5 = (unsigned __int64)a1[1].Ptr;
+    v4 = (unsigned __int64)a1[1].Ptr;
   }
-  FirstActiveObject = CempRcTableGetFirstActiveObject(v5, v3);
+  FirstActiveObject = CempRcTableGetFirstActiveObject(v4);
   RtlReleaseSRWLockShared(v1);
   return FirstActiveObject;
 }

@@ -20,13 +20,11 @@ NTSTATUS RtlUpcaseUnicodeStringToOemString(
   char **p_Buffer; // rdi
   NTSTATUS result; // eax
   int v10; // ebx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  ULONG v13; // ecx
+  ULONG v11; // ecx
   ULONG BytesInOemString; // [rsp+78h] [rbp+10h] BYREF
-  BOOLEAN v15; // [rsp+80h] [rbp+18h]
+  BOOLEAN v13; // [rsp+80h] [rbp+18h]
 
-  v15 = AllocateDestinationString;
+  v13 = AllocateDestinationString;
   BytesInOemString = 0;
   RtlUnicodeToMultiByteSize(&BytesInOemString, SourceString->Buffer, SourceString->Length);
   v6 = BytesInOemString + 1;
@@ -52,10 +50,10 @@ NTSTATUS RtlUpcaseUnicodeStringToOemString(
             SourceString->Length);
     if ( v10 >= 0 )
     {
-      v13 = BytesInOemString;
+      v11 = BytesInOemString;
       DestinationString->Length = BytesInOemString;
-      (*p_Buffer)[v13] = 0;
-      if ( !RtlpDidUnicodeToOemWork((__int64)DestinationString, (__int64)SourceString, v11, v12) )
+      (*p_Buffer)[v11] = 0;
+      if ( !RtlpDidUnicodeToOemWork((__int64)DestinationString, (__int64)SourceString) )
       {
         v10 = -1073741470;
       }

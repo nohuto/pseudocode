@@ -110,7 +110,7 @@ LABEL_23:
                                      15728673);
   }
   v32[0] = 0LL;
-  if ( (unsigned int)CALL_LPK(v14, v12, 1LL) )
+  if ( (unsigned int)CALL_LPK(v14) )
   {
     xxxClientGetTextExtentPointW(a3, v24, v23, v32);
     v25 = (__int64)a1[2];

@@ -29,13 +29,12 @@ __int64 __fastcall SimpleHapticsController::SendDeviceIOControl(
   _DEVICE_OBJECT *v15; // rbx
   PVOID v16; // r14
   PIRP v17; // rax
-  __int64 v18; // rdx
-  _IRP *v19; // rsi
-  NTSTATUS v20; // ebx
-  const char *v22; // [rsp+50h] [rbp-30h] BYREF
+  _IRP *v18; // rsi
+  NTSTATUS v19; // ebx
+  const char *v21; // [rsp+50h] [rbp-30h] BYREF
   _IO_STATUS_BLOCK IoStatusBlock; // [rsp+58h] [rbp-28h] BYREF
   _KEVENT Event; // [rsp+68h] [rbp-18h] BYREF
-  const char *v25; // [rsp+B0h] [rbp+30h] BYREF
+  const char *v24; // [rsp+B0h] [rbp+30h] BYREF
 
   v7 = (_FILE_OBJECT *)*((_QWORD *)this + 7);
   v8 = a4;
@@ -49,15 +48,15 @@ __int64 __fastcall SimpleHapticsController::SendDeviceIOControl(
   ObfReferenceObject(v7);
   if ( (unsigned int)dword_1403B0B30 > 4 )
   {
-    LODWORD(v25) = a2;
-    v22 = "SimpleHapticsController::SendDeviceIOControl entry";
+    LODWORD(v24) = a2;
+    v21 = "SimpleHapticsController::SendDeviceIOControl entry";
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
       (__int64)&dword_1403B0B30,
       byte_14037FC26,
       v12,
       v13,
-      &v22,
-      (__int64)&v25);
+      &v21,
+      (__int64)&v24);
   }
   KeInitializeEvent(&Event, SynchronizationEvent, 0);
   RelatedDeviceObject = IoGetRelatedDeviceObject(v7);
@@ -74,29 +73,29 @@ __int64 __fastcall SimpleHapticsController::SendDeviceIOControl(
                 0,
                 &Event,
                 &IoStatusBlock),
-        (v19 = v17) == 0LL) )
+        (v18 = v17) == 0LL) )
   {
     Status = STATUS_UNSUCCESSFUL;
 LABEL_13:
     if ( (unsigned int)dword_1403B0B30 > 2 )
     {
       LODWORD(OutputBuffer) = Status;
-      v25 = "SimpleHapticsController::SendDeviceIOControl failed.";
+      v24 = "SimpleHapticsController::SendDeviceIOControl failed.";
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
         (__int64)&dword_1403B0B30,
         byte_14037FD02,
         (__int64)a3,
         a4,
-        &v25,
+        &v24,
         (__int64)&OutputBuffer);
     }
     return (unsigned int)Status;
   }
   v17->Tail.Overlay.CurrentStackLocation[-1].FileObject = v7;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&OutputBuffer, v18);
-  v20 = IofCallDriver(v15, v19);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&OutputBuffer);
+  v19 = IofCallDriver(v15, v18);
   LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&OutputBuffer);
-  if ( v20 == STATUS_PENDING )
+  if ( v19 == STATUS_PENDING )
   {
     if ( v16 )
     {

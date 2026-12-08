@@ -132,7 +132,7 @@ LABEL_13:
     v13 = 31415;
     for ( j = v8 - (i - Buffer); j; --j )
     {
-      v24 = NLS_UPCASE(qword_1801C3038, *i, v11);
+      v24 = NLS_UPCASE(qword_1801C3038, *i);
       v25 = v13 * v1;
       ++i;
       v13 *= 27183;

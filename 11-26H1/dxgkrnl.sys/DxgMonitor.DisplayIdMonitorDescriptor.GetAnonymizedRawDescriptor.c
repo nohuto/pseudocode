@@ -16,16 +16,15 @@ _QWORD *__fastcall DxgMonitor::DisplayIdMonitorDescriptor::GetAnonymizedRawDescr
         unsigned int *a3)
 {
   unsigned int v5; // r8d
-  struct DisplayIDObj *v6; // rdx
-  _OWORD v8[2]; // [rsp+20h] [rbp-28h] BYREF
-  void *v9; // [rsp+60h] [rbp+18h] BYREF
+  _OWORD v7[2]; // [rsp+20h] [rbp-28h] BYREF
+  void *v8; // [rsp+60h] [rbp+18h] BYREF
 
-  DxgMonitor::DisplayIdMonitorDescriptor::GetRawDescriptor(a1, &v9, a3);
+  DxgMonitor::DisplayIdMonitorDescriptor::GetRawDescriptor(a1, &v8, a3);
   v5 = *a3;
   if ( *a3
-    && (memset(v8, 0, sizeof(v8)),
-        DisplayID_Initialize((struct DisplayIDObj *)v8, (char *)v9, v5),
-        (int)DisplayID_UpdateForTelemetry((struct DisplayIDObj *)v8, v6) < 0) )
+    && (memset(v7, 0, sizeof(v7)),
+        DisplayID_Initialize((struct DisplayIDObj *)v7, (char *)v8, v5),
+        (int)DisplayID_UpdateForTelemetry((struct DisplayIDObj *)v7) < 0) )
   {
     *a3 = 0;
     *a2 = 0LL;
@@ -34,8 +33,8 @@ _QWORD *__fastcall DxgMonitor::DisplayIdMonitorDescriptor::GetAnonymizedRawDescr
   {
     wistd::unique_ptr<DxgMonitor::IMonitorDescriptor,wistd::default_delete<DxgMonitor::IMonitorDescriptor>>::unique_ptr<DxgMonitor::IMonitorDescriptor,wistd::default_delete<DxgMonitor::IMonitorDescriptor>>(
       a2,
-      (__int64 *)&v9);
+      (__int64 *)&v8);
   }
-  wistd::unique_ptr<unsigned char [0],wistd::default_delete<unsigned char [0]>>::reset(&v9);
+  wistd::unique_ptr<unsigned char [0],wistd::default_delete<unsigned char [0]>>::reset(&v8);
   return a2;
 }

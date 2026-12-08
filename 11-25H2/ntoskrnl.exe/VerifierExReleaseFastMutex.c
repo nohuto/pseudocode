@@ -8,21 +8,21 @@
  *     VfKeIrqlTransitionReserveLogEntry
  */
 
-void __fastcall VerifierExReleaseFastMutex(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall VerifierExReleaseFastMutex(__int64 a1, __int64 a2)
 {
-  char *v3; // rbx
-  __int64 v4; // r9
+  char *v2; // rbx
+  __int64 v3; // r9
 
-  v3 = 0LL;
+  v2 = 0LL;
   LOBYTE(a2) = *(_BYTE *)(a1 + 48);
-  v4 = a1;
+  v3 = a1;
   if ( (VfRuleClasses & 2) != 0 )
   {
-    v3 = VfKeIrqlTransitionReserveLogEntry(KeGetCurrentIrql(), a2, a3, a1);
+    v2 = VfKeIrqlTransitionReserveLogEntry(KeGetCurrentIrql(), a2);
   }
-  guard_dispatch_icall_no_overrides(v4, a2);
+  guard_dispatch_icall_no_overrides(v3, a2);
   if ( (VfRuleClasses & 2) != 0 )
   {
-    VfKeIrqlLogLower((__int64)v3);
+    VfKeIrqlLogLower((__int64)v2);
   }
 }

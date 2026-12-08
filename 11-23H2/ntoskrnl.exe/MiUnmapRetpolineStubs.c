@@ -25,133 +25,130 @@
 
 __int64 __fastcall MiUnmapRetpolineStubs(__int64 a1, int a2)
 {
-  __int64 v4; // rcx
-  unsigned int v5; // r15d
-  unsigned __int64 v6; // rsi
-  __int64 v7; // rdx
-  char *AnyMultiplexedVm; // rax
-  int v9; // edx
-  int v10; // r8d
-  __int64 v11; // r9
-  __int64 v12; // rdi
-  unsigned __int64 v13; // r14
-  __int64 v14; // r13
-  __int64 v15; // rbx
-  char v16; // r12
-  unsigned __int64 v17; // r12
-  unsigned __int64 v18; // r14
-  __int64 v19; // rcx
+  unsigned int v3; // r15d
+  unsigned __int64 v4; // rsi
+  __int64 AnyMultiplexedVm; // rax
+  int v6; // edx
+  int v7; // r8d
+  __int64 v8; // r9
+  __int64 v9; // rdi
+  unsigned __int64 v10; // r14
+  __int64 v11; // r13
+  __int64 v12; // rbx
+  char v13; // r12
+  unsigned __int64 v14; // r12
+  unsigned __int64 v15; // r14
+  __int64 v16; // rcx
   char WsleContents; // al
-  __int64 v21; // rcx
-  unsigned __int64 v22; // rbx
-  int v23; // r13d
-  bool v24; // zf
+  __int64 v18; // rcx
+  unsigned __int64 v19; // rbx
+  int v20; // r13d
+  bool v21; // zf
   unsigned __int64 ContainingPageTable; // rax
-  __int64 v26; // rdx
-  char v28; // [rsp+20h] [rbp-128h]
-  __int64 v29; // [rsp+28h] [rbp-120h]
-  __int64 v30; // [rsp+30h] [rbp-118h]
-  __int64 v31; // [rsp+38h] [rbp-110h]
-  unsigned __int64 v32; // [rsp+40h] [rbp-108h]
-  _QWORD v33[24]; // [rsp+50h] [rbp-F8h] BYREF
+  __int64 v23; // rdx
+  char v25; // [rsp+20h] [rbp-128h]
+  __int64 v26; // [rsp+28h] [rbp-120h]
+  __int64 v27; // [rsp+30h] [rbp-118h]
+  __int64 v28; // [rsp+38h] [rbp-110h]
+  unsigned __int64 v29; // [rsp+40h] [rbp-108h]
+  _QWORD v30[24]; // [rsp+50h] [rbp-F8h] BYREF
 
-  memset(v33, 0, 0xB8uLL);
-  v5 = 0;
-  v6 = 0LL;
-  v7 = *(_DWORD *)(a1 + 64) >> 12;
+  memset(v30, 0, 0xB8uLL);
+  v3 = 0;
+  v4 = 0LL;
   if ( a2 )
   {
-    AnyMultiplexedVm = MiGetAnyMultiplexedVm(1, v7, 0LL, *(_QWORD *)(a1 + 48));
+    AnyMultiplexedVm = (__int64)MiGetAnyMultiplexedVm(1);
   }
   else
   {
-    AnyMultiplexedVm = (char *)MiGetSessionVm(v4, v7, 2LL);
+    AnyMultiplexedVm = MiGetSessionVm();
   }
-  v12 = (__int64)AnyMultiplexedVm;
-  v13 = v11 + ((((unsigned int)dword_140C6993C >> 12) + v9 + ((dword_140C6993C & 0xFFF) != 0)) << 12);
-  v32 = v13;
-  v14 = qword_140C65908;
-  v15 = ((v13 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v30 = v15;
-  v31 = qword_140C65908;
-  LODWORD(v33[0]) = v10;
-  WORD2(v33[0]) = 0;
-  v33[2] = 0LL;
-  LODWORD(v33[1]) = 20;
-  v33[3] = 0LL;
-  v16 = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
-  v28 = v16;
+  v9 = AnyMultiplexedVm;
+  v10 = v8 + ((((unsigned int)dword_140C6993C >> 12) + v6 + ((dword_140C6993C & 0xFFF) != 0)) << 12);
+  v29 = v10;
+  v11 = qword_140C65908;
+  v12 = ((v10 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+  v27 = v12;
+  v28 = qword_140C65908;
+  LODWORD(v30[0]) = v7;
+  WORD2(v30[0]) = 0;
+  v30[2] = 0LL;
+  LODWORD(v30[1]) = 20;
+  v30[3] = 0LL;
+  v13 = MiLockWorkingSetShared(AnyMultiplexedVm);
+  v25 = v13;
   if ( dword_140C65940 )
   {
     while ( 1 )
     {
-      v17 = v13 + (v5 << 12);
-      v18 = v15 + 8LL * v5;
-      v29 = *(_QWORD *)(v14 + 8LL * v5 + 48);
-      if ( v6 )
+      v14 = v10 + (v3 << 12);
+      v15 = v12 + 8LL * v3;
+      v26 = *(_QWORD *)(v11 + 8LL * v3 + 48);
+      if ( v4 )
       {
-        if ( (v18 & 0xFFF) != 0 )
+        if ( (v15 & 0xFFF) != 0 )
         {
           goto LABEL_9;
         }
-        MiFlushTbList(v33);
-        MiUnlockPageTableInternal(v12, v6);
+        MiFlushTbList(v30);
+        MiUnlockPageTableInternal(v9, v4);
       }
-      v6 = ((v18 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-      MiLockPageTableInternal(v12, v6, 0);
+      v4 = ((v15 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+      MiLockPageTableInternal(v9, v4, 0);
 LABEL_9:
-      if ( MI_READ_PTE_LOCK_FREE(v15 + 8LL * v5) )
+      if ( MI_READ_PTE_LOCK_FREE(v12 + 8LL * v3) )
       {
-        WsleContents = MiGetWsleContents(v19, v17);
-        MiWriteWsle(v21, v17, WsleContents & 0xF0 | 0xA);
-        v22 = ZeroPte;
-        v23 = 0;
-        if ( MiPteInShadowRange(v18) )
+        WsleContents = MiGetWsleContents(v16, v14);
+        MiWriteWsle(v18, v14, WsleContents & 0xF0 | 0xA);
+        v19 = ZeroPte;
+        v20 = 0;
+        if ( MiPteInShadowRange(v15) )
         {
           if ( MiPteHasShadow() )
           {
-            v23 = 1;
+            v20 = 1;
             if ( !HIBYTE(word_140C66DBC) )
             {
-              v24 = (ZeroPte & 1) == 0;
+              v21 = (ZeroPte & 1) == 0;
 LABEL_16:
-              if ( !v24 )
+              if ( !v21 )
               {
-                v22 = ZeroPte | 0x8000000000000000uLL;
+                v19 = ZeroPte | 0x8000000000000000uLL;
               }
             }
           }
           else if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0 )
           {
-            v24 = (ZeroPte & 1) == 0;
+            v21 = (ZeroPte & 1) == 0;
             goto LABEL_16;
           }
         }
-        *(_QWORD *)v18 = v22;
-        if ( v23 )
+        *(_QWORD *)v15 = v19;
+        if ( v20 )
         {
-          MiWritePteShadow(v18, v22);
+          MiWritePteShadow(v15);
         }
-        MiInsertTbFlushEntry((__int64)v33, v17, 1LL, 0);
-        MiLockAndDecrementShareCount(48 * v29 - 0x220000000000LL, 0);
-        ContainingPageTable = MiGetContainingPageTable(v18);
+        MiInsertTbFlushEntry((__int64)v30, v14, 1LL, 0);
+        MiLockAndDecrementShareCount(48 * v26 - 0x220000000000LL, 0);
+        ContainingPageTable = MiGetContainingPageTable(v15);
         MiLockAndDecrementShareCount(48 * ContainingPageTable - 0x220000000000LL, 0);
-        v15 = v30;
-        v14 = v31;
+        v12 = v27;
+        v11 = v28;
       }
-      v13 = v32;
-      if ( ++v5 >= dword_140C65940 )
+      v10 = v29;
+      if ( ++v3 >= dword_140C65940 )
       {
-        v16 = v28;
+        v13 = v25;
         break;
       }
     }
   }
-  MiFlushTbList(v33);
-  if ( v6 )
+  MiFlushTbList(v30);
+  if ( v4 )
   {
-    MiUnlockPageTableInternal(v12, v6);
+    MiUnlockPageTableInternal(v9, v4);
   }
-  LOBYTE(v26) = v16;
-  return MiUnlockWorkingSetShared(v12, v26);
+  LOBYTE(v23) = v13;
+  return MiUnlockWorkingSetShared(v9, v23);
 }

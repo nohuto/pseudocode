@@ -167,7 +167,7 @@ __int64 __fastcall IopGetSetSecurityObject(
     v28 = (v13->Flags & 4) != 0;
     v29 = KeGetCurrentThread();
     --v29->KernelApcDisable;
-    v30 = (char *)KeAbPreAcquire((__int64)&v13->Lock, 0LL, 0LL);
+    v30 = (char *)KeAbPreAcquire((__int64)&v13->Lock, 0LL);
     LOBYTE(v43) = 0;
     if ( _InterlockedExchange((volatile __int32 *)&v13->Busy, 1) )
     {

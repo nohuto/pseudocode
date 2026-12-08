@@ -9,14 +9,7 @@
  *     RtlCopyFromUser
  */
 
-volatile void *__fastcall xxxClientTrackSystemMenu(
-        __int64 a1,
-        __int64 a2,
-        int a3,
-        int a4,
-        int a5,
-        int a6,
-        __int128 *a7)
+volatile void *__fastcall xxxClientTrackSystemMenu(__int64 a1, int a2, int a3, int a4, int a5, int a6, __int128 *a7)
 {
   int v7; // ebx
   volatile void *result; // rax
@@ -42,7 +35,7 @@ volatile void *__fastcall xxxClientTrackSystemMenu(
   v16 = a5;
   v17 = a6;
   v18 = *a7;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(146LL);
   v7 = KeUserModeCallback(146LL, (__int64)&v12, 48LL, (__int64)Source, (__int64)&v9);
   EtwTraceEndCallback(146LL);

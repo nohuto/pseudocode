@@ -50,35 +50,34 @@ __int64 __fastcall VIDMM_GLOBAL::LockInternal(
   __int64 v31; // rdx
   __int64 v32; // rcx
   __int64 v33; // r8
-  __int64 v34; // rax
-  __int64 v35; // rcx
-  __int64 v36; // r8
-  int v37; // eax
-  __int64 v38; // rcx
-  __int64 v39; // [rsp+20h] [rbp-E8h]
-  __int64 v40; // [rsp+28h] [rbp-E0h]
-  __int64 v41; // [rsp+30h] [rbp-D8h]
-  unsigned int v42; // [rsp+60h] [rbp-A8h]
-  struct VIDMM_ALLOC **v43; // [rsp+68h] [rbp-A0h] BYREF
-  void **v44; // [rsp+70h] [rbp-98h]
-  __int64 **v45; // [rsp+78h] [rbp-90h]
-  struct _KAPC_STATE v46; // [rsp+80h] [rbp-88h] BYREF
-  PRKPROCESS *v47; // [rsp+B0h] [rbp-58h]
+  __int64 v34; // rcx
+  __int64 v35; // r8
+  int v36; // eax
+  __int64 v37; // rcx
+  __int64 v38; // [rsp+20h] [rbp-E8h]
+  __int64 v39; // [rsp+28h] [rbp-E0h]
+  __int64 v40; // [rsp+30h] [rbp-D8h]
+  unsigned int v41; // [rsp+60h] [rbp-A8h]
+  struct VIDMM_ALLOC **v42; // [rsp+68h] [rbp-A0h] BYREF
+  void **v43; // [rsp+70h] [rbp-98h]
+  __int64 **v44; // [rsp+78h] [rbp-90h]
+  struct _KAPC_STATE v45; // [rsp+80h] [rbp-88h] BYREF
+  PRKPROCESS *v46; // [rsp+B0h] [rbp-58h]
 
   v7 = a4;
   v8 = a3;
-  v43 = a7;
+  v42 = a7;
   v11 = *((_QWORD *)this + 3);
-  v44 = a4;
-  v45 = a3;
+  v43 = a4;
+  v44 = a3;
   if ( !*(_BYTE *)(v11 + 2870) && !*(_BYTE *)(*((_QWORD *)this + 2) + 1025LL) )
   {
     v12 = *a3;
     v13 = 0;
     v14 = 0;
     v15 = **a3;
-    v47 = (PRKPROCESS *)(*a3)[1];
-    VIDMM_PROCESS::SafeAttach(v47, &v46);
+    v46 = (PRKPROCESS *)(*a3)[1];
+    VIDMM_PROCESS::SafeAttach(v46, &v45);
     v18 = *(unsigned int *)a2;
     if ( (int)v18 < 2 )
     {
@@ -97,12 +96,12 @@ __int64 __fastcall VIDMM_GLOBAL::LockInternal(
           {
             goto LABEL_4;
           }
-          v42 = **(_DWORD **)(v15 + 552);
-          if ( (v42 & 0x20000000) != 0 )
+          v41 = **(_DWORD **)(v15 + 552);
+          if ( (v41 & 0x20000000) != 0 )
           {
             v23 = *(_QWORD *)(v15 + 8);
-            v43 = 0LL;
-            CurrentProcess = PsGetCurrentProcess(v42, v16, v17);
+            v42 = 0LL;
+            CurrentProcess = PsGetCurrentProcess(v41, v16, v17);
             v25 = *(_QWORD *)(v15 + 400);
             v26 = CurrentProcess;
             VirtualMemoryInterface = DxgkGetVirtualMemoryInterface();
@@ -113,15 +112,15 @@ __int64 __fastcall VIDMM_GLOBAL::LockInternal(
                     v12 + 2,
                     0LL,
                     v23,
-                    &v43,
+                    &v42,
                     v15 + 8,
                     2,
                     0,
-                    ~((_WORD)v42 << 8) & 0x400 | 4u);
+                    ~((_WORD)v41 << 8) & 0x400 | 4u);
             if ( v14 >= 0 )
             {
-              v7 = v44;
-              v8 = v45;
+              v7 = v43;
+              v8 = v44;
               goto LABEL_4;
             }
             goto LABEL_34;
@@ -138,18 +137,10 @@ LABEL_34:
             _InterlockedIncrement(&dword_1C00768A4);
             v30 = PsGetCurrentProcess(v18, v28, v17);
             WdLogSingleEntry3(6LL, v15, v30, v14);
-            v34 = PsGetCurrentProcess(v32, v31, v33);
-            DxgkLogInternalTriageEvent(
-              v35,
-              262145LL,
-              v36,
-              (__int64)L"Failed to map a view of allocation (0x%p) section inside process 0x%p, NtStatus=0x%08X",
-              v15,
-              v34,
-              v14,
-              0LL);
+            PsGetCurrentProcess(v32, v31, v33);
+            DxgkLogInternalTriageEvent(v34, 262145LL, v35);
 LABEL_24:
-            VIDMM_PROCESS::SafeDetach((VIDMM_PROCESS *)v18, &v46);
+            VIDMM_PROCESS::SafeDetach((VIDMM_PROCESS *)v18, &v45);
             return (unsigned int)v14;
           }
         }
@@ -157,7 +148,7 @@ LABEL_24:
         {
           ExReleasePushLockExclusiveEx((PULONG_PTR)(v15 + 520), 0);
           KeLeaveCriticalRegion();
-          v14 = VIDMM_GLOBAL::LockInAperture((VIDMM_GLOBAL ***)this, v8, a6, (__int64 ***)v43);
+          v14 = VIDMM_GLOBAL::LockInAperture((VIDMM_GLOBAL ***)this, v8, a6, (__int64 ***)v42);
           KeEnterCriticalRegion();
           ExAcquirePushLockExclusiveEx((PULONG_PTR)(v15 + 520), 0);
           if ( v14 < 0 )
@@ -185,11 +176,11 @@ LABEL_9:
               *(_BYTE *)(v15 + 82) = 1;
               if ( (byte_1C0076A41 & 1) != 0 )
               {
-                v38 = *(unsigned int *)a2;
-                LODWORD(v41) = v38 == 4;
-                LODWORD(v40) = *(_DWORD *)a2;
-                LODWORD(v39) = a5;
-                McTemplateK0pqqt_EtwWriteTransfer(v38, &EventLock2, v17, v8, v39, v40, v41);
+                v37 = *(unsigned int *)a2;
+                LODWORD(v40) = v37 == 4;
+                LODWORD(v39) = *(_DWORD *)a2;
+                LODWORD(v38) = a5;
+                McTemplateK0pqqt_EtwWriteTransfer(v37, &EventLock2, v17, v8, v38, v39, v40);
               }
               if ( *(_DWORD *)a2 == 4 )
               {
@@ -232,7 +223,7 @@ LABEL_9:
         *v7 = v20;
         goto LABEL_9;
       }
-      v37 = VIDMM_GLOBAL::LockAllocInCpuVisibleSegment(this, v8);
+      v36 = VIDMM_GLOBAL::LockAllocInCpuVisibleSegment(this, v8);
     }
     else
     {
@@ -240,15 +231,15 @@ LABEL_9:
       {
         goto LABEL_4;
       }
-      v37 = VIDMM_GLOBAL::LockAllocInCpuHostAperture(
+      v36 = VIDMM_GLOBAL::LockAllocInCpuHostAperture(
               this,
               v8,
               *(struct VIDMM_CPU_HOST_APERTURE **)(*(_QWORD *)(**v8 + 120) + 504LL));
     }
-    v14 = v37;
-    if ( v37 < 0 )
+    v14 = v36;
+    if ( v36 < 0 )
     {
-      WdLogSingleEntry2(3LL, (__int64)v8, v37);
+      WdLogSingleEntry2(3LL, (__int64)v8, v36);
       *(_DWORD *)a2 = 4;
       *((_BYTE *)a2 + 4) = 1;
       goto LABEL_24;

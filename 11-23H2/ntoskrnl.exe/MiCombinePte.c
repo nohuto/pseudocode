@@ -11,7 +11,7 @@
  *     MiProcessSuitableForCombining
  */
 
-__int64 __fastcall MiCombinePte(__int64 a1, unsigned __int64 a2, __int64 a3)
+__int64 __fastcall MiCombinePte(__int64 a1, unsigned __int64 a2, int a3)
 {
   int v4; // r9d
   __int64 v5; // rcx
@@ -35,7 +35,7 @@ __int64 __fastcall MiCombinePte(__int64 a1, unsigned __int64 a2, __int64 a3)
     v7 = *(_QWORD **)(a1 + 168);
     v8 = (_QWORD *)v7[3];
     v9 = (_QWORD *)*v8;
-    if ( (*(_BYTE *)(v5 + 184) & 7) != 0 || MiProcessSuitableForCombining(v5 - 1664, a2, a3, (unsigned int)a3) )
+    if ( (*(_BYTE *)(v5 + 184) & 7) != 0 || MiProcessSuitableForCombining(v5 - 1664) )
     {
       if ( v4 < 1 )
       {

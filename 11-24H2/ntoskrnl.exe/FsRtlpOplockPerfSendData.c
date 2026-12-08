@@ -25,7 +25,7 @@ char __fastcall FsRtlpOplockPerfSendData(_QWORD *a1)
 {
   _UNKNOWN **v1; // rax
   _DWORD *v2; // rdx
-  __int64 v4; // rdi
+  _DWORD *v4; // rdi
   __int64 v5; // r8
   _QWORD *v6; // rcx
   __int64 v7; // rcx
@@ -93,7 +93,7 @@ char __fastcall FsRtlpOplockPerfSendData(_QWORD *a1)
   v2 = a1 + 1;
   if ( *a1 )
   {
-    v4 = (__int64)(a1 + 1);
+    v4 = a1 + 1;
     if ( (*v2 & 1) != 0 )
     {
       if ( (unsigned int)dword_140E06C50 > 5 )
@@ -114,7 +114,7 @@ char __fastcall FsRtlpOplockPerfSendData(_QWORD *a1)
         }
       }
 LABEL_15:
-      v2 = (_DWORD *)v4;
+      v2 = v4;
       goto LABEL_16;
     }
     LOBYTE(v1) = FsRtlpOplockIsSubjectToTimeout((__int64)a1);
@@ -122,11 +122,11 @@ LABEL_15:
     {
       v1 = (_UNKNOWN **)FsRtlpOplockPerfBucketize(v6);
       v7 = g_OplockPerfData;
-      v2 = (_DWORD *)v4;
+      v2 = v4;
       if ( (__int64)v1 >= *(_QWORD *)(g_OplockPerfData + 24) )
       {
         if ( _InterlockedIncrement((volatile signed __int32 *)(g_OplockPerfData + 32)) == 1
-          && FsRtlpOplockPerfPrepareToSendData(v7, v4) )
+          && FsRtlpOplockPerfPrepareToSendData(v7) )
         {
           FsRtlpOplockPerfSummarizeData();
           if ( (unsigned int)dword_140E06C50 > 5 && tlgKeywordOn((__int64)&dword_140E06C50, 0x200000000000LL) )

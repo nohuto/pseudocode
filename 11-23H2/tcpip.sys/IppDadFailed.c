@@ -133,7 +133,12 @@ void __fastcall IppDadFailed(__int64 a1, char a2, __int64 a3)
         else
         {
           *((_DWORD *)v3 + 145) = 0;
-          if ( (int)IppCreateLocalTemporaryAddress(**(_QWORD ***)(a1 + 16), v3, (_DWORD *)v14, v10, (__int64)&v20) >= 0 )
+          if ( (int)IppCreateLocalTemporaryAddress(
+                      **(_QWORD ***)(a1 + 16),
+                      (__int64)v3,
+                      (_DWORD *)v14,
+                      v10,
+                      (__int64)&v20) >= 0 )
           {
             IppDereferenceLocalAddress(v20);
           }

@@ -11,19 +11,9 @@ __int64 __fastcall tip2::details::merged_data<_tip_ToggleDashboardThroughSVC,_ti
         __int64 a1)
 {
   __int64 v2; // r8
-  __int128 v4; // [rsp+20h] [rbp-60h]
-  __int128 v5; // [rsp+30h] [rbp-50h]
-  _OWORD v6[3]; // [rsp+50h] [rbp-30h] BYREF
 
   *(_QWORD *)a1 = &Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::IBaseExperienceManager *,Windows::Internal::Shell::Experience::IVisibilityChangedEventArgs *>::`vftable';
-  *(_QWORD *)&v4 = 0x41010201EF04LL;
-  *((_QWORD *)&v4 + 1) = "ToggleDashboardThroughSVC";
-  LOWORD(v5) = 1025;
-  *((_QWORD *)&v5 + 1) = 0LL;
-  v6[0] = v4;
-  v6[1] = v5;
-  v6[2] = 0uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v6);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   *(_BYTE *)(a1 + 268) = 0;
   std::wstring::wstring((_QWORD *)(a1 + 272), L"test", v2);
   *(_WORD *)(a1 + 304) = 0;

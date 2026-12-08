@@ -26,13 +26,11 @@ __int64 __fastcall MiGetPageTablePages(__int64 a1, unsigned __int64 a2, int a3, 
   unsigned int v12; // ebx
   __int64 SlabPage; // rax
   _QWORD *v14; // rbx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  _QWORD *v18; // rbx
-  unsigned __int64 v19; // [rsp+70h] [rbp+8h]
-  int v20; // [rsp+80h] [rbp+18h]
+  _QWORD *v16; // rbx
+  unsigned __int64 v17; // [rsp+70h] [rbp+8h]
+  int v18; // [rsp+80h] [rbp+18h]
 
-  v20 = a3;
+  v18 = a3;
   v4 = *(_DWORD *)(a1 + 128);
   v6 = *(_QWORD *)(a1 + 96);
   *a4 = 0LL;
@@ -43,15 +41,15 @@ __int64 __fastcall MiGetPageTablePages(__int64 a1, unsigned __int64 a2, int a3, 
   }
   else
   {
-    if ( !(unsigned int)MiObtainSystemCharges((void *)v6, a2, *(_DWORD *)(a1 + 120), (__int64)a4) )
+    if ( !(unsigned int)MiObtainSystemCharges((void *)v6, a2, *(_DWORD *)(a1 + 120)) )
     {
       return 3221225773LL;
     }
     *(_QWORD *)(a1 + 104) += a2;
     v9 = 1;
-    a3 = v20;
+    a3 = v18;
   }
-  v19 = 0LL;
+  v17 = 0LL;
   v10 = (*(_DWORD *)(a1 + 128) & 0x400) != 0;
   v11 = -v10 & 0x10;
   if ( !a2 )
@@ -80,13 +78,13 @@ LABEL_8:
     v14 = (_QWORD *)(48 * SlabPage - 0x220000000000LL);
     MiSetPfnTbFlushStamp((__int64)v14, 0, 0);
     *v14 = v8;
-    ++v19;
+    ++v17;
     v8 = v14;
-    if ( v19 >= a2 )
+    if ( v17 >= a2 )
     {
       goto LABEL_9;
     }
-    a3 = v20;
+    a3 = v18;
   }
   SlabPage = MiGetSlabPage(v6, 6u, v12, v10 + 24, 0LL, 0);
   if ( SlabPage != -1 )
@@ -116,7 +114,7 @@ LABEL_12:
   }
   if ( v9 )
   {
-    MiReturnCommit(v6, a2, v16, v17);
+    MiReturnCommit(v6, a2);
     MiReturnSystemCharges(v6, a2, *(_DWORD *)(a1 + 120));
     *(_QWORD *)(a1 + 104) -= a2;
   }
@@ -124,11 +122,11 @@ LABEL_12:
   {
     do
     {
-      v18 = (_QWORD *)*v8;
+      v16 = (_QWORD *)*v8;
       MiReleaseFreshPage((__int64)v8);
-      v8 = v18;
+      v8 = v16;
     }
-    while ( v18 );
+    while ( v16 );
   }
   return 3221225495LL;
 }

@@ -54,7 +54,7 @@ __int64 __fastcall GreAlphaBlend(
         int a5,
         __int64 a6,
         unsigned int a7,
-        unsigned int a8,
+        int a8,
         int a9,
         int a10,
         int a11)
@@ -215,7 +215,7 @@ __int64 __fastcall GreAlphaBlend(
   __int64 v169; // rax
   __int64 v170; // rax
   __int64 v171; // rax
-  unsigned int v172; // r8d
+  int v172; // r8d
   int v173; // edx
   char v174; // di
   XLATEOBJ *v175; // rcx
@@ -595,7 +595,7 @@ LABEL_79:
   prclDest.bottom = a10 + a8;
   prclDest.right = a9 + a7;
   if ( (*(_BYTE *)(v351 + 32) & 0x43) == 0x43
-    || (v29 = bCvtPts1(v351, (__int64)&prclDest, 2LL, a8),
+    || (v29 = bCvtPts1(v351, (__int64)&prclDest, 2LL),
         bottom = prclDest.bottom,
         right = prclDest.right,
         top = prclDest.top,

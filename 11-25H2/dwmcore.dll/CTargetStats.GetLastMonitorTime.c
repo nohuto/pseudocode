@@ -74,7 +74,7 @@ LABEL_24:
     {
       v10 = (_QWORD *)((char *)v8 + 264);
       PerformanceCount.LowPart = 0;
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v8 + 33, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v8 + 33) )
       {
         (*(void (__fastcall **)(_QWORD, LARGE_INTEGER *))(*(_QWORD *)*v10 + 120LL))(*v10, &PerformanceCount);
       }

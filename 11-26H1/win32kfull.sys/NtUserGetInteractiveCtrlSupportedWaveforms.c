@@ -21,19 +21,17 @@ __int64 __fastcall NtUserGetInteractiveCtrlSupportedWaveforms(unsigned __int16 a
   __int64 v8; // rcx
   int ULongFromUser; // eax
   __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  SIZE_T v13; // r14
-  __int64 v14; // rcx
+  SIZE_T v11; // r14
+  __int64 v12; // rcx
   __int64 CurrentProcessWow64Process; // rax
-  InteractiveControlManager *v16; // rax
-  int v17; // esi
-  __int64 v20; // [rsp+80h] [rbp+18h] BYREF
+  InteractiveControlManager *v14; // rax
+  int v15; // esi
+  __int64 v18; // [rsp+80h] [rbp+18h] BYREF
   void *Src; // [rsp+88h] [rbp+20h] BYREF
 
-  EnterLeaveCritShared::EnterLeaveCritShared(&v20, 1LL);
+  EnterLeaveCritShared::EnterLeaveCritShared(&v18, 1LL);
   v5 = 0;
-  LODWORD(v20) = 0;
+  LODWORD(v18) = 0;
   Src = 0LL;
   if ( !a3 )
   {
@@ -47,35 +45,35 @@ LABEL_3:
     ExRaiseDatatypeMisalignment();
   }
   ULongFromUser = RtlReadULongFromUser(a3);
-  v13 = ULongFromUser;
-  v14 = (__int64)a2;
+  v11 = ULongFromUser;
+  v12 = (__int64)a2;
   if ( a2 && ULongFromUser > 0 )
   {
     CurrentProcessWow64Process = PsGetCurrentProcessWow64Process(a2);
-    ProbeForWrite(a2, v13, CurrentProcessWow64Process != 0 ? 1 : 4);
+    ProbeForWrite(a2, v11, CurrentProcessWow64Process != 0 ? 1 : 4);
   }
-  v16 = InteractiveControlManager::Instance(v14, v10, v11, v12);
-  if ( (int)InteractiveControlManager::GetDeviceSupportedWaveforms(v16, a1, (struct _WAVEFORM_INFO **)&Src, (int *)&v20) >= 0 )
+  v14 = InteractiveControlManager::Instance(v12, v10);
+  if ( (int)InteractiveControlManager::GetDeviceSupportedWaveforms(v14, a1, (struct _WAVEFORM_INFO **)&Src, (int *)&v18) >= 0 )
   {
-    if ( (unsigned __int64)(int)v20 >= 0xFFFFFFF )
+    if ( (unsigned __int64)(int)v18 >= 0xFFFFFFF )
     {
       v6 = 534;
       goto LABEL_3;
     }
-    v17 = 8 * v20;
-    if ( (int)v13 > 0 && (int)v13 < v17 )
+    v15 = 8 * v18;
+    if ( (int)v11 > 0 && (int)v11 < v15 )
     {
       v6 = 122;
       goto LABEL_3;
     }
-    if ( a2 && Src && (int)v13 >= v17 )
+    if ( a2 && Src && (int)v11 >= v15 )
     {
-      RtlWriteULongToUser(a3, v17);
-      memmove((void *)a2, Src, v17);
+      RtlWriteULongToUser(a3, v15);
+      memmove((void *)a2, Src, v15);
     }
     else
     {
-      RtlWriteULongToUser(a3, v17);
+      RtlWriteULongToUser(a3, v15);
     }
     v5 = 1;
   }

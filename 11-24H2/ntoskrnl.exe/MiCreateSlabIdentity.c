@@ -26,7 +26,7 @@ __int64 __fastcall MiCreateSlabIdentity(__int64 a1, _BYTE *a2)
   CurrentThread = KeGetCurrentThread();
   v3 = (unsigned __int64 *)(a1 + 18296);
   --CurrentThread->SpecialApcDisable;
-  v6 = KeAbPreAcquire(a1 + 18296, 0LL, 0LL);
+  v6 = KeAbPreAcquire(a1 + 18296, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

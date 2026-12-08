@@ -13,16 +13,9 @@ __int64 __fastcall tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTi
         __int64 a2)
 {
   __int64 v4; // r8
-  __int128 v6; // [rsp+20h] [rbp-60h]
-  _OWORD v7[3]; // [rsp+50h] [rbp-30h] BYREF
 
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *(_QWORD *)&v6 = 0x4015028DF35BLL;
-  *((_QWORD *)&v6 + 1) = "RemoteSessionOnStateChangedTipTest";
-  v7[0] = v6;
-  v7[1] = 0x301uLL;
-  v7[2] = 0uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v7);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   _tip_RemoteSessionOnStateChangedTipTest::_tip_RemoteSessionOnStateChangedTipTest((_tip_RemoteSessionOnStateChangedTipTest *)(a1 + 256));
   *(_QWORD *)a1 = &tip2::details::merged_data<_tip_RemoteSessionOnStateChangedTipTest,_tip_RemoteSessionOnStateChangedTipTest>::`vftable';
   *(_DWORD *)(a1 + 384) = 1;

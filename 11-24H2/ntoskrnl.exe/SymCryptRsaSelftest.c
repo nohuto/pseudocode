@@ -59,7 +59,7 @@ void SymCryptRsaSelftest()
   v22[3] = 1;
   v23[0] = 128LL;
   v23[1] = 128LL;
-  v4 = SymCryptRsakeyAllocate(v22, 0LL);
+  v4 = SymCryptRsakeyAllocate(v22);
   v8 = (_DWORD *)v4;
   if ( !v4 )
   {

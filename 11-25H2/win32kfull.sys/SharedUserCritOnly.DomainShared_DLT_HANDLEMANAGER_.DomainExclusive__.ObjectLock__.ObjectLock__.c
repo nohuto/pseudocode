@@ -10,9 +10,9 @@ __int64 __fastcall SharedUserCritOnly::DomainShared<DLT_HANDLEMANAGER>::DomainEx
         __int64 a1)
 {
   unsigned int DLT; // eax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 UserSessionState; // rax
-  __int64 v4; // rdx
-  __int64 v5; // rcx
   bool v6; // zf
   int v7; // esi
   __int64 v8; // rdi
@@ -20,13 +20,13 @@ __int64 __fastcall SharedUserCritOnly::DomainShared<DLT_HANDLEMANAGER>::DomainEx
   DLT = DLT_HANDLEMANAGER::getDLT();
   *(_QWORD *)a1 = GetDomainLockRef(DLT);
   *(_BYTE *)(a1 + 8) = 0;
-  UserSessionState = W32GetUserSessionState();
+  UserSessionState = W32GetUserSessionState(v4, v3);
   *(_BYTE *)(a1 + 24) = 0;
   *(_QWORD *)(a1 + 16) = UserSessionState + 43560;
   *(_QWORD *)(a1 + 32) = 0LL;
   *(_BYTE *)(a1 + 40) = 0;
   *(_BYTE *)(a1 + 48) = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v5, v4) == 1 )
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
   {
     v6 = *(_BYTE *)(a1 + 40) == 0;
     *(_BYTE *)(a1 + 48) = 1;

@@ -11,25 +11,23 @@
  */
 
 __int64 __fastcall winrt::impl::root_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::XamlApplication_WASDK,winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider,winrt::composing,winrt::Microsoft::UI::Xaml::IApplicationOverrides>::subtract_final_reference(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  signed __int64 v3; // rax
-  volatile signed __int64 *v4; // rcx
-  unsigned int v5; // edx
-  signed __int64 v6; // rtt
+  signed __int64 v1; // rax
+  volatile signed __int64 *v2; // rcx
+  unsigned int v3; // edx
+  signed __int64 v4; // rtt
 
-  v3 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 16, 0LL, a3);
-  while ( v3 >= 0 )
+  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 16, 0LL);
+  while ( v1 >= 0 )
   {
-    v5 = v3 - 1;
-    v6 = v3;
-    v3 = _InterlockedCompareExchange64(v4, v3 - 1, v3);
-    if ( v6 == v3 )
+    v3 = v1 - 1;
+    v4 = v1;
+    v1 = _InterlockedCompareExchange64(v2, v1 - 1, v1);
+    if ( v4 == v1 )
     {
-      return v5;
+      return v3;
     }
   }
-  return winrt::impl::weak_ref<1,1>::decrement_strong((volatile signed __int32 *)(2 * v3));
+  return winrt::impl::weak_ref<1,1>::decrement_strong((volatile signed __int32 *)(2 * v1));
 }

@@ -22,46 +22,44 @@ __int64 __fastcall AgileProfferServiceImpl::QueryService(
         void **a4)
 {
   RTL_SRWLOCK *v8; // rsi
-  __int64 *v9; // rax
-  _QWORD *v10; // rax
-  _QWORD *v11; // r8
-  _QWORD *v12; // rax
-  __int64 v13; // rbx
+  _QWORD *v9; // rax
+  _QWORD *v10; // r8
+  _QWORD *v11; // rax
+  __int64 v12; // rbx
   __int64 result; // rax
-  __int64 v15; // rdi
-  _QWORD *v16; // rax
-  int v17; // ebx
-  const char *v18; // r9
-  __int64 v19; // [rsp+20h] [rbp-48h]
-  int v20; // [rsp+20h] [rbp-48h]
-  _OWORD v21[3]; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v14; // rdi
+  _QWORD *v15; // rax
+  int v16; // ebx
+  const char *v17; // r9
+  __int64 v18; // [rsp+20h] [rbp-48h]
+  int v19; // [rsp+20h] [rbp-48h]
+  _OWORD v20[3]; // [rsp+30h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  __int64 v23; // [rsp+70h] [rbp+8h] BYREF
-  _QWORD *v24; // [rsp+78h] [rbp+10h] BYREF
-  __int64 v25; // [rsp+88h] [rbp+20h] BYREF
+  __int64 v22; // [rsp+70h] [rbp+8h] BYREF
+  _QWORD *v23; // [rsp+78h] [rbp+10h] BYREF
+  __int64 v24; // [rsp+88h] [rbp+20h] BYREF
 
   *a4 = 0LL;
   v8 = this + 5;
   AcquireSRWLockShared(this + 5);
-  v9 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         (__int64)&this[2],
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    (__int64)&this[2],
+    &v23);
+  v9 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         &this[2].Ptr,
          &v24);
-  v10 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-          &this[2].Ptr,
-          &v25,
-          *v9);
-  v21[0] = *a2;
+  v20[0] = *a2;
   std::find_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AgileProfferServiceImpl::ServiceItem>>>,_lambda_5d5a78e1fbb25947650712cb16af9083_>(
-    &v23,
-    (_QWORD *)*v10,
-    v11,
-    v21,
-    v19);
-  v12 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    &v22,
+    (_QWORD *)*v9,
+    v10,
+    v20,
+    v18);
+  v11 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
           (__int64)&this[2],
-          &v24);
-  v13 = v23;
-  if ( v23 == *v12 )
+          &v23);
+  v12 = v22;
+  if ( v22 == *v11 )
   {
     if ( v8 )
     {
@@ -73,48 +71,48 @@ __int64 __fastcall AgileProfferServiceImpl::QueryService(
   {
     try
     {
-      v15 = *(_QWORD *)(v23 + 24);
-      v23 = v15;
-      if ( v15 )
+      v14 = *(_QWORD *)(v22 + 24);
+      v22 = v14;
+      if ( v14 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 8LL))(v15);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 8LL))(v14);
       }
-      ++*(_DWORD *)(v13 + 32);
+      ++*(_DWORD *)(v12 + 32);
       if ( v8 )
       {
         ReleaseSRWLockShared(v8);
       }
-      v16 = wil::com_query<IServiceProvider,wil::com_ptr_t<IAgileReference,wil::err_exception_policy> &>(&v24, &v23);
-      v17 = (*(__int64 (__fastcall **)(_QWORD, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)*v16 + 24LL))(
-              *v16,
+      v15 = wil::com_query<IServiceProvider,wil::com_ptr_t<IAgileReference,wil::err_exception_policy> &>(&v23, &v22);
+      v16 = (*(__int64 (__fastcall **)(_QWORD, const struct _GUID *, const struct _GUID *, void **))(*(_QWORD *)*v15 + 24LL))(
+              *v15,
               a2,
               a3,
               a4);
-      if ( v24 )
+      if ( v23 )
       {
-        (*(void (__fastcall **)(_QWORD *, _QWORD))(*v24 + 16LL))(v24, *v24);
+        (*(void (__fastcall **)(_QWORD *, _QWORD))(*v23 + 16LL))(v23, *v23);
       }
-      if ( (unsigned int)(v17 + 2147467263) > 1 )
+      if ( (unsigned int)(v16 + 2147467263) > 1 )
       {
-        if ( v17 < 0 )
+        if ( v16 < 0 )
         {
           wil::details::in1diag3::Throw_Hr(
             retaddr,
             74LL,
             (__int64)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
-            (const char *)(unsigned int)v17,
-            v20);
+            (const char *)(unsigned int)v16,
+            v19);
         }
-        if ( v15 )
+        if ( v14 )
         {
-          (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
         }
         result = 0LL;
       }
       else
       {
-        wil::com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>::~com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>(&v23);
-        result = (unsigned int)v17;
+        wil::com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>::~com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>(&v22);
+        result = (unsigned int)v16;
       }
     }
     catch ( ... )
@@ -123,7 +121,7 @@ __int64 __fastcall AgileProfferServiceImpl::QueryService(
                              retaddr,
                              (void *)0x4D,
                              (unsigned int)"onecoreuap\\internal\\shell\\inc\\AgileProfferServiceImpl.h",
-                             v18);
+                             v17);
     }
   }
   return result;

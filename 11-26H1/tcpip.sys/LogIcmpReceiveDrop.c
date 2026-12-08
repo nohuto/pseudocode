@@ -47,6 +47,6 @@ void __fastcall LogIcmpReceiveDrop(__int64 a1, char a2, char a3, int a4, char a5
   LogEtwIcmpDrop(a1, 1, a2, a3, a4, a5, v14, a6[33], **(_QWORD **)(a6[27] + 16), *(_QWORD *)(a6[28] + 8));
   if ( byte_140231D10 )
   {
-    LogIcmpPktmonDrop(a1, v12, 1LL, a6[1], a2, a3, a6[33], **(void ***)(a6[27] + 16), a4, a7, a8);
+    LogIcmpPktmonDrop(a1, v12, 1, a6[1], a2, a3, a6[33], **(void ***)(a6[27] + 16), a4, a7, a8);
   }
 }

@@ -190,7 +190,7 @@ LABEL_33:
     v29 = v13;
     v38 = v9 + 56;
     v37 = 2;
-    v14 = MiMapViewOfSection(v24, (__int64)v28, &v55, 0LL, &v53, 2, 1u);
+    v14 = MiMapViewOfSection(v24, (__int64)v28, &v55, 0LL, &v53, 2, 1);
     if ( v14 < 0 )
     {
 LABEL_12:
@@ -227,7 +227,7 @@ LABEL_12:
       v23 = 0x7FFFFFFEFFFFLL;
     }
     v42 = v23;
-    v14 = MiMapViewOfSection(v26, (__int64)v41, &v55, 0LL, &v53, 2, 1u);
+    v14 = MiMapViewOfSection(v26, (__int64)v41, &v55, 0LL, &v53, 2, 1);
     if ( v14 < 0 )
     {
       goto LABEL_12;
@@ -253,7 +253,7 @@ LABEL_18:
   *(_QWORD *)(BugCheckParameter2 + 64) = v9;
   ++*(_DWORD *)(BugCheckParameter2 + 52);
   AlpcpInsertResourcePort((__int64)SiloContext, v9);
-  v17 = KeAbPreAcquire((__int64)(v7 + 176), 0LL, 0LL);
+  v17 = KeAbPreAcquire((__int64)(v7 + 176), 0LL);
   v18 = v17;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v7 + 352, 0LL) )
   {

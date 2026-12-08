@@ -12,12 +12,10 @@ xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired *__fastcall xxxLeaveSha
         xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired *this)
 {
   bool v2; // al
-  __int64 v3; // rdx
-  __int64 v4; // rcx
 
   v2 = IS_USERCRIT_OWNED_SHAREDONLY();
   *(_BYTE *)this = v2;
-  if ( !v2 && !IS_USERCRIT_OWNED_EXCLUSIVE(v4, v3) )
+  if ( !v2 && !IS_USERCRIT_OWNED_EXCLUSIVE() )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 145);
   }

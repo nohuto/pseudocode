@@ -14,11 +14,10 @@ void __fastcall CTransitionVisualController::_StopAnimations(CTransitionVisualCo
   struct CWindowData *WindowDataByHwnd; // rbx
   CTopLevelWindow3D *v4; // rcx
   __int64 v5; // r8
-  __int64 v6; // r9
-  int v7; // ecx
-  CTransitionVisualController *v8; // [rsp+30h] [rbp+8h] BYREF
+  int v6; // ecx
+  CTransitionVisualController *v7; // [rsp+30h] [rbp+8h] BYREF
 
-  v8 = this;
+  v7 = this;
   WindowDataByHwnd = (struct CWindowData *)a2;
   if ( !a2[56] && !a2[3] )
   {
@@ -32,16 +31,15 @@ void __fastcall CTransitionVisualController::_StopAnimations(CTransitionVisualCo
     if ( v4 )
     {
       CTopLevelWindow3D::StopAnimation(v4, (__int64)a2, a3);
-      v7 = *((_DWORD *)WindowDataByHwnd + 170);
-      if ( (v7 & 0x30000000) == 0x30000000 || (v7 & 0x100000) != 0 )
+      v6 = *((_DWORD *)WindowDataByHwnd + 170);
+      if ( (v6 & 0x30000000) == 0x30000000 || (v6 & 0x100000) != 0 )
       {
         LOBYTE(v5) = 1;
-        LOBYTE(v8) = 0;
+        LOBYTE(v7) = 0;
         CTransitionVisualController::ForEachOwnedWindow__lambda_95d8fb2efa1b08d320c8654ffeeb34da___(
           (__int64)WindowDataByHwnd,
-          (__int64)&v8,
-          v5,
-          v6);
+          (__int64)&v7,
+          v5);
       }
     }
   }

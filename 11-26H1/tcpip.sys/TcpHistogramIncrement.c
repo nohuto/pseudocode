@@ -26,14 +26,13 @@ void __fastcall TcpHistogramIncrement(__int64 a1, unsigned __int32 a2, unsigned 
   __int64 v13; // r9
   __int64 v14; // rcx
   __int64 v15; // rcx
-  __int64 v16; // rdx
-  __int16 v17; // [rsp+30h] [rbp-148h] BYREF
-  _EVENT_DATA_DESCRIPTOR v18; // [rsp+40h] [rbp-138h] BYREF
-  __int16 *v19; // [rsp+60h] [rbp-118h]
-  __int64 v20; // [rsp+68h] [rbp-110h]
-  _QWORD *v21; // [rsp+70h] [rbp-108h]
-  __int64 v22; // [rsp+78h] [rbp-100h]
-  _QWORD v23[24]; // [rsp+80h] [rbp-F8h] BYREF
+  __int16 v16; // [rsp+30h] [rbp-148h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+40h] [rbp-138h] BYREF
+  __int16 *v18; // [rsp+60h] [rbp-118h]
+  __int64 v19; // [rsp+68h] [rbp-110h]
+  _QWORD *v20; // [rsp+70h] [rbp-108h]
+  __int64 v21; // [rsp+78h] [rbp-100h]
+  _QWORD v22[24]; // [rsp+80h] [rbp-F8h] BYREF
 
   v3 = dword_140230808;
   v5 = a3;
@@ -55,7 +54,7 @@ void __fastcall TcpHistogramIncrement(__int64 a1, unsigned __int32 a2, unsigned 
   NetioHistogramLog((__int64)&TcpCongestionAlgorithmHistogram, *(_BYTE *)(a1 + 792) & 7);
   if ( a2 > v3 && v3 == _InterlockedCompareExchange(&dword_140230808, a2 + 7200000, v3) )
   {
-    memset(v23, 0, sizeof(v23));
+    memset(v22, 0, sizeof(v22));
     v10 = (char *)qword_140230800;
     v11 = 0LL;
     do
@@ -63,7 +62,7 @@ void __fastcall TcpHistogramIncrement(__int64 a1, unsigned __int32 a2, unsigned 
       v12 = 0LL;
       if ( MaximumProcessorCount )
       {
-        v13 = v23[v11];
+        v13 = v22[v11];
         do
         {
           v14 = 3 * v12;
@@ -73,21 +72,21 @@ void __fastcall TcpHistogramIncrement(__int64 a1, unsigned __int32 a2, unsigned 
           *(_QWORD *)&v10[v15] = 0LL;
         }
         while ( (unsigned int)v12 < MaximumProcessorCount );
-        v23[v11] = v13;
+        v22[v11] = v13;
       }
       v11 = (unsigned int)(v11 + 1);
     }
     while ( (unsigned int)v11 < 0x18 );
     if ( (unsigned int)dword_14022C448 > 5 && tlgKeywordOn((__int64)&dword_14022C448, 0x400000000000LL) )
     {
-      v17 = 24;
-      v19 = &v17;
-      v20 = 2LL;
-      v21 = v23;
-      v22 = 192LL;
-      tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_14022C448, byte_1401FBEA3, 0LL, 0LL, 4u, &v18);
+      v16 = 24;
+      v18 = &v16;
+      v19 = 2LL;
+      v20 = v22;
+      v21 = 192LL;
+      tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_14022C448, byte_1401FBEA3, 0LL, 0LL, 4u, &v17);
     }
-    NetioHistogramUpload((__int64)&TcpCongestionAlgorithmHistogram, v11, (__int64)"TcpCongestionAlgorithm");
-    NetioHistogramUpload((__int64)&TcpConnectionSetupTimeHistogram, v16, (__int64)"TcpConnectionSetupTime");
+    NetioHistogramUpload((__int64)&TcpCongestionAlgorithmHistogram);
+    NetioHistogramUpload((__int64)&TcpConnectionSetupTimeHistogram);
   }
 }

@@ -8,14 +8,14 @@
  *     MiUnlinkPageFromListEx
  */
 
-__int64 __fastcall MiWalkResetCommitPte(__int64 a1, _QWORD *a2, __int64 a3)
+__int64 __fastcall MiWalkResetCommitPte(__int64 a1, _QWORD *a2, int a3)
 {
   ULONG_PTR v4; // rax
   ULONG_PTR v5; // rbx
 
-  if ( !(_DWORD)a3 && (*a2 & 0xC01LL) == 0x800 )
+  if ( !a3 && (*a2 & 0xC01LL) == 0x800 )
   {
-    v4 = MiLockTransitionLeafPageEx((ULONG_PTR)a2, 0LL, a3);
+    v4 = MiLockTransitionLeafPageEx((ULONG_PTR)a2, 0LL, 0);
     v5 = v4;
     if ( v4 )
     {

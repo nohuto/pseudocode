@@ -22,7 +22,7 @@ void __fastcall CmpRemoveFromDelayedClose(__int64 a1)
   _QWORD *v7; // rcx
   signed __int32 v8[10]; // [rsp+0h] [rbp-28h] BYREF
 
-  v2 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL);
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(1uLL);
   if ( KiIrqlFlags )

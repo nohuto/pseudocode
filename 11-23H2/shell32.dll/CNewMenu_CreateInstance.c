@@ -53,7 +53,7 @@ LABEL_8:
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
       goto LABEL_9;
     }
-    if ( InlineIsEqualGUID(a2, &GUID_bcfce0a0_ec17_11d0_8d10_00a0c90f2719, v14 + 6)
+    if ( InlineIsEqualGUID(a2, &GUID_bcfce0a0_ec17_11d0_8d10_00a0c90f2719)
       || InlineIsEqualGUID(a2, &GUID_000214f4_0000_0000_c000_000000000046)
       || InlineIsEqualGUID(v10, &GUID_000214e4_0000_0000_c000_000000000046) )
     {
@@ -61,8 +61,8 @@ LABEL_8:
     }
     else
     {
-      if ( !InlineIsEqualGUID(v11, &GUID_000214e8_0000_0000_c000_000000000046, v7 + 8)
-        && !InlineIsEqualGUID(a2, &GUID_04b0f1a7_9490_44bc_96e1_4296a31252e2, v12 + 8) )
+      if ( !InlineIsEqualGUID(v11, &GUID_000214e8_0000_0000_c000_000000000046)
+        && !InlineIsEqualGUID(a2, &GUID_04b0f1a7_9490_44bc_96e1_4296a31252e2) )
       {
         v8 = -2147467262;
 LABEL_7:

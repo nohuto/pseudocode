@@ -14,29 +14,26 @@ void __fastcall tip::details::test_merged_data<_tip_EduThemeInstalled>::serializ
         char a3)
 {
   __int64 v3; // rbx
-  __int64 v6; // r8
-  __int64 v7; // rcx
-  __int64 v8; // rax
-  __int64 v9; // rbx
+  __int64 v6; // rcx
+  __int64 v7; // rax
+  __int64 v8; // rbx
 
   v3 = a2 + 32;
   if ( (a3 & 1) != 0 )
   {
-    v6 = a1 + 176;
-    v7 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v3 + 32LL) + 32LL);
-    *(_QWORD *)(v7 + 408) = "test";
+    v6 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v3 + 32LL) + 32LL);
+    *(_QWORD *)(v6 + 408) = "test";
     cereal::OutputArchive<cereal::JSONOutputArchive,0>::process<_tip_EduThemeInstalled &>(
-      *(_QWORD *)(v7 + 32),
-      (a1 + 176) & ((unsigned __int128)-(__int128)a1 >> 64),
-      v6);
+      *(_QWORD *)(v6 + 32),
+      (a1 + 176) & ((unsigned __int128)-(__int128)a1 >> 64));
   }
   if ( (a3 & 2) != 0 )
   {
-    v8 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v3 + 32LL) + 32LL);
-    v9 = *(_QWORD *)(v8 + 32);
-    *(_QWORD *)(v8 + 408) = "metrics";
-    cereal::JSONOutputArchive::startNode(*(cereal::JSONOutputArchive **)(v9 + 32));
+    v7 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v3 + 32LL) + 32LL);
+    v8 = *(_QWORD *)(v7 + 32);
+    *(_QWORD *)(v7 + 408) = "metrics";
+    cereal::JSONOutputArchive::startNode(*(cereal::JSONOutputArchive **)(v8 + 32));
     *(_DWORD *)(a1 + 152) = 0;
-    cereal::JSONOutputArchive::finishNode(*(cereal::JSONOutputArchive **)(v9 + 32));
+    cereal::JSONOutputArchive::finishNode(*(cereal::JSONOutputArchive **)(v8 + 32));
   }
 }

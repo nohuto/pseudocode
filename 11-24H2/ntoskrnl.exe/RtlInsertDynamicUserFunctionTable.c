@@ -62,7 +62,7 @@ __int64 __fastcall RtlInsertDynamicUserFunctionTable(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   Process = CurrentThread->Process;
   --CurrentThread->SpecialApcDisable;
-  v6 = KeAbPreAcquire((__int64)&Process[3].SwapListEntry, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&Process[3].SwapListEntry, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&Process[3].SwapListEntry, 0LL) )
   {

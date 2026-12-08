@@ -30,10 +30,7 @@ __int64 __fastcall CCrossProcessControl<StaticControlData_V1,VolatileControlData
   {
     v4 = -2005139437;
 LABEL_7:
-    AudCPTraceLoggingErrorHelper(
-      "CCrossProcessControl<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::Stop",
-      1702LL,
-      v4);
+    AudCPTraceLoggingErrorHelper("CCrossProcessControl<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::Stop");
     goto LABEL_10;
   }
   v5 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 88LL) + 164LL);

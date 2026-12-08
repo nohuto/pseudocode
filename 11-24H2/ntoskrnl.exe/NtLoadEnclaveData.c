@@ -50,7 +50,7 @@ NTSTATUS NtLoadEnclaveData(
   void *v22; // rbx
   NTSTATUS SectionIntoVsmEnclave; // r15d
   NTSTATUS v24; // eax
-  unsigned __int64 v25; // r15
+  __int64 v25; // r15
   HANDLE v26; // rbx
   _QWORD *v27; // r13
   int v28; // r15d

@@ -33,8 +33,7 @@ __int64 __fastcall MiSplitPfnBitMaps(__int64 a1, unsigned __int64 a2, __int64 a3
     if ( !(unsigned int)MiSplitBitmapPages(
                           8u,
                           *(_QWORD *)(a1 + 16LL * i + 16336) + ((a2 / v9) >> 3),
-                          8 * (((v10 + 7) >> 3) - ((a2 / v9) >> 3)),
-                          0LL) )
+                          8 * (((v10 + 7) >> 3) - ((a2 / v9) >> 3))) )
     {
       return 0LL;
     }
@@ -48,13 +47,11 @@ __int64 __fastcall MiSplitPfnBitMaps(__int64 a1, unsigned __int64 a2, __int64 a3
     && !(unsigned int)MiSplitBitmapPages(
                         8u,
                         *(_QWORD *)(a1 + 16376) + 2 * (a2 >> 4),
-                        8 * (2 * ((unsigned __int64)(v3 + 15) >> 4) - 2 * (a2 >> 4)),
-                        0LL)
+                        8 * (2 * ((unsigned __int64)(v3 + 15) >> 4) - 2 * (a2 >> 4)))
     || !(unsigned int)MiSplitBitmapPages(
                         8u,
                         *(_QWORD *)(a1 + 0x4000) + 2 * (a2 >> 9),
-                        8 * (2 * ((unsigned __int64)(v3 + 511) >> 9) - 2 * (a2 >> 9)),
-                        0LL) )
+                        8 * (2 * ((unsigned __int64)(v3 + 511) >> 9) - 2 * (a2 >> 9))) )
   {
     return 0LL;
   }
@@ -65,8 +62,7 @@ __int64 __fastcall MiSplitPfnBitMaps(__int64 a1, unsigned __int64 a2, __int64 a3
     if ( !(unsigned int)MiSplitBitmapPages(
                           8u,
                           *(_QWORD *)(a1 + 16LL * j + 16400) + ((a2 / v12) >> 3),
-                          8 * (((v14 + 7) >> 3) - ((a2 / v12) >> 3)),
-                          0LL) )
+                          8 * (((v14 + 7) >> 3) - ((a2 / v12) >> 3))) )
     {
       return 0LL;
     }
@@ -78,8 +74,7 @@ __int64 __fastcall MiSplitPfnBitMaps(__int64 a1, unsigned __int64 a2, __int64 a3
   if ( !(unsigned int)MiSplitBitmapPages(
                         8u,
                         *(_QWORD *)(a1 + 16440) + 4 * (a2 >> 18),
-                        8 * (4 * ((unsigned __int64)(v3 + 0x3FFFF) >> 18) - 4 * (a2 >> 18)),
-                        0LL) )
+                        8 * (4 * ((unsigned __int64)(v3 + 0x3FFFF) >> 18) - 4 * (a2 >> 18))) )
   {
     return 0LL;
   }
@@ -90,7 +85,6 @@ __int64 __fastcall MiSplitPfnBitMaps(__int64 a1, unsigned __int64 a2, __int64 a3
   LOBYTE(v7) = (unsigned int)MiSplitBitmapPages(
                                8u,
                                *(_QWORD *)(a1 + 17728) + 2 * (a2 >> 9),
-                               8 * (2 * ((unsigned __int64)(v3 + 511) >> 9) - 2 * (a2 >> 9)),
-                               0LL) != 0;
+                               8 * (2 * ((unsigned __int64)(v3 + 511) >> 9) - 2 * (a2 >> 9))) != 0;
   return v7;
 }

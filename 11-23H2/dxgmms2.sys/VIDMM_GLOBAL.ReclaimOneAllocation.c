@@ -91,29 +91,30 @@ __int64 __fastcall VIDMM_GLOBAL::ReclaimOneAllocation(
   __int64 v66; // rcx
   __int64 v67; // rcx
   __int64 v68; // r8
-  unsigned __int64 *v69; // [rsp+20h] [rbp-E0h]
+  __int64 v69; // [rsp+20h] [rbp-E0h]
   __int64 v70; // [rsp+28h] [rbp-D8h]
   __int64 v71; // [rsp+30h] [rbp-D0h]
-  char v72; // [rsp+50h] [rbp-B0h]
-  unsigned __int8 v73[7]; // [rsp+51h] [rbp-AFh] BYREF
-  VIDMM_GLOBAL *v74; // [rsp+58h] [rbp-A8h]
-  unsigned __int64 v75; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v76; // [rsp+68h] [rbp-98h] BYREF
-  enum _D3DDDI_RECLAIM_RESULT *v77; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v78; // [rsp+78h] [rbp-88h]
-  struct VIDMM_PAGING_QUEUE *v79; // [rsp+80h] [rbp-80h] BYREF
-  unsigned __int64 v80; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v81; // [rsp+90h] [rbp-70h]
-  _QWORD v82[12]; // [rsp+A0h] [rbp-60h] BYREF
+  __int64 v72; // [rsp+38h] [rbp-C8h]
+  char v73; // [rsp+50h] [rbp-B0h]
+  unsigned __int8 v74[7]; // [rsp+51h] [rbp-AFh] BYREF
+  VIDMM_GLOBAL *v75; // [rsp+58h] [rbp-A8h]
+  unsigned __int64 v76; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v77; // [rsp+68h] [rbp-98h] BYREF
+  enum _D3DDDI_RECLAIM_RESULT *v78; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v79; // [rsp+78h] [rbp-88h]
+  struct VIDMM_PAGING_QUEUE *v80; // [rsp+80h] [rbp-80h] BYREF
+  unsigned __int64 v81; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v82; // [rsp+90h] [rbp-70h]
+  _QWORD v83[12]; // [rsp+A0h] [rbp-60h] BYREF
   _KAPC_STATE ApcState; // [rsp+100h] [rbp+0h] BYREF
-  _KAPC_STATE v84; // [rsp+130h] [rbp+30h] BYREF
-  _KAPC_STATE v85; // [rsp+160h] [rbp+60h] BYREF
+  _KAPC_STATE v85; // [rsp+130h] [rbp+30h] BYREF
+  _KAPC_STATE v86; // [rsp+160h] [rbp+60h] BYREF
 
-  v80 = (unsigned __int64)a4;
-  v75 = (unsigned __int64)a3;
-  v79 = a2;
-  v74 = this;
-  v77 = a5;
+  v81 = (unsigned __int64)a4;
+  v76 = (unsigned __int64)a3;
+  v80 = a2;
+  v75 = this;
+  v78 = a5;
   if ( g_IsInternalReleaseOrDbg )
   {
     *(_QWORD *)(WdLogNewEntry5_WdTrace(this) + 24) = a3;
@@ -123,15 +124,7 @@ __int64 __fastcall VIDMM_GLOBAL::ReclaimOneAllocation(
   if ( (v8 & 0x40) != 0 && !a5 )
   {
     WdLogSingleEntry1(1LL, (__int64)a3);
-    DxgkLogInternalTriageEvent(
-      v39,
-      0x40000LL,
-      v40,
-      (__int64)L"Allocation 0x%p was marked as decommittable, but the caller did not provide a result output",
-      (__int64)a3,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v39, 0x40000LL, v40);
     VidSchMarkDeviceAsError(a3[1][4], 0x14u, 0LL);
     return 3221225485LL;
   }
@@ -140,14 +133,14 @@ __int64 __fastcall VIDMM_GLOBAL::ReclaimOneAllocation(
   if ( (v9 & 8) != 0 )
   {
     v11 = 1;
-    v78 = 1LL;
+    v79 = 1LL;
   }
   else
   {
     v11 = 0;
-    v78 = 0LL;
+    v79 = 0LL;
   }
-  LODWORD(v76) = v11;
+  LODWORD(v77) = v11;
   if ( v10 )
   {
     VIDMM_GLOBAL::ForceDecommitOffer(this, (struct VIDMM_ALLOC *)a3);
@@ -156,7 +149,7 @@ __int64 __fastcall VIDMM_GLOBAL::ReclaimOneAllocation(
   {
     VIDMM_GLOBAL::ForceDiscardOffer(this, (struct VIDMM_ALLOC *)a3);
   }
-  v72 = 0;
+  v73 = 0;
   KeEnterCriticalRegion();
   if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)this + 4997, 0) )
   {
@@ -186,20 +179,24 @@ __int64 __fastcall VIDMM_GLOBAL::ReclaimOneAllocation(
   if ( *(_QWORD *)(v7 + 456) )
   {
     VIDMM_GLOBAL::RemoveAllocationFromDecommitList(this, (struct _VIDMM_GLOBAL_ALLOC *)v7);
-    v72 = 1;
+    v73 = 1;
   }
   *((_QWORD *)this + 4998) = 0LL;
   ExReleasePushLockExclusiveEx((PULONG_PTR)this + 4997, 0);
   KeLeaveCriticalRegion();
   v17 = v7 + 296;
-  v81 = v7 + 296;
+  v82 = v7 + 296;
   KeEnterCriticalRegion();
   if ( *(struct _KTHREAD **)(v7 + 320) == KeGetCurrentThread() )
   {
     if ( *(int *)(v7 + 328) <= 0 )
     {
       WdLogSingleEntry1(1LL, 491LL);
-      DxgkLogInternalTriageEvent(v41, 262146LL, v42, (__int64)L"m_OwnerAcquireCount > 0", 491LL, 0LL, 0LL, 0LL);
+      v72 = 0LL;
+      v71 = 0LL;
+      v70 = 0LL;
+      v69 = 491LL;
+      DxgkLogInternalTriageEvent(v41, 262146LL, v42);
     }
     ++*(_DWORD *)(v7 + 328);
   }
@@ -221,12 +218,20 @@ __int64 __fastcall VIDMM_GLOBAL::ReclaimOneAllocation(
     if ( *(_QWORD *)(v7 + 320) )
     {
       WdLogSingleEntry1(1LL, 515LL);
-      DxgkLogInternalTriageEvent(v44, 262146LL, v45, (__int64)L"NULL == m_OwningThread", 515LL, 0LL, 0LL, 0LL);
+      v72 = 0LL;
+      v71 = 0LL;
+      v70 = 0LL;
+      v69 = 515LL;
+      DxgkLogInternalTriageEvent(v44, 262146LL, v45);
     }
     if ( *(_DWORD *)(v7 + 328) )
     {
       WdLogSingleEntry1(1LL, 516LL);
-      DxgkLogInternalTriageEvent(v46, 262146LL, v47, (__int64)L"0 == m_OwnerAcquireCount", 516LL, 0LL, 0LL, 0LL);
+      v72 = 0LL;
+      v71 = 0LL;
+      v70 = 0LL;
+      v69 = 516LL;
+      DxgkLogInternalTriageEvent(v46, 262146LL, v47);
     }
     *(_QWORD *)(v7 + 320) = KeGetCurrentThread();
     *(_DWORD *)(v7 + 328) = 1;
@@ -239,7 +244,7 @@ __int64 __fastcall VIDMM_GLOBAL::ReclaimOneAllocation(
   {
     v23 = 0;
     v24 = (*(_DWORD *)(v7 + 76) & 0x20) != 0;
-    if ( v72 )
+    if ( v73 )
     {
       v21 = *(_QWORD *)(*(_QWORD *)(v7 + 88) + 8LL);
       _InterlockedExchangeAdd64((volatile signed __int64 *)(*(_QWORD *)(v21 + 32) + 456LL), -*(_QWORD *)(v7 + 8));
@@ -248,26 +253,26 @@ __int64 __fastcall VIDMM_GLOBAL::ReclaimOneAllocation(
     {
 LABEL_27:
       *(_DWORD *)(v7 + 76) &= ~0x40u;
-      v25 = v77;
-      if ( !v77 )
+      v25 = v78;
+      if ( !v78 )
       {
-        v26 = v76;
+        v26 = v77;
         *(_BYTE *)(v7 + 82) = 0;
 LABEL_34:
-        v27 = v75;
+        v27 = v76;
         if ( bTracingEnabled && (byte_1C0076A41 & 1) != 0 )
         {
           LOBYTE(v70) = v22;
-          LOBYTE(v69) = *(_BYTE *)(**(_QWORD **)v75 + 472LL);
-          McTemplateK0puu_EtwWriteTransfer(**(_QWORD **)v75, &EventReclaimAllocation, v18, v75, v69, v70);
+          LOBYTE(v69) = *(_BYTE *)(**(_QWORD **)v76 + 472LL);
+          McTemplateK0puu_EtwWriteTransfer(**(_QWORD **)v76, &EventReclaimAllocation, v18, v76, v69, v70);
         }
-        v75 = 0LL;
+        v76 = 0LL;
         if ( v26 || (_DWORD)v22 == 3 || (_DWORD)v22 == 2 && (*(_DWORD *)(v7 + 72) & 0x40) != 0 || !*(_DWORD *)(v7 + 112) )
         {
           if ( g_IsInternalReleaseOrDbg )
           {
             v65 = (_QWORD *)WdLogNewEntry5_WdTrace(v21);
-            v65[4] = v78;
+            v65[4] = v79;
             v65[3] = v27;
             v65[5] = v22;
             v66 = (*(_DWORD *)(v7 + 72) >> 6) & 1;
@@ -276,18 +281,18 @@ LABEL_34:
           }
           v31 = (enum _D3DDDI_RECLAIM_RESULT *)(v7 + 272);
           v32 = *(enum _D3DDDI_RECLAIM_RESULT **)(v7 + 272);
-          v77 = v31;
-          v78 = (__int64)v32;
+          v78 = v31;
+          v79 = (__int64)v32;
           if ( v32 != v31 )
           {
-            v33 = v74;
+            v33 = v75;
             do
             {
               v34 = (enum _D3DDDI_RECLAIM_RESULT *)*((_QWORD *)v32 - 2);
               v35 = v32 - 4;
               if ( v34 != v32 - 4 )
               {
-                v36 = v79;
+                v36 = v80;
                 do
                 {
                   v37 = v34 - 10;
@@ -295,13 +300,13 @@ LABEL_34:
                   {
                     if ( ((*((_BYTE *)v37 + 25) & 1) != 0) | *((_DWORD *)v37 + 42) )
                     {
-                      memset(v82, 0, 0x58uLL);
-                      LODWORD(v82[0]) = 210;
-                      v82[2] = v34 - 10;
-                      v23 = VIDMM_GLOBAL::QueueDeferredCommand(v33, v36, (struct _VIDMM_DEFERRED_COMMAND *)v82, 0, &v75);
+                      memset(v83, 0, 0x58uLL);
+                      LODWORD(v83[0]) = 210;
+                      v83[2] = v34 - 10;
+                      v23 = VIDMM_GLOBAL::QueueDeferredCommand(v33, v36, (struct _VIDMM_DEFERRED_COMMAND *)v83, 0, &v76);
                       if ( (v37[7] & 0x20) != 0 )
                       {
-                        *((_QWORD *)v37 + 37) = v75;
+                        *((_QWORD *)v37 + 37) = v76;
                         *((_QWORD *)v37 + 34) = v36;
                       }
                     }
@@ -309,15 +314,15 @@ LABEL_34:
                   v34 = *(enum _D3DDDI_RECLAIM_RESULT **)v34;
                 }
                 while ( v34 != v35 );
-                v32 = (enum _D3DDDI_RECLAIM_RESULT *)v78;
-                v31 = v77;
+                v32 = (enum _D3DDDI_RECLAIM_RESULT *)v79;
+                v31 = v78;
               }
               v32 = *(enum _D3DDDI_RECLAIM_RESULT **)v32;
-              v78 = (__int64)v32;
+              v79 = (__int64)v32;
             }
             while ( v32 != v31 );
           }
-          v17 = v81;
+          v17 = v82;
         }
         else if ( g_IsInternalReleaseOrDbg )
         {
@@ -329,18 +334,18 @@ LABEL_34:
           v63[7] = 1LL;
           v63[6] = v64;
         }
-        v28 = v74;
+        v28 = v75;
         goto LABEL_45;
       }
       if ( (_DWORD)v22 == 1 )
       {
-        *v77 = D3DDDI_RECLAIM_RESULT_OK;
+        *v78 = D3DDDI_RECLAIM_RESULT_OK;
       }
       else
       {
         if ( (_DWORD)v22 == 3 )
         {
-          *v77 = D3DDDI_RECLAIM_RESULT_DISCARDED;
+          *v78 = D3DDDI_RECLAIM_RESULT_DISCARDED;
         }
         if ( v24
           && !*(_QWORD *)(v7 + 120)
@@ -348,8 +353,8 @@ LABEL_34:
           && !*(_BYTE *)(v7 + 83)
           && (*(_DWORD *)(v7 + 76) & 8) != 0 )
         {
-          v26 = v76;
-          if ( !(_DWORD)v76 )
+          v26 = v77;
+          if ( !(_DWORD)v77 )
           {
             v59 = *(_QWORD *)(v7 + 88);
             if ( v59 )
@@ -357,21 +362,25 @@ LABEL_34:
               v21 = *(_QWORD *)(v59 + 8);
               if ( v21 )
               {
-                memset(&v85, 0, sizeof(v85));
-                KeStackAttachProcess(*(PRKPROCESS *)v21, &v85);
+                memset(&v86, 0, sizeof(v86));
+                KeStackAttachProcess(*(PRKPROCESS *)v21, &v86);
                 v60 = *(_QWORD **)(v7 + 88);
                 if ( (**(_DWORD **)(v7 + 552) & 0x20000000) != 0 )
                 {
-                  v76 = v60[2];
-                  v77 = *(enum _D3DDDI_RECLAIM_RESULT **)(v7 + 8);
+                  v77 = v60[2];
+                  v78 = *(enum _D3DDDI_RECLAIM_RESULT **)(v7 + 8);
                   VirtualMemoryInterface = DxgkGetVirtualMemoryInterface();
-                  v62 = (*(__int64 (__fastcall **)(__int64, __int64 *, _QWORD, enum _D3DDDI_RECLAIM_RESULT **, int, int))VirtualMemoryInterface)(
+                  LODWORD(v70) = 4;
+                  LODWORD(v69) = 0x1000000;
+                  v62 = (*(__int64 (__fastcall **)(__int64, __int64 *, _QWORD, enum _D3DDDI_RECLAIM_RESULT **, __int64, __int64, __int64, __int64))VirtualMemoryInterface)(
                           -1LL,
-                          &v76,
-                          0LL,
                           &v77,
-                          0x1000000,
-                          4);
+                          0LL,
+                          &v78,
+                          v69,
+                          v70,
+                          v71,
+                          v72);
                 }
                 else
                 {
@@ -380,7 +389,7 @@ LABEL_34:
                           v60[3]);
                 }
                 v23 = v62;
-                KeUnstackDetachProcess(&v85);
+                KeUnstackDetachProcess(&v86);
                 if ( v23 < 0 )
                 {
                   *(_BYTE *)(v7 + 82) = 0;
@@ -417,8 +426,8 @@ LABEL_124:
           goto LABEL_34;
         }
       }
-      v26 = v76;
-      if ( !(_DWORD)v76 )
+      v26 = v77;
+      if ( !(_DWORD)v77 )
       {
         goto LABEL_34;
       }
@@ -426,9 +435,9 @@ LABEL_124:
     }
     if ( v10
       || (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v7 + 88) + 8LL) + 112LL) & 4) != 0
-      || (v23 = VIDMM_GLOBAL::CommitGlobalBackingStore(v74, (struct _VIDMM_GLOBAL_ALLOC *)v7), v23 < 0) )
+      || (v23 = VIDMM_GLOBAL::CommitGlobalBackingStore(v75, (struct _VIDMM_GLOBAL_ALLOC *)v7), v23 < 0) )
     {
-      v28 = v74;
+      v28 = v75;
     }
     else
     {
@@ -444,8 +453,8 @@ LABEL_100:
         v51 = (PRKPROCESS *)*(v50 - 6);
         memset(&ApcState, 0, sizeof(ApcState));
         KeStackAttachProcess(*v51, &ApcState);
-        v73[0] = 1;
-        v23 = VIDMM_GLOBAL::CommitLocalBackingStore(v74, (struct _VIDMM_LOCAL_ALLOC *)(v50 - 7), v73, 0LL);
+        v74[0] = 1;
+        v23 = VIDMM_GLOBAL::CommitLocalBackingStore(v75, (struct _VIDMM_LOCAL_ALLOC *)(v50 - 7), v74, 0LL);
         KeUnstackDetachProcess(&ApcState);
         if ( v23 < 0 )
         {
@@ -458,48 +467,32 @@ LABEL_100:
         }
       }
       WdLogSingleEntry1(1LL, (__int64)(v50 - 7));
-      DxgkLogInternalTriageEvent(
-        v52,
-        0x40000LL,
-        v53,
-        (__int64)L"Failed to recommit the backing store for local alloc %p during Reclaim",
-        (__int64)(v50 - 7),
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v52, 0x40000LL, v53);
       v54 = v50[1];
       if ( v54 != v7 + 272 )
       {
-        v55 = v74;
+        v55 = v75;
         do
         {
           v56 = *(PRKPROCESS **)(v54 - 48);
-          memset(&v84, 0, sizeof(v84));
-          KeStackAttachProcess(*v56, &v84);
+          memset(&v85, 0, sizeof(v85));
+          KeStackAttachProcess(*v56, &v85);
           VIDMM_GLOBAL::UncommitLocalBackingStore(v55, (struct _VIDMM_LOCAL_ALLOC *)(v54 - 56), 1);
-          KeUnstackDetachProcess(&v84);
+          KeUnstackDetachProcess(&v85);
           v54 = *(_QWORD *)(v54 + 8);
         }
         while ( v54 != v7 + 272 );
         v17 = v7 + 296;
       }
-      v28 = v74;
-      VIDMM_GLOBAL::UncommitGlobalBackingStore(v74, (struct _VIDMM_GLOBAL_ALLOC *)v7, 0);
+      v28 = v75;
+      VIDMM_GLOBAL::UncommitGlobalBackingStore(v75, (struct _VIDMM_GLOBAL_ALLOC *)v7, 0);
     }
     v23 = 0;
-    *(_WORD *)(*(_QWORD *)(v75 + 96) + 4LL) = 3;
-    *v77 = D3DDDI_RECLAIM_RESULT_NOT_COMMITTED;
+    *(_WORD *)(*(_QWORD *)(v76 + 96) + 4LL) = 3;
+    *v78 = D3DDDI_RECLAIM_RESULT_NOT_COMMITTED;
     _InterlockedIncrement(&dword_1C00768D4);
     WdLogSingleEntry1(6LL, v7);
-    DxgkLogInternalTriageEvent(
-      v57,
-      262145LL,
-      v58,
-      (__int64)L"Failed to recommit global alloc 0x%p backing store",
-      v7,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v57, 262145LL, v58);
 LABEL_45:
     if ( *(struct _KTHREAD **)(v17 + 24) != KeGetCurrentThread() )
     {
@@ -508,7 +501,7 @@ LABEL_45:
     if ( *(int *)(v17 + 32) <= 0 )
     {
       WdLogSingleEntry1(1LL, 535LL);
-      DxgkLogInternalTriageEvent(v67, 262146LL, v68, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v67, 262146LL, v68);
     }
     if ( (*(_DWORD *)(v17 + 32))-- == 1 )
     {
@@ -518,30 +511,22 @@ LABEL_45:
     KeLeaveCriticalRegion();
     if ( v23 == 259 )
     {
-      if ( v80 )
+      if ( v81 )
       {
-        *(_QWORD *)v80 = v75;
+        *(_QWORD *)v81 = v76;
       }
       else
       {
-        v79 = (struct VIDMM_PAGING_QUEUE *)*((_QWORD *)v79 + 11);
-        v80 = v75;
-        VIDMM_GLOBAL::WaitForFences(v28, &v79, &v80, 1u, 0LL);
+        v80 = (struct VIDMM_PAGING_QUEUE *)*((_QWORD *)v80 + 11);
+        v81 = v76;
+        VIDMM_GLOBAL::WaitForFences(v28, &v80, &v81, 1u, 0LL);
         return 0;
       }
     }
     return (unsigned int)v23;
   }
   WdLogSingleEntry1(1LL, (__int64)a3);
-  DxgkLogInternalTriageEvent(
-    v48,
-    0x40000LL,
-    v49,
-    (__int64)L"Reclaiming allocation 0x%p that has not been offered.\n",
-    (__int64)a3,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v48, 0x40000LL, v49);
   if ( a5 )
   {
     *a5 = D3DDDI_RECLAIM_RESULT_DISCARDED;

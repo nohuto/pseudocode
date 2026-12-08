@@ -18,10 +18,8 @@ NTSTATUS NtUserSetForegroundWindowForApplication(HWND WindowHandle)
   NTSTATUS v6; // esi
   const struct tagWND *v7; // rdi
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
   int IsPartOfCompositeApplication; // eax
-  __int64 v12; // rdx
+  __int64 v10; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = EnterCrit(0LL, 0LL);
@@ -35,13 +33,13 @@ NTSTATUS NtUserSetForegroundWindowForApplication(HWND WindowHandle)
     if ( (_DWORD)v4 != 669 && (_DWORD)v4 != 671 )
     {
       Win32HM_LockIntoThread<0>(v2, v3, BugCheckParameter3);
-      IsPartOfCompositeApplication = CoreWindowProp::IsPartOfCompositeApplication(v7, v8, v9, v10);
+      IsPartOfCompositeApplication = CoreWindowProp::IsPartOfCompositeApplication(v7, v8);
       v6 = (unsigned __int8)xxxSetForegroundWindowWithOptions(
                               (__int64)v7,
                               2LL,
                               IsPartOfCompositeApplication != 0 ? 0x40 : 0,
-                              1LL);
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v12);
+                              1);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
     }
   }
   UserSessionSwitchLeaveCrit(v5, v4);

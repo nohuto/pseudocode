@@ -69,7 +69,7 @@ LABEL_12:
     }
     if ( v13 )
     {
-      xxxCallHook(2LL, v12, 0LL, 10);
+      xxxCallHook(2, v12, 0LL, 10);
       PostShellHookMessagesEx(2u, v12, 0LL);
     }
     v15 = v12;
@@ -98,7 +98,7 @@ LABEL_29:
   PostIAMShellHookMessage(v14 != 0 ? 26 : 29, v12);
   if ( v13 )
   {
-    xxxCallHook(1LL, v12, 0LL, 10);
+    xxxCallHook(1, v12, 0LL, 10);
     PostShellHookMessagesEx(1u, v12, 0LL);
   }
 LABEL_30:

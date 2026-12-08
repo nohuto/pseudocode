@@ -37,7 +37,7 @@ void __fastcall KeCleanupImageTracepoints(__int64 a1)
     CurrentThread = KeGetCurrentThread();
     v4 = v2 + *(unsigned int *)(a1 + 64) - 1LL;
     --CurrentThread->KernelApcDisable;
-    v5 = KeAbPreAcquire((__int64)&KiTpStateLock, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)&KiTpStateLock, 0LL);
     v6 = _interlockedbittestandset64((volatile signed __int32 *)&KiTpStateLock, 0LL);
     v7 = v5;
     if ( v6 )

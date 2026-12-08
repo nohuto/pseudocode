@@ -43,7 +43,7 @@ void __fastcall xxxSetPKLinThreads(struct tagKL *a1, struct tagKL *a2)
     && *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20080)
     && *(struct tagKL **)(*(_QWORD *)(W32GetUserSessionState(v10, v9) + 20080) + 480LL) == a2 )
   {
-    xxxChangeForegroundKeyboardTable(a2, a1, 1u);
+    xxxChangeForegroundKeyboardTable((__int64)a2, (__int64)a1, 1LL);
   }
   if ( (_DWORD)v8 )
   {

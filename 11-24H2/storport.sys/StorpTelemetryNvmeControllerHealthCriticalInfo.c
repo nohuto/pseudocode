@@ -87,7 +87,7 @@ void __fastcall StorpTelemetryNvmeControllerHealthCriticalInfo(
 
   if ( (unsigned int)dword_140175178 > 5 )
   {
-    if ( tlgKeywordOn(a1, 0x800000000000LL, a3, a1) )
+    if ( tlgKeywordOn(a1, 0x800000000000LL) )
     {
       v16 = *(_QWORD *)(v15 + 128);
       v37 = 16LL;

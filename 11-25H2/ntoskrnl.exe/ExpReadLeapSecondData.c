@@ -49,7 +49,7 @@ void __fastcall ExpReadLeapSecondData(bool *a1, char a2)
   Pool2 = 0LL;
   v6 = 0LL;
   --CurrentThread->KernelApcDisable;
-  v7 = KeAbPreAcquire((__int64)&ExpLeapSecondDataLock, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&ExpLeapSecondDataLock, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpLeapSecondDataLock, 0LL) )
   {

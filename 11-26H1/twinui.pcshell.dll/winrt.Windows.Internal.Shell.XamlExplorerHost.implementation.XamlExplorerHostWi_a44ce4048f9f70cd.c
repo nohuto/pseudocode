@@ -17,10 +17,10 @@ __int64 __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
         LPARAM a4)
 {
   __int64 result; // rax
-  __int64 v9; // rax
+  LPARAM v9; // rax
   __int64 *v10; // rax
   __int64 v11; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v12; // [rsp+38h] [rbp-40h] BYREF
+  LPARAM v12; // [rsp+38h] [rbp-40h] BYREF
   char v13[8]; // [rsp+40h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
 
@@ -41,8 +41,8 @@ __int64 __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
       v12 = v9;
       v10 = winrt::make<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,bool const &,HWND__ * const &>(
               &v11,
-              v13,
-              &v12);
+              (__int64)v13,
+              (__int64)&v12);
       winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::operator()<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>(
         (RTL_SRWLOCK *)this + 10,
         (__int64)this,

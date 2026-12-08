@@ -62,8 +62,8 @@ LABEL_5:
     }
     else
     {
-      if ( InlineIsEqualGUID(v12, &GUID_5db2128c_bff9_4f32_872d_d0ece6e1d3aa, v11 + 8)
-        || InlineIsEqualGUID(v13, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, v14 + 8)
+      if ( InlineIsEqualGUID(v12, &GUID_5db2128c_bff9_4f32_872d_d0ece6e1d3aa)
+        || InlineIsEqualGUID(v13, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90)
         || *a2 == 3
         && a2[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
         && a2[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4

@@ -11,76 +11,75 @@
 
 void __fastcall PciVirtualizationConfigureAcs(__int64 a1, int a2, int a3)
 {
-  __int64 v6; // r9
-  unsigned int v7; // esi
-  __int64 v8; // rcx
-  unsigned int v9; // edi
-  int v10; // edi
-  int v11; // esi
+  unsigned int v6; // esi
+  __int64 v7; // rcx
+  unsigned int v8; // edi
+  int v9; // edi
+  int v10; // esi
   __int64 i; // rbx
-  int v13; // r10d
-  __int16 *v14; // r9
-  int v15; // r8d
+  int v12; // r10d
+  __int16 *v13; // r9
+  int v14; // r8d
   unsigned int j; // r11d
-  int v17; // edx
-  __int16 v18; // cx
-  int v19; // eax
-  int v20; // edx
+  int v16; // edx
+  __int16 v17; // cx
+  int v18; // eax
+  int v19; // edx
 
   KeEnterCriticalRegion();
   KeWaitForSingleObject(&PciGlobalLock, Executive, 0, 0, 0LL);
-  v7 = *(_DWORD *)(a1 + 1880);
-  v8 = *(_QWORD *)(a1 + 200);
-  v9 = a3 | v7 & ~a2;
-  *(_DWORD *)(a1 + 1880) = v9;
-  if ( v8 && *(_WORD *)(v8 + 272) && (unsigned __int16)v9 != (unsigned __int16)v7 )
+  v6 = *(_DWORD *)(a1 + 1880);
+  v7 = *(_QWORD *)(a1 + 200);
+  v8 = a3 | v6 & ~a2;
+  *(_DWORD *)(a1 + 1880) = v8;
+  if ( v7 && *(_WORD *)(v7 + 272) && (unsigned __int16)v8 != (unsigned __int16)v6 )
   {
-    PciSetDeviceAcsScenarios(v8, 0, v9, v6);
+    PciSetDeviceAcsScenarios(v7, 0, v8);
   }
   if ( *(_QWORD *)(*(_QWORD *)(a1 + 144) + 144LL) )
   {
-    v10 = (unsigned __int16)v9 | HIWORD(v9);
-    v11 = v10 ^ ((unsigned __int16)v7 | HIWORD(v7));
-    if ( v11 )
+    v9 = (unsigned __int16)v8 | HIWORD(v8);
+    v10 = v9 ^ ((unsigned __int16)v6 | HIWORD(v6));
+    if ( v10 )
     {
       for ( i = *(_QWORD *)(*(_QWORD *)(a1 + 200) + 32LL); i; i = *(_QWORD *)(i + 24) )
       {
-        v13 = 0;
-        v14 = (__int16 *)(i + 120);
-        v15 = 0;
+        v12 = 0;
+        v13 = (__int16 *)(i + 120);
+        v14 = 0;
         for ( j = 0; j < 3; ++j )
         {
-          v17 = 1 << j;
-          v18 = *v14;
-          v19 = v13 | (1 << j);
-          if ( !*v14 )
+          v16 = 1 << j;
+          v17 = *v13;
+          v18 = v12 | (1 << j);
+          if ( !*v13 )
           {
-            v19 = v13;
+            v18 = v12;
           }
-          v13 = v19;
-          if ( (v17 & v11) != 0 )
+          v12 = v18;
+          if ( (v16 & v10) != 0 )
           {
-            if ( (v17 & v10) != 0 )
+            if ( (v16 & v9) != 0 )
             {
-              ++v18;
+              ++v17;
             }
             else
             {
-              --v18;
+              --v17;
             }
-            *v14 = v18;
+            *v13 = v17;
           }
-          v20 = v15 | v17;
-          if ( !v18 )
+          v19 = v14 | v16;
+          if ( !v17 )
           {
-            v20 = v15;
+            v19 = v14;
           }
-          ++v14;
-          v15 = v20;
+          ++v13;
+          v14 = v19;
         }
-        if ( *(_WORD *)(i + 112) && v20 != v19 )
+        if ( *(_WORD *)(i + 112) && v19 != v18 )
         {
-          PciSetDeviceAcsScenarios(i, 1, v20, (__int64)v14);
+          PciSetDeviceAcsScenarios(i, 1, v19);
         }
       }
     }

@@ -10,17 +10,14 @@
  */
 
 void __fastcall FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>(
-        __int64 a1)
+        __int64 *a1)
 {
   unsigned int v2; // r8d
   volatile signed __int32 **v3; // [rsp+30h] [rbp+8h] BYREF
 
-  if ( *(_QWORD *)a1 )
+  if ( *a1 )
   {
-    wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
-      &v3,
-      (__int64 *)a1,
-      *(unsigned int *)(a1 + 8));
+    wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(&v3, a1);
     FileExplorerTelemetryCommon::details::QueueDeferredTraceWork<_lambda_8b52c731a89aac87383af9b49929425d_>(
       (__int64 *)&v3,
       v2);

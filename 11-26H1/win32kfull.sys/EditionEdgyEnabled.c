@@ -6,7 +6,7 @@
  *     ?Enabled@Edgy@@YAHXZ
  */
 
-__int64 __fastcall EditionEdgyEnabled(Edgy *a1, int a2, __int64 a3)
+__int64 __fastcall EditionEdgyEnabled(Edgy *a1, __int64 a2)
 {
-  return Edgy::Enabled(a1, a2, a3);
+  return Edgy::Enabled(a1, a2);
 }

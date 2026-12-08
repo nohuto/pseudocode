@@ -407,7 +407,7 @@ LABEL_77:
   {
     if ( !v6 && (unsigned __int8)BYTE2(*(_DWORD *)(v35 + 32)) >> 6 != v23 )
     {
-      MiChangePageAttribute(v35, v23, 1LL);
+      MiChangePageAttribute(v35, v23);
       v34 = v61;
     }
     v37 = *(_QWORD *)(v35 + 16);

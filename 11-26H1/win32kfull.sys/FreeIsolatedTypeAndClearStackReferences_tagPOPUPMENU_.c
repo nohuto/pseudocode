@@ -14,10 +14,8 @@ void __fastcall FreeIsolatedTypeAndClearStackReferences<tagPOPUPMENU>(__int64 **
 {
   __int64 *v1; // rbx
   __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
 
   v1 = **a1;
   NullifyLookasideRef(v1[11]);
-  UserFreeIsolatedType<tagPOPUPMENU>(v1, v2, v3, v4);
+  UserFreeIsolatedType<tagPOPUPMENU>(v1, v2);
 }

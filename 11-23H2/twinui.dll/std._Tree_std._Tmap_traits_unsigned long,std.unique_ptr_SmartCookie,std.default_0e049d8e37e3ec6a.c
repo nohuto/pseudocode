@@ -19,87 +19,87 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<Sm
   __int64 v7; // r14
   __int64 v8; // rax
   __int64 v9; // r9
-  __int64 v10; // rbx
-  __int64 v12; // rax
+  char v10; // r8
+  __int64 v11; // rbx
+  __int64 v13; // rax
   __int64 i; // rax
-  __int64 v14; // rsi
-  int v15; // [rsp+20h] [rbp-18h]
-  __int64 v16; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v15; // rsi
+  int v16; // [rsp+20h] [rbp-18h]
+  __int64 v17; // [rsp+40h] [rbp+8h] BYREF
 
   v7 = a5;
   v8 = *(_QWORD *)(*a1 + 8);
   v9 = *a1;
-  LOBYTE(a3) = 1;
+  v10 = 1;
   while ( !*(_BYTE *)(v8 + 25) )
   {
     v9 = v8;
     if ( *a4 >= *(_DWORD *)(v8 + 32) )
     {
-      LOBYTE(a3) = 0;
+      v10 = 0;
       v8 = *(_QWORD *)(v8 + 16);
     }
     else
     {
-      LOBYTE(a3) = 1;
+      v10 = 1;
       v8 = *(_QWORD *)v8;
     }
   }
-  v10 = v9;
-  if ( (_BYTE)a3 )
+  v11 = v9;
+  if ( v10 )
   {
     if ( v9 == *(_QWORD *)*a1 )
     {
-      LOBYTE(a3) = 1;
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::_Insert_at<std::pair<unsigned long const,std::unique_ptr<SmartCookie>> &,std::_Tree_node<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>,void *> *>(
                          a1,
-                         &v16,
-                         a3,
+                         &v17,
+                         1,
                          (_QWORD *)v9,
-                         v15,
+                         v16,
                          a5);
       *(_BYTE *)(a2 + 8) = 1;
       return a2;
     }
     if ( *(_BYTE *)(v9 + 25) )
     {
-      v10 = *(_QWORD *)(v9 + 16);
+      v11 = *(_QWORD *)(v9 + 16);
     }
     else
     {
-      v12 = *(_QWORD *)v9;
+      v13 = *(_QWORD *)v9;
       if ( *(_BYTE *)(*(_QWORD *)v9 + 25LL) )
       {
-        for ( i = *(_QWORD *)(v9 + 8); !*(_BYTE *)(i + 25) && v10 == *(_QWORD *)i; i = *(_QWORD *)(i + 8) )
+        for ( i = *(_QWORD *)(v9 + 8); !*(_BYTE *)(i + 25) && v11 == *(_QWORD *)i; i = *(_QWORD *)(i + 8) )
         {
-          v10 = i;
+          v11 = i;
         }
-        if ( !*(_BYTE *)(v10 + 25) )
+        if ( !*(_BYTE *)(v11 + 25) )
         {
-          v10 = i;
+          v11 = i;
         }
       }
       else
       {
         do
         {
-          v10 = v12;
-          v12 = *(_QWORD *)(v12 + 16);
+          v11 = v13;
+          v13 = *(_QWORD *)(v13 + 16);
         }
-        while ( !*(_BYTE *)(v12 + 25) );
+        while ( !*(_BYTE *)(v13 + 25) );
       }
     }
   }
-  if ( *(_DWORD *)(v10 + 32) >= *a4 )
+  if ( *(_DWORD *)(v11 + 32) >= *a4 )
   {
-    v14 = *(_QWORD *)(a5 + 40);
-    if ( v14 )
+    v15 = *(_QWORD *)(a5 + 40);
+    if ( v15 )
     {
       SmartCookie::Unregister(*(SmartCookie **)(a5 + 40));
-      wistd::function<void (CreativeFramework::Triggers::WnfContentIdPathData const &)>::~function<void (CreativeFramework::Triggers::WnfContentIdPathData const &)>(v14);
-      operator delete(v14);
+      wistd::function<void (CreativeFramework::Triggers::WnfContentIdPathData const &)>::~function<void (CreativeFramework::Triggers::WnfContentIdPathData const &)>(v15);
+      operator delete(v15);
     }
     operator delete(v7);
-    *(_QWORD *)a2 = v10;
+    *(_QWORD *)a2 = v11;
     *(_BYTE *)(a2 + 8) = 0;
     return a2;
   }
@@ -107,10 +107,10 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<Sm
   {
     *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::_Insert_at<std::pair<unsigned long const,std::unique_ptr<SmartCookie>> &,std::_Tree_node<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>,void *> *>(
                        a1,
-                       &v16,
-                       a3,
+                       &v17,
+                       v10,
                        (_QWORD *)v9,
-                       v15,
+                       v16,
                        a5);
     *(_BYTE *)(a2 + 8) = 1;
     return a2;

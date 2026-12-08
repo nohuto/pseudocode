@@ -147,7 +147,7 @@ LABEL_12:
               v16 |= 0x8000000000000000uLL;
             }
             *(_QWORD *)a2 = v16;
-            MiWritePteShadow(a2, v16);
+            MiWritePteShadow(a2);
             goto LABEL_24;
           }
           if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
@@ -184,7 +184,7 @@ LABEL_24:
             v13 |= v24;
           }
           *(_QWORD *)a2 = v13;
-          MiWritePteShadow(a2, v13);
+          MiWritePteShadow(a2);
           goto LABEL_10;
         }
         if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

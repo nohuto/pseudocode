@@ -40,7 +40,7 @@ void __fastcall CToastCenterExperienceManager::OnDisplayMonitorInfoChangedAsync_
                a1 + 40,
                (__int64 *)(a1 + 24));
         *(_QWORD *)(a1 + 16) = v2;
-        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v2) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_6;
         }

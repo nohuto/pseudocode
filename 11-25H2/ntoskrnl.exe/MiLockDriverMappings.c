@@ -14,7 +14,7 @@ char *__fastcall MiLockDriverMappings(__int64 a1)
   char *v2; // rbx
 
   --*(_WORD *)(a1 + 486);
-  result = (char *)KeAbPreAcquire((__int64)&qword_140E2DAD8, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)&qword_140E2DAD8, 0LL);
   v2 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2DAD8, 0LL) )
   {

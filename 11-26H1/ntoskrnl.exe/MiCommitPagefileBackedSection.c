@@ -43,7 +43,7 @@ __int64 __fastcall MiCommitPagefileBackedSection(__int64 a1, ULONG_PTR a2)
   {
     for ( i = BugCheckParameter2; ; i = *(_QWORD *)(i + 16) )
     {
-      result = MiAddViewsForSection((LONG **)i, 1uLL, 4u);
+      result = MiAddViewsForSection((LONG **)i, 1uLL, 4);
       if ( (int)result < 0 )
       {
         break;

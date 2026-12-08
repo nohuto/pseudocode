@@ -43,8 +43,7 @@ __int64 __fastcall CompactOverlayPositioner::GetPreferredSizeForView(
   {
     v8 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
            v7,
-           &v17,
-           (__int64)a3);
+           &v17);
     if ( v9 == *v8 )
     {
       break;

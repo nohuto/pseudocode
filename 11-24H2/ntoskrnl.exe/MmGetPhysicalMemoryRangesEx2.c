@@ -33,7 +33,7 @@ PPHYSICAL_MEMORY_RANGE MmGetPhysicalMemoryRangesEx2(PVOID PartitionObject, ULONG
   PhysicalMemoryRanges = (_PHYSICAL_MEMORY_RANGE *)MiGetPhysicalMemoryRanges(v3, v2);
   if ( v7 )
   {
-    PsDereferencePartition(*((_QWORD *)v4 + 23), 1867541837LL);
+    PsDereferencePartition(*((_QWORD *)v4 + 23));
   }
   return PhysicalMemoryRanges;
 }

@@ -159,7 +159,7 @@ LABEL_18:
           v42 = *((_QWORD *)&v30 + 1);
           v41 = v33;
           v43 = v32;
-          if ( !(unsigned __int8)MiIsRetpolineEnabled(v33, a5, v15, 0LL) && !v34 )
+          if ( !MiIsRetpolineEnabled() && !v34 )
           {
             v29 = v14 | 8;
           }

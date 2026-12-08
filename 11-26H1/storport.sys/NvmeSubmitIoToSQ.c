@@ -288,7 +288,7 @@ LABEL_14:
       v14 = v123;
     }
     v83 = a5;
-    NvmeNamespaceQueueIo(v12, a2, a5, v27);
+    NvmeNamespaceQueueIo(v12, a2, a5);
     if ( !v14 )
     {
       goto LABEL_109;

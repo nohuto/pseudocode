@@ -146,7 +146,7 @@ LABEL_14:
     }
     while ( v15 < v1 );
   }
-  MmMarkHiberRange((__int64)MemoryMap, DumpHibernateResources, (unsigned __int64)(16 * v1) << 12);
+  MmMarkHiberRange((__int64)MemoryMap, DumpHibernateResources);
   v20 = v26;
   PoSetHiberRange(MemoryMap, 0x8000u, (char *)Pool2 + v23, v26 - v23, 'rbih');
   MemoryMap[36] = Pool2;

@@ -103,7 +103,7 @@ NTSTATUS NtQuerySymbolicLinkObject(HANDLE LinkHandle, PUNICODE_STRING LinkTarget
     --CurrentThread->KernelApcDisable;
     v15 = (unsigned __int64 *)((char *)Object[0] - 32);
     Object[1] = (char *)Object[0] - 32;
-    v16 = KeAbPreAcquire((__int64)Object[0] - 32, 0LL, 0LL);
+    v16 = KeAbPreAcquire((__int64)Object[0] - 32, 0LL);
     v17 = v16;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v15, 0LL) )
     {
@@ -154,7 +154,7 @@ LABEL_31:
         ExfReleasePushLock(v15);
       }
       KeAbPostRelease((ULONG_PTR)v15);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       ObfDereferenceObject(Object[0]);
       return v27;
     }

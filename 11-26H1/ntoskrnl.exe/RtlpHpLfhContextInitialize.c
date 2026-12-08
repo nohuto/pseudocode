@@ -69,5 +69,5 @@ _QWORD *__fastcall RtlpHpLfhContextInitialize(unsigned __int64 a1, __int64 a2, u
   memset64((void *)(a1 + 448), 1uLL, 0x80uLL);
   *(_BYTE *)(a1 + 74) = 2;
   *(_WORD *)(a1 + 68) = 0;
-  return RtlpInitializeLfhRandomDataArray(0LL);
+  return RtlpInitializeLfhRandomDataArray();
 }

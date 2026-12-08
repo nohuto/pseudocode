@@ -71,7 +71,7 @@ PVOID LdrResolveDelayLoadedAPI(
                                       Flags);
           if ( ForwarderString )
           {
-            if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression() )
+            if ( LdrControlFlowGuardEnforcedWithExportSuppression() )
             {
               v13 = LdrpUnsuppressAddressTakenIat(
                       (char *)ParentModuleBase,

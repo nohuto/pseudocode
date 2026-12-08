@@ -17,7 +17,7 @@
 
 __int64 __fastcall LZ4HC_compress_generic_dictCtx(
         unsigned int *a1,
-        __m128i *Src,
+        const __m128i *Src,
         __int8 *a3,
         int *a4,
         int a5,
@@ -29,10 +29,10 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v12; // rcx
   unsigned int v13; // r14d
   const __m128i *v14; // rbx
-  unsigned int *v15; // r15
+  const __m128i *v15; // r15
   __int64 v16; // rdx
-  char *v17; // r12
-  char *v18; // r8
+  __int8 *v17; // r12
+  const __m128i *v18; // r8
   __int8 *v19; // rdi
   unsigned __int64 v20; // r11
   _QWORD *v21; // r13
@@ -58,7 +58,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned int v43; // ecx
   signed int v46; // ecx
   _DWORD *v47; // rdx
-  char *v48; // r8
+  __int8 *v48; // r8
   char *v49; // r9
   char *v50; // rcx
   _QWORD *v51; // rdx
@@ -91,13 +91,13 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v86; // rcx
   unsigned __int64 v87; // r8
   unsigned int v88; // ecx
-  char *v89; // rsi
+  unsigned __int64 v89; // rsi
   int v90; // edx
   __int16 v91; // r8
-  char *v92; // rcx
+  const __m128i *v92; // rcx
   unsigned __int64 v93; // r12
-  unsigned int *v94; // rbx
-  char *v95; // rax
+  const __m128i *v94; // rbx
+  unsigned __int64 v95; // rax
   unsigned int *v96; // r8
   __int64 v97; // rbx
   __int64 v98; // rcx
@@ -113,7 +113,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   _DWORD *v108; // r8
   unsigned __int64 v109; // rdx
   unsigned __int64 v110; // rcx
-  char *v111; // r11
+  _DWORD *v111; // r11
   unsigned int v112; // r15d
   unsigned int v113; // edi
   __int64 v114; // r8
@@ -123,14 +123,14 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   _DWORD *v118; // r11
   int v119; // esi
   __int64 v120; // r10
-  char *v121; // r9
+  const __m128i *v121; // r9
   int v122; // eax
   int v123; // ecx
-  char *v124; // rdx
+  _DWORD *v124; // rdx
   signed __int64 v125; // r9
-  char *v126; // rcx
+  __int8 *v126; // rcx
   char *v127; // r9
-  char *v128; // r10
+  _DWORD *v128; // r10
   _QWORD *v129; // rdx
   _QWORD *v130; // r9
   char *v131; // rcx
@@ -140,10 +140,10 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   __int64 v139; // rax
   __int64 v140; // rsi
   _DWORD *v141; // rbx
-  char *v142; // r10
+  __int8 *v142; // r10
   _QWORD *v143; // rdx
-  char *v144; // r8
-  char *v145; // rcx
+  __int8 *v144; // r8
+  __int8 *v145; // rcx
   unsigned int v148; // ecx
   signed int v151; // r11d
   char *v152; // r9
@@ -155,9 +155,9 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   __int64 v162; // r10
   int v163; // eax
   int v164; // ecx
-  char *v165; // r8
+  _DWORD *v165; // r8
   signed __int64 v166; // rbx
-  char *v167; // rcx
+  __int8 *v167; // rcx
   int v168; // r11d
   unsigned int v169; // eax
   int v170; // r11d
@@ -232,9 +232,9 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   _DWORD *v243; // rbx
   __int64 v244; // r8
   _QWORD *v245; // rdx
-  char *v246; // r8
-  char *v247; // r10
-  char *v248; // rcx
+  __int8 *v246; // r8
+  __int8 *v247; // r10
+  __int8 *v248; // rcx
   unsigned int v251; // ecx
   signed int v254; // r11d
   char *v255; // r9
@@ -356,7 +356,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v375; // rcx
   unsigned __int64 v376; // rdx
   _BYTE *v377; // rdi
-  __m128i *v378; // rax
+  const __m128i *v378; // rax
   __int8 *v379; // r15
   __int8 *v380; // r13
   __int64 v381; // rsi
@@ -376,7 +376,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v395; // rdx
   _BYTE *v396; // rdi
   __int16 v397; // r13
-  char *v398; // r9
+  const __m128i *v398; // r9
   __int64 v399; // r14
   unsigned __int64 v400; // r8
   __int64 v401; // r15
@@ -409,12 +409,12 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int *v429; // r10
   int v430; // eax
   __int64 v431; // rdx
-  __m128i *v432; // r10
+  const __m128i *v432; // r10
   int v433; // r15d
   const __m128i *v434; // r11
-  char *v435; // rbx
-  char *v436; // r14
-  char *v437; // rax
+  __int8 *v435; // rbx
+  const __m128i *v436; // r14
+  __int8 *v437; // rax
   __int8 *v438; // rdi
   unsigned __int64 v439; // rsi
   _QWORD *v440; // r12
@@ -430,7 +430,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   _DWORD *v450; // r8
   unsigned __int64 v451; // rdx
   unsigned __int64 v452; // rcx
-  char *v453; // r10
+  unsigned __int64 v453; // r10
   unsigned int v454; // r11d
   unsigned int v455; // edi
   _DWORD *v456; // rdx
@@ -440,15 +440,15 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned int v462; // ecx
   signed int v465; // ecx
   _DWORD *v466; // rdx
-  char *v467; // r9
-  char *v468; // rcx
-  char *v469; // r8
+  _QWORD *v467; // r9
+  _QWORD *v468; // rcx
+  _QWORD *v469; // r8
   _QWORD *v470; // rdx
   unsigned int v473; // ecx
   signed int v476; // r10d
-  char *v477; // r9
+  _QWORD *v477; // r9
   _QWORD *v478; // rdx
-  char *v479; // rcx
+  _QWORD *v479; // rcx
   unsigned int v483; // ecx
   unsigned int v485; // r14d
   unsigned int v486; // r8d
@@ -471,11 +471,11 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned int v503; // esi
   unsigned __int64 v504; // rdx
   __int16 v505; // r8
-  char *v506; // rcx
+  const __m128i *v506; // rcx
   unsigned __int64 v507; // r14
   int v508; // edx
-  __m128i *v509; // r11
-  char *v510; // rax
+  const __m128i *v509; // r11
+  unsigned __int64 v510; // rax
   unsigned int *v511; // r8
   __int64 v512; // r14
   __int64 v513; // rcx
@@ -496,7 +496,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   __int64 v528; // r8
   int v529; // r10d
   __int64 v530; // rax
-  char *v531; // rdx
+  const __m128i *v531; // rdx
   __int64 v532; // rbx
   _DWORD *v533; // r11
   int v534; // esi
@@ -529,12 +529,12 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int v573; // edx
   unsigned __int64 v574; // r8
   unsigned __int64 v575; // r11
-  char *v576; // r10
+  const __m128i *v576; // r10
   int v577; // eax
   int v578; // ecx
   _DWORD *v579; // r8
   signed __int64 v580; // r10
-  char *v581; // r10
+  __int8 *v581; // r10
   _BYTE *v582; // rcx
   int v583; // ebx
   unsigned int v584; // r14d
@@ -582,7 +582,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   __int64 v626; // r8
   int v627; // r10d
   __int64 v628; // rax
-  char *v629; // r9
+  const __m128i *v629; // r9
   __int64 v630; // rsi
   _DWORD *v631; // r11
   int v632; // ebx
@@ -591,7 +591,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int v635; // ecx
   _DWORD *v636; // rdx
   signed __int64 v637; // r9
-  char *v638; // rcx
+  __int8 *v638; // rcx
   char *v639; // r9
   unsigned __int64 v640; // rsi
   _QWORD *v641; // rdx
@@ -620,7 +620,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int v676; // ecx
   _DWORD *v677; // r8
   signed __int64 v678; // rbx
-  char *v679; // rcx
+  __int8 *v679; // rcx
   int v680; // r11d
   unsigned int v681; // eax
   unsigned int v682; // r14d
@@ -666,7 +666,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v722; // rdx
   _BYTE *v723; // rdi
   int v724; // ecx
-  char *v725; // rcx
+  const __m128i *v725; // rcx
   const __m128i *v726; // rbx
   __int8 *v727; // r13
   __int8 *v728; // r10
@@ -728,7 +728,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v784; // rdx
   _BYTE *v785; // rdi
   const __m128i *v786; // rax
-  char *v787; // rsi
+  unsigned __int64 v787; // rsi
   int v788; // r10d
   __int8 *v789; // r15
   __int8 *v790; // r13
@@ -778,10 +778,10 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   __int64 v834; // r9
   int v835; // eax
   __int64 v836; // rdx
-  unsigned int *v837; // r10
+  const __m128i *v837; // r10
   const __m128i *v838; // r11
-  char *v839; // rbx
-  char *v840; // r14
+  __int8 *v839; // rbx
+  const __m128i *v840; // r14
   __int8 *v841; // rdi
   int v842; // r15d
   unsigned __int64 v843; // rsi
@@ -808,15 +808,15 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned int v866; // ecx
   signed int v869; // ecx
   _DWORD *v870; // rdx
-  char *v871; // r8
-  char *v872; // r11
-  char *v873; // rcx
+  _QWORD *v871; // r8
+  _QWORD *v872; // r11
+  _QWORD *v873; // rcx
   _QWORD *v874; // rdx
   unsigned int v877; // ecx
   signed int v880; // r10d
-  char *v881; // r9
+  _QWORD *v881; // r9
   _QWORD *v882; // rdx
-  char *v883; // rcx
+  _QWORD *v883; // rcx
   unsigned int v887; // ecx
   unsigned int v889; // r15d
   unsigned int v890; // esi
@@ -829,7 +829,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int v897; // r10d
   __int16 v898; // r9
   _DWORD *v899; // rdx
-  char *v900; // r8
+  __int8 *v900; // r8
   _QWORD *v901; // r11
   _QWORD *v902; // rdx
   char *v903; // rcx
@@ -855,13 +855,13 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   signed int v927; // ecx
   int v928; // ecx
   int v929; // r14d
-  char *v930; // r10
+  unsigned __int64 v930; // r10
   __int16 v931; // r8
-  char *v932; // rcx
+  const __m128i *v932; // rcx
   unsigned __int64 v933; // rsi
   int v934; // edx
-  unsigned int *v935; // r11
-  char *v936; // rax
+  const __m128i *v935; // r11
+  unsigned __int64 v936; // rax
   unsigned int *v937; // r9
   unsigned __int64 v938; // rbx
   __int64 v939; // rdx
@@ -884,7 +884,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int v956; // r13d
   int v957; // r10d
   __int64 v958; // rax
-  char *v959; // rdx
+  const __m128i *v959; // rdx
   __int64 v960; // rbx
   _DWORD *v961; // r11
   __int64 v962; // rax
@@ -894,7 +894,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int v966; // eax
   int v967; // ecx
   _DWORD *v968; // rdx
-  __int64 v969; // r9
+  unsigned __int64 v969; // r9
   _BYTE *v970; // rcx
   _QWORD *v971; // rdx
   _QWORD *v972; // r9
@@ -907,27 +907,27 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   __int64 v983; // r14
   _DWORD *v984; // rsi
   _QWORD *v985; // rdx
-  char *v986; // r10
-  char *v987; // r11
-  char *v988; // rcx
+  _QWORD *v986; // r10
+  _QWORD *v987; // r11
+  _QWORD *v988; // rcx
   unsigned int v991; // ecx
-  char *v994; // r8
+  unsigned __int64 v994; // r8
   signed int v995; // ebx
-  char *v996; // r9
+  _QWORD *v996; // r9
   _QWORD *v997; // rdx
-  char *v998; // rcx
+  _QWORD *v998; // rcx
   unsigned int v1002; // ecx
   int v1004; // r9d
   unsigned __int64 v1005; // rdx
   unsigned __int64 v1006; // r11
-  char *v1007; // r10
+  const __m128i *v1007; // r10
   int v1008; // ecx
   int v1009; // eax
   _DWORD *v1010; // r8
-  __int64 v1011; // r10
+  unsigned __int64 v1011; // r10
   __int64 v1012; // r8
   _BYTE *v1013; // rcx
-  char *v1014; // r10
+  __int8 *v1014; // r10
   unsigned int v1015; // eax
   int v1016; // ebx
   unsigned int v1017; // r14d
@@ -967,8 +967,8 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   __int64 v1055; // r8
   int v1056; // eax
   int v1057; // ecx
-  char *v1058; // r9
-  signed __int64 v1059; // r11
+  _DWORD *v1058; // r9
+  char *v1059; // r11
   _BYTE *v1060; // rcx
   int v1061; // ebx
   int v1062; // ecx
@@ -1029,14 +1029,14 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   _QWORD *v1125; // rcx
   unsigned int v1129; // ecx
   int v1131; // edx
-  char *v1132; // r10
+  const __m128i *v1132; // r10
   __int64 v1133; // r11
   int v1134; // eax
   int v1135; // ecx
   _DWORD *v1136; // r8
   unsigned __int64 v1137; // r10
   _BYTE *v1138; // rcx
-  char *v1139; // r10
+  __int64 v1139; // r10
   int v1140; // ebx
   unsigned int v1141; // eax
   unsigned int v1142; // r15d
@@ -1108,7 +1108,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v1212; // rdx
   _BYTE *v1213; // rdi
   int v1214; // ecx
-  char *v1215; // rcx
+  const __m128i *v1215; // rcx
   int v1216; // r14d
   __int64 v1217; // rsi
   __int8 *v1218; // r13
@@ -1169,8 +1169,8 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v1273; // rcx
   unsigned __int64 v1274; // rdx
   _BYTE *v1275; // rdi
-  __m128i *v1276; // rax
-  char *v1277; // rsi
+  const __m128i *v1276; // rax
+  unsigned __int64 v1277; // rsi
   int v1278; // r10d
   __int8 *v1279; // r15
   __int8 *v1280; // r13
@@ -1271,9 +1271,9 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int v1375; // [rsp+84h] [rbp-84h]
   int v1376; // [rsp+84h] [rbp-84h]
   unsigned __int64 v1377; // [rsp+88h] [rbp-80h]
-  char *v1378; // [rsp+88h] [rbp-80h]
-  char *v1379; // [rsp+88h] [rbp-80h]
-  char *v1380; // [rsp+88h] [rbp-80h]
+  _DWORD *v1378; // [rsp+88h] [rbp-80h]
+  const __m128i *v1379; // [rsp+88h] [rbp-80h]
+  const __m128i *v1380; // [rsp+88h] [rbp-80h]
   unsigned int v1381; // [rsp+90h] [rbp-78h]
   int v1382; // [rsp+90h] [rbp-78h]
   unsigned int v1383; // [rsp+90h] [rbp-78h]
@@ -1286,7 +1286,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int v1390; // [rsp+94h] [rbp-74h]
   __int16 v1391; // [rsp+94h] [rbp-74h]
   unsigned int v1392; // [rsp+98h] [rbp-70h]
-  char *v1393; // [rsp+98h] [rbp-70h]
+  const __m128i *v1393; // [rsp+98h] [rbp-70h]
   char *v1394; // [rsp+98h] [rbp-70h]
   unsigned __int64 v1395; // [rsp+98h] [rbp-70h]
   int v1396; // [rsp+98h] [rbp-70h]
@@ -1300,14 +1300,14 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned int v1404; // [rsp+A0h] [rbp-68h]
   int v1405; // [rsp+A0h] [rbp-68h]
   int v1406; // [rsp+A0h] [rbp-68h]
-  char *v1407; // [rsp+A8h] [rbp-60h]
+  const __m128i *v1407; // [rsp+A8h] [rbp-60h]
   unsigned __int64 v1408; // [rsp+A8h] [rbp-60h]
-  char *v1409; // [rsp+A8h] [rbp-60h]
-  char *v1410; // [rsp+A8h] [rbp-60h]
+  const __m128i *v1409; // [rsp+A8h] [rbp-60h]
+  unsigned __int64 v1410; // [rsp+A8h] [rbp-60h]
   const __m128i *v1411; // [rsp+B0h] [rbp-58h]
   const __m128i *v1412; // [rsp+B0h] [rbp-58h]
   const __m128i *v1413; // [rsp+B0h] [rbp-58h]
-  char *v1414; // [rsp+B8h] [rbp-50h]
+  __int8 *v1414; // [rsp+B8h] [rbp-50h]
   unsigned __int64 v1415; // [rsp+B8h] [rbp-50h]
   _DWORD *v1416; // [rsp+B8h] [rbp-50h]
   unsigned __int64 v1417; // [rsp+B8h] [rbp-50h]
@@ -1330,11 +1330,11 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   int v1434; // [rsp+D8h] [rbp-30h]
   int v1435; // [rsp+D8h] [rbp-30h]
   unsigned int v1436; // [rsp+D8h] [rbp-30h]
-  char *v1437; // [rsp+E0h] [rbp-28h]
+  const __m128i *v1437; // [rsp+E0h] [rbp-28h]
   unsigned __int64 v1438; // [rsp+E0h] [rbp-28h]
-  char *v1439; // [rsp+E0h] [rbp-28h]
+  __int8 *v1439; // [rsp+E0h] [rbp-28h]
   size_t v1440; // [rsp+E0h] [rbp-28h]
-  char *v1441; // [rsp+E0h] [rbp-28h]
+  const __m128i *v1441; // [rsp+E0h] [rbp-28h]
   unsigned __int64 v1442; // [rsp+E0h] [rbp-28h]
   unsigned __int64 v1443; // [rsp+E8h] [rbp-20h]
   __int64 v1444; // [rsp+E8h] [rbp-20h]
@@ -1342,9 +1342,9 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v1446; // [rsp+E8h] [rbp-20h]
   __int64 v1447; // [rsp+E8h] [rbp-20h]
   __int64 v1448; // [rsp+E8h] [rbp-20h]
-  unsigned int *v1449; // [rsp+E8h] [rbp-20h]
+  const __m128i *v1449; // [rsp+E8h] [rbp-20h]
   _QWORD *v1450; // [rsp+F0h] [rbp-18h]
-  __m128i *v1451; // [rsp+F0h] [rbp-18h]
+  const __m128i *v1451; // [rsp+F0h] [rbp-18h]
   unsigned __int64 v1452; // [rsp+F0h] [rbp-18h]
   const __m128i *v1453; // [rsp+F0h] [rbp-18h]
   __int8 *v1454; // [rsp+F0h] [rbp-18h]
@@ -1354,8 +1354,8 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v1458; // [rsp+F8h] [rbp-10h]
   unsigned __int64 v1459; // [rsp+F8h] [rbp-10h]
   _QWORD *v1460; // [rsp+F8h] [rbp-10h]
-  unsigned int *v1461; // [rsp+100h] [rbp-8h]
-  char *v1462; // [rsp+100h] [rbp-8h]
+  const __m128i *v1461; // [rsp+100h] [rbp-8h]
+  const __m128i *v1462; // [rsp+100h] [rbp-8h]
   unsigned __int64 v1463; // [rsp+100h] [rbp-8h]
   unsigned __int64 v1464; // [rsp+100h] [rbp-8h]
   __int64 v1465; // [rsp+100h] [rbp-8h]
@@ -1369,10 +1369,10 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   __int16 v1473; // [rsp+108h] [rbp+0h]
   int v1474; // [rsp+108h] [rbp+0h]
   _QWORD *v1475; // [rsp+110h] [rbp+8h]
-  char *v1476; // [rsp+110h] [rbp+8h]
+  const __m128i *v1476; // [rsp+110h] [rbp+8h]
   unsigned __int64 v1477; // [rsp+110h] [rbp+8h]
-  __m128i *v1478; // [rsp+110h] [rbp+8h]
-  char *v1479; // [rsp+110h] [rbp+8h]
+  const __m128i *v1478; // [rsp+110h] [rbp+8h]
+  __int8 *v1479; // [rsp+110h] [rbp+8h]
   size_t v1480; // [rsp+110h] [rbp+8h]
   unsigned __int64 v1481; // [rsp+118h] [rbp+10h]
   unsigned __int64 v1482; // [rsp+118h] [rbp+10h]
@@ -1382,15 +1382,15 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   _QWORD *v1486; // [rsp+118h] [rbp+10h]
   unsigned __int64 v1487; // [rsp+118h] [rbp+10h]
   unsigned __int64 v1488; // [rsp+118h] [rbp+10h]
-  __m128i *v1489; // [rsp+118h] [rbp+10h]
-  __m128i *v1490; // [rsp+120h] [rbp+18h]
+  const __m128i *v1489; // [rsp+118h] [rbp+10h]
+  const __m128i *v1490; // [rsp+120h] [rbp+18h]
   __int64 v1491; // [rsp+120h] [rbp+18h]
   __int64 v1492; // [rsp+120h] [rbp+18h]
   const __m128i *v1493; // [rsp+120h] [rbp+18h]
-  char *v1494; // [rsp+120h] [rbp+18h]
+  const __m128i *v1494; // [rsp+120h] [rbp+18h]
   __int64 v1495; // [rsp+120h] [rbp+18h]
   __int64 v1496; // [rsp+120h] [rbp+18h]
-  char *v1497; // [rsp+128h] [rbp+20h]
+  __int8 *v1497; // [rsp+128h] [rbp+20h]
   unsigned __int64 v1498; // [rsp+128h] [rbp+20h]
   _QWORD *v1499; // [rsp+128h] [rbp+20h]
   unsigned __int64 v1500; // [rsp+128h] [rbp+20h]
@@ -1400,7 +1400,7 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
   unsigned __int64 v1504; // [rsp+130h] [rbp+28h]
   unsigned __int64 v1505; // [rsp+130h] [rbp+28h]
   unsigned __int64 v1506; // [rsp+130h] [rbp+28h]
-  __m128i *v1507; // [rsp+138h] [rbp+30h]
+  const __m128i *v1507; // [rsp+138h] [rbp+30h]
   unsigned __int64 v1508; // [rsp+138h] [rbp+30h]
   __int64 v1509; // [rsp+140h] [rbp+38h]
   unsigned __int64 v1510; // [rsp+140h] [rbp+38h]
@@ -1425,18 +1425,18 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
       return v13;
     }
     v14 = Src;
-    v15 = (unsigned int *)Src;
+    v15 = Src;
     v8[0x8000] = v7 + *a4;
     v16 = *a4;
-    v1407 = (char *)Src;
+    v1407 = Src;
     v17 = &Src->m128i_i8[v16];
     v1425 = a3;
     v1414 = &Src->m128i_i8[v16 - 5];
-    v18 = &Src->m128i_i8[v16 - 12];
+    v18 = (const __m128i *)((char *)Src + v16 - 12);
     v19 = a3;
     v1411 = v14;
     v1497 = v17;
-    v1461 = (unsigned int *)v18;
+    v1461 = v18;
     v20 = (unsigned __int64)&a3[a5 - 5];
     v1377 = 0LL;
     if ( a7 != 2 )
@@ -1446,10 +1446,10 @@ __int64 __fastcall LZ4HC_compress_generic_dictCtx(
     v1437 = 0LL;
     v1422 = v20;
     *a4 = 0;
-    if ( (int)v16 < 13 || Src > (__m128i *)v18 )
+    if ( (int)v16 < 13 || Src > v18 )
     {
 LABEL_678:
-      v416 = v17 - (char *)v14;
+      v416 = v17 - (__int8 *)v14;
       v417 = v19;
       if ( a7 == 2 )
       {
@@ -1519,7 +1519,7 @@ LABEL_685:
         v24 = v25 - 0xFFFF;
       }
       v26 = *((_QWORD *)a1 + 32770);
-      v27 = *v15;
+      v27 = v15->m128i_i32[0];
       v1430 = 256;
       v1481 = v23 + v26 - v22;
       v28 = v23 + (_DWORD)v15 - (_DWORD)v21;
@@ -1530,7 +1530,7 @@ LABEL_685:
       v1392 = 0;
       v30 = a1[65544];
       v1443 = v26;
-      v1353 = *v15;
+      v1353 = v15->m128i_i32[0];
       if ( v30 < v28 )
       {
         v31 = (_DWORD *)((char *)v21 + v30 - v23);
@@ -1552,7 +1552,7 @@ LABEL_685:
         v29 = 0;
       }
       a1[65544] = v28;
-      v34 = a1[(unsigned __int64)(-1640531535 * *v15) >> 17];
+      v34 = a1[(unsigned __int64)(unsigned int)(-1640531535 * v15->m128i_i32[0]) >> 17];
       if ( v34 >= v24 )
       {
         while ( 1 )
@@ -1562,7 +1562,7 @@ LABEL_685:
           {
 LABEL_101:
             v19 = v1425;
-            v15 = (unsigned int *)v1407;
+            v15 = v1407;
             break;
           }
           --v1430;
@@ -1571,13 +1571,13 @@ LABEL_101:
             v47 = (_DWORD *)(v26 + v34 - (unsigned int)v22);
             if ( v34 <= v1381 - 4 && *v47 == v27 )
             {
-              v48 = &v1407[v1381 - v34];
-              v49 = v1407 + 4;
+              v48 = &v1407->m128i_i8[v1381 - v34];
+              v49 = &v1407->m128i_i8[4];
               if ( v48 > v1414 )
               {
                 v48 = v1414;
               }
-              v50 = v1407 + 4;
+              v50 = &v1407->m128i_i8[4];
               v51 = v47 + 1;
               if ( v49 >= v48 - 7 )
               {
@@ -1613,7 +1613,7 @@ LABEL_56:
               {
                 if ( *v51 == *(_QWORD *)v49 )
                 {
-                  v50 = v1407 + 12;
+                  v50 = &v1407->m128i_i8[12];
                   goto LABEL_56;
                 }
                 __asm { tzcnt   rcx, rax }
@@ -1621,11 +1621,11 @@ LABEL_56:
               }
 LABEL_68:
               v36 = v54 + 4;
-              v57 = &v1407[v54 + 4];
+              v57 = &v1407->m128i_i8[v54 + 4];
               if ( v57 == v48 && v48 < v1414 )
               {
                 v58 = v21;
-                v59 = &v1407[v36];
+                v59 = &v1407->m128i_i8[v36];
                 if ( v57 >= v1414 - 7 )
                 {
                   goto LABEL_73;
@@ -1687,12 +1687,13 @@ LABEL_44:
           {
             v36 = v1520;
             v37 = (_DWORD *)((char *)v21 + v34 - v1381);
-            if ( *(_WORD *)&v1407[v1520 - 1] == *(_WORD *)((char *)v37 + v1520 - 1) && *v37 == v27 )
+            if ( *(__int16 *)((char *)v1407->m128i_i16 + v1520 - 1) == *(_WORD *)((char *)v37 + v1520 - 1)
+              && *v37 == v27 )
             {
-              v38 = v1407 + 4;
+              v38 = (__int64 *)((char *)v1407->m128i_i64 + 4);
               v39 = v37 + 1;
-              v40 = v1407 + 4;
-              if ( v1407 + 4 >= v1414 - 7 )
+              v40 = &v1407->m128i_i8[4];
+              if ( (char *)v1407->m128i_i64 + 4 >= v1414 - 7 )
               {
                 while ( v40 < v1414 - 7 )
                 {
@@ -1726,7 +1727,7 @@ LABEL_29:
               {
                 if ( *v39 == *v38 )
                 {
-                  v40 = v1407 + 12;
+                  v40 = &v1407->m128i_i8[12];
                   goto LABEL_29;
                 }
                 __asm { tzcnt   rcx, rax }
@@ -1771,7 +1772,11 @@ LABEL_99:
               goto LABEL_100;
             }
             v1345 = 2;
-            v1501 = (unsigned int)LZ4HC_countPattern(v1407 + 4, (unsigned __int64)v1414, v27) + 4LL;
+            v1501 = (unsigned int)LZ4HC_countPattern(
+                                    (__int64 *)((char *)v1407->m128i_i64 + 4),
+                                    (unsigned __int64)v1414,
+                                    v27)
+                  + 4LL;
           }
           if ( v67 < v1323 || v1381 - v34 < 3 )
           {
@@ -1859,7 +1864,7 @@ LABEL_99:
               {
                 v1520 = v66;
                 LOWORD(v1392) = v71;
-                if ( (unsigned __int64)&v1407[v1381 - (unsigned __int64)v85 - (_QWORD)v80] > 0xFFFF )
+                if ( (unsigned __int64)v1407->m128i_u64 + v1381 - (unsigned __int64)v85 - (_QWORD)v80 > 0xFFFF )
                 {
                   goto LABEL_101;
                 }
@@ -1901,11 +1906,11 @@ LABEL_100:
       if ( v1520 < 4 )
       {
         v14 = v1411;
-        v15 = (unsigned int *)((char *)v15 + 1);
-        v1407 = (char *)v15;
+        v15 = (const __m128i *)((char *)v15 + 1);
+        v1407 = v15;
         goto LABEL_636;
       }
-      v89 = v1407;
+      v89 = (unsigned __int64)v1407;
       v90 = v1520;
       v91 = v1392;
       v92 = v1407;
@@ -1917,9 +1922,9 @@ LABEL_100:
         v1335 = v91;
         v1476 = v92;
 LABEL_144:
-        v95 = &v89[v68];
-        v1490 = (__m128i *)v95;
-        if ( v95 > (char *)v94 )
+        v95 = v89 + v68;
+        v1490 = (const __m128i *)v95;
+        if ( v95 > (unsigned __int64)v94 )
         {
           LODWORD(v176) = 0;
           v175 = 0;
@@ -1930,16 +1935,16 @@ LABEL_144:
         else
         {
           v96 = (unsigned int *)(v95 - 2);
-          v1378 = v95 - 2;
+          v1378 = (_DWORD *)(v95 - 2);
           v1390 = v68;
           v97 = a1[65543];
           v98 = a1[65542];
           v99 = v97;
           v100 = (_QWORD *)*((_QWORD *)a1 + 32769);
           v1450 = v100;
-          v101 = (_DWORD)v95 - 2 + a1[65542] - (_DWORD)v100;
+          v101 = v95 - 2 + a1[65542] - (_DWORD)v100;
           v1468 = a1[65542];
-          v1431 = (_WORD)v95 - 2 + *((_WORD *)a1 + 131084) - (_WORD)v100;
+          v1431 = v95 - 2 + *((_WORD *)a1 + 131084) - (_WORD)v100;
           v1398 = a1[65543];
           if ( (int)v97 + 0x10000 <= v101 )
           {
@@ -1984,8 +1989,8 @@ LABEL_144:
             LODWORD(v97) = v1398;
           }
           v107[65544] = v101;
-          v111 = v95 - 2;
-          v112 = v107[(unsigned __int64)(unsigned int)(-1640531535 * *(_DWORD *)v1378) >> 17];
+          v111 = (_DWORD *)(v95 - 2);
+          v112 = v107[(unsigned __int64)(unsigned int)(-1640531535 * *v1378) >> 17];
           v1369 = v112;
           if ( v112 >= v99 )
           {
@@ -2009,10 +2014,10 @@ LABEL_271:
                 v141 = (_DWORD *)(v102 + v139);
                 if ( v112 <= v113 - 4 && *v141 == v1324 )
                 {
-                  v142 = v111 + 4;
+                  v142 = (__int8 *)(v111 + 1);
                   v143 = v141 + 1;
-                  v144 = &v111[v113 - v112];
-                  v145 = v111 + 4;
+                  v144 = (char *)v111 + v113 - v112;
+                  v145 = (__int8 *)(v111 + 1);
                   if ( v144 > v1414 )
                   {
                     v144 = v1414;
@@ -2051,7 +2056,7 @@ LABEL_209:
                   {
                     if ( *v143 == *(_QWORD *)v142 )
                     {
-                      v145 = v111 + 12;
+                      v145 = (__int8 *)(v111 + 3);
                       goto LABEL_209;
                     }
                     __asm { tzcnt   rcx, rax }
@@ -2060,11 +2065,11 @@ LABEL_209:
 LABEL_221:
                   v128 = v1378;
                   v151 = v148 + 4;
-                  v152 = &v1378[v148 + 4];
+                  v152 = (char *)v1378 + (int)(v148 + 4);
                   if ( v152 == v144 && v144 < v1414 )
                   {
                     v153 = v100;
-                    v154 = &v1378[v151];
+                    v154 = (char *)v1378 + v151;
                     if ( v152 >= v1414 - 7 )
                     {
                       goto LABEL_226;
@@ -2114,7 +2119,7 @@ LABEL_241:
                   {
                     v161 = v1455;
                     v162 = 0LL;
-                    if ( v1407 - v1378 <= (__int64)(v1455 - (_QWORD)v141) )
+                    if ( (char *)v1407 - (char *)v1378 <= (__int64)(v1455 - (_QWORD)v141) )
                     {
                       v163 = v1455 - (_DWORD)v141;
                     }
@@ -2128,7 +2133,7 @@ LABEL_241:
 LABEL_251:
                       if ( v162 > v163 )
                       {
-                        v167 = &v1407[v162 - 3 + v1520];
+                        v167 = &v1407->m128i_i8[v162 - 3 + v1520];
                         do
                         {
                           if ( *v167 != v167[v140 + 2 + v161 - v1520 - (_QWORD)v1407] )
@@ -2144,21 +2149,21 @@ LABEL_251:
                     }
                     else
                     {
-                      v165 = v1378 - 4;
-                      v166 = (char *)v141 - v1378;
-                      while ( *(_DWORD *)v165 == *(_DWORD *)&v165[v166] )
+                      v165 = v1378 - 1;
+                      v166 = (char *)v141 - (char *)v1378;
+                      while ( *v165 == *(_DWORD *)((char *)v165 + v166) )
                       {
                         v160 -= 4;
                         v164 -= 4;
                         v162 -= 4LL;
-                        v165 -= 4;
+                        --v165;
                         if ( v164 <= 3 )
                         {
                           v161 = v1455;
                           goto LABEL_251;
                         }
                       }
-                      _BitScanReverse(&v169, *(_DWORD *)v165 ^ *(_DWORD *)&v165[v166]);
+                      _BitScanReverse(&v169, *v165 ^ *(_DWORD *)((char *)v165 + v166));
                       v160 -= (31 - v169) >> 3;
                     }
                     v128 = v1378;
@@ -2182,14 +2187,19 @@ LABEL_197:
                 v116 = v112 - v113;
                 v117 = (unsigned int)v116;
                 v118 = (_DWORD *)((char *)v100 + v116);
-                if ( *(_WORD *)&v1407[v1390 - 1] == *(_WORD *)((char *)v100 + v116 - v114 + v1390 - 1) && *v118 == v1324 )
+                if ( *(__int16 *)((char *)v1407->m128i_i16 + v1390 - 1) == *(_WORD *)((char *)v100
+                                                                                    + v116
+                                                                                    - v114
+                                                                                    + v1390
+                                                                                    - 1)
+                  && *v118 == v1324 )
                 {
                   v119 = 0;
                   if ( v114 )
                   {
                     v120 = 0LL;
                     v121 = v1407;
-                    if ( v1407 - v1378 <= -v116 )
+                    if ( (char *)v1407 - (char *)v1378 <= -v116 )
                     {
                       v122 = v113 - v112;
                     }
@@ -2203,8 +2213,8 @@ LABEL_197:
 LABEL_169:
                       if ( v120 > v122 )
                       {
-                        v126 = &v121[v120 - 3 + v1520];
-                        v127 = (char *)((char *)v100 - v1520 - v121 + v117);
+                        v126 = &v121->m128i_i8[v120 - 3 + v1520];
+                        v127 = (char *)((char *)v100 - v1520 - (char *)v121 + v117);
                         do
                         {
                           if ( *v126 != v126[(_QWORD)v127 + 2] )
@@ -2220,29 +2230,29 @@ LABEL_169:
                     }
                     else
                     {
-                      v124 = v1378 - 4;
-                      v125 = (char *)v118 - v1378;
-                      while ( *(_DWORD *)v124 == *(_DWORD *)&v124[v125] )
+                      v124 = v1378 - 1;
+                      v125 = (char *)v118 - (char *)v1378;
+                      while ( *v124 == *(_DWORD *)((char *)v124 + v125) )
                       {
                         v119 -= 4;
                         v123 -= 4;
                         v120 -= 4LL;
-                        v124 -= 4;
+                        --v124;
                         if ( v123 <= 3 )
                         {
                           v121 = v1407;
                           goto LABEL_169;
                         }
                       }
-                      _BitScanReverse(&v133, *(_DWORD *)v124 ^ *(_DWORD *)&v124[v125]);
+                      _BitScanReverse(&v133, *v124 ^ *(_DWORD *)((char *)v124 + v125));
                       v119 -= (31 - v133) >> 3;
                     }
                   }
                   v128 = v1378;
                   v129 = v118 + 1;
-                  v130 = v1378 + 4;
-                  v131 = v1378 + 4;
-                  if ( v1378 + 4 >= v1414 - 7 )
+                  v130 = v1378 + 1;
+                  v131 = (char *)(v1378 + 1);
+                  if ( v1378 + 1 >= (_DWORD *)(v1414 - 7) )
                   {
                     while ( v131 < v1414 - 7 )
                     {
@@ -2276,7 +2286,7 @@ LABEL_182:
                   {
                     if ( *v129 == *v130 )
                     {
-                      v131 = v1378 + 12;
+                      v131 = (char *)(v1378 + 3);
                       goto LABEL_182;
                     }
                     __asm { tzcnt   rcx, rax }
@@ -2322,7 +2332,7 @@ LABEL_267:
                   goto LABEL_268;
                 }
                 v1382 = 2;
-                v1502 = (unsigned int)LZ4HC_countPattern(v128 + 4, (unsigned __int64)v1414, v115) + 4LL;
+                v1502 = (unsigned int)LZ4HC_countPattern(v128 + 1, (unsigned __int64)v1414, v115) + 4LL;
               }
               v172 = v1354;
               if ( v171 < v1354 || v113 - v112 < 3 )
@@ -2431,7 +2441,7 @@ LABEL_269:
                 }
                 if ( v1390 < v195 )
                 {
-                  if ( (unsigned __int64)&v1378[v113 - (unsigned __int64)v112 - (_QWORD)v188] > 0xFFFF )
+                  if ( (unsigned __int64)v1378 + v113 - (unsigned __int64)v112 - (_QWORD)v188 > 0xFFFF )
                   {
                     goto LABEL_271;
                   }
@@ -2465,10 +2475,10 @@ LABEL_270:
           v91 = v1335;
           v68 = v1520;
           v174 = v1390;
-          v89 = v1407;
+          v89 = (unsigned __int64)v1407;
           v175 = v1342;
           v94 = v1461;
-          v93 = (unsigned __int64)&v1378[v106];
+          v93 = (unsigned __int64)v1378 + v106;
           v1377 = v93;
           LODWORD(v176) = 0;
         }
@@ -2476,18 +2486,18 @@ LABEL_270:
         {
           break;
         }
-        if ( v92 < v89 && v93 < (unsigned __int64)&v89[v90] )
+        if ( (unsigned __int64)v92 < v89 && v93 < v89 + v90 )
         {
-          v89 = v92;
+          v89 = (unsigned __int64)v92;
           v1407 = v92;
           LOWORD(v1392) = v91;
           v68 = v90;
           v1520 = v90;
         }
-        if ( (__int64)(v93 - (_QWORD)v89) < 3 )
+        if ( (__int64)(v93 - v89) < 3 )
         {
-          v89 = (char *)v93;
-          v1407 = (char *)v93;
+          v89 = v93;
+          v1407 = (const __m128i *)v93;
           LOWORD(v1392) = v175;
           v68 = v174;
           v1520 = v174;
@@ -2497,18 +2507,18 @@ LABEL_270:
         {
           while ( 1 )
           {
-            if ( (__int64)(v93 - (_QWORD)v89) < 18 )
+            if ( (__int64)(v93 - v89) < 18 )
             {
               v196 = v68;
               if ( v68 > 18 )
               {
                 v196 = 18;
               }
-              if ( (unsigned __int64)&v89[v196] > v93 + v174 - 4LL )
+              if ( v89 + v196 > v93 + v174 - 4LL )
               {
-                v196 = v174 + v93 - (_DWORD)v89 - 4;
+                v196 = v174 + v93 - v89 - 4;
               }
-              v197 = v196 + (_DWORD)v89 - v93;
+              v197 = v196 + v89 - v93;
               if ( v197 > 0 )
               {
                 v93 += v197;
@@ -2518,7 +2528,7 @@ LABEL_270:
               }
             }
             v198 = v93 + v174;
-            v1451 = (__m128i *)v198;
+            v1451 = (const __m128i *)v198;
             if ( v198 > (unsigned __int64)v94 )
             {
               v298 = (unsigned __int64)v1437;
@@ -2614,13 +2624,13 @@ LABEL_489:
                     }
                     v244 = (unsigned int)v205 - v215;
                     v245 = v243 + 1;
-                    v246 = (char *)(v1438 + v244);
-                    v247 = (char *)(v1438 + 4);
+                    v246 = (__int8 *)(v1438 + v244);
+                    v247 = (__int8 *)(v1438 + 4);
                     if ( v246 > v1414 )
                     {
                       v246 = v1414;
                     }
-                    v248 = (char *)(v1438 + 4);
+                    v248 = (__int8 *)(v1438 + 4);
                     if ( v247 >= v246 - 7 )
                     {
                       while ( v248 < v246 - 7 )
@@ -2655,7 +2665,7 @@ LABEL_388:
                     {
                       if ( *v245 == *(_QWORD *)v247 )
                       {
-                        v248 = (char *)(v1438 + 12);
+                        v248 = (__int8 *)(v1438 + 12);
                         goto LABEL_388;
                       }
                       __asm { tzcnt   rcx, rax }
@@ -3092,26 +3102,26 @@ LABEL_488:
               v198 = (unsigned __int64)v1451;
               v68 = v1520;
               v174 = v1390;
-              v89 = v1407;
+              v89 = (unsigned __int64)v1407;
               v297 = v208;
               v93 = v1377;
               v298 = (unsigned __int64)v209 + v297;
-              v1437 = (char *)v298;
+              v1437 = (const __m128i *)v298;
             }
             v299 = v68;
             v1492 = v68;
             if ( v201 <= v174 )
             {
-              if ( v93 < (unsigned __int64)&v89[v68] )
+              if ( v93 < v68 + v89 )
               {
-                v68 = v93 - (_DWORD)v89;
-                v1520 = v93 - (_DWORD)v89;
+                v68 = v93 - v89;
+                v1520 = v93 - v89;
               }
               v14 = v1411;
               v303 = v19;
               v341 = v19;
               v342 = v19;
-              v343 = v89 - (char *)v1411;
+              v343 = v89 - (_QWORD)v1411;
               v344 = (__m128i *)(v19 + 1);
               if ( a7 && (unsigned __int64)&v344->m128i_u64[1] + v343 + v343 / 0xFF > v1422 )
               {
@@ -3209,8 +3219,8 @@ LABEL_488:
                 *v354++ = v357;
               }
               v303 = v354;
-              v360 = (const __m128i *)&v1407[v1520];
-              v1407 = (char *)v1377;
+              v360 = (const __m128i *)((char *)v1407 + v1520);
+              v1407 = (const __m128i *)v1377;
               v361 = v354;
               v362 = v354;
               v363 = (__m128i *)(v354 + 1);
@@ -3321,17 +3331,17 @@ LABEL_639:
               v378 = v1451;
               goto LABEL_635;
             }
-            v300 = (unsigned __int64)&v89[v68];
+            v300 = v68 + v89;
             if ( v298 < v300 + 3 )
             {
               break;
             }
             if ( v93 < v300 )
             {
-              if ( (__int64)(v93 - (_QWORD)v89) >= 18 )
+              if ( (__int64)(v93 - v89) >= 18 )
               {
-                v68 = v93 - (_DWORD)v89;
-                v1520 = v93 - (_DWORD)v89;
+                v68 = v93 - v89;
+                v1520 = v93 - v89;
               }
               else
               {
@@ -3340,12 +3350,12 @@ LABEL_639:
                   v68 = 18;
                 }
                 v1520 = v68;
-                if ( (unsigned __int64)&v89[v68] > v198 - 4 )
+                if ( v89 + v68 > v198 - 4 )
                 {
-                  v68 = v174 + v93 - (_DWORD)v89 - 4;
+                  v68 = v174 + v93 - v89 - 4;
                   v1520 = v68;
                 }
-                v301 = v68 + (_DWORD)v89 - v93;
+                v301 = v68 + v89 - v93;
                 if ( v301 > 0 )
                 {
                   v174 -= v301;
@@ -3358,7 +3368,7 @@ LABEL_639:
             v303 = v19;
             v304 = v19;
             v305 = v19;
-            v306 = v89 - (char *)v1411;
+            v306 = v89 - (_QWORD)v1411;
             v307 = (__m128i *)(v19 + 1);
             if ( a7 && (unsigned __int64)&v307->m128i_u64[1] + v306 / 0xFFuLL + v306 > v1422 )
             {
@@ -3441,8 +3451,8 @@ LABEL_691:
               }
               v398 = v1407;
               v19 = v303;
-              v399 = v1407 - (char *)v14;
-              v400 = (v1407 - (char *)v14 + 240) / 0xFFuLL + v1407 - (char *)v14 + 1;
+              v399 = (char *)v1407 - (char *)v14;
+              v400 = ((char *)v1407 - (char *)v14 + 240) / 0xFFuLL + (char *)v1407 - (char *)v14 + 1;
               if ( (unsigned __int64)&v303[v400] <= v20 - 3 )
               {
                 if ( v68 > 255 * (v20 - 3 - v400 - (unsigned __int64)v303) + 18 )
@@ -3537,8 +3547,8 @@ LABEL_691:
                     }
                     *v19++ = v412;
                   }
-                  v14 = (const __m128i *)&v398[v401];
-                  v1411 = (const __m128i *)&v398[v401];
+                  v14 = (const __m128i *)((char *)v398 + v401);
+                  v1411 = (const __m128i *)((char *)v398 + v401);
                 }
               }
               goto LABEL_677;
@@ -3574,10 +3584,10 @@ LABEL_691:
               *v19++ = v318;
               v1425 = v19;
             }
-            v89 = (char *)v1377;
+            v89 = v1377;
             v93 = (unsigned __int64)v1437;
             v68 = v174;
-            v1411 = (const __m128i *)&v1407[v1520];
+            v1411 = (const __m128i *)((char *)v1407 + v1520);
             v321 = v1342;
             v1520 = v174;
             v174 = v201;
@@ -3585,7 +3595,7 @@ LABEL_691:
             LODWORD(v176) = 0;
             v1390 = v201;
             v94 = v1461;
-            v1407 = (char *)v1377;
+            v1407 = (const __m128i *)v1377;
             LOWORD(v1392) = v321;
             v1377 = (unsigned __int64)v1437;
           }
@@ -3603,7 +3613,7 @@ LABEL_691:
         }
         if ( v93 < v300 )
         {
-          v322 = v68 + (_DWORD)v89 - v93;
+          v322 = v68 + v89 - v93;
           v1390 = v174 - v322;
           v1377 = v322 + v93;
           if ( v174 - v322 < 4 )
@@ -3617,7 +3627,7 @@ LABEL_691:
         v303 = v19;
         v324 = v19;
         v325 = v19;
-        v326 = v89 - (char *)v1411;
+        v326 = v89 - (_QWORD)v1411;
         v327 = (__m128i *)(v19 + 1);
         if ( a7 && (unsigned __int64)&v327->m128i_u64[1] + v326 / 0xFFuLL + v326 > v1422 )
         {
@@ -3727,11 +3737,11 @@ LABEL_642:
           *v19++ = v338;
           v1425 = v19;
         }
-        v89 = v1437;
+        v89 = (unsigned __int64)v1437;
         v68 = v201;
         v93 = v1377;
         v91 = v1342;
-        v92 = (char *)v1377;
+        v92 = (const __m128i *)v1377;
         v90 = v1390;
         v1407 = v1437;
         v1411 = (const __m128i *)v300;
@@ -3742,7 +3752,7 @@ LABEL_642:
       v303 = v19;
       v379 = v19;
       v380 = v19;
-      v381 = v89 - (char *)v1411;
+      v381 = v89 - (_QWORD)v1411;
       v382 = (__m128i *)(v19 + 1);
       if ( a7 )
       {
@@ -3851,8 +3861,8 @@ LABEL_642:
 LABEL_635:
       v1411 = v378;
       v14 = v378;
-      v1407 = (char *)v378;
-      v15 = (unsigned int *)v378;
+      v1407 = v378;
+      v15 = v378;
 LABEL_636:
       if ( v15 > v1461 )
       {
@@ -3878,7 +3888,7 @@ LABEL_677:
     v1513 = *(_QWORD *)CLevelParams;
     if ( !(unsigned int)*(_QWORD *)CLevelParams )
     {
-      v835 = LZ4MID_compress((__int64)v8, (unsigned __int64)Src, a3, a4, v833, a7, v834);
+      v835 = LZ4MID_compress((__int64)v8, Src, a3, a4, v833, a7, v834);
 LABEL_2197:
       v1315 = v835;
 LABEL_2198:
@@ -3908,18 +3918,18 @@ LABEL_2200:
       goto LABEL_2197;
     }
     v836 = *a4;
-    v837 = (unsigned int *)Src;
+    v837 = Src;
     v838 = Src;
     *a4 = 0;
     v839 = &Src->m128i_i8[v836];
-    v1380 = (char *)Src;
+    v1380 = Src;
     v1413 = Src;
-    v840 = &Src->m128i_i8[v836 - 12];
+    v840 = (const __m128i *)((char *)Src + v836 - 12);
     v841 = a3;
     v1454 = a3;
     v1479 = v839;
     v842 = (int)Src;
-    v1449 = (unsigned int *)v840;
+    v1449 = v840;
     v843 = (unsigned __int64)&a3[v833 - 5];
     v1417 = (unsigned __int64)(v839 - 5);
     if ( a7 != 2 )
@@ -3929,10 +3939,10 @@ LABEL_2200:
     v1409 = 0LL;
     v1424 = v843;
     v1441 = 0LL;
-    if ( (int)v836 < 13 || Src > (__m128i *)v840 )
+    if ( (int)v836 < 13 || Src > v840 )
     {
 LABEL_2183:
-      v1316 = v839 - (char *)v838;
+      v1316 = v839 - (__int8 *)v838;
       v1480 = v1316;
       v1317 = v841;
       if ( a7 == 2 )
@@ -4007,7 +4017,7 @@ LABEL_2190:
         v850 = v834;
       }
       v851 = *((_QWORD *)a1 + 32770);
-      v852 = *v837;
+      v852 = v837->m128i_i32[0];
       v1458 = 0LL;
       v1344 = 0;
       v1487 = v851 + v846 - v848;
@@ -4039,7 +4049,7 @@ LABEL_2190:
         v853 = HIDWORD(v1513);
       }
       a1[65544] = v847;
-      v858 = (unsigned __int64)(unsigned int)(-1640531535 * *(_DWORD *)v1380) >> 17;
+      v858 = (unsigned __int64)(unsigned int)(-1640531535 * v1380->m128i_i32[0]) >> 17;
       v1498 = v858;
       v859 = a1[v858];
       if ( v859 >= v849 )
@@ -4056,39 +4066,39 @@ LABEL_2190:
             v870 = (_DWORD *)(v851 + v859 - (unsigned int)v848);
             if ( v859 <= (int)v846 - 4 && *v870 == v852 )
             {
-              v871 = &v1380[(unsigned int)v846 - v859];
-              v872 = v1380 + 4;
+              v871 = (__int64 *)((char *)v1380->m128i_i64 + (unsigned int)v846 - v859);
+              v872 = (__int64 *)((char *)v1380->m128i_i64 + 4);
               if ( (unsigned __int64)v871 > v1417 )
               {
-                v871 = (char *)v1417;
+                v871 = (_QWORD *)v1417;
               }
-              v873 = v1380 + 4;
+              v873 = (__int64 *)((char *)v1380->m128i_i64 + 4);
               v874 = v870 + 1;
-              if ( v872 >= v871 - 7 )
+              if ( v872 >= (_QWORD *)((char *)v871 - 7) )
               {
-                while ( v873 < v871 - 7 )
+                while ( v873 < (_QWORD *)((char *)v871 - 7) )
                 {
-                  if ( *v874 != *(_QWORD *)v873 )
+                  if ( *v874 != *v873 )
                   {
                     __asm { tzcnt   rax, rax }
                     v877 = ((unsigned int)_RAX >> 3) - (_DWORD)v872 + (_DWORD)v873;
                     goto LABEL_1462;
                   }
-                  v873 += 8;
+                  ++v873;
 LABEL_1450:
                   ++v874;
                 }
-                if ( v873 < v871 - 3 && *(_DWORD *)v874 == *(_DWORD *)v873 )
+                if ( v873 < (_QWORD *)((char *)v871 - 3) && *(_DWORD *)v874 == *(_DWORD *)v873 )
                 {
-                  v873 += 4;
+                  v873 = (_QWORD *)((char *)v873 + 4);
                   v874 = (_QWORD *)((char *)v874 + 4);
                 }
-                if ( v873 < v871 - 1 && *(_WORD *)v874 == *(_WORD *)v873 )
+                if ( v873 < (_QWORD *)((char *)v871 - 1) && *(_WORD *)v874 == *(_WORD *)v873 )
                 {
-                  v873 += 2;
+                  v873 = (_QWORD *)((char *)v873 + 2);
                   v874 = (_QWORD *)((char *)v874 + 2);
                 }
-                if ( v873 < v871 && *(_BYTE *)v874 == *v873 )
+                if ( v873 < v871 && *(_BYTE *)v874 == *(_BYTE *)v873 )
                 {
                   LODWORD(v873) = (_DWORD)v873 + 1;
                 }
@@ -4096,9 +4106,9 @@ LABEL_1450:
               }
               else
               {
-                if ( *v874 == *(_QWORD *)v872 )
+                if ( *v874 == *v872 )
                 {
-                  v873 = v1380 + 12;
+                  v873 = (__int64 *)((char *)&v1380->m128i_i64[1] + 4);
                   goto LABEL_1450;
                 }
                 __asm { tzcnt   rcx, rax }
@@ -4107,47 +4117,47 @@ LABEL_1450:
 LABEL_1462:
               v880 = v877 + 4;
               v844 = v1427;
-              v881 = &v1380[v877 + 4];
+              v881 = (__int64 *)((char *)v1380->m128i_i64 + (int)(v877 + 4));
               if ( v881 == v871 && (unsigned __int64)v871 < v1417 )
               {
                 v882 = v1427;
-                v883 = &v1380[v880];
+                v883 = (__int64 *)((char *)v1380->m128i_i64 + v880);
                 if ( (unsigned __int64)v881 >= v1417 - 7 )
                 {
                   goto LABEL_1467;
                 }
-                if ( *(_QWORD *)v881 != *v1427 )
+                if ( *v881 != *v1427 )
                 {
                   __asm { tzcnt   rcx, rax }
                   v887 = (unsigned int)_RCX >> 3;
                 }
                 else
                 {
-                  v883 = v881 + 8;
+                  v883 = v881 + 1;
                   v882 = v1427 + 1;
 LABEL_1467:
                   while ( (unsigned __int64)v883 < v1417 - 7 )
                   {
-                    if ( *v882 != *(_QWORD *)v883 )
+                    if ( *v882 != *v883 )
                     {
                       __asm { tzcnt   rax, rax }
                       v887 = ((unsigned int)_RAX >> 3) - (_DWORD)v881 + (_DWORD)v883;
                       goto LABEL_1482;
                     }
-                    v883 += 8;
+                    ++v883;
                     ++v882;
                   }
                   if ( (unsigned __int64)v883 < v1417 - 3 && *(_DWORD *)v882 == *(_DWORD *)v883 )
                   {
-                    v883 += 4;
+                    v883 = (_QWORD *)((char *)v883 + 4);
                     v882 = (_QWORD *)((char *)v882 + 4);
                   }
                   if ( (unsigned __int64)v883 < v1417 - 1 && *(_WORD *)v882 == *(_WORD *)v883 )
                   {
-                    v883 += 2;
+                    v883 = (_QWORD *)((char *)v883 + 2);
                     v882 = (_QWORD *)((char *)v882 + 2);
                   }
-                  if ( (unsigned __int64)v883 < v1417 && *(_BYTE *)v882 == *v883 )
+                  if ( (unsigned __int64)v883 < v1417 && *(_BYTE *)v882 == *(_BYTE *)v883 )
                   {
                     LODWORD(v883) = (_DWORD)v883 + 1;
                   }
@@ -4167,12 +4177,13 @@ LABEL_1482:
           else
           {
             v860 = (_DWORD *)((char *)v844 + v859 - (unsigned int)v846);
-            if ( *(_WORD *)&v1380[v1522 - 1] == *(_WORD *)((char *)v860 + v1522 - 1) && *v860 == v852 )
+            if ( *(__int16 *)((char *)v1380->m128i_i16 + v1522 - 1) == *(_WORD *)((char *)v860 + v1522 - 1)
+              && *v860 == v852 )
             {
-              v861 = v1380 + 4;
+              v861 = (__int64 *)((char *)v1380->m128i_i64 + 4);
               v862 = v860 + 1;
-              v863 = v1380 + 4;
-              if ( (unsigned __int64)(v1380 + 4) >= v1417 - 7 )
+              v863 = (__int64 *)((char *)v1380->m128i_i64 + 4);
+              if ( (unsigned __int64)v1380->m128i_u64 + 4 >= v1417 - 7 )
               {
                 while ( (unsigned __int64)v863 < v1417 - 7 )
                 {
@@ -4206,7 +4217,7 @@ LABEL_1425:
               {
                 if ( *v862 == *v861 )
                 {
-                  v863 = v1380 + 12;
+                  v863 = (__int64 *)((char *)&v1380->m128i_i64[1] + 4);
                   goto LABEL_1425;
                 }
                 __asm { tzcnt   rcx, rax }
@@ -4247,7 +4258,7 @@ LABEL_1493:
               goto LABEL_1494;
             }
             v1387 = 2;
-            v1458 = (unsigned int)LZ4HC_countPattern(v1380 + 4, v1417, v852) + 4LL;
+            v1458 = (unsigned int)LZ4HC_countPattern((__int64 *)((char *)v1380->m128i_i64 + 4), v1417, v852) + 4LL;
           }
           v890 = v1350;
           if ( v889 < v1350 || (unsigned int)v846 - v859 < 3 )
@@ -4319,7 +4330,7 @@ LABEL_1493:
           }
           if ( v1522 < v921 )
           {
-            if ( (unsigned __int64)&v1380[v846 - v919 - (_QWORD)v914] > 0xFFFF )
+            if ( (unsigned __int64)v1380->m128i_u64 + v846 - v919 - (_QWORD)v914 > 0xFFFF )
             {
               goto LABEL_1495;
             }
@@ -4379,15 +4390,15 @@ LABEL_1496:
             v899 = (_DWORD *)(v895 + v893 - v894);
             if ( *v899 == v1339 )
             {
-              v900 = &v1380[v896 - v895];
+              v900 = &v1380->m128i_i8[v896 - v895];
               if ( (unsigned __int64)v900 > v1417 )
               {
-                v900 = (char *)v1417;
+                v900 = (__int8 *)v1417;
               }
-              v901 = v1380 + 4;
+              v901 = (__int64 *)((char *)v1380->m128i_i64 + 4);
               v902 = v899 + 1;
-              v903 = v1380 + 4;
-              if ( v1380 + 4 >= v900 - 7 )
+              v903 = &v1380->m128i_i8[4];
+              if ( (char *)v1380->m128i_i64 + 4 >= v900 - 7 )
               {
                 while ( v903 < v900 - 7 )
                 {
@@ -4421,7 +4432,7 @@ LABEL_1542:
               {
                 if ( *v902 == *v901 )
                 {
-                  v903 = v1380 + 12;
+                  v903 = &v1380->m128i_i8[12];
                   goto LABEL_1542;
                 }
                 __asm { tzcnt   rcx, rax }
@@ -4448,12 +4459,13 @@ LABEL_1558:
         v892 = 0;
       }
       v929 = v1522;
-      v930 = v1380;
+      v930 = (unsigned __int64)v1380;
       if ( v1522 < 4 )
       {
         v838 = v1413;
         v834 = 1LL;
-        v837 = (unsigned int *)++v1380;
+        v837 = (const __m128i *)&v1380->m128i_i8[1];
+        v1380 = (const __m128i *)((char *)v1380 + 1);
         goto LABEL_2140;
       }
       v931 = v1344;
@@ -4467,9 +4479,9 @@ LABEL_1558:
         v1435 = v934;
         v1494 = v932;
 LABEL_1563:
-        v936 = &v930[v929];
-        v1507 = (__m128i *)v936;
-        if ( v936 > (char *)v935 )
+        v936 = v930 + v929;
+        v1507 = (const __m128i *)v936;
+        if ( v936 > (unsigned __int64)v935 )
         {
           v1063 = 0;
           v1391 = 0;
@@ -4485,7 +4497,7 @@ LABEL_1563:
           v939 = a1[65543];
           v940 = (_QWORD *)*((_QWORD *)a1 + 32769);
           v941 = *((_QWORD *)a1 + 32773);
-          v942 = (_DWORD)v936 - 2 + a1[65542] - (_DWORD)v940;
+          v942 = v936 - 2 + a1[65542] - (_DWORD)v940;
           v1465 = v941;
           v1499 = v940;
           v1351 = a1[65542];
@@ -4502,7 +4514,7 @@ LABEL_1563:
             v943 = 1;
           }
           v944 = *((_QWORD *)a1 + 32770);
-          v945 = (_DWORD)v937 - (_DWORD)v930;
+          v945 = (_DWORD)v937 - v930;
           v1361 = HIDWORD(v1513);
           v1340 = *v937;
           v1395 = v944;
@@ -4562,19 +4574,20 @@ LABEL_1563:
               v961 = (_DWORD *)((char *)v940 + v958);
               v962 = v1368 - v952;
               v963 = v1340;
-              if ( *(_WORD *)&v1380[v1368 - 1] == *(_WORD *)((char *)v961 + v962 - 1) && *v961 == v1340 )
+              if ( *(__int16 *)((char *)v1380->m128i_i16 + v1368 - 1) == *(_WORD *)((char *)v961 + v962 - 1)
+                && *v961 == v1340 )
               {
                 v964 = 0;
                 if ( v1428 )
                 {
                   v965 = 0LL;
-                  if ( v1380 - v1410 <= (char *)v940 - (char *)v961 )
+                  if ( (__int64)((__int64)v1380->m128i_i64 - v1410) <= (char *)v940 - (char *)v961 )
                   {
                     v966 = (_DWORD)v940 - (_DWORD)v961;
                   }
                   else
                   {
-                    v966 = (_DWORD)v1380 - (_DWORD)v1410;
+                    v966 = (_DWORD)v1380 - v1410;
                   }
                   v967 = -v966;
                   if ( -v966 <= 3 )
@@ -4585,7 +4598,7 @@ LABEL_1587:
                       v970 = (char *)v940 + v960 + v965 - 1;
                       do
                       {
-                        if ( v959[v1522 - v960 - (_QWORD)v940 - 2 + (_QWORD)v970] != *v970 )
+                        if ( v970[(_QWORD)v959 + v1522 - v960 - (_QWORD)v940 - 2] != *v970 )
                         {
                           break;
                         }
@@ -4598,7 +4611,7 @@ LABEL_1587:
                   else
                   {
                     v968 = v961 - 1;
-                    v969 = v1410 - (char *)v961;
+                    v969 = v1410 - (_QWORD)v961;
                     while ( *v968 == *(_DWORD *)((char *)v968 + v969) )
                     {
                       v964 -= 4;
@@ -4617,9 +4630,9 @@ LABEL_1587:
                   v957 = v1368;
                 }
                 v971 = v961 + 1;
-                v972 = v1410 + 4;
-                v973 = v1410 + 4;
-                if ( (unsigned __int64)(v1410 + 4) >= v1417 - 7 )
+                v972 = (_QWORD *)(v1410 + 4);
+                v973 = (_QWORD *)(v1410 + 4);
+                if ( v1410 + 4 >= v1417 - 7 )
                 {
                   while ( (unsigned __int64)v973 < v1417 - 7 )
                   {
@@ -4653,7 +4666,7 @@ LABEL_1600:
                 {
                   if ( *v971 == *v972 )
                   {
-                    v973 = v1410 + 12;
+                    v973 = (_QWORD *)(v1410 + 12);
                     goto LABEL_1600;
                   }
                   __asm { tzcnt   rcx, rax }
@@ -4702,7 +4715,7 @@ LABEL_1687:
                   goto LABEL_1688;
                 }
                 v1333 = 2;
-                v1510 = (unsigned int)LZ4HC_countPattern(v1410 + 4, v1417, v963) + 4LL;
+                v1510 = (unsigned int)LZ4HC_countPattern((_QWORD *)(v1410 + 4), v1417, v963) + 4LL;
               }
               v953 = v1327;
               if ( v1017 < v1327 || (unsigned int)v938 - v955 < 3 )
@@ -4785,7 +4798,7 @@ LABEL_1725:
                   }
                   if ( v1368 < v1047 )
                   {
-                    if ( (unsigned __int64)&v1410[(unsigned int)v938 - (unsigned __int64)v1045 - (_QWORD)v1499] > 0xFFFF )
+                    if ( v1410 + (unsigned int)v938 - (unsigned __int64)v1045 - (_QWORD)v1499 > 0xFFFF )
                     {
                       goto LABEL_1689;
                     }
@@ -4834,38 +4847,38 @@ LABEL_1679:
               goto LABEL_1680;
             }
             v985 = v984 + 1;
-            v986 = &v1410[(unsigned int)v938 - v955];
-            v987 = v1410 + 4;
-            v988 = v1410 + 4;
+            v986 = (_QWORD *)(v1410 + (unsigned int)v938 - v955);
+            v987 = (_QWORD *)(v1410 + 4);
+            v988 = (_QWORD *)(v1410 + 4);
             if ( (unsigned __int64)v986 > v1417 )
             {
-              v986 = (char *)v1417;
+              v986 = (_QWORD *)v1417;
             }
-            if ( v987 >= v986 - 7 )
+            if ( v987 >= (_QWORD *)((char *)v986 - 7) )
             {
-              while ( v988 < v986 - 7 )
+              while ( v988 < (_QWORD *)((char *)v986 - 7) )
               {
-                if ( *v985 != *(_QWORD *)v988 )
+                if ( *v985 != *v988 )
                 {
                   __asm { tzcnt   rax, rax }
                   v991 = ((unsigned int)_RAX >> 3) - (_DWORD)v987 + (_DWORD)v988;
                   goto LABEL_1637;
                 }
-                v988 += 8;
+                ++v988;
 LABEL_1625:
                 ++v985;
               }
-              if ( v988 < v986 - 3 && *(_DWORD *)v985 == *(_DWORD *)v988 )
+              if ( v988 < (_QWORD *)((char *)v986 - 3) && *(_DWORD *)v985 == *(_DWORD *)v988 )
               {
-                v988 += 4;
+                v988 = (_QWORD *)((char *)v988 + 4);
                 v985 = (_QWORD *)((char *)v985 + 4);
               }
-              if ( v988 < v986 - 1 && *(_WORD *)v985 == *(_WORD *)v988 )
+              if ( v988 < (_QWORD *)((char *)v986 - 1) && *(_WORD *)v985 == *(_WORD *)v988 )
               {
-                v988 += 2;
+                v988 = (_QWORD *)((char *)v988 + 2);
                 v985 = (_QWORD *)((char *)v985 + 2);
               }
-              if ( v988 < v986 && *(_BYTE *)v985 == *v988 )
+              if ( v988 < v986 && *(_BYTE *)v985 == *(_BYTE *)v988 )
               {
                 LODWORD(v988) = (_DWORD)v988 + 1;
               }
@@ -4873,9 +4886,9 @@ LABEL_1625:
             }
             else
             {
-              if ( *v985 == *(_QWORD *)v987 )
+              if ( *v985 == *v987 )
               {
-                v988 = v1410 + 12;
+                v988 = (_QWORD *)(v1410 + 12);
                 goto LABEL_1625;
               }
               __asm { tzcnt   rcx, rax }
@@ -4884,47 +4897,47 @@ LABEL_1625:
 LABEL_1637:
             v994 = v1410;
             v995 = v991 + 4;
-            v996 = &v1410[v991 + 4];
+            v996 = (_QWORD *)(v1410 + (int)(v991 + 4));
             if ( v996 == v986 && (unsigned __int64)v986 < v1417 )
             {
               v997 = v1499;
-              v998 = &v1410[v995];
+              v998 = (_QWORD *)(v1410 + v995);
               if ( (unsigned __int64)v996 >= v1417 - 7 )
               {
                 goto LABEL_1642;
               }
-              if ( *v1499 != *(_QWORD *)v996 )
+              if ( *v1499 != *v996 )
               {
                 __asm { tzcnt   rcx, rax }
                 v1002 = (unsigned int)_RCX >> 3;
               }
               else
               {
-                v998 = v996 + 8;
+                v998 = v996 + 1;
                 v997 = v1499 + 1;
 LABEL_1642:
                 while ( (unsigned __int64)v998 < v1417 - 7 )
                 {
-                  if ( *v997 != *(_QWORD *)v998 )
+                  if ( *v997 != *v998 )
                   {
                     __asm { tzcnt   rax, rax }
                     v1002 = ((unsigned int)_RAX >> 3) - (_DWORD)v996 + (_DWORD)v998;
                     goto LABEL_1657;
                   }
-                  v998 += 8;
+                  ++v998;
                   ++v997;
                 }
                 if ( (unsigned __int64)v998 < v1417 - 3 && *(_DWORD *)v997 == *(_DWORD *)v998 )
                 {
-                  v998 += 4;
+                  v998 = (_QWORD *)((char *)v998 + 4);
                   v997 = (_QWORD *)((char *)v997 + 4);
                 }
                 if ( (unsigned __int64)v998 < v1417 - 1 && *(_WORD *)v997 == *(_WORD *)v998 )
                 {
-                  v998 += 2;
+                  v998 = (_QWORD *)((char *)v998 + 2);
                   v997 = (_QWORD *)((char *)v997 + 2);
                 }
-                if ( (unsigned __int64)v998 < v1417 && *(_BYTE *)v997 == *v998 )
+                if ( (unsigned __int64)v998 < v1417 && *(_BYTE *)v997 == *(_BYTE *)v998 )
                 {
                   LODWORD(v998) = (_DWORD)v998 + 1;
                 }
@@ -4940,19 +4953,19 @@ LABEL_1657:
               v1005 = v1395;
               v1006 = 0LL;
               v1007 = v1380;
-              if ( v1380 - v994 <= (__int64)(v1395 - (_QWORD)v984) )
+              if ( (__int64)((__int64)v1380->m128i_i64 - v994) <= (__int64)(v1395 - (_QWORD)v984) )
               {
                 v1008 = v1395 - (_DWORD)v984;
               }
               else
               {
-                v1008 = (_DWORD)v1380 - (_DWORD)v994;
+                v1008 = (_DWORD)v1380 - v994;
               }
               v1009 = -v1008;
               if ( -v1008 > 3 )
               {
                 v1010 = v984 - 1;
-                v1011 = v1410 - (char *)v984;
+                v1011 = v1410 - (_QWORD)v984;
                 while ( *v1010 == *(_DWORD *)((char *)v1010 + v1011) )
                 {
                   v1004 -= 4;
@@ -4978,7 +4991,7 @@ LABEL_1667:
               }
               v1013 = (char *)&v984[v1006 / 4 - 1] + 3;
               v980 = v1395;
-              v1014 = &v1007[v1522 - v1005 - v983];
+              v1014 = &v1007->m128i_i8[v1522 - v1005 - v983];
               do
               {
                 if ( v1013[(_QWORD)v1014 - 2] != *v1013 )
@@ -5034,9 +5047,9 @@ LABEL_1690:
                 if ( *v1026 == v1340 )
                 {
                   v1027 = v1026 + 1;
-                  v1028 = (unsigned __int64)&v1410[v1021 - v1022];
-                  v1029 = v1410 + 4;
-                  v1030 = v1410 + 4;
+                  v1028 = v1021 + v1410 - v1022;
+                  v1029 = (_QWORD *)(v1410 + 4);
+                  v1030 = (_QWORD *)(v1410 + 4);
                   if ( v1028 > v1417 )
                   {
                     v1028 = v1417;
@@ -5075,7 +5088,7 @@ LABEL_1739:
                   {
                     if ( *v1027 == *v1029 )
                     {
-                      v1030 = v1410 + 12;
+                      v1030 = (_QWORD *)(v1410 + 12);
                       goto LABEL_1739;
                     }
                     __asm { tzcnt   rcx, rax }
@@ -5087,13 +5100,13 @@ LABEL_1751:
                   if ( v1428 )
                   {
                     v1055 = 0LL;
-                    if ( v1380 - v1410 <= v1025 - v1022 )
+                    if ( (__int64)((__int64)v1380->m128i_i64 - v1410) <= v1025 - v1022 )
                     {
                       v1056 = v1025 - v1022;
                     }
                     else
                     {
-                      v1056 = (_DWORD)v1380 - (_DWORD)v1410;
+                      v1056 = (_DWORD)v1380 - v1410;
                     }
                     v1057 = -v1056;
                     if ( -v1056 <= 3 )
@@ -5118,20 +5131,20 @@ LABEL_1759:
                     }
                     else
                     {
-                      v1058 = v1410 - 4;
+                      v1058 = (_DWORD *)(v1410 - 4);
                       v1059 = (char *)v1026 - v1410;
-                      while ( *(_DWORD *)v1058 == *(_DWORD *)&v1058[v1059] )
+                      while ( *v1058 == *(_DWORD *)((char *)v1058 + (_QWORD)v1059) )
                       {
                         v1054 -= 4;
                         v1057 -= 4;
                         v1055 -= 4LL;
-                        v1058 -= 4;
+                        --v1058;
                         if ( v1057 <= 3 )
                         {
                           goto LABEL_1759;
                         }
                       }
-                      _BitScanReverse(&v1065, *(_DWORD *)v1058 ^ *(_DWORD *)&v1058[v1059]);
+                      _BitScanReverse(&v1065, *v1058 ^ *(_DWORD *)((char *)v1058 + (_QWORD)v1059));
                       v1054 -= (31 - v1065) >> 3;
                     }
                   }
@@ -5158,32 +5171,32 @@ LABEL_1768:
             v892 = 0;
           }
           v932 = v1494;
-          v933 = (unsigned __int64)&v1410[v1375];
+          v933 = v1375 + v1410;
           v934 = v1435;
           v931 = v1473;
           v1063 = v1368;
-          v930 = v1380;
+          v930 = (unsigned __int64)v1380;
           v929 = v1522;
           v1064 = v1391;
           v935 = v1449;
-          v1409 = (char *)v933;
+          v1409 = (const __m128i *)v933;
         }
         if ( v1063 <= v929 )
         {
           break;
         }
-        if ( v932 < v930 && v933 < (unsigned __int64)&v930[v934] )
+        if ( (unsigned __int64)v932 < v930 && v933 < v930 + v934 )
         {
-          v930 = v932;
+          v930 = (unsigned __int64)v932;
           v1380 = v932;
           v1344 = v931;
           v929 = v934;
           v1522 = v934;
         }
-        if ( (__int64)(v933 - (_QWORD)v930) < 3 )
+        if ( (__int64)(v933 - v930) < 3 )
         {
-          v930 = (char *)v933;
-          v1380 = (char *)v933;
+          v930 = v933;
+          v1380 = (const __m128i *)v933;
           v1344 = v1064;
           v929 = v1063;
           v1522 = v1063;
@@ -5192,28 +5205,28 @@ LABEL_1768:
         v1066 = (unsigned __int64)v1441;
         while ( 1 )
         {
-          if ( (__int64)(v933 - (_QWORD)v930) < 18 )
+          if ( (__int64)(v933 - v930) < 18 )
           {
             v1067 = v929;
             if ( v929 > 18 )
             {
               v1067 = 18;
             }
-            if ( (unsigned __int64)&v930[v1067] > v933 + v1063 - 4LL )
+            if ( v930 + v1067 > v933 + v1063 - 4LL )
             {
-              v1067 = v1063 + v933 - (_DWORD)v930 - 4;
+              v1067 = v1063 + v933 - v930 - 4;
             }
-            v1068 = v1067 + (_DWORD)v930 - v933;
+            v1068 = v1067 + v930 - v933;
             if ( v1068 > 0 )
             {
               v933 += v1068;
               v1063 -= v1068;
-              v1409 = (char *)v933;
+              v1409 = (const __m128i *)v933;
               v1368 = v1063;
             }
           }
           v1069 = v933 + v1063;
-          v1489 = (__m128i *)v1069;
+          v1489 = (const __m128i *)v1069;
           if ( v1069 > (unsigned __int64)v935 )
           {
             v1189 = 0;
@@ -5416,7 +5429,7 @@ LABEL_1879:
                   {
                     v1132 = v1409;
                     v1133 = 0LL;
-                    if ( (__int64)&v1409[-v1121] <= (__int64)(v1429 - (_QWORD)v1111) )
+                    if ( (__int64)((__int64)v1409->m128i_i64 - v1121) <= (__int64)(v1429 - (_QWORD)v1111) )
                     {
                       v1134 = v1429 - (_DWORD)v1111;
                     }
@@ -5431,10 +5444,10 @@ LABEL_1889:
                       if ( v1133 > v1134 )
                       {
                         v1138 = (_BYTE *)(v1110 + v1133 + v1429 - 1);
-                        v1139 = &v1132[v1368 - v1429 - v1110];
+                        v1139 = (__int64)v1132->m128i_i64 + v1368 - v1429 - v1110;
                         do
                         {
-                          if ( v1138[(_QWORD)v1139 - 3] != *v1138 )
+                          if ( v1138[v1139 - 3] != *v1138 )
                           {
                             break;
                           }
@@ -5483,14 +5496,18 @@ LABEL_1889:
                   v1089 = v1086 - (unsigned int)v1071;
                   v1090 = (unsigned int)v1089;
                   v1091 = (_DWORD *)((char *)v1073 + v1089);
-                  if ( *(_WORD *)&v1409[v1396 - 1] == *(_WORD *)((char *)v1073 + v1089 - v1077 + v1396 - 1)
+                  if ( *(__int16 *)((char *)v1409->m128i_i16 + v1396 - 1) == *(_WORD *)((char *)v1073
+                                                                                      + v1089
+                                                                                      - v1077
+                                                                                      + v1396
+                                                                                      - 1)
                     && *v1091 == v1334 )
                   {
                     v1092 = 0;
                     if ( v1077 )
                     {
                       v1093 = 0LL;
-                      if ( (__int64)&v1409[-v1442] <= -v1089 )
+                      if ( (__int64)((__int64)v1409->m128i_i64 - v1442) <= -v1089 )
                       {
                         v1094 = -(int)v1089;
                       }
@@ -5507,7 +5524,7 @@ LABEL_1809:
                           v1098 = (char *)v1073 + v1093 + v1090 - 1;
                           do
                           {
-                            if ( v1409[v1368 - (_QWORD)v1073 - v1090 - 3 + (_QWORD)v1098] != *v1098 )
+                            if ( v1098[(_QWORD)v1409 + v1368 - (_QWORD)v1073 - v1090 - 3] != *v1098 )
                             {
                               break;
                             }
@@ -5826,7 +5843,7 @@ LABEL_1974:
                       if ( v1466 )
                       {
                         v1180 = 0LL;
-                        if ( (__int64)&v1409[-v1442] <= v1161 - (__int64)v1168 )
+                        if ( (__int64)((__int64)v1409->m128i_i64 - v1442) <= v1161 - (__int64)v1168 )
                         {
                           v1181 = v1161 - (_DWORD)v1168;
                         }
@@ -5903,18 +5920,18 @@ LABEL_1992:
             v892 = 0;
             v1069 = (unsigned __int64)v1489;
             v1063 = v1368;
-            v930 = v1380;
+            v930 = (unsigned __int64)v1380;
             v929 = v1522;
             v933 = (unsigned __int64)v1409;
-            v1441 = (char *)v1066;
+            v1441 = (const __m128i *)v1066;
           }
           v1191 = v929;
           v1496 = v929;
           if ( v1188 <= v1063 )
           {
-            if ( v933 < (unsigned __int64)&v930[v929] )
+            if ( v933 < v930 + v929 )
             {
-              v1522 = v933 - (_DWORD)v930;
+              v1522 = v933 - v930;
             }
             v838 = v1413;
             v834 = 1LL;
@@ -5922,7 +5939,7 @@ LABEL_1992:
             v1195 = v841;
             v1236 = v841;
             v1237 = v841;
-            v1238 = v930 - (char *)v1413;
+            v1238 = v930 - (_QWORD)v1413;
             v1239 = (__m128i *)(v841 + 1);
             if ( a7 && (unsigned __int64)&v1239->m128i_u64[1] + v1238 + v1238 / 0xFF > v1424 )
             {
@@ -5941,7 +5958,7 @@ LABEL_1992:
                 v1241 = v1240 * (unsigned __int128)0x8080808080808081uLL;
                 BYTE8(v1241) = -1;
                 memset_thunk_772440563353939046(v1239, SDWORD2(v1241), v1240 / 0xFF);
-                v930 = v1380;
+                v930 = (unsigned __int64)v1380;
                 v1239 = (__m128i *)((char *)v1239 + v1240 / 0xFF);
                 v838 = v1413;
                 v834 = 1LL;
@@ -6023,9 +6040,9 @@ LABEL_1992:
               }
               *v1249++ = v1252;
             }
-            v1255 = (const __m128i *)&v930[v1522];
+            v1255 = (const __m128i *)(v1522 + v930);
             v1380 = v1409;
-            v1256 = v1409 - (char *)v1255;
+            v1256 = (char *)v1409 - (char *)v1255;
             v1195 = v1249;
             v1257 = v1249;
             v1258 = v1249;
@@ -6146,16 +6163,16 @@ LABEL_1992:
             v1298 = v1063;
             goto LABEL_2153;
           }
-          v1192 = (const __m128i *)&v930[v929];
+          v1192 = (const __m128i *)(v930 + v929);
           if ( v1066 < (unsigned __int64)v1192->m128i_u64 + 3 )
           {
             break;
           }
           if ( v933 < (unsigned __int64)v1192 )
           {
-            if ( (__int64)(v933 - (_QWORD)v930) >= 18 )
+            if ( (__int64)(v933 - v930) >= 18 )
             {
-              v1522 = v933 - (_DWORD)v930;
+              v1522 = v933 - v930;
             }
             else
             {
@@ -6164,16 +6181,16 @@ LABEL_1992:
                 v929 = 18;
               }
               v1522 = v929;
-              if ( (unsigned __int64)&v930[v929] > v1069 - 4 )
+              if ( v930 + v929 > v1069 - 4 )
               {
-                v929 = v1063 + v933 - (_DWORD)v930 - 4;
+                v929 = v1063 + v933 - v930 - 4;
                 v1522 = v929;
               }
-              v1193 = v929 + (_DWORD)v930 - v933;
+              v1193 = v929 + v930 - v933;
               if ( v1193 > 0 )
               {
                 v1063 -= v1193;
-                v1409 = (char *)(v1193 + v933);
+                v1409 = (const __m128i *)(v1193 + v933);
                 v1368 = v1063;
               }
             }
@@ -6181,7 +6198,7 @@ LABEL_1992:
           v1194 = a7;
           v834 = 1LL;
           v1195 = v841;
-          v1196 = v930 - (char *)v1413;
+          v1196 = v930 - (_QWORD)v1413;
           v1197 = v841;
           v1198 = v841;
           v1199 = (__m128i *)(v841 + 1);
@@ -6201,9 +6218,9 @@ LABEL_2153:
               v1315 = 0;
               goto LABEL_2200;
             }
-            v1299 = v1215 - (char *)v838;
+            v1299 = (char *)v1215 - (char *)v838;
             v841 = v1195;
-            v1300 = (v1215 - (char *)v838 + 240) / 0xFFuLL + v1215 - (char *)v838 + 1;
+            v1300 = ((char *)v1215 - (char *)v838 + 240) / 0xFFuLL + (char *)v1215 - (char *)v838 + 1;
             if ( (unsigned __int64)&v1195[v1300] <= v843 - 3 )
             {
               if ( v1298 > 255 * (v843 - 3 - v1300 - (unsigned __int64)v1195) + 18 )
@@ -6298,8 +6315,8 @@ LABEL_2153:
                   *v841++ = v1312;
                 }
                 v843 = v1424;
-                v838 = (const __m128i *)&v1380[v1301];
-                v1413 = (const __m128i *)&v1380[v1301];
+                v838 = (const __m128i *)((char *)v1380 + v1301);
+                v1413 = (const __m128i *)((char *)v1380 + v1301);
               }
             }
             goto LABEL_2182;
@@ -6319,7 +6336,7 @@ LABEL_2153:
               memset_thunk_772440563353939046(v1199, SDWORD2(v1201), v1200 / 0xFF);
               v1188 = v1396;
               v1199 = (__m128i *)((char *)v1199 + v1200 / 0xFF);
-              v930 = v1380;
+              v930 = (unsigned __int64)v1380;
               v834 = 1LL;
               v1063 = v1368;
               LOBYTE(v1200) = v1200 / 0xFF + v1200;
@@ -6406,15 +6423,15 @@ LABEL_2153:
           v929 = v1063;
           v1066 = (unsigned __int64)v1441;
           v892 = 0;
-          v1413 = (const __m128i *)&v930[v1522];
-          v930 = v1409;
+          v1413 = (const __m128i *)(v1522 + v930);
+          v930 = (unsigned __int64)v1409;
           v1380 = v1409;
           v1344 = v1391;
           v1522 = v1063;
           v1391 = v1363;
 LABEL_1999:
           v1063 = v1188;
-          v1409 = (char *)v1066;
+          v1409 = (const __m128i *)v1066;
           v935 = v1449;
           v933 = v1066;
           v1368 = v1063;
@@ -6426,19 +6443,19 @@ LABEL_1999:
         }
         if ( v933 < (unsigned __int64)v1192 )
         {
-          v1214 = v929 + (_DWORD)v930 - v933;
+          v1214 = v929 + v930 - v933;
           v1368 = v1063 - v1214;
-          v1409 = (char *)(v1214 + v933);
+          v1409 = (const __m128i *)(v1214 + v933);
           if ( v1063 - v1214 < 4 )
           {
-            v1409 = (char *)v1066;
+            v1409 = (const __m128i *)v1066;
             v1391 = v1189;
             v1368 = v1188;
           }
         }
         v1215 = v1380;
         v1216 = a7;
-        v1217 = v1380 - (char *)v1413;
+        v1217 = (char *)v1380 - (char *)v1413;
         v1195 = v841;
         v1218 = v841;
         v1219 = v841;
@@ -6477,7 +6494,7 @@ LABEL_1999:
         v1224 = v1413;
         if ( (unsigned __int64)((char *)v1220 - (char *)v1413 + 31) > 0x3E )
         {
-          v1225 = v1380 - (char *)v1413;
+          v1225 = (char *)v1380 - (char *)v1413;
           if ( v1217 >= 32 )
           {
             v1226 = (char *)v1413 - (char *)v1220;
@@ -6549,7 +6566,7 @@ LABEL_1999:
           *v841++ = v1232;
           v1454 = v841;
         }
-        v930 = v1441;
+        v930 = (unsigned __int64)v1441;
         v929 = v1188;
         v933 = (unsigned __int64)v1409;
         v892 = 0;
@@ -6569,7 +6586,7 @@ LABEL_1999:
       v1195 = v841;
       v1279 = v841;
       v1280 = v841;
-      v1281 = v1277 - (char *)v1413;
+      v1281 = v1277 - (_QWORD)v1413;
       v1282 = (__m128i *)(v841 + 1);
       if ( a7 && (unsigned __int64)&v1282->m128i_u64[1] + v1281 + v1281 / 0xFFuLL > v1424 )
       {
@@ -6676,8 +6693,8 @@ LABEL_1999:
 LABEL_2139:
       v1413 = v1276;
       v838 = v1276;
-      v1380 = (char *)v1276;
-      v837 = (unsigned int *)v1276;
+      v1380 = v1276;
+      v837 = v1276;
 LABEL_2140:
       v424 = 0;
       if ( v837 > v1449 )
@@ -6703,7 +6720,7 @@ LABEL_2182:
   v1509 = *(_QWORD *)v426;
   if ( !(unsigned int)*(_QWORD *)v426 )
   {
-    v430 = LZ4MID_compress((__int64)v8, (unsigned __int64)Src, a3, v429, v427, a7, 0);
+    v430 = LZ4MID_compress((__int64)v8, Src, a3, v429, v427, a7, 0);
 LABEL_1387:
     v826 = v430;
     goto LABEL_1388;
@@ -6728,16 +6745,16 @@ LABEL_1387:
   v432 = Src;
   v433 = HIDWORD(*(_QWORD *)v426);
   v434 = Src;
-  v1379 = (char *)Src;
+  v1379 = Src;
   v435 = &Src->m128i_i8[v431];
   v1412 = Src;
   v1426 = a3;
-  v436 = &Src->m128i_i8[v431 - 12];
+  v436 = (const __m128i *)((char *)Src + v431 - 12);
   v437 = &Src->m128i_i8[v431 - 5];
   v1439 = &Src->m128i_i8[v431];
   v438 = a3;
   v1408 = (unsigned __int64)v437;
-  v1478 = (__m128i *)v436;
+  v1478 = v436;
   v1393 = 0LL;
   v1415 = 0LL;
   v439 = (unsigned __int64)&a3[v427 - 5];
@@ -6747,7 +6764,7 @@ LABEL_1387:
     v439 = (unsigned __int64)&a3[v427];
   }
   v1423 = v439;
-  if ( (int)v431 >= 13 && Src <= (__m128i *)v436 )
+  if ( (int)v431 >= 13 && Src <= v436 )
   {
 LABEL_707:
     v440 = (_QWORD *)v8[32769];
@@ -6794,8 +6811,8 @@ LABEL_707:
       v446 = v1446;
     }
     a1[65544] = v449;
-    v453 = v1379;
-    v454 = a1[(unsigned __int64)(unsigned int)(-1640531535 * *(_DWORD *)v1379) >> 17];
+    v453 = (unsigned __int64)v1379;
+    v454 = a1[(unsigned __int64)(unsigned int)(-1640531535 * v1379->m128i_i32[0]) >> 17];
     if ( v454 >= v444 )
     {
       v455 = v1419;
@@ -6813,39 +6830,39 @@ LABEL_799:
           v466 = (_DWORD *)(v446 + v454 - (unsigned int)v443);
           if ( v454 <= (int)v441 - 4 && *v466 == v455 )
           {
-            v467 = v453 + 4;
-            v468 = v453 + 4;
-            v469 = &v453[(unsigned int)v441 - v454];
+            v467 = (_QWORD *)(v453 + 4);
+            v468 = (_QWORD *)(v453 + 4);
+            v469 = (_QWORD *)(v453 + (unsigned int)v441 - v454);
             if ( (unsigned __int64)v469 > v1408 )
             {
-              v469 = (char *)v1408;
+              v469 = (_QWORD *)v1408;
             }
             v470 = v466 + 1;
-            if ( v467 >= v469 - 7 )
+            if ( v467 >= (_QWORD *)((char *)v469 - 7) )
             {
-              while ( v468 < v469 - 7 )
+              while ( v468 < (_QWORD *)((char *)v469 - 7) )
               {
-                if ( *v470 != *(_QWORD *)v468 )
+                if ( *v470 != *v468 )
                 {
                   __asm { tzcnt   rax, rax }
                   v473 = ((unsigned int)_RAX >> 3) - (_DWORD)v467 + (_DWORD)v468;
                   goto LABEL_765;
                 }
-                v468 += 8;
+                ++v468;
 LABEL_753:
                 ++v470;
               }
-              if ( v468 < v469 - 3 && *(_DWORD *)v470 == *(_DWORD *)v468 )
+              if ( v468 < (_QWORD *)((char *)v469 - 3) && *(_DWORD *)v470 == *(_DWORD *)v468 )
               {
-                v468 += 4;
+                v468 = (_QWORD *)((char *)v468 + 4);
                 v470 = (_QWORD *)((char *)v470 + 4);
               }
-              if ( v468 < v469 - 1 && *(_WORD *)v470 == *(_WORD *)v468 )
+              if ( v468 < (_QWORD *)((char *)v469 - 1) && *(_WORD *)v470 == *(_WORD *)v468 )
               {
-                v468 += 2;
+                v468 = (_QWORD *)((char *)v468 + 2);
                 v470 = (_QWORD *)((char *)v470 + 2);
               }
-              if ( v468 < v469 && *(_BYTE *)v470 == *v468 )
+              if ( v468 < v469 && *(_BYTE *)v470 == *(_BYTE *)v468 )
               {
                 LODWORD(v468) = (_DWORD)v468 + 1;
               }
@@ -6853,9 +6870,9 @@ LABEL_753:
             }
             else
             {
-              if ( *v470 == *(_QWORD *)v467 )
+              if ( *v470 == *v467 )
               {
-                v468 = v453 + 12;
+                v468 = (_QWORD *)(v453 + 12);
                 goto LABEL_753;
               }
               __asm { tzcnt   rcx, rax }
@@ -6863,47 +6880,47 @@ LABEL_753:
             }
 LABEL_765:
             v476 = v473 + 4;
-            v477 = &v1379[v473 + 4];
+            v477 = (__int64 *)((char *)v1379->m128i_i64 + (int)(v473 + 4));
             if ( v477 == v469 && (unsigned __int64)v469 < v1408 )
             {
               v478 = v440;
-              v479 = &v1379[v476];
+              v479 = (__int64 *)((char *)v1379->m128i_i64 + v476);
               if ( (unsigned __int64)v477 >= v1408 - 7 )
               {
                 goto LABEL_770;
               }
-              if ( *(_QWORD *)v477 != *v440 )
+              if ( *v477 != *v440 )
               {
                 __asm { tzcnt   rcx, rax }
                 v483 = (unsigned int)_RCX >> 3;
               }
               else
               {
-                v479 = v477 + 8;
+                v479 = v477 + 1;
                 v478 = v440 + 1;
 LABEL_770:
                 while ( (unsigned __int64)v479 < v1408 - 7 )
                 {
-                  if ( *v478 != *(_QWORD *)v479 )
+                  if ( *v478 != *v479 )
                   {
                     __asm { tzcnt   rax, rax }
                     v483 = ((unsigned int)_RAX >> 3) - (_DWORD)v477 + (_DWORD)v479;
                     goto LABEL_785;
                   }
-                  v479 += 8;
+                  ++v479;
                   ++v478;
                 }
                 if ( (unsigned __int64)v479 < v1408 - 3 && *(_DWORD *)v478 == *(_DWORD *)v479 )
                 {
-                  v479 += 4;
+                  v479 = (_QWORD *)((char *)v479 + 4);
                   v478 = (_QWORD *)((char *)v478 + 4);
                 }
                 if ( (unsigned __int64)v479 < v1408 - 1 && *(_WORD *)v478 == *(_WORD *)v479 )
                 {
-                  v479 += 2;
+                  v479 = (_QWORD *)((char *)v479 + 2);
                   v478 = (_QWORD *)((char *)v478 + 2);
                 }
-                if ( (unsigned __int64)v479 < v1408 && *(_BYTE *)v478 == *v479 )
+                if ( (unsigned __int64)v479 < v1408 && *(_BYTE *)v478 == *(_BYTE *)v479 )
                 {
                   LODWORD(v479) = (_DWORD)v479 + 1;
                 }
@@ -6917,18 +6934,18 @@ LABEL_785:
               v1521 = v476;
               v1332 = v442 - v454;
             }
-            v453 = v1379;
+            v453 = (unsigned __int64)v1379;
           }
         }
         else
         {
           v456 = (_DWORD *)((char *)v440 + v454 - (unsigned int)v441);
-          if ( *(_WORD *)&v453[v1521 - 1] == *(_WORD *)((char *)v456 + v1521 - 1) && *v456 == v455 )
+          if ( *(_WORD *)(v453 + v1521 - 1) == *(_WORD *)((char *)v456 + v1521 - 1) && *v456 == v455 )
           {
-            v457 = v453 + 4;
+            v457 = (_QWORD *)(v453 + 4);
             v458 = v456 + 1;
-            v459 = v453 + 4;
-            if ( (unsigned __int64)(v453 + 4) >= v1408 - 7 )
+            v459 = (_QWORD *)(v453 + 4);
+            if ( v453 + 4 >= v1408 - 7 )
             {
               while ( (unsigned __int64)v459 < v1408 - 7 )
               {
@@ -6962,7 +6979,7 @@ LABEL_728:
             {
               if ( *v458 == *v457 )
               {
-                v459 = v453 + 12;
+                v459 = (_QWORD *)(v453 + 12);
                 goto LABEL_728;
               }
               __asm { tzcnt   rcx, rax }
@@ -7002,7 +7019,7 @@ LABEL_796:
             goto LABEL_797;
           }
           v1356 = 2;
-          v1504 = (unsigned int)LZ4HC_countPattern(v453 + 4, v1408, v455) + 4LL;
+          v1504 = (unsigned int)LZ4HC_countPattern((_QWORD *)(v453 + 4), v1408, v455) + 4LL;
         }
         v486 = v1371;
         if ( v485 < v1371 || (unsigned int)v441 - v485 - 1 < 3 )
@@ -7075,7 +7092,7 @@ LABEL_837:
           LOWORD(v442) = v1384;
           goto LABEL_798;
         }
-        v453 = v1379;
+        v453 = (unsigned __int64)v1379;
         v504 = v1504;
         if ( v502 < v1504 )
         {
@@ -7087,7 +7104,7 @@ LABEL_837:
         }
         else
         {
-          if ( (unsigned __int64)(v441 + &v1379[-v454] - (char *)v440) > 0xFFFF )
+          if ( (unsigned __int64)(v441 + (char *)v1379 - v454 - (char *)v440) > 0xFFFF )
           {
             goto LABEL_799;
           }
@@ -7108,7 +7125,7 @@ LABEL_798:
         v446 = v1446;
         v448 = v1356;
         v445 = v1420;
-        v453 = v1379;
+        v453 = (unsigned __int64)v1379;
         if ( v295 )
         {
           goto LABEL_799;
@@ -7120,12 +7137,12 @@ LABEL_798:
     {
       v434 = v1412;
       v428 = 1LL;
-      v432 = (__m128i *)(v453 + 1);
-      v1379 = (char *)v432;
+      v432 = (const __m128i *)(v453 + 1);
+      v1379 = v432;
       goto LABEL_1329;
     }
     v505 = v1332;
-    v506 = v453;
+    v506 = (const __m128i *)v453;
     v507 = (unsigned __int64)v1393;
     v508 = v1521;
     v1348 = v1332;
@@ -7136,9 +7153,9 @@ LABEL_798:
       v1462 = v506;
       while ( 1 )
       {
-        v510 = &v453[v488];
+        v510 = v453 + v488;
         v1493 = (const __m128i *)v510;
-        if ( v510 > (char *)v509 )
+        if ( v510 > (unsigned __int64)v509 )
         {
           v587 = 0;
           v588 = 0;
@@ -7150,15 +7167,15 @@ LABEL_798:
         {
           v511 = (unsigned int *)(v510 - 2);
           v1343 = v488;
-          v1394 = v510 - 2;
+          v1394 = (char *)(v510 - 2);
           v512 = a1[65543];
           v513 = a1[65542];
           v514 = v512;
           v515 = (_QWORD *)*((_QWORD *)a1 + 32769);
           v1421 = v513;
-          v516 = v513 + (_DWORD)v510 - 2 - (_DWORD)v515;
+          v516 = v513 + v510 - 2 - (_DWORD)v515;
           v1401 = a1[65543];
-          v1385 = v513 + (_WORD)v510 - 2 - (_WORD)v515;
+          v1385 = v513 + v510 - 2 - (_WORD)v515;
           if ( (int)v512 + 0x10000 <= v516 )
           {
             v514 = v516 - 0xFFFF;
@@ -7202,7 +7219,7 @@ LABEL_798:
             v517 = v1452;
             LODWORD(v512) = v1401;
           }
-          v526 = v510 - 2;
+          v526 = (char *)(v510 - 2);
           v522[65544] = v516;
           v527 = v522[(unsigned __int64)(unsigned int)(-1640531535 * *(_DWORD *)v1394) >> 17];
           if ( v527 >= v514 )
@@ -7227,7 +7244,12 @@ LABEL_966:
               v531 = v1379;
               v532 = (unsigned int)v530;
               v533 = (_DWORD *)((char *)v515 + v530);
-              if ( *(_WORD *)&v1379[v1343 - 1] != *(_WORD *)((char *)v515 + v530 - v528 + v1343 - 1) || *v533 != v519 )
+              if ( *(__int16 *)((char *)v1379->m128i_i16 + v1343 - 1) != *(_WORD *)((char *)v515
+                                                                                  + v530
+                                                                                  - v528
+                                                                                  + v1343
+                                                                                  - 1)
+                || *v533 != v519 )
               {
                 goto LABEL_953;
               }
@@ -7235,7 +7257,7 @@ LABEL_966:
               if ( v528 )
               {
                 v535 = 0LL;
-                if ( v1379 - v526 <= -v530 )
+                if ( (char *)v1379 - v526 <= -v530 )
                 {
                   v536 = v1421 - v527;
                 }
@@ -7252,7 +7274,7 @@ LABEL_865:
                     v540 = (char *)v515 + v532 + v535 - 1;
                     do
                     {
-                      if ( v531[v1521 - v532 - (_QWORD)v515 - 2 + (_QWORD)v540] != *v540 )
+                      if ( v540[(_QWORD)v531 + v1521 - v532 - (_QWORD)v515 - 2] != *v540 )
                       {
                         break;
                       }
@@ -7583,7 +7605,7 @@ LABEL_936:
                 v574 = v1452;
                 v575 = 0LL;
                 v576 = v1379;
-                if ( v1379 - v1394 <= (__int64)(v1452 - (_QWORD)v554) )
+                if ( (char *)v1379 - v1394 <= (__int64)(v1452 - (_QWORD)v554) )
                 {
                   v577 = v1452 - (_DWORD)v554;
                 }
@@ -7597,7 +7619,7 @@ LABEL_936:
 LABEL_946:
                   if ( (__int64)v575 > v577 )
                   {
-                    v581 = &v576[v1521 - v574 - v553];
+                    v581 = &v576->m128i_i8[v1521 - v574 - v553];
                     v582 = (char *)&v554[v575 / 4 - 1] + 3;
                     do
                     {
@@ -7657,12 +7679,12 @@ LABEL_967:
           v508 = v1366;
           v587 = 0;
           v505 = v1348;
-          v453 = v1379;
+          v453 = (unsigned __int64)v1379;
           v588 = v1343;
           v488 = v1521;
           v589 = v1326;
           v509 = v1478;
-          v1393 = (char *)v507;
+          v1393 = (const __m128i *)v507;
         }
         if ( v588 <= v488 )
         {
@@ -7672,7 +7694,7 @@ LABEL_967:
           v705 = v438;
           v789 = v438;
           v790 = v438;
-          v791 = v787 - (char *)v1412;
+          v791 = v787 - (_QWORD)v1412;
           v792 = (__m128i *)(v438 + 1);
           if ( a7 && (unsigned __int64)&v792->m128i_u64[1] + v791 + v791 / 0xFFuLL > v1423 )
           {
@@ -7778,20 +7800,20 @@ LABEL_967:
           v786 = v1493;
           goto LABEL_1328;
         }
-        if ( v506 < v453 && v507 < (unsigned __int64)&v453[v508] )
+        if ( (unsigned __int64)v506 < v453 && v507 < v453 + v508 )
         {
-          v453 = v506;
+          v453 = (unsigned __int64)v506;
           v1379 = v506;
           v1332 = v505;
           v488 = v508;
           v1521 = v508;
         }
-        if ( (__int64)(v507 - (_QWORD)v453) >= 3 )
+        if ( (__int64)(v507 - v453) >= 3 )
         {
           break;
         }
-        v453 = (char *)v507;
-        v1379 = (char *)v507;
+        v453 = v507;
+        v1379 = (const __m128i *)v507;
         v1332 = v589;
         v488 = v588;
         v1521 = v588;
@@ -7800,23 +7822,23 @@ LABEL_967:
       {
         while ( 1 )
         {
-          if ( (__int64)(v507 - (_QWORD)v453) < 18 )
+          if ( (__int64)(v507 - v453) < 18 )
           {
             v607 = v488;
             if ( v488 > 18 )
             {
               v607 = 18;
             }
-            if ( (unsigned __int64)&v453[v607] > v507 + v588 - 4LL )
+            if ( v453 + v607 > v507 + v588 - 4LL )
             {
-              v607 = v588 + v507 - (_DWORD)v453 - 4;
+              v607 = v588 + v507 - v453 - 4;
             }
-            v608 = v607 + (_DWORD)v453 - v507;
+            v608 = v607 + v453 - v507;
             if ( v608 > 0 )
             {
               v507 += v608;
               v588 -= v608;
-              v1393 = (char *)v507;
+              v1393 = (const __m128i *)v507;
               v1343 = v588;
             }
           }
@@ -8008,7 +8030,7 @@ LABEL_1112:
                   {
                     v673 = 0LL;
                     v674 = v1457;
-                    if ( v1393 - (char *)v1416 <= (__int64)(v1457 - (_QWORD)v653) )
+                    if ( (char *)v1393 - (char *)v1416 <= (__int64)(v1457 - (_QWORD)v653) )
                     {
                       v675 = v1457 - (_DWORD)v653;
                     }
@@ -8022,7 +8044,7 @@ LABEL_1112:
 LABEL_1122:
                       if ( v673 > v675 )
                       {
-                        v679 = &v1393[v673 - 4 + v1343];
+                        v679 = &v1393[-1].m128i_i8[v673 + 12 + v1343];
                         do
                         {
                           if ( *v679 != v679[v674 - v1343 - (_QWORD)v1393 + 3 + v652] )
@@ -8074,7 +8096,11 @@ LABEL_1122:
                   v629 = v1393;
                   v630 = (unsigned int)v628;
                   v631 = (_DWORD *)((char *)v625 + v628);
-                  if ( *(_WORD *)&v1393[v1338 - 1] != *(_WORD *)((char *)v625 + v628 - v626 + v1338 - 1)
+                  if ( *(__int16 *)((char *)v1393->m128i_i16 + v1338 - 1) != *(_WORD *)((char *)v625
+                                                                                      + v628
+                                                                                      - v626
+                                                                                      + v1338
+                                                                                      - 1)
                     || *v631 != v1349 )
                   {
                     v617 = v1349;
@@ -8087,7 +8113,7 @@ LABEL_1132:
                   if ( v626 )
                   {
                     v633 = 0LL;
-                    if ( v1393 - (char *)v1416 <= -v628 )
+                    if ( (char *)v1393 - (char *)v1416 <= -v628 )
                     {
                       v634 = v614 - v624;
                     }
@@ -8101,8 +8127,8 @@ LABEL_1132:
 LABEL_1041:
                       if ( v633 > v634 )
                       {
-                        v638 = &v629[v633 - 4 + v1343];
-                        v639 = (char *)((char *)v625 - v1343 - v629 + v630);
+                        v638 = &v629->m128i_i8[v633 - 4 + v1343];
+                        v639 = (char *)((char *)v625 - v1343 - (char *)v629 + v630);
                         do
                         {
                           if ( *v638 != v638[(_QWORD)v639 + 3] )
@@ -8332,7 +8358,7 @@ LABEL_1142:
             v700 = v1338;
             v701 = v1358;
             v609 = (unsigned __int64)v1453;
-            v453 = v1379;
+            v453 = (unsigned __int64)v1379;
             v588 = v1343;
             v507 = (unsigned __int64)v1393;
             v1415 = (unsigned __int64)v623 + v1434;
@@ -8340,21 +8366,21 @@ LABEL_1142:
           v702 = v1521;
           if ( v700 <= v588 )
           {
-            if ( v507 >= (unsigned __int64)&v453[v1521] )
+            if ( v507 >= v1521 + v453 )
             {
               v488 = v1521;
             }
             else
             {
-              v488 = v507 - (_DWORD)v453;
-              v1521 = v507 - (_DWORD)v453;
+              v488 = v507 - v453;
+              v1521 = v507 - v453;
             }
             v434 = v1412;
             v745 = a7;
             v705 = v438;
             v746 = v438;
             v747 = v438;
-            v748 = v453 - (char *)v1412;
+            v748 = v453 - (_QWORD)v1412;
             v749 = (__m128i *)(v438 + 1);
             if ( a7 && (unsigned __int64)&v749->m128i_u64[1] + v748 + v748 / 0xFF > v1423 )
             {
@@ -8375,7 +8401,7 @@ LABEL_1335:
                 v751 = v750 * (unsigned __int128)0x8080808080808081uLL;
                 BYTE8(v751) = -1;
                 memset_thunk_772440563353939046(v749, SDWORD2(v751), v750 / 0xFF);
-                v453 = v1379;
+                v453 = (unsigned __int64)v1379;
                 v749 = (__m128i *)((char *)v749 + v750 / 0xFF);
                 v434 = v1412;
                 v588 = v1343;
@@ -8456,9 +8482,9 @@ LABEL_1335:
               }
               *v759++ = v762;
             }
-            v765 = (const __m128i *)&v453[v1521];
+            v765 = (const __m128i *)(v1521 + v453);
             v1379 = v1393;
-            v766 = v1393 - (char *)v765;
+            v766 = (char *)v1393 - (char *)v765;
             v705 = v759;
             v767 = v759;
             v768 = v759;
@@ -8579,8 +8605,8 @@ LABEL_1342:
 LABEL_1328:
             v1412 = v786;
             v434 = v786;
-            v1379 = (char *)v786;
-            v432 = (__m128i *)v786;
+            v1379 = v786;
+            v432 = v786;
 LABEL_1329:
             if ( v432 > v1478 )
             {
@@ -8590,7 +8616,7 @@ LABEL_1329:
             v8 = a1;
             goto LABEL_707;
           }
-          v703 = (const __m128i *)&v453[v1521];
+          v703 = (const __m128i *)(v1521 + v453);
           if ( v1415 < (unsigned __int64)v703->m128i_u64 + 3 )
           {
             break;
@@ -8599,10 +8625,10 @@ LABEL_1329:
           {
             v488 = v1521;
           }
-          else if ( (__int64)(v507 - (_QWORD)v453) >= 18 )
+          else if ( (__int64)(v507 - v453) >= 18 )
           {
-            v488 = v507 - (_DWORD)v453;
-            v1521 = v507 - (_DWORD)v453;
+            v488 = v507 - v453;
+            v1521 = v507 - v453;
           }
           else
           {
@@ -8612,22 +8638,22 @@ LABEL_1329:
               v488 = 18;
             }
             v1521 = v488;
-            if ( (unsigned __int64)&v453[v488] > v609 - 4 )
+            if ( v453 + v488 > v609 - 4 )
             {
-              v488 = v588 + v507 - (_DWORD)v453 - 4;
+              v488 = v588 + v507 - v453 - 4;
               v1521 = v488;
             }
-            v704 = v488 + (_DWORD)v453 - v507;
+            v704 = v488 + v453 - v507;
             if ( v704 > 0 )
             {
               v507 += v704;
               v588 -= v704;
-              v1393 = (char *)v507;
+              v1393 = (const __m128i *)v507;
               v1343 = v588;
             }
           }
           v705 = v438;
-          v706 = v453 - (char *)v1412;
+          v706 = v453 - (_QWORD)v1412;
           v707 = v438;
           v708 = v438;
           v709 = (__m128i *)(v438 + 1);
@@ -8652,7 +8678,7 @@ LABEL_1329:
               memset_thunk_772440563353939046(v709, SDWORD2(v711), v710 / 0xFF);
               v700 = v1338;
               v709 = (__m128i *)((char *)v709 + v710 / 0xFF);
-              v453 = v1379;
+              v453 = (unsigned __int64)v1379;
               v588 = v1343;
               LOBYTE(v710) = v710 / 0xFF + v710;
             }
@@ -8739,15 +8765,15 @@ LABEL_1329:
             v1426 = v438;
           }
           v488 = v588;
-          v1412 = (const __m128i *)&v453[v1521];
+          v1412 = (const __m128i *)(v1521 + v453);
           v587 = 0;
-          v453 = (char *)v507;
-          v1379 = (char *)v507;
+          v453 = v507;
+          v1379 = (const __m128i *)v507;
           v507 = v1415;
           v1521 = v588;
           v588 = v700;
           v509 = v1478;
-          v1393 = (char *)v1415;
+          v1393 = (const __m128i *)v1415;
           v1332 = v1326;
           v1326 = v1358;
           v1343 = v588;
@@ -8762,17 +8788,17 @@ LABEL_1329:
         v507 = v1415;
         v1343 = v588;
         v587 = 0;
-        v1393 = (char *)v1415;
+        v1393 = (const __m128i *)v1415;
         v1326 = v701;
       }
       if ( v507 < (unsigned __int64)v703 )
       {
-        v724 = v1521 + (_DWORD)v453 - v507;
+        v724 = v1521 + v453 - v507;
         v1343 = v588 - v724;
-        v1393 = (char *)(v724 + v507);
+        v1393 = (const __m128i *)(v724 + v507);
         if ( v588 - v724 < 4 )
         {
-          v1393 = (char *)v1415;
+          v1393 = (const __m128i *)v1415;
           v1326 = v701;
           v1343 = v700;
         }
@@ -8782,7 +8808,7 @@ LABEL_1329:
       v705 = v438;
       v727 = v438;
       v728 = v438;
-      v729 = v1379 - (char *)v1412;
+      v729 = (char *)v1379 - (char *)v1412;
       v730 = (__m128i *)(v438 + 1);
       if ( a7 && (unsigned __int64)&v730->m128i_u64[1] + v729 / 0xFFuLL + v729 > v1423 )
       {
@@ -8819,7 +8845,7 @@ LABEL_1341:
       v734 = v726;
       if ( (unsigned __int64)((char *)v730 - (char *)v726 + 31) > 0x3E )
       {
-        v735 = v1379 - (char *)v1412;
+        v735 = (char *)v1379 - (char *)v1412;
         if ( v729 >= 32 )
         {
           v736 = (char *)v726 - (char *)v730;
@@ -8884,12 +8910,12 @@ LABEL_1341:
           v1426 = v438;
         }
         v488 = v700;
-        v453 = (char *)v1415;
+        v453 = v1415;
         v505 = v1326;
         v507 = (unsigned __int64)v1393;
         v506 = v1393;
         v508 = v1343;
-        v1379 = (char *)v1415;
+        v1379 = (const __m128i *)v1415;
         v1412 = v703;
         v1332 = v1358;
         v1521 = v700;
@@ -8911,9 +8937,9 @@ LABEL_1389:
       LOBYTE(v428) = 1;
       goto LABEL_1390;
     }
-    v808 = v725 - (char *)v434;
+    v808 = (char *)v725 - (char *)v434;
     v438 = v705;
-    v809 = (v725 - (char *)v434 + 240) / 0xFFuLL + v725 - (char *)v434 + 1;
+    v809 = ((char *)v725 - (char *)v434 + 240) / 0xFFuLL + (char *)v725 - (char *)v434 + 1;
     if ( (unsigned __int64)&v705[v809] > v439 - 3 )
     {
       goto LABEL_1374;
@@ -9015,14 +9041,14 @@ LABEL_1374:
         }
         *v438++ = v821;
       }
-      v434 = (const __m128i *)&v1379[v810];
-      v1412 = (const __m128i *)&v1379[v810];
+      v434 = (const __m128i *)((char *)v1379 + v810);
+      v1412 = (const __m128i *)((char *)v1379 + v810);
 LABEL_1369:
       v439 = v1423;
     }
     v435 = v1439;
   }
-  v824 = v435 - (char *)v434;
+  v824 = v435 - (__int8 *)v434;
   v1440 = v824;
   v825 = v438;
   if ( a7 == 2 )

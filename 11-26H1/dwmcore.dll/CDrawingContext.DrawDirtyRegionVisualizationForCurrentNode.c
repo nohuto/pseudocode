@@ -50,48 +50,47 @@ __int64 __fastcall CDrawingContext::DrawDirtyRegionVisualizationForCurrentNode(C
   signed __int32 v21; // eax
   signed __int32 v22; // eax
   _QWORD *i; // rsi
-  __int64 v24; // rdx
   _QWORD *DirtyRegionVisualizationData; // rdi
   unsigned int j; // esi
-  __int64 v27; // rdx
-  __int64 *v28; // rbx
-  __int64 v29; // rcx
-  __int64 v30; // rax
-  signed __int32 v31; // eax
+  __int64 v26; // rdx
+  __int64 *v27; // rbx
+  __int64 v28; // rcx
+  __int64 v29; // rax
+  signed __int32 v30; // eax
   __int128 X_8; // [rsp+38h] [rbp-89h] BYREF
-  __int128 v34; // [rsp+48h] [rbp-79h] BYREF
-  __int64 v35; // [rsp+58h] [rbp-69h]
-  unsigned int v36; // [rsp+60h] [rbp-61h]
-  struct D2D_RECT_F v37; // [rsp+68h] [rbp-59h] BYREF
-  struct _D3DCOLORVALUE v38; // [rsp+78h] [rbp-49h] BYREF
-  char *v39[4]; // [rsp+88h] [rbp-39h] BYREF
-  _OWORD v40[4]; // [rsp+A8h] [rbp-19h] BYREF
-  int v41; // [rsp+E8h] [rbp+27h]
-  __int64 v42; // [rsp+128h] [rbp+67h] BYREF
+  __int128 v33; // [rsp+48h] [rbp-79h] BYREF
+  __int64 v34; // [rsp+58h] [rbp-69h]
+  unsigned int v35; // [rsp+60h] [rbp-61h]
+  struct D2D_RECT_F v36; // [rsp+68h] [rbp-59h] BYREF
+  struct _D3DCOLORVALUE v37; // [rsp+78h] [rbp-49h] BYREF
+  char *v38[4]; // [rsp+88h] [rbp-39h] BYREF
+  _OWORD v39[4]; // [rsp+A8h] [rbp-19h] BYREF
+  int v40; // [rsp+E8h] [rbp+27h]
+  __int64 v41; // [rsp+128h] [rbp+67h] BYREF
 
   v2 = 0;
   if ( (*(unsigned __int8 (__fastcall **)(_QWORD))(**((_QWORD **)this + 993) + 192LL))(*((_QWORD *)this + 993)) )
   {
     v4 = *((_QWORD *)this + 993);
-    CComposition::CurrentRedrawRegionColor(v3, &v38);
-    v35 = 0LL;
-    v36 = 0;
+    CComposition::CurrentRedrawRegionColor(v3, &v37);
     v34 = 0LL;
-    v37 = 0LL;
+    v35 = 0;
+    v33 = 0LL;
+    v36 = 0LL;
     X_8 = 0LL;
     CurrentVisual = CDrawingContext::GetCurrentVisual(this);
-    CDrawingContext::CalcClippedNodeWorldSpaceBounds(v6, (__int64)CurrentVisual, &v37);
+    CDrawingContext::CalcClippedNodeWorldSpaceBounds(v6, (__int64)CurrentVisual, &v36);
     v7 = *(_OWORD *)((char *)this + 88);
     v8 = *(_OWORD *)((char *)this + 104);
-    v41 = *((_DWORD *)this + 38);
-    v40[0] = v7;
+    v40 = *((_DWORD *)this + 38);
+    v39[0] = v7;
     v9 = *(_OWORD *)((char *)this + 120);
-    v40[1] = v8;
+    v39[1] = v8;
     v10 = *(_OWORD *)((char *)this + 136);
-    v40[2] = v9;
-    v40[3] = v10;
-    CMILMatrix::Invert((CMILMatrix *)v40, v11, v12);
-    CMILMatrix::Transform2DBoundsHelper<0>((__int64)v40, &v37, (float *)&X_8);
+    v39[2] = v9;
+    v39[3] = v10;
+    CMILMatrix::Invert((CMILMatrix *)v39, v11, v12);
+    CMILMatrix::Transform2DBoundsHelper<0>((__int64)v39, &v36, (float *)&X_8);
     v13 = *(float *)&X_8;
     COERCE_FLOAT(v14 = _mm_load_si128((const __m128i *)&_xmm).m128i_i32[0]);
     if ( COERCE_FLOAT(X_8 & v14) < 8388608.0 )
@@ -128,7 +127,7 @@ __int64 __fastcall CDrawingContext::DrawDirtyRegionVisualizationForCurrentNode(C
     if ( v21 < 0 )
     {
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v21, 0x18B8u, 0LL);
-      DynArrayImpl<1>::~DynArrayImpl<1>((__int64)&v34);
+      DynArrayImpl<1>::~DynArrayImpl<1>((__int64)&v33);
     }
     else
     {
@@ -137,27 +136,21 @@ __int64 __fastcall CDrawingContext::DrawDirtyRegionVisualizationForCurrentNode(C
         (COcclusionContext *)(v4 + 2648),
         (float *)&X_8,
         *((_BYTE *)CurrentVisual + 101) & 1,
-        (__int64)&v34);
+        (__int64)&v33);
       if ( (*((_BYTE *)CurrentVisual + 101) & 1) != 0 )
       {
         if ( (**((_DWORD **)CurrentVisual + 28) & 0x200000) != 0 )
         {
           for ( i = (_QWORD *)CVisual::GetDirtyRegionVisualizationData((__int64)CurrentVisual);
-                i[4];
-                std::deque<std::tuple<wil::com_ptr_t<CKeyframeAnimation,wil::err_returncode_policy>,wil::com_ptr_t<CColorBrush,wil::err_returncode_policy>,std::vector<D2D_RECT_F>>>::pop_front(
-                  i,
-                  v24) )
+                i[4] && (*(_BYTE *)(*(_QWORD *)(*(_QWORD *)(i[1] + 8 * (i[3] & (i[2] - 1LL))) + 32LL) + 464LL) & 1) == 0;
+                std::deque<std::tuple<wil::com_ptr_t<CKeyframeAnimation,wil::err_returncode_policy>,wil::com_ptr_t<CColorBrush,wil::err_returncode_policy>,std::vector<D2D_RECT_F>>>::pop_front(i) )
           {
-            v24 = *(_QWORD *)(i[1] + 8 * (i[3] & (i[2] - 1LL)));
-            if ( (*(_BYTE *)(*(_QWORD *)(v24 + 32) + 464LL) & 1) != 0 )
-            {
-              break;
-            }
+            ;
           }
         }
-        if ( v36 )
+        if ( v35 )
         {
-          CVisual::AppendDirtyRegionVisualizationRects((__int64)CurrentVisual, (__int64)&v34);
+          CVisual::AppendDirtyRegionVisualizationRects((__int64)CurrentVisual, (__int64)&v33);
         }
         if ( (**((_DWORD **)CurrentVisual + 28) & 0x200000) != 0 )
         {
@@ -166,31 +159,31 @@ __int64 __fastcall CDrawingContext::DrawDirtyRegionVisualizationForCurrentNode(C
           {
             for ( j = 0; (unsigned __int64)j < DirtyRegionVisualizationData[4]; ++j )
             {
-              v27 = *(_QWORD *)(DirtyRegionVisualizationData[1]
+              v26 = *(_QWORD *)(DirtyRegionVisualizationData[1]
                               + 8 * ((DirtyRegionVisualizationData[2] - 1LL) & (j + DirtyRegionVisualizationData[3])));
-              *(struct _D3DCOLORVALUE *)&v38.r = (struct _D3DCOLORVALUE)_mm_loadu_si128((const __m128i *)(*(_QWORD *)(v27 + 24) + 104LL));
-              if ( _mm_shuffle_ps(*(__m128 *)&v38.r, *(__m128 *)&v38.r, 255).m128_f32[0] > 0.0 )
+              *(struct _D3DCOLORVALUE *)&v37.r = (struct _D3DCOLORVALUE)_mm_loadu_si128((const __m128i *)(*(_QWORD *)(v26 + 24) + 104LL));
+              if ( _mm_shuffle_ps(*(__m128 *)&v37.r, *(__m128 *)&v37.r, 255).m128_f32[0] > 0.0 )
               {
-                std::vector<D2D_RECT_F>::vector<D2D_RECT_F>(v39, v27);
-                v28 = gsl::span<D2D_RECT_F,-1>::span<D2D_RECT_F,-1>(&X_8, (__int64 *)v39);
-                v29 = *gsl::details::extent_type<-1>::extent_type<-1>(&v42, *v28);
-                v30 = v28[1];
-                *(_QWORD *)&v37.right = v30;
-                *(_QWORD *)&v37.left = v29;
-                if ( v29 == -1 || !v30 && v29 )
+                std::vector<D2D_RECT_F>::vector<D2D_RECT_F>(v38, v26);
+                v27 = gsl::span<D2D_RECT_F,-1>::span<D2D_RECT_F,-1>(&X_8, (__int64 *)v38);
+                v28 = *gsl::details::extent_type<-1>::extent_type<-1>(&v41, *v27);
+                v29 = v27[1];
+                *(_QWORD *)&v36.right = v29;
+                *(_QWORD *)&v36.left = v28;
+                if ( v28 == -1 || !v29 && v28 )
                 {
                   ((void (*)(void))`gsl::details::get_terminate_handler'::`2'::handler)();
                   __debugbreak();
                 }
-                v31 = CDrawingContext::FillRectanglesWithSolidColor(this, &v37, (__int64)&v38, 0LL);
-                v2 = v31;
-                if ( v31 < 0 )
+                v30 = CDrawingContext::FillRectanglesWithSolidColor(this, &v36, (__int64)&v37, 0LL);
+                v2 = v30;
+                if ( v30 < 0 )
                 {
-                  MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v31, 0x18EDu, 0LL);
-                  std::vector<D2D_RECT_F>::_Tidy((__int64)v39);
+                  MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v30, 0x18EDu, 0LL);
+                  std::vector<D2D_RECT_F>::_Tidy((__int64)v38);
                   goto LABEL_39;
                 }
-                std::vector<D2D_RECT_F>::_Tidy((__int64)v39);
+                std::vector<D2D_RECT_F>::_Tidy((__int64)v38);
               }
             }
             *((_BYTE *)g_pComposition + 6501) = 1;
@@ -199,14 +192,14 @@ __int64 __fastcall CDrawingContext::DrawDirtyRegionVisualizationForCurrentNode(C
       }
       else
       {
-        gsl::details::extent_type<-1>::extent_type<-1>(&X_8, v36);
-        *((_QWORD *)&X_8 + 1) = v34;
-        if ( (_QWORD)X_8 == -1LL || !(_QWORD)v34 && (_QWORD)X_8 )
+        gsl::details::extent_type<-1>::extent_type<-1>(&X_8, v35);
+        *((_QWORD *)&X_8 + 1) = v33;
+        if ( (_QWORD)X_8 == -1LL || !(_QWORD)v33 && (_QWORD)X_8 )
         {
           ((void (*)(void))`gsl::details::get_terminate_handler'::`2'::handler)();
           __debugbreak();
         }
-        v22 = CDrawingContext::FillRectanglesWithSolidColor(this, &X_8, (__int64)&v38, 0LL);
+        v22 = CDrawingContext::FillRectanglesWithSolidColor(this, &X_8, (__int64)&v37, 0LL);
         v2 = v22;
         if ( v22 < 0 )
         {
@@ -214,7 +207,7 @@ __int64 __fastcall CDrawingContext::DrawDirtyRegionVisualizationForCurrentNode(C
         }
       }
 LABEL_39:
-      DynArrayImpl<1>::~DynArrayImpl<1>((__int64)&v34);
+      DynArrayImpl<1>::~DynArrayImpl<1>((__int64)&v33);
       CDrawingContext::PopTransformInternal(this, 0);
     }
   }

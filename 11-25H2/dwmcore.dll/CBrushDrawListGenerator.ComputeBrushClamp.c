@@ -300,12 +300,12 @@ LABEL_53:
               wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
                 (__int64 *)&v124,
                 v29[2]);
-              if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v124, 0LL) )
+              if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v124) )
               {
                 EnterCriticalSection((LPCRITICAL_SECTION)((char *)v124 + 16));
               }
               CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v29);
-              if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v124, 0LL) )
+              if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v124) )
               {
                 LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v124 + 16));
               }
@@ -425,12 +425,12 @@ LABEL_53:
             wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
               (__int64 *)&v121,
               v65[2]);
-            if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v121, 0LL) )
+            if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v121) )
             {
               EnterCriticalSection((LPCRITICAL_SECTION)((char *)v121 + 16));
             }
             CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v65);
-            if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v121, 0LL) )
+            if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v121) )
             {
               LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v121 + 16));
             }
@@ -524,12 +524,12 @@ LABEL_53:
             wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
               (__int64 *)&v122,
               v77[2]);
-            if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v122, 0LL) )
+            if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v122) )
             {
               EnterCriticalSection((LPCRITICAL_SECTION)((char *)v122 + 16));
             }
             CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v77);
-            if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v122, 0LL) )
+            if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v122) )
             {
               LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v122 + 16));
             }
@@ -615,12 +615,12 @@ LABEL_53:
               wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
                 (__int64 *)&v123,
                 v88[2]);
-              if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v123, 0LL) )
+              if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v123) )
               {
                 EnterCriticalSection((LPCRITICAL_SECTION)((char *)v123 + 16));
               }
               CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v88);
-              if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v123, 0LL) )
+              if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v123) )
               {
                 LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v123 + 16));
               }
@@ -706,12 +706,12 @@ LABEL_34:
         wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
           (__int64 *)&v125,
           v150[2]);
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v125, 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v125) )
         {
           EnterCriticalSection((LPCRITICAL_SECTION)((char *)v125 + 16));
         }
         CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease(v40);
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v125, 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v125) )
         {
           LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v125 + 16));
         }
@@ -792,12 +792,12 @@ LABEL_55:
           wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
             (__int64 *)&v118,
             v49[2]);
-          if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v118, 0LL) )
+          if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v118) )
           {
             EnterCriticalSection((LPCRITICAL_SECTION)((char *)v118 + 16));
           }
           CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v49);
-          if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v118, 0LL) )
+          if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v118) )
           {
             LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v118 + 16));
           }

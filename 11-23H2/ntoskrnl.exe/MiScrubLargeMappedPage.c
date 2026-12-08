@@ -183,7 +183,7 @@ __int64 __fastcall MiScrubLargeMappedPage(unsigned __int64 *a1, __int64 a2, unsi
       {
         goto LABEL_57;
       }
-      MiRewritePteWithLockBit((__int64)v13, v9, ZeroPte);
+      MiRewritePteWithLockBit((__int64)v13, (volatile __int64 *)v9, ZeroPte);
       v16 &= 0xCFFFFFFFFFFFFFFFuLL;
     }
     MiInsertTbFlushEntry((__int64)v57, v53, v46, v10);
@@ -269,7 +269,7 @@ LABEL_48:
       *v32 = v33;
       if ( v34 )
       {
-        MiWritePteShadow((__int64)v32, v33);
+        MiWritePteShadow((__int64)v32);
       }
       ++v29;
       v28 ^= (v28 ^ ((v28 & 0xFFFFFFFFFFFFF000uLL) + 4096)) & 0xFFFFFFFFFF000LL;

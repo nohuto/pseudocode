@@ -79,15 +79,14 @@ __int64 __fastcall ParseArg(__int64 a1, char a2, __int64 a3, __int64 a4)
   _QWORD *v58; // rdx
   __int64 v59; // rdx
   unsigned int v60; // eax
-  __int64 v61; // rdx
-  _QWORD *v62; // [rsp+30h] [rbp-178h] BYREF
-  __int64 v63; // [rsp+38h] [rbp-170h]
-  __int64 v64; // [rsp+40h] [rbp-168h]
+  _QWORD *v61; // [rsp+30h] [rbp-178h] BYREF
+  __int64 v62; // [rsp+38h] [rbp-170h]
+  __int64 v63; // [rsp+40h] [rbp-168h]
   char Src[256]; // [rsp+50h] [rbp-158h] BYREF
 
   v4 = (const void *)a2;
-  v64 = a3;
-  v63 = a1;
+  v63 = a3;
+  v62 = a1;
   v7 = a1;
   if ( a2 == 78 )
   {
@@ -311,9 +310,9 @@ LABEL_34:
         v31 = 0LL;
         v32 = 0LL;
         v33 = gpheapGlobal;
-        v62 = gpheapGlobal;
+        v61 = gpheapGlobal;
         byte_14008BB30 = KeAcquireSpinLockRaiseToDpc(&gmutHeap);
-        v34 = v62;
+        v34 = v61;
         while ( 2 )
         {
           if ( v34 )
@@ -359,7 +358,7 @@ LABEL_39:
             {
               v34 = (_QWORD *)v33[3];
               v33 = v34;
-              v62 = v34;
+              v61 = v34;
               continue;
             }
             v31 = v33[4];
@@ -368,7 +367,7 @@ LABEL_39:
             *(_DWORD *)(v31 + 4) = v30;
             if ( !v31 )
             {
-              v7 = v63;
+              v7 = v62;
               break;
             }
 LABEL_51:
@@ -376,7 +375,7 @@ LABEL_51:
             *(_QWORD *)(v31 + 8) = v33;
             memset((void *)(v31 + 16), 0, v41 - 16);
 LABEL_52:
-            v7 = v63;
+            v7 = v62;
             goto LABEL_53;
           }
           break;
@@ -385,7 +384,6 @@ LABEL_52:
         {
           if ( v30 + 56 > (unsigned int)gdwGlobalHeapBlkSize )
           {
-            v61 = v30 % (unsigned int)gdwGlobalHeapBlkSize;
             if ( (unsigned int)gdwGlobalHeapBlkSize * (v30 / (unsigned int)gdwGlobalHeapBlkSize + 1) > 0x800000 )
             {
               if ( v30 > 0x800000 )
@@ -393,28 +391,28 @@ LABEL_52:
                 goto LABEL_53;
               }
               LODWORD(gdwGlobalHeapBlkSize) = v30;
-              v49 = NewGlobalHeap(&v62, v61);
+              v49 = NewGlobalHeap(&v61);
             }
             else
             {
               LODWORD(gdwGlobalHeapBlkSize) = gdwGlobalHeapBlkSize * (v30 / (unsigned int)gdwGlobalHeapBlkSize + 1);
-              v49 = NewGlobalHeap(&v62, v61);
+              v49 = NewGlobalHeap(&v61);
             }
           }
           else
           {
-            v49 = NewGlobalHeap(&v62);
+            v49 = NewGlobalHeap(&v61);
           }
         }
         else
         {
-          v49 = NewLocalHeap(&v62);
+          v49 = NewLocalHeap(&v61);
         }
         if ( !v49 )
         {
-          v33 = v62;
+          v33 = v61;
           v41 = v30;
-          v62[2] = v29;
+          v61[2] = v29;
           v32[3] = v33;
           v31 = v33[4];
           v33[4] = v30 + v31;
@@ -427,13 +425,13 @@ LABEL_52:
         }
 LABEL_53:
         KeReleaseSpinLock(&gmutHeap, byte_14008BB30);
-        v42 = v64;
+        v42 = v63;
         v43 = (void *)(v31 + 16);
         if ( !v31 )
         {
           v43 = 0LL;
         }
-        *(_QWORD *)(v64 + 32) = v43;
+        *(_QWORD *)(v63 + 32) = v43;
         if ( v43 )
         {
           memmove(v43, Src, *(unsigned int *)(v42 + 24));

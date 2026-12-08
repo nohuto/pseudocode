@@ -32,7 +32,7 @@ LABEL_3:
       CkptUpdate(a1, lprcSrc1, Prop);
       return Prop;
     }
-    v6 = (RECT *)DesktopAlloc(*((_QWORD *)a1 + 3), 0x34u, 1952674645LL);
+    v6 = (RECT *)DesktopAlloc(*((_QWORD *)a1 + 3), 0x34u);
     Prop = v6;
     if ( v6 )
     {

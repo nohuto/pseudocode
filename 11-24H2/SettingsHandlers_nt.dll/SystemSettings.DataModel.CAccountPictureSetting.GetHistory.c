@@ -31,32 +31,30 @@ __int64 __fastcall SystemSettings::DataModel::CAccountPictureSetting::GetHistory
   unsigned __int64 v8; // rdx
   unsigned __int64 v9; // rdx
   struct IInspectable *v10; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  volatile signed __int64 *v13; // rdi
-  unsigned __int64 v14; // r14
-  __int64 v15; // rdi
-  __int64 (__fastcall *v16)(__int64, __int64, unsigned __int16 **); // rbx
-  unsigned __int16 *v18; // [rsp+20h] [rbp-40h] BYREF
-  __int64 v19; // [rsp+28h] [rbp-38h]
-  __int64 v20; // [rsp+30h] [rbp-30h]
-  __int64 v21; // [rsp+38h] [rbp-28h] BYREF
-  unsigned __int64 v22; // [rsp+40h] [rbp-20h]
-  __int64 v23; // [rsp+48h] [rbp-18h]
-  __int64 v24; // [rsp+50h] [rbp-10h]
-  volatile signed __int64 *v25; // [rsp+98h] [rbp+38h] BYREF
-  struct IInspectable *v26; // [rsp+A0h] [rbp+40h] BYREF
+  volatile signed __int64 *v11; // rdi
+  unsigned __int64 v12; // r14
+  __int64 v13; // rdi
+  __int64 (__fastcall *v14)(__int64, __int64, unsigned __int16 **); // rbx
+  unsigned __int16 *v16; // [rsp+20h] [rbp-40h] BYREF
+  __int64 v17; // [rsp+28h] [rbp-38h]
+  __int64 v18; // [rsp+30h] [rbp-30h]
+  __int64 v19; // [rsp+38h] [rbp-28h] BYREF
+  unsigned __int64 v20; // [rsp+40h] [rbp-20h]
+  __int64 v21; // [rsp+48h] [rbp-18h]
+  __int64 v22; // [rsp+50h] [rbp-10h]
+  volatile signed __int64 *v23; // [rsp+98h] [rbp+38h] BYREF
+  struct IInspectable *v24; // [rsp+A0h] [rbp+40h] BYREF
 
   *a2 = 0LL;
+  v19 = 0LL;
+  v20 = 0LL;
   v21 = 0LL;
   v22 = 0LL;
-  v23 = 0LL;
-  v24 = 0LL;
-  SortedAccountHistory = GetSortedAccountHistory(&v21);
+  SortedAccountHistory = GetSortedAccountHistory(&v19);
   if ( SortedAccountHistory >= 0 )
   {
-    v5 = v22;
-    if ( v22 )
+    v5 = v20;
+    if ( v20 )
     {
       MicrosoftTelemetryAssertTriggeredNoArgs();
     }
@@ -69,7 +67,7 @@ __int64 __fastcall SystemSettings::DataModel::CAccountPictureSetting::GetHistory
       v6 = v5;
     }
     v7 = v6;
-    v8 = v22;
+    v8 = v20;
     while ( v7 < v5 )
     {
       if ( v6 >= v8 )
@@ -77,36 +75,33 @@ __int64 __fastcall SystemSettings::DataModel::CAccountPictureSetting::GetHistory
         SortedAccountHistory = -2147316575;
         goto LABEL_30;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(v21 + 8 * v6));
-      v9 = v22;
-      if ( v6 != v22 - 1 )
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(v19 + 8 * v6));
+      v9 = v20;
+      if ( v6 != v20 - 1 )
       {
-        memmove_0((void *)(v21 + 8 * v6), (const void *)(v21 + 8 * v6 + 8), 8 * (v22 - v6) - 8);
-        v9 = v22;
+        memmove_0((void *)(v19 + 8 * v6), (const void *)(v19 + 8 * v6 + 8), 8 * (v20 - v6) - 8);
+        v9 = v20;
       }
       v8 = v9 - 1;
-      v22 = v8;
+      v20 = v8;
       ++v7;
     }
-    v25 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v25);
-    v25 = 0LL;
+    v23 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v23);
+    v23 = 0LL;
     SortedAccountHistory = 0;
     v10 = (struct IInspectable *)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-    v26 = v10;
-    v13 = 0LL;
+    v24 = v10;
+    v11 = 0LL;
     if ( v10 )
     {
-      v13 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                         (__int64)v10,
-                                         v11,
-                                         v12);
-      v26 = 0LL;
+      v11 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v10);
+      v24 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v26);
-    if ( v13 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v24);
+    if ( v11 )
     {
-      v25 = v13;
+      v23 = v11;
     }
     else
     {
@@ -114,49 +109,49 @@ __int64 __fastcall SystemSettings::DataModel::CAccountPictureSetting::GetHistory
     }
     if ( SortedAccountHistory >= 0 )
     {
-      v14 = 0LL;
-      while ( v14 < v6 )
+      v12 = 0LL;
+      while ( v12 < v6 )
       {
+        v16 = 0LL;
+        v17 = 0LL;
         v18 = 0LL;
-        v19 = 0LL;
-        v20 = 0LL;
-        v15 = *(_QWORD *)(v21 + 8 * v14);
-        v16 = *(__int64 (__fastcall **)(__int64, __int64, unsigned __int16 **))(*(_QWORD *)v15 + 40LL);
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v18);
-        v19 = -1LL;
-        v20 = -1LL;
-        SortedAccountHistory = v16(v15, 2147647488LL, &v18);
+        v13 = *(_QWORD *)(v19 + 8 * v12);
+        v14 = *(__int64 (__fastcall **)(__int64, __int64, unsigned __int16 **))(*(_QWORD *)v13 + 40LL);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
+        v17 = -1LL;
+        v18 = -1LL;
+        SortedAccountHistory = v14(v13, 2147647488LL, &v16);
         if ( SortedAccountHistory >= 0 )
         {
-          v26 = 0LL;
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
-          SortedAccountHistory = SystemSettings::DataModel::PropValueHelper::CreateString(v18, &v26);
+          v24 = 0LL;
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
+          SortedAccountHistory = SystemSettings::DataModel::PropValueHelper::CreateString(v16, &v24);
           if ( SortedAccountHistory >= 0 )
           {
             SortedAccountHistory = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                                     (__int64)v25,
+                                     (__int64)v23,
                                      0,
-                                     (__int64)v26,
+                                     (__int64)v24,
                                      1);
           }
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
         }
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v18);
-        ++v14;
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
+        ++v12;
         if ( SortedAccountHistory < 0 )
         {
           goto LABEL_29;
         }
       }
       SortedAccountHistory = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-                               (__int64)v25,
+                               (__int64)v23,
                                &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                                a2);
     }
 LABEL_29:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v25);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v23);
   }
 LABEL_30:
-  CTSimpleArray<Microsoft::WRL::ComPtr<IExtensionListItem>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IExtensionListItem>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IExtensionListItem>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IExtensionListItem>>>::RemoveAll((__int64)&v21);
+  CTSimpleArray<Microsoft::WRL::ComPtr<IExtensionListItem>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IExtensionListItem>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IExtensionListItem>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IExtensionListItem>>>::RemoveAll((__int64)&v19);
   return (unsigned int)SortedAccountHistory;
 }

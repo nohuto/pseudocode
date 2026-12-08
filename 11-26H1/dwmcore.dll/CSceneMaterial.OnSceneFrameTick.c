@@ -65,9 +65,7 @@ __int64 __fastcall CSceneMaterial::OnSceneFrameTick(CSceneMaterial *this, struct
       }
       *(_BYTE *)(*(_QWORD *)(v6 + 32) + 120LL) = 0;
     }
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(
-      &v14,
-      (__int64)v10);
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v14);
     v6 = v14;
   }
   return v5;

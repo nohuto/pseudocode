@@ -31,7 +31,7 @@ __int64 __fastcall MmApplyVerifierToRunningImage(_QWORD *a1, int *a2, unsigned i
   IsVerifierApplicableToImage = MmIsVerifierApplicableToImage((__int64)a1);
   if ( IsVerifierApplicableToImage >= 0 )
   {
-    if ( MiIsImportOptimizationEnabled() && (unsigned int)MmHasImageBeenImportOptimized((__int64)a1) )
+    if ( MiIsImportOptimizationEnabled() && (unsigned int)MmHasImageBeenImportOptimized() )
     {
       v9 = MiReapplyImportOptimizationForDriverVerifier(v8, a2, a3);
     }

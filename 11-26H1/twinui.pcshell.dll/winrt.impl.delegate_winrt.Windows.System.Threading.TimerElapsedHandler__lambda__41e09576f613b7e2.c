@@ -16,37 +16,32 @@
 __int64 __fastcall winrt::impl::delegate_winrt::Windows::System::Threading::TimerElapsedHandler__lambda_89d43c20f0f7bb0e860cd8602b20fbb7___::Invoke(
         __int64 a1)
 {
-  __int64 v1; // rdx
-  __int64 v2; // r8
   IUnknownVtbl *lpVtbl; // rbx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
-  RTL_SRWLOCK *v6; // [rsp+40h] [rbp+18h] BYREF
-  struct IUnknown v7; // [rsp+48h] [rbp+20h] BYREF
+  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v4; // [rsp+40h] [rbp+18h] BYREF
+  struct IUnknown v5; // [rsp+48h] [rbp+20h] BYREF
 
-  winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)(a1 + 16), &v7);
-  lpVtbl = v7.lpVtbl;
-  if ( v7.lpVtbl )
+  winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)(a1 + 16), &v5);
+  lpVtbl = v5.lpVtbl;
+  if ( v5.lpVtbl )
   {
-    wil::AcquireSRWLockExclusive(&v6, (RTL_SRWLOCK *)&v7.lpVtbl[7].AddRef);
+    wil::AcquireSRWLockExclusive(&v4, (RTL_SRWLOCK *)&v5.lpVtbl[7].AddRef);
     if ( lpVtbl[2].Release )
     {
-      v5 = 0LL;
-      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&lpVtbl[2].Release, &v5);
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v5);
+      v3 = 0LL;
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)&lpVtbl[2].Release, &v3);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v3);
       try
       {
-        SnapFlyoutHost::InternalShutdownAsync((__int64)lpVtbl, &v5, (__int64)&v6);
+        SnapFlyoutHost::InternalShutdownAsync((__int64)lpVtbl, &v3, (__int64)&v4);
       }
       catch ( ... )
       {
-        return (unsigned int)*winrt::to_hresult(&v5);
+        return (unsigned int)*winrt::to_hresult(&v3);
       }
     }
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v6);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v4);
   }
-  winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-    &v7,
-    v1,
-    v2);
+  winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(&v5);
   return 0LL;
 }

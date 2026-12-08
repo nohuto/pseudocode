@@ -56,7 +56,7 @@ NTSTATUS NtQueryInformationCpuPartition(
   v13 = 0;
   CpuPartitionAffinity = PspReferenceCpuPartitionByHandle(
                            (ULONG_PTR)CpuPartitionHandle,
-                           1u,
+                           1,
                            PreviousMode,
                            0x50707350u,
                            &Object);

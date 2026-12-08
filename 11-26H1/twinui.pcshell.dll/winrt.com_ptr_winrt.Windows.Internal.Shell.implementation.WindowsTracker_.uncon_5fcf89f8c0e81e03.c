@@ -11,25 +11,20 @@
  */
 
 char __fastcall winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref(
-        __int64 *a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 *a1)
 {
-  __int64 v3; // rbx
-  int v4; // eax
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v1; // rbx
+  int v2; // eax
+  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = *a1;
+  v1 = *a1;
   *a1 = 0LL;
-  v4 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteSystemWindowAddedEventArgs,winrt::Windows::Internal::Shell::RemoteSystemWindowAddedEventArgs>::subtract_final_reference(
-         v3,
-         a2,
-         a3);
-  if ( !v4 )
+  v2 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteSystemWindowAddedEventArgs,winrt::Windows::Internal::Shell::RemoteSystemWindowAddedEventArgs>::subtract_final_reference(v1);
+  if ( !v2 )
   {
-    std::_Atomic_storage<unsigned __int64,8>::store((_QWORD *)(v3 + 8));
-    v6 = v3;
-    LOBYTE(v4) = winrt::Windows::Internal::Shell::implementation::WindowsTracker::final_release(&v6);
+    std::_Atomic_storage<unsigned __int64,8>::store((_QWORD *)(v1 + 8));
+    v4 = v1;
+    LOBYTE(v2) = winrt::Windows::Internal::Shell::implementation::WindowsTracker::final_release(&v4);
   }
-  return v4;
+  return v2;
 }

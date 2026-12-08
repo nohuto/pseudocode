@@ -20,111 +20,110 @@ void __fastcall PenWorkspaceBrokerTelemetry::OfficeInstalled::Stop(
   int *v6; // rdi
   __int64 v7; // rcx
   const struct _tlgProvider_t *v8; // rax
-  __int64 v9; // r8
-  __int64 v10; // r9
-  const wchar_t *v11; // rax
-  const WCHAR *v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // rcx
-  const struct _tlgProvider_t *v15; // rax
-  __int64 v16; // rdi
+  __int64 v9; // r9
+  const wchar_t *v10; // rax
+  const WCHAR *v11; // rcx
+  __int64 v12; // r8
+  __int64 v13; // rcx
+  const struct _tlgProvider_t *v14; // rax
+  __int64 v15; // rdi
   DWORD CurrentThreadId; // eax
-  __int64 v18; // r8
-  int v19; // eax
-  __int64 v20; // r9
-  int v21; // [rsp+B0h] [rbp-80h] BYREF
-  int v22; // [rsp+B4h] [rbp-7Ch] BYREF
-  int v23; // [rsp+B8h] [rbp-78h] BYREF
-  int v24; // [rsp+BCh] [rbp-74h] BYREF
-  __int64 v25; // [rsp+C0h] [rbp-70h] BYREF
-  const WCHAR *v26; // [rsp+C8h] [rbp-68h] BYREF
-  const wchar_t *v27; // [rsp+D0h] [rbp-60h] BYREF
-  const WCHAR *v28; // [rsp+D8h] [rbp-58h] BYREF
-  const wchar_t *v29; // [rsp+E0h] [rbp-50h] BYREF
-  const wchar_t *v30; // [rsp+E8h] [rbp-48h] BYREF
-  const WCHAR *v31; // [rsp+F0h] [rbp-40h] BYREF
-  const wchar_t *v32; // [rsp+F8h] [rbp-38h] BYREF
-  const wchar_t *v33; // [rsp+100h] [rbp-30h] BYREF
-  __int64 v34[3]; // [rsp+108h] [rbp-28h] BYREF
-  char v35; // [rsp+130h] [rbp+0h] BYREF
-  DWORD v36; // [rsp+140h] [rbp+10h] BYREF
-  int v37; // [rsp+148h] [rbp+18h] BYREF
+  __int64 v17; // r8
+  int v18; // eax
+  __int64 v19; // r9
+  int v20; // [rsp+B0h] [rbp-80h] BYREF
+  int v21; // [rsp+B4h] [rbp-7Ch] BYREF
+  int v22; // [rsp+B8h] [rbp-78h] BYREF
+  int v23; // [rsp+BCh] [rbp-74h] BYREF
+  __int64 v24; // [rsp+C0h] [rbp-70h] BYREF
+  const WCHAR *v25; // [rsp+C8h] [rbp-68h] BYREF
+  const wchar_t *v26; // [rsp+D0h] [rbp-60h] BYREF
+  const WCHAR *v27; // [rsp+D8h] [rbp-58h] BYREF
+  const wchar_t *v28; // [rsp+E0h] [rbp-50h] BYREF
+  const wchar_t *v29; // [rsp+E8h] [rbp-48h] BYREF
+  const WCHAR *v30; // [rsp+F0h] [rbp-40h] BYREF
+  const wchar_t *v31; // [rsp+F8h] [rbp-38h] BYREF
+  const wchar_t *v32; // [rsp+100h] [rbp-30h] BYREF
+  __int64 v33[3]; // [rsp+108h] [rbp-28h] BYREF
+  char v34; // [rsp+130h] [rbp+0h] BYREF
+  DWORD v35; // [rsp+140h] [rbp+10h] BYREF
+  int v36; // [rsp+148h] [rbp+18h] BYREF
 
   v2 = (int *)*((_QWORD *)this + 34);
   v5 = v2[18];
   if ( v5 >= 0 || v5 != v2[22] || (v6 = v2 + 20, v2 == (int *)-80LL) )
   {
     wil::ActivityBase<TaskFlowDataEngineTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
-    v15 = PenWorkspaceBrokerLogging::Provider(v14);
-    v16 = (__int64)v15;
-    if ( *(_DWORD *)v15 > 5u && tlgKeywordOn((__int64)v15, 0x200000000000LL) )
+    v14 = PenWorkspaceBrokerLogging::Provider(v13);
+    v15 = (__int64)v14;
+    if ( *(_DWORD *)v14 > 5u && tlgKeywordOn((__int64)v14, 0x200000000000LL) )
     {
-      v35 = a2;
+      v34 = a2;
       CurrentThreadId = GetCurrentThreadId();
-      v18 = *((_QWORD *)this + 34);
-      v36 = CurrentThreadId;
-      v19 = *(_DWORD *)(v18 + 72);
-      v25 = 0LL;
-      v37 = v19;
+      v17 = *((_QWORD *)this + 34);
+      v35 = CurrentThreadId;
+      v18 = *(_DWORD *)(v17 + 72);
+      v24 = 0LL;
+      v36 = v18;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>>(
-        v16,
+        v15,
         byte_1808785EB,
-        (const GUID *)(v18 + 8),
-        v20,
-        (__int64)&v25,
-        (__int64)&v37,
+        (const GUID *)(v17 + 8),
+        v19,
+        (__int64)&v24,
         (__int64)&v36,
-        (__int64)&v35);
+        (__int64)&v35,
+        (__int64)&v34);
     }
   }
   else
   {
     wil::ActivityBase<TaskFlowDataEngineTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
     v8 = PenWorkspaceBrokerLogging::Provider(v7);
-    if ( *(_DWORD *)v8 > 5u && tlgKeywordOn((__int64)v8, 0x200000000000LL, v9, v8) )
+    if ( *(_DWORD *)v8 > 5u && tlgKeywordOn((__int64)v8, 0x200000000000LL) )
     {
-      v11 = (const wchar_t *)*((_QWORD *)v6 + 14);
-      v12 = (const WCHAR *)*((_QWORD *)v6 + 15);
-      v13 = *((_QWORD *)this + 34);
-      v25 = 0LL;
-      v27 = v11;
-      v36 = v6[26];
-      v28 = (const WCHAR *)*((_QWORD *)v6 + 12);
-      v29 = (const wchar_t *)*((_QWORD *)v6 + 11);
-      v37 = v6[20];
-      v30 = (const wchar_t *)*((_QWORD *)v6 + 9);
-      v21 = v6[8];
-      v31 = (const WCHAR *)*((_QWORD *)v6 + 3);
-      v22 = *v6;
-      v32 = (const wchar_t *)*((_QWORD *)v6 + 16);
-      v23 = v6[16];
-      v33 = (const wchar_t *)*((_QWORD *)v6 + 7);
-      v24 = v6[2];
-      v26 = v12;
-      v35 = a2;
-      v34[0] = 0x1000000LL;
+      v10 = (const wchar_t *)*((_QWORD *)v6 + 14);
+      v11 = (const WCHAR *)*((_QWORD *)v6 + 15);
+      v12 = *((_QWORD *)this + 34);
+      v24 = 0LL;
+      v26 = v10;
+      v35 = v6[26];
+      v27 = (const WCHAR *)*((_QWORD *)v6 + 12);
+      v28 = (const wchar_t *)*((_QWORD *)v6 + 11);
+      v36 = v6[20];
+      v29 = (const wchar_t *)*((_QWORD *)v6 + 9);
+      v20 = v6[8];
+      v30 = (const WCHAR *)*((_QWORD *)v6 + 3);
+      v21 = *v6;
+      v31 = (const wchar_t *)*((_QWORD *)v6 + 16);
+      v22 = v6[16];
+      v32 = (const wchar_t *)*((_QWORD *)v6 + 7);
+      v23 = v6[2];
+      v25 = v11;
+      v34 = a2;
+      v33[0] = 0x1000000LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<1>>(
-        v10,
+        v9,
         byte_1808784B0,
-        (const GUID *)(v13 + 8),
-        v10,
-        (__int64)&v25,
-        (__int64)v34,
+        (const GUID *)(v12 + 8),
+        v9,
         (__int64)&v24,
-        &v33,
+        (__int64)v33,
         (__int64)&v23,
         &v32,
         (__int64)&v22,
         &v31,
         (__int64)&v21,
         &v30,
-        (__int64)&v37,
+        (__int64)&v20,
         &v29,
-        &v28,
         (__int64)&v36,
+        &v28,
         &v27,
+        (__int64)&v35,
         &v26,
-        (__int64)&v35);
+        &v25,
+        (__int64)&v34);
     }
   }
   wil::ActivityBase<PenWorkspaceBrokerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread((__int64)this);

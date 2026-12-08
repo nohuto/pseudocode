@@ -37,45 +37,44 @@ __int64 __fastcall CAnimatedTransitionVisual::_Update3DResources(CAnimatedTransi
   __int128 v14; // xmm4
   __int128 v15; // xmm2
   __int128 v16; // xmm0
-  __int64 v17; // r8
-  float v18; // xmm5_4
-  const struct D2D1::Matrix4x4F *v19; // rax
-  __int128 *v20; // rax
-  __int128 v21; // xmm1
-  __int128 v22; // xmm4
-  __int128 v23; // xmm0
-  __m128 *v24; // rax
-  __m128 v25; // xmm4
-  __m128 v26; // xmm2
-  __m128 v27; // xmm3
-  __m128 v28; // xmm5
-  CTransform3dGroupProxy *v29; // rcx
-  __int64 v30; // r8
-  int v31; // eax
-  unsigned int v32; // ebx
-  struct _D3DMATRIX v33; // [rsp+28h] [rbp-E0h] BYREF
-  int v34; // [rsp+68h] [rbp-A0h] BYREF
-  __int128 v35; // [rsp+6Ch] [rbp-9Ch]
-  int v36; // [rsp+7Ch] [rbp-8Ch]
-  __int128 v37; // [rsp+80h] [rbp-88h]
-  __int64 v38; // [rsp+90h] [rbp-78h]
-  float v39; // [rsp+98h] [rbp-70h]
-  float v40; // [rsp+9Ch] [rbp-6Ch]
-  int v41; // [rsp+A0h] [rbp-68h]
-  int v42; // [rsp+A4h] [rbp-64h]
-  _BYTE v43[64]; // [rsp+A8h] [rbp-60h] BYREF
-  struct tagRECT v44; // [rsp+E8h] [rbp-20h] BYREF
-  struct _D3DMATRIX v45; // [rsp+F8h] [rbp-10h] BYREF
+  float v17; // xmm5_4
+  const struct D2D1::Matrix4x4F *v18; // rax
+  __int128 *v19; // rax
+  __int128 v20; // xmm1
+  __int128 v21; // xmm4
+  __int128 v22; // xmm0
+  __m128 *v23; // rax
+  __m128 v24; // xmm4
+  __m128 v25; // xmm2
+  __m128 v26; // xmm3
+  __m128 v27; // xmm5
+  CTransform3dGroupProxy *v28; // rcx
+  __int64 v29; // r8
+  int v30; // eax
+  unsigned int v31; // ebx
+  struct _D3DMATRIX v32; // [rsp+28h] [rbp-E0h] BYREF
+  int v33; // [rsp+68h] [rbp-A0h] BYREF
+  __int128 v34; // [rsp+6Ch] [rbp-9Ch]
+  int v35; // [rsp+7Ch] [rbp-8Ch]
+  __int128 v36; // [rsp+80h] [rbp-88h]
+  __int64 v37; // [rsp+90h] [rbp-78h]
+  float v38; // [rsp+98h] [rbp-70h]
+  float v39; // [rsp+9Ch] [rbp-6Ch]
+  int v40; // [rsp+A0h] [rbp-68h]
+  int v41; // [rsp+A4h] [rbp-64h]
+  _BYTE v42[64]; // [rsp+A8h] [rbp-60h] BYREF
+  struct tagRECT v43; // [rsp+E8h] [rbp-20h] BYREF
+  struct _D3DMATRIX v44; // [rsp+F8h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+180h] [rbp+78h]
 
   CurrentBrush = CAnimatedTransitionVisual::GetCurrentBrush(this);
   if ( CurrentBrush )
   {
-    v44.right = *((_DWORD *)this + 222);
-    v44.bottom = *((_DWORD *)this + 223);
-    *(_QWORD *)&v44.left = 0LL;
-    CRectangleVisual::SetRect((CAnimatedTransitionVisual *)((char *)this + 8), &v44);
-    v3 = CSurfaceBrush::ApplyViewportTransformForView(CurrentBrush, &v44);
+    v43.right = *((_DWORD *)this + 222);
+    v43.bottom = *((_DWORD *)this + 223);
+    *(_QWORD *)&v43.left = 0LL;
+    CRectangleVisual::SetRect((CAnimatedTransitionVisual *)((char *)this + 8), &v43);
+    v3 = CSurfaceBrush::ApplyViewportTransformForView(CurrentBrush, &v43);
     v5 = v3;
     if ( v3 < 0 )
     {
@@ -102,88 +101,88 @@ LABEL_6:
       return (unsigned int)v7;
     }
   }
-  v44 = 0LL;
-  CTransitionVisualController::GetMonitorRectFromRect((const struct tagRECT *)((char *)this + 792), (__int64)&v44);
-  v9 = TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::Width((float *)&v44.left);
-  v10 = (float)(v9 * 0.5) + *(float *)&v44.left;
-  v11 = TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::Height((__int64)&v44);
-  *(__m128i *)&v33._21 = _mm_load_si128((const __m128i *)&_xmm);
-  v34 = 1065353216;
-  v36 = 1065353216;
-  v12 = (float)(v11 * 0.5) + *(float *)&v44.top;
-  *(__m128i *)&v33._11 = _mm_load_si128((const __m128i *)&_xmm);
-  *(__m128i *)&v33._31 = _mm_load_si128((const __m128i *)&_xmm);
-  *(__m128i *)&v33._41 = _mm_load_si128((const __m128i *)&_xmm);
-  v35 = 0LL;
-  v38 = 1065353216LL;
-  v37 = 0LL;
-  v41 = 0;
-  v42 = 1065353216;
-  LODWORD(v40) = LODWORD(v12) ^ _xmm;
-  LODWORD(v39) = LODWORD(v10) ^ _xmm;
+  v43 = 0LL;
+  CTransitionVisualController::GetMonitorRectFromRect((const struct tagRECT *)((char *)this + 792), (__int64)&v43);
+  v9 = TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::Width((float *)&v43.left);
+  v10 = (float)(v9 * 0.5) + *(float *)&v43.left;
+  v11 = TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::Height((__int64)&v43);
+  *(__m128i *)&v32._21 = _mm_load_si128((const __m128i *)&_xmm);
+  v33 = 1065353216;
+  v35 = 1065353216;
+  v12 = (float)(v11 * 0.5) + *(float *)&v43.top;
+  *(__m128i *)&v32._11 = _mm_load_si128((const __m128i *)&_xmm);
+  *(__m128i *)&v32._31 = _mm_load_si128((const __m128i *)&_xmm);
+  *(__m128i *)&v32._41 = _mm_load_si128((const __m128i *)&_xmm);
+  v34 = 0LL;
+  v37 = 1065353216LL;
+  v36 = 0LL;
+  v40 = 0;
+  v41 = 1065353216;
+  LODWORD(v39) = LODWORD(v12) ^ _xmm;
+  LODWORD(v38) = LODWORD(v10) ^ _xmm;
   D2D1::Matrix4x4F::operator*(
-    (struct D2D1::Matrix4x4F *)&v33,
-    (D2D1::Matrix4x4F *)v43,
-    (const struct D2D1::Matrix4x4F *)&v34);
+    (struct D2D1::Matrix4x4F *)&v32,
+    (D2D1::Matrix4x4F *)v42,
+    (const struct D2D1::Matrix4x4F *)&v33);
   v14 = *v13;
   v15 = v13[2];
-  *(_OWORD *)&v33._21 = v13[1];
+  *(_OWORD *)&v32._21 = v13[1];
   v16 = v13[3];
-  *(_OWORD *)&v33._11 = v14;
-  *(_OWORD *)&v33._41 = v16;
-  *(_OWORD *)&v33._31 = v15;
-  v19 = (const struct D2D1::Matrix4x4F *)D2D1::Matrix4x4F::PerspectiveProjection((__int64)v43, v18, v17);
-  D2D1::Matrix4x4F::operator*((struct D2D1::Matrix4x4F *)&v33, (D2D1::Matrix4x4F *)&v34, v19);
-  v21 = v20[2];
-  v22 = *v20;
-  *(_OWORD *)&v33._21 = v20[1];
-  v23 = v20[3];
-  v34 = 1065353216;
-  *(_OWORD *)&v33._31 = v21;
-  *(_OWORD *)&v33._41 = v23;
-  v35 = 0LL;
-  v36 = 1065353216;
-  v39 = v10;
-  v40 = v12;
-  *(_OWORD *)&v33._11 = v22;
-  v37 = 0LL;
-  v38 = 1065353216LL;
-  v41 = 0;
-  v42 = 1065353216;
+  *(_OWORD *)&v32._11 = v14;
+  *(_OWORD *)&v32._41 = v16;
+  *(_OWORD *)&v32._31 = v15;
+  v18 = (const struct D2D1::Matrix4x4F *)D2D1::Matrix4x4F::PerspectiveProjection((__int64)v42, v17);
+  D2D1::Matrix4x4F::operator*((struct D2D1::Matrix4x4F *)&v32, (D2D1::Matrix4x4F *)&v33, v18);
+  v20 = v19[2];
+  v21 = *v19;
+  *(_OWORD *)&v32._21 = v19[1];
+  v22 = v19[3];
+  v33 = 1065353216;
+  *(_OWORD *)&v32._31 = v20;
+  *(_OWORD *)&v32._41 = v22;
+  v34 = 0LL;
+  v35 = 1065353216;
+  v38 = v10;
+  v39 = v12;
+  *(_OWORD *)&v32._11 = v21;
+  v36 = 0LL;
+  v37 = 1065353216LL;
+  v40 = 0;
+  v41 = 1065353216;
   D2D1::Matrix4x4F::operator*(
-    (struct D2D1::Matrix4x4F *)&v33,
-    (D2D1::Matrix4x4F *)v43,
-    (const struct D2D1::Matrix4x4F *)&v34);
-  v25 = *v24;
-  v26 = v24[1];
-  v27 = v24[2];
-  v28 = v24[3];
-  LODWORD(v33._11) = *(__m128 *)v24->m128_f32;
-  LODWORD(v33._12) = _mm_shuffle_ps(v25, v25, 85).m128_u32[0];
-  LODWORD(v33._13) = _mm_shuffle_ps(v25, v25, 170).m128_u32[0];
-  LODWORD(v33._22) = _mm_shuffle_ps(v26, v26, 85).m128_u32[0];
-  LODWORD(v33._23) = _mm_shuffle_ps(v26, v26, 170).m128_u32[0];
-  LODWORD(v33._32) = _mm_shuffle_ps(v27, v27, 85).m128_u32[0];
-  LODWORD(v33._33) = _mm_shuffle_ps(v27, v27, 170).m128_u32[0];
-  LODWORD(v33._21) = v26.m128_i32[0];
-  LODWORD(v33._31) = v27.m128_i32[0];
-  LODWORD(v33._41) = v28.m128_i32[0];
-  LODWORD(v33._44) = _mm_shuffle_ps(v28, v28, 255).m128_u32[0];
-  LODWORD(v33._14) = _mm_shuffle_ps(v25, v25, 255).m128_u32[0];
-  LODWORD(v33._24) = _mm_shuffle_ps(v26, v26, 255).m128_u32[0];
-  LODWORD(v33._34) = _mm_shuffle_ps(v27, v27, 255).m128_u32[0];
-  LODWORD(v33._42) = _mm_shuffle_ps(v28, v28, 85).m128_u32[0];
-  LODWORD(v33._43) = _mm_shuffle_ps(v28, v28, 170).m128_u32[0];
-  D2DMatrix::D2DMatrix((D2DMatrix *)&v45, &v33);
-  v7 = CMatrixTransform3dProxy::Update(*((CMatrixTransform3dProxy **)this + 31), &v45);
+    (struct D2D1::Matrix4x4F *)&v32,
+    (D2D1::Matrix4x4F *)v42,
+    (const struct D2D1::Matrix4x4F *)&v33);
+  v24 = *v23;
+  v25 = v23[1];
+  v26 = v23[2];
+  v27 = v23[3];
+  LODWORD(v32._11) = *(__m128 *)v23->m128_f32;
+  LODWORD(v32._12) = _mm_shuffle_ps(v24, v24, 85).m128_u32[0];
+  LODWORD(v32._13) = _mm_shuffle_ps(v24, v24, 170).m128_u32[0];
+  LODWORD(v32._22) = _mm_shuffle_ps(v25, v25, 85).m128_u32[0];
+  LODWORD(v32._23) = _mm_shuffle_ps(v25, v25, 170).m128_u32[0];
+  LODWORD(v32._32) = _mm_shuffle_ps(v26, v26, 85).m128_u32[0];
+  LODWORD(v32._33) = _mm_shuffle_ps(v26, v26, 170).m128_u32[0];
+  LODWORD(v32._21) = v25.m128_i32[0];
+  LODWORD(v32._31) = v26.m128_i32[0];
+  LODWORD(v32._41) = v27.m128_i32[0];
+  LODWORD(v32._44) = _mm_shuffle_ps(v27, v27, 255).m128_u32[0];
+  LODWORD(v32._14) = _mm_shuffle_ps(v24, v24, 255).m128_u32[0];
+  LODWORD(v32._24) = _mm_shuffle_ps(v25, v25, 255).m128_u32[0];
+  LODWORD(v32._34) = _mm_shuffle_ps(v26, v26, 255).m128_u32[0];
+  LODWORD(v32._42) = _mm_shuffle_ps(v27, v27, 85).m128_u32[0];
+  LODWORD(v32._43) = _mm_shuffle_ps(v27, v27, 170).m128_u32[0];
+  D2DMatrix::D2DMatrix((D2DMatrix *)&v44, &v32);
+  v7 = CMatrixTransform3dProxy::Update(*((CMatrixTransform3dProxy **)this + 31), &v44);
   if ( v7 < 0 )
   {
     v8 = 1569LL;
     goto LABEL_6;
   }
-  v29 = (CTransform3dGroupProxy *)*((_QWORD *)this + 32);
-  v44 = (struct tagRECT)*((_OWORD *)this + 15);
-  v7 = CTransform3dGroupProxy::Update(v29, (struct CMatrixTransform3dProxy **)&v44);
+  v28 = (CTransform3dGroupProxy *)*((_QWORD *)this + 32);
+  v43 = (struct tagRECT)*((_OWORD *)this + 15);
+  v7 = CTransform3dGroupProxy::Update(v28, (struct CMatrixTransform3dProxy **)&v43);
   if ( v7 < 0 )
   {
     v8 = 1576LL;
@@ -192,16 +191,16 @@ LABEL_6:
   v7 = CEffectGroupProxy::Update(
          *((CEffectGroupProxy **)this + 33),
          *((float *)this + 170),
-         v30,
+         v29,
          *((const struct CTransform3dGroupProxy **)this + 32));
   if ( v7 < 0 )
   {
     v8 = 1579LL;
     goto LABEL_6;
   }
-  v31 = CVisualProxy::SetEffect(*((CVisualProxy **)this + 3), *((struct CResourceProxy **)this + 33));
-  v32 = v31;
-  if ( v31 >= 0 )
+  v30 = CVisualProxy::SetEffect(*((CVisualProxy **)this + 3), *((struct CResourceProxy **)this + 33));
+  v31 = v30;
+  if ( v30 >= 0 )
   {
     return 0LL;
   }
@@ -209,6 +208,6 @@ LABEL_6:
     retaddr,
     1580LL,
     (__int64)"clientcore\\windows\\dwm\\udwm\\animatedtransitionvisual.cpp",
-    (const char *)(unsigned int)v31);
-  return v32;
+    (const char *)(unsigned int)v30);
+  return v31;
 }

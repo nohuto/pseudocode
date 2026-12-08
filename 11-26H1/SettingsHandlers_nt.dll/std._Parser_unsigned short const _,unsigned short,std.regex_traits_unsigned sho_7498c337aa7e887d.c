@@ -15,9 +15,6 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
         __int64 a4)
 {
   _QWORD *v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
 
   *(_QWORD *)a1 = L"([^.]+)\\.([^.]+)(\\.[^.]+)?(\\.[^.]+)?";
   *(_QWORD *)(a1 + 8) = L"([^.]+)\\.([^.]+)(\\.[^.]+)?(\\.[^.]+)?";
@@ -43,10 +40,6 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
   *(_QWORD *)(a1 + 104) = a2;
   *(_DWORD *)(a1 + 112) = 1;
   *(_DWORD *)(a1 + 128) = 142040571;
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans(
-    (unsigned __int16 **)a1,
-    v7,
-    v8,
-    v9);
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans((unsigned __int16 **)a1);
   return a1;
 }

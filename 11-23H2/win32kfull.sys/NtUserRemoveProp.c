@@ -20,27 +20,24 @@ __int64 __fastcall NtUserRemoveProp(__int64 a1, unsigned int a2)
   __int64 v10; // rbp
   __int128 *v11; // rbx
   __int64 v12; // xmm1_8
-  __int64 v13; // rdx
+  PERESOURCE *v13; // rax
   PERESOURCE *v14; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  PERESOURCE *v17; // rax
-  int v18; // edi
-  tagObjLock **v19; // rbx
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v25; // [rsp+20h] [rbp-88h]
-  __int64 v26; // [rsp+28h] [rbp-80h]
-  _BYTE v27[16]; // [rsp+30h] [rbp-78h] BYREF
-  __int128 v28; // [rsp+40h] [rbp-68h]
-  __int64 v29; // [rsp+50h] [rbp-58h]
-  __int64 v30; // [rsp+58h] [rbp-50h]
-  char v31; // [rsp+60h] [rbp-48h]
-  __int128 v32; // [rsp+68h] [rbp-40h] BYREF
-  char v33; // [rsp+78h] [rbp-30h]
-  char v34; // [rsp+80h] [rbp-28h]
+  int v15; // edi
+  tagObjLock **v16; // rbx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  __int64 v19; // r8
+  __int64 v20; // r9
+  __int64 v22; // [rsp+20h] [rbp-88h]
+  __int64 v23; // [rsp+28h] [rbp-80h]
+  _BYTE v24[16]; // [rsp+30h] [rbp-78h] BYREF
+  __int128 v25; // [rsp+40h] [rbp-68h]
+  __int64 v26; // [rsp+50h] [rbp-58h]
+  __int64 v27; // [rsp+58h] [rbp-50h]
+  char v28; // [rsp+60h] [rbp-48h]
+  __int128 v29; // [rsp+68h] [rbp-40h] BYREF
+  char v30; // [rsp+78h] [rbp-30h]
+  char v31; // [rsp+80h] [rbp-28h]
 
   v3 = a2;
   v4 = 0LL;
@@ -53,50 +50,50 @@ __int64 __fastcall NtUserRemoveProp(__int64 a1, unsigned int a2)
     EnterCrit(0LL, 0LL);
   }
   LOBYTE(v7) = 1;
-  LOBYTE(v26) = 1;
-  LOBYTE(v25) = 1;
-  CHMRefHwndByHandle::CHMRefHwndByHandle((__int64)v27, a1, 1LL, v7, v25, v26);
-  if ( (unsigned __int8)CHMRefHwndByHandle::bValid((__int64)v27) )
+  LOBYTE(v23) = 1;
+  LOBYTE(v22) = 1;
+  CHMRefHwndByHandle::CHMRefHwndByHandle((__int64)v24, a1, 1LL, v7, v22, v23);
+  if ( (unsigned __int8)CHMRefHwndByHandle::bValid((__int64)v24) )
   {
     v8 = v3;
-    v9 = CHMRefHwndByHandle::rpwnd((__int64)v27);
-    v30 = gDomainDummyLock;
+    v9 = CHMRefHwndByHandle::rpwnd((__int64)v24);
+    v27 = gDomainDummyLock;
     v10 = v9;
-    v31 = 0;
+    v28 = 0;
     v11 = *(__int128 **)(v9 + 144);
-    v32 = 0LL;
-    v33 = 0;
+    v29 = 0LL;
+    v30 = 0;
     v12 = *((_QWORD *)v11 + 2);
-    v28 = *v11;
-    v34 = 0;
-    v29 = v12;
-    v14 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(gDomainDummyLock, v13);
-    if ( ExIsResourceAcquiredExclusiveLite(*v14) != 1 )
+    v25 = *v11;
+    v31 = 0;
+    v26 = v12;
+    v13 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+    if ( ExIsResourceAcquiredExclusiveLite(*v13) != 1 )
     {
-      v17 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v16, v15);
-      if ( ExIsResourceAcquiredSharedLite(*v17) )
+      v14 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+      if ( ExIsResourceAcquiredSharedLite(*v14) )
       {
-        v34 = 1;
+        v31 = 1;
         if ( v11 == (__int128 *)gObjDummyLock )
         {
           v11 = 0LL;
         }
-        *(_QWORD *)&v32 = v11;
-        if ( !v33 )
+        *(_QWORD *)&v29 = v11;
+        if ( !v30 )
         {
-          v18 = 0;
-          v19 = (tagObjLock **)&v32;
+          v15 = 0;
+          v16 = (tagObjLock **)&v29;
           do
           {
-            if ( *v19 )
+            if ( *v16 )
             {
-              tagObjLock::LockExclusive(*v19);
+              tagObjLock::LockExclusive(*v16);
             }
-            ++v18;
-            ++v19;
+            ++v15;
+            ++v16;
           }
-          while ( !v18 );
-          v33 = 1;
+          while ( !v15 );
+          v30 = 1;
         }
       }
     }
@@ -106,12 +103,12 @@ __int64 __fastcall NtUserRemoveProp(__int64 a1, unsigned int a2)
       *(_QWORD *)(*(_QWORD *)(v10 + 40) + 312LL) = 0LL;
     }
     v4 = RealInternalRemoveProp(*(_QWORD *)(v10 + 144), v8, 0LL);
-    if ( v34 && v33 && (_QWORD)v32 )
+    if ( v31 && v30 && (_QWORD)v29 )
     {
-      tagObjLock::UnLockExclusive((tagObjLock *)v32);
+      tagObjLock::UnLockExclusive((tagObjLock *)v29);
     }
   }
-  CHMRefHwndByHandle::~CHMRefHwndByHandle((__int64)v27);
-  UserSessionSwitchLeaveCrit(v21, v20, v22, v23);
+  CHMRefHwndByHandle::~CHMRefHwndByHandle((__int64)v24);
+  UserSessionSwitchLeaveCrit(v18, v17, v19, v20);
   return v4;
 }

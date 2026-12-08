@@ -22,19 +22,16 @@ void __fastcall ndisBindProtocol(struct _NDIS_MINIPORT_BLOCK *a1, Ndis::BindStat
   int v7; // r12d
   KPushLock *p_m_lock; // r15
   unsigned __int16 *v9; // rdx
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // r8
+  __int64 v10; // r8
   _NDIS_MINIPORT_BLOCK *Miniport; // rcx
-  unsigned __int16 v15; // r9
+  unsigned __int16 v12; // r9
   int MessageGuid; // [rsp+20h] [rbp-38h]
-  char v17[8]; // [rsp+28h] [rbp-30h]
-  struct _NDIS_PROTOCOL_BLOCK *v18; // [rsp+68h] [rbp+10h]
+  char v14[8]; // [rsp+28h] [rbp-30h]
+  struct _NDIS_PROTOCOL_BLOCK *v15; // [rsp+68h] [rbp+10h]
 
   m_AdditionalContext = this[1].m_AdditionalContext;
   v5 = (struct _NDIS_PROTOCOL_BLOCK *)*((_QWORD *)m_AdditionalContext + 5);
-  v18 = v5;
+  v15 = v5;
   if ( v5->MajorNdisVersion < 6u )
   {
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
@@ -53,7 +50,7 @@ void __fastcall ndisBindProtocol(struct _NDIS_MINIPORT_BLOCK *a1, Ndis::BindStat
 LABEL_7:
     KeEnterCriticalRegion();
     ExAcquirePushLockExclusiveEx((PULONG_PTR)p_m_lock, 0);
-    if ( v18->MajorNdisVersion < 6u )
+    if ( v15->MajorNdisVersion < 6u )
     {
       if ( Ndis::BindState::SetPause(this, DatapathRunning, PauseReason_InitialPause)
         && (unsigned __int8)byte_1C00F5443 >= 4u )
@@ -62,7 +59,7 @@ LABEL_7:
         v9 = (unsigned __int16 *)*((_QWORD *)this[1].m_AdditionalContext + 3);
         if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v15 = 36;
+          v12 = 36;
           goto LABEL_29;
         }
       }
@@ -74,7 +71,7 @@ LABEL_7:
       v9 = (unsigned __int16 *)*((_QWORD *)this[1].m_AdditionalContext + 3);
       if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v15 = 35;
+        v12 = 35;
         goto LABEL_29;
       }
     }
@@ -110,20 +107,20 @@ LABEL_7:
   }
   KeEnterCriticalRegion();
   ExAcquirePushLockExclusiveEx((PULONG_PTR)&a1->BindEngine.m_lock, 0);
-  Rtl::KArray<void *,1>::resize(&this->m_bindContext.m_bufferSize, v10, v11, v12);
+  Rtl::KArray<void *,1>::resize(&this->m_bindContext.m_bufferSize);
   this->m_LastErrorCode = v7;
   if ( Ndis::BindState::SetBinding(this, BindingDisabled, Reason_LastBindAttemptFailed)
     && (unsigned __int8)byte_1C00F5443 >= 4u
     && *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    *(_DWORD *)v17 = v7;
+    *(_DWORD *)v14 = v7;
     WPP_RECORDER_SF_LZq(
       WPP_GLOBAL_Control->AutoLogContext,
       *((_QWORD *)this[1].m_AdditionalContext + 3),
-      v13,
+      v10,
       0x21u,
       (LPGUID)&WPP_a3a0dfe1e6d739a64d48f097d248e118_Traceguids,
-      *(_QWORD *)v17,
+      *(_QWORD *)v14,
       *((_QWORD *)this[1].m_AdditionalContext + 3),
       this->Miniport);
   }
@@ -133,13 +130,13 @@ LABEL_7:
     v9 = (unsigned __int16 *)*((_QWORD *)this[1].m_AdditionalContext + 3);
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v15 = 34;
+      v12 = 34;
 LABEL_29:
       WPP_RECORDER_SF_Zq(
         WPP_GLOBAL_Control->AutoLogContext,
         (__int64)v9,
         0x1Cu,
-        v15,
+        v12,
         (LPGUID)&WPP_a3a0dfe1e6d739a64d48f097d248e118_Traceguids,
         v9,
         Miniport);

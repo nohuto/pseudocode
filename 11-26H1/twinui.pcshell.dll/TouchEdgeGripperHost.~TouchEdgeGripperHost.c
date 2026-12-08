@@ -15,9 +15,7 @@
 void __fastcall TouchEdgeGripperHost::~TouchEdgeGripperHost(TouchEdgeGripperHost *this, __int64 a2)
 {
   __int64 v3; // rdx
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  void *v6; // rdx
+  void *v4; // rdx
 
   *(_QWORD *)this = &winrt::impl::heap_implements<TouchEdgeGripperHost>::`vftable';
   std::function<bool (std::pair<std::shared_ptr<PinOperationContext>,std::chrono::time_point<std::chrono::steady_clock,std::chrono::duration<__int64,std::ratio<1,1000000000>>>> const &)>::~function<bool (std::pair<std::shared_ptr<PinOperationContext>,std::chrono::time_point<std::chrono::steady_clock,std::chrono::duration<__int64,std::ratio<1,1000000000>>>> const &)>(
@@ -32,10 +30,7 @@ void __fastcall TouchEdgeGripperHost::~TouchEdgeGripperHost(TouchEdgeGripperHost
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((TouchEdgeGripperHost *)((char *)this + 64));
   if ( *((_QWORD *)this + 7) )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      (_QWORD **)this + 7,
-      v4,
-      v5);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)this + 7);
   }
   if ( *((_QWORD *)this + 6) )
   {
@@ -44,6 +39,6 @@ void __fastcall TouchEdgeGripperHost::~TouchEdgeGripperHost(TouchEdgeGripperHost
   wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>((void **)this + 5);
   __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
     (wil::details **)this + 4,
-    v6);
+    v4);
   winrt::impl::root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::ImmersiveShellThreadDispatcher,winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher>::~root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::ImmersiveShellThreadDispatcher,winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher>((__int64)this);
 }

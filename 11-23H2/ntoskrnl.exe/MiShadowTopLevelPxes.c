@@ -18,8 +18,8 @@ char __fastcall MiShadowTopLevelPxes(__int64 a1, unsigned __int64 a2, int a3)
   __int64 v6; // r12
   struct _LIST_ENTRY *Flink; // r13
   __int64 v8; // rsi
-  __int64 *v9; // rdi
-  __int64 v10; // rbx
+  ULONG_PTR *v9; // rdi
+  ULONG_PTR v10; // rbx
   volatile signed __int64 *v11; // rcx
   int v12; // r15d
   bool v13; // zf
@@ -40,7 +40,7 @@ char __fastcall MiShadowTopLevelPxes(__int64 a1, unsigned __int64 a2, int a3)
         {
           if ( _bittest64(qword_140C67044, (unsigned int)(v8 - 256)) )
           {
-            v9 = (__int64 *)(v6 + 8 * v8);
+            v9 = (ULONG_PTR *)(v6 + 8 * v8);
             v10 = MI_READ_PTE_LOCK_FREE((unsigned __int64)Flink + 8 * v8);
             CurrentThread = (struct _KTHREAD *)MI_READ_PTE_LOCK_FREE((unsigned __int64)v9);
             if ( (struct _KTHREAD *)v10 != CurrentThread )
@@ -82,7 +82,7 @@ LABEL_11:
                 *v9 = v10;
                 if ( v12 )
                 {
-                  LOBYTE(CurrentThread) = MiWritePteShadow(v6 + 8 * v8, v10);
+                  LOBYTE(CurrentThread) = MiWritePteShadow(v6 + 8 * v8);
                 }
                 goto LABEL_6;
               }

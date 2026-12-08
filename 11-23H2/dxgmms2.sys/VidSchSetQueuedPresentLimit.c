@@ -33,15 +33,7 @@ __int64 __fastcall VidSchSetQueuedPresentLimit(__int64 a1, int a2)
   else
   {
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v4,
-      0x40000LL,
-      v5,
-      (__int64)L"NULL pointer in pVidSchDevice, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v4, 0x40000LL, v5);
     return 3221225485LL;
   }
 }

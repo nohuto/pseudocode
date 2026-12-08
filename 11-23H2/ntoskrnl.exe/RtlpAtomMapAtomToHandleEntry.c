@@ -13,36 +13,36 @@
  *     KeLeaveCriticalRegion
  */
 
-unsigned __int64 __fastcall RtlpAtomMapAtomToHandleEntry(__int64 a1, int a2, __int64 a3)
+unsigned __int64 __fastcall RtlpAtomMapAtomToHandleEntry(__int64 a1, int a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  __int64 *v5; // rax
-  volatile signed __int64 *v6; // rdi
+  __int64 *v4; // rax
+  volatile signed __int64 *v5; // rdi
   unsigned __int64 HandlePointer; // rax
-  __int64 v8; // rdx
-  unsigned __int64 v9; // rbx
-  signed __int32 v11[10]; // [rsp+0h] [rbp-28h] BYREF
+  __int64 v7; // rdx
+  unsigned __int64 v8; // rbx
+  signed __int32 v10[10]; // [rsp+0h] [rbp-28h] BYREF
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = (__int64 *)ExMapHandleToPointer(*(unsigned int **)(a1 + 16), (unsigned int)(4 * a2), a3);
-  v6 = v5;
-  if ( v5 )
+  v4 = (__int64 *)ExMapHandleToPointer(*(unsigned int **)(a1 + 16), (unsigned int)(4 * a2));
+  v5 = v4;
+  if ( v4 )
   {
-    HandlePointer = ExGetHandlePointer(v5);
-    v8 = *(_QWORD *)(a1 + 16);
-    v9 = HandlePointer;
-    _InterlockedExchangeAdd64(v6, 1uLL);
-    _InterlockedOr(v11, 0);
-    if ( *(_QWORD *)(v8 + 48) )
+    HandlePointer = ExGetHandlePointer(v4);
+    v7 = *(_QWORD *)(a1 + 16);
+    v8 = HandlePointer;
+    _InterlockedExchangeAdd64(v5, 1uLL);
+    _InterlockedOr(v10, 0);
+    if ( *(_QWORD *)(v7 + 48) )
     {
-      ExfUnblockPushLock(v8 + 48, 0LL);
+      ExfUnblockPushLock(v7 + 48, 0LL);
     }
   }
   else
   {
-    v9 = 0LL;
+    v8 = 0LL;
   }
   KeLeaveCriticalRegion();
-  return v9;
+  return v8;
 }

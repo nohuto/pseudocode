@@ -11,9 +11,8 @@
  *     PpmEventParkNodeRestrictionEx
  */
 
-char __fastcall PpmEventParkNodeRestriction(__int64 a1, __int64 a2)
+char __fastcall PpmEventParkNodeRestriction(char a1, __int64 a2)
 {
-  char v3; // si
   const EVENT_DESCRIPTOR *v4; // rax
   const EVENT_DESCRIPTOR *v5; // rbx
   bool v6; // zf
@@ -37,16 +36,15 @@ char __fastcall PpmEventParkNodeRestriction(__int64 a1, __int64 a2)
   int v25; // [rsp+A8h] [rbp+2Fh]
   int v26; // [rsp+ACh] [rbp+33h]
 
-  v3 = a1;
-  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(a1) )
+  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
-    LOBYTE(v4) = PpmEventParkNodeRestrictionEx(v3, a2);
+    LOBYTE(v4) = PpmEventParkNodeRestrictionEx(a1, a2);
   }
   else
   {
     v4 = &PPM_ETW_RESTRICTION_UPDATE_V0;
     v5 = (const EVENT_DESCRIPTOR *)PPM_ETW_RESTRICTION_RUNDOWN_V0;
-    if ( !v3 )
+    if ( !a1 )
     {
       v5 = &PPM_ETW_RESTRICTION_UPDATE_V0;
     }

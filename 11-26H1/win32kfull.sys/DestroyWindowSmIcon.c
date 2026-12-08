@@ -15,8 +15,6 @@ __int64 __fastcall DestroyWindowSmIcon(struct tagWND *a1)
   __int64 v2; // rcx
   __int64 v3; // rax
   struct tagCURSOR *v4; // rbx
-  __int64 v6; // r8
-  __int64 v7; // r9
 
   v2 = *(_QWORD *)(*((_QWORD *)a1 + 5) + 264LL);
   if ( !v2 )
@@ -31,6 +29,6 @@ __int64 __fastcall DestroyWindowSmIcon(struct tagWND *a1)
   }
   SetOrClrWF(0, a1, 0x720u, 1);
   *(_QWORD *)(*((_QWORD *)a1 + 5) + 264LL) = 0LL;
-  _DestroyCursor(v4, 0LL, v6, v7);
+  _DestroyCursor(v4, 0LL);
   return 1LL;
 }

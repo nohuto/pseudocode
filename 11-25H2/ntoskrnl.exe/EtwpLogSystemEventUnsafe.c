@@ -533,7 +533,7 @@ LABEL_41:
             v41 = *(_EX_RUNDOWN_REF_CACHE_AWARE **)(*(_QWORD *)(v10 + 704) + 8LL * v82);
 LABEL_42:
             ExReleaseRundownProtectionCacheAwareEx(v41, 1u);
-            return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            return KeLeaveCriticalRegionThread();
           }
         }
         else
@@ -589,5 +589,5 @@ LABEL_42:
       goto LABEL_42;
     }
   }
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

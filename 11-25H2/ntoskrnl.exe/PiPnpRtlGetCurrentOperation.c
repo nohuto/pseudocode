@@ -30,7 +30,7 @@ __int64 __fastcall PiPnpRtlGetCurrentOperation(__int64 **a1)
     i = (__int64 *)*i;
   }
   ExReleaseResourceLite(&PiPnpRtlActiveOperationsLock);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( !v3 )
   {
     return 3221226021LL;

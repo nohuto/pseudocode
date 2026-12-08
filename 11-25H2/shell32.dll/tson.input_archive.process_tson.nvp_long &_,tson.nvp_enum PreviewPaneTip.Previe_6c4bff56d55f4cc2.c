@@ -35,7 +35,7 @@ char __fastcall tson::input_archive::process<tson::nvp<long &>,tson::nvp<enum Pr
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v13) = 18;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v13, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v13);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v15, 4uLL);
     v12 = v15;
   }

@@ -18,12 +18,12 @@ void __fastcall StorpTelemetrySendUnitSmartAttributes(__int64 a1)
   _DWORD *v4; // r14
   NTSTATUS v5; // eax
   char *v6; // rbx
-  __int64 v7; // r8
-  int v8; // eax
-  char *v9; // rdx
-  bool v10; // cf
-  _WORD *v11; // r15
-  unsigned __int16 *v12; // rdx
+  int v7; // eax
+  char *v8; // rdx
+  bool v9; // cf
+  _WORD *v10; // r15
+  unsigned __int16 *v11; // rdx
+  __int64 v12; // r8
   unsigned int v13; // ecx
   unsigned int v14; // ecx
   unsigned int v15; // ecx
@@ -115,23 +115,23 @@ LABEL_14:
           return;
         }
 LABEL_12:
-        v8 = *(_DWORD *)(a1 + 2120);
-        if ( (v8 & 1) == 0 )
+        v7 = *(_DWORD *)(a1 + 2120);
+        if ( (v7 & 1) == 0 )
         {
-          *(_DWORD *)(a1 + 2120) = v8 | 2;
+          *(_DWORD *)(a1 + 2120) = v7 | 2;
         }
         goto LABEL_14;
       }
-      v9 = (char *)v4 + (unsigned int)*v4;
-      v10 = *(_DWORD *)v6 < 0x200u;
-      v33[0] = v9;
-      v11 = v9 + 16;
-      v33[1] = v9 + 16;
-      if ( v10 )
+      v8 = (char *)v4 + (unsigned int)*v4;
+      v9 = *(_DWORD *)v6 < 0x200u;
+      v33[0] = v8;
+      v10 = v8 + 16;
+      v33[1] = v8 + 16;
+      if ( v9 )
       {
         goto LABEL_12;
       }
-      if ( v9 == (char *)-16LL )
+      if ( v8 == (char *)-16LL )
       {
 LABEL_54:
         if ( g_StorpTraceLoggingCriticalEventEnabledSetByRegistry == 1 && !g_StorpTraceLoggingCriticalEventEnabled
@@ -153,12 +153,12 @@ LABEL_54:
         }
         if ( g_StorpTraceLoggingCriticalEventEnabled )
         {
-          StorpTelemetryLogUnitSmartAttributesCriticalData(a1, (__int64)v33, v7);
+          StorpTelemetryLogUnitSmartAttributesCriticalData(a1, (__int64)v33);
         }
         else
         {
 LABEL_65:
-          StorpTelemetryLogUnitSmartAttributesMeasures(a1, (__int64)v33, v7);
+          StorpTelemetryLogUnitSmartAttributesMeasures(a1, (__int64)v33);
         }
         v28 = *(_QWORD *)(a1 + 160);
         if ( v28 )
@@ -196,48 +196,48 @@ LABEL_65:
             (const char *)(a1 + 242),
             v30,
             v31,
-            *v11,
+            *v10,
             (*(_DWORD *)(a1 + 2120) & 0x20) != 0,
             v32,
-            (__int64)v11);
+            (__int64)v10);
         }
         goto LABEL_14;
       }
-      v12 = (unsigned __int16 *)(v9 + 27);
-      v7 = 30LL;
+      v11 = (unsigned __int16 *)(v8 + 27);
+      v12 = 30LL;
       while ( 1 )
       {
-        v13 = *((unsigned __int8 *)v12 - 9);
+        v13 = *((unsigned __int8 *)v11 - 9);
         if ( v13 > 0xC1 )
         {
           v21 = v13 - 194;
           if ( !v21 )
           {
-            v37 = *((_BYTE *)v12 - 4);
+            v37 = *((_BYTE *)v11 - 4);
             goto LABEL_53;
           }
           v22 = v21 - 2;
           if ( !v22 )
           {
-            v44 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12 - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+            v44 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11 - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
             goto LABEL_53;
           }
           v23 = v22 - 1;
           if ( !v23 )
           {
-            v45 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12 - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+            v45 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11 - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
             goto LABEL_53;
           }
           v24 = v23 - 1;
           if ( !v24 )
           {
-            v46 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12 - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+            v46 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11 - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
             goto LABEL_53;
           }
           v25 = v24 - 3;
           if ( !v25 )
           {
-            v47 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12 - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+            v47 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11 - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
             goto LABEL_53;
           }
           v26 = v25 - 24;
@@ -248,12 +248,12 @@ LABEL_65:
             {
               if ( v27 == 3 )
               {
-                v49 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12 - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+                v49 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11 - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
               }
             }
             else
             {
-              v48 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12 - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+              v48 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11 - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
             }
             goto LABEL_53;
           }
@@ -283,52 +283,52 @@ LABEL_65:
                       {
                         if ( v20 == 1 )
                         {
-                          v43 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12 - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+                          v43 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11 - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
                         }
                       }
                       else
                       {
-                        v42 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12
-                                                                                                  - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+                        v42 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11
+                                                                                                  - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
                       }
                     }
                     else
                     {
-                      v41 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12
-                                                                                                - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+                      v41 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11
+                                                                                                - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
                     }
                   }
                   else
                   {
-                    v40 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12
-                                                                                              - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+                    v40 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11
+                                                                                              - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
                   }
                 }
                 else
                 {
-                  v39 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12 - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+                  v39 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11 - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
                 }
               }
               else
               {
-                v35 = *((_DWORD *)v12 - 1);
+                v35 = *((_DWORD *)v11 - 1);
               }
             }
             else
             {
-              v38 = *((unsigned __int8 *)v12 - 4) | ((*((unsigned __int8 *)v12 - 3) | ((*((unsigned __int8 *)v12 - 2) | ((*((unsigned __int8 *)v12 - 1) | ((unsigned __int64)*v12 << 8)) << 8)) << 8)) << 8);
+              v38 = *((unsigned __int8 *)v11 - 4) | ((*((unsigned __int8 *)v11 - 3) | ((*((unsigned __int8 *)v11 - 2) | ((*((unsigned __int8 *)v11 - 1) | ((unsigned __int64)*v11 << 8)) << 8)) << 8)) << 8);
             }
           }
           else
           {
-            v34 = *(v12 - 2);
+            v34 = *(v11 - 2);
           }
           goto LABEL_53;
         }
-        v36 = *(v12 - 2);
+        v36 = *(v11 - 2);
 LABEL_53:
-        v12 += 6;
-        if ( !--v7 )
+        v11 += 6;
+        if ( !--v12 )
         {
           goto LABEL_54;
         }

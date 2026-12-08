@@ -16,7 +16,6 @@ unsigned int __fastcall Amd64DisableMonitoring(int a1, unsigned int *a2)
   signed __int64 v7; // rcx
   bool v8; // cc
   signed __int64 v9; // rcx
-  __int64 v10; // rdx
 
   result = KeGetPcr()->Prcb.Number;
   if ( HalpProfileInterface == &DefaultProfileInterface )
@@ -54,7 +53,7 @@ unsigned int __fastcall Amd64DisableMonitoring(int a1, unsigned int *a2)
     }
 LABEL_15:
     Amd64ConfigureCounter(v6, 0, 0LL, 0LL, 0);
-    Amd64FreeCounter(v6, v10);
+    Amd64FreeCounter(v6);
     return _InterlockedExchangeAdd((volatile signed __int32 *)&KeGetCurrentPrcb()->HalReserved[2], 0xFFFFFFFE);
   }
   result = Amd64NumberCounters;

@@ -17,7 +17,6 @@ __int64 __fastcall EQoSPolicyFindUrlMatch(__int64 a1, __int64 *a2)
   __int64 v6; // r8
   _QWORD *v7; // rax
   __int64 v8; // rax
-  __int64 v9; // rdx
   KIRQL NewIrql; // [rsp+30h] [rbp+8h] BYREF
 
   *a2 = 0LL;
@@ -41,7 +40,7 @@ __int64 __fastcall EQoSPolicyFindUrlMatch(__int64 a1, __int64 *a2)
     if ( ((v8 + 1) & 0xFFFFFFFFFFFFFFFEuLL) == 0 )
     {
       *a2 = 0LL;
-      EQoSDereferenceQoSProfile(UrlMatchInTable, v9);
+      EQoSDereferenceQoSProfile(UrlMatchInTable);
       UrlMatchInTable = 0LL;
     }
   }

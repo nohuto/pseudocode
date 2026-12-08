@@ -25,51 +25,45 @@
 
 __int64 HvlStartBootLogicalProcessors()
 {
-  unsigned int v0; // r12d
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
   unsigned int MaximumProcessorCount; // eax
-  __int64 v7; // rbx
-  unsigned int v8; // esi
-  unsigned int v9; // r15d
-  unsigned __int64 v10; // rdi
+  __int64 v2; // rbx
+  unsigned int v3; // esi
+  unsigned int v4; // r15d
+  unsigned __int64 v5; // rdi
   void *IndependentPages; // rax
-  unsigned __int64 v12; // r14
+  unsigned __int64 v7; // r14
   signed int ApicIdAndNumaNode; // edi
-  size_t v14; // rdi
-  unsigned __int16 *v15; // rax
-  unsigned __int16 *v16; // rsi
+  size_t v9; // rdi
+  unsigned __int16 *v10; // rax
+  unsigned __int16 *v11; // rsi
   struct _KPRCB *CurrentPrcb; // r13
-  unsigned int v18; // edx
-  __int64 v19; // rcx
-  unsigned int v20; // esi
-  unsigned __int16 *v21; // rdi
-  unsigned __int64 v22; // r8
-  __int64 v23; // r10
+  unsigned int v13; // edx
+  __int64 v14; // rcx
+  unsigned int v15; // esi
+  unsigned __int16 *v16; // rdi
+  unsigned __int64 v17; // r8
+  __int64 v18; // r10
   _DWORD *LpcbByApicId; // rax
-  char v25; // r11
+  char v20; // r11
   unsigned int i; // ebx
-  _DWORD *v27; // rax
-  __int64 v28; // rdx
-  __int16 v29; // bx
-  __int128 v30; // [rsp+30h] [rbp-39h] BYREF
-  __int64 v31; // [rsp+40h] [rbp-29h]
-  __int64 v32; // [rsp+48h] [rbp-21h]
-  __int128 v33; // [rsp+50h] [rbp-19h]
-  __int128 v34; // [rsp+60h] [rbp-9h]
-  __int128 v35; // [rsp+70h] [rbp+7h]
-  __int64 v36; // [rsp+80h] [rbp+17h]
-  __int64 v37; // [rsp+88h] [rbp+1Fh]
-  int v38; // [rsp+D8h] [rbp+6Fh]
+  _DWORD *v22; // rax
+  __int64 v23; // rdx
+  __int16 v24; // bx
+  __int128 v25; // [rsp+30h] [rbp-39h] BYREF
+  __int64 v26; // [rsp+40h] [rbp-29h]
+  __int64 v27; // [rsp+48h] [rbp-21h]
+  __int128 v28; // [rsp+50h] [rbp-19h]
+  __int128 v29; // [rsp+60h] [rbp-9h]
+  __int128 v30; // [rsp+70h] [rbp+7h]
+  __int64 v31; // [rsp+80h] [rbp+17h]
+  __int64 v32; // [rsp+88h] [rbp+1Fh]
+  int v33; // [rsp+D8h] [rbp+6Fh]
 
-  v0 = KiMaximumGroupSize;
-  v36 = 0LL;
-  LOWORD(v37) = 0;
-  v33 = 0LL;
-  v34 = 0LL;
-  v35 = 0LL;
+  v31 = 0LL;
+  LOWORD(v32) = 0;
+  v28 = 0LL;
+  v29 = 0LL;
+  v30 = 0LL;
   if ( (HvlpFlags & 2) == 0 )
   {
     return 0LL;
@@ -79,95 +73,95 @@ __int64 HvlStartBootLogicalProcessors()
   HvlpQueryProximityId = 0LL;
   HvlpQueryProximityNode = 0LL;
   HvlpQueryNodeDistance = 0LL;
-  MaximumProcessorCount = HalQueryMaximumProcessorCount(v3, v2, v4, v5);
-  v7 = MaximumProcessorCount;
-  v8 = 104 * MaximumProcessorCount;
-  v9 = 40 * MaximumProcessorCount;
-  v38 = 104 * MaximumProcessorCount;
-  v10 = 40 * MaximumProcessorCount;
-  IndependentPages = (void *)MmAllocateIndependentPages(v10, -1);
-  v12 = (unsigned __int64)IndependentPages;
+  MaximumProcessorCount = HalQueryMaximumProcessorCount();
+  v2 = MaximumProcessorCount;
+  v3 = 104 * MaximumProcessorCount;
+  v4 = 40 * MaximumProcessorCount;
+  v33 = 104 * MaximumProcessorCount;
+  v5 = 40 * MaximumProcessorCount;
+  IndependentPages = (void *)MmAllocateIndependentPages(v5, -1);
+  v7 = (unsigned __int64)IndependentPages;
   if ( IndependentPages )
   {
-    memset_0(IndependentPages, 0, v10);
-    v14 = v8;
-    v15 = (unsigned __int16 *)MmAllocateIndependentPages(v8, -1);
-    HvlpLogicalProcessorRegions = v15;
-    v16 = v15;
-    if ( v15 )
+    memset_0(IndependentPages, 0, v5);
+    v9 = v3;
+    v10 = (unsigned __int16 *)MmAllocateIndependentPages(v3, -1);
+    HvlpLogicalProcessorRegions = v10;
+    v11 = v10;
+    if ( v10 )
     {
-      memset_0(v15, 0, v14);
+      memset_0(v10, 0, v9);
       CurrentPrcb = KeGetCurrentPrcb();
-      *(_OWORD *)v16 = xmmword_140E3EDE0;
-      HvlpLogicalProcessorRegionsCount = v7;
-      *((_OWORD *)v16 + 1) = xmmword_140E3EDF0;
-      *((_OWORD *)v16 + 2) = xmmword_140E3EE00;
-      *((_OWORD *)v16 + 3) = xmmword_140E3EE10;
-      *((_OWORD *)v16 + 4) = xmmword_140E3EE20;
-      *((_OWORD *)v16 + 5) = xmmword_140E3EE30;
-      *((_QWORD *)v16 + 12) = qword_140E3EE40;
-      *((_DWORD *)v16 + 1) = 0;
-      ApicIdAndNumaNode = HvlpQueryApicIdAndNumaNode(0LL, (_DWORD *)v16 + 2, v16 + 1);
+      *(_OWORD *)v11 = xmmword_140E3EDE0;
+      HvlpLogicalProcessorRegionsCount = v2;
+      *((_OWORD *)v11 + 1) = xmmword_140E3EDF0;
+      *((_OWORD *)v11 + 2) = xmmword_140E3EE00;
+      *((_OWORD *)v11 + 3) = xmmword_140E3EE10;
+      *((_OWORD *)v11 + 4) = xmmword_140E3EE20;
+      *((_OWORD *)v11 + 5) = xmmword_140E3EE30;
+      *((_QWORD *)v11 + 12) = qword_140E3EE40;
+      *((_DWORD *)v11 + 1) = 0;
+      ApicIdAndNumaNode = HvlpQueryApicIdAndNumaNode(0LL, (_DWORD *)v11 + 2, v11 + 1);
       if ( ApicIdAndNumaNode >= 0 )
       {
-        v18 = *((_DWORD *)v16 + 2);
-        v19 = *(unsigned __int16 *)(KeNodeBlock[v16[1]] + 2);
-        v16[48] = v19;
-        *((_QWORD *)v16 + 3) = CurrentPrcb->StatisticsPage;
-        *((_DWORD *)v16 + 5) = CurrentPrcb->Number;
+        v13 = *((_DWORD *)v11 + 2);
+        v14 = *(unsigned __int16 *)(KeNodeBlock[v11[1]] + 2);
+        v11[48] = v14;
+        *((_QWORD *)v11 + 3) = CurrentPrcb->StatisticsPage;
+        *((_DWORD *)v11 + 5) = CurrentPrcb->Number;
         HvlpCpuVendor = CurrentPrcb->CpuVendor;
-        HvlpDiscoverTopologyLocal(v19, v18, (unsigned int *)v16 + 3, (_DWORD *)v16 + 4);
+        HvlpDiscoverTopologyLocal(v14, v13, (unsigned int *)v11 + 3, (_DWORD *)v11 + 4);
         LODWORD(HvlpLogicalProcessorCount) = 1;
-        *(_BYTE *)v16 = 1;
-        ApicIdAndNumaNode = HvlpSelectLpSet(v7, v12);
+        *(_BYTE *)v11 = 1;
+        ApicIdAndNumaNode = HvlpSelectLpSet(v2, v7);
         if ( ApicIdAndNumaNode >= 0 )
         {
-          v20 = 1;
-          if ( (unsigned int)v7 > 1 )
+          v15 = 1;
+          if ( (unsigned int)v2 > 1 )
           {
-            v21 = (unsigned __int16 *)(v12 + 48);
+            v16 = (unsigned __int16 *)(v7 + 48);
             do
             {
-              if ( *((_BYTE *)v21 - 7) )
+              if ( *((_BYTE *)v16 - 7) )
               {
-                if ( (int)HvlpEnableNextLogicalProcessor(*((_DWORD *)v21 - 1), *v21) < 0 )
+                if ( (int)HvlpEnableNextLogicalProcessor(*((_DWORD *)v16 - 1), *v16) < 0 )
                 {
                   break;
                 }
                 LODWORD(HvlpLogicalProcessorCount) = HvlpLogicalProcessorCount + 1;
-                *((_BYTE *)v21 - 6) = 1;
+                *((_BYTE *)v16 - 6) = 1;
               }
-              ++v20;
-              v21 += 20;
+              ++v15;
+              v16 += 20;
             }
-            while ( v20 < (unsigned int)v7 );
+            while ( v15 < (unsigned int)v2 );
           }
-          ApicIdAndNumaNode = HvlpSelectVpSet(v7, v12, v0);
+          ApicIdAndNumaNode = HvlpSelectVpSet(v2, v7);
           if ( ApicIdAndNumaNode >= 0 )
           {
-            if ( (_DWORD)v7 )
+            if ( (_DWORD)v2 )
             {
-              v22 = v12 + 1;
-              v23 = v7;
+              v17 = v7 + 1;
+              v18 = v2;
               do
               {
-                if ( *(_BYTE *)v22 || *(_BYTE *)(v22 + 2) )
+                if ( *(_BYTE *)v17 || *(_BYTE *)(v17 + 2) )
                 {
-                  LpcbByApicId = HvlpGetLpcbByApicId(*(_DWORD *)(v22 + 3));
-                  if ( v25 )
+                  LpcbByApicId = HvlpGetLpcbByApicId(*(_DWORD *)(v17 + 3));
+                  if ( v20 )
                   {
                     *((_BYTE *)LpcbByApicId + 1) = 1;
                   }
-                  if ( *(_BYTE *)(v22 + 2) )
+                  if ( *(_BYTE *)(v17 + 2) )
                   {
                     ++HvlpActiveProcessorCount;
                     *((_BYTE *)LpcbByApicId + 98) = 1;
                   }
                 }
-                v22 += 40LL;
-                --v23;
+                v17 += 40LL;
+                --v18;
               }
-              while ( v23 );
+              while ( v18 );
             }
             if ( (HvlpRootFlags & 0x800) == 0 )
             {
@@ -189,17 +183,17 @@ __int64 HvlStartBootLogicalProcessors()
                 }
               }
             }
-            v31 = 0LL;
-            LODWORD(v32) = 0;
-            v30 = 0LL;
-            v27 = HvlpAcquireHypercallPage((__int64)&v30, 1, 0LL, 8LL);
-            v28 = v32;
-            v27[1] = HvlpActiveProcessorCount;
-            *v27 = 5;
-            v29 = HvcallInitiateHypercall(135LL, v28, 0LL);
-            HvlpReleaseHypercallPage((unsigned int *)&v30);
-            ApicIdAndNumaNode = v29 != 0 ? 0xC0000001 : 0;
-            if ( !v29 )
+            v26 = 0LL;
+            LODWORD(v27) = 0;
+            v25 = 0LL;
+            v22 = HvlpAcquireHypercallPage((__int64)&v25, 1, 0LL, 8LL);
+            v23 = v27;
+            v22[1] = HvlpActiveProcessorCount;
+            *v22 = 5;
+            v24 = HvcallInitiateHypercall(135LL, v23, 0LL);
+            HvlpReleaseHypercallPage((unsigned int *)&v25);
+            ApicIdAndNumaNode = v24 != 0 ? 0xC0000001 : 0;
+            if ( !v24 )
             {
 LABEL_32:
               ApicIdAndNumaNode = 0;
@@ -218,12 +212,12 @@ LABEL_32:
       ApicIdAndNumaNode = -1073741670;
     }
 LABEL_35:
-    MmFreeIndependentPages(v12, v9);
+    MmFreeIndependentPages(v7, v4);
     if ( ApicIdAndNumaNode >= 0 )
     {
       return (unsigned int)ApicIdAndNumaNode;
     }
-    v8 = v38;
+    v3 = v33;
   }
   else
   {
@@ -231,7 +225,7 @@ LABEL_35:
   }
   if ( HvlpLogicalProcessorRegions )
   {
-    MmFreeIndependentPages((unsigned __int64)HvlpLogicalProcessorRegions, v8);
+    MmFreeIndependentPages((unsigned __int64)HvlpLogicalProcessorRegions, v3);
     HvlpLogicalProcessorRegions = 0LL;
     HvlpLogicalProcessorRegionsCount = 0;
   }

@@ -33,7 +33,7 @@ __int64 __fastcall xxxClientMonitorEnumProc(__int64 a1, __int64 a2, __int128 *a3
   v16 = *a3;
   v17 = a4;
   v18 = a5;
-  v5 = GET_USERCRIT_DISPOSITION(a1, a2);
+  v5 = GET_USERCRIT_DISPOSITION();
   v6 = 1;
   if ( v5 )
   {

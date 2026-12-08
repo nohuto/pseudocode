@@ -27,18 +27,17 @@ __int64 __fastcall std::getline<unsigned short,std::char_traits<unsigned short>,
   __int64 v10; // r8
   __int64 v11; // rax
   __int64 v12; // rax
-  unsigned __int16 v13; // r12
-  bool i; // al
-  unsigned int v16; // [rsp+20h] [rbp-48h]
-  __int64 v18; // [rsp+28h] [rbp-40h] BYREF
-  char v22; // [rsp+88h] [rbp+20h]
+  unsigned __int16 i; // r12
+  unsigned int v15; // [rsp+20h] [rbp-48h]
+  __int64 v17; // [rsp+28h] [rbp-40h] BYREF
+  char v21; // [rsp+88h] [rbp+20h]
 
   v5 = a1;
   v6 = 0;
-  v16 = 0;
+  v15 = 0;
   v7 = 0;
-  v22 = 0;
-  v18 = a1;
+  v21 = 0;
+  v17 = a1;
   v8 = std::basic_ios<unsigned short>::rdbuf(a1 + *(int *)(*(_QWORD *)a1 + 4LL));
   if ( v8 )
   {
@@ -54,20 +53,17 @@ __int64 __fastcall std::getline<unsigned short,std::char_traits<unsigned short>,
     *(_QWORD *)(a2 + 16) = 0LL;
     *(_WORD *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2) = 0;
     v9 = std::basic_ios<unsigned short>::rdbuf(v5 + *(int *)(*(_QWORD *)v5 + 4LL));
-    v13 = std::basic_streambuf<unsigned short>::sgetc(v9);
-    for ( i = std::_WChar_traits<unsigned short>::eq_int_type(0xFFFF, v13);
-          ;
-          i = std::_WChar_traits<unsigned short>::eq_int_type(0xFFFF, v13) )
+    for ( i = std::basic_streambuf<unsigned short>::sgetc(v9); ; i = std::basic_streambuf<unsigned short>::snextc(v12) )
     {
-      if ( i )
+      if ( std::_WChar_traits<unsigned short>::eq_int_type(0xFFFF, i) )
       {
         v6 = 1;
         goto LABEL_11;
       }
-      if ( std::_WChar_traits<unsigned short>::eq_int_type(v13, a3) )
+      if ( std::_WChar_traits<unsigned short>::eq_int_type(i, a3) )
       {
         v7 = 1;
-        v22 = 1;
+        v21 = 1;
         v11 = std::basic_ios<unsigned short>::rdbuf(v5 + *(int *)(*(_QWORD *)v5 + 4LL));
         std::basic_streambuf<unsigned short>::sbumpc(v11);
         goto LABEL_20;
@@ -76,23 +72,22 @@ __int64 __fastcall std::getline<unsigned short,std::char_traits<unsigned short>,
       {
         break;
       }
-      std::wstring::push_back(a2, v13);
+      std::wstring::push_back(a2, i);
       v7 = 1;
-      v22 = 1;
+      v21 = 1;
       v12 = std::basic_ios<unsigned short>::rdbuf(v5 + *(int *)(*(_QWORD *)v5 + 4LL));
-      v13 = std::basic_streambuf<unsigned short>::snextc(v12);
     }
     v6 = 2;
 LABEL_11:
-    v16 = v6;
+    v15 = v6;
   }
   catch ( ... )
   {
     LOBYTE(v10) = 1;
     std::basic_ios<unsigned short>::setstate(a1 + *(int *)(*(_QWORD *)a1 + 4LL), 4LL, v10);
     v5 = a1;
-    v6 = v16;
-    v7 = v22;
+    v6 = v15;
+    v7 = v21;
   }
 LABEL_20:
   if ( !v7 )
@@ -101,6 +96,6 @@ LABEL_14:
     v6 |= 2u;
   }
   std::basic_ios<unsigned short>::setstate(v5 + *(int *)(*(_QWORD *)v5 + 4LL), v6, 0LL);
-  std::basic_istream<unsigned short>::_Sentry_base::~_Sentry_base((__int64)&v18);
+  std::basic_istream<unsigned short>::_Sentry_base::~_Sentry_base((__int64)&v17);
   return v5;
 }

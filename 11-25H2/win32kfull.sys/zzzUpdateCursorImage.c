@@ -65,46 +65,48 @@ void __fastcall zzzUpdateCursorImage(__int64 a1, __int64 a2)
   CursorApiRouter *v30; // rbx
   __int64 v31; // rdx
   __int64 v32; // rcx
-  unsigned int v33; // r9d
-  __int64 v34; // rdx
-  __int64 v35; // rcx
-  struct tagCURSOR *v36; // rcx
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // rax
-  __int64 v40; // rdx
-  __int64 v41; // rcx
-  __int64 v42; // rax
-  __int64 v43; // rdx
-  __int64 v44; // rcx
+  __int64 v33; // rdx
+  __int64 v34; // rcx
+  unsigned int v35; // r9d
+  __int64 v36; // rdx
+  __int64 v37; // rcx
+  struct tagCURSOR *v38; // rcx
+  __int64 v39; // rdx
+  __int64 v40; // rcx
+  __int64 v41; // rax
+  __int64 v42; // rdx
+  __int64 v43; // rcx
+  __int64 v44; // rax
   __int64 v45; // rdx
   __int64 v46; // rcx
-  __int64 v47; // rcx
-  __int64 v48; // rdx
-  __int64 v49; // rbx
+  __int64 v47; // rdx
+  __int64 v48; // rcx
+  __int64 v49; // rcx
   __int64 v50; // rdx
-  __int64 v51; // rcx
+  __int64 v51; // rbx
   __int64 v52; // rdx
   __int64 v53; // rcx
   __int64 v54; // rdx
   __int64 v55; // rcx
-  int v56; // ebx
-  __int64 v57; // rax
+  __int64 v56; // rdx
+  __int64 v57; // rcx
+  int v58; // ebx
+  __int64 v59; // rax
   int CurrentCursorSize; // eax
-  __int64 v59; // rbx
-  __int64 v60; // rdx
-  __int64 v61; // rcx
-  __int64 v62; // rbx
-  __int64 v63; // rdx
-  __int64 v64; // rcx
-  __int64 v65; // rcx
-  __int64 v66; // rdx
-  unsigned int v67; // ebx
-  __int64 v68; // rax
-  __int64 v69; // rbx
-  __int64 v70; // rdx
-  __int64 v71; // rcx
-  __int64 v72; // [rsp+60h] [rbp+8h]
+  __int64 v61; // rbx
+  __int64 v62; // rdx
+  __int64 v63; // rcx
+  __int64 v64; // rbx
+  __int64 v65; // rdx
+  __int64 v66; // rcx
+  __int64 v67; // rcx
+  __int64 v68; // rdx
+  unsigned int v69; // ebx
+  __int64 v70; // rax
+  __int64 v71; // rbx
+  __int64 v72; // rdx
+  __int64 v73; // rcx
+  __int64 v74; // [rsp+60h] [rbp+8h]
 
   v2 = 0;
   v3 = 0LL;
@@ -124,7 +126,7 @@ void __fastcall zzzUpdateCursorImage(__int64 a1, __int64 a2)
   }
   if ( *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20360) )
   {
-    if ( IsCursorImageSuppressed(v46, v45) )
+    if ( IsCursorImageSuppressed(v48, v47) )
     {
       v4 = 7;
     }
@@ -138,22 +140,22 @@ void __fastcall zzzUpdateCursorImage(__int64 a1, __int64 a2)
       else
       {
         v4 = 3;
-        v47 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20360);
-        v3 = *(_QWORD *)(v47 + 488);
-        if ( *(_DWORD *)(W32GetUserSessionState(v47, v48) + 37432)
+        v49 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20360);
+        v3 = *(_QWORD *)(v49 + 488);
+        if ( *(_DWORD *)(W32GetUserSessionState(v49, v50) + 37432)
           || *(_QWORD *)(W32GetUserSessionState(v6, v5) + 50224) )
         {
-          v49 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20360);
-          if ( *(_QWORD *)(v49 + 488) == *(_QWORD *)(W32GetUserSessionState(v51, v50) + 23064)
-            || (v59 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20360),
-                *(_QWORD *)(v59 + 488) == *(_QWORD *)(W32GetUserSessionState(v61, v60) + 31896))
-            || (v62 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20360),
-                *(_QWORD *)(v62 + 488) == *(_QWORD *)(W32GetUserSessionState(v64, v63) + 29136)) )
+          v51 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20360);
+          if ( *(_QWORD *)(v51 + 488) == *(_QWORD *)(W32GetUserSessionState(v53, v52) + 23064)
+            || (v61 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20360),
+                *(_QWORD *)(v61 + 488) == *(_QWORD *)(W32GetUserSessionState(v63, v62) + 31896))
+            || (v64 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20360),
+                *(_QWORD *)(v64 + 488) == *(_QWORD *)(W32GetUserSessionState(v66, v65) + 29136)) )
           {
             if ( *(_QWORD *)(W32GetUserSessionState(v6, v5) + 50224) )
             {
               v4 = 1;
-              v3 = *(_QWORD *)(W32GetUserSessionState(v53, v52) + 31896);
+              v3 = *(_QWORD *)(W32GetUserSessionState(v55, v54) + 31896);
             }
             else if ( !(unsigned __int8)isChildPartition() )
             {
@@ -165,42 +167,42 @@ void __fastcall zzzUpdateCursorImage(__int64 a1, __int64 a2)
       }
     }
 LABEL_4:
-    v72 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 37512);
+    v74 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 37512);
     if ( v3 != *(_QWORD *)(W32GetUserSessionState(v10, v9) + 37512) )
     {
-      v38 = *(_QWORD *)(W32GetUserSessionState(v12, v11) + 37456);
+      v40 = *(_QWORD *)(W32GetUserSessionState(v12, v11) + 37456);
       if ( v3 && (*(_DWORD *)(v3 + 80) & 8) != 0 && *(_QWORD *)(v3 + 112) )
       {
-        if ( !v38 )
+        if ( !v40 )
         {
           *(_DWORD *)(v3 + 120) = 0;
-          *(_DWORD *)(W32GetUserSessionState(0xFFFFF78000000004uLL, v37) + 37528) = (SharedUserData.TickCountQuad
+          *(_DWORD *)(W32GetUserSessionState(0xFFFFF78000000004uLL, v39) + 37528) = (SharedUserData.TickCountQuad
                                                                                    * SharedUserData.TickCountMultiplier) >> 24;
-          v65 = (unsigned int)(100 * **(_DWORD **)(v3 + 112));
-          LODWORD(v66) = (2863311531u * (unsigned __int64)(unsigned int)v65) >> 32;
-          v67 = (unsigned int)v65 / 6;
-          v68 = W32GetUserSessionState(v65, v66);
-          v69 = SetRITTimer(*(_QWORD *)(v68 + 37456), v67, (__int64)zzzAnimateCursor, 1);
-          *(_QWORD *)(W32GetUserSessionState(v71, v70) + 37456) = v69;
+          v67 = (unsigned int)(100 * **(_DWORD **)(v3 + 112));
+          LODWORD(v68) = (2863311531u * (unsigned __int64)(unsigned int)v67) >> 32;
+          v69 = (unsigned int)v67 / 6;
+          v70 = W32GetUserSessionState(v67, v68);
+          v71 = SetRITTimer(*(_QWORD *)(v70 + 37456), v69, (__int64)zzzAnimateCursor, 1);
+          *(_QWORD *)(W32GetUserSessionState(v73, v72) + 37456) = v71;
         }
       }
-      else if ( v38 )
+      else if ( v40 )
       {
-        v39 = W32GetUserSessionState(v38, v37);
-        FindTimer(0LL, *(_QWORD *)(v39 + 37456), 4u, 1, 0LL);
-        *(_QWORD *)(W32GetUserSessionState(v41, v40) + 37456) = 0LL;
+        v41 = W32GetUserSessionState(v40, v39);
+        FindTimer(0LL, *(_QWORD *)(v41 + 37456), 4u, 1, 0LL);
+        *(_QWORD *)(W32GetUserSessionState(v43, v42) + 37456) = 0LL;
       }
-      v42 = W32GetUserSessionState(v38, v37);
-      EtwTraceWaitCursor(v3, *(_QWORD *)(v42 + 37512));
-      *(_QWORD *)(W32GetUserSessionState(v44, v43) + 37512) = v3;
+      v44 = W32GetUserSessionState(v40, v39);
+      EtwTraceWaitCursor(v3, *(_QWORD *)(v44 + 37512));
+      *(_QWORD *)(W32GetUserSessionState(v46, v45) + 37512) = v3;
     }
     v13 = FixupCursorForMonitor((struct tagCURSOR *)v3);
     CurrentCursorFrame = GetCurrentCursorFrame(v13);
     if ( *(struct tagCURSOR **)(W32GetUserSessionState(v16, v15) + 37520) == CurrentCursorFrame )
     {
-      v36 = *(struct tagCURSOR **)(W32GetUserSessionState(v18, v17) + 37520);
+      v38 = *(struct tagCURSOR **)(W32GetUserSessionState(v18, v17) + 37520);
 LABEL_18:
-      zzzSendCursorChangeWinEvent(v36, CurrentCursorFrame);
+      zzzSendCursorChangeWinEvent(v38, CurrentCursorFrame);
       return;
     }
     v19 = *(_QWORD *)(W32GetUserSessionState(v18, v17) + 37520);
@@ -219,47 +221,47 @@ LABEL_18:
         v29 = v26;
       }
       v30 = *(CursorApiRouter **)(W32GetUserSessionState(v28, v27) + 37496);
-      if ( IsRemoteConnection() )
+      if ( IsRemoteConnection(v32, v31) )
       {
-        v33 = 0;
+        v35 = 0;
       }
       else
       {
-        v33 = *(_DWORD *)(W32GetUserSessionState(v32, v31) + 17320);
+        v35 = *(_DWORD *)(W32GetUserSessionState(v34, v33) + 17320);
       }
-      CursorApiRouter::SetPointerShape(v30, (struct tagCURSOR *)((char *)CurrentCursorFrame + 80), v29, v33, 0x32u);
-      if ( v72 == v3 )
+      CursorApiRouter::SetPointerShape(v30, (struct tagCURSOR *)((char *)CurrentCursorFrame + 80), v29, v35, 0x32u);
+      if ( v74 == v3 )
       {
         if ( *((_DWORD *)CurrentCursorFrame + 19) == *(_DWORD *)(v19 + 76) )
         {
 LABEL_15:
           LOBYTE(v2) = v19 != 0;
-          if ( (*(_QWORD *)(W32GetUserSessionState(v35, v34) + 37520) != 0LL) != v2 )
+          if ( (*(_QWORD *)(W32GetUserSessionState(v37, v36) + 37520) != 0LL) != v2 )
           {
             SendVisibilityChanged();
           }
-          v36 = (struct tagCURSOR *)v19;
+          v38 = (struct tagCURSOR *)v19;
           goto LABEL_18;
         }
         v4 = 5;
       }
-      if ( IsRemoteConnection() )
+      if ( IsRemoteConnection(v37, v36) )
       {
-        v56 = 0;
+        v58 = 0;
       }
       else
       {
-        v56 = *(_DWORD *)(W32GetUserSessionState(v55, v54) + 17320);
+        v58 = *(_DWORD *)(W32GetUserSessionState(v57, v56) + 17320);
       }
-      v57 = W32GetUserSessionState(v55, v54);
-      CurrentCursorSize = CCursorSizes::GetCurrentCursorSize(*(CCursorSizes **)(v57 + 37536));
+      v59 = W32GetUserSessionState(v57, v56);
+      CurrentCursorSize = CCursorSizes::GetCurrentCursorSize(*(CCursorSizes **)(v59 + 37536));
       InputTraceLogging::Cursor::SetCursorImage(
         (__int64)CurrentCursorFrame,
         (struct tagCURSOR *)v3,
         CurrentCursorSize,
         v4,
         v29,
-        v56);
+        v58);
       goto LABEL_15;
     }
     SetPointerInternal(0LL, v4);

@@ -39,7 +39,7 @@ __int64 __fastcall PsCreatePartition(
   }
   else if ( SeSinglePrivilegeCheck(SeLockMemoryPrivilege, PreviousMode) )
   {
-    if ( !a1 || (v11 = PsReferencePartitionByHandle(a1, 2u, PreviousMode, 'pCsP', &v16), v11 >= 0) )
+    if ( !a1 || (v11 = PsReferencePartitionByHandle(a1, 2, PreviousMode, 'pCsP', &v16), v11 >= 0) )
     {
       p_Handle = &Handle;
       if ( (a6 & 1) != 0 )

@@ -58,8 +58,7 @@ LABEL_12:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,IPropertyStore,IAudioSessionStore>::CanCastTo(
                   (__int64)(v5 + 1),
-                  v8,
-                  (__int64)a1);
+                  v8);
     if ( CanCastTo >= 0 )
     {
       (*((void (__fastcall **)(void **))**a1 + 1))(*a1);

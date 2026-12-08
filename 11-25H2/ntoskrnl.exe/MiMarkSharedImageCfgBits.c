@@ -68,7 +68,7 @@ __int64 __fastcall MiMarkSharedImageCfgBits(__int64 a1, __int64 a2, __int64 a3)
   v13 = 2 * (((((*(unsigned int *)(v3 + 28) | v9) << 12) | 0xFFF) - v12 + 1) >> 4);
   v14 = *v7 + ((2 * (v12 >> 4)) >> 3);
   v15 = v13 >> 3;
-  v16 = KeAbPreAcquire(v8 + 40, 0LL, 0LL);
+  v16 = KeAbPreAcquire(v8 + 40, 0LL);
   v17 = v16;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 40), 0LL) )
   {

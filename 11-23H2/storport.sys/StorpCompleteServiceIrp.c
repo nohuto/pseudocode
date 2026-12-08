@@ -7,17 +7,17 @@
  *     RaidpPortGetAdapter
  */
 
-__int64 __fastcall StorpCompleteServiceIrp(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall StorpCompleteServiceIrp(__int64 a1, __int64 a2)
 {
-  unsigned int v3; // ebx
+  unsigned int v2; // ebx
   PEX_RUNDOWN_REF_CACHE_AWARE *Adapter; // rdi
-  PIRP v5; // r9
+  PIRP v4; // r9
 
-  v3 = 0;
+  v2 = 0;
   if ( a2 )
   {
-    Adapter = (PEX_RUNDOWN_REF_CACHE_AWARE *)RaidpPortGetAdapter(a1, a2, a3, a2);
-    RaidCompleteRequestEx(v5, 0, v5->IoStatus.Status);
+    Adapter = (PEX_RUNDOWN_REF_CACHE_AWARE *)RaidpPortGetAdapter(a1);
+    RaidCompleteRequestEx(v4, 0, v4->IoStatus.Status);
     if ( Adapter )
     {
       ExReleaseRundownProtectionCacheAware(Adapter[37]);
@@ -27,5 +27,5 @@ __int64 __fastcall StorpCompleteServiceIrp(__int64 a1, __int64 a2, __int64 a3)
   {
     return (unsigned int)-1056964602;
   }
-  return v3;
+  return v2;
 }

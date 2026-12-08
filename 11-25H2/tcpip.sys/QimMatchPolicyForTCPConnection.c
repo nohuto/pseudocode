@@ -28,36 +28,34 @@ void __fastcall QimMatchPolicyForTCPConnection(
   __int64 v15; // rcx
   __int64 v16; // rdi
   __int64 v17; // rbx
-  __int64 v18; // rdx
-  __int64 v19; // rdx
-  __int128 v20; // [rsp+20h] [rbp-71h] BYREF
-  __int128 v21; // [rsp+30h] [rbp-61h]
-  __int16 v22; // [rsp+40h] [rbp-51h] BYREF
-  int v23; // [rsp+42h] [rbp-4Fh]
-  __int16 v24; // [rsp+46h] [rbp-4Bh]
-  __int64 v25; // [rsp+48h] [rbp-49h]
-  int v26; // [rsp+50h] [rbp-41h]
-  __int16 v27; // [rsp+54h] [rbp-3Dh]
-  __int16 v28; // [rsp+56h] [rbp-3Bh]
-  __int16 v29; // [rsp+58h] [rbp-39h]
-  __int16 v30; // [rsp+5Ah] [rbp-37h]
-  int v31; // [rsp+5Ch] [rbp-35h]
-  __int64 v32; // [rsp+60h] [rbp-31h]
-  __int64 v33; // [rsp+68h] [rbp-29h]
-  __int64 v34; // [rsp+70h] [rbp-21h]
-  __int64 v35; // [rsp+78h] [rbp-19h]
-  __int64 v36; // [rsp+80h] [rbp-11h]
+  __int128 v18; // [rsp+20h] [rbp-71h] BYREF
+  __int128 v19; // [rsp+30h] [rbp-61h]
+  __int16 v20; // [rsp+40h] [rbp-51h] BYREF
+  int v21; // [rsp+42h] [rbp-4Fh]
+  __int16 v22; // [rsp+46h] [rbp-4Bh]
+  __int64 v23; // [rsp+48h] [rbp-49h]
+  int v24; // [rsp+50h] [rbp-41h]
+  __int16 v25; // [rsp+54h] [rbp-3Dh]
+  __int16 v26; // [rsp+56h] [rbp-3Bh]
+  __int16 v27; // [rsp+58h] [rbp-39h]
+  __int16 v28; // [rsp+5Ah] [rbp-37h]
+  int v29; // [rsp+5Ch] [rbp-35h]
+  __int64 v30; // [rsp+60h] [rbp-31h]
+  __int64 v31; // [rsp+68h] [rbp-29h]
+  __int64 v32; // [rsp+70h] [rbp-21h]
+  __int64 v33; // [rsp+78h] [rbp-19h]
+  __int64 v34; // [rsp+80h] [rbp-11h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+90h] [rbp-1h] BYREF
 
   a7 = 0;
-  v23 = 0;
+  v21 = 0;
   v7 = (KSPIN_LOCK *)(a1 + 632);
   v12 = 0LL;
-  v24 = 0;
+  v22 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v30 = 0;
-  v20 = 0LL;
-  v21 = 0LL;
+  v28 = 0;
+  v18 = 0LL;
+  v19 = 0LL;
   if ( *(_DWORD *)(a1 + 652) != EQoSPolicyEpoch )
   {
     RtlAcquireReadLock((volatile signed __int32 *)&EQoSPolicyTableListLock, &a7);
@@ -83,28 +81,28 @@ void __fastcall QimMatchPolicyForTCPConnection(
       if ( a2 )
       {
         v15 = *(_QWORD *)(a2 + 8);
-        v25 = *(_QWORD *)(v15 + 16);
-        v26 = *(_DWORD *)(v15 + 56);
+        v23 = *(_QWORD *)(v15 + 16);
+        v24 = *(_DWORD *)(v15 + 56);
       }
       else
       {
-        v25 = 0LL;
-        v26 = 0;
+        v23 = 0LL;
+        v24 = 0;
       }
-      v34 = v13;
-      v22 = 127;
-      v28 = a5;
-      v29 = a6;
-      v36 = v12;
-      v27 = a4;
-      v32 = a2;
-      v33 = a3;
-      v31 = 6;
-      v35 = v14;
-      EQoSPolicyFindExactMatch((__int64)&v22, (__int64)&v20);
-      if ( !*((_QWORD *)&v20 + 1) )
+      v32 = v13;
+      v20 = 127;
+      v26 = a5;
+      v27 = a6;
+      v34 = v12;
+      v25 = a4;
+      v30 = a2;
+      v31 = a3;
+      v29 = 6;
+      v33 = v14;
+      EQoSPolicyFindExactMatch((__int64)&v20, (__int64)&v18);
+      if ( !*((_QWORD *)&v18 + 1) )
       {
-        *(_DWORD *)(a1 + 652) = DWORD2(v21);
+        *(_DWORD *)(a1 + 652) = DWORD2(v19);
 LABEL_11:
         KeLowerIrql(a7);
         return;
@@ -114,18 +112,18 @@ LABEL_11:
       {
         ;
       }
-      v16 = *((_QWORD *)&v20 + 1);
-      *(_DWORD *)(a1 + 652) = DWORD2(v21);
-      v17 = v21;
-      if ( QimAttachEQoSProfileToQimContext((__int64)v7, v16, v21) )
+      v16 = *((_QWORD *)&v18 + 1);
+      *(_DWORD *)(a1 + 652) = DWORD2(v19);
+      v17 = v19;
+      if ( QimAttachEQoSProfileToQimContext((__int64)v7, v16, v19) )
       {
         KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
         goto LABEL_11;
       }
       KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
       KeLowerIrql(a7);
-      EQoSDereferenceQoSProfile(v16, v18);
-      EQoSDereferenceQoSFlow(v17, v19);
+      EQoSDereferenceQoSProfile(v16);
+      EQoSDereferenceQoSFlow(v17);
     }
   }
 }

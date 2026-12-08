@@ -7,15 +7,15 @@
  *     CreateScaledFont
  */
 
-__int64 __fastcall EnsureDpiServerInfoForDpi(__int64 a1, unsigned __int16 a2)
+__int64 __fastcall EnsureDpiServerInfoForDpi(__int64 a1, __int64 a2)
 {
   INT v2; // ebx
   __int64 v4; // rdi
   int v5; // ebx
   __int64 result; // rax
 
-  v2 = a2;
-  v4 = *(_QWORD *)(W32GetUserSessionState() + 21040);
+  v2 = (unsigned __int16)a2;
+  v4 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040);
   CreateScaledFont(
     *(Gre::Base **)(v4 + 5208),
     (__int64 *)(a1 + 8),

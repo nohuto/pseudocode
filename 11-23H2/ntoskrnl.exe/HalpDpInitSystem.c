@@ -7,18 +7,18 @@
  *     HalpInterruptModel
  */
 
-__int64 __fastcall HalpDpInitSystem(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 HalpDpInitSystem()
 {
-  int v4; // edx
-  __int64 v5; // r8
+  int v0; // edx
+  __int64 v1; // r8
 
-  if ( (unsigned int)HalpInterruptModel(a1, (unsigned int)a1, a3, a4) == 1 )
+  if ( (unsigned int)HalpInterruptModel() == 1 )
   {
-    if ( v4 == 7 )
+    if ( v0 == 7 )
     {
-      HalpDpInitDiscard(v5);
+      HalpDpInitDiscard(v1);
     }
-    else if ( v4 == 17 )
+    else if ( v0 == 17 )
     {
       off_140C01A88[0] = (__int64 (__fastcall *)())HalpDpReplaceBegin;
       off_140C01A90[0] = HalpDpReplaceTarget;

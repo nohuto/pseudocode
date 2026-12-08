@@ -63,7 +63,7 @@ void __fastcall DragTrayShellHostHandler::ProcessDropEventAsync__ResumeCoro_1(__
              a1 + 32,
              v5);
       *(_QWORD *)(a1 + 224) = v6;
-      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready(v6) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
       {
 LABEL_8:
         winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncAction &>::await_resume(

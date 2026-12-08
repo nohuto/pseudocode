@@ -18,18 +18,16 @@ __int64 __fastcall CAudioDGModule::RunMessageLoop(HANDLE *this, __int64 a2)
   __int64 v5; // rcx
   const struct _tlgProvider_t *v6; // rax
   __int64 v7; // r8
-  __int64 v8; // r8
-  __int64 v9; // r9
+  __int64 v8; // r9
   HANDLE CurrentProcess; // rax
-  __int64 v11; // rcx
-  const struct _tlgProvider_t *v12; // rax
-  __int64 v13; // r8
-  __int64 v14; // r8
-  __int64 v15; // r9
-  HANDLE v16; // rax
+  __int64 v10; // rcx
+  const struct _tlgProvider_t *v11; // rax
+  __int64 v12; // r8
+  __int64 v13; // r9
+  HANDLE v14; // rax
   HANDLE Handles[3]; // [rsp+30h] [rbp-18h] BYREF
-  int v19; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v20; // [rsp+58h] [rbp+10h] BYREF
+  int v17; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v18; // [rsp+58h] [rbp+10h] BYREF
 
   v3 = WPP_GLOBAL_Control;
   if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
@@ -57,17 +55,17 @@ __int64 __fastcall CAudioDGModule::RunMessageLoop(HANDLE *this, __int64 a2)
       v6 = AudioDgTelemetryProvider::Provider(v5);
       if ( *(_DWORD *)v6 > 2u )
       {
-        if ( tlgKeywordOn((__int64)v6, 0x400000000000LL, v7, v6) )
+        if ( tlgKeywordOn((__int64)v6, 0x400000000000LL) )
         {
-          v19 = *((_DWORD *)this + 36);
-          v20 = 0x1000000LL;
+          v17 = *((_DWORD *)this + 36);
+          v18 = 0x1000000LL;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
-            v9,
-            byte_1400AFF3B,
             v8,
-            v9,
-            (__int64)&v20,
-            (__int64)&v19);
+            byte_1400AFF3B,
+            v7,
+            v8,
+            (__int64)&v18,
+            (__int64)&v17);
         }
       }
       CurrentProcess = GetCurrentProcess();
@@ -84,24 +82,24 @@ __int64 __fastcall CAudioDGModule::RunMessageLoop(HANDLE *this, __int64 a2)
   if ( qword_1400C3CD8 || dword_1400C4878 > 0 )
   {
     MicrosoftTelemetryAssertTriggeredArgs((__int64)"AudioDg.exe", qword_1400C3CD8, dword_1400C4878);
-    v12 = AudioDgTelemetryProvider::Provider(v11);
-    if ( *(_DWORD *)v12 > 4u )
+    v11 = AudioDgTelemetryProvider::Provider(v10);
+    if ( *(_DWORD *)v11 > 4u )
     {
-      if ( tlgKeywordOn((__int64)v12, 4LL, v13, v12) )
+      if ( tlgKeywordOn((__int64)v11, 4LL) )
       {
-        v19 = dword_1400C4878;
-        v20 = qword_1400C3CD8;
+        v17 = dword_1400C4878;
+        v18 = qword_1400C3CD8;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
-          v15,
+          v13,
           byte_1400AFF04,
-          v14,
-          v15,
-          (__int64)&v20,
-          (__int64)&v19);
+          v12,
+          v13,
+          (__int64)&v18,
+          (__int64)&v17);
       }
     }
   }
-  v16 = GetCurrentProcess();
-  TerminateProcess(v16, 0);
+  v14 = GetCurrentProcess();
+  TerminateProcess(v14, 0);
   return 0LL;
 }

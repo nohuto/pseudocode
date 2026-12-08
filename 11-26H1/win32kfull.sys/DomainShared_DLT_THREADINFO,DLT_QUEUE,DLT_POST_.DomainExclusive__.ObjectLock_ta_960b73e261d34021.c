@@ -19,30 +19,22 @@ char *__fastcall DomainShared<DLT_THREADINFO,DLT_QUEUE,DLT_POST>::DomainExclusiv
   unsigned int v10; // eax
   __int64 v11; // rdx
   __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
   __int64 UserSessionState; // rax
-  tagObjLock **v16; // r15
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  __int64 v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  __int64 v25; // rcx
-  __int64 v26; // rax
-  __int64 v27; // rdx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  __int64 v30; // rcx
-  __int64 v31; // rax
-  tagObjLock *v32; // rcx
+  tagObjLock **v14; // r15
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // rax
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rax
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  tagObjLock *v24; // rcx
   unsigned int i; // ebx
   unsigned int j; // ebx
-  unsigned int v35; // edi
-  char *v36; // rbx
+  unsigned int v27; // edi
+  char *v28; // rbx
   unsigned int k; // ebx
 
   DLT = DLT_THREADINFO::getDLT();
@@ -54,40 +46,40 @@ char *__fastcall DomainShared<DLT_THREADINFO,DLT_QUEUE,DLT_POST>::DomainExclusiv
   v10 = DLT_POST::getDLT();
   *((_QWORD *)Base + 4) = GetDomainLockRef(v10);
   Base[40] = 0;
-  UserSessionState = W32GetUserSessionState(v12, v11, v13, v14);
+  UserSessionState = W32GetUserSessionState(v12, v11);
   Base[56] = 0;
-  v16 = (tagObjLock **)(Base + 64);
+  v14 = (tagObjLock **)(Base + 64);
   *((_QWORD *)Base + 6) = UserSessionState + 43528;
   *((_OWORD *)Base + 4) = 0LL;
   *((_OWORD *)Base + 5) = 0LL;
   Base[96] = 0;
-  v21 = W32GetUserSessionState(v18, v17, v19, v20);
-  v25 = 0LL;
-  if ( a2 != v21 + 43624 )
+  v17 = W32GetUserSessionState(v16, v15);
+  v19 = 0LL;
+  if ( a2 != v17 + 43624 )
   {
-    v25 = a2;
+    v19 = a2;
   }
-  *((_QWORD *)Base + 10) = v25;
-  v26 = W32GetUserSessionState(v25, v22, v23, v24);
-  v30 = 0LL;
-  if ( a3 != v26 + 43624 )
+  *((_QWORD *)Base + 10) = v19;
+  v20 = W32GetUserSessionState(v19, v18);
+  v22 = 0LL;
+  if ( a3 != v20 + 43624 )
   {
-    v30 = a3;
+    v22 = a3;
   }
-  *((_QWORD *)Base + 9) = v30;
-  v31 = W32GetUserSessionState(v30, v27, v28, v29);
-  v32 = 0LL;
-  if ( a4 != (tagObjLock *)(v31 + 43624) )
+  *((_QWORD *)Base + 9) = v22;
+  v23 = W32GetUserSessionState(v22, v21);
+  v24 = 0LL;
+  if ( a4 != (tagObjLock *)(v23 + 43624) )
   {
-    v32 = a4;
+    v24 = a4;
   }
-  *v16 = v32;
+  *v14 = v24;
   qsort(Base + 64, 3uLL, 8uLL, (int (__cdecl *)(const void *, const void *))vOLOrderCompare);
   for ( i = 1; i < 3; ++i )
   {
-    if ( !(unsigned int)vOLOrderCompare(&v16[i], &v16[i - 1]) )
+    if ( !(unsigned int)vOLOrderCompare(&v14[i], &v14[i - 1]) )
     {
-      ClearCObjLock<tagObjLock *>(&v16[i - 1]);
+      ClearCObjLock<tagObjLock *>(&v14[i - 1]);
     }
   }
   qsort(Base, 3uLL, 0x10uLL, (int (__cdecl *)(const void *, const void *))vDLOrderDispositionCompare);
@@ -102,13 +94,13 @@ char *__fastcall DomainShared<DLT_THREADINFO,DLT_QUEUE,DLT_POST>::DomainExclusiv
   }
   if ( !Base[96] )
   {
-    v35 = 0;
-    v36 = Base;
+    v27 = 0;
+    v28 = Base;
     do
     {
-      if ( *(_QWORD *)v36 )
+      if ( *(_QWORD *)v28 )
       {
-        if ( v36[8] )
+        if ( v28[8] )
         {
           tagDomLock::LockExclusive();
         }
@@ -117,17 +109,17 @@ char *__fastcall DomainShared<DLT_THREADINFO,DLT_QUEUE,DLT_POST>::DomainExclusiv
           tagDomLock::LockShared();
         }
       }
-      ++v35;
-      v36 += 16;
+      ++v27;
+      v28 += 16;
     }
-    while ( v35 < 3 );
+    while ( v27 < 3 );
     for ( k = 0; k < 3; ++k )
     {
-      if ( *v16 )
+      if ( *v14 )
       {
-        tagObjLock::LockExclusive(*v16);
+        tagObjLock::LockExclusive(*v14);
       }
-      ++v16;
+      ++v14;
     }
     Base[96] = 1;
   }

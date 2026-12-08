@@ -27,7 +27,7 @@ void __fastcall MiDereferenceExtendInfo(__int64 a1, __int64 a2)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v5 = KeAbPreAcquire((__int64)&qword_140E2CE90, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&qword_140E2CE90, 0LL);
   v6 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2CE90, 0LL);
   v7 = v5;
   if ( v6 )

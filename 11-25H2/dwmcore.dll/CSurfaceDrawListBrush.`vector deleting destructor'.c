@@ -95,12 +95,12 @@ CSurfaceDrawListBrush *__fastcall CSurfaceDrawListBrush::`vector deleting destru
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
         (__int64 *)&v13,
         *(_QWORD *)(v5 + 16));
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v13, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v13) )
       {
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)v13 + 16));
       }
       CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease(v5);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v13, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v13) )
       {
         LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v13 + 16));
       }

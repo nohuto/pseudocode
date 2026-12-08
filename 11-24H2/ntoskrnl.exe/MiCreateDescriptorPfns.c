@@ -25,7 +25,7 @@ char __fastcall MiCreateDescriptorPfns(__int64 a1, __m128i *a2, __m128i *a3)
   unsigned __int64 v14; // r14
   unsigned int v15; // eax
   __m128i *v16; // r8
-  __int64 *v17; // rcx
+  ULONG_PTR *v17; // rcx
   __int128 v19; // [rsp+40h] [rbp-58h] BYREF
   __int128 v20; // [rsp+50h] [rbp-48h]
   __int128 v21; // [rsp+60h] [rbp-38h]
@@ -119,7 +119,7 @@ LABEL_4:
       }
       if ( v8 == 29 || v8 == 36 )
       {
-        v17 = *(__int64 **)(i + 8);
+        v17 = *(ULONG_PTR **)(i + 8);
         if ( !v17 )
         {
           goto LABEL_29;

@@ -81,7 +81,7 @@ __int64 __fastcall FindFirstIndexEntry(__int64 a1, __int64 a2, __int64 a3, __int
   unsigned int *v37; // rbx
   unsigned int *v38; // r15
   __int64 v39; // r8
-  __int64 (__fastcall *v40)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v40)(__int64, __int64); // rax
   int v41; // eax
   unsigned __int64 v42; // rax
   int v43; // [rsp+20h] [rbp-59h]
@@ -159,14 +159,14 @@ __int64 __fastcall FindFirstIndexEntry(__int64 a1, __int64 a2, __int64 a3, __int
           LODWORD(v47) = *(unsigned __int16 *)(v29 + 10);
           v46 = v14 + 16;
           LODWORD(v45) = *(unsigned __int16 *)(v14 + 10);
-          v40 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(a2 + 680);
+          v40 = *(__int64 (__fastcall **)(__int64, __int64))(a2 + 680);
           if ( v40 == NtOfsCollateUlong )
           {
-            v41 = NtOfsCollateUlong((__int64)&v47, (__int64)&v45, v39);
+            v41 = NtOfsCollateUlong((__int64)&v47, (__int64)&v45);
           }
           else
           {
-            v41 = v40((__int64)&v47, (__int64)&v45, v39);
+            v41 = ((__int64 (__fastcall *)(__int64 *, __int64 *, __int64))v40)(&v47, &v45, v39);
           }
           if ( v41 == -1 )
           {

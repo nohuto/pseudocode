@@ -41,7 +41,7 @@ NTSTATUS NtAcquireProcessActivityReference(
   {
     result = ObpReferenceObjectByHandleWithTag(
                (ULONG_PTR)ParentProcessHandle,
-               0x1000u,
+               4096,
                (__int64)PsProcessType,
                PreviousMode,
                'cAsP',

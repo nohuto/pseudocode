@@ -30,7 +30,7 @@ __int64 HalpNmiReboot()
     HalpInterruptNmiRebootInProgress = 1;
     memset_0(&v3.8, 0, sizeof(v3.8));
     RtlpCopyAffinityEx(&v3, v3.Size, &KeActiveProcessors);
-    KeRemoveProcessorAffinityEx(&v3.Count, CurrentPrcb->Number, (unsigned int)KeNumberProcessors_0);
+    KeRemoveProcessorAffinityEx(&v3.Count, CurrentPrcb->Number);
     HalSendNMI(&v3);
     KeStallExecutionProcessor(0x1F4u);
     if ( HalpIsHvPresent() )

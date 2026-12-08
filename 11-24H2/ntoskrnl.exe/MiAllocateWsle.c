@@ -89,33 +89,32 @@ __int64 __fastcall MiAllocateWsle(
   unsigned __int64 v47; // rdx
   __int64 v48; // rcx
   __int64 v49; // rax
-  int v50; // eax
-  __int64 v51; // r10
-  int v52; // eax
-  char v53; // r15
-  char v54; // [rsp+30h] [rbp-88h]
-  int v55; // [rsp+34h] [rbp-84h]
-  char v56; // [rsp+37h] [rbp-81h]
-  char v57; // [rsp+3Ch] [rbp-7Ch]
+  __int64 v50; // r10
+  int v51; // eax
+  char v52; // r15
+  char v53; // [rsp+30h] [rbp-88h]
+  int v54; // [rsp+34h] [rbp-84h]
+  char v55; // [rsp+37h] [rbp-81h]
+  char v56; // [rsp+3Ch] [rbp-7Ch]
   unsigned __int64 *VirtualFaultPageInfo; // [rsp+40h] [rbp-78h]
-  ULONG_PTR v59; // [rsp+48h] [rbp-70h] BYREF
-  __int128 v60; // [rsp+50h] [rbp-68h] BYREF
-  ULONG_PTR v61; // [rsp+60h] [rbp-58h]
-  __int128 v62[5]; // [rsp+68h] [rbp-50h] BYREF
+  ULONG_PTR v58; // [rsp+48h] [rbp-70h]
+  __int128 v59; // [rsp+50h] [rbp-68h] BYREF
+  ULONG_PTR v60; // [rsp+60h] [rbp-58h]
+  __int128 v61[5]; // [rsp+68h] [rbp-50h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+D0h] [rbp+18h] BYREF
-  int v66; // [rsp+D8h] [rbp+20h]
+  int v65; // [rsp+D8h] [rbp+20h]
 
-  v66 = a4;
+  v65 = a4;
   BugCheckParameter2 = a3;
-  v61 = 0LL;
   v60 = 0LL;
+  v59 = 0LL;
   v7 = *(_DWORD *)(a1 + 184);
-  v57 = 0;
+  v56 = 0;
   v8 = (__int64)(a2 << 25) >> 16;
   if ( v8 < 0xFFFFF68000000000uLL || v8 > 0xFFFFF6FFFFFFFFFFuLL )
   {
     v9 = 1LL;
-    v57 = 1;
+    v56 = 1;
   }
   else
   {
@@ -157,11 +156,11 @@ __int64 __fastcall MiAllocateWsle(
     }
     v49 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&BugCheckParameter3);
     MiWriteValidPteNewProtection((ULONG_PTR)&BugCheckParameter3, v49 & 0xFFFFFFFFFFFFFFDFuLL);
-    a4 = v66;
+    a4 = v65;
   }
   CurrentThread = KeGetCurrentThread();
   v12 = 0;
-  v54 = 0;
+  v53 = 0;
   Queue = (unsigned int)CurrentThread[1].Queue;
   if ( (Queue & 0x100) != 0 )
   {
@@ -203,15 +202,15 @@ __int64 __fastcall MiAllocateWsle(
       {
 LABEL_13:
         LOBYTE(a4) = v12 | (16 * (a4 & 7));
-        v66 = a4;
+        v65 = a4;
         goto LABEL_14;
       }
       v12 = (BugCheckParameter3 & 0x20) == 0;
     }
-    v54 = v12;
+    v53 = v12;
     goto LABEL_13;
   }
-  LOBYTE(v66) = 0;
+  LOBYTE(v65) = 0;
   v33 = 5;
   if ( v15 > 5 )
   {
@@ -220,16 +219,16 @@ LABEL_13:
   v17 = 8 * v33;
 LABEL_14:
   v18 = *(_DWORD *)(BugCheckParameter2 + 32);
-  v56 = HIBYTE(v18);
+  v55 = HIBYTE(v18);
   v19 = BugCheckParameter2;
   if ( (v18 & 0x8000000) == 0
     || BugCheckParameter2 >= 0xFFFFDE0000000000uLL
     && BugCheckParameter2 < 48 * qword_140E2DD60 - 0x21FFFFFFFFD0LL
     && ((v38 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(BugCheckParameter2 + 0x220000000000LL) >> 4), v38 < qword_140E35C80)
      || v38 >= qword_140E35C80 + 2048)
-    && ((BYTE2(v18) & 7) == 6 || (unsigned int)MiGetPfnSlabType(BugCheckParameter2, v38, 5LL, 0xFFFFDE0000000000uLL) != 9) )
+    && ((BYTE2(v18) & 7) == 6 || (unsigned int)MiGetPfnSlabType(BugCheckParameter2) != 9) )
   {
-    v16 = v56 & 7;
+    v16 = v55 & 7;
   }
   if ( v16 < v17 >> 3 )
   {
@@ -251,10 +250,10 @@ LABEL_14:
       }
       while ( *(__int64 *)(v19 + 24) < 0 );
     }
-    v55 = *(_DWORD *)(BugCheckParameter2 + 32);
-    HIBYTE(v55) = (v17 >> 3) | HIBYTE(v55) & 0xF8;
+    v54 = *(_DWORD *)(BugCheckParameter2 + 32);
+    HIBYTE(v54) = (v17 >> 3) | HIBYTE(v54) & 0xF8;
     v21 = BugCheckParameter2;
-    *(_DWORD *)(BugCheckParameter2 + 32) = v55;
+    *(_DWORD *)(BugCheckParameter2 + 32) = v54;
     _InterlockedAnd64((volatile signed __int64 *)(v21 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     v19 = BugCheckParameter2;
     v10 = a6;
@@ -329,8 +328,8 @@ LABEL_14:
     }
     if ( (MiFlags & 0x4000) != 0 && ((*(_QWORD *)(BugCheckParameter2 + 40) >> 60) & 7) == 3 && v22 == 3 )
     {
-      v62[0] = 0LL;
-      if ( (unsigned int)MiGetPagePrivilege(BugCheckParameter2, 2, (unsigned __int64 *)v62) )
+      v61[0] = 0LL;
+      if ( (unsigned int)MiGetPagePrivilege(BugCheckParameter2, 2, (unsigned __int64 *)v61) )
       {
         if ( (BugCheckParameter3 & 0x20) == 0 && _bittest64(&MiFlags, 0x24u) && (v7 & 0x800) != 0 )
         {
@@ -339,7 +338,7 @@ LABEL_14:
         v32 = VslSetPrivilegedPte(
                 0xAAAAAAAAAAAAAAABuLL * ((__int64)(BugCheckParameter2 + 0x220000000000LL) >> 4),
                 v8,
-                v62,
+                v61,
                 0);
         if ( v32 == -2147483595 )
         {
@@ -356,20 +355,20 @@ LABEL_14:
     }
     if ( a7
       && (VirtualFaultPageInfo = (unsigned __int64 *)MiGetVirtualFaultPageInfo(a7, v8)) != 0LL
-      && ((*(_DWORD *)(v51 + 56) & 0x20) == 0
+      && ((*(_DWORD *)(v50 + 56) & 0x20) == 0
        || (*(_QWORD *)(BugCheckParameter2 + 40) & 0x10000000000LL) != 0
        || *(__int64 *)(BugCheckParameter2 + 8) <= 0) )
     {
-      v23 = v66;
-      if ( (*(_DWORD *)(v51 + 56) & 0x10) != 0 && (unsigned __int8)v54 < 6u )
+      v23 = v65;
+      if ( (*(_DWORD *)(v50 + 56) & 0x10) != 0 && (unsigned __int8)v53 < 6u )
       {
-        LOBYTE(v23) = v66 & 0xF0 | 6;
-        v66 = v23;
+        LOBYTE(v23) = v65 & 0xF0 | 6;
+        v65 = v23;
       }
     }
     else
     {
-      LOBYTE(v23) = v66;
+      LOBYTE(v23) = v65;
       VirtualFaultPageInfo = 0LL;
     }
     if ( v9 )
@@ -387,12 +386,12 @@ LABEL_14:
     }
     else
     {
-      *(_QWORD *)&v60 = KeGetCurrentThread()->ApcState.Process;
+      *(_QWORD *)&v59 = KeGetCurrentThread()->ApcState.Process;
     }
-    *((_QWORD *)&v60 + 1) = a2;
-    v61 = (BugCheckParameter3 >> 12) & 0xFFFFFFFFFFLL;
+    *((_QWORD *)&v59 + 1) = a2;
+    v60 = (BugCheckParameter3 >> 12) & 0xFFFFFFFFFFLL;
     CurrentPrcb = KeGetCurrentPrcb();
-    CurrentPrcb->MmFaultCompletionInfo = &v60;
+    CurrentPrcb->MmFaultCompletionInfo = &v59;
     if ( !KdPitchDebugger && KdpOweBreakpoint )
     {
       KdpSetOwedBreakpoints(v8);
@@ -408,14 +407,14 @@ LABEL_32:
         v26 = BugCheckParameter3;
         v27 = 0;
         a6 = 0;
-        v59 = BugCheckParameter3;
+        v58 = BugCheckParameter3;
         goto LABEL_34;
       }
       v25 = a2;
     }
     v26 = BugCheckParameter3;
     v27 = 0;
-    v59 = BugCheckParameter3;
+    v58 = BugCheckParameter3;
     a6 = 0;
     if ( v25 < 0xFFFFF6FB7DBED000uLL )
     {
@@ -429,7 +428,7 @@ LABEL_37:
       *(_QWORD *)a2 = v26;
       if ( v27 )
       {
-        MiWritePteShadow(a2, v26);
+        MiWritePteShadow(a2);
         v28 = a2;
       }
       if ( (v17 & 1) != 0 )
@@ -443,18 +442,18 @@ LABEL_37:
       }
       if ( VirtualFaultPageInfo )
       {
-        v52 = *(_DWORD *)(a7 + 56);
-        if ( ((v52 & 1) == 0 || (BugCheckParameter3 & 0x42) != 0)
-          && ((v52 & 2) == 0 || (BugCheckParameter3 & 0x8000000000000000uLL) == 0LL) )
+        v51 = *(_DWORD *)(a7 + 56);
+        if ( ((v51 & 1) == 0 || (BugCheckParameter3 & 0x42) != 0)
+          && ((v51 & 2) == 0 || (BugCheckParameter3 & 0x8000000000000000uLL) == 0LL) )
         {
           LOBYTE(v17) = v17 | 4;
-          v53 = v17;
-          if ( (v52 & 0x20) != 0 )
+          v52 = v17;
+          if ( (v51 & 0x20) != 0 )
           {
             LOBYTE(v17) = v17 & 0xFB;
             if ( !*(_QWORD *)(a7 + 48) )
             {
-              LOBYTE(v17) = v53 ^ (v53 ^ (4
+              LOBYTE(v17) = v52 ^ (v52 ^ (4
                                         * MiCompleteSecureProcessFault(
                                             &BugCheckParameter2,
                                             (__int64 *)&BugCheckParameter3,
@@ -475,10 +474,9 @@ LABEL_37:
 LABEL_34:
     if ( a2 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v50 = MiSanitizeShadowPxe(0LL, (__int64)&v59);
-      v26 = v59;
-      v27 = v50;
-      a6 = v50;
+      v26 = v58;
+      v27 = MiSanitizeShadowPxe();
+      a6 = v27;
     }
     v25 = a2;
     goto LABEL_37;
@@ -486,7 +484,7 @@ LABEL_34:
 LABEL_45:
   if ( v9 && (v17 & 2) == 0 )
   {
-    *(_BYTE *)v9 = v66;
+    *(_BYTE *)v9 = v65;
   }
   if ( (v10 & 2) != 0 )
   {
@@ -503,10 +501,10 @@ LABEL_45:
   }
   else if ( (v10 & 4) == 0 )
   {
-    v29 = v57;
+    v29 = v56;
     if ( *(__int64 *)(BugCheckParameter2 + 40) >= 0 )
     {
-      v29 = v57 | 2;
+      v29 = v56 | 2;
     }
     if ( v9 || (v7 & 0xF) == 0 )
     {

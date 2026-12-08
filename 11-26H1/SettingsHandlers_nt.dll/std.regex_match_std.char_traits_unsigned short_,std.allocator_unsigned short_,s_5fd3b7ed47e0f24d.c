@@ -14,31 +14,30 @@ bool __fastcall std::regex_match<std::char_traits<unsigned short>,std::allocator
         __int64 a1,
         __int64 a2)
 {
-  __int64 v3; // rax
-  __int64 v4; // r10
-  __int64 v5; // rdx
-  __int64 *v6; // r8
-  __int64 v7; // r10
-  bool v8; // bl
-  _QWORD v10[31]; // [rsp+40h] [rbp-F8h] BYREF
+  __int64 v3; // r10
+  __int64 v4; // rdx
+  __int64 *v5; // r8
+  __int64 v6; // r10
+  bool v7; // bl
+  _QWORD v9[31]; // [rsp+40h] [rbp-F8h] BYREF
 
-  v3 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
-  v7 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v4, v3 + 2LL * *(_QWORD *)(v4 + 16));
-  v8 = 0;
-  if ( *v6 )
+  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
+  v6 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v3);
+  v7 = 0;
+  if ( *v5 )
   {
     std::_Matcher<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short,std::regex_traits<unsigned short>,std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Matcher<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short,std::regex_traits<unsigned short>,std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(
-      (__int64)v10,
-      v7,
-      v5,
-      (__int64)(v6 + 1),
-      *v6,
-      *(_DWORD *)(*v6 + 40),
-      *(_DWORD *)(*v6 + 32));
-    v8 = std::_Matcher<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short,std::regex_traits<unsigned short>,std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Match<std::allocator<std::sub_match<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>>>(
-           (__int64)v10,
+      (__int64)v9,
+      v6,
+      v4,
+      (__int64)(v5 + 1),
+      *v5,
+      *(_DWORD *)(*v5 + 40),
+      *(_DWORD *)(*v5 + 32));
+    v7 = std::_Matcher<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short,std::regex_traits<unsigned short>,std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Match<std::allocator<std::sub_match<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>>>(
+           (__int64)v9,
            a2);
-    std::_Matcher<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short,std::regex_traits<unsigned short>,std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::~_Matcher<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short,std::regex_traits<unsigned short>,std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(v10);
+    std::_Matcher<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short,std::regex_traits<unsigned short>,std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::~_Matcher<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short,std::regex_traits<unsigned short>,std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>(v9);
   }
-  return v8;
+  return v7;
 }

@@ -14,10 +14,9 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 {
   _QWORD *v4; // r8
   __int64 result; // rax
-  __int64 v6; // r8
-  _DWORD *v7; // rcx
-  _QWORD *v8; // r8
-  __int64 v9; // r9
+  _DWORD *v6; // rcx
+  _QWORD *v7; // r8
+  __int64 v8; // r9
 
   if ( InlineIsEqualGUID(a2, &GUID_9230a21d_831d_414f_87f1_f0131a16a75a) )
   {
@@ -31,14 +30,13 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   {
     return result;
   }
-  if ( InlineIsEqualGUID(a2, &_uuidof__AUIWeakReferenceSource_Details_Platform__, v6, a1 + 576)
-    || InlineIsEqualGUID(v7, &GUID_a52f5b9b_ee55_4add_b559_55f1c012e15f, v8, v9 + 8) )
+  if ( InlineIsEqualGUID(a2, &_uuidof__AUIWeakReferenceSource_Details_Platform__)
+    || InlineIsEqualGUID(v6, &GUID_a52f5b9b_ee55_4add_b559_55f1c012e15f) )
   {
-    *v8 = v9;
+    *v7 = v8;
     return 0LL;
   }
   return Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Internal::Shell::ViewManagerInterop::IViewWrapperSplashScreenSupport>::CanCastTo(
-           v9 + 8,
-           a2,
-           (__int64)v8);
+           v8 + 8,
+           a2);
 }

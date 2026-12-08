@@ -22,25 +22,24 @@ NTSTATUS NtCreateTimer2(
         ULONG Attributes,
         ACCESS_MASK DesiredAccess)
 {
-  __int64 v8; // rdx
-  __int64 v9; // r10
+  __int64 v8; // r10
   char PreviousMode; // si
   __int64 ULong64FromUser; // rax
   NTSTATUS inserted; // edi
-  _QWORD *v13; // rbx
+  _QWORD *v12; // rbx
   NTSTATUS result; // eax
-  int v15; // [rsp+20h] [rbp-78h]
+  int v14; // [rsp+20h] [rbp-78h]
   int Destination[3]; // [rsp+54h] [rbp-44h] BYREF
   PVOID Object; // [rsp+60h] [rbp-38h] BYREF
-  __int64 v18[6]; // [rsp+68h] [rbp-30h] BYREF
+  __int64 v17[6]; // [rsp+68h] [rbp-30h] BYREF
 
-  v18[0] = 0LL;
+  v17[0] = 0LL;
   Object = 0LL;
   if ( !ExpExTimerAttributesAreValid(Attributes) )
   {
     return STATUS_INVALID_PARAMETER_4;
   }
-  if ( v9 )
+  if ( v8 )
   {
     return STATUS_INVALID_PARAMETER_3;
   }
@@ -63,13 +62,12 @@ NTSTATUS NtCreateTimer2(
   {
     Destination[0] = *TimerId;
   }
-  if ( (Attributes & 2) == 0
-    || (LOBYTE(v8) = PreviousMode, result = ExpCheckIRTimerAccess(Destination[0], v8), result >= 0) )
+  if ( (Attributes & 2) == 0 || (result = ExpCheckIRTimerAccess(Destination[0]), result >= 0) )
   {
-    inserted = ObCreateObjectEx(PreviousMode, ExpIRTimerObjectType, 0LL, PreviousMode, v15, 168, 0, 0, &Object, 0LL);
+    inserted = ObCreateObjectEx(PreviousMode, ExpIRTimerObjectType, 0LL, PreviousMode, v14, 168, 0, 0, &Object, 0LL);
     if ( inserted >= 0 )
     {
-      v13 = Object;
+      v12 = Object;
       if ( (Attributes & 2) != 0 )
       {
         KeInitializeIRTimer((unsigned __int64)Object, 0LL, 0LL, (unsigned __int16 *)Destination, Attributes);
@@ -78,19 +76,19 @@ NTSTATUS NtCreateTimer2(
       {
         KeInitializeTimer2((unsigned __int64)Object, 0LL, 0LL, Attributes);
       }
-      v13[17] = 0LL;
-      *((_DWORD *)v13 + 40) = Attributes;
-      inserted = ObInsertObjectEx(v13, 0LL, DesiredAccess, 0, 0, 0LL, v18);
+      v12[17] = 0LL;
+      *((_DWORD *)v12 + 40) = Attributes;
+      inserted = ObInsertObjectEx(v12, 0LL, DesiredAccess, 0, 0, 0LL, v17);
       LODWORD(Object) = inserted;
       if ( inserted >= 0 )
       {
         if ( PreviousMode )
         {
-          RtlWriteULong64ToUser(TimerHandle, v18[0]);
+          RtlWriteULong64ToUser(TimerHandle, v17[0]);
         }
         else
         {
-          *TimerHandle = (HANDLE)v18[0];
+          *TimerHandle = (HANDLE)v17[0];
         }
       }
     }

@@ -119,7 +119,7 @@ void __fastcall PopFxActivateComponent(ULONG_PTR BugCheckParameter2, __int64 a2,
       v13->PriorityFloorSummary |= 0x10000u;
       if ( v18 )
       {
-        KiSetPriorityThread((unsigned __int64)v13, &v22, (unsigned __int64 *)0x10);
+        KiSetPriorityThread((unsigned __int64)v13, &v22, 16);
       }
       v13->ThreadLock = 0LL;
       CurrentPrcb = KeGetCurrentPrcb();

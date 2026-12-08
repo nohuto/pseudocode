@@ -78,12 +78,12 @@ LABEL_5:
         goto LABEL_6;
       }
       v18 = *(_DWORD *)(a1 + 8) != 0;
-      if ( v10 >= v8 && v10 <= v9 && !MiIsPdeOrAboveAccessible((unsigned __int64 *)v2, PteShadow, v8) )
+      if ( v10 >= v8 && v10 <= v9 && !MiIsPdeOrAboveAccessible((unsigned __int64 *)v2) )
       {
         _InterlockedIncrement(&dword_140EF95C4);
         return 3221225473LL;
       }
-      v19 = MiLockTransitionLeafPageEx(v2, (char *)v18, 0LL);
+      v19 = MiLockTransitionLeafPageEx(v2, (char *)v18, 0);
       v8 = 0xFFFFF68000000000uLL;
       v9 = 0xFFFFF6FFFFFFFFFFuLL;
       if ( v19 )

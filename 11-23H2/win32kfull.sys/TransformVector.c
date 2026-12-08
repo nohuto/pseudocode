@@ -25,7 +25,7 @@ __int64 __fastcall TransformVector(float *a1, int *a2, int *a3, int *a4, int a5)
     v6 = 0.0;
     if ( a4 )
     {
-      v7 = FixedPointSubPixel(*a4, (__int64)a2);
+      v7 = FixedPointSubPixel(*a4);
     }
     else
     {
@@ -34,7 +34,7 @@ __int64 __fastcall TransformVector(float *a1, int *a2, int *a3, int *a4, int a5)
     *a2 = (int)(float)((float)((float)((float)*a2 + v7) - v5[12]) / *v5);
     if ( a4 )
     {
-      v6 = FixedPointSubPixel(a4[1], (__int64)a2);
+      v6 = FixedPointSubPixel(a4[1]);
     }
     v8 = (float)((float)((float)*a3 + v6) - v5[13]) / v5[5];
   }

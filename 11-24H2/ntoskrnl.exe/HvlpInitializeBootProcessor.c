@@ -19,41 +19,38 @@ __int64 __fastcall HvlpInitializeBootProcessor(__int64 a1)
   struct _KPRCB *CurrentPrcb; // rsi
   __int64 EarlyPages; // rax
   unsigned __int64 v6; // rcx
-  __int64 v7; // rdx
   unsigned int LpIndexFromProcessorIndex; // eax
   __int128 *LpcbByLpIndex; // rbx
-  __int64 v10; // rdx
-  void *v11; // rax
-  void *v12; // rbx
-  __int64 v13; // rdx
-  signed __int32 v14[8]; // [rsp+0h] [rbp-40h] BYREF
-  __int64 v15; // [rsp+20h] [rbp-20h] BYREF
-  __int128 v16; // [rsp+28h] [rbp-18h] BYREF
-  __int64 v17; // [rsp+78h] [rbp+38h] BYREF
-  __int64 v18; // [rsp+80h] [rbp+40h] BYREF
-  __int64 v19; // [rsp+88h] [rbp+48h] BYREF
+  void *v9; // rax
+  void *v10; // rbx
+  signed __int32 v11[8]; // [rsp+0h] [rbp-40h] BYREF
+  __int64 v12; // [rsp+20h] [rbp-20h]
+  __int128 v13; // [rsp+28h] [rbp-18h] BYREF
+  __int64 v14; // [rsp+78h] [rbp+38h] BYREF
+  __int64 v15; // [rsp+80h] [rbp+40h] BYREF
+  __int64 v16; // [rsp+88h] [rbp+48h] BYREF
 
   v1 = 0LL;
-  v18 = 0LL;
-  v17 = 0LL;
+  v15 = 0LL;
+  v14 = 0LL;
   if ( HvlHypervisorConnected )
   {
     CurrentPrcb = KeGetCurrentPrcb();
-    _InterlockedOr(v14, 0);
-    v15 = 0LL;
-    v19 = 0LL;
+    _InterlockedOr(v11, 0);
+    v12 = 0LL;
+    v16 = 0LL;
     if ( (HvlpFlags & 0x80000) != 0 )
     {
       if ( (HvlpFlags & 2) != 0 )
       {
-        HvlpGetRegister64(589843, &v17);
-        v6 = v17 & 0xFFFFFFFFFFFFF000uLL;
-        CurrentPrcb->VirtualApicAssistPage.QuadPart = v17 & 0xFFFFFFFFFFFFF000uLL;
-        CurrentPrcb->VirtualApicAssist = (void *)HvlpMapEarlyPages(v6, v7, 4LL);
+        HvlpGetRegister64(589843, &v14);
+        v6 = v14 & 0xFFFFFFFFFFFFF000uLL;
+        CurrentPrcb->VirtualApicAssistPage.QuadPart = v14 & 0xFFFFFFFFFFFFF000uLL;
+        CurrentPrcb->VirtualApicAssist = (void *)HvlpMapEarlyPages(v6);
       }
       else
       {
-        EarlyPages = HvlpAllocateEarlyPages(a1, 1LL, (__int64)&CurrentPrcb->VirtualApicAssistPage, 4LL);
+        EarlyPages = HvlpAllocateEarlyPages(a1);
         CurrentPrcb->VirtualApicAssist = (void *)EarlyPages;
         if ( !EarlyPages )
         {
@@ -63,27 +60,27 @@ __int64 __fastcall HvlpInitializeBootProcessor(__int64 a1)
     }
     if ( (HvlpFlags & 2) != 0 && (HvlpFlags & 0x20) != 0 )
     {
-      HvlpGetRegister64(655379, &v18);
+      HvlpGetRegister64(655379, &v15);
       LpIndexFromProcessorIndex = HvlGetLpIndexFromProcessorIndex(CurrentPrcb->Number);
       LpcbByLpIndex = HvlpGetLpcbByLpIndex(LpIndexFromProcessorIndex);
-      *((_QWORD *)LpcbByLpIndex + 4) = HvlpMapEarlyPages(v18 & 0xFFFFFFFFFFFFF000uLL, v10, 4LL);
+      *((_QWORD *)LpcbByLpIndex + 4) = HvlpMapEarlyPages(v15 & 0xFFFFFFFFFFFFF000uLL);
     }
     if ( (HvlpFlags & 2) == 0 && (HvlpFlags & 0x8000) != 0 )
     {
-      v11 = (void *)HvlpAllocateEarlyPages(a1, 1LL, (__int64)&v15, 4LL);
-      v12 = v11;
-      if ( v11 )
+      v9 = (void *)HvlpAllocateEarlyPages(a1);
+      v10 = v9;
+      if ( v9 )
       {
-        memset_0(v11, 0, 0x80uLL);
-        CurrentPrcb->SchedulerAssist = v12;
+        memset_0(v9, 0, 0x80uLL);
+        CurrentPrcb->SchedulerAssist = v10;
       }
     }
     if ( (HvlpRootFlags & 0x10) != 0 )
     {
-      v16 = 0LL;
-      if ( (int)HvlpMapStatisticsPage(2, &v16, &v19) >= 0 )
+      v13 = 0LL;
+      if ( (int)HvlpMapStatisticsPage(2, &v13, &v16) >= 0 )
       {
-        v1 = HvlpMapEarlyPages(v19, v13, 4LL);
+        v1 = HvlpMapEarlyPages(v16);
       }
       CurrentPrcb->StatisticsPage = (unsigned __int64 *)v1;
     }

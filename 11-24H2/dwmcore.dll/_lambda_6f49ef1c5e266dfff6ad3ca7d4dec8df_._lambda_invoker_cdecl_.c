@@ -190,12 +190,12 @@ LABEL_21:
         wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
           (__int64 *)&v25,
           *(_QWORD *)(v9 + 16));
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v25, 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v25) )
         {
           EnterCriticalSection((LPCRITICAL_SECTION)((char *)v25 + 16));
         }
         CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease(v9);
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v25, 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v25) )
         {
           LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v25 + 16));
         }

@@ -33,7 +33,7 @@ ULONGLONG __fastcall TxfWriteMoveAttrLogRecord(__int64 a1, LONGLONG a2, _QWORD *
   ULONG v20; // ecx
   __int64 v21; // rax
   __int64 v22; // rax
-  __int64 v23; // rcx
+  unsigned int v23; // ecx
   __int128 v24; // xmm1
   __int128 v25; // xmm0
   __int128 v26; // xmm1
@@ -48,7 +48,7 @@ ULONGLONG __fastcall TxfWriteMoveAttrLogRecord(__int64 a1, LONGLONG a2, _QWORD *
   _OWORD v36[7]; // [rsp+80h] [rbp-80h] BYREF
   CLFS_WRITE_ENTRY v37; // [rsp+F0h] [rbp-10h] BYREF
   __int64 v38; // [rsp+100h] [rbp+0h]
-  int v39; // [rsp+108h] [rbp+8h]
+  unsigned int v39; // [rsp+108h] [rbp+8h]
 
   v7 = 0;
   v33 = a2;
@@ -188,10 +188,10 @@ LABEL_13:
     v16 = 3222616;
     goto LABEL_35;
   }
-  v23 = *(unsigned int *)(a6 + 64);
-  if ( (unsigned int)v23 < 0x70 )
+  v23 = *(_DWORD *)(a6 + 64);
+  if ( v23 < 0x70 )
   {
-    TxfRaiseBoundsCheckFailure(v23);
+    TxfRaiseBoundsCheckFailure();
   }
   v24 = *(_OWORD *)(a6 + 16);
   v36[0] = *(_OWORD *)a6;
@@ -207,7 +207,7 @@ LABEL_13:
   v29 = *(_OWORD *)(a6 + 96);
   v36[5] = v28;
   v36[6] = v29;
-  if ( (unsigned int)v23 > 0x70 )
+  if ( v23 > 0x70 )
   {
     v10 = 2;
     v38 = a6 + 112;

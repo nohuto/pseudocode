@@ -101,7 +101,7 @@ NTSTATUS ExpWatchProductTypeWork()
   ObjectAttributes.ObjectName = &DestinationString;
   ObjectAttributes.RootDirectory = 0LL;
   ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
-  v5 = KeAbPreAcquire((__int64)&ExpKeyManipLock, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&ExpKeyManipLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&ExpKeyManipLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&ExpKeyManipLock, 0, v5, (__int64)&ExpKeyManipLock);

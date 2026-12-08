@@ -22,128 +22,123 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Ge
         struct IInspectable **a2)
 {
   struct IInspectable *v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // rbx
-  int v8; // ebx
+  __int64 v5; // rbx
+  int v6; // ebx
   __int64 result; // rax
-  __int64 *v10; // rbx
+  __int64 *v8; // rbx
   struct IInspectableVtbl *lpVtbl; // rsi
-  struct IInspectableVtbl *v12; // rbx
+  struct IInspectableVtbl *v10; // rbx
   const unsigned __int16 *QueryInterface; // rcx
-  int v14; // eax
-  unsigned int v15; // edi
-  const char *v16; // r9
+  int v12; // eax
+  unsigned int v13; // edi
+  const char *v14; // r9
+  int v15; // eax
+  unsigned int v16; // edi
   int v17; // eax
-  unsigned int v18; // edi
-  int v19; // eax
-  unsigned int v20; // ebx
+  unsigned int v18; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v22; // [rsp+48h] [rbp+10h] BYREF
-  struct IInspectable *v23; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v20; // [rsp+48h] [rbp+10h] BYREF
+  struct IInspectable *v21; // [rsp+50h] [rbp+18h] BYREF
 
   *a2 = 0LL;
-  v22 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-  v22 = 0LL;
+  v20 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+  v20 = 0LL;
   v4 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-  v23 = v4;
-  v7 = 0LL;
+  v21 = v4;
+  v5 = 0LL;
   if ( v4 )
   {
-    v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-           (__int64)v4,
-           v5,
-           v6);
-    v23 = 0LL;
+    v5 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
+    v21 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v23);
-  if ( v7 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v21);
+  if ( v5 )
   {
-    v22 = v7;
-    v8 = 0;
+    v20 = v5;
+    v6 = 0;
   }
   else
   {
-    v8 = -2147024882;
+    v6 = -2147024882;
   }
-  if ( v8 >= 0 )
+  if ( v6 >= 0 )
   {
-    v10 = (__int64 *)*((_QWORD *)this + 11);
+    v8 = (__int64 *)*((_QWORD *)this + 11);
     std::_Tree<std::_Tmap_traits<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<std::pair<std::wstring,std::wstring>>>>,0>>::find(
-      v10,
-      (__int64 *)&v23,
+      v8,
+      (__int64 *)&v21,
       (__int64 **)this);
-    if ( v23 == (struct IInspectable *)*v10 )
+    if ( v21 == (struct IInspectable *)*v8 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         3293LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
         (const char *)0x8000FFFFLL);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
       return 2147549183LL;
     }
     else
     {
-      lpVtbl = v23[9].lpVtbl;
-      v12 = v23[8].lpVtbl;
-      if ( (unsigned __int64)((char *)lpVtbl - (char *)v12) >= 0x40 )
+      lpVtbl = v21[9].lpVtbl;
+      v10 = v21[8].lpVtbl;
+      if ( (unsigned __int64)((char *)lpVtbl - (char *)v10) >= 0x40 )
       {
         try
         {
-          while ( v12 != lpVtbl )
+          while ( v10 != lpVtbl )
           {
-            v23 = 0LL;
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
-            QueryInterface = (const unsigned __int16 *)v12;
-            if ( (char *)v12->GetIids >= (char *)8 )
+            v21 = 0LL;
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+            QueryInterface = (const unsigned __int16 *)v10;
+            if ( (char *)v10->GetIids >= (char *)8 )
             {
-              QueryInterface = (const unsigned __int16 *)v12->QueryInterface;
+              QueryInterface = (const unsigned __int16 *)v10->QueryInterface;
             }
-            v14 = SystemSettings::DataModel::PropValueHelper::CreateString(QueryInterface, &v23);
-            v15 = v14;
-            if ( v14 < 0 )
+            v12 = SystemSettings::DataModel::PropValueHelper::CreateString(QueryInterface, &v21);
+            v13 = v12;
+            if ( v12 < 0 )
             {
               wil::details::in1diag3::Return_Hr(
                 retaddr,
                 3300LL,
                 (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
-                (const char *)(unsigned int)v14);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-              result = v15;
+                (const char *)(unsigned int)v12);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+              result = v13;
               goto LABEL_27;
             }
-            v17 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                    v22,
+            v15 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+                    v20,
                     0,
-                    (__int64)v23,
+                    (__int64)v21,
                     1);
-            v18 = v17;
-            if ( v17 < 0 )
+            v16 = v15;
+            if ( v15 < 0 )
             {
               wil::details::in1diag3::Return_Hr(
                 retaddr,
                 3301LL,
                 (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
-                (const char *)(unsigned int)v17);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-              result = v18;
+                (const char *)(unsigned int)v15);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+              result = v16;
               goto LABEL_27;
             }
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
-            v12 = (struct IInspectableVtbl *)((char *)v12 + 64);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+            v10 = (struct IInspectableVtbl *)((char *)v10 + 64);
           }
-          v19 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                  v22,
+          v17 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
+                  v20,
                   &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                   a2);
-          v20 = v19;
-          if ( v19 >= 0 )
+          v18 = v17;
+          if ( v17 >= 0 )
           {
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
             result = 0LL;
           }
           else
@@ -152,9 +147,9 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Ge
               retaddr,
               3304LL,
               (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
-              (const char *)(unsigned int)v19);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-            result = v20;
+              (const char *)(unsigned int)v17);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+            result = v18;
           }
         }
         catch ( ... )
@@ -163,7 +158,7 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Ge
                                    retaddr,
                                    (void *)0xCEB,
                                    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
-                                   v16);
+                                   v14);
         }
 LABEL_27:
         ;
@@ -175,7 +170,7 @@ LABEL_27:
           3296LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
           (const char *)0x8000FFFFLL);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
         return 2147549183LL;
       }
     }
@@ -186,9 +181,9 @@ LABEL_27:
       retaddr,
       3290LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
-      (const char *)(unsigned int)v8);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-    return (unsigned int)v8;
+      (const char *)(unsigned int)v6);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+    return (unsigned int)v6;
   }
   return result;
 }

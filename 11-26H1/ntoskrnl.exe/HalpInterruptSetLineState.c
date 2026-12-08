@@ -18,7 +18,14 @@
  *     HalpReleaseHighLevelLock
  */
 
-__int64 __fastcall HalpInterruptSetLineState(__int64 *a1, int a2, char a3, int a4, int a5, __int64 a6, __int64 a7)
+__int64 __fastcall HalpInterruptSetLineState(
+        unsigned __int64 *a1,
+        int a2,
+        char a3,
+        int a4,
+        int a5,
+        __int64 a6,
+        __int64 a7)
 {
   int v7; // r14d
   char v8; // r13
@@ -57,7 +64,7 @@ __int64 __fastcall HalpInterruptSetLineState(__int64 *a1, int a2, char a3, int a
   __int64 v42; // rax
   ULONG_PTR v43; // r10
   signed __int32 v44[6]; // [rsp+8h] [rbp-81h] BYREF
-  __int64 v45; // [rsp+D8h] [rbp+4Fh] BYREF
+  unsigned __int64 v45; // [rsp+D8h] [rbp+4Fh] BYREF
   int v46; // [rsp+E0h] [rbp+57h]
   char v47; // [rsp+E8h] [rbp+5Fh]
   int v48; // [rsp+F0h] [rbp+67h]
@@ -97,34 +104,28 @@ __int64 __fastcall HalpInterruptSetLineState(__int64 *a1, int a2, char a3, int a
   HalpReleaseHighLevelLock(&HalpInterruptOverridesLock, v10);
   if ( v9 || *(_DWORD *)(HalpInterruptController + 240) != 2 )
   {
-    goto LABEL_42;
+    goto LABEL_41;
   }
   v12 = v45;
   v13 = HIDWORD(v45);
-  if ( (unsigned int)(v45 - 45056) > 1 )
+  if ( (unsigned int)(v45 - 45056) <= 1 )
   {
-    goto LABEL_11;
-  }
-  v33 = HIDWORD(v45);
-  if ( (_DWORD)v45 == 45057 )
-  {
-    v33 = HIDWORD(v45) + 8;
-  }
-  LinesForGsiRange = HalpInterruptFindLinesForGsiRange(v33, v33 + 1);
-  if ( LinesForGsiRange )
-  {
-    v13 = v33 + *((_DWORD *)LinesForGsiRange + 5) - *((_DWORD *)LinesForGsiRange + 7);
-    HIDWORD(v45) = v13;
-    LODWORD(v45) = *((_DWORD *)LinesForGsiRange + 4);
-    v14 = HalpInterruptLookupController(v45);
-  }
-  else
-  {
-LABEL_11:
-    v14 = HalpInterruptLookupController(v12);
+    v33 = HIDWORD(v45);
+    if ( (_DWORD)v45 == 45057 )
+    {
+      v33 = HIDWORD(v45) + 8;
+    }
+    LinesForGsiRange = HalpInterruptFindLinesForGsiRange(v33, v33 + 1);
+    if ( LinesForGsiRange )
+    {
+      v13 = v33 + *((_DWORD *)LinesForGsiRange + 5) - *((_DWORD *)LinesForGsiRange + 7);
+      v12 = *((_DWORD *)LinesForGsiRange + 4);
+      v45 = __PAIR64__(v13, v12);
+    }
   }
   while ( 1 )
   {
+    v14 = HalpInterruptLookupController(v12);
     v16 = v14;
     if ( !v14 )
     {
@@ -142,7 +143,7 @@ LABEL_11:
     v17 = HalpInterruptLookupController(v15);
     if ( !v17 )
     {
-LABEL_35:
+LABEL_34:
       HalpInterruptLastProblemController = v16;
       HalpInterruptLastProblemFile = (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c";
       HalpInterruptLastProblem = 18;
@@ -158,7 +159,7 @@ LABEL_35:
     {
       if ( j == (__int64 *)v18 )
       {
-        goto LABEL_35;
+        goto LABEL_34;
       }
       v20 = *((_DWORD *)j + 5);
       if ( v20 <= v13 && *((_DWORD *)j + 6) > v13 )
@@ -168,7 +169,7 @@ LABEL_35:
     }
     if ( !j )
     {
-      goto LABEL_35;
+      goto LABEL_34;
     }
     v21 = v13 - v20;
     v22 = j[6];
@@ -203,7 +204,7 @@ LABEL_35:
       if ( v35 < 0 )
       {
         HalpInterruptSetProblemEx(v16, 22, v35, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x91Au);
-LABEL_51:
+LABEL_50:
         v42 = j[5];
         *(_OWORD *)(v25 + v42) = v27;
         *(_OWORD *)(v25 + v42 + 16) = v28;
@@ -215,7 +216,7 @@ LABEL_51:
       BestRouting = HalpInterruptFindBestRouting((int *)&v45, *(_QWORD *)a7, v26 + 16);
       if ( BestRouting < 0 )
       {
-        goto LABEL_51;
+        goto LABEL_50;
       }
       v36 = v46;
       v37 = v48;
@@ -234,16 +235,16 @@ LABEL_51:
     BestRouting = HalpInterruptSetLineStateInternal(v16, (__int64)&v45, v26);
     if ( BestRouting < 0 )
     {
-      goto LABEL_51;
+      goto LABEL_50;
     }
     if ( *(_DWORD *)(v26 + 20) == *(_DWORD *)(a7 + 4) && *(_DWORD *)(v26 + 16) == *(_DWORD *)a7 )
     {
       return 0;
     }
     v45 = *(_QWORD *)(v26 + 16);
-LABEL_42:
+LABEL_41:
+    v12 = v45;
     v13 = HIDWORD(v45);
-    v14 = HalpInterruptLookupController(v45);
   }
   HalpInterruptSetProblemEx(v16, 19, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x8CDu);
   return (unsigned int)-1073741811;

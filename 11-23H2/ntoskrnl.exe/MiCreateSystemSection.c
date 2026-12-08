@@ -20,19 +20,19 @@ __int64 __fastcall MiCreateSystemSection(
         __int64 a2,
         __int64 a3,
         __int64 a4,
-        unsigned int a5,
+        int a5,
         unsigned int a6,
         char a7,
         unsigned __int64 a8,
         int a9,
         int a10,
-        unsigned int a11,
+        int a11,
         int a12,
         char a13)
 {
   unsigned __int8 v15; // bl
   void *v16; // rdi
-  unsigned int v17; // r15d
+  int v17; // r15d
   char v18; // r13
   unsigned __int64 v19; // r12
   int i; // eax

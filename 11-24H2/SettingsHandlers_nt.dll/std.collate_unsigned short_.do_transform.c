@@ -15,9 +15,8 @@ _QWORD *__fastcall std::collate<unsigned short>::do_transform(
         const wchar_t *a4)
 {
   size_t v8; // rax
-  _QWORD *v9; // rax
-  wchar_t *v10; // rax
-  wchar_t *v11; // rdx
+  wchar_t *v9; // rax
+  wchar_t *v10; // rdx
 
   *(_OWORD *)a2 = 0LL;
   a2[2] = 0LL;
@@ -31,9 +30,9 @@ _QWORD *__fastcall std::collate<unsigned short>::do_transform(
       break;
     }
     std::wstring::resize(a2, (_BYTE *)v8);
-    v9 = std::wstring::c_str(a2);
-    v10 = (wchar_t *)std::wstring::c_str(a2, (char *)v9 + 2 * a2[2]);
-    v8 = _Wcsxfrm(v10, v11, a3, a4, a1 + 1);
+    std::wstring::c_str(a2);
+    v9 = (wchar_t *)std::wstring::c_str(a2);
+    v8 = _Wcsxfrm(v9, v10, a3, a4, a1 + 1);
   }
   while ( v8 > a2[2] );
   std::wstring::resize(a2, (_BYTE *)v8);

@@ -92,7 +92,7 @@ LABEL_4:
   v13 = v18;
   if ( v18[15] )
   {
-    NtfsClearPerFileQuota((_LIST_ENTRY *)a1, (__int64)v18, 0LL);
+    NtfsClearPerFileQuota((_LIST_ENTRY *)a1, (__int64)v18);
   }
   Destination.MaximumLength = a4->Length + 2 + a3[41].Length;
   PoolWithTag = (WCHAR *)ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), Destination.MaximumLength, '0fxT');

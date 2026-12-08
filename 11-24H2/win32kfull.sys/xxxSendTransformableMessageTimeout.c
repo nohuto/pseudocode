@@ -299,11 +299,11 @@ unsigned __int64 __fastcall xxxSendTransformableMessageTimeout(
         FreeDelayedHooks();
         if ( v10 == 576 )
         {
-          FreeTouchInputInfo((__int64)a4, 1LL);
+          FreeTouchInputInfo((__int64)a4);
         }
         else if ( v10 == 281 )
         {
-          FreeGestureInfo((__int64)a4, 1LL);
+          FreeGestureInfo((__int64)a4);
         }
         if ( !v12 )
         {

@@ -9,7 +9,7 @@
  *     sub_14090C0C0
  */
 
-__int64 __fastcall sub_140A6C5BC(__int64 a1, __int64 a2, unsigned int a3, int a4, _QWORD *a5)
+__int64 __fastcall sub_140A6C5BC(__int64 a1, __int64 a2, __int64 a3, int a4, _QWORD *a5)
 {
   int v5; // edi
   int v6; // r11d

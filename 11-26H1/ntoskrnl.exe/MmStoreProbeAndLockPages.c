@@ -38,22 +38,20 @@ __int64 __fastcall MmStoreProbeAndLockPages(ULONG_PTR BugCheckParameter4, int a2
   int PagePrivilege; // eax
   __int16 v17; // r9
   unsigned int v18; // edx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  __int128 v22; // [rsp+30h] [rbp-99h] BYREF
-  char v23[8]; // [rsp+40h] [rbp-89h] BYREF
+  __int128 v20; // [rsp+30h] [rbp-99h] BYREF
+  char v21[8]; // [rsp+40h] [rbp-89h] BYREF
   ULONG_PTR BugCheckParameter3; // [rsp+48h] [rbp-81h]
-  unsigned __int64 v25; // [rsp+58h] [rbp-71h]
-  unsigned __int64 v26; // [rsp+60h] [rbp-69h]
-  unsigned __int64 v27; // [rsp+70h] [rbp-59h]
-  __int64 *v28; // [rsp+78h] [rbp-51h]
-  __int64 v29; // [rsp+D0h] [rbp+7h]
-  int v30; // [rsp+138h] [rbp+6Fh] BYREF
+  unsigned __int64 v23; // [rsp+58h] [rbp-71h]
+  unsigned __int64 v24; // [rsp+60h] [rbp-69h]
+  unsigned __int64 v25; // [rsp+70h] [rbp-59h]
+  __int64 *v26; // [rsp+78h] [rbp-51h]
+  __int64 v27; // [rsp+D0h] [rbp+7h]
+  int v28; // [rsp+138h] [rbp+6Fh] BYREF
 
-  memset_0(v23, 0, 0xB8uLL);
+  memset_0(v21, 0, 0xB8uLL);
   CurrentThread = KeGetCurrentThread();
   v5 = 0LL;
-  v22 = 1uLL;
+  v20 = 1uLL;
   v6 = *((_DWORD *)&CurrentThread[1].SwapListEntry + 3);
   v7 = v6 & 0xFFFFFFFB;
   v8 = v6 & 0xFFFFFFF3 | 4;
@@ -64,35 +62,35 @@ __int64 __fastcall MmStoreProbeAndLockPages(ULONG_PTR BugCheckParameter4, int a2
   }
   *((_DWORD *)&CurrentThread[1].SwapListEntry + 3) = v9;
   MiProbeAndLockPrepare(
-    (__int64)v23,
+    (__int64)v21,
     BugCheckParameter4,
     *(_QWORD *)(BugCheckParameter4 + 32) + *(unsigned int *)(BugCheckParameter4 + 44),
     *(unsigned int *)(BugCheckParameter4 + 40),
-    &v22);
-  v10 = v28;
+    &v20);
+  v10 = v26;
 LABEL_4:
   *v10 = -1LL;
-  v30 = 0;
+  v28 = 0;
   while ( 1 )
   {
-    v11 = MiLockPageLeafPageTable((__int64)v23);
-    if ( !v27 )
+    v11 = MiLockPageLeafPageTable((__int64)v21);
+    if ( !v25 )
     {
       break;
     }
-    v11 = MiProbeLeafPteAccess((__int64)v23, &v30);
+    v11 = MiProbeLeafPteAccess((__int64)v21, &v28);
     if ( v11 < 0 )
     {
       break;
     }
-    if ( !v30 )
+    if ( !v28 )
     {
-      v29 = (v27 >> 12) & 0xFFFFFFFFFFLL;
-      MiSetProbePagesAhead((__int64)v23);
+      v27 = (v25 >> 12) & 0xFFFFFFFFFFLL;
+      MiSetProbePagesAhead((__int64)v21);
       v11 = 0;
 LABEL_9:
-      v12 = 48 * v29;
-      v13 = 48 * v29 - 0x220000000000LL;
+      v12 = 48 * v27;
+      v13 = 48 * v27 - 0x220000000000LL;
       v14 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 24), 0x3FuLL) )
       {
@@ -122,14 +120,14 @@ LABEL_9:
       if ( (*(_DWORD *)(v13 + 16) & 0x400LL) == 0 && (MiGetPagePrivilege(v13, 1, 0LL) & 0x10) != 0 )
       {
         v15 = (*(_QWORD *)(v13 + 40) >> 60) & 7;
-        v22 = 0LL;
+        v20 = 0LL;
         if ( v15 == 3 )
         {
-          PagePrivilege = MiGetPagePrivilege(v13, 1, (unsigned __int64)&v22);
+          PagePrivilege = MiGetPagePrivilege(v13, 1, (unsigned __int64)&v20);
           if ( PagePrivilege )
           {
             v17 = (PagePrivilege & 0x20) != 0 ? 256 : 32;
-            if ( (int)KeSetPagePrivilege(v12 / 48, 0LL, &v22, v17) < 0 )
+            if ( (int)KeSetPagePrivilege(v12 / 48, 0LL, &v20, v17) < 0 )
             {
               KeBugCheckEx(0x1Au, 0x5150BuLL, v12 / 48, 0LL, 0LL);
             }
@@ -138,22 +136,22 @@ LABEL_9:
         }
       }
       _InterlockedAnd64((volatile signed __int64 *)(v13 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      *v28 = v29;
-      v10 = v28 + 1;
+      *v26 = v27;
+      v10 = v26 + 1;
       BugCheckParameter3 += 4096LL;
-      ++v28;
-      v25 += 8LL;
-      if ( v25 > v26 )
+      ++v26;
+      v23 += 8LL;
+      if ( v23 > v24 )
       {
-        MiUnlockProbePacketWorkingSet((__int64)v23);
+        MiUnlockProbePacketWorkingSet((__int64)v21);
         MiStoreMarkLockedPagesModified((_DWORD *)BugCheckParameter4);
         goto LABEL_31;
       }
       goto LABEL_4;
     }
-    if ( v30 != 1 )
+    if ( v28 != 1 )
     {
-      v11 = MiFaultInProbeAddress((__int64)v23);
+      v11 = MiFaultInProbeAddress((__int64)v21);
       if ( v11 < 0 )
       {
         ++dword_140E2F144;
@@ -174,8 +172,8 @@ LABEL_9:
     v5 = BugCheckParameter3;
   }
 LABEL_30:
-  MiUnlockProbePacketWorkingSet((__int64)v23);
-  MiUnlockStoreLockedPages(BugCheckParameter4, v18, v19, v20);
+  MiUnlockProbePacketWorkingSet((__int64)v21);
+  MiUnlockStoreLockedPages(BugCheckParameter4, v18);
   if ( v5 )
   {
     if ( !(unsigned int)MmStoreIsVirtualAddressPoisoned(v5) )

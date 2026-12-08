@@ -6,18 +6,16 @@
  *     <none>
  */
 
-unsigned __int64 __fastcall CalcDesktopId(unsigned __int64 a1, int a2, __int64 a3)
+unsigned __int64 __fastcall CalcDesktopId(unsigned __int64 a1, __int64 a2)
 {
-  int v4; // edx
-  int v5; // ecx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 UserSessionState; // rbx
-  __int64 v7; // r8
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( ++*(_QWORD *)(UserSessionState + 64080) == 0xFFFFFFFFLL )
   {
     *(_QWORD *)(UserSessionState + 64080) = 1LL;
   }
-  return ((*(_QWORD *)(W32GetUserSessionState(v5, v4, v7) + 43712) ^ a1) << 32) | *(unsigned int *)(UserSessionState
-                                                                                                  + 64080);
+  return ((*(_QWORD *)(W32GetUserSessionState(v4, v3) + 43712) ^ a1) << 32) | *(unsigned int *)(UserSessionState + 64080);
 }

@@ -16,16 +16,13 @@ char __fastcall MmIsSessionInCurrentServerSilo(unsigned int a1)
   int v3; // edx
   bool v4; // di
   PESILO CurrentServerSilo; // rbp
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  _QWORD *v9; // rcx
+  _QWORD *v6; // rcx
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // rax
   _DWORD *SchedulerAssist; // r9
-  int v15; // edx
-  bool v16; // zf
+  int v12; // edx
+  bool v13; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -42,35 +39,27 @@ char __fastcall MmIsSessionInCurrentServerSilo(unsigned int a1)
   v4 = 0;
   CurrentServerSilo = PsGetCurrentServerSilo();
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
-  v9 = (_QWORD *)qword_140C65AB0;
-  while ( v9 )
+  v6 = (_QWORD *)qword_140C65AB0;
+  while ( v6 )
   {
-    if ( a1 > *((_DWORD *)v9 - 32) )
+    if ( a1 > *((_DWORD *)v6 - 32) )
     {
-      v9 = (_QWORD *)v9[1];
+      v6 = (_QWORD *)v6[1];
     }
     else
     {
-      if ( a1 >= *((_DWORD *)v9 - 32) )
+      if ( a1 >= *((_DWORD *)v6 - 32) )
       {
         break;
       }
-      v9 = (_QWORD *)*v9;
+      v6 = (_QWORD *)*v6;
     }
   }
-  if ( v9 )
+  if ( v6 && (PESILO)v6[81] == CurrentServerSilo && *((_DWORD *)v6 - 32) == a1 && (*((_DWORD *)v6 - 33) & 2) == 0 )
   {
-    if ( (PESILO)v9[81] == CurrentServerSilo && *((_DWORD *)v9 - 32) == a1 )
-    {
-      v6 = (__int64)(v9 - 15);
-      v7 = *(v9 - 15);
-      if ( (*((_DWORD *)v9 - 33) & 2) == 0 )
-      {
-        v4 = v7 != v6;
-      }
-    }
+    v4 = *(v6 - 15) != (_QWORD)(v6 - 15);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v6, v7, v8);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -82,10 +71,10 @@ char __fastcall MmIsSessionInCurrentServerSilo(unsigned int a1)
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v15 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v16 = (v15 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v15;
-      if ( v16 )
+      v12 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v13 = (v12 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v12;
+      if ( v13 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

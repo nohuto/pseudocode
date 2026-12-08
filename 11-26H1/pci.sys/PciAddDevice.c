@@ -439,6 +439,6 @@ LABEL_80:
   }
   PciFpgaControlInit((__int64)DeviceExtension);
   SourceDevice->Flags &= ~0x80u;
-  PciEtwLogStateInit((__int64)DeviceExtension);
+  PciEtwLogStateInit(DeviceExtension);
   return 0LL;
 }

@@ -550,7 +550,7 @@ LABEL_43:
     while ( v7 );
     if ( v3 <= 0x200 && (MiFlags & 0x30) != 0 )
     {
-      MiWakeLargePageRebuild(v80, v17, 0, v80);
+      MiWakeLargePageRebuild(v80, v17, 0);
     }
   }
   return 1LL;

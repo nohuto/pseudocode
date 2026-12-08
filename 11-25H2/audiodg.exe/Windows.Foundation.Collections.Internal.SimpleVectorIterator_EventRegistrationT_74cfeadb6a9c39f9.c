@@ -12,24 +12,19 @@
 __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorIterator<EventRegistrationToken,Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>,XWinRT::PodLifetimeTraits,XWinRT::IntVersionTag,0>::SimpleVectorIterator<EventRegistrationToken,Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>,XWinRT::PodLifetimeTraits,XWinRT::IntVersionTag,0>(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        char a3)
 {
-  char v6; // di
-  bool v7; // sf
-  APTTYPE v8; // eax
+  char v5; // di
+  bool v6; // sf
+  APTTYPE v7; // eax
   APTTYPEQUALIFIER pAptQualifier; // [rsp+30h] [rbp+8h] BYREF
   APTTYPE pAptType; // [rsp+40h] [rbp+18h] BYREF
 
   LOBYTE(pAptType) = a3;
-  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<EventRegistrationToken>>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<EventRegistrationToken>>(
-    (_QWORD *)a1,
-    a2,
-    a3,
-    a4);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<EventRegistrationToken>>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<EventRegistrationToken>>((_QWORD *)a1);
   *(_QWORD *)a1 = &Microsoft::WRL::RuntimeClass<Windows::Foundation::Collections::IIterator<EventRegistrationToken>>::`vftable'{for `Windows::Foundation::Collections::IIterator<EventRegistrationToken>'};
   *(_QWORD *)(a1 + 8) = &Microsoft::WRL::RuntimeClass<Windows::Foundation::Collections::IIterator<EventRegistrationToken>>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource>'};
-  v6 = 0;
+  v5 = 0;
   if ( Microsoft::WRL::Details::ModuleBase::module_ )
   {
     (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
@@ -47,16 +42,16 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::SimpleVectorItera
   XWinRT::IntVersionTag::IntVersionTag((_DWORD *)(a1 + 52), a2);
   pAptType = APTTYPE_STA;
   pAptQualifier = APTTYPEQUALIFIER_NONE;
-  v7 = CoGetApartmentType(&pAptType, &pAptQualifier) < 0;
-  v8 = APTTYPE_MTA;
-  if ( !v7 )
+  v6 = CoGetApartmentType(&pAptType, &pAptQualifier) < 0;
+  v7 = APTTYPE_MTA;
+  if ( !v6 )
   {
-    v8 = pAptType;
+    v7 = pAptType;
   }
-  if ( v8 == APTTYPE_MAINSTA || v8 == APTTYPE_STA )
+  if ( v7 == APTTYPE_MAINSTA || v7 == APTTYPE_STA )
   {
-    v6 = 1;
+    v5 = 1;
   }
-  *(_BYTE *)(a1 + 56) = v6;
+  *(_BYTE *)(a1 + 56) = v5;
   return a1;
 }

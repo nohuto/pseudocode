@@ -28,28 +28,26 @@ void __fastcall MagContextThreadCallout(_QWORD *a1, __int64 a2, _QWORD *a3, int 
   __int64 *v11; // rdx
   int v12; // eax
   __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 **v16; // rax
-  __int64 v17; // r13
-  __int64 v18; // rbp
-  void *v19; // rax
-  __int64 v20; // rax
-  __int64 **v21; // rax
-  __int64 v22; // rbx
-  void *v23; // rax
-  __int64 v24; // rax
-  __int64 **v25; // rax
-  __int64 v26; // rbx
-  void *v27; // rax
-  __int64 v28; // rax
-  __int64 v29; // rcx
-  void *v30; // rcx
-  void *v31; // rcx
-  __int64 v32; // rax
-  __int64 v33; // rcx
-  __int64 v34; // rcx
-  _QWORD *v35; // rax
+  __int64 **v14; // rax
+  __int64 v15; // r13
+  __int64 v16; // rbp
+  void *v17; // rax
+  __int64 v18; // rax
+  __int64 **v19; // rax
+  __int64 v20; // rbx
+  void *v21; // rax
+  __int64 v22; // rax
+  __int64 **v23; // rax
+  __int64 v24; // rbx
+  void *v25; // rax
+  __int64 v26; // rax
+  __int64 v27; // rcx
+  void *v28; // rcx
+  void *v29; // rcx
+  __int64 v30; // rax
+  __int64 v31; // rcx
+  __int64 v32; // rcx
+  _QWORD *v33; // rax
 
   ThreadContext = a3;
   if ( !a3 )
@@ -79,31 +77,31 @@ void __fastcall MagContextThreadCallout(_QWORD *a1, __int64 a2, _QWORD *a3, int 
       v11 = (__int64 *)v7[3];
       if ( v11 == (__int64 *)-1LL )
       {
-        v20 = *(_QWORD *)(ThreadContext[2] + 488LL);
-        if ( *(_DWORD **)(v20 + 240) == v8 )
+        v18 = *(_QWORD *)(ThreadContext[2] + 488LL);
+        if ( *(_DWORD **)(v18 + 240) == v8 )
         {
-          v21 = *(__int64 ***)(v20 + 8);
-          v22 = **v21;
-          v23 = (void *)ReferenceDwmApiPort(*v21, -1LL);
-          DwmAsyncMagnSetDesktopColorTransform(v23, v22, &xmmword_14036C6C0);
+          v19 = *(__int64 ***)(v18 + 8);
+          v20 = **v19;
+          v21 = (void *)ReferenceDwmApiPort(*v19, -1LL);
+          DwmAsyncMagnSetDesktopColorTransform(v21, v20, &xmmword_14036C6C0);
           *(_QWORD *)(*(_QWORD *)(ThreadContext[2] + 488LL) + 240LL) = 0LL;
         }
-        v24 = *(_QWORD *)(ThreadContext[2] + 488LL);
-        if ( *(_DWORD **)(v24 + 232) == v8 )
+        v22 = *(_QWORD *)(ThreadContext[2] + 488LL);
+        if ( *(_DWORD **)(v22 + 232) == v8 )
         {
-          v25 = *(__int64 ***)(v24 + 8);
-          v26 = **v25;
-          v27 = (void *)ReferenceDwmApiPort(*v25, v11);
-          DwmAsyncMagnSetDesktopTransform(v27, v26, (__int64 *)&unk_14036C6B0, 0, 0);
+          v23 = *(__int64 ***)(v22 + 8);
+          v24 = **v23;
+          v25 = (void *)ReferenceDwmApiPort(*v23, v11);
+          DwmAsyncMagnSetDesktopTransform(v25, v24, (__int64 *)&unk_14036C6B0, 0, 0);
           *(_QWORD *)(*(_QWORD *)(ThreadContext[2] + 488LL) + 232LL) = 0LL;
         }
         if ( (unsigned int)Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline() )
         {
-          v28 = ThreadContext[2];
-          v29 = *(_QWORD *)(v28 + 488);
-          if ( *(_QWORD *)(v29 + 248) == v28 )
+          v26 = ThreadContext[2];
+          v27 = *(_QWORD *)(v26 + 488);
+          if ( *(_QWORD *)(v27 + 248) == v26 )
           {
-            MagpResetDesktopMonitorRenderTransforms(v29);
+            MagpResetDesktopMonitorRenderTransforms(v27);
           }
         }
       }
@@ -114,11 +112,11 @@ void __fastcall MagContextThreadCallout(_QWORD *a1, __int64 a2, _QWORD *a3, int 
         {
           if ( (unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
           {
-            ChangeCursorSynchronization(0LL, v13, v14, v15);
+            ChangeCursorSynchronization(0LL, v13);
           }
           else
           {
-            ChangeComposableCursor(0LL, v13, v14, v15);
+            ChangeComposableCursor(0LL, v13);
           }
           v8[4] &= ~0x40u;
           v12 = v8[4];
@@ -126,18 +124,18 @@ void __fastcall MagContextThreadCallout(_QWORD *a1, __int64 a2, _QWORD *a3, int 
         }
         if ( (v12 & 0x20) == 0 )
         {
-          v16 = *(__int64 ***)(*(_QWORD *)(ThreadContext[2] + 488LL) + 8LL);
-          v17 = **v16;
+          v14 = *(__int64 ***)(*(_QWORD *)(ThreadContext[2] + 488LL) + 8LL);
+          v15 = **v14;
           if ( v11 )
           {
-            v18 = *v11;
+            v16 = *v11;
           }
           else
           {
-            v18 = 0LL;
+            v16 = 0LL;
           }
-          v19 = (void *)ReferenceDwmApiPort(*v16, v11);
-          DwmAsyncMagnDestroy(v19, v18, v17);
+          v17 = (void *)ReferenceDwmApiPort(*v14, v11);
+          DwmAsyncMagnDestroy(v17, v16, v15);
           v7 = v8;
         }
         if ( *v10 )
@@ -145,39 +143,39 @@ void __fastcall MagContextThreadCallout(_QWORD *a1, __int64 a2, _QWORD *a3, int 
           HMAssignmentUnlock((__int64)v10);
         }
       }
-      v30 = (void *)v7[29];
-      if ( v30 )
+      v28 = (void *)v7[29];
+      if ( v28 )
       {
-        Win32FreePool(v30);
+        Win32FreePool(v28);
       }
-      v31 = (void *)v7[32];
-      if ( v31 )
+      v29 = (void *)v7[32];
+      if ( v29 )
       {
-        Win32FreePool(v31);
+        Win32FreePool(v29);
       }
       Win32FreePool(v8);
     }
     if ( (unsigned int)Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline() )
     {
-      v32 = ThreadContext[2];
-      v33 = *(_QWORD *)(v32 + 488);
-      if ( v33 )
+      v30 = ThreadContext[2];
+      v31 = *(_QWORD *)(v30 + 488);
+      if ( v31 )
       {
-        if ( *(_QWORD *)(v33 + 1800) == v32 )
+        if ( *(_QWORD *)(v31 + 1800) == v30 )
         {
-          MagpClearDesktopMonitorInputTransforms(v33);
+          MagpClearDesktopMonitorInputTransforms(v31);
         }
       }
     }
-    v34 = *ThreadContext;
+    v32 = *ThreadContext;
     if ( *(_QWORD **)(*ThreadContext + 8LL) != ThreadContext
-      || (v35 = (_QWORD *)ThreadContext[1], (_QWORD *)*v35 != ThreadContext) )
+      || (v33 = (_QWORD *)ThreadContext[1], (_QWORD *)*v33 != ThreadContext) )
     {
 LABEL_42:
       __fastfail(3u);
     }
-    *v35 = v34;
-    *(_QWORD *)(v34 + 8) = v35;
+    *v33 = v32;
+    *(_QWORD *)(v32 + 8) = v33;
     Win32FreePool(ThreadContext);
     *(_QWORD *)(a2 + 1360) &= ~8uLL;
   }

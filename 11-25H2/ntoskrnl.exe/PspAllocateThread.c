@@ -421,7 +421,7 @@ LABEL_74:
   *((_QWORD *)v29 + 218) = v29 + 1744;
   *((_QWORD *)v29 + 239) = 0LL;
   v33 = (volatile signed __int64 *)(v29 + 1424);
-  v34 = KeAbPreAcquire((__int64)(v29 + 1424), 0LL, 0LL);
+  v34 = KeAbPreAcquire((__int64)(v29 + 1424), 0LL);
   v35 = v34;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v29 + 356, 0LL) )
   {

@@ -30,7 +30,7 @@ __int64 __fastcall sub_1409075F0(__int64 a1, __int64 a2)
   CurrentThread = KeGetCurrentThread();
   v3 = (signed __int64 *)(a1 + 224);
   --CurrentThread->SpecialApcDisable;
-  v6 = KeAbPreAcquire(a1 + 224, 0LL, 0LL);
+  v6 = KeAbPreAcquire(a1 + 224, 0LL);
   if ( _InterlockedCompareExchange64(v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3, 0, v6, (__int64)v3);

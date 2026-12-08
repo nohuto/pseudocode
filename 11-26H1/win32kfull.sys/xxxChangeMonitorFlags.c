@@ -9,71 +9,63 @@
  *     xxxCsEvent
  */
 
-__int64 __fastcall xxxChangeMonitorFlags(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall xxxChangeMonitorFlags(__int64 a1, __int64 a2)
 {
-  int v4; // esi
-  int v5; // ebp
-  __int64 v6; // rdi
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  int v11; // r14d
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rbx
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  int v21; // eax
+  int v2; // esi
+  int v3; // ebp
+  __int64 v4; // rdi
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  int v7; // r14d
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // rbx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  int v13; // eax
   __int64 UserSessionState; // rax
   __int64 result; // rax
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  _DWORD v28[4]; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  _DWORD v18[4]; // [rsp+20h] [rbp-38h] BYREF
 
-  v4 = a2;
-  v5 = *(_DWORD *)(a1 + 40) ^ a2;
+  v2 = a2;
+  v3 = *(_DWORD *)(a1 + 40) ^ a2;
   *(_DWORD *)(a1 + 40) = a2;
-  v6 = W32GetUserSessionState(a1, a2, a3, a4) + 68036;
-  v11 = *(_DWORD *)(W32GetUserSessionState(v8, v7, v9, v10) + 68032);
-  v16 = 0LL;
-  *(_DWORD *)(W32GetUserSessionState(v13, v12, v14, v15) + 68032) = 0;
+  v4 = W32GetUserSessionState(a1, a2) + 68036;
+  v7 = *(_DWORD *)(W32GetUserSessionState(v6, v5) + 68032);
+  v10 = 0LL;
+  *(_DWORD *)(W32GetUserSessionState(v9, v8) + 68032) = 0;
   do
   {
-    v21 = *(_DWORD *)(v6 + 8 * v16 + 4);
-    if ( (v21 & v5) != 0 )
+    v13 = *(_DWORD *)(v4 + 8 * v10 + 4);
+    if ( (v13 & v3) != 0 )
     {
-      if ( (v21 & v4) != 0 )
+      if ( (v13 & v2) != 0 )
       {
-        ++*(_DWORD *)(v6 + 8 * v16);
+        ++*(_DWORD *)(v4 + 8 * v10);
       }
       else
       {
-        --*(_DWORD *)(v6 + 8 * v16);
+        --*(_DWORD *)(v4 + 8 * v10);
       }
     }
-    if ( *(_DWORD *)(v6 + 8 * v16) )
+    if ( *(_DWORD *)(v4 + 8 * v10) )
     {
-      UserSessionState = W32GetUserSessionState(v18, v17, v19, v20);
-      v18 = *(unsigned int *)(v6 + 8 * v16 + 4);
-      *(_DWORD *)(UserSessionState + 68032) |= v18;
+      UserSessionState = W32GetUserSessionState(v12, v11);
+      v12 = *(unsigned int *)(v4 + 8 * v10 + 4);
+      *(_DWORD *)(UserSessionState + 68032) |= v12;
     }
-    ++v16;
+    ++v10;
   }
-  while ( v16 < 10 );
-  result = W32GetUserSessionState(v18, v17, v19, v20);
-  if ( v11 != *(_DWORD *)(result + 68032) )
+  while ( v10 < 10 );
+  result = W32GetUserSessionState(v12, v11);
+  if ( v7 != *(_DWORD *)(result + 68032) )
   {
-    v28[0] = 0;
-    v28[1] = 0x40000;
-    v28[2] = *(_DWORD *)(W32GetUserSessionState(v25, v24, v26, v27) + 68032);
-    return xxxCsEvent(v28, 4u);
+    v18[0] = 0;
+    v18[1] = 0x40000;
+    v18[2] = *(_DWORD *)(W32GetUserSessionState(v17, v16) + 68032);
+    return xxxCsEvent(v18, 4u);
   }
   return result;
 }

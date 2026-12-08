@@ -35,15 +35,14 @@ __int64 __fastcall MiSegmentDelete(__int64 a1)
   unsigned __int64 v10; // r14
   __int64 v11; // rbx
   __int64 ControlAreaPartition; // rax
-  __int64 v14; // r9
-  BOOL v15; // [rsp+50h] [rbp+8h]
+  BOOL v14; // [rsp+50h] [rbp+8h]
 
   v1 = *(_QWORD *)a1;
   v2 = (volatile __int64 *)(a1 + 64);
   v3 = *(_DWORD *)(a1 + 56);
   v5 = *(_DWORD *)(*(_QWORD *)a1 + 12LL);
   v6 = a1 + 128;
-  v15 = *(_QWORD *)(a1 + 64) != 0LL;
+  v14 = *(_QWORD *)(a1 + 64) != 0LL;
   if ( (v3 & 0xA0) != 0x80 )
   {
     v6 = 0LL;
@@ -86,7 +85,7 @@ __int64 __fastcall MiSegmentDelete(__int64 a1)
   if ( v10 )
   {
     ControlAreaPartition = MiGetControlAreaPartition(a1);
-    MiReturnCrossPartitionSectionCharges(ControlAreaPartition, v15, v10, v14);
+    MiReturnCrossPartitionSectionCharges(ControlAreaPartition, v14, v10);
   }
   if ( (*(_BYTE *)(a1 + 56) & 0x20) == 0 && (v3 & 0x80u) != 0 )
   {

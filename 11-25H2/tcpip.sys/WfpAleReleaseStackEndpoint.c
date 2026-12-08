@@ -11,17 +11,17 @@
  *     UdpDereferenceEndpoint
  */
 
-void __fastcall WfpAleReleaseStackEndpoint(__int64 a1, __int64 a2)
+void __fastcall WfpAleReleaseStackEndpoint(__int64 a1, int a2)
 {
   if ( a1 != -1 )
   {
-    switch ( (_DWORD)a2 )
+    switch ( a2 )
     {
       case 2:
         TcpDereferenceListener(a1);
         break;
       case 3:
-        TcpDereferenceTcb(a1, a2);
+        TcpDereferenceTcb(a1);
         break;
       case 4:
         UdpDereferenceEndpoint(a1);

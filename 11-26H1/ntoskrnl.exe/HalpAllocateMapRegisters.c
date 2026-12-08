@@ -77,7 +77,7 @@ __int64 __fastcall HalpAllocateMapRegisters(__int64 a1, ULONG a2, unsigned int a
 LABEL_20:
       while ( v11 )
       {
-        IoFreeMapRegistersThunk(v7, *(_QWORD *)(a4 + 16LL * --v11), a2);
+        IoFreeMapRegistersThunk(v7, *(_QWORD *)(a4 + 16LL * --v11));
       }
       return 3221225626LL;
     }

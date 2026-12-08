@@ -115,33 +115,32 @@
  */
 
 LeaveEnterUserCritIfAcquired *__fastcall LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired(
-        LeaveEnterUserCritIfAcquired *this,
-        __int64 a2)
+        LeaveEnterUserCritIfAcquired *this)
 {
-  int v3; // eax
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  int v6; // ebx
+  int v2; // eax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  int v5; // ebx
   __int64 *CurrentThreadWin32Thread; // rax
-  __int64 v8; // rax
+  __int64 v7; // rax
 
-  v3 = GET_USERCRIT_DISPOSITION(this, a2);
-  v6 = 0;
-  *(_DWORD *)this = v3;
+  v2 = GET_USERCRIT_DISPOSITION();
+  v5 = 0;
+  *(_DWORD *)this = v2;
   *((_DWORD *)this + 1) = 1;
-  if ( v3 )
+  if ( v2 )
   {
-    CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v5, v4);
+    CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v4, v3);
     if ( CurrentThreadWin32Thread )
     {
-      v8 = *CurrentThreadWin32Thread;
+      v7 = *CurrentThreadWin32Thread;
     }
     else
     {
-      v8 = 0LL;
+      v7 = 0LL;
     }
-    LOBYTE(v6) = *(_BYTE *)(v8 + 1764) != 1;
-    *((_DWORD *)this + 1) = v6;
+    LOBYTE(v5) = *(_BYTE *)(v7 + 1764) != 1;
+    *((_DWORD *)this + 1) = v5;
     UserSessionSwitchLeaveCrit();
   }
   return this;

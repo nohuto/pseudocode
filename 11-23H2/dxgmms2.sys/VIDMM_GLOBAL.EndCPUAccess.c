@@ -37,15 +37,7 @@ __int64 __fastcall VIDMM_GLOBAL::EndCPUAccess(
   if ( (v5 & 0xFFFFFFFE) != 0 )
   {
     WdLogSingleEntry1(1LL, 8752LL);
-    DxgkLogInternalTriageEvent(
-      v12,
-      0x40000LL,
-      v13,
-      (__int64)L"Trying to end CPU access with invalid flags.",
-      8752LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v12, 0x40000LL, v13);
     return 3221225712LL;
   }
   v7 = (__int64)**a2;
@@ -58,15 +50,7 @@ __int64 __fastcall VIDMM_GLOBAL::EndCPUAccess(
   if ( *((_BYTE *)v8 + 80) )
   {
     WdLogSingleEntry1(1LL, 8768LL);
-    DxgkLogInternalTriageEvent(
-      v14,
-      0x40000LL,
-      v15,
-      (__int64)L"Unlock and Unlock2 calls are mixed",
-      8768LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v14, 0x40000LL, v15);
     return 3221225485LL;
   }
   if ( (*((_DWORD *)v8 + 18) & 0x2000) != 0 )

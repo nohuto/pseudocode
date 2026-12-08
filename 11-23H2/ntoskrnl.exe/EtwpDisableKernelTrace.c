@@ -223,7 +223,7 @@ LABEL_44:
   }
   if ( (*v9 & 0x880000) != 0 && (!a1 || (a1[1] & 0x880000) == 0) )
   {
-    KeCancelTimer2((__int64)&EtwpMemInfoTimer, 0LL);
+    KeCancelTimer2((__int64)&EtwpMemInfoTimer);
   }
   return EtwpUpdateFileInfoDriverState(a1, (_DWORD *)a2, 0, a3, a4);
 }

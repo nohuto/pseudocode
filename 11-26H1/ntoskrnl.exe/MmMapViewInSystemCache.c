@@ -140,7 +140,7 @@ __int64 __fastcall MmMapViewInSystemCache(
     v11 = v58;
     SubsectionNode = PagefileSubsection;
   }
-  result = MiAddViewsForSection((LONG **)SubsectionNode, v11 + v12, 3u);
+  result = MiAddViewsForSection((LONG **)SubsectionNode, v11 + v12, 3);
   if ( (int)result < 0 )
   {
     ++dword_140E37C60;

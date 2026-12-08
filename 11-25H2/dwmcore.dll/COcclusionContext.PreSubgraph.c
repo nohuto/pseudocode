@@ -712,7 +712,7 @@ LABEL_48:
             if ( (char *)v83 == (char *)CVisualReferenceController::GetVisualNoRef )
             {
               *(_QWORD *)&v277.left = v82 + 80;
-              v84 = wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v82 + 80), 0LL)
+              v84 = wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)(v82 + 80))
                   ? (CRoundedRectangleShape *)CWeakReference<CVisual>::GetTargetResource(**(_QWORD **)&v277.left)
                   : 0LL;
             }

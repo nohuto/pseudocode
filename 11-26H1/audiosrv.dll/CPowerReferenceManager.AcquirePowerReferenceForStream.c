@@ -390,8 +390,7 @@ LABEL_32:
         v39 = lambda_c90e8a76b02d1fc01a85dd002f968322_::_lambda_c90e8a76b02d1fc01a85dd002f968322_(
                 (__int64)&v64,
                 v57[2].m128i_i32[2],
-                (_QWORD *)(*v3 + 64LL),
-                (__int64)v4);
+                (_QWORD *)(*v3 + 64LL));
         v40 = (__int64 *)std::function_void___cdecl_void__::function_void___cdecl_void____lambda_c90e8a76b02d1fc01a85dd002f968322__0_(
                            (__int64)v79,
                            v39);

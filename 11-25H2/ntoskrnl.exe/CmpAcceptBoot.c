@@ -19,12 +19,9 @@ __int64 __fastcall CmpAcceptBoot(__int16 a1)
   unsigned int v2; // ebx
   unsigned __int16 v3; // bx
   __int64 v4; // rcx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
   _EX_RUNDOWN_REF *i; // rcx
   __int64 *NextActiveHive; // rax
-  _EX_RUNDOWN_REF *v10; // rdi
+  _EX_RUNDOWN_REF *v7; // rdi
 
   if ( PsIsCurrentThreadInServerSilo() )
   {
@@ -48,12 +45,12 @@ __int64 __fastcall CmpAcceptBoot(__int16 a1)
       if ( CmpAccessBitForPhase != 2 )
       {
         CmpAccessBitForPhase = 2;
-        if ( (unsigned __int8)CmpAcquireShutdownRundown(v6, v5, v7) )
+        if ( CmpAcquireShutdownRundown() )
         {
-          for ( i = 0LL; ; i = v10 )
+          for ( i = 0LL; ; i = v7 )
           {
             NextActiveHive = CmpGetNextActiveHive(i);
-            v10 = (_EX_RUNDOWN_REF *)NextActiveHive;
+            v7 = (_EX_RUNDOWN_REF *)NextActiveHive;
             if ( !NextActiveHive )
             {
               break;

@@ -106,9 +106,9 @@ unsigned __int64 __fastcall RtlpHpLfhSubsegmentCreate(__int64 a1, unsigned __int
     else
     {
       v24 = *(_QWORD *)a1;
-      if ( (void (__fastcall *)(__int64, unsigned __int64, __int64))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 16)) == RtlpHpSegLfhVsFree )
+      if ( (void (__fastcall *)(__int64, unsigned __int64))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 16)) == RtlpHpSegLfhVsFree )
       {
-        RtlpHpSegLfhVsFree(v24, v19, v13);
+        RtlpHpSegLfhVsFree(v24, v19);
       }
       else
       {

@@ -30,11 +30,9 @@ __int64 __fastcall CInteractionTracker::CalculateCenterPointForAxis(
   unsigned __int32 v15; // ebp
   float MostRecentCenterPoint; // xmm0_4
   InteractionSourceManager *v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  _DWORD v21[10]; // [rsp+30h] [rbp-28h] BYREF
+  _DWORD v19[10]; // [rsp+30h] [rbp-28h] BYREF
   void *retaddr; // [rsp+58h] [rbp+0h]
-  bool v23; // [rsp+78h] [rbp+20h] BYREF
+  bool v21; // [rsp+78h] [rbp+20h] BYREF
 
   v6 = (float *)a6;
   v8 = a5;
@@ -50,7 +48,7 @@ __int64 __fastcall CInteractionTracker::CalculateCenterPointForAxis(
   {
     SourceCenterpointModifierForActiveManipulation = *(CConditionalExpression **)&a1[2 * a5 + 92];
   }
-  v23 = 0;
+  v21 = 0;
   if ( !SourceCenterpointModifierForActiveManipulation )
   {
     goto LABEL_9;
@@ -60,12 +58,12 @@ __int64 __fastcall CInteractionTracker::CalculateCenterPointForAxis(
           a2,
           v11,
           v8 != 2,
-          &v23,
+          &v21,
           v6);
   v15 = v13;
   if ( v13 >= 0 )
   {
-    if ( v23 )
+    if ( v21 )
     {
       return 0;
     }
@@ -91,18 +89,18 @@ LABEL_9:
     }
     else if ( a4 == 1 && InteractionSourceManager::HasActiveManipulation((InteractionSourceManager *)(a1 + 50)) )
     {
-      InteractionSourceManager::GetActiveManipulationCenterpoint(v17, (__int64)v21, v18, v19);
+      InteractionSourceManager::GetActiveManipulationCenterpoint(v17, (__int64)v19);
       if ( v8 )
       {
         if ( v8 != 1 )
         {
           ModuleFailFastForHRESULT(0x80004005, retaddr);
         }
-        MostRecentCenterPoint = *(float *)&v21[1];
+        MostRecentCenterPoint = *(float *)&v19[1];
       }
       else
       {
-        MostRecentCenterPoint = *(float *)v21;
+        MostRecentCenterPoint = *(float *)v19;
       }
       goto LABEL_24;
     }

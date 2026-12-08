@@ -127,7 +127,7 @@ NTSTATUS NtProtectVirtualMemory(
   }
   result = ObpReferenceObjectByHandleWithTag(
              BugCheckParameter1,
-             8u,
+             8,
              (__int64)PsProcessType,
              v22,
              'vPmM',

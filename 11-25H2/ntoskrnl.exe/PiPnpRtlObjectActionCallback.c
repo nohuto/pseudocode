@@ -466,7 +466,7 @@ LABEL_32:
             {
               _InterlockedIncrement((volatile signed __int32 *)(v48 + 8));
               ExReleaseResourceLite(v32);
-              KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+              KeLeaveCriticalRegionThread();
               v49 = v124;
               v50 = 3;
               v51 = BugCheckParameter2;
@@ -693,7 +693,7 @@ LABEL_74:
                 v66 = BugCheckParameter2;
               }
               KeAbPostRelease(v66);
-              KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+              KeLeaveCriticalRegionThread();
               if ( v57 )
               {
                 PiDmObjectRelease((char *)BugCheckParameter2);
@@ -705,7 +705,7 @@ LABEL_74:
       }
 LABEL_112:
       ExReleaseResourceLite(v32);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       CachedObjectPropertyData = -1073741772;
 LABEL_31:
       Object = CachedObjectPropertyData;

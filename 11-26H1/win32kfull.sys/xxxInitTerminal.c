@@ -26,29 +26,28 @@ NTSTATUS __fastcall xxxInitTerminal(struct tagTERMINAL *a1)
   __int64 v15; // rcx
   __int64 v16; // r8
   __int64 v17; // r9
-  int v18; // edx
-  int v19; // ecx
-  __int64 v20; // r8
+  __int64 v18; // rdx
+  __int64 v19; // rcx
   __int64 UserSessionState; // rax
-  int v22; // eax
-  __int64 v23; // rcx
-  __int64 v24; // rax
-  __int64 v25; // rbx
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  int v30; // eax
+  int v21; // eax
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  __int64 v24; // rbx
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // r8
+  __int64 v28; // r9
+  int v29; // eax
   PVOID Object; // [rsp+38h] [rbp-D0h] BYREF
   HANDLE EventHandle; // [rsp+40h] [rbp-C8h] BYREF
   HANDLE ObjectAttributes; // [rsp+48h] [rbp-C0h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes_8; // [rsp+50h] [rbp-B8h] BYREF
-  _BYTE v35[52]; // [rsp+88h] [rbp-80h] BYREF
-  int v36; // [rsp+BCh] [rbp-4Ch]
+  _BYTE v34[52]; // [rsp+88h] [rbp-80h] BYREF
+  int v35; // [rsp+BCh] [rbp-4Ch]
 
   EventHandle = 0LL;
   ObjectAttributes = 0LL;
-  memset_0(v35, 0, 0x3B8uLL);
+  memset_0(v34, 0, 0x3B8uLL);
   memset(&ObjectAttributes_8, 0, sizeof(ObjectAttributes_8));
   if ( *((_QWORD *)a1 + 7) )
   {
@@ -98,7 +97,7 @@ NTSTATUS __fastcall xxxInitTerminal(struct tagTERMINAL *a1)
       goto LABEL_23;
     }
     v2 = (void *)*((_QWORD *)a1 + 5);
-    if ( !(unsigned int)InitCreateSystemThreadsMsg((__int64)v35, 1LL, (__int64)a1) )
+    if ( !(unsigned int)InitCreateSystemThreadsMsg((__int64)v34, 1LL, (__int64)a1) )
     {
       goto LABEL_11;
     }
@@ -107,25 +106,25 @@ NTSTATUS __fastcall xxxInitTerminal(struct tagTERMINAL *a1)
     v13 = *(_QWORD *)(W32GetUserGdiSessionState(v12) + 40);
     if ( PsGetCurrentProcess(v15, v14, v16, v17) == v13 )
     {
-      UserSessionState = W32GetUserSessionState(v19, v18, v20);
-      v22 = LpcRequestPort(*(_QWORD *)(UserSessionState + 72552), (__int64)v35);
+      UserSessionState = W32GetUserSessionState(v19, v18);
+      v21 = LpcRequestPort(*(_QWORD *)(UserSessionState + 72552), (__int64)v34);
     }
     else
     {
       Object = (PVOID)952;
-      v24 = W32GetUserSessionState(v19, v18, v20);
-      v22 = LpcSendWaitReceivePort(
-              *(_QWORD *)(v24 + 72552),
+      v23 = W32GetUserSessionState(v19, v18);
+      v21 = LpcSendWaitReceivePort(
+              *(_QWORD *)(v23 + 72552),
               0x20000LL,
-              (__int64)v35,
-              (__int64)v35,
+              (__int64)v34,
+              (__int64)v34,
               (__int64)&Object,
               0LL);
     }
-    if ( v22 >= 0 )
+    if ( v21 >= 0 )
     {
-      v25 = *(_QWORD *)(W32GetUserGdiSessionState(v23) + 40);
-      if ( PsGetCurrentProcess(v27, v26, v28, v29) == v25 || v36 >= 0 )
+      v24 = *(_QWORD *)(W32GetUserGdiSessionState(v22) + 40);
+      if ( PsGetCurrentProcess(v26, v25, v27, v28) == v24 || v35 >= 0 )
       {
         KeWaitForSingleObject(v2, WrUserRequest, 0, 0, 0LL);
         v11 = 1;
@@ -144,11 +143,11 @@ LABEL_11:
     }
   }
   ObfDereferenceObject(v2);
-  v30 = *(_DWORD *)a1;
+  v29 = *(_DWORD *)a1;
   *((_QWORD *)a1 + 5) = 0LL;
-  if ( (v30 & 8) != 0 )
+  if ( (v29 & 8) != 0 )
   {
-    *(_DWORD *)a1 = v30 & 0xFFFFFFF7;
+    *(_DWORD *)a1 = v29 & 0xFFFFFFF7;
 LABEL_22:
     v6 = STATUS_NO_MEMORY;
 LABEL_23:
@@ -156,6 +155,6 @@ LABEL_23:
     *((_QWORD *)a1 + 7) = 0LL;
     return v6;
   }
-  *(_DWORD *)a1 = v30 | 1;
+  *(_DWORD *)a1 = v29 | 1;
   return 0;
 }

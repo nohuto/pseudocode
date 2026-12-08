@@ -18,7 +18,7 @@ NTSTATUS NtResumeProcess(HANDLE ProcessHandle)
   Object = 0LL;
   v2 = ObpReferenceObjectByHandleWithTag(
          (ULONG_PTR)ProcessHandle,
-         0x800u,
+         2048,
          (__int64)PsProcessType,
          PreviousMode,
          'uSsP',

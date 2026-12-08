@@ -12,37 +12,35 @@
 void __fastcall KiSrcuCheckQuiescent(__int64 a1)
 {
   bool v2; // al
-  __int64 v3; // r9
-  __int64 *v4; // rdi
-  bool v5; // r8
-  __int64 *v6; // rax
-  __int64 v7; // rax
-  __int64 v8; // r8
-  bool v9; // r8
-  __int64 v10; // rcx
+  __int64 *v3; // rdi
+  bool v4; // r8
+  __int64 *v5; // rax
+  __int64 v6; // rax
+  bool v7; // r8
+  __int64 v8; // rcx
+  __int64 **v9; // rax
+  __int64 *v10; // rcx
   __int64 **v11; // rax
-  __int64 *v12; // rcx
-  __int64 **v13; // rax
-  struct _KPRCB *v14; // rcx
-  signed __int32 *v15; // r8
-  signed __int32 v16; // eax
-  signed __int32 v17; // ett
+  struct _KPRCB *v12; // rcx
+  signed __int32 *v13; // r8
+  signed __int32 v14; // eax
+  signed __int32 v15; // ett
   struct _KPRCB *CurrentPrcb; // rcx
-  signed __int32 *v19; // r8
-  signed __int32 v20; // eax
-  signed __int32 v21; // ett
+  signed __int32 *v17; // r8
+  signed __int32 v18; // eax
+  signed __int32 v19; // ett
   signed __int32 *SchedulerAssist; // r8
-  signed __int32 v23; // eax
-  signed __int32 v24; // ett
+  signed __int32 v21; // eax
+  signed __int32 v22; // ett
 
   if ( !*(_QWORD *)(a1 + 14584) )
   {
     return;
   }
   v2 = KeDisableInterrupts();
-  v4 = *(__int64 **)(a1 + 14584);
-  v5 = v2;
-  if ( !v4 )
+  v3 = *(__int64 **)(a1 + 14584);
+  v4 = v2;
+  if ( !v3 )
   {
     if ( !v2 )
     {
@@ -55,14 +53,14 @@ void __fastcall KiSrcuCheckQuiescent(__int64 a1)
       goto LABEL_43;
     }
     _m_prefetchw(SchedulerAssist);
-    v23 = *SchedulerAssist;
+    v21 = *SchedulerAssist;
     do
     {
-      v24 = v23;
-      v23 = _InterlockedCompareExchange(SchedulerAssist, v23 & 0xFFDFFFFF, v23);
+      v22 = v21;
+      v21 = _InterlockedCompareExchange(SchedulerAssist, v21 & 0xFFDFFFFF, v21);
     }
-    while ( v24 != v23 );
-    if ( (v23 & 0x200000) == 0 )
+    while ( v22 != v21 );
+    if ( (v21 & 0x200000) == 0 )
     {
 LABEL_43:
       _enable();
@@ -72,109 +70,108 @@ LABEL_42:
     KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
     goto LABEL_43;
   }
-  v6 = (__int64 *)*v4;
-  if ( *(v4 - 1) )
+  v5 = (__int64 *)*v3;
+  if ( *(v3 - 1) )
   {
-    if ( v4 != v6 )
+    if ( v3 != v5 )
     {
-      *(_QWORD *)(a1 + 14584) = v6;
+      *(_QWORD *)(a1 + 14584) = v5;
     }
   }
   else
   {
-    if ( v6 == v4 )
+    if ( v5 == v3 )
     {
       *(_QWORD *)(a1 + 14584) = 0LL;
     }
     else
     {
-      *(_QWORD *)(a1 + 14584) = v6;
-      v12 = (__int64 *)*v4;
-      v13 = (__int64 **)v4[1];
-      if ( *(__int64 **)(*v4 + 8) != v4 || *v13 != v4 )
+      *(_QWORD *)(a1 + 14584) = v5;
+      v10 = (__int64 *)*v3;
+      v11 = (__int64 **)v3[1];
+      if ( *(__int64 **)(*v3 + 8) != v3 || *v11 != v3 )
       {
 LABEL_13:
         __fastfail(3u);
       }
-      *v13 = v12;
-      v12[1] = (__int64)v13;
+      *v11 = v10;
+      v10[1] = (__int64)v11;
     }
-    v7 = v4[6];
-    *v4 = 0LL;
-    v4[2] = *(_QWORD *)(v7 + 56);
+    v6 = v3[6];
+    *v3 = 0LL;
+    v3[2] = *(_QWORD *)(v6 + 56);
   }
-  if ( v5 )
+  if ( v4 )
   {
-    v14 = KeGetCurrentPrcb();
-    v15 = (signed __int32 *)v14->SchedulerAssist;
-    if ( v15 )
+    v12 = KeGetCurrentPrcb();
+    v13 = (signed __int32 *)v12->SchedulerAssist;
+    if ( v13 )
     {
-      _m_prefetchw(v15);
-      v16 = *v15;
+      _m_prefetchw(v13);
+      v14 = *v13;
       do
       {
-        v17 = v16;
-        v16 = _InterlockedCompareExchange(v15, v16 & 0xFFDFFFFF, v16);
+        v15 = v14;
+        v14 = _InterlockedCompareExchange(v13, v14 & 0xFFDFFFFF, v14);
       }
-      while ( v17 != v16 );
-      if ( (v16 & 0x200000) != 0 )
+      while ( v15 != v14 );
+      if ( (v14 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick((__int64)v14);
+        KiRemoveSystemWorkPriorityKick((__int64)v12);
       }
     }
     _enable();
   }
-  v8 = v4[2];
-  if ( v8 != v4[3] )
+  if ( v3[2] != v3[3] )
   {
-    if ( (*(_QWORD *)v4[5] & *(_QWORD *)(v4[4] + 40)) == 0LL )
+    if ( (*(_QWORD *)v3[5] & *(_QWORD *)(v3[4] + 40)) == 0LL )
     {
-      if ( (unsigned int)KiSrcuReportQuiescent((__int64)(v4 - 1), v4[2], v8, v3) )
+      if ( (unsigned int)KiSrcuReportQuiescent((__int64)(v3 - 1), v3[2]) )
       {
-        KiSrcuFlushCompleted(v4[6]);
+        KiSrcuFlushCompleted(v3[6]);
       }
       return;
     }
-    v9 = KeDisableInterrupts();
-    if ( !*v4 )
+    v7 = KeDisableInterrupts();
+    if ( !*v3 )
     {
-      v10 = *(_QWORD *)(a1 + 14584);
-      if ( v10 )
+      v8 = *(_QWORD *)(a1 + 14584);
+      if ( v8 )
       {
-        v11 = *(__int64 ***)(v10 + 8);
-        if ( *v11 != (__int64 *)v10 )
+        v9 = *(__int64 ***)(v8 + 8);
+        if ( *v9 != (__int64 *)v8 )
         {
           goto LABEL_13;
         }
-        *v4 = v10;
-        v4[1] = (__int64)v11;
-        *v11 = v4;
-        *(_QWORD *)(v10 + 8) = v4;
+        *v3 = v8;
+        v3[1] = (__int64)v9;
+        *v9 = v3;
+        *(_QWORD *)(v8 + 8) = v3;
       }
       else
       {
-        v4[1] = (__int64)v4;
-        *v4 = (__int64)v4;
-        *(_QWORD *)(a1 + 14584) = v4;
+        v3[1] = (__int64)v3;
+        *v3 = (__int64)v3;
+        *(_QWORD *)(a1 + 14584) = v3;
       }
     }
-    if ( v9 )
+    if ( v7 )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v19 = (signed __int32 *)CurrentPrcb->SchedulerAssist;
-      if ( !v19 )
+      v17 = (signed __int32 *)CurrentPrcb->SchedulerAssist;
+      if ( !v17 )
       {
         goto LABEL_43;
       }
-      _m_prefetchw(v19);
-      v20 = *v19;
+      _m_prefetchw(v17);
+      v18 = *v17;
       do
       {
-        v21 = v20;
-        v20 = _InterlockedCompareExchange(v19, v20 & 0xFFDFFFFF, v20);
+        v19 = v18;
+        v18 = _InterlockedCompareExchange(v17, v18 & 0xFFDFFFFF, v18);
       }
-      while ( v21 != v20 );
-      if ( (v20 & 0x200000) == 0 )
+      while ( v19 != v18 );
+      if ( (v18 & 0x200000) == 0 )
       {
         goto LABEL_43;
       }

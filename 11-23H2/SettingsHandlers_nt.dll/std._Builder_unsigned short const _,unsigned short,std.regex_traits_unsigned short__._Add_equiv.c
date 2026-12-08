@@ -40,7 +40,7 @@ __int64 __fastcall std::_Builder<unsigned short const *,unsigned short,std::rege
   v7 = *(_QWORD *)(a1 + 8);
   std::_Regex_traits<unsigned short>::transform_primary<unsigned short const *>(
     *(__int64 **)(a1 + 24),
-    (__int64)v22,
+    v22,
     a2,
     (__int64)a3,
     v17);

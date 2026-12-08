@@ -41,14 +41,14 @@ __int64 __fastcall EditionLLMouseWheelHook(__int64 a1, __int64 a2, __int64 *a3, 
   {
     v10 = gptiCurrent;
   }
-  Valid = (struct tagHOOK *)PhkFirstValid(v10, 14LL);
+  Valid = (struct tagHOOK *)PhkFirstValid(v10, 14);
   if ( Valid )
   {
     InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v16, "LowLevelMouseWheelHook", 0LL);
     v12 = *(_QWORD *)(gptiCurrent + 1424LL);
     v15 = 0;
     *(_QWORD *)(gptiCurrent + 1424LL) = a1;
-    v13 = xxxCallHook2(Valid, 0LL, v9, a1, &v15, 0);
+    v13 = xxxCallHook2(Valid, 0, v9, a1, &v15, 0);
     *(_QWORD *)(gptiCurrent + 1424LL) = v12;
     if ( v13 )
     {

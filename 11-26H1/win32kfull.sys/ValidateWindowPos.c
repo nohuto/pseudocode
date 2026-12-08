@@ -14,92 +14,86 @@ __int64 __fastcall ValidateWindowPos(struct tagCVR *a1, struct tagWND *a2)
   unsigned int v5; // edi
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
+  __int64 v8; // rdx
+  __int64 v9; // rcx
   __int64 UserSessionState; // rbx
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // rbx
-  _QWORD *v20; // r15
-  _QWORD *v21; // rbx
-  __int64 v22; // rax
-  __int64 v23; // rsi
-  __int64 v24; // rcx
-  __int64 v25; // rax
-  __int64 v26; // r15
-  char v27; // dl
-  __int64 v28; // rcx
-  _QWORD *v29; // rax
-  __int64 v30; // r9
-  char v31; // r10
-  __int64 v32; // rax
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rbx
+  _QWORD *v14; // r15
+  _QWORD *v15; // rbx
+  __int64 v16; // rax
+  __int64 v17; // rsi
+  __int64 v18; // rcx
+  __int64 v19; // rax
+  __int64 v20; // r15
+  char v21; // dl
+  __int64 v22; // rcx
+  _QWORD *v23; // rax
+  __int64 v24; // r9
+  char v25; // r10
+  __int64 v26; // rax
 
   v2 = *(_QWORD *)a1;
   PsGetCurrentThreadWin32Thread(a1, a2);
   v5 = 0;
-  v11 = *(_QWORD *)(W32GetUserSessionState(v7, v6, v8, v9) + 21040);
-  if ( (unsigned __int64)(unsigned __int16)v2 >= *(_QWORD *)(v11 + 8) )
+  v9 = *(_QWORD *)(W32GetUserSessionState(v7, v6) + 21040);
+  if ( (unsigned __int64)(unsigned __int16)v2 >= *(_QWORD *)(v9 + 8) )
   {
     return 0LL;
   }
-  UserSessionState = W32GetUserSessionState(v11, v10, v12, v13);
-  v19 = *(_DWORD *)(W32GetUserSessionState(v16, v15, v17, v18) + 21064) * (unsigned int)(unsigned __int16)v2
+  UserSessionState = W32GetUserSessionState(v9, v8);
+  v13 = *(_DWORD *)(W32GetUserSessionState(v12, v11) + 21064) * (unsigned int)(unsigned __int16)v2
       + *(_QWORD *)(UserSessionState + 21056);
-  v20 = (_QWORD *)HMPkheFromPhe(v19);
+  v14 = (_QWORD *)HMPkheFromPhe(v13);
   LOWORD(v2) = WORD1(v2) & 0x7FFF;
-  if ( (WORD1(v2) & 0x7FFF) != *(_WORD *)(v19 + 26)
+  if ( (WORD1(v2) & 0x7FFF) != *(_WORD *)(v13 + 26)
     && (_WORD)v2 != 0x7FFF
     && ((_WORD)v2 || !PsGetCurrentProcessWow64Process()) )
   {
     return 0LL;
   }
-  if ( (*(_BYTE *)(v19 + 25) & 1) != 0 )
+  if ( (*(_BYTE *)(v13 + 25) & 1) != 0 )
   {
     return 0LL;
   }
-  if ( *(_BYTE *)(v19 + 24) != 1 )
+  if ( *(_BYTE *)(v13 + 24) != 1 )
   {
     return 0LL;
   }
-  v21 = (_QWORD *)*v20;
-  if ( !*v20 )
+  v15 = (_QWORD *)*v14;
+  if ( !*v14 )
   {
     return 0LL;
   }
-  *((_QWORD *)a1 + 13) = v21[2];
+  *((_QWORD *)a1 + 13) = v15[2];
   if ( (*((_DWORD *)a1 + 8) & 4) != 0 )
   {
     return 1LL;
   }
-  v22 = v21[3];
-  v23 = 0LL;
-  if ( v22 )
+  v16 = v15[3];
+  v17 = 0LL;
+  if ( v16 )
   {
-    v24 = *(_QWORD *)(v22 + 8);
-    if ( v24 )
+    v18 = *(_QWORD *)(v16 + 8);
+    if ( v18 )
     {
-      v23 = *(_QWORD *)(v24 + 24);
+      v17 = *(_QWORD *)(v18 + 24);
     }
   }
-  v25 = v21[5];
-  v26 = v21[13];
-  v27 = *(_BYTE *)(v25 + 19);
-  if ( v27 < 0 )
+  v19 = v15[5];
+  v20 = v15[13];
+  v21 = *(_BYTE *)(v19 + 19);
+  if ( v21 < 0 )
   {
     return 0LL;
   }
-  v28 = *((_QWORD *)a1 + 1);
-  switch ( v28 )
+  v22 = *((_QWORD *)a1 + 1);
+  switch ( v22 )
   {
     case -1LL:
     case -2LL:
-      if ( v26 != v23 )
+      if ( v20 != v17 )
       {
         return 0LL;
       }
@@ -107,14 +101,14 @@ __int64 __fastcall ValidateWindowPos(struct tagCVR *a1, struct tagWND *a2)
     case 0LL:
       if ( a2 )
       {
-        if ( v26 != v23 || ((v27 & 4 ^ (*(unsigned __int8 *)(v25 + 24) >> 1) & 4) & 0xFFFFFFFC) != 0 )
+        if ( v20 != v17 || ((v21 & 4 ^ (*(unsigned __int8 *)(v19 + 24) >> 1) & 4) & 0xFFFFFFFC) != 0 )
         {
           goto LABEL_38;
         }
-        v32 = *((_QWORD *)a2 + 14);
+        v26 = *((_QWORD *)a2 + 14);
 LABEL_34:
-        if ( !v32
-          || ((*(_BYTE *)(*(_QWORD *)(v32 + 40) + 19LL) & 4 ^ (*(unsigned __int8 *)(*(_QWORD *)(v32 + 40) + 24LL) >> 1) & 4) & 0xFFFFFFFC) == 0 )
+        if ( !v26
+          || ((*(_BYTE *)(*(_QWORD *)(v26 + 40) + 19LL) & 4 ^ (*(unsigned __int8 *)(*(_QWORD *)(v26 + 40) + 24LL) >> 1) & 4) & 0xFFFFFFFC) == 0 )
         {
           goto LABEL_38;
         }
@@ -129,13 +123,13 @@ LABEL_37:
       }
       return 1LL;
   }
-  v29 = (_QWORD *)HMValidateHandleNoSecure(v28, 1);
-  if ( !v29 || (v30 = v29[5], v31 = *(_BYTE *)(v30 + 19), v31 < 0) )
+  v23 = (_QWORD *)HMValidateHandleNoSecure(v22, 1);
+  if ( !v23 || (v24 = v23[5], v25 = *(_BYTE *)(v24 + 19), v25 < 0) )
   {
     UserSetLastError(6);
     return 0LL;
   }
-  if ( v21 == v29 || v21[13] != v29[13] )
+  if ( v15 == v23 || v15[13] != v23[13] )
   {
     return 0LL;
   }
@@ -143,19 +137,19 @@ LABEL_37:
   {
     return 1LL;
   }
-  if ( v26 == v23 )
+  if ( v20 == v17 )
   {
-    if ( ((*(_BYTE *)(v21[5] + 19LL) & 4 ^ (*(unsigned __int8 *)(v21[5] + 24LL) >> 1) & 4) & 0xFFFFFFFC) == 0 )
+    if ( ((*(_BYTE *)(v15[5] + 19LL) & 4 ^ (*(unsigned __int8 *)(v15[5] + 24LL) >> 1) & 4) & 0xFFFFFFFC) == 0 )
     {
-      v32 = v29[11];
+      v26 = v23[11];
       goto LABEL_34;
     }
-    if ( ((v31 & 4 ^ (*(unsigned __int8 *)(v30 + 24) >> 1) & 4) & 0xFFFFFFFC) == 0 )
+    if ( ((v25 & 4 ^ (*(unsigned __int8 *)(v24 + 24) >> 1) & 4) & 0xFFFFFFFC) == 0 )
     {
       return 0LL;
     }
   }
 LABEL_38:
-  LOBYTE(v5) = a2 == (struct tagWND *)v21[13];
+  LOBYTE(v5) = a2 == (struct tagWND *)v15[13];
   return v5;
 }

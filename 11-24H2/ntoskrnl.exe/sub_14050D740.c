@@ -4879,7 +4879,7 @@ LABEL_2740:
           v1829 = v1819 & 0x7FFFFFFF;
           goto LABEL_2799;
         }
-        v1829 = sub_140BF1680(v20, (__int64 *)(*((_QWORD *)v1979 + 4) + *v1809), v1812);
+        v1829 = sub_140BF1680(v20, (const char *)(*((_QWORD *)v1979 + 4) + *v1809), v1812);
         *(_DWORD *)(v20 + 2120) += 8 * v1812;
         if ( (*(_DWORD *)(v20 + 2524) & 0x800) == 0 )
         {
@@ -6193,7 +6193,7 @@ LABEL_466:
       *(_QWORD *)(v1701 + 2728) = v1979;
       v1773 = KeGetCurrentIrql();
       __writecr8(2uLL);
-      RtlInitMinimalBarrier((_DWORD *)(v1701 + 2696), **(_DWORD **)(v1701 + 1520), 0LL);
+      RtlInitMinimalBarrier((_DWORD *)(v1701 + 2696), **(_DWORD **)(v1701 + 1520));
       v1701 = (*(__int64 (__fastcall **)(__int64, __int64))(v1701 + 1096))(
                 v1701 + *(unsigned int *)(v1701 + 2068),
                 v1701);

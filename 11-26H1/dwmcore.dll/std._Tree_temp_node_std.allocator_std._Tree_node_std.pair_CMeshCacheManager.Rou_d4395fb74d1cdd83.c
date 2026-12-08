@@ -34,8 +34,7 @@ _QWORD *std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<CMeshCache
   ____0AEBURoundedRectangleCacheKey_CMeshCacheManager____Z__V___pair___CBURoundedRectangleCacheKey_CMeshCacheManager__V__com_ptr_t_VVertexAAOffsetsResource_Mesh__Uerr_returncode_policy_wil___wil___std__QEAA_Upiecewise_construct_t_1_V__tuple_AEBURoundedRectangleCacheKey_CMeshCacheManager___1_V__tuple___V_1__Z(
     (__int64)v5 + 32,
     (__int64)v6,
-    (_OWORD **)va,
-    (__int64)v9);
+    (_OWORD **)va);
   *(_QWORD *)a1[1] = a3;
   v7 = 0LL;
   *(_QWORD *)(a1[1] + 8LL) = a3;

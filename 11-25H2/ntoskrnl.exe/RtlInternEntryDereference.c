@@ -61,9 +61,9 @@ void __fastcall RtlInternEntryDereference(__int64 a1, volatile signed __int64 *a
         break;
       }
     }
-    if ( *(__int64 (**)(__int64, __int64))(*(_QWORD *)(a1 + 16) + 24LL) == PopEtInternerUnlock )
+    if ( *(__int64 (**)())(*(_QWORD *)(a1 + 16) + 24LL) == PopEtInternerUnlock )
     {
-      PopEtInternerUnlock(a1, 0LL);
+      PopEtInternerUnlock();
     }
     else
     {

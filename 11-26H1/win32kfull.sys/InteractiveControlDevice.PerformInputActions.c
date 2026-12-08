@@ -14,72 +14,57 @@
 void __fastcall InteractiveControlDevice::PerformInputActions(
         InteractiveControlDevice *this,
         struct InteractiveControlInput *a2,
-        __int64 a3,
-        __int64 a4)
+        unsigned int a3)
 {
-  int v4; // esi
-  unsigned int v5; // edi
+  int v3; // esi
   __int64 UserSessionState; // rax
-  __int64 v9; // rdx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
   __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // r8
-  __int64 v14; // r9
-  __int64 v15; // rcx
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // rdx
-  __int64 v19; // [rsp+20h] [rbp-20h]
-  __int64 v20; // [rsp+28h] [rbp-18h]
-  __int16 v21; // [rsp+30h] [rbp-10h] BYREF
-  __int16 v22; // [rsp+32h] [rbp-Eh]
-  int v23; // [rsp+34h] [rbp-Ch]
-  __int64 v24; // [rsp+38h] [rbp-8h]
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  __int64 v14; // [rsp+20h] [rbp-20h]
+  __int64 v15; // [rsp+28h] [rbp-18h]
+  __int16 v16; // [rsp+30h] [rbp-10h] BYREF
+  __int16 v17; // [rsp+32h] [rbp-Eh]
+  int v18; // [rsp+34h] [rbp-Ch]
+  __int64 v19; // [rsp+38h] [rbp-8h]
 
-  v4 = a3 & 0x40;
-  v5 = a3;
+  v3 = a3 & 0x40;
   if ( (a3 & 0x200) != 0 || (a3 & 0x40) != 0 )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)this, (_DWORD)a2, a3);
-    LODWORD(v20) = 2;
-    LODWORD(v19) = 0;
+    UserSessionState = W32GetUserSessionState(this, a2);
+    LODWORD(v15) = 2;
+    LODWORD(v14) = 0;
     CInputGlobals::UpdateInputGlobals(
       *(_QWORD *)(UserSessionState + 3048),
       (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
      * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64,
       4LL,
       0LL,
-      v19,
-      v20);
+      v14,
+      v15);
   }
-  InteractiveControlDevice::DetectPressAndHoldGesture(this, a2, v5, a4);
-  if ( v4 )
+  InteractiveControlDevice::DetectPressAndHoldGesture(this, a2, a3);
+  if ( v3 )
   {
-    v21 = *((_WORD *)this + 196);
-    v22 = 0;
-    v23 = 0;
-    v24 = 1LL;
-    InteractiveControlDevice::SendHapticFeedbackOutput(
-      this,
-      (const struct _SIMPLEHAPTICCTRL_FEEDBACK_DATA *)&v21,
-      v11,
-      v12);
+    v16 = *((_WORD *)this + 196);
+    v17 = 0;
+    v18 = 0;
+    v19 = 1LL;
+    InteractiveControlDevice::SendHapticFeedbackOutput(this, (const struct _SIMPLEHAPTICCTRL_FEEDBACK_DATA *)&v16);
   }
-  if ( (v5 & 0x80u) != 0
+  if ( (a3 & 0x80u) != 0
     && !*((_DWORD *)this + 15)
-    && *((_DWORD *)InteractiveControlManager::Instance(v10, v9, v11, v12) + 21)
+    && *((_DWORD *)InteractiveControlManager::Instance(v9, v8) + 21)
     && !*((_DWORD *)this + 16) )
   {
-    v21 = *((_WORD *)this + 197);
-    v22 = 0;
-    v23 = 0;
-    v24 = 1LL;
-    InteractiveControlDevice::SendHapticFeedbackOutput(
-      this,
-      (const struct _SIMPLEHAPTICCTRL_FEEDBACK_DATA *)&v21,
-      v13,
-      v14);
+    v16 = *((_WORD *)this + 197);
+    v17 = 0;
+    v18 = 0;
+    v19 = 1LL;
+    InteractiveControlDevice::SendHapticFeedbackOutput(this, (const struct _SIMPLEHAPTICCTRL_FEEDBACK_DATA *)&v16);
   }
   if ( *((_QWORD *)this + 43) != -1LL )
   {
@@ -88,32 +73,32 @@ void __fastcall InteractiveControlDevice::PerformInputActions(
       InteractiveControlDevice::DestroyDeadzone(this);
       InteractiveControlDevice::CreateDeadzone(this);
     }
-    if ( (v5 & 0x400) != 0 || (v5 & 0x1000) != 0 )
+    if ( (a3 & 0x400) != 0 || (a3 & 0x1000) != 0 )
     {
-      v15 = *((_QWORD *)this + 30);
-      if ( v15 )
+      v10 = *((_QWORD *)this + 30);
+      if ( v10 )
       {
-        v16 = *((_QWORD *)this + 43);
-        if ( v16 != -1 )
+        v11 = *((_QWORD *)this + 43);
+        if ( v11 != -1 )
         {
-          RIMUpdatePointerDeviceDeadzoneOrigin(v15 + 72, v16, *((_QWORD *)a2 + 8));
+          RIMUpdatePointerDeviceDeadzoneOrigin(v10 + 72, v11, *((_QWORD *)a2 + 8));
         }
       }
-      if ( (v5 & 0x400) != 0 )
+      if ( (a3 & 0x400) != 0 )
       {
         goto LABEL_21;
       }
     }
-    if ( (v5 & 0x800) != 0 )
+    if ( (a3 & 0x800) != 0 )
     {
 LABEL_21:
-      v17 = *((_QWORD *)this + 30);
-      if ( v17 )
+      v12 = *((_QWORD *)this + 30);
+      if ( v12 )
       {
-        v18 = *((_QWORD *)this + 43);
-        if ( v18 != -1 )
+        v13 = *((_QWORD *)this + 43);
+        if ( v13 != -1 )
         {
-          RIMActivatePointerDeviceDeadzone(v17 + 72, v18, (*((_DWORD *)a2 + 18) >> 1) & 1);
+          RIMActivatePointerDeviceDeadzone(v12 + 72, v13, (*((_DWORD *)a2 + 18) >> 1) & 1);
         }
       }
     }

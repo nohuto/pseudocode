@@ -11,41 +11,41 @@
  *     WPP_RECORDER_AND_TRACE_SF_DD
  */
 
-void __fastcall SetMonitorMovePoint(struct _WINDOW_ACTION *a1, const struct tagMONITOR *a2, __int64 a3, __int64 a4)
+void __fastcall SetMonitorMovePoint(struct _WINDOW_ACTION *a1, const struct tagMONITOR *a2)
 {
-  LONG v4; // esi
-  LONG v5; // ebp
-  char v6; // bl
-  char v7; // di
+  LONG v2; // esi
+  LONG v3; // ebp
+  char v4; // bl
+  char v5; // di
   __int64 UserSessionState; // rax
 
   a1->kinds |= 0x80u;
-  v4 = *(_DWORD *)(*((_QWORD *)a2 + 5) + 44LL);
-  a1->pointOnMonitor.x = v4;
-  v5 = *(_DWORD *)(*((_QWORD *)a2 + 5) + 48LL);
-  a1->pointOnMonitor.y = v5;
-  v6 = 1;
-  v7 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v2 = *(_DWORD *)(*((_QWORD *)a2 + 5) + 44LL);
+  a1->pointOnMonitor.x = v2;
+  v3 = *(_DWORD *)(*((_QWORD *)a2 + 5) + 48LL);
+  a1->pointOnMonitor.y = v3;
+  v4 = 1;
+  v5 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
     && WPP_GLOBAL_Control->Level >= 5u;
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
     || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
-    v6 = 0;
+    v4 = 0;
   }
-  if ( v7 || v6 )
+  if ( v5 || v4 )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_DD(
       WPP_GLOBAL_Control->Logger,
-      v7,
-      v6,
+      v5,
+      v4,
       *(void **)(UserSessionState + 70528),
       5u,
       4u,
       0x1Eu,
       (GUID *)&WPP_473e9ae1ddf83ea7c667c0d7270740cf_Traceguids,
-      v4,
-      v5);
+      v2,
+      v3);
   }
 }

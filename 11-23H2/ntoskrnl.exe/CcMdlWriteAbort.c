@@ -18,15 +18,12 @@ void __stdcall CcMdlWriteAbort(PFILE_OBJECT FileObject, PMDL MdlChain)
   __int16 v4; // di
   _QWORD *SharedCacheMap; // rbp
   struct _MDL *Next; // rsi
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v14; // eax
-  bool v15; // zf
+  int v11; // eax
+  bool v12; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   MdlFlags = MdlChain->MdlFlags;
@@ -49,7 +46,7 @@ void __stdcall CcMdlWriteAbort(PFILE_OBJECT FileObject, PMDL MdlChain)
   {
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(SharedCacheMap[67] + 768LL), &LockHandle);
     CcDecrementOpenCount((__int64)SharedCacheMap);
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -61,10 +58,10 @@ void __stdcall CcMdlWriteAbort(PFILE_OBJECT FileObject, PMDL MdlChain)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v14 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v15 = (v14 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v14;
-        if ( v15 )
+        v11 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v12 = (v11 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v11;
+        if ( v12 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

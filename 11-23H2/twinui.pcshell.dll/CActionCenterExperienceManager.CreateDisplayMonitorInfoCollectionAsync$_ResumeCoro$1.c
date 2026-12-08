@@ -38,7 +38,7 @@ void __fastcall CActionCenterExperienceManager::CreateDisplayMonitorInfoCollecti
                a1 + 32,
                (__int64)CurrentAsync);
         *(_QWORD *)(a1 + 16) = v3;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v3) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }

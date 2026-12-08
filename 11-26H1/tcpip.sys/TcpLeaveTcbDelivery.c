@@ -36,10 +36,9 @@ char __fastcall TcpLeaveTcbDelivery(LARGE_INTEGER *SpinLock, PKSPIN_LOCK a2, cha
   unsigned __int64 v19; // rcx
   int v20; // edx
   LONG HighPart; // eax
-  __int64 v22; // rdx
-  LARGE_INTEGER v23; // rax
-  LARGE_INTEGER v24; // r8
-  unsigned __int64 v25; // rax
+  LARGE_INTEGER v22; // rax
+  LARGE_INTEGER v23; // r8
+  unsigned __int64 v24; // rax
   LARGE_INTEGER PerformanceFrequency; // [rsp+50h] [rbp+8h] BYREF
 
   v5 = a2 == (PKSPIN_LOCK)&SpinLock[69];
@@ -90,17 +89,17 @@ char __fastcall TcpLeaveTcbDelivery(LARGE_INTEGER *SpinLock, PKSPIN_LOCK a2, cha
             if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart != *((_QWORD *)TimerTable + 30 * v14 + 3) )
             {
               PerformanceFrequency.QuadPart = 0LL;
-              v23 = KeQueryPerformanceCounter(&PerformanceFrequency);
-              v24 = PerformanceFrequency;
+              v22 = KeQueryPerformanceCounter(&PerformanceFrequency);
+              v23 = PerformanceFrequency;
               *(_QWORD *)&v18[v17 + 24] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-              v25 = (1000000LL * v23.LowPart + ((1000000 * HIDWORD(v23.QuadPart) % (unsigned __int64)v24.QuadPart) << 32))
-                  / v24.QuadPart
-                  + ((1000000 * HIDWORD(v23.QuadPart) / (unsigned __int64)v24.QuadPart) << 32);
-              if ( (__int64)(*(_QWORD *)&v18[v17 + 16] - v25) > 0 )
+              v24 = (1000000LL * v22.LowPart + ((1000000 * HIDWORD(v22.QuadPart) % (unsigned __int64)v23.QuadPart) << 32))
+                  / v23.QuadPart
+                  + ((1000000 * HIDWORD(v22.QuadPart) / (unsigned __int64)v23.QuadPart) << 32);
+              if ( (__int64)(*(_QWORD *)&v18[v17 + 16] - v24) > 0 )
               {
-                v25 = *(_QWORD *)&v18[v17 + 16];
+                v24 = *(_QWORD *)&v18[v17 + 16];
               }
-              *(_QWORD *)&v18[v17 + 16] = v25;
+              *(_QWORD *)&v18[v17 + 16] = v24;
             }
             v19 = *(_QWORD *)&v18[v17 + 16];
           }
@@ -161,7 +160,7 @@ char __fastcall TcpLeaveTcbDelivery(LARGE_INTEGER *SpinLock, PKSPIN_LOCK a2, cha
       return HighPart;
     }
 LABEL_19:
-    LOBYTE(HighPart) = (unsigned __int8)TcpDereferenceTcb((__int64)SpinLock, v22);
+    LOBYTE(HighPart) = (unsigned __int8)TcpDereferenceTcb((__int64)SpinLock);
     return HighPart;
   }
   if ( (HighPart & 4) != 0 )

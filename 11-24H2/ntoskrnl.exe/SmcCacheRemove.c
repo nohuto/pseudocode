@@ -25,7 +25,7 @@ _EX_RUNDOWN_REF __fastcall SmcCacheRemove(__int64 a1, unsigned int a2)
   v4 = a2 >> 4;
   --CurrentThread->KernelApcDisable;
   v5.Count = 0LL;
-  v6 = KeAbPreAcquire((__int64)&v3[2], 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&v3[2], 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&v3[2], 0LL) )
   {

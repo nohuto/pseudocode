@@ -28,7 +28,7 @@ void __fastcall MiSetSubsectionBase(ULONG_PTR BugCheckParameter2, __int64 a2, un
     v10 = BugCheckParameter2;
     if ( a4 )
     {
-      MiIncrementSubsectionViewCount((__int64 *)BugCheckParameter2, 512LL);
+      MiIncrementSubsectionViewCount((__int64 *)BugCheckParameter2, 0);
     }
     *(_QWORD *)(BugCheckParameter2 + 112) = a5;
   }

@@ -28,7 +28,7 @@ NTSTATUS NtAlertResumeThread(HANDLE ThreadHandle, PULONG PreviousSuspendCount)
   }
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ThreadHandle,
-             2u,
+             2,
              (__int64)PsThreadType,
              PreviousMode,
              'uSsP',

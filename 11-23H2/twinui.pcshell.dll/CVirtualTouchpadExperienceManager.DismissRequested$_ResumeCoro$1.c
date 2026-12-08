@@ -25,14 +25,13 @@ void __fastcall CVirtualTouchpadExperienceManager::DismissRequested__ResumeCoro_
   __int64 v2; // rcx
   __int64 v3; // rbx
   int v4; // eax
-  __int64 v5; // rdx
-  int v6; // [rsp+20h] [rbp-28h]
+  int v5; // [rsp+20h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   try
   {
-    LOWORD(v6) = *(_WORD *)(a1 + 8);
-    switch ( (__int16)v6 )
+    LOWORD(v5) = *(_WORD *)(a1 + 8);
+    switch ( (__int16)v5 )
     {
       case -1:
       case 3:
@@ -46,7 +45,7 @@ void __fastcall CVirtualTouchpadExperienceManager::DismissRequested__ResumeCoro_
                a1 + 32,
                (__int64 *)(v1 + 856));
         *(_QWORD *)(a1 + 24) = v3;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v3) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -67,12 +66,9 @@ LABEL_6:
             591LL,
             (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\touchpadcontrollerexperiencemanager.cpp",
             (const char *)(unsigned int)v4,
-            v6);
+            v5);
         }
-        LOBYTE(v5) = 1;
-        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (_QWORD *)(a1 + 66),
-          v5);
+        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result((_QWORD *)(a1 + 66));
         winrt::com_ptr<CVirtualTouchpadExperienceManager>::release_ref((__int64 *)(a1 + 16));
         std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::implementation::AppBackupListener *,winrt::WindowsUdk::UI::StartScreen::Tile,winrt::WindowsUdk::UI::StartScreen::TileChangedEventArgs>::promise_type::final_suspend(
           a1,

@@ -43,7 +43,7 @@ _DWORD *__fastcall RtlpGetCachedPath(__int64 *a1, __int64 (__fastcall *a2)(__int
   }
   if ( (char *)a2 == (char *)RtlpComputeDllPath )
   {
-    result = RtlpComputeDllPath(a3, a4);
+    result = RtlpComputeDllPath(a3);
   }
   else if ( (char *)a2 == (char *)RtlpComputeDllPathWithOptions )
   {

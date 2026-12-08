@@ -22,7 +22,7 @@ char *__fastcall KiDetectHardwareSpecControlFeatures(__int64 a1, char a2, __int6
   int v4; // r15d
   char v5; // r13
   char v8; // r14
-  bool v9; // r9
+  bool IsAnyHypervisorPresent; // r9
   __int64 v10; // rdi
   int v21; // r8d
   unsigned __int64 v22; // rax
@@ -61,18 +61,18 @@ char *__fastcall KiDetectHardwareSpecControlFeatures(__int64 a1, char a2, __int6
     HviGetHypervisorFeatures(&v50);
     if ( (v50 & 0x100000000000LL) == 0 || (v51 & 0x1000) != 0 )
     {
-      v9 = 1;
+      IsAnyHypervisorPresent = 1;
     }
     else
     {
-      v9 = 0;
+      IsAnyHypervisorPresent = 0;
       v45 = 0;
     }
   }
   else
   {
-    v9 = (unsigned __int8)HviIsAnyHypervisorPresent() != 0;
-    v45 = v9;
+    IsAnyHypervisorPresent = HviIsAnyHypervisorPresent();
+    v45 = IsAnyHypervisorPresent;
   }
   v10 = v47;
   _RAX = 0LL;
@@ -210,7 +210,7 @@ LABEL_39:
     v37 = v44;
     goto LABEL_72;
   }
-  if ( v9 && (KiFeatureSettings & 0x8000) == 0 )
+  if ( IsAnyHypervisorPresent && (KiFeatureSettings & 0x8000) == 0 )
   {
     goto LABEL_68;
   }
@@ -233,7 +233,7 @@ LABEL_39:
   if ( v46 == 2 )
   {
     v37 = v44;
-    if ( !v9 && !v44 || (v36 & 3) != 0 )
+    if ( !IsAnyHypervisorPresent && !v44 || (v36 & 3) != 0 )
     {
       v10 |= 0x1000uLL;
 LABEL_67:

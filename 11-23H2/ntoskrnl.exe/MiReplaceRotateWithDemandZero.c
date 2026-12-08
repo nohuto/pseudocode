@@ -33,7 +33,7 @@ __int64 __fastcall MiReplaceRotateWithDemandZero(
   SIZE_T v11; // rax
   struct _MDL *v12; // r15
   CSHORT v13; // di
-  unsigned int VadCacheAttribute; // eax
+  int VadCacheAttribute; // eax
   int v15; // eax
   __int64 ByteCount; // rcx
   int v17; // ebx

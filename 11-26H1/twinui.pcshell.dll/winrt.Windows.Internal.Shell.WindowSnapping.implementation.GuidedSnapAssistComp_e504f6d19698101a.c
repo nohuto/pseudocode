@@ -12,49 +12,43 @@
 
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs::GuidedSnapAssistCompletedArgs(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  _DWORD *v4; // r9
-  void **v5; // rsi
-  __int64 v6; // r8
-  void *v7; // r14
-  __int64 v8; // rbp
-  __int64 v9; // r15
-  char *v10; // rbx
-  void **v12; // [rsp+40h] [rbp+8h] BYREF
+  _DWORD *v2; // r9
+  void **v3; // rsi
+  __int64 v4; // r8
+  void *v5; // r14
+  __int64 v6; // rbp
+  __int64 v7; // r15
+  char *v8; // rbx
+  void **v10; // [rsp+40h] [rbp+8h] BYREF
 
-  v12 = (void **)a1;
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs,std::tuple<winrt::Windows::Internal::Shell::WindowSnapping::GuidedSnapAssistCompletedArgs>>::producers_base<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs,std::tuple<winrt::Windows::Internal::Shell::WindowSnapping::GuidedSnapAssistCompletedArgs>>(
-    (_QWORD *)(a1 + 16),
-    a2,
-    a3,
-    a2);
+  v10 = (void **)a1;
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs,std::tuple<winrt::Windows::Internal::Shell::WindowSnapping::GuidedSnapAssistCompletedArgs>>::producers_base<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs,std::tuple<winrt::Windows::Internal::Shell::WindowSnapping::GuidedSnapAssistCompletedArgs>>((_QWORD *)(a1 + 16));
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(a1 + 8), 1LL);
   *(_QWORD *)a1 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::WindowSnapping::implementation::GuidedSnapAssistCompletedArgs>::`vftable';
-  *(_DWORD *)(a1 + 24) = *v4;
-  v5 = (void **)(a1 + 32);
-  v7 = *(void **)v6;
-  v8 = *(unsigned int *)(v6 + 8);
-  v9 = *(_QWORD *)v6 + 4 * v8;
+  *(_DWORD *)(a1 + 24) = *v2;
+  v3 = (void **)(a1 + 32);
+  v5 = *(void **)v4;
+  v6 = *(unsigned int *)(v4 + 8);
+  v7 = *(_QWORD *)v4 + 4 * v6;
   *(_QWORD *)(a1 + 32) = 0LL;
   *(_QWORD *)(a1 + 40) = 0LL;
   *(_QWORD *)(a1 + 48) = 0LL;
-  if ( v8 )
+  if ( v6 )
   {
     std::vector<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>::_Buy_nonzero(
       (_QWORD *)(a1 + 32),
-      (unsigned int)v8);
-    v10 = (char *)*v5;
+      (unsigned int)v6);
+    v8 = (char *)*v3;
     std::_Copy_memmove<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU *,enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU *>(
+      v5,
       v7,
-      v9,
-      *v5);
-    *(_QWORD *)(a1 + 40) = &v10[4 * v8];
-    v12 = 0LL;
-    std::_Tidy_guard<std::vector<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>>::~_Tidy_guard<std::vector<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>>(&v12);
+      *v3);
+    *(_QWORD *)(a1 + 40) = &v8[4 * v6];
+    v10 = 0LL;
+    std::_Tidy_guard<std::vector<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>>::~_Tidy_guard<std::vector<winrt::Windows::Internal::ApplicationModel::WindowManagement::WindowId>>(&v10);
   }
   return a1;
 }

@@ -51,7 +51,7 @@ __int64 __fastcall MiReserveUserMemory(__int64 a1, __int64 *a2, int a3, unsigned
   ULONG_PTR PlaceholderVadToReplace; // r13
   int v9; // r15d
   bool v10; // zf
-  __int64 v11; // rdi
+  unsigned __int64 v11; // rdi
   _QWORD *Pool; // rax
   ULONG_PTR v13; // r14
   int v14; // ecx
@@ -99,7 +99,7 @@ __int64 __fastcall MiReserveUserMemory(__int64 a1, __int64 *a2, int a3, unsigned
   __int64 v56; // rax
   int LargePageVad; // [rsp+50h] [rbp-30h] BYREF
   struct _KTHREAD *CurrentThread; // [rsp+58h] [rbp-28h]
-  __int64 v59; // [rsp+60h] [rbp-20h] BYREF
+  unsigned __int64 v59; // [rsp+60h] [rbp-20h] BYREF
   __int64 v60; // [rsp+68h] [rbp-18h]
   _QWORD *v61; // [rsp+70h] [rbp-10h] BYREF
   unsigned __int64 v62; // [rsp+78h] [rbp-8h]
@@ -243,7 +243,6 @@ LABEL_52:
         {
           *a5 = *(_WORD *)*v54;
         }
-        v11 = v59;
         if ( (*(_BYTE *)(a1 + 112) & 0x1A) != 0 )
         {
           *(_DWORD *)(v13 + 48) |= 0x800000u;
@@ -254,7 +253,7 @@ LABEL_52:
       *(_DWORD *)(v13 + 48) = v27;
       if ( !v10 )
       {
-        LargePageVad = MiCreateWriteWatchView(*(_QWORD *)(a1 + 88), v13, v11);
+        LargePageVad = MiCreateWriteWatchView(*(_QWORD *)(a1 + 88), v13);
         v34 = LargePageVad;
         if ( LargePageVad < 0 )
         {
@@ -336,7 +335,7 @@ LABEL_25:
                       v64,
                       v31,
                       (__int64 *)&v61,
-                      (unsigned __int64 *)&v59);
+                      &v59);
               if ( v34 < 0 )
               {
                 MiLogReserveVaFailed(*(_QWORD *)(a1 + 24), *(_QWORD *)(a1 + 16), *(_QWORD *)a1, *(_QWORD *)(a1 + 8));
@@ -361,7 +360,7 @@ LABEL_25:
                 if ( PlaceholderVadToReplace )
                 {
                   MiPreparePlaceholderVadReplacement(PlaceholderVadToReplace, *(_QWORD *)(a1 + 88), v60);
-                  v49 = KeAbPreAcquire(v13 + 40, 0LL, 0LL);
+                  v49 = KeAbPreAcquire(v13 + 40, 0LL);
                   v50 = v49;
                   if ( _interlockedbittestandset64((volatile signed __int32 *)(v13 + 40), 0LL) )
                   {

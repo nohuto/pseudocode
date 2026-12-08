@@ -19,7 +19,7 @@ void __fastcall MiFreeSlabEntry(__int64 a1, __int64 a2)
 {
   __int64 v3; // r15
   __int64 v4; // rdi
-  unsigned __int64 v5; // r12
+  __int64 v5; // r12
   unsigned __int64 v6; // rsi
   unsigned __int64 v7; // r14
   unsigned __int64 v8; // rbx
@@ -32,18 +32,16 @@ void __fastcall MiFreeSlabEntry(__int64 a1, __int64 a2)
   char v15; // r8
   volatile signed __int32 *v16; // r10
   unsigned int v17; // eax
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // rax
-  int v21; // r8d
-  int v22; // r9d
-  unsigned __int64 v23; // rcx
+  __int64 v18; // rax
+  int v19; // r8d
+  int v20; // r9d
+  unsigned __int64 v21; // rcx
   struct _KPRCB *CurrentPrcb; // r8
   __int64 CachedResidentAvailable; // rdx
-  bool v26; // zf
-  signed __int32 v27; // eax
-  signed __int32 v28[22]; // [rsp+0h] [rbp-58h] BYREF
-  int v30; // [rsp+70h] [rbp+18h] BYREF
+  bool v24; // zf
+  signed __int32 v25; // eax
+  signed __int32 v26[22]; // [rsp+0h] [rbp-58h] BYREF
+  int v28; // [rsp+70h] [rbp+18h] BYREF
 
   v3 = a2;
   v4 = 0LL;
@@ -64,25 +62,25 @@ void __fastcall MiFreeSlabEntry(__int64 a1, __int64 a2)
         }
         else
         {
-          v20 = (*(_QWORD *)v8 >> 59) & 7LL;
+          v18 = (*(_QWORD *)v8 >> 59) & 7LL;
           if ( ((*(_QWORD *)v8 >> 59) & 7) == 0
-            || (_InterlockedOr(v28, 0), MiTbFlushTimeStampMayNeedFlush(v20, KiTbFlushTimeStamp, 7)) )
+            || (_InterlockedOr(v26, 0), MiTbFlushTimeStampMayNeedFlush(v18, KiTbFlushTimeStamp, 7)) )
           {
             *(_QWORD *)(v8 - 8) = v5;
             v5 = v6;
           }
           else
           {
-            MiChangePageAttribute(v6, v21 - 6, v21 - 6 + 3);
+            MiChangePageAttribute(v6, v19 - 6, v19 - 6 + 3);
           }
         }
       }
-      v30 = 0;
+      v28 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v30);
+          KeYieldProcessorEx(&v28);
         }
         while ( *(__int64 *)v8 < 0 );
       }
@@ -110,7 +108,7 @@ void __fastcall MiFreeSlabEntry(__int64 a1, __int64 a2)
   MiUpdateSlabPagePlaceholderState(a1, *(_QWORD *)(v3 + 24), 512LL, 0);
   if ( v5 )
   {
-    MiChangePageAttributeBatch(v5, 1LL, ZeroPte);
+    MiChangePageAttributeBatch(v5, 1, ZeroPte);
   }
   LOBYTE(v13) = 1;
   v14 = *(_QWORD *)(v3 + 24) >> 9;
@@ -127,19 +125,19 @@ LABEL_14:
   {
     goto LABEL_33;
   }
-  v22 = v14 & 0x1F;
-  _InterlockedAnd(v16++, ~(((1 << (32 - v22)) - 1) << v15));
-  v13 = 1LL - (unsigned int)(32 - v22);
+  v20 = v14 & 0x1F;
+  _InterlockedAnd(v16++, ~(((1 << (32 - v20)) - 1) << v15));
+  v13 = 1LL - (unsigned int)(32 - v20);
   if ( v13 >= 0x20 )
   {
-    v23 = v13 >> 5;
+    v21 = v13 >> 5;
     v13 += -32LL * (v13 >> 5);
     do
     {
       *v16++ = 0;
-      --v23;
+      --v21;
     }
-    while ( v23 );
+    while ( v21 );
   }
   if ( v13 )
   {
@@ -153,7 +151,7 @@ LABEL_15:
   {
     goto LABEL_16;
   }
-  MiReturnCommit(v4, 0x200uLL, v18, v19);
+  MiReturnCommit(v4, 0x200uLL);
   if ( (unsigned __int16 *)v4 != MiSystemPartition )
   {
     goto LABEL_44;
@@ -185,17 +183,17 @@ LABEL_44:
   }
   while ( 1 )
   {
-    v27 = _InterlockedCompareExchange(
+    v25 = _InterlockedCompareExchange(
             (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
             CachedResidentAvailable + 512,
             CachedResidentAvailable);
-    v26 = (_DWORD)CachedResidentAvailable == v27;
-    LODWORD(CachedResidentAvailable) = v27;
-    if ( v26 )
+    v24 = (_DWORD)CachedResidentAvailable == v25;
+    LODWORD(CachedResidentAvailable) = v25;
+    if ( v24 )
     {
       break;
     }
-    if ( v27 == -1 || (unsigned __int64)(v27 + 512LL) > 0x100 )
+    if ( v25 == -1 || (unsigned __int64)(v25 + 512LL) > 0x100 )
     {
       goto LABEL_40;
     }

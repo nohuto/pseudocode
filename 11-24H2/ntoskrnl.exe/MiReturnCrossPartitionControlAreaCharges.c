@@ -24,7 +24,7 @@ LONG __fastcall MiReturnCrossPartitionControlAreaCharges(__int64 a1)
 
   v1 = *(_QWORD *)(a1 + 64);
   v3 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 72));
-  v4 = MiDecrementSubsectionViewCount((__int64 *)(a1 + 128), 24LL);
+  v4 = MiDecrementSubsectionViewCount((__int64 *)(a1 + 128), 24);
   result = MiReleaseSpinLockExclusive((_DWORD *)(a1 + 72), v3);
   v6 = 0;
   if ( v4 )

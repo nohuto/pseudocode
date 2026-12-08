@@ -20,8 +20,7 @@ struct tagWND *__fastcall UserRecreateRedirectionBitmap(__int64 a1)
   int v3; // ebx
   struct tagWND *result; // rax
   struct tagWND *v5; // rdi
-  __int64 v6; // rdx
-  __int64 v7; // rbx
+  __int64 v6; // rbx
 
   v2 = PtiCurrentShared();
   v3 = *((_DWORD *)v2 + 389);
@@ -35,13 +34,13 @@ struct tagWND *__fastcall UserRecreateRedirectionBitmap(__int64 a1)
     {
       HintSpriteShape(*(_QWORD **)(gpDispInfo + 40LL), result, 0LL, 0);
       DeleteOldRedirectionBitmap((__int64)v5);
-      result = (struct tagWND *)GetRedirectionBitmap((__int64)v5, v6);
-      v7 = (__int64)result;
+      result = (struct tagWND *)GetRedirectionBitmap((__int64)v5);
+      v6 = (__int64)result;
       if ( result )
       {
         UnselectRedirectionBitmapsInDCEs(v5);
         SetRedirectionBitmap((void **)v5, 0LL, 0);
-        DeleteOrSetRedirectionBitmap((__int64)v5, v7, 1);
+        DeleteOrSetRedirectionBitmap((__int64)v5, v6, 1);
         result = (struct tagWND *)RecreateRedirectionBitmap((void **)v5, 0, 0, 0, 0, 0LL);
         if ( (int)result < 0 )
         {

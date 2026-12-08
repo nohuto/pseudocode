@@ -16,29 +16,27 @@
 __int64 __fastcall CPressTapVisual::Initialize(struct tagSIZE *this)
 {
   signed __int32 v2; // eax
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  unsigned __int32 v5; // edi
+  unsigned __int32 v3; // edi
   void *Theme; // rax
-  struct CBitmapSource **v7; // r9
+  struct CBitmapSource **v5; // r9
   signed __int32 BitmapFromAtlas; // eax
   int MinimumContactWidth; // eax
-  CBaseObject ****v10; // r15
+  CBaseObject ****v8; // r15
+  signed __int32 v9; // eax
+  CBaseObject ****v10; // r14
   signed __int32 v11; // eax
-  CBaseObject ****v12; // r14
-  signed __int32 v13; // eax
 
   v2 = CTouchVisual::Initialize((CTouchVisual *)this);
-  v5 = v2;
+  v3 = v2;
   if ( v2 < 0 )
   {
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v2, 0x22u, 0LL);
   }
   else
   {
-    Theme = (void *)CDesktopManager::GetTheme(1, v3, v4, &this[28]);
-    BitmapFromAtlas = CTopLevelWindow::CreateBitmapFromAtlas(Theme, 2, 0LL, v7);
-    v5 = BitmapFromAtlas;
+    Theme = (void *)CDesktopManager::GetTheme(1);
+    BitmapFromAtlas = CTopLevelWindow::CreateBitmapFromAtlas(Theme, 2, 0LL, v5);
+    v3 = BitmapFromAtlas;
     if ( BitmapFromAtlas < 0 )
     {
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, BitmapFromAtlas, 0x25u, 0LL);
@@ -57,35 +55,35 @@ __int64 __fastcall CPressTapVisual::Initialize(struct tagSIZE *this)
       this[41] = 0LL;
       LOBYTE(this[26].cx) = 0;
       MinimumContactWidth = CContactManager::GetMinimumContactWidth(0LL);
-      v10 = (CBaseObject ****)&this[34];
+      v8 = (CBaseObject ****)&this[34];
       this[33].cy = MinimumContactWidth;
       this[32].cy = MinimumContactWidth;
       this[33].cx = MinimumContactWidth;
       this[32].cx = MinimumContactWidth;
-      v11 = CImage::Create((struct CImage **)&this[34]);
-      v5 = v11;
-      if ( v11 < 0 )
+      v9 = CImage::Create((struct CImage **)&this[34]);
+      v3 = v9;
+      if ( v9 < 0 )
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v11, 0x43u, 0LL);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v9, 0x43u, 0LL);
       }
       else
       {
-        v12 = (CBaseObject ****)&this[35];
-        v13 = CImage::Create((struct CImage **)&this[35]);
-        v5 = v13;
-        if ( v13 < 0 )
+        v10 = (CBaseObject ****)&this[35];
+        v11 = CImage::Create((struct CImage **)&this[35]);
+        v3 = v11;
+        if ( v11 < 0 )
         {
-          MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v13, 0x44u, 0LL);
+          MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v11, 0x44u, 0LL);
         }
         else
         {
+          CContainerVisual::AddChild((CContainerVisual *)this, *v8);
           CContainerVisual::AddChild((CContainerVisual *)this, *v10);
-          CContainerVisual::AddChild((CContainerVisual *)this, *v12);
-          CVisual::SetSize((CVisual *)*v10, this + 32);
-          CVisual::SetSize((CVisual *)*v12, this + 33);
+          CVisual::SetSize((CVisual *)*v8, this + 32);
+          CVisual::SetSize((CVisual *)*v10, this + 33);
         }
       }
     }
   }
-  return v5;
+  return v3;
 }

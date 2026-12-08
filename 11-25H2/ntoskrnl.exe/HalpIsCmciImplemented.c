@@ -11,15 +11,15 @@
  *     HalpInterruptIsDeferredErrorSupported
  */
 
-char __fastcall HalpIsCmciImplemented(__int64 a1, __int64 a2)
+char HalpIsCmciImplemented()
 {
-  char CpuVendor; // al
+  unsigned __int8 CpuVendor; // al
   bool IsCmciSupported; // bl
-  signed __int32 v5[10]; // [rsp+0h] [rbp-28h] BYREF
+  signed __int32 v3[10]; // [rsp+0h] [rbp-28h] BYREF
 
   if ( !HalpCmciImplementationChecked )
   {
-    CpuVendor = HalpGetCpuVendor(a1, a2);
+    CpuVendor = HalpGetCpuVendor();
     if ( CpuVendor == 2 )
     {
       IsCmciSupported = HalpInterruptIsCmciSupported();
@@ -37,7 +37,7 @@ char __fastcall HalpIsCmciImplemented(__int64 a1, __int64 a2)
       IsCmciSupported = 0;
     }
     HalpCmciImplementationPresent = IsCmciSupported;
-    _InterlockedOr(v5, 0);
+    _InterlockedOr(v3, 0);
     HalpCmciImplementationChecked = 1;
   }
   return HalpCmciImplementationPresent;

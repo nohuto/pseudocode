@@ -103,12 +103,12 @@ LABEL_7:
     }
     if ( v32 )
     {
-      PsDereferencePartition(v32, 1883458893LL);
+      PsDereferencePartition(v32);
     }
   }
   if ( v32 )
   {
-    PsDereferencePartition(v32, 1883458893LL);
+    PsDereferencePartition(v32);
   }
   return (unsigned int)SectionPacket;
 }

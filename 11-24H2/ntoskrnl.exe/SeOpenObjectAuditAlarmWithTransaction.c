@@ -202,7 +202,7 @@ void __stdcall SeOpenObjectAuditAlarmWithTransaction(
       v15 = AccessGranted;
 LABEL_38:
       ExReleaseResourceLite(&SepRmGlobalSaclLock);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       if ( GenerateAudit )
       {
 LABEL_39:

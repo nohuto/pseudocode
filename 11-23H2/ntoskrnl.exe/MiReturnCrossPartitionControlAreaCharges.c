@@ -23,9 +23,9 @@ void __fastcall MiReturnCrossPartitionControlAreaCharges(__int64 a1)
   BOOL v2; // r14d
   unsigned __int64 v3; // rsi
   unsigned __int64 v4; // rbx
-  __int64 SchedulerAssist; // r9
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *SchedulerAssist; // r9
   int v8; // eax
   bool v9; // zf
 
@@ -42,10 +42,10 @@ void __fastcall MiReturnCrossPartitionControlAreaCharges(__int64 a1)
       && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
+      SchedulerAssist = CurrentPrcb->SchedulerAssist;
       v8 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v3 + 1));
-      v9 = (v8 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-      *(_DWORD *)(SchedulerAssist + 20) &= v8;
+      v9 = (v8 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v8;
       if ( v9 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
@@ -55,10 +55,6 @@ void __fastcall MiReturnCrossPartitionControlAreaCharges(__int64 a1)
   __writecr8(v3);
   if ( v4 )
   {
-    MiReturnCrossPartitionSectionCharges(
-      *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(a1 + 60) & 0x3FF)),
-      v2,
-      v4,
-      SchedulerAssist);
+    MiReturnCrossPartitionSectionCharges(*(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(a1 + 60) & 0x3FF)), v2, v4);
   }
 }

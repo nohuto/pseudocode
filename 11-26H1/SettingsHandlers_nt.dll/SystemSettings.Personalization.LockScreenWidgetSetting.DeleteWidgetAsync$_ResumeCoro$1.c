@@ -56,8 +56,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Delete
   __int64 *v10; // rax
   __int64 v11; // rdi
   _QWORD *v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // r8
+  __int64 v13; // r8
   struct SystemSettings::Personalization::LockScreenWidgetsSingleton *Instance; // rax
 
   try
@@ -206,8 +205,8 @@ LABEL_16:
           *((_QWORD *)Block + 43) = 0LL;
           *((_DWORD *)Block + 84) = 6;
           v12 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId(v11, (_QWORD *)Block + 44);
-          *((_QWORD *)Block + 48) = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v12, v13, v12);
-          *((_QWORD *)Block + 49) = *(_QWORD *)(v14 + 16);
+          *((_QWORD *)Block + 48) = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v12);
+          *((_QWORD *)Block + 49) = *(_QWORD *)(v13 + 16);
           winrt::hstring::operator=((volatile signed __int32 **)Block + 43, (__int64)(Block + 384));
           std::wstring::_Tidy_deallocate((__int64)(Block + 352));
           Instance = SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance();

@@ -20,7 +20,7 @@ void __fastcall MxCreateDescriptorPfns(__int64 a1, const __m128i *a2, const __m1
   __int64 v9; // rbx
   __int64 v10; // rax
   ULONG_PTR v11; // r8
-  __int64 *v12; // rcx
+  _QWORD *v12; // rcx
   ULONG_PTR v13; // r14
   int v14; // eax
   const __m128i *v15; // r8
@@ -98,7 +98,7 @@ LABEL_25:
       }
       if ( v7 == 29 || v7 == 36 )
       {
-        v12 = *(__int64 **)(v9 + 8);
+        v12 = *(_QWORD **)(v9 + 8);
         if ( !v12 )
         {
           goto LABEL_21;

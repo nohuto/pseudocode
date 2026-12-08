@@ -19,7 +19,7 @@ void __fastcall Phase1Initialization(_RTL_RB_TREE *StartContext)
 
   qword_1410097B0 = KeQueryPerformanceCounter(0LL).QuadPart;
   v2 = Phase1InitializationDiscard((ULONG_PTR)StartContext);
-  InbvSetProgressBarSubset(25LL, 75LL);
+  InbvSetProgressBarSubset(25LL);
   inited = IoInitSystem(StartContext);
   if ( inited < 0 )
   {

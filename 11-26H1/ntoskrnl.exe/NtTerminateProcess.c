@@ -78,7 +78,7 @@ NTSTATUS NtTerminateProcess(HANDLE ProcessHandle, NTSTATUS ExitStatus)
   }
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ProcessHandle,
-             1u,
+             1,
              (__int64)PsProcessType,
              PreviousMode,
              'eTsP',

@@ -21,10 +21,8 @@ bool __fastcall CmpIsHiveAlreadyLoaded(__int64 a1, __int64 a2, char a3, __int64 
   _EX_RUNDOWN_REF *i; // rcx
   __int64 *NextActiveHive; // rax
   __int64 *v15; // rdi
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // rcx
-  __int64 v19; // rbx
+  __int64 v16; // rcx
+  __int64 v17; // rbx
 
   v5 = 0;
   if ( (a3 & 0x20) == 0 )
@@ -66,12 +64,12 @@ bool __fastcall CmpIsHiveAlreadyLoaded(__int64 a1, __int64 a2, char a3, __int64 
           && CmpIsThisSameFile(a2, (void *)NextActiveHive[193])
           && (v15[514] & 0x40) == 0 )
         {
-          v18 = v15[367];
+          v16 = v15[367];
           *a4 = (__int64)v15;
-          v19 = CmpConstructName(v18, v16, v17);
-          *a5 = v19;
+          v17 = CmpConstructName(v16);
+          *a5 = v17;
           ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)v15 + 205);
-          return v19 != 0;
+          return v17 != 0;
         }
       }
     }

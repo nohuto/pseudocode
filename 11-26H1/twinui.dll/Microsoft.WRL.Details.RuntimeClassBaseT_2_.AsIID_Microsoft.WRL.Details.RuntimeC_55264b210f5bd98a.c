@@ -25,17 +25,17 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   _DWORD *v12; // r10
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_00d0f427_ebb3_4304_b6f8_ae4fa0fa7c20)
-      || InlineIsEqualGUID(v6, &GUID_f230b678_5fc3_49f4_94b4_afdc0ef9fa13, v7, v8 + 8) )
+      || InlineIsEqualGUID(v6, &GUID_f230b678_5fc3_49f4_94b4_afdc0ef9fa13) )
     {
       *v7 = v8;
       CanCastTo = 0;
     }
     else
     {
-      if ( InlineIsEqualGUID(v10, &GUID_a6b2f80c_7141_4178_b6a5_d7106ca391ea, v7, v8 + 8) )
+      if ( InlineIsEqualGUID(v10, &GUID_a6b2f80c_7141_4178_b6a5_d7106ca391ea) )
       {
         *v7 = v11;
         CanCastTo = 0;
@@ -44,8 +44,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CFlowBase>>::CanCastTo(
                       v11 + 8,
-                      v12,
-                      (__int64)v7);
+                      v12);
       }
       if ( CanCastTo < 0 )
       {

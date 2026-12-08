@@ -318,7 +318,7 @@ LABEL_43:
     v35 = (*(_DWORD *)(a1 + 4) >> 21) & 7;
     if ( (*(_DWORD *)a1 & 0x10) != 0 )
     {
-      NextPageTablePte = MiGetNextPageTablePte(a1, a2, (unsigned int)v8, v35);
+      NextPageTablePte = MiGetNextPageTablePte(a1, (unsigned __int64 *)a2, v8, v35);
     }
     else
     {

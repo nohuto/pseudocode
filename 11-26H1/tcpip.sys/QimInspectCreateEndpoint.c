@@ -23,13 +23,12 @@ __int64 __fastcall QimInspectCreateEndpoint(__int64 a1, __int64 a2, __int16 a3, 
   int v14; // eax
   int v15; // r14d
   _QWORD *Pool2; // rax
-  __int64 v17; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
-  __int128 v19; // [rsp+38h] [rbp-40h] BYREF
-  int v20; // [rsp+48h] [rbp-30h]
+  __int128 v18; // [rsp+38h] [rbp-40h] BYREF
+  int v19; // [rsp+48h] [rbp-30h]
 
-  v19 = 0LL;
-  v20 = 0;
+  v18 = 0LL;
+  v19 = 0;
   KeInitializeSpinLock((PKSPIN_LOCK)(a2 + 632));
   *(_DWORD *)(a2 + 640) = 0;
   if ( a4 == 6 )
@@ -40,7 +39,7 @@ __int64 __fastcall QimInspectCreateEndpoint(__int64 a1, __int64 a2, __int16 a3, 
   {
     *(_DWORD *)(a2 + 648) |= 2u;
   }
-  EffectiveContainerId = PsGetEffectiveContainerId(2LL, (__int64)KeGetCurrentThread(), (__int64)&v19);
+  EffectiveContainerId = PsGetEffectiveContainerId(2LL, (__int64)KeGetCurrentThread(), (__int64)&v18);
   if ( EffectiveContainerId < 0 )
   {
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -56,7 +55,7 @@ __int64 __fastcall QimInspectCreateEndpoint(__int64 a1, __int64 a2, __int16 a3, 
   }
   else
   {
-    *(_OWORD *)(a2 + 664) = v19;
+    *(_OWORD *)(a2 + 664) = v18;
   }
   if ( a3 == 2 )
   {
@@ -138,7 +137,7 @@ LABEL_25:
       Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x18uLL, 'eSQE');
       if ( !Pool2 )
       {
-        EQoSDereferenceQoSFlow(v13, v17);
+        EQoSDereferenceQoSFlow(v13);
         return 3221225495LL;
       }
       Pool2[1] = 0LL;

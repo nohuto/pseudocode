@@ -36,8 +36,7 @@ __int64 __fastcall CAudioSessionManager::RegisterDisconnectNotificationClient(__
   std::remove_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_Microsoft::WRL::WeakRef_______lambda_9971db2eae47a9fe5413ed8c1598f1b0___(
     &v13,
     *(__int64 **)(a1 + 152),
-    *(__int64 **)(a1 + 160),
-    0LL);
+    *(__int64 **)(a1 + 160));
   std::vector<Microsoft::WRL::WeakRef>::erase(a1 + 152, &v13, v13, *(__int64 **)(a1 + 160));
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_Microsoft::WRL::WeakRef_______lambda_3640aac1012d9f944c7183fa6cd164a8___(
     &v13,

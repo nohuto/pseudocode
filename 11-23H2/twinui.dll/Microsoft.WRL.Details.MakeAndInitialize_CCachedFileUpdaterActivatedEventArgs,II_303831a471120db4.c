@@ -65,8 +65,7 @@ LABEL_5:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Microsoft::WRL::Details::ImplementsMarker<CActivatedEventArgsBase>,IWeakReferenceSource,Windows::ApplicationModel::Activation::ICachedFileUpdaterActivatedEventArgs,Windows::Foundation::Private::IComponentUIPrivateActivatedEventArgs,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::CloakedIid<IApplicationViewDataProvider>>>::CanCastTo(
                   (__int64)v8,
-                  v11,
-                  (__int64)a1);
+                  v11);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(CCachedFileUpdaterActivatedEventArgs *))(*(_QWORD *)*a1 + 8LL))(*a1);

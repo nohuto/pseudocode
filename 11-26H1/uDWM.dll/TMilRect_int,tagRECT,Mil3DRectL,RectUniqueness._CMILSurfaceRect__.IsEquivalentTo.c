@@ -12,27 +12,18 @@ char __fastcall TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect
         _DWORD *a1,
         _DWORD *a2)
 {
-  bool IsEmpty; // al
-  _DWORD *v3; // rdx
-  _DWORD *v4; // r9
-  __int64 v5; // r8
-  char v6; // r8
-  _DWORD *v7; // r9
+  _DWORD *v2; // rdx
+  _DWORD *v3; // r9
+  char v4; // r8
+  _DWORD *v5; // r9
 
-  if ( *a1 == *a2 && a1[1] == a2[1] && a1[2] == a2[2] && a1[3] == a2[3] )
+  if ( *a1 == *a2 && a1[1] == a2[1] && a1[2] == a2[2] && a1[3] == a2[3]
+    || TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(a1)
+    && TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(v3)
+    || TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(v2)
+    && TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(v5) )
   {
     return 1;
   }
-  IsEmpty = TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(a1, a1);
-  LOBYTE(v5) = 0;
-  if ( IsEmpty && TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(v4, v3, v5) )
-  {
-    return 1;
-  }
-  if ( TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(v3)
-    && TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsInfinite(v7) )
-  {
-    return 1;
-  }
-  return v6;
+  return v4;
 }

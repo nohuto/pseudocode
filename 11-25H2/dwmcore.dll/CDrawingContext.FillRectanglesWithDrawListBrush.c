@@ -53,7 +53,7 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBrush(
   __int64 v8; // rcx
   __m128 *v9; // r13
   char v10; // al
-  __int64 v11; // rcx
+  int v11; // ecx
   _QWORD *v12; // rax
   CSurfaceDrawListBrush *(__fastcall *v13)(CSurfaceDrawListBrush *, char); // r8
   unsigned __int64 v14; // rdx
@@ -249,13 +249,13 @@ __int64 __fastcall CDrawingContext::FillRectanglesWithDrawListBrush(
   *(_DWORD *)&v167[16] = 1065353216;
   *(_DWORD *)&v167[20] = 1065353216;
   v10 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v8 + 24LL))(v8);
-  v11 = *(unsigned int *)&v167[4];
+  v11 = *(_DWORD *)&v167[4];
   if ( v10 )
   {
-    v11 = 128LL;
+    v11 = 128;
   }
   *(_DWORD *)&v167[4] = v11;
-  v12 = CThreadLocalObjectCache<CMultiPrimitiveDrawListBrush,CMultiPrimitiveDrawListBrush>::Alloc(v11, 128LL);
+  v12 = CThreadLocalObjectCache<CMultiPrimitiveDrawListBrush,CMultiPrimitiveDrawListBrush>::Alloc();
   v13 = CSurfaceDrawListBrush::`vector deleting destructor';
   v14 = (unsigned __int64)v12;
   v15 = CMultiPrimitiveDrawListBrush::`vector deleting destructor';

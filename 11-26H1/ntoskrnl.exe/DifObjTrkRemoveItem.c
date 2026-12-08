@@ -39,19 +39,19 @@ BOOLEAN __fastcall DifObjTrkRemoveItem(unsigned int a1, unsigned __int64 a2, uns
   int v13; // ecx
   _QWORD *ElementGenericTableAvl; // rax
   unsigned __int64 v15; // rdi
-  __int64 v17; // [rsp+20h] [rbp-30h] BYREF
+  unsigned __int8 v17[8]; // [rsp+20h] [rbp-30h] BYREF
   __int128 Buffer; // [rsp+28h] [rbp-28h] BYREF
   __int64 v19; // [rsp+38h] [rbp-18h]
 
   v3 = a3;
   LODWORD(v19) = 0;
   Buffer = 0LL;
-  LOWORD(v17) = 0;
+  *(_WORD *)v17 = 0;
   if ( KeGetCurrentIrql() > 2u )
   {
     return 0;
   }
-  if ( (int)DifIsValidTrackingObject(a1, a2, a3, 0LL, v17) < 0 )
+  if ( (int)DifIsValidTrackingObject(a1, a2) < 0 )
   {
     return 0;
   }
@@ -81,7 +81,7 @@ BOOLEAN __fastcall DifObjTrkRemoveItem(unsigned int a1, unsigned __int64 a2, uns
     v12 = a2 + v3;
   }
   v19 = v12;
-  DifAcquireSpinLockAtDpcLevelSafe((__int64)&v17, v8, (__int64)&DifObjTrkContext);
+  DifAcquireSpinLockAtDpcLevelSafe((__int64)v17, v8, (__int64)&DifObjTrkContext);
   if ( DifObjTrkInitialized )
   {
     v10 = RtlDeleteElementGenericTableAvl((PRTL_AVL_TABLE)((char *)&DifObjTrkContext + v9 + 64), &Buffer);
@@ -132,6 +132,6 @@ BOOLEAN __fastcall DifObjTrkRemoveItem(unsigned int a1, unsigned __int64 a2, uns
       }
     }
   }
-  DifReleaseSpinLockFromDpcLevelSafe((unsigned __int8 *)&v17, (__int64)&DifObjTrkContext);
+  DifReleaseSpinLockFromDpcLevelSafe(v17, (__int64)&DifObjTrkContext);
   return v10;
 }

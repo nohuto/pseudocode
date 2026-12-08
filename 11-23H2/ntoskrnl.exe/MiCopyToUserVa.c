@@ -129,7 +129,7 @@ LABEL_3:
   }
   v15 = MiMapPageInHyperSpaceWorker(v11, 0LL, 0x80000000);
   memmove((void *)(v15 + (a1 & 0xFFF)), a3, a4);
-  MiUnmapPageInHyperSpaceWorker(v15, 0x11u, 0x80000000LL);
+  MiUnmapPageInHyperSpaceWorker(v15, 0x11u);
   MiLockPageAndSetDirty(v12, 1);
   if ( v10 )
   {

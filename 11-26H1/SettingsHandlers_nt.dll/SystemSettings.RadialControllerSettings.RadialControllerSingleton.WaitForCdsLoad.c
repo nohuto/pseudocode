@@ -20,9 +20,7 @@ void __fastcall SystemSettings::RadialControllerSettings::RadialControllerSingle
   HANDLE Handles[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  if ( wil::operator==<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>(
-         (_QWORD *)this + 29,
-         this) )
+  if ( wil::operator==<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>((_QWORD *)this + 29) )
   {
     wil::details::in1diag3::_FailFast_Unexpected(
       retaddr,

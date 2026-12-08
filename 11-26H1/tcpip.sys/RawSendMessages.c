@@ -36,14 +36,14 @@ __int64 __fastcall RawSendMessages(__int64 a1, __int64 a2)
   int v13; // eax
   __int64 v14; // rax
   __int64 v15; // rdx
-  __int64 v16; // r9
+  unsigned int v16; // r9d
   _DWORD *v17; // r12
   _DWORD *v18; // r15
   PVOID v19; // rax
   __int64 *v20; // rcx
   __int64 (__fastcall *v21)(__int64 *, __int64); // rax
   int v22; // eax
-  __int64 v23; // r9
+  unsigned int v23; // r9d
   __int64 v24; // rax
   unsigned int v25; // ebx
   int v27; // esi
@@ -159,10 +159,10 @@ LABEL_12:
             v39 = 0LL;
           }
           _InterlockedDecrement((volatile signed __int32 *)(a1 + 8));
-          v16 = *(unsigned int *)(v3 + 56);
-          if ( (_DWORD)v16 )
+          v16 = *(_DWORD *)(v3 + 56);
+          if ( v16 )
           {
-            v7 = InetInspectAncillaryData(*(_QWORD *)(a1 + 88), *((_WORD *)v5 + 12), *(__int64 **)(v3 + 48), v16);
+            v7 = InetInspectAncillaryData(*(_QWORD *)(a1 + 88), *((_WORD *)v5 + 12), *(_QWORD **)(v3 + 48), v16);
             if ( v7 < 0 )
             {
               v9 = 4;
@@ -284,11 +284,11 @@ LABEL_41:
       RtlReleaseReadLock(a1, NewIrql[0]);
       return (unsigned int)v7;
     }
-    v23 = *(unsigned int *)(v3 + 56);
+    v23 = *(_DWORD *)(v3 + 56);
     v5 = *(PVOID **)(a1 + 216);
-    if ( (_DWORD)v23 )
+    if ( v23 )
     {
-      v7 = InetInspectAncillaryData(*(_QWORD *)(a1 + 88), *((_WORD *)v5 + 12), *(__int64 **)(v3 + 48), v23);
+      v7 = InetInspectAncillaryData(*(_QWORD *)(a1 + 88), *((_WORD *)v5 + 12), *(_QWORD **)(v3 + 48), v23);
       if ( v7 < 0 )
       {
         goto LABEL_41;

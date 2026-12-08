@@ -52,7 +52,7 @@ __int64 __fastcall HashpVerifyEcdsaSignature(
   }
   if ( !v15 )
   {
-    v16 = SymCryptEcurveAllocate((__int64)v13, 0LL);
+    v16 = SymCryptEcurveAllocate((__int64)v13);
     if ( !v16 )
     {
       return (unsigned int)-1073741801;

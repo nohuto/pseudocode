@@ -87,7 +87,7 @@ __int64 MiAllocateVirtualMemoryPrepare(ULONG_PTR a1, unsigned __int64 a2, ...)
   *(_QWORD *)(v49 + 96) = p_Lock;
   if ( a1 != -1LL )
   {
-    v8 = ObpReferenceObjectByHandleWithTag(a1, 8u, (__int64)PsProcessType, v45, 'mVmM', &Object, 0LL, 0LL);
+    v8 = ObpReferenceObjectByHandleWithTag(a1, 8, (__int64)PsProcessType, v45, 'mVmM', &Object, 0LL, 0LL);
     if ( v8 < 0 )
     {
       goto LABEL_33;

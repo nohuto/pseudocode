@@ -36,7 +36,7 @@ NTSTATUS NtCreateWorkerFactory(
         SIZE_T StackReserve,
         SIZE_T StackCommit)
 {
-  char PreviousMode; // di
+  KPROCESSOR_MODE PreviousMode; // di
   __int64 v14; // rcx
   _QWORD *Pool2; // rax
   PVOID v16; // rsi

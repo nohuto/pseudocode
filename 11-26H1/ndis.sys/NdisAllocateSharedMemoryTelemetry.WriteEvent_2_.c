@@ -11,32 +11,31 @@
 char __fastcall NdisAllocateSharedMemoryTelemetry::WriteEvent<2>(__int64 a1)
 {
   int v1; // r10d
-  __int64 v3; // r9
+  unsigned __int16 v3; // r9
   __int64 v4; // rax
   __int64 v5; // rcx
   __int64 v6; // rax
   __int64 v7; // rcx
   __int64 v8; // rax
   __int64 v9; // rcx
-  __int64 v10; // rax
-  int v11; // eax
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  int v15; // r10d
-  int v17; // [rsp+50h] [rbp-9h] BYREF
-  int v18; // [rsp+54h] [rbp-5h] BYREF
-  int v19; // [rsp+58h] [rbp-1h] BYREF
-  _DWORD v20[2]; // [rsp+60h] [rbp+7h] BYREF
-  __int64 v21; // [rsp+68h] [rbp+Fh] BYREF
-  _DWORD *v22; // [rsp+70h] [rbp+17h] BYREF
-  __int16 v23; // [rsp+78h] [rbp+1Fh]
-  _DWORD *v24; // [rsp+80h] [rbp+27h] BYREF
-  int v25; // [rsp+88h] [rbp+2Fh]
-  _DWORD v26[4]; // [rsp+90h] [rbp+37h] BYREF
+  int v10; // eax
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  __int64 v13; // r9
+  int v14; // r10d
+  int v16; // [rsp+50h] [rbp-9h] BYREF
+  int v17; // [rsp+54h] [rbp-5h] BYREF
+  int v18; // [rsp+58h] [rbp-1h] BYREF
+  _DWORD v19[2]; // [rsp+60h] [rbp+7h] BYREF
+  __int64 v20; // [rsp+68h] [rbp+Fh] BYREF
+  _DWORD *v21; // [rsp+70h] [rbp+17h] BYREF
+  __int16 v22; // [rsp+78h] [rbp+1Fh]
+  _DWORD *v23; // [rsp+80h] [rbp+27h] BYREF
+  int v24; // [rsp+88h] [rbp+2Fh]
+  _DWORD v25[4]; // [rsp+90h] [rbp+37h] BYREF
 
   v1 = *(_DWORD *)(a1 + 52);
-  v3 = 0LL;
+  v3 = 0;
   if ( (v1 & 3) != 0 )
   {
     LODWORD(v4) = 0;
@@ -44,8 +43,8 @@ char __fastcall NdisAllocateSharedMemoryTelemetry::WriteEvent<2>(__int64 a1)
     {
       v4 = *(_QWORD *)(a1 + 96);
     }
-    v26[0] = v4;
-    v3 = 1LL;
+    v25[0] = v4;
+    v3 = 1;
   }
   if ( (v1 & 0xC) != 0 )
   {
@@ -57,9 +56,8 @@ char __fastcall NdisAllocateSharedMemoryTelemetry::WriteEvent<2>(__int64 a1)
     {
       LODWORD(v5) = 0;
     }
-    v6 = (unsigned __int16)v3;
-    LOWORD(v3) = v3 + 1;
-    v26[v6] = v5;
+    v6 = v3++;
+    v25[v6] = v5;
   }
   if ( (v1 & 0x30) != 0 )
   {
@@ -68,9 +66,8 @@ char __fastcall NdisAllocateSharedMemoryTelemetry::WriteEvent<2>(__int64 a1)
     {
       v7 = *(_QWORD *)(a1 + 192);
     }
-    v8 = (unsigned __int16)v3;
-    LOWORD(v3) = v3 + 1;
-    v26[v8] = v7;
+    v8 = v3++;
+    v25[v8] = v7;
   }
   if ( (v1 & 0xC0) != 0 )
   {
@@ -79,38 +76,36 @@ char __fastcall NdisAllocateSharedMemoryTelemetry::WriteEvent<2>(__int64 a1)
     {
       v9 = *(_QWORD *)(a1 + 240);
     }
-    v10 = (unsigned __int16)v3;
-    LOWORD(v3) = v3 + 1;
-    v26[v10] = v9;
+    v25[v3] = v9;
   }
-  v20[0] = *(_DWORD *)(a1 + 40);
-  v11 = *(_DWORD *)(a1 + 44);
-  v20[1] = v11;
+  v19[0] = *(_DWORD *)(a1 + 40);
+  v10 = *(_DWORD *)(a1 + 44);
+  v19[1] = v10;
   if ( (unsigned int)dword_1401226C0 > 2 )
   {
-    LOBYTE(v11) = tlgKeywordOn((__int64)&dword_1401226C0, 64LL, a1, v3);
-    if ( (_BYTE)v11 )
+    LOBYTE(v10) = tlgKeywordOn((__int64)&dword_1401226C0, 64LL);
+    if ( (_BYTE)v10 )
     {
-      v23 = v14;
-      v22 = v26;
-      v17 = v15;
-      v24 = v20;
-      v18 = *(_DWORD *)(v13 + 32);
-      v19 = *(_DWORD *)(v13 + 36);
-      v21 = v13 + 16;
-      v25 = 8;
-      LOBYTE(v11) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperPtrSize,_tlgWrapperByVal<4>,_tlgWrapperArray<4>>(
-                      v12,
+      v22 = v13;
+      v21 = v25;
+      v16 = v14;
+      v23 = v19;
+      v17 = *(_DWORD *)(v12 + 32);
+      v18 = *(_DWORD *)(v12 + 36);
+      v20 = v12 + 16;
+      v24 = 8;
+      LOBYTE(v10) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperPtrSize,_tlgWrapperByVal<4>,_tlgWrapperArray<4>>(
+                      v11,
                       byte_14010A173,
+                      v12,
                       v13,
-                      v14,
-                      &v21,
-                      (__int64)&v19,
+                      &v20,
                       (__int64)&v18,
-                      (__int64 *)&v24,
                       (__int64)&v17,
-                      (__int64 *)&v22);
+                      (__int64 *)&v23,
+                      (__int64)&v16,
+                      (__int64 *)&v21);
     }
   }
-  return v11;
+  return v10;
 }

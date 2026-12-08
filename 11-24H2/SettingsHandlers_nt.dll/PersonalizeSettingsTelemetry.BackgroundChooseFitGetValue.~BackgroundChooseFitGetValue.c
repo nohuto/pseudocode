@@ -33,9 +33,8 @@ void __fastcall PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::~Back
   void *v12; // rbx
   HANDLE v13; // rax
   const struct _tlgProvider_t *v14; // rax
-  __int64 v15; // r8
-  int v16; // [rsp+30h] [rbp+8h] BYREF
-  RTL_SRWLOCK *v17; // [rsp+38h] [rbp+10h] BYREF
+  int v15; // [rsp+30h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v16; // [rsp+38h] [rbp+10h] BYREF
 
   *(_QWORD *)this = &PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::`vftable';
   v2 = 1;
@@ -46,13 +45,13 @@ void __fastcall PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::~Back
   }
   wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
     (__int64)this,
-    &v17);
+    &v16);
   if ( !*v3 || **v3 != 1 )
   {
     v2 = 0;
     wil::details::shared_object<wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<PersonalizeSettingsLogging,_TlgReflectorTag_Param0IsProviderType>>::reset(v3);
   }
-  wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v17);
+  wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v16);
   if ( v2 )
   {
 LABEL_6:
@@ -60,7 +59,7 @@ LABEL_6:
     if ( *v4 == 1 )
     {
       v5 = v4[22];
-      v16 = v5;
+      v15 = v5;
       v6 = -2147024322;
       if ( v5 < 0 )
       {
@@ -69,7 +68,7 @@ LABEL_6:
       wil::ActivityBase<CorpDeviceManagementSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<CorpDeviceManagementSettingsLogging,_TlgReflectorTag_Param0IsProviderType>::SetStopResult(
         (__int64)v4,
         v6,
-        &v16);
+        &v15);
       (*(void (__fastcall **)(PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue *))(*(_QWORD *)this + 8LL))(this);
     }
   }
@@ -115,7 +114,7 @@ LABEL_6:
   {
     *((_DWORD *)this + 2) = 2;
     v14 = PersonalizeSettingsLogging::Provider();
-    _tlgWriteActivityAutoStop<35184372088832,5>(v14, (__int64)this + 16, v15);
+    _tlgWriteActivityAutoStop<35184372088832,5>(v14, (__int64)this + 16);
   }
   *((_DWORD *)this + 2) = 3;
 }

@@ -73,9 +73,9 @@ __int64 HalpTimerSavePerformanceCounter()
       {
         v14 = *(_QWORD *)(v0 + 200);
         v15 = HalpTimerGetInternalData(v0);
-        if ( *(__int64 (**)(__int64))(v0 + 112) == HalpHpetQueryCounter )
+        if ( *(__int64 (**)())(v0 + 112) == HalpHpetQueryCounter )
         {
-          v16 = HalpHpetQueryCounter(v15);
+          v16 = HalpHpetQueryCounter();
         }
         else
         {
@@ -147,9 +147,9 @@ __int64 HalpTimerSavePerformanceCounter()
         {
           v22 = *(_QWORD *)(v8 + 200);
           v23 = HalpTimerGetInternalData(v8);
-          if ( *(__int64 (**)(__int64))(v8 + 112) == HalpHpetQueryCounter )
+          if ( *(__int64 (**)())(v8 + 112) == HalpHpetQueryCounter )
           {
-            v24 = HalpHpetQueryCounter(v23);
+            v24 = HalpHpetQueryCounter();
           }
           else
           {

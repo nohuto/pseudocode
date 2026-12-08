@@ -20,18 +20,15 @@ char __fastcall CcPostWorkQueueSpecial(__int64 a1, __int64 a2)
   char v6; // bp
   int v8; // eax
   char v9; // r9
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  _QWORD *v13; // rax
-  __int64 *v14; // rcx
-  __int64 v15; // rcx
+  _QWORD *v10; // rax
+  __int64 *v11; // rcx
+  __int64 v12; // rcx
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r11
   _DWORD *SchedulerAssist; // r10
-  int v20; // eax
-  bool v21; // zf
+  int v17; // eax
+  bool v18; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
   v2 = *(_QWORD *)(a1 + 136);
@@ -49,23 +46,23 @@ char __fastcall CcPostWorkQueueSpecial(__int64 a1, __int64 a2)
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v2 + 832), &LockHandle);
   if ( !*(_BYTE *)(v3 + 196) )
   {
-    v13 = (_QWORD *)(v5 + 1544);
-    v14 = *(__int64 **)(v5 + 1544);
-    if ( v14 != (__int64 *)(v5 + 1544) )
+    v10 = (_QWORD *)(v5 + 1544);
+    v11 = *(__int64 **)(v5 + 1544);
+    if ( v11 != (__int64 *)(v5 + 1544) )
     {
       v4 = *(_QWORD **)(v5 + 1544);
-      v15 = *v14;
-      if ( (_QWORD *)v4[1] != v13 || *(_QWORD **)(v15 + 8) != v4 )
+      v12 = *v11;
+      if ( (_QWORD *)v4[1] != v10 || *(_QWORD **)(v12 + 8) != v4 )
       {
         __fastfail(3u);
       }
-      *v13 = v15;
-      *(_QWORD *)(v15 + 8) = v13;
+      *v10 = v12;
+      *(_QWORD *)(v12 + 8) = v10;
       v6 = 1;
       CcReferencePartitionAndPrivateVolumeCacheMap(v2, v5);
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v10, v11, v12);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -77,10 +74,10 @@ char __fastcall CcPostWorkQueueSpecial(__int64 a1, __int64 a2)
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v20 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v21 = (v20 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v20;
-      if ( v21 )
+      v17 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v18 = (v17 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v17;
+      if ( v18 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

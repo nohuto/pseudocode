@@ -12,11 +12,11 @@
 void KiSetPageAttributesTable()
 {
   bool v0; // di
-  unsigned int v1; // r8d
-  __int64 v2; // rcx
-  __int64 v3; // rdx
-  char v4; // r9
-  __int64 v5; // rax
+  int v1; // r8d
+  __int64 v2; // rdx
+  char v3; // r9
+  __int64 v4; // rax
+  int v5; // ecx
   int v6; // ebx
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
@@ -27,27 +27,26 @@ void KiSetPageAttributesTable()
 
   v11 = 0x7010600070106LL;
   v0 = KeDisableInterrupts();
-  v2 = 631LL;
   v12 = __readmsr(0x277u);
-  v3 = 0LL;
-  while ( (unsigned int)v3 < 8 )
+  v2 = 0LL;
+  while ( (unsigned int)v2 < 8 )
   {
-    v4 = *((_BYTE *)&v12 + v3);
-    v5 = (unsigned int)v3;
-    if ( v4 == 6 && *((_BYTE *)&v11 + v3) != 6 )
+    v3 = *((_BYTE *)&v12 + v2);
+    v4 = (unsigned int)v2;
+    if ( v3 == 6 && *((_BYTE *)&v11 + v2) != 6 )
     {
       v6 = 2;
 LABEL_11:
       __wbinvd();
       goto LABEL_12;
     }
-    v3 = (unsigned int)(v3 + 1);
-    v2 = v1 | 1;
-    if ( v4 == *((_BYTE *)&v11 + v5) )
+    v2 = (unsigned int)(v2 + 1);
+    v5 = v1 | 1;
+    if ( v3 == *((_BYTE *)&v11 + v4) )
     {
-      v2 = v1;
+      v5 = v1;
     }
-    v1 = v2;
+    v1 = v5;
   }
   if ( !v1 )
   {
@@ -59,13 +58,13 @@ LABEL_11:
     goto LABEL_11;
   }
 LABEL_12:
-  KeFlushCurrentTbImmediately(v2);
+  KeFlushCurrentTbImmediately();
   __writemsr(0x277u, v11);
   if ( v6 )
   {
     __wbinvd();
   }
-  KeFlushCurrentTbImmediately(631LL);
+  KeFlushCurrentTbImmediately();
 LABEL_15:
   if ( v0 )
   {

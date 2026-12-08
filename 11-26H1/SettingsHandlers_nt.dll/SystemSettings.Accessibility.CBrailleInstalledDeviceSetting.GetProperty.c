@@ -55,38 +55,36 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleInstalledDeviceSetting
   __int64 v19; // rax
   const unsigned __int16 *v20; // rax
   const unsigned __int16 *v22; // r8
-  __int64 v23; // rax
-  __int64 v24; // rdx
-  const wchar_t *v25; // rax
-  __int64 v26; // r9
-  const wchar_t *v27; // r8
-  struct IInspectable **v28; // r8
-  const unsigned __int16 *v29; // r8
+  const wchar_t *v23; // rax
+  __int64 v24; // r9
+  const wchar_t *v25; // r8
+  struct IInspectable **v26; // r8
+  const unsigned __int16 *v27; // r8
   int Instance; // eax
-  const unsigned __int16 *v31; // r8
+  const unsigned __int16 *v29; // r8
+  __int64 v30; // rax
+  __int64 v31; // rcx
   __int64 v32; // rax
-  __int64 v33; // rcx
-  __int64 v34; // rax
-  int v35[2]; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v36; // [rsp+28h] [rbp-D8h] BYREF
-  _OWORD v37[2]; // [rsp+30h] [rbp-D0h] BYREF
-  char v38[32]; // [rsp+50h] [rbp-B0h] BYREF
-  _BYTE v39[32]; // [rsp+70h] [rbp-90h] BYREF
-  char v40[32]; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v41[32]; // [rsp+B0h] [rbp-50h] BYREF
-  _BYTE v42[32]; // [rsp+D0h] [rbp-30h] BYREF
-  _BYTE v43[32]; // [rsp+F0h] [rbp-10h] BYREF
-  _BYTE v44[32]; // [rsp+110h] [rbp+10h] BYREF
+  int v33[2]; // [rsp+20h] [rbp-E0h] BYREF
+  __int64 v34; // [rsp+28h] [rbp-D8h] BYREF
+  _OWORD v35[2]; // [rsp+30h] [rbp-D0h] BYREF
+  char v36[32]; // [rsp+50h] [rbp-B0h] BYREF
+  _BYTE v37[32]; // [rsp+70h] [rbp-90h] BYREF
+  char v38[32]; // [rsp+90h] [rbp-70h] BYREF
+  _BYTE v39[32]; // [rsp+B0h] [rbp-50h] BYREF
+  _BYTE v40[32]; // [rsp+D0h] [rbp-30h] BYREF
+  _BYTE v41[32]; // [rsp+F0h] [rbp-10h] BYREF
+  _BYTE v42[32]; // [rsp+110h] [rbp+10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+158h] [rbp+58h]
 
   *a3 = 0LL;
   if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F22E0, (const unsigned __int16 *)a3) )
   {
-    SystemSettings::Accessibility::BrailleDeviceInfo::BrailleDeviceInfo((SystemSettings::Accessibility::BrailleDeviceInfo *)v41);
+    SystemSettings::Accessibility::BrailleDeviceInfo::BrailleDeviceInfo((SystemSettings::Accessibility::BrailleDeviceInfo *)v39);
     DeviceInfoForId = SystemSettings::Accessibility::CBrailleLogicSingleton::GetDeviceInfoForId(
                         v7,
                         (__int64)this + 216,
-                        (__int64)v41);
+                        (__int64)v39);
     if ( DeviceInfoForId < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
@@ -96,17 +94,17 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleInstalledDeviceSetting
         (const char *)(unsigned int)DeviceInfoForId);
       String = SystemSettings::DataModel::PropValueHelper::CreateString(&LocaleName, a3);
 LABEL_16:
-      SystemSettings::Accessibility::BrailleDeviceInfo::~BrailleDeviceInfo((SystemSettings::Accessibility::BrailleDeviceInfo *)v41);
+      SystemSettings::Accessibility::BrailleDeviceInfo::~BrailleDeviceInfo((SystemSettings::Accessibility::BrailleDeviceInfo *)v39);
       return String;
     }
-    std::wstring::wstring(v37);
-    if ( std::wstring::_Equal((__int64)v43, (__int64)L"Serial") )
+    std::wstring::wstring(v35);
+    if ( std::wstring::_Equal((__int64)v41, (__int64)L"Serial") )
     {
       std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::find(
         (__int64)&qword_1803A24F0,
-        (__int64 *)v35,
-        (__int64)v44);
-      if ( *(_QWORD *)v35 == qword_1803A24F0 )
+        (__int64 *)v33,
+        (__int64)v42);
+      if ( *(_QWORD *)v33 == qword_1803A24F0 )
       {
         v10 = 2507LL;
 LABEL_7:
@@ -117,60 +115,60 @@ LABEL_7:
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
           (const char *)0x8000FFFFLL);
 LABEL_15:
-        std::wstring::_Tidy_deallocate((__int64)v37);
+        std::wstring::_Tidy_deallocate((__int64)v35);
         goto LABEL_16;
       }
-      v11 = *(_QWORD *)v35 + 64LL;
-      v12 = std::operator+<unsigned short>(v40, (__int64)v42, (__int64)L" (");
-      v13 = std::operator+<unsigned short>((__int64)v39, (__int64)v12, v11);
-      v14 = std::operator+<unsigned short>((__int64)v38, v13, (__int64)L")");
-      std::wstring::operator=(v37, v14);
-      std::wstring::_Tidy_deallocate((__int64)v38);
-      std::wstring::_Tidy_deallocate((__int64)v39);
-      v15 = v40;
+      v11 = *(_QWORD *)v33 + 64LL;
+      v12 = std::operator+<unsigned short>(v38, (__int64)v40, (__int64)L" (");
+      v13 = std::operator+<unsigned short>((__int64)v37, (__int64)v12, v11);
+      v14 = std::operator+<unsigned short>((__int64)v36, v13, (__int64)L")");
+      std::wstring::operator=(v35, v14);
+      std::wstring::_Tidy_deallocate((__int64)v36);
+      std::wstring::_Tidy_deallocate((__int64)v37);
+      v15 = v38;
     }
     else
     {
-      if ( !std::wstring::_Equal((__int64)v43, (__int64)L"USB") )
+      if ( !std::wstring::_Equal((__int64)v41, (__int64)L"USB") )
       {
 LABEL_14:
-        v20 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v37);
+        v20 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v35);
         String = SystemSettings::DataModel::PropValueHelper::CreateString(v20, a3);
         goto LABEL_15;
       }
-      std::wstring::wstring((__int64)v38, (__int64)L"USB");
+      std::wstring::wstring((__int64)v36, (__int64)L"USB");
       std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::find(
         (__int64)&qword_1803A2488,
-        (__int64 *)v35,
-        (__int64)v38);
-      std::wstring::_Tidy_deallocate((__int64)v38);
-      if ( *(_QWORD *)v35 == qword_1803A2488 )
+        (__int64 *)v33,
+        (__int64)v36);
+      std::wstring::_Tidy_deallocate((__int64)v36);
+      if ( *(_QWORD *)v33 == qword_1803A2488 )
       {
         v10 = 2514LL;
         goto LABEL_7;
       }
-      v16 = *(_QWORD *)v35 + 64LL;
-      v17 = std::operator+<unsigned short>(v38, (__int64)v42, (__int64)L" (");
-      v18 = std::operator+<unsigned short>((__int64)v39, (__int64)v17, v16);
-      v19 = std::operator+<unsigned short>((__int64)v40, v18, (__int64)L")");
-      std::wstring::operator=(v37, v19);
-      std::wstring::_Tidy_deallocate((__int64)v40);
-      std::wstring::_Tidy_deallocate((__int64)v39);
-      v15 = v38;
+      v16 = *(_QWORD *)v33 + 64LL;
+      v17 = std::operator+<unsigned short>(v36, (__int64)v40, (__int64)L" (");
+      v18 = std::operator+<unsigned short>((__int64)v37, (__int64)v17, v16);
+      v19 = std::operator+<unsigned short>((__int64)v38, v18, (__int64)L")");
+      std::wstring::operator=(v35, v19);
+      std::wstring::_Tidy_deallocate((__int64)v38);
+      std::wstring::_Tidy_deallocate((__int64)v37);
+      v15 = v36;
     }
     std::wstring::_Tidy_deallocate((__int64)v15);
     goto LABEL_14;
   }
   if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2410, v6) )
   {
-    v23 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 216);
-    v25 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)qword_1803A2410, v24, v23);
-    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v25, qword_1803A2420, v27, *(_QWORD *)(v26 + 16)) )
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 216);
+    v23 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)qword_1803A2410);
+    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v23, qword_1803A2420, v25, *(_QWORD *)(v24 + 16)) )
     {
       return SystemSettings::DataModel::GetResourceStringValue(
                L"SystemSettings_Accessibility_Braille_DeviceSelectedDescription",
                a3,
-               v28);
+               v26);
     }
     else
     {
@@ -181,16 +179,16 @@ LABEL_14:
   {
     if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2450, v22) )
     {
-      *(_QWORD *)v35 = 0LL;
-      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v35);
+      *(_QWORD *)v33 = 0LL;
+      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v33);
       Instance = SystemSettings::Accessibility::CBrailleModifyDeviceSetting::CreateInstance(
                    (__int64)this + 216,
-                   (__int64 *)v35);
+                   (__int64 *)v33);
       String = Instance;
       if ( Instance >= 0 )
       {
-        String = (**(__int64 (__fastcall ***)(__int64, GUID *, struct IInspectable **))(*(_QWORD *)v35 + 32LL))(
-                   *(_QWORD *)v35 + 32LL,
+        String = (**(__int64 (__fastcall ***)(__int64, GUID *, struct IInspectable **))(*(_QWORD *)v33 + 32LL))(
+                   *(_QWORD *)v33 + 32LL,
                    &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                    a3);
       }
@@ -202,46 +200,46 @@ LABEL_14:
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
           (const char *)(unsigned int)Instance);
       }
-      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v35);
+      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v33);
       return String;
     }
-    if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2430, v29) )
+    if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2430, v27) )
     {
-      v36 = 0LL;
-      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease(&v36);
-      v36 = 0LL;
-      Microsoft::WRL::Details::Make<SystemSettings::Accessibility::CBrailleRemoveDeviceSetting,>((__int64)v35);
-      std::wstring::operator=(*(_QWORD *)v35 + 248LL, (__int64)this + 216);
-      v32 = *(_QWORD *)v35;
-      *(_QWORD *)v35 = 0LL;
-      v36 = v32;
-      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v35);
-      String = (**(__int64 (__fastcall ***)(__int64, GUID *, struct IInspectable **))(v36 + 32))(
-                 v36 + 32,
+      v34 = 0LL;
+      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease(&v34);
+      v34 = 0LL;
+      Microsoft::WRL::Details::Make<SystemSettings::Accessibility::CBrailleRemoveDeviceSetting,>((__int64)v33);
+      std::wstring::operator=(*(_QWORD *)v33 + 248LL, (__int64)this + 216);
+      v30 = *(_QWORD *)v33;
+      *(_QWORD *)v33 = 0LL;
+      v34 = v30;
+      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v33);
+      String = (**(__int64 (__fastcall ***)(__int64, GUID *, struct IInspectable **))(v34 + 32))(
+                 v34 + 32,
                  &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                  a3);
-      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease(&v36);
+      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease(&v34);
       return String;
     }
-    if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2490, v31) )
+    if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2490, v29) )
     {
-      *(_QWORD *)v35 = 0LL;
-      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v35);
-      *(_QWORD *)v35 = 0LL;
-      Microsoft::WRL::Details::Make<SystemSettings::Accessibility::CBrailleSelectDeviceSetting,>((__int64)&v36);
-      std::wstring::operator=(v36 + 248, (__int64)this + 216);
+      *(_QWORD *)v33 = 0LL;
+      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v33);
+      *(_QWORD *)v33 = 0LL;
+      Microsoft::WRL::Details::Make<SystemSettings::Accessibility::CBrailleSelectDeviceSetting,>((__int64)&v34);
+      std::wstring::operator=(v34 + 248, (__int64)this + 216);
       SystemSettings::DataModel::CSingletonHelper<SystemSettings::Accessibility::BrailleSettingNotificationItem &>::Register(
-        v33,
-        v36);
-      v34 = v36;
-      v36 = 0LL;
-      *(_QWORD *)v35 = v34;
-      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease(&v36);
-      String = (**(__int64 (__fastcall ***)(__int64, GUID *, struct IInspectable **))(*(_QWORD *)v35 + 32LL))(
-                 *(_QWORD *)v35 + 32LL,
+        v31,
+        v34);
+      v32 = v34;
+      v34 = 0LL;
+      *(_QWORD *)v33 = v32;
+      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease(&v34);
+      String = (**(__int64 (__fastcall ***)(__int64, GUID *, struct IInspectable **))(*(_QWORD *)v33 + 32LL))(
+                 *(_QWORD *)v33 + 32LL,
                  &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                  a3);
-      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v35);
+      Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease((__int64 *)v33);
       return String;
     }
     return SystemSettings::DataModel::CActionSettingBase<long (*)(SystemSettings::DataModel::SettingDBItem const *,SystemSettings::DataModel::ISettingItem * *)>::GetProperty(

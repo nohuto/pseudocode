@@ -23,7 +23,7 @@ __int64 __fastcall MiTradeBootImagePage(volatile unsigned __int64 *a1, ULONG_PTR
   __int64 v6; // rsi
   __int64 v7; // rbp
   unsigned __int8 v8; // al
-  unsigned int v9; // r14d
+  int v9; // r14d
   int valid; // edi
   __int128 v12[4]; // [rsp+30h] [rbp-48h] BYREF
   unsigned __int8 v14; // [rsp+88h] [rbp+10h]
@@ -51,7 +51,7 @@ __int64 __fastcall MiTradeBootImagePage(volatile unsigned __int64 *a1, ULONG_PTR
   if ( (((unsigned __int64)MiFlags >> 14) & 1) == 0 || ((*(_QWORD *)(v6 + 40) >> 60) & 7) == 3 )
   {
     v9 = (((unsigned __int64)MiFlags >> 14) & 1) != 0 ? 38 : 4;
-    MiCopyPage(a2, (v2 >> 12) & 0xFFFFFFFFFFLL, v9);
+    MiCopyPage(a2, (v2 >> 12) & 0xFFFFFFFFFFLL, (((unsigned __int64)MiFlags >> 14) & 1) != 0 ? 38 : 4);
     if ( (v9 & 0x20) != 0 )
     {
       valid = 1;

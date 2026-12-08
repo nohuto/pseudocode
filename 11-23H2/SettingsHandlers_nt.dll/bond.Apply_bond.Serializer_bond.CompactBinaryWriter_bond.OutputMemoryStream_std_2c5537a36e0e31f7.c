@@ -10,25 +10,21 @@
 
 char __fastcall bond::Apply<bond::Serializer<bond::CompactBinaryWriter<bond::OutputMemoryStream<std::allocator<char>>>>,Windows::Data::Input::RadialControllerActions>(
         __int64 **a1,
-        int **a2,
-        __int64 a3,
-        __int64 a4)
+        int **a2)
 {
-  int **v5; // [rsp+20h] [rbp-28h] BYREF
-  char v6; // [rsp+28h] [rbp-20h]
+  int **v3; // [rsp+20h] [rbp-28h] BYREF
+  char v4; // [rsp+28h] [rbp-20h]
 
   if ( *((_WORD *)*a1 + 8) == 2 && !(*a1)[1] )
   {
     return bond::detail::DoublePassApply<bond::Serializer<bond::CompactBinaryWriter<bond::OutputMemoryStream<std::allocator<char>>>>,Windows::Data::Input::RadialControllerActions>(
              a1,
-             (__int64)a2,
-             2LL,
-             a4);
+             a2);
   }
-  v5 = a2;
-  v6 = 0;
+  v3 = a2;
+  v4 = 0;
   return bond::detail::ParserInheritance<Windows::Data::Input::RadialControllerActions const &,bond::StaticParser<Windows::Data::Input::RadialControllerActions const &>>::Read<Windows::Data::Input::RadialControllerActions::Schema,bond::Serializer<bond::CompactBinaryWriter<bond::OutputMemoryStream<std::allocator<char>>>>>(
-           &v5,
+           &v3,
            (__int64)a2,
            a1);
 }

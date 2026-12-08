@@ -76,7 +76,7 @@ __int64 __fastcall PopDirectedDripsDiagNotifySessionStop(__int64 a1, int a2, int
   {
     PopDirectedDripsDiagQueryAndResetPnpAccounting(a1, &v15, v44, v45);
     v9 = PopWnfCsEnterScenarioId;
-    v10 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL) )
     {

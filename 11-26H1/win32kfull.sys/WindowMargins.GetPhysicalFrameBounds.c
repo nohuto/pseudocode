@@ -22,44 +22,41 @@ struct tagRECT *__fastcall WindowMargins::GetPhysicalFrameBounds(
   __int64 v8; // rax
   __int64 v9; // r8
   __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  char v13; // r12
-  char v14; // bp
-  struct WindowMargins::CWindowMarginProp *v15; // rax
-  int v16; // edx
-  __int64 v17; // r8
-  char v18; // di
-  char v19; // bl
-  __int16 v20; // r12
-  __int16 v21; // r13
-  __int16 v22; // bp
-  int v23; // ecx
-  char v24; // bp
-  __int64 v26; // rcx
-  __int64 v27; // rax
-  int v28; // ecx
+  char v11; // r12
+  char v12; // bp
+  struct WindowMargins::CWindowMarginProp *v13; // rax
+  WPP_TRACE_CONTROL_BLOCK *v14; // rdx
+  char v15; // di
+  char v16; // bl
+  __int16 v17; // r12
+  __int16 v18; // r13
+  __int16 v19; // bp
+  int v20; // ecx
+  char v21; // bp
+  __int64 v23; // rcx
+  __int64 v24; // rax
+  int v25; // ecx
   INT ScaledLogPixels; // ebx
-  INT v30; // edi
-  int v31; // ecx
-  char v32; // di
-  char v33; // bl
-  __int64 v34; // rax
-  __int64 v35; // rax
-  __int64 v36; // rbx
+  INT v27; // edi
+  __int64 v28; // rcx
+  char v29; // di
+  char v30; // bl
+  __int64 v31; // rax
+  __int64 v32; // rax
+  __int64 v33; // rbx
   __int64 UserSessionState; // rax
-  __int64 v38; // rax
-  __int64 v39; // rax
-  __int64 v40; // rax
-  __int64 v41; // [rsp+40h] [rbp-68h]
-  __int64 v42; // [rsp+48h] [rbp-60h]
-  __int64 v43; // [rsp+50h] [rbp-58h]
-  __int64 v44; // [rsp+58h] [rbp-50h]
-  __int64 v45; // [rsp+60h] [rbp-48h]
-  __int64 v46; // [rsp+68h] [rbp-40h]
-  __int16 v47; // [rsp+B0h] [rbp+8h]
-  __int64 v48; // [rsp+B8h] [rbp+10h]
-  __int64 v49; // [rsp+C0h] [rbp+18h] BYREF
+  __int64 v35; // rax
+  __int64 v36; // rax
+  __int64 v37; // rax
+  __int64 v38; // [rsp+40h] [rbp-68h]
+  __int64 v39; // [rsp+48h] [rbp-60h]
+  __int64 v40; // [rsp+50h] [rbp-58h]
+  __int64 v41; // [rsp+58h] [rbp-50h]
+  __int64 v42; // [rsp+60h] [rbp-48h]
+  __int64 v43; // [rsp+68h] [rbp-40h]
+  __int16 v44; // [rsp+B0h] [rbp+8h]
+  __int64 v45; // [rsp+B8h] [rbp+10h]
+  __int64 v46; // [rsp+C0h] [rbp+18h] BYREF
 
   v5 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -75,8 +72,8 @@ struct tagRECT *__fastcall WindowMargins::GetPhysicalFrameBounds(
   }
   if ( v6 || v7 )
   {
-    v36 = *(_QWORD *)&retstr->left;
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)retstr, a3);
+    v33 = *(_QWORD *)&retstr->left;
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, retstr);
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,
       v6,
@@ -86,108 +83,108 @@ struct tagRECT *__fastcall WindowMargins::GetPhysicalFrameBounds(
       0x15u,
       0x1Fu,
       (GUID *)&WPP_bb1fa0f478fe3b786470849ba966d605_Traceguids,
-      v36);
+      v33);
   }
   *(_OWORD *)this = *(_OWORD *)(*(_QWORD *)&retstr[2].right + 88LL);
   v8 = ValidateHmonitor(*(_QWORD *)(*(_QWORD *)&retstr[2].right + 256LL));
   v9 = *(_QWORD *)&retstr[2].right;
-  v49 = v8;
-  LogicalToPhysicalDPIRect((__int64)this, (__int64)this, *(unsigned int *)(v9 + 288), (__int64)&v49);
+  v46 = v8;
+  LogicalToPhysicalDPIRect((__int64)this, (__int64)this, *(unsigned int *)(v9 + 288), (__int64)&v46);
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x100000) == 0
-    || (v13 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v11 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v13 = 0;
+    v11 = 0;
   }
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-    || (v14 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+    || (v12 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
   {
-    v14 = 0;
+    v12 = 0;
   }
-  if ( v13 || v14 )
+  if ( v11 || v12 )
   {
-    v38 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v10, v11);
-    LODWORD(v41) = *(_DWORD *)this;
+    v35 = W32GetUserSessionState(WPP_GLOBAL_Control, v10);
+    LODWORD(v38) = *(_DWORD *)this;
     WPP_RECORDER_AND_TRACE_SF_dddddd(
       WPP_GLOBAL_Control->Logger,
-      v13,
-      v14,
-      *(void **)(v38 + 70528),
+      v11,
+      v12,
+      *(void **)(v35 + 70528),
       5u,
       0x15u,
       0x20u,
       (GUID *)&WPP_bb1fa0f478fe3b786470849ba966d605_Traceguids,
-      v41,
+      v38,
       *((_DWORD *)this + 1),
       *((_DWORD *)this + 2),
       *((_DWORD *)this + 3),
       *(_DWORD *)this - *((_DWORD *)this + 2),
       *((_DWORD *)this + 3) - *((_DWORD *)this + 1));
   }
-  v15 = WindowMargins::CWindowMarginProp::GetOrCreate((struct tagWND *)retstr, v10, v11, v12);
-  if ( v15 )
+  v13 = WindowMargins::CWindowMarginProp::GetOrCreate((struct tagWND *)retstr, v10);
+  if ( v13 )
   {
-    v48 = *(_QWORD *)((char *)v15 + 44);
+    v45 = *(_QWORD *)((char *)v13 + 44);
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x100000) == 0
-      || (v18 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v15 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v18 = 0;
+      v15 = 0;
     }
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-      || (v19 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+      || (v16 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
     {
-      v19 = 0;
+      v16 = 0;
     }
-    v20 = WORD2(*(_QWORD *)((char *)v15 + 44));
-    v21 = WORD1(*(_QWORD *)((char *)v15 + 44));
-    v22 = *(_QWORD *)((char *)v15 + 44);
-    v47 = HIWORD(*(_QWORD *)((char *)v15 + 44));
-    if ( v18 || v19 )
+    v17 = WORD2(*(_QWORD *)((char *)v13 + 44));
+    v18 = WORD1(*(_QWORD *)((char *)v13 + 44));
+    v19 = *(_QWORD *)((char *)v13 + 44);
+    v44 = HIWORD(*(_QWORD *)((char *)v13 + 44));
+    if ( v15 || v16 )
     {
-      v39 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v16, v17);
-      LODWORD(v44) = SHIWORD(v48);
-      LODWORD(v43) = SWORD1(v48);
-      LODWORD(v42) = SWORD2(v48);
-      LODWORD(v41) = (__int16)v48;
+      v36 = W32GetUserSessionState(WPP_GLOBAL_Control, v14);
+      LODWORD(v41) = SHIWORD(v45);
+      LODWORD(v40) = SWORD1(v45);
+      LODWORD(v39) = SWORD2(v45);
+      LODWORD(v38) = (__int16)v45;
       WPP_RECORDER_AND_TRACE_SF_dddd(
         WPP_GLOBAL_Control->Logger,
-        v18,
-        v19,
-        *(void **)(v39 + 70528),
+        v15,
+        v16,
+        *(void **)(v36 + 70528),
         5u,
         0x15u,
         0x21u,
         (GUID *)&WPP_bb1fa0f478fe3b786470849ba966d605_Traceguids,
-        v41,
-        v42,
-        v43,
-        v44);
+        v38,
+        v39,
+        v40,
+        v41);
     }
     if ( (*(_DWORD *)(*(_QWORD *)&retstr[2].right + 288LL) & 0xF) != 2 )
     {
       if ( PtiCurrent()
         && *((_QWORD *)PtiCurrent() + 61)
         && (*(_DWORD *)(**(_QWORD **)(*((_QWORD *)PtiCurrent() + 61) + 8LL) + 64LL) & 1) != 0
-        && (v26 = *(_QWORD *)&retstr[2].right, (*(_DWORD *)(v26 + 288) & 0x4000000F) == 0x40000000) )
+        && (v23 = *(_QWORD *)&retstr[2].right, (*(_DWORD *)(v23 + 288) & 0x4000000F) == 0x40000000) )
       {
-        ScaledLogPixels = (unsigned __int16)GreGetScaledLogPixels(*(unsigned __int16 *)(v26 + 284));
+        ScaledLogPixels = (unsigned __int16)GreGetScaledLogPixels(*(unsigned __int16 *)(v23 + 284));
       }
       else
       {
-        v27 = *(_QWORD *)&retstr[2].right;
-        v28 = *(_DWORD *)(v27 + 288) & 0xF;
-        if ( v28 == 3 )
+        v24 = *(_QWORD *)&retstr[2].right;
+        v25 = *(_DWORD *)(v24 + 288) & 0xF;
+        if ( v25 == 3 )
         {
-          ScaledLogPixels = (*(_DWORD *)(v27 + 288) >> 8) & 0x1FF;
+          ScaledLogPixels = (*(_DWORD *)(v24 + 288) >> 8) & 0x1FF;
         }
-        else if ( (*(_DWORD *)(v27 + 232) & 0x400) != 0 )
+        else if ( (*(_DWORD *)(v24 + 232) & 0x400) != 0 )
         {
           ScaledLogPixels = GetWindowDpiLastNotify((__int64)retstr);
         }
-        else if ( !v28
-               && (v35 = *(_QWORD *)(*(_QWORD *)&retstr[1].left + 488LL)) != 0
-               && (*(_DWORD *)(**(_QWORD **)(v35 + 8) + 64LL) & 1) != 0 )
+        else if ( !v25
+               && (v32 = *(_QWORD *)(*(_QWORD *)&retstr[1].left + 488LL)) != 0
+               && (*(_DWORD *)(**(_QWORD **)(v32 + 8) + 64LL) & 1) != 0 )
         {
           ScaledLogPixels = 96;
         }
@@ -196,86 +193,86 @@ struct tagRECT *__fastcall WindowMargins::GetPhysicalFrameBounds(
           ScaledLogPixels = *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)&retstr[1].left + 456LL) + 272LL);
         }
       }
-      v30 = *(unsigned __int16 *)(*(_QWORD *)(v49 + 40) + 60LL);
-      if ( v30 != ScaledLogPixels )
+      v27 = *(unsigned __int16 *)(*(_QWORD *)(v46 + 40) + 60LL);
+      if ( v27 != ScaledLogPixels )
       {
-        v22 = EngMulDiv((__int16)v48, v30, ScaledLogPixels);
-        v20 = EngMulDiv(SWORD2(v48), v30, ScaledLogPixels);
-        v21 = EngMulDiv(SWORD1(v48), v30, ScaledLogPixels);
-        v47 = EngMulDiv(SHIWORD(v48), v30, ScaledLogPixels);
-        v16 = (int)WPP_GLOBAL_Control;
-        v32 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        v19 = EngMulDiv((__int16)v45, v27, ScaledLogPixels);
+        v17 = EngMulDiv(SWORD2(v45), v27, ScaledLogPixels);
+        v18 = EngMulDiv(SWORD1(v45), v27, ScaledLogPixels);
+        v44 = EngMulDiv(SHIWORD(v45), v27, ScaledLogPixels);
+        v14 = WPP_GLOBAL_Control;
+        v29 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
            && (WPP_GLOBAL_Control->Flags[0] & 0x100000) != 0
            && WPP_GLOBAL_Control->Level >= 5u;
         if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-          || (v33 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+          || (v30 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
         {
-          v33 = 0;
+          v30 = 0;
         }
-        if ( v32 || v33 )
+        if ( v29 || v30 )
         {
-          v34 = W32GetUserSessionState(v31, (_DWORD)WPP_GLOBAL_Control, v17);
-          LODWORD(v44) = v47;
-          LODWORD(v43) = v21;
-          LODWORD(v42) = v20;
-          LODWORD(v41) = v22;
+          v31 = W32GetUserSessionState(v28, WPP_GLOBAL_Control);
+          LODWORD(v41) = v44;
+          LODWORD(v40) = v18;
+          LODWORD(v39) = v17;
+          LODWORD(v38) = v19;
           WPP_RECORDER_AND_TRACE_SF_dddd(
             WPP_GLOBAL_Control->Logger,
-            v32,
-            v33,
-            *(void **)(v34 + 70528),
+            v29,
+            v30,
+            *(void **)(v31 + 70528),
             5u,
             0x15u,
             0x22u,
             (GUID *)&WPP_bb1fa0f478fe3b786470849ba966d605_Traceguids,
-            v41,
-            v42,
-            v43,
-            v44);
+            v38,
+            v39,
+            v40,
+            v41);
         }
       }
     }
-    v23 = *((_DWORD *)this + 2);
-    *(_DWORD *)this += v22;
-    *((_DWORD *)this + 1) += v20;
-    *((_DWORD *)this + 3) -= v47;
-    *((_DWORD *)this + 2) = v23 - v21;
+    v20 = *((_DWORD *)this + 2);
+    *(_DWORD *)this += v19;
+    *((_DWORD *)this + 1) += v17;
+    *((_DWORD *)this + 3) -= v44;
+    *((_DWORD *)this + 2) = v20 - v18;
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x100000) == 0
-    || (v24 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v21 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v24 = 0;
+    v21 = 0;
   }
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
     || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
     v5 = 0;
   }
-  if ( v24 || v5 )
+  if ( v21 || v5 )
   {
-    v40 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v16, v17);
-    LODWORD(v46) = *((_DWORD *)this + 3) - *((_DWORD *)this + 1);
-    LODWORD(v45) = *(_DWORD *)this - *((_DWORD *)this + 2);
-    LODWORD(v44) = *((_DWORD *)this + 3);
-    LODWORD(v43) = *((_DWORD *)this + 2);
-    LODWORD(v42) = *((_DWORD *)this + 1);
-    LODWORD(v41) = *(_DWORD *)this;
+    v37 = W32GetUserSessionState(WPP_GLOBAL_Control, v14);
+    LODWORD(v43) = *((_DWORD *)this + 3) - *((_DWORD *)this + 1);
+    LODWORD(v42) = *(_DWORD *)this - *((_DWORD *)this + 2);
+    LODWORD(v41) = *((_DWORD *)this + 3);
+    LODWORD(v40) = *((_DWORD *)this + 2);
+    LODWORD(v39) = *((_DWORD *)this + 1);
+    LODWORD(v38) = *(_DWORD *)this;
     WPP_RECORDER_AND_TRACE_SF_dddddd(
       WPP_GLOBAL_Control->Logger,
-      v24,
+      v21,
       v5,
-      *(void **)(v40 + 70528),
+      *(void **)(v37 + 70528),
       5u,
       0x15u,
       0x23u,
       (GUID *)&WPP_bb1fa0f478fe3b786470849ba966d605_Traceguids,
+      v38,
+      v39,
+      v40,
       v41,
       v42,
-      v43,
-      v44,
-      v45,
-      v46);
+      v43);
   }
   return (struct tagRECT *)this;
 }

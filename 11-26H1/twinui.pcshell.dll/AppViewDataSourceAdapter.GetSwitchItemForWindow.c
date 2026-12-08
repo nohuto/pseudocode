@@ -23,15 +23,14 @@ __int64 __fastcall AppViewDataSourceAdapter::GetSwitchItemForWindow(
   struct IApplicationView *v9; // rdx
   const char *v10; // r9
   __int64 result; // rax
-  __int64 v12; // rdx
-  int v13; // [rsp+20h] [rbp-18h]
+  int v12; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  ApplicationViewHelpers *v15; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v16; // [rsp+58h] [rbp+20h] BYREF
+  ApplicationViewHelpers *v14; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v15; // [rsp+58h] [rbp+20h] BYREF
 
   *a4 = 0LL;
   v7 = **((_QWORD **)this - 4);
-  v16 = v7;
+  v15 = v7;
   try
   {
     while ( 1 )
@@ -43,29 +42,27 @@ __int64 __fastcall AppViewDataSourceAdapter::GetSwitchItemForWindow(
           241LL,
           (__int64)"pcshell\\twinui\\appviewdatasource\\lib\\appviewdatasourceadapter.cpp",
           (const char *)0x8002802BLL,
-          v13);
+          v12);
       }
       v8 = v7 + 32;
       wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-        (__int64 *)&v15,
+        (__int64 *)&v14,
         (__int64 *)(v7 + 32));
       if ( a2 == (HWND)ApplicationViewHelpers::GetWindowForView(
-                         (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v15,
+                         (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))v14,
                          v9) )
       {
         break;
       }
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v15);
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-        &v16,
-        v12);
-      v7 = v16;
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v14);
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v15);
+      v7 = v15;
     }
     wil::com_ptr_t<Windows::Internal::ComposableShell::Multitasking::IRootSwitchItem,wil::err_exception_policy>::query_to(
       (_QWORD *)(v8 + 8),
       (__int64)a3,
       (__int64)a4);
-    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v15);
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v14);
     result = 0LL;
   }
   catch ( ... )

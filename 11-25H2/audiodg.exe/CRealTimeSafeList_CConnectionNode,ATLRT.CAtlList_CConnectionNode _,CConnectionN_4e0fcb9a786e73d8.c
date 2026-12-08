@@ -17,12 +17,10 @@ __int64 __fastcall CRealTimeSafeList<CConnectionNode,ATLRT::CAtlList<CConnection
   int v5; // edi
   __int64 v6; // r8
   _QWORD *v8; // rax
-  __int64 v9; // r8
-  __int64 v10; // r9
-  _QWORD *v11; // r10
-  __int64 v12; // [rsp+38h] [rbp+10h] BYREF
+  _QWORD *v9; // r10
+  __int64 v10; // [rsp+38h] [rbp+10h] BYREF
 
-  v12 = a2;
+  v10 = a2;
   if ( a2 )
   {
     EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 120));
@@ -44,8 +42,8 @@ __int64 __fastcall CRealTimeSafeList<CConnectionNode,ATLRT::CAtlList<CConnection
         CRealTimeSafeList<CConnectionNode,ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>>::SwapRTPointer(a1);
         v8 = ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::Find(
                (_QWORD *)(a1 + 48 * (*(unsigned __int16 *)(a1 + 112) ^ 1LL)),
-               (__int64)&v12);
-        ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAt(v11, v8, v9, v10);
+               (__int64)&v10);
+        ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAt(v9, v8);
       }
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)(a1 + 120));

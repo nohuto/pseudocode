@@ -10,12 +10,9 @@
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall stringutils::split(_QWORD *a1, _QWORD *a2, __int16 a3)
 {
-  __int64 v5; // [rsp+20h] [rbp-18h]
-
   *a1 = 0LL;
   a1[1] = 0LL;
   a1[2] = 0LL;
-  LODWORD(v5) = 1;
-  stringutils::split<std::back_insert_iterator<std::vector<std::wstring>>>(a2, a3, (__int64)a1, (__int64)a2, v5);
+  stringutils::split<std::back_insert_iterator<std::vector<std::wstring>>>(a2, a3, (__int64)a1);
   return a1;
 }

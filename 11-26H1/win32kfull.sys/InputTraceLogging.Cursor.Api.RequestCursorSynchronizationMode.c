@@ -9,33 +9,28 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode(
-        char a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+void __fastcall InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode()
 {
-  unsigned int v4; // r8d
-  char v5; // r9
-  const char *v6; // rax
-  const char *v7; // [rsp+48h] [rbp+10h] BYREF
+  unsigned int v0; // r8d
+  char v1; // r9
+  const char *v2; // rax
+  const char *v3; // [rsp+48h] [rbp+10h] BYREF
 
-  LOBYTE(a4) = a1;
-  if ( InputTraceLogging::Enabled(8, 0, 8LL, a4)
+  if ( InputTraceLogging::Enabled(8, 0)
     && (unsigned int)dword_1403B0AC0 > 4
-    && tlgKeywordOn((__int64)&dword_1403B0AC0, v4) )
+    && tlgKeywordOn((__int64)&dword_1403B0AC0, v0) )
   {
-    v6 = "DwmLPC";
-    if ( !v5 )
+    v2 = "DwmLPC";
+    if ( !v1 )
     {
-      v6 = "Direct";
+      v2 = "Direct";
     }
-    v7 = v6;
+    v3 = v2;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>>(
       (__int64)&dword_1403B0AC0,
       byte_14037DAD1,
       0LL,
       0LL,
-      &v7);
+      &v3);
   }
 }

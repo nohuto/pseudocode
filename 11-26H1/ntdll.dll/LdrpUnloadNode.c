@@ -70,7 +70,7 @@ int __fastcall LdrpUnloadNode(__int64 a1)
       {
         v4(i - 20);
       }
-      SbUpdateSwitchContextBasedOnDll((__int64)(i - 20), v15, 1LL);
+      SbUpdateSwitchContextBasedOnDll((__int64)(i - 20), v15);
       if ( (v1->NtGlobalFlag & 0x100) != 0 )
       {
         AVrfDllUnloadNotification((__int64)(i - 20));

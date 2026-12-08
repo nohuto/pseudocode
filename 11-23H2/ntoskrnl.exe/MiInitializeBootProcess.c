@@ -14,18 +14,16 @@ __int64 MiInitializeBootProcess()
 {
   _KPROCESS *Process; // rdi
   _QWORD *v1; // rcx
-  __int64 v2; // r8
-  __int64 v3; // r9
-  unsigned __int64 **v4; // rcx
+  unsigned __int64 **v2; // rcx
   unsigned __int64 *p_UserDirectoryTableBase; // rax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v11; // eax
-  bool v12; // zf
+  int v9; // eax
+  bool v10; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
-  unsigned int v14; // [rsp+60h] [rbp+8h] BYREF
+  unsigned int v12; // [rsp+60h] [rbp+8h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( !qword_140D1D208 )
@@ -53,7 +51,7 @@ __int64 MiInitializeBootProcess()
   _InterlockedOr((volatile signed __int32 *)&Process[1].DirectoryTableBase + 1, 0x40000u);
   _InterlockedOr((volatile signed __int32 *)&Process[1].DirectoryTableBase + 1, 0x800u);
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
-  v4 = (unsigned __int64 **)qword_140C65AE0;
+  v2 = (unsigned __int64 **)qword_140C65AE0;
   p_UserDirectoryTableBase = &Process[1].UserDirectoryTableBase;
   if ( *(__int64 **)qword_140C65AE0 != &qword_140C65AD8 )
   {
@@ -61,9 +59,9 @@ __int64 MiInitializeBootProcess()
   }
   *(_QWORD *)&Process[1].AddressPolicy = qword_140C65AE0;
   *p_UserDirectoryTableBase = (unsigned __int64)&qword_140C65AD8;
-  *v4 = p_UserDirectoryTableBase;
+  *v2 = p_UserDirectoryTableBase;
   qword_140C65AE0 = &Process[1].UserDirectoryTableBase;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, (__int64)&qword_140C65AD8, v2, v3);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -75,16 +73,16 @@ __int64 MiInitializeBootProcess()
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v11 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v12 = (v11 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v11;
-      if ( v12 )
+      v9 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v10 = (v9 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v9;
+      if ( v10 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(OldIrql);
-  v14 = 0;
-  return MmInitializeProcessAddressSpace((__int64)Process, 0LL, 0LL, &v14, 0);
+  v12 = 0;
+  return MmInitializeProcessAddressSpace((__int64)Process, 0LL, 0LL, &v12, 0);
 }

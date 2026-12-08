@@ -15,9 +15,9 @@ char __fastcall MiScanPagefiles(__int64 a1)
   _SLIST_HEADER **v3; // rdi
   __int64 v4; // rsi
   unsigned int v5; // eax
-  __int64 v6; // rdx
-  unsigned int v7; // ecx
-  __int64 v8; // r8
+  unsigned int v6; // edx
+  int v7; // ecx
+  __int64 i; // r8
   __int64 v9; // rcx
 
   v1 = *(_DWORD *)(a1 + 17048);
@@ -35,8 +35,8 @@ char __fastcall MiScanPagefiles(__int64 a1)
   v5 = MiSufficientAvailablePages(a1, 0x420uLL);
   if ( !v5 )
   {
-    v6 = *(unsigned int *)(a1 + 17048);
-    if ( (_DWORD)v6 )
+    v6 = *(_DWORD *)(a1 + 17048);
+    if ( v6 )
     {
       if ( *(_QWORD *)(a1 + 17824) && !*(_QWORD *)(a1 + 1024) )
       {
@@ -44,19 +44,18 @@ char __fastcall MiScanPagefiles(__int64 a1)
         if ( v5 >= 0x1E )
         {
           v7 = 0;
-          v8 = a1 + 17056;
-          while ( (*(_BYTE *)(*(_QWORD *)v8 + 204LL) & 0x50) != 0 || !*(_QWORD *)(*(_QWORD *)v8 + 24LL) )
+          for ( i = a1 + 17056;
+                (*(_BYTE *)(*(_QWORD *)i + 204LL) & 0x50) != 0 || !*(_QWORD *)(*(_QWORD *)i + 24LL);
+                i += 8LL )
           {
-            ++v7;
-            v8 += 8LL;
-            if ( v7 >= (unsigned int)v6 )
+            if ( ++v7 >= v6 )
             {
               if ( *(_BYTE *)(a1 + 715) )
               {
                 v9 = *(_QWORD *)(a1 + 200);
                 *(_DWORD *)(a1 + 1032) = 0;
                 *(_BYTE *)(a1 + 715) = 0;
-                LOBYTE(v5) = PsReferencePartitionSafe(v9, v6, v8);
+                LOBYTE(v5) = PsReferencePartitionSafe(v9);
                 if ( (_BYTE)v5 )
                 {
                   *(_QWORD *)(a1 + 1000) = 0LL;

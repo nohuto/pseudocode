@@ -83,7 +83,7 @@ LABEL_14:
     }
     if ( *(_DWORD *)(a1 + 8) )
     {
-      LODWORD(v7) = MiSafeTryLockNestedPageAtDpc(v12, v5);
+      LODWORD(v7) = MiSafeTryLockNestedPageAtDpc(v12);
       if ( !(_DWORD)v7 )
       {
         return v7;

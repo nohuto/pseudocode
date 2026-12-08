@@ -8,7 +8,7 @@
  *     ??1LeaveEnterCritProperDisposition@@QEAA@XZ
  */
 
-__int64 __fastcall ClientWaitMessageExMPH(int a1, __int64 a2)
+__int64 __fastcall ClientWaitMessageExMPH(int a1, int a2)
 {
   int v2; // ebx
   ULONG64 v3; // rcx
@@ -22,7 +22,7 @@ __int64 __fastcall ClientWaitMessageExMPH(int a1, __int64 a2)
   v6 = 0;
   v7 = a1;
   v8 = a2;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v5, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v5);
   EtwTraceBeginCallback(89LL);
   v2 = KeUserModeCallback(89LL, (__int64)&v7, 8LL, (__int64)&v9, (__int64)&v6);
   EtwTraceEndCallback(89LL);

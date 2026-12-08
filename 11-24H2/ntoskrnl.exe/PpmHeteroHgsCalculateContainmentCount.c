@@ -27,7 +27,7 @@ BOOLEAN __fastcall PpmHeteroHgsCalculateContainmentCount(__int64 a1, int *a2, un
   char v18; // bp
   int v19; // eax
   unsigned int v20; // edx
-  __int64 v21; // rcx
+  unsigned __int16 v21; // cx
   unsigned int v22; // r15d
   int v23; // eax
   unsigned __int16 v24; // ax
@@ -178,7 +178,7 @@ LABEL_42:
   }
   v19 = *(_DWORD *)(v8 + 4);
   v20 = *(unsigned __int16 *)(v8 + 10);
-  v21 = *(unsigned __int16 *)(v8 + 8);
+  v21 = *(_WORD *)(v8 + 8);
   if ( v19 )
   {
     if ( v19 == 1 )
@@ -201,8 +201,7 @@ LABEL_42:
         v28 = v24 - v20;
         *(_WORD *)(a1 + 1266) = v24 - v20;
       }
-      v21 = v27 + (unsigned int)v28;
-      if ( (unsigned int)v21 > v20 && v27 + v28 - (_WORD)v20 )
+      if ( v27 + (unsigned int)v28 > v20 && v27 + v28 - (_WORD)v20 )
       {
         if ( v27 <= v28 )
         {
@@ -219,12 +218,12 @@ LABEL_42:
   {
     *(_WORD *)(a1 + 1266) += *(_WORD *)(a1 + 1264);
     *(_WORD *)(a1 + 1264) = 0;
-    if ( *(_WORD *)(a1 + 1266) >= (unsigned __int16)v21 )
+    if ( *(_WORD *)(a1 + 1266) >= v21 )
     {
       *(_WORD *)(a1 + 1266) = v21;
     }
   }
-  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(v21) )
+  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
     return PpmEventHgsContainmentUnparkedCountEx(v29, v33, a3, a1, v31, v16, v18, (__int64)a2);
   }

@@ -11,7 +11,7 @@
 char __fastcall LegacyWindowWrapper::v_OnWindowCreated(__int64 a1, int a2)
 {
   char result; // al
-  unsigned int v5; // ebp
+  int v5; // ebp
   __int64 v6; // rax
   _OWORD v7[3]; // [rsp+20h] [rbp-38h]
 

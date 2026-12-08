@@ -20,7 +20,7 @@ void __fastcall SmPartitionJobPaired(__int64 a1, __int64 a2)
   v2 = *(_QWORD *)(a1 + 24);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire(v2 + 2152, 0LL, 0LL);
+  v5 = KeAbPreAcquire(v2 + 2152, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 2152), 0LL) )
   {

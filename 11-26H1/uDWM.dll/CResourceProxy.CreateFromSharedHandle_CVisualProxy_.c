@@ -44,7 +44,7 @@ __int64 __fastcall CResourceProxy::CreateFromSharedHandle<CVisualProxy>(
     v10 = (unsigned int *)DefaultHeap::AllocClear(0x28uLL);
     if ( v10 )
     {
-      v11 = CVisualProxy::CVisualProxy(v10, a1, v14, 23LL);
+      v11 = CVisualProxy::CVisualProxy(v10);
     }
     else
     {

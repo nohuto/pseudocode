@@ -53,7 +53,7 @@ LABEL_6:
   }
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ProcessHandle,
-             8u,
+             8,
              (__int64)PsProcessType,
              CurrentThread->PreviousMode,
              'wWmM',

@@ -16,7 +16,7 @@ __int64 __fastcall IppBatchSendPacket(__int64 a1, char a2, char a3, char a4)
   __int64 v9; // rdi
   __int64 v10; // rbp
   __int64 v11; // rax
-  unsigned int v12; // r8d
+  int v12; // r8d
   __int64 v13; // r14
   __int64 result; // rax
   int v15; // r8d

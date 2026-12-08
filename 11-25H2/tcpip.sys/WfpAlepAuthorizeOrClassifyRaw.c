@@ -120,8 +120,7 @@ __int64 __fastcall WfpAlepAuthorizeOrClassifyRaw(
   LODWORD(v66[v27]) = 16;
   *((_QWORD *)&v66[v27] + 1) = v53;
   v28 = *(_QWORD *)(v21 + 144);
-  if ( !v28
-    || (v29 = WfpAleMarshalFqbnValue(*(_QWORD *)(*(_QWORD *)(v28 + 8) + 32LL), (unsigned int *)&v62, 16LL, 0LL)) == 0 )
+  if ( !v28 || (v29 = WfpAleMarshalFqbnValue(*(_QWORD *)(*(_QWORD *)(v28 + 8) + 32LL), (unsigned int *)&v62)) == 0 )
   {
     v30 = 2LL * a3[15];
     v31 = a3[10];

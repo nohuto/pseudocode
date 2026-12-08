@@ -34,7 +34,7 @@ void __fastcall winrt::vector_base<winrt::impl::vector_impl<winrt::hstring,std::
   {
     v8 = 0;
     v9 = 0LL;
-    winrt::hresult_error::hresult_error((__int64)pExceptionObject, winrt::impl::error_out_of_bounds, &v8, a1);
+    winrt::hresult_error::hresult_error((__int64)pExceptionObject, winrt::impl::error_out_of_bounds, &v8);
     throw (winrt::hresult_out_of_bounds *)pExceptionObject;
   }
   _InterlockedIncrement(a1);

@@ -27,81 +27,75 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         __int128 *a2)
 {
   _QWORD *v3; // rbx
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  int *v6; // r9
-  __int64 v7; // rax
-  _QWORD *v8; // rax
-  __int64 v9; // rcx
-  __int64 *v10; // rax
-  __int128 v11; // [rsp+20h] [rbp-40h]
-  __int64 v12[2]; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v13; // [rsp+40h] [rbp-20h] BYREF
-  __int128 v14; // [rsp+48h] [rbp-18h]
-  __int64 v15; // [rsp+80h] [rbp+20h] BYREF
-  __int64 *v16; // [rsp+90h] [rbp+30h] BYREF
-  __int64 v17; // [rsp+98h] [rbp+38h] BYREF
+  __int64 v4; // r8
+  int *v5; // r9
+  __int64 v6; // rax
+  _QWORD *v7; // rax
+  __int64 v8; // rcx
+  __int64 *v9; // rax
+  __int128 v10; // [rsp+20h] [rbp-40h]
+  __int64 v11[2]; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v12; // [rsp+40h] [rbp-20h] BYREF
+  __int128 v13; // [rsp+48h] [rbp-18h]
+  __int64 v14; // [rsp+80h] [rbp+20h] BYREF
+  __int64 *v15; // [rsp+90h] [rbp+30h] BYREF
+  __int64 v16; // [rsp+98h] [rbp+38h] BYREF
 
   v3 = (_QWORD *)(a1 + 296);
   winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupWindowInformation<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupWindowInformation>::Position(
     (__int64 **)(a1 + 296),
     a2);
-  winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(
-    v3,
-    0LL);
-  LOBYTE(v4) = 1;
-  winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsVisible(
-    v3,
-    v4);
+  winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(v3);
+  winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsVisible(v3);
   if ( *(_DWORD *)(a1 + 372) == 2 )
   {
     winrt::impl::root_implements<winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager,winrt::Windows::Internal::Shell::Animations::EdgeAnimationRelationshipManager>::get_weak<winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager>(
       (volatile signed __int64 *)a1,
-      &v15);
-    *(_QWORD *)&v11 = winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::OnClosed;
-    DWORD2(v11) = 0;
-    v7 = v15;
-    v15 = 0LL;
-    v13 = v7;
-    v14 = v11;
-    v16 = &v13;
-    v8 = operator new(40LL);
-    v9 = v13;
-    v13 = 0LL;
-    v8[1] = v9;
-    *((_OWORD *)v8 + 1) = v14;
+      &v14);
+    *(_QWORD *)&v10 = winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::OnClosed;
+    DWORD2(v10) = 0;
+    v6 = v14;
+    v14 = 0LL;
+    v12 = v6;
+    v13 = v10;
+    v15 = &v12;
+    v7 = operator new(40LL);
+    v8 = v12;
+    v12 = 0LL;
+    v7[1] = v8;
+    *((_OWORD *)v7 + 1) = v13;
     _InterlockedExchangeAdd(&`winrt::get_module_lock'::`2'::s_lock, 1u);
-    *((_DWORD *)v8 + 8) = 1;
-    *v8 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SnapLayoutPickerExtension,winrt::Windows::Foundation::IInspectable>,_lambda_f5a2d91b5a005b4d30175758b0d49bc3_>::`vftable';
-    v16 = v8;
-    winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v13);
-    v10 = winrt::impl::consume_WindowsUdk_UI_Shell_ISnapLayoutPickerExtension2<winrt::WindowsUdk::UI::Shell::SnapLayoutPickerExtension>::HideCompleted(
-            (__int64 *)(a1 + 288),
-            &v17,
-            &v16);
+    *((_DWORD *)v7 + 8) = 1;
+    *v7 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SnapLayoutPickerExtension,winrt::Windows::Foundation::IInspectable>,_lambda_f5a2d91b5a005b4d30175758b0d49bc3_>::`vftable';
+    v15 = v7;
+    winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(&v12);
+    v9 = winrt::impl::consume_WindowsUdk_UI_Shell_ISnapLayoutPickerExtension2<winrt::WindowsUdk::UI::Shell::SnapLayoutPickerExtension>::HideCompleted(
+           (__int64 *)(a1 + 288),
+           &v16,
+           &v15);
     ___make_event_revoker_USnapLayoutPickerExtension_Shell_UI_WindowsUdk_winrt__U__event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_5_PEBU__consume_WindowsUdk_UI_Shell_ISnapLayoutPickerExtension2_USnapLayoutPickerExtension_Shell_UI_WindowsUdk_winrt___75__impl_winrt__YA_AU__event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_01_PEBU__consume_WindowsUdk_UI_Shell_ISnapLayoutPickerExtension2_USnapLayoutPickerExtension_Shell_UI_WindowsUdk_winrt___01_Uevent_token_1__Z(
-      (__int64)v12,
+      (__int64)v11,
       (void (__fastcall ****)(_QWORD, void *, _QWORD))(a1 + 288),
-      *v10);
+      *v9);
     __4__event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAAAEAU012___QEAU012__Z(
       (__int64 *)(a1 + 224),
-      v12);
-    __1__event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(v12);
-    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v16);
-    if ( v15 )
+      v11);
+    __1__event_revoker_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt___MP8type___abi_UISnapLayoutPickerExtension2_Shell_UI_WindowsUdk_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ(v11);
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v15);
+    if ( v14 )
     {
-      winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v15);
+      winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v14);
     }
     winrt::impl::consume_WindowsUdk_UI_Shell_ISnapLayoutPickerExtension2<winrt::WindowsUdk::UI::Shell::SnapLayoutPickerExtension>::Show((__int64 *)(a1 + 288));
   }
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_SnapFlyoutOffsetAccTree>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_SnapFlyoutOffsetAccTree>::GetImpl'::`2'::impl,
     1u,
-    v5,
-    v6);
-  LOBYTE(v15) = *(_BYTE *)(a1 + 342) == 0;
+    v4,
+    v5);
+  LOBYTE(v14) = *(_BYTE *)(a1 + 342) == 0;
   winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceShownHandler>::operator()<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance,bool>(
     (RTL_SRWLOCK *)(a1 + 56),
     a1,
-    &v15);
+    (__int64)&v14);
 }

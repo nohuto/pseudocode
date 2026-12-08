@@ -35,7 +35,7 @@ __int64 __fastcall AlpcSecurityDestroyProcedure(__int64 a1)
   if ( *(_QWORD *)a1 )
   {
     v3 = *(_QWORD *)(a1 + 8) - 16LL;
-    v4 = KeAbPreAcquire((__int64)(v1 + 1), 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)(v1 + 1), 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v1 + 2, 0LL) )
     {
@@ -60,7 +60,7 @@ __int64 __fastcall AlpcSecurityDestroyProcedure(__int64 a1)
   {
     v7 = (unsigned __int64 *)(v6 + 328);
     v8 = (_QWORD *)(a1 - 48);
-    v9 = KeAbPreAcquire((__int64)v7, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)v7, 0LL);
     v10 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
     {

@@ -22,58 +22,55 @@ void __fastcall BroadcastDVRComponent::RefreshGameListsTask(BroadcastDVRComponen
   __int64 v4; // rcx
   unsigned __int8 v5; // dl
   __int64 v6; // rsi
-  __int64 v7; // rdx
-  _QWORD *v8; // rax
-  int v9; // edi
-  HWND v10; // rbx
-  int v11; // r9d
-  char v12; // r8
-  _QWORD **v13; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v14; // [rsp+48h] [rbp-20h] BYREF
-  std::_Ref_count_base *v15; // [rsp+50h] [rbp-18h]
+  _QWORD *v7; // rax
+  int v8; // edi
+  HWND v9; // rbx
+  int v10; // r9d
+  char v11; // r8
+  _QWORD **v12; // [rsp+40h] [rbp-28h] BYREF
+  __int64 v13; // [rsp+48h] [rbp-20h] BYREF
+  std::_Ref_count_base *v14; // [rsp+50h] [rbp-18h]
   void *Src; // [rsp+A0h] [rbp+38h] BYREF
-  unsigned __int8 v17; // [rsp+A8h] [rbp+40h] BYREF
-  HWND v18; // [rsp+B0h] [rbp+48h] BYREF
-  void *v19; // [rsp+B8h] [rbp+50h] BYREF
+  unsigned __int8 v16; // [rsp+A8h] [rbp+40h] BYREF
+  HWND v17; // [rsp+B0h] [rbp+48h] BYREF
+  void *v18; // [rsp+B8h] [rbp+50h] BYREF
 
-  v17 = a2;
+  v16 = a2;
   v3 = (_QWORD **)*((_QWORD *)this + 38);
-  v13 = v3;
-  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v13);
+  v12 = v3;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v12);
   std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
-    &v14,
+    &v13,
     (_QWORD *)this + 39);
   v5 = 0;
-  v6 = v14;
-  if ( v14 )
+  v6 = v13;
+  if ( v13 )
   {
-    v5 = *(_BYTE *)(v14 + 16);
+    v5 = *(_BYTE *)(v13 + 16);
   }
   GameDVRTraceProvider::BroadcastDVRComponent_RefreshGameListsTask(v4, v5);
-  v8 = (_QWORD *)**((_QWORD **)this + 33);
-  Src = v8;
-  while ( v8 != *((_QWORD **)this + 33) )
+  v7 = (_QWORD *)**((_QWORD **)this + 33);
+  Src = v7;
+  while ( v7 != *((_QWORD **)this + 33) )
   {
-    *(_DWORD *)(v8[5] + 56LL) |= 1u;
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-      &Src,
-      v7);
-    v8 = Src;
+    *(_DWORD *)(v7[5] + 56LL) |= 1u;
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&Src);
+    v7 = Src;
   }
   if ( v3 )
   {
-    v17 = 0;
+    v16 = 0;
+    v17 = 0LL;
     v18 = 0LL;
-    v19 = 0LL;
-    v9 = *(unsigned __int8 *)(v6 + 16);
+    v8 = *(unsigned __int8 *)(v6 + 16);
     Src = 0LL;
-    BroadcastDVRComponent::EvaluateIfViewIsGame((__int64)this, v3, v6 + 16, (char *)&v17, &v18, &v19, &Src);
-    *(_DWORD *)(v6 + 56) ^= (*(_DWORD *)(v6 + 56) ^ (4 * v17)) & 4;
-    if ( (*(_BYTE *)(v6 + 16) == 0) == v9 )
+    BroadcastDVRComponent::EvaluateIfViewIsGame((__int64)this, v3, v6 + 16, (char *)&v16, &v17, &v18, &Src);
+    *(_DWORD *)(v6 + 56) ^= (*(_DWORD *)(v6 + 56) ^ (4 * v16)) & 4;
+    if ( (*(_BYTE *)(v6 + 16) == 0) == v8 )
     {
-      v10 = v18;
-      *(_QWORD *)v6 = v18;
-      *(_QWORD *)(v6 + 8) = v19;
+      v9 = v17;
+      *(_QWORD *)v6 = v17;
+      *(_QWORD *)(v6 + 8) = v18;
       *(_DWORD *)(v6 + 56) &= ~1u;
       if ( Src )
       {
@@ -81,21 +78,21 @@ void __fastcall BroadcastDVRComponent::RefreshGameListsTask(BroadcastDVRComponen
       }
       if ( *(_BYTE *)(v6 + 16) )
       {
-        v11 = 5;
-        v12 = 1;
+        v10 = 5;
+        v11 = 1;
       }
       else
       {
+        v10 = 0;
         v11 = 0;
-        v12 = 0;
       }
-      BroadcastDVRComponent::OnAddRemoveGameTask((__int64)this, v10, v12, v11, 0);
+      BroadcastDVRComponent::OnAddRemoveGameTask((__int64)this, v9, v11, v10, 0);
     }
     wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&Src);
   }
-  if ( v15 )
+  if ( v14 )
   {
-    std::_Ref_count_base::_Decref(v15);
+    std::_Ref_count_base::_Decref(v14);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v13);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
 }

@@ -266,7 +266,7 @@ __int64 __fastcall ObpReferenceObjectByHandleWithTag(
 LABEL_81:
       v9 = -1073741816;
 LABEL_30:
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
       return v9;
     }
     KernelTime = Process[1].KernelTime;
@@ -495,6 +495,6 @@ LABEL_51:
       ExfReleaseRundownProtection((PEX_RUNDOWN_REF)&Process[1].ProfileListHead.Blink);
     }
   }
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return 0LL;
 }

@@ -64,115 +64,112 @@ NTSTATUS NtNotifyChangeMultipleKeys(
         ULONG BufferSize,
         BOOLEAN Asynchronous)
 {
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r8
-  NTSTATUS v20; // edi
-  unsigned int v21; // esi
+  __int64 v16; // r8
+  NTSTATUS v17; // edi
+  int v18; // esi
   KPROCESSOR_MODE PreviousMode; // cl
   _KPROCESS *Process; // rcx
-  __int16 v24; // ax
-  bool v25; // zf
-  char v26; // al
-  char v27; // r14
-  unsigned __int64 *v29; // r15
-  __int64 v30; // r9
-  _QWORD *v31; // r13
+  __int16 v21; // ax
+  bool v22; // zf
+  char v23; // al
+  char v24; // r14
+  unsigned __int64 *v26; // r15
+  __int64 v27; // r9
+  _QWORD *v28; // r13
   _DWORD *PostBlock; // rax
-  __int64 v33; // r14
-  _QWORD *v34; // rsi
-  PVOID v35; // rdi
-  unsigned int v36; // ecx
-  void *v37; // rcx
-  _QWORD *v38; // rax
-  void *v39; // r8
+  __int64 v30; // r14
+  _QWORD *v31; // rsi
+  PVOID v32; // rdi
+  int v33; // ecx
+  void *v34; // rcx
+  _QWORD *v35; // rax
+  void *v36; // r8
+  __int64 v37; // rcx
+  unsigned __int64 v38; // rdx
+  unsigned __int64 v39; // rcx
   __int64 v40; // rcx
-  unsigned __int64 v41; // rdx
-  unsigned __int64 v42; // rcx
-  __int64 v43; // rcx
-  char *v44; // rcx
-  bool v45; // al
-  int v46; // edx
-  __int64 v47; // rcx
-  _QWORD *v48; // rax
+  char *v41; // rcx
+  bool v42; // al
+  int v43; // edx
+  __int64 v44; // rcx
+  _QWORD *v45; // rax
   void *CurrentIrql; // r8
-  __int64 v50; // rdx
-  _QWORD *v51; // rcx
-  __int64 v52; // rcx
-  char *v53; // rcx
-  NTSTATUS v54; // eax
-  int v55; // edx
-  unsigned __int8 v56; // di
-  int v57; // eax
+  __int64 v47; // rdx
+  _QWORD *v48; // rcx
+  __int64 v49; // rcx
+  char *v50; // rcx
+  NTSTATUS v51; // eax
+  int v52; // edx
+  unsigned __int8 v53; // di
+  int v54; // eax
+  __int64 v55; // rcx
+  _QWORD *v56; // rax
+  _QWORD *v57; // rax
   __int64 v58; // rcx
-  _QWORD *v59; // rax
+  _QWORD *v59; // rdx
   _QWORD *v60; // rax
-  __int64 v61; // rcx
-  _QWORD *v62; // rdx
-  _QWORD *v63; // rax
-  __int64 v64; // rdx
-  _QWORD *v65; // rcx
-  __int64 v66; // rax
-  _QWORD *v67; // rcx
-  __int64 v68; // rdx
-  _QWORD *v69; // rcx
-  volatile void *v70; // rcx
-  size_t v71; // r8
+  __int64 v61; // rdx
+  _QWORD *v62; // rcx
+  __int64 v63; // rax
+  _QWORD *v64; // rcx
+  __int64 v65; // rdx
+  _QWORD *v66; // rcx
+  volatile void *v67; // rcx
+  size_t v68; // r8
   HANDLE *p_Source; // rdx
-  char v73; // r15
-  int v74; // edx
-  unsigned __int8 v75; // r15
+  BOOLEAN v70; // r15
+  int v71; // edx
+  unsigned __int8 v72; // r15
   int IsEnabledDeviceUsageNoInline; // eax
+  __int64 v74; // rcx
+  _QWORD *v75; // rax
+  _QWORD *v76; // rax
   __int64 v77; // rcx
-  _QWORD *v78; // rax
+  _QWORD *v78; // rdx
   _QWORD *v79; // rax
   __int64 v80; // rcx
   _QWORD *v81; // rdx
-  _QWORD *v82; // rax
-  __int64 v83; // rcx
-  _QWORD *v84; // rdx
-  __int64 v85; // rax
-  _QWORD *v86; // rcx
-  __int64 v87; // rcx
-  _QWORD *v88; // rdx
-  char *v89; // rcx
+  __int64 v82; // rax
+  _QWORD *v83; // rcx
+  __int64 v84; // rcx
+  _QWORD *v85; // rdx
+  char *v86; // rcx
   PLARGE_INTEGER Timeout; // [rsp+20h] [rbp-2B8h]
   PLARGE_INTEGER Timeouta; // [rsp+20h] [rbp-2B8h]
   POBJECT_HANDLE_INFORMATION HandleInformation; // [rsp+28h] [rbp-2B0h]
   POBJECT_HANDLE_INFORMATION HandleInformationa; // [rsp+28h] [rbp-2B0h]
-  char v94; // [rsp+40h] [rbp-298h]
-  bool v95; // [rsp+41h] [rbp-297h]
+  BOOLEAN v91; // [rsp+40h] [rbp-298h]
+  bool v92; // [rsp+41h] [rbp-297h]
   KPROCESSOR_MODE AccessMode; // [rsp+42h] [rbp-296h]
-  char v97; // [rsp+43h] [rbp-295h]
+  char v94; // [rsp+43h] [rbp-295h]
   __int64 Source; // [rsp+48h] [rbp-290h] BYREF
-  unsigned int v99; // [rsp+54h] [rbp-284h]
-  int v100; // [rsp+58h] [rbp-280h]
+  int v96; // [rsp+54h] [rbp-284h]
+  int v97; // [rsp+58h] [rbp-280h]
   PVOID Object; // [rsp+60h] [rbp-278h] BYREF
   volatile void *Destination; // [rsp+68h] [rbp-270h]
-  PVOID v103; // [rsp+70h] [rbp-268h] BYREF
+  PVOID v100; // [rsp+70h] [rbp-268h] BYREF
   HANDLE Handle[3]; // [rsp+78h] [rbp-260h] BYREF
-  _QWORD *v105; // [rsp+90h] [rbp-248h]
-  __int128 v106; // [rsp+98h] [rbp-240h] BYREF
-  _KAFFINITY_EX v107; // [rsp+A8h] [rbp-230h] BYREF
+  _QWORD *v102; // [rsp+90h] [rbp-248h]
+  __int128 v103; // [rsp+98h] [rbp-240h] BYREF
+  _KAFFINITY_EX v104; // [rsp+A8h] [rbp-230h] BYREF
 
   Handle[0] = Event;
   Destination = IoStatusBlock;
-  memset(&v107, 0, 24);
-  v103 = 0LL;
-  memset_0(&v107.StaticBitmap[2], 0, 0x1D0uLL);
-  CmpInitializeThreadInfo(&v107);
-  v94 = CmpAcquireShutdownRundown(v17, v16, v18);
-  if ( v94 )
+  memset(&v104, 0, 24);
+  v100 = 0LL;
+  memset_0(&v104.StaticBitmap[2], 0, 0x1D0uLL);
+  CmpInitializeThreadInfo(&v104);
+  v91 = CmpAcquireShutdownRundown();
+  if ( v91 )
   {
     if ( Count > 1 )
     {
       goto LABEL_12;
     }
-    v21 = 1;
-    v99 = 1;
-    v97 = 0;
-    v95 = Count == 1;
+    v18 = 1;
+    v96 = 1;
+    v94 = 0;
+    v92 = Count == 1;
     PreviousMode = KeGetCurrentThread()->PreviousMode;
     AccessMode = PreviousMode;
     if ( PreviousMode )
@@ -181,13 +178,13 @@ NTSTATUS NtNotifyChangeMultipleKeys(
       {
         if ( Asynchronous && !ApcRoutine && Event )
         {
-          v21 = 4;
-          v99 = 4;
+          v18 = 4;
+          v96 = 4;
           goto LABEL_10;
         }
 LABEL_12:
         CmpReleaseShutdownRundown();
-        v20 = STATUS_INVALID_PARAMETER;
+        v17 = STATUS_INVALID_PARAMETER;
         goto LABEL_205;
       }
       Process = KeGetCurrentThread()->ApcState.Process;
@@ -195,20 +192,20 @@ LABEL_12:
       {
         goto LABEL_18;
       }
-      v24 = WORD2(Process[3].PerProcessorCycleTimes);
-      if ( v24 == 332 || (v25 = v24 == 452, v26 = 0, v25) )
+      v21 = WORD2(Process[3].PerProcessorCycleTimes);
+      if ( v21 == 332 || (v22 = v21 == 452, v23 = 0, v22) )
       {
-        v26 = 1;
+        v23 = 1;
       }
-      v27 = 1;
-      if ( !v26 )
+      v24 = 1;
+      if ( !v23 )
       {
 LABEL_18:
-        v27 = 0;
+        v24 = 0;
       }
-      v97 = v27;
+      v94 = v24;
       ProbeForWrite(Buffer, BufferSize, 4u);
-      if ( v27 )
+      if ( v24 )
       {
         Source = 259LL;
         if ( ((unsigned __int8)Destination & 3) != 0 )
@@ -219,246 +216,246 @@ LABEL_18:
       }
       else
       {
-        v106 = 0x103uLL;
+        v103 = 0x103uLL;
         if ( ((unsigned __int8)Destination & 3) != 0 )
         {
           ExRaiseDatatypeMisalignment();
         }
-        RtlCopyToUser(Destination, &v106, 0x10uLL);
+        RtlCopyToUser(Destination, &v103, 0x10uLL);
       }
       PreviousMode = AccessMode;
       if ( Asynchronous )
       {
-        v21 = 2;
-        v99 = 2;
-        v97 = v27;
+        v18 = 2;
+        v96 = 2;
+        v94 = v24;
       }
     }
     else if ( Asynchronous )
     {
-      v21 = 3;
-      v99 = 3;
+      v18 = 3;
+      v96 = 3;
       if ( Count )
       {
         CmpReleaseShutdownRundown();
-        CmCleanupThreadInfo((_KAFFINITY_EX **)&v107);
+        CmCleanupThreadInfo((_KAFFINITY_EX **)&v104);
         return STATUS_INVALID_PARAMETER;
       }
     }
 LABEL_10:
     if ( CompletionFilter != (CompletionFilter & 0x1000000F) )
     {
-      v20 = STATUS_INVALID_PARAMETER;
+      v17 = STATUS_INVALID_PARAMETER;
       goto LABEL_204;
     }
-    v20 = CmObReferenceObjectByHandle(MasterKeyHandle, 0x10u, v19, PreviousMode, &v103, 0LL);
-    if ( v20 < 0 )
+    v17 = CmObReferenceObjectByHandle(MasterKeyHandle, 0x10u, v16, PreviousMode, &v100, 0LL);
+    if ( v17 < 0 )
     {
       goto LABEL_204;
     }
-    v29 = 0LL;
+    v26 = 0LL;
     Object = 0LL;
     if ( Count == 1 )
     {
-      CmpInitializeParseContext((__int64)&v107.StaticBitmap[2]);
-      v20 = CmObReferenceObjectByName(
+      CmpInitializeParseContext((__int64)&v104.StaticBitmap[2]);
+      v17 = CmObReferenceObjectByName(
               SubordinateObjects,
               0LL,
               16,
-              v30,
+              v27,
               AccessMode,
-              (__int64)&v107.StaticBitmap[2],
+              (__int64)&v104.StaticBitmap[2],
               &Object);
-      CmpCleanupParseContext((__int64)&v107.StaticBitmap[2], 0);
-      v31 = v103;
-      if ( v20 < 0 )
+      CmpCleanupParseContext((__int64)&v104.StaticBitmap[2], 0);
+      v28 = v100;
+      if ( v17 < 0 )
       {
         goto LABEL_202;
       }
-      v29 = (unsigned __int64 *)Object;
-      if ( *(_QWORD *)(*((_QWORD *)v103 + 1) + 32LL) == *(_QWORD *)(*((_QWORD *)Object + 1) + 32LL) )
+      v26 = (unsigned __int64 *)Object;
+      if ( *(_QWORD *)(*((_QWORD *)v100 + 1) + 32LL) == *(_QWORD *)(*((_QWORD *)Object + 1) + 32LL) )
       {
         ObfDereferenceObject(Object);
-        v20 = STATUS_INVALID_PARAMETER;
+        v17 = STATUS_INVALID_PARAMETER;
         goto LABEL_202;
       }
     }
     else
     {
-      v31 = v103;
+      v28 = v100;
     }
-    PostBlock = CmpAllocatePostBlock(v21, 0x10000LL, 0LL, 0LL);
-    v33 = (__int64)PostBlock;
-    *(_QWORD *)&v106 = PostBlock;
+    PostBlock = CmpAllocatePostBlock(v18, 0x10000, 0LL, 0LL);
+    v30 = (__int64)PostBlock;
+    *(_QWORD *)&v103 = PostBlock;
     if ( !PostBlock )
     {
       if ( Count == 1 )
       {
-        ObfDereferenceObject(v29);
+        ObfDereferenceObject(v26);
       }
       goto LABEL_38;
     }
-    v34 = 0LL;
-    v105 = 0LL;
+    v31 = 0LL;
+    v102 = 0LL;
     if ( Count == 1 )
     {
-      v34 = CmpAllocatePostBlock(v99, 0LL, (__int64)v29, (__int64)PostBlock);
-      v105 = v34;
-      if ( !v34 )
+      v31 = CmpAllocatePostBlock(v96, 0, (__int64)v26, (__int64)PostBlock);
+      v102 = v31;
+      if ( !v31 )
       {
-        ObfDereferenceObject(v29);
-        CmpFreePostBlock((PVOID)v33);
+        ObfDereferenceObject(v26);
+        CmpFreePostBlock((PVOID)v30);
 LABEL_38:
-        v20 = STATUS_INSUFFICIENT_RESOURCES;
+        v17 = STATUS_INSUFFICIENT_RESOURCES;
         goto LABEL_202;
       }
     }
-    v35 = 0LL;
+    v32 = 0LL;
     Object = 0LL;
-    v36 = v99;
-    if ( v99 != 1 )
+    v33 = v96;
+    if ( v96 != 1 )
     {
       if ( Handle[0] )
       {
         Object = 0LL;
-        v20 = ObReferenceObjectByHandle(Handle[0], 2u, (POBJECT_TYPE)ExEventObjectType, AccessMode, &Object, 0LL);
-        if ( v20 < 0 )
+        v17 = ObReferenceObjectByHandle(Handle[0], 2u, (POBJECT_TYPE)ExEventObjectType, AccessMode, &Object, 0LL);
+        if ( v17 < 0 )
         {
           if ( Count != 1 )
           {
 LABEL_47:
-            v37 = (void *)v33;
+            v34 = (void *)v30;
 LABEL_48:
-            CmpFreePostBlock(v37);
+            CmpFreePostBlock(v34);
             goto LABEL_202;
           }
 LABEL_46:
-          CmpFreePostBlock(v34);
+          CmpFreePostBlock(v31);
           goto LABEL_47;
         }
-        v35 = Object;
+        v32 = Object;
         KeResetEvent((PRKEVENT)Object);
-        v36 = v99;
+        v33 = v96;
       }
-      v38 = *(_QWORD **)(v33 + 64);
-      if ( v36 == 2 )
+      v35 = *(_QWORD **)(v30 + 64);
+      if ( v33 == 2 )
       {
-        v38[13] = Destination;
-        *(_QWORD *)(*(_QWORD *)(v33 + 64) + 8LL) = v35;
-        v39 = AlpcMessageDeleteProcedure;
+        v35[13] = Destination;
+        *(_QWORD *)(*(_QWORD *)(v30 + 64) + 8LL) = v32;
+        v36 = AlpcMessageDeleteProcedure;
         if ( ApcRoutine )
         {
-          v39 = ApcRoutine;
+          v36 = ApcRoutine;
         }
         KeInitializeApc(
-          *(_QWORD *)(v33 + 64) + 16LL,
+          *(_QWORD *)(v30 + 64) + 16LL,
           (__int64)KeGetCurrentThread(),
           2,
           (__int64)CmpPostApc,
           (__int64)CmpPostApcRunDown,
-          (__int64)v39,
+          (__int64)v36,
           ApcRoutine != 0LL ? AccessMode : 0,
           (__int64)ApcContext);
       }
       else
       {
-        *v38 = v35;
-        if ( v36 != 4 )
+        *v35 = v32;
+        if ( v33 != 4 )
         {
-          *(_QWORD *)(*(_QWORD *)(v33 + 64) + 8LL) = ApcRoutine;
-          *(_DWORD *)(*(_QWORD *)(v33 + 64) + 16LL) = (_DWORD)ApcContext;
+          *(_QWORD *)(*(_QWORD *)(v30 + 64) + 8LL) = ApcRoutine;
+          *(_DWORD *)(*(_QWORD *)(v30 + 64) + 16LL) = (_DWORD)ApcContext;
         }
       }
     }
     CmpLockRegistry();
-    v40 = v31[1];
+    v37 = v28[1];
     if ( Count == 1 )
     {
-      CmpLockTwoKcbsShared(v40, v29[1]);
+      CmpLockTwoKcbsShared(v37, v26[1]);
     }
     else
     {
-      CmpLockKcbShared(v40);
+      CmpLockKcbShared(v37);
     }
-    if ( CmpIsKeyDeletedForKeyBody((__int64)v31, 0LL) || Count == 1 && CmpIsKeyDeletedForKeyBody((__int64)v29, 0LL) )
+    if ( CmpIsKeyDeletedForKeyBody((__int64)v28, 0LL) || Count == 1 && CmpIsKeyDeletedForKeyBody((__int64)v26, 0LL) )
     {
-      v89 = (char *)v31[1];
+      v86 = (char *)v28[1];
       if ( Count == 1 )
       {
-        CmpUnlockTwoKcbs(v89, (char *)v29[1]);
+        CmpUnlockTwoKcbs(v86, (char *)v26[1]);
       }
       else
       {
-        CmpUnlockKcb(v89);
+        CmpUnlockKcb(v86);
       }
       CmpUnlockRegistry();
-      if ( v35 )
+      if ( v32 )
       {
-        ObfDereferenceObject(v35);
+        ObfDereferenceObject(v32);
       }
       if ( Count == 1 )
       {
-        CmpFreePostBlock(v34);
+        CmpFreePostBlock(v31);
       }
-      CmpFreePostBlock((PVOID)v33);
-      v20 = STATUS_KEY_DELETED;
+      CmpFreePostBlock((PVOID)v30);
+      v17 = STATUS_KEY_DELETED;
       goto LABEL_202;
     }
-    if ( Count != 1 || (v41 = *(_QWORD *)(v29[1] + 32), v42 = *(_QWORD *)(v31[1] + 32LL), v42 == v41) )
+    if ( Count != 1 || (v38 = *(_QWORD *)(v26[1] + 32), v39 = *(_QWORD *)(v28[1] + 32LL), v39 == v38) )
     {
       Source = 0LL;
-      CmLockHive(*(_QWORD *)(v31[1] + 32LL));
-      v100 = 1;
+      CmLockHive(*(_QWORD *)(v28[1] + 32LL));
+      v97 = 1;
     }
     else
     {
-      if ( v42 >= v41 )
+      if ( v39 >= v38 )
       {
-        CmLockHive(*(_QWORD *)(v29[1] + 32));
-        CmLockHive(*(_QWORD *)(v31[1] + 32LL));
-        v100 = 3;
+        CmLockHive(*(_QWORD *)(v26[1] + 32));
+        CmLockHive(*(_QWORD *)(v28[1] + 32LL));
+        v97 = 3;
       }
       else
       {
-        CmLockHive(v42);
-        CmLockHive(*(_QWORD *)(v29[1] + 32));
-        v100 = 2;
+        CmLockHive(v39);
+        CmLockHive(*(_QWORD *)(v26[1] + 32));
+        v97 = 2;
       }
-      Source = *(_QWORD *)(v29[1] + 32);
+      Source = *(_QWORD *)(v26[1] + 32);
     }
     ExAcquireFastMutexUnsafe(&CmpPostLock);
-    v20 = CmpNotifyChangeKey(
-            (__int64)v31,
-            (__int64 *)v33,
+    v17 = CmpNotifyChangeKey(
+            (__int64)v28,
+            (__int64 *)v30,
             CompletionFilter,
             WatchTree,
             (__int64)Timeout,
             (__int64)HandleInformation,
-            v33);
-    if ( v20 < 0 )
+            v30);
+    if ( v17 < 0 )
     {
       ExReleaseFastMutexUnsafe(&CmpPostLock);
-      if ( v100 != 1 )
+      if ( v97 != 1 )
       {
-        if ( v100 != 2 )
+        if ( v97 != 2 )
         {
-          CmUnlockHive(*(_QWORD *)(v31[1] + 32LL));
-          v43 = Source;
+          CmUnlockHive(*(_QWORD *)(v28[1] + 32LL));
+          v40 = Source;
           goto LABEL_75;
         }
         CmUnlockHive(Source);
       }
-      v43 = *(_QWORD *)(v31[1] + 32LL);
+      v40 = *(_QWORD *)(v28[1] + 32LL);
 LABEL_75:
-      CmUnlockHive(v43);
-      v44 = (char *)v31[1];
+      CmUnlockHive(v40);
+      v41 = (char *)v28[1];
       if ( Count == 1 )
       {
-        CmpUnlockTwoKcbs(v44, (char *)v29[1]);
+        CmpUnlockTwoKcbs(v41, (char *)v26[1]);
       }
       else
       {
-        CmpUnlockKcb(v44);
+        CmpUnlockKcb(v41);
       }
       CmpUnlockRegistry();
       if ( Object )
@@ -469,42 +466,42 @@ LABEL_75:
       {
         goto LABEL_202;
       }
-      v37 = v34;
+      v34 = v31;
       goto LABEL_48;
     }
     if ( Count == 1 )
     {
-      PsReferenceSiloContext(v29);
-      if ( !v20 )
+      PsReferenceSiloContext(v26);
+      if ( !v17 )
       {
-        CmpFreePostBlock(v34);
-        v45 = 0;
+        CmpFreePostBlock(v31);
+        v42 = 0;
 LABEL_98:
-        v95 = v45;
+        v92 = v42;
         goto LABEL_99;
       }
-      v20 = CmpNotifyChangeKey(
-              (__int64)v29,
-              v34,
+      v17 = CmpNotifyChangeKey(
+              (__int64)v26,
+              v31,
               CompletionFilter,
               WatchTree,
               (__int64)Timeouta,
               (__int64)HandleInformationa,
-              v33);
-      if ( v20 < 0 )
+              v30);
+      if ( v17 < 0 )
       {
-        v47 = *(_QWORD *)v33;
-        if ( *(_QWORD *)(*(_QWORD *)v33 + 8LL) != v33 )
+        v44 = *(_QWORD *)v30;
+        if ( *(_QWORD *)(*(_QWORD *)v30 + 8LL) != v30 )
         {
           goto LABEL_191;
         }
-        v48 = *(_QWORD **)(v33 + 8);
-        if ( *v48 != v33 )
+        v45 = *(_QWORD **)(v30 + 8);
+        if ( *v45 != v30 )
         {
           goto LABEL_191;
         }
-        *v48 = v47;
-        *(_QWORD *)(v47 + 8) = v48;
+        *v45 = v44;
+        *(_QWORD *)(v44 + 8) = v45;
         CurrentIrql = (void *)KeGetCurrentIrql();
         Handle[0] = CurrentIrql;
         if ( (_BYTE)CurrentIrql != 1 )
@@ -513,22 +510,22 @@ LABEL_98:
         }
         if ( KiIrqlFlags )
         {
-          LOBYTE(v46) = 1;
-          KiRaiseIrqlProcessIrqlFlags((unsigned __int8)CurrentIrql, v46);
+          LOBYTE(v43) = 1;
+          KiRaiseIrqlProcessIrqlFlags((unsigned __int8)CurrentIrql, v43);
           LOBYTE(CurrentIrql) = Handle[0];
         }
-        v50 = *(_QWORD *)(v33 + 16);
-        if ( *(_QWORD *)(v50 + 8) != v33 + 16 )
+        v47 = *(_QWORD *)(v30 + 16);
+        if ( *(_QWORD *)(v47 + 8) != v30 + 16 )
         {
           goto LABEL_191;
         }
-        v51 = *(_QWORD **)(v33 + 24);
-        if ( *v51 != v33 + 16 )
+        v48 = *(_QWORD **)(v30 + 24);
+        if ( *v48 != v30 + 16 )
         {
           goto LABEL_191;
         }
-        *v51 = v50;
-        *(_QWORD *)(v50 + 8) = v51;
+        *v48 = v47;
+        *(_QWORD *)(v47 + 8) = v48;
         if ( KiIrqlFlags )
         {
           KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)CurrentIrql);
@@ -536,164 +533,164 @@ LABEL_98:
         __writecr8(LOBYTE(Handle[0]));
 LABEL_99:
         ExReleaseFastMutexUnsafe(&CmpPostLock);
-        if ( v100 != 1 )
+        if ( v97 != 1 )
         {
-          if ( v100 != 2 )
+          if ( v97 != 2 )
           {
-            if ( v100 != 3 )
+            if ( v97 != 3 )
             {
               goto LABEL_106;
             }
-            CmUnlockHive(*(_QWORD *)(v31[1] + 32LL));
-            v52 = Source;
+            CmUnlockHive(*(_QWORD *)(v28[1] + 32LL));
+            v49 = Source;
 LABEL_105:
-            CmUnlockHive(v52);
+            CmUnlockHive(v49);
 LABEL_106:
-            v53 = (char *)v31[1];
+            v50 = (char *)v28[1];
             if ( Count == 1 )
             {
-              CmpUnlockTwoKcbs(v53, (char *)v29[1]);
+              CmpUnlockTwoKcbs(v50, (char *)v26[1]);
             }
             else
             {
-              CmpUnlockKcb(v53);
+              CmpUnlockKcb(v50);
             }
             CmpUnlockRegistry();
-            if ( v29 )
+            if ( v26 )
             {
-              ObfDereferenceObject(v29);
+              ObfDereferenceObject(v26);
             }
-            if ( v20 < 0 )
+            if ( v17 < 0 )
             {
-              CmpFreePostBlock((PVOID)v33);
+              CmpFreePostBlock((PVOID)v30);
               if ( Object )
               {
                 ObfDereferenceObject(Object);
               }
               goto LABEL_202;
             }
-            if ( v99 == 1 )
+            if ( v96 == 1 )
             {
               CmpReleaseShutdownRundown();
-              v94 = 0;
-              v54 = KeWaitForSingleObject(*(PVOID *)(v33 + 64), Executive, AccessMode, 1u, 0LL);
-              v20 = v54;
-              if ( v54 == STATUS_ALERTED || v54 == STATUS_USER_APC )
+              v91 = 0;
+              v51 = KeWaitForSingleObject(*(PVOID *)(v30 + 64), Executive, AccessMode, 1u, 0LL);
+              v17 = v51;
+              if ( v51 == STATUS_ALERTED || v51 == STATUS_USER_APC )
               {
                 CmpLockRegistry();
                 ExAcquireFastMutexUnsafe(&CmpPostLock);
-                v75 = KeGetCurrentIrql();
-                if ( v75 != 1 )
+                v72 = KeGetCurrentIrql();
+                if ( v72 != 1 )
                 {
                   __writecr8(1uLL);
                 }
                 if ( KiIrqlFlags )
                 {
-                  LOBYTE(v74) = 1;
-                  KiRaiseIrqlProcessIrqlFlags(v75, v74);
+                  LOBYTE(v71) = 1;
+                  KiRaiseIrqlProcessIrqlFlags(v72, v71);
                 }
-                if ( v95 )
+                if ( v92 )
                 {
                   IsEnabledDeviceUsageNoInline = Feature_2400955706__private_IsEnabledDeviceUsageNoInline();
-                  v77 = *v34;
+                  v74 = *v31;
                   if ( IsEnabledDeviceUsageNoInline )
                   {
-                    if ( v77 )
+                    if ( v74 )
                     {
-                      if ( *(_QWORD **)(v77 + 8) != v34 )
+                      if ( *(_QWORD **)(v74 + 8) != v31 )
                       {
                         goto LABEL_191;
                       }
-                      v78 = (_QWORD *)v34[1];
-                      if ( (_QWORD *)*v78 != v34 )
+                      v75 = (_QWORD *)v31[1];
+                      if ( (_QWORD *)*v75 != v31 )
+                      {
+                        goto LABEL_191;
+                      }
+                      *v75 = v74;
+                      *(_QWORD *)(v74 + 8) = v75;
+                      *v31 = 0LL;
+                      v31[1] = 0LL;
+                    }
+                    v76 = v31 + 2;
+                    v77 = v31[2];
+                    if ( v77 || v31[3] )
+                    {
+                      if ( *(_QWORD **)(v77 + 8) != v76 )
+                      {
+                        goto LABEL_191;
+                      }
+                      v78 = (_QWORD *)v31[3];
+                      if ( (_QWORD *)*v78 != v76 )
                       {
                         goto LABEL_191;
                       }
                       *v78 = v77;
                       *(_QWORD *)(v77 + 8) = v78;
-                      *v34 = 0LL;
-                      v34[1] = 0LL;
-                    }
-                    v79 = v34 + 2;
-                    v80 = v34[2];
-                    if ( v80 || v34[3] )
-                    {
-                      if ( *(_QWORD **)(v80 + 8) != v79 )
-                      {
-                        goto LABEL_191;
-                      }
-                      v81 = (_QWORD *)v34[3];
-                      if ( (_QWORD *)*v81 != v79 )
-                      {
-                        goto LABEL_191;
-                      }
-                      *v81 = v80;
-                      *(_QWORD *)(v80 + 8) = v81;
-                      *v79 = 0LL;
-                      v34[3] = 0LL;
+                      *v76 = 0LL;
+                      v31[3] = 0LL;
                     }
                   }
                   else
                   {
-                    if ( v77 )
+                    if ( v74 )
                     {
-                      if ( *(_QWORD **)(v77 + 8) != v34 )
+                      if ( *(_QWORD **)(v74 + 8) != v31 )
                       {
                         goto LABEL_191;
                       }
-                      v82 = (_QWORD *)v34[1];
-                      if ( (_QWORD *)*v82 != v34 )
+                      v79 = (_QWORD *)v31[1];
+                      if ( (_QWORD *)*v79 != v31 )
                       {
                         goto LABEL_191;
                       }
-                      *v82 = v77;
-                      *(_QWORD *)(v77 + 8) = v82;
+                      *v79 = v74;
+                      *(_QWORD *)(v74 + 8) = v79;
                     }
-                    v83 = v34[2];
-                    if ( *(_QWORD **)(v83 + 8) != v34 + 2 )
+                    v80 = v31[2];
+                    if ( *(_QWORD **)(v80 + 8) != v31 + 2 )
                     {
                       goto LABEL_191;
                     }
-                    v84 = (_QWORD *)v34[3];
-                    if ( (_QWORD *)*v84 != v34 + 2 )
+                    v81 = (_QWORD *)v31[3];
+                    if ( (_QWORD *)*v81 != v31 + 2 )
                     {
                       goto LABEL_191;
                     }
-                    *v84 = v83;
-                    *(_QWORD *)(v83 + 8) = v84;
+                    *v81 = v80;
+                    *(_QWORD *)(v80 + 8) = v81;
                   }
                 }
-                v85 = *(_QWORD *)v33;
-                if ( *(_QWORD *)v33 )
+                v82 = *(_QWORD *)v30;
+                if ( *(_QWORD *)v30 )
                 {
-                  if ( *(_QWORD *)(v85 + 8) != v33 )
+                  if ( *(_QWORD *)(v82 + 8) != v30 )
                   {
                     goto LABEL_191;
                   }
-                  v86 = *(_QWORD **)(v33 + 8);
-                  if ( *v86 != v33 )
+                  v83 = *(_QWORD **)(v30 + 8);
+                  if ( *v83 != v30 )
                   {
                     goto LABEL_191;
                   }
-                  *v86 = v85;
-                  *(_QWORD *)(v85 + 8) = v86;
+                  *v83 = v82;
+                  *(_QWORD *)(v82 + 8) = v83;
                 }
-                v87 = *(_QWORD *)(v33 + 16);
-                if ( *(_QWORD *)(v87 + 8) == v33 + 16 )
+                v84 = *(_QWORD *)(v30 + 16);
+                if ( *(_QWORD *)(v84 + 8) == v30 + 16 )
                 {
-                  v88 = *(_QWORD **)(v33 + 24);
-                  if ( *v88 == v33 + 16 )
+                  v85 = *(_QWORD **)(v30 + 24);
+                  if ( *v85 == v30 + 16 )
                   {
-                    *v88 = v87;
-                    *(_QWORD *)(v87 + 8) = v88;
+                    *v85 = v84;
+                    *(_QWORD *)(v84 + 8) = v85;
                     if ( KiIrqlFlags )
                     {
-                      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v75);
+                      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v72);
                     }
-                    __writecr8(v75);
+                    __writecr8(v72);
                     ExReleaseFastMutexUnsafe(&CmpPostLock);
                     CmpUnlockRegistry();
-                    if ( !v95 )
+                    if ( !v92 )
                     {
                       goto LABEL_47;
                     }
@@ -705,139 +702,139 @@ LABEL_106:
               {
                 CmpLockRegistry();
                 ExAcquireFastMutexUnsafe(&CmpPostLock);
-                v56 = KeGetCurrentIrql();
-                if ( v56 != 1 )
+                v53 = KeGetCurrentIrql();
+                if ( v53 != 1 )
                 {
                   __writecr8(1uLL);
                 }
                 if ( KiIrqlFlags )
                 {
-                  LOBYTE(v55) = 1;
-                  KiRaiseIrqlProcessIrqlFlags(v56, v55);
+                  LOBYTE(v52) = 1;
+                  KiRaiseIrqlProcessIrqlFlags(v53, v52);
                 }
-                if ( v95 )
+                if ( v92 )
                 {
-                  v57 = Feature_2400955706__private_IsEnabledDeviceUsageNoInline();
-                  v58 = *v34;
-                  if ( v57 )
+                  v54 = Feature_2400955706__private_IsEnabledDeviceUsageNoInline();
+                  v55 = *v31;
+                  if ( v54 )
                   {
-                    if ( v58 )
+                    if ( v55 )
                     {
-                      if ( *(_QWORD **)(v58 + 8) != v34 )
+                      if ( *(_QWORD **)(v55 + 8) != v31 )
                       {
                         goto LABEL_191;
                       }
-                      v59 = (_QWORD *)v34[1];
-                      if ( (_QWORD *)*v59 != v34 )
+                      v56 = (_QWORD *)v31[1];
+                      if ( (_QWORD *)*v56 != v31 )
+                      {
+                        goto LABEL_191;
+                      }
+                      *v56 = v55;
+                      *(_QWORD *)(v55 + 8) = v56;
+                      *v31 = 0LL;
+                      v31[1] = 0LL;
+                    }
+                    v57 = v31 + 2;
+                    v58 = v31[2];
+                    if ( v58 || v31[3] )
+                    {
+                      if ( *(_QWORD **)(v58 + 8) != v57 )
+                      {
+                        goto LABEL_191;
+                      }
+                      v59 = (_QWORD *)v31[3];
+                      if ( (_QWORD *)*v59 != v57 )
                       {
                         goto LABEL_191;
                       }
                       *v59 = v58;
                       *(_QWORD *)(v58 + 8) = v59;
-                      *v34 = 0LL;
-                      v34[1] = 0LL;
-                    }
-                    v60 = v34 + 2;
-                    v61 = v34[2];
-                    if ( v61 || v34[3] )
-                    {
-                      if ( *(_QWORD **)(v61 + 8) != v60 )
-                      {
-                        goto LABEL_191;
-                      }
-                      v62 = (_QWORD *)v34[3];
-                      if ( (_QWORD *)*v62 != v60 )
-                      {
-                        goto LABEL_191;
-                      }
-                      *v62 = v61;
-                      *(_QWORD *)(v61 + 8) = v62;
-                      *v60 = 0LL;
-                      v34[3] = 0LL;
+                      *v57 = 0LL;
+                      v31[3] = 0LL;
                     }
                   }
                   else
                   {
-                    if ( v58 )
+                    if ( v55 )
                     {
-                      if ( *(_QWORD **)(v58 + 8) != v34 )
+                      if ( *(_QWORD **)(v55 + 8) != v31 )
                       {
                         goto LABEL_191;
                       }
-                      v63 = (_QWORD *)v34[1];
-                      if ( (_QWORD *)*v63 != v34 )
+                      v60 = (_QWORD *)v31[1];
+                      if ( (_QWORD *)*v60 != v31 )
                       {
                         goto LABEL_191;
                       }
-                      *v63 = v58;
-                      *(_QWORD *)(v58 + 8) = v63;
+                      *v60 = v55;
+                      *(_QWORD *)(v55 + 8) = v60;
                     }
-                    v64 = v34[2];
-                    if ( *(_QWORD **)(v64 + 8) != v34 + 2 )
+                    v61 = v31[2];
+                    if ( *(_QWORD **)(v61 + 8) != v31 + 2 )
                     {
                       goto LABEL_191;
                     }
-                    v65 = (_QWORD *)v34[3];
-                    if ( (_QWORD *)*v65 != v34 + 2 )
+                    v62 = (_QWORD *)v31[3];
+                    if ( (_QWORD *)*v62 != v31 + 2 )
                     {
                       goto LABEL_191;
                     }
-                    *v65 = v64;
-                    *(_QWORD *)(v64 + 8) = v65;
+                    *v62 = v61;
+                    *(_QWORD *)(v61 + 8) = v62;
                   }
                 }
-                v66 = *(_QWORD *)v33;
-                if ( *(_QWORD *)v33 )
+                v63 = *(_QWORD *)v30;
+                if ( *(_QWORD *)v30 )
                 {
-                  if ( *(_QWORD *)(v66 + 8) != v33 )
+                  if ( *(_QWORD *)(v63 + 8) != v30 )
                   {
                     goto LABEL_191;
                   }
-                  v67 = *(_QWORD **)(v33 + 8);
-                  if ( *v67 != v33 )
+                  v64 = *(_QWORD **)(v30 + 8);
+                  if ( *v64 != v30 )
                   {
                     goto LABEL_191;
                   }
-                  *v67 = v66;
-                  *(_QWORD *)(v66 + 8) = v67;
+                  *v64 = v63;
+                  *(_QWORD *)(v63 + 8) = v64;
                 }
-                v68 = *(_QWORD *)(v33 + 16);
-                if ( *(_QWORD *)(v68 + 8) == v33 + 16 )
+                v65 = *(_QWORD *)(v30 + 16);
+                if ( *(_QWORD *)(v65 + 8) == v30 + 16 )
                 {
-                  v69 = *(_QWORD **)(v33 + 24);
-                  if ( *v69 == v33 + 16 )
+                  v66 = *(_QWORD **)(v30 + 24);
+                  if ( *v66 == v30 + 16 )
                   {
-                    *v69 = v68;
-                    *(_QWORD *)(v68 + 8) = v69;
+                    *v66 = v65;
+                    *(_QWORD *)(v65 + 8) = v66;
                     if ( KiIrqlFlags )
                     {
-                      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v56);
+                      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v53);
                     }
-                    __writecr8(v56);
+                    __writecr8(v53);
                     ExReleaseFastMutexUnsafe(&CmpPostLock);
                     CmpUnlockRegistry();
-                    v20 = *(_DWORD *)(*(_QWORD *)(v33 + 64) + 24LL);
-                    if ( v97 )
+                    v17 = *(_DWORD *)(*(_QWORD *)(v30 + 64) + 24LL);
+                    if ( v94 )
                     {
-                      Source = (unsigned int)v20;
+                      Source = (unsigned int)v17;
                       if ( AccessMode && ((unsigned __int8)Destination & 3) != 0 )
                       {
                         ExRaiseDatatypeMisalignment();
                       }
-                      v70 = Destination;
+                      v67 = Destination;
                       if ( AccessMode )
                       {
                         RtlWriteULong64ToUser(Destination, Source);
 LABEL_156:
-                        v73 = 0;
-                        if ( v95 )
+                        v70 = 0;
+                        if ( v92 )
                         {
-                          CmpFreePostBlock(v34);
+                          CmpFreePostBlock(v31);
                         }
-                        CmpFreePostBlock((PVOID)v33);
+                        CmpFreePostBlock((PVOID)v30);
 LABEL_203:
-                        ObfDereferenceObject(v31);
-                        if ( !v73 )
+                        ObfDereferenceObject(v28);
+                        if ( !v70 )
                         {
                           goto LABEL_205;
                         }
@@ -845,27 +842,27 @@ LABEL_204:
                         CmpReleaseShutdownRundown();
                         goto LABEL_205;
                       }
-                      v71 = 8LL;
+                      v68 = 8LL;
                       p_Source = (HANDLE *)&Source;
                     }
                     else
                     {
-                      Handle[0] = (HANDLE)(unsigned int)v20;
+                      Handle[0] = (HANDLE)(unsigned int)v17;
                       Handle[1] = 0LL;
                       if ( AccessMode && ((unsigned __int8)Destination & 3) != 0 )
                       {
                         ExRaiseDatatypeMisalignment();
                       }
-                      v71 = 16LL;
+                      v68 = 16LL;
                       p_Source = Handle;
-                      v70 = Destination;
+                      v67 = Destination;
                       if ( AccessMode )
                       {
                         RtlCopyToUser(Destination, Handle, 0x10uLL);
                         goto LABEL_156;
                       }
                     }
-                    RtlCopyVolatileMemory(v70, p_Source, v71);
+                    RtlCopyVolatileMemory(v67, p_Source, v68);
                     goto LABEL_156;
                   }
                 }
@@ -874,20 +871,20 @@ LABEL_191:
               __fastfail(3u);
             }
 LABEL_202:
-            v73 = v94;
+            v70 = v91;
             goto LABEL_203;
           }
           CmUnlockHive(Source);
         }
-        v52 = *(_QWORD *)(v31[1] + 32LL);
+        v49 = *(_QWORD *)(v28[1] + 32LL);
         goto LABEL_105;
       }
     }
-    v45 = Count == 1;
+    v42 = Count == 1;
     goto LABEL_98;
   }
-  v20 = STATUS_TOO_LATE;
+  v17 = STATUS_TOO_LATE;
 LABEL_205:
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v107);
-  return v20;
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v104);
+  return v17;
 }

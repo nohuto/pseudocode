@@ -23,7 +23,7 @@ __int64 __fastcall NtUserGetExtendedPointerDeviceProperty(__int64 a1, ULONG64 a2
   __int128 v13; // [rsp+60h] [rbp-28h]
   int v14; // [rsp+70h] [rbp-18h]
 
-  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
+  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   v11 = 0LL;
   v12 = 0;
   v4 = 0;

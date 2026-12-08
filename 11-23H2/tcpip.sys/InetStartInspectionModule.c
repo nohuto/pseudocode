@@ -48,8 +48,8 @@ __int64 InetStartInspectionModule()
   _QWORD v25[48]; // [rsp+48h] [rbp-C0h] BYREF
   _QWORD v26[2]; // [rsp+1C8h] [rbp+C0h] BYREF
   __int128 v27; // [rsp+1D8h] [rbp+D0h]
-  __int64 (__fastcall *v28)(__int64, __int64, __int64, __int64, __int64); // [rsp+1E8h] [rbp+E0h]
-  _QWORD *(__fastcall *v29)(__int64, __int64); // [rsp+1F0h] [rbp+E8h]
+  __int64 (__fastcall *v28)(__int64, __int64); // [rsp+1E8h] [rbp+E0h]
+  _QWORD *(__fastcall *v29)(__int64); // [rsp+1F0h] [rbp+E8h]
   __int64 (__fastcall *v30)(__int64); // [rsp+1F8h] [rbp+F0h]
   __int64 (__fastcall *v31)(__int64, __int64, int); // [rsp+200h] [rbp+F8h]
   __int64 (__fastcall *v32)(__int64, char); // [rsp+208h] [rbp+100h]

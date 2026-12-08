@@ -21,16 +21,14 @@ __int64 __fastcall PiDevCfgResolveVariableSwitchCase(__int64 a1, void *a2, __int
   NTSTATUS v10; // eax
   const WCHAR *v11; // rdx
   NTSTATUS v12; // eax
-  __int64 v14; // r8
-  __int64 v15; // r9
   PVOID P; // [rsp+20h] [rbp-40h] BYREF
-  UNICODE_STRING *v17; // [rsp+28h] [rbp-38h] BYREF
-  UNICODE_STRING *v18; // [rsp+30h] [rbp-30h] BYREF
+  UNICODE_STRING *v15; // [rsp+28h] [rbp-38h] BYREF
+  UNICODE_STRING *v16; // [rsp+30h] [rbp-30h] BYREF
   wchar_t pszDest[12]; // [rsp+38h] [rbp-28h] BYREF
 
   P = 0LL;
-  v17 = 0LL;
-  v18 = 0LL;
+  v15 = 0LL;
+  v16 = 0LL;
   RegistryValue = IopGetRegistryValue(a2, L"Switch", 0, &P);
   if ( RegistryValue < 0 )
   {
@@ -43,7 +41,7 @@ LABEL_3:
     RegistryValue = -1073741823;
     goto LABEL_20;
   }
-  v8 = PiDevCfgResolveVariable(a1, (const WCHAR *)((char *)v7 + v7[2]), &v17);
+  v8 = PiDevCfgResolveVariable(a1, (const WCHAR *)((char *)v7 + v7[2]), &v15);
   RegistryValue = v8;
   if ( v8 < 0 )
   {
@@ -51,25 +49,25 @@ LABEL_3:
   }
   ExFreePoolWithTag(v7, 0);
   P = 0LL;
-  if ( *(_DWORD *)&v17[2].Length == 1 || *(_DWORD *)&v17[2].Length == 2 )
+  if ( *(_DWORD *)&v15[2].Length == 1 || *(_DWORD *)&v15[2].Length == 2 )
   {
 LABEL_11:
-    Buffer = v17[2].Buffer;
+    Buffer = v15[2].Buffer;
     if ( !Buffer )
     {
       goto LABEL_16;
     }
     goto LABEL_12;
   }
-  if ( *(_DWORD *)&v17[2].Length != 4 )
+  if ( *(_DWORD *)&v15[2].Length != 4 )
   {
-    if ( *(_DWORD *)&v17[2].Length != 7 )
+    if ( *(_DWORD *)&v15[2].Length != 7 )
     {
       goto LABEL_16;
     }
     goto LABEL_11;
   }
-  if ( RtlStringCchPrintfW(pszDest, 0xBuLL, L"%u", *(unsigned int *)v17[2].Buffer) < 0 )
+  if ( RtlStringCchPrintfW(pszDest, 0xBuLL, L"%u", *(unsigned int *)v15[2].Buffer) < 0 )
   {
     goto LABEL_16;
   }
@@ -115,11 +113,11 @@ LABEL_16:
   }
   v11 = (const WCHAR *)((char *)v7 + v7[2]);
 LABEL_27:
-  v8 = PiDevCfgResolveVariable(a1, v11, &v18);
+  v8 = PiDevCfgResolveVariable(a1, v11, &v16);
   RegistryValue = v8;
   if ( v8 >= 0 )
   {
-    RegistryValue = PiDevCfgCopyVariableData(a3, (__int64)v18, v14, v15);
+    RegistryValue = PiDevCfgCopyVariableData(a3, (__int64)v16);
     goto LABEL_20;
   }
 LABEL_5:

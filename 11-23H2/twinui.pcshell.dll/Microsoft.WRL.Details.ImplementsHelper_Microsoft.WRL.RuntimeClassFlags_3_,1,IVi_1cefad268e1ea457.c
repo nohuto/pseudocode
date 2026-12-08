@@ -21,7 +21,6 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _DWORD *v9; // r11
   __int64 v10; // rbx
   struct _GUID *v11; // rdx
-  __int64 v12; // r8
 
   if ( InlineIsEqualGUID(a2, &GUID_030de2aa_3f4c_47de_9c7b_0bada6462586) )
   {
@@ -30,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   else
   {
-    if ( InlineIsEqualGUID(v2, &GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c, v3, 0LL) )
+    if ( InlineIsEqualGUID(v2, &GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c) )
     {
       *v6 = v8;
     }
@@ -45,9 +44,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
       {
         return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<3>,IPrivilegedOperationsConsumer,IImmersiveSessionIdleNotification,Windows::Internal::Shell::Popups::IPopupClientBroker,INtUserViewWrapperCollection>>,Microsoft::WRL::FtmBase>::CanCastTo(
                                v10 + 104,
-                               v11,
-                               v12,
-                               2147500034LL);
+                               v11);
       }
     }
     return CanCastTo;

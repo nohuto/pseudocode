@@ -171,8 +171,7 @@ LABEL_19:
         v27 = (unsigned __int64)v26 >> 1 << 6;
         if ( (int)fc::details::key_cmp<unsigned short const *,wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void wil::details::FreeProcessHeap(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,0>(
                     (char **)(v27 + v25 + 16),
-                    (char **)&v46,
-                    a3) >= 0 )
+                    (char **)&v46) >= 0 )
         {
           v26 = v29;
         }

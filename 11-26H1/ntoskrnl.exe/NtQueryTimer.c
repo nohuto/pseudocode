@@ -48,7 +48,7 @@ NTSTATUS NtQueryTimer(
     }
     v7 = ObpReferenceObjectByHandleWithTag(
            (ULONG_PTR)TimerHandle,
-           1u,
+           1,
            ExTimerObjectType,
            PreviousMode,
            'qNiT',

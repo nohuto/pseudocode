@@ -14,33 +14,33 @@
  */
 
 // Hidden C++ exception states: #wind=3
-void __fastcall COperationStatusTile::OnHidden(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnHidden(COperationStatusTile *this)
 {
-  COperationStatusTile *v3; // rdi
+  COperationStatusTile *v2; // rdi
   struct DirectUI::Element *Parent; // rsi
   int ChildElementCount; // eax
-  __int64 v6; // rcx
-  COperationStatusTile *v7; // [rsp+20h] [rbp-28h] BYREF
-  struct DirectUI::Element *v8; // [rsp+28h] [rbp-20h] BYREF
-  int v9; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v5; // rcx
+  COperationStatusTile *v6; // [rsp+20h] [rbp-28h] BYREF
+  struct DirectUI::Element *v7; // [rsp+28h] [rbp-20h] BYREF
+  int v8; // [rsp+30h] [rbp-18h] BYREF
 
-  v3 = (COperationStatusTile *)((char *)this - 56);
-  v7 = (COperationStatusTile *)((char *)this - 56);
+  v2 = (COperationStatusTile *)((char *)this - 56);
+  v6 = (COperationStatusTile *)((char *)this - 56);
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v7, a2, 6LL) )
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v6) )
   {
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 38) + 8LL))(*((_QWORD *)this + 38));
     Parent = (struct DirectUI::Element *)DirectUI::Element::GetParent(*((_QWORD *)this + 12));
-    v8 = Parent;
-    v9 = 0;
-    DirectUI::Element::StartDefer((__int64)Parent, (__int64)&v9);
+    v7 = Parent;
+    v8 = 0;
+    DirectUI::Element::StartDefer((__int64)Parent, (__int64)&v8);
     if ( (unsigned __int8)DirectUI::Element::GetKeyWithin(*((_QWORD *)this + 12)) )
     {
-      COperationStatusTile::_MoveFocusToNextTile(v3, 0);
+      COperationStatusTile::_MoveFocusToNextTile(v2, 0);
     }
     DirectUI::Element::RemoveListener(
       *((_QWORD *)this + 12),
-      ((unsigned __int64)this - 8) & ((unsigned __int128)-(__int128)(unsigned __int64)v3 >> 64));
+      ((unsigned __int64)this - 8) & ((unsigned __int128)-(__int128)(unsigned __int64)v2 >> 64));
     DirectUI::Element::Remove((__int64)Parent, *((_QWORD *)this + 12));
     if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
     {
@@ -48,7 +48,7 @@ void __fastcall COperationStatusTile::OnHidden(COperationStatusTile *this, __int
       if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
       {
         McTemplateU0qq_EtwEventWriteTransfer(
-          v6,
+          v5,
           &OperationManager_TileRemoved_Info,
           *((unsigned int *)this + 10),
           ChildElementCount);
@@ -56,8 +56,8 @@ void __fastcall COperationStatusTile::OnHidden(COperationStatusTile *this, __int
     }
     (*(void (__fastcall **)(_QWORD, unsigned __int64))(**((_QWORD **)this + 38) + 16LL))(
       *((_QWORD *)this + 38),
-      ((unsigned __int64)this - 32) & -(__int64)(v3 != 0LL));
-    DirectUI::AutoDefer::EndDefer((DirectUI::AutoDefer *)&v8);
+      ((unsigned __int64)this - 32) & -(__int64)(v2 != 0LL));
+    DirectUI::AutoDefer::EndDefer((DirectUI::AutoDefer *)&v7);
   }
-  COperationStatusTile::Release(v7);
+  COperationStatusTile::Release(v6);
 }

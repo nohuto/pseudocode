@@ -7,26 +7,23 @@
  *     xxxBroadcastDisplaySettingsChange
  */
 
-char __fastcall xxxBroadcastModernAppRedraw(int a1, int a2, __int64 a3)
+char __fastcall xxxBroadcastModernAppRedraw(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
-  __int64 v7; // rax
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
-  __int64 v11; // rax
-  __int64 v12; // r9
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // rax
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rax
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( *(_QWORD *)(UserSessionState + 20312) )
   {
-    v7 = W32GetUserSessionState(v5, v4, v6);
-    xxxBroadcastDisplaySettingsChange(*(_QWORD *)(v7 + 20312), 0, 0LL, 0);
-    v11 = W32GetUserSessionState(v9, v8, v10);
-    LOBYTE(UserSessionState) = HandleDisplayChangeForInactiveDesktops(*(_QWORD *)(v11 + 20312), 0, 0LL, v12);
+    v5 = W32GetUserSessionState(v4, v3);
+    xxxBroadcastDisplaySettingsChange(*(_QWORD *)(v5 + 20312), 0, 0LL, 0);
+    v8 = W32GetUserSessionState(v7, v6);
+    LOBYTE(UserSessionState) = HandleDisplayChangeForInactiveDesktops(*(_QWORD *)(v8 + 20312), 0LL, 0);
   }
   return UserSessionState;
 }

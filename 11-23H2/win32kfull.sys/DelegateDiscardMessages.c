@@ -77,11 +77,10 @@ LABEL_29:
       v16 = 0;
       if ( v9 )
       {
-        v17 = 2LL;
         while ( !v16 )
         {
           v34 = *(_QWORD *)v9;
-          if ( IsPointerInputMessage(*(_DWORD *)(v9 + 24), v17) && (*(_DWORD *)(v9 + 100) & 0x40) != 0 )
+          if ( IsPointerInputMessage(*(_DWORD *)(v9 + 24)) && (*(_DWORD *)(v9 + 100) & 0x40) != 0 )
           {
             v20 = *(_QWORD *)(v9 + 40);
             if ( *(_WORD *)(v9 + 32) == *(_WORD *)v4 )
@@ -129,7 +128,7 @@ LABEL_29:
                 if ( v8 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
                 {
                   v15 = 15;
-                  goto LABEL_87;
+                  goto LABEL_85;
                 }
                 return;
               }
@@ -204,7 +203,6 @@ LABEL_29:
               {
                 v10 = 0LL;
               }
-              v17 = 2LL;
             }
           }
           v9 = v34;
@@ -247,7 +245,7 @@ LABEL_29:
       if ( v8 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
         v15 = 13;
-LABEL_87:
+LABEL_85:
         WPP_RECORDER_AND_TRACE_SF_(
           v13->Logger,
           v8,

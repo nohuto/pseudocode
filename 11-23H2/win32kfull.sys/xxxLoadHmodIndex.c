@@ -19,168 +19,164 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall xxxLoadHmodIndex(__int64 a1, __int64 a2)
+__int64 __fastcall xxxLoadHmodIndex(int a1)
 {
-  __int64 v2; // r14
-  PERESOURCE *v3; // rax
-  int v4; // edi
-  __int64 v5; // r15
+  __int64 v1; // r14
+  PERESOURCE *v2; // rax
+  int v3; // edi
+  __int64 v4; // r15
   __int64 *ThreadWin32Thread; // rax
   unsigned int DLT; // eax
-  char *v8; // rbx
-  __int64 v9; // rdx
-  int v10; // esi
-  tagDomLock *v11; // rcx
-  PERESOURCE *v12; // rax
-  __int64 v13; // rcx
-  PERESOURCE *v14; // rax
-  __int64 v15; // rbx
-  int v16; // r12d
-  __int64 v17; // rbx
-  __int64 v19; // r13
+  char *v7; // rbx
+  int v8; // esi
+  tagDomLock *v9; // rcx
+  PERESOURCE *v10; // rax
+  PERESOURCE *v11; // rax
+  __int64 v12; // rbx
+  int v13; // r12d
+  __int64 v14; // rbx
+  __int64 v16; // r13
   __int64 Library; // r14
-  unsigned int v21; // eax
-  char *v22; // rbx
-  int v23; // esi
-  tagDomLock *v24; // rcx
+  unsigned int v18; // eax
+  char *v19; // rbx
+  int v20; // esi
+  tagDomLock *v21; // rcx
   int AtomNameFromAtomTable; // ebx
-  unsigned int v26; // eax
-  __int64 v27; // rax
-  __int64 v28; // rdx
-  char *v29; // rbx
-  tagDomLock *v30; // rcx
-  unsigned int v31; // eax
-  __int64 v32; // rax
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  char *v35; // rbx
-  tagDomLock *v36; // rcx
-  unsigned int v37; // eax
-  tagDomLock *v38; // rax
-  char *v39; // rbx
-  tagDomLock *v40; // rcx
-  int v41; // [rsp+20h] [rbp-E0h]
-  UNICODE_STRING v42; // [rsp+28h] [rbp-D8h] BYREF
+  unsigned int v23; // eax
+  __int64 v24; // rax
+  char *v25; // rbx
+  tagDomLock *v26; // rcx
+  unsigned int v27; // eax
+  __int64 v28; // rax
+  __int64 v29; // rcx
+  char *v30; // rbx
+  tagDomLock *v31; // rcx
+  unsigned int v32; // eax
+  tagDomLock *v33; // rax
+  char *v34; // rbx
+  tagDomLock *v35; // rcx
+  int v36; // [rsp+20h] [rbp-E0h]
+  UNICODE_STRING v37; // [rsp+28h] [rbp-D8h] BYREF
   UNICODE_STRING DestinationString; // [rsp+38h] [rbp-C8h] BYREF
   UNICODE_STRING String1; // [rsp+48h] [rbp-B8h] BYREF
-  tagDomLock *v45; // [rsp+58h] [rbp-A8h]
-  char v46; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v47; // [rsp+68h] [rbp-98h]
-  char v48; // [rsp+70h] [rbp-90h]
-  __int64 v49; // [rsp+78h] [rbp-88h]
-  char v50; // [rsp+80h] [rbp-80h]
+  tagDomLock *v40; // [rsp+58h] [rbp-A8h]
+  char v41; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v42; // [rsp+68h] [rbp-98h]
+  char v43; // [rsp+70h] [rbp-90h]
+  __int64 v44; // [rsp+78h] [rbp-88h]
+  char v45; // [rsp+80h] [rbp-80h]
   tagDomLock *DomainLockRef; // [rsp+88h] [rbp-78h] BYREF
-  char v52; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v53; // [rsp+98h] [rbp-68h]
-  char v54; // [rsp+A0h] [rbp-60h]
-  __int64 v55; // [rsp+A8h] [rbp-58h]
-  char v56; // [rsp+B0h] [rbp-50h]
-  __int64 v57; // [rsp+B8h] [rbp-48h]
-  char v58; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v59; // [rsp+C8h] [rbp-38h]
-  char v60; // [rsp+D0h] [rbp-30h]
-  __int64 v61; // [rsp+D8h] [rbp-28h]
-  char v62; // [rsp+E0h] [rbp-20h]
+  char v47; // [rsp+90h] [rbp-70h] BYREF
+  __int64 v48; // [rsp+98h] [rbp-68h]
+  char v49; // [rsp+A0h] [rbp-60h]
+  __int64 v50; // [rsp+A8h] [rbp-58h]
+  char v51; // [rsp+B0h] [rbp-50h]
+  __int64 v52; // [rsp+B8h] [rbp-48h]
+  char v53; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v54; // [rsp+C8h] [rbp-38h]
+  char v55; // [rsp+D0h] [rbp-30h]
+  __int64 v56; // [rsp+D8h] [rbp-28h]
+  char v57; // [rsp+E0h] [rbp-20h]
   WCHAR SourceString[264]; // [rsp+F0h] [rbp-10h] BYREF
-  WCHAR v64[264]; // [rsp+300h] [rbp+200h] BYREF
+  WCHAR v59[264]; // [rsp+300h] [rbp+200h] BYREF
 
-  v2 = (int)a1;
+  v1 = a1;
   DestinationString = 0LL;
-  v42 = 0LL;
-  v3 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
-  v4 = 0;
-  if ( !ExIsResourceAcquiredSharedLite(*v3) )
+  v37 = 0LL;
+  v2 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  v3 = 0;
+  if ( !ExIsResourceAcquiredSharedLite(*v2) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
   }
-  v5 = 0LL;
+  v4 = 0LL;
   ThreadWin32Thread = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
   if ( ThreadWin32Thread )
   {
-    v5 = *ThreadWin32Thread;
+    v4 = *ThreadWin32Thread;
   }
-  v41 = 1;
+  v36 = 1;
   DLT = DLT_CLIENTLIB::getDLT();
-  v52 = 1;
-  v8 = &v52;
+  v47 = 1;
+  v7 = &v47;
   DomainLockRef = (tagDomLock *)GetDomainLockRef(DLT);
-  v10 = 0;
-  v53 = gDomainDummyLock;
-  v55 = 0LL;
-  v56 = 0;
-  v54 = 0;
+  v8 = 0;
+  v48 = gDomainDummyLock;
+  v50 = 0LL;
+  v51 = 0;
+  v49 = 0;
   do
   {
-    v11 = (tagDomLock *)*((_QWORD *)v8 - 1);
-    if ( v11 )
+    v9 = (tagDomLock *)*((_QWORD *)v7 - 1);
+    if ( v9 )
     {
-      if ( *v8 )
+      if ( *v7 )
       {
-        tagDomLock::LockExclusive(v11);
+        tagDomLock::LockExclusive(v9);
       }
       else
       {
-        tagDomLock::LockShared(v11);
+        tagDomLock::LockShared(v9);
       }
     }
-    ++v10;
-    v8 += 16;
+    ++v8;
+    v7 += 16;
   }
-  while ( !v10 );
-  v56 = 1;
+  while ( !v8 );
+  v51 = 1;
   if ( !gbInDestroyHandleTableObjects )
   {
-    v12 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v11, v9);
-    if ( ExIsResourceAcquiredExclusiveLite(*v12) != 1 )
+    v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+    if ( ExIsResourceAcquiredExclusiveLite(*v10) != 1 )
     {
-      v14 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v13, v9);
-      if ( !ExIsResourceAcquiredSharedLite(*v14)
+      v11 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+      if ( !ExIsResourceAcquiredSharedLite(*v11)
         || ExIsResourceAcquiredExclusiveLite((PERESOURCE)gDomainClientLibLock) != 1 )
       {
         __int2c();
       }
     }
   }
-  v15 = *(_QWORD *)(v5 + 432);
-  v16 = 1 << v2;
-  if ( ((1 << v2) & *(_DWORD *)(v15 + 404)) != 0 )
+  v12 = *(_QWORD *)(v4 + 432);
+  v13 = 1 << v1;
+  if ( ((1 << v1) & *(_DWORD *)(v12 + 404)) != 0 )
   {
-    v17 = *(_QWORD *)(v15 + 8 * v2 + 408);
+    v14 = *(_QWORD *)(v12 + 8 * v1 + 408);
     DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>::~ObjectLock<>((__int64)&DomainLockRef);
-    return v17;
+    return v14;
   }
-  if ( (int)v2 < 0 || (int)v2 >= catomSysTableEntries )
+  if ( (int)v1 < 0 || (int)v1 >= catomSysTableEntries )
   {
     UserSetLastError(87);
     DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>::~ObjectLock<>((__int64)&DomainLockRef);
     return 0LL;
   }
-  LockRefactorStagingAssertAny((PERESOURCE *)gDomainClientLibLock, v9);
-  v19 = v2;
-  if ( *(_QWORD *)(*(_QWORD *)(v5 + 432) + 8 * v2 + 408) != -1LL )
+  LockRefactorStagingAssertAny((PERESOURCE *)gDomainClientLibLock);
+  v16 = v1;
+  if ( *(_QWORD *)(*(_QWORD *)(v4 + 432) + 8 * v1 + 408) != -1LL )
   {
     UserGetAtomNameFromAtomTable(
       UserLibmgmtAtomTableHandle,
-      *((unsigned __int16 *)&aatomSysLoaded + v2),
+      *((unsigned __int16 *)&aatomSysLoaded + v1),
       (__int64)SourceString,
       260LL);
     RtlInitUnicodeString(&DestinationString, SourceString);
-    if ( (_DWORD)v2 == gihmodUserApiHook )
+    if ( (_DWORD)v1 == gihmodUserApiHook )
     {
-      RtlInitUnicodeString(&v42, &gszFunctionUserApiHook);
+      RtlInitUnicodeString(&v37, &gszFunctionUserApiHook);
     }
-    else if ( (_DWORD)v2 == gihmodUserApiHookWOW )
+    else if ( (_DWORD)v1 == gihmodUserApiHookWOW )
     {
-      RtlInitUnicodeString(&v42, &gszFunctionUserApiHookWOW);
+      RtlInitUnicodeString(&v37, &gszFunctionUserApiHookWOW);
     }
     else
     {
-      RtlInitUnicodeString(&v42, 0LL);
-      v41 = 0;
+      RtlInitUnicodeString(&v37, 0LL);
+      v36 = 0;
     }
-    if ( v56 && DomainLockRef )
+    if ( v51 && DomainLockRef )
     {
-      if ( v52 )
+      if ( v47 )
       {
         tagDomLock::UnLockExclusive();
       }
@@ -189,135 +185,133 @@ __int64 __fastcall xxxLoadHmodIndex(__int64 a1, __int64 a2)
         tagDomLock::UnLockShared(DomainLockRef);
       }
     }
-    Library = ClientLoadLibrary((char **)&DestinationString, (char **)&v42);
+    Library = ClientLoadLibrary((char **)&DestinationString, (char **)&v37);
     if ( Library )
     {
-      v21 = DLT_CLIENTLIB::getDLT();
-      v22 = &v46;
-      v45 = (tagDomLock *)GetDomainLockRef(v21);
-      v23 = 0;
-      v46 = 1;
-      v49 = 0LL;
-      v50 = 0;
-      v47 = gDomainDummyLock;
-      v48 = 0;
+      v18 = DLT_CLIENTLIB::getDLT();
+      v19 = &v41;
+      v40 = (tagDomLock *)GetDomainLockRef(v18);
+      v20 = 0;
+      v41 = 1;
+      v44 = 0LL;
+      v45 = 0;
+      v42 = gDomainDummyLock;
+      v43 = 0;
       do
       {
-        v24 = (tagDomLock *)*((_QWORD *)v22 - 1);
-        if ( v24 )
+        v21 = (tagDomLock *)*((_QWORD *)v19 - 1);
+        if ( v21 )
         {
-          if ( *v22 )
+          if ( *v19 )
           {
-            tagDomLock::LockExclusive(v24);
+            tagDomLock::LockExclusive(v21);
           }
           else
           {
-            tagDomLock::LockShared(v24);
+            tagDomLock::LockShared(v21);
           }
         }
-        ++v23;
-        v22 += 16;
+        ++v20;
+        v19 += 16;
       }
-      while ( !v23 );
+      while ( !v20 );
       String1 = 0LL;
-      v50 = 1;
-      if ( v41
+      v45 = 1;
+      if ( v36
         && ((AtomNameFromAtomTable = UserGetAtomNameFromAtomTable(
                                        UserLibmgmtAtomTableHandle,
-                                       *((unsigned __int16 *)&aatomSysLoaded + v19),
-                                       (__int64)v64,
+                                       *((unsigned __int16 *)&aatomSysLoaded + v16),
+                                       (__int64)v59,
                                        260LL),
-             RtlInitUnicodeString(&String1, v64),
+             RtlInitUnicodeString(&String1, v59),
              !AtomNameFromAtomTable)
          || RtlCompareUnicodeString(&String1, &DestinationString, 0)) )
       {
-        v26 = DLT_CLIENTLIB::getDLT();
-        v27 = GetDomainLockRef(v26);
-        LOBYTE(v28) = 1;
-        v59 = gDomainDummyLock;
-        v57 = v27;
-        v58 = 1;
-        v60 = 0;
-        v61 = 0LL;
-        if ( v27 )
+        v23 = DLT_CLIENTLIB::getDLT();
+        v24 = GetDomainLockRef(v23);
+        v54 = gDomainDummyLock;
+        v52 = v24;
+        v53 = 1;
+        v55 = 0;
+        v56 = 0LL;
+        if ( v24 )
         {
-          tagDomLock::UnLockExclusive(v27);
+          tagDomLock::UnLockExclusive(v24);
         }
-        v62 = 1;
-        ClientFreeLibrary(Library, v28);
+        v57 = 1;
+        ClientFreeLibrary(Library);
         Library = 0LL;
-        if ( v62 )
+        if ( v57 )
         {
-          v29 = &v58;
+          v25 = &v53;
           do
           {
-            v30 = (tagDomLock *)*((_QWORD *)v29 - 1);
-            if ( v30 )
+            v26 = (tagDomLock *)*((_QWORD *)v25 - 1);
+            if ( v26 )
             {
-              if ( *v29 )
+              if ( *v25 )
               {
-                tagDomLock::LockExclusive(v30);
+                tagDomLock::LockExclusive(v26);
               }
               else
               {
-                tagDomLock::LockShared(v30);
+                tagDomLock::LockShared(v26);
               }
             }
-            ++v4;
-            v29 += 16;
+            ++v3;
+            v25 += 16;
           }
-          while ( !v4 );
+          while ( !v3 );
         }
       }
       else
       {
         LockRefactorStagingAssertOwned((PERESOURCE *)gDomainClientLibLock);
-        if ( (v16 & *(_DWORD *)(*(_QWORD *)(v5 + 432) + 404LL)) != 0 )
+        if ( (v13 & *(_DWORD *)(*(_QWORD *)(v4 + 432) + 404LL)) != 0 )
         {
-          v31 = DLT_CLIENTLIB::getDLT();
-          v32 = GetDomainLockRef(v31);
-          LOBYTE(v33) = 1;
-          v59 = gDomainDummyLock;
-          v57 = v32;
-          v58 = 1;
-          v60 = 0;
-          v61 = 0LL;
-          if ( v32 )
+          v27 = DLT_CLIENTLIB::getDLT();
+          v28 = GetDomainLockRef(v27);
+          v54 = gDomainDummyLock;
+          v52 = v28;
+          v53 = 1;
+          v55 = 0;
+          v56 = 0LL;
+          if ( v28 )
           {
-            tagDomLock::UnLockExclusive(v32);
+            tagDomLock::UnLockExclusive(v28);
           }
-          v34 = *(_QWORD *)(v5 + 432);
-          v62 = 1;
-          ClientFreeLibrary(*(_QWORD *)(v34 + 8 * v19 + 408), v33);
-          if ( v62 )
+          v29 = *(_QWORD *)(v4 + 432);
+          v57 = 1;
+          ClientFreeLibrary(*(_QWORD *)(v29 + 8 * v16 + 408));
+          if ( v57 )
           {
-            v35 = &v58;
+            v30 = &v53;
             do
             {
-              v36 = (tagDomLock *)*((_QWORD *)v35 - 1);
-              if ( v36 )
+              v31 = (tagDomLock *)*((_QWORD *)v30 - 1);
+              if ( v31 )
               {
-                if ( *v35 )
+                if ( *v30 )
                 {
-                  tagDomLock::LockExclusive(v36);
+                  tagDomLock::LockExclusive(v31);
                 }
                 else
                 {
-                  tagDomLock::LockShared(v36);
+                  tagDomLock::LockShared(v31);
                 }
               }
-              ++v4;
-              v35 += 16;
+              ++v3;
+              v30 += 16;
             }
-            while ( !v4 );
+            while ( !v3 );
           }
         }
         else
         {
-          ++*((_DWORD *)&acatomSysUse + v19);
+          ++*((_DWORD *)&acatomSysUse + v16);
           LockRefactorStagingAssertOwned((PERESOURCE *)gDomainClientLibLock);
-          *(_QWORD *)(*(_QWORD *)(v5 + 432) + 8 * v19 + 408) = Library;
-          *(_DWORD *)(*(_QWORD *)(v5 + 432) + 404LL) |= v16;
+          *(_QWORD *)(*(_QWORD *)(v4 + 432) + 8 * v16 + 408) = Library;
+          *(_DWORD *)(*(_QWORD *)(v4 + 432) + 404LL) |= v13;
         }
       }
     }
@@ -330,51 +324,51 @@ __int64 __fastcall xxxLoadHmodIndex(__int64 a1, __int64 a2)
       {
         return Library;
       }
-      v37 = DLT_CLIENTLIB::getDLT();
-      v38 = (tagDomLock *)GetDomainLockRef(v37);
-      v46 = 1;
-      v39 = &v46;
-      v45 = v38;
-      v47 = gDomainDummyLock;
-      v49 = 0LL;
-      v50 = 0;
-      v48 = 0;
+      v32 = DLT_CLIENTLIB::getDLT();
+      v33 = (tagDomLock *)GetDomainLockRef(v32);
+      v41 = 1;
+      v34 = &v41;
+      v40 = v33;
+      v42 = gDomainDummyLock;
+      v44 = 0LL;
+      v45 = 0;
+      v43 = 0;
       do
       {
-        v40 = (tagDomLock *)*((_QWORD *)v39 - 1);
-        if ( v40 )
+        v35 = (tagDomLock *)*((_QWORD *)v34 - 1);
+        if ( v35 )
         {
-          if ( *v39 )
+          if ( *v34 )
           {
-            tagDomLock::LockExclusive(v40);
+            tagDomLock::LockExclusive(v35);
           }
           else
           {
-            tagDomLock::LockShared(v40);
+            tagDomLock::LockShared(v35);
           }
         }
-        ++v4;
-        v39 += 16;
+        ++v3;
+        v34 += 16;
       }
-      while ( !v4 );
-      v50 = 1;
+      while ( !v3 );
+      v45 = 1;
       LockRefactorStagingAssertOwned((PERESOURCE *)gDomainClientLibLock);
-      *(_QWORD *)(*(_QWORD *)(v5 + 432) + 8 * v19 + 408) = -1LL;
+      *(_QWORD *)(*(_QWORD *)(v4 + 432) + 8 * v16 + 408) = -1LL;
     }
-    if ( v50 && v45 )
+    if ( v45 && v40 )
     {
-      if ( v46 )
+      if ( v41 )
       {
         tagDomLock::UnLockExclusive();
         return Library;
       }
-      tagDomLock::UnLockShared(v45);
+      tagDomLock::UnLockShared(v40);
     }
     return Library;
   }
-  if ( v56 && DomainLockRef )
+  if ( v51 && DomainLockRef )
   {
-    if ( v52 )
+    if ( v47 )
     {
       tagDomLock::UnLockExclusive();
     }

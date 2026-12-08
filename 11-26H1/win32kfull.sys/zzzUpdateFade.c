@@ -21,54 +21,52 @@ void __fastcall zzzUpdateFade(
   __int64 UserSessionState; // rax
   __int64 v10; // rdx
   __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  int v14; // r10d
-  __int64 v15; // rax
-  struct tagWND *v16; // rbx
-  __int64 v17; // rdx
-  unsigned int v18; // edi
-  void *v19; // rsi
-  unsigned int v20; // ebx
-  __int64 v21; // rax
-  int v22; // [rsp+70h] [rbp-38h]
+  int v12; // r10d
+  __int64 v13; // rax
+  struct tagWND *v14; // rbx
+  __int64 v15; // rdx
+  unsigned int v16; // edi
+  void *v17; // rsi
+  unsigned int v18; // ebx
+  __int64 v19; // rax
+  int v20; // [rsp+70h] [rbp-38h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+80h] [rbp-28h] BYREF
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  v14 = *(_DWORD *)(UserSessionState + 44192);
-  if ( (v14 & 8) != 0 )
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v12 = *(_DWORD *)(UserSessionState + 44192);
+  if ( (v12 & 8) != 0 )
   {
-    v15 = HMValidateHandleNoSecure(*(_QWORD *)(UserSessionState + 44144), 1);
-    v16 = (struct tagWND *)v15;
-    if ( v15 )
+    v13 = HMValidateHandleNoSecure(*(_QWORD *)(UserSessionState + 44144), 1);
+    v14 = (struct tagWND *)v13;
+    if ( v13 )
     {
-      Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, v15);
-      zzzUpdateLayeredWindow(v16, 0LL, a1, a2, a3, a4, 0, a5, 2u, 0LL);
-      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v17);
+      Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, v13);
+      zzzUpdateLayeredWindow(v14, 0LL, a1, a2, a3, a4, 0, a5, 2u, 0LL);
+      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v15);
     }
   }
   else
   {
-    v18 = *(_DWORD *)(UserSessionState + 44196);
-    v19 = *(void **)(UserSessionState + 44144);
-    v20 = 2 - ((v14 & 0x40) != 0);
-    v21 = W32GetUserSessionState(v11, v10, v12, v13);
+    v16 = *(_DWORD *)(UserSessionState + 44196);
+    v17 = *(void **)(UserSessionState + 44144);
+    v18 = 2 - ((v12 & 0x40) != 0);
+    v19 = W32GetUserSessionState(v11, v10);
     GreUpdateSprite(
-      *(Gre::Base **)(*(_QWORD *)(v21 + 58104) + 40LL),
+      *(Gre::Base **)(*(_QWORD *)(v19 + 58104) + 40LL),
       0LL,
-      v19,
+      v17,
       0LL,
       a1,
       a2,
       a3,
       a4,
-      v18,
+      v16,
       a5,
-      v20,
+      v18,
       0LL,
       0LL,
       1,
-      v22,
+      v20,
       0);
   }
 }

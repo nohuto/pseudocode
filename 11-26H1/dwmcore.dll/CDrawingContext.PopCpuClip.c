@@ -398,7 +398,7 @@ LABEL_47:
         || (std::_List_val_std::_List_simple_types_CCpuClipAntialiasSinkContext::SinkRenderCommand___::_Sort__CCpuClipAntialiasSinkContext::ProcessRenderCommands_OverlapPass_::_18_::_lambda_2___(
               v31,
               v91.m128_u64[1],
-              v90),
+              (unsigned __int8)v90),
             v42 = v107,
             v43 = *(_QWORD *)v106,
             v107 == *(_BYTE **)v106) )

@@ -28,7 +28,7 @@ void __fastcall MiPIdleTimerFunc(struct tagWND *a1, __int64 a2, __int64 a3)
       }
     }
   }
-  FindTimer((__int64)a1, a3, 2LL, 1LL, 0LL);
+  FindTimer((__int64)a1, a3, 2u, 1, 0LL);
   if ( v3 )
   {
     v6 = *(_DWORD **)(v3 + 1536);

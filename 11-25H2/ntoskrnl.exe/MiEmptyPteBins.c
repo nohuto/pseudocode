@@ -138,7 +138,7 @@ LABEL_16:
   }
   if ( CurrentThread )
   {
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
   }
   return v4;
 }

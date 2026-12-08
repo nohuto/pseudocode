@@ -183,7 +183,7 @@ LABEL_29:
       *(_QWORD *)v6 = v18;
       if ( v19 )
       {
-        MiWritePteShadow(v6, v18);
+        MiWritePteShadow(v6);
       }
       v21 = *(_QWORD *)(v17 + 24);
       if ( (v21 & 0x3FFFFFFFFFFFFFFFLL) != 0 )

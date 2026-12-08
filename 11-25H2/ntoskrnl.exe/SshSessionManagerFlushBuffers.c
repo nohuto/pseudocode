@@ -25,7 +25,7 @@ void SshSessionManagerFlushBuffers()
   __int64 *v8; // rbx
   LARGE_INTEGER Timeout; // [rsp+58h] [rbp+10h] BYREF
 
-  v0 = KeAbPreAcquire((__int64)&stru_140F06C08, 0LL, 0LL);
+  v0 = KeAbPreAcquire((__int64)&stru_140F06C08, 0LL);
   v1 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140F06C08, 0LL);
   v2 = v0;
   if ( v1 )
@@ -40,7 +40,7 @@ void SshSessionManagerFlushBuffers()
   SSHSupportReleasePushLockExclusive((volatile signed __int64 *)&stru_140F06C08);
   if ( v3 )
   {
-    v4 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL);
     v1 = _interlockedbittestandset64((volatile signed __int32 *)&SshpSessionManagerLock, 0LL);
     v5 = v4;
     if ( v1 )
@@ -81,7 +81,7 @@ void SshSessionManagerFlushBuffers()
       SSHSupportReleasePushLockExclusive((volatile signed __int64 *)&SshpSessionManagerLock);
       Timeout.QuadPart = -10000000LL;
       v6 = KeWaitForSingleObject(&stru_140F06E30, Executive, 0, 0, &Timeout);
-      v7 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL, 0LL);
+      v7 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL);
       v1 = _interlockedbittestandset64((volatile signed __int32 *)&SshpSessionManagerLock, 0LL);
       v8 = v7;
       if ( v1 )

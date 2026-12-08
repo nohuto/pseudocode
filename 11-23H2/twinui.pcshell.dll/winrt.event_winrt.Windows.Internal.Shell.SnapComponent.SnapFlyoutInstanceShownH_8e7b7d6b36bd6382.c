@@ -15,7 +15,7 @@
 void __fastcall winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceShownHandler>::operator()<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance,bool>(
         RTL_SRWLOCK *a1,
         __int64 a2,
-        _BYTE *a3)
+        __int64 a3)
 {
   unsigned int *v6; // rbx
   unsigned int *Ptr; // r9

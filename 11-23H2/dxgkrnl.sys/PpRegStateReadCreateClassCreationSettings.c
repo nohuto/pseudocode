@@ -36,7 +36,7 @@ int __fastcall PpRegStateReadCreateClassCreationSettings(unsigned int *a1, __int
   {
     if ( v12 == 2 )
     {
-      inited = CmRegUtilOpenExistingWstrKey((__int64)Handle, L"Properties", 131097LL, (__int64)&DestinationString);
+      inited = CmRegUtilOpenExistingWstrKey((__int64)Handle, L"Properties", 131097LL);
       ZwClose(Handle);
       if ( inited < 0 )
       {

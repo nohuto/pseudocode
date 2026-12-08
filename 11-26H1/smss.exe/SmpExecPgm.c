@@ -160,7 +160,7 @@ LABEL_12:
           {
             if ( (_DWORD)i != -1 )
             {
-              SmpSetCoreProcessIds(v9, v28, 0LL);
+              SmpSetCoreProcessIds(v9, v28);
               v17 = (_DWORD *)SmpCoreProcessIds;
             }
             break;

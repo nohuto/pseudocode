@@ -140,7 +140,7 @@ __int64 __fastcall CContactManager::ProcessTouchContact(
   struct tagPOINT v99; // [rsp+98h] [rbp-68h]
   struct tagPOINT v100; // [rsp+A0h] [rbp-60h]
   struct tagRECT v101; // [rsp+A8h] [rbp-58h]
-  unsigned int v102; // [rsp+B8h] [rbp-48h]
+  int v102; // [rsp+B8h] [rbp-48h]
   struct CVisual *v103[2]; // [rsp+C0h] [rbp-40h] BYREF
   __int64 v104; // [rsp+D0h] [rbp-30h]
   __int64 v105; // [rsp+D8h] [rbp-28h]
@@ -234,7 +234,7 @@ LABEL_161:
       CContactManager::AddToTouchNode(v86, a7, v103[1]);
       if ( v14 == 1 )
       {
-        CIndirectTouchVisual::StartHover((__int64)v103[1], (__int64)&v90, v102);
+        CIndirectTouchVisual::StartHover((__int64)v103[1], (__int64)&v90);
       }
       else
       {
@@ -267,7 +267,7 @@ LABEL_161:
     {
       if ( *(_DWORD *)(v16 + 4) )
       {
-        CIndirectTouchVisual::StartHover((__int64)v17, (__int64)&v90, *(unsigned int *)(v16 + 40));
+        CIndirectTouchVisual::StartHover((__int64)v17, (__int64)&v90);
         v18 = *(struct tagRECT **)(v16 + 72);
         *(_DWORD *)(v16 + 4) = 0;
         if ( v18 )
@@ -419,7 +419,7 @@ LABEL_161:
         else
         {
           _InterlockedIncrement(v54 + 2);
-          CIndirectTouchVisual::StartIdle(*(_QWORD *)(v16 + 56), (__int64)&v90, *(unsigned int *)(v16 + 40));
+          CIndirectTouchVisual::StartIdle(*(_QWORD *)(v16 + 56), (__int64)&v90);
         }
         v39 = *(CContactManager **)(v16 + 56);
         if ( v39 )

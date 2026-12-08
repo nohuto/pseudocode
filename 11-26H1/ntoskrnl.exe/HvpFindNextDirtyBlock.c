@@ -92,7 +92,7 @@ char __fastcall HvpFindNextDirtyBlock(
     }
     else
     {
-      BlockAddress = HvpMapEntryGetBlockAddress(v15, v15, &v37, 0LL);
+      BlockAddress = HvpMapEntryGetBlockAddress(v15, v15, &v37);
     }
     if ( a7 )
     {
@@ -158,7 +158,7 @@ LABEL_27:
         }
         else
         {
-          v30 = (const void *)HvpMapEntryGetBlockAddress(v29, v28, v38, 0LL);
+          v30 = (const void *)HvpMapEntryGetBlockAddress(v29, v28, v38);
         }
         v32 = v41 - v26;
         if ( (unsigned int)v32 <= (unsigned int)v31 )

@@ -124,7 +124,7 @@ LABEL_27:
   }
   else
   {
-    RunMethodCallBack((__int64 *)(qword_140089128 + 120), v8, (__int64)&xmmword_140088B10, 0LL);
+    RunMethodCallBack((__int64 *)(qword_140089128 + 120), v8, (__int64)&xmmword_140088B10);
     v2 = v9 != 0 ? 0xFFFFFFFC : 0;
   }
   DereferenceObjectEx(qword_140089128);

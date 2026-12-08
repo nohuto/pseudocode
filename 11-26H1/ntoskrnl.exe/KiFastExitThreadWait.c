@@ -229,7 +229,7 @@ __int64 __fastcall KiFastExitThreadWait(struct _KPRCB *a1, ULONG_PTR BugCheckPar
 LABEL_120:
       if ( v49 < *(char *)(v4 + 195) )
       {
-        KiSetPriorityThread(v4, &v57, (unsigned __int64 *)(unsigned int)v49);
+        KiSetPriorityThread(v4, &v57, v49);
       }
     }
   }

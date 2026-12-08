@@ -76,7 +76,7 @@ __int64 __fastcall HUBHTX_GetPortLostChangeEvent(__int64 a1)
     a1 = 3LL;
     if ( (((unsigned __int16)v5 | (unsigned __int16)v6) & 8) == 0 )
     {
-      HUBREG_UpdateSqmHubOvercurrentDetected(*(_QWORD *)v4, 0LL);
+      HUBREG_UpdateSqmHubOvercurrentDetected(*(_QWORD *)v4);
       *((_DWORD *)v4 + 356) = 4;
       v9 = 3065;
 LABEL_16:
@@ -104,7 +104,7 @@ LABEL_16:
   }
   else if ( (v5 & 8) != 0 && (v6 & 8) == 0 )
   {
-    HUBREG_UpdateSqmHubOvercurrentDetected(*(_QWORD *)v4, 0LL);
+    HUBREG_UpdateSqmHubOvercurrentDetected(*(_QWORD *)v4);
     v2 = 0LL;
     v9 = 3069;
     *((_DWORD *)v4 + 356) = 0;

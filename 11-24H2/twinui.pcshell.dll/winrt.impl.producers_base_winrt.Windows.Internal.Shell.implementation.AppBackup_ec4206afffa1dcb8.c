@@ -7,15 +7,10 @@
  */
 
 __int64 __fastcall winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::AppBackupListener,std::tuple<winrt::Windows::Internal::Shell::AppBackupListener>>::producers_base<winrt::Windows::Internal::Shell::implementation::AppBackupListener,std::tuple<winrt::Windows::Internal::Shell::AppBackupListener>>(
-        _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+        _QWORD *a1)
 {
-  __int64 v3; // rcx
+  __int64 v1; // rcx
 
-  winrt::impl::producer_convert<winrt::Windows::Internal::Shell::implementation::AppBackupListener,winrt::Windows::Internal::Shell::AppBackupListener,void>::producer_convert<winrt::Windows::Internal::Shell::implementation::AppBackupListener,winrt::Windows::Internal::Shell::AppBackupListener,void>(
-    a1,
-    a2,
-    a3);
-  return v3;
+  winrt::impl::producer_convert<winrt::Windows::Internal::Shell::implementation::AppBackupListener,winrt::Windows::Internal::Shell::AppBackupListener,void>::producer_convert<winrt::Windows::Internal::Shell::implementation::AppBackupListener,winrt::Windows::Internal::Shell::AppBackupListener,void>(a1);
+  return v1;
 }

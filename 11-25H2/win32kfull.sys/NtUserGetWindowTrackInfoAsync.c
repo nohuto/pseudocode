@@ -24,8 +24,9 @@ ULONG_PTR NtUserGetWindowTrackInfoAsync(HWND hwnd)
   __int64 v9; // rdx
   int v10; // eax
   __int64 v11; // rdx
-  int v12; // ebx
-  __int64 v13; // rdx
+  __int64 v12; // rdx
+  int v13; // ebx
+  __int64 v14; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+40h] [rbp-18h] BYREF
 
   v2 = (const struct tagTHREADINFO *)EnterCrit(0LL, 1LL);
@@ -39,17 +40,17 @@ ULONG_PTR NtUserGetWindowTrackInfoAsync(HWND hwnd)
     LOBYTE(v10) = IAMThreadAccessGranted(v2, v9);
     if ( !v10
       || v2 == v8
-      || IsThreadHung(v8)
+      || IsThreadHung(v8, v11)
       || !ShellWindowManagement::WindowSubjectToBehavior((__int64)v7, 64LL, 1, 1) )
     {
       UserSetLastError(5);
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v11);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v12);
     }
     else
     {
-      v12 = PostEventMessageEx(v7[2], *((struct tagQ **)v7[2] + 59), 9u, (struct tagWND *)v7, 0x342u, 1uLL, 0LL, 0LL);
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
-      LOBYTE(v6) = v12 != 0;
+      v13 = PostEventMessageEx(v7[2], *((struct tagQ **)v7[2] + 59), 9u, (struct tagWND *)v7, 0x342u, 1uLL, 0LL, 0LL);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
+      LOBYTE(v6) = v13 != 0;
     }
   }
   UserSessionSwitchLeaveCrit(v5, v4);

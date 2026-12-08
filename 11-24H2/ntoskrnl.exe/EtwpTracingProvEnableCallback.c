@@ -87,7 +87,7 @@ void __fastcall EtwpTracingProvEnableCallback(
       CurrentThread = KeGetCurrentThread();
       v12 = (volatile signed __int32 *)(NextGuidEntry + 83);
       --CurrentThread->KernelApcDisable;
-      v13 = KeAbPreAcquire((__int64)(NextGuidEntry + 83), 0LL, 0LL);
+      v13 = KeAbPreAcquire((__int64)(NextGuidEntry + 83), 0LL);
       v14 = v13;
       if ( _interlockedbittestandset64(v12, 0LL) )
       {
@@ -148,7 +148,7 @@ void __fastcall EtwpTracingProvEnableCallback(
       {
         v26 = KeGetCurrentThread();
         --v26->KernelApcDisable;
-        v27 = KeAbPreAcquire((__int64)(v39 + 83), 0LL, 0LL);
+        v27 = KeAbPreAcquire((__int64)(v39 + 83), 0LL);
         v28 = v27;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v39 + 166, 0LL) )
         {

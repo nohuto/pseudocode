@@ -44,21 +44,20 @@ void (__fastcall *__fastcall PopulateHostShellExecuteRequest(
   signed int v16; // eax
   void (__fastcall *v17)(__int64, __int64 *); // r14
   int v18; // eax
-  int v19; // eax
-  const unsigned __int16 *v20; // rdx
-  int v22; // [rsp+20h] [rbp-A9h]
-  void (__fastcall *v23[3])(__int64, __int64 *); // [rsp+28h] [rbp-A1h] BYREF
-  _QWORD v24[4]; // [rsp+40h] [rbp-89h] BYREF
-  _QWORD v25[4]; // [rsp+60h] [rbp-69h] BYREF
-  _QWORD v26[4]; // [rsp+80h] [rbp-49h] BYREF
-  _QWORD v27[4]; // [rsp+A0h] [rbp-29h] BYREF
-  void (__fastcall *v28)(__int64, __int64 *); // [rsp+C0h] [rbp-9h] BYREF
-  __int64 v29; // [rsp+C8h] [rbp-1h] BYREF
-  struct tagRECT v30; // [rsp+D0h] [rbp+7h] BYREF
+  const unsigned __int16 *v19; // rdx
+  int v21; // [rsp+20h] [rbp-A9h]
+  void (__fastcall *v22[3])(__int64, __int64 *); // [rsp+28h] [rbp-A1h] BYREF
+  _QWORD v23[4]; // [rsp+40h] [rbp-89h] BYREF
+  _QWORD v24[4]; // [rsp+60h] [rbp-69h] BYREF
+  _QWORD v25[4]; // [rsp+80h] [rbp-49h] BYREF
+  _QWORD v26[4]; // [rsp+A0h] [rbp-29h] BYREF
+  void (__fastcall *v27)(__int64, __int64 *); // [rsp+C0h] [rbp-9h] BYREF
+  __int64 v28; // [rsp+C8h] [rbp-1h] BYREF
+  struct tagRECT v29; // [rsp+D0h] [rbp+7h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+128h] [rbp+5Fh]
 
-  v23[1] = a1;
-  v23[2] = (void (__fastcall *)(__int64, __int64 *))&qword_18082A698;
+  v22[1] = a1;
+  v22[2] = (void (__fastcall *)(__int64, __int64 *))&qword_18082A698;
   _InterlockedIncrement64(&qword_18082A698);
   if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::System::HostShellExecuteRequest,winrt::Windows::Foundation::IActivationFactory> )
   {
@@ -73,17 +72,15 @@ void (__fastcall *__fastcall PopulateHostShellExecuteRequest(
   {
     v4 = -1LL;
     _InterlockedAdd64(&qword_18082A698, 0xFFFFFFFFFFFFFFFFuLL);
-    v23[0] = (void (__fastcall *)(__int64, __int64 *))_lambda_0685119ba30cb217ebffca39c58391a4_::_lambda_invoker_cdecl_;
+    v22[0] = (void (__fastcall *)(__int64, __int64 *))_lambda_0685119ba30cb217ebffca39c58391a4_::_lambda_invoker_cdecl_;
     winrt::impl::factory_cache_entry<winrt::Windows::Internal::System::HostShellExecuteRequest,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Internal::System::HostShellExecuteRequest (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
       (__int64)a1,
       (__int64)a1,
-      v23);
+      v22);
     v5 = 2;
   }
   v6 = v5 | 1;
-  winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Mask(
-    a1,
-    *(unsigned int *)(a2 + 4));
+  winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Mask(a1);
   v7 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)a1 + 72LL))(*(_QWORD *)a1, *(_QWORD *)(a2 + 8));
   if ( v7 < 0 )
   {
@@ -98,10 +95,10 @@ void (__fastcall *__fastcall PopulateHostShellExecuteRequest(
       ++v9;
     }
     while ( v8[v9] );
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)&v30, v8, v9);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)&v29, v8, v9);
     winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Verb(
       a1,
-      &v30);
+      &v29);
   }
   v10 = *(const unsigned __int16 **)(a2 + 24);
   if ( v10 )
@@ -112,10 +109,10 @@ void (__fastcall *__fastcall PopulateHostShellExecuteRequest(
       ++v11;
     }
     while ( v10[v11] );
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v24, v10, v11);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v23, v10, v11);
     winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::File(
       a1,
-      v24);
+      v23);
   }
   v12 = *(const unsigned __int16 **)(a2 + 32);
   if ( v12 )
@@ -126,10 +123,10 @@ void (__fastcall *__fastcall PopulateHostShellExecuteRequest(
       ++v13;
     }
     while ( v12[v13] );
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, v12, v13);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v24, v12, v13);
     winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Parameters(
       a1,
-      v25);
+      v24);
   }
   v14 = *(const unsigned __int16 **)(a2 + 40);
   if ( v14 )
@@ -140,10 +137,10 @@ void (__fastcall *__fastcall PopulateHostShellExecuteRequest(
       ++v15;
     }
     while ( v14[v15] );
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v26, v14, v15);
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v25, v14, v15);
     winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Directory(
       a1,
-      v26);
+      v25);
   }
   v16 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)a1 + 152LL))(*(_QWORD *)a1, *(unsigned int *)(a2 + 48));
   if ( v16 < 0 )
@@ -151,13 +148,13 @@ void (__fastcall *__fastcall PopulateHostShellExecuteRequest(
     winrt::throw_hresult(v16);
   }
   winrt::impl::as<IObjectWithSite,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
-    &v28,
+    &v27,
     *(__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))a1);
-  v22 = v6 | 8;
-  v17 = v28;
+  v21 = v6 | 8;
+  v17 = v27;
   if ( (*(_DWORD *)(a2 + 4) & 0x8000000) != 0 )
   {
-    v18 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)v28 + 24LL))(v28, *(_QWORD *)(a2 + 56));
+    v18 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)v27 + 24LL))(v27, *(_QWORD *)(a2 + 56));
     if ( v18 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -165,49 +162,47 @@ void (__fastcall *__fastcall PopulateHostShellExecuteRequest(
         2421LL,
         (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\execute.cpp",
         (const char *)(unsigned int)v18,
-        v22);
+        v21);
     }
   }
   else
   {
-    v19 = winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Mask((__int64 *)a1);
-    winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Mask(
-      a1,
-      v19 | 0x8000000u);
+    winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Mask((__int64 *)a1);
+    winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Mask(a1);
   }
-  v28 = 0LL;
-  v23[0] = v17;
+  v27 = 0LL;
+  v22[0] = v17;
   winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::SiteChain(
     a1,
-    v23);
-  v20 = *(const unsigned __int16 **)(a2 + 72);
-  if ( v20 )
+    v22);
+  v19 = *(const unsigned __int16 **)(a2 + 72);
+  if ( v19 )
   {
     do
     {
       ++v4;
     }
-    while ( v20[v4] );
-    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v27, v20, v4);
+    while ( v19[v4] );
+    winrt::param::hstring::create_string_reference((winrt::param::hstring *)v26, v19, v4);
     winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::Class(
       a1,
-      v27);
+      v26);
   }
   if ( (*(_DWORD *)(a2 + 4) & 0x200000) != 0 )
   {
-    v30 = 0LL;
-    if ( (unsigned int)GetMonitorRects(*(HMONITOR *)(a2 + 96), &v30, 0) )
+    v29 = 0LL;
+    if ( (unsigned int)GetMonitorRects(*(HMONITOR *)(a2 + 96), &v29, 0) )
     {
-      *(float *)&v29 = (float)v30.left;
-      *((float *)&v29 + 1) = (float)v30.top;
+      *(float *)&v28 = (float)v29.left;
+      *((float *)&v28 + 1) = (float)v29.top;
       winrt::impl::consume_Windows_Internal_System_IHostShellExecuteRequest<winrt::Windows::Internal::System::IHostShellExecuteRequest>::InvocationPoint(
         a1,
-        &v29);
+        &v28);
     }
   }
-  if ( v23[0] )
+  if ( v22[0] )
   {
-    winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)v23);
+    winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)v22);
   }
   return a1;
 }

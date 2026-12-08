@@ -13,39 +13,34 @@
 // Hidden C++ exception states: #wind=3
 __int64 __fastcall lambda_8b5f1623488306f7e465df1f94f78972_::operator()(__int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
   IUnknownVtbl *lpVtbl; // rbx
-  const char *v5; // r9
+  const char *v3; // r9
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
   ULONG (__cdecl **p_Release)(IUnknown *); // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
-  struct IUnknown v10; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v7; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v8; // [rsp+40h] [rbp+18h] BYREF
 
-  winrt::weak_ref<SharedDesktopBackgroundVisualHost>::get((__int64 *)(a1 + 16), &v10);
+  winrt::weak_ref<SharedDesktopBackgroundVisualHost>::get((__int64 *)(a1 + 16), &v8);
   try
   {
-    lpVtbl = v10.lpVtbl;
-    if ( v10.lpVtbl )
+    lpVtbl = v8.lpVtbl;
+    if ( v8.lpVtbl )
     {
       winrt::make<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs,bool const &,bool const &>(
-        &v9,
+        &v7,
         (_BYTE *)(a1 + 8),
-        (_BYTE *)(a1 + 9));
+        a1 + 9);
       p_Release = &lpVtbl->Release;
       winrt::Windows::Foundation::EventHandler<winrt::Windows::Internal::Shell::RemoteSystemStateChangedEventArgs>::operator()(
         (__int64 **)a1,
         (__int64 *)&p_Release,
-        &v9);
+        &v7);
       p_Release = 0LL;
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&p_Release);
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
     }
-    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-      &v10,
-      v2,
-      v3);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(&v8);
     result = 0LL;
   }
   catch ( ... )
@@ -54,7 +49,7 @@ __int64 __fastcall lambda_8b5f1623488306f7e465df1f94f78972_::operator()(__int64 
                            retaddr,
                            (void *)0x120,
                            (__int64)"pcshell\\twinui\\themecoordinator\\lib\\shareddesktopbackgroundvisualhost.cpp",
-                           v5);
+                           v3);
   }
   return result;
 }

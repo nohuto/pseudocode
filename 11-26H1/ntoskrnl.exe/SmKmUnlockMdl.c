@@ -16,7 +16,6 @@
 __int64 __fastcall SmKmUnlockMdl(PMDL MemoryDescriptorList, __int64 SpinLock, __int64 a3)
 {
   PVOID MappedSystemVa; // rsi
-  struct _MDL *Next; // r9
 
   if ( (MemoryDescriptorList->MdlFlags & 1) != 0 )
   {
@@ -37,11 +36,10 @@ __int64 __fastcall SmKmUnlockMdl(PMDL MemoryDescriptorList, __int64 SpinLock, __
       MmUnmapLockedPages(MappedSystemVa, MemoryDescriptorList);
     }
   }
-  Next = MemoryDescriptorList->Next;
   if ( MemoryDescriptorList->Next )
   {
-    SmFpFree(SpinLock, 4, a3, (__int64)Next);
+    SmFpFree(SpinLock, 4, a3, (__int64)MemoryDescriptorList->Next);
     MemoryDescriptorList->Next = 0LL;
   }
-  return MiUnlockStoreLockedPages((__int64)MemoryDescriptorList, SpinLock, a3, (__int64)Next);
+  return MiUnlockStoreLockedPages((__int64)MemoryDescriptorList, SpinLock);
 }

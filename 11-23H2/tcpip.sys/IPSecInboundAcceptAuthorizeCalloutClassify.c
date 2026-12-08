@@ -33,11 +33,11 @@ void __fastcall IPSecInboundAcceptAuthorizeCalloutClassify(
   __int64 v10; // rdi
   __int64 v11; // r12
   __int64 SecurityContext; // r14
-  unsigned int v13; // esi
+  int v13; // esi
   __int64 v14; // r9
   __int64 v15; // r13
   __int64 v16; // rax
-  __int64 v17; // r8
+  int v17; // r8d
   __int64 v18; // rdx
   __int64 v19; // rcx
   int v20; // r8d
@@ -89,7 +89,7 @@ void __fastcall IPSecInboundAcceptAuthorizeCalloutClassify(
     WfpAleRemoveSecurityRealmIdFromEndpoint(v10);
     v17 = v13;
 LABEL_19:
-    if ( !(unsigned int)IsAcceptPacketSecured(v17, a5, v17) && v10 )
+    if ( !(unsigned int)IsAcceptPacketSecured(v17, a5) && v10 )
     {
       a7[6] &= ~1u;
       *a7 = 4097;
@@ -165,7 +165,7 @@ LABEL_44:
     *a7 = 4098;
     goto LABEL_45;
   }
-  if ( (unsigned int)IsAcceptPacketSecured(v13, v14, v13) || !SecurityContext )
+  if ( (unsigned int)IsAcceptPacketSecured(v13, v14) || !SecurityContext )
   {
 LABEL_17:
     LODWORD(v11) = 1;

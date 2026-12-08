@@ -13,15 +13,13 @@
 __int64 __fastcall GetPointerInfoByPointerId(unsigned __int16 a1, const struct tagPOINTER_INFO **a2)
 {
   struct tagTHREADINFO *v4; // rax
-  __int64 v5; // r8
-  __int64 v6; // r9
-  struct _LIST_ENTRY *v7; // rcx
+  struct _LIST_ENTRY *v5; // rcx
   struct tagTHREADPOINTERDATA *ThreadPointerData; // rax
-  __int64 v9; // rcx
+  __int64 v7; // rcx
 
   *a2 = 0LL;
   v4 = PtiCurrent();
-  v7 = (struct _LIST_ENTRY *)((char *)v4 + 1208);
+  v5 = (struct _LIST_ENTRY *)((char *)v4 + 1208);
   ThreadPointerData = (struct tagTHREADPOINTERDATA *)*((_QWORD *)v4 + 154);
   if ( ThreadPointerData )
   {
@@ -32,13 +30,13 @@ __int64 __fastcall GetPointerInfoByPointerId(unsigned __int16 a1, const struct t
   }
   else
   {
-    ThreadPointerData = FindThreadPointerData(v7, a1, v5, v6);
+    ThreadPointerData = FindThreadPointerData(v5, a1);
   }
   if ( ThreadPointerData
     && (*((_DWORD *)ThreadPointerData + 12) & 8) == 0
-    && (v9 = *((_QWORD *)ThreadPointerData + 3)) != 0 )
+    && (v7 = *((_QWORD *)ThreadPointerData + 3)) != 0 )
   {
-    return GetPointerInfoByPointerMsgId(v9, a2, v5);
+    return GetPointerInfoByPointerMsgId(v7, a2);
   }
   else
   {

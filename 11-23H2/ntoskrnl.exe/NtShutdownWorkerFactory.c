@@ -19,18 +19,15 @@ NTSTATUS NtShutdownWorkerFactory(HANDLE WorkerFactoryHandle, volatile LONG *Pend
   KPROCESSOR_MODE PreviousMode; // r9
   int v4; // esi
   _EX_RUNDOWN_REF *v5; // rbx
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
   unsigned __int8 OldIrql; // bl
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v14; // eax
-  bool v15; // zf
+  int v11; // eax
+  bool v12; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
   PVOID Object; // [rsp+70h] [rbp+18h] BYREF
-  _EX_RUNDOWN_REF *v18; // [rsp+78h] [rbp+20h]
+  _EX_RUNDOWN_REF *v15; // [rsp+78h] [rbp+20h]
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   PreviousMode = KeGetCurrentThread()->PreviousMode;
@@ -53,11 +50,11 @@ NTSTATUS NtShutdownWorkerFactory(HANDLE WorkerFactoryHandle, volatile LONG *Pend
     ExpShutdownWorkerFactory((char *)Object);
     ExWaitForRundownProtectionRelease(v5 + 13);
     v5 += 49;
-    v18 = v5;
+    v15 = v5;
     _InterlockedExchangeAdd(PendingWorkerCount, v5->Count);
     KeAcquireInStackQueuedSpinLock(*((PKSPIN_LOCK *)Object + 2), &LockHandle);
     LODWORD(v5->Count) = 0;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v6, v7, v8);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -69,10 +66,10 @@ NTSTATUS NtShutdownWorkerFactory(HANDLE WorkerFactoryHandle, volatile LONG *Pend
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v14 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v15 = (v14 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v14;
-        if ( v15 )
+        v11 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v12 = (v11 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v11;
+        if ( v12 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

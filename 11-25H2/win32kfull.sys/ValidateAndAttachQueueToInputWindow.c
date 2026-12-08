@@ -10,7 +10,7 @@
  *     HMValidateHandleNoSecure
  */
 
-__int64 __fastcall ValidateAndAttachQueueToInputWindow(__int64 a1, struct IInputQueue *a2)
+__int64 __fastcall ValidateAndAttachQueueToInputWindow(HWND a1, struct IInputQueue *a2)
 {
   int v3; // edi
   bool v4; // bl
@@ -32,8 +32,8 @@ __int64 __fastcall ValidateAndAttachQueueToInputWindow(__int64 a1, struct IInput
   __int64 v21; // rax
   __int64 v22; // rax
 
-  v3 = a1;
-  v4 = IS_USERCRIT_OWNED_EXCLUSIVE(a1, (__int64)a2);
+  v3 = (int)a1;
+  v4 = IS_USERCRIT_OWNED_EXCLUSIVE();
   if ( !v4 )
   {
     EnterCrit(1LL, 0LL);

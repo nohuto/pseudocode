@@ -21,7 +21,7 @@ void __fastcall NdisTraceLoggingQosConfigOffloads(
   int v9; // [rsp+80h] [rbp+18h] BYREF
   int v10; // [rsp+88h] [rbp+20h] BYREF
 
-  if ( (unsigned int)dword_1401226F8 > 5 && tlgKeywordOn((__int64)&dword_1401226F8, 0x200000000000LL, a2, a1) )
+  if ( (unsigned int)dword_1401226F8 > 5 && tlgKeywordOn((__int64)&dword_1401226F8, 0x200000000000LL) )
   {
     v5 = *(_DWORD **)(v3 + 72);
     v9 = v5[4];

@@ -29,7 +29,7 @@ __int64 NtUserWaitMessage()
   }
   else
   {
-    v3 = ClientWaitMessageExMPH(15615LL, 0LL);
+    v3 = ClientWaitMessageExMPH(15615, 0);
   }
   v6 = v3;
   UserSessionSwitchLeaveCrit(v5, v4);

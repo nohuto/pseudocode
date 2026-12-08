@@ -115,7 +115,7 @@ LABEL_21:
         *(_QWORD *)(v23 + 8 * v26) = v32;
         *(_QWORD *)(v32 + 16) = v28;
         __writemsr(v31, 0LL);
-        result = (__int64 (__fastcall **)())Amd64FreeCounter(v26, 0LL);
+        result = (__int64 (__fastcall **)())Amd64FreeCounter(v26);
         v24 = Amd64NumberDataFabricCounters;
         v26 = (unsigned int)(v26 + 1);
         v25 = Amd64NumberCoreCounters;

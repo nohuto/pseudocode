@@ -23,187 +23,185 @@ void __fastcall xxxImmActivateAndUnloadThreadsLayout(
         unsigned int a5)
 {
   struct tagTHREADINFO **v7; // r13
-  __int64 v8; // rdx
-  struct tagKL *v9; // r8
-  int v10; // edi
-  int v11; // ebx
-  int v12; // r14d
-  ULONG_PTR *v13; // r13
-  char v14; // bl
-  PRKPROCESS *v15; // rcx
-  __int64 v16; // rax
-  __int64 v17; // rbx
+  struct tagKL *v8; // rdx
+  int v9; // edi
+  int v10; // ebx
+  int v11; // r14d
+  ULONG_PTR *v12; // r13
+  char v13; // bl
+  PRKPROCESS *v14; // rcx
+  __int64 v15; // rax
+  __int64 v16; // rbx
+  int v17; // edi
   int v18; // edi
-  int v19; // edi
-  _QWORD *v20; // r12
-  __int64 v21; // rbx
-  _DWORD *v22; // rbx
-  ULONG_PTR v23; // r14
-  _QWORD *v24; // rdi
-  int v25; // r14d
-  __int64 v26; // r13
-  _QWORD *v27; // rbx
-  ULONG_PTR v28; // r12
-  int v29; // [rsp+34h] [rbp-2C4h]
-  int v30; // [rsp+38h] [rbp-2C0h]
-  _QWORD *v32; // [rsp+40h] [rbp-2B8h]
-  __int64 v34; // [rsp+58h] [rbp-2A0h]
-  struct tagTHREADINFO *v36; // [rsp+68h] [rbp-290h]
-  _QWORD v37[4]; // [rsp+80h] [rbp-278h] BYREF
-  _QWORD v38[66]; // [rsp+A0h] [rbp-258h] BYREF
+  _QWORD *v19; // r12
+  __int64 v20; // rbx
+  _DWORD *v21; // rbx
+  ULONG_PTR v22; // r14
+  _QWORD *v23; // rdi
+  int v24; // r14d
+  __int64 v25; // r13
+  _QWORD *v26; // rbx
+  ULONG_PTR v27; // r12
+  int v28; // [rsp+34h] [rbp-2C4h]
+  int v29; // [rsp+38h] [rbp-2C0h]
+  _QWORD *v31; // [rsp+40h] [rbp-2B8h]
+  __int64 v33; // [rsp+58h] [rbp-2A0h]
+  struct tagTHREADINFO *v35; // [rsp+68h] [rbp-290h]
+  _QWORD v36[4]; // [rsp+80h] [rbp-278h] BYREF
+  _QWORD v37[66]; // [rsp+A0h] [rbp-258h] BYREF
 
   v7 = a1;
-  tagTLBLOCK::tagTLBLOCK((tagTLBLOCK *)v38);
-  v36 = PtiCurrent();
-  v38[0] = a3;
+  tagTLBLOCK::tagTLBLOCK((tagTLBLOCK *)v37);
+  v35 = PtiCurrent();
+  v37[0] = a3;
+  v9 = 0;
   v10 = 0;
-  v11 = 0;
-  v29 = 0;
-  while ( v10 < a2 )
+  v28 = 0;
+  while ( v9 < a2 )
   {
-    v12 = 0;
-    v13 = (ULONG_PTR *)&v7[v10];
-    if ( (_InterlockedCompareExchange((volatile signed __int32 *)(*v13 + 520), 0, 0) & 1) != 0 )
+    v11 = 0;
+    v12 = (ULONG_PTR *)&v7[v9];
+    if ( (_InterlockedCompareExchange((volatile signed __int32 *)(*v12 + 520), 0, 0) & 1) != 0 )
     {
-      v12 = -65536;
+      v11 = -65536;
     }
     else
     {
-      LODWORD(v8) = (_DWORD)a4;
-      if ( *(struct tagKL **)(*v13 + 472) != a4 )
+      v8 = a4;
+      if ( *(struct tagKL **)(*v12 + 472) != a4 )
       {
-        if ( *(_QWORD *)(*v13 + 816) )
+        if ( *(_QWORD *)(*v12 + 816) )
         {
-          v12 = 1;
+          v11 = 1;
         }
         else
         {
-          v14 = 0;
-          v37[0] = *v13 + 472;
-          v37[1] = a4;
-          HMAssignmentLock((__int64)v37, 0LL);
-          if ( *(_QWORD *)(*v13 + 512) != *((_QWORD *)v36 + 64) )
+          v13 = 0;
+          v36[0] = *v12 + 472;
+          v36[1] = a4;
+          HMAssignmentLock((__int64)v36, 0LL);
+          if ( *(_QWORD *)(*v12 + 512) != *((_QWORD *)v35 + 64) )
           {
-            v15 = *(PRKPROCESS **)(*v13 + 456);
-            if ( v15 != *((PRKPROCESS **)v36 + 57) )
+            v14 = *(PRKPROCESS **)(*v12 + 456);
+            if ( v14 != *((PRKPROCESS **)v35 + 57) )
             {
-              KeAttachProcess(*v15);
-              v14 = 1;
+              KeAttachProcess(*v14);
+              v13 = 1;
             }
           }
-          v9 = a4;
-          *(_WORD *)(*(_QWORD *)(*v13 + 512) + 152LL) = *((_WORD *)a4 + 36);
-          v8 = *((_QWORD *)a4 + 5);
-          *(_QWORD *)(*(_QWORD *)(*v13 + 512) + 144LL) = v8;
-          if ( v14 )
+          *(_WORD *)(*(_QWORD *)(*v12 + 512) + 152LL) = *((_WORD *)a4 + 36);
+          v8 = (struct tagKL *)*((_QWORD *)a4 + 5);
+          *(_QWORD *)(*(_QWORD *)(*v12 + 512) + 144LL) = v8;
+          if ( v13 )
           {
             KeDetachProcess();
           }
-          v11 = v29;
+          v10 = v28;
         }
       }
     }
-    if ( *(_QWORD *)(*v13 + 816) )
+    if ( *(_QWORD *)(*v12 + 816) )
     {
-      v16 = *(_QWORD *)(*v13 + 472);
-      if ( v16 )
+      v15 = *(_QWORD *)(*v12 + 472);
+      if ( v15 )
       {
         if ( (a5 != 1
-           || (*(_WORD *)(v16 + 42) & 0xF000) == 0xE000
-           || (**(_DWORD **)(W32GetUserSessionState(57344, v8, v9) + 21040) & 4) != 0)
-          && v12 != -65536 )
+           || (*(_WORD *)(v15 + 42) & 0xF000) == 0xE000
+           || (**(_DWORD **)(W32GetUserSessionState(57344LL, v8) + 21040) & 4) != 0)
+          && v11 != -65536 )
         {
-          v12 |= 2u;
+          v11 |= 2u;
         }
       }
     }
-    if ( ((v12 + 0x10000) & 0xFFFEFFFF) != 0 )
+    if ( ((v11 + 0x10000) & 0xFFFEFFFF) != 0 )
     {
-      v17 = 4LL * v11;
-      Win32RawLockedW32Thread::ManualLock(&v38[v17 + 1], *v13);
-      LODWORD(v38[v17 + 4]) = v12;
-      v11 = v29 + 1;
-      v29 = v11;
-      if ( v11 == 16 )
+      v16 = 4LL * v10;
+      Win32RawLockedW32Thread::ManualLock(&v37[v16 + 1], *v12);
+      LODWORD(v37[v16 + 4]) = v11;
+      v10 = v28 + 1;
+      v28 = v10;
+      if ( v10 == 16 )
       {
-        v18 = v10 + 1;
-        if ( v18 < a2 )
+        v17 = v9 + 1;
+        if ( v17 < a2 )
         {
-          xxxImmActivateAndUnloadThreadsLayout(&a1[v18], a2 - v18, (struct tagTLBLOCK *)v38, a4, a5);
+          xxxImmActivateAndUnloadThreadsLayout(&a1[v17], a2 - v17, (struct tagTLBLOCK *)v37, a4, a5);
           goto LABEL_46;
         }
         break;
       }
     }
-    ++v10;
+    ++v9;
     v7 = a1;
   }
-  v30 = v11 - 1;
-  v19 = v11 - 1;
-  v20 = v38;
-  v34 = v11 - 1;
-  v21 = v34;
+  v29 = v10 - 1;
+  v18 = v10 - 1;
+  v19 = v37;
+  v33 = v10 - 1;
+  v20 = v33;
   do
   {
-    if ( v19 >= 0 )
+    if ( v18 >= 0 )
     {
-      v22 = &v20[4 * v21 + 4];
-      v23 = (ULONG_PTR)&v20[4 * v19 + 1];
+      v21 = &v19[4 * v20 + 4];
+      v22 = (ULONG_PTR)&v19[4 * v18 + 1];
       do
       {
-        if ( (*v22 & 1) != 0
-          && (_InterlockedCompareExchange((volatile signed __int32 *)(*((_QWORD *)v22 - 2) + 520LL), 0, 0) & 1) == 0 )
+        if ( (*v21 & 1) != 0
+          && (_InterlockedCompareExchange((volatile signed __int32 *)(*((_QWORD *)v21 - 2) + 520LL), 0, 0) & 1) == 0 )
         {
-          xxxImmActivateLayout(*((struct tagTHREADINFO **)v22 - 2), (void ***)a4);
+          xxxImmActivateLayout(*((struct tagTHREADINFO **)v21 - 2), (void ***)a4);
         }
-        if ( (*v22 & 3) == 1 )
+        if ( (*v21 & 3) == 1 )
         {
-          Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(v23, 0LL);
+          Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(v22, 0LL);
         }
-        v23 -= 32LL;
-        v22 -= 8;
-        --v19;
+        v22 -= 32LL;
+        v21 -= 8;
+        --v18;
       }
-      while ( v19 >= 0 );
+      while ( v18 >= 0 );
     }
-    v19 = 15;
-    v21 = 15LL;
-    v20 = (_QWORD *)*v20;
+    v18 = 15;
+    v20 = 15LL;
+    v19 = (_QWORD *)*v19;
   }
-  while ( v20 );
-  v24 = v38;
-  v32 = v38;
-  v25 = v30;
-  v26 = v34;
+  while ( v19 );
+  v23 = v37;
+  v31 = v37;
+  v24 = v29;
+  v25 = v33;
   do
   {
-    if ( v25 >= 0 )
+    if ( v24 >= 0 )
     {
-      v27 = &v24[4 * v26 + 2];
-      v28 = (ULONG_PTR)&v24[4 * v25 + 1];
+      v26 = &v23[4 * v25 + 2];
+      v27 = (ULONG_PTR)&v23[4 * v24 + 1];
       do
       {
-        if ( (v27[2] & 2) != 0 )
+        if ( (v26[2] & 2) != 0 )
         {
-          if ( (_InterlockedCompareExchange((volatile signed __int32 *)(*v27 + 520LL), 0, 0) & 1) == 0 )
+          if ( (_InterlockedCompareExchange((volatile signed __int32 *)(*v26 + 520LL), 0, 0) & 1) == 0 )
           {
-            xxxImmUnloadLayout((struct tagTHREADINFO *)*v27, a5, (__int64)v9);
+            xxxImmUnloadLayout((struct tagTHREADINFO *)*v26, a5);
           }
-          Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(v28, 0LL);
+          Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(v27, 0LL);
         }
-        v28 -= 32LL;
-        v27 -= 4;
-        --v25;
+        v27 -= 32LL;
+        v26 -= 4;
+        --v24;
       }
-      while ( v25 >= 0 );
-      v24 = v32;
+      while ( v24 >= 0 );
+      v23 = v31;
     }
-    v25 = 15;
-    v26 = 15LL;
-    v24 = (_QWORD *)*v24;
-    v32 = v24;
+    v24 = 15;
+    v25 = 15LL;
+    v23 = (_QWORD *)*v23;
+    v31 = v23;
   }
-  while ( v24 );
+  while ( v23 );
 LABEL_46:
-  tagTLBLOCK::~tagTLBLOCK((tagTLBLOCK *)v38);
+  tagTLBLOCK::~tagTLBLOCK((tagTLBLOCK *)v37);
 }

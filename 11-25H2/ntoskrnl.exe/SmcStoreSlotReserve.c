@@ -57,7 +57,7 @@ LABEL_8:
   CurrentThread = KeGetCurrentThread();
   v10 = a1 + 168;
   --CurrentThread->KernelApcDisable;
-  v11 = KeAbPreAcquire(a1 + 160, 0LL, 0LL);
+  v11 = KeAbPreAcquire(a1 + 160, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 160), 0LL) )
   {
@@ -81,7 +81,7 @@ LABEL_8:
         {
           if ( v10 )
           {
-            SmcStoreSlotAbort(a1, v10, 1LL);
+            SmcStoreSlotAbort(a1, v10, 1);
             return v5;
           }
         }

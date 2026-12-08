@@ -67,7 +67,7 @@ __int64 Fl6tStart()
       --v3;
     }
     while ( v3 );
-    result = FlEtRegisterCallouts(v4 * 8, 0LL);
+    result = FlEtRegisterCallouts();
     if ( (int)result >= 0 )
     {
 LABEL_6:

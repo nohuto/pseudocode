@@ -66,7 +66,7 @@ void __fastcall _lambda_9b6382a66843db6d9696c54c4d76b3e2_::operator()(__int64 a1
       *(const ITEMIDLIST **)a1,
       v6);
     v8 = FileExplorerLogging::Provider(v7);
-    if ( *(_DWORD *)v8 > 5u && tlgKeywordOn((__int64)v8, 0x400000000000LL, v8) )
+    if ( *(_DWORD *)v8 > 5u && tlgKeywordOn((__int64)v8, 0x400000000000LL) )
     {
       v19 = *(_QWORD *)(a1 + 32);
       v11 = *(_DWORD *)(a1 + 40);

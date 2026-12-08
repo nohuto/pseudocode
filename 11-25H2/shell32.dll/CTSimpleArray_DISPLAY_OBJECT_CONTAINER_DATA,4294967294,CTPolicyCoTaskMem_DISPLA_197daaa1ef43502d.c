@@ -24,8 +24,7 @@ __int64 __fastcall CTSimpleArray<DISPLAY_OBJECT_CONTAINER_DATA,4294967294,CTPoli
     v4 = CTSimpleArray<DISPLAY_OBJECT_CONTAINER_DATA,4294967294,CTPolicyCoTaskMem<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardCompareHelper<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardMergeHelper<DISPLAY_OBJECT_CONTAINER_DATA>>::_EnsureCapacity(
            (void *)qword_180760B10,
            qword_180760B10 + 1,
-           a3,
-           0LL);
+           a3);
     if ( v4 < 0 )
     {
       return (unsigned int)v4;

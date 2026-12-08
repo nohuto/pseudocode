@@ -36,7 +36,7 @@ __int64 __fastcall xxxSendGDIScaledDpiChangedMsgs(struct tagWND *a1, struct tagB
         && (*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0x4000000F) == 0x40000000
         && IsTopLevelWindow((__int64)a1) )
       {
-        if ( a2 || (a2 = BuildHwndList(v8, (const struct tagWND *)1, 0LL, 1), v4 = 1, a2) )
+        if ( a2 || (a2 = BuildHwndList(v8, 1, 0LL, 1), v4 = 1, a2) )
         {
           v3 = xxxSendGDIScaledDpiChangedMessage(*(HWND *)a1);
           for ( i = (HWND *)((char *)a2 + 40); (unsigned __int64)i < *((_QWORD *)a2 + 1); ++i )

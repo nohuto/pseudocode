@@ -31,7 +31,7 @@ __int64 *__fastcall tson::input_archive::operator()<tson::nvp<bool &>>(__int64 *
     goto LABEL_6;
   }
   LOBYTE(v5) = 10;
-  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v5, 2147944029LL);
+  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v5);
   v6 = *a1;
   v7 = *(char **)(*a1 + 8);
   if ( (unsigned __int64)v7 < *(_QWORD *)(*a1 + 16) )

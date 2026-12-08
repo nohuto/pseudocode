@@ -116,49 +116,48 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
   __int64 v18; // rdx
   __int64 v19; // rcx
   __int64 v20; // rdx
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  KIRQL v23; // bl
-  __int64 v24; // rdx
-  void *v25; // rcx
-  __int64 v26; // rcx
-  __int64 v27; // rdx
+  __int64 v21; // r8
+  KIRQL v22; // bl
+  __int64 v23; // rdx
+  void *v24; // rcx
+  __int64 v25; // rcx
+  __int64 v26; // rdx
   int inited; // eax
-  __int64 v29; // r8
-  int v30; // eax
-  __int64 v31; // r8
-  signed int v32; // ebx
-  ULONG v33; // ebx
+  __int64 v28; // r8
+  int v29; // eax
+  __int64 v30; // r8
+  int v31; // ebx
+  ULONG v32; // ebx
   int SystemDlls; // eax
-  int v35; // r15d
-  __int64 v36; // r8
-  __int64 v37; // [rsp+48h] [rbp-C0h] BYREF
+  int v34; // r15d
+  __int64 v35; // r8
+  __int64 v36; // [rsp+48h] [rbp-C0h] BYREF
   HANDLE KeyHandle; // [rsp+50h] [rbp-B8h] BYREF
   ULONG ResultLength[2]; // [rsp+58h] [rbp-B0h] BYREF
   _NT_PRODUCT_TYPE NtProductType[2]; // [rsp+60h] [rbp-A8h] BYREF
   PVOID Object[2]; // [rsp+68h] [rbp-A0h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+78h] [rbp-90h] BYREF
   UNICODE_STRING DestinationString; // [rsp+A8h] [rbp-60h] BYREF
-  STRING v44; // [rsp+B8h] [rbp-50h] BYREF
-  __int64 v45; // [rsp+C8h] [rbp-40h]
+  STRING v43; // [rsp+B8h] [rbp-50h] BYREF
+  __int64 v44; // [rsp+C8h] [rbp-40h]
   struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+D0h] [rbp-38h] BYREF
-  __int128 v47; // [rsp+E0h] [rbp-28h] BYREF
-  __int128 v48; // [rsp+F0h] [rbp-18h]
-  __int64 v49; // [rsp+100h] [rbp-8h]
+  __int128 v46; // [rsp+E0h] [rbp-28h] BYREF
+  __int128 v47; // [rsp+F0h] [rbp-18h]
+  __int64 v48; // [rsp+100h] [rbp-8h]
 
-  *(_QWORD *)&v44.Length = 0x1000000LL;
-  v45 = 0LL;
+  *(_QWORD *)&v43.Length = 0x1000000LL;
+  v44 = 0LL;
   *(&ObjectAttributes.Length + 1) = 0;
   *(&ObjectAttributes.Attributes + 1) = 0;
-  v44.Buffer = (char *)IoInitSystem_deviceNameBuffer;
+  v43.Buffer = (char *)IoInitSystem_deviceNameBuffer;
   v2 = Context[30];
   DestinationString = 0LL;
   KeyHandle = 0LL;
   IoStatusBlock = 0LL;
   v3 = *(_DWORD *)(v2 + 132) & 0x80000;
-  LOBYTE(v37) = 0;
+  LOBYTE(v36) = 0;
+  v46 = 0LL;
   v47 = 0LL;
-  v48 = 0LL;
   ExInitializeResourceLite2(&IopDriverLoadResource, -1);
   ExInitializeResourceLite2(&IopDatabaseResource, -1);
   ExInitializeResourceLite2(&IopSecurityResource, -1);
@@ -209,41 +208,41 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
   {
     IopIrpCompletionTimeoutInSeconds = 300;
   }
-  IopQueryProcessorInitValues((__int64)&v47);
+  IopQueryProcessorInitValues((__int64)&v46);
   ExInitializeSystemLookasideList(
     (__int64)&IopCompletionLookasideList,
     512,
     56,
     544236361,
-    SWORD3(v47),
+    SWORD3(v46),
     (__int64)&ExSystemLookasideListHead);
   ExInitializeSystemLookasideList(
     (__int64)&IopLargeIrpLookasideList,
     512,
-    SDWORD1(v48),
+    SDWORD1(v47),
     1819308617,
-    SWORD2(v47),
+    SWORD2(v46),
     (__int64)&ExSystemLookasideListHead);
   ExInitializeSystemLookasideList(
     (__int64)&IopMediumIrpLookasideList,
     512,
-    v48,
+    v47,
     1836085833,
-    SWORD1(v47),
+    SWORD1(v46),
     (__int64)&ExSystemLookasideListHead);
   ExInitializeSystemLookasideList(
     (__int64)&IopSmallIrpLookasideList,
     512,
-    SHIDWORD(v47),
+    SHIDWORD(v46),
     1936749129,
-    v47,
+    v46,
     (__int64)&ExSystemLookasideListHead);
   ExInitializeSystemLookasideList(
     (__int64)&IopMdlLookasideList,
     512,
-    SDWORD2(v48),
+    SDWORD2(v47),
     543974477,
-    SWORD4(v47),
+    SWORD4(v46),
     (__int64)&ExSystemLookasideListHead);
   ExInitializeNPagedLookasideListInternal((__int64)&IopSafeCompletionLookasideList, 0LL, 0LL, 512, 32, 1934978889, 0, 0);
   FsRtlInitExtraCreateParameterLookasideList(&IopSymlinkInfoLookasideList, 0, 0x11EuLL, 'iSoI');
@@ -255,7 +254,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
     v6 = 0LL;
     do
     {
-      IoInitializeProcessor(KiProcessorBlock[v6], &v47);
+      IoInitializeProcessor(KiProcessorBlock[v6], &v46);
       v6 = ResultLength[0] + 1;
       ResultLength[0] = v6;
     }
@@ -408,7 +407,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
   }
   if ( v3 )
   {
-    WheaSelLogCheckPoint(8u, 1u);
+    WheaSelLogCheckPoint(8u, 1LL);
   }
   KseInitialize((__int64)Context, 0);
   PoInitDriverServices();
@@ -429,7 +428,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
   }
   if ( v3 )
   {
-    WheaSelLogCheckPoint(8u, 2u);
+    WheaSelLogCheckPoint(8u, 2LL);
   }
   IsStateSeparationDevModeEnabled = CmIsStateSeparationDevModeEnabled();
   LOBYTE(v15) = RtlIsStateSeparationEnabled();
@@ -482,10 +481,10 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
         SeAuditBootConfiguration(*(_QWORD *)(Context[30] + 2880LL));
         BootApplicationPersistentDataProcess(1);
         KdInitialize(2LL, 0LL, (__int64)&KdDebuggerNotPresent + 4);
-        KeInitSystem(2LL, v21);
+        KeInitSystem(2);
         if ( !IopErrorLogDisabledThisBoot )
         {
-          v23 = KeAcquireSpinLockRaiseToDpc(&IopErrorLogLock);
+          v22 = KeAcquireSpinLockRaiseToDpc(&IopErrorLogLock);
           if ( (__int64 *)IopErrorLogListHead == &IopErrorLogListHead )
           {
             IopErrorLogSessionPending = 0;
@@ -497,15 +496,15 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
             IopErrorLogWorkItem.List.Flink = 0LL;
             ExQueueWorkItem(&IopErrorLogWorkItem, DelayedWorkQueue);
           }
-          KeReleaseSpinLock(&IopErrorLogLock, v23);
+          KeReleaseSpinLock(&IopErrorLogLock, v22);
         }
         if ( v3 )
         {
-          WheaSelLogCheckPoint(8u, 3u);
+          WheaSelLogCheckPoint(8u, 3LL);
         }
         if ( (Microsoft_Windows_Kernel_IOEnableBits & 0x10) != 0 )
         {
-          McTemplateK0q_EtwWriteTransfer(IoMgrProvider_Context, (const EVENT_DESCRIPTOR *)WheaInitializeStart, v22, 0);
+          McTemplateK0q_EtwWriteTransfer(IoMgrProvider_Context, (const EVENT_DESCRIPTOR *)WheaInitializeStart, v21, 0);
         }
         WheaInitialize((__int64)Context, 0);
         if ( (Microsoft_Windows_Kernel_IOEnableBits & 0x10) != 0 )
@@ -514,7 +513,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
         }
         if ( v3 )
         {
-          WheaSelLogCheckPoint(8u, 4u);
+          WheaSelLogCheckPoint(8u, 4LL);
         }
         result = IopStoreArcInformation((__int64)Context);
         if ( result >= 0 )
@@ -540,7 +539,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
           LOWORD(IoStatusBlockRangeTableLock.Event.Header.Lock) = 1;
           IoStatusBlockRangeTableLock.Event.Header.Size = 6;
           IoStatusBlockRangeTableLock.Event.Header.SignalState = 0;
-          KitpInitAitSampleRate((__int64)Context, v24);
+          KitpInitAitSampleRate((__int64)Context, v23);
           if ( EtwRegister(&MS_Windows_AIT_Provider, 0LL, 0LL, &KitEtwHandle) < 0 )
           {
             KitEtwHandle = 0LL;
@@ -551,7 +550,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
           {
             if ( v3 )
             {
-              WheaSelLogCheckPoint(8u, 5u);
+              WheaSelLogCheckPoint(8u, 5LL);
             }
             KeOptimizeSpecCtrlSettings(0);
             PsInitializeSyscallProviders();
@@ -560,7 +559,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
             BapdRecordFirmwareBootStats((__int64)Context);
             if ( v3 )
             {
-              WheaSelLogCheckPoint(8u, 6u);
+              WheaSelLogCheckPoint(8u, 6LL);
             }
             if ( PnpEtwHandle )
             {
@@ -583,11 +582,11 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
             PassiveInterruptList = (__int64)&PassiveInterruptList;
             PassiveInterruptListLock = 0LL;
             KeInitializeQueue(&PassiveInterruptRealtimeWorkQueue, (unsigned __int8)PassiveInterruptRealtimeWorkerCount);
-            result = IopCreatePassiveInterruptRealtimeThreads(v25);
+            result = IopCreatePassiveInterruptRealtimeThreads(v24);
             if ( result >= 0 )
             {
-              SecureDump_PrepareForInit(v26, &v37);
-              if ( ForceDumpDisabled || (_BYTE)v37 || !AllowCrashDump )
+              SecureDump_PrepareForInit(v25, &v36);
+              if ( ForceDumpDisabled || (_BYTE)v36 || !AllowCrashDump )
               {
                 CapsuleDumpAllowed = 0;
               }
@@ -597,7 +596,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
               }
               if ( v3 )
               {
-                WheaSelLogCheckPoint(8u, 0x106u);
+                WheaSelLogCheckPoint(8u, 262LL);
               }
               if ( ExLeapSecondDataLastParseResult )
               {
@@ -608,13 +607,13 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
                 *(unsigned __int8 *)ExLeapSecondData,
                 *((_DWORD *)ExLeapSecondData + 1),
                 0);
-              *(_QWORD *)&v47 = 65542LL;
+              *(_QWORD *)&v46 = 65542LL;
               Object[1] = &IopIoRateHostTable;
-              v48 = 0x200uLL;
-              *((_QWORD *)&v47 + 1) = Object;
+              v47 = 0x200uLL;
+              *((_QWORD *)&v46 + 1) = Object;
               LODWORD(Object[0]) = 1;
-              v49 = 0LL;
-              if ( (int)ExRegisterHost(&IopIoRateExtensionHost, v27, (__int64)&v47) < 0 )
+              v48 = 0LL;
+              if ( (int)ExRegisterHost(&IopIoRateExtensionHost, v26, (__int64)&v46) < 0 )
               {
                 IopIoRateExtensionHost = 0LL;
               }
@@ -627,7 +626,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
               }
               if ( v3 )
               {
-                WheaSelLogCheckPoint(8u, 0x206u);
+                WheaSelLogCheckPoint(8u, 518LL);
               }
               if ( (*(_DWORD *)(Context[30] + 132LL) & 0x100000) != 0 )
               {
@@ -643,7 +642,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
                   McTemplateK0q_EtwWriteTransfer(
                     IoMgrProvider_Context,
                     (const EVENT_DESCRIPTOR *)CrashDumpInitializeStop,
-                    v29,
+                    v28,
                     inited);
                 }
               }
@@ -659,7 +658,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
               }
               if ( v3 )
               {
-                WheaSelLogCheckPoint(8u, 0x306u);
+                WheaSelLogCheckPoint(8u, 774LL);
               }
               if ( (Microsoft_Windows_Kernel_IOEnableBits & 8) != 0 )
               {
@@ -681,7 +680,7 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
               }
               if ( v3 )
               {
-                WheaSelLogCheckPoint(8u, 7u);
+                WheaSelLogCheckPoint(8u, 7LL);
               }
               SmInitSystem(1);
               EtwInitialize(2u, (__int64)Context);
@@ -702,22 +701,22 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
               {
                 McTemplateK0_EtwWriteTransfer(IoMgrProvider_Context, (const EVENT_DESCRIPTOR *)CrashDumpInitializeStart);
               }
-              WheaSelLogCheckPoint(0x53u, 0);
-              v30 = IopInitCrashDumpDuringSysInit(Context, 0);
-              v32 = v30;
+              WheaSelLogCheckPoint(0x53u, 0LL);
+              v29 = IopInitCrashDumpDuringSysInit(Context, 0);
+              v31 = v29;
               if ( (Microsoft_Windows_Kernel_IOEnableBits & 0x10) != 0 )
               {
                 McTemplateK0q_EtwWriteTransfer(
                   IoMgrProvider_Context,
                   (const EVENT_DESCRIPTOR *)CrashDumpInitializeStop,
-                  v31,
-                  v30);
+                  v30,
+                  v29);
               }
               if ( v3 )
               {
-                WheaSelLogCheckPoint(0x50u, v32);
+                WheaSelLogCheckPoint(0x50u, (unsigned int)v31);
               }
-              if ( v32 < 0 )
+              if ( v31 < 0 )
               {
                 if ( !AllowCrashDump )
                 {
@@ -732,16 +731,16 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
               {
                 PpLastGoodDoBootProcessing();
               }
-              v33 = NtGlobalFlag;
+              v32 = NtGlobalFlag;
               NtGlobalFlag |= 0x40000u;
               SystemDlls = PsLocateSystemDlls();
-              NtGlobalFlag = v33;
-              v35 = SystemDlls;
+              NtGlobalFlag = v32;
+              v34 = SystemDlls;
               if ( SystemDlls >= 0 )
               {
                 MmInitializeImageViewExtension(1);
                 PfSnBeginBootPhase(0);
-                if ( !IopReassignSystemRoot((__int64)Context, &v44) )
+                if ( !IopReassignSystemRoot((__int64)Context, &v43) )
                 {
                   HeadlessKernelAddLogEntry(0xCu, 0LL);
                   LODWORD(IopInitFailCode) = 9;
@@ -775,14 +774,14 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
                 }
                 if ( v3 )
                 {
-                  WheaSelLogCheckPoint(8u, 8u);
+                  WheaSelLogCheckPoint(8u, 8LL);
                 }
                 if ( (Microsoft_Windows_Kernel_IOEnableBits & 0x10) != 0 )
                 {
                   McTemplateK0q_EtwWriteTransfer(
                     IoMgrProvider_Context,
                     (const EVENT_DESCRIPTOR *)WheaInitializeStart,
-                    v36,
+                    v35,
                     1);
                 }
                 WheaInitialize((__int64)Context, 1u);
@@ -792,14 +791,14 @@ int __fastcall IoInitSystemPreDrivers(_QWORD *Context)
                 }
                 if ( v3 )
                 {
-                  WheaSelLogCheckPoint(8u, 9u);
+                  WheaSelLogCheckPoint(8u, 9LL);
                 }
                 return 0;
               }
               else
               {
                 HeadlessKernelAddLogEntry(0xAu, 0LL);
-                result = v35;
+                result = v34;
                 LODWORD(IopInitFailCode) = 7;
               }
             }

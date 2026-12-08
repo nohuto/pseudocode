@@ -20,7 +20,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::implementa
   bool v4; // zf
   signed __int64 v5; // rax
 
-  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 88, 0LL, a1 + 88);
+  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 88, 0LL);
   while ( v1 >= 0 )
   {
     v3 = v1 + 1;

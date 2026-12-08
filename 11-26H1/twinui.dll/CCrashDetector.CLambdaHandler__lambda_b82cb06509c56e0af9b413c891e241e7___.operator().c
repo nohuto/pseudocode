@@ -12,28 +12,26 @@
 void __fastcall CCrashDetector::CLambdaHandler__lambda_b82cb06509c56e0af9b413c891e241e7___::operator()(__int64 a1)
 {
   __int64 v1; // r8
-  __int64 v2; // r8
-  __int64 v3; // rcx
-  int v4; // ebx
-  int v5[2]; // [rsp+20h] [rbp-18h] BYREF
-  int v6; // [rsp+28h] [rbp-10h]
+  __int64 v2; // rcx
+  int v3; // ebx
+  int v4[2]; // [rsp+20h] [rbp-18h] BYREF
+  int v5; // [rsp+28h] [rbp-10h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  *(_QWORD *)v5 = *(_QWORD *)(a1 + 8);
-  Microsoft::WRL::ComPtr<HostedApplicationExperienceManager>::InternalAddRef((__int64 *)v5);
-  v2 = *(unsigned int *)(v1 + 16);
-  v6 = v2;
-  v4 = Windows::Internal::ComTaskPool::QueueTask__lambda_b63925d4d31f77afa66b48859e9441c5___(v3, (__int64)v5, v2);
-  if ( *(_QWORD *)v5 )
+  *(_QWORD *)v4 = *(_QWORD *)(a1 + 8);
+  Microsoft::WRL::ComPtr<HostedApplicationExperienceManager>::InternalAddRef((__int64 *)v4);
+  v5 = *(_DWORD *)(v1 + 16);
+  v3 = Windows::Internal::ComTaskPool::QueueTask__lambda_b63925d4d31f77afa66b48859e9441c5___(v2, (__int64)v4);
+  if ( *(_QWORD *)v4 )
   {
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithGITSite,IHostedApplicationExperienceManager,IImmersiveWindowMessageNotification,IHostedApplicationExperienceRecoveryInterop,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>::Release(*(__int64 *)v5);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveShellComponentWithGITSite,IHostedApplicationExperienceManager,IImmersiveWindowMessageNotification,IHostedApplicationExperienceRecoveryInterop,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>::Release(*(__int64 *)v4);
   }
-  if ( v4 < 0 )
+  if ( v3 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
       retaddr,
       624LL,
       (__int64)"shell\\twinui\\applicationhost\\hostedapplicationexperiencemanager.cpp",
-      (const char *)(unsigned int)v4);
+      (const char *)(unsigned int)v3);
   }
 }

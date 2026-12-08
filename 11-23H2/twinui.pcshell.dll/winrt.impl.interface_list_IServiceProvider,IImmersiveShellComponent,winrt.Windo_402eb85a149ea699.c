@@ -17,11 +17,11 @@ __int64 __fastcall winrt::impl::interface_list<IServiceProvider,IImmersiveShellC
   __int64 v7; // rax
   __int64 v8; // r9
 
-  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IServiceProvider>, a1) )
+  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IServiceProvider>) )
   {
     return (v3 + 8) & -(__int64)(v3 != 0);
   }
-  if ( winrt::operator==(v2, &winrt::impl::guid_v<IImmersiveShellComponent>, v3, 0LL) )
+  if ( winrt::operator==(v2, &winrt::impl::guid_v<IImmersiveShellComponent>) )
   {
     v7 = v6 + 16;
     return v7 & -(__int64)(v6 != 0);

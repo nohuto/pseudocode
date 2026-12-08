@@ -1440,7 +1440,7 @@ LABEL_69:
       Buf2 = DeviceFromName;
       if ( (int)IsGetWin8StyleDpiSettingFromRegistrySupported() >= 0 )
       {
-        GetWin8StyleDpiSettingFromRegistry(*(_QWORD *)&v63 + 1288LL);
+        GetWin8StyleDpiSettingFromRegistry();
         Buf2 = v64;
         v65 = v222;
         v202 = v222;
@@ -1567,7 +1567,7 @@ LABEL_69:
   }
   if ( (int)IsGetWin8StyleDpiSettingFromRegistrySupported() >= 0 )
   {
-    GetWin8StyleDpiSettingFromRegistry(*(_QWORD *)&v63 + 1288LL);
+    GetWin8StyleDpiSettingFromRegistry();
   }
   if ( *v71 )
   {

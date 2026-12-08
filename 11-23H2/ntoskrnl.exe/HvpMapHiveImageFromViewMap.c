@@ -14,8 +14,8 @@ __int64 __fastcall HvpMapHiveImageFromViewMap(__int64 a1, int a2, unsigned int a
   _QWORD *v7; // r10
   unsigned int v8; // r11d
   unsigned int v9; // ebx
-  __int64 v10; // r8
   __int64 CellMap; // rax
+  __int64 v11; // r8
   int v12; // r11d
   unsigned __int64 v13; // rcx
   __int64 v14; // rdi
@@ -30,18 +30,17 @@ __int64 __fastcall HvpMapHiveImageFromViewMap(__int64 a1, int a2, unsigned int a
     v9 = a2 + a3;
     if ( v9 )
     {
-      v10 = a1 + 264;
       do
       {
-        CellMap = HvpGetCellMap(a1, v8, v10);
+        CellMap = HvpGetCellMap(a1, v8);
         v8 = v12 + 4096;
-        v13 = *(_QWORD *)v10;
+        v13 = *(_QWORD *)v11;
         v14 = CellMap;
-        if ( (*(_BYTE *)(v10 + 8) & 1) != 0 )
+        if ( (*(_BYTE *)(v11 + 8) & 1) != 0 )
         {
           if ( v13 )
           {
-            v13 ^= v10;
+            v13 ^= v11;
           }
           else
           {
@@ -62,7 +61,7 @@ __int64 __fastcall HvpMapHiveImageFromViewMap(__int64 a1, int a2, unsigned int a
           {
             v15 = *(_QWORD *)v13;
           }
-          if ( (*(_BYTE *)(v10 + 8) & 1) != 0 && v15 )
+          if ( (*(_BYTE *)(v11 + 8) & 1) != 0 && v15 )
           {
             v13 ^= v15;
           }

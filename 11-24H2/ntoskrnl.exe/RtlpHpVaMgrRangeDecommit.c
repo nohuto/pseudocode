@@ -49,13 +49,13 @@ __int64 __fastcall RtlpHpVaMgrRangeDecommit(__int64 a1, _BYTE *a2, unsigned __in
     {
       if ( (*i & 4) != 0 )
       {
-        return MmFreePoolMemory(a3, a3 + 1, 0x4000LL);
+        return MmFreePoolMemory(a3, a3 + 1);
       }
       v16 = *(__m128i *)a3;
       result = RtlpHpVaMgrRangeCommitProcess(a1, &v16, 2);
       if ( (_DWORD)result == 2 )
       {
-        return MmFreePoolMemory(a3, a3 + 1, 0x4000LL);
+        return MmFreePoolMemory(a3, a3 + 1);
       }
     }
   }

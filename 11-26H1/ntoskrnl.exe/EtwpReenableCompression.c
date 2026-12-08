@@ -22,7 +22,7 @@ void __fastcall EtwpReenableCompression(__int64 a1)
   if ( !v1 && KeGetEffectiveIrql() < 2u && _InterlockedExchange((volatile __int32 *)(a1 + 1432), 1) != 1 )
   {
     EtwpLockBufferList(a1, &v6);
-    for ( i = EtwpQueryUsedProcessorCount(a1, *(_QWORD *)(a1 + 72)); i && v4; --i )
+    for ( i = EtwpQueryUsedProcessorCount(a1); i && v4; --i )
     {
       if ( *((_DWORD *)v4 + 3) == 4 )
       {

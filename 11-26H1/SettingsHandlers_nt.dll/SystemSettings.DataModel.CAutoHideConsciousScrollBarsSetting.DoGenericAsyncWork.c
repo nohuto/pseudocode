@@ -28,30 +28,29 @@ void __fastcall SystemSettings::DataModel::CAutoHideConsciousScrollBarsSetting::
   int v8; // eax
   int v9; // r8d
   __int64 v10; // rdx
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 (__fastcall *v13)(__int64, __int64); // r9
-  int v14; // eax
-  const char *v15; // r9
-  int v16[2]; // [rsp+20h] [rbp-68h] BYREF
-  __int64 v17; // [rsp+28h] [rbp-60h] BYREF
-  __int64 v18[2]; // [rsp+30h] [rbp-58h] BYREF
-  char v19; // [rsp+40h] [rbp-48h]
+  __int64 v11; // r8
+  __int64 (__fastcall *v12)(__int64, __int64); // r9
+  int v13; // eax
+  const char *v14; // r9
+  int v15[2]; // [rsp+20h] [rbp-68h] BYREF
+  __int64 v16; // [rsp+28h] [rbp-60h] BYREF
+  __int64 v17[2]; // [rsp+30h] [rbp-58h] BYREF
+  char v18; // [rsp+40h] [rbp-48h]
   HSTRING string; // [rsp+48h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
 
   v2 = (SystemSettings::DataModel::CSettingBase *)*_lambda_000a8bc96ba055f799892084a5a64564_::_lambda_000a8bc96ba055f799892084a5a64564_(
-                                                     v18,
+                                                     v17,
                                                      (__int64)this);
-  v18[1] = (__int64)v2;
-  v19 = 1;
+  v17[1] = (__int64)v2;
+  v18 = 1;
   *((_BYTE *)this + 265) = 0;
   SystemSettings::DataModel::CSettingBase::OnValueChanged(this, (const unsigned __int16 *)&stru_1802E91E0);
-  v17 = 0LL;
+  v16 = 0LL;
   v4 = (__int64 *)Windows::Internal::StringReference::StringReference(&string, v3);
   v5 = Windows::Foundation::GetActivationFactory<Microsoft::WRL::ComPtr<Windows::UI::ViewManagement::Core::IUISettingsControllerStatics>>(
          *v4,
-         &v17);
+         &v16);
   try
   {
     if ( v5 < 0 )
@@ -61,13 +60,13 @@ void __fastcall SystemSettings::DataModel::CAutoHideConsciousScrollBarsSetting::
         2373LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\others.cpp",
         (const char *)(unsigned int)v5,
-        v16[0]);
+        v15[0]);
     }
-    *(_QWORD *)v16 = 0LL;
-    v6 = v17;
-    v7 = *(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v17 + 48LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v16);
-    v8 = v7(v6, v16);
+    *(_QWORD *)v15 = 0LL;
+    v6 = v16;
+    v7 = *(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v16 + 48LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v15);
+    v8 = v7(v6, v15);
     if ( v8 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -75,30 +74,26 @@ void __fastcall SystemSettings::DataModel::CAutoHideConsciousScrollBarsSetting::
         2376LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\others.cpp",
         (const char *)(unsigned int)v8,
-        v16[0]);
+        v15[0]);
     }
     wil::wait_for_completion<Windows::UI::ViewManagement::Core::UISettingsController *,Microsoft::WRL::ComPtr<Windows::UI::ViewManagement::Core::IUISettingsController>>(
-      v18,
-      *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v16,
+      v17,
+      *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v15,
       v9);
-    LOBYTE(v11) = std::_Atomic_storage<bool,1>::load(
-                    (__int64)this + 264,
-                    v10,
-                    v18[0],
-                    *(_QWORD *)(*(_QWORD *)v18[0] + 64LL));
-    v14 = v13(v12, v11);
-    if ( v14 < 0 )
+    LOBYTE(v10) = std::_Atomic_storage<bool,1>::load((__int64)this + 264);
+    v13 = v12(v11, v10);
+    if ( v13 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         2378LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\others.cpp",
-        (const char *)(unsigned int)v14,
-        v16[0]);
+        (const char *)(unsigned int)v13,
+        v15[0]);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v18);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v16);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v17);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v15);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
     *((_BYTE *)v2 + 265) = 1;
     SystemSettings::DataModel::CSettingBase::OnValueChanged(v2, (const unsigned __int16 *)&stru_1802E91E0);
   }
@@ -108,6 +103,6 @@ void __fastcall SystemSettings::DataModel::CAutoHideConsciousScrollBarsSetting::
       retaddr,
       (void *)0x94C,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\others.cpp",
-      v15);
+      v14);
   }
 }

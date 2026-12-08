@@ -56,7 +56,7 @@ LABEL_7:
   v21[1] = a5[1];
   v21[0] = v12;
   v22 = *((_QWORD *)a5 + 4);
-  CTimelineBase::CTimelineBase(v11, a4, 0.0, 1.0, (int *)v21, COERCE__INT64(a6), v12);
+  CTimelineBase::CTimelineBase(v11, a4, 0.0, 1.0, (int *)v21, COERCE__INT64(a6));
   *(_QWORD *)v11 = &CTimeline<float>::`vftable';
   *(_QWORD *)(a1 + 424) = v11;
   v13 = *a2;

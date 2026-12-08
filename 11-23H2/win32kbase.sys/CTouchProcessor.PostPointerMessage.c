@@ -161,7 +161,7 @@ LABEL_24:
         0x113u,
         (GUID *)&WPP_2c5ea56a6e6f31fa38ff36b2483c7d67_Traceguids);
     }
-    InputTraceLogging::Pointer::DropInput((__int64)a3, (__int64)v11 + 160, 6LL);
+    InputTraceLogging::Pointer::DropInput((__int64)a3, (__int64)v11 + 160);
     EtwTraceUIPIInputError((PETHREAD *)gptiCurrent, (PETHREAD *)ThreadInfo, Queue, *(_QWORD *)(Queue + 432), 8);
   }
   return v10;

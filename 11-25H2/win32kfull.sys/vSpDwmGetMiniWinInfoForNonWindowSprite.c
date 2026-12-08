@@ -20,7 +20,7 @@ __int64 __fastcall vSpDwmGetMiniWinInfoForNonWindowSprite(__int64 a1, __int128 *
   }
   *(_QWORD *)(a1 + 32) = 0LL;
   *(_QWORD *)(a1 + 40) = 0LL;
-  result = W32GetUserSessionState();
+  result = W32GetUserSessionState(a1, a2);
   *(_QWORD *)(a1 + 48) = *(_QWORD *)(result + 19848);
   return result;
 }

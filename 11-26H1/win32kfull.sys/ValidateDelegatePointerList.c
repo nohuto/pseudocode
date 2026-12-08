@@ -47,10 +47,7 @@ __int64 __fastcall ValidateDelegatePointerList(unsigned int a1, __int64 a2, __in
     v12 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v11 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(
-                           (_DWORD)WPP_GLOBAL_Control,
-                           (unsigned int)&WPP_GLOBAL_Control,
-                           &WPP_RECORDER_INITIALIZED);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_LLL(
         WPP_GLOBAL_Control->Logger,
         v11,
@@ -72,10 +69,7 @@ __int64 __fastcall ValidateDelegatePointerList(unsigned int a1, __int64 a2, __in
       v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( (_BYTE)v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v16 = W32GetUserSessionState(
-                (_DWORD)WPP_GLOBAL_Control,
-                (unsigned int)&WPP_GLOBAL_Control,
-                &WPP_RECORDER_INITIALIZED);
+        v16 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_GLOBAL_Control);
         WPP_RECORDER_AND_TRACE_SF_LLL(
           WPP_GLOBAL_Control->Logger,
           v7,

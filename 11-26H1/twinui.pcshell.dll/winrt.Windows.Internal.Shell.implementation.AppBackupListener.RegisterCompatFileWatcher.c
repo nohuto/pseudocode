@@ -36,7 +36,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
 
   try
   {
-    v2 = wil::ExpandEnvironmentStringsW<std::wstring,256>(v12, (__int64)L"%windir%\\appcompat");
+    v2 = wil::ExpandEnvironmentStringsW<std::wstring,256>(v12);
     v3 = (const WCHAR *)((char *)this + 480);
     std::wstring::operator=((_OWORD *)this + 30, (__int64)v2);
     std::wstring::_Tidy_deallocate((__int64)v12);

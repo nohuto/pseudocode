@@ -22,39 +22,37 @@ struct tagBWL *__fastcall xxxInternalEnumWindow(
 {
   struct tagBWL *result; // rax
   __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  struct tagBWL *v10; // rdi
-  unsigned int v11; // esi
+  struct tagBWL *v8; // rdi
+  unsigned int v9; // esi
   _QWORD *i; // rbx
-  __int64 v13; // rbp
-  struct tagTHREADINFO *v14; // rax
-  __int64 v15; // rdx
+  __int64 v11; // rbp
+  struct tagTHREADINFO *v12; // rax
+  __int64 v13; // rdx
   ULONG_PTR BugCheckParameter3[5]; // [rsp+20h] [rbp-28h] BYREF
 
-  result = BuildHwndList(a1, a4, 0LL, 1LL);
-  v10 = result;
+  result = BuildHwndList(a1, a4, 0LL, 1);
+  v8 = result;
   if ( result )
   {
-    v11 = 1;
+    v9 = 1;
     for ( i = (_QWORD *)((char *)result + 32); *i != 1LL; ++i )
     {
-      v13 = HMValidateHandleNoSecure(*i, 1);
-      if ( v13 )
+      v11 = HMValidateHandleNoSecure(*i, 1);
+      if ( v11 )
       {
-        v14 = PtiCurrent();
-        Win32HM_LockIntoThread<0>((__int64)v14, v13, BugCheckParameter3);
-        v11 = a2(v13, a3);
-        if ( !v11 )
+        v12 = PtiCurrent();
+        Win32HM_LockIntoThread<0>((__int64)v12, v11, BugCheckParameter3);
+        v9 = a2(v11, a3);
+        if ( !v9 )
         {
-          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
+          Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
           break;
         }
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
       }
     }
-    FreeHwndList(v10, v7, v8, v9);
-    return (struct tagBWL *)v11;
+    FreeHwndList(v8, v7);
+    return (struct tagBWL *)v9;
   }
   return result;
 }

@@ -18,20 +18,21 @@ char __fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<CEndpoi
   unsigned __int64 v6; // rcx
   __int64 v7; // rbx
   _QWORD *v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // rax
-  _QWORD *v11; // r11
-  _QWORD *v12; // rbx
-  __int64 v13; // r12
-  __int64 v14; // r11
-  __int64 v15; // rbp
-  __int64 v16; // r14
-  __int64 *v17; // rdi
-  __int64 v18; // r11
+  __int64 v9; // rax
+  _QWORD *v10; // r11
+  _QWORD *v11; // rbx
+  __int64 v12; // r12
+  __int64 v13; // r11
+  __int64 v14; // rbp
+  __int64 v15; // r14
+  _QWORD *v16; // rdi
+  __int64 v17; // r11
+  __int64 v18; // r8
   _QWORD *v19; // rdx
-  __int64 *v20; // r15
-  _QWORD *v21; // rdx
+  _QWORD *v20; // r15
+  __int64 v21; // r8
   _QWORD *v22; // rdx
+  _QWORD *v23; // rdx
 
   _BitScanReverse64(&v3, 0xFFFFFFFFFFFFFFFuLL);
   if ( a2 > 1LL << v3 )
@@ -47,94 +48,88 @@ char __fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<CEndpoi
     2 * v7,
     v4);
   a1[7] = v7;
-  LOBYTE(v10) = v7 - 1;
+  LOBYTE(v9) = v7 - 1;
   a1[6] = v7 - 1;
-  v11 = *(_QWORD **)a1[1];
-  v12 = v11;
-  while ( v11 != (_QWORD *)v4 )
+  v10 = *(_QWORD **)a1[1];
+  v11 = v10;
+  while ( v10 != (_QWORD *)v4 )
   {
-    v12 = (_QWORD *)*v12;
-    v13 = (__int64)(v11 + 2);
-    v10 = std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring>(
-            (__int64)v8,
-            (__int64)(v11 + 2),
-            v9);
-    v15 = *v5;
-    v16 = 2 * (a1[6] & v10);
-    if ( *(_QWORD *)(*v5 + 16 * (a1[6] & v10)) == v4 )
+    v11 = (_QWORD *)*v11;
+    v12 = (__int64)(v10 + 2);
+    v9 = std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring>(
+           (__int64)v8,
+           (__int64)(v10 + 2));
+    v14 = *v5;
+    v15 = 2 * (a1[6] & v9);
+    if ( *(_QWORD *)(*v5 + 16 * (a1[6] & v9)) == v4 )
     {
-      *(_QWORD *)(v15 + 16 * (a1[6] & v10)) = v14;
-      *(_QWORD *)(v15 + 8 * v16 + 8) = v14;
+      *(_QWORD *)(v14 + 16 * (a1[6] & v9)) = v13;
+      *(_QWORD *)(v14 + 8 * v15 + 8) = v13;
     }
     else
     {
-      v17 = *(__int64 **)(v15 + 16 * (a1[6] & v10) + 8);
-      LOBYTE(v10) = std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring,std::wstring>(
-                      (__int64)v8,
-                      v13,
-                      (__int64)(v17 + 2));
-      if ( (_BYTE)v10 )
+      v16 = *(_QWORD **)(v14 + 16 * (a1[6] & v9) + 8);
+      LOBYTE(v9) = std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring,std::wstring>(
+                     (__int64)v8,
+                     v12,
+                     (__int64)(v16 + 2));
+      if ( (_BYTE)v9 )
       {
-        v20 = v17;
-        while ( 1 )
+        v20 = v16;
+        while ( *(_QWORD **)(v14 + 8 * v15) != v20 )
         {
-          v9 = (__int64)v17;
-          if ( *(__int64 **)(v15 + 8 * v16) == v20 )
-          {
-            break;
-          }
-          v17 = (__int64 *)v17[1];
-          v20 = v17;
+          v16 = (_QWORD *)v16[1];
+          v20 = v16;
           if ( !std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring,std::wstring>(
                   (__int64)v8,
-                  v13,
-                  (__int64)(v17 + 2)) )
+                  v12,
+                  (__int64)(v16 + 2)) )
           {
-            v9 = *v17;
-            v21 = *(_QWORD **)(v18 + 8);
-            *v21 = v12;
-            v8 = (_QWORD *)v12[1];
-            *v8 = v9;
-            v10 = *(_QWORD *)(v9 + 8);
-            *(_QWORD *)v10 = v18;
-            *(_QWORD *)(v9 + 8) = v8;
-            v12[1] = v21;
-            *(_QWORD *)(v18 + 8) = v10;
+            v21 = *v16;
+            v22 = *(_QWORD **)(v17 + 8);
+            *v22 = v11;
+            v8 = (_QWORD *)v11[1];
+            *v8 = v21;
+            v9 = *(_QWORD *)(v21 + 8);
+            *(_QWORD *)v9 = v17;
+            *(_QWORD *)(v21 + 8) = v8;
+            v11[1] = v22;
+            *(_QWORD *)(v17 + 8) = v9;
             goto LABEL_16;
           }
         }
-        v22 = *(_QWORD **)(v18 + 8);
-        *v22 = v12;
-        v8 = (_QWORD *)v12[1];
-        *v8 = v17;
-        v10 = v17[1];
-        *(_QWORD *)v10 = v18;
-        v17[1] = (__int64)v8;
-        v12[1] = v22;
-        *(_QWORD *)(v18 + 8) = v10;
-        *(_QWORD *)(v15 + 8 * v16) = v18;
+        v23 = *(_QWORD **)(v17 + 8);
+        *v23 = v11;
+        v8 = (_QWORD *)v11[1];
+        *v8 = v16;
+        v9 = v16[1];
+        *(_QWORD *)v9 = v17;
+        v16[1] = v8;
+        v11[1] = v23;
+        *(_QWORD *)(v17 + 8) = v9;
+        *(_QWORD *)(v14 + 8 * v15) = v17;
       }
       else
       {
-        v9 = *v17;
-        if ( *v17 != v18 )
+        v18 = *v16;
+        if ( *v16 != v17 )
         {
-          v19 = *(_QWORD **)(v18 + 8);
-          *v19 = v12;
-          v8 = (_QWORD *)v12[1];
-          *v8 = v9;
-          v10 = *(_QWORD *)(v9 + 8);
-          *(_QWORD *)v10 = v18;
-          *(_QWORD *)(v9 + 8) = v8;
-          v12[1] = v19;
-          *(_QWORD *)(v18 + 8) = v10;
+          v19 = *(_QWORD **)(v17 + 8);
+          *v19 = v11;
+          v8 = (_QWORD *)v11[1];
+          *v8 = v18;
+          v9 = *(_QWORD *)(v18 + 8);
+          *(_QWORD *)v9 = v17;
+          *(_QWORD *)(v18 + 8) = v8;
+          v11[1] = v19;
+          *(_QWORD *)(v17 + 8) = v9;
         }
-        *(_QWORD *)(v15 + 8 * v16 + 8) = v18;
+        *(_QWORD *)(v14 + 8 * v15 + 8) = v17;
       }
 LABEL_16:
       v5 = a1 + 3;
     }
-    v11 = v12;
+    v10 = v11;
   }
-  return v10;
+  return v9;
 }

@@ -52,15 +52,7 @@ __int64 __fastcall VIDMM_GLOBAL::CommitVirtualAddressRangeSystemCommand(
   if ( *(_QWORD *)a2 != -56LL && *(struct _KTHREAD **)(*(_QWORD *)a2 + 64LL) == KeGetCurrentThread() )
   {
     WdLogSingleEntry1(1LL, 1453LL);
-    DxgkLogInternalTriageEvent(
-      v7,
-      262146LL,
-      v8,
-      (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-      1453LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v7, 262146LL, v8);
   }
   KeEnterCriticalRegion();
   if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v6, 0) )

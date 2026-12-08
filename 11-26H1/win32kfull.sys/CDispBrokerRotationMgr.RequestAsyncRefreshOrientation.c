@@ -11,18 +11,15 @@
 
 void __fastcall CDispBrokerRotationMgr::RequestAsyncRefreshOrientation(
         CDispBrokerRotationMgr *this,
-        struct _DXGK_DISPLAY_SCENARIO_CONTEXT *a2,
-        __int64 a3)
+        struct _DXGK_DISPLAY_SCENARIO_CONTEXT *a2)
 {
   unsigned int ActivePpiPreference; // ebx
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
+  __int64 v5; // rdx
   unsigned int AutoRotationState; // eax
-  unsigned int v10; // [rsp+40h] [rbp+18h] BYREF
+  unsigned int v7; // [rsp+40h] [rbp+18h] BYREF
 
-  v10 = 0;
-  ActivePpiPreference = CRotationMgr::GetActivePpiPreference(&v10, (int)a2, a3);
-  AutoRotationState = CRotationMgr::QueryAutoRotationState(this, v6, v7, v8);
-  DispBrokerAsyncRefreshOrientation(AutoRotationState, v10, ActivePpiPreference, (__int64)a2);
+  v7 = 0;
+  ActivePpiPreference = CRotationMgr::GetActivePpiPreference(&v7, (__int64)a2);
+  AutoRotationState = CRotationMgr::QueryAutoRotationState(this, v5);
+  DispBrokerAsyncRefreshOrientation(AutoRotationState, v7, ActivePpiPreference, (__int64)a2);
 }

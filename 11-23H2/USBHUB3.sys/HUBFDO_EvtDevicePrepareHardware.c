@@ -219,7 +219,7 @@ LABEL_24:
     HUBFDO_SetFriendlyNameForBlockedHub(v4);
   }
   RtlInitUnicodeString(&SourceString, 0LL);
-  HUBPARENT_GetHubSymbolicLinkName(v4, (__int64)&SourceString);
+  HUBPARENT_GetHubSymbolicLinkName(v4);
   if ( !SourceString.Length )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

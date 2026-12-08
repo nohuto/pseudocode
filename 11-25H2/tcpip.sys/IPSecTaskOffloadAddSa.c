@@ -27,7 +27,7 @@ __int64 __fastcall IPSecTaskOffloadAddSa(
   WPP_TRACE_CONTROL_BLOCK *v9; // r14
   __int64 v10; // r13
   __int64 v11; // r15
-  __int64 v12; // rdx
+  int v12; // edx
   __int64 RefedProviderContext; // rax
   __int64 v14; // rbx
   char v15; // r13
@@ -64,7 +64,7 @@ __int64 __fastcall IPSecTaskOffloadAddSa(
   {
     if ( v10 )
     {
-      v12 = 41LL;
+      v12 = 41;
       goto LABEL_14;
     }
     if ( !v11 )
@@ -92,7 +92,7 @@ __int64 __fastcall IPSecTaskOffloadAddSa(
     }
     goto LABEL_34;
   }
-  v12 = 0LL;
+  v12 = 0;
 LABEL_14:
   RefedProviderContext = IPSecGetRefedProviderContext((__int64)a1, v12);
   v14 = RefedProviderContext;

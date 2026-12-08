@@ -43,7 +43,7 @@ __int64 __fastcall HolographicPositioner::_RaiseRequestNavigateToView(
   struct Windows::Foundation::Collections::IPropertySet *v20; // [rsp+70h] [rbp+30h] BYREF
   struct Windows::Foundation::Collections::IPropertySet *v21; // [rsp+78h] [rbp+38h] BYREF
 
-  HolographicPositioner::_FindViewHostItem((__int64)this, &v15, (__int64)a2);
+  HolographicPositioner::_FindViewHostItem((__int64)this, &v15);
   v4 = v15;
   if ( v15 )
   {

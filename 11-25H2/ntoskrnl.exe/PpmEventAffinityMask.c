@@ -27,7 +27,7 @@ void __fastcall PpmEventAffinityMask(PCEVENT_DESCRIPTOR EventDescriptor, unsigne
   struct _EVENT_DATA_DESCRIPTOR UserData[65]; // [rsp+50h] [rbp-628h] BYREF
   _QWORD v16[64]; // [rsp+460h] [rbp-218h] BYREF
 
-  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(EventDescriptor) )
+  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
     PpmEventAffinityMaskEx(EventDescriptor, a2);
   }

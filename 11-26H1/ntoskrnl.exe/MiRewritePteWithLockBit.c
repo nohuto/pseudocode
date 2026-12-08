@@ -47,9 +47,7 @@ void __fastcall MiRewritePteWithLockBit(__int64 a1, int a2, unsigned __int64 a3,
   unsigned __int64 PteShadow; // rax
   unsigned __int64 v12; // r9
   int v13; // ecx
-  int v14; // eax
   __int64 retaddr; // [rsp+48h] [rbp+0h]
-  unsigned __int64 v16; // [rsp+50h] [rbp+8h] BYREF
 
   v7 = 0;
   v8 = a3 >= 0xFFFFF6FB7DBED000uLL && a3 <= 0xFFFFF6FB7DBEDFFFuLL;
@@ -86,17 +84,14 @@ void __fastcall MiRewritePteWithLockBit(__int64 a1, int a2, unsigned __int64 a3,
     else if ( v8 )
     {
       v13 = 0;
-      v16 = a4;
       if ( a3 >= 0xFFFFF6FB7DBED000uLL && a3 <= v12 )
       {
-        v14 = MiSanitizeShadowPxe(0LL, (__int64)&v16);
-        a4 = v16;
-        v13 = v14;
+        v13 = MiSanitizeShadowPxe();
       }
       *(_QWORD *)a3 = a4;
       if ( v13 )
       {
-        MiWritePteShadow(a3, a4);
+        MiWritePteShadow(a3);
       }
     }
     else

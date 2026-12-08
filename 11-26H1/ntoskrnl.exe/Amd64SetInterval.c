@@ -54,7 +54,7 @@ __int64 __fastcall Amd64SetInterval(int a1, unsigned int *a2)
     HalpReleaseHighLevelLock(&HalpProfileSourceDescriptorListLock, v6);
     if ( !a1 )
     {
-      HalpTimerSetProfilingTarget(*a2, *a2 * (unsigned __int64)KeGetCurrentPrcb()->MHz / 0xA);
+      HalpTimerSetProfilingTarget(*a2);
     }
     LODWORD(v12) = KeGetPcr()->Prcb.Number;
     v13 = *a2;

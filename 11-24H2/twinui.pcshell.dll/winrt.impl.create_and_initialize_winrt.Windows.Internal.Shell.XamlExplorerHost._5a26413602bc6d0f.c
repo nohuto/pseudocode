@@ -10,20 +10,17 @@
 _QWORD *winrt::impl::create_and_initialize<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK,>()
 {
   _OWORD *v0; // rax
-  __int64 v1; // rdx
-  _QWORD *v2; // r9
+  _QWORD *v1; // r9
 
   v0 = operator new(48LL);
   *v0 = 0LL;
   v0[1] = 0LL;
   v0[2] = 0LL;
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::IXamlApplication_WASDKStatics>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::IXamlApplication_WASDKStatics>>(
-    (_QWORD *)v0 + 2,
-    v1);
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::IXamlApplication_WASDKStatics>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::IXamlApplication_WASDKStatics>>((_QWORD *)v0 + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  v2[1] = 1LL;
-  v2[4] = 0LL;
-  v2[5] = 0LL;
-  *v2 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK>::`vftable';
-  return v2;
+  v1[1] = 1LL;
+  v1[4] = 0LL;
+  v1[5] = 0LL;
+  *v1 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::factory_implementation::XamlApplication_WASDK>::`vftable';
+  return v1;
 }

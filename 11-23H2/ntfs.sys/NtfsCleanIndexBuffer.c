@@ -31,21 +31,20 @@ void __fastcall NtfsCleanIndexBuffer(
   __int64 v16; // rax
   void *v17; // rbx
   size_t v18; // r8
-  __int64 v19; // r8
-  __int64 v20; // rdx
-  unsigned __int64 v21; // rcx
-  unsigned __int64 v22; // r9
-  unsigned __int64 v23; // rax
-  size_t v24; // r8
-  void *v25; // r9
-  size_t v26; // r8
-  int v27; // [rsp+28h] [rbp-49h]
-  __int64 v28[8]; // [rsp+58h] [rbp-19h] BYREF
-  __int64 v29; // [rsp+E0h] [rbp+6Fh] BYREF
+  __int64 v19; // rdx
+  unsigned __int64 v20; // rcx
+  unsigned __int64 v21; // r9
+  unsigned __int64 v22; // rax
+  size_t v23; // r8
+  void *v24; // r9
+  size_t v25; // r8
+  int v26; // [rsp+28h] [rbp-49h]
+  __int64 v27[8]; // [rsp+58h] [rbp-19h] BYREF
+  __int64 v28; // [rsp+E0h] [rbp+6Fh] BYREF
 
-  v29 = a4;
-  memset(v28, 0, sizeof(v28));
-  LOBYTE(v29) = 0;
+  v28 = a4;
+  memset(v27, 0, sizeof(v27));
+  LOBYTE(v28) = 0;
   if ( a6 )
   {
     v9 = 1;
@@ -63,16 +62,16 @@ void __fastcall NtfsCleanIndexBuffer(
     }
     v11 = *(unsigned int *)(a2 + 720);
     v12 = *(unsigned int *)(a3 + 28) + a3 + 24;
-    v28[2] = a3 + 24;
+    v27[2] = a3 + 24;
     v13 = *(_DWORD *)a3;
     v14 = *(unsigned int *)(a3 + 24) + a3 + 24;
     v15 = a3 + v11;
-    v28[0] = (__int64)BcbVoid;
-    v28[4] = *(_QWORD *)(a3 + 16);
-    v28[5] = *(_QWORD *)(a3 + 8);
-    v28[3] = 0LL;
-    *(_OWORD *)&v28[6] = 0LL;
-    v28[1] = a3;
+    v27[0] = (__int64)BcbVoid;
+    v27[4] = *(_QWORD *)(a3 + 16);
+    v27[5] = *(_QWORD *)(a3 + 8);
+    v27[3] = 0LL;
+    *(_OWORD *)&v27[6] = 0LL;
+    v27[1] = a3;
     if ( v13 != IndexSignature || v12 > v15 || v14 >= v12 || v14 + 16 >= v12 )
     {
       if ( v13 == BaadSignature )
@@ -82,10 +81,10 @@ void __fastcall NtfsCleanIndexBuffer(
           v14,
           (_LIST_ENTRY *)0x24C00142B3CLL,
           0,
-          v27,
+          v26,
           a2,
           0LL,
-          v28,
+          v27,
           0LL,
           a3);
         if ( NtfsStatusDebugFlags )
@@ -99,7 +98,7 @@ void __fastcall NtfsCleanIndexBuffer(
           *(_QWORD *)(a2 + 176),
           1321788LL);
       }
-      NtfsAttachRepairInfo_IndexOffset((__int64)a1, v14, (_LIST_ENTRY *)0x1A100142B48LL, 0, v27, a2, 0LL, v28, 0LL, a3);
+      NtfsAttachRepairInfo_IndexOffset((__int64)a1, v14, (_LIST_ENTRY *)0x1A100142B48LL, 0, v26, a2, 0LL, v27, 0LL, a3);
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x142B48u);
@@ -111,7 +110,7 @@ void __fastcall NtfsCleanIndexBuffer(
         *(_QWORD *)(a2 + 176),
         1321800LL);
     }
-    v28[3] = v14;
+    v27[3] = v14;
     while ( 1 )
     {
       v16 = *(unsigned __int16 *)(v14 + 8);
@@ -123,10 +122,10 @@ LABEL_15:
           v14,
           (_LIST_ENTRY *)0x1A200142B5FLL,
           0,
-          v27,
+          v26,
           a2,
           0LL,
-          v28,
+          v27,
           0LL,
           v14);
         if ( NtfsStatusDebugFlags )
@@ -148,10 +147,10 @@ LABEL_15:
           v14,
           (_LIST_ENTRY *)0x1A300142B6ELL,
           0,
-          v27,
+          v26,
           a2,
           0LL,
-          v28,
+          v27,
           0LL,
           v14);
         if ( NtfsStatusDebugFlags )
@@ -174,21 +173,21 @@ LABEL_15:
         *(_QWORD *)(a2 + 176),
         0LL,
         a2,
-        v28,
+        v27,
         (unsigned __int16 *)v14,
         (unsigned __int64)v17,
         v10,
-        &v29);
-      v28[3] = (__int64)v17;
+        &v28);
+      v27[3] = (__int64)v17;
       v14 = (unsigned __int64)v17;
       if ( (unsigned __int64)v17 + 16 > v12 )
       {
         goto LABEL_15;
       }
     }
-    if ( NtfsIsZeroMemory((_BYTE *)(v14 + v16), (unsigned int)(v15 - (_DWORD)v17), (unsigned int)(v15 - (_DWORD)v17)) )
+    if ( NtfsIsZeroMemory((_BYTE *)(v14 + v16), (unsigned int)(v15 - (_DWORD)v17)) )
     {
-      v9 = v29;
+      v9 = v28;
     }
     else
     {
@@ -196,14 +195,13 @@ LABEL_15:
     }
     goto LABEL_43;
   }
-  v19 = *(unsigned int *)(a2 + 720);
   if ( *(_DWORD *)a3 != IndexSignature )
   {
-    if ( NtfsIsZeroMemory((_BYTE *)a3, *(unsigned int *)(a2 + 720), v19) )
+    if ( NtfsIsZeroMemory((_BYTE *)a3, *(unsigned int *)(a2 + 720)) )
     {
       return;
     }
-    memset((void *)a3, 0, v26);
+    memset((void *)a3, 0, v25);
     v9 = 1;
 LABEL_43:
     if ( !v9 )
@@ -212,17 +210,17 @@ LABEL_43:
     }
     goto LABEL_44;
   }
-  v20 = *(unsigned int *)(a3 + 24);
-  v21 = v19 + a3;
-  v22 = *(unsigned int *)(a3 + 28) + a3 + 24;
-  v23 = v20 + a3 + 24;
-  if ( v23 >= v22 || v23 + 16 > v22 || v22 > v21 || (unsigned int)v20 <= 0x10 )
+  v19 = *(unsigned int *)(a3 + 24);
+  v20 = *(unsigned int *)(a2 + 720) + a3;
+  v21 = *(unsigned int *)(a3 + 28) + a3 + 24;
+  v22 = v19 + a3 + 24;
+  if ( v22 >= v21 || v22 + 16 > v21 || v21 > v20 || (unsigned int)v19 <= 0x10 )
   {
     NtfsAttachCorruption_BadOrOrphanFRS(
       (__int64)a1,
       2,
       0x1A400142BAFLL,
-      v22,
+      v21,
       (_DWORD *)(*(_QWORD *)(a2 + 176) + 8LL),
       *(_QWORD *)(a2 + 176),
       0);
@@ -238,12 +236,9 @@ LABEL_43:
       *(_QWORD *)(a2 + 176),
       1321903LL);
   }
-  if ( !NtfsIsZeroMemory(
-          (_BYTE *)(*(unsigned int *)(a3 + 28) + a3 + 24),
-          (unsigned int)(v21 - v22),
-          (unsigned int)(v21 - v22)) )
+  if ( !NtfsIsZeroMemory((_BYTE *)(*(unsigned int *)(a3 + 28) + a3 + 24), (unsigned int)(v20 - v21)) )
   {
-    memset(v25, 0, v24);
+    memset(v24, 0, v23);
 LABEL_44:
     CcSetDirtyPinnedData(BcbVoid, 0LL);
   }

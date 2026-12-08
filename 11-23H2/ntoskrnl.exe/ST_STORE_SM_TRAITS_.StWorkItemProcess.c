@@ -146,7 +146,7 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StWorkItemProcess(_QWORD *a1, unsigned _
         v18 = *(_DWORD *)(v3 + 16);
         if ( v18 < 2 )
         {
-          Stats = ST_STORE<SM_TRAITS>::StCompactionWorker((__int64)a1 + (v18 != 0 ? 2016LL : 80LL), -v18);
+          Stats = ST_STORE<SM_TRAITS>::StCompactionWorker((__int64)a1 + (v18 != 0 ? 2016LL : 80LL));
         }
         else
         {

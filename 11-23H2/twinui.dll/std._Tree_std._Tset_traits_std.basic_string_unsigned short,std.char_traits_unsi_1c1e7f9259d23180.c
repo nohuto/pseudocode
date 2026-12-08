@@ -17,15 +17,14 @@ _QWORD *__fastcall std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstr
         _QWORD *a5)
 {
   _QWORD *v9; // rax
-  __int64 v10; // r8
-  _QWORD *v11; // r10
-  char v12; // r11
-  __int64 v13; // rax
-  _QWORD *v14; // r9
-  __int64 v15; // rax
-  __int64 *v16; // rdx
+  _QWORD *v10; // r10
+  char v11; // r11
+  __int64 v12; // rax
+  _QWORD *v13; // r9
+  __int64 v14; // rax
+  __int64 *v15; // rdx
+  __int64 v16; // rcx
   __int64 v17; // rcx
-  __int64 v18; // rcx
   _QWORD *result; // rax
 
   if ( a1[1] >= 0x3FFFFFFFFFFFFFEuLL )
@@ -34,8 +33,8 @@ _QWORD *__fastcall std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstr
   }
   v9 = std::_Tree_buy<std::wstring>::_Buynode<std::wstring const &>(a1, a5);
   ++a1[1];
-  v11 = v9;
-  v12 = 0;
+  v10 = v9;
+  v11 = 0;
   v9[1] = a4;
   if ( a4 == (_QWORD *)*a1 )
   {
@@ -59,65 +58,61 @@ _QWORD *__fastcall std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstr
       *(_QWORD *)(*a1 + 16LL) = v9;
     }
   }
-  v13 = v9[1];
-  v14 = v11;
-  while ( *(_BYTE *)(v13 + 24) == v12 )
+  v12 = v9[1];
+  v13 = v10;
+  while ( *(_BYTE *)(v12 + 24) == v11 )
   {
-    v15 = v14[1];
-    v16 = *(__int64 **)(v15 + 8);
-    v17 = *v16;
-    if ( v15 == *v16 )
+    v14 = v13[1];
+    v15 = *(__int64 **)(v14 + 8);
+    v16 = *v15;
+    if ( v14 == *v15 )
     {
-      v17 = v16[2];
-      if ( *(_BYTE *)(v17 + 24) == v12 )
+      v16 = v15[2];
+      if ( *(_BYTE *)(v16 + 24) == v11 )
       {
         goto LABEL_16;
       }
-      if ( v14 == *(_QWORD **)(v15 + 16) )
+      if ( v13 == *(_QWORD **)(v14 + 16) )
       {
         std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType const,std::string>>,0>>::_Lrotate(
           (__int64)a1,
-          v14[1],
-          v10,
-          v14[1]);
+          v13[1]);
       }
-      *(_BYTE *)(v14[1] + 24LL) = 1;
-      *(_BYTE *)(*(_QWORD *)(v14[1] + 8LL) + 24LL) = v12;
+      *(_BYTE *)(v13[1] + 24LL) = 1;
+      *(_BYTE *)(*(_QWORD *)(v13[1] + 8LL) + 24LL) = v11;
       std::_Tree<std::_Tmap_traits<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>,0>>::_Rrotate(
         (__int64)a1,
-        *(_QWORD **)(v14[1] + 8LL));
+        *(_QWORD **)(v13[1] + 8LL));
     }
     else
     {
-      if ( *(_BYTE *)(v17 + 24) == v12 )
+      if ( *(_BYTE *)(v16 + 24) == v11 )
       {
 LABEL_16:
-        *(_BYTE *)(v15 + 24) = 1;
-        *(_BYTE *)(v17 + 24) = 1;
-        *(_BYTE *)(*(_QWORD *)(v14[1] + 8LL) + 24LL) = v12;
-        v14 = *(_QWORD **)(v14[1] + 8LL);
+        *(_BYTE *)(v14 + 24) = 1;
+        *(_BYTE *)(v16 + 24) = 1;
+        *(_BYTE *)(*(_QWORD *)(v13[1] + 8LL) + 24LL) = v11;
+        v13 = *(_QWORD **)(v13[1] + 8LL);
         goto LABEL_20;
       }
-      if ( v14 == *(_QWORD **)v15 )
+      if ( v13 == *(_QWORD **)v14 )
       {
         std::_Tree<std::_Tmap_traits<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>,0>>::_Rrotate(
           (__int64)a1,
-          (_QWORD *)v14[1],
-          v10,
-          v14[1]);
+          (_QWORD *)v13[1]);
       }
-      *(_BYTE *)(v14[1] + 24LL) = 1;
-      *(_BYTE *)(*(_QWORD *)(v14[1] + 8LL) + 24LL) = v12;
+      *(_BYTE *)(v13[1] + 24LL) = 1;
+      *(_BYTE *)(*(_QWORD *)(v13[1] + 8LL) + 24LL) = v11;
       std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType const,std::string>>,0>>::_Lrotate(
         (__int64)a1,
-        *(_QWORD *)(v14[1] + 8LL));
+        *(_QWORD *)(v13[1] + 8LL));
     }
 LABEL_20:
-    v13 = v14[1];
+    v12 = v13[1];
   }
-  v18 = *(_QWORD *)(*a1 + 8LL);
+  v17 = *(_QWORD *)(*a1 + 8LL);
   result = a2;
-  *a2 = v11;
-  *(_BYTE *)(v18 + 24) = 1;
+  *a2 = v10;
+  *(_BYTE *)(v17 + 24) = 1;
   return result;
 }

@@ -59,7 +59,7 @@ __int64 __fastcall MiApplyHotPatchToLoadedDriver(unsigned __int64 a1, unsigned _
   v29 = 0LL;
   if ( (unsigned int)MI_IS_PHYSICAL_ADDRESS(v4) )
   {
-    PteAddress = MiGetPteAddress(*(_QWORD *)(a1 + 48), *(unsigned int *)(a1 + 64));
+    PteAddress = MiGetPteAddress(*(_QWORD *)(a1 + 48));
     v10 = PteAddress + 8 * (((v9 >> 12) + ((v9 & 0xFFF) != 0) + 511LL) & 0xFFFFFFFFFFFFFE00uLL);
     if ( !(unsigned int)MiMakeZeroedPageTables(
                           v10,

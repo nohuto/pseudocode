@@ -302,7 +302,7 @@ __int64 __fastcall MiInitializePfn(unsigned __int64 a1, __int64 *a2, unsigned in
   _InterlockedAnd64((volatile signed __int64 *)(v24 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( (unsigned __int8)BYTE2(*(_DWORD *)(a1 + 32)) >> 6 != v16 )
   {
-    MiChangePageAttribute(a1, v16, 1LL);
+    MiChangePageAttribute(a1, v16);
   }
   *(_QWORD *)(a1 + 24) &= 0xC7FFFFFFFFFFFFFFuLL;
   *(_QWORD *)(a1 + 24) = *(_QWORD *)(a1 + 24) & 0xC000000000000000uLL | 1;

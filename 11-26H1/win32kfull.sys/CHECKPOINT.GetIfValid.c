@@ -16,15 +16,13 @@
 struct CHECKPOINT *__fastcall CHECKPOINT::GetIfValid(struct tagWND *a1)
 {
   char valid; // al
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // rdx
+  __int64 v3; // rdx
 
   valid = HasValidCheckpointPosition(a1);
-  v5 = 0LL;
+  v3 = 0LL;
   if ( valid )
   {
-    return CHECKPOINT::Get(a1, 0LL, v3, v4);
+    return CHECKPOINT::Get(a1, 0LL);
   }
-  return (struct CHECKPOINT *)v5;
+  return (struct CHECKPOINT *)v3;
 }

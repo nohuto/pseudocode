@@ -19,31 +19,29 @@
 
 __int64 __fastcall FreeTouchInputInfo(int a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  __int64 v4; // rax
-  __int64 v5; // rbx
-  _BYTE v7[48]; // [rsp+20h] [rbp-48h] BYREF
-  char v8; // [rsp+50h] [rbp-18h]
+  __int64 v2; // rax
+  __int64 v3; // rbx
+  _BYTE v5[48]; // [rsp+20h] [rbp-48h] BYREF
+  char v6; // [rsp+50h] [rbp-18h]
 
-  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v7);
-  v8 = 0;
-  if ( IS_USERCRIT_OWNED_SHAREDONLY(v3, v2) )
+  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)v5);
+  v6 = 0;
+  if ( IS_USERCRIT_OWNED_SHAREDONLY() )
   {
-    v8 = 1;
-    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v7);
+    v6 = 1;
+    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)v5);
   }
-  v4 = HMValidateHandleNoSecure(a1, 20);
-  v5 = v4;
-  if ( v4 && *(_BYTE *)(_HMPheFromObject(v4) + 24) == 20 )
+  v2 = HMValidateHandleNoSecure(a1, 20);
+  v3 = v2;
+  if ( v2 && *(_BYTE *)(_HMPheFromObject(v2) + 24) == 20 )
   {
-    HMDestroyObject(v5);
-    SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v7);
+    HMDestroyObject(v3);
+    SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v5);
     return 1LL;
   }
   else
   {
-    SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v7);
+    SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v5);
     return 0LL;
   }
 }

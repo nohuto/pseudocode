@@ -19,7 +19,7 @@ __int64 __fastcall NtUserSetParent(__int64 a1, __int64 a2)
   __int64 v6; // rdx
   __int64 v7; // rcx
   __int64 v8; // rdi
-  struct tagWND *v9; // rsi
+  struct tagWND **v9; // rsi
   int v10; // eax
   __int64 v11; // rdx
   struct tagWND *v12; // rbp
@@ -32,7 +32,7 @@ __int64 __fastcall NtUserSetParent(__int64 a1, __int64 a2)
   v4 = EnterCrit(0LL, 0LL);
   v5 = ValidateHwnd(a1);
   v8 = 0LL;
-  v9 = (struct tagWND *)v5;
+  v9 = (struct tagWND **)v5;
   if ( v5 )
   {
     v7 = *(_QWORD *)(v5 + 40);
@@ -53,7 +53,7 @@ LABEL_10:
           }
 LABEL_7:
           Win32HM_LockIntoThread<1>(v4, (__int64)v12, (__int64 *)BugCheckParameter3);
-          v13 = xxxSetParentWorker(v9, v12, 0LL, 0LL);
+          v13 = xxxSetParentWorker(v9, v12, 0LL, 0);
           if ( v13 )
           {
             v8 = *(_QWORD *)v13;

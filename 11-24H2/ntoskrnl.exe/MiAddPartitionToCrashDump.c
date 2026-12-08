@@ -55,7 +55,7 @@ __int64 __fastcall MiAddPartitionToCrashDump(__int64 a1, ULONG *a2)
         v12 = *v10;
         if ( *v10 )
         {
-          if ( MmIsAddressValidEx(*v10, 0LL) )
+          if ( MmIsAddressValidEx(*v10) )
           {
             MmAddRangeToCrashDump(v4, v12, 256LL);
             MmAddRangeToCrashDump(v4, *(_QWORD *)(v12 + 24), 216LL);

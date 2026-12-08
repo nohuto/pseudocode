@@ -107,7 +107,7 @@ LABEL_8:
                                         + 4LL);
   if ( dword_180069D40 > (int)v17 )
   {
-    Init_thread_header(&dword_180069D40, 4LL);
+    Init_thread_header(&dword_180069D40);
     if ( dword_180069D40 == -1 )
     {
       atexit(SafeRegCreateKeyEx_::_2_::_dynamic_atexit_destructor_for__delKey__);

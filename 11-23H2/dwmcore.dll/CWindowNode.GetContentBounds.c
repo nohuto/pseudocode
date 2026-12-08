@@ -118,7 +118,7 @@ LABEL_9:
     }
     else
     {
-      TightBounds = CShapePtr::GetTightBounds((__int64 *)&v23, (__int64)&v22, 0LL);
+      TightBounds = CShapePtr::GetTightBounds((__int64 *)&v23);
       EffectiveBounds = TightBounds;
       if ( TightBounds >= 0 )
       {

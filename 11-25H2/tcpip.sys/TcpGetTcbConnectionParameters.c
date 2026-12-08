@@ -31,26 +31,25 @@ __int64 __fastcall TcpGetTcbConnectionParameters(SOCKADDR_IN6 *a, _QWORD *a2, _Q
   __int64 v14; // r14
   _QWORD *v15; // rcx
   __int64 *v16; // r10
-  __int64 v17; // rdx
-  __int64 v18; // [rsp+50h] [rbp-28h] BYREF
-  __int64 v19; // [rsp+58h] [rbp-20h] BYREF
-  __int64 v20; // [rsp+60h] [rbp-18h] BYREF
-  __int64 v21; // [rsp+68h] [rbp-10h] BYREF
+  __int64 v17; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v18; // [rsp+58h] [rbp-20h] BYREF
+  __int64 v19; // [rsp+60h] [rbp-18h] BYREF
+  __int64 v20; // [rsp+68h] [rbp-10h] BYREF
   KIRQL NewIrql; // [rsp+B0h] [rbp+38h] BYREF
-  _QWORD *v23; // [rsp+B8h] [rbp+40h]
-  _QWORD *v24; // [rsp+C0h] [rbp+48h]
-  __int64 v25; // [rsp+C8h] [rbp+50h] BYREF
+  _QWORD *v22; // [rsp+B8h] [rbp+40h]
+  _QWORD *v23; // [rsp+C0h] [rbp+48h]
+  __int64 v24; // [rsp+C8h] [rbp+50h] BYREF
 
-  v24 = a3;
-  v23 = a2;
+  v23 = a3;
+  v22 = a2;
   sin6_family = a->sin6_family;
   v4 = 0;
-  LOWORD(v25) = 0;
+  LOWORD(v24) = 0;
   NewIrql = 0;
-  v18 = 0LL;
-  v20 = 0LL;
-  v21 = 0LL;
+  v17 = 0LL;
   v19 = 0LL;
+  v20 = 0LL;
+  v18 = 0LL;
   v6 = InetFindAndReferenceAf((__int64)&TcpInetTransport, sin6_family);
   if ( !v6 )
   {
@@ -67,33 +66,33 @@ __int64 __fastcall TcpGetTcbConnectionParameters(SOCKADDR_IN6 *a, _QWORD *a2, _Q
                 v9,
                 0,
                 a,
-                &v25,
+                &v24,
                 &NewIrql,
-                &v20,
-                &v18) >= 0 )
+                &v19,
+                &v17) >= 0 )
     {
-      if ( v18 )
+      if ( v17 )
       {
-        v12 = v20;
+        v12 = v19;
         if ( (int)InetResolveSockAddrToRemoteAddressAndAf(
                     (__int64)&TcpInetTransport,
                     v10,
-                    v25,
-                    v20,
+                    v24,
+                    v19,
                     NewIrql,
                     (SOCKADDR *)&a[1],
-                    &v19,
-                    &v21) >= 0 )
+                    &v18,
+                    &v20) >= 0 )
         {
           NewIrql = KfRaiseIrql(2u);
-          v13 = TcpFindAndReferenceTcb(v19, v18, a->sin6_port, v21, a[1].sin6_port);
+          v13 = TcpFindAndReferenceTcb(v18, v17, a->sin6_port, v20, a[1].sin6_port);
           v14 = (__int64)v13;
           if ( v13 )
           {
             if ( (v13[15] & 2) != 0 )
             {
-              v15 = v24;
-              *v23 = *(_QWORD *)(*(_QWORD *)v13[4] + 8LL);
+              v15 = v23;
+              *v22 = *(_QWORD *)(*(_QWORD *)v13[4] + 8LL);
               *v15 = v13[3];
               CarAcquireCacheAwareReference(*(_QWORD *)(v13[3] + 16), 1);
               InetReferenceNlInterfaceAf(*(_QWORD *)(v14 + 24), *v16);
@@ -103,17 +102,17 @@ __int64 __fastcall TcpGetTcbConnectionParameters(SOCKADDR_IN6 *a, _QWORD *a2, _Q
               v4 = -1073741275;
             }
             KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v14);
-            TcpDereferenceTcb(v14, v17);
+            TcpDereferenceTcb(v14);
           }
           else
           {
             v4 = -1073741275;
           }
           KeLowerIrql(NewIrql);
-          InetDereferenceLocalAddressAf(v12, v18);
-          if ( v19 != v12 )
+          InetDereferenceLocalAddressAf(v12, v17);
+          if ( v18 != v12 )
           {
-            InetDereferenceAf(v19);
+            InetDereferenceAf(v18);
           }
           if ( v12 != v6 )
           {
@@ -122,7 +121,7 @@ __int64 __fastcall TcpGetTcbConnectionParameters(SOCKADDR_IN6 *a, _QWORD *a2, _Q
           InetDereferenceCompartmentAf(v6, v10);
           goto LABEL_10;
         }
-        InetDereferenceLocalAddressAf(v12, v18);
+        InetDereferenceLocalAddressAf(v12, v17);
         if ( v12 == v6 )
         {
           goto LABEL_9;
@@ -130,8 +129,8 @@ __int64 __fastcall TcpGetTcbConnectionParameters(SOCKADDR_IN6 *a, _QWORD *a2, _Q
         v11 = v12;
         goto LABEL_8;
       }
-      v11 = v20;
-      if ( v20 != v6 )
+      v11 = v19;
+      if ( v19 != v6 )
       {
 LABEL_8:
         InetDereferenceAf(v11);

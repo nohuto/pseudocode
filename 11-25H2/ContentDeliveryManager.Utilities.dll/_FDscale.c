@@ -9,11 +9,10 @@
  *     _FDnorm
  */
 
-__int16 __fastcall FDscale(unsigned __int16 *a1, __int64 a2)
+__int16 __fastcall FDscale(unsigned __int16 *a1, int a2)
 {
   unsigned __int16 *v2; // r14
   unsigned __int16 v4; // ax
-  int v5; // esi
   __int16 v6; // cx
   __int16 result; // ax
   __int16 v8; // di
@@ -29,7 +28,6 @@ __int16 __fastcall FDscale(unsigned __int16 *a1, __int64 a2)
 
   v2 = a1 + 1;
   v4 = a1[1];
-  v5 = a2;
   v6 = (unsigned __int8)(v4 >> 7);
   if ( v6 == 255 )
   {
@@ -48,23 +46,23 @@ __int16 __fastcall FDscale(unsigned __int16 *a1, __int64 a2)
   v9 = v2;
   if ( !(unsigned __int8)(v4 >> 7) )
   {
-    v6 = FDnorm(a1, a2, (__int64)v2);
+    v6 = FDnorm(a1);
     if ( v6 > 0 )
     {
       return 0;
     }
     v9 = a1 + 1;
   }
-  if ( v5 <= 0 || 255 - v6 > v5 )
+  if ( a2 <= 0 || 255 - v6 > a2 )
   {
-    if ( -v6 < v5 )
+    if ( -v6 < a2 )
     {
-      *v2 = *v2 & 0x807F | ((v6 + (_WORD)v5) << 7);
+      *v2 = *v2 & 0x807F | ((v6 + (_WORD)a2) << 7);
       return -1;
     }
     v11 = *v2 & 0x7F | 0x80;
     v12 = *v2 & 0x8000;
-    v13 = v6 + v5 - 1;
+    v13 = v6 + a2 - 1;
     *v2 = v11;
     if ( v13 >= 0xFFFFFFE8 )
     {

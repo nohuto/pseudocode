@@ -41,23 +41,20 @@ unsigned __int64 __fastcall ExAllocateHeapSpecialPool(int a1, ULONG_PTR a2, unsi
   __int64 v22; // r14
   int v23; // edx
   __int64 v24; // rcx
-  __int64 v25; // rdx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  __int64 v28; // r13
+  __int64 v25; // r13
   _QWORD *LimitEntry; // rax
   unsigned __int64 OldIrql; // rsi
-  unsigned __int8 v31; // al
+  unsigned __int8 v28; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v34; // eax
-  bool v35; // zf
-  int v37; // [rsp+30h] [rbp-68h]
-  __int64 v38; // [rsp+38h] [rbp-60h]
+  int v31; // eax
+  bool v32; // zf
+  int v34; // [rsp+30h] [rbp-68h]
+  __int64 v35; // [rsp+38h] [rbp-60h]
   __int64 HeapFromType; // [rsp+40h] [rbp-58h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-50h] BYREF
-  unsigned int v41; // [rsp+A0h] [rbp+8h]
-  __int64 v42; // [rsp+B8h] [rbp+20h]
+  unsigned int v38; // [rsp+A0h] [rbp+8h]
+  __int64 v39; // [rsp+B8h] [rbp+20h]
 
   v3 = a1;
   v4 = a3;
@@ -120,12 +117,12 @@ unsigned __int64 __fastcall ExAllocateHeapSpecialPool(int a1, ULONG_PTR a2, unsi
   v17 = v13 & 0xFFFFFFDF;
   v18 = PoolTrackTableSize;
   v19 = (__int64)*(&ExPoolTagTables + v15);
-  v42 = v19;
-  v37 = PoolTrackTableMask;
+  v39 = v19;
+  v34 = PoolTrackTableMask;
   v20 = PoolTrackTableMask & ((40543 * v4) ^ ((unsigned __int64)(40543 * v4) >> 32));
-  v38 = PoolTrackTableSize;
+  v35 = PoolTrackTableSize;
   v21 = v20;
-  v41 = v20;
+  v38 = v20;
   while ( 1 )
   {
     v22 = v19 + 80LL * v20;
@@ -149,7 +146,7 @@ LABEL_37:
       if ( v23 )
       {
         *(_DWORD *)v22 = v23;
-        v19 = v42;
+        v19 = v39;
         v24 = *(_QWORD *)(PoolTrackTable + 80LL * v20 + 72);
         if ( v24 )
         {
@@ -160,42 +157,42 @@ LABEL_37:
       {
         if ( v20 == v18 - 1 )
         {
-          v19 = v42;
+          v19 = v39;
           goto LABEL_37;
         }
         KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &LockHandle);
-        v28 = PoolTrackTable;
+        v25 = PoolTrackTable;
         if ( !*(_DWORD *)(PoolTrackTable + 80LL * v20) )
         {
           LimitEntry = ExpPlFindLimitEntry(v4);
-          *(_QWORD *)(v28 + 80LL * v20 + 72) = LimitEntry;
+          *(_QWORD *)(v25 + 80LL * v20 + 72) = LimitEntry;
           *(_QWORD *)(v22 + 72) = LimitEntry;
           *(_DWORD *)(PoolTrackTable + 80LL * v20) = v4;
           *(_DWORD *)v22 = v4;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v25, v26, v27);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
-          v31 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v31 <= 0xFu && LockHandle.OldIrql <= 0xFu && v31 >= 2u )
+          v28 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v28 <= 0xFu && LockHandle.OldIrql <= 0xFu && v28 >= 2u )
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v34 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-            v35 = (v34 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v34;
-            if ( v35 )
+            v31 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+            v32 = (v31 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v31;
+            if ( v32 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
             }
           }
         }
         __writecr8(OldIrql);
-        v16 = v37;
-        v21 = v41;
-        v18 = v38;
-        v19 = v42;
+        v16 = v34;
+        v21 = v38;
+        v18 = v35;
+        v19 = v39;
       }
     }
   }

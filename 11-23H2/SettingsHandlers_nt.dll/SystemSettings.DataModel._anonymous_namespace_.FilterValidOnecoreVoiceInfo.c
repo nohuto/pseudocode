@@ -57,7 +57,7 @@ __int64 __fastcall SystemSettings::DataModel::_anonymous_namespace_::FilterValid
         v5 = i;
         goto LABEL_13;
       }
-      if ( !SystemSettings::DataModel::_anonymous_namespace_::IsFunctionalVoice(v8, *i) )
+      if ( !SystemSettings::DataModel::_anonymous_namespace_::IsFunctionalVoice(v8) )
       {
         break;
       }
@@ -65,7 +65,7 @@ __int64 __fastcall SystemSettings::DataModel::_anonymous_namespace_::FilterValid
     v5 = i;
     while ( ++i != v3 )
     {
-      if ( SystemSettings::DataModel::_anonymous_namespace_::IsFunctionalVoice(v8, *i) )
+      if ( SystemSettings::DataModel::_anonymous_namespace_::IsFunctionalVoice(v8) )
       {
         Microsoft::WRL::ComPtr<Windows::Media::SpeechSynthesis::IVoiceInformation>::operator=(v5++, i);
       }

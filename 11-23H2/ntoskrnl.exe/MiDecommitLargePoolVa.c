@@ -79,7 +79,7 @@ LABEL_5:
   *a2 = v9;
   if ( v10 )
   {
-    MiWritePteShadow((__int64)a2, v9);
+    MiWritePteShadow((__int64)a2);
   }
 LABEL_7:
   MiInsertLargeTbFlushEntry((__int64)v15, 1, (unsigned __int64)a2);

@@ -10,29 +10,25 @@
  */
 
 __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Quantifier(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
   __int64 result; // rax
-  unsigned __int8 v4; // bp
-  int v5; // edi
-  int v7; // esi
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // rcx
+  unsigned __int8 v2; // bp
+  int v3; // edi
+  int v5; // esi
+  __int64 v6; // rcx
 
   result = *(unsigned int *)(a1 + 124);
-  v4 = 0;
-  v5 = -1;
-  v7 = 0;
+  v2 = 0;
+  v3 = -1;
+  v5 = 0;
   if ( (_DWORD)result == 42 )
   {
     goto LABEL_4;
   }
   if ( (_DWORD)result == 43 )
   {
-    v7 = 1;
+    v5 = 1;
     goto LABEL_4;
   }
   if ( (_DWORD)result != 63 )
@@ -41,43 +37,37 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
     {
       return result;
     }
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-      (unsigned __int16 **)a1,
-      a2,
-      a3);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
     if ( !std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_DecimalDigits(a1) )
     {
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v10, 7u);
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v6, 7u);
       __debugbreak();
     }
-    v7 = *(_DWORD *)(a1 + 116);
+    v5 = *(_DWORD *)(a1 + 116);
     if ( *(_DWORD *)(a1 + 124) == 44 )
     {
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-        (unsigned __int16 **)a1,
-        a2,
-        a3);
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
       if ( *(_DWORD *)(a1 + 124) == 125 )
       {
 LABEL_19:
-        if ( v5 == -1 || v5 >= v7 )
+        if ( v3 == -1 || v3 >= v5 )
         {
           goto LABEL_4;
         }
 LABEL_21:
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v10, 7u);
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v6, 7u);
         __debugbreak();
       }
       if ( !std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_DecimalDigits(a1) )
       {
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v10, 7u);
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v6, 7u);
         __debugbreak();
       }
-      v5 = *(_DWORD *)(a1 + 116);
+      v3 = *(_DWORD *)(a1 + 116);
     }
     else
     {
-      v5 = *(_DWORD *)(a1 + 116);
+      v3 = *(_DWORD *)(a1 + 116);
     }
     if ( *(_DWORD *)(a1 + 124) != 125 )
     {
@@ -85,27 +75,21 @@ LABEL_21:
     }
     goto LABEL_19;
   }
-  v5 = 1;
+  v3 = 1;
 LABEL_4:
   *(_DWORD *)(*(_QWORD *)(a1 + 72) + 12LL) |= 4u;
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-    (unsigned __int16 **)a1,
-    a2,
-    a3);
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
   if ( (*(_DWORD *)(a1 + 128) & 0x400) != 0 && *(_DWORD *)(a1 + 124) == 63 )
   {
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-      (unsigned __int16 **)a1,
-      v8,
-      v9);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
   }
   else
   {
-    v4 = 1;
+    v2 = 1;
   }
   return std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_rep(
            (_QWORD *)(a1 + 64),
-           v7,
            v5,
-           v4);
+           v3,
+           v2);
 }

@@ -27,7 +27,7 @@ __int64 __fastcall DDE_FindFolder(const unsigned __int16 *a1, const unsigned int
     v6 = (ITEMIDLIST *)v5;
     if ( v5 && ILIsEqual(v5, PIDLFromDDEArgs) )
     {
-      SHFindComputer((__int64)PIDLFromDDEArgs, 0LL);
+      SHFindComputer();
     }
     else
     {

@@ -33,8 +33,7 @@ HLOCAL __fastcall CStringHashTable<Microsoft::WRL::ComPtr<CRefCountedObject<CCoS
       {
         v2 = CSimpleHashTable<unsigned short const *,Microsoft::WRL::ComPtr<CRefCountedObject<CCoSimpleArray<unsigned __int64,4294967294,CSimpleArrayStandardCompareHelper<unsigned __int64>>>>,CStringHashPolicy,CStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::s_EnumAdaptor<_lambda_43584e7377c77bc592a90ea9fe565013_>(
                (__int64)&v7,
-               (LPVOID *)(v4 + 8 + 24 * v3),
-               v4 + 16 + 24 * v3);
+               (LPVOID *)(v4 + 8 + 24 * v3));
       }
       v3 = (unsigned int)(v3 + 1);
     }

@@ -14,6 +14,6 @@ __int64 __fastcall std::basic_string_wchar_t_std::char_traits_wchar_t__std::allo
 
   v2 = *(_QWORD *)(a2 + 120);
   *(_QWORD *)(a2 + 120) = v2;
-  *(_QWORD *)(a2 + 136) = std::_Allocate<unsigned short>(v2 + 1, 0LL);
+  *(_QWORD *)(a2 + 136) = std::_Allocate<unsigned short>(v2 + 1);
   return 0LL;
 }

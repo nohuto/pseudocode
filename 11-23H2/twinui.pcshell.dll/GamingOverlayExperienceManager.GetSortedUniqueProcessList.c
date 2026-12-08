@@ -18,75 +18,70 @@
  */
 
 // Hidden C++ exception states: #wind=2
-void __fastcall GamingOverlayExperienceManager::GetSortedUniqueProcessList(
-        __int64 a1,
-        _QWORD *a2,
-        _QWORD *a3,
-        __int64 a4)
+void __fastcall GamingOverlayExperienceManager::GetSortedUniqueProcessList(__int64 a1, _QWORD *a2, _QWORD *a3)
 {
-  unsigned __int64 v6; // rdx
-  _QWORD *v7; // rbx
-  _QWORD *v8; // rdi
-  _QWORD *v9; // rdx
-  char *v10; // rdi
-  char *v11; // rbx
-  _OWORD *v12; // rbx
-  __int128 v13; // [rsp+20h] [rbp-68h] BYREF
-  __int64 v14; // [rsp+30h] [rbp-58h]
-  char *v15; // [rsp+38h] [rbp-50h] BYREF
-  void *v16[4]; // [rsp+40h] [rbp-48h] BYREF
+  unsigned __int64 v5; // rdx
+  _QWORD *v6; // rbx
+  _QWORD *v7; // rdi
+  _QWORD *v8; // rdx
+  char *v9; // rdi
+  char *v10; // rbx
+  _OWORD *v11; // rbx
+  __int128 v12; // [rsp+20h] [rbp-68h] BYREF
+  __int64 v13; // [rsp+30h] [rbp-58h]
+  char *v14; // [rsp+38h] [rbp-50h] BYREF
+  void *v15[4]; // [rsp+40h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
 
   try
   {
+    v12 = 0LL;
     v13 = 0LL;
-    v14 = 0LL;
-    v6 = 0xCCCCCCCCCCCCCCCDuLL * ((__int64)(a2[1] - *a2) >> 3);
-    if ( v6 )
+    v5 = 0xCCCCCCCCCCCCCCCDuLL * ((__int64)(a2[1] - *a2) >> 3);
+    if ( v5 )
     {
-      if ( v6 > 0x7FFFFFFFFFFFFFFLL )
+      if ( v5 > 0x7FFFFFFFFFFFFFFLL )
       {
         std::vector<winrt::com_ptr<IApplicationView>>::_Xlength();
       }
-      std::vector<std::wstring>::_Reallocate_exactly((__int64)&v13, v6);
+      std::vector<std::wstring>::_Reallocate_exactly((__int64)&v12, v5);
     }
-    v7 = (_QWORD *)*a2;
-    v8 = (_QWORD *)a2[1];
-    while ( v7 != v8 )
+    v6 = (_QWORD *)*a2;
+    v7 = (_QWORD *)a2[1];
+    while ( v6 != v7 )
     {
-      v16[0] = 0LL;
-      v16[2] = 0LL;
-      v16[3] = (void *)7;
-      v9 = v7 + 1;
-      if ( v16 != v7 + 1 )
+      v15[0] = 0LL;
+      v15[2] = 0LL;
+      v15[3] = (void *)7;
+      v8 = v6 + 1;
+      if ( v15 != v6 + 1 )
       {
-        if ( v7[4] >= 8uLL )
+        if ( v6[4] >= 8uLL )
         {
-          v9 = (_QWORD *)*v9;
+          v8 = (_QWORD *)*v8;
         }
-        std::wstring::assign(v16, v9, v7[3]);
+        std::wstring::assign(v15, v8, v6[3]);
       }
-      std::vector<std::wstring>::emplace_back<std::wstring>(&v13, (__int64)v16);
-      std::wstring::_Tidy_deallocate((__int64)v16);
-      v7 += 5;
+      std::vector<std::wstring>::emplace_back<std::wstring>(&v12, (__int64)v15);
+      std::wstring::_Tidy_deallocate((__int64)v15);
+      v6 += 5;
     }
-    v10 = (char *)*((_QWORD *)&v13 + 1);
-    v11 = (char *)v13;
-    LOBYTE(a4) = 0;
+    v9 = (char *)*((_QWORD *)&v12 + 1);
+    v10 = (char *)v12;
     std::_Sort_unchecked<std::wstring *,std::less<void>>(
-      v13,
-      *((char **)&v13 + 1),
-      (__int64)(*((_QWORD *)&v13 + 1) - v13) >> 5,
-      a4);
+      v12,
+      *((char **)&v12 + 1),
+      (__int64)(*((_QWORD *)&v12 + 1) - v12) >> 5,
+      0);
     std::unique<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<std::wstring>>>,std::equal_to<void>>(
-      &v15,
-      v11,
-      v10);
-    if ( v15 != v10 )
+      &v14,
+      v10,
+      v9);
+    if ( v14 != v9 )
     {
-      v12 = std::_Move_unchecked<std::wstring *,std::wstring *>((__int64)v10, (__int64)v10, v15);
-      std::_Destroy_range<std::allocator<std::wstring>>((__int64)v12, (__int64)v10);
-      *((_QWORD *)&v13 + 1) = v12;
+      v11 = std::_Move_unchecked<std::wstring *,std::wstring *>((__int64)v9, (__int64)v9, v14);
+      std::_Destroy_range<std::allocator<std::wstring>>((__int64)v11, (__int64)v9);
+      *((_QWORD *)&v12 + 1) = v11;
     }
   }
   catch ( std::bad_alloc )
@@ -98,7 +93,7 @@ void __fastcall GamingOverlayExperienceManager::GetSortedUniqueProcessList(
       (const char *)0x8007000ELL);
     goto LABEL_16;
   }
-  std::vector<std::wstring>::operator=(a3, &v13);
+  std::vector<std::wstring>::operator=(a3, &v12);
 LABEL_16:
-  std::vector<std::wstring>::_Tidy((__int64)&v13);
+  std::vector<std::wstring>::_Tidy((__int64)&v12);
 }

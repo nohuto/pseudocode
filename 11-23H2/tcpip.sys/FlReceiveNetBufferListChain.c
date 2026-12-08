@@ -42,8 +42,8 @@ NTSTATUS __fastcall FlReceiveNetBufferListChain(__int64 a1, __int64 a2, unsigned
   __int64 v31; // r15
   unsigned __int64 v32; // rcx
   char v33; // r9
-  __int64 v34; // rax
-  __int64 *v35; // rcx
+  __int64 **v34; // rax
+  __int64 ***v35; // rcx
   int v36; // edi
   __int64 *v37; // rbx
   KIRQL CurrentIrql; // r14
@@ -54,8 +54,8 @@ NTSTATUS __fastcall FlReceiveNetBufferListChain(__int64 a1, __int64 a2, unsigned
   NTSTATUS result; // eax
   __int64 *v44; // rdi
   int v45; // esi
-  __int64 v46; // rax
-  __int64 v47; // rax
+  __int64 **v46; // rax
+  __int64 **v47; // rax
   int v48; // ecx
   int v49; // ecx
   _WORD v50[2]; // [rsp+40h] [rbp-C0h] BYREF
@@ -67,7 +67,7 @@ NTSTATUS __fastcall FlReceiveNetBufferListChain(__int64 a1, __int64 a2, unsigned
   __int64 v56; // [rsp+58h] [rbp-A8h] BYREF
   __int16 v57; // [rsp+60h] [rbp-A0h]
   __int64 *v58; // [rsp+68h] [rbp-98h]
-  __int64 *v59; // [rsp+70h] [rbp-90h] BYREF
+  __int64 **v59; // [rsp+70h] [rbp-90h] BYREF
   int v60; // [rsp+78h] [rbp-88h]
   unsigned int v61; // [rsp+7Ch] [rbp-84h]
   unsigned int v62; // [rsp+80h] [rbp-80h]
@@ -106,7 +106,7 @@ NTSTATUS __fastcall FlReceiveNetBufferListChain(__int64 a1, __int64 a2, unsigned
     v11 = &v64;
     v64 = 0LL;
     v58 = &v64;
-    v59 = &v64;
+    v59 = (__int64 **)&v64;
     a4 = 0;
     v53 = 0;
     v55 = 0;
@@ -159,13 +159,13 @@ NTSTATUS __fastcall FlReceiveNetBufferListChain(__int64 a1, __int64 a2, unsigned
           if ( v21 < v16 )
           {
 LABEL_83:
-            RSCLIBFlushContext((__int64)v73, (__int64 *)&v59, &v55);
+            RSCLIBFlushContext((__int64)v73, &v59, &v55);
             a4 = v55;
-            *v59 = a2;
+            *v59 = (__int64 *)a2;
             *(_QWORD *)a2 = 0LL;
 LABEL_66:
             ++a4;
-            v59 = (__int64 *)a2;
+            v59 = (__int64 **)a2;
             v55 = a4;
             v53 = a4;
             v58 = (__int64 *)a2;
@@ -216,7 +216,7 @@ LABEL_66:
               v44 = (__int64 *)((char *)v44 + 4);
               HIDWORD(v73[1]) += v54;
               ++WORD1(v73[1]);
-              *v11 = v47;
+              *v11 = (__int64)v47;
               v11 = (__int64 *)v47;
             }
             while ( v45 < 6 );
@@ -326,10 +326,10 @@ LABEL_45:
         {
           LOWORD(v73[1]) += v50[0];
           HIDWORD(v73[1]) += v56;
-          v35 = v58;
+          v35 = (__int64 ***)v58;
           ++WORD1(v73[1]);
           v58 = (__int64 *)v34;
-          v59 = (__int64 *)v34;
+          v59 = v34;
           *v35 = v34;
           v55 = ++v53;
         }
@@ -372,7 +372,7 @@ LABEL_50:
       v37 = (__int64 *)((char *)v37 + 4);
       HIDWORD(v73[1]) += v56;
       ++WORD1(v73[1]);
-      *v11 = v46;
+      *v11 = (__int64)v46;
       v11 = (__int64 *)v46;
     }
     while ( v36 < 6 );

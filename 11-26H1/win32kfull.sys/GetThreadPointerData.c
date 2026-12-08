@@ -20,7 +20,7 @@ unsigned __int64 __fastcall GetThreadPointerData(struct _LIST_ENTRY *a1, __int64
   }
   else
   {
-    Blink = FindThreadPointerData(a1, a2, (__int64)a3, (__int64)a4);
+    Blink = FindThreadPointerData(a1, a2);
   }
   if ( !Blink || (*((_DWORD *)Blink + 12) & 8) != 0 )
   {

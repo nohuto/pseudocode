@@ -11,40 +11,43 @@
  *     KeQueryActiveProcessorCountEx
  */
 
-__int64 __fastcall HalpCorrectErrSrc(unsigned int *a1, unsigned int *a2)
+__int64 __fastcall HalpCorrectErrSrc(_DWORD *a1, unsigned int *a2)
 {
   unsigned int v3; // ebx
-  __int64 v4; // rcx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
+  int v5; // r8d
+  int v6; // r8d
+  int v7; // r8d
+  int v8; // r8d
   ULONG ActiveProcessorCount; // eax
-  _BOOL8 McaVendorSpecificSections; // rdx
-  __int64 v11; // rcx
+  BOOL McaVendorSpecificSections; // edx
   unsigned int v12; // r8d
   unsigned int McaMaxVendorSpecificSectionLength; // eax
 
   v3 = 0;
-  v4 = a1[2];
-  if ( !(_DWORD)v4 )
+  v5 = a1[2];
+  if ( !v5 )
   {
     goto LABEL_11;
   }
-  if ( (_DWORD)v4 != 1 )
+  v6 = v5 - 1;
+  if ( v6 )
   {
-    if ( (_DWORD)v4 == 3 )
+    v7 = v6 - 2;
+    if ( v7 )
     {
-      return (unsigned int)HalpCorrectNMIErrSrc((__int64)a1, a2);
-    }
-    else
-    {
-      if ( (_DWORD)v4 != 5 && (_DWORD)v4 != 12 )
+      v8 = v7 - 2;
+      if ( v8 && v8 != 7 )
       {
         return (unsigned int)-1073741637;
       }
       return (unsigned int)HalpCorrectGenericErrSrc((__int64)a1, a2);
     }
+    else
+    {
+      return (unsigned int)HalpCorrectNMIErrSrc((__int64)a1, a2);
+    }
   }
-  if ( HalpIsCmciImplemented(v4, (__int64)a2) )
+  if ( HalpIsCmciImplemented() )
   {
 LABEL_11:
     ActiveProcessorCount = KeQueryActiveProcessorCountEx(0xFFFFu);
@@ -53,14 +56,14 @@ LABEL_11:
       a1[5] = ActiveProcessorCount;
     }
   }
-  McaVendorSpecificSections = HalpGetMcaVendorSpecificSections(v8, v7);
-  if ( a1[6] < (unsigned __int64)(McaVendorSpecificSections + 5) )
+  McaVendorSpecificSections = HalpGetMcaVendorSpecificSections();
+  if ( a1[6] < (unsigned int)(McaVendorSpecificSections + 5) )
   {
     a1[6] = McaVendorSpecificSections + 5;
   }
   v12 = 1272;
   if ( !McaVendorSpecificSections
-    || (McaMaxVendorSpecificSectionLength = HalpGetMcaMaxVendorSpecificSectionLength(v11, McaVendorSpecificSections),
+    || (McaMaxVendorSpecificSectionLength = HalpGetMcaMaxVendorSpecificSectionLength(),
         McaMaxVendorSpecificSectionLength < 0x4A8)
     || McaMaxVendorSpecificSectionLength <= v12 )
   {

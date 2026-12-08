@@ -57,7 +57,7 @@ __int64 __fastcall MiLockControlAreaSectionExtend(ULONG_PTR BugCheckParameter2, 
           goto LABEL_5;
         }
       }
-      v14 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+      v14 = KeAbPreAcquire(BugCheckParameter2, 0LL);
       v7 = (ULONG_PTR)v14;
       v9 = v13;
       if ( v14 )
@@ -82,11 +82,11 @@ LABEL_5:
     KeWaitForGate(a2 + 16, 18LL);
     if ( v7 )
     {
-      KeAbPreAcquire(BugCheckParameter2, v7, 0LL);
+      KeAbPreAcquire(BugCheckParameter2, v7);
       KeAbPostReleaseEx(BugCheckParameter2, v7);
     }
   }
-  v11 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+  v11 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   if ( v11 )
   {
     *((_BYTE *)v11 + 10) = 1;

@@ -41,7 +41,7 @@ void __fastcall CApplication::SendAppClosureNotification(CApplication *this)
     if ( *((_DWORD *)*Next + 114) && !*((_DWORD *)v6 + 104) )
     {
       v7 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-      if ( *(_DWORD *)v7 > 4u && tlgKeywordOn((__int64)v7, 0x20000LL, v7) )
+      if ( *(_DWORD *)v7 > 4u && tlgKeywordOn((__int64)v7, 0x20000LL) )
       {
         v10 = *((_QWORD *)this + 87);
         v11 = *((_DWORD *)v6 + 40);

@@ -7,7 +7,7 @@
  */
 
 __int64 __fastcall EditionPostInputEvent(
-        unsigned int a1,
+        ULONG a1,
         __int64 a2,
         __int64 a3,
         unsigned int a4,

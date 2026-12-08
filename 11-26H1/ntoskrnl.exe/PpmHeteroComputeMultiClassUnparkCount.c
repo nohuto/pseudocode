@@ -203,7 +203,7 @@ LABEL_26:
           LOBYTE(v33) = 0;
         }
         *(_BYTE *)(v31 + 620) = v33;
-        PpmEventTraceMultiClassHeteroResponseUpdate(v29, v31, *(_QWORD *)(a1 + 1160), v31);
+        PpmEventTraceMultiClassHeteroResponseUpdate(v29, v31, *(_QWORD *)(a1 + 1160));
         v12 = *(unsigned __int8 *)(a1 + 10);
         ++v29;
       }

@@ -6,11 +6,13 @@
  *     ?PostEventMessageEx@@YAHPEAUtagTHREADINFO@@PEAUtagQ@@KPEAUtagWND@@I_K_JPEAUtagINPUT_MESSAGE_SOURCE@@@Z
  */
 
-__int64 __fastcall EditionPostRitSound(unsigned int a1, unsigned __int64 a2, __int64 a3)
+__int64 __fastcall EditionPostRitSound(__int64 a1, unsigned __int64 a2, __int64 a3)
 {
+  unsigned int v5; // esi
   struct tagQ **v6; // rcx
 
-  v6 = *(struct tagQ ***)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 20312) + 40LL) + 24LL)
+  v5 = a1;
+  v6 = *(struct tagQ ***)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20312) + 40LL) + 24LL)
                         + 16LL);
-  return PostEventMessageEx((struct tagTHREADINFO *)v6, v6[58], 14LL, 0LL, a1, a2, a3, 0LL);
+  return PostEventMessageEx((struct tagTHREADINFO *)v6, v6[58], 0xEu, 0LL, v5, a2, a3, 0LL);
 }

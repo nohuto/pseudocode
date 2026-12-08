@@ -73,7 +73,7 @@ _KAFFINITY_EX *__fastcall CmpCloseKeyObject(__int64 a1, __int64 a2, __int64 a3, 
     {
       CmpUnlockKcb(v11);
       CmpUnlockRegistry();
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
     }
     else
     {
@@ -103,7 +103,7 @@ _KAFFINITY_EX *__fastcall CmpCloseKeyObject(__int64 a1, __int64 a2, __int64 a3, 
         ExFreePoolWithTag(v15, 0);
       }
       CmpSignalDeferredPosts((_QWORD **)&v18);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
     }
   }
   if ( CmpTraceRoutine )

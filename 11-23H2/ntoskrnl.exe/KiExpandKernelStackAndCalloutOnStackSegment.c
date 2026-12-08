@@ -27,8 +27,8 @@ __int64 __fastcall KiExpandKernelStackAndCalloutOnStackSegment(
   LARGE_INTEGER *v9; // rbx
   __int64 v10; // r14
   unsigned __int8 CurrentIrql; // r12
-  unsigned int v12; // r15d
-  int v13; // ecx
+  char v12; // r15
+  char v13; // cl
   int v14; // r9d
   ULONG_PTR KernelStack; // rbp
   __int64 v16; // rbx
@@ -136,7 +136,7 @@ __int64 __fastcall KiExpandKernelStackAndCalloutOnStackSegment(
   *(_BYTE *)(v5 + 6) = v24 + 1;
   if ( (v7 & 1) == 0 && *(_BYTE *)(v5 + 4) )
   {
-    LOBYTE(v12) = 5;
+    v12 = 5;
     v10 = 71680LL;
     v7 |= 1u;
   }

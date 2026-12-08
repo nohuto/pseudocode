@@ -12,22 +12,20 @@
  *     WPP_SF_qqDD
  */
 
-__int64 __fastcall RaUnitPowerIrp(PVOID Context, PIRP Irp, __int64 a3)
+__int64 __fastcall RaUnitPowerIrp(PVOID Context, PIRP Irp)
 {
-  signed int v5; // eax
-  __int64 v6; // r8
+  signed int v4; // eax
   int MinorFunction; // ebp
-  int v8; // eax
-  unsigned int v9; // edi
-  unsigned int v11; // r8d
-  __int64 v12; // [rsp+28h] [rbp-20h]
+  int v6; // eax
+  unsigned int v7; // edi
+  unsigned int v9; // r8d
+  __int64 v10; // [rsp+28h] [rbp-20h]
 
-  LOBYTE(a3) = 1;
-  v5 = RaUnitAcquireRemoveLock((__int64)Context, (__int64)Irp, a3);
-  if ( v5 < 0 )
+  v4 = RaUnitAcquireRemoveLock((__int64)Context, (__int64)Irp, 1);
+  if ( v4 < 0 )
   {
     Irp->IoStatus.Information = 0LL;
-    return RaidCompleteRequestEx(Irp, 0, v5);
+    return RaidCompleteRequestEx(Irp, 0, v4);
   }
   else
   {
@@ -46,7 +44,7 @@ __int64 __fastcall RaUnitPowerIrp(PVOID Context, PIRP Irp, __int64 a3)
     }
     if ( MinorFunction == 2 )
     {
-      v8 = RaidUnitSetPowerIrp(Context, Irp, v6);
+      v6 = RaidUnitSetPowerIrp(Context, Irp);
     }
     else
     {
@@ -63,30 +61,30 @@ __int64 __fastcall RaUnitPowerIrp(PVOID Context, PIRP Irp, __int64 a3)
             Context,
             Irp);
         }
-        v11 = 0;
+        v9 = 0;
       }
       else
       {
-        v11 = -1073741637;
+        v9 = -1073741637;
       }
-      v8 = RaidCompleteRequestEx(Irp, 0, v11);
+      v6 = RaidCompleteRequestEx(Irp, 0, v9);
     }
-    v9 = v8;
+    v7 = v6;
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
       && WPP_GLOBAL_Control->Level >= 4u )
     {
-      LODWORD(v12) = MinorFunction;
+      LODWORD(v10) = MinorFunction;
       WPP_SF_qqDD(
         WPP_GLOBAL_Control->Logger,
         0x2Eu,
         (__int64)&WPP_bfabe38cf0023b35987f16eff51d2245_Traceguids,
         Context,
         Irp,
-        v12,
-        v8);
+        v10,
+        v6);
     }
     RaUnitReleaseRemoveLock((__int64)Context);
-    return v9;
+    return v7;
   }
 }

@@ -60,7 +60,7 @@ __int64 __fastcall AlpcpInitializePort(__int64 a1, char a2, unsigned __int8 a3)
     *(_QWORD *)(a1 + 248) = AlpcpDummyEvent;
   }
   *(_DWORD *)(a1 + 416) |= 1u;
-  v6 = KeAbPreAcquire((__int64)&AlpcpPortListLock, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&AlpcpPortListLock, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&AlpcpPortListLock, 0LL);
   v8 = v6;
   if ( v7 )

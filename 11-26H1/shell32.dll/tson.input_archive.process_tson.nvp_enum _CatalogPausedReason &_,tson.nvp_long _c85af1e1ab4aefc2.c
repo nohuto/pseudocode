@@ -36,7 +36,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum _CatalogPausedReason
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v15) = 18;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v15, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v15);
     tson::read_buffer::consume_n(*(tson::read_buffer **)a1, &v17, 4uLL);
     v10 = v17;
   }

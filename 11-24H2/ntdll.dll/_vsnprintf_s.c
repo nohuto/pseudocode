@@ -25,7 +25,7 @@ int __cdecl vsnprintf_s(
     if ( !Buffer )
     {
 LABEL_12:
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return -1;
     }
   }

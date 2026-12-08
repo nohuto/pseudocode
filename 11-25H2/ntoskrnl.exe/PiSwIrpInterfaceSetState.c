@@ -21,20 +21,19 @@ __int64 __fastcall PiSwIrpInterfaceSetState(PIRP Irp, __int64 a2, __int64 a3)
   __int64 FsContext2; // rdi
   struct _IRP *MasterIrp; // rcx
   int v7; // ebx
-  __int64 v8; // rdx
-  __int64 v9; // rcx
+  __int64 v8; // rcx
   __int64 *InterfaceEntry; // rax
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v14; // [rsp+20h] [rbp-28h]
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v13; // [rsp+20h] [rbp-28h]
   PVOID P; // [rsp+58h] [rbp+10h] BYREF
-  __int64 v16; // [rsp+60h] [rbp+18h] BYREF
-  __int64 v17; // [rsp+68h] [rbp+20h]
+  __int64 v15; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v16; // [rsp+68h] [rbp+20h]
 
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   FsContext2 = (__int64)CurrentStackLocation->FileObject->FsContext2;
-  v17 = FsContext2;
-  v16 = 0LL;
+  v16 = FsContext2;
+  v15 = 0LL;
   P = 0LL;
   if ( (byte_140EF0314 & 0x40) != 0 )
   {
@@ -50,19 +49,19 @@ __int64 __fastcall PiSwIrpInterfaceSetState(PIRP Irp, __int64 a2, __int64 a3)
   {
     goto LABEL_20;
   }
-  v7 = MesDecodeBufferHandleCreate((__int64)MasterIrp, CurrentStackLocation->Parameters.Create.Options, (__int64)&v16);
+  v7 = MesDecodeBufferHandleCreate((__int64)MasterIrp, CurrentStackLocation->Parameters.Create.Options, (__int64)&v15);
   if ( v7 < 0 )
   {
     goto LABEL_11;
   }
-  LODWORD(v14) = 3;
-  NdrMesTypeDecode3(v16, (__int64)"TP 3\a", (__int64)&off_140B50B00, (__int64)&off_140E07010, v14, (__int64)&P);
+  LODWORD(v13) = 3;
+  NdrMesTypeDecode3(v15, (__int64)"TP 3\a", (__int64)&off_140B50B00, (__int64)&off_140E07010, v13, (__int64)&P);
   if ( P && *(_QWORD *)P )
   {
-    PiSwLock(P, v8);
+    PiSwLock();
     if ( PiSwDeviceOperationsAllowed(FsContext2) )
     {
-      InterfaceEntry = PiSwDeviceFindInterfaceEntry(v9, *(const wchar_t **)P);
+      InterfaceEntry = PiSwDeviceFindInterfaceEntry(v8, *(const wchar_t **)P);
       if ( InterfaceEntry )
       {
         v7 = PiSwDeviceInterfaceSetState(FsContext2, (__int64)InterfaceEntry, *((_BYTE *)P + 8));
@@ -89,7 +88,7 @@ LABEL_11:
   {
     ExFreePoolWithTag(P, 'cprk');
   }
-  if ( v16 )
+  if ( v15 )
   {
     MesHandleFree();
   }
@@ -98,9 +97,9 @@ LABEL_11:
   if ( (byte_140EF0314 & 0x40) != 0 )
   {
     McTemplateK0zzd_EtwWriteTransfer(
-      v11,
+      v10,
       (const EVENT_DESCRIPTOR *)KMPnPEvt_SwDevice_SetInterfaceState_Stop,
-      v12,
+      v11,
       *(const wchar_t **)(FsContext2 + 8),
       *(const wchar_t **)(FsContext2 + 16),
       v7);

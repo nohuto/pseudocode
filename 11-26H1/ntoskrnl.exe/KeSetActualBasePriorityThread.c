@@ -85,7 +85,7 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
   unsigned __int64 updated; // rdi
   signed __int32 *SchedulerAssist; // r8
   unsigned __int64 v30; // rcx
-  unsigned __int64 *v31; // r8
+  int v31; // r8d
   volatile signed __int32 *v32; // rcx
   char v33; // si
   struct _SINGLE_LIST_ENTRY *Next; // rdi
@@ -93,7 +93,7 @@ __int64 __fastcall KeSetActualBasePriorityThread(ULONG_PTR BugCheckParameter1, i
   signed __int32 v36; // ett
   unsigned int v37; // r8d
   int v38; // edx
-  unsigned int v39; // [rsp+70h] [rbp+8h] BYREF
+  int v39; // [rsp+70h] [rbp+8h] BYREF
   struct _SINGLE_LIST_ENTRY v40; // [rsp+80h] [rbp+18h] BYREF
 
   v2 = a2;
@@ -311,7 +311,7 @@ LABEL_46:
     {
       _interlockedbittestandreset((volatile signed __int32 *)(BugCheckParameter1 + 120), 5u);
     }
-    v31 = (unsigned __int64 *)v39;
+    v31 = v39;
     *(_QWORD *)(BugCheckParameter1 + 32) = v30;
     KiSetPriorityThread(BugCheckParameter1, &v40, v31);
   }

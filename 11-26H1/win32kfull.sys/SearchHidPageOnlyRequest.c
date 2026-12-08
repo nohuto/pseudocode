@@ -6,20 +6,19 @@
  *     <none>
  */
 
-struct tagHID_PAGEONLY_REQUEST *__fastcall SearchHidPageOnlyRequest(int a1, int a2, __int64 a3)
+struct tagHID_PAGEONLY_REQUEST *__fastcall SearchHidPageOnlyRequest(__int64 a1, __int64 a2)
 {
-  __int16 v3; // di
-  int v4; // edx
-  int v5; // ecx
+  __int16 v2; // di
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 *i; // rbx
-  __int64 v7; // r8
 
-  v3 = a1;
-  for ( i = *(__int64 **)(W32GetUserSessionState(a1, a2, a3) + 200);
-        i != (__int64 *)(W32GetUserSessionState(v5, v4, v7) + 200);
+  v2 = a1;
+  for ( i = *(__int64 **)(W32GetUserSessionState(a1, a2) + 200);
+        i != (__int64 *)(W32GetUserSessionState(v4, v3) + 200);
         i = (__int64 *)*i )
   {
-    if ( *((_WORD *)i + 8) == v3 )
+    if ( *((_WORD *)i + 8) == v2 )
     {
       return (struct tagHID_PAGEONLY_REQUEST *)i;
     }

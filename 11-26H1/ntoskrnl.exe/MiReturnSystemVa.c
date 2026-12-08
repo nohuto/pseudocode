@@ -26,7 +26,7 @@ void __fastcall MiReturnSystemVa(unsigned __int64 a1, unsigned __int64 a2, int a
 {
   unsigned __int64 v4; // rdi
   unsigned __int64 v5; // rbx
-  unsigned __int64 v6; // rdi
+  __int64 v6; // rdi
   __int64 v7; // rbx
 
   v4 = (((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x97FFFFFF001LL) & 0xFFFFFFFFFFFFF000uLL;

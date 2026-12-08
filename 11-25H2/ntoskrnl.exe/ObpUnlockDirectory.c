@@ -43,5 +43,5 @@ __int64 __fastcall ObpUnlockDirectory(__int64 a1)
   }
   *(_QWORD *)a1 = 0LL;
   *(_BYTE *)(a1 + 21) = 0;
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

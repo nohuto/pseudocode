@@ -11,109 +11,99 @@
  *     zzzUpdateCursorImage
  */
 
-void __fastcall zzzAnimateCursor(struct tagWND *a1, int a2, __int64 a3)
+void __fastcall zzzAnimateCursor(struct tagWND *a1, __int64 a2, __int64 a3)
 {
   __int64 UserSessionState; // rax
   __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  struct tagCURSOR *v8; // rax
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  __int64 v12; // rdi
-  int v13; // edx
-  int v14; // ecx
-  __int64 v15; // r8
-  signed int v16; // ebp
-  int v17; // ebx
-  int v18; // ebx
-  struct tagTHREADINFO *v19; // rax
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // r9
-  signed int v25; // esi
-  int v26; // r10d
-  int v27; // r8d
-  int v28; // eax
-  int v29; // edx
-  int v30; // ecx
-  __int64 v31; // r8
-  int v32; // edx
-  int v33; // ecx
-  __int64 v34; // r8
-  __int64 v35; // rax
-  __int64 v36; // r8
-  __int64 v37; // rbx
-  int v38; // edx
-  int v39; // ecx
-  __int64 v40; // r8
+  struct tagCURSOR *v6; // rax
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // rdi
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  signed int v12; // ebp
+  int v13; // ebx
+  int v14; // ebx
+  struct tagTHREADINFO *v15; // rax
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // r9
+  signed int v19; // esi
+  int v20; // r10d
+  int v21; // r8d
+  int v22; // eax
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // rax
+  __int64 v28; // rbx
+  __int64 v29; // rdx
+  __int64 v30; // rcx
   ULONG_PTR BugCheckParameter3[5]; // [rsp+20h] [rbp-28h] BYREF
 
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
-  v8 = FixupCursorForMonitor(*(struct tagCURSOR **)(UserSessionState + 37496), v5, v6, v7);
-  v12 = (__int64)v8;
-  if ( v8 && (v10 = *((_DWORD *)v8 + 20), (v10 & 8) != 0) && *((_QWORD *)v8 + 14) )
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v6 = FixupCursorForMonitor(*(struct tagCURSOR **)(UserSessionState + 37496), v5);
+  v9 = (__int64)v6;
+  if ( v6 && (v8 = *((unsigned int *)v6 + 20), (v8 & 8) != 0) && *((_QWORD *)v6 + 14) )
   {
-    if ( *(_DWORD *)(W32GetUserSessionState(v10, v9, v11) + 37512) )
+    if ( *(_DWORD *)(W32GetUserSessionState(v8, v7) + 37512) )
     {
-      v16 = 0;
-      v17 = ((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24)
-          - 100 * *(_DWORD *)(*(_QWORD *)(v12 + 112) + 4LL * *(int *)(v12 + 120)) / 6u
-          - *(_DWORD *)(W32GetUserSessionState(v14, v13, v15) + 37512);
-      if ( v17 >= 0 )
+      v12 = 0;
+      v13 = ((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24)
+          - 100 * *(_DWORD *)(*(_QWORD *)(v9 + 112) + 4LL * *(int *)(v9 + 120)) / 6u
+          - *(_DWORD *)(W32GetUserSessionState(v11, v10) + 37512);
+      if ( v13 >= 0 )
       {
-        v16 = v17;
+        v12 = v13;
       }
     }
     else
     {
-      v16 = 0;
+      v12 = 0;
     }
-    v18 = 0;
-    if ( *(_DWORD *)(v12 + 120) + 1 < *(_DWORD *)(v12 + 92) )
+    v14 = 0;
+    if ( *(_DWORD *)(v9 + 120) + 1 < *(_DWORD *)(v9 + 92) )
     {
-      v18 = *(_DWORD *)(v12 + 120) + 1;
+      v14 = *(_DWORD *)(v9 + 120) + 1;
     }
-    *(_DWORD *)(v12 + 120) = v18;
-    v19 = PtiCurrent();
-    Win32HM_LockIntoThread<0>((__int64)v19, v12, BugCheckParameter3);
+    *(_DWORD *)(v9 + 120) = v14;
+    v15 = PtiCurrent();
+    Win32HM_LockIntoThread<0>((__int64)v15, v9, BugCheckParameter3);
     if ( a3 )
     {
-      zzzUpdateCursorImage(v21, v20, v22, v23);
+      zzzUpdateCursorImage(v17, v16);
     }
-    v24 = *(_QWORD *)(v12 + 112);
-    v25 = 100 * *(_DWORD *)(v24 + 4LL * v18) / 6u;
-    if ( v25 <= v16 )
+    v18 = *(_QWORD *)(v9 + 112);
+    v19 = 100 * *(_DWORD *)(v18 + 4LL * v14) / 6u;
+    if ( v19 <= v12 )
     {
-      v26 = *(_DWORD *)(v12 + 92);
-      v27 = *(_DWORD *)(v12 + 120);
+      v20 = *(_DWORD *)(v9 + 92);
+      v21 = *(_DWORD *)(v9 + 120);
       do
       {
-        v28 = v27 + 1;
-        v16 -= v25;
-        v27 = 0;
-        if ( v28 < v26 )
+        v22 = v21 + 1;
+        v12 -= v19;
+        v21 = 0;
+        if ( v22 < v20 )
         {
-          v27 = v28;
+          v21 = v22;
         }
-        *(_DWORD *)(v12 + 120) = v27;
-        v25 = 100 * *(_DWORD *)(v24 + 4LL * v27) / 6u;
+        *(_DWORD *)(v9 + 120) = v21;
+        v19 = 100 * *(_DWORD *)(v18 + 4LL * v21) / 6u;
       }
-      while ( v25 <= v16 );
+      while ( v19 <= v12 );
     }
     Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3);
-    *(_DWORD *)(W32GetUserSessionState(v30, v29, v31) + 37512) = ((SharedUserData.TickCountQuad
-                                                                 * SharedUserData.TickCountMultiplier) >> 24)
-                                                               - v16;
-    v35 = W32GetUserSessionState(v33, v32, v34);
-    v37 = SetDeepDelayableVisRITTimer(*(_QWORD *)(v35 + 37440), v25 - v16, v36);
-    *(_QWORD *)(W32GetUserSessionState(v39, v38, v40) + 37440) = v37;
+    *(_DWORD *)(W32GetUserSessionState(v24, v23) + 37512) = ((SharedUserData.TickCountQuad
+                                                            * SharedUserData.TickCountMultiplier) >> 24)
+                                                          - v12;
+    v27 = W32GetUserSessionState(v26, v25);
+    v28 = SetDeepDelayableVisRITTimer(*(_QWORD *)(v27 + 37440), (unsigned int)(v19 - v12));
+    *(_QWORD *)(W32GetUserSessionState(v30, v29) + 37440) = v28;
   }
   else
   {
-    *(_DWORD *)(W32GetUserSessionState(v10, v9, v11) + 37512) = 0;
+    *(_DWORD *)(W32GetUserSessionState(v8, v7) + 37512) = 0;
   }
 }

@@ -156,7 +156,7 @@ LABEL_12:
     if ( v9 && *(_BYTE *)(a1 + 336) )
     {
       *(_BYTE *)(a1 + 336) = 0;
-      KeCancelTimer2(a1 + 344, 0LL);
+      KeCancelTimer2(a1 + 344);
     }
     if ( (unsigned int)dword_140E08348 > 5 && tlgKeywordOn((__int64)&dword_140E08348, 0x400000000000LL) )
     {

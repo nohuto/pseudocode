@@ -19,7 +19,7 @@ __int64 *__fastcall boost::detail::shared_count::shared_count(__int64 *a1, __int
   v8 = *(_QWORD **)(a4 + 16);
   try
   {
-    v9 = (char *)std::_Allocate<char>(*(_QWORD *)(a4 + 8) + 64LL, 0LL);
+    v9 = (char *)std::_Allocate<char>(*(_QWORD *)(a4 + 8) + 64LL);
     *v8 = v9 + 64;
     *a1 = (__int64)v9;
     v10 = *(_QWORD *)(a4 + 8);

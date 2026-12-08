@@ -35,10 +35,7 @@ __int64 __fastcall CCrossProcessControl<StaticControlData_V2,VolatileControlData
   {
     v4 = -2005139437;
 LABEL_3:
-    AudCPTraceLoggingErrorHelper(
-      "CCrossProcessControl<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V2>::Start",
-      0x655u,
-      (unsigned int)v4);
+    AudCPTraceLoggingErrorHelper("CCrossProcessControl<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V2>::Start");
     goto LABEL_4;
   }
   v4 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 8) + 72LL))(*(_QWORD *)(a1 + 8));
@@ -57,7 +54,7 @@ LABEL_3:
     {
       McTemplateU0p_EventWriteTransfer(v9, v8, *(_QWORD *)(v11 + 88));
     }
-    AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags", 0x62u, 2147500037LL);
+    AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags");
     _InterlockedAnd((volatile signed __int32 *)(v12 + 164), 0xFFFFFFFE);
     v4 = -2005139387;
     goto LABEL_3;

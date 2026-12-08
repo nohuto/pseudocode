@@ -12,18 +12,13 @@ struct tagQMSG *__fastcall FindMsgInsertionPoint(struct tagQ *const a1, struct t
   __int64 *i; // r14
   int v6; // eax
   __int64 v7; // rdx
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  __int64 v8; // rcx
   __int64 UserSessionState; // rax
-  __int64 v13; // rdi
-  __int64 v14; // rsi
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // rax
+  __int64 v10; // rdi
+  __int64 v11; // rsi
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // rax
   unsigned int FrameIdFromPointerMsgId; // ebx
 
   for ( i = (__int64 *)*((_QWORD *)a1 + 5); i; i = (__int64 *)*i )
@@ -40,19 +35,19 @@ struct tagQMSG *__fastcall FindMsgInsertionPoint(struct tagQ *const a1, struct t
     {
       break;
     }
-    if ( IsPointerInputClientMessage(*((_DWORD *)i + 6), *((unsigned int *)i + 6))
-      && IsPointerInputClientMessage(*((_DWORD *)a2 + 6), v7)
-      && (_DWORD)v8 != 595
-      && (_DWORD)v9 != 595 )
+    if ( IsPointerInputClientMessage(*((_DWORD *)i + 6))
+      && IsPointerInputClientMessage(*((_DWORD *)a2 + 6))
+      && (_DWORD)v7 != 595
+      && (_DWORD)v8 != 595 )
     {
-      UserSessionState = W32GetUserSessionState(v9, v8, v10, v11);
-      v13 = i[5];
-      v14 = *(_QWORD *)(UserSessionState + 3248);
-      v19 = W32GetUserSessionState(v16, v15, v17, v18);
+      UserSessionState = W32GetUserSessionState(v8, v7);
+      v10 = i[5];
+      v11 = *(_QWORD *)(UserSessionState + 3248);
+      v14 = W32GetUserSessionState(v13, v12);
       FrameIdFromPointerMsgId = CTouchProcessor::GetFrameIdFromPointerMsgId(
-                                  *(_QWORD *)(v19 + 3248),
+                                  *(_QWORD *)(v14 + 3248),
                                   *((_QWORD *)a2 + 5));
-      if ( (unsigned int)CTouchProcessor::GetFrameIdFromPointerMsgId(v14, v13) > FrameIdFromPointerMsgId )
+      if ( (unsigned int)CTouchProcessor::GetFrameIdFromPointerMsgId(v11, v10) > FrameIdFromPointerMsgId )
       {
         break;
       }

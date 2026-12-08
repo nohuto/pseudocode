@@ -63,7 +63,7 @@ __int64 __fastcall RtlpSubscribeWnfStateChangeNotificationInternal(
   {
     goto LABEL_5;
   }
-  if ( (unsigned int)RtlpInitializeWnf((__int64)&stru_1801D3278) )
+  if ( (unsigned int)RtlpInitializeWnf() )
   {
     v16 = RtlRunOnceComplete(&stru_1801D3278, 0, 0LL);
     if ( v16 >= 0 )

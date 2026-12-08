@@ -19,7 +19,7 @@ __int64 __fastcall KeVerifyContextXStateCetU(__int64 a1, _DWORD *a2, _QWORD *a3)
   __int64 result; // rax
   __int64 v14; // r10
   void *v15; // rax
-  __int64 v16; // r9
+  __int64 v16; // rdx
 
   if ( (a2[12] & 0x100040) != 0x100040 )
   {
@@ -142,24 +142,24 @@ __int64 __fastcall KeVerifyContextXStateCetU(__int64 a1, _DWORD *a2, _QWORD *a3)
   v14 = (int)a2[312];
   v15 = (void *)__readmsr(0x6A7u);
   *a3 = v15;
-  v16 = *(_QWORD *)((char *)a2 + v14 + 1232);
+  v16 = *(_QWORD *)((_BYTE *)a2 + v14 + 1232) & 0x800LL;
   if ( (*(_DWORD *)(a1 + 116) & 0x100000) != 0 )
   {
-    if ( (v16 & 0x800) == 0 )
+    if ( !v16 )
     {
-      *(_QWORD *)((char *)a2 + v14 + 1232) = v16 | 0x800;
+      *(_QWORD *)((char *)a2 + v14 + 1232) |= 0x800uLL;
       *(_QWORD *)v12 = 1LL;
       *((_QWORD *)v12 + 1) = v15;
       return 0LL;
     }
-    result = KiVerifyContextXStateCetUEnabled(v12, v15, (__int64)v12, v16);
+    result = KiVerifyContextXStateCetUEnabled(v12, v15);
     if ( (int)result < 0 )
     {
       return result;
     }
     return 0LL;
   }
-  if ( (v16 & 0x800) == 0 )
+  if ( !v16 )
   {
     return 0LL;
   }

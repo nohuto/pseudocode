@@ -26,7 +26,7 @@ _QWORD *__fastcall std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair
   v7 = operator new(88LL);
   a1[1] = v7;
   v8 = v7 + 4;
-  std::wstring::wstring(v7 + 4, (__int64)a4);
+  std::wstring::wstring(v7 + 4);
   v9 = a4[6];
   a4[6] = 0LL;
   v10 = a4[5];

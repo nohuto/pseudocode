@@ -22,7 +22,7 @@ __int64 __fastcall AzTelemetry::Details::DriverCallbackBase<_NDIS_MINIPORT_BLOCK
   v3 = 0LL;
   *(_QWORD *)a1 = &AzTelemetry::Details::DriverCallbackBase<_NDIS_MINIPORT_BLOCK,void>::`vftable';
   v4 = a2;
-  if ( (unsigned int)dword_1401226C0 <= 4 || (v6 = !tlgKeywordOn((__int64)&dword_1401226C0, 512LL, 0LL, a2), v7 = 1, v6) )
+  if ( (unsigned int)dword_1401226C0 <= 4 || (v6 = !tlgKeywordOn((__int64)&dword_1401226C0, 512LL), v7 = 1, v6) )
   {
     v7 = v3;
   }

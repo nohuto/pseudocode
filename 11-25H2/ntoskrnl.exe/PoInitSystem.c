@@ -135,32 +135,31 @@ bool __fastcall PoInitSystem(int a1, __int64 a2)
   __int64 v11; // rdx
   __int64 v12; // rcx
   int v13; // r8d
-  __int64 v14; // rcx
-  __int64 v15; // rdx
-  int v16; // r8d
-  __int64 v17; // rdx
-  int v18; // r8d
-  int v19; // esi
-  unsigned __int8 v20; // r14
-  int v21; // eax
-  __int64 v22; // rcx
-  int v23; // edx
-  __int64 v24; // rdx
-  int v25; // r8d
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  __int128 v29; // [rsp+40h] [rbp-20h] BYREF
-  __int64 v30; // [rsp+50h] [rbp-10h]
-  int v31; // [rsp+58h] [rbp-8h]
-  int v32; // [rsp+A0h] [rbp+40h] BYREF
+  __int64 v14; // rdx
+  int v15; // r8d
+  __int64 v16; // rdx
+  int v17; // r8d
+  int v18; // esi
+  unsigned __int8 v19; // r14
+  int v20; // eax
+  __int64 v21; // rcx
+  int v22; // edx
+  __int64 v23; // rdx
+  int v24; // r8d
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int128 v28; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v29; // [rsp+50h] [rbp-10h]
+  int v30; // [rsp+58h] [rbp-8h]
+  int v31; // [rsp+A0h] [rbp+40h] BYREF
   int Buffer; // [rsp+B0h] [rbp+50h] BYREF
   LARGE_INTEGER PerformanceFrequency; // [rsp+B8h] [rbp+58h] BYREF
 
   PopOsInitPhase = a1;
   PerformanceFrequency.QuadPart = 0LL;
-  v30 = 0LL;
-  v31 = 0;
   v29 = 0LL;
+  v30 = 0;
+  v28 = 0LL;
   if ( !a1 )
   {
     KeQueryPerformanceCounter(&PerformanceFrequency);
@@ -492,10 +491,10 @@ LABEL_67:
                                      &PerformanceFrequency);
             if ( TimebrokerServiceSid >= 0 )
             {
-              v32 = 1;
+              v31 = 1;
               PopErrataDisablePrimaryDeviceFastResume = 0;
-              EmClientQueryRuleState(&GUID_EM_RULE_DISABLE_DEVICE_FAST_RESUME, &v32);
-              if ( v32 == 2 )
+              EmClientQueryRuleState(&GUID_EM_RULE_DISABLE_DEVICE_FAST_RESUME, &v31);
+              if ( v31 == 2 )
               {
                 PopErrataDisablePrimaryDeviceFastResume = 1;
               }
@@ -532,26 +531,26 @@ LABEL_67:
     {
       return TimebrokerServiceSid >= 0;
     }
-    v19 = 2;
-    v20 = 1;
+    v18 = 2;
+    v19 = 1;
     if ( PopSkipTickPolicy )
     {
       if ( PopSkipTickPolicy != 1 )
       {
-        v19 = 0;
-        v21 = 0;
+        v18 = 0;
+        v20 = 0;
 LABEL_44:
-        PoSkipTickMode = v21;
-        PopDiagTraceSkipTick(v19 == 2, v20);
+        PoSkipTickMode = v20;
+        PopDiagTraceSkipTick(v18 == 2, v19);
         goto LABEL_45;
       }
-      v20 = 0;
-      if ( (int)HalGetInterruptTargetInformation(2, 0, (__int64)&v29) >= 0 )
+      v19 = 0;
+      if ( (int)HalGetInterruptTargetInformation(2, 0, (__int64)&v28) >= 0 )
       {
-        PopApicMode = HIDWORD(v30);
-        if ( HIDWORD(v30) == 3 )
+        PopApicMode = HIDWORD(v29);
+        if ( HIDWORD(v29) == 3 )
         {
-          PopApicClusterSize = v31;
+          PopApicClusterSize = v30;
           PoSkipTickMaxOpportunisticProcessors = 8;
         }
         PoSkipTickMode = !PopCheckSkipTick();
@@ -559,7 +558,7 @@ LABEL_45:
         PpmInitIllegalThrottleLogging();
         PopCheckShutdownMarker(a2);
         PopCheckAndClearBootError();
-        if ( (unsigned __int8)guard_dispatch_icall_no_overrides(v22)
+        if ( (unsigned __int8)guard_dispatch_icall_no_overrides(v21)
           || (unsigned int)(PoOffCrashConfigTable - 1) <= 2 && DWORD1(PoOffCrashConfigTable) )
         {
           PopDiagTraceAbnormalReset(SDWORD1(PoOffCrashConfigTable));
@@ -575,15 +574,15 @@ LABEL_45:
         {
           PopLogSleepDisabled(17, 7, 0LL, 0LL);
         }
-        v23 = 0;
+        v22 = 0;
         if ( (*(_BYTE *)(*(_QWORD *)(a2 + 240) + 2648LL) & 8) != 0 )
         {
           PopSecureLaunched = 1;
-          v23 = 4;
+          v22 = 4;
         }
         if ( (HvlpFlags & 2) != 0 || !VslVsmEnabled )
         {
-          if ( !v23 )
+          if ( !v22 )
           {
 LABEL_60:
             PopDeepSleepInitialize(3);
@@ -616,14 +615,14 @@ LABEL_60:
             PopCreateIdlePhaseWatchdog();
             PopInitializeSystemIdleDetection();
             PopHiberResumeXhciHandoffSkip = (*(_DWORD *)(*(_QWORD *)(a2 + 240) + 132LL) & 0x10000000) != 0;
-            PopSetupHighPerfPowerRequest((unsigned __int8)PopHiberResumeXhciHandoffSkip, v24, v25);
+            PopSetupHighPerfPowerRequest((unsigned __int8)PopHiberResumeXhciHandoffSkip, v23, v24);
             PpmEnableWmiInterface();
-            v26 = *(_QWORD *)(a2 + 240);
-            if ( (*(_DWORD *)(v26 + 2648) & 0x8000LL) != 0 )
+            v25 = *(_QWORD *)(a2 + 240);
+            if ( (*(_DWORD *)(v25 + 2648) & 0x8000LL) != 0 )
             {
               PopFasr = 1;
             }
-            BootAppSvnInfo = *(_OWORD *)(v26 + 4384);
+            BootAppSvnInfo = *(_OWORD *)(v25 + 4384);
             PopAcquirePolicyLock();
             PopCoalescingInitialize();
             PopReleasePolicyLock();
@@ -641,7 +640,7 @@ LABEL_60:
             PopCheckpointEfiRuntimeRedirected = (*(_DWORD *)(a2 + 264) & 2) != 0;
             TtmInit();
             PopReadErrataForIncorrectLidNotification();
-            PopLidReliabilityInit(v27);
+            PopLidReliabilityInit(v26);
             PopEvaluateInputSuppressionRequired();
             PopSetupUsb4DisplayPresenceNotification();
             PopPowerButtonSuppressionInit();
@@ -654,23 +653,23 @@ LABEL_60:
         }
         else
         {
-          LOBYTE(v23) = 23;
+          LOBYTE(v22) = 23;
         }
-        PopLogSleepDisabled(21, v23, 0LL, 0LL);
+        PopLogSleepDisabled(21, v22, 0LL, 0LL);
         goto LABEL_60;
       }
     }
-    v21 = 2;
+    v20 = 2;
     goto LABEL_44;
   }
   PoFxRegisterDebugger();
   HalReportResourceUsage(1);
   PopBatteryInitPhaseTwo();
-  TimebrokerServiceSid = PpmEventInitialize(v14);
+  TimebrokerServiceSid = PpmEventInitialize();
   if ( TimebrokerServiceSid >= 0 )
   {
     KeRegisterProcessorChangeCallback(PopNewProcessorCallback, 0LL, 0);
-    PpmAcquireLock((struct _KTHREAD **)&PpmPerfPolicyLock, v15, v16);
+    PpmAcquireLock((struct _KTHREAD **)&PpmPerfPolicyLock, v14, v15);
     PopInitializeHeteroProcessors(1);
     PpmReleaseLock(&PpmPerfPolicyLock);
     if ( PpmPerfArtificialDomainSetting != -1 )
@@ -682,7 +681,7 @@ LABEL_60:
     if ( TimebrokerServiceSid >= 0 )
     {
       PpmCheckInitProcessors(0, 1);
-      PpmAcquireLock(&PopFxSystemLatencyLock, v17, v18);
+      PpmAcquireLock(&PopFxSystemLatencyLock, v16, v17);
       PoFxSendSystemLatencyUpdate();
       PpmReleaseLock((__int64 *)&PopFxSystemLatencyLock);
       PopPdcCsCheckSystemVolumeDevice();

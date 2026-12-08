@@ -71,7 +71,7 @@ LABEL_5:
   *a1 = v8;
   if ( v3 )
   {
-    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)a1, v8);
+    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)a1);
   }
   return CurrentThread;
 }

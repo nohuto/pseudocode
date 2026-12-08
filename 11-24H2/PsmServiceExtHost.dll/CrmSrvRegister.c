@@ -35,7 +35,7 @@ __int64 __fastcall CrmSrvRegister(_RTL_SRWLOCK **a1, int a2, const wchar_t *a3, 
       v12 = CrmRegistrationStart((__int64)v11, a4, a2, a5);
       if ( v12 < 0 )
       {
-        CrmRegistrationCleanup(v11, 1LL);
+        CrmRegistrationCleanup(v11, 1);
         HampFreeHeap(v11);
         v10 = v12;
       }

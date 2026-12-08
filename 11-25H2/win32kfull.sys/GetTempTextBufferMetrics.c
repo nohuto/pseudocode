@@ -12,7 +12,7 @@ void __fastcall GetTempTextBufferMetrics(struct _STROBJ *a1, struct ERECTL *a2)
 {
   struct _GLYPHPOS *pgp; // rsi
   int v5; // edx
-  ULONG cGlyphs; // r9d
+  unsigned int cGlyphs; // r9d
   __int64 i; // r8
   GLYPHBITS *pgb; // r15
   int v9; // r11d
@@ -28,11 +28,10 @@ void __fastcall GetTempTextBufferMetrics(struct _STROBJ *a1, struct ERECTL *a2)
   unsigned int v19; // r9d
   struct _GLYPHPOS *v20; // r14
   struct _FONTOBJ **v21; // rcx
-  ULONG GlyphData; // eax
-  ULONG v23; // edx
-  bool v24; // cf
-  unsigned int v25; // [rsp+60h] [rbp+40h] BYREF
-  struct _GLYPHPOS *v26; // [rsp+68h] [rbp+48h] BYREF
+  ULONG v22; // edx
+  bool v23; // cf
+  unsigned int v24; // [rsp+60h] [rbp+40h] BYREF
+  struct _GLYPHPOS *v25; // [rsp+68h] [rbp+48h] BYREF
 
   *(RECTL *)a2 = a1->rclBkGround;
   if ( !a1->ulCharInc )
@@ -40,8 +39,8 @@ void __fastcall GetTempTextBufferMetrics(struct _STROBJ *a1, struct ERECTL *a2)
     pgp = a1->pgp;
     v5 = 0;
     cGlyphs = a1->cGlyphs;
-    v26 = pgp;
-    v25 = cGlyphs;
+    v25 = pgp;
+    v24 = cGlyphs;
     if ( !pgp )
     {
       a1[1].cGlyphs = 0;
@@ -100,17 +99,17 @@ LABEL_22:
       pwszOrg = (int)a1[4].pwszOrg;
       if ( (pwszOrg & 0x1400) != 0 )
       {
-        v17 = STROBJ_bEnumLinked((struct ESTROBJ *)a1, &v25, &v26);
-        cGlyphs = v25;
+        v17 = STROBJ_bEnumLinked((struct ESTROBJ *)a1, &v24, &v25);
+        cGlyphs = v24;
         v5 = v17;
-        pgp = v26;
+        pgp = v25;
         continue;
       }
       cGlyphs = a1->cGlyphs;
       if ( (pwszOrg & 2) != 0 )
       {
         pgp = *(struct _GLYPHPOS **)&a1[1].rclBkGround.top;
-        v26 = pgp;
+        v25 = pgp;
         goto LABEL_26;
       }
       v18 = a1[1].cGlyphs;
@@ -118,18 +117,18 @@ LABEL_22:
       if ( v19
         && (v20 = (struct _GLYPHPOS *)(*(_QWORD *)&a1[1].rclBkGround.top + 24 * v18),
             (v21 = *(struct _FONTOBJ ***)&a1[1].ulCharInc) != 0LL)
-        && (GlyphData = RFONTOBJ::cGetGlyphData(v21, v19, v20), (cGlyphs = GlyphData) != 0) )
+        && (cGlyphs = RFONTOBJ::cGetGlyphData(v21, v19, v20)) != 0 )
       {
-        v23 = a1[1].cGlyphs;
-        if ( v23 && a1->ulCharInc )
+        v22 = a1[1].cGlyphs;
+        if ( v22 && a1->ulCharInc )
         {
-          vGetPosInfo((__int64)a1, v23, &v20->ptl, GlyphData);
+          vGetPosInfo((__int64)a1, v22, &v20->ptl);
         }
         a1[1].cGlyphs += cGlyphs;
         pgp = v20;
-        v24 = a1[1].cGlyphs < a1->cGlyphs;
-        v26 = v20;
-        v5 = v24;
+        v23 = a1[1].cGlyphs < a1->cGlyphs;
+        v25 = v20;
+        v5 = v23;
       }
       else
       {
@@ -137,7 +136,7 @@ LABEL_22:
 LABEL_26:
         v5 = 0;
       }
-      v25 = cGlyphs;
+      v24 = cGlyphs;
     }
   }
 }

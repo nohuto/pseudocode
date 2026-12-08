@@ -10,40 +10,38 @@
  */
 
 __int64 __fastcall winrt::impl::produce_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplication,void>::Release(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  volatile signed __int64 *v3; // rdi
-  signed __int64 v4; // rax
-  unsigned __int32 v5; // ebx
-  signed __int64 v7; // rtt
+  volatile signed __int64 *v1; // rdi
+  signed __int64 v2; // rax
+  unsigned __int32 v3; // ebx
+  signed __int64 v5; // rtt
 
-  v3 = (volatile signed __int64 *)((a1 - 24) & -(__int64)(a1 != 0));
-  v4 = std::_Atomic_storage<unsigned __int64,8>::load((__int64)(v3 + 2), 0LL, a3);
-  while ( v4 >= 0 )
+  v1 = (volatile signed __int64 *)((a1 - 24) & -(__int64)(a1 != 0));
+  v2 = std::_Atomic_storage<unsigned __int64,8>::load((__int64)(v1 + 2), 0LL);
+  while ( v2 >= 0 )
   {
-    v5 = v4 - 1;
-    v7 = v4;
-    v4 = _InterlockedCompareExchange64(v3 + 2, v4 - 1, v4);
-    if ( v7 == v4 )
+    v3 = v2 - 1;
+    v5 = v2;
+    v2 = _InterlockedCompareExchange64(v1 + 2, v2 - 1, v2);
+    if ( v5 == v2 )
     {
       goto LABEL_5;
     }
   }
-  v5 = _InterlockedDecrement((volatile signed __int32 *)(2 * v4 + 24));
-  if ( !v5 )
+  v3 = _InterlockedDecrement((volatile signed __int32 *)(2 * v2 + 24));
+  if ( !v3 )
   {
-    winrt::impl::weak_ref<1,1>::Release((volatile signed __int32 *)(2 * v4));
+    winrt::impl::weak_ref<1,1>::Release((volatile signed __int32 *)(2 * v2));
   }
 LABEL_5:
-  if ( !v5 )
+  if ( !v3 )
   {
-    std::_Atomic_storage<unsigned __int64,8>::store((_QWORD *)v3 + 2);
-    if ( v3 )
+    std::_Atomic_storage<unsigned __int64,8>::store((_QWORD *)v1 + 2);
+    if ( v1 )
     {
-      (*(void (__fastcall **)(volatile signed __int64 *, __int64))(*v3 + 8))(v3, 1LL);
+      (*(void (__fastcall **)(volatile signed __int64 *, __int64))(*v1 + 8))(v1, 1LL);
     }
   }
-  return v5;
+  return v3;
 }

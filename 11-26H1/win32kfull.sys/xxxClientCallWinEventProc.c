@@ -47,7 +47,7 @@ __int64 __fastcall xxxClientCallWinEventProc(__int64 a1, __int64 *a2, __int64 a3
   v16 = *(_DWORD *)(a3 + 44);
   v17 = *(_DWORD *)(a3 + 48);
   v18 = *(_DWORD *)(a3 + 52);
-  LODWORD(Destination) = GET_USERCRIT_DISPOSITION(a1, a2);
+  LODWORD(Destination) = GET_USERCRIT_DISPOSITION();
   v6 = 1;
   HIDWORD(Destination) = 1;
   if ( (_DWORD)Destination )

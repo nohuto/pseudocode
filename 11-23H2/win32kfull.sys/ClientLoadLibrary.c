@@ -17,28 +17,27 @@
 __int64 __fastcall ClientLoadLibrary(char **a1, char **a2)
 {
   unsigned __int8 *v4; // rdi
-  __int64 v5; // rdx
-  int v6; // ebx
-  __int64 *v7; // rcx
-  __int64 v8; // rbx
-  _BYTE v10[4]; // [rsp+30h] [rbp-2A8h] BYREF
-  int v11; // [rsp+34h] [rbp-2A4h] BYREF
+  int v5; // ebx
+  __int64 *v6; // rcx
+  __int64 v7; // rbx
+  _BYTE v9[4]; // [rsp+30h] [rbp-2A8h] BYREF
+  int v10; // [rsp+34h] [rbp-2A4h] BYREF
   ULONG_PTR RegionSize; // [rsp+38h] [rbp-2A0h] BYREF
-  unsigned __int64 v13; // [rsp+40h] [rbp-298h] BYREF
-  __int128 v14; // [rsp+48h] [rbp-290h] BYREF
-  __int64 v15; // [rsp+58h] [rbp-280h]
-  __int64 v16; // [rsp+60h] [rbp-278h]
-  unsigned __int8 v17[80]; // [rsp+70h] [rbp-268h] BYREF
-  unsigned __int8 v18[512]; // [rsp+C0h] [rbp-218h] BYREF
+  unsigned __int64 v12; // [rsp+40h] [rbp-298h] BYREF
+  __int128 v13; // [rsp+48h] [rbp-290h] BYREF
+  __int64 v14; // [rsp+58h] [rbp-280h]
+  __int64 v15; // [rsp+60h] [rbp-278h]
+  unsigned __int8 v16[80]; // [rsp+70h] [rbp-268h] BYREF
+  unsigned __int8 v17[512]; // [rsp+C0h] [rbp-218h] BYREF
 
-  memset_0(v17, 0, 0x48uLL);
-  v13 = 0LL;
-  v11 = 0;
+  memset_0(v16, 0, 0x48uLL);
+  v12 = 0LL;
+  v10 = 0;
   v4 = AllocCallbackMessage(
          72,
          2u,
          *((unsigned __int16 *)a2 + 1) + (unsigned __int64)*((unsigned __int16 *)a1 + 1),
-         v18,
+         v17,
          1,
          0x200uLL);
   RegionSize = (ULONG_PTR)v4;
@@ -47,11 +46,11 @@ __int64 __fastcall ClientLoadLibrary(char **a1, char **a2)
     return 0LL;
   }
   PtiCurrentShared();
+  v13 = 0LL;
   v14 = 0LL;
-  v15 = 0LL;
-  if ( v4 != v17 && v4 != v18 )
+  if ( v4 != v16 && v4 != v17 )
   {
-    PushW32ThreadLock((__int64)v4, &v14, (__int64)Win32FreePool);
+    PushW32ThreadLock((__int64)v4, &v13, (__int64)Win32FreePool);
   }
   *((_WORD *)v4 + 20) = *(_WORD *)a1;
   *((_WORD *)v4 + 21) = *((_WORD *)a1 + 1);
@@ -73,35 +72,35 @@ __int64 __fastcall ClientLoadLibrary(char **a1, char **a2)
   {
     goto LABEL_17;
   }
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v10, v5);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v9);
   EtwTraceBeginCallback(75LL);
   *((_QWORD *)v4 + 2) = 0LL;
-  v6 = KeUserModeCallback(75LL, (__int64)v4, *(unsigned int *)v4, (__int64)&v13, (__int64)&v11);
+  v5 = KeUserModeCallback(75LL, (__int64)v4, *(unsigned int *)v4, (__int64)&v12, (__int64)&v10);
   EtwTraceEndCallback(75LL);
-  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v10);
-  if ( v6 >= 0 && v11 == 24 )
+  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v9);
+  if ( v5 >= 0 && v10 == 24 )
   {
-    v7 = (__int64 *)v13;
-    if ( v13 + 8 < v13 || v13 + 8 > MmUserProbeAddress )
+    v6 = (__int64 *)v12;
+    if ( v12 + 8 < v12 || v12 + 8 > MmUserProbeAddress )
     {
-      v7 = (__int64 *)MmUserProbeAddress;
+      v6 = (__int64 *)MmUserProbeAddress;
     }
-    v8 = *v7;
-    v16 = *v7;
+    v7 = *v6;
+    v15 = *v6;
   }
   else
   {
 LABEL_17:
-    v8 = 0LL;
+    v7 = 0LL;
   }
-  if ( v4 != v17 && v4 != v18 )
+  if ( v4 != v16 && v4 != v17 )
   {
     if ( *((_QWORD *)v4 + 4) )
     {
       RegionSize = 0LL;
       ZwFreeVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, (PVOID *)v4 + 4, &RegionSize, 0x8000u);
     }
-    PopAndFreeAlwaysW32ThreadLock((__int64)&v14);
+    PopAndFreeAlwaysW32ThreadLock((__int64)&v13);
   }
-  return v8;
+  return v7;
 }

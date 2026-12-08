@@ -50,7 +50,7 @@ void __fastcall MiRevertValidPte(__int64 a1, unsigned __int64 a2, int a3, unsign
   BOOL v26; // r12d
   unsigned __int64 v27; // r14
   unsigned __int64 v28; // r13
-  __int64 v29; // rcx
+  volatile __int64 v29; // rcx
   __int64 v30; // rdi
   __int64 v31; // rdi
   unsigned __int64 v32; // rbx
@@ -387,7 +387,7 @@ LABEL_40:
     {
       MiRewritePteWithLockBit(
         (__int64)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26],
-        v27,
+        (volatile __int64 *)v27,
         v24);
     }
     else
@@ -435,7 +435,7 @@ LABEL_44:
         v30 |= 0x8000000000000000uLL;
       }
       *(_QWORD *)v27 = v30;
-      MiWritePteShadow(v27, v30);
+      MiWritePteShadow(v27);
     }
 LABEL_45:
     v27 += 8LL;

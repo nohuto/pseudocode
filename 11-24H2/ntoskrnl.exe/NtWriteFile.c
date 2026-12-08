@@ -90,7 +90,7 @@ LABEL_39:
     {
       ExHandleLogBadReference(KernelTime, v9, KeGetCurrentThread()->PreviousMode);
     }
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
     return STATUS_INVALID_HANDLE;
   }
   _m_prefetchw(v15);
@@ -173,7 +173,7 @@ LABEL_31:
   LODWORD(v18) = v33[1];
   v19 = v33[0];
 LABEL_18:
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   ObpTraceObjectReferenceIfActive((int)HandlePointer, 1LL, 1953261124LL);
   if ( (POBJECT_TYPE *)ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ *((unsigned __int8 *)HandlePointer + 24) ^ (unsigned __int64)BYTE1(HandlePointer)] != IoFileObjectType )
   {

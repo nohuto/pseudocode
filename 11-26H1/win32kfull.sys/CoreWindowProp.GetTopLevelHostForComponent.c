@@ -14,31 +14,22 @@
  *     ?IsComponent@CoreWindowProp@@SAHPEBUtagWND@@@Z
  */
 
-struct tagWND *__fastcall CoreWindowProp::GetTopLevelHostForComponent(
-        const struct tagWND *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+struct tagWND *__fastcall CoreWindowProp::GetTopLevelHostForComponent(const struct tagWND *a1, __int64 a2)
 {
-  const struct tagWND *v5; // rbx
+  const struct tagWND *v3; // rbx
+  const struct tagWND *Host; // rax
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  struct tagWND *Host; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
 
-  v5 = 0LL;
-  if ( (unsigned int)CoreWindowProp::IsComponent(a1, a2, a3, a4) )
+  v3 = 0LL;
+  if ( (unsigned int)CoreWindowProp::IsComponent(a1, a2) )
   {
-    v5 = a1;
+    v3 = a1;
     do
     {
-      Host = CoreWindowProp::GetHost(v5, v6, v7, v8);
-      v5 = Host;
+      Host = CoreWindowProp::GetHost(v3);
+      v3 = Host;
     }
-    while ( Host && (unsigned int)CoreWindowProp::IsComponent(Host, v11, v12, v13) );
+    while ( Host && (unsigned int)CoreWindowProp::IsComponent(Host, v6) );
   }
-  return v5;
+  return v3;
 }

@@ -101,9 +101,7 @@ void __fastcall lambda_017e4516d3db66192a06ba57bc482270_::operator()(unsigned in
     winrt::impl::consume_Windows_Internal_Shell_WindowSnapping_IGuidedSnapAssistHost<winrt::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistHost>::SetRegions(
       &v14,
       &v18);
-    winrt::impl::consume_Windows_Internal_Shell_WindowSnapping_IGuidedSnapAssistHost<winrt::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistHost>::PreviousActiveWindow(
-      &v14,
-      *(_QWORD *)(v8 + 40));
+    winrt::impl::consume_Windows_Internal_Shell_WindowSnapping_IGuidedSnapAssistHost<winrt::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistHost>::PreviousActiveWindow(&v14);
     v10 = (__m128)_mm_loadu_si128((const __m128i *)(v8 + 24));
     v11 = _mm_shuffle_ps(v10, v10, 85).m128_f32[0];
     LODWORD(v21) = (int)v10.m128_f32[0];

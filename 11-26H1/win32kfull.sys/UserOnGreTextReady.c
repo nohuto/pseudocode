@@ -22,43 +22,42 @@ __int64 UserOnGreTextReady()
   int v6; // esi
   struct _UNICODE_STRING *v7; // rdi
   int v8; // ebx
-  __int64 v9; // r8
-  unsigned int v10; // ebx
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // rdx
-  __int64 v15; // rdx
-  __int128 v16; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v17; // [rsp+30h] [rbp-28h]
+  unsigned int v9; // ebx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rdx
+  __int64 v14; // rdx
+  __int128 v15; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v16; // [rsp+30h] [rbp-28h]
 
-  v17 = -1LL;
-  v16 = 0LL;
+  v16 = -1LL;
+  v15 = 0LL;
   EnterCrit(1LL, 0LL);
   DrvGetLogPixels(v1, v0);
   UserReinitializeStockFonts();
   xxxLW_LoadFonts(0LL, v2);
-  ProfileUserName = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v16);
+  ProfileUserName = (struct _UNICODE_STRING *)CreateProfileUserName((__int64)&v15);
   v6 = 0;
   v7 = ProfileUserName;
   if ( ProfileUserName )
   {
     v8 = xxxSetWindowNCMetrics(ProfileUserName, 0LL, -1);
-    SetMinMetrics(v7, 0LL, v9);
+    SetMinMetrics(v7, 0LL);
     LOBYTE(v6) = v8 != 0;
-    v10 = (unsigned int)SetIconMetrics(v7, 0LL) != 0 ? v6 : 0;
-    UserSessionSwitchLeaveCrit(v12, v11);
-    if ( v17 != -1 )
+    v9 = (unsigned int)SetIconMetrics(v7, 0LL) != 0 ? v6 : 0;
+    UserSessionSwitchLeaveCrit(v11, v10);
+    if ( v16 != -1 )
     {
-      PopAndFreeAlwaysW32ThreadLock((__int64)&v16, v13);
+      PopAndFreeAlwaysW32ThreadLock((__int64)&v15, v12);
     }
-    return v10;
+    return v9;
   }
   else
   {
     UserSessionSwitchLeaveCrit(v5, v4);
-    if ( v17 != -1 )
+    if ( v16 != -1 )
     {
-      PopAndFreeAlwaysW32ThreadLock((__int64)&v16, v15);
+      PopAndFreeAlwaysW32ThreadLock((__int64)&v15, v14);
     }
     return 0LL;
   }

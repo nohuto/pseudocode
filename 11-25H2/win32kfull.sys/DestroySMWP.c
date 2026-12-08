@@ -31,7 +31,7 @@ void __fastcall DestroySMWP(__int64 a1, __int64 a2)
   if ( (*(_DWORD *)(a1 + 24) & 2) != 0 )
   {
     v4 = _HMPheFromObjectWorker(a1);
-    if ( !*(_DWORD *)(W32GetUserSessionState(v6, v5) + 20944) && IS_USERCRIT_OWNED_EXCLUSIVE(a1, a2) )
+    if ( !*(_DWORD *)(W32GetUserSessionState(v6, v5) + 20944) && IS_USERCRIT_OWNED_EXCLUSIVE() )
     {
       if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 20952) )
       {

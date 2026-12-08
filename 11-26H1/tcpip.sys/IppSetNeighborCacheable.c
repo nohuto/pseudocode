@@ -18,7 +18,7 @@ __int64 __fastcall IppSetNeighborCacheable(__int64 a1, char a2)
 
   if ( a2 )
   {
-    result = IppDereferenceNeighborRaw(a1, 1LL, a1) >> 1;
+    result = IppDereferenceNeighborRaw(a1, 1LL) >> 1;
     if ( !result )
     {
       _InterlockedAdd((volatile signed __int32 *)(*(_QWORD *)(v4 + 8) + 316LL), v3);

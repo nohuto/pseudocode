@@ -170,7 +170,7 @@ __int64 __fastcall GetPointerDeviceRects(__int64 a1, _OWORD *a2, __m128i *a3)
     }
     goto LABEL_12;
   }
-  EnsurePointerDeviceHasMonitor(v39, v7);
+  EnsurePointerDeviceHasMonitor(v39);
   if ( !a2 )
   {
     goto LABEL_33;

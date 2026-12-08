@@ -87,83 +87,75 @@
  *     GetSharedPropForFilteredProcesses
  */
 
-__int64 __fastcall GetProp(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall GetProp(__int64 a1, __int64 a2, unsigned int a3)
 {
-  __int64 v4; // rdi
-  unsigned int v5; // ebp
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
+  __int64 v3; // rdi
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   __int64 UserSessionState; // rax
-  int v15; // ebx
-  __int64 v16; // rcx
-  tagObjLock **v17; // rdi
-  __int64 v18; // rdx
+  int v10; // ebx
+  __int64 v11; // rcx
+  tagObjLock **v12; // rdi
+  __int64 v13; // rdx
   __int64 Prop; // rbx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v23; // rax
-  __int128 v24; // [rsp+30h] [rbp-88h] BYREF
-  char v25; // [rsp+40h] [rbp-78h]
-  char v26; // [rsp+48h] [rbp-70h]
+  __int64 v16; // rax
+  __int128 v17; // [rsp+30h] [rbp-88h] BYREF
+  char v18; // [rsp+40h] [rbp-78h]
+  char v19; // [rsp+48h] [rbp-70h]
   _KAPC_STATE ApcState; // [rsp+50h] [rbp-68h] BYREF
 
-  v4 = *(_QWORD *)(a1 + 144);
-  v5 = a3;
-  v25 = 0;
-  W32GetUserSessionState(a1, a2, a3, a4);
-  v24 = 0LL;
-  v26 = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v9, v8) == 1 )
+  v3 = *(_QWORD *)(a1 + 144);
+  v18 = 0;
+  W32GetUserSessionState(a1, a2);
+  v17 = 0LL;
+  v19 = 0;
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
   {
-    v26 = 1;
-    UserSessionState = W32GetUserSessionState(v11, v10, v12, v13);
-    v15 = 0;
-    v16 = 0LL;
-    if ( v4 != UserSessionState + 43624 )
+    v19 = 1;
+    UserSessionState = W32GetUserSessionState(v8, v7);
+    v10 = 0;
+    v11 = 0LL;
+    if ( v3 != UserSessionState + 43624 )
     {
-      v16 = v4;
+      v11 = v3;
     }
-    *(_QWORD *)&v24 = v16;
-    v17 = (tagObjLock **)&v24;
+    *(_QWORD *)&v17 = v11;
+    v12 = (tagObjLock **)&v17;
     do
     {
-      if ( *v17 )
+      if ( *v12 )
       {
-        tagObjLock::LockExclusive(*v17);
+        tagObjLock::LockExclusive(*v12);
       }
-      ++v15;
-      ++v17;
+      ++v10;
+      ++v12;
     }
-    while ( !v15 );
-    v25 = 1;
+    while ( !v10 );
+    v18 = 1;
   }
-  Prop = RealGetProp(*(_QWORD *)(a1 + 144), a2, v5);
-  if ( !Prop && !v5 && (*(_DWORD *)(a1 + 384) & 1) != 0 )
+  Prop = RealGetProp(*(_QWORD *)(a1 + 144), a2, a3);
+  if ( !Prop && !a3 && (*(_DWORD *)(a1 + 384) & 1) != 0 )
   {
     if ( (_WORD)a2 == 0xA914 )
     {
-      if ( v25 && v26 && (_QWORD)v24 )
+      if ( v18 && v19 && (_QWORD)v17 )
       {
-        tagObjLock::UnLockExclusive((tagObjLock *)v24);
+        tagObjLock::UnLockExclusive((tagObjLock *)v17);
       }
       return 0LL;
     }
-    LockRefactorStagingAssertOwned(*(struct _KTHREAD ***)(a1 + 144), v18, v20, v21);
-    v23 = *(_QWORD *)(a1 + 16);
+    LockRefactorStagingAssertOwned(*(struct _KTHREAD ***)(a1 + 144), v13);
+    v16 = *(_QWORD *)(a1 + 16);
     memset(&ApcState, 0, sizeof(ApcState));
-    KeStackAttachProcess(**(PRKPROCESS **)(v23 + 456), &ApcState);
+    KeStackAttachProcess(**(PRKPROCESS **)(v16 + 456), &ApcState);
     Prop = GetSharedPropForFilteredProcesses((const struct tagWND *)a1, a2);
     KeUnstackDetachProcess(&ApcState);
   }
-  if ( v25 && v26 )
+  if ( v18 && v19 )
   {
-    if ( (_QWORD)v24 )
+    if ( (_QWORD)v17 )
     {
-      tagObjLock::UnLockExclusive((tagObjLock *)v24);
+      tagObjLock::UnLockExclusive((tagObjLock *)v17);
     }
   }
   return Prop;

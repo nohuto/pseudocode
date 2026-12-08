@@ -19,15 +19,11 @@
 __int64 __fastcall AdvancedWindowPos::CWindowAction::CWindowAction(__int64 a1, char a2)
 {
   __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
 
   memset_0((void *)a1, 0, 0xB8uLL);
   CThreadLockedCurrentMonitorTopologyPtr::CThreadLockedCurrentMonitorTopologyPtr(
     (CThreadLockedCurrentMonitorTopologyPtr *)(a1 + 184),
-    v4,
-    v5,
-    v6);
+    v4);
   *(_QWORD *)(a1 + 168) = *(_QWORD *)(a1 + 184);
   if ( (a2 & 1) != 0 )
   {

@@ -22,94 +22,93 @@ __int64 __fastcall xxxSetDeskWallpaper(struct _UNICODE_STRING *a1, __int64 a2)
 {
   int v4; // esi
   __int64 v5; // r8
-  __int64 v6; // r8
-  __int64 v7; // rbx
-  char *v8; // rcx
-  __int16 v9; // ax
-  char *v10; // rax
-  struct tagTHREADINFO *v11; // rax
+  __int64 v6; // rbx
+  char *v7; // rcx
+  __int16 v8; // ax
+  char *v9; // rax
+  struct tagTHREADINFO *v10; // rax
   struct tagWND *ShellWindow; // rdi
-  __int64 v13; // rcx
-  __int64 v14; // rbx
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
+  __int64 v12; // rcx
+  __int64 v13; // rbx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // r9
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r8
+  __int64 v21; // r9
   __int64 CurrentProcess; // rax
-  unsigned int v24; // ebx
-  const struct tagTHREADINFO *v26; // rax
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  void *v29; // rax
-  __int64 v30; // rdx
+  unsigned int v23; // ebx
+  const struct tagTHREADINFO *v25; // rax
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  void *v28; // rax
+  __int64 v29; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-238h] BYREF
-  _BYTE v32[4]; // [rsp+40h] [rbp-228h] BYREF
-  char v33[524]; // [rsp+44h] [rbp-224h] BYREF
+  _BYTE v31[4]; // [rsp+40h] [rbp-228h] BYREF
+  char v32[524]; // [rsp+44h] [rbp-224h] BYREF
 
-  memset_0(v32, 0, 0x204uLL);
+  memset_0(v31, 0, 0x204uLL);
   v4 = 0;
-  GetCurrentWallpaperSettings(a1, (struct tagWALLPAPERSETTINGS *)v32, v5);
+  GetCurrentWallpaperSettings(a1, (struct tagWALLPAPERSETTINGS *)v31);
   if ( (unsigned __int64)(a2 - 1) > 0xFFFFFFFFFFFFFFFDuLL )
   {
-    LoadWallpaperFilenameFromRegistry((__int64)a1, v33, 0x100u);
+    LoadWallpaperFilenameFromRegistry((__int64)a1, v32, 0x100u);
   }
   else if ( a2 != -2 )
   {
-    v6 = 256LL;
-    v7 = a2 - (_QWORD)v33;
-    v8 = v33;
+    v5 = 256LL;
+    v6 = a2 - (_QWORD)v32;
+    v7 = v32;
     do
     {
-      if ( v6 == -2147483390 )
+      if ( v5 == -2147483390 )
       {
         break;
       }
-      v9 = *(_WORD *)&v8[v7];
-      if ( !v9 )
+      v8 = *(_WORD *)&v7[v6];
+      if ( !v8 )
       {
         break;
       }
-      *(_WORD *)v8 = v9;
-      v8 += 2;
-      --v6;
+      *(_WORD *)v7 = v8;
+      v7 += 2;
+      --v5;
     }
-    while ( v6 );
-    v10 = v8 - 2;
-    if ( v6 )
+    while ( v5 );
+    v9 = v7 - 2;
+    if ( v5 )
     {
-      v10 = v8;
+      v9 = v7;
     }
-    *(_WORD *)v10 = 0;
+    *(_WORD *)v9 = 0;
   }
-  v11 = PtiCurrent();
-  ShellWindow = _GetShellWindow(*((struct tagDESKTOP **)v11 + 61));
-  v14 = *(_QWORD *)(W32GetUserGdiSessionState(v13) + 40);
-  if ( (PsGetCurrentProcess(v16, v15, v17, v18) == v14
-     || (CurrentProcess = PsGetCurrentProcess(v20, v19, v21, v22), (unsigned int)PsIsProtectedProcess(CurrentProcess)))
+  v10 = PtiCurrent();
+  ShellWindow = _GetShellWindow(*((struct tagDESKTOP **)v10 + 61));
+  v13 = *(_QWORD *)(W32GetUserGdiSessionState(v12) + 40);
+  if ( (PsGetCurrentProcess(v15, v14, v16, v17) == v13
+     || (CurrentProcess = PsGetCurrentProcess(v19, v18, v20, v21), (unsigned int)PsIsProtectedProcess(CurrentProcess)))
     && ShellWindow )
   {
     Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)ShellWindow);
-    v24 = xxxSendNotifyMessage(ShellWindow, 0x34u, 5uLL, 0LL, 1);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v30);
+    v23 = xxxSendNotifyMessage(ShellWindow, 0x34u, 5uLL, 0LL, 1);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v29);
   }
   else
   {
     v4 = 1;
-    v24 = SetGlobalWallpaperSettings((const struct tagWALLPAPERSETTINGS *)v32, v19, v21);
+    v23 = SetGlobalWallpaperSettings((const struct tagWALLPAPERSETTINGS *)v31, v18);
   }
-  if ( v24 && v4 )
+  if ( v23 && v4 )
   {
-    v26 = PtiCurrent();
-    if ( (unsigned int)IsThreadDesktopComposed(v26) )
+    v25 = PtiCurrent();
+    if ( (unsigned int)IsThreadDesktopComposed(v25) )
     {
-      v29 = (void *)ReferenceDwmApiPort(v28, v27);
-      DwmAsyncNotifyWallpaperChange(v29);
+      v28 = (void *)ReferenceDwmApiPort(v27, v26);
+      DwmAsyncNotifyWallpaperChange(v28);
     }
     xxxNotifyShellOfWallpaperChange();
   }
-  return v24;
+  return v23;
 }

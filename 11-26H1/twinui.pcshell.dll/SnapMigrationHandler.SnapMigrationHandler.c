@@ -30,9 +30,7 @@ SnapMigrationHandler *__fastcall SnapMigrationHandler::SnapMigrationHandler(
   __int64 v12[2]; // [rsp+40h] [rbp-10h] BYREF
   __int64 v13; // [rsp+88h] [rbp+38h] BYREF
 
-  winrt::implements<SnapMigrationHandler,winrt::Windows::Foundation::IInspectable>::implements<SnapMigrationHandler,winrt::Windows::Foundation::IInspectable>(
-    (__int64)this,
-    (__int64)a2);
+  winrt::implements<SnapMigrationHandler,winrt::Windows::Foundation::IInspectable>::implements<SnapMigrationHandler,winrt::Windows::Foundation::IInspectable>((__int64)this);
   *(_QWORD *)this = &SnapMigrationHandler::`vftable';
   *((_QWORD *)this + 3) = 0LL;
   *((_QWORD *)this + 4) = 0LL;

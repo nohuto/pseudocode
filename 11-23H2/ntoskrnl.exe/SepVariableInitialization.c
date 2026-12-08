@@ -1070,5 +1070,5 @@ bool SepVariableInitialization()
   while ( v39 );
   LowboxSessionMapLock = 0LL;
   g_SessionLowboxMap = 0LL;
-  return (int)SepInitializeSharedSidMap((__int64)v40, 0LL) >= 0;
+  return (int)SepInitializeSharedSidMap() >= 0;
 }

@@ -133,7 +133,7 @@ __int64 __fastcall KeUpdateThreadTag(__int64 a1, int a2)
     v8 = 0;
     v9 = 0;
     _disable();
-    KiEndThreadCycleAccumulation((__int64)CurrentPrcb, a1, 0LL, 0LL);
+    KiEndThreadCycleAccumulation((__int64)CurrentPrcb, a1, 0LL);
     v10 = v69;
     if ( v69 )
     {

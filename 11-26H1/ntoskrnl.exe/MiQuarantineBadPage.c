@@ -26,9 +26,7 @@ __int64 __fastcall MiQuarantineBadPage(__int64 a1, int a2, __int64 a3, struct _K
   unsigned __int8 v11; // al
   unsigned __int64 v12; // rsi
   __int64 v13; // rdi
-  __int64 v14; // r8
-  __int64 v15; // r9
-  unsigned __int64 v16; // rdx
+  unsigned __int64 v14; // rdx
   __int64 result; // rax
 
   v4 = *(_QWORD *)a1;
@@ -80,7 +78,7 @@ __int64 __fastcall MiQuarantineBadPage(__int64 a1, int a2, __int64 a3, struct _K
   {
     *(_DWORD *)(v13 + 32) &= 0xFFFF0000;
     MiSetPfnContainingFrame(48 * v4 - 0x220000000000LL, 0LL);
-    MiInsertPageInList(48 * v4 - 0x220000000000LL, 0x20u, v14, v15);
+    MiInsertPageInList(48 * v4 - 0x220000000000LL, 0x20u);
 LABEL_21:
     _InterlockedAnd64((volatile signed __int64 *)(v13 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     if ( (unsigned __int8)v12 < 2u )
@@ -105,10 +103,10 @@ LABEL_21:
   --*(_QWORD *)(a1 + 40);
   MiFreeContiguousPages(v4, 1uLL, 0);
 LABEL_25:
-  v16 = *(_QWORD *)(a1 + 40);
-  if ( v16 )
+  v14 = *(_QWORD *)(a1 + 40);
+  if ( v14 )
   {
-    MiReleaseNonPagedResources(*(_QWORD *)(a1 + 16), v16);
+    MiReleaseNonPagedResources(*(_QWORD *)(a1 + 16), v14);
     *(_QWORD *)(a1 + 40) = 0LL;
   }
   PsDereferencePartition(*(_QWORD *)(a1 + 24));

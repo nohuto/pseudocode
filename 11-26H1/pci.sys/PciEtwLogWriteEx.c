@@ -54,7 +54,7 @@ char PciEtwLogWriteEx(int a1, int a2, int *a3, const wchar_t *a4, ...)
       v7 = 0;
       v8 = 0LL;
     }
-    return PciEtwLogFailedFormat(a2, (__int64)a3, v8, v7);
+    return PciEtwLogFailedFormat(a2, a3, v8, v7);
   }
   else
   {

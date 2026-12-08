@@ -12,7 +12,7 @@
 
 __int64 *__fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>::_Extract(
         _QWORD *a1,
-        __int64 a2)
+        __int64 *a2)
 {
   __int64 *v3; // r11
   __int64 v4; // r10
@@ -30,10 +30,8 @@ __int64 *__fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::
   __int64 *v17; // rcx
   __int64 *v18; // [rsp+38h] [rbp+10h] BYREF
 
-  v18 = (__int64 *)a2;
-  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-    &v18,
-    a2);
+  v18 = a2;
+  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v18);
   v4 = v3[2];
   if ( *(_BYTE *)(*v3 + 25) )
   {

@@ -18,7 +18,8 @@
 __int64 GetDpiServerInfoForCurrentThread()
 {
   unsigned __int16 DpiForSystem; // ax
+  __int64 v1; // rdx
 
   DpiForSystem = GetDpiForSystem();
-  return GetDpiServerInfoForDpi(DpiForSystem);
+  return GetDpiServerInfoForDpi(DpiForSystem, v1);
 }

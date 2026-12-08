@@ -24,32 +24,31 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
   bool v8; // zf
   unsigned int *v9; // rsi
   unsigned int *v10; // r15
-  __int64 v11; // r9
+  unsigned int v11; // r9d
   int v12; // ecx
-  __int64 v13; // r8
-  unsigned int v14; // edx
-  RTL_SRWLOCK *v15; // rcx
-  __int64 v17; // [rsp+20h] [rbp-30h]
-  _BYTE v18[4]; // [rsp+30h] [rbp-20h] BYREF
-  HRESULT v19; // [rsp+34h] [rbp-1Ch] BYREF
+  int v13; // edx
+  RTL_SRWLOCK *v14; // rcx
+  __int64 v16; // [rsp+20h] [rbp-30h]
+  _BYTE v17[4]; // [rsp+30h] [rbp-20h] BYREF
+  HRESULT v18; // [rsp+34h] [rbp-1Ch] BYREF
   HSTRING string; // [rsp+38h] [rbp-18h] BYREF
-  RTL_SRWLOCK *v21; // [rsp+40h] [rbp-10h] BYREF
-  HSTRING v22; // [rsp+80h] [rbp+30h] BYREF
+  RTL_SRWLOCK *v20; // [rsp+40h] [rbp-10h] BYREF
+  HSTRING v21; // [rsp+80h] [rbp+30h] BYREF
 
-  v22 = a3;
-  v19 = 0;
+  v21 = a3;
+  v18 = 0;
   XWinRT::AutoValue<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>::AutoValue<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>(
     &string,
-    &v22,
-    &v19);
-  v7 = v19;
-  if ( v19 < 0 )
+    &v21,
+    &v18);
+  v7 = v18;
+  if ( v18 < 0 )
   {
     goto LABEL_26;
   }
-  XWinRT::SerializingLockPolicy::Write(&v21, (RTL_SRWLOCK *)(a1 + 112), &v19);
-  v7 = v19;
-  if ( v19 >= 0 )
+  XWinRT::SerializingLockPolicy::Write(&v20, (RTL_SRWLOCK *)(a1 + 112), &v18);
+  v7 = v18;
+  if ( v18 >= 0 )
   {
     v8 = a4 == 0;
     v9 = (unsigned int *)(a1 + 80);
@@ -69,23 +68,20 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
       {
         goto LABEL_20;
       }
-      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)v18, *(unsigned __int8 *)(a1 + 133), a1 + 136);
+      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)v17, *(unsigned __int8 *)(a1 + 133), a1 + 136);
       v7 = 0;
-      v11 = *(unsigned int *)(a1 + 84);
+      v11 = *(_DWORD *)(a1 + 84);
       v12 = 0;
-      if ( *v9 + 1 > (unsigned int)v11 )
+      if ( *v9 + 1 > v11 )
       {
-        v13 = (unsigned int)v11 >> 1;
-        v14 = 1;
-        if ( (int)v11 + 1 <= (unsigned int)(v13 + v11) )
+        v13 = 1;
+        if ( v11 + 1 <= (v11 >> 1) + v11 )
         {
-          v14 = (unsigned int)v11 >> 1;
+          v13 = v11 >> 1;
         }
         v7 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,CCaseInsensitiveStringEqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>::ResizeStorage(
                a1,
-               (unsigned int)v11 + v14,
-               v13,
-               v11);
+               v11 + v13);
         v12 = v7;
         v9 = v10;
       }
@@ -115,27 +111,27 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
     RoOriginateError((unsigned int)v7, 0LL);
   }
 LABEL_20:
-  if ( v21 )
+  if ( v20 )
   {
-    v15 = v21 + 1;
-    if ( LODWORD(v21->Ptr) == 1 )
+    v14 = v20 + 1;
+    if ( LODWORD(v20->Ptr) == 1 )
     {
-      LODWORD(v15->Ptr) += 0x10000000;
+      LODWORD(v14->Ptr) += 0x10000000;
     }
     else
     {
-      ReleaseSRWLockExclusive(v15);
+      ReleaseSRWLockExclusive(v14);
     }
   }
   if ( v7 >= 0 )
   {
-    LODWORD(v17) = a2;
+    LODWORD(v16) = a2;
     v7 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::Storage::IStorageFolder *,0,0,0>::RaiseEvent(
-           v18[0],
+           v17[0],
            *(unsigned __int8 *)(a1 + 132),
            a1,
            1LL,
-           v17);
+           v16);
   }
 LABEL_26:
   WindowsDeleteString(string);

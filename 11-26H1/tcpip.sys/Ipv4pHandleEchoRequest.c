@@ -139,7 +139,7 @@ LABEL_24:
       ExFreePoolWithTag(Pool2, 0);
       return;
     }
-    NextHopFromPath = (int *)IppGetNextHopFromPath(v28, (unsigned int)v16);
+    NextHopFromPath = (int *)IppGetNextHopFromPath(v28);
     v18 = (__int64)NextHopFromPath;
     if ( NextHopFromPath )
     {

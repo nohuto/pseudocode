@@ -47,26 +47,24 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
   CreativeFramework::MobilityExperienceSettings *v20; // rcx
   const unsigned __int16 *v21; // r9
   __int64 *v22; // rax
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  TaskbarContentDeliveryPinningTelemetry *v25; // rcx
-  int v26; // eax
+  TaskbarContentDeliveryPinningTelemetry *v23; // rcx
+  int v24; // eax
   int ppv; // [rsp+28h] [rbp-29h]
   int ppva; // [rsp+28h] [rbp-29h]
-  unsigned __int16 v30[2]; // [rsp+38h] [rbp-19h] BYREF
+  unsigned __int16 v28[2]; // [rsp+38h] [rbp-19h] BYREF
   DWORD pdwValue; // [rsp+3Ch] [rbp-15h] BYREF
-  __int64 v32; // [rsp+40h] [rbp-11h] BYREF
-  LPVOID v33; // [rsp+48h] [rbp-9h] BYREF
+  __int64 v30; // [rsp+40h] [rbp-11h] BYREF
+  LPVOID v31; // [rsp+48h] [rbp-9h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+50h] [rbp-1h] BYREF
-  __int64 v35; // [rsp+68h] [rbp+17h]
-  HSTRING_HEADER v36; // [rsp+70h] [rbp+1Fh] BYREF
+  __int64 v33; // [rsp+68h] [rbp+17h]
+  HSTRING_HEADER v34; // [rsp+70h] [rbp+1Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B0h] [rbp+5Fh]
 
-  LOBYTE(v30[0]) = 0;
+  LOBYTE(v28[0]) = 0;
   MobilityValue = CreativeFramework::MobilityExperienceSettings::GetMobilityValue(
                     L"Software\\Microsoft\\Windows\\CurrentVersion\\Mobility",
                     L"YourPhoneAppTaskbarIconCreated",
-                    v30,
+                    v28,
                     a4);
   if ( MobilityValue < 0 )
   {
@@ -77,7 +75,7 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
       (const char *)(unsigned int)MobilityValue,
       ppv);
   }
-  if ( !LOBYTE(v30[0]) )
+  if ( !LOBYTE(v28[0]) )
   {
     LOBYTE(MobilityValue) = Mobility::Policy::isTaskbarIconCreationBlockedByPolicy(retaddr);
     if ( !(_BYTE)MobilityValue )
@@ -98,13 +96,13 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
           {
             if ( *a1 != 2 && a1[1] != 2 && (*a1 == 1 || a1[1] == 1 || a1[2] == 1) )
             {
-              v33 = 0LL;
+              v31 = 0LL;
               v9 = CoCreateInstance(
                      &GUID_228826af_02e1_4226_a9e0_99a855e455a6,
                      0LL,
                      0x404u,
                      &GUID_9767060c_9476_42e2_8f7b_2f10fd13765c,
-                     &v33);
+                     &v31);
               if ( v9 < 0 )
               {
                 wil::details::in1diag3::Throw_Hr(
@@ -114,14 +112,14 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
                   (const char *)(unsigned int)v9,
                   ppva);
               }
-              v32 = 0LL;
-              v10 = *(_QWORD *)v33;
-              v32 = 0LL;
+              v30 = 0LL;
+              v10 = *(_QWORD *)v31;
+              v30 = 0LL;
               v11 = (*(__int64 (__fastcall **)(LPVOID, GUID *, GUID *, __int64 *))(v10 + 96))(
-                      v33,
+                      v31,
                       &GUID_db147050_dcbf_4699_abaf_273e512e2a91,
                       &GUID_f96b5c0d_8f3b_42bd_a71d_20081f499cb3,
-                      &v32);
+                      &v30);
               if ( v11 < 0 )
               {
                 wil::details::in1diag3::Throw_Hr(
@@ -131,8 +129,8 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
                   (const char *)(unsigned int)v11,
                   ppva);
               }
-              LOBYTE(v30[0]) = 0;
-              v12 = (*(__int64 (__fastcall **)(__int64, unsigned __int16 *))(*(_QWORD *)v32 + 96LL))(v32, v30);
+              LOBYTE(v28[0]) = 0;
+              v12 = (*(__int64 (__fastcall **)(__int64, unsigned __int16 *))(*(_QWORD *)v30 + 96LL))(v30, v28);
               if ( v12 < 0 )
               {
                 wil::details::in1diag3::Throw_Hr(
@@ -142,14 +140,14 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
                   (const char *)(unsigned int)v12,
                   ppva);
               }
-              if ( LOBYTE(v30[0]) )
+              if ( LOBYTE(v28[0]) )
               {
-                v13 = v32;
-                v14 = *(__int64 (__fastcall **)(__int64, PVOID, __int64, __int64))(*(_QWORD *)v32 + 48LL);
-                v35 = 0LL;
+                v13 = v30;
+                v14 = *(__int64 (__fastcall **)(__int64, PVOID, __int64, __int64))(*(_QWORD *)v30 + 48LL);
+                v33 = 0LL;
                 Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, &Src, 1u, 0);
-                v15 = v35;
-                v16 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v36, (const WCHAR **)&off_1800CC2C8);
+                v15 = v33;
+                v16 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v34, (const WCHAR **)&off_1800CC2C8);
                 LOBYTE(ppva) = 1;
                 LOBYTE(v17) = 1;
                 v18 = v14(v13, v16[1].Reserved.Reserved1, v17, v15);
@@ -192,33 +190,33 @@ char __fastcall _lambda_3a3b929e5d63e7f37c8f1fb2c9733fad_::operator()(
                 v22 = wil::details::static_lazy<TaskbarContentDeliveryPinningTelemetry>::get(
                         (__int64)retaddr,
                         (void (__cdecl *)())_lambda_8df9595ef2b54e9d87dd50e21e23ed4b_::_lambda_invoker_cdecl_);
-                if ( wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v22, v23, v24) )
+                if ( wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v22) )
                 {
                   wil::details::static_lazy<TaskbarContentDeliveryPinningTelemetry>::get(
                     (__int64)v20,
                     (void (__cdecl *)())_lambda_8df9595ef2b54e9d87dd50e21e23ed4b_::_lambda_invoker_cdecl_);
                   TaskbarContentDeliveryPinningTelemetry::TaskbarOutOfSpaceForPin_(
-                    v25,
+                    v23,
                     L"Microsoft.YourPhone_8wekyb3d8bbwe!App");
                 }
               }
               LOBYTE(v20) = 1;
-              v26 = CreativeFramework::MobilityExperienceSettings::SetMobilityValue(
+              v24 = CreativeFramework::MobilityExperienceSettings::SetMobilityValue(
                       v20,
                       L"Software\\Microsoft\\Windows\\CurrentVersion\\Mobility",
                       L"YourPhoneAppTaskbarIconCreated",
                       v21);
-              if ( v26 < 0 )
+              if ( v24 < 0 )
               {
                 wil::details::in1diag3::Throw_Hr(
                   retaddr,
                   184LL,
                   (__int64)"onecoreuap\\internal\\shell\\inc\\MobilityPinning.h",
-                  (const char *)(unsigned int)v26,
+                  (const char *)(unsigned int)v24,
                   ppva);
               }
-              wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v32);
-              LOBYTE(MobilityValue) = wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v33);
+              wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v30);
+              LOBYTE(MobilityValue) = wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)&v31);
             }
           }
         }

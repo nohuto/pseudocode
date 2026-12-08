@@ -39,7 +39,7 @@ __int64 __fastcall NtGdiPtVisible(__int64 a1, int a2, int a3)
       {
         bCvtPts1(v9, (__int64)&v13, 1LL);
       }
-      v7 = *((_DWORD *)v11[0] + 10) & 1LL;
+      v7 = *((_DWORD *)v11[0] + 10) & 1;
       v13 += *((_DWORD *)v11[0] + 2 * v7 + 254);
       v14 += *((_DWORD *)v11[0] + 2 * v7 + 255);
       LOBYTE(v5) = (unsigned int)RGNOBJ::bInside((__int64)&v10, (__int64)&v13) == 2;

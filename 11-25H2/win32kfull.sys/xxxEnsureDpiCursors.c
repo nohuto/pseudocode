@@ -89,7 +89,7 @@ LABEL_11:
         }
         else
         {
-          Image = (__int64)xxxClientCopyImage(*(_QWORD *)v3, 2LL, v12, v13, a3 | 0x40000);
+          Image = (__int64)xxxClientCopyImage(*(_QWORD *)v3, 2, v12, v13, a3 | 0x40000);
         }
         v16 = (struct tagCURSOR *)Image;
         if ( Image )

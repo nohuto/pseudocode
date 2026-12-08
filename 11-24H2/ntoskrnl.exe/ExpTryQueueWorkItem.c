@@ -32,24 +32,23 @@ char __fastcall ExpTryQueueWorkItem(PVOID *a1, _QWORD *a2, unsigned int a3, int 
   __int64 v15; // rdx
   __int64 v16; // r9
   __int64 v17; // rbx
-  __int64 v18; // r8
-  __int64 v20; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v21; // [rsp+38h] [rbp-38h]
-  PVOID *v22; // [rsp+40h] [rbp-30h] BYREF
-  int v23; // [rsp+48h] [rbp-28h]
-  int v24; // [rsp+4Ch] [rbp-24h]
-  void *v25; // [rsp+50h] [rbp-20h]
-  void *v26; // [rsp+58h] [rbp-18h]
-  int v27; // [rsp+60h] [rbp-10h]
-  volatile unsigned int v28; // [rsp+64h] [rbp-Ch]
-  __int64 v29; // [rsp+68h] [rbp-8h]
+  __int64 v19; // [rsp+30h] [rbp-40h] BYREF
+  __int64 v20; // [rsp+38h] [rbp-38h]
+  PVOID *v21; // [rsp+40h] [rbp-30h] BYREF
+  int v22; // [rsp+48h] [rbp-28h]
+  int v23; // [rsp+4Ch] [rbp-24h]
+  void *v24; // [rsp+50h] [rbp-20h]
+  void *v25; // [rsp+58h] [rbp-18h]
+  int v26; // [rsp+60h] [rbp-10h]
+  volatile unsigned int v27; // [rsp+64h] [rbp-Ch]
+  __int64 v28; // [rsp+68h] [rbp-8h]
 
-  v20 = 0LL;
+  v19 = 0LL;
   inserted = 0;
   ExpValidateWorkItem(a2, a3);
   v9 = (int)ExpTypeToPriority(a3);
   CurrentIrql = KeGetCurrentIrql();
-  v21 = CurrentIrql;
+  v20 = CurrentIrql;
   __writecr8(2uLL);
   if ( KiIrqlFlags )
   {
@@ -64,38 +63,37 @@ char __fastcall ExpTryQueueWorkItem(PVOID *a1, _QWORD *a2, unsigned int a3, int 
   }
   WorkSubQueueIndex = KeGetCurrentPrcb()->WorkSubQueueIndex;
   v14 = ExpWorkQueueHealthMetricsEnabled(a1, a4);
+  v24 = v12;
   v25 = v12;
-  v26 = v12;
-  v24 = 0;
-  v29 = 0LL;
-  v22 = a1;
-  v23 = a4;
-  v27 = 0;
-  v28 = WorkSubQueueIndex;
-  if ( !(unsigned int)ExpEnumerateNextActiveWorkSubQueue((__int64 *)&v22, &v20) )
+  v23 = 0;
+  v28 = 0LL;
+  v21 = a1;
+  v22 = a4;
+  v26 = 0;
+  v27 = WorkSubQueueIndex;
+  if ( !(unsigned int)ExpEnumerateNextActiveWorkSubQueue((__int64 *)&v21, &v19) )
   {
     do
     {
       if ( v14 )
       {
-        _InterlockedIncrement64((volatile signed __int64 *)(*(_QWORD *)(v20 + 744) + 8 * v9 + 16));
+        _InterlockedIncrement64((volatile signed __int64 *)(*(_QWORD *)(v19 + 744) + 8 * v9 + 16));
       }
-      v17 = v20;
-      inserted = KeInsertPriQueue(v20, (__int64)a2, v9, v16, 2);
+      v17 = v19;
+      inserted = KeInsertPriQueue(v19, (__int64)a2, v9, v16, 2);
       if ( inserted )
       {
         break;
       }
       if ( v14 )
       {
-        LOBYTE(v18) = 1;
-        ExpWorkQueueUpdateHealthMetricsOnRemove(v17, (__int64)a2, v18);
+        ExpWorkQueueUpdateHealthMetricsOnRemove(v17, (__int64)a2);
       }
       *(_BYTE *)(v17 + 720) = 1;
       ExpPartitionCreateThreadIfNecessary((__int64)a1, *(_QWORD *)(v17 + 696), v17);
     }
-    while ( !(unsigned int)ExpEnumerateNextActiveWorkSubQueue((__int64 *)&v22, &v20) );
-    LOBYTE(CurrentIrql) = v21;
+    while ( !(unsigned int)ExpEnumerateNextActiveWorkSubQueue((__int64 *)&v21, &v19) );
+    LOBYTE(CurrentIrql) = v20;
   }
   if ( KiIrqlFlags )
   {

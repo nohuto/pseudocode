@@ -338,7 +338,7 @@ LABEL_55:
             _interlockedbittestandreset((volatile signed __int32 *)(v12 + 120), 5u);
           }
           *(_QWORD *)(v12 + 32) = v29 + v32;
-          KiSetPriorityThread(v12, 0LL, (unsigned __int64 *)(unsigned int)v40);
+          KiSetPriorityThread(v12, 0LL, v40);
         }
         goto LABEL_50;
       }

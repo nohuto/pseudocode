@@ -24,7 +24,7 @@ __int64 __fastcall RmpSystemQueryPackagePartitions(const unsigned __int16 *a1, v
   Handle = 0LL;
   v15 = 0LL;
   v8 = 0;
-  if ( (unsigned __int8)IsNotifyGameModeExtensionRecipientsPresentPresent() )
+  if ( IsNotifyGameModeExtensionRecipientsPresentPresent() )
   {
     v16 = 464;
     PackageFullNameFromKey = PsmGetPackageFullNameFromKey((__int64)a1, (__int64)v18, (__int64)&v16);

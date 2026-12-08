@@ -49,8 +49,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CSearchSuggestions
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,IInspectable,IServiceProvider,IWeakReferenceSource,ISearchControlBroker,ISearchControlBrokerLocal,ISearchTypeAheadEventsSink,Windows::Foundation::IClosable>::CanCastTo(
                       v5,
-                      v9,
-                      (__int64)a1);
+                      v9);
         if ( CanCastTo >= 0 )
         {
           (*(void (__fastcall **)(__int64))(*(_QWORD *)*a1 + 8LL))(*a1);

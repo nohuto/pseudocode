@@ -6,28 +6,26 @@
  *     <none>
  */
 
-int __fastcall ClosePointerDeviceProcessEvents(int a1, int a2, __int64 a3)
+int __fastcall ClosePointerDeviceProcessEvents(__int64 a1, __int64 a2)
 {
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
+  __int64 v2; // rdx
+  __int64 v3; // rcx
   __int64 UserSessionState; // rax
-  __int64 v7; // rax
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
-  __int64 v11; // rax
+  __int64 v5; // rax
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rax
 
-  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 17728) )
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 17728) )
   {
-    UserSessionState = W32GetUserSessionState(v4, v3, v5);
+    UserSessionState = W32GetUserSessionState(v3, v2);
     NtClose(*(HANDLE *)(UserSessionState + 17728));
   }
-  v7 = W32GetUserSessionState(v4, v3, v5);
-  if ( *(_QWORD *)(v7 + 17736) )
+  v5 = W32GetUserSessionState(v3, v2);
+  if ( *(_QWORD *)(v5 + 17736) )
   {
-    v11 = W32GetUserSessionState(v9, v8, v10);
-    LODWORD(v7) = NtClose(*(HANDLE *)(v11 + 17736));
+    v8 = W32GetUserSessionState(v7, v6);
+    LODWORD(v5) = NtClose(*(HANDLE *)(v8 + 17736));
   }
-  return v7;
+  return v5;
 }

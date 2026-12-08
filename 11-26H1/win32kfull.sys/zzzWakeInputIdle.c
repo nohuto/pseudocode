@@ -18,8 +18,6 @@ void __fastcall zzzWakeInputIdle(__int64 a1)
   __int64 v4; // rax
   _KEVENT *v5; // rcx
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
 
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
   v3 = CurrentProcessWin32Process;
@@ -52,12 +50,12 @@ LABEL_10:
   {
     if ( (unsigned int)Feature_StartGlassModern__private_IsEnabledDeviceUsageNoInline() )
     {
-      zzzClearStartGlass(v3, v6, v7, v8);
+      zzzClearStartGlass(v3, v6);
     }
     else
     {
       *(_DWORD *)(v3 + 12) &= ~4u;
-      zzzCalcStartCursorHide(0LL, 0LL, v7, v8);
+      zzzCalcStartCursorHide(0LL, 0LL);
     }
   }
 }

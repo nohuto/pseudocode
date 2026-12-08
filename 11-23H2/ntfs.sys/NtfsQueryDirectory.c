@@ -181,7 +181,7 @@ __int64 __fastcall NtfsQueryDirectory(__int64 a1, _IRP *a2, __int64 a3, __int64 
   char v139[8]; // [rsp+20h] [rbp-2C8h]
   char v140[8]; // [rsp+28h] [rbp-2C0h]
   char v141; // [rsp+50h] [rbp-298h]
-  unsigned __int8 v142; // [rsp+51h] [rbp-297h]
+  char v142; // [rsp+51h] [rbp-297h]
   BOOLEAN v143; // [rsp+52h] [rbp-296h]
   char v144; // [rsp+53h] [rbp-295h] BYREF
   char v145; // [rsp+54h] [rbp-294h]

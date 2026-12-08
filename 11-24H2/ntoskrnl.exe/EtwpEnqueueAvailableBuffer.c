@@ -47,7 +47,7 @@ void __fastcall EtwpEnqueueAvailableBuffer(__int64 a1, unsigned int *a2, unsigne
   *((_QWORD *)a2 + 3) = _InterlockedIncrement64((volatile signed __int64 *)(a1 + 808));
   if ( *(_DWORD *)(a1 + 300) == 1 )
   {
-    v13 = KeAbPreAcquire(a1 + 696, 0LL, 0LL);
+    v13 = KeAbPreAcquire(a1 + 696, 0LL);
     v14 = v13;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 696), 0LL) )
     {

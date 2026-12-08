@@ -24,7 +24,7 @@ __int64 __fastcall MiCreateEnclave(
   int EnclaveVad; // eax
   ULONG_PTR v12; // rbx
   int v13; // edi
-  unsigned __int64 v14; // rcx
+  __int64 v14; // rcx
   int VsmEnclave; // eax
   ULONG_PTR BugCheckParameter2[7]; // [rsp+30h] [rbp-38h] BYREF
 

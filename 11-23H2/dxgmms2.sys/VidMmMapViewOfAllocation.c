@@ -39,27 +39,21 @@ char *__fastcall VidMmMapViewOfAllocation(
   char *v18; // r14
   __int64 v20; // rcx
   __int64 v21; // r8
-  __int64 v22; // rbx
-  __int64 v23; // rdi
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  NTSTATUS v26; // eax
-  __int64 v27; // rbx
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  void *v32; // rcx
-  NTSTATUS v33; // eax
-  __int64 v34; // rbx
-  __int64 v35; // rcx
-  __int64 v36; // r8
+  __int64 v22; // rcx
+  __int64 v23; // r8
+  NTSTATUS v24; // eax
+  __int64 v25; // rcx
+  __int64 v26; // r8
+  __int64 v27; // rcx
+  __int64 v28; // r8
+  void *v29; // rcx
+  NTSTATUS v30; // eax
   PVOID MappedBase; // [rsp+68h] [rbp-11h] BYREF
-  __int64 v38; // [rsp+70h] [rbp-9h] BYREF
-  int v39; // [rsp+78h] [rbp-1h] BYREF
-  __int64 v40; // [rsp+80h] [rbp+7h]
-  char v41; // [rsp+88h] [rbp+Fh]
-  __int16 v42; // [rsp+D8h] [rbp+5Fh]
+  __int64 v32; // [rsp+70h] [rbp-9h] BYREF
+  int v33; // [rsp+78h] [rbp-1h] BYREF
+  __int64 v34; // [rsp+80h] [rbp+7h]
+  char v35; // [rsp+88h] [rbp+Fh]
+  __int16 v36; // [rsp+D8h] [rbp+5Fh]
   ULONG_PTR ViewSize; // [rsp+E8h] [rbp+6Fh] BYREF
   LARGE_INTEGER SectionOffset; // [rsp+F0h] [rbp+77h] BYREF
 
@@ -78,7 +72,7 @@ char *__fastcall VidMmMapViewOfAllocation(
     return &v18[a2.QuadPart];
   }
   v11 = **(_DWORD **)(v5 + 552);
-  v42 = v11;
+  v36 = v11;
   if ( (v11 & 0x20008) != 0 )
   {
     if ( a5 )
@@ -90,122 +84,32 @@ char *__fastcall VidMmMapViewOfAllocation(
   }
   if ( (*(_BYTE *)(v5 + 76) & 4) != 0 || (*(_DWORD *)(v5 + 68) & 0x100) != 0 )
   {
-    v32 = *(void **)(v5 + 400);
+    v29 = *(void **)(v5 + 400);
     SectionOffset = a2;
-    v33 = MmMapViewInSystemSpaceEx(v32, (PVOID *)(v5 + 408), &ViewSize, &SectionOffset, 0LL);
-    if ( v33 >= 0 )
-    {
-      MappedBase = (PVOID)(a2.QuadPart + *(_QWORD *)(v5 + 408) - SectionOffset.QuadPart);
-      *v10 |= 0x1000000u;
-    }
-    else
+    v30 = MmMapViewInSystemSpaceEx(v29, (PVOID *)(v5 + 408), &ViewSize, &SectionOffset, 0LL);
+    if ( v30 < 0 )
     {
       _InterlockedIncrement(&dword_1C00768A4);
-      v34 = v33;
-      WdLogSingleEntry2(6LL, v5, v33);
-      DxgkLogInternalTriageEvent(
-        v35,
-        262145LL,
-        v36,
-        (__int64)L"Failed to map the allocation view to the user space. GlobalAlloc: 0x%I64x Status: 0x%I64x\n",
-        v5,
-        v34,
-        0LL,
-        0LL);
+      WdLogSingleEntry2(6LL, v5, v30);
+LABEL_35:
+      DxgkLogInternalTriageEvent(v25, 262145LL, v26);
+      return (char *)MappedBase;
     }
+    MappedBase = (PVOID)(a2.QuadPart + *(_QWORD *)(v5 + 408) - SectionOffset.QuadPart);
+    *v10 |= 0x1000000u;
     return (char *)MappedBase;
   }
   LOBYTE(a1) = (v11 & 0x30) == 0;
   if ( ((unsigned __int8)a1 & (*(_BYTE *)v10 >= 0)) != 0 )
   {
-    if ( (v11 & 0x20000000) != 0 )
+    if ( (v11 & 0x20000000) == 0 )
     {
-      if ( (VIDMM_GLOBAL::_Config & 0x200) != 0 )
-      {
-        _InterlockedIncrement(&dword_1C00768A4);
-        WdLogSingleEntry1(6LL, 647LL);
-        DxgkLogInternalTriageEvent(
-          v20,
-          262145LL,
-          v21,
-          (__int64)L"Fault Injection to fail creation of Allocation VA mapping.\n",
-          647LL,
-          0LL,
-          0LL,
-          0LL);
-        v17 = -1073741823;
-      }
-      else
-      {
-        v12 = *(_QWORD *)(v5 + 8);
-        v38 = 0LL;
-        CurrentProcess = PsGetCurrentProcess();
-        v14 = *(_QWORD *)(v5 + 400);
-        v15 = CurrentProcess;
-        VirtualMemoryInterface = DxgkGetVirtualMemoryInterface();
-        v17 = (*((__int64 (__fastcall **)(__int64, __int64, PVOID *, _QWORD, __int64, __int64 *, __int64, int, _DWORD, unsigned int))VirtualMemoryInterface
-               + 3))(
-                v14,
-                v15,
-                &MappedBase,
-                0LL,
-                v12,
-                &v38,
-                v5 + 8,
-                2,
-                0,
-                ~(v42 << 8) & 0x400 | 4u);
-        if ( v17 >= 0 )
-        {
-LABEL_8:
-          v18 = (char *)MappedBase;
-          *(_QWORD *)SectionOffset.QuadPart = MappedBase;
-          return &v18[a2.QuadPart];
-        }
-      }
-      _InterlockedIncrement(&dword_1C00768A4);
-      v22 = a5;
-      v23 = v17;
-      WdLogSingleEntry2(6LL, a5, v17);
-      DxgkLogInternalTriageEvent(
-        v24,
-        262145LL,
-        v25,
-        (__int64)L"Failed to map the allocation view to the user space. UserModeOnly: 0x%I64x Status: 0x%I64x\n",
-        v22,
-        v23,
-        0LL,
-        0LL);
-      if ( !a5 )
-      {
-        v26 = MmMapViewInSystemSpace(*(PVOID *)(v5 + 400), &MappedBase, (PSIZE_T)(v5 + 8));
-        if ( v26 >= 0 )
-        {
-          *((_BYTE *)v8 + 32) |= 8u;
-          goto LABEL_8;
-        }
-        _InterlockedIncrement(&dword_1C00768A4);
-        v27 = v26;
-        WdLogSingleEntry1(6LL, v26);
-        DxgkLogInternalTriageEvent(
-          v28,
-          262145LL,
-          v29,
-          (__int64)L"Failed to map the allocation view to the system space. Status: 0x%I64x\n",
-          v27,
-          0LL,
-          0LL,
-          0LL);
-      }
-    }
-    else
-    {
-      v39 = -1;
-      v40 = 0LL;
+      v33 = -1;
+      v34 = 0LL;
       if ( (qword_1C0076010 & 2) != 0 )
       {
-        v41 = 1;
-        v39 = 8002;
+        v35 = 1;
+        v33 = 8002;
         if ( byte_1C0076A41 < 0 )
         {
           McTemplateK0q_EtwWriteTransfer((__int64)a1, &EventProfilerEnter, v9, 8002);
@@ -213,20 +117,71 @@ LABEL_8:
       }
       else
       {
-        v41 = 0;
+        v35 = 0;
       }
-      DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v39, 8002LL);
+      DXGETWPROFILER_BASE::PushProfilerEntry();
       MappedBase = (PVOID)(*(__int64 (__fastcall **)(_QWORD, _QWORD, LARGE_INTEGER, ULONG_PTR, int))(**(_QWORD **)(*((_QWORD *)v8 + 1) + 24LL) + 56LL))(
                             *(_QWORD *)(*((_QWORD *)v8 + 1) + 24LL),
                             *((_QWORD *)v8 + 3),
                             a2,
                             ViewSize,
                             a5);
-      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v39);
-      if ( v41 && byte_1C0076A41 < 0 )
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v33);
+      if ( v35 && byte_1C0076A41 < 0 )
       {
-        McTemplateK0q_EtwWriteTransfer(v30, &EventProfilerExit, v31, v39);
+        McTemplateK0q_EtwWriteTransfer(v27, &EventProfilerExit, v28, v33);
       }
+      return (char *)MappedBase;
+    }
+    if ( (VIDMM_GLOBAL::_Config & 0x200) != 0 )
+    {
+      _InterlockedIncrement(&dword_1C00768A4);
+      WdLogSingleEntry1(6LL, 647LL);
+      DxgkLogInternalTriageEvent(v20, 262145LL, v21);
+      v17 = -1073741823;
+    }
+    else
+    {
+      v12 = *(_QWORD *)(v5 + 8);
+      v32 = 0LL;
+      CurrentProcess = PsGetCurrentProcess();
+      v14 = *(_QWORD *)(v5 + 400);
+      v15 = CurrentProcess;
+      VirtualMemoryInterface = DxgkGetVirtualMemoryInterface();
+      v17 = (*((__int64 (__fastcall **)(__int64, __int64, PVOID *, _QWORD, __int64, __int64 *, __int64, int, _DWORD, unsigned int))VirtualMemoryInterface
+             + 3))(
+              v14,
+              v15,
+              &MappedBase,
+              0LL,
+              v12,
+              &v32,
+              v5 + 8,
+              2,
+              0,
+              ~(v36 << 8) & 0x400 | 4u);
+      if ( v17 >= 0 )
+      {
+LABEL_8:
+        v18 = (char *)MappedBase;
+        *(_QWORD *)SectionOffset.QuadPart = MappedBase;
+        return &v18[a2.QuadPart];
+      }
+    }
+    _InterlockedIncrement(&dword_1C00768A4);
+    WdLogSingleEntry2(6LL, a5, v17);
+    DxgkLogInternalTriageEvent(v22, 262145LL, v23);
+    if ( !a5 )
+    {
+      v24 = MmMapViewInSystemSpace(*(PVOID *)(v5 + 400), &MappedBase, (PSIZE_T)(v5 + 8));
+      if ( v24 >= 0 )
+      {
+        *((_BYTE *)v8 + 32) |= 8u;
+        goto LABEL_8;
+      }
+      _InterlockedIncrement(&dword_1C00768A4);
+      WdLogSingleEntry1(6LL, v24);
+      goto LABEL_35;
     }
     return (char *)MappedBase;
   }

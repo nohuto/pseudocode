@@ -56,7 +56,7 @@ char __fastcall MiProcessWsInSwapFault(__int64 a1, __int64 a2, unsigned __int64 
     result = MiGetVaAge(v10, a3);
     if ( result != 1 && (unsigned __int8)result < 7u )
     {
-      return MiSetVaAgeList(a1, a3, 1uLL, 1u);
+      return MiSetVaAgeList(a1, a3, 1u, 1u);
     }
   }
   return result;

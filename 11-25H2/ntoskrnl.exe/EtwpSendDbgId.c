@@ -42,7 +42,7 @@ void __fastcall EtwpSendDbgId(__int64 a1)
     if ( (v2 & 0x800) != 0 )
     {
       v4 = (unsigned __int64 *)(a1 + 688);
-      v5 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+      v5 = KeAbPreAcquire(a1 + 688, 0LL);
       v6 = v5;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
       {

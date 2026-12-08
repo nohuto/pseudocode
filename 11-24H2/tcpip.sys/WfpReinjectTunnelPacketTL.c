@@ -20,11 +20,11 @@ __int64 __fastcall WfpReinjectTunnelPacketTL(__int64 a1)
   int v7; // edi
   char v8; // al
   __int64 v9; // r8
-  unsigned int v11; // [rsp+A0h] [rbp+8h] BYREF
+  int v11; // [rsp+A0h] [rbp+8h] BYREF
   __int64 v12; // [rsp+A8h] [rbp+10h] BYREF
 
   v11 = 0;
-  v2 = WfpAleAcquireStackEndpoint(*(_DWORD **)(a1 + 88), (int *)&v11);
+  v2 = WfpAleAcquireStackEndpoint(*(_DWORD **)(a1 + 88), &v11);
   if ( v2 )
   {
     v3 = *(_QWORD *)(a1 + 88);

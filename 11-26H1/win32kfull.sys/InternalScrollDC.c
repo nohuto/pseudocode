@@ -18,8 +18,8 @@
 __int64 __fastcall InternalScrollDC(
         struct tagWND *a1,
         Gre::Base *a2,
-        __int64 a3,
-        __int64 a4,
+        unsigned int a3,
+        unsigned int a4,
         struct tagRECT *a5,
         struct tagRECT *a6,
         HRGN a7,
@@ -88,12 +88,10 @@ __int64 __fastcall InternalScrollDC(
   __int64 EmptyRgn; // [rsp+78h] [rbp-88h]
   int v71; // [rsp+80h] [rbp-80h]
   LONG v72; // [rsp+80h] [rbp-80h]
-  unsigned int v73; // [rsp+88h] [rbp-78h]
   int v74; // [rsp+8Ch] [rbp-74h]
   int v75; // [rsp+8Ch] [rbp-74h]
   int v76; // [rsp+90h] [rbp-70h]
   LONG v77; // [rsp+90h] [rbp-70h]
-  unsigned int v78; // [rsp+A0h] [rbp-60h]
   __int64 v79; // [rsp+A8h] [rbp-58h]
   HRGN v80; // [rsp+B0h] [rbp-50h] BYREF
   int v81; // [rsp+B8h] [rbp-48h] BYREF
@@ -132,9 +130,7 @@ __int64 __fastcall InternalScrollDC(
   v86 = 0LL;
   v79 = 0LL;
   v74 = 0;
-  v73 = a4;
-  v78 = a3;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( !(unsigned int)GreLockVisRgnSharedOrExclusive(
                         *(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 40LL),
                         (__int64)a2,
@@ -163,9 +159,9 @@ LABEL_157:
   {
     *(struct tagRECT *)&v96[0].x = *a6;
   }
-  v21 = v78;
-  v85 = v78;
-  v84 = v73;
+  v21 = a3;
+  v85 = a3;
+  v84 = a4;
   if ( a10 )
   {
     GreLPtoDP((__int64)a2, v92);
@@ -190,19 +186,19 @@ LABEL_157:
         v96[1].x = v65;
       }
     }
-    v89 = v73;
+    v89 = a4;
     v87 = 0LL;
-    v88 = v78;
+    v88 = a3;
     GreLPtoDP((__int64)a2, &v87);
     v21 = v88 - v87.x;
     v22 = v89 - v87.y;
     v20 = Buf1;
-    v73 = v89 - v87.y;
-    v78 = v88 - v87.x;
+    a4 = v89 - v87.y;
+    a3 = v88 - v87.x;
   }
   else
   {
-    v22 = v73;
+    v22 = a4;
   }
   v16 = ClipBox - 1;
   if ( ClipBox == 1 )
@@ -240,8 +236,8 @@ LABEL_220:
   v27 = v22 + v26;
   v28 = _mm_cvtsi128_si32(_mm_srli_si128(v20, 12));
   v94[0].y = v27;
-  v29 = v28 + v73;
-  v94[1].y = v28 + v73;
+  v29 = v28 + a4;
+  v94[1].y = v28 + a4;
   if ( !a6 )
   {
     v30 = v76;
@@ -353,11 +349,11 @@ LABEL_38:
       }
       else
       {
-        left = v78 + v30;
-        v37 = v78 + v33;
+        left = a3 + v30;
+        v37 = a3 + v33;
         v16 = (unsigned int)left;
-        top = v73 + v26;
-        bottom = v73 + v28;
+        top = a4 + v26;
+        bottom = a4 + v28;
         rcSrc2.left = left;
         rcSrc2.right = v37;
         if ( left <= v24 )
@@ -432,7 +428,7 @@ LABEL_50:
       rcDst.bottom = v44;
       if ( (int)v16 < v44 )
       {
-        if ( !v78 || !v73 )
+        if ( !a3 || !a4 )
         {
           v56 = v77 >= v72 || v75 >= (int)v83;
           v57 = v24 >= v25 || v27 >= v29;
@@ -613,7 +609,7 @@ LABEL_64:
         v46 = v69;
         goto LABEL_77;
       }
-      GreOffsetRgn(v79, v78, v73);
+      GreOffsetRgn(v79, a3, a4);
       v52 = GreCombineRgn(v79, v79, v86, 1LL);
       if ( (unsigned __int64)v80 <= 1 )
       {
@@ -748,7 +744,7 @@ LABEL_78:
         }
         if ( v52 != 1 )
         {
-          GreOffsetRgn(v67, v78, v73);
+          GreOffsetRgn(v67, a3, a4);
           v11 = v67;
           v52 = GreCombineRgn(v79, v79, v67, 4LL);
           goto LABEL_181;

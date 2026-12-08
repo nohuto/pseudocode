@@ -15,7 +15,6 @@ _QWORD *__fastcall _lambda_af6693df7b983eb879383cdda77839b2_::operator()(__int12
   winrt::impl::consume_Windows_Foundation_IPropertyValueStatics<winrt::Windows::Foundation::IPropertyValueStatics>::CreateUInt64Array(
     a3,
     a2,
-    &v5,
-    a3);
+    &v5);
   return a2;
 }

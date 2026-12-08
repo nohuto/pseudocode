@@ -44,7 +44,7 @@ char __fastcall DCEInverseTransform(
   v10 = a2[2].y - y;
   if ( a3 )
   {
-    v11 = FixedPointSubPixel(*(int *)a3, (__int64)a2);
+    v11 = FixedPointSubPixel(*(int *)a3);
   }
   else
   {
@@ -53,7 +53,7 @@ char __fastcall DCEInverseTransform(
   v12 = (float)((float)a4->x + v11) - x;
   if ( a3 )
   {
-    v13 = FixedPointSubPixel(*((int *)a3 + 1), (__int64)a2);
+    v13 = FixedPointSubPixel(*((int *)a3 + 1));
   }
   else
   {

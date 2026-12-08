@@ -11,33 +11,31 @@
  *     ?ShouldProcessHungWindow@@YAPEAUtagWND@@PEAU1@@Z
  */
 
-void __fastcall ProcessHungWindow(struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall ProcessHungWindow(struct tagWND *a1, __int64 a2)
 {
-  __int64 v5; // rdx
-  struct tagWND *v6; // rbx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  const struct tagTHREADINFO **v9; // rcx
-  _BYTE v10[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-10h]
+  __int64 v3; // rdx
+  struct tagWND *v4; // rbx
+  const struct tagTHREADINFO **v5; // rcx
+  _BYTE v6[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v7; // [rsp+28h] [rbp-10h]
 
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v10, a2, a3, a4);
-  v6 = ShouldProcessHungWindow(a1);
-  if ( v6 )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v6, a2);
+  v4 = ShouldProcessHungWindow(a1);
+  if ( v4 )
   {
     while ( 1 )
     {
-      v9 = (const struct tagTHREADINFO **)*((_QWORD *)v6 + 15);
-      if ( !v9 || !IsHungWindow(v9, v5, v7, v8) )
+      v5 = (const struct tagTHREADINFO **)*((_QWORD *)v4 + 15);
+      if ( !v5 || !IsHungWindow(v5, v3) )
       {
         break;
       }
-      v6 = (struct tagWND *)*((_QWORD *)v6 + 15);
+      v4 = (struct tagWND *)*((_QWORD *)v4 + 15);
     }
-    _GhostOwnerWindowAndOwnees((struct tagWND **)v6);
+    _GhostOwnerWindowAndOwnees((struct tagWND **)v4);
   }
-  if ( v10[0] )
+  if ( v6[0] )
   {
-    --*(_DWORD *)(v11 + 28);
+    --*(_DWORD *)(v7 + 28);
   }
 }

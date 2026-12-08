@@ -11,7 +11,7 @@
 __int64 __fastcall DirectComposition::CRedirectVisualMarshaler::SetReferenceProperty(
         DirectComposition::CRedirectVisualMarshaler *this,
         struct DirectComposition::CApplicationChannel *a2,
-        unsigned int a3,
+        int a3,
         struct DirectComposition::CResourceMarshaler *a4,
         bool *a5)
 {

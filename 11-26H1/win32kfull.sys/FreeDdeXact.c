@@ -15,40 +15,32 @@ void __fastcall FreeDdeXact(struct _HEAD *a1)
 {
   __int64 v2; // rdx
   __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int64 v6; // rcx
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  char v10; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v4; // rcx
+  __int64 v5; // rdx
+  char v6; // [rsp+38h] [rbp+10h] BYREF
 
-  IdentifyPrimaryDestroyTarget::IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v10, a1);
+  IdentifyPrimaryDestroyTarget::IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v6, a1);
   if ( (unsigned int)HMMarkObjectDestroy((__int64)a1) )
   {
-    v6 = *((_QWORD *)a1 + 7);
-    if ( v6 )
+    v4 = *((_QWORD *)a1 + 7);
+    if ( v4 )
     {
-      if ( (*(_DWORD *)(v6 + 16) & 0x24) != 0 )
+      if ( (*(_DWORD *)(v4 + 16) & 0x24) != 0 )
       {
-        GreDeleteServerMetaFile(*(Gre::Base **)(v6 + 48));
+        GreDeleteServerMetaFile(*(Gre::Base **)(v4 + 48));
       }
       if ( (*((_DWORD *)a1 + 16) & 0x2000) != 0 )
       {
-        RemovePublicObject(
-          *(unsigned __int16 *)(*((_QWORD *)a1 + 7) + 74LL),
-          *(void **)(*((_QWORD *)a1 + 7) + 48LL),
-          v4,
-          v5);
+        RemovePublicObject(*(unsigned __int16 *)(*((_QWORD *)a1 + 7) + 74LL), *(void **)(*((_QWORD *)a1 + 7) + 48LL));
         *((_DWORD *)a1 + 16) &= ~0x2000u;
       }
       Win32FreePool(*((void **)a1 + 7));
     }
     HMFreeObject((__int64)a1);
-    IdentifyPrimaryDestroyTarget::~IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v10, v7, v8, v9);
+    IdentifyPrimaryDestroyTarget::~IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v6, v5);
   }
-  else if ( v10 )
+  else if ( v6 )
   {
-    *(_QWORD *)(W32GetUserSessionState(v3, v2, v4, v5) + 20936) = 0LL;
+    *(_QWORD *)(W32GetUserSessionState(v3, v2) + 20936) = 0LL;
   }
 }

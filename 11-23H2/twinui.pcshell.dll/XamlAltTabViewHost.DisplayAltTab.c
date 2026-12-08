@@ -13,27 +13,22 @@
  */
 
 // Hidden C++ exception states: #wind=2
-void __fastcall XamlAltTabViewHost::DisplayAltTab(XamlAltTabViewHost *this, __int64 a2)
+void __fastcall XamlAltTabViewHost::DisplayAltTab(XamlAltTabViewHost *this)
 {
-  _QWORD *v3; // rbx
-  __int64 v4; // rdx
-  volatile signed __int32 *v5; // [rsp+40h] [rbp+8h] BYREF
+  _QWORD *v2; // rbx
+  __int64 v3; // rdx
+  volatile signed __int32 *v4; // [rsp+40h] [rbp+8h] BYREF
 
-  v3 = (_QWORD *)((char *)this + 168);
-  LOBYTE(a2) = 1;
-  winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsVisible(
-    (_QWORD *)this + 21,
-    a2);
-  winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(
-    v3,
-    0LL);
+  v2 = (_QWORD *)((char *)this + 168);
+  winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsVisible((_QWORD *)this + 21);
+  winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(v2);
   *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<SwitcherTip::_tip_AltTabShowTest,SwitcherTip::_tip_AltTabShowTest>>::operator->(
                 (volatile signed __int32 **)this + 62,
-                &v5)
+                &v4)
   + 264) = 1;
   tip2::test_data_control<tip2::details::merged_data<SwitcherTip::_tip_AltTabShowTest,SwitcherTip::_tip_AltTabShowTest>>::~test_data_control<tip2::details::merged_data<SwitcherTip::_tip_AltTabShowTest,SwitcherTip::_tip_AltTabShowTest>>(
-    &v5,
-    v4);
+    &v4,
+    v3);
   tip2::tip_test<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::complete((__int64 *)this + 62);
   XamlSwitcherTelemetry::ShowAltTab::Stop((XamlAltTabViewHost *)((char *)this + 176), 1u);
 }

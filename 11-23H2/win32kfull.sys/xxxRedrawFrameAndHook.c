@@ -17,7 +17,7 @@ __int64 __fastcall xxxRedrawFrameAndHook(struct tagWND *a1)
   if ( IsTrayWindow(a1, 1) )
   {
     v2 = *(_QWORD *)a1;
-    xxxCallHook(6LL, v2, 0LL, 10);
+    xxxCallHook(6, v2, 0LL, 10);
     PostShellHookMessagesEx(6u, v2, 0LL);
   }
   return 1LL;

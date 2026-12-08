@@ -21,10 +21,10 @@ __int64 *CmpInitializeDelayedCloseTable()
   int v9; // r9d
   _QWORD *v10; // r10
   const char *v11; // rcx
-  __int64 v12; // r9
-  __int64 v13; // rdx
-  __int64 v14; // rax
-  bool v15; // zf
+  unsigned int v12; // r9d
+  unsigned __int64 v13; // rax
+  __int64 v14; // rdx
+  __int64 v15; // rax
   __int64 *v16; // rdx
   const char *v17; // rax
   int v18; // eax
@@ -71,35 +71,30 @@ __int64 *CmpInitializeDelayedCloseTable()
     v10 = (_QWORD *)KeServiceDescriptorTable;
     qword_140E62908 = v8;
     v11 = (const char *)KeServiceDescriptorTable;
-    v12 = (unsigned int)(4 * dword_1412018D0);
-    if ( KeServiceDescriptorTable < (unsigned __int64)(KeServiceDescriptorTable + v12) )
+    v12 = 4 * dword_1412018D0;
+    v13 = KeServiceDescriptorTable + (unsigned int)(4 * dword_1412018D0);
+    if ( KeServiceDescriptorTable < v13 )
     {
       do
       {
         _mm_prefetch(v11, 0);
         v11 += 64;
       }
-      while ( (unsigned __int64)v11 < KeServiceDescriptorTable + v12 );
+      while ( (unsigned __int64)v11 < v13 );
     }
-    v13 = v3;
-    while ( (unsigned int)v12 >= 8 )
+    v14 = v3;
+    while ( v12 >= 8 )
     {
-      v13 = __ROR8__(v13 - *v10++, v7);
-      v12 = (unsigned int)(v12 - 8);
+      v14 = __ROR8__(v14 - *v10++, v7);
+      v12 -= 8;
     }
-    if ( (_DWORD)v12 )
+    for ( ; v12; --v12 )
     {
-      do
-      {
-        v14 = *(unsigned __int8 *)v10;
-        v10 = (_QWORD *)((char *)v10 + 1);
-        v13 = __ROR8__(v13 - v14, v7);
-        v15 = (_DWORD)v12 == 1;
-        v12 = (unsigned int)(v12 - 1);
-      }
-      while ( !v15 );
+      v15 = *(unsigned __int8 *)v10;
+      v10 = (_QWORD *)((char *)v10 + 1);
+      v14 = __ROR8__(v14 - v15, v7);
     }
-    qword_140E62910 = v13;
+    qword_140E62910 = v14;
     v16 = &KeServiceDescriptorTableShadow;
     v17 = (const char *)&KeServiceDescriptorTableShadow;
     do
@@ -118,7 +113,7 @@ __int64 *CmpInitializeDelayedCloseTable()
     while ( v18 );
     LOBYTE(v19) = 1;
     qword_140E62918 = v3;
-    result = (__int64 *)(KiQueryUnbiasedInterruptTime(v19, v16, v3, v12)
+    result = (__int64 *)(KiQueryUnbiasedInterruptTime(v19)
                        + 41929663 * (__rdtsc() >> 4) % 0x12A05F2000LL
                        + 288000000000LL);
     qword_140E62900 = (__int64)result;

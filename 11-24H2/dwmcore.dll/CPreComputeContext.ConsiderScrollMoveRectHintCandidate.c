@@ -103,7 +103,7 @@ void __fastcall CPreComputeContext::ConsiderScrollMoveRectHintCandidate(
               v25 = 0LL;
               CMILMatrix::Transform2DBoundsHelper<0>((__int64)v17, (const struct D2D_RECT_F *)v21, &v24.left);
               CMILMatrix::Transform2DBoundsHelper<0>((__int64)v17, &v26, &v25.left);
-              CPreComputeContext::ConsiderMoveRectHintCandidate((__int64 *)this, (__int64)a2, &v24, (__int64)&v25);
+              CPreComputeContext::ConsiderMoveRectHintCandidate((__int64 *)this, (__int64)a2, &v24);
             }
           }
         }

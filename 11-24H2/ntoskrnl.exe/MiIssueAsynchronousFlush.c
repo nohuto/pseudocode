@@ -132,7 +132,7 @@ unsigned __int64 __fastcall MiIssueAsynchronousFlush(
       LOBYTE(v20) = 1;
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v20);
     }
-    MiFlushComplete(v11, v11, 0LL);
+    MiFlushComplete(v11, v11);
     if ( KiIrqlFlags )
     {
       LOBYTE(v20) = CurrentIrql;
@@ -153,7 +153,7 @@ LABEL_25:
       LOBYTE(v20) = 1;
       KiRaiseIrqlProcessIrqlFlags(v27, v20);
     }
-    MiFlushComplete(v11, v11, 0LL);
+    MiFlushComplete(v11, v11);
     if ( KiIrqlFlags )
     {
       LOBYTE(v28) = v27;

@@ -20,11 +20,10 @@ char HalpCmciHandler()
   __int64 i; // rdi
   __int64 v2; // rbx
   LARGE_INTEGER PerformanceCounter; // rax
-  LARGE_INTEGER v4; // rdx
-  LARGE_INTEGER v5; // r8
-  unsigned int v6; // eax
+  int v4; // edx
+  unsigned int v5; // eax
   unsigned __int8 CurrentIrql; // si
-  __int64 v8; // rcx
+  __int64 v7; // rcx
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+30h] [rbp-58h] BYREF
 
   LOBYTE(Pcr) = HalpMcaWheaReady;
@@ -42,14 +41,14 @@ char HalpCmciHandler()
         if ( PerformanceCounter.QuadPart - *(_QWORD *)(i + 112) >= HalpCmciThresholdTime )
         {
           *(LARGE_INTEGER *)(i + 112) = PerformanceCounter;
-          v6 = 1;
+          v5 = 1;
           *(_DWORD *)(i + 120) = 1;
         }
         else
         {
-          v6 = ++*(_DWORD *)(i + 120);
+          v5 = ++*(_DWORD *)(i + 120);
         }
-        if ( v6 > HalpCmciThresholdCount )
+        if ( v5 > HalpCmciThresholdCount )
         {
           LODWORD(Pcr) = _InterlockedIncrement(&HalpCmciRevertToPolledMode);
           if ( (_DWORD)Pcr == 1 )
@@ -74,17 +73,14 @@ char HalpCmciHandler()
         }
         if ( KiIrqlFlags )
         {
-          LOBYTE(v4.LowPart) = 14;
-          KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v4.LowPart);
+          LOBYTE(v4) = 14;
+          KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v4);
         }
         if ( !*(_BYTE *)(i + 128) )
         {
-          if ( (unsigned __int8)((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))HalpGetCpuVendor)(
-                                  *(_QWORD *)(i + 24),
-                                  (LARGE_INTEGER)v4.QuadPart,
-                                  (LARGE_INTEGER)v5.QuadPart) == 1 )
+          if ( HalpGetCpuVendor() == 1 )
           {
-            HalpCmciResetStateAMD(v8, v2);
+            HalpCmciResetStateAMD(v7, v2);
           }
           KiInsertQueueDpc(i + 48, 0LL, 0LL, 0LL, 0);
         }

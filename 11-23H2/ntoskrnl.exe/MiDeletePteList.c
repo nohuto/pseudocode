@@ -361,7 +361,7 @@ LABEL_27:
         v52 = v26 | 0x8000000000000000uLL;
       }
       *(_QWORD *)v12 = v52;
-      MiWritePteShadow(v12, v52);
+      MiWritePteShadow(v12);
 LABEL_28:
       if ( !v55 )
       {

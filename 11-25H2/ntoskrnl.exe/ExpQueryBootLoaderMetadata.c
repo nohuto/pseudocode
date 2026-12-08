@@ -23,7 +23,7 @@ __int64 __fastcall ExpQueryBootLoaderMetadata(void *a1, unsigned int a2, _DWORD 
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v7 = KeAbPreAcquire((__int64)&ExBootLoaderMetadataLock, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&ExBootLoaderMetadataLock, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExBootLoaderMetadataLock, 0LL) )
   {

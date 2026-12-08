@@ -7,42 +7,41 @@
  *     ?W32ReleasePushLockSharedEx@@YAXPEAVW32_PUSH_LOCK@@K@Z
  */
 
-char __fastcall VolumeUpDownComboSupported(int a1, int a2, __int64 a3)
+char __fastcall VolumeUpDownComboSupported(__int64 a1, __int64 a2)
 {
-  unsigned int v3; // edi
+  unsigned int v2; // edi
   __int64 UserSessionState; // rax
   unsigned __int64 *Lock; // rbx
-  int v6; // edx
-  int v7; // ecx
-  __int64 v8; // r8
-  __int64 v9; // rdx
-  bool v10; // zf
-  unsigned int v11; // ecx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rdx
+  bool v8; // zf
+  unsigned int v9; // ecx
 
   if ( gPlatformRole != PlatformRoleSlate )
   {
     return 0;
   }
-  v3 = 0;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  v2 = 0;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   Lock = (unsigned __int64 *)CBaseInput::TmpGetLock(*(_QWORD *)(UserSessionState + 17880));
   W32AcquirePushLockSharedEx(Lock, 0);
-  v9 = **(_QWORD **)(*(_QWORD *)(W32GetUserSessionState(v7, v6, v8) + 17880) + 1240LL);
-  if ( v9 )
+  v7 = **(_QWORD **)(*(_QWORD *)(W32GetUserSessionState(v6, v5) + 17880) + 1240LL);
+  if ( v7 )
   {
     do
     {
-      v10 = *(_DWORD *)(v9 + 48) == 1;
-      v11 = v3 + 1;
-      v9 = *(_QWORD *)(v9 + 56);
-      if ( !v10 )
+      v8 = *(_DWORD *)(v7 + 48) == 1;
+      v9 = v2 + 1;
+      v7 = *(_QWORD *)(v7 + 56);
+      if ( !v8 )
       {
-        v11 = v3;
+        v9 = v2;
       }
-      v3 = v11;
+      v2 = v9;
     }
-    while ( v9 );
-    if ( v11 > 1 )
+    while ( v7 );
+    if ( v9 > 1 )
     {
       W32ReleasePushLockSharedEx((struct W32_PUSH_LOCK *)Lock, 0);
       return 0;

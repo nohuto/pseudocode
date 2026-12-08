@@ -16,7 +16,7 @@ _BOOL8 MiInitializeNonCachedMappingRegion()
 
   v0 = qword_140E37FE8;
   v1 = qword_140E37FE0;
-  return (unsigned int)MiInitializeDynamicRegion(6, qword_140E37FE0, qword_140E37FE8)
+  return (unsigned int)MiInitializeDynamicRegion(6)
       && (PoolMm = ExAllocatePoolMm(
                      64LL,
                      216LL * (unsigned int)(unsigned __int16)KeNumberNodes,

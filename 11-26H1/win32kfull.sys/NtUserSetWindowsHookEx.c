@@ -17,12 +17,11 @@
 __int64 __fastcall NtUserSetWindowsHookEx(
         __int64 a1,
         unsigned int *a2,
-        __int64 a3,
+        unsigned int a3,
         unsigned int a4,
         __int64 a5,
         int a6)
 {
-  unsigned int v7; // r15d
   unsigned int *v8; // rsi
   char v10; // bl
   __int64 v11; // rdx
@@ -48,7 +47,6 @@ __int64 __fastcall NtUserSetWindowsHookEx(
   unsigned __int64 v32; // [rsp+68h] [rbp-60h]
   __int128 v33; // [rsp+80h] [rbp-48h]
 
-  v7 = a3;
   v8 = a2;
   if ( a4 + 1 > 0xF )
   {
@@ -67,7 +65,7 @@ __int64 __fastcall NtUserSetWindowsHookEx(
     v27 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v26 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, (_DWORD)a2, a3);
+      UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, a2);
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
         v26,
@@ -99,7 +97,7 @@ __int64 __fastcall NtUserSetWindowsHookEx(
     v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v23 = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, (_DWORD)a2, a3);
+      v23 = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, a2);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v10,
@@ -119,12 +117,12 @@ LABEL_47:
   }
   EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)Address, 1LL);
   v15 = 0LL;
-  if ( !v7 )
+  if ( !a3 )
   {
     v16 = 0LL;
     goto LABEL_8;
   }
-  v16 = PtiFromThreadId(v7);
+  v16 = PtiFromThreadId(a3);
   if ( v16 )
   {
 LABEL_8:

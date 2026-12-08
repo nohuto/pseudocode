@@ -19,7 +19,6 @@ void __fastcall LockScreenWidgetPackageHelperBase::IsPackageVolumeSupportedForIn
 {
   __int64 v7; // rax
   __int64 v8; // rbx
-  __int64 v9; // rdx
 
   *(_QWORD *)(a2 + 113) = a5;
   v7 = *a4;
@@ -29,9 +28,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::IsPackageVolumeSupportedForIn
   *(_DWORD *)(a2 + 8) = *a1 != 0 ? 2 : 65538;
   v8 = a2 - 112;
   memset_0((void *)(a2 - 112), 0, 0x70uLL);
-  std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type::promise_type(
-    v8,
-    v9);
+  std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type::promise_type(v8);
   winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::get_return_object(
     v8,
     a3);

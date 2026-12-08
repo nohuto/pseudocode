@@ -95,7 +95,7 @@ LABEL_30:
         v22[21] = (__int64)&v16;
         v18 = 0LL;
         *((_QWORD *)&v16 + 1) = v9;
-        v22[3] = (__int64)MiGetAnyMultiplexedVm(1, v13);
+        v22[3] = (__int64)MiGetAnyMultiplexedVm(1);
         v22[4] = v12;
         v22[5] = v11;
         LODWORD(v22[0]) = 39;

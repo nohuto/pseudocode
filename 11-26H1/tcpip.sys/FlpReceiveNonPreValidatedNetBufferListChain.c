@@ -135,7 +135,7 @@ void __fastcall FlpReceiveNonPreValidatedNetBufferListChain(__int64 a1, __int64 
     {
       if ( FlpParsePacket(&v77, &v71, v63, &v64, a1, a2) )
       {
-        v20 = FlpFilterInterface(a1, (__int64)v16, (__int64)v15);
+        v20 = FlpFilterInterface(a1);
         v22 = v71;
         if ( !v20 || FlpAcceptPacket(v77, v71, a1, v13, 0, a2) )
         {

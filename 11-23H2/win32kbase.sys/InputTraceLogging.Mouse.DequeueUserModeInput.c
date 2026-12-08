@@ -11,89 +11,89 @@
  *     _tlgWriteTransfer_EtwWriteTransfer
  */
 
-void __fastcall InputTraceLogging::Mouse::DequeueUserModeInput(__int64 a1, const struct CInputDest *a2, __int64 a3)
+void __fastcall InputTraceLogging::Mouse::DequeueUserModeInput(__int64 a1, const struct CInputDest *a2)
 {
-  __int64 v4; // r9
-  int v5; // eax
-  __int64 v6; // r8
-  __int64 v7; // rdx
+  __int64 v3; // r9
+  int v4; // eax
+  __int64 v5; // r8
+  __int64 v6; // rdx
   __int64 WindowDetails; // rax
-  __int128 v9; // xmm1
-  __int64 v10; // r8
-  __int64 v11; // r9
-  int v12; // [rsp+60h] [rbp-39h] BYREF
-  int v13; // [rsp+64h] [rbp-35h] BYREF
-  int v14; // [rsp+68h] [rbp-31h] BYREF
-  int v15; // [rsp+6Ch] [rbp-2Dh] BYREF
-  __int64 v16; // [rsp+70h] [rbp-29h] BYREF
-  __int128 v17; // [rsp+78h] [rbp-21h] BYREF
-  __int64 v18; // [rsp+88h] [rbp-11h] BYREF
-  __int128 v19; // [rsp+90h] [rbp-9h]
-  __int128 v20; // [rsp+A0h] [rbp+7h]
-  __int64 v21; // [rsp+B0h] [rbp+17h]
-  _EVENT_DATA_DESCRIPTOR v22; // [rsp+B8h] [rbp+1Fh] BYREF
-  __int64 *v23; // [rsp+D8h] [rbp+3Fh]
-  int v24; // [rsp+E0h] [rbp+47h]
-  int v25; // [rsp+E4h] [rbp+4Bh]
+  __int128 v8; // xmm1
+  __int64 v9; // r8
+  __int64 v10; // r9
+  int v11; // [rsp+60h] [rbp-39h] BYREF
+  int v12; // [rsp+64h] [rbp-35h] BYREF
+  int v13; // [rsp+68h] [rbp-31h] BYREF
+  int v14; // [rsp+6Ch] [rbp-2Dh] BYREF
+  __int64 v15; // [rsp+70h] [rbp-29h] BYREF
+  __int128 v16; // [rsp+78h] [rbp-21h] BYREF
+  __int64 v17; // [rsp+88h] [rbp-11h] BYREF
+  __int128 v18; // [rsp+90h] [rbp-9h]
+  __int128 v19; // [rsp+A0h] [rbp+7h]
+  __int64 v20; // [rsp+B0h] [rbp+17h]
+  _EVENT_DATA_DESCRIPTOR v21; // [rsp+B8h] [rbp+1Fh] BYREF
+  __int64 *v22; // [rsp+D8h] [rbp+3Fh]
+  int v23; // [rsp+E0h] [rbp+47h]
+  int v24; // [rsp+E4h] [rbp+4Bh]
 
-  if ( !InputTraceLogging::Enabled(0, a2, a3, a2) )
+  if ( !InputTraceLogging::Enabled(0) )
   {
     return;
   }
-  if ( v4 )
+  if ( v3 )
   {
-    v5 = *(_DWORD *)(v4 + 92);
-    if ( v5 == 1 )
+    v4 = *(_DWORD *)(v3 + 92);
+    if ( v4 == 1 )
     {
-      v6 = *(_QWORD *)(v4 + 80);
+      v5 = *(_QWORD *)(v3 + 80);
     }
     else
     {
-      v6 = 0LL;
-      if ( v5 == 2 )
+      v5 = 0LL;
+      if ( v4 == 2 )
       {
-        v7 = *(_QWORD *)(v4 + 80);
+        v6 = *(_QWORD *)(v3 + 80);
 LABEL_6:
-        WindowDetails = InputTraceLogging::GetWindowDetails((__int64)&v22, v7, v6);
-        v9 = *(_OWORD *)(WindowDetails + 16);
-        v19 = *(_OWORD *)WindowDetails;
-        v21 = *(_QWORD *)(WindowDetails + 32);
-        v20 = v9;
+        WindowDetails = InputTraceLogging::GetWindowDetails((__int64)&v21, v6, v5);
+        v8 = *(_OWORD *)(WindowDetails + 16);
+        v18 = *(_OWORD *)WindowDetails;
+        v20 = *(_QWORD *)(WindowDetails + 32);
+        v19 = v8;
         if ( (unsigned int)dword_1C027F830 > 4 && tlgKeywordOn((__int64)&dword_1C027F830, 64LL) )
         {
+          v16 = v18;
+          v11 = HIDWORD(v20);
+          v12 = v20;
+          v13 = HIDWORD(v19);
+          v14 = DWORD2(v19);
           v17 = v19;
-          v12 = HIDWORD(v21);
-          v13 = v21;
-          v14 = HIDWORD(v20);
-          v15 = DWORD2(v20);
-          v18 = v20;
-          v16 = a1;
+          v15 = a1;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
             (__int64)&dword_1C027F830,
             (unsigned __int8 *)dword_1C0255EB5,
+            v9,
             v10,
-            v11,
-            (__int64)&v16,
-            (const WCHAR **)&v18,
             (__int64)&v15,
+            (const WCHAR **)&v17,
             (__int64)&v14,
             (__int64)&v13,
             (__int64)&v12,
-            (const WCHAR **)&v17 + 1,
-            (void **)&v17);
+            (__int64)&v11,
+            (const WCHAR **)&v16 + 1,
+            (void **)&v16);
         }
         return;
       }
     }
-    v7 = 0LL;
+    v6 = 0LL;
     goto LABEL_6;
   }
   if ( (unsigned int)dword_1C027F830 > 4 && tlgKeywordOn((__int64)&dword_1C027F830, 64LL) )
   {
-    v25 = 0;
-    v23 = &v16;
-    v16 = a1;
-    v24 = 8;
-    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_1C027F830, (unsigned __int8 *)dword_1C0255F73, 0LL, 0LL, 3u, &v22);
+    v24 = 0;
+    v22 = &v15;
+    v15 = a1;
+    v23 = 8;
+    tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_1C027F830, (unsigned __int8 *)dword_1C0255F73, 0LL, 0LL, 3u, &v21);
   }
 }

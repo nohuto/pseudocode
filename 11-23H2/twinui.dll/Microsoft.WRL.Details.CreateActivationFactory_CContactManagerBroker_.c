@@ -16,61 +16,59 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<CContactManagerBroker>(
         _BYTE *a1,
         __int64 a2,
-        _DWORD *a3,
-        __int64 a4)
+        _DWORD *a3)
 {
-  CContactManagerBroker *v8; // rax
-  volatile int *v9; // rdx
+  CContactManagerBroker *v6; // rax
+  volatile int *v7; // rdx
   int CanCastTo; // edi
-  CContactManagerBroker *v11; // rax
+  CContactManagerBroker *v9; // rax
+  volatile int *v10; // rdx
+  __int64 v11; // rbx
   volatile int *v12; // rdx
-  __int64 v13; // rbx
-  volatile int *v14; // rdx
   __int64 result; // rax
-  __int64 v16; // [rsp+20h] [rbp-18h] BYREF
-  CContactManagerBroker *v17; // [rsp+28h] [rbp-10h] BYREF
+  __int64 v14; // [rsp+20h] [rbp-18h] BYREF
+  CContactManagerBroker *v15; // [rsp+28h] [rbp-10h] BYREF
 
-  v16 = 0LL;
-  v8 = (CContactManagerBroker *)operator new(0x70uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v17 = v8;
-  if ( !v8 )
+  v14 = 0LL;
+  v6 = (CContactManagerBroker *)operator new(0x70uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v15 = v6;
+  if ( !v6 )
   {
-    Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((__int64 *)&v17);
+    Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((__int64 *)&v15);
     CanCastTo = -2147024882;
 LABEL_7:
-    Microsoft::WRL::ComPtr<CContactManagerBroker>::~ComPtr<CContactManagerBroker>(&v16, v9);
+    Microsoft::WRL::ComPtr<CContactManagerBroker>::~ComPtr<CContactManagerBroker>(&v14, v7);
     return (unsigned int)CanCastTo;
   }
-  v11 = CContactManagerBroker::CContactManagerBroker(v8);
-  v13 = (__int64)v11;
-  if ( v11 )
+  v9 = CContactManagerBroker::CContactManagerBroker(v6);
+  v11 = (__int64)v9;
+  if ( v9 )
   {
     Microsoft::WRL::ActivationFactory<Microsoft::WRL::Implements<Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic,Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic2,Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic3,Microsoft::WRL::FtmBase>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::AddRef(
-      (__int64)v11,
-      v12);
-    v16 = v13;
+      (__int64)v9,
+      v10);
+    v14 = v11;
     Microsoft::WRL::ActivationFactory<Microsoft::WRL::Implements<Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic,Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic2,Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic3,Microsoft::WRL::FtmBase>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(
-      v13,
-      v14);
+      v11,
+      v12);
   }
   else
   {
-    v16 = 0LL;
+    v14 = 0LL;
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Microsoft::WRL::Implements<Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic,Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic2,Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic3,Microsoft::WRL::FtmBase>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                v13,
-                a3,
-                a4);
+                v11,
+                a3);
   if ( CanCastTo < 0 )
   {
     goto LABEL_7;
   }
   if ( (*a1 & 4) == 0 )
   {
-    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v13 + 84), v9);
+    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v11 + 84), v7);
   }
-  *(_DWORD *)(v13 + 104) = *(_DWORD *)a1;
+  *(_DWORD *)(v11 + 104) = *(_DWORD *)a1;
   result = 0LL;
-  *(_QWORD *)(v13 + 96) = a2;
+  *(_QWORD *)(v11 + 96) = a2;
   return result;
 }

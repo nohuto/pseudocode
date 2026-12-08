@@ -37,24 +37,24 @@ __int64 __fastcall MiReferenceActiveSubsection(__int64 *BugCheckParameter2, int 
   bool v18; // zf
   int SubsectionCharges; // r15d
   __int64 CommittedPages; // rax
-  struct _KPRCB *v21; // r9
-  unsigned __int8 v22; // al
+  unsigned __int8 v21; // al
+  struct _KPRCB *v22; // r9
   _DWORD *v23; // r8
   int v24; // eax
   unsigned __int8 v25; // al
   struct _KPRCB *v26; // r9
   _DWORD *v27; // r8
   int v28; // eax
-  __int64 SchedulerAssist; // r9
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // rdx
+  _DWORD *SchedulerAssist; // r9
   int v32; // eax
   unsigned __int8 v33; // al
   struct _KPRCB *v34; // r9
   _DWORD *v35; // r8
   int v36; // eax
-  struct _KPRCB *v37; // r9
-  unsigned __int8 v38; // al
+  unsigned __int8 v37; // al
+  struct _KPRCB *v38; // r9
   _DWORD *v39; // r8
   int v40; // eax
   unsigned __int64 v41; // [rsp+60h] [rbp+8h]
@@ -102,10 +102,10 @@ __int64 __fastcall MiReferenceActiveSubsection(__int64 *BugCheckParameter2, int 
           if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v6 <= 0xFu && CurrentIrql >= 2u )
           {
             CurrentPrcb = KeGetCurrentPrcb();
-            SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
+            SchedulerAssist = CurrentPrcb->SchedulerAssist;
             v32 = ~(unsigned __int16)(-1LL << v43);
-            v18 = (v32 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-            *(_DWORD *)(SchedulerAssist + 20) &= v32;
+            v18 = (v32 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v32;
             if ( v18 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
@@ -116,8 +116,7 @@ __int64 __fastcall MiReferenceActiveSubsection(__int64 *BugCheckParameter2, int 
         MiReturnCrossPartitionSectionCharges(
           *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v3 + 60) & 0x3FF)),
           v42,
-          v41,
-          SchedulerAssist);
+          v41);
         if ( !v5 )
         {
           ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v3 + 72));
@@ -158,26 +157,22 @@ LABEL_17:
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v3 + 72));
       if ( (_DWORD)KiIrqlFlags )
       {
-        v38 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v38 <= 0xFu && v6 <= 0xFu && v38 >= 2u )
+        v37 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v37 <= 0xFu && v6 <= 0xFu && v37 >= 2u )
         {
-          v37 = KeGetCurrentPrcb();
-          v39 = v37->SchedulerAssist;
+          v38 = KeGetCurrentPrcb();
+          v39 = v38->SchedulerAssist;
           v40 = ~(unsigned __int16)(-1LL << v43);
           v18 = (v40 & v39[5]) == 0;
           v39[5] &= v40;
           if ( v18 )
           {
-            KiRemoveSystemWorkPriorityKick(v37);
+            KiRemoveSystemWorkPriorityKick(v38);
           }
         }
       }
       __writecr8(v6);
-      MiReturnCrossPartitionSectionCharges(
-        *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v3 + 60) & 0x3FF)),
-        v9,
-        v4,
-        (__int64)v37);
+      MiReturnCrossPartitionSectionCharges(*(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v3 + 60) & 0x3FF)), v9, v4);
       if ( !v5 )
       {
         ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v3 + 72));
@@ -228,17 +223,17 @@ LABEL_32:
             ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v3 + 72));
             if ( (_DWORD)KiIrqlFlags )
             {
-              v22 = KeGetCurrentIrql();
-              if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v22 <= 0xFu && v6 <= 0xFu && v22 >= 2u )
+              v21 = KeGetCurrentIrql();
+              if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v21 <= 0xFu && v6 <= 0xFu && v21 >= 2u )
               {
-                v21 = KeGetCurrentPrcb();
-                v23 = v21->SchedulerAssist;
+                v22 = KeGetCurrentPrcb();
+                v23 = v22->SchedulerAssist;
                 v24 = ~(unsigned __int16)(-1LL << v43);
                 v18 = (v24 & v23[5]) == 0;
                 v23[5] &= v24;
                 if ( v18 )
                 {
-                  KiRemoveSystemWorkPriorityKick(v21);
+                  KiRemoveSystemWorkPriorityKick(v22);
                 }
               }
             }
@@ -246,8 +241,7 @@ LABEL_32:
             MiReturnCrossPartitionSectionCharges(
               *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v3 + 60) & 0x3FF)),
               v9,
-              v41,
-              (__int64)v21);
+              v41);
             if ( !v5 )
             {
               ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v3 + 72));

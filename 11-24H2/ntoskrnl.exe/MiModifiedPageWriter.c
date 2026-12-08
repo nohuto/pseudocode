@@ -71,7 +71,7 @@ int __fastcall MiModifiedPageWriter(__int64 a1)
   CurrentThread = KeGetCurrentThread();
   v4 = (unsigned __int64 *)(*(_QWORD *)a1 + 1088LL);
   --CurrentThread->SpecialApcDisable;
-  v5 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)v4, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

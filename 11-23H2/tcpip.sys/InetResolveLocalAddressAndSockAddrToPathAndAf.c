@@ -32,14 +32,12 @@ __int64 __fastcall InetResolveLocalAddressAndSockAddrToPathAndAf(
   __int64 v18; // r8
   __int64 *v19; // r8
   int v20; // eax
-  __int64 v21; // rdx
-  int v22; // ebx
-  __int64 v23; // r8
-  __int64 v24; // [rsp+60h] [rbp-18h] BYREF
+  int v21; // ebx
+  __int64 v22; // [rsp+60h] [rbp-18h] BYREF
 
   v12 = (int *)a3;
-  v24 = 0LL;
-  result = InetResolveSockAddrToRemoteAddressAndAf(a1, a3, a2, a4, a6, (SOCKADDR *)a7, a11, &v24);
+  v22 = 0LL;
+  result = InetResolveSockAddrToRemoteAddressAndAf(a1, a3, a2, a4, a6, (SOCKADDR *)a7, a11, &v22);
   if ( (int)result < 0 )
   {
     return result;
@@ -94,10 +92,10 @@ LABEL_8:
   {
     v20 = 0;
   }
-  v22 = InetJoinPathAf(v17, (__int64)v12, v15, a5, 0LL, scopeid_unspecified.Value, v24, v20, v18, 0LL, 0, a12);
-  if ( v22 < 0 && *a11 != a4 )
+  v21 = InetJoinPathAf(v17, (__int64)v12, v15, a5, 0LL, scopeid_unspecified.Value, v22, v20, v18, 0LL, 0, a12);
+  if ( v21 < 0 && *a11 != a4 )
   {
-    InetDereferenceAf(*a11, v21, v23);
+    InetDereferenceAf(*a11);
   }
-  return (unsigned int)v22;
+  return (unsigned int)v21;
 }

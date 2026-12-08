@@ -29,7 +29,7 @@ __int64 __fastcall VerifierKeAcquireInStackQueuedSpinLockForDpcCommon(__int64 a1
   {
     v13 = 0LL;
     v14 = 0LL;
-    if ( ViTargetUpdateTreeAllowed(a1, a2, a2) )
+    if ( ViTargetUpdateTreeAllowed() )
     {
       LOBYTE(v6) = VfDriverIsKernelImageAddress(v4);
       if ( !v6 )

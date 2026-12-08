@@ -28,7 +28,7 @@ const unsigned __int16 *__fastcall std::filesystem::_Find_root_name_end(
   {
     return (const unsigned __int16 *)((char *)this + 4);
   }
-  if ( !std::filesystem::_Is_slash_oper::operator()(*(_WORD *)this, a2, this) )
+  if ( !std::filesystem::_Is_slash_oper::operator()(*(_WORD *)this) )
   {
     return (const unsigned __int16 *)v3;
   }

@@ -64,7 +64,7 @@ char __fastcall KiShouldLogUserModeReturnMismatch(__int64 a1, int a2, __int64 a3
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v14 = KeAbPreAcquire((__int64)v3, 0LL, 0LL);
+    v14 = KeAbPreAcquire((__int64)v3, 0LL);
     v15 = v14;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
     {

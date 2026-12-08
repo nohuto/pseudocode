@@ -25,7 +25,7 @@ void __fastcall CContactManager::ForceAtlasInitialize(CContactManager *this)
 
   v7 = 0LL;
   v6 = 0LL;
-  Theme = (void *)CDesktopManager::GetTheme(1, *((_BYTE *)this + 324) != 0 ? 7 : 2);
+  Theme = (void *)CDesktopManager::GetTheme(1);
   v3 = CTopLevelWindow::CreateBitmapFromAtlas(Theme, v2, 0LL, &v6);
   if ( v3 < 0 )
   {

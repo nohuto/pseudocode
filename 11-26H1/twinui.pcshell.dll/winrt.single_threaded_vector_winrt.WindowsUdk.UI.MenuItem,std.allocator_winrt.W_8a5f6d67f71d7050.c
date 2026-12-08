@@ -11,16 +11,14 @@ _QWORD *__fastcall winrt::single_threaded_vector<winrt::WindowsUdk::UI::MenuItem
         _QWORD *a1,
         __int64 a2)
 {
-  __int64 v4; // r8
-  _QWORD *v5; // r11
-  void *v7; // [rsp+40h] [rbp+8h]
+  _QWORD *v4; // r11
+  void *v6; // [rsp+40h] [rbp+8h]
 
-  v7 = operator new(72LL);
+  v6 = operator new(72LL);
   winrt::impl::vector_impl<winrt::WindowsUdk::UI::MenuItem,std::vector<winrt::WindowsUdk::UI::MenuItem>,winrt::impl::single_threaded_collection_base>::vector_impl<winrt::WindowsUdk::UI::MenuItem,std::vector<winrt::WindowsUdk::UI::MenuItem>,winrt::impl::single_threaded_collection_base>(
-    (__int64)v7,
-    a2,
-    v4);
-  *v5 = &winrt::impl::heap_implements<winrt::impl::vector_impl<winrt::WindowsUdk::UI::MenuItem,std::vector<winrt::WindowsUdk::UI::MenuItem>,winrt::impl::single_threaded_collection_base>>::`vftable';
-  *a1 = v5 + 2;
+    (__int64)v6,
+    a2);
+  *v4 = &winrt::impl::heap_implements<winrt::impl::vector_impl<winrt::WindowsUdk::UI::MenuItem,std::vector<winrt::WindowsUdk::UI::MenuItem>,winrt::impl::single_threaded_collection_base>>::`vftable';
+  *a1 = v4 + 2;
   return a1;
 }

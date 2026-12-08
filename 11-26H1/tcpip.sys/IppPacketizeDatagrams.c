@@ -56,7 +56,7 @@ __int64 __fastcall IppPacketizeDatagrams(__int64 a1, char a2)
   unsigned int v15; // r8d
   __int64 v16; // rcx
   unsigned __int64 v17; // rdx
-  unsigned __int64 v18; // rdx
+  unsigned int v18; // edx
   unsigned int v19; // r15d
   int v20; // edx
   unsigned __int16 v21; // si
@@ -80,7 +80,7 @@ __int64 __fastcall IppPacketizeDatagrams(__int64 a1, char a2)
   int v39; // eax
   void *v40; // rdi
   __int64 v41; // rax
-  unsigned int v42; // r8d
+  int v42; // r8d
   __int64 v43; // rcx
   ULONG v44; // eax
   __int64 v45; // rcx
@@ -99,33 +99,33 @@ __int64 __fastcall IppPacketizeDatagrams(__int64 a1, char a2)
   _DWORD *v58; // r8
   __int64 v59; // r8
   __int64 v60; // rcx
-  int MaxPacketLengthFromNBL; // eax
-  int v62; // r8d
-  unsigned __int64 v63; // rcx
+  unsigned int v61; // edx
+  unsigned __int64 v62; // rcx
+  void *v63; // rcx
   void *v64; // rcx
   void *v65; // rcx
-  void *v66; // rcx
-  __int64 v67; // rcx
-  _QWORD *v68; // rax
+  __int64 v66; // rcx
+  _QWORD *v67; // rax
   int j; // r9d
-  ULONG v70; // edx
-  ULONG v71; // eax
+  ULONG v69; // edx
+  ULONG v70; // eax
   ULONG CurrentMdlOffset; // ecx
-  __int64 v73; // rax
-  int v74; // eax
-  void *v75; // rsi
-  int v76; // r12d
+  __int64 v72; // rax
+  int v73; // eax
+  void *v74; // rsi
+  int v75; // r12d
   _DWORD *IPHeaderFromNetBufferList; // rax
-  unsigned int v78; // r15d
-  void *v79; // rdi
-  __int64 v80; // rsi
+  unsigned int v77; // r15d
+  void *v78; // rdi
+  __int64 v79; // rsi
   _DWORD *SecurityContext; // rax
-  __int64 v82; // r9
+  __int64 v81; // r9
+  _DWORD *v82; // rax
   _DWORD *v83; // rax
-  _DWORD *v84; // rax
-  __int64 v85; // rax
-  unsigned int v86; // ecx
-  __int64 v87; // rax
+  __int64 v84; // rax
+  unsigned int v85; // ecx
+  __int64 v86; // rax
+  int v87; // edx
   __int64 *v88; // r9
   __int64 v89; // rax
   __int64 v90; // rax
@@ -148,7 +148,7 @@ __int64 __fastcall IppPacketizeDatagrams(__int64 a1, char a2)
   int v107; // [rsp+30h] [rbp-D0h]
   unsigned __int8 v108; // [rsp+60h] [rbp-A0h]
   char v109; // [rsp+60h] [rbp-A0h]
-  unsigned int v110; // [rsp+64h] [rbp-9Ch]
+  int v110; // [rsp+64h] [rbp-9Ch]
   unsigned int v111; // [rsp+64h] [rbp-9Ch]
   int v112; // [rsp+64h] [rbp-9Ch]
   char v113; // [rsp+68h] [rbp-98h]
@@ -218,7 +218,7 @@ __int64 __fastcall IppPacketizeDatagrams(__int64 a1, char a2)
   v12 = 5;
 LABEL_7:
   v124 = (int)v5;
-  v110 = (unsigned int)v5;
+  v110 = (int)v5;
   v13 = (*(_BYTE *)(a1 + 187) & 2) == 0;
   v14 = (int)v5;
   memset(v132, 0, 28);
@@ -269,15 +269,15 @@ LABEL_7:
     v15 = v115;
     LODWORD(v5) = 0;
     v117 = v115;
-    v86 = 0;
+    v85 = 0;
     if ( v115 )
     {
       do
       {
-        v87 = v86++;
-        v14 += v135[2 * v87 + 1];
+        v86 = v85++;
+        v14 += v135[2 * v86 + 1];
       }
-      while ( v86 < v115 );
+      while ( v85 < v115 );
       v110 = v14;
     }
     *(_DWORD *)(a1 + 56) = v14;
@@ -338,11 +338,11 @@ LABEL_12:
 LABEL_137:
       if ( v47 && *(_DWORD *)(v46 + 320) )
       {
-        LODWORD(v18) = v110;
+        v87 = v110;
       }
       else
       {
-        v18 = v110;
+        v87 = v110;
         v88 = *(__int64 **)(v46 + 8);
         while ( 1 )
         {
@@ -351,7 +351,7 @@ LABEL_137:
           {
             break;
           }
-          if ( v110 + *((_DWORD *)v88 + 6) > 0xFFFF != v48 )
+          if ( (unsigned int)(v110 + *((_DWORD *)v88 + 6)) > 0xFFFF != v48 )
           {
             goto LABEL_93;
           }
@@ -366,7 +366,7 @@ LABEL_137:
         *(_WORD *)(a1 + 52) += v9;
       }
       LODWORD(v5) = 0;
-      v20 = v9 + (_DWORD)v18;
+      v20 = v9 + v87;
       v117 = v15 + 1;
       v110 = v20;
       v135[2 * v15] = 0;
@@ -417,7 +417,6 @@ LABEL_13:
         if ( v58 )
         {
           SaFromOutboundContext = (void *)IPSecGetSaFromOutboundContext((__int64)v58);
-          v18 = (unsigned __int64)SaFromOutboundContext;
           if ( SaFromOutboundContext )
           {
             v112 = v110 - v118[0];
@@ -438,7 +437,6 @@ LABEL_13:
               if ( (unsigned int)IPSecIsSaTunnelMode((__int64)SaFromOutboundContext) )
               {
                 IPSecGetSessionInformationFromSa(v115, v60, (__int64)&v129, &v120, (__int64)v128);
-                v18 = (unsigned int)v120;
                 if ( (_DWORD)v120 )
                 {
                   LODWORD(v120) = v19
@@ -447,33 +445,30 @@ LABEL_13:
                                     (unsigned int)v120,
                                     (__int64)v128)
                                 + v112;
-                  MaxPacketLengthFromNBL = IPSecGetMaxPacketLengthFromNBL((__int64)v122);
-                  if ( (unsigned int)IPSecIsOutboundContextBatchingEnabled(
-                                       v126,
-                                       (unsigned int)(MaxPacketLengthFromNBL + v62))
-                    && IppMaxBatchSize )
+                  IPSecGetMaxPacketLengthFromNBL((__int64)v122);
+                  if ( (unsigned int)IPSecIsOutboundContextBatchingEnabled(v126) && IppMaxBatchSize )
                   {
-                    v18 = (unsigned int)(v18 - v130);
+                    v61 -= v130;
                   }
-                  if ( (unsigned int)v18 > v121 && (v109 & 4) != 0 )
+                  if ( v61 > v121 && (v109 & 4) != 0 )
                   {
-                    v75 = v122;
+                    v74 = v122;
                     IPSecCleanupOutboundPacketState(v122);
-                    v76 = v115;
-                    IPHeaderFromNetBufferList = IPSecGetIPHeaderFromNetBufferList((__int64)v75, v133, v115);
+                    v75 = v115;
+                    IPHeaderFromNetBufferList = IPSecGetIPHeaderFromNetBufferList((__int64)v74, v133, v115);
                     v126 = IPHeaderFromNetBufferList;
                     if ( IPHeaderFromNetBufferList )
                     {
-                      v78 = v121;
+                      v77 = v121;
                       if ( v121 > (unsigned int)v120 )
                       {
-                        v79 = SaFromOutboundContext;
+                        v78 = SaFromOutboundContext;
                         if ( !IPsecAreTunnelEndpointsSameAsIPHeader(
                                 (__int64)IPHeaderFromNetBufferList,
-                                v76,
+                                v75,
                                 (__int64)SaFromOutboundContext) )
                         {
-                          IPSecNlSendTunnelIcmpError((__int64)v75, (__int64)v79, (__int64)v126, v76, v78 - (_DWORD)v120);
+                          IPSecNlSendTunnelIcmpError((__int64)v74, (__int64)v78, (__int64)v126, v75, v77 - (_DWORD)v120);
                         }
                       }
                     }
@@ -490,8 +485,8 @@ LABEL_13:
 LABEL_73:
           v51 = 262;
           v52 = -536854182;
-          v63 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8;
-          ++*(_DWORD *)(v63 + *(_QWORD *)(v6 + 20264) + 216);
+          v62 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8;
+          ++*(_DWORD *)(v62 + *(_QWORD *)(v6 + 20264) + 216);
           goto LABEL_74;
         }
       }
@@ -500,7 +495,7 @@ LABEL_73:
       IppPreparePacketChecksum(v6, a1);
       if ( LODWORD(v132[0]) )
       {
-        v80 = *(_QWORD *)(a1 + 8);
+        v79 = *(_QWORD *)(a1 + 8);
         if ( BYTE5(v131) )
         {
           SecurityContext = (_DWORD *)IpSecGetSecurityContext(*(_QWORD *)(a1 + 8));
@@ -510,12 +505,12 @@ LABEL_73:
             {
               goto LABEL_123;
             }
-            LOBYTE(v82) = 1;
+            LOBYTE(v81) = 1;
             LOBYTE(v106) = 0;
             LOBYTE(v104) = 1;
-            v83 = (_DWORD *)NetioAllocateAndReferenceVacantNetBufferList(v80, v23, LODWORD(v132[0]), v82, v104, v106);
-            v126 = v83;
-            if ( !v83 )
+            v82 = (_DWORD *)NetioAllocateAndReferenceVacantNetBufferList(v79, v23, LODWORD(v132[0]), v81, v104, v106);
+            v126 = v82;
+            if ( !v82 )
             {
               v22 = -1073741285;
               v12 = 0;
@@ -523,9 +518,9 @@ LABEL_73:
               v52 = -536854181;
               goto LABEL_74;
             }
-            IppCopyNetBufferListInfo((__int64)v83, v80);
-            NetioDereferenceNetBufferList(v80, 0LL);
-            v84 = v126;
+            IppCopyNetBufferListInfo((__int64)v82, v79);
+            NetioDereferenceNetBufferList(v79, 0LL);
+            v83 = v126;
             goto LABEL_122;
           }
         }
@@ -533,7 +528,7 @@ LABEL_73:
         if ( !v89 )
         {
 LABEL_146:
-          v90 = NetioAllocateAndReferenceCloneNetBufferListEx(v80, NetioCompleteCloneNetBufferListChain, 0LL, 0LL);
+          v90 = NetioAllocateAndReferenceCloneNetBufferListEx(v79, NetioCompleteCloneNetBufferListChain, 0LL, 0LL);
           v120 = (_DWORD *)v90;
           if ( !v90 )
           {
@@ -570,22 +565,22 @@ LABEL_146:
             NetioExpandNetBuffer(*(__int64 *)v118, (__int64)v92, LODWORD(v132[0]));
             NetioUpdateNetBufferListContext((__int64)v120, (__int64)IppFreeCloneNetBufferListWithTrailer, 0LL);
           }
-          IppCopyNetBufferListInfo((__int64)v120, v80);
-          NetioDereferenceNetBufferList(v80, 0LL);
-          v84 = v120;
+          IppCopyNetBufferListInfo((__int64)v120, v79);
+          NetioDereferenceNetBufferList(v79, 0LL);
+          v83 = v120;
 LABEL_122:
-          *(_QWORD *)(a1 + 8) = v84;
+          *(_QWORD *)(a1 + 8) = v83;
           goto LABEL_123;
         }
         *(_BYTE *)(v89 + 40) |= 0x80u;
-        v96 = *(_DWORD **)(v80 + 8);
+        v96 = *(_DWORD **)(v79 + 8);
         v97 = v96;
         while ( v97 )
         {
           v98 = v132[0];
           if ( (v97[23] & 0x80u) == 0 || (v100 = v97[22], v100 < LODWORD(v132[0])) )
           {
-            v99 = *(_QWORD **)(v80 + 8);
+            v99 = *(_QWORD **)(v79 + 8);
             if ( v99 != (_QWORD *)v97 )
             {
               while ( 1 )
@@ -611,10 +606,10 @@ LABEL_122:
 LABEL_123:
       if ( BYTE12(v132[0]) )
       {
-        v85 = *(_QWORD *)(a1 + 208);
-        if ( v85 )
+        v84 = *(_QWORD *)(a1 + 208);
+        if ( v84 )
         {
-          *(_QWORD *)(*(_QWORD *)(a1 + 8) + 208LL) = *(unsigned int *)(v85 + 12);
+          *(_QWORD *)(*(_QWORD *)(a1 + 8) + 208LL) = *(unsigned int *)(v84 + 12);
           *(_DWORD *)(a1 + 100) = *(_DWORD *)(*(_QWORD *)(a1 + 208) + 124LL);
           goto LABEL_16;
         }
@@ -641,13 +636,13 @@ LABEL_16:
           v27 = 0LL;
           while ( (unsigned int)v27 < v117 )
           {
-            v70 = v135[2 * v27 + 1];
-            v71 = v26 - v70;
+            v69 = v135[2 * v27 + 1];
+            v70 = v26 - v69;
             CurrentMdlOffset = Alignment->CurrentMdlOffset;
-            v115 = v71;
-            if ( CurrentMdlOffset < v70 )
+            v115 = v70;
+            if ( CurrentMdlOffset < v69 )
             {
-              v22 = NdisRetreatNetBufferDataStart(Alignment, v70, v71, NetioAllocateMdl);
+              v22 = NdisRetreatNetBufferDataStart(Alignment, v69, v70, NetioAllocateMdl);
               if ( v22 < 0 )
               {
                 if ( unk_140236823 < 0 )
@@ -668,15 +663,15 @@ LABEL_157:
             }
             else
             {
-              Alignment->DataOffset -= v70;
-              Alignment->DataLength += v70;
-              Alignment->CurrentMdlOffset = CurrentMdlOffset - v70;
+              Alignment->DataOffset -= v69;
+              Alignment->DataLength += v69;
+              Alignment->CurrentMdlOffset = CurrentMdlOffset - v69;
             }
-            v73 = (int)v135[2 * v27];
-            BufferSize = v73;
-            if ( (_DWORD)v73 == 17 )
+            v72 = (int)v135[2 * v27];
+            BufferSize = v72;
+            if ( (_DWORD)v72 == 17 )
             {
-              v74 = ((__int64 (__fastcall *)(__int64, __int64, _NET_BUFFER *, _QWORD, __int128 *))off_14021D928)(
+              v73 = ((__int64 (__fastcall *)(__int64, __int64, _NET_BUFFER *, _QWORD, __int128 *))off_14021D928)(
                       a1,
                       v6,
                       Alignment,
@@ -685,15 +680,15 @@ LABEL_157:
             }
             else
             {
-              v74 = (*(__int64 (__fastcall **)(__int64, __int64, _NET_BUFFER *, _QWORD, __int128 *))(v6 + 72 * v73 + 544))(
+              v73 = (*(__int64 (__fastcall **)(__int64, __int64, _NET_BUFFER *, _QWORD, __int128 *))(v6 + 72 * v72 + 544))(
                       a1,
                       v6,
                       Alignment,
                       v25,
                       &v131);
             }
-            v22 = v74;
-            if ( v74 < 0 )
+            v22 = v73;
+            if ( v73 < 0 )
             {
               goto LABEL_157;
             }
@@ -830,42 +825,42 @@ LABEL_157:
       }
 LABEL_74:
       *(_DWORD *)(*(_QWORD *)(a1 + 8) + 140LL) = v22;
-      v64 = *(void **)(a1 + 64);
+      v63 = *(void **)(a1 + 64);
+      if ( v63 )
+      {
+        ExFreePoolWithTag(v63, 0);
+        *(_QWORD *)(a1 + 64) = 0LL;
+      }
+      v64 = *(void **)(a1 + 72);
       if ( v64 )
       {
         ExFreePoolWithTag(v64, 0);
-        *(_QWORD *)(a1 + 64) = 0LL;
+        *(_QWORD *)(a1 + 72) = 0LL;
       }
-      v65 = *(void **)(a1 + 72);
+      v65 = *(void **)(a1 + 80);
       if ( v65 )
       {
         ExFreePoolWithTag(v65, 0);
-        *(_QWORD *)(a1 + 72) = 0LL;
-      }
-      v66 = *(void **)(a1 + 80);
-      if ( v66 )
-      {
-        ExFreePoolWithTag(v66, 0);
         *(_QWORD *)(a1 + 80) = 0LL;
       }
-      v67 = *(_QWORD *)(a1 + 8);
-      if ( *(_DWORD *)(v67 + 160) || *(_DWORD *)(v67 + 320) )
+      v66 = *(_QWORD *)(a1 + 8);
+      if ( *(_DWORD *)(v66 + 160) || *(_DWORD *)(v66 + 320) )
       {
-        j = IppGetSegmentationOffloadPacketCount(v67);
+        j = IppGetSegmentationOffloadPacketCount(v66);
       }
       else
       {
-        v68 = *(_QWORD **)(v67 + 8);
-        for ( j = 0; v68; ++j )
+        v67 = *(_QWORD **)(v66 + 8);
+        for ( j = 0; v67; ++j )
         {
-          v68 = (_QWORD *)*v68;
+          v67 = (_QWORD *)*v67;
         }
       }
       v35 = *(_QWORD *)(v6 + 20264) + ((unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8);
       *(_DWORD *)(v35 + 168) += j;
       if ( unk_140236826 < 0 || byte_140231D10 )
       {
-        PacketCount = IppGetPacketCount(*(_QWORD *)(a1 + 8), v18, v35, *(_QWORD *)(a1 + 224));
+        PacketCount = IppGetPacketCount(*(_QWORD *)(a1 + 8));
         IppLogPacketDiscard(
           *(_WORD *)(v6 + 28),
           *(unsigned __int16 *)(a1 + 104),

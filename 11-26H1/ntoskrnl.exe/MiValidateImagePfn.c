@@ -148,7 +148,7 @@ LABEL_11:
       _InterlockedIncrement((volatile signed __int32 *)&stru_140E2D510.WaitBlockFill11[148]);
       if ( v13 && v18 )
       {
-        KeCopyPageNoOverride(v19, (__int64)v13, 1LL);
+        KeCopyPageNoOverride(v19, (__int64)v13);
       }
     }
     else

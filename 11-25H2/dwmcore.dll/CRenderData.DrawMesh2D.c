@@ -27,34 +27,33 @@ __int64 __fastcall CRenderData::DrawMesh2D(
   CDrawListBitmap *v8; // rax
   CDrawListBitmap *v9; // r15
   __m128 v10; // xmm0
-  __int64 v11; // r8
-  _QWORD *v12; // rax
-  int v13; // eax
-  int v14; // edx
-  unsigned int v15; // ebx
-  __int64 v16; // rdx
-  __m128 v18; // [rsp+30h] [rbp-D0h] BYREF
-  _BYTE *v19; // [rsp+40h] [rbp-C0h]
-  __int64 v20; // [rsp+48h] [rbp-B8h]
-  _BYTE v21[16]; // [rsp+50h] [rbp-B0h] BYREF
-  CRectanglesShape *v22; // [rsp+60h] [rbp-A0h] BYREF
-  _OWORD v23[2]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v24; // [rsp+E0h] [rbp-20h]
-  float *v25; // [rsp+E8h] [rbp-18h]
-  float v26[4]; // [rsp+F0h] [rbp-10h] BYREF
-  float v27; // [rsp+100h] [rbp+0h]
-  int v28; // [rsp+104h] [rbp+4h]
-  float v29; // [rsp+108h] [rbp+8h]
-  float v30; // [rsp+10Ch] [rbp+Ch]
-  int v31; // [rsp+110h] [rbp+10h]
+  _QWORD *v11; // rax
+  int v12; // eax
+  int v13; // edx
+  unsigned int v14; // ebx
+  __int64 v15; // rdx
+  __m128 v17; // [rsp+30h] [rbp-D0h] BYREF
+  _BYTE *v18; // [rsp+40h] [rbp-C0h]
+  __int64 v19; // [rsp+48h] [rbp-B8h]
+  _BYTE v20[16]; // [rsp+50h] [rbp-B0h] BYREF
+  CRectanglesShape *v21; // [rsp+60h] [rbp-A0h] BYREF
+  _OWORD v22[2]; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v23; // [rsp+E0h] [rbp-20h]
+  float *v24; // [rsp+E8h] [rbp-18h]
+  float v25[4]; // [rsp+F0h] [rbp-10h] BYREF
+  float v26; // [rsp+100h] [rbp+0h]
+  int v27; // [rsp+104h] [rbp+4h]
+  float v28; // [rsp+108h] [rbp+8h]
+  float v29; // [rsp+10Ch] [rbp+Ch]
+  int v30; // [rsp+110h] [rbp+10h]
   wil::details::in1diag3 *retaddr; // [rsp+1B8h] [rbp+B8h]
 
-  CCpuClip::CCpuClip((CCpuClip *)v21);
-  v20 = 0LL;
+  CCpuClip::CCpuClip((CCpuClip *)v20);
+  v19 = 0LL;
+  v23 = 0LL;
   v24 = 0LL;
-  v25 = 0LL;
-  v23[1] = 0LL;
-  memset_0(v26, 0, 0x70uLL);
+  v22[1] = 0LL;
+  memset_0(v25, 0, 0x70uLL);
   if ( *((_QWORD *)a2 + 18) == *((_QWORD *)a2 + 19) )
   {
     goto LABEL_11;
@@ -66,63 +65,63 @@ __int64 __fastcall CRenderData::DrawMesh2D(
   {
     goto LABEL_11;
   }
-  v19 = v21;
+  v18 = v20;
   v7 = *a3;
-  v18.m128_u64[0] = 0x3F80000000000002LL;
-  v18.m128_u64[1] = 0x13F800000LL;
+  v17.m128_u64[0] = 0x3F80000000000002LL;
+  v17.m128_u64[1] = 0x13F800000LL;
   v8 = (CDrawListBitmap *)((__int64 (__fastcall *)(__int64 (__fastcall ***)(CMILRefCountImpl *), _QWORD))v7[2])(a3, 0LL);
   v9 = v8;
   if ( *((_DWORD *)a2 + 22) == 255 && CDrawListBitmap::IsOpaque(v8) )
   {
-    LODWORD(v20) = v20 | 1;
+    LODWORD(v19) = v19 | 1;
   }
-  CDrawListEntryBuilder::Begin(this, (const struct DrawListEntryBuilderSetupParams *)&v18, a3);
+  CDrawListEntryBuilder::Begin(this, (const struct DrawListEntryBuilderSetupParams *)&v17, a3);
   v10 = (__m128)COERCE_UNSIGNED_INT((float)*((int *)a2 + 22));
   v10.m128_f32[0] = v10.m128_f32[0] / 255.0;
-  v18 = _mm_shuffle_ps(v10, v10, 0);
-  v23[0] = v18;
-  CDrawListBitmap::GetSize(v9, &v18);
-  v26[1] = 0.0;
-  v26[2] = 0.0;
-  v26[3] = 0.0;
-  v28 = 0;
-  v31 = 1065353216;
-  v24 = 2LL;
-  v25 = v26;
-  v26[0] = 1.0 / (float)v18.m128_i32[0];
-  v27 = 1.0 / (float)v18.m128_i32[1];
-  v29 = 0.0 - (float)(v26[0] * 0.0);
-  v30 = 0.0 - (float)(v27 * 0.0);
-  v12 = gsl::span<int const,-1>::span<int const,-1>(&v18, (__int64 *)a2 + 18, v11);
-  v13 = CDrawListEntryBuilder::Insert(
+  v17 = _mm_shuffle_ps(v10, v10, 0);
+  v22[0] = v17;
+  CDrawListBitmap::GetSize(v9, &v17);
+  v25[1] = 0.0;
+  v25[2] = 0.0;
+  v25[3] = 0.0;
+  v27 = 0;
+  v30 = 1065353216;
+  v23 = 2LL;
+  v24 = v25;
+  v25[0] = 1.0 / (float)v17.m128_i32[0];
+  v26 = 1.0 / (float)v17.m128_i32[1];
+  v28 = 0.0 - (float)(v25[0] * 0.0);
+  v29 = 0.0 - (float)(v26 * 0.0);
+  v11 = gsl::span<int const,-1>::span<int const,-1>(&v17, (__int64 *)a2 + 18);
+  v12 = CDrawListEntryBuilder::Insert(
           (__int64 *)this,
-          (__int64)v23,
+          (__int64)v22,
           *((int **)a2 + 12),
           *((float **)a2 + 15),
           -1431655765 * (unsigned int)((__int64)(*((_QWORD *)a2 + 13) - *((_QWORD *)a2 + 12)) >> 2),
-          v12);
-  v15 = v13;
-  if ( v13 >= 0 )
+          v11);
+  v14 = v12;
+  if ( v12 >= 0 )
   {
-    v13 = CDrawListEntryBuilder::End(this, v14);
-    v15 = v13;
-    if ( v13 < 0 )
+    v12 = CDrawListEntryBuilder::End(this, v13);
+    v14 = v12;
+    if ( v12 < 0 )
     {
-      v16 = 1243LL;
+      v15 = 1243LL;
       goto LABEL_7;
     }
 LABEL_11:
-    v15 = 0;
+    v14 = 0;
     goto LABEL_8;
   }
-  v16 = 1241LL;
+  v15 = 1241LL;
 LABEL_7:
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v16,
+    v15,
     (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\resources\\renderdata.cpp",
-    (const char *)(unsigned int)v13);
+    (const char *)(unsigned int)v12);
 LABEL_8:
-  CShapePtr::~CShapePtr(&v22);
-  return v15;
+  CShapePtr::~CShapePtr(&v21);
+  return v14;
 }

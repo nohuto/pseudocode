@@ -17,26 +17,25 @@ NTSTATUS RtlQueryAllInternalFeatureConfigurations(
 {
   volatile signed __int64 *BufferManager; // rbp
   NTSTATUS AllInternalFeatureConfigurationsFromBufferSet; // ebx
-  __int64 v11; // [rsp+20h] [rbp-38h] BYREF
-  ULONGLONG v12[6]; // [rsp+28h] [rbp-30h] BYREF
+  __int64 v10; // [rsp+20h] [rbp-38h] BYREF
+  ULONGLONG v11[6]; // [rsp+28h] [rbp-30h] BYREF
 
-  v12[0] = 0LL;
-  v11 = 0LL;
+  v11[0] = 0LL;
+  v10 = 0LL;
   BufferManager = (volatile signed __int64 *)RtlpFcGetBufferManager();
-  RtlpFcBufferManagerReferenceBuffers((__int64)BufferManager, (__int64)v12, &v11);
+  RtlpFcBufferManagerReferenceBuffers((__int64)BufferManager, (__int64)v11, &v10);
   AllInternalFeatureConfigurationsFromBufferSet = RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet(
-                                                    v11,
+                                                    v10,
                                                     ConfigurationType,
-                                                    (__int64)Configurations,
-                                                    (__int64)ConfigurationCount);
+                                                    (__int64)Configurations);
   if ( AllInternalFeatureConfigurationsFromBufferSet >= 0 )
   {
     if ( ChangeStamp )
     {
-      *ChangeStamp = v12[0];
+      *ChangeStamp = v11[0];
     }
     AllInternalFeatureConfigurationsFromBufferSet = 0;
   }
-  RtlpFcBufferManagerDereferenceBuffers(BufferManager, v11);
+  RtlpFcBufferManagerDereferenceBuffers(BufferManager, v10);
   return AllInternalFeatureConfigurationsFromBufferSet;
 }

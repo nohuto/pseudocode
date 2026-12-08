@@ -8,22 +8,21 @@
  *     DelQEntry
  */
 
-__int64 __fastcall DelegateCoalescePointerMessage(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall DelegateCoalescePointerMessage(__int64 a1, __int64 a2, __int64 a3)
 {
-  unsigned int v5; // ebp
-  unsigned int v7; // ebx
-  int v8; // esi
+  unsigned int v4; // ebp
+  unsigned int v6; // ebx
+  int v7; // esi
   __int64 UserSessionState; // rax
-  unsigned int v10; // eax
-  __int64 v11; // r9
-  unsigned int v12; // ebx
-  __int64 v14; // rcx
-  __int64 v15; // [rsp+20h] [rbp-18h]
-  __int64 v16; // [rsp+28h] [rbp-10h]
+  unsigned int v9; // eax
+  unsigned int v10; // ebx
+  __int64 v12; // rcx
+  __int64 v13; // [rsp+20h] [rbp-18h]
+  __int64 v14; // [rsp+28h] [rbp-10h]
 
-  v5 = a2;
-  v7 = -__CFSHR__(*(_DWORD *)(a3 + 100), 6);
-  v8 = -__CFSHR__(*(_DWORD *)(a3 + 100), 7);
+  v4 = a2;
+  v6 = -__CFSHR__(*(_DWORD *)(a3 + 100), 6);
+  v7 = -__CFSHR__(*(_DWORD *)(a3 + 100), 7);
   if ( __CFSHR__(*(_DWORD *)(a3 + 100), 7) )
   {
     if ( !__CFSHR__(*(_DWORD *)(a3 + 100), 6) )
@@ -44,25 +43,25 @@ LABEL_3:
   {
     return 0LL;
   }
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  LODWORD(v16) = *(_DWORD *)(a3 + 24);
-  LODWORD(v15) = v8;
-  v10 = CTouchProcessor::DelegateCoalescePointerMessage(
-          *(_QWORD *)(UserSessionState + 3248),
-          *(_QWORD *)(a3 + 40),
-          v5,
-          v7,
-          v15,
-          v16);
-  v12 = v10;
-  if ( v5 && v10 )
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  LODWORD(v14) = *(_DWORD *)(a3 + 24);
+  LODWORD(v13) = v7;
+  v9 = CTouchProcessor::DelegateCoalescePointerMessage(
+         *(_QWORD *)(UserSessionState + 3248),
+         *(_QWORD *)(a3 + 40),
+         v4,
+         v6,
+         v13,
+         v14);
+  v10 = v9;
+  if ( v4 && v9 )
   {
-    v14 = *(_QWORD *)(a1 + 464);
-    if ( *(_QWORD *)(v14 + 104) == a3 )
+    v12 = *(_QWORD *)(a1 + 464);
+    if ( *(_QWORD *)(v12 + 104) == a3 )
     {
-      *(_QWORD *)(v14 + 104) = 0LL;
+      *(_QWORD *)(v12 + 104) = 0LL;
     }
-    DelQEntry(*(_QWORD *)(a1 + 464) + 40LL, a3, 1LL, v11);
+    DelQEntry(*(_QWORD *)(a1 + 464) + 40LL, a3, 1);
   }
-  return v12;
+  return v10;
 }

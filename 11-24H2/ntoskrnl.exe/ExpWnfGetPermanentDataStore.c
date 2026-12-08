@@ -64,7 +64,7 @@ __int64 __fastcall ExpWnfGetPermanentDataStore(__int64 a1, int a2, int a3, _QWOR
                                         (HANDLE *)(v12 + 16));
   if ( PermanentDataStoreHandleByScopeId >= 0 )
   {
-    v16 = KeAbPreAcquire((__int64)&ExpWnfPermenentDataStoresListLock, 0LL, 0LL);
+    v16 = KeAbPreAcquire((__int64)&ExpWnfPermenentDataStoresListLock, 0LL);
     v17 = _interlockedbittestandset64((volatile signed __int32 *)&ExpWnfPermenentDataStoresListLock, 0LL);
     v18 = v16;
     if ( v17 )

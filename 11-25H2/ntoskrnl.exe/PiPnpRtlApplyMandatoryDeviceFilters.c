@@ -82,7 +82,7 @@ __int64 __fastcall PiPnpRtlApplyMandatoryDeviceFilters(
   ExAcquireResourceSharedLite(*((PERESOURCE *)ClientToken + 6), 1u);
   v10 = *((_DWORD *)ClientToken + 30);
   ExReleaseResourceLite(*((PERESOURCE *)ClientToken + 6));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( !v10 )
   {
     v11 = 0;

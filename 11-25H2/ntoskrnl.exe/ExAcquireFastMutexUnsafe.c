@@ -81,7 +81,7 @@ void __stdcall ExAcquireFastMutexUnsafe(PFAST_MUTEX FastMutex)
   signed __int32 v11; // ett
 
   CurrentThread = KeGetCurrentThread();
-  v3 = KeAbPreAcquire((__int64)FastMutex, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)FastMutex, 0LL);
   v5 = v3;
   if ( !_interlockedbittestandreset(&FastMutex->Count, 0) )
   {
@@ -115,7 +115,7 @@ void __stdcall ExAcquireFastMutexUnsafe(PFAST_MUTEX FastMutex)
       v7 = 3;
       if ( v6 )
       {
-        v6 = KeAbPreAcquire((__int64)FastMutex, (__int64)v6, 0LL);
+        v6 = KeAbPreAcquire((__int64)FastMutex, (__int64)v6);
       }
     }
   }

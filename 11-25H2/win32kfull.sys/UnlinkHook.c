@@ -8,59 +8,59 @@
  *     ?LockRefactorStagingAssertOwned@@YAXAEBUtagDomLock@@@Z
  */
 
-void __fastcall UnlinkHook(struct tagHOOK *a1)
+void __fastcall UnlinkHook(struct tagHOOK *a1, __int64 a2)
 {
-  __int64 v2; // rcx
-  __int64 v3; // r8
+  __int64 v3; // rcx
+  __int64 v4; // r8
   struct tagHOOK **i; // r8
-  struct tagHOOK *v5; // rax
-  struct tagHOOK *v6; // rcx
-  struct tagHOOK *v7; // rax
-  PERESOURCE v8; // [rsp+30h] [rbp+8h] BYREF
+  struct tagHOOK *v6; // rax
+  struct tagHOOK *v7; // rcx
+  struct tagHOOK *v8; // rax
+  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
 
-  v8 = *(PERESOURCE *)(W32GetUserSessionState() + 43512);
-  LockRefactorStagingAssertOwned(&v8);
+  v9 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 43512);
+  LockRefactorStagingAssertOwned((PERESOURCE *)&v9, v9);
   if ( (*((_DWORD *)a1 + 16) & 1) != 0 )
   {
-    v3 = *((int *)a1 + 12) + 6LL;
-    v2 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 512LL);
+    v4 = *((int *)a1 + 12) + 6LL;
+    v3 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 512LL);
   }
   else
   {
-    v2 = *((_QWORD *)a1 + 9);
-    if ( !v2 )
+    v3 = *((_QWORD *)a1 + 9);
+    if ( !v3 )
     {
       return;
     }
-    v3 = *((int *)a1 + 12) + 122LL;
+    v4 = *((int *)a1 + 12) + 122LL;
     *((_QWORD *)a1 + 9) = 0LL;
   }
-  i = (struct tagHOOK **)(v2 + 8 * v3);
-  v5 = *i;
+  i = (struct tagHOOK **)(v3 + 8 * v4);
+  v6 = *i;
   if ( *i != a1 )
   {
-    v6 = *i;
+    v7 = *i;
     do
     {
-      v5 = v6;
-      if ( !v6 )
+      v6 = v7;
+      if ( !v7 )
       {
         break;
       }
-      i = (struct tagHOOK **)((char *)v6 + 40);
-      v5 = (struct tagHOOK *)*((_QWORD *)v6 + 5);
-      v6 = v5;
+      i = (struct tagHOOK **)((char *)v7 + 40);
+      v6 = (struct tagHOOK *)*((_QWORD *)v7 + 5);
+      v7 = v6;
     }
-    while ( v5 != a1 );
+    while ( v6 != a1 );
   }
-  if ( !v5 )
+  if ( !v6 )
   {
     for ( i = (struct tagHOOK **)(*(_QWORD *)(*((_QWORD *)a1 + 3) + 8LL) + 40LL + 8LL * (*((_DWORD *)a1 + 12) + 1));
           ;
-          i = (struct tagHOOK **)((char *)v7 + 40) )
+          i = (struct tagHOOK **)((char *)v8 + 40) )
     {
-      v7 = *i;
-      if ( *i == a1 || !v7 )
+      v8 = *i;
+      if ( *i == a1 || !v8 )
       {
         break;
       }

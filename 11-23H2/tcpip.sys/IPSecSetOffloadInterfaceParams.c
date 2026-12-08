@@ -37,21 +37,20 @@ void __fastcall IPSecSetOffloadInterfaceParams(
   int v19; // r10d
   signed __int32 *v20; // r9
   int v21; // r10d
-  __int64 v22; // rcx
-  unsigned int v23; // r11d
-  __int64 v24; // rcx
-  unsigned int v25; // r11d
-  __int64 v26; // rcx
-  unsigned int v27; // r11d
-  __int64 v28; // rcx
+  unsigned int v22; // r11d
+  __int64 v23; // rcx
+  unsigned int v24; // r11d
+  __int64 v25; // rcx
+  unsigned int v26; // r11d
+  __int64 v27; // rcx
+  unsigned int v28; // r11d
   unsigned int v29; // r11d
-  unsigned int v30; // r11d
-  __int64 v31; // rcx
-  unsigned int v32; // r10d
-  __int64 v33; // rcx
-  unsigned int v34; // r10d
-  unsigned int v35; // edx
-  int v36; // r10d
+  __int64 v30; // rcx
+  unsigned int v31; // r10d
+  __int64 v32; // rcx
+  unsigned int v33; // r10d
+  unsigned int v34; // edx
+  int v35; // r10d
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   v9 = gIPSecIfdbEpoch;
@@ -67,23 +66,23 @@ void __fastcall IPSecSetOffloadInterfaceParams(
   {
     if ( *(_DWORD *)(a9 + 64) == 1 && IPSecCapabilityHasIPsecOffloadV1(a9 + 72) )
     {
-      _InterlockedAdd(&dword_1C021E644, v23);
-      _InterlockedAdd(&dword_1C021E648, v23);
+      _InterlockedAdd(&dword_1C021E644, v22);
+      _InterlockedAdd(&dword_1C021E648, v22);
     }
     if ( *(_DWORD *)(a9 + 64) == 2 && IPSecCapabilityHasIPsecOffloadV2(a9 + 72) )
     {
-      _InterlockedAdd(&dword_1C021E644, v25);
-      if ( IPSecCapabilityHasIPv4IPsecOffloadV2(v24) )
+      _InterlockedAdd(&dword_1C021E644, v24);
+      if ( IPSecCapabilityHasIPv4IPsecOffloadV2(v23) )
       {
-        _InterlockedAdd(&dword_1C021E648, v27);
+        _InterlockedAdd(&dword_1C021E648, v26);
       }
-      if ( IPSecCapabilityHasIPv6IPsecOffloadV2(v26) )
+      if ( IPSecCapabilityHasIPv6IPsecOffloadV2(v25) )
       {
-        _InterlockedAdd(&dword_1C021E64C, v29);
+        _InterlockedAdd(&dword_1C021E64C, v28);
       }
-      if ( IPSecCapabilityHasIPsecLSOOffloadV2(v28) )
+      if ( IPSecCapabilityHasIPsecLSOOffloadV2(v27) )
       {
-        _InterlockedAdd(&gIPSecNumIPsecLsoOffloadIf, v30);
+        _InterlockedAdd(&gIPSecNumIPsecLsoOffloadIf, v29);
       }
     }
   }
@@ -97,13 +96,13 @@ void __fastcall IPSecSetOffloadInterfaceParams(
     _InterlockedAdd(&dword_1C021E644, v14);
     if ( IPSecCapabilityHasIPv4IPsecOffloadV2(v16) )
     {
-      _InterlockedAdd(&dword_1C021E648, v32);
+      _InterlockedAdd(&dword_1C021E648, v31);
     }
-    if ( IPSecCapabilityHasIPv6IPsecOffloadV2(v31) )
+    if ( IPSecCapabilityHasIPv6IPsecOffloadV2(v30) )
     {
-      _InterlockedAdd(&dword_1C021E64C, v34);
+      _InterlockedAdd(&dword_1C021E64C, v33);
     }
-    if ( IPSecCapabilityHasIPsecLSOOffloadV2(v33) )
+    if ( IPSecCapabilityHasIPsecLSOOffloadV2(v32) )
     {
       _InterlockedAdd(&gIPSecNumIPsecLsoOffloadIf, v14);
     }
@@ -111,10 +110,10 @@ void __fastcall IPSecSetOffloadInterfaceParams(
   v17 = 0LL;
   if ( ((unsigned __int8)*v13 & (unsigned __int8)v14) != 0 )
   {
-    v35 = *(_DWORD *)(a9 + 64) - v14;
-    if ( v35 )
+    v34 = *(_DWORD *)(a9 + 64) - v14;
+    if ( v34 )
     {
-      if ( v35 != v14 )
+      if ( v34 != v14 )
       {
         goto LABEL_7;
       }
@@ -154,7 +153,7 @@ LABEL_7:
   if ( IPSecCapabilityHasIPsecOffloadV1(a3) )
   {
     IPsecItomModifyFlagsAtomic(v18, v19, v19);
-    *(_DWORD *)(a9 + 64) = v36;
+    *(_DWORD *)(a9 + 64) = v35;
     *(_OWORD *)(a9 + 72) = *(_OWORD *)a3;
     *(_QWORD *)(a9 + 88) = *(_QWORD *)(a3 + 16);
     *(_DWORD *)(a9 + 96) = *(_DWORD *)(a3 + 24);
@@ -178,12 +177,11 @@ LABEL_7:
   {
     if ( a8 )
     {
-      IPSecRefNlInterface(a8);
+      IPSecRefNlInterface();
     }
-    v22 = *(_QWORD *)(a9 + 56);
-    if ( v22 )
+    if ( *(_QWORD *)(a9 + 56) )
     {
-      IPSecDeRefNlInterface(v22);
+      IPSecDeRefNlInterface();
       *(_QWORD *)(a9 + 56) = 0LL;
     }
     if ( a8 )

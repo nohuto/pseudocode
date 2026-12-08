@@ -33,5 +33,5 @@ LABEL_7:
       *(_DWORD *)(a3 + 72) = 18;
       return v3;
   }
-  return (unsigned int)CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::GetProperty(a1, a2, a3, 0LL);
+  return (unsigned int)CScenePbrMaterialGeneratedT<CScenePbrMaterial,CSceneMaterial>::GetProperty(a1, a2, a3);
 }

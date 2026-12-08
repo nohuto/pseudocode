@@ -83,8 +83,8 @@ void __fastcall lambda_de295fbb3a8b8f22692faabe0885dace_::operator()_winrt::Wind
   __int64 v36; // rdx
   __int64 v37; // r8
   int *v38; // r9
-  __int64 v39; // rdx
-  __int64 *v40; // rax
+  __int64 *v39; // rax
+  int v40; // edx
   std::_Ref_count_base *v41; // rcx
   __int64 v42; // rdx
   __int64 v43; // r8
@@ -106,9 +106,7 @@ void __fastcall lambda_de295fbb3a8b8f22692faabe0885dace_::operator()_winrt::Wind
       case 2:
         *((_QWORD *)a1 + 46) = a1 + 17;
         v51 = (__int64 *)(a1 + 417);
-        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          a1 + 417,
-          0LL);
+        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(a1 + 417);
         v2 = (__int64 *)(a1 + 16);
         *((_QWORD *)a1 + 2) = 0LL;
         v3 = *(__int64 **)(a1 + 401);
@@ -277,14 +275,14 @@ LABEL_34:
             if ( !v35 )
             {
 LABEL_38:
-              v39 = *((unsigned int *)a1 + 36);
-              if ( (_DWORD)v39 != -1 )
+              v40 = *((_DWORD *)a1 + 36);
+              if ( v40 != -1 )
               {
                 *((_QWORD *)a1 + 38) = 0LL;
                 *((_QWORD *)a1 + 39) = 0LL;
                 if ( (int)TouchKeyboardExperienceManager::FindViewInfo(
                             **(RTL_SRWLOCK ***)(a1 + 401),
-                            v39,
+                            v40,
                             (__int64 *)a1 + 38) >= 0 )
                 {
                   v35 = *(_BYTE *)(*((_QWORD *)a1 + 38) + 34LL) == 0;
@@ -299,18 +297,15 @@ LABEL_38:
           }
           else if ( !v35 )
           {
-            v40 = tip::tip_test<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest>::operator->(
+            v39 = tip::tip_test<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest>::operator->(
                     (_QWORD *)a1 + 12,
                     (__int64 *)a1 + 34);
-            *(_BYTE *)(tip::test_data_control<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest>::operator->(v40)
+            *(_BYTE *)(tip::test_data_control<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest>::operator->(v39)
                      + 10) = 1;
             tip::test_data_control<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>::~test_data_control<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest2>((__int64 *)a1 + 34);
             goto LABEL_38;
           }
-          LOBYTE(v39) = v35;
-          winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-            (_QWORD *)(*((_QWORD *)a1 + 46) + 400LL),
-            v39);
+          winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result((_QWORD *)(*((_QWORD *)a1 + 46) + 400LL));
           if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_TouchKeyboardButtonToShowTest>::__private_IsEnabled(
                   `wil::Feature<__WilFeatureTraits_Feature_TouchKeyboardButtonToShowTest>::GetImpl'::`2'::impl,
                   v42,

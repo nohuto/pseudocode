@@ -17,7 +17,7 @@ __int64 *__fastcall HsaUpdateDeviceTableEntry(
         __int64 a1,
         int *a2,
         __int64 a3,
-        __int64 a4,
+        char a4,
         __int64 a5,
         int a6,
         int a7,
@@ -82,7 +82,7 @@ __int64 *__fastcall HsaUpdateDeviceTableEntry(
   v17 = 0;
   v18 = 0LL;
   v19 = 0;
-  if ( (_BYTE)a4 )
+  if ( a4 )
   {
     if ( (v16 & 0x80000000000000LL) != 0 )
     {
@@ -127,7 +127,7 @@ __int64 *__fastcall HsaUpdateDeviceTableEntry(
   v25 = *(_DWORD *)(a5 + 4);
   if ( v25 == 1 )
   {
-    BlockedDomain = HsaGetBlockedDomain(v11, a2, (unsigned __int64 *)&v39, a4);
+    BlockedDomain = HsaGetBlockedDomain(v11, a2, (unsigned __int64 *)&v39);
     v23 = v39;
     LOWORD(v24) = BlockedDomain;
     goto LABEL_21;

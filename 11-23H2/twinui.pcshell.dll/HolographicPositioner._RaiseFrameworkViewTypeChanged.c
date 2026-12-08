@@ -14,89 +14,89 @@
  */
 
 // Hidden C++ exception states: #wind=4
-__int64 __fastcall HolographicPositioner::_RaiseFrameworkViewTypeChanged(__int64 a1, __int64 a2)
+__int64 __fastcall HolographicPositioner::_RaiseFrameworkViewTypeChanged(__int64 a1)
 {
-  int v3; // eax
-  unsigned int v4; // ebx
-  __int64 v5; // rdx
-  int v6; // eax
-  __int64 v7; // rdx
-  __int64 (__fastcall ***v8)(_QWORD, GUID *, __int64 *); // rcx
-  __int64 (__fastcall ***v10)(_QWORD, GUID *, __int64 *); // [rsp+20h] [rbp-20h] BYREF
-  __int64 v11; // [rsp+28h] [rbp-18h] BYREF
-  ViewHostItemPropertyChangedArgs *v12; // [rsp+30h] [rbp-10h] BYREF
-  __int64 (__fastcall ***v13)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-8h] BYREF
+  int v2; // eax
+  unsigned int v3; // ebx
+  __int64 v4; // rdx
+  int v5; // eax
+  __int64 v6; // rdx
+  __int64 (__fastcall ***v7)(_QWORD, GUID *, __int64 *); // rcx
+  __int64 (__fastcall ***v9)(_QWORD, GUID *, __int64 *); // [rsp+20h] [rbp-20h] BYREF
+  __int64 v10; // [rsp+28h] [rbp-18h] BYREF
+  ViewHostItemPropertyChangedArgs *v11; // [rsp+30h] [rbp-10h] BYREF
+  __int64 (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // [rsp+38h] [rbp-8h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
-  ViewHostItemPropertyChangedArgs *v15; // [rsp+68h] [rbp+28h] BYREF
+  ViewHostItemPropertyChangedArgs *v14; // [rsp+68h] [rbp+28h] BYREF
 
-  HolographicPositioner::_FindViewHostItem(a1, &v10, a2);
-  if ( v10 )
+  HolographicPositioner::_FindViewHostItem(a1, &v9);
+  if ( v9 )
   {
-    v15 = 0LL;
-    Microsoft::WRL::ComPtr<ViewHostItemPropertyChangedArgs>::InternalRelease((__int64 *)&v15);
-    v3 = Microsoft::WRL::Details::MakeAndInitialize<ViewHostItemPropertyChangedArgs,ViewHostItemPropertyChangedArgs,unsigned short const (&)[18]>(
-           &v15,
+    v14 = 0LL;
+    Microsoft::WRL::ComPtr<ViewHostItemPropertyChangedArgs>::InternalRelease((__int64 *)&v14);
+    v2 = Microsoft::WRL::Details::MakeAndInitialize<ViewHostItemPropertyChangedArgs,ViewHostItemPropertyChangedArgs,unsigned short const (&)[18]>(
+           &v14,
            L"FrameworkViewType");
-    v4 = v3;
-    if ( v3 < 0 )
+    v3 = v2;
+    if ( v2 < 0 )
     {
-      v5 = 1616LL;
+      v4 = 1616LL;
 LABEL_6:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v5,
+        v4,
         (__int64)"pcshell\\twinui\\holographicpositioner\\lib\\holographicpositioner.cpp",
-        (const char *)(unsigned int)v3);
+        (const char *)(unsigned int)v2);
 LABEL_12:
-      Microsoft::WRL::ComPtr<ViewHostItemPropertyChangedArgs>::InternalRelease((__int64 *)&v15);
+      Microsoft::WRL::ComPtr<ViewHostItemPropertyChangedArgs>::InternalRelease((__int64 *)&v14);
       goto LABEL_15;
     }
-    v12 = v15;
-    v13 = v10;
-    v3 = wil::AsyncEventSourceT<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Holographic::IViewHostItem *,Windows::Internal::Shell::Holographic::IViewHostItemEventArgs *>,Windows::Internal::GitEventSourceSupportsAgile,Microsoft::WRL::InvokeModeOptions<2>,1,wil::err_returncode_policy>::AsyncInvokeAll<Windows::Internal::Shell::Holographic::IViewHostItem *,ViewHostItemPropertyChangedArgs *>(
+    v11 = v14;
+    v12 = v9;
+    v2 = wil::AsyncEventSourceT<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Holographic::IViewHostItem *,Windows::Internal::Shell::Holographic::IViewHostItemEventArgs *>,Windows::Internal::GitEventSourceSupportsAgile,Microsoft::WRL::InvokeModeOptions<2>,1,wil::err_returncode_policy>::AsyncInvokeAll<Windows::Internal::Shell::Holographic::IViewHostItem *,ViewHostItemPropertyChangedArgs *>(
            (PVOID)(a1 + 304),
-           (volatile int *)&v13,
-           (__int64 *)&v12);
-    v4 = v3;
-    if ( v3 < 0 )
+           (volatile int *)&v12,
+           (__int64 *)&v11);
+    v3 = v2;
+    if ( v2 < 0 )
     {
-      v5 = 1617LL;
+      v4 = 1617LL;
       goto LABEL_6;
     }
-    v11 = 0LL;
-    v6 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::Holographic::IViewHostItem>::As<Windows::Internal::Shell::Holographic::IViewHostItemAppViewInternal>(
-           &v10,
-           &v11);
-    v4 = v6;
-    if ( v6 < 0 )
+    v10 = 0LL;
+    v5 = Microsoft::WRL::ComPtr<Windows::Internal::Shell::Holographic::IViewHostItem>::As<Windows::Internal::Shell::Holographic::IViewHostItemAppViewInternal>(
+           &v9,
+           &v10);
+    v3 = v5;
+    if ( v5 < 0 )
     {
-      v7 = 1621LL;
+      v6 = 1621LL;
 LABEL_11:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v7,
+        v6,
         (__int64)"pcshell\\twinui\\holographicpositioner\\lib\\holographicpositioner.cpp",
-        (const char *)(unsigned int)v6);
-      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v11);
+        (const char *)(unsigned int)v5);
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v10);
       goto LABEL_12;
     }
-    v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v11 + 88LL))(v11);
-    v4 = v6;
-    if ( v6 < 0 )
+    v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v10 + 88LL))(v10);
+    v3 = v5;
+    if ( v5 < 0 )
     {
-      v7 = 1622LL;
+      v6 = 1622LL;
       goto LABEL_11;
     }
-    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v11);
-    Microsoft::WRL::ComPtr<ViewHostItemPropertyChangedArgs>::InternalRelease((__int64 *)&v15);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v10);
+    Microsoft::WRL::ComPtr<ViewHostItemPropertyChangedArgs>::InternalRelease((__int64 *)&v14);
   }
-  v4 = 0;
+  v3 = 0;
 LABEL_15:
-  v8 = v10;
-  if ( v10 )
+  v7 = v9;
+  if ( v9 )
   {
-    v10 = 0LL;
-    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v8)[2])(v8);
+    v9 = 0LL;
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v7)[2])(v7);
   }
-  return v4;
+  return v3;
 }

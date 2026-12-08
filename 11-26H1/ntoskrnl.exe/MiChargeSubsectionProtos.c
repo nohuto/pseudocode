@@ -33,7 +33,7 @@ __int64 __fastcall MiChargeSubsectionProtos(__int64 *BugCheckParameter2)
     {
       return result;
     }
-    if ( (int)MiIncrementSubsectionViewCount((__int64 *)i, 1052LL) <= 1 )
+    if ( (int)MiIncrementSubsectionViewCount((__int64 *)i, 28) <= 1 )
     {
       break;
     }

@@ -17,11 +17,9 @@ __int64 __fastcall xxxDW_DestroyOwnedWindows(__int64 a1)
   struct tagTHREADINFO *v5; // rax
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
   __int64 *i; // rbx
-  __int64 v11; // rbx
-  void *v12; // rax
+  __int64 v9; // rbx
+  void *v10; // rax
   ULONG_PTR BugCheckParameter3[5]; // [rsp+20h] [rbp-28h] BYREF
 
   v2 = *(__int64 **)(*(_QWORD *)(a1 + 16) + 816LL);
@@ -42,7 +40,7 @@ LABEL_4:
       {
         if ( i[15] == a1 )
         {
-          if ( (**(_DWORD **)(W32GetUserSessionState(v7, v6, v8, v9) + 21040) & 4) == 0
+          if ( (**(_DWORD **)(W32GetUserSessionState(v7, v6) + 21040) & 4) == 0
             || (_InterlockedCompareExchange((volatile signed __int32 *)(*(_QWORD *)(a1 + 16) + 520LL), 0, 0) & 1) != 0
             || i != v2 )
           {
@@ -52,9 +50,9 @@ LABEL_4:
               HMAssignmentUnlock((__int64)(i + 15));
               if ( (unsigned int)IsWindowDesktopComposed((__int64)i) )
               {
-                v11 = *i;
-                v12 = (void *)ReferenceDwmApiPort(v7, v6);
-                DwmAsyncOwnerChange(v12, v11, 0LL);
+                v9 = *i;
+                v10 = (void *)ReferenceDwmApiPort(v7, v6);
+                DwmAsyncOwnerChange(v10, v9, 0LL);
               }
             }
             goto LABEL_4;

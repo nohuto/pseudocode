@@ -53,7 +53,7 @@ __int64 __fastcall PiQueryPowerDependencyRelations(__int64 *a1)
       {
         for ( i = *ProviderList; (__int64 *)i != ProviderList; i = *v8 )
         {
-          PiEnumerateProviderListEntry(i, (__int64)&v22, 0LL);
+          PiEnumerateProviderListEntry(i, (__int64)&v22);
           if ( v22 )
           {
             v9 = *(_QWORD *)(*(_QWORD *)(v22 + 312) + 40LL);
@@ -94,7 +94,7 @@ LABEL_16:
   v15 = 0;
   while ( v14 != ProviderList )
   {
-    PiEnumerateProviderListEntry((__int64)v14, (__int64)&v22, 0LL);
+    PiEnumerateProviderListEntry((__int64)v14, (__int64)&v22);
     v14 = (__int64 *)*v14;
     if ( v22 )
     {

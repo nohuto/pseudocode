@@ -15,16 +15,15 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
 {
   BOOL IsEqualGUID; // eax
   _DWORD *v7; // rcx
-  __int64 v8; // r8
-  unsigned int v9; // r9d
+  unsigned int v8; // r9d
 
   Microsoft::WRL::ChainInterfaces<ITemporaryAppVisualArray,IObjectArray,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::Verify<2>(
     a1,
     a2,
     a3);
   IsEqualGUID = InlineIsEqualGUID(a2, &GUID_c8b22b16_aa16_4dc8_8a95_5affc3bc78bd);
-  v9 = 0;
-  if ( IsEqualGUID || InlineIsEqualGUID(v7, &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9, v8, 0LL) )
+  v8 = 0;
+  if ( IsEqualGUID || InlineIsEqualGUID(v7, &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9) )
   {
     a3->lpVtbl = (struct IProfferServiceVtbl *)a1;
   }
@@ -32,5 +31,5 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   {
     return (unsigned int)-2147467262;
   }
-  return v9;
+  return v8;
 }

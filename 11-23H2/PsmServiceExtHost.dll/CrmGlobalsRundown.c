@@ -25,7 +25,7 @@ void CrmGlobalsRundown()
     while ( 1 )
     {
 LABEL_2:
-      if ( (int)CrmGlobalsRegistrationRundownHelper(Root, 0LL) < 0 )
+      if ( (int)CrmGlobalsRegistrationRundownHelper(Root) < 0 )
       {
         goto LABEL_20;
       }

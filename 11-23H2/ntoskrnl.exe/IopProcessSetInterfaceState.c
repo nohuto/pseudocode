@@ -156,12 +156,7 @@ LABEL_59:
     p_DeviceObjectExtension = (__int64)&v14->DeviceObjectExtension;
     DeviceObjectExtension = v14->DeviceObjectExtension;
     DeviceNode = (__int64)DeviceObjectExtension->DeviceNode;
-    if ( !a2
-      || PipCanEnableInterfaces(
-           (__int64)DeviceObjectExtension->DeviceNode,
-           (__int64)DeviceObjectExtension->DeviceNode,
-           DeviceNode,
-           p_DeviceObjectExtension) )
+    if ( !a2 || PipCanEnableInterfaces((__int64)DeviceObjectExtension->DeviceNode) )
     {
       v18 = a2;
       goto LABEL_16;

@@ -21,7 +21,7 @@ void __fastcall WheapPersistPageForMemoryError(__int64 a1)
       if ( (*(_BYTE *)v1 & 2) != 0 )
       {
         v2 = *(_QWORD *)(v1 + 16) >> 12;
-        HalSetEnvironmentVariableEx(L"UncorrectedBadMemoryPage", (__int64)&WheapHardwareErrorGuid, (__int64)&v2, 8u, 7);
+        HalSetEnvironmentVariableEx(L"UncorrectedBadMemoryPage", (__int64)&WheapHardwareErrorGuid, (__int64)&v2, 8, 7);
       }
     }
   }

@@ -29,8 +29,7 @@ __int64 __fastcall MiInsertPhysicalPteMapping(__int64 a1)
   __int64 v10; // rbx
   __int64 result; // rax
   int v12; // eax
-  __int64 v13; // rcx
-  unsigned int v14; // [rsp+50h] [rbp+8h] BYREF
+  unsigned int v13; // [rsp+50h] [rbp+8h] BYREF
 
   v2 = *(_QWORD *)(a1 + 8);
   v3 = *(_QWORD *)(a1 + 16);
@@ -84,7 +83,7 @@ __int64 __fastcall MiInsertPhysicalPteMapping(__int64 a1)
     }
     if ( !*(_DWORD *)(a1 + 28) )
     {
-      KeChangeMemoryAttributes(v13);
+      KeChangeMemoryAttributes();
       *(_DWORD *)(a1 + 28) = 1;
       if ( (v5 & 0x1C) == 0x10 )
       {
@@ -101,13 +100,13 @@ LABEL_11:
   *(_QWORD *)v2 = MiMakeValidPte(v2, v3, v7);
   MiIncreaseUsedPtes(v8, ((v2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, 1u, 2);
   ContainingPageTable = MiGetContainingPageTable(v2);
-  v14 = 0;
+  v13 = 0;
   v10 = 48 * ContainingPageTable;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 - 0x21FFFFFFFFE8LL), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx(&v14);
+      KeYieldProcessorEx(&v13);
     }
     while ( *(__int64 *)(v10 - 0x21FFFFFFFFE8LL) < 0 );
   }

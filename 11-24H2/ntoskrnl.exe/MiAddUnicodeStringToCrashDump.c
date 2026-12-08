@@ -22,7 +22,7 @@ __int64 __fastcall MiAddUnicodeStringToCrashDump(__int64 a1, __int64 a2)
     v7 = v5 + (((*(_QWORD *)(a2 + 8) & 0xFFFLL) + v4 + 4095) & 0xFFFFFFFFFFFFF000uLL);
     while ( v5 < v7 )
     {
-      if ( !MmIsAddressValidEx(v5, 1LL) )
+      if ( !MmIsAddressValidEx(v5) )
       {
         return 3221225473LL;
       }

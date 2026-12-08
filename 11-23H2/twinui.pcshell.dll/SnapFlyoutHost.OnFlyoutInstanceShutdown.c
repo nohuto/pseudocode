@@ -96,8 +96,7 @@ void __fastcall SnapFlyoutHost::OnFlyoutInstanceShutdown(
     v13 = (__int64 **)std::remove_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_std::shared_ptr_SnapFlyoutHost::FlyoutInstanceRecord_________lambda_81c5145ef34e7f56f193ed620fca7ca3___(
                         (volatile signed __int32 *)&v16,
                         *((volatile signed __int32 ****)this + 3),
-                        v12,
-                        0LL);
+                        v12);
     std::vector<std::shared_ptr<SnapFlyoutHost::FlyoutInstanceRecord>>::erase(
       (__int64)this + 24,
       &v17,

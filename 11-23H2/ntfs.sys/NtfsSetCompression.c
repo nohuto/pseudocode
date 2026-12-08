@@ -120,7 +120,7 @@ __int64 __fastcall NtfsSetCompression(__int64 a1, _IRP *a2)
       return 3221225485LL;
     }
     v52 = 1186185;
-    goto LABEL_242;
+    goto LABEL_241;
   }
   if ( (unsigned int)NtfsDecodeFileObject(a1, FileObject, (__int64)&v58, &v57, (__int64)&v56, (__int64)&v59, 0) - 2 > 1
     || (*(_DWORD *)(v57 + 4) & 4) != 0 )
@@ -135,7 +135,7 @@ __int64 __fastcall NtfsSetCompression(__int64 a1, _IRP *a2)
       return 3221225485LL;
     }
     v52 = 1186200;
-    goto LABEL_242;
+    goto LABEL_241;
   }
   if ( (*(_DWORD *)(v58 + 24) & 0x40000) != 0 )
   {
@@ -148,7 +148,7 @@ __int64 __fastcall NtfsSetCompression(__int64 a1, _IRP *a2)
     if ( NtfsStatusDebugFlags )
     {
       v53 = 1186210;
-      goto LABEL_193;
+      goto LABEL_192;
     }
     return v48;
   }
@@ -165,7 +165,7 @@ __int64 __fastcall NtfsSetCompression(__int64 a1, _IRP *a2)
       return 3221225485LL;
     }
     v52 = 1186222;
-    goto LABEL_242;
+    goto LABEL_241;
   }
   if ( !MasterIrp->Type )
   {
@@ -182,7 +182,7 @@ __int64 __fastcall NtfsSetCompression(__int64 a1, _IRP *a2)
     if ( NtfsStatusDebugFlags )
     {
       v53 = 1186235;
-      goto LABEL_193;
+      goto LABEL_192;
     }
     return v48;
   }
@@ -198,7 +198,7 @@ __int64 __fastcall NtfsSetCompression(__int64 a1, _IRP *a2)
       return 3221225485LL;
     }
     v52 = 1186256;
-LABEL_242:
+LABEL_241:
     NtfsStatusTraceAndDebugInternal(0LL, 0xC000000D, v52);
     return 3221225485LL;
   }
@@ -376,15 +376,6 @@ LABEL_39:
               v21 = v68;
               if ( (_WORD)v68 )
               {
-                goto LABEL_246;
-              }
-              if ( !*(_BYTE *)(v9 + 444) )
-              {
-                goto LABEL_39;
-              }
-              if ( (_WORD)v68 )
-              {
-LABEL_246:
                 if ( !*(_QWORD *)(v9 + 272) )
                 {
                   NtfsCreateInternalAttributeStream(a1, v9, 0, 0, 0LL, 0LL);
@@ -398,6 +389,10 @@ LABEL_246:
               }
               else
               {
+                if ( !*(_BYTE *)(v9 + 444) )
+                {
+                  goto LABEL_39;
+                }
                 ClearFlagInterlocked((_DWORD *)(v9 + 192), 0x80000);
                 v24 = v58;
               }
@@ -467,7 +462,7 @@ LABEL_246:
             v30 = 0;
             if ( v66 || !*(_QWORD *)(v9 + 16) )
             {
-              goto LABEL_139;
+              goto LABEL_138;
             }
             v31 = v57;
             v32 = 0LL;
@@ -504,20 +499,20 @@ LABEL_246:
                       break;
                     }
                   }
-LABEL_138:
+LABEL_137:
                   v66 = 1;
-LABEL_139:
+LABEL_138:
                   NtfsAcquireExclusiveScbEx((_QWORD *)a1, v9, 0);
                   v35 = *(_DWORD *)(v9 + 496);
                   if ( (v35 & 0x10000) != 0 )
                   {
                     v67 = -1073741202;
-                    goto LABEL_143;
+                    goto LABEL_142;
                   }
                   if ( (v35 & 0x1000000) != 0 )
                   {
                     v67 = -1073741816;
-LABEL_143:
+LABEL_142:
                     if ( NtfsStatusDebugFlags )
                     {
                       v27 = 1186592;
@@ -620,7 +615,7 @@ LABEL_40:
                             ++v44;
                             if ( v51 >= 2 )
                             {
-                              goto LABEL_165;
+                              goto LABEL_164;
                             }
                           }
                           *(_QWORD *)(a1 + 8LL * v51 + 40) = v57;
@@ -651,7 +646,7 @@ LABEL_40:
                       }
                     }
                   }
-LABEL_165:
+LABEL_164:
                   v47 = v67;
                   if ( NtfsStatusDebugFlags
                     && v67
@@ -680,7 +675,7 @@ LABEL_165:
                     && v67 != 259 )
                   {
                     v53 = 1186878;
-LABEL_193:
+LABEL_192:
                     NtfsStatusTraceAndDebugInternal(0LL, v48, v53);
                   }
                   return v48;
@@ -697,7 +692,7 @@ LABEL_193:
               v30 = ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v32 + 112), 1u);
               if ( !v30 )
               {
-                goto LABEL_138;
+                goto LABEL_137;
               }
             }
           }
@@ -730,7 +725,7 @@ LABEL_80:
   if ( NtfsStatusDebugFlags )
   {
     v53 = 1186267;
-    goto LABEL_193;
+    goto LABEL_192;
   }
   return v48;
 }

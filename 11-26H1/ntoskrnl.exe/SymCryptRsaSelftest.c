@@ -58,7 +58,7 @@ void SymCryptRsaSelftest()
   *((_QWORD *)&v22 + 1) = 0x100000002LL;
   v23[0] = 128LL;
   v23[1] = 128LL;
-  v4 = SymCryptRsakeyAllocate((unsigned int *)&v22, 0LL);
+  v4 = SymCryptRsakeyAllocate((unsigned int *)&v22);
   v8 = (_DWORD *)v4;
   if ( !v4 )
   {

@@ -7,7 +7,7 @@
  *     RaidpPortGetAdapter
  */
 
-__int64 __fastcall StorpSetUnitAttributes(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall StorpSetUnitAttributes(__int64 a1, __int64 a2, unsigned int a3)
 {
   char v3; // bl
   __int64 v4; // r9
@@ -17,11 +17,11 @@ __int64 __fastcall StorpSetUnitAttributes(__int64 a1, __int64 a2, __int64 a3)
 
   HIBYTE(v8) = 0;
   v3 = a3;
-  if ( (unsigned int)a3 >= 0x10 )
+  if ( a3 >= 0x10 )
   {
     return 3238002694LL;
   }
-  Adapter = RaidpPortGetAdapter(a1, a2, a3, a2);
+  Adapter = RaidpPortGetAdapter(a1);
   if ( !Adapter )
   {
     return 3238002694LL;

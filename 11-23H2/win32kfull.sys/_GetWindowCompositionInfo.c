@@ -70,7 +70,7 @@ __int64 __fastcall _GetWindowCompositionInfo(const struct tagWND *a1, struct WIN
   v17 = 0LL;
   v18 = 0;
   v19 = 0;
-  v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v3, a2);
+  v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
   v5 = 1;
   if ( ExIsResourceAcquiredExclusiveLite(*v10) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
   {

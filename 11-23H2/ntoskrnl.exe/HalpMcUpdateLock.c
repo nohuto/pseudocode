@@ -18,7 +18,7 @@ __int64 __fastcall HalpMcUpdateLock(__int64 a1, __int64 a2)
   v3 = 0;
   if ( HalpMcUpdateData && HalpMcUpdateDataCharged )
   {
-    MmLockPreChargedPagedPool((unsigned __int64)HalpMcUpdateData, (unsigned int)HalpMcUpdateDataSize);
+    MmLockPreChargedPagedPool((unsigned __int64)HalpMcUpdateData);
   }
   if ( HalpMcUpdateLockFunc )
   {

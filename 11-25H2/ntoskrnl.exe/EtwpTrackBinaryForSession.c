@@ -35,7 +35,7 @@ __int64 __fastcall EtwpTrackBinaryForSession(__int64 a1, const void **a2, _QWORD
   __int64 v24; // rcx
 
   v3 = (unsigned __int64 *)(a1 + 688);
-  v7 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 688, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

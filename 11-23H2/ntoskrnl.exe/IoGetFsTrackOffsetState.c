@@ -16,7 +16,7 @@ NTSTATUS IoGetFsTrackOffsetState(
   _QWORD *v5; // r10
   __int64 v7; // rcx
 
-  if ( !IopIrpHasExtensionType((__int64)Irp, 5u, RetTrackedOffset, RetTrackedOffset) )
+  if ( !IopIrpHasExtensionType((__int64)Irp, 5u) )
   {
     return STATUS_NOT_FOUND;
   }

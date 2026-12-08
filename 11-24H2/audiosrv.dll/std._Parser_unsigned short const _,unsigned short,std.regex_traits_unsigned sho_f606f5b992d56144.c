@@ -14,123 +14,108 @@
  */
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_CharacterEscape(
-        __int64 a1,
-        __int64 a2)
+        __int64 a1)
 {
-  __int64 v2; // rbx
-  _DWORD *v3; // r8
-  char v4; // di
-  __int16 *v5; // r14
-  _DWORD *v6; // rax
+  __int64 v1; // rbx
+  _DWORD *v2; // r8
+  char v3; // di
+  __int16 *v4; // r14
+  _DWORD *v5; // rax
+  __int64 v6; // rcx
   __int64 v7; // rcx
-  __int64 v8; // rcx
-  unsigned int v9; // edx
-  __int64 v11; // rdx
-  unsigned __int16 **v12; // rcx
-  __int64 v13; // r8
+  unsigned int v8; // edx
+  unsigned __int16 **v10; // rcx
 
-  v2 = a1;
+  v1 = a1;
   if ( *(_DWORD *)(a1 + 124) == -1 )
   {
     std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(a1, 2u);
     __debugbreak();
   }
-  v3 = (_DWORD *)(a1 + 128);
-  v4 = 0;
-  v5 = (__int16 *)(a1 + 120);
+  v2 = (_DWORD *)(a1 + 128);
+  v3 = 0;
+  v4 = (__int16 *)(a1 + 120);
   if ( (*(_DWORD *)(a1 + 128) & 0x10000) != 0
-    && std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_ffn(a1, *v5) )
+    && std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_ffn(a1, *v4) )
   {
     goto LABEL_11;
   }
-  v6 = v3;
-  if ( (*v3 & 0x8000) != 0 )
+  v5 = v2;
+  if ( (*v2 & 0x8000) != 0 )
   {
-    if ( std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_ffnx(a1, *v5) )
+    if ( std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_ffnx(a1, *v4) )
     {
 LABEL_11:
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-        (unsigned __int16 **)a1,
-        a2,
-        (__int64)v3);
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
 LABEL_12:
-      if ( *(_DWORD *)(v2 + 116) > 0xFFFFu )
+      if ( *(_DWORD *)(v1 + 116) > 0xFFFFu )
       {
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v8, 2u);
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v7, 2u);
         __debugbreak();
       }
-      *(_DWORD *)(v2 + 116) = *(unsigned __int16 *)(v2 + 116);
+      *(_DWORD *)(v1 + 116) = *(unsigned __int16 *)(v1 + 116);
       return 1;
     }
-    v6 = (_DWORD *)(a1 + 128);
+    v5 = (_DWORD *)(a1 + 128);
   }
-  if ( *v5 != 99 )
+  if ( *v4 != 99 )
   {
-    if ( *v5 == 120 )
+    if ( *v4 == 120 )
     {
-      if ( (*v6 & 0x1000) == 0 )
+      if ( (*v5 & 0x1000) == 0 )
       {
         goto LABEL_21;
       }
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-        (unsigned __int16 **)a1,
-        a2,
-        (__int64)v3);
-      v9 = 2;
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
+      v8 = 2;
     }
     else
     {
-      if ( *v5 != 117 || (*v6 & 0x800) == 0 )
+      if ( *v4 != 117 || (*v5 & 0x800) == 0 )
       {
         goto LABEL_21;
       }
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-        (unsigned __int16 **)a1,
-        a2,
-        (__int64)v3);
-      v9 = 4;
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
+      v8 = 4;
     }
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_HexDigits(v2, v9);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_HexDigits(v1, v8);
     goto LABEL_12;
   }
-  if ( (*v3 & 0x40000) != 0 )
+  if ( (*v2 & 0x40000) != 0 )
   {
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-      (unsigned __int16 **)a1,
-      a2,
-      (__int64)v3);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
     if ( !(unsigned __int8)std::ctype<unsigned short>::is(
-                             *(_QWORD *)(*(_QWORD *)(v2 + 104) + 8LL),
+                             *(_QWORD *)(*(_QWORD *)(v1 + 104) + 8LL),
                              259LL,
-                             (unsigned __int16)*v5) )
+                             (unsigned __int16)*v4) )
     {
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v7, 2u);
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v6, 2u);
       __debugbreak();
     }
-    a1 = v2;
-    *(_DWORD *)(v2 + 116) = *v5 & 0x1F;
+    a1 = v1;
+    *(_DWORD *)(v1 + 116) = *v4 & 0x1F;
     goto LABEL_11;
   }
 LABEL_21:
-  if ( (*v6 & 0x2000) != 0
+  if ( (*v5 & 0x2000) != 0
     && (unsigned int)std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_digits(
                        a1,
                        8,
                        3u,
                        2u) != 3 )
   {
-    if ( !*(_DWORD *)(v2 + 116) )
+    if ( !*(_DWORD *)(v1 + 116) )
     {
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v8, 2u);
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v7, 2u);
       JUMPOUT(0x1801314E1LL);
     }
     goto LABEL_12;
   }
-  if ( std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_IsIdentityEscape(v2) )
+  if ( std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_IsIdentityEscape(v1) )
   {
-    *(_DWORD *)(v2 + 116) = *(unsigned __int16 *)(v2 + 120);
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(v12, v11, v13);
+    *(_DWORD *)(v1 + 116) = *(unsigned __int16 *)(v1 + 120);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(v10);
     return 1;
   }
-  return v4;
+  return v3;
 }

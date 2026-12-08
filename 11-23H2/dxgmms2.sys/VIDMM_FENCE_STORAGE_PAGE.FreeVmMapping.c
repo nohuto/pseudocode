@@ -27,14 +27,12 @@ void __fastcall VIDMM_FENCE_STORAGE_PAGE::FreeVmMapping(VIDMM_FENCE_STORAGE_PAGE
     if ( !*((_QWORD *)this + 4) )
     {
       WdLogSingleEntry1(1LL, 1530LL);
-      DxgkLogInternalTriageEvent(v2, 262146LL, v3, (__int64)L"_pStorageVmProcess", 1530LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v2, 262146LL, v3);
     }
     VIDMM_PROCESS::UnmapHostAddressesFromGuest(
       *((VIDMM_PROCESS **)this + 4),
-      *((_QWORD *)this + 19),
-      *((_QWORD *)this + 18),
-      4096LL,
-      0);
+      *((void **)this + 19),
+      *((_QWORD *)this + 18));
     if ( *((_BYTE *)this + 160) )
     {
       DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v7, (struct _KTHREAD **)(*((_QWORD *)this + 4) + 64LL), 0);

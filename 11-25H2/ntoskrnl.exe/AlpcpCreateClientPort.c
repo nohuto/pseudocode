@@ -117,7 +117,7 @@ __int64 __fastcall AlpcpCreateClientPort(
     if ( !a11 && (v15 & 0x1000) != 0 )
     {
       v33 = (volatile signed __int32 *)((char *)Object + 352);
-      v34 = KeAbPreAcquire((__int64)Object + 352, 0LL, 0LL);
+      v34 = KeAbPreAcquire((__int64)Object + 352, 0LL);
       v35 = v34;
       if ( _interlockedbittestandset64(v33, 0LL) )
       {
@@ -139,7 +139,7 @@ __int64 __fastcall AlpcpCreateClientPort(
     if ( a9 || a8 )
     {
       v16 = (signed __int64 *)(v14 + 352);
-      v17 = KeAbPreAcquire((__int64)v16, 0LL, 0LL);
+      v17 = KeAbPreAcquire((__int64)v16, 0LL);
       if ( _InterlockedCompareExchange64(v16, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v16, 0, v17, (__int64)v16);
@@ -204,7 +204,7 @@ LABEL_20:
           Blob[2] = v19;
           Blob[1] = 0LL;
           AlpcpLockBlobExclusive(*((_QWORD *)v14 + 2));
-          v25 = (char *)KeAbPreAcquire((__int64)(v14 + 352), 0LL, 0LL);
+          v25 = (char *)KeAbPreAcquire((__int64)(v14 + 352), 0LL);
           v26 = _interlockedbittestandset64((volatile signed __int32 *)v14 + 88, 0LL);
           v40 = v25;
           if ( v26 )

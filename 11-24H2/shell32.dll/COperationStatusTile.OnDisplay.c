@@ -10,19 +10,19 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall COperationStatusTile::OnDisplay(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnDisplay(COperationStatusTile *this)
 {
-  COperationStatusTile *v2; // rbx
-  __int64 v3; // rdx
-  COperationStatusTile *v4; // [rsp+30h] [rbp+8h] BYREF
+  COperationStatusTile *v1; // rbx
+  __int64 v2; // rdx
+  COperationStatusTile *v3; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = (COperationStatusTile *)((char *)this - 56);
-  v4 = (COperationStatusTile *)((char *)this - 56);
+  v1 = (COperationStatusTile *)((char *)this - 56);
+  v3 = (COperationStatusTile *)((char *)this - 56);
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v4, a2, 6LL)
-    && (int)COperationStatusTile::_UpdateStatusElements(v2, 1) >= 0 )
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v3)
+    && (int)COperationStatusTile::_UpdateStatusElements(v1, 1) >= 0 )
   {
-    COperationStatusTile::_ExecuteOnDisplay(v2, v3);
+    COperationStatusTile::_ExecuteOnDisplay(v1, v2);
   }
-  COperationStatusTile::Release(v4);
+  COperationStatusTile::Release(v3);
 }

@@ -109,7 +109,7 @@ __int64 __fastcall xxxCreateDesktopEx2(
     if ( *((_QWORD *)Object + 16) )
     {
       *((_DWORD *)Object + 36) = DesktopHeapSize;
-      v19 = DesktopAlloc((__int64)Object, 0x48u, 2LL);
+      v19 = DesktopAlloc((__int64)Object, 0x48u);
       if ( v19 )
       {
         v20 = PtiCurrentShared();

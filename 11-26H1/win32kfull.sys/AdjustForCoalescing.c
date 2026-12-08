@@ -16,7 +16,7 @@ void __fastcall AdjustForCoalescing(struct tagMLIST *a1, HWND a2, int a3)
     v4 = *((_QWORD *)a1 + 1);
     if ( v4 && *(_DWORD *)(v4 + 24) == a3 && *(HWND *)(v4 + 16) == a2 )
     {
-      DelQEntry((__int64)a1, v4, 1LL, (__int64)a2);
+      DelQEntry((__int64)a1, v4, 1);
     }
   }
 }

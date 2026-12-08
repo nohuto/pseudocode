@@ -46,7 +46,7 @@ __int64 __fastcall RIMIDEInjectMouseFromMouseInputStruct(__int64 a1, __int64 a2,
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1746);
   }
-  InputTraceLogging::RIM::InjectInput((a1 + 72) & -(__int64)(a1 != 0), 3LL, a3);
+  InputTraceLogging::RIM::InjectInput((a1 + 72) & -(__int64)(a1 != 0), 3LL);
   for ( i = 0; i < a3; ++i )
   {
     if ( i )

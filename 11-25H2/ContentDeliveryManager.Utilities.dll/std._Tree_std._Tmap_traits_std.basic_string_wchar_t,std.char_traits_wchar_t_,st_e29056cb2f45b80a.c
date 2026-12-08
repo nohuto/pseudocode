@@ -21,7 +21,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cre
 {
   __int64 v8; // rsi
   __int64 v9; // rbx
-  bool v10; // r15
+  char v10; // r15
   const void **v11; // r15
   __int64 v12; // rax
   __int64 v13; // rcx
@@ -33,11 +33,10 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cre
   __int64 v19; // rax
   __int64 v20; // rcx
   __int64 v21; // rcx
-  __int64 v22; // r8
-  int v23; // [rsp+20h] [rbp-78h]
-  _BYTE v24[32]; // [rsp+38h] [rbp-60h] BYREF
-  _BYTE v25[40]; // [rsp+58h] [rbp-40h] BYREF
-  _BYTE *v26; // [rsp+A0h] [rbp+8h] BYREF
+  int v22; // [rsp+20h] [rbp-78h]
+  _BYTE v23[32]; // [rsp+38h] [rbp-60h] BYREF
+  _BYTE v24[40]; // [rsp+58h] [rbp-40h] BYREF
+  _BYTE *v25; // [rsp+A0h] [rbp+8h] BYREF
 
   v8 = *a1;
   v9 = *(_QWORD *)(*a1 + 8);
@@ -47,9 +46,9 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cre
     while ( !*(_BYTE *)(v9 + 25) )
     {
       v8 = v9;
-      v26 = v24;
-      v11 = (const void **)std::wstring::wstring((__int64)v24, (void **)(v9 + 32));
-      v12 = std::wstring::wstring((__int64)v25, a4);
+      v25 = v23;
+      v11 = (const void **)std::wstring::wstring((__int64)v23, (void **)(v9 + 32));
+      v12 = std::wstring::wstring((__int64)v24, a4);
       v10 = CreativeFramework::CommonHelper::Details::less::operator()(v13, v12, v11);
       if ( v10 )
       {
@@ -65,13 +64,12 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cre
     {
       if ( v8 == *(_QWORD *)*a1 )
       {
-        LOBYTE(a3) = 1;
         *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
                            a1,
-                           (__int64 *)&v26,
-                           a3,
+                           (__int64 *)&v25,
+                           1,
                            (_QWORD *)v8,
-                           v23,
+                           v22,
                            a5);
         *(_BYTE *)(a2 + 8) = 1;
         return a2;
@@ -96,18 +94,17 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cre
         v14 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Max(*(_QWORD *)v8);
       }
     }
-    v26 = v25;
-    v18 = (const void **)std::wstring::wstring((__int64)v25, a4);
-    v19 = std::wstring::wstring((__int64)v24, (void **)(v14 + 32));
+    v25 = v24;
+    v18 = (const void **)std::wstring::wstring((__int64)v24, a4);
+    v19 = std::wstring::wstring((__int64)v23, (void **)(v14 + 32));
     if ( CreativeFramework::CommonHelper::Details::less::operator()(v20, v19, v18) )
     {
-      LOBYTE(v22) = v10;
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>,CreativeFramework::CommonHelper::Details::less,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::CommonHelper::ISettingsContainer>>,void *> *>(
                          a1,
-                         (__int64 *)&v26,
-                         v22,
+                         (__int64 *)&v25,
+                         v10,
                          (_QWORD *)v8,
-                         v23,
+                         v22,
                          a5);
       *(_BYTE *)(a2 + 8) = 1;
     }

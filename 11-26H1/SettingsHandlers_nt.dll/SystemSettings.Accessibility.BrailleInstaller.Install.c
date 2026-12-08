@@ -20,18 +20,15 @@ void __fastcall SystemSettings::Accessibility::BrailleInstaller::Install(void **
   _QWORD *v5; // rdx
   __int64 v6; // rax
   std::_Ref_count_base *v7; // rcx
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  wil::details::in1diag3 *v10; // r9
-  _QWORD v11[3]; // [rsp+30h] [rbp-18h] BYREF
-  void *retaddr; // [rsp+48h] [rbp+0h]
+  wil::details::in1diag3 *v8; // r9
+  _QWORD v9[3]; // [rsp+30h] [rbp-18h] BYREF
   HANDLE Thread; // [rsp+50h] [rbp+8h] BYREF
-  _QWORD *v14; // [rsp+60h] [rbp+18h] BYREF
+  _QWORD *v11; // [rsp+60h] [rbp+18h] BYREF
 
   v4 = operator new(16LL);
   Thread = v4;
   v5 = std::make_shared<std::function<void (enum SystemSettings::Accessibility::BrailleInstallationStatus,long)>,std::function<void (enum SystemSettings::Accessibility::BrailleInstallationStatus,long)>>(
-         v11,
+         v9,
          a2);
   *v4 = 0LL;
   v4[1] = 0LL;
@@ -47,23 +44,19 @@ void __fastcall SystemSettings::Accessibility::BrailleInstaller::Install(void **
   {
     std::_Ref_count_base::_Decref(v7);
   }
-  v14 = 0LL;
+  v11 = 0LL;
   Thread = CreateThread(0LL, 0LL, SystemSettings::Accessibility::BrailleInstaller::ThreadProc, v4, 0, 0LL);
   wil::unique_any_t<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>::operator=(
     a1,
     &Thread);
   wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(&Thread);
-  if ( wil::operator==<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>(
-         a1,
-         v8,
-         v9,
-         retaddr) )
+  if ( wil::operator==<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>(a1) )
   {
     wil::details::in1diag3::Throw_GetLastError(
-      v10,
+      v8,
       (void *)0x25B,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\brailleinstaller.cpp",
-      (const char *)v10);
+      (const char *)v8);
   }
-  std::unique_ptr__anonymous_namespace_::ThreadParams_std::default_delete__anonymous_namespace_::ThreadParams___::_unique_ptr__anonymous_namespace_::ThreadParams_std::default_delete__anonymous_namespace_::ThreadParams___(&v14);
+  std::unique_ptr__anonymous_namespace_::ThreadParams_std::default_delete__anonymous_namespace_::ThreadParams___::_unique_ptr__anonymous_namespace_::ThreadParams_std::default_delete__anonymous_namespace_::ThreadParams___(&v11);
 }

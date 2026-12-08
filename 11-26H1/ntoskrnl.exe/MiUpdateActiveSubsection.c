@@ -35,7 +35,7 @@ __int64 __fastcall MiUpdateActiveSubsection(_QWORD *BugCheckParameter2)
     {
       goto LABEL_12;
     }
-    if ( (int)MiReferenceSubsection((__int64 *)v2, 0LL) < 2 )
+    if ( (int)MiReferenceSubsection((__int64 *)v2, 0) < 2 )
     {
       break;
     }

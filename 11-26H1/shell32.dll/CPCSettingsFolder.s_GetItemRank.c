@@ -78,10 +78,7 @@ LABEL_4:
   v9 = ((__int64 (__fastcall *)(struct IShellItem2 *, __int128 *, void **))GetString)(a1, &PKEY_Setting_SettingID, &v25);
   v10 = v9;
   v11 = v9 == -2147023728
-     || v9 >= 0
-     && Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(
-          &v25,
-          (unsigned int)v9);
+     || v9 >= 0 && Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(&v25);
   v5 = 0;
   if ( v10 != -2147023728 )
   {
@@ -107,9 +104,7 @@ LABEL_4:
     v14 = v13;
     v11 = v13 == -2147023728
        || v13 >= 0
-       && Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(
-            &v22,
-            (unsigned int)v13);
+       && Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(&v22);
     v5 = 0;
     if ( v14 != -2147023728 )
     {

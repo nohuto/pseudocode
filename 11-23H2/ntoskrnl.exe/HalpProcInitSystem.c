@@ -17,8 +17,6 @@
 __int64 __fastcall HalpProcInitSystem(__int64 a1, __int64 a2, __int64 a3)
 {
   int v3; // ebx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
 
   v3 = a1;
   switch ( (_DWORD)a1 )
@@ -39,7 +37,7 @@ __int64 __fastcall HalpProcInitSystem(__int64 a1, __int64 a2, __int64 a3)
     {
       if ( (_DWORD)a1 == 32 && !HalpIsHvPresent() )
       {
-        PrExtLogToTelemetry(v6, v5);
+        PrExtLogToTelemetry();
       }
       return 0LL;
     }

@@ -70,7 +70,7 @@ void __fastcall TcpBindEndpointWorkQueueRoutine(PVOID *P)
     v11 = (__int64)v3[10];
     v10 = *((_BYTE *)v3 + 50) ^ (*((_BYTE *)v3 + 50) ^ (2 * v12)) & 2;
     *((_BYTE *)v3 + 50) = v10;
-    TcpBindEndpointRequestInspectComplete(v3, (unsigned int)v7, (v10 & 2) != 0, v5, v11);
+    TcpBindEndpointRequestInspectComplete(v3, v7, (v10 & 2) != 0, v5, v11);
   }
   while ( P );
 }

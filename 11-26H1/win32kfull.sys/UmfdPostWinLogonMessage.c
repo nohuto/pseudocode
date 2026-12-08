@@ -11,16 +11,15 @@ __int64 __fastcall UmfdPostWinLogonMessage(struct Gre::Font::GLOBALS *a1, unsign
 {
   char *v3; // rbx
   unsigned int v7; // edi
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
+  __int64 v8; // rdx
+  __int64 v9; // rcx
 
   v3 = (char *)a1 + 19392;
   v7 = -1073741595;
   GreAcquirePushLockShared((__int64)a1 + 19392);
   if ( !*((_BYTE *)a1 + 19412) )
   {
-    if ( !*(_QWORD *)(W32GetUserSessionState(v9, v8, v10) + 64672) )
+    if ( !*(_QWORD *)(W32GetUserSessionState(v9, v8) + 64672) )
     {
       goto LABEL_5;
     }

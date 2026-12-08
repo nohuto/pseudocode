@@ -88,7 +88,7 @@ char __fastcall ExInitializeNPagedLookasideListInternal(
   result = DifObjTrkIsKvEnabledForPlugin(0x30u);
   if ( result )
   {
-    return DifObjTrkInsertItem(v17, a1, 0x80u, 0LL);
+    return DifObjTrkInsertItem(v17, a1, 0x80u);
   }
   return result;
 }

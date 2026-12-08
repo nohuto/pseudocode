@@ -34,7 +34,7 @@ void __fastcall CmUnregisterMachineHiveLoadedNotification(unsigned int *P)
       KeBugCheckEx(0x51u, 0x28uLL, v1, 0LL, 0LL);
     }
     v4 = (unsigned __int64 *)((char *)&unk_140E09940 + v3);
-    v5 = KeAbPreAcquire((__int64)&unk_140E09940 + v3, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)&unk_140E09940 + v3, 0LL);
     v6 = v5;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
     {

@@ -16,7 +16,7 @@ __int64 __fastcall VIDMM_SEGMENT::UnblockMemoryRanges(
         struct _DXGK_MEMORYRANGE *a4)
 {
   int v7; // eax
-  __int64 v8; // rdi
+  unsigned int v8; // edi
   __int64 v9; // rcx
   __int64 v10; // r8
   struct _DXGK_MEMORYRANGE v12; // xmm0
@@ -43,15 +43,7 @@ __int64 __fastcall VIDMM_SEGMENT::UnblockMemoryRanges(
   else
   {
     WdLogSingleEntry2(1LL, v7, 697LL);
-    DxgkLogInternalTriageEvent(
-      v9,
-      0x40000LL,
-      v10,
-      (__int64)L"Failed to validate memory ranges. NtStatus=0x%08X",
-      v8,
-      697LL,
-      0LL,
-      0LL);
-    return (unsigned int)v8;
+    DxgkLogInternalTriageEvent(v9, 0x40000LL, v10);
+    return v8;
   }
 }

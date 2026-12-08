@@ -48,7 +48,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<enum WindowingEnvironmentType,wi
     std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<enum WindowingEnvironmentType const,wil::com_ptr_t<IWindowingEnvironmentConfigInternal,wil::err_exception_policy>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<enum WindowingEnvironmentType const,wil::com_ptr_t<IWindowingEnvironmentConfigInternal,wil::err_exception_policy>>,void *>>>((__int64)v12);
     v13 = v8;
     *(_QWORD *)a2 = std::_Tree_val<std::_Tree_simple_types<std::pair<enum WindowingEnvironmentType const,wil::com_ptr_t<IWindowingEnvironmentConfigInternal,wil::err_exception_policy>>>>::_Insert_node(
-                      (__int64 **)a1,
+                      a1,
                       (__int64)&v13,
                       v10);
     *(_BYTE *)(a2 + 8) = 1;

@@ -37,7 +37,7 @@ __int64 __fastcall HalpInterruptSetRemappedDestinationHv(unsigned int *a1, int *
   {
     if ( v4 == 3 )
     {
-      v6 = HalpHvRetargetDeviceMsiInterrupt((__int64)a2, a3, a3, (__int64)a2);
+      v6 = HalpHvRetargetDeviceMsiInterrupt((__int64)a2, a3);
       v7 = v6;
       if ( v6 < 0 )
       {

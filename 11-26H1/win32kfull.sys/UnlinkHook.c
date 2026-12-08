@@ -8,41 +8,38 @@
  *     ?LockRefactorStagingAssertOwned@@YAXAEBUtagDomLock@@@Z
  */
 
-void __fastcall UnlinkHook(struct tagHOOK *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall UnlinkHook(struct tagHOOK *a1, __int64 a2)
 {
+  __int64 v3; // rcx
+  int v4; // eax
   __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  int v9; // eax
-  __int64 v10; // r8
   struct tagHOOK **i; // r8
-  struct tagHOOK *v12; // rax
-  struct tagHOOK *v13; // rax
-  __int64 v14; // [rsp+30h] [rbp+8h] BYREF
+  struct tagHOOK *v7; // rax
+  struct tagHOOK *v8; // rax
+  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
 
-  v14 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 43480);
-  LockRefactorStagingAssertOwned((PERESOURCE *)&v14, v14, v5, v6);
+  v9 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 43480);
+  LockRefactorStagingAssertOwned((PERESOURCE *)&v9, v9);
   if ( (*((_DWORD *)a1 + 16) & 1) != 0 )
   {
-    v10 = *((_DWORD *)a1 + 12) + 1;
-    v8 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 496LL) + 40LL;
+    v5 = *((_DWORD *)a1 + 12) + 1;
+    v3 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 496LL) + 40LL;
   }
   else
   {
-    v8 = *((_QWORD *)a1 + 9);
-    if ( !v8 )
+    v3 = *((_QWORD *)a1 + 9);
+    if ( !v3 )
     {
       return;
     }
-    v9 = *((_DWORD *)a1 + 12) + 1;
+    v4 = *((_DWORD *)a1 + 12) + 1;
     *((_QWORD *)a1 + 9) = 0LL;
-    v10 = v9 + 119LL;
+    v5 = v4 + 119LL;
   }
-  for ( i = (struct tagHOOK **)(v8 + 8 * v10); ; i = (struct tagHOOK **)((char *)v12 + 40) )
+  for ( i = (struct tagHOOK **)(v3 + 8 * v5); ; i = (struct tagHOOK **)((char *)v7 + 40) )
   {
-    v12 = *i;
-    if ( *i == a1 || !v12 )
+    v7 = *i;
+    if ( *i == a1 || !v7 )
     {
       break;
     }
@@ -51,10 +48,10 @@ void __fastcall UnlinkHook(struct tagHOOK *a1, __int64 a2, __int64 a3, __int64 a
   {
     for ( i = (struct tagHOOK **)(*(_QWORD *)(*((_QWORD *)a1 + 3) + 8LL) + 40LL + 8LL * (*((_DWORD *)a1 + 12) + 1));
           ;
-          i = (struct tagHOOK **)((char *)v13 + 40) )
+          i = (struct tagHOOK **)((char *)v8 + 40) )
     {
-      v13 = *i;
-      if ( *i == a1 || !v13 )
+      v8 = *i;
+      if ( *i == a1 || !v8 )
       {
         break;
       }
@@ -64,6 +61,6 @@ void __fastcall UnlinkHook(struct tagHOOK *a1, __int64 a2, __int64 a3, __int64 a
   *((_QWORD *)a1 + 5) = 0LL;
   if ( *((_QWORD *)a1 + 10) )
   {
-    DeferrableUnlockObjectAssignment<tagDESKTOP>((_QWORD *)a1 + 10, v7);
+    DeferrableUnlockObjectAssignment<tagDESKTOP>((_QWORD **)a1 + 10);
   }
 }

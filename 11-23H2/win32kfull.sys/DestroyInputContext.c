@@ -35,7 +35,7 @@ LABEL_3:
   }
   v5 = BuildHwndList(
          *(ShellWindowManagement **)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v2 + 464) + 8LL) + 24LL) + 112LL),
-         (const struct tagWND *)3,
+         3,
          *((_QWORD *)a1 + 2),
          1);
   v6 = v5;

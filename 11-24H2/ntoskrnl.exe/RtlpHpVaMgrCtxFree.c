@@ -48,7 +48,7 @@ void __fastcall RtlpHpVaMgrCtxFree(__int64 a1, unsigned __int64 *a2, ULONG_PTR *
                a1 + 16,
                (__int64)(*a2 - *(_QWORD *)(a1 + 8)) / 0x100000,
                ~((__int64)(*a2 - *(_QWORD *)(a1 + 8)) / 0x100000));
-    RtlpHpEnvFreeVA(a2, a3, 0x8000LL);
+    RtlpHpEnvFreeVA(a2, a3, 0x8000);
     *(_QWORD *)(Capped + 24) -= *a3 >> 20;
     return;
   }
@@ -100,7 +100,7 @@ LABEL_28:
       }
       while ( v12 );
     }
-    MmFreePoolMemory(a2, a3, 0x4000LL);
+    MmFreePoolMemory(a2, a3);
   }
   v18 = (unsigned __int64)v8;
   if ( (*v8 & 2) != 0 )

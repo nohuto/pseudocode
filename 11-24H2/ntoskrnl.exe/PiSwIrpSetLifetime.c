@@ -38,7 +38,7 @@ __int64 __fastcall PiSwIrpSetLifetime(PIRP Irp, __int64 a2, __int64 a3)
   }
   if ( CurrentStackLocation->Parameters.Create.Options == 4 && *(_DWORD *)&MasterIrp->Type <= 1u )
   {
-    PiSwLock(Irp, a2);
+    PiSwLock();
     if ( PiSwDeviceOperationsAllowed(FsContext2) )
     {
       v9 = *(unsigned int *)&MasterIrp->Type;

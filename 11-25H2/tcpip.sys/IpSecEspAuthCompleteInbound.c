@@ -28,46 +28,44 @@ __int64 __fastcall IpSecEspAuthCompleteInbound(__int64 a1, const void *a2)
   __int64 v5; // r13
   __int64 v6; // rsi
   unsigned int *v7; // rsi
-  __int64 v8; // rdx
-  __int64 v9; // r8
   SIZE_T TruncatedHashLenFromAuthInfo; // rbp
   int IsInboundContextCryptoBypass; // edi
-  __int64 v12; // r9
-  __int64 v13; // rax
-  unsigned int v14; // r15d
-  __int64 v15; // rcx
-  __int64 v16; // rcx
-  int v17; // eax
-  __int64 v18; // r10
-  __int64 v20; // rax
+  __int64 v10; // r9
+  __int64 v11; // rax
+  unsigned int v12; // r15d
+  __int64 v13; // rcx
+  __int64 v14; // rcx
+  int v15; // eax
+  __int64 v16; // r10
+  __int64 v18; // rax
   int SpiFromSecurityOperationInfo; // eax
-  __int64 v22; // rax
-  unsigned int *v23; // rcx
-  __int64 v24; // [rsp+60h] [rbp-D8h] BYREF
-  __int64 v25; // [rsp+68h] [rbp-D0h] BYREF
-  __int64 v26; // [rsp+70h] [rbp-C8h] BYREF
-  __int128 v27; // [rsp+78h] [rbp-C0h] BYREF
-  int v28; // [rsp+88h] [rbp-B0h]
-  __int128 v29; // [rsp+90h] [rbp-A8h] BYREF
-  int v30; // [rsp+A0h] [rbp-98h]
+  __int64 v20; // rax
+  unsigned int *v21; // rcx
+  __int64 v22; // [rsp+60h] [rbp-D8h] BYREF
+  __int64 v23; // [rsp+68h] [rbp-D0h] BYREF
+  __int64 v24; // [rsp+70h] [rbp-C8h] BYREF
+  __int128 v25; // [rsp+78h] [rbp-C0h] BYREF
+  int v26; // [rsp+88h] [rbp-B0h]
+  __int128 v27; // [rsp+90h] [rbp-A8h] BYREF
+  int v28; // [rsp+A0h] [rbp-98h]
   UCHAR Source1[64]; // [rsp+B0h] [rbp-88h] BYREF
 
-  LODWORD(v24) = 0;
+  LODWORD(v22) = 0;
   SecurityContext = IpSecGetSecurityContext(a1);
   v5 = *(_QWORD *)(SecurityContext + 8);
   v6 = 16LL * *(unsigned int *)(SecurityContext + 24);
-  v26 = *(_QWORD *)(SecurityContext + 280);
+  v24 = *(_QWORD *)(SecurityContext + 280);
   v7 = (unsigned int *)(*(_QWORD *)(v5 + 192) + v6);
-  TruncatedHashLenFromAuthInfo = (unsigned int)IPSecGetTruncatedHashLenFromAuthInfo(v26, v8, v9, v26);
+  TruncatedHashLenFromAuthInfo = (unsigned int)IPSecGetTruncatedHashLenFromAuthInfo(v24);
   IsInboundContextCryptoBypass = IPSecIsInboundContextCryptoBypass((_DWORD *)SecurityContext);
-  v13 = IPSecCompleteAuth(v12, SecurityContext + 256, Source1, v12, IsInboundContextCryptoBypass, &v24);
-  v14 = v13;
-  if ( v13 )
+  v11 = IPSecCompleteAuth(v10, SecurityContext + 256, Source1, v10, IsInboundContextCryptoBypass, &v22);
+  v12 = v11;
+  if ( v11 )
   {
     goto LABEL_10;
   }
   _InterlockedAdd64(&qword_14022F6B8, *(unsigned int *)(SecurityContext + 296));
-  if ( (_DWORD)v24 )
+  if ( (_DWORD)v22 )
   {
     memmove((void *)(SecurityContext + 400), a2, (unsigned int)TruncatedHashLenFromAuthInfo);
   }
@@ -76,9 +74,9 @@ __int64 __fastcall IpSecEspAuthCompleteInbound(__int64 a1, const void *a2)
   {
     _InterlockedIncrement(&dword_14022F664);
     _InterlockedIncrement(&dword_14022F688);
-    v20 = IPsecHandleAuthFailureInbound(SecurityContext);
-    v14 = v20;
-    if ( v20 )
+    v18 = IPsecHandleAuthFailureInbound(SecurityContext);
+    v12 = v18;
+    if ( v18 )
     {
       goto LABEL_10;
     }
@@ -86,25 +84,25 @@ __int64 __fastcall IpSecEspAuthCompleteInbound(__int64 a1, const void *a2)
   *(_DWORD *)(SecurityContext + 292) = 1;
   if ( (unsigned int)IPSecGetOperation(v7) == 4 )
   {
-    v24 = 0LL;
-    IPSecGetEspAuthAndConfInfo(v15, &v26, &v24);
-    *(_QWORD *)(SecurityContext + 248) = v24;
-    LODWORD(v25) = _byteswap_ulong(IPSecGetSpiFromSecurityOperationInfo(v16));
-    HIDWORD(v25) = _byteswap_ulong(*(_DWORD *)(SecurityContext + 288));
-    v17 = IPSecIsInboundContextCryptoBypass((_DWORD *)SecurityContext);
+    v22 = 0LL;
+    IPSecGetEspAuthAndConfInfo(v13, &v24, &v22);
+    *(_QWORD *)(SecurityContext + 248) = v22;
+    LODWORD(v23) = _byteswap_ulong(IPSecGetSpiFromSecurityOperationInfo(v14));
+    HIDWORD(v23) = _byteswap_ulong(*(_DWORD *)(SecurityContext + 288));
+    v15 = IPSecIsInboundContextCryptoBypass((_DWORD *)SecurityContext);
     IPSecInitConf(
-      v18,
-      &v25,
+      v16,
+      &v23,
       (const void *)(SecurityContext + 304),
       TruncatedHashLenFromAuthInfo,
       SecurityContext + 400,
       SecurityContext + 32,
-      v17);
+      v15);
     return 0LL;
   }
-  v22 = IPSecSignalTransformCompleteInbound(a1);
-  v14 = v22;
-  if ( !v22 )
+  v20 = IPSecSignalTransformCompleteInbound(a1);
+  v12 = v20;
+  if ( !v20 )
   {
     return 0LL;
   }
@@ -112,19 +110,19 @@ LABEL_10:
   IPSecTracePacketProcessingFailure("IpSecEspAuthCompleteInbound", a1, v5, (__int64)v7);
   if ( byte_14022E340 && (dword_14022F7D8 & 2) != 0 )
   {
-    v30 = 0;
     v28 = 0;
-    v29 = 0LL;
+    v26 = 0;
     v27 = 0LL;
-    IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(SecurityContext + 336), &v29);
-    IPSecGetDstIPsecIPAddrFromFilter(v23, &v27);
-    IpsecReportPacketDropToPktMon(a1, v14, 50, 0, 1, &v29, &v27, 0, 0, 0, -536838141);
+    v25 = 0LL;
+    IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(SecurityContext + 336), &v27);
+    IPSecGetDstIPsecIPAddrFromFilter(v21, &v25);
+    IpsecReportPacketDropToPktMon(a1, v12, 50, 0, 1, &v27, &v25, 0, 0, 0, -536838141);
   }
   SpiFromSecurityOperationInfo = IPSecGetSpiFromSecurityOperationInfo((__int64)v7);
-  IPSecFireDiagEvent((int *)(SecurityContext + 336), 0LL, 0LL, 1, SpiFromSecurityOperationInfo, v14, a1);
+  IPSecFireDiagEvent((int *)(SecurityContext + 336), 0LL, 0LL, 1, SpiFromSecurityOperationInfo, v12, a1);
   if ( dword_14022E304 )
   {
     __debugbreak();
   }
-  return v14;
+  return v12;
 }

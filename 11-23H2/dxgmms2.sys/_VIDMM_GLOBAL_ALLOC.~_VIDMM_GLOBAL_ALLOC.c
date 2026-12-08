@@ -32,11 +32,11 @@ void __fastcall _VIDMM_GLOBAL_ALLOC::~_VIDMM_GLOBAL_ALLOC(_VIDMM_GLOBAL_ALLOC *t
   if ( *((_QWORD *)this + 40) )
   {
     WdLogSingleEntry1(1LL, 471LL);
-    DxgkLogInternalTriageEvent(v3, 262146LL, v4, (__int64)L"NULL == m_OwningThread", 471LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v3, 262146LL, v4);
   }
   if ( *((_DWORD *)this + 82) )
   {
     WdLogSingleEntry1(1LL, 472LL);
-    DxgkLogInternalTriageEvent(v5, 262146LL, v6, (__int64)L"0 == m_OwnerAcquireCount", 472LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v5, 262146LL, v6);
   }
 }

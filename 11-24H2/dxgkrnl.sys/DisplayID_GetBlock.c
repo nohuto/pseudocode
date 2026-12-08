@@ -12,57 +12,55 @@
  *     Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline
  */
 
-__int64 __fastcall DisplayID_GetBlock(__int64 a1, unsigned __int8 *a2, _QWORD *a3)
+__int64 __fastcall DisplayID_GetBlock(__int64 *a1, int a2, _QWORD *a3)
 {
   int v3; // edi
-  __int64 v5; // rbx
-  int v6; // ebp
-  __int64 i; // rsi
+  __int64 i; // rbx
   unsigned int v8; // r8d
-  int v9; // r9d
+  unsigned __int8 *v9; // rdx
+  int v10; // r9d
+  int v11; // ecx
+  __int64 v12; // rcx
 
   *a3 = 0LL;
   v3 = 0;
-  v5 = *(_QWORD *)a1;
-  v6 = (int)a2;
-  for ( i = a1; v3 < *(_DWORD *)(i + 20); ++v3 )
+  for ( i = *a1; v3 < *((_DWORD *)a1 + 5); ++v3 )
   {
-    v8 = *(unsigned __int8 *)(v5 + 1);
+    v8 = *(unsigned __int8 *)(i + 1);
     if ( v8 >= 3 )
     {
-      a1 = v5 + 4;
-      a2 = (unsigned __int8 *)((v5 + 4) & -(__int64)((_BYTE)v8 != 0));
+      v9 = (unsigned __int8 *)((i + 4) & -(__int64)((_BYTE)v8 != 0));
       do
       {
-        v9 = *a2;
-        if ( !(_BYTE)v9 )
+        v10 = *v9;
+        if ( !(_BYTE)v10 )
         {
           break;
         }
-        a1 = (unsigned int)a2[2] + 3;
-        if ( (int)v8 < (int)a1 )
+        v11 = v9[2] + 3;
+        if ( (int)v8 < v11 )
         {
           break;
         }
-        if ( v9 == v6 )
+        if ( v10 == a2 )
         {
-          *a3 = a2;
+          *a3 = v9;
           return 0LL;
         }
-        v8 -= a1;
-        a2 += (unsigned int)a1;
+        v8 -= v11;
+        v9 += (unsigned int)v11;
       }
       while ( v8 >= 3 );
     }
-    if ( (unsigned int)Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline(a1, a2) )
+    if ( (unsigned int)Feature_MonDescParserParsingFixes__private_IsEnabledDeviceUsageNoInline() )
     {
-      a1 = *(unsigned __int8 *)(v5 + 1) + 5LL;
+      v12 = *(unsigned __int8 *)(i + 1) + 5LL;
     }
     else
     {
-      a1 = (unsigned __int8)(*(_BYTE *)(v5 + 1) + 5);
+      v12 = (unsigned __int8)(*(_BYTE *)(i + 1) + 5);
     }
-    v5 += a1;
+    i += v12;
   }
   return 3221225659LL;
 }

@@ -89,7 +89,7 @@ void __fastcall VIDMM_LINEAR_POOL::Free(VIDMM_LINEAR_POOL *this, struct _VIDMM_P
     if ( !*((_DWORD *)this + 4) )
     {
       WdLogSingleEntry1(1LL, 1756LL);
-      DxgkLogInternalTriageEvent(v25, 0x40000LL, v26, (__int64)L"Trying to decrement beyond 0.", 1756LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v25, 0x40000LL, v26);
     }
     --*((_DWORD *)this + 4);
   }

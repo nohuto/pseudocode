@@ -8,18 +8,18 @@
  *     IsDwmActive
  */
 
-__int64 __fastcall SFMLOGICALSURFACE::uiDxPresentFlags(SFMLOGICALSURFACE *this, __int64 a2, __int64 a3)
+__int64 __fastcall SFMLOGICALSURFACE::uiDxPresentFlags(SFMLOGICALSURFACE *this)
 {
-  Gre::Base *v4; // rcx
-  int v5; // ebx
-  __int64 v6; // rcx
+  Gre::Base *v2; // rcx
+  int v3; // ebx
+  __int64 v4; // rcx
 
-  v5 = 0;
-  if ( (unsigned int)GreDwmUseDeviceBitmapsForMultiAdapter(this, a2, a3)
-    && IsDwmActive(v4)
-    && *(_DWORD *)(*(_QWORD *)(SGDGetSessionState(v6) + 32) + 8724LL) )
+  v3 = 0;
+  if ( (unsigned int)GreDwmUseDeviceBitmapsForMultiAdapter(this)
+    && IsDwmActive(v2)
+    && *(_DWORD *)(*(_QWORD *)(SGDGetSessionState(v4) + 32) + 8724LL) )
   {
-    v5 = 8;
+    v3 = 8;
   }
-  return *((_DWORD *)this + 53) | (unsigned int)v5;
+  return *((_DWORD *)this + 53) | (unsigned int)v3;
 }

@@ -24,7 +24,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   _QWORD *v11; // r8
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_f6f4d0ff_fce6_40ef_a647_2738c4375c27) )
     {
@@ -33,7 +33,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     }
     else
     {
-      if ( InlineIsEqualGUID(v6, &GUID_9bdd4180_28ad_4e83_8414_eec3e7207b6d, v7, v8 + 72)
+      if ( InlineIsEqualGUID(v6, &GUID_9bdd4180_28ad_4e83_8414_eec3e7207b6d)
         || InlineIsEqualGUID(v10, &GUID_8335a836_e567_41a4_8778_62f004524ceb) )
       {
         *v11 = v8;

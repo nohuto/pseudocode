@@ -14,29 +14,25 @@
  *     xxxClientLoadImage
  */
 
-void __fastcall xxxUpdateSystemIconsFromRegistry(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall xxxUpdateSystemIconsFromRegistry(__int64 a1, __int64 a2)
 {
   int i; // edi
-  __int64 v5; // rbp
+  __int64 v4; // rbp
   __int64 UserSessionState; // rax
-  __int64 v7; // rdx
-  int v8; // esi
+  __int64 v6; // rdx
+  int v7; // esi
   __int64 Image; // rbx
-  __int64 v10; // r9
-  __int64 v11; // rax
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rax
-  struct tagCURSOR *v15; // rbp
+  __int64 v9; // rax
+  __int64 v10; // rax
+  struct tagCURSOR *v11; // rbp
   UINT DpiForSystem; // eax
   int DpiDependentMetric; // ebx
-  UINT v18; // eax
-  int v19; // eax
-  __int64 v20; // rdx
-  __int64 v21; // rbx
-  __int64 v22; // r9
-  __int64 v23; // [rsp+28h] [rbp-260h]
-  __int64 v24; // [rsp+30h] [rbp-258h]
+  UINT v14; // eax
+  int v15; // eax
+  __int64 v16; // rdx
+  __int64 v17; // rbx
+  __int64 v18; // [rsp+28h] [rbp-260h]
+  __int64 v19; // [rsp+30h] [rbp-258h]
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-248h] BYREF
   WCHAR SourceString[264]; // [rsp+50h] [rbp-238h] BYREF
 
@@ -45,62 +41,62 @@ void __fastcall xxxUpdateSystemIconsFromRegistry(__int64 a1, __int64 a2, __int64
   {
     while ( 1 )
     {
-      v5 = 552LL * i;
-      UserSessionState = W32GetUserSessionState(a1, a2, a3);
-      LODWORD(v24) = 0;
-      LODWORD(v23) = 260;
+      v4 = 552LL * i;
+      UserSessionState = W32GetUserSessionState(a1, a2);
+      LODWORD(v19) = 0;
+      LODWORD(v18) = 260;
       FastGetProfileStringFromIDW(
         a1,
         5LL,
-        *(unsigned __int16 *)(UserSessionState + v5 + 33530),
+        *(unsigned __int16 *)(UserSessionState + v4 + 33530),
         (__int64)&pszFormat,
         (__int64)SourceString,
-        v23,
-        v24);
+        v18,
+        v19);
       if ( SourceString[0] )
       {
         RtlInitUnicodeString(&DestinationString, SourceString);
-        v8 = 592;
+        v7 = 592;
       }
       else
       {
         RtlInitUnicodeStringOrId(&DestinationString, (WCHAR *)(unsigned __int16)(i + 100));
-        v8 = 576;
+        v7 = 576;
       }
-      Image = xxxClientLoadImage((char **)&DestinationString, v7, 1u, 0, 0, v8);
+      Image = xxxClientLoadImage((char **)&DestinationString, v6, 1u, 0, 0, v7);
       if ( (unsigned int)Feature_1895540025__private_IsEnabledDeviceUsageNoInline() )
       {
-        Image = (__int64)DestroyCursorIfNotRoot((struct tagCURSOR **)Image, a2, a3, v10);
+        Image = (__int64)DestroyCursorIfNotRoot((struct tagCURSOR **)Image);
       }
       if ( Image && (*(_DWORD *)(Image + 80) & 0x40) == 0 )
       {
-        v11 = W32GetUserSessionState(a1, a2, a3);
-        zzzSetSystemImage((struct tagCURSOR *)Image, *(struct tagCURSOR **)(v11 + v5 + 33536), v12, v13);
+        v9 = W32GetUserSessionState(a1, a2);
+        zzzSetSystemImage((struct tagCURSOR *)Image, *(struct tagCURSOR **)(v9 + v4 + 33536));
       }
       if ( i != 5 )
       {
         break;
       }
-      v14 = W32GetUserSessionState(a1, a2, a3);
-      v15 = (struct tagCURSOR *)_HMObjectFromHandle(*(_QWORD *)(*(_QWORD *)(v14 + 21040) + 6968LL));
-      if ( !v15 )
+      v10 = W32GetUserSessionState(a1, a2);
+      v11 = (struct tagCURSOR *)_HMObjectFromHandle(*(_QWORD *)(*(_QWORD *)(v10 + 21040) + 6968LL));
+      if ( !v11 )
       {
         break;
       }
       DpiForSystem = GetDpiForSystem();
       DpiDependentMetric = GetDpiDependentMetric(21, DpiForSystem);
-      v18 = GetDpiForSystem();
-      v19 = GetDpiDependentMetric(20, v18);
-      v21 = xxxClientLoadImage((char **)&DestinationString, v20, 1u, v19, DpiDependentMetric, v8);
+      v14 = GetDpiForSystem();
+      v15 = GetDpiDependentMetric(20, v14);
+      v17 = xxxClientLoadImage((char **)&DestinationString, v16, 1u, v15, DpiDependentMetric, v7);
       if ( (unsigned int)Feature_1895540025__private_IsEnabledDeviceUsageNoInline() )
       {
-        v21 = (__int64)DestroyCursorIfNotRoot((struct tagCURSOR **)v21, a2, a3, v22);
+        v17 = (__int64)DestroyCursorIfNotRoot((struct tagCURSOR **)v17);
       }
-      if ( !v21 || (*(_DWORD *)(v21 + 80) & 0x40) != 0 )
+      if ( !v17 || (*(_DWORD *)(v17 + 80) & 0x40) != 0 )
       {
         break;
       }
-      zzzSetSystemImage((struct tagCURSOR *)v21, v15, a3, v22);
+      zzzSetSystemImage((struct tagCURSOR *)v17, v11);
       i = 6;
     }
   }

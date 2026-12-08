@@ -130,9 +130,7 @@ LABEL_36:
         {
           goto LABEL_17;
         }
-        if ( v20 >= 0xFFFFDE0000000000uLL
-          && v20 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-          && !MiIsDecayPfn(v14 / 48, (__int64)((unsigned __int128)(v14 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+        if ( v20 >= 0xFFFFDE0000000000uLL && v20 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL && !MiIsDecayPfn(v14 / 48) )
         {
           if ( (v22 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v20) == 9 )
           {

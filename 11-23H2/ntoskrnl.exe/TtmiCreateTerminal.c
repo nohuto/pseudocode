@@ -18,13 +18,7 @@
  *     TtmpSetTerminalPendingCleanup
  */
 
-__int64 __fastcall TtmiCreateTerminal(
-        __int64 a1,
-        ACCESS_MASK a2,
-        unsigned __int8 a3,
-        HANDLE *a4,
-        PVOID Object,
-        _QWORD *a6)
+__int64 __fastcall TtmiCreateTerminal(__int64 a1, ACCESS_MASK a2, char a3, HANDLE *a4, PVOID Object, _QWORD *a6)
 {
   _DWORD *v6; // r14
   ULONG ClearBitsAndSet; // eax

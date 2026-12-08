@@ -47,29 +47,27 @@ __int64 __fastcall VidSchiSubmitRenderVirtualCommand(_VIDSCH_QUEUE_PACKET *this,
   unsigned int v28; // r9d
   __int64 v29; // rax
   struct VIDMM_PROCESS *v30; // r15
-  __int64 v31; // r8
-  __int64 v32; // rdx
-  __int64 v33; // rbx
-  __int64 v34; // r14
+  __int64 v31; // rdx
+  __int64 v32; // rbx
+  __int64 v33; // rax
+  __int64 v34; // rcx
   __int64 v35; // rax
-  __int64 v36; // rcx
-  __int64 v37; // rax
-  _KEVENT *v38; // rcx
-  int v40; // r8d
-  __int64 v41; // rax
-  __int64 v42; // rcx
-  __int64 v43; // rcx
-  int v44; // eax
-  void (__fastcall *v45)(_QWORD); // rax
-  __int64 v46; // rcx
-  __int64 v47; // r8
-  _QWORD *v48; // [rsp+58h] [rbp-110h]
-  _DWORD v49[40]; // [rsp+70h] [rbp-F8h] BYREF
-  struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 v50; // [rsp+110h] [rbp-58h] BYREF
+  _KEVENT *v36; // rcx
+  int v38; // r8d
+  __int64 v39; // rax
+  __int64 v40; // rcx
+  __int64 v41; // rcx
+  int v42; // eax
+  void (__fastcall *v43)(_QWORD); // rax
+  __int64 v44; // rcx
+  __int64 v45; // r8
+  _QWORD *v46; // [rsp+58h] [rbp-110h]
+  _DWORD v47[40]; // [rsp+70h] [rbp-F8h] BYREF
+  struct _DXGKARG_SETVIDPNSOURCEADDRESSWITHMULTIPLANEOVERLAY3 v48; // [rsp+110h] [rbp-58h] BYREF
 
-  v48 = (_QWORD *)*((_QWORD *)this + 11);
-  v4 = v48[13];
-  v5 = v48[12];
+  v46 = (_QWORD *)*((_QWORD *)this + 11);
+  v4 = v46[13];
+  v5 = v46[12];
   v6 = *(_QWORD *)(v4 + 32);
   if ( (*(_BYTE *)(v6 + 3036) & 1) != 0
     || VidSchIsTDRPending(*(_QWORD *)(v4 + 32))
@@ -91,7 +89,7 @@ __int64 __fastcall VidSchiSubmitRenderVirtualCommand(_VIDSCH_QUEUE_PACKET *this,
     v10 = ++*(_QWORD *)(v9 + 48);
     *((_QWORD *)this + 15) = v10;
     _VIDSCH_QUEUE_PACKET::UpdateHistoryBuffer(this);
-    for ( i = *(_QWORD *)(v5 + 24); ; VidSchWaitForCompletionEvent(i, (__int64)v49, 20LL) )
+    for ( i = *(_QWORD *)(v5 + 24); ; VidSchWaitForCompletionEvent(i, (__int64)v47, 20LL) )
     {
       *(_QWORD *)(i + 1456) = SharedUserData.TickCountQuad;
       KeResetEvent((PRKEVENT)(i + 1416));
@@ -101,15 +99,15 @@ __int64 __fastcall VidSchiSubmitRenderVirtualCommand(_VIDSCH_QUEUE_PACKET *this,
       {
         break;
       }
-      memset(v49, 0, sizeof(v49));
-      v44 = *(unsigned __int16 *)(v5 + 4);
-      v49[8] |= 0x41u;
-      v49[12] = v44;
-      v49[5] = 1;
+      memset(v47, 0, sizeof(v47));
+      v42 = *(unsigned __int16 *)(v5 + 4);
+      v47[8] |= 0x41u;
+      v47[12] = v42;
+      v47[5] = 1;
     }
     memset(v12 - 2, 0, 0xE0uLL);
     v13[5] = this;
-    v13[4] = v48;
+    v13[4] = v46;
     *((_DWORD *)v13 - 4) = 912353622;
     v13[6] = *((_QWORD *)this + 35);
     v14 = v13[5];
@@ -132,9 +130,9 @@ __int64 __fastcall VidSchiSubmitRenderVirtualCommand(_VIDSCH_QUEUE_PACKET *this,
     *((_DWORD *)v13 + 20) = *((_DWORD *)this + 28);
     if ( v21 )
     {
-      v40 = v20 | 2;
-      *((_DWORD *)v13 + 19) = v40;
-      *((_DWORD *)v13 + 19) = v40 ^ ((unsigned __int8)v40 ^ (unsigned __int8)BYTE1(*((_DWORD *)this + 18))) & 1;
+      v38 = v20 | 2;
+      *((_DWORD *)v13 + 19) = v38;
+      *((_DWORD *)v13 + 19) = v38 ^ ((unsigned __int8)v38 ^ (unsigned __int8)BYTE1(*((_DWORD *)this + 18))) & 1;
       v13[12] = *(_QWORD *)(v21 + 160);
     }
     v13[20] = *(_QWORD *)(v14 + 312);
@@ -147,10 +145,10 @@ __int64 __fastcall VidSchiSubmitRenderVirtualCommand(_VIDSCH_QUEUE_PACKET *this,
       }
       else
       {
-        v41 = *(_QWORD *)(v14 + 280);
-        if ( v41 )
+        v39 = *(_QWORD *)(v14 + 280);
+        if ( v39 )
         {
-          v23 = *(_QWORD *)(v41 + 128);
+          v23 = *(_QWORD *)(v39 + 128);
         }
         else
         {
@@ -171,15 +169,15 @@ __int64 __fastcall VidSchiSubmitRenderVirtualCommand(_VIDSCH_QUEUE_PACKET *this,
     v24 = *((_DWORD *)this + 18);
     if ( (v24 & 1) != 0 )
     {
-      v43 = *((unsigned int *)this + 97);
-      if ( (_DWORD)v43 != -1 && (v24 & 0x40000) == 0 )
+      v41 = *((unsigned int *)this + 97);
+      if ( (_DWORD)v41 != -1 && (v24 & 0x40000) == 0 )
       {
-        if ( *(_DWORD *)(*(_QWORD *)(v6 + 8 * v43 + 3200) + 44328LL) != -1 )
+        if ( *(_DWORD *)(*(_QWORD *)(v6 + 8 * v41 + 3200) + 44328LL) != -1 )
         {
-          v45 = *(void (__fastcall **)(_QWORD))(v6 + 3056);
-          if ( v45 )
+          v43 = *(void (__fastcall **)(_QWORD))(v6 + 3056);
+          if ( v43 )
           {
-            v45(*(_QWORD *)(v6 + 3120));
+            v43(*(_QWORD *)(v6 + 3120));
           }
         }
         *((_DWORD *)v13 + 19) |= 0x800u;
@@ -195,68 +193,58 @@ __int64 __fastcall VidSchiSubmitRenderVirtualCommand(_VIDSCH_QUEUE_PACKET *this,
       v30 = *(struct VIDMM_PROCESS **)(v29 + 8);
       if ( v30 )
       {
-        v31 = *(unsigned __int16 *)(v5 + 6);
-        v32 = *(_QWORD *)(*((_QWORD *)v30 + 2) + 8LL * *(unsigned int *)(*(_QWORD *)(v6 + 16) + 240LL));
-        if ( v32 )
+        v31 = *(_QWORD *)(*((_QWORD *)v30 + 2) + 8LL * *(unsigned int *)(*(_QWORD *)(v6 + 16) + 240LL));
+        if ( v31 )
         {
-          v33 = *(_QWORD *)(v32 + 504);
-          if ( v33 )
+          v32 = *(_QWORD *)(v31 + 504);
+          if ( v32 )
           {
-            v34 = *(unsigned __int16 *)(v5 + 6);
-            v35 = *(_QWORD *)(v33 + 120) + 32LL * (unsigned int)v31;
-            if ( v35 && *(_QWORD *)v35 && (v36 = *(_QWORD *)(*(_QWORD *)v35 + 16LL)) != 0 && *(_QWORD *)(v36 + 120) )
+            v33 = *(_QWORD *)(v32 + 120) + 32LL * *(unsigned __int16 *)(v5 + 6);
+            if ( v33 && *(_QWORD *)v33 && (v34 = *(_QWORD *)(*(_QWORD *)v33 + 16LL)) != 0 && *(_QWORD *)(v34 + 120) )
             {
-              v25 = *(_QWORD *)(v35 + 8);
-              v28 = *(_DWORD *)(v35 + 16);
-              ppPlanes = *(DXGK_MULTIPLANE_OVERLAY_PLANE3 ***)(v36 + 128);
-              v26 = *(_DWORD *)(v35 + 24);
+              v25 = *(_QWORD *)(v33 + 8);
+              v28 = *(_DWORD *)(v33 + 16);
+              ppPlanes = *(DXGK_MULTIPLANE_OVERLAY_PLANE3 ***)(v34 + 128);
+              v26 = *(_DWORD *)(v33 + 24);
             }
             else
             {
-              WdLogSingleEntry2(1LL, *(_QWORD *)(v32 + 504), v31);
-              DxgkLogInternalTriageEvent(
-                v46,
-                0x40000LL,
-                v47,
-                (__int64)L"The root page directory is not set. CVirtualAddressAllocator:0x%p, #GPU:%0xI64x",
-                v33,
-                v34,
-                0LL,
-                0LL);
+              WdLogSingleEntry2(1LL, *(_QWORD *)(v31 + 504), *(unsigned __int16 *)(v5 + 6));
+              DxgkLogInternalTriageEvent(v44, 0x40000LL, v45);
               v28 = 0;
               v26 = 0;
             }
           }
         }
-        v37 = v13[4];
-        if ( *(_QWORD *)(v37 + 816) != v25 && v28 )
+        v35 = v13[4];
+        if ( *(_QWORD *)(v35 + 816) != v25 && v28 )
         {
-          *(_QWORD *)(v37 + 816) = v25;
-          v42 = v13[4];
-          v50.PlaneCount = 0;
-          *(_QWORD *)&v50.VidPnSourceId = *(_QWORD *)(v42 + 64);
-          v50.OutputFlags.Value = v26;
-          v50.ppPlanes = ppPlanes;
-          v50.pPostComposition = (DXGK_MULTIPLANE_OVERLAY_POST_COMPOSITION *)v28;
-          if ( (*(_DWORD *)(v42 + 112) & 0x1000) == 0 )
+          *(_QWORD *)(v35 + 816) = v25;
+          v40 = v13[4];
+          v48.PlaneCount = 0;
+          *(_QWORD *)&v48.VidPnSourceId = *(_QWORD *)(v40 + 64);
+          v48.OutputFlags.Value = v26;
+          v48.ppPlanes = ppPlanes;
+          v48.pPostComposition = (DXGK_MULTIPLANE_OVERLAY_POST_COMPOSITION *)v28;
+          if ( (*(_DWORD *)(v40 + 112) & 0x1000) == 0 )
           {
-            ADAPTER_RENDER::DdiSetRootPageTable(*(ADAPTER_RENDER **)(v6 + 8), &v50);
-            ppPlanes = v50.ppPlanes;
+            ADAPTER_RENDER::DdiSetRootPageTable(*(ADAPTER_RENDER **)(v6 + 8), &v48);
+            ppPlanes = v48.ppPlanes;
           }
-          v48[103] = ppPlanes;
+          v46[103] = ppPlanes;
           VIDMM_GLOBAL::RecordVaPagingHistorySetPageDirectory(
             *(VIDMM_GLOBAL **)(*(_QWORD *)(v6 + 8) + 768LL),
             v30,
-            (struct _DXGKARG_SETROOTPAGETABLE *)&v50,
-            v48);
+            (struct _DXGKARG_SETROOTPAGETABLE *)&v48,
+            v46);
         }
       }
     }
-    v38 = *(_KEVENT **)(v13[4] + 96LL);
+    v36 = *(_KEVENT **)(v13[4] + 96LL);
     v13[8] = SharedUserData.TickCountQuad;
     *((_DWORD *)v13 + 14) = 8;
-    v38[11].Header.WaitListHead.Blink = (_LIST_ENTRY *)SharedUserData.TickCountQuad;
-    KeResetEvent(v38 + 10);
+    v36[11].Header.WaitListHead.Blink = (_LIST_ENTRY *)SharedUserData.TickCountQuad;
+    KeResetEvent(v36 + 10);
     VidSchiSendToExecutionQueue((__int64)(v13 - 2), 1);
     return 0LL;
   }

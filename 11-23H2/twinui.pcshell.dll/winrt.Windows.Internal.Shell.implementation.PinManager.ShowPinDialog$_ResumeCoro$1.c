@@ -36,17 +36,16 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Sho
   RTL_SRWLOCK *v3; // rsi
   _QWORD *v4; // rdx
   _QWORD *v5; // rax
-  __int64 v6; // r8
-  _QWORD *v7; // rax
-  __int64 v8; // r10
-  winrt::Windows::Foundation::IUnknown *v9; // rax
-  __int64 v10; // rsi
-  _QWORD *v11; // rax
-  __int64 v12; // rcx
-  std::_Ref_count_base *v13; // rax
-  RTL_SRWLOCK *v14; // r8
-  __int64 *v15; // rax
-  __int64 v16; // rdx
+  _QWORD *v6; // rax
+  __int64 v7; // r10
+  winrt::Windows::Foundation::IUnknown *v8; // rax
+  __int64 v9; // rsi
+  _QWORD *v10; // rax
+  __int64 v11; // rcx
+  std::_Ref_count_base *v12; // rax
+  RTL_SRWLOCK *v13; // r8
+  __int64 *v14; // rax
+  __int64 v15; // rdx
 
   v2 = (_WORD *)(a1 + 8);
   switch ( *(_WORD *)(a1 + 8) )
@@ -65,31 +64,30 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Sho
       v5 = std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
              (_QWORD *)(a1 + 32),
              (_QWORD *)(a1 + 329));
-      LOBYTE(v6) = (_BYTE)v6 == 0;
-      anonymous_namespace_::GetPinRequestPromptContent((_BYTE *)(a1 + 48), (_QWORD **)v5, v6);
+      anonymous_namespace_::GetPinRequestPromptContent((_BYTE *)(a1 + 48), (_QWORD **)v5);
       winrt::implements<winrt::Windows::Internal::Shell::implementation::PinManager,winrt::Windows::Internal::Shell::PinManager,IPinManagerInterop3,winrt::immersive_shell_component>::get_weak(
         (__int64)v3,
         (_QWORD *)(a1 + 160));
-      v7 = std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
+      v6 = std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
              (_QWORD *)(a1 + 168),
              (_QWORD *)(a1 + 329));
-      v9 = anonymous_namespace_::PinConsentPromptManager::RequestPinConsent(
-             v8,
-             (winrt::Windows::Foundation::IUnknown *)(a1 + 184),
+      v8 = anonymous_namespace_::PinConsentPromptManager::RequestPinConsent(
              v7,
+             (winrt::Windows::Foundation::IUnknown *)(a1 + 184),
+             v6,
              a1 + 48);
-      v10 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::implementation::PinManager *,std::shared_ptr<PinOperationContext>,bool>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::await_transform<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::IReference<bool>>>(
-              a1 - 112,
-              a1 + 192,
-              (__int64)v9);
-      *(_QWORD *)(a1 + 288) = v10;
-      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v10) )
+      v9 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::implementation::PinManager *,std::shared_ptr<PinOperationContext>,bool>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::await_transform<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::IReference<bool>>>(
+             a1 - 112,
+             a1 + 192,
+             (__int64)v8);
+      *(_QWORD *)(a1 + 288) = v9;
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         goto LABEL_5;
       }
       *v2 = 4;
       winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::IReference<bool>>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::implementation::PinManager *,std::shared_ptr<PinOperationContext>,bool>::promise_type>(
-        v10,
+        v9,
         (void (__fastcall **)(_QWORD))a1);
       return;
     case 4:
@@ -109,10 +107,10 @@ LABEL_5:
       if ( *(_QWORD *)(a1 + 224)
         && winrt::impl::consume_Windows_Foundation_IReference<winrt::Windows::Foundation::IReference<bool>,bool>::Value((__int64 *)(a1 + 224)) )
       {
-        v11 = std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
+        v10 = std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
                 (_QWORD *)(a1 + 240),
                 (_QWORD *)(*(_QWORD *)(a1 + 304) + 320LL));
-        PinHistory::HandlePinAccepted(v12, (__int64)v11);
+        PinHistory::HandlePinAccepted(v11, (__int64)v10);
         *(_BYTE *)(a1 - 16) = 1;
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)(a1 + 232));
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 224));
@@ -121,10 +119,10 @@ LABEL_5:
       }
       else
       {
-        v13 = (std::_Ref_count_base *)std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
+        v12 = (std::_Ref_count_base *)std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
                                         (_QWORD *)(a1 + 256),
                                         (_QWORD *)(*(_QWORD *)(a1 + 304) + 320LL));
-        PinHistory::HandlePinRejected(v14 + 16, v13);
+        PinHistory::HandlePinRejected(v13 + 16, v12);
 LABEL_10:
         if ( *(_QWORD *)(a1 + 232) )
         {
@@ -135,14 +133,14 @@ LABEL_10:
         winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 160));
         PinConsentPromptContent::~PinConsentPromptContent((PinConsentPromptContent *)(a1 + 48));
       }
-      v15 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
+      v14 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
               a1 - 112,
               (_QWORD *)(a1 + 280));
-      *(_QWORD *)(a1 + 272) = v15;
+      *(_QWORD *)(a1 + 272) = v14;
       *v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::implementation::PinManager *,std::shared_ptr<PinOperationContext>,bool>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
-              v15,
-              v16) )
+              v14,
+              v15) )
       {
 LABEL_14:
         winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::WindowsTracker *,winrt::Windows::UI::WindowId>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::~promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::WindowsTracker *,winrt::Windows::UI::WindowId>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(a1 - 112);

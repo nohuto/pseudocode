@@ -13,22 +13,17 @@ void __fastcall FreezeThawProcessTimers(__int64 a1, int a2)
   _QWORD *v3; // rcx
   char v5; // r9
   int v6; // eax
-  int v7; // edx
+  __int64 v7; // rdx
   unsigned int v8; // eax
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  char v16; // bl
-  int v17; // edx
-  int v18; // ecx
-  __int64 v19; // r8
-  int v20; // edx
-  int v21; // ecx
-  __int64 v22; // r8
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  char v13; // bl
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rdx
+  __int64 v17; // rcx
 
   v2 = (_QWORD *)(a1 + 1088);
   v3 = *(_QWORD **)(a1 + 1088);
@@ -75,17 +70,17 @@ LABEL_13:
     v3 = (_QWORD *)*v3;
   }
   while ( v3 != v2 );
-  if ( v5 && !*(_BYTE *)(W32GetUserSessionState((_DWORD)v3, v7, v2) + 19856) )
+  if ( v5 && !*(_BYTE *)(W32GetUserSessionState(v3, v7) + 19856) )
   {
-    if ( *(_BYTE *)(W32GetUserSessionState(v10, v9, v11) + 63848) )
+    if ( *(_BYTE *)(W32GetUserSessionState(v10, v9) + 63848) )
     {
-      *(_BYTE *)(W32GetUserSessionState(v13, v12, v14) + 19857) = 1;
+      *(_BYTE *)(W32GetUserSessionState(v12, v11) + 19857) = 1;
     }
     else
     {
-      v16 = CRitTimerScanWakeSystem::SignalRitTimerScanWakeEvent(v13, v12, v14, v15);
-      *(_BYTE *)(W32GetUserSessionState(v18, v17, v19) + 19856) = v16;
-      if ( *(_BYTE *)(W32GetUserSessionState(v21, v20, v22) + 19856) != 1 )
+      v13 = CRitTimerScanWakeSystem::SignalRitTimerScanWakeEvent(v12, v11);
+      *(_BYTE *)(W32GetUserSessionState(v15, v14) + 19856) = v13;
+      if ( *(_BYTE *)(W32GetUserSessionState(v17, v16) + 19856) != 1 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1988);
       }

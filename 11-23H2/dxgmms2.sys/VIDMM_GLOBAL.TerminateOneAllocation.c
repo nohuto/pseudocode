@@ -68,7 +68,7 @@ void __fastcall VIDMM_GLOBAL::TerminateOneAllocation(
     if ( *(int *)(v8 + 328) <= 0 )
     {
       WdLogSingleEntry1(1LL, 491LL);
-      DxgkLogInternalTriageEvent(v25, 262146LL, v26, (__int64)L"m_OwnerAcquireCount > 0", 491LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v25, 262146LL, v26);
     }
     ++*(_DWORD *)(v8 + 328);
   }
@@ -90,12 +90,12 @@ void __fastcall VIDMM_GLOBAL::TerminateOneAllocation(
     if ( *(_QWORD *)(v8 + 320) )
     {
       WdLogSingleEntry1(1LL, 515LL);
-      DxgkLogInternalTriageEvent(v27, 262146LL, v28, (__int64)L"NULL == m_OwningThread", 515LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v27, 262146LL, v28);
     }
     if ( *(_DWORD *)(v8 + 328) )
     {
       WdLogSingleEntry1(1LL, 516LL);
-      DxgkLogInternalTriageEvent(v29, 262146LL, v30, (__int64)L"0 == m_OwnerAcquireCount", 516LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v29, 262146LL, v30);
     }
     *(_QWORD *)(v8 + 320) = KeGetCurrentThread();
     *(_DWORD *)(v8 + 328) = 1;
@@ -108,7 +108,7 @@ void __fastcall VIDMM_GLOBAL::TerminateOneAllocation(
   if ( *(int *)(v8 + 328) <= 0 )
   {
     WdLogSingleEntry1(1LL, 535LL);
-    DxgkLogInternalTriageEvent(v31, 262146LL, v32, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v31, 262146LL, v32);
   }
   if ( (*(_DWORD *)(v8 + 328))-- == 1 )
   {
@@ -124,15 +124,7 @@ void __fastcall VIDMM_GLOBAL::TerminateOneAllocation(
   if ( v14 && *(struct _KTHREAD **)(v14 + 8) == KeGetCurrentThread() )
   {
     WdLogSingleEntry1(1LL, 1453LL);
-    DxgkLogInternalTriageEvent(
-      v33,
-      262146LL,
-      v34,
-      (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-      1453LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v33, 262146LL, v34);
   }
   KeEnterCriticalRegion();
   if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v14, 0) )

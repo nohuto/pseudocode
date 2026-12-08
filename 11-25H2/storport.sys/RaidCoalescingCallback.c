@@ -12,73 +12,71 @@
 
 char __fastcall RaidCoalescingCallback(int a1, __int64 a2, __int64 a3)
 {
-  unsigned int SystemPowerResumeLatency; // eax
+  char result; // al
   __int64 v6; // rcx
-  unsigned int SystemPowerHint; // eax
-  __int64 v8; // rdx
-  unsigned int v9; // eax
+  int SystemPowerHint; // eax
+  int v8; // eax
+  char SystemPowerResumeLatency; // al
   __int64 v10; // rdx
-  __int64 v11; // r8
-  char v12; // al
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  char v16; // r9
-  unsigned int v17; // eax
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  char v23; // r9
-  unsigned __int64 v24; // rcx
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  char v13; // r9
+  int v14; // eax
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  char v18; // r9
+  unsigned __int64 v19; // rcx
 
-  LOBYTE(SystemPowerResumeLatency) = RaidIsAdapterControlSupported(a3 + 376, 12);
-  if ( (_BYTE)SystemPowerResumeLatency )
+  result = RaidIsAdapterControlSupported(a3 + 376, 12);
+  if ( result )
   {
-    LOBYTE(SystemPowerResumeLatency) = RaidAdapterSystemPowerHintsEnabled((_QWORD *)a3);
-    if ( (_BYTE)SystemPowerResumeLatency )
+    result = RaidAdapterSystemPowerHintsEnabled((_QWORD *)a3);
+    if ( result )
     {
       SystemPowerHint = RaidAdapterGetSystemPowerHint(v6);
-      SystemPowerResumeLatency = RaidAdapterGetSystemPowerResumeLatency(SystemPowerHint, SystemPowerHint);
+      result = RaidAdapterGetSystemPowerResumeLatency(SystemPowerHint);
       if ( a1 == 1 )
       {
         *(_BYTE *)(a3 + 108) |= 2u;
-        v9 = RaidAdapterGetSystemPowerHint(a3, v8, SystemPowerResumeLatency);
-        v12 = RaidAdapterGetSystemPowerResumeLatency(v9, v10, v11, v9);
-        if ( StorEtwLoggingEnabled && (byte_140176512 & 0x10) != 0 )
+        v8 = RaidAdapterGetSystemPowerHint(a3);
+        SystemPowerResumeLatency = RaidAdapterGetSystemPowerResumeLatency(v8);
+        if ( StorEtwLoggingEnabled )
         {
-          McTemplateK0qqqqq_EtwWriteTransfer(v14, v13, v15, *(_DWORD *)(a3 + 56), v13, v15, v16, v12);
+          if ( (byte_140176512 & 0x10) != 0 )
+          {
+            McTemplateK0qqqqq_EtwWriteTransfer(
+              v11,
+              v10,
+              v12,
+              *(_DWORD *)(a3 + 56),
+              v10,
+              v12,
+              v13,
+              SystemPowerResumeLatency);
+          }
         }
-        LOBYTE(SystemPowerResumeLatency) = SharedUserData.InterruptTime.LowPart;
+        result = SharedUserData.InterruptTime.LowPart;
         *(_QWORD *)(a3 + 5224) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
       }
       else if ( a1 == 2 )
       {
         *(_BYTE *)(a3 + 108) &= ~2u;
-        v17 = RaidAdapterGetSystemPowerHint(a3, v8, SystemPowerResumeLatency);
-        LOBYTE(SystemPowerResumeLatency) = RaidAdapterGetSystemPowerResumeLatency(v17, v18, v19, v17);
+        v14 = RaidAdapterGetSystemPowerHint(a3);
+        result = RaidAdapterGetSystemPowerResumeLatency(v14);
         if ( StorEtwLoggingEnabled && (byte_140176512 & 0x10) != 0 )
         {
-          LOBYTE(SystemPowerResumeLatency) = McTemplateK0qqqqq_EtwWriteTransfer(
-                                               v21,
-                                               v20,
-                                               v22,
-                                               *(_DWORD *)(a3 + 56),
-                                               v20,
-                                               v22,
-                                               v23,
-                                               SystemPowerResumeLatency);
+          result = McTemplateK0qqqqq_EtwWriteTransfer(v16, v15, v17, *(_DWORD *)(a3 + 56), v15, v17, v18, result);
         }
         if ( *(_QWORD *)(a3 + 5224) )
         {
-          v24 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart - *(_QWORD *)(a3 + 5224);
-          LOBYTE(SystemPowerResumeLatency) = 75 * v24;
-          *(_QWORD *)(a3 + 5232) += v24 / 0x2710;
+          v19 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart - *(_QWORD *)(a3 + 5224);
+          result = 75 * v19;
+          *(_QWORD *)(a3 + 5232) += v19 / 0x2710;
           *(_QWORD *)(a3 + 5224) = 0LL;
         }
       }
     }
   }
-  return SystemPowerResumeLatency;
+  return result;
 }

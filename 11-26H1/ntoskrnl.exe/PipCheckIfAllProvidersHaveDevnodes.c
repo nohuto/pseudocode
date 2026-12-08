@@ -28,7 +28,7 @@ char __fastcall PipCheckIfAllProvidersHaveDevnodes(__int64 a1)
   }
   for ( i = *v3; (__int64 *)i != v3; i = *v5 )
   {
-    PiEnumerateProviderListEntry(i, (__int64)&v7, 0LL);
+    PiEnumerateProviderListEntry(i, (__int64)&v7);
     if ( !PipIsDeviceReadyForPowerRelations(v7) )
     {
       return 0;

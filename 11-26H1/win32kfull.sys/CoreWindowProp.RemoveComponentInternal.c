@@ -10,37 +10,30 @@
  *     ?UnlinkAndDestroyComponent@CoreWindowProp@@IEAAXPEAUComponent@1@0@Z
  */
 
-__int64 __fastcall CoreWindowProp::RemoveComponentInternal(
-        struct tagWND *a1,
-        struct tagWND *a2,
-        __int64 a3,
-        __int64 a4)
+__int64 __fastcall CoreWindowProp::RemoveComponentInternal(struct tagWND *a1, struct tagWND *a2)
 {
-  unsigned int v6; // edi
-  __int64 v7; // r9
+  unsigned int v4; // edi
   struct CoreWindowProp::Component *Component; // rax
-  __int64 v9; // r9
-  CoreWindowProp *v10; // rbx
-  __int64 v11; // r9
-  struct CoreWindowProp::Component *v13; // [rsp+40h] [rbp+18h] BYREF
-  CoreWindowProp *v14; // [rsp+48h] [rbp+20h] BYREF
+  CoreWindowProp *v6; // rbx
+  struct CoreWindowProp::Component *v8; // [rsp+40h] [rbp+18h] BYREF
+  CoreWindowProp *v9; // [rsp+48h] [rbp+20h] BYREF
 
-  v14 = 0LL;
-  v6 = -1073741275;
-  if ( (unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, (__int64 *)&v14, a3, a4) )
+  v9 = 0LL;
+  v4 = -1073741275;
+  if ( (unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, (__int64 *)&v9) )
   {
-    v13 = 0LL;
-    Component = CoreWindowProp::FindComponent(a1, a2, &v13, v7);
+    v8 = 0LL;
+    Component = CoreWindowProp::FindComponent(a1, a2, &v8);
     if ( Component )
     {
-      v10 = v14;
-      CoreWindowProp::UnlinkAndDestroyComponent(v14, Component, v13, v9);
-      v6 = 0;
-      if ( !*((_DWORD *)v10 + 12) )
+      v6 = v9;
+      CoreWindowProp::UnlinkAndDestroyComponent(v9, Component, v8);
+      v4 = 0;
+      if ( !*((_DWORD *)v6 + 12) )
       {
-        CoreWindowProp::ChangeRole(a1, 2, 0LL, v11);
+        CoreWindowProp::ChangeRole(a1, 2, 0);
       }
     }
   }
-  return v6;
+  return v4;
 }

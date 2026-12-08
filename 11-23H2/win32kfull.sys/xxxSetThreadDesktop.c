@@ -34,13 +34,7 @@ __int64 __fastcall xxxSetThreadDesktop(void *a1, __int64 a2)
 
   v4 = *(_QWORD **)(gptiCurrent + 432LL);
   if ( !a2
-    || (v12[1] = *v4,
-        v12[0] = 1LL,
-        v12[2] = a2,
-        v13 = 0,
-        v14 = 1,
-        result = MapDesktop((__int64)v12, a2),
-        (int)result >= 0) )
+    || (v12[1] = *v4, v12[0] = 1LL, v12[2] = a2, v13 = 0, v14 = 1, result = MapDesktop((__int64)v12), (int)result >= 0) )
   {
     if ( PsGetCurrentProcess(a1, a2) != gpepCSRSS )
     {

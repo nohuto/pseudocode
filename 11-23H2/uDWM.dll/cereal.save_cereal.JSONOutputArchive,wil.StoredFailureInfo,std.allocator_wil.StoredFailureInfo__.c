@@ -16,9 +16,6 @@ void __fastcall cereal::save<cereal::JSONOutputArchive,wil::StoredFailureInfo,st
   int *v4; // rbp
   int *i; // rdi
   __int64 v6; // rbx
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
 
   v3 = *(_QWORD **)(*(_QWORD *)(a1 + 32) + 32LL);
   *(_DWORD *)(*(_QWORD *)(v3[58] + 8 * (((unsigned __int64)(v3[61] - 1LL + v3[60]) >> 2) & (v3[59] - 1LL)))
@@ -29,6 +26,6 @@ void __fastcall cereal::save<cereal::JSONOutputArchive,wil::StoredFailureInfo,st
     v6 = *(_QWORD *)(a1 + 32);
     cereal::JSONOutputArchive::startNode(*(cereal::JSONOutputArchive **)(v6 + 32));
     wil::save<cereal::JSONOutputArchive>(*(_QWORD *)(*(_QWORD *)(v6 + 32) + 32LL), i);
-    cereal::JSONOutputArchive::finishNode(*(cereal::JSONOutputArchive **)(v6 + 32), v7, v8, v9);
+    cereal::JSONOutputArchive::finishNode(*(cereal::JSONOutputArchive **)(v6 + 32));
   }
 }

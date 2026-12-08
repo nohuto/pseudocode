@@ -24,34 +24,37 @@
 
 struct tagDpiKMMetricsCacheNode *__fastcall GetDpiMetricsForDpi(unsigned __int16 a1)
 {
-  int v2; // ebx
+  unsigned int v2; // ebx
+  __int64 v3; // rdx
   struct tagDpiKMMetricsCacheNode *result; // rax
   int DpiCacheIndex; // eax
-  int v5; // esi
-  __int64 v6; // rbx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  int v8; // esi
+  __int64 v9; // rbx
 
   v2 = a1;
   if ( (unsigned int)Feature_DpiMetricsInUserMode__private_IsEnabledDeviceUsageNoInline() )
   {
-    DpiCacheIndex = GetDpiCacheIndex(v2);
-    v5 = DpiCacheIndex;
+    DpiCacheIndex = GetDpiCacheIndex(v2, v3);
+    v8 = DpiCacheIndex;
     if ( DpiCacheIndex == -1 )
     {
-      return (struct tagDpiKMMetricsCacheNode *)EnsureArbitraryDpiMetricsForDpi(a1);
+      return (struct tagDpiKMMetricsCacheNode *)EnsureArbitraryDpiMetricsForDpi(a1, v6);
     }
     else
     {
-      v6 = 80LL * DpiCacheIndex + *(_QWORD *)(W32GetUserSessionState() + 21040);
-      if ( v5 >= 2 && !*(_DWORD *)(v6 + 7656) )
+      v9 = 80LL * DpiCacheIndex + *(_QWORD *)(W32GetUserSessionState(v7, v6) + 21040);
+      if ( v8 >= 2 && !*(_DWORD *)(v9 + 7656) )
       {
-        EnsureDpiMetricsForDpi(v6 + 7656, a1);
+        EnsureDpiMetricsForDpi(v9 + 7656, a1);
       }
-      return (struct tagDpiKMMetricsCacheNode *)(v6 + 7656);
+      return (struct tagDpiKMMetricsCacheNode *)(v9 + 7656);
     }
   }
   else
   {
-    result = GetDPIMETRICSForDpiUnsafe(v2);
+    result = GetDPIMETRICSForDpiUnsafe(v2, v3);
     if ( !result )
     {
       if ( (W32GetCurrentThreadDpiAwarenessContext() & 0xF) != 0 )

@@ -212,5 +212,5 @@ LABEL_22:
   {
     KeAbPostRelease(BugCheckParameter2);
   }
-  PsDereferencePartition(v1[32], 1884056909LL);
+  PsDereferencePartition(v1[32]);
 }

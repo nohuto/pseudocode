@@ -13,9 +13,9 @@ __int64 __fastcall MmQuerySessionWorkingSetInformation(__int64 a1, _DWORD *a2)
   unsigned int v4; // esi
   int v5; // edi
   unsigned __int64 *v6; // rbp
-  unsigned __int64 v7; // rdx
+  __int64 *v7; // r8
   unsigned __int64 *v8; // r9
-  __int64 *v9; // r8
+  unsigned __int64 v9; // rdx
   unsigned __int64 v10; // rax
   bool v11; // cf
   unsigned __int64 v12; // rcx
@@ -33,7 +33,7 @@ __int64 __fastcall MmQuerySessionWorkingSetInformation(__int64 a1, _DWORD *a2)
   v5 = 0;
   v6 = (unsigned __int64 *)(a1 + 40LL * (unsigned int)*a2);
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, &v20);
-  v9 = (__int64 *)qword_140C699C0;
+  v7 = (__int64 *)qword_140C699C0;
   if ( (__int64 *)qword_140C699C0 != &qword_140C699C0 )
   {
     v8 = (unsigned __int64 *)(a1 + 32);
@@ -45,32 +45,32 @@ __int64 __fastcall MmQuerySessionWorkingSetInformation(__int64 a1, _DWORD *a2)
       }
       else
       {
-        *((_DWORD *)v8 - 8) = *((_DWORD *)v9 - 28);
-        *v8 = v9[26];
-        v7 = v9[25];
+        *((_DWORD *)v8 - 8) = *((_DWORD *)v7 - 28);
+        *v8 = v7[26];
+        v9 = v7[25];
         *(v8 - 1) = 0LL;
         v10 = *v8;
-        v11 = *v8 < v7;
-        *(v8 - 3) = v7;
-        v12 = *(v9 - 10);
+        v11 = *v8 < v9;
+        *(v8 - 3) = v9;
+        v12 = *(v7 - 10);
         if ( v11 )
         {
-          v7 = v10;
+          v9 = v10;
         }
         *(v8 - 2) = v12;
-        if ( v7 >= v12 )
+        if ( v9 >= v12 )
         {
-          v7 = v12;
+          v9 = v12;
         }
-        *v8 = v7;
+        *v8 = v9;
         v8 += 5;
       }
-      v9 = (__int64 *)*v9;
+      v7 = (__int64 *)*v7;
       ++v5;
     }
-    while ( v9 != &qword_140C699C0 );
+    while ( v7 != &qword_140C699C0 );
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v20, v7, (__int64)v9, (__int64)v8);
+  KxReleaseQueuedSpinLock((signed __int64)&v20);
   OldIrql = v20.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

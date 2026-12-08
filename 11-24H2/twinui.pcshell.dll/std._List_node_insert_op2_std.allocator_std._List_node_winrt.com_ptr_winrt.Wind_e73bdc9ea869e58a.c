@@ -17,40 +17,36 @@ void __fastcall std::_List_node_insert_op2<std::allocator<std::_List_node<winrt:
 {
   _QWORD *v4; // rbx
   __int64 size_of; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  _QWORD *v9; // r9
+  _QWORD *v7; // r9
+  __int64 v8; // rcx
+  __int64 v9; // rax
   __int64 v10; // rcx
-  __int64 v11; // rax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // rcx
-  __int64 v15; // [rsp+20h] [rbp-18h] BYREF
-  _QWORD *v16; // [rsp+28h] [rbp-10h]
+  __int64 v11; // [rsp+20h] [rbp-18h] BYREF
+  _QWORD *v12; // [rsp+28h] [rbp-10h]
 
   if ( a2 != a3 )
   {
     v4 = a2;
-    v15 = *a1;
-    v16 = 0LL;
+    v11 = *a1;
+    v12 = 0LL;
     if ( a1[1] )
     {
       goto LABEL_7;
     }
     size_of = std::_Get_size_of_n<24>(1uLL);
-    v9 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-    v16 = v9;
-    v10 = v4[2];
-    v9[2] = v10;
-    if ( v10 )
+    v7 = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
+    v12 = v7;
+    v8 = v4[2];
+    v7[2] = v8;
+    if ( v8 )
     {
-      winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef(v10, v7, v8, v9, v15, v16);
+      winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef(v8);
     }
-    a1[3] = (__int64)v9;
+    a1[3] = (__int64)v7;
     while ( 1 )
     {
-      v16 = 0LL;
-      a1[2] = (__int64)v9;
+      v12 = 0LL;
+      a1[2] = (__int64)v7;
       ++a1[1];
       v4 = (_QWORD *)*v4;
 LABEL_7:
@@ -58,18 +54,18 @@ LABEL_7:
       {
         break;
       }
-      v16 = 0LL;
-      v11 = std::_Get_size_of_n<24>(1uLL);
-      v9 = std::_Allocate<16,std::_Default_allocate_traits,0>(v11);
-      v14 = v4[2];
-      v9[2] = v14;
-      if ( v14 )
+      v12 = 0LL;
+      v9 = std::_Get_size_of_n<24>(1uLL);
+      v7 = std::_Allocate<16,std::_Default_allocate_traits,0>(v9);
+      v10 = v4[2];
+      v7[2] = v10;
+      if ( v10 )
       {
-        winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef(v14, v12, v13, v9);
+        winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef(v10);
       }
-      *(_QWORD *)a1[2] = v9;
-      v9[1] = a1[2];
+      *(_QWORD *)a1[2] = v7;
+      v7[1] = a1[2];
     }
-    std::_Alloc_construct_ptr<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<UwpWindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<UwpWindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>((__int64)&v15);
+    std::_Alloc_construct_ptr<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<UwpWindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<UwpWindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>((__int64)&v11);
   }
 }

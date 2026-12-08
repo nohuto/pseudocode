@@ -14,7 +14,7 @@ signed __int64 __fastcall PspLockQuotaListShared(__int64 a1, volatile signed __i
   signed __int64 result; // rax
 
   --*(_WORD *)(a1 + 484);
-  v3 = KeAbPreAcquire((__int64)a2, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)a2, 0LL);
   result = _InterlockedCompareExchange64(a2, 17LL, 0LL);
   if ( result )
   {

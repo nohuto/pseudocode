@@ -237,7 +237,7 @@ LABEL_36:
           }
         }
         if ( !a2
-          || (ClipRectAndSimilarRect((__int64)a2, (float *)&v55, (__int64)&v44), (float)(v56 - *(float *)&v55) > 0.0)
+          || (ClipRectAndSimilarRect((__int64)a2, (float *)&v55), (float)(v56 - *(float *)&v55) > 0.0)
           && (float)(v57 - *((float *)&v55 + 1)) > 0.0 )
         {
           v58 = 0LL;

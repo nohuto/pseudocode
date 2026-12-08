@@ -36,17 +36,16 @@ __int64 __fastcall CImageData::Decode(CImageData *this, int a2, int a3, int a4)
   unsigned int v17; // eax
   Gdiplus::Image *v18; // rcx
   unsigned int PropertyItemSize; // eax
-  unsigned int v20; // esi
-  HLOCAL v21; // rax
+  HLOCAL v20; // rax
   __int64 Width; // rsi
   int Height; // eax
-  int (*v24)(void *); // r9
-  __int64 v25; // rdx
-  int v26; // eax
-  bool v27; // cc
+  int (*v23)(void *); // r9
+  __int64 v24; // rdx
+  int v25; // eax
+  bool v26; // cc
   struct Image *ThumbnailImage; // rsi
-  void (__fastcall ***v29)(_QWORD, __int64); // rcx
-  bool v30; // zf
+  void (__fastcall ***v28)(_QWORD, __int64); // rcx
+  bool v29; // zf
   VARIANTARG pvarg; // [rsp+38h] [rbp-60h] BYREF
 
   if ( !*((_DWORD *)this + 20) )
@@ -123,18 +122,13 @@ __int64 __fastcall CImageData::Decode(CImageData *this, int a2, int a3, int a4)
                 v18 = (Gdiplus::Image *)*((_QWORD *)this + 13);
                 *((_DWORD *)this + 32) = 1;
                 PropertyItemSize = Gdiplus::Image::GetPropertyItemSize(v18, 20736LL);
-                v20 = PropertyItemSize;
                 if ( PropertyItemSize )
                 {
-                  v21 = LocalAlloc(0x40u, PropertyItemSize);
-                  *((_QWORD *)this + 21) = v21;
-                  if ( v21 )
+                  v20 = LocalAlloc(0x40u, PropertyItemSize);
+                  *((_QWORD *)this + 21) = v20;
+                  if ( v20 )
                   {
-                    if ( (unsigned int)Gdiplus::Image::GetPropertyItem(
-                                         *((_QWORD *)this + 13),
-                                         20736LL,
-                                         v20,
-                                         (__int64)v21) )
+                    if ( (unsigned int)Gdiplus::Image::GetPropertyItem(*((_QWORD *)this + 13)) )
                     {
                       LocalFree(*((HLOCAL *)this + 21));
                       *((_QWORD *)this + 21) = 0LL;
@@ -153,9 +147,9 @@ __int64 __fastcall CImageData::Decode(CImageData *this, int a2, int a3, int a4)
               memset(&pvarg, 0, sizeof(pvarg));
               if ( (int)CImageData::_GetProperty((Gdiplus::Image **)this, 20737LL, &pvarg, 0x13u) >= 0 )
               {
-                v30 = pvarg.lVal == 0;
+                v29 = pvarg.lVal == 0;
                 *((_DWORD *)this + 34) = pvarg.lVal;
-                *((_DWORD *)this + 33) = v30;
+                *((_DWORD *)this + 33) = v29;
                 VariantClear(&pvarg);
               }
             }
@@ -177,12 +171,12 @@ __int64 __fastcall CImageData::Decode(CImageData *this, int a2, int a3, int a4)
           }
           Width = (int)Gdiplus::Image::GetWidth((Gdiplus::Image *)v9);
           Height = Gdiplus::Image::GetHeight(*((Gdiplus::Image **)this + 13));
-          v25 = *((int *)this + 23);
-          if ( (int)Width > (int)v25 || Height > *((_DWORD *)this + 24) )
+          v24 = *((int *)this + 23);
+          if ( (int)Width > (int)v24 || Height > *((_DWORD *)this + 24) )
           {
-            if ( Height * v25 <= Width * *((int *)this + 24) )
+            if ( Height * v24 <= Width * *((int *)this + 24) )
             {
-              Height = MulDiv(Height, v25, Width);
+              Height = MulDiv(Height, v24, Width);
               LODWORD(Width) = *((_DWORD *)this + 23);
               if ( Height < 1 )
               {
@@ -191,11 +185,11 @@ __int64 __fastcall CImageData::Decode(CImageData *this, int a2, int a3, int a4)
             }
             else
             {
-              v26 = MulDiv(Width, *((_DWORD *)this + 24), Height);
-              v27 = v26 < 1;
-              LODWORD(Width) = v26;
+              v25 = MulDiv(Width, *((_DWORD *)this + 24), Height);
+              v26 = v25 < 1;
+              LODWORD(Width) = v25;
               Height = *((_DWORD *)this + 24);
-              if ( v27 )
+              if ( v26 )
               {
                 LODWORD(Width) = 1;
               }
@@ -205,15 +199,15 @@ __int64 __fastcall CImageData::Decode(CImageData *this, int a2, int a3, int a4)
                              *((Gdiplus::Image **)this + 13),
                              (unsigned int)Width,
                              (unsigned int)Height,
-                             v24);
+                             v23);
           if ( ThumbnailImage )
           {
             if ( !(unsigned int)CImageData::QueryAbort(this) )
             {
-              v29 = (void (__fastcall ***)(_QWORD, __int64))*((_QWORD *)this + 13);
-              if ( v29 )
+              v28 = (void (__fastcall ***)(_QWORD, __int64))*((_QWORD *)this + 13);
+              if ( v28 )
               {
-                (**v29)(v29, 1LL);
+                (**v28)(v28, 1LL);
               }
               *((_QWORD *)this + 13) = ThumbnailImage;
               goto LABEL_23;

@@ -61,7 +61,7 @@ __int64 __fastcall deflate_huff(__int64 a1)
     {
       v11 = *(_DWORD *)(a1 + 212);
       v12 = v11 < 0 ? 0LL : *(_QWORD *)(a1 + 160) + (unsigned int)v11;
-      tr_flush_block(a1, v12, (unsigned int)(v9 - v11), 0);
+      tr_flush_block(a1, v12, v9 - v11, 0);
       v13 = *(_QWORD *)a1;
       *(_DWORD *)(a1 + 212) = *(_DWORD *)(a1 + 228);
       flush_pending(v13);
@@ -77,7 +77,7 @@ __int64 __fastcall deflate_huff(__int64 a1)
   {
     v1 = *(_QWORD *)(a1 + 160) + (unsigned int)v15;
   }
-  tr_flush_block(a1, v1, (unsigned int)(*(_DWORD *)(a1 + 228) - v15), 1);
+  tr_flush_block(a1, v1, *(_DWORD *)(a1 + 228) - v15, 1);
   v16 = *(_QWORD *)a1;
   *(_DWORD *)(a1 + 212) = *(_DWORD *)(a1 + 228);
   flush_pending(v16);

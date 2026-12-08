@@ -19,15 +19,12 @@ void MiReclaimUnusedUltraMdlMaps()
   unsigned __int64 v3; // rdi
   PSLIST_ENTRY v4; // rax
   PSLIST_ENTRY v5; // r15
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v13; // eax
-  bool v14; // zf
+  int v10; // eax
+  bool v11; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -64,7 +61,7 @@ void MiReclaimUnusedUltraMdlMaps()
     {
       KeAcquireInStackQueuedSpinLock(&qword_140C685B0, &LockHandle);
       dword_140C685F0 -= v0;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v6, v7, v8);
+      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -76,10 +73,10 @@ void MiReclaimUnusedUltraMdlMaps()
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v13 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-          v14 = (v13 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v13;
-          if ( v14 )
+          v10 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+          v11 = (v10 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v10;
+          if ( v11 )
           {
             KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }

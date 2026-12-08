@@ -20,11 +20,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<EventRegis
   unsigned int *v9; // r14
   unsigned int v10; // eax
   int v11; // esi
-  __int64 v12; // r9
-  __int64 v13; // r8
-  unsigned int v14; // edx
-  __int64 v16; // [rsp+20h] [rbp-48h]
-  unsigned __int8 v17; // [rsp+80h] [rbp+18h] BYREF
+  unsigned int v12; // r9d
+  int v13; // edx
+  __int64 v15; // [rsp+20h] [rbp-48h]
+  unsigned __int8 v16; // [rsp+80h] [rbp+18h] BYREF
 
   v4 = (RTL_SRWLOCK *)(a1 + 88);
   if ( *(_DWORD *)(a1 + 80) == 1 )
@@ -58,24 +57,21 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<EventRegis
     v11 = -2147024882;
     goto LABEL_11;
   }
-  XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v17, *(unsigned __int8 *)(a1 + 101), a1 + 104);
+  XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v16, *(unsigned __int8 *)(a1 + 101), a1 + 104);
   v11 = 0;
-  v12 = *(unsigned int *)(a1 + 52);
-  if ( *v9 + 1 <= (unsigned int)v12 )
+  v12 = *(_DWORD *)(a1 + 52);
+  if ( *v9 + 1 <= v12 )
   {
     goto LABEL_28;
   }
-  v13 = (unsigned int)v12 >> 1;
-  v14 = 1;
-  if ( (int)v12 + 1 <= (unsigned int)(v12 + v13) )
+  v13 = 1;
+  if ( v12 + 1 <= v12 + (v12 >> 1) )
   {
-    v14 = (unsigned int)v12 >> 1;
+    v13 = v12 >> 1;
   }
   v11 = Windows::Foundation::Collections::Internal::Vector<EventRegistrationToken,Windows::Media::Devices::Internal::EventRegistrationTokenEqual,XWinRT::PodLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<EventRegistrationToken>>::ResizeStorage(
           a1,
-          (unsigned int)v12 + v14,
-          v13,
-          v12);
+          v12 + v13);
   if ( v11 >= 0 )
   {
 LABEL_28:
@@ -106,13 +102,13 @@ LABEL_11:
   }
   if ( v11 >= 0 )
   {
-    LODWORD(v16) = a2;
+    LODWORD(v15) = a2;
     return (unsigned int)Windows::Foundation::Collections::Internal::VectorOptions<EventRegistrationToken,0,0,0>::RaiseEvent(
-                           v17,
+                           v16,
                            *(unsigned __int8 *)(a1 + 100),
                            a1,
                            1LL,
-                           v16);
+                           v15);
   }
   return (unsigned int)v11;
 }

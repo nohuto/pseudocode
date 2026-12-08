@@ -12,26 +12,25 @@ char __fastcall DesktopWallpaperTelemetry::SpotlightDisabledByPolicyCheck<bool &
 {
   const struct _tlgProvider_t *v2; // rax
   __int64 v3; // r8
-  __int64 v4; // r8
-  __int64 v5; // r9
-  char v7; // [rsp+48h] [rbp+10h] BYREF
-  __int64 v8; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v4; // r9
+  char v6; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v7; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = DesktopWallpaperProvider::Provider((__int64)a1);
   if ( *(_DWORD *)v2 > 5u )
   {
-    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL, v3, v2);
+    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL);
     if ( (_BYTE)v2 )
     {
-      v7 = *a1;
-      v8 = 0x2000000LL;
+      v6 = *a1;
+      v7 = 0x2000000LL;
       LOBYTE(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<8>>(
-                     v5,
-                     byte_1806DE3E3,
                      v4,
-                     v5,
-                     (__int64)&v7,
-                     (__int64)&v8);
+                     byte_1806DE3E3,
+                     v3,
+                     v4,
+                     (__int64)&v6,
+                     (__int64)&v7);
     }
   }
   return (char)v2;

@@ -35,40 +35,31 @@ void __fastcall CcQueueLazyWriteScanThread(_QWORD *StartContext)
   signed __int64 v13; // rtt
   __int64 v14; // r14
   _QWORD *v15; // rdx
-  __int64 v16; // rdx
-  _BYTE *v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // rdx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  unsigned __int64 v23; // rdi
-  unsigned __int8 v24; // al
-  struct _KPRCB *v25; // r10
-  _DWORD *v26; // r9
-  int v27; // eax
-  bool v28; // zf
-  __int64 v29; // rdx
-  __int64 v30; // r8
-  __int64 v31; // r9
+  _BYTE *v16; // rcx
+  unsigned __int64 v17; // rdi
+  unsigned __int8 v18; // al
+  struct _KPRCB *v19; // r10
+  _DWORD *v20; // r9
+  int v21; // eax
+  bool v22; // zf
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v36; // eax
-  PSLIST_ENTRY v37; // rcx
-  __int64 v38; // rdx
+  int v27; // eax
+  PSLIST_ENTRY v28; // rcx
+  __int64 v29; // rdx
   _KLOCK_QUEUE_HANDLE WaitBlockArray_8; // [rsp+48h] [rbp-C0h] BYREF
-  PSLIST_ENTRY v40; // [rsp+60h] [rbp-A8h] BYREF
-  PVOID v41; // [rsp+68h] [rbp-A0h]
+  PSLIST_ENTRY v31; // [rsp+60h] [rbp-A8h] BYREF
+  PVOID v32; // [rsp+68h] [rbp-A0h]
   PVOID Object[7]; // [rsp+70h] [rbp-98h] BYREF
   struct _KWAIT_BLOCK WaitBlockArray; // [rsp+A8h] [rbp-60h] BYREF
 
-  v40 = 0LL;
+  v31 = 0LL;
   v1 = StartContext + 123;
   Object[2] = StartContext + 123;
   Object[0] = StartContext + 110;
-  v41 = StartContext + 166;
+  v32 = StartContext + 166;
   Object[1] = StartContext + 113;
   Object[5] = StartContext + 166;
   Object[3] = StartContext + 116;
@@ -154,7 +145,7 @@ LABEL_16:
       KeAcquireInStackQueuedSpinLock(StartContext + 96, &WaitBlockArray_8);
       if ( CcIsLazyWriteScanQueuedInternal(v1, v10) )
       {
-        KxReleaseQueuedSpinLock((signed __int64)&WaitBlockArray_8, v16, v18, v19);
+        KxReleaseQueuedSpinLock((signed __int64)&WaitBlockArray_8);
 LABEL_40:
         OldIrql = WaitBlockArray_8.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
@@ -167,10 +158,10 @@ LABEL_40:
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v36 = ~(unsigned __int16)(-1LL << (WaitBlockArray_8.OldIrql + 1));
-            v28 = (v36 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v36;
-            if ( v28 )
+            v27 = ~(unsigned __int16)(-1LL << (WaitBlockArray_8.OldIrql + 1));
+            v22 = (v27 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v27;
+            if ( v22 )
             {
               KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
             }
@@ -180,44 +171,44 @@ LABEL_40:
       }
       else
       {
-        CcSetLazyWriteScanQueuedInternal(v17, v10, 1);
-        KxReleaseQueuedSpinLock((signed __int64)&WaitBlockArray_8, v20, v21, v22);
-        v23 = WaitBlockArray_8.OldIrql;
+        CcSetLazyWriteScanQueuedInternal(v16, v10, 1);
+        KxReleaseQueuedSpinLock((signed __int64)&WaitBlockArray_8);
+        v17 = WaitBlockArray_8.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
-          v24 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v24 <= 0xFu && WaitBlockArray_8.OldIrql <= 0xFu && v24 >= 2u )
+          v18 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v18 <= 0xFu && WaitBlockArray_8.OldIrql <= 0xFu && v18 >= 2u )
           {
-            v25 = KeGetCurrentPrcb();
-            v26 = v25->SchedulerAssist;
-            v27 = ~(unsigned __int16)(-1LL << (WaitBlockArray_8.OldIrql + 1));
-            v28 = (v27 & v26[5]) == 0;
-            v26[5] &= v27;
-            if ( v28 )
+            v19 = KeGetCurrentPrcb();
+            v20 = v19->SchedulerAssist;
+            v21 = ~(unsigned __int16)(-1LL << (WaitBlockArray_8.OldIrql + 1));
+            v22 = (v21 & v20[5]) == 0;
+            v20[5] &= v21;
+            if ( v22 )
             {
-              KiRemoveSystemWorkPriorityKick((__int64)v25);
+              KiRemoveSystemWorkPriorityKick((__int64)v19);
             }
           }
         }
-        __writecr8(v23);
-        if ( (int)CcAllocateWorkQueueEntry((__int64)StartContext, 0LL, v14, &v40) < 0 )
+        __writecr8(v17);
+        if ( (int)CcAllocateWorkQueueEntry((__int64)StartContext, 0LL, v14, &v31) < 0 )
         {
           ++CcDbgNumberOfFailedWorkQueueEntryAllocations;
           KeAcquireInStackQueuedSpinLock(StartContext + 96, &WaitBlockArray_8);
           *((_BYTE *)StartContext + 1049) = 0;
           CcSetLazyWriteScanQueuedInternal(v1, v10, 0);
-          KxReleaseQueuedSpinLock((signed __int64)&WaitBlockArray_8, v29, v30, v31);
+          KxReleaseQueuedSpinLock((signed __int64)&WaitBlockArray_8);
           goto LABEL_40;
         }
-        v37 = v40;
-        v38 = v14 + 72;
-        LODWORD(v40[8].Next) = 3;
-        LODWORD(v37[1].Next) = v10;
+        v28 = v31;
+        v29 = v14 + 72;
+        LODWORD(v31[8].Next) = 3;
+        LODWORD(v28[1].Next) = v10;
         if ( v10 != 8 )
         {
-          v38 = v14 + 104;
+          v29 = v14 + 104;
         }
-        CcPostWorkQueue((__int64 *)v37, v38);
+        CcPostWorkQueue((__int64 *)v28, v29);
       }
       v4 = 0;
       CcDereferencePartition((__int64)StartContext);
@@ -228,5 +219,5 @@ LABEL_40:
   {
     __fastfail(0xEu);
   }
-  KeWaitForSingleObject(v41, Executive, 0, 0, 0LL);
+  KeWaitForSingleObject(v32, Executive, 0, 0, 0LL);
 }

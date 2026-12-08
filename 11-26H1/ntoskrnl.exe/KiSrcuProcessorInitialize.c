@@ -12,15 +12,15 @@
 
 void __fastcall KiSrcuProcessorInitialize(__int64 a1, int a2)
 {
-  __int64 v4; // r8
+  KIRQL v4; // r8
   KIRQL v5; // al
   __int64 *v6; // rbx
   KIRQL v7; // di
 
-  LOBYTE(v4) = KeAcquireSpinLockRaiseToDpc(&qword_140F16158);
+  v4 = KeAcquireSpinLockRaiseToDpc(&qword_140F16158);
   if ( byte_140F16160 )
   {
-    KiSrcuProcessorAddToTopologyTree(a1, a2, v4);
+    KiSrcuProcessorAddToTopologyTree(a1, a2);
   }
   KeReleaseSpinLock(&qword_140F16158, v4);
   if ( a2 )

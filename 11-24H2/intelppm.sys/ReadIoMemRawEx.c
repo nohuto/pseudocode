@@ -52,7 +52,7 @@ unsigned __int64 __fastcall ReadIoMemRawEx(__int64 a1)
     }
     else
     {
-      return ReadIoMemRaw(a1, 0LL);
+      return ReadIoMemRaw(a1);
     }
   }
   else

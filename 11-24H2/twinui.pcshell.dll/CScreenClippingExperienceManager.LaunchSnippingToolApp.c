@@ -126,9 +126,7 @@ LABEL_25:
       *(_OWORD *)&pExecInfo.lpParameters = 0LL;
       pExecInfo.nShow = 1;
       pExecInfo.hInstApp = 0LL;
-      if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_58642880>::__private_IsEnabled(
-             (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_58642880>::GetImpl'::`2'::impl,
-             (__int64)L"open") )
+      if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_58642880>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_58642880>::GetImpl'::`2'::impl) )
       {
         v18 = 0LL;
         v17 = 0;

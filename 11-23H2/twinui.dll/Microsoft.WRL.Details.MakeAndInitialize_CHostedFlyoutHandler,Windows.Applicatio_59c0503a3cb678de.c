@@ -44,8 +44,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CHostedFlyoutHandl
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Windows::ApplicationModel::Actions::IActionHandler,IWeakReferenceSource,Windows::ApplicationModel::Actions::IHostedActionHandler>::CanCastTo(
                     v6,
-                    v8,
-                    (__int64)a1);
+                    v8);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(__int64))(*(_QWORD *)*a1 + 8LL))(*a1);

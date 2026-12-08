@@ -29,17 +29,17 @@ __int64 __fastcall MiDeleteSegmentPages(__int64 *a1)
   LONG *v12; // rcx
   unsigned __int64 v13; // rax
   __int64 CommittedPages; // rdi
-  unsigned __int64 v15; // r8
-  struct _KPRCB *v16; // r9
-  _DWORD *v18; // rcx
+  _DWORD *v16; // rcx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v22; // edx
-  bool v23; // zf
-  unsigned __int8 v24; // dl
-  struct _KPRCB *v25; // r9
-  _DWORD *v26; // r8
+  int v20; // edx
+  bool v21; // zf
+  unsigned __int8 v22; // dl
+  struct _KPRCB *v23; // r9
+  _DWORD *v24; // r8
+  unsigned __int64 v25; // r8
+  struct _KPRCB *v26; // r9
   __int64 CachedResidentAvailable; // rdx
   signed __int32 v28; // eax
   int v29; // [rsp+78h] [rbp+10h] BYREF
@@ -70,10 +70,10 @@ __int64 __fastcall MiDeleteSegmentPages(__int64 *a1)
         {
           if ( (*(_BYTE *)(*v6 + 62LL) & 0xC) == 8 )
           {
-            v18 = (_DWORD *)v6[14];
-            if ( v18 )
+            v16 = (_DWORD *)v6[14];
+            if ( v16 )
             {
-              MiDeleteFileExtentList(v18);
+              MiDeleteFileExtentList(v16);
               v6[14] = 0LL;
             }
           }
@@ -106,10 +106,10 @@ __int64 __fastcall MiDeleteSegmentPages(__int64 *a1)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v22 = ~(unsigned __int16)(-1LL << v11);
-        v23 = (v22 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v22;
-        if ( v23 )
+        v20 = ~(unsigned __int16)(-1LL << v11);
+        v21 = (v20 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v20;
+        if ( v21 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
@@ -124,23 +124,23 @@ __int64 __fastcall MiDeleteSegmentPages(__int64 *a1)
   v13 = v9;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v24 = KeGetCurrentIrql();
+    v22 = KeGetCurrentIrql();
     if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 )
     {
       v13 = v10;
-      if ( v24 <= 0xFu )
+      if ( v22 <= 0xFu )
       {
         v13 = v9;
-        if ( (unsigned __int8)v9 <= 0xFu && v24 >= 2u )
+        if ( (unsigned __int8)v9 <= 0xFu && v22 >= 2u )
         {
-          v25 = KeGetCurrentPrcb();
-          v26 = v25->SchedulerAssist;
-          v23 = (~(unsigned __int16)(-1LL << v11) & v26[5]) == 0;
+          v23 = KeGetCurrentPrcb();
+          v24 = v23->SchedulerAssist;
+          v21 = (~(unsigned __int16)(-1LL << v11) & v24[5]) == 0;
           v13 = v9;
-          v26[5] &= ~(unsigned __int16)(-1LL << v11);
-          if ( v23 )
+          v24[5] &= ~(unsigned __int16)(-1LL << v11);
+          if ( v21 )
           {
-            KiRemoveSystemWorkPriorityKick(v25);
+            KiRemoveSystemWorkPriorityKick(v23);
             v13 = v9;
           }
         }
@@ -153,47 +153,47 @@ __int64 __fastcall MiDeleteSegmentPages(__int64 *a1)
   {
     if ( (v8 & 0x1000) != 0 )
     {
-      v15 = CommittedPages - v30;
+      v25 = CommittedPages - v30;
       if ( (_UNKNOWN *)v4 == &MiSystemPartition )
       {
-        v16 = KeGetCurrentPrcb();
-        CachedResidentAvailable = (int)v16->CachedResidentAvailable;
+        v26 = KeGetCurrentPrcb();
+        CachedResidentAvailable = (int)v26->CachedResidentAvailable;
         if ( (_DWORD)CachedResidentAvailable != -1 )
         {
-          if ( v15 + CachedResidentAvailable <= 0x100 && v15 < 0x80000 )
+          if ( v25 + CachedResidentAvailable <= 0x100 && v25 < 0x80000 )
           {
             do
             {
               v28 = _InterlockedCompareExchange(
-                      (volatile signed __int32 *)&v16->CachedResidentAvailable,
-                      CachedResidentAvailable + v15,
+                      (volatile signed __int32 *)&v26->CachedResidentAvailable,
+                      CachedResidentAvailable + v25,
                       CachedResidentAvailable);
-              v23 = (_DWORD)CachedResidentAvailable == v28;
+              v21 = (_DWORD)CachedResidentAvailable == v28;
               LODWORD(CachedResidentAvailable) = v28;
-              if ( v23 )
+              if ( v21 )
               {
                 goto LABEL_15;
               }
             }
-            while ( v28 != -1 && v15 + v28 <= 0x100 );
+            while ( v28 != -1 && v25 + v28 <= 0x100 );
           }
           if ( (int)CachedResidentAvailable > 192
             && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
-                                                    (volatile signed __int32 *)&v16->CachedResidentAvailable,
+                                                    (volatile signed __int32 *)&v26->CachedResidentAvailable,
                                                     192,
                                                     CachedResidentAvailable) )
           {
-            v15 += (int)CachedResidentAvailable - 192;
+            v25 += (int)CachedResidentAvailable - 192;
           }
         }
       }
-      if ( v15 )
+      if ( v25 )
       {
-        v15 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v4 + 17280), v15);
+        _InterlockedExchangeAdd64((volatile signed __int64 *)(v4 + 17280), v25);
       }
     }
 LABEL_15:
-    MiReturnCommit(v4, CommittedPages - v30, v15, (__int64)v16);
+    MiReturnCommit(v4, CommittedPages - v30);
     _InterlockedExchangeAdd64((volatile signed __int64 *)(v4 + 17848), -CommittedPages);
   }
   return v31;

@@ -36,7 +36,7 @@ __int64 __fastcall wcstoxlX(__int64 a1, wint_t *a2, wint_t **a3, unsigned int a4
   }
   if ( !a2 || a4 && a4 - 2 > 0x22 )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0LL;
   }
   v9 = *a2;

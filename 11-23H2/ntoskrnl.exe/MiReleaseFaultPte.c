@@ -18,9 +18,6 @@ __int64 __fastcall MiReleaseFaultPte(unsigned __int64 a1)
   int v3; // esi
   bool v4; // zf
   __int64 v5; // rdi
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
   __int64 result; // rax
   unsigned __int64 OldIrql; // rbx
   struct _KPRCB *CurrentPrcb; // r10
@@ -58,13 +55,13 @@ LABEL_9:
   *(_QWORD *)a1 = v1;
   if ( v3 )
   {
-    MiWritePteShadow(a1, v1);
+    MiWritePteShadow(a1);
   }
   KeFlushSingleTb((__int64)(a1 << 25) >> 16, 0, 1);
   v5 = (__int64)(a1 - qword_140C69788) >> 3;
   KeAcquireInStackQueuedSpinLock(&qword_140C69790, &LockHandle);
   byte_140C69798[(unsigned __int64)(unsigned int)v5 >> 3] &= ~(1 << (v5 & 7));
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v6, v7, v8);
+  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

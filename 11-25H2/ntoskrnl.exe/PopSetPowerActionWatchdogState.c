@@ -32,7 +32,7 @@ void __fastcall PopSetPowerActionWatchdogState(int a1)
     {
       if ( !KeCancelTimer(&stru_140F0C4B0) )
       {
-        PopPowerActionWatchdog(0LL, 0LL, 0LL, 0LL);
+        PopPowerActionWatchdog();
         goto LABEL_16;
       }
       qword_140F0C4F8 = 0LL;

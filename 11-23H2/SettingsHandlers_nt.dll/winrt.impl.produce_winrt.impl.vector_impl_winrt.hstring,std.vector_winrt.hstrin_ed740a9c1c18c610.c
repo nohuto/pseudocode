@@ -36,11 +36,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::hstring,
   v5 = &a3[a2];
   try
   {
-    std::vector<winrt::hstring>::_Assign_range<winrt::hstring const *>(
-      (v4 & -(__int64)(v4 != -40)) + 48,
-      a3,
-      v5,
-      -(v4 + 40));
+    std::vector<winrt::hstring>::_Assign_range<winrt::hstring const *>((v4 & -(__int64)(v4 != -40)) + 48, a3, v5);
     std::vector<winrt::hstring>::_Tidy((__int64)&v7);
     result = 0LL;
   }

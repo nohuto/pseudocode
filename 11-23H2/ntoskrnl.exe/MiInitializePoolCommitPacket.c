@@ -36,13 +36,12 @@ __int64 __fastcall MiInitializePoolCommitPacket(
   bool v19; // zf
   __int64 result; // rax
   __int64 LargePageChain; // rax
-  __int64 v22; // r9
   __int64 PoolPages; // rax
-  unsigned __int64 v24; // [rsp+30h] [rbp-48h] BYREF
-  __int128 v25; // [rsp+38h] [rbp-40h]
-  __int64 v26; // [rsp+48h] [rbp-30h]
-  unsigned __int64 v27; // [rsp+50h] [rbp-28h]
-  __int128 v28; // [rsp+58h] [rbp-20h]
+  unsigned __int64 v23; // [rsp+30h] [rbp-48h] BYREF
+  __int128 v24; // [rsp+38h] [rbp-40h]
+  __int64 v25; // [rsp+48h] [rbp-30h]
+  unsigned __int64 v26; // [rsp+50h] [rbp-28h]
+  __int128 v27; // [rsp+58h] [rbp-20h]
 
   v8 = *a1;
   *(_WORD *)(a8 + 78) = 0;
@@ -66,7 +65,7 @@ __int64 __fastcall MiInitializePoolCommitPacket(
     v18 = qword_140C67488;
     *(_WORD *)(a8 + 78) = v15 | 2;
     *(_DWORD *)(a8 + 40) = 6;
-    v19 = (unsigned int)MiChargeCommit(*(_QWORD *)(v18 + 8 * v17), v16, 1uLL, 0x7FFFFFFFF8LL) == 0;
+    v19 = (unsigned int)MiChargeCommit(*(_QWORD *)(v18 + 8 * v17), v16, 1) == 0;
   }
   else
   {
@@ -81,12 +80,12 @@ __int64 __fastcall MiInitializePoolCommitPacket(
           *(_WORD *)(a8 + 78) |= 4u;
           goto LABEL_6;
         }
-        v26 = 0LL;
-        v27 = v16;
-        v24 = v16;
         v25 = 0LL;
-        v28 = 0LL;
-        MiReturnPoolCharges(&v24, 0, 0LL, v22);
+        v26 = v16;
+        v23 = v16;
+        v24 = 0LL;
+        v27 = 0LL;
+        MiReturnPoolCharges(&v23, 0, 0);
       }
       return 3221225626LL;
     }

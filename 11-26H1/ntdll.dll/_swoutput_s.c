@@ -38,7 +38,7 @@ __int64 __fastcall swoutput_s(_WORD *a1, unsigned __int64 a2, unsigned __int16 *
       goto LABEL_6;
     }
 LABEL_21:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
   v12 = 0x7FFFFFFF;

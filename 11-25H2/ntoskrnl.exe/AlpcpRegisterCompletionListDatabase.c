@@ -19,7 +19,7 @@ __int64 __fastcall AlpcpRegisterCompletionListDatabase(__int64 **a1)
   unsigned __int64 v7; // rax
   __int64 **v8; // rax
 
-  v2 = KeAbPreAcquire((__int64)&AlpcpCompletionListDatabase, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&AlpcpCompletionListDatabase, 0LL);
   v3 = _interlockedbittestandset64((volatile signed __int32 *)&AlpcpCompletionListDatabase, 0LL);
   v4 = v2;
   if ( v3 )

@@ -24,7 +24,7 @@ void __fastcall PspSetProcessPpmPolicy(__int64 a1, int a2)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v5 = KeAbPreAcquire(a1 + 2072, 0LL, 0LL);
+    v5 = KeAbPreAcquire(a1 + 2072, 0LL);
     v6 = v5;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 2072), 0LL) )
     {

@@ -50,66 +50,64 @@ unsigned __int64 __fastcall CcGetVirtualAddress(
   __int64 *v26; // rdx
   bool v27; // cf
   char *InitializeVacbArray; // rax
-  __int64 v29; // r8
-  _DWORD *v30; // r9
-  char *v31; // r12
-  KIRQL v32; // si
-  BOOL v33; // [rsp+30h] [rbp-58h]
-  __int64 v34[10]; // [rsp+38h] [rbp-50h] BYREF
-  __int64 v35; // [rsp+90h] [rbp+8h] BYREF
-  int v36; // [rsp+98h] [rbp+10h]
-  unsigned __int64 **v37; // [rsp+A0h] [rbp+18h]
-  _DWORD *v38; // [rsp+A8h] [rbp+20h]
+  char *v29; // r12
+  KIRQL v30; // si
+  BOOL v31; // [rsp+30h] [rbp-58h]
+  __int64 v32[10]; // [rsp+38h] [rbp-50h] BYREF
+  __int64 v33; // [rsp+90h] [rbp+8h] BYREF
+  int v34; // [rsp+98h] [rbp+10h]
+  unsigned __int64 **v35; // [rsp+A0h] [rbp+18h]
+  _DWORD *v36; // [rsp+A8h] [rbp+20h]
 
-  v38 = a4;
-  v37 = a3;
+  v36 = a4;
+  v35 = a3;
   v6 = *(_QWORD *)(a1 + 536);
   v7 = 0;
-  v36 = 0;
+  v34 = 0;
   v9 = a2 & 0x3FFFF;
   v11 = a2 - (a2 & 0x3FFFF);
   v12 = *(_DWORD *)(a1 + 152);
-  v34[0] = v11;
-  v33 = (v12 & 0x200) != 0;
+  v32[0] = v11;
+  v31 = (v12 & 0x200) != 0;
   if ( (v12 & 0x200) != 0 || a5 )
   {
-    LODWORD(v35) = 1;
+    LODWORD(v33) = 1;
     if ( (unsigned int)CcNumberOfFreeVacbs >= 0x80 )
     {
       goto LABEL_3;
     }
     v27 = *(_DWORD *)(v6 + 1248) < 0x80u;
-    LODWORD(v35) = 1;
+    LODWORD(v33) = 1;
     if ( !v27 )
     {
       goto LABEL_3;
     }
     v24 = 1;
-    LODWORD(v35) = 1;
+    LODWORD(v33) = 1;
   }
   else
   {
     v24 = 0;
-    LODWORD(v35) = 0;
+    LODWORD(v33) = 0;
     if ( (unsigned int)CcNumberOfFreeVacbs >= 0x80 )
     {
-      LODWORD(v35) = 0;
+      LODWORD(v33) = 0;
       goto LABEL_3;
     }
   }
   InitializeVacbArray = CcAllocateInitializeVacbArray();
-  v31 = InitializeVacbArray;
+  v29 = InitializeVacbArray;
   if ( InitializeVacbArray )
   {
     if ( v24 == 1 )
     {
-      CcBuildUpHighPriorityMappings(v6, (__int64)InitializeVacbArray, v29, v30);
+      CcBuildUpHighPriorityMappings(v6, (__int64)InitializeVacbArray);
     }
-    v32 = KeAcquireQueuedSpinLock(4uLL);
-    CcInsertVacbArray(v6, v31);
-    KeReleaseQueuedSpinLock(4uLL, v32);
+    v30 = KeAcquireQueuedSpinLock(4uLL);
+    CcInsertVacbArray(v6, v29);
+    KeReleaseQueuedSpinLock(4uLL, v30);
   }
-  v7 = v36;
+  v7 = v34;
 LABEL_3:
   if ( a2 > *(_QWORD *)(a1 + 32) )
   {
@@ -175,17 +173,17 @@ LABEL_3:
       _InterlockedIncrement((volatile signed __int32 *)(v16 + 552));
     }
     ExReleasePushLockEx((_QWORD *)(a1 + 104), 0LL);
-    v11 = v34[0];
+    v11 = v32[0];
     goto LABEL_17;
   }
 LABEL_28:
   ExReleasePushLockEx((_QWORD *)(a1 + 104), 0LL);
-  VacbMiss = CcGetVacbMiss(a1, a2, v33, v35);
+  VacbMiss = CcGetVacbMiss(a1, a2, v31, v33);
   if ( (*(_DWORD *)(a1 + 152) & 0x8000200) == 512 && (v11 & 0xFFFFF) == 0 && v11 >= 0x100000 )
   {
     v11 -= 0x100000LL;
-    v34[0] = v11;
-    CcUnmapVacbArray(a1, v34, 0x100000u, 1, 0, 0);
+    v32[0] = v11;
+    CcUnmapVacbArray(a1, v32, 0x100000u, 1, 0, 0);
   }
 LABEL_17:
   if ( !v7 )
@@ -194,31 +192,31 @@ LABEL_17:
     {
       if ( v11 >= 8650752 )
       {
-        v34[0] = v11 - 0x800000;
-        CcUnmapVacbArray(a1, v34, 0x800000u, 1, 0, 0);
+        v32[0] = v11 - 0x800000;
+        CcUnmapVacbArray(a1, v32, 0x800000u, 1, 0, 0);
         goto LABEL_18;
       }
-      v35 = 0x40000LL;
+      v33 = 0x40000LL;
     }
     else
     {
       v25 = CcUnmapBehindLength;
       if ( v11 >= (unsigned int)CcUnmapBehindLength )
       {
-        v26 = v34;
-        v34[0] = v11 - (unsigned int)CcUnmapBehindLength;
+        v26 = v32;
+        v32[0] = v11 - (unsigned int)CcUnmapBehindLength;
 LABEL_34:
         CcUnmapVacbArray(a1, v26, v25, 1, 0, 0);
         goto LABEL_18;
       }
-      v35 = 0LL;
+      v33 = 0LL;
     }
-    v26 = &v35;
+    v26 = &v33;
     v25 = v11;
     goto LABEL_34;
   }
 LABEL_18:
-  *v37 = VacbMiss;
-  *v38 = 0x40000 - v9;
+  *v35 = VacbMiss;
+  *v36 = 0x40000 - v9;
   return v9 + *VacbMiss;
 }

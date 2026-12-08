@@ -147,7 +147,7 @@ LABEL_8:
     }
     else
     {
-      v11 = HvpDetermineFinalViewReservationEnd(v7, v10, a3, v9);
+      v11 = HvpDetermineFinalViewReservationEnd(v7, v10);
       v12 = a3;
     }
     View = HvpViewMapCreateView(a1, (LARGE_INTEGER)v10, v11, (__int64 *)&v29);

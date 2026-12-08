@@ -28,7 +28,7 @@ signed __int32 __fastcall ExpFreeHandleTableEntry(unsigned int *a1, __int64 a2, 
   if ( a1[1] )
   {
     LODWORD(v12) = a2 & 0xFFFFFFFC;
-    HandleExtraInfo = (_DWORD *)ExpGetHandleExtraInfo(a1, v12, a3);
+    HandleExtraInfo = (_DWORD *)ExpGetHandleExtraInfo(a1, v12);
     if ( HandleExtraInfo )
     {
       *HandleExtraInfo = 0;

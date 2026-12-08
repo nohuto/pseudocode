@@ -144,7 +144,7 @@ LABEL_7:
           || (*(_DWORD *)(v22 - 0x21FFFFFFFFE0LL) & 0x8000000) != 0
           && (v23 < 0xFFFFDE0000000000uLL
            || v23 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-           || MiIsDecayPfn(v22 / 48, (__int64)((unsigned __int128)(v22 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+           || MiIsDecayPfn(v22 / 48)
            || (v25 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v28) == 9) )
         {
           v26 = 5;

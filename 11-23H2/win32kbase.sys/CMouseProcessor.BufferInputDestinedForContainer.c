@@ -26,12 +26,12 @@ bool __fastcall CMouseProcessor::BufferInputDestinedForContainer(
   char v11; // cl
   __int64 v12; // rdx
   struct ContainerMouseInput *v13; // r8
-  int v14; // [rsp+68h] [rbp+20h] BYREF
+  int v14; // [rsp+68h] [rbp+20h]
 
   v4 = 0;
   if ( IsMouseIVEnabled((__int64)this) && isRootPartition(v7) )
   {
-    CInputDest::GetContainerId(a3, (__int64)&v14);
+    CInputDest::GetContainerId(a3);
     ContainerInfo = CInputDest::GetContainerInfo(a3);
     v10 = 1;
     v4 = ContainerInfo != 0LL;

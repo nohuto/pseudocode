@@ -21,11 +21,10 @@ char __fastcall HalpTimerClockInterrupt(__int64 a1)
   __int64 v3; // rax
   void (__fastcall *v4)(__int64); // rdx
   char *v5; // rbx
-  __int64 v6; // r9
-  char v7; // cl
-  char v8; // al
+  char v6; // cl
+  char v7; // al
   struct _KPRCB *CurrentPrcb; // rax
-  _QWORD *v11; // rbx
+  _QWORD *v10; // rbx
   LARGE_INTEGER PerformanceCounter; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = *(_QWORD *)(a1 + 136);
@@ -57,17 +56,17 @@ char __fastcall HalpTimerClockInterrupt(__int64 a1)
   *((_DWORD *)v5 + 2) = KeGetPcr()->Prcb.Number;
   *((_DWORD *)v5 + 3) = KiClockTimerOwner;
   v5[16] = 0;
-  v7 = KeGetCurrentPrcb()->PendingTickFlags & 1;
+  v6 = KeGetCurrentPrcb()->PendingTickFlags & 1;
+  v5[16] = v6;
+  v7 = v6 | KeGetCurrentPrcb()->PendingTickFlags & 2;
   v5[16] = v7;
-  v8 = v7 | KeGetCurrentPrcb()->PendingTickFlags & 2;
-  v5[16] = v8;
   if ( KeGetCurrentPrcb()->ClockOwner )
   {
-    v5[16] = v8 | 4;
+    v5[16] = v7 | 4;
   }
   if ( (KeGetCurrentPrcb()->PendingTickFlags & 1) != 0 )
   {
-    KeClockInterruptNotify(v1, v2, 0, v6);
+    KeClockInterruptNotify(v1, v2, 0);
     if ( KeGetCurrentPrcb()->ClockOwner )
     {
       if ( *(_DWORD *)(HalpClockTimer + 60) - SharedUserData.InterruptTime.LowPart > 0x47868C00 )
@@ -101,15 +100,15 @@ char __fastcall HalpTimerClockInterrupt(__int64 a1)
       if ( SLODWORD(KeGetCurrentPrcb()->HalReserved[3]) > 0 && (KeGetCurrentPrcb()->HalReserved[3] & 1) == 0 )
       {
         LODWORD(v1) = KeGetPcr()->Prcb.Number;
-        v11 = (_QWORD *)(HalpCounterSetInfo + 24 * v1);
-        if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart - v11[2] >= 0x4C4B40uLL )
+        v10 = (_QWORD *)(HalpCounterSetInfo + 24 * v1);
+        if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart - v10[2] >= 0x4C4B40uLL )
         {
-          if ( (_QWORD *)*v11 != v11 )
+          if ( (_QWORD *)*v10 != v10 )
           {
             guard_dispatch_icall_no_overrides(0LL, 0LL);
           }
           HalpScanForProfilingCorruption(v1);
-          v11[2] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+          v10[2] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
         }
       }
     }

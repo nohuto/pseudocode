@@ -12,7 +12,7 @@
 __int64 *__fastcall std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,unsigned __int64>>,0>>::_Insert_at<std::pair<HWND__ * const,unsigned __int64> &,std::_Tree_node<std::pair<HWND__ * const,unsigned __int64>,void *> *>(
         __int64 *a1,
         __int64 *a2,
-        __int64 a3,
+        char a3,
         _QWORD *a4,
         int a5,
         __int64 a6)
@@ -49,7 +49,7 @@ LABEL_9:
     *(_QWORD *)(v10 + 16) = a6;
     goto LABEL_10;
   }
-  if ( (_BYTE)a3 )
+  if ( a3 )
   {
     *a4 = a6;
     if ( a4 == *(_QWORD **)*a1 )
@@ -83,8 +83,6 @@ LABEL_10:
       {
         std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType const,std::string>>,0>>::_Lrotate(
           (__int64)v7,
-          *(_QWORD *)(v12 + 8),
-          a3,
           *(_QWORD *)(v12 + 8));
       }
       *(_BYTE *)(*(_QWORD *)(v12 + 8) + 24LL) = 1;
@@ -108,9 +106,7 @@ LABEL_17:
       {
         std::_Tree<std::_Tmap_traits<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>,0>>::_Rrotate(
           (__int64)v7,
-          *(_QWORD **)(v12 + 8),
-          a3,
-          *(_QWORD *)(v12 + 8));
+          *(_QWORD **)(v12 + 8));
       }
       *(_BYTE *)(*(_QWORD *)(v12 + 8) + 24LL) = 1;
       *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL) + 24LL) = 0;

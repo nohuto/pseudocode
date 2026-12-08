@@ -23,7 +23,7 @@ __int64 __fastcall xxxActivateEnabledPopup(struct tagWND *a1)
     return 0LL;
   }
   Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, (__int64)EnabledPopup);
-  xxxSetWindowPos(a1, 0LL, 0LL, 0LL, 0, 0, 19);
+  xxxSetWindowPos(a1, 0LL, 0, 0, 0, 0, 19);
   xxxSetActiveWindow(EnabledPopup);
   Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v3);
   return 1LL;

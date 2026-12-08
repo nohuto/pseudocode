@@ -550,7 +550,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
         v36 = KeGetCurrentThread();
         --v36->KernelApcDisable;
         v37 = v35 + 83;
-        v38 = KeAbPreAcquire((__int64)(v35 + 83), 0LL, 0LL);
+        v38 = KeAbPreAcquire((__int64)(v35 + 83), 0LL);
         v39 = v38;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v35 + 166, 0LL) )
         {
@@ -575,7 +575,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
           ExfReleasePushLock(v35 + 83);
         }
         KeAbPostRelease((ULONG_PTR)(v35 + 83));
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         v43 = Flags >> 31;
         v11 = EtwpWriteUserEvent(
                 (__int64)v35,
@@ -600,7 +600,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
           v65[0] = 0;
           v49 = KeGetCurrentThread();
           --v49->KernelApcDisable;
-          v50 = KeAbPreAcquire((__int64)(v35 + 83), 0LL, 0LL);
+          v50 = KeAbPreAcquire((__int64)(v35 + 83), 0LL);
           v51 = v50;
           if ( _interlockedbittestandset64((volatile signed __int32 *)v37, 0LL) )
           {
@@ -625,7 +625,7 @@ NTSTATUS NtTraceEvent(HANDLE TraceHandle, ULONG Flags, ULONG FieldSize, PVOID Fi
             ExfReleasePushLock(v35 + 83);
           }
           KeAbPostRelease((ULONG_PTR)(v35 + 83));
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
           v11 = EtwpWriteUserEvent(
                   v35[82],
                   v65[0],

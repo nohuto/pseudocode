@@ -39,38 +39,34 @@ __int64 __fastcall RenderLayer(
   int v24; // eax
   int v25; // ebx
   int hDest; // [rsp+20h] [rbp-D1h]
-  __int64 hDesta; // [rsp+20h] [rbp-D1h]
-  __int64 hDestb; // [rsp+20h] [rbp-D1h]
-  HDC hdcSrc; // [rsp+28h] [rbp-C9h]
-  HDC hdcSrca; // [rsp+28h] [rbp-C9h]
-  BLENDFUNCTION v32[2]; // [rsp+60h] [rbp-91h] BYREF
-  HGDIOBJ v33; // [rsp+68h] [rbp-89h]
-  HGDIOBJ v34; // [rsp+70h] [rbp-81h]
+  BLENDFUNCTION v28[2]; // [rsp+60h] [rbp-91h] BYREF
+  HGDIOBJ v29; // [rsp+68h] [rbp-89h]
+  HGDIOBJ v30; // [rsp+70h] [rbp-81h]
   __int128 pv; // [rsp+78h] [rbp-79h] BYREF
-  struct tagRGBQUAD *v36[2]; // [rsp+88h] [rbp-69h]
-  struct MATRIXDATA *v37; // [rsp+98h] [rbp-59h]
-  __int64 *v38; // [rsp+A0h] [rbp-51h]
-  __int64 *v39; // [rsp+A8h] [rbp-49h]
-  int v40[4]; // [rsp+B0h] [rbp-41h] BYREF
-  __int128 v41; // [rsp+C0h] [rbp-31h]
+  struct tagRGBQUAD *v32[2]; // [rsp+88h] [rbp-69h]
+  struct MATRIXDATA *v33; // [rsp+98h] [rbp-59h]
+  __int64 *v34; // [rsp+A0h] [rbp-51h]
+  __int64 *v35; // [rsp+A8h] [rbp-49h]
+  int v36[4]; // [rsp+B0h] [rbp-41h] BYREF
+  __int128 v37; // [rsp+C0h] [rbp-31h]
   __m128i si128; // [rsp+D0h] [rbp-21h] BYREF
 
-  v38 = (__int64 *)a4;
-  v37 = a1;
-  v39 = (__int64 *)a5;
+  v34 = (__int64 *)a4;
+  v33 = a1;
+  v35 = (__int64 *)a5;
   pv = 0LL;
-  *(_OWORD *)v36 = 0LL;
+  *(_OWORD *)v32 = 0LL;
   v9 = 0;
   GetObjectW(a2, 32, &pv);
-  v10 = v36[1];
-  if ( !DIBSectionUtil::HasPartialAlpha(DWORD1(pv), DWORD2(pv), v36[1]) )
+  v10 = v32[1];
+  if ( !DIBSectionUtil::HasPartialAlpha(DWORD1(pv), DWORD2(pv), v32[1]) )
   {
     v9 = 1;
-    v32[0] = 0;
-    if ( (int)ULongLongToUInt(DWORD2(pv) * (unsigned __int64)DWORD1(pv), (unsigned int *)&v32[0].BlendOp) >= 0 )
+    v28[0] = 0;
+    if ( (int)ULongLongToUInt(DWORD2(pv) * (unsigned __int64)DWORD1(pv), (unsigned int *)&v28[0].BlendOp) >= 0 )
     {
       v11 = 0LL;
-      for ( i = (unsigned int)v32[0]; (unsigned int)v11 < i; v11 = (unsigned int)(v11 + 1) )
+      for ( i = (unsigned int)v28[0]; (unsigned int)v11 < i; v11 = (unsigned int)(v11 + 1) )
       {
         v10[v11].rgbReserved = -1;
       }
@@ -79,14 +75,12 @@ __int64 __fastcall RenderLayer(
   CompatibleDC = CreateCompatibleDC(hdc);
   if ( CompatibleDC )
   {
-    v34 = SelectObject(hdc, a2);
-    v33 = SelectObject(CompatibleDC, h);
+    v30 = SelectObject(hdc, a2);
+    v29 = SelectObject(CompatibleDC, h);
     si128 = _mm_load_si128((const __m128i *)&_xmm);
     SHFillRectClr((__int64)CompatibleDC, (__int64)&si128, 0xFFFFFFFFLL);
     if ( SDWORD1(pv) >= 256 || SDWORD2(pv) >= 256 )
     {
-      v15 = DWORD1(pv);
-      v16 = DWORD2(pv);
       BitBlt(CompatibleDC, 256 - DWORD1(pv), 256 - DWORD2(pv), SDWORD1(pv), SDWORD2(pv), hdc, 0, 0, 0xCC0020u);
     }
     else
@@ -101,7 +95,7 @@ __int64 __fastcall RenderLayer(
         v15 = (DWORD1(pv) << 8) / SDWORD2(pv);
         v16 = 256;
       }
-      v32[0] = (BLENDFUNCTION)16711680;
+      v28[0] = (BLENDFUNCTION)16711680;
       GdiAlphaBlend(
         CompatibleDC,
         256 - v15,
@@ -115,14 +109,14 @@ __int64 __fastcall RenderLayer(
         SDWORD2(pv),
         (BLENDFUNCTION)16711680);
     }
-    v33 = SelectObject(CompatibleDC, v33);
-    SelectObject(hdc, v34);
+    v29 = SelectObject(CompatibleDC, v29);
+    SelectObject(hdc, v30);
     DeleteDC(CompatibleDC);
-    *(_QWORD *)&v32[0].BlendOp = 0LL;
-    GdipCreateMatrix((__int64)v32);
-    v17 = *(_QWORD *)&v32[0].BlendOp;
-    v34 = *(HGDIOBJ *)&v32[0].BlendOp;
-    GdipScaleMatrix(*(__int64 *)&v32[0].BlendOp, v18, v19, 0LL);
+    *(_QWORD *)&v28[0].BlendOp = 0LL;
+    GdipCreateMatrix((__int64)v28);
+    v17 = *(_QWORD *)&v28[0].BlendOp;
+    v30 = *(HGDIOBJ *)&v28[0].BlendOp;
+    GdipScaleMatrix(*(__int64 *)&v28[0].BlendOp, v18, v19, 0LL);
     GdipShearMatrix(v17, v20, v21, 1LL);
     GdipTranslateMatrix(v17, v22, v23, 1LL);
     v24 = GdipSetWorldTransform(*(_QWORD *)a3, v17);
@@ -130,42 +124,26 @@ __int64 __fastcall RenderLayer(
     {
       *((_DWORD *)a3 + 2) = v24;
     }
-    *(_OWORD *)v40 = 0LL;
-    v41 = 0LL;
-    GetObjectW(v33, 32, v40);
+    *(_OWORD *)v36 = 0LL;
+    v37 = 0LL;
+    GetObjectW(v29, 32, v36);
     Gdiplus::Bitmap::Bitmap(
       (Gdiplus::Bitmap *)&si128,
-      v40[1],
-      v40[2],
-      -v40[3],
+      v36[1],
+      v36[2],
+      -v36[3],
       hDest,
-      (unsigned __int8 *)(*((_QWORD *)&v41 + 1) + v40[3] * (v40[2] - 1)));
+      (unsigned __int8 *)(*((_QWORD *)&v37 + 1) + v36[3] * (v36[2] - 1)));
     Gdiplus::Graphics::DrawImage((__int64)a3, (__int64)&si128);
     v25 = *((_DWORD *)a3 + 2);
     *((_DWORD *)a3 + 2) = 0;
     v14 = v25 != 0 ? 0x80004005 : 0;
     GdipDisposeImage(si128.m128i_i64[1]);
-    GdipDeleteMatrix((__int64)v34);
+    GdipDeleteMatrix((__int64)v30);
     if ( !v25 && v9 )
     {
-      LODWORD(hdcSrc) = v16;
-      LODWORD(hDesta) = v15;
-      Gdiplus::Graphics::DrawRectangle(
-        (__int64)a3,
-        v38,
-        (unsigned int)(256 - v15),
-        (unsigned int)(256 - v16),
-        hDesta,
-        (__int64)hdcSrc);
-      LODWORD(hdcSrca) = v16;
-      LODWORD(hDestb) = v15;
-      Gdiplus::Graphics::DrawRectangle(
-        (__int64)a3,
-        v39,
-        (unsigned int)(256 - v15),
-        (unsigned int)(256 - v16),
-        hDestb,
-        (__int64)hdcSrca);
+      Gdiplus::Graphics::DrawRectangle((__int64)a3, v34);
+      Gdiplus::Graphics::DrawRectangle((__int64)a3, v35);
     }
   }
   else

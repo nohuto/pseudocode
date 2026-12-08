@@ -31,13 +31,12 @@ __int64 KiSrcuInitializeTopology()
   __int64 v16; // r9
   unsigned int v17; // eax
   unsigned int v18; // r10d
-  __int64 v19; // r8
-  signed __int32 v20[8]; // [rsp+0h] [rbp-40h] BYREF
-  unsigned __int16 *v21[2]; // [rsp+20h] [rbp-20h] BYREF
-  __int16 v22; // [rsp+30h] [rbp-10h]
-  int v23; // [rsp+32h] [rbp-Eh]
-  __int16 v24; // [rsp+36h] [rbp-Ah]
-  unsigned int v25; // [rsp+70h] [rbp+30h] BYREF
+  signed __int32 v19[8]; // [rsp+0h] [rbp-40h] BYREF
+  unsigned __int16 *v20[2]; // [rsp+20h] [rbp-20h] BYREF
+  __int16 v21; // [rsp+30h] [rbp-10h]
+  int v22; // [rsp+32h] [rbp-Eh]
+  __int16 v23; // [rsp+36h] [rbp-Ah]
+  unsigned int v24; // [rsp+70h] [rbp+30h] BYREF
 
   v0 = (unsigned int)KeMaximumProcessors;
   if ( (unsigned int)KeMaximumProcessors <= 0x40 )
@@ -86,7 +85,7 @@ __int64 KiSrcuInitializeTopology()
       v9 = (unsigned int)v1 - 1;
       do
       {
-        v25 = 0;
+        v24 = 0;
         v10 = (unsigned __int8)*v8;
         if ( *v6 )
         {
@@ -102,7 +101,7 @@ __int64 KiSrcuInitializeTopology()
             v12 += 2;
           }
           while ( v11 < (unsigned __int8)*v6 );
-          v25 = v11;
+          v24 = v11;
         }
         ++v8;
         ++v7;
@@ -111,7 +110,7 @@ __int64 KiSrcuInitializeTopology()
       }
       while ( v9 );
     }
-    v25 = 0;
+    v24 = 0;
     v15 = (unsigned __int8)byte_140F11261[v1];
     if ( (_DWORD)v0 )
     {
@@ -126,18 +125,18 @@ __int64 KiSrcuInitializeTopology()
         v18 = v17;
       }
       while ( v17 < (unsigned int)v0 );
-      v25 = v17;
+      v24 = v17;
     }
-    v21[1] = *((unsigned __int16 **)&KeActiveProcessors + 1);
-    v21[0] = (unsigned __int16 *)&KeActiveProcessors;
-    v23 = 0;
-    v24 = 0;
+    v20[1] = *((unsigned __int16 **)&KeActiveProcessors + 1);
+    v20[0] = (unsigned __int16 *)&KeActiveProcessors;
     v22 = 0;
-    while ( !(unsigned int)KeEnumerateNextProcessor(&v25, v21) )
+    v23 = 0;
+    v21 = 0;
+    while ( !(unsigned int)KeEnumerateNextProcessor(&v24, v20) )
     {
-      KiSrcuProcessorAddToTopologyTree(*((_QWORD *)&KiProcessorBlock + v25), 1, v19);
+      KiSrcuProcessorAddToTopologyTree(*((_QWORD *)&KiProcessorBlock + v24), 1);
     }
-    _InterlockedOr(v20, 0);
+    _InterlockedOr(v19, 0);
     byte_140F11260 = 1;
   }
   KeReleaseSpinLock(&qword_140F11258, v4);

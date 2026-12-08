@@ -56,16 +56,16 @@
  *     TcpCleanupTcbWorkQueueRoutine
  */
 
-PVOID __fastcall TcpDereferenceTcb(__int64 a1, __int64 a2)
+PVOID __fastcall TcpDereferenceTcb(__int64 a1)
 {
-  signed __int64 v3; // rax
-  bool v4; // cc
+  signed __int64 v2; // rax
+  bool v3; // cc
   PVOID result; // rax
 
-  v3 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 8), 0xFFFFFFFFFFFFFFFFuLL);
-  v4 = v3 <= 1;
-  result = (PVOID)(v3 - 1);
-  if ( v4 )
+  v2 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 8), 0xFFFFFFFFFFFFFFFFuLL);
+  v3 = v2 <= 1;
+  result = (PVOID)(v2 - 1);
+  if ( v3 )
   {
     if ( result )
     {
@@ -78,7 +78,7 @@ PVOID __fastcall TcpDereferenceTcb(__int64 a1, __int64 a2)
     else
     {
       *(_QWORD *)(a1 + 696) = 0LL;
-      return TcpCleanupTcbWorkQueueRoutine((_QWORD *)(a1 + 696), a2);
+      return TcpCleanupTcbWorkQueueRoutine((_QWORD *)(a1 + 696));
     }
   }
   return result;

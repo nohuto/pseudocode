@@ -12,39 +12,39 @@
  *     MiWaitForInPageComplete
  */
 
-__int64 __fastcall MiPfCompleteInPageSupport(ULONG_PTR a1, unsigned __int64 a2)
+__int64 __fastcall MiPfCompleteInPageSupport(ULONG_PTR a1, char *a2)
 {
-  unsigned __int64 v2; // rbx
+  char *AnyMultiplexedVm; // rbx
   unsigned int v5; // edx
-  char *AnyMultiplexedVm; // rax
+  int v6; // ecx
   int v7[4]; // [rsp+20h] [rbp-59h] BYREF
   unsigned __int64 v8[18]; // [rsp+30h] [rbp-49h] BYREF
 
   *(_QWORD *)v7 = 0LL;
-  v2 = a2;
-  if ( a2 == 1 )
+  AnyMultiplexedVm = a2;
+  if ( a2 == (char *)1 )
   {
     v5 = *(_DWORD *)(a1 + 192);
     switch ( (v5 >> 1) & 3 )
     {
       case 1u:
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(0);
+        v6 = 0;
         break;
       case 2u:
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(2);
+        v6 = 2;
         break;
       case 3u:
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
+        v6 = 1;
         break;
       case 5u:
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
+        v6 = 4;
         break;
       default:
 LABEL_12:
         *(_DWORD *)(a1 + 192) = v5 & 0xFFFFFFF9;
         goto LABEL_2;
     }
-    v2 = (unsigned __int64)AnyMultiplexedVm;
+    AnyMultiplexedVm = MiGetAnyMultiplexedVm(v6);
     goto LABEL_12;
   }
 LABEL_2:
@@ -53,7 +53,7 @@ LABEL_2:
   MiFillPteHierarchy(0LL, &v8[3]);
   memset(v8, 0, 24);
   LODWORD(v8[10]) &= ~0x20u;
-  v8[7] = v2;
+  v8[7] = (unsigned __int64)AnyMultiplexedVm;
   MiWaitForInPageComplete((__int64)v8, a1, v7);
   return MiFinishHardFault((__int64)v8, 0LL, a1, 0LL, *(_QWORD *)v7);
 }

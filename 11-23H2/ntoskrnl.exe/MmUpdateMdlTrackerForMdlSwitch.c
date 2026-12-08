@@ -18,27 +18,24 @@ void __fastcall MmUpdateMdlTrackerForMdlSwitch(ULONG_PTR BugCheckParameter3, int
 {
   PEPROCESS v4; // rbp
   unsigned __int64 v5; // rdi
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  unsigned __int64 *v9; // rbx
-  _BOOL8 v10; // r8
-  ULONG_PTR v11; // r12
-  unsigned __int64 *v12; // r15
-  __int64 (__fastcall *v13)(unsigned __int64, __int64); // rbp
-  unsigned __int64 v14; // rcx
-  _QWORD *v15; // r14
-  int v16; // eax
-  _QWORD *v17; // rax
+  unsigned __int64 *v6; // rbx
+  _BOOL8 v7; // r8
+  ULONG_PTR v8; // r12
+  unsigned __int64 *v9; // r15
+  __int64 (__fastcall *v10)(unsigned __int64, __int64); // rbp
+  unsigned __int64 v11; // rcx
+  _QWORD *v12; // r14
+  int v13; // eax
+  _QWORD *v14; // rax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v22; // eax
-  bool v23; // zf
-  _KLOCK_QUEUE_HANDLE v24; // [rsp+30h] [rbp-38h] BYREF
+  int v19; // eax
+  bool v20; // zf
+  _KLOCK_QUEUE_HANDLE v21; // [rsp+30h] [rbp-38h] BYREF
 
-  memset(&v24, 0, sizeof(v24));
+  memset(&v21, 0, sizeof(v21));
   if ( (MmTrackLockedPages & 1) == 0 )
   {
     return;
@@ -53,26 +50,26 @@ void __fastcall MmUpdateMdlTrackerForMdlSwitch(ULONG_PTR BugCheckParameter3, int
   {
     return;
   }
-  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v5 + 24), &v24);
+  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v5 + 24), &v21);
   if ( a2 )
   {
-    v9 = *(unsigned __int64 **)v5;
-    while ( v9 )
+    v6 = *(unsigned __int64 **)v5;
+    while ( v6 )
     {
-      if ( BugCheckParameter3 >= v9[3] )
+      if ( BugCheckParameter3 >= v6[3] )
       {
-        if ( BugCheckParameter3 <= v9[3] )
+        if ( BugCheckParameter3 <= v6[3] )
         {
           break;
         }
-        v9 = (unsigned __int64 *)v9[1];
+        v6 = (unsigned __int64 *)v6[1];
       }
       else
       {
-        v9 = (unsigned __int64 *)*v9;
+        v6 = (unsigned __int64 *)*v6;
       }
     }
-    if ( !v9 )
+    if ( !v6 )
     {
       if ( *(_DWORD *)(v5 + 32) )
       {
@@ -85,38 +82,38 @@ void __fastcall MmUpdateMdlTrackerForMdlSwitch(ULONG_PTR BugCheckParameter3, int
       }
       goto LABEL_32;
     }
-    MiValidateMdlTracker((ULONG_PTR)v9, 1);
-    v9[3] &= ~0x8000000000000000uLL;
-    RtlAvlRemoveNode((unsigned __int64 *)v5, v9);
-    v11 = *(_QWORD *)(BugCheckParameter3 + 48);
-    v12 = (unsigned __int64 *)(v5 + 8);
-    v13 = (__int64 (__fastcall *)(unsigned __int64, __int64))MiLockSwitchedMdlTrackerCompare;
+    MiValidateMdlTracker((ULONG_PTR)v6, 1);
+    v6[3] &= ~0x8000000000000000uLL;
+    RtlAvlRemoveNode((unsigned __int64 *)v5, v6);
+    v8 = *(_QWORD *)(BugCheckParameter3 + 48);
+    v9 = (unsigned __int64 *)(v5 + 8);
+    v10 = (__int64 (__fastcall *)(unsigned __int64, __int64))MiLockSwitchedMdlTrackerCompare;
   }
   else
   {
-    v9 = *(unsigned __int64 **)(v5 + 8);
-    if ( !v9 )
+    v6 = *(unsigned __int64 **)(v5 + 8);
+    if ( !v6 )
     {
       goto LABEL_48;
     }
-    v14 = *(_QWORD *)(BugCheckParameter3 + 48);
+    v11 = *(_QWORD *)(BugCheckParameter3 + 48);
     do
     {
-      if ( v14 >= v9[8] )
+      if ( v11 >= v6[8] )
       {
-        if ( v14 <= v9[8] )
+        if ( v11 <= v6[8] )
         {
           break;
         }
-        v9 = (unsigned __int64 *)v9[1];
+        v6 = (unsigned __int64 *)v6[1];
       }
       else
       {
-        v9 = (unsigned __int64 *)*v9;
+        v6 = (unsigned __int64 *)*v6;
       }
     }
-    while ( v9 );
-    if ( !v9 )
+    while ( v6 );
+    if ( !v6 )
     {
 LABEL_48:
       if ( *(_DWORD *)(v5 + 32) )
@@ -130,61 +127,61 @@ LABEL_48:
       }
       goto LABEL_32;
     }
-    v9[3] = BugCheckParameter3;
-    MiValidateMdlTracker((ULONG_PTR)v9, 1);
-    RtlAvlRemoveNode((unsigned __int64 *)(v5 + 8), v9);
-    v12 = (unsigned __int64 *)v5;
-    v13 = MiLockTrackerCompare;
-    v11 = BugCheckParameter3;
+    v6[3] = BugCheckParameter3;
+    MiValidateMdlTracker((ULONG_PTR)v6, 1);
+    RtlAvlRemoveNode((unsigned __int64 *)(v5 + 8), v6);
+    v9 = (unsigned __int64 *)v5;
+    v10 = MiLockTrackerCompare;
+    v8 = BugCheckParameter3;
   }
-  v15 = (_QWORD *)*v12;
-  LOBYTE(v10) = 0;
-  if ( !*v12 )
+  v12 = (_QWORD *)*v9;
+  LOBYTE(v7) = 0;
+  if ( !*v9 )
   {
     goto LABEL_31;
   }
   while ( 1 )
   {
-    v16 = ((__int64 (__fastcall *)(ULONG_PTR, _QWORD *, _BOOL8))v13)(v11, v15, v10);
-    if ( v16 <= 0 )
+    v13 = ((__int64 (__fastcall *)(ULONG_PTR, _QWORD *, _BOOL8))v10)(v8, v12, v7);
+    if ( v13 <= 0 )
     {
       break;
     }
-    v17 = (_QWORD *)v15[1];
-    if ( !v17 )
+    v14 = (_QWORD *)v12[1];
+    if ( !v14 )
     {
-      LOBYTE(v10) = 1;
+      LOBYTE(v7) = 1;
       goto LABEL_31;
     }
 LABEL_43:
-    v15 = v17;
+    v12 = v14;
   }
-  if ( v16 >= 0 )
+  if ( v13 >= 0 )
   {
-    KeBugCheckEx(0xD9u, 2uLL, (ULONG_PTR)v15, BugCheckParameter3, *(_QWORD *)(v5 + 16));
+    KeBugCheckEx(0xD9u, 2uLL, (ULONG_PTR)v12, BugCheckParameter3, *(_QWORD *)(v5 + 16));
   }
-  v17 = (_QWORD *)*v15;
-  if ( *v15 )
+  v14 = (_QWORD *)*v12;
+  if ( *v12 )
   {
     goto LABEL_43;
   }
-  LOBYTE(v10) = 0;
+  LOBYTE(v7) = 0;
 LABEL_31:
-  RtlAvlInsertNodeEx(v12, (unsigned __int64)v15, v10, (unsigned __int64)v9);
+  RtlAvlInsertNodeEx(v9, (unsigned __int64)v12, v7, (unsigned __int64)v6);
 LABEL_32:
-  KxReleaseQueuedSpinLock((signed __int64)&v24, v6, v7, v8);
-  OldIrql = v24.OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)&v21);
+  OldIrql = v21.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v24.OldIrql <= 0xFu && CurrentIrql >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v21.OldIrql <= 0xFu && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v22 = ~(unsigned __int16)(-1LL << (v24.OldIrql + 1));
-      v23 = (v22 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v22;
-      if ( v23 )
+      v19 = ~(unsigned __int16)(-1LL << (v21.OldIrql + 1));
+      v20 = (v19 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v19;
+      if ( v20 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

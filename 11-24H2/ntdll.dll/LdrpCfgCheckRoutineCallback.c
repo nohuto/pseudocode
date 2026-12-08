@@ -6,33 +6,33 @@
  *     LdrControlFlowGuardEnforcedWithExportSuppression
  */
 
-__int64 __fastcall LdrpCfgCheckRoutineCallback(__int64 a1, __int64 a2)
+__int64 LdrpCfgCheckRoutineCallback()
 {
-  __int16 v2; // dx
-  __int64 (__fastcall **v3)(); // r8
+  __int16 v0; // dx
+  __int64 (__fastcall **v1)(); // r8
   __int64 result; // rax
-  __int64 (__fastcall *v5)(); // rcx
-  __int64 (__fastcall *v6)(); // rdx
+  __int64 (__fastcall *v3)(); // rcx
+  __int64 (__fastcall *v4)(); // rdx
 
-  if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(a1, a2, a1) && (v2 & 0x4000) != 0 )
+  if ( LdrControlFlowGuardEnforcedWithExportSuppression() && (v0 & 0x4000) != 0 )
   {
     result = qword_1801EF548;
-    v6 = LdrpValidateUserCallTargetES;
+    v4 = LdrpValidateUserCallTargetES;
     if ( qword_1801EF548 )
     {
-      v6 = (__int64 (__fastcall *)())qword_1801EF548;
+      v4 = (__int64 (__fastcall *)())qword_1801EF548;
     }
-    *v3 = v6;
+    *v1 = v4;
   }
   else
   {
     result = qword_1801EF540;
-    v5 = LdrpValidateUserCallTarget;
+    v3 = LdrpValidateUserCallTarget;
     if ( qword_1801EF540 )
     {
-      v5 = (__int64 (__fastcall *)())qword_1801EF540;
+      v3 = (__int64 (__fastcall *)())qword_1801EF540;
     }
-    *v3 = v5;
+    *v1 = v3;
   }
   return result;
 }

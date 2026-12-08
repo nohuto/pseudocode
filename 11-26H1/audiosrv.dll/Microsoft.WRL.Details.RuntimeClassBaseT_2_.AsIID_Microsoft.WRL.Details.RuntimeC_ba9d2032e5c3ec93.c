@@ -11,7 +11,7 @@
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::ChainInterfaces<ISpatialAudioEncoderProperties2,ISpatialAudioEncoderProperties,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::FtmBase>>(
         __int64 a1,
         _DWORD *a2,
-        __int64 *a3)
+        _QWORD *a3)
 {
   _DWORD *v4; // rcx
   void **v5; // r8
@@ -27,10 +27,10 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     && a2[3] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
     *a3 = a1;
-    (*(void (__fastcall **)(__int64, _DWORD *, __int64 *, __int64))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a1);
+    (*(void (__fastcall **)(__int64, _DWORD *, _QWORD *, __int64))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a1);
     return 0LL;
   }
-  if ( InlineIsEqualGUID(a2, &GUID_ad424a39_41bd_4a95_9ef2_168a67e77d5a, a3, a1)
+  if ( InlineIsEqualGUID(a2, &GUID_ad424a39_41bd_4a95_9ef2_168a67e77d5a)
     || InlineIsEqualGUID(v4, &GUID_b090ccfb_2d8c_416b_bfef_598bca3c91a9) )
   {
     *v5 = (void *)v6;

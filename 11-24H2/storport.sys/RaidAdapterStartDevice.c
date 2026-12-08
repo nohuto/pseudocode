@@ -69,66 +69,65 @@ __int64 __fastcall RaidAdapterStartDevice(char *Context, __int64 a2)
   void **v30; // rbx
   __int64 v31; // rdx
   NTSTATUS v32; // r8d
-  int v33; // eax
-  __int64 v34; // rdx
-  void *v35; // rcx
-  KIRQL v36; // bl
-  __int64 v37; // rax
+  int v33; // r8d
+  void *v34; // rcx
+  KIRQL v35; // bl
+  __int64 v36; // rax
   ULONG Size[2]; // [rsp+20h] [rbp-E0h]
   ULONG Sizea[2]; // [rsp+20h] [rbp-E0h]
   PVOID Data; // [rsp+28h] [rbp-D8h]
   PULONG RequiredSize; // [rsp+30h] [rbp-D0h]
   PDEVPROPTYPE Type; // [rsp+38h] [rbp-C8h]
-  __int64 v43; // [rsp+40h] [rbp-C0h]
-  int v44; // [rsp+58h] [rbp-A8h]
-  char v45; // [rsp+80h] [rbp-80h] BYREF
-  char v46; // [rsp+81h] [rbp-7Fh] BYREF
-  bool v47; // [rsp+82h] [rbp-7Eh] BYREF
-  char v48; // [rsp+83h] [rbp-7Dh] BYREF
-  unsigned int v49; // [rsp+84h] [rbp-7Ch] BYREF
+  __int64 v42; // [rsp+40h] [rbp-C0h]
+  int v43; // [rsp+58h] [rbp-A8h]
+  char v44; // [rsp+80h] [rbp-80h] BYREF
+  char v45; // [rsp+81h] [rbp-7Fh] BYREF
+  bool v46; // [rsp+82h] [rbp-7Eh] BYREF
+  char v47; // [rsp+83h] [rbp-7Dh] BYREF
+  unsigned int v48; // [rsp+84h] [rbp-7Ch] BYREF
   ULONG BusData; // [rsp+88h] [rbp-78h] BYREF
-  ULONG v51; // [rsp+8Ch] [rbp-74h] BYREF
-  int v52; // [rsp+90h] [rbp-70h] BYREF
-  __int64 v53; // [rsp+98h] [rbp-68h] BYREF
-  int v54; // [rsp+A0h] [rbp-60h] BYREF
-  int v55; // [rsp+A4h] [rbp-5Ch] BYREF
-  int v56; // [rsp+A8h] [rbp-58h] BYREF
-  int v57; // [rsp+ACh] [rbp-54h] BYREF
-  int v58; // [rsp+B0h] [rbp-50h] BYREF
-  int v59; // [rsp+B4h] [rbp-4Ch] BYREF
-  __int64 v60; // [rsp+B8h] [rbp-48h] BYREF
-  _DWORD v61[2]; // [rsp+C0h] [rbp-40h] BYREF
+  ULONG v50; // [rsp+8Ch] [rbp-74h] BYREF
+  int v51; // [rsp+90h] [rbp-70h] BYREF
+  __int64 v52; // [rsp+98h] [rbp-68h] BYREF
+  int v53; // [rsp+A0h] [rbp-60h] BYREF
+  int v54; // [rsp+A4h] [rbp-5Ch] BYREF
+  int v55; // [rsp+A8h] [rbp-58h] BYREF
+  int v56; // [rsp+ACh] [rbp-54h] BYREF
+  int v57; // [rsp+B0h] [rbp-50h] BYREF
+  int v58; // [rsp+B4h] [rbp-4Ch] BYREF
+  __int64 v59; // [rsp+B8h] [rbp-48h] BYREF
+  _DWORD v60[2]; // [rsp+C0h] [rbp-40h] BYREF
   int SystemPowerHint; // [rsp+C8h] [rbp-38h]
   int SystemPowerResumeLatency; // [rsp+CCh] [rbp-34h]
-  _EVENT_DATA_DESCRIPTOR v64; // [rsp+D0h] [rbp-30h] BYREF
-  char *v65; // [rsp+F0h] [rbp-10h]
-  __int64 v66; // [rsp+F8h] [rbp-8h]
-  int *v67; // [rsp+100h] [rbp+0h]
-  __int64 v68; // [rsp+108h] [rbp+8h]
-  int *v69; // [rsp+110h] [rbp+10h]
-  __int64 v70; // [rsp+118h] [rbp+18h]
-  __int64 *v71; // [rsp+120h] [rbp+20h]
-  __int64 v72; // [rsp+128h] [rbp+28h]
-  int *v73; // [rsp+130h] [rbp+30h]
-  __int64 v74; // [rsp+138h] [rbp+38h]
-  int *v75; // [rsp+140h] [rbp+40h]
-  __int64 v76; // [rsp+148h] [rbp+48h]
-  char *v77; // [rsp+150h] [rbp+50h]
-  __int64 v78; // [rsp+158h] [rbp+58h]
-  int *v79; // [rsp+160h] [rbp+60h]
-  __int64 v80; // [rsp+168h] [rbp+68h]
-  int *v81; // [rsp+170h] [rbp+70h]
-  __int64 v82; // [rsp+178h] [rbp+78h]
-  bool *v83; // [rsp+180h] [rbp+80h]
-  __int64 v84; // [rsp+188h] [rbp+88h]
-  char *v85; // [rsp+190h] [rbp+90h]
-  __int64 v86; // [rsp+198h] [rbp+98h]
+  _EVENT_DATA_DESCRIPTOR v63; // [rsp+D0h] [rbp-30h] BYREF
+  char *v64; // [rsp+F0h] [rbp-10h]
+  __int64 v65; // [rsp+F8h] [rbp-8h]
+  int *v66; // [rsp+100h] [rbp+0h]
+  __int64 v67; // [rsp+108h] [rbp+8h]
+  int *v68; // [rsp+110h] [rbp+10h]
+  __int64 v69; // [rsp+118h] [rbp+18h]
+  __int64 *v70; // [rsp+120h] [rbp+20h]
+  __int64 v71; // [rsp+128h] [rbp+28h]
+  int *v72; // [rsp+130h] [rbp+30h]
+  __int64 v73; // [rsp+138h] [rbp+38h]
+  int *v74; // [rsp+140h] [rbp+40h]
+  __int64 v75; // [rsp+148h] [rbp+48h]
+  char *v76; // [rsp+150h] [rbp+50h]
+  __int64 v77; // [rsp+158h] [rbp+58h]
+  int *v78; // [rsp+160h] [rbp+60h]
+  __int64 v79; // [rsp+168h] [rbp+68h]
+  int *v80; // [rsp+170h] [rbp+70h]
+  __int64 v81; // [rsp+178h] [rbp+78h]
+  bool *v82; // [rsp+180h] [rbp+80h]
+  __int64 v83; // [rsp+188h] [rbp+88h]
+  char *v84; // [rsp+190h] [rbp+90h]
+  __int64 v85; // [rsp+198h] [rbp+98h]
 
-  v49 = 0;
+  v48 = 0;
   BusData = 0;
-  v51 = 0;
-  v45 = 0;
-  v53 = 0LL;
+  v50 = 0;
+  v44 = 0;
+  v52 = 0LL;
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
     && WPP_GLOBAL_Control->Level >= 4u )
@@ -184,12 +183,12 @@ __int64 __fastcall RaidAdapterStartDevice(char *Context, __int64 a2)
            0,
            0,
            4u,
-           &v49,
+           &v48,
            &BusData,
-           &v51) >= 0 )
+           &v50) >= 0 )
     {
-      *((_DWORD *)Context + 236) = HIWORD(v49);
-      *((_DWORD *)Context + 237) = (unsigned __int16)v49;
+      *((_DWORD *)Context + 236) = HIWORD(v48);
+      *((_DWORD *)Context + 237) = (unsigned __int16)v48;
     }
     if ( IoGetDevicePropertyData(
            *((PDEVICE_OBJECT *)Context + 4),
@@ -197,16 +196,16 @@ __int64 __fastcall RaidAdapterStartDevice(char *Context, __int64 a2)
            0,
            0,
            1u,
-           &v45,
+           &v44,
            &BusData,
-           &v51) >= 0 )
+           &v50) >= 0 )
     {
-      if ( StorageD3InModernStandbyEnabled || (v13 = 0, v45) )
+      if ( StorageD3InModernStandbyEnabled || (v13 = 0, v44) )
       {
         v13 = 64;
       }
-      Context[112] = v13 | Context[112] & 0x9F | (32 * (v45 & 1)) & 0xBF;
-      if ( (unsigned int)Feature_TBTNVMe_RTD3__private_IsEnabledDeviceUsageNoInline() && v45 )
+      Context[112] = v13 | Context[112] & 0x9F | (32 * (v44 & 1)) & 0xBF;
+      if ( (unsigned int)Feature_TBTNVMe_RTD3__private_IsEnabledDeviceUsageNoInline() && v44 )
       {
         v14 = Context[113];
         *((_DWORD *)Context + 1244) = *((_DWORD *)Context + 1245);
@@ -218,40 +217,40 @@ __int64 __fastcall RaidAdapterStartDevice(char *Context, __int64 a2)
   }
   if ( (unsigned int)dword_140175178 > 5 && tlgKeywordOn(v11, 0x400000000000LL) )
   {
-    v66 = 16LL;
-    v65 = Context + 5064;
-    v54 = *((_DWORD *)Context + 518);
-    v67 = &v54;
-    v55 = *((_DWORD *)Context + 1031);
-    v69 = &v55;
-    v60 = *((_QWORD *)Context + 613);
-    v71 = &v60;
-    v56 = (unsigned __int8)Context[4892];
-    v73 = &v56;
-    v57 = *((_DWORD *)Context + 1244);
-    v75 = &v57;
-    v46 = StorageD3AllowedOnCurrentPlatform;
-    v77 = &v46;
-    v58 = *((_DWORD *)Context + 1428);
-    v79 = &v58;
-    v59 = StorageD3RegistryState;
-    v81 = &v59;
+    v65 = 16LL;
+    v64 = Context + 5064;
+    v53 = *((_DWORD *)Context + 518);
+    v66 = &v53;
+    v54 = *((_DWORD *)Context + 1031);
+    v68 = &v54;
+    v59 = *((_QWORD *)Context + 613);
+    v70 = &v59;
+    v55 = (unsigned __int8)Context[4892];
+    v72 = &v55;
+    v56 = *((_DWORD *)Context + 1244);
+    v74 = &v56;
+    v45 = StorageD3AllowedOnCurrentPlatform;
+    v76 = &v45;
+    v57 = *((_DWORD *)Context + 1428);
+    v78 = &v57;
+    v58 = StorageD3RegistryState;
+    v80 = &v58;
     v18 = (Context[112] & 0x40) != 0;
-    v68 = 4LL;
-    v47 = v18;
-    v83 = &v47;
-    v48 = DFxEnabled;
-    v85 = &v48;
-    v70 = 4LL;
-    v72 = 8LL;
-    v74 = 4LL;
-    v76 = 4LL;
-    v78 = 1LL;
-    v80 = 4LL;
-    v82 = 4LL;
-    v84 = 1LL;
-    v86 = 1LL;
-    tlgWriteTransfer_EtwWriteTransfer(v15, (unsigned __int8 *)dword_1401622C1, v16, v17, 0xDu, &v64);
+    v67 = 4LL;
+    v46 = v18;
+    v82 = &v46;
+    v47 = DFxEnabled;
+    v84 = &v47;
+    v69 = 4LL;
+    v71 = 8LL;
+    v73 = 4LL;
+    v75 = 4LL;
+    v77 = 1LL;
+    v79 = 4LL;
+    v81 = 4LL;
+    v83 = 1LL;
+    v85 = 1LL;
+    tlgWriteTransfer_EtwWriteTransfer(v15, (unsigned __int8 *)dword_1401622C1, v16, v17, 0xDu, &v63);
   }
   if ( (byte_140176526 & 4) != 0 )
   {
@@ -267,7 +266,7 @@ __int64 __fastcall RaidAdapterStartDevice(char *Context, __int64 a2)
       *((_QWORD *)Context + 13),
       StorageD3AllowedOnCurrentPlatform,
       *((_DWORD *)Context + 1428),
-      v44,
+      v43,
       (Context[112] & 0x40) != 0,
       DFxEnabled,
       (Context[112] & 0x20) != 0);
@@ -288,12 +287,12 @@ __int64 __fastcall RaidAdapterStartDevice(char *Context, __int64 a2)
   }
   if ( Context[110] < 0 )
   {
-    v36 = KfRaiseIrql(2u);
+    v35 = KfRaiseIrql(2u);
     RaidResumeAndRestartAdapterQueues((__int64)Context);
-    KeLowerIrql(v36);
+    KeLowerIrql(v35);
 LABEL_85:
-    v53 = 0x8000100000002LL;
-    RaCallMiniportAdapterControlSafe((__int64)(Context + 376), 0x17u, (__int64)&v53);
+    v52 = 0x8000100000002LL;
+    RaCallMiniportAdapterControlSafe((__int64)(Context + 376), 0x17u, (__int64)&v52);
     goto LABEL_86;
   }
   v21 = *v19;
@@ -301,11 +300,11 @@ LABEL_85:
   {
     if ( *((_QWORD *)Context + 620) )
     {
-      v52 = 0;
+      v51 = 0;
       v22 = *(int (__fastcall **)(_QWORD, __int64, int *))(v21 + 40);
       if ( v22 )
       {
-        if ( v22(*(_QWORD *)(v21 + 8), 1LL, &v52) >= 0 && (unsigned int)(v52 - 4) <= 1 )
+        if ( v22(*(_QWORD *)(v21 + 8), 1LL, &v51) >= 0 && (unsigned int)(v51 - 4) <= 1 )
         {
           *(_DWORD *)(*((_QWORD *)Context + 620) + 20LL) |= 0x80u;
           WorkItem = IoAllocateWorkItem(*((PDEVICE_OBJECT *)Context + 1));
@@ -344,7 +343,7 @@ LABEL_85:
         }
         if ( (byte_140176522 & 0x10) != 0 )
         {
-          LODWORD(v43) = ((unsigned __int8)Context[110] >> 6) & 1;
+          LODWORD(v42) = ((unsigned __int8)Context[110] >> 6) & 1;
           LODWORD(Type) = *(_DWORD *)v28;
           LODWORD(RequiredSize) = *((_DWORD *)Context + 1244);
           LODWORD(Data) = ((unsigned __int8)Context[107] >> 4) & 1;
@@ -358,7 +357,7 @@ LABEL_85:
             Data,
             RequiredSize,
             Type,
-            v43);
+            v42);
         }
       }
     }
@@ -410,11 +409,11 @@ LABEL_85:
       if ( v33 >= 0 )
       {
         Context[108] &= 0xFCu;
-        v61[0] = 1;
-        v61[1] = 16;
-        SystemPowerHint = RaidAdapterGetSystemPowerHint((__int64)Context, v34, (unsigned int)v33);
+        v60[0] = 1;
+        v60[1] = 16;
+        SystemPowerHint = RaidAdapterGetSystemPowerHint((__int64)Context);
         SystemPowerResumeLatency = RaidAdapterGetSystemPowerResumeLatency(SystemPowerHint);
-        RaCallMiniportAdapterControl((__int64)(Context + 376), 12LL, (__int64)v61);
+        RaCallMiniportAdapterControl((__int64)(Context + 376), 12LL, (__int64)v60);
         goto LABEL_75;
       }
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -429,9 +428,9 @@ LABEL_85:
           Context,
           *(_QWORD *)Sizea);
       }
-      v35 = *v30;
+      v34 = *v30;
       *((_QWORD *)Context + 623) = 0LL;
-      PoUnregisterPowerSettingCallback(v35);
+      PoUnregisterPowerSettingCallback(v34);
     }
     *v30 = 0LL;
 LABEL_75:
@@ -478,8 +477,8 @@ LABEL_78:
   }
 LABEL_86:
   Context[110] &= ~0x80u;
-  v37 = *((_QWORD *)Context + 620);
-  if ( v37 && (*(_DWORD *)(v37 + 20) & 4) != 0 )
+  v36 = *((_QWORD *)Context + 620);
+  if ( v36 && (*(_DWORD *)(v36 + 20) & 4) != 0 )
   {
     RaidAdapterPoFxIdleComponent((__int64)Context, 0, 0);
     *(_DWORD *)(*((_QWORD *)Context + 620) + 20LL) &= ~4u;

@@ -15,7 +15,7 @@
 __int64 __fastcall NtUserDrawIconEx(
         Gre::Base *a1,
         unsigned int a2,
-        unsigned int a3,
+        LONG a3,
         __int64 a4,
         int a5,
         int a6,
@@ -27,29 +27,24 @@ __int64 __fastcall NtUserDrawIconEx(
 {
   int v15; // edi
   __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  struct tagCURSOR *v19; // rax
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
+  struct tagCURSOR *v17; // rax
+  __int64 v18; // rdx
+  __int64 v19; // rcx
   struct tagCURSOR *VirtualizedDpiCursor; // rax
   struct tagCURSOR *AnimatedCursorFrame; // rsi
   __int64 CurrentProcessWow64Process; // rax
-  __int64 v28; // r9
-  _BYTE v29[8]; // [rsp+60h] [rbp-28h] BYREF
-  __int64 v30; // [rsp+68h] [rbp-20h]
+  _BYTE v24[8]; // [rsp+60h] [rbp-28h] BYREF
+  __int64 v25; // [rsp+68h] [rbp-20h]
 
   v15 = 1;
   EnterCrit(0LL, 1LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v29, v16, v17, v18);
-  v19 = (struct tagCURSOR *)HMValidateHandleWithDescriptor(a4, 3u, 0);
-  if ( !v19 )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v24, v16);
+  v17 = (struct tagCURSOR *)HMValidateHandleWithDescriptor(a4, 3u, 0);
+  if ( !v17 )
   {
     goto LABEL_9;
   }
-  VirtualizedDpiCursor = GetVirtualizedDpiCursor(v19, v20, v22, v23);
+  VirtualizedDpiCursor = GetVirtualizedDpiCursor(v17, v18);
   AnimatedCursorFrame = VirtualizedDpiCursor;
   if ( !a10 )
   {
@@ -64,7 +59,7 @@ __int64 __fastcall NtUserDrawIconEx(
     *(_QWORD *)Address = *((_QWORD *)AnimatedCursorFrame + 11);
     *((_QWORD *)Address + 1) = *((_QWORD *)AnimatedCursorFrame + 12);
     *((_QWORD *)Address + 4) = *((_QWORD *)AnimatedCursorFrame + 16);
-    GetVirtualizedCursorSize(AnimatedCursorFrame, Address + 6, Address + 7, v28);
+    GetVirtualizedCursorSize(AnimatedCursorFrame, Address + 6, Address + 7);
     *((_DWORD *)Address + 4) = *((_DWORD *)AnimatedCursorFrame + 35);
     *((_DWORD *)Address + 5) = *((_DWORD *)AnimatedCursorFrame + 36);
   }
@@ -74,11 +69,11 @@ LABEL_9:
     v15 = 0;
   }
 LABEL_4:
-  if ( v29[0] )
+  if ( v24[0] )
   {
-    v21 = v30;
-    --*(_DWORD *)(v30 + 28);
+    v19 = v25;
+    --*(_DWORD *)(v25 + 28);
   }
-  UserSessionSwitchLeaveCrit(v21, v20);
+  UserSessionSwitchLeaveCrit(v19, v18);
   return v15;
 }

@@ -13,9 +13,8 @@
  *     ShellExecuteExW
  */
 
-__int64 __fastcall CTasksFolder::_ExecuteApplet(HINSTANCE *this, const struct _ITEMID_CHILD *a2, HWND a3, __int64 a4)
+__int64 __fastcall CTasksFolder::_ExecuteApplet(HINSTANCE *this, const struct _ITEMID_CHILD *a2, HWND a3, char a4)
 {
-  char v5; // r15
   int AppletIDListFromTaskIDList; // ebx
   bool v8; // si
   const struct _ITEMIDLIST_ABSOLUTE *v9; // rdi
@@ -24,12 +23,10 @@ __int64 __fastcall CTasksFolder::_ExecuteApplet(HINSTANCE *this, const struct _I
   struct _ITEMIDLIST_ABSOLUTE *v13; // [rsp+28h] [rbp-61h] BYREF
   SHELLEXECUTEINFOW pExecInfo; // [rsp+30h] [rbp-59h] BYREF
 
-  v5 = a4;
   AppletIDListFromTaskIDList = CTasksFolder::_GetAppletIDListFromTaskIDList(
                                  (CTasksFolder *)this,
                                  a2,
-                                 (LPITEMIDLIST *)&v13,
-                                 a4);
+                                 (LPITEMIDLIST *)&v13);
   if ( AppletIDListFromTaskIDList >= 0 )
   {
     v8 = (unsigned int)CPL_GetPreferredView() == 0;
@@ -47,7 +44,7 @@ __int64 __fastcall CTasksFolder::_ExecuteApplet(HINSTANCE *this, const struct _I
       pExecInfo.fMask = 68157452;
       pExecInfo.nShow = 1;
       pExecInfo.hwnd = a3;
-      if ( v5 )
+      if ( a4 )
       {
         pExecInfo.hInstApp = this[7];
         pExecInfo.fMask = 202375180;

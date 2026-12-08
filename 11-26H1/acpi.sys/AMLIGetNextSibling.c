@@ -8,12 +8,11 @@
 
 __int64 __fastcall AMLIGetNextSibling(__int64 **a1)
 {
-  __int64 v2; // rdx
   __int64 SiblingNoLock; // rbx
-  KIRQL v4; // dl
+  KIRQL v3; // dl
 
-  LOBYTE(v2) = ExAcquireSpinLockShared(&ACPINamespaceLock);
-  SiblingNoLock = AMLIGetNextSiblingNoLock(a1, v2);
-  ExReleaseSpinLockShared(&ACPINamespaceLock, v4);
+  ExAcquireSpinLockShared(&ACPINamespaceLock);
+  SiblingNoLock = AMLIGetNextSiblingNoLock(a1);
+  ExReleaseSpinLockShared(&ACPINamespaceLock, v3);
   return SiblingNoLock;
 }

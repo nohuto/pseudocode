@@ -78,7 +78,7 @@ __int64 __fastcall IopLiveDumpCaptureMemoryPages(__int64 a1)
       memset_0(*(void **)&HvlpLocalCrashdumpArea, 0, (unsigned int)HvlpCrashDumpAreaSize);
     }
     *(_QWORD *)(a1 + 480) = IopLiveDumpGetMillisecondCounter(0) - v3;
-    IopLiveDumpTraceCaptureMemoryPages(a1);
+    IopLiveDumpTraceCaptureMemoryPages();
   }
   SaveSupervisorState = 0;
   if ( (unsigned int)dword_140E06EA0 > 5 && tlgKeywordOn((__int64)&dword_140E06EA0, 0x400000000000LL) )

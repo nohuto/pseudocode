@@ -108,20 +108,20 @@ __int64 __fastcall xxxDispatchMessage(struct tagMSG *a1)
   __int64 v5; // rcx
   struct tagTHREADINFO *v6; // rax
   __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  unsigned __int64 v10; // rcx
-  UINT v11; // eax
-  __int64 v12; // rax
-  UINT v13; // ecx
-  int v14; // edi
-  int v15; // r12d
-  unsigned int *v16; // rax
-  int v17; // r13d
-  unsigned int v18; // r15d
-  UINT v19; // eax
-  int v20; // r15d
-  __int64 v21; // r15
+  unsigned __int64 v8; // rcx
+  UINT v9; // eax
+  __int64 v10; // rax
+  UINT v11; // ecx
+  int v12; // edi
+  int v13; // r12d
+  unsigned int *v14; // rax
+  int v15; // r13d
+  int v16; // r8d
+  unsigned int v17; // r15d
+  int v18; // eax
+  int v19; // r15d
+  __int64 v20; // r15
+  char v21; // r8
   __int64 Destination; // r15
   UINT v23; // eax
   __int64 v24; // rax
@@ -138,33 +138,27 @@ __int64 __fastcall xxxDispatchMessage(struct tagMSG *a1)
   WPARAM *p_wParam; // r12
   __int64 v37; // rdx
   __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // r9
-  UINT v41; // eax
-  struct tagTHREADINFO *v42; // rcx
-  __int64 v43; // r8
-  __int64 v44; // r9
-  __int64 v45; // rcx
-  __int64 v46; // r8
-  __int64 v47; // r9
+  UINT v39; // eax
+  struct tagTHREADINFO *v40; // rcx
+  __int64 v41; // rcx
   __int64 UserSessionState; // rax
-  __int64 v49; // rax
-  int v50; // r12d
-  __int64 v51; // rdi
-  __int64 v52; // rdx
+  __int64 v43; // rax
+  int v44; // r12d
+  __int64 v45; // rdi
+  __int64 v46; // rdx
+  __int64 v47; // rcx
+  void *v48; // rax
+  __int64 v49; // rdx
+  __int64 v50; // rcx
+  __int64 v51; // rcx
+  __int64 (__fastcall *v52)(int, int, int, int, __int64, __int64); // rdi
   __int64 v53; // rcx
-  void *v54; // rax
-  __int64 v55; // rdx
-  __int64 v56; // rcx
-  __int64 v57; // rcx
-  __int64 (__fastcall *v58)(int, int, int, int, __int64, __int64); // rdi
-  __int64 v59; // rcx
-  __int64 (__fastcall *v60)(int, int, int, int, __int64, __int64); // rdi
-  __int64 v61; // [rsp+28h] [rbp-70h]
-  __int64 v62; // [rsp+28h] [rbp-70h]
+  __int64 (__fastcall *v54)(int, int, int, int, __int64, __int64); // rdi
+  __int64 v55; // [rsp+28h] [rbp-70h]
+  __int64 v56; // [rsp+28h] [rbp-70h]
   ULONG_PTR BugCheckParameter3[9]; // [rsp+50h] [rbp-48h] BYREF
   UINT message; // [rsp+A0h] [rbp+8h] BYREF
-  unsigned int v65; // [rsp+A8h] [rbp+10h]
+  unsigned int v59; // [rsp+A8h] [rbp+10h]
 
   message = a1->message;
   v1 = message;
@@ -176,8 +170,8 @@ __int64 __fastcall xxxDispatchMessage(struct tagMSG *a1)
     v4 = (struct tagWND *)ValidateHwnd((__int64)a1->hwnd);
     if ( !v4 )
     {
-      LOBYTE(v56) = *((_BYTE *)PtiCurrent() + 1480);
-      EtwTraceEndDispatchMessage(v56, v1);
+      LOBYTE(v50) = *((_BYTE *)PtiCurrent() + 1480);
+      EtwTraceEndDispatchMessage(v50, v1);
       return 0LL;
     }
   }
@@ -195,20 +189,20 @@ LABEL_61:
 LABEL_7:
       v6 = PtiCurrent();
       BugCheckParameter3[0] = *((_QWORD *)v6 + 56);
-      v10 = (unsigned __int64)BugCheckParameter3;
+      v8 = (unsigned __int64)BugCheckParameter3;
       *((_QWORD *)v6 + 56) = BugCheckParameter3;
       BugCheckParameter3[1] = (ULONG_PTR)v4;
       if ( v4 )
       {
         HMLockObject((__int64)v4);
       }
-      v11 = a1->message;
-      if ( (v11 == 275 || v11 == 280) && a1->lParam )
+      v9 = a1->message;
+      if ( (v9 == 275 || v9 == 280) && a1->lParam )
       {
-        if ( v11 == 280 )
+        if ( v9 == 280 )
         {
           v27 = 0LL;
-          SystemTimer = FindSystemTimer(a1, v4, v8, v9);
+          SystemTimer = FindSystemTimer(a1, v4);
           v31 = SystemTimer;
           if ( SystemTimer )
           {
@@ -229,12 +223,12 @@ LABEL_7:
           }
           goto LABEL_27;
         }
-        v42 = PtiCurrent();
-        if ( (_InterlockedCompareExchange((volatile signed __int32 *)v42 + 130, 0, 0) & 4) == 0
-          && (unsigned int)ValidateTimerCallback((__int64)v42, a1->lParam, v43, v44) )
+        v40 = PtiCurrent();
+        if ( (_InterlockedCompareExchange((volatile signed __int32 *)v40 + 130, 0, 0) & 4) == 0
+          && (unsigned int)ValidateTimerCallback((__int64)v40, a1->lParam) )
         {
-          UserSessionState = W32GetUserSessionState(v45, v7, v46, v47);
-          v49 = SfnDWORD(
+          UserSessionState = W32GetUserSessionState(v41, v7);
+          v43 = SfnDWORD(
                   (__int64 *)v4,
                   275LL,
                   a1->wParam,
@@ -242,7 +236,7 @@ LABEL_7:
                   a1->lParam,
                   *(_QWORD *)(*(_QWORD *)(UserSessionState + 21040) + 752LL));
 LABEL_56:
-          v27 = v49;
+          v27 = v43;
           goto LABEL_27;
         }
         goto LABEL_39;
@@ -251,19 +245,19 @@ LABEL_56:
       {
         goto LABEL_39;
       }
-      if ( v11 != 15
-        || (v12 = *((_QWORD *)v4 + 5),
-            v13 = *(_DWORD *)(v12 + 232),
-            v14 = *(_DWORD *)(v12 + 28),
-            v15 = *(_DWORD *)(v12 + 24),
-            *(_BYTE *)(v12 + 18) |= 0x40u,
-            message = v13,
+      if ( v9 != 15
+        || (v10 = *((_QWORD *)v4 + 5),
+            v11 = *(_DWORD *)(v10 + 232),
+            v12 = *(_DWORD *)(v10 + 28),
+            v13 = *(_DWORD *)(v10 + 24),
+            *(_BYTE *)(v10 + 18) |= 0x40u,
+            message = v11,
             !(unsigned int)IsWindowDesktopComposed((__int64)v4)) )
       {
 LABEL_17:
-        v21 = *((_QWORD *)v4 + 5);
-        LOBYTE(v8) = *(_BYTE *)(v21 + 18);
-        if ( (v8 & 4) != 0 )
+        v20 = *((_QWORD *)v4 + 5);
+        v21 = *(_BYTE *)(v20 + 18);
+        if ( (v21 & 4) != 0 )
         {
           v33 = a1->message;
           if ( (unsigned int)v33 >= 0x400 )
@@ -275,14 +269,14 @@ LABEL_17:
             v34 = (__int64 (__fastcall *)(__int64 *, __int64, __int64, __int64, __int64, __int64))gapfnScSendMessage[(unsigned __int8)MessageTable[v33]];
           }
           v7 = (__int64)SfnINWPARAMCHAR;
-          if ( (char *)v34 == (char *)SfnINWPARAMCHAR && (v8 & 8) != 0 )
+          if ( (char *)v34 == (char *)SfnINWPARAMCHAR && (v21 & 8) != 0 )
           {
             RtlMBMessageWParamCharToWCS(v33, (CHAR *)&a1->wParam);
           }
           v35 = *(_QWORD *)(*((_QWORD *)v4 + 5) + 120LL);
           if ( v35 < 4 )
           {
-            v49 = ((__int64 (__fastcall *)(struct tagWND *, _QWORD, WPARAM, LPARAM))(&gServerHandlers)[v35])(
+            v43 = ((__int64 (__fastcall *)(struct tagWND *, _QWORD, WPARAM, LPARAM))(&gServerHandlers)[v35])(
                     v4,
                     a1->message,
                     a1->wParam,
@@ -297,51 +291,51 @@ LABEL_27:
           EtwTraceEndDispatchMessage(v28, v1);
           return v27;
         }
-        Destination = *(_QWORD *)(v21 + 120);
+        Destination = *(_QWORD *)(v20 + 120);
         v23 = a1->message;
-        if ( (v8 & 8) != 0 )
+        if ( (v21 & 8) != 0 )
         {
           p_wParam = &a1->wParam;
           RtlWCSMessageWParamCharToMB(v23, (__int64)&a1->wParam);
-          v41 = a1->message;
-          if ( v41 == 576 || v41 == 281 )
+          v39 = a1->message;
+          if ( v39 == 576 || v39 == 281 )
           {
-            v59 = (unsigned __int8)MessageTable[(unsigned __int16)v41];
-            v60 = gapfnScSendMessage[v59];
-            v62 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v59, v37, v39, v40) + 21040) + 752LL);
-            v26 = ((__int64 (__fastcall *)(struct tagWND *, _QWORD, WPARAM, LPARAM, __int64, __int64, int, _QWORD))v60)(
+            v53 = (unsigned __int8)MessageTable[(unsigned __int16)v39];
+            v54 = gapfnScSendMessage[v53];
+            v56 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v53, v37) + 21040) + 752LL);
+            v26 = ((__int64 (__fastcall *)(struct tagWND *, _QWORD, WPARAM, LPARAM, __int64, __int64, int, _QWORD))v54)(
                     v4,
                     a1->message,
                     *p_wParam,
                     a1->lParam,
                     Destination,
-                    v62,
+                    v56,
                     1,
                     0LL);
             goto LABEL_23;
           }
-          v24 = W32GetUserSessionState(v38, v37, v39, v40);
+          v24 = W32GetUserSessionState(v38, v37);
           wParam = *p_wParam;
         }
         else
         {
           if ( v23 == 576 || v23 == 281 )
           {
-            v57 = (unsigned __int8)MessageTable[(unsigned __int16)v23];
-            v58 = gapfnScSendMessage[v57];
-            v61 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v57, v7, v8, v9) + 21040) + 752LL);
-            v26 = ((__int64 (__fastcall *)(struct tagWND *, _QWORD, WPARAM, LPARAM, __int64, __int64, int, _QWORD))v58)(
+            v51 = (unsigned __int8)MessageTable[(unsigned __int16)v23];
+            v52 = gapfnScSendMessage[v51];
+            v55 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v51, v7) + 21040) + 752LL);
+            v26 = ((__int64 (__fastcall *)(struct tagWND *, _QWORD, WPARAM, LPARAM, __int64, __int64, int, _QWORD))v52)(
                     v4,
                     a1->message,
                     a1->wParam,
                     a1->lParam,
                     Destination,
-                    v61,
+                    v55,
                     1,
                     0LL);
             goto LABEL_23;
           }
-          v24 = W32GetUserSessionState(v10, v7, v8, v9);
+          v24 = W32GetUserSessionState(v8, v7);
           wParam = a1->wParam;
         }
         v26 = SfnDWORD(
@@ -362,57 +356,56 @@ LABEL_23:
         }
         goto LABEL_27;
       }
-      v16 = (unsigned int *)*((_QWORD *)v4 + 5);
-      v17 = v16[7];
-      v7 = v16[6];
-      v10 = v14 ^ (unsigned int)v17;
-      v8 = v16[58];
-      v18 = v16[6];
-      LODWORD(v16) = v16[58];
-      v65 = v10;
-      v19 = message ^ (unsigned int)v16;
-      v20 = v15 ^ v18;
-      if ( !(_DWORD)v10 )
+      v14 = (unsigned int *)*((_QWORD *)v4 + 5);
+      v15 = v14[7];
+      v7 = v14[6];
+      v8 = v12 ^ (unsigned int)v15;
+      v16 = v14[58];
+      v17 = v14[6];
+      v59 = v8;
+      v18 = message ^ v16;
+      v19 = v13 ^ v17;
+      if ( !(_DWORD)v8 )
       {
-        if ( v20 )
+        if ( v19 )
         {
           goto LABEL_52;
         }
-        if ( !v19 )
+        if ( !v18 )
         {
           goto LABEL_17;
         }
       }
-      if ( (v10 & 0xB9CF0000) != 0 )
+      if ( (v8 & 0xB9CF0000) != 0 )
       {
-        v50 = -16;
+        v44 = -16;
         goto LABEL_49;
       }
 LABEL_52:
-      if ( (v20 & 0x4E27A9) != 0 )
+      if ( (v19 & 0x4E27A9) != 0 )
       {
-        v50 = -20;
-        v17 = v7;
+        v44 = -20;
+        v15 = v7;
       }
       else
       {
-        if ( (v19 & 0x372C0) == 0 )
+        if ( (v18 & 0x372C0) == 0 )
         {
           goto LABEL_50;
         }
-        v50 = -268435456;
-        v17 = v8;
+        v44 = -268435456;
+        v15 = v16;
       }
 LABEL_49:
       DirtyVisRgnTrackers(v4, v7);
-      v51 = *(_QWORD *)v4;
-      v54 = (void *)ReferenceDwmApiPort(v53, v52);
-      DwmAsyncChildStyleChange(v54, v51, v50, v17);
-      v10 = v65;
+      v45 = *(_QWORD *)v4;
+      v48 = (void *)ReferenceDwmApiPort(v47, v46);
+      DwmAsyncChildStyleChange(v48, v45, v44, v15);
+      v8 = v59;
 LABEL_50:
-      if ( (v10 & 0x1C40000) != 0 || (v20 & 0x200A0381) != 0 )
+      if ( (v8 & 0x1C40000) != 0 || (v19 & 0x200A0381) != 0 )
       {
-        WindowMargins::CheckForChanges(v4, 1LL, v8, v9);
+        WindowMargins::CheckForChanges(v4, 1LL);
       }
       goto LABEL_17;
     }
@@ -428,6 +421,6 @@ LABEL_50:
   }
 LABEL_57:
   UserSetLastError(1159);
-  CEtwTraceDispatchMessage::~CEtwTraceDispatchMessage((CEtwTraceDispatchMessage *)&message, v55);
+  CEtwTraceDispatchMessage::~CEtwTraceDispatchMessage((CEtwTraceDispatchMessage *)&message, v49);
   return 0LL;
 }

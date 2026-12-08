@@ -43,7 +43,7 @@ void __fastcall StorpTraceLoggingTelemetryTimerDpcRoutine(
   v6 = &g_StorpTraceLoggingDeviceHealthTimerDpc;
   if ( Dpc == &g_StorpTraceLoggingDeviceHealthTimerDpc )
   {
-    StorpLogStatistics(0x80u);
+    StorpLogStatistics(128);
     v7 = g_StorpTraceLoggingDeviceHealthPeriod;
     v8 = &g_StorpTraceLoggingDeviceHealthTimer;
     v9 = 300000;
@@ -54,7 +54,7 @@ LABEL_15:
   v6 = &g_StorpTraceLoggingHierarchicalResetTimerDpc;
   if ( Dpc == &g_StorpTraceLoggingHierarchicalResetTimerDpc )
   {
-    StorpLogStatistics(3u);
+    StorpLogStatistics(3);
     v10.QuadPart = -138000000000LL;
     v8 = &g_StorpTraceLoggingHierarchicalResetTimer;
     v9 = 300000;
@@ -69,13 +69,13 @@ LABEL_15:
       {
         return;
       }
-      StorpLogStatistics(0x100u);
+      StorpLogStatistics(256);
       v7 = g_StorpTraceLoggingDeviceLogPagesPeriod;
       v8 = &g_StorpTraceLoggingDeviceLogPagesTimer;
       v9 = 900000;
       goto LABEL_15;
     }
-    StorpLogStatistics(8u);
+    StorpLogStatistics(8);
     v10.QuadPart = -864000000000LL;
     v8 = &g_StorpTraceLoggingDailyTimer;
     v9 = 900000;

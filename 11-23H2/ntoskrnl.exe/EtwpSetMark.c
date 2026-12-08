@@ -16,12 +16,13 @@ __int64 __fastcall EtwpSetMark(__int64 a1, _DWORD *a2, unsigned int a3, char a4,
 {
   unsigned int v8; // ebx
   char v9; // r12
-  _DWORD *v11; // [rsp+48h] [rbp-40h] BYREF
-  unsigned int v12; // [rsp+50h] [rbp-38h]
-  int v13; // [rsp+54h] [rbp-34h]
-  __int64 *v14; // [rsp+58h] [rbp-30h]
-  int v15; // [rsp+60h] [rbp-28h]
-  int v16; // [rsp+64h] [rbp-24h]
+  __int64 v11; // [rsp+38h] [rbp-50h]
+  _DWORD *v12; // [rsp+48h] [rbp-40h] BYREF
+  unsigned int v13; // [rsp+50h] [rbp-38h]
+  int v14; // [rsp+54h] [rbp-34h]
+  __int64 *v15; // [rsp+58h] [rbp-30h]
+  int v16; // [rsp+60h] [rbp-28h]
+  int v17; // [rsp+64h] [rbp-24h]
 
   v8 = 0;
   if ( a3 > 4 )
@@ -52,21 +53,22 @@ __int64 __fastcall EtwpSetMark(__int64 a1, _DWORD *a2, unsigned int a3, char a4,
           v8 = -1073741727;
         }
       }
-      v11 = a2 + 1;
-      v12 = a3 - 4;
-      v13 = 0;
-      v14 = &EtwpNull;
-      v15 = 2;
-      v16 = 0;
+      v12 = a2 + 1;
+      v13 = a3 - 4;
+      v14 = 0;
+      v15 = &EtwpNull;
+      v16 = 2;
+      v17 = 0;
+      LOBYTE(v11) = PreviousMode;
       EtwpLogSystemEventUnsafe(
         *(_QWORD *)(a1 + 1096),
-        (__int64)&v11,
+        (__int64)&v12,
         (__int64)KeGetCurrentThread(),
         *(_DWORD *)a1,
         2u,
         3874,
         0x3100u,
-        PreviousMode);
+        v11);
       if ( v9 )
       {
         MmIdentifyPhysicalMemory(*(_QWORD *)(a1 + 1096), *(_DWORD *)a1, 629, 1);

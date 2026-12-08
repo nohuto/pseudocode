@@ -25,7 +25,7 @@ void __fastcall PspDeleteCpuPartition(__int64 a1)
   ObfDereferenceObjectWithTag(*(PVOID *)(a1 + 8), 'PpsP');
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire((__int64)&PspCpuPartitionListLock, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&PspCpuPartitionListLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&PspCpuPartitionListLock, 0LL);
   v5 = v3;
   if ( v4 )

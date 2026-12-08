@@ -16,7 +16,7 @@ __int64 __fastcall IsParentBandValid(__int64 a1, __int64 a2)
   __int64 v6; // rcx
   unsigned int v7; // eax
 
-  LOBYTE(v2) = IsTopLevelParent(a2, a2, a2);
+  LOBYTE(v2) = IsTopLevelParent(a2);
   if ( v2 )
   {
     return 1LL;

@@ -62,7 +62,7 @@ LABEL_6:
     if ( v11 )
     {
       v13 = v11 + 44;
-      v14 = KeAbPreAcquire((__int64)(v11 + 44), 0LL, 0LL);
+      v14 = KeAbPreAcquire((__int64)(v11 + 44), 0LL);
       if ( _InterlockedCompareExchange64(v13, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v13, 0, v14, (__int64)v13);

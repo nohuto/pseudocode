@@ -24,15 +24,14 @@ __int64 *__fastcall std::vector<std::pair<unsigned long,Microsoft::WRL::ComPtr<I
   unsigned __int64 v9; // rsi
   unsigned __int64 size_of; // rax
   __int64 *v11; // rax
-  __int64 v12; // r9
-  __int64 *v13; // rdi
-  __int64 *v14; // r15
-  char *v15; // rdx
-  __int64 *v16; // r8
-  char *v17; // rcx
+  __int64 *v12; // rdi
+  __int64 *v13; // r15
+  char *v14; // rdx
+  __int64 *v15; // r8
+  char *v16; // rcx
   __int64 *result; // rax
-  __int64 *v19; // [rsp+28h] [rbp-40h]
-  __int64 *v20; // [rsp+70h] [rbp+8h]
+  __int64 *v18; // [rsp+28h] [rbp-40h]
+  __int64 *v19; // [rsp+70h] [rbp+8h]
 
   v6 = (unsigned __int64)&a2[-*(_QWORD *)a1];
   v7 = (__int64)(*(_QWORD *)(a1 + 8) - *(_QWORD *)a1) >> 4;
@@ -44,35 +43,34 @@ __int64 *__fastcall std::vector<std::pair<unsigned long,Microsoft::WRL::ComPtr<I
   v9 = std::vector<tagRECT>::_Calculate_growth((_QWORD *)a1, v8);
   size_of = std::_Get_size_of_n<16>(v9);
   v11 = (__int64 *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-  v13 = v11;
-  v19 = v11;
-  v14 = (__int64 *)((char *)v11 + (v6 & 0xFFFFFFFFFFFFFFF0uLL));
+  v12 = v11;
+  v18 = v11;
+  v13 = (__int64 *)((char *)v11 + (v6 & 0xFFFFFFFFFFFFFFF0uLL));
   try
   {
     std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>(
-      v14,
+      v13,
       a3,
-      a4,
-      v12);
-    v20 = v14;
-    v15 = *(char **)(a1 + 8);
-    v16 = v13;
-    v17 = *(char **)a1;
-    if ( a2 != v15 )
+      a4);
+    v19 = v13;
+    v14 = *(char **)(a1 + 8);
+    v15 = v12;
+    v16 = *(char **)a1;
+    if ( a2 != v14 )
     {
       std::_Uninitialized_move<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>> *,std::allocator<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>>>(
-        v17,
+        v16,
         a2,
-        v13);
-      v20 = v13;
-      v16 = v14 + 2;
-      v15 = *(char **)(a1 + 8);
-      v17 = a2;
+        v12);
+      v19 = v12;
+      v15 = v13 + 2;
+      v14 = *(char **)(a1 + 8);
+      v16 = a2;
     }
     std::_Uninitialized_move<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>> *,std::allocator<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>>>(
-      v17,
-      v15,
-      v16);
+      v16,
+      v14,
+      v15);
     if ( *(_QWORD *)a1 )
     {
       std::_Destroy_range<std::allocator<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>>>(
@@ -82,17 +80,17 @@ __int64 *__fastcall std::vector<std::pair<unsigned long,Microsoft::WRL::ComPtr<I
         *(void **)a1,
         (struct std::nothrow_t *)((*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFF0uLL));
     }
-    *(_QWORD *)a1 = v13;
-    *(_QWORD *)(a1 + 8) = &v13[2 * v8];
-    *(_QWORD *)(a1 + 16) = &v13[2 * v9];
-    result = v14;
+    *(_QWORD *)a1 = v12;
+    *(_QWORD *)(a1 + 8) = &v12[2 * v8];
+    *(_QWORD *)(a1 + 16) = &v12[2 * v9];
+    result = v13;
   }
   catch ( ... )
   {
     std::_Destroy_range<std::allocator<std::pair<unsigned long,Microsoft::WRL::ComPtr<INotesManagerCallback>>>>(
-      v20,
-      v14 + 2);
-    std::_Deallocate<16,0>(v19, (struct std::nothrow_t *)(16 * v9));
+      v19,
+      v13 + 2);
+    std::_Deallocate<16,0>(v18, (struct std::nothrow_t *)(16 * v9));
     throw;
   }
   return result;

@@ -43,7 +43,7 @@ __int64 __fastcall MiGetPageChain(
         __int64 a2,
         unsigned __int64 a3,
         int a4,
-        unsigned int a5,
+        int a5,
         int a6,
         ULONG_PTR a7,
         unsigned __int64 *a8)
@@ -146,7 +146,7 @@ __int64 __fastcall MiGetPageChain(
   unsigned __int64 v105; // [rsp+80h] [rbp-1A8h]
   int v106; // [rsp+88h] [rbp-1A0h]
   volatile signed __int32 *p_PageColor; // [rsp+90h] [rbp-198h]
-  unsigned __int64 v108; // [rsp+98h] [rbp-190h]
+  __int64 v108; // [rsp+98h] [rbp-190h]
   __int64 v109; // [rsp+A0h] [rbp-188h]
   __int64 v110; // [rsp+A8h] [rbp-180h]
   unsigned __int64 v111; // [rsp+B0h] [rbp-178h]
@@ -409,7 +409,7 @@ LABEL_15:
     v42 = *(_DWORD *)(qword_140C65B60
                     + 376LL
                     * *((unsigned int *)MiSearchNumaNodeTable(0xAAAAAAAAAAAAAAABuLL * ((__int64)(48 * Page) >> 4)) + 2)
-                    + 4 * ((int)a5 + 4 * ((unsigned __int64)*v25 >> 6))
+                    + 4 * (a5 + 4 * ((unsigned __int64)*v25 >> 6))
                     + 112);
     v106 = v42;
     if ( v42 != v26 )
@@ -443,7 +443,7 @@ LABEL_15:
               ValidPte |= 0x8000000000000000uLL;
             }
             *v75 = ValidPte;
-            MiWritePteShadow((__int64)v75, ValidPte);
+            MiWritePteShadow((__int64)v75);
 LABEL_115:
             KeZeroPages(v74, 0x1000uLL);
             v77 = ZeroPte;
@@ -456,7 +456,7 @@ LABEL_115:
                   v77 = ZeroPte | 0x8000000000000000uLL;
                 }
                 *v75 = v77;
-                MiWritePteShadow((__int64)v75, v77);
+                MiWritePteShadow((__int64)v75);
                 goto LABEL_117;
               }
               if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

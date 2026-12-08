@@ -33,7 +33,7 @@ __int64 __fastcall CEndpointCharacteristics::GetConnectorProcessingModeCharacter
   void ****v14; // rbx
   __int64 v15; // rsi
   const struct tWAVEFORMATEX **v16; // rdi
-  unsigned int v17; // r8d
+  int v17; // r8d
   unsigned int v18; // r9d
   __int64 v19; // r15
   __int64 v20; // r13
@@ -42,7 +42,7 @@ __int64 __fastcall CEndpointCharacteristics::GetConnectorProcessingModeCharacter
   unsigned int v24; // [rsp+70h] [rbp-41h] BYREF
   unsigned int v25; // [rsp+74h] [rbp-3Dh] BYREF
   unsigned int v26; // [rsp+78h] [rbp-39h] BYREF
-  unsigned int v27; // [rsp+7Ch] [rbp-35h]
+  int v27; // [rsp+7Ch] [rbp-35h]
   __int128 v28; // [rsp+80h] [rbp-31h] BYREF
   int v29[2]; // [rsp+90h] [rbp-21h] BYREF
   __int64 v30; // [rsp+98h] [rbp-19h]
@@ -154,8 +154,7 @@ LABEL_21:
     {
       std::vector<std::unique_ptr<CConnectorProcessingModeCharacteristics>>::push_back(
         a7,
-        (CConnectorProcessingModeCharacteristics **)&v28,
-        v27);
+        (CConnectorProcessingModeCharacteristics **)&v28);
     }
   }
   if ( v15 != v30 )

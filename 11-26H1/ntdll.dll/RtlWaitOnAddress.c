@@ -78,7 +78,7 @@ NTSTATUS RtlWaitOnAddress(volatile void *Address, PVOID CompareAddress, SIZE_T A
   }
   if ( (((unsigned __int8)v15 ^ (unsigned __int8)i) & 2) != 0 )
   {
-    RtlpOptimizeWaitOnAddressWaitList((volatile signed __int64 *)v12 + 116, (__int64)p_Addressa);
+    RtlpOptimizeWaitOnAddressWaitList((volatile signed __int64 *)v12 + 116);
   }
   v17 = AddressSize - 1;
   if ( v17 )

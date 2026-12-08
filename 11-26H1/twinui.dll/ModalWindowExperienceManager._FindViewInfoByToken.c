@@ -19,23 +19,20 @@ __int64 __fastcall ModalWindowExperienceManager::_FindViewInfoByToken(
         __int64 *a3)
 {
   __int64 v4; // rbx
-  __int64 v5; // r8
-  _QWORD *v6; // rax
-  __int64 v8; // rax
+  _QWORD *v5; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v10; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
 
   v4 = a1 + 384;
   std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfoAuto>,std::_Uhash_compare<__int64,std::hash<__int64>,std::equal_to<__int64>>,std::allocator<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>,0>>::find(
     (_QWORD *)(a1 + 384),
-    &v10,
+    &v8,
     a2);
-  v6 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+  v5 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                    v4,
-                   &v11,
-                   v5);
-  if ( v10 == *v6 )
+                   &v9);
+  if ( v8 == *v5 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
@@ -46,8 +43,8 @@ __int64 __fastcall ModalWindowExperienceManager::_FindViewInfoByToken(
   }
   else
   {
-    v8 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v10);
-    std::shared_ptr<ViewInfoAuto>::operator=(a3, v8 + 8);
+    std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v8);
+    std::shared_ptr<ViewInfoAuto>::operator=(a3);
     return 0LL;
   }
 }

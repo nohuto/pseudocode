@@ -317,7 +317,7 @@ LABEL_29:
   }
   if ( v13 )
   {
-    MiPruneProcessLargePageCaches((unsigned __int64)a1, 0);
+    MiPruneProcessLargePageCaches((__int64)a1, 0);
   }
   return v5;
 }

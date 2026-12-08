@@ -67,35 +67,28 @@ __int64 __fastcall VIDMM_DMA_POOL::AddDmaBufferToPool(VIDMM_DMA_POOL *this, SIZE
   PVOID v44; // rax
   __int64 v45; // rax
   __int64 v46; // rax
-  __int64 v47; // rdi
-  __int64 v48; // rcx
-  __int64 v49; // r8
-  const wchar_t *v50; // r9
+  __int64 v47; // rcx
+  __int64 v48; // r8
+  __int64 v49; // rcx
+  __int64 v50; // r8
   __int64 v51; // rcx
   __int64 v52; // r8
-  __int64 v53; // rdi
-  __int64 v54; // rcx
-  __int64 v55; // r8
-  const wchar_t *v56; // r9
-  __int64 v57; // rcx
-  __int64 v58; // r8
-  PHYSICAL_ADDRESS v59; // r8
+  __int64 v53; // rdx
+  PHYSICAL_ADDRESS v54; // r8
   PVOID ContiguousNodeMemory; // rax
-  __int64 v61; // rdi
-  __int64 v62; // rcx
-  __int64 v63; // r8
-  const wchar_t *v64; // r9
-  _KEVENT *v65; // rdx
-  struct _VIDMM_GLOBAL_ALLOC *v66; // r8
-  void *v67; // rcx
-  unsigned __int64 v68; // [rsp+A0h] [rbp-58h] BYREF
-  unsigned __int64 v69; // [rsp+A8h] [rbp-50h] BYREF
-  struct _VIDMM_MULTI_ALLOC *v70; // [rsp+B0h] [rbp-48h] BYREF
-  unsigned __int8 v71; // [rsp+100h] [rbp+8h] BYREF
+  __int64 v56; // rcx
+  __int64 v57; // r8
+  _KEVENT *v58; // rdx
+  struct _VIDMM_GLOBAL_ALLOC *v59; // r8
+  void *v60; // rcx
+  unsigned __int64 v61; // [rsp+A0h] [rbp-58h] BYREF
+  unsigned __int64 v62; // [rsp+A8h] [rbp-50h] BYREF
+  struct _VIDMM_MULTI_ALLOC *v63; // [rsp+B0h] [rbp-48h] BYREF
+  unsigned __int8 v64; // [rsp+100h] [rbp+8h] BYREF
   SIZE_T NumberOfBytes; // [rsp+108h] [rbp+10h]
-  unsigned int v73; // [rsp+118h] [rbp+20h]
+  unsigned int v66; // [rsp+118h] [rbp+20h]
 
-  v73 = a4;
+  v66 = a4;
   NumberOfBytes = a2;
   v4 = a4;
   LODWORD(v5) = a3;
@@ -117,11 +110,9 @@ __int64 __fastcall VIDMM_DMA_POOL::AddDmaBufferToPool(VIDMM_DMA_POOL *this, SIZE
         || VIDMM_DMA_POOL::_TotalPatchLocationListBytes > VIDMM_DMA_POOL::_MaxPatchLocationListBytes )
       {
         _InterlockedAdd(&dword_1C007685C, 1u);
-        v47 = 1101LL;
         WdLogSingleEntry1(6LL, 1101LL);
-        v50 = L"Reach the maximum size for the DMA pools.\n";
 LABEL_64:
-        DxgkLogInternalTriageEvent(v48, 262145LL, v49, (__int64)v50, v47, 0LL, 0LL, 0LL);
+        DxgkLogInternalTriageEvent(v47, 262145LL, v48);
         return 3221225495LL;
       }
     }
@@ -132,385 +123,355 @@ LABEL_64:
     if ( !v9 )
     {
       _InterlockedAdd(&dword_1C00767C0, 1u);
-      v47 = 1124LL;
       WdLogSingleEntry1(6LL, 1124LL);
-      v50 = L"Couldn't allocate memory for DMA buffer object.";
       goto LABEL_64;
     }
     v10 = *((_DWORD *)this + 9);
-    if ( v10 )
+    if ( !v10 )
     {
-      if ( (*((_BYTE *)this + 32) & 1) != 0 )
+      v54 = *(PHYSICAL_ADDRESS *)(*(_QWORD *)(*(_QWORD *)this + 24LL) + 2216LL);
+      *((_DWORD *)v9 + 20) = 2;
+      ContiguousNodeMemory = MmAllocateContiguousNodeMemory(
+                               v6,
+                               gs_PhysicalAddressZero,
+                               v54,
+                               gs_PhysicalAddressZero,
+                               0x404u,
+                               0x80000000);
+      v9[9] = ContiguousNodeMemory;
+      if ( !ContiguousNodeMemory )
       {
-        v11 = ((~*(_BYTE *)(1616LL * *((unsigned int *)this + 2) + *(_QWORD *)(*(_QWORD *)this + 40224LL) + 444) & 0x10) << 11) | 0x10000040;
+        _InterlockedAdd(&dword_1C00767D4, 1u);
+        WdLogSingleEntry1(6LL, 1270LL);
+        goto LABEL_81;
       }
-      else
+      *((PHYSICAL_ADDRESS *)v9 + 11) = MmGetPhysicalAddress(ContiguousNodeMemory);
+LABEL_21:
+      if ( (_DWORD)v5 )
       {
-        v11 = *(_BYTE *)(*((_QWORD *)this + 3) + 438LL) != 0 ? 72 : 32840;
-      }
-      v12 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 24LL) + 436LL);
-      if ( (v12 & 8) != 0 || (v12 & 0x10) != 0 )
-      {
-        v11 |= 4u;
-      }
-      OneAllocation = VIDMM_GLOBAL::CreateOneAllocation(
-                        *(_QWORD *)this,
-                        *((_QWORD **)this + 2),
-                        *((_DWORD *)this + 2),
-                        v6,
-                        v6,
-                        0,
-                        v10,
-                        0,
-                        0,
-                        (struct _DXGK_ALLOCATIONINFOFLAGS_WDDM2_0::$5068715F5D8591D41DA1228877FDA04B::$63766B29C143116E9EC685C38896947D)v11,
-                        0,
-                        0LL,
-                        0LL,
-                        0LL,
-                        -1610612736,
-                        0,
-                        0LL,
-                        0LL,
-                        0LL,
-                        v9 + 7);
-      if ( OneAllocation < 0 )
-      {
-        _InterlockedAdd(&dword_1C00767C8, 1u);
-        v53 = 1187LL;
-        WdLogSingleEntry1(6LL, 1187LL);
-        v56 = L"Couldn't create a global allocation for DMA the buffer.";
-      }
-      else
-      {
-        v13 = *(VIDMM_GLOBAL **)this;
-        v14 = (struct _VIDMM_GLOBAL_ALLOC *)v9[7];
-        v15 = (struct VIDMM_ALLOC **)(v9 + 8);
-        v16 = (struct VIDMM_DEVICE ***)*((_QWORD *)this + 2);
-        v71 = 0;
-        OneAllocation = VIDMM_GLOBAL::OpenOneAllocation(v13, v16, v14, 0LL, 0, 0LL, (struct VIDMM_ALLOC **)v9 + 8, &v71);
-        if ( OneAllocation >= 0 )
+        v22 = 3;
+        if ( (unsigned int)v5 > 3 )
         {
-          if ( (*((_DWORD *)*v15 + 7) & 3) == 0 )
-          {
-            if ( (*((_BYTE *)this + 32) & 1) != 0 )
-            {
-              VIDMM_GLOBAL::AllocatePagingBufferResources(*(VIDMM_GLOBAL **)this, *v15);
-            }
-            else
-            {
-              v17 = 176LL * *((unsigned int *)this + 2);
-              v18 = *((_QWORD *)*v15 + 1);
-              v70 = *v15;
-              v19 = *(VIDMM_GLOBAL **)this;
-              v68 = 0LL;
-              v20 = (struct _VIDSCH_SYNC_OBJECT **)(*(_QWORD *)(v18 + 80) + v17);
-              v69 = 0LL;
-              Resident = VIDMM_GLOBAL::MakeResident(
-                           v19,
-                           (struct VIDMM_PAGING_QUEUE *)v20,
-                           (__int64 ***)&v70,
-                           1LL,
-                           3,
-                           &v68,
-                           &v69);
-              OneAllocation = Resident;
-              if ( Resident == 259 )
-              {
-                VIDMM_GLOBAL::WaitForFence(*(VIDMM_GLOBAL **)this, v20[11], v68);
-                OneAllocation = 0;
-              }
-              else if ( Resident < 0 )
-              {
-                WdLogSingleEntry1(1LL, (__int64)*v15);
-                DxgkLogInternalTriageEvent(
-                  v57,
-                  0x40000LL,
-                  v58,
-                  (__int64)L"Couldn't page in the new DMA buffer 0x%p.",
-                  (__int64)*v15,
-                  0LL,
-                  0LL,
-                  0LL);
-                goto LABEL_82;
-              }
-              v6 = NumberOfBytes;
-            }
-          }
-          v4 = v73;
-          goto LABEL_21;
+          v22 = v5;
         }
-        _InterlockedAdd(&dword_1C00767CC, 1u);
-        v53 = 1207LL;
-        WdLogSingleEntry1(6LL, 1207LL);
-        v56 = L"Couldn't open the global allocation for the DMA buffer.";
+        v5 = v22;
+        v23 = 8LL * v22;
+        if ( !is_mul_ok(v22, 8uLL) )
+        {
+          v23 = -1LL;
+        }
+        v24 = operator new[](v23, 0x33326956u, POOL_FLAG_NON_PAGED);
+        v9[13] = v24;
+        if ( !v24 )
+        {
+          _InterlockedAdd(&dword_1C00767E0, 1u);
+          WdLogSingleEntry1(6LL, 1297LL);
+          goto LABEL_81;
+        }
+        v25 = 24 * v5;
+        if ( !is_mul_ok(v5, 0x18uLL) )
+        {
+          v25 = -1LL;
+        }
+        v26 = operator new[](v25, 0x34326956u, POOL_FLAG_NON_PAGED);
+        v9[14] = v26;
+        if ( !v26 )
+        {
+          _InterlockedAdd(&dword_1C00767D8, 1u);
+          WdLogSingleEntry1(6LL, 1310LL);
+          goto LABEL_81;
+        }
       }
-      DxgkLogInternalTriageEvent(v54, 262145LL, v55, (__int64)v56, v53, 0LL, 0LL, 0LL);
+      if ( !v4 )
+      {
+        goto LABEL_34;
+      }
+      v27 = 24LL * v4;
+      if ( !is_mul_ok(v4, 0x18uLL) )
+      {
+        v27 = -1LL;
+      }
+      v28 = operator new[](v27, 0x35326956u, POOL_FLAG_PAGED);
+      v9[15] = v28;
+      if ( !v28 )
+      {
+        _InterlockedAdd(&dword_1C00767DC, 1u);
+        WdLogSingleEntry1(6LL, 1326LL);
+      }
+      else
+      {
+LABEL_34:
+        v29 = *((_DWORD *)this + 22);
+        if ( v29 && (v30 = operator new[](v29, 0x32336956u, POOL_FLAG_NON_PAGED), (v9[16] = v30) == 0LL) )
+        {
+          _InterlockedAdd(&dword_1C007683C, 1u);
+          WdLogSingleEntry1(6LL, 1339LL);
+        }
+        else
+        {
+          if ( (*((_BYTE *)this + 32) & 1) == 0 )
+          {
+            goto LABEL_37;
+          }
+          v44 = operator new[](0x2000uLL, 0x37336956u, POOL_FLAG_PAGED);
+          v9[22] = v44;
+          if ( v44 )
+          {
+            v9[21] = 0LL;
+LABEL_37:
+            v9[5] = v6;
+            *((_DWORD *)v9 + 12) = v5;
+            *((_DWORD *)v9 + 13) = v4;
+            v9[17] = this;
+            v9[20] = 0LL;
+            if ( (*((_DWORD *)this + 8) & 0x10) != 0 )
+            {
+              if ( !*(_BYTE *)(*((_QWORD *)this + 3) + 439LL) )
+              {
+                v31 = *(_QWORD *)this;
+                VirtualAddressAllocator = (struct VIDMM_VAD **)VIDMM_PROCESS::GetVirtualAddressAllocator(
+                                                                 *(VIDMM_PROCESS **)(*((_QWORD *)this + 2) + 8LL),
+                                                                 *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 24LL) + 240LL),
+                                                                 *((_DWORD *)this + 2));
+                if ( VirtualAddressAllocator )
+                {
+                  v35 = (VIDMM_MAPPED_VA_RANGE *)CVirtualAddressAllocator::MapVirtualAddressRange(
+                                                   VirtualAddressAllocator,
+                                                   v9[8],
+                                                   0LL,
+                                                   1,
+                                                   v6,
+                                                   0LL,
+                                                   *(_QWORD *)(v33 + 2768),
+                                                   *(_QWORD *)(v33 + 2776),
+                                                   0x1000u,
+                                                   (_D3DDDIGPUVIRTUALADDRESS_PROTECTION_TYPE)((*(_DWORD *)(v31 + 32) < 0x6000u) | 0x12LL),
+                                                   0LL,
+                                                   v34,
+                                                   0LL,
+                                                   1,
+                                                   0);
+                  v36 = v35;
+                  if ( v35 )
+                  {
+                    v9[12] = *((_QWORD *)v35 + 12);
+                    OneAllocation = VIDMM_GLOBAL::CommitVirtualAddressRange(
+                                      *(VIDMM_GLOBAL **)this,
+                                      (struct CVirtualAddressAllocator *)VirtualAddressAllocator,
+                                      (struct VIDMM_PAGING_QUEUE *)(*(_QWORD *)(*(_QWORD *)(v9[8] + 8LL) + 80LL)
+                                                                  + 176LL * *((unsigned int *)this + 2)),
+                                      v35,
+                                      KeGetCurrentThread() == *(struct _KTHREAD **)(**(_QWORD **)this + 8LL),
+                                      (const struct _DXGK_ADL *)&xmmword_1C004F0D8,
+                                      0LL,
+                                      0LL);
+                    VIDMM_MAPPED_VA_RANGE::ReleaseVaRangeReferenceSafe(v36, VirtualAddressAllocator);
+                    if ( OneAllocation >= 0 )
+                    {
+                      goto LABEL_42;
+                    }
+                  }
+LABEL_83:
+                  operator delete((void *)v9[22]);
+                  operator delete((void *)v9[16]);
+                  operator delete((void *)v9[15]);
+                  operator delete((void *)v9[14]);
+                  operator delete((void *)v9[13]);
+                  v58 = (_KEVENT *)v9[8];
+                  if ( v58 )
+                  {
+                    VIDMM_GLOBAL::CloseOneAllocation(*(VIDMM_GLOBAL **)this, v58, 0LL, 0, 0, 0LL);
+                  }
+                  v59 = (struct _VIDMM_GLOBAL_ALLOC *)v9[7];
+                  if ( v59 )
+                  {
+                    VIDMM_GLOBAL::DestroyOneAllocation(
+                      *(VIDMM_GLOBAL **)this,
+                      *((struct VIDMM_DEVICE **)this + 2),
+                      v59,
+                      1);
+                  }
+                  v60 = (void *)v9[9];
+                  if ( v60 )
+                  {
+                    MmFreeContiguousMemorySpecifyCache(v60, NumberOfBytes, *((MEMORY_CACHING_TYPE *)v9 + 20));
+                  }
+                  operator delete(v9);
+                  return (unsigned int)OneAllocation;
+                }
+LABEL_82:
+                OneAllocation = -1073741801;
+                goto LABEL_83;
+              }
+              v9[12] = *(_QWORD *)(v9[8] + 160LL);
+            }
+LABEL_42:
+            *((_DWORD *)this + 8) &= ~8u;
+            *((_DWORD *)this + 32) += *((_DWORD *)v9 + 10);
+            v37 = (_QWORD *)*((_QWORD *)this + 2);
+            *((_DWORD *)this + 33) += 24 * *((_DWORD *)v9 + 12);
+            *((_DWORD *)this + 34) += 24 * *((_DWORD *)v9 + 13);
+            if ( v37 )
+            {
+              v38 = *(_QWORD *)(*(_QWORD *)(v37[1] + 16LL) + 8LL * *(unsigned int *)(*(_QWORD *)(*v37 + 24LL) + 240LL));
+              KeEnterCriticalRegion();
+              ExAcquirePushLockExclusiveEx((PULONG_PTR)(v38 + 440), 0);
+              *(_QWORD *)(v38 + 456) += v9[5];
+              ++*(_DWORD *)(v38 + 448);
+              *(_DWORD *)(v38 + 464) += 24 * *((_DWORD *)v9 + 12);
+              *(_DWORD *)(v38 + 468) += 24 * *((_DWORD *)v9 + 13);
+              ExReleasePushLockExclusiveEx((PULONG_PTR)(v38 + 440), 0);
+              KeLeaveCriticalRegion();
+            }
+            _InterlockedExchangeAdd64(&VIDMM_DMA_POOL::_TotalDmaBufferBytes, v9[5]);
+            _InterlockedExchangeAdd64(&VIDMM_DMA_POOL::_TotalAllocationListBytes, 24LL * *((unsigned int *)v9 + 12));
+            _InterlockedExchangeAdd64(&VIDMM_DMA_POOL::_TotalPatchLocationListBytes, 24LL * *((unsigned int *)v9 + 13));
+            ++*((_DWORD *)this + 23);
+            VIDMM_DMA_POOL::LockAllPoolForAddRemove(0);
+            v39 = (_QWORD *)((char *)this + 96);
+            v40 = *((_QWORD *)this + 12);
+            if ( *(VIDMM_DMA_POOL **)(v40 + 8) != (VIDMM_DMA_POOL *)((char *)this + 96) )
+            {
+              __fastfail(3u);
+            }
+            v41 = VIDMM_DMA_POOL::_DmaPoolsAddRemoveLock;
+            *v9 = v40;
+            v9[1] = v39;
+            *(_QWORD *)(v40 + 8) = v9;
+            *v39 = v9;
+            ExReleaseResourceLite(v41);
+            if ( g_IsInternalReleaseOrDbg )
+            {
+              *(_QWORD *)(WdLogNewEntry5_WdTrace(v42) + 24) = v9;
+            }
+            if ( bTracingEnabled )
+            {
+              if ( (byte_1C0076A41 & 1) != 0 )
+              {
+                McTemplateK0pppxxxp_EtwWriteTransfer(
+                  *((unsigned int *)v9 + 13),
+                  *((unsigned int *)v9 + 12),
+                  *(_QWORD *)this,
+                  *((_QWORD *)this + 3),
+                  *(_QWORD *)(*(_QWORD *)this + 24LL),
+                  v9,
+                  v9[5],
+                  *((unsigned int *)v9 + 12),
+                  *((unsigned int *)v9 + 13),
+                  v9[7]);
+              }
+            }
+            return (unsigned int)OneAllocation;
+          }
+          _InterlockedAdd(&dword_1C00767E4, 1u);
+          WdLogSingleEntry1(6LL, 1356LL);
+        }
+      }
+LABEL_81:
+      DxgkLogInternalTriageEvent(v56, 262145LL, v57);
       goto LABEL_82;
     }
-    v59 = *(PHYSICAL_ADDRESS *)(*(_QWORD *)(*(_QWORD *)this + 24LL) + 2216LL);
-    *((_DWORD *)v9 + 20) = 2;
-    ContiguousNodeMemory = MmAllocateContiguousNodeMemory(
-                             v6,
-                             gs_PhysicalAddressZero,
-                             v59,
-                             gs_PhysicalAddressZero,
-                             0x404u,
-                             0x80000000);
-    v9[9] = ContiguousNodeMemory;
-    if ( !ContiguousNodeMemory )
+    if ( (*((_BYTE *)this + 32) & 1) != 0 )
     {
-      _InterlockedAdd(&dword_1C00767D4, 1u);
-      v61 = 1270LL;
-      WdLogSingleEntry1(6LL, 1270LL);
-      v64 = L"Couldn't allocate a contiguous buffer for the DMA buffer.";
-      goto LABEL_80;
-    }
-    *((PHYSICAL_ADDRESS *)v9 + 11) = MmGetPhysicalAddress(ContiguousNodeMemory);
-LABEL_21:
-    if ( (_DWORD)v5 )
-    {
-      v22 = 3;
-      if ( (unsigned int)v5 > 3 )
-      {
-        v22 = v5;
-      }
-      v5 = v22;
-      v23 = 8LL * v22;
-      if ( !is_mul_ok(v22, 8uLL) )
-      {
-        v23 = -1LL;
-      }
-      v24 = operator new[](v23, 0x33326956u, POOL_FLAG_NON_PAGED);
-      v9[13] = v24;
-      if ( !v24 )
-      {
-        _InterlockedAdd(&dword_1C00767E0, 1u);
-        v61 = 1297LL;
-        WdLogSingleEntry1(6LL, 1297LL);
-        v64 = L"Couldn't allocate memory for the DMA buffer allocation table.";
-        goto LABEL_80;
-      }
-      v25 = 24 * v5;
-      if ( !is_mul_ok(v5, 0x18uLL) )
-      {
-        v25 = -1LL;
-      }
-      v26 = operator new[](v25, 0x34326956u, POOL_FLAG_NON_PAGED);
-      v9[14] = v26;
-      if ( !v26 )
-      {
-        _InterlockedAdd(&dword_1C00767D8, 1u);
-        v61 = 1310LL;
-        WdLogSingleEntry1(6LL, 1310LL);
-        v64 = L"Couldn't allocate memory for the DMA buffer allocation list.";
-        goto LABEL_80;
-      }
-    }
-    if ( !v4 )
-    {
-      goto LABEL_34;
-    }
-    v27 = 24LL * v4;
-    if ( !is_mul_ok(v4, 0x18uLL) )
-    {
-      v27 = -1LL;
-    }
-    v28 = operator new[](v27, 0x35326956u, POOL_FLAG_PAGED);
-    v9[15] = v28;
-    if ( !v28 )
-    {
-      _InterlockedAdd(&dword_1C00767DC, 1u);
-      v61 = 1326LL;
-      WdLogSingleEntry1(6LL, 1326LL);
-      v64 = L"Couldn't allocate memory for the DMA buffer patch location list.\n";
+      v11 = ((~*(_BYTE *)(1616LL * *((unsigned int *)this + 2) + *(_QWORD *)(*(_QWORD *)this + 40224LL) + 444) & 0x10) << 11) | 0x10000040;
     }
     else
     {
-LABEL_34:
-      v29 = *((_DWORD *)this + 22);
-      if ( v29 && (v30 = operator new[](v29, 0x32336956u, POOL_FLAG_NON_PAGED), (v9[16] = v30) == 0LL) )
-      {
-        _InterlockedAdd(&dword_1C007683C, 1u);
-        v61 = 1339LL;
-        WdLogSingleEntry1(6LL, 1339LL);
-        v64 = L"Couldn't allocate the private data for the DMA buffer.\n";
-      }
-      else
-      {
-        if ( (*((_BYTE *)this + 32) & 1) == 0 )
-        {
-          goto LABEL_37;
-        }
-        v44 = operator new[](0x2000uLL, 0x37336956u, POOL_FLAG_PAGED);
-        v9[22] = v44;
-        if ( v44 )
-        {
-          v9[21] = 0LL;
-LABEL_37:
-          v9[5] = v6;
-          *((_DWORD *)v9 + 12) = v5;
-          *((_DWORD *)v9 + 13) = v4;
-          v9[17] = this;
-          v9[20] = 0LL;
-          if ( (*((_DWORD *)this + 8) & 0x10) != 0 )
-          {
-            if ( !*(_BYTE *)(*((_QWORD *)this + 3) + 439LL) )
-            {
-              v31 = *(_QWORD *)this;
-              VirtualAddressAllocator = (struct VIDMM_VAD **)VIDMM_PROCESS::GetVirtualAddressAllocator(
-                                                               *(VIDMM_PROCESS **)(*((_QWORD *)this + 2) + 8LL),
-                                                               *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 24LL) + 240LL),
-                                                               *((_DWORD *)this + 2));
-              if ( VirtualAddressAllocator )
-              {
-                v35 = (VIDMM_MAPPED_VA_RANGE *)CVirtualAddressAllocator::MapVirtualAddressRange(
-                                                 VirtualAddressAllocator,
-                                                 v9[8],
-                                                 0LL,
-                                                 1,
-                                                 v6,
-                                                 0LL,
-                                                 *(_QWORD *)(v33 + 2768),
-                                                 *(_QWORD *)(v33 + 2776),
-                                                 0x1000u,
-                                                 (_D3DDDIGPUVIRTUALADDRESS_PROTECTION_TYPE)((*(_DWORD *)(v31 + 32) < 0x6000u) | 0x12LL),
-                                                 0LL,
-                                                 v34,
-                                                 0LL,
-                                                 1,
-                                                 0);
-                v36 = v35;
-                if ( v35 )
-                {
-                  v9[12] = *((_QWORD *)v35 + 12);
-                  OneAllocation = VIDMM_GLOBAL::CommitVirtualAddressRange(
-                                    *(VIDMM_GLOBAL **)this,
-                                    (struct CVirtualAddressAllocator *)VirtualAddressAllocator,
-                                    (struct VIDMM_PAGING_QUEUE *)(*(_QWORD *)(*(_QWORD *)(v9[8] + 8LL) + 80LL)
-                                                                + 176LL * *((unsigned int *)this + 2)),
-                                    v35,
-                                    KeGetCurrentThread() == *(struct _KTHREAD **)(**(_QWORD **)this + 8LL),
-                                    (const struct _DXGK_ADL *)&xmmword_1C004F0D8,
-                                    0LL,
-                                    0LL);
-                  VIDMM_MAPPED_VA_RANGE::ReleaseVaRangeReferenceSafe(v36, VirtualAddressAllocator);
-                  if ( OneAllocation >= 0 )
-                  {
-                    goto LABEL_42;
-                  }
-                }
-LABEL_82:
-                operator delete((void *)v9[22]);
-                operator delete((void *)v9[16]);
-                operator delete((void *)v9[15]);
-                operator delete((void *)v9[14]);
-                operator delete((void *)v9[13]);
-                v65 = (_KEVENT *)v9[8];
-                if ( v65 )
-                {
-                  VIDMM_GLOBAL::CloseOneAllocation(*(VIDMM_GLOBAL **)this, v65, 0LL, 0, 0, 0LL);
-                }
-                v66 = (struct _VIDMM_GLOBAL_ALLOC *)v9[7];
-                if ( v66 )
-                {
-                  VIDMM_GLOBAL::DestroyOneAllocation(
-                    *(VIDMM_GLOBAL **)this,
-                    *((struct VIDMM_DEVICE **)this + 2),
-                    v66,
-                    1);
-                }
-                v67 = (void *)v9[9];
-                if ( v67 )
-                {
-                  MmFreeContiguousMemorySpecifyCache(v67, NumberOfBytes, *((MEMORY_CACHING_TYPE *)v9 + 20));
-                }
-                operator delete(v9);
-                return (unsigned int)OneAllocation;
-              }
-LABEL_81:
-              OneAllocation = -1073741801;
-              goto LABEL_82;
-            }
-            v9[12] = *(_QWORD *)(v9[8] + 160LL);
-          }
-LABEL_42:
-          *((_DWORD *)this + 8) &= ~8u;
-          *((_DWORD *)this + 32) += *((_DWORD *)v9 + 10);
-          v37 = (_QWORD *)*((_QWORD *)this + 2);
-          *((_DWORD *)this + 33) += 24 * *((_DWORD *)v9 + 12);
-          *((_DWORD *)this + 34) += 24 * *((_DWORD *)v9 + 13);
-          if ( v37 )
-          {
-            v38 = *(_QWORD *)(*(_QWORD *)(v37[1] + 16LL) + 8LL * *(unsigned int *)(*(_QWORD *)(*v37 + 24LL) + 240LL));
-            KeEnterCriticalRegion();
-            ExAcquirePushLockExclusiveEx((PULONG_PTR)(v38 + 440), 0);
-            *(_QWORD *)(v38 + 456) += v9[5];
-            ++*(_DWORD *)(v38 + 448);
-            *(_DWORD *)(v38 + 464) += 24 * *((_DWORD *)v9 + 12);
-            *(_DWORD *)(v38 + 468) += 24 * *((_DWORD *)v9 + 13);
-            ExReleasePushLockExclusiveEx((PULONG_PTR)(v38 + 440), 0);
-            KeLeaveCriticalRegion();
-          }
-          _InterlockedExchangeAdd64(&VIDMM_DMA_POOL::_TotalDmaBufferBytes, v9[5]);
-          _InterlockedExchangeAdd64(&VIDMM_DMA_POOL::_TotalAllocationListBytes, 24LL * *((unsigned int *)v9 + 12));
-          _InterlockedExchangeAdd64(&VIDMM_DMA_POOL::_TotalPatchLocationListBytes, 24LL * *((unsigned int *)v9 + 13));
-          ++*((_DWORD *)this + 23);
-          VIDMM_DMA_POOL::LockAllPoolForAddRemove(0);
-          v39 = (_QWORD *)((char *)this + 96);
-          v40 = *((_QWORD *)this + 12);
-          if ( *(VIDMM_DMA_POOL **)(v40 + 8) != (VIDMM_DMA_POOL *)((char *)this + 96) )
-          {
-            __fastfail(3u);
-          }
-          v41 = VIDMM_DMA_POOL::_DmaPoolsAddRemoveLock;
-          *v9 = v40;
-          v9[1] = v39;
-          *(_QWORD *)(v40 + 8) = v9;
-          *v39 = v9;
-          ExReleaseResourceLite(v41);
-          if ( g_IsInternalReleaseOrDbg )
-          {
-            *(_QWORD *)(WdLogNewEntry5_WdTrace(v42) + 24) = v9;
-          }
-          if ( bTracingEnabled )
-          {
-            if ( (byte_1C0076A41 & 1) != 0 )
-            {
-              McTemplateK0pppxxxp_EtwWriteTransfer(
-                *((unsigned int *)v9 + 13),
-                *((unsigned int *)v9 + 12),
-                *(_QWORD *)this,
-                *((_QWORD *)this + 3),
-                *(_QWORD *)(*(_QWORD *)this + 24LL),
-                v9,
-                v9[5],
-                *((unsigned int *)v9 + 12),
-                *((unsigned int *)v9 + 13),
-                v9[7]);
-            }
-          }
-          return (unsigned int)OneAllocation;
-        }
-        _InterlockedAdd(&dword_1C00767E4, 1u);
-        v61 = 1356LL;
-        WdLogSingleEntry1(6LL, 1356LL);
-        v64 = L"Couldn't allocate the paging buffer global allocation table.\n";
-      }
+      v11 = *(_BYTE *)(*((_QWORD *)this + 3) + 438LL) != 0 ? 72 : 32840;
     }
-LABEL_80:
-    DxgkLogInternalTriageEvent(v62, 262145LL, v63, (__int64)v64, v61, 0LL, 0LL, 0LL);
-    goto LABEL_81;
+    v12 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)this + 24LL) + 436LL);
+    if ( (v12 & 8) != 0 || (v12 & 0x10) != 0 )
+    {
+      v11 |= 4u;
+    }
+    OneAllocation = VIDMM_GLOBAL::CreateOneAllocation(
+                      *(_QWORD *)this,
+                      *((_QWORD **)this + 2),
+                      *((_DWORD *)this + 2),
+                      v6,
+                      v6,
+                      0,
+                      v10,
+                      0,
+                      0,
+                      (struct _DXGK_ALLOCATIONINFOFLAGS_WDDM2_0::$5068715F5D8591D41DA1228877FDA04B::$63766B29C143116E9EC685C38896947D)v11,
+                      0,
+                      0LL,
+                      0LL,
+                      0LL,
+                      -1610612736,
+                      0,
+                      0LL,
+                      0LL,
+                      0LL,
+                      v9 + 7);
+    if ( OneAllocation < 0 )
+    {
+      _InterlockedAdd(&dword_1C00767C8, 1u);
+      WdLogSingleEntry1(6LL, 1187LL);
+    }
+    else
+    {
+      v13 = *(VIDMM_GLOBAL **)this;
+      v14 = (struct _VIDMM_GLOBAL_ALLOC *)v9[7];
+      v15 = (struct VIDMM_ALLOC **)(v9 + 8);
+      v16 = (struct VIDMM_DEVICE ***)*((_QWORD *)this + 2);
+      v64 = 0;
+      OneAllocation = VIDMM_GLOBAL::OpenOneAllocation(v13, v16, v14, 0LL, 0, 0LL, (struct VIDMM_ALLOC **)v9 + 8, &v64);
+      if ( OneAllocation >= 0 )
+      {
+        if ( (*((_DWORD *)*v15 + 7) & 3) != 0 )
+        {
+LABEL_20:
+          v4 = v66;
+          goto LABEL_21;
+        }
+        if ( (*((_BYTE *)this + 32) & 1) != 0 )
+        {
+          VIDMM_GLOBAL::AllocatePagingBufferResources(*(VIDMM_GLOBAL **)this, *v15);
+          goto LABEL_20;
+        }
+        v17 = 176LL * *((unsigned int *)this + 2);
+        v18 = *((_QWORD *)*v15 + 1);
+        v63 = *v15;
+        v19 = *(VIDMM_GLOBAL **)this;
+        v61 = 0LL;
+        v20 = (struct _VIDSCH_SYNC_OBJECT **)(*(_QWORD *)(v18 + 80) + v17);
+        v62 = 0LL;
+        Resident = VIDMM_GLOBAL::MakeResident(
+                     v19,
+                     (struct VIDMM_PAGING_QUEUE *)v20,
+                     (__int64 ***)&v63,
+                     1LL,
+                     3,
+                     &v61,
+                     &v62);
+        OneAllocation = Resident;
+        if ( Resident == 259 )
+        {
+          VIDMM_GLOBAL::WaitForFence(*(VIDMM_GLOBAL **)this, v20[11], v61);
+          OneAllocation = 0;
+LABEL_19:
+          v6 = NumberOfBytes;
+          goto LABEL_20;
+        }
+        if ( Resident >= 0 )
+        {
+          goto LABEL_19;
+        }
+        WdLogSingleEntry1(1LL, (__int64)*v15);
+        v53 = 0x40000LL;
+LABEL_70:
+        DxgkLogInternalTriageEvent(v51, v53, v52);
+        goto LABEL_83;
+      }
+      _InterlockedAdd(&dword_1C00767CC, 1u);
+      WdLogSingleEntry1(6LL, 1207LL);
+    }
+    v53 = 262145LL;
+    goto LABEL_70;
   }
   WdLogSingleEntry1(1LL, 1112LL);
-  DxgkLogInternalTriageEvent(
-    v51,
-    0x40000LL,
-    v52,
-    (__int64)L"Can't create regular DMA buffer with no associated allocation list",
-    1112LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v49, 0x40000LL, v50);
   return 3221225485LL;
 }

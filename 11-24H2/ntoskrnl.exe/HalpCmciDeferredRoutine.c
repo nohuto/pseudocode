@@ -13,15 +13,12 @@ void __fastcall HalpCmciDeferredRoutine(
         PVOID SystemArgument1,
         PVOID SystemArgument2)
 {
-  unsigned __int64 v4; // rcx
-
-  v4 = *(_QWORD *)(DeferredContext + 172);
   if ( DeferredContext[128] )
   {
-    HalpCmcStartPolling(v4);
+    HalpCmcStartPolling();
   }
   else
   {
-    HalpCmciPollProcessor(v4, (__int64)DeferredContext);
+    HalpCmciPollProcessor(*(_QWORD *)(DeferredContext + 172));
   }
 }

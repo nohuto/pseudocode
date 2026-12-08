@@ -22,106 +22,101 @@
 // Hidden C++ exception states: #wind=3
 winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper *__fastcall winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper::AnimatedTransitionVisualWrapper(
         winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper *this,
-        struct CTopLevelWindow3D *a2,
-        __int64 a3)
+        struct CTopLevelWindow3D *a2)
 {
-  CBaseObject *v4; // r9
-  CAnimatedTransitionVisual **v5; // rsi
-  LONG v6; // edi
-  CAnimatedTransitionVisual *v7; // rcx
-  int v8; // eax
+  CBaseObject *v3; // r9
+  CAnimatedTransitionVisual **v4; // rsi
+  LONG v5; // edi
+  CAnimatedTransitionVisual *v6; // rcx
+  int v7; // eax
   struct CVisual *RootVisualNoAddRef; // rax
-  int v10; // eax
-  struct CVisual *v11; // rax
-  int v12; // eax
-  LONG v13; // edx
+  int v9; // eax
+  struct CVisual *v10; // rax
+  int v11; // eax
+  LONG v12; // edx
+  int v14; // [rsp+20h] [rbp-48h]
   int v15; // [rsp+20h] [rbp-48h]
-  int v16; // [rsp+20h] [rbp-48h]
-  __int64 v17; // [rsp+30h] [rbp-38h]
-  struct tagRECT v18; // [rsp+40h] [rbp-28h] BYREF
+  __int64 v16; // [rsp+30h] [rbp-38h]
+  struct tagRECT v17; // [rsp+40h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
-  winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,std::tuple<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>>::producers_base<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,std::tuple<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>>(
-    (__int64)this,
-    (__int64)a2,
-    a3,
-    (__int64)a2);
+  winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,std::tuple<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>>::producers_base<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,std::tuple<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>>((__int64)this);
   _InterlockedIncrement((volatile signed __int32 *)winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>((__int64)&`winrt::get_module_lock'::`2'::s_lock));
   std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)this + 3);
   *(_QWORD *)this = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper>::`vftable'{for `winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,std::tuple<winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>>'};
   *((_QWORD *)this + 2) = &winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper::`vftable'{for `winrt::impl::root_implements<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper,winrt::Udwm::Transitions::AnimatedTransitionVisualWrapper,ITransitionAnimationVisualNative>'};
   *((_QWORD *)this + 4) = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::AnimatedTransitionVisualWrapper>::`vftable';
-  v5 = (CAnimatedTransitionVisual **)((char *)this + 40);
-  v6 = 0;
+  v4 = (CAnimatedTransitionVisual **)((char *)this + 40);
+  v5 = 0;
   *((_QWORD *)this + 5) = 0LL;
-  *((_QWORD *)this + 6) = v4;
-  if ( v4 )
+  *((_QWORD *)this + 6) = v3;
+  if ( v3 )
   {
-    CBaseObject::AddRef(v4);
+    CBaseObject::AddRef(v3);
   }
   *((_DWORD *)this + 14) = -1;
   *((_BYTE *)this + 60) = 0;
-  v7 = *v5;
-  *v5 = 0LL;
-  if ( v7 )
+  v6 = *v4;
+  *v4 = 0LL;
+  if ( v6 )
   {
-    CBaseObject::Release((CAnimatedTransitionVisual *)((char *)v7 + 8));
+    CBaseObject::Release((CAnimatedTransitionVisual *)((char *)v6 + 8));
   }
-  v8 = CAnimatedTransitionVisual::Create((struct CAnimatedTransitionVisual **)this + 5);
-  if ( v8 < 0 )
+  v7 = CAnimatedTransitionVisual::Create((struct CAnimatedTransitionVisual **)this + 5);
+  if ( v7 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       14LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\transitions.animatedtransitionvisualwrapper.cpp",
-      (const char *)(unsigned int)v8,
-      v15);
+      (const char *)(unsigned int)v7,
+      v14);
   }
   CTopLevelWindow::GetActualWindowRect(
     *(CTopLevelWindow **)(*(_QWORD *)(*((_QWORD *)this + 6) + 232LL) + 440LL),
-    &v18,
+    &v17,
     1,
     1,
     1);
   RootVisualNoAddRef = (struct CVisual *)CTopLevelWindow::GetRootVisualNoAddRef(
                                            *(_QWORD **)(*(_QWORD *)(*((_QWORD *)this + 6) + 232LL) + 440LL),
                                            0);
-  v10 = CAnimatedTransitionVisual::SetVisual(*v5, RootVisualNoAddRef, 1, &v18);
-  if ( v10 < 0 )
+  v9 = CAnimatedTransitionVisual::SetVisual(*v4, RootVisualNoAddRef, 1, &v17);
+  if ( v9 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       23LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\transitions.animatedtransitionvisualwrapper.cpp",
-      (const char *)(unsigned int)v10,
-      v16);
+      (const char *)(unsigned int)v9,
+      v15);
   }
-  v11 = (struct CVisual *)CTopLevelWindow::GetRootVisualNoAddRef(
+  v10 = (struct CVisual *)CTopLevelWindow::GetRootVisualNoAddRef(
                             *(_QWORD **)(*(_QWORD *)(*((_QWORD *)this + 6) + 232LL) + 440LL),
                             0);
-  v12 = CAnimatedTransitionVisual::ProcessSnapshotOnVisual(*v5, v11);
-  if ( v12 < 0 )
+  v11 = CAnimatedTransitionVisual::ProcessSnapshotOnVisual(*v4, v10);
+  if ( v11 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       27LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\transitions.animatedtransitionvisualwrapper.cpp",
-      (const char *)(unsigned int)v12,
-      v16);
+      (const char *)(unsigned int)v11,
+      v15);
   }
-  v13 = 0;
-  if ( v18.right - v18.left >= 0 )
+  v12 = 0;
+  if ( v17.right - v17.left >= 0 )
   {
-    v13 = v18.right - v18.left;
+    v12 = v17.right - v17.left;
   }
-  LODWORD(v17) = v13;
-  if ( v18.bottom - v18.top >= 0 )
+  LODWORD(v16) = v12;
+  if ( v17.bottom - v17.top >= 0 )
   {
-    v6 = v18.bottom - v18.top;
+    v5 = v17.bottom - v17.top;
   }
-  HIDWORD(v17) = v6;
-  CVisual::SetSize((CAnimatedTransitionVisual *)((char *)*v5 + 8), v13, v6);
-  *((_QWORD *)*v5 + 111) = v17;
-  CVisual::SetInterpolationMode((__int64)*v5 + 8, 1);
+  HIDWORD(v16) = v5;
+  CVisual::SetSize((CAnimatedTransitionVisual *)((char *)*v4 + 8), v12, v5);
+  *((_QWORD *)*v4 + 111) = v16;
+  CVisual::SetInterpolationMode((__int64)*v4 + 8, 1);
   return this;
 }

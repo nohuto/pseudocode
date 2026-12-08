@@ -26,13 +26,12 @@ __int64 __fastcall AssociateInputContextEx(_QWORD *a1, struct tagIMC *a2, char a
   struct tagWND *v15; // rcx
   struct tagBWL *v16; // rax
   __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  struct tagBWL *v20; // rbp
-  _QWORD *v21; // r14
+  struct tagBWL *v18; // rbp
+  _QWORD *v19; // r14
+  __int64 v20; // rcx
+  struct tagWND *v21; // rax
   __int64 v22; // rcx
-  struct tagWND *v23; // rax
-  __int64 v24; // rcx
+  _QWORD *v23; // r9
 
   v3 = a1[2];
   v4 = 0LL;
@@ -60,41 +59,40 @@ LABEL_4:
     v15 = (struct tagWND *)v8[14];
     if ( v15 )
     {
-      v16 = BuildHwndList(v15, 3LL, v3, 1LL);
-      v20 = v16;
+      v16 = BuildHwndList(v15, 3LL, v3, 1);
+      v18 = v16;
       if ( v16 )
       {
-        v21 = (_QWORD *)((char *)v16 + 32);
-        v22 = *((_QWORD *)v16 + 4);
-        if ( v22 != 1 )
+        v19 = (_QWORD *)((char *)v16 + 32);
+        v20 = *((_QWORD *)v16 + 4);
+        if ( v20 != 1 )
         {
           do
           {
-            v23 = (struct tagWND *)HMValidateHandleNoSecure(v22, 1);
-            v19 = (__int64)v23;
-            if ( v23 )
+            v21 = (struct tagWND *)HMValidateHandleNoSecure(v20, 1);
+            if ( v21 )
             {
-              v24 = 0LL;
+              v22 = 0LL;
               if ( v7 )
               {
-                v24 = *(_QWORD *)v7;
+                v22 = *(_QWORD *)v7;
               }
-              v17 = *(_QWORD *)(*((_QWORD *)v23 + 5) + 208LL);
-              if ( v17 != v24 && (v17 || !v6) )
+              v17 = *(_QWORD *)(*((_QWORD *)v21 + 5) + 208LL);
+              if ( v17 != v22 && (v17 || !v6) )
               {
-                AssociateInputContext(v23, v7);
-                if ( (_QWORD *)v19 == v10 )
+                AssociateInputContext(v21, v7);
+                if ( v23 == v10 )
                 {
                   v9 = 1;
                 }
               }
             }
-            v22 = *++v21;
+            v20 = *++v19;
           }
-          while ( *v21 != 1LL );
+          while ( *v19 != 1LL );
           v8 = a1;
         }
-        FreeHwndList(v20, v17, v18, v19);
+        FreeHwndList(v18, v17);
       }
     }
   }

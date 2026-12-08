@@ -36,11 +36,7 @@ NTSTATUS RtlQueryFeatureConfiguration(
   }
   BufferManager = RtlpFcGetBufferManager();
   RtlpFcBufferManagerReferenceBuffers((__int64)BufferManager, (__int64)&v12, &v13);
-  FeatureConfigurationFromBufferSet = RtlpFcQueryFeatureConfigurationFromBufferSet(
-                                        v13,
-                                        FeatureId,
-                                        ConfigurationType,
-                                        (__int64)&v14);
+  FeatureConfigurationFromBufferSet = RtlpFcQueryFeatureConfigurationFromBufferSet(v13, FeatureId, ConfigurationType);
   v11 = FeatureConfigurationFromBufferSet;
   if ( FeatureConfigurationFromBufferSet >= 0 )
   {

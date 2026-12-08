@@ -16,9 +16,6 @@ void __fastcall EmonOverflowHandlerEnhanced(__int64 a1, __int64 a2)
   }
   else
   {
-    EmonOverflowHandlerInternalV1Enhanced(
-      a1,
-      *(_QWORD *)(*((_QWORD *)&KiProcessorBlock + a2) + 88LL),
-      *((_QWORD *)&KiProcessorBlock + a2));
+    EmonOverflowHandlerInternalV1Enhanced(a1, *(_QWORD *)(*((_QWORD *)&KiProcessorBlock + a2) + 88LL));
   }
 }

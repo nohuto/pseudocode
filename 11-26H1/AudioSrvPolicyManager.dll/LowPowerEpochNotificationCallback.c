@@ -40,7 +40,7 @@ __int64 __fastcall LowPowerEpochNotificationCallback(void *a1, __int64 a2, _QWOR
           g_AppTypesBlockedTillConsoleUnlocked |= 2u;
         }
         v6 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-        if ( *(_DWORD *)v6 > 4u && tlgKeywordOn((__int64)v6, 0x8000LL, v6) )
+        if ( *(_DWORD *)v6 > 4u && tlgKeywordOn((__int64)v6, 0x8000LL) )
         {
           v11 = g_AppTypesBlockedTillConsoleUnlocked;
           v10 = g_bLowPowerEpoch;

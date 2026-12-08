@@ -12,7 +12,7 @@ void __fastcall winrt::impl::implements_delegate_winrt::Windows::Foundation::Typ
 {
   std::_Ref_count_base *v2; // rcx
 
-  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 40);
+  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   v2 = *(std::_Ref_count_base **)(a1 + 24);
   if ( v2 )
   {

@@ -10,23 +10,23 @@
  *     IpmiLibReadSmbiosRecord38
  */
 
-__int64 __fastcall IpmiHwInitializeContext(__int64 a1, __int64 a2)
+__int64 IpmiHwInitializeContext()
 {
-  __int64 v2; // rcx
-  __int128 *v3; // r8
+  __int64 v0; // rcx
+  __int128 *v1; // r8
   __int64 result; // rax
-  __int64 v5; // rcx
-  __int128 v6; // [rsp+20h] [rbp-28h] BYREF
-  __int16 v7; // [rsp+30h] [rbp-18h]
+  __int64 v3; // rcx
+  __int128 v4; // [rsp+20h] [rbp-28h] BYREF
+  __int16 v5; // [rsp+30h] [rbp-18h]
 
-  if ( IpmiHwContextInitialized((__int64)&WheaIpmiContext, a2, a1) )
+  if ( IpmiHwContextInitialized((__int64)&WheaIpmiContext) )
   {
     return 0LL;
   }
-  if ( v3 )
+  if ( v1 )
   {
-    WheaIpmiContext = *v3;
-    *(_OWORD *)&stru_140EFA310.LowPart = v3[1];
+    WheaIpmiContext = *v1;
+    *(_OWORD *)&stru_140EFA310.LowPart = v1[1];
 LABEL_8:
     dword_140EFA354 = 7;
     dword_140EFA344 = 5000000;
@@ -36,13 +36,13 @@ LABEL_8:
     dword_140EFA340 = 2000000;
     goto LABEL_9;
   }
-  if ( (int)IpmiHwpReadSpmiConfiguration(v2) >= 0 )
+  if ( (int)IpmiHwpReadSpmiConfiguration(v0) >= 0 )
   {
     goto LABEL_8;
   }
-  v6 = 0LL;
-  v7 = 0;
-  if ( (int)IpmiLibReadSmbiosRecord38((__int64)&v6) >= 0 && (int)IpmiLibpParseDeviceInfo(v5, (__int64)&v6) >= 0 )
+  v4 = 0LL;
+  v5 = 0;
+  if ( (int)IpmiLibReadSmbiosRecord38((__int64)&v4) >= 0 && (int)IpmiLibpParseDeviceInfo(v3, (__int64)&v4) >= 0 )
   {
     goto LABEL_8;
   }

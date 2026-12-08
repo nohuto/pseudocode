@@ -79,10 +79,10 @@ void __fastcall xxxSysCommand(struct tagWND *a1, int a2, __int64 a3)
   __int64 v39; // rdx
   __int64 v40; // r8
   unsigned __int64 v41; // r8
-  unsigned __int64 v42; // rcx
-  __int64 v43; // rdx
+  struct tagWND *v42; // rcx
+  unsigned int v43; // edx
   __int64 v44; // r9
-  unsigned __int64 v45; // rdi
+  __int64 *v45; // rdi
   struct tagMENUSTATE *v46; // rax
   __int64 v47; // rdi
   __int64 v48; // rdx
@@ -111,7 +111,7 @@ void __fastcall xxxSysCommand(struct tagWND *a1, int a2, __int64 a3)
     return;
   }
   if ( (((unsigned __int8)*(_DWORD *)(gptiCurrent + 688LL) | *(_BYTE *)(**(_QWORD **)(gptiCurrent + 472LL) + 16LL)) & 0x40) != 0
-    && (unsigned int)xxxCallHook(8LL, v8, (unsigned int *)(unsigned int)v7, 5) )
+    && (unsigned int)xxxCallHook(8, v8, (unsigned int *)(unsigned int)v7, 5) )
   {
     return;
   }
@@ -284,7 +284,7 @@ LABEL_103:
       }
       if ( ((*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(**(_QWORD **)(gptiCurrent + 472LL) + 16LL)) & 0x800) != 0 )
       {
-        xxxCallHook(7LL, *(_QWORD *)a1, 0LL, 10);
+        xxxCallHook(7, *(_QWORD *)a1, 0LL, 10);
       }
       else if ( !*(_QWORD *)(*(_QWORD *)(*((_QWORD *)a1 + 3) + 8LL) + 192LL) )
       {
@@ -296,12 +296,12 @@ LABEL_89:
         }
         return;
       }
-      v45 = *(_QWORD *)(*(_QWORD *)(*((_QWORD *)a1 + 3) + 8LL) + 192LL);
+      v45 = *(__int64 **)(*(_QWORD *)(*((_QWORD *)a1 + 3) + 8LL) + 192LL);
       if ( !v45 )
       {
         return;
       }
-      CInputGlobals::SetPtiLastWoken(gpInputGlobals, *(_QWORD *)(v45 + 16), 0LL);
+      CInputGlobals::SetPtiLastWoken(gpInputGlobals, v45[2], 0LL);
       if ( v7 == 0xFFFFFFFFLL )
       {
         v44 = -1LL;
@@ -311,8 +311,8 @@ LABEL_89:
         v44 = *(_QWORD *)a1;
       }
       v41 = 7LL;
-      v42 = v45;
-      v43 = *(unsigned int *)(gpsi + 928LL);
+      v42 = (struct tagWND *)v45;
+      v43 = *(_DWORD *)(gpsi + 928LL);
 LABEL_84:
       PostMessage(v42, v43, v41, (__int128 *)v44);
       return;
@@ -324,8 +324,8 @@ LABEL_84:
         return;
       }
       v41 = 61760LL;
-      v42 = (unsigned __int64)v38;
-      v43 = 274LL;
+      v42 = v38;
+      v43 = 274;
       v44 = (*gpsi >> 9) & 1;
       goto LABEL_84;
     case 0xF150u:
@@ -343,7 +343,7 @@ LABEL_84:
         xxxSetForegroundWindowWithOptions(v34, 2u, 0, 0);
         if ( (*(_BYTE *)(*((_QWORD *)v34 + 5) + 31LL) & 0x20) != 0 )
         {
-          PostMessage((unsigned __int64)v34, 274LL, 0xF120uLL, 0LL);
+          PostMessage(v34, 0x112u, 0xF120uLL, 0LL);
         }
         ThreadUnlock1(v36, v35, v37);
       }

@@ -9,11 +9,11 @@
  *     KeSetSystemGroupAffinityThread
  */
 
-__int64 __fastcall HalQueryEnvironmentVariableInfoEx(int a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall HalQueryEnvironmentVariableInfoEx(int a1, __int64 a2, __int64 a3)
 {
-  char v8; // bl
-  unsigned int v9; // edi
-  unsigned int v10; // edx
+  char v6; // bl
+  unsigned int v7; // edi
+  unsigned int v8; // edx
   unsigned int VariableInfo; // edi
   _GROUP_AFFINITY Affinity; // [rsp+20h] [rbp-58h] BYREF
   _GROUP_AFFINITY PreviousAffinity; // [rsp+30h] [rbp-48h] BYREF
@@ -24,27 +24,27 @@ __int64 __fastcall HalQueryEnvironmentVariableInfoEx(int a1, __int64 a2, __int64
   {
     return 3221225474LL;
   }
-  v8 = 1;
+  v6 = 1;
   if ( (a1 & 1) == 0 )
   {
     return 3221225485LL;
   }
-  v9 = a1 | 6;
+  v7 = a1 | 6;
   if ( KeGetCurrentIrql() >= 2u )
   {
-    v8 = 0;
+    v6 = 0;
   }
   else
   {
-    v10 = KiProcessorIndexToNumberMappingTable[KeGetPcr()->Prcb.Number];
+    v8 = KiProcessorIndexToNumberMappingTable[KeGetPcr()->Prcb.Number];
     Affinity.Reserved[1] = 0;
     Affinity.Reserved[2] = 0;
-    *(_DWORD *)&Affinity.Group = (unsigned __int16)(v10 >> 6);
-    Affinity.Mask = 1LL << (v10 & 0x3F);
+    *(_DWORD *)&Affinity.Group = (unsigned __int16)(v8 >> 6);
+    Affinity.Mask = 1LL << (v8 & 0x3F);
     KeSetSystemGroupAffinityThread(&Affinity, &PreviousAffinity);
   }
-  VariableInfo = HalEfiQueryVariableInfo(v9, a2, a3, a4);
-  if ( v8 )
+  VariableInfo = HalEfiQueryVariableInfo(v7, a2, a3);
+  if ( v6 )
   {
     KeRevertToUserGroupAffinityThread(&PreviousAffinity);
   }

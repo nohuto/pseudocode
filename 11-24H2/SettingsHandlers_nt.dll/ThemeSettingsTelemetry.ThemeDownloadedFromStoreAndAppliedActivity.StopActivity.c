@@ -21,55 +21,54 @@ void __fastcall ThemeSettingsTelemetry::ThemeDownloadedFromStoreAndAppliedActivi
   int v3; // ecx
   __int64 v4; // rbx
   const struct _tlgProvider_t *v5; // rax
-  __int64 v6; // r8
-  __int64 v7; // r9
+  __int64 v6; // r9
+  RTL_SRWLOCK *v7; // rbx
   RTL_SRWLOCK *v8; // rbx
-  RTL_SRWLOCK *v9; // rbx
-  __int64 v10; // rdx
-  void (*v11)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *); // r8
-  _DWORD *v12; // rbx
-  __int64 v13; // rdx
-  __int64 **v14; // rbx
-  __int64 v15; // rax
-  int v16; // [rsp+A0h] [rbp-80h] BYREF
-  int v17; // [rsp+A4h] [rbp-7Ch] BYREF
-  _RTL_RUN_ONCE *v18; // [rsp+A8h] [rbp-78h] BYREF
-  int v19; // [rsp+B0h] [rbp-70h]
-  const WCHAR *v20; // [rsp+B8h] [rbp-68h] BYREF
-  const wchar_t *v21; // [rsp+C0h] [rbp-60h] BYREF
-  const WCHAR *v22; // [rsp+C8h] [rbp-58h] BYREF
-  const wchar_t *v23; // [rsp+D0h] [rbp-50h] BYREF
-  const wchar_t *v24; // [rsp+D8h] [rbp-48h] BYREF
-  const WCHAR *v25; // [rsp+E0h] [rbp-40h] BYREF
-  const wchar_t *v26; // [rsp+E8h] [rbp-38h] BYREF
-  const wchar_t *v27; // [rsp+F0h] [rbp-30h] BYREF
-  __int64 v28[5]; // [rsp+F8h] [rbp-28h] BYREF
+  __int64 v9; // rdx
+  void (*v10)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *); // r8
+  _DWORD *v11; // rbx
+  __int64 v12; // rdx
+  __int64 **v13; // rbx
+  __int64 v14; // rax
+  int v15; // [rsp+A0h] [rbp-80h] BYREF
+  int v16; // [rsp+A4h] [rbp-7Ch] BYREF
+  _RTL_RUN_ONCE *v17; // [rsp+A8h] [rbp-78h] BYREF
+  int v18; // [rsp+B0h] [rbp-70h]
+  const WCHAR *v19; // [rsp+B8h] [rbp-68h] BYREF
+  const wchar_t *v20; // [rsp+C0h] [rbp-60h] BYREF
+  const WCHAR *v21; // [rsp+C8h] [rbp-58h] BYREF
+  const wchar_t *v22; // [rsp+D0h] [rbp-50h] BYREF
+  const wchar_t *v23; // [rsp+D8h] [rbp-48h] BYREF
+  const WCHAR *v24; // [rsp+E0h] [rbp-40h] BYREF
+  const wchar_t *v25; // [rsp+E8h] [rbp-38h] BYREF
+  const wchar_t *v26; // [rsp+F0h] [rbp-30h] BYREF
+  __int64 v27[5]; // [rsp+F8h] [rbp-28h] BYREF
   void *retaddr; // [rsp+128h] [rbp+8h]
   __int64 fPending; // [rsp+130h] [rbp+10h] BYREF
   PSRWLOCK SRWLock; // [rsp+138h] [rbp+18h] BYREF
-  int v32; // [rsp+140h] [rbp+20h] BYREF
+  int v31; // [rsp+140h] [rbp+20h] BYREF
   LPVOID Context; // [rsp+148h] [rbp+28h] BYREF
 
   v2 = *((_QWORD *)this + 34);
   v3 = *(_DWORD *)(v2 + 72);
   if ( v3 >= 0 || v3 != *(_DWORD *)(v2 + 88) || (v4 = v2 + 80, v2 == -80) )
   {
-    v8 = (RTL_SRWLOCK *)*((_QWORD *)this + 35);
-    if ( v8 )
+    v7 = (RTL_SRWLOCK *)*((_QWORD *)this + 35);
+    if ( v7 )
     {
-      v9 = v8 + 33;
-      AcquireSRWLockExclusive(v9);
+      v8 = v7 + 33;
+      AcquireSRWLockExclusive(v8);
       fPending = 0LL;
     }
     else
     {
-      v9 = 0LL;
+      v8 = 0LL;
       SRWLock = 0LL;
     }
     **((_DWORD **)this + 34) = 2;
-    if ( v9 )
+    if ( v8 )
     {
-      ReleaseSRWLockExclusive(v9);
+      ReleaseSRWLockExclusive(v8);
     }
     Context = 0LL;
     LODWORD(fPending) = 0;
@@ -80,7 +79,7 @@ void __fastcall ThemeSettingsTelemetry::ThemeDownloadedFromStoreAndAppliedActivi
            &Context)
       && (_DWORD)fPending )
     {
-      v18 = &`ThemeSettingsLogging::Instance'::`2'::wrapper;
+      v17 = &`ThemeSettingsLogging::Instance'::`2'::wrapper;
       Context = &qword_180408DA8;
       qword_180408DB0 = 0LL;
       byte_180408DB8 = 0;
@@ -88,23 +87,23 @@ void __fastcall ThemeSettingsTelemetry::ThemeDownloadedFromStoreAndAppliedActivi
       qword_180408DA8 = (__int64)&ImmersiveColorTelemetry::`vftable';
       qword_180408DC0 = (__int64)&`ThemeSettingsLogging::StaticHandle::StaticHandle'::`2'::__hInner;
       atexit(_lambda_12ff2636a79e3bb46950aa2eef33891e_::_lambda_invoker_cdecl_);
-      v19 = 0;
-      wil::details::static_lazy<DelayAllocateTLSLogging>::Completer::~Completer(&v18, v10, v11);
+      v18 = 0;
+      wil::details::static_lazy<DelayAllocateTLSLogging>::Completer::~Completer(&v17, v9, v10);
     }
-    v12 = (_DWORD *)*((_QWORD *)Context + 1);
-    if ( *v12 > 5u && tlgKeywordOn(*((_QWORD *)Context + 1), 0x400000000000LL) )
+    v11 = (_DWORD *)*((_QWORD *)Context + 1);
+    if ( *v11 > 5u && tlgKeywordOn(*((_QWORD *)Context + 1), 0x400000000000LL) )
     {
       LODWORD(SRWLock) = GetCurrentThreadId();
-      v13 = *((_QWORD *)this + 34);
-      v32 = *(_DWORD *)(v13 + 72);
-      v18 = 0LL;
+      v12 = *((_QWORD *)this + 34);
+      v31 = *(_DWORD *)(v12 + 72);
+      v17 = 0LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        (__int64)v12,
+        (__int64)v11,
         byte_1803A059A,
-        (const GUID *)(v13 + 8),
+        (const GUID *)(v12 + 8),
         0LL,
-        (__int64)&v18,
-        (__int64)&v32,
+        (__int64)&v17,
+        (__int64)&v31,
         (__int64)&SRWLock);
     }
   }
@@ -112,50 +111,50 @@ void __fastcall ThemeSettingsTelemetry::ThemeDownloadedFromStoreAndAppliedActivi
   {
     wil::ActivityBase<PersonalizeSettingsLogging,1,70368744177664,5,50331648,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
     v5 = ThemeSettingsLogging::Provider();
-    if ( *(_DWORD *)v5 > 5u && tlgKeywordOn((__int64)v5, 0x400000000000LL, v6, v5) )
+    if ( *(_DWORD *)v5 > 5u && tlgKeywordOn((__int64)v5, 0x400000000000LL) )
     {
-      v20 = *(const WCHAR **)(v4 + 120);
-      v21 = *(const wchar_t **)(v4 + 112);
+      v19 = *(const WCHAR **)(v4 + 120);
+      v20 = *(const wchar_t **)(v4 + 112);
       LODWORD(fPending) = *(_DWORD *)(v4 + 104);
-      v22 = *(const WCHAR **)(v4 + 96);
-      v23 = *(const wchar_t **)(v4 + 88);
+      v21 = *(const WCHAR **)(v4 + 96);
+      v22 = *(const wchar_t **)(v4 + 88);
       LODWORD(SRWLock) = *(_DWORD *)(v4 + 80);
-      v24 = *(const wchar_t **)(v4 + 72);
-      v32 = *(_DWORD *)(v4 + 32);
-      v25 = *(const WCHAR **)(v4 + 24);
+      v23 = *(const wchar_t **)(v4 + 72);
+      v31 = *(_DWORD *)(v4 + 32);
+      v24 = *(const WCHAR **)(v4 + 24);
       LODWORD(Context) = *(_DWORD *)v4;
-      v26 = *(const wchar_t **)(v4 + 128);
-      v16 = *(_DWORD *)(v4 + 64);
-      v27 = *(const wchar_t **)(v4 + 56);
-      v17 = *(_DWORD *)(v4 + 8);
-      v28[0] = 0x1000000LL;
-      v18 = 0LL;
+      v25 = *(const wchar_t **)(v4 + 128);
+      v15 = *(_DWORD *)(v4 + 64);
+      v26 = *(const wchar_t **)(v4 + 56);
+      v16 = *(_DWORD *)(v4 + 8);
+      v27[0] = 0x1000000LL;
+      v17 = 0LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>>(
-        v7,
+        v6,
         byte_1803A0642,
         (const GUID *)(*((_QWORD *)this + 34) + 8LL),
-        v7,
-        (__int64)&v18,
-        (__int64)v28,
+        v6,
         (__int64)&v17,
-        &v27,
+        (__int64)v27,
         (__int64)&v16,
         &v26,
-        (__int64)&Context,
+        (__int64)&v15,
         &v25,
-        (__int64)&v32,
+        (__int64)&Context,
         &v24,
-        (__int64)&SRWLock,
+        (__int64)&v31,
         &v23,
+        (__int64)&SRWLock,
         &v22,
-        (__int64)&fPending,
         &v21,
-        &v20);
+        (__int64)&fPending,
+        &v20,
+        &v19);
     }
   }
   if ( *((_DWORD *)this + 78) )
   {
-    v14 = (__int64 **)((char *)this + 288);
+    v13 = (__int64 **)((char *)this + 288);
     if ( *((_DWORD *)this + 78) != GetCurrentThreadId() )
     {
       if ( wil::details::g_pfnReportFatalUsageError )
@@ -168,18 +167,18 @@ void __fastcall ThemeSettingsTelemetry::ThemeDownloadedFromStoreAndAppliedActivi
     *((_DWORD *)this + 78) = 0;
     while ( 1 )
     {
-      v15 = **v14;
-      if ( !v15 )
+      v14 = **v13;
+      if ( !v14 )
       {
         break;
       }
-      if ( (__int64 **)v15 == v14 )
+      if ( (__int64 **)v14 == v13 )
       {
-        **v14 = *((_QWORD *)this + 38);
+        **v13 = *((_QWORD *)this + 38);
         break;
       }
-      *v14 = (__int64 *)(v15 + 16);
+      *v13 = (__int64 *)(v14 + 16);
     }
-    *v14 = 0LL;
+    *v13 = 0LL;
   }
 }

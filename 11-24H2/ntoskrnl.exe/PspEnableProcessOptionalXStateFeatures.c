@@ -84,7 +84,7 @@ __int64 __fastcall PspEnableProcessOptionalXStateFeatures(__int64 a1, int a2)
   LODWORD(v7) = 0;
   KernelStack = 0;
   --CurrentThread->KernelApcDisable;
-  v8 = (char *)KeAbPreAcquire(a1 + 1960, 0LL, 0LL);
+  v8 = (char *)KeAbPreAcquire(a1 + 1960, 0LL);
   v47 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {
@@ -184,7 +184,7 @@ LABEL_36:
     PspUnlockProcessThreadListShared(v4, (__int64)CurrentThread);
     if ( v24 != -1 )
     {
-      KeEnableOptionalXStateFeaturesApc((__int64)&v32[128 * (unsigned __int64)v24], 0LL, 0LL, 0LL, 0LL);
+      KeEnableOptionalXStateFeaturesApc((__int64)&v32[128 * (unsigned __int64)v24]);
     }
     KeFlushProcessWriteBuffers(0);
     KeCopyXfdMaskToPeb((_QWORD *)v4);

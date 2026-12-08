@@ -52,8 +52,8 @@
 
 __int64 __fastcall CmpCreateHive(
         ULONG_PTR *a1,
-        HANDLE a2,
-        __int64 a3,
+        unsigned int a2,
+        unsigned int a3,
         unsigned int a4,
         __int64 a5,
         __int64 a6,
@@ -68,8 +68,8 @@ __int64 __fastcall CmpCreateHive(
   _QWORD *Pool2; // r12
   unsigned int v14; // ebx
   unsigned int v15; // r13d
-  __int64 v16; // rcx
-  char v17; // si
+  char v16; // si
+  __int64 v17; // rcx
   __int64 v18; // rax
   NTSTATUS VolumeClusterSize; // eax
   int ContextForFile; // ebx
@@ -99,7 +99,7 @@ __int64 __fastcall CmpCreateHive(
   int v44; // eax
   __int64 v45; // rax
   int v46; // eax
-  char v47; // r15
+  BOOLEAN v47; // r15
   __int64 v48; // rdx
   __int64 v49; // r8
   struct _KLOCK_ENTRIES *v50; // r9
@@ -119,7 +119,7 @@ __int64 __fastcall CmpCreateHive(
   int v65; // r10d
   int v66; // [rsp+20h] [rbp-E0h]
   int v67; // [rsp+30h] [rbp-D0h]
-  char v68; // [rsp+81h] [rbp-7Fh]
+  BOOLEAN v68; // [rsp+81h] [rbp-7Fh]
   _WORD ObjectInformation[2]; // [rsp+84h] [rbp-7Ch] BYREF
   int v70; // [rsp+88h] [rbp-78h] BYREF
   unsigned int v71; // [rsp+8Ch] [rbp-74h] BYREF
@@ -169,17 +169,16 @@ __int64 __fastcall CmpCreateHive(
   Pool2 = 0LL;
   v14 = a3;
   v81 = a1;
-  v15 = (unsigned int)a2;
+  v15 = a2;
   v76 = a7;
   v80 = a9;
   v79 = a10;
   v78 = a12;
-  v16 = 0LL;
   v74 = a4;
   v71 = a3;
-  v75 = (unsigned int)a2;
+  v75 = a2;
   v77 = a5;
-  v17 = 1;
+  v16 = 1;
   v86 = 0LL;
   v72 = 0;
   *(_OWORD *)v84 = 0LL;
@@ -187,7 +186,7 @@ __int64 __fastcall CmpCreateHive(
   memset(&ApcState, 0, sizeof(ApcState));
   v82 = 0LL;
   v83 = 0LL;
-  if ( (unsigned int)a2 <= 2 || (_DWORD)a2 == 5 )
+  if ( a2 <= 2 || a2 == 5 )
   {
     if ( (a3 & 0xF5617EEC) != 0 )
     {
@@ -199,7 +198,7 @@ __int64 __fastcall CmpCreateHive(
       v66 = 32;
       goto LABEL_100;
     }
-    if ( !a5 && (_DWORD)a2 == 1 )
+    if ( !a5 && a2 == 1 )
     {
       v66 = 48;
 LABEL_100:
@@ -214,14 +213,13 @@ LABEL_100:
         v66 = 64;
         goto LABEL_100;
       }
-      a2 = *(HANDLE *)a6;
       if ( !*(_QWORD *)a6 && (*(_QWORD *)(a6 + 8) || *(_QWORD *)(a6 + 16)) )
       {
         v66 = 80;
         goto LABEL_100;
       }
-      v16 = *(_QWORD *)(a6 + 8);
-      if ( v16 && !a4 )
+      v17 = *(_QWORD *)(a6 + 8);
+      if ( v17 && !a4 )
       {
         v66 = 96;
         goto LABEL_100;
@@ -232,13 +230,13 @@ LABEL_100:
         v66 = 112;
         goto LABEL_100;
       }
-      if ( *(_QWORD *)(a6 + 24) && (a2 || v16 || v18) )
+      if ( *(_QWORD *)(a6 + 24) && (*(_QWORD *)a6 || v17 || v18) )
       {
         v66 = 128;
         goto LABEL_100;
       }
     }
-    v68 = CmpAcquireShutdownRundown(v16, a2, a3);
+    v68 = CmpAcquireShutdownRundown();
     if ( !v68 )
     {
       return (unsigned int)-1073741431;
@@ -561,7 +559,7 @@ LABEL_56:
                   *(_DWORD *)(*(_QWORD *)(v23 + 64) + 144LL) |= 2u;
                 }
               }
-              CmpReorganizeHive(v23, (unsigned __int16 *)v76, (unsigned int)a8);
+              CmpReorganizeHive(v23, (unsigned __int16 *)v76, a8);
               CmpLockRegistry();
               HvLockHiveFlusherShared(v23, v48, v49, v50);
               HvLockHiveWriter(v23);
@@ -617,7 +615,7 @@ LABEL_72:
 LABEL_71:
               v47 = v68;
               CmpDestroyHive((char *)v23);
-              if ( !v17 )
+              if ( !v16 )
               {
                 goto LABEL_73;
               }
@@ -644,7 +642,7 @@ LABEL_71:
         goto LABEL_34;
       }
 LABEL_128:
-      v17 = 0;
+      v16 = 0;
       goto LABEL_71;
     }
     v47 = v68;

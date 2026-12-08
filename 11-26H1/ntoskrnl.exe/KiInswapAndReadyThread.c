@@ -11,7 +11,7 @@
  *     KiRequestProcessInSwap
  */
 
-char __fastcall KiInswapAndReadyThread(struct _KPRCB *a1, __int64 a2, __int64 a3)
+char __fastcall KiInswapAndReadyThread(struct _KPRCB *a1, __int64 a2, __int64 *a3)
 {
   int v3; // eax
   struct _SINGLE_LIST_ENTRY *Next; // rbx

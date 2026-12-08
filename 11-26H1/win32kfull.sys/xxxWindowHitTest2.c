@@ -23,20 +23,18 @@ __int64 __fastcall xxxWindowHitTest2(__int64 a1, struct tagPOINT a2, int *a3, un
   const signed __int32 *v8; // rsi
   struct tagTHREADINFO **v9; // r14
   __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  struct tagTHREADINFO **v13; // rbp
-  struct tagTHREADINFO **v14; // r12
-  __int64 v15; // rdx
-  __int64 v16; // rsi
-  struct tagTHREADINFO *v17; // rax
-  int v18; // ecx
-  __int64 v20; // rdx
-  __int64 v21; // rax
+  struct tagTHREADINFO **v11; // rbp
+  struct tagTHREADINFO **v12; // r12
+  __int64 v13; // rdx
+  __int64 v14; // rsi
+  struct tagTHREADINFO *v15; // rax
+  int v16; // ecx
+  __int64 v18; // rdx
+  __int64 v19; // rax
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-38h] BYREF
-  struct tagPOINT v23; // [rsp+98h] [rbp+10h] BYREF
+  struct tagPOINT v21; // [rsp+98h] [rbp+10h] BYREF
 
-  v23 = a2;
+  v21 = a2;
   v7 = (signed __int32 *)a1;
   if ( !a1 )
   {
@@ -49,11 +47,11 @@ __int64 __fastcall xxxWindowHitTest2(__int64 a1, struct tagPOINT a2, int *a3, un
   {
     return 0LL;
   }
-  if ( tagWND::PtOutsideClipRgnOrMaxClip((tagWND *)v7, &v23) )
+  if ( tagWND::PtOutsideClipRgnOrMaxClip((tagWND *)v7, &v21) )
   {
     return 0LL;
   }
-  v13 = v9;
+  v11 = v9;
   if ( (*((_BYTE *)*v9 + 26) & 8) != 0 )
   {
     if ( !LayerHitTest((struct tagWND *)v7, a2) )
@@ -61,45 +59,45 @@ __int64 __fastcall xxxWindowHitTest2(__int64 a1, struct tagPOINT a2, int *a3, un
       return 0LL;
     }
     v8 = v7 + 95;
-    v13 = (struct tagTHREADINFO **)(v7 + 10);
+    v11 = (struct tagTHREADINFO **)(v7 + 10);
   }
-  v14 = v9;
-  if ( (unsigned int)CoreWindowProp::IsCompositeAppOrSelfDisabled((const struct tagWND *)v7, v10, v11, v12) )
+  v12 = v9;
+  if ( (unsigned int)CoreWindowProp::IsCompositeAppOrSelfDisabled((const struct tagWND *)v7, v10) )
   {
-    v14 = v13;
+    v12 = v11;
     if ( (a4 & 1) != 0 )
     {
-      v17 = *v9;
+      v15 = *v9;
       if ( (*((_BYTE *)*v9 + 31) & 0xC0) != 0x40 )
       {
-        v18 = -2;
+        v16 = -2;
         goto LABEL_18;
       }
       return 0LL;
     }
   }
-  if ( !_bittest(v8, 0x1Eu) && (*((_BYTE *)*v14 + 31) & 0x20) == 0 && PtInRect((const RECT *)((char *)*v14 + 104), a2) )
+  if ( !_bittest(v8, 0x1Eu) && (*((_BYTE *)*v12 + 31) & 0x20) == 0 && PtInRect((const RECT *)((char *)*v12 + 104), a2) )
   {
     Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, *((_QWORD *)v7 + 14));
-    v16 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))xxxWindowHitTest)(*((_QWORD *)v7 + 14), a2, a3, a4);
-    if ( v16 )
+    v14 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))xxxWindowHitTest)(*((_QWORD *)v7 + 14), a2, a3, a4);
+    if ( v14 )
     {
-      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v15);
-      return v16;
+      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v13);
+      return v14;
     }
-    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v15);
+    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v13);
     v8 = v7 + 95;
   }
-  LODWORD(v17) = *v8;
-  if ( (*v8 & 0x40000000) != 0 || (v17 = PtiCurrent(), *((struct tagTHREADINFO **)v7 + 2) != v17) )
+  LODWORD(v15) = *v8;
+  if ( (*v8 & 0x40000000) != 0 || (v15 = PtiCurrent(), *((struct tagTHREADINFO **)v7 + 2) != v15) )
   {
-    v18 = 1;
+    v16 = 1;
   }
   else
   {
-    LODWORD(v17) = xxxSendTransformableMessageTimeout((struct tagWND *)v7, 0x84u, 0, 0, 0LL, 1, 0);
-    v18 = (int)v17;
-    if ( (_DWORD)v17 == -1 )
+    LODWORD(v15) = xxxSendTransformableMessageTimeout((struct tagWND *)v7, 0x84u, 0, 0, 0LL, 1, 0);
+    v16 = (int)v15;
+    if ( (_DWORD)v15 == -1 )
     {
       return 0LL;
     }
@@ -107,16 +105,16 @@ __int64 __fastcall xxxWindowHitTest2(__int64 a1, struct tagPOINT a2, int *a3, un
 LABEL_18:
   if ( a3 )
   {
-    *a3 = v18;
+    *a3 = v16;
   }
-  v20 = *((_QWORD *)v7 + 5);
-  LOBYTE(v17) = ~*(_BYTE *)(v20 + 26);
-  if ( v18 == (((unsigned int)v17 >> 6) & 1 | 0x10) && (*(_BYTE *)(v20 + 30) & 4) == 0 )
+  v18 = *((_QWORD *)v7 + 5);
+  LOBYTE(v15) = ~*(_BYTE *)(v18 + 26);
+  if ( v16 == (((unsigned int)v15 >> 6) & 1 | 0x10) && (*(_BYTE *)(v18 + 30) & 4) == 0 )
   {
-    v21 = SizeBoxHwnd((__int64)v7);
-    if ( v21 )
+    v19 = SizeBoxHwnd((__int64)v7);
+    if ( v19 )
     {
-      v7 = (signed __int32 *)v21;
+      v7 = (signed __int32 *)v19;
     }
   }
   return *(_QWORD *)v7;

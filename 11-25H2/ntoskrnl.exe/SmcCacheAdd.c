@@ -31,7 +31,7 @@ __int64 __fastcall SmcCacheAdd(__int64 a1, int *a2, int *a3)
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v10 = KeAbPreAcquire(v8 + 16, 0LL, 0LL);
+      v10 = KeAbPreAcquire(v8 + 16, 0LL);
       v11 = v10;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 16), 0LL) )
       {

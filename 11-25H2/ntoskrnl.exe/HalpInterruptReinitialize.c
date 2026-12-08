@@ -33,14 +33,12 @@ void __fastcall HalpInterruptReinitialize(int a1, __int64 a2, __int64 a3)
   unsigned int i; // ebx
   const void *v15; // r14
   ULONG_PTR v16; // rsi
-  __int64 v17; // r9
-  unsigned int v18; // esi
+  unsigned int v17; // esi
   unsigned int j; // ebx
-  _PROCESSOR_NUMBER *v20; // rdi
-  ULONG_PTR ProcessorIndexFromNumber; // rbp
-  unsigned int v22; // [rsp+60h] [rbp+8h] BYREF
+  ULONG_PTR v19; // rdi
+  ULONG ProcessorIndexFromNumber; // eax
+  ULONG_PTR v21; // rbp
 
-  v22 = 0;
   v4 = (ULONG_PTR *)HalpRegisteredInterruptControllers;
   started = 0;
   while ( v4 != &HalpRegisteredInterruptControllers )
@@ -89,32 +87,28 @@ void __fastcall HalpInterruptReinitialize(int a1, __int64 a2, __int64 a3)
     {
       v15 = (const void *)(HalpHiberProcState + 1472LL * i);
       v16 = HalpInterruptProcessorState + ((unsigned __int64)i << 6);
-      if ( (int)HalGetProcessorIdByNtNumber(i, (__int64)&v22) >= 0 )
+      if ( (int)HalGetProcessorIdByNtNumber(i) >= 0 )
       {
-        started = HalStartNextProcessor(v15, i, v22, v17);
+        started = HalStartNextProcessor(v15, i, 0);
       }
       if ( started != 4 )
       {
         KeBugCheckEx(0x5Cu, 0x2001uLL, i, (unsigned int)HalpInterruptProcessorCount, v16);
       }
     }
-    v18 = HalpInterruptDynamicProcessorCount;
-    for ( j = 0; j < v18; ++j )
+    v17 = HalpInterruptDynamicProcessorCount;
+    for ( j = 0; j < v17; ++j )
     {
-      v20 = (_PROCESSOR_NUMBER *)(HalpInterruptDynamicProcessorState + ((unsigned __int64)j << 6));
-      ProcessorIndexFromNumber = KeGetProcessorIndexFromNumber(v20 + 4);
+      v19 = HalpInterruptDynamicProcessorState + ((unsigned __int64)j << 6);
+      ProcessorIndexFromNumber = KeGetProcessorIndexFromNumber((PPROCESSOR_NUMBER)(v19 + 16));
+      v21 = ProcessorIndexFromNumber;
       if ( (unsigned int)HalStartDynamicProcessor(
-                           (const void *)(HalpHiberProcState + 1472 * ProcessorIndexFromNumber),
+                           (const void *)(HalpHiberProcState + 1472LL * ProcessorIndexFromNumber),
                            ProcessorIndexFromNumber,
-                           *(_DWORD *)v20,
-                           0xFFFFLL) != 4 )
+                           *(_DWORD *)v19,
+                           0xFFFFu) != 4 )
       {
-        KeBugCheckEx(
-          0x5Cu,
-          0x2001uLL,
-          ProcessorIndexFromNumber,
-          (unsigned int)HalpInterruptProcessorCount,
-          (ULONG_PTR)v20);
+        KeBugCheckEx(0x5Cu, 0x2001uLL, v21, (unsigned int)HalpInterruptProcessorCount, v19);
       }
     }
     HalpInterruptProcessorRestarting = 0;

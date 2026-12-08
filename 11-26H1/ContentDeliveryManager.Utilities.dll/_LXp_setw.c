@@ -10,22 +10,20 @@
  *     _LDunscale
  */
 
-__int64 __fastcall LXp_setw(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall LXp_setw(__int64 a1, int a2, double a3)
 {
-  double v3; // xmm2_8
-  double v4; // xmm6_8
-  __int16 v7; // ax
-  double *v8; // rdi
-  __int64 v9; // r8
-  double v10; // xmm0_8
-  double v11; // xmm6_8
-  double v12; // xmm6_8
-  double v14; // [rsp+50h] [rbp+20h] BYREF
-  __int16 v15; // [rsp+58h] [rbp+28h] BYREF
+  double v3; // xmm6_8
+  __int16 v6; // ax
+  double *v7; // rdi
+  double v8; // xmm0_8
+  double v9; // xmm6_8
+  double v10; // xmm6_8
+  double v12; // [rsp+50h] [rbp+20h] BYREF
+  __int16 v13; // [rsp+58h] [rbp+28h] BYREF
 
-  v14 = v3;
-  v4 = v3;
-  v15 = 0;
+  v12 = a3;
+  v3 = a3;
+  v13 = 0;
   if ( a2 <= 0 )
   {
     return a1;
@@ -33,38 +31,38 @@ __int64 __fastcall LXp_setw(__int64 a1, int a2, __int64 a3)
   if ( a2 == 1 )
   {
 LABEL_13:
-    *(double *)a1 = v4;
+    *(double *)a1 = v3;
     return a1;
   }
-  v7 = LDunscale(&v15, (unsigned __int16 *)&v14, a3);
-  if ( !v7 )
+  v6 = LDunscale(&v13, (unsigned __int16 *)&v12);
+  if ( !v6 )
   {
-    v4 = v14;
+    v3 = v12;
     goto LABEL_13;
   }
-  v8 = (double *)(a1 + 8);
-  if ( v7 <= 0 )
+  v7 = (double *)(a1 + 8);
+  if ( v6 <= 0 )
   {
-    LDint(&v14, 26);
-    LDscale((unsigned __int16 *)&v14, (unsigned int)v15);
-    v10 = v14;
-    *(double *)a1 = v14;
-    v11 = v3 - v10;
-    *v8 = v3 - v10;
+    LDint(&v12, 26);
+    LDscale((unsigned __int16 *)&v12, v13);
+    v8 = v12;
+    *(double *)a1 = v12;
+    v9 = a3 - v8;
+    *v7 = a3 - v8;
     if ( a2 > 2 )
     {
-      if ( v11 == 0.0 )
+      if ( v9 == 0.0 )
       {
         *(_QWORD *)(a1 + 16) = 0LL;
       }
       else
       {
-        LDunscale(&v15, (unsigned __int16 *)(a1 + 8), v9);
+        LDunscale(&v13, (unsigned __int16 *)(a1 + 8));
         LDint((_WORD *)(a1 + 8), 26);
-        LDscale((unsigned __int16 *)(a1 + 8), (unsigned int)v15);
-        v12 = v11 - *v8;
-        *(double *)(a1 + 16) = v12;
-        if ( a2 > 3 && v12 != 0.0 )
+        LDscale((unsigned __int16 *)(a1 + 8), v13);
+        v10 = v9 - *v7;
+        *(double *)(a1 + 16) = v10;
+        if ( a2 > 3 && v10 != 0.0 )
         {
           *(_QWORD *)(a1 + 24) = 0LL;
         }
@@ -73,8 +71,8 @@ LABEL_13:
   }
   else
   {
-    *(double *)a1 = v14;
-    *v8 = 0.0;
+    *(double *)a1 = v12;
+    *v7 = 0.0;
   }
   return a1;
 }

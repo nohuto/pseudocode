@@ -25,111 +25,109 @@ void __fastcall FileExplorerTelemetry::SendTo::SendToTarget(__int64 a1, __int64 
   int (__fastcall *v9)(__int64, _QWORD, const WCHAR **); // rdi
   __int64 v10; // rcx
   const struct _tlgProvider_t *v11; // rax
-  __int64 v12; // r8
-  __int64 v13; // r9
-  int (__fastcall *v14)(__int64 *, __int64, LPCWSTR *); // rbx
-  __int64 v15; // rcx
-  const struct _tlgProvider_t *v16; // rax
-  __int64 v17; // r8
-  __int64 v18; // r9
-  const WCHAR *v19; // [rsp+30h] [rbp-19h] BYREF
-  __int64 v20; // [rsp+38h] [rbp-11h] BYREF
-  __int64 (__fastcall ***v21)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp-9h] BYREF
-  const WCHAR *v22; // [rsp+48h] [rbp-1h] BYREF
-  __int64 v23; // [rsp+50h] [rbp+7h]
-  __int64 v24; // [rsp+58h] [rbp+Fh]
-  __int64 v25; // [rsp+60h] [rbp+17h] BYREF
+  __int64 v12; // r9
+  int (__fastcall *v13)(__int64 *, __int64, LPCWSTR *); // rbx
+  __int64 v14; // rcx
+  const struct _tlgProvider_t *v15; // rax
+  __int64 v16; // r9
+  const WCHAR *v17; // [rsp+30h] [rbp-19h] BYREF
+  __int64 v18; // [rsp+38h] [rbp-11h] BYREF
+  __int64 (__fastcall ***v19)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp-9h] BYREF
+  const WCHAR *v20; // [rsp+48h] [rbp-1h] BYREF
+  __int64 v21; // [rsp+50h] [rbp+7h]
+  __int64 v22; // [rsp+58h] [rbp+Fh]
+  __int64 v23; // [rsp+60h] [rbp+17h] BYREF
   LPCWSTR pszPath; // [rsp+68h] [rbp+1Fh] BYREF
-  __int64 v27; // [rsp+70h] [rbp+27h]
-  __int64 v28; // [rsp+78h] [rbp+2Fh]
+  __int64 v25; // [rsp+70h] [rbp+27h]
+  __int64 v26; // [rsp+78h] [rbp+2Fh]
 
+  v20 = 0LL;
+  v21 = 0LL;
   v22 = 0LL;
-  v23 = 0LL;
-  v24 = 0LL;
   v5 = *a2;
   if ( a3 == 40988 )
   {
-    v21 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+    v19 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
     if ( (*(int (__fastcall **)(__int64 *, _QWORD, const GUID *, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(v5 + 24))(
            a2,
            0LL,
            &BHID_SFUIObject,
            &GUID_000214f9_0000_0000_c000_000000000046,
-           &v21) >= 0 )
+           &v19) >= 0 )
     {
-      v25 = 0LL;
-      if ( (int)Microsoft::WRL::ComPtr<IShellLinkW>::As<ILinkTarget>(&v21, &v25) >= 0 )
+      v23 = 0LL;
+      if ( (int)Microsoft::WRL::ComPtr<IShellLinkW>::As<ILinkTarget>(&v19, &v23) >= 0 )
       {
-        v20 = 0LL;
-        v6 = v25;
-        v7 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v25 + 32LL);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
-        if ( v7(v6, 0LL, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &v20) >= 0 )
+        v18 = 0LL;
+        v6 = v23;
+        v7 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v23 + 32LL);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
+        if ( v7(v6, 0LL, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &v18) >= 0 )
         {
-          v8 = v20;
-          v9 = *(int (__fastcall **)(__int64, _QWORD, const WCHAR **))(*(_QWORD *)v20 + 40LL);
-          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v22);
-          v23 = -1LL;
-          v24 = -1LL;
-          if ( v9(v8, 0LL, &v22) >= 0 )
+          v8 = v18;
+          v9 = *(int (__fastcall **)(__int64, _QWORD, const WCHAR **))(*(_QWORD *)v18 + 40LL);
+          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v20);
+          v21 = -1LL;
+          v22 = -1LL;
+          if ( v9(v8, 0LL, &v20) >= 0 )
           {
             v11 = FileExplorerLogging::Provider(v10);
             if ( *(_DWORD *)v11 > 5u )
             {
-              if ( tlgKeywordOn((__int64)v11, 0x400000000000LL, v12, v11) )
+              if ( tlgKeywordOn((__int64)v11, 0x400000000000LL) )
               {
-                v19 = v22;
+                v17 = v20;
                 _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
-                  v13,
+                  v12,
                   byte_1806C41B3,
                   (const GUID *)(*(_QWORD *)(a1 + 272) + 8LL),
-                  v13,
-                  &v19);
+                  v12,
+                  &v17);
               }
             }
           }
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
   }
   else
   {
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v22);
-    v23 = -1LL;
-    v24 = -1LL;
-    if ( (*(int (__fastcall **)(__int64 *, _QWORD, const WCHAR **))(v5 + 40))(a2, 0LL, &v22) >= 0 )
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v20);
+    v21 = -1LL;
+    v22 = -1LL;
+    if ( (*(int (__fastcall **)(__int64 *, _QWORD, const WCHAR **))(v5 + 40))(a2, 0LL, &v20) >= 0 )
     {
       pszPath = 0LL;
-      v27 = 0LL;
-      v28 = 0LL;
-      v14 = *(int (__fastcall **)(__int64 *, __int64, LPCWSTR *))(*a2 + 40);
+      v25 = 0LL;
+      v26 = 0LL;
+      v13 = *(int (__fastcall **)(__int64 *, __int64, LPCWSTR *))(*a2 + 40);
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&pszPath);
-      v27 = -1LL;
-      v28 = -1LL;
-      if ( v14(a2, 2147647488LL, &pszPath) >= 0 && PathIsRootW(pszPath) )
+      v25 = -1LL;
+      v26 = -1LL;
+      if ( v13(a2, 2147647488LL, &pszPath) >= 0 && PathIsRootW(pszPath) )
       {
         Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-          (__int64)&v22,
+          (__int64)&v20,
           (__int64)L"External Drive",
           0xFFFFFFFFFFFFFFFFuLL);
       }
-      v16 = FileExplorerLogging::Provider(v15);
-      if ( *(_DWORD *)v16 > 5u && tlgKeywordOn((__int64)v16, 0x400000000000LL, v17, v16) )
+      v15 = FileExplorerLogging::Provider(v14);
+      if ( *(_DWORD *)v15 > 5u && tlgKeywordOn((__int64)v15, 0x400000000000LL) )
       {
-        v19 = v22;
+        v17 = v20;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
-          v18,
+          v16,
           byte_1806C41B3,
           (const GUID *)(*(_QWORD *)(a1 + 272) + 8LL),
-          v18,
-          &v19);
+          v16,
+          &v17);
       }
       Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&pszPath);
     }
   }
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v22);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v20);
 }

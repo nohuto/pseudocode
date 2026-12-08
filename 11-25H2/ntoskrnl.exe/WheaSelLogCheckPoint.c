@@ -14,35 +14,35 @@
  *     KeLeaveCriticalRegion
  */
 
-__int64 __fastcall WheaSelLogCheckPoint(unsigned __int16 a1, unsigned int a2)
+__int64 __fastcall WheaSelLogCheckPoint(unsigned __int16 a1)
 {
   struct _KTHREAD *CurrentThread; // rax
-  __int64 *v5; // rax
-  signed __int8 v6; // cf
-  __int64 *v7; // rdi
-  __int64 v8; // rcx
-  unsigned int v9; // edi
+  __int64 *v3; // rax
+  signed __int8 v4; // cf
+  __int64 *v5; // rdi
+  __int64 v6; // rcx
+  unsigned int v7; // edi
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire((__int64)&WheaIpmiContextLock, 0LL, 0LL);
-  v6 = _interlockedbittestandset64((volatile signed __int32 *)&WheaIpmiContextLock, 0LL);
-  v7 = v5;
-  if ( v6 )
+  v3 = KeAbPreAcquire((__int64)&WheaIpmiContextLock, 0LL);
+  v4 = _interlockedbittestandset64((volatile signed __int32 *)&WheaIpmiContextLock, 0LL);
+  v5 = v3;
+  if ( v4 )
   {
-    ExfAcquirePushLockExclusiveEx(&WheaIpmiContextLock, (char *)v5, (__int64)&WheaIpmiContextLock);
+    ExfAcquirePushLockExclusiveEx(&WheaIpmiContextLock, (char *)v3, (__int64)&WheaIpmiContextLock);
   }
-  if ( v7 )
+  if ( v5 )
   {
-    *((_BYTE *)v7 + 10) = 1;
+    *((_BYTE *)v5 + 10) = 1;
   }
   if ( !IpmiHwContextInitialized((__int64)&WheaIpmiContext) || WheaIpmiHwLogLocked )
   {
-    v9 = -1073741823;
+    v7 = -1073741823;
   }
   else
   {
-    v9 = IpmiLibAddSelCheckpointRecord(v8, a1, a2);
+    v7 = IpmiLibAddSelCheckpointRecord(v6, a1);
   }
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&WheaIpmiContextLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
@@ -50,5 +50,5 @@ __int64 __fastcall WheaSelLogCheckPoint(unsigned __int16 a1, unsigned int a2)
   }
   KeAbPostRelease((ULONG_PTR)&WheaIpmiContextLock);
   KeLeaveCriticalRegion();
-  return v9;
+  return v7;
 }

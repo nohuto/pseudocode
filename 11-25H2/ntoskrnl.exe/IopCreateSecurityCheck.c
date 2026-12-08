@@ -28,28 +28,26 @@ BOOLEAN __fastcall IopCreateSecurityCheck(
         char a11)
 {
   int v11; // ebx
-  __int64 v16; // r13
-  PACCESS_MASK v17; // rsi
-  BOOLEAN v18; // bp
-  int v20; // eax
+  PACCESS_MASK v16; // rsi
+  BOOLEAN v17; // bp
+  int v19; // eax
   NTSTATUS AccessStatus; // [rsp+98h] [rbp+20h] BYREF
 
   AccessStatus = 0;
   v11 = 0;
   if ( a5 != 1 )
   {
-    v20 = *(_DWORD *)(a1 + 52);
-    if ( (v20 & 0x40001) != 0 || IopRequireDeviceAccessCheck && (v20 & 0x100000) != 0 )
+    v19 = *(_DWORD *)(a1 + 52);
+    if ( (v19 & 0x40001) != 0 || IopRequireDeviceAccessCheck && (v19 & 0x100000) != 0 )
     {
       v11 = 2;
     }
   }
-  v16 = a10;
   --*(_WORD *)(a10 + 484);
   ExAcquireResourceSharedLite(&IopSecurityResource, 1u);
   SeLockSubjectContext(&a3->SubjectSecurityContext);
-  v17 = GrantedAccess;
-  v18 = SeAccessCheck(
+  v16 = GrantedAccess;
+  v17 = SeAccessCheck(
           *(PSECURITY_DESCRIPTOR *)(a1 + 272),
           &a3->SubjectSecurityContext,
           1u,
@@ -67,12 +65,12 @@ BOOLEAN __fastcall IopCreateSecurityCheck(
   }
   if ( v11 && (v11 & a4) == 0 )
   {
-    *v17 &= ~v11;
+    *v16 &= ~v11;
   }
-  if ( a11 && v18 )
+  if ( a11 && v17 )
   {
-    a3->PreviouslyGrantedAccess |= *v17;
-    a3->RemainingDesiredAccess &= ~(*v17 | 0x2000000);
+    a3->PreviouslyGrantedAccess |= *v16;
+    a3->RemainingDesiredAccess &= ~(*v16 | 0x2000000);
   }
   if ( a2 )
   {
@@ -83,12 +81,12 @@ BOOLEAN __fastcall IopCreateSecurityCheck(
       *(PSECURITY_DESCRIPTOR *)(a1 + 272),
       a3,
       0,
-      v18,
+      v17,
       1,
       &a3->GenerateOnClose);
   }
   SeUnlockSubjectContext(&a3->SubjectSecurityContext);
   ExReleaseResourceLite(&IopSecurityResource);
-  KeLeaveCriticalRegionThread(v16);
-  return v18;
+  KeLeaveCriticalRegionThread();
+  return v17;
 }

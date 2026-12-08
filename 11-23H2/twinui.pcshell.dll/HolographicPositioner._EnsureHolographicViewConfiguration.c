@@ -36,7 +36,7 @@ __int64 __fastcall HolographicPositioner::_EnsureHolographicViewConfiguration(
   int v16; // [rsp+A0h] [rbp+30h] BYREF
   struct IApplicationViewTitlebarConfiguration *v17; // [rsp+A8h] [rbp+38h] BYREF
 
-  HolographicPositioner::_FindViewHostItem((__int64)this, &v11, (__int64)a2);
+  HolographicPositioner::_FindViewHostItem((__int64)this, &v11);
   v3 = v11;
   if ( v11 )
   {

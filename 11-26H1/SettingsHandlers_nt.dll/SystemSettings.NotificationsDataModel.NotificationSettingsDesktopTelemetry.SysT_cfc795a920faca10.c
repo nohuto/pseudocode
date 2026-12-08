@@ -14,28 +14,27 @@ char __fastcall SystemSettings::NotificationsDataModel::NotificationSettingsDesk
         char *a3)
 {
   const struct _tlgProvider_t *v6; // rax
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // r8
-  char v11; // [rsp+40h] [rbp+8h] BYREF
-  const WCHAR *v12; // [rsp+58h] [rbp+20h] BYREF
+  __int64 v7; // r9
+  __int64 v8; // r8
+  char v10; // [rsp+40h] [rbp+8h] BYREF
+  const WCHAR *v11; // [rsp+58h] [rbp+20h] BYREF
 
   v6 = NotificationSettingsLogging::Provider(a1);
   if ( *(_DWORD *)v6 > 5u )
   {
-    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL, v7, v6);
+    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL);
     if ( (_BYTE)v6 )
     {
-      v9 = *(_QWORD *)(a1 + 272);
-      v11 = *a3;
-      v12 = *a2;
+      v8 = *(_QWORD *)(a1 + 272);
+      v10 = *a3;
+      v11 = *a2;
       LOBYTE(v6) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<1>>(
-                     v8,
+                     v7,
                      byte_18034C870,
-                     (const GUID *)(v9 + 8),
-                     v8,
-                     &v12,
-                     (__int64)&v11);
+                     (const GUID *)(v8 + 8),
+                     v7,
+                     &v11,
+                     (__int64)&v10);
     }
   }
   return (char)v6;

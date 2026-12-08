@@ -17,14 +17,14 @@ _QWORD *__fastcall MiCompressRelocations(_QWORD *P, int a2)
   _QWORD *v7; // r13
   __int64 v8; // r14
   unsigned __int16 *v9; // rdi
-  __int64 v10; // rcx
-  unsigned __int16 v11; // r10
-  __int16 v12; // si
-  unsigned int v13; // r11d
-  unsigned int v14; // r8d
+  unsigned __int16 v10; // r10
+  __int16 v11; // si
+  unsigned int v12; // r11d
+  unsigned int v13; // r8d
+  unsigned __int16 v14; // dx
   unsigned __int16 v15; // dx
-  unsigned __int16 v16; // dx
-  __int64 v17; // rax
+  __int64 v16; // rax
+  unsigned int v17; // ecx
   unsigned int v18; // eax
   _BOOL8 v19; // rax
   __int64 v21; // rdi
@@ -57,66 +57,63 @@ _QWORD *__fastcall MiCompressRelocations(_QWORD *P, int a2)
   {
     v8 = *(unsigned int *)(v2 + 4);
     v9 = (unsigned __int16 *)(v2 + 8);
-    v10 = 4LL;
-    v11 = 0;
-    v12 = 4;
-    v13 = (unsigned int)(v8 - 8) >> 1;
-    v14 = 0;
-    while ( v13 )
+    v10 = 0;
+    v11 = 4;
+    v12 = (unsigned int)(v8 - 8) >> 1;
+    v13 = 0;
+    while ( v12 )
     {
-      v15 = *v9;
+      v14 = *v9;
       if ( *v9 < 0x1000u )
       {
         ++v9;
-        --v13;
+        --v12;
       }
       else
       {
-        if ( v6 != v15 >> 12 )
+        if ( v6 != v14 >> 12 )
         {
           if ( v4 )
           {
             return v7;
           }
-          v6 = v15 >> 12;
+          v6 = v14 >> 12;
           v4 = 1;
         }
-        v16 = v15 & 0xFFF;
-        if ( v16 <= v11 && v11 )
+        v15 = v14 & 0xFFF;
+        if ( v15 <= v10 && v10 )
         {
           return v7;
         }
-        v10 = v16;
-        LOWORD(v10) = v16 - v11;
-        if ( v16 - v11 == v12 )
+        if ( v15 - v10 == v11 )
         {
-          v17 = v3 + 2;
-          v10 = v14 + 1;
-          v11 = v16;
-          if ( v14 != 254 )
+          v16 = v3 + 2;
+          v17 = v13 + 1;
+          v10 = v15;
+          if ( v13 != 254 )
           {
-            v17 = v3;
+            v16 = v3;
           }
-          v3 = v17;
-          v18 = v14;
-          v14 = 0;
+          v3 = v16;
+          v18 = v13;
+          v13 = 0;
           if ( v18 != 254 )
           {
-            v14 = v10;
+            v13 = v17;
           }
           ++v9;
-          --v13;
+          --v12;
         }
         else
         {
-          if ( v14 )
+          if ( v13 )
           {
-            v19 = v14 > 4;
-            v14 = 0;
+            v19 = v13 > 4;
+            v13 = 0;
             v3 += v19 + 1;
           }
-          v12 = v16 - v11;
-          if ( (unsigned __int16)v10 >= 0xEBu )
+          v11 = v15 - v10;
+          if ( (unsigned __int16)(v15 - v10) >= 0xEBu )
           {
             v3 += 2LL;
           }
@@ -125,15 +122,15 @@ _QWORD *__fastcall MiCompressRelocations(_QWORD *P, int a2)
             ++v3;
           }
           ++v9;
-          v11 = v16;
-          --v13;
+          v10 = v15;
+          --v12;
         }
       }
     }
     a2 -= v8;
-    if ( v14 )
+    if ( v13 )
     {
-      if ( v14 <= 4 )
+      if ( v13 <= 4 )
       {
         ++v3;
       }
@@ -155,7 +152,7 @@ _QWORD *__fastcall MiCompressRelocations(_QWORD *P, int a2)
     return v7;
   }
   v21 = v3 + 8LL * *((unsigned int *)v7 + 14);
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v10);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(256LL, v21 + 104, 1699900749LL, CurrentProcessorColor | 0x80000000);
   v24 = PoolMm;
   if ( !PoolMm )

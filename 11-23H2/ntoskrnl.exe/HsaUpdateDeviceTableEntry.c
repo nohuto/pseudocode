@@ -14,10 +14,10 @@
  */
 
 __int64 *__fastcall HsaUpdateDeviceTableEntry(
-        __int64 a1,
+        KSPIN_LOCK a1,
         int *a2,
         __int64 a3,
-        __int64 a4,
+        char a4,
         __int64 a5,
         int a6,
         int a7,
@@ -37,7 +37,7 @@ __int64 *__fastcall HsaUpdateDeviceTableEntry(
   int v20; // edx
   int v21; // r14d
   __int16 BlockedDomain; // ax
-  _QWORD *v23; // r15
+  KSPIN_LOCK *v23; // r15
   int *v24; // r11
   int v25; // ecx
   unsigned int v26; // r14d
@@ -52,7 +52,7 @@ __int64 *__fastcall HsaUpdateDeviceTableEntry(
   char v35; // [rsp+61h] [rbp-68h]
   unsigned __int64 v36[2]; // [rsp+68h] [rbp-61h] BYREF
   __int128 v37; // [rsp+78h] [rbp-51h]
-  __int64 v38[2]; // [rsp+88h] [rbp-41h] BYREF
+  KSPIN_LOCK v38[2]; // [rsp+88h] [rbp-41h] BYREF
   __int64 v39; // [rsp+98h] [rbp-31h]
   __int64 *v40; // [rsp+A0h] [rbp-29h]
   __int128 v41; // [rsp+A8h] [rbp-21h] BYREF
@@ -78,7 +78,7 @@ __int64 *__fastcall HsaUpdateDeviceTableEntry(
   v16 = 0;
   v17 = 0;
   v34 = 0;
-  if ( (_BYTE)a4 )
+  if ( a4 )
   {
     if ( (v13 & 0x80000000000000LL) != 0 )
     {
@@ -114,7 +114,7 @@ __int64 *__fastcall HsaUpdateDeviceTableEntry(
   v21 = *(_DWORD *)(a5 + 4);
   if ( v21 == 1 )
   {
-    BlockedDomain = HsaGetBlockedDomain(v11, a2, v36, a4);
+    BlockedDomain = HsaGetBlockedDomain(v11, a2, v36);
     v19 = v36[0];
     LOWORD(v20) = BlockedDomain;
     goto LABEL_19;
@@ -127,7 +127,7 @@ LABEL_18:
     v36[0] = v19;
   }
 LABEL_19:
-  v23 = (_QWORD *)v38[0];
+  v23 = (KSPIN_LOCK *)v38[0];
   HsaBuildDeviceTableEntry(v38[0], v15, v17, v34, v16, v20, v21, v19, &v42, 0LL, (__int64)&v41);
   v24 = (int *)v37;
   v25 = *(_DWORD *)(v37 + 4);

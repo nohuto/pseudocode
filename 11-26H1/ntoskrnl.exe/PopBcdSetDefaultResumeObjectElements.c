@@ -29,39 +29,37 @@ __int64 PopBcdSetDefaultResumeObjectElements(HANDLE BcdObjectHandle, HANDLE a2, 
   size_t v14; // rbx
   ULONG v15; // r14d
   BCD_FLAGS v16; // r8d
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  BCD_FLAGS v19; // r8d
+  BCD_FLAGS v17; // r8d
+  BCD_FLAGS v18; // r8d
+  ULONG v19; // ebx
   BCD_FLAGS v20; // r8d
-  ULONG v21; // ebx
-  BCD_FLAGS v22; // r8d
-  PVOID v24; // rax
-  void *v25; // rdi
-  ULONG v26; // [rsp+30h] [rbp-30h] BYREF
-  _WORD v27[2]; // [rsp+34h] [rbp-2Ch] BYREF
+  PVOID v22; // rax
+  void *v23; // rdi
+  ULONG v24; // [rsp+30h] [rbp-30h] BYREF
+  _WORD v25[2]; // [rsp+34h] [rbp-2Ch] BYREF
   ULONG BufferSize; // [rsp+38h] [rbp-28h] BYREF
-  ULONG v29; // [rsp+3Ch] [rbp-24h] BYREF
-  ULONG v30; // [rsp+40h] [rbp-20h]
-  NTSTATUS v31; // [rsp+44h] [rbp-1Ch]
-  NTSTATUS v32; // [rsp+48h] [rbp-18h]
-  NTSTATUS v33; // [rsp+4Ch] [rbp-14h]
+  ULONG v27; // [rsp+3Ch] [rbp-24h] BYREF
+  ULONG v28; // [rsp+40h] [rbp-20h]
+  NTSTATUS v29; // [rsp+44h] [rbp-1Ch]
+  NTSTATUS v30; // [rsp+48h] [rbp-18h]
+  NTSTATUS v31; // [rsp+4Ch] [rbp-14h]
   _QWORD Buffer[2]; // [rsp+50h] [rbp-10h] BYREF
-  __int64 v35; // [rsp+B0h] [rbp+50h] BYREF
+  __int64 v33; // [rsp+B0h] [rbp+50h] BYREF
   va_list va; // [rsp+B0h] [rbp+50h]
-  __int64 v37; // [rsp+B8h] [rbp+58h] BYREF
+  __int64 v35; // [rsp+B8h] [rbp+58h] BYREF
   va_list va1; // [rsp+B8h] [rbp+58h]
   va_list va2; // [rsp+C0h] [rbp+60h] BYREF
 
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
-  v35 = va_arg(va1, _QWORD);
+  v33 = va_arg(va1, _QWORD);
   va_copy(va2, va1);
-  v37 = va_arg(va2, _QWORD);
-  LOWORD(v37) = 0;
+  v35 = va_arg(va2, _QWORD);
   LOWORD(v35) = 0;
+  LOWORD(v33) = 0;
   Buffer[0] = 0LL;
-  v27[0] = 0;
+  v25[0] = 0;
   BufferSize = 0;
   if ( BcdGetElementData(a2, 0x11000001u, 0LL, &BufferSize) != STATUS_BUFFER_TOO_SMALL )
   {
@@ -82,34 +80,34 @@ LABEL_5:
     return (unsigned int)ElementData;
   }
   v13 = 0LL;
-  v26 = 0;
-  if ( BcdGetElementData(a2, 0x12000002u, 0LL, &v26) != STATUS_BUFFER_TOO_SMALL )
+  v24 = 0;
+  if ( BcdGetElementData(a2, 0x12000002u, 0LL, &v24) != STATUS_BUFFER_TOO_SMALL )
   {
     ElementData = STATUS_NOT_FOUND;
     goto LABEL_37;
   }
-  v24 = ExAllocatePool2(POOL_FLAG_PAGED, v26, 'dcBP');
-  v25 = v24;
-  if ( !v24 )
+  v22 = ExAllocatePool2(POOL_FLAG_PAGED, v24, 'dcBP');
+  v23 = v22;
+  if ( !v22 )
   {
     ElementData = STATUS_INSUFFICIENT_RESOURCES;
     goto LABEL_37;
   }
-  ElementData = BcdGetElementData(a2, 0x12000002u, v24, &v26);
+  ElementData = BcdGetElementData(a2, 0x12000002u, v22, &v24);
   if ( ElementData < 0 )
   {
-    ExFreePoolWithTag(v25, 0);
+    ExFreePoolWithTag(v23, 0);
 LABEL_37:
-    v25 = 0LL;
+    v23 = 0LL;
     goto LABEL_24;
   }
-  v29 = 8;
-  v31 = BcdGetElementData(a2, 0x15000052u, Buffer, &v29);
-  v26 = 2;
-  v32 = BcdGetElementData(a2, 0x16000054u, va, &v26);
-  v26 = 2;
-  v33 = BcdGetElementData(a2, 0x16000046u, v27, &v26);
-  v8 = wcsrchr((const wchar_t *)v25, 0x5Cu);
+  v27 = 8;
+  v29 = BcdGetElementData(a2, 0x15000052u, Buffer, &v27);
+  v24 = 2;
+  v30 = BcdGetElementData(a2, 0x16000054u, va, &v24);
+  v24 = 2;
+  v31 = BcdGetElementData(a2, 0x16000046u, v25, &v24);
+  v8 = wcsrchr((const wchar_t *)v23, 0x5Cu);
   if ( v8 )
   {
     v9 = L"winresume.efi";
@@ -118,19 +116,19 @@ LABEL_37:
       v9 = L"winresume.exe";
     }
     v10 = -1LL;
-    v11 = ((char *)v8 - (_BYTE *)v25 + 2) >> 1;
+    v11 = ((char *)v8 - (_BYTE *)v23 + 2) >> 1;
     v12 = -1LL;
     do
     {
       ++v12;
     }
     while ( v9[v12] );
-    v30 = 2 * (v11 + v12) + 2;
-    v13 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, v30, 'dcBP');
+    v28 = 2 * (v11 + v12) + 2;
+    v13 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, v28, 'dcBP');
     if ( v13 )
     {
       v14 = 2LL * (unsigned int)v11;
-      memmove(v13, v25, v14);
+      memmove(v13, v23, v14);
       do
       {
         ++v10;
@@ -141,31 +139,31 @@ LABEL_37:
       ElementData = BcdSetElementDataWithFlags(BcdObjectHandle, 0x11000001u, v16, v5, BufferSize);
       if ( ElementData >= 0 )
       {
-        if ( !(unsigned __int8)CmIsStateSeparationEnabled(v18, v17)
-          || (ElementData = BcdSetElementDataWithFlags(BcdObjectHandle, 0x21000005u, v19, v5, v15), ElementData >= 0) )
+        if ( !CmIsStateSeparationEnabled()
+          || (ElementData = BcdSetElementDataWithFlags(BcdObjectHandle, 0x21000005u, v17, v5, v15), ElementData >= 0) )
         {
-          ElementData = BcdSetElementDataWithFlags(BcdObjectHandle, 0x12000002u, v19, v13, v30);
+          ElementData = BcdSetElementDataWithFlags(BcdObjectHandle, 0x12000002u, v17, v13, v28);
           if ( ElementData >= 0 )
           {
+            if ( v29 >= 0 )
+            {
+              BcdSetElementDataWithFlags(BcdObjectHandle, 0x15000052u, v18, Buffer, v27);
+            }
+            v19 = v24;
+            if ( v30 >= 0 )
+            {
+              BcdSetElementDataWithFlags(BcdObjectHandle, 0x16000054u, v18, va, v24);
+            }
             if ( v31 >= 0 )
             {
-              BcdSetElementDataWithFlags(BcdObjectHandle, 0x15000052u, v20, Buffer, v29);
-            }
-            v21 = v26;
-            if ( v32 >= 0 )
-            {
-              BcdSetElementDataWithFlags(BcdObjectHandle, 0x16000054u, v20, va, v26);
-            }
-            if ( v33 >= 0 )
-            {
-              BcdSetElementDataWithFlags(BcdObjectHandle, 0x16000046u, v20, v27, v21);
+              BcdSetElementDataWithFlags(BcdObjectHandle, 0x16000046u, v18, v25, v19);
             }
             ElementData = PopBcdSetupResumeObject(BcdObjectHandle);
             if ( ElementData >= 0 )
             {
-              BYTE1(v37) = 0;
-              LOBYTE(v37) = (_BYTE)KdDebuggerEnabled != 0;
-              ElementData = BcdSetElementDataWithFlags(BcdObjectHandle, 0x26000006u, v22, va1, 2u);
+              BYTE1(v35) = 0;
+              LOBYTE(v35) = (_BYTE)KdDebuggerEnabled != 0;
+              ElementData = BcdSetElementDataWithFlags(BcdObjectHandle, 0x26000006u, v20, va1, 2u);
               if ( ElementData >= 0 )
               {
                 ElementData = 0;
@@ -186,9 +184,9 @@ LABEL_37:
   }
 LABEL_24:
   ExFreePoolWithTag(v5, 0);
-  if ( v25 )
+  if ( v23 )
   {
-    ExFreePoolWithTag(v25, 0);
+    ExFreePoolWithTag(v23, 0);
   }
   if ( v13 )
   {

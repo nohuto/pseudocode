@@ -109,7 +109,7 @@ __int64 __fastcall EtwpUpdateSelectedGroupMasks(__int64 a1, _DWORD *a2, _DWORD *
     }
     return (unsigned int)updated;
   }
-  v11 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+  v11 = KeAbPreAcquire(a1 + 688, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 688), 0LL) )
   {

@@ -47,7 +47,7 @@ LABEL_2:
         v5 = 2;
         if ( v3 )
         {
-          v3 = KeAbPreAcquire(a1, (__int64)v3, 0LL);
+          v3 = KeAbPreAcquire(a1, (__int64)v3);
         }
         goto LABEL_2;
       }

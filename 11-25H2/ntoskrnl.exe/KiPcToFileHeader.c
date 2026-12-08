@@ -32,7 +32,7 @@ PVOID __fastcall KiPcToFileHeader(unsigned __int64 a1, PVOID **a2, int a3, _BYTE
     v11 = 0;
     while ( v9 != v8 )
     {
-      if ( !MmIsAddressValidEx((__int64)v9, 0LL) )
+      if ( !MmIsAddressValidEx((__int64)v9) )
       {
         return 0LL;
       }

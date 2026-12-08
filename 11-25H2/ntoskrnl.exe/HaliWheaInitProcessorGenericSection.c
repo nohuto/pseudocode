@@ -20,7 +20,7 @@ __int64 __fastcall HaliWheaInitProcessorGenericSection(_QWORD *a1)
   *((_BYTE *)a1 + 9) = 2;
   __asm { cpuid }
   a1[2] = (unsigned int)_RAX;
-  if ( (unsigned __int8)HalpGetCpuVendor(_RCX, _RDX) == 2 )
+  if ( HalpGetCpuVendor() == 2 )
   {
     _RAX = 0LL;
     __asm { cpuid }

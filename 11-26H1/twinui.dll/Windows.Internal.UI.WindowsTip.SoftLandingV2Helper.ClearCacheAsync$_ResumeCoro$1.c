@@ -58,9 +58,7 @@ void __fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::ClearCac
         v5 = L"338389";
       }
       v20 = (unsigned __int16 *)v5;
-      winrt::single_threaded_map<winrt::hstring,winrt::hstring,std::less<winrt::hstring>,std::allocator<std::pair<winrt::hstring const,winrt::hstring>>>(
-        (_QWORD *)(a1 + 16),
-        (__int64)L"338389");
+      winrt::single_threaded_map<winrt::hstring,winrt::hstring,std::less<winrt::hstring>,std::allocator<std::pair<winrt::hstring const,winrt::hstring>>>((_QWORD *)(a1 + 16));
       v6 = wil::details::FeatureImpl<__WilFeatureTraits_Feature_SoftLandingBatching>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_SoftLandingBatching>::GetImpl'::`2'::impl);
       *(_QWORD *)(a1 + 256) = a1 - 112;
       v7 = (__int64 **)(a1 + 16);

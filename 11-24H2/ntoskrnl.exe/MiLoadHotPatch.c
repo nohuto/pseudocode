@@ -125,7 +125,7 @@ LABEL_46:
       goto LABEL_6;
     }
     Lock = MmAcquireLoadLock();
-    inserted = MiInsertHotPatchRecord((unsigned __int64 *)&qword_140E375F8, (__int64)v16, 0LL);
+    inserted = MiInsertHotPatchRecord((unsigned __int64 *)&qword_140E375F8, (__int64)v16, 0);
     v9 = inserted;
     if ( inserted < 0 )
     {

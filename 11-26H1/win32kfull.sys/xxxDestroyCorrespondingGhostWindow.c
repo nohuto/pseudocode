@@ -12,68 +12,64 @@
  *     HMValidateHandleNoSecure
  */
 
-__int64 __fastcall xxxDestroyCorrespondingGhostWindow(struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall xxxDestroyCorrespondingGhostWindow(struct tagWND *a1, __int64 a2)
 {
-  unsigned int v5; // edi
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // rax
-  int v11; // ebp
-  __int64 v12; // rax
-  struct tagWND *v13; // rbx
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
+  unsigned int v3; // edi
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rax
+  int v7; // ebp
+  __int64 v8; // rax
+  struct tagWND *v9; // rbx
+  __int64 v10; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v5 = 0;
-  v7 = RemoveGhostProp(a1, a2, a3, a4);
-  if ( !v7 )
+  v3 = 0;
+  v5 = RemoveGhostProp(a1, a2);
+  if ( !v5 )
   {
-    v10 = RemoveFrostProp(a1, v6, v8, v9);
-    if ( !v10 )
+    v6 = RemoveFrostProp(a1, v4);
+    if ( !v6 )
     {
-      return v5;
+      return v3;
     }
-    v5 = 1;
-    v11 = 1;
+    v3 = 1;
+    v7 = 1;
     goto LABEL_8;
   }
-  v10 = 0LL;
-  v5 = 1;
-  if ( v7 != -1 )
+  v6 = 0LL;
+  v3 = 1;
+  if ( v5 != -1 )
   {
-    v10 = v7;
+    v6 = v5;
   }
-  v11 = 0;
-  if ( v10 )
+  v7 = 0;
+  if ( v6 )
   {
 LABEL_8:
-    v12 = HMValidateHandleNoSecure(v10, 1);
-    v13 = (struct tagWND *)v12;
-    if ( v12 )
+    v8 = HMValidateHandleNoSecure(v6, 1);
+    v9 = (struct tagWND *)v8;
+    if ( v8 )
     {
-      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v12);
-      if ( (*(_WORD *)(*((_QWORD *)v13 + 5) + 42LL) & 0x2FFF) == 0x2AA )
+      Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v8);
+      if ( (*(_WORD *)(*((_QWORD *)v9 + 5) + 42LL) & 0x2FFF) == 0x2AA )
       {
-        if ( v11 )
+        if ( v7 )
         {
-          RemoveFrostProp(v13, v14, v15, v16);
+          RemoveFrostProp(v9, v10);
         }
         else
         {
-          RemoveGhostProp(v13, v14, v15, v16);
+          RemoveGhostProp(v9, v10);
         }
-        xxxHideGhostWindow(v13, a1);
+        xxxHideGhostWindow(v9, a1);
       }
       else
       {
-        v5 = 0;
+        v3 = 0;
       }
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
     }
   }
-  return v5;
+  return v3;
 }

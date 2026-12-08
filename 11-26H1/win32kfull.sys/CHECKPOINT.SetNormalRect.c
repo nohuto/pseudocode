@@ -56,7 +56,7 @@ void __fastcall CHECKPOINT::SetNormalRect(
     }
     if ( v7 || v6 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, v5);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_qdddddd(
         WPP_GLOBAL_Control->Logger,
         v7,
@@ -68,6 +68,6 @@ void __fastcall CHECKPOINT::SetNormalRect(
         &WPP_b6344e787f9c38fd67b335c61b846d12_Traceguids);
       a2 = v10;
     }
-    CHECKPOINT::SendNormalToDwm(this, a2, (__int64)a3, v5);
+    CHECKPOINT::SendNormalToDwm(this, a2);
   }
 }

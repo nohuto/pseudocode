@@ -9,7 +9,7 @@
  *     WriteIoMemRawEx
  */
 
-void __fastcall WriteGenAddrEx(unsigned __int8 *a1, __int64 a2)
+void __fastcall WriteGenAddrEx(unsigned __int8 *a1, unsigned __int64 a2)
 {
   unsigned __int64 v2; // r11
   unsigned __int8 *v3; // r10

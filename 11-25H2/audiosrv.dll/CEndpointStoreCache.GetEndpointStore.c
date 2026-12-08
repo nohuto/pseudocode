@@ -72,13 +72,15 @@ __int64 __fastcall CEndpointStoreCache::GetEndpointStore(
   _QWORD *v17; // r10
   struct CEndpointStore *v18; // rax
   __int64 v19; // rcx
+  void **v20; // [rsp+30h] [rbp-38h]
+  __int64 v21; // [rsp+38h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  CEndpointStore *v21; // [rsp+70h] [rbp+8h] BYREF
-  const unsigned __int16 *v22; // [rsp+78h] [rbp+10h] BYREF
-  RTL_SRWLOCK *v23; // [rsp+80h] [rbp+18h]
+  CEndpointStore *v23; // [rsp+70h] [rbp+8h] BYREF
+  const unsigned __int16 *v24; // [rsp+78h] [rbp+10h] BYREF
+  RTL_SRWLOCK *v25; // [rsp+80h] [rbp+18h]
 
-  v22 = a2;
-  v21 = this;
+  v24 = a2;
+  v23 = this;
   *a3 = 0LL;
   AcquireSRWLockShared(&SRWLock);
   if ( g_endpointStoreCache )
@@ -112,7 +114,7 @@ __int64 __fastcall CEndpointStoreCache::GetEndpointStore(
     }
     ReleaseSRWLockShared(&SRWLock);
     AcquireSRWLockExclusive(&SRWLock);
-    v23 = &SRWLock;
+    v25 = &SRWLock;
     if ( g_endpointStoreCache )
     {
       ReleaseSRWLockExclusive(&SRWLock);
@@ -124,10 +126,10 @@ __int64 __fastcall CEndpointStoreCache::GetEndpointStore(
       {
         if ( !j )
         {
-          v21 = 0LL;
+          v23 = 0LL;
           v13 = Microsoft::WRL::Details::MakeAndInitialize<CEndpointStore,CEndpointStore,unsigned short const * &>(
-                  &v21,
-                  &v22);
+                  &v23,
+                  &v24);
           v14 = v13;
           if ( v13 < 0 )
           {
@@ -136,23 +138,25 @@ __int64 __fastcall CEndpointStoreCache::GetEndpointStore(
               58LL,
               (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\endpointstore.cpp",
               (const char *)(unsigned int)v13);
-            wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v21);
+            wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v23);
             ReleaseSRWLockExclusive(&SRWLock);
             return v14;
           }
           else
           {
+            v20 = &qword_1801D54E8;
+            v21 = 0LL;
             v15 = std::_Allocate<16,std::_Default_allocate_traits,0>(0x10uLL);
             std::_Default_allocator_traits<std::allocator<std::_Flist_node<wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>,void *>>>::construct<wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>,wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy> const &>(
               v16,
               v15 + 1,
-              (volatile int *)&v21);
+              (volatile int *)&v23);
             *v17 = qword_1801D54E8;
             qword_1801D54E8 = v17;
-            v18 = v21;
-            v21 = 0LL;
+            v18 = v23;
+            v23 = 0LL;
             *a3 = v18;
-            wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v21);
+            wil::com_ptr_t<CEndpointStore,wil::err_returncode_policy>::~com_ptr_t<CEndpointStore,wil::err_returncode_policy>((volatile signed __int32 **)&v23);
             ReleaseSRWLockExclusive(&SRWLock);
             return 0LL;
           }

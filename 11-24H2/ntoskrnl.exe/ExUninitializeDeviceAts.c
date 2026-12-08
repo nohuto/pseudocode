@@ -21,7 +21,7 @@ __int64 __fastcall ExUninitializeDeviceAts(PVOID a1)
   v1 = 0;
   if ( a1 )
   {
-    v3 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL, 0LL);
+    v3 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL);
     v4 = _interlockedbittestandset64((volatile signed __int32 *)&ExpAtsSvmDeviceListLock, 0LL);
     v5 = v3;
     if ( v4 )

@@ -65,10 +65,10 @@
 
 char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
 {
-  __int64 v2; // rcx
-  _DWORD *v3; // rsi
-  __int64 v4; // r14
-  _DWORD *v5; // rax
+  _DWORD *v2; // rsi
+  __int64 v3; // r14
+  _DWORD *v4; // rax
+  __int64 v5; // rcx
   int *v6; // rdi
   __int64 v7; // r15
   int ObjectTypes; // eax
@@ -131,24 +131,24 @@ char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
   {
     BYTE5(NlsMbOemCodePageTag) = 1;
   }
-  v3 = &unk_140E098D0;
-  v4 = 7LL;
+  v2 = &unk_140E098D0;
+  v3 = 7LL;
   if ( BYTE5(NlsMbOemCodePageTag) )
   {
-    v5 = &unk_140E098D0;
-    v2 = 7LL;
+    v4 = &unk_140E098D0;
+    v5 = 7LL;
     do
     {
-      if ( *((_QWORD *)v5 - 4) )
+      if ( *((_QWORD *)v4 - 4) )
       {
-        *v5 |= 0x8000u;
+        *v4 |= 0x8000u;
       }
-      v5 += 46;
-      --v2;
+      v4 += 46;
+      --v5;
     }
-    while ( v2 );
+    while ( v5 );
   }
-  CmpInitializeRegistryNames(v2);
+  CmpInitializeRegistryNames();
   CmpInitGlobalQuotaAllowed();
   CmpHiveListHeadLock = 0LL;
   qword_140EF5B88 = (__int64)&CmpAppHiveLoadList;
@@ -237,7 +237,7 @@ char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
   Hive = CmpCreateHive(
            &CmpMasterHive,
            0,
-           1LL,
+           1,
            0,
            0LL,
            0LL,
@@ -355,11 +355,11 @@ char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
     {
       do
       {
-        *v3 |= 0x8000u;
-        v3 += 46;
-        --v4;
+        *v2 |= 0x8000u;
+        v2 += 46;
+        --v3;
       }
-      while ( v4 );
+      while ( v3 );
     }
     else
     {
@@ -377,7 +377,7 @@ char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
   v27 = CmpCreateHive(
           (ULONG_PTR *)v43,
           0,
-          1LL,
+          1,
           0,
           0LL,
           0LL,

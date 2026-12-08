@@ -222,7 +222,7 @@ LABEL_34:
       }
       if ( qword_140FC1FE8 )
       {
-        v24 = HalpHvMapIoApicDeviceInterrupt(*((_DWORD *)v22 + 64), (__int64)&v32, 0LL);
+        v24 = HalpHvMapIoApicDeviceInterrupt(*((_DWORD *)v22 + 64), (__int64)&v32);
         v7 = v24;
         if ( v24 < 0 )
         {

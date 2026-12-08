@@ -49,7 +49,7 @@ char __fastcall CcShouldSpinAsyncReadWorkerThread(__int64 a1, _QWORD *a2, _QWORD
   if ( a3 )
   {
     *a3 = 0LL;
-    v14 = KeAbPreAcquire((__int64)v9, 0LL, 0LL);
+    v14 = KeAbPreAcquire((__int64)v9, 0LL);
     v15 = v14;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
     {

@@ -10,16 +10,15 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ITabletModeChrome>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _QWORD *v3; // r8
-  __int64 v4; // r9
+  _QWORD *v2; // r8
+  __int64 v3; // r9
 
-  if ( !InlineIsEqualGUID(a2, &GUID_2c36ae3a_298c_4659_b51a_0859453e8d8f, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_2c36ae3a_298c_4659_b51a_0859453e8d8f) )
   {
     return 2147500034LL;
   }
-  *v3 = v4;
+  *v2 = v3;
   return 0LL;
 }

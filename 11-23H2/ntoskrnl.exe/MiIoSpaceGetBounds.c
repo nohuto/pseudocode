@@ -23,7 +23,7 @@ __int64 __fastcall MiIoSpaceGetBounds(__int64 a1, unsigned __int64 a2)
   int v10; // ecx
   unsigned __int64 v11; // rax
 
-  LOBYTE(v2) = MiIsPageInHugePfn(a2, a2, a1, a2);
+  LOBYTE(v2) = MiIsPageInHugePfn(a2);
   if ( v2 )
   {
     v10 = 1;

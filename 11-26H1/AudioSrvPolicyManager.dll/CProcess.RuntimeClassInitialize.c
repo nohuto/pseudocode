@@ -333,7 +333,7 @@ LABEL_34:
                       &a19) != *((const __m128i **)this + 17) )
               {
                 v69 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-                if ( *(_DWORD *)v69 > 4u && tlgKeywordOn((__int64)v69, 0x10000LL, v69) )
+                if ( *(_DWORD *)v69 > 4u && tlgKeywordOn((__int64)v69, 0x10000LL) )
                 {
                   a19 = *((_DWORD *)this + 40);
                   a9 = v60;

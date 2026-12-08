@@ -18,9 +18,8 @@ __int64 __fastcall SetIconFonts(struct _UNICODE_STRING *a1, struct tagICONMETRIC
   __int64 *v4; // rsi
   unsigned int v5; // ebx
   __int64 v6; // rax
-  int v7; // edx
+  __int64 v7; // rdx
   struct HLFONT__ **v8; // rcx
-  __int64 v9; // r8
 
   v4 = (__int64 *)(GetSessionDpiMetrics() + 72);
   v5 = (unsigned int)UserSetFont(a1, (_OWORD *)((unsigned __int64)&a2->lfFont & -(__int64)(a2 != 0LL)), 0x9Au, v4);
@@ -37,11 +36,11 @@ __int64 __fastcall SetIconFonts(struct _UNICODE_STRING *a1, struct tagICONMETRIC
   }
   if ( (unsigned int)Feature_DpiMetricsInUserMode__private_IsEnabledDeviceUsageNoInline() )
   {
-    InvalidateSecondaryDpiMetrics(v8, v7, v9);
+    InvalidateSecondaryDpiMetrics(v8, v7);
   }
   else
   {
-    InvalidateKMDpiMetricsCacheDPIMETRICS((int)v8, v7, v9);
+    InvalidateKMDpiMetricsCacheDPIMETRICS((__int64)v8, v7);
   }
   return v5;
 }

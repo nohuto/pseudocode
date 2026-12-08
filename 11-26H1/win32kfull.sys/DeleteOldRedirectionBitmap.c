@@ -10,34 +10,32 @@
  *     SetOldRedirectionBitmap
  */
 
-__int64 __fastcall DeleteOldRedirectionBitmap(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall DeleteOldRedirectionBitmap(__int64 a1, __int64 a2)
 {
-  unsigned int v5; // edi
+  unsigned int v3; // edi
   __int64 OldRedirectionBitmap; // rsi
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rbx
-  __int64 v10; // rdx
-  __int64 v11; // rax
+  __int64 v5; // rbx
+  __int64 v6; // rdx
+  __int64 v7; // rax
 
-  v5 = 0;
-  OldRedirectionBitmap = GetOldRedirectionBitmap(a1, a2, a3, a4);
+  v3 = 0;
+  OldRedirectionBitmap = GetOldRedirectionBitmap(a1, a2);
   if ( OldRedirectionBitmap )
   {
-    SetOldRedirectionBitmap(a1, 0LL, v7, v8);
-    v9 = *(_QWORD *)(a1 + 24);
+    SetOldRedirectionBitmap(a1, 0LL);
+    v5 = *(_QWORD *)(a1 + 24);
     GreSetRedirection(OldRedirectionBitmap, 0);
     GreMarkDeletableBitmap(OldRedirectionBitmap);
     GreLockVisRgn();
-    LOBYTE(v10) = 5;
-    GreDereferenceObject(OldRedirectionBitmap, v10, 0LL);
+    LOBYTE(v6) = 5;
+    GreDereferenceObject(OldRedirectionBitmap, v6, 0LL);
     GreUnlockVisRgn();
-    v11 = *(_QWORD *)(v9 + 40);
-    if ( OldRedirectionBitmap == *(_QWORD *)(v11 + 88) )
+    v7 = *(_QWORD *)(v5 + 40);
+    if ( OldRedirectionBitmap == *(_QWORD *)(v7 + 88) )
     {
-      *(_QWORD *)(v11 + 88) = 0LL;
+      *(_QWORD *)(v7 + 88) = 0LL;
     }
     return 1;
   }
-  return v5;
+  return v3;
 }

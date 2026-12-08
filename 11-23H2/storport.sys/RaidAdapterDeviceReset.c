@@ -31,8 +31,9 @@ __int64 __fastcall RaidAdapterDeviceReset(__int64 a1, __int64 a2, __int64 a3)
   __int64 v20; // [rsp+60h] [rbp-29h]
   __int128 v21; // [rsp+68h] [rbp-21h]
   __int64 v22; // [rsp+78h] [rbp-11h]
-  _DWORD v23[2]; // [rsp+80h] [rbp-9h] BYREF
-  __int64 v24; // [rsp+88h] [rbp-1h]
+  int v23; // [rsp+80h] [rbp-9h]
+  int v24; // [rsp+84h] [rbp-5h]
+  __int64 v25; // [rsp+88h] [rbp-1h]
   _SLIST_HEADER SListHead; // [rsp+90h] [rbp+7h] BYREF
 
   v20 = 0LL;
@@ -94,13 +95,13 @@ __int64 __fastcall RaidAdapterDeviceReset(__int64 a1, __int64 a2, __int64 a3)
   {
     KeWaitForSingleObject(Event, Executive, 0, 0, 0LL);
   }
-  v12 = StorReset(*(_QWORD *)(a1 + 576) + 16LL, *(_DWORD *)(a2 + 8), *(_QWORD *)(a2 + 16), 0LL);
+  v12 = StorReset(*(_QWORD *)(a1 + 576) + 16LL, *(_DWORD *)(a2 + 8), *(_QWORD *)(a2 + 16));
   if ( v12 >= 0 && (*(_BYTE *)(a2 + 16) & 1) == 0 )
   {
-    v24 = 0LL;
-    v23[0] = 16;
-    v23[1] = 16;
-    v12 = RaCallMiniportAdapterControl(a1 + 336, 22LL, (__int64)v23);
+    v25 = 0LL;
+    v23 = 16;
+    v24 = 16;
+    v12 = RaCallMiniportAdapterControl(a1 + 336);
   }
   if ( *(int *)(a1 + 4600) > 1 )
   {

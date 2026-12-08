@@ -15,10 +15,8 @@ BOOL NtUserShutdownReasonDestroy(HWND WindowHandle)
   int v5; // ebx
   __int64 v6; // rdi
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v8; // r8
   __int64 UserSessionState; // rax
-  __int64 v10; // r9
-  void *v11; // rax
+  void *v9; // rax
 
   EnterCrit(0LL, 0LL);
   v2 = ValidateHwnd((__int64)WindowHandle);
@@ -35,11 +33,11 @@ BOOL NtUserShutdownReasonDestroy(HWND WindowHandle)
     v4 = *(_QWORD *)(v6 + 16);
     if ( *(_QWORD *)(v4 + 456) == CurrentProcessWin32Process )
     {
-      UserSessionState = W32GetUserSessionState(v4, v3, v8);
-      v11 = (void *)InternalRemoveProp(v6, *(unsigned __int16 *)(UserSessionState + 42536), 1LL, v10);
-      if ( v11 )
+      UserSessionState = W32GetUserSessionState(v4, v3);
+      v9 = (void *)InternalRemoveProp(v6, *(unsigned __int16 *)(UserSessionState + 42536), 1u);
+      if ( v9 )
       {
-        Win32FreePool(v11);
+        Win32FreePool(v9);
         v5 = 1;
       }
       else

@@ -11,10 +11,9 @@
  *     KeSetSystemGroupAffinityThread
  */
 
-__int64 __fastcall HalpCreateMachineCheckErrorRecord(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall HalpCreateMachineCheckErrorRecord(__int64 a1, __int64 a2, __int64 a3, unsigned int a4)
 {
   __int16 v4; // bx
-  unsigned int v5; // r15d
   char v9; // bp
   int v10; // eax
   int McaMemoryErrorRecord; // eax
@@ -24,7 +23,6 @@ __int64 __fastcall HalpCreateMachineCheckErrorRecord(__int64 a1, __int64 a2, __i
   _GROUP_AFFINITY PreviousAffinity; // [rsp+40h] [rbp-58h] BYREF
 
   v4 = *(_WORD *)(a2 + 120);
-  v5 = a4;
   Affinity = 0LL;
   PreviousAffinity = 0LL;
   v9 = 0;
@@ -46,13 +44,13 @@ __int64 __fastcall HalpCreateMachineCheckErrorRecord(__int64 a1, __int64 a2, __i
       goto LABEL_12;
     }
   }
-  else if ( v10 == 2 && HalpMcaAMDIsMemoryError(a2 + 80, v4, a3, a4) )
+  else if ( v10 == 2 && HalpMcaAMDIsMemoryError(a2 + 80, v4) )
   {
 LABEL_12:
-    McaMemoryErrorRecord = HalpCreateMcaMemoryErrorRecord(a1, a2, a3, v5);
+    McaMemoryErrorRecord = HalpCreateMcaMemoryErrorRecord(a1, a2, a3, a4);
     goto LABEL_6;
   }
-  McaMemoryErrorRecord = HalpCreateMcaProcessorErrorRecord(a1, a2, a3, v5);
+  McaMemoryErrorRecord = HalpCreateMcaProcessorErrorRecord(a1, a2, a3, a4);
 LABEL_6:
   v12 = McaMemoryErrorRecord;
   if ( McaMemoryErrorRecord >= 0 && (*(_QWORD *)(a2 + 120) & 0x2000000000000000LL) != 0 && *(_DWORD *)(a3 + 12) == 2 )

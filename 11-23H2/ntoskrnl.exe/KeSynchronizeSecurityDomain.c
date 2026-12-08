@@ -55,7 +55,7 @@ __int64 __fastcall KeSynchronizeSecurityDomain(_KPROCESS *a1)
   v4 = KeCountSetBitsAffinityEx((unsigned __int16 *)v14);
   if ( a1 == KeGetCurrentThread()->ApcState.Process )
   {
-    KiSynchronizeSecurityDomainTarget(0LL, 0LL, 0LL, 0LL);
+    KiSynchronizeSecurityDomainTarget();
   }
   if ( v4 )
   {

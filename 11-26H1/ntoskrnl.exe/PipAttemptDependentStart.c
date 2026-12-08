@@ -23,7 +23,7 @@ __int64 __fastcall PipAttemptDependentStart(_QWORD *Object)
   if ( !v3
     || (*(_DWORD *)(v3 + 396) & 0x2000) == 0
     || *(_DWORD *)(v3 + 404) != 51
-    || PipCheckForUnsatisfiedDependencies(*(_QWORD *)(v2 + 40), 3u) )
+    || PipCheckForUnsatisfiedDependencies(*(_QWORD *)(v2 + 40), 3LL) )
   {
     return 3221225473LL;
   }

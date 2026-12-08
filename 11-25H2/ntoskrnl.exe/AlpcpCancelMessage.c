@@ -89,7 +89,7 @@ __int64 __fastcall AlpcpCancelMessage(_QWORD *Object, ULONG_PTR a2, int a3)
       v17 = *(__int64 **)(a2 + 184);
       if ( v17 )
       {
-        v18 = KeAbPreAcquire((__int64)(v17 - 2), 0LL, 0LL);
+        v18 = KeAbPreAcquire((__int64)(v17 - 2), 0LL);
         if ( _InterlockedCompareExchange64(v17 - 2, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx(v17 - 2, 0, v18, (__int64)(v17 - 2));
@@ -143,7 +143,7 @@ __int64 __fastcall AlpcpCancelMessage(_QWORD *Object, ULONG_PTR a2, int a3)
       }
       v41 = (__int64 *)Object[2];
       v14 = v41 - 2;
-      v15 = KeAbPreAcquire((__int64)(v41 - 2), 0LL, 0LL);
+      v15 = KeAbPreAcquire((__int64)(v41 - 2), 0LL);
       if ( _InterlockedCompareExchange64(v41 - 2, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v14, 0, v15, (__int64)v14);
@@ -173,7 +173,7 @@ __int64 __fastcall AlpcpCancelMessage(_QWORD *Object, ULONG_PTR a2, int a3)
     {
       v35 = (__int64 *)Object[2];
       v14 = v35 - 2;
-      v36 = KeAbPreAcquire((__int64)(v35 - 2), 0LL, 0LL);
+      v36 = KeAbPreAcquire((__int64)(v35 - 2), 0LL);
       if ( _InterlockedCompareExchange64(v35 - 2, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v35 - 2, 0, v36, (__int64)(v35 - 2));
@@ -279,7 +279,7 @@ LABEL_44:
         }
         goto LABEL_45;
       }
-      v31 = KeAbPreAcquire(v10 + 352, 0LL, 0LL);
+      v31 = KeAbPreAcquire(v10 + 352, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v10 + 352), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v10 + 352), 0, v31, v10 + 352);
@@ -320,7 +320,7 @@ LABEL_44:
         if ( v25 == 4 )
         {
           v28 = (volatile signed __int64 *)(v9 + 200);
-          v33 = KeAbPreAcquire(v9 + 200, 0LL, 0LL);
+          v33 = KeAbPreAcquire(v9 + 200, 0LL);
           v34 = v33;
           if ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 200), 0LL) )
           {
@@ -339,7 +339,7 @@ LABEL_44:
         else
         {
           v28 = (volatile signed __int64 *)(v9 + 136);
-          v29 = KeAbPreAcquire(v9 + 136, 0LL, 0LL);
+          v29 = KeAbPreAcquire(v9 + 136, 0LL);
           v30 = v29;
           if ( _interlockedbittestandset64((volatile signed __int32 *)(v9 + 136), 0LL) )
           {

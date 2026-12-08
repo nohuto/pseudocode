@@ -91,7 +91,7 @@ LABEL_4:
   }
   if ( (*(_DWORD *)(BugCheckParameter2 + 4120) & 0x20) != 0 )
   {
-    NewDescriptor = CmpGenerateAppHiveSecurityDescriptor(a2 + 32, a2 + 32);
+    NewDescriptor = CmpGenerateAppHiveSecurityDescriptor(a2 + 32);
     if ( !NewDescriptor )
     {
       SecurityDescriptorNode = -1073741670;

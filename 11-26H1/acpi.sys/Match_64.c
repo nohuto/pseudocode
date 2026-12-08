@@ -42,12 +42,8 @@ __int64 __fastcall Match_64(__int64 a1, __int64 a2)
       v3 = DupObjData(gpheapGlobal, (__int64)&v11, (__int64)&v5[8 * v6 + 2 + 2 * v6]);
       if ( !v3
         && WORD1(v11) == 1
-        && MatchData_64(
-             v12,
-             *(_DWORD *)(*(_QWORD *)(a2 + 80) + 56LL),
-             *(_QWORD *)(*(_QWORD *)(a2 + 80) + 96LL),
-             *(_QWORD *)(a2 + 80))
-        && MatchData_64(v7, *(_DWORD *)(v8 + 136), *(_QWORD *)(v8 + 176), v8) )
+        && MatchData_64(v12, *(_DWORD *)(*(_QWORD *)(a2 + 80) + 56LL), *(_QWORD *)(*(_QWORD *)(a2 + 80) + 96LL))
+        && MatchData_64(v7, *(_DWORD *)(v8 + 136), *(_QWORD *)(v8 + 176)) )
       {
         break;
       }

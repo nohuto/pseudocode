@@ -14,41 +14,37 @@
  */
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Wrapped_disjunction(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  int *v3; // rbx
-  int v4; // eax
-  int v6; // ebx
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // rcx
-  unsigned __int8 v10; // dl
-  int v12; // edx
-  __int64 v13; // rdi
+  int *v1; // rbx
+  int v2; // eax
+  int v4; // ebx
+  __int64 v5; // rcx
+  unsigned __int8 v6; // dl
+  int v8; // edx
+  __int64 v9; // rdi
 
   ++*(_DWORD *)(a1 + 28);
-  v3 = (int *)(a1 + 124);
-  v4 = *(_DWORD *)(a1 + 128);
-  if ( (v4 & 0x8000000) == 0 && *v3 == 41 )
+  v1 = (int *)(a1 + 124);
+  v2 = *(_DWORD *)(a1 + 128);
+  if ( (v2 & 0x8000000) == 0 && *v1 == 41 )
   {
     std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(a1, 5u);
     __debugbreak();
   }
-  if ( (v4 & 0x20) == 0 || *v3 != 63 )
+  if ( (v2 & 0x20) == 0 || *v1 != 63 )
   {
     if ( (*(_DWORD *)(a1 + 112) & 0x200) == 0 )
     {
-      v12 = *(_DWORD *)(a1 + 24) + 1;
-      *(_DWORD *)(a1 + 24) = v12;
-      v13 = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Begin_capture_group(
-              a1 + 64,
-              v12);
+      v8 = *(_DWORD *)(a1 + 24) + 1;
+      *(_DWORD *)(a1 + 24) = v8;
+      v9 = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Begin_capture_group(
+             a1 + 64,
+             v8);
       std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Disjunction(a1);
-      std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_End_group(a1 + 64, v13);
+      std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_End_group(a1 + 64, v9);
       std::vector<bool>::resize((unsigned __int64 *)(a1 + 32), (unsigned int)(*(_DWORD *)(a1 + 24) + 1));
-      *(_DWORD *)(*(_QWORD *)(a1 + 32) + 4 * ((unsigned __int64)*(unsigned int *)(v13 + 32) >> 5)) |= 1 << (*(_BYTE *)(v13 + 32) & 0x1F);
+      *(_DWORD *)(*(_QWORD *)(a1 + 32) + 4 * ((unsigned __int64)*(unsigned int *)(v9 + 32) >> 5)) |= 1 << (*(_BYTE *)(v9 + 32) & 0x1F);
       goto LABEL_16;
     }
 LABEL_14:
@@ -57,30 +53,24 @@ LABEL_16:
     --*(_DWORD *)(a1 + 28);
     return 1;
   }
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-    (unsigned __int16 **)a1,
-    a2,
-    a3);
-  v6 = *v3;
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-    (unsigned __int16 **)a1,
-    v7,
-    v8);
-  switch ( v6 )
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
+  v4 = *v1;
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
+  switch ( v4 )
   {
     case ':':
       goto LABEL_14;
     case '!':
-      v10 = 1;
+      v6 = 1;
       break;
     case '=':
-      v10 = 0;
+      v6 = 0;
       break;
     default:
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v9, 0xEu);
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v5, 0xEu);
       __debugbreak();
   }
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_assert_group(a1, v10);
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_assert_group(a1, v6);
   --*(_DWORD *)(a1 + 28);
   return 0;
 }

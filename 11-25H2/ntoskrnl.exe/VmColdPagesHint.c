@@ -107,7 +107,7 @@ __int64 __fastcall VmColdPagesHint(unsigned __int64 a1, unsigned __int64 a2, str
           v17 = *(_QWORD *)(*(_QWORD *)&VmpTraceLoggingProvider + 24LL);
           if ( (v17 & 4) == v17 )
           {
-            VmpLogColdHint(v17, v5, (__int64)BaseAddress, RegionSize[0]);
+            VmpLogColdHint(v17, v5);
             v15 = RegionSize[0];
           }
         }

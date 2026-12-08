@@ -14,15 +14,13 @@ _QWORD *__fastcall std::_Tree<std::_Tmap_traits<Microsoft::WRL::ComPtr<IApplicat
         _QWORD *a2,
         __int64 a3)
 {
-  __int64 v4; // r10
+  __int64 *v4; // r10
   _QWORD *v5; // r11
   __int64 *v6; // rbx
   __int64 v8; // [rsp+30h] [rbp+8h] BYREF
 
   v8 = a3;
-  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-    &v8,
-    (__int64)a2);
+  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v8);
   v6 = std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>::_Extract(
          v5,
          v4);

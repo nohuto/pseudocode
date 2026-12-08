@@ -15,6 +15,6 @@ void __fastcall StopMiPIdleNotificationTimer(struct tagWND *a1)
   if ( *(_QWORD *)a1 == *(_QWORD *)(v1 + 8) )
   {
     *(_QWORD *)(v1 + 8) = 0LL;
-    FindTimer((__int64)a1, 65523LL, 2LL, 1LL, 0LL);
+    FindTimer((__int64)a1, 65523LL, 2u, 1, 0LL);
   }
 }

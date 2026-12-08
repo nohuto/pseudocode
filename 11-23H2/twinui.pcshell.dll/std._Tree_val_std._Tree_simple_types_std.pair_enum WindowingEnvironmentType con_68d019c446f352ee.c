@@ -8,30 +8,30 @@
  */
 
 __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<enum WindowingEnvironmentType const,wil::com_ptr_t<IWindowingEnvironmentConfigInternal,wil::err_exception_policy>>>>::_Insert_node(
-        __int64 **a1,
+        _QWORD *a1,
         __int64 a2,
         __int64 a3)
 {
   __int64 v3; // r9
-  __int64 *v4; // r11
-  __int64 *v6; // rax
+  _QWORD *v4; // r11
+  _QWORD *v6; // rax
   __int64 v8; // rax
   __int64 i; // r10
   __int64 v10; // rax
   __int64 *v11; // rdx
   __int64 v12; // rcx
 
-  a1[1] = (__int64 *)((char *)a1[1] + 1);
+  ++a1[1];
   v3 = a3;
-  v4 = *a1;
-  v6 = *(__int64 **)a2;
+  v4 = (_QWORD *)*a1;
+  v6 = *(_QWORD **)a2;
   *(_QWORD *)(a3 + 8) = *(_QWORD *)a2;
   if ( v6 != v4 )
   {
     if ( *(_DWORD *)(a2 + 8) )
     {
       *v6 = a3;
-      if ( v6 == (__int64 *)*v4 )
+      if ( v6 == (_QWORD *)*v4 )
       {
         *v4 = a3;
       }
@@ -39,7 +39,7 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<enum Windowi
     else
     {
       v6[2] = a3;
-      if ( v6 == (__int64 *)v4[2] )
+      if ( v6 == (_QWORD *)v4[2] )
       {
         v4[2] = a3;
       }
@@ -49,7 +49,7 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<enum Windowi
     {
       if ( *(_BYTE *)(v8 + 24) )
       {
-        *(_BYTE *)(v4[1] + 24) = 1;
+        *(_BYTE *)(v4[1] + 24LL) = 1;
         return v3;
       }
       v10 = *(_QWORD *)(i + 8);
@@ -66,17 +66,13 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<enum Windowi
         {
           std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IObjectCollection>>>>::_Lrotate(
             (__int64)a1,
-            *(_QWORD *)(i + 8),
-            a3,
-            v3);
+            *(_QWORD *)(i + 8));
         }
         *(_BYTE *)(*(_QWORD *)(i + 8) + 24LL) = 1;
         *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(i + 8) + 8LL) + 24LL) = 0;
         std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,std::wstring>>>::_Rrotate(
           (__int64)a1,
-          *(_QWORD **)(*(_QWORD *)(i + 8) + 8LL),
-          a3,
-          v3);
+          *(_QWORD **)(*(_QWORD *)(i + 8) + 8LL));
       }
       else
       {
@@ -93,17 +89,13 @@ LABEL_22:
         {
           std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,std::wstring>>>::_Rrotate(
             (__int64)a1,
-            *(_QWORD **)(i + 8),
-            a3,
-            v3);
+            *(_QWORD **)(i + 8));
         }
         *(_BYTE *)(*(_QWORD *)(i + 8) + 24LL) = 1;
         *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(i + 8) + 8LL) + 24LL) = 0;
         std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IObjectCollection>>>>::_Lrotate(
           (__int64)a1,
-          *(_QWORD *)(*(_QWORD *)(i + 8) + 8LL),
-          a3,
-          v3);
+          *(_QWORD *)(*(_QWORD *)(i + 8) + 8LL));
       }
     }
   }

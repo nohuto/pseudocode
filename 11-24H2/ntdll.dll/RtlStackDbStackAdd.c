@@ -33,48 +33,47 @@ __int64 __fastcall RtlStackDbStackAdd(__int64 a1, unsigned __int8 *a2, unsigned 
   __int64 v18; // r13
   __int64 v19; // r14
   int v20; // r8d
-  __int64 v21; // rdx
-  unsigned int v22; // esi
-  __int64 v23; // r14
-  __int64 v24; // rdx
-  __int64 v25; // r13
+  unsigned int v21; // esi
+  __int64 v22; // r14
+  __int64 v23; // rdx
+  __int64 v24; // r13
   int IsEqual; // eax
-  __int64 v27; // r13
-  __int64 v28; // r14
-  __int64 v29; // rsi
-  char *v30; // r8
-  char v31; // cl
-  unsigned __int64 v32; // rcx
-  unsigned int v33; // edx
-  unsigned int v34; // edi
-  __int64 v35; // r10
-  __int64 v36; // r13
-  _QWORD *v37; // r9
-  __int64 v38; // rdx
-  __int64 v39; // rcx
-  unsigned int v40; // edi
-  __int64 v41; // rcx
-  __int64 v42; // rdx
-  _QWORD *v44; // [rsp+20h] [rbp-20h]
-  _QWORD v45[3]; // [rsp+28h] [rbp-18h] BYREF
+  __int64 v26; // r13
+  __int64 v27; // r14
+  __int64 v28; // rsi
+  char *v29; // r8
+  char v30; // cl
+  unsigned __int64 v31; // rcx
+  unsigned int v32; // edx
+  unsigned int v33; // edi
+  __int64 v34; // r10
+  __int64 v35; // r13
+  _QWORD *v36; // r9
+  __int64 v37; // rdx
+  __int64 v38; // rcx
+  unsigned int v39; // edi
+  __int64 v40; // rcx
+  __int64 v41; // rdx
+  _QWORD *v43; // [rsp+20h] [rbp-20h]
+  _QWORD v44[3]; // [rsp+28h] [rbp-18h] BYREF
+  __int64 v45; // [rsp+80h] [rbp+40h]
   __int64 v46; // [rsp+80h] [rbp+40h]
   __int64 v47; // [rsp+80h] [rbp+40h]
   __int64 v48; // [rsp+80h] [rbp+40h]
-  __int64 v49; // [rsp+80h] [rbp+40h]
+  __int64 v49; // [rsp+98h] [rbp+58h]
   __int64 v50; // [rsp+98h] [rbp+58h]
-  __int64 v51; // [rsp+98h] [rbp+58h]
 
   v3 = 0LL;
   v4 = a2;
-  HIDWORD(v45[0]) = 0;
+  HIDWORD(v44[0]) = 0;
   if ( !a1 || !a3 || !a2 )
   {
     return v3;
   }
   v6 = a3;
   v7 = 314159LL;
-  LODWORD(v45[0]) = a3;
-  v45[1] = a2;
+  LODWORD(v44[0]) = a3;
+  v44[1] = a2;
   v8 = 8LL * a3;
   if ( v8 >= 8 )
   {
@@ -149,17 +148,17 @@ LABEL_22:
   v20 = *(_DWORD *)(a1 + 20) >> 5;
   if ( v20 )
   {
-    v46 = v7 & v18;
+    v45 = v7 & v18;
     v17 = *(_QWORD *)(a1 + 24)
         + 8LL
         * ((37
-          * (BYTE6(v46)
+          * (BYTE6(v45)
            + 37
-           * (BYTE5(v46)
+           * (BYTE5(v45)
             + 37
-            * (BYTE4(v46)
-             + 37 * (BYTE3(v46) + 37 * (BYTE2(v46) + 37 * (BYTE1(v46) + 37 * ((unsigned __int8)v19 + 11623883)))))))
-          + HIBYTE(v46)) & (unsigned int)(v20 - 1));
+            * (BYTE4(v45)
+             + 37 * (BYTE3(v45) + 37 * (BYTE2(v45) + 37 * (BYTE1(v45) + 37 * ((unsigned __int8)v19 + 11623883)))))))
+          + HIBYTE(v45)) & (unsigned int)(v20 - 1));
 LABEL_25:
     while ( 1 )
     {
@@ -174,9 +173,9 @@ LABEL_25:
         {
           break;
         }
-        if ( (unsigned int)RtlpStackDbEntryIsEqual(v17, (__int64)v45) )
+        if ( (unsigned int)RtlpStackDbEntryIsEqual(v17, (__int64)v44) )
         {
-          v3 = v17 & -(__int64)((unsigned int)RtlpStackDbRefCountIncrement((volatile signed __int32 *)(v17 + 16), v21) != 0);
+          v3 = v17 & -(__int64)((unsigned int)RtlpStackDbRefCountIncrement((volatile signed __int32 *)(v17 + 16)) != 0);
           RtlReleaseSRWLockShared((PRTL_SRWLOCK)(a1 + 32));
           return v3;
         }
@@ -185,164 +184,164 @@ LABEL_25:
     }
   }
   RtlReleaseSRWLockShared((PRTL_SRWLOCK)(a1 + 32));
-  v44 = (_QWORD *)RtlpStackDbEntryCreate(a1, (__int64)v45, v7);
-  if ( v44 )
+  v43 = (_QWORD *)RtlpStackDbEntryCreate(a1, (__int64)v44, v7);
+  if ( v43 )
   {
     RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(a1 + 32));
-    v22 = *(_DWORD *)(a1 + 20);
-    v23 = 0LL;
-    v50 = -1LL << (*(_BYTE *)(a1 + 20) & 0x1F);
-    v24 = v50;
-    v25 = v7 & v50;
+    v21 = *(_DWORD *)(a1 + 20);
+    v22 = 0LL;
+    v49 = -1LL << (*(_BYTE *)(a1 + 20) & 0x1F);
+    v23 = v49;
+    v24 = v7 & v49;
 LABEL_32:
-    if ( v23 )
+    if ( v22 )
     {
       goto LABEL_35;
     }
-    if ( v22 >> 5 )
+    if ( v21 >> 5 )
     {
-      v24 = v50;
-      v47 = v7 & v50;
-      v23 = *(_QWORD *)(a1 + 24)
+      v23 = v49;
+      v46 = v7 & v49;
+      v22 = *(_QWORD *)(a1 + 24)
           + 8LL
           * ((37
-            * (BYTE6(v47)
+            * (BYTE6(v46)
              + 37
-             * (BYTE5(v47)
+             * (BYTE5(v46)
               + 37
-              * (BYTE4(v47)
-               + 37 * (BYTE3(v47) + 37 * (BYTE2(v47) + 37 * (BYTE1(v47) + 37 * ((unsigned __int8)v25 + 11623883)))))))
-            + HIBYTE(v47)) & ((v22 >> 5) - 1));
+              * (BYTE4(v46)
+               + 37 * (BYTE3(v46) + 37 * (BYTE2(v46) + 37 * (BYTE1(v46) + 37 * ((unsigned __int8)v24 + 11623883)))))))
+            + HIBYTE(v46)) & ((v21 >> 5) - 1));
 LABEL_35:
       while ( 1 )
       {
-        v23 = *(_QWORD *)v23;
-        if ( (v23 & 1) != 0 )
+        v22 = *(_QWORD *)v22;
+        if ( (v22 & 1) != 0 )
         {
           break;
         }
-        if ( v25 == (v24 & *(_QWORD *)(v23 + 8)) )
+        if ( v24 == (v23 & *(_QWORD *)(v22 + 8)) )
         {
-          if ( !v23 )
+          if ( !v22 )
           {
             break;
           }
-          IsEqual = RtlpStackDbEntryIsEqual(v23, (__int64)v45);
-          v24 = v50;
+          IsEqual = RtlpStackDbEntryIsEqual(v22, (__int64)v44);
+          v23 = v49;
           if ( IsEqual )
           {
-            v3 = v23 & -(__int64)((unsigned int)RtlpStackDbRefCountIncrement((volatile signed __int32 *)(v23 + 16), v50) != 0);
+            v3 = v22 & -(__int64)((unsigned int)RtlpStackDbRefCountIncrement((volatile signed __int32 *)(v22 + 16)) != 0);
             goto LABEL_66;
           }
           goto LABEL_32;
         }
       }
     }
-    v27 = *(_QWORD *)(a1 + 64);
-    v28 = a1 + 16;
-    v29 = 2 * (v22 >> 5);
-    v51 = v27;
-    v45[0] = *(_QWORD *)(a1 + 56);
-    if ( *(_DWORD *)(a1 + 16) >= (unsigned int)v29 )
+    v26 = *(_QWORD *)(a1 + 64);
+    v27 = a1 + 16;
+    v28 = 2 * (v21 >> 5);
+    v50 = v26;
+    v44[0] = *(_QWORD *)(a1 + 56);
+    if ( *(_DWORD *)(a1 + 16) >= (unsigned int)v28 )
     {
-      if ( (unsigned int)v29 < 4 )
+      if ( (unsigned int)v28 < 4 )
       {
-        v29 = 4LL;
+        v28 = 4LL;
       }
-      v30 = (char *)(*(__int64 (__fastcall **)(__int64, __int64))(a1 + 48))(8LL * (unsigned int)v29, v27);
-      if ( v30 )
+      v29 = (char *)(*(__int64 (__fastcall **)(__int64, __int64))(a1 + 48))(8LL * (unsigned int)v28, v26);
+      if ( v29 )
       {
-        if ( (((_DWORD)v29 - 1) & (unsigned int)v29) != 0 )
+        if ( (((_DWORD)v28 - 1) & (unsigned int)v28) != 0 )
         {
-          v31 = -1;
+          v30 = -1;
           do
           {
-            ++v31;
-            LODWORD(v29) = (unsigned int)v29 >> 1;
+            ++v30;
+            LODWORD(v28) = (unsigned int)v28 >> 1;
           }
-          while ( (_DWORD)v29 );
-          v29 = (unsigned int)(1 << v31);
+          while ( (_DWORD)v28 );
+          v28 = (unsigned int)(1 << v30);
         }
-        if ( (unsigned int)v29 > 0x4000000 )
+        if ( (unsigned int)v28 > 0x4000000 )
         {
-          v29 = 0x4000000LL;
+          v28 = 0x4000000LL;
         }
-        v32 = (unsigned int)v29;
-        if ( v30 > &v30[8 * v29] )
+        v31 = (unsigned int)v28;
+        if ( v29 > &v29[8 * v28] )
         {
-          v32 = 0LL;
+          v31 = 0LL;
         }
-        if ( v32 )
+        if ( v31 )
         {
-          memset64(v30, v28 | 1, v32);
+          memset64(v29, v27 | 1, v31);
         }
-        v33 = *(_DWORD *)(a1 + 20);
-        v34 = 0;
-        v35 = -1LL << (*(_BYTE *)(a1 + 20) & 0x1F);
-        if ( (v33 & 0xFFFFFFE0) != 0 )
+        v32 = *(_DWORD *)(a1 + 20);
+        v33 = 0;
+        v34 = -1LL << (*(_BYTE *)(a1 + 20) & 0x1F);
+        if ( (v32 & 0xFFFFFFE0) != 0 )
         {
           do
           {
-            v36 = *(_QWORD *)(a1 + 24);
+            v35 = *(_QWORD *)(a1 + 24);
             while ( 1 )
             {
-              v37 = *(_QWORD **)(v36 + 8LL * v34);
-              if ( ((unsigned __int8)v37 & 1) != 0 )
+              v36 = *(_QWORD **)(v35 + 8LL * v33);
+              if ( ((unsigned __int8)v36 & 1) != 0 )
               {
                 break;
               }
-              *(_QWORD *)(v36 + 8LL * v34) = *v37;
-              v48 = v35 & v37[1];
-              v38 = (37
-                   * (BYTE6(v48)
+              *(_QWORD *)(v35 + 8LL * v33) = *v36;
+              v47 = v34 & v36[1];
+              v37 = (37
+                   * (BYTE6(v47)
                     + 37
-                    * (BYTE5(v48)
+                    * (BYTE5(v47)
                      + 37
-                     * (BYTE4(v48)
+                     * (BYTE4(v47)
                       + 37
-                      * (BYTE3(v48) + 37 * (BYTE2(v48) + 37 * (BYTE1(v48) + 37 * ((unsigned __int8)v48 + 11623883)))))))
-                   + HIBYTE(v48)) & (unsigned int)(v29 - 1);
-              *v37 = *(_QWORD *)&v30[8 * v38];
-              *(_QWORD *)&v30[8 * v38] = v37;
+                      * (BYTE3(v47) + 37 * (BYTE2(v47) + 37 * (BYTE1(v47) + 37 * ((unsigned __int8)v47 + 11623883)))))))
+                   + HIBYTE(v47)) & (unsigned int)(v28 - 1);
+              *v36 = *(_QWORD *)&v29[8 * v37];
+              *(_QWORD *)&v29[8 * v37] = v36;
             }
-            v33 = *(_DWORD *)(a1 + 20);
-            ++v34;
+            v32 = *(_DWORD *)(a1 + 20);
+            ++v33;
           }
-          while ( v34 < v33 >> 5 );
-          v27 = v51;
+          while ( v33 < v32 >> 5 );
+          v26 = v50;
         }
-        v39 = *(_QWORD *)(a1 + 24);
-        *(_QWORD *)(a1 + 24) = v30;
-        *(_DWORD *)(a1 + 20) = v33 & 0x1F | (32 * v29);
-        if ( v39 )
+        v38 = *(_QWORD *)(a1 + 24);
+        *(_QWORD *)(a1 + 24) = v29;
+        *(_DWORD *)(a1 + 20) = v32 & 0x1F | (32 * v28);
+        if ( v38 )
         {
-          ((void (__fastcall *)(__int64, __int64))v45[0])(v39, v27);
+          ((void (__fastcall *)(__int64, __int64))v44[0])(v38, v26);
         }
-        v28 = a1 + 16;
+        v27 = a1 + 16;
       }
       else if ( *(_DWORD *)(a1 + 20) < 0x20u )
       {
 LABEL_66:
         RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 32));
-        RtlpStackDbEntryCleanup(a1, (__int64)v44);
+        RtlpStackDbEntryCleanup(a1, (__int64)v43);
         return v3;
       }
     }
-    v3 = (__int64)v44;
-    v40 = *(_DWORD *)(v28 + 4);
-    v49 = v44[1] & (-1LL << (v40 & 0x1F));
-    v41 = *(_QWORD *)(v28 + 8);
-    v42 = (37
-         * (BYTE6(v49)
+    v3 = (__int64)v43;
+    v39 = *(_DWORD *)(v27 + 4);
+    v48 = v43[1] & (-1LL << (v39 & 0x1F));
+    v40 = *(_QWORD *)(v27 + 8);
+    v41 = (37
+         * (BYTE6(v48)
           + 37
-          * (BYTE5(v49)
+          * (BYTE5(v48)
            + 37
-           * (BYTE4(v49)
-            + 37 * (BYTE3(v49) + 37 * (BYTE2(v49) + 37 * (BYTE1(v49) + 37 * ((unsigned __int8)v49 + 11623883)))))))
-         + HIBYTE(v49)) & ((v40 >> 5) - 1);
-    *v44 = *(_QWORD *)(v41 + 8 * v42);
-    *(_QWORD *)(v41 + 8 * v42) = v44;
-    ++*(_DWORD *)v28;
+           * (BYTE4(v48)
+            + 37 * (BYTE3(v48) + 37 * (BYTE2(v48) + 37 * (BYTE1(v48) + 37 * ((unsigned __int8)v48 + 11623883)))))))
+         + HIBYTE(v48)) & ((v39 >> 5) - 1);
+    *v43 = *(_QWORD *)(v40 + 8 * v41);
+    *(_QWORD *)(v40 + 8 * v41) = v43;
+    ++*(_DWORD *)v27;
     RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(a1 + 32));
   }
   return v3;

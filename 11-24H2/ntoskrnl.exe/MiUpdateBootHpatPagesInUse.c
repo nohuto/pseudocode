@@ -28,13 +28,12 @@ unsigned __int64 __fastcall MiUpdateBootHpatPagesInUse(__int64 a1, _QWORD *a2, _
   _QWORD *v15; // r12
   unsigned __int8 CurrentIrql; // bp
   __int64 v17; // rbx
-  __int64 v18; // rdx
-  __int64 v19; // r9
+  __int64 v18; // r9
   int IsPfnFromChargedSlabAllocation; // eax
-  __int64 v21; // rdx
-  PVOID v22; // rcx
-  _DWORD v23[14]; // [rsp+20h] [rbp-38h] BYREF
-  int v24; // [rsp+78h] [rbp+20h]
+  __int64 v20; // rdx
+  PVOID v21; // rcx
+  _DWORD v22[14]; // [rsp+20h] [rbp-38h] BYREF
+  int v23; // [rsp+78h] [rbp+20h]
 
   if ( !dword_140E3762C )
   {
@@ -72,12 +71,12 @@ unsigned __int64 __fastcall MiUpdateBootHpatPagesInUse(__int64 a1, _QWORD *a2, _
     while ( a2 < v15 )
     {
       v17 = 48 * ((*a2 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-      v23[0] = 0;
+      v22[0] = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v17 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(v23);
+          KeYieldProcessorEx(v22);
         }
         while ( *(__int64 *)(v17 + 24) < 0 );
       }
@@ -88,21 +87,21 @@ unsigned __int64 __fastcall MiUpdateBootHpatPagesInUse(__int64 a1, _QWORD *a2, _
       if ( (unsigned int)MiGetPfnSlabType(v17) == 9 )
       {
         _InterlockedIncrement64(&qword_140E3DA40);
-        v21 = 1LL;
+        v20 = 1LL;
       }
       else
       {
-        IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v17, v18);
+        IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v17);
         if ( !IsPfnFromChargedSlabAllocation )
         {
           ++v14;
         }
-        v21 = v19 + (IsPfnFromChargedSlabAllocation != 0 ? 4 : 0);
+        v20 = v18 + (IsPfnFromChargedSlabAllocation != 0 ? 4 : 0);
       }
-      HIWORD(v24) = HIWORD(*(_DWORD *)(v17 + 32));
-      LOWORD(v24) = v19;
-      *(_DWORD *)(v17 + 32) = v24;
-      *(_QWORD *)(v17 + 16) = MiUpdatePageFileHighInPte(*(_QWORD *)(v17 + 16), v21);
+      HIWORD(v23) = HIWORD(*(_DWORD *)(v17 + 32));
+      LOWORD(v23) = v18;
+      *(_DWORD *)(v17 + 32) = v23;
+      *(_QWORD *)(v17 + 16) = MiUpdatePageFileHighInPte(*(_QWORD *)(v17 + 16), v20);
       _InterlockedAnd64((volatile signed __int64 *)(v17 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       ++a2;
     }
@@ -117,8 +116,8 @@ unsigned __int64 __fastcall MiUpdateBootHpatPagesInUse(__int64 a1, _QWORD *a2, _
       qword_140E3DA68 += v14;
     }
     _InterlockedAdd64(&qword_140E2DD68, v8);
-    v22 = *(PVOID *)(a1 + 48);
-    if ( v22 == PsNtosImageBase || v22 == PsHalImageBase )
+    v21 = *(PVOID *)(a1 + 48);
+    if ( v21 == PsNtosImageBase || v21 == PsHalImageBase )
     {
       _InterlockedAdd64(&qword_140E37758, v14 - v8);
     }

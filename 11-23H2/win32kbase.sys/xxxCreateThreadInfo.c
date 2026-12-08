@@ -518,7 +518,7 @@ LABEL_79:
 LABEL_268:
     if ( v5 )
     {
-      PopAndFreeW32ThreadLock((__int64)&v102);
+      PopAndFreeW32ThreadLock();
     }
     if ( v89 )
     {
@@ -788,7 +788,7 @@ LABEL_262:
   {
     if ( (int)IsDestroyThreadsMessagesSupported() >= 0 )
     {
-      DestroyThreadsMessages(*(_QWORD *)(v9 + 440), v9);
+      DestroyThreadsMessages();
     }
     zzzDestroyQueue(*(tagQ **)(v9 + 440), (tagTHREADINFO *)v9);
     tagTHREADINFO::AssignQueue((tagTHREADINFO *)v9, v60);
@@ -926,7 +926,7 @@ LABEL_247:
     {
       goto LABEL_267;
     }
-    PopAndFreeW32ThreadLock((__int64)&v102);
+    PopAndFreeW32ThreadLock();
   }
   if ( v89 )
   {

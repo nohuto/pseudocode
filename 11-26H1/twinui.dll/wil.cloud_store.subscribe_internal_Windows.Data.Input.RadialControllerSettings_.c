@@ -36,106 +36,99 @@ _lambda_aec159daf75c9a566e43618f77172940_ *__fastcall wil::cloud_store::subscrib
   __int64 *cloud_store; // rax
   __int64 v9; // r15
   _QWORD *v10; // rax
-  HSTRING_HEADER *v11; // rax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 **v14; // rcx
-  __int64 v15; // r8
-  int v16; // eax
-  _QWORD *v17; // rax
-  __int64 v18; // rax
-  __int64 v19; // rbx
-  __int64 v20; // rdx
-  int v22; // [rsp+20h] [rbp-E0h]
-  const WCHAR *v23; // [rsp+60h] [rbp-A0h] BYREF
-  _lambda_aec159daf75c9a566e43618f77172940_ *v24; // [rsp+68h] [rbp-98h] BYREF
-  __int64 v25; // [rsp+70h] [rbp-90h] BYREF
-  int v26[2]; // [rsp+78h] [rbp-88h] BYREF
+  __int64 **v11; // rcx
+  __int64 v12; // r8
+  int v13; // eax
+  _QWORD *v14; // rax
+  __int64 v15; // rax
+  __int64 v16; // rbx
+  __int64 v17; // rdx
+  int v19; // [rsp+20h] [rbp-E0h]
+  const WCHAR *v20; // [rsp+60h] [rbp-A0h] BYREF
+  _lambda_aec159daf75c9a566e43618f77172940_ *v21; // [rsp+68h] [rbp-98h] BYREF
+  __int64 v22; // [rsp+70h] [rbp-90h] BYREF
+  int v23[2]; // [rsp+78h] [rbp-88h] BYREF
   PVOID Reserved1; // [rsp+88h] [rbp-78h]
-  __int64 *v28[2]; // [rsp+90h] [rbp-70h] BYREF
-  char v29; // [rsp+A0h] [rbp-60h]
-  __int64 v30; // [rsp+A8h] [rbp-58h]
-  HSTRING_HEADER v31; // [rsp+B0h] [rbp-50h] BYREF
-  __int64 v32; // [rsp+C8h] [rbp-38h]
-  HSTRING_HEADER v33; // [rsp+D0h] [rbp-30h] BYREF
-  __int64 v34; // [rsp+E8h] [rbp-18h]
-  HSTRING_HEADER v35; // [rsp+F0h] [rbp-10h] BYREF
-  __int64 v36; // [rsp+108h] [rbp+8h]
-  HSTRING_HEADER v37; // [rsp+110h] [rbp+10h] BYREF
-  __int64 v38; // [rsp+128h] [rbp+28h]
-  _BYTE v39[32]; // [rsp+130h] [rbp+30h] BYREF
-  _QWORD v40[4]; // [rsp+150h] [rbp+50h] BYREF
-  _QWORD v41[4]; // [rsp+170h] [rbp+70h] BYREF
-  _QWORD v42[4]; // [rsp+190h] [rbp+90h] BYREF
-  HMODULE v43[10]; // [rsp+1B0h] [rbp+B0h] BYREF
+  __int64 *v25[2]; // [rsp+90h] [rbp-70h] BYREF
+  char v26; // [rsp+A0h] [rbp-60h]
+  __int64 v27; // [rsp+A8h] [rbp-58h]
+  HSTRING_HEADER v28; // [rsp+B0h] [rbp-50h] BYREF
+  __int64 v29; // [rsp+C8h] [rbp-38h]
+  HSTRING_HEADER v30; // [rsp+D0h] [rbp-30h] BYREF
+  __int64 v31; // [rsp+E8h] [rbp-18h]
+  HSTRING_HEADER v32; // [rsp+F0h] [rbp-10h] BYREF
+  __int64 v33; // [rsp+108h] [rbp+8h]
+  HSTRING_HEADER v34; // [rsp+110h] [rbp+10h] BYREF
+  __int64 v35; // [rsp+128h] [rbp+28h]
+  _BYTE v36[32]; // [rsp+130h] [rbp+30h] BYREF
+  _QWORD v37[4]; // [rsp+150h] [rbp+50h] BYREF
+  _QWORD v38[4]; // [rsp+170h] [rbp+70h] BYREF
+  _QWORD v39[4]; // [rsp+190h] [rbp+90h] BYREF
+  HMODULE v40[10]; // [rsp+1B0h] [rbp+B0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+248h] [rbp+148h]
 
-  v24 = a2;
-  v30 = a5;
-  wil::cloud_store::validate_cloud_store_data_reference<Windows::Data::Input::RadialControllerSettings>((__int64)v40);
-  v25 = 0LL;
+  v21 = a2;
+  v27 = a5;
+  wil::cloud_store::validate_cloud_store_data_reference<Windows::Data::Input::RadialControllerSettings>((__int64)v37);
+  v22 = 0LL;
   cloud_store = wil::details::shared_cloud_store_state::get_cloud_store(*(_QWORD *)a1);
   v9 = *cloud_store;
-  v24 = *(_lambda_aec159daf75c9a566e43618f77172940_ **)(*(_QWORD *)*cloud_store + 112LL);
-  v28[0] = &v25;
-  v28[1] = 0LL;
-  v29 = 1;
-  v10 = (_QWORD *)wil::cloud_store::widen_string((__int64)v39, (_QWORD *)(a3 + 16));
-  v23 = (const WCHAR *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v10);
-  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v37, &v23);
-  v23 = (const WCHAR *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v42);
-  Reserved1 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v35, &v23)[1].Reserved.Reserved1;
-  v23 = (const WCHAR *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v41);
-  *(_QWORD *)v26 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v33, &v23)[1].Reserved.Reserved1;
-  v23 = (const WCHAR *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v40);
-  v11 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v31, &v23);
-  if ( std::shared_ptr<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>::operator bool(
-         (_QWORD *)(a1 + 24),
-         v12,
-         v13,
-         v11[1].Reserved.Reserved1) )
+  v21 = *(_lambda_aec159daf75c9a566e43618f77172940_ **)(*(_QWORD *)*cloud_store + 112LL);
+  v25[0] = &v22;
+  v25[1] = 0LL;
+  v26 = 1;
+  v10 = (_QWORD *)wil::cloud_store::widen_string((__int64)v36, (_QWORD *)(a3 + 16));
+  v20 = (const WCHAR *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v10);
+  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v34, &v20);
+  v20 = (const WCHAR *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v39);
+  Reserved1 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v32, &v20)[1].Reserved.Reserved1;
+  v20 = (const WCHAR *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v38);
+  *(_QWORD *)v23 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v30, &v20)[1].Reserved.Reserved1;
+  v20 = (const WCHAR *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(v37);
+  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v28, &v20);
+  if ( std::shared_ptr<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>::operator bool((_QWORD *)(a1 + 24)) )
   {
-    v15 = **v14;
+    v12 = **v11;
   }
   else
   {
-    v15 = 0LL;
+    v12 = 0LL;
   }
-  v22 = v26[0];
-  v16 = ((__int64 (__fastcall *)(__int64, _QWORD, __int64))v24)(v9, *(unsigned int *)(a1 + 16), v15);
-  if ( v16 < 0 )
+  v19 = v23[0];
+  v13 = ((__int64 (__fastcall *)(__int64, _QWORD, __int64))v21)(v9, *(unsigned int *)(a1 + 16), v12);
+  if ( v13 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       1581LL,
       (__int64)"onecoreuap\\internal\\sdk\\inc\\wil\\clouddata.h",
-      (const char *)(unsigned int)v16,
-      v22);
+      (const char *)(unsigned int)v13,
+      v19);
   }
-  v32 = 0LL;
-  v34 = 0LL;
-  v36 = 0LL;
-  v38 = 0LL;
-  std::wstring::~wstring((__int64)v39);
-  wil::details::out_param_t<wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStoreDataWatcher,wil::err_exception_policy>>::~out_param_t<wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStoreDataWatcher,wil::err_exception_policy>>(v28);
-  v17 = wil::details::AddRefCurrentModule(&v24);
-  v18 = _lambda_1007c0951c78c2dec58cd0e209134027_::_lambda_1007c0951c78c2dec58cd0e209134027_((__int64)v43, a5, v17);
+  v29 = 0LL;
+  v31 = 0LL;
+  v33 = 0LL;
+  v35 = 0LL;
+  std::wstring::~wstring((__int64)v36);
+  wil::details::out_param_t<wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStoreDataWatcher,wil::err_exception_policy>>::~out_param_t<wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStoreDataWatcher,wil::err_exception_policy>>(v25);
+  v14 = wil::details::AddRefCurrentModule(&v21);
+  v15 = _lambda_1007c0951c78c2dec58cd0e209134027_::_lambda_1007c0951c78c2dec58cd0e209134027_((__int64)v40, a5, v14);
   Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Storage::Cloud::CloudStoreDataWatcher *,Windows::Internal::Storage::Cloud::CloudStoreDataChangedEventArgs *>,_lambda_1007c0951c78c2dec58cd0e209134027_>(
-    (__int64 *)v26,
-    v18);
-  _lambda_1007c0951c78c2dec58cd0e209134027_::~_lambda_1007c0951c78c2dec58cd0e209134027_(v43);
-  wil::details::unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>((HMODULE *)&v24);
-  v19 = *(_QWORD *)v26;
+    (__int64 *)v23,
+    v15);
+  _lambda_1007c0951c78c2dec58cd0e209134027_::~_lambda_1007c0951c78c2dec58cd0e209134027_(v40);
+  wil::details::unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>((HMODULE *)&v21);
+  v16 = *(_QWORD *)v23;
   wil::details::make_cloud_store_watcher<Windows::Internal::Storage::Cloud::ICloudStoreDataWatcher,Windows::Internal::Storage::Cloud::CloudStoreDataWatcher,Windows::Internal::Storage::Cloud::CloudStoreDataChangedEventArgs>(
     a2,
-    v25,
-    *(__int64 *)v26);
-  if ( v19 )
+    v22,
+    *(__int64 *)v23);
+  if ( v16 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 16LL))(v19);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
   }
-  wil::com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>::~com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>(&v25);
-  wil::cloud_store::validated_data_reference::~validated_data_reference((wil::cloud_store::validated_data_reference *)v40);
-  std::_Func_class<void,>::~_Func_class<void,>(a5, v20);
+  wil::com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>::~com_ptr_t<Windows::UI::Core::ICoreWindowSite,wil::err_returncode_policy>(&v22);
+  wil::cloud_store::validated_data_reference::~validated_data_reference((wil::cloud_store::validated_data_reference *)v37);
+  std::_Func_class<void,>::~_Func_class<void,>(a5, v17);
   return a2;
 }

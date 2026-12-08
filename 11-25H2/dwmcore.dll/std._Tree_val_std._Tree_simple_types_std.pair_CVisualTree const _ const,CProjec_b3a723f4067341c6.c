@@ -6,406 +6,402 @@
  *     ?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KV?$shared_ptr@$$BY0A@E@std@@@std@@@std@@@std@@SAPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@$$BY0A@E@std@@@std@@PEAX@2@PEAU32@@Z
  */
 
-__int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<CVisualTree const * const,CProjectedShadowCaster::VisualPropertyData>>>::_Extract(
+__int64 **__fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<CVisualTree const * const,CProjectedShadowCaster::VisualPropertyData>>>::_Extract(
         _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 **a2)
 {
-  _QWORD *v3; // r10
-  __int64 v4; // rcx
-  __int64 v5; // rbx
-  __int64 v6; // r9
-  _QWORD *i; // rax
-  __int64 *v8; // r11
-  __int64 **v9; // rcx
-  _QWORD *v10; // rdx
-  __int64 *v11; // r8
-  __int64 v12; // r8
+  _QWORD *v2; // r10
+  __int64 *v3; // rcx
+  __int64 **v4; // rbx
+  __int64 **v5; // r9
+  __int64 **i; // rax
+  __int64 *v7; // r11
+  __int64 **v8; // rcx
+  __int64 ***v9; // rdx
+  __int64 *v10; // r8
+  __int64 v11; // r8
   __int64 *j; // rdx
-  char v14; // r8
-  __int64 v15; // rcx
-  __int64 result; // rax
-  __int64 *v17; // rdi
+  char v13; // r8
+  __int64 v14; // rcx
+  __int64 **result; // rax
+  __int64 *v16; // rdi
+  __int64 *v17; // rdx
   __int64 *v18; // rdx
-  __int64 *v19; // rdx
-  __int64 ***v20; // rax
-  __int64 v21; // r8
-  __int64 v22; // rax
-  _QWORD *v23; // rax
-  __int64 *v24; // rdx
-  __int64 ***v25; // rax
-  __int64 *v26; // rdx
-  __int64 v27; // rax
-  __int64 *v28; // rax
-  __int64 v29; // r8
-  __int64 *v30; // r8
-  __int64 **v31; // rax
-  __int64 v32; // rax
-  __int64 *v33; // rax
-  __int64 *v34; // rbx
+  __int64 ***v19; // rax
+  __int64 v20; // r8
+  __int64 v21; // rax
+  _QWORD *v22; // rax
+  __int64 *v23; // rdx
+  __int64 ***v24; // rax
+  __int64 *v25; // rdx
+  __int64 v26; // rax
+  __int64 *v27; // rax
+  __int64 v28; // r8
+  __int64 *v29; // r8
+  __int64 **v30; // rax
+  __int64 v31; // rax
+  __int64 *v32; // rax
+  __int64 *v33; // rbx
 
-  v3 = a1;
-  v4 = *(_QWORD *)(a2 + 16);
-  v5 = a2 + 16;
-  v6 = a2;
-  if ( *(_BYTE *)(v4 + 25) )
+  v2 = a1;
+  v3 = a2[2];
+  v4 = a2 + 2;
+  v5 = a2;
+  if ( *((_BYTE *)v3 + 25) )
   {
-    for ( i = *(_QWORD **)(a2 + 8); !*((_BYTE *)i + 25); i = (_QWORD *)i[1] )
+    for ( i = (__int64 **)a2[1]; !*((_BYTE *)i + 25); i = (__int64 **)i[1] )
     {
-      if ( a2 != i[2] )
+      if ( a2 != (__int64 **)i[2] )
       {
         break;
       }
-      a2 = (__int64)i;
+      a2 = i;
     }
   }
   else
   {
-    i = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>>>::_Min(
-          (_QWORD *)v4,
-          a2,
-          a3);
+    i = (__int64 **)std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::shared_ptr<unsigned char [0]>>>>::_Min(v3);
   }
-  v8 = *(__int64 **)v5;
-  if ( !*(_BYTE *)(*(_QWORD *)v6 + 25LL) )
+  v7 = *v4;
+  if ( !*((_BYTE *)*v5 + 25) )
   {
-    if ( *((_BYTE *)v8 + 25) )
+    if ( *((_BYTE *)v7 + 25) )
     {
-      v8 = *(__int64 **)v6;
+      v7 = *v5;
     }
     else
     {
-      v8 = (__int64 *)i[2];
-      if ( i != (_QWORD *)v6 )
+      v7 = i[2];
+      if ( i != v5 )
       {
-        *(_QWORD *)(*(_QWORD *)v6 + 8LL) = i;
-        *i = *(_QWORD *)v6;
-        if ( i == *(_QWORD **)v5 )
+        (*v5)[1] = (__int64)i;
+        *i = *v5;
+        if ( i == (__int64 **)*v4 )
         {
-          v9 = (__int64 **)i;
+          v8 = i;
         }
         else
         {
-          v9 = (__int64 **)i[1];
-          if ( !*((_BYTE *)v8 + 25) )
+          v8 = (__int64 **)i[1];
+          if ( !*((_BYTE *)v7 + 25) )
           {
-            v8[1] = (__int64)v9;
+            v7[1] = (__int64)v8;
           }
-          *v9 = v8;
-          i[2] = *(_QWORD *)v5;
-          *(_QWORD *)(*(_QWORD *)v5 + 8LL) = i;
+          *v8 = v7;
+          i[2] = *v4;
+          (*v4)[1] = (__int64)i;
         }
-        if ( *(_QWORD *)(*v3 + 8LL) == v6 )
+        if ( *(__int64 ***)(*v2 + 8LL) == v5 )
         {
-          *(_QWORD *)(*v3 + 8LL) = i;
+          *(_QWORD *)(*v2 + 8LL) = i;
         }
         else
         {
-          v10 = *(_QWORD **)(v6 + 8);
-          if ( *v10 == v6 )
+          v9 = (__int64 ***)v5[1];
+          if ( *v9 == v5 )
           {
-            *v10 = i;
+            *v9 = i;
           }
           else
           {
-            v10[2] = i;
+            v9[2] = i;
           }
         }
-        i[1] = *(_QWORD *)(v6 + 8);
-        v14 = *((_BYTE *)i + 24);
-        *((_BYTE *)i + 24) = *(_BYTE *)(v6 + 24);
-        *(_BYTE *)(v6 + 24) = v14;
+        i[1] = v5[1];
+        v13 = *((_BYTE *)i + 24);
+        *((_BYTE *)i + 24) = *((_BYTE *)v5 + 24);
+        *((_BYTE *)v5 + 24) = v13;
         goto LABEL_27;
       }
     }
   }
-  v9 = *(__int64 ***)(v6 + 8);
-  if ( !*((_BYTE *)v8 + 25) )
+  v8 = (__int64 **)v5[1];
+  if ( !*((_BYTE *)v7 + 25) )
   {
-    v8[1] = (__int64)v9;
+    v7[1] = (__int64)v8;
   }
-  if ( *(_QWORD *)(*v3 + 8LL) == v6 )
+  if ( *(__int64 ***)(*v2 + 8LL) == v5 )
   {
-    *(_QWORD *)(*v3 + 8LL) = v8;
+    *(_QWORD *)(*v2 + 8LL) = v7;
   }
-  else if ( *v9 == (__int64 *)v6 )
+  else if ( *v8 == (__int64 *)v5 )
   {
-    *v9 = v8;
+    *v8 = v7;
   }
   else
   {
-    v9[2] = v8;
+    v8[2] = v7;
   }
-  if ( *(_QWORD *)*v3 == v6 )
+  if ( *(__int64 ***)*v2 == v5 )
   {
-    if ( *((_BYTE *)v8 + 25) )
+    if ( *((_BYTE *)v7 + 25) )
     {
-      v11 = (__int64 *)v9;
+      v10 = (__int64 *)v8;
     }
     else
     {
-      v34 = (__int64 *)*v8;
-      v11 = v8;
-      if ( !*(_BYTE *)(*v8 + 25) )
+      v33 = (__int64 *)*v7;
+      v10 = v7;
+      if ( !*(_BYTE *)(*v7 + 25) )
       {
         do
         {
-          v11 = v34;
-          v34 = (__int64 *)*v34;
+          v10 = v33;
+          v33 = (__int64 *)*v33;
         }
-        while ( !*((_BYTE *)v34 + 25) );
+        while ( !*((_BYTE *)v33 + 25) );
       }
     }
-    *(_QWORD *)*v3 = v11;
+    *(_QWORD *)*v2 = v10;
   }
-  if ( *(_QWORD *)(*v3 + 16LL) == v6 )
+  if ( *(__int64 ***)(*v2 + 16LL) == v5 )
   {
-    if ( *((_BYTE *)v8 + 25) )
+    if ( *((_BYTE *)v7 + 25) )
     {
-      j = (__int64 *)v9;
+      j = (__int64 *)v8;
     }
     else
     {
-      v12 = v8[2];
-      for ( j = v8; !*(_BYTE *)(v12 + 25); v12 = *(_QWORD *)(v12 + 16) )
+      v11 = v7[2];
+      for ( j = v7; !*(_BYTE *)(v11 + 25); v11 = *(_QWORD *)(v11 + 16) )
       {
-        j = (__int64 *)v12;
+        j = (__int64 *)v11;
       }
     }
-    *(_QWORD *)(*v3 + 16LL) = j;
+    *(_QWORD *)(*v2 + 16LL) = j;
   }
 LABEL_27:
-  if ( *(_BYTE *)(v6 + 24) != 1 )
+  if ( *((_BYTE *)v5 + 24) != 1 )
   {
     goto LABEL_28;
   }
   while ( 1 )
   {
-    v17 = (__int64 *)v9;
-    if ( v8 == *(__int64 **)(*v3 + 8LL) || *((_BYTE *)v8 + 24) != 1 )
+    v16 = (__int64 *)v8;
+    if ( v7 == *(__int64 **)(*v2 + 8LL) || *((_BYTE *)v7 + 24) != 1 )
     {
       break;
     }
-    v18 = *v9;
-    if ( v8 == *v9 )
+    v17 = *v8;
+    if ( v7 == *v8 )
     {
-      v18 = v9[2];
-      if ( !*((_BYTE *)v18 + 24) )
+      v17 = v8[2];
+      if ( !*((_BYTE *)v17 + 24) )
       {
-        *((_BYTE *)v18 + 24) = 1;
-        v19 = v9[2];
-        *((_BYTE *)v9 + 24) = 0;
-        v9[2] = (__int64 *)*v19;
-        if ( !*(_BYTE *)(*v19 + 25) )
+        *((_BYTE *)v17 + 24) = 1;
+        v18 = v8[2];
+        *((_BYTE *)v8 + 24) = 0;
+        v8[2] = (__int64 *)*v18;
+        if ( !*(_BYTE *)(*v18 + 25) )
         {
-          *(_QWORD *)(*v19 + 8) = v9;
+          *(_QWORD *)(*v18 + 8) = v8;
         }
-        v19[1] = (__int64)v9[1];
-        if ( v9 == *(__int64 ***)(*v3 + 8LL) )
+        v18[1] = (__int64)v8[1];
+        if ( v8 == *(__int64 ***)(*v2 + 8LL) )
         {
-          *(_QWORD *)(*v3 + 8LL) = v19;
+          *(_QWORD *)(*v2 + 8LL) = v18;
         }
         else
         {
-          v20 = (__int64 ***)v9[1];
-          if ( v9 == *v20 )
+          v19 = (__int64 ***)v8[1];
+          if ( v8 == *v19 )
           {
-            *v20 = (__int64 **)v19;
+            *v19 = (__int64 **)v18;
           }
           else
           {
-            v20[2] = (__int64 **)v19;
+            v19[2] = (__int64 **)v18;
           }
         }
-        *v19 = (__int64)v9;
-        v9[1] = v19;
-        v18 = v9[2];
+        *v18 = (__int64)v8;
+        v8[1] = v18;
+        v17 = v8[2];
       }
-      if ( !*((_BYTE *)v18 + 25) )
+      if ( !*((_BYTE *)v17 + 25) )
       {
-        if ( *(_BYTE *)(*v18 + 24) != 1 || *(_BYTE *)(v18[2] + 24) != 1 )
+        if ( *(_BYTE *)(*v17 + 24) != 1 || *(_BYTE *)(v17[2] + 24) != 1 )
         {
-          if ( *(_BYTE *)(v18[2] + 24) == 1 )
+          if ( *(_BYTE *)(v17[2] + 24) == 1 )
           {
-            *(_BYTE *)(*v18 + 24) = 1;
-            v21 = *v18;
-            *((_BYTE *)v18 + 24) = 0;
-            *v18 = *(_QWORD *)(v21 + 16);
-            v22 = *(_QWORD *)(v21 + 16);
-            if ( !*(_BYTE *)(v22 + 25) )
+            *(_BYTE *)(*v17 + 24) = 1;
+            v20 = *v17;
+            *((_BYTE *)v17 + 24) = 0;
+            *v17 = *(_QWORD *)(v20 + 16);
+            v21 = *(_QWORD *)(v20 + 16);
+            if ( !*(_BYTE *)(v21 + 25) )
             {
-              *(_QWORD *)(v22 + 8) = v18;
+              *(_QWORD *)(v21 + 8) = v17;
             }
-            *(_QWORD *)(v21 + 8) = v18[1];
-            if ( v18 == *(__int64 **)(*v3 + 8LL) )
+            *(_QWORD *)(v20 + 8) = v17[1];
+            if ( v17 == *(__int64 **)(*v2 + 8LL) )
             {
-              *(_QWORD *)(*v3 + 8LL) = v21;
+              *(_QWORD *)(*v2 + 8LL) = v20;
             }
             else
             {
-              v23 = (_QWORD *)v18[1];
-              if ( v18 == (__int64 *)v23[2] )
+              v22 = (_QWORD *)v17[1];
+              if ( v17 == (__int64 *)v22[2] )
               {
-                v23[2] = v21;
+                v22[2] = v20;
               }
               else
               {
-                *v23 = v21;
+                *v22 = v20;
               }
             }
-            *(_QWORD *)(v21 + 16) = v18;
-            v18[1] = v21;
-            v18 = v9[2];
+            *(_QWORD *)(v20 + 16) = v17;
+            v17[1] = v20;
+            v17 = v8[2];
           }
-          *((_BYTE *)v18 + 24) = *((_BYTE *)v9 + 24);
-          *((_BYTE *)v9 + 24) = 1;
-          *(_BYTE *)(v18[2] + 24) = 1;
-          v24 = v9[2];
-          v9[2] = (__int64 *)*v24;
-          if ( !*(_BYTE *)(*v24 + 25) )
+          *((_BYTE *)v17 + 24) = *((_BYTE *)v8 + 24);
+          *((_BYTE *)v8 + 24) = 1;
+          *(_BYTE *)(v17[2] + 24) = 1;
+          v23 = v8[2];
+          v8[2] = (__int64 *)*v23;
+          if ( !*(_BYTE *)(*v23 + 25) )
           {
-            *(_QWORD *)(*v24 + 8) = v9;
+            *(_QWORD *)(*v23 + 8) = v8;
           }
-          v24[1] = (__int64)v9[1];
-          if ( v9 == *(__int64 ***)(*v3 + 8LL) )
+          v23[1] = (__int64)v8[1];
+          if ( v8 == *(__int64 ***)(*v2 + 8LL) )
           {
-            *(_QWORD *)(*v3 + 8LL) = v24;
+            *(_QWORD *)(*v2 + 8LL) = v23;
           }
           else
           {
-            v25 = (__int64 ***)v9[1];
-            if ( v9 == *v25 )
+            v24 = (__int64 ***)v8[1];
+            if ( v8 == *v24 )
             {
-              *v25 = (__int64 **)v24;
+              *v24 = (__int64 **)v23;
             }
             else
             {
-              v25[2] = (__int64 **)v24;
+              v24[2] = (__int64 **)v23;
             }
           }
-          *v24 = (__int64)v9;
+          *v23 = (__int64)v8;
 LABEL_56:
-          v9[1] = v24;
+          v8[1] = v23;
           break;
         }
 LABEL_84:
-        *((_BYTE *)v18 + 24) = 0;
+        *((_BYTE *)v17 + 24) = 0;
       }
     }
     else
     {
-      if ( !*((_BYTE *)v18 + 24) )
+      if ( !*((_BYTE *)v17 + 24) )
       {
-        *((_BYTE *)v18 + 24) = 1;
-        v26 = *v9;
-        *((_BYTE *)v9 + 24) = 0;
-        *v9 = (__int64 *)v26[2];
-        v27 = v26[2];
-        if ( !*(_BYTE *)(v27 + 25) )
+        *((_BYTE *)v17 + 24) = 1;
+        v25 = *v8;
+        *((_BYTE *)v8 + 24) = 0;
+        *v8 = (__int64 *)v25[2];
+        v26 = v25[2];
+        if ( !*(_BYTE *)(v26 + 25) )
         {
-          *(_QWORD *)(v27 + 8) = v9;
+          *(_QWORD *)(v26 + 8) = v8;
         }
-        v26[1] = (__int64)v9[1];
-        if ( v9 == *(__int64 ***)(*v3 + 8LL) )
+        v25[1] = (__int64)v8[1];
+        if ( v8 == *(__int64 ***)(*v2 + 8LL) )
         {
-          *(_QWORD *)(*v3 + 8LL) = v26;
+          *(_QWORD *)(*v2 + 8LL) = v25;
         }
         else
         {
-          v28 = v9[1];
-          if ( v9 == (__int64 **)v28[2] )
+          v27 = v8[1];
+          if ( v8 == (__int64 **)v27[2] )
           {
-            v28[2] = (__int64)v26;
+            v27[2] = (__int64)v25;
           }
           else
           {
-            *v28 = (__int64)v26;
+            *v27 = (__int64)v25;
           }
         }
-        v26[2] = (__int64)v9;
-        v9[1] = v26;
-        v18 = *v9;
+        v25[2] = (__int64)v8;
+        v8[1] = v25;
+        v17 = *v8;
       }
-      if ( !*((_BYTE *)v18 + 25) )
+      if ( !*((_BYTE *)v17 + 25) )
       {
-        v29 = v18[2];
-        if ( *(_BYTE *)(v29 + 24) != 1 || *(_BYTE *)(*v18 + 24) != 1 )
+        v28 = v17[2];
+        if ( *(_BYTE *)(v28 + 24) != 1 || *(_BYTE *)(*v17 + 24) != 1 )
         {
-          if ( *(_BYTE *)(*v18 + 24) == 1 )
+          if ( *(_BYTE *)(*v17 + 24) == 1 )
           {
-            *(_BYTE *)(v29 + 24) = 1;
-            v30 = (__int64 *)v18[2];
-            *((_BYTE *)v18 + 24) = 0;
-            v18[2] = *v30;
-            if ( !*(_BYTE *)(*v30 + 25) )
+            *(_BYTE *)(v28 + 24) = 1;
+            v29 = (__int64 *)v17[2];
+            *((_BYTE *)v17 + 24) = 0;
+            v17[2] = *v29;
+            if ( !*(_BYTE *)(*v29 + 25) )
             {
-              *(_QWORD *)(*v30 + 8) = v18;
+              *(_QWORD *)(*v29 + 8) = v17;
             }
-            v30[1] = v18[1];
-            if ( v18 == *(__int64 **)(*v3 + 8LL) )
+            v29[1] = v17[1];
+            if ( v17 == *(__int64 **)(*v2 + 8LL) )
             {
-              *(_QWORD *)(*v3 + 8LL) = v30;
+              *(_QWORD *)(*v2 + 8LL) = v29;
             }
             else
             {
-              v31 = (__int64 **)v18[1];
-              if ( v18 == *v31 )
+              v30 = (__int64 **)v17[1];
+              if ( v17 == *v30 )
               {
-                *v31 = v30;
+                *v30 = v29;
               }
               else
               {
-                v31[2] = v30;
+                v30[2] = v29;
               }
             }
-            *v30 = (__int64)v18;
-            v18[1] = (__int64)v30;
-            v18 = *v9;
+            *v29 = (__int64)v17;
+            v17[1] = (__int64)v29;
+            v17 = *v8;
           }
-          *((_BYTE *)v18 + 24) = *((_BYTE *)v9 + 24);
-          *((_BYTE *)v9 + 24) = 1;
-          *(_BYTE *)(*v18 + 24) = 1;
-          v24 = *v9;
-          *v9 = (__int64 *)(*v9)[2];
-          v32 = v24[2];
-          if ( !*(_BYTE *)(v32 + 25) )
+          *((_BYTE *)v17 + 24) = *((_BYTE *)v8 + 24);
+          *((_BYTE *)v8 + 24) = 1;
+          *(_BYTE *)(*v17 + 24) = 1;
+          v23 = *v8;
+          *v8 = (__int64 *)(*v8)[2];
+          v31 = v23[2];
+          if ( !*(_BYTE *)(v31 + 25) )
           {
-            *(_QWORD *)(v32 + 8) = v9;
+            *(_QWORD *)(v31 + 8) = v8;
           }
-          v24[1] = (__int64)v9[1];
-          if ( v9 == *(__int64 ***)(*v3 + 8LL) )
+          v23[1] = (__int64)v8[1];
+          if ( v8 == *(__int64 ***)(*v2 + 8LL) )
           {
-            *(_QWORD *)(*v3 + 8LL) = v24;
-            v24[2] = (__int64)v9;
+            *(_QWORD *)(*v2 + 8LL) = v23;
+            v23[2] = (__int64)v8;
           }
           else
           {
-            v33 = v9[1];
-            if ( v9 == (__int64 **)v33[2] )
+            v32 = v8[1];
+            if ( v8 == (__int64 **)v32[2] )
             {
-              v33[2] = (__int64)v24;
+              v32[2] = (__int64)v23;
             }
             else
             {
-              *v33 = (__int64)v24;
+              *v32 = (__int64)v23;
             }
-            v24[2] = (__int64)v9;
+            v23[2] = (__int64)v8;
           }
           goto LABEL_56;
         }
         goto LABEL_84;
       }
     }
-    v9 = (__int64 **)v9[1];
-    v8 = v17;
+    v8 = (__int64 **)v8[1];
+    v7 = v16;
   }
-  *((_BYTE *)v8 + 24) = 1;
+  *((_BYTE *)v7 + 24) = 1;
 LABEL_28:
-  v15 = v3[1];
-  result = v6;
-  if ( v15 )
+  v14 = v2[1];
+  result = v5;
+  if ( v14 )
   {
-    v3[1] = v15 - 1;
+    v2[1] = v14 - 1;
   }
   return result;
 }

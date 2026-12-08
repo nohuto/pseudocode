@@ -9,9 +9,8 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-__int64 __fastcall NtUserfnINOUTNCCALCSIZE(__int64 a1, __int64 a2, __int64 a3, ULONG64 a4, __int64 a5, char a6)
+__int64 __fastcall NtUserfnINOUTNCCALCSIZE(__int64 a1, unsigned int a2, __int64 a3, ULONG64 a4, __int64 a5, char a6)
 {
-  unsigned int v8; // r15d
   PERESOURCE *v10; // rax
   _BYTE *v11; // rdx
   _BYTE *v12; // rdx
@@ -26,7 +25,6 @@ __int64 __fastcall NtUserfnINOUTNCCALCSIZE(__int64 a1, __int64 a2, __int64 a3, U
   __int128 *v21; // [rsp+B0h] [rbp-58h]
   __int128 v22; // [rsp+B8h] [rbp-50h]
 
-  v8 = a2;
   v18 = 0LL;
   v19 = 0LL;
   v20 = 0LL;
@@ -35,7 +33,7 @@ __int64 __fastcall NtUserfnINOUTNCCALCSIZE(__int64 a1, __int64 a2, __int64 a3, U
   v16 = 0LL;
   v17 = 0LL;
   v22 = 0LL;
-  v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
+  v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
   if ( !ExIsResourceAcquiredSharedLite(*v10) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
@@ -78,7 +76,7 @@ __int64 __fastcall NtUserfnINOUTNCCALCSIZE(__int64 a1, __int64 a2, __int64 a3, U
     v22 = *(_OWORD *)a4;
     v13 = 0LL;
   }
-  result = ((__int64 (__fastcall *)(__int64, _QWORD, __int64))mpFnidPfn[(a6 + 6) & 0x1F])(a1, v8, a3);
+  result = ((__int64 (__fastcall *)(__int64, _QWORD, __int64))mpFnidPfn[(a6 + 6) & 0x1F])(a1, a2, a3);
   if ( a3 )
   {
     *(_OWORD *)a4 = v18;

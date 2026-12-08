@@ -6,26 +6,24 @@
  *     <none>
  */
 
-void __fastcall RemoveShadow(struct tagSHADOW *a1, int a2, __int64 a3)
+void __fastcall RemoveShadow(struct tagSHADOW *a1, __int64 a2)
 {
   struct tagSHADOW **i; // rdx
-  struct tagSHADOW *v5; // rbx
+  struct tagSHADOW *v4; // rbx
 
-  for ( i = (struct tagSHADOW **)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 64504);
-        ;
-        i = (struct tagSHADOW **)((char *)v5 + 16) )
+  for ( i = (struct tagSHADOW **)(W32GetUserSessionState(a1, a2) + 64504); ; i = (struct tagSHADOW **)((char *)v4 + 16) )
   {
-    v5 = *i;
+    v4 = *i;
     if ( !*i )
     {
       break;
     }
-    if ( v5 == a1 )
+    if ( v4 == a1 )
     {
-      *i = (struct tagSHADOW *)*((_QWORD *)v5 + 2);
+      *i = (struct tagSHADOW *)*((_QWORD *)v4 + 2);
       HMAssignmentUnlock((__int64)a1);
       HMAssignmentUnlock((__int64)a1 + 8);
-      Win32FreePool(v5);
+      Win32FreePool(v4);
       return;
     }
   }

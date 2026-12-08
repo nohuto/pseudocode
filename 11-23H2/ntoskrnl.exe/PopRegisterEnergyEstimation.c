@@ -15,7 +15,7 @@ void __fastcall PopRegisterEnergyEstimation(__int64 a1, __int64 (__fastcall *a2)
   __int64 v6; // rcx
   int v7; // r9d
   _DWORD *v8; // r8
-  __int64 v9; // rdx
+  unsigned int i; // edx
 
   PopComputeEnergy = a1;
   PopSnapEnergyCounters = a2;
@@ -33,20 +33,16 @@ void __fastcall PopRegisterEnergyEstimation(__int64 a1, __int64 (__fastcall *a2)
       {
         v7 = 0;
         v8 = v5;
-        LODWORD(v9) = 25;
-        do
+        for ( i = 25; i < 0x7D; i += 25 )
         {
-          *(v8 - 4) = v9;
-          ++v7;
-          v9 = (unsigned int)(v9 + 25);
-          *v8++ = v7;
+          *(v8 - 4) = i;
+          *v8++ = ++v7;
         }
-        while ( (unsigned int)v9 < 0x7D );
         v5 += 14;
         --v6;
       }
       while ( v6 );
-      PopDetermineBucketFrequencies(0LL, v9, (__int64)v8);
+      PopDetermineBucketFrequencies();
     }
   }
 }

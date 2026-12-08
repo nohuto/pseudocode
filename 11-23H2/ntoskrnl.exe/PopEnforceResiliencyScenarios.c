@@ -15,7 +15,7 @@ void __fastcall PopEnforceResiliencyScenarios(int *a1)
 {
   int v2; // ecx
 
-  PopEnforceDeepSleep((unsigned int)a1[1]);
+  PopEnforceDeepSleep();
   PpmAcquireLock(&PopFxSystemLatencyLock);
   PoFxSendSystemLatencyUpdate();
   PpmReleaseLock((__int64 *)&PopFxSystemLatencyLock);

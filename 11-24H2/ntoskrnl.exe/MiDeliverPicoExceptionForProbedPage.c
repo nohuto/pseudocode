@@ -22,5 +22,5 @@ __int64 __fastcall MiDeliverPicoExceptionForProbedPage(__int64 a1, int a2)
   {
     v6 = 1LL;
   }
-  return (unsigned __int8)PsPicoDispatchException((__int64)v5, 0LL, 0LL) == 0 ? 0xC0000005 : 0;
+  return (unsigned __int8)PsPicoDispatchException((__int64)v5) == 0 ? 0xC0000005 : 0;
 }

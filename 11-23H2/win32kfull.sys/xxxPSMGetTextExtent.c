@@ -20,20 +20,17 @@ __int64 __fastcall xxxPSMGetTextExtent(Gre::Base *a1, __int16 *a2, unsigned int 
   struct tagTHREADINFO *v8; // r15
   __int64 result; // rax
   __int16 *v10; // rbx
-  unsigned int v11; // eax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  unsigned int v14; // r8d
-  __int128 v15; // [rsp+30h] [rbp-268h] BYREF
-  __int64 v16; // [rsp+40h] [rbp-258h]
-  _BYTE v17[512]; // [rsp+50h] [rbp-248h] BYREF
+  unsigned int v11; // r8d
+  __int128 v12; // [rsp+30h] [rbp-268h] BYREF
+  __int64 v13; // [rsp+40h] [rbp-258h]
+  _BYTE v14[512]; // [rsp+50h] [rbp-248h] BYREF
 
   v8 = PtiCurrentShared();
-  v16 = 0LL;
-  v15 = 0LL;
+  v13 = 0LL;
+  v12 = 0LL;
   if ( a3 < 0xFF )
   {
-    v10 = (__int16 *)v17;
+    v10 = (__int16 *)v14;
   }
   else
   {
@@ -45,29 +42,23 @@ __int64 __fastcall xxxPSMGetTextExtent(Gre::Base *a1, __int16 *a2, unsigned int 
       *(_DWORD *)a4 = 0;
       return result;
     }
-    PushW32ThreadLock(result, &v15, (__int64)Win32FreePool);
+    PushW32ThreadLock(result, &v12, (__int64)Win32FreePool);
   }
-  v11 = (unsigned int)GetPrefixCount(a2, a3, (__int64)v10, a3) >> 16;
-  if ( v11 )
+  if ( (unsigned int)GetPrefixCount(a2, a3, (__int64)v10, a3) >> 16 )
   {
     a2 = v10;
   }
-  v13 = a3 - v11;
-  if ( !v11 )
+  if ( (unsigned int)CALL_LPK((__int64)v8) )
   {
-    v13 = a3;
-  }
-  if ( (unsigned int)CALL_LPK((__int64)v8, v12, v13) )
-  {
-    xxxClientGetTextExtentPointW(a1, (PCWSTR)a2, v14, (_QWORD *)a4);
+    xxxClientGetTextExtentPointW(a1, (PCWSTR)a2, v11, (_QWORD *)a4);
   }
   else
   {
-    GreGetTextExtentW((__int64)a1, (unsigned __int16 *)a2, v14, (struct tagSIZE *)a4);
+    GreGetTextExtentW((__int64)a1, (unsigned __int16 *)a2, v11, (struct tagSIZE *)a4);
   }
-  if ( v10 != (__int16 *)v17 )
+  if ( v10 != (__int16 *)v14 )
   {
-    PopAndFreeAlwaysW32ThreadLock((__int64)&v15);
+    PopAndFreeAlwaysW32ThreadLock((__int64)&v12);
   }
   return 1LL;
 }

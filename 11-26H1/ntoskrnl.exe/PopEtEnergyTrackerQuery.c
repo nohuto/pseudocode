@@ -160,7 +160,7 @@ __int64 __fastcall PopEtEnergyTrackerQuery(ULONG_PTR a1, __int64 a2, unsigned in
   }
   v6 = ObpReferenceObjectByHandleWithTag(
          a1,
-         1u,
+         1,
          *(_QWORD *)(PopEtGlobals + 32),
          KeGetCurrentThread()->PreviousMode,
          'tEoP',

@@ -71,7 +71,7 @@ __int64 __fastcall EtwpRegisterPrivateSession(__int64 a1, unsigned __int16 a2, _
   CurrentThreadProcessId = PsGetCurrentThreadProcessId();
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire(v4 + 16, 0LL, 0LL);
+  v9 = KeAbPreAcquire(v4 + 16, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v4 + 16), 0LL) )
   {

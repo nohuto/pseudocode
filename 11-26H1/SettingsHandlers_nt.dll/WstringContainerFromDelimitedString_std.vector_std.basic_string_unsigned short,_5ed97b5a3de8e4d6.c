@@ -26,7 +26,7 @@ __int64 *__fastcall WstringContainerFromDelimitedString<std::vector<std::wstring
   *a1 = 0LL;
   a1[1] = 0LL;
   a1[2] = 0LL;
-  v3 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2, a2, a2);
+  v3 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
   v5 = (const __m128i *)(v3 + 2LL * *(_QWORD *)(v4 + 16));
   v6 = (__m128i *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v4);
   while ( v6 != v5 )

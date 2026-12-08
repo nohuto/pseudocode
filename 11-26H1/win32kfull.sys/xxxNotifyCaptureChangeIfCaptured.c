@@ -14,27 +14,25 @@ __int64 __fastcall xxxNotifyCaptureChangeIfCaptured(__int64 a1, struct tagWND *a
 {
   __int64 v3; // rdx
   __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
   __int64 UserSessionState; // rax
-  __int64 v8; // rax
-  unsigned int v9; // edi
-  __int64 *v11; // rbx
-  __int64 v12; // rdx
+  __int64 v6; // rax
+  unsigned int v7; // edi
+  __int64 *v9; // rbx
+  __int64 v10; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-98h] BYREF
-  _BYTE v14[112]; // [rsp+40h] [rbp-88h] BYREF
+  _BYTE v12[112]; // [rsp+40h] [rbp-88h] BYREF
 
-  memset_0(v14, 0, sizeof(v14));
-  UserSessionState = W32GetUserSessionState(v4, v3, v5, v6);
-  v8 = CTouchProcessor::NotifyCaptureChangedIfCaptured(*(_QWORD *)(UserSessionState + 3248), a1, (__int64)v14);
-  v9 = 0;
-  if ( !v8 )
+  memset_0(v12, 0, sizeof(v12));
+  UserSessionState = W32GetUserSessionState(v4, v3);
+  v6 = CTouchProcessor::NotifyCaptureChangedIfCaptured(*(_QWORD *)(UserSessionState + 3248), a1, (__int64)v12);
+  v7 = 0;
+  if ( !v6 )
   {
     return 1LL;
   }
-  v11 = *(__int64 **)(v8 + 80);
-  Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v11);
-  LOBYTE(v9) = xxxSendPointerMessageWorker((__int64)v11, 588LL, a1, *v11, 0LL, 183) != 0;
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v12);
-  return v9;
+  v9 = *(__int64 **)(v6 + 80);
+  Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v9);
+  LOBYTE(v7) = xxxSendPointerMessageWorker((__int64)v9, 588LL, a1, *v9, 0LL, 183) != 0;
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v10);
+  return v7;
 }

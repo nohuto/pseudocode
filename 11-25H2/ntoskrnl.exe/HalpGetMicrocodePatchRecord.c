@@ -14,7 +14,7 @@ __int64 __fastcall HalpGetMicrocodePatchRecord(__int64 a1, _QWORD *a2, _QWORD *a
   __int64 v6; // r9
   __int64 v7; // r8
   unsigned int Record; // ecx
-  unsigned int v9; // [rsp+30h] [rbp-20h] BYREF
+  int v9; // [rsp+30h] [rbp-20h] BYREF
   __int64 v10; // [rsp+38h] [rbp-18h] BYREF
   __int64 v11; // [rsp+40h] [rbp-10h] BYREF
   __int64 v12; // [rsp+48h] [rbp-8h] BYREF

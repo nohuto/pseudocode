@@ -42,7 +42,7 @@ BOOLEAN __stdcall RtlInsertUnicodePrefix(
   {
     for ( j = i; ; j = (UNICODE_PREFIX_TABLE *)&NextPrefixTree[-1].Links.LeftChild )
     {
-      v11 = CompareUnicodeStrings(*(_QWORD *)&j[2].NodeTypeCode, &Prefix->Length, 0LL);
+      v11 = CompareUnicodeStrings(*(_QWORD *)&j[2].NodeTypeCode, &Prefix->Length);
       if ( v11 == 2 )
       {
         break;
@@ -85,7 +85,7 @@ LABEL_13:
       }
     }
     v17 = j;
-    while ( (unsigned int)CompareUnicodeStrings(*(_QWORD *)&v17[2].NodeTypeCode, &Prefix->Length, 0xFFFFFFFFLL) != 2 )
+    while ( (unsigned int)CompareUnicodeStrings(*(_QWORD *)&v17[2].NodeTypeCode, &Prefix->Length) != 2 )
     {
       v17 = (UNICODE_PREFIX_TABLE *)v17->LastNextEntry;
       if ( v17 == j )

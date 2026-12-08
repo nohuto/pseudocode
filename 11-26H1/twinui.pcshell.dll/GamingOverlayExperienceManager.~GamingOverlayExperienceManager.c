@@ -39,20 +39,17 @@ void __fastcall GamingOverlayExperienceManager::~GamingOverlayExperienceManager(
 {
   int v2; // eax
   std::_Ref_count_base *v3; // rcx
-  __int64 v4; // r8
-  _QWORD **v5; // rcx
+  _QWORD **v4; // rcx
+  void *v5; // rcx
   void *v6; // rcx
   void *v7; // rcx
   void *v8; // rcx
-  void *v9; // rcx
-  std::_Ref_count_base *v10; // rcx
-  struct wil::details::wnf_subscription_state_base *v11; // rdx
+  std::_Ref_count_base *v9; // rcx
+  struct wil::details::wnf_subscription_state_base *v10; // rdx
+  wil::details *v11; // rcx
   wil::details *v12; // rcx
-  wil::details *v13; // rcx
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  GamepadButtonCollectionTracker *v16; // rcx
-  void *v17; // rdx
+  GamepadButtonCollectionTracker *v13; // rcx
+  void *v14; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   *(_QWORD *)this = &GamingOverlayExperienceManager::`vftable';
@@ -88,13 +85,12 @@ void __fastcall GamingOverlayExperienceManager::~GamingOverlayExperienceManager(
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((GamingOverlayExperienceManager *)((char *)this + 1704));
   __1__factory_event_revoker_UIUINavigationControllerStatics_Input_Gaming_Windows_winrt___MP8type___abi_UIUINavigationControllerStatics_Input_Gaming_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BEI_AA_impl_winrt__QEAA_XZ((GamingOverlayExperienceManager *)((char *)this + 1688));
   __1__factory_event_revoker_UIUINavigationControllerStatics_Input_Gaming_Windows_winrt___MP8type___abi_UIUINavigationControllerStatics_Input_Gaming_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BDI_AA_impl_winrt__QEAA_XZ((GamingOverlayExperienceManager *)((char *)this + 1672));
-  v5 = (_QWORD **)*((_QWORD *)this + 205);
-  if ( v5 )
+  v4 = (_QWORD **)*((_QWORD *)this + 205);
+  if ( v4 )
   {
     std::_Destroy_range<std::allocator<winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp>>>(
-      v5,
-      *((_QWORD *)this + 206),
-      v4);
+      v4,
+      *((_QWORD ***)this + 206));
     std::_Deallocate<16>(
       *((void **)this + 205),
       (struct std::nothrow_t *)((*((_QWORD *)this + 207) - *((_QWORD *)this + 205)) & 0xFFFFFFFFFFFFFFF8uLL));
@@ -110,60 +106,60 @@ void __fastcall GamingOverlayExperienceManager::~GamingOverlayExperienceManager(
   Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<IInspectable *,Windows::Internal::ComposableShell::ITopLevelViewEventArgs *>,Microsoft::WRL::InvokeModeOptions<2>>::~EventSource<Windows::Foundation::ITypedEventHandler<IInspectable *,Windows::Internal::ComposableShell::ITopLevelViewEventArgs *>,Microsoft::WRL::InvokeModeOptions<2>>((volatile signed __int32 **)this + 184);
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 1432));
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 178);
-  v6 = (void *)*((_QWORD *)this + 175);
-  if ( v6 )
+  v5 = (void *)*((_QWORD *)this + 175);
+  if ( v5 )
   {
-    std::_Deallocate<16>(v6, (struct std::nothrow_t *)((*((_QWORD *)this + 177) - (_QWORD)v6) & 0xFFFFFFFFFFFFFFF8uLL));
+    std::_Deallocate<16>(v5, (struct std::nothrow_t *)((*((_QWORD *)this + 177) - (_QWORD)v5) & 0xFFFFFFFFFFFFFFF8uLL));
     *((_QWORD *)this + 175) = 0LL;
     *((_QWORD *)this + 176) = 0LL;
     *((_QWORD *)this + 177) = 0LL;
   }
   DeleteCriticalSection((LPCRITICAL_SECTION)this + 34);
-  v7 = (void *)*((_QWORD *)this + 164);
-  if ( v7 )
+  v6 = (void *)*((_QWORD *)this + 164);
+  if ( v6 )
   {
-    std::_Deallocate<16>(v7, (struct std::nothrow_t *)((*((_QWORD *)this + 166) - (_QWORD)v7) & 0xFFFFFFFFFFFFFFF8uLL));
+    std::_Deallocate<16>(v6, (struct std::nothrow_t *)((*((_QWORD *)this + 166) - (_QWORD)v6) & 0xFFFFFFFFFFFFFFF8uLL));
     *((_QWORD *)this + 164) = 0LL;
     *((_QWORD *)this + 165) = 0LL;
     *((_QWORD *)this + 166) = 0LL;
   }
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 1272));
-  v8 = (void *)*((_QWORD *)this + 154);
-  if ( v8 )
+  v7 = (void *)*((_QWORD *)this + 154);
+  if ( v7 )
   {
-    std::_Deallocate<16>(v8, (struct std::nothrow_t *)((*((_QWORD *)this + 156) - (_QWORD)v8) & 0xFFFFFFFFFFFFFFF8uLL));
+    std::_Deallocate<16>(v7, (struct std::nothrow_t *)((*((_QWORD *)this + 156) - (_QWORD)v7) & 0xFFFFFFFFFFFFFFF8uLL));
     *((_QWORD *)this + 154) = 0LL;
     *((_QWORD *)this + 155) = 0LL;
     *((_QWORD *)this + 156) = 0LL;
   }
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 1192));
-  v9 = (void *)*((_QWORD *)this + 143);
-  if ( v9 )
+  v8 = (void *)*((_QWORD *)this + 143);
+  if ( v8 )
   {
-    std::_Deallocate<16>(v9, (struct std::nothrow_t *)(16 * ((__int64)(*((_QWORD *)this + 145) - (_QWORD)v9) >> 4)));
+    std::_Deallocate<16>(v8, (struct std::nothrow_t *)(16 * ((__int64)(*((_QWORD *)this + 145) - (_QWORD)v8) >> 4)));
     *((_QWORD *)this + 143) = 0LL;
     *((_QWORD *)this + 144) = 0LL;
     *((_QWORD *)this + 145) = 0LL;
   }
   std::vector<enum WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::CollectionOfficeSKU>::_Tidy((void **)this + 139);
   DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 1072));
-  v10 = (std::_Ref_count_base *)*((_QWORD *)this + 131);
-  if ( v10 )
+  v9 = (std::_Ref_count_base *)*((_QWORD *)this + 131);
+  if ( v9 )
   {
-    std::_Ref_count_base::_Decref(v10);
+    std::_Ref_count_base::_Decref(v9);
   }
   wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>((wil::details::registry_watcher_state **)this + 128);
   wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>((wil::details::registry_watcher_state **)this + 126);
   Microsoft::WRL::ComPtr<CreationThreadDispatcher>::InternalRelease((volatile int **)this + 125);
-  v12 = (wil::details *)*((_QWORD *)this + 122);
+  v11 = (wil::details *)*((_QWORD *)this + 122);
+  if ( v11 )
+  {
+    wil::details::delete_wnf_subscription_state(v11, v10);
+  }
+  v12 = (wil::details *)*((_QWORD *)this + 121);
   if ( v12 )
   {
-    wil::details::delete_wnf_subscription_state(v12, v11);
-  }
-  v13 = (wil::details *)*((_QWORD *)this + 121);
-  if ( v13 )
-  {
-    wil::details::delete_wnf_subscription_state(v13, v11);
+    wil::details::delete_wnf_subscription_state(v12, v10);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 120);
   Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<IInspectable *,Windows::Internal::ComposableShell::ITopLevelViewEventArgs *>,Microsoft::WRL::InvokeModeOptions<2>>::~EventSource<Windows::Foundation::ITypedEventHandler<IInspectable *,Windows::Internal::ComposableShell::ITopLevelViewEventArgs *>,Microsoft::WRL::InvokeModeOptions<2>>((volatile signed __int32 **)this + 117);
@@ -185,10 +181,7 @@ void __fastcall GamingOverlayExperienceManager::~GamingOverlayExperienceManager(
   __1__event_revoker_UIGameBarWindowControl_GamingOverlay_Internal_Windows_winrt___MP8type___abi_UIGameBarWindowControl_GamingOverlay_Internal_Windows_winrt__X_impl_5_EAAHUevent_token_5___E1___96785__BOA_AA_impl_winrt__QEAA_XZ((__int64 *)this + 60);
   if ( *((_QWORD *)this + 59) )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      (_QWORD **)this + 59,
-      v14,
-      v15);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)this + 59);
   }
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 58);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 57);
@@ -198,11 +191,11 @@ void __fastcall GamingOverlayExperienceManager::~GamingOverlayExperienceManager(
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 53);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 52);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 51);
-  v16 = (GamepadButtonCollectionTracker *)*((_QWORD *)this + 45);
-  if ( v16 )
+  v13 = (GamepadButtonCollectionTracker *)*((_QWORD *)this + 45);
+  if ( v13 )
   {
     std::_Destroy_range<std::allocator<GamepadButtonCollectionTracker>>(
-      v16,
+      v13,
       *((GamepadButtonCollectionTracker **)this + 46));
     std::_Deallocate<16>(
       *((void **)this + 45),
@@ -215,7 +208,7 @@ void __fastcall GamingOverlayExperienceManager::~GamingOverlayExperienceManager(
   wil::details::unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>((HMODULE *)this + 37);
   __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
     (wil::details **)this + 36,
-    v17);
+    v14);
   wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>((void **)this + 35);
   wil::details::unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>((HMODULE *)this + 33);
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::KeyboardHosting::IShellKeyboardHostingPolicy>::InternalRelease((__int64 *)this + 31);

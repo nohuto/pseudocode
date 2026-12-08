@@ -93,7 +93,7 @@ __int64 __fastcall PopAllocateHiberContext(_DWORD *a1)
   BcdObjectHandle = 0LL;
   qword_140F11170 = (ULONG_PTR)MemoryMap;
   memset_0(MemoryMap, 0, 0x1F0uLL);
-  MmLockPreChargedPagedPool((unsigned __int64)qword_140F11370, qword_140F11378);
+  MmLockPreChargedPagedPool((unsigned __int64)qword_140F11370);
   PopNumberOfPagesForHibernateProcess = 0;
   *((_OWORD *)v2 + 2) = xmmword_140F11390;
   *((_OWORD *)v2 + 4) = xmmword_140F113A0;
@@ -205,7 +205,7 @@ LABEL_53:
     PoSetHiberRange(v2, 2u, &KdTimerDifference, 0LL, ' gbD');
     PoSetHiberRange(v2, 2u, &KdDebuggerLock, 0LL, ' gbD');
   }
-  MmMarkHiberRange((__int64)v2, xmmword_140F11348, 77824LL);
+  MmMarkHiberRange((__int64)v2, xmmword_140F11348);
   guard_dispatch_icall_no_overrides((__int64)v2);
   v24 = (unsigned int)((*((_DWORD *)v2 + 8) >> 3) + 4095) >> 12;
   *((_DWORD *)v2 + 42) = v24;

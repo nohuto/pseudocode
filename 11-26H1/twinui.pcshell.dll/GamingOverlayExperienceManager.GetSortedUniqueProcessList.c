@@ -18,67 +18,62 @@
  */
 
 // Hidden C++ exception states: #wind=2
-void __fastcall GamingOverlayExperienceManager::GetSortedUniqueProcessList(
-        __int64 a1,
-        __int64 *a2,
-        _QWORD *a3,
-        __int64 a4)
+void __fastcall GamingOverlayExperienceManager::GetSortedUniqueProcessList(__int64 a1, __int64 *a2, _QWORD *a3)
 {
-  unsigned __int64 v6; // rax
-  __int64 v7; // rbx
-  __int64 v8; // rdi
+  unsigned __int64 v5; // rax
+  __int64 v6; // rbx
+  __int64 v7; // rdi
   __m128i si128; // xmm6
-  const wchar_t *v10; // rbx
-  _OWORD *v11; // rbx
-  wchar_t *v12; // [rsp+20h] [rbp-78h] BYREF
-  __int128 v13; // [rsp+28h] [rbp-70h] BYREF
-  __int64 v14; // [rsp+38h] [rbp-60h]
-  _OWORD v15[2]; // [rsp+40h] [rbp-58h] BYREF
+  const wchar_t *v9; // rbx
+  _OWORD *v10; // rbx
+  wchar_t *v11; // [rsp+20h] [rbp-78h] BYREF
+  __int128 v12; // [rsp+28h] [rbp-70h] BYREF
+  __int64 v13; // [rsp+38h] [rbp-60h]
+  _OWORD v14[2]; // [rsp+40h] [rbp-58h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
 
   try
   {
+    v12 = 0LL;
     v13 = 0LL;
-    v14 = 0LL;
-    v6 = 0xCCCCCCCCCCCCCCCDuLL * ((a2[1] - *a2) >> 3);
-    v12 = (wchar_t *)v6;
-    if ( v6 )
+    v5 = 0xCCCCCCCCCCCCCCCDuLL * ((a2[1] - *a2) >> 3);
+    v11 = (wchar_t *)v5;
+    if ( v5 )
     {
-      if ( v6 > 0x7FFFFFFFFFFFFFFLL )
+      if ( v5 > 0x7FFFFFFFFFFFFFFLL )
       {
         std::vector<winrt::com_ptr<IApplicationView>>::_Xlength();
       }
-      std::vector<std::wstring>::_Reallocate<0>((__int64 *)&v13, (unsigned __int64 *)&v12);
+      std::vector<std::wstring>::_Reallocate<0>((__int64 *)&v12, (unsigned __int64 *)&v11);
     }
-    v7 = *a2;
-    v8 = a2[1];
+    v6 = *a2;
+    v7 = a2[1];
     si128 = _mm_load_si128((const __m128i *)&_xmm);
-    while ( v7 != v8 )
+    while ( v6 != v7 )
     {
-      v15[0] = 0LL;
-      v15[1] = si128;
-      LOWORD(v15[0]) = 0;
-      std::wstring::operator=((char *)v15, (char *)(v7 + 8), (__int64)a3);
-      std::vector<std::wstring>::_Emplace_one_at_back<std::wstring>((__int64 *)&v13, (__int64)v15);
-      std::wstring::_Tidy_deallocate((__int64)v15);
-      v7 += 40LL;
+      v14[0] = 0LL;
+      v14[1] = si128;
+      LOWORD(v14[0]) = 0;
+      std::wstring::operator=((char *)v14, (char *)(v6 + 8), (__int64)a3);
+      std::vector<std::wstring>::_Emplace_one_at_back<std::wstring>((__int64 *)&v12, (__int64)v14);
+      std::wstring::_Tidy_deallocate((__int64)v14);
+      v6 += 40LL;
     }
-    LOBYTE(a4) = 0;
     std::_Sort_unchecked<std::wstring *,std::less<void>>(
-      (wchar_t *)v13,
-      *((wchar_t **)&v13 + 1),
-      (__int64)(*((_QWORD *)&v13 + 1) - v13) >> 5,
-      a4);
-    v10 = (const wchar_t *)*((_QWORD *)&v13 + 1);
+      (wchar_t *)v12,
+      *((wchar_t **)&v12 + 1),
+      (__int64)(*((_QWORD *)&v12 + 1) - v12) >> 5,
+      0);
+    v9 = (const wchar_t *)*((_QWORD *)&v12 + 1);
     std::unique<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<std::wstring>>>,std::equal_to<void>>(
-      (const wchar_t **)&v12,
-      (const wchar_t *)v13,
-      *((const wchar_t **)&v13 + 1));
-    if ( v12 != v10 )
+      (const wchar_t **)&v11,
+      (const wchar_t *)v12,
+      *((const wchar_t **)&v12 + 1));
+    if ( v11 != v9 )
     {
-      v11 = std::_Move_unchecked<std::wstring *,std::wstring *>((__int64)v10, *((__int64 *)&v13 + 1), v12);
-      std::_Destroy_range<std::allocator<std::wstring>>((__int64)v11, *((__int64 *)&v13 + 1));
-      *((_QWORD *)&v13 + 1) = v11;
+      v10 = std::_Move_unchecked<std::wstring *,std::wstring *>((__int64)v9, *((__int64 *)&v12 + 1), v11);
+      std::_Destroy_range<std::allocator<std::wstring>>((__int64)v10, *((__int64 *)&v12 + 1));
+      *((_QWORD *)&v12 + 1) = v10;
     }
   }
   catch ( std::bad_alloc )
@@ -90,7 +85,7 @@ void __fastcall GamingOverlayExperienceManager::GetSortedUniqueProcessList(
       (const char *)0x8007000ELL);
     goto LABEL_11;
   }
-  std::vector<std::wstring>::operator=(a3, &v13);
+  std::vector<std::wstring>::operator=(a3, &v12);
 LABEL_11:
-  std::vector<std::wstring>::_Tidy((__int64)&v13);
+  std::vector<std::wstring>::_Tidy((__int64)&v12);
 }

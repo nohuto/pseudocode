@@ -19,81 +19,80 @@ __int64 __fastcall GamingOverlayExperienceManager::GetRelevantRunningProcessList
 {
   unsigned int v4; // ebx
   __int64 v5; // rcx
-  __int64 v6; // r9
-  __int64 v7; // rcx
-  int v8; // eax
-  __int64 v9; // rdx
+  __int64 v6; // rcx
+  int v7; // eax
+  __int64 v8; // rdx
   __int64 i; // rdi
-  const WCHAR *v11; // rcx
-  __int64 v12; // rbx
-  __int64 (__fastcall *v13)(__int64, PVOID); // r14
-  HSTRING_HEADER *v14; // rax
-  __int64 v16; // [rsp+20h] [rbp-29h] BYREF
-  const WCHAR *v17; // [rsp+28h] [rbp-21h] BYREF
-  HSTRING_HEADER v18; // [rsp+30h] [rbp-19h] BYREF
-  __int128 v19; // [rsp+50h] [rbp+7h] BYREF
-  __int64 v20; // [rsp+60h] [rbp+17h]
-  __int128 v21; // [rsp+68h] [rbp+1Fh] BYREF
-  __int64 v22; // [rsp+78h] [rbp+2Fh]
+  const WCHAR *v10; // rcx
+  __int64 v11; // rbx
+  __int64 (__fastcall *v12)(__int64, PVOID); // r14
+  HSTRING_HEADER *v13; // rax
+  __int64 v15; // [rsp+20h] [rbp-29h] BYREF
+  const WCHAR *v16; // [rsp+28h] [rbp-21h] BYREF
+  HSTRING_HEADER v17; // [rsp+30h] [rbp-19h] BYREF
+  __int128 v18; // [rsp+50h] [rbp+7h] BYREF
+  __int64 v19; // [rsp+60h] [rbp+17h]
+  __int128 v20; // [rsp+68h] [rbp+1Fh] BYREF
+  __int64 v21; // [rsp+78h] [rbp+2Fh]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+5Fh]
 
   if ( a3 )
   {
-    v22 = 0LL;
-    v20 = 0LL;
-    v16 = 0LL;
     v21 = 0LL;
     v19 = 0LL;
-    GamingOverlayExperienceManager::GetNonServiceProcessListAndIds(a1, (__int64)&v21, a2);
-    GamingOverlayExperienceManager::GetSortedUniqueProcessList(v5, (__int64 *)&v21, &v19, v6);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
-    v8 = Windows::Foundation::Collections::Internal::detail::CreateExternalVector<HSTRING__ *,Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>(
-           v7,
-           &v16);
-    v4 = v8;
-    if ( v8 >= 0 )
+    v15 = 0LL;
+    v20 = 0LL;
+    v18 = 0LL;
+    GamingOverlayExperienceManager::GetNonServiceProcessListAndIds(a1, (__int64)&v20, a2);
+    GamingOverlayExperienceManager::GetSortedUniqueProcessList(v5, (__int64 *)&v20, &v18);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v15);
+    v7 = Windows::Foundation::Collections::Internal::detail::CreateExternalVector<HSTRING__ *,Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>(
+           v6,
+           &v15);
+    v4 = v7;
+    if ( v7 >= 0 )
     {
-      for ( i = v19; i != *((_QWORD *)&v19 + 1); i += 32LL )
+      for ( i = v18; i != *((_QWORD *)&v18 + 1); i += 32LL )
       {
-        v11 = (const WCHAR *)i;
-        v12 = v16;
-        v13 = *(__int64 (__fastcall **)(__int64, PVOID))(*(_QWORD *)v16 + 104LL);
+        v10 = (const WCHAR *)i;
+        v11 = v15;
+        v12 = *(__int64 (__fastcall **)(__int64, PVOID))(*(_QWORD *)v15 + 104LL);
         if ( *(_QWORD *)(i + 24) > 7uLL )
         {
-          v11 = *(const WCHAR **)i;
+          v10 = *(const WCHAR **)i;
         }
-        v17 = v11;
-        v14 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v18, &v17);
-        v8 = v13(v12, v14[1].Reserved.Reserved1);
-        v4 = v8;
-        if ( v8 < 0 )
+        v16 = v10;
+        v13 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v17, &v16);
+        v7 = v12(v11, v13[1].Reserved.Reserved1);
+        v4 = v7;
+        if ( v7 < 0 )
         {
-          v9 = 1472LL;
+          v8 = 1472LL;
           goto LABEL_14;
         }
       }
-      v8 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v16 + 64LL))(v16, a3);
-      v4 = v8;
-      if ( v8 < 0 )
+      v7 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v15 + 64LL))(v15, a3);
+      v4 = v7;
+      if ( v7 < 0 )
       {
-        v9 = 1475LL;
+        v8 = 1475LL;
         goto LABEL_14;
       }
       v4 = 0;
     }
     else
     {
-      v9 = 1468LL;
+      v8 = 1468LL;
 LABEL_14:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v9,
+        v8,
         (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\GamingOverlayExperienceManager.cpp",
-        (const char *)(unsigned int)v8);
+        (const char *)(unsigned int)v7);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
-    std::vector<std::wstring>::_Tidy((__int64)&v19);
-    std::vector<std::pair<unsigned long,std::wstring>>::_Tidy((__int64)&v21);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v15);
+    std::vector<std::wstring>::_Tidy((__int64)&v18);
+    std::vector<std::pair<unsigned long,std::wstring>>::_Tidy((__int64)&v20);
   }
   else
   {

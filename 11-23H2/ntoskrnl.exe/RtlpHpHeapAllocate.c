@@ -125,7 +125,7 @@ LABEL_12:
   if ( v26 )
   {
     v25 = *a3;
-    RtlpHpFreeVA((unsigned __int64 *)&v26, &v21, v5 | 0x8000u, &v25);
+    RtlpHpFreeVA((unsigned __int64 *)&v26, &v21, v5 | 0x8000, &v25);
   }
   return v18;
 }

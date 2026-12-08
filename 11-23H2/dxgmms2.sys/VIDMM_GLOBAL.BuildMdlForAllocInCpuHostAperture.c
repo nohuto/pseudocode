@@ -57,15 +57,7 @@ __int64 __fastcall VIDMM_GLOBAL::BuildMdlForAllocInCpuHostAperture(
   if ( !v8 )
   {
     WdLogSingleEntry1(1LL, 24496LL);
-    DxgkLogInternalTriageEvent(
-      v9,
-      0x40000LL,
-      v10,
-      (__int64)L"Failed to create MDL to rotate CpuHostaperture range.\n",
-      24496LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v9, 0x40000LL, v10);
     v11 = -1073741801;
 LABEL_6:
     *a4 = 0LL;

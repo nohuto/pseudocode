@@ -37,91 +37,89 @@ __int64 __fastcall UndockedSearchAppExperienceManager::HideWithArgs(
         volatile signed __int32 **pv,
         volatile signed __int32 *a2)
 {
-  __int64 v5; // rax
-  __int64 v6; // rdi
-  __int64 v7; // rcx
-  __int64 v8; // rax
-  RTL_SRWLOCK *v9; // rcx
-  int v10; // eax
-  unsigned int v11; // edi
-  int v12[2]; // [rsp+20h] [rbp-D8h] BYREF
-  volatile signed __int32 *v13; // [rsp+28h] [rbp-D0h] BYREF
-  char v14; // [rsp+30h] [rbp-C8h]
-  _BYTE v15[64]; // [rsp+40h] [rbp-B8h] BYREF
-  _BYTE v16[64]; // [rsp+80h] [rbp-78h] BYREF
-  _BYTE v17[32]; // [rsp+C0h] [rbp-38h] BYREF
+  __int64 v5; // rdi
+  __int64 v6; // rcx
+  __int64 v7; // rax
+  RTL_SRWLOCK *v8; // rcx
+  int v9; // eax
+  unsigned int v10; // edi
+  int v11[2]; // [rsp+20h] [rbp-D8h] BYREF
+  volatile signed __int32 *v12; // [rsp+28h] [rbp-D0h] BYREF
+  char v13; // [rsp+30h] [rbp-C8h]
+  _BYTE v14[64]; // [rsp+40h] [rbp-B8h] BYREF
+  _BYTE v15[64]; // [rsp+80h] [rbp-78h] BYREF
+  _BYTE v16[32]; // [rsp+C0h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+0h]
 
-  v13 = a2;
+  v12 = a2;
   SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_HideWithArgs((__int64)pv);
   if ( !a2 )
   {
     return 2147549183LL;
   }
-  *(_QWORD *)v12 = 0LL;
-  winrt::hstring::operator=((volatile signed __int32 **)v12, (__int64 *)&v13);
-  std::wstring::wstring((__int64)v17, (__int64 *)v12);
-  v5 = std::wstring::find((__int64)v17, (__int64)L"Source=SearchApp", 0LL);
-  if ( v5 == -1 )
+  *(_QWORD *)v11 = 0LL;
+  winrt::hstring::operator=((volatile signed __int32 **)v11, (__int64 *)&v12);
+  std::wstring::wstring((__int64)v16, (__int64 *)v11);
+  if ( std::wstring::find((__int64)v16, (__int64)L"Source=SearchApp") == -1 )
   {
-    std::wstring::_Tidy_deallocate((__int64)v17);
-    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v12);
+    std::wstring::_Tidy_deallocate((__int64)v16);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v11);
     return 2147549183LL;
   }
   else
   {
-    v6 = std::wstring::find((__int64)v17, (__int64)L"InitiatedBySearchApp=true", v5);
+    v5 = std::wstring::find((__int64)v16, (__int64)L"InitiatedBySearchApp=true");
     if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)pv + 105) )
     {
       *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>::operator->(
                     pv + 105,
-                    (__int64 *)&v13)
+                    (__int64 *)&v12)
                + 284) = 1;
-      tip2::test_data_control<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>::~test_data_control<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>(&v13);
+      tip2::test_data_control<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>::~test_data_control<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>(&v12);
       UndockedSearchAppExperienceManager::CompleteFullActivationTest((UndockedSearchAppExperienceManager *)pv);
     }
-    if ( v6 != -1 )
+    if ( v5 != -1 )
     {
-      SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_HideInitiatedBySearchApp(v7);
+      SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_HideInitiatedBySearchApp(v6);
       UndockedSearchAppExperienceManager::StartHideTest((UndockedSearchAppExperienceManager *)pv, 0);
     }
-    tip2::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>((__int64)v15);
+    tip2::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>((__int64)v14);
     if ( tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppActivationTest,KeyboardHostingTipTests::_tip_InputAppActivationTest>>::operator bool((__int64 *)pv + 113) )
     {
-      v8 = tip2::tip_test<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::watch_errors(
+      v7 = tip2::tip_test<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::watch_errors(
              pv + 113,
-             (__int64)v16);
+             (__int64)v15);
       tip2::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::operator=(
-        (__int64)v15,
-        v8);
-      tip2::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::~test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>((__int64)v16);
+        (__int64)v14,
+        v7);
+      tip2::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::~test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>((__int64)v15);
     }
     UndockedSearchAppExperienceManager::CancelSearchAppHideRequestedTimer((UndockedSearchAppExperienceManager *)pv);
     UndockedSearchAppExperienceManager::CancelVisibilityChangedTimeoutTimer((UndockedSearchAppExperienceManager *)pv);
-    v13 = (volatile signed __int32 *)pv;
-    v14 = 1;
+    v12 = (volatile signed __int32 *)pv;
+    v13 = 1;
     *((_DWORD *)pv + 188) = 9;
     UndockedSearchAppExperienceManager::UnregisterViewCoordinatorEvents((UndockedSearchAppExperienceManager *)pv);
-    v9 = (RTL_SRWLOCK *)(pv + 63);
+    v8 = (RTL_SRWLOCK *)(pv + 63);
     if ( *((_DWORD *)pv + 38) != 1 )
     {
-      v9 = (RTL_SRWLOCK *)(pv + 66);
+      v8 = (RTL_SRWLOCK *)(pv + 66);
     }
     Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<2>>::InvokeAll<UndockedSearchAppExperienceManager *,std::nullptr_t>(
-      v9,
+      v8,
       (__int64)pv);
-    v10 = UndockedSearchAppExperienceManager::HideView((char *)pv);
-    v11 = v10;
-    if ( v10 >= 0 )
+    v9 = UndockedSearchAppExperienceManager::HideView((char *)pv);
+    v10 = v9;
+    if ( v9 >= 0 )
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_44533041>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_44533041>::GetImpl'::`2'::impl) )
       {
         UndockedSearchAppExperienceManager::UntrackMouseMovement((_TP_TIMER **)pv);
       }
       UndockedSearchAppExperienceManager::UnboostPriority((UndockedSearchAppExperienceManager *)pv);
-      tip2::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::~test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>((__int64)v15);
-      std::wstring::_Tidy_deallocate((__int64)v17);
-      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v12);
+      tip2::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::~test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>((__int64)v14);
+      std::wstring::_Tidy_deallocate((__int64)v16);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v11);
       return 0LL;
     }
     else
@@ -130,12 +128,12 @@ __int64 __fastcall UndockedSearchAppExperienceManager::HideWithArgs(
         retaddr,
         1717LL,
         (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
-        (const char *)(unsigned int)v10);
+        (const char *)(unsigned int)v9);
       UndockedSearchAppExperienceManager::UnboostPriority((UndockedSearchAppExperienceManager *)pv);
-      tip2::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::~test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>((__int64)v15);
-      std::wstring::_Tidy_deallocate((__int64)v17);
-      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v12);
-      return v11;
+      tip2::test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>::~test_watcher<tip2::details::merged_data<_tip_SearchHideTest,_tip_SearchHideTest>>((__int64)v14);
+      std::wstring::_Tidy_deallocate((__int64)v16);
+      winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)v11);
+      return v10;
     }
   }
 }

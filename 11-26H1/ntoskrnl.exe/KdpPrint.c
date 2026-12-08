@@ -28,14 +28,13 @@ __int64 __fastcall KdpPrint(
   unsigned int v11; // ebx
   unsigned __int16 v12; // si
   void *v13; // rsp
-  __int64 v14; // r9
-  bool v15; // di
-  __int64 v16; // rcx
-  _BYTE v18[480]; // [rsp+0h] [rbp-200h] BYREF
-  __int128 v19; // [rsp+200h] [rbp+0h] BYREF
+  bool v14; // di
+  __int64 v15; // rcx
+  _BYTE v17[480]; // [rsp+0h] [rbp-200h] BYREF
+  __int128 v18; // [rsp+200h] [rbp+0h] BYREF
 
   v8 = a3;
-  v19 = 0LL;
+  v18 = 0LL;
   v9 = 101LL;
   if ( a1 < 0x9C )
   {
@@ -62,19 +61,19 @@ __int64 __fastcall KdpPrint(
     {
       ProbeForRead(a3, v12, 1u);
       v13 = alloca(512LL);
-      KdCopyToUser(v18, v8, v12, v14);
-      v8 = v18;
+      KdCopyToUser(v17, v8, v12);
+      v8 = v17;
     }
-    *((_QWORD *)&v19 + 1) = v8;
-    LOWORD(v19) = v12;
-    KdLogDbgPrint((unsigned __int16 *)&v19);
+    *((_QWORD *)&v18 + 1) = v8;
+    LOWORD(v18) = v12;
+    KdLogDbgPrint((unsigned __int16 *)&v18);
     if ( (_BYTE)KdDebuggerNotPresent && !KdEventLoggingPresent )
     {
       v11 = -1073741667;
       goto LABEL_24;
     }
-    v15 = KdEnterDebugger(a6, a7);
-    if ( KdpPrintString((unsigned __int16 *)&v19) )
+    v14 = KdEnterDebugger(a6, a7);
+    if ( KdpPrintString((unsigned __int16 *)&v18) )
     {
       v11 = -2147483645;
       if ( KdDisableNoUmExBreakFix || !a5 || !KdIgnoreUmExceptions )
@@ -85,8 +84,8 @@ __int64 __fastcall KdpPrint(
     }
     v11 = 0;
 LABEL_23:
-    LOBYTE(v16) = v15;
-    KdExitDebugger(v16);
+    LOBYTE(v15) = v14;
+    KdExitDebugger(v15);
     goto LABEL_24;
   }
   v11 = 0;

@@ -59,50 +59,48 @@ LONG __fastcall MiAttemptPageFileReductionApc(_KEVENT *a1)
   int v37; // eax
   bool v38; // zf
   RTL_BITMAP *v39; // rcx
-  __int64 SchedulerAssist; // r9
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *SchedulerAssist; // r9
   int v43; // eax
   unsigned __int64 v44; // r12
-  __int64 v45; // r8
-  __int64 v46; // r9
-  unsigned __int8 v47; // al
-  struct _KPRCB *v48; // r10
-  _DWORD *v49; // r9
-  int v50; // eax
-  KIRQL v51; // al
-  __int64 v52; // rdx
-  unsigned __int64 v53; // r15
-  RTL_BITMAP *v54; // rbx
-  unsigned __int8 v55; // al
-  struct _KPRCB *v56; // r9
-  _DWORD *v57; // r8
-  int v58; // eax
-  unsigned __int64 v60; // [rsp+30h] [rbp-49h]
-  unsigned int v61; // [rsp+38h] [rbp-41h]
-  _QWORD *v62; // [rsp+40h] [rbp-39h]
+  unsigned __int8 v45; // al
+  struct _KPRCB *v46; // r10
+  _DWORD *v47; // r9
+  int v48; // eax
+  KIRQL v49; // al
+  __int64 v50; // rdx
+  unsigned __int64 v51; // r15
+  RTL_BITMAP *v52; // rbx
+  unsigned __int8 v53; // al
+  struct _KPRCB *v54; // r9
+  _DWORD *v55; // r8
+  int v56; // eax
+  unsigned __int64 v58; // [rsp+30h] [rbp-49h]
+  unsigned int v59; // [rsp+38h] [rbp-41h]
+  _QWORD *v60; // [rsp+40h] [rbp-39h]
   ULONG StartingRunIndex; // [rsp+48h] [rbp-31h] BYREF
-  ULONG v64; // [rsp+4Ch] [rbp-2Dh] BYREF
-  _DWORD *v65; // [rsp+50h] [rbp-29h]
-  __int64 v66; // [rsp+58h] [rbp-21h]
+  ULONG v62; // [rsp+4Ch] [rbp-2Dh] BYREF
+  _DWORD *v63; // [rsp+50h] [rbp-29h]
+  __int64 v64; // [rsp+58h] [rbp-21h]
   PEX_SPIN_LOCK SpinLock; // [rsp+60h] [rbp-19h]
-  __int64 v68; // [rsp+68h] [rbp-11h]
+  __int64 v66; // [rsp+68h] [rbp-11h]
   RTL_BITMAP BitMapHeader; // [rsp+70h] [rbp-9h] BYREF
-  RTL_BITMAP v70; // [rsp+80h] [rbp+7h] BYREF
-  PRTL_BITMAP v71; // [rsp+90h] [rbp+17h]
-  PRTL_BITMAP v72; // [rsp+98h] [rbp+1Fh]
+  RTL_BITMAP v68; // [rsp+80h] [rbp+7h] BYREF
+  PRTL_BITMAP v69; // [rsp+90h] [rbp+17h]
+  PRTL_BITMAP v70; // [rsp+98h] [rbp+1Fh]
   _KEVENT *Event; // [rsp+E0h] [rbp+67h]
-  int v74; // [rsp+F8h] [rbp+7Fh]
+  int v72; // [rsp+F8h] [rbp+7Fh]
 
   Event = a1;
   StartingRunIndex = 0;
-  v64 = 0;
+  v62 = 0;
   Flink = (unsigned int)a1[1].Header.WaitListHead.Flink;
   v2 = *(_QWORD **)&a1[1].Header.Lock;
   *(_QWORD *)&BitMapHeader.SizeOfBitMap = 0LL;
   LODWORD(BitMapHeader.Buffer) = 0;
-  *(_QWORD *)&v70.SizeOfBitMap = 0LL;
-  LODWORD(v70.Buffer) = 0;
+  *(_QWORD *)&v68.SizeOfBitMap = 0LL;
+  LODWORD(v68.Buffer) = 0;
   if ( Flink >= 0x10 )
   {
     LOBYTE(v7) = MiOkToShrinkPageFiles(v2[2197], v2[2227]);
@@ -112,7 +110,7 @@ LONG __fastcall MiAttemptPageFileReductionApc(_KEVENT *a1)
     }
     v5 = *((_DWORD *)v2 + 4262);
     v6 = 1;
-    v66 = 0x8000LL;
+    v64 = 0x8000LL;
     Flink_high = 0x4000LL;
     v10 = (((v9 * (unsigned __int128)0xCCCCCCCCCCCCCCCDuLL) >> 64) & 0xFFFFFFFFFFFFFFF8uLL) - v8;
     a1 = Event;
@@ -121,20 +119,20 @@ LONG __fastcall MiAttemptPageFileReductionApc(_KEVENT *a1)
   }
   else
   {
-    v66 = 0LL;
+    v64 = 0LL;
     v3 = 0x7FFFFFFFFFFFFFFFLL;
     Flink_high = HIDWORD(a1[1].Header.WaitListHead.Flink);
     v5 = Flink + 1;
     v6 = 0;
   }
-  v61 = v5;
-  v74 = v6;
-  v60 = Flink_high;
+  v59 = v5;
+  v72 = v6;
+  v58 = Flink_high;
   if ( Flink < v5 )
   {
     v11 = 8LL * Flink + 17056;
-    v68 = v11;
-    v65 = (_DWORD *)&a1[1].Header.WaitListHead.Blink + Flink;
+    v66 = v11;
+    v63 = (_DWORD *)&a1[1].Header.WaitListHead.Blink + Flink;
     while ( 1 )
     {
       if ( Flink_high > v3 )
@@ -152,17 +150,17 @@ LONG __fastcall MiAttemptPageFileReductionApc(_KEVENT *a1)
       }
 LABEL_61:
       ++Flink;
-      ++v65;
-      v11 = v68 + 8;
-      v68 += 8LL;
-      if ( Flink >= v61 )
+      ++v63;
+      v11 = v66 + 8;
+      v66 += 8LL;
+      if ( Flink >= v59 )
       {
         return KeSetEvent(Event, 0, 0);
       }
-      v6 = v74;
+      v6 = v72;
     }
     v2 = *(_QWORD **)(v12 + 248);
-    v62 = v2;
+    v60 = v2;
     SpinLock = (PEX_SPIN_LOCK)(v12 + 232);
     v14 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v12 + 232));
     v15 = *(_QWORD *)(v12 + 112);
@@ -171,9 +169,9 @@ LABEL_61:
     v18 = *(_QWORD *)(v15 + 16);
     v19 = (RTL_BITMAP *)(v15 + 24);
     v20 = (unsigned __int64)(unsigned int)(*(_DWORD *)v12 - 1) >> 3;
-    v71 = (PRTL_BITMAP)(v15 + 8);
+    v69 = (PRTL_BITMAP)(v15 + 8);
     v21 = (v16 - 1) & 7;
-    v72 = v19;
+    v70 = v19;
     if ( ((*(char *)(v18 + v20) >> v21) & 1) == 0 )
     {
       Buffer = v19->Buffer;
@@ -188,23 +186,23 @@ LABEL_61:
         v25 = v16 - v24;
         v24 >>= 5;
         BitMapHeader.SizeOfBitMap = v25;
-        v70.SizeOfBitMap = v25;
+        v68.SizeOfBitMap = v25;
         BitMapHeader.Buffer = (unsigned int *)(v18 + 4 * v24);
         v26 = v25 - 1;
-        v70.Buffer = &Buffer[v24];
+        v68.Buffer = &Buffer[v24];
         LastBackwardRunClear = RtlFindLastBackwardRunClear(&BitMapHeader, v25 - 1, &StartingRunIndex);
         if ( LastBackwardRunClear <= v23 )
         {
           v23 = LastBackwardRunClear;
         }
-        v28 = RtlFindLastBackwardRunClear(&v70, v26, &v64);
+        v28 = RtlFindLastBackwardRunClear(&v68, v26, &v62);
         if ( v23 <= v28 )
         {
           v28 = v23;
         }
-        if ( !v74 )
+        if ( !v72 )
         {
-          v28 &= ~(v60 - 1);
+          v28 &= ~(v58 - 1);
         }
         if ( v28 )
         {
@@ -230,20 +228,20 @@ LABEL_61:
           if ( v33 + 1 >= v33 )
           {
             v28 = v29 - v31;
-            if ( !v74 )
+            if ( !v72 )
             {
-              v28 &= ~(v60 - 1);
+              v28 &= ~(v58 - 1);
               v31 = v29 - v28;
             }
             if ( v28 )
             {
 LABEL_40:
-              v39 = v71;
+              v39 = v69;
               *(_QWORD *)(v12 + 24) -= v28;
               *(_QWORD *)(v12 + 48) -= v28;
               *(_QWORD *)v12 = v31;
               RtlSetBits(v39, v31, v28);
-              RtlSetBits(v72, v31, v28);
+              RtlSetBits(v70, v31, v28);
               MiInvalidatePageFileBitmapsCache(v12, v31, v28, 0LL);
               ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v12 + 232));
               if ( (_DWORD)KiIrqlFlags )
@@ -255,10 +253,10 @@ LABEL_40:
                   && CurrentIrql >= 2u )
                 {
                   CurrentPrcb = KeGetCurrentPrcb();
-                  SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
+                  SchedulerAssist = CurrentPrcb->SchedulerAssist;
                   v43 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v17 + 1));
-                  v38 = (v43 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-                  *(_DWORD *)(SchedulerAssist + 20) &= v43;
+                  v38 = (v43 & SchedulerAssist[5]) == 0;
+                  SchedulerAssist[5] &= v43;
                   if ( v38 )
                   {
                     KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
@@ -266,22 +264,22 @@ LABEL_40:
                 }
               }
               __writecr8(v17);
-              v2 = v62;
+              v2 = v60;
               v3 -= v28;
               if ( (*(_BYTE *)(v12 + 204) & 0x10) == 0 )
               {
-                v44 = v28 + v66;
-                if ( !(unsigned int)MiChargeCommit((__int64)v62, v28 + v66, 2uLL, SchedulerAssist) )
+                v44 = v28 + v64;
+                if ( !(unsigned int)MiChargeCommit((__int64)v60, v28 + v64, 2) )
                 {
-                  v51 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v12 + 232));
-                  v52 = *(_QWORD *)(v12 + 112);
+                  v49 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v12 + 232));
+                  v50 = *(_QWORD *)(v12 + 112);
                   *(_QWORD *)(v12 + 24) += v28;
                   *(_QWORD *)(v12 + 48) += v28;
                   *(_QWORD *)v12 = v28 + v31;
-                  v53 = v51;
-                  v54 = (RTL_BITMAP *)(v52 + 24);
-                  RtlClearBits((PRTL_BITMAP)(v52 + 8), v31, v28);
-                  RtlClearBits(v54, v31, v28);
+                  v51 = v49;
+                  v52 = (RTL_BITMAP *)(v50 + 24);
+                  RtlClearBits((PRTL_BITMAP)(v50 + 8), v31, v28);
+                  RtlClearBits(v52, v31, v28);
                   if ( v31 < *(unsigned int *)(v12 + 120) )
                   {
                     *(_DWORD *)(v12 + 120) = v31;
@@ -290,30 +288,30 @@ LABEL_40:
                   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v12 + 232));
                   if ( (_DWORD)KiIrqlFlags )
                   {
-                    v55 = KeGetCurrentIrql();
+                    v53 = KeGetCurrentIrql();
                     if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
-                      && v55 <= 0xFu
-                      && (unsigned __int8)v53 <= 0xFu
-                      && v55 >= 2u )
+                      && v53 <= 0xFu
+                      && (unsigned __int8)v51 <= 0xFu
+                      && v53 >= 2u )
                     {
-                      v56 = KeGetCurrentPrcb();
-                      v57 = v56->SchedulerAssist;
-                      v58 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v53 + 1));
-                      v38 = (v58 & v57[5]) == 0;
-                      v57[5] &= v58;
+                      v54 = KeGetCurrentPrcb();
+                      v55 = v54->SchedulerAssist;
+                      v56 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v51 + 1));
+                      v38 = (v56 & v55[5]) == 0;
+                      v55[5] &= v56;
                       if ( v38 )
                       {
-                        KiRemoveSystemWorkPriorityKick((__int64)v56);
+                        KiRemoveSystemWorkPriorityKick((__int64)v54);
                       }
                     }
                   }
-                  __writecr8(v53);
+                  __writecr8(v51);
                   return KeSetEvent(Event, 0, 0);
                 }
-                MiReduceCommitLimits(v62, v28, 0LL);
-                MiReturnCommit((__int64)v62, v44, v45, v46);
+                MiReduceCommitLimits(v60, v28, 0LL);
+                MiReturnCommit((__int64)v60, v44);
               }
-              *v65 = v31;
+              *v63 = v31;
               goto LABEL_60;
             }
           }
@@ -334,30 +332,30 @@ LABEL_40:
               }
             }
           }
-          v2 = v62;
+          v2 = v60;
 LABEL_59:
           __writecr8(v17);
 LABEL_60:
-          Flink_high = v60;
+          Flink_high = v58;
           goto LABEL_61;
         }
-        v2 = v62;
+        v2 = v60;
       }
     }
     ExReleaseSpinLockExclusiveFromDpcLevel(SpinLock);
     if ( (_DWORD)KiIrqlFlags )
     {
-      v47 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v47 <= 0xFu && (unsigned __int8)v17 <= 0xFu && v47 >= 2u )
+      v45 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v45 <= 0xFu && (unsigned __int8)v17 <= 0xFu && v45 >= 2u )
       {
-        v48 = KeGetCurrentPrcb();
-        v49 = v48->SchedulerAssist;
-        v50 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v17 + 1));
-        v38 = (v50 & v49[5]) == 0;
-        v49[5] &= v50;
+        v46 = KeGetCurrentPrcb();
+        v47 = v46->SchedulerAssist;
+        v48 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v17 + 1));
+        v38 = (v48 & v47[5]) == 0;
+        v47[5] &= v48;
         if ( v38 )
         {
-          KiRemoveSystemWorkPriorityKick((__int64)v48);
+          KiRemoveSystemWorkPriorityKick((__int64)v46);
         }
       }
     }

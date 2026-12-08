@@ -35,11 +35,10 @@ NTSTATUS NtSetCachedSigningLevel2(
   UNICODE_STRING CatalogDirectoryPath; // xmm0
   void *v18; // rbx
   _KPROCESS *Process; // rcx
-  __int64 v20; // rdx
   PVOID P; // [rsp+60h] [rbp-78h]
   PCUNICODE_STRING SourceString[2]; // [rsp+68h] [rbp-70h] BYREF
   void *Src[2]; // [rsp+78h] [rbp-60h]
-  void *v24; // [rsp+98h] [rbp-40h]
+  void *v23; // [rsp+98h] [rbp-40h]
 
   v6 = SourceFileCount;
   v8 = Flags;
@@ -82,7 +81,7 @@ NTSTATUS NtSetCachedSigningLevel2(
             v18 = Src[0];
           }
         }
-        v24 = v18;
+        v23 = v18;
         if ( !Src[1] || !v18 )
         {
           v12 = STATUS_INVALID_PARAMETER;
@@ -155,9 +154,8 @@ LABEL_15:
     Process = KeGetCurrentThread()->ApcState.Process;
     if ( (BYTE2(Process[3].ActiveGroupsMask.Masks[1]) & 7) == 1 )
     {
-      LOBYTE(v20) = Process[3].ActiveGroupsMask.Masks[1] & 0xF;
       LOBYTE(Process) = BYTE1(Process[3].ActiveGroupsMask.Masks[1]) & 0xF;
-      SeCompareSigningLevels((__int64)Process, v20);
+      SeCompareSigningLevels((__int64)Process);
       goto LABEL_9;
     }
 LABEL_68:

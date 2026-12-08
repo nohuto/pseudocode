@@ -380,7 +380,7 @@ LABEL_84:
   while ( v10 != v33 );
   if ( CurrentPrcb->DeferredReadyListHead.Next )
   {
-    KiProcessThreadWaitList(CurrentPrcb, 1u, 0, 0);
+    KiProcessThreadWaitList(CurrentPrcb, 1, 0, 0);
   }
   KiExitThreadWait(CurrentPrcb, a1, 1);
   return (struct _KPRCB *)v17;

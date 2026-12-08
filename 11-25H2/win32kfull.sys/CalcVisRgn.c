@@ -17,12 +17,13 @@
 __int64 __fastcall CalcVisRgn(HRGN *a1, __int64 a2, struct tagWND *a3, int a4)
 {
   __int64 v4; // rbx
-  __int64 i; // rcx
-  __int64 v10; // rdx
-  char v11; // al
-  __int64 v12; // rcx
-  __int64 v14; // rcx
-  __int64 v15; // rdx
+  __int64 v6; // rcx
+  __int64 v9; // rdi
+  char v10; // al
+  __int64 v11; // rcx
+  __int64 v13; // rdx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
   __int64 v16; // rbx
   int v17; // ecx
   __int64 v18; // rdi
@@ -30,75 +31,77 @@ __int64 __fastcall CalcVisRgn(HRGN *a1, __int64 a2, struct tagWND *a3, int a4)
   __int64 v20; // rcx
   __int64 v21; // rax
   __int64 v22; // rdx
-  __int64 v23; // rdx
   __int64 UserSessionState; // rax
-  __int128 v25; // [rsp+20h] [rbp-48h] BYREF
+  __int128 v24; // [rsp+20h] [rbp-48h] BYREF
 
   v4 = *(_QWORD *)(a2 + 24);
-  for ( i = a2; i; i = *(_QWORD *)(i + 104) )
+  v6 = a2;
+  v9 = a2;
+  while ( v6 )
   {
-    v10 = *(_QWORD *)(i + 40);
-    v11 = *(_BYTE *)(v10 + 31);
-    if ( (v11 & 0x10) == 0 || (v11 & 0x20) != 0 && i != a2 )
+    a2 = *(_QWORD *)(v6 + 40);
+    v10 = *(_BYTE *)(a2 + 31);
+    if ( (v10 & 0x10) == 0 || (v10 & 0x20) != 0 && v6 != v9 )
     {
       goto LABEL_8;
     }
-    if ( (*(_WORD *)(v10 + 42) & 0x2FFF) == 0x29D )
+    if ( (*(_WORD *)(a2 + 42) & 0x2FFF) == 0x29D )
     {
       break;
     }
+    v6 = *(_QWORD *)(v6 + 104);
   }
-  if ( v4 != *(_QWORD *)(W32GetUserSessionState() + 20328) && (a4 & 0x4000) == 0 )
+  if ( v4 != *(_QWORD *)(W32GetUserSessionState(v6, a2) + 20328) && (a4 & 0x4000) == 0 )
   {
-    v12 = a2;
+    v11 = v9;
     while ( 1 )
     {
-      v23 = *(_QWORD *)(v12 + 40);
-      if ( (*(_BYTE *)(v23 + 26) & 8) != 0 )
+      v13 = *(_QWORD *)(v11 + 40);
+      if ( (*(_BYTE *)(v13 + 26) & 8) != 0 )
       {
         break;
       }
-      v12 = *(_QWORD *)(v12 + 104);
-      if ( !v12 )
+      v11 = *(_QWORD *)(v11 + 104);
+      if ( !v11 )
       {
         goto LABEL_8;
       }
     }
-    if ( v12 != a2 && (*(_WORD *)(v23 + 42) & 0x2FFF) == 0x29D
-      || !v12
-      || (a4 & 0x8000000) != 0 && !(unsigned int)IsWindowDesktopComposed(a2) )
+    if ( v11 != v9 && (*(_WORD *)(v13 + 42) & 0x2FFF) == 0x29D
+      || !v11
+      || (a4 & 0x8000000) != 0 && !(unsigned int)IsWindowDesktopComposed(v9) )
     {
       goto LABEL_8;
     }
   }
   if ( (a4 & 0x4000) != 0 )
   {
-    v14 = a2;
+    v11 = v9;
     while ( 1 )
     {
-      v15 = *(_QWORD *)(v14 + 40);
-      if ( (*(_BYTE *)(v15 + 27) & 0x20) != 0 )
+      v13 = *(_QWORD *)(v11 + 40);
+      if ( (*(_BYTE *)(v13 + 27) & 0x20) != 0 )
       {
         break;
       }
-      v14 = *(_QWORD *)(v14 + 104);
-      if ( !v14 )
+      v11 = *(_QWORD *)(v11 + 104);
+      if ( !v11 )
       {
         goto LABEL_20;
       }
     }
-    if ( (v14 == a2 || (*(_WORD *)(v15 + 42) & 0x2FFF) != 0x29D) && v14 && !GetRedirectionBitmap(v14) )
+    if ( (v11 == v9 || (*(_WORD *)(v13 + 42) & 0x2FFF) != 0x29D) && v11 && !GetRedirectionBitmap(v11) )
     {
       goto LABEL_8;
     }
   }
 LABEL_20:
-  if ( *(_QWORD *)(W32GetUserSessionState() + 44488) )
+  if ( *(_QWORD *)(W32GetUserSessionState(v11, v13) + 44488) )
   {
     if ( (a4 & 0x400) == 0 )
     {
-      UserSessionState = W32GetUserSessionState();
-      if ( (unsigned int)IsDescendant(*(_QWORD *)(UserSessionState + 44488), a2) )
+      UserSessionState = W32GetUserSessionState(v15, v14);
+      if ( (unsigned int)IsDescendant(*(_QWORD *)(UserSessionState + 44488), v9) )
       {
         goto LABEL_8;
       }
@@ -109,7 +112,7 @@ LABEL_20:
     if ( (a4 & 0x4000) != 0 )
     {
 LABEL_23:
-      v16 = a2;
+      v16 = v9;
       while ( 1 )
       {
         v17 = *(_DWORD *)(*(_QWORD *)(v16 + 40) + 24LL);
@@ -123,7 +126,7 @@ LABEL_23:
           return CalcVisRgnWorker(a3, a1, a4);
         }
       }
-      if ( v16 == a2 )
+      if ( v16 == v9 )
       {
         goto LABEL_31;
       }
@@ -159,8 +162,8 @@ LABEL_31:
       return CalcVisRgnWorker(a3, a1, a4);
     }
 LABEL_8:
-    v25 = 0LL;
-    SetOrCreateRectRgnIndirectPublic((__int64)a1, (__int64)&v25);
+    v24 = 0LL;
+    SetOrCreateRectRgnIndirectPublic((__int64)a1, (__int64)&v24);
     return 0LL;
   }
   if ( (a4 & 0x4000) != 0 )

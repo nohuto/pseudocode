@@ -11,5 +11,5 @@
 __int64 __fastcall xxxFlushPalette(__int64 *a1)
 {
   GreRealizeDefaultPalette(*(_QWORD *)(gpDispInfo + 56LL));
-  return xxxBroadcastPaletteChanged(a1, 1LL);
+  return xxxBroadcastPaletteChanged(a1);
 }

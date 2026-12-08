@@ -121,15 +121,7 @@ __int64 __fastcall VIDMM_APERTURE_SEGMENT::LockAllocationRange(
   {
     _InterlockedIncrement(&dword_1C0076794);
     WdLogSingleEntry1(6LL, 1620LL);
-    DxgkLogInternalTriageEvent(
-      v21,
-      262145LL,
-      v22,
-      (__int64)L"Injecting failure preventing allocation to be locked down.\n",
-      1620LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v21, 262145LL, v22);
     if ( v12 )
     {
       KeUnstackDetachProcess(&ApcState);
@@ -162,16 +154,7 @@ LABEL_16:
     }
     _InterlockedIncrement(&dword_1C0076794);
     WdLogSingleEntry3(6LL, (__int64)a2, a3, a4);
-    DxgkLogInternalTriageEvent(
-      v24,
-      262145LL,
-      v25,
-      (__int64)L"Failed to probe and lock allocation range,                                     GlobalAllocation=0x%p, Off"
-                "set=%d, Size=%d\n",
-      (__int64)a2,
-      a3,
-      a4,
-      0LL);
+    DxgkLogInternalTriageEvent(v24, 262145LL, v25);
     if ( v12 )
     {
       KeUnstackDetachProcess(&ApcState);

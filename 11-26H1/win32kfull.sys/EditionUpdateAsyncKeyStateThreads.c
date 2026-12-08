@@ -6,31 +6,35 @@
  *     <none>
  */
 
-__int64 __fastcall EditionUpdateAsyncKeyStateThreads(__int64 a1, unsigned __int8 a2, __int64 a3)
+__int64 __fastcall EditionUpdateAsyncKeyStateThreads(__int64 a1, __int64 a2)
 {
+  unsigned __int8 v2; // bl
+  __int64 UserSessionState; // rax
   __int64 v5; // rdx
-  int v6; // ecx
+  __int64 v6; // rcx
   _QWORD **v7; // r8
   _QWORD *v8; // rax
   unsigned __int64 v9; // r9
   char v10; // bl
   __int64 result; // rax
 
-  if ( a2 < 0x20u )
+  v2 = a2;
+  if ( (unsigned __int8)a2 < 0x20u )
   {
-    a3 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 21040);
-    ++*(_DWORD *)(a3 + 6988);
+    UserSessionState = W32GetUserSessionState(a1, a2);
+    ++*(_DWORD *)(*(_QWORD *)(UserSessionState + 21040) + 6988LL);
   }
-  v7 = (_QWORD **)(*(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 20312) + 176LL);
+  v7 = (_QWORD **)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20312) + 176LL);
   v8 = *v7;
   if ( *v7 != v7 )
   {
-    v9 = (unsigned __int64)a2 >> 3;
-    v10 = a2 & 7;
+    v9 = (unsigned __int64)v2 >> 3;
+    v10 = v2 & 7;
     do
     {
       v5 = *(v8 - 38);
-      v6 = *(unsigned __int8 *)(v9 + v5 + 368) | (1 << v10);
+      v6 = *(unsigned __int8 *)(v9 + v5 + 368);
+      LODWORD(v6) = v6 | (1 << v10);
       *(_BYTE *)(v9 + v5 + 368) = v6;
       if ( v5 != a1 )
       {
@@ -40,7 +44,7 @@ __int64 __fastcall EditionUpdateAsyncKeyStateThreads(__int64 a1, unsigned __int8
     }
     while ( v8 != v7 );
   }
-  result = W32GetUserSessionState(v6, (_BYTE)v5, v7);
+  result = W32GetUserSessionState(v6, v5);
   ++*(_DWORD *)(*(_QWORD *)(result + 21040) + 6984LL);
   return result;
 }

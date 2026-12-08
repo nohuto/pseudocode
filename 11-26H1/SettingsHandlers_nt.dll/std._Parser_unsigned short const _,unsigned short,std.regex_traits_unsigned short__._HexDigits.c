@@ -18,7 +18,7 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
              a1,
              16,
              a2,
-             2LL);
+             2u);
   if ( (_DWORD)result )
   {
     std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v3, 2u);

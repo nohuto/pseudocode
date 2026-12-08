@@ -19,34 +19,26 @@ __int64 __fastcall ValidateParents(struct tagWND *a1, int a2)
   __int64 v8; // rcx
   __int64 v10; // rdx
   __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
   __int64 UserSessionState; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // r14
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  int v24; // eax
-  HRGN v25; // r14
-  int v26; // ebx
-  __int64 v27; // rbx
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // r8
-  __int64 v31; // r9
-  __int64 v32; // rax
-  HRGN v33; // [rsp+30h] [rbp-48h] BYREF
-  __int128 v34; // [rsp+38h] [rbp-40h] BYREF
-  struct tagRECT v35; // [rsp+48h] [rbp-30h] BYREF
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // r14
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  int v18; // eax
+  HRGN v19; // r14
+  int v20; // ebx
+  __int64 v21; // rbx
+  __int64 v22; // rdx
+  __int64 v23; // rcx
+  __int64 v24; // rax
+  HRGN v25; // [rsp+30h] [rbp-48h] BYREF
+  __int128 v26; // [rsp+38h] [rbp-40h] BYREF
+  struct tagRECT v27; // [rsp+48h] [rbp-30h] BYREF
 
-  v35 = 0LL;
+  v27 = 0LL;
   v3 = a1;
-  v34 = 0LL;
+  v26 = 0LL;
   v4 = *((_QWORD *)a1 + 5);
   v5 = 0;
   while ( (*(_BYTE *)(v4 + 31) & 0x40) != 0 )
@@ -83,37 +75,37 @@ __int64 __fastcall ValidateParents(struct tagWND *a1, int a2)
     if ( !v5 )
     {
       v5 = 1;
-      v34 = *(_OWORD *)(*((_QWORD *)a1 + 5) + 88LL);
-      if ( !(unsigned int)IntersectWithParents((__int64)a1, (int *)&v34) )
+      v26 = *(_OWORD *)(*((_QWORD *)a1 + 5) + 88LL);
+      if ( !(unsigned int)IntersectWithParents((__int64)a1, (int *)&v26) )
       {
         return 1LL;
       }
-      UserSessionState = W32GetUserSessionState(v11, v10, v12, v13);
-      SetRectRgnIndirect(*(_QWORD *)(UserSessionState + 64488), (__int64)&v34);
-      v19 = *(_QWORD *)(*((_QWORD *)a1 + 5) + 168LL);
-      if ( v19 )
+      UserSessionState = W32GetUserSessionState(v11, v10);
+      SetRectRgnIndirect(*(_QWORD *)(UserSessionState + 64488), (__int64)&v26);
+      v15 = *(_QWORD *)(*((_QWORD *)a1 + 5) + 168LL);
+      if ( v15 )
       {
-        v27 = *(_QWORD *)(W32GetUserSessionState(v16, v15, v17, v18) + 64488);
-        v32 = W32GetUserSessionState(v29, v28, v30, v31);
-        if ( !(unsigned int)GreCombineRgn(*(_QWORD *)(v32 + 64488), v27, v19, 1LL) )
+        v21 = *(_QWORD *)(W32GetUserSessionState(v14, v13) + 64488);
+        v24 = W32GetUserSessionState(v23, v22);
+        if ( !(unsigned int)GreCombineRgn(*(_QWORD *)(v24 + 64488), v21, v15, 1LL) )
         {
           return 1LL;
         }
       }
     }
-    v35 = *(struct tagRECT *)(*((_QWORD *)v7 + 5) + 88LL);
-    if ( !(unsigned int)IntersectWithParents((__int64)v7, &v35.left) )
+    v27 = *(struct tagRECT *)(*((_QWORD *)v7 + 5) + 88LL);
+    if ( !(unsigned int)IntersectWithParents((__int64)v7, &v27.left) )
     {
       return 1LL;
     }
-    v33 = *(HRGN *)(W32GetUserSessionState(v21, v20, v22, v23) + 64488);
-    v24 = LogicalToPhysicalInPlaceRgnWorker(a1, (__int64 *)&v33, 0);
-    v25 = v33;
-    v26 = v24;
-    InternalInvalidate2(v7, (__int64)v33, (unsigned __int64)v33, (__int64)&v35, 0x8048u);
-    if ( v26 )
+    v25 = *(HRGN *)(W32GetUserSessionState(v17, v16) + 64488);
+    v18 = LogicalToPhysicalInPlaceRgnWorker(a1, (__int64 *)&v25, 0);
+    v19 = v25;
+    v20 = v18;
+    InternalInvalidate2(v7, (__int64)v25, v25, &v27, 0x8048u);
+    if ( v20 )
     {
-      GreDeleteObject((__int64)v25);
+      GreDeleteObject((__int64)v19);
     }
   }
   return 0LL;

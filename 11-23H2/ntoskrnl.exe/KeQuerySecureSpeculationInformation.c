@@ -8,14 +8,14 @@
  *     VslGetSecureSpeculationControlInformation
  */
 
-__int64 __fastcall KeQuerySecureSpeculationInformation(unsigned int *a1, __int64 Size, _DWORD *a3)
+__int64 __fastcall KeQuerySecureSpeculationInformation(unsigned int *a1, size_t Size, _DWORD *a3)
 {
   size_t v4; // r14
   int SecureSpeculationControlInformation; // esi
   unsigned int v8; // eax
 
   v4 = (unsigned int)Size;
-  SecureSpeculationControlInformation = VslGetSecureSpeculationControlInformation((__int64)a1, Size);
+  SecureSpeculationControlInformation = VslGetSecureSpeculationControlInformation();
   *a3 = 8;
   if ( (unsigned int)v4 < 4 )
   {

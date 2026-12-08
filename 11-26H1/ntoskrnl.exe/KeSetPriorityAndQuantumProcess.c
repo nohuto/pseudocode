@@ -34,48 +34,47 @@ __int64 __fastcall KeSetPriorityAndQuantumProcess(__int64 a1, unsigned int a2, c
   _QWORD *v13; // rdi
   int v14; // r13d
   char v15; // r12
-  __int64 v16; // rdx
-  int v17; // eax
-  int v18; // r12d
-  int v19; // esi
-  char v20; // al
-  char v21; // r14
+  int v16; // eax
+  int v17; // r12d
+  int v18; // esi
+  char v19; // al
+  char v20; // r14
   unsigned __int64 updated; // rax
-  struct _KPRCB *v23; // rcx
-  unsigned __int64 v24; // r14
+  struct _KPRCB *v22; // rcx
+  unsigned __int64 v23; // r14
   signed __int32 *SchedulerAssist; // r8
-  unsigned __int64 v26; // rcx
-  unsigned int v27; // ecx
-  volatile signed __int32 *v28; // rcx
-  signed __int32 v29; // eax
-  signed __int32 v30; // ett
-  int v31; // r14d
-  unsigned int v32; // r8d
-  int v33; // esi
-  unsigned int v34; // edx
-  char v35; // al
-  unsigned __int64 v36; // rax
-  struct _KPRCB *v37; // rcx
-  unsigned __int64 v38; // r14
-  signed __int32 *v39; // r8
-  unsigned __int64 v40; // rcx
-  volatile signed __int32 *v41; // rcx
-  signed __int32 v42; // eax
-  signed __int32 v43; // ett
-  unsigned int v44; // [rsp+30h] [rbp-50h] BYREF
-  int v45; // [rsp+34h] [rbp-4Ch] BYREF
-  int v46; // [rsp+38h] [rbp-48h]
-  int v47; // [rsp+3Ch] [rbp-44h]
-  unsigned int v48; // [rsp+40h] [rbp-40h]
-  unsigned int v49; // [rsp+44h] [rbp-3Ch]
-  struct _SINGLE_LIST_ENTRY v50; // [rsp+48h] [rbp-38h] BYREF
+  unsigned __int64 v25; // rcx
+  int v26; // ecx
+  volatile signed __int32 *v27; // rcx
+  signed __int32 v28; // eax
+  signed __int32 v29; // ett
+  int v30; // r14d
+  unsigned int v31; // r8d
+  int v32; // esi
+  unsigned int v33; // edx
+  char v34; // al
+  unsigned __int64 v35; // rax
+  struct _KPRCB *v36; // rcx
+  unsigned __int64 v37; // r14
+  signed __int32 *v38; // r8
+  unsigned __int64 v39; // rcx
+  volatile signed __int32 *v40; // rcx
+  signed __int32 v41; // eax
+  signed __int32 v42; // ett
+  unsigned int v43; // [rsp+30h] [rbp-50h] BYREF
+  int v44; // [rsp+34h] [rbp-4Ch] BYREF
+  int v45; // [rsp+38h] [rbp-48h]
+  int v46; // [rsp+3Ch] [rbp-44h]
+  unsigned int v47; // [rsp+40h] [rbp-40h]
+  unsigned int v48; // [rsp+44h] [rbp-3Ch]
+  struct _SINGLE_LIST_ENTRY v49; // [rsp+48h] [rbp-38h] BYREF
   struct _KPRCB *CurrentPrcb; // [rsp+50h] [rbp-30h]
   _KTHREAD *CurrentThread; // [rsp+58h] [rbp-28h]
-  _QWORD *v53; // [rsp+60h] [rbp-20h]
+  _QWORD *v52; // [rsp+60h] [rbp-20h]
   PEX_SPIN_LOCK SpinLock; // [rsp+68h] [rbp-18h]
-  __int64 v55; // [rsp+70h] [rbp-10h]
-  char v56; // [rsp+C0h] [rbp+40h]
-  char v57; // [rsp+C8h] [rbp+48h]
+  __int64 v54; // [rsp+70h] [rbp-10h]
+  char v55; // [rsp+C0h] [rbp+40h]
+  char v56; // [rsp+C8h] [rbp+48h]
 
   result = (unsigned int)*(char *)(a1 + 144);
   if ( (_DWORD)result != a2 || a4 != a5 )
@@ -84,15 +83,15 @@ __int64 __fastcall KeSetPriorityAndQuantumProcess(__int64 a1, unsigned int a2, c
     {
       return result;
     }
-    v50.Next = 0LL;
+    v49.Next = 0LL;
     v9 = 1;
-    v46 = DWORD1(PerfGlobalGroupMask[0]);
+    v45 = DWORD1(PerfGlobalGroupMask[0]);
     if ( a2 )
     {
       v9 = a2;
     }
     CurrentIrql = KeGetCurrentIrql();
-    v55 = CurrentIrql;
+    v54 = CurrentIrql;
     if ( (_BYTE)CurrentIrql != 2 )
     {
       __writecr8(2uLL);
@@ -118,28 +117,27 @@ __int64 __fastcall KeSetPriorityAndQuantumProcess(__int64 a1, unsigned int a2, c
     {
       _interlockedbittestandreset((volatile signed __int32 *)(a1 + 136), 0xDu);
     }
-    v56 = *(_BYTE *)(a1 + 144);
-    v49 = v56;
+    v55 = *(_BYTE *)(a1 + 144);
+    v48 = v55;
     *(_BYTE *)(a1 + 144) = v9;
     KeFlushProcessWriteBuffers(1);
     v12 = (_QWORD *)(a1 + 48);
     v13 = *(_QWORD **)(a1 + 48);
-    v53 = v12;
+    v52 = v12;
     if ( v13 == v12 )
     {
 LABEL_52:
       ExReleaseSpinLockExclusiveFromDpcLevel(SpinLock);
-      KiProcessDeferredReadyList(CurrentPrcb, &v50, v55);
-      return v49;
+      KiProcessDeferredReadyList(CurrentPrcb, &v49, v54);
+      return v48;
     }
-    v46 &= 0x2000u;
+    v45 &= 0x2000u;
     v14 = 0;
     v15 = 0;
-    v45 = 0;
-    v47 = 0;
-    v16 = v9 - v49;
-    v57 = 0;
-    v48 = v9 - v49;
+    v44 = 0;
+    v46 = 0;
+    v56 = 0;
+    v47 = v9 - v48;
     if ( v9 < 16 )
     {
       while ( 1 )
@@ -148,12 +146,12 @@ LABEL_52:
         {
           *((_BYTE *)v13 - 109) = v11;
         }
-        v44 = 0;
+        v43 = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)v13 - 174, 0LL) )
         {
           do
           {
-            KeYieldProcessorEx(&v44);
+            KeYieldProcessorEx(&v43);
           }
           while ( *(v13 - 87) );
         }
@@ -163,113 +161,111 @@ LABEL_52:
         }
         else if ( a4 )
         {
-          KiClearForegroundBoost((__int64)(v13 - 95), v16);
+          KiClearForegroundBoost((__int64)(v13 - 95));
         }
-        v17 = *((char *)v13 - 197);
-        if ( *((char *)v13 - 197) <= v56 || (char)v17 < 16 )
+        v16 = *((char *)v13 - 197);
+        if ( *((char *)v13 - 197) <= v55 || (char)v16 < 16 )
         {
           break;
         }
         *(v13 - 87) = 0LL;
 LABEL_51:
         v13 = (_QWORD *)*v13;
-        if ( v13 == v53 )
+        if ( v13 == v52 )
         {
           goto LABEL_52;
         }
       }
-      v18 = *((char *)v13 - 197);
-      v19 = v17 + v48;
-      v16 = 1LL;
-      if ( (int)(v17 + v48) >= 16 )
+      v17 = *((char *)v13 - 197);
+      v18 = v16 + v47;
+      if ( (int)(v16 + v47) >= 16 )
       {
-        v19 = 15;
-        v44 = 15;
+        v18 = 15;
+        v43 = 15;
       }
       else
       {
-        if ( v19 <= 0 )
+        if ( v18 <= 0 )
         {
-          v19 = 1;
+          v18 = 1;
         }
-        v44 = v19;
+        v43 = v18;
       }
-      v20 = *((_BYTE *)v13 - 115);
-      if ( v20 )
+      v19 = *((_BYTE *)v13 - 115);
+      if ( v19 )
       {
-        if ( v56 < 16 )
+        if ( v55 < 16 )
         {
-          v21 = 0;
+          v20 = 0;
           goto LABEL_48;
         }
-        if ( v20 <= 0 )
+        if ( v19 <= 0 )
         {
-          v19 = 1;
-          v44 = 1;
+          v18 = 1;
+          v43 = 1;
         }
         else
         {
-          v19 = 15;
-          v44 = 15;
+          v18 = 15;
+          v43 = 15;
         }
       }
       if ( v13 - 95 != (_QWORD *)CurrentThread || CurrentPrcb->NestingLevel )
       {
-        v24 = *(v13 - 86);
+        v23 = *(v13 - 86);
       }
       else
       {
         _disable();
         updated = KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, (__int64)(v13 - 95), 0LL);
-        v23 = KeGetCurrentPrcb();
-        v24 = updated;
-        SchedulerAssist = (signed __int32 *)v23->SchedulerAssist;
+        v22 = KeGetCurrentPrcb();
+        v23 = updated;
+        SchedulerAssist = (signed __int32 *)v22->SchedulerAssist;
         if ( SchedulerAssist )
         {
           _m_prefetchw(SchedulerAssist);
-          v29 = *SchedulerAssist;
+          v28 = *SchedulerAssist;
           do
           {
-            v30 = v29;
-            v29 = _InterlockedCompareExchange(SchedulerAssist, v29 & 0xFFDFFFFF, v29);
+            v29 = v28;
+            v28 = _InterlockedCompareExchange(SchedulerAssist, v28 & 0xFFDFFFFF, v28);
           }
-          while ( v30 != v29 );
-          if ( (v29 & 0x200000) != 0 )
+          while ( v29 != v28 );
+          if ( (v28 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick((__int64)v23);
+            KiRemoveSystemWorkPriorityKick((__int64)v22);
           }
         }
         _enable();
       }
-      v26 = v24 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)(v13 - 95));
+      v25 = v23 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)(v13 - 95));
       if ( (*(_DWORD *)(v13 - 80) & 0x20) != 0 )
       {
         _interlockedbittestandreset((volatile signed __int32 *)v13 - 160, 5u);
       }
-      v21 = 0;
-      *(v13 - 91) = v26;
-      if ( v19 != v18 )
+      v20 = 0;
+      *(v13 - 91) = v25;
+      if ( v18 != v17 )
       {
-        KiSetBasePriorityAndClearDecrement((__int64)(v13 - 95), &v44);
-        v21 = 1;
+        KiSetBasePriorityAndClearDecrement((__int64)(v13 - 95), &v43);
+        v20 = 1;
       }
-      v27 = KiComputeThreadPriority((struct _KTHREAD *)(v13 - 95), 0, 0);
-      v45 = v27;
-      if ( v27 != *((char *)v13 - 565) )
+      v26 = KiComputeThreadPriority((struct _KTHREAD *)(v13 - 95), 0, 0);
+      v44 = v26;
+      if ( v26 != *((char *)v13 - 565) )
       {
-        v47 = *((char *)v13 - 565);
-        v57 = KiSetPriorityThread((unsigned __int64)(v13 - 95), &v50, (unsigned __int64 *)v27);
-        v45 = *((char *)v13 - 565);
+        v46 = *((char *)v13 - 565);
+        v56 = KiSetPriorityThread((unsigned __int64)(v13 - 95), &v49, v26);
+        v44 = *((char *)v13 - 565);
       }
-      if ( v21 )
+      if ( v20 )
       {
-        v28 = (volatile signed __int32 *)*(v13 - 66);
-        if ( v28 )
+        v27 = (volatile signed __int32 *)*(v13 - 66);
+        if ( v27 )
         {
-          LOBYTE(v16) = *(_BYTE *)v28 & 0x7F;
-          if ( (_BYTE)v16 == 21 )
+          if ( (*(_BYTE *)v27 & 0x7F) == 0x15 )
           {
-            KiPriQueueThreadPriorityChanged(v28, (__int64)(v13 - 95));
+            KiPriQueueThreadPriorityChanged(v27, (__int64)(v13 - 95));
             goto LABEL_49;
           }
         }
@@ -277,155 +273,155 @@ LABEL_51:
 LABEL_48:
       *(v13 - 87) = 0LL;
 LABEL_49:
-      if ( v46 )
+      if ( v45 )
       {
-        if ( v57 )
+        if ( v56 )
         {
-          v57 = 0;
-          EtwTracePriority((__int64)(v13 - 95), 0x530u, v47, v45, 0LL);
+          v56 = 0;
+          EtwTracePriority((__int64)(v13 - 95), 0x530u, v46, v44, 0LL);
         }
-        if ( v21 && v18 != v19 )
+        if ( v20 && v17 != v18 )
         {
-          EtwTracePriority((__int64)(v13 - 95), 0x531u, v18, v19, &v44);
+          EtwTracePriority((__int64)(v13 - 95), 0x531u, v17, v18, &v43);
         }
       }
       v11 = a3;
       goto LABEL_51;
     }
-    v31 = 0;
+    v30 = 0;
     while ( 1 )
     {
       if ( v11 )
       {
         *((_BYTE *)v13 - 109) = v11;
       }
-      v45 = 0;
+      v44 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)v13 - 174, 0LL) )
       {
         do
         {
-          KeYieldProcessorEx((unsigned int *)&v45);
+          KeYieldProcessorEx((unsigned int *)&v44);
         }
         while ( *(v13 - 87) );
       }
-      v32 = 16;
-      v33 = v48 + *((char *)v13 - 197);
-      v34 = 31;
-      if ( v33 < 16 )
+      v31 = 16;
+      v32 = v47 + *((char *)v13 - 197);
+      v33 = 31;
+      if ( v32 < 16 )
       {
-        v33 = 16;
-        v44 = 16;
+        v32 = 16;
+        v43 = 16;
       }
       else
       {
-        if ( v33 > 31 )
+        if ( v32 > 31 )
         {
-          v33 = 31;
+          v32 = 31;
         }
-        v44 = v33;
+        v43 = v32;
       }
       if ( a5 )
       {
         KiSetForegroundBoost((__int64)(v13 - 95));
-        v34 = 31;
-        v32 = 16;
+        v33 = 31;
+        v31 = 16;
       }
       else if ( a4 )
       {
-        KiClearForegroundBoost((__int64)(v13 - 95), 31LL);
+        KiClearForegroundBoost((__int64)(v13 - 95));
       }
-      v35 = *((_BYTE *)v13 - 115);
-      if ( v35 )
+      v34 = *((_BYTE *)v13 - 115);
+      if ( v34 )
       {
-        if ( v56 >= (char)v32 )
+        if ( v55 >= (char)v31 )
         {
           goto LABEL_92;
         }
-        if ( v35 <= 0 )
+        if ( v34 <= 0 )
         {
-          v33 = v32;
-          v44 = v32;
+          v32 = v31;
+          v43 = v31;
         }
         else
         {
-          v33 = v34;
-          v44 = v34;
+          v32 = v33;
+          v43 = v33;
         }
       }
       v14 = *((char *)v13 - 197);
       if ( v13 - 95 != (_QWORD *)CurrentThread || CurrentPrcb->NestingLevel )
       {
-        v38 = *(v13 - 86);
+        v37 = *(v13 - 86);
       }
       else
       {
         _disable();
-        v36 = KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, (__int64)(v13 - 95), 0LL);
-        v37 = KeGetCurrentPrcb();
-        v38 = v36;
-        v39 = (signed __int32 *)v37->SchedulerAssist;
-        if ( v39 )
+        v35 = KiUpdateTotalCyclesCurrentThread((__int64)CurrentPrcb, (__int64)(v13 - 95), 0LL);
+        v36 = KeGetCurrentPrcb();
+        v37 = v35;
+        v38 = (signed __int32 *)v36->SchedulerAssist;
+        if ( v38 )
         {
-          _m_prefetchw(v39);
-          v42 = *v39;
+          _m_prefetchw(v38);
+          v41 = *v38;
           do
           {
-            v43 = v42;
-            v42 = _InterlockedCompareExchange(v39, v42 & 0xFFDFFFFF, v42);
+            v42 = v41;
+            v41 = _InterlockedCompareExchange(v38, v41 & 0xFFDFFFFF, v41);
           }
-          while ( v43 != v42 );
-          if ( (v42 & 0x200000) != 0 )
+          while ( v42 != v41 );
+          if ( (v41 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick((__int64)v37);
+            KiRemoveSystemWorkPriorityKick((__int64)v36);
           }
         }
         _enable();
       }
-      v40 = v38 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)(v13 - 95));
+      v39 = v37 + KiCyclesPerClockQuantum * (unsigned int)KiQueryQuantumReset((__int64)(v13 - 95));
       if ( (*(_DWORD *)(v13 - 80) & 0x20) != 0 )
       {
         _interlockedbittestandreset((volatile signed __int32 *)v13 - 160, 5u);
       }
-      *(v13 - 91) = v40;
-      KiSetBasePriorityAndClearDecrement((__int64)(v13 - 95), &v44);
-      v45 = KiComputeThreadPriority((struct _KTHREAD *)(v13 - 95), 0, 0);
-      v47 = *((char *)v13 - 565);
+      *(v13 - 91) = v39;
+      KiSetBasePriorityAndClearDecrement((__int64)(v13 - 95), &v43);
+      v44 = KiComputeThreadPriority((struct _KTHREAD *)(v13 - 95), 0, 0);
+      v46 = *((char *)v13 - 565);
       v15 = 1;
-      if ( KiSetPriorityThread((unsigned __int64)(v13 - 95), &v50, (unsigned __int64 *)(unsigned int)v45) )
+      if ( KiSetPriorityThread((unsigned __int64)(v13 - 95), &v49, v44) )
       {
-        v45 = *((char *)v13 - 565);
-        v57 = 1;
+        v44 = *((char *)v13 - 565);
+        v56 = 1;
       }
-      v41 = (volatile signed __int32 *)*(v13 - 66);
-      if ( v41 && (*(_BYTE *)v41 & 0x7F) == 0x15 )
+      v40 = (volatile signed __int32 *)*(v13 - 66);
+      if ( v40 && (*(_BYTE *)v40 & 0x7F) == 0x15 )
       {
-        KiPriQueueThreadPriorityChanged(v41, (__int64)(v13 - 95));
-        v31 = v45;
+        KiPriQueueThreadPriorityChanged(v40, (__int64)(v13 - 95));
+        v30 = v44;
         goto LABEL_93;
       }
-      v31 = v45;
+      v30 = v44;
 LABEL_92:
       *(v13 - 87) = 0LL;
 LABEL_93:
-      if ( v46 )
+      if ( v45 )
       {
-        if ( v57 )
+        if ( v56 )
         {
-          v57 = 0;
-          EtwTracePriority((__int64)(v13 - 95), 0x530u, v47, v31, 0LL);
+          v56 = 0;
+          EtwTracePriority((__int64)(v13 - 95), 0x530u, v46, v30, 0LL);
         }
         if ( v15 )
         {
           v15 = 0;
-          if ( v14 != v33 )
+          if ( v14 != v32 )
           {
-            EtwTracePriority((__int64)(v13 - 95), 0x531u, v14, v33, &v44);
+            EtwTracePriority((__int64)(v13 - 95), 0x531u, v14, v32, &v43);
           }
         }
       }
       v13 = (_QWORD *)*v13;
       v11 = a3;
-      if ( v13 == v53 )
+      if ( v13 == v52 )
       {
         goto LABEL_52;
       }

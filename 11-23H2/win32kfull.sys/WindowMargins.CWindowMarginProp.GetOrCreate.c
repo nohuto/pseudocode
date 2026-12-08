@@ -14,97 +14,95 @@
  *     WPP_RECORDER_AND_TRACE_SF_q
  */
 
-struct WindowMargins::CWindowMarginProp *__fastcall WindowMargins::CWindowMarginProp::GetOrCreate(
-        struct tagWND *a1,
-        __int64 a2)
+struct WindowMargins::CWindowMarginProp *__fastcall WindowMargins::CWindowMarginProp::GetOrCreate(struct tagWND *a1)
 {
-  __int128 *v2; // rbx
-  __int64 v3; // r15
-  __int64 v5; // xmm1_8
-  PERESOURCE *v6; // rax
-  char v7; // di
-  int v8; // esi
-  tagObjLock **v9; // rbx
+  __int128 *v1; // rbx
+  __int64 v2; // r15
+  __int64 v4; // xmm1_8
+  PERESOURCE *v5; // rax
+  char v6; // di
+  int v7; // esi
+  tagObjLock **v8; // rbx
   CWindowProp *Prop; // rbx
-  int v11; // r9d
-  CWindowProp *v13; // [rsp+50h] [rbp-29h] BYREF
-  __int128 v14; // [rsp+58h] [rbp-21h]
-  __int64 v15; // [rsp+68h] [rbp-11h]
-  __int64 v16; // [rsp+70h] [rbp-9h]
-  char v17; // [rsp+78h] [rbp-1h]
-  __int128 v18; // [rsp+80h] [rbp+7h] BYREF
-  char v19; // [rsp+90h] [rbp+17h]
-  char v20; // [rsp+98h] [rbp+1Fh]
+  int v10; // r9d
+  CWindowProp *v12; // [rsp+50h] [rbp-29h] BYREF
+  __int128 v13; // [rsp+58h] [rbp-21h]
+  __int64 v14; // [rsp+68h] [rbp-11h]
+  __int64 v15; // [rsp+70h] [rbp-9h]
+  char v16; // [rsp+78h] [rbp-1h]
+  __int128 v17; // [rsp+80h] [rbp+7h] BYREF
+  char v18; // [rsp+90h] [rbp+17h]
+  char v19; // [rsp+98h] [rbp+1Fh]
 
-  v2 = (__int128 *)*((_QWORD *)a1 + 18);
-  v3 = WindowMargins::CWindowMarginProp::s_atom;
-  v16 = gDomainDummyLock;
-  v17 = 0;
-  v18 = 0LL;
+  v1 = (__int128 *)*((_QWORD *)a1 + 18);
+  v2 = WindowMargins::CWindowMarginProp::s_atom;
+  v15 = gDomainDummyLock;
+  v16 = 0;
+  v17 = 0LL;
+  v18 = 0;
+  v4 = *((_QWORD *)v1 + 2);
+  v13 = *v1;
   v19 = 0;
-  v5 = *((_QWORD *)v2 + 2);
-  v14 = *v2;
-  v20 = 0;
-  v15 = v5;
-  v6 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
-  v7 = 1;
-  if ( ExIsResourceAcquiredExclusiveLite(*v6) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
+  v14 = v4;
+  v5 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  v6 = 1;
+  if ( ExIsResourceAcquiredExclusiveLite(*v5) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
   {
-    v20 = 1;
-    if ( v2 == (__int128 *)gObjDummyLock )
+    v19 = 1;
+    if ( v1 == (__int128 *)gObjDummyLock )
     {
-      v2 = 0LL;
+      v1 = 0LL;
     }
-    *(_QWORD *)&v18 = v2;
-    v8 = 0;
-    v9 = (tagObjLock **)&v18;
+    *(_QWORD *)&v17 = v1;
+    v7 = 0;
+    v8 = (tagObjLock **)&v17;
     do
     {
-      if ( *v9 )
+      if ( *v8 )
       {
-        tagObjLock::LockExclusive(*v9);
+        tagObjLock::LockExclusive(*v8);
       }
+      ++v7;
       ++v8;
-      ++v9;
     }
-    while ( !v8 );
-    v19 = 1;
+    while ( !v7 );
+    v18 = 1;
   }
-  Prop = (CWindowProp *)RealGetProp(*((_QWORD *)a1 + 18), v3, 1LL);
-  if ( v20 && v19 && (_QWORD)v18 )
+  Prop = (CWindowProp *)RealGetProp(*((_QWORD *)a1 + 18), v2, 1LL);
+  if ( v19 && v18 && (_QWORD)v17 )
   {
-    tagObjLock::UnLockExclusive((tagObjLock *)v18);
+    tagObjLock::UnLockExclusive((tagObjLock *)v17);
   }
-  v13 = Prop;
+  v12 = Prop;
   if ( !Prop )
   {
-    if ( (int)CWindowProp::CreateWindowProp<WindowMargins::CWindowMarginProp>((__int64 *)&v13) < 0 )
+    if ( (int)CWindowProp::CreateWindowProp<WindowMargins::CWindowMarginProp>((__int64 *)&v12) < 0 )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 0x100000) == 0
         || WPP_GLOBAL_Control->Level < 2u )
       {
-        v7 = 0;
+        v6 = 0;
       }
-      if ( v7 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      if ( v6 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
         WPP_RECORDER_AND_TRACE_SF_q(
           WPP_GLOBAL_Control->Logger,
-          v7,
+          v6,
           *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED,
-          v11,
+          v10,
           2u,
           0x15u,
           0xAu,
           (LPGUID)&WPP_96908661ae193f2a313f40ac3be36134_Traceguids,
           *(_QWORD *)a1);
       }
-      return v13;
+      return v12;
     }
     else
     {
-      Prop = v13;
-      if ( !(unsigned int)CWindowProp::SetProp(v13, (__int64)a1) )
+      Prop = v12;
+      if ( !(unsigned int)CWindowProp::SetProp(v12, (__int64)a1) )
       {
         (**(void (__fastcall ***)(CWindowProp *))Prop)(Prop);
         return 0LL;

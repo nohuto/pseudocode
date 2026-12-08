@@ -119,9 +119,7 @@ LABEL_12:
       Microsoft::WRL::ComPtr<DragViewEventSource>::InternalAddRef((__int64 *)&v24, v16);
       v17 = lambda_1e9c5a6bd2abe7350e189927b7debfec_::_lambda_1e9c5a6bd2abe7350e189927b7debfec_(
               v25,
-              (volatile int *)&v24,
-              (__int64)a3,
-              (__int64)&v23);
+              (volatile int *)&v24);
       wil::RunWhenComplete_IUnknown_IInspectable____lambda_1e9c5a6bd2abe7350e189927b7debfec__IInspectable___(v22, v17);
       lambda_5f2e1eef7a40eb0ed19f9db4f76df212_::__lambda_5f2e1eef7a40eb0ed19f9db4f76df212_(v25, v18);
       if ( this )

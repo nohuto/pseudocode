@@ -30,7 +30,7 @@ __int64 __fastcall ChangeWindowBitmapOwner(__int64 a1, __int64 a2)
   }
   if ( (v5 & 0x20) == 0 )
   {
-    RedirectionBitmap = GetRedirectionBitmap(a1, a2);
+    RedirectionBitmap = GetRedirectionBitmap(a1);
     if ( !RedirectionBitmap )
     {
       return v3;

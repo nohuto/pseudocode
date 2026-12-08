@@ -20,10 +20,8 @@ _QWORD *__fastcall xxxMNDismissWithNotify(__int64 a1, __int64 a2, __int64 a3, un
   __int64 v12; // rdx
   __int64 v13; // rdx
   __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  unsigned int v17; // r8d
-  __int64 v19[4]; // [rsp+30h] [rbp-38h] BYREF
+  int v15; // r8d
+  __int64 v17[4]; // [rsp+30h] [rbp-38h] BYREF
 
   if ( (**(_DWORD **)a1 & 4) != 0 )
   {
@@ -41,18 +39,18 @@ LABEL_3:
   v10 = 294;
   a5 = **(_QWORD **)(**(_QWORD **)a2 + 40LL);
 LABEL_4:
-  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v19, *(_QWORD *)(**(_QWORD **)a2 + 40LL));
-  v11 = zzzMNFadeSelection((__int64)v19, a3);
-  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v19, v12);
+  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v17, *(_QWORD *)(**(_QWORD **)a2 + 40LL));
+  v11 = zzzMNFadeSelection((__int64)v17, a3);
+  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v17, v12);
   if ( v11 )
   {
-    zzzStartFade(v14, v13, v15, v16);
+    zzzStartFade(v14, v13);
   }
-  v17 = -1;
+  v15 = -1;
   if ( v10 != 274 )
   {
-    v17 = -3;
+    v15 = -3;
   }
-  xxxWindowEvent(0x8013u, *(__int64 **)(**(_QWORD **)a2 + 16LL), v17, a4, 0);
+  xxxWindowEvent(0x8013u, *(__int64 **)(**(_QWORD **)a2 + 16LL), v15, a4, 0);
   return xxxMNCancel(a1, v10, a4, a5);
 }

@@ -28,7 +28,7 @@ __int64 __fastcall SepQueryAgentIdDescriptor(
   char *v13; // rcx
 
   v8 = 0;
-  v9 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+  v9 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)BugCheckParameter2, 0, v9, BugCheckParameter2);

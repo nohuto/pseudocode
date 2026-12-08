@@ -21,7 +21,7 @@ __int64 __fastcall CComponentTransform3D::SetOrientation(
   float v8[6]; // [rsp+30h] [rbp-18h] BYREF
 
   v4 = 0;
-  D3DXQuaternionNormalize((struct D2DQuaternion *)v8, a3, (__int64)a3);
+  D3DXQuaternionNormalize((struct D2DQuaternion *)v8, a3);
   if ( *((float *)this + 54) != v8[0]
     || *((float *)this + 55) != v8[1]
     || *((float *)this + 56) != v8[2]

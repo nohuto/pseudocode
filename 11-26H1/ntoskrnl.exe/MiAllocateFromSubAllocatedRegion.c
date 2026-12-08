@@ -142,7 +142,7 @@ __int64 __fastcall MiAllocateFromSubAllocatedRegion(int a1, __int64 a2, unsigned
     v21 = MiCommitExistingVad(v7, v8, a2, (VadFlags >> 5) & 0x1F, 0LL, 0, 0, 0LL, (__int64)&v28, &v26);
     if ( v21 < 0 )
     {
-      MiFreeToSubAllocatedRegion(v7, v20, v8, a2);
+      MiFreeToSubAllocatedRegion(v7, v20, v8);
     }
     else
     {

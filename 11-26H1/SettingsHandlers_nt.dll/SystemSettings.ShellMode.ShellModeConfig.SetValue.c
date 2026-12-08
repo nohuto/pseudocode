@@ -27,47 +27,46 @@ __int64 __fastcall SystemSettings::ShellMode::ShellModeConfig::SetValue(
   __int64 v10; // rcx
   unsigned int v11; // r14d
   __int64 *v12; // rax
-  __int64 v13; // r8
-  __int64 v14; // rcx
-  ShellModeSettingsTelemetry *v15; // rcx
-  struct _GUID v17; // [rsp+30h] [rbp-10h] BYREF
-  unsigned int v18; // [rsp+70h] [rbp+30h] BYREF
-  int v19; // [rsp+78h] [rbp+38h] BYREF
+  __int64 v13; // rcx
+  ShellModeSettingsTelemetry *v14; // rcx
+  struct _GUID v16; // [rsp+30h] [rbp-10h] BYREF
+  unsigned int v17; // [rsp+70h] [rbp+30h] BYREF
+  int v18; // [rsp+78h] [rbp+38h] BYREF
 
   inited = SystemSettings::ShellMode::ShellModeConfig::InitPossibleValues(this);
   if ( inited >= 0 )
   {
-    *(_QWORD *)v17.Data4 = 0LL;
+    *(_QWORD *)v16.Data4 = 0LL;
     inited = (*(__int64 (__fastcall **)(struct Windows::Foundation::IPropertyValue *, unsigned __int8 *))(*(_QWORD *)a2 + 152LL))(
                a2,
-               v17.Data4);
+               v16.Data4);
     if ( inited >= 0 )
     {
       v5 = 3;
       for ( i = 0LL; (unsigned int)i < 3; i = (unsigned int)(i + 1) )
       {
-        StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)v17.Data4, 0LL);
+        StringRawBuffer = WindowsGetStringRawBuffer(*(HSTRING *)v16.Data4, 0LL);
         if ( CompareStringOrdinal(*((LPCWCH *)this + 3 * i + 26), -1, StringRawBuffer, -1, 0) == 2 )
         {
           v5 = i;
           break;
         }
       }
-      *(_QWORD *)&v17.Data1 = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
+      *(_QWORD *)&v16.Data1 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
       ImmersiveShellComponentInterface = SystemSettings::DataModel::GetImmersiveShellComponentInterface(
                                            (SystemSettings::DataModel *)&GUID_4fda780a_acd2_41f7_b4f2_ebe674c9bf2a,
                                            &GUID_4fda780a_acd2_41f7_b4f2_ebe674c9bf2a,
-                                           &v17,
+                                           &v16,
                                            v8);
-      v18 = 0;
+      v17 = 0;
       if ( ImmersiveShellComponentInterface >= 0 )
       {
-        v19 = 0;
-        ImmersiveShellComponentInterface = (*(__int64 (__fastcall **)(_QWORD, unsigned int *, int *))(**(_QWORD **)&v17.Data1 + 48LL))(
-                                             *(_QWORD *)&v17.Data1,
-                                             &v18,
-                                             &v19);
+        v18 = 0;
+        ImmersiveShellComponentInterface = (*(__int64 (__fastcall **)(_QWORD, unsigned int *, int *))(**(_QWORD **)&v16.Data1 + 48LL))(
+                                             *(_QWORD *)&v16.Data1,
+                                             &v17,
+                                             &v18);
       }
       if ( v5 < 3 )
       {
@@ -81,17 +80,17 @@ __int64 __fastcall SystemSettings::ShellMode::ShellModeConfig::SetValue(
           v11 = -1;
           if ( ImmersiveShellComponentInterface >= 0 )
           {
-            v11 = v18;
+            v11 = v17;
           }
           v12 = wil::details::static_lazy<ShellModeSettingsTelemetry>::get(
                   v10,
                   (void (__cdecl *)())_lambda_dbfc46ae628020ecedff2ee0618cb643_::_lambda_invoker_cdecl_);
-          if ( wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v12, 0, v13) )
+          if ( wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v12, 0) )
           {
             wil::details::static_lazy<ShellModeSettingsTelemetry>::get(
-              v14,
+              v13,
               (void (__cdecl *)())_lambda_dbfc46ae628020ecedff2ee0618cb643_::_lambda_invoker_cdecl_);
-            ShellModeSettingsTelemetry::ShellModePreferenceSettingChanged_(v15, v11, v5);
+            ShellModeSettingsTelemetry::ShellModePreferenceSettingChanged_(v14, v11, v5);
           }
         }
       }
@@ -99,7 +98,7 @@ __int64 __fastcall SystemSettings::ShellMode::ShellModeConfig::SetValue(
       {
         inited = -2147467259;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
     }
   }
   return (unsigned int)inited;

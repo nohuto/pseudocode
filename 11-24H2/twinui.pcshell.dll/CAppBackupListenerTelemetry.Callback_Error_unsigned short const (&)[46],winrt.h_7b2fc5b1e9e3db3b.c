@@ -15,35 +15,34 @@ char __fastcall CAppBackupListenerTelemetry::Callback_Error<unsigned short const
 {
   const struct _tlgProvider_t *v5; // rax
   __int64 v6; // r8
-  __int64 v7; // r8
-  __int64 v8; // r9
-  const WCHAR *v9; // rcx
-  const WCHAR *v11; // [rsp+40h] [rbp-18h] BYREF
-  const WCHAR *v12; // [rsp+48h] [rbp-10h] BYREF
-  __int64 v13; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v14; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v7; // r9
+  const WCHAR *v8; // rcx
+  const WCHAR *v10; // [rsp+40h] [rbp-18h] BYREF
+  const WCHAR *v11; // [rsp+48h] [rbp-10h] BYREF
+  __int64 v12; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v13; // [rsp+78h] [rbp+20h] BYREF
 
-  v13 = a1;
+  v12 = a1;
   v5 = CAppBackupListenerLogging::Provider(a1);
   if ( *(_DWORD *)v5 > 5u )
   {
-    LOBYTE(v5) = tlgKeywordOn((__int64)v5, 0x400000000000LL, v6, v5);
+    LOBYTE(v5) = tlgKeywordOn((__int64)v5, 0x400000000000LL);
     if ( (_BYTE)v5 )
     {
-      v9 = *a3;
-      LODWORD(v13) = *a2;
-      v12 = L"CompatFolderChangeCallback failed with error.";
-      v11 = v9;
-      v14 = 0x1000000LL;
+      v8 = *a3;
+      LODWORD(v12) = *a2;
+      v11 = L"CompatFolderChangeCallback failed with error.";
+      v10 = v8;
+      v13 = 0x1000000LL;
       LOBYTE(v5) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
-                     v8,
-                     byte_18088BDA5,
                      v7,
-                     v8,
-                     &v12,
-                     (__int64)&v13,
+                     byte_18088BDA5,
+                     v6,
+                     v7,
                      &v11,
-                     (__int64)&v14);
+                     (__int64)&v12,
+                     &v10,
+                     (__int64)&v13);
     }
   }
   return (char)v5;

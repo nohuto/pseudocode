@@ -28,14 +28,14 @@ __int16 __fastcall SepAdtClassifyObjectIntoSubCategory(__int64 a1, const UNICODE
     }
     if ( v5 == IoFileObjectType )
     {
-      if ( !SepAuditingEnabledForSubcategory(129, a3, a4, 129LL) || !SepIsRemovableStorageDevice(*(_QWORD *)(v6 + 8)) )
+      if ( !SepAuditingEnabledForSubcategory(129, a3, a4) || !SepIsRemovableStorageDevice(*(_QWORD *)(v6 + 8)) )
       {
         return 117;
       }
       return v7;
     }
     if ( v5 == (POBJECT_TYPE *)IoDeviceObjectType
-      && SepAuditingEnabledForSubcategory(129, a3, a4, 129LL)
+      && SepAuditingEnabledForSubcategory(129, a3, a4)
       && SepIsRemovableStorageDevice(v8) )
     {
       return v7;

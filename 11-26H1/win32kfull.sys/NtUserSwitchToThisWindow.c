@@ -16,8 +16,7 @@ LOGICAL NtUserSwitchToThisWindow(HWND hwnd, LOGICAL AltTab)
   __int64 v7; // rcx
   LOGICAL v8; // edi
   __int64 v9; // rsi
-  __int64 v10; // r8
-  __int64 v11; // rdx
+  __int64 v10; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = EnterCrit(0LL, 1LL);
@@ -27,8 +26,8 @@ LOGICAL NtUserSwitchToThisWindow(HWND hwnd, LOGICAL AltTab)
   if ( v5 )
   {
     Win32HM_LockIntoThread<0>(v4, v5, BugCheckParameter3);
-    xxxSwitchToThisWindow(v9, (AltTab != 0) + 5, v10);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v11);
+    xxxSwitchToThisWindow(v9, (unsigned int)(AltTab != 0) + 5);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
     v8 = 1;
   }
   UserSessionSwitchLeaveCrit(v7, v6);

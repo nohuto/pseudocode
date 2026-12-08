@@ -81,7 +81,7 @@ __int64 __fastcall NtfsChangeStorageReserveId(__int64 a1, __int64 a2, __int64 a3
     }
     goto LABEL_126;
   }
-  if ( (a6 & 0xF) == 0 || !NtfsEffectiveMode(a2, 0LL) || a4 && _bittest16((const signed __int16 *)(a4 + 104), 9u) )
+  if ( (a6 & 0xF) == 0 || !NtfsEffectiveMode(a2) || a4 && _bittest16((const signed __int16 *)(a4 + 104), 9u) )
   {
     if ( a5 && (v17 = *(_QWORD *)(v10 + 8LL * a5 + 10904)) != 0 && (*(_DWORD *)(v17 + 4) & 1) != 0
       || (v18 = *(unsigned __int8 *)(a3 + 38), (_BYTE)v18)

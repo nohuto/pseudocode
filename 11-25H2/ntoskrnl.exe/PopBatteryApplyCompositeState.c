@@ -46,7 +46,7 @@
 char __fastcall PopBatteryApplyCompositeState(__int64 a1, int a2, int a3)
 {
   int v3; // ebx
-  unsigned int v7; // ebx
+  int v7; // ebx
   __int64 v8; // rdx
   __int64 v9; // rcx
   int v10; // r8d
@@ -148,7 +148,7 @@ char __fastcall PopBatteryApplyCompositeState(__int64 a1, int a2, int a3)
     {
       v15 = (*(_QWORD *)&SharedUserData.InterruptTime.LowPart - qword_140F0C730 + 5000) / 0x2710uLL;
     }
-    PopSqmBatteryUpdate(v35, v34, v7, (unsigned int)v15);
+    PopSqmBatteryUpdate(v35, v34);
     PopBatteryTracePercentageRemaining(v35, v34, v7, v15);
     qword_140F0C730 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
   }

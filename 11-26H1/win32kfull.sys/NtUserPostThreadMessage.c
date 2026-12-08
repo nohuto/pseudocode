@@ -20,15 +20,14 @@ __int64 __fastcall NtUserPostThreadMessage(unsigned int a1, unsigned int a2, uns
   __int64 *v11; // rbp
   struct tagTHREADINFO *v12; // r14
   char v13; // r12
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
+  __int64 v14; // rdx
+  __int64 v15; // rcx
   __int64 UserSessionState; // rax
-  __int64 v19; // [rsp+20h] [rbp-78h]
-  __int64 v20; // [rsp+28h] [rbp-70h]
-  __int64 v21; // [rsp+30h] [rbp-68h]
-  __int64 v22; // [rsp+38h] [rbp-60h]
-  char v23; // [rsp+A8h] [rbp+10h]
+  __int64 v18; // [rsp+20h] [rbp-78h]
+  __int64 v19; // [rsp+28h] [rbp-70h]
+  __int64 v20; // [rsp+30h] [rbp-68h]
+  __int64 v21; // [rsp+38h] [rbp-60h]
+  char v22; // [rsp+A8h] [rbp+10h]
 
   v7 = a3;
   EnterCrit(0LL, 0LL);
@@ -66,21 +65,21 @@ LABEL_4:
       {
         v13 = 0;
       }
-      v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v13 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
         tagTHREADINFO::GetTID((__int64)v11);
         tagTHREADINFO::GetTID((__int64)v12);
-        UserSessionState = W32GetUserSessionState(v15, v14, v16);
+        UserSessionState = W32GetUserSessionState(v15, v14);
         WPP_RECORDER_AND_TRACE_SF_LDD(
           WPP_GLOBAL_Control->Logger,
           v13,
-          v23,
+          v22,
           *(void **)(UserSessionState + 70528),
+          v18,
           v19,
           v20,
-          v21,
-          v22);
+          v21);
         v7 = a3;
       }
       EtwTraceUIPIMsgError(*((_QWORD *)v12 + 57), v11[57], a2, v7, a4);

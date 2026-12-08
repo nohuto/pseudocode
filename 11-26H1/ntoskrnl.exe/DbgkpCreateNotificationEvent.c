@@ -98,7 +98,7 @@ NTSTATUS __fastcall DbgkpCreateNotificationEvent(UNICODE_STRING *a1, _QWORD *a2)
                     {
                       Acl = ObpReferenceObjectByHandleWithTag(
                               (ULONG_PTR)EventHandle,
-                              2u,
+                              2,
                               (__int64)ExEventObjectType,
                               0,
                               'kgbD',

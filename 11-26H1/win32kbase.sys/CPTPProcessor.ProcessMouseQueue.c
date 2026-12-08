@@ -85,7 +85,7 @@ void CPTPProcessor::ProcessMouseQueue(void)
       v5 = 64;
     }
     v6 = v3 | v5;
-    InputTraceLogging::Mouse::InjectInput(4, *(__int64 *)v14);
+    InputTraceLogging::Mouse::InjectInput(4);
     *((_QWORD *)&v10 + 1) = 0LL;
     if ( v7
       && *(_QWORD *)v12 == v21

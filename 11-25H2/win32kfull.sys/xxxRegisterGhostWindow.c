@@ -56,7 +56,7 @@ __int64 __fastcall xxxRegisterGhostWindow(HWND a1, HWND a2)
     {
       goto LABEL_21;
     }
-    if ( !IsHungWindow((const struct tagTHREADINFO **)v6) )
+    if ( !IsHungWindow((const struct tagTHREADINFO **)v6, v7) )
     {
       goto LABEL_21;
     }

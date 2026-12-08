@@ -40,25 +40,24 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::PinManager:
   __int64 v20; // rax
   volatile signed __int32 *v21; // rax
   __int64 v22; // rbx
-  __int64 v23; // rdx
-  __int64 v25; // [rsp+30h] [rbp-59h] BYREF
-  __int64 v26; // [rsp+38h] [rbp-51h]
-  __int64 *v27; // [rsp+40h] [rbp-49h]
-  volatile signed __int32 **v28; // [rsp+48h] [rbp-41h]
-  volatile signed __int32 **v29; // [rsp+50h] [rbp-39h]
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v30; // [rsp+58h] [rbp-31h]
-  volatile signed __int32 **v31; // [rsp+60h] [rbp-29h]
-  __int64 v32; // [rsp+68h] [rbp-21h]
-  volatile signed __int32 **v33; // [rsp+70h] [rbp-19h]
+  __int64 v24; // [rsp+30h] [rbp-59h] BYREF
+  __int64 v25; // [rsp+38h] [rbp-51h]
+  __int64 *v26; // [rsp+40h] [rbp-49h]
+  volatile signed __int32 **v27; // [rsp+48h] [rbp-41h]
+  volatile signed __int32 **v28; // [rsp+50h] [rbp-39h]
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v29; // [rsp+58h] [rbp-31h]
+  volatile signed __int32 **v30; // [rsp+60h] [rbp-29h]
+  __int64 v31; // [rsp+68h] [rbp-21h]
+  volatile signed __int32 **v32; // [rsp+70h] [rbp-19h]
 
-  v27 = a2;
-  v28 = a3;
-  v29 = a4;
-  v30 = a5;
-  v33 = a10;
-  v31 = a11;
-  v26 = a12;
-  v32 = a12;
+  v26 = a2;
+  v27 = a3;
+  v28 = a4;
+  v29 = a5;
+  v32 = a10;
+  v30 = a11;
+  v25 = a12;
+  v31 = a12;
   v16 = operator new(1664LL);
   v17 = (__int64)(v16 + 14);
   v16[151] = a1;
@@ -86,15 +85,13 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::PinManager:
   *(_DWORD *)(v17 + 8) = 65538;
   v22 = v17 - 112;
   memset_0((void *)(v17 - 112), 0, 0x70uLL);
-  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::implementation::PinManager *,winrt::hstring,winrt::hstring,winrt::Windows::UI::StartScreen::SecondaryTile,_ITEMIDLIST const __unaligned *,bool,bool,enum PINNEDLISTMODIFYCALLER,PinManagerTelemetry::PinManagerRequestPinItem,tip2::tip_test<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>,tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::implementation::PinManager *,winrt::hstring,winrt::hstring,winrt::Windows::UI::StartScreen::SecondaryTile,_ITEMIDLIST const __unaligned *,bool,bool,enum PINNEDLISTMODIFYCALLER,PinManagerTelemetry::PinManagerRequestPinItem,tip2::tip_test<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>,tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>(
-    v17 - 112,
-    v23);
+  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::implementation::PinManager *,winrt::hstring,winrt::hstring,winrt::Windows::UI::StartScreen::SecondaryTile,_ITEMIDLIST const __unaligned *,bool,bool,enum PINNEDLISTMODIFYCALLER,PinManagerTelemetry::PinManagerRequestPinItem,tip2::tip_test<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>,tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::implementation::PinManager *,winrt::hstring,winrt::hstring,winrt::Windows::UI::StartScreen::SecondaryTile,_ITEMIDLIST const __unaligned *,bool,bool,enum PINNEDLISTMODIFYCALLER,PinManagerTelemetry::PinManagerRequestPinItem,tip2::tip_test<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>,tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>(v17 - 112);
   *(_QWORD *)v22 = &std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::implementation::PinManager *,std::shared_ptr<PinOperationContext>,bool>::promise_type::`vftable';
   *(_BYTE *)(v22 + 104) = 0;
   *a2 = v17 - 112 + 16;
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);
-  v25 = 0LL;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
+  v24 = 0LL;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
   *(_BYTE *)(v17 + 1088) = 0;
   winrt::Windows::Internal::Shell::implementation::PinManager::HandleRequestPinItemAsync__ResumeCoro_1_PinManagerTelemetry::PinManagerRequestPinItem_(v17);
   winrt::handle_type<winrt::impl::hstring_traits>::close(a3);
@@ -102,6 +99,6 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::PinManager:
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension(a5);
   PinManagerTelemetry::PinManagerRequestPinItem::~PinManagerRequestPinItem(a10);
   wil::com_ptr_t<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>,wil::err_returncode_policy>(a11);
-  tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>(v26);
+  tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>(v25);
   return a2;
 }

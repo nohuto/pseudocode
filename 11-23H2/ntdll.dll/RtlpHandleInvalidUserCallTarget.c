@@ -16,26 +16,31 @@
  *     RtlpXfgTlLogFailure
  */
 
-int __fastcall RtlpHandleInvalidUserCallTarget(PVOID Address, unsigned __int64 a2, __int64 a3, unsigned __int64 a4)
+int __fastcall RtlpHandleInvalidUserCallTarget(PVOID Address, unsigned __int64 a2, int a3, unsigned __int64 a4)
 {
   __int64 v4; // rdi
   int result; // eax
+  int v9; // eax
   _QWORD InputBuffer[2]; // [rsp+30h] [rbp-28h] BYREF
-  int v10; // [rsp+40h] [rbp-18h]
-  unsigned __int64 v11; // [rsp+48h] [rbp-10h]
+  int v11; // [rsp+40h] [rbp-18h]
+  unsigned __int64 v12; // [rsp+48h] [rbp-10h]
 
-  v4 = (int)a3;
-  if ( (int)a3 <= 1 )
+  v4 = a3;
+  if ( a3 <= 1 )
   {
     if ( RtlGuardAllowSuppressedCalls && RtlpGuardIsSuppressedAddress(Address) )
     {
       return RtlpGuardGrantSuppressedCallAccess((__int64)Address, 1u);
     }
-    else if ( !(unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(Address, a2, a3)
-           || !RtlGuardIsExportSuppressedAddress(Address)
-           || (result = RtlpUnsuppressForwardReferencingCallTarget(Address), result < 0) )
+    else
     {
-      RtlFailFast2(0xAu, (__int64)Address);
+      LOBYTE(v9) = LdrControlFlowGuardEnforcedWithExportSuppression();
+      if ( !v9
+        || !RtlGuardIsExportSuppressedAddress(Address)
+        || (result = RtlpUnsuppressForwardReferencingCallTarget(Address), result < 0) )
+      {
+        RtlFailFast2(0xAu, (__int64)Address);
+      }
     }
   }
   else if ( (unsigned int)LdrControlFlowGuardXfgEnabled() && (BYTE1(qword_18019C3F8) & 3) == 1 )
@@ -47,8 +52,8 @@ int __fastcall RtlpHandleInvalidUserCallTarget(PVOID Address, unsigned __int64 a
   {
     InputBuffer[0] = a2;
     InputBuffer[1] = Address;
-    v10 = v4;
-    v11 = a4;
+    v11 = v4;
+    v12 = a4;
     result = NtQuerySystemInformationEx(SystemXfgCheckFailureInformation, InputBuffer, 0x20u, 0LL, 0, 0LL);
     if ( result < 0 )
     {

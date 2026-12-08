@@ -33,5 +33,5 @@ void __fastcall MiRebalanceZeroFreeLists(__int64 a1)
   v6 = ExAcquireSpinLockExclusive(&dword_140E300C0);
   *(_QWORD *)(a1 + 16928) = 0LL;
   MiReleaseSpinLockExclusive(&dword_140E300C0, v6);
-  PsDereferencePartition(v5, 1917218125LL);
+  PsDereferencePartition(v5);
 }

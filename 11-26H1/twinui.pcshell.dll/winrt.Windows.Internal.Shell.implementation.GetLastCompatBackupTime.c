@@ -32,7 +32,7 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::GetLastCompa
   __int64 v11[4]; // [rsp+1C0h] [rbp+C0h] BYREF
   _OWORD v12[2]; // [rsp+1E0h] [rbp+E0h] BYREF
 
-  v1 = wil::ExpandEnvironmentStringsW<std::wstring,256>(v12, (__int64)L"%LOCALAPPDATA%\\Backup");
+  v1 = wil::ExpandEnvironmentStringsW<std::wstring,256>(v12);
   std::wstring::wstring((__int64)v11, (__int64)v1);
   std::wstring::_Tidy_deallocate((__int64)v12);
   v8[0] = (__int64 *)L"lastCompatBackupTime.txt";

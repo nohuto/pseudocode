@@ -16,11 +16,11 @@
  *     <none>
  */
 
-struct CMonitorTopology *__fastcall CTopologyManager::GetCurrent(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+struct CMonitorTopology *__fastcall CTopologyManager::GetCurrent(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   _InterlockedIncrement(*(volatile signed __int32 **)(UserSessionState + 72488));
   return *(struct CMonitorTopology **)(UserSessionState + 72488);
 }

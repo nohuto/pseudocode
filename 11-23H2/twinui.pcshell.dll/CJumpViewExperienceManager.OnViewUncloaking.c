@@ -99,7 +99,7 @@ __int64 __fastcall CJumpViewExperienceManager::OnViewUncloaking(
   {
     v12 = 89;
   }
-  CSingleViewShellExperience::ShowBorder((__int64)this + 88, 0, 0LL, 0LL, 0LL);
+  CSingleViewShellExperience::ShowBorder((__int64)this + 88, 0);
   if ( *((_DWORD *)this + 109) == 3 )
   {
     v15 = DwmpBeginTransitionRequest(64LL);

@@ -16,7 +16,7 @@ __int64 __fastcall IopLiveDumpAllocateMappingResources(__int64 a1)
   unsigned int v4; // esi
   unsigned int i; // edi
   __int64 v7; // r15
-  unsigned __int64 DumpHibernateResources; // rax
+  __int64 DumpHibernateResources; // rax
   __int64 v9; // r9
   PVOID Mdl; // rax
 

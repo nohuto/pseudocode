@@ -48,7 +48,7 @@ BOOLEAN RtlDispatchException(PEXCEPTION_RECORD ExceptionRecord, PCONTEXT Context
   ULONG_PTR v22; // rbx
   int v23; // edx
   int v24; // ecx
-  __int64 v25; // r8
+  int v25; // r8d
   DWORD64 v26; // rcx
   char v27; // al
   bool v28; // zf
@@ -234,12 +234,12 @@ LABEL_14:
     }
     v24 = *(_DWORD *)(v22 + 4) & 1;
     v16 = BugCheckParameter1;
-    v25 = (unsigned int)v24 | DWORD2(v39);
+    v25 = v24 | DWORD2(v39);
     v26 = v49;
     DWORD2(v39) = v25;
     if ( v49 == BugCheckParameter1 )
     {
-      v25 = (unsigned int)v25 & 0xFFFFFFEF;
+      v25 &= ~0x10u;
       v26 = 0LL;
       DWORD2(v39) = v25;
       v49 = 0LL;
@@ -278,7 +278,7 @@ LABEL_26:
     }
     Rip = ControlPc[0];
     ImageBase = ControlPc[1];
-    RtlpCopyContext((__int64)&v39, ControlPc[5], v25, ControlPc[2]);
+    RtlpCopyContext((__int64)&v39, ControlPc[5]);
     v44 = RtlVirtualUnwind(1u, v31, Rip, v30, (PCONTEXT)&v39, &HandlerData, &BugCheckParameter1, 0LL);
     BugCheckParameter1 = ControlPc[3];
     v14 = (_CONTEXT_EX *)RtlLookupFunctionEntry(Rip, &ImageBase, *(PUNWIND_HISTORY_TABLE *)ContextLength);

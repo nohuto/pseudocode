@@ -26,10 +26,9 @@ void __fastcall PerfDiagpProxyWorker(_DWORD *a1)
   signed __int8 v4; // cf
   __int64 *v5; // rsi
   int IsEnabledDeviceUsageNoInline; // eax
-  __int64 v7; // rdx
-  const WCHAR *v8; // r8
-  const wchar_t *v9; // rcx
-  const wchar_t *v10; // rdx
+  const WCHAR *v7; // r8
+  const wchar_t *v8; // rcx
+  const wchar_t *v9; // rdx
   NTSTATUS started; // eax
   ULONG ReturnLength; // [rsp+40h] [rbp+8h] BYREF
 
@@ -42,7 +41,7 @@ void __fastcall PerfDiagpProxyWorker(_DWORD *a1)
   ExFreePoolWithTag(a1, 0);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire((__int64)&qword_140EFFF20, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&qword_140EFFF20, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140EFFF20, 0LL);
   v5 = v3;
   if ( v4 )
@@ -69,27 +68,27 @@ void __fastcall PerfDiagpProxyWorker(_DWORD *a1)
     }
 LABEL_14:
     IsEnabledDeviceUsageNoInline = Feature_AddMemInfoToBootTrace__private_IsEnabledDeviceUsageNoInline();
-    v8 = L"Diagnostics\\Performance\\BootCKCLSettings2";
+    v7 = L"Diagnostics\\Performance\\BootCKCLSettings2";
     if ( !IsEnabledDeviceUsageNoInline )
     {
-      v8 = L"Diagnostics\\Performance\\BootCKCLSettings";
+      v7 = L"Diagnostics\\Performance\\BootCKCLSettings";
     }
     if ( v1 != 1 )
     {
       switch ( v1 )
       {
         case 2:
-          v10 = L"WaitingForLogonEnableKernelFlags";
+          v9 = L"WaitingForLogonEnableKernelFlags";
           break;
         case 3:
-          v10 = L"EnableKernelFlags";
+          v9 = L"EnableKernelFlags";
           break;
         case 4:
           goto LABEL_24;
         case 5:
-          v9 = L"Diagnostics\\Performance\\SecondaryLogonCKCLSettings";
+          v8 = L"Diagnostics\\Performance\\SecondaryLogonCKCLSettings";
 LABEL_30:
-          started = PerfDiagpStartPerfDiagLogger(v9);
+          started = PerfDiagpStartPerfDiagLogger(v8);
 LABEL_31:
           if ( started >= 0 )
           {
@@ -104,16 +103,16 @@ LABEL_24:
           NtTraceControl(EtwStopLoggerCode, &OutputBuffer, OutputBuffer, &OutputBuffer, OutputBuffer, &ReturnLength);
           goto LABEL_32;
         case 7:
-          PerfDiagpSaveActiveDCLLogFileName((unsigned int)(v1 - 6), v7, (__int64)v8);
-          v9 = L"Diagnostics\\Performance\\ShutdownCKCLSettings";
+          PerfDiagpSaveActiveDCLLogFileName();
+          v8 = L"Diagnostics\\Performance\\ShutdownCKCLSettings";
           goto LABEL_30;
         default:
           goto LABEL_32;
       }
-      started = PerfDiagpUpdatePerfDiagLoggerEnableFlags(v8, (__int64)v10);
+      started = PerfDiagpUpdatePerfDiagLoggerEnableFlags(v7, (__int64)v9);
       goto LABEL_31;
     }
-    v9 = v8;
+    v8 = v7;
     goto LABEL_30;
   }
   if ( dword_140EFFF28 == 1 )

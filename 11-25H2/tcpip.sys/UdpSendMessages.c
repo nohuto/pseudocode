@@ -30,7 +30,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   __int64 v5; // r15
   KIRQL v6; // bl
   unsigned __int16 *v7; // r13
-  __int64 v8; // r9
+  unsigned int v8; // r9d
   __int64 v9; // r8
   __int64 v10; // rax
   KSPIN_LOCK v11; // r8
@@ -85,9 +85,9 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   char v60; // al
   __int64 v61; // rcx
   int v62; // r11d
-  __int64 *v63; // r9
+  _QWORD *v63; // r9
   __int64 v64; // rdx
-  __int64 *v65; // r10
+  _QWORD *v65; // r10
   unsigned __int64 v66; // r8
   int v67; // eax
   int v68; // eax
@@ -99,7 +99,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
   volatile signed __int64 *v74; // r10
   IN_ADDR *v75; // r11
   __int64 v76; // rax
-  __int64 (*v77)(__int64, ...); // rax
+  __int64 (__fastcall *v77)(__int64); // rax
   int PathInformation; // eax
   unsigned int *v79; // rdi
   int v80; // edx
@@ -182,9 +182,9 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
     {
       if ( SpinLock[37] )
       {
-        v8 = *(unsigned int *)(a2 + 56);
+        v8 = *(_DWORD *)(a2 + 56);
         v5 = SpinLock[39];
-        if ( (_DWORD)v8 )
+        if ( v8 )
         {
           v98 = InetInspectAncillaryData(SpinLock[9], *(_WORD *)(v5 + 24), *(_QWORD **)(a2 + 48), v8);
           if ( v98 < 0 )
@@ -302,7 +302,7 @@ __int64 __fastcall UdpSendMessages(PKSPIN_LOCK SpinLock, __int64 a2)
             v76 = *(_QWORD *)(v5 + 48);
             v112[0] = v122[15];
             v112[1] = 0LL;
-            v77 = *(__int64 (**)(__int64, ...))(v76 + 80);
+            v77 = *(__int64 (__fastcall **)(__int64))(v76 + 80);
             if ( v77 == IpNlpQueryPathInformation )
             {
               PathInformation = IpNlpQueryPathInformation((__int64)v112);
@@ -556,7 +556,7 @@ LABEL_51:
         if ( v34 )
         {
           v62 = v25;
-          v63 = *(__int64 **)(a2 + 48);
+          v63 = *(_QWORD **)(a2 + 48);
           if ( *(_WORD *)(v5 + 24) != 2 )
           {
             v62 = 41;
@@ -571,7 +571,7 @@ LABEL_51:
               }
               v64 = *v63;
               v65 = v63;
-              if ( (unsigned __int64)*v63 < 0x10 )
+              if ( *v63 < 0x10uLL )
               {
                 goto LABEL_144;
               }
@@ -580,7 +580,7 @@ LABEL_51:
               {
                 goto LABEL_144;
               }
-              v63 = (__int64 *)((char *)v63 + v66);
+              v63 = (_QWORD *)((char *)v63 + v66);
               v34 -= (v64 + 7) & 0xFFFFFFF8;
               v67 = *((_DWORD *)v65 + 2);
               if ( v67 != v62 )
@@ -589,7 +589,7 @@ LABEL_51:
               }
               if ( *((_DWORD *)v65 + 3) == 60 )
               {
-                v68 = AleBfeEngineAccessCheck(SpinLock[9], v64, v66, (__int64)v63);
+                v68 = AleBfeEngineAccessCheck(SpinLock[9]);
                 v18 = v97;
                 v20 = v68;
                 if ( v68 < 0 )

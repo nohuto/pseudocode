@@ -33,7 +33,7 @@ __int64 __fastcall EtwpRealtimeNotifyConsumers(__int64 a1)
   __int64 *k; // rax
 
   v1 = (unsigned __int64 *)(a1 + 688);
-  v3 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 688, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {

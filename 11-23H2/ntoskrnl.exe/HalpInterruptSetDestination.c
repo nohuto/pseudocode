@@ -18,7 +18,7 @@
 __int64 __fastcall HalpInterruptSetDestination(int *a1, __int64 a2, unsigned int *a3)
 {
   unsigned int *v3; // r9
-  __int64 v5; // r8
+  int v5; // r8d
   unsigned int v8; // ebx
   int v9; // r8d
   unsigned __int64 v10; // rdi
@@ -36,15 +36,13 @@ __int64 __fastcall HalpInterruptSetDestination(int *a1, __int64 a2, unsigned int
 
   v3 = a3;
   v22 = 0LL;
-  v5 = (unsigned int)*a1;
+  v5 = *a1;
   v17[1] = 0;
-  if ( (_DWORD)v5 == 3 && (unsigned __int8)HalpInterruptIsHvMsiRemappingSupported(a1, a2, v5, v3)
-    || !(_DWORD)v5 && (unsigned __int8)HalpInterruptIsHvMsiRemappingSupported(a1, a2, v5, v3) )
+  if ( v5 == 3 && HalpInterruptIsHvMsiRemappingSupported() || !v5 && HalpInterruptIsHvMsiRemappingSupported() )
   {
     return (unsigned int)HalpInterruptSetRemappedDestinationHv(v3, a1, a2);
   }
-  if ( (*(_DWORD *)(HalpInterruptController + 244) & 0x100) != 0
-    && ((unsigned int)HalpInterruptModel(a1, a2, v5, v3) == 1 || v9) )
+  if ( (*(_DWORD *)(HalpInterruptController + 244) & 0x100) != 0 && ((unsigned int)HalpInterruptModel() == 1 || v9) )
   {
     return (unsigned int)HalpInterruptSetRemappedDestination(v3, a1, a2);
   }

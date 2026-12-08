@@ -14,7 +14,7 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall COperationStatusTile::_SetDefaultKeyFocus(COperationStatusTile *this, __int64 a2)
+__int64 __fastcall COperationStatusTile::_SetDefaultKeyFocus(COperationStatusTile *this, char a2)
 {
   struct DirectUI::Element *v3; // rbx
   unsigned __int16 v4; // ax
@@ -39,7 +39,7 @@ __int64 __fastcall COperationStatusTile::_SetDefaultKeyFocus(COperationStatusTil
 
   v23 = this;
   _InterlockedIncrement((volatile signed __int32 *)this + 16);
-  if ( !(_BYTE)a2 && COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v23, a2, 3LL) )
+  if ( !a2 && COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v23) )
   {
 LABEL_16:
     v12 = 0;

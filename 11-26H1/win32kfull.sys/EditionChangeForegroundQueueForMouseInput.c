@@ -24,28 +24,22 @@ __int64 __fastcall EditionChangeForegroundQueueForMouseInput(__int64 a1, __int64
   __int64 v9; // r8
   int v10; // eax
   struct tagWND *CompositionInputWindowUIOwner; // rdi
-  __int64 v13; // rdx
-  const struct tagWND *v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
+  const struct tagWND *v13; // rcx
   __int64 NonChildAncestor; // rax
-  __int64 v18; // r8
-  __int64 v19; // rbp
-  __int64 v20; // rcx
-  __int16 *v21; // rdx
-  __int16 v22; // bx
+  __int64 v15; // rbp
+  __int64 v16; // rcx
+  __int16 *v17; // rdx
+  __int16 v18; // bx
   int IsEnabledDeviceUsageNoInline; // eax
-  __int64 v24; // rdx
-  int v25; // edx
-  int v26; // ecx
-  __int64 v27; // r8
-  int v28; // edx
-  int v29; // ecx
-  __int64 v30; // r8
+  __int64 v20; // rdx
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rdx
+  __int64 v24; // rcx
   __int64 UserSessionState; // rax
-  __int64 v32; // [rsp+20h] [rbp-38h]
+  __int64 v26; // [rsp+20h] [rbp-38h]
   ULONG_PTR BugCheckParameter3; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v34; // [rsp+38h] [rbp-20h]
+  __int64 v28; // [rsp+38h] [rbp-20h]
 
   v4 = PtiCurrent();
   v5 = *(struct tagWND **)(a1 + 80);
@@ -56,12 +50,12 @@ __int64 __fastcall EditionChangeForegroundQueueForMouseInput(__int64 a1, __int64
     if ( !(unsigned __int8)UIPrivilegeIsolation::CheckAccess(a2, *(_QWORD *)(*((_QWORD *)v5 + 2) + 464LL), 0LL) )
     {
       v8 = *((_QWORD *)v5 + 2);
-      LODWORD(v32) = 1;
+      LODWORD(v26) = 1;
       v9 = *(_QWORD *)(v8 + 464);
       v10 = *(_DWORD *)(v9 + 8);
       BugCheckParameter3 = *(_QWORD *)v9;
-      LODWORD(v34) = v10;
-      EtwTraceUIPIInputError(v6, v8, v9, (__int64)&BugCheckParameter3, v32);
+      LODWORD(v28) = v10;
+      EtwTraceUIPIInputError(v6, v8, v9, (__int64)&BugCheckParameter3, v26);
       return 0LL;
     }
   }
@@ -72,7 +66,7 @@ __int64 __fastcall EditionChangeForegroundQueueForMouseInput(__int64 a1, __int64
   CompositionInputWindowUIOwner = v5;
   if ( (unsigned int)IsIndependentInputWindow(v5) )
   {
-    CompositionInputWindowUIOwner = GetCompositionInputWindowUIOwner(v14, v13, v15, v16);
+    CompositionInputWindowUIOwner = GetCompositionInputWindowUIOwner(v13);
     if ( !CompositionInputWindowUIOwner )
     {
       return 0LL;
@@ -81,20 +75,20 @@ __int64 __fastcall EditionChangeForegroundQueueForMouseInput(__int64 a1, __int64
   if ( (*((_DWORD *)CompositionInputWindowUIOwner + 95) & 0x2000) == 0 )
   {
     NonChildAncestor = GetNonChildAncestor((__int64)CompositionInputWindowUIOwner);
-    v19 = NonChildAncestor;
+    v15 = NonChildAncestor;
     if ( (*(_BYTE *)(*(_QWORD *)(NonChildAncestor + 40) + 27LL) & 8) != 0
-      || (v20 = *(_QWORD *)(NonChildAncestor + 136),
-          v21 = *(__int16 **)(v20 + 8),
-          v22 = *v21,
-          v22 == *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v20, (_DWORD)v21, v18) + 21040) + 898LL))
-      || (*(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v19 + 136) + 8LL) + 10LL) & 1) != 0
+      || (v16 = *(_QWORD *)(NonChildAncestor + 136),
+          v17 = *(__int16 **)(v16 + 8),
+          v18 = *v17,
+          v18 == *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v16, v17) + 21040) + 898LL))
+      || (*(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v15 + 136) + 8LL) + 10LL) & 1) != 0
       || (unsigned __int8)IsKeyboardDelegationTarget(*((_QWORD *)CompositionInputWindowUIOwner + 2)) )
     {
       UpdateDelegationTargetForMouseInput(*((_QWORD *)CompositionInputWindowUIOwner + 2));
     }
     else
     {
-      v34 = 0LL;
+      v28 = 0LL;
       BugCheckParameter3 = -1LL;
       if ( CompositionInputWindowUIOwner != v5 )
       {
@@ -104,12 +98,12 @@ __int64 __fastcall EditionChangeForegroundQueueForMouseInput(__int64 a1, __int64
       xxxForceForegroundWindowNoRestoreFocus(
         (__int64)CompositionInputWindowUIOwner,
         IsEnabledDeviceUsageNoInline != 0 ? 0x400 : 0);
-      Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(&BugCheckParameter3, v24);
+      Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(&BugCheckParameter3, v20);
       if ( v7 )
       {
-        if ( *(_QWORD *)(W32GetUserSessionState(v26, v25, v27) + 20056) )
+        if ( *(_QWORD *)(W32GetUserSessionState(v22, v21) + 20056) )
         {
-          UserSessionState = W32GetUserSessionState(v29, v28, v30);
+          UserSessionState = W32GetUserSessionState(v24, v23);
           if ( !(unsigned __int8)UIPrivilegeIsolation::CheckAccess(a2, *(_QWORD *)(UserSessionState + 20056), 0LL) )
           {
             MSGLUA_GPQFOREGROUND();

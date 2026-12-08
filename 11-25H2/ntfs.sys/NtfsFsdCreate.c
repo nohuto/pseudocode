@@ -395,7 +395,7 @@ LABEL_86:
         v54 = v65 + 984;
         v55 = v65 + 3;
         v56 = &v57[21];
-        v23 = (unsigned int)NtfsPostCreateOnNewStack(v12, (__int64)a2, (__int64)v51, (__int64)(v65 + 984));
+        v23 = (unsigned int)NtfsPostCreateOnNewStack(v12, (__int64)a2, (__int64)v51);
       }
     }
     else

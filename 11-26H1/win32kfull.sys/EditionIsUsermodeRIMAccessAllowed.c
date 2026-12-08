@@ -7,23 +7,23 @@
  *     ?IsCurrentProcessDwm@@YAHXZ
  */
 
-__int64 __fastcall EditionIsUsermodeRIMAccessAllowed(__int64 a1, __int64 a2)
+__int64 EditionIsUsermodeRIMAccessAllowed()
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  unsigned int v8; // ebx
-  __int64 v9; // r8
-  char v11; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v0; // rdx
+  __int64 v1; // rcx
+  __int64 v2; // r8
+  __int64 v3; // r9
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  unsigned int v6; // ebx
+  __int64 v7; // r8
+  char v9; // [rsp+30h] [rbp+8h] BYREF
 
-  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v11, a2);
-  v8 = IsCurrentProcessDwm(v3, v2, v4, v5);
-  if ( !v11 )
+  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v9);
+  v6 = IsCurrentProcessDwm(v1, v0, v2, v3);
+  if ( !v9 )
   {
-    UserSessionSwitchLeaveCritWithNonPaged(v7, v6, v9);
+    UserSessionSwitchLeaveCritWithNonPaged(v5, v4, v7);
   }
-  return v8;
+  return v6;
 }

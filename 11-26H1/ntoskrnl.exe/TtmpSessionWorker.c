@@ -23,7 +23,7 @@ void __fastcall TtmpSessionWorker(unsigned int *a1)
   unsigned int v2; // r14d
   unsigned int v3; // esi
   unsigned int v4; // ebx
-  unsigned int v5; // r15d
+  int v5; // r15d
   unsigned int v6; // ebx
   unsigned int v7; // eax
   unsigned int v8; // eax
@@ -49,7 +49,7 @@ void __fastcall TtmpSessionWorker(unsigned int *a1)
     {
       break;
     }
-    TtmiLogSessionWorkerPass(v2, v6, v5);
+    TtmiLogSessionWorkerPass(v2, v6);
     if ( (v6 & 2) != 0 )
     {
       TtmiSessionTerminalListWorker(a1, &v11, &v12);

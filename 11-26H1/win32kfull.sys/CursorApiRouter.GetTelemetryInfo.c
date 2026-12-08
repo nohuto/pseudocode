@@ -23,76 +23,74 @@ void __fastcall CursorApiRouter::GetTelemetryInfo(CursorApiRouter *this, struct 
   __int128 v13; // xmm0
   __int64 v14; // rax
   __int64 UserSessionState; // rax
-  int v16; // ecx
-  int v17; // edx
-  __int64 v18; // r8
-  int v19; // edx
-  int v20; // ecx
-  __int64 v21; // r8
-  __int64 v22; // rdi
-  Gre::Base *v23; // rcx
-  __int128 v24; // xmm1
-  __int16 v25; // ax
-  Gre::Base *v26; // rcx
+  __int64 v16; // rcx
+  __int64 v17; // rdx
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rdi
+  Gre::Base *v21; // rcx
+  __int128 v22; // xmm1
+  __int16 v23; // ax
+  Gre::Base *v24; // rcx
   unsigned int BitmapBits; // eax
-  unsigned int v28; // esi
-  __int64 v29; // rax
-  void *v30; // r14
-  Gre::Base *v31; // rcx
-  __m128i v32; // xmm2
-  __int128 v33; // xmm0
-  __m128i v34; // xmm1
-  unsigned __int64 v35; // r14
-  unsigned __int64 v36; // rsi
-  unsigned int *v37; // rax
-  unsigned int *v38; // r15
-  struct tagBITMAP v39; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v40; // [rsp+40h] [rbp-C0h]
-  __int64 v41; // [rsp+48h] [rbp-B8h]
-  __int64 v42; // [rsp+50h] [rbp-B0h]
-  __int64 v43; // [rsp+58h] [rbp-A8h]
-  _OWORD v44[3]; // [rsp+60h] [rbp-A0h] BYREF
-  __int128 v45; // [rsp+90h] [rbp-70h]
-  __int128 v46; // [rsp+A0h] [rbp-60h]
-  __int128 v47; // [rsp+B0h] [rbp-50h]
-  _OWORD v48[6]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v49; // [rsp+120h] [rbp+20h]
-  unsigned int v50; // [rsp+160h] [rbp+60h] BYREF
+  unsigned int v26; // esi
+  __int64 v27; // rax
+  void *v28; // r14
+  Gre::Base *v29; // rcx
+  __m128i v30; // xmm2
+  __int128 v31; // xmm0
+  __m128i v32; // xmm1
+  unsigned __int64 v33; // r14
+  unsigned __int64 v34; // rsi
+  unsigned int *v35; // rax
+  unsigned int *v36; // r15
+  struct tagBITMAP v37; // [rsp+20h] [rbp-E0h] BYREF
+  __int64 v38; // [rsp+40h] [rbp-C0h]
+  __int64 v39; // [rsp+48h] [rbp-B8h]
+  __int64 v40; // [rsp+50h] [rbp-B0h]
+  __int64 v41; // [rsp+58h] [rbp-A8h]
+  _OWORD v42[3]; // [rsp+60h] [rbp-A0h] BYREF
+  __int128 v43; // [rsp+90h] [rbp-70h]
+  __int128 v44; // [rsp+A0h] [rbp-60h]
+  __int128 v45; // [rsp+B0h] [rbp-50h]
+  _OWORD v46[6]; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v47; // [rsp+120h] [rbp+20h]
+  unsigned int v48; // [rsp+160h] [rbp+60h] BYREF
 
-  memset(v48, 0, sizeof(v48));
+  memset(v46, 0, sizeof(v46));
+  v38 = 0LL;
+  v39 = 0LL;
   v40 = 0LL;
   v41 = 0LL;
-  v42 = 0LL;
+  memset(v42, 0, sizeof(v42));
   v43 = 0LL;
-  memset(v44, 0, sizeof(v44));
+  v44 = 0LL;
   v45 = 0LL;
-  v46 = 0LL;
   v47 = 0LL;
-  v49 = 0LL;
   *(_OWORD *)a2 = 0u;
-  v3 = v44[0];
+  v3 = v42[0];
   *((_OWORD *)a2 + 1) = 0u;
-  v4 = v44[1];
+  v4 = v42[1];
   *((_OWORD *)a2 + 2) = v3;
-  v5 = v44[2];
+  v5 = v42[2];
   *((_OWORD *)a2 + 3) = v4;
-  v6 = v45;
+  v6 = v43;
   *((_OWORD *)a2 + 4) = v5;
-  v7 = v46;
+  v7 = v44;
   *((_OWORD *)a2 + 5) = v6;
   *((_OWORD *)a2 + 6) = v7;
-  v8 = v48[0];
-  *((_OWORD *)a2 + 7) = v47;
-  v9 = v48[1];
+  v8 = v46[0];
+  *((_OWORD *)a2 + 7) = v45;
+  v9 = v46[1];
   *((_OWORD *)a2 + 8) = v8;
-  v10 = v48[2];
+  v10 = v46[2];
   *((_OWORD *)a2 + 9) = v9;
-  v11 = v48[3];
+  v11 = v46[3];
   *((_OWORD *)a2 + 10) = v10;
-  v12 = v48[4];
+  v12 = v46[4];
   *((_OWORD *)a2 + 11) = v11;
-  v13 = v48[5];
-  v14 = v49;
+  v13 = v46[5];
+  v14 = v47;
   *((_OWORD *)a2 + 12) = v12;
   *((_OWORD *)a2 + 13) = v13;
   *((_QWORD *)a2 + 28) = v14;
@@ -108,83 +106,83 @@ void __fastcall CursorApiRouter::GetTelemetryInfo(CursorApiRouter *this, struct 
   *(_OWORD *)((char *)a2 + 44) = *((_OWORD *)this + 6);
   *(_OWORD *)((char *)a2 + 60) = *((_OWORD *)this + 7);
   *((_DWORD *)a2 + 19) = *((_DWORD *)this + 32);
-  UserSessionState = W32GetUserSessionState((int)a2 + 128, 128, this);
+  UserSessionState = W32GetUserSessionState((char *)a2 + 128, 128LL);
   v16 = *(_DWORD *)(UserSessionState + 68148) >> 14;
   LOBYTE(v16) = (*(_DWORD *)(UserSessionState + 68148) & 0x4000) != 0;
   *((_BYTE *)a2 + 25) = v16;
-  if ( *(_QWORD *)(W32GetUserSessionState(v16, v17, v18) + 37504) )
+  if ( *(_QWORD *)(W32GetUserSessionState(v16, v17) + 37504) )
   {
-    v22 = *(_QWORD *)(W32GetUserSessionState(v20, v19, v21) + 37504);
-    *((_OWORD *)a2 + 5) = *(_OWORD *)(v22 + 80);
-    *((_OWORD *)a2 + 6) = *(_OWORD *)(v22 + 96);
-    *((_OWORD *)a2 + 7) = *(_OWORD *)(v22 + 112);
-    *((_QWORD *)a2 + 16) = *(_QWORD *)(v22 + 128);
-    v23 = *(Gre::Base **)(v22 + 88);
-    if ( v23 )
+    v20 = *(_QWORD *)(W32GetUserSessionState(v19, v18) + 37504);
+    *((_OWORD *)a2 + 5) = *(_OWORD *)(v20 + 80);
+    *((_OWORD *)a2 + 6) = *(_OWORD *)(v20 + 96);
+    *((_OWORD *)a2 + 7) = *(_OWORD *)(v20 + 112);
+    *((_QWORD *)a2 + 16) = *(_QWORD *)(v20 + 128);
+    v21 = *(Gre::Base **)(v20 + 88);
+    if ( v21 )
     {
-      memset(&v39, 0, sizeof(v39));
-      if ( (unsigned int)GreExtGetObjectW(v23, 32, (__int64)&v39) )
+      memset(&v37, 0, sizeof(v37));
+      if ( (unsigned int)GreExtGetObjectW(v21, 32, (__int64)&v37) )
       {
-        v24 = *(_OWORD *)&v39.bmPlanes;
-        v25 = _mm_cvtsi128_si32(*(__m128i *)&v39.bmPlanes);
-        *(_OWORD *)((char *)a2 + 136) = *(_OWORD *)&v39.bmType;
-        *(_OWORD *)((char *)a2 + 152) = v24;
-        if ( v25 == 1 && v39.bmBitsPixel == 1 )
+        v22 = *(_OWORD *)&v37.bmPlanes;
+        v23 = _mm_cvtsi128_si32(*(__m128i *)&v37.bmPlanes);
+        *(_OWORD *)((char *)a2 + 136) = *(_OWORD *)&v37.bmType;
+        *(_OWORD *)((char *)a2 + 152) = v22;
+        if ( v23 == 1 && v37.bmBitsPixel == 1 )
         {
-          v26 = *(Gre::Base **)(v22 + 88);
-          v50 = 0;
-          BitmapBits = GreGetBitmapBits(v26, 0, 0LL, &v50);
-          v28 = BitmapBits;
+          v24 = *(Gre::Base **)(v20 + 88);
+          v48 = 0;
+          BitmapBits = GreGetBitmapBits(v24, 0, 0LL, &v48);
+          v26 = BitmapBits;
           if ( BitmapBits )
           {
-            v29 = Win32AllocPoolZInit(BitmapBits, 1129607282LL);
-            v30 = (void *)v29;
-            if ( v29 )
+            v27 = Win32AllocPoolZInit(BitmapBits, 1129607282LL);
+            v28 = (void *)v27;
+            if ( v27 )
             {
-              if ( (unsigned int)GreGetBitmapBits(*(Gre::Base **)(v22 + 88), v28, v29, &v50) == v28 )
+              if ( (unsigned int)GreGetBitmapBits(*(Gre::Base **)(v20 + 88), v26, v27, &v48) == v26 )
               {
-                *((_QWORD *)a2 + 21) = v30;
-                *((_DWORD *)a2 + 44) = v28;
+                *((_QWORD *)a2 + 21) = v28;
+                *((_DWORD *)a2 + 44) = v26;
               }
               else
               {
-                Win32FreePool(v30);
+                Win32FreePool(v28);
               }
             }
           }
         }
       }
     }
-    v31 = *(Gre::Base **)(v22 + 96);
-    if ( v31 )
+    v29 = *(Gre::Base **)(v20 + 96);
+    if ( v29 )
     {
-      memset(&v39, 0, sizeof(v39));
-      if ( (unsigned int)GreExtGetObjectW(v31, 32, (__int64)&v39) )
+      memset(&v37, 0, sizeof(v37));
+      if ( (unsigned int)GreExtGetObjectW(v29, 32, (__int64)&v37) )
       {
-        v32 = *(__m128i *)&v39.bmType;
-        v33 = *(_OWORD *)&v39.bmPlanes;
-        v34 = *(__m128i *)&v39.bmType;
-        *(_OWORD *)((char *)a2 + 184) = *(_OWORD *)&v39.bmType;
-        *(_OWORD *)((char *)a2 + 200) = v33;
-        v35 = (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v32, 8))
-            * (unsigned __int64)(unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v34, 4));
-        if ( v35 <= 0xFFFFFFFF )
+        v30 = *(__m128i *)&v37.bmType;
+        v31 = *(_OWORD *)&v37.bmPlanes;
+        v32 = *(__m128i *)&v37.bmType;
+        *(_OWORD *)((char *)a2 + 184) = *(_OWORD *)&v37.bmType;
+        *(_OWORD *)((char *)a2 + 200) = v31;
+        v33 = (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v30, 8))
+            * (unsigned __int64)(unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v32, 4));
+        if ( v33 <= 0xFFFFFFFF )
         {
-          v36 = 4LL * (unsigned int)v35;
-          if ( v36 <= 0xFFFFFFFF )
+          v34 = 4LL * (unsigned int)v33;
+          if ( v34 <= 0xFFFFFFFF )
           {
-            v37 = (unsigned int *)Win32AllocPoolZInit((unsigned int)v36, 1129607282LL);
-            v38 = v37;
-            if ( v37 )
+            v35 = (unsigned int *)Win32AllocPoolZInit((unsigned int)v34, 1129607282LL);
+            v36 = v35;
+            if ( v35 )
             {
-              if ( CursorApiRouter::GetCursorColorPixels(*(_QWORD *)(v22 + 96), &v39, (unsigned int)v35, v37) )
+              if ( CursorApiRouter::GetCursorColorPixels(*(_QWORD *)(v20 + 96), &v37, v33, v35) )
               {
-                *((_QWORD *)a2 + 27) = v38;
-                *((_DWORD *)a2 + 56) = v36;
+                *((_QWORD *)a2 + 27) = v36;
+                *((_DWORD *)a2 + 56) = v34;
               }
               else
               {
-                Win32FreePool(v38);
+                Win32FreePool(v36);
               }
             }
           }

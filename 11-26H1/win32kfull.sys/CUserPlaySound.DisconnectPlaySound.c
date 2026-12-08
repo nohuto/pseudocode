@@ -7,10 +7,10 @@
  *     ?Disconnect@CUserPlaySound@@AEAAJXZ
  */
 
-RPC_STATUS __fastcall CUserPlaySound::DisconnectPlaySound(int a1, int a2, __int64 a3)
+RPC_STATUS __fastcall CUserPlaySound::DisconnectPlaySound(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   return CUserPlaySound::Disconnect(*(CUserPlaySound **)(UserSessionState + 71816));
 }

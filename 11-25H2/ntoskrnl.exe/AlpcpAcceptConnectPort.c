@@ -321,7 +321,7 @@ NTSTATUS __fastcall AlpcpAcceptConnectPort(
         }
         v32 = *(PVOID **)(v31 + 16);
         v33 = (signed __int64 *)(v32 - 2);
-        v34 = KeAbPreAcquire((__int64)(v32 - 2), 0LL, 0LL);
+        v34 = KeAbPreAcquire((__int64)(v32 - 2), 0LL);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)v32 - 2, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx((signed __int64 *)v32 - 2, 0, v34, (__int64)(v32 - 2));
@@ -374,7 +374,7 @@ LABEL_52:
           }
           if ( !a9 )
           {
-            v38 = KeAbPreAcquire(v37 + 352, 0LL, 0LL);
+            v38 = KeAbPreAcquire(v37 + 352, 0LL);
             v39 = v38;
             if ( _interlockedbittestandset64((volatile signed __int32 *)(v37 + 352), 0LL) )
             {

@@ -21,9 +21,7 @@ winrt::Windows::Internal::Shell::implementation::MeetAndChatManager *__fastcall 
   _QWORD *v2; // rbx
   _QWORD *v3; // rsi
   _QWORD *v4; // rbx
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v8[5]; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v6[5]; // [rsp+30h] [rbp-28h] BYREF
 
   *((_QWORD *)this + 1) = &winrt::impl::produce<winrt::Windows::Internal::Shell::implementation::MeetAndChatManager,winrt::Windows::Internal::Shell::IMeetAndChatManager>::`vftable';
   *(_QWORD *)this = &Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::IBaseExperienceManager *,Windows::Internal::Shell::Experience::IVisibilityChangedEventArgs *>::`vftable';
@@ -67,18 +65,15 @@ winrt::Windows::Internal::Shell::implementation::MeetAndChatManager *__fastcall 
     (__int128 *)&SID_MeetAndChatManager);
   v4 = operator new(144LL);
   memset_0(v4, 0, 0x90uLL);
-  winrt::Windows::Internal::Shell::implementation::MeetAndChatIris::MeetAndChatIris(
-    (winrt::Windows::Internal::Shell::implementation::MeetAndChatIris *)v4,
-    v5,
-    v6);
+  winrt::Windows::Internal::Shell::implementation::MeetAndChatIris::MeetAndChatIris((winrt::Windows::Internal::Shell::implementation::MeetAndChatIris *)v4);
   *v4 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::implementation::MeetAndChatIris>::`vftable'{for `winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::MeetAndChatIris,std::tuple<IInspectable>>'};
   v4[1] = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::implementation::MeetAndChatIris>::`vftable'{for `winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::MeetAndChatIris,IInspectable>'};
-  v8[0] = (__int64)v4;
-  if ( (__int64 *)((char *)this + 288) == v8 )
+  v6[0] = (__int64)v4;
+  if ( (__int64 *)((char *)this + 288) == v6 )
   {
     if ( v4 )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v8);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v6);
     }
   }
   else

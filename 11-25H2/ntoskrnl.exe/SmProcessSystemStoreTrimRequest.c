@@ -107,7 +107,7 @@ LABEL_26:
       v11 = (volatile signed __int64 *)(ProcessPartition + 2152);
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v13 = KeAbPreAcquire(ProcessPartition + 2152, 0LL, 0LL);
+      v13 = KeAbPreAcquire(ProcessPartition + 2152, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(ProcessPartition + 2152), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(ProcessPartition + 2152), 0, v13, ProcessPartition + 2152);

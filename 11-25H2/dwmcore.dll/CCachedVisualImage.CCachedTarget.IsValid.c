@@ -35,7 +35,7 @@ bool __fastcall CCachedVisualImage::CCachedTarget::IsValid(CCachedVisualImage::C
   if ( (char *)v3 == (char *)CRenderTargetBitmap::IsValid )
   {
     v4 = v2 + 5;
-    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v2 + 5, 0LL) )
+    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v2 + 5) )
     {
       v5 = *v4;
       v6 = *(__int64 (__fastcall **)(CD2DBitmap *))(*(_QWORD *)v5 + 24LL);
@@ -45,7 +45,7 @@ bool __fastcall CCachedVisualImage::CCachedTarget::IsValid(CCachedVisualImage::C
       }
       else if ( v6 == CD2DBitmap::IsValid )
       {
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v5 + 13, 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v5 + 13) )
         {
           v11 = *(struct CD3DDevice *(__fastcall **)(CD2DResource *__hidden))(*(_QWORD *)v5 + 40LL);
           if ( v11 == CD2DResource::GetDevice )

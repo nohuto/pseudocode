@@ -14,16 +14,11 @@
  *     PrepareSentPointerMessageForClient
  */
 
-__int64 __fastcall xxxPointerCallHook(
-        unsigned int a1,
-        unsigned __int64 a2,
-        __int64 a3,
-        unsigned int a4,
-        unsigned int a5)
+__int64 __fastcall xxxPointerCallHook(int a1, unsigned __int64 a2, __int64 a3, int a4, unsigned int a5)
 {
   unsigned int v5; // edi
   __int128 *v7; // rbx
-  __int64 *v9; // rsi
+  __int16 *v9; // rsi
   _LIST_ENTRY *ThreadPointerData; // rbp
   unsigned int *v11; // r14
   struct _LIST_ENTRY *v12; // r15
@@ -45,28 +40,28 @@ __int64 __fastcall xxxPointerCallHook(
   v7 = (__int128 *)a3;
   v22 = 0LL;
   v23 = 0LL;
-  v9 = (__int64 *)(a3 + 16);
+  v9 = (__int16 *)(a3 + 16);
   ThreadPointerData = 0LL;
   v11 = (unsigned int *)(a3 + 8);
   v12 = (struct _LIST_ENTRY *)PtiCurrentShared();
   switch ( a4 )
   {
-    case 3u:
-      if ( (unsigned int)IsMiPPointerMessage(*v11, *v9) )
+    case 3:
+      if ( (unsigned int)IsMiPPointerMessage(*v11) )
       {
         return v5;
       }
-      ThreadPointerData = GetThreadPointerData(v12 + 71, *(_WORD *)v9, 0LL, 0LL);
+      ThreadPointerData = GetThreadPointerData(v12 + 71, *v9, 0LL, 0LL);
       break;
-    case 4u:
-      if ( (unsigned int)IsMiPPointerMessage(*(_DWORD *)v9, *(_QWORD *)v11) )
+    case 4:
+      if ( (unsigned int)IsMiPPointerMessage(*(_DWORD *)v9) )
       {
         return v5;
       }
       ThreadPointerData = *(_LIST_ENTRY **)v7;
       break;
-    case 0xCu:
-      if ( !(unsigned int)IsMiPPointerMessage(*((_DWORD *)v7 + 6), *v9) )
+    case 12:
+      if ( !(unsigned int)IsMiPPointerMessage(*((_DWORD *)v7 + 6)) )
       {
         ThreadPointerData = *(_LIST_ENTRY **)v11;
       }
@@ -85,7 +80,7 @@ __int64 __fastcall xxxPointerCallHook(
     {
       if ( a4 == 3 )
       {
-        if ( !(unsigned int)MakeThreadPointerHookData(v12 + 71, *(_WORD *)v9) )
+        if ( !(unsigned int)MakeThreadPointerHookData(v12 + 71, *v9) )
         {
           return v5;
         }

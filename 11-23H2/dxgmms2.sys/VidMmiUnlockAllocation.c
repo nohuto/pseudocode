@@ -37,7 +37,7 @@ void __fastcall VidMmiUnlockAllocation(PMDL *a1, __int64 a2, __int64 a3)
   {
     v8 = 0;
   }
-  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v6, 8001LL);
+  DXGETWPROFILER_BASE::PushProfilerEntry();
   MmUnlockPages(a1[1]);
   DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v6);
   if ( v8 && byte_1C0076A41 < 0 )

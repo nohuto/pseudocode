@@ -44,7 +44,7 @@ void xxxHandleVolumeUpDownCombo(void)
   {
     if ( VolumeUpDownComboSupported(v4, v3) )
     {
-      xxxUserBeep(0x1EEu, 200, 1);
+      xxxUserBeep(494LL, 200LL, 1);
       LOBYTE(v8) = 1;
       LOBYTE(v9) = 1;
       xxxDisplayDiagBlackScreenDetected(2LL, v9, v8, 0LL, 0LL);

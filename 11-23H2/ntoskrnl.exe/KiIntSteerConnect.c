@@ -37,47 +37,46 @@ __int64 __fastcall KiIntSteerConnect(__int64 *a1, unsigned int a2, __int64 a3, _
   __int64 v22; // rax
   __int16 v23; // cx
   __int64 *v24; // rax
-  __int64 v25; // r8
-  __int64 v26; // rbx
-  __int64 **v27; // rax
-  __int64 v29; // rcx
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // rdx
+  __int64 v25; // rbx
+  __int64 **v26; // rax
+  __int64 v28; // rcx
+  __int64 v29; // rdx
+  __int64 v30; // rcx
+  __int64 v31; // rdx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v36; // eax
-  char v37; // [rsp+40h] [rbp-20h] BYREF
-  KIRQL v38; // [rsp+41h] [rbp-1Fh]
-  int v39; // [rsp+44h] [rbp-1Ch] BYREF
-  int v40; // [rsp+48h] [rbp-18h] BYREF
-  __int128 v41; // [rsp+50h] [rbp-10h] BYREF
+  int v35; // eax
+  char v36; // [rsp+40h] [rbp-20h] BYREF
+  KIRQL v37; // [rsp+41h] [rbp-1Fh]
+  int v38; // [rsp+44h] [rbp-1Ch] BYREF
+  int v39; // [rsp+48h] [rbp-18h] BYREF
+  __int128 v40; // [rsp+50h] [rbp-10h] BYREF
 
   v5 = a2;
   v6 = KiIntSteerEtwHandle == 0;
-  v37 = 0;
+  v36 = 0;
+  v38 = 0;
   v39 = 0;
-  v40 = 0;
-  v41 = 0LL;
+  v40 = 0LL;
   *a4 = 0;
   if ( v6 )
   {
     EtwRegister(&INTSTEER_ETW_PROVIDER, KiIntSteerEventTraceControlCallback, 0LL, &KiIntSteerEtwHandle);
   }
-  if ( (int)KiIntSteerGetLineInformation((int *)a3, &v39, &v37) < 0 )
+  if ( (int)KiIntSteerGetLineInformation((int *)a3, &v38, &v36) < 0 )
   {
-    v29 = *(unsigned __int16 *)(a3 + 32);
-    v30 = *(_QWORD *)(a3 + 24);
-    if ( LOWORD(KiIntSteerAffinitizedInterrupts[0]) <= (unsigned __int16)v29 )
+    v28 = *(unsigned __int16 *)(a3 + 32);
+    v29 = *(_QWORD *)(a3 + 24);
+    if ( LOWORD(KiIntSteerAffinitizedInterrupts[0]) <= (unsigned __int16)v28 )
     {
-      if ( HIWORD(KiIntSteerAffinitizedInterrupts[0]) <= (unsigned __int16)v29 )
+      if ( HIWORD(KiIntSteerAffinitizedInterrupts[0]) <= (unsigned __int16)v28 )
       {
         return 0LL;
       }
-      LOWORD(KiIntSteerAffinitizedInterrupts[0]) = v29 + 1;
+      LOWORD(KiIntSteerAffinitizedInterrupts[0]) = v28 + 1;
     }
-    *(_QWORD *)&KiIntSteerAffinitizedInterrupts[2 * v29 + 2] |= v30;
+    *(_QWORD *)&KiIntSteerAffinitizedInterrupts[2 * v28 + 2] |= v29;
     return 0LL;
   }
   Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x98uLL, 'krTI');
@@ -90,7 +89,7 @@ __int64 __fastcall KiIntSteerConnect(__int64 *a1, unsigned int a2, __int64 a3, _
   *((_DWORD *)Pool2 + 6) = v5;
   Pool2[5] = 0LL;
   Pool2[6] = 0LL;
-  *((_BYTE *)Pool2 + 56) = v37;
+  *((_BYTE *)Pool2 + 56) = v36;
   *((_OWORD *)Pool2 + 4) = *(_OWORD *)a3;
   *((_OWORD *)Pool2 + 5) = *(_OWORD *)(a3 + 16);
   *((_OWORD *)Pool2 + 6) = *(_OWORD *)(a3 + 32);
@@ -114,7 +113,7 @@ __int64 __fastcall KiIntSteerConnect(__int64 *a1, unsigned int a2, __int64 a3, _
     while ( v12 );
   }
   v14 = KeAcquireSpinLockRaiseToDpc(&KiIntTrackSpinlock);
-  v38 = v14;
+  v37 = v14;
   if ( !*(_DWORD *)a3 )
   {
     v15 = KiIntTrackRootList;
@@ -123,7 +122,7 @@ __int64 __fastcall KiIntSteerConnect(__int64 *a1, unsigned int a2, __int64 a3, _
       while ( 1 )
       {
         v16 = *(_DWORD *)(v15 + 32);
-        if ( v16 == v39 && v16 != -1 )
+        if ( v16 == v38 && v16 != -1 )
         {
           break;
         }
@@ -140,19 +139,19 @@ __int64 __fastcall KiIntSteerConnect(__int64 *a1, unsigned int a2, __int64 a3, _
       *(_BYTE *)(*(_QWORD *)(v15 + 200) + 16LL) = 0;
       *(_DWORD *)(v15 + 128) = 0;
       *(_BYTE *)(v15 + 132) = 0;
-      v31 = *(unsigned __int16 *)(a3 + 32);
-      v32 = *(_QWORD *)(a3 + 24);
-      if ( LOWORD(KiIntSteerAffinitizedInterrupts[0]) <= (unsigned __int16)v31 )
+      v30 = *(unsigned __int16 *)(a3 + 32);
+      v31 = *(_QWORD *)(a3 + 24);
+      if ( LOWORD(KiIntSteerAffinitizedInterrupts[0]) <= (unsigned __int16)v30 )
       {
-        if ( HIWORD(KiIntSteerAffinitizedInterrupts[0]) <= (unsigned __int16)v31 )
+        if ( HIWORD(KiIntSteerAffinitizedInterrupts[0]) <= (unsigned __int16)v30 )
         {
 LABEL_24:
           v18 = 0;
           goto LABEL_25;
         }
-        LOWORD(KiIntSteerAffinitizedInterrupts[0]) = v31 + 1;
+        LOWORD(KiIntSteerAffinitizedInterrupts[0]) = v30 + 1;
       }
-      *(_QWORD *)&KiIntSteerAffinitizedInterrupts[2 * v31 + 2] |= v32;
+      *(_QWORD *)&KiIntSteerAffinitizedInterrupts[2 * v30 + 2] |= v31;
       goto LABEL_24;
     }
   }
@@ -160,11 +159,11 @@ LABEL_12:
   v15 = (__int64)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0xE0uLL, 'krTI');
   if ( v15 )
   {
-    v18 = KiIntSteerChooseInitialTargetProcessors(a1, (unsigned int)v5, a3, v17, v37, (__int64)&v41, &v40);
+    v18 = KiIntSteerChooseInitialTargetProcessors(a1, (unsigned int)v5, a3, v17, v36, (__int64)&v40, &v39);
     if ( v18 >= 0 )
     {
       memset((void *)v15, 0, 0xE0uLL);
-      v20 = v39;
+      v20 = v38;
       *(_QWORD *)(v15 + 24) = v15 + 16;
       *(_QWORD *)(v15 + 16) = v15 + 16;
       *(_DWORD *)(v15 + 32) = v20;
@@ -172,13 +171,13 @@ LABEL_12:
       *(_QWORD *)(v15 + 152) = 0LL;
       v21 = *(_WORD *)(a3 + 32);
       *(_QWORD *)(v15 + 136) = 0LL;
-      *(_DWORD *)(v15 + 128) = v40;
-      v22 = v41;
-      *(_QWORD *)(v15 + 160) = v41;
+      *(_DWORD *)(v15 + 128) = v39;
+      v22 = v40;
+      *(_QWORD *)(v15 + 160) = v40;
       *(_QWORD *)(v15 + 176) = v22;
       *(_WORD *)(v15 + 144) = v21;
-      v23 = WORD4(v41);
-      *(_WORD *)(v15 + 168) = WORD4(v41);
+      v23 = WORD4(v40);
+      *(_WORD *)(v15 + 168) = WORD4(v40);
       *(_WORD *)(v15 + 184) = v23;
       v6 = *(_DWORD *)(v15 + 128) == 2;
       *(_OWORD *)(v15 + 40) = *(_OWORD *)a3;
@@ -204,25 +203,25 @@ LABEL_12:
       KiIntSteerUpdateDeviceInterruptMask(v15 + 160, 0, v19);
       if ( *(_DWORD *)(v15 + 128) )
       {
-        KiIntSteerSetDestination(v15, v15 + 160, v25);
+        KiIntSteerSetDestination(v15, v15 + 160);
         *a4 = 1;
         *(_WORD *)(a5 + 8) = *(_WORD *)(v15 + 168);
         *(_QWORD *)a5 = *(_QWORD *)(v15 + 160);
       }
-      v14 = v38;
+      v14 = v37;
     }
     if ( !v18 )
     {
 LABEL_25:
       v10[2] = v15;
-      v26 = v15 + 16;
-      v27 = *(__int64 ***)(v26 + 8);
-      if ( *v27 == (__int64 *)v26 )
+      v25 = v15 + 16;
+      v26 = *(__int64 ***)(v25 + 8);
+      if ( *v26 == (__int64 *)v25 )
       {
-        *v10 = v26;
-        v10[1] = (__int64)v27;
-        *v27 = v10;
-        *(_QWORD *)(v26 + 8) = v10;
+        *v10 = v25;
+        v10[1] = (__int64)v26;
+        *v26 = v10;
+        *(_QWORD *)(v25 + 8) = v10;
         KiIntSteerLogState((__int64)v10, (const EVENT_DESCRIPTOR *)PPM_ETW_INTERRUPT_STEERING_STATE_CONNECT);
         goto LABEL_27;
       }
@@ -244,9 +243,9 @@ LABEL_27:
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v36 = ~(unsigned __int16)(-1LL << (v14 + 1));
-      v6 = (v36 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v36;
+      v35 = ~(unsigned __int16)(-1LL << (v14 + 1));
+      v6 = (v35 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v35;
       if ( v6 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);

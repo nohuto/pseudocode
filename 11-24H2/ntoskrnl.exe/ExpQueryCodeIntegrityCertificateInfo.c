@@ -21,7 +21,6 @@ __int64 __fastcall ExpQueryCodeIntegrityCertificateInfo(void *a1, int a2)
   unsigned int v4; // r12d
   int v5; // edi
   NTSTATUS v6; // eax
-  __int64 QuadPart; // rbx
   HANDLE Handle; // [rsp+50h] [rbp-19h] BYREF
   PVOID Object; // [rsp+58h] [rbp-11h] BYREF
   LARGE_INTEGER FileSize; // [rsp+60h] [rbp-9h] BYREF
@@ -87,7 +86,6 @@ __int64 __fastcall ExpQueryCodeIntegrityCertificateInfo(void *a1, int a2)
         v5 = ZwCreateSection(&SectionHandle, 4u, &ObjectAttributes, 0LL, 2u, 0x8000000u, FileHandle);
         if ( v5 >= 0 )
         {
-          QuadPart = FileSize.QuadPart;
           ViewSize = FileSize.QuadPart;
           v5 = ZwMapViewOfSection(
                  SectionHandle,
@@ -105,7 +103,7 @@ __int64 __fastcall ExpQueryCodeIntegrityCertificateInfo(void *a1, int a2)
             BaseAddress = 0LL;
             goto LABEL_10;
           }
-          v5 = SeValidateFileAsImageType(v4, (__int64)BaseAddress, QuadPart);
+          v5 = SeValidateFileAsImageType(v4);
         }
         else
         {

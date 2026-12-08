@@ -41,7 +41,7 @@ __int64 __fastcall CapabilityUtils::GetDeviceObjectBooleanValue(
   LOBYTE(a3->fmtid.Data1) = 0;
   if ( dword_180555640 > *(_DWORD *)(v8 + 4) )
   {
-    Init_thread_header(&dword_180555640, 4LL, a3, a4);
+    Init_thread_header(&dword_180555640);
     if ( dword_180555640 == -1 )
     {
       dword_180554E74 = 0;

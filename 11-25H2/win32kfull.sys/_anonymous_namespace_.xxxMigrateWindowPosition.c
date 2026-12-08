@@ -194,7 +194,7 @@ char __fastcall anonymous_namespace_::xxxMigrateWindowPosition(
       v30 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v29 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        StateString = AdvancedWindowPos::GetStateString(v68, v19, 0LL);
+        StateString = AdvancedWindowPos::GetStateString(v68);
         v34 = W32GetUserSessionState(v33, v32);
         WPP_RECORDER_AND_TRACE_SF_s(
           WPP_GLOBAL_Control->Logger,

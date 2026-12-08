@@ -27,7 +27,7 @@ __int64 __fastcall PopDirectedDripsDiagBroadcastTreeBegin(__int64 a1, unsigned _
   int v16; // eax
 
   *a3 = 0LL;
-  v6 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL);
   v8 = v6;
   if ( v7 )

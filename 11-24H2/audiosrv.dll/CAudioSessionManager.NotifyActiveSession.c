@@ -83,7 +83,7 @@ void __fastcall CAudioSessionManager::NotifyActiveSession(CAudioSessionManager *
       }
       *v15 = 0;
     }
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)this + 240, v10) )
+    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)this + 240) )
     {
       v16 = *(char **)v16;
     }

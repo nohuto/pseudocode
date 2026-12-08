@@ -30,43 +30,40 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
   _KEVENT *v12; // rcx
   _KEVENT *v13; // r13
   __int64 result; // rax
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  unsigned __int64 v18; // rax
+  unsigned __int64 v15; // rax
   unsigned __int64 OldIrql; // rbx
-  int v20; // ecx
+  int v17; // ecx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v24; // edx
-  bool v25; // zf
-  __int64 *v26; // [rsp+30h] [rbp-98h]
-  __int64 v27; // [rsp+38h] [rbp-90h]
-  __int64 v28; // [rsp+40h] [rbp-88h]
+  int v21; // edx
+  bool v22; // zf
+  __int64 *v23; // [rsp+30h] [rbp-98h]
+  __int64 v24; // [rsp+38h] [rbp-90h]
+  __int64 v25; // [rsp+40h] [rbp-88h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-80h] BYREF
-  __int128 v30; // [rsp+60h] [rbp-68h]
-  __int64 v31; // [rsp+70h] [rbp-58h]
-  char v32; // [rsp+D0h] [rbp+8h]
-  unsigned int v33; // [rsp+D8h] [rbp+10h] BYREF
-  __int64 v34; // [rsp+E0h] [rbp+18h] BYREF
-  _KEVENT *v35; // [rsp+E8h] [rbp+20h]
+  __int128 v27; // [rsp+60h] [rbp-68h]
+  __int64 v28; // [rsp+70h] [rbp-58h]
+  char v29; // [rsp+D0h] [rbp+8h]
+  unsigned int v30; // [rsp+D8h] [rbp+10h] BYREF
+  __int64 v31; // [rsp+E0h] [rbp+18h] BYREF
+  _KEVENT *v32; // [rsp+E8h] [rbp+20h]
 
-  v33 = 0;
-  v30 = 0LL;
+  v30 = 0;
+  v27 = 0LL;
   v2 = (_KEVENT *)a1[9];
   v3 = (__int64 *)a1[3];
   v4 = a1[2];
   v5 = *((_BYTE *)a1 + 132);
   v6 = (int *)a1[14];
-  v31 = 0LL;
+  v28 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v27 = *a1;
-  v28 = a1[1];
-  v32 = *((_BYTE *)a1 + 133);
-  v34 = 0LL;
-  v35 = v2;
-  v26 = v3;
+  v24 = *a1;
+  v25 = a1[1];
+  v29 = *((_BYTE *)a1 + 133);
+  v31 = 0LL;
+  v32 = v2;
+  v23 = v3;
   if ( *((_BYTE *)a1 + 192) && !*((_BYTE *)a1 + 193) )
   {
     a1[25] = a1[5];
@@ -79,26 +76,26 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
     VirtualAddressIfMapped = CcGetVirtualAddressIfMapped(
                                (_QWORD *)v4,
                                a1[5] + *((unsigned int *)a1 + 12) - (unsigned __int64)v7,
-                               &v34,
-                               &v33);
-    v9 = v33;
+                               &v31,
+                               &v30);
+    v9 = v30;
     if ( VirtualAddressIfMapped )
     {
-      if ( v33 > v7 )
+      if ( v30 > v7 )
       {
         v9 = v7;
-        v33 = v7;
+        v30 = v7;
       }
       v10 = ((unsigned __int8)MmSetAddressRangeModifiedEx(VirtualAddressIfMapped, v9) || *((_DWORD *)a1 + 15))
          && a1[5] + *((unsigned int *)a1 + 12) < *(_QWORD *)(v4 + 40)
          && (*(_DWORD *)(v4 + 276) & 0xF) != 0
          && v5
-         && !v32
+         && !v29
          && (*(_DWORD *)(v4 + 152) & 0x200) == 0
          && !*(_BYTE *)a1[23];
       *((_DWORD *)a1 + 15) = v10;
-      v11 = *(_QWORD *)(v34 + 8);
-      if ( !(unsigned __int16)_InterlockedDecrement((volatile signed __int32 *)(v34 + 16)) )
+      v11 = *(_QWORD *)(v31 + 8);
+      if ( !(unsigned __int16)_InterlockedDecrement((volatile signed __int32 *)(v31 + 16)) )
       {
         v12 = *(_KEVENT **)(v11 + 192);
         if ( v12 )
@@ -110,30 +107,30 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
     }
     else
     {
-      if ( v33 > v7 )
+      if ( v30 > v7 )
       {
         v9 = v7;
       }
-      v33 = v9;
+      v30 = v9;
     }
-    v7 -= v33;
+    v7 -= v30;
   }
   while ( v7 );
   __addgsdword(0x8468u, *((_DWORD *)a1 + 15));
-  v13 = v35;
+  v13 = v32;
   if ( *((_DWORD *)a1 + 15) )
   {
-    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v27 + 768), &LockHandle);
-    v18 = (unsigned __int64)*((unsigned int *)a1 + 12) >> 12;
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v24 + 768), &LockHandle);
+    v15 = (unsigned __int64)*((unsigned int *)a1 + 12) >> 12;
     if ( CcEnablePerVolumeLazyWriter )
     {
-      *(_QWORD *)(v28 + 1096) += v18;
+      *(_QWORD *)(v25 + 1096) += v15;
     }
     else
     {
-      *(_QWORD *)(v27 + 1160) += v18;
+      *(_QWORD *)(v24 + 1160) += v15;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v15, v16, v17);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -145,10 +142,10 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v24 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v25 = (v24 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v24;
-        if ( v25 )
+        v21 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v22 = (v21 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v21;
+        if ( v22 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
@@ -164,18 +161,18 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
       CcPerfLogFlushSection(a1[21], v4, a1 + 5, *((_DWORD *)a1 + 12), *((_DWORD *)a1 + 14));
     }
     *v6 = v5 != 0 ? 0x80000016 : 0;
-    result = MmFlushSection(v26, (unsigned __int64 *)a1 + 5, *((unsigned int *)a1 + 12), v13, v6, *((_DWORD *)a1 + 14));
+    result = MmFlushSection(v23, (unsigned __int64 *)a1 + 5, *((unsigned int *)a1 + 12), v13, v6, *((_DWORD *)a1 + 14));
     if ( (int)result < 0 )
     {
-      v20 = *v6;
+      v17 = *v6;
       if ( v5 )
       {
-        if ( v20 != -2147483626 )
+        if ( v17 != -2147483626 )
         {
           return result;
         }
       }
-      else if ( v20 )
+      else if ( v17 )
       {
         return result;
       }

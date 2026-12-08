@@ -19,7 +19,7 @@ __int64 *__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short
         int a4)
 {
   int v4; // esi
-  __int64 v7; // rdx
+  int v7; // edx
   int v8; // r8d
   int v9; // eax
   int v10; // edi
@@ -32,18 +32,18 @@ __int64 *__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short
   {
     v4 = a3;
   }
-  v7 = 0LL;
+  v7 = 0;
   if ( a4 >= 0 )
   {
-    v7 = (unsigned int)a4;
+    v7 = a4;
   }
-  if ( 0x7FFFFFFF - v4 < (int)v7 )
+  if ( 0x7FFFFFFF - v4 < v7 )
   {
     goto LABEL_21;
   }
   v8 = *(_DWORD *)(*a1 - 16LL);
   v9 = v8 - v4;
-  if ( (int)v7 + v4 <= v8 )
+  if ( v7 + v4 <= v8 )
   {
     v9 = v7;
   }
@@ -54,7 +54,7 @@ __int64 *__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short
   }
   if ( !v4 && v10 == v8 )
   {
-    *a2 = (__int64)(ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*a1 - 24LL), v7) + 6);
+    *a2 = (__int64)(ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*a1 - 24LL)) + 6);
     return a2;
   }
   Manager = (__int64 (__fastcall ***)(_QWORD, _QWORD, __int64))ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::GetManager(a1);

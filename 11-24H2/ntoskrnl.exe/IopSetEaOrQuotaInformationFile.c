@@ -94,7 +94,7 @@ __int64 __fastcall IopSetEaOrQuotaInformationFile(void *a1, unsigned __int64 a2,
       v15 = KeGetCurrentThread();
       --v15->KernelApcDisable;
       v16 = (volatile __int32 *)SiloContext;
-      v17 = (char *)KeAbPreAcquire((__int64)SiloContext + 128, 0LL, 0LL);
+      v17 = (char *)KeAbPreAcquire((__int64)SiloContext + 128, 0LL);
       a5 = 0;
       if ( _InterlockedExchange(v16 + 29, 1) )
       {

@@ -71,11 +71,11 @@ LABEL_16:
             *(_QWORD *)a1 = v6;
             goto LABEL_45;
           }
-          MiPrefetchReleasePreallocatedPages(a1, a2, (__int64)a3, 0LL);
+          MiPrefetchReleasePreallocatedPages(a1, a2, (__int64)a3, 0);
         }
         *(_QWORD *)(a1 + 8) = 0LL;
         if ( *(_DWORD *)(a1 + 16)
-          || (v19 = MiAcquireNonPagedResources(a3, 0x200uLL, 1024LL, 6LL), (*(_DWORD *)(a1 + 16) = v19 >= 0) != 0) )
+          || (v19 = MiAcquireNonPagedResources(a3, 0x200uLL, 1024LL, 6u), (*(_DWORD *)(a1 + 16) = v19 >= 0) != 0) )
         {
           v20 = *(_DWORD *)(a1 + 40);
           if ( v20 )
@@ -142,7 +142,7 @@ LABEL_16:
          + 1
          - v6 >= 0x200000
         && ((v14 >> 12) & 0x7F) != 0
-        && (unsigned int)MiProtectionToCacheAttribute((v14 >> 7) & 0x1F, v12) == 1 )
+        && (unsigned int)MiProtectionToCacheAttribute((v14 >> 7) & 0x1F) == 1 )
       {
         v17 = *(unsigned int *)(v13 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v13 + 32) << 32);
         *(_QWORD *)(a1 + 32) = v16;
@@ -160,7 +160,7 @@ LABEL_16:
 LABEL_45:
     if ( !*(_QWORD *)a1 )
     {
-      MiPrefetchReleasePreallocatedPages(a1, a2, (__int64)a3, 0LL);
+      MiPrefetchReleasePreallocatedPages(a1, a2, (__int64)a3, 0);
     }
   }
 }

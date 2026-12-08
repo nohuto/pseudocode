@@ -24,7 +24,7 @@ char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
   bool v14; // zf
   signed __int32 v15[14]; // [rsp+0h] [rbp-38h] BYREF
 
-  if ( !(unsigned __int8)RtlpIsUtf8Process(a1, a2, a1) )
+  if ( !RtlpIsUtf8Process() )
   {
     _InterlockedOr(v15, 0);
     v5 = 1;

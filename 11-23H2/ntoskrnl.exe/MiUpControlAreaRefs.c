@@ -56,9 +56,9 @@ __int64 __fastcall MiUpControlAreaRefs(__int64 a1, int a2)
   int v31; // eax
   int v32; // esi
   __int64 v33; // rax
-  __int64 v34; // r9
   unsigned __int8 CurrentIrql; // al
-  struct _KPRCB *v36; // r10
+  struct _KPRCB *v35; // r10
+  _DWORD *v36; // r9
   int v37; // eax
   __int64 v38; // rdi
   __int64 v39; // rdx
@@ -280,25 +280,21 @@ LABEL_59:
       && (unsigned __int8)v25 <= 0xFu
       && CurrentIrql >= 2u )
     {
-      v36 = KeGetCurrentPrcb();
-      v34 = (__int64)v36->SchedulerAssist;
+      v35 = KeGetCurrentPrcb();
+      v36 = v35->SchedulerAssist;
       v37 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v25 + 1));
-      v9 = (v37 & *(_DWORD *)(v34 + 20)) == 0;
-      *(_DWORD *)(v34 + 20) &= v37;
+      v9 = (v37 & v36[5]) == 0;
+      v36[5] &= v37;
       if ( v9 )
       {
-        KiRemoveSystemWorkPriorityKick(v36);
+        KiRemoveSystemWorkPriorityKick(v35);
       }
     }
   }
   __writecr8(v25);
   if ( v30 )
   {
-    MiReturnCrossPartitionSectionCharges(
-      *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v4 + 60) & 0x3FF)),
-      v42,
-      v30,
-      v34);
+    MiReturnCrossPartitionSectionCharges(*(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v4 + 60) & 0x3FF)), v42, v30);
   }
   if ( !*(_QWORD *)(v4 + 64) )
   {

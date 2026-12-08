@@ -24,9 +24,9 @@ __int64 __fastcall DisplayID_IsValidVersion2(__int64 a1)
     if ( (int)DisplayID_Get_PRODUCT_IDENTIFICATION_BLOCK((const struct DisplayIDObj *)a1, &v5) >= 0 )
     {
       v5 = 0LL;
-      if ( (int)DisplayID_GetBlock((__int64 *)a1, 34, (unsigned __int8 **)&v5) >= 0 )
+      if ( (int)DisplayID_GetBlock((__int64 *)a1, 34, &v5) >= 0 )
       {
-        Block = DisplayID_GetBlock((__int64 *)a1, 33, (unsigned __int8 **)&v5);
+        Block = DisplayID_GetBlock((__int64 *)a1, 33, &v5);
         v4 = 0;
         if ( Block < 0 )
         {

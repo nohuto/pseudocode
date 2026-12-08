@@ -191,7 +191,7 @@ LABEL_13:
       v7 = a1;
       if ( CurrentThread )
       {
-        KeLeaveCriticalRegionThread((__int64)CurrentThread);
+        KeLeaveCriticalRegionThread();
         v15 = v34;
         v7 = a1;
       }

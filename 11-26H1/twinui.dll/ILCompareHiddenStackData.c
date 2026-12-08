@@ -25,7 +25,7 @@ __int64 __fastcall ILCompareHiddenStackData(const ITEMIDLIST *a1, const ITEMIDLI
   {
     if ( v5 )
     {
-      return (unsigned int)ILCompareHidden(a1, a2, -1091633133, 0LL);
+      return (unsigned int)ILCompareHidden(a1, a2, -1091633133);
     }
     else
     {

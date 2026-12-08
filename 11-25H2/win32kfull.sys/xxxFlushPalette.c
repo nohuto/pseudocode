@@ -14,5 +14,5 @@ __int64 __fastcall xxxFlushPalette(__int64 *a1, __int64 a2)
 
   UserSessionState = W32GetUserSessionState(a1, a2);
   GreRealizeDefaultPalette(*(Gre::Base **)(*(_QWORD *)(UserSessionState + 44480) + 64LL));
-  return xxxBroadcastPaletteChanged(a1, 1LL);
+  return xxxBroadcastPaletteChanged(a1);
 }

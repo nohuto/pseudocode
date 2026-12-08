@@ -17,35 +17,33 @@
  */
 
 __int64 __fastcall tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<tip_rapidjson::GenericValue<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>>>(
-        _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+        _QWORD *a1)
 {
-  __int64 v3; // rdx
-  LPVOID v5; // rax
-  unsigned __int64 v6; // rcx
-  unsigned __int64 v7; // rdx
+  __int64 v1; // rdx
+  LPVOID v3; // rax
+  unsigned __int64 v4; // rcx
+  unsigned __int64 v5; // rdx
 
-  v3 = a1[2];
-  if ( v3 )
+  v1 = a1[2];
+  if ( v1 )
   {
-    v6 = ((unsigned __int64)(a1[4] - v3 + 1) >> 1) + a1[4] - v3;
+    v4 = ((unsigned __int64)(a1[4] - v1 + 1) >> 1) + a1[4] - v1;
   }
   else
   {
     if ( !*a1 )
     {
-      v5 = operator new(1uLL);
-      v3 = a1[2];
-      *a1 = v5;
-      a1[1] = v5;
+      v3 = operator new(1uLL);
+      v1 = a1[2];
+      *a1 = v3;
+      a1[1] = v3;
     }
-    v6 = a1[5];
+    v4 = a1[5];
   }
-  v7 = a1[3] - v3 + 16;
-  if ( v6 >= v7 )
+  v5 = a1[3] - v1 + 16;
+  if ( v4 >= v5 )
   {
-    v7 = v6;
+    v5 = v4;
   }
-  return tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize(a1, v7, a3);
+  return tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Resize(a1, v5);
 }

@@ -511,7 +511,7 @@ LABEL_32:
   if ( (v2 & 0x8000000) != 0 )
   {
     --CurrentThread->SpecialApcDisable;
-    v23 = (char *)KeAbPreAcquire((__int64)(v12 + 5), 0LL, 0LL);
+    v23 = (char *)KeAbPreAcquire((__int64)(v12 + 5), 0LL);
     v73 = v23;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v12 + 10, 0LL) )
     {
@@ -545,7 +545,7 @@ LABEL_32:
         {
           v37 = (void *)*((_QWORD *)v36 - 5);
           v65 = (ULONG_PTR)v37;
-          MmLockPreChargedPagedPool((unsigned __int64)v37, 8LL * (unsigned int)*(v36 - 1));
+          MmLockPreChargedPagedPool((unsigned __int64)v37);
           v38 = *v36 & 0x3FFFFFFF | 0x40000000;
           *v36 = v38;
           if ( v72 )

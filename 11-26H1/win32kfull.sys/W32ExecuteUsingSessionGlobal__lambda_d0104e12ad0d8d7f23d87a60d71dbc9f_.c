@@ -11,35 +11,33 @@ __int64 __fastcall W32ExecuteUsingSessionGlobal__lambda_d0104e12ad0d8d7f23d87a60
 {
   __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  int v8; // ebx
+  int v6; // ebx
   __int64 ReferencedSessionProcessWithTag; // rax
-  void *v10; // rdi
+  void *v8; // rdi
   __int64 UserSessionState; // rax
-  __int64 v13; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v11; // [rsp+40h] [rbp+18h] BYREF
 
   if ( a1 == (unsigned int)W32GetCurrentWin32kSessionId() )
   {
-    UserSessionState = W32GetUserSessionState(v5, v4, v6, v7);
+    UserSessionState = W32GetUserSessionState(v5, v4);
     return lambda_d0104e12ad0d8d7f23d87a60d71dbc9f_::operator()(a2, UserSessionState);
   }
   else
   {
-    v13 = 0LL;
-    v8 = -1073741811;
-    ReferencedSessionProcessWithTag = W32GetReferencedSessionProcessWithTag(a1, 1198682965LL, (__int64)&v13);
-    v10 = (void *)ReferencedSessionProcessWithTag;
+    v11 = 0LL;
+    v6 = -1073741811;
+    ReferencedSessionProcessWithTag = W32GetReferencedSessionProcessWithTag(a1, 1198682965LL, (__int64)&v11);
+    v8 = (void *)ReferencedSessionProcessWithTag;
     if ( ReferencedSessionProcessWithTag )
     {
-      v8 = PsAcquireProcessExitSynchronization(ReferencedSessionProcessWithTag);
-      if ( v8 >= 0 )
+      v6 = PsAcquireProcessExitSynchronization(ReferencedSessionProcessWithTag);
+      if ( v6 >= 0 )
       {
-        v8 = lambda_d0104e12ad0d8d7f23d87a60d71dbc9f_::operator()(a2, v13);
-        PsReleaseProcessExitSynchronization((__int64)v10);
+        v6 = lambda_d0104e12ad0d8d7f23d87a60d71dbc9f_::operator()(a2, v11);
+        PsReleaseProcessExitSynchronization((__int64)v8);
       }
-      ObfDereferenceObjectWithTag(v10, 'GrsU');
+      ObfDereferenceObjectWithTag(v8, 'GrsU');
     }
-    return (unsigned int)v8;
+    return (unsigned int)v6;
   }
 }

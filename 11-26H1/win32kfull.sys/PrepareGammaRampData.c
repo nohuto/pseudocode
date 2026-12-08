@@ -18,28 +18,24 @@ __int64 __fastcall PrepareGammaRampData(unsigned int *a1, _QWORD *a2, _DWORD *a3
   __int64 v12; // rdx
   __int64 v13; // rcx
   __int64 v14; // r8
-  int v15; // edx
-  int v16; // ecx
-  __int64 v17; // r8
-  __int64 v18; // rdx
-  unsigned __int64 v19; // rcx
-  __int64 v20; // rcx
-  __int64 v22; // rcx
-  _DWORD *v23; // rax
-  HDC v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  _DWORD *v28; // rsi
-  int v29; // edx
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  __int64 v32; // rax
-  int v33; // ecx
-  unsigned int v34; // eax
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // rdx
+  unsigned __int64 v18; // rcx
+  __int64 v19; // rcx
+  __int64 v21; // rcx
+  _DWORD *v22; // rax
+  HDC v23; // rdx
+  __int64 v24; // rcx
+  _DWORD *v25; // rsi
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  __int64 v28; // rax
+  int v29; // ecx
+  unsigned int v30; // eax
   _QWORD *i; // r9
   __int64 DisplayDC; // rax
-  __int64 v37; // rcx
+  __int64 v33; // rcx
 
   v6 = 0;
   v7 = PtiCurrent();
@@ -57,42 +53,42 @@ __int64 __fastcall PrepareGammaRampData(unsigned int *a1, _QWORD *a2, _DWORD *a3
   }
   _ReleaseDC(v9, v11);
   GreLockVisRgn(v13, v12, v14);
-  v18 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v16, v15, v17) + 58104) + 104LL);
-  while ( v18 )
+  v17 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v16, v15) + 58104) + 104LL);
+  while ( v17 )
   {
-    v32 = *(_QWORD *)(v18 + 40);
-    v18 = *(_QWORD *)(v18 + 56);
-    v33 = *(_DWORD *)(v32 + 24);
-    v34 = v6 + 1;
-    if ( (v33 & 1) == 0 )
+    v28 = *(_QWORD *)(v17 + 40);
+    v17 = *(_QWORD *)(v17 + 56);
+    v29 = *(_DWORD *)(v28 + 24);
+    v30 = v6 + 1;
+    if ( (v29 & 1) == 0 )
     {
-      v34 = v6;
+      v30 = v6;
     }
-    v6 = v34;
+    v6 = v30;
   }
-  v19 = 1544LL * v6;
-  if ( v19 > 0xFFFFFFFF || (v22 = (unsigned int)(v19 + 1544), (unsigned int)v22 < 0x608) )
+  v18 = 1544LL * v6;
+  if ( v18 > 0xFFFFFFFF || (v21 = (unsigned int)(v18 + 1544), (unsigned int)v21 < 0x608) )
   {
     _ReleaseDC(v9, 0LL);
-    GreUnlockVisRgn(v20);
+    GreUnlockVisRgn(v19);
     return 3221225621LL;
   }
-  v23 = (_DWORD *)Win32AllocPoolZInit(v22, 1835231559LL);
-  v28 = v23;
-  if ( !v23 )
+  v22 = (_DWORD *)Win32AllocPoolZInit(v21, 1835231559LL);
+  v25 = v22;
+  if ( !v22 )
   {
-    _ReleaseDC(v9, v24);
-    GreUnlockVisRgn(v37);
+    _ReleaseDC(v9, v23);
+    GreUnlockVisRgn(v33);
     return 3221225495LL;
   }
-  *v23 = v6;
-  if ( !IsRemoteConnection(v25, (__int64)v24, v26, v27) )
+  *v22 = v6;
+  if ( !IsRemoteConnection(v24, (__int64)v23) )
   {
-    v30 = *(_QWORD *)(W32GetUserSessionState(v30, v29, v31) + 58104);
-    for ( i = *(_QWORD **)(v30 + 104); i; i = (_QWORD *)i[7] )
+    v27 = *(_QWORD *)(W32GetUserSessionState(v27, v26) + 58104);
+    for ( i = *(_QWORD **)(v27 + 104); i; i = (_QWORD *)i[7] )
     {
-      v30 = *(unsigned int *)(i[5] + 24LL);
-      if ( (v30 & 1) != 0 )
+      v27 = *(unsigned int *)(i[5] + 24LL);
+      if ( (v27 & 1) != 0 )
       {
         DisplayDC = GreCreateDisplayDC(i[10], 0LL, 2LL);
         if ( DisplayDC )
@@ -104,7 +100,7 @@ __int64 __fastcall PrepareGammaRampData(unsigned int *a1, _QWORD *a2, _DWORD *a3
     }
   }
   *a3 = 0;
-  *a2 = v28;
-  GreUnlockVisRgn(v30);
+  *a2 = v25;
+  GreUnlockVisRgn(v27);
   return 0LL;
 }

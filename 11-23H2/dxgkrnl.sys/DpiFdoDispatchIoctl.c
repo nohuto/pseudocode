@@ -160,13 +160,7 @@ LABEL_11:
                   return IofCallDriver(*(PDEVICE_OBJECT *)(DeviceExtension + 160), a2);
                 }
                 v69 = 0;
-                v40 = DpiIndirectDdiIoControl(
-                        DeviceExtension,
-                        Options,
-                        (__int64)MasterIrp,
-                        Length,
-                        (__int64)MasterIrp,
-                        (__int64)&v69);
+                v40 = DpiIndirectDdiIoControl(DeviceExtension);
               }
               else
               {

@@ -175,7 +175,7 @@ void __fastcall PopHandleNextState(__int64 a1, __int64 a2)
         PopRestoreHiberContext(*(_QWORD *)(a1 + 24));
         break;
       case 10:
-        KeFlushCurrentTbImmediately(0x140000000uLL, a2);
+        KeFlushCurrentTbImmediately();
         __wbinvd();
         break;
       case 11:

@@ -16,6 +16,6 @@ int snwscanf_s(const wchar_t *const Buffer, const size_t BufferCount, const wcha
   {
     return swinput_s((char *)Buffer, BufferCount, (wint_t *)Format, (_BYTE **)va);
   }
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+  invalid_parameter();
   return -1;
 }

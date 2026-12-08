@@ -12,7 +12,6 @@ __int64 __fastcall RssCheckBindingUnderLock(__int64 a1)
   unsigned int i; // r8d
   int v2; // edx
   __int64 result; // rax
-  __int64 v4; // rdx
 
   for ( i = 0; ; ++i )
   {
@@ -30,9 +29,8 @@ __int64 __fastcall RssCheckBindingUnderLock(__int64 a1)
   result = (*(_DWORD *)(a1 + 128) >> 6) & 1;
   if ( v2 != (_DWORD)result )
   {
-    v4 = (unsigned int)(v2 << 6);
-    *(_DWORD *)(a1 + 128) = v4 | *(_DWORD *)(a1 + 128) & 0xFFFFFFBF | 8;
-    return RssQueueBindingWorkItemUnderLock(a1, v4);
+    *(_DWORD *)(a1 + 128) = (v2 << 6) | *(_DWORD *)(a1 + 128) & 0xFFFFFFBF | 8;
+    return RssQueueBindingWorkItemUnderLock(a1);
   }
   return result;
 }

@@ -124,7 +124,7 @@ void __fastcall StorPortUnitIdleCondition(char *CallbackContext, ULONG Component
           v21 = 15;
         }
         *v22 = v21;
-        if ( (int)RaCallMiniportUnitControl(v20, 0LL, (__int64)v22) < 0 )
+        if ( (int)RaCallMiniportUnitControl(v20) < 0 )
         {
           goto LABEL_17;
         }

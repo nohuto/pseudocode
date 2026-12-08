@@ -8,28 +8,28 @@
  *     WPP_SF_d
  */
 
-__int64 __fastcall EQoSHiveLoadNotifyRegister(__int64 a1)
+__int64 EQoSHiveLoadNotifyRegister()
 {
   __int64 result; // rax
-  _QWORD v2[2]; // [rsp+20h] [rbp-58h] BYREF
-  _OWORD v3[3]; // [rsp+30h] [rbp-48h] BYREF
-  int v4; // [rsp+60h] [rbp-18h]
-  wchar_t v5; // [rsp+64h] [rbp-14h]
+  _QWORD v1[2]; // [rsp+20h] [rbp-58h] BYREF
+  _OWORD v2[3]; // [rsp+30h] [rbp-48h] BYREF
+  int v3; // [rsp+60h] [rbp-18h]
+  wchar_t v4; // [rsp+64h] [rbp-14h]
 
-  v4 = *(_DWORD *)L"re";
-  v5 = aRegistryMachin_4[26];
-  v3[0] = *(_OWORD *)L"\\Registry\\Machine\\Software";
-  v2[0] = 3538996LL;
-  v2[1] = v3;
-  v3[1] = *(_OWORD *)L"y\\Machine\\Software";
-  v3[2] = *(_OWORD *)L"e\\Software";
-  result = EQoSHiveLoadTryPolicyChange(a1);
+  v3 = *(_DWORD *)L"re";
+  v4 = aRegistryMachin_4[26];
+  v2[0] = *(_OWORD *)L"\\Registry\\Machine\\Software";
+  v1[0] = 3538996LL;
+  v1[1] = v2;
+  v2[1] = *(_OWORD *)L"y\\Machine\\Software";
+  v2[2] = *(_OWORD *)L"e\\Software";
+  result = EQoSHiveLoadTryPolicyChange();
   if ( (_DWORD)result )
   {
     result = CmRegisterMachineHiveLoadedNotification(
                (__int64)EQoSHiveLoadCallback,
                0LL,
-               (__int64)v2,
+               (__int64)v1,
                (__int64)&qword_14022D830);
     if ( (_DWORD)result )
     {

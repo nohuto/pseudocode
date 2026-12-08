@@ -188,15 +188,7 @@ LABEL_15:
         }
       }
       WdLogSingleEntry1(1LL, v16);
-      DxgkLogInternalTriageEvent(
-        v27,
-        0x40000LL,
-        v28,
-        (__int64)L"Failed to create VidSchDevice, VidSchControlVSyncDevice returned 0x%I64x",
-        v16,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v27, 0x40000LL, v28);
     }
 LABEL_28:
     VidSchTerminateDevice(v10);

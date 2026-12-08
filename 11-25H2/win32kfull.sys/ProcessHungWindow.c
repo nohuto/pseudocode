@@ -13,30 +13,31 @@
 
 void __fastcall ProcessHungWindow(struct tagWND *a1)
 {
-  const struct tagTHREADINFO **v2; // rbx
-  const struct tagTHREADINFO **v3; // rcx
-  _BYTE v4[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v5; // [rsp+28h] [rbp-10h]
+  __int64 v2; // rdx
+  const struct tagTHREADINFO **v3; // rbx
+  const struct tagTHREADINFO **v4; // rcx
+  _BYTE v5[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v6; // [rsp+28h] [rbp-10h]
 
-  v5 = 0LL;
-  v4[0] = 0;
-  AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v4);
-  v2 = ShouldProcessHungWindow(a1);
-  if ( v2 )
+  v6 = 0LL;
+  v5[0] = 0;
+  AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v5);
+  v3 = ShouldProcessHungWindow(a1);
+  if ( v3 )
   {
     while ( 1 )
     {
-      v3 = (const struct tagTHREADINFO **)v2[15];
-      if ( !v3 || !IsHungWindow(v3) )
+      v4 = (const struct tagTHREADINFO **)v3[15];
+      if ( !v4 || !IsHungWindow(v4, v2) )
       {
         break;
       }
-      v2 = (const struct tagTHREADINFO **)v2[15];
+      v3 = (const struct tagTHREADINFO **)v3[15];
     }
-    _GhostOwnerWindowAndOwnees((const struct tagTHREADINFO ***)v2);
+    _GhostOwnerWindowAndOwnees((const struct tagTHREADINFO ***)v3);
   }
-  if ( v4[0] )
+  if ( v5[0] )
   {
-    --*(_DWORD *)(v5 + 28);
+    --*(_DWORD *)(v6 + 28);
   }
 }

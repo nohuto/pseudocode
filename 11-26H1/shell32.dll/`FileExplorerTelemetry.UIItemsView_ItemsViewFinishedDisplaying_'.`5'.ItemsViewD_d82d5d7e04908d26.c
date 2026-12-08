@@ -15,7 +15,7 @@ __int64 __fastcall `FileExplorerTelemetry::UIItemsView_ItemsViewFinishedDisplayi
   __int64 v2; // r8
   __int64 v3; // rcx
 
-  wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(a1, a2, a2);
+  wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(a1, a2);
   *(_OWORD *)(v3 + 8) = *(_OWORD *)(v2 + 8);
   *(_DWORD *)(v3 + 24) = *(_DWORD *)(v2 + 24);
   *(_QWORD *)(v3 + 32) = *(_QWORD *)(v2 + 32);

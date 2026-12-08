@@ -13,39 +13,38 @@ __int64 __fastcall InkDevice::ValidatePointer(InkDevice *this, unsigned __int16 
 {
   int PointerInfoByPointerId; // ebx
   __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // rcx
-  int v7; // eax
-  __int64 v8; // rcx
-  _QWORD *v9; // rax
+  __int64 v5; // rcx
+  int v6; // eax
+  __int64 v7; // rcx
+  _QWORD *v8; // rax
   __int64 UserSessionState; // rbx
-  struct tagPOINTER_INFO *v12; // [rsp+40h] [rbp+18h] BYREF
+  struct tagPOINTER_INFO *v11; // [rsp+40h] [rbp+18h] BYREF
 
-  v12 = 0LL;
-  PointerInfoByPointerId = GetPointerInfoByPointerId(a2, (const struct tagPOINTER_INFO **)&v12);
+  v11 = 0LL;
+  PointerInfoByPointerId = GetPointerInfoByPointerId(a2, (const struct tagPOINTER_INFO **)&v11);
   if ( PointerInfoByPointerId >= 0 )
   {
-    v4 = *(_QWORD *)(HMValidateHandleNoSecure((int)v12->sourceDevice, 19) + 480);
+    v4 = *(_QWORD *)(HMValidateHandleNoSecure((int)v11->sourceDevice, 19) + 480);
     if ( *(_DWORD *)(v4 + 24) != 5 )
     {
       return (unsigned int)-1073741811;
     }
-    v6 = *(_QWORD *)(v4 + 16);
-    v7 = *(_DWORD *)(v6 + 1984);
-    if ( v7 != 0x80000000 && v7 != 11 && v7 != 13 )
+    v5 = *(_QWORD *)(v4 + 16);
+    v6 = *(_DWORD *)(v5 + 1984);
+    if ( v6 != 0x80000000 && v6 != 11 && v6 != 13 )
     {
       return (unsigned int)-1073741811;
     }
-    v8 = *(_QWORD *)(v6 + 464);
-    if ( *(unsigned __int16 *)(v8 + 112) != *((_DWORD *)this + 34)
-      || *(unsigned __int16 *)(v8 + 110) != *((_DWORD *)this + 33) )
+    v7 = *(_QWORD *)(v5 + 464);
+    if ( *(unsigned __int16 *)(v7 + 112) != *((_DWORD *)this + 34)
+      || *(unsigned __int16 *)(v7 + 110) != *((_DWORD *)this + 33) )
     {
       return (unsigned int)-1073741823;
     }
-    v9 = *(_QWORD **)(v4 + 408);
-    if ( v9 && *v9 )
+    v8 = *(_QWORD **)(v4 + 408);
+    if ( v8 && *v8 )
     {
-      UserSessionState = W32GetUserSessionState(v8, v4, v5);
+      UserSessionState = W32GetUserSessionState(v7, v4);
       if ( !*(_BYTE *)(UserSessionState + 20520) )
       {
         if ( (unsigned int)dword_1403B0BA0 > 5 && tlgKeywordOn((__int64)&dword_1403B0BA0, 0x400000000000LL) )

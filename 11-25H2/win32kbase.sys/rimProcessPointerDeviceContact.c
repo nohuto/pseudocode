@@ -286,7 +286,7 @@ LABEL_72:
   }
   IsContactSuppressed = RIMCmIsContactSuppressed((__int64)v23);
   if ( IsContactSuppressed
-    && (RIMCmShouldDeliverSuppressedContact(v10, (__int64)v23, v22)
+    && (RIMCmShouldDeliverSuppressedContact(v10, (__int64)v23)
      || (unsigned int)RIMCmShouldDeliverSuppressedContactEndState(v42, v21)) )
   {
     v36 = 1;

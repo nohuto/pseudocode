@@ -56,7 +56,7 @@ void __fastcall CForegroundLaunch::OnFirstActivationAttempted(CForegroundLaunch 
   v9 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v8 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, *((_QWORD *)&v2 + 1), v3, v4);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, *((_QWORD *)&v2 + 1));
     WPP_RECORDER_AND_TRACE_SF_D(
       WPP_GLOBAL_Control->Logger,
       v8,
@@ -84,7 +84,7 @@ void __fastcall CForegroundLaunch::OnFirstActivationAttempted(CForegroundLaunch 
         v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v14 = W32GetUserSessionState(WPP_GLOBAL_Control, *((_QWORD *)&v2 + 1), v3, v4);
+          v14 = W32GetUserSessionState(WPP_GLOBAL_Control, *((_QWORD *)&v2 + 1));
           LODWORD(v15) = v6;
           WPP_RECORDER_AND_TRACE_SF_D(
             WPP_GLOBAL_Control->Logger,
@@ -106,6 +106,6 @@ void __fastcall CForegroundLaunch::OnFirstActivationAttempted(CForegroundLaunch 
       break;
     }
   }
-  CForegroundLaunch::_AppStarting_Clear(this, (struct tagPROCESSINFO *)v5, v3, v4);
+  CForegroundLaunch::_AppStarting_Clear(this, (struct tagPROCESSINFO *)v5);
   W32ReleasePushLockExclusiveEx(this, 0);
 }

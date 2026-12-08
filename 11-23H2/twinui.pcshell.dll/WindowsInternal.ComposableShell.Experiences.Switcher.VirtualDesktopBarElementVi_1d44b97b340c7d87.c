@@ -16,56 +16,44 @@ __int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::Virt
         __int64 a1,
         __int64 a2,
         __int64 a3,
-        void **a4,
-        __int128 *a5)
+        void **a4)
 {
-  unsigned int v5; // ebx
   int ActivationFactoryByPCWSTR; // eax
   __int64 Instance; // rdi
-  __int64 v10; // rbx
-  __int64 v11; // rdi
-  __int128 v13; // [rsp+30h] [rbp-20h] BYREF
-  _DWORD v14[4]; // [rsp+40h] [rbp-10h] BYREF
-  __int64 v15; // [rsp+60h] [rbp+10h] BYREF
+  __int64 v6; // rbx
+  __int64 v7; // rdi
+  _DWORD v9[4]; // [rsp+40h] [rbp-10h] BYREF
+  __int64 v10; // [rsp+60h] [rbp+10h] BYREF
 
-  v5 = (unsigned int)a4;
-  v14[0] = 567974803;
-  v14[1] = 965197782;
-  v14[2] = -405099375;
-  v14[3] = 1050706698;
-  v15 = 0LL;
+  v9[0] = 567974803;
+  v9[1] = 965197782;
+  v9[2] = -405099375;
+  v9[3] = 1050706698;
+  v10 = 0LL;
   ActivationFactoryByPCWSTR = __winRT::__getActivationFactoryByPCWSTR(
                                 L"WindowsInternal.ComposableShell.Experiences.Switcher.VirtualDesktopBarElementViewModel",
-                                (struct Platform::Guid *)v14,
-                                (void **)&v15,
+                                (struct Platform::Guid *)v9,
+                                (void **)&v10,
                                 a4);
   if ( ActivationFactoryByPCWSTR < 0 )
   {
     __abi_WinRTraiseException(ActivationFactoryByPCWSTR);
     __debugbreak();
   }
-  v13 = *a5;
-  Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__IVirtualDesktopBarElementViewModelFactory::CreateInstance(
-               v15,
-               a2,
-               a3,
-               v5,
-               (__int64)&v13);
-  *(_QWORD *)&v13 = Instance;
-  v10 = __abi_winrt_ptr_ctor(Instance);
-  *(_QWORD *)&v13 = v10;
+  Instance = WindowsInternal::ComposableShell::Experiences::Switcher::__IVirtualDesktopBarElementViewModelFactory::CreateInstance(v10);
+  v6 = __abi_winrt_ptr_ctor(Instance);
   if ( Instance )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)Instance + 16LL))(Instance);
   }
-  v11 = __abi_winrt_ptr_ctor(v10);
+  v7 = __abi_winrt_ptr_ctor(v6);
+  if ( v6 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+  }
   if ( v10 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
   }
-  if ( v15 )
-  {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
-  }
-  return v11;
+  return v7;
 }

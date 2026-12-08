@@ -35,30 +35,29 @@ __int64 __fastcall DxgMonitor::MonitorGammaState::_SetColorSpaceTransform(
   int v13; // r15d
   enum _D3DDDI_GAMMARAMP_TYPE v14; // r13d
   _DWORD *v15; // r15
-  __int64 v16; // r8
-  int v17; // r12d
-  __int64 v18; // rax
+  int v16; // r12d
+  __int64 v17; // rax
+  ReferenceCounted *v18; // rdx
   ReferenceCounted *v19; // rdx
-  ReferenceCounted *v20; // rdx
-  struct DXGK_GAMMA_RAMP **v21; // rax
-  float v22; // xmm1_4
-  __int64 v23; // rax
-  DXGK_GAMMA_RAMP *v25; // [rsp+20h] [rbp-20h] BYREF
-  struct _D3DKMDT_GAMMA_RAMP v26; // [rsp+28h] [rbp-18h] BYREF
-  _D3DDDI_GAMMARAMP_TYPE v27; // [rsp+90h] [rbp+50h] BYREF
-  ReferenceCounted *v28; // [rsp+98h] [rbp+58h] BYREF
+  struct DXGK_GAMMA_RAMP **v20; // rax
+  float v21; // xmm1_4
+  __int64 v22; // rax
+  DXGK_GAMMA_RAMP *v24; // [rsp+20h] [rbp-20h] BYREF
+  struct _D3DKMDT_GAMMA_RAMP v25; // [rsp+28h] [rbp-18h] BYREF
+  _D3DDDI_GAMMARAMP_TYPE v26; // [rsp+90h] [rbp+50h] BYREF
+  ReferenceCounted *v27; // [rsp+98h] [rbp+58h] BYREF
 
   if ( !a3 )
   {
     WdLogSingleEntry0(1LL);
     WdLogGlobalForLineNumber = 481;
   }
-  v27 = D3DDDI_GAMMARAMP_UNINITIALIZED;
-  v25 = 0LL;
-  v28 = 0LL;
+  v26 = D3DDDI_GAMMARAMP_UNINITIALIZED;
+  v24 = 0LL;
+  v27 = 0LL;
   MostCapableColorSpaceTransform = DxgMonitor::MonitorGammaState::_GetMostCapableColorSpaceTransform(
                                      (DxgMonitor::MonitorGammaState *)this,
-                                     &v27);
+                                     &v26);
   v7 = MostCapableColorSpaceTransform;
   if ( MostCapableColorSpaceTransform < 0 )
   {
@@ -88,13 +87,13 @@ LABEL_9:
     WdLogGlobalForLineNumber = 519;
     goto LABEL_9;
   }
-  v9 = v27;
-  if ( v27 < D3DDDI_GAMMARAMP_MATRIX_3x4 )
+  v9 = v26;
+  if ( v26 < D3DDDI_GAMMARAMP_MATRIX_3x4 )
   {
     v10 = a3[3];
-    if ( v10 != v27 && (v27 == D3DDDI_GAMMARAMP_DXGI_1 || v10 > v27) )
+    if ( v10 != v26 && (v26 == D3DDDI_GAMMARAMP_DXGI_1 || v10 > v26) )
     {
-      WdLogSingleEntry2(3LL, a3[3], v27);
+      WdLogSingleEntry2(3LL, a3[3], v26);
       WdLogGlobalForLineNumber = 527;
       goto LABEL_9;
     }
@@ -114,26 +113,25 @@ LABEL_9:
   {
     v11 = 0LL;
   }
-  auto_rc<DXGK_GAMMA_RAMP>::reset(&v25, (ReferenceCounted *)v11);
-  v12 = (void **)v25;
-  if ( v25 )
+  auto_rc<DXGK_GAMMA_RAMP>::reset(&v24, (ReferenceCounted *)v11);
+  v12 = (void **)v24;
+  if ( v24 )
   {
-    v13 = DXGK_GAMMA_RAMP::Initialize(v25, v9, 0LL);
+    v13 = DXGK_GAMMA_RAMP::Initialize(v24, v9, 0LL);
     if ( v13 >= 0 )
     {
       v14 = a3[3];
-      *(_QWORD *)&v26.Type = (unsigned int)v14;
-      v26.DataSize = GetSizeFromGammaRampType(v14);
+      *(_QWORD *)&v25.Type = (unsigned int)v14;
+      v25.DataSize = GetSizeFromGammaRampType(v14);
       v15 = v12 + 2;
-      v26.Data.pRgb256x3x16 = (D3DDDI_GAMMA_RAMP_RGB256x3x16 *)(a3 + 4);
-      v17 = ColorSpaceTransformConvert(
-              &v26,
-              (struct _D3DKMDT_GAMMA_RAMP *)((unsigned __int64)(v12 + 2) & ((unsigned __int128)-(__int128)(unsigned __int64)v12 >> 64)),
-              v16);
-      if ( v17 >= 0 )
+      v25.Data.pRgb256x3x16 = (D3DDDI_GAMMA_RAMP_RGB256x3x16 *)(a3 + 4);
+      v16 = ColorSpaceTransformConvert(
+              &v25,
+              (struct _D3DKMDT_GAMMA_RAMP *)((unsigned __int64)(v12 + 2) & ((unsigned __int128)-(__int128)(unsigned __int64)v12 >> 64)));
+      if ( v16 >= 0 )
       {
-        v18 = (*(__int64 (__fastcall **)(ReferenceCounted *))(*(_QWORD *)*this + 32LL))(*this);
-        if ( (*(_DWORD *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v18 + 32LL))(v18) & 0x400000) != 0 && *v15 == 2 )
+        v17 = (*(__int64 (__fastcall **)(ReferenceCounted *))(*(_QWORD *)*this + 32LL))(*this);
+        if ( (*(_DWORD *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v17 + 32LL))(v17) & 0x400000) != 0 && *v15 == 2 )
         {
           *((_WORD *)v12[4] + 255) ^= *((_BYTE *)this + 204) == 0;
           *((_BYTE *)this + 204) = *((_BYTE *)this + 204) == 0;
@@ -142,57 +140,57 @@ LABEL_9:
         {
           if ( !a3[12293] )
           {
-            MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)&v27, (struct DXGFASTMUTEX *)(this + 12));
-            v19 = this[18];
-            if ( v19 && *((_DWORD *)v19 + 4) == 4 )
+            MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)&v26, (struct DXGFASTMUTEX *)(this + 12));
+            v18 = this[18];
+            if ( v18 && *((_DWORD *)v18 + 4) == 4 )
             {
-              memmove(v12[4], *((const void **)v19 + 4), 0x30uLL);
+              memmove(v12[4], *((const void **)v18 + 4), 0x30uLL);
               *((_DWORD *)v12[4] + 12) = *(_DWORD *)(*((_QWORD *)this[18] + 4) + 48LL);
             }
-            MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)&v27);
+            MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)&v26);
           }
           if ( !a3[12303] )
           {
-            MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)&v27, (struct DXGFASTMUTEX *)(this + 12));
-            v20 = this[18];
-            if ( v20 && *((_DWORD *)v20 + 4) == 4 )
+            MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)&v26, (struct DXGFASTMUTEX *)(this + 12));
+            v19 = this[18];
+            if ( v19 && *((_DWORD *)v19 + 4) == 4 )
             {
-              memmove((char *)v12[4] + 52, (const void *)(*((_QWORD *)v20 + 4) + 52LL), 0xC000uLL);
+              memmove((char *)v12[4] + 52, (const void *)(*((_QWORD *)v19 + 4) + 52LL), 0xC000uLL);
             }
-            MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)&v27);
+            MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)&v26);
           }
         }
-        v21 = (struct DXGK_GAMMA_RAMP **)auto_rc<DXGK_GAMMA_RAMP>::put(&v28);
+        v20 = (struct DXGK_GAMMA_RAMP **)auto_rc<DXGK_GAMMA_RAMP>::put(&v27);
         v7 = DxgMonitor::MonitorGammaState::_CombineDXGIGammaRamp(
                (DxgMonitor::MonitorGammaState *)this,
                (const struct DXGK_GAMMA_RAMP *)v12,
-               v21);
+               v20);
         if ( v7 >= 0 )
         {
-          if ( !v28 )
+          if ( !v27 )
           {
             WdLogSingleEntry0(1LL);
             WdLogGlobalForLineNumber = 619;
           }
           if ( (unsigned int)Feature_ScalarMultiplierForBrightness__private_IsEnabledDeviceUsageNoInline()
-            && *((_DWORD *)v28 + 4) == 4 )
+            && *((_DWORD *)v27 + 4) == 4 )
           {
-            MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)&v27, (struct DXGFASTMUTEX *)(this + 19));
-            v22 = *((float *)this + 50);
-            if ( v22 >= *((float *)this + 21) && *((float *)this + 22) >= v22 )
+            MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)&v26, (struct DXGFASTMUTEX *)(this + 19));
+            v21 = *((float *)this + 50);
+            if ( v21 >= *((float *)this + 21) && *((float *)this + 22) >= v21 )
             {
-              *(float *)(*((_QWORD *)v28 + 4) + 48LL) = v22;
+              *(float *)(*((_QWORD *)v27 + 4) + 48LL) = v21;
             }
-            MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)&v27);
+            MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)&v26);
           }
-          v23 = (*(__int64 (__fastcall **)(ReferenceCounted *))(*(_QWORD *)*this + 24LL))(*this);
-          v7 = (*(__int64 (__fastcall **)(__int64, ReferenceCounted *))(*(_QWORD *)v23 + 96LL))(v23, v28);
-          MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)&v27, (struct DXGFASTMUTEX *)(this + 12));
+          v22 = (*(__int64 (__fastcall **)(ReferenceCounted *))(*(_QWORD *)*this + 24LL))(*this);
+          v7 = (*(__int64 (__fastcall **)(__int64, ReferenceCounted *))(*(_QWORD *)v22 + 96LL))(v22, v27);
+          MUTEX_LOCK::MUTEX_LOCK((MUTEX_LOCK *)&v26, (struct DXGFASTMUTEX *)(this + 12));
           if ( v7 >= 0 )
           {
-            auto_rc<DXGK_GAMMA_RAMP>::operator=(this + 18, &v25);
+            auto_rc<DXGK_GAMMA_RAMP>::operator=(this + 18, &v24);
           }
-          MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)&v27);
+          MUTEX_LOCK::~MUTEX_LOCK((MUTEX_LOCK *)&v26);
         }
         else
         {
@@ -204,7 +202,7 @@ LABEL_9:
       {
         WdLogSingleEntry0(3LL);
         WdLogGlobalForLineNumber = 561;
-        v7 = v17;
+        v7 = v16;
       }
     }
     else
@@ -221,7 +219,7 @@ LABEL_9:
     v7 = -1073741801;
   }
 LABEL_54:
-  auto_rc<DXGK_GAMMA_RAMP>::reset(&v28, 0LL);
-  auto_rc<DXGK_GAMMA_RAMP>::reset(&v25, 0LL);
+  auto_rc<DXGK_GAMMA_RAMP>::reset(&v27, 0LL);
+  auto_rc<DXGK_GAMMA_RAMP>::reset(&v24, 0LL);
   return (unsigned int)v7;
 }

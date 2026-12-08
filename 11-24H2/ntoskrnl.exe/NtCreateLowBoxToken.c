@@ -402,7 +402,7 @@ LABEL_119:
                     *((_QWORD *)v50 + 9) &= 0x200800000uLL;
                     *((_QWORD *)v50 + 10) &= 0x200800000uLL;
                     *((_QWORD *)v50 + 8) &= 0x200800000uLL;
-                    *((_DWORD *)v50 + 50) &= (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline(0x200800000LL)
+                    *((_DWORD *)v50 + 50) &= (unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline()
                                            ? 0xFFFFCFFF
                                            : 0xFFFFDFFF;
                     *((_DWORD *)v50 + 50) |= 0x4000u;

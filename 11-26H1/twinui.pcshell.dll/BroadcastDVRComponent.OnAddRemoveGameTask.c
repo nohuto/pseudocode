@@ -22,119 +22,116 @@ void __fastcall BroadcastDVRComponent::OnAddRemoveGameTask(__int64 a1, void *a2,
 {
   int v9; // r9d
   __int64 v10; // rbx
-  __int64 v11; // rdx
-  std::_Ref_count_base *v12; // rsi
-  int v13; // eax
-  int v14; // ecx
-  int v15; // edx
-  int v16; // eax
-  int v17; // ecx
-  int v18; // edx
-  int v19; // ecx
-  int v20; // edx
-  unsigned int v21; // esi
-  __int64 *v22; // rax
-  std::_Ref_count_base *v23; // rbx
-  __int64 v24; // [rsp+30h] [rbp-40h] BYREF
-  std::_Ref_count_base *v25[2]; // [rsp+38h] [rbp-38h] BYREF
-  __int64 v26; // [rsp+48h] [rbp-28h] BYREF
-  std::_Ref_count_base *v27; // [rsp+50h] [rbp-20h]
-  __int64 v28[3]; // [rsp+58h] [rbp-18h] BYREF
-  __int64 v29; // [rsp+A0h] [rbp+30h] BYREF
+  std::_Ref_count_base *v11; // rsi
+  int v12; // eax
+  int v13; // ecx
+  int v14; // edx
+  int v15; // eax
+  int v16; // ecx
+  int v17; // edx
+  int v18; // ecx
+  int v19; // edx
+  unsigned int v20; // esi
+  __int64 *v21; // rax
+  std::_Ref_count_base *v22; // rbx
+  __int64 v23; // [rsp+30h] [rbp-40h] BYREF
+  std::_Ref_count_base *v24[2]; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v25; // [rsp+48h] [rbp-28h] BYREF
+  std::_Ref_count_base *v26; // [rsp+50h] [rbp-20h]
+  __int64 v27[3]; // [rsp+58h] [rbp-18h] BYREF
+  __int64 v28; // [rsp+A0h] [rbp+30h] BYREF
 
-  *(_OWORD *)v25 = 0LL;
-  v24 = 0LL;
+  *(_OWORD *)v24 = 0LL;
+  v23 = 0LL;
   std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
-    &v26,
+    &v25,
     (_QWORD *)(a1 + 312));
   GameDVRTraceProvider::BroadcastDVRComponent_OnAddRemoveGameTask(a2, v9);
   v10 = **(_QWORD **)(a1 + 264);
-  v29 = v10;
+  v28 = v10;
   while ( v10 != *(_QWORD *)(a1 + 264) )
   {
-    std::shared_ptr<FlyoutView>::operator=(v25, (_QWORD *)(v10 + 40));
-    v12 = v25[0];
-    if ( *(void **)v25[0] == a2 )
+    std::shared_ptr<FlyoutView>::operator=(v24, (_QWORD *)(v10 + 40));
+    v11 = v24[0];
+    if ( *(void **)v24[0] == a2 )
     {
-      Microsoft::WRL::ComPtr<IApplicationView>::operator=(&v24, (_QWORD *)(v10 + 32));
-      *((_BYTE *)v12 + 16) = a3 != 0;
-      v13 = *((_DWORD *)v12 + 14) ^ (*((_DWORD *)v12 + 14) ^ (32 * *(unsigned __int8 *)(a1 + 451))) & 0x20;
-      *((_DWORD *)v12 + 14) = v13;
-      v14 = v13 ^ ((unsigned __int8)v13 ^ (unsigned __int8)(*(_BYTE *)(a1 + 452) << 6)) & 0x40;
-      *((_DWORD *)v12 + 14) = v14;
-      v15 = v14 ^ ((unsigned __int8)v14 ^ (unsigned __int8)(8 * *(_BYTE *)(a1 + 449))) & 8;
-      *((_DWORD *)v12 + 14) = v15;
-      v16 = v15 ^ ((unsigned __int8)v15 ^ (unsigned __int8)(16 * *(_BYTE *)(a1 + 450))) & 0x10;
-      *((_DWORD *)v12 + 14) = v16;
-      *((_DWORD *)v12 + 15) = 0;
-      LOBYTE(v29) = (v16 & 2) != 0;
-      v17 = (*((_BYTE *)v12 + 16) != 0) | 0x40;
-      if ( !*((_BYTE *)v12 + 18) )
+      Microsoft::WRL::ComPtr<IApplicationView>::operator=(&v23, (_QWORD *)(v10 + 32));
+      *((_BYTE *)v11 + 16) = a3 != 0;
+      v12 = *((_DWORD *)v11 + 14) ^ (*((_DWORD *)v11 + 14) ^ (32 * *(unsigned __int8 *)(a1 + 451))) & 0x20;
+      *((_DWORD *)v11 + 14) = v12;
+      v13 = v12 ^ ((unsigned __int8)v12 ^ (unsigned __int8)(*(_BYTE *)(a1 + 452) << 6)) & 0x40;
+      *((_DWORD *)v11 + 14) = v13;
+      v14 = v13 ^ ((unsigned __int8)v13 ^ (unsigned __int8)(8 * *(_BYTE *)(a1 + 449))) & 8;
+      *((_DWORD *)v11 + 14) = v14;
+      v15 = v14 ^ ((unsigned __int8)v14 ^ (unsigned __int8)(16 * *(_BYTE *)(a1 + 450))) & 0x10;
+      *((_DWORD *)v11 + 14) = v15;
+      *((_DWORD *)v11 + 15) = 0;
+      LOBYTE(v28) = (v15 & 2) != 0;
+      v16 = (*((_BYTE *)v11 + 16) != 0) | 0x40;
+      if ( !*((_BYTE *)v11 + 18) )
       {
-        v17 = *((_BYTE *)v12 + 16) != 0;
+        v16 = *((_BYTE *)v11 + 16) != 0;
       }
-      v18 = v17 | 2;
-      if ( (v16 & 8) == 0 )
+      v17 = v16 | 2;
+      if ( (v15 & 8) == 0 )
+      {
+        v17 = v16;
+      }
+      v18 = v17 | 4;
+      if ( (v15 & 0x10) == 0 )
       {
         v18 = v17;
       }
-      v19 = v18 | 4;
-      if ( (v16 & 0x10) == 0 )
+      v19 = v18 | 8;
+      if ( (v15 & 0x20) == 0 )
       {
         v19 = v18;
       }
-      v20 = v19 | 8;
-      if ( (v16 & 0x20) == 0 )
+      v20 = v19 | 0x10;
+      if ( (v15 & 0x40) == 0 )
       {
         v20 = v19;
       }
-      v21 = v20 | 0x10;
-      if ( (v16 & 0x40) == 0 )
-      {
-        v21 = v20;
-      }
       if ( a3 )
       {
-        v22 = std::make_pair<Microsoft::WRL::ComPtr<IApplicationView> &,std::shared_ptr<BroadcastDVRActiveAppInfo> &>(
-                v28,
-                &v24,
-                (__int64 *)v25);
+        v21 = std::make_pair<Microsoft::WRL::ComPtr<IApplicationView> &,std::shared_ptr<BroadcastDVRActiveAppInfo> &>(
+                v27,
+                &v23,
+                (__int64 *)v24);
         std::pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shared_ptr<BroadcastDVRActiveAppInfo>>::operator=<std::pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shared_ptr<BroadcastDVRActiveAppInfo>>,0>(
           (__int64 *)(a1 + 280),
-          v22);
-        std::pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shared_ptr<BroadcastDVRActiveAppInfo>>::~pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shared_ptr<BroadcastDVRActiveAppInfo>>(v28);
-        v23 = v25[0];
+          v21);
+        std::pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shared_ptr<BroadcastDVRActiveAppInfo>>::~pair<Microsoft::WRL::ComPtr<IApplicationView>,std::shared_ptr<BroadcastDVRActiveAppInfo>>(v27);
+        v22 = v24[0];
         if ( *(_BYTE *)(a1 + 433) )
         {
-          BroadcastDVRComponent::SendShellNotificationToDVR2(a1, 2, v25[0], v21, 0, &v29);
-          if ( (_BYTE)v29 )
+          BroadcastDVRComponent::SendShellNotificationToDVR2(a1, 2, v24[0], v20, 0, &v28);
+          if ( (_BYTE)v28 )
           {
-            *((_DWORD *)v23 + 14) ^= (*((_DWORD *)v23 + 14) ^ (2 * (unsigned __int8)v29)) & 2;
+            *((_DWORD *)v22 + 14) ^= (*((_DWORD *)v22 + 14) ^ (2 * (unsigned __int8)v28)) & 2;
           }
         }
         if ( a5 )
         {
-          BroadcastDVRComponent::SendShellNotificationToDVR2(a1, a4, v23, v21, 0, &v29);
-          if ( (_BYTE)v29 )
+          BroadcastDVRComponent::SendShellNotificationToDVR2(a1, a4, v22, v20, 0, &v28);
+          if ( (_BYTE)v28 )
           {
-            *((_DWORD *)v23 + 14) ^= (*((_DWORD *)v23 + 14) ^ (2 * (unsigned __int8)v29)) & 2;
+            *((_DWORD *)v22 + 14) ^= (*((_DWORD *)v22 + 14) ^ (2 * (unsigned __int8)v28)) & 2;
           }
         }
       }
       break;
     }
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-      &v29,
-      v11);
-    v10 = v29;
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v28);
+    v10 = v28;
   }
-  if ( v27 )
+  if ( v26 )
   {
-    std::_Ref_count_base::_Decref(v27);
+    std::_Ref_count_base::_Decref(v26);
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v24);
-  if ( v25[1] )
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v23);
+  if ( v24[1] )
   {
-    std::_Ref_count_base::_Decref(v25[1]);
+    std::_Ref_count_base::_Decref(v24[1]);
   }
 }

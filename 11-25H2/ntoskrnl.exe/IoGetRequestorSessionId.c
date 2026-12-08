@@ -15,7 +15,7 @@ NTSTATUS __stdcall IoGetRequestorSessionId(PIRP Irp, PULONG pSessionId)
   Thread = Irp->Tail.Overlay.Thread;
   if ( Thread )
   {
-    SessionId = PsGetSessionId((__int64)Thread->Process, pSessionId, pSessionId);
+    SessionId = PsGetSessionId((__int64)Thread->Process);
     *v4 = SessionId;
     return 0;
   }

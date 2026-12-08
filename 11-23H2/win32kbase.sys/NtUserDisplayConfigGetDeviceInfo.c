@@ -31,27 +31,26 @@ __int64 __fastcall NtUserDisplayConfigGetDeviceInfo(char *a1)
   unsigned __int64 v9; // rdx
   NSInstrumentation::CLeakTrackingAllocator *type; // rcx
   enum DISPLAYCONFIG_DEVICE_INFO_TYPE v11; // edx
-  __int64 v12; // rcx
-  bool v13; // r13
-  DISPLAYCONFIG_DEVICE_INFO_TYPE v14; // r12d
-  enum DISPLAYCONFIG_DEVICE_INFO_TYPE v15; // edx
-  __int64 v16; // rcx
+  bool v12; // r13
+  DISPLAYCONFIG_DEVICE_INFO_TYPE v13; // r12d
+  enum DISPLAYCONFIG_DEVICE_INFO_TYPE v14; // edx
+  __int64 v15; // rcx
   int IsWddmConnectedSession; // eax
   int GetterTypeSize; // eax
   __int64 CurrentProcessWow64Process; // rax
-  __int64 v20; // rax
-  unsigned int v22; // eax
-  __int64 v23; // rdx
-  int v24; // r13d
-  _DWORD *v25; // r14
-  __int64 v26; // r14
-  __int64 v27; // r12
+  __int64 v19; // rax
+  unsigned int v21; // eax
+  __int64 v22; // rdx
+  int v23; // r13d
+  _DWORD *v24; // r14
+  __int64 v25; // r14
+  __int64 v26; // r12
   int size; // [rsp+30h] [rbp-A8h]
-  int v29; // [rsp+34h] [rbp-A4h]
-  unsigned int v30; // [rsp+38h] [rbp-A0h]
+  int v28; // [rsp+34h] [rbp-A4h]
+  unsigned int v29; // [rsp+38h] [rbp-A0h]
   unsigned int id; // [rsp+3Ch] [rbp-9Ch]
-  __int64 v32; // [rsp+60h] [rbp-78h] BYREF
-  unsigned int v33; // [rsp+68h] [rbp-70h]
+  __int64 v31; // [rsp+60h] [rbp-78h] BYREF
+  unsigned int v32; // [rsp+68h] [rbp-70h]
   volatile void *Address; // [rsp+F8h] [rbp+20h]
 
   QuotaZInit = 0LL;
@@ -59,8 +58,8 @@ __int64 __fastcall NtUserDisplayConfigGetDeviceInfo(char *a1)
   Address = 0LL;
   size = 0;
   id = 0;
-  v30 = 0;
   v29 = 0;
+  v28 = 0;
   DeviceInfoInternal = 0;
   if ( !gbVideoInitialized )
   {
@@ -127,9 +126,9 @@ __int64 __fastcall NtUserDisplayConfigGetDeviceInfo(char *a1)
     if ( (_DWORD)v6 == 2056 )
     {
       id = QuotaZInit[100].id;
-      v30 = QuotaZInit[101].type;
+      v29 = QuotaZInit[101].type;
       *(_QWORD *)&QuotaZInit[100].id = 0LL;
-      v29 = 1;
+      v28 = 1;
       goto LABEL_29;
     }
 LABEL_73:
@@ -144,10 +143,10 @@ LABEL_73:
   {
     goto LABEL_73;
   }
-  v22 = QuotaZInit[1].type;
-  if ( v22 )
+  v21 = QuotaZInit[1].type;
+  if ( v21 )
   {
-    v3 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(type, v9, v22, 0x63447355u);
+    v3 = NSInstrumentation::CLeakTrackingAllocator::AllocateQuotaZInit(type, v9, v21, 0x63447355u);
     if ( !v3 )
     {
       DeviceInfoInternal = -1073741801;
@@ -158,12 +157,12 @@ LABEL_73:
     type = (NSInstrumentation::CLeakTrackingAllocator *)(unsigned int)QuotaZInit->type;
   }
 LABEL_29:
-  v13 = DispConfigTypes::RequiresUserCritShared(type, (enum DISPLAYCONFIG_DEVICE_INFO_TYPE)v9);
-  if ( v13 )
+  v12 = DispConfigTypes::RequiresUserCritShared(type, (enum DISPLAYCONFIG_DEVICE_INFO_TYPE)v9);
+  if ( v12 )
   {
-    PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(v12);
+    PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   }
-  v14 = QuotaZInit->type;
+  v13 = QuotaZInit->type;
   if ( DispConfigTypes::AllowInAnySession((DispConfigTypes *)(unsigned int)QuotaZInit->type, v11) )
   {
     goto LABEL_35;
@@ -171,7 +170,7 @@ LABEL_29:
   if ( !gfSwitchInProgress )
   {
     IsWddmConnectedSession = UserIsWddmConnectedSession();
-    v16 = 3221225506LL;
+    v15 = 3221225506LL;
     if ( !IsWddmConnectedSession )
     {
       DeviceInfoInternal = -1073741790;
@@ -179,7 +178,7 @@ LABEL_29:
 LABEL_35:
     if ( DeviceInfoInternal >= 0 )
     {
-      GetterTypeSize = DispConfigTypes::GetGetterTypeSize((DispConfigTypes *)(unsigned int)v14, v15);
+      GetterTypeSize = DispConfigTypes::GetGetterTypeSize((DispConfigTypes *)(unsigned int)v13, v14);
       if ( !GetterTypeSize || QuotaZInit->size != GetterTypeSize )
       {
         DeviceInfoInternal = -1073741811;
@@ -193,11 +192,11 @@ LABEL_35:
   }
   DeviceInfoInternal = -1073741823;
 LABEL_40:
-  if ( v13 )
+  if ( v12 )
   {
-    UserSessionSwitchLeaveCrit(v16);
+    UserSessionSwitchLeaveCrit(v15);
   }
-  if ( DeviceInfoInternal < 0 && v29 )
+  if ( DeviceInfoInternal < 0 && v28 )
   {
     size = QuotaZInit[101].size;
   }
@@ -226,41 +225,41 @@ LABEL_40:
   {
     QuotaZInit[1].adapterId.LowPart = 0;
   }
-  v20 = PsGetCurrentProcessWow64Process();
-  ProbeForWrite(a1, QuotaZInit->size, v20 != 0 ? 1 : 4);
+  v19 = PsGetCurrentProcessWow64Process();
+  ProbeForWrite(a1, QuotaZInit->size, v19 != 0 ? 1 : 4);
   memmove(a1, QuotaZInit, QuotaZInit->size);
 LABEL_54:
-  if ( DeviceInfoInternal < 0 && v29 )
+  if ( DeviceInfoInternal < 0 && v28 )
   {
-    v32 = 0LL;
-    v33 = 0;
-    DrvSampleDisplayState(&v32);
-    v23 = (unsigned int)v32;
-    if ( id != (_DWORD)v32 || (v24 = 1, v30 != v33) )
+    v31 = 0LL;
+    v32 = 0;
+    DrvSampleDisplayState(&v31);
+    v22 = (unsigned int)v31;
+    if ( id != (_DWORD)v31 || (v23 = 1, v29 != v32) )
     {
-      v24 = 0;
+      v23 = 0;
     }
-    if ( v24 )
+    if ( v23 )
     {
-      v26 = size;
-      v27 = DeviceInfoInternal;
+      v25 = size;
+      v26 = DeviceInfoInternal;
     }
     else
     {
-      v25 = a1 + 2024;
-      if ( v25 + 1 < v25 || (unsigned __int64)(v25 + 1) > MmUserProbeAddress )
+      v24 = a1 + 2024;
+      if ( v24 + 1 < v24 || (unsigned __int64)(v24 + 1) > MmUserProbeAddress )
       {
         *(_BYTE *)MmUserProbeAddress = 0;
       }
-      *v25 = 0;
-      v26 = size;
-      WdLogSingleEntry5(2LL, id, v30, v23, v33, size);
-      v27 = DeviceInfoInternal;
+      *v24 = 0;
+      v25 = size;
+      WdLogSingleEntry5(2LL, id, v29, v22, v32, size);
+      v26 = DeviceInfoInternal;
       WdLogSingleEntry2(2LL, DeviceInfoInternal, size);
     }
-    if ( dword_1C028F530 || !v24 )
+    if ( dword_1C028F530 || !v23 )
     {
-      WdLogSingleEntry2(2LL, v27, v26);
+      WdLogSingleEntry2(2LL, v26, v25);
     }
     else
     {

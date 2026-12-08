@@ -16,7 +16,7 @@ char *PspAcquirePushLockExclusive()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  result = (char *)KeAbPreAcquire((__int64)&PspSiloMonitorLock, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)&PspSiloMonitorLock, 0LL);
   v2 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&PspSiloMonitorLock, 0LL) )
   {

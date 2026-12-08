@@ -28,7 +28,7 @@ __int64 __fastcall MmGetPageFileForCrashDump(_OWORD *a1)
   v3 = 0LL;
   v4 = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v5 = KeAbPreAcquire((__int64)qword_140E391C0, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)qword_140E391C0, 0LL);
   v6 = _interlockedbittestandset64((volatile signed __int32 *)qword_140E391C0, 0LL);
   v7 = v5;
   if ( v6 )

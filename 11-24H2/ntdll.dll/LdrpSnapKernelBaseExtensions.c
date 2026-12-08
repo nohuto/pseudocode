@@ -100,7 +100,7 @@ const IMAGE_DELAYLOAD_DESCRIPTOR *LdrpSnapKernelBaseExtensions()
       SourceString.MaximumLength = v7 + 1;
     }
     UnicodeStringActualByteCount = 0;
-    if ( (unsigned __int8)RtlpIsUtf8Process(0LL) )
+    if ( RtlpIsUtf8Process() )
     {
       if ( v8 )
       {

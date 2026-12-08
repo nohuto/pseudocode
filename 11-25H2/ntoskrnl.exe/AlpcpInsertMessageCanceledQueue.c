@@ -18,7 +18,7 @@ __int64 __fastcall AlpcpInsertMessageCanceledQueue(__int64 a1, __int64 a2)
   __int64 *v6; // rdi
 
   v2 = (unsigned __int64 *)(a1 + 136);
-  v5 = KeAbPreAcquire(a1 + 136, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a1 + 136, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

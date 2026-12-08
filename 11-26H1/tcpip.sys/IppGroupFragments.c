@@ -76,55 +76,54 @@ char __fastcall IppGroupFragments(__int64 a1, _QWORD *a2, _QWORD *a3)
   unsigned __int8 v52; // zf
   __int64 v53; // rax
   void *b; // [rsp+20h] [rbp-E0h]
-  void *ba; // [rsp+20h] [rbp-E0h]
   void *Src; // [rsp+28h] [rbp-D8h]
-  int v57; // [rsp+60h] [rbp-A0h] BYREF
-  _DWORD v58[3]; // [rsp+64h] [rbp-9Ch] BYREF
-  int v59; // [rsp+70h] [rbp-90h] BYREF
-  int v60[2]; // [rsp+78h] [rbp-88h]
-  int v61; // [rsp+80h] [rbp-80h] BYREF
+  int v56; // [rsp+60h] [rbp-A0h] BYREF
+  _DWORD v57[3]; // [rsp+64h] [rbp-9Ch] BYREF
+  int v58; // [rsp+70h] [rbp-90h] BYREF
+  int v59[2]; // [rsp+78h] [rbp-88h]
+  int v60; // [rsp+80h] [rbp-80h] BYREF
   PVOID P; // [rsp+88h] [rbp-78h] BYREF
-  void *v63; // [rsp+90h] [rbp-70h] BYREF
-  void *v64; // [rsp+98h] [rbp-68h] BYREF
-  __int128 v65; // [rsp+A0h] [rbp-60h] BYREF
-  __int128 v66; // [rsp+B0h] [rbp-50h]
-  __int128 v67; // [rsp+C0h] [rbp-40h]
-  __int128 v68; // [rsp+D0h] [rbp-30h]
-  __int128 v69; // [rsp+E0h] [rbp-20h]
-  __int64 v70; // [rsp+F0h] [rbp-10h]
-  __int64 v71; // [rsp+100h] [rbp+0h]
+  void *v62; // [rsp+90h] [rbp-70h] BYREF
+  void *v63; // [rsp+98h] [rbp-68h] BYREF
+  __int128 v64; // [rsp+A0h] [rbp-60h] BYREF
+  __int128 v65; // [rsp+B0h] [rbp-50h]
+  __int128 v66; // [rsp+C0h] [rbp-40h]
+  __int128 v67; // [rsp+D0h] [rbp-30h]
+  __int128 v68; // [rsp+E0h] [rbp-20h]
+  __int64 v69; // [rsp+F0h] [rbp-10h]
+  __int64 v70; // [rsp+100h] [rbp+0h]
   __int64 NewIrql; // [rsp+178h] [rbp+78h] BYREF
 
   v3 = a1;
   v4 = a2[35];
   v6 = a2[1];
-  v71 = a2[28];
+  v70 = a2[28];
   v7 = a2[25];
-  *(_QWORD *)v60 = *(_QWORD *)(v71 + 8);
-  v8 = **(_QWORD **)v60;
+  *(_QWORD *)v59 = *(_QWORD *)(v70 + 8);
+  v8 = **(_QWORD **)v59;
   v9 = *(_BYTE *)(v7 + 64);
-  v64 = 0LL;
   v63 = 0LL;
-  v58[1] = 0;
-  v57 = 0;
-  v59 = 0;
-  v61 = 0;
+  v62 = 0LL;
+  v57[1] = 0;
+  v56 = 0;
+  v58 = 0;
+  v60 = 0;
   P = 0LL;
   LOBYTE(NewIrql) = KeGetCurrentIrql();
   result = (*(__int64 (__fastcall **)(__int64, __int64, __int64, void **, void **, _DWORD *, int *, int *, int *))(v3 + 216))(
              v3,
              v6,
              v4,
-             &v64,
              &v63,
-             &v58[1],
-             &v57,
-             &v59,
-             &v61);
+             &v62,
+             &v57[1],
+             &v56,
+             &v58,
+             &v60);
   if ( result )
   {
-    v11 = v61 != -1;
-    v58[0] = 18;
+    v11 = v60 != -1;
+    v57[0] = 18;
     if ( !*(_DWORD *)(v3 + 22460) )
     {
       v12 = 1;
@@ -133,13 +132,13 @@ LABEL_86:
       v16 = NewIrql;
       goto LABEL_87;
     }
-    if ( !v59 )
+    if ( !v58 )
     {
       v12 = 9;
       GroupForFragment = -1073741285;
       goto LABEL_86;
     }
-    if ( (unsigned int)(v57 + v59) > 0xFFFF )
+    if ( (unsigned int)(v56 + v58) > 0xFFFF )
     {
       v12 = 5;
       GroupForFragment = -1073741285;
@@ -150,21 +149,21 @@ LABEL_86:
                          v8,
                          v6,
                          v4,
-                         v64,
                          v63,
-                         v58[1],
+                         v62,
+                         v57[1],
                          0,
                          (v9 & 0x20) != 0,
                          (__int64 *)&P,
                          (KIRQL *)&NewIrql,
-                         v58);
+                         v57);
     if ( GroupForFragment < 0 )
     {
-      v12 = v58[0];
+      v12 = v57[0];
       goto LABEL_86;
     }
     v14 = P;
-    v15 = IPsecVerifyFragment((void **)P + 22, v6, *(_DWORD *)(v3 + 24), (unsigned int *)v64, (unsigned int *)v63);
+    v15 = IPsecVerifyFragment((void **)P + 22, v6, *(_DWORD *)(v3 + 24), (unsigned int *)v63, (unsigned int *)v62);
     v16 = NewIrql;
     if ( v15 < 0 )
     {
@@ -172,24 +171,24 @@ LABEL_86:
       GroupForFragment = -1073741285;
       v12 = 8;
 LABEL_87:
-      v18 = *(__int64 **)v60;
+      v18 = *(__int64 **)v59;
       goto LABEL_88;
     }
     v17 = v6;
-    v18 = *(__int64 **)v60;
+    v18 = *(__int64 **)v59;
     GroupForFragment = IppCreateAndInsertFragmentIntoGroup(
                          v3,
-                         *(__int64 *)v60,
+                         *(__int64 *)v59,
                          v17,
-                         v59,
-                         v57,
+                         v58,
+                         v56,
                          v11,
                          (__int64)v14,
                          NewIrql,
-                         v58);
+                         v57);
     if ( GroupForFragment < 0 )
     {
-      v12 = v58[0];
+      v12 = v57[0];
 LABEL_88:
       if ( (unk_14023682E & 0x10) != 0 )
       {
@@ -230,12 +229,12 @@ LABEL_92:
       goto LABEL_91;
     }
     v22 = (_QWORD *)v14[13];
-    v23 = (_QWORD **)&v58[1];
+    v23 = (_QWORD **)&v57[1];
     v24 = v14[14];
     LOBYTE(v3) = 0;
     v25 = 0LL;
-    v57 = v3;
-    *(_QWORD *)&v58[1] = 0LL;
+    v56 = v3;
+    *(_QWORD *)&v57[1] = 0LL;
     *v22 = v24;
     v14[14] = 0LL;
     if ( v14[12] )
@@ -280,8 +279,7 @@ LABEL_92:
         {
           break;
         }
-        LOBYTE(ba) = 0;
-        v29 = IPsecPacketStateClone(a2[1], (*v23)[1], 1LL, 0LL, (__int64)ba);
+        v29 = IPsecPacketStateClone(a2[1], (*v23)[1]);
         if ( v29 < 0 )
         {
           goto LABEL_42;
@@ -299,12 +297,12 @@ LABEL_92:
         if ( v30 )
         {
           v32 = v14[12];
-          v33 = (unsigned __int8)v57;
+          v33 = (unsigned __int8)v56;
           if ( !v32 )
           {
             v33 = 1;
           }
-          v57 = v33;
+          v56 = v33;
         }
         else
         {
@@ -315,22 +313,22 @@ LABEL_92:
         v23 = (_QWORD **)*v23;
         if ( !v32 )
         {
-          v25 = *(_QWORD *)&v58[1];
-          LOBYTE(v3) = v57;
+          v25 = *(_QWORD *)&v57[1];
+          LOBYTE(v3) = v56;
           goto LABEL_44;
         }
       }
       v29 = -1073741670;
 LABEL_42:
-      v25 = *(_QWORD *)&v58[1];
+      v25 = *(_QWORD *)&v57[1];
       v34 = 3;
-      LOBYTE(v3) = v57;
+      LOBYTE(v3) = v56;
     }
     else
     {
       v29 = GroupForFragment;
 LABEL_44:
-      v34 = v58[0];
+      v34 = v57[0];
     }
     if ( (Feature_4108561722__private_featureState & 0x10) != 0 )
     {
@@ -374,7 +372,7 @@ LABEL_76:
               &MICROSOFT_TCPIP_PROVIDER,
               v34,
               *(_WORD *)(a1 + 28),
-              *(_DWORD *)(*(_QWORD *)v60 + 8LL));
+              *(_DWORD *)(*(_QWORD *)v59 + 8LL));
           }
           v51 = a2;
           v52 = v50 == 2;
@@ -386,15 +384,15 @@ LABEL_76:
       }
     }
     p_P = &P;
-    v70 = 0LL;
+    v69 = 0LL;
     v38 = (_QWORD *)v25;
     P = 0LL;
-    v65 = 0LL;
+    v64 = 0LL;
     v39 = a2[27];
+    v65 = 0LL;
     v66 = 0LL;
     v67 = 0LL;
     v68 = 0LL;
-    v69 = 0LL;
     v40 = *(_QWORD *)(v39 + 16);
     v41 = *(_QWORD *)(v40 + 8);
     do
@@ -406,25 +404,25 @@ LABEL_76:
     }
     while ( v38 );
     v43 = (int *)a1;
-    BYTE8(v69) = 1;
+    BYTE8(v68) = 1;
     v44 = *(_DWORD *)(a1 + 24);
-    v45 = *(_BYTE *)(**(_QWORD **)v60 + 64LL);
-    BYTE9(v69) = (v45 & 0x20) != 0;
-    v70 = v14[23];
-    *(_QWORD *)&v65 = *(_QWORD *)v60;
-    *(_QWORD *)&v66 = v41;
-    DWORD2(v65) = *(_DWORD *)(v71 + 24);
-    DWORD2(v66) = *(_DWORD *)(v40 + 24);
-    *(_QWORD *)&v67 = *(_QWORD *)(v25 + 264);
-    *((_QWORD *)&v67 + 1) = *(_QWORD *)(v25 + 248);
-    LODWORD(v68) = *(_DWORD *)(v25 + 256);
-    *((_QWORD *)&v68 + 1) = *(_QWORD *)(v25 + 216);
-    *(_QWORD *)&v69 = P;
+    v45 = *(_BYTE *)(**(_QWORD **)v59 + 64LL);
+    BYTE9(v68) = (v45 & 0x20) != 0;
+    v69 = v14[23];
+    *(_QWORD *)&v64 = *(_QWORD *)v59;
+    *(_QWORD *)&v65 = v41;
+    DWORD2(v64) = *(_DWORD *)(v70 + 24);
+    DWORD2(v65) = *(_DWORD *)(v40 + 24);
+    *(_QWORD *)&v66 = *(_QWORD *)(v25 + 264);
+    *((_QWORD *)&v66 + 1) = *(_QWORD *)(v25 + 248);
+    LODWORD(v67) = *(_DWORD *)(v25 + 256);
+    *((_QWORD *)&v67 + 1) = *(_QWORD *)(v25 + 216);
+    *(_QWORD *)&v68 = P;
+    BYTE12(v64) = 0;
     BYTE12(v65) = 0;
-    BYTE12(v66) = 0;
     if ( (v45 & 0x20) != 0 )
     {
-      v47 = IppInspectForwardedvSwitchPacket(v44, (__int64)&v65, (__int64)P);
+      v47 = IppInspectForwardedvSwitchPacket(v44, (__int64)&v64, (__int64)P);
       goto LABEL_68;
     }
     if ( v44 )
@@ -440,8 +438,8 @@ LABEL_76:
       LOBYTE(v48) = 1;
 LABEL_67:
       v43 = (int *)a1;
-      v47 = WfpNlShimInspectForwardDatagram(v44, v48, (__int64)&v65, 0LL);
-      *(_DWORD *)(v69 + 136) &= ~0x800000u;
+      v47 = WfpNlShimInspectForwardDatagram(v44, v48, (__int64)&v64, 0LL);
+      *(_DWORD *)(v68 + 136) &= ~0x800000u;
 LABEL_68:
       v49 = (_QWORD *)v25;
       if ( v47 == 3 )
@@ -472,8 +470,8 @@ LABEL_68:
         if ( v29 >= 0 )
         {
           *v23 = (_QWORD *)*a3;
-          v25 = *(_QWORD *)&v58[1];
-          *a3 = *(_QWORD *)&v58[1];
+          v25 = *(_QWORD *)&v57[1];
+          *a3 = *(_QWORD *)&v57[1];
         }
         else
         {

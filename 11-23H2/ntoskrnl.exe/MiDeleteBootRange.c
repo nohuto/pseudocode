@@ -35,7 +35,7 @@ unsigned __int64 __fastcall MiDeleteBootRange(unsigned __int64 a1, unsigned __in
   unsigned __int8 v15; // si
   unsigned __int64 v16; // rbx
   struct _KPRCB *CurrentPrcb; // r9
-  signed __int64 v18; // r8
+  unsigned __int64 v18; // r8
   __int64 CachedResidentAvailable; // rdx
   bool v20; // zf
   signed __int32 v21; // eax
@@ -224,7 +224,7 @@ LABEL_32:
 LABEL_33:
     if ( v18 )
     {
-      v18 = _InterlockedExchangeAdd64(&qword_140C6F880, v18);
+      _InterlockedExchangeAdd64(&qword_140C6F880, v18);
     }
     goto LABEL_16;
   }
@@ -247,7 +247,7 @@ LABEL_33:
   }
 LABEL_16:
   v22 = v4 - *((_QWORD *)&v37[0] + 1);
-  MiReturnCommit((__int64)MiSystemPartition, v22, v18, (__int64)CurrentPrcb);
+  MiReturnCommit((__int64)MiSystemPartition, v22);
   result = qword_140C69A68 - v22;
   qword_140C69A68 -= v22;
   return result;

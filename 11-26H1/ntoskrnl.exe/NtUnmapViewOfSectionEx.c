@@ -56,7 +56,7 @@ NTSTATUS NtUnmapViewOfSectionEx(HANDLE ProcessHandle, PVOID BaseAddress, ULONG F
   }
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ProcessHandle,
-             8u,
+             8,
              (__int64)PsProcessType,
              PreviousMode,
              'wVmM',

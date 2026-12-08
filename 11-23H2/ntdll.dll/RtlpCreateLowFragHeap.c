@@ -28,16 +28,15 @@ PVOID __fastcall RtlpCreateLowFragHeap(__int64 a1)
   __int64 v11; // rcx
   unsigned __int8 *v12; // rsi
   _BYTE *v13; // rcx
-  PVOID v14; // r8
-  PVOID v15; // rdx
-  char *v16; // rcx
-  int v18; // [rsp+70h] [rbp+40h] BYREF
+  PVOID v14; // rdx
+  char *v15; // rcx
+  int v17; // [rsp+70h] [rbp+40h] BYREF
   PVOID BaseAddress; // [rsp+78h] [rbp+48h] BYREF
   ULONG_PTR RegionSize; // [rsp+80h] [rbp+50h] BYREF
-  ULONG_PTR v21; // [rsp+88h] [rbp+58h] BYREF
+  ULONG_PTR v20; // [rsp+88h] [rbp+58h] BYREF
 
   v2 = 0;
-  if ( (int)RtlQueryResourcePolicy(0, 0, &v18, 4LL) >= 0 && v18 <= 10 )
+  if ( (int)RtlQueryResourcePolicy(0, 0, &v17, 4LL) >= 0 && v17 <= 10 )
   {
     v2 = 3;
   }
@@ -70,9 +69,9 @@ PVOID __fastcall RtlpCreateLowFragHeap(__int64 a1)
   }
   v8 = (unsigned int)(v7 - 1);
   v9 = (unsigned int)v8;
-  v21 = (48 * v8 + 7407) & 0xFFFFFFFFFFFFF000uLL;
+  v20 = (48 * v8 + 7407) & 0xFFFFFFFFFFFFF000uLL;
   HeapProtection = RtlpGetHeapProtection((_DWORD *)a1, 1);
-  if ( ZwAllocateVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, 0LL, &v21, 0x1000u, HeapProtection) < 0 )
+  if ( ZwAllocateVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, 0LL, &v20, 0x1000u, HeapProtection) < 0 )
   {
     RegionSize = 0LL;
     RtlpSecMemFreeVirtualMemory(v11, &BaseAddress, &RegionSize, 0x8000u);
@@ -93,22 +92,21 @@ PVOID __fastcall RtlpCreateLowFragHeap(__int64 a1)
     {
       v12 = (unsigned __int8 *)NtCurrentPeb()->SharedData + 550;
     }
-    RtlpLogHeapExtendEvent(a1, (__int64)BaseAddress, v21, 16LL * *(_QWORD *)(a1 + 192), (HANDLE)*v12);
-    RtlpLogHeapCommit(a1, (__int64)BaseAddress, v21, 9);
+    RtlpLogHeapExtendEvent(a1, (__int64)BaseAddress, v20, 16LL * *(_QWORD *)(a1 + 192), (HANDLE)*v12);
+    RtlpLogHeapCommit(a1, (__int64)BaseAddress, v20, 9);
   }
   RtlpInitializeLowFragHeap(a1, v2, BaseAddress);
-  v14 = BaseAddress;
   *(_QWORD *)(*((_QWORD *)BaseAddress + 3) + 568LL) += RegionSize;
-  *(_QWORD *)(*((_QWORD *)BaseAddress + 3) + 576LL) += v21;
+  *(_QWORD *)(*((_QWORD *)BaseAddress + 3) + 576LL) += v20;
   *((_QWORD *)BaseAddress + 6) = (char *)BaseAddress + RegionSize;
-  v15 = BaseAddress;
-  *((_QWORD *)BaseAddress + 5) = (char *)BaseAddress + v21;
-  v16 = (char *)BaseAddress + 48 * v9 + 3312;
-  *((_QWORD *)BaseAddress + 4) = v16;
+  v14 = BaseAddress;
+  *((_QWORD *)BaseAddress + 5) = (char *)BaseAddress + v20;
+  v15 = (char *)BaseAddress + 48 * v9 + 3312;
+  *((_QWORD *)BaseAddress + 4) = v15;
   if ( (RtlpLowFragHeapGlobalFlags & 3) == 0 )
   {
     RtlpLowFragHeapGlobalFlags |= 1u;
-    RtlpInitializeLfhRandomDataArray((__int64)v16, (__int64)v15, (__int64)v14);
+    RtlpInitializeLfhRandomDataArray((__int64)v15, (__int64)v14);
   }
   *((_DWORD *)BaseAddress + 168) = v2;
   return BaseAddress;

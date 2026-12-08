@@ -15,95 +15,93 @@ void __fastcall VIDMM_TELEMETRY_PROCESS_MIGRATION_STATS::LogData(
 {
   __int64 v5; // rbx
   _QWORD *v6; // r10
-  signed __int64 v7; // r8
-  unsigned __int64 v8; // rax
-  __int64 v9; // r8
-  int *v10; // r9
-  __int64 v11; // rax
-  __int128 v12; // xmm0
-  __int16 v13[2]; // [rsp+98h] [rbp-80h] BYREF
-  int v14; // [rsp+9Ch] [rbp-7Ch] BYREF
-  int v15; // [rsp+A0h] [rbp-78h] BYREF
-  unsigned __int16 *v16; // [rsp+A8h] [rbp-70h] BYREF
-  __int128 *v17; // [rsp+B0h] [rbp-68h] BYREF
-  __int64 v18; // [rsp+B8h] [rbp-60h] BYREF
-  _BYTE *v19; // [rsp+C0h] [rbp-58h] BYREF
-  int v20; // [rsp+C8h] [rbp-50h]
-  _BYTE *v21; // [rsp+D0h] [rbp-48h] BYREF
-  int v22; // [rsp+D8h] [rbp-40h]
-  _DWORD *v23; // [rsp+E0h] [rbp-38h] BYREF
-  int v24; // [rsp+E8h] [rbp-30h]
-  _DWORD *v25; // [rsp+F0h] [rbp-28h] BYREF
-  int v26; // [rsp+F8h] [rbp-20h]
-  _DWORD *v27; // [rsp+100h] [rbp-18h] BYREF
-  int v28; // [rsp+108h] [rbp-10h]
-  _DWORD *v29; // [rsp+110h] [rbp-8h] BYREF
-  int v30; // [rsp+118h] [rbp+0h]
-  _DWORD *v31; // [rsp+120h] [rbp+8h] BYREF
-  int v32; // [rsp+128h] [rbp+10h]
-  __int128 v33; // [rsp+130h] [rbp+18h] BYREF
-  _BYTE v34[176]; // [rsp+148h] [rbp+30h] BYREF
-  _BYTE v35[176]; // [rsp+1F8h] [rbp+E0h] BYREF
+  unsigned __int64 v7; // rax
+  __int64 v8; // r8
+  int *v9; // r9
+  __int64 v10; // rax
+  __int128 v11; // xmm0
+  __int16 v12[2]; // [rsp+98h] [rbp-80h] BYREF
+  int v13; // [rsp+9Ch] [rbp-7Ch] BYREF
+  int v14; // [rsp+A0h] [rbp-78h] BYREF
+  unsigned __int16 *v15; // [rsp+A8h] [rbp-70h] BYREF
+  __int128 *v16; // [rsp+B0h] [rbp-68h] BYREF
+  __int64 v17; // [rsp+B8h] [rbp-60h] BYREF
+  _BYTE *v18; // [rsp+C0h] [rbp-58h] BYREF
+  int v19; // [rsp+C8h] [rbp-50h]
+  _BYTE *v20; // [rsp+D0h] [rbp-48h] BYREF
+  int v21; // [rsp+D8h] [rbp-40h]
+  _DWORD *v22; // [rsp+E0h] [rbp-38h] BYREF
+  int v23; // [rsp+E8h] [rbp-30h]
+  _DWORD *v24; // [rsp+F0h] [rbp-28h] BYREF
+  int v25; // [rsp+F8h] [rbp-20h]
+  _DWORD *v26; // [rsp+100h] [rbp-18h] BYREF
+  int v27; // [rsp+108h] [rbp-10h]
+  _DWORD *v28; // [rsp+110h] [rbp-8h] BYREF
+  int v29; // [rsp+118h] [rbp+0h]
+  _DWORD *v30; // [rsp+120h] [rbp+8h] BYREF
+  int v31; // [rsp+128h] [rbp+10h]
+  __int128 v32; // [rsp+130h] [rbp+18h] BYREF
+  _BYTE v33[176]; // [rsp+148h] [rbp+30h] BYREF
+  _BYTE v34[176]; // [rsp+1F8h] [rbp+E0h] BYREF
 
   if ( *((_BYTE *)this + 976) )
   {
     v5 = 22LL;
     v6 = (_QWORD *)((char *)this + 272);
-    v7 = v34 - (_BYTE *)this;
     do
     {
-      *(_QWORD *)((char *)v6 + v35 - (_BYTE *)this - 272) = (unsigned __int64)(10000000LL * *(v6 - 22))
+      *(_QWORD *)((char *)v6 + v34 - (_BYTE *)this - 272) = (unsigned __int64)(10000000LL * *(v6 - 22))
                                                           / VIDMM_GLOBAL::_QpcFrequency.QuadPart;
-      v8 = 10000000LL * *v6++;
-      *(_QWORD *)((char *)v6 + v7 - 280) = v8 / VIDMM_GLOBAL::_QpcFrequency.QuadPart;
+      v7 = 10000000LL * *v6++;
+      *(_QWORD *)((char *)v6 + v33 - (_BYTE *)this - 280) = v7 / VIDMM_GLOBAL::_QpcFrequency.QuadPart;
       --v5;
     }
     while ( v5 );
     if ( (unsigned int)dword_14008C048 > 5 )
     {
-      if ( tlgKeywordOn((__int64)&dword_14008C048, 0x400000000008LL, v7, this) )
+      if ( tlgKeywordOn((__int64)&dword_14008C048, 0x400000000008LL) )
       {
-        v19 = v34;
-        v20 = 176;
-        v21 = v35;
-        v23 = v10 + 222;
-        v25 = v10 + 200;
-        v27 = v10 + 156;
-        v29 = v10 + 112;
-        v31 = v10 + 2;
-        v14 = v10[1];
-        v15 = *v10;
-        v16 = (unsigned __int16 *)*((_QWORD *)a3 + 255);
-        v11 = *((_QWORD *)a2 + 8);
-        v22 = 176;
-        v28 = 176;
-        v30 = 176;
-        v12 = *(_OWORD *)(v11 + 144);
-        v24 = 88;
-        v17 = &v33;
-        v26 = 88;
-        v32 = 88;
-        v33 = v12;
-        v13[0] = 1;
-        v18 = 0x1000000LL;
+        v18 = v33;
+        v19 = 176;
+        v20 = v34;
+        v22 = v9 + 222;
+        v24 = v9 + 200;
+        v26 = v9 + 156;
+        v28 = v9 + 112;
+        v30 = v9 + 2;
+        v13 = v9[1];
+        v14 = *v9;
+        v15 = (unsigned __int16 *)*((_QWORD *)a3 + 255);
+        v10 = *((_QWORD *)a2 + 8);
+        v21 = 176;
+        v27 = 176;
+        v29 = 176;
+        v11 = *(_OWORD *)(v10 + 144);
+        v23 = 88;
+        v16 = &v32;
+        v25 = 88;
+        v31 = 88;
+        v32 = v11;
+        v12[0] = 1;
+        v17 = 0x1000000LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<2>,_tlgWrapperByRef<16>,_tlgWrapBuffer<_UNICODE_STRING>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperPtrSize,_tlgWrapperPtrSize,_tlgWrapperPtrSize,_tlgWrapperPtrSize,_tlgWrapperPtrSize,_tlgWrapperPtrSize,_tlgWrapperPtrSize>(
           88LL,
           byte_14007E74A,
-          v9,
-          (__int64)v10,
-          (__int64)&v18,
-          (__int64)v13,
-          (__int64 *)&v17,
-          &v16,
-          (__int64)&v15,
+          v8,
+          (__int64)v9,
+          (__int64)&v17,
+          (__int64)v12,
+          (__int64 *)&v16,
+          &v15,
           (__int64)&v14,
-          (__int64 *)&v31,
-          (__int64 *)&v29,
-          (__int64 *)&v27,
-          (__int64 *)&v25,
-          (__int64 *)&v23,
-          (__int64 *)&v21,
-          (__int64 *)&v19);
+          (__int64)&v13,
+          (__int64 *)&v30,
+          (__int64 *)&v28,
+          (__int64 *)&v26,
+          (__int64 *)&v24,
+          (__int64 *)&v22,
+          (__int64 *)&v20,
+          (__int64 *)&v18);
       }
     }
   }

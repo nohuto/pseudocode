@@ -66,7 +66,7 @@ char __fastcall KiVpBackingThreadYieldExecution(__int64 a1)
             KiSetPriorityBoost(
               &v12,
               (unsigned __int64)&i[-95],
-              (unsigned __int64 *)(unsigned int)KiVpThreadSystemWorkPriority,
+              KiVpThreadSystemWorkPriority,
               QuadPart,
               KiLockQuantumTarget);
             ++i[50].HighPart;

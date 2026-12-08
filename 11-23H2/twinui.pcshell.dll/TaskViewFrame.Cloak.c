@@ -6,19 +6,17 @@
  *     ?IsCloaked@?$consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow@UIXamlExplorerHostWindow@XamlExplorerHost@Shell@Internal@Windows@winrt@@@impl@winrt@@QEBA@_N@Z
  */
 
-__int64 __fastcall TaskViewFrame::Cloak(TaskViewFrame *this, __int64 a2)
+__int64 __fastcall TaskViewFrame::Cloak(TaskViewFrame *this)
 {
-  _QWORD *v2; // rcx
-  const char *v3; // r9
+  _QWORD *v1; // rcx
+  const char *v2; // r9
   __int64 result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v2 = (_QWORD *)((char *)this + 72);
+  v1 = (_QWORD *)((char *)this + 72);
   try
   {
-    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(
-      v2,
-      a2);
+    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(v1);
     result = 0LL;
   }
   catch ( ... )
@@ -27,7 +25,7 @@ __int64 __fastcall TaskViewFrame::Cloak(TaskViewFrame *this, __int64 a2)
                            retaddr,
                            (void *)0xE4,
                            (__int64)"pcshell\\twinui\\xamlmultitaskingview\\lib\\taskviewframe.cpp",
-                           v3);
+                           v2);
   }
   return result;
 }

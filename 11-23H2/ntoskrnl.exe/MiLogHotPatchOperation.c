@@ -15,14 +15,13 @@ char __fastcall MiLogHotPatchOperation(
         __int64 a1,
         int a2,
         int a3,
-        __int64 a4,
+        int a4,
         int *a5,
         unsigned __int16 *a6,
         int a7,
         int a8)
 {
   _UNKNOWN **v8; // rax
-  int v9; // esi
   __int64 v13; // rbx
   struct _KPROCESS *v14; // r10
   __int64 v15; // r8
@@ -88,15 +87,13 @@ char __fastcall MiLogHotPatchOperation(
   _UNKNOWN *retaddr; // [rsp+200h] [rbp+F8h] BYREF
 
   v8 = &retaddr;
-  v9 = a4;
   v36 = 0LL;
   if ( *(_QWORD *)&qword_140C699A8 )
   {
     LOBYTE(v8) = MiFillLogProcessInfo(
                    (__int64)&KeGetCurrentThread()->ApcState.Process[1].ActiveProcessors.StaticBitmap[26],
                    v38,
-                   &v36,
-                   a4);
+                   &v36);
     v13 = *(_QWORD *)&qword_140C699A8;
     if ( a8 )
     {
@@ -145,7 +142,7 @@ char __fastcall MiLogHotPatchOperation(
           v52 = 4LL;
           v54 = 2LL;
           v57 = 0;
-          v28 = v9;
+          v28 = a4;
           goto LABEL_9;
         }
       }
@@ -195,7 +192,7 @@ char __fastcall MiLogHotPatchOperation(
         v52 = 4LL;
         v54 = 2LL;
         v57 = 0;
-        v31 = v9;
+        v31 = a4;
 LABEL_9:
         v72 = v18;
         v59 = 4LL;

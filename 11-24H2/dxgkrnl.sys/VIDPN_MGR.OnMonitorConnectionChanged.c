@@ -56,39 +56,38 @@ __int64 __fastcall VIDPN_MGR::OnMonitorConnectionChanged(__int64 a1, unsigned in
   char v33; // al
   struct DXGADAPTER *v34; // rax
   int v35; // eax
-  __int64 v36; // rcx
+  struct DXGADAPTER *v36; // rax
   struct DXGADAPTER *v37; // rax
-  struct DXGADAPTER *v38; // rax
-  __int64 v39; // rcx
+  __int64 v38; // rcx
   int Caps; // eax
+  __int64 v40; // rbx
   __int64 v41; // rbx
-  __int64 v42; // rbx
-  __int64 v43; // rax
+  __int64 v42; // rax
   unsigned int PathSourceFromTarget; // ebx
   const struct DMMVIDPN *ClientCommittedVidPnRef; // rax
-  const struct _DMM_COMMITVIDPNREQUEST_DIAGINFO *v46; // r8
-  struct DXGADAPTER *v47; // rax
-  int v48; // ecx
-  struct DXGADAPTER *v49; // rax
-  void *v50; // r8
-  bool v51; // [rsp+30h] [rbp-30h] BYREF
-  unsigned __int8 v52; // [rsp+31h] [rbp-2Fh] BYREF
-  unsigned __int8 v53; // [rsp+32h] [rbp-2Eh] BYREF
-  unsigned __int8 v54; // [rsp+33h] [rbp-2Dh] BYREF
-  bool v55; // [rsp+34h] [rbp-2Ch] BYREF
-  bool v56; // [rsp+35h] [rbp-2Bh] BYREF
-  bool v57; // [rsp+36h] [rbp-2Ah] BYREF
-  int v58; // [rsp+38h] [rbp-28h] BYREF
-  int v59; // [rsp+3Ch] [rbp-24h] BYREF
-  int v60; // [rsp+40h] [rbp-20h] BYREF
-  struct HDXGMONITOR__ *v61; // [rsp+48h] [rbp-18h] BYREF
-  __int64 v62[2]; // [rsp+50h] [rbp-10h] BYREF
-  bool v63; // [rsp+A0h] [rbp+40h] BYREF
-  struct HDXGMONITOR__ *v64; // [rsp+B0h] [rbp+50h]
-  int v65; // [rsp+B8h] [rbp+58h]
+  const struct _DMM_COMMITVIDPNREQUEST_DIAGINFO *v45; // r8
+  struct DXGADAPTER *v46; // rax
+  int v47; // ecx
+  struct DXGADAPTER *v48; // rax
+  void *v49; // r8
+  bool v50; // [rsp+30h] [rbp-30h] BYREF
+  unsigned __int8 v51; // [rsp+31h] [rbp-2Fh] BYREF
+  unsigned __int8 v52; // [rsp+32h] [rbp-2Eh] BYREF
+  unsigned __int8 v53; // [rsp+33h] [rbp-2Dh] BYREF
+  bool v54; // [rsp+34h] [rbp-2Ch] BYREF
+  bool v55; // [rsp+35h] [rbp-2Bh] BYREF
+  bool v56; // [rsp+36h] [rbp-2Ah] BYREF
+  int v57; // [rsp+38h] [rbp-28h] BYREF
+  int v58; // [rsp+3Ch] [rbp-24h] BYREF
+  int v59; // [rsp+40h] [rbp-20h] BYREF
+  struct HDXGMONITOR__ *v60; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v61[2]; // [rsp+50h] [rbp-10h] BYREF
+  bool v62; // [rsp+A0h] [rbp+40h] BYREF
+  struct HDXGMONITOR__ *v63; // [rsp+B0h] [rbp+50h]
+  int v64; // [rsp+B8h] [rbp+58h]
 
-  v65 = a4;
-  v64 = a3;
+  v64 = a4;
+  v63 = a3;
   v4 = a4;
   v6 = a2;
   if ( *(struct _KTHREAD **)(a1 + 64) != KeGetCurrentThread() )
@@ -115,15 +114,15 @@ __int64 __fastcall VIDPN_MGR::OnMonitorConnectionChanged(__int64 a1, unsigned in
     ReferenceCounted::Release((ReferenceCounted *)(v7 + 64));
   }
   v11 = *((_DWORD *)TargetById + 6);
-  v64 = (struct HDXGMONITOR__ *)*((_QWORD *)TargetById + 14);
-  v61 = 0LL;
+  v63 = (struct HDXGMONITOR__ *)*((_QWORD *)TargetById + 14);
+  v60 = 0LL;
   ContainingAdapter = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
-  MonitorHandle = MonitorGetMonitorHandle(ContainingAdapter, v11, 0, TargetById, &v61);
+  MonitorHandle = MonitorGetMonitorHandle(ContainingAdapter, v11, 0, TargetById, &v60);
   v14 = MonitorHandle;
   if ( MonitorHandle == -1073741275 )
   {
-    v8 = v61;
-    if ( v61 )
+    v8 = v60;
+    if ( v60 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 5386;
@@ -132,18 +131,18 @@ __int64 __fastcall VIDPN_MGR::OnMonitorConnectionChanged(__int64 a1, unsigned in
   }
   else if ( MonitorHandle >= 0 )
   {
-    v8 = v61;
+    v8 = v60;
   }
   else
   {
     v15 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
     WdLogSingleEntry3(2LL, v6, (__int64)v15, v14);
-    v4 = v65;
+    v4 = v64;
     WdLogGlobalForLineNumber = 5395;
-    v61 = 0LL;
+    v60 = 0LL;
   }
-  v16 = v64;
-  if ( v8 != v64 )
+  v16 = v63;
+  if ( v8 != v63 )
   {
     DMMVIDEOPRESENTTARGET::SetConnectedMonitor((struct _DXGK_MONITORLINKINFO *)TargetById, v8);
     v17 = *((_DWORD *)TargetById + 20) - 10;
@@ -154,10 +153,10 @@ __int64 __fastcall VIDPN_MGR::OnMonitorConnectionChanged(__int64 a1, unsigned in
     }
     if ( v8 )
     {
+      v51 = 0;
       v52 = 0;
       v53 = 0;
-      v54 = 0;
-      NativeFlags = MonitorGetNativeFlags(v8, &v52, &v53, (bool *)&v54);
+      NativeFlags = MonitorGetNativeFlags(v8, &v51, &v52, (bool *)&v53);
       if ( NativeFlags < 0 )
       {
         v19 = NativeFlags;
@@ -174,20 +173,20 @@ __int64 __fastcall VIDPN_MGR::OnMonitorConnectionChanged(__int64 a1, unsigned in
       {
         v22 = 1;
       }
-      v23 = v52;
-      *((_BYTE *)TargetById + 405) = v52;
-      if ( v22 || !v23 || (v24 = 1, !v53) )
+      v23 = v51;
+      *((_BYTE *)TargetById + 405) = v51;
+      if ( v22 || !v23 || (v24 = 1, !v52) )
       {
         v24 = 0;
       }
       *((_BYTE *)TargetById + 406) = v24;
-      v58 = 0;
-      v63 = 0;
-      UsageClass = MonitorGetUsageClass(v8, (enum _D3DKMT_DISPLAY_TARGET_USAGE *)&v58, &v63);
+      v57 = 0;
+      v62 = 0;
+      UsageClass = MonitorGetUsageClass(v8, (enum _D3DKMT_DISPLAY_TARGET_USAGE *)&v57, &v62);
       if ( UsageClass >= 0 )
       {
-        v28 = v58;
-        v29 = v63;
+        v28 = v57;
+        v29 = v62;
       }
       else
       {
@@ -196,17 +195,17 @@ __int64 __fastcall VIDPN_MGR::OnMonitorConnectionChanged(__int64 a1, unsigned in
         WdLogSingleEntry3(2LL, v6, (__int64)v27, v26);
         WdLogGlobalForLineNumber = 5447;
         v28 = 0;
-        v58 = 0;
+        v57 = 0;
         v29 = 0;
-        v63 = 0;
+        v62 = 0;
       }
       DMMVIDEOPRESENTTARGET::SetTargetUsage((__int64)TargetById, v28, v29);
-      *((_BYTE *)TargetById + 412) = v54;
-      v59 = 0;
-      IsMonitorAndLinkHDRCapable = MonitorIsMonitorAndLinkHDRCapable(v8, (union MONITOR_AND_LINK_HDR_CAPS *)&v59, 0LL);
+      *((_BYTE *)TargetById + 412) = v53;
+      v58 = 0;
+      IsMonitorAndLinkHDRCapable = MonitorIsMonitorAndLinkHDRCapable(v8, (union MONITOR_AND_LINK_HDR_CAPS *)&v58, 0LL);
       if ( IsMonitorAndLinkHDRCapable >= 0 )
       {
-        v33 = v59;
+        v33 = v58;
       }
       else
       {
@@ -215,32 +214,32 @@ __int64 __fastcall VIDPN_MGR::OnMonitorConnectionChanged(__int64 a1, unsigned in
         WdLogSingleEntry3(2LL, v6, (__int64)v32, v31);
         WdLogGlobalForLineNumber = 5464;
         v33 = 0;
-        v59 = 0;
+        v58 = 0;
       }
-      v55 = 0;
+      v54 = 0;
       *((_BYTE *)TargetById + 419) = v33 & 1;
-      v56 = 0;
+      v55 = 0;
       v34 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
-      v35 = IsVirtualizationDisabledForTarget((__int64)v34, v6, &v55, &v56, 0LL);
+      v35 = IsVirtualizationDisabledForTarget((__int64)v34, v6, &v54, &v55, 0LL);
       v14 = v35;
       if ( v35 < 0 )
       {
-        v37 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
-        WdLogSingleEntry3(2LL, v6, (__int64)v37, v14);
+        v36 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
+        WdLogSingleEntry3(2LL, v6, (__int64)v36, v14);
         WdLogGlobalForLineNumber = 5481;
         LODWORD(v14) = 0;
       }
-      *((_BYTE *)TargetById + 407) = !v55;
-      if ( !(unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline(v36) )
+      *((_BYTE *)TargetById + 407) = !v54;
+      if ( !(unsigned int)Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline() )
       {
         goto LABEL_44;
       }
-      v38 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
+      v37 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
       *((_DWORD *)TargetById + 154) = 0;
-      v39 = *((_QWORD *)v38 + 27);
-      if ( v39 )
+      v38 = *((_QWORD *)v37 + 27);
+      if ( v38 )
       {
-        Caps = DpiPanelBufferingGetCaps(v39, *((_DWORD *)TargetById + 6), (_DWORD *)TargetById + 154);
+        Caps = DpiPanelBufferingGetCaps(v38, *((_DWORD *)TargetById + 6), (_DWORD *)TargetById + 154);
         if ( (Caps & 0xC0000000) != 0xC0000000 )
         {
           goto LABEL_44;
@@ -260,79 +259,79 @@ __int64 __fastcall VIDPN_MGR::OnMonitorConnectionChanged(__int64 a1, unsigned in
       *((_BYTE *)TargetById + 412) = 1;
     }
 LABEL_44:
-    v41 = *(_QWORD *)(a1 + 160);
-    if ( v41 != a1 + 160 )
+    v40 = *(_QWORD *)(a1 + 160);
+    if ( v40 != a1 + 160 )
     {
-      v42 = v41 - 8;
-      while ( v42 )
+      v41 = v40 - 8;
+      while ( v41 )
       {
-        if ( DMMVIDPNTOPOLOGY::IsTargetInTopology((DMMVIDPNTOPOLOGY *)(v42 + 96), v6) )
+        if ( DMMVIDPNTOPOLOGY::IsTargetInTopology((DMMVIDPNTOPOLOGY *)(v41 + 96), v6) )
         {
-          DMMVIDPNTOPOLOGY::Invalidate((DMMVIDPNTOPOLOGY *)(v42 + 96));
+          DMMVIDPNTOPOLOGY::Invalidate((DMMVIDPNTOPOLOGY *)(v41 + 96));
         }
-        v43 = *(_QWORD *)(v42 + 8);
-        v42 = v43 - 8;
-        if ( v43 == a1 + 160 )
+        v42 = *(_QWORD *)(v41 + 8);
+        v41 = v42 - 8;
+        if ( v42 == a1 + 160 )
         {
-          v42 = 0LL;
+          v41 = 0LL;
         }
       }
     }
-    v62[0] = 0LL;
+    v61[0] = 0LL;
     PathSourceFromTarget = -1;
     ClientCommittedVidPnRef = VIDPN_MGR::AcquireLastClientCommittedVidPnRef((VIDPN_MGR *)a1);
-    auto_rc<DMMVIDPN const>::reset(v62, (__int64)ClientCommittedVidPnRef);
-    if ( v62[0] )
+    auto_rc<DMMVIDPN const>::reset(v61, (__int64)ClientCommittedVidPnRef);
+    if ( v61[0] )
     {
       PathSourceFromTarget = DMMVIDPNTOPOLOGY::GetPathSourceFromTarget(
-                               (DMMVIDPNTOPOLOGY *)(v62[0] + 96),
+                               (DMMVIDPNTOPOLOGY *)(v61[0] + 96),
                                (unsigned int)v6);
     }
-    auto_rc<DMMVIDPN const>::reset(v62, 0LL);
+    auto_rc<DMMVIDPN const>::reset(v61, 0LL);
     if ( !*(_QWORD *)(a1 + 8) )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 68;
     }
-    ADAPTER_DISPLAY::OnMonitorConnectionChanged(*(PERESOURCE ***)(a1 + 8), PathSourceFromTarget, v46);
-    v16 = v64;
+    ADAPTER_DISPLAY::OnMonitorConnectionChanged(*(PERESOURCE ***)(a1 + 8), PathSourceFromTarget, v45);
+    v16 = v63;
     goto LABEL_65;
   }
   switch ( v4 )
   {
     case 10:
-      v60 = 0;
-      v51 = 0;
-      if ( (int)MonitorGetUsageClass(v8, (enum _D3DKMT_DISPLAY_TARGET_USAGE *)&v60, &v51) >= 0 )
+      v59 = 0;
+      v50 = 0;
+      if ( (int)MonitorGetUsageClass(v8, (enum _D3DKMT_DISPLAY_TARGET_USAGE *)&v59, &v50) >= 0 )
       {
-        DMMVIDEOPRESENTTARGET::SetTargetUsage((__int64)TargetById, v60, v51);
+        DMMVIDEOPRESENTTARGET::SetTargetUsage((__int64)TargetById, v59, v50);
       }
       break;
     case 11:
       break;
     case 12:
-      v48 = `DMMVIDEOPRESENTTARGET::IncreaseConnectionId'::`2'::s_TargetConnectionId;
+      v47 = `DMMVIDEOPRESENTTARGET::IncreaseConnectionId'::`2'::s_TargetConnectionId;
       *((_DWORD *)TargetById + 33) = `DMMVIDEOPRESENTTARGET::IncreaseConnectionId'::`2'::s_TargetConnectionId;
-      `DMMVIDEOPRESENTTARGET::IncreaseConnectionId'::`2'::s_TargetConnectionId = v48 + 1;
+      `DMMVIDEOPRESENTTARGET::IncreaseConnectionId'::`2'::s_TargetConnectionId = v47 + 1;
 LABEL_64:
       LODWORD(v14) = 0;
       goto LABEL_65;
     default:
       goto LABEL_65;
   }
-  v51 = 0;
-  v47 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
-  LODWORD(v14) = IsVirtualizationDisabledForTarget((__int64)v47, v6, &v51, &v57, 0LL);
+  v50 = 0;
+  v46 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
+  LODWORD(v14) = IsVirtualizationDisabledForTarget((__int64)v46, v6, &v50, &v56, 0LL);
   if ( (int)v14 < 0 )
   {
     goto LABEL_64;
   }
-  *((_BYTE *)TargetById + 407) = !v51;
+  *((_BYTE *)TargetById + 407) = !v50;
 LABEL_65:
   if ( v16 )
   {
-    v49 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
-    MonitorReleaseMonitorHandle(v49, v16, v50);
+    v48 = VIDPN_MGR::GetContainingAdapter((VIDPN_MGR *)a1);
+    MonitorReleaseMonitorHandle(v48, v16, v49);
   }
   return (unsigned int)v14;
 }

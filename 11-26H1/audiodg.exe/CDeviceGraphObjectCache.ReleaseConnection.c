@@ -18,9 +18,8 @@ __int64 __fastcall CDeviceGraphObjectCache::ReleaseConnection(CDeviceGraphObject
   __int64 *v7; // rdx
   __int64 v8; // rdi
   int v9; // r9d
-  __int64 v10; // r8
-  unsigned int v12; // edi
-  __int64 v13; // rdx
+  unsigned int v11; // edi
+  __int64 v12; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   v4 = (_RTL_CRITICAL_SECTION *)((char *)this + 56);
@@ -41,15 +40,14 @@ __int64 __fastcall CDeviceGraphObjectCache::ReleaseConnection(CDeviceGraphObject
   if ( !v8 )
   {
 LABEL_14:
-    v12 = -2005139430;
-    v13 = 779LL;
+    v11 = -2005139430;
+    v12 = 779LL;
     goto LABEL_11;
   }
   v9 = *(_DWORD *)(v8 + 8);
-  v10 = (unsigned int)(v9 + *(_DWORD *)(v8 + 12));
-  if ( !(_DWORD)v10 && !v9 )
+  if ( !(v9 + *(_DWORD *)(v8 + 12)) && !v9 )
   {
-    ATL::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAt(v5, v7, v10);
+    ATL::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAt(v5, v7);
     CConnectionNode::ReleaseConnection((CConnectionNode *)v8);
     (**(void (__fastcall ***)(__int64, __int64))v8)(v8, 1LL);
     if ( v4 )
@@ -58,17 +56,17 @@ LABEL_14:
     }
     return 0LL;
   }
-  v12 = -2005139417;
-  v13 = 784LL;
+  v11 = -2005139417;
+  v12 = 784LL;
 LABEL_11:
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v13,
+    v12,
     (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\devicegraphobjectcache.cpp",
-    (const char *)v12);
+    (const char *)v11);
   if ( v4 )
   {
     LeaveCriticalSection(v4);
   }
-  return v12;
+  return v11;
 }

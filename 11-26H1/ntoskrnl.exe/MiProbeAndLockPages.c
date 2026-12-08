@@ -86,7 +86,7 @@ __int64 __fastcall MiProbeAndLockPages(__int64 a1, _QWORD *a2)
       }
       if ( (unsigned int)MiGetSystemRegionType(v13) == 4 && DifObjTrkIsKvEnabledForPlugin(0x38u) )
       {
-        DifObjTrkInsertItem(v14, v13, v12->ByteCount, (__int64)v12);
+        DifObjTrkInsertItem(v14, v13, v12->ByteCount);
         v11 = v25;
       }
     }

@@ -129,7 +129,7 @@ LABEL_13:
       {
         goto LABEL_13;
       }
-      MiReferenceSubsection((__int64 *)SubsectionFromPte, 0LL);
+      MiReferenceSubsection((__int64 *)SubsectionFromPte, 0);
       v30 = (__int64 *)SubsectionFromPte;
     }
     v31 = MiIncrementModifiedWriteCount((__int64)v16);

@@ -11,17 +11,15 @@
 
 __int64 __fastcall UnlockPopupMenu(__int64 a1, __int64 *a2)
 {
-  __int64 v4; // rbx
-  __int64 v5[5]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v4[5]; // [rsp+20h] [rbp-28h] BYREF
 
   if ( !*a2 )
   {
     return 0LL;
   }
-  v4 = *(_QWORD *)(**(_QWORD **)a1 + 8LL);
-  SmartObjStackRefBase<tagMENU>::Init(v5, *a2);
-  v5[2] = 0LL;
-  UnlockPopupMenuWindow((__int64)v5, v4);
-  SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v5);
+  SmartObjStackRefBase<tagMENU>::Init(v4, *a2);
+  v4[2] = 0LL;
+  UnlockPopupMenuWindow((__int64)v4);
+  SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>(v4);
   return HMAssignmentUnlock((__int64)a2);
 }

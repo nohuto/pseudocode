@@ -96,7 +96,7 @@ void __fastcall PsDispatchIumService(__int64 a1, __int64 a2, void *a3, __int64 a
   unsigned int v26; // ecx
   unsigned int v27; // ecx
   unsigned int v28; // ecx
-  __int64 v29; // rcx
+  unsigned int v29; // ecx
   struct _KTHREAD *CurrentThread; // rax
   unsigned int v31; // ecx
   unsigned int v32; // ecx
@@ -104,62 +104,61 @@ void __fastcall PsDispatchIumService(__int64 a1, __int64 a2, void *a3, __int64 a
   __int64 v34; // rax
   int PartitionState; // eax
   _KPROCESS *v36; // rcx
-  int v37; // ecx
-  __int64 v38; // rdx
-  unsigned __int64 v39; // rcx
-  struct _MDL *v40; // rbx
-  void *v41; // rcx
+  unsigned int v37; // ecx
+  unsigned __int64 v38; // rcx
+  struct _MDL *v39; // rbx
+  void *v40; // rcx
+  unsigned int v41; // ecx
   unsigned int v42; // ecx
   unsigned int v43; // ecx
   unsigned int v44; // ecx
   unsigned int v45; // ecx
   unsigned int v46; // ecx
   unsigned int v47; // ecx
-  unsigned int v48; // ecx
-  _KPROCESS *v49; // rbx
+  _KPROCESS *v48; // rbx
   _KPROCESS *Process; // rsi
+  unsigned int v50; // ecx
   unsigned int v51; // ecx
   unsigned int v52; // ecx
   unsigned int v53; // ecx
   unsigned int v54; // ecx
-  unsigned int v55; // ecx
-  void *v56; // r8
-  __int64 v57; // rcx
-  const GUID *v58; // rcx
+  void *v55; // r8
+  __int64 v56; // rcx
+  const GUID *v57; // rcx
+  unsigned int v58; // ecx
   unsigned int v59; // ecx
   unsigned int v60; // ecx
   unsigned int v61; // ecx
-  unsigned int v62; // ecx
   int SecurePool; // eax
-  int v64; // ecx
+  int v63; // ecx
   struct _MDL *Pool2; // rax
-  struct _MDL *v66; // r14
+  struct _MDL *v65; // r14
   __int64 MappedSystemVa; // rax
-  int v68; // eax
-  __int64 v69; // r14
+  int v67; // eax
+  __int64 v68; // r14
+  unsigned int v69; // ecx
   unsigned int v70; // ecx
   unsigned int v71; // ecx
   unsigned int v72; // ecx
-  unsigned int v73; // ecx
-  char v74; // r14
+  char v73; // r14
   int SectionStrongImageReference; // ebx
   int ActivityId; // [rsp+20h] [rbp-248h]
   ULONGLONG RegHandle; // [rsp+60h] [rbp-208h] BYREF
-  __int64 v78; // [rsp+68h] [rbp-200h] BYREF
-  __int128 v79; // [rsp+70h] [rbp-1F8h] BYREF
-  __int128 v80; // [rsp+80h] [rbp-1E8h] BYREF
-  __int64 v81; // [rsp+90h] [rbp-1D8h]
-  _OWORD v82[3]; // [rsp+98h] [rbp-1D0h] BYREF
-  _BYTE v83[272]; // [rsp+D0h] [rbp-198h] BYREF
-  _OWORD v84[4]; // [rsp+1E0h] [rbp-88h] BYREF
-  _BYTE v85[30]; // [rsp+220h] [rbp-48h]
-  char v86; // [rsp+23Eh] [rbp-2Ah]
+  __int64 v77; // [rsp+68h] [rbp-200h] BYREF
+  __int128 v78; // [rsp+70h] [rbp-1F8h] BYREF
+  __int128 v79; // [rsp+80h] [rbp-1E8h] BYREF
+  __int64 v80; // [rsp+90h] [rbp-1D8h]
+  _OWORD v81[3]; // [rsp+98h] [rbp-1D0h] BYREF
+  _BYTE v82[272]; // [rsp+D0h] [rbp-198h] BYREF
+  _OWORD v83[4]; // [rsp+1E0h] [rbp-88h] BYREF
+  _BYTE v84[30]; // [rsp+220h] [rbp-48h]
+  char v85; // [rsp+23Eh] [rbp-2Ah]
 
-  v78 = a1;
-  memset(v82, 0, sizeof(v82));
+  v77 = a1;
+  memset(v81, 0, sizeof(v81));
+  v78 = 0LL;
   v79 = 0LL;
   v80 = 0LL;
-  v81 = 0LL;
   RelatedActivityId = 0LL;
   if ( *(_BYTE *)(a1 + 1) == 5 )
   {
@@ -185,14 +184,14 @@ void __fastcall PsDispatchIumService(__int64 a1, __int64 a2, void *a3, __int64 a
     {
       if ( v7 > 0x2F )
       {
-        v70 = v7 - 48;
-        if ( !v70 )
+        v69 = v7 - 48;
+        if ( !v69 )
         {
           PartitionState = MmCommitHotPatchTable(*(_QWORD *)(a1 + 8), *(_QWORD *)(a1 + 16));
           goto LABEL_173;
         }
-        v71 = v70 - 1;
-        if ( !v71 )
+        v70 = v69 - 1;
+        if ( !v70 )
         {
           MmInsertSecureImageActivePatch(
             *(_DWORD *)(a1 + 8),
@@ -202,44 +201,44 @@ void __fastcall PsDispatchIumService(__int64 a1, __int64 a2, void *a3, __int64 a
             *(_DWORD *)(a1 + 40));
           return;
         }
-        v72 = v71 - 1;
-        if ( !v72 )
+        v71 = v70 - 1;
+        if ( !v71 )
         {
           MmRemoveSecureImageActivePatch(*(_DWORD *)(a1 + 8), *(_DWORD *)(a1 + 16));
           return;
         }
-        v73 = v72 - 1;
-        if ( !v73 )
+        v72 = v71 - 1;
+        if ( !v72 )
         {
           PartitionState = PspIumAlertMultipleThreadByThreadId(a1);
           goto LABEL_173;
         }
-        if ( v73 != 1 )
+        if ( v72 != 1 )
         {
           goto LABEL_90;
         }
-        v74 = *(_BYTE *)(a1 + 28);
+        v73 = *(_BYTE *)(a1 + 28);
         RegHandle = 0LL;
-        v78 = 0LL;
+        v77 = 0LL;
         SectionStrongImageReference = MmCreateSectionForHotpatch(
                                         *(_QWORD *)(a1 + 8),
                                         *(_DWORD *)(a1 + 16),
                                         *(_DWORD *)(a1 + 20),
                                         *(_DWORD *)(a1 + 24),
-                                        v74,
+                                        v73,
                                         &RegHandle);
         if ( SectionStrongImageReference >= 0 )
         {
-          SectionStrongImageReference = MmGetSectionStrongImageReference(RegHandle, v74, 0LL, &v78);
+          SectionStrongImageReference = MmGetSectionStrongImageReference(RegHandle, v73, 0LL, &v77);
           if ( SectionStrongImageReference < 0 )
           {
-            ObCloseHandle((HANDLE)RegHandle, v74);
+            ObCloseHandle((HANDLE)RegHandle, v73);
             RegHandle = 0LL;
           }
         }
         *(_DWORD *)(a1 + 8) = SectionStrongImageReference;
         *(_QWORD *)(a1 + 16) = RegHandle;
-        MappedSystemVa = v78;
+        MappedSystemVa = v77;
 LABEL_168:
         *(_QWORD *)(a1 + 24) = MappedSystemVa;
         return;
@@ -262,35 +261,35 @@ LABEL_168:
         ExQueueWorkItem(&PspIumWorkItem, DelayedWorkQueue);
         return;
       }
-      v46 = v32 - 1;
-      if ( !v46 )
+      v45 = v32 - 1;
+      if ( !v45 )
       {
         PartitionState = PsAdjustBasicEnclaveThreadList(*(_QWORD *)(a1 + 8), *(_QWORD *)(a1 + 16), *(_DWORD *)(a1 + 24));
         goto LABEL_173;
       }
-      v47 = v46 - 1;
-      if ( !v47 )
+      v46 = v45 - 1;
+      if ( !v46 )
       {
         SecurePool = PspIumAllocateSecurePool(a1);
         goto LABEL_132;
       }
-      v48 = v47 - 1;
-      if ( !v48 )
+      v47 = v46 - 1;
+      if ( !v47 )
       {
         MmFreeSecurePoolMemory(*(_QWORD *)(a1 + 24), *(_QWORD *)(a1 + 32), *(_DWORD *)(a1 + 40));
         return;
       }
-      if ( v48 != 1 )
+      if ( v47 != 1 )
       {
         goto LABEL_90;
       }
-      v49 = *(_KPROCESS **)(a1 + 8);
+      v48 = *(_KPROCESS **)(a1 + 8);
       Process = KeGetCurrentThread()->ApcState.Process;
-      if ( Process != v49 )
+      if ( Process != v48 )
       {
-        KiStackAttachProcess(*(_KPROCESS **)(a1 + 8), 0, (__int64)v82);
+        KiStackAttachProcess(*(_KPROCESS **)(a1 + 8), 0, (__int64)v81);
       }
-      v68 = MmPrepareImagePagesForHotPatch(*(_QWORD *)(a1 + 16), *(_QWORD *)(a1 + 24), (_QWORD *)(a1 + 16));
+      v67 = MmPrepareImagePagesForHotPatch(*(_QWORD *)(a1 + 16), *(_QWORD *)(a1 + 24), (_QWORD *)(a1 + 16));
     }
     else
     {
@@ -312,15 +311,14 @@ LABEL_168:
           v27 = v26 - 1;
           if ( !v27 )
           {
-            v38 = *(_QWORD *)(a1 + 16);
-            v39 = *(_QWORD *)(a1 + 8);
+            v38 = *(_QWORD *)(a1 + 8);
             if ( *(_QWORD *)(a1 + 24) )
             {
-              MmMapDriverTablePage(v39, v38, (__int64)a3, *(_DWORD *)(a1 + 32));
+              MmMapDriverTablePage(v38, *(_QWORD *)(a1 + 16), (__int64)a3, *(_DWORD *)(a1 + 32));
             }
             else
             {
-              MmMapProtectedKernelPage(v39, v38);
+              MmMapProtectedKernelPage(v38);
             }
             return;
           }
@@ -331,11 +329,11 @@ LABEL_168:
             return;
           }
           v29 = v28 - 1;
-          if ( !(_DWORD)v29 )
+          if ( !v29 )
           {
             if ( *(_QWORD *)(a1 + 8) )
             {
-              MmLockLoadedModuleListExclusive(v29, a2, a3);
+              MmLockLoadedModuleListExclusive();
             }
             else
             {
@@ -369,32 +367,32 @@ LABEL_168:
           }
           goto LABEL_90;
         }
-        v40 = *(struct _MDL **)(a1 + 8);
-        MmUnmapLockedPages(v40->MappedSystemVa, v40);
-        v41 = v40;
+        v39 = *(struct _MDL **)(a1 + 8);
+        MmUnmapLockedPages(v39->MappedSystemVa, v39);
+        v40 = v39;
 LABEL_129:
-        ExFreePoolWithTag(v41, 0);
+        ExFreePoolWithTag(v40, 0);
         return;
       }
-      v42 = v7 - 35;
-      if ( v42 )
+      v41 = v7 - 35;
+      if ( v41 )
       {
-        v43 = v42 - 1;
-        if ( !v43 )
+        v42 = v41 - 1;
+        if ( !v42 )
         {
           ObfDereferenceObjectWithTag(*(PVOID *)(a1 + 8), 'tlfD');
           return;
         }
-        v44 = v43 - 1;
-        if ( !v44 )
+        v43 = v42 - 1;
+        if ( !v43 )
         {
           KeSetEvent(*(PRKEVENT *)(a1 + 8), 0, 0);
           return;
         }
-        v45 = v44 - 1;
-        if ( v45 )
+        v44 = v43 - 1;
+        if ( v44 )
         {
-          if ( v45 != 1 )
+          if ( v44 != 1 )
           {
             goto LABEL_90;
           }
@@ -413,26 +411,26 @@ LABEL_129:
         PartitionState = PspIumAllocatePartitionState(a1);
         goto LABEL_173;
       }
-      v49 = *(_KPROCESS **)(a1 + 8);
+      v48 = *(_KPROCESS **)(a1 + 8);
       Process = KeGetCurrentThread()->ApcState.Process;
-      if ( Process != v49 )
+      if ( Process != v48 )
       {
-        KiStackAttachProcess(*(_KPROCESS **)(a1 + 8), 0, (__int64)v82);
+        KiStackAttachProcess(*(_KPROCESS **)(a1 + 8), 0, (__int64)v81);
       }
-      v68 = MmUnmapViewOfSection(v49, *(_QWORD *)(a1 + 16));
+      v67 = MmUnmapViewOfSection(v48, *(_QWORD *)(a1 + 16));
     }
-    v69 = v68;
-    if ( Process != v49 )
+    v68 = v67;
+    if ( Process != v48 )
     {
-      KiUnstackDetachProcess((__int64)v82, 0);
+      KiUnstackDetachProcess((__int64)v81, 0);
     }
-    *(_QWORD *)(a1 + 8) = v69;
+    *(_QWORD *)(a1 + 8) = v68;
     return;
   }
   if ( v7 == 27 )
   {
     Pool2 = (struct _MDL *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x38uLL, 'dlmM');
-    v66 = Pool2;
+    v65 = Pool2;
     if ( Pool2 )
     {
       Pool2->Next = 0LL;
@@ -442,14 +440,14 @@ LABEL_129:
       Pool2[1].Next = *(struct _MDL **)(a1 + 8);
       Pool2->MdlFlags = 2;
       MmMapLockedPagesSpecifyCache(Pool2, 0, MmCached, 0LL, 0, 0x40000010u);
-      if ( (v66->MdlFlags & 1) != 0 )
+      if ( (v65->MdlFlags & 1) != 0 )
       {
         *(_QWORD *)(a1 + 8) = 0LL;
-        *(_QWORD *)(a1 + 16) = v66;
-        MappedSystemVa = (__int64)v66->MappedSystemVa;
+        *(_QWORD *)(a1 + 16) = v65;
+        MappedSystemVa = (__int64)v65->MappedSystemVa;
         goto LABEL_168;
       }
-      ExFreePoolWithTag(v66, 0);
+      ExFreePoolWithTag(v65, 0);
     }
     v34 = 3221225626LL;
     goto LABEL_96;
@@ -460,10 +458,10 @@ LABEL_129:
     {
       if ( v7 == 21 )
       {
-        v58 = (const GUID *)(a1 + 32);
+        v57 = (const GUID *)(a1 + 32);
         if ( !*(_QWORD *)(a1 + 32) && !*(_QWORD *)(a1 + 40) )
         {
-          v58 = 0LL;
+          v57 = 0LL;
         }
         if ( *(_QWORD *)(a1 + 48) || *(_QWORD *)(a1 + 56) )
         {
@@ -474,44 +472,44 @@ LABEL_129:
                            (PCEVENT_DESCRIPTOR)(a1 + 16),
                            0LL,
                            0,
-                           v58,
+                           v57,
                            RelatedActivityId,
                            *(_DWORD *)(a1 + 64),
                            *(PEVENT_DATA_DESCRIPTOR *)(a1 + 72));
         goto LABEL_173;
       }
-      v51 = v7 - 15;
-      if ( !v51 )
+      v50 = v7 - 15;
+      if ( !v50 )
       {
         LOBYTE(v34) = DbgkpSuspendProcess(*(_DWORD **)(a1 + 8));
         goto LABEL_93;
       }
-      v52 = v51 - 1;
-      if ( !v52 )
+      v51 = v50 - 1;
+      if ( !v51 )
       {
         DbgkpResumeProcess(*(_QWORD **)(a1 + 8));
         return;
       }
-      v53 = v52 - 1;
-      if ( v53 )
+      v52 = v51 - 1;
+      if ( v52 )
       {
-        v54 = v53 - 1;
-        if ( !v54 )
+        v53 = v52 - 1;
+        if ( !v53 )
         {
           RegHandle = 0LL;
-          v56 = *(void **)(a1 + 24);
-          if ( v56 )
+          v55 = *(void **)(a1 + 24);
+          if ( v55 )
           {
             RelatedActivityId = (GUID *)VslIumEtwEnableCallback;
           }
-          v57 = EtwRegister((LPCGUID)(a1 + 8), (PETWENABLECALLBACK)RelatedActivityId, v56, &RegHandle);
+          v56 = EtwRegister((LPCGUID)(a1 + 8), (PETWENABLECALLBACK)RelatedActivityId, v55, &RegHandle);
           *(_QWORD *)(a1 + 16) = RegHandle;
           goto LABEL_174;
         }
-        v55 = v54 - 1;
-        if ( v55 )
+        v54 = v53 - 1;
+        if ( v54 )
         {
-          if ( v55 != 1 )
+          if ( v54 != 1 )
           {
             goto LABEL_90;
           }
@@ -528,46 +526,46 @@ LABEL_129:
       }
       else
       {
-        memset_0(v83, 0, sizeof(v83));
-        PartitionState = DbgkpSendErrorMessage(*(_QWORD *)(a1 + 8), *(_DWORD *)(a1 + 16), (__int64)v83);
+        memset_0(v82, 0, sizeof(v82));
+        PartitionState = DbgkpSendErrorMessage(*(_QWORD *)(a1 + 8), *(_DWORD *)(a1 + 16), (__int64)v82);
       }
 LABEL_173:
-      v57 = PartitionState;
+      v56 = PartitionState;
 LABEL_174:
-      *(_QWORD *)(a1 + 8) = v57;
+      *(_QWORD *)(a1 + 8) = v56;
       return;
     }
-    v59 = v7 - 22;
-    if ( !v59 )
+    v58 = v7 - 22;
+    if ( !v58 )
     {
       PartitionState = PspIumVerifyParentSd(*(_DWORD *)(a1 + 8), a2, *(wchar_t **)(a1 + 24));
       goto LABEL_173;
     }
-    v60 = v59 - 1;
-    if ( !v60 )
+    v59 = v58 - 1;
+    if ( !v59 )
     {
       VslHandleKsrCall(a1);
       return;
     }
-    v61 = v60 - 1;
-    if ( !v61 )
+    v60 = v59 - 1;
+    if ( !v60 )
     {
-      v64 = *(_DWORD *)(a1 + 8);
-      if ( v64 == -1070268299 || v64 == -1070268286 )
+      v63 = *(_DWORD *)(a1 + 8);
+      if ( v63 == -1070268299 || v63 == -1070268286 )
       {
         LOBYTE(RelatedActivityId) = 1;
       }
-      PartitionState = HvlpDepositPages(0, a2, (char)RelatedActivityId, (unsigned int)(v64 + 1070268287) <= 1);
+      PartitionState = HvlpDepositPages(0, a2, (char)RelatedActivityId, (unsigned int)(v63 + 1070268287) <= 1);
       goto LABEL_173;
     }
-    v62 = v61 - 1;
-    if ( v62 )
+    v61 = v60 - 1;
+    if ( v61 )
     {
-      if ( v62 != 1 )
+      if ( v61 != 1 )
       {
         goto LABEL_90;
       }
-      v41 = (void *)VslFreePoolTransferObject(*(__int64 ***)(a1 + 8), 0LL);
+      v40 = (void *)VslFreePoolTransferObject(*(__int64 ***)(a1 + 8), 0LL);
       goto LABEL_129;
     }
     SecurePool = VslAllocatePool(
@@ -586,7 +584,7 @@ LABEL_132:
     v36 = *(_KPROCESS **)(a1 + 8);
     if ( v22 != v36 )
     {
-      KiStackAttachProcess(v36, 0, (__int64)v82);
+      KiStackAttachProcess(v36, 0, (__int64)v81);
     }
     v24 = MmProtectVirtualMemory(
             *(_QWORD *)(a1 + 16),
@@ -627,16 +625,16 @@ LABEL_132:
           v14 = *(_KPROCESS **)(a1 + 8);
           if ( v13 != v14 )
           {
-            KiStackAttachProcess(v14, 0, (__int64)v82);
+            KiStackAttachProcess(v14, 0, (__int64)v81);
           }
           v15 = *(_QWORD *)(a1 + 48);
           if ( v15 || *(_QWORD *)(a1 + 56) )
           {
-            *(_QWORD *)&v79 = 1LL;
-            *((_QWORD *)&v79 + 1) = &v80;
-            v80 = v15;
-            v81 = *(_QWORD *)(a1 + 56);
-            v16 = (unsigned __int64 *)&v79;
+            *(_QWORD *)&v78 = 1LL;
+            *((_QWORD *)&v78 + 1) = &v79;
+            v79 = v15;
+            v80 = *(_QWORD *)(a1 + 56);
+            v16 = (unsigned __int64 *)&v78;
           }
           else
           {
@@ -657,7 +655,7 @@ LABEL_132:
                             0LL);
           if ( v13 != *(_KPROCESS **)(a1 + 8) )
           {
-            KiUnstackDetachProcess((__int64)v82, 0);
+            KiUnstackDetachProcess((__int64)v81, 0);
           }
           *(_DWORD *)(a1 + 8) = VirtualMemory;
           return;
@@ -668,7 +666,7 @@ LABEL_132:
           v23 = *(_KPROCESS **)(a1 + 8);
           if ( v22 != v23 )
           {
-            KiStackAttachProcess(v23, 0, (__int64)v82);
+            KiStackAttachProcess(v23, 0, (__int64)v81);
           }
           v24 = MmFreeVirtualMemory(
                   0xFFFFFFFFFFFFFFFFuLL,
@@ -681,7 +679,7 @@ LABEL_32:
           v25 = v24;
           if ( v22 != *(_KPROCESS **)(a1 + 8) )
           {
-            KiUnstackDetachProcess((__int64)v82, 0);
+            KiUnstackDetachProcess((__int64)v81, 0);
           }
           *(_DWORD *)(a1 + 8) = v25;
           return;
@@ -753,13 +751,13 @@ LABEL_96:
     LOBYTE(v34) = DbgkForwardException(*(_QWORD *)(a1 + 8), *(_BYTE *)(a1 + 16), *(_BYTE *)(a1 + 24));
     goto LABEL_93;
   }
-  v84[0] = *(_OWORD *)(a1 + 10);
-  v84[1] = *(_OWORD *)(a1 + 26);
-  v84[2] = *(_OWORD *)(a1 + 42);
-  v84[3] = *(_OWORD *)(a1 + 58);
-  *(_OWORD *)v85 = *(_OWORD *)(a1 + 74);
-  *(_OWORD *)&v85[14] = *(_OWORD *)(a1 + 88);
-  v86 = 0;
+  v83[0] = *(_OWORD *)(a1 + 10);
+  v83[1] = *(_OWORD *)(a1 + 26);
+  v83[2] = *(_OWORD *)(a1 + 42);
+  v83[3] = *(_OWORD *)(a1 + 58);
+  *(_OWORD *)v84 = *(_OWORD *)(a1 + 74);
+  *(_OWORD *)&v84[14] = *(_OWORD *)(a1 + 88);
+  v85 = 0;
   DbgPrintEx(
     0,
     0,
@@ -767,7 +765,7 @@ LABEL_96:
     *(unsigned __int16 *)(a1 + 8) >> 13,
     *(_DWORD *)(a1 + 4),
     (*(unsigned __int16 *)(a1 + 8) >> 1) & 0xFFF,
-    (const char *)v84);
+    (const char *)v83);
   if ( (*(_BYTE *)(a1 + 8) & 1) != 0 )
   {
     __debugbreak();

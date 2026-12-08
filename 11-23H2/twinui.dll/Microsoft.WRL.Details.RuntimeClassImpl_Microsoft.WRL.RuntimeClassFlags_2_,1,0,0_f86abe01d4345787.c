@@ -26,17 +26,16 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   _DWORD *v6; // r9
   BOOL IsEqualGUID; // eax
   _DWORD *v8; // rcx
-  __int64 v9; // r8
-  _DWORD *v10; // r9
-  __int64 v11; // r10
-  int v12; // r11d
-  __int64 v13; // r10
+  _DWORD *v9; // r9
+  __int64 v10; // r10
+  int v11; // r11d
+  __int64 v12; // r10
   int CanCastTo; // ebx
-  _DWORD *v15; // r9
+  _DWORD *v14; // r9
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     AsSite = CSourceViewSizePreference::GetAsSite(v5);
     *a3 = AsSite;
@@ -51,10 +50,10 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     goto LABEL_16;
   }
   IsEqualGUID = InlineIsEqualGUID(v4, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4);
-  v12 = -2147467262;
+  v11 = -2147467262;
   if ( IsEqualGUID )
   {
-    *a3 = v11;
+    *a3 = v10;
     CanCastTo = 0;
   }
   else
@@ -62,20 +61,20 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     if ( InlineIsEqualGUID(v8, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa) )
     {
       CanCastTo = 0;
-      *a3 = v13 + 8;
+      *a3 = v12 + 8;
     }
     else
     {
-      CanCastTo = v12;
+      CanCastTo = v11;
     }
-    if ( CanCastTo == v12 )
+    if ( CanCastTo == v11 )
     {
-      CanCastTo = v12;
+      CanCastTo = v11;
     }
   }
-  if ( CanCastTo == v12 )
+  if ( CanCastTo == v11 )
   {
-    if ( InlineIsEqualGUID(v10, &GUID_d00fe662_58ee_4068_9eb9_f5bc39972ef4, v9 + 88) )
+    if ( InlineIsEqualGUID(v9, &GUID_d00fe662_58ee_4068_9eb9_f5bc39972ef4) )
     {
 LABEL_16:
       *a3 = v5;
@@ -84,7 +83,7 @@ LABEL_16:
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IInAppBackHandlerNotifications,ITabletModeChangeListener,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>::CanCastTo(
                   v5 + 8,
-                  v15,
+                  v14,
                   a3);
   }
   if ( CanCastTo >= 0 )

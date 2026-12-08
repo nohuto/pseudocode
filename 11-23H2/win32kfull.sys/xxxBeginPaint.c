@@ -197,7 +197,7 @@ LABEL_70:
 LABEL_71:
     if ( (v11 & 0x200A0381) != 0 || (v13 & 0xC40000) != 0 )
     {
-      WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1LL);
+      WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1);
     }
   }
 LABEL_7:
@@ -269,7 +269,7 @@ LABEL_79:
 LABEL_80:
   if ( (v23 & 0x200A0381) != 0 || (v25 & 0xC40000) != 0 )
   {
-    WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1LL);
+    WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1);
   }
 LABEL_12:
   if ( hWnd == *(HWND *)(*(_QWORD *)(gptiCurrent + 440LL) + 304LL) )
@@ -334,7 +334,7 @@ LABEL_88:
 LABEL_89:
     if ( (v35 & 0x200A0381) != 0 || (v37 & 0xC40000) != 0 )
     {
-      WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1LL);
+      WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1);
     }
 LABEL_19:
     v38 = *((_QWORD *)hWnd + 5);
@@ -392,7 +392,7 @@ LABEL_97:
 LABEL_98:
     if ( (v46 & 0x200A0381) != 0 || (v48 & 0xC40000) != 0 )
     {
-      WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1LL);
+      WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1);
     }
   }
 LABEL_23:
@@ -460,7 +460,7 @@ LABEL_107:
     LOBYTE(v57) = (v61 & 0x200A0381) == 0;
     if ( ((unsigned __int8)v57 & ((v64 & 0xC40000) == 0)) == 0 )
     {
-      WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1LL);
+      WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1);
     }
   }
 LABEL_30:
@@ -579,7 +579,7 @@ LABEL_122:
 LABEL_123:
             if ( (v83 & 0xC40000) != 0 || (v80 & 0x200A0381) != 0 )
             {
-              WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1LL);
+              WindowMargins::CheckForChanges((struct tagWND *)hWnd, 1);
             }
             goto LABEL_48;
           }

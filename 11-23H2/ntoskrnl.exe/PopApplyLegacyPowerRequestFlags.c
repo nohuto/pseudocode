@@ -17,16 +17,13 @@ void __fastcall PopApplyLegacyPowerRequestFlags(_BYTE *Object, char a2, char a3)
 {
   int v3; // ebx
   int v7; // esi
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  int v11; // eax
+  int v8; // eax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v16; // eax
-  bool v17; // zf
+  int v13; // eax
+  bool v14; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   v3 = 0;
@@ -80,14 +77,14 @@ void __fastcall PopApplyLegacyPowerRequestFlags(_BYTE *Object, char a2, char a3)
   if ( v3 )
   {
     KeAcquireInStackQueuedSpinLock(&PopPowerRequestSpinLock, &LockHandle);
-    v11 = *((_DWORD *)Object + 7);
-    if ( (v11 & v3) != 0 )
+    v8 = *((_DWORD *)Object + 7);
+    if ( (v8 & v3) != 0 )
     {
-      *((_DWORD *)Object + 7) = v11 & ~v3;
+      *((_DWORD *)Object + 7) = v8 & ~v3;
       PopPowerRequestEvaluatePendingRequestStatus(Object, 0LL);
       PopQueueWorkItem((__int64)&PopPowerRequestUpdateWorkItem, CriticalWorkQueue);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v8, v9, v10);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -99,10 +96,10 @@ void __fastcall PopApplyLegacyPowerRequestFlags(_BYTE *Object, char a2, char a3)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v16 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v17 = (v16 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v16;
-        if ( v17 )
+        v13 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v14 = (v13 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v13;
+        if ( v14 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

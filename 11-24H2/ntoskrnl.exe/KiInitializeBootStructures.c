@@ -52,30 +52,27 @@ __int64 __fastcall KiInitializeBootStructures(__int64 a1)
   int ProcessorSignature; // r8d
   unsigned int v19; // edx
   unsigned __int16 v20; // cx
-  __int64 v21; // r8
-  int v22; // edx
-  const char *v23; // rcx
-  char *v24; // rax
+  int v21; // edx
+  const char *v22; // rcx
+  char *v23; // rax
   char i; // cl
+  unsigned int v25; // eax
   unsigned int v26; // eax
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  unsigned int v29; // eax
-  __int64 (__fastcall *v30)(); // rbx
-  __int64 (__fastcall *v31)(); // rsi
-  int v32; // ecx
-  unsigned int v34[14]; // [rsp+20h] [rbp-38h] BYREF
-  unsigned int v35; // [rsp+60h] [rbp+8h] BYREF
-  int v36; // [rsp+68h] [rbp+10h] BYREF
+  __int64 (__fastcall *v27)(); // rbx
+  __int64 (__fastcall *v28)(); // rsi
+  int v29; // ecx
+  unsigned int v31[14]; // [rsp+20h] [rbp-38h] BYREF
+  unsigned int v32; // [rsp+60h] [rbp+8h] BYREF
+  int v33; // [rsp+68h] [rbp+10h] BYREF
 
   Pcr = KeGetPcr();
   v2 = (_KPROCESS **)(a1 + 144);
   CurrentPrcb = KeGetCurrentPrcb();
   v4 = (_QWORD *)(a1 + 128);
-  v34[0] = 0;
+  v31[0] = 0;
   v5 = (_KTHREAD **)(a1 + 152);
-  v35 = 0;
-  v36 = 0;
+  v32 = 0;
+  v33 = 0;
   *(_DWORD *)&Pcr->MajorVersion = 65537;
   *(_DWORD *)&CurrentPrcb->MinorVersion = 65537;
   CurrentPrcb->BuildType = 0;
@@ -135,14 +132,14 @@ __int64 __fastcall KiInitializeBootStructures(__int64 a1)
     CurrentPrcb->Context = &CurrentPrcb->ProcessorState.ContextFrame;
   }
   IdtBase = (__int64)Pcr->IdtBase;
-  ProcessorSignature = KiGetProcessorSignature((char *)&CurrentPrcb->CpuVendor, (int *)v34, (int *)&v35, &v36);
-  v19 = v34[0];
-  v20 = v36 | ((_WORD)v35 << 8);
+  ProcessorSignature = KiGetProcessorSignature((char *)&CurrentPrcb->CpuVendor, (int *)v31, (int *)&v32, &v33);
+  v19 = v31[0];
+  v20 = v33 | ((_WORD)v32 << 8);
   v16 = CurrentPrcb->CpuVendor == 2;
   CurrentPrcb->CpuID = 1;
   CurrentPrcb->CpuType = v19;
   CurrentPrcb->CpuStep = v20;
-  if ( v16 && (v19 >= 0xF || v19 == 6 && v35 > 0xD) )
+  if ( v16 && (v19 >= 0xF || v19 == 6 && v32 > 0xD) )
   {
     __writemsr(0x1A0u, __readmsr(0x1A0u) & 0xFFFFFFFFFFBFFFFFuLL);
   }
@@ -154,26 +151,26 @@ __int64 __fastcall KiInitializeBootStructures(__int64 a1)
     ExRngInitializeSystem();
     KiDetermineImportOptimizationEnablement(a1);
     KiDetermineRetpolineEnablement(a1);
-    MmInitSystem(0xFFFFFFFFLL, (_RTL_RB_TREE *)a1, v21);
-    v22 = *(_DWORD *)(*(_QWORD *)(a1 + 240) + 132LL);
-    if ( (v22 & 8) != 0 )
+    MmInitSystem(-1, (_RTL_RB_TREE *)a1);
+    v21 = *(_DWORD *)(*(_QWORD *)(a1 + 240) + 132LL);
+    if ( (v21 & 8) != 0 )
     {
       KiBootDebuggerActive = 1;
     }
-    if ( (v22 & 0x100) != 0 )
+    if ( (v21 & 0x100) != 0 )
     {
       KiSystemCallSelector = 1;
     }
     KiInitializeIdt(IdtBase, 0);
     HalInitializeBios(-1, (_QWORD *)a1);
     InbvDriverInitialize(0xFFFFFFFF, a1, 0);
-    v23 = *(const char **)(a1 + 216);
-    if ( v23 )
+    v22 = *(const char **)(a1 + 216);
+    if ( v22 )
     {
-      v24 = strstr(v23, "GROUPSIZE");
-      if ( v24 )
+      v23 = strstr(v22, "GROUPSIZE");
+      if ( v23 )
       {
-        for ( i = *v24; *v24; i = *++v24 )
+        for ( i = *v23; *v23; i = *++v23 )
         {
           if ( i == 32 )
           {
@@ -184,9 +181,9 @@ __int64 __fastcall KiInitializeBootStructures(__int64 a1)
             break;
           }
         }
-        v26 = atoi(v24);
-        KiMaximumGroupSize = v26;
-        if ( !v26 || v26 > 0x40 )
+        v25 = atoi(v23);
+        KiMaximumGroupSize = v25;
+        if ( !v25 || v25 > 0x40 )
         {
           KiMaximumGroupSize = 64;
         }
@@ -200,22 +197,22 @@ __int64 __fastcall KiInitializeBootStructures(__int64 a1)
   }
   HalInitializeProcessor(Number, a1);
   KiSetFeatureBits((__int64)CurrentPrcb);
-  v29 = CurrentPrcb->Number;
-  v30 = KiSystemCall32;
-  v31 = (__int64 (__fastcall *)())KiSystemCall64;
-  if ( !v29 )
+  v26 = CurrentPrcb->Number;
+  v27 = KiSystemCall32;
+  v28 = (__int64 (__fastcall *)())KiSystemCall64;
+  if ( !v26 )
   {
     KiEnableKvaShadowing((__int64)CurrentPrcb, (__int64)&Pcr->NtTib.ExceptionList[-763], 0LL);
-    v29 = CurrentPrcb->Number;
+    v26 = CurrentPrcb->Number;
   }
   if ( KiKvaShadow )
   {
-    v30 = KiSystemCall32Shadow;
-    v31 = KiSystemCall64Shadow;
+    v27 = KiSystemCall32Shadow;
+    v28 = KiSystemCall64Shadow;
   }
-  if ( !v29 )
+  if ( !v26 )
   {
-    KiTsxSupportedAtBoot = KiDetectTsx(v28, v27);
+    KiTsxSupportedAtBoot = KiDetectTsx();
   }
   if ( CurrentPrcb->MsrIa32TsxCtrl )
   {
@@ -223,16 +220,16 @@ __int64 __fastcall KiInitializeBootStructures(__int64 a1)
   }
   if ( !CurrentPrcb->Number )
   {
-    v32 = KiDebugTrapIndex;
+    v29 = KiDebugTrapIndex;
     qword_140E08700 = (__int64)KiDebugTraps;
     qword_140E08708 = 64LL;
-    KiDebugTraps[KiDebugTrapIndex] = v31;
-    KiDebugTraps[++v32] = v30;
-    KiDebugTrapIndex = v32 + 1;
+    KiDebugTraps[KiDebugTrapIndex] = v28;
+    KiDebugTraps[++v29] = v27;
+    KiDebugTrapIndex = v29 + 1;
   }
   __writemsr(0xC0000081, 0x23001000000000uLL);
-  __writemsr(0xC0000083, (unsigned __int64)v30);
-  __writemsr(0xC0000082, (unsigned __int64)v31);
+  __writemsr(0xC0000083, (unsigned __int64)v27);
+  __writemsr(0xC0000082, (unsigned __int64)v28);
   __writemsr(0xC0000084, 0x4700uLL);
   KiInitPrcb((__int64)CurrentPrcb, Number);
   ExInitPoolLookasidePointers();

@@ -32,42 +32,42 @@
  *     ZwClose
  */
 
-__int64 __fastcall CmShutdownSystem1(__int64 a1)
+__int64 CmShutdownSystem1()
 {
   _EX_RUNDOWN_REF *i; // rcx
-  void *v2; // rdi
-  char v3; // dl
-  void *v4; // rsi
-  __int64 v5; // rdx
-  __int64 v6; // rcx
+  void *v1; // rdi
+  char v2; // dl
+  void *v3; // rsi
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   _EX_RUNDOWN_REF *NextActiveHive; // rbx
-  __int64 v8; // r8
-  struct _KLOCK_ENTRIES *v9; // r9
+  __int64 v7; // r8
+  struct _KLOCK_ENTRIES *v8; // r9
   _EX_RUNDOWN_REF *j; // rax
   unsigned __int64 Count; // rdx
-  unsigned __int64 v12; // r8
-  int v13; // eax
-  unsigned int v14; // ecx
-  int v15; // eax
-  _EX_RUNDOWN_REF *v16; // rbx
-  __int64 v17; // rcx
-  __int64 v18; // r9
-  unsigned int v19; // edx
+  unsigned __int64 v11; // r8
+  int v12; // eax
+  unsigned int v13; // ecx
+  int v14; // eax
+  _EX_RUNDOWN_REF *v15; // rbx
+  __int64 v16; // rcx
+  __int64 v17; // r9
+  unsigned int v18; // edx
   _EX_RUNDOWN_REF *k; // rcx
-  _EX_RUNDOWN_REF *v21; // rax
-  _EX_RUNDOWN_REF *v22; // rbx
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  struct _KLOCK_ENTRIES *v25; // r9
+  _EX_RUNDOWN_REF *v20; // rax
+  _EX_RUNDOWN_REF *v21; // rbx
+  __int64 v22; // rdx
+  __int64 v23; // r8
+  struct _KLOCK_ENTRIES *v24; // r9
   _EX_RUNDOWN_REF *m; // rcx
-  _EX_RUNDOWN_REF *v27; // rbx
+  _EX_RUNDOWN_REF *v26; // rbx
   _EX_RUNDOWN_REF *n; // rcx
-  _EX_RUNDOWN_REF *v29; // rax
-  ULONG_PTR v30; // rbx
+  _EX_RUNDOWN_REF *v28; // rax
+  ULONG_PTR v29; // rbx
   _KAPC_STATE ApcState; // [rsp+20h] [rbp-48h] BYREF
 
   memset(&ApcState, 0, sizeof(ApcState));
-  CmpTraceShutdownStart(a1);
+  CmpTraceShutdownStart();
   CmpWaitForHiveLoadUnloadRundownRelease();
   CmpAttachToRegistryProcess(&ApcState);
   for ( i = 0LL; ; i = NextActiveHive )
@@ -77,23 +77,23 @@ __int64 __fastcall CmShutdownSystem1(__int64 a1)
     {
       break;
     }
-    LOCK_HIVE_LOAD(v6, v5, v8, v9);
+    LOCK_HIVE_LOAD(v5, v4, v7, v8);
     CmpLockRegistryExclusive();
-    v2 = (void *)CmCloseRmHandle(NextActiveHive[520].Count, 1);
-    v4 = (void *)CmCloseTmHandle(NextActiveHive[520].Count, v3);
+    v1 = (void *)CmCloseRmHandle(NextActiveHive[520].Count, 1);
+    v3 = (void *)CmCloseTmHandle(NextActiveHive[520].Count, v2);
     CmpUnlockRegistry();
     UNLOCK_HIVE_LOAD();
-    if ( v2 )
+    if ( v1 )
     {
-      ZwClose(v2);
-      ZwClose(v4);
+      ZwClose(v1);
+      ZwClose(v3);
     }
   }
-  LOCK_HIVE_LOAD(v6, v5, v8, v9);
+  LOCK_HIVE_LOAD(v5, v4, v7, v8);
   CmpLockRegistryExclusive();
-  for ( j = CmpGetNextActiveHive(0LL); ; j = CmpGetNextActiveHive(v16) )
+  for ( j = CmpGetNextActiveHive(0LL); ; j = CmpGetNextActiveHive(v15) )
   {
-    v16 = j;
+    v15 = j;
     if ( !j )
     {
       break;
@@ -101,39 +101,39 @@ __int64 __fastcall CmShutdownSystem1(__int64 a1)
     Count = j[520].Count;
     if ( Count )
     {
-      v12 = j[8].Count;
-      v13 = *(_DWORD *)(v12 + 144);
-      v14 = v13 & 0xFFFFFFFE;
-      v15 = v13 | 1;
+      v11 = j[8].Count;
+      v12 = *(_DWORD *)(v11 + 144);
+      v13 = v12 & 0xFFFFFFFE;
+      v14 = v12 | 1;
       if ( *(_QWORD *)(Count + 16) != Count + 16 )
       {
-        v14 = v15;
+        v13 = v14;
       }
-      *(_DWORD *)(v12 + 144) = v14;
-      HvMarkBaseBlockDirty((__int64)v16);
+      *(_DWORD *)(v11 + 144) = v13;
+      HvMarkBaseBlockDirty((__int64)v15);
     }
   }
   if ( CmRmSystem )
   {
-    v17 = qword_140E09B30;
-    v18 = *(_QWORD *)(qword_140E09B30 + 64);
-    v19 = *(_DWORD *)(v18 + 144) & 0xFFFFFFFE;
+    v16 = qword_140E09B30;
+    v17 = *(_QWORD *)(qword_140E09B30 + 64);
+    v18 = *(_DWORD *)(v17 + 144) & 0xFFFFFFFE;
     if ( *((PVOID *)CmRmSystem + 2) != (char *)CmRmSystem + 16 )
     {
-      v19 = *(_DWORD *)(v18 + 144) | 1;
+      v18 = *(_DWORD *)(v17 + 144) | 1;
     }
-    *(_DWORD *)(v18 + 144) = v19;
-    HvMarkBaseBlockDirty(v17);
+    *(_DWORD *)(v17 + 144) = v18;
+    HvMarkBaseBlockDirty(v16);
   }
-  for ( k = 0LL; ; k = v22 )
+  for ( k = 0LL; ; k = v21 )
   {
-    v21 = CmpGetNextActiveHive(k);
-    v22 = v21;
-    if ( !v21 )
+    v20 = CmpGetNextActiveHive(k);
+    v21 = v20;
+    if ( !v20 )
     {
       break;
     }
-    CmShutdownCmRM(v21[520].Count, 0);
+    CmShutdownCmRM(v20[520].Count, 0);
   }
   if ( !(_BYTE)CmFirstTime )
   {
@@ -141,38 +141,38 @@ __int64 __fastcall CmShutdownSystem1(__int64 a1)
   }
   CmpUnlockRegistry();
   UNLOCK_HIVE_LOAD();
-  CmFcShutdownSystem(1LL, v23, v24, v25);
+  CmFcShutdownSystem(1LL, v22, v23, v24);
   CmpRecordShutdownStopTime();
-  for ( m = 0LL; ; m = v27 )
+  for ( m = 0LL; ; m = v26 )
   {
-    v27 = CmpGetNextActiveHive(m);
-    if ( !v27 )
+    v26 = CmpGetNextActiveHive(m);
+    if ( !v26 )
     {
       break;
     }
     CmpLockRegistry();
-    HvpMakeHiveReadOnly((__int64)v27);
+    HvpMakeHiveReadOnly((__int64)v26);
     CmpUnlockRegistry();
   }
   CmpTraceShutdownFlushStart();
-  for ( n = 0LL; ; n = (_EX_RUNDOWN_REF *)v30 )
+  for ( n = 0LL; ; n = (_EX_RUNDOWN_REF *)v29 )
   {
-    v29 = CmpGetNextActiveHive(n);
-    v30 = (ULONG_PTR)v29;
-    if ( !v29 )
+    v28 = CmpGetNextActiveHive(n);
+    v29 = (ULONG_PTR)v28;
+    if ( !v28 )
     {
       break;
     }
-    CmpBecomeActiveFlusherAndReconciler((__int64)v29);
+    CmpBecomeActiveFlusherAndReconciler((__int64)v28);
     CmpLockRegistry();
-    HvLockHiveFlusherExclusive(v30);
-    *(_DWORD *)(v30 + 164) |= 4u;
-    HvUnlockHiveFlusherExclusive(v30);
+    HvLockHiveFlusherExclusive(v29);
+    *(_DWORD *)(v29 + 164) |= 4u;
+    HvUnlockHiveFlusherExclusive(v29);
     CmpUnlockRegistry();
-    CmpFinishBeingActiveFlusherAndReconciler(v30);
-    if ( !BYTE1(NlsMbOemCodePageTag) && (*(_DWORD *)(v30 + 160) & 2) == 0 )
+    CmpFinishBeingActiveFlusherAndReconciler(v29);
+    if ( !BYTE1(NlsMbOemCodePageTag) && (*(_DWORD *)(v29 + 160) & 2) == 0 )
     {
-      *(_BYTE *)(v30 + 4792) = (int)CmpFlushHive(v30, 76) >= 0;
+      *(_BYTE *)(v29 + 4792) = (int)CmpFlushHive(v29, 76) >= 0;
     }
   }
   CmpTraceShutdownFlushStop();

@@ -29,10 +29,9 @@ __int64 __fastcall Controller_UcxEvtQueryUsbCapability(
   USHORT v16; // r9
   UCHAR v17; // dl
   USHORT v18; // r9
-  __int64 v19; // r9
-  USHORT v20; // r9
+  USHORT v19; // r9
   int MessageGuid; // [rsp+20h] [rbp-58h]
-  char v23[8]; // [rsp+28h] [rbp-50h]
+  char v22[8]; // [rsp+28h] [rbp-50h]
 
   v8 = 0;
   v9 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
@@ -210,7 +209,7 @@ LABEL_56:
   }
   if ( RtlCompareMemory(a2, &GUID_USB_CAPABILITY_ENDPOINT_OFFLOAD, 0x10uLL) != 16 )
   {
-    if ( (unsigned int)Feature_EUSB2__private_IsEnabledDeviceUsageNoInline(v11, v10, v12, v19) )
+    if ( (unsigned int)Feature_EUSB2__private_IsEnabledDeviceUsageNoInline() )
     {
       if ( RtlCompareMemory(a2, &GUID_USB_CAPABILITY_CONTROLLER_EUSB2_DOUBLE_ISOCH_COMPATIBLE, 0x10uLL) == 16 )
       {
@@ -232,14 +231,14 @@ LABEL_56:
       }
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v20 = 248;
+        v19 = 248;
 LABEL_83:
-        WPP_RECORDER_SF__guid_(*(PVOID *)(v9 + 72), v10, v12, v20, MessageGuid, (__int64)a2);
+        WPP_RECORDER_SF__guid_(*(PVOID *)(v9 + 72), v10, v12, v19, MessageGuid, (__int64)a2);
       }
     }
     else if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      v20 = 249;
+      v19 = 249;
       goto LABEL_83;
     }
     v8 = -1073741822;
@@ -292,8 +291,8 @@ LABEL_86:
   LOBYTE(v11) = Microsoft_Windows_USB_USBXHCIEnableBits;
   if ( Microsoft_Windows_USB_USBXHCIEnableBits < 0 )
   {
-    *(_DWORD *)v23 = v8;
-    McTemplateK0pjqq_EtwWriteTransfer(v11, v10, v12, a1, a2, *(_QWORD *)v23, v15);
+    *(_DWORD *)v22 = v8;
+    McTemplateK0pjqq_EtwWriteTransfer(v11, v10, v12, a1, a2, *(_QWORD *)v22, v15);
   }
   return v8;
 }

@@ -8,12 +8,13 @@
  *     _FXp_setw
  */
 
-float *__fastcall FXp_setn(float *a1, int a2, __int64 a3)
+float *__fastcall FXp_setn(float *a1, int a2, int a3)
 {
-  __int64 v5; // r8
+  int v6; // ebx
 
-  FXp_setw((__int64)a1, a2, a3);
+  v6 = a3 / 10000;
+  FXp_setw((__int64)a1, a2, (float)(a3 / 10000));
   FXp_mulh(a1, a2, 10000.0);
-  FXp_addh(a1, a2, v5);
+  FXp_addh(a1, a2, (float)(a3 - 10000 * v6));
   return a1;
 }

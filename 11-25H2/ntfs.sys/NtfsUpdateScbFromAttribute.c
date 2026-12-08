@@ -290,7 +290,7 @@ LABEL_58:
       v29 = 0;
       if ( v28 && (v29 = 0, v28 < 0x1Fu) )
       {
-        if ( (unsigned int)Feature_2320477497__private_IsEnabledDeviceUsageNoInline(v26, 0LL)
+        if ( (unsigned int)Feature_2320477497__private_IsEnabledDeviceUsageNoInline()
           && *(__int16 *)(v3 + 12) >= 0
           && *(_BYTE *)(v3 + 34) > 4u )
         {

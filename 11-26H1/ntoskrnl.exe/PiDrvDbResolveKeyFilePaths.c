@@ -59,7 +59,7 @@ __int64 __fastcall PiDrvDbResolveKeyFilePaths(HANDLE Handle)
     {
       if ( (*(_DWORD *)(v13 + 492) & 1) != 0 )
       {
-        v6 = (unsigned __int8)CmIsStateSeparationEnabled() != 0 ? 2 : 0;
+        v6 = CmIsStateSeparationEnabled() ? 2 : 0;
         NodeSystemRoot = PiDrvDbGetNodeSystemRoot(v7, &v14);
         v9 = v14;
         if ( NodeSystemRoot < 0 )

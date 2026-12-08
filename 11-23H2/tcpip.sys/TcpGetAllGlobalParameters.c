@@ -17,37 +17,35 @@ __int64 __fastcall TcpGetAllGlobalParameters(__int64 a1)
   __int64 v6; // r8
   __int64 v7; // rcx
   __int64 MaximumProcessorCount; // rsi
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  _DWORD *v11; // rbx
-  __int64 v12; // rdx
-  int v13; // r8d
-  int v14; // r9d
-  int v15; // r10d
-  int v16; // r11d
-  int v17; // ebp
-  __int64 v18; // r14
-  int v19; // r15d
-  __int64 v20; // r12
-  int v21; // r13d
+  _DWORD *v9; // rbx
+  __int64 v10; // rdx
+  int v11; // r8d
+  int v12; // r9d
+  int v13; // r10d
+  int v14; // r11d
+  int v15; // ebp
+  __int64 v16; // r14
+  int v17; // r15d
+  __int64 v18; // r12
+  int v19; // r13d
+  int v20; // ecx
+  int v21; // ecx
   int v22; // ecx
   int v23; // ecx
   int v24; // ecx
   int v25; // ecx
   int v26; // ecx
-  int v27; // ecx
-  int v28; // ecx
-  __int64 v29; // r8
-  __int64 v31; // rcx
-  bool v32; // zf
-  int v33; // [rsp+20h] [rbp-78h]
-  int v34; // [rsp+24h] [rbp-74h]
-  int v35; // [rsp+28h] [rbp-70h]
+  __int64 v27; // r8
+  __int64 v29; // rcx
+  bool v30; // zf
+  int v31; // [rsp+20h] [rbp-78h]
+  int v32; // [rsp+24h] [rbp-74h]
+  int v33; // [rsp+28h] [rbp-70h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-68h] BYREF
-  int v37; // [rsp+A0h] [rbp+8h]
-  int v38; // [rsp+A8h] [rbp+10h]
-  int v39; // [rsp+B0h] [rbp+18h]
-  int v40; // [rsp+B8h] [rbp+20h]
+  int v35; // [rsp+A0h] [rbp+8h]
+  int v36; // [rsp+A8h] [rbp+10h]
+  int v37; // [rsp+B0h] [rbp+18h]
+  int v38; // [rsp+B8h] [rbp+20h]
 
   v2 = *(_DWORD *)(a1 + 32);
   if ( v2 )
@@ -98,13 +96,13 @@ __int64 __fastcall TcpGetAllGlobalParameters(__int64 a1)
   }
   if ( *(_DWORD *)(a1 + 48) >= 0x30u )
   {
-    v31 = *(_QWORD *)(a1 + 40);
-    v32 = byte_1C021DA30 == 0;
+    v29 = *(_QWORD *)(a1 + 40);
+    v30 = byte_1C021DA30 == 0;
     *(_DWORD *)(a1 + 48) = 48;
-    *(_OWORD *)v31 = *(_OWORD *)(v5 + 156);
-    *(_OWORD *)(v31 + 16) = *(_OWORD *)(v5 + 172);
-    *(_OWORD *)(v31 + 32) = *(_OWORD *)(v5 + 188);
-    *(_BYTE *)(v31 + 5) = v32;
+    *(_OWORD *)v29 = *(_OWORD *)(v5 + 156);
+    *(_OWORD *)(v29 + 16) = *(_OWORD *)(v5 + 172);
+    *(_OWORD *)(v29 + 32) = *(_OWORD *)(v5 + 188);
+    *(_BYTE *)(v29 + 5) = v30;
   }
   if ( *(_DWORD *)(a1 + 80) >= 0x14u )
   {
@@ -119,88 +117,88 @@ __int64 __fastcall TcpGetAllGlobalParameters(__int64 a1)
     if ( !KeGetCurrentIrql() )
     {
       *(_DWORD *)(a1 + 64) = 104;
-      v11 = *(_DWORD **)(a1 + 56);
-      memset(v11, 0, 0x68uLL);
-      v11[13] = TcpListenerCount;
+      v9 = *(_DWORD **)(a1 + 56);
+      memset(v9, 0, 0x68uLL);
+      v9[13] = TcpListenerCount;
       if ( (_DWORD)MaximumProcessorCount )
       {
-        v12 = 0LL;
-        v13 = TcpListenerCount;
-        v14 = v11[1];
-        v15 = v11[2];
-        v16 = v11[3];
-        v17 = v11[4];
-        v18 = *((_QWORD *)v11 + 3);
-        v19 = v11[5];
-        v20 = *((_QWORD *)v11 + 4);
-        v21 = v11[11];
-        v37 = v11[10];
-        v39 = v11[20];
-        v38 = v11[12];
-        v33 = v11[22];
-        v40 = v11[21];
-        v35 = v11[24];
-        v34 = v11[23];
+        v10 = 0LL;
+        v11 = TcpListenerCount;
+        v12 = v9[1];
+        v13 = v9[2];
+        v14 = v9[3];
+        v15 = v9[4];
+        v16 = *((_QWORD *)v9 + 3);
+        v17 = v9[5];
+        v18 = *((_QWORD *)v9 + 4);
+        v19 = v9[11];
+        v35 = v9[10];
+        v37 = v9[20];
+        v36 = v9[12];
+        v31 = v9[22];
+        v38 = v9[21];
+        v33 = v9[24];
+        v32 = v9[23];
         do
         {
-          v22 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12);
-          v12 += 192LL;
-          *v11 += v22;
-          v14 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 188);
-          v11[1] = v14;
-          v15 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 184);
-          v11[2] = v15;
-          v16 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 180);
-          v11[3] = v16;
-          v17 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 176);
-          v11[4] = v17;
-          v18 += *(_QWORD *)(*(_QWORD *)(v5 + 128) + v12 - 152);
-          *((_QWORD *)v11 + 3) = v18;
-          v19 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 172);
-          v11[5] = v19;
-          v20 += *(_QWORD *)(*(_QWORD *)(v5 + 128) + v12 - 144);
-          *((_QWORD *)v11 + 4) = v20;
-          v21 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 132);
-          v11[11] = v21;
-          v23 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 136) + v37;
-          v11[10] = v23;
+          v20 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10);
+          v10 += 192LL;
+          *v9 += v20;
+          v12 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 188);
+          v9[1] = v12;
+          v13 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 184);
+          v9[2] = v13;
+          v14 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 180);
+          v9[3] = v14;
+          v15 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 176);
+          v9[4] = v15;
+          v16 += *(_QWORD *)(*(_QWORD *)(v5 + 128) + v10 - 152);
+          *((_QWORD *)v9 + 3) = v16;
+          v17 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 172);
+          v9[5] = v17;
+          v18 += *(_QWORD *)(*(_QWORD *)(v5 + 128) + v10 - 144);
+          *((_QWORD *)v9 + 4) = v18;
+          v19 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 132);
+          v9[11] = v19;
+          v21 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 136) + v35;
+          v9[10] = v21;
+          v35 = v21;
+          v22 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 128) + v36;
+          v9[12] = v22;
+          v36 = v22;
+          v11 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 124);
+          v9[13] = v11;
+          v23 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 96) + v37;
+          v9[20] = v23;
           v37 = v23;
-          v24 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 128) + v38;
-          v11[12] = v24;
+          v24 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 92) + v38;
+          v9[21] = v24;
           v38 = v24;
-          v13 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 124);
-          v11[13] = v13;
-          v25 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 96) + v39;
-          v11[20] = v25;
-          v39 = v25;
-          v26 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 92) + v40;
-          v11[21] = v26;
-          v40 = v26;
-          v27 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 88) + v33;
-          v11[22] = v27;
-          v33 = v27;
-          v28 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 84) + v34;
-          v11[23] = v28;
-          v34 = v28;
-          v35 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v12 - 80);
-          v11[24] = v35;
+          v25 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 88) + v31;
+          v9[22] = v25;
+          v31 = v25;
+          v26 = *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 84) + v32;
+          v9[23] = v26;
+          v32 = v26;
+          v33 += *(_DWORD *)(*(_QWORD *)(v5 + 128) + v10 - 80);
+          v9[24] = v33;
           --MaximumProcessorCount;
         }
         while ( MaximumProcessorCount );
       }
       goto LABEL_20;
     }
-    InetDereferenceAf(v5, v9, v10);
+    InetDereferenceAf(v5);
     return 3221225485LL;
   }
 LABEL_20:
-  v29 = *(_QWORD *)(v5 + 16);
+  v27 = *(_QWORD *)(v5 + 16);
   if ( (_InterlockedExchangeAdd64(
-          (volatile signed __int64 *)(*(_QWORD *)v29
-                                    + (unsigned int)(*(_DWORD *)(v29 + 16)
-                                                   * (HIDWORD(KeGetPcr()[1].LockArray) % *(_DWORD *)(v29 + 20)))),
+          (volatile signed __int64 *)(*(_QWORD *)v27
+                                    + (unsigned int)(*(_DWORD *)(v27 + 16)
+                                                   * (HIDWORD(KeGetPcr()[1].LockArray) % *(_DWORD *)(v27 + 20)))),
           0xFFFFFFFFFFFFFFFEuLL) & 1) != 0
-    && _InterlockedExchangeAdd64((volatile signed __int64 *)(v29 + 24), 0xFFFFFFFFFFFFFFFEuLL) == 2 )
+    && _InterlockedExchangeAdd64((volatile signed __int64 *)(v27 + 24), 0xFFFFFFFFFFFFFFFEuLL) == 2 )
   {
     InetCleanupAf(v5);
   }

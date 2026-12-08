@@ -92,7 +92,7 @@ LABEL_7:
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v22 = KeAbPreAcquire((__int64)i, 0LL, 0LL);
+      v22 = KeAbPreAcquire((__int64)i, 0LL);
       if ( _InterlockedCompareExchange64(i, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(i, 0, v22, (__int64)i);
@@ -137,7 +137,7 @@ LABEL_18:
         ExfReleasePushLockShared(i);
       }
       KeAbPostRelease((ULONG_PTR)i);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       if ( v15 )
       {
         EtwpUnreferenceGuidEntry(v15);

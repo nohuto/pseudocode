@@ -11,5 +11,5 @@ __int64 __fastcall winrt::impl::root_implements_std::experimental::coroutine_tra
         __int64 a1)
 {
   winrt::impl::root_implements<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,GamingOverlayExperienceManager *,std::shared_ptr<GamingOverlayExperienceManager::LaunchForResultsQueuedOperationData>>::promise_type,winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Foundation::IAsyncInfo>::subtract_final_reference(a1);
-  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 8);
+  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
 }

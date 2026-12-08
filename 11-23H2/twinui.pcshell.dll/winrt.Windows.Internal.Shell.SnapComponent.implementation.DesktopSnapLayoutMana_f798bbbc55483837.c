@@ -173,7 +173,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   }
   a1[120] = 0;
   *((_QWORD *)a1 + 16) = a1 + 120;
-  if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)(a1 + 128)) )
+  if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
   {
     *((_WORD *)a1 + 4) = 4;
     ___await_suspend_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAUDashboardManager_implementation_Shell_Internal_34__experimental_std___experimental_std___Z(

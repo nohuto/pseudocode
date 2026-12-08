@@ -22,7 +22,7 @@ __int64 __fastcall XamlSnapAssistViewHost::CurrentVirtualDesktopChanged(
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   *(_QWORD *)v7 = ((unsigned __int64)this - 136) & -(__int64)(this != (XamlSnapAssistViewHost *)168);
-  v8 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(*(__int64 *)v7, 1, a3);
+  v8 = CObjectWithThreadUseDetection::TryEnterOnCurrentThread(*(__int64 *)v7, 1);
   v4 = CMultitaskingViewHostBase<ISnapAssistViewHost>::DismissView((__int64)this - 160);
   v5 = v4;
   if ( v4 >= 0 )

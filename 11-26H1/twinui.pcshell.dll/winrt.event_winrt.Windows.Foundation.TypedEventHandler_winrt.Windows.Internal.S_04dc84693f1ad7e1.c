@@ -25,18 +25,16 @@ PVOID *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<win
   winrt::impl::atomic_ref_count *v8; // rdi
   __int64 v9; // rcx
   __int64 *v10; // rax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  winrt::impl::atomic_ref_count *v14; // [rsp+60h] [rbp+38h] BYREF
-  __int64 v15; // [rsp+68h] [rbp+40h] BYREF
-  PVOID v16; // [rsp+70h] [rbp+48h] BYREF
-  RTL_SRWLOCK *v17; // [rsp+78h] [rbp+50h]
+  winrt::impl::atomic_ref_count *v12; // [rsp+60h] [rbp+38h] BYREF
+  __int64 v13; // [rsp+68h] [rbp+40h] BYREF
+  PVOID v14; // [rsp+70h] [rbp+48h] BYREF
+  RTL_SRWLOCK *v15; // [rsp+78h] [rbp+50h]
 
-  v16 = a3;
+  v14 = a3;
   *a2 = 0LL;
-  v15 = 0LL;
+  v13 = 0LL;
   v6 = a1 + 2;
-  v17 = a1 + 2;
+  v15 = a1 + 2;
   _Platform_AcquireSRWLockExclusive(a1 + 2);
   v7 = 1;
   if ( a1->Ptr )
@@ -44,44 +42,42 @@ PVOID *__fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<win
     v7 = *((_DWORD *)a1->Ptr + 1) + 1;
   }
   winrt::impl::make_event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,winrt::Windows::Internal::UI::Themes::SharedDesktopBackgroundVisualStartedArgs>>(
-    &v14,
+    &v12,
     v7);
-  v8 = v14;
+  v8 = v12;
   if ( a1->Ptr )
   {
     std::copy_n<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::WindowStateChangedEventArgs> *,unsigned int,winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::WindowStateChangedEventArgs> *>(
       (__int64 *)a1->Ptr + 1,
       *((_DWORD *)a1->Ptr + 1),
-      (__int64 *)v14 + 1);
+      (__int64 *)v12 + 1);
   }
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)v8 + *((unsigned int *)v8 + 1), a3);
   *a2 = *winrt::event<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler>::get_token(
            v9,
-           &v16,
+           &v14,
            (PVOID *)v8 + *((unsigned int *)v8 + 1));
   _Platform_AcquireSRWLockExclusive(a1 + 1);
   v10 = std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension,winrt::Windows::Foundation::IInspectable>>>,winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension,winrt::Windows::Foundation::IInspectable>>>>(
-          (__int64 *)&v16,
+          (__int64 *)&v14,
           (__int64 *)a1,
-          (__int64 *)&v14);
+          (__int64 *)&v12);
   winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension,winrt::Windows::Foundation::IInspectable>>>::operator=(
-    &v15,
-    v10,
-    v11,
-    v12);
-  if ( v16 )
-  {
-    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v16);
-  }
-  ReleaseSRWLockExclusive_0(a1 + 1);
+    &v13,
+    v10);
   if ( v14 )
   {
     winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v14);
   }
-  ReleaseSRWLockExclusive_0(v6);
-  if ( v15 )
+  ReleaseSRWLockExclusive_0(a1 + 1);
+  if ( v12 )
   {
-    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref(&v15);
+    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref((__int64 *)&v12);
+  }
+  ReleaseSRWLockExclusive_0(v6);
+  if ( v13 )
+  {
+    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::WindowsUdk::UI::Shell::SearchAppHost,winrt::hstring>>>::unconditional_release_ref(&v13);
   }
   if ( *a3 )
   {

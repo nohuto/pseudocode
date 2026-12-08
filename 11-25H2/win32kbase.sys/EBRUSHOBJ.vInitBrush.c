@@ -60,7 +60,7 @@ __int64 __fastcall EBRUSHOBJ::vInitBrush(
   unsigned int v43; // eax
   unsigned int v44; // ecx
   int v45; // eax
-  __int64 v46; // rcx
+  int v46; // ecx
   __int64 v47; // rbx
   int v48; // r12d
   unsigned int v49; // ecx
@@ -104,7 +104,7 @@ __int64 __fastcall EBRUSHOBJ::vInitBrush(
   v16 = *(void **)(v14 + 248);
   v61 = *(_DWORD *)(v14 + 184);
   v60 = *(_DWORD *)(v14 + 176);
-  if ( (unsigned int)Feature_3265679674__private_IsEnabledDeviceUsageNoInline(v60) )
+  if ( (unsigned int)Feature_3265679674__private_IsEnabledDeviceUsageNoInline() )
   {
     v17 = *((_QWORD *)a1 + 4);
     if ( v17 )
@@ -390,7 +390,7 @@ LABEL_97:
 LABEL_102:
   v45 = *(_DWORD *)(a3 + 100);
   if ( v45 == -1
-    || (v46 = *(unsigned int *)(a3 + 40), (v46 & 1) != 0) && v45 != v61
+    || (v46 = *(_DWORD *)(a3 + 40), (v46 & 1) != 0) && v45 != v61
     || (v46 & 2) != 0 && *(_DWORD *)(a3 + 104) != v60
     || *(_DWORD *)(a3 + 108) != a1[11]
     || *(_DWORD *)(a3 + 112) != a1[10]
@@ -496,7 +496,7 @@ LABEL_146:
     }
     return result;
   }
-  if ( (int)v46 < 0 )
+  if ( v46 < 0 )
   {
     *a1 = *(_DWORD *)(a3 + 120);
     result = *(unsigned int *)(a3 + 116);
@@ -506,7 +506,7 @@ LABEL_146:
   v47 = *(_QWORD *)(a3 + 120);
   if ( (v46 & 0x40000000) != 0 )
   {
-    if ( (unsigned int)Feature_3265679674__private_IsEnabledDeviceUsageNoInline(v46)
+    if ( (unsigned int)Feature_3265679674__private_IsEnabledDeviceUsageNoInline()
       && *(_DWORD *)(v47 + 72) != *(_DWORD *)(a6 + 96) )
     {
       v63 = 63502265;

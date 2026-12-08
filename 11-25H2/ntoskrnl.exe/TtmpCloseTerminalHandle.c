@@ -13,12 +13,11 @@
 
 void __fastcall TtmpCloseTerminalHandle(PEPROCESS Process, __int64 a2, __int64 a3, __int64 a4)
 {
-  unsigned int v5; // r14d
-  unsigned int v8; // ebp
-  HANDLE ProcessId; // rax
+  unsigned int v4; // r14d
+  unsigned int v7; // ebp
 
-  v5 = *(_DWORD *)(a2 + 28);
-  v8 = **(_DWORD **)(a2 + 16);
+  v4 = *(_DWORD *)(a2 + 28);
+  v7 = **(_DWORD **)(a2 + 16);
   if ( a4 == 1 )
   {
     TtmpAcquireSessionLock();
@@ -26,6 +25,6 @@ void __fastcall TtmpCloseTerminalHandle(PEPROCESS Process, __int64 a2, __int64 a
     ExReleaseResourceLite(&TtmpSessionLock);
     KeLeaveCriticalRegion();
   }
-  ProcessId = PsGetProcessId(Process);
-  TtmiLogTerminalHandleClosed(v8, v5, (__int64)ProcessId, a4);
+  PsGetProcessId(Process);
+  TtmiLogTerminalHandleClosed(v7, v4);
 }

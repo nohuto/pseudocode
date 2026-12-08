@@ -24,7 +24,7 @@ NTSTATUS __stdcall SeQuerySessionIdTokenEx(PACCESS_TOKEN Token, PULONG SessionId
   v7 = *((_DWORD *)Token + 30);
   *SessionId = v7;
   ExReleaseResourceLite(*((PERESOURCE *)Token + 6));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( v7 )
   {
     SessionById = PsGetSessionById(v7);

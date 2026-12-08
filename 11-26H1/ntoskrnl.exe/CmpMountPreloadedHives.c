@@ -61,54 +61,52 @@ void CmpMountPreloadedHives()
   int SystemPartition; // ebx
   int v13; // eax
   __int16 v14; // r12
-  NTSTATUS FileSize; // eax
-  __int64 v16; // rcx
-  int v17; // ebx
-  void *v18; // r12
-  NTSTATUS v19; // eax
-  __int64 v20; // rcx
-  int v21; // ebx
-  __int128 v22; // xmm0
-  ULONG v23; // eax
-  unsigned int v24; // ebx
-  int v25; // ebx
-  ULONG v26; // ebx
+  __int64 v15; // rcx
+  NTSTATUS FileSize; // ebx
+  void *v17; // r12
+  __int64 v18; // rcx
+  NTSTATUS v19; // ebx
+  __int128 v20; // xmm0
+  ULONG v21; // eax
+  unsigned int v22; // ebx
+  int v23; // ebx
+  ULONG v24; // ebx
   ULONG j; // r12d
-  ULONG v28; // eax
-  int v29; // ebx
-  int v30; // edx
-  PKRESOURCEMANAGER *v31; // rcx
-  __int64 *v32; // rcx
+  ULONG v26; // eax
+  int v27; // ebx
+  int v28; // edx
+  PKRESOURCEMANAGER *v29; // rcx
+  __int64 *v30; // rcx
   UNICODE_STRING Destination; // [rsp+50h] [rbp-B0h] BYREF
-  int v34; // [rsp+60h] [rbp-A0h] BYREF
+  int v32; // [rsp+60h] [rbp-A0h] BYREF
   WCHAR Source[2]; // [rsp+64h] [rbp-9Ch] BYREF
   wchar_t *Pool2; // [rsp+68h] [rbp-98h] BYREF
-  unsigned int v37; // [rsp+70h] [rbp-90h] BYREF
-  int v38; // [rsp+74h] [rbp-8Ch] BYREF
-  int v39; // [rsp+78h] [rbp-88h] BYREF
-  int v40; // [rsp+7Ch] [rbp-84h]
-  int v41; // [rsp+80h] [rbp-80h] BYREF
-  void *v42; // [rsp+88h] [rbp-78h] BYREF
-  void *v43; // [rsp+90h] [rbp-70h] BYREF
+  unsigned int v35; // [rsp+70h] [rbp-90h] BYREF
+  int v36; // [rsp+74h] [rbp-8Ch] BYREF
+  int v37; // [rsp+78h] [rbp-88h] BYREF
+  int v38; // [rsp+7Ch] [rbp-84h]
+  int v39; // [rsp+80h] [rbp-80h] BYREF
+  void *v40; // [rsp+88h] [rbp-78h] BYREF
+  void *v41; // [rsp+90h] [rbp-70h] BYREF
   ULONG Length[2]; // [rsp+98h] [rbp-68h] BYREF
-  void *v45; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v46; // [rsp+A8h] [rbp-58h] BYREF
-  __int128 v47; // [rsp+B0h] [rbp-50h] BYREF
-  __int64 v48[54]; // [rsp+C0h] [rbp-40h] BYREF
-  _OWORD v49[3]; // [rsp+270h] [rbp+170h] BYREF
+  void *v43; // [rsp+A0h] [rbp-60h] BYREF
+  __int64 v44; // [rsp+A8h] [rbp-58h] BYREF
+  __int128 v45; // [rsp+B0h] [rbp-50h] BYREF
+  __int64 v46[54]; // [rsp+C0h] [rbp-40h] BYREF
+  _OWORD v47[3]; // [rsp+270h] [rbp+170h] BYREF
 
-  v37 = 0;
-  v41 = 0;
-  v46 = 0LL;
-  Destination = 0LL;
-  memset_0(v48, 0, sizeof(v48));
-  v38 = 0;
-  v43 = 0LL;
+  v35 = 0;
   v39 = 0;
-  v45 = 0LL;
-  memset(v49, 0, sizeof(v49));
-  v34 = 0;
-  v42 = 0LL;
+  v44 = 0LL;
+  Destination = 0LL;
+  memset_0(v46, 0, sizeof(v46));
+  v36 = 0;
+  v41 = 0LL;
+  v37 = 0;
+  v43 = 0LL;
+  memset(v47, 0, sizeof(v47));
+  v32 = 0;
+  v40 = 0LL;
   *(_DWORD *)Source = 0;
   *(_QWORD *)Length = 0LL;
   Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 0x1000uLL, 'bSMC');
@@ -135,7 +133,7 @@ void CmpMountPreloadedHives()
     *(_QWORD *)&Destination.Length = 0x10000000LL;
     Destination.Buffer = v0;
     v5 = v4 & 0x1000000;
-    v40 = v5;
+    v38 = v5;
     if ( !CmpQueryHiveRedirectionFileList((PUNICODE_STRING)(v2 + 240), &Destination) || Destination.Length == 2 )
     {
       *(_QWORD *)&Destination.Length = 0x10000000LL;
@@ -152,10 +150,10 @@ void CmpMountPreloadedHives()
       }
       if ( (v9 & 0x2000) != 0 )
       {
-        SystemPartition = SyspartGetSystemPartition(v0, v6, &v37);
+        SystemPartition = SyspartGetSystemPartition(v0, v6, &v35);
         if ( SystemPartition < 0 )
         {
-          *(_QWORD *)(v2 - 1568) = v48;
+          *(_QWORD *)(v2 - 1568) = v46;
           v13 = 0;
           goto LABEL_65;
         }
@@ -170,88 +168,86 @@ LABEL_18:
     }
     ExFreePoolWithTag(*(PVOID *)(v2 + 216), 0);
     *(_OWORD *)(v2 + 208) = 0LL;
-    SystemPartition = CmpOpenHiveFile(&Destination, 0, &v42, &v34, 7, 0LL, (int *)Length, 0LL, 0LL, (__int64)v48);
+    SystemPartition = CmpOpenHiveFile(&Destination, 0, &v40, &v32, 7, 0LL, (int *)Length, 0LL, 0LL, (__int64)v46);
     if ( SystemPartition < 0 )
     {
-      *(_QWORD *)(v2 - 1568) = v48;
+      *(_QWORD *)(v2 - 1568) = v46;
       v13 = 16;
       goto LABEL_65;
     }
     v14 = 2;
-    if ( v34 == 2 )
+    if ( v32 == 2 )
     {
       v14 = 18;
     }
-    SystemPartition = CmpOpenHiveFile(&Destination, 4, &v43, &v38, v14, 0LL, 0LL, 0LL, 0LL, (__int64)v48);
+    SystemPartition = CmpOpenHiveFile(&Destination, 4, &v41, &v36, v14, 0LL, 0LL, 0LL, 0LL, (__int64)v46);
     if ( SystemPartition < 0 )
     {
-      *(_QWORD *)(v2 - 1568) = v48;
+      *(_QWORD *)(v2 - 1568) = v46;
       v13 = 32;
 LABEL_65:
-      v48[0] = v2 - 1624;
+      v46[0] = v2 - 1624;
       v3 = 21;
-      v32 = *(__int64 **)(v2 - 1568);
+      v30 = *(__int64 **)(v2 - 1568);
 LABEL_66:
-      SetFailureLocation((__int64)v32, 0, v3, SystemPartition, v13);
+      SetFailureLocation((__int64)v30, 0, v3, SystemPartition, v13);
       BYTE5(NlsMbOemCodePageTag) = 1;
       Pool2 = (wchar_t *)&Destination;
-      ExRaiseHardError(0xC0000218, 1u, 1, &Pool2, 1, &v41);
+      ExRaiseHardError(0xC0000218, 1u, 1, &Pool2, 1, &v39);
       KeBugCheckEx(0x74u, 2uLL, 1uLL, v2 - 1624, SystemPartition);
     }
-    SystemPartition = CmpOpenHiveFile(&Destination, 5, &v45, &v39, v14, 0LL, 0LL, 0LL, 0LL, (__int64)v48);
+    SystemPartition = CmpOpenHiveFile(&Destination, 5, &v43, &v37, v14, 0LL, 0LL, 0LL, 0LL, (__int64)v46);
     if ( SystemPartition < 0 )
     {
-      *(_QWORD *)(v2 - 1568) = v48;
+      *(_QWORD *)(v2 - 1568) = v46;
       v13 = 48;
       goto LABEL_65;
     }
-    SystemPartition = CmpGetFileSize(v42, &v46);
+    SystemPartition = CmpGetFileSize(v40, &v44);
     if ( SystemPartition < 0 )
     {
-      *(_QWORD *)(v2 - 1568) = v48;
-      v32 = v48;
-      v48[0] = v2 - 1624;
+      *(_QWORD *)(v2 - 1568) = v46;
+      v30 = v46;
+      v46[0] = v2 - 1624;
       v13 = 40;
       goto LABEL_66;
     }
-    FileSize = CmpGetFileSize(v43, &v47);
-    v17 = FileSize;
+    FileSize = CmpGetFileSize(v41, &v45);
     if ( FileSize < 0 )
     {
-      CmpLogFailureToGetFileSize(v16, 4LL, (unsigned int)FileSize);
-      *(_QWORD *)(v2 - 1568) = v48;
-      v48[0] = v2 - 1624;
-      SetFailureLocation((__int64)v48, 1, 22, v17, 43);
-      *(_QWORD *)&v47 = 0LL;
+      CmpLogFailureToGetFileSize(v15, 4LL);
+      *(_QWORD *)(v2 - 1568) = v46;
+      v46[0] = v2 - 1624;
+      SetFailureLocation((__int64)v46, 1, 22, FileSize, 43);
+      *(_QWORD *)&v45 = 0LL;
     }
-    v18 = v45;
-    v19 = CmpGetFileSize(v45, (_QWORD *)&v47 + 1);
-    v21 = v19;
+    v17 = v43;
+    v19 = CmpGetFileSize(v43, (_QWORD *)&v45 + 1);
     if ( v19 < 0 )
     {
-      CmpLogFailureToGetFileSize(v20, 5LL, (unsigned int)v19);
-      *(_QWORD *)(v2 - 1568) = v48;
-      v48[0] = v2 - 1624;
-      SetFailureLocation((__int64)v48, 1, 22, v21, 45);
-      *((_QWORD *)&v47 + 1) = 0LL;
+      CmpLogFailureToGetFileSize(v18, 5LL);
+      *(_QWORD *)(v2 - 1568) = v46;
+      v46[0] = v2 - 1624;
+      SetFailureLocation((__int64)v46, 1, 22, v19, 45);
+      *((_QWORD *)&v45 + 1) = 0LL;
     }
     CmpBecomeActiveFlusherAndReconciler(v2 - 1624);
     CmpLockRegistry();
     HvLockHiveFlusherExclusive(v2 - 1624);
-    v22 = v47;
-    *(_QWORD *)(v2 - 80) = v42;
-    *(_QWORD *)(v2 - 48) = v43;
-    *(_QWORD *)(v2 + 184) = v46;
-    v23 = Length[1];
-    *(_QWORD *)(v2 - 40) = v18;
-    *(_OWORD *)(v2 + 192) = v22;
+    v20 = v45;
+    *(_QWORD *)(v2 - 80) = v40;
+    *(_QWORD *)(v2 - 48) = v41;
+    *(_QWORD *)(v2 + 184) = v44;
+    v21 = Length[1];
+    *(_QWORD *)(v2 - 40) = v17;
+    *(_OWORD *)(v2 + 192) = v20;
     *(_DWORD *)(v2 - 1464) &= ~2u;
-    v24 = *(_DWORD *)(v2 - 1344) + 4096;
-    *(_DWORD *)(v2 - 1436) = v23;
+    v22 = *(_DWORD *)(v2 - 1344) + 4096;
+    *(_DWORD *)(v2 - 1436) = v21;
     HvLockHiveWriter(v2 - 1624);
-    v25 = CmpDoFileSetSizeEx(v2 - 1624, 0, v24, 1);
+    v23 = CmpDoFileSetSizeEx(v2 - 1624, 0, v22, 1);
     HvUnlockHiveWriter(v2 - 1624);
-    if ( v25 < 0 )
+    if ( v23 < 0 )
     {
       CmpCannotWriteConfiguration = 1;
     }
@@ -260,12 +256,12 @@ LABEL_66:
 LABEL_36:
       HvUnlockHiveFlusherExclusive(v2 - 1624);
       CmpUnlockRegistry();
-      SystemPartition = CmpRecoverFlushProtocolStateFromFiles(v2 - 1624, (__int64)v48);
+      SystemPartition = CmpRecoverFlushProtocolStateFromFiles(v2 - 1624, (__int64)v46);
       if ( SystemPartition < 0 )
       {
-        *(_QWORD *)(v2 - 1568) = v48;
-        v32 = v48;
-        v48[0] = v2 - 1624;
+        *(_QWORD *)(v2 - 1568) = v46;
+        v30 = v46;
+        v46[0] = v2 - 1624;
         v13 = 72;
         goto LABEL_66;
       }
@@ -275,7 +271,7 @@ LABEL_36:
     }
     if ( v5 )
     {
-      if ( v34 != 2 )
+      if ( v32 != 2 )
       {
         goto LABEL_36;
       }
@@ -285,20 +281,20 @@ LABEL_36:
       HvUnlockHiveWriter(v2 - 1624);
     }
 LABEL_38:
-    v26 = Length[0];
+    v24 = Length[0];
     if ( *(_DWORD *)(v2 - 1488) != Length[0] )
     {
-      for ( j = 0; j < *(_DWORD *)(v2 - 1536); j += v26 )
+      for ( j = 0; j < *(_DWORD *)(v2 - 1536); j += v24 )
       {
-        if ( !RtlAreBitsClear((PRTL_BITMAP)(v2 - 1536), j, v26) )
+        if ( !RtlAreBitsClear((PRTL_BITMAP)(v2 - 1536), j, v24) )
         {
-          RtlSetBits((PRTL_BITMAP)(v2 - 1536), j, v26);
+          RtlSetBits((PRTL_BITMAP)(v2 - 1536), j, v24);
         }
       }
-      v28 = RtlNumberOfSetBits((PRTL_BITMAP)(v2 - 1536));
-      v5 = v40;
-      *(_DWORD *)(v2 - 1520) = v28;
-      *(_DWORD *)(v2 - 1488) = v26;
+      v26 = RtlNumberOfSetBits((PRTL_BITMAP)(v2 - 1536));
+      v5 = v38;
+      *(_DWORD *)(v2 - 1520) = v26;
+      *(_DWORD *)(v2 - 1488) = v24;
     }
     if ( *(_DWORD *)(*(_QWORD *)(v2 - 1560) + 4092LL) || v5 )
     {
@@ -312,7 +308,7 @@ LABEL_38:
     CmpUnlockRegistry();
     if ( SystemPartition < 0 )
     {
-      *(_QWORD *)(v2 - 1568) = v48;
+      *(_QWORD *)(v2 - 1568) = v46;
       v13 = 96;
       goto LABEL_65;
     }
@@ -335,19 +331,19 @@ LABEL_38:
     }
     CmpLockRegistry();
     HvLockHiveFlusherExclusive(v2 - 1624);
-    v29 = *(_DWORD *)(v2 - 1464);
-    *(_DWORD *)(v2 - 1464) = v29 & 0xFFFFF7FF;
+    v27 = *(_DWORD *)(v2 - 1464);
+    *(_DWORD *)(v2 - 1464) = v27 & 0xFFFFF7FF;
     HvUnlockHiveFlusherExclusive(v2 - 1624);
     CmpUnlockRegistry();
-    KiStackAttachProcess(PsInitialSystemProcess, 0, (__int64)v49);
-    LOBYTE(v30) = (v29 & 0x800) != 0;
-    CmpInitCmRM(v2 - 1624, v30);
-    KiUnstackDetachProcess((__int64)v49, 0);
-    v31 = *(PKRESOURCEMANAGER **)(v2 + 2536);
+    KiStackAttachProcess(PsInitialSystemProcess, 0, (__int64)v47);
+    LOBYTE(v28) = (v27 & 0x800) != 0;
+    CmpInitCmRM(v2 - 1624, v28);
+    KiUnstackDetachProcess((__int64)v47, 0);
+    v29 = *(PKRESOURCEMANAGER **)(v2 + 2536);
     *(_DWORD *)(v2 + 2496) |= 8u;
-    if ( v31 )
+    if ( v29 )
     {
-      TmEnableCallbacks(v31[7], CmKtmNotification, v31);
+      TmEnableCallbacks(v29[7], CmKtmNotification, v29);
       CmRmFinalizeRecovery(*(_QWORD *)(v2 + 2536));
     }
     v0 = Pool2;

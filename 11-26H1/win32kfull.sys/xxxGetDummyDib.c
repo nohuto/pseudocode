@@ -14,25 +14,25 @@
  *     xxxGetClipboardData
  */
 
-void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBDATA *a2, __int64 a3)
+void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBDATA *a2)
 {
   __int64 ClipboardData; // rdi
   struct tagCLIP *ClipFormat; // rax
   void *result; // rax
-  struct tagCLIP *v8; // rax
-  Gre::Base *v9; // r15
-  __int64 v10; // rbx
-  unsigned int v11; // ebp
-  struct tagBITMAPINFOHEADER *v12; // rax
-  struct tagBITMAPINFOHEADER *v13; // rdi
-  __int64 v14; // r8
-  struct tagCLIP *v15; // rax
-  struct tagCLIP *v16; // rdi
-  __int64 v17; // rax
-  unsigned int v18; // [rsp+50h] [rbp+18h] BYREF
+  struct tagCLIP *v7; // rax
+  Gre::Base *v8; // r15
+  __int64 v9; // rbx
+  unsigned int v10; // ebp
+  struct tagBITMAPINFOHEADER *v11; // rax
+  struct tagBITMAPINFOHEADER *v12; // rdi
+  __int64 v13; // r8
+  struct tagCLIP *v14; // rax
+  struct tagCLIP *v15; // rdi
+  __int64 v16; // rax
+  unsigned int v17; // [rsp+50h] [rbp+18h] BYREF
 
   ClipboardData = 0LL;
-  if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState((_DWORD)a1, (_DWORD)a2, a3) + 21040) + 7004LL) & 1) != 0 )
+  if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040) + 7004LL) & 1) != 0 )
   {
     ClipboardData = xxxGetClipboardData(a1, 9u);
     if ( !ClipboardData )
@@ -54,66 +54,66 @@ void *__fastcall xxxGetDummyDib(struct tagWINDOWSTATION *a1, struct tagGETCLIPBD
       }
     }
   }
-  v8 = FindClipFormat(a1, 2u, 1);
+  v7 = FindClipFormat(a1, 2u, 1);
+  if ( !v7 )
+  {
+    return 0LL;
+  }
+  if ( *((_QWORD *)v7 + 1) == 2LL )
+  {
+    return 0LL;
+  }
+  v8 = (Gre::Base *)xxxGetClipboardData(a1, 2u);
   if ( !v8 )
   {
     return 0LL;
   }
-  if ( *((_QWORD *)v8 + 1) == 2LL )
-  {
-    return 0LL;
-  }
-  v9 = (Gre::Base *)xxxGetClipboardData(a1, 2u);
-  if ( !v9 )
-  {
-    return 0LL;
-  }
-  v10 = 0LL;
-  v11 = 0;
-  v18 = 0;
+  v9 = 0LL;
+  v10 = 0;
+  v17 = 0;
   if ( (unsigned int)Feature_986425656__private_IsEnabledDeviceUsageNoInline() )
   {
-    v12 = xxxBMPtoDIB(v9, ClipboardData, &v18);
-    v11 = v18;
+    v11 = xxxBMPtoDIB(v8, ClipboardData, &v17);
+    v10 = v17;
   }
   else
   {
-    v12 = xxxBMPtoDIB(v9, ClipboardData, 0LL);
+    v11 = xxxBMPtoDIB(v8, ClipboardData, 0LL);
   }
-  v13 = v12;
-  if ( v12 )
+  v12 = v11;
+  if ( v11 )
   {
     if ( !(unsigned int)Feature_986425656__private_IsEnabledDeviceUsageNoInline() )
     {
-      v11 = SizeOfDib(v13);
+      v10 = SizeOfDib(v12);
     }
-    if ( (unsigned int)Feature_2137762104__private_IsEnabledDeviceUsageNoInline() && !v11 )
+    if ( (unsigned int)Feature_2137762104__private_IsEnabledDeviceUsageNoInline() && !v10 )
     {
-      Win32FreePool(v13);
+      Win32FreePool(v12);
       return 0LL;
     }
-    v10 = ConvertMemHandle(v13, v11, v14);
-    Win32FreePool(v13);
-    if ( v10 )
+    v9 = ConvertMemHandle(v12, v10, v13);
+    Win32FreePool(v12);
+    if ( v9 )
     {
-      v15 = FindClipFormat(a1, 8u, 1);
-      v16 = v15;
-      if ( v15 )
+      v14 = FindClipFormat(a1, 8u, 1);
+      v15 = v14;
+      if ( v14 )
       {
-        UT_FreeCBFormat(v15);
-        *((_QWORD *)v16 + 1) = v10;
+        UT_FreeCBFormat(v14);
+        *((_QWORD *)v15 + 1) = v9;
         *(_DWORD *)a2 = 8;
       }
       else
       {
-        v17 = HMValidateHandleNoRip(v10, 6);
-        if ( v17 )
+        v16 = HMValidateHandleNoRip(v9, 6);
+        if ( v16 )
         {
-          HMUnlockDestroyObject(v17);
+          HMUnlockDestroyObject(v16);
         }
         return 0LL;
       }
     }
   }
-  return (void *)v10;
+  return (void *)v9;
 }

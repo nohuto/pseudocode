@@ -31,7 +31,7 @@ __int64 __fastcall CGeometry::GetBoundsSafe(CGeometry *a1, const struct D2D_SIZE
   }
   else
   {
-    TightBounds = CShapePtr::GetTightBounds(&v11, (__int64)a3, 0LL);
+    TightBounds = CShapePtr::GetTightBounds(&v11);
     v7 = TightBounds;
     if ( TightBounds < 0 )
     {

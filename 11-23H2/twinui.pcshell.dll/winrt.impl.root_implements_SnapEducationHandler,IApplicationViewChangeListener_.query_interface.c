@@ -17,18 +17,17 @@ __int64 __fastcall winrt::impl::root_implements<SnapEducationHandler,IApplicatio
   _QWORD *v6; // r8
   _QWORD *v7; // rcx
   _QWORD *v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // r11
-  __int64 v13; // rdx
+  __int64 v9; // r9
+  __int64 v10; // r11
+  __int64 v12; // rdx
+  __int64 v13; // rax
   __int64 v14; // rax
-  __int64 v15; // rax
 
   if ( winrt::operator==(a2, &winrt::impl::guid_v<IApplicationViewChangeListener>) )
   {
-    v13 = (unsigned __int64)(a1 - 2) & ((unsigned __int128)-(__int128)(unsigned __int64)a1 >> 64);
-    *v6 = v13;
-    if ( v13 )
+    v12 = (unsigned __int64)(a1 - 2) & ((unsigned __int128)-(__int128)(unsigned __int64)a1 >> 64);
+    *v6 = v12;
+    if ( v12 )
     {
       goto LABEL_11;
     }
@@ -39,22 +38,22 @@ __int64 __fastcall winrt::impl::root_implements<SnapEducationHandler,IApplicatio
   }
   if ( winrt::operator==(v5, &winrt::impl::guid_v<winrt::impl::IAgileObject>) )
   {
-    v14 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)a1 + 24LL))(a1);
+    v13 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)a1 + 24LL))(a1);
 LABEL_10:
-    *a3 = v14;
+    *a3 = v13;
 LABEL_11:
     _InterlockedExchangeAdd(a1 + 2, 1u);
     return 0LL;
   }
   if ( !winrt::operator==(v7, &winrt::impl::guid_v<winrt::impl::IMarshal>) )
   {
-    if ( !winrt::operator==(v8, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>, v9, *(_QWORD *)a1) )
+    if ( !winrt::operator==(v8, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>) )
     {
-      return (*(__int64 (__fastcall **)(volatile signed __int32 *, __int64))v10)(a1, v11);
+      return (*(__int64 (__fastcall **)(volatile signed __int32 *, __int64))v9)(a1, v10);
     }
-    v14 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(v10 + 24))(a1);
+    v13 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(v9 + 24))(a1);
     goto LABEL_10;
   }
-  v15 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)a1 + 24LL))(a1);
-  return winrt::impl::make_marshaler(v15, a3);
+  v14 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)a1 + 24LL))(a1);
+  return winrt::impl::make_marshaler(v14, a3);
 }

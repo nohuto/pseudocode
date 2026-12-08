@@ -158,7 +158,7 @@ LABEL_19:
       v13 = (struct CTopLevelWindow *)*((_QWORD *)a2 + 55);
       if ( v7 )
       {
-        inserted = CTransitionVisualController::_StageCloneWithOwnedWindows((__int64)this, v13, v33, 0xFFFFFFFFLL, v6);
+        inserted = CTransitionVisualController::_StageCloneWithOwnedWindows((__int64)this, v13, v33, -1, v6);
         v9 = inserted;
         if ( inserted < 0 )
         {

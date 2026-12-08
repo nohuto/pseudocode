@@ -24,17 +24,15 @@ void __stdcall MmResetDriverPaging(PVOID AddressWithinSection)
   int NumberOfSections; // ebx
   _DWORD *i; // rdi
   unsigned int v10; // edx
+  __int64 v11; // r9
   __int64 PteAddress; // rax
-  __int64 v12; // r9
-  __int64 v13; // rdx
-  __int64 v14; // rax
-  unsigned __int64 v15; // r8
-  int v16; // [rsp+38h] [rbp+10h] BYREF
+  unsigned __int64 v13; // r8
+  int v14; // [rsp+38h] [rbp+10h] BYREF
 
-  v16 = 0;
+  v14 = 0;
   if ( !(unsigned int)MI_IS_PHYSICAL_ADDRESS((unsigned __int64)AddressWithinSection) )
   {
-    v2 = MiLockLoadedDataTableEntryIfNecessary((unsigned __int64)AddressWithinSection, &v16);
+    v2 = MiLockLoadedDataTableEntryIfNecessary((unsigned __int64)AddressWithinSection, &v14);
     v3 = (__int64)v2;
     if ( v2 )
     {
@@ -55,14 +53,14 @@ void __stdcall MmResetDriverPaging(PVOID AddressWithinSection)
             {
               v10 = i[2];
             }
-            PteAddress = MiGetPteAddress((unsigned __int64)v4 + i[3] + v10 - 1);
-            v14 = MiGetPteAddress((unsigned __int64)v4 + v12, v13, PteAddress);
-            MiLockCode(v3, v14, v15, 2);
+            MiGetPteAddress((unsigned __int64)v4 + i[3] + v10 - 1);
+            PteAddress = MiGetPteAddress((unsigned __int64)v4 + v11);
+            MiLockCode(v3, PteAddress, v13, 2);
           }
           i += 10;
         }
       }
-      if ( v16 )
+      if ( v14 )
       {
         MmUnlockLoadedDataTableEntry(v3);
       }

@@ -95,7 +95,7 @@ LABEL_8:
     return;
   }
 LABEL_11:
-  ProtectionMask = MiMakeProtectionMask(a10 & 0x5FFFFFFF, a11, a3, a1);
+  ProtectionMask = MiMakeProtectionMask(a10 & 0x5FFFFFFF);
   if ( (ProtectionMask & 7) == 0
     || ProtectionMask > 7
     || (ProtectionMask & 5) == 5

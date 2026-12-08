@@ -23,12 +23,12 @@ char __fastcall KiClearPriorityFloor(ULONG_PTR BugCheckParameter1, struct _SINGL
   char v9; // al
   int v10; // eax
   int IsEnabledNoReportingNoInline; // eax
-  unsigned int v12; // ecx
-  __int64 v13; // r8
+  int v12; // ecx
+  int v13; // r8d
   unsigned int v14; // r9d
   char v15; // al
   int v16; // edx
-  unsigned int v17; // eax
+  signed int v17; // eax
   unsigned int v18; // edx
   int v19; // ecx
 
@@ -81,21 +81,21 @@ char __fastcall KiClearPriorityFloor(ULONG_PTR BugCheckParameter1, struct _SINGL
         {
           v15 = 0;
           v16 = v12 + (*(_WORD *)(BugCheckParameter1 + 518) & 0xF);
-          if ( v16 <= (int)v12 )
+          if ( v16 <= v12 )
           {
-            v16 = v12;
+            v16 = *(char *)(BugCheckParameter1 + 563);
           }
           if ( *(char *)(BugCheckParameter1 + 870) > 0 )
           {
             v15 = *(_BYTE *)(BugCheckParameter1 + 870);
           }
-          v13 = (unsigned int)(v16 + v15);
-          if ( (int)v13 >= 16 )
+          v13 = v16 + v15;
+          if ( v13 >= 16 )
           {
-            v13 = 15LL;
+            v13 = 15;
           }
           v14 = *(unsigned __int16 *)(BugCheckParameter1 + 518);
-          if ( (unsigned __int8)(v14 >> 4) > (int)v13 )
+          if ( (unsigned __int8)(v14 >> 4) > v13 )
           {
             v13 = (unsigned __int8)(v14 >> 4);
           }
@@ -111,23 +111,23 @@ char __fastcall KiClearPriorityFloor(ULONG_PTR BugCheckParameter1, struct _SINGL
         if ( (char)v12 < 16 )
         {
           v19 = v12 + (*(_WORD *)(BugCheckParameter1 + 518) & 0xF);
-          if ( __OFSUB__(v19, (_DWORD)v13) || v19 == (_DWORD)v13 )
+          if ( __OFSUB__(v19, v13) || v19 == v13 )
           {
-            v19 = v13;
+            v19 = *(char *)(BugCheckParameter1 + 563);
           }
-          v13 = (unsigned int)(*(char *)(BugCheckParameter1 + 870) + (_DWORD)v13);
-          if ( (int)v13 <= v19 )
+          v13 += *(char *)(BugCheckParameter1 + 870);
+          if ( v13 <= v19 )
           {
-            v13 = (unsigned int)v19;
+            v13 = v19;
           }
           v18 = *(unsigned __int16 *)(BugCheckParameter1 + 518);
-          if ( (unsigned __int8)(v18 >> 4) > (int)v13 )
+          if ( (unsigned __int8)(v18 >> 4) > v13 )
           {
             v13 = (unsigned __int8)(v18 >> 4);
           }
-          if ( (int)v13 >= 16 && (*(_DWORD *)(BugCheckParameter1 + 120) & 0x400000) == 0 )
+          if ( v13 >= 16 && (*(_DWORD *)(BugCheckParameter1 + 120) & 0x400000) == 0 )
           {
-            v13 = 15LL;
+            v13 = 15;
           }
         }
         v17 = *(_DWORD *)(BugCheckParameter1 + 856);
@@ -136,16 +136,16 @@ char __fastcall KiClearPriorityFloor(ULONG_PTR BugCheckParameter1, struct _SINGL
           goto LABEL_27;
         }
       }
-      _BitScanReverse(&v17, v17);
-      if ( (int)v13 < (int)v17 )
+      _BitScanReverse((unsigned int *)&v17, v17);
+      if ( v13 < v17 )
       {
         v13 = v17;
       }
 LABEL_27:
       v10 = *(char *)(BugCheckParameter1 + 195);
-      if ( (int)v13 < v10 )
+      if ( v13 < v10 )
       {
-        LOBYTE(v10) = KiSetPriorityThread(BugCheckParameter1, a2, (unsigned __int64 *)v13);
+        LOBYTE(v10) = KiSetPriorityThread(BugCheckParameter1, a2, v13);
       }
     }
   }

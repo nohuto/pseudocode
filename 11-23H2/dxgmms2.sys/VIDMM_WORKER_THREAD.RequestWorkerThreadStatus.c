@@ -30,15 +30,7 @@ void __fastcall VIDMM_WORKER_THREAD::RequestWorkerThreadStatus(__int64 a1, int a
   else
   {
     WdLogSingleEntry1(1LL, v4);
-    DxgkLogInternalTriageEvent(
-      v6,
-      0x40000LL,
-      v7,
-      (__int64)L"Rejecting request to change VidMm worker thread state to %d.",
-      v4,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v6, 0x40000LL, v7);
   }
   *(_QWORD *)(a1 + 40) = 0LL;
   ExReleasePushLockExclusiveEx((PULONG_PTR)(a1 + 32), 0);

@@ -27,7 +27,7 @@ __int64 __fastcall MiInitializeImageHeaderPage(__int64 a1, __int64 a2)
   v13 = 0;
   v4 = MiMapPageInHyperSpaceWorker(a1, &v13, 0x80000000);
   memset((void *)(v4 + a2), 0, 4096 - a2);
-  MiUnmapPageInHyperSpaceWorker(v4, 2u, 0x80000000LL);
+  MiUnmapPageInHyperSpaceWorker(v4, 2u);
   if ( (a2 & 0x1FF) != 0 )
   {
     v7 = 48 * a1 - 0x220000000000LL;

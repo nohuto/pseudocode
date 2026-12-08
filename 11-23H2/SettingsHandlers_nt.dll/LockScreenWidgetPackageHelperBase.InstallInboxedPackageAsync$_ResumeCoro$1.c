@@ -59,26 +59,24 @@ void __fastcall LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync__R
   LockScreenWidgetPackageHelperBase *v8; // rcx
   __int64 v9; // rdx
   winrt::Windows::Foundation::IUnknown *VolumeToInstallPackageAsync; // rdx
-  __int64 v11; // rcx
-  __int64 *v12; // rdi
-  bool v13; // r12
-  __int64 *v14; // rbx
-  _QWORD *v15; // rdx
-  __int64 v16; // rcx
-  __int64 *v17; // r15
-  __int64 *v18; // rcx
-  __int64 *v19; // rcx
-  int v20; // ebx
-  volatile signed __int32 **v21; // rcx
-  __int64 v22; // rbx
-  winrt::hstring *v23; // r8
-  void (__fastcall ***v24)(_QWORD, __int64 *, __int64 *); // rcx
-  volatile signed __int32 **v25; // rcx
-  __int64 v26; // rdx
-  __int64 v27; // rbx
+  __int64 *v11; // rdi
+  bool v12; // r12
+  __int64 *v13; // rbx
+  _QWORD *v14; // rdx
+  __int64 *v15; // r15
+  __int64 *v16; // rcx
+  __int64 *v17; // rcx
+  int v18; // ebx
+  volatile signed __int32 **v19; // rcx
+  __int64 v20; // rbx
+  winrt::hstring *v21; // r8
+  void (__fastcall ***v22)(_QWORD, __int64 *, __int64 *); // rcx
+  volatile signed __int32 **v23; // rcx
+  __int64 v24; // rdx
+  __int64 v25; // rbx
   _BYTE pExceptionObject[24]; // [rsp+78h] [rbp-100h] BYREF
-  _BYTE v29[24]; // [rsp+90h] [rbp-E8h] BYREF
-  _BYTE v30[208]; // [rsp+A8h] [rbp-D0h] BYREF
+  _BYTE v27[24]; // [rsp+90h] [rbp-E8h] BYREF
+  _BYTE v28[208]; // [rsp+A8h] [rbp-D0h] BYREF
 
   v2 = (_WORD *)(a1 + 8);
   if ( (unsigned __int16)(*(_WORD *)(a1 + 8) + 1) > 0xAu )
@@ -120,7 +118,7 @@ LABEL_38:
             throw (winrt::hresult_canceled *)pExceptionObject;
           }
           *(_QWORD *)(a1 + 40) = a1 + 32;
-          if ( !(unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(a1 + 40) )
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
           {
             *v2 = 4;
             ___await_suspend_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAVPersonalizePreview_Personalization_SystemSettings__V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std__USize_23__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_UIAsyncAction_Foundation_Windows_winrt__PEAVPersonalizePreview_Personalization_SystemSettings__V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std__USize_23__experimental_std___experimental_std___Z(
@@ -129,7 +127,7 @@ LABEL_38:
             return;
           }
 LABEL_10:
-          _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(a1 + 40);
+          _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
           *(_WORD *)(a1 + 56) = 257;
           *(_WORD *)(*tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::data(
                         (volatile signed __int32 **)(a1 + 16),
@@ -141,14 +139,14 @@ LABEL_10:
                                           (winrt::Windows::Foundation::IUnknown *)(a1 + 64));
           if ( *(_DWORD *)(a1 - 24) == 2 )
           {
-            winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)v29);
-            throw (winrt::hresult_canceled *)v29;
+            winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)v27);
+            throw (winrt::hresult_canceled *)v27;
           }
           winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>>::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>>(
             a1 + 72,
             (__int64)VolumeToInstallPackageAsync,
             (_QWORD *)((a1 - 40) & -(__int64)(*(_BYTE *)(a1 - 19) != 0)));
-          if ( !(unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v11) )
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
           {
             *v2 = 6;
             winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *>::promise_type>(
@@ -157,19 +155,19 @@ LABEL_10:
             return;
           }
 LABEL_15:
-          v12 = (__int64 *)(a1 + 104);
+          v11 = (__int64 *)(a1 + 104);
           winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>>::await_resume(
             a1 + 72,
             (winrt *)(a1 + 104));
           winrt::enable_await_cancellation::~enable_await_cancellation((volatile __int64 **)(a1 + 72));
           winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 64));
-          v13 = 0;
+          v12 = 0;
           *(_QWORD *)(a1 + 112) = 0LL;
           if ( winrt::Windows::Foundation::operator==(
                  (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 104),
                  (_QWORD *)(a1 + 112)) )
           {
-            v17 = (__int64 *)(a1 + 16);
+            v15 = (__int64 *)(a1 + 16);
             *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::data(
                           (volatile signed __int32 **)(a1 + 16),
                           (__int64 *)(a1 + 328))
@@ -189,11 +187,11 @@ LABEL_15:
             winrt::make<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>,std::vector<winrt::Windows::Foundation::Uri>>(
               (_QWORD *)(a1 + 152),
               (__int64 *)(a1 + 128));
-            v14 = *(__int64 **)(a1 + 128);
-            if ( v14 )
+            v13 = *(__int64 **)(a1 + 128);
+            if ( v13 )
             {
-              std::_Destroy_range<std::allocator<winrt::Windows::Foundation::Uri>>(v14, *(__int64 **)(a1 + 136));
-              std::_Deallocate<16,0>(v14, (*(_QWORD *)(a1 + 144) - (_QWORD)v14) & 0xFFFFFFFFFFFFFFF8uLL);
+              std::_Destroy_range<std::allocator<winrt::Windows::Foundation::Uri>>(v13, *(__int64 **)(a1 + 136));
+              std::_Deallocate<16,0>(v13, (*(_QWORD *)(a1 + 144) - (_QWORD)v13) & 0xFFFFFFFFFFFFFFF8uLL);
             }
             winrt::param::hstring::hstring(
               (winrt::param::hstring *)(a1 + 168),
@@ -206,7 +204,7 @@ LABEL_15:
             winrt::param::async_iterable<winrt::Windows::Foundation::Uri>::async_iterable<winrt::Windows::Foundation::Uri>(
               a1 + 216,
               (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 152));
-            v15 = winrt::impl::consume_Windows_Management_Deployment_IPackageManager3<winrt::Windows::Management::Deployment::PackageManager>::AddPackageAsync(
+            v14 = winrt::impl::consume_Windows_Management_Deployment_IPackageManager3<winrt::Windows::Management::Deployment::PackageManager>::AddPackageAsync(
                     (__int64 *)(a1 + 208),
                     (_QWORD *)(a1 + 232),
                     (_QWORD *)(a1 + 160),
@@ -215,14 +213,14 @@ LABEL_15:
                     (_QWORD *)(a1 + 104));
             if ( *(_DWORD *)(a1 - 24) == 2 )
             {
-              winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)v30);
-              throw (winrt::hresult_canceled *)v30;
+              winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)v28);
+              throw (winrt::hresult_canceled *)v28;
             }
             winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>(
               a1 + 240,
-              (__int64)v15,
+              (__int64)v14,
               (_QWORD *)((a1 - 40) & -(__int64)(*(_BYTE *)(a1 - 19) != 0)));
-            if ( !(unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v16) )
+            if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
             {
               *v2 = 8;
               winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type>(
@@ -236,60 +234,60 @@ LABEL_26:
               (winrt *)(a1 + 272));
             winrt::enable_await_cancellation::~enable_await_cancellation((volatile __int64 **)(a1 + 240));
             winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 232));
-            v19 = (__int64 *)(a1 + 216);
+            v17 = (__int64 *)(a1 + 216);
             if ( !*(_BYTE *)(a1 + 224) )
             {
-              *v19 = 0LL;
+              *v17 = 0LL;
             }
-            winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(v19);
-            v13 = *winrt::impl::consume_Windows_Management_Deployment_IDeploymentResult<winrt::Windows::Management::Deployment::IDeploymentResult>::ExtendedErrorCode(
+            winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(v17);
+            v12 = *winrt::impl::consume_Windows_Management_Deployment_IDeploymentResult<winrt::Windows::Management::Deployment::IDeploymentResult>::ExtendedErrorCode(
                      (_QWORD *)(a1 + 272),
                      (_DWORD *)(a1 + 280)) >= 0;
-            v20 = *winrt::impl::consume_Windows_Management_Deployment_IDeploymentResult<winrt::Windows::Management::Deployment::IDeploymentResult>::ExtendedErrorCode(
+            v18 = *winrt::impl::consume_Windows_Management_Deployment_IDeploymentResult<winrt::Windows::Management::Deployment::IDeploymentResult>::ExtendedErrorCode(
                      (_QWORD *)(a1 + 272),
                      (_DWORD *)(a1 + 296));
-            v17 = (__int64 *)(a1 + 16);
+            v15 = (__int64 *)(a1 + 16);
             *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::data(
                            (volatile signed __int32 **)(a1 + 16),
                            (__int64 *)(a1 + 288))
-                      + 268) = v20;
+                      + 268) = v18;
             tip2::test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::~test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>((volatile signed __int32 **)(a1 + 288));
-            v21 = (volatile signed __int32 **)(a1 + 16);
-            if ( v13 )
+            v19 = (volatile signed __int32 **)(a1 + 16);
+            if ( v12 )
             {
               tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::data(
-                v21,
+                v19,
                 (__int64 *)(a1 + 304));
-              v22 = *(_QWORD *)(a1 + 304);
-              *(_DWORD *)(v22 + 276) = 6;
-              *(_BYTE *)(v22 + 264) = LockScreenWidgetPackageHelperBase::IsPackageInstalled(*(LockScreenWidgetPackageHelperBase **)(a1 + 417));
-              v23 = winrt::hstring::hstring((winrt::hstring *)(a1 + 392), *(_QWORD *)(a1 + 417) + 32LL);
-              LockScreenWidgetPackageHelperBase::GetInstalledPackageVersion(v24, (_QWORD *)(a1 + 312), v23);
+              v20 = *(_QWORD *)(a1 + 304);
+              *(_DWORD *)(v20 + 276) = 6;
+              *(_BYTE *)(v20 + 264) = LockScreenWidgetPackageHelperBase::IsPackageInstalled(*(LockScreenWidgetPackageHelperBase **)(a1 + 417));
+              v21 = winrt::hstring::hstring((winrt::hstring *)(a1 + 392), *(_QWORD *)(a1 + 417) + 32LL);
+              LockScreenWidgetPackageHelperBase::GetInstalledPackageVersion(v22, (_QWORD *)(a1 + 312), v21);
               winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)(a1 + 392));
-              *(_QWORD *)(v22 + 280) = *(_QWORD *)(a1 + 312);
+              *(_QWORD *)(v20 + 280) = *(_QWORD *)(a1 + 312);
               tip2::test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::close((volatile signed __int32 **)(a1 + 304));
-              v25 = (volatile signed __int32 **)(a1 + 304);
+              v23 = (volatile signed __int32 **)(a1 + 304);
             }
             else
             {
               *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::data(
-                             v21,
+                             v19,
                              (__int64 *)(a1 + 320))
                         + 276) = 9;
-              v25 = (volatile signed __int32 **)(a1 + 320);
+              v23 = (volatile signed __int32 **)(a1 + 320);
             }
-            tip2::test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::~test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>(v25);
+            tip2::test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::~test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>(v23);
             winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 272));
             winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 208));
             winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 160));
             winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 152));
-            v12 = (__int64 *)(a1 + 104);
+            v11 = (__int64 *)(a1 + 104);
           }
-          tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::complete(v17);
-          *(_BYTE *)(a1 - 16) = v13;
-          winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(v12);
+          tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::complete(v15);
+          *(_BYTE *)(a1 - 16) = v12;
+          winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(v11);
           tip2::test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::~test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>((volatile signed __int32 **)(a1 + 24));
-          wil::com_ptr_t<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>,wil::err_returncode_policy>((volatile signed __int32 **)v17);
+          wil::com_ptr_t<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>,wil::err_returncode_policy>((volatile signed __int32 **)v15);
         }
         else
         {
@@ -309,16 +307,16 @@ LABEL_26:
           tip2::test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::~test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>((volatile signed __int32 **)(a1 + 24));
           wil::com_ptr_t<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>,wil::err_returncode_policy>((volatile signed __int32 **)v3);
         }
-        v27 = *(_QWORD *)(a1 + 400);
+        v25 = *(_QWORD *)(a1 + 400);
         if ( winrt_suspend_handler )
         {
           winrt_suspend_handler(*(_QWORD *)(a1 + 400));
         }
-        *(_QWORD *)(a1 + 368) = v27;
+        *(_QWORD *)(a1 + 368) = v25;
         *v2 = 0;
         if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
                 (__int64 *)(a1 + 368),
-                v26) )
+                v24) )
         {
 LABEL_36:
           *(_QWORD *)(a1 + 400) = a1 - 112;
@@ -348,12 +346,12 @@ LABEL_36:
       case 9:
         winrt::enable_await_cancellation::~enable_await_cancellation((volatile __int64 **)(a1 + 240));
         winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 232));
-        v18 = (__int64 *)(a1 + 216);
+        v16 = (__int64 *)(a1 + 216);
         if ( !*(_BYTE *)(a1 + 224) )
         {
-          *v18 = 0LL;
+          *v16 = 0LL;
         }
-        winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(v18);
+        winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(v16);
         winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 208));
         winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 160));
         winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 152));

@@ -46,7 +46,7 @@ void __fastcall MiGetFastLargePages(int *a1, _QWORD *a2)
   int v32; // [rsp+38h] [rbp-50h]
   int v33; // [rsp+90h] [rbp+8h]
   int v35; // [rsp+A0h] [rbp+18h] BYREF
-  unsigned __int64 *v36; // [rsp+A8h] [rbp+20h]
+  __int64 *v36; // [rsp+A8h] [rbp+20h]
 
   MiInitializeLargePfnList(a2);
   v3 = MiProtectionToCacheAttribute(a1[9]);
@@ -85,7 +85,7 @@ void __fastcall MiGetFastLargePages(int *a1, _QWORD *a2)
           }
         }
         v30 = *((_QWORD *)a1 + 1);
-        v36 = (unsigned __int64 *)(a1 + 2);
+        v36 = (__int64 *)(a1 + 2);
         v17 = MiTryUnlinkNodeLargePages(v30, v5, v7, v4 / v25, 0, &v35, 0LL);
         if ( v17 )
         {
@@ -137,7 +137,7 @@ LABEL_8:
             {
               MiChangePageAttributeContiguous(0xAAAAAAAAAAAAAAABuLL * ((v17 + 0x220000000000LL) >> 4), v20, v33, 0);
             }
-            MiUpdateLargePageBitMap(*v36, 0xAAAAAAAAAAAAAAABuLL * ((v17 + 0x220000000000LL) >> 4), v20, 1u, 1u);
+            MiUpdateLargePageBitMap(*v36, 0xAAAAAAAAAAAAAAABuLL * ((v17 + 0x220000000000LL) >> 4), v20, 1, 1);
             v17 = v18;
           }
           while ( v18 );
@@ -178,7 +178,7 @@ LABEL_8:
                                v13,
                                v32);
   v15 = 0;
-  v36 = (unsigned __int64 *)(a1 + 2);
+  v36 = (__int64 *)(a1 + 2);
   v16 = (unsigned __int64 *)(a1 + 14);
   v17 = LargePagesDemoteAsNeeded;
   if ( LargePagesDemoteAsNeeded )

@@ -13,10 +13,10 @@
  *     RtlSetBitsEx
  */
 
-unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, unsigned int a3)
+unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, int a3)
 {
   unsigned __int64 v3; // rsi
-  unsigned int v4; // r13d
+  int v4; // r13d
   __int64 *v5; // r14
   __int64 v6; // rbx
   unsigned __int64 v7; // r12
@@ -31,115 +31,114 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, unsi
   unsigned __int64 v16; // rbx
   unsigned __int64 v17; // rax
   unsigned __int64 NextAlignedForwardRunClear; // rdx
-  unsigned __int64 v19; // rdx
-  unsigned __int64 *v20; // r8
-  __int64 v21; // r9
-  unsigned __int64 v22; // r13
-  unsigned __int64 v23; // rcx
-  unsigned __int64 v24; // r12
-  unsigned __int64 v25; // r10
-  unsigned __int64 v26; // rbx
-  unsigned __int64 v27; // r15
-  unsigned __int64 v28; // r14
-  unsigned __int64 v29; // rax
+  unsigned __int64 v19; // r13
+  unsigned __int64 v20; // rcx
+  unsigned __int64 v21; // r12
+  unsigned __int64 v22; // r10
+  unsigned __int64 v23; // rbx
+  unsigned __int64 v24; // r15
+  unsigned __int64 *v25; // r8
+  __int64 v26; // r9
+  unsigned __int64 v27; // r14
+  unsigned __int64 v28; // rax
+  unsigned __int64 v29; // rdx
   unsigned __int64 v30; // rbx
-  __int64 v31; // rdx
-  __int64 v32; // r8
-  __int64 v33; // r9
-  int v34; // r12d
-  unsigned __int64 v35; // rsi
-  __int64 v37; // rdx
-  __int64 v38; // rax
-  __int64 v39; // rcx
-  unsigned __int64 v40; // r10
-  __int64 v41; // rdx
-  unsigned __int64 *v42; // r11
-  bool v43; // zf
-  __int64 v44; // rax
-  unsigned int v45; // r10d
-  unsigned __int64 v46; // rdx
-  unsigned __int64 v47; // rax
-  __int64 v48; // rdx
-  __int64 v49; // rdx
-  unsigned __int64 *v50; // r11
-  __int64 v51; // rax
-  unsigned int v52; // r10d
-  unsigned __int64 v53; // rdx
-  unsigned __int64 v54; // rax
-  __int64 v55; // rdx
+  int v31; // r12d
+  unsigned __int64 v32; // rsi
+  __int64 v34; // rdx
+  __int64 v35; // rax
+  __int64 v36; // rcx
+  unsigned __int64 v37; // r10
+  __int64 v38; // rdx
+  unsigned __int64 *v39; // r11
+  bool v40; // zf
+  __int64 v41; // rax
+  unsigned int v42; // r10d
+  unsigned __int64 v43; // rdx
+  unsigned __int64 v44; // rax
+  __int64 v45; // rdx
+  __int64 v46; // rdx
+  unsigned __int64 *v47; // r11
+  __int64 v48; // rax
+  unsigned int v49; // r10d
+  unsigned __int64 v50; // rdx
+  unsigned __int64 v51; // rax
+  __int64 v52; // rdx
+  __int64 v53; // rax
+  __int64 v54; // rax
+  unsigned __int64 v55; // r10
   __int64 v56; // rax
-  __int64 v57; // rax
-  unsigned __int64 v58; // r10
-  __int64 v59; // rax
-  unsigned int v60; // ecx
-  unsigned int v61; // r9d
-  __int64 v62; // rcx
-  unsigned __int64 *v63; // rcx
-  __int64 v64; // rdx
-  unsigned __int64 *v65; // r9
-  unsigned __int64 v66; // r10
-  __int64 v67; // rax
-  unsigned int v68; // ecx
-  __int64 v69; // rcx
-  unsigned __int64 *v70; // rcx
-  __int64 v71; // rdx
-  bool v72; // sf
-  __int64 v73; // rcx
-  unsigned int v74; // eax
-  unsigned __int64 v75; // rcx
-  unsigned __int64 v76; // rax
-  bool v77; // sf
-  __int64 v78; // rcx
-  unsigned int v79; // eax
-  unsigned __int64 v80; // rcx
-  unsigned __int64 v81; // rax
-  unsigned __int64 v82; // r10
+  unsigned int v57; // ecx
+  unsigned int v58; // r9d
+  __int64 v59; // rcx
+  unsigned __int64 *v60; // rcx
+  __int64 v61; // rdx
+  unsigned __int64 *v62; // r9
+  unsigned __int64 v63; // r10
+  __int64 v64; // rax
+  unsigned int v65; // ecx
+  unsigned int v66; // r9d
+  __int64 v67; // rcx
+  unsigned __int64 *v68; // rcx
+  __int64 v69; // rdx
+  unsigned __int64 *v70; // r9
+  bool v71; // sf
+  __int64 v72; // rcx
+  unsigned int v73; // eax
+  unsigned __int64 v74; // rcx
+  unsigned __int64 v75; // rax
+  bool v76; // sf
+  __int64 v77; // rcx
+  unsigned int v78; // eax
+  unsigned __int64 v79; // rcx
+  unsigned __int64 v80; // rax
+  unsigned __int64 v81; // r10
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v87; // eax
-  unsigned __int8 v88; // al
-  struct _KPRCB *v89; // r9
-  _DWORD *v90; // r8
-  int v91; // eax
+  int v86; // eax
+  unsigned __int8 v87; // al
+  struct _KPRCB *v88; // r9
+  _DWORD *v89; // r8
+  int v90; // eax
+  unsigned __int64 v91; // [rsp+38h] [rbp-69h]
   unsigned __int64 v92; // [rsp+38h] [rbp-69h]
-  unsigned __int64 v93; // [rsp+38h] [rbp-69h]
-  __int64 *v94; // [rsp+80h] [rbp-21h]
-  __int64 v95; // [rsp+88h] [rbp-19h]
+  __int64 *v93; // [rsp+80h] [rbp-21h]
+  __int64 v94; // [rsp+88h] [rbp-19h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+90h] [rbp-11h] BYREF
-  _OWORD v97[5]; // [rsp+A8h] [rbp+7h] BYREF
+  _OWORD v96[5]; // [rsp+A8h] [rbp+7h] BYREF
 
   v3 = a2;
   v4 = a3;
   v5 = a1;
   memset(&LockHandle, 0, sizeof(LockHandle));
   v6 = 1LL;
-  v95 = 1LL;
-  v97[0] = 0LL;
+  v94 = 1LL;
+  v96[0] = 0LL;
   while ( 1 )
   {
     while ( 1 )
     {
       v7 = v5[3];
-      v94 = v5;
+      v93 = v5;
       v8 = (unsigned __int64 *)v5;
       if ( v4 == 13 )
       {
-        v8 = (unsigned __int64 *)v97;
-        v94 = (__int64 *)v97;
-        v37 = v5[1] + 8 * ((unsigned __int64)v5[2] >> 6);
+        v8 = (unsigned __int64 *)v96;
+        v93 = (__int64 *)v96;
+        v34 = v5[1] + 8 * ((unsigned __int64)v5[2] >> 6);
         v7 = v5[6];
-        v38 = -(__int64)((unsigned __int64)v5[5] >> 6);
-        *(_QWORD *)&v97[0] = v5[5];
-        *((_QWORD *)&v97[0] + 1) = v37 + 8 * v38;
+        v35 = -(__int64)((unsigned __int64)v5[5] >> 6);
+        *(_QWORD *)&v96[0] = v5[5];
+        *((_QWORD *)&v96[0] + 1) = v34 + 8 * v35;
         if ( (unsigned int)v3 >= 0x200 )
         {
           if ( (MiFlags & 0x40000000) != 0 )
           {
             v6 = 512LL;
           }
-          v95 = v6;
+          v94 = v6;
         }
       }
       if ( *v8 )
@@ -150,7 +149,7 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, unsi
           v10 = v8[1];
           v11 = v7 & -(__int64)(v7 < v9);
           v12 = v9 - 1;
-          v92 = v11;
+          v91 = v11;
           if ( v3 )
           {
             while ( 1 )
@@ -165,10 +164,10 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, unsi
               v16 = v10 + 8 * (v13 >> 6);
               if ( v3 > 0x7F )
               {
-                v58 = v16 + 8;
+                v55 = v16 + 8;
                 if ( (v13 & 0x3F) == 0 )
                 {
-                  v58 = v10 + 8 * (v13 >> 6);
+                  v55 = v10 + 8 * (v13 >> 6);
                 }
                 if ( v15 )
                 {
@@ -176,62 +175,62 @@ unsigned __int64 __fastcall MiObtainDynamicVa(__int64 *a1, unsigned int a2, unsi
                   {
                     goto LABEL_100;
                   }
-                  v43 = !_BitScanReverse64((unsigned __int64 *)&v59, v15);
-                  if ( v43 )
+                  v40 = !_BitScanReverse64((unsigned __int64 *)&v56, v15);
+                  if ( v40 )
                   {
-                    v60 = 64;
+                    v57 = 64;
                   }
                   else
                   {
-                    v60 = 63 - v59;
+                    v57 = 63 - v56;
                   }
                 }
                 else
                 {
-                  v60 = 0;
+                  v57 = 0;
                 }
 LABEL_104:
-                NextAlignedForwardRunClear = ((__int64)((__int64)v14 - v10) >> 3 << 6) - v60;
+                NextAlignedForwardRunClear = ((__int64)((__int64)v14 - v10) >> 3 << 6) - v57;
                 if ( NextAlignedForwardRunClear > v13 )
                 {
                   goto LABEL_46;
                 }
-                v65 = &v14[(v3 - v60) >> 6];
-                while ( ++v14 != v65 )
+                v62 = &v14[(v3 - v57) >> 6];
+                while ( ++v14 != v62 )
                 {
                   if ( *v14 )
                   {
                     goto LABEL_100;
                   }
                 }
-                v61 = ((_BYTE)v3 - (_BYTE)v60) & 0x3F;
-                if ( (((_BYTE)v3 - (_BYTE)v60) & 0x3F) != 0 )
+                v58 = ((_BYTE)v3 - (_BYTE)v57) & 0x3F;
+                if ( (((_BYTE)v3 - (_BYTE)v57) & 0x3F) != 0 )
                 {
-                  v43 = !_BitScanForward64((unsigned __int64 *)&v62, *v14);
-                  if ( v43 )
+                  v40 = !_BitScanForward64((unsigned __int64 *)&v59, *v14);
+                  if ( v40 )
                   {
-                    LODWORD(v62) = 64;
+                    LODWORD(v59) = 64;
                   }
-                  if ( (unsigned int)v62 < v61 )
+                  if ( (unsigned int)v59 < v58 )
                   {
 LABEL_100:
                     while ( 1 )
                     {
-                      v63 = v14;
-                      if ( (unsigned __int64)v14 > v58 )
+                      v60 = v14;
+                      if ( (unsigned __int64)v14 > v55 )
                       {
                         goto LABEL_46;
                       }
                       if ( !*++v14 )
                       {
-                        v43 = !_BitScanReverse64((unsigned __int64 *)&v64, *v63);
-                        if ( v43 )
+                        v40 = !_BitScanReverse64((unsigned __int64 *)&v61, *v60);
+                        if ( v40 )
                         {
-                          v60 = 64;
+                          v57 = 64;
                         }
                         else
                         {
-                          v60 = 63 - v64;
+                          v57 = 63 - v61;
                         }
                         goto LABEL_104;
                       }
@@ -244,10 +243,10 @@ LABEL_100:
                 do
                 {
 LABEL_132:
-                  v72 = v15 < 0;
+                  v71 = v15 < 0;
                   do
                   {
-                    if ( v72 )
+                    if ( v71 )
                     {
                       if ( (unsigned __int64)++v14 > v16 )
                       {
@@ -256,98 +255,98 @@ LABEL_132:
                       v15 = *v14;
                       goto LABEL_132;
                     }
-                    v43 = !_BitScanReverse64((unsigned __int64 *)&v73, v15);
-                    if ( v43 )
+                    v40 = !_BitScanReverse64((unsigned __int64 *)&v72, v15);
+                    if ( v40 )
                     {
-                      v74 = 64;
+                      v73 = 64;
                     }
                     else
                     {
-                      v74 = 63 - v73;
+                      v73 = 63 - v72;
                     }
-                    NextAlignedForwardRunClear = ((((__int64)((__int64)v14 - v10) >> 3) + 1) << 6) - v74;
+                    NextAlignedForwardRunClear = ((((__int64)((__int64)v14 - v10) >> 3) + 1) << 6) - v73;
                     if ( NextAlignedForwardRunClear > v13 )
                     {
                       goto LABEL_46;
                     }
-                    v75 = v3 - v74;
-                    if ( v3 == v74 )
+                    v74 = v3 - v73;
+                    if ( v3 == v73 )
                     {
                       goto LABEL_15;
                     }
                     v15 = *++v14;
-                    if ( v75 < 0x40 )
+                    if ( v74 < 0x40 )
                     {
                       goto LABEL_141;
                     }
-                    v72 = v15 < 0;
+                    v71 = v15 < 0;
                   }
                   while ( v15 );
-                  v75 -= 64LL;
-                  if ( !v75 )
+                  v74 -= 64LL;
+                  if ( !v74 )
                   {
                     break;
                   }
                   v15 = *++v14;
 LABEL_141:
-                  v43 = !_BitScanForward64(&v76, v15);
-                  if ( v43 )
+                  v40 = !_BitScanForward64(&v75, v15);
+                  if ( v40 )
                   {
-                    v76 = 64LL;
+                    v75 = 64LL;
                   }
                 }
-                while ( v76 < v75 );
+                while ( v75 < v74 );
               }
               else
               {
                 if ( v3 > 1 )
                 {
-                  v41 = 0LL;
-                  v42 = (unsigned __int64 *)(v10 + 8 * (v12 >> 6));
+                  v38 = 0LL;
+                  v39 = (unsigned __int64 *)(v10 + 8 * (v12 >> 6));
                   while ( v15 != -1 )
                   {
 LABEL_53:
-                    v43 = !_BitScanForward64((unsigned __int64 *)&v44, v15);
-                    if ( v43 )
+                    v40 = !_BitScanForward64((unsigned __int64 *)&v41, v15);
+                    if ( v40 )
                     {
-                      LODWORD(v44) = 64;
+                      LODWORD(v41) = 64;
                     }
-                    if ( (unsigned int)(v41 + v44) >= v3 )
+                    if ( (unsigned int)(v38 + v41) >= v3 )
                     {
-                      v48 = -v41;
+                      v45 = -v38;
 LABEL_60:
-                      NextAlignedForwardRunClear = ((__int64)((__int64)v14 - v10) >> 3 << 6) + v48;
+                      NextAlignedForwardRunClear = ((__int64)((__int64)v14 - v10) >> 3 << 6) + v45;
                       goto LABEL_14;
                     }
-                    v45 = v3;
-                    v46 = ~v15;
+                    v42 = v3;
+                    v43 = ~v15;
                     while ( 1 )
                     {
-                      v46 &= v46 >> (v45 >> 1);
-                      if ( !v46 )
+                      v43 &= v43 >> (v42 >> 1);
+                      if ( !v43 )
                       {
                         break;
                       }
-                      v45 -= v45 >> 1;
-                      if ( v45 <= 1 )
+                      v42 -= v42 >> 1;
+                      if ( v42 <= 1 )
                       {
-                        _BitScanForward64(&v47, v46);
-                        v48 = (unsigned int)v47;
+                        _BitScanForward64(&v44, v43);
+                        v45 = (unsigned int)v44;
                         goto LABEL_60;
                       }
                     }
-                    if ( v14 == v42 )
+                    if ( v14 == v39 )
                     {
                       goto LABEL_46;
                     }
-                    v43 = !_BitScanReverse64((unsigned __int64 *)&v56, v15);
-                    if ( v43 )
+                    v40 = !_BitScanReverse64((unsigned __int64 *)&v53, v15);
+                    if ( v40 )
                     {
-                      v41 = 64LL;
+                      v38 = 64LL;
                     }
                     else
                     {
-                      v41 = (unsigned int)(63 - v56);
+                      v38 = (unsigned int)(63 - v53);
                     }
                     v15 = *++v14;
                   }
@@ -356,7 +355,7 @@ LABEL_60:
                     v15 = *v14;
                     if ( *v14 != -1LL )
                     {
-                      v41 = 0LL;
+                      v38 = 0LL;
                       goto LABEL_53;
                     }
                   }
@@ -386,33 +385,33 @@ LABEL_15:
                 goto LABEL_16;
               }
 LABEL_47:
-              if ( !v92 )
+              if ( !v91 )
               {
 LABEL_16:
                 v5 = a1;
-                v6 = v95;
+                v6 = v94;
                 goto LABEL_17;
               }
-              v40 = v3 + v7;
+              v37 = v3 + v7;
               if ( v3 + v7 > v9 )
               {
-                v40 = v9;
+                v37 = v9;
               }
-              v12 = v40 - 1;
+              v12 = v37 - 1;
               v11 = 0LL;
-              v92 = 0LL;
+              v91 = 0LL;
             }
           }
           NextAlignedForwardRunClear = v11 & 0xFFFFFFFFFFFFFFF8uLL;
 LABEL_17:
-          v8 = (unsigned __int64 *)v94;
+          v8 = (unsigned __int64 *)v93;
           v4 = a3;
-          v93 = NextAlignedForwardRunClear;
+          v92 = NextAlignedForwardRunClear;
         }
         else
         {
           NextAlignedForwardRunClear = MiFindNextAlignedForwardRunClearEx(v8, v3, v6);
-          v93 = NextAlignedForwardRunClear;
+          v92 = NextAlignedForwardRunClear;
         }
         if ( NextAlignedForwardRunClear != -1LL )
         {
@@ -427,107 +426,106 @@ LABEL_17:
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v5 + 8, &LockHandle);
     if ( v6 == 1 )
     {
-      v22 = *v8;
-      v23 = v93;
-      v24 = v8[1];
-      v25 = *v8 - 1;
-      v26 = v93 & -(__int64)(v93 < *v8);
+      v19 = *v8;
+      v20 = v92;
+      v21 = v8[1];
+      v22 = *v8 - 1;
+      v23 = v92 & -(__int64)(v92 < *v8);
       if ( v3 )
       {
-        while ( v25 - v26 + 1 < v3 )
+        while ( v22 - v23 + 1 < v3 )
         {
-          v19 = -1LL;
+          v29 = -1LL;
 LABEL_175:
-          if ( !v26 )
+          if ( !v23 )
           {
 LABEL_31:
             v5 = a1;
-            v30 = v19;
-            v8 = (unsigned __int64 *)v94;
+            v30 = v29;
+            v8 = (unsigned __int64 *)v93;
             goto LABEL_32;
           }
-          v82 = v3 + v23;
-          if ( v3 + v23 > v22 )
+          v81 = v3 + v20;
+          if ( v3 + v20 > v19 )
           {
-            v82 = v22;
+            v81 = v19;
           }
-          v25 = v82 - 1;
-          v26 = 0LL;
+          v22 = v81 - 1;
+          v23 = 0LL;
         }
-        v27 = v25 - v3 + 1;
-        v20 = (unsigned __int64 *)(v24 + 8 * (v26 >> 6));
-        v21 = ((1LL << (v26 & 0x3F)) - 1) | *v20;
-        v28 = v24 + 8 * (v27 >> 6);
+        v24 = v22 - v3 + 1;
+        v25 = (unsigned __int64 *)(v21 + 8 * (v23 >> 6));
+        v26 = ((1LL << (v23 & 0x3F)) - 1) | *v25;
+        v27 = v21 + 8 * (v24 >> 6);
         if ( v3 > 0x7F )
         {
-          v66 = v28 + 8;
-          if ( (v27 & 0x3F) == 0 )
+          v63 = v27 + 8;
+          if ( (v24 & 0x3F) == 0 )
           {
-            v66 = v24 + 8 * (v27 >> 6);
+            v63 = v21 + 8 * (v24 >> 6);
           }
-          if ( v21 )
+          if ( v26 )
           {
-            if ( *++v20 )
+            if ( *++v25 )
             {
               goto LABEL_119;
             }
-            v43 = !_BitScanReverse64((unsigned __int64 *)&v67, v21);
-            if ( v43 )
+            v40 = !_BitScanReverse64((unsigned __int64 *)&v64, v26);
+            if ( v40 )
             {
-              v68 = 64;
+              v65 = 64;
             }
             else
             {
-              v68 = 63 - v67;
+              v65 = 63 - v64;
             }
           }
           else
           {
-            v68 = 0;
+            v65 = 0;
           }
 LABEL_124:
-          v21 = v68;
-          v19 = ((__int64)((__int64)v20 - v24) >> 3 << 6) - v68;
-          if ( v19 > v27 )
+          v29 = ((__int64)((__int64)v25 - v21) >> 3 << 6) - v65;
+          if ( v29 > v24 )
           {
             goto LABEL_72;
           }
-          v21 = (__int64)&v20[(v3 - v68) >> 6];
-          while ( ++v20 != (unsigned __int64 *)v21 )
+          v70 = &v25[(v3 - v65) >> 6];
+          while ( ++v25 != v70 )
           {
-            if ( *v20 )
+            if ( *v25 )
             {
               goto LABEL_119;
             }
           }
-          v21 = ((_BYTE)v3 - (_BYTE)v68) & 0x3F;
-          if ( (((_BYTE)v3 - (_BYTE)v68) & 0x3F) != 0 )
+          v66 = ((_BYTE)v3 - (_BYTE)v65) & 0x3F;
+          if ( (((_BYTE)v3 - (_BYTE)v65) & 0x3F) != 0 )
           {
-            v43 = !_BitScanForward64((unsigned __int64 *)&v69, *v20);
-            if ( v43 )
+            v40 = !_BitScanForward64((unsigned __int64 *)&v67, *v25);
+            if ( v40 )
             {
-              LODWORD(v69) = 64;
+              LODWORD(v67) = 64;
             }
-            if ( (unsigned int)v69 < (unsigned int)v21 )
+            if ( (unsigned int)v67 < v66 )
             {
 LABEL_119:
               while ( 1 )
               {
-                v70 = v20;
-                if ( (unsigned __int64)v20 > v66 )
+                v68 = v25;
+                if ( (unsigned __int64)v25 > v63 )
                 {
                   goto LABEL_72;
                 }
-                if ( !*++v20 )
+                if ( !*++v25 )
                 {
-                  v43 = !_BitScanReverse64((unsigned __int64 *)&v71, *v70);
-                  if ( v43 )
+                  v40 = !_BitScanReverse64((unsigned __int64 *)&v69, *v68);
+                  if ( v40 )
                   {
-                    v68 = 64;
+                    v65 = 64;
                   }
                   else
                   {
-                    v68 = 63 - v71;
+                    v65 = 63 - v69;
                   }
                   goto LABEL_124;
                 }
@@ -541,157 +539,154 @@ LABEL_119:
           {
             if ( v3 > 1 )
             {
-              v49 = 0LL;
-              v50 = (unsigned __int64 *)(v24 + 8 * (v25 >> 6));
-              while ( v21 != -1 )
+              v46 = 0LL;
+              v47 = (unsigned __int64 *)(v21 + 8 * (v22 >> 6));
+              while ( v26 != -1 )
               {
 LABEL_63:
-                v43 = !_BitScanForward64((unsigned __int64 *)&v51, v21);
-                if ( v43 )
+                v40 = !_BitScanForward64((unsigned __int64 *)&v48, v26);
+                if ( v40 )
                 {
-                  LODWORD(v51) = 64;
+                  LODWORD(v48) = 64;
                 }
-                if ( (unsigned int)(v49 + v51) >= v3 )
+                if ( (unsigned int)(v46 + v48) >= v3 )
                 {
-                  v55 = -v49;
+                  v52 = -v46;
 LABEL_70:
-                  v20 = (unsigned __int64 *)((__int64)((__int64)v20 - v24) >> 3 << 6);
-                  v19 = (unsigned __int64)v20 + v55;
+                  v29 = ((__int64)((__int64)v25 - v21) >> 3 << 6) + v52;
                   goto LABEL_29;
                 }
-                v52 = v3;
-                v53 = ~v21;
+                v49 = v3;
+                v50 = ~v26;
                 while ( 1 )
                 {
-                  v53 &= v53 >> (v52 >> 1);
-                  if ( !v53 )
+                  v50 &= v50 >> (v49 >> 1);
+                  if ( !v50 )
                   {
                     break;
                   }
-                  v52 -= v52 >> 1;
-                  if ( v52 <= 1 )
+                  v49 -= v49 >> 1;
+                  if ( v49 <= 1 )
                   {
-                    _BitScanForward64(&v54, v53);
-                    v55 = (unsigned int)v54;
+                    _BitScanForward64(&v51, v50);
+                    v52 = (unsigned int)v51;
                     goto LABEL_70;
                   }
                 }
-                if ( v20 == v50 )
+                if ( v25 == v47 )
                 {
                   goto LABEL_72;
                 }
-                v43 = !_BitScanReverse64((unsigned __int64 *)&v57, v21);
-                if ( v43 )
+                v40 = !_BitScanReverse64((unsigned __int64 *)&v54, v26);
+                if ( v40 )
                 {
-                  v49 = 64LL;
+                  v46 = 64LL;
                 }
                 else
                 {
-                  v49 = (unsigned int)(63 - v57);
+                  v46 = (unsigned int)(63 - v54);
                 }
-                v21 = *++v20;
+                v26 = *++v25;
               }
-              while ( (unsigned __int64)++v20 <= v28 )
+              while ( (unsigned __int64)++v25 <= v27 )
               {
-                v21 = *v20;
-                if ( *v20 != -1LL )
+                v26 = *v25;
+                if ( *v25 != -1LL )
                 {
-                  v49 = 0LL;
+                  v46 = 0LL;
                   goto LABEL_63;
                 }
               }
             }
             else
             {
-              while ( v21 == -1 )
+              while ( v26 == -1 )
               {
-                if ( (unsigned __int64)++v20 > v28 )
+                if ( (unsigned __int64)++v25 > v27 )
                 {
                   goto LABEL_72;
                 }
-                v21 = *v20;
+                v26 = *v25;
               }
-              v21 = ~v21;
-              _BitScanForward64(&v29, v21);
-              v19 = v29 + ((__int64)((__int64)v20 - v24) >> 3 << 6);
+              _BitScanForward64(&v28, ~v26);
+              v29 = v28 + ((__int64)((__int64)v25 - v21) >> 3 << 6);
 LABEL_29:
-              if ( v19 <= v27 )
+              if ( v29 <= v24 )
               {
                 goto LABEL_30;
               }
             }
 LABEL_72:
-            v19 = -1LL;
+            v29 = -1LL;
 LABEL_73:
-            v23 = v93;
+            v20 = v92;
             goto LABEL_175;
           }
           do
           {
 LABEL_148:
-            v77 = v21 < 0;
+            v76 = v26 < 0;
             do
             {
-              if ( v77 )
+              if ( v76 )
               {
-                if ( (unsigned __int64)++v20 > v28 )
+                if ( (unsigned __int64)++v25 > v27 )
                 {
                   goto LABEL_72;
                 }
-                v21 = *v20;
+                v26 = *v25;
                 goto LABEL_148;
               }
-              v43 = !_BitScanReverse64((unsigned __int64 *)&v78, v21);
-              if ( v43 )
+              v40 = !_BitScanReverse64((unsigned __int64 *)&v77, v26);
+              if ( v40 )
               {
-                v79 = 64;
+                v78 = 64;
               }
               else
               {
-                v79 = 63 - v78;
+                v78 = 63 - v77;
               }
-              v21 = v79;
-              v19 = ((((__int64)((__int64)v20 - v24) >> 3) + 1) << 6) - v79;
-              if ( v19 > v27 )
+              v29 = ((((__int64)((__int64)v25 - v21) >> 3) + 1) << 6) - v78;
+              if ( v29 > v24 )
               {
                 goto LABEL_72;
               }
-              v80 = v3 - v79;
-              if ( v3 == v79 )
+              v79 = v3 - v78;
+              if ( v3 == v78 )
               {
                 goto LABEL_30;
               }
-              v21 = *++v20;
-              if ( v80 < 0x40 )
+              v26 = *++v25;
+              if ( v79 < 0x40 )
               {
                 goto LABEL_157;
               }
-              v77 = v21 < 0;
+              v76 = v26 < 0;
             }
-            while ( v21 );
-            v80 -= 64LL;
-            if ( !v80 )
+            while ( v26 );
+            v79 -= 64LL;
+            if ( !v79 )
             {
               break;
             }
-            v21 = *++v20;
+            v26 = *++v25;
 LABEL_157:
-            v43 = !_BitScanForward64(&v81, v21);
-            if ( v43 )
+            v40 = !_BitScanForward64(&v80, v26);
+            if ( v40 )
             {
-              v81 = 64LL;
+              v80 = 64LL;
             }
           }
-          while ( v81 < v80 );
+          while ( v80 < v79 );
         }
 LABEL_30:
-        if ( v19 != -1LL )
+        if ( v29 != -1LL )
         {
           goto LABEL_31;
         }
         goto LABEL_73;
       }
-      v30 = v26 & 0xFFFFFFFFFFFFFFF8uLL;
+      v30 = v23 & 0xFFFFFFFFFFFFFFF8uLL;
     }
     else
     {
@@ -702,7 +697,7 @@ LABEL_32:
     {
       break;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v19, (__int64)v20, v21);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -714,10 +709,10 @@ LABEL_32:
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v87 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v43 = (v87 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v87;
-        if ( v43 )
+        v86 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v40 = (v86 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v86;
+        if ( v40 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
@@ -729,19 +724,19 @@ LABEL_32:
     {
       return 0LL;
     }
-    v6 = v95;
+    v6 = v94;
   }
   RtlSetBitsEx((__int64)v8, v30, v3);
-  v34 = a3;
+  v31 = a3;
   if ( a3 == 13 )
   {
-    v39 = 8 * (v8[1] - v5[1]);
+    v36 = 8 * (v8[1] - v5[1]);
     if ( a2 == 1 )
     {
       v5[6] = v30 + 1;
     }
-    v30 += v39;
-    v34 = 9;
+    v30 += v36;
+    v31 = 9;
   }
   else if ( a2 == 1 )
   {
@@ -752,25 +747,25 @@ LABEL_32:
     qword_140C66DC8 -= v3 << 21;
     MiReclaimSystemVa(0);
   }
-  _InterlockedExchangeAdd64(&qword_140C6A408[v34], v3);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v31, v32, v33);
-  v35 = LockHandle.OldIrql;
+  _InterlockedExchangeAdd64(&qword_140C6A408[v31], v3);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  v32 = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v88 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v88 <= 0xFu && LockHandle.OldIrql <= 0xFu && v88 >= 2u )
+    v87 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v87 <= 0xFu && LockHandle.OldIrql <= 0xFu && v87 >= 2u )
     {
-      v89 = KeGetCurrentPrcb();
-      v90 = v89->SchedulerAssist;
-      v91 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v43 = (v91 & v90[5]) == 0;
-      v90[5] &= v91;
-      if ( v43 )
+      v88 = KeGetCurrentPrcb();
+      v89 = v88->SchedulerAssist;
+      v90 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v40 = (v90 & v89[5]) == 0;
+      v89[5] &= v90;
+      if ( v40 )
       {
-        KiRemoveSystemWorkPriorityKick(v89);
+        KiRemoveSystemWorkPriorityKick(v88);
       }
     }
   }
-  __writecr8(v35);
+  __writecr8(v32);
   return v5[4] + (v30 << 21);
 }

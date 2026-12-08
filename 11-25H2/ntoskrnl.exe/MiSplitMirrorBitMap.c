@@ -13,7 +13,7 @@ __int64 __fastcall MiSplitMirrorBitMap(unsigned __int64 *a1, unsigned __int64 a2
   __int64 result; // rax
 
   v3 = a2 + a3;
-  result = MiSplitBitmapPages(8u, a1[1] + (a2 >> 3), 8 * (((a2 + a3 + 7) >> 3) - (a2 >> 3)), 0LL);
+  result = MiSplitBitmapPages(8u, a1[1] + (a2 >> 3), 8 * (((a2 + a3 + 7) >> 3) - (a2 >> 3)));
   if ( (_DWORD)result )
   {
     if ( v3 > *a1 )

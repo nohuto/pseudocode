@@ -12,30 +12,27 @@
  *     ReleaseMagInputLock
  */
 
-__int64 __fastcall EditionMagnificationMousePosition(POINT *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall EditionMagnificationMousePosition(POINT *a1, __int64 a2)
 {
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int128 *p_left; // r8
-  __int64 v11; // r9
-  const RECT *v12; // rax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  const RECT *v7; // rax
+  __int128 *v8; // r8
 
-  AcquireMagInputLock((__int64)a1, a2, a3, a4);
+  AcquireMagInputLock((__int64)a1, a2);
   if ( (unsigned int)Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline() )
   {
     MagApplyInputTransformsForPoint(a1);
   }
   else
   {
-    v12 = (const RECT *)MagInputTransform(v6, v5, v7);
-    p_left = (__int128 *)&v12->left;
-    if ( v12 && PtInRect(v12 + 1, *a1) )
+    v7 = (const RECT *)MagInputTransform(v4, v3);
+    if ( v7 && PtInRect(v7 + 1, *a1) )
     {
-      MagnificationTransformPoint(p_left, (int *)a1);
+      MagnificationTransformPoint(v8, (int *)a1);
     }
   }
-  return ReleaseMagInputLock(v9, v8, (__int64)p_left, v11);
+  return ReleaseMagInputLock(v6, v5);
 }

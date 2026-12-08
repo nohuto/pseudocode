@@ -295,7 +295,7 @@ LABEL_15:
   qword_1C001F558 = (__int64)RegisterKernelPepPerf;
   qword_1C001F560 = (__int64)GetNtProcessorNumber;
   qword_1C001F568 = (__int64)RegisterKernelPackage;
-  HviGetHypervisorFeatures((__int64)&InputBuffer);
+  HviGetHypervisorFeatures();
   v15 = 0;
   byte_1C001F580 = 0;
   if ( !HviIsAnyHypervisorPresent() )
@@ -306,7 +306,7 @@ LABEL_15:
   LOBYTE(word_1C001F901) = 1;
   v14 = 1;
   InputBuffer = 0LL;
-  HviGetHypervisorFeatures((__int64)&InputBuffer);
+  HviGetHypervisorFeatures();
   if ( (InputBuffer & 0x100000000000LL) != 0 )
   {
     GetHvPpmCapabilities(&v34, 0LL, &v35);

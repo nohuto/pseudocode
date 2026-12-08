@@ -18,10 +18,6 @@ bool __fastcall RtlpValidAttributeAce(__int64 a1)
         && *(_BYTE *)(a1 + 8) == 1
         && *(_BYTE *)(a1 + 9) <= 0xFu
         && (v2 = *(unsigned __int8 *)(a1 + 9), v1 >= (unsigned __int64)(unsigned int)(4 * v2 + 16) + 20)
-        && RtlpValidRelativeAttribute(
-             (unsigned int *)(a1 + 8 + (unsigned int)(4 * v2 + 8)),
-             v1 - (4 * v2 + 8) - 8,
-             a1 + 8,
-             (unsigned int)(4 * v2 + 8)) != 0;
+        && RtlpValidRelativeAttribute((unsigned int *)(a1 + 8 + (unsigned int)(4 * v2 + 8)), v1 - (4 * v2 + 8) - 8) != 0;
   return result;
 }

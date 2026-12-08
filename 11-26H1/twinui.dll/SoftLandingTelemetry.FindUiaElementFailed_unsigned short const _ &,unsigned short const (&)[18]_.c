@@ -14,29 +14,28 @@ char __fastcall SoftLandingTelemetry::FindUiaElementFailed<unsigned short const 
 {
   const struct _tlgProvider_t *v3; // rax
   __int64 v4; // r8
-  __int64 v5; // r8
-  __int64 v6; // r9
-  const WCHAR *v7; // rcx
-  const WCHAR *v9; // [rsp+48h] [rbp+10h] BYREF
-  const WCHAR *v10; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v5; // r9
+  const WCHAR *v6; // rcx
+  const WCHAR *v8; // [rsp+48h] [rbp+10h] BYREF
+  const WCHAR *v9; // [rsp+50h] [rbp+18h] BYREF
 
-  v9 = a2;
+  v8 = a2;
   v3 = SoftLandingLogging::Provider((__int64)a1);
   if ( *(_DWORD *)v3 > 5u )
   {
-    LOBYTE(v3) = tlgKeywordOn((__int64)v3, 0x400000000000LL, v4, v3);
+    LOBYTE(v3) = tlgKeywordOn((__int64)v3, 0x400000000000LL);
     if ( (_BYTE)v3 )
     {
-      v7 = *a1;
-      v9 = L"<MultipleAnchors>";
-      v10 = v7;
+      v6 = *a1;
+      v8 = L"<MultipleAnchors>";
+      v9 = v6;
       LOBYTE(v3) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>>(
-                     v6,
-                     byte_180484D65,
                      v5,
-                     v6,
-                     &v10,
-                     &v9);
+                     byte_180484D65,
+                     v4,
+                     v5,
+                     &v9,
+                     &v8);
     }
   }
   return (char)v3;

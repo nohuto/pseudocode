@@ -20,6 +20,6 @@ void __fastcall ndisSignalD0CompleteWorkItem(struct _NDIS_D0_SIGNAL_WORK_ITEM *a
   LODWORD(a1) = a1->CompletionStatus;
   a2->MiniportThread = 0LL;
   KeReleaseSpinLock(&a2->Lock, v4);
-  ndisSignalD0RequestComplete(a2, (unsigned int)a1);
+  ndisSignalD0RequestComplete(a2, (int)a1);
   ndisDereferenceMiniport(a2, 0x11u);
 }

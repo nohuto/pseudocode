@@ -22,26 +22,23 @@ void __fastcall lambda_f5c7a19be5cc201203fc8ae0f408e847_::operator()(__int64 a1)
   HMODULE *v2; // rax
   HMODULE *v3; // rax
   _QWORD *v4; // rbx
-  __int64 v5; // rdx
-  HMODULE *v6; // rax
-  _QWORD *v7; // [rsp+40h] [rbp+8h] BYREF
-  _QWORD *v8; // [rsp+48h] [rbp+10h]
+  HMODULE *v5; // rax
+  _QWORD *v6; // [rsp+40h] [rbp+8h] BYREF
+  _QWORD *v7; // [rsp+48h] [rbp+10h]
 
   v2 = (HMODULE *)WinUICohabitationFunctions::Instance();
   WinUICohabitationFunctions::WinAppSDKCohabitation_EnsureWASDKFrameworkPackageRegisteredWrapper(v2);
   v3 = (HMODULE *)WinUICohabitationFunctions::Instance();
   WinUICohabitationFunctions::WinAppSDKCohabitation_RegisterWASDKThreadWrapper(v3);
-  BYTE1(v7) = 1;
+  BYTE1(v6) = 1;
   v4 = operator new(88LL);
-  v8 = v4;
+  v7 = v4;
   memset_0(v4, 0, 0x58uLL);
-  winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK::XamlApplication_WASDK(
-    (winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK *)v4,
-    v5);
+  winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK::XamlApplication_WASDK((winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK *)v4);
   *v4 = &winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK::`vftable';
-  v7 = v4 + 3;
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)a1 + 40LL), (__int64 *)&v7);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
+  v6 = v4 + 3;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)a1 + 40LL), (__int64 *)&v6);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
   if ( dword_180932C38 > *(_DWORD *)(*((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + (unsigned int)tls_index)
                                    + 16LL) )
   {
@@ -52,6 +49,6 @@ void __fastcall lambda_f5c7a19be5cc201203fc8ae0f408e847_::operator()(__int64 a1)
       Init_thread_footer(&dword_180932C38);
     }
   }
-  v6 = (HMODULE *)WinUICohabitationFunctions::Instance();
-  WinUICohabitationFunctions::WinAppSDKCohabitation_UnregisterWASDKThreadWrapper(v6);
+  v5 = (HMODULE *)WinUICohabitationFunctions::Instance();
+  WinUICohabitationFunctions::WinAppSDKCohabitation_UnregisterWASDKThreadWrapper(v5);
 }

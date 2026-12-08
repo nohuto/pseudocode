@@ -26,7 +26,7 @@ __int64 __fastcall IommupHvCreateSvmPasidSpace(int a1)
   {
     return a1 != IommupHvSvmDomain ? 0xC00000BB : 0;
   }
-  v4 = KeAbPreAcquire((__int64)&IommupHvGlobalPushLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&IommupHvGlobalPushLock, 0LL);
   v5 = _interlockedbittestandset64((volatile signed __int32 *)&IommupHvGlobalPushLock, 0LL);
   v6 = v4;
   if ( v5 )

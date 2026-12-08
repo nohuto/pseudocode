@@ -362,10 +362,7 @@ LABEL_23:
 LABEL_28:
     if ( DpiFdoIsPostDevice((__int64)a1) )
     {
-      if ( DeviceExtension[1155] == 1
-        && v8
-        && byte_14016AE96
-        && !DpiFdoIsCompatibleWithHighResolutionBoot((__int64)a1, 12302LL) )
+      if ( DeviceExtension[1155] == 1 && v8 && byte_14016AE96 && !DpiFdoIsCompatibleWithHighResolutionBoot((__int64)a1) )
       {
         LODWORD(v153) = -1;
         *((_QWORD *)&v153 + 1) = 0LL;

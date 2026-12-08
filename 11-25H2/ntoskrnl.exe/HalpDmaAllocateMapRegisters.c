@@ -75,39 +75,38 @@ __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, unsigned int a2)
   PVOID v38; // rdi
   __int64 v40; // r9
   PMDL v41; // rbx
-  void *v42; // rdx
-  void *v43; // rcx
-  PHYSICAL_ADDRESS v44; // rax
-  unsigned __int64 v45; // rax
-  __int64 v46; // rcx
-  __int64 v47; // rdx
-  __int64 v48; // rcx
-  __int64 v49; // rbx
+  void *v42; // rcx
+  PHYSICAL_ADDRESS v43; // rax
+  unsigned __int64 v44; // rax
+  __int64 v45; // rcx
+  __int64 v46; // rdx
+  __int64 v47; // rcx
+  __int64 v48; // rbx
   PVOID BaseAddress; // [rsp+30h] [rbp-39h] BYREF
   PMDL MemoryDescriptorList; // [rsp+38h] [rbp-31h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-29h] BYREF
-  _KLOCK_QUEUE_HANDLE v53; // [rsp+58h] [rbp-11h] BYREF
-  _KLOCK_QUEUE_HANDLE v54; // [rsp+70h] [rbp+7h] BYREF
-  unsigned int v55; // [rsp+D0h] [rbp+67h] BYREF
-  int v56; // [rsp+E0h] [rbp+77h] BYREF
-  PHYSICAL_ADDRESS v57; // [rsp+E8h] [rbp+7Fh] BYREF
+  _KLOCK_QUEUE_HANDLE v52; // [rsp+58h] [rbp-11h] BYREF
+  _KLOCK_QUEUE_HANDLE v53; // [rsp+70h] [rbp+7h] BYREF
+  unsigned int v54; // [rsp+D0h] [rbp+67h] BYREF
+  int v55; // [rsp+E0h] [rbp+77h] BYREF
+  PHYSICAL_ADDRESS v56; // [rsp+E8h] [rbp+7Fh] BYREF
 
-  v56 = 0;
-  v2 = 0;
   v55 = 0;
+  v2 = 0;
+  v54 = 0;
   BaseAddress = 0LL;
   v5 = 0LL;
-  v57.QuadPart = 0LL;
+  v56.QuadPart = 0LL;
   MemoryDescriptorList = 0LL;
-  memset(&v54, 0, sizeof(v54));
+  memset(&v53, 0, sizeof(v53));
   if ( !*(_BYTE *)(a1 + 345) )
   {
     if ( *(_BYTE *)(a1 + 442) )
     {
-      result = HalpDmaAllocateScatterPagesFromScatterPool(a1, a1, a2, 0, 0, &v55);
-      v2 = v55;
+      result = HalpDmaAllocateScatterPagesFromScatterPool(a1, a1, a2, 0, 0, &v54);
+      v2 = v54;
       v5 = result;
-      if ( v55 == a2 )
+      if ( v54 == a2 )
       {
         return result;
       }
@@ -134,12 +133,12 @@ __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, unsigned int a2)
         {
           v5 = HalpDmaLinkContiguousTranslations(a1, ClearBitsAndSet, a2);
         }
-        v55 = v2;
+        v54 = v2;
       }
       else
       {
-        v29 = HalpDmaAllocateContiguousPagesFromContiguousPoolV3(v10, a1, a2, 1, 0, &v55);
-        v2 = v55;
+        v29 = HalpDmaAllocateContiguousPagesFromContiguousPoolV3(v10, a1, a2, 1, 0, &v54);
+        v2 = v54;
         v5 = v29;
       }
       if ( v5 )
@@ -153,15 +152,15 @@ __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, unsigned int a2)
   {
     if ( (unsigned int)HalpDmaGetAdapterVersion(a1) == 2 )
     {
-      memset(&v53, 0, sizeof(v53));
+      memset(&v52, 0, sizeof(v52));
       v2 = a2;
-      KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v7 + 128), &v53);
+      KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v7 + 128), &v52);
       v13 = -1;
       if ( a2 )
       {
         v13 = RtlFindClearBitsAndSet(*(PRTL_BITMAP *)(v7 + 24), a2, 0);
       }
-      KeReleaseInStackQueuedSpinLock(&v53);
+      KeReleaseInStackQueuedSpinLock(&v52);
       if ( v13 == -1 )
       {
         v5 = 0LL;
@@ -172,8 +171,8 @@ __int64 __fastcall HalpDmaAllocateMapRegisters(__int64 a1, unsigned int a2)
     }
     else
     {
-      v21 = HalpDmaAllocateContiguousPagesFromContiguousPoolV3(v12, v7, a2, 1, 0, &v55);
-      v2 = v55;
+      v21 = HalpDmaAllocateContiguousPagesFromContiguousPoolV3(v12, v7, a2, 1, 0, &v54);
+      v2 = v54;
     }
     v5 = v21;
 LABEL_24:
@@ -183,11 +182,11 @@ LABEL_24:
     }
     return v5;
   }
-  ScatterPagesFromScatterPool = HalpDmaAllocateScatterPagesFromScatterPool(a1, v7, a2 - v2, 0, 0, (unsigned int *)&v56);
+  ScatterPagesFromScatterPool = HalpDmaAllocateScatterPagesFromScatterPool(a1, v7, a2 - v2, 0, 0, (unsigned int *)&v55);
   if ( ScatterPagesFromScatterPool )
   {
-    v9 = HalpDmaPrependTranslations(ScatterPagesFromScatterPool, v56, v5);
-    v2 += v56;
+    v9 = HalpDmaPrependTranslations(ScatterPagesFromScatterPool, v55, v5);
+    v2 += v55;
     v5 = v9;
   }
   if ( v2 == a2 )
@@ -202,7 +201,7 @@ LABEL_24:
                                          v24,
                                          0,
                                          0,
-                                         (ULONG *)&v56);
+                                         (ULONG *)&v55);
   }
   else
   {
@@ -212,12 +211,12 @@ LABEL_24:
                                          v24,
                                          0,
                                          0,
-                                         (ULONG *)&v56);
+                                         (ULONG *)&v55);
   }
   if ( ScatterPagesFromContiguousPoolV2 )
   {
-    v30 = HalpDmaPrependTranslations(ScatterPagesFromContiguousPoolV2, v56, v5);
-    v2 += v56;
+    v30 = HalpDmaPrependTranslations(ScatterPagesFromContiguousPoolV2, v55, v5);
+    v2 += v55;
     v5 = v30;
   }
   if ( v2 == a2 )
@@ -227,15 +226,15 @@ LABEL_24:
 LABEL_25:
   if ( !*(_BYTE *)(a1 + 442) )
   {
-    v22 = HalpDmaAllocateContiguousMemory(a1, a2, &BaseAddress, &v57, &MemoryDescriptorList);
-    v55 = v22;
+    v22 = HalpDmaAllocateContiguousMemory(a1, a2, &BaseAddress, &v56, &MemoryDescriptorList);
+    v54 = v22;
     if ( v22 )
     {
       v38 = BaseAddress;
-      if ( HalpDmaCommitContiguousMapBuffers(*(_QWORD *)(a1 + 160), (__int64)BaseAddress, v57.QuadPart, v22) )
+      if ( HalpDmaCommitContiguousMapBuffers(*(_QWORD *)(a1 + 160), (__int64)BaseAddress, v56.QuadPart, v22) )
       {
         LOBYTE(v40) = 1;
-        result = HalpDmaAllocateContiguousPagesFromContiguousPool(a1, *(_QWORD *)(a1 + 160), a2, v40, 0, &v55);
+        result = HalpDmaAllocateContiguousPagesFromContiguousPool(a1, *(_QWORD *)(a1 + 160), a2, v40, 0, &v54);
         if ( result )
         {
           return result;
@@ -271,9 +270,9 @@ LABEL_32:
       v37 = v2;
       do
       {
-        v49 = *(_QWORD *)(v5 + 8);
+        v48 = *(_QWORD *)(v5 + 8);
         HalpDmaReturnPageToOwner(a1, *(_QWORD *)(a1 + 160), v5);
-        v5 = v49;
+        v5 = v48;
         --v37;
       }
       while ( v37 );
@@ -322,14 +321,13 @@ LABEL_30:
       v32 = (void **)v17;
       do
       {
-        v42 = *v32;
         if ( HalpDmaCvmConfiguration )
         {
-          HalpDmaFreeMapRegisterFrame(*v32, (__int64)v42);
+          HalpDmaFreeMapRegisterFrame(*v32);
         }
         else
         {
-          HalpMmAllocCtxFree(v16, (__int64)v42);
+          HalpMmAllocCtxFree(v16, (__int64)*v32);
         }
         ++v20;
         ++v32;
@@ -347,35 +345,35 @@ LABEL_30:
     v36 = v15;
     do
     {
-      v43 = *v35;
+      v42 = *v35;
       if ( HalpDmaCvmConfiguration )
       {
-        v44 = MmGetPhysicalAddress(v43);
+        v43 = MmGetPhysicalAddress(v42);
       }
       else
       {
-        v44.QuadPart = MmGetPhysicalAddress(v43).LowPart;
+        v43.QuadPart = MmGetPhysicalAddress(v42).LowPart;
       }
-      *QuadPart = v44;
-      v45 = (unsigned __int64)*v35;
-      v46 = 1LL;
-      v47 = 2LL;
+      *QuadPart = v43;
+      v44 = (unsigned __int64)*v35;
+      v45 = 1LL;
+      v46 = 2LL;
       do
       {
-        v45 |= v46++;
-        --v47;
+        v44 |= v45++;
+        --v46;
       }
-      while ( v47 );
+      while ( v46 );
       ++v35;
-      QuadPart[6].QuadPart = v45 | 0xC;
+      QuadPart[6].QuadPart = v44 | 0xC;
       QuadPart = (PHYSICAL_ADDRESS *)QuadPart[1].QuadPart;
       --v36;
     }
     while ( v36 );
   }
-  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*(_QWORD *)(a1 + 160) + 128LL), &v54);
+  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*(_QWORD *)(a1 + 160) + 128LL), &v53);
   *(_DWORD *)(*(_QWORD *)(a1 + 160) + 224LL) += v15;
-  KeReleaseInStackQueuedSpinLock(&v54);
-  HalpMmAllocCtxFree(v48, v17);
+  KeReleaseInStackQueuedSpinLock(&v53);
+  HalpMmAllocCtxFree(v47, v17);
   return v33;
 }

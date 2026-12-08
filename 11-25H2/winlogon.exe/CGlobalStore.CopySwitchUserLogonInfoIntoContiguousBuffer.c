@@ -32,7 +32,7 @@ __int64 __fastcall CGlobalStore::CopySwitchUserLogonInfoIntoContiguousBuffer(
         unsigned int *a10)
 {
   unsigned __int16 *CredentialContextStartPointerIfContiguous; // rdi
-  SIZE_T SizeSwitchUserLogonInfo; // r15
+  unsigned int SizeSwitchUserLogonInfo; // r15d
   _DWORD *v15; // rax
   _DWORD *v16; // rsi
   unsigned __int16 *RandomTextStartPointerIfContiguous; // rbx
@@ -60,7 +60,7 @@ __int64 __fastcall CGlobalStore::CopySwitchUserLogonInfoIntoContiguousBuffer(
     MicrosoftTelemetryAssertTriggeredNoArgs();
     return 87LL;
   }
-  SizeSwitchUserLogonInfo = (unsigned int)CGlobalStore::GetSizeSwitchUserLogonInfo(a1);
+  SizeSwitchUserLogonInfo = CGlobalStore::GetSizeSwitchUserLogonInfo(a1);
   v15 = WlSecureDesktop_midl_user_allocate(SizeSwitchUserLogonInfo);
   v16 = v15;
   if ( !v15 )

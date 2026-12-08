@@ -9,28 +9,28 @@
  *     RoReferenceEx
  */
 
-void __fastcall FlpHandlePowerSourceChangeForWol(__int64 a1, __int64 a2)
+void __fastcall FlpHandlePowerSourceChangeForWol(__int64 a1)
 {
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  int v5; // eax
-  int v6; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v2; // rdx
+  __int64 v3; // r8
+  int v4; // eax
+  int v5; // [rsp+50h] [rbp+8h] BYREF
 
-  if ( *(_DWORD *)(a1 + 1180) == 9 && RoReferenceEx((volatile signed __int32 *)(a1 + 860), a2, (unsigned int)a2) )
+  if ( *(_DWORD *)(a1 + 1180) == 9 && RoReferenceEx((volatile signed __int32 *)(a1 + 860)) )
   {
-    v5 = *(_DWORD *)(a1 + 916);
-    if ( (_DWORD)v4 )
+    v4 = *(_DWORD *)(a1 + 916);
+    if ( (_DWORD)v3 )
     {
-      if ( v5 )
+      if ( v4 )
       {
-        v6 = *(_DWORD *)(a1 + 916);
-        FlpNdisRequest(a1, 0, 1u, -50265845, (__int64)&v6, 4, 0LL);
+        v5 = *(_DWORD *)(a1 + 916);
+        FlpNdisRequest(a1, 0, 1u, -50265845, (__int64)&v5, 4, 0LL);
         *(_DWORD *)(a1 + 916) = 0;
       }
     }
-    else if ( !v5 )
+    else if ( !v4 )
     {
-      FlpAddWolForTcpSyn(a1, v3, v4);
+      FlpAddWolForTcpSyn(a1, v2, v3);
     }
     FlpDereferenceWolProviderInterface(a1);
   }

@@ -18,17 +18,16 @@ void __fastcall PnpBuildUnsafeRemovalDeviceList(__int64 a1, unsigned int **a2, _
   int v10; // edx
   __int64 v11; // rbx
   _WORD *Pool2; // rax
-  __int64 v13; // r8
-  _WORD *v14; // rbx
-  __int64 v15; // r9
-  unsigned int *v16; // rcx
-  unsigned int v17; // edx
+  _WORD *v13; // rbx
+  unsigned int v14; // r9d
+  unsigned int *v15; // rcx
+  unsigned int v16; // edx
+  __int64 v17; // rax
   __int64 v18; // rax
-  __int64 v19; // rax
-  int v20; // edx
-  int v21; // ebp
-  __int64 v22; // rsi
-  const void *v23; // rdx
+  int v19; // edx
+  unsigned int v20; // ebp
+  __int64 v21; // rsi
+  const void *v22; // rdx
 
   *a3 = 0LL;
   if ( a2 )
@@ -45,7 +44,7 @@ void __fastcall PnpBuildUnsafeRemovalDeviceList(__int64 a1, unsigned int **a2, _
       if ( v10 )
       {
         v11 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)&v5[2 * v9 + 4] + 312LL) + 40LL);
-        if ( !PnpIsBeingRemovedSafely((_DWORD *)v11, v10, (__int64)a3, v7) )
+        if ( !PnpIsBeingRemovedSafely((_DWORD *)v11, v10) )
         {
           if ( *(_QWORD *)(v11 + 48) )
           {
@@ -58,47 +57,47 @@ void __fastcall PnpBuildUnsafeRemovalDeviceList(__int64 a1, unsigned int **a2, _
     {
       Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)(v6 + 2), 'KpnP');
       *a3 = Pool2;
-      v14 = Pool2;
+      v13 = Pool2;
       if ( Pool2 )
       {
-        LODWORD(v15) = 0;
+        v14 = 0;
         while ( *((_BYTE *)a2 + 8) )
         {
-          v16 = *a2;
-          v17 = **a2;
-          if ( (unsigned int)v15 >= v17 )
+          v15 = *a2;
+          v16 = **a2;
+          if ( v14 >= v16 )
           {
             break;
           }
-          if ( !v16 )
+          if ( !v15 )
           {
             break;
           }
-          v18 = v17 - (unsigned int)v15 - 1;
-          if ( (unsigned int)v18 >= v17 )
+          v17 = v16 - v14 - 1;
+          if ( (unsigned int)v17 >= v16 )
           {
             break;
           }
-          v15 = (unsigned int)(v15 + 1);
-          v19 = 3 * v18;
-          v20 = v16[2 * v19 + 6];
-          v21 = v15;
-          if ( v20 )
+          ++v14;
+          v18 = 3 * v17;
+          v19 = v15[2 * v18 + 6];
+          v20 = v14;
+          if ( v19 )
           {
-            v22 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)&v16[2 * v19 + 4] + 312LL) + 40LL);
-            if ( !PnpIsBeingRemovedSafely((_DWORD *)v22, v20, v13, v15) )
+            v21 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)&v15[2 * v18 + 4] + 312LL) + 40LL);
+            if ( !PnpIsBeingRemovedSafely((_DWORD *)v21, v19) )
             {
-              v23 = *(const void **)(v22 + 48);
-              if ( v23 )
+              v22 = *(const void **)(v21 + 48);
+              if ( v22 )
               {
-                memmove(v14, v23, *(unsigned __int16 *)(v22 + 40));
-                v14 += ((unsigned __int64)*(unsigned __int16 *)(v22 + 40) >> 1) + 1;
+                memmove(v13, v22, *(unsigned __int16 *)(v21 + 40));
+                v13 += ((unsigned __int64)*(unsigned __int16 *)(v21 + 40) >> 1) + 1;
               }
-              LODWORD(v15) = v21;
+              v14 = v20;
             }
           }
         }
-        *v14 = 0;
+        *v13 = 0;
       }
     }
   }

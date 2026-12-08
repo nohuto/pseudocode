@@ -10,18 +10,17 @@
 
 __int64 __fastcall `FileExplorerTelemetry::NavPaneResult_'::`5'::NavPaneResultTraceContext::NavPaneResultTraceContext(
         _QWORD *a1,
-        __int64 *a2,
-        __int64 a3)
+        __int64 *a2)
 {
-  __int64 v3; // r9
-  __int64 v4; // rcx
+  __int64 v2; // r9
+  __int64 v3; // rcx
 
-  wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(a1, a2, a3, a2);
-  *(_DWORD *)(v4 + 8) = *(_DWORD *)(v3 + 8);
-  *(_DWORD *)(v4 + 12) = *(_DWORD *)(v3 + 12);
-  *(_DWORD *)(v4 + 16) = *(_DWORD *)(v3 + 16);
-  *(_DWORD *)(v4 + 20) = *(_DWORD *)(v3 + 20);
-  *(_BYTE *)(v4 + 24) = *(_BYTE *)(v3 + 24);
-  *(_DWORD *)(v4 + 28) = *(_DWORD *)(v3 + 28);
-  return v4;
+  wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(a1, a2);
+  *(_DWORD *)(v3 + 8) = *(_DWORD *)(v2 + 8);
+  *(_DWORD *)(v3 + 12) = *(_DWORD *)(v2 + 12);
+  *(_DWORD *)(v3 + 16) = *(_DWORD *)(v2 + 16);
+  *(_DWORD *)(v3 + 20) = *(_DWORD *)(v2 + 20);
+  *(_BYTE *)(v3 + 24) = *(_BYTE *)(v2 + 24);
+  *(_DWORD *)(v3 + 28) = *(_DWORD *)(v2 + 28);
+  return v3;
 }

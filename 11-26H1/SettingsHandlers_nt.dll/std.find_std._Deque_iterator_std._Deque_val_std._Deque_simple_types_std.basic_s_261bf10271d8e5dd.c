@@ -17,14 +17,12 @@ _QWORD *__fastcall std::find<std::_Deque_iterator<std::_Deque_val<std::_Deque_si
   _QWORD *v4; // rax
   __int64 v6; // rbp
   __int64 v8; // rbx
-  __int64 v10; // rax
-  __int64 v11; // rax
+  __int64 v10; // rdx
+  const wchar_t *v11; // rax
   __int64 v12; // rdx
-  const wchar_t *v13; // rax
-  __int64 v14; // rdx
-  const wchar_t *v15; // r8
+  const wchar_t *v13; // r8
   _QWORD *result; // rax
-  __int64 v17[3]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v15[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = *(_QWORD **)a2;
   v6 = *(_QWORD *)(a3 + 16);
@@ -33,18 +31,18 @@ _QWORD *__fastcall std::find<std::_Deque_iterator<std::_Deque_val<std::_Deque_si
   {
     v4 = (_QWORD *)*v4;
   }
-  v17[0] = (__int64)v4;
+  v15[0] = (__int64)v4;
   while ( 1 )
   {
-    v17[1] = v8;
+    v15[1] = v8;
     if ( v8 == v6 )
     {
       break;
     }
-    v10 = std::_Deque_unchecked_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource>>>>::operator*(v17);
-    v11 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a4, v10);
-    v13 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v12, v12, v11);
-    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v13, *(_QWORD *)(v14 + 16), v15, *(_QWORD *)(a4 + 16)) )
+    std::_Deque_unchecked_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource>>>>::operator*(v15);
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a4);
+    v11 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v10);
+    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v11, *(_QWORD *)(v12 + 16), v13, *(_QWORD *)(a4 + 16)) )
     {
       break;
     }

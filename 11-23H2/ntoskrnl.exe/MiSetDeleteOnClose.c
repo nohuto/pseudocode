@@ -17,9 +17,9 @@ void __fastcall MiSetDeleteOnClose(__int64 a1, int a2)
   unsigned __int64 inserted; // rsi
   unsigned __int64 v5; // rdi
   int v6; // eax
-  __int64 SchedulerAssist; // r9
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *SchedulerAssist; // r9
   int v10; // eax
   bool v11; // zf
 
@@ -53,10 +53,10 @@ void __fastcall MiSetDeleteOnClose(__int64 a1, int a2)
       && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
+      SchedulerAssist = CurrentPrcb->SchedulerAssist;
       v10 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v5 + 1));
-      v11 = (v10 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-      *(_DWORD *)(SchedulerAssist + 20) &= v10;
+      v11 = (v10 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v10;
       if ( v11 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
@@ -69,7 +69,6 @@ void __fastcall MiSetDeleteOnClose(__int64 a1, int a2)
     MiReturnCrossPartitionSectionCharges(
       *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(a1 + 60) & 0x3FF)),
       1,
-      inserted,
-      SchedulerAssist);
+      inserted);
   }
 }

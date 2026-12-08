@@ -12,5 +12,5 @@ __int64 __fastcall winrt::impl::root_implements<Wallpaper2,winrt::Windows::Found
         __int64 a1)
 {
   winrt::impl::root_implements<Wallpaper2,winrt::Windows::Foundation::IInspectable>::subtract_final_reference(a1);
-  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 8);
+  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
 }

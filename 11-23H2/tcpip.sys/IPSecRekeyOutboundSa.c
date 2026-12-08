@@ -34,20 +34,19 @@ __int64 __fastcall IPSecRekeyOutboundSa(__int64 a1, const GUID *a2)
   __int128 v16; // xmm1
   int v17; // ecx
   unsigned __int8 v18; // cf
-  __int64 v19; // rdx
-  int v20; // edx
-  __int64 v21; // r10
-  __int64 v22; // xmm1_8
-  __int128 v23; // xmm0
-  __int128 v24; // xmm1
-  _LOCK_STATE_EX v26; // [rsp+30h] [rbp-D0h] BYREF
+  int v19; // edx
+  __int64 v20; // r10
+  __int64 v21; // xmm1_8
+  __int128 v22; // xmm0
+  __int128 v23; // xmm1
+  _LOCK_STATE_EX v25; // [rsp+30h] [rbp-D0h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-C8h] BYREF
-  _OWORD v28[21]; // [rsp+50h] [rbp-B0h] BYREF
+  _OWORD v27[21]; // [rsp+50h] [rbp-B0h] BYREF
 
-  *(_WORD *)&v26.OldIrql = 0;
-  v26.Flags = 0;
+  *(_WORD *)&v25.OldIrql = 0;
+  v25.Flags = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  memset(v28, 0, 0x148uLL);
+  memset(v27, 0, 0x148uLL);
   v4 = 1;
   WfpTraceEnterFunction("IPSecRekeyOutboundSa");
   if ( *(_DWORD *)(a1 + 120) == 4 )
@@ -109,7 +108,7 @@ LABEL_12:
     *(_DWORD *)(a1 + 504) = v11 | 0x10;
   }
   KeReleaseInStackQueuedSpinLock(&LockHandle);
-  WfpAcquireFastWriteLock(&gIPsecHashtableLock, &v26);
+  WfpAcquireFastWriteLock(&gIPsecHashtableLock, &v25);
   if ( *(_DWORD *)(a1 + 116) == 5 )
   {
     v12 = WPP_GLOBAL_Control;
@@ -125,45 +124,43 @@ LABEL_12:
   {
     v14 = *(_QWORD *)(a1 + 8);
     v15 = *(_QWORD *)(a1 + 208);
-    v28[0] = *(_OWORD *)(v14 + 1064);
-    v28[1] = *(_OWORD *)(v14 + 1080);
-    v28[2] = *(_OWORD *)(v14 + 1096);
+    v27[0] = *(_OWORD *)(v14 + 1064);
+    v27[1] = *(_OWORD *)(v14 + 1080);
+    v27[2] = *(_OWORD *)(v14 + 1096);
     v16 = *(_OWORD *)(v14 + 1112);
-    DWORD2(v28[11]) = 1;
-    *(_QWORD *)&v28[4] = v15;
-    v28[3] = v16;
+    DWORD2(v27[11]) = 1;
+    *(_QWORD *)&v27[4] = v15;
+    v27[3] = v16;
     v17 = *(_DWORD *)(v14 + 504) & 0x8000;
     v18 = _bittest((const signed __int32 *)(a1 + 504), 0x1Bu);
-    HIDWORD(v28[4]) = v17;
+    HIDWORD(v27[4]) = v17;
     if ( v18 )
     {
-      HIDWORD(v28[4]) = v17 | 0x20000;
+      HIDWORD(v27[4]) = v17 | 0x20000;
     }
-    v19 = LODWORD(v28[5]);
     if ( (*(_DWORD *)(a1 + 508) & 1) != 0 )
     {
-      v19 = LODWORD(v28[5]) | 1u;
-      LODWORD(v28[5]) |= 1u;
+      LODWORD(v27[5]) |= 1u;
     }
-    if ( (unsigned int)IPSecIsSaSiteToSiteTunnelMode(a1, v19) )
+    if ( (unsigned int)IPSecIsSaSiteToSiteTunnelMode(a1) )
     {
       v4 = *(_DWORD *)(a1 + 368);
-      LODWORD(v28[5]) = v20 | 0x80;
+      LODWORD(v27[5]) = v19 | 0x80;
     }
-    *(_OWORD *)((char *)&v28[5] + 8) = *(_OWORD *)(v21 + 224);
-    *(_OWORD *)((char *)&v28[6] + 8) = *(_OWORD *)(v21 + 240);
-    *(_OWORD *)((char *)&v28[7] + 8) = *(_OWORD *)(v21 + 256);
-    v22 = *(_QWORD *)(v21 + 272);
-    v23 = *(_OWORD *)(a1 + 336);
-    LODWORD(v28[16]) = v4;
-    *((_QWORD *)&v28[8] + 1) = v22;
-    v24 = *(_OWORD *)(a1 + 352);
-    v28[10] = v23;
-    v28[15] = v24;
-    v13 = IPSecInitiatorNegotiateSa(v28, *(_DWORD *)(v21 + 216), 0LL, a2, 0LL);
+    *(_OWORD *)((char *)&v27[5] + 8) = *(_OWORD *)(v20 + 224);
+    *(_OWORD *)((char *)&v27[6] + 8) = *(_OWORD *)(v20 + 240);
+    *(_OWORD *)((char *)&v27[7] + 8) = *(_OWORD *)(v20 + 256);
+    v21 = *(_QWORD *)(v20 + 272);
+    v22 = *(_OWORD *)(a1 + 336);
+    LODWORD(v27[16]) = v4;
+    *((_QWORD *)&v27[8] + 1) = v21;
+    v23 = *(_OWORD *)(a1 + 352);
+    v27[10] = v22;
+    v27[15] = v23;
+    v13 = IPSecInitiatorNegotiateSa(v27, *(_DWORD *)(v20 + 216), 0LL, a2, 0LL);
   }
   v9 = v13;
-  WfpReleaseFastWriteLock(&gIPsecHashtableLock, &v26);
+  WfpReleaseFastWriteLock(&gIPsecHashtableLock, &v25);
 LABEL_41:
   if ( v9 )
   {

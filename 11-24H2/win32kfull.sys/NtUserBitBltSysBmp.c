@@ -12,7 +12,7 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall NtUserBitBltSysBmp(__int64 a1, LONG a2, unsigned int a3, unsigned int a4, unsigned int a5)
+__int64 __fastcall NtUserBitBltSysBmp(__int64 a1, LONG a2, LONG a3, unsigned int a4, unsigned int a5)
 {
   int v9; // ebx
   __int64 v10; // rdx

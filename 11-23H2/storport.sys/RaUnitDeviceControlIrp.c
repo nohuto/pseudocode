@@ -65,73 +65,73 @@
  *     WPP_SF_qqDD
  */
 
-__int64 __fastcall RaUnitDeviceControlIrp(PVOID CallbackContext, PIRP Irp, __int64 a3)
+__int64 __fastcall RaUnitDeviceControlIrp(PVOID CallbackContext, PIRP Irp)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
   unsigned int LowPart; // r14d
-  unsigned __int64 v7; // rax
-  __int64 v8; // rcx
-  int v9; // eax
+  unsigned __int64 v6; // rax
+  __int64 v7; // rcx
+  int v8; // eax
   unsigned int inserted; // esi
   unsigned int LockingObjectMetadata; // eax
-  unsigned int v13; // r8d
-  _IO_STACK_LOCATION *v14; // rax
-  int v15; // eax
-  unsigned int v16; // r8d
+  unsigned int v12; // r8d
+  _IO_STACK_LOCATION *v13; // rax
+  int v14; // eax
+  unsigned int v15; // r8d
+  _IO_STACK_LOCATION *v16; // rax
   _IO_STACK_LOCATION *v17; // rax
-  _IO_STACK_LOCATION *v18; // rax
   __int64 MinorFunction; // rcx
-  const EVENT_DESCRIPTOR *v20; // rdx
-  char v21; // r8
-  __int64 v22; // rcx
-  unsigned int v23; // edx
+  const EVENT_DESCRIPTOR *v19; // rdx
+  char v20; // r8
+  __int64 v21; // rcx
+  unsigned int v22; // edx
   int MajorFunction; // [rsp+20h] [rbp-68h]
-  __int64 v25; // [rsp+28h] [rbp-60h]
-  int v26; // [rsp+28h] [rbp-60h]
-  __int64 v27; // [rsp+30h] [rbp-58h]
-  unsigned int v28; // [rsp+30h] [rbp-58h]
-  _BYTE v29[8]; // [rsp+40h] [rbp-48h] BYREF
+  __int64 v24; // [rsp+28h] [rbp-60h]
+  int v25; // [rsp+28h] [rbp-60h]
+  __int64 v26; // [rsp+30h] [rbp-58h]
+  unsigned int v27; // [rsp+30h] [rbp-58h]
+  _BYTE v28[8]; // [rsp+40h] [rbp-48h] BYREF
   GUID Guid; // [rsp+48h] [rbp-40h] BYREF
 
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   Guid = 0LL;
-  v29[0] = 0;
+  v28[0] = 0;
   LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   if ( LowPart == 2955532 )
   {
     if ( Irp->RequestorMode )
     {
-      v16 = -1073741808;
+      v15 = -1073741808;
     }
     else if ( CurrentStackLocation->Parameters.Read.Length )
     {
       LOBYTE(Irp->AssociatedIrp.MasterIrp->Type) = (*((_BYTE *)CallbackContext + 448) & 4) == 0;
-      v16 = 0;
+      v15 = 0;
       Irp->IoStatus.Information = 1LL;
     }
     else
     {
       Irp->IoStatus.Information = 0LL;
-      v16 = -1073741789;
+      v15 = -1073741789;
     }
-    return RaidCompleteRequestEx(Irp, 0, v16);
+    return RaidCompleteRequestEx(Irp, 0, v15);
   }
   if ( StorEtwLoggingEnabled )
   {
     IoGetActivityIdIrp(Irp, &Guid);
-    v7 = LowPart - 315412;
-    if ( (unsigned int)v7 <= 0x34 && (v8 = 0x11000011000001LL, _bittest64(&v8, v7)) || LowPart == 315396 )
+    v6 = LowPart - 315412;
+    if ( (unsigned int)v6 <= 0x34 && (v7 = 0x11000011000001LL, _bittest64(&v7, v6)) || LowPart == 315396 )
     {
       if ( (byte_1C0093A03 & 1) == 0 )
       {
         goto LABEL_7;
       }
-      v18 = Irp->Tail.Overlay.CurrentStackLocation;
-      v28 = LowPart;
-      MinorFunction = v18->MinorFunction;
-      v26 = v18->MinorFunction;
-      MajorFunction = v18->MajorFunction;
-      v20 = &EventPassThrough;
+      v17 = Irp->Tail.Overlay.CurrentStackLocation;
+      v27 = LowPart;
+      MinorFunction = v17->MinorFunction;
+      v25 = v17->MinorFunction;
+      MajorFunction = v17->MajorFunction;
+      v19 = &EventPassThrough;
     }
     else
     {
@@ -139,36 +139,35 @@ __int64 __fastcall RaUnitDeviceControlIrp(PVOID CallbackContext, PIRP Irp, __int
       {
         goto LABEL_7;
       }
-      v17 = Irp->Tail.Overlay.CurrentStackLocation;
-      v28 = LowPart;
-      MinorFunction = v17->MinorFunction;
-      v26 = v17->MinorFunction;
-      MajorFunction = v17->MajorFunction;
-      v20 = (const EVENT_DESCRIPTOR *)&EventIOCTL;
+      v16 = Irp->Tail.Overlay.CurrentStackLocation;
+      v27 = LowPart;
+      MinorFunction = v16->MinorFunction;
+      v25 = v16->MinorFunction;
+      MajorFunction = v16->MajorFunction;
+      v19 = (const EVENT_DESCRIPTOR *)&EventIOCTL;
     }
-    McTemplateK0pddd_EtwWriteTransfer(MinorFunction, v20, &Guid, Irp, MajorFunction, v26, v28);
+    McTemplateK0pddd_EtwWriteTransfer(MinorFunction, v19, &Guid, Irp, MajorFunction, v25, v27);
   }
 LABEL_7:
-  LOBYTE(a3) = 1;
-  v9 = RaUnitAcquireRemoveLock((__int64)CallbackContext, (__int64)Irp, a3);
-  if ( v9 < 0 )
+  v8 = RaUnitAcquireRemoveLock((__int64)CallbackContext, (__int64)Irp, 1);
+  if ( v8 < 0 )
   {
     Irp->IoStatus.Information = 0LL;
-    v16 = v9;
-    return RaidCompleteRequestEx(Irp, 0, v16);
+    v15 = v8;
+    return RaidCompleteRequestEx(Irp, 0, v15);
   }
   if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
     && WPP_GLOBAL_Control->Level >= 4u )
   {
-    LODWORD(v25) = LowPart;
+    LODWORD(v24) = LowPart;
     WPP_SF_qqD(
       WPP_GLOBAL_Control->Logger,
       0x1Bu,
       (__int64)&WPP_6776779aa4243baeefa302dd4fef5939_Traceguids,
       CallbackContext,
       Irp,
-      v25);
+      v24);
   }
   inserted = -1073741822;
   if ( !DisableExtensionDriver && EnableExtensionCalls )
@@ -486,19 +485,19 @@ LABEL_235:
           }
           goto LABEL_24;
         case 0x2D1C80u:
-          v14 = Irp->Tail.Overlay.CurrentStackLocation;
+          v13 = Irp->Tail.Overlay.CurrentStackLocation;
           Irp->IoStatus.Information = 0LL;
-          if ( v14->Parameters.Create.Options < 0x10 )
+          if ( v13->Parameters.Create.Options < 0x10 )
           {
-            v15 = -1073741811;
+            v14 = -1073741811;
           }
           else
           {
-            v15 = RaUnitRegisterForIdleDetection(
+            v14 = RaUnitRegisterForIdleDetection(
                     (unsigned __int8 *)CallbackContext,
                     (__int64)Irp->AssociatedIrp.MasterIrp);
           }
-          v13 = v15;
+          v12 = v14;
           goto LABEL_43;
         case 0x2D1C84u:
           LockingObjectMetadata = RaUnitStorageGetIdlePowerUpReason((__int64)CallbackContext, Irp);
@@ -516,19 +515,19 @@ LABEL_235:
           goto LABEL_23;
       }
 LABEL_42:
-      v13 = -1073741808;
+      v12 = -1073741808;
 LABEL_43:
-      LockingObjectMetadata = RaidCompleteRequestEx(Irp, 0, v13);
+      LockingObjectMetadata = RaidCompleteRequestEx(Irp, 0, v12);
       goto LABEL_23;
     }
 LABEL_175:
     if ( !RaIsDeviceDFxPoweredDown(*((_QWORD *)CallbackContext + 1))
       || (Irp->Tail.Overlay.CurrentStackLocation->Control & 1) != 0 )
     {
-      v22 = *((_QWORD *)CallbackContext + 3);
+      v21 = *((_QWORD *)CallbackContext + 3);
       ++Irp->CurrentLocation;
       ++Irp->Tail.Overlay.CurrentStackLocation;
-      LockingObjectMetadata = IofCallDriver(*(PDEVICE_OBJECT *)(v22 + 8), Irp);
+      LockingObjectMetadata = IofCallDriver(*(PDEVICE_OBJECT *)(v21 + 8), Irp);
       goto LABEL_23;
     }
     goto LABEL_235;
@@ -555,7 +554,7 @@ LABEL_175:
           if ( !RaIsDeviceDFxPoweredDown(*((_QWORD *)CallbackContext + 1))
             || (Irp->Tail.Overlay.CurrentStackLocation->Control & 1) != 0 )
           {
-            LockingObjectMetadata = RaUnitStorageInternalQueryPropertyIoctl((__int64)CallbackContext, (__int64)Irp, v29);
+            LockingObjectMetadata = RaUnitStorageInternalQueryPropertyIoctl((__int64)CallbackContext, (__int64)Irp, v28);
             goto LABEL_23;
           }
           goto LABEL_235;
@@ -571,9 +570,9 @@ LABEL_175:
           {
             goto LABEL_235;
           }
-          v21 = 1;
+          v20 = 1;
 LABEL_122:
-          LockingObjectMetadata = RaUnitAtaPassThroughIoctl((__int64)CallbackContext, Irp, v21);
+          LockingObjectMetadata = RaUnitAtaPassThroughIoctl((__int64)CallbackContext, Irp, v20);
           goto LABEL_23;
         case 0x41018u:
           LockingObjectMetadata = RaUnitScsiGetAddressIoctl((__int64)CallbackContext, Irp);
@@ -609,7 +608,7 @@ LABEL_95:
           {
             goto LABEL_235;
           }
-          v21 = 0;
+          v20 = 0;
           goto LABEL_122;
       }
     }
@@ -629,11 +628,11 @@ LABEL_24:
     if ( EnableExtensionCalls )
     {
       _InterlockedAdd(&ExtRefCount, 1u);
-      v23 = ((__int64 (__fastcall *)(int *, PVOID, PIRP))ExtUnitIoctlPost)(&dword_1C0093038, CallbackContext, Irp);
+      v22 = ((__int64 (__fastcall *)(int *, PVOID, PIRP))ExtUnitIoctlPost)(&dword_1C0093038, CallbackContext, Irp);
       _InterlockedDecrement(&ExtRefCount);
-      if ( v23 != -1073741822 )
+      if ( v22 != -1073741822 )
       {
-        inserted = v23;
+        inserted = v22;
       }
     }
   }
@@ -642,18 +641,18 @@ LABEL_26:
     && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
     && WPP_GLOBAL_Control->Level >= 4u )
   {
-    LODWORD(v27) = inserted;
-    LODWORD(v25) = LowPart;
+    LODWORD(v26) = inserted;
+    LODWORD(v24) = LowPart;
     WPP_SF_qqDD(
       WPP_GLOBAL_Control->Logger,
       0x1Cu,
       (__int64)&WPP_6776779aa4243baeefa302dd4fef5939_Traceguids,
       CallbackContext,
       Irp,
-      v25,
-      v27);
+      v24,
+      v26);
   }
-  if ( !v29[0] )
+  if ( !v28[0] )
   {
     RaUnitReleaseRemoveLock((__int64)CallbackContext);
   }

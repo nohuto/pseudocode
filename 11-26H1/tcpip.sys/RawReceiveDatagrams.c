@@ -46,17 +46,15 @@ void __fastcall RawReceiveDatagrams(__int64 a1, __int64 a2)
   __int128 *v27; // rax
   __int128 v28; // xmm0
   _OWORD *v29; // rax
-  __int64 v30; // rdx
-  __int64 v31; // r8
-  _OWORD *v32; // r9
-  int v33; // eax
-  unsigned int v34; // r8d
-  __int64 v35; // r9
-  __int64 v36; // r10
-  _BYTE v38[20]; // [rsp+4Ch] [rbp-4Dh] BYREF
-  __int64 v39; // [rsp+60h] [rbp-39h] BYREF
+  __int16 v30; // dx
+  int v31; // eax
+  unsigned int v32; // r8d
+  __int64 v33; // r9
+  __int64 v34; // r10
+  _BYTE v36[20]; // [rsp+4Ch] [rbp-4Dh] BYREF
+  __int64 v37; // [rsp+60h] [rbp-39h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+68h] [rbp-31h] BYREF
-  _OWORD v41[3]; // [rsp+80h] [rbp-19h] BYREF
+  _OWORD v39[3]; // [rsp+80h] [rbp-19h] BYREF
 
   v2 = a2;
   v3 = a1;
@@ -84,7 +82,7 @@ void __fastcall RawReceiveDatagrams(__int64 a1, __int64 a2)
   {
     memset(&LockHandle, 0, sizeof(LockHandle));
     v7 = *(_DWORD *)(v2 + 44);
-    v39 = 0LL;
+    v37 = 0LL;
     KeAcquireInStackQueuedSpinLock(&RawEndpointMrswLock, &LockHandle);
     while ( dword_1402353C8 )
     {
@@ -93,7 +91,7 @@ void __fastcall RawReceiveDatagrams(__int64 a1, __int64 a2)
     while ( 1 )
     {
       v8 = (volatile signed __int32 **)&RawEndpointTable[2 * v7];
-      *(_OWORD *)v38 = 0LL;
+      *(_OWORD *)v36 = 0LL;
       for ( i = *v8; i != (volatile signed __int32 *)v8; i = *(volatile signed __int32 **)i )
       {
         if ( (*(_BYTE *)(i - 2) & 6) == 6 )
@@ -107,27 +105,27 @@ void __fastcall RawReceiveDatagrams(__int64 a1, __int64 a2)
             {
               goto LABEL_46;
             }
-            *(_QWORD *)&v38[4] = *(_QWORD *)i;
-            *(_QWORD *)&v38[12] = i;
+            *(_QWORD *)&v36[4] = *(_QWORD *)i;
+            *(_QWORD *)&v36[12] = i;
             v24 = (__int64)(i - 8);
-            *((_QWORD *)v23 + 1) = &v38[4];
-            *(_QWORD *)i = &v38[4];
+            *((_QWORD *)v23 + 1) = &v36[4];
+            *(_QWORD *)i = &v36[4];
             KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
-            RawDeliverDatagrams(v3, v24, v2, &v39);
+            RawDeliverDatagrams(v3, v24, v2, &v37);
             RawDereferenceEndpoint(v24);
             KeAcquireInStackQueuedSpinLockAtDpcLevel(&RawEndpointMrswLock, &LockHandle);
             while ( dword_1402353C8 )
             {
               ;
             }
-            v25 = *(_QWORD *)&v38[4];
-            if ( *(_BYTE **)(*(_QWORD *)&v38[4] + 8LL) != &v38[4]
-              || (i = *(volatile signed __int32 **)&v38[12], **(_BYTE ***)&v38[12] != &v38[4]) )
+            v25 = *(_QWORD *)&v36[4];
+            if ( *(_BYTE **)(*(_QWORD *)&v36[4] + 8LL) != &v36[4]
+              || (i = *(volatile signed __int32 **)&v36[12], **(_BYTE ***)&v36[12] != &v36[4]) )
             {
 LABEL_46:
               __fastfail(3u);
             }
-            **(_QWORD **)&v38[12] = *(_QWORD *)&v38[4];
+            **(_QWORD **)&v36[12] = *(_QWORD *)&v36[4];
             *(_QWORD *)(v25 + 8) = i;
           }
         }
@@ -143,7 +141,7 @@ LABEL_46:
     v12 = 0;
     v13 = *(_DWORD *)(v2 + 44);
     v14 = v2;
-    v15 = v39;
+    v15 = v37;
     while ( 1 )
     {
       if ( v14 == v15 )
@@ -172,41 +170,32 @@ LABEL_46:
             {
               if ( (*(_DWORD *)(PktMonContext + 56) & 2) != 0 )
               {
-                memset(v41, 0, sizeof(v41));
-                v30 = *(unsigned __int16 *)(a1 + 24);
-                if ( (_WORD)v30 == 2 && *(_QWORD *)(v14 + 80) )
+                memset(v39, 0, sizeof(v39));
+                v30 = *(_WORD *)(a1 + 24);
+                if ( v30 != 2 || !*(_QWORD *)(v14 + 80) )
                 {
-                  v31 = 3LL;
-                }
-                else
-                {
-                  BYTE8(v41[2]) = *(_BYTE *)(v14 + 44);
+                  BYTE8(v39[2]) = *(_BYTE *)(v14 + 44);
                   v26 = *(_QWORD *)(v14 + 32);
-                  LOWORD(v41[0]) = v30;
+                  LOWORD(v39[0]) = v30;
                   v27 = **(__int128 ***)(v26 + 16);
-                  if ( (_WORD)v30 == 23 )
+                  if ( v30 == 23 )
                   {
                     v28 = *v27;
                     v29 = *(_OWORD **)(v14 + 24);
-                    *(_OWORD *)((char *)v41 + 8) = v28;
-                    *(_OWORD *)((char *)&v41[1] + 8) = *v29;
+                    *(_OWORD *)((char *)v39 + 8) = v28;
+                    *(_OWORD *)((char *)&v39[1] + 8) = *v29;
                   }
                   else
                   {
-                    DWORD2(v41[0]) = *(_DWORD *)v27;
-                    DWORD2(v41[1]) = **(_DWORD **)(v14 + 24);
+                    DWORD2(v39[0]) = *(_DWORD *)v27;
+                    DWORD2(v39[1]) = **(_DWORD **)(v14 + 24);
                   }
-                  v31 = (unsigned int)IpProtoToPktMonPacketType(*(_DWORD *)(v14 + 44));
+                  IpProtoToPktMonPacketType(*(_DWORD *)(v14 + 44));
                 }
                 if ( byte_140231D10 )
                 {
-                  v32 = v41;
-                  if ( (_DWORD)v31 == 3 )
-                  {
-                    v32 = 0LL;
-                  }
-                  v33 = InetToPktMonDropReason(4, v30, v31, v32);
-                  PktMonClientNblDrop(v36, *(_QWORD *)(v14 + 8), v34, v35, 1, 1u, v33, -536852732);
+                  v31 = InetToPktMonDropReason(4);
+                  PktMonClientNblDrop(v34, *(_QWORD *)(v14 + 8), v32, v33, 1, 1u, v31, -536852732);
                 }
               }
               InetReleasePktMonContext(a1, *(void **)(v14 + 56));

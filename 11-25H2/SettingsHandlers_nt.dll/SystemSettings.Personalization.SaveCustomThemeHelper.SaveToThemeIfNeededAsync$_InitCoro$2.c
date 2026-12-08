@@ -17,16 +17,13 @@ void __fastcall SystemSettings::Personalization::SaveCustomThemeHelper::SaveToTh
         __int64 a4)
 {
   __int64 v6; // rbx
-  __int64 v7; // rdx
 
   *(_QWORD *)(a2 + 129) = a4;
   *(_QWORD *)a2 = SystemSettings::Personalization::SaveCustomThemeHelper::SaveToThemeIfNeededAsync__ResumeCoro_1;
   *(_DWORD *)(a2 + 8) = *a1 != 0 ? 2 : 65538;
   v6 = a2 - 112;
   memset_0((void *)(a2 - 112), 0, 0x70uLL);
-  std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type::promise_type(
-    v6,
-    v7);
+  std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type::promise_type(v6);
   winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::get_return_object(
     v6,
     a3);

@@ -123,7 +123,7 @@ __int64 __fastcall DbgkpSendErrorMessage(__int64 a1, char a2, __int64 a3)
   Object = 0LL;
   started = 0;
   v13 = 0LL;
-  v14 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+  v14 = KeAbPreAcquire((__int64)v8, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)v8, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)v8, 0, v14, (__int64)v8);
@@ -157,7 +157,7 @@ LABEL_25:
     ExfReleasePushLockShared(v8);
   }
   KeAbPostRelease((ULONG_PTR)v8);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   v17 = 0;
   if ( started >= 0 )
   {

@@ -138,7 +138,7 @@ LABEL_9:
     {
       ObfDereferenceObject(v10);
     }
-    PspClosePartitionHandle(0LL, (__int64)v10, 0LL, 1LL);
+    PspClosePartitionHandle(0LL, (__int64)v10);
     if ( PartitionSystemProcess < 0 )
     {
       PsDereferencePartition((__int64)v10);

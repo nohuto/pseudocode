@@ -27,33 +27,31 @@ _QWORD *__fastcall std::unordered_map<std::wstring,std::unique_ptr<CStreamClassP
   _QWORD *v10; // r14
   _QWORD *v11; // rbp
   _QWORD *v12; // rbp
-  bool j; // al
-  _QWORD *v14; // rdx
-  __int64 v15; // r8
-  _WORD *v16; // rdx
-  __int64 v17; // r9
-  __int64 v18; // r10
-  __int64 v19; // r11
+  __int64 v13; // r8
+  _WORD *v14; // rdx
+  __int64 v15; // r9
+  __int64 v16; // r10
+  __int64 v17; // r11
+  __int64 v18; // rcx
+  __int64 v19; // r9
   __int64 v20; // rcx
-  __int64 v21; // r9
-  __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // rdx
-  float v25; // xmm0_4
-  __int64 v26; // rcx
-  float v27; // xmm1_4
-  __int64 v28; // rax
-  unsigned __int64 v29; // rax
-  _QWORD *v30; // rcx
-  __int64 v31; // rax
-  __int64 v32; // rdi
-  _QWORD *v33; // rdx
-  _QWORD *v35; // [rsp+30h] [rbp-38h] BYREF
-  _QWORD *v36; // [rsp+38h] [rbp-30h]
-  __int64 v37; // [rsp+40h] [rbp-28h] BYREF
-  _QWORD *v38; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v21; // r8
+  __int64 v22; // rdx
+  float v23; // xmm0_4
+  __int64 v24; // rcx
+  float v25; // xmm1_4
+  __int64 v26; // rax
+  unsigned __int64 v27; // rax
+  _QWORD *v28; // rcx
+  __int64 v29; // rax
+  __int64 v30; // rdi
+  _QWORD *v31; // rdx
+  _QWORD *v33; // [rsp+30h] [rbp-38h] BYREF
+  _QWORD *v34; // [rsp+38h] [rbp-30h]
+  __int64 v35; // [rsp+40h] [rbp-28h] BYREF
+  _QWORD *v36; // [rsp+70h] [rbp+8h] BYREF
 
-  if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a2, a2, a2) )
+  if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a2) )
   {
     v3 = (_QWORD *)*v3;
   }
@@ -68,126 +66,121 @@ _QWORD *__fastcall std::unordered_map<std::wstring,std::unique_ptr<CStreamClassP
   v11 = (_QWORD *)a1[1];
   if ( v9 == v11 )
   {
-LABEL_22:
+LABEL_20:
     if ( a1[2] == 0x492492492492492LL )
     {
       std::_Xlength_error((__int64)"unordered_map/set too long");
     }
-    v38 = v4;
-    v35 = v10;
+    v36 = v4;
+    v33 = v10;
     v9 = std::_Allocate<16,std::_Default_allocate_traits,0>(0x38uLL);
-    v36 = v9;
+    v34 = v9;
     std::_Default_allocator_traits<std::allocator<std::_Tree_node<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,void *>>>::construct<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,std::piecewise_construct_t const &,std::tuple<std::wstring &&>,std::tuple<>>(
-      v22,
+      v20,
       (__int64)(v9 + 2),
-      v23,
-      (__int64 *)&v38);
-    v24 = a1[2] + 1LL;
+      v21,
+      (__int64 *)&v36);
+    v22 = a1[2] + 1LL;
+    if ( v22 < 0 )
+    {
+      v23 = (float)(v22 & 1 | (unsigned int)((unsigned __int64)v22 >> 1))
+          + (float)(v22 & 1 | (unsigned int)((unsigned __int64)v22 >> 1));
+    }
+    else
+    {
+      v23 = (float)(int)v22;
+    }
+    v24 = a1[7];
     if ( v24 < 0 )
     {
-      v25 = (float)(v24 & 1 | (unsigned int)((unsigned __int64)v24 >> 1))
-          + (float)(v24 & 1 | (unsigned int)((unsigned __int64)v24 >> 1));
+      v26 = a1[7] & 1LL | ((unsigned __int64)v24 >> 1);
+      v25 = (float)(int)v26 + (float)(int)v26;
     }
     else
     {
       v25 = (float)(int)v24;
     }
-    v26 = a1[7];
-    if ( v26 < 0 )
+    if ( (float)(v23 / v25) > *(float *)a1 )
     {
-      v28 = a1[7] & 1LL | ((unsigned __int64)v26 >> 1);
-      v27 = (float)(int)v28 + (float)(int)v28;
-    }
-    else
-    {
-      v27 = (float)(int)v26;
-    }
-    if ( (float)(v25 / v27) > *(float *)a1 )
-    {
-      v29 = std::_Hash<std::_Umap_traits<std::wstring,CRenderEndpointDuckingManagerContext,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CRenderEndpointDuckingManagerContext>>,0>>::_Desired_grow_bucket_count(
+      v27 = std::_Hash<std::_Umap_traits<std::wstring,CRenderEndpointDuckingManagerContext,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CRenderEndpointDuckingManagerContext>>,0>>::_Desired_grow_bucket_count(
               (__int64)a1,
-              v24);
+              v22);
       std::_Hash<std::_Umap_traits<std::wstring,std::unique_ptr<CStreamClassPolicyGains>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::unique_ptr<CStreamClassPolicyGains>>>,0>>::_Forced_rehash(
         a1,
-        v29);
+        v27);
       v11 = (_QWORD *)*std::_Hash<std::_Umap_traits<std::wstring,std::unique_ptr<CStreamClassPolicyGains>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::unique_ptr<CStreamClassPolicyGains>>>,0>>::_Find_last<std::wstring>(
                          a1,
-                         &v37,
+                         &v35,
                          (__int64)(v9 + 2),
                          v6);
     }
-    v36 = 0LL;
-    v30 = (_QWORD *)v11[1];
+    v34 = 0LL;
+    v28 = (_QWORD *)v11[1];
     ++a1[2];
     *v9 = v11;
-    v9[1] = v30;
-    *v30 = v9;
+    v9[1] = v28;
+    *v28 = v9;
     v11[1] = v9;
-    v31 = a1[3];
-    v32 = 2 * (a1[6] & v6);
-    v33 = *(_QWORD **)(v31 + 8 * v32);
-    if ( v33 == (_QWORD *)*v10 )
+    v29 = a1[3];
+    v30 = 2 * (a1[6] & v6);
+    v31 = *(_QWORD **)(v29 + 8 * v30);
+    if ( v31 == (_QWORD *)*v10 )
     {
-      *(_QWORD *)(v31 + 8 * v32) = v9;
-LABEL_37:
-      *(_QWORD *)(v31 + 8 * v32 + 8) = v9;
-      goto LABEL_38;
+      *(_QWORD *)(v29 + 8 * v30) = v9;
+LABEL_35:
+      *(_QWORD *)(v29 + 8 * v30 + 8) = v9;
+      goto LABEL_36;
     }
-    if ( v33 == v11 )
+    if ( v31 == v11 )
     {
-      *(_QWORD *)(v31 + 8 * v32) = v9;
+      *(_QWORD *)(v29 + 8 * v30) = v9;
     }
-    else if ( *(_QWORD **)(v31 + 8 * v32 + 8) == v30 )
+    else if ( *(_QWORD **)(v29 + 8 * v30 + 8) == v28 )
     {
-      goto LABEL_37;
+      goto LABEL_35;
     }
-LABEL_38:
-    std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::unique_ptr<CStreamClassPolicyGains>>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::unique_ptr<CStreamClassPolicyGains>>,void *>>>((__int64)&v35);
+LABEL_36:
+    std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::unique_ptr<CStreamClassPolicyGains>>,void *>>>::~_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<std::wstring const,std::unique_ptr<CStreamClassPolicyGains>>,void *>>>((__int64)&v33);
     return v9 + 6;
   }
   v12 = *(_QWORD **)(v8 + 16 * (a1[6] & v6));
-  for ( j = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)(v9 + 2));
-        ;
-        j = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)(v9 + 2)) )
+  while ( 1 )
   {
-    if ( j )
+    std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)(v9 + 2));
+    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v13) )
     {
-      v14 = (_QWORD *)*v14;
+      v15 = *v4;
     }
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v15, v14, v15, v15) )
-    {
-      v17 = *v4;
-    }
-    if ( v18 == v19 )
+    if ( v16 == v17 )
     {
       break;
     }
-LABEL_16:
+LABEL_14:
     if ( v9 == v12 )
     {
       v11 = v9;
       v9 = 0LL;
-      goto LABEL_20;
+      goto LABEL_18;
     }
     v9 = (_QWORD *)v9[1];
   }
-  v20 = v18;
-  v21 = v17 - (_QWORD)v16;
-  while ( v20 )
+  v18 = v16;
+  v19 = v15 - (_QWORD)v14;
+  while ( v18 )
   {
-    if ( *(_WORD *)((char *)v16 + v21) != *v16 )
+    if ( *(_WORD *)((char *)v14 + v19) != *v14 )
     {
-      goto LABEL_16;
+      goto LABEL_14;
     }
-    --v20;
-    ++v16;
+    --v18;
+    ++v14;
   }
   v11 = (_QWORD *)*v9;
-LABEL_20:
+LABEL_18:
   if ( !v9 )
   {
     v10 = a1 + 1;
-    goto LABEL_22;
+    goto LABEL_20;
   }
   return v9 + 6;
 }

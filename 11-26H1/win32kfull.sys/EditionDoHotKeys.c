@@ -8,15 +8,15 @@
  */
 
 __int64 __fastcall EditionDoHotKeys(
-        int a1,
-        int a2,
+        __int64 a1,
+        __int64 a2,
         int a3,
-        unsigned int a4,
+        int a4,
         struct tagINPUT_MESSAGE_SOURCE *a5,
         _DWORD *a6)
 {
-  unsigned __int8 v6; // bl
-  __int64 v7; // r8
+  char v6; // bl
+  __int64 v7; // rcx
   unsigned int v9; // [rsp+40h] [rbp+18h] BYREF
 
   v6 = a2;
@@ -25,7 +25,8 @@ __int64 __fastcall EditionDoHotKeys(
   {
     return 0LL;
   }
-  if ( IsSAS(v6, &v9, v7) )
+  LOBYTE(v7) = v6;
+  if ( IsSAS(v7, &v9) )
   {
     *a6 = 1;
     return 0LL;

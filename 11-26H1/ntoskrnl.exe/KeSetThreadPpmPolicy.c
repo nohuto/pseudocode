@@ -14,114 +14,112 @@
 void __fastcall KeSetThreadPpmPolicy(__int64 a1, char a2)
 {
   unsigned int v3; // esi
-  __int64 v5; // rdx
-  __int64 v6; // r8
+  int v5; // eax
+  char v6; // bl
   int v7; // eax
-  char v8; // bl
-  int v9; // eax
-  unsigned __int64 v10; // rcx
-  __int64 v11; // rdx
-  int v12; // eax
-  int v13; // ecx
-  unsigned __int8 *v14; // rax
-  unsigned int v15; // ebx
-  __int64 *v16; // r14
-  __int64 v17; // rcx
-  int v18; // ecx
-  unsigned __int8 *v19; // rax
-  unsigned int v20; // ebx
-  __int64 *v21; // r14
-  __int64 v22; // rcx
-  _OWORD v23[2]; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v24; // [rsp+40h] [rbp-10h]
-  __int64 v25; // [rsp+70h] [rbp+20h] BYREF
-  unsigned __int8 v26; // [rsp+78h] [rbp+28h] BYREF
+  unsigned __int64 v8; // rcx
+  __int64 v9; // rdx
+  int v10; // eax
+  int v11; // ecx
+  unsigned __int8 *v12; // rax
+  unsigned int v13; // ebx
+  __int64 *v14; // r14
+  __int64 v15; // rcx
+  int v16; // ecx
+  unsigned __int8 *v17; // rax
+  unsigned int v18; // ebx
+  __int64 *v19; // r14
+  __int64 v20; // rcx
+  _OWORD v21[2]; // [rsp+20h] [rbp-30h] BYREF
+  __int64 v22; // [rsp+40h] [rbp-10h]
+  __int64 v23; // [rsp+70h] [rbp+20h] BYREF
+  unsigned __int8 v24; // [rsp+78h] [rbp+28h] BYREF
 
   v3 = 0;
-  v26 = 0;
-  KiAcquireThreadLockRaiseToDpc(a1, &v26);
+  v24 = 0;
+  KiAcquireThreadLockRaiseToDpc(a1, &v24);
   *(_BYTE *)(a1 + 958) = a2;
-  v7 = KiComputeThreadQos(a1, v5, v6);
-  v8 = v7;
-  if ( v7 != *(unsigned __int8 *)(a1 + 516) )
+  v5 = KiComputeThreadQos(a1);
+  v6 = v5;
+  if ( v5 != *(unsigned __int8 *)(a1 + 516) )
   {
-    memset(v23, 0, sizeof(v23));
-    v24 = 0LL;
-    v9 = KiAcquireThreadStateLockForWrite(a1, (__int64 *)v23);
-    v11 = *(_QWORD *)&v23[0];
-    *(_BYTE *)(a1 + 516) = v8;
-    v12 = v9 - 2;
-    if ( v12 )
+    memset(v21, 0, sizeof(v21));
+    v22 = 0LL;
+    v7 = KiAcquireThreadStateLockForWrite(a1, (__int64 *)v21);
+    v9 = *(_QWORD *)&v21[0];
+    *(_BYTE *)(a1 + 516) = v6;
+    v10 = v7 - 2;
+    if ( v10 )
     {
-      if ( v12 == 1 )
+      if ( v10 == 1 )
       {
-        v18 = *(_DWORD *)(a1 + 120) >> 1;
-        v25 = v11;
-        v10 = v18 & 1;
-        if ( (_DWORD)v10 )
+        v16 = *(_DWORD *)(a1 + 120) >> 1;
+        v23 = v9;
+        v8 = v16 & 1;
+        if ( (_DWORD)v8 )
         {
-          if ( (_DWORD)v10 != 1 )
+          if ( (_DWORD)v8 != 1 )
           {
             goto LABEL_8;
           }
-          v19 = *(unsigned __int8 **)(v11 + 36632);
-          v20 = *v19;
-          v21 = (__int64 *)(v19 + 8);
-          if ( !(_BYTE)v20 )
+          v17 = *(unsigned __int8 **)(v9 + 36632);
+          v18 = *v17;
+          v19 = (__int64 *)(v17 + 8);
+          if ( !(_BYTE)v18 )
           {
             goto LABEL_8;
           }
         }
         else
         {
-          v21 = &v25;
-          v20 = 1;
+          v19 = &v23;
+          v18 = 1;
         }
         do
         {
-          v22 = v21[v3];
-          *(_BYTE *)(*(_QWORD *)(v22 + 56) + 64LL) ^= (*(_BYTE *)(a1 + 516) ^ *(_BYTE *)(*(_QWORD *)(v22 + 56) + 64LL)) & 7;
-          KiUpdateThreadQosGroupingSummaries(v22);
+          v20 = v19[v3];
+          *(_BYTE *)(*(_QWORD *)(v20 + 56) + 64LL) ^= (*(_BYTE *)(a1 + 516) ^ *(_BYTE *)(*(_QWORD *)(v20 + 56) + 64LL)) & 7;
+          KiUpdateThreadQosGroupingSummaries(v20);
           ++v3;
         }
-        while ( v3 < v20 );
+        while ( v3 < v18 );
       }
     }
-    else if ( !*(_QWORD *)(v11 + 16) )
+    else if ( !*(_QWORD *)(v9 + 16) )
     {
-      v13 = *(_DWORD *)(a1 + 120) >> 1;
-      v25 = v11;
-      v10 = v13 & 1;
-      if ( (_DWORD)v10 )
+      v11 = *(_DWORD *)(a1 + 120) >> 1;
+      v23 = v9;
+      v8 = v11 & 1;
+      if ( (_DWORD)v8 )
       {
-        if ( (_DWORD)v10 != 1 )
+        if ( (_DWORD)v8 != 1 )
         {
           goto LABEL_8;
         }
-        v14 = *(unsigned __int8 **)(v11 + 36632);
-        v15 = *v14;
-        v16 = (__int64 *)(v14 + 8);
-        if ( !(_BYTE)v15 )
+        v12 = *(unsigned __int8 **)(v9 + 36632);
+        v13 = *v12;
+        v14 = (__int64 *)(v12 + 8);
+        if ( !(_BYTE)v13 )
         {
           goto LABEL_8;
         }
       }
       else
       {
-        v16 = &v25;
-        v15 = 1;
+        v14 = &v23;
+        v13 = 1;
       }
       do
       {
-        v17 = v16[v3];
-        *(_BYTE *)(*(_QWORD *)(v17 + 56) + 64LL) ^= (*(_BYTE *)(a1 + 516) ^ *(_BYTE *)(*(_QWORD *)(v17 + 56) + 64LL)) & 7;
-        KiUpdateThreadQosGroupingSummaries(v17);
+        v15 = v14[v3];
+        *(_BYTE *)(*(_QWORD *)(v15 + 56) + 64LL) ^= (*(_BYTE *)(a1 + 516) ^ *(_BYTE *)(*(_QWORD *)(v15 + 56) + 64LL)) & 7;
+        KiUpdateThreadQosGroupingSummaries(v15);
         ++v3;
       }
-      while ( v3 < v15 );
+      while ( v3 < v13 );
     }
 LABEL_8:
-    KiReleaseThreadStateLock(v10, (__int64)v23);
+    KiReleaseThreadStateLock(v8, (__int64)v21);
   }
-  KiReleaseThreadLockLowerIrql(a1, v26);
+  KiReleaseThreadLockLowerIrql(a1, v24);
 }

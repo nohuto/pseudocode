@@ -27,7 +27,7 @@ __int64 __fastcall xxxUnexpectedClientPost(unsigned int *a1, __int64 *a2, struct
       v4 = xxxUnadviseAck;
       return AnticipatePost(*((struct tagDDECONV **)a3 + 4), v4, 0LL, 0LL, 0LL, 0) != 0LL ? 2 : 0;
     case 0x3E4u:
-      xxxClientFreeDDEHandle(*a2, 1LL);
+      xxxClientFreeDDEHandle(*a2, 1);
       return 3LL;
     case 0x3E5u:
       return AbnormalDDEPost(a3, *a1);

@@ -318,7 +318,7 @@ LABEL_25:
     v29 = *(_QWORD *)a1;
     v31 = (void *)ReferenceDwmApiPort(v30);
     DwmAsyncChildStyleChange(v31, v29, v5, a3);
-    WindowMargins::CheckForChanges(a1, 1LL);
+    WindowMargins::CheckForChanges(a1, 1);
   }
   if ( v10 == IsTrayWindow(a1, 1) )
   {

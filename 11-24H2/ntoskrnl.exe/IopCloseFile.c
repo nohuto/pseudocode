@@ -102,7 +102,7 @@ void __fastcall IopCloseFile(__int64 a1, struct _FILE_OBJECT *a2, __int64 a3, __
         {
           CurrentThread = KeGetCurrentThread();
           --CurrentThread->KernelApcDisable;
-          v18 = (char *)KeAbPreAcquire((__int64)&a2->Lock, 0LL, 0LL);
+          v18 = (char *)KeAbPreAcquire((__int64)&a2->Lock, 0LL);
           if ( !_InterlockedExchange((volatile __int32 *)&a2->Busy, 1) )
           {
             break;
@@ -179,7 +179,7 @@ LABEL_10:
           {
             v23 = KeGetCurrentThread();
             --v23->KernelApcDisable;
-            v24 = (char *)KeAbPreAcquire((__int64)&a2->Lock, 0LL, 0LL);
+            v24 = (char *)KeAbPreAcquire((__int64)&a2->Lock, 0LL);
             if ( !_InterlockedExchange((volatile __int32 *)&a2->Busy, 1) )
             {
               break;

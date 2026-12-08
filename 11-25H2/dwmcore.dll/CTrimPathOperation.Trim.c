@@ -251,7 +251,7 @@ LABEL_26:
     v19 += (unsigned int)Path::Segment::GetSize(*(_BYTE *)v19);
   }
   v25 = MIDL_user_allocate(0x48uLL);
-  if ( !v25 || (v26 = CPathData::CPathData((__int64)v25, v11, (__int64)this), (v27 = (struct CPathData *)v26) == 0LL) )
+  if ( !v25 || (v26 = CPathData::CPathData((__int64)v25), (v27 = (struct CPathData *)v26) == 0LL) )
   {
     v37 = 243;
     goto LABEL_53;

@@ -24,7 +24,7 @@ __int64 __fastcall std::wstring::rfind(__int64 a1)
     ++v1;
   }
   while ( asc_18018BF1C[v1] );
-  v3 = std::wstring::c_str(a1, *(_QWORD *)(a1 + 16));
+  v3 = std::wstring::c_str(a1);
   if ( v1 )
   {
     if ( v1 <= v2 )

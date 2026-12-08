@@ -23,45 +23,42 @@ __int64 __fastcall CDCompDesktopThumbnail_CreateInstance(
 {
   void **v9; // rsi
   int v10; // ebx
-  __int64 v11; // r8
-  void **v12; // r9
-  _DWORD *v13; // rcx
-  __int64 v14; // r9
+  _DWORD *v11; // rcx
+  __int64 v12; // r9
   int CanCastTo; // eax
-  struct tagSIZE *v17; // [rsp+60h] [rbp+20h] BYREF
-  __int64 v18; // [rsp+70h] [rbp+30h] BYREF
-  struct IDCompThumbnailParent *v19; // [rsp+78h] [rbp+38h] BYREF
+  struct tagSIZE *v15; // [rsp+60h] [rbp+20h] BYREF
+  __int64 v16; // [rsp+70h] [rbp+30h] BYREF
+  struct IDCompThumbnailParent *v17; // [rsp+78h] [rbp+38h] BYREF
 
-  v19 = a4;
-  v18 = a3;
-  v17 = a1;
+  v17 = a4;
+  v16 = a3;
+  v15 = a1;
   v9 = a8;
   *a8 = 0LL;
   a8 = 0LL;
   Microsoft::WRL::ComPtr<CDCompDesktopThumbnail>::InternalRelease((volatile int **)&a8);
   v10 = Microsoft::WRL::Details::MakeAndInitialize<CDCompDesktopThumbnail,CDCompDesktopThumbnail,tagSIZE * &,tagRECT const &,HWND__ * &,IDCompThumbnailParent * &,ISwitchThumbnailDeviceManager * &,ISwitchThumbnailFactory * &>(
           (__m128i **)&a8,
-          (struct tagSIZE)&v17,
+          (struct tagSIZE)&v15,
           a2,
-          &v18,
-          &v19,
+          &v16,
+          &v17,
           &a5,
           &a6);
   if ( v10 >= 0 )
   {
-    v12 = a8;
     *v9 = 0LL;
-    if ( InlineIsEqualGUID(a7, &GUID_00000000_0000_0000_c000_000000000046, v11, v12) )
+    if ( InlineIsEqualGUID(a7, &GUID_00000000_0000_0000_c000_000000000046) )
     {
-      *v9 = (void *)v14;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 8LL))(v14);
+      *v9 = (void *)v12;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 8LL))(v12);
       v10 = 0;
     }
     else
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CDCompThumbnailBase>,IDCompThumbnail,IDCompThumbnailChild>::CanCastTo(
-                    v14,
-                    v13,
+                    v12,
+                    v11,
                     v9);
       v10 = -2147467262;
       if ( CanCastTo != -2147467262 )

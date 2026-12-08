@@ -14,54 +14,53 @@
  */
 
 // Hidden C++ exception states: #wind=4
-__int64 __fastcall CAppAudioSessionId::CalculateStaticId(const GUID *this, __int64 a2)
+__int64 __fastcall CAppAudioSessionId::CalculateStaticId(const GUID *this)
 {
-  volatile signed __int32 *v3; // rbx
-  BSTR v4; // rax
-  OLECHAR *v5; // rdi
-  const void **v6; // rcx
-  char *v8; // [rsp+20h] [rbp-B8h] BYREF
-  const void *v9[3]; // [rsp+28h] [rbp-B0h] BYREF
+  volatile signed __int32 *v2; // rbx
+  BSTR v3; // rax
+  OLECHAR *v4; // rdi
+  const void **v5; // rcx
+  char *v7; // [rsp+20h] [rbp-B8h] BYREF
+  const void *v8[3]; // [rsp+28h] [rbp-B0h] BYREF
   OLECHAR sz[64]; // [rsp+40h] [rbp-98h] BYREF
 
-  v3 = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*(_QWORD *)&this->Data1 - 24LL), a2)
-     + 6;
-  v9[0] = (const void *)v3;
+  v2 = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*(_QWORD *)&this->Data1 - 24LL)) + 6;
+  v8[0] = (const void *)v2;
   if ( !*(_DWORD *)this[2].Data4 )
   {
-    CAudioIdentifier::EscapeIdentifierString(v9);
-    v3 = (volatile signed __int32 *)v9[0];
+    CAudioIdentifier::EscapeIdentifierString(v8);
+    v2 = (volatile signed __int32 *)v8[0];
   }
   StringFromGUID2(this + 1, sz, 64);
-  v4 = SysAllocString(sz);
-  v5 = v4;
-  v9[1] = v4;
-  if ( !v4 )
+  v3 = SysAllocString(sz);
+  v4 = v3;
+  v8[1] = v3;
+  if ( !v3 )
   {
     ATL::AtlThrowImpl(-2147024882);
   }
   ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
-    (const void **)&v8,
-    (char *)v4);
-  SysFreeString(v5);
-  CAudioIdentifier::EscapeIdentifierString((const void **)&v8);
-  v6 = (const void **)&this[2];
+    (const void **)&v7,
+    (char *)v3);
+  SysFreeString(v4);
+  CAudioIdentifier::EscapeIdentifierString((const void **)&v7);
+  v5 = (const void **)&this[2];
   if ( *(_DWORD *)this[2].Data4 )
   {
     ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::Format(
-      v6,
+      v5,
       L"#|%s",
-      v8);
+      v7);
   }
   else
   {
     ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::Format(
-      v6,
+      v5,
       L"%s|%s",
-      v3,
-      v8);
+      v2,
+      v7);
   }
-  ATL::CStringData::Release((ATL::CStringData *)(v8 - 24));
-  ATL::CStringData::Release((ATL::CStringData *)(v3 - 6));
+  ATL::CStringData::Release((ATL::CStringData *)(v7 - 24));
+  ATL::CStringData::Release((ATL::CStringData *)(v2 - 6));
   return 0LL;
 }

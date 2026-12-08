@@ -100,7 +100,7 @@ __int64 __fastcall AlpcpLookupMessage(__int64 a1, int a2, int a3, __int64 a4, UL
             {
               if ( v15 != -1 )
               {
-                v17 = KeAbPreAcquire(v14 - 16, 0LL, 0LL);
+                v17 = KeAbPreAcquire(v14 - 16, 0LL);
                 v18 = v17;
                 if ( _interlockedbittestandset64((volatile signed __int32 *)(v14 - 16), 0LL) )
                 {

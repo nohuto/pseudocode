@@ -31,9 +31,9 @@ __int64 __fastcall MiDeleteCachedSegment(__int64 a1)
   bool v12; // zf
   int v13; // ecx
   unsigned __int64 inserted; // rdi
-  __int64 v15; // r9
-  unsigned __int8 v16; // cl
-  struct _KPRCB *v17; // rdx
+  unsigned __int8 v15; // cl
+  struct _KPRCB *v16; // rdx
+  _DWORD *v17; // r9
   int v18; // eax
   __int64 *v19; // rdi
   struct _FILE_OBJECT *v20; // r8
@@ -88,24 +88,24 @@ __int64 __fastcall MiDeleteCachedSegment(__int64 a1)
     ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v4 + 72));
     if ( (_DWORD)KiIrqlFlags )
     {
-      v16 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v16 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v16 >= 2u )
+      v15 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v15 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v15 >= 2u )
       {
-        v17 = KeGetCurrentPrcb();
-        v15 = (__int64)v17->SchedulerAssist;
+        v16 = KeGetCurrentPrcb();
+        v17 = v16->SchedulerAssist;
         v18 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
-        v12 = (v18 & *(_DWORD *)(v15 + 20)) == 0;
-        *(_DWORD *)(v15 + 20) &= v18;
+        v12 = (v18 & v17[5]) == 0;
+        v17[5] &= v18;
         if ( v12 )
         {
-          KiRemoveSystemWorkPriorityKick((__int64)v17);
+          KiRemoveSystemWorkPriorityKick((__int64)v16);
         }
       }
     }
     __writecr8(v6);
     if ( inserted )
     {
-      MiReturnCrossPartitionSectionCharges(a1, 1, inserted, v15);
+      MiReturnCrossPartitionSectionCharges(a1, 1, inserted);
     }
     return 0;
   }

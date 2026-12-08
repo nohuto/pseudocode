@@ -33,7 +33,7 @@ __int64 __fastcall EditionLLMouseButtonHook(__int64 a1, unsigned int *a2, unsign
   unsigned int v23; // eax
   __int64 v24; // rcx
   __int64 v25; // rax
-  unsigned int v26; // r14d
+  char v26; // r14
   __int64 v27; // rax
   __int64 v28; // rax
   __int64 v29; // rdx
@@ -64,7 +64,7 @@ __int64 __fastcall EditionLLMouseButtonHook(__int64 a1, unsigned int *a2, unsign
     v14 = (__int64)v8;
   }
   v15 = a2[3] & 1;
-  Valid = PhkFirstValid(v14, 14);
+  Valid = PhkFirstValid(v14, 14LL);
   if ( Valid )
   {
     InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(

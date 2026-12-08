@@ -26,7 +26,7 @@ __int64 __fastcall AlpcpQueryRemoteView(__int64 a1, __int64 a2, __int64 a3)
 
   v3 = *(_QWORD **)(a1 + 16);
   v6 = v3 - 2;
-  v7 = KeAbPreAcquire((__int64)(v3 - 2), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(v3 - 2), 0LL);
   if ( _InterlockedCompareExchange64(v3 - 2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3 - 2, 0, v7, (__int64)(v3 - 2));

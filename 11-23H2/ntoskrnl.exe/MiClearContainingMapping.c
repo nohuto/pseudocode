@@ -41,10 +41,10 @@ __int64 __fastcall MiClearContainingMapping(__int64 a1)
       *v6 = v8;
       if ( HasShadow )
       {
-        MiWritePteShadow((__int64)v6, v8);
+        MiWritePteShadow((__int64)v6);
       }
     }
-    return MiUnmapPageInHyperSpaceWorker(v5, 0x11u, 0x80000000LL);
+    return MiUnmapPageInHyperSpaceWorker(v5, 0x11u);
   }
   return result;
 }

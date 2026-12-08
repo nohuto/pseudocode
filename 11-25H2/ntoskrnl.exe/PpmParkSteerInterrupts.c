@@ -20,90 +20,86 @@
 
 char PpmParkSteerInterrupts()
 {
-  __int64 v0; // rdx
-  __int64 v1; // rcx
-  __int64 v2; // r8
-  __int64 v3; // r9
-  __int64 v4; // rcx
-  unsigned __int16 v5; // bx
-  unsigned __int16 v6; // di
-  __int64 v7; // rax
+  __int64 v0; // rcx
+  unsigned __int16 v1; // bx
+  unsigned __int16 v2; // di
+  __int64 v3; // rax
   unsigned __int16 Count; // ax
-  unsigned int v9; // edi
-  unsigned int v10; // r8d
-  __int64 v11; // rcx
-  __int64 v12; // rdx
-  unsigned __int64 v13; // rax
-  unsigned __int16 v14; // bx
-  __int64 v15; // rax
-  unsigned __int16 v16; // cx
-  unsigned __int16 v17; // ax
-  __int64 v18; // rcx
-  unsigned int v19; // ebx
-  int v20; // edi
-  unsigned __int64 v21; // r9
-  __int64 v22; // r10
-  unsigned __int64 v23; // rdx
-  __int64 v24; // r8
-  unsigned int v25; // ecx
-  __int64 v26; // rdx
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  __int64 *v29; // rdx
+  unsigned int v5; // edi
+  unsigned int v6; // r8d
+  __int64 v7; // rcx
+  __int64 v8; // rdx
+  unsigned __int64 v9; // rax
+  unsigned __int16 v10; // bx
+  __int64 v11; // rax
+  unsigned __int16 v12; // cx
+  unsigned __int16 v13; // ax
+  __int64 v14; // rcx
+  unsigned int v15; // ebx
+  int v16; // edi
+  unsigned __int64 v17; // r9
+  __int64 v18; // r10
+  unsigned __int64 v19; // rdx
+  __int64 v20; // r8
+  unsigned int v21; // ecx
+  __int64 v22; // rdx
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 *v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // rax
+  unsigned int v28; // ecx
+  unsigned int v29; // r8d
   __int64 v30; // rcx
-  __int64 v31; // rax
-  unsigned int v32; // ecx
-  unsigned int v33; // r8d
-  __int64 v34; // rcx
-  unsigned __int64 *v35; // rdx
-  unsigned __int64 v36; // rcx
+  unsigned __int64 *v31; // rdx
+  unsigned __int64 v32; // rcx
   unsigned __int16 Size; // cx
-  unsigned __int16 v38; // bx
-  unsigned __int16 v39; // si
-  __int64 v40; // rax
-  int v41; // edi
-  struct _KAFFINITY_EX *v42; // r14
-  struct _KAFFINITY_EX *v43; // r15
-  struct _KAFFINITY_EX *v44; // rsi
-  unsigned int v45; // edi
-  unsigned int v46; // ecx
-  $B38C3B1372D6E954799962D5DD404846 *v47; // rdx
-  __int64 v48; // r8
-  $B38C3B1372D6E954799962D5DD404846 *v49; // rdx
-  __int64 v50; // r10
-  __int64 v52; // rcx
-  _QWORD *v53; // rdx
-  unsigned int v54; // r8d
-  __int64 v55; // rcx
-  unsigned __int64 *v56; // rdx
-  unsigned __int64 v57; // rcx
+  unsigned __int16 v34; // bx
+  unsigned __int16 v35; // si
+  __int64 v36; // rax
+  int v37; // edi
+  struct _KAFFINITY_EX *v38; // r14
+  struct _KAFFINITY_EX *v39; // r15
+  struct _KAFFINITY_EX *v40; // rsi
+  unsigned int v41; // edi
+  unsigned int v42; // ecx
+  $B38C3B1372D6E954799962D5DD404846 *v43; // rdx
+  __int64 v44; // r8
+  $B38C3B1372D6E954799962D5DD404846 *v45; // rdx
+  __int64 v46; // r10
+  __int64 v48; // rcx
+  _QWORD *v49; // rdx
+  unsigned int v50; // r8d
+  __int64 v51; // rcx
+  unsigned __int64 *v52; // rdx
+  unsigned __int64 v53; // rcx
   int MaximumProcessorCount; // eax
   unsigned int LowestClassProcessorInMask; // eax
-  int v60; // [rsp+50h] [rbp-B0h] BYREF
-  __int128 v61; // [rsp+58h] [rbp-A8h] BYREF
-  char *v62; // [rsp+68h] [rbp-98h] BYREF
-  unsigned __int16 v63; // [rsp+70h] [rbp-90h] BYREF
-  unsigned __int16 v64; // [rsp+72h] [rbp-8Eh]
-  int v65; // [rsp+74h] [rbp-8Ch]
+  int v56; // [rsp+50h] [rbp-B0h] BYREF
+  __int128 v57; // [rsp+58h] [rbp-A8h] BYREF
+  char *v58; // [rsp+68h] [rbp-98h] BYREF
+  unsigned __int16 v59; // [rsp+70h] [rbp-90h] BYREF
+  unsigned __int16 v60; // [rsp+72h] [rbp-8Eh]
+  int v61; // [rsp+74h] [rbp-8Ch]
   _QWORD Src[33]; // [rsp+78h] [rbp-88h] BYREF
-  struct _KAFFINITY_EX v67; // [rsp+180h] [rbp+80h] BYREF
-  struct _KAFFINITY_EX v68; // [rsp+290h] [rbp+190h] BYREF
-  unsigned __int16 v69; // [rsp+3A0h] [rbp+2A0h] BYREF
-  unsigned __int16 v70; // [rsp+3A2h] [rbp+2A2h]
-  int v71; // [rsp+3A4h] [rbp+2A4h]
-  _QWORD v72[33]; // [rsp+3A8h] [rbp+2A8h] BYREF
-  struct _KAFFINITY_EX v73; // [rsp+4B0h] [rbp+3B0h] BYREF
-  struct _KAFFINITY_EX v74; // [rsp+5C0h] [rbp+4C0h] BYREF
+  struct _KAFFINITY_EX v63; // [rsp+180h] [rbp+80h] BYREF
+  struct _KAFFINITY_EX v64; // [rsp+290h] [rbp+190h] BYREF
+  unsigned __int16 v65; // [rsp+3A0h] [rbp+2A0h] BYREF
+  unsigned __int16 v66; // [rsp+3A2h] [rbp+2A2h]
+  int v67; // [rsp+3A4h] [rbp+2A4h]
+  _QWORD v68[33]; // [rsp+3A8h] [rbp+2A8h] BYREF
+  struct _KAFFINITY_EX v69; // [rsp+4B0h] [rbp+3B0h] BYREF
+  struct _KAFFINITY_EX v70; // [rsp+5C0h] [rbp+4C0h] BYREF
 
-  memset_0(v72, 0, 0x100uLL);
-  *(_QWORD *)&v61 = 0LL;
-  v62 = 0LL;
-  memset_0(&v67, 0, sizeof(v67));
-  memset_0(&v68.8, 0, sizeof(v68.8));
-  memset_0(&v73, 0, sizeof(v73));
+  memset_0(v68, 0, 0x100uLL);
+  *(_QWORD *)&v57 = 0LL;
+  v58 = 0LL;
+  memset_0(&v63, 0, sizeof(v63));
+  memset_0(&v64.8, 0, sizeof(v64.8));
+  memset_0(&v69, 0, sizeof(v69));
   memset_0(Src, 0, 0x100uLL);
-  memset_0(&v74, 0, sizeof(v74));
-  v60 = 0;
+  memset_0(&v70, 0, sizeof(v70));
+  v56 = 0;
   if ( PpmIntSteerDisabled )
   {
     return 1;
@@ -114,7 +110,7 @@ char PpmParkSteerInterrupts()
   }
   if ( !PpmIntSteerTrigger )
   {
-    MaximumProcessorCount = HalQueryMaximumProcessorCount(v1, v0, v2, v3);
+    MaximumProcessorCount = HalQueryMaximumProcessorCount();
     PpmIntSteerTrigger = (__int64)ExAllocatePool2(
                                     POOL_FLAG_NON_PAGED,
                                     (unsigned int)(8 * MaximumProcessorCount),
@@ -124,320 +120,320 @@ char PpmParkSteerInterrupts()
       return 1;
     }
   }
-  v70 = 32;
-  memset_0(v72, 0, 0x100uLL);
-  v4 = v70;
-  v5 = 0;
-  v6 = v70;
-  v71 = 0;
-  if ( (unsigned __int16)KeActiveProcessors <= v70 )
+  v66 = 32;
+  memset_0(v68, 0, 0x100uLL);
+  v0 = v66;
+  v1 = 0;
+  v2 = v66;
+  v67 = 0;
+  if ( (unsigned __int16)KeActiveProcessors <= v66 )
   {
-    v6 = KeActiveProcessors;
+    v2 = KeActiveProcessors;
   }
-  v69 = v6;
-  if ( v6 )
+  v65 = v2;
+  if ( v2 )
   {
-    memmove(v72, &KeActiveProcessors + 2, 8LL * v6);
+    memmove(v68, &KeActiveProcessors + 2, 8LL * v2);
     do
     {
-      ++v5;
+      ++v1;
     }
-    while ( v5 < v6 );
-    v4 = v70;
+    while ( v1 < v2 );
+    v0 = v66;
   }
-  if ( v5 < (unsigned __int16)v4 )
+  if ( v1 < (unsigned __int16)v0 )
   {
     do
     {
-      v7 = v5++;
-      v72[v7] = 0LL;
+      v3 = v1++;
+      v68[v3] = 0LL;
     }
-    while ( v5 < v70 );
+    while ( v1 < v66 );
   }
-  KeIntSteerSnapPerf(v4, (int **)&v62, &v60, (LARGE_INTEGER *)&v61);
-  v64 = 32;
+  KeIntSteerSnapPerf(v0, (int **)&v58, &v56, (LARGE_INTEGER *)&v57);
+  v60 = 32;
   memset_0(Src, 0, 0x100uLL);
   Count = PpmPerfCoreParkingMask.Count;
-  v9 = v64;
-  if ( PpmPerfCoreParkingMask.Count > v64 )
+  v5 = v60;
+  if ( PpmPerfCoreParkingMask.Count > v60 )
   {
-    Count = v64;
+    Count = v60;
   }
-  v10 = 0;
+  v6 = 0;
   if ( Count )
   {
-    v10 = Count;
-    v11 = 0LL;
-    v12 = Count;
+    v6 = Count;
+    v7 = 0LL;
+    v8 = Count;
     do
     {
-      v13 = PpmPerfCoreParkingMask.Bitmap[v11++];
-      *(_QWORD *)((char *)&v63 + v11 * 8) = ~v13;
-      --v12;
+      v9 = PpmPerfCoreParkingMask.Bitmap[v7++];
+      *(_QWORD *)((char *)&v59 + v7 * 8) = ~v9;
+      --v8;
     }
-    while ( v12 );
+    while ( v8 );
   }
-  v65 = 0;
-  v14 = v9;
-  v64 = v9;
-  v63 = v9;
-  if ( v10 < v9 )
+  v61 = 0;
+  v10 = v5;
+  v60 = v5;
+  v59 = v5;
+  if ( v6 < v5 )
   {
     do
     {
-      v15 = v10++;
-      Src[v15] = -1LL;
-      v14 = v64;
+      v11 = v6++;
+      Src[v11] = -1LL;
+      v10 = v60;
     }
-    while ( v10 < v64 );
-    LOWORD(v9) = v63;
+    while ( v6 < v60 );
+    LOWORD(v5) = v59;
   }
   KeQuerySystemAllowedCpuSetAffinity();
-  v16 = PpmCachedSystemAllowedCpuSet.Count;
-  if ( (unsigned __int16)v9 < PpmCachedSystemAllowedCpuSet.Count )
+  v12 = PpmCachedSystemAllowedCpuSet.Count;
+  if ( (unsigned __int16)v5 < PpmCachedSystemAllowedCpuSet.Count )
   {
-    v16 = v9;
+    v12 = v5;
   }
-  v63 = v16;
-  if ( v16 > v14 )
+  v59 = v12;
+  if ( v12 > v10 )
   {
-    v63 = v14;
-    v16 = v14;
+    v59 = v10;
+    v12 = v10;
   }
-  v17 = 0;
-  if ( v16 )
-  {
-    do
-    {
-      v52 = v17;
-      v53 = &Src[v17++];
-      *v53 &= PpmCachedSystemAllowedCpuSet.Bitmap[v52];
-    }
-    while ( v17 < v63 );
-    v14 = v64;
-  }
-  v65 = 0;
-  if ( v17 < v14 )
+  v13 = 0;
+  if ( v12 )
   {
     do
     {
-      v18 = v17++;
-      Src[v18] = 0LL;
+      v48 = v13;
+      v49 = &Src[v13++];
+      *v49 &= PpmCachedSystemAllowedCpuSet.Bitmap[v48];
     }
-    while ( v17 < v64 );
+    while ( v13 < v59 );
+    v10 = v60;
   }
-  *(_QWORD *)&v68.Count = 2097153LL;
-  v19 = 0;
-  v20 = 0;
-  memset_0(&v68.8, 0, sizeof(v68.8));
-  v21 = v72[0];
-  LOWORD(v22) = 0;
+  v61 = 0;
+  if ( v13 < v10 )
+  {
+    do
+    {
+      v14 = v13++;
+      Src[v14] = 0LL;
+    }
+    while ( v13 < v60 );
+  }
+  *(_QWORD *)&v64.Count = 2097153LL;
+  v15 = 0;
+  v16 = 0;
+  memset_0(&v64.8, 0, sizeof(v64.8));
+  v17 = v68[0];
+  LOWORD(v18) = 0;
   while ( 1 )
   {
-    while ( v21 )
+    while ( v17 )
     {
-      _BitScanForward64(&v23, v21);
-      v21 &= ~(1LL << v23);
-      v24 = *((unsigned int *)qword_140F23608 + 64 * (unsigned __int16)v22 + (unsigned __int8)v23);
-      v25 = *((_DWORD *)KiGlobalState + v24);
-      v26 = v25 >> 6;
-      if ( (unsigned int)v26 >= v63 )
+      _BitScanForward64(&v19, v17);
+      v17 &= ~(1LL << v19);
+      v20 = *((unsigned int *)qword_140F23608 + 64 * (unsigned __int16)v18 + (unsigned __int8)v19);
+      v21 = *((_DWORD *)KiGlobalState + v20);
+      v22 = v21 >> 6;
+      if ( (unsigned int)v22 >= v59 )
       {
-        v28 = 8 * v24;
+        v24 = 8 * v20;
 LABEL_37:
-        *(_QWORD *)(v28 + PpmIntSteerTrigger) = 0LL;
+        *(_QWORD *)(v24 + PpmIntSteerTrigger) = 0LL;
       }
       else
       {
-        v27 = Src[v26] >> (v25 & 0x3F);
-        v28 = 8 * v24;
-        if ( (v27 & 1) == 0 )
+        v23 = Src[v22] >> (v21 & 0x3F);
+        v24 = 8 * v20;
+        if ( (v23 & 1) == 0 )
         {
           goto LABEL_37;
         }
-        ++v20;
-        v29 = (__int64 *)(v28 + PpmIntSteerTrigger);
-        v30 = v61;
-        v31 = *v29;
-        if ( !*v29 )
+        ++v16;
+        v25 = (__int64 *)(v24 + PpmIntSteerTrigger);
+        v26 = v57;
+        v27 = *v25;
+        if ( !*v25 )
         {
-          *v29 = v61;
-          v31 = v30;
+          *v25 = v57;
+          v27 = v26;
         }
-        if ( v30 - v31 >= (unsigned __int64)(10000 * PpmIntSteerTriggerMax) )
+        if ( v26 - v27 >= (unsigned __int64)(10000 * PpmIntSteerTriggerMax) )
         {
-          v32 = *((_DWORD *)KiGlobalState + v24);
-          v33 = v32 & 0x3F;
-          v34 = v32 >> 6;
-          if ( v68.Count > (unsigned int)v34 )
+          v28 = *((_DWORD *)KiGlobalState + v20);
+          v29 = v28 & 0x3F;
+          v30 = v28 >> 6;
+          if ( v64.Count > (unsigned int)v30 )
           {
             goto LABEL_32;
           }
-          if ( v68.Size > (unsigned int)v34 )
+          if ( v64.Size > (unsigned int)v30 )
           {
-            v68.Count = v34 + 1;
+            v64.Count = v30 + 1;
 LABEL_32:
-            v35 = &v68.Bitmap[v34];
-            v36 = *v35;
-            _bittestandset64((__int64 *)&v36, v33);
-            *v35 = v36;
+            v31 = &v64.Bitmap[v30];
+            v32 = *v31;
+            _bittestandset64((__int64 *)&v32, v29);
+            *v31 = v32;
           }
-          ++v19;
+          ++v15;
         }
       }
     }
-    v22 = (unsigned __int16)(v22 + 1);
-    if ( (unsigned int)v22 >= v69 )
+    v18 = (unsigned __int16)(v18 + 1);
+    if ( (unsigned int)v18 >= v65 )
     {
       break;
     }
-    v21 = v72[v22];
+    v17 = v68[v18];
   }
-  if ( !v20 )
+  if ( !v16 )
   {
     if ( PpmCachedSystemAllowedCpuSet.Count == 1 )
     {
-      v61 = PpmCachedSystemAllowedCpuSet.Bitmap[0];
-      LowestClassProcessorInMask = KiIntPartGetLowestClassProcessorInMask((__int64)&v61);
+      v57 = PpmCachedSystemAllowedCpuSet.Bitmap[0];
+      LowestClassProcessorInMask = KiIntPartGetLowestClassProcessorInMask((__int64)&v57);
     }
     else
     {
       LowestClassProcessorInMask = 0;
     }
-    KeAddProcessorAffinityEx(&v63, LowestClassProcessorInMask);
-    v20 = 1;
+    KeAddProcessorAffinityEx(&v59, LowestClassProcessorInMask);
+    v16 = 1;
   }
-  if ( !v19 )
+  if ( !v15 )
   {
-    Size = v68.Size;
-    v38 = 0;
-    v39 = v68.Size;
-    v68.Reserved = 0;
-    if ( v63 <= v68.Size )
+    Size = v64.Size;
+    v34 = 0;
+    v35 = v64.Size;
+    v64.Reserved = 0;
+    if ( v59 <= v64.Size )
     {
-      v39 = v63;
+      v35 = v59;
     }
-    v68.Count = v39;
-    if ( v39 )
+    v64.Count = v35;
+    if ( v35 )
     {
-      memmove(&v68.8, Src, 8LL * v39);
+      memmove(&v64.8, Src, 8LL * v35);
       do
       {
-        ++v38;
+        ++v34;
       }
-      while ( v38 < v39 );
-      Size = v68.Size;
+      while ( v34 < v35 );
+      Size = v64.Size;
     }
-    if ( v38 < Size )
+    if ( v34 < Size )
     {
       do
       {
-        v40 = v38++;
-        v68.Bitmap[v40] = 0LL;
+        v36 = v34++;
+        v64.Bitmap[v36] = 0LL;
       }
-      while ( v38 < v68.Size );
+      while ( v34 < v64.Size );
     }
-    v19 = v20;
+    v15 = v16;
   }
-  v41 = PpmIntSteerMode;
+  v37 = PpmIntSteerMode;
   switch ( PpmIntSteerMode )
   {
     case 1:
-      v44 = 0LL;
-      v43 = (struct _KAFFINITY_EX *)&v69;
-      v42 = 0LL;
+      v40 = 0LL;
+      v39 = (struct _KAFFINITY_EX *)&v65;
+      v38 = 0LL;
       goto LABEL_60;
     case 2:
-      v44 = 0LL;
-      v43 = &v68;
-      v42 = 0LL;
+      v40 = 0LL;
+      v39 = &v64;
+      v38 = 0LL;
       goto LABEL_60;
     case 3:
-      v44 = 0LL;
-      v43 = (struct _KAFFINITY_EX *)&v63;
-      v42 = 0LL;
+      v40 = 0LL;
+      v39 = (struct _KAFFINITY_EX *)&v59;
+      v38 = 0LL;
       goto LABEL_60;
     case 5:
     case 6:
-      *(_QWORD *)&v67.Count = 2097153LL;
-      memset_0(&v67.8, 0, sizeof(v67.8));
-      v54 = *((_DWORD *)KiGlobalState + (unsigned int)(v41 - 5)) & 0x3F;
-      v55 = *((_DWORD *)KiGlobalState + (unsigned int)(v41 - 5)) >> 6;
-      if ( v67.Count > (unsigned int)v55 )
+      *(_QWORD *)&v63.Count = 2097153LL;
+      memset_0(&v63.8, 0, sizeof(v63.8));
+      v50 = *((_DWORD *)KiGlobalState + (unsigned int)(v37 - 5)) & 0x3F;
+      v51 = *((_DWORD *)KiGlobalState + (unsigned int)(v37 - 5)) >> 6;
+      if ( v63.Count > (unsigned int)v51 )
       {
         goto LABEL_66;
       }
-      if ( v67.Size > (unsigned int)v55 )
+      if ( v63.Size > (unsigned int)v51 )
       {
-        v67.Count = v55 + 1;
+        v63.Count = v51 + 1;
 LABEL_66:
-        v56 = &v67.Bitmap[v55];
-        v57 = *v56;
-        _bittestandset64((__int64 *)&v57, v54);
-        *v56 = v57;
+        v52 = &v63.Bitmap[v51];
+        v53 = *v52;
+        _bittestandset64((__int64 *)&v53, v50);
+        *v52 = v53;
       }
-      v44 = 0LL;
-      v43 = &v67;
-      v42 = 0LL;
+      v40 = 0LL;
+      v39 = &v63;
+      v38 = 0LL;
       goto LABEL_60;
     default:
-      v42 = &v68;
-      v43 = (struct _KAFFINITY_EX *)&v63;
-      v44 = 0LL;
-      v45 = (PpmIntSteerLoadMax + v60) / (unsigned int)PpmIntSteerLoadMax;
-      if ( v45 < v19 )
+      v38 = &v64;
+      v39 = (struct _KAFFINITY_EX *)&v59;
+      v40 = 0LL;
+      v41 = (PpmIntSteerLoadMax + v56) / (unsigned int)PpmIntSteerLoadMax;
+      if ( v41 < v15 )
       {
-        *(_QWORD *)&v67.Count = 2097153LL;
-        memset_0(&v67.8, 0, sizeof(v67.8));
-        *(_QWORD *)&v74.Count = 2097153LL;
-        memset_0(&v74.8, 0, sizeof(v74.8));
+        *(_QWORD *)&v63.Count = 2097153LL;
+        memset_0(&v63.8, 0, sizeof(v63.8));
+        *(_QWORD *)&v70.Count = 2097153LL;
+        memset_0(&v70.8, 0, sizeof(v70.8));
         if ( PpmParkPreferenceHandler )
         {
-          guard_dispatch_icall_no_overrides(1LL, PpmCheckTime, v45, &v68, 0LL, 0LL, &v74, &v67);
+          guard_dispatch_icall_no_overrides(1LL, PpmCheckTime, v41, &v64, 0LL, 0LL, &v70, &v63);
         }
-        v46 = 0;
-        if ( v67.Count )
+        v42 = 0;
+        if ( v63.Count )
         {
-          v47 = &v67.8;
-          v48 = v67.Count;
+          v43 = &v63.8;
+          v44 = v63.Count;
           do
           {
-            v46 += __popcnt(v47->Bitmap[0]);
-            v47 = ($B38C3B1372D6E954799962D5DD404846 *)((char *)v47 + 8);
-            --v48;
+            v42 += __popcnt(v43->Bitmap[0]);
+            v43 = ($B38C3B1372D6E954799962D5DD404846 *)((char *)v43 + 8);
+            --v44;
           }
-          while ( v48 );
+          while ( v44 );
         }
-        if ( v46 <= v45 )
+        if ( v42 <= v41 )
         {
-          if ( v46 < v45 )
+          if ( v42 < v41 )
           {
-            *(_QWORD *)&v73.Count = 2097153LL;
-            memset_0(&v73.8, 0, sizeof(v73.8));
-            KiSubtractAffinityEx(&v68, &v74, &v73, v73.Size);
-            KiOrAffinityEx(&v67, &v73, &v67, v67.Size);
-            v46 = 0;
-            if ( v67.Count )
+            *(_QWORD *)&v69.Count = 2097153LL;
+            memset_0(&v69.8, 0, sizeof(v69.8));
+            KiSubtractAffinityEx(&v64, &v70, &v69, v69.Size);
+            KiOrAffinityEx(&v63, &v69, &v63, v63.Size);
+            v42 = 0;
+            if ( v63.Count )
             {
-              v49 = &v67.8;
-              v50 = v67.Count;
+              v45 = &v63.8;
+              v46 = v63.Count;
               do
               {
-                v46 += __popcnt(v49->Bitmap[0]);
-                v49 = ($B38C3B1372D6E954799962D5DD404846 *)((char *)v49 + 8);
-                --v50;
+                v42 += __popcnt(v45->Bitmap[0]);
+                v45 = ($B38C3B1372D6E954799962D5DD404846 *)((char *)v45 + 8);
+                --v46;
               }
-              while ( v50 );
+              while ( v46 );
             }
           }
-          if ( v46 )
+          if ( v42 )
           {
-            v44 = &v67;
+            v40 = &v63;
           }
         }
       }
 LABEL_60:
-      KeIntSteerPeriodic(v62, (__int64)v44, (__int64)v42, (__int64)v43);
+      KeIntSteerPeriodic(v58, (__int64)v40, (__int64)v38, (__int64)v39);
       break;
   }
   return 1;

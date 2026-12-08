@@ -23,8 +23,7 @@ void __fastcall RaidAdapterRemoveUnit(__int64 a1, __int64 a2)
   StorRemoveDictionary(
     (_DWORD *)(a1 + 168),
     (unsigned __int8)BYTE2(*(_DWORD *)(a2 + 96)) | (unsigned __int64)((((unsigned __int8)*(_DWORD *)(a2 + 96) << 8) | (unsigned int)(unsigned __int8)BYTE1(*(_DWORD *)(a2 + 96))) << 8),
-    HIWORD(*(_DWORD *)(a2 + 96)),
-    *(_DWORD *)(a2 + 96) >> 8);
+    HIWORD(*(_DWORD *)(a2 + 96)));
   RaidAdapterReleaseInterruptLock(a1, v4);
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 136), &LockHandle);
   v5 = (_QWORD *)(a2 + 56);

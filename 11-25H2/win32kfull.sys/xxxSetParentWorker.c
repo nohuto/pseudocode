@@ -187,7 +187,7 @@ LABEL_126:
     goto LABEL_19;
   }
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(v67, (__int64)v7);
-  if ( !(unsigned int)ValidateNewParent(a1, v7, 0LL)
+  if ( !(unsigned int)ValidateNewParent(a1, v7, 0)
     || (W32GetUserSessionState(v16, v15),
         v17 = xxxShowWindowEx((const struct tagWND *)a1, 0, 0),
         v18 = a1[5],
@@ -206,7 +206,7 @@ LABEL_127:
   {
     DecomposeWindowIfNeeded((struct tagWND *)a1);
   }
-  if ( !(unsigned int)ValidateNewParent(a1, v7, 0LL) )
+  if ( !(unsigned int)ValidateNewParent(a1, v7, 0) )
   {
     if ( v19 )
     {

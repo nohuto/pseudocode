@@ -12,8 +12,7 @@
 
 __int64 __fastcall ExpAssignPasid(volatile signed __int32 *Object, signed __int32 a2)
 {
-  __int64 v4; // rdx
-  __int64 v6; // rcx
+  __int64 v5; // rcx
 
   PsReferenceSiloContext((PVOID)Object);
   if ( _InterlockedCompareExchange(Object + 384, a2, 0) )
@@ -24,9 +23,9 @@ __int64 __fastcall ExpAssignPasid(volatile signed __int32 *Object, signed __int3
   }
   else
   {
-    if ( ExIsSvmPasidMsrUpdateRequiredForProcess((__int64)Object, v4) )
+    if ( ExIsSvmPasidMsrUpdateRequiredForProcess((__int64)Object) )
     {
-      PsUpdateSvmProcessPasidAllThreads(v6);
+      PsUpdateSvmProcessPasidAllThreads(v5);
     }
     return 1LL;
   }

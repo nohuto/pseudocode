@@ -27,12 +27,11 @@ __int64 __fastcall IopSortRelationListForRemove(__int64 a1)
   char v12; // r12
   __int64 *ProviderList; // rax
   __int64 *v14; // r14
-  char v16; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v17; // [rsp+68h] [rbp+10h] BYREF
-  __int64 *v18; // [rsp+70h] [rbp+18h]
+  __int64 v16; // [rsp+68h] [rbp+10h] BYREF
+  __int64 *v17; // [rsp+70h] [rbp+18h]
 
   v1 = *(_BYTE *)(a1 + 8) == 0;
-  v17 = 0LL;
+  v16 = 0LL;
   if ( v1 )
   {
     CurrentThread = KeGetCurrentThread();
@@ -62,18 +61,18 @@ __int64 __fastcall IopSortRelationListForRemove(__int64 a1)
          && PipIsDeviceInDeviceObjectList(v4, *(_QWORD *)(v10 + 32), 0LL);
       v12 = 0;
       ProviderList = PiGetProviderList(v8);
-      v18 = ProviderList;
+      v17 = ProviderList;
       v14 = (__int64 *)*ProviderList;
       while ( v14 != ProviderList )
       {
-        PiEnumerateProviderListEntry((__int64)v14, (__int64)&v17, (__int64)&v16);
-        if ( v17 && PipIsDeviceInDeviceObjectList(*(int **)a1, v17, 0LL) )
+        PiEnumerateProviderListEntry((__int64)v14, (__int64)&v16);
+        if ( v16 && PipIsDeviceInDeviceObjectList(*(int **)a1, v16, 0LL) )
         {
           v12 = 1;
           break;
         }
         v14 = (__int64 *)*v14;
-        ProviderList = v18;
+        ProviderList = v17;
       }
       if ( v11 || v12 )
       {

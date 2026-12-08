@@ -39,7 +39,7 @@ LABEL_10:
     }
     Pool[1] = a2;
     _InterlockedIncrement((volatile signed __int32 *)(a1 + 5696));
-    RaUnitAcquireRemoveLock((__int64)(v5 - 7), 0LL, 0LL);
+    RaUnitAcquireRemoveLock((__int64)(v5 - 7), 0LL, 0);
     IoQueueWorkItem(*Pool, RaidUpdateUnitIdentityWorkRoutine, CriticalWorkQueue, Pool);
     v5 = (_QWORD *)*v5;
     v8 = v4;

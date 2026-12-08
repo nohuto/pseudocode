@@ -104,7 +104,7 @@ __int64 __fastcall VrpHandleIoctlLoadDifferencingHiveForHost(__int64 a1, unsigne
       }
       else
       {
-        v16 = KeAbPreAcquire((__int64)&VrpHostLoadedHivesLock, 0LL, 0LL);
+        v16 = KeAbPreAcquire((__int64)&VrpHostLoadedHivesLock, 0LL);
         v17 = _interlockedbittestandset64((volatile signed __int32 *)&VrpHostLoadedHivesLock, 0LL);
         v18 = v16;
         if ( v17 )

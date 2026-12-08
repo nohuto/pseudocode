@@ -32,7 +32,7 @@ __int64 __fastcall RawSendMessages(__int64 a1, __int64 a2)
   ADDRESS_FAMILY sa_family; // cx
   __int64 v11; // rax
   __int64 v12; // rdx
-  __int64 v13; // r9
+  unsigned int v13; // r9d
   int *v14; // r15
   int v15; // eax
   __int64 v16; // rax
@@ -43,7 +43,7 @@ __int64 __fastcall RawSendMessages(__int64 a1, __int64 a2)
   __int64 *v21; // rax
   ADDRESS_FAMILY v22; // di
   __int64 v23; // rbx
-  __int64 v24; // r9
+  unsigned int v24; // r9d
   __int64 v25; // rax
   __int16 *v26; // rdi
   unsigned int v27; // ebx
@@ -147,8 +147,8 @@ LABEL_12:
             }
           }
           _InterlockedDecrement((volatile signed __int32 *)(a1 + 8));
-          v13 = *(unsigned int *)(a2 + 56);
-          if ( (_DWORD)v13 )
+          v13 = *(_DWORD *)(a2 + 56);
+          if ( v13 )
           {
             v6 = InetInspectAncillaryData(*(_QWORD *)(a1 + 88), *(_WORD *)(v39 + 24), *(_QWORD **)(a2 + 48), v13);
             if ( v6 < 0 )
@@ -280,9 +280,9 @@ LABEL_42:
       return (unsigned int)v6;
     }
     v23 = *(_QWORD *)(a1 + 216);
-    v24 = *(unsigned int *)(a2 + 56);
+    v24 = *(_DWORD *)(a2 + 56);
     v39 = v23;
-    if ( (_DWORD)v24 )
+    if ( v24 )
     {
       v6 = InetInspectAncillaryData(*(_QWORD *)(a1 + 88), *(_WORD *)(v23 + 24), *(_QWORD **)(a2 + 48), v24);
       if ( v6 < 0 )

@@ -13,36 +13,34 @@
 
 __int64 __fastcall PspRemoveProperty(_QWORD *a1, __int64 a2, _QWORD *a3)
 {
-  __int64 v6; // r9
-  __int64 v7; // r8
   _QWORD *PropertySetEntry; // rax
-  KIRQL v9; // r9
-  _QWORD *v10; // rbx
-  __int64 v11; // rax
-  _QWORD *v12; // rcx
+  KIRQL v7; // r9
+  _QWORD *v8; // rbx
+  __int64 v9; // rax
+  _QWORD *v10; // rcx
 
-  LOBYTE(v6) = KeAcquireSpinLockRaiseToDpc(a1 + 2);
-  PropertySetEntry = PspFindPropertySetEntry(a1, a2, v7, v6);
-  v10 = PropertySetEntry;
+  KeAcquireSpinLockRaiseToDpc(a1 + 2);
+  PropertySetEntry = PspFindPropertySetEntry(a1, a2);
+  v8 = PropertySetEntry;
   if ( PropertySetEntry )
   {
     if ( a3 )
     {
       *a3 = PropertySetEntry[3];
     }
-    v11 = *PropertySetEntry;
-    if ( *(_QWORD **)(v11 + 8) != v10 || (v12 = (_QWORD *)v10[1], (_QWORD *)*v12 != v10) )
+    v9 = *PropertySetEntry;
+    if ( *(_QWORD **)(v9 + 8) != v8 || (v10 = (_QWORD *)v8[1], (_QWORD *)*v10 != v8) )
     {
       __fastfail(3u);
     }
-    *v12 = v11;
-    *(_QWORD *)(v11 + 8) = v12;
+    *v10 = v9;
+    *(_QWORD *)(v9 + 8) = v10;
   }
-  KeReleaseSpinLock(a1 + 2, v9);
-  if ( v10 )
+  KeReleaseSpinLock(a1 + 2, v7);
+  if ( v8 )
   {
-    ObfDereferenceObjectWithTag((PVOID)v10[3], 'rPsP');
-    ExFreePoolWithTag(v10, 'PspP');
+    ObfDereferenceObjectWithTag((PVOID)v8[3], 'rPsP');
+    ExFreePoolWithTag(v8, 'PspP');
   }
   return 0LL;
 }

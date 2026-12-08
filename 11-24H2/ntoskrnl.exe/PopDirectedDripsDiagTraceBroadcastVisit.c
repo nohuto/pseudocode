@@ -51,7 +51,7 @@ __int64 __fastcall PopDirectedDripsDiagTraceBroadcastVisit(__int64 a1, __int64 a
   v17 = 0;
   v19 = 0;
   v20 = a1;
-  v5 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
   v6 = _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL);
   v7 = v5;
   if ( v6 )

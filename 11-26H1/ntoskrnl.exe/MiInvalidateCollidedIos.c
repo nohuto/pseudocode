@@ -41,10 +41,10 @@ __int64 __fastcall MiInvalidateCollidedIos(__int64 a1)
   unsigned __int64 PteShadow; // rax
   unsigned __int64 updated; // r10
   __int64 v29; // r11
-  __int64 v30; // rdx
+  unsigned __int64 v30; // rdx
   int v31; // ecx
   int v32; // eax
-  unsigned __int64 v33; // [rsp+70h] [rbp+8h] BYREF
+  unsigned __int64 v33; // [rsp+70h] [rbp+8h]
 
   v2 = *(_DWORD *)(a1 + 80);
   if ( (*(_DWORD *)(a1 + 188) & 0x40) != 0 )
@@ -107,14 +107,14 @@ LABEL_29:
       v31 = 0;
       if ( (unsigned __int64)v4 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v4 <= 0xFFFFF6FB7DBED7F8uLL )
       {
-        v32 = MiSanitizeShadowPxe(0LL, (__int64)&v33);
+        v32 = MiSanitizeShadowPxe();
         v30 = v33;
         v31 = v32;
       }
       *v4 = v30;
       if ( v31 )
       {
-        MiWritePteShadow((__int64)v4, v30);
+        MiWritePteShadow((__int64)v4);
       }
       *(_QWORD *)(a1 + 168) = updated;
       *(_QWORD *)(v17 + 16) = *(_QWORD *)(8 * v26 - 0x220000000000LL + 16) ^ (*(_QWORD *)(v17 + 16) ^ *(_QWORD *)(8 * v26 - 0x220000000000LL + 16)) & 0xFFFFFFFFFFFFFC1FuLL;

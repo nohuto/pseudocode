@@ -198,7 +198,7 @@ LABEL_28:
     *v15 = 0;
 LABEL_38:
     v16 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-    if ( *(_DWORD *)v16 > 4u && tlgKeywordOn((__int64)v16, 0x20000LL, v16) )
+    if ( *(_DWORD *)v16 > 4u && tlgKeywordOn((__int64)v16, 0x20000LL) )
     {
       v23 = *v15;
       v24 = *(_DWORD *)(a1 + 232);

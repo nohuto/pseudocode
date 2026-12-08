@@ -9,14 +9,13 @@
  *     GreSetTextColor
  */
 
-__int64 __fastcall DrawMenuMark(HDC a1, LPCRECT a2, int a3, __int64 a4)
+__int64 __fastcall DrawMenuMark(HDC a1, LPCRECT a2, int a3, char a4)
 {
   LONG left; // edi
   LONG top; // esi
   int v8; // r10d
   int v9; // ebx
   int v10; // r11d
-  char v12; // r15
   _BOOL8 v13; // rcx
   __int64 v14; // rdx
   int v15; // r13d
@@ -31,7 +30,6 @@ __int64 __fastcall DrawMenuMark(HDC a1, LPCRECT a2, int a3, __int64 a4)
   v8 = a2->right - a2->left;
   v9 = a2->bottom - top;
   v10 = v8;
-  v12 = a4;
   if ( v8 >= v9 )
   {
     v10 = a2->bottom - top;
@@ -41,20 +39,20 @@ __int64 __fastcall DrawMenuMark(HDC a1, LPCRECT a2, int a3, __int64 a4)
   v15 = left + (v8 - v10) / 2 - v13;
   LODWORD(v14) = (v9 - v10) % 2;
   v16 = top + (v9 - v10) / 2;
-  UserSessionState = W32GetUserSessionState(v13, v14, 2LL, a4);
+  UserSessionState = W32GetUserSessionState(v13, v14);
   FillRect(a1, a2, *(HBRUSH *)(UserSessionState + 44208));
   v18 = GreSetTextColor((__int64)a1, 0);
   if ( a3 == 2 )
   {
-    if ( (v12 & 1) != 0 )
+    if ( (a4 & 1) != 0 )
     {
       CaptionChar = 97;
     }
-    else if ( (v12 & 2) != 0 )
+    else if ( (a4 & 2) != 0 )
     {
       CaptionChar = 104;
     }
-    else if ( (v12 & 4) != 0 )
+    else if ( (a4 & 4) != 0 )
     {
       CaptionChar = 119;
     }
@@ -65,7 +63,7 @@ __int64 __fastcall DrawMenuMark(HDC a1, LPCRECT a2, int a3, __int64 a4)
   }
   else
   {
-    CaptionChar = GetCaptionChar(v12);
+    CaptionChar = GetCaptionChar(a4);
   }
   v21 = CaptionChar;
   FlipUserTextOutW((__int64)a1, v15, v16, &v21);

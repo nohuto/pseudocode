@@ -6,13 +6,13 @@
  *     ?DeBoostAll@CShellForegroundBoost@@QEAAXXZ
  */
 
-void __fastcall ShellForegroundBoost::OnDaemonTimerRateChanged(ShellForegroundBoost *this, int a2, __int64 a3)
+void __fastcall ShellForegroundBoost::OnDaemonTimerRateChanged(ShellForegroundBoost *this, __int64 a2)
 {
   __int64 UserSessionState; // rax
 
   if ( !(_BYTE)this )
   {
-    UserSessionState = W32GetUserSessionState(0, a2, a3);
+    UserSessionState = W32GetUserSessionState(this, a2);
     CShellForegroundBoost::DeBoostAll(*(CShellForegroundBoost **)(UserSessionState + 20048));
   }
 }

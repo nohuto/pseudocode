@@ -14,10 +14,7 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
         __int64 a4,
         int a5)
 {
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  int v10; // esi
+  int v7; // esi
 
   *(_QWORD *)a1 = a3;
   *(_QWORD *)(a1 + 8) = a3;
@@ -32,14 +29,14 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
     a2,
     a5);
   *(_DWORD *)(a1 + 112) = a5;
-  v10 = a5 & 0x3F;
+  v7 = a5 & 0x3F;
   *(_QWORD *)(a1 + 104) = a2;
-  if ( v10 == 1 || (a5 & 0x3F) == 0 )
+  if ( v7 == 1 || (a5 & 0x3F) == 0 )
   {
     *(_DWORD *)(a1 + 128) = 142040571;
     goto LABEL_16;
   }
-  switch ( v10 )
+  switch ( v7 )
   {
     case 2:
       *(_DWORD *)(a1 + 128) = 1845494528;
@@ -62,10 +59,6 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
   }
   *(_DWORD *)(*(_QWORD *)(a1 + 64) + 12LL) |= 8u;
 LABEL_16:
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans(
-    (unsigned __int16 **)a1,
-    v7,
-    v8,
-    v9);
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Trans((unsigned __int16 **)a1);
   return a1;
 }

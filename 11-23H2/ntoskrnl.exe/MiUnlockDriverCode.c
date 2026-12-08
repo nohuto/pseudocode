@@ -18,10 +18,9 @@ __int64 __fastcall MiUnlockDriverCode(__int64 a1)
   unsigned int v5; // ebx
   unsigned int *v6; // r14
   unsigned int v7; // edx
-  __int64 PteAddress; // rax
-  unsigned __int64 v9; // r8
-  unsigned __int64 v10; // rax
-  unsigned __int64 v11; // rdx
+  unsigned __int64 v8; // r8
+  unsigned __int64 PteAddress; // rax
+  unsigned __int64 v10; // rdx
 
   v1 = *(void **)(a1 + 48);
   result = MI_IS_PHYSICAL_ADDRESS((unsigned __int64)v1);
@@ -45,9 +44,9 @@ __int64 __fastcall MiUnlockDriverCode(__int64 a1)
             {
               v7 = *v6;
             }
-            PteAddress = MiGetPteAddress(((unsigned __int64)v1 + v6[1] + v7 + 4095) & 0xFFFFFFFFFFFFF000uLL);
-            v10 = MiGetPteAddress(v9, PteAddress - 8);
-            MiUnlockCodePage(v10, v11, 0);
+            MiGetPteAddress(((unsigned __int64)v1 + v6[1] + v7 + 4095) & 0xFFFFFFFFFFFFF000uLL);
+            PteAddress = MiGetPteAddress(v8);
+            MiUnlockCodePage(PteAddress, v10, 0);
           }
           result = *(unsigned __int16 *)(v4 + 6);
           ++v5;

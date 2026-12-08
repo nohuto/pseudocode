@@ -25,7 +25,7 @@ int swscanf_s(const wchar_t *const Buffer, const wchar_t *const Format, ...)
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return -1;
   }
 }

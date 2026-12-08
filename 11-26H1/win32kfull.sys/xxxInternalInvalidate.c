@@ -28,38 +28,38 @@
  *     xxxDoSyncPaint
  */
 
-void __fastcall xxxInternalInvalidate(struct tagWND *a1, HRGN a2, unsigned int a3, __int64 a4)
+void __fastcall xxxInternalInvalidate(struct tagWND *a1, HRGN a2, unsigned int a3)
 {
-  unsigned int v4; // esi
-  unsigned int v5; // ebx
-  struct tagWND *v6; // rdi
+  unsigned int v3; // esi
+  unsigned int v4; // ebx
+  struct tagWND *v5; // rdi
   struct tagWND *i; // r14
-  __int64 v8; // r12
-  __int64 v9; // r8
-  struct tagRECT v10; // xmm0
-  HRGN v11; // r13
-  unsigned __int64 v12; // r8
-  struct tagWND *v13; // r15
-  __int64 v14; // r8
-  __int64 v15; // rdx
+  __int64 v7; // r12
+  __int64 v8; // r8
+  struct tagRECT v9; // xmm0
+  HRGN v10; // r13
+  HRGN v11; // r8
+  struct tagWND *v12; // r15
+  __int64 v13; // r8
+  __int64 v14; // rdx
   LONG left; // ecx
   LONG right; // eax
   LONG top; // ecx
   LONG bottom; // eax
   HRGN RectRgnIndirect; // rax
-  __int64 v21; // [rsp+30h] [rbp-50h]
-  __int128 v22; // [rsp+38h] [rbp-48h] BYREF
-  HRGN v23; // [rsp+48h] [rbp-38h]
-  struct tagWND *v24; // [rsp+50h] [rbp-30h]
-  struct tagRECT v25; // [rsp+60h] [rbp-20h] BYREF
+  __int64 v20; // [rsp+30h] [rbp-50h]
+  __int128 v21; // [rsp+38h] [rbp-48h] BYREF
+  HRGN v22; // [rsp+48h] [rbp-38h]
+  struct tagWND *v23; // [rsp+50h] [rbp-30h]
+  struct tagRECT v24; // [rsp+60h] [rbp-20h] BYREF
 
-  v4 = 0;
-  v23 = a2;
-  v24 = 0LL;
-  v5 = a3;
-  v6 = a1;
+  v3 = 0;
+  v22 = a2;
+  v23 = 0LL;
+  v4 = a3;
+  v5 = a1;
   i = 0LL;
-  v8 = 0LL;
+  v7 = 0LL;
   if ( (a3 & 1) != 0 )
   {
     for ( i = a1; i; i = (struct tagWND *)*((_QWORD *)i + 13) )
@@ -74,133 +74,133 @@ void __fastcall xxxInternalInvalidate(struct tagWND *a1, HRGN a2, unsigned int a
       if ( a2 == (HRGN)1 )
       {
         RectRgnIndirect = (HRGN)GreCreateRectRgnIndirect(*((_QWORD *)a1 + 5) + 88LL);
-        v8 = (__int64)RectRgnIndirect;
+        v7 = (__int64)RectRgnIndirect;
         if ( RectRgnIndirect )
         {
           a2 = RectRgnIndirect;
-          v23 = RectRgnIndirect;
+          v22 = RectRgnIndirect;
         }
         else
         {
-          a2 = v23;
+          a2 = v22;
         }
       }
-      v24 = v6;
-      v5 |= 0x80u;
-      v6 = i;
+      v23 = v5;
+      v4 |= 0x80u;
+      v5 = i;
     }
   }
-  v9 = *((_QWORD *)v6 + 5);
-  LOBYTE(a1) = ((v5 & 1) != 0) & (*(_BYTE *)(v9 + 26) >> 3);
+  v8 = *((_QWORD *)v5 + 5);
+  LOBYTE(a1) = ((v4 & 1) != 0) & (*(_BYTE *)(v8 + 26) >> 3);
   if ( (_BYTE)a1 )
   {
-    *((_DWORD *)v6 + 95) |= 0x4000u;
+    *((_DWORD *)v5 + 95) |= 0x4000u;
   }
-  if ( (v5 & 0x400) != 0 )
+  if ( (v4 & 0x400) != 0 )
   {
-    v10 = *(struct tagRECT *)(v9 + 88);
+    v9 = *(struct tagRECT *)(v8 + 88);
   }
   else
   {
-    v10 = *(struct tagRECT *)(v9 + 104);
+    v9 = *(struct tagRECT *)(v8 + 104);
   }
-  v25 = v10;
-  if ( (v5 & 9) != 0 )
+  v24 = v9;
+  if ( (v4 & 9) != 0 )
   {
-    v11 = a2;
+    v10 = a2;
     if ( a2 == (HRGN)1 )
     {
-      v11 = *(HRGN *)(W32GetUserSessionState(a1, 1LL, v9, a4) + 64488);
-      CalcWindowRgn((__int64)v6, (__int64)v11, (v5 & 0x400) == 0);
+      v10 = *(HRGN *)(W32GetUserSessionState(a1, 1LL) + 64488);
+      CalcWindowRgn((__int64)v5, (__int64)v10, (v4 & 0x400) == 0);
     }
-    v12 = (unsigned __int64)v11;
-    if ( (v5 & 1) != 0 )
+    v11 = v10;
+    if ( (v4 & 1) != 0 )
     {
-      v13 = v6;
-      v14 = (__int64)v6;
-      if ( (*(_BYTE *)(*((_QWORD *)v6 + 5) + 27LL) & 0x20) == 0 )
+      v12 = v5;
+      v13 = (__int64)v5;
+      if ( (*(_BYTE *)(*((_QWORD *)v5 + 5) + 27LL) & 0x20) == 0 )
       {
         while ( 1 )
         {
-          v13 = (struct tagWND *)*((_QWORD *)v13 + 13);
-          if ( !v13 )
+          v12 = (struct tagWND *)*((_QWORD *)v12 + 13);
+          if ( !v12 )
           {
             break;
           }
-          v15 = *((_QWORD *)v13 + 5);
-          if ( (*(_BYTE *)(v15 + 31) & 0x30) != 0x10 )
+          v14 = *((_QWORD *)v12 + 5);
+          if ( (*(_BYTE *)(v14 + 31) & 0x30) != 0x10 )
           {
             return;
           }
-          v22 = *(_OWORD *)(v15 + 104);
-          PhysicalToLogicalInPlaceRect(v14, (int *)&v22);
-          left = v25.left;
-          right = v25.right;
-          if ( v25.left <= (int)v22 )
+          v21 = *(_OWORD *)(v14 + 104);
+          PhysicalToLogicalInPlaceRect(v13, (int *)&v21);
+          left = v24.left;
+          right = v24.right;
+          if ( v24.left <= (int)v21 )
           {
-            left = v22;
+            left = v21;
           }
-          v25.left = left;
-          if ( v25.right >= SDWORD2(v22) )
+          v24.left = left;
+          if ( v24.right >= SDWORD2(v21) )
           {
-            right = DWORD2(v22);
+            right = DWORD2(v21);
           }
-          v25.right = right;
+          v24.right = right;
           if ( left >= right )
           {
             return;
           }
-          top = v25.top;
-          bottom = v25.bottom;
-          if ( v25.top <= SDWORD1(v22) )
+          top = v24.top;
+          bottom = v24.bottom;
+          if ( v24.top <= SDWORD1(v21) )
           {
-            top = DWORD1(v22);
+            top = DWORD1(v21);
           }
-          v25.top = top;
-          if ( v25.bottom >= SHIDWORD(v22) )
+          v24.top = top;
+          if ( v24.bottom >= SHIDWORD(v21) )
           {
-            bottom = HIDWORD(v22);
+            bottom = HIDWORD(v21);
           }
-          v25.bottom = bottom;
+          v24.bottom = bottom;
           if ( top >= bottom )
           {
             return;
           }
-          if ( (*(_BYTE *)(*((_QWORD *)v13 + 5) + 27LL) & 0x20) != 0 )
+          if ( (*(_BYTE *)(*((_QWORD *)v12 + 5) + 27LL) & 0x20) != 0 )
           {
             break;
           }
-          v14 = (__int64)v13;
+          v13 = (__int64)v12;
         }
       }
-      v12 = (unsigned __int64)v11;
+      v11 = v10;
     }
   }
   else
   {
-    v21 = *(_QWORD *)(W32GetUserSessionState(a1, a2, v9, a4) + 64488);
-    SetEmptyRgn(v21);
-    v12 = v21;
+    v20 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 64488);
+    SetEmptyRgn(v20);
+    v11 = (HRGN)v20;
   }
-  InternalInvalidate2(v6, (__int64)v23, v12, (__int64)&v25, v5);
+  InternalInvalidate2(v5, (__int64)v22, v11, &v24, v4);
   if ( i )
   {
-    v6 = v24;
-    if ( v8 )
+    v5 = v23;
+    if ( v7 )
     {
-      GreDeleteObject(v8);
+      GreDeleteObject(v7);
     }
   }
-  if ( (v5 & 0x100) != 0 )
+  if ( (v4 & 0x100) != 0 )
   {
-    xxxInternalUpdateWindow(v6, (v5 & 0x40) == 0);
+    xxxInternalUpdateWindow(v5, (v4 & 0x40) == 0);
   }
-  else if ( (v5 & 0x200) != 0 )
+  else if ( (v4 & 0x200) != 0 )
   {
-    if ( (v5 & 0x40) == 0 )
+    if ( (v4 & 0x40) == 0 )
     {
-      v4 = (v5 & 0x80u) != 0 ? 32 : 4;
+      v3 = (v4 & 0x80u) != 0 ? 32 : 4;
     }
-    xxxDoSyncPaint(v6, v4);
+    xxxDoSyncPaint(v5, v3);
   }
 }

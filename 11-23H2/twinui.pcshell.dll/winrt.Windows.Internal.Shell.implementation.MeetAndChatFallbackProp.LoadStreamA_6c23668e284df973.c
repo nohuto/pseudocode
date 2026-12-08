@@ -52,7 +52,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatFall
              a1 + 24,
              (__int64)Async);
       *(_QWORD *)(a1 + 96) = v5;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v5) )
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
 LABEL_7:
         v6 = winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::Streams::IRandomAccessStreamWithContentType>>::await_resume(

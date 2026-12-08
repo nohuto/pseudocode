@@ -29,7 +29,7 @@ __int64 __fastcall PciBus_Start(__int64 a1, __int64 a2, __int64 a3)
   __int64 result; // rax
   __int64 v7; // rbx
   __int64 v8; // rdi
-  signed int v9; // ebp
+  int v9; // ebp
   __int64 v10; // r12
   __int64 *v11; // rcx
   unsigned int v12; // r15d
@@ -343,7 +343,7 @@ LABEL_59:
     goto LABEL_60;
   }
 LABEL_79:
-  PciCancelStateTransition(a3, 1, v9);
+  PciCancelStateTransition(a3, 1);
   if ( v5 )
   {
     PciThermalUnregisterDeviceInterface(*(_QWORD *)(a3 + 144));

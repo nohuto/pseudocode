@@ -30,9 +30,7 @@ NTSTATUS WheaAddHwErrorReportSectionDeviceDriver(
     return STATUS_INVALID_HANDLE;
   }
   ErrorSource = WheapGetErrorSource((__int64)&WheapErrorSourceTable, *(_DWORD *)(v6 + 12));
-  if ( !WheapErrDescIsDeviceDriver(
-          (unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL),
-          (__int64)(ErrorSource + 12)) )
+  if ( !WheapErrDescIsDeviceDriver((unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL)) )
   {
     return STATUS_DEVICE_REMOVED;
   }

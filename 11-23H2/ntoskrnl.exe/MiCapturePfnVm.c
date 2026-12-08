@@ -35,21 +35,18 @@ __int64 __fastcall MiCapturePfnVm(
   int v15; // ecx
   __int64 TopLevelPfn; // r13
   _DWORD *v17; // rbp
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // r9
   __int64 AnyMultiplexedVm; // rbx
-  _QWORD *v23; // rax
-  unsigned __int8 v24; // al
-  struct _KPRCB *v25; // r10
-  _DWORD *v26; // r8
-  int v27; // eax
-  bool v28; // zf
+  _QWORD *v20; // rax
+  unsigned __int8 v21; // al
+  struct _KPRCB *v22; // r10
+  _DWORD *v23; // r8
+  int v24; // eax
+  bool v25; // zf
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r8
-  int v32; // eax
-  int v33; // eax
+  int v29; // eax
+  int v30; // eax
 
   v8 = a5;
   v11 = *(_QWORD **)a1;
@@ -76,11 +73,7 @@ __int64 __fastcall MiCapturePfnVm(
     {
       TopLevelPfn = MiGetTopLevelPfn(a2);
       v17 = (_DWORD *)((*(_QWORD *)TopLevelPfn >> 13) & 0x7FFFFFFFFFF0LL | 0xFFFF800000000000uLL);
-      AnyMultiplexedVm = (unsigned __int64)(v17 + 416) & -(__int64)MiProcessSuitableForCombining(
-                                                                     (__int64)v17,
-                                                                     v18,
-                                                                     v19,
-                                                                     v20);
+      AnyMultiplexedVm = (unsigned __int64)(v17 + 416) & -(__int64)MiProcessSuitableForCombining((__int64)v17);
       if ( !v12 && ((v17[629] & 0x1000) != 0 || !MiCheckProcessCombineSequence((__int64)v17, *(_DWORD *)(a1 + 288))) )
       {
         AnyMultiplexedVm = 0LL;
@@ -109,11 +102,11 @@ __int64 __fastcall MiCapturePfnVm(
       AnyMultiplexedVm = (__int64)MiGetAnyMultiplexedVm(2);
       goto LABEL_12;
     }
-    v23 = MiReferenceOwningSession(a2);
-    if ( v23 )
+    v20 = MiReferenceOwningSession(a2);
+    if ( v20 )
     {
-      AnyMultiplexedVm = v23[171] + 192LL;
-      *a5 = (__int64)v23;
+      AnyMultiplexedVm = v20[171] + 192LL;
+      *a5 = (__int64)v20;
     }
     else
     {
@@ -132,10 +125,10 @@ LABEL_12:
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v32 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v13 + 1));
-        v28 = (v32 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v32;
-        if ( v28 )
+        v29 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v13 + 1));
+        v25 = (v29 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v29;
+        if ( v25 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
@@ -152,8 +145,8 @@ LABEL_12:
       {
         if ( *(_QWORD *)(*v8 + 2288) )
         {
-          LOBYTE(v33) = VmCheckPageCombine(*v8, v12);
-          return -(__int64)(v33 != 0) & AnyMultiplexedVm;
+          LOBYTE(v30) = VmCheckPageCombine(*v8, v12);
+          return -(__int64)(v30 != 0) & AnyMultiplexedVm;
         }
       }
     }
@@ -162,17 +155,17 @@ LABEL_12:
   _InterlockedAnd64((volatile signed __int64 *)(a2 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( (_DWORD)KiIrqlFlags )
   {
-    v24 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v24 <= 0xFu && (unsigned __int8)v13 <= 0xFu && v24 >= 2u )
+    v21 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v21 <= 0xFu && (unsigned __int8)v13 <= 0xFu && v21 >= 2u )
     {
-      v25 = KeGetCurrentPrcb();
-      v26 = v25->SchedulerAssist;
-      v27 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v13 + 1));
-      v28 = (v27 & v26[5]) == 0;
-      v26[5] &= v27;
-      if ( v28 )
+      v22 = KeGetCurrentPrcb();
+      v23 = v22->SchedulerAssist;
+      v24 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v13 + 1));
+      v25 = (v24 & v23[5]) == 0;
+      v23[5] &= v24;
+      if ( v25 )
       {
-        KiRemoveSystemWorkPriorityKick((__int64)v25);
+        KiRemoveSystemWorkPriorityKick((__int64)v22);
       }
     }
   }

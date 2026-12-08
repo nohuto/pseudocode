@@ -55,7 +55,7 @@ __int64 __fastcall CToastCenterExperienceManager::OnViewUncloaking(
       (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\toastcenterexperiencemanager.cpp",
       (const char *)(unsigned int)v9);
   }
-  v10 = CSingleViewShellExperience::ShowBorder((__int64)this + 16, 0, 0LL, 0LL, 0LL);
+  v10 = CSingleViewShellExperience::ShowBorder((__int64)this + 16, 0);
   if ( v10 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(

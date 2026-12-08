@@ -30,12 +30,10 @@
  *     HvUnlockHiveWriter
  */
 
-__int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __int16 *a2, __int64 a3)
+__int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __int16 *a2, int a3)
 {
   __int64 v3; // rax
-  int v5; // ebx
-  __int64 v6; // rcx
-  unsigned __int16 *v7; // r12
+  int v6; // ecx
   struct _PRIVILEGE_SET *v8; // r13
   int v9; // eax
   LARGE_INTEGER *v10; // r9
@@ -104,10 +102,8 @@ __int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __in
   v3 = *(_QWORD *)(BugCheckParameter3 + 64);
   LODWORD(v30) = 0;
   v32.QuadPart = 0LL;
-  v5 = a3;
   BugCheckParameter3a = 0LL;
-  v6 = *(unsigned int *)(v3 + 144);
-  v7 = a2;
+  v6 = *(_DWORD *)(v3 + 144);
   v8 = 0LL;
   v37 = 0LL;
   if ( (v6 & 1) != 0 )
@@ -123,7 +119,7 @@ __int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __in
   {
     return 0;
   }
-  if ( !(unsigned __int8)CmpAcquireShutdownRundown(v6, a2, a3) )
+  if ( !CmpAcquireShutdownRundown() )
   {
     v13 = -1073741431;
 LABEL_59:
@@ -139,7 +135,7 @@ LABEL_59:
     }
     return (unsigned int)v13;
   }
-  if ( (v5 & 0x400000) != 0
+  if ( (a3 & 0x400000) != 0
     && ExIsSoftBoot()
     && (unsigned __int64)(*(_QWORD *)(*(_QWORD *)(BugCheckParameter3 + 64) + 168LL) - 1LL) > 1 )
   {
@@ -155,7 +151,7 @@ LABEL_59:
   {
     goto LABEL_10;
   }
-  if ( !v7 )
+  if ( !a2 )
   {
     v15 = 0;
     *((_QWORD *)&v37 + 1) = v10 + 6;
@@ -168,13 +164,13 @@ LABEL_59:
       ++v15;
     }
     while ( v15 < 0x1Fu );
-    v7 = (unsigned __int16 *)&v37;
+    a2 = (unsigned __int16 *)&v37;
     LOWORD(v37) = 2 * v15;
   }
   if ( v12.QuadPart == 2 || v12.QuadPart != 1 && (*(_DWORD *)(BugCheckParameter3 + 4112) & 0x400) == 0 )
   {
     v32.LowPart = v11 | 2;
-    CmpClearKeyAccessBits(BugCheckParameter3, v7);
+    CmpClearKeyAccessBits(BugCheckParameter3, a2);
     CmpLockRegistry();
     HvLockHiveFlusherShared(BugCheckParameter3);
     HvLockHiveWriter(BugCheckParameter3);
@@ -260,7 +256,7 @@ LABEL_10:
               HvUnlockHiveWriter(BugCheckParameter3);
               HvUnlockHiveFlusherShared(BugCheckParameter3);
               CmpUnlockRegistry();
-              CmpLogReorganizeEvent(v7, v26, v25);
+              CmpLogReorganizeEvent(a2, v26, v25);
               if ( v25 < v26 )
               {
                 if ( CmpFirstReorganize )

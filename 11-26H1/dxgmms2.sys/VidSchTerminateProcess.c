@@ -13,11 +13,9 @@ __int64 __fastcall VidSchTerminateProcess(struct _VIDSCH_PROCESS *a1)
 {
   unsigned int v2; // edi
   DXGGLOBAL *Global; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  DXGGLOBAL *v6; // rax
-  __int64 v8; // rcx
-  __int64 v9; // r8
+  DXGGLOBAL *v4; // rax
+  __int64 v6; // rcx
+  __int64 v7; // r8
 
   if ( a1 )
   {
@@ -28,11 +26,11 @@ __int64 __fastcall VidSchTerminateProcess(struct _VIDSCH_PROCESS *a1)
       do
       {
         ++v2;
-        v6 = DXGGLOBAL::GetGlobal();
+        v4 = DXGGLOBAL::GetGlobal();
       }
-      while ( v2 < (unsigned int)DXGGLOBAL::GetMaximumGlobalAdapterCount(v6) );
+      while ( v2 < (unsigned int)DXGGLOBAL::GetMaximumGlobalAdapterCount(v4) );
     }
-    VidSchiProcessExitTelemetry(a1, v4, v5);
+    VidSchiProcessExitTelemetry((__m128i *)a1);
     ExFreePoolWithTag(*((PVOID *)a1 + 4), 0);
     ExFreePoolWithTag(*((PVOID *)a1 + 328), 0);
     if ( (struct _VIDSCH_PROCESS *)g_pVidSchSystemProcess == a1 )
@@ -47,9 +45,9 @@ __int64 __fastcall VidSchTerminateProcess(struct _VIDSCH_PROCESS *a1)
     WdLogSingleEntry1(1LL, -1073741811LL);
     WdLogGlobalForLineNumber = 3483;
     DxgkLogInternalTriageEvent(
-      v8,
+      v6,
       0x40000LL,
-      v9,
+      v7,
       (__int64)L"NULL pointer in pVidSchProcess, returning 0x%I64x",
       -1073741811LL,
       0LL,

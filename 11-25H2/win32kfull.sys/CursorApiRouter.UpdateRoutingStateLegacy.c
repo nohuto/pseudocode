@@ -16,28 +16,27 @@ __int64 __fastcall CursorApiRouter::UpdateRoutingStateLegacy(__int64 a1)
   __int64 result; // rax
   __int64 v4; // rdx
   __int64 v5; // rcx
-  bool v6; // zf
-  int v7; // eax
-  int v8; // eax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  bool v8; // zf
+  int v9; // eax
+  int v10; // eax
 
   v2 = 0;
   result = Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline();
   if ( (_DWORD)result )
   {
     if ( !*(_DWORD *)(W32GetUserSessionState(v5, v4) + 20272)
-      || (v6 = (unsigned __int8)IsInputProcessingActivated() == 0, v7 = 1, v6) )
+      || (v8 = (unsigned __int8)IsInputProcessingActivated() == 0, v9 = 1, v8) )
     {
-      v7 = 2;
+      v9 = 2;
     }
-    *(_DWORD *)(a1 + 40) = v7;
-    v8 = CursorApiRouter::CalcCursorSynchronization();
-    if ( *(_DWORD *)(a1 + 12) != v8 )
+    *(_DWORD *)(a1 + 40) = v9;
+    v10 = CursorApiRouter::CalcCursorSynchronization(v7, v6);
+    if ( *(_DWORD *)(a1 + 12) != v10 )
     {
-      *(_DWORD *)(a1 + 12) = v8;
-      InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode(v8 >= 1, v9, v10, v11);
+      *(_DWORD *)(a1 + 12) = v10;
+      InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode();
       return 1;
     }
     return v2;

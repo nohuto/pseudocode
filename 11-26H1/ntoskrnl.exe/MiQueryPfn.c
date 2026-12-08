@@ -30,7 +30,7 @@ char __fastcall MiQueryPfn(__int64 a1, __int64 a2)
     || (*(_DWORD *)(v3 - 0x21FFFFFFFFE0LL) & 0x8000000) != 0
     && ((unsigned __int64)(v3 - 0x220000000000LL) < 0xFFFFDE0000000000uLL
      || v3 - 0x220000000000LL >= (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-     || MiIsDecayPfn(v3 / 48, (__int64)((unsigned __int128)(v3 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+     || MiIsDecayPfn(v3 / 48)
      || (v4 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v8) == 9) )
   {
     v5 = 5;

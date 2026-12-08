@@ -39,32 +39,32 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall AudCPTraceLoggingErrorHelper(const char *a1, __int64 a2, __int64 a3)
+void __fastcall AudCPTraceLoggingErrorHelper(const char *a1)
 {
-  __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  int v6; // r10d
-  const unsigned __int16 *v7; // r11
-  int v8; // [rsp+40h] [rbp-18h] BYREF
-  const unsigned __int16 *v9; // [rsp+48h] [rbp-10h] BYREF
-  int v10; // [rsp+78h] [rbp+20h] BYREF
+  __int64 v1; // rcx
+  __int64 v2; // r8
+  __int64 v3; // r9
+  int v4; // r10d
+  const unsigned __int16 *v5; // r11
+  int v6; // [rsp+40h] [rbp-18h] BYREF
+  const unsigned __int16 *v7; // [rsp+48h] [rbp-10h] BYREF
+  int v8; // [rsp+78h] [rbp+20h] BYREF
 
   if ( (unsigned int)dword_1400C3478 > 2 )
   {
-    if ( tlgKeywordOn((__int64)&dword_1400C3478, 1LL, a3, (unsigned int)a3) )
+    if ( tlgKeywordOn((__int64)&dword_1400C3478, 1LL) )
     {
-      v10 = v5;
-      v8 = v6;
-      v9 = v7;
+      v8 = v3;
+      v6 = v4;
+      v7 = v5;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v3,
+        v1,
         byte_1400B0ED0,
-        v4,
-        v5,
-        &v9,
-        (__int64)&v8,
-        (__int64)&v10);
+        v2,
+        v3,
+        &v7,
+        (__int64)&v6,
+        (__int64)&v8);
     }
   }
 }

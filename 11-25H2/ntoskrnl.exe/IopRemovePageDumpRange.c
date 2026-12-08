@@ -90,7 +90,7 @@ __int64 __fastcall IopRemovePageDumpRange(__int64 a1, char *a2)
     {
       do
       {
-        if ( MmIsAddressValidEx(v8, 0LL) )
+        if ( MmIsAddressValidEx(v8) )
         {
           v14.QuadPart = (unsigned __int64)MmGetPhysicalAddress((PVOID)v8).QuadPart >> 12;
           if ( v14.QuadPart < v15[0] )

@@ -18,36 +18,32 @@
 
 __int64 __fastcall MiUnlockWsle(__int64 a1, unsigned __int64 a2, __int64 a3, unsigned int a4)
 {
-  __int64 *v8; // rbx
-  __int64 v9; // rdx
   unsigned int EffectivePagePriorityThread; // eax
-  unsigned __int8 v11; // dl
-  unsigned __int8 v12; // r9
+  unsigned __int8 v9; // dl
+  unsigned __int8 v10; // r9
   __int64 ContainingPageTable; // rax
-  __int64 v15; // rbx
-  int v16; // ebp
-  int v17; // [rsp+58h] [rbp+20h] BYREF
+  __int64 v13; // rbx
+  int v14; // ebp
+  int v15; // [rsp+58h] [rbp+20h] BYREF
 
   if ( *(__int64 *)(a3 + 40) < 0 && (*(_DWORD *)(a3 + 16) & 0x400LL) != 0 && (*(_DWORD *)(a1 + 184) & 0xF) == 0 )
   {
-    v15 = *((_QWORD *)qword_140E30208 + ((*(_QWORD *)(a3 + 40) >> 43) & 0x3FFLL));
-    MiReturnCommit(v15, 1uLL, 0);
-    _InterlockedDecrement64((volatile signed __int64 *)(v15 + 19632));
+    v13 = *((_QWORD *)qword_140E30208 + ((*(_QWORD *)(a3 + 40) >> 43) & 0x3FFLL));
+    MiReturnCommit(v13, 1uLL, 0);
+    _InterlockedDecrement64((volatile signed __int64 *)(v13 + 19632));
   }
-  v8 = (__int64 *)(((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-  v9 = *v8;
   if ( a4 )
   {
     MiGetWsleContents(a1, a2);
     if ( *(__int64 *)(a3 + 40) >= 0 )
     {
-      v17 = 0;
-      v16 = 1;
+      v15 = 0;
+      v14 = 1;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(a3 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v17);
+          KeYieldProcessorEx(&v15);
         }
         while ( *(__int64 *)(a3 + 24) < 0 );
       }
@@ -55,27 +51,26 @@ __int64 __fastcall MiUnlockWsle(__int64 a1, unsigned __int64 a2, __int64 a3, uns
     }
     else
     {
-      v16 = 0;
+      v14 = 0;
     }
     a4 = MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED(
            (volatile signed __int64 *)(((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL),
            CLFS_LSN_NULL_EXT,
            0);
-    if ( v16 )
+    if ( v14 )
     {
       _InterlockedAnd64((volatile signed __int64 *)(a3 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }
   }
   else
   {
-    LOBYTE(v9) = (v9 & 0x20) == 0;
-    EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)KeGetCurrentThread(), v9);
-    v12 = v11;
+    EffectivePagePriorityThread = MiGetEffectivePagePriorityThread((__int64)KeGetCurrentThread());
+    v10 = v9;
     if ( EffectivePagePriorityThread < 5 )
     {
-      v12 = 7;
+      v10 = 7;
     }
-    MiSetVaAgeList(a1, a2, 1uLL, v12);
+    MiSetVaAgeList(a1, a2, 1u, v10);
   }
   if ( a2 < 0xFFFF800000000000uLL )
   {
@@ -83,7 +78,7 @@ __int64 __fastcall MiUnlockWsle(__int64 a1, unsigned __int64 a2, __int64 a3, uns
     {
       MiUnlockPageTableCharges(48 * (*(_QWORD *)(a3 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL, 1);
     }
-    ContainingPageTable = MiGetContainingPageTable((unsigned __int64)v8);
+    ContainingPageTable = MiGetContainingPageTable(((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
     MiUnlockPageTableCharges(48 * ContainingPageTable - 0x220000000000LL, 2);
   }
   return a4;

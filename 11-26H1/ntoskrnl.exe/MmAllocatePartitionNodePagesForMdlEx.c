@@ -98,7 +98,7 @@ LABEL_5:
                                  0LL);
   if ( v19[0] )
   {
-    PsDereferencePartition(v16[32], 1867541837LL);
+    PsDereferencePartition(v16[32]);
   }
   return PagesForMdl;
 }

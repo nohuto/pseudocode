@@ -52,31 +52,30 @@ void __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementati
   __int64 (__fastcall ***v4)(_QWORD, GUID *, __int64); // rdi
   __int64 (__fastcall *v5)(_QWORD, GUID *, __int64); // rbx
   int v6; // eax
-  _QWORD *v7; // rax
-  __int64 v8; // rcx
-  winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *v9; // r13
+  __int64 v7; // rcx
+  winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *v8; // r13
   __int64 WindowIdAndTextSelectionRect; // rax
-  __int64 v11; // rcx
+  __int64 v10; // rcx
   __int64 ForegroundApplicationRect; // rax
-  __int64 v13; // rcx
-  HWND v14; // r8
+  __int64 v12; // rcx
+  HWND v13; // r8
   HWND InitialTargetWindowFromPoint; // rbx
   __int64 CaretPointFromWindowThread; // rax
-  HWND v17; // rcx
-  __int128 v18; // xmm0
-  winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *v19; // rcx
-  __int64 v20; // rcx
-  int v21; // edx
+  HWND v16; // rcx
+  __int128 v17; // xmm0
+  winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *v18; // rcx
+  __int64 v19; // rcx
+  int v20; // edx
   HWND *DropEndPointByTraversingParentChain; // rax
-  __int64 v23; // rcx
-  char v24; // bl
-  int v25; // edx
-  winrt::Windows::Foundation::IUnknown *v26; // rax
-  __int64 v27; // rbx
-  __int64 v28; // rcx
-  __int64 *v29; // rax
-  __int64 v30; // rdx
-  int v31; // [rsp+20h] [rbp-E8h]
+  __int64 v22; // rcx
+  char v23; // bl
+  int v24; // edx
+  winrt::Windows::Foundation::IUnknown *v25; // rax
+  __int64 v26; // rbx
+  __int64 v27; // rcx
+  __int64 *v28; // rax
+  __int64 v29; // rdx
+  int v30; // [rsp+20h] [rbp-E8h]
   wil::details::in1diag3 *retaddr; // [rsp+108h] [rbp+0h]
 
   v2 = (_WORD *)(a1 + 8);
@@ -101,7 +100,7 @@ void __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementati
           115LL,
           (__int64)"pcshell\\twinui\\dragdropsimulator\\lib\\dragdropsimulatorcomponent.cpp",
           (const char *)(unsigned int)v6,
-          v31);
+          v30);
       }
       winrt::implements<winrt::Windows::Internal::Shell::implementation::WindowTabHost,winrt::Windows::Internal::Shell::WindowTabHost,winrt::Windows::Internal::Shell::IWindowTabHost,winrt::immersive_shell_component,IApplicationViewChangeListener,IImmersiveSettingsCacheNotification,VirtualDesktopNotificationBase<IVirtualDesktopNotification>,winrt::cloaked<Windows::Internal::Shell::IWindowTabHostInternal>>::get_strong(
         *(_QWORD *)(a1 + 1441),
@@ -115,18 +114,17 @@ void __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementati
       *(_BYTE *)(a1 + 704) = 1;
       *(_BYTE *)(a1 + 712) = 0;
       *(_QWORD *)(a1 + 1424) = a1 - 112;
-      v7 = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt___JUhstring_4__experimental_std__U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
-             a1 - 112,
-             (_QWORD *)(a1 + 720),
-             a1 + 712);
-      *(_QWORD *)(a1 + 848) = v7;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)v7) )
+      *(_QWORD *)(a1 + 848) = ___await_transform_Uawaitable__1__resume_background_winrt__YA_XZ____promise_base_Upromise_type___coroutine_traits_U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt___JUhstring_4__experimental_std__U__IAsyncOperation_UIRandomAccessStream_Streams_Storage_Windows_winrt___Foundation_Windows_winrt__X_impl_winrt__QEAA_A_P__QEAUawaitable__1__resume_background_2_YA_XZ__Z(
+                                a1 - 112,
+                                (_QWORD *)(a1 + 720),
+                                a1 + 712);
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_7;
       }
       *v2 = 4;
       ___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std___experimental_std___Z(
-        v8,
+        v7,
         (void *)a1);
       return;
     case 4:
@@ -135,18 +133,18 @@ LABEL_7:
       *(_BYTE *)(a1 + 704) = 0;
       _lambda_5412139df090f220eeb5e1a31b6fef59_::operator()((__int64 *)(a1 + 688));
       DragDropSimulatorTelemetryProvider::OnSimulateDrop::~OnSimulateDrop((volatile signed __int32 **)(a1 + 352));
-      v9 = *(winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent **)(a1 + 1441);
+      v8 = *(winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent **)(a1 + 1441);
       WindowIdAndTextSelectionRect = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::GetWindowIdAndTextSelectionRect(
-                                       (__int64)v9,
+                                       (__int64)v8,
                                        a1 + 752);
-      v11 = *(_QWORD *)(WindowIdAndTextSelectionRect + 16);
-      *(_QWORD *)(a1 + 744) = v11;
+      v10 = *(_QWORD *)(WindowIdAndTextSelectionRect + 16);
+      *(_QWORD *)(a1 + 744) = v10;
       *(_OWORD *)(a1 + 728) = *(_OWORD *)WindowIdAndTextSelectionRect;
       ForegroundApplicationRect = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::GetForegroundApplicationRect(
-                                    v11,
+                                    v10,
                                     a1 + 800);
       *(_OWORD *)(a1 + 784) = *(_OWORD *)(ForegroundApplicationRect + 8);
-      v14 = *(HWND *)ForegroundApplicationRect;
+      v13 = *(HWND *)ForegroundApplicationRect;
       *(_QWORD *)(a1 + 776) = *(_QWORD *)ForegroundApplicationRect;
       InitialTargetWindowFromPoint = 0LL;
       if ( !*(_DWORD *)(a1 + 1457) )
@@ -154,30 +152,30 @@ LABEL_7:
         *(_OWORD *)(a1 + 784) = *(_OWORD *)(a1 + 728);
         if ( !*(_QWORD *)(a1 + 744) )
         {
-          if ( v14 )
+          if ( v13 )
           {
             CaretPointFromWindowThread = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::GetCaretPointFromWindowThread(
-                                           v13,
+                                           v12,
                                            a1 + 864,
-                                           v14);
-            v17 = *(HWND *)(CaretPointFromWindowThread + 16);
-            *(_QWORD *)(a1 + 840) = v17;
-            v18 = *(_OWORD *)CaretPointFromWindowThread;
+                                           v13);
+            v16 = *(HWND *)(CaretPointFromWindowThread + 16);
+            *(_QWORD *)(a1 + 840) = v16;
+            v17 = *(_OWORD *)CaretPointFromWindowThread;
             *(_OWORD *)(a1 + 824) = *(_OWORD *)CaretPointFromWindowThread;
-            if ( v17 )
+            if ( v16 )
             {
-              InitialTargetWindowFromPoint = v17;
-              *(_OWORD *)(a1 + 784) = v18;
+              InitialTargetWindowFromPoint = v16;
+              *(_OWORD *)(a1 + 784) = v17;
             }
           }
         }
       }
       *(_DWORD *)(a1 + 888) = (*(_DWORD *)(a1 + 784) + *(_DWORD *)(a1 + 792)) / 2;
-      v19 = (winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *)HIDWORD(*(_QWORD *)(a1 + 792));
-      *(_DWORD *)(a1 + 892) = (int)((_DWORD)v19 + HIDWORD(*(_QWORD *)(a1 + 784))) / 2;
+      v18 = (winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *)HIDWORD(*(_QWORD *)(a1 + 792));
+      *(_DWORD *)(a1 + 892) = (int)((_DWORD)v18 + HIDWORD(*(_QWORD *)(a1 + 784))) / 2;
       if ( InitialTargetWindowFromPoint
         || (InitialTargetWindowFromPoint = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::GetInitialTargetWindowFromPoint(
-                                             v19,
+                                             v18,
                                              (const struct tagPOINT *)(a1 + 888),
                                              *(HWND *)(a1 + 776),
                                              *(HWND *)(a1 + 744))) != 0LL )
@@ -185,7 +183,7 @@ LABEL_7:
         *(_QWORD *)(a1 + 904) = 0LL;
         *(_QWORD *)(a1 + 912) = 0LL;
         DropEndPointByTraversingParentChain = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::GetDropEndPointByTraversingParentChain(
-                                                v9,
+                                                v8,
                                                 (HWND *)(a1 + 952),
                                                 InitialTargetWindowFromPoint);
         *(_QWORD *)(a1 + 928) = a1 + 920;
@@ -195,11 +193,11 @@ LABEL_7:
           (_QWORD **)(a1 + 928),
           DropEndPointByTraversingParentChain);
         std::tuple<wil::com_ptr_t<IPrivDragDrop,wil::err_exception_policy>,wil::com_ptr_t<IDropTarget,wil::err_exception_policy>,HWND__ *>::~tuple<wil::com_ptr_t<IPrivDragDrop,wil::err_exception_policy>,wil::com_ptr_t<IDropTarget,wil::err_exception_policy>,HWND__ *>(a1 + 952);
-        v24 = 0;
+        v23 = 0;
         if ( *(_QWORD *)(a1 + 904) )
         {
-          v24 = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::DropDataOnWin32EndPoint(
-                  v23,
+          v23 = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::DropDataOnWin32EndPoint(
+                  v22,
                   (__int64 *)(a1 + 904),
                   (__int64 *)(a1 + 336),
                   *(_QWORD *)(a1 + 920),
@@ -215,28 +213,28 @@ LABEL_7:
           *(_QWORD *)(a1 + 1304) = a1 + 976;
           *(_OWORD *)(a1 + 1312) = *(_OWORD *)(a1 + 1296);
           *(_BYTE *)(a1 + 1328) = 1;
-          v26 = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::DropDataOnUwpEndPointAsync(
+          v25 = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::DropDataOnUwpEndPointAsync(
                   *(_QWORD *)(a1 + 1441),
                   (winrt::Windows::Foundation::IUnknown *)(a1 + 1336),
                   a1 + 912,
                   a1 + 336,
                   a1 + 888,
                   *(_BYTE *)(a1 + 1461));
-          v27 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint,bool>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::await_transform<winrt::Windows::Foundation::IAsyncOperation<unsigned int>>(
+          v26 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint,bool>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::await_transform<winrt::Windows::Foundation::IAsyncOperation<unsigned int>>(
                   *(_QWORD *)(a1 + 1424),
                   a1 + 1344,
-                  (__int64)v26);
-          *(_QWORD *)(a1 + 1408) = v27;
-          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v27) )
+                  (__int64)v25);
+          *(_QWORD *)(a1 + 1408) = v26;
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
           {
             *v2 = 6;
             winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint,bool>::promise_type>(
-              v27,
+              v26,
               (void (__fastcall **)(_QWORD))a1);
             return;
           }
 LABEL_22:
-          v24 = winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>>::await_resume(*(_QWORD *)(a1 + 1408));
+          v23 = winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>>::await_resume(*(_QWORD *)(a1 + 1408));
           winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncAction>::~notify_awaiter<winrt::Windows::Foundation::IAsyncAction>((volatile __int64 **)(a1 + 1344));
           winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 1336));
           *(_BYTE *)(a1 + 1328) = 0;
@@ -246,18 +244,18 @@ LABEL_22:
         else
         {
           *(_DWORD *)(a1 + 1376) = -2147467259;
-          DragDropSimulatorTelemetryProvider::FailureTrace<char const (&)[31],long>(v23, (_DWORD *)(a1 + 1376));
+          DragDropSimulatorTelemetryProvider::FailureTrace<char const (&)[31],long>(v22, (_DWORD *)(a1 + 1376));
         }
         wil::ActivityBase<DragDropSimulatorTraceLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::Stop(
           a1 + 16,
-          v25);
-        if ( (v24 & 7) == 0 )
+          v24);
+        if ( (v23 & 7) == 0 )
         {
           *(_DWORD *)(a1 + 1380) = 0;
-          DragDropSimulatorTelemetryProvider::FailureTrace<char const (&)[27],long>(v28, (_DWORD *)(a1 + 1380));
+          DragDropSimulatorTelemetryProvider::FailureTrace<char const (&)[27],long>(v27, (_DWORD *)(a1 + 1380));
         }
         *(_QWORD *)(a1 + 1424) = a1 - 112;
-        *(_BYTE *)(a1 - 112 + 96) = (v24 & 7) != 0;
+        *(_BYTE *)(a1 - 112 + 96) = (v23 & 7) != 0;
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)(a1 + 912));
         wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)(a1 + 904));
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowTabHost>::release_ref((__int64 *)(a1 + 344));
@@ -267,10 +265,10 @@ LABEL_22:
       else
       {
         *(_DWORD *)(a1 + 896) = -2147467259;
-        DragDropSimulatorTelemetryProvider::FailureTrace<char const (&)[28],long>(v20, (_DWORD *)(a1 + 896));
+        DragDropSimulatorTelemetryProvider::FailureTrace<char const (&)[28],long>(v19, (_DWORD *)(a1 + 896));
         wil::ActivityBase<DragDropSimulatorTraceLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::Stop(
           a1 + 16,
-          v21);
+          v20);
         *(_QWORD *)(a1 + 1424) = a1 - 112;
         *(_BYTE *)(a1 - 112 + 96) = 0;
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowTabHost>::release_ref((__int64 *)(a1 + 344));
@@ -278,14 +276,14 @@ LABEL_22:
         DragDropSimulatorTelemetryProvider::OnSimulateDrop::~OnSimulateDrop((volatile signed __int32 **)(a1 + 16));
       }
       *(_QWORD *)(a1 + 1424) = a1 - 112;
-      v29 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
+      v28 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,CLauncherTipContextMenu *,tagRECT>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>>,void>::final_suspend(
               a1 - 112,
               (_QWORD *)(a1 + 1400));
-      *(_QWORD *)(a1 + 1392) = v29;
+      *(_QWORD *)(a1 + 1392) = v28;
       *v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint,bool>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
-              v29,
-              v30) )
+              v28,
+              v29) )
       {
 LABEL_27:
         *(_QWORD *)(a1 + 1424) = a1 - 112;

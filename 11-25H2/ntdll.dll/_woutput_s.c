@@ -93,7 +93,7 @@ __int64 __fastcall woutput_s(__int64 a1, unsigned __int16 *a2, int *a3)
   v7 = a3;
   v69 = 0;
   memset_thunk_772440563353939046(v71, 0, 0x400uLL);
-  v9 = 0LL;
+  LODWORD(v9) = 0;
   v62[0] = 0;
   v63 = 0;
   if ( !a1 || !a2 )
@@ -362,7 +362,7 @@ LABEL_118:
                         {
                           v45 = safecrt_mbtowc(v62, v43, _mb_cur_max);
                           v35 = v70;
-                          v9 = 0LL;
+                          LODWORD(v9) = 0;
                           v44 -= (v45 == 2) + 1;
                           if ( v45 <= 0 )
                           {
@@ -436,7 +436,7 @@ LABEL_56:
                 v64[0] = v24;
                 v64[1] = v9;
                 v25 = safecrt_mbtowc(v71, v64, _mb_cur_max);
-                v9 = 0LL;
+                LODWORD(v9) = 0;
                 if ( v25 < 0 )
                 {
                   v69 = 1;
@@ -724,6 +724,6 @@ LABEL_207:
     return (unsigned int)v11;
   }
 LABEL_211:
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, v9);
+  invalid_parameter();
   return 0xFFFFFFFFLL;
 }

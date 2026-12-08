@@ -28,7 +28,7 @@ NTSTATUS RtlAddResourceAttributeAce(
 {
   NTSTATUS v11; // ebx
   int v12; // ecx
-  __int64 AclRevision; // rdx
+  int AclRevision; // edx
   unsigned int *v14; // rdi
   unsigned int *Pool2; // rax
   size_t v16; // r13
@@ -88,7 +88,7 @@ NTSTATUS RtlAddResourceAttributeAce(
   v30 = AclRevision;
   if ( (AceFlags & 0xFFFFFFE0) != 0
     || AccessMask
-    || !RtlpValidAttributeInfo((__int64)AttributeInfo, AclRevision)
+    || !RtlpValidAttributeInfo((__int64)AttributeInfo)
     || AttributeInfo->AttributeCount != 1 )
   {
     return STATUS_INVALID_PARAMETER;

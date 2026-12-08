@@ -10,33 +10,33 @@
  */
 
 // Hidden C++ exception states: #wind=2
-_QWORD *__fastcall std::map<HWND__ *,std::vector<unsigned int>>::operator[](__int64 *a1, __int64 *a2)
+__int64 __fastcall std::map<HWND__ *,std::vector<unsigned int>>::operator[](__int64 *a1, __int64 *a2)
 {
-  __int64 *v3; // rax
-  _QWORD *v4; // rbx
+  __int64 v3; // rax
+  __int64 v4; // rbx
   _QWORD *v5; // rax
   __int128 v7; // [rsp+30h] [rbp-48h] BYREF
   __int64 v8; // [rsp+40h] [rbp-38h]
   __int64 v9; // [rsp+48h] [rbp-30h] BYREF
   __int128 v10; // [rsp+50h] [rbp-28h] BYREF
   __int64 v11; // [rsp+60h] [rbp-18h]
-  _QWORD *v12; // [rsp+80h] [rbp+8h] BYREF
+  __int64 v12; // [rsp+80h] [rbp+8h] BYREF
 
-  v3 = *(__int64 **)(*a1 + 8);
-  v4 = (_QWORD *)*a1;
-  while ( !*((_BYTE *)v3 + 25) )
+  v3 = *(_QWORD *)(*a1 + 8);
+  v4 = *a1;
+  while ( !*(_BYTE *)(v3 + 25) )
   {
-    if ( v3[4] >= (unsigned __int64)*a2 )
+    if ( *(_QWORD *)(v3 + 32) >= (unsigned __int64)*a2 )
     {
       v4 = v3;
-      v3 = (__int64 *)*v3;
+      v3 = *(_QWORD *)v3;
     }
     else
     {
-      v3 = (__int64 *)v3[2];
+      v3 = *(_QWORD *)(v3 + 16);
     }
   }
-  if ( v4 == (_QWORD *)*a1 || (unsigned __int64)*a2 < v4[4] )
+  if ( v4 == *a1 || (unsigned __int64)*a2 < *(_QWORD *)(v4 + 32) )
   {
     v9 = *a2;
     v10 = 0LL;
@@ -48,7 +48,7 @@ _QWORD *__fastcall std::map<HWND__ *,std::vector<unsigned int>>::operator[](__in
            &v9);
     std::_Tree<std::_Tmap_traits<HWND__ *,std::vector<unsigned int>,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,std::vector<unsigned int>>>,0>>::_Insert_hint<std::pair<HWND__ * const,std::vector<unsigned int>> &,std::_Tree_node<std::pair<HWND__ * const,std::vector<unsigned int>>,void *> *>(
       a1,
-      (__int64 *)&v12,
+      &v12,
       v4,
       v5 + 4,
       (__int64)v5);
@@ -56,5 +56,5 @@ _QWORD *__fastcall std::map<HWND__ *,std::vector<unsigned int>>::operator[](__in
     std::vector<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>>>>::_Tidy((__int64 *)&v10);
     std::vector<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>>>>>>::_Tidy((__int64 *)&v7);
   }
-  return v4 + 5;
+  return v4 + 40;
 }

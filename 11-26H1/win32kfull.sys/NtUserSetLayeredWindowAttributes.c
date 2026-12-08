@@ -21,11 +21,7 @@ BOOL NtUserSetLayeredWindowAttributes(HWND WindowHandle, COLORREF Key, BYTE Alph
   struct tagWND *v13; // rsi
   NTSTATUS v14; // eax
   __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v21; // rdx
+  __int64 v17; // rdx
   ULONG_PTR BugCheckParameter3[5]; // [rsp+20h] [rbp-28h] BYREF
 
   v8 = EnterCrit(0LL, 0LL);
@@ -51,12 +47,12 @@ BOOL NtUserSetLayeredWindowAttributes(HWND WindowHandle, COLORREF Key, BYTE Alph
   {
     UserSetLastStatus(v14, 1);
 LABEL_12:
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v21);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v17);
     goto LABEL_10;
   }
-  if ( (Flags & 2) != 0 && (unsigned int)WindowHasShadow(v13, v15, v16, v17) )
+  if ( (Flags & 2) != 0 && (unsigned int)WindowHasShadow(v13) )
   {
-    zzzUpdateShadowAlpha(v13, v15, v18, v19);
+    zzzUpdateShadowAlpha(v13, v15);
   }
   Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
   v12 = 1;

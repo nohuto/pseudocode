@@ -428,7 +428,7 @@ LABEL_51:
       v38 = ZeroPte | 0x8000000000000000uLL;
     }
     *v23 = v38;
-    MiWritePteShadow((__int64)v23, v38);
+    MiWritePteShadow((__int64)v23);
 LABEL_52:
     v17 = (_QWORD *)v51;
     v24 += 6;

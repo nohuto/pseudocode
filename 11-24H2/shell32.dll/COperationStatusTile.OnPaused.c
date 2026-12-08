@@ -18,48 +18,48 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall COperationStatusTile::OnPaused(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnPaused(COperationStatusTile *this)
 {
-  COperationStatusTile *v3; // rbx
-  __int64 v4; // rcx
-  __int64 v5; // rbp
+  COperationStatusTile *v2; // rbx
+  __int64 v3; // rcx
+  __int64 v4; // rbp
   __int64 Int; // rax
-  __int64 v7; // rsi
-  COperationStatusTile *v8; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v6; // rsi
+  COperationStatusTile *v7; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (COperationStatusTile *)((char *)this - 56);
-  v8 = (COperationStatusTile *)((char *)this - 56);
+  v2 = (COperationStatusTile *)((char *)this - 56);
+  v7 = (COperationStatusTile *)((char *)this - 56);
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v8, a2, 6LL) )
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v7) )
   {
     if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
     {
       McTemplateU0qq_EtwEventWriteTransfer(
-        v4,
+        v3,
         &OperationManager_Paused_Info,
         *((unsigned int *)this + 41),
         *((_DWORD *)this + 40));
     }
-    COperationStatusTile::_SetIndeterminateMode(v3, 0);
-    COperationStatusTile::_SetPauseButtonEnabled(v3, 1);
-    COperationStatusTile::_SetPauseButtonPausedOrResuming(v3);
-    COperationStatusTile::_SetCancelButtonEnabled(v3, 1);
+    COperationStatusTile::_SetIndeterminateMode(v2, 0);
+    COperationStatusTile::_SetPauseButtonEnabled(v2, 1);
+    COperationStatusTile::_SetPauseButtonPausedOrResuming(v2);
+    COperationStatusTile::_SetCancelButtonEnabled(v2, 1);
     if ( *((_BYTE *)this + 473) )
     {
-      COperationStatusTile::_SetFocusOnPauseOrCancelButton((struct DirectUI::Element **)v3);
+      COperationStatusTile::_SetFocusOnPauseOrCancelButton((struct DirectUI::Element **)v2);
     }
-    COperationStatusTile::_SetProgressToPause((OperationTileElement **)v3);
-    v5 = *((_QWORD *)this + 12);
+    COperationStatusTile::_SetProgressToPause((OperationTileElement **)v2);
+    v4 = *((_QWORD *)this + 12);
     Int = DirectUI::Value::CreateInt(*((unsigned int *)this + 111), 0LL);
-    v7 = Int;
+    v6 = Int;
     if ( Int )
     {
-      DirectUI::Element::SetValue(v5, (__int64)OperationTileElement::ProgressPositionProp, 1LL, Int);
-      DirectUI::Value::Release(v7);
+      DirectUI::Element::SetValue(v4, (__int64)OperationTileElement::ProgressPositionProp, 1LL, Int);
+      DirectUI::Value::Release(v6);
     }
-    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v3);
+    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v2);
     COperationStatusTileProgressTimer::_SuspendCore(*((COperationStatusTileProgressTimer **)this + 16), 0);
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 38) + 88LL))(*((_QWORD *)this + 38));
   }
-  COperationStatusTile::Release(v8);
+  COperationStatusTile::Release(v7);
 }

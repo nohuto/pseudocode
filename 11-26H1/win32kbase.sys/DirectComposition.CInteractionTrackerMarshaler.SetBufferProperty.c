@@ -83,7 +83,7 @@ LABEL_29:
           v28 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(
                   (DirectComposition::CApplicationChannel *)a2,
                   a4[2 * v26]);
-          if ( !v28 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v28 + 9), 81, v28) )
+          if ( !v28 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v28 + 9), 81) )
           {
             goto LABEL_17;
           }
@@ -98,7 +98,7 @@ LABEL_29:
             v32 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(
                     (DirectComposition::CApplicationChannel *)a2,
                     v31);
-            if ( v32 && DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v32 + 9), 64, v32) )
+            if ( v32 && DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v32 + 9), 64) )
             {
               *(_QWORD *)(*(_QWORD *)(a1 + 368) + 16LL * (unsigned int)v26 + 8) = v33;
               DirectComposition::CResourceMarshaler::AddRef(*(DirectComposition::CResourceMarshaler **)(*(_QWORD *)(a1 + 368) + 16LL * (unsigned int)v26 + 8));

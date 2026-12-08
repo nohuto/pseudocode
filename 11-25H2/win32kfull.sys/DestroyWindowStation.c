@@ -7,45 +7,45 @@
  *     ?IS_USERCRIT_OWNED_EXCLUSIVE@@YA_NXZ
  */
 
-__int64 __fastcall DestroyWindowStation(__int64 a1, __int64 a2)
+__int64 __fastcall DestroyWindowStation(__int64 a1)
 {
-  __int64 v2; // rsi
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  bool v6; // bl
-  __int64 v7; // rdx
-  __int64 v8; // rcx
+  __int64 v1; // rsi
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  bool v5; // bl
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   _QWORD **i; // rdi
-  __int64 v10; // r8
-  _QWORD *v11; // rax
+  __int64 v9; // r8
+  _QWORD *v10; // rax
 
-  v2 = *(_QWORD *)(a1 + 24);
+  v1 = *(_QWORD *)(a1 + 24);
   if ( *(_DWORD *)(a1 + 36) == 1 )
   {
-    v6 = IS_USERCRIT_OWNED_EXCLUSIVE(a1, a2);
-    if ( !v6 )
+    v5 = IS_USERCRIT_OWNED_EXCLUSIVE();
+    if ( !v5 )
     {
       EnterCrit(1LL, 0LL);
     }
-    for ( i = (_QWORD **)(W32GetUserSessionState(v5, v4) + 51032); ; i = (_QWORD **)(v11 + 1) )
+    for ( i = (_QWORD **)(W32GetUserSessionState(v4, v3) + 51032); ; i = (_QWORD **)(v10 + 1) )
     {
-      v11 = *i;
+      v10 = *i;
       if ( !*i )
       {
         break;
       }
-      if ( (_QWORD *)v2 == v11 )
+      if ( (_QWORD *)v1 == v10 )
       {
         DeferrableUnlockObjectAssignment<tagWINDOWSTATION>(i);
-        *i = *(_QWORD **)(v2 + 8);
-        *(_QWORD *)(v2 + 8) = 0LL;
+        *i = *(_QWORD **)(v1 + 8);
+        *(_QWORD *)(v1 + 8) = 0LL;
         break;
       }
     }
-    *(_DWORD *)(v2 + 64) |= 0x100u;
-    if ( !v6 )
+    *(_DWORD *)(v1 + 64) |= 0x100u;
+    if ( !v5 )
     {
-      UserSessionSwitchLeaveCritWithNonPaged(v8, v7, v10);
+      UserSessionSwitchLeaveCritWithNonPaged(v7, v6, v9);
     }
   }
   return 0LL;

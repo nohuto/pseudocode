@@ -20,7 +20,7 @@ __int64 __fastcall MiFormFullImageName(unsigned __int16 *a1, const STRING *a2, S
   v4 = a2->Length + 2 + *a1;
   v6 = v4;
   a3->MaximumLength = v4;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = (char *)ExAllocatePoolMm(256LL, v6, 1413770573LL, CurrentProcessorColor | 0x80000000);
   a3->Buffer = PoolMm;
   if ( !PoolMm )

@@ -16,7 +16,7 @@ __int64 __fastcall KiQueryIptSupport(__int64 a1, __int64 a2)
 
   if ( a1 && a2 )
   {
-    if ( KiXSavesManagesIpt(a1, a2, a1, 0LL) )
+    if ( KiXSavesManagesIpt() )
     {
       *v3 = 1;
       v5 = SharedUserData.XState.AllFeatures[8];

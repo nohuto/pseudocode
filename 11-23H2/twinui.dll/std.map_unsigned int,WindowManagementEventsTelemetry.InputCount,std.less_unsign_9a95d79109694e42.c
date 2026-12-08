@@ -8,15 +8,15 @@
  *     __security_check_cookie
  */
 
-_QWORD *__fastcall std::map<unsigned int,WindowManagementEventsTelemetry::InputCount>::operator[](
+__int64 __fastcall std::map<unsigned int,WindowManagementEventsTelemetry::InputCount>::operator[](
         __int64 *a1,
         _DWORD *a2)
 {
   int *v2; // r10
   __int64 *v3; // r11
-  _QWORD *v4; // r8
+  __int64 v4; // r8
   int v5; // eax
-  _QWORD *v7; // [rsp+20h] [rbp-58h] BYREF
+  __int64 v7; // [rsp+20h] [rbp-58h] BYREF
   int v8; // [rsp+28h] [rbp-50h] BYREF
   __int128 v9; // [rsp+2Ch] [rbp-4Ch]
   __int64 v10; // [rsp+3Ch] [rbp-3Ch]
@@ -27,18 +27,18 @@ _QWORD *__fastcall std::map<unsigned int,WindowManagementEventsTelemetry::InputC
     &v7,
     a2);
   v4 = v7;
-  if ( v7 == (_QWORD *)*v3 || (unsigned int)*v2 < *((_DWORD *)v7 + 7) )
+  if ( v7 == *v3 || (unsigned int)*v2 < *(_DWORD *)(v7 + 28) )
   {
     v11 = 0LL;
     v5 = *v2;
     v9 = 0LL;
     v8 = v5;
     v10 = 0LL;
-    v4 = (_QWORD *)*std::_Tree<std::_Tmap_traits<unsigned int,WindowManagementEventsTelemetry::InputCount,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,WindowManagementEventsTelemetry::InputCount>>,0>>::insert<std::pair<unsigned int,WindowManagementEventsTelemetry::InputCount>>(
-                      v3,
-                      (__int64 *)&v7,
-                      v7,
-                      (__int64)&v8);
+    v4 = *std::_Tree<std::_Tmap_traits<unsigned int,WindowManagementEventsTelemetry::InputCount,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,WindowManagementEventsTelemetry::InputCount>>,0>>::insert<std::pair<unsigned int,WindowManagementEventsTelemetry::InputCount>>(
+            v3,
+            &v7,
+            v7,
+            (__int64)&v8);
   }
-  return v4 + 4;
+  return v4 + 32;
 }

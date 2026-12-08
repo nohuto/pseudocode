@@ -95,7 +95,7 @@ __int64 __fastcall lambda_da86ed8d661c25183b18c02454e8bd0c_::operator()(__int64 
     goto LABEL_52;
   }
   v4 = (_QWORD *)(a1 + 16);
-  v5 = std::wstring::find(a1 + 16, (__int64)L"ViewIdForInputKind:", 0LL);
+  v5 = std::wstring::find(a1 + 16, (__int64)L"ViewIdForInputKind:");
   v6 = -1LL;
   v7 = a1 + 16;
   if ( v5 == -1 )

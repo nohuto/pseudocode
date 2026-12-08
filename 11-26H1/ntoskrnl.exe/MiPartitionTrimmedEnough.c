@@ -117,7 +117,7 @@ LABEL_18:
           && **(_DWORD **)&qword_140E369A0
           && tlgKeywordOn(*(__int64 *)&qword_140E369A0, 1LL) )
         {
-          MiLogContinueTrim(v17, a1, a2);
+          MiLogContinueTrim(v17, a1);
         }
         ExAcquireSpinLockExclusive(v11);
         return 0LL;

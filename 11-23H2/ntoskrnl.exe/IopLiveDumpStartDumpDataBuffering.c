@@ -18,9 +18,9 @@ __int64 __fastcall IopLiveDumpStartDumpDataBuffering(__int64 a1)
 
   v6 = 0LL;
   KdDecodeDataBlock();
-  IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_BUFFERING_START);
+  IopLiveDumpTrace();
   IopLiveDumpInitiateCorralStateChange(a1 + 312, 4, &v6);
-  IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_BUFFERING_END);
+  IopLiveDumpTrace();
   if ( KdpBootedNodebug )
   {
     v2 = KiWaitNever;

@@ -46,7 +46,7 @@ void __fastcall PnprQuiesceProcessorDpc(
   signed __int32 v20; // eax
   signed __int32 v21; // ett
   _PROCESSOR_NUMBER ProcNumber; // [rsp+20h] [rbp-60h] BYREF
-  int v23; // [rsp+24h] [rbp-5Ch] BYREF
+  int v23; // [rsp+24h] [rbp-5Ch]
   unsigned __int64 v24; // [rsp+28h] [rbp-58h] BYREF
   __int64 v25; // [rsp+30h] [rbp-50h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+38h] [rbp-48h] BYREF
@@ -104,7 +104,7 @@ void __fastcall PnprQuiesceProcessorDpc(
                 (__int64)BugCheckParameter3) >= 0;
   }
   KeSaveProcessorSpecificFeatures(&v24);
-  if ( (int)HalGetProcessorIdByNtNumber(v4, (__int64)&v23) < 0 )
+  if ( (int)HalGetProcessorIdByNtNumber(v4) < 0 )
   {
 LABEL_63:
     __fastfail(5u);

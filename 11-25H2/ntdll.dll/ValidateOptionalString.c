@@ -6,11 +6,11 @@
  *     ValidateStringParameter
  */
 
-__int64 __fastcall ValidateOptionalString(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall ValidateOptionalString(__int64 a1)
 {
   if ( a1 )
   {
-    return ValidateStringParameter(a1, a2, a3);
+    return ValidateStringParameter(a1);
   }
   else
   {

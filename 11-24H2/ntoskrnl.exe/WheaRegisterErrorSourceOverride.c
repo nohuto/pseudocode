@@ -42,7 +42,7 @@ NTSTATUS WheaRegisterErrorSourceOverride(
   v7 = (volatile signed __int32 *)((char *)&WheapSourceConfigOverride + 64 * Type);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire((__int64)v7, 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)v7, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64(v7, 0LL) )
   {

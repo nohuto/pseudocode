@@ -30,7 +30,7 @@ void __fastcall tson::input_archive::process<winrt::Windows::Internal::Shell::Ta
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v5) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v5, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v5);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v6, 4uLL);
     v4 = v6;
   }

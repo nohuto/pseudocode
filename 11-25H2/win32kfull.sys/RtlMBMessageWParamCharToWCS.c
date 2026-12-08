@@ -13,56 +13,58 @@ __int64 __fastcall RtlMBMessageWParamCharToWCS(int a1, CHAR *a2)
 {
   unsigned __int64 v2; // rsi
   BOOL v3; // r14d
-  unsigned int v6; // ebp
-  int v7; // ebx
-  int v8; // ebx
+  __int64 v6; // rdx
+  _BYTE *v7; // rcx
+  unsigned int v8; // ebp
   int v9; // ebx
   int v10; // ebx
   int v11; // ebx
   int v12; // ebx
   int v13; // ebx
   int v14; // ebx
-  unsigned __int64 v15; // rcx
-  unsigned int v16; // eax
+  int v15; // ebx
+  int v16; // ebx
+  unsigned __int64 v17; // rcx
+  unsigned int v18; // eax
   unsigned int UnicodeString; // [rsp+60h] [rbp+8h] BYREF
 
   v2 = *(unsigned __int16 *)a2;
   UnicodeString = 0;
   v3 = 0;
-  v6 = (unsigned __int16)THREAD_CODEPAGE();
-  v7 = a1 - 47;
-  if ( v7 )
+  v8 = (unsigned __int16)THREAD_CODEPAGE();
+  v9 = a1 - 47;
+  if ( v9 )
   {
-    v8 = v7 - 157;
-    if ( v8 )
+    v10 = v9 - 157;
+    if ( v10 )
     {
-      v9 = v8 - 54;
-      if ( v9 )
+      v11 = v10 - 54;
+      if ( v11 )
       {
-        v10 = v9 - 1;
-        if ( !v10 )
-        {
-          goto LABEL_15;
-        }
-        v11 = v10 - 3;
-        if ( !v11 )
-        {
-          goto LABEL_15;
-        }
         v12 = v11 - 1;
         if ( !v12 )
         {
           goto LABEL_15;
         }
-        v13 = v12 - 8;
-        if ( v13 )
+        v13 = v12 - 3;
+        if ( !v13 )
         {
-          v14 = v13 - 17;
-          if ( !v14 )
+          goto LABEL_15;
+        }
+        v14 = v13 - 1;
+        if ( !v14 )
+        {
+          goto LABEL_15;
+        }
+        v15 = v14 - 8;
+        if ( v15 )
+        {
+          v16 = v15 - 17;
+          if ( !v16 )
           {
             goto LABEL_15;
           }
-          if ( v14 != 358 )
+          if ( v16 != 358 )
           {
             return 1LL;
           }
@@ -70,36 +72,38 @@ __int64 __fastcall RtlMBMessageWParamCharToWCS(int a1, CHAR *a2)
       }
       else
       {
-        v3 = (**(_BYTE **)(W32GetUserSessionState() + 21056) & 2) != 0 && (*(_QWORD *)a2 & 0x80000000LL) != 0;
+        v7 = *(_BYTE **)(W32GetUserSessionState(v7, v6) + 21056);
+        LOBYTE(v7) = (*v7 & 2) != 0;
+        v3 = ((unsigned __int8)v7 & ((*(_QWORD *)a2 & 0x80000000LL) != 0)) != 0;
       }
-      if ( (**(_DWORD **)(W32GetUserSessionState() + 21056) & 2) != 0 )
+      if ( (**(_DWORD **)(W32GetUserSessionState(v7, v6) + 21056) & 2) != 0 )
       {
-        v15 = (unsigned __int8)v2;
+        v17 = (unsigned __int8)v2;
         if ( (v2 & 0xFF00) != 0 )
         {
-          v15 = (v2 >> 8) | ((unsigned __int64)(unsigned __int8)v2 << 8);
+          v17 = (v2 >> 8) | ((unsigned __int64)(unsigned __int8)v2 << 8);
         }
-        *(_QWORD *)a2 = v15;
+        *(_QWORD *)a2 = v17;
       }
     }
   }
 LABEL_15:
-  if ( (_WORD)v6 == NlsAnsiCodePage || !(_WORD)v6 )
+  if ( (_WORD)v8 == NlsAnsiCodePage || !(_WORD)v8 )
   {
     if ( RtlMultiByteToUnicodeN((PWCH)&UnicodeString, 4u, 0LL, a2, 2u) >= 0 )
     {
       goto LABEL_18;
     }
   }
-  else if ( (unsigned int)ConvertToAndFromWideChar(v6, (unsigned __int16 *)&UnicodeString, 4u, a2, 2u, 1) )
+  else if ( (unsigned int)ConvertToAndFromWideChar(v8, (unsigned __int16 *)&UnicodeString, 4u, a2, 2u, 1) )
   {
 LABEL_18:
-    v16 = UnicodeString;
+    v18 = UnicodeString;
     if ( v3 )
     {
-      v16 = UnicodeString | 0x80000000;
+      v18 = UnicodeString | 0x80000000;
     }
-    *(_QWORD *)a2 = v16;
+    *(_QWORD *)a2 = v18;
     return 1LL;
   }
   return 0LL;

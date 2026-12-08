@@ -12,19 +12,12 @@
 unsigned __int64 *__fastcall winrt::make<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager>,>(
         unsigned __int64 *a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager *v5; // rax
-  void *v7; // [rsp+40h] [rbp+8h]
+  winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager *v2; // rax
+  void *v4; // [rsp+40h] [rbp+8h]
 
-  v7 = operator new(152LL);
-  memset_0(v7, 0, 0x98uLL);
-  v5 = winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager>>::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager>>(
-         (winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager *)v7,
-         v2,
-         v3,
-         v4);
-  *a1 = ((unsigned __int64)v5 + 8) & -(__int64)(v5 != 0LL);
+  v4 = operator new(152LL);
+  memset_0(v4, 0, 0x98uLL);
+  v2 = winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager>>::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager>>((winrt::Windows::Internal::Shell::implementation::PenMenuSystemTrayManager *)v4);
+  *a1 = ((unsigned __int64)v2 + 8) & -(__int64)(v2 != 0LL);
   return a1;
 }

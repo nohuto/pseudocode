@@ -31,32 +31,29 @@ char __fastcall KiUpdateVPBackingThreadPriority(struct _KTHREAD *a1, __int64 a2,
   int Priority; // r14d
   int v16; // eax
   int v17; // edx
-  __int64 v18; // r9
-  int v19; // esi
+  int v18; // esi
   int BamQosLevelFromAssistPage; // edx
   _DWORD *SchedulerAssist; // rcx
-  volatile unsigned __int8 v22; // cl
-  unsigned __int8 v23; // al
-  int v24; // ecx
-  _BYTE *v25; // rax
-  unsigned int v26; // edi
-  __int64 *v27; // r15
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  __int64 v30; // rdx
-  __int64 v31; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v32; // [rsp+70h] [rbp+18h] BYREF
+  volatile unsigned __int8 v21; // cl
+  unsigned __int8 v22; // al
+  int v23; // ecx
+  _BYTE *v24; // rax
+  unsigned int v25; // edi
+  __int64 *v26; // r15
+  __int64 v27; // rcx
+  __int64 v28; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v29; // [rsp+70h] [rbp+18h] BYREF
 
-  v32 = a3;
+  v29 = a3;
   v4 = 0;
   v6 = (*((_DWORD *)&a1->0 + 1) & 0x400000) == 0;
-  v32 = 0LL;
+  v29 = 0LL;
   if ( v6 )
   {
     return 0;
   }
   _InterlockedOr((volatile signed __int32 *)a1->SchedulerAssist, 0x100000u);
-  v10 = KiReadGuestSchedulerAssistPriority((__int64)a1, &v32);
+  v10 = KiReadGuestSchedulerAssistPriority((__int64)a1, &v29);
   SchedulerAssistPriorityFloor = a1->SchedulerAssistPriorityFloor;
   v12 = v10;
   if ( v10 != SchedulerAssistPriorityFloor )
@@ -70,12 +67,12 @@ char __fastcall KiUpdateVPBackingThreadPriority(struct _KTHREAD *a1, __int64 a2,
     a1->PriorityFloorSummary |= 1 << v10;
     if ( SchedulerAssistPriorityFloor != 32 )
     {
-      v23 = a1->PriorityFloorCounts[(char)SchedulerAssistPriorityFloor];
-      if ( !v23 )
+      v22 = a1->PriorityFloorCounts[(char)SchedulerAssistPriorityFloor];
+      if ( !v22 )
       {
         KeBugCheckEx(0x157u, (ULONG_PTR)a1, (char)SchedulerAssistPriorityFloor, 2uLL, 0LL);
       }
-      v14 = v23 - 1;
+      v14 = v22 - 1;
       a1->PriorityFloorCounts[(char)SchedulerAssistPriorityFloor] = v14;
       if ( !v14 )
       {
@@ -91,7 +88,7 @@ char __fastcall KiUpdateVPBackingThreadPriority(struct _KTHREAD *a1, __int64 a2,
     a1->PriorityDecrement &= 0xF00Fu;
   }
   v16 = KiComputeThreadPriority(a1, 0, 0);
-  v19 = v16;
+  v18 = v16;
   if ( v16 != Priority )
   {
     KiUpdateThreadPriority(a2, v17, (_DWORD)a1, v16, a2 != 0);
@@ -99,50 +96,48 @@ char __fastcall KiUpdateVPBackingThreadPriority(struct _KTHREAD *a1, __int64 a2,
   BamQosLevelFromAssistPage = a1->BamQosLevelFromAssistPage;
   if ( (_BYTE)BamQosLevelFromAssistPage
     && (SchedulerAssist = a1->SchedulerAssist) != 0LL
-    && ((v18 = (unsigned int)SchedulerAssist[5], SchedulerAssist[7])
+    && (SchedulerAssist[7]
      || SchedulerAssist[8]
-     || (v18 & 0x4000) != 0
+     || (SchedulerAssist[5] & 0x4000) != 0
      || (*SchedulerAssist & 0x200000) != 0) )
   {
     BamQosLevelFromAssistPage = 0;
-    v22 = 0;
+    v21 = 0;
   }
   else
   {
-    v22 = a1->BamQosLevelFromAssistPage;
+    v21 = a1->BamQosLevelFromAssistPage;
   }
   if ( BamQosLevelFromAssistPage != (unsigned __int8)a1->BamQosLevel )
   {
-    a1->BamQosLevel = v22;
+    a1->BamQosLevel = v21;
     if ( a2 )
     {
-      v24 = *((_DWORD *)&a1->0 + 1) >> 1;
-      v31 = a2;
-      if ( (v24 & 1) != 0 )
+      v23 = *((_DWORD *)&a1->0 + 1) >> 1;
+      v28 = a2;
+      if ( (v23 & 1) != 0 )
       {
-        v25 = *(_BYTE **)(a2 + 36632);
-        v26 = (unsigned __int8)*v25;
-        v27 = (__int64 *)(v25 + 8);
-        if ( !*v25 )
+        v24 = *(_BYTE **)(a2 + 36632);
+        v25 = (unsigned __int8)*v24;
+        v26 = (__int64 *)(v24 + 8);
+        if ( !*v24 )
         {
           goto LABEL_22;
         }
       }
       else
       {
-        v27 = &v31;
-        v26 = 1;
+        v26 = &v28;
+        v25 = 1;
       }
       do
       {
-        v28 = v27[v4];
-        v29 = *(_QWORD *)(v28 + 56);
-        v30 = *(_BYTE *)(v29 + 64) ^ (a1->BamQosLevel ^ *(_BYTE *)(v29 + 64)) & 7u;
-        *(_BYTE *)(v29 + 64) = v30;
-        KiUpdateThreadQosGroupingSummaries(v28, v30, v29, v18);
+        v27 = v26[v4];
+        *(_BYTE *)(*(_QWORD *)(v27 + 56) + 64LL) ^= (a1->BamQosLevel ^ *(_BYTE *)(*(_QWORD *)(v27 + 56) + 64LL)) & 7;
+        KiUpdateThreadQosGroupingSummaries(v27);
         ++v4;
       }
-      while ( v4 < v26 );
+      while ( v4 < v25 );
     }
   }
 LABEL_22:
@@ -150,9 +145,9 @@ LABEL_22:
   {
     _InterlockedAnd((volatile signed __int32 *)a1->SchedulerAssist, 0xFFEFFFFF);
   }
-  if ( Priority != v19 && (BYTE4(xmmword_140FC1C10) & 0x20) != 0 )
+  if ( Priority != v18 && (BYTE4(xmmword_140FC1C10) & 0x20) != 0 )
   {
-    EtwTraceXSchedulerPriorityUpdate((__int64)a1, Priority, v12, v19, (char *)&v32);
+    EtwTraceXSchedulerPriorityUpdate((__int64)a1, Priority, v12, v18, (char *)&v29);
   }
   return 1;
 }

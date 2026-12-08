@@ -7,25 +7,22 @@
  *     ?IsEmpty@?$TMilRect@HUtagRECT@@UMilPointAndSizeL@@U_CMilRectL_@RectUniqueness@@@@QEBA_NXZ
  */
 
-bool __fastcall TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::DoesContain(
-        __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+bool __fastcall TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::DoesContain(__int64 a1, _DWORD *a2)
 {
   bool IsEmpty; // al
-  _DWORD *v4; // rdx
-  _DWORD *v5; // r9
-  char v6; // r8
+  _DWORD *v3; // rdx
+  _DWORD *v4; // r9
+  char v5; // r8
 
-  IsEmpty = TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEmpty(a2, a2, a3, a1);
-  v6 = 0;
+  IsEmpty = TMilRect<int,tagRECT,MilPointAndSizeL,RectUniqueness::_CMilRectL_>::IsEmpty(a2);
+  v5 = 0;
   if ( IsEmpty )
   {
     return 1;
   }
-  if ( *v4 >= *v5 && v4[1] >= v5[1] && v4[2] <= v5[2] )
+  if ( *v3 >= *v4 && v3[1] >= v4[1] && v3[2] <= v4[2] )
   {
-    return v4[3] <= v5[3];
+    return v3[3] <= v4[3];
   }
-  return v6;
+  return v5;
 }

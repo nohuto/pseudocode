@@ -8,25 +8,20 @@
  */
 
 __int64 __fastcall winrt::impl::produce_base<winrt::impl::map_impl<winrt::hstring,winrt::hstring,std::map<winrt::hstring,winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IMapView<winrt::hstring,winrt::hstring>,void>::Release(
-        unsigned __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        unsigned __int64 a1)
 {
-  _QWORD *v3; // rbx
-  unsigned int v4; // edi
+  _QWORD *v1; // rbx
+  unsigned int v2; // edi
 
-  v3 = (_QWORD *)((a1 - 24) & ((unsigned __int128)-(__int128)a1 >> 64));
-  v4 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteSystemWindowAddedEventArgs,winrt::Windows::Internal::Shell::RemoteSystemWindowAddedEventArgs>::subtract_final_reference(
-         (__int64)v3,
-         a2,
-         a3);
-  if ( !v4 )
+  v1 = (_QWORD *)((a1 - 24) & ((unsigned __int128)-(__int128)a1 >> 64));
+  v2 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteSystemWindowAddedEventArgs,winrt::Windows::Internal::Shell::RemoteSystemWindowAddedEventArgs>::subtract_final_reference((__int64)v1);
+  if ( !v2 )
   {
-    v3[1] = 1LL;
-    if ( v3 )
+    v1[1] = 1LL;
+    if ( v1 )
     {
-      (*(void (__fastcall **)(_QWORD *))(*v3 + 8LL))(v3);
+      (*(void (__fastcall **)(_QWORD *))(*v1 + 8LL))(v1);
     }
   }
-  return v4;
+  return v2;
 }

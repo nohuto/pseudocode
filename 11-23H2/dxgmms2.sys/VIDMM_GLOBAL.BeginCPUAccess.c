@@ -39,41 +39,31 @@ __int64 __fastcall VIDMM_GLOBAL::BeginCPUAccess(
   __int64 v21; // rax
   unsigned int v22; // r12d
   __int64 v23; // rcx
-  __int64 v24; // r8
-  __int64 v25; // rcx
-  _QWORD *v26; // rbx
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  char v29; // bl
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  __int64 v32; // rdx
+  _QWORD *v24; // rbx
+  char v25; // bl
+  __int64 v26; // rcx
+  __int64 v27; // r8
+  __int64 v28; // rdx
+  int v29; // eax
+  void *v30; // rax
+  __int64 *v31; // rax
+  void **v32; // rcx
   __int64 v33; // rcx
   __int64 v34; // r8
-  __int64 v35; // rcx
-  __int64 v36; // r8
-  __int64 v37; // rcx
-  __int64 v38; // r8
-  int v39; // eax
-  void *v40; // rax
-  __int64 *v41; // rax
-  void **v42; // rcx
-  __int64 v43; // rcx
-  __int64 v44; // r8
-  bool v45; // zf
-  __int64 *v46; // rax
-  __int64 v47; // r9
-  __int64 v49; // rcx
-  __int64 v50; // rax
-  __int64 *v51; // [rsp+98h] [rbp+10h]
-  int v52; // [rsp+A0h] [rbp+18h]
+  bool v35; // zf
+  __int64 *v36; // rax
+  __int64 v37; // r9
+  __int64 v39; // rcx
+  __int64 v40; // rax
+  __int64 *v41; // [rsp+98h] [rbp+10h]
+  int v42; // [rsp+A0h] [rbp+18h]
 
   v7 = *a2;
   v8 = 0LL;
   v9 = a4;
-  v52 = 0;
+  v42 = 0;
   LODWORD(v12) = 0;
-  v51 = *a2;
+  v41 = *a2;
   v13 = **a2;
   KeEnterCriticalRegion();
   ExAcquirePushLockExclusiveEx((PULONG_PTR)(v13 + 520), 0);
@@ -82,26 +72,19 @@ __int64 __fastcall VIDMM_GLOBAL::BeginCPUAccess(
     if ( DxgkVidMmAllowFailOnOfferReclaimErrors() )
     {
       WdLogSingleEntry2(1LL, (__int64)a2, 2LL);
-      DxgkLogInternalTriageEvent(
-        v17,
-        0x40000LL,
-        v18,
-        (__int64)L"BeginCPUAccess() trying to lock an offered allocation instance. VidMmMultiAlloc: 0x%I64X",
-        (__int64)a2,
-        2LL,
-        0LL,
-        0LL);
 LABEL_4:
+      DxgkLogInternalTriageEvent(v17, 0x40000LL, v18);
+LABEL_5:
       LODWORD(v12) = -1073741811;
-      goto LABEL_69;
+      goto LABEL_70;
     }
     WdLogSingleEntry2(2LL, (__int64)a2, 2LL);
   }
   if ( *(_BYTE *)(v13 + 80) )
   {
     WdLogSingleEntry1(1LL, 8282LL);
-    DxgkLogInternalTriageEvent(v19, 0x40000LL, v20, (__int64)L"Lock and Lock2 calls are mixed", 8282LL, 0LL, 0LL, 0LL);
-    goto LABEL_69;
+    DxgkLogInternalTriageEvent(v19, 0x40000LL, v20);
+    goto LABEL_70;
   }
   if ( g_IsInternalReleaseOrDbg )
   {
@@ -114,63 +97,36 @@ LABEL_4:
   if ( (v22 & 0xFFFFFC58) != 0 )
   {
     WdLogSingleEntry1(1LL, v22);
-    DxgkLogInternalTriageEvent(
-      v23,
-      0x40000LL,
-      v24,
-      (__int64)L"BeginCPUAcess() invalid flags specified: 0x%08X",
-      v22,
-      0LL,
-      0LL,
-      0LL);
     goto LABEL_4;
   }
-  v25 = **(unsigned int **)(v13 + 552);
-  if ( (v25 & 1) == 0 )
+  v23 = **(unsigned int **)(v13 + 552);
+  if ( (v23 & 1) == 0 )
   {
     WdLogSingleEntry1(2LL, 8322LL);
-    goto LABEL_4;
+    goto LABEL_5;
   }
-  if ( (v25 & 8) == 0 )
+  if ( (v23 & 8) == 0 )
   {
-    v26 = (_QWORD *)v7[1];
-    if ( *v26 != PsGetCurrentProcess(v25, v14, v16) && (*(_DWORD *)(v13 + 72) & 0x1000) == 0 )
+    v24 = (_QWORD *)v7[1];
+    if ( *v24 != PsGetCurrentProcess(v23, v14, v16) && (*(_DWORD *)(v13 + 72) & 0x1000) == 0 )
     {
       WdLogSingleEntry1(1LL, 8337LL);
-      DxgkLogInternalTriageEvent(
-        v27,
-        0x40000LL,
-        v28,
-        (__int64)L"Trying to lock a non-protected allocation in the wrong process context.",
-        8337LL,
-        0LL,
-        0LL,
-        0LL);
       goto LABEL_4;
     }
   }
-  v29 = 0;
+  v25 = 0;
   if ( (unsigned int)Feature_DxgkGpuVaIoMmu__private_IsEnabledDeviceUsage() )
   {
-    v30 = **a2;
-    v29 = *(_BYTE *)(v30 + 68) >> 7;
+    v26 = **a2;
+    v25 = *(_BYTE *)(v26 + 68) >> 7;
   }
-  v32 = **(unsigned int **)(v13 + 552);
-  if ( (v32 & 0x20000000) != 0 && !v29 && (v32 & 0x40000000) == 0 && v51 != *(__int64 **)(v13 + 88) )
+  v28 = **(unsigned int **)(v13 + 552);
+  if ( (v28 & 0x20000000) != 0 && !v25 && (v28 & 0x40000000) == 0 && v41 != *(__int64 **)(v13 + 88) )
   {
-    v30 = *(unsigned int *)(*((_QWORD *)this + 3) + 436LL);
-    if ( (v30 & 0x10) == 0 && (v30 & 8) == 0 )
+    v26 = *(unsigned int *)(*((_QWORD *)this + 3) + 436LL);
+    if ( (v26 & 0x10) == 0 && (v26 & 8) == 0 )
     {
       WdLogSingleEntry1(1LL, 8361LL);
-      DxgkLogInternalTriageEvent(
-        v33,
-        0x40000LL,
-        v34,
-        (__int64)L"Only the owner of a shared allocation can lock it.",
-        8361LL,
-        0LL,
-        0LL,
-        0LL);
       goto LABEL_4;
     }
   }
@@ -179,29 +135,11 @@ LABEL_4:
     if ( (*(_DWORD *)(v13 + 68) & 0x40) == 0 && (*(_DWORD *)(v13 + 72) & 0x100000) == 0 )
     {
       WdLogSingleEntry1(1LL, 8387LL);
-      DxgkLogInternalTriageEvent(
-        v35,
-        0x40000LL,
-        v36,
-        (__int64)L"NoSync can only be specified on allocation supported in an aperture segment.",
-        8387LL,
-        0LL,
-        0LL,
-        0LL);
       goto LABEL_4;
     }
-    if ( !*((_BYTE *)this + 7089) && (v32 & 4) != 0 )
+    if ( !*((_BYTE *)this + 7089) && (v28 & 4) != 0 )
     {
       WdLogSingleEntry1(1LL, 8398LL);
-      DxgkLogInternalTriageEvent(
-        v37,
-        0x40000LL,
-        v38,
-        (__int64)L"NoSync can not be specified on allocations using software cache coherency",
-        8398LL,
-        0LL,
-        0LL,
-        0LL);
       goto LABEL_4;
     }
   }
@@ -211,48 +149,48 @@ LABEL_4:
     {
       LODWORD(v12) = -1071775484;
       WdLogSingleEntry2(4LL, (__int64)a2, -1071775484LL);
-      goto LABEL_69;
+      goto LABEL_70;
     }
-    VIDMM_GLOBAL::WaitOnAllocForceSync((VIDMM_GLOBAL *)v30, (struct VIDMM_ALLOC *)a2);
-    v52 = 4;
-LABEL_38:
-    if ( v51[3] )
+    VIDMM_GLOBAL::WaitOnAllocForceSync((VIDMM_GLOBAL *)v26, (struct VIDMM_ALLOC *)a2);
+    v42 = 4;
+LABEL_39:
+    if ( v41[3] )
     {
       DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)(v13 + 296));
-      (*(void (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(v51[1] + 24) + 152LL))(*(_QWORD *)(v51[1] + 24), v51[3]);
+      (*(void (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(v41[1] + 24) + 152LL))(*(_QWORD *)(v41[1] + 24), v41[3]);
       DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v13 + 296));
     }
     _InterlockedAdd((volatile signed __int32 *)(v13 + 360), 1u);
-    v39 = *(_DWORD *)(v13 + 72);
-    if ( (v39 & 0x4000) != 0 )
+    v29 = *(_DWORD *)(v13 + 72);
+    if ( (v29 & 0x4000) != 0 )
     {
-      v40 = *(void **)(v13 + 584);
-LABEL_56:
-      v42 = a7;
-      *a7 = v40;
-      goto LABEL_57;
+      v30 = *(void **)(v13 + 584);
+LABEL_57:
+      v32 = a7;
+      *a7 = v30;
+      goto LABEL_58;
     }
-    if ( (v39 & 0x2000) != 0 )
+    if ( (v29 & 0x2000) != 0 )
     {
       DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)(v13 + 296));
       v12 = (int)LockParavirtualizedAllocationOnHost(a2, a7);
       DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v13 + 296));
       if ( (int)v12 >= 0 )
       {
-LABEL_57:
-        v45 = bTracingEnabled == 0;
+LABEL_58:
+        v35 = bTracingEnabled == 0;
         *(_BYTE *)(v13 + 82) = 1;
-        if ( !v45 )
+        if ( !v35 )
         {
-          v46 = a2[1];
-          v47 = 0LL;
-          if ( v46 )
+          v36 = a2[1];
+          v37 = 0LL;
+          if ( v36 )
           {
-            v47 = v46[3];
+            v37 = v36[3];
           }
           if ( (byte_1C0076A41 & 1) != 0 )
           {
-            McTemplateK0ppqq_EtwWriteTransfer((__int64)v42, v32, v31, v47, a2, v22, v52);
+            McTemplateK0ppqq_EtwWriteTransfer((__int64)v32, v28, v27, v37, a2, v22, v42);
           }
         }
         ++*((_DWORD *)this + 1904);
@@ -269,19 +207,19 @@ LABEL_57:
           ++*((_DWORD *)this + 1908);
         }
         LODWORD(v12) = 0;
-        goto LABEL_69;
+        goto LABEL_70;
       }
       WdLogSingleEntry1(1LL, v12);
-      DxgkLogInternalTriageEvent(v43, 0x40000LL, v44, (__int64)L"Failed to map HPA to GPA: 0x%I64x", v12, 0LL, 0LL, 0LL);
-LABEL_88:
+      DxgkLogInternalTriageEvent(v33, 0x40000LL, v34);
+LABEL_89:
       _InterlockedDecrement((volatile signed __int32 *)(v13 + 360));
-      goto LABEL_69;
+      goto LABEL_70;
     }
     if ( (**(_DWORD **)(v13 + 552) & 0x40000000) != 0 )
     {
       if ( g_IsInternalReleaseOrDbg )
       {
-        WdLogNewEntry5_WdTrace(v30);
+        WdLogNewEntry5_WdTrace(v26);
       }
     }
     else
@@ -299,12 +237,12 @@ LABEL_88:
         }
         else
         {
-          v50 = *(_QWORD *)(v13 + 120);
-          if ( v50 && (*(_DWORD *)(v50 + 80) & 0x1001) == 0 )
+          v40 = *(_QWORD *)(v13 + 120);
+          if ( v40 && (*(_DWORD *)(v40 + 80) & 0x1001) == 0 )
           {
             if ( g_IsInternalReleaseOrDbg )
             {
-              WdLogNewEntry5_WdTrace(v49);
+              WdLogNewEntry5_WdTrace(v39);
             }
             LODWORD(v12) = VIDMM_GLOBAL::SetupAllocationForCPUAccess(this, a2);
             if ( (int)v12 < 0 )
@@ -317,41 +255,41 @@ LABEL_88:
         if ( (int)v12 < 0 )
         {
           WdLogSingleEntry1(3LL, (__int64)a2);
-          goto LABEL_88;
+          goto LABEL_89;
         }
       }
       else if ( g_IsInternalReleaseOrDbg )
       {
-        WdLogNewEntry5_WdTrace(v30);
+        WdLogNewEntry5_WdTrace(v26);
       }
       if ( (**(_DWORD **)(v13 + 552) & 8) != 0 )
       {
-        v40 = *(void **)(v13 + 408);
-        goto LABEL_56;
+        v30 = *(void **)(v13 + 408);
+        goto LABEL_57;
       }
     }
-    v40 = (void *)v51[2];
-    goto LABEL_56;
+    v30 = (void *)v41[2];
+    goto LABEL_57;
   }
   if ( (v22 & 2) != 0 )
   {
-    goto LABEL_38;
+    goto LABEL_39;
   }
   if ( bTracingEnabled )
   {
-    v41 = a2[1];
-    if ( v41 )
+    v31 = a2[1];
+    if ( v31 )
     {
-      v8 = v41[3];
+      v8 = v31[3];
     }
     if ( (byte_1C0076A41 & 1) != 0 )
     {
-      McTemplateK0ppqq_EtwWriteTransfer(v30, v32, v31, v8, a2, v22, 2);
+      McTemplateK0ppqq_EtwWriteTransfer(v26, v28, v27, v8, a2, v22, 2);
     }
   }
   VidMmRecordLock((VIDMM_GLOBAL *)((char *)this + 7184), v22, 2, 0);
   LODWORD(v12) = -1071775486;
-LABEL_69:
+LABEL_70:
   ExReleasePushLockExclusiveEx((PULONG_PTR)(v13 + 520), 0);
   KeLeaveCriticalRegion();
   return (unsigned int)v12;

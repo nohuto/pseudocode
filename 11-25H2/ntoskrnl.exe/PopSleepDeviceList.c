@@ -25,37 +25,35 @@ void __fastcall PopSleepDeviceList(__int64 a1, __int64 a2)
   _QWORD *v10; // rsi
   __int64 v11; // rax
   _QWORD *v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  __int16 v15; // [rsp+48h] [rbp-49h] BYREF
-  char v16; // [rsp+4Ah] [rbp-47h]
-  char v17; // [rsp+4Bh] [rbp-46h]
-  int v18; // [rsp+4Ch] [rbp-45h]
-  _QWORD v19[2]; // [rsp+50h] [rbp-41h] BYREF
-  _BYTE v20[4]; // [rsp+60h] [rbp-31h] BYREF
-  int v21; // [rsp+64h] [rbp-2Dh]
-  _QWORD v22[2]; // [rsp+68h] [rbp-29h] BYREF
-  int v23; // [rsp+78h] [rbp-19h]
-  int v24; // [rsp+7Ch] [rbp-15h]
-  _BYTE v25[4]; // [rsp+80h] [rbp-11h] BYREF
-  int v26; // [rsp+84h] [rbp-Dh]
-  _QWORD v27[2]; // [rsp+88h] [rbp-9h] BYREF
-  int v28; // [rsp+98h] [rbp+7h]
-  int v29; // [rsp+9Ch] [rbp+Bh]
+  __int16 v13; // [rsp+48h] [rbp-49h] BYREF
+  char v14; // [rsp+4Ah] [rbp-47h]
+  char v15; // [rsp+4Bh] [rbp-46h]
+  int v16; // [rsp+4Ch] [rbp-45h]
+  _QWORD v17[2]; // [rsp+50h] [rbp-41h] BYREF
+  _BYTE v18[4]; // [rsp+60h] [rbp-31h] BYREF
+  int v19; // [rsp+64h] [rbp-2Dh]
+  _QWORD v20[2]; // [rsp+68h] [rbp-29h] BYREF
+  int v21; // [rsp+78h] [rbp-19h]
+  int v22; // [rsp+7Ch] [rbp-15h]
+  _BYTE v23[4]; // [rsp+80h] [rbp-11h] BYREF
+  int v24; // [rsp+84h] [rbp-Dh]
+  _QWORD v25[2]; // [rsp+88h] [rbp-9h] BYREF
+  int v26; // [rsp+98h] [rbp+7h]
+  int v27; // [rsp+9Ch] [rbp+Bh]
   PVOID Object[2]; // [rsp+A0h] [rbp+Fh] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+B0h] [rbp+1Fh] BYREF
 
   v2 = *(_DWORD *)(a2 + 4);
-  v17 = 0;
-  v20[1] = 0;
-  v20[3] = 0;
-  v24 = 0;
+  v15 = 0;
+  v18[1] = 0;
+  v18[3] = 0;
+  v22 = 0;
   v5 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
   v6 = 0;
-  v25[1] = 0;
-  v25[3] = 0;
-  v29 = 0;
+  v23[1] = 0;
+  v23[3] = 0;
+  v27 = 0;
   if ( (DWORD1(PopCurrentBroadcast) & 0x800000) != 0 )
   {
     v7 = -1073741779;
@@ -76,28 +74,28 @@ void __fastcall PopSleepDeviceList(__int64 a1, __int64 a2)
     v9 = (_QWORD *)*v9;
     ++v6;
   }
-  v15 = 1;
-  v19[1] = v19;
-  v19[0] = v19;
-  v27[1] = v27;
-  v27[0] = v27;
-  v22[1] = v22;
-  v22[0] = v22;
-  *(_QWORD *)(a1 + 24) = &v15;
-  *(_QWORD *)(a1 + 32) = v25;
-  *(_QWORD *)(a1 + 40) = v20;
-  Object[0] = &v15;
-  Object[1] = v25;
-  v16 = 6;
-  v18 = 0;
-  v25[0] = 5;
-  v25[2] = 8;
-  v26 = v6;
-  v28 = v2;
-  v20[0] = 5;
-  v20[2] = 8;
-  v21 = 0;
-  v23 = v2;
+  v13 = 1;
+  v17[1] = v17;
+  v17[0] = v17;
+  v25[1] = v25;
+  v25[0] = v25;
+  v20[1] = v20;
+  v20[0] = v20;
+  *(_QWORD *)(a1 + 24) = &v13;
+  *(_QWORD *)(a1 + 32) = v23;
+  *(_QWORD *)(a1 + 40) = v18;
+  Object[0] = &v13;
+  Object[1] = v23;
+  v14 = 6;
+  v16 = 0;
+  v23[0] = 5;
+  v23[2] = 8;
+  v24 = v6;
+  v26 = v2;
+  v18[0] = 5;
+  v18[2] = 8;
+  v19 = 0;
+  v21 = v2;
   while ( v2 > 0 )
   {
     KeWaitForMultipleObjects(2u, Object, WaitAny, Executive, 0, 0, 0LL, 0LL);
@@ -126,20 +124,20 @@ void __fastcall PopSleepDeviceList(__int64 a1, __int64 a2)
     }
     else
     {
-      PopNotifyDevice(a1, (__int64)v10, v13, v14);
+      PopNotifyDevice(a1, (__int64)v10);
     }
     if ( (PopSimulate & 0x80000) != 0 )
     {
       while ( v5 > 0 )
       {
-        KeWaitForSingleObject(v20, Executive, 0, 0, 0LL);
+        KeWaitForSingleObject(v18, Executive, 0, 0, 0LL);
         --v5;
       }
     }
   }
   while ( v5 > 0 )
   {
-    KeWaitForSingleObject(v20, Executive, 0, 0, 0LL);
+    KeWaitForSingleObject(v18, Executive, 0, 0, 0LL);
     --v5;
   }
   if ( v7 >= 0 )

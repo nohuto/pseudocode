@@ -30,15 +30,14 @@ __int64 __fastcall MiInitializeTransitionPfn(__int64 a1, __int64 *a2, __int64 a3
   unsigned int v15; // eax
   unsigned __int64 v16; // rbx
   unsigned int v17; // eax
-  __int64 v18; // rdx
-  __int64 v19; // rbx
-  __int64 v20; // rax
-  __int64 v21; // rcx
-  __int64 v22; // rdx
+  __int64 v18; // rbx
+  __int64 v19; // rax
+  __int64 v20; // rcx
+  __int64 v21; // rdx
   __int64 result; // rax
-  __int64 v24; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v23; // [rsp+60h] [rbp+18h] BYREF
 
-  v24 = a3;
+  v23 = a3;
   v3 = 48 * a1;
   v6 = 48 * a1 - 0x220000000000LL;
   ContainingPageTable = MiGetContainingPageTable((ULONG_PTR)a2);
@@ -86,37 +85,33 @@ __int64 __fastcall MiInitializeTransitionPfn(__int64 a1, __int64 *a2, __int64 a3
   }
   *(_DWORD *)(v6 + 32) = v15;
   v16 = *a2;
-  if ( (unsigned __int64)a2 < v9 || (unsigned __int64)a2 > v10 )
-  {
-    v17 = MiProtectionToCacheAttribute((v16 >> 5) & 0x1F);
-  }
-  else
+  if ( (unsigned __int64)a2 >= v9 && (unsigned __int64)a2 <= v10 )
   {
     v16 = MiReadPteShadow((unsigned __int64)a2, *a2);
-    v17 = MiProtectionToCacheAttribute((v16 >> 5) & 0x1F);
   }
+  v17 = MiProtectionToCacheAttribute((v16 >> 5) & 0x1F);
   if ( ((*(_DWORD *)(v6 + 32) >> 22) & 3) != v17 )
   {
     MiChangePageAttribute(v6, v17, 1);
   }
   MiSetPfnTbFlushStamp(v6, 0LL, 1);
   *(_QWORD *)(v6 + 24) &= 0xC000000000000000uLL;
-  *a2 = MiSwizzleInvalidPte(v16 & 0x3E0 | ((a1 & 0xFFFFFFFFFFLL) << 12) | 0x800, v18);
-  v19 = 48 * ContainingPageTable - 0x220000000000LL;
-  LODWORD(v24) = 0;
-  while ( _interlockedbittestandset64((volatile signed __int32 *)(v19 + 24), 0x3FuLL) )
+  *a2 = MiSwizzleInvalidPte(v16 & 0x3E0 | ((a1 & 0xFFFFFFFFFFLL) << 12) | 0x800);
+  v18 = 48 * ContainingPageTable - 0x220000000000LL;
+  LODWORD(v23) = 0;
+  while ( _interlockedbittestandset64((volatile signed __int32 *)(v18 + 24), 0x3FuLL) )
   {
     do
     {
-      KeYieldProcessorEx((unsigned int *)&v24);
+      KeYieldProcessorEx((unsigned int *)&v23);
     }
-    while ( *(__int64 *)(v19 + 24) < 0 );
+    while ( *(__int64 *)(v18 + 24) < 0 );
   }
-  v20 = *(_QWORD *)(v19 + 24);
-  v21 = v20 + 1;
-  v22 = v20 ^ (v20 + 1);
+  v19 = *(_QWORD *)(v18 + 24);
+  v20 = v19 + 1;
+  v21 = v19 ^ (v19 + 1);
   result = 0x7FFFFFFFFFFFFFFFLL;
-  *(_QWORD *)(v19 + 24) = v21 ^ v22 & 0xC000000000000000uLL;
-  _InterlockedAnd64((volatile signed __int64 *)(v19 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+  *(_QWORD *)(v18 + 24) = v20 ^ v21 & 0xC000000000000000uLL;
+  _InterlockedAnd64((volatile signed __int64 *)(v18 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   return result;
 }

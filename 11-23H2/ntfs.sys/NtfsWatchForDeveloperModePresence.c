@@ -29,5 +29,5 @@ void __fastcall NtfsWatchForDeveloperModePresence(PVOID P)
     }
   }
   NtfsSetupWatchForRegistryChanges(SourceString.Buffer, (__int64)NtfsUpdateDeveloperModeDynamicRegistrySettings, 0);
-  NtfsUpdateDeveloperModeDynamicRegistrySettings(0LL);
+  NtfsUpdateDeveloperModeDynamicRegistrySettings();
 }

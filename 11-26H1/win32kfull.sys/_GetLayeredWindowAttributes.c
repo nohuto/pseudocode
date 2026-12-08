@@ -14,34 +14,33 @@ __int64 __fastcall GetLayeredWindowAttributes(Gre::Base **a1, unsigned int *a2, 
   int v10; // eax
   Gre::Base *v11; // rdi
   int v12; // ebx
-  int v13; // edx
-  int v14; // ecx
-  __int64 v15; // r8
+  __int64 v13; // rdx
+  __int64 v14; // rcx
   __int64 UserSessionState; // rax
-  __int64 v17; // r8
-  struct _BLENDFUNCTION v18; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v16; // r8
+  struct _BLENDFUNCTION v17; // [rsp+60h] [rbp+8h] BYREF
 
   SpriteAttributes = 0;
   if ( (*((_BYTE *)a1[5] + 26) & 8) != 0 )
   {
-    if ( (GetRedirectionFlags((__int64)a1, (__int64)a2, (__int64)a3, (__int64)a4) & 1) != 0 )
+    if ( (GetRedirectionFlags((__int64)a1, (__int64)a2) & 1) != 0 )
     {
-      v18 = 0;
+      v17 = 0;
       v10 = IsWindowDesktopComposed((__int64)a1);
       v11 = *a1;
       v12 = v10;
-      UserSessionState = W32GetUserSessionState(v14, v13, v15);
+      UserSessionState = W32GetUserSessionState(v14, v13);
       SpriteAttributes = GreGetSpriteAttributes(
                            *(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 40LL),
                            v11,
-                           v17,
+                           v16,
                            a2,
-                           &v18,
+                           &v17,
                            a4,
                            v12);
       if ( SpriteAttributes )
       {
-        *a3 = v18.SourceConstantAlpha;
+        *a3 = v17.SourceConstantAlpha;
       }
     }
   }

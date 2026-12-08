@@ -49,7 +49,7 @@ __int64 __fastcall sub_140908C70(__int64 a1, int a2, __int64 **a3)
   v26 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire((__int64)&qword_140E3EBE8, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&qword_140E3EBE8, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E3EBE8, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E3EBE8, 0, v8, (__int64)&qword_140E3EBE8);
@@ -69,9 +69,9 @@ __int64 __fastcall sub_140908C70(__int64 a1, int a2, __int64 **a3)
     {
       LOBYTE(v14) = sub_1409090A0(v13, a1);
     }
-    else if ( (char (__fastcall *)(__int64, __int64, __int64))qword_140E3EBE0 == sub_1409090D0 )
+    else if ( (char (__fastcall *)(__int64, __int64))qword_140E3EBE0 == sub_1409090D0 )
     {
-      LOBYTE(v14) = sub_1409090D0((__int64)v13, a1, 8LL);
+      LOBYTE(v14) = sub_1409090D0((__int64)v13, a1);
     }
     else if ( (char (__fastcall *)(_QWORD *, __int64))qword_140E3EBE0 == sub_140909100 )
     {
@@ -128,7 +128,7 @@ __int64 __fastcall sub_140908C70(__int64 a1, int a2, __int64 **a3)
     }
     v21 = KeGetCurrentThread();
     --v21->SpecialApcDisable;
-    v22 = KeAbPreAcquire((__int64)&qword_140E3EBE8, 0LL, 0LL);
+    v22 = KeAbPreAcquire((__int64)&qword_140E3EBE8, 0LL);
     v23 = v22;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E3EBE8, 0LL) )
     {

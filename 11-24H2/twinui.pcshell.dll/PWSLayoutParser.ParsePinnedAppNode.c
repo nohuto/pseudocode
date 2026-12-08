@@ -32,30 +32,28 @@ __int64 __fastcall PWSLayoutParser::ParsePinnedAppNode(
   int v13; // eax
   int StringAttributeValue; // ebx
   const struct std::nothrow_t *v15; // rdx
-  __int64 v16; // rdx
-  _QWORD *v17; // rax
-  __int64 v18; // r8
-  __int64 (__fastcall *v19)(__int64, _QWORD *); // r9
-  int v20; // eax
-  int v21; // ebx
-  const struct std::nothrow_t *v22; // rdx
-  __int64 v23; // rdx
-  _QWORD *v24; // rax
-  __int64 v25; // r8
-  __int64 (__fastcall *v26)(__int64, _QWORD *); // r9
-  int v27; // eax
-  void *v29; // [rsp+20h] [rbp-30h] BYREF
-  __int64 *v30; // [rsp+28h] [rbp-28h] BYREF
-  std::_Ref_count_base *v31[2]; // [rsp+30h] [rbp-20h] BYREF
-  std::_Ref_count_base *v32[2]; // [rsp+40h] [rbp-10h] BYREF
+  _QWORD *v16; // rax
+  __int64 v17; // r8
+  __int64 (__fastcall *v18)(__int64, _QWORD *); // r9
+  int v19; // eax
+  int v20; // ebx
+  const struct std::nothrow_t *v21; // rdx
+  _QWORD *v22; // rax
+  __int64 v23; // r8
+  __int64 (__fastcall *v24)(__int64, _QWORD *); // r9
+  int v25; // eax
+  void *v27; // [rsp+20h] [rbp-30h] BYREF
+  __int64 *v28; // [rsp+28h] [rbp-28h] BYREF
+  std::_Ref_count_base *v29[2]; // [rsp+30h] [rbp-20h] BYREF
+  std::_Ref_count_base *v30[2]; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
-  __int64 v34; // [rsp+90h] [rbp+40h] BYREF
-  __int64 v35; // [rsp+98h] [rbp+48h] BYREF
+  __int64 v32; // [rsp+90h] [rbp+40h] BYREF
+  __int64 v33; // [rsp+98h] [rbp+48h] BYREF
 
   *a3 = 0LL;
-  v29 = 0LL;
-  Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v29);
-  v7 = PWSLayoutItem_CreateInstance(v6, &v29);
+  v27 = 0LL;
+  Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v27);
+  v7 = PWSLayoutItem_CreateInstance(v6, &v27);
   v8 = v7;
   if ( v7 < 0 )
   {
@@ -65,14 +63,14 @@ __int64 __fastcall PWSLayoutParser::ParsePinnedAppNode(
       (__int64)"pcshell\\twinui\\penworkspacelayoutpolicy\\pwslayoutparser.cpp",
       (const char *)(unsigned int)v7);
 LABEL_18:
-    Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v29);
+    Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v27);
     return v8;
   }
-  v34 = 0LL;
-  v9 = v29;
-  v10 = **(__int64 (__fastcall ***)(void *, GUID *, __int64 *))v29;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
-  v11 = v10(v9, &GUID_ec14b3b3_3cd8_428a_a455_490250210fd2, &v34);
+  v32 = 0LL;
+  v9 = v27;
+  v10 = **(__int64 (__fastcall ***)(void *, GUID *, __int64 *))v27;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+  v11 = v10(v9, &GUID_ec14b3b3_3cd8_428a_a455_490250210fd2, &v32);
   v8 = v11;
   if ( v11 < 0 )
   {
@@ -82,16 +80,16 @@ LABEL_18:
       (__int64)"pcshell\\twinui\\penworkspacelayoutpolicy\\pwslayoutparser.cpp",
       (const char *)(unsigned int)v11);
 LABEL_17:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
     goto LABEL_18;
   }
-  v35 = 0LL;
+  v33 = 0LL;
   QueryInterface = a2->lpVtbl->QueryInterface;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v35);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
   v13 = ((__int64 (__fastcall *)(struct IXMLDOMNode *, GUID *, __int64 *))QueryInterface)(
           a2,
           &GUID_2933bf86_7b36_11d2_b20e_00c04f983e60,
-          &v35);
+          &v33);
   v8 = v13;
   if ( v13 < 0 )
   {
@@ -101,85 +99,85 @@ LABEL_17:
       (__int64)"pcshell\\twinui\\penworkspacelayoutpolicy\\pwslayoutparser.cpp",
       (const char *)(unsigned int)v13);
 LABEL_16:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v35);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
     goto LABEL_17;
   }
-  *(_OWORD *)v31 = 0LL;
-  *(_OWORD *)v32 = 0LL;
-  _bstr_t::_bstr_t((_bstr_t *)&v30, this[2]);
+  *(_OWORD *)v29 = 0LL;
+  *(_OWORD *)v30 = 0LL;
+  _bstr_t::_bstr_t((_bstr_t *)&v28, this[2]);
   StringAttributeValue = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::GetStringAttributeValue(
-                           v35,
-                           &v30,
-                           v31);
-  _bstr_t::_Free((_bstr_t *)&v30, v15);
+                           v33,
+                           &v28,
+                           v29);
+  _bstr_t::_Free((_bstr_t *)&v28, v15);
   if ( StringAttributeValue >= 0 )
   {
-    v17 = std::wstring::c_str((_QWORD *)v31[0], v16, v34, *(_QWORD *)(*(_QWORD *)v34 + 40LL));
-    v20 = v19(v18, v17);
-    v8 = v20;
-    if ( v20 < 0 )
+    v16 = std::wstring::c_str((_QWORD *)v29[0]);
+    v19 = v18(v17, v16);
+    v8 = v19;
+    if ( v19 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         217LL,
         (__int64)"pcshell\\twinui\\penworkspacelayoutpolicy\\pwslayoutparser.cpp",
-        (const char *)(unsigned int)v20);
+        (const char *)(unsigned int)v19);
 LABEL_14:
-      if ( v31[1] )
+      if ( v29[1] )
       {
-        std::_Ref_count_base::_Decref(v31[1]);
+        std::_Ref_count_base::_Decref(v29[1]);
       }
       goto LABEL_16;
     }
 LABEL_19:
-    Microsoft::WRL::ComPtr<IPenWorkspaceLayoutItem>::InternalAddRef((__int64 *)&v29);
-    *a3 = (struct IPenWorkspaceLayoutItem *)v29;
-    if ( v32[1] )
+    Microsoft::WRL::ComPtr<IPenWorkspaceLayoutItem>::InternalAddRef((__int64 *)&v27);
+    *a3 = (struct IPenWorkspaceLayoutItem *)v27;
+    if ( v30[1] )
     {
-      std::_Ref_count_base::_Decref(v32[1]);
+      std::_Ref_count_base::_Decref(v30[1]);
     }
-    if ( v31[1] )
+    if ( v29[1] )
     {
-      std::_Ref_count_base::_Decref(v31[1]);
+      std::_Ref_count_base::_Decref(v29[1]);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v35);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
-    Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v29);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+    Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v27);
     return 0LL;
   }
-  _bstr_t::_bstr_t((_bstr_t *)&v30, this[3]);
-  v21 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::GetStringAttributeValue(v35, &v30, v32);
-  _bstr_t::_Free((_bstr_t *)&v30, v22);
-  if ( v21 >= 0 )
+  _bstr_t::_bstr_t((_bstr_t *)&v28, this[3]);
+  v20 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::GetStringAttributeValue(v33, &v28, v30);
+  _bstr_t::_Free((_bstr_t *)&v28, v21);
+  if ( v20 >= 0 )
   {
-    v24 = std::wstring::c_str((_QWORD *)v32[0], v23, v34, *(_QWORD *)(*(_QWORD *)v34 + 48LL));
-    v27 = v26(v25, v24);
-    v8 = v27;
-    if ( v27 < 0 )
+    v22 = std::wstring::c_str((_QWORD *)v30[0]);
+    v25 = v24(v23, v22);
+    v8 = v25;
+    if ( v25 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         221LL,
         (__int64)"pcshell\\twinui\\penworkspacelayoutpolicy\\pwslayoutparser.cpp",
-        (const char *)(unsigned int)v27);
-      if ( v32[1] )
+        (const char *)(unsigned int)v25);
+      if ( v30[1] )
       {
-        std::_Ref_count_base::_Decref(v32[1]);
+        std::_Ref_count_base::_Decref(v30[1]);
       }
       goto LABEL_14;
     }
     goto LABEL_19;
   }
-  if ( v32[1] )
+  if ( v30[1] )
   {
-    std::_Ref_count_base::_Decref(v32[1]);
+    std::_Ref_count_base::_Decref(v30[1]);
   }
-  if ( v31[1] )
+  if ( v29[1] )
   {
-    std::_Ref_count_base::_Decref(v31[1]);
+    std::_Ref_count_base::_Decref(v29[1]);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v35);
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v34);
-  Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v29);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v32);
+  Microsoft::WRL::ComPtr<IWICBitmapEncoder>::InternalRelease((__int64 *)&v27);
   return 2147500037LL;
 }

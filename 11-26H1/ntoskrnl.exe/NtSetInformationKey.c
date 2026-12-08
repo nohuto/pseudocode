@@ -36,86 +36,83 @@ NTSTATUS NtSetInformationKey(
   char v6; // r12
   _QWORD *v7; // rbx
   char v8; // r14
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  char v12; // r13
+  BOOLEAN v9; // r13
   struct _KTHREAD *CurrentThread; // rcx
-  size_t v14; // rax
+  size_t v11; // rax
   KPROCESSOR_MODE PreviousMode; // r12
-  ACCESS_MASK v16; // edx
-  NTSTATUS v17; // edi
-  struct _KTHREAD *v18; // rax
-  int v19; // eax
-  char v20; // al
-  __int64 v22; // rcx
-  int v23; // edx
-  __int64 v24; // rcx
-  HANDLE v25; // rax
-  HANDLE v26; // rax
-  char v27; // [rsp+40h] [rbp-158h]
-  char v28; // [rsp+41h] [rbp-157h]
-  char v29; // [rsp+42h] [rbp-156h]
+  ACCESS_MASK v13; // edx
+  NTSTATUS v14; // edi
+  struct _KTHREAD *v15; // rax
+  int v16; // eax
+  char v17; // al
+  __int64 v19; // rcx
+  int v20; // edx
+  __int64 v21; // rcx
+  HANDLE v22; // rax
+  HANDLE v23; // rax
+  char v24; // [rsp+40h] [rbp-158h]
+  char v25; // [rsp+41h] [rbp-157h]
+  char v26; // [rsp+42h] [rbp-156h]
   __int64 Destination; // [rsp+50h] [rbp-148h] BYREF
   HANDLE Handle; // [rsp+58h] [rbp-140h] BYREF
   volatile void *Source; // [rsp+60h] [rbp-138h] BYREF
-  KEY_SET_INFORMATION_CLASS v33; // [rsp+68h] [rbp-130h]
-  PVOID v34; // [rsp+70h] [rbp-128h] BYREF
-  ULONG v35; // [rsp+78h] [rbp-120h]
-  int v36; // [rsp+7Ch] [rbp-11Ch] BYREF
-  __int64 v37; // [rsp+80h] [rbp-118h]
-  __int128 v38; // [rsp+88h] [rbp-110h] BYREF
+  KEY_SET_INFORMATION_CLASS v30; // [rsp+68h] [rbp-130h]
+  PVOID v31; // [rsp+70h] [rbp-128h] BYREF
+  ULONG v32; // [rsp+78h] [rbp-120h]
+  int v33; // [rsp+7Ch] [rbp-11Ch] BYREF
+  __int64 v34; // [rsp+80h] [rbp-118h]
+  __int128 v35; // [rsp+88h] [rbp-110h] BYREF
   _BYTE SubjectContext[44]; // [rsp+A0h] [rbp-F8h] BYREF
-  __int64 v40; // [rsp+CCh] [rbp-CCh]
-  int v41; // [rsp+D4h] [rbp-C4h]
-  __int128 v42; // [rsp+E0h] [rbp-B8h] BYREF
-  __int128 v43; // [rsp+F0h] [rbp-A8h]
-  __int128 v44; // [rsp+100h] [rbp-98h]
-  __int64 v45; // [rsp+110h] [rbp-88h]
-  __int128 v46; // [rsp+118h] [rbp-80h] BYREF
-  __int64 v47; // [rsp+128h] [rbp-70h]
-  unsigned __int64 v48[4]; // [rsp+130h] [rbp-68h] BYREF
+  __int64 v37; // [rsp+CCh] [rbp-CCh]
+  int v38; // [rsp+D4h] [rbp-C4h]
+  __int128 v39; // [rsp+E0h] [rbp-B8h] BYREF
+  __int128 v40; // [rsp+F0h] [rbp-A8h]
+  __int128 v41; // [rsp+100h] [rbp-98h]
+  __int64 v42; // [rsp+110h] [rbp-88h]
+  __int128 v43; // [rsp+118h] [rbp-80h] BYREF
+  __int64 v44; // [rsp+128h] [rbp-70h]
+  unsigned __int64 v45[4]; // [rsp+130h] [rbp-68h] BYREF
 
-  v35 = KeySetInformationLength;
+  v32 = KeySetInformationLength;
   Source = KeySetInformation;
-  v33 = KeySetInformationClass;
+  v30 = KeySetInformationClass;
   Handle = KeyHandle;
-  v46 = 0LL;
-  v47 = 0LL;
-  v38 = 0LL;
-  v42 = 0LL;
   v43 = 0LL;
   v44 = 0LL;
-  v45 = 0LL;
+  v35 = 0LL;
+  v39 = 0LL;
+  v40 = 0LL;
+  v41 = 0LL;
+  v42 = 0LL;
   Destination = 0LL;
-  memset(v48, 0, sizeof(v48));
-  v37 = 0LL;
+  memset(v45, 0, sizeof(v45));
+  v34 = 0LL;
   v5 = 0;
   if ( CmpTraceRoutine )
   {
-    EtwGetKernelTraceTimestamp(v48, 0x20000u);
+    EtwGetKernelTraceTimestamp(v45, 0x20000u);
     v5 = 1;
   }
   v6 = 0;
-  v28 = 0;
-  v27 = 0;
+  v25 = 0;
+  v24 = 0;
   v7 = 0LL;
-  v34 = 0LL;
+  v31 = 0LL;
+  v39 = 0LL;
+  v40 = 0LL;
+  v41 = 0LL;
   v42 = 0LL;
-  v43 = 0LL;
-  v44 = 0LL;
-  v45 = 0LL;
-  *((_QWORD *)&v38 + 1) = &v38;
-  *(_QWORD *)&v38 = &v38;
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v46);
-  v36 = 0;
+  *((_QWORD *)&v35 + 1) = &v35;
+  *(_QWORD *)&v35 = &v35;
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v43);
+  v33 = 0;
   v8 = 0;
   memset(SubjectContext, 0, 32);
-  v12 = CmpAcquireShutdownRundown(v10, v9, v11);
-  if ( !v12 )
+  v9 = CmpAcquireShutdownRundown();
+  if ( !v9 )
   {
-    v17 = STATUS_TOO_LATE;
-    v20 = 0;
+    v14 = STATUS_TOO_LATE;
+    v17 = 0;
     goto LABEL_26;
   }
   CurrentThread = KeGetCurrentThread();
@@ -131,78 +128,78 @@ NTSTATUS NtSetInformationKey(
       if ( KeySetInformationClass == KeySetDebugInformation )
       {
 LABEL_5:
-        v29 = 1;
+        v26 = 1;
 LABEL_6:
-        v14 = 4LL;
+        v11 = 4LL;
         goto LABEL_7;
       }
       if ( KeySetInformationClass != KeySetHandleTagsInformation )
       {
         if ( CmpTraceRoutine )
         {
-          v25 = Handle;
+          v22 = Handle;
           if ( Handle )
           {
             Handle = 0LL;
             if ( ObReferenceObjectByHandle(
-                   v25,
+                   v22,
                    0,
                    (POBJECT_TYPE)CmKeyObjectType,
                    KeGetCurrentThread()->PreviousMode,
                    &Handle,
                    0LL) >= 0 )
             {
-              v37 = *((_QWORD *)Handle + 1);
+              v34 = *((_QWORD *)Handle + 1);
               ObfDereferenceObject(Handle);
             }
           }
         }
-        v17 = STATUS_INVALID_INFO_CLASS;
-        v20 = 0;
+        v14 = STATUS_INVALID_INFO_CLASS;
+        v17 = 0;
         goto LABEL_26;
       }
     }
-    v29 = 0;
+    v26 = 0;
     goto LABEL_6;
   }
-  v14 = 8LL;
-  v29 = 1;
+  v11 = 8LL;
+  v26 = 1;
 LABEL_7:
-  if ( v35 == (_DWORD)v14 )
+  if ( v32 == (_DWORD)v11 )
   {
     PreviousMode = CurrentThread->PreviousMode;
     Destination = 0LL;
     if ( PreviousMode )
     {
-      RtlCopyFromUser(&Destination, Source, v14);
+      RtlCopyFromUser(&Destination, Source, v11);
     }
     else
     {
-      RtlCopyVolatileMemory(&Destination, Source, v14);
+      RtlCopyVolatileMemory(&Destination, Source, v11);
     }
     Source = 0LL;
-    v16 = 0;
+    v13 = 0;
     if ( KeySetInformationClass != KeySetHandleTagsInformation )
     {
-      v16 = 2;
+      v13 = 2;
     }
-    v17 = ObReferenceObjectByHandle(Handle, v16, (POBJECT_TYPE)CmKeyObjectType, PreviousMode, (PVOID *)&Source, 0LL);
+    v14 = ObReferenceObjectByHandle(Handle, v13, (POBJECT_TYPE)CmKeyObjectType, PreviousMode, (PVOID *)&Source, 0LL);
     v7 = Source;
-    v34 = (PVOID)Source;
-    if ( v17 == STATUS_ACCESS_DENIED )
+    v31 = (PVOID)Source;
+    if ( v14 == STATUS_ACCESS_DENIED )
     {
-      if ( !v29 )
+      if ( !v26 )
       {
         goto LABEL_42;
       }
       SeCaptureSubjectContext((PSECURITY_SUBJECT_CONTEXT)SubjectContext);
       v8 = 1;
-      if ( !CmDoVirtualTest((struct _SECURITY_SUBJECT_CONTEXT *)SubjectContext, &v36) )
+      if ( !CmDoVirtualTest((struct _SECURITY_SUBJECT_CONTEXT *)SubjectContext, &v33) )
       {
         goto LABEL_42;
       }
       Source = 0LL;
-      v17 = ObReferenceObjectByHandle(
+      v14 = ObReferenceObjectByHandle(
               Handle,
               0x20019u,
               (POBJECT_TYPE)CmKeyObjectType,
@@ -210,8 +207,8 @@ LABEL_7:
               (PVOID *)&Source,
               0LL);
       v7 = Source;
-      v34 = (PVOID)Source;
-      if ( v17 < 0 )
+      v31 = (PVOID)Source;
+      if ( v14 < 0 )
       {
         goto LABEL_43;
       }
@@ -219,148 +216,148 @@ LABEL_7:
       {
         goto LABEL_42;
       }
-      v17 = 0;
+      v14 = 0;
     }
     else
     {
       v8 = 0;
     }
-    if ( v17 < 0 )
+    if ( v14 < 0 )
     {
 LABEL_43:
       v6 = 0;
-      v20 = 0;
+      v17 = 0;
       goto LABEL_26;
     }
     if ( CmpTraceRoutine && v7 )
     {
-      v37 = v7[1];
+      v34 = v7[1];
     }
-    if ( v33 != KeySetHandleTagsInformation )
+    if ( v30 != KeySetHandleTagsInformation )
     {
-      v24 = v7[1];
-      if ( (*(_DWORD *)(v24 + 8) & 0x80u) != 0 || (*(_DWORD *)(*(_QWORD *)(v24 + 32) + 160LL) & 0x100000) != 0 )
+      v21 = v7[1];
+      if ( (*(_DWORD *)(v21 + 8) & 0x80u) != 0 || (*(_DWORD *)(*(_QWORD *)(v21 + 32) + 160LL) & 0x100000) != 0 )
       {
 LABEL_42:
-        v17 = STATUS_ACCESS_DENIED;
+        v14 = STATUS_ACCESS_DENIED;
         goto LABEL_43;
       }
     }
-    v18 = KeGetCurrentThread();
-    --v18->KernelApcDisable;
-    v27 = 1;
+    v15 = KeGetCurrentThread();
+    --v15->KernelApcDisable;
+    v24 = 1;
     if ( CmpCallBackCount && !(unsigned int)CmpIsRegistryLockAcquired() )
     {
-      *(_QWORD *)&v42 = v7;
-      DWORD2(v42) = v33;
-      *(_QWORD *)&v43 = &Destination;
-      DWORD2(v43) = v35;
-      v19 = CmpCallCallBacksEx(3, (__int64 *)&v42, 0LL, 1, 18, (__int64)v7, (__int64)&v38);
-      if ( v19 < 0 )
+      *(_QWORD *)&v39 = v7;
+      DWORD2(v39) = v30;
+      *(_QWORD *)&v40 = &Destination;
+      DWORD2(v40) = v32;
+      v16 = CmpCallCallBacksEx(3, (__int64 *)&v39, 0LL, 1, 18, (__int64)v7, (__int64)&v35);
+      if ( v16 < 0 )
       {
-        v17 = 0;
-        if ( v19 != -1073740541 )
+        v14 = 0;
+        if ( v16 != -1073740541 )
         {
-          v17 = v19;
+          v14 = v16;
         }
         v6 = 0;
-        v20 = 1;
+        v17 = 1;
         goto LABEL_26;
       }
-      v17 = v19;
-      v28 = 1;
+      v14 = v16;
+      v25 = 1;
     }
     if ( v8 )
     {
-      v17 = CmKeyBodyReplicateToVirtual((__int64 **)&v34, PreviousMode, 2u, (int *)SubjectContext, (__int64)&v36);
-      v7 = v34;
-      if ( v17 < 0 )
+      v14 = CmKeyBodyReplicateToVirtual((__int64 **)&v31, PreviousMode, 2u, (int *)SubjectContext, (__int64)&v33);
+      v7 = v31;
+      if ( v14 < 0 )
       {
         goto LABEL_25;
       }
     }
-    if ( v33 == KeySetHandleTagsInformation )
+    if ( v30 == KeySetHandleTagsInformation )
     {
       *((_WORD *)v7 + 25) = Destination;
-      v17 = 0;
+      v14 = 0;
       goto LABEL_25;
     }
-    if ( v33 )
+    if ( v30 )
     {
-      switch ( v33 )
+      switch ( v30 )
       {
         case KeyWow64FlagsInformation:
-          v23 = 1;
+          v20 = 1;
           break;
         case KeyControlFlagsInformation:
-          v23 = 2;
+          v20 = 2;
           break;
         case KeySetVirtualizationInformation:
-          v23 = 3;
+          v20 = 3;
           break;
         case KeySetDebugInformation:
-          v23 = 4;
+          v20 = 4;
           break;
         default:
           goto LABEL_25;
       }
-      v17 = CmSetKeyFlags(v7, v23, Destination);
+      v14 = CmSetKeyFlags(v7, v20, Destination);
 LABEL_25:
-      v6 = v28;
-      v20 = 1;
+      v6 = v25;
+      v17 = 1;
       goto LABEL_26;
     }
-    v17 = CmSetLastWriteTimeKey(v7, &Destination);
-    v6 = v28;
-    v20 = 1;
+    v14 = CmSetLastWriteTimeKey(v7, &Destination);
+    v6 = v25;
+    v17 = 1;
   }
   else
   {
     if ( CmpTraceRoutine )
     {
-      v26 = Handle;
+      v23 = Handle;
       if ( Handle )
       {
         Handle = 0LL;
         if ( ObReferenceObjectByHandle(
-               v26,
+               v23,
                0,
                (POBJECT_TYPE)CmKeyObjectType,
                KeGetCurrentThread()->PreviousMode,
                &Handle,
                0LL) >= 0 )
         {
-          v37 = *((_QWORD *)Handle + 1);
+          v34 = *((_QWORD *)Handle + 1);
           ObfDereferenceObject(Handle);
         }
       }
     }
-    v17 = STATUS_INFO_LENGTH_MISMATCH;
-    v20 = 0;
+    v14 = STATUS_INFO_LENGTH_MISMATCH;
+    v17 = 0;
   }
 LABEL_26:
   if ( v8 )
   {
     SeReleaseSubjectContext((PSECURITY_SUBJECT_CONTEXT)SubjectContext);
-    v20 = v27;
+    v17 = v24;
   }
   if ( v6 )
   {
-    if ( CmpCallBackCount && !(unsigned int)CmpIsRegistryLockAcquired() && (__int128 *)v38 != &v38 )
+    if ( CmpCallBackCount && !(unsigned int)CmpIsRegistryLockAcquired() && (__int128 *)v35 != &v35 )
     {
       *(_OWORD *)&SubjectContext[28] = 0LL;
-      v40 = 0LL;
-      v41 = 0;
+      v37 = 0LL;
+      v38 = 0;
       *(_QWORD *)SubjectContext = v7;
-      *(_QWORD *)&SubjectContext[8] = (unsigned int)v17;
-      *(_DWORD *)&SubjectContext[24] = v17;
-      *(_QWORD *)&SubjectContext[16] = &v42;
-      CmpCallCallBacksEx(18, (__int64 *)SubjectContext, 0LL, 0, 18, (__int64)v7, (__int64)&v38);
-      v17 = *(_DWORD *)&SubjectContext[24];
+      *(_QWORD *)&SubjectContext[8] = (unsigned int)v14;
+      *(_DWORD *)&SubjectContext[24] = v14;
+      *(_QWORD *)&SubjectContext[16] = &v39;
+      CmpCallCallBacksEx(18, (__int64 *)SubjectContext, 0LL, 0, 18, (__int64)v7, (__int64)&v35);
+      v14 = *(_DWORD *)&SubjectContext[24];
     }
-    v20 = v27;
+    v17 = v24;
   }
-  if ( v20 )
+  if ( v17 )
   {
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
   }
@@ -370,14 +367,14 @@ LABEL_26:
   }
   if ( v5 && CmpTraceRoutine )
   {
-    v22 = v37;
-    LOBYTE(v22) = 20;
-    guard_dispatch_icall_no_overrides(v22, v48, (unsigned int)v17, 0LL, v37, 0LL);
+    v19 = v34;
+    LOBYTE(v19) = 20;
+    guard_dispatch_icall_no_overrides(v19, v45, (unsigned int)v14, 0LL, v34, 0LL);
   }
-  if ( v12 )
+  if ( v9 )
   {
     CmpReleaseShutdownRundown();
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v46);
-  return v17;
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v43);
+  return v14;
 }

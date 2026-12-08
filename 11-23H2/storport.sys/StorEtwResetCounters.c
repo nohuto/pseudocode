@@ -52,7 +52,7 @@ void StorEtwResetCounters()
             {
               do
               {
-                if ( (int)RaUnitAcquireRemoveLock((__int64)(v4 - 7), 0LL, 0LL) >= 0 )
+                if ( (int)RaUnitAcquireRemoveLock((__int64)(v4 - 7), 0LL, 0) >= 0 )
                 {
                   *((_WORD *)v4 + 1692) = 0;
                   *((_WORD *)v4 + 1693) = 0;

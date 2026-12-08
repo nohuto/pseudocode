@@ -19,11 +19,10 @@ _DWORD *__fastcall MiCreateExtendInfo(__int64 a1, __int64 a2)
   unsigned __int64 *v5; // rbx
   AutoBoost *v6; // rax
   void *v7; // rdx
-  __int64 v8; // rcx
-  AutoBoost *v9; // rsi
-  _DWORD *v10; // rsi
-  unsigned __int64 v11; // rax
-  bool v12; // zf
+  AutoBoost *v8; // rsi
+  _DWORD *v9; // rsi
+  unsigned __int64 v10; // rax
+  bool v11; // zf
   int CurrentProcessorColor; // eax
   _DWORD *PoolMm; // rax
 
@@ -31,47 +30,47 @@ _DWORD *__fastcall MiCreateExtendInfo(__int64 a1, __int64 a2)
   --CurrentThread->SpecialApcDisable;
   v5 = (unsigned __int64 *)(a1 + 40);
   v6 = (AutoBoost *)KeAbPreAcquire((struct _KTHREAD *)(a1 + 40), 0LL);
-  v9 = v6;
+  v8 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
   {
     ExfAcquirePushLockExclusiveEx(v5, v6, (struct _KTHREAD *)v5);
   }
-  if ( v9 )
+  if ( v8 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v9, v7);
+      AutoBoost::KiAbpPostAcquire(v8, v7);
     }
     else
     {
-      *((_BYTE *)v9 + 10) = 1;
+      *((_BYTE *)v8 + 10) = 1;
     }
   }
-  v10 = *(_DWORD **)(a1 + 32);
-  if ( v10 )
+  v9 = *(_DWORD **)(a1 + 32);
+  if ( v9 )
   {
-    ++v10[2];
+    ++v9[2];
 LABEL_8:
-    v11 = *(_QWORD *)(a2 + 48);
-    if ( *(_QWORD *)v10 < v11 )
+    v10 = *(_QWORD *)(a2 + 48);
+    if ( *(_QWORD *)v9 < v10 )
     {
-      *(_QWORD *)v10 = v11;
+      *(_QWORD *)v9 = v10;
     }
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock((volatile signed __int64 *)v5);
     }
     KeAbPostRelease((ULONG_PTR)v5);
-    v12 = CurrentThread->SpecialApcDisable++ == -1;
-    if ( v12 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+    v11 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v11 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
       KiCheckForKernelApcDelivery();
     }
-    return v10;
+    return v9;
   }
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v8);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(64LL, 16LL, 2017684813LL, CurrentProcessorColor | 0x80000000);
-  v10 = PoolMm;
+  v9 = PoolMm;
   if ( PoolMm )
   {
     PoolMm[2] = 1;
@@ -84,8 +83,8 @@ LABEL_8:
     ExfTryToWakePushLock((volatile signed __int64 *)v5);
   }
   KeAbPostRelease((ULONG_PTR)v5);
-  v12 = CurrentThread->SpecialApcDisable++ == -1;
-  if ( v12 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  v11 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v11 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
   {
     KiCheckForKernelApcDelivery();
   }

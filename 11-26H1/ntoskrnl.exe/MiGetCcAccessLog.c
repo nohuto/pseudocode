@@ -38,7 +38,7 @@ PVOID __fastcall MiGetCcAccessLog(__int64 a1, __int64 a2, __int64 a3)
     }
   }
   v7 = (8 * a3 + 4175) & 0xFFFFFFFFFFFFF000uLL;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   result = ExAllocatePoolMm(64LL, v7, 1665232205LL, CurrentProcessorColor | 0x80000000);
   if ( !result )
   {

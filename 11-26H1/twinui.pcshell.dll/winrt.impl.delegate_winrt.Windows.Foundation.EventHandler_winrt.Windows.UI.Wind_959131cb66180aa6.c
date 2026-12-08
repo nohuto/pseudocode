@@ -16,41 +16,37 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::EventHandle
         __int64 a2,
         __int64 a3)
 {
-  __int64 v3; // rdx
-  __int64 v4; // r8
+  __int64 v3; // r8
   __int64 result; // rax
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v6; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+40h] [rbp+18h] BYREF
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v5; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v6; // [rsp+40h] [rbp+18h] BYREF
 
-  v7 = a3;
+  v6 = a3;
   winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(
     (__int64 *)(a1 + 16),
-    (struct IUnknown *)&v6);
+    (struct IUnknown *)&v5);
   try
   {
-    if ( v6 )
+    if ( v5 )
     {
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_RetryAndReconnect>::ReportUsage(
         `wil::Feature<__WilFeatureTraits_Feature_W365Boot_RetryAndReconnect>::GetImpl'::`2'::impl,
         1u,
-        v4);
-      CloudPCTelemetry::ProviderWindowDestroyedEventFired<unsigned __int64 const &>(&v7);
+        v3);
+      CloudPCTelemetry::ProviderWindowDestroyedEventFired<unsigned __int64 const &>(&v6);
       winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::OnWindowDestroyed(
-        (RTL_SRWLOCK *)v6,
-        (const struct winrt::Windows::UI::WindowId *)&v7);
+        (RTL_SRWLOCK *)v5,
+        (const struct winrt::Windows::UI::WindowId *)&v6);
     }
-    if ( v6 )
+    if ( v5 )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        (_QWORD **)&v6,
-        v3,
-        v4);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)&v5);
     }
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v6);
+    return (unsigned int)*winrt::to_hresult(&v5);
   }
   return result;
 }

@@ -31,7 +31,7 @@ __int64 __fastcall ApiSetLoadSchemaWithExtensions(UNICODE_STRING *a1, __int64 *a
   SchemaExtensions = ApiSetLoadSchemaEx(a1, &v15, &v11);
   if ( SchemaExtensions >= 0 )
   {
-    if ( (unsigned __int16)ApiSetGetSchemaVersion((__int64)v15, (__int64)v15) > 0x702u )
+    if ( (unsigned __int16)ApiSetGetSchemaVersion((__int64)v15) > 0x702u )
     {
       SchemaExtensions = -1073700510;
       goto LABEL_14;

@@ -41,13 +41,13 @@ void __fastcall HalpInitializeConfigurationFromMadt(__int64 a1)
   __int64 v27; // rcx
   __int64 v28; // r10
   unsigned int v29; // r8d
-  __int64 v30; // rcx
-  __int64 v31; // r9
+  __int64 v30; // r9
+  unsigned int v31; // eax
   unsigned int v32; // eax
-  unsigned int v33; // eax
-  __int64 v34; // rdx
-  int v35; // r9d
-  unsigned int v36; // r8d
+  unsigned __int16 v33; // dx
+  int v34; // r9d
+  unsigned int v35; // r8d
+  unsigned int v36; // ecx
   __int64 v37; // r10
   __int64 v38; // rcx
 
@@ -178,48 +178,46 @@ LABEL_29:
       }
       v28 = HalpNumaConfig;
       v29 = 0;
-      v30 = v24;
       *(_DWORD *)(*(_QWORD *)(HalpNumaConfig + 40) + 4LL * v24 - 4) = v1 - v5 * (v24 - 1);
       if ( v1 )
       {
-        v31 = 0LL;
+        v30 = 0LL;
         do
         {
-          v30 = *(_QWORD *)(v28 + 16);
-          v32 = v29++;
-          *(_DWORD *)(v31 + v30) = v32 / v5;
-          v31 += 4LL;
+          v31 = v29++;
+          *(_DWORD *)(v30 + *(_QWORD *)(v28 + 16)) = v31 / v5;
+          v30 += 4LL;
         }
         while ( v29 < v1 );
       }
-      v33 = *(_DWORD *)(v11 + 56);
-      v34 = 0LL;
-      if ( v33 )
+      v32 = *(_DWORD *)(v11 + 56);
+      v33 = 0;
+      if ( v32 )
       {
-        v35 = 0;
+        v34 = 0;
         do
         {
-          v36 = 0;
-          v30 = v33;
-          if ( v33 )
+          v35 = 0;
+          v36 = v32;
+          if ( v32 )
           {
             v37 = HalpNumaConfig;
             do
             {
-              v38 = v36 + *(_DWORD *)(v37 + 64) * v35;
-              ++v36;
+              v38 = v35 + *(_DWORD *)(v37 + 64) * v34;
+              ++v35;
               *(_WORD *)(*(_QWORD *)(v37 + 48) + 2 * v38) = 0;
-              v30 = *(unsigned int *)(v11 + 56);
+              v36 = *(_DWORD *)(v11 + 56);
             }
-            while ( v36 < (unsigned int)v30 );
+            while ( v35 < v36 );
           }
-          LOWORD(v34) = v34 + 1;
-          v33 = v30;
-          v35 = (unsigned __int16)v34;
+          ++v33;
+          v32 = v36;
+          v34 = v33;
         }
-        while ( (unsigned __int16)v34 < (unsigned int)v30 );
+        while ( v33 < v36 );
       }
-      HalpChannelInitializeStaticConfiguration(v30, v34);
+      HalpChannelInitializeStaticConfiguration();
     }
   }
 }

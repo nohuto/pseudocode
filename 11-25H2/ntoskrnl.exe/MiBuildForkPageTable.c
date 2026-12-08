@@ -105,7 +105,7 @@ __int64 __fastcall MiBuildForkPageTable(ULONG_PTR a1, __int64 a2, ULONG_PTR a3, 
   MiSetPfnModified(v7, 1);
   if ( (HIWORD(*(_DWORD *)(v7 + 32)) & 0xC0) != 0x40 )
   {
-    MiChangePageAttribute(v7, 1, 1LL);
+    MiChangePageAttribute(v7, 1);
   }
   *(_QWORD *)(v7 + 24) = *(_QWORD *)(v7 + 24) & 0xC000000000000000uLL | 1;
   HIWORD(v26) = HIWORD(*(_DWORD *)(v7 + 32));

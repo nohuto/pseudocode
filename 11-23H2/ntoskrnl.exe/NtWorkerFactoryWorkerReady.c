@@ -14,17 +14,14 @@ NTSTATUS NtWorkerFactoryWorkerReady(HANDLE WorkerFactoryHandle)
 {
   int v1; // edi
   _DWORD *v2; // rbx
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  int v6; // eax
-  int v7; // eax
+  int v3; // eax
+  int v4; // eax
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v13; // eax
-  bool v14; // zf
+  int v10; // eax
+  bool v11; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
   PVOID Object; // [rsp+68h] [rbp+10h] BYREF
 
@@ -41,16 +38,16 @@ NTSTATUS NtWorkerFactoryWorkerReady(HANDLE WorkerFactoryHandle)
   {
     v2 = Object;
     KeAcquireInStackQueuedSpinLock(*((PKSPIN_LOCK *)Object + 2), &LockHandle);
-    v6 = v2[100];
-    if ( v6 )
+    v3 = v2[100];
+    if ( v3 )
     {
-      v2[100] = v6 - 1;
-      v7 = v2[98];
-      if ( v7 )
+      v2[100] = v3 - 1;
+      v4 = v2[98];
+      if ( v4 )
       {
         ++v2[96];
         ++v2[97];
-        v2[98] = v7 - 1;
+        v2[98] = v4 - 1;
       }
       else
       {
@@ -61,7 +58,7 @@ NTSTATUS NtWorkerFactoryWorkerReady(HANDLE WorkerFactoryHandle)
     {
       v1 = -1073741823;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v3, v4, v5);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -73,10 +70,10 @@ NTSTATUS NtWorkerFactoryWorkerReady(HANDLE WorkerFactoryHandle)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v13 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v14 = (v13 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v13;
-        if ( v14 )
+        v10 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v11 = (v10 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v10;
+        if ( v11 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

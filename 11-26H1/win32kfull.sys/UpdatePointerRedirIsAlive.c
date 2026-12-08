@@ -18,13 +18,9 @@ __int64 __fastcall UpdatePointerRedirIsAlive(__int64 a1)
   __int64 v5; // rdx
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
   __int64 UserSessionState; // rax
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
+  __int64 v9; // rdx
+  __int64 v10; // rcx
 
   v2 = (__int64 *)(a1 + 208);
   for ( i = 0; i < 2; ++i )
@@ -36,17 +32,17 @@ __int64 __fastcall UpdatePointerRedirIsAlive(__int64 a1)
       if ( *(char *)(v5 + 20) < 0 || *(char *)(v5 + 19) < 0 )
       {
         HMAssignmentUnlock(a1 + 8 * (i + 26LL));
-        UserSessionState = W32GetUserSessionState(v7, v6, v8, v9);
+        UserSessionState = W32GetUserSessionState(v7, v6);
         if ( i )
         {
           *(_DWORD *)(UserSessionState + 336) = 0;
-          result = W32GetUserSessionState(v12, v11, v13, v14);
+          result = W32GetUserSessionState(v10, v9);
           *(_DWORD *)(result + 340) = 0;
         }
         else
         {
           *(_DWORD *)(UserSessionState + 328) = 0;
-          result = W32GetUserSessionState(v12, v11, v13, v14);
+          result = W32GetUserSessionState(v10, v9);
           *(_DWORD *)(result + 332) = 0;
         }
       }

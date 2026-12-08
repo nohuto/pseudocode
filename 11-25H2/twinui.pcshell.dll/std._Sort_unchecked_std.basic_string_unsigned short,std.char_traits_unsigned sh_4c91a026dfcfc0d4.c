@@ -15,15 +15,13 @@ signed __int64 __fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(
         unsigned __int16 *a1,
         unsigned __int16 *a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   __int64 v8; // r9
   signed __int64 result; // rax
   unsigned __int16 *v10; // [rsp+20h] [rbp-18h] BYREF
   unsigned __int16 *v11; // [rsp+28h] [rbp-10h]
 
-  v4 = a4;
   while ( 1 )
   {
     if ( (__int64)(((char *)a2 - (char *)a1) & 0xFFFFFFFFFFFFFFE0uLL) <= 1024 )
@@ -34,10 +32,9 @@ signed __int64 __fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(
     {
       break;
     }
-    LOBYTE(a4) = v4;
-    std::_Partition_by_median_guess_unchecked<std::wstring *,std::less<void>>((__int128 **)&v10, a1, a2, a4);
+    std::_Partition_by_median_guess_unchecked<std::wstring *,std::less<void>>((__int128 **)&v10, a1, a2);
     a3 = (a3 >> 2) + (a3 >> 1);
-    LOBYTE(v8) = v4;
+    LOBYTE(v8) = a4;
     if ( (__int64)(((char *)v10 - (char *)a1) & 0xFFFFFFFFFFFFFFE0uLL) >= (__int64)(((char *)a2 - (char *)v11) & 0xFFFFFFFFFFFFFFE0uLL) )
     {
       std::_Sort_unchecked<std::wstring *,std::less<void>>(v11, a2, a3, v8);

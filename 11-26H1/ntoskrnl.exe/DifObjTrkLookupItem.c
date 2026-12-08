@@ -22,20 +22,21 @@ bool __fastcall DifObjTrkLookupItem(unsigned int a1, unsigned __int64 a2, unsign
   bool v10; // di
   __int64 v11; // rax
   __int64 v12; // rax
-  __int64 v14; // [rsp+20h] [rbp-30h] BYREF
+  unsigned __int8 v14[4]; // [rsp+20h] [rbp-30h] BYREF
+  TABLE_SEARCH_RESULT SearchResult; // [rsp+24h] [rbp-2Ch] BYREF
   PVOID NodeOrParent; // [rsp+28h] [rbp-28h] BYREF
   __int128 Buffer; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v17; // [rsp+40h] [rbp-10h]
+  __int64 v18; // [rsp+40h] [rbp-10h]
 
   v3 = a3;
-  LODWORD(v17) = 0;
+  LODWORD(v18) = 0;
   Buffer = 0LL;
-  LOWORD(v14) = 0;
+  *(_WORD *)v14 = 0;
   if ( KeGetCurrentIrql() > 2u )
   {
     return 0;
   }
-  if ( (int)DifIsValidTrackingObject(a1, a2, a3, 0LL, v14) < 0 )
+  if ( (int)DifIsValidTrackingObject(a1, a2) < 0 )
   {
     return 0;
   }
@@ -64,18 +65,18 @@ bool __fastcall DifObjTrkLookupItem(unsigned int a1, unsigned __int64 a2, unsign
   {
     v12 = a2 + v3;
   }
-  v17 = v12;
-  DifAcquireSpinLockAtDpcLevelSafe((__int64)&v14, v8, (__int64)&DifObjTrkContext);
+  v18 = v12;
+  DifAcquireSpinLockAtDpcLevelSafe((__int64)v14, v8, (__int64)&DifObjTrkContext);
   if ( DifObjTrkInitialized )
   {
     NodeOrParent = 0LL;
-    HIDWORD(v14) = 0;
+    SearchResult = TableEmptyTree;
     v10 = RtlLookupElementGenericTableFullAvl(
             (PRTL_AVL_TABLE)((char *)&DifObjTrkContext + v9 + 64),
             &Buffer,
             &NodeOrParent,
-            (TABLE_SEARCH_RESULT *)&v14 + 1) != 0LL;
+            &SearchResult) != 0LL;
   }
-  DifReleaseSpinLockFromDpcLevelSafe((unsigned __int8 *)&v14, (__int64)&DifObjTrkContext);
+  DifReleaseSpinLockFromDpcLevelSafe(v14, (__int64)&DifObjTrkContext);
   return v10;
 }

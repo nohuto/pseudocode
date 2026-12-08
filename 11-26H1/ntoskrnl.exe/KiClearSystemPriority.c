@@ -160,7 +160,7 @@ void __fastcall KiClearSystemPriority(ULONG_PTR BugCheckParameter1, int *a2)
       }
       if ( v12 < *(char *)(BugCheckParameter1 + 195) )
       {
-        KiSetPriorityThread(BugCheckParameter1, &v23, (unsigned __int64 *)(unsigned int)v12);
+        KiSetPriorityThread(BugCheckParameter1, &v23, v12);
       }
     }
   }

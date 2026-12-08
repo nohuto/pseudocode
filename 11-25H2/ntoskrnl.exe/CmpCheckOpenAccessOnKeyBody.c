@@ -614,12 +614,12 @@ LABEL_163:
       }
       *((_WORD *)v13 + 24) &= ~2u;
       ExReleaseResourceLite(*((PERESOURCE *)a4->SubjectSecurityContext.PrimaryToken + 6));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       ClientToken = (PERESOURCE *)a4->SubjectSecurityContext.ClientToken;
       if ( ClientToken )
       {
         ExReleaseResourceLite(ClientToken[6]);
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
       }
     }
     else

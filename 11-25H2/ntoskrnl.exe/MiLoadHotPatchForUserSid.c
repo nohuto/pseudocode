@@ -79,7 +79,7 @@ __int64 __fastcall MiLoadHotPatchForUserSid(const void **a1, _QWORD *a2, _DWORD 
     v32[1] = a2;
     v25 = v10 + 40;
     --CurrentThread->SpecialApcDisable;
-    v11 = KeAbPreAcquire((__int64)&qword_140E37710, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)&qword_140E37710, 0LL);
     v12 = v11;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E37710, 0LL) )
     {
@@ -147,7 +147,7 @@ LABEL_32:
     v13 = v17;
     v4 = v31;
 LABEL_23:
-    inserted = MiInsertHotPatchRecord(v13 + 3, (__int64)HotPatchRecord, 1LL);
+    inserted = MiInsertHotPatchRecord(v13 + 3, (__int64)HotPatchRecord, 1);
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E37710, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E37710);

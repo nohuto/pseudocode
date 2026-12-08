@@ -18,7 +18,7 @@ char EmpAcquirePagingReference()
   __int64 *v3; // rbx
 
   v0 = 0;
-  v1 = KeAbPreAcquire((__int64)&EmpPagingLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&EmpPagingLock, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)&EmpPagingLock, 0LL);
   v3 = v1;
   if ( v2 )

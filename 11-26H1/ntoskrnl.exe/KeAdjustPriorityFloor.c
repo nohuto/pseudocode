@@ -144,7 +144,7 @@ __int64 __fastcall KeAdjustPriorityFloor(ULONG_PTR BugCheckParameter1, int a2, i
       v12 = v16;
     }
   }
-  KiSetPriorityThread(BugCheckParameter1, &v23, (unsigned __int64 *)(unsigned int)v12);
+  KiSetPriorityThread(BugCheckParameter1, &v23, v12);
   v19 = v23.Next == 0LL;
   *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
   if ( v19 )

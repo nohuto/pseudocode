@@ -17,7 +17,7 @@ __int64 __fastcall PopScreenOff(int a1)
   __int128 v5; // [rsp+30h] [rbp-20h]
   __int64 v6; // [rsp+40h] [rbp-10h]
   ULONG v7; // [rsp+60h] [rbp+10h] BYREF
-  unsigned int v8; // [rsp+68h] [rbp+18h] BYREF
+  int v8; // [rsp+68h] [rbp+18h] BYREF
   int v9; // [rsp+6Ch] [rbp+1Ch]
 
   v7 = 0;
@@ -29,7 +29,7 @@ __int64 __fastcall PopScreenOff(int a1)
   v8 = 0;
   v9 = a1;
   v2 = v7;
-  PopControlMonitor(&v8, v7);
+  PopControlMonitor((unsigned __int64)&v8, v7);
   v7 = v2;
   v5 = 0LL;
   DWORD2(v5) = 1;

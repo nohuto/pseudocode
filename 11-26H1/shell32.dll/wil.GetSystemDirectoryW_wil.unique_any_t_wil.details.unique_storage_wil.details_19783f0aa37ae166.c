@@ -14,9 +14,7 @@ __int64 wil::GetSystemDirectoryW<wil::unique_any_t<wil::details::unique_storage<
   void **v1; // r8
   _BYTE v3[136]; // [rsp+20h] [rbp-88h] BYREF
 
-  v0 = wistd::function<long (unsigned short *,unsigned __int64,unsigned __int64 *)>::function<long (unsigned short *,unsigned __int64,unsigned __int64 *)>(
-         (__int64)v3,
-         0LL);
+  v0 = wistd::function<long (unsigned short *,unsigned __int64,unsigned __int64 *)>::function<long (unsigned short *,unsigned __int64,unsigned __int64 *)>((__int64)v3);
   return wil::AdaptFixedSizeToAllocatedResult<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
            v1,
            v0);

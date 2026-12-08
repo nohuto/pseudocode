@@ -17,11 +17,9 @@ LRESULT __fastcall WindowDragInputProvider::MsgWindowWndProc(HWND a1, UINT a2, W
   volatile signed __int32 *v9; // r8
   WindowDragInputProvider *v10; // r10
   __int64 v11; // rbx
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  LONG_PTR v14; // rdi
-  const char *v15; // r9
-  LONG_PTR v16[3]; // [rsp+20h] [rbp-18h] BYREF
+  LONG_PTR v12; // rdi
+  const char *v13; // r9
+  LONG_PTR v14[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   if ( a2 != 129 )
@@ -34,37 +32,34 @@ LRESULT __fastcall WindowDragInputProvider::MsgWindowWndProc(HWND a1, UINT a2, W
       }
       WindowLongPtrW = GetWindowLongPtrW(a1, -21);
       v10 = (WindowDragInputProvider *)WindowLongPtrW;
-      v16[0] = WindowLongPtrW;
+      v14[0] = WindowLongPtrW;
       if ( WindowLongPtrW )
       {
         winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(WindowLongPtrW);
       }
       v11 = WindowDragInputProvider::OnWindowArrangementMessage(v10, a2, v9, (__int64)a4);
-      wil::com_ptr_t<WindowDragInputProvider,wil::err_exception_policy>::~com_ptr_t<WindowDragInputProvider,wil::err_exception_policy>(
-        v16,
-        v12,
-        v13);
+      wil::com_ptr_t<WindowDragInputProvider,wil::err_exception_policy>::~com_ptr_t<WindowDragInputProvider,wil::err_exception_policy>(v14);
       return v11;
     }
     SetWindowLongPtrW(a1, -21, 0LL);
     return 0LL;
   }
-  v14 = *a4;
+  v12 = *a4;
   if ( !*a4 )
   {
     return 0LL;
   }
   SetWindowLongPtrW(a1, -21, *a4);
-  if ( *(_QWORD *)(v14 + 24) )
+  if ( *(_QWORD *)(v12 + 24) )
   {
     wil::details::in1diag3::_FailFast_Unexpected(
       retaddr,
       214LL,
       (__int64)"pcshell\\twinui\\snapcomponent\\lib\\windowdraginputprovider.cpp",
-      v15);
+      v13);
   }
   wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::reset(
-    (HWND *)(v14 + 24),
+    (HWND *)(v12 + 24),
     a1);
   return 1LL;
 }

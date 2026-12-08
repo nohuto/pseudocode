@@ -35,7 +35,7 @@ __int64 __fastcall CmPostCallbackNotificationEx(
   __int128 v15; // [rsp+78h] [rbp+27h]
   __int64 v16; // [rsp+88h] [rbp+37h]
 
-  if ( !CmpCallBackCount || (unsigned int)CmpIsRegistryLockAcquired() || (_QWORD *)*a6 == a6 )
+  if ( !CmpCallBackCount || CmpIsRegistryLockAcquired() || (_QWORD *)*a6 == a6 )
   {
     return a3;
   }

@@ -72,7 +72,7 @@ __int64 __fastcall SharingUI::_EnumApplications(SharingUI *this, struct DirectUI
                  L"Windows.ShareTarget",
                  0LL,
                  &GUID_d4a2dedc_093c_4f38_8499_10818ff121e2,
-                 (char **)&v29);
+                 (void **)&v29);
     if ( Instance >= 0 )
     {
       v12 = StrToID((__int64)L"ilPinnedApps");

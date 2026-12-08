@@ -32,16 +32,13 @@ void __fastcall PsmInitializeServiceExtension4(struct _PSM_EXT_INTERNAL_FUNCTION
   int ResourceManagerServer; // ebx
   struct ModernResourceEnforcer *v6; // rcx
   struct _ACTIVITY_RESTARTER **v7; // rdx
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  PVOID v11; // rsi
-  struct _RM_SERVICE_GLOBALS *v12; // rbx
-  _QWORD v13[6]; // [rsp+20h] [rbp-D8h] BYREF
-  _BYTE v14[144]; // [rsp+50h] [rbp-A8h] BYREF
+  PVOID v8; // rsi
+  struct _RM_SERVICE_GLOBALS *v9; // rbx
+  _QWORD v10[6]; // [rsp+20h] [rbp-D8h] BYREF
+  _BYTE v11[144]; // [rsp+50h] [rbp-A8h] BYREF
 
   HampLockTrackerId = TlsAlloc();
-  HampUtilStartLockTracking((struct _CEM_LOCK_TRACKER *)v14);
+  HampUtilStartLockTracking((struct _CEM_LOCK_TRACKER *)v11);
   RmSvcGlobals = 0LL;
   if ( !IsPsmQueryBackgroundActivationTypePresent() )
   {
@@ -65,12 +62,12 @@ void __fastcall PsmInitializeServiceExtension4(struct _PSM_EXT_INTERNAL_FUNCTION
   v6 = v4;
   if ( ResourceManagerServer >= 0 )
   {
-    ResourceManagerServer = SystemStateTrackerStart((__int64)v4);
+    ResourceManagerServer = SystemStateTrackerStart();
     v6 = v4;
     if ( ResourceManagerServer >= 0 )
     {
       RmSvcGlobals = &RmpSvcGlobals;
-      TraceLoggingRegister_EventRegister_EventSetInformation((__int64)v4);
+      TraceLoggingRegister_EventRegister_EventSetInformation();
       TraceLoggingRegisterEx_EventRegister_EventSetInformation(
         (char *)&dword_1800DB218,
         (__int64)HampManagerTracingControlCallback,
@@ -90,15 +87,15 @@ void __fastcall PsmInitializeServiceExtension4(struct _PSM_EXT_INTERNAL_FUNCTION
           v6 = v4;
           if ( ResourceManagerServer >= 0 )
           {
-            v11 = RmSvcGlobals;
-            if ( (unsigned __int8)IsNotifyGameModeExtensionRecipientsPresentPresent(v4, v8, v9, v10) )
+            v8 = RmSvcGlobals;
+            if ( IsNotifyGameModeExtensionRecipientsPresentPresent() )
             {
-              v13[0] = RmGameModeCpuSetManagerCreateClientContext;
-              v13[1] = RmGameModeCpuSetManagerAcquireExplicitCpuSets;
-              v13[2] = RmGameModeCpuSetManagerRegisterProcessWithAllocation;
-              v13[3] = RmGameModeCpuSetManagerReleaseAllocation;
-              v13[4] = RmGameModeCpuSetManagerReleaseProcessRegistration;
-              InitializeGameModeExtension((__int64)v13, (__int64)v11);
+              v10[0] = RmGameModeCpuSetManagerCreateClientContext;
+              v10[1] = RmGameModeCpuSetManagerAcquireExplicitCpuSets;
+              v10[2] = RmGameModeCpuSetManagerRegisterProcessWithAllocation;
+              v10[3] = RmGameModeCpuSetManagerReleaseAllocation;
+              v10[4] = RmGameModeCpuSetManagerReleaseProcessRegistration;
+              InitializeGameModeExtension((__int64)v10, (__int64)v8);
             }
             v6 = v4;
           }
@@ -115,11 +112,11 @@ LABEL_14:
       ArManagerDestroy(v2);
       ArGlobals = 0LL;
     }
-    v12 = (struct _RM_SERVICE_GLOBALS *)RmSvcGlobals;
+    v9 = (struct _RM_SERVICE_GLOBALS *)RmSvcGlobals;
     if ( RmSvcGlobals )
     {
       RmpRundownAllModules((struct _RM_SERVICE_GLOBALS *)RmSvcGlobals);
-      RmpCleanupAllModules(v12);
+      RmpCleanupAllModules(v9);
       RmSvcGlobals = 0LL;
     }
   }

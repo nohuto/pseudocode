@@ -14,7 +14,7 @@ char *__fastcall PspLockQuotaListExclusive(__int64 a1, unsigned __int64 *a2)
   char *v4; // rbx
 
   --*(_WORD *)(a1 + 484);
-  result = (char *)KeAbPreAcquire((__int64)a2, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)a2, 0LL);
   v4 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a2, 0LL) )
   {

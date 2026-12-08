@@ -32,11 +32,10 @@
  *     KeAbPreAcquire
  */
 
-__int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __int16 *a2, __int64 a3)
+__int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __int16 *a2, int a3)
 {
   __int64 v3; // rax
-  int v5; // ebx
-  __int64 v6; // rcx
+  int v6; // ecx
   unsigned __int16 *v7; // rsi
   struct _PRIVILEGE_SET *v8; // r13
   int v9; // eax
@@ -121,9 +120,8 @@ __int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __in
   v3 = *(_QWORD *)(BugCheckParameter3 + 64);
   v48 = (__int64)a2;
   LODWORD(v47) = 0;
-  v5 = a3;
   v43.QuadPart = 0LL;
-  v6 = *(unsigned int *)(v3 + 144);
+  v6 = *(_DWORD *)(v3 + 144);
   BugCheckParameter3a = 0LL;
   v7 = a2;
   v8 = 0LL;
@@ -141,7 +139,7 @@ __int64 __fastcall CmpReorganizeHive(ULONG_PTR BugCheckParameter3, unsigned __in
   {
     return 0;
   }
-  if ( !(unsigned __int8)CmpAcquireShutdownRundown(v6, a2, a3) )
+  if ( !CmpAcquireShutdownRundown() )
   {
     EmptyHiveClone = -1073741431;
 LABEL_37:
@@ -157,7 +155,7 @@ LABEL_37:
     }
     return (unsigned int)EmptyHiveClone;
   }
-  if ( (v5 & 0x400000) != 0
+  if ( (a3 & 0x400000) != 0
     && ExIsSoftBoot()
     && (unsigned __int64)(*(_QWORD *)(*(_QWORD *)(BugCheckParameter3 + 64) + 168LL) - 1LL) > 1 )
   {

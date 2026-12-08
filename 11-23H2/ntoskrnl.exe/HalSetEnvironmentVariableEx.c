@@ -16,85 +16,83 @@
  *     wcscpy_s
  */
 
-__int64 __fastcall HalSetEnvironmentVariableEx(const wchar_t *a1, __int64 a2, __int64 a3, unsigned int a4, int a5)
+__int64 __fastcall HalSetEnvironmentVariableEx(const wchar_t *a1, __int64 a2, __int64 a3, int a4, int a5)
 {
-  __int64 v5; // r15
-  char v10; // si
+  char v9; // si
+  __int64 v10; // rax
   __int64 v11; // rax
-  __int64 v12; // rax
-  rsize_t v13; // rdx
-  unsigned __int64 v14; // rax
-  __int64 v15; // rcx
-  unsigned __int64 v16; // rcx
+  rsize_t v12; // rdx
+  unsigned __int64 v13; // rax
+  __int64 v14; // rcx
+  unsigned __int64 v15; // rcx
+  void *v16; // rsp
   void *v17; // rsp
-  void *v18; // rsp
-  unsigned int v19; // edx
-  unsigned int v20; // ebx
+  unsigned int v18; // edx
+  unsigned int v19; // ebx
   wchar_t Dst[8]; // [rsp+30h] [rbp+0h] BYREF
   _GROUP_AFFINITY PreviousAffinity; // [rsp+40h] [rbp+10h] BYREF
 
-  v5 = a4;
   *(_OWORD *)Dst = 0LL;
   PreviousAffinity = 0LL;
   if ( !HalFirmwareTypeEfi )
   {
     return 3221225474LL;
   }
-  v10 = 1;
+  v9 = 1;
   if ( (a5 & 1) == 0 )
   {
     return 3221225485LL;
   }
-  v11 = -1LL;
+  v10 = -1LL;
   do
   {
-    ++v11;
+    ++v10;
   }
-  while ( a1[v11] );
-  v12 = (unsigned int)(v11 + 1);
-  if ( (unsigned int)v12 >= 0x100 )
+  while ( a1[v10] );
+  v11 = (unsigned int)(v10 + 1);
+  if ( (unsigned int)v11 >= 0x100 )
   {
-    v12 = 256LL;
+    v11 = 256LL;
   }
-  v13 = (unsigned int)v12;
-  v14 = 2 * v12;
-  v15 = v14 + 15;
-  if ( v14 + 15 < v14 )
+  v12 = (unsigned int)v11;
+  v13 = 2 * v11;
+  v14 = v13 + 15;
+  if ( v13 + 15 < v13 )
   {
-    v15 = 0xFFFFFFFFFFFFFF0LL;
+    v14 = 0xFFFFFFFFFFFFFF0LL;
   }
-  v16 = v15 & 0xFFFFFFFFFFFFFFF0uLL;
-  v17 = alloca(v16);
-  v18 = alloca(v16);
-  wcscpy_s(Dst, v13, a1);
+  v15 = v14 & 0xFFFFFFFFFFFFFFF0uLL;
+  v16 = alloca(v15);
+  v17 = alloca(v15);
+  wcscpy_s(Dst, v12, a1);
   if ( KeGetCurrentIrql() >= 2u )
   {
-    v10 = 0;
+    v9 = 0;
   }
   else
   {
-    v19 = KiProcessorIndexToNumberMappingTable[KeGetPcr()->Prcb.Number];
+    v18 = KiProcessorIndexToNumberMappingTable[KeGetPcr()->Prcb.Number];
     Dst[6] = 0;
     Dst[7] = 0;
-    *(_DWORD *)&Dst[4] = (unsigned __int16)(v19 >> 6);
-    *(_QWORD *)Dst = 1LL << (v19 & 0x3F);
+    *(_DWORD *)&Dst[4] = (unsigned __int16)(v18 >> 6);
+    *(_QWORD *)Dst = 1LL << (v18 & 0x3F);
     KeSetSystemGroupAffinityThread((PGROUP_AFFINITY)Dst, &PreviousAffinity);
   }
   if ( (a5 & 0x40) != 0 )
   {
-    v20 = -1073741811;
+    v19 = -1073741811;
   }
   else
   {
-    v20 = HalEfiSetEnvironmentVariable((__int64)Dst, a2, 0LL, 0LL, 0LL);
+    v19 = HalEfiSetEnvironmentVariable((__int64)Dst, a2, 0LL);
   }
-  if ( (_DWORD)v5 )
+  if ( a4 )
   {
-    v20 = HalEfiSetEnvironmentVariable((__int64)Dst, a2, a5 | 6u, v5, a3);
+    v19 = HalEfiSetEnvironmentVariable((__int64)Dst, a2, a5 | 6u);
   }
-  if ( v10 )
+  if ( v9 )
   {
     KeRevertToUserGroupAffinityThread(&PreviousAffinity);
   }
-  return v20;
+  return v19;
 }

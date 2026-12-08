@@ -20,16 +20,13 @@ __int64 __fastcall CcFlushCachePostProcess(__int64 a1)
   __int64 v4; // rdi
   char v5; // r15
   int *v6; // r14
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
   unsigned __int64 OldIrql; // rdi
   __int64 result; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v15; // eax
-  bool v16; // zf
+  int v12; // eax
+  bool v13; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
   v1 = *(_QWORD *)a1;
@@ -58,7 +55,7 @@ __int64 __fastcall CcFlushCachePostProcess(__int64 a1)
     {
       *(_DWORD *)(a1 + 128) = -1073741740;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -70,10 +67,10 @@ __int64 __fastcall CcFlushCachePostProcess(__int64 a1)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v15 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v16 = (v15 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v15;
-        if ( v16 )
+        v12 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v13 = (v12 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v12;
+        if ( v13 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }

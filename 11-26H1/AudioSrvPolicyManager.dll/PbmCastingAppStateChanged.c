@@ -80,7 +80,7 @@ LABEL_8:
       goto LABEL_8;
     }
     v9 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-    if ( *(_DWORD *)v9 > 4u && tlgKeywordOn((__int64)v9, 0x8000LL, v9) )
+    if ( *(_DWORD *)v9 > 4u && tlgKeywordOn((__int64)v9, 0x8000LL) )
     {
       LOBYTE(v4) = a2 == 0;
       v19 = v4;

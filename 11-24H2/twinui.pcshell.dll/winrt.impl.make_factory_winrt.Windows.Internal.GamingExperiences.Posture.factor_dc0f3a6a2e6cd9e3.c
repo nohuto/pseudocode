@@ -11,21 +11,18 @@ _QWORD *__fastcall winrt::impl::make_factory<winrt::Windows::Internal::GamingExp
         _QWORD *a1)
 {
   _OWORD *v2; // rax
-  __int64 v3; // rdx
-  _QWORD *v4; // r10
+  _QWORD *v3; // r10
   _QWORD *result; // rax
-  __int64 v6; // r9
+  __int64 v5; // r9
 
   v2 = operator new(32LL);
   *v2 = 0LL;
   v2[1] = 0LL;
-  winrt::impl::producers_base<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics>>::producers_base<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics>>(
-    (_QWORD *)v2 + 2,
-    v3);
+  winrt::impl::producers_base<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics>>::producers_base<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::GamingExperiences::Posture::IGamingPostureConfigurationStatics>>((_QWORD *)v2 + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  v4[1] = 1LL;
-  *v4 = &winrt::impl::heap_implements<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration>::`vftable';
+  v3[1] = 1LL;
+  *v3 = &winrt::impl::heap_implements<winrt::Windows::Internal::GamingExperiences::Posture::factory_implementation::GamingPostureConfiguration>::`vftable';
   result = a1;
-  *a1 = v6;
+  *a1 = v5;
   return result;
 }

@@ -21,92 +21,86 @@ __int64 __fastcall SystemSettings::DataModel::CMagnifierVoicesSingleton::Compute
 {
   unsigned __int16 *v4; // rax
   unsigned __int16 *v5; // rax
-  __int64 v6; // rax
-  __int64 v7; // rdx
-  const wchar_t *v8; // rax
-  const wchar_t *v9; // r8
-  unsigned int v10; // ebx
-  __int64 v11; // rax
-  __int64 v12; // rdx
-  const wchar_t *v13; // rax
-  const wchar_t *v14; // r8
-  __int64 v15; // rax
-  __int64 v16; // rdx
-  const wchar_t *v17; // rax
-  const wchar_t *v18; // r8
-  __int64 v20; // [rsp+30h] [rbp-79h] BYREF
-  _BYTE v21[16]; // [rsp+38h] [rbp-71h] BYREF
-  __int64 v22; // [rsp+48h] [rbp-61h]
-  _BYTE v23[16]; // [rsp+58h] [rbp-51h] BYREF
-  size_t v24; // [rsp+68h] [rbp-41h]
-  _BYTE v25[16]; // [rsp+78h] [rbp-31h] BYREF
-  __int64 v26; // [rsp+88h] [rbp-21h]
-  _BYTE v27[16]; // [rsp+98h] [rbp-11h] BYREF
-  size_t v28; // [rsp+A8h] [rbp-1h]
-  _BYTE v29[16]; // [rsp+B8h] [rbp+Fh] BYREF
-  __int64 v30; // [rsp+C8h] [rbp+1Fh]
-  _BYTE v31[16]; // [rsp+D8h] [rbp+2Fh] BYREF
-  size_t v32; // [rsp+E8h] [rbp+3Fh]
+  const wchar_t *v6; // rax
+  const wchar_t *v7; // r8
+  unsigned int v8; // ebx
+  const wchar_t *v9; // rax
+  const wchar_t *v10; // r8
+  const wchar_t *v11; // rax
+  const wchar_t *v12; // r8
+  __int64 v14; // [rsp+30h] [rbp-79h] BYREF
+  _BYTE v15[16]; // [rsp+38h] [rbp-71h] BYREF
+  __int64 v16; // [rsp+48h] [rbp-61h]
+  _BYTE v17[16]; // [rsp+58h] [rbp-51h] BYREF
+  size_t v18; // [rsp+68h] [rbp-41h]
+  _BYTE v19[16]; // [rsp+78h] [rbp-31h] BYREF
+  __int64 v20; // [rsp+88h] [rbp-21h]
+  _BYTE v21[16]; // [rsp+98h] [rbp-11h] BYREF
+  size_t v22; // [rsp+A8h] [rbp-1h]
+  _BYTE v23[16]; // [rsp+B8h] [rbp+Fh] BYREF
+  __int64 v24; // [rsp+C8h] [rbp+1Fh]
+  _BYTE v25[16]; // [rsp+D8h] [rbp+2Fh] BYREF
+  size_t v26; // [rsp+E8h] [rbp+3Fh]
 
-  std::wstring::wstring((__int64)v23, (__int64)a2);
-  std::wstring::wstring((__int64)v21, (__int64)a3);
-  v4 = (unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v23);
+  std::wstring::wstring((__int64)v17, (__int64)a2);
+  std::wstring::wstring((__int64)v15, (__int64)a3);
+  v4 = (unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v17);
   std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
-    &v20,
+    &v14,
     v4,
-    &v4[v24],
+    &v4[v18],
     v4,
     _o_towlower);
-  v5 = (unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v21);
+  v5 = (unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v15);
   std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
-    &v20,
+    &v14,
     v5,
-    &v5[v22],
+    &v5[v16],
     v5,
     _o_towlower);
-  v6 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v21);
-  v8 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v23, v7, v6);
-  v10 = 0;
-  if ( std::_Traits_equal<std::char_traits<unsigned short>>(v8, v24, v9, v22) )
+  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v15);
+  v6 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v17);
+  v8 = 0;
+  if ( std::_Traits_equal<std::char_traits<unsigned short>>(v6, v18, v7, v16) )
   {
-    v10 = 100;
+    v8 = 100;
   }
   else
   {
-    std::wstring::substr((__int64)v23, (__int64)v27, 0LL, 2uLL);
-    std::wstring::substr((__int64)v21, (__int64)v25, 0LL, 2uLL);
-    v11 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v25);
-    v13 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v27, v12, v11);
-    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v13, v28, v14, v26) )
+    std::wstring::substr((__int64)v17, (__int64)v21, 0LL, 2uLL);
+    std::wstring::substr((__int64)v15, (__int64)v19, 0LL, 2uLL);
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v19);
+    v9 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v21);
+    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v9, v22, v10, v20) )
     {
-      std::wstring::_Tidy_deallocate((__int64)v25);
-      std::wstring::_Tidy_deallocate((__int64)v27);
-      v10 = 20;
+      std::wstring::_Tidy_deallocate((__int64)v19);
+      std::wstring::_Tidy_deallocate((__int64)v21);
+      v8 = 20;
     }
     else
     {
-      std::wstring::substr((__int64)v23, (__int64)v31, 3uLL, 2uLL);
-      std::wstring::substr((__int64)v21, (__int64)v29, 3uLL, 2uLL);
-      v15 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v29);
-      v17 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v31, v16, v15);
-      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v17, v32, v18, v30) )
+      std::wstring::substr((__int64)v17, (__int64)v25, 3uLL, 2uLL);
+      std::wstring::substr((__int64)v15, (__int64)v23, 3uLL, 2uLL);
+      std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v23);
+      v11 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v25);
+      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v11, v26, v12, v24) )
       {
-        std::wstring::_Tidy_deallocate((__int64)v29);
-        std::wstring::_Tidy_deallocate((__int64)v31);
+        std::wstring::_Tidy_deallocate((__int64)v23);
         std::wstring::_Tidy_deallocate((__int64)v25);
-        std::wstring::_Tidy_deallocate((__int64)v27);
-        v10 = 10;
+        std::wstring::_Tidy_deallocate((__int64)v19);
+        std::wstring::_Tidy_deallocate((__int64)v21);
+        v8 = 10;
       }
       else
       {
-        std::wstring::_Tidy_deallocate((__int64)v29);
-        std::wstring::_Tidy_deallocate((__int64)v31);
+        std::wstring::_Tidy_deallocate((__int64)v23);
         std::wstring::_Tidy_deallocate((__int64)v25);
-        std::wstring::_Tidy_deallocate((__int64)v27);
+        std::wstring::_Tidy_deallocate((__int64)v19);
+        std::wstring::_Tidy_deallocate((__int64)v21);
       }
     }
   }
-  std::wstring::_Tidy_deallocate((__int64)v21);
-  std::wstring::_Tidy_deallocate((__int64)v23);
-  return v10;
+  std::wstring::_Tidy_deallocate((__int64)v15);
+  std::wstring::_Tidy_deallocate((__int64)v17);
+  return v8;
 }

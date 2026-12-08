@@ -9,55 +9,49 @@
  *     ?ForceCompletePendingPromotion@@YAXXZ
  */
 
-void __fastcall ResetMousePromotionInfo(int a1, int a2, __int64 a3)
+void __fastcall ResetMousePromotionInfo(__int64 a1, __int64 a2)
 {
-  __int16 v3; // si
+  __int16 v2; // si
   __int64 UserSessionState; // rax
-  int v5; // edx
-  __int64 v6; // r8
-  __int64 v7; // rbx
-  __int64 v8; // rdi
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // rax
-  __int64 v14; // xmm1_8
-  _WORD *v15; // rax
+  __int64 v4; // rdx
+  __int64 v5; // rbx
+  __int64 v6; // rdi
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // rax
+  __int64 v10; // xmm1_8
+  _WORD *v11; // rax
 
-  v3 = a1;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  v7 = UserSessionState;
+  v2 = a1;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v5 = UserSessionState;
   if ( *(_WORD *)(UserSessionState + 17424) )
   {
-    v8 = UserSessionState + 17528;
-    if ( (unsigned int)CacheIncludesPendingPromotion(
-                         (struct tagMOUSE_PROMOTION_CACHE *)(UserSessionState + 17528),
-                         v5,
-                         v6) )
+    v6 = UserSessionState + 17528;
+    if ( (unsigned int)CacheIncludesPendingPromotion((struct tagMOUSE_PROMOTION_CACHE *)(UserSessionState + 17528), v4) )
     {
-      ForceCompletePendingPromotion(v10, v9, v11, v12);
+      ForceCompletePendingPromotion(v8, v7);
     }
-    EmptyMousePromotionQueue((struct tagMOUSE_PROMOTION_QUEUE *)(v8 + 8));
-    v13 = 4LL;
+    EmptyMousePromotionQueue((struct tagMOUSE_PROMOTION_QUEUE *)(v6 + 8));
+    v9 = 4LL;
     do
     {
-      v14 = *(_QWORD *)(v8 - 8);
-      *(_OWORD *)v8 = *(_OWORD *)(v8 - 24);
-      *(_QWORD *)(v8 + 16) = v14;
-      v8 -= 24LL;
-      --v13;
+      v10 = *(_QWORD *)(v6 - 8);
+      *(_OWORD *)v6 = *(_OWORD *)(v6 - 24);
+      *(_QWORD *)(v6 + 16) = v10;
+      v6 -= 24LL;
+      --v9;
     }
-    while ( v13 );
-    v15 = (_WORD *)(v7 + 17432);
-    *(_QWORD *)(v7 + 17440) = 0LL;
-    *(_WORD *)(v7 + 17432) = 0;
-    *(_QWORD *)(v7 + 17448) = 0LL;
+    while ( v9 );
+    v11 = (_WORD *)(v5 + 17432);
+    *(_QWORD *)(v5 + 17440) = 0LL;
+    *(_WORD *)(v5 + 17432) = 0;
+    *(_QWORD *)(v5 + 17448) = 0LL;
   }
   else
   {
-    v15 = (_WORD *)(UserSessionState + 17432);
+    v11 = (_WORD *)(UserSessionState + 17432);
   }
-  *(_WORD *)(v7 + 17424) = v3;
-  *v15 = v3;
+  *(_WORD *)(v5 + 17424) = v2;
+  *v11 = v2;
 }

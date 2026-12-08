@@ -23,7 +23,7 @@ char *__fastcall ObpLockDirectoryExclusive(__int64 a1, __int64 a2)
   *(_BYTE *)(a1 + 21) = 1;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  result = (char *)KeAbPreAcquire(a2 + 296, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire(a2 + 296, 0LL);
   v5 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

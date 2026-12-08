@@ -33,14 +33,13 @@ __int64 __fastcall CWin32ApplicationView::QueryInterface(
   __int64 v11; // r11
   __int64 v12; // r9
   _DWORD *v13; // r10
-  __int64 v14; // r11
   int CanCastTo; // ebx
-  _DWORD *v16; // rcx
+  _DWORD *v15; // rcx
+  __int64 v16; // r9
   __int64 v17; // r9
-  __int64 v18; // r9
-  int *v19; // r10
-  signed __int64 v21; // rax
-  signed __int64 v22; // rtt
+  int *v18; // r10
+  signed __int64 v20; // rax
+  signed __int64 v21; // rtt
 
   v3 = this;
   *a3 = 0LL;
@@ -66,7 +65,7 @@ __int64 __fastcall CWin32ApplicationView::QueryInterface(
     }
     else
     {
-      if ( InlineIsEqualGUID(v9, &GUID_7f25223a_79ad_4e72_a39a_6a194dd604c1, v10, v11 + 8) )
+      if ( InlineIsEqualGUID(v9, &GUID_7f25223a_79ad_4e72_a39a_6a194dd604c1) )
       {
         *v10 = v12;
         CanCastTo = 0;
@@ -80,22 +79,22 @@ __int64 __fastcall CWin32ApplicationView::QueryInterface(
       }
       if ( CanCastTo == -2147467262 )
       {
-        if ( InlineIsEqualGUID(v13, &_uuidof__AUIWeakReferenceSource_Details_Platform__, v10, v14 + 144) )
+        if ( InlineIsEqualGUID(v13, &_uuidof__AUIWeakReferenceSource_Details_Platform__) )
         {
-          *v10 = v17;
+          *v10 = v16;
           CanCastTo = 0;
           goto LABEL_14;
         }
-        if ( InlineIsEqualGUID(v16, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3, v10, v17 + 8) )
+        if ( InlineIsEqualGUID(v15, &GUID_f3527610_c76d_4316_ac8e_28651acf3df3) )
         {
-          *v10 = v18;
+          *v10 = v17;
           CanCastTo = 0;
         }
         else
         {
           CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IAppSizeConstraintsCallback,Microsoft::WRL::FtmBase>::CanCastTo(
-                        v18 + 8,
-                        v19,
+                        v17 + 8,
+                        v18,
                         v10);
         }
       }
@@ -108,21 +107,21 @@ LABEL_14:
     (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v10 + 8LL))(*v10);
     return (unsigned int)CanCastTo;
   }
-  v21 = *((_QWORD *)this + 26);
-  while ( v21 >= 0 )
+  v20 = *((_QWORD *)this + 26);
+  while ( v20 >= 0 )
   {
-    if ( (_DWORD)v21 != 0x7FFFFFFF )
+    if ( (_DWORD)v20 != 0x7FFFFFFF )
     {
-      v22 = v21;
-      v21 = _InterlockedCompareExchange64((volatile signed __int64 *)this + 26, v21 + 1, v21);
-      if ( v22 != v21 )
+      v21 = v20;
+      v20 = _InterlockedCompareExchange64((volatile signed __int64 *)this + 26, v20 + 1, v20);
+      if ( v21 != v20 )
       {
         continue;
       }
     }
     goto LABEL_26;
   }
-  Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(2 * v21 + 16), (volatile int *)a2);
+  Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(2 * v20 + 16), (volatile int *)a2);
 LABEL_26:
   *a3 = v3;
   return 0LL;

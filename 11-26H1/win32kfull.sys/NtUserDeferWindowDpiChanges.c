@@ -17,8 +17,7 @@ __int64 __fastcall NtUserDeferWindowDpiChanges(__int64 a1)
   __int64 v5; // rcx
   int v6; // edi
   __int64 *v7; // rsi
-  __int64 v9; // r9
-  __int64 v10; // rdx
+  __int64 v9; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = EnterCrit(0LL, 0LL);
@@ -34,13 +33,13 @@ __int64 __fastcall NtUserDeferWindowDpiChanges(__int64 a1)
       Win32HM_LockIntoThread<0>(v2, v3, BugCheckParameter3);
       if ( (*(_DWORD *)(v7[5] + 288) & 0xF) == 2 )
       {
-        v6 = SetDeferredDpiStateForWindowAndChildren(v7, 1LL, 1LL, v9);
+        v6 = SetDeferredDpiStateForWindowAndChildren(v7, 1LL, 1);
       }
       else
       {
         UserSetLastError(87);
       }
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v9);
     }
   }
   UserSessionSwitchLeaveCrit(v5, v4);

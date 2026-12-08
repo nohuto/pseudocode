@@ -104,7 +104,7 @@ bool __fastcall xxxSendDpiChangedMsgs(struct tagWND *this, struct tagRECT *a2, s
       }
       else
       {
-        a3 = BuildHwndList(this, (const struct tagWND *)1, 0LL, 1);
+        a3 = BuildHwndList(this, 1, 0LL, 1);
         v18 = 1;
       }
       if ( a3 )

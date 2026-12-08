@@ -71,7 +71,7 @@ __int64 __fastcall ObpCallPreOperationCallbacks(__int64 a1, __int64 a2, _QWORD *
   v10 = KeGetCurrentThread();
   v11 = (signed __int64 *)(a1 + 184);
   --v10->SpecialApcDisable;
-  v12 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+  v12 = KeAbPreAcquire((__int64)v11, 0LL);
   if ( _InterlockedCompareExchange64(v11, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v11, 0, v12, (__int64)v11);
@@ -127,7 +127,7 @@ __int64 __fastcall ObpCallPreOperationCallbacks(__int64 a1, __int64 a2, _QWORD *
             ExReleaseRundownProtection_0(i + 7);
             if ( (_QWORD *)*a3 == a3 )
             {
-              KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+              KeLeaveCriticalRegionThread();
               ObfDereferenceObjectWithTag(*(PVOID *)(a2 + 8), 'bCbO');
             }
             else
@@ -167,7 +167,7 @@ __int64 __fastcall ObpCallPreOperationCallbacks(__int64 a1, __int64 a2, _QWORD *
         }
         v25 = KeGetCurrentThread();
         --v25->SpecialApcDisable;
-        v26 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+        v26 = KeAbPreAcquire((__int64)v11, 0LL);
         if ( _InterlockedCompareExchange64(v11, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx(v11, 0, v26, (__int64)v11);
@@ -210,7 +210,7 @@ __int64 __fastcall ObpCallPreOperationCallbacks(__int64 a1, __int64 a2, _QWORD *
   if ( (_QWORD *)*a3 == a3 )
   {
     ObfDereferenceObjectWithTag(*(PVOID *)(a2 + 8), 'bCbO');
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   return 0LL;
 }

@@ -2542,7 +2542,7 @@ Duplicate802_11AttachAttributesCommon	0xD1AC0	.text	Duplicate802_11AttachAttribu
 PrivateULongMult	0xD2590	.text	PrivateULongMult.c	46635ecef7003d07
 PdcPortSendMessageSynchronously	0xD25BC	.text	PdcPortSendMessageSynchronously.c	8c1fd16bc931a6b5
 GetImageTuple	0xD2638	.text	GetImageTuple.c	b344461044e1b65e
-MicrosoftTelemetryAssertTriggeredNoArgsKM	0xD2688	.text	MicrosoftTelemetryAssertTriggeredNoArgsKM.c	e26ac68841ccf916
+MicrosoftTelemetryAssertTriggeredNoArgsKM	0xD2688	.text	MicrosoftTelemetryAssertTriggeredNoArgsKM.c	7dd14e2c425a45f0
 MicrosoftTelemetryAssertTriggeredWorker	0xD26B8	.text	MicrosoftTelemetryAssertTriggeredWorker.c	842ae926b44c064b
 _tlgCreate1Sz_char	0xD2C30	.text	_tlgCreate1Sz_char.c	03addd4ee3a0b5ae
 NdisStatusToDropReason	0xD2C64	.text	NdisStatusToDropReason.c	5d85290ba29d05a1
@@ -3110,7 +3110,7 @@ ndisSriovQueryLuid	0x130280	PAGE	ndisSriovQueryLuid.c	e3532d0cef16dbe4
 ?ndisCollectAllStatisticsForIoctl@@YAJPEBUNDIS_COLLECT_ALL_STATISTICS_IN@@PEAUNDIS_COLLECT_ALL_STATISTICS_OUT@@KAEA_K@Z	0x136684	PAGE	ndisCollectAllStatisticsForIoctl.c	51aebbf7246c862a
 ?ndisCollectSingleStatisticForIoctl@@YAJPEBUNDIS_COLLECT_SINGLE_STATISTIC_IN@@PEAUNDIS_COLLECT_SINGLE_STATISTIC_OUT@@AEA_K@Z	0x136764	PAGE	ndisCollectSingleStatisticForIoctl.c	6b25b5bae8b44b27
 ?ndisGetGlobalStatisticName@@YAPEB_WW4NDIS_GLOBAL_STATISTIC@@@Z	0x13681C	PAGE	ndisGetGlobalStatisticName.c	fe4b2390a6356597
-?ndisPnpInvokeTdi@@YAJW4_NDIS_TDI_VERB@@PEBU_UNICODE_STRING@@1PEAXK@Z	0x136964	PAGE	ndisPnpInvokeTdi.c	50a2160b25012da0
+?ndisPnpInvokeTdi@@YAJW4_NDIS_TDI_VERB@@PEBU_UNICODE_STRING@@1PEAXK@Z	0x136964	PAGE	ndisPnpInvokeTdi.c	59eb737a1708f5f8
 ?NdisTraceLoggingLogoFailure@@YAXW4NdisTLLogoFailureReason@@PEBU_UNICODE_STRING@@_K@Z	0x1369F0	PAGE	NdisTraceLoggingLogoFailure.c	c6d33542e42b22f4
 ?NdisTraceLoggingRareFilterPath@@YAXPEAU_NDIS_FILTER_DRIVER_BLOCK@@W4NdisTLFilterEvent@@H@Z	0x136A6C	PAGE	NdisTraceLoggingRareFilterPath.c	958c5d07611fe37c
 ?NdisTraceLoggingTemporarilyScribbleNetLuidIndex@@YAXAEAT_NET_LUID_LH@@@Z	0x136BC4	PAGE	NdisTraceLoggingTemporarilyScribbleNetLuidIndex.c	ddbcb8c6cf1697d2

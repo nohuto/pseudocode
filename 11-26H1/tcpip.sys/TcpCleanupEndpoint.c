@@ -19,7 +19,6 @@
 void __fastcall TcpCleanupEndpoint(__int64 a1)
 {
   _QWORD *v1; // rbx
-  __int64 v2; // rdx
 
   v1 = (_QWORD *)(a1 + 144);
   if ( KeGetCurrentIrql() )
@@ -29,6 +28,6 @@ void __fastcall TcpCleanupEndpoint(__int64 a1)
   else
   {
     *v1 = 0LL;
-    TcpCleanupEndpointWorkQueueRoutine(v1, v2);
+    TcpCleanupEndpointWorkQueueRoutine(v1);
   }
 }

@@ -21,10 +21,8 @@ void __fastcall UdpSendMessagesDatagramsComplete(_QWORD *a1, __int64 a2, unsigne
   _QWORD ***v11; // rcx
   _QWORD **v12; // r15
   int v13; // eax
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // rcx
-  _QWORD *v17; // rcx
+  __int64 v14; // rcx
+  _QWORD *v15; // rcx
   _QWORD *i; // r12
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
 
@@ -46,10 +44,10 @@ void __fastcall UdpSendMessagesDatagramsComplete(_QWORD *a1, __int64 a2, unsigne
         {
           ;
         }
-        v16 = *(_QWORD *)(v8 + 352);
-        if ( v16 )
+        v14 = *(_QWORD *)(v8 + 352);
+        if ( v14 )
         {
-          UdpEnqueueTimestamp(v16, *(_QWORD *)(v5 + 352), *(_DWORD *)(v7 + 48));
+          UdpEnqueueTimestamp(v14, *(_QWORD *)(v5 + 352), *(_DWORD *)(v7 + 48));
         }
         KeReleaseInStackQueuedSpinLock(&LockHandle);
       }
@@ -72,11 +70,11 @@ void __fastcall UdpSendMessagesDatagramsComplete(_QWORD *a1, __int64 a2, unsigne
         **(_QWORD **)(v6 + 32) = 0LL;
         if ( (*(_DWORD *)(v6 + 92) & 0x200) != 0 )
         {
-          v17 = *v12;
-          for ( i = *(_QWORD **)(v6 + 32); v17; v17 = (_QWORD *)*v17 )
+          v15 = *v12;
+          for ( i = *(_QWORD **)(v6 + 32); v15; v15 = (_QWORD *)*v15 )
           {
             i = v12;
-            v12 = (_QWORD **)v17;
+            v12 = (_QWORD **)v15;
           }
           NetioFreeMdl(v12);
           *i = 0LL;
@@ -115,7 +113,7 @@ void __fastcall UdpSendMessagesDatagramsComplete(_QWORD *a1, __int64 a2, unsigne
         else
         {
           *(_QWORD *)(v8 + 200) = 0LL;
-          UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v8 + 200), v14, v15);
+          UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v8 + 200));
         }
       }
     }

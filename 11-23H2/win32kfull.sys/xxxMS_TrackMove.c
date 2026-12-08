@@ -535,7 +535,7 @@ LABEL_117:
   }
   if ( v51 )
   {
-    if ( (unsigned int)xxxCallHook(0LL, *(_QWORD *)a1, (unsigned int *)a5 + 6, 5) )
+    if ( (unsigned int)xxxCallHook(0, *(_QWORD *)a1, (unsigned int *)a5 + 6, 5) )
     {
       v57 = *(RECT *)((char *)a5 + 136);
       *((_QWORD *)a5 + 26) = *((_QWORD *)a5 + 27);

@@ -8,33 +8,29 @@
  *     ViTargetIncrementCounter
  */
 
-unsigned int __fastcall VerifierKeAcquireInStackQueuedSpinLockRaiseToSynch(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+unsigned int __fastcall VerifierKeAcquireInStackQueuedSpinLockRaiseToSynch(__int64 a1, __int64 a2)
 {
-  char *v4; // rbx
+  char *v2; // rbx
   unsigned int result; // eax
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
-  v4 = 0LL;
+  v2 = 0LL;
   if ( (VfRuleClasses & 2) != 0 )
   {
     ++dword_140C13928;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(retaddr, 164LL);
+      ViTargetIncrementCounter(retaddr, 0xA4u);
     }
-    v4 = ViKeIrqlLogAndTrimMemory(12, a2, a3, a4);
+    v2 = ViKeIrqlLogAndTrimMemory(12);
   }
   result = ((__int64 (__fastcall *)(__int64, __int64))pXdvKeAcquireInStackQueuedSpinLockRaiseToSynch)(a1, a2);
   if ( (VfRuleClasses & 2) != 0 )
   {
-    if ( v4 )
+    if ( v2 )
     {
       result = KeGetPcr()->Prcb.Number;
-      *((_WORD *)v4 + 5) = result;
+      *((_WORD *)v2 + 5) = result;
     }
   }
   return result;

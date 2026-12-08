@@ -57,7 +57,7 @@ __int64 __fastcall CRenderData::Draw(_QWORD *a1, const void **p_Flink, unsigned 
   _QWORD *v9; // rcx
   unsigned int *v10; // r13
   _QWORD *v11; // rax
-  __int64 v12; // r9
+  unsigned __int64 v12; // r9
   unsigned int v13; // r11d
   unsigned int *v14; // rcx
   signed __int32 NextItemSafe; // edi
@@ -93,7 +93,7 @@ __int64 __fastcall CRenderData::Draw(_QWORD *a1, const void **p_Flink, unsigned 
   signed __int32 v46; // eax
   struct _LIST_ENTRY *v47; // rax
   struct _LIST_ENTRY *j; // rcx
-  __int64 (__fastcall *v49)(CRenderDataBounds *, struct CTransform *, __int64, __int64); // r8
+  __int64 (__fastcall *v49)(CRenderDataBounds *, struct CTransform *); // r8
   struct CTransform *v50; // rdx
   signed __int32 v51; // eax
   int v52; // eax
@@ -334,7 +334,7 @@ LABEL_89:
         p_Flink = (const void **)*v14;
         if ( (unsigned int)p_Flink >= 8 && ((unsigned __int8)p_Flink & 3) == 0 && (unsigned __int64)p_Flink <= a3 )
         {
-          v12 = (__int64)v11 + 28;
+          v12 = (unsigned __int64)v11 + 28;
           v81 = *((_DWORD *)v11 + 7);
           v13 = (_DWORD)p_Flink - 4;
           NextItemSafe = 0;
@@ -799,19 +799,20 @@ LABEL_35:
     {
       break;
     }
-    v49 = (__int64 (__fastcall *)(CRenderDataBounds *, struct CTransform *, __int64, __int64))*((_QWORD *)*v4 + 13);
+    v49 = (__int64 (__fastcall *)(CRenderDataBounds *, struct CTransform *))*((_QWORD *)*v4 + 13);
     v50 = *(struct CTransform **)(a1[17] + 8LL * v10[1]);
     if ( (char *)v49 == (char *)CDrawingContext::PushTransform )
     {
-      v51 = CDrawingContext::PushTransform(v4, v50, (__int64)v49, v12);
+      v51 = CDrawingContext::PushTransform(v4, v50);
     }
     else if ( v49 == CRenderDataBounds::PushTransform )
     {
-      v51 = CRenderDataBounds::PushTransform((CRenderDataBounds *)v4, v50, (__int64)v49, v12);
+      v51 = CRenderDataBounds::PushTransform((CRenderDataBounds *)v4, v50);
     }
     else
     {
-      v51 = (*((__int64 (__fastcall **)(const void **, struct CTransform *, _QWORD, __int64))*v4 + 13))(
+      v51 = (*((__int64 (__fastcall **)(const void **, struct CTransform *, __int64 (__fastcall *)(CRenderDataBounds *, struct CTransform *), unsigned __int64))*v4
+             + 13))(
               v4,
               v50,
               v49,
@@ -931,7 +932,11 @@ LABEL_47:
     }
     else
     {
-      v61 = ((__int64 (__fastcall *)(const void **, const void **, unsigned __int64, __int64))v60)(v4, p_Flink, a3, v12);
+      v61 = ((__int64 (__fastcall *)(const void **, const void **, unsigned __int64, unsigned __int64))v60)(
+              v4,
+              p_Flink,
+              a3,
+              v12);
     }
     NextItemSafe = v61;
     if ( v61 >= 0 )
@@ -949,7 +954,7 @@ LABEL_47:
 LABEL_32:
   while ( v19 )
   {
-    v73 = (*((__int64 (__fastcall **)(const void **, const void **, unsigned __int64, __int64))*v4 + 12))(
+    v73 = (*((__int64 (__fastcall **)(const void **, const void **, unsigned __int64, unsigned __int64))*v4 + 12))(
             v4,
             p_Flink,
             a3,

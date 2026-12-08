@@ -44,18 +44,17 @@ __int64 __fastcall RaUnitStorageDataSetManagementIoctl(__int64 a1, _IRP *a2)
   __int64 v22; // rdx
   _BYTE *v23; // rdx
   int v24; // eax
-  __int64 v25; // r8
-  __int64 v26; // [rsp+20h] [rbp-10h]
-  int v27; // [rsp+70h] [rbp+40h] BYREF
-  _IRP *v28; // [rsp+78h] [rbp+48h]
-  _DWORD *v29; // [rsp+80h] [rbp+50h] BYREF
+  __int64 v25; // [rsp+20h] [rbp-10h]
+  int v26; // [rsp+70h] [rbp+40h] BYREF
+  _IRP *v27; // [rsp+78h] [rbp+48h]
+  _DWORD *v28; // [rsp+80h] [rbp+50h] BYREF
 
-  v28 = a2;
+  v27 = a2;
   v2 = *(_QWORD *)(a1 + 24);
   Srb = 0LL;
-  v27 = 0;
+  v26 = 0;
   v4 = 0LL;
-  v29 = 0LL;
+  v28 = 0LL;
   MasterIrp = a2->AssociatedIrp.MasterIrp;
   v7 = a2;
   if ( !MasterIrp
@@ -75,7 +74,7 @@ __int64 __fastcall RaUnitStorageDataSetManagementIoctl(__int64 a1, _IRP *a2)
       goto LABEL_32;
     case -2147483646:
       v14 = 1;
-      v15 = RaUnitBuildDsmNotifyBufferForMiniport(a1, (__int64)v7, &v29, &v27);
+      v15 = RaUnitBuildDsmNotifyBufferForMiniport(a1, (__int64)v7, &v28, &v26);
       goto LABEL_17;
     case -2147483636:
 LABEL_32:
@@ -93,26 +92,26 @@ LABEL_11:
       goto LABEL_11;
   }
   v14 = 60;
-  v15 = RaUnitBuildDsmGeneralBufferForMiniport(a1, (__int64)v7, &v29, &v27);
+  v15 = RaUnitBuildDsmGeneralBufferForMiniport(a1, (__int64)v7, &v28, &v26);
 LABEL_17:
-  v4 = v29;
+  v4 = v28;
   v12 = v15;
   if ( v15 >= 0 )
   {
-    v29[3] = v14;
+    v28[3] = v14;
     Srb = RaidAllocateSrb(*(void **)(a1 + 8), 2u, *(_BYTE *)(v2 + 442), 0);
     if ( Srb
       && (ContiguousIoResources = StorAllocateContiguousIoResources(
                                     ((*(_DWORD *)(v2 + 484) + 7) & 0xFFFFFFF8) + 1104,
                                     v16,
                                     v2),
-          v29 = ContiguousIoResources,
+          v28 = ContiguousIoResources,
           (v19 = ContiguousIoResources) != 0LL) )
     {
       v20 = (__int64)(ContiguousIoResources + 6);
       RaidZeroXrb((__int64)(ContiguousIoResources + 6), v18, 0, 0LL);
-      v21 = v28;
-      *(_QWORD *)(v20 + 176) = v28;
+      v21 = v27;
+      *(_QWORD *)(v20 + 176) = v27;
       *(_QWORD *)(v20 + 184) = v4;
       *(_QWORD *)(v20 + 168) = Srb;
       *(_QWORD *)(v20 + 224) = a1;
@@ -121,7 +120,7 @@ LABEL_17:
         v22 = *((unsigned int *)Srb + 13);
         *((_QWORD *)Srb + 10) = v21;
         v23 = &Srb[v22];
-        *((_DWORD *)Srb + 15) = v27;
+        *((_DWORD *)Srb + 15) = v26;
         *((_QWORD *)Srb + 12) = v20;
         *((_QWORD *)Srb + 8) = v4;
         *((_DWORD *)Srb + 6) = 256;
@@ -133,7 +132,7 @@ LABEL_17:
       }
       else
       {
-        *((_DWORD *)Srb + 4) = v27;
+        *((_DWORD *)Srb + 4) = v26;
         *(_WORD *)Srb = 88;
         *((_QWORD *)Srb + 6) = v20;
         Srb[2] = 2;
@@ -179,17 +178,17 @@ LABEL_17:
         && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
         && WPP_GLOBAL_Control->Level )
       {
-        LODWORD(v26) = (unsigned __int8)Srb[3];
+        LODWORD(v25) = (unsigned __int8)Srb[3];
         WPP_SF_DD(
           WPP_GLOBAL_Control->Logger,
           0x25u,
           (__int64)&WPP_6776779aa4243baeefa302dd4fef5939_Traceguids,
           v12,
-          v26);
+          v25);
       }
-      RaidXrbDeallocateResources(v20, 0, v25);
-      StorFreeContiguousIoResources(v2, (__int64)v29);
-      v7 = v28;
+      RaidXrbDeallocateResources(v20, 0);
+      StorFreeContiguousIoResources(v2, (__int64)v28);
+      v7 = v27;
     }
     else
     {

@@ -8,7 +8,7 @@
  *     PciEtwLogStateChange
  */
 
-void __fastcall PciEtwLogStateInit(__int64 a1)
+void __fastcall PciEtwLogStateInit(int *a1)
 {
   PciEtwLogStateChange(a1, 6, 0, 0);
 }

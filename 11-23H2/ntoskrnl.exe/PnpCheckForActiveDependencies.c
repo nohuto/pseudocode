@@ -11,7 +11,7 @@
  *     PpDevNodeUnlockTree
  */
 
-char __fastcall PnpCheckForActiveDependencies(__int64 a1, unsigned __int8 a2)
+char __fastcall PnpCheckForActiveDependencies(__int64 a1, unsigned int a2)
 {
   char v5; // bl
 

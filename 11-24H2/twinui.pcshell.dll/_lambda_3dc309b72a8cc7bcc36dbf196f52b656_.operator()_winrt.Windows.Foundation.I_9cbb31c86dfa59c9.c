@@ -24,9 +24,7 @@ void __fastcall _lambda_3dc309b72a8cc7bcc36dbf196f52b656_::operator()<winrt::Win
   {
     winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::System::LaunchUriResult>,winrt::Windows::System::LaunchUriResult>::GetResults(
       a2,
-      (winrt *)v4,
-      (__int64)a3,
-      (__int64)a2);
+      (winrt *)v4);
     if ( v4[0] )
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID57832725>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID57832725>::GetImpl'::`2'::impl) )

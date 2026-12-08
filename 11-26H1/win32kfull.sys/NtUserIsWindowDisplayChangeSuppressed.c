@@ -12,21 +12,19 @@ __int64 __fastcall NtUserIsWindowDisplayChangeSuppressed(__int64 a1)
   __int64 v2; // rax
   __int64 v3; // rdx
   __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rbx
-  char v8; // r8
-  _BYTE v10[24]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v5; // rbx
+  char v6; // r8
+  _BYTE v8[24]; // [rsp+20h] [rbp-18h] BYREF
 
   EnterSharedCrit(0LL, 1LL);
   v2 = ValidateHwnd(a1);
-  v7 = 0LL;
+  v5 = 0LL;
   if ( v2 )
   {
-    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v10, v3, v5, v6);
-    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v10);
-    LOBYTE(v7) = (v8 & 0x10) != 0;
+    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v8, v3);
+    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v8);
+    LOBYTE(v5) = (v6 & 0x10) != 0;
   }
   UserSessionSwitchLeaveCrit(v4, v3);
-  return v7;
+  return v5;
 }

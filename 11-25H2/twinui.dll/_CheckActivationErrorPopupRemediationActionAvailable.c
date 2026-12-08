@@ -42,7 +42,7 @@ __int64 __fastcall CheckActivationErrorPopupRemediationActionAvailable(int a1, i
         return (unsigned int)-2147217662;
       }
     }
-    else if ( *(_DWORD *)(v8 + 96) == 2 && !IsPCRefreshAvailable(v8) )
+    else if ( *(_DWORD *)(v8 + 96) == 2 && !IsPCRefreshAvailable() )
     {
       return (unsigned int)-2147217661;
     }

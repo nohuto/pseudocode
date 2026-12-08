@@ -18,42 +18,38 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Con
   __int64 v3; // rbp
   _QWORD *v4; // rbx
   _QWORD *i; // rax
-  __int64 v6; // r8
-  __int64 v7; // r9
-  __int64 v9; // r8
-  _QWORD *v10; // [rsp+20h] [rbp-18h] BYREF
-  _QWORD *v11; // [rsp+28h] [rbp-10h]
-  __int64 v12; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v7; // r8
+  _QWORD *v8; // [rsp+20h] [rbp-18h] BYREF
+  _QWORD *v9; // [rsp+28h] [rbp-10h]
+  __int64 v10; // [rsp+40h] [rbp+8h] BYREF
 
   std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>,0>>::equal_range(
     a1,
-    (__int64 *)&v10,
+    (__int64 *)&v8,
     a2);
   v3 = 0LL;
-  v4 = v10;
-  for ( i = v10; i != v11; i = (_QWORD *)*i )
+  v4 = v8;
+  for ( i = v8; i != v9; i = (_QWORD *)*i )
   {
     ++v3;
   }
-  if ( v10 == *(_QWORD **)*a1 && v11 == (_QWORD *)*a1 )
+  if ( v8 == *(_QWORD **)*a1 && v9 == (_QWORD *)*a1 )
   {
     std::list<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>::clear((__int64)a1);
     std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>,0>>::_Init(
       a1,
-      8LL,
-      v6,
-      v7);
+      8LL);
   }
   else
   {
-    while ( v4 != v11 )
+    while ( v4 != v9 )
     {
-      v9 = (__int64)v4;
+      v7 = (__int64)v4;
       v4 = (_QWORD *)*v4;
       std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>,0>>::erase(
         (__int64)a1,
-        &v12,
-        v9);
+        &v10,
+        v7);
     }
   }
   return v3;

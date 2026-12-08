@@ -46,7 +46,7 @@ __int64 __fastcall PspApplyWorkingSetLimitsToProcess(__int64 a1)
   v13 = *(_QWORD *)(v3 + 1000);
   v14 = *(_QWORD *)(v3 + 1008);
   v5 = ((*(_DWORD *)(v3 + 1056) & 1) == 0) + 1;
-  v6 = KeAbPreAcquire((__int64)&qword_140FC80F8, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&qword_140FC80F8, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140FC80F8, 0LL) )
   {

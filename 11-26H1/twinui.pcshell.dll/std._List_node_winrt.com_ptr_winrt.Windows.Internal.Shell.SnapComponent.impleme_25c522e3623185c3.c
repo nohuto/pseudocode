@@ -14,15 +14,11 @@
 
 void __fastcall std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>::_Freenode<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>(
         __int64 a1,
-        _QWORD **a2,
-        __int64 a3)
+        _QWORD **a2)
 {
   if ( a2[2] )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      a2 + 2,
-      (__int64)a2,
-      a3);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(a2 + 2);
   }
   std::_Deallocate<16>(a2, (struct std::nothrow_t *)0x18);
 }

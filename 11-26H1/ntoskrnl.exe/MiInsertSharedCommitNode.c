@@ -152,7 +152,7 @@ LABEL_39:
   }
   v17 = 1;
 LABEL_41:
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v8);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(256LL, v29, 1850960205LL, CurrentProcessorColor | 0x80000000);
   if ( PoolMm )
   {

@@ -41,6 +41,6 @@ __int64 __fastcall ObpCallPostOperationCallbacks(__int64 a1, _QWORD *a2)
     ExFreePoolWithTag(v4, 0);
   }
   ObfDereferenceObjectWithTag(*(PVOID *)(a1 + 8), 'bCbO');
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return 0LL;
 }

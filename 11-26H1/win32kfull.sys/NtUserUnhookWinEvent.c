@@ -15,32 +15,29 @@ BOOL NtUserUnhookWinEvent(HWINEVENTHOOK WinEventHookHandle)
 {
   int v2; // edi
   __int64 v3; // rdx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  struct _HEAD *v6; // rax
-  int v7; // edx
-  __int64 v8; // r8
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  _BYTE v12[8]; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v13; // [rsp+28h] [rbp-50h]
-  _BYTE v14[48]; // [rsp+30h] [rbp-48h] BYREF
+  struct _HEAD *v4; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  _BYTE v9[8]; // [rsp+20h] [rbp-58h] BYREF
+  __int64 v10; // [rsp+28h] [rbp-50h]
+  _BYTE v11[48]; // [rsp+30h] [rbp-48h] BYREF
 
   EnterSharedCrit(0LL, 1LL);
   v2 = 0;
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v12, v3, v4, v5);
-  DomainShared<>::DomainExclusive<DLT_WINEVENT>::ObjectLock<>::ObjectLock<>((__int64)v14);
-  v6 = (struct _HEAD *)HMValidateHandleWithDescriptor((__int64)WinEventHookHandle, 0xFu, 0);
-  if ( v6 )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v9, v3);
+  DomainShared<>::DomainExclusive<DLT_WINEVENT>::ObjectLock<>::ObjectLock<>((__int64)v11);
+  v4 = (struct _HEAD *)HMValidateHandleWithDescriptor((__int64)WinEventHookHandle, 0xFu, 0);
+  if ( v4 )
   {
-    v2 = UnhookWinEvent(v6, v7, v8);
+    v2 = UnhookWinEvent(v4, v5);
   }
-  DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v14);
-  if ( v12[0] )
+  DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v11);
+  if ( v9[0] )
   {
-    v10 = v13;
-    --*(_DWORD *)(v13 + 28);
+    v7 = v10;
+    --*(_DWORD *)(v10 + 28);
   }
-  UserSessionSwitchLeaveCrit(v10, v9);
+  UserSessionSwitchLeaveCrit(v7, v6);
   return v2;
 }

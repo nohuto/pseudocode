@@ -7,16 +7,16 @@
  *     _tlgKeywordOn
  */
 
-char __fastcall wil::TraceLoggingProvider::IsEnabled_(wil::TraceLoggingProvider *this, __int64 a2, __int64 a3)
+char __fastcall wil::TraceLoggingProvider::IsEnabled_(wil::TraceLoggingProvider *this)
 {
-  _DWORD *v3; // rcx
-  char v4; // r9
+  _DWORD *v1; // rcx
+  char v2; // r9
 
-  v3 = (_DWORD *)*((_QWORD *)this + 1);
-  v4 = 0;
-  if ( v3 && *v3 )
+  v1 = (_DWORD *)*((_QWORD *)this + 1);
+  v2 = 0;
+  if ( v1 && *v1 )
   {
-    return tlgKeywordOn((__int64)v3, 0LL, a3, 0LL) != 0;
+    return tlgKeywordOn((__int64)v1, 0LL) != 0;
   }
-  return v4;
+  return v2;
 }

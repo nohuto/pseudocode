@@ -59,33 +59,27 @@ void __fastcall KiAbProcessThreadLocks(__int64 a1, int a2, int a3, int a4, unsig
   __int64 v16; // rax
   int v17; // r15d
   _RTL_RB_TREE *LockedHeadEntry; // rax
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rsi
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // r9
-  __int64 v26; // rax
-  char v27; // r12
-  int v28; // r10d
+  __int64 v19; // rsi
+  __int64 v20; // rax
+  char v21; // r12
+  int v22; // r10d
   char CpuPriorityKey; // r13
-  __int64 v30; // rdi
-  char v31; // al
-  char v32; // cl
+  __int64 v24; // rdi
+  char v25; // al
+  char v26; // cl
   unsigned __int64 ExtensionTable; // rax
-  int v34; // [rsp+30h] [rbp-58h] BYREF
-  _KLOCK_QUEUE_HANDLE v35; // [rsp+38h] [rbp-50h] BYREF
-  int v36; // [rsp+90h] [rbp+8h] BYREF
-  int v37; // [rsp+A0h] [rbp+18h]
-  int v38; // [rsp+A8h] [rbp+20h]
+  int v28; // [rsp+30h] [rbp-58h] BYREF
+  _KLOCK_QUEUE_HANDLE v29; // [rsp+38h] [rbp-50h] BYREF
+  int v30; // [rsp+90h] [rbp+8h] BYREF
+  int v31; // [rsp+A0h] [rbp+18h]
+  int v32; // [rsp+A8h] [rbp+20h]
 
-  v38 = a4;
-  v37 = a3;
+  v32 = a4;
+  v31 = a3;
   v7 = a4;
   v8 = a3;
   v9 = *(_BYTE *)(a1 + 792) | *(_BYTE *)(a1 + 870);
-  v36 = 0;
+  v30 = 0;
   v11 = a1;
   if ( v9 != 63 )
   {
@@ -110,12 +104,12 @@ void __fastcall KiAbProcessThreadLocks(__int64 a1, int a2, int a3, int a4, unsig
           }
           if ( v15[17] )
           {
-            v32 = v15[-96 * v15[16] - 1501];
-            if ( v32 > 30 )
+            v26 = v15[-96 * v15[16] - 1501];
+            if ( v26 > 30 )
             {
-              v32 = 30;
+              v26 = 30;
             }
-            if ( v32 == v15[48] )
+            if ( v26 == v15[48] )
             {
               continue;
             }
@@ -142,11 +136,11 @@ void __fastcall KiAbProcessThreadLocks(__int64 a1, int a2, int a3, int a4, unsig
         continue;
       }
       v17 = 0;
-      v36 = 0;
-      v34 = 0;
-      memset(&v35, 0, sizeof(v35));
-      LockedHeadEntry = KiAbEntryGetLockedHeadEntry((__int64)v15, a2, &v35);
-      v22 = (__int64)LockedHeadEntry;
+      v30 = 0;
+      v28 = 0;
+      memset(&v29, 0, sizeof(v29));
+      LockedHeadEntry = KiAbEntryGetLockedHeadEntry((__int64)v15, a2, &v29);
+      v19 = (__int64)LockedHeadEntry;
       if ( LockedHeadEntry )
       {
         if ( v15[17] )
@@ -159,66 +153,66 @@ void __fastcall KiAbProcessThreadLocks(__int64 a1, int a2, int a3, int a4, unsig
           {
             KiAbEntryUpdateWaiterTreePosition((__int64)v15, LockedHeadEntry);
           }
-          v26 = *(_QWORD *)(v22 + 56);
-          if ( v26 )
+          v20 = *(_QWORD *)(v19 + 56);
+          if ( v20 )
           {
-            v27 = *(_BYTE *)(v26 + 24);
+            v21 = *(_BYTE *)(v20 + 24);
           }
           else
           {
-            v27 = 30;
+            v21 = 30;
           }
-          if ( !*(_BYTE *)(v22 + 17) )
+          if ( !*(_BYTE *)(v19 + 17) )
           {
-            v31 = KiAbOwnerComputeCpuPriorityKey(v22);
-            if ( v31 < v27 )
+            v25 = KiAbOwnerComputeCpuPriorityKey(v19);
+            if ( v25 < v21 )
             {
-              v27 = v31;
+              v21 = v25;
             }
           }
-          KiAbTryIncrementIoWaiterCounts(v15, v22);
+          KiAbTryIncrementIoWaiterCounts(v15, v19);
           CpuPriorityKey = KiAbEntryGetCpuPriorityKey(v15);
-          if ( v27 < CpuPriorityKey )
+          if ( v21 < CpuPriorityKey )
           {
-            if ( v28 )
+            if ( v22 )
             {
 LABEL_52:
-              KiAbIoBoostOwners(v22, v28, a5, a6, a7);
+              KiAbIoBoostOwners(v19, v22, a5, a6, a7);
             }
-            KiAbCpuBoostOwners(v22, CpuPriorityKey, a5, (int)a6, (__int64)a7);
-            v7 = v38;
-            v8 = v37;
+            KiAbCpuBoostOwners(v19, CpuPriorityKey, a5, (int)a6, (__int64)a7);
+            v7 = v32;
+            v8 = v31;
 LABEL_41:
-            KxReleaseQueuedSpinLock((signed __int64)&v35, v19, v20, v21);
+            KxReleaseQueuedSpinLock((signed __int64)&v29);
             if ( v17 )
             {
-              v30 = (__int64)&v15[-96 * v15[16] - 1696];
-              if ( ObReferenceObjectSafeWithTag((PVOID)v30, 'tlfD') )
+              v24 = (__int64)&v15[-96 * v15[16] - 1696];
+              if ( ObReferenceObjectSafeWithTag((PVOID)v24, 'tlfD') )
               {
                 if ( (v17 & 1) != 0 )
                 {
-                  IoBoostThreadIoPriority((volatile signed __int64 *)v30, 2, 0x80000000);
+                  IoBoostThreadIoPriority((volatile signed __int64 *)v24, 2, 0x80000000);
                 }
-                if ( (v17 & 2) != 0 && *(_DWORD *)(v30 + 1448) )
+                if ( (v17 & 2) != 0 && *(_DWORD *)(v24 + 1448) )
                 {
                   ExtensionTable = ExGetExtensionTable((_EX_RUNDOWN_REF *)IopIoRateExtensionHost);
                   if ( ExtensionTable )
                   {
-                    (*(void (__fastcall **)(__int64))(ExtensionTable + 16))(v30);
+                    (*(void (__fastcall **)(__int64))(ExtensionTable + 16))(v24);
                     ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(IopIoRateExtensionHost + 64));
                   }
                 }
-                ObDereferenceObjectDeferDeleteWithTag((PVOID)v30, 'tlfD');
+                ObDereferenceObjectDeferDeleteWithTag((PVOID)v24, 'tlfD');
               }
             }
             continue;
           }
-          if ( v28 )
+          if ( v22 )
           {
             goto LABEL_52;
           }
-          v7 = v38;
-          v8 = v37;
+          v7 = v32;
+          v8 = v31;
         }
         else
         {
@@ -230,19 +224,19 @@ LABEL_41:
           {
             KiAbEntryUpdateOwnerTreePosition((__int64)v15, (__int64)LockedHeadEntry);
           }
-          KiAbDetermineMaxWaiterPriority(v22, (__int64)&v36);
-          if ( v36 )
+          KiAbDetermineMaxWaiterPriority(v19, (__int64)&v30);
+          if ( v30 )
           {
-            if ( (unsigned int)KiAbSetMinimumThreadPriority((__int64)v15, (__int64)&v36, a5, a6, a7, &v34)
-              && v15 != (unsigned __int8 *)v22 )
+            if ( (unsigned int)KiAbSetMinimumThreadPriority((__int64)v15, (__int64)&v30, a5, a6, a7, &v28)
+              && v15 != (unsigned __int8 *)v19 )
             {
-              KiAbEntryUpdateOwnerTreePosition((__int64)v15, v22);
+              KiAbEntryUpdateOwnerTreePosition((__int64)v15, v19);
             }
-            v17 = v34;
+            v17 = v28;
             goto LABEL_41;
           }
         }
-        KxReleaseQueuedSpinLock((signed __int64)&v35, v23, v24, v25);
+        KxReleaseQueuedSpinLock((signed __int64)&v29);
       }
     }
   }

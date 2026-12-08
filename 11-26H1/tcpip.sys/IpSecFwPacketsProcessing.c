@@ -26,13 +26,7 @@
  *     IPSecSetTunnelModeSaOnOutboundContext
  */
 
-__int64 __fastcall IpSecFwPacketsProcessing(
-        unsigned int a1,
-        char a2,
-        __int64 a3,
-        NET_BUFFER_LIST *a4,
-        char a5,
-        char a6)
+__int64 __fastcall IpSecFwPacketsProcessing(int a1, char a2, __int64 a3, NET_BUFFER_LIST *a4, char a5, char a6)
 {
   unsigned int v10; // ebx
   _DWORD *SecurityContext; // rax
@@ -157,7 +151,7 @@ LABEL_33:
         goto LABEL_6;
       }
     }
-    IPSecCleanupPacketState((__int64)a4, 0LL);
+    IPSecCleanupPacketState((__int64)a4);
   }
 LABEL_6:
   if ( v29 )

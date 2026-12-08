@@ -265,7 +265,7 @@ LABEL_44:
       DisplayModeInfo = ADAPTER_DISPLAY::GetDisplayModeInfo(v35, v53);
       v45 = v36;
       v38 = v53;
-      v39 = ADAPTER_DISPLAY::SetVidPnSourceActive((PERESOURCE **)v35, v53, 1, DisplayModeInfo, 0, v45);
+      v39 = ADAPTER_DISPLAY::SetVidPnSourceActive((PERESOURCE **)v35, v53, 1u, DisplayModeInfo, 0, v45);
       if ( v39 >= 0 )
       {
         goto LABEL_61;

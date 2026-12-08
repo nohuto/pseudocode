@@ -54,7 +54,7 @@ __int64 __fastcall BadgeWindowController::AttachToView(
   __int64 v32; // [rsp+48h] [rbp-41h] BYREF
   __int64 v33; // [rsp+50h] [rbp-39h]
   __int64 v34; // [rsp+58h] [rbp-31h]
-  unsigned int v35; // [rsp+60h] [rbp-29h] BYREF
+  int v35; // [rsp+60h] [rbp-29h] BYREF
   _QWORD v36[2]; // [rsp+68h] [rbp-21h] BYREF
   _BYTE v37[40]; // [rsp+78h] [rbp-11h] BYREF
   _BYTE v38[16]; // [rsp+A0h] [rbp+17h] BYREF
@@ -160,14 +160,14 @@ LABEL_17:
   v25 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 3) + 64LL))(*((_QWORD *)this + 3));
   v26 = (int *)(*(__int64 (__fastcall **)(_QWORD, _BYTE *))(**((_QWORD **)this + 3) + 88LL))(*((_QWORD *)this + 3), v38);
   v27 = (*(__int64 (__fastcall **)(_QWORD, _BYTE *))(**((_QWORD **)this + 3) + 56LL))(*((_QWORD *)this + 3), v37);
-  updated = BadgeWindowUtils::ComputeBadgeOffsetForView((__int64)a2, v27, v26, v25, v24, (int *)&v35);
+  updated = BadgeWindowUtils::ComputeBadgeOffsetForView((__int64)a2, v27, v26, v25, v24, &v35);
   v12 = updated;
   if ( updated < 0 )
   {
     v18 = 601LL;
     goto LABEL_17;
   }
-  BadgeWindowController::PersistBadgeOffsetForView((__int64)this, (__int64)a2, v35, 1LL);
+  BadgeWindowController::PersistBadgeOffsetForView((__int64)this);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v29);
   Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v32);
   if ( v7 )

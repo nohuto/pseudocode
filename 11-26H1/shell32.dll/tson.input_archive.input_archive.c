@@ -14,8 +14,7 @@ tson::input_archive *__fastcall tson::input_archive::input_archive(
 {
   __int64 v5; // rdx
   __int64 v6; // rdx
-  __int64 v7; // r8
-  unsigned __int64 v8; // r8
+  unsigned __int64 v7; // r8
 
   *(_QWORD *)this = a2;
   *((_DWORD *)this + 2) = 0;
@@ -25,17 +24,17 @@ tson::input_archive *__fastcall tson::input_archive::input_archive(
   memset_0((char *)this + 36, 0, 0x64uLL);
   *((_QWORD *)this + 17) = 0LL;
   LOBYTE(v5) = 0x80;
-  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v5, 2147943177LL);
+  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v5);
   LOBYTE(v6) = a3;
-  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v6, v7);
-  v8 = *((_QWORD *)this + 17);
-  if ( v8 >= 0x19 )
+  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v6);
+  v7 = *((_QWORD *)this + 17);
+  if ( v7 >= 0x19 )
   {
     *((_BYTE *)this + 32) = 1;
   }
   else
   {
-    *((_DWORD *)this + v8 + 9) = 0;
+    *((_DWORD *)this + v7 + 9) = 0;
     ++*((_QWORD *)this + 17);
   }
   return this;

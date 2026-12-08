@@ -19,7 +19,7 @@ int __fastcall ImmersiveIconsLoggingTelemetry::LoadIconW::ImmersiveIcons_MrtCont
   __int64 v11; // r9
   int v12; // r11d
   const GUID *v13; // r8
-  __int64 v15; // [rsp+40h] [rbp-28h] BYREF
+  int v15; // [rsp+40h] [rbp-28h] BYREF
   const WCHAR *v16; // [rsp+48h] [rbp-20h] BYREF
   const WCHAR *v17; // [rsp+50h] [rbp-18h] BYREF
   int v18; // [rsp+70h] [rbp+8h] BYREF
@@ -34,7 +34,7 @@ int __fastcall ImmersiveIconsLoggingTelemetry::LoadIconW::ImmersiveIcons_MrtCont
     v16 = v10;
     v13 = (const GUID *)(*(_QWORD *)(a1 + 272) + 8LL);
     v18 = v12;
-    LODWORD(v15) = v11;
+    v15 = v11;
     LODWORD(v9) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
                     (__int64)v9,
                     byte_18088CEF0,
@@ -43,10 +43,7 @@ int __fastcall ImmersiveIconsLoggingTelemetry::LoadIconW::ImmersiveIcons_MrtCont
                     &v17,
                     &v16,
                     (__int64)&v15,
-                    (__int64)&v18,
-                    v15,
-                    (__int64)v16,
-                    (__int64)v17);
+                    (__int64)&v18);
   }
   return (int)v9;
 }

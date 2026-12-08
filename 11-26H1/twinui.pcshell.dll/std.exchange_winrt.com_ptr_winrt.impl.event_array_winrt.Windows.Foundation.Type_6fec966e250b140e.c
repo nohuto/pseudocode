@@ -18,8 +18,6 @@ __int64 *__fastcall std::exchange<winrt::com_ptr<winrt::impl::event_array<winrt:
   *a1 = v3;
   winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension,winrt::Windows::Foundation::IInspectable>>>::operator=(
     a2,
-    a3,
-    (__int64)a3,
-    (__int64)a2);
+    a3);
   return a1;
 }

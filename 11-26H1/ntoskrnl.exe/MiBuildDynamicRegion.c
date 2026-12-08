@@ -9,14 +9,14 @@
  *     MiReservePtes
  */
 
-unsigned __int64 __fastcall MiBuildDynamicRegion(__int64 *a1, __int64 a2, unsigned __int64 a3)
+__int64 __fastcall MiBuildDynamicRegion(__int64 *a1, __int64 a2, unsigned __int64 a3)
 {
   __int64 v5; // rsi
   __int16 v6; // ax
   unsigned __int64 v7; // rdx
   char v8; // r9
   __int64 v9; // rdx
-  unsigned __int64 result; // rax
+  __int64 result; // rax
   __int16 v11; // ax
 
   if ( a1 == &qword_140E2DF00 )

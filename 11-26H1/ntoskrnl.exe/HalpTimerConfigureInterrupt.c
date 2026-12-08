@@ -214,7 +214,7 @@ LABEL_26:
     v34[0] = -1;
     v34[1] = 1;
     v31 = HalpAcquireHighLevelLock(&HalpInterruptLock);
-    v25 = HalpInterruptSetLineState(&v33, a2, a3, v43, v42, (__int64)&v35, (__int64)v34);
+    v25 = HalpInterruptSetLineState((unsigned __int64 *)&v33, a2, a3, v43, v42, (__int64)&v35, (__int64)v34);
     HalpReleaseHighLevelLock(&HalpInterruptLock, v31);
     if ( v25 >= 0 )
     {

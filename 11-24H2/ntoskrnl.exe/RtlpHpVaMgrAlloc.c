@@ -78,7 +78,7 @@ __int64 __fastcall RtlpHpVaMgrAlloc(ULONG_PTR BugCheckParameter2, unsigned __int
         v26 = v19 - v27 + v20;
         if ( v26 )
         {
-          MmFreePoolMemory(&v27, &v26, 0x8000LL);
+          MmFreePoolMemory(&v27, &v26);
         }
         return v4;
       }

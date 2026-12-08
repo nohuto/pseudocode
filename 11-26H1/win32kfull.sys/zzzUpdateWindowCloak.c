@@ -14,110 +14,104 @@
  *     xxxWindowEvent
  */
 
-char __fastcall zzzUpdateWindowCloak(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+char __fastcall zzzUpdateWindowCloak(__int64 a1, __int64 a2, int a3)
 {
-  __int64 v4; // rsi
-  char v6; // bp
-  char v7; // r14
-  int v8; // edi
+  __int64 v3; // rsi
+  char v5; // bp
+  char v6; // r14
+  int v7; // edi
+  int v8; // r9d
   int v9; // r9d
-  int v10; // r9d
-  int v11; // eax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  __int64 v15; // rcx
+  int v10; // eax
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   struct tagSHADOW *ShadowWindow; // rax
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  __int64 v21; // rax
-  __int64 v22; // rdi
-  unsigned int v23; // eax
-  __int64 v24; // rdx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rax
+  __int64 v17; // rdi
+  unsigned int v18; // eax
+  __int64 v19; // rdx
   __int64 UserSessionState; // rax
-  int v26; // edx
-  __int64 v27; // rdx
-  __int64 v28; // r8
-  __int64 v29; // r9
+  int v21; // edx
+  __int64 v22; // rdx
 
-  v4 = (int)a3;
-  v6 = (_DWORD)a2 != 0;
-  v7 = (_DWORD)a3 != 0;
-  v8 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 20312) + 48LL) & 0x400;
-  if ( v6 != v7 || (v9 = 0, v8) )
+  v3 = a3;
+  v5 = (_DWORD)a2 != 0;
+  v6 = a3 != 0;
+  v7 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20312) + 48LL) & 0x400;
+  if ( v5 != v6 || (v8 = 0, v7) )
+  {
+    v8 = 1;
+  }
+  SetOrClrWF(v3 & 1, (struct tagWND *)a1, 0xD940u, v8);
+  if ( v5 != v6 || (v9 = 0, v7) )
   {
     v9 = 1;
   }
-  SetOrClrWF(v4 & 1, (struct tagWND *)a1, 0xD940u, v9);
-  if ( v6 != v7 || (v10 = 0, v8) )
-  {
-    v10 = 1;
-  }
-  LOBYTE(v11) = SetOrClrWF(((unsigned int)v4 >> 1) & 1, (struct tagWND *)a1, 0xD920u, v10);
-  v15 = *(_QWORD *)(a1 + 40);
-  if ( (*(_BYTE *)(v15 + 233) & 0x20) == 0 )
+  LOBYTE(v10) = SetOrClrWF(((unsigned int)v3 >> 1) & 1, (struct tagWND *)a1, 0xD920u, v9);
+  v12 = *(_QWORD *)(a1 + 40);
+  if ( (*(_BYTE *)(v12 + 233) & 0x20) == 0 )
   {
     *(_DWORD *)(a1 + 384) |= 4u;
   }
-  if ( v6 != v7 )
+  if ( v5 != v6 )
   {
-    if ( (*(_BYTE *)(v15 + 31) & 0x10) != 0 )
+    if ( (*(_BYTE *)(v12 + 31) & 0x10) != 0 )
     {
-      ShadowWindow = FindShadowWindow((struct tagWND *)a1, v12, v13, v14);
+      ShadowWindow = FindShadowWindow((struct tagWND *)a1, v11);
       if ( ShadowWindow )
       {
-        zzzSetWindowCompositionCloakWorker(ShadowWindow, (_DWORD)v4 != 0);
+        zzzSetWindowCompositionCloakWorker(ShadowWindow, (_DWORD)v3 != 0);
       }
     }
     if ( !(unsigned int)FVisCountable(a1) || (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 31LL) & 0x10) == 0 )
     {
       goto LABEL_21;
     }
-    v21 = *(_QWORD *)(a1 + 16);
-    v22 = *(_QWORD *)(v21 + 456);
-    if ( (_DWORD)v4 )
+    v16 = *(_QWORD *)(a1 + 16);
+    v17 = *(_QWORD *)(v16 + 456);
+    if ( (_DWORD)v3 )
     {
-      v23 = *(_DWORD *)(v22 + 1004) + 1;
-      *(_DWORD *)(v22 + 1004) = v23;
-      if ( *(_DWORD *)(v22 + 1000) <= v23 )
+      v18 = *(_DWORD *)(v17 + 1004) + 1;
+      *(_DWORD *)(v17 + 1004) = v18;
+      if ( *(_DWORD *)(v17 + 1000) <= v18 )
       {
-        v24 = 1LL;
+        v19 = 1LL;
 LABEL_20:
-        tagPROCESSINFO::UpdateProcessVisibility(v22, v24);
+        tagPROCESSINFO::UpdateProcessVisibility(v17, v19);
       }
     }
     else
     {
-      DecCloakWindows(*(struct tagPROCESSINFO **)(v21 + 456));
-      if ( *(_DWORD *)(v22 + 1000) > *(_DWORD *)(v22 + 1004) )
+      DecCloakWindows(*(struct tagPROCESSINFO **)(v16 + 456));
+      if ( *(_DWORD *)(v17 + 1000) > *(_DWORD *)(v17 + 1004) )
       {
-        v24 = 0LL;
+        v19 = 0LL;
         goto LABEL_20;
       }
     }
 LABEL_21:
-    UserSessionState = W32GetUserSessionState(v18, v17, v19, v20);
-    v26 = 3;
+    UserSessionState = W32GetUserSessionState(v15, v14);
+    v21 = 3;
     if ( !*(_DWORD *)(UserSessionState + 71872) )
     {
-      v26 = 1;
+      v21 = 1;
     }
-    xxxWindowEvent(32792 - ((_DWORD)v4 != 0), (__int64 *)a1, 0, 0, v26);
-    if ( !(_DWORD)v4 )
+    xxxWindowEvent(32792 - ((_DWORD)v3 != 0), (__int64 *)a1, 0, 0, v21);
+    if ( !(_DWORD)v3 )
     {
-      CRecalcProp::s_OnWindowUncloak((struct tagWND *)a1, v27, v28, v29);
+      CRecalcProp::s_OnWindowUncloak((struct tagWND *)a1, v22);
     }
-    LOBYTE(v11) = tagWND::ComputeDominantState(a1);
+    LOBYTE(v10) = tagWND::ComputeDominantState(a1);
   }
   if ( *(_WORD *)(a1 + 376) )
   {
-    v11 = IsTopLevelWindow(a1);
-    if ( v11 )
+    v10 = IsTopLevelWindow(a1);
+    if ( v10 )
     {
-      LOBYTE(v11) = SendNotifyMessageAlways((struct tagWND *)a1, 839LL, v4, 0LL, 0);
+      LOBYTE(v10) = SendNotifyMessageAlways((struct tagWND *)a1, 839LL, v3, 0LL, 0);
     }
   }
-  return v11;
+  return v10;
 }

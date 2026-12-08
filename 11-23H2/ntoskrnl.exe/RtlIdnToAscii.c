@@ -13,11 +13,5 @@ NTSTATUS __stdcall RtlIdnToAscii(
         PWSTR DestinationString,
         PLONG DestinationStringLength)
 {
-  return RtlpNameprepAsciiWorker(
-           Flags,
-           SourceString,
-           SourceStringLength,
-           (__int64)DestinationString,
-           DestinationStringLength,
-           1);
+  return RtlpNameprepAsciiWorker(Flags, SourceString, SourceStringLength, DestinationString, DestinationStringLength, 1);
 }

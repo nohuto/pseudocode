@@ -63,7 +63,7 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(__int64 a1, unsigned __int64 *
   {
     v10 = a2 + 25;
   }
-  v11 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+  v11 = KeAbPreAcquire((__int64)v10, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
   {
@@ -115,7 +115,7 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(__int64 a1, unsigned __int64 *
           {
             v17 = a2 + 25;
           }
-          v18 = KeAbPreAcquire((__int64)v17, 0LL, 0LL);
+          v18 = KeAbPreAcquire((__int64)v17, 0LL);
           v19 = v18;
           if ( _interlockedbittestandset64((volatile signed __int32 *)v17, 0LL) )
           {
@@ -168,7 +168,7 @@ __int64 __fastcall AlpcpCancelMessagesByRequestor(__int64 a1, unsigned __int64 *
           {
             v23 = a2 + 25;
           }
-          v24 = KeAbPreAcquire((__int64)v23, 0LL, 0LL);
+          v24 = KeAbPreAcquire((__int64)v23, 0LL);
           v25 = v24;
           if ( _interlockedbittestandset64((volatile signed __int32 *)v23, 0LL) )
           {

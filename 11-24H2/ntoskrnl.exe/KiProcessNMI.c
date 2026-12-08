@@ -64,7 +64,7 @@ LABEL_10:
           while ( KiNMILock );
         }
         _InterlockedCompareExchange(&KiBugCheckActive, 1, 0);
-        HalHandleNMI(0LL);
+        HalHandleNMI();
         _InterlockedCompareExchange(&KiBugCheckActive, 0, 1);
         KxReleaseSpinLock(&KiNMILock);
       }

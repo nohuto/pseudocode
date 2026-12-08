@@ -67,16 +67,15 @@ __int64 __fastcall SymCryptEckeySetValue(
   int v30; // [rsp+50h] [rbp-58h]
   _DWORD *v31; // [rsp+50h] [rbp-58h]
   _DWORD *v32; // [rsp+58h] [rbp-50h]
-  __int64 v33; // [rsp+58h] [rbp-50h]
-  unsigned int v38; // [rsp+E0h] [rbp+38h]
+  unsigned int v37; // [rsp+E0h] [rbp+38h]
+  unsigned int v38; // [rsp+E8h] [rbp+40h]
   unsigned int v39; // [rsp+E8h] [rbp+40h]
-  unsigned int v40; // [rsp+E8h] [rbp+40h]
-  __int64 v41; // [rsp+E8h] [rbp+40h]
+  __int64 v40; // [rsp+E8h] [rbp+40h]
 
   v9 = a4;
   v10 = a3;
   v12 = *(_QWORD *)(a8 + 8);
-  v39 = *(_DWORD *)(v12 + 36);
+  v38 = *(_DWORD *)(v12 + 36);
   v30 = SymCryptEcurveDigitsofScalarMultiplier(v12);
   if ( (a7 & 0xFFFFCCFF) != 0 || (a7 & 0x3000) == 0 || (a7 & 0x300) == 0x200 )
   {
@@ -92,7 +91,7 @@ __int64 __fastcall SymCryptEckeySetValue(
     {
 LABEL_11:
       v16 = *(_DWORD *)(v12 + 60);
-      v38 = v16;
+      v37 = v16;
       v17 = (_DWORD *)SymCryptCallbackAlloc(v16);
       if ( !v17 )
       {
@@ -102,14 +101,14 @@ LABEL_11:
       {
         v18 = (unsigned int)SymCryptSizeofIntFromDigits(v30);
         v19 = SymCryptIntCreate(v17, v18, v30);
-        v31 = (_DWORD *)((char *)v17 + v18 + v39);
-        v32 = (_DWORD *)SymCryptModElementCreate((__int64)v17 + v18, v39, *(_QWORD *)(v12 + 624));
-        v40 = v38 - v39 - v18;
+        v31 = (_DWORD *)((char *)v17 + v18 + v38);
+        v32 = (_DWORD *)SymCryptModElementCreate((__int64)v17 + v18, v38, *(_QWORD *)(v12 + 624));
+        v39 = v37 - v38 - v18;
         v14 = SymCryptIntSetValue(a1, a2, a5, (__int64)v19);
         if ( v14 )
         {
 LABEL_54:
-          SymCryptWipe((__int64)v17, v38);
+          SymCryptWipe((__int64)v17, v37);
           SymCryptCallbackFree((__int64)v17);
           return v14;
         }
@@ -150,9 +149,9 @@ LABEL_54:
           v24 = v31;
           if ( *(_DWORD *)(v12 + 68) == 1 )
           {
-            SymCryptIntToModElement((__int64)v19, *(_QWORD *)(v12 + 624), v32, v31, v40);
-            SymCryptModDivPow2(*(_QWORD *)(v12 + 624), v32, *(_DWORD *)(v12 + 64), v32, (__int64)v31, v40);
-            SymCryptModElementToInt(*(_DWORD **)(v12 + 624), (__int64)v32, (__int64)v19, (__int64)v31, v40);
+            SymCryptIntToModElement((__int64)v19, *(_QWORD *)(v12 + 624), v32, v31, v39);
+            SymCryptModDivPow2(*(_QWORD *)(v12 + 624), v32, *(_DWORD *)(v12 + 64), v32, (__int64)v31, v39);
+            SymCryptModElementToInt(*(_DWORD **)(v12 + 624), (__int64)v32, (__int64)v19, (__int64)v31, v39);
           }
         }
         else
@@ -160,7 +159,7 @@ LABEL_54:
           v24 = v31;
         }
         v25 = (_DWORD *)SymCryptDivisorFromModulus(*(_QWORD *)(v12 + 624));
-        SymCryptIntDivMod((__int64)v19, v25, 0LL, (__int64)v19, v24, v40);
+        SymCryptIntDivMod((__int64)v19, v25, 0LL, (__int64)v19, v24, v39);
         if ( (unsigned int)SymCryptIntIsEqualUint32((__int64)v19, 0) )
         {
 LABEL_18:
@@ -168,7 +167,7 @@ LABEL_18:
           goto LABEL_54;
         }
         SymCryptIntCopy((__int64)v19, *(_QWORD *)(a8 + 24));
-        v16 = v38;
+        v16 = v37;
         v9 = a4;
         v10 = a3;
         *(_BYTE *)(a8 + 4) = 1;
@@ -177,7 +176,7 @@ LABEL_18:
       {
         goto LABEL_38;
       }
-      v14 = SymCryptEcpointSetValue(v12, v10, v9, a5, a6, *(_BYTE **)(a8 + 16), 1u, v17, v16);
+      v14 = SymCryptEcpointSetValue(v12, v10, v9, a5, a6, *(_BYTE **)(a8 + 16), 1, v17, v16);
       if ( v14 )
       {
         goto LABEL_54;
@@ -195,18 +194,17 @@ LABEL_18:
 LABEL_38:
         v26 = (__int64)v17;
         v27 = *(_QWORD *)(a8 + 16);
-        v41 = v27;
+        v40 = v27;
         v28 = v16;
         if ( a3 )
         {
           v29 = (unsigned int)SymCryptSizeofEcpointFromCurve(v12);
           v27 = SymCryptEcpointCreate((__int64)v17, v29, v12);
-          v41 = v27;
+          v40 = v27;
           v26 = (__int64)v17 + v29;
-          v28 = v38 - (unsigned int)v29;
-          v16 = v38;
+          v28 = v37 - (unsigned int)v29;
+          v16 = v37;
         }
-        v33 = v28;
         v14 = SymCryptEcpointScalarMul(v12, *(_QWORD *)(a8 + 24), 0LL, 0x20u, v27, v26, v28);
         if ( v14 )
         {
@@ -214,7 +212,7 @@ LABEL_38:
         }
         if ( a3 )
         {
-          if ( !(unsigned int)SymCryptEcpointIsEqual(v12, v41, *(_QWORD *)(a8 + 16), 0LL, v26, v33) )
+          if ( !(unsigned int)SymCryptEcpointIsEqual(v12, v40) )
           {
             goto LABEL_18;
           }

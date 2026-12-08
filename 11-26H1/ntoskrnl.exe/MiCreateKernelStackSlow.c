@@ -15,10 +15,10 @@ __int64 __fastcall MiCreateKernelStackSlow(__int64 a1)
   __int64 v2; // rbx
   unsigned int v4; // edx
   void *v5; // rcx
-  unsigned __int64 v6; // rax
+  __int64 v6; // rax
   unsigned __int64 v7; // r14
-  unsigned __int64 v8; // r15
-  unsigned __int64 v9; // rsi
+  __int64 v8; // r15
+  __int64 v9; // rsi
 
   v1 = &unk_140E34E60;
   v2 = *(_QWORD *)(a1 + 16) + *(unsigned int *)(a1 + 64);
@@ -41,10 +41,7 @@ __int64 __fastcall MiCreateKernelStackSlow(__int64 a1)
     goto LABEL_8;
   }
   if ( !byte_140FC9B48
-    || (int)KasanTrackAddressNoInline(
-              (__int64)(v9 + 0x10000000) >> 16,
-              *(_QWORD *)(a1 + 16) << 12,
-              *(_DWORD *)(a1 + 48) + 1) >= 0 )
+    || (int)KasanTrackAddressNoInline((v9 + 0x10000000) >> 16, *(_QWORD *)(a1 + 16) << 12, *(_DWORD *)(a1 + 48) + 1) >= 0 )
   {
     if ( (*(_DWORD *)(a1 + 32) & 5) == 1 )
     {
@@ -56,7 +53,7 @@ LABEL_8:
     *(_BYTE *)(a1 + 36) = KeGetCurrentIrql();
     if ( (unsigned int)MiAllocateKernelStackPages(a1) )
     {
-      return (__int64)(v9 + (v2 << 28)) >> 16;
+      return (v9 + (v2 << 28)) >> 16;
     }
   }
   if ( *(_DWORD *)(a1 + 56) != 5 )

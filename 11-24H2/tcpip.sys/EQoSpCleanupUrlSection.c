@@ -16,7 +16,7 @@ void __fastcall EQoSpCleanupUrlSection(_QWORD *P, __int64 a2)
   void *v6; // rcx
   _QWORD *v7; // rcx
   __int64 v8; // rdx
-  __int64 *v9; // rax
+  _QWORD *v9; // rax
 
   for ( i = 0LL; (unsigned int)i < *(_DWORD *)P; i = (unsigned int)(i + 1) )
   {
@@ -31,7 +31,7 @@ void __fastcall EQoSpCleanupUrlSection(_QWORD *P, __int64 a2)
     if ( v7 )
     {
       v8 = *v7;
-      if ( *(_QWORD **)(*v7 + 8LL) != v7 || (v9 = (__int64 *)v7[1], (_QWORD *)*v9 != v7) )
+      if ( *(_QWORD **)(*v7 + 8LL) != v7 || (v9 = (_QWORD *)v7[1], (_QWORD *)*v9 != v7) )
       {
         __fastfail(3u);
       }
@@ -39,7 +39,7 @@ void __fastcall EQoSpCleanupUrlSection(_QWORD *P, __int64 a2)
       *(_QWORD *)(v8 + 8) = v9;
       if ( _InterlockedDecrement((volatile signed __int32 *)v7 + 8) == 1 )
       {
-        EQoSCleanupQoSProfile((void **)v7, v8);
+        EQoSCleanupQoSProfile((void **)v7);
       }
     }
   }

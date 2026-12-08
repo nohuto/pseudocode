@@ -253,8 +253,7 @@ LABEL_72:
         {
           v24 = CSimpleHashTable_DirectUI::Element___SyncProviderRecycleBinLinks::ElementData___CDefaultHashPolicy_DirectUI::Element____CDefaultKeyCompare_DirectUI::Element____CDefaultResizePolicy_CDefaultRehashPolicy_::s_EnumAdaptor__lambda_bbd800a050a3b62209283f06f1265ba1___(
                   (__int64 **)cy,
-                  (__int64 *)(v26 + 8 + 24LL * v25),
-                  v26 + 16 + 24LL * v25);
+                  (__int64 *)(v26 + 8 + 24LL * v25));
         }
         ++v25;
       }

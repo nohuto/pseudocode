@@ -9,9 +9,9 @@
  *     MiFlushEntireTbDueToAttributeChange
  */
 
-__int64 __fastcall MiRemovePhysicalMemoryBatchComplete(__int64 a1, __int64 a2, __int64 a3)
+__int64 MiRemovePhysicalMemoryBatchComplete()
 {
-  MiFlushEntireTbDueToAttributeChange(a1, a2, a3);
+  MiFlushEntireTbDueToAttributeChange();
   ++dword_140E2DDD4;
   KeInvalidateAllCaches();
   return IoUpdateDumpPhysicalRanges();

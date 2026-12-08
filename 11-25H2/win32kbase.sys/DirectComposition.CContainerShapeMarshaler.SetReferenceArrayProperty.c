@@ -18,7 +18,7 @@ __int64 __fastcall DirectComposition::CContainerShapeMarshaler::SetReferenceArra
 {
   unsigned int v7; // ebx
   struct DirectComposition::CApplicationChannel *v8; // r9
-  __int64 i; // r8
+  unsigned int i; // r8d
   int v11; // r8d
   unsigned int v13; // esi
 
@@ -27,13 +27,9 @@ __int64 __fastcall DirectComposition::CContainerShapeMarshaler::SetReferenceArra
   *a6 = 0;
   if ( (a4 || !a5) && a3 == 1 )
   {
-    for ( i = 0LL; (unsigned int)i < a5; i = (unsigned int)(v11 + 1) )
+    for ( i = 0; i < a5; i = v11 + 1 )
     {
-      if ( !DirectComposition::CResourceMarshaler::IsDerivedResourceType(
-              *((_DWORD *)a4[(unsigned int)i] + 9),
-              177,
-              i,
-              v8) )
+      if ( !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4[i] + 9), 177) )
       {
         return (unsigned int)-1073741811;
       }

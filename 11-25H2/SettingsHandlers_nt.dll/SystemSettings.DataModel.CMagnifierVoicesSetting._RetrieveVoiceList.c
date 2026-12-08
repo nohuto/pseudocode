@@ -105,7 +105,7 @@ __int64 __fastcall SystemSettings::DataModel::CMagnifierVoicesSetting::_Retrieve
       v45 = 0uLL;
       v51 = v6;
       v52 = v5;
-      v3 = SystemSettings::DataModel::CMagnifierVoicesSetting::ApplySharedVoiceList((__int64)this, (__int64 *)&v51, v5);
+      v3 = SystemSettings::DataModel::CMagnifierVoicesSetting::ApplySharedVoiceList((__int64)this, (__int64 *)&v51);
     }
     else
     {

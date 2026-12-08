@@ -15,7 +15,7 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall xxxCallMsgFilter(unsigned int *a1, unsigned int a2)
+__int64 __fastcall xxxCallMsgFilter(unsigned int *a1, int a2)
 {
   struct tagTHREADINFO *v4; // rbx
   unsigned int v5; // eax

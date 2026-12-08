@@ -45,7 +45,7 @@ __int64 __fastcall ExpWnfDeleteNameInstance(__int64 a1, _EX_RUNDOWN_REF *a2, cha
   _EX_RUNDOWN_REF **v29; // rax
 
   v3 = (unsigned __int64 *)(a1 + 48);
-  v7 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 48, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
@@ -58,7 +58,7 @@ __int64 __fastcall ExpWnfDeleteNameInstance(__int64 a1, _EX_RUNDOWN_REF *a2, cha
   if ( a2[6].Count )
   {
     v9 = (volatile signed __int64 *)&a2[14];
-    v10 = KeAbPreAcquire((__int64)&a2[14], 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&a2[14], 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&a2[14], 0LL) )
     {
@@ -83,7 +83,7 @@ __int64 __fastcall ExpWnfDeleteNameInstance(__int64 a1, _EX_RUNDOWN_REF *a2, cha
       ExfTryToWakePushLock((volatile signed __int64 *)v3);
     }
     KeAbPostRelease((ULONG_PTR)v3);
-    v12 = KeAbPreAcquire((__int64)&a2[14], 0LL, 0LL);
+    v12 = KeAbPreAcquire((__int64)&a2[14], 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
     {
@@ -108,7 +108,7 @@ __int64 __fastcall ExpWnfDeleteNameInstance(__int64 a1, _EX_RUNDOWN_REF *a2, cha
       }
       KeAbPostRelease((ULONG_PTR)&a2[14]);
       v22 = (unsigned __int64 *)(*(_QWORD *)(v21 + 1512) + 80LL);
-      v23 = KeAbPreAcquire((__int64)v22, 0LL, 0LL);
+      v23 = KeAbPreAcquire((__int64)v22, 0LL);
       v24 = v23;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v22, 0LL) )
       {
@@ -118,7 +118,7 @@ __int64 __fastcall ExpWnfDeleteNameInstance(__int64 a1, _EX_RUNDOWN_REF *a2, cha
       {
         *((_BYTE *)v24 + 10) = 1;
       }
-      v25 = KeAbPreAcquire((__int64)&a2[14], 0LL, 0LL);
+      v25 = KeAbPreAcquire((__int64)&a2[14], 0LL);
       v26 = v25;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
       {
@@ -160,7 +160,7 @@ __int64 __fastcall ExpWnfDeleteNameInstance(__int64 a1, _EX_RUNDOWN_REF *a2, cha
     if ( v15 )
     {
       v16 = (unsigned __int64 *)(*(_QWORD *)(v15 + 1512) + 56LL);
-      v17 = KeAbPreAcquire((__int64)v16, 0LL, 0LL);
+      v17 = KeAbPreAcquire((__int64)v16, 0LL);
       v18 = v17;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v16, 0LL) )
       {

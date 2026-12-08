@@ -13,67 +13,64 @@
 
 __int64 __fastcall IopIrpStackProfilerDpcRoutine(__int64 a1, unsigned int *a2, __int64 a3, unsigned __int64 a4)
 {
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  unsigned __int64 v11; // rdi
+  unsigned __int64 v8; // rdi
   unsigned int i; // ebx
   __int64 Prcb; // rax
   __int64 j; // rcx
-  __int64 v15; // r8
+  __int64 v12; // r8
   __int64 result; // rax
-  unsigned int v17; // ebx
-  __int64 v18; // rax
-  _DWORD v19[28]; // [rsp+0h] [rbp-218h] BYREF
-  _QWORD v20[53]; // [rsp+70h] [rbp-1A8h] BYREF
+  unsigned int v14; // ebx
+  __int64 v15; // rax
+  _DWORD v16[28]; // [rsp+0h] [rbp-218h] BYREF
+  _QWORD v17[53]; // [rsp+70h] [rbp-1A8h] BYREF
 
-  v20[48] = v19;
-  memset_0(v20, 0, 0x5BuLL);
+  v17[48] = v16;
+  memset_0(v17, 0, 0x5BuLL);
   if ( (__int64)a2 >> 47 != -1 && (__int64)a2 >> 47 != 0 )
   {
-    v19[12] = 0;
+    v16[12] = 0;
     *(_BYTE *)a1 = 0;
     *(_QWORD *)(a1 + 32) = a4 >> 8;
-    *(_QWORD *)((char *)&v20[10] + 3) = a3;
-    *(_QWORD *)((char *)&v20[2] + 3) = __ROL8__(a2, a3);
-    *(_QWORD *)((char *)&v20[7] + 3) = __ROR8__(a1, a3);
+    *(_QWORD *)((char *)&v17[10] + 3) = a3;
+    *(_QWORD *)((char *)&v17[2] + 3) = __ROL8__(a2, a3);
+    *(_QWORD *)((char *)&v17[7] + 3) = __ROR8__(a1, a3);
     *(_QWORD *)(a1 + 40) ^= a4;
     *(_QWORD *)(a1 + 48) ^= a3;
-    KiCustomAccessRoutine2(a2, v8, v9, v10);
+    KiCustomAccessRoutine2(a2);
   }
-  memset_0(v20, 0, 0xA0uLL);
-  v11 = 0LL;
+  memset_0(v17, 0, 0xA0uLL);
+  v8 = 0LL;
   for ( i = 0; i < (unsigned int)KeNumberProcessors_0; ++i )
   {
     Prcb = KeGetPrcb(i);
     if ( Prcb )
     {
-      v11 += (unsigned int)(*(_DWORD *)(Prcb + 37968) - *(_DWORD *)(Prcb + 38052));
+      v8 += (unsigned int)(*(_DWORD *)(Prcb + 37968) - *(_DWORD *)(Prcb + 38052));
       for ( j = 0LL; j != 20; ++j )
       {
-        v20[j] += (unsigned int)(*(_DWORD *)(Prcb + 4 * j + 37888) - *(_DWORD *)(Prcb + 4 * j + 37972));
+        v17[j] += (unsigned int)(*(_DWORD *)(Prcb + 4 * j + 37888) - *(_DWORD *)(Prcb + 4 * j + 37972));
       }
     }
   }
-  LODWORD(v15) = 20;
+  LODWORD(v12) = 20;
   result = (unsigned int)IopIrpStackProfilerSampleSize;
-  if ( v11 > (unsigned int)IopIrpStackProfilerSampleSize )
+  if ( v8 > (unsigned int)IopIrpStackProfilerSampleSize )
   {
-    v15 = 0LL;
+    v12 = 0LL;
     do
     {
       result = (unsigned int)IopIrpStackProfilerMinSizeThreshold;
-      if ( v20[v15] > (unsigned __int64)(unsigned int)IopIrpStackProfilerMinSizeThreshold )
+      if ( v17[v12] > (unsigned __int64)(unsigned int)IopIrpStackProfilerMinSizeThreshold )
       {
         break;
       }
-      v15 = (unsigned int)(v15 + 1);
+      v12 = (unsigned int)(v12 + 1);
     }
-    while ( (int)v15 < 20 );
+    while ( (int)v12 < 20 );
   }
-  if ( (_DWORD)v15 != 20 )
+  if ( (_DWORD)v12 != 20 )
   {
-    IopProcessIrpStackProfiler((__int64)v20);
+    IopProcessIrpStackProfiler((__int64)v17);
     IopIrpStackProfilerMinSizeThreshold *= 2;
     if ( (unsigned int)IopIrpStackProfilerMinSizeThreshold > 0x1900 )
     {
@@ -84,22 +81,22 @@ __int64 __fastcall IopIrpStackProfilerDpcRoutine(__int64 a1, unsigned int *a2, _
     {
       IopIrpStackProfilerSampleSize = 32000;
     }
-    v17 = 0;
+    v14 = 0;
     for ( result = (unsigned int)KeNumberProcessors_0;
-          v17 < (unsigned int)KeNumberProcessors_0;
+          v14 < (unsigned int)KeNumberProcessors_0;
           result = (unsigned int)KeNumberProcessors_0 )
     {
-      v18 = KeGetPrcb(v17);
-      if ( v18 )
+      v15 = KeGetPrcb(v14);
+      if ( v15 )
       {
-        *(_OWORD *)(v18 + 37972) = *(_OWORD *)(v18 + 37888);
-        *(_OWORD *)(v18 + 37988) = *(_OWORD *)(v18 + 37904);
-        *(_OWORD *)(v18 + 38004) = *(_OWORD *)(v18 + 37920);
-        *(_OWORD *)(v18 + 38020) = *(_OWORD *)(v18 + 37936);
-        *(_OWORD *)(v18 + 38036) = *(_OWORD *)(v18 + 37952);
-        *(_DWORD *)(v18 + 38052) = *(_DWORD *)(v18 + 37968);
+        *(_OWORD *)(v15 + 37972) = *(_OWORD *)(v15 + 37888);
+        *(_OWORD *)(v15 + 37988) = *(_OWORD *)(v15 + 37904);
+        *(_OWORD *)(v15 + 38004) = *(_OWORD *)(v15 + 37920);
+        *(_OWORD *)(v15 + 38020) = *(_OWORD *)(v15 + 37936);
+        *(_OWORD *)(v15 + 38036) = *(_OWORD *)(v15 + 37952);
+        *(_DWORD *)(v15 + 38052) = *(_DWORD *)(v15 + 37968);
       }
-      ++v17;
+      ++v14;
     }
   }
   _InterlockedOr(&IopIrpStackProfilerFlags, 4u);

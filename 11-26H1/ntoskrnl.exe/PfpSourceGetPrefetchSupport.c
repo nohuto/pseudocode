@@ -50,7 +50,7 @@ __int64 __fastcall PfpSourceGetPrefetchSupport(int *a1, __int64 a2)
   {
     v8 = ObpReferenceObjectByHandleWithTag(
            (ULONG_PTR)ProcessHandle,
-           0x1FFFFFu,
+           0x1FFFFF,
            (__int64)PsProcessType,
            0,
            'sWfP',

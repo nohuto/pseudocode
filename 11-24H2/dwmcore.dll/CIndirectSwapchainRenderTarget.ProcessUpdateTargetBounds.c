@@ -9,20 +9,19 @@
 __int64 __fastcall CIndirectSwapchainRenderTarget::ProcessUpdateTargetBounds(
         CIndirectSwapchainRenderTarget *this,
         struct CResourceTable *a2,
-        const struct tagMILCMD_INDIRECTSWAPCHAINRENDERTARGET_UPDATETARGETBOUNDS *a3,
-        __int64 a4)
+        const struct tagMILCMD_INDIRECTSWAPCHAINRENDERTARGET_UPDATETARGETBOUNDS *a3)
 {
-  _DWORD *v4; // rdx
+  _DWORD *v3; // rdx
 
-  v4 = (_DWORD *)((char *)this + 2796);
-  if ( *((_DWORD *)this + 698) != *((_DWORD *)a3 + 4) || *v4 != *((_DWORD *)a3 + 5) )
+  v3 = (_DWORD *)((char *)this + 2796);
+  if ( *((_DWORD *)this + 698) != *((_DWORD *)a3 + 4) || *v3 != *((_DWORD *)a3 + 5) )
   {
     *((_BYTE *)this + 2761) = 1;
   }
   *((_DWORD *)this + 52) = COERCE_UNSIGNED_INT((float)*((int *)a3 + 2)) ^ _xmm;
   *((_DWORD *)this + 53) = COERCE_UNSIGNED_INT((float)*((int *)a3 + 3)) ^ _xmm;
   *((_DWORD *)this + 698) = *((_DWORD *)a3 + 4);
-  *v4 = *((_DWORD *)a3 + 5);
-  COffScreenRenderTarget::UpdateTransformAndTreeBounds(this, (__int64)v4, (__int64)a3, a4);
+  *v3 = *((_DWORD *)a3 + 5);
+  COffScreenRenderTarget::UpdateTransformAndTreeBounds(this);
   return 0LL;
 }

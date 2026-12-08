@@ -41,7 +41,7 @@ __int64 __fastcall MiCreatePrototypePtes(ULONG_PTR BugCheckParameter2, __int16 a
   KIRQL v17; // al
   int v18; // r8d
   KIRQL v19; // di
-  int v20; // eax
+  char v20; // al
   char v21; // r12
   LONG *v22; // rcx
   int FileExtents; // edi
@@ -164,10 +164,10 @@ __int64 __fastcall MiCreatePrototypePtes(ULONG_PTR BugCheckParameter2, __int16 a
       if ( v49 != 2 )
       {
 LABEL_13:
-        v20 = 532;
+        v20 = 20;
         if ( v18 != 2 )
         {
-          v20 = 528;
+          v20 = 16;
         }
         if ( *(_QWORD *)(BugCheckParameter2 + 8) )
         {
@@ -185,7 +185,7 @@ LABEL_13:
         else
         {
           v21 = v20 | v12 & 0x40;
-          if ( (unsigned int)MiIncrementSubsectionViewCount((__int64 *)BugCheckParameter2, v20 | v12 & 0x40u) == 3 )
+          if ( (unsigned int)MiIncrementSubsectionViewCount((__int64 *)BugCheckParameter2, v21) == 3 )
           {
             CommittedPages = 0LL;
           }

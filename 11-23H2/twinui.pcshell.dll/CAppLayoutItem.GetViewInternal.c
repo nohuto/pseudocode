@@ -15,7 +15,7 @@ __int64 __fastcall CAppLayoutItem::GetViewInternal(CAppLayoutItem *this, const s
   result = 2147943568LL;
   if ( *v3 )
   {
-    return Microsoft::WRL::ComPtr<IObjectCollection>::CopyTo(v3, (__int64)a2, (__int64)a3);
+    return Microsoft::WRL::ComPtr<IObjectCollection>::CopyTo(v3);
   }
   return result;
 }

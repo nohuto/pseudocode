@@ -118,7 +118,7 @@ LABEL_3:
                                    + 24
                                    * ((unsigned int)(*(_DWORD *)(v11 + 1656) - 1) & ((101027
                                                                                     * ((unsigned int)BugCheckParameter4 ^ (*v9 >> 9))) ^ ((unsigned __int64)(101027 * ((unsigned int)BugCheckParameter4 ^ (*v9 >> 9))) >> 9))));
-          v13 = KeAbPreAcquire((__int64)v12, 0LL, 0LL);
+          v13 = KeAbPreAcquire((__int64)v12, 0LL);
           v14 = v13;
           if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
           {

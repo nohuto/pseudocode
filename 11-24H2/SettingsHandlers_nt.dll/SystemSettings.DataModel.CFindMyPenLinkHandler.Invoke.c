@@ -78,7 +78,7 @@ __int64 __fastcall SystemSettings::DataModel::CFindMyPenLinkHandler::Invoke(
   string.Reserved.Reserved2[0] = 0;
   *(_OWORD *)&string.Reserved.Reserved2[8] = 0LL;
   *(_OWORD *)&v47[0].dwLowDateTime = 0LL;
-  InputTrackerUtils::GetPenLocation((__int64)&string, a2);
+  InputTrackerUtils::GetPenLocation((__int64)&string);
   if ( !string.Reserved.Reserved2[0] || !SystemSettings::DataModel::CFindMyPenHelper::IsFileTimeValid(&v47[1]) )
   {
     return 0LL;

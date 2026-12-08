@@ -50,7 +50,7 @@ __int64 __fastcall RemapHimetricPointsForMultiMonDigitizers(__int64 a1, __int64 
   INT ca; // [rsp+D8h] [rbp+67h]
 
   v5 = *(__m128i *)(*(_QWORD *)(a2 + 40) + 28LL);
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   v7 = *(_DWORD *)(a1 + 8);
   v8 = *(_QWORD *)(UserSessionState + 58104);
   v9 = *(__m128i *)(*(_QWORD *)v8 + 24LL);

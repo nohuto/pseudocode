@@ -57,7 +57,7 @@ __int64 __fastcall MiChangePageAttributeLargeFreeZeroPage(
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, v8);
     }
   }
-  if ( MiSafeLockPageAtDpc(v9, v8) == 17 )
+  if ( MiSafeLockPageAtDpc(v9) == 17 )
   {
     goto LABEL_16;
   }

@@ -38,47 +38,46 @@ void __fastcall lambda_77e78c927b00fdc94620a558442d73ef_::operator()_winrt::Wind
   enum AsyncStatus v10; // edx
   __int64 v11; // r8
   __int64 *v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // r8
+  __int64 v13; // r8
   IUnknownVtbl *lpVtbl; // rbx
-  HWND *v16; // rax
+  HWND *v15; // rax
   DWORD WindowThreadProcessId; // eax
-  __int64 v18; // rcx
-  signed int v19; // eax
+  __int64 v17; // rcx
+  signed int v18; // eax
   ULONG (__cdecl *Release)(IUnknown *); // r14
-  void (__fastcall *v21)(ULONG (__cdecl *)(IUnknown *), _QWORD *, __int64); // r12
-  __int64 v22; // r15
-  _QWORD *v23; // rax
-  const char *v24; // r9
-  struct IUnknown v25; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v26; // [rsp+28h] [rbp-50h] BYREF
-  unsigned int v27; // [rsp+30h] [rbp-48h] BYREF
-  __int128 v28; // [rsp+38h] [rbp-40h]
+  void (__fastcall *v20)(ULONG (__cdecl *)(IUnknown *), _QWORD *, __int64); // r12
+  __int64 v21; // r15
+  _QWORD *v22; // rax
+  const char *v23; // r9
+  struct IUnknown v24; // [rsp+20h] [rbp-58h] BYREF
+  __int64 v25; // [rsp+28h] [rbp-50h] BYREF
+  unsigned int v26; // [rsp+30h] [rbp-48h] BYREF
+  __int128 v27; // [rsp+38h] [rbp-40h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
-  __int64 (__fastcall ***v30)(_QWORD, __int64 *, __int64 *); // [rsp+80h] [rbp+8h] BYREF
+  __int64 (__fastcall ***v29)(_QWORD, __int64 *, __int64 *); // [rsp+80h] [rbp+8h] BYREF
   volatile signed __int32 *dwProcessId; // [rsp+88h] [rbp+10h] BYREF
-  __int64 (__fastcall ***v32)(_QWORD, __int64 *, __int64 *); // [rsp+98h] [rbp+20h] BYREF
+  __int64 (__fastcall ***v31)(_QWORD, __int64 *, __int64 *); // [rsp+98h] [rbp+20h] BYREF
 
   dwProcessId = a2;
-  v5 = winrt::Windows::Internal::Shell::WindowsTracker::Current((__int64 *)&v25);
+  v5 = winrt::Windows::Internal::Shell::WindowsTracker::Current((__int64 *)&v24);
   v6 = winrt::impl::consume_Windows_Internal_Shell_IRemoteSystemWindowAddedEventArgs<winrt::Windows::Internal::Shell::IRemoteSystemWindowAddedEventArgs>::Window(
          a3,
-         &v26);
-  v30 = 0LL;
+         &v25);
+  v29 = 0LL;
   v7 = *v5;
-  v27 = 0;
-  v28 = 0LL;
-  v8 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v7 + 48LL))(v7, *v6, &v30);
-  winrt::check_hresult((signed int *)&dwProcessId, v8, &v27);
-  v32 = v30;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
-  v9 = winrt::impl::consume_Windows_Foundation_IAsyncInfo<winrt::Windows::Foundation::IAsyncOperation<bool>>::Status(&v32);
+  v26 = 0;
+  v27 = 0LL;
+  v8 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v7 + 48LL))(v7, *v6, &v29);
+  winrt::check_hresult((signed int *)&dwProcessId, v8, &v26);
+  v31 = v29;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v24);
+  v9 = winrt::impl::consume_Windows_Foundation_IAsyncInfo<winrt::Windows::Foundation::IAsyncOperation<bool>>::Status(&v31);
   if ( !v9 )
   {
-    v9 = winrt::impl::wait_for_completed<winrt::Windows::Foundation::IAsyncAction>((__int64 *)&v32);
+    v9 = winrt::impl::wait_for_completed<winrt::Windows::Foundation::IAsyncAction>((__int64 *)&v31);
   }
   winrt::impl::check_status_canceled((winrt::impl *)v9, v10);
-  winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)&v32);
+  winrt::impl::consume_Windows_System_Threading_IThreadPoolTimer<winrt::Windows::System::Threading::IThreadPoolTimer>::Cancel((__int64 *)&v31);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_RetryAndReconnect>::ReportUsage(
     `wil::Feature<__WilFeatureTraits_Feature_W365Boot_RetryAndReconnect>::GetImpl'::`2'::impl,
     1u,
@@ -87,21 +86,21 @@ void __fastcall lambda_77e78c927b00fdc94620a558442d73ef_::operator()_winrt::Wind
           a3,
           &dwProcessId);
   CloudPCTelemetry::ProviderWindowAdded<unsigned __int64>(v12);
-  winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(a1, &v25);
-  lpVtbl = v25.lpVtbl;
-  if ( v25.lpVtbl )
+  winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(a1, &v24);
+  lpVtbl = v24.lpVtbl;
+  if ( v24.lpVtbl )
   {
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_BlackScreen_Bugfixes>::ReportUsage(
       `wil::Feature<__WilFeatureTraits_Feature_W365Boot_BlackScreen_Bugfixes>::GetImpl'::`2'::impl,
       1u,
-      v14);
+      v13);
     if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode() == 1 )
     {
       LODWORD(dwProcessId) = 0;
-      v16 = (HWND *)winrt::impl::consume_Windows_Internal_Shell_IRemoteSystemWindowAddedEventArgs<winrt::Windows::Internal::Shell::IRemoteSystemWindowAddedEventArgs>::Window(
+      v15 = (HWND *)winrt::impl::consume_Windows_Internal_Shell_IRemoteSystemWindowAddedEventArgs<winrt::Windows::Internal::Shell::IRemoteSystemWindowAddedEventArgs>::Window(
                       a3,
-                      &v30);
-      WindowThreadProcessId = GetWindowThreadProcessId(*v16, (LPDWORD)&dwProcessId);
+                      &v29);
+      WindowThreadProcessId = GetWindowThreadProcessId(*v15, (LPDWORD)&dwProcessId);
       if ( WindowThreadProcessId )
       {
         wil::details::in1diag3::_Log_Win32(
@@ -109,25 +108,25 @@ void __fastcall lambda_77e78c927b00fdc94620a558442d73ef_::operator()_winrt::Wind
           187LL,
           (__int64)"pcshell\\twinui\\cloudpc\\lib\\remotesessionwindowmanager.cpp",
           (const char *)WindowThreadProcessId);
-        v18 = *winrt::Windows::Internal::Shell::ProcessTracker::Current(&v26);
-        v27 = 0;
-        v28 = 0LL;
-        v19 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v18 + 48LL))(v18, (unsigned int)dwProcessId);
-        winrt::check_hresult((signed int *)&v30, v19, &v27);
-        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v26);
+        v17 = *winrt::Windows::Internal::Shell::ProcessTracker::Current(&v25);
+        v26 = 0;
+        v27 = 0LL;
+        v18 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v17 + 48LL))(v17, (unsigned int)dwProcessId);
+        winrt::check_hresult((signed int *)&v29, v18, &v26);
+        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
       }
     }
     try
     {
       Release = lpVtbl[1].Release;
-      v21 = *(void (__fastcall **)(ULONG (__cdecl *)(IUnknown *), _QWORD *, __int64))(*(_QWORD *)Release + 112LL);
-      v22 = *winrt::impl::consume_Windows_Internal_Shell_IRemoteSystemWindowAddedEventArgs<winrt::Windows::Internal::Shell::IRemoteSystemWindowAddedEventArgs>::Window(
+      v20 = *(void (__fastcall **)(ULONG (__cdecl *)(IUnknown *), _QWORD *, __int64))(*(_QWORD *)Release + 112LL);
+      v21 = *winrt::impl::consume_Windows_Internal_Shell_IRemoteSystemWindowAddedEventArgs<winrt::Windows::Internal::Shell::IRemoteSystemWindowAddedEventArgs>::Window(
                a3,
-               &v30);
-      v23 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+               &v29);
+      v22 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
               (__int64 **)a3,
               &dwProcessId);
-      v21(Release, v23, v22);
+      v20(Release, v22, v21);
       winrt::handle_type<winrt::impl::hstring_traits>::close(&dwProcessId);
     }
     catch ( ... )
@@ -136,16 +135,13 @@ void __fastcall lambda_77e78c927b00fdc94620a558442d73ef_::operator()_winrt::Wind
         retaddr,
         (void *)0xC5,
         (__int64)"pcshell\\twinui\\cloudpc\\lib\\remotesessionwindowmanager.cpp",
-        v24);
-      lpVtbl = v25.lpVtbl;
+        v23);
+      lpVtbl = v24.lpVtbl;
     }
   }
   if ( lpVtbl )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v25,
-      v13,
-      v14);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v24);
   }
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v32);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v31);
 }

@@ -47,7 +47,7 @@ LABEL_10:
     v14 = 0LL;
     goto LABEL_7;
   }
-  v9 = CVisualGroupProxy::CVisualGroupProxy(v8, a1, v13);
+  v9 = CVisualGroupProxy::CVisualGroupProxy(v8, a1);
   v14 = v9;
   if ( !v9 )
   {

@@ -120,7 +120,7 @@ LABEL_11:
   if ( v4 )
   {
     ExReleaseResourceLite(*(PERESOURCE *)(a1 + 48));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   return v12;
 }

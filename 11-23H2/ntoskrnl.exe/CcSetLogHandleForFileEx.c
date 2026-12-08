@@ -17,46 +17,42 @@ void __fastcall CcSetLogHandleForFileEx(__int64 a1, __int64 a2, __int64 a3, __in
   __int64 v6; // rax
   __int64 v9; // rbx
   _QWORD *v10; // rdi
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  _QWORD *v14; // rax
-  _QWORD *v15; // rdx
-  bool v16; // zf
-  __int64 v17; // rax
-  __int64 **v18; // rdx
-  __int64 *v19; // rcx
-  __int64 v20; // rcx
-  unsigned __int64 v21; // rax
+  _QWORD *v11; // rax
+  _QWORD *v12; // rdx
+  bool v13; // zf
+  __int64 v14; // rax
+  __int64 **v15; // rdx
+  __int64 *v16; // rcx
+  __int64 v17; // rcx
+  unsigned __int64 v18; // rax
+  unsigned __int64 v19; // rbx
+  __int64 v20; // rdx
+  _QWORD *v21; // rcx
   __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  unsigned __int64 v25; // rbx
-  __int64 *v26; // rcx
-  __int64 *v27; // rcx
-  _QWORD *v28; // rdx
-  __int64 v29; // rcx
+  _QWORD *v23; // rcx
+  _QWORD *v24; // rdx
+  __int64 v25; // rcx
+  __int128 v26; // xmm1
+  __int128 v27; // xmm0
+  __int128 v28; // xmm1
+  __int128 v29; // xmm0
   __int128 v30; // xmm1
   __int128 v31; // xmm0
   __int128 v32; // xmm1
-  __int128 v33; // xmm0
-  __int128 v34; // xmm1
-  __int128 v35; // xmm0
-  __int128 v36; // xmm1
-  __int64 v37; // rax
+  __int64 v33; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *SchedulerAssist; // r8
-  int v41; // eax
+  int v37; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-99h] BYREF
-  __int64 v43; // [rsp+48h] [rbp-81h]
-  _KLOCK_QUEUE_HANDLE v44; // [rsp+50h] [rbp-79h] BYREF
-  _OWORD v45[10]; // [rsp+68h] [rbp-61h] BYREF
+  __int64 v39; // [rsp+48h] [rbp-81h]
+  _KLOCK_QUEUE_HANDLE v40; // [rsp+50h] [rbp-79h] BYREF
+  _OWORD v41[10]; // [rsp+68h] [rbp-61h] BYREF
 
-  v43 = 0LL;
+  v39 = 0LL;
   v6 = *(_QWORD *)(a1 + 40);
   *(_OWORD *)&LockHandle.LockQueue.Lock = 0LL;
-  memset(&v44, 0, sizeof(v44));
+  memset(&v40, 0, sizeof(v40));
   v9 = *(_QWORD *)(v6 + 8);
   if ( !*(_DWORD *)(v9 + 4) )
   {
@@ -68,28 +64,28 @@ void __fastcall CcSetLogHandleForFileEx(__int64 a1, __int64 a2, __int64 a3, __in
     KeBugCheckEx(0x34u, 0x336uLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }
   KeAcquireInStackQueuedSpinLock(&CcMasterLock, (PKLOCK_QUEUE_HANDLE)&LockHandle.LockQueue.Lock);
-  KeAcquireInStackQueuedSpinLockAtDpcLevel(v10 + 96, &v44);
+  KeAcquireInStackQueuedSpinLockAtDpcLevel(v10 + 96, &v40);
   if ( *(_QWORD *)(v9 + 248) )
   {
-    v11 = *(_QWORD *)(v9 + 120);
-    v26 = *(__int64 **)(v9 + 128);
-    if ( *(_QWORD *)(v11 + 8) != v9 + 120 || *v26 != v9 + 120 )
+    v20 = *(_QWORD *)(v9 + 120);
+    v21 = *(_QWORD **)(v9 + 128);
+    if ( *(_QWORD *)(v20 + 8) != v9 + 120 || *v21 != v9 + 120 )
     {
       goto LABEL_31;
     }
-    v16 = CcEnablePerVolumeLazyWriter == 0;
-    *v26 = v11;
-    *(_QWORD *)(v11 + 8) = v26;
-    if ( !v16 )
+    v13 = CcEnablePerVolumeLazyWriter == 0;
+    *v21 = v20;
+    *(_QWORD *)(v20 + 8) = v21;
+    if ( !v13 )
     {
-      v11 = *(_QWORD *)(v9 + 584);
-      v27 = *(__int64 **)(v9 + 592);
-      if ( *(_QWORD *)(v11 + 8) != v9 + 584 || *v27 != v9 + 584 )
+      v22 = *(_QWORD *)(v9 + 584);
+      v23 = *(_QWORD **)(v9 + 592);
+      if ( *(_QWORD *)(v22 + 8) != v9 + 584 || *v23 != v9 + 584 )
       {
         goto LABEL_31;
       }
-      *v27 = v11;
-      *(_QWORD *)(v11 + 8) = v27;
+      *v23 = v22;
+      *(_QWORD *)(v22 + 8) = v23;
     }
   }
   if ( !a2 )
@@ -98,48 +94,48 @@ void __fastcall CcSetLogHandleForFileEx(__int64 a1, __int64 a2, __int64 a3, __in
     *(_DWORD *)(v9 + 152) &= ~0x1000000u;
     goto LABEL_16;
   }
-  v14 = (_QWORD *)(v9 + 120);
+  v11 = (_QWORD *)(v9 + 120);
   if ( *(_DWORD *)(v9 + 112) )
   {
-    v28 = (_QWORD *)v10[89];
-    if ( (_QWORD *)*v28 != v10 + 88 )
+    v24 = (_QWORD *)v10[89];
+    if ( (_QWORD *)*v24 != v10 + 88 )
     {
       goto LABEL_31;
     }
-    v16 = CcEnablePerVolumeLazyWriter == 0;
-    *v14 = v10 + 88;
-    *(_QWORD *)(v9 + 128) = v28;
-    *v28 = v14;
-    v10[89] = v14;
-    if ( v16 )
+    v13 = CcEnablePerVolumeLazyWriter == 0;
+    *v11 = v10 + 88;
+    *(_QWORD *)(v9 + 128) = v24;
+    *v24 = v11;
+    v10[89] = v11;
+    if ( v13 )
     {
       goto LABEL_11;
     }
-    v17 = *(_QWORD *)(v9 + 600) + 688LL;
+    v14 = *(_QWORD *)(v9 + 600) + 688LL;
     goto LABEL_9;
   }
-  v15 = (_QWORD *)v10[81];
-  if ( (_QWORD *)*v15 != v10 + 80 )
+  v12 = (_QWORD *)v10[81];
+  if ( (_QWORD *)*v12 != v10 + 80 )
   {
     goto LABEL_31;
   }
-  v16 = CcEnablePerVolumeLazyWriter == 0;
-  *v14 = v10 + 80;
-  *(_QWORD *)(v9 + 128) = v15;
-  *v15 = v14;
-  v10[81] = v14;
-  if ( !v16 )
+  v13 = CcEnablePerVolumeLazyWriter == 0;
+  *v11 = v10 + 80;
+  *(_QWORD *)(v9 + 128) = v12;
+  *v12 = v11;
+  v10[81] = v11;
+  if ( !v13 )
   {
-    v17 = *(_QWORD *)(v9 + 600) + 624LL;
+    v14 = *(_QWORD *)(v9 + 600) + 624LL;
 LABEL_9:
-    v18 = *(__int64 ***)(v17 + 8);
-    v19 = (__int64 *)(v9 + 584);
-    if ( *v18 == (__int64 *)v17 )
+    v15 = *(__int64 ***)(v14 + 8);
+    v16 = (__int64 *)(v9 + 584);
+    if ( *v15 == (__int64 *)v14 )
     {
-      *v19 = v17;
-      *(_QWORD *)(v9 + 592) = v18;
-      *v18 = v19;
-      *(_QWORD *)(v17 + 8) = v19;
+      *v16 = v14;
+      *(_QWORD *)(v9 + 592) = v15;
+      *v15 = v16;
+      *(_QWORD *)(v14 + 8) = v16;
       goto LABEL_11;
     }
 LABEL_31:
@@ -148,70 +144,69 @@ LABEL_31:
 LABEL_11:
   if ( !*(_QWORD *)(*(_QWORD *)(v9 + 512) + 40LL) )
   {
-    memset(v45, 0, 0x98uLL);
-    *(_QWORD *)&v45[1] = a4;
-    *((_QWORD *)&v45[0] + 1) = a3;
-    *(_QWORD *)&v45[0] = a2;
-    *((_QWORD *)&v45[8] + 1) = -1LL;
+    memset(v41, 0, 0x98uLL);
+    *(_QWORD *)&v41[1] = a4;
+    *((_QWORD *)&v41[0] + 1) = a3;
+    *(_QWORD *)&v41[0] = a2;
+    *((_QWORD *)&v41[8] + 1) = -1LL;
     if ( Object )
     {
       ObfReferenceObjectWithTag(Object, 'tlfD');
-      *((_QWORD *)&v45[7] + 1) = Object;
+      *((_QWORD *)&v41[7] + 1) = Object;
     }
-    v29 = *(_QWORD *)(v9 + 512);
-    v30 = v45[1];
-    *(_OWORD *)(v29 + 40) = v45[0];
-    v31 = v45[2];
-    *(_OWORD *)(v29 + 56) = v30;
-    v32 = v45[3];
-    *(_OWORD *)(v29 + 72) = v31;
-    v33 = v45[4];
-    *(_OWORD *)(v29 + 88) = v32;
-    v34 = v45[5];
-    *(_OWORD *)(v29 + 104) = v33;
-    v35 = v45[6];
-    *(_OWORD *)(v29 + 120) = v34;
-    v36 = v45[8];
-    *(_OWORD *)(v29 + 136) = v35;
-    v37 = *(_QWORD *)&v45[9];
-    *(_OWORD *)(v29 + 152) = v45[7];
-    *(_OWORD *)(v29 + 168) = v36;
-    *(_QWORD *)(v29 + 184) = v37;
+    v25 = *(_QWORD *)(v9 + 512);
+    v26 = v41[1];
+    *(_OWORD *)(v25 + 40) = v41[0];
+    v27 = v41[2];
+    *(_OWORD *)(v25 + 56) = v26;
+    v28 = v41[3];
+    *(_OWORD *)(v25 + 72) = v27;
+    v29 = v41[4];
+    *(_OWORD *)(v25 + 88) = v28;
+    v30 = v41[5];
+    *(_OWORD *)(v25 + 104) = v29;
+    v31 = v41[6];
+    *(_OWORD *)(v25 + 120) = v30;
+    v32 = v41[8];
+    *(_OWORD *)(v25 + 136) = v31;
+    v33 = *(_QWORD *)&v41[9];
+    *(_OWORD *)(v25 + 152) = v41[7];
+    *(_OWORD *)(v25 + 168) = v32;
+    *(_QWORD *)(v25 + 184) = v33;
   }
-  v11 = 0x1000000LL;
-  v20 = *(_QWORD *)(v9 + 512) + 40LL;
-  *(_QWORD *)(v9 + 248) = v20;
+  v17 = *(_QWORD *)(v9 + 512) + 40LL;
+  *(_QWORD *)(v9 + 248) = v17;
   if ( (*(_DWORD *)(v9 + 152) & 0x1000000) == 0 )
   {
-    v21 = *(unsigned int *)(v9 + 112);
-    if ( (_DWORD)v21 )
+    v18 = *(unsigned int *)(v9 + 112);
+    if ( (_DWORD)v18 )
     {
-      _InterlockedExchangeAdd64((volatile signed __int64 *)(v20 + 24), v21);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)(v17 + 24), v18);
     }
   }
   *(_DWORD *)(v9 + 152) |= 0x1000000u;
 LABEL_16:
-  KxReleaseQueuedSpinLock((signed __int64)&v44, v11, v12, v13);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle.LockQueue.Lock, v22, v23, v24);
-  v25 = (unsigned __int8)v43;
+  KxReleaseQueuedSpinLock((signed __int64)&v40);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle.LockQueue.Lock);
+  v19 = (unsigned __int8)v39;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
     if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
       && CurrentIrql <= 0xFu
-      && (unsigned __int8)v43 <= 0xFu
+      && (unsigned __int8)v39 <= 0xFu
       && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v41 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v43 + 1));
-      v16 = (v41 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v41;
-      if ( v16 )
+      v37 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v39 + 1));
+      v13 = (v37 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v37;
+      if ( v13 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
-  __writecr8(v25);
+  __writecr8(v19);
 }

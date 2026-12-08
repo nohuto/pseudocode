@@ -75,97 +75,104 @@ __int64 __fastcall HMValidateHandleWithDescriptor(__int64 a1, __int64 a2, unsign
 {
   int v3; // r14d
   __int64 v4; // rdi
-  __int64 UserSessionState; // rbx
-  __int64 v8; // rbx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   __int64 v9; // rdx
-  __int64 *v10; // r15
-  __int64 v11; // rcx
-  __int16 v12; // ax
-  char v13; // al
+  __int64 v10; // rcx
+  __int64 UserSessionState; // rbx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // rbx
+  __int64 v15; // rdx
+  __int64 *v16; // r15
+  __int64 v17; // rcx
+  __int16 v18; // ax
+  char v19; // al
   __int64 *CurrentThreadWin32Thread; // rax
-  __int64 v15; // rcx
-  __int64 v16; // rdx
-  int v18; // ecx
+  __int64 v21; // rcx
+  __int64 v22; // rdx
+  int v24; // ecx
   _QWORD *CurrentProcessWin32Process; // rax
-  _QWORD *v20; // rdx
-  __int16 v21; // r8
-  _QWORD *v22; // rax
-  __int64 v23; // rax
+  _QWORD *v26; // rdx
+  __int16 v27; // r8
+  _QWORD *v28; // rax
+  __int64 v29; // rax
 
   v3 = (unsigned __int8)a2;
   v4 = 0LL;
   PsGetCurrentThreadWin32Thread(a1, a2);
-  if ( (unsigned __int64)(unsigned __int16)a1 >= *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState() + 21056) + 8LL) )
+  v10 = *(_QWORD *)(W32GetUserSessionState(v8, v7) + 21056);
+  if ( (unsigned __int64)(unsigned __int16)a1 >= *(_QWORD *)(v10 + 8) )
   {
     goto LABEL_22;
   }
-  UserSessionState = W32GetUserSessionState();
-  v8 = *(_DWORD *)(W32GetUserSessionState() + 21080) * (unsigned int)(unsigned __int16)a1
-     + *(_QWORD *)(UserSessionState + 21072);
-  v10 = (__int64 *)HMPkheFromPhe(v8);
-  v11 = 0x7FFFLL;
-  v12 = WORD1(a1) & 0x7FFF;
-  if ( (WORD1(a1) & 0x7FFF) != *(_WORD *)(v8 + 26) && v12 != 0x7FFF && (v12 || !PsGetCurrentProcessWow64Process()) )
+  UserSessionState = W32GetUserSessionState(v10, v9);
+  v14 = *(_DWORD *)(W32GetUserSessionState(v13, v12) + 21080) * (unsigned int)(unsigned __int16)a1
+      + *(_QWORD *)(UserSessionState + 21072);
+  v16 = (__int64 *)HMPkheFromPhe(v14);
+  v17 = 0x7FFFLL;
+  v18 = WORD1(a1) & 0x7FFF;
+  if ( (WORD1(a1) & 0x7FFF) != *(_WORD *)(v14 + 26) && v18 != 0x7FFF && (v18 || !PsGetCurrentProcessWow64Process()) )
   {
     goto LABEL_22;
   }
-  LOBYTE(v11) = *(_BYTE *)(v8 + 25);
-  if ( (v11 & 1) == 0 )
+  LOBYTE(v17) = *(_BYTE *)(v14 + 25);
+  if ( (v17 & 1) == 0 )
   {
-    v13 = *(_BYTE *)(v8 + 24);
-    if ( v13 == (_BYTE)v3 || (_BYTE)v3 == 0xFF && v13 )
+    v19 = *(_BYTE *)(v14 + 24);
+    if ( v19 == (_BYTE)v3 || (_BYTE)v3 == 0xFF && v19 )
     {
-      v4 = *v10;
-      if ( (v11 & 4) != 0 )
+      v4 = *v16;
+      if ( (v17 & 4) != 0 )
       {
-        LOBYTE(v9) = v3;
-        v11 = -(__int64)((unsigned int)HMSDCheck(a1, v9, a3) != 0);
-        v4 &= v11;
+        LOBYTE(v15) = v3;
+        v17 = -(__int64)((unsigned int)HMSDCheck(a1, v15, a3) != 0);
+        v4 &= v17;
       }
     }
   }
-  if ( (*(_BYTE *)(v8 + 25) & 4) == 0 )
+  if ( (*(_BYTE *)(v14 + 25) & 4) == 0 )
   {
-    CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v11, v9);
+    CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v17, v15);
     if ( CurrentThreadWin32Thread )
     {
-      v15 = *CurrentThreadWin32Thread;
+      v21 = *CurrentThreadWin32Thread;
     }
     else
     {
-      v15 = 0LL;
+      v21 = 0LL;
     }
-    v16 = 3LL;
-    if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v15 + 536), 0, 0) & 0x20000000) == 0 )
+    v22 = 3LL;
+    if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v21 + 536), 0, 0) & 0x20000000) == 0 )
     {
-      v16 = 2LL;
+      v22 = 2LL;
     }
-    v4 &= -(__int64)((unsigned int)ValidateHandleSecure(a1, v16) != 0);
-    if ( *(char *)(v8 + 25) < 0 )
+    v4 &= -(__int64)((unsigned int)ValidateHandleSecure(a1, v22) != 0);
+    if ( *(char *)(v14 + 25) < 0 )
     {
       CurrentProcessWin32Process = (_QWORD *)PsGetCurrentProcessWin32Process();
-      v20 = CurrentProcessWin32Process;
+      v26 = CurrentProcessWin32Process;
       if ( CurrentProcessWin32Process )
       {
         if ( *CurrentProcessWin32Process )
         {
-          v21 = gahti[12 * *(unsigned __int8 *)(v8 + 24) + 6];
-          if ( (v21 & 2) != 0 )
+          v27 = gahti[12 * *(unsigned __int8 *)(v14 + 24) + 6];
+          if ( (v27 & 2) != 0 )
           {
-            v22 = (_QWORD *)v10[1];
+            v28 = (_QWORD *)v16[1];
 LABEL_40:
-            if ( v22 && v22 != v20 )
+            if ( v28 && v28 != v26 )
             {
               goto LABEL_22;
             }
             goto LABEL_13;
           }
-          if ( (v21 & 1) != 0 )
+          if ( (v27 & 1) != 0 )
           {
-            v23 = v10[1];
-            if ( v23 )
+            v29 = v16[1];
+            if ( v29 )
             {
-              v22 = *(_QWORD **)(v23 + 464);
+              v28 = *(_QWORD **)(v29 + 464);
               goto LABEL_40;
             }
           }
@@ -182,27 +189,27 @@ LABEL_22:
   switch ( v3 )
   {
     case 1:
-      v18 = 1400;
+      v24 = 1400;
       break;
     case 2:
-      v18 = 1401;
+      v24 = 1401;
       break;
     case 3:
-      v18 = 1402;
+      v24 = 1402;
       break;
     case 4:
-      v18 = 1405;
+      v24 = 1405;
       break;
     case 5:
-      v18 = 1404;
+      v24 = 1404;
       break;
     case 8:
-      v18 = 1403;
+      v24 = 1403;
       break;
     default:
-      v18 = 6;
+      v24 = 6;
       break;
   }
-  UserSetLastError(v18);
+  UserSetLastError(v24);
   return 0LL;
 }

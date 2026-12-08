@@ -7,7 +7,7 @@
  *     RtlpGetLowFragHeapMetadataSize
  */
 
-__int64 __fastcall GetUCBytes(__int64 a1, __int64 *a2, _DWORD *a3)
+__int64 __fastcall GetUCBytes(__int64 a1, _QWORD *a2, _DWORD *a3)
 {
   __int64 v3; // r11
   __int64 *v4; // r9
@@ -31,7 +31,7 @@ __int64 __fastcall GetUCBytes(__int64 a1, __int64 *a2, _DWORD *a3)
     v3 += (unsigned int)(v5 << 12);
   }
   *a2 += *(_QWORD *)(a1 + 592);
-  RtlpGetLowFragHeapMetadataSize(a1, &v10, &v11, *a2);
+  RtlpGetLowFragHeapMetadataSize(a1, &v10, &v11);
   result = v7 + v10 - v11;
   *v9 = v6 + v10;
   return result;

@@ -69,7 +69,7 @@ __int64 __fastcall TcpGetTcbConnectionObject(__int64 a1, int a2, __int64 a3)
   _DWORD *v53; // rcx
   bool *v54; // rcx
   __int64 v55; // rsi
-  __int64 (*v56)(__int64, ...); // rax
+  __int64 (__fastcall *v56)(__int64); // rax
   unsigned int v57; // edx
   unsigned __int64 v58; // r8
   char v59; // al
@@ -516,7 +516,7 @@ LABEL_87:
       v66[0] = *(_QWORD *)(a1 + 32);
       v66[2] = v67;
       v66[1] = *(_QWORD *)(a1 + 912);
-      v56 = *(__int64 (**)(__int64, ...))(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 48LL) + 80LL);
+      v56 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 48LL) + 80LL);
       if ( v56 == IpNlpQueryPathInformation )
       {
         result = IpNlpQueryPathInformation((__int64)v66);

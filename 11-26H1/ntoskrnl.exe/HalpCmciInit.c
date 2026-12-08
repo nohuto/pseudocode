@@ -13,26 +13,25 @@
  *     KeSetSystemGroupAffinityThread
  */
 
-void __fastcall HalpCmciInit(__int64 a1, __int64 a2)
+void HalpCmciInit()
 {
-  PVOID v2; // r15
+  PVOID v0; // r15
   LARGE_INTEGER PerformanceCounter; // rdi
-  __int64 v4; // rbp
+  __int64 v2; // rbp
   ULONG ActiveProcessorCount; // r14d
-  unsigned int v6; // ecx
+  unsigned int v4; // ecx
   _GROUP_AFFINITY *p_PreviousAffinity; // rdx
   __int64 i; // rsi
-  __int64 v9; // rbx
-  __int64 v10; // r8
+  __int64 v7; // rbx
   _GROUP_AFFINITY Affinity; // [rsp+20h] [rbp-68h] BYREF
   _GROUP_AFFINITY PreviousAffinity; // [rsp+30h] [rbp-58h] BYREF
 
-  v2 = HalpCmcErrorSource;
+  v0 = HalpCmcErrorSource;
   Affinity = 0LL;
   PreviousAffinity = 0LL;
-  HalpCmciLoadThresholdConfiguration(a1, a2);
+  HalpCmciLoadThresholdConfiguration();
   PerformanceCounter = KeQueryPerformanceCounter(0LL);
-  v4 = 0LL;
+  v2 = 0LL;
   ActiveProcessorCount = KeQueryActiveProcessorCountEx(0xFFFFu);
   if ( ActiveProcessorCount )
   {
@@ -40,10 +39,10 @@ void __fastcall HalpCmciInit(__int64 a1, __int64 a2)
     {
       *(_DWORD *)Affinity.Reserved = 0;
       Affinity.Reserved[2] = 0;
-      v6 = *((_DWORD *)KiGlobalState + v4);
-      *(_DWORD *)&Affinity.Group = (unsigned __int16)(v6 >> 6);
-      Affinity.Mask = 1LL << v6;
-      if ( (_DWORD)v4 )
+      v4 = *((_DWORD *)KiGlobalState + v2);
+      *(_DWORD *)&Affinity.Group = (unsigned __int16)(v4 >> 6);
+      Affinity.Mask = 1LL << v4;
+      if ( (_DWORD)v2 )
       {
         p_PreviousAffinity = 0LL;
       }
@@ -54,14 +53,14 @@ void __fastcall HalpCmciInit(__int64 a1, __int64 a2)
       KeSetSystemGroupAffinityThread(&Affinity, p_PreviousAffinity);
       for ( i = *(_QWORD *)&KeGetPcr()->HalReserved[6]; i; i = *(_QWORD *)(i + 184) )
       {
-        v9 = *(_QWORD *)(i + 172);
+        v7 = *(_QWORD *)(i + 172);
         *(LARGE_INTEGER *)(i + 112) = PerformanceCounter;
-        HalpCmciInitializeErrorPacket((__int64)v2, v9);
-        HalpCmciInitProcessor((__int64)v2, v9, v10);
+        HalpCmciInitializeErrorPacket((__int64)v0, v7);
+        HalpCmciInitProcessor((__int64)v0, v7);
       }
-      v4 = (unsigned int)(v4 + 1);
+      v2 = (unsigned int)(v2 + 1);
     }
-    while ( (unsigned int)v4 < ActiveProcessorCount );
+    while ( (unsigned int)v2 < ActiveProcessorCount );
   }
   KeRevertToUserGroupAffinityThread(&PreviousAffinity);
 }

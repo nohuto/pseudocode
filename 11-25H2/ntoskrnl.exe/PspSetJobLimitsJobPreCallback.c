@@ -16,7 +16,7 @@ __int64 __fastcall PspSetJobLimitsJobPreCallback(__int64 a1, _DWORD *a2)
   PspSetEffectiveJobLimits(a1, a2);
   if ( (a2[2] & 1) == 0 && *(_QWORD *)a2 != a1 )
   {
-    v5 = KeAbPreAcquire((__int64)&qword_140FC80F8, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)&qword_140FC80F8, 0LL);
     v6 = v5;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140FC80F8, 0LL) )
     {

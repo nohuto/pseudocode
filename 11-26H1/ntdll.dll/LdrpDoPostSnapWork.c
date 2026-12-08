@@ -39,7 +39,7 @@ int __fastcall LdrpDoPostSnapWork(__int64 a1)
     }
     if ( *(_WORD *)(v1 + 110) || (result = LdrpHandleTlsData(v1), v2 = result, result >= 0) )
     {
-      if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression() )
+      if ( LdrControlFlowGuardEnforcedWithExportSuppression() )
       {
         v6 = LdrpUnsuppressAddressTakenIat(*(char **)(v1 + 48), 0, 0);
         v2 = v6;

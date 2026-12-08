@@ -50,7 +50,7 @@ __int64 __fastcall WfpAlepAuthInboundFlowSetOriginalAppInfo(
   *(_QWORD *)(a2 + 16LL * a1[2] + 8) = v19;
   WfpAleFreeMarshaledFqbnValue((__int64)v15);
   v20 = *(_QWORD *)(*(_QWORD *)(v11 + 424) + 144LL);
-  if ( !v20 || (v16 = WfpAleMarshalFqbnValue(*(_QWORD *)(*(_QWORD *)(v20 + 8) + 32LL), v15, 0LL)) == 0 )
+  if ( !v20 || (v16 = WfpAleMarshalFqbnValue(*(_QWORD *)(*(_QWORD *)(v20 + 8) + 32LL), v15)) == 0 )
   {
     *(_DWORD *)(a2 + 16LL * a1[38]) = 12;
     *(_QWORD *)(a2 + 16LL * a1[38] + 8) = v15;

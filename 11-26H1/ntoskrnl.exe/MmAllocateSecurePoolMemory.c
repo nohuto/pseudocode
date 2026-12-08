@@ -21,14 +21,13 @@ __int64 __fastcall MmAllocateSecurePoolMemory(
   ULONG_PTR v8; // rbp
   int v9; // ebx
   int SystemRegionType; // eax
-  __int64 v11; // rcx
-  _BYTE v13[152]; // [rsp+40h] [rbp-98h] BYREF
-  ULONG_PTR v14; // [rsp+E0h] [rbp+8h] BYREF
-  ULONG_PTR v15; // [rsp+E8h] [rbp+10h] BYREF
+  _BYTE v12[152]; // [rsp+40h] [rbp-98h] BYREF
+  ULONG_PTR v13; // [rsp+E0h] [rbp+8h] BYREF
+  ULONG_PTR v14; // [rsp+E8h] [rbp+10h] BYREF
 
-  v15 = BugCheckParameter3;
-  v14 = BugCheckParameter2;
-  memset_0(v13, 0, 0x68uLL);
+  v14 = BugCheckParameter3;
+  v13 = BugCheckParameter2;
+  memset_0(v12, 0, 0x68uLL);
   v8 = 0LL;
   if ( (a3 & 0x2000) == 0 || (v8 = MiReservePoolMemory(BugCheckParameter2, 14, BugCheckParameter3, 0)) != 0 )
   {
@@ -41,12 +40,12 @@ __int64 __fastcall MmAllocateSecurePoolMemory(
     {
       KeBugCheckEx(0x1Au, 0x51580uLL, BugCheckParameter2, BugCheckParameter3, SystemRegionType);
     }
-    if ( !(unsigned int)MiIsSystemVaAllocated(v11, BugCheckParameter2, BugCheckParameter3) )
+    if ( !(unsigned int)MiIsSystemVaAllocated() )
     {
       KeBugCheckEx(0x1Au, 0x51581uLL, BugCheckParameter2, BugCheckParameter3, 0LL);
     }
-    MiInitializePoolCommitPacket(&v14, &v15, a3, 2u, 64LL, 0, a4, (__int64)v13);
-    v9 = MiCommitPoolMemory((__int64)v13);
+    MiInitializePoolCommitPacket(&v13, &v14, a3, 2u, 64LL, 0, a4, (__int64)v12);
+    v9 = MiCommitPoolMemory((__int64)v12);
     if ( v9 < 0 )
     {
       if ( v8 )

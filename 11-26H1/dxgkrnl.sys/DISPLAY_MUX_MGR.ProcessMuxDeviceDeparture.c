@@ -27,8 +27,7 @@ __int64 __fastcall DISPLAY_MUX_MGR::ProcessMuxDeviceDeparture(DISPLAY_MUX_MGR *t
   v7 = *(_OWORD *)lambda_b257937bd0f16e64a5442e34ce092156_::_lambda_b257937bd0f16e64a5442e34ce092156_(
                     &v8,
                     (__int64)&v10,
-                    (__int64)&v11,
-                    (__int64)this);
+                    (__int64)&v11);
   DXGKCALLONEXIT__lambda_3fd80416dc5fb353b19afec3729b8d79_((__int64)v9, &v7);
   --*(_DWORD *)(v2 + 108);
   v3 = (DISPLAY_MUX_PAIRING **)(v2 + 72);

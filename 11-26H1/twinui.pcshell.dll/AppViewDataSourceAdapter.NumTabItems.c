@@ -15,7 +15,7 @@ __int64 __fastcall AppViewDataSourceAdapter::NumTabItems(AppViewDataSourceAdapte
   __int64 v4; // rax
   __int64 (__fastcall ***v5)(ApplicationViewHelpers *, GUID *, __int64 *); // rbx
   bool v6; // al
-  __int64 v7; // rdx
+  unsigned int v7; // edx
   __int64 v9; // [rsp+30h] [rbp+8h] BYREF
 
   v3 = 0;
@@ -39,9 +39,7 @@ __int64 __fastcall AppViewDataSourceAdapter::NumTabItems(AppViewDataSourceAdapte
     {
       ((void (__fastcall *)(__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *)))(*v5)[2])(v5);
     }
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-      &v9,
-      v7);
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v9);
     v4 = v9;
   }
   return v3;

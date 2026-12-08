@@ -33,7 +33,7 @@ struct _MDL *__fastcall VerifierMmAllocateNodePagesForMdlEx(
     VfFillAllocatePagesForMdl(v9, a5, a7);
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetAddToCounter(retaddr, 232LL, 0xF0u, v10->ByteCount);
+      ViTargetAddToCounter(retaddr, 0xE8u, 0xF0u, v10->ByteCount);
     }
   }
   return v10;

@@ -38,15 +38,14 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
   __int64 v15; // rbx
   char v16; // al
   volatile signed __int64 *v17; // rbx
-  __int64 v18; // rdx
   int BugCheckOnFailure; // [rsp+20h] [rbp-D8h]
   int Priority; // [rsp+28h] [rbp-D0h]
-  __int64 v21; // [rsp+A0h] [rbp-58h] BYREF
-  GUID v22; // [rsp+A8h] [rbp-50h] BYREF
+  __int64 v20; // [rsp+A0h] [rbp-58h] BYREF
+  GUID v21; // [rsp+A8h] [rbp-50h] BYREF
 
   *((_DWORD *)SpinLock + 30) &= ~0x4000u;
-  v2 = &v21;
-  v21 = 0LL;
+  v2 = &v20;
+  v20 = 0LL;
   if ( a2 )
   {
     v2 = a2;
@@ -66,12 +65,12 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
   {
     Priority = 0;
     BugCheckOnFailure = *((_DWORD *)SpinLock + 34);
-    *(_QWORD *)v22.Data4 = 0LL;
-    *(_QWORD *)&v22.Data1 = SpinLock;
+    *(_QWORD *)v21.Data4 = 0LL;
+    *(_QWORD *)&v21.Data1 = SpinLock;
     McTemplateK0pqq_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &TCP_CONNECTION_KEEPALIVE,
-      &v22,
+      &v21,
       SpinLock,
       BugCheckOnFailure,
       Priority);
@@ -139,7 +138,7 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
     v14[v15 + 12] = v16 & 0xA0 | 0x50;
     v14[v15 + 20] = 0;
     TcpTcbEcnCodepoint(SpinLock, v11, 1, v9 + 80);
-    if ( v2 == &v21 )
+    if ( v2 == &v20 )
     {
       v17 = (volatile signed __int64 *)SpinLock[115];
       if ( v17 )
@@ -176,13 +175,13 @@ void __fastcall TcpTcbKeepAliveSend(PKSPIN_LOCK SpinLock, __int64 *a2)
       {
         InetDereferenceNextHopAf(SpinLock[3], v17);
       }
-      TcpDereferenceTcb((__int64)SpinLock, v18);
+      TcpDereferenceTcb((__int64)SpinLock);
     }
   }
   else
   {
 LABEL_31:
-    if ( v2 == &v21 )
+    if ( v2 == &v20 )
     {
       KeReleaseSpinLockFromDpcLevel(SpinLock);
     }

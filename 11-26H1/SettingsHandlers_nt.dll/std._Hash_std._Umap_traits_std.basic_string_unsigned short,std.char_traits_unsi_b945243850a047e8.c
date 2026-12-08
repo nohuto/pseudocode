@@ -34,7 +34,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,st
   __int128 v19; // [rsp+40h] [rbp-10h] BYREF
   __int64 v20; // [rsp+70h] [rbp+20h] BYREF
 
-  v6 = std::_Conditionally_enabled_hash<std::wstring,1>::operator()(a3, a2);
+  v6 = std::_Conditionally_enabled_hash<std::wstring,1>::operator()(a3);
   std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Find_last<std::wstring>(
     a1,
     &v19,

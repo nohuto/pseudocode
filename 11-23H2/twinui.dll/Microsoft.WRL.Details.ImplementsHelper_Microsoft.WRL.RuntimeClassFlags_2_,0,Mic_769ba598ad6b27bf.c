@@ -13,12 +13,11 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         struct _GUID *a2,
         _QWORD *a3)
 {
-  __int64 v5; // r8
   unsigned int CanCastTo; // r11d
   BOOL IsEqualGUID; // eax
-  void **v8; // r8
-  __int64 v9; // r9
-  unsigned int v10; // r10d
+  void **v6; // r8
+  __int64 v7; // r9
+  unsigned int v8; // r10d
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                 a1,
@@ -26,18 +25,18 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_4214f6fa_eb36_4e2f_9ca2_23fdc1832df7, v5, a1 + 104);
+    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_4214f6fa_eb36_4e2f_9ca2_23fdc1832df7);
     CanCastTo = 0;
     if ( IsEqualGUID )
     {
-      *v8 = (void *)v9;
+      *v6 = (void *)v7;
     }
     else
     {
-      CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v9 + 8), a2, v8);
-      if ( CanCastTo == v10 )
+      CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v7 + 8), a2, v6);
+      if ( CanCastTo == v8 )
       {
-        return v10;
+        return v8;
       }
     }
   }

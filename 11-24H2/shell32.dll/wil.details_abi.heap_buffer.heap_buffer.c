@@ -14,7 +14,6 @@ __int64 __fastcall wil::details_abi::heap_buffer::heap_buffer(__int64 a1, __int6
   *(_QWORD *)(a1 + 16) = *(_QWORD *)(a2 + 16);
   wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
     (_QWORD *)(a1 + 24),
-    (__int64 *)(a2 + 24),
-    a1);
+    (__int64 *)(a2 + 24));
   return v2;
 }

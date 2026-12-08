@@ -53,7 +53,7 @@ __int64 __fastcall MiSetPfnOwnedAndActive(unsigned __int64 a1, char a2, __int64 
   *(_QWORD *)a1 = 0LL;
   if ( (unsigned __int8)BYTE2(*(_DWORD *)(a1 + 32)) >> 6 != a4 )
   {
-    MiChangePageAttribute(a1, a4, 1LL);
+    MiChangePageAttribute(a1, a4);
   }
   *(_QWORD *)(a1 + 24) = *(_QWORD *)v5 & 0xC000000000000000uLL | 1;
   if ( (_WORD)a5 )

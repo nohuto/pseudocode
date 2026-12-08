@@ -52,7 +52,7 @@ void __fastcall VIDMM_SEGMENT::MarkResourcesForEviction(
   if ( this[27] < (VIDMM_LINEAR_POOL *)((char *)this[27] - v9) )
   {
     WdLogSingleEntry1(1LL, 300LL);
-    DxgkLogInternalTriageEvent(v22, 0x40000LL, v23, (__int64)L"Underflow encountered.\n", 300LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v22, 0x40000LL, v23);
   }
   this[27] = (VIDMM_LINEAR_POOL *)((char *)this[27] - v9);
   v11 = *((unsigned int *)this + 95);
@@ -70,7 +70,7 @@ void __fastcall VIDMM_SEGMENT::MarkResourcesForEviction(
   if ( *(_QWORD *)(v15 + 120) < *(_QWORD *)(v15 + 120) - v9 )
   {
     WdLogSingleEntry1(1LL, 310LL);
-    DxgkLogInternalTriageEvent(v24, 0x40000LL, v25, (__int64)L"Underflow encountered.\n", 310LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v24, 0x40000LL, v25);
   }
   *(_QWORD *)(v15 + 120) -= v9;
   --*((_DWORD *)this + 80);
@@ -81,7 +81,7 @@ void __fastcall VIDMM_SEGMENT::MarkResourcesForEviction(
       && _InterlockedExchangeAdd64((volatile signed __int64 *)(*(_QWORD *)a2[66] + 56LL), -(__int64)a2[2]) < (unsigned __int64)a2[2] )
     {
       WdLogSingleEntry1(1LL, 2310LL);
-      DxgkLogInternalTriageEvent(v26, 0x40000LL, v27, (__int64)L"Underflow encountered.\n", 2310LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v26, 0x40000LL, v27);
     }
   }
   v17 = (char **)(a2 + 53);

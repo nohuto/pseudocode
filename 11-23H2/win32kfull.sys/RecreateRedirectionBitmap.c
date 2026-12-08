@@ -32,116 +32,115 @@ __int64 __fastcall RecreateRedirectionBitmap(void **a1, LONG a2, int a3, int a4,
 {
   int v8; // eax
   int v9; // r13d
-  __int64 v10; // rdx
-  __int64 v11; // rcx
+  __int64 v10; // rcx
   HBRUSH RedirectionBitmap; // rsi
-  int v13; // eax
-  HBRUSH v14; // rbx
-  unsigned int v15; // r12d
-  __int64 v16; // r9
+  int v12; // eax
+  HBRUSH v13; // rbx
+  unsigned int v14; // r12d
+  __int64 v15; // r9
   LONG x; // r15d
-  bool v18; // zf
-  int v19; // r13d
-  _DWORD *v20; // rcx
-  HWND v21; // rdx
-  LONG v22; // eax
-  int v23; // ebx
-  struct _POINTL v26; // [rsp+48h] [rbp-81h] BYREF
-  int v27; // [rsp+50h] [rbp-79h]
-  int v28; // [rsp+54h] [rbp-75h]
-  struct _POINTL v29; // [rsp+58h] [rbp-71h] BYREF
-  struct tagBITMAP v30; // [rsp+60h] [rbp-69h] BYREF
-  struct tagBITMAP v31; // [rsp+80h] [rbp-49h] BYREF
-  _BYTE v32[32]; // [rsp+A0h] [rbp-29h] BYREF
-  __int64 v33; // [rsp+C0h] [rbp-9h]
-  struct _RECTL v34; // [rsp+C8h] [rbp-1h] BYREF
+  bool v17; // zf
+  int v18; // r13d
+  _DWORD *v19; // rcx
+  HWND v20; // rdx
+  LONG v21; // eax
+  int v22; // ebx
+  struct _POINTL v25; // [rsp+48h] [rbp-81h] BYREF
+  int v26; // [rsp+50h] [rbp-79h]
+  int v27; // [rsp+54h] [rbp-75h]
+  struct _POINTL v28; // [rsp+58h] [rbp-71h] BYREF
+  struct tagBITMAP v29; // [rsp+60h] [rbp-69h] BYREF
+  struct tagBITMAP v30; // [rsp+80h] [rbp-49h] BYREF
+  _BYTE v31[32]; // [rsp+A0h] [rbp-29h] BYREF
+  __int64 v32; // [rsp+C0h] [rbp-9h]
+  struct _RECTL v33; // [rsp+C8h] [rbp-1h] BYREF
 
-  v26.x = a2;
-  v29 = 0LL;
-  memset(&v31, 0, sizeof(v31));
+  v25.x = a2;
+  v28 = 0LL;
   memset(&v30, 0, sizeof(v30));
+  memset(&v29, 0, sizeof(v29));
   LOBYTE(v8) = IsDesktopWindow((__int64)a1);
   v9 = v8;
+  v26 = 0;
   v27 = 0;
-  v28 = 0;
-  RedirectionBitmap = (HBRUSH)GetRedirectionBitmap(v11, v10);
-  SURFREF::SURFREF((SURFREF *)v32, (__int64)RedirectionBitmap);
-  if ( !v33 )
+  RedirectionBitmap = (HBRUSH)GetRedirectionBitmap(v10);
+  SURFREF::SURFREF((SURFREF *)v31, (__int64)RedirectionBitmap);
+  if ( !v32 )
   {
-    SURFREF::~SURFREF((SURFREF *)v32);
+    SURFREF::~SURFREF((SURFREF *)v31);
     goto LABEL_3;
   }
-  v23 = *(_DWORD *)(v33 + 112);
+  v22 = *(_DWORD *)(v32 + 112);
   DEC_SHARE_REF_CNT();
-  UnexpectedThreadTerminationHandler<DLODCOBJ>::~UnexpectedThreadTerminationHandler<DLODCOBJ>((__int64)v32);
-  if ( (v23 & 0x800000) == 0 || !a4 || v9 )
+  UnexpectedThreadTerminationHandler<DLODCOBJ>::~UnexpectedThreadTerminationHandler<DLODCOBJ>((__int64)v31);
+  if ( (v22 & 0x800000) == 0 || !a4 || v9 )
   {
 LABEL_3:
-    v13 = CreateOrGetRedirectionBitmap((__int64)a1, 1, a5, (__int64 *)&v29);
-    v14 = (HBRUSH)v29;
-    v15 = v13;
-    if ( v13 >= 0 )
+    v12 = CreateOrGetRedirectionBitmap((__int64)a1, 1, a5, (__int64 *)&v28);
+    v13 = (HBRUSH)v28;
+    v14 = v12;
+    if ( v12 >= 0 )
     {
-      if ( (unsigned int)SetRedirectionBitmap(a1, *(HBITMAP *)&v29, 0) )
+      if ( (unsigned int)SetRedirectionBitmap(a1, *(HBITMAP *)&v28, 0) )
       {
         goto LABEL_7;
       }
-      DeleteOrSetRedirectionBitmap((__int64)a1, (__int64)v14, 1);
-      v15 = -1073741801;
+      DeleteOrSetRedirectionBitmap((__int64)a1, (__int64)v13, 1);
+      v14 = -1073741801;
     }
     SetRedirectionBitmap(a1, 0LL, 0);
-    v28 = 1;
+    v27 = 1;
 LABEL_7:
-    if ( v14 && !v9 )
+    if ( v13 && !v9 )
     {
       if ( RedirectionBitmap )
       {
-        GreExtGetObjectW(RedirectionBitmap, 32LL, (__int64)&v31);
-        v27 = 1;
+        GreExtGetObjectW(RedirectionBitmap, 32LL, (__int64)&v30);
+        v26 = 1;
       }
-      GreExtGetObjectW(v14, 32LL, (__int64)&v30);
+      GreExtGetObjectW(v13, 32LL, (__int64)&v29);
     }
     if ( (GetRedirectionFlags((__int64)a1) & 1) != 0
-      && (HintSpriteShape(*(_QWORD **)(gpDispInfo + 40LL), (const struct tagWND *)a1, 0LL, v9 == 0 ? 2 : 0), v14) )
+      && (HintSpriteShape(*(_QWORD **)(gpDispInfo + 40LL), (const struct tagWND *)a1, 0LL, v9 == 0 ? 2 : 0), v13) )
     {
-      HintSpriteShape(*(_QWORD **)(gpDispInfo + 40LL), (const struct tagWND *)a1, (HBITMAP)v14, v9 == 0 ? 2 : 0);
-      x = v26.x;
-      v18 = v9 == 0;
-      v19 = a3;
-      if ( v18 )
+      HintSpriteShape(*(_QWORD **)(gpDispInfo + 40LL), (const struct tagWND *)a1, (HBITMAP)v13, v9 == 0 ? 2 : 0);
+      x = v25.x;
+      v17 = v9 == 0;
+      v18 = a3;
+      if ( v17 )
       {
-        v20 = a1[5];
-        v21 = (HWND)*a1;
-        v29.x = v20[22];
-        v22 = v20[23];
-        v34.left = 0;
-        v34.top = 0;
-        v29.y = v22;
-        v34.right = v30.bmWidth;
-        v34.bottom = v30.bmHeight;
-        v26.x = -v26.x;
-        v26.y = -a3;
-        GreAdjustSpriteDirtyAccum(*(Gre::Base **)(gpDispInfo + 40LL), v21, &v34, v16, &v26, &v29);
+        v19 = a1[5];
+        v20 = (HWND)*a1;
+        v28.x = v19[22];
+        v21 = v19[23];
+        v33.left = 0;
+        v33.top = 0;
+        v28.y = v21;
+        v33.right = v29.bmWidth;
+        v33.bottom = v29.bmHeight;
+        v25.x = -v25.x;
+        v25.y = -a3;
+        GreAdjustSpriteDirtyAccum(*(Gre::Base **)(gpDispInfo + 40LL), v20, &v33, v15, &v25, &v28);
       }
     }
     else
     {
-      v19 = a3;
-      x = v26.x;
+      v18 = a3;
+      x = v25.x;
     }
-    if ( v27 )
+    if ( v26 )
     {
       BltOldRedirectionBitsToNewBitmap(
         (struct tagWND *)a1,
         (__int64)RedirectionBitmap,
-        (__int64)v14,
-        &v31,
+        (__int64)v13,
         &v30,
+        &v29,
         x,
-        v19);
+        v18);
       GreNotifyDirtySprite((Gre::Base *)*a1);
     }
-    ChangeRedirectionParentInDCEs((struct tagWND *)a1, v28);
+    ChangeRedirectionParentInDCEs((struct tagWND *)a1, v27);
     if ( a6 )
     {
       *a6 = RedirectionBitmap;
@@ -150,7 +149,7 @@ LABEL_7:
     {
       DeleteOrSetRedirectionBitmap((__int64)a1, (__int64)RedirectionBitmap, 1);
     }
-    return v15;
+    return v14;
   }
   if ( a6 )
   {

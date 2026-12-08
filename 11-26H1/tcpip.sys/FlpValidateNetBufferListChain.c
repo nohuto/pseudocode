@@ -114,7 +114,7 @@ __int64 __fastcall FlpValidateNetBufferListChain(__int64 a1, char a2, char a3, _
   v88 = 0LL;
   v82 = &v88;
   v69 = 0;
-  v72 = FlpFilterInterface(a1, 1LL, (__int64)&v88);
+  v72 = FlpFilterInterface(a1);
   while ( 1 )
   {
     v11 = *v9;

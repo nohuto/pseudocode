@@ -38,7 +38,7 @@ void __fastcall CMouseProcessor::ContainerMouseInputBuffer::StageMouseChunk(
   if ( (unsigned int)ApiSetGetLatestInputTransform((__int64)WindowHandle, (__int64)v11) )
   {
     *((_BYTE *)this + 1040) = 1;
-    *((_DWORD *)this + 264) = *CInputDest::GetContainerId(a3, (__int64)&v9);
+    *((_DWORD *)this + 264) = *CInputDest::GetContainerId(a3);
     v9 = _mm_unpacklo_ps(
            (__m128)COERCE_UNSIGNED_INT((float)gptCursorAsync.x),
            (__m128)COERCE_UNSIGNED_INT((float)gptCursorAsync.y)).m128_u64[0];

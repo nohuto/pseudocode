@@ -9,43 +9,41 @@
  *     WheaSelLogCheckPoint
  */
 
-void __fastcall PnpLogBootFailuresSel(__int64 a1, __int64 a2, __int64 a3)
+void PnpLogBootFailuresSel()
 {
-  int v3; // ebx
-  __int64 v4; // rdi
-  unsigned int v5; // esi
-  __int64 v6; // rbp
-  unsigned int v7; // r14d
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r8
+  int v0; // ebx
+  __int64 v1; // rdi
+  unsigned int v2; // esi
+  __int64 v3; // rbp
+  unsigned int v4; // r14d
+  __int64 v5; // rcx
 
   if ( PnpBootDriverTracking )
   {
-    v3 = *(_DWORD *)PnpBootDriverTracking;
+    v0 = *(_DWORD *)PnpBootDriverTracking;
     if ( *(_DWORD *)PnpBootDriverTracking )
     {
-      v4 = 0LL;
+      v1 = 0LL;
       do
       {
-        v5 = *((_DWORD *)PnpBootDriverTracking + 6 * v4 + 4);
-        v6 = *((_QWORD *)PnpBootDriverTracking + 3 * v4 + 1);
-        v7 = *((_DWORD *)PnpBootDriverTracking + 6 * v4 + 6);
-        if ( (int)EnterWheaIpmiContextLock(3 * v4, a2, a3) >= 0 )
+        v2 = *((_DWORD *)PnpBootDriverTracking + 6 * v1 + 4);
+        v3 = *((_QWORD *)PnpBootDriverTracking + 3 * v1 + 1);
+        v4 = *((_DWORD *)PnpBootDriverTracking + 6 * v1 + 6);
+        if ( (int)EnterWheaIpmiContextLock() >= 0 )
         {
-          IpmiLibAddSelErrorRecord(v8, 14LL, v7, v6, v5);
+          IpmiLibAddSelErrorRecord(v5, 14LL, v4, v3, v2);
           LeaveWheaIpmiContextLock();
         }
-        ++v4;
-        --v3;
+        ++v1;
+        --v0;
       }
-      while ( v3 );
+      while ( v0 );
     }
     if ( PnpBootDriverTracking )
     {
-      WheaSelLogCheckPoint(250LL, *((unsigned int *)PnpBootDriverTracking + 99), a3);
-      WheaSelLogCheckPoint(251LL, *((unsigned int *)PnpBootDriverTracking + 98), v9);
-      WheaSelLogCheckPoint(252LL, *((unsigned int *)PnpBootDriverTracking + 100), v10);
+      WheaSelLogCheckPoint(0xFAu, *((unsigned int *)PnpBootDriverTracking + 99));
+      WheaSelLogCheckPoint(0xFBu, *((unsigned int *)PnpBootDriverTracking + 98));
+      WheaSelLogCheckPoint(0xFCu, *((unsigned int *)PnpBootDriverTracking + 100));
     }
   }
 }

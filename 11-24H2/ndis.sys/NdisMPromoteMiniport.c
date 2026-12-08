@@ -11,7 +11,7 @@
 
 NDIS_STATUS __stdcall NdisMPromoteMiniport(NDIS_HANDLE MiniportHandle)
 {
-  unsigned int v1; // esi
+  NDIS_STATUS v1; // esi
   _WORK_QUEUE_ITEM *Pool2; // r14
   __int64 v4; // r15
   KIRQL v5; // dl
@@ -84,6 +84,6 @@ NDIS_STATUS __stdcall NdisMPromoteMiniport(NDIS_HANDLE MiniportHandle)
       (LPGUID)&WPP_4e3a1d252147367e336140ea5d9d8397_Traceguids,
       MiniportHandle);
   }
-  NdisTraceLoggingRareMiniportPath((__int64)MiniportHandle, 4097LL, v1);
+  NdisTraceLoggingRareMiniportPath((__int64)MiniportHandle, 4097LL);
   return v1;
 }

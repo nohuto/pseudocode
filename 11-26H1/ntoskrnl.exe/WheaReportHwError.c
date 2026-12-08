@@ -221,7 +221,7 @@ LABEL_60:
       }
       else if ( !v5 )
       {
-        WheaRecoveryBugCheck(v17 + 40, v13 + 96, (__int64)ErrorPacket);
+        WheaRecoveryBugCheck(v17 + 40, v13 + 96);
         return v20;
       }
       if ( (*(_DWORD *)(v17 + 24) & 1) != 0

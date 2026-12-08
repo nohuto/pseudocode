@@ -55,7 +55,7 @@ LABEL_15:
     }
     else
     {
-      LOBYTE(v3) = KeIsForceParkingEnabled(v7, a2);
+      LOBYTE(v3) = KeIsForceParkingEnabled();
       if ( (_BYTE)v3 )
       {
         v3 = *(_QWORD *)(v9 + 104);

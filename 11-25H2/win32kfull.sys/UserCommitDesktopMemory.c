@@ -24,19 +24,18 @@ __int64 __fastcall UserCommitDesktopMemory(__int64 a1, __int64 *a2, __int64 a3)
   __int64 v17; // r8
   __int64 v18; // r9
   __int64 k; // rbx
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // rax
-  _QWORD v23[2]; // [rsp+20h] [rbp-30h] BYREF
-  int v24; // [rsp+30h] [rbp-20h]
-  int v25; // [rsp+34h] [rbp-1Ch]
+  __int64 v20; // rcx
+  __int64 v21; // rax
+  _QWORD v22[2]; // [rsp+20h] [rbp-30h] BYREF
+  int v23; // [rsp+30h] [rbp-20h]
+  int v24; // [rsp+34h] [rbp-1Ch]
   __int64 CurrentProcess; // [rsp+38h] [rbp-18h]
-  __int64 v27; // [rsp+40h] [rbp-10h]
-  int v28; // [rsp+48h] [rbp-8h]
-  int v29; // [rsp+4Ch] [rbp-4h]
-  int v30; // [rsp+88h] [rbp+38h] BYREF
+  __int64 v26; // [rsp+40h] [rbp-10h]
+  int v27; // [rsp+48h] [rbp-8h]
+  int v28; // [rsp+4Ch] [rbp-4h]
+  int v29; // [rsp+88h] [rbp+38h] BYREF
 
-  v30 = 0;
+  v29 = 0;
   if ( PsIsSystemThread(KeGetCurrentThread()) )
   {
     v13 = *(_QWORD *)(W32GetUserSessionState(v7, v6) + 51032);
@@ -61,10 +60,10 @@ LABEL_17:
     {
       return 3221225495LL;
     }
-    result = CommitReadOnlyMemory(i[16], a3, (unsigned int)(*(_DWORD *)a2 - a1), (__int64)&v30);
+    result = CommitReadOnlyMemory(i[16], a3, (unsigned int)(*(_DWORD *)a2 - a1), (__int64)&v29);
     if ( (int)result >= 0 )
     {
-      *a2 += v30;
+      *a2 += v29;
     }
   }
   else
@@ -106,24 +105,24 @@ LABEL_26:
       {
         return 3221225495LL;
       }
-      v23[0] = 0LL;
-      v23[1] = 0LL;
-      v25 = 0;
-      v24 = 1;
-      v28 = 0;
+      v22[0] = 0LL;
+      v22[1] = 0LL;
+      v24 = 0;
+      v23 = 1;
+      v27 = 0;
       CurrentProcess = PsGetCurrentProcess(v16, v15, v17, v18);
-      v27 = k;
-      v29 = 1;
-      if ( (int)MapDesktop((__int64)v23, v20) < 0 )
+      v26 = k;
+      v28 = 1;
+      if ( (int)MapDesktop((__int64)v22) < 0 )
       {
         return 3221225495LL;
       }
-      v22 = PsGetCurrentProcessWin32Process(v21);
-      if ( v22 )
+      v21 = PsGetCurrentProcessWin32Process(v20);
+      if ( v21 )
       {
-        v22 &= -(__int64)(*(_QWORD *)v22 != 0LL);
+        v21 &= -(__int64)(*(_QWORD *)v21 != 0LL);
       }
-      if ( !GetDesktopView(v22, k) )
+      if ( !GetDesktopView(v21, k) )
       {
         return 3221225495LL;
       }

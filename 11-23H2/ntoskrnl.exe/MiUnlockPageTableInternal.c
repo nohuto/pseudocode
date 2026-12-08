@@ -195,11 +195,7 @@ void __fastcall MiUnlockPageTableInternal(__int64 a1, unsigned __int64 a2)
     }
     if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
     {
-      KiReleaseQueuedSpinLockInstrumented(
-        (__int64 *)SelfmapLockHandle,
-        retaddr,
-        0xFFFFF6FB7DBEDF68uLL,
-        0xFFFFF6FB7DBEDF68uLL);
+      KiReleaseQueuedSpinLockInstrumented((__int64 *)SelfmapLockHandle, retaddr);
       return;
     }
     _m_prefetchw(SelfmapLockHandle);

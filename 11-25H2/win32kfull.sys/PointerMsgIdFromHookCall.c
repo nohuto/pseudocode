@@ -13,7 +13,7 @@ __int64 __fastcall PointerMsgIdFromHookCall(struct tagTHREADINFO *a1, int a2, __
   int v4; // edx
   __int64 v5; // r8
   __int64 v6; // r9
-  unsigned __int16 v7; // dx
+  __int64 v7; // rdx
   struct tagTHREADPOINTERDATA *ThreadPointerData; // rcx
   int v10; // edx
   __int64 v11; // r8
@@ -38,11 +38,11 @@ __int64 __fastcall PointerMsgIdFromHookCall(struct tagTHREADINFO *a1, int a2, __
   }
   else if ( !IsMiPPointerMessage(*(_DWORD *)(a3 + 8), *(_QWORD *)(a3 + 16)) )
   {
-    v7 = *(_WORD *)(v5 + 16);
+    v7 = *(unsigned __int16 *)(v5 + 16);
     ThreadPointerData = *(struct tagTHREADPOINTERDATA **)(v6 + 1248);
     if ( ThreadPointerData )
     {
-      if ( *((_WORD *)ThreadPointerData + 8) != v7 )
+      if ( *((_WORD *)ThreadPointerData + 8) != (_WORD)v7 )
       {
         return v3;
       }

@@ -32,38 +32,37 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<IUnknown *
   unsigned int v14; // r9d
   _DWORD *v15; // r12
   RTL_SRWLOCK *v16; // rcx
-  __int64 v18; // r8
-  int v19; // edx
-  __int64 v20; // rcx
-  __int64 v21; // [rsp+20h] [rbp-48h]
-  __int128 v22; // [rsp+30h] [rbp-38h]
-  __int64 v23; // [rsp+78h] [rbp+10h] BYREF
+  int v18; // edx
+  __int64 v19; // rcx
+  __int64 v20; // [rsp+20h] [rbp-48h]
+  __int128 v21; // [rsp+30h] [rbp-38h]
+  __int64 v22; // [rsp+78h] [rbp+10h] BYREF
 
   v4 = 0LL;
-  *(_QWORD *)&v22 = 0LL;
+  *(_QWORD *)&v21 = 0LL;
   v5 = 0;
-  BYTE8(v22) = 0;
+  BYTE8(v21) = 0;
   if ( !a2 )
   {
 LABEL_37:
     v9 = 0;
     goto LABEL_10;
   }
-  v23 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+  v22 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v22);
   if ( (**(int (__fastcall ***)(volatile signed __int32 *, GUID *, __int64 *))a2)(
          a2,
          &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
-         &v23) >= 0 )
+         &v22) >= 0 )
   {
     v4 = a2;
-    *(_QWORD *)&v22 = a2;
+    *(_QWORD *)&v21 = a2;
     (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)a2 + 8LL))(a2);
-    v20 = v23;
-    if ( v23 )
+    v19 = v22;
+    if ( v22 )
     {
-      v23 = 0LL;
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v20 + 16LL))(v20);
+      v22 = 0LL;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 16LL))(v19);
     }
     goto LABEL_37;
   }
@@ -89,19 +88,19 @@ LABEL_37:
     else
     {
       v4 = v8;
-      *(_QWORD *)&v22 = v8;
+      *(_QWORD *)&v21 = v8;
       v5 = 1;
-      BYTE8(v22) = 1;
+      BYTE8(v21) = 1;
     }
   }
   else
   {
     v9 = -2147024882;
   }
-  v10 = v23;
-  if ( v23 )
+  v10 = v22;
+  if ( v22 )
   {
-    v23 = 0LL;
+    v22 = 0LL;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
   }
 LABEL_10:
@@ -127,22 +126,20 @@ LABEL_10:
   v13 = *(unsigned int *)(a1 + 80);
   if ( (unsigned int)v13 < 0x7FFFFFFF )
   {
-    XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v23, *(unsigned __int8 *)(a1 + 133), a1 + 136);
+    XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v22, *(unsigned __int8 *)(a1 + 133), a1 + 136);
     v9 = 0;
     v14 = *(_DWORD *)(a1 + 84);
     v15 = (_DWORD *)(a1 + 80);
     if ( *v12 + 1 > v14 )
     {
-      v18 = v14 >> 1;
-      v19 = 1;
-      if ( v14 + 1 <= (unsigned int)v18 + v14 )
+      v18 = 1;
+      if ( v14 + 1 <= (v14 >> 1) + v14 )
       {
-        v19 = v14 >> 1;
+        v18 = v14 >> 1;
       }
       v9 = Windows::Foundation::Collections::Internal::Vector<IUnknown *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IUnknown *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IUnknown *>,Windows::Foundation::Collections::Internal::VectorOptions<IUnknown *,0,1,0>>::ResizeStorage(
              a1,
-             v14 + v19,
-             v18);
+             v14 + v18);
       if ( v9 < 0 )
       {
         goto LABEL_19;
@@ -161,7 +158,7 @@ LABEL_10:
     }
     else
     {
-      *(_OWORD *)(*(_QWORD *)(a1 + 96) + 16 * v13) = v22;
+      *(_OWORD *)(*(_QWORD *)(a1 + 96) + 16 * v13) = v21;
       v4 = 0LL;
       v5 = 0;
       ++*v15;
@@ -188,13 +185,13 @@ LABEL_19:
   }
   if ( v9 >= 0 )
   {
-    LODWORD(v21) = v13;
+    LODWORD(v20) = v13;
     v9 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::Storage::IStorageFolder *,0,0,0>::RaiseEvent(
-           (unsigned __int8)v23,
+           (unsigned __int8)v22,
            *(unsigned __int8 *)(a1 + 132),
            a1,
            1LL,
-           v21);
+           v20);
   }
 LABEL_23:
   if ( v5 )

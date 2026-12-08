@@ -42,58 +42,48 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
   int v8; // eax
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
+  __int64 v11; // rcx
+  __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  struct _POINTL *v18; // rbx
+  struct _POINTL *v14; // rbx
   __int64 UserSessionState; // rax
   __int64 result; // rax
   unsigned int updated; // esi
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
+  __int64 v18; // rdx
+  __int64 v19; // rcx
   HRGN ExplicitClipRgn; // r14
-  Gre::Base *v29; // rbx
-  __int64 v30; // rax
-  _QWORD *v31; // rax
-  __int64 v32; // rdx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  __int64 v35; // rbx
-  __int64 v36; // rdx
-  __int64 v37; // rcx
-  void *v38; // rax
+  Gre::Base *v21; // rbx
+  __int64 v22; // rax
+  _QWORD *v23; // rax
+  __int64 v24; // rdx
+  __int64 v25; // rbx
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  void *v28; // rax
   HDC DCEx; // rax
-  HWND v40; // rbx
-  __int64 v41; // r8
-  __int64 v42; // rcx
-  HDC v43; // rdx
+  HWND v30; // rbx
+  __int64 v31; // r8
+  __int64 v32; // rcx
+  HDC v33; // rdx
   __int64 RectRgnIndirect; // rax
-  __int64 v45; // rbx
-  HRGN v46; // r14
-  __int64 v47; // rdx
-  __int64 v48; // rdx
-  Gre::Base *v49; // rbx
-  __int64 v50; // rax
+  __int64 v35; // rbx
+  HRGN v36; // r14
+  __int64 v37; // rdx
+  __int64 v38; // rdx
+  Gre::Base *v39; // rbx
+  __int64 v40; // rax
   __int64 Sprite; // rax
-  __int64 v52; // rdx
-  __int64 v53; // rcx
-  __int64 v54; // rax
-  __int64 v55; // rdi
-  int v56; // ebx
-  void *v57; // rax
-  struct tagSIZE v58; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v42; // rdx
+  __int64 v43; // rcx
+  __int64 v44; // rax
+  __int64 v45; // rdi
+  int v46; // ebx
+  void *v47; // rax
+  struct tagSIZE v48; // [rsp+50h] [rbp-20h] BYREF
   ULONG_PTR BugCheckParameter3; // [rsp+58h] [rbp-18h] BYREF
-  __int64 v60; // [rsp+60h] [rbp-10h]
-  __int64 v61; // [rsp+B0h] [rbp+40h] BYREF
-  __int64 v62; // [rsp+B8h] [rbp+48h] BYREF
+  __int64 v50; // [rsp+60h] [rbp-10h]
+  __int64 v51; // [rsp+B0h] [rbp+40h] BYREF
+  __int64 v52; // [rsp+B8h] [rbp+48h] BYREF
 
   v3 = 0;
   if ( a3 )
@@ -113,94 +103,94 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
   {
     return 2151546883LL;
   }
-  v13 = *(unsigned int *)(*((_QWORD *)a1 + 5) + 232LL);
-  if ( (v13 & 2) == 0 )
+  v11 = *(unsigned int *)(*((_QWORD *)a1 + 5) + 232LL);
+  if ( (v11 & 2) == 0 )
   {
     if ( !(unsigned int)IsWindowBeingDestroyed((__int64)a1) )
     {
-      v18 = (struct _POINTL *)*((_QWORD *)a1 + 5);
-      UserSessionState = W32GetUserSessionState(v15, v14, v16, v17);
-      result = CreateSprite(*(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 40LL), (__int64)a1, v18 + 11, a3);
+      v14 = (struct _POINTL *)*((_QWORD *)a1 + 5);
+      UserSessionState = W32GetUserSessionState(v13, v12);
+      result = CreateSprite(*(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 40LL), (__int64)a1, v14 + 11, a3);
       updated = result;
       if ( (int)result >= 0 )
       {
         SetOrClrWF(1, a1, 0xA08u, 1);
-        CreateVisRgnTracker(a1, 1, v22, v23);
+        CreateVisRgnTracker(a1, 1);
         TrackLayeredZorder(a1);
         if ( IsTopLevelWindow((__int64)a1) )
         {
           ExplicitClipRgn = tagWND::GetExplicitClipRgn(a1);
           if ( ExplicitClipRgn )
           {
-            v29 = *(Gre::Base **)a1;
-            v30 = W32GetUserSessionState(v25, v24, v26, v27);
-            GreUpdateSpriteClipRgn(*(Gre::Base **)(*(_QWORD *)(v30 + 58104) + 40LL), v29, (__int64)ExplicitClipRgn, 0);
+            v21 = *(Gre::Base **)a1;
+            v22 = W32GetUserSessionState(v19, v18);
+            GreUpdateSpriteClipRgn(*(Gre::Base **)(*(_QWORD *)(v22 + 58104) + 40LL), v21, (__int64)ExplicitClipRgn, 0);
           }
         }
-        v31 = (_QWORD *)ValidateHmonitorNoRip(*(_QWORD *)(*((_QWORD *)a1 + 5) + 256LL));
-        UpdateWindowSpriteMonitor((Gre::Base **)a1, v31);
+        v23 = (_QWORD *)ValidateHmonitorNoRip(*(_QWORD *)(*((_QWORD *)a1 + 5) + 256LL));
+        UpdateWindowSpriteMonitor((Gre::Base **)a1, v23);
         if ( (unsigned int)IsToplevelWindowDesktopComposed((__int64)a1) )
         {
-          SendDwmIconChange(a1, v32, v33, v34);
-          v35 = *(_QWORD *)a1;
-          v38 = (void *)ReferenceDwmApiPort(v37, v36);
-          DwmAsyncTextChange(v38, v35);
+          SendDwmIconChange(a1, v24);
+          v25 = *(_QWORD *)a1;
+          v28 = (void *)ReferenceDwmApiPort(v27, v26);
+          DwmAsyncTextChange(v28, v25);
         }
-        AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&BugCheckParameter3, v32, v33, v34);
+        AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&BugCheckParameter3, v24);
         zzzLockDisplayAreaAndInvalidateDCCache(a1, 17LL, 0LL);
         if ( (_BYTE)BugCheckParameter3 )
         {
-          --*(_DWORD *)(v60 + 28);
+          --*(_DWORD *)(v50 + 28);
         }
         if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x10) != 0 && a2 )
         {
           DCEx = _GetDCEx(*((HWND *)a1 + 13), 0LL, 3u);
-          v40 = (HWND)DCEx;
+          v30 = (HWND)DCEx;
           if ( DCEx )
           {
-            v41 = *((_QWORD *)a1 + 5);
-            v61 = 0LL;
-            BugCheckParameter3 = *(_QWORD *)(v41 + 88);
-            v58.cx = *(_DWORD *)(v41 + 96) - *(_DWORD *)(v41 + 88);
-            v58.cy = *(_DWORD *)(v41 + 100) - *(_DWORD *)(v41 + 92);
-            UserGetRedirectedWindowOrigin((__int64)DCEx, (__int64)&v61);
-            v42 = *((_QWORD *)a1 + 5);
-            LODWORD(v62) = *(_DWORD *)(v42 + 88) - v61;
-            HIDWORD(v62) = *(_DWORD *)(v42 + 92) - HIDWORD(v61);
+            v31 = *((_QWORD *)a1 + 5);
+            v51 = 0LL;
+            BugCheckParameter3 = *(_QWORD *)(v31 + 88);
+            v48.cx = *(_DWORD *)(v31 + 96) - *(_DWORD *)(v31 + 88);
+            v48.cy = *(_DWORD *)(v31 + 100) - *(_DWORD *)(v31 + 92);
+            UserGetRedirectedWindowOrigin((__int64)DCEx, (__int64)&v51);
+            v32 = *((_QWORD *)a1 + 5);
+            LODWORD(v52) = *(_DWORD *)(v32 + 88) - v51;
+            HIDWORD(v52) = *(_DWORD *)(v32 + 92) - HIDWORD(v51);
             updated = zzzUpdateLayeredWindow(
                         a1,
-                        (HDC)v40,
+                        (HDC)v30,
                         (struct tagPOINT *)&BugCheckParameter3,
-                        &v58,
-                        (HDC)v40,
-                        (struct tagPOINT *)&v62,
+                        &v48,
+                        (HDC)v30,
+                        (struct tagPOINT *)&v52,
                         0,
                         0LL,
                         0xCu,
                         0LL);
-            _ReleaseDC(v40, v43);
+            _ReleaseDC(v30, v33);
           }
           RectRgnIndirect = GreCreateRectRgnIndirect(*((_QWORD *)a1 + 5) + 88LL);
-          v45 = *((_QWORD *)a1 + 13);
-          v46 = (HRGN)RectRgnIndirect;
-          v60 = 0LL;
+          v35 = *((_QWORD *)a1 + 13);
+          v36 = (HRGN)RectRgnIndirect;
+          v50 = 0LL;
           BugCheckParameter3 = -1LL;
-          if ( v45 )
+          if ( v35 )
           {
-            Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)&BugCheckParameter3, v45);
+            Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)&BugCheckParameter3, v35);
             GreOffsetRgn(
-              (__int64)v46,
-              (unsigned int)-*(_DWORD *)(*(_QWORD *)(v45 + 40) + 104LL),
-              (unsigned int)-*(_DWORD *)(*(_QWORD *)(v45 + 40) + 108LL));
+              (__int64)v36,
+              (unsigned int)-*(_DWORD *)(*(_QWORD *)(v35 + 40) + 104LL),
+              (unsigned int)-*(_DWORD *)(*(_QWORD *)(v35 + 40) + 108LL));
           }
-          xxxRedrawWindow(v45, 0LL, v46, 1157LL);
-          if ( v45 )
+          xxxRedrawWindow(v35, 0LL, v36, 1157LL);
+          if ( v35 )
           {
-            Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(&BugCheckParameter3, v47);
+            Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(&BugCheckParameter3, v37);
           }
-          xxxUpdateWindows((struct tagTHREADINFO **)a1, v46);
-          GreDeleteObject((__int64)v46);
-          Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(&BugCheckParameter3, v48);
+          xxxUpdateWindows((struct tagTHREADINFO **)a1, v36);
+          GreDeleteObject((__int64)v36);
+          Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(&BugCheckParameter3, v38);
         }
         return updated;
       }
@@ -208,20 +198,20 @@ __int64 __fastcall xxxSetLayeredWindow(struct tagWND *a1, int a2, struct SPRITE 
     }
     return 2151546883LL;
   }
-  v49 = *(Gre::Base **)a1;
-  v50 = W32GetUserSessionState(v13, v9, v11, v12);
-  Sprite = GreGetSprite(*(Gre::Base **)(*(_QWORD *)(v50 + 58104) + 40LL), v49);
-  v53 = *((_QWORD *)a1 + 5);
-  *(_DWORD *)(v53 + 232) &= ~2u;
+  v39 = *(Gre::Base **)a1;
+  v40 = W32GetUserSessionState(v11, v9);
+  Sprite = GreGetSprite(*(Gre::Base **)(*(_QWORD *)(v40 + 58104) + 40LL), v39);
+  v43 = *((_QWORD *)a1 + 5);
+  *(_DWORD *)(v43 + 232) &= ~2u;
   *((_DWORD *)a1 + 95) |= 0x8000u;
   if ( a3 )
   {
     *a3 = (struct SPRITE *)Sprite;
   }
-  v54 = *((_QWORD *)a1 + 5);
-  v55 = *(_QWORD *)a1;
-  v56 = *(_DWORD *)(v54 + 232);
-  v57 = (void *)ReferenceDwmApiPort(v53, v52);
-  DwmAsyncChildStyleChange(v57, v55, -268435456, v56);
+  v44 = *((_QWORD *)a1 + 5);
+  v45 = *(_QWORD *)a1;
+  v46 = *(_DWORD *)(v44 + 232);
+  v47 = (void *)ReferenceDwmApiPort(v43, v42);
+  DwmAsyncChildStyleChange(v47, v45, -268435456, v46);
   return 0LL;
 }

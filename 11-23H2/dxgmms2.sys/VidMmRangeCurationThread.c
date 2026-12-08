@@ -26,7 +26,7 @@ void __fastcall VidMmRangeCurationThread(char *a1)
   if ( a1 == (char *)-1328LL )
   {
     WdLogSingleEntry1(1LL, 592LL);
-    DxgkLogInternalTriageEvent(v4, 262146LL, v5, (__int64)L"m_pMutex != NULL", 592LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v4, 262146LL, v5);
   }
   DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)&v6);
   v2 = (PRKPROCESS *)*((_QWORD *)a1 + 1);

@@ -14,7 +14,6 @@ __int64 __fastcall SharedUserCritOnly::DomainShared<>::DomainExclusive<>::Object
         tagObjLock *a2)
 {
   tagObjLock **v2; // rdi
-  tagObjLock *v3; // rsi
   PERESOURCE *v5; // rax
   int v6; // esi
 
@@ -23,17 +22,16 @@ __int64 __fastcall SharedUserCritOnly::DomainShared<>::DomainExclusive<>::Object
   *(_BYTE *)(a1 + 8) = 0;
   *(_OWORD *)(a1 + 16) = 0LL;
   *(_BYTE *)(a1 + 32) = 0;
-  v3 = a2;
   *(_BYTE *)(a1 + 40) = 0;
-  v5 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
+  v5 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
   if ( ExIsResourceAcquiredExclusiveLite(*v5) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
   {
     *(_BYTE *)(a1 + 40) = 1;
-    if ( v3 == (tagObjLock *)gObjDummyLock )
+    if ( a2 == (tagObjLock *)gObjDummyLock )
     {
-      v3 = 0LL;
+      a2 = 0LL;
     }
-    *v2 = v3;
+    *v2 = a2;
     if ( !*(_BYTE *)(a1 + 32) )
     {
       v6 = 0;

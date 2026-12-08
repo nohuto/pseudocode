@@ -12,48 +12,46 @@
 
 const struct CMonitorTopology::MonitorData *__fastcall CMonitorTopology::GetCurrentMonitorDataFromId(
         const struct CMonitorTopology::MonitorId *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        __int64 a2)
 {
-  char v4; // r12
+  char v2; // r12
   __int64 UserSessionState; // r15
-  __int64 v7; // r13
+  __int64 v5; // r13
   __int64 i; // rdi
-  __int64 v9; // rax
-  __int64 v11; // rsi
+  __int64 v7; // rax
+  __int64 v9; // rsi
   __int64 j; // rdi
-  __int64 v13; // rdx
-  __int64 v14; // rbp
-  __int64 v15; // rax
-  char v16; // bl
-  char v17; // di
-  __int64 v18; // rax
-  unsigned int v19; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v11; // rdx
+  __int64 v12; // rbp
+  __int64 v13; // rax
+  char v14; // bl
+  char v15; // di
+  __int64 v16; // rax
+  unsigned int v17; // [rsp+70h] [rbp+8h] BYREF
 
-  v4 = a2;
+  v2 = a2;
   if ( *((_DWORD *)a1 + 2) )
   {
-    UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-    v7 = *(_QWORD *)(UserSessionState + 72488)
+    UserSessionState = W32GetUserSessionState(a1, a2);
+    v5 = *(_QWORD *)(UserSessionState + 72488)
        + 8
        * (*(unsigned int *)(*(_QWORD *)(UserSessionState + 72488) + 8LL)
         + 8LL * *(unsigned int *)(*(_QWORD *)(UserSessionState + 72488) + 8LL)
         + 2);
-    if ( *(_DWORD *)(v7 + 56) )
+    if ( *(_DWORD *)(v5 + 56) )
     {
       for ( i = 0LL; (unsigned int)i < *((_DWORD *)a1 + 2); i = (unsigned int)(i + 1) )
       {
-        v9 = *(_QWORD *)a1;
-        v19 = 0;
+        v7 = *(_QWORD *)a1;
+        v17 = 0;
         if ( CMonitorTopology::MonitorId::ContainsHash(
-               (CMonitorTopology::MonitorId *)(v7 + 48),
-               (const struct D3DKMT_HASH *)(v9 + 20 * i),
-               &v19) )
+               (CMonitorTopology::MonitorId *)(v5 + 48),
+               (const struct D3DKMT_HASH *)(v7 + 20 * i),
+               &v17) )
         {
-          if ( !v4 || !v19 )
+          if ( !v2 || !v17 )
           {
-            return (const struct CMonitorTopology::MonitorData *)v7;
+            return (const struct CMonitorTopology::MonitorData *)v5;
           }
           return 0LL;
         }
@@ -61,56 +59,56 @@ const struct CMonitorTopology::MonitorData *__fastcall CMonitorTopology::GetCurr
     }
     if ( *(_DWORD *)(*(_QWORD *)(UserSessionState + 72488) + 4LL) > 1u )
     {
-      v11 = 0LL;
+      v9 = 0LL;
 LABEL_12:
-      if ( (unsigned int)v11 < *((_DWORD *)a1 + 2) )
+      if ( (unsigned int)v9 < *((_DWORD *)a1 + 2) )
       {
         for ( j = 0LL; ; j = (unsigned int)(j + 1) )
         {
-          v13 = *(_QWORD *)(UserSessionState + 72488);
-          if ( (unsigned int)j >= *(_DWORD *)(v13 + 4) )
+          v11 = *(_QWORD *)(UserSessionState + 72488);
+          if ( (unsigned int)j >= *(_DWORD *)(v11 + 4) )
           {
-            v11 = (unsigned int)(v11 + 1);
+            v9 = (unsigned int)(v9 + 1);
             goto LABEL_12;
           }
-          v14 = v13 + 8 * ((unsigned int)j + 8 * j + 2);
-          if ( *(_DWORD *)(v14 + 56) )
+          v12 = v11 + 8 * ((unsigned int)j + 8 * j + 2);
+          if ( *(_DWORD *)(v12 + 56) )
           {
-            if ( v14 != v7 )
+            if ( v12 != v5 )
             {
-              v15 = *(_QWORD *)a1;
-              v19 = 0;
+              v13 = *(_QWORD *)a1;
+              v17 = 0;
               if ( CMonitorTopology::MonitorId::ContainsHash(
-                     (CMonitorTopology::MonitorId *)(v14 + 48),
-                     (const struct D3DKMT_HASH *)(v15 + 20 * v11),
-                     &v19) )
+                     (CMonitorTopology::MonitorId *)(v12 + 48),
+                     (const struct D3DKMT_HASH *)(v13 + 20 * v9),
+                     &v17) )
               {
                 break;
               }
             }
           }
         }
-        if ( !v4 || !v19 )
+        if ( !v2 || !v17 )
         {
-          return (const struct CMonitorTopology::MonitorData *)v14;
+          return (const struct CMonitorTopology::MonitorData *)v12;
         }
       }
     }
   }
   else
   {
-    v16 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
        && WPP_GLOBAL_Control->Level >= 3u;
-    v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v16 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v18 = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+      v16 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v16,
-        v17,
-        *(void **)(v18 + 70528),
+        v14,
+        v15,
+        *(void **)(v16 + 70528),
         3u,
         7u,
         0xAu,

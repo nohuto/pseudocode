@@ -37,7 +37,7 @@ void __fastcall EtwpCovSampContextCleanup(__int64 a1)
   EtwpCovSampProcessCleanup(a1 + 1248, 0);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire(a1 + 1176, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 1176, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 1176), 0LL) )
   {

@@ -60,12 +60,12 @@ void __fastcall wil::com_ptr_t<IBitmapResource,wil::err_returncode_policy>::~com
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
         (__int64 *)&v3,
         *(_QWORD *)(v1 + 16));
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v3, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v3) )
       {
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)v3 + 16));
       }
       CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((CCachedVisualImage *)v1);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v3, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v3) )
       {
         LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v3 + 16));
       }

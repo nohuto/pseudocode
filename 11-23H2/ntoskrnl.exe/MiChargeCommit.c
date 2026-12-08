@@ -54,16 +54,17 @@
  *     MiSyncCommitSignals
  */
 
-__int64 __fastcall MiChargeCommit(__int64 a1, unsigned __int64 a2, unsigned __int64 a3, __int64 a4)
+__int64 __fastcall MiChargeCommit(__int64 a1, unsigned __int64 a2, char a3)
 {
   struct _KPRCB *CurrentPrcb; // r13
   unsigned __int64 CachedCommit; // rdx
-  signed __int32 v8; // eax
-  int v9; // r12d
-  char v10; // bp
-  __int64 v11; // r15
-  unsigned __int64 v12; // rsi
-  unsigned __int64 v13; // rbx
+  signed __int32 v7; // eax
+  int v8; // r12d
+  char v9; // bp
+  __int64 v10; // r15
+  unsigned __int64 v11; // rsi
+  unsigned __int64 v12; // rbx
+  unsigned __int64 v13; // r8
   unsigned __int64 v14; // rax
   unsigned __int64 v15; // rcx
   signed __int64 v17; // rbx
@@ -80,7 +81,7 @@ __int64 __fastcall MiChargeCommit(__int64 a1, unsigned __int64 a2, unsigned __in
   unsigned __int64 v28; // r8
   unsigned __int64 v29; // rbx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
-  unsigned int v31; // [rsp+80h] [rbp+18h]
+  char v31; // [rsp+80h] [rbp+18h]
 
   v31 = a3;
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -95,108 +96,108 @@ __int64 __fastcall MiChargeCommit(__int64 a1, unsigned __int64 a2, unsigned __in
       {
         do
         {
-          v8 = _InterlockedCompareExchange(
+          v7 = _InterlockedCompareExchange(
                  (volatile signed __int32 *)&CurrentPrcb->CachedCommit,
                  CachedCommit - a2,
                  CachedCommit);
-          if ( v8 == CachedCommit )
+          if ( v7 == CachedCommit )
           {
             return 1LL;
           }
-          CachedCommit = v8;
+          CachedCommit = v7;
         }
-        while ( a2 <= v8 );
+        while ( a2 <= v7 );
       }
     }
-    v9 = 0;
-    v10 = a3 | 2;
+    v8 = 0;
+    v9 = a3 | 2;
     if ( (a3 & 4) == 0 )
     {
-      v10 = a3;
+      v9 = a3;
     }
-    if ( (v10 & 8) != 0 )
+    if ( (v9 & 8) != 0 )
     {
-      v10 |= 2u;
+      v9 |= 2u;
       if ( (*((_DWORD *)&KeGetCurrentThread()[1].SwapListEntry + 3) & 2) == 0
         || (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) != 0 )
       {
-        v11 = 64LL;
+        v10 = 64LL;
         if ( (_UNKNOWN *)a1 != &MiSystemPartition && *(_QWORD *)(a1 + 17040) >> 6 < 0x40uLL )
         {
-          v11 = *(_QWORD *)(a1 + 17040) >> 6;
+          v10 = *(_QWORD *)(a1 + 17040) >> 6;
         }
       }
       else
       {
-        v10 |= 4u;
-        v11 = 0LL;
+        v9 |= 4u;
+        v10 = 0LL;
       }
     }
-    else if ( (v10 & 7) != 0 )
+    else if ( (v9 & 7) != 0 )
     {
-      v11 = 0LL;
+      v10 = 0LL;
     }
     else
     {
-      v11 = *(_QWORD *)(a1 + 16432);
+      v10 = *(_QWORD *)(a1 + 16432);
     }
     while ( 1 )
     {
-      v12 = *(_QWORD *)(a1 + 17576);
-      v13 = v12 + a2;
-      if ( v12 + a2 > v12 )
+      v11 = *(_QWORD *)(a1 + 17576);
+      v12 = v11 + a2;
+      if ( v11 + a2 > v11 )
       {
         while ( 1 )
         {
-          if ( v11 + v13 < v13 )
+          if ( v10 + v12 < v12 )
           {
             goto LABEL_50;
           }
-          a3 = *(_QWORD *)(a1 + 17816);
-          if ( v11 + v13 <= a3 )
+          v13 = *(_QWORD *)(a1 + 17816);
+          if ( v10 + v12 <= v13 )
           {
-            if ( !v9 && v13 >= 95 * (a3 / 0x64) )
+            if ( !v8 && v12 >= 95 * (v13 / 0x64) )
             {
-              MiApplyCommitDelay(a1, v10, a3);
-              v9 = 1;
+              MiApplyCommitDelay(a1, v9, v13);
+              v8 = 1;
             }
             goto LABEL_54;
           }
           v14 = *(_QWORD *)(a1 + 16416);
-          if ( v13 >= v14 && v12 < v14 )
+          if ( v12 >= v14 && v11 < v14 )
           {
             MiPulseCommitSignal(a1);
           }
-          if ( (v10 & 4) != 0 )
+          if ( (v9 & 4) != 0 )
           {
-            if ( !v11 )
+            if ( !v10 )
             {
               ++dword_140C67FF0;
             }
             goto LABEL_53;
           }
           KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 16424), &LockHandle);
-          v12 = *(_QWORD *)(a1 + 17576);
+          v11 = *(_QWORD *)(a1 + 17576);
           v15 = *(_QWORD *)(a1 + 17816);
-          v13 = v12 + a2;
-          if ( v12 + a2 > v12 && v11 + v13 >= v13 )
+          v12 = v11 + a2;
+          if ( v11 + a2 > v11 && v10 + v12 >= v12 )
           {
             break;
           }
           KeReleaseInStackQueuedSpinLock(&LockHandle);
-          v12 = *(_QWORD *)(a1 + 17576);
-          v13 = v12 + a2;
-          if ( v12 + a2 <= v12 )
+          v11 = *(_QWORD *)(a1 + 17576);
+          v12 = v11 + a2;
+          if ( v11 + a2 <= v11 )
           {
             goto LABEL_28;
           }
         }
-        if ( v11 + v13 <= v15 )
+        if ( v10 + v12 <= v15 )
         {
           KeReleaseInStackQueuedSpinLock(&LockHandle);
           continue;
         }
-        if ( (v10 & 2) != 0 )
+        if ( (v9 & 2) != 0 )
         {
           KeReleaseInStackQueuedSpinLock(&LockHandle);
         }
@@ -208,7 +209,7 @@ __int64 __fastcall MiChargeCommit(__int64 a1, unsigned __int64 a2, unsigned __in
           {
             return 0LL;
           }
-          if ( (v10 & 1) == 0 )
+          if ( (v9 & 1) == 0 )
           {
             if ( (unsigned int)MiIssuePageExtendRequest(a1, a2, 8, 0) )
             {
@@ -223,7 +224,7 @@ LABEL_44:
         else
         {
           KeReleaseInStackQueuedSpinLock(&LockHandle);
-          if ( (v10 & 1) == 0 )
+          if ( (v9 & 1) == 0 )
           {
             if ( (unsigned int)MiIssuePageExtendRequest(a1, a2, 0, 0xFFu) )
             {
@@ -238,13 +239,13 @@ LABEL_44:
         return 0LL;
       }
 LABEL_50:
-      if ( (v10 & 4) == 0 )
+      if ( (v9 & 4) == 0 )
       {
 LABEL_28:
-        if ( (v10 & 2) == 0 )
+        if ( (v9 & 2) == 0 )
         {
           ++*(_DWORD *)(a1 + 17908);
-          if ( (v10 & 1) == 0 )
+          if ( (v9 & 1) == 0 )
           {
             MiCauseOverCommitPopup(a1);
           }
@@ -252,7 +253,7 @@ LABEL_28:
         }
         return 0LL;
       }
-      if ( !v11 )
+      if ( !v10 )
       {
         ++dword_140C67FF4;
       }
@@ -262,20 +263,20 @@ LABEL_53:
         break;
       }
 LABEL_54:
-      v17 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 17576), v13, v12);
-      if ( v12 == v17 )
+      v17 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 17576), v12, v11);
+      if ( v11 == v17 )
       {
         v18 = *(_QWORD *)(a1 + 16416);
         v19 = a2 + v17;
-        if ( v19 >= v18 && v12 < v18 || (v20 = *(_QWORD *)(a1 + 16408), v12 < v20) && v19 >= v20 )
+        if ( v19 >= v18 && v11 < v18 || (v20 = *(_QWORD *)(a1 + 16408), v11 < v20) && v19 >= v20 )
         {
-          MiSyncCommitSignals(a1, 0LL, a3, a4);
+          MiSyncCommitSignals(a1, 0);
         }
         if ( v19 > *(_QWORD *)(a1 + 0x4000) )
         {
           *(_QWORD *)(a1 + 0x4000) = v19;
         }
-        if ( (v10 & 2) != 0 )
+        if ( (v9 & 2) != 0 )
         {
           return 1LL;
         }
@@ -314,7 +315,7 @@ LABEL_67:
         }
         if ( (_UNKNOWN *)a1 == &MiSystemPartition )
         {
-          if ( (v10 & 1) == 0 && v19 >= *(_QWORD *)(a1 + 16416) && v21 == *(_QWORD *)(a1 + 16392) )
+          if ( (v9 & 1) == 0 && v19 >= *(_QWORD *)(a1 + 16416) && v21 == *(_QWORD *)(a1 + 16392) )
           {
             MiFreeExcessSegments();
           }
@@ -323,7 +324,7 @@ LABEL_67:
           {
             v28 = v19;
             v29 = 256 - v27 + v19;
-            if ( v29 > v28 && v11 + v29 > v28 && v11 + v29 <= v21 )
+            if ( v29 > v28 && v10 + v29 > v28 && v10 + v29 <= v21 )
             {
               MiReplenishLocalCommit(a1, (__int64)CurrentPrcb, v28, 256 - v27);
             }
@@ -332,7 +333,7 @@ LABEL_67:
         return 1LL;
       }
     }
-    if ( !(unsigned int)MiConsumeOverCommit((KSPIN_LOCK *)a1, a2, v11) )
+    if ( !(unsigned int)MiConsumeOverCommit((KSPIN_LOCK *)a1, a2, v10) )
     {
       a3 = v31;
       continue;

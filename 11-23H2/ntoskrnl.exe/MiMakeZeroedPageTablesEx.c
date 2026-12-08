@@ -37,7 +37,7 @@ __int64 __fastcall MiMakeZeroedPageTablesEx(__int64 a1, __int64 a2, int a3, int 
   int v11; // edx
   char *AnyMultiplexedVm; // rdi
   int v13; // r8d
-  char *v14; // rax
+  int v14; // ecx
   int v15; // edx
   __int64 v16; // r13
   unsigned int v17; // ebx
@@ -90,15 +90,15 @@ LABEL_9:
   v10 = a1 << 25 >> 16;
   v29 = (a2 << 25 >> 16) + 4095;
   LODWORD(v32[15]) = a4;
-  AnyMultiplexedVm = MiGetAnyMultiplexedVm(5, 1LL, 3LL);
+  AnyMultiplexedVm = MiGetAnyMultiplexedVm(5);
   if ( a4 <= 9 )
   {
     if ( a4 == 9 )
     {
 LABEL_11:
-      v14 = MiGetAnyMultiplexedVm(v13);
+      v14 = v13;
 LABEL_12:
-      AnyMultiplexedVm = v14;
+      AnyMultiplexedVm = MiGetAnyMultiplexedVm(v14);
       goto LABEL_13;
     }
     if ( a4 == v11 )
@@ -123,18 +123,18 @@ LABEL_12:
       v23 = v22 - v13;
       if ( !v23 )
       {
-        v14 = MiGetAnyMultiplexedVm(2);
+        v14 = 2;
         goto LABEL_12;
       }
       if ( v23 == 2 )
       {
-        v14 = MiGetAnyMultiplexedVm(0);
+        v14 = 0;
         goto LABEL_12;
       }
       goto LABEL_13;
     }
 LABEL_25:
-    v14 = MiGetAnyMultiplexedVm(v11);
+    v14 = v11;
     goto LABEL_12;
   }
   if ( a4 == 12 )
@@ -149,7 +149,7 @@ LABEL_25:
   v25 = v24 - v11;
   if ( !v25 || v25 == 2 )
   {
-    v14 = MiGetAnyMultiplexedVm(4);
+    v14 = 4;
     goto LABEL_12;
   }
 LABEL_13:
@@ -172,7 +172,7 @@ LABEL_13:
   v17 = HIDWORD(v32[43]) >> byte_140C65B4D;
   if ( (a3 & 0x80u) != 0 )
   {
-    LargePagesForSystemMapping = MiGetLargePagesForSystemMapping((__int64)v32, v10, v29);
+    LargePagesForSystemMapping = MiGetLargePagesForSystemMapping((__int64)v32, v10);
     if ( LargePagesForSystemMapping >= 0 )
     {
       if ( LargePagesForSystemMapping == 1075380276 )

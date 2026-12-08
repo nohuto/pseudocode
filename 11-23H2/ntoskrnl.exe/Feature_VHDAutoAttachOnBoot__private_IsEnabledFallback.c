@@ -11,6 +11,5 @@ __int64 __fastcall Feature_VHDAutoAttachOnBoot__private_IsEnabledFallback(__int6
   return wil_details_IsEnabledFallback(
            a1,
            a2,
-           (volatile signed __int32 **)&Feature_VHDAutoAttachOnBoot__private_descriptor,
-           0LL);
+           (volatile signed __int32 **)&Feature_VHDAutoAttachOnBoot__private_descriptor);
 }

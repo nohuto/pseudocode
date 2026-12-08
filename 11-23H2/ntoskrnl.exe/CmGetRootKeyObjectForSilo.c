@@ -9,26 +9,26 @@
  *     PsGetPermanentSiloContext
  */
 
-__int64 __fastcall CmGetRootKeyObjectForSilo(__int64 a1, __int64 a2, __int64 a3)
+__int64 CmGetRootKeyObjectForSilo()
 {
-  PESILO v3; // r9
-  void *v4; // rcx
-  __int64 v5; // r8
-  __int64 v7[3]; // [rsp+20h] [rbp-18h] BYREF
+  PESILO v0; // r9
+  void *v1; // rcx
+  __int64 v2; // r8
+  __int64 v4[3]; // [rsp+20h] [rbp-18h] BYREF
   PVOID ReturnedSiloContext; // [rsp+48h] [rbp+10h] BYREF
 
-  *(_OWORD *)v7 = 0LL;
-  CmpInitializeThreadInfo((__int64)v7, a2, a3, a1);
+  *(_OWORD *)v4 = 0LL;
+  CmpInitializeThreadInfo((__int64)v4);
   ReturnedSiloContext = 0LL;
-  PsGetPermanentSiloContext(v3, CmpSiloContextSlot, &ReturnedSiloContext);
-  if ( ReturnedSiloContext && (v4 = (void *)*((_QWORD *)ReturnedSiloContext + 4)) != 0LL )
+  PsGetPermanentSiloContext(v0, CmpSiloContextSlot, &ReturnedSiloContext);
+  if ( ReturnedSiloContext && (v1 = (void *)*((_QWORD *)ReturnedSiloContext + 4)) != 0LL )
   {
-    ObfReferenceObject(v4);
+    ObfReferenceObject(v1);
   }
   else
   {
     ObfReferenceObject(CmpRegistryRootObject);
   }
-  CmCleanupThreadInfo(v7);
-  return v5;
+  CmCleanupThreadInfo(v4);
+  return v2;
 }

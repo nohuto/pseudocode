@@ -22,7 +22,7 @@ BOOLEAN __stdcall ExTryToAcquireFastMutex(PFAST_MUTEX FastMutex)
   unsigned __int8 CurrentIrql; // si
   BOOLEAN result; // al
 
-  v3 = KeAbPreAcquire((__int64)FastMutex, 0LL, 1LL);
+  v3 = KeAbPreAcquire((__int64)FastMutex, 0LL);
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(1uLL);
   if ( KiIrqlFlags )

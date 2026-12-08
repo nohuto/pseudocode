@@ -38,7 +38,7 @@ __int64 __fastcall EtwpDemuxPrivateTraceHandle(unsigned int a1, unsigned __int16
     CurrentThread = KeGetCurrentThread();
     v9 = (signed __int64 *)(v7 + 4368);
     --CurrentThread->KernelApcDisable;
-    v10 = KeAbPreAcquire(v7 + 4368, 0LL, 0LL);
+    v10 = KeAbPreAcquire(v7 + 4368, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 4368), 0LL) )
     {

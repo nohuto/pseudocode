@@ -20,8 +20,7 @@ void __fastcall KiUpdateLocalReadyQueueStatisticsOnInsertion(__int64 a1, __int64
   _WORD *v9; // rcx
   __int64 v10; // rcx
   unsigned int v11; // ebp
-  __int64 v12; // rdx
-  __int64 v13; // rcx
+  __int64 v12; // rcx
 
   v2 = *(_DWORD *)(a1 + 34548);
   *(_DWORD *)(a1 + 34548) = v2 + 1;
@@ -78,10 +77,9 @@ void __fastcall KiUpdateLocalReadyQueueStatisticsOnInsertion(__int64 a1, __int64
   ++*(_DWORD *)(v6 + 784);
   *(_QWORD *)(v6 + 792) += *(unsigned int *)(a2 + 1788);
   *(_QWORD *)(v6 + 1760) |= *(_QWORD *)(a2 + 1800);
-  v12 = *(unsigned __int8 *)(a2 + 1830) + 2LL * *(unsigned __int8 *)(a2 + 1828);
-  v13 = *(unsigned __int8 *)(a2 + 1829) + 8 * v12;
-  *(_QWORD *)(v6 + 8 * v13 + 864) += *(unsigned int *)(a2 + 1788);
-  KiScheduleSoftParkElectionIfNecessary(v6, v12);
+  v12 = *(unsigned __int8 *)(a2 + 1829) + 8 * (*(unsigned __int8 *)(a2 + 1830) + 2LL * *(unsigned __int8 *)(a2 + 1828));
+  *(_QWORD *)(v6 + 8 * v12 + 864) += *(unsigned int *)(a2 + 1788);
+  KiScheduleSoftParkElectionIfNecessary(v6);
   _InterlockedAnd64((volatile signed __int64 *)(v6 + 768), 0LL);
   if ( KiForceParkingConfiguration && (*(_BYTE *)(a1 + 35) & 0x20) != 0 && !KiIsThreadExemptFromForcePark(a2) )
   {

@@ -19,7 +19,7 @@ __int64 __fastcall AslpFileVerBlockGetValueOffset(_QWORD *a1, __int64 a2, __int6
   {
     return 3221225485LL;
   }
-  result = RtlStringCbLengthW((_WORD *)(a2 + 6), a3 - 6, &v5, a2);
+  result = RtlStringCbLengthW((_WORD *)(a2 + 6), a3 - 6, &v5);
   if ( (int)result >= 0 )
   {
     if ( v5 + 8 < v5 )

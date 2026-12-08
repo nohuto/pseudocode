@@ -68,7 +68,7 @@ __int64 __fastcall CmFcManagerUpdateFeatureUsageSubscriptions(__int64 a1, int *a
   memset_0(v30, 0, 0x60uLL);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire((__int64)&stru_140EF7510, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&stru_140EF7510, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140EF7510, 0LL);
   v8 = v6;
   if ( v7 )
@@ -111,7 +111,7 @@ __int64 __fastcall CmFcManagerUpdateFeatureUsageSubscriptions(__int64 a1, int *a
           {
 LABEL_8:
             RtlpFcBufferManagerDereferenceBuffers(qword_140EF7588, v10);
-            v15 = KeAbPreAcquire((__int64)&stru_140EF7508, 0LL, 0LL);
+            v15 = KeAbPreAcquire((__int64)&stru_140EF7508, 0LL);
             v7 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140EF7508, 0LL);
             v16 = v15;
             if ( v7 )

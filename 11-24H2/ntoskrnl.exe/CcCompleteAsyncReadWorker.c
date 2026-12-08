@@ -48,7 +48,7 @@ void __fastcall CcCompleteAsyncReadWorker(__int64 a1)
     {
       CcCompleteAsyncRead((__int64)NextWorkQueueEntry);
       CcFreeWorkQueueEntry(NextWorkQueueEntry);
-      v7 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+      v7 = KeAbPreAcquire((__int64)v4, 0LL);
       v9 = v7;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
       {

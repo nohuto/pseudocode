@@ -23,41 +23,40 @@ __int64 __fastcall SfnCOPYDATA(__int64 *a1, int a2, __int64 a3, __int64 a4, __in
   unsigned int v12; // r12d
   unsigned __int8 *v13; // rbx
   __int64 ThreadWin32Thread; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rax
+  __int64 v15; // rax
+  __int64 v16; // rcx
   __int64 v17; // rcx
-  __int64 v18; // rcx
-  int v19; // edi
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // rcx
-  __int64 *v24; // rcx
-  __int64 v25; // rdi
-  _BYTE v27[8]; // [rsp+30h] [rbp-358h] BYREF
+  int v18; // edi
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  __int64 v22; // rcx
+  __int64 *v23; // rcx
+  __int64 v24; // rdi
+  _BYTE v26[8]; // [rsp+30h] [rbp-358h] BYREF
   ULONG_PTR RegionSize; // [rsp+38h] [rbp-350h] BYREF
-  int v29; // [rsp+40h] [rbp-348h] BYREF
-  int v30; // [rsp+44h] [rbp-344h]
-  unsigned __int64 v31; // [rsp+58h] [rbp-330h] BYREF
-  __int128 v32; // [rsp+60h] [rbp-328h] BYREF
-  void (*v33)(void *); // [rsp+70h] [rbp-318h]
-  __int128 v34; // [rsp+80h] [rbp-308h]
-  __int64 v35; // [rsp+90h] [rbp-2F8h]
-  __int64 v36; // [rsp+98h] [rbp-2F0h]
-  __int128 v37; // [rsp+B8h] [rbp-2D0h]
-  __int128 v38; // [rsp+C8h] [rbp-2C0h] BYREF
-  __int64 v39; // [rsp+D8h] [rbp-2B0h]
-  _DWORD v40[28]; // [rsp+E0h] [rbp-2A8h] BYREF
-  unsigned __int8 v41[512]; // [rsp+150h] [rbp-238h] BYREF
+  int v28; // [rsp+40h] [rbp-348h] BYREF
+  int v29; // [rsp+44h] [rbp-344h]
+  unsigned __int64 v30; // [rsp+58h] [rbp-330h] BYREF
+  __int128 v31; // [rsp+60h] [rbp-328h] BYREF
+  void (*v32)(void *); // [rsp+70h] [rbp-318h]
+  __int128 v33; // [rsp+80h] [rbp-308h]
+  __int64 v34; // [rsp+90h] [rbp-2F8h]
+  __int64 v35; // [rsp+98h] [rbp-2F0h]
+  __int128 v36; // [rsp+B8h] [rbp-2D0h]
+  __int128 v37; // [rsp+C8h] [rbp-2C0h] BYREF
+  __int64 v38; // [rsp+D8h] [rbp-2B0h]
+  _DWORD v39[28]; // [rsp+E0h] [rbp-2A8h] BYREF
+  unsigned __int8 v40[512]; // [rsp+150h] [rbp-238h] BYREF
 
-  v30 = a2;
-  memset_0(v40, 0, sizeof(v40));
-  v31 = 0LL;
-  v29 = 0;
+  v29 = a2;
+  memset_0(v39, 0, sizeof(v39));
+  v30 = 0LL;
+  v28 = 0;
+  v37 = 0LL;
   v38 = 0LL;
-  v39 = 0LL;
+  v33 = 0LL;
   v34 = 0LL;
-  v35 = 0LL;
   v9 = PtiCurrentShared();
   v10 = v9;
   if ( a1 )
@@ -71,7 +70,7 @@ __int64 __fastcall SfnCOPYDATA(__int64 *a1, int a2, __int64 a3, __int64 a4, __in
   if ( a4 )
   {
     v12 = *(_DWORD *)(a4 + 8);
-    v13 = AllocCallbackMessage(112, 1u, v12, v41, 1, 0x200uLL);
+    v13 = AllocCallbackMessage(112, 1u, v12, v40, 1, 0x200uLL);
     RegionSize = (ULONG_PTR)v13;
     if ( !v13 )
     {
@@ -81,23 +80,23 @@ __int64 __fastcall SfnCOPYDATA(__int64 *a1, int a2, __int64 a3, __int64 a4, __in
   else
   {
     v12 = 0;
-    v13 = (unsigned __int8 *)v40;
-    RegionSize = (ULONG_PTR)v40;
-    v40[0] = 112;
+    v13 = (unsigned __int8 *)v39;
+    RegionSize = (ULONG_PTR)v39;
+    v39[0] = 112;
   }
   PtiCurrentShared();
+  v31 = 0LL;
   v32 = 0LL;
-  v33 = 0LL;
-  if ( v13 != (unsigned __int8 *)v40 && v13 != v41 )
+  if ( v13 != (unsigned __int8 *)v39 && v13 != v40 )
   {
     ThreadWin32Thread = W32GetThreadWin32Thread((__int64)KeGetCurrentThread());
-    *(_QWORD *)&v32 = *(_QWORD *)(ThreadWin32Thread + 16);
-    *(_QWORD *)(ThreadWin32Thread + 16) = &v32;
-    *((_QWORD *)&v32 + 1) = v13;
-    v33 = Win32FreePool;
+    *(_QWORD *)&v31 = *(_QWORD *)(ThreadWin32Thread + 16);
+    *(_QWORD *)(ThreadWin32Thread + 16) = &v31;
+    *((_QWORD *)&v31 + 1) = v13;
+    v32 = Win32FreePool;
   }
   *((_QWORD *)v13 + 5) = v11;
-  *((_DWORD *)v13 + 12) = v30;
+  *((_DWORD *)v13 + 12) = v29;
   *((_QWORD *)v13 + 7) = a3;
   if ( a4 )
   {
@@ -116,62 +115,62 @@ __int64 __fastcall SfnCOPYDATA(__int64 *a1, int a2, __int64 a3, __int64 a4, __in
   }
   *((_QWORD *)v13 + 12) = a5;
   *((_QWORD *)v13 + 13) = a6;
-  ThreadLock((__int64)a1, (__int64)&v38);
-  v16 = *((_QWORD *)v10 + 61);
-  v37 = *(_OWORD *)(v16 + 64);
-  v34 = v37;
-  v35 = *(_QWORD *)(v16 + 80);
-  *(_QWORD *)(v16 + 72) = v11;
+  ThreadLock((__int64)a1, (__int64)&v37);
+  v15 = *((_QWORD *)v10 + 61);
+  v36 = *(_OWORD *)(v15 + 64);
+  v33 = v36;
+  v34 = *(_QWORD *)(v15 + 80);
+  *(_QWORD *)(v15 + 72) = v11;
   if ( a1 )
   {
-    v17 = *a1;
+    v16 = *a1;
+  }
+  else
+  {
+    v16 = 0LL;
+  }
+  *(_QWORD *)(*((_QWORD *)v10 + 61) + 64LL) = v16;
+  if ( a1 )
+  {
+    v17 = *(_QWORD *)(a1[5] + 224);
   }
   else
   {
     v17 = 0LL;
   }
-  *(_QWORD *)(*((_QWORD *)v10 + 61) + 64LL) = v17;
-  if ( a1 )
-  {
-    v18 = *(_QWORD *)(a1[5] + 224);
-  }
-  else
-  {
-    v18 = 0LL;
-  }
-  *(_QWORD *)(*((_QWORD *)v10 + 61) + 80LL) = v18;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v27, v15);
+  *(_QWORD *)(*((_QWORD *)v10 + 61) + 80LL) = v17;
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v26);
   EtwTraceBeginCallback(0LL);
   *((_QWORD *)v13 + 2) = 0LL;
-  v19 = KeUserModeCallback(0LL, (__int64)v13, *(unsigned int *)v13, (__int64)&v31, (__int64)&v29);
+  v18 = KeUserModeCallback(0LL, (__int64)v13, *(unsigned int *)v13, (__int64)&v30, (__int64)&v28);
   EtwTraceEndCallback(0LL);
-  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v27);
-  ThreadUnlock1(v21, v20, v22);
-  v23 = *((_QWORD *)v10 + 61);
-  *(_OWORD *)(v23 + 64) = v37;
-  *(_QWORD *)(v23 + 80) = v35;
-  if ( v19 >= 0 && v29 == 24 )
+  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v26);
+  ThreadUnlock1(v20, v19, v21);
+  v22 = *((_QWORD *)v10 + 61);
+  *(_OWORD *)(v22 + 64) = v36;
+  *(_QWORD *)(v22 + 80) = v34;
+  if ( v18 >= 0 && v28 == 24 )
   {
-    v24 = (__int64 *)v31;
-    if ( v31 + 8 < v31 || v31 + 8 > MmUserProbeAddress )
+    v23 = (__int64 *)v30;
+    if ( v30 + 8 < v30 || v30 + 8 > MmUserProbeAddress )
     {
-      v24 = (__int64 *)MmUserProbeAddress;
+      v23 = (__int64 *)MmUserProbeAddress;
     }
-    v25 = *v24;
-    v36 = *v24;
+    v24 = *v23;
+    v35 = *v23;
     goto LABEL_22;
   }
 LABEL_29:
-  v25 = 0LL;
+  v24 = 0LL;
 LABEL_22:
-  if ( v13 != (unsigned __int8 *)v40 && v13 != v41 )
+  if ( v13 != (unsigned __int8 *)v39 && v13 != v40 )
   {
     if ( *((_QWORD *)v13 + 4) )
     {
       RegionSize = 0LL;
       ZwFreeVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, (PVOID *)v13 + 4, &RegionSize, 0x8000u);
     }
-    PopAndFreeAlwaysW32ThreadLock((__int64)&v32);
+    PopAndFreeAlwaysW32ThreadLock((__int64)&v31);
   }
-  return v25;
+  return v24;
 }

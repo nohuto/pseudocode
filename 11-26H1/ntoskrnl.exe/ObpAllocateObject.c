@@ -13,7 +13,7 @@
  *     SeAuditHeaderRequired
  */
 
-__int64 __fastcall ObpAllocateObject(_DWORD *a1, __int64 a2, __int64 a3, __int128 *a4, int a5, char **a6, _BYTE *a7)
+__int64 __fastcall ObpAllocateObject(_DWORD *a1, char a2, __int64 a3, __int128 *a4, int a5, char **a6, _BYTE *a7)
 {
   int v8; // ebx
   bool v10; // al
@@ -45,13 +45,10 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, __int64 a2, __int64 a3, __int12
   int v37; // [rsp+24h] [rbp-54h]
   int v38; // [rsp+28h] [rbp-50h]
   int v39; // [rsp+80h] [rbp+8h]
-  char v40; // [rsp+88h] [rbp+10h]
   int v41; // [rsp+90h] [rbp+18h]
 
-  v40 = a2;
   v8 = *a1 & 0x20;
-  LOBYTE(a2) = v8 != 0 ? 0x10 : 0;
-  v10 = SeAuditHeaderRequired((POBJECT_TYPE *)a3, a2, v8 != 0 ? 0x10 : 0);
+  v10 = SeAuditHeaderRequired((POBJECT_TYPE *)a3);
   v14 = 32;
   v39 = 16;
   v15 = 48;
@@ -209,7 +206,7 @@ __int64 __fastcall ObpAllocateObject(_DWORD *a1, __int64 a2, __int64 a3, __int12
   *(_QWORD *)v25 = 1LL;
   *((_QWORD *)v25 + 2) = 0LL;
   v25[24] = ObHeaderCookie ^ *(_BYTE *)(a3 + 40) ^ BYTE1(v25);
-  if ( !v40 )
+  if ( !a2 )
   {
     v25[27] = v30 | 2;
     if ( (*a1 & 0x10000) != 0 )

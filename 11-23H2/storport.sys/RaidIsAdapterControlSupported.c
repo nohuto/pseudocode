@@ -88,7 +88,7 @@ __int64 __fastcall RaidIsAdapterControlSupported(__int64 a1, int a2)
   {
     *v15 = 24;
   }
-  if ( (int)RaCallMiniportAdapterControl(v14, 0LL, (__int64)v15) >= 0 )
+  if ( (int)RaCallMiniportAdapterControl(v14) >= 0 )
   {
     *(_BYTE *)(v2 + 248) |= 0x10u;
     return *(unsigned __int8 *)(v3 + v2 + 276);

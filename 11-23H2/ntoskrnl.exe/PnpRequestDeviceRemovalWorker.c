@@ -21,7 +21,6 @@ char __fastcall PnpRequestDeviceRemovalWorker(int a1, __int64 a2, char a3, int a
   __int64 *v13; // rdi
   __int64 *v14; // rbx
   __int64 v16[3]; // [rsp+30h] [rbp-18h] BYREF
-  char v17; // [rsp+68h] [rbp+20h] BYREF
 
   v16[0] = 0LL;
   if ( a4 != 2 && !a5 )
@@ -59,7 +58,7 @@ LABEL_5:
     v14 = (__int64 *)*DependentList;
     while ( v14 != v13 )
     {
-      PiEnumerateDependentListEntry((__int64)v14, (__int64)v16, (__int64)&v17);
+      PiEnumerateDependentListEntry((__int64)v14, (__int64)v16);
       LOBYTE(DependentList) = v16[0];
       v14 = (__int64 *)*v14;
       if ( v16[0] )

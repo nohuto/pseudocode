@@ -39,7 +39,7 @@ __int64 __fastcall MiReleasePteMappings(__int64 a1, _QWORD *a2, BOOL a3, int a4)
   unsigned __int64 v25; // rdx
   __int64 v26; // rcx
   __int64 v27; // rcx
-  __int64 v28; // r8
+  int v28; // r8d
   unsigned __int64 v29; // rdx
   unsigned __int64 v30; // rdx
   ULONG_PTR v31; // rax
@@ -82,7 +82,7 @@ __int64 __fastcall MiReleasePteMappings(__int64 a1, _QWORD *a2, BOOL a3, int a4)
   __int64 v68; // rdx
   __int64 v69; // r8
   unsigned __int64 v70; // rax
-  unsigned int v71; // eax
+  int v71; // eax
   signed __int32 v72[8]; // [rsp+0h] [rbp-100h] BYREF
   int v73; // [rsp+30h] [rbp-D0h]
   int v74; // [rsp+34h] [rbp-CCh]
@@ -287,12 +287,12 @@ LABEL_103:
               v26 = *(_QWORD *)(a1 + 32) + 8 * BugCheckParameter4;
               _InterlockedAdd64((volatile signed __int64 *)(a1 + 56), -(__int64)v25);
               v27 = v26 << 25;
-              v28 = *(unsigned int *)(a1 + 44);
+              v28 = *(_DWORD *)(a1 + 44);
               v29 = (__int64)(v27 + (v25 << 28)) >> 16;
               if ( v12 == 1 )
               {
                 v71 = 10;
-                if ( (_DWORD)v28 == 8 )
+                if ( v28 == 8 )
                 {
                   v71 = 12;
                 }

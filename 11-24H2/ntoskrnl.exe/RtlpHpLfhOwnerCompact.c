@@ -21,7 +21,6 @@
 
 void __fastcall RtlpHpLfhOwnerCompact(__int64 a1, __int64 a2, unsigned int a3)
 {
-  __int64 v4; // rsi
   __int64 v6; // r15
   __int64 v7; // rdi
   char v8; // bl
@@ -42,7 +41,6 @@ void __fastcall RtlpHpLfhOwnerCompact(__int64 a1, __int64 a2, unsigned int a3)
   unsigned __int64 v23[2]; // [rsp+30h] [rbp-D0h] BYREF
   _WORD v24[128]; // [rsp+40h] [rbp-C0h] BYREF
 
-  v4 = a2;
   if ( (*(_BYTE *)a2 & 1) != 0 )
   {
     v7 = a2;
@@ -67,27 +65,26 @@ void __fastcall RtlpHpLfhOwnerCompact(__int64 a1, __int64 a2, unsigned int a3)
     v6 = a2;
     v7 = a1 + ((unsigned __int64)*(unsigned __int16 *)(a2 + 2) << 6);
   }
-  if ( *(_QWORD *)(v4 + 24) != v4 + 24 || *(_QWORD *)(v4 + 40) != v4 + 40 )
+  if ( *(_QWORD *)(a2 + 24) != a2 + 24 || *(_QWORD *)(a2 + 40) != a2 + 40 )
   {
     v23[0] = (unsigned __int64)v23;
     v23[1] = (unsigned __int64)v23;
     v8 = a3 != 0 ? 3 : 7;
     v9 = 0;
-    if ( (*(_BYTE *)v4 & 1) != 0 || !*(_WORD *)(v4 + 4) )
+    if ( (*(_BYTE *)a2 & 1) != 0 || !*(_WORD *)(a2 + 4) )
     {
-      v9 = RtlpHpAcquireLockExclusive((int *)(v4 + 16), *(unsigned __int8 *)(a1 + 65));
+      v9 = RtlpHpAcquireLockExclusive((int *)(a2 + 16), *(unsigned __int8 *)(a1 + 65));
     }
-    LOBYTE(a2) = ~*(_BYTE *)v4;
-    if ( ((unsigned __int8)a2 & ((v8 & 4) != 0)) != 0 )
+    if ( ((unsigned __int8)~*(_BYTE *)a2 & ((v8 & 4) != 0)) != 0 )
     {
-      RtlpHpLfhSlotActiveSubsegmentReset(v6, a2);
+      RtlpHpLfhSlotActiveSubsegmentReset(v6);
     }
-    RtlpHpLfhOwnerRunMaintenance((__int64 *)a1, v4, v23, v8);
-    if ( (*(_BYTE *)v4 & 1) != 0 || !*(_WORD *)(v4 + 4) )
+    RtlpHpLfhOwnerRunMaintenance((__int64 *)a1, a2, v23, v8);
+    if ( (*(_BYTE *)a2 & 1) != 0 || !*(_WORD *)(a2 + 4) )
     {
-      RtlpHpReleaseLockExclusive(v4 + 16, *(unsigned __int8 *)(a1 + 65), v9);
+      RtlpHpReleaseLockExclusive(a2 + 16, *(unsigned __int8 *)(a1 + 65), v9);
     }
-    if ( (*(_BYTE *)v4 & 1) != 0 || (v10 = 2, !*(_WORD *)(v4 + 4)) )
+    if ( (*(_BYTE *)a2 & 1) != 0 || (v10 = 2, !*(_WORD *)(a2 + 4)) )
     {
       v10 = 0;
     }
@@ -144,11 +141,11 @@ LABEL_36:
       while ( (unsigned __int64 *)v23[0] != v23 );
       RtlpHpReleaseLockExclusive(v7 + 16, *(unsigned __int8 *)(a1 + 65), v14);
     }
-    if ( (*(_BYTE *)v4 & 1) != 0 || !*(_WORD *)(v4 + 4) )
+    if ( (*(_BYTE *)a2 & 1) != 0 || !*(_WORD *)(a2 + 4) )
     {
-      v16 = RtlpHpAcquireLockShared((LONG *)(v4 + 16), *(unsigned __int8 *)(a1 + 65));
-      RtlpHpLfhOwnerListCompact(a1, v17, (__int64 *)(v4 + 24));
-      RtlpHpReleaseLockShared((PEX_SPIN_LOCK)(v4 + 16), *(unsigned __int8 *)(a1 + 65), v16);
+      v16 = RtlpHpAcquireLockShared((LONG *)(a2 + 16), *(unsigned __int8 *)(a1 + 65));
+      RtlpHpLfhOwnerListCompact(a1, v17, (__int64 *)(a2 + 24));
+      RtlpHpReleaseLockShared((PEX_SPIN_LOCK)(a2 + 16), *(unsigned __int8 *)(a1 + 65), v16);
     }
   }
 }

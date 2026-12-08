@@ -37,7 +37,7 @@ __int64 __fastcall CapabilityUtils::GetDeviceObjectBooleanValue(
   v17 = 0LL;
   if ( dword_1804D44A0 > *(_DWORD *)(ThreadLocalStoragePointer[tls_index] + 4LL) )
   {
-    Init_thread_header(&dword_1804D44A0, 4LL, a3, a4);
+    Init_thread_header(&dword_1804D44A0);
     if ( dword_1804D44A0 == -1 )
     {
       *(DEVPROPKEY *)byte_1804D32E0 = DEVPKEY_Device_InstanceId;

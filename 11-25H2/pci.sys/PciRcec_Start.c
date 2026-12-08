@@ -13,8 +13,7 @@
 __int64 __fastcall PciRcec_Start(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 result; // rax
-  NTSTATUS started; // eax
-  unsigned __int32 v7; // edi
+  NTSTATUS started; // edi
 
   _InterlockedOr64((volatile signed __int64 *)(a3 + 88), 0x20uLL);
   _InterlockedAnd64((volatile signed __int64 *)(a3 + 88), 0xFFFFFFFFFFFFF7FFuLL);
@@ -23,10 +22,9 @@ __int64 __fastcall PciRcec_Start(__int64 a1, __int64 a2, __int64 a3)
   if ( (int)result >= 0 )
   {
     started = PciRcecProcessStartResources(a3, *(_QWORD *)(a2 + 8), *(_QWORD *)(a2 + 16));
-    v7 = started;
     if ( started < 0 )
     {
-      PciCancelStateTransition(a3, 1, started);
+      PciCancelStateTransition(a3, 1);
     }
     else
     {
@@ -36,7 +34,7 @@ __int64 __fastcall PciRcec_Start(__int64 a1, __int64 a2, __int64 a3)
       }
       PciCommitStateTransition(a3, 1);
     }
-    return v7;
+    return (unsigned int)started;
   }
   return result;
 }

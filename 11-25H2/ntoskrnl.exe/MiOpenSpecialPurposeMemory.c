@@ -31,7 +31,7 @@ __int64 __fastcall MiOpenSpecialPurposeMemory(__int64 a1, __int64 a2, KPROCESSOR
     if ( SeSinglePrivilegeCheck(SeLockMemoryPrivilege, a3) )
     {
       --CurrentThread->SpecialApcDisable;
-      v8 = KeAbPreAcquire(a1 + 17672, 0LL, 0LL);
+      v8 = KeAbPreAcquire(a1 + 17672, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 17672), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 17672), 0, v8, a1 + 17672);

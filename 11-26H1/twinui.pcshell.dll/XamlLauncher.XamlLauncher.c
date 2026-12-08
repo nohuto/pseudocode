@@ -122,16 +122,8 @@ XamlLauncher *__fastcall XamlLauncher::XamlLauncher(XamlLauncher *this)
     StartWindowTelemetry::AutomaticInvokeSkipped_PrelaunchDisabled(v6);
     *((_BYTE *)this + 356) = 0;
   }
-  wil::reg::try_get_value<unsigned int>(
-    (__int64)&v12,
-    v5,
-    (__int64)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\A9\\SnapshotCapture",
-    (__int64)L"SnapshotCaptureActive");
-  wil::reg::try_get_value<unsigned int>(
-    (__int64)&v14,
-    v7,
-    (__int64)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\A9\\SnapshotCapture",
-    (__int64)L"RecallLaunched");
+  wil::reg::try_get_value<unsigned int>((__int64)&v12, v5);
+  wil::reg::try_get_value<unsigned int>((__int64)&v14, v7);
   if ( v13 && v12 == 1 && !BYTE4(v14) )
   {
     StartWindowTelemetry::AutomaticInvokeSkipped_LaunchingRecall((__int64)v8);

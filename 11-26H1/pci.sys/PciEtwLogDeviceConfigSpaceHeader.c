@@ -137,7 +137,7 @@ char __fastcall PciEtwLogDeviceConfigSpaceHeader(__int64 a1)
           v7 = a1;
           if ( v10 )
           {
-            ExpressDetermineSlotNumber(v10, (_DWORD *)v31 + 1, a1, 1114202960LL);
+            ExpressDetermineSlotNumber(v10, (_DWORD *)v31 + 1);
           }
           goto LABEL_28;
         }

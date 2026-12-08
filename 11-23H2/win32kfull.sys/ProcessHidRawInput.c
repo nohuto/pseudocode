@@ -10,7 +10,7 @@
  *     xxxProcessHidInput
  */
 
-void __fastcall ProcessHidRawInput(struct DEVICEINFO *a1, __int64 a2, unsigned int a3)
+void __fastcall ProcessHidRawInput(struct DEVICEINFO *a1, void *a2, unsigned int a3)
 {
   __int64 *v6[3]; // [rsp+20h] [rbp-18h] BYREF
   char v7; // [rsp+58h] [rbp+20h] BYREF

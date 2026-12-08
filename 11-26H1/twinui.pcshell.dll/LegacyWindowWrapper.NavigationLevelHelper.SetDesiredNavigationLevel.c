@@ -26,7 +26,7 @@ __int64 __fastcall LegacyWindowWrapper::NavigationLevelHelper::SetDesiredNavigat
   int v12; // r14d
   __int32 v13; // edx
   __int32 v14; // edi
-  unsigned int v15; // esi
+  int v15; // esi
   PTP_TIMER ThreadpoolTimer; // rax
   unsigned int DebounceDurationInMilliseconds; // eax
   ThreadpoolHelpers *v18; // r9

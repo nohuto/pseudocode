@@ -11,7 +11,7 @@
 void __fastcall FinalizeKoreanImeCompStrOnMouseClick(struct tagWND *a1)
 {
   __int64 v1; // rbx
-  unsigned __int64 v2; // rcx
+  struct tagWND *v2; // rcx
   struct tagINPUT_MESSAGE_SOURCE v3; // [rsp+90h] [rbp+8h] BYREF
 
   v1 = *((_QWORD *)a1 + 2);
@@ -25,12 +25,12 @@ void __fastcall FinalizeKoreanImeCompStrOnMouseClick(struct tagWND *a1)
     }
     else
     {
-      v2 = *(_QWORD *)(v1 + 792);
+      v2 = *(struct tagWND **)(v1 + 792);
       if ( v2 )
       {
-        if ( *(char *)(*(_QWORD *)(v2 + 40) + 20LL) >= 0 )
+        if ( *(char *)(*((_QWORD *)v2 + 5) + 20LL) >= 0 )
         {
-          PostMessage(v2, 647LL, 0x20uLL, 0LL);
+          PostMessage(v2, 0x287u, 0x20uLL, 0LL);
         }
       }
     }

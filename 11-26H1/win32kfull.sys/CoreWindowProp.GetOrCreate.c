@@ -10,13 +10,13 @@
  *     _guard_dispatch_icall
  */
 
-__int64 __fastcall CoreWindowProp::GetOrCreate(struct tagWND *a1, struct CoreWindowProp **a2, __int64 a3, __int64 a4)
+__int64 __fastcall CoreWindowProp::GetOrCreate(struct tagWND *a1, struct CoreWindowProp **a2)
 {
   int Window; // ebx
 
   *a2 = 0LL;
   Window = 0;
-  if ( !(unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, (__int64 *)a2, a3, a4) )
+  if ( !(unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, (__int64 *)a2) )
   {
     Window = CWindowProp::CreateWindowProp<CoreWindowProp>((__int64 *)a2);
     if ( Window >= 0 && !(unsigned int)CWindowProp::SetProp(*a2, (__int64)a1) )

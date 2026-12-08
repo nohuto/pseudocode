@@ -11,32 +11,33 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-char __fastcall zzzSetSystemCursor(struct tagCURSOR *a1, __int16 a2, __int64 a3)
+char __fastcall zzzSetSystemCursor(struct tagCURSOR *a1, __int64 a2)
 {
-  unsigned int v4; // esi
-  __int64 v5; // rbx
-  __int16 v7; // dx
-  int v8; // ecx
-  __int64 v9; // r8
-  __int64 v11; // rdi
-  __int64 v12; // rbx
-  struct tagTHREADINFO *v13; // rax
-  __int64 v14; // rdx
+  __int16 v2; // bp
+  unsigned int v3; // esi
+  __int64 v4; // rbx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v9; // rdi
+  __int64 v10; // rbx
+  struct tagTHREADINFO *v11; // rax
+  __int64 v12; // rdx
   ULONG_PTR BugCheckParameter3[5]; // [rsp+20h] [rbp-28h] BYREF
 
-  v4 = 0;
-  v5 = 0LL;
+  v2 = a2;
+  v3 = 0;
+  v4 = 0LL;
   do
   {
-    if ( *(_WORD *)(W32GetUserSessionState((_DWORD)a1, a2, a3) + v5 + 23040) == a2 )
+    if ( *(_WORD *)(W32GetUserSessionState(a1, a2) + v4 + 23040) == v2 )
     {
       goto LABEL_5;
     }
-    ++v4;
-    v5 += 552LL;
+    ++v3;
+    v4 += 552LL;
   }
-  while ( v4 < 0x13 );
-  if ( v4 == 19 )
+  while ( v3 < 0x13 );
+  if ( v3 == 19 )
   {
     return 0;
   }
@@ -50,11 +51,11 @@ LABEL_5:
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1827);
     return 0;
   }
-  v11 = *((_QWORD *)a1 + 6);
-  v12 = *(_QWORD *)(W32GetUserSessionState(v8, v7, v9) + 552LL * v4 + 23048);
-  v13 = PtiCurrent();
-  Win32HM_LockIntoThread<1>((__int64)v13, v12, (__int64 *)BugCheckParameter3);
-  zzzInternalSetSystemCursor(v11, v4, 0LL, 3LL);
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v14);
+  v9 = *((_QWORD *)a1 + 6);
+  v10 = *(_QWORD *)(W32GetUserSessionState(v7, v6) + 552LL * v3 + 23048);
+  v11 = PtiCurrent();
+  Win32HM_LockIntoThread<1>((__int64)v11, v10, (__int64 *)BugCheckParameter3);
+  zzzInternalSetSystemCursor(v9, v3, 0LL, 3);
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v12);
   return 1;
 }

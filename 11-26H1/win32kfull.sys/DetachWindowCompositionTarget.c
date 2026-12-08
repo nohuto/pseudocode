@@ -23,7 +23,6 @@ __int64 __fastcall DetachWindowCompositionTarget(__int64 a1, unsigned int a2)
   __int64 v15; // r9
   _KPROCESS *CurrentProcess; // rbx
   __int64 v17; // rdx
-  __int64 v18; // r8
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = EnterCrit(0LL, 0LL);
@@ -39,7 +38,7 @@ __int64 __fastcall DetachWindowCompositionTarget(__int64 a1, unsigned int a2)
     CurrentProcess = (_KPROCESS *)PsGetCurrentProcess(v13, v12, v14, v15);
     if ( CurrentProcess == PsGetThreadProcess(*v8[2]) )
     {
-      v9 = (unsigned int)_DetachWindowCompositionTarget((struct tagWND *)v8, a2, v18) == 0 ? 0xC0000225 : 0;
+      v9 = (unsigned int)_DetachWindowCompositionTarget((struct tagWND *)v8, a2) == 0 ? 0xC0000225 : 0;
     }
     else
     {

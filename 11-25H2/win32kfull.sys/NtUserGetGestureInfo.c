@@ -66,7 +66,7 @@ LABEL_3:
   v9 = *((_QWORD *)v5 + 152);
   if ( v9 == a1 && !*(_DWORD *)(v12 + 80) )
   {
-    FreeGestureInfo(v9, 1LL);
+    FreeGestureInfo(v9);
     *((_QWORD *)v5 + 152) = 0LL;
   }
 LABEL_17:

@@ -26,7 +26,7 @@ __int64 __fastcall WbHeapExecutionUnloadModule(__int64 a1, __int64 a2)
   v3 = (unsigned __int64 *)(a1 + 48);
   --CurrentThread->SpecialApcDisable;
   v6 = 0;
-  v7 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 48, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
@@ -43,7 +43,7 @@ __int64 __fastcall WbHeapExecutionUnloadModule(__int64 a1, __int64 a2)
     {
       if ( *(_QWORD *)(v10 + 64) == a2 )
       {
-        v6 = sub_140A6C5BC(a1 + 8, 0LL, 0, i, 0LL);
+        v6 = sub_140A6C5BC(a1 + 8, 0LL, 0LL, i, 0LL);
         if ( v6 >= 0 )
         {
           sub_14090A6A4(a1, v10);

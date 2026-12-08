@@ -21,14 +21,13 @@ bool __fastcall std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::eq
         __int64 a2,
         __int64 a3)
 {
-  __int64 v3; // rax
-  __int64 v4; // rdx
-  const wchar_t *v5; // rax
-  __int64 v6; // rdx
-  const wchar_t *v7; // r8
-  __int64 v8; // r9
+  __int64 v3; // rdx
+  const wchar_t *v4; // rax
+  __int64 v5; // rdx
+  const wchar_t *v6; // r8
+  __int64 v7; // r9
 
-  v3 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3, a2, a3, *(_QWORD *)(a3 + 16));
-  v5 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v4, v4, v3);
-  return !std::_Traits_equal<std::char_traits<unsigned short>>(v5, *(_QWORD *)(v6 + 16), v7, v8);
+  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
+  v4 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v3);
+  return !std::_Traits_equal<std::char_traits<unsigned short>>(v4, *(_QWORD *)(v5 + 16), v6, v7);
 }

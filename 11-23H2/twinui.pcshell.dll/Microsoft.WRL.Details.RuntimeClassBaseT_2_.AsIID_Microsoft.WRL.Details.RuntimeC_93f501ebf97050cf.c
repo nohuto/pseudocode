@@ -29,7 +29,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   int v17; // ebx
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_389221b7_bf28_4d25_9501_b4491d822be1)
       || InlineIsEqualGUID(v6, &GUID_49484dfc_13ca_4d28_aa1b_981c61ed37c9) )
@@ -43,14 +43,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
       v8 = v12 + 8;
       goto LABEL_12;
     }
-    if ( InlineIsEqualGUID(v10, &GUID_24d6236f_83b7_4abc_b7a9_082c901b9839, v11, v12 + 120) )
+    if ( InlineIsEqualGUID(v10, &GUID_24d6236f_83b7_4abc_b7a9_082c901b9839) )
     {
 LABEL_11:
       *v7 = v8;
       v17 = 0;
       goto LABEL_12;
     }
-    if ( !InlineIsEqualGUID(v13, &GUID_86fb57a6_3c81_4f40_a971_6280be4e526e, v7, v8 + 8) )
+    if ( !InlineIsEqualGUID(v13, &GUID_86fb57a6_3c81_4f40_a971_6280be4e526e) )
     {
       if ( !InlineIsEqualGUID(v14, &GUID_b9e5e94d_233e_49ab_af5c_2b4541c3aade) )
       {

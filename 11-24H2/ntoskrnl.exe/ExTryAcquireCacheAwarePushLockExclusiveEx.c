@@ -30,7 +30,7 @@ char __fastcall ExTryAcquireCacheAwarePushLockExclusiveEx(
   }
   else
   {
-    v5 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 1LL);
+    v5 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
   }
   while ( (unsigned __int64)v4 < v3 )
   {

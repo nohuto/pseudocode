@@ -133,7 +133,7 @@ void __fastcall RssRunLoadDistribution(ULONG BitNumber, char a2)
     }
     if ( *(_DWORD *)(v10 + 132) == 5 )
     {
-      if ( *(_DWORD *)(v10 + 56) <= (unsigned int)RssMaximumInitialProcessors(*((_DWORD **)v3 + 3), 0LL) )
+      if ( *(_DWORD *)(v10 + 56) <= (unsigned int)RssMaximumInitialProcessors(*((_DWORD **)v3 + 3)) )
       {
         v47 = v11;
       }

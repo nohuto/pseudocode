@@ -15,44 +15,42 @@
 
 char __fastcall KiProcessNMI(__int64 a1, __int64 a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  int v6; // eax
+  int v4; // eax
   unsigned int Number; // esi
-  __int64 v8; // rdx
-  _QWORD *v9; // rbx
-  char v10; // di
-  char v11; // al
+  __int64 v6; // rdx
+  _QWORD *v7; // rbx
+  char v8; // di
+  char v9; // al
 
   guard_dispatch_icall_no_overrides(0LL);
   if ( (KiSpeculationFeatures & 0x20000000000LL) != 0 )
   {
-    KiFlushCurrentRsb(v5, v4);
+    KiFlushCurrentRsb();
   }
   _mm_lfence();
-  LOBYTE(v6) = KiCheckForFreezeExecution(a1, a2);
-  if ( !(_BYTE)v6 )
+  LOBYTE(v4) = KiCheckForFreezeExecution(a1, a2);
+  if ( !(_BYTE)v4 )
   {
     Number = KeGetCurrentPrcb()->Number;
-    v6 = KeInterlockedSetProcessorAffinityEx((__int64)&KiNmiInProgress, Number);
-    if ( !v6 )
+    v4 = KeInterlockedSetProcessorAffinityEx((__int64)&KiNmiInProgress, Number);
+    if ( !v4 )
     {
       guard_dispatch_icall_no_overrides(1LL);
-      v9 = KiNmiCallbackListHead;
-      v10 = 0;
+      v7 = KiNmiCallbackListHead;
+      v8 = 0;
       if ( !KiNmiCallbackListHead )
       {
         goto LABEL_10;
       }
       do
       {
-        LOBYTE(v8) = v10;
-        v11 = guard_dispatch_icall_no_overrides(v9[2], v8);
-        v9 = (_QWORD *)*v9;
-        v10 |= v11;
+        LOBYTE(v6) = v8;
+        v9 = guard_dispatch_icall_no_overrides(v7[2], v6);
+        v7 = (_QWORD *)*v7;
+        v8 |= v9;
       }
-      while ( v9 );
-      if ( !v10 )
+      while ( v7 );
+      if ( !v8 )
       {
 LABEL_10:
         while ( !KxTryToAcquireSpinLock((volatile signed __int32 *)&KiNMILock) )
@@ -64,12 +62,12 @@ LABEL_10:
           while ( KiNMILock );
         }
         _InterlockedCompareExchange(&KiBugCheckActive, 1, 0);
-        HalHandleNMI(0LL);
+        HalHandleNMI();
         _InterlockedCompareExchange(&KiBugCheckActive, 0, 1);
         KxReleaseSpinLock(&KiNMILock);
       }
-      LOBYTE(v6) = KeInterlockedClearProcessorAffinityEx((__int64)&KiNmiInProgress, Number);
+      LOBYTE(v4) = KeInterlockedClearProcessorAffinityEx((__int64)&KiNmiInProgress, Number);
     }
   }
-  return v6;
+  return v4;
 }

@@ -153,7 +153,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
   __int64 v73; // [rsp+48h] [rbp-B8h] BYREF
   char v74; // [rsp+50h] [rbp-B0h]
   __int128 v75; // [rsp+60h] [rbp-A0h] BYREF
-  const unsigned __int16 *v76; // [rsp+70h] [rbp-90h] BYREF
+  const WCHAR *v76; // [rsp+70h] [rbp-90h] BYREF
   PVOID v77; // [rsp+78h] [rbp-88h] BYREF
   volatile signed __int32 *v78; // [rsp+80h] [rbp-80h] BYREF
   volatile signed __int32 *v79[2]; // [rsp+88h] [rbp-78h] BYREF
@@ -173,7 +173,7 @@ void __fastcall UndockedSearchAppExperienceManager::ActivateAppAsync(
   v76 = winrt::hstring::c_str(a4);
   SearchAppExperienceManagerTelemetry::UndockedSearchAppExperienceManager_ActivateAppAsync<bool &,unsigned short const *,enum winrt::WindowsUdk::UI::Shell::SearchAppActivationMode &,enum Windows::Internal::Shell::Experience::ShellExperienceViewFocusOptions &>(
     (unsigned __int8 *)&v73,
-    (__int64 *)&v76,
+    &v76,
     &a5,
     (unsigned int *)&v77);
   tip2::tip_test<tip2::details::merged_data<_tip_SearchFullActivationTest,_tip_SearchFullActivationTest>>::watch_errors(

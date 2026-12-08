@@ -258,7 +258,7 @@ LABEL_55:
           }
           v38 = v56[0];
           (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v56[0] + 16LL))(v56[0], 0LL);
-          CMILMatrix::InferAffineMatrix((CMILMatrix *)&v61, (__int64)&v67, (__int64)&v73);
+          CMILMatrix::InferAffineMatrix((CMILMatrix *)&v61);
           v39 = CDrawingContext::PushTransformInternal(a2, 0LL, (const struct CMILMatrix *)&v61, 0, 1);
           if ( v39 < 0 )
           {

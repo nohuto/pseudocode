@@ -122,7 +122,7 @@ unsigned __int64 __fastcall MiInitializeImageProtos(__int64 a1, __int64 a2)
                 v14 = MmMapLockedPagesSpecifyCache((PMDL)a2, 0, MmCached, 0LL, 0, 0xC0000020);
               }
               v15 = MiMapPageInHyperSpaceWorker(PageForHeader, 0LL, 0x80000000LL);
-              KeCopyPageNoOverride(v15, (__int64)v14 + v10, 1LL);
+              KeCopyPageNoOverride(v15, (__int64)v14 + v10);
               v12 = v28;
               if ( v28 > v22 )
               {

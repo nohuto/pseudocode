@@ -114,7 +114,7 @@ FatalListEntryError_13:
   }
   if ( v13 )
   {
-    MiDecommitRegion(BugCheckParameter2, a3, a3 + a4 - 1);
+    MiDecommitRegion(BugCheckParameter2, a3);
   }
 LABEL_19:
   UNLOCK_PAGE_TABLE_COMMITMENT((__int64)CurrentThread, Process);

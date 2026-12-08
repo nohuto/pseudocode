@@ -33,13 +33,11 @@ __int64 __fastcall VIDMM_PROCESS::Init(struct VIDMM_PARTITION **this, struct DXG
   unsigned __int64 MaximumGlobalAdapterCount; // kr00_8
   struct VIDMM_PARTITION *v17; // rax
   int v18; // eax
-  __int64 v20; // rdi
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  const wchar_t *v23; // r9
-  __int64 v24; // rax
-  __int64 v25; // rax
-  VIDMM_PROCESS_HEAP *v26; // rax
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  __int64 v22; // rax
+  __int64 v23; // rax
+  VIDMM_PROCESS_HEAP *v24; // rax
   _KAPC_STATE ApcState; // [rsp+50h] [rbp-48h] BYREF
 
   v2 = 0;
@@ -76,34 +74,32 @@ __int64 __fastcall VIDMM_PROCESS::Init(struct VIDMM_PARTITION **this, struct DXG
   if ( !v8 )
   {
     _InterlockedIncrement(&dword_1C0076818);
-    v20 = 218LL;
     WdLogSingleEntry1(6LL, 218LL);
-    v23 = L"Couldn't allocate process fence storage.";
 LABEL_29:
-    DxgkLogInternalTriageEvent(v21, 262145LL, v22, (__int64)v23, v20, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v20, 262145LL, v21);
     return 3221225495LL;
   }
   v9 = *((_DWORD *)a2 + 106);
   if ( (v9 & 0x100) != 0 )
   {
-    v24 = *(_QWORD *)(*((_QWORD *)a2 + 76) + 64LL);
-    if ( v24 )
+    v22 = *(_QWORD *)(*((_QWORD *)a2 + 76) + 64LL);
+    if ( v22 )
     {
-      v25 = *(_QWORD *)(v24 + 8);
+      v23 = *(_QWORD *)(v22 + 8);
     }
     else
     {
-      v25 = 0LL;
+      v23 = 0LL;
     }
-    this[3] = *(struct VIDMM_PARTITION **)(v25 + 24);
+    this[3] = *(struct VIDMM_PARTITION **)(v23 + 24);
     goto LABEL_15;
   }
   if ( !dword_1C0076478 && (v9 & 0x80) == 0 )
   {
-    v26 = (VIDMM_PROCESS_HEAP *)operator new(0x140uLL, 0x30316956u, POOL_FLAG_NON_PAGED);
-    if ( v26 )
+    v24 = (VIDMM_PROCESS_HEAP *)operator new(0x140uLL, 0x30316956u, POOL_FLAG_NON_PAGED);
+    if ( v24 )
     {
-      v11 = VIDMM_PROCESS_HEAP::VIDMM_PROCESS_HEAP(v26);
+      v11 = VIDMM_PROCESS_HEAP::VIDMM_PROCESS_HEAP(v24);
       goto LABEL_13;
     }
 LABEL_37:
@@ -121,9 +117,7 @@ LABEL_13:
   if ( !v11 )
   {
     _InterlockedIncrement(&dword_1C0076864);
-    v20 = 253LL;
     WdLogSingleEntry1(6LL, 253LL);
-    v23 = L"Couldn't allocate memory process heap manager.";
     goto LABEL_29;
   }
   v12 = *this;
@@ -150,9 +144,7 @@ LABEL_15:
   if ( !v17 )
   {
     _InterlockedIncrement(&dword_1C0076808);
-    v20 = 288LL;
     WdLogSingleEntry1(6LL, 288LL);
-    v23 = L"Couldn't allocate memory for adapter info array.";
     goto LABEL_29;
   }
   if ( (*((_DWORD *)a2 + 106) & 2) != 0 )

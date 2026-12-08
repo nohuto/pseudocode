@@ -21,15 +21,13 @@ __int64 __fastcall NtUserSetWindowBand(__int64 a1, _QWORD *a2, int a3)
   int v10; // edi
   __int64 v11; // rbp
   __int64 v12; // rdx
-  int v13; // ecx
-  __int64 v14; // r8
-  char v15; // r14
+  __int64 v13; // rcx
+  char v14; // r14
   __int64 UserSessionState; // rax
-  __int64 v17; // r9
-  int v18; // ecx
-  int v19; // eax
-  __int64 v20; // rdx
-  ULONG_PTR v22[2]; // [rsp+20h] [rbp-38h] BYREF
+  int v16; // ecx
+  int v17; // eax
+  __int64 v18; // rdx
+  ULONG_PTR v20[2]; // [rsp+20h] [rbp-38h] BYREF
   ULONG_PTR BugCheckParameter3[5]; // [rsp+30h] [rbp-28h] BYREF
 
   v6 = EnterCrit(0LL, 1LL);
@@ -42,11 +40,11 @@ __int64 __fastcall NtUserSetWindowBand(__int64 a1, _QWORD *a2, int a3)
     v8 = *(_WORD *)(v9 + 42) & 0x2FFF;
     if ( (_DWORD)v8 != 669 && (_DWORD)v8 != 671 )
     {
-      Win32HM_LockIntoThread<0>(v6, v7, v22);
-      v15 = 1;
+      Win32HM_LockIntoThread<0>(v6, v7, v20);
+      v14 = 1;
       if ( (unsigned __int64)a2 - 2 > 0xFFFFFFFFFFFFFFFBuLL )
       {
-        v15 = 0;
+        v14 = 0;
       }
       else
       {
@@ -56,10 +54,10 @@ __int64 __fastcall NtUserSetWindowBand(__int64 a1, _QWORD *a2, int a3)
           goto LABEL_17;
         }
       }
-      UserSessionState = W32GetUserSessionState(v13, v12, v14);
-      if ( GetProp(v11, *(unsigned __int16 *)(UserSessionState + 42538), 1LL, v17) )
+      UserSessionState = W32GetUserSessionState(v13, v12);
+      if ( GetProp(v11, *(unsigned __int16 *)(UserSessionState + 42538), 1u) )
       {
-        v18 = 5;
+        v16 = 5;
       }
       else
       {
@@ -67,20 +65,20 @@ __int64 __fastcall NtUserSetWindowBand(__int64 a1, _QWORD *a2, int a3)
         {
           BugCheckParameter3[1] = 0LL;
           BugCheckParameter3[0] = -1LL;
-          if ( v15 )
+          if ( v14 )
           {
             Win32HM_LockIntoThread<1>(v6, (__int64)a2, (__int64 *)BugCheckParameter3);
           }
-          v19 = IsImmersiveBroker(*(_QWORD *)(v6 + 456));
-          v10 = xxxSetWindowBand(v11, a2, a3, v19 != 0 ? 3 : 1);
-          Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v20);
+          v17 = IsImmersiveBroker(*(_QWORD *)(v6 + 456));
+          v10 = xxxSetWindowBand(v11, a2, a3, v17 != 0 ? 3 : 1);
+          Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v18);
           goto LABEL_17;
         }
-        v18 = 87;
+        v16 = 87;
       }
-      UserSetLastError(v18);
+      UserSetLastError(v16);
 LABEL_17:
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v22, v12);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v20, v12);
     }
   }
   UserSessionSwitchLeaveCrit(v9, v8);

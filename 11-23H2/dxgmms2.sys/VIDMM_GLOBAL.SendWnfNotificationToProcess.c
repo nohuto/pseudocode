@@ -24,7 +24,7 @@ __int64 __fastcall VIDMM_GLOBAL::SendWnfNotificationToProcess(
   ProcessHandle = 0LL;
   if ( (*(_DWORD *)(v4 + 424) & 0x100) != 0 )
   {
-    return SendWnfNotificationToVmProcess(v4, (__int64)a1, (__int64)a3, (__int64)a3);
+    return SendWnfNotificationToVmProcess(v4);
   }
   ClientId.UniqueThread = 0LL;
   if ( (*(_BYTE *)(v4 + 424) & 1) != 0 )
@@ -44,15 +44,7 @@ __int64 __fastcall VIDMM_GLOBAL::SendWnfNotificationToProcess(
   if ( updated < 0 )
   {
     WdLogSingleEntry1(1LL, (__int64)ClientId.UniqueProcess);
-    DxgkLogInternalTriageEvent(
-      (__int64)ClientId.UniqueProcess,
-      0x40000LL,
-      v8,
-      (__int64)L"Failed to open process handle for process id 0x%I64x",
-      (__int64)ClientId.UniqueProcess,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent((__int64)ClientId.UniqueProcess, 0x40000LL, v8);
   }
   else
   {

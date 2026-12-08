@@ -44,18 +44,17 @@ __int64 __fastcall MiBuildImageControlArea(
   unsigned int i; // r9d
   int v30; // ebx
   unsigned __int64 v32; // rdx
-  __int64 v33; // rax
   __int64 DemandZeroPte; // rax
-  __int64 v35; // rdx
-  __int64 v36; // r11
-  unsigned int v37; // r9d
-  unsigned int v38; // r8d
-  __int64 v39; // r9
-  __int64 v40; // rcx
-  __int64 v41; // [rsp+30h] [rbp-48h]
-  int v43; // [rsp+90h] [rbp+18h]
+  __int64 v34; // rdx
+  __int64 v35; // r11
+  unsigned int v36; // r9d
+  unsigned int v37; // r8d
+  __int64 v38; // r9
+  __int64 v39; // rcx
+  __int64 v40; // [rsp+30h] [rbp-48h]
+  int v42; // [rsp+90h] [rbp+18h]
 
-  v43 = *(unsigned __int16 *)(a4 + 2);
+  v42 = *(unsigned __int16 *)(a4 + 2);
   v9 = (*(_DWORD *)(a3 + 16) >> 12) + (unsigned int)((*(_DWORD *)(a3 + 16) & 0xFFF) != 0);
   if ( !(_DWORD)v9 )
   {
@@ -75,7 +74,7 @@ __int64 __fastcall MiBuildImageControlArea(
     Pool[14] |= 0x20u;
     v15 = (char *)&Pool[v12 + 32];
     *((_QWORD *)Pool + 12) = v15;
-    v41 = (__int64)v15;
+    v40 = (__int64)v15;
     *((_QWORD *)v15 + 3) = *((_QWORD *)v15 + 3) & 0xFFFFFFFFFFFFFFF8uLL | 2;
     v16 = (__int64 *)MiAllocatePool(0x112uLL, 8 * v9, 1951624525);
     v17 = v16;
@@ -200,29 +199,29 @@ __int64 __fastcall MiBuildImageControlArea(
     v19[123] |= 8u;
     v19[122] = 1;
     v14[40] = ((v32 & 0x1FF) << 20) | 0xE;
-    v33 = MiMakeSubsectionPte((__int64)(v14 + 32));
-    DemandZeroPte = MiMakeDemandZeroPte(7, v33);
-    v38 = v37;
-    v39 = v36;
+    MiMakeSubsectionPte((__int64)(v14 + 32));
+    DemandZeroPte = MiMakeDemandZeroPte(7);
+    v37 = v36;
+    v38 = v35;
     do
     {
-      v40 = DemandZeroPte;
-      if ( v38 < *a6 )
+      v39 = DemandZeroPte;
+      if ( v37 < *a6 )
       {
-        v40 = v35;
+        v39 = v34;
       }
-      v38 += 4096;
-      *v17++ = v40;
-      --v39;
+      v37 += 4096;
+      *v17++ = v39;
+      --v38;
     }
-    while ( v39 );
-    *((_QWORD *)v19 + 6) = v36;
+    while ( v38 );
+    *((_QWORD *)v19 + 6) = v35;
     v17 -= v9;
 LABEL_20:
-    v30 = MiParseImageSectionHeaders(a5, (__int64 *)v14, a2, v43, a3, v9);
+    v30 = MiParseImageSectionHeaders(a5, (__int64 *)v14, a2, v42, a3, v9);
     if ( v30 >= 0 )
     {
-      MiUpdateSystemProtoPtesTree(v41, 1);
+      MiUpdateSystemProtoPtesTree(v40, 1);
       *a7 = v14;
       return 0LL;
     }

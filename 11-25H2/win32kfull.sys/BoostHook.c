@@ -12,37 +12,41 @@
 
 char __fastcall BoostHook(__int64 a1, __int64 a2)
 {
-  PETHREAD *v2; // r13
+  __int64 v2; // r13
   unsigned int HookPriorityFloor; // eax
   __int64 v5; // r10
   char v6; // r15
   unsigned int v7; // edi
   char v8; // r8
   char v9; // al
-  __int64 v11; // rax
-  char v12; // bl
-  char v13; // si
-  __int64 v14; // rax
-  char v15; // bp
+  __int64 v11; // rdx
+  __int64 v12; // rax
+  __int64 v13; // rdx
+  char v14; // bl
+  char v15; // si
+  __int64 v16; // rax
+  char v17; // bp
+  __int64 v18; // rdx
   __int64 UserSessionState; // rax
-  char v17; // al
-  char v18; // r12
-  __int64 v19; // rax
-  __int64 v20; // [rsp+20h] [rbp-88h]
-  __int64 v21; // [rsp+28h] [rbp-80h]
-  __int64 v22; // [rsp+38h] [rbp-70h]
-  unsigned int v23; // [rsp+60h] [rbp-48h]
-  char v24; // [rsp+B8h] [rbp+10h]
-  char v25; // [rsp+B8h] [rbp+10h]
-  char v26; // [rsp+C8h] [rbp+20h]
+  char v20; // al
+  char v21; // r12
+  __int64 v22; // rdx
+  __int64 v23; // rax
+  __int64 v24; // [rsp+20h] [rbp-88h]
+  __int64 v25; // [rsp+28h] [rbp-80h]
+  __int64 v26; // [rsp+38h] [rbp-70h]
+  unsigned int v27; // [rsp+60h] [rbp-48h]
+  char v28; // [rsp+B8h] [rbp+10h]
+  char v29; // [rsp+B8h] [rbp+10h]
+  char v30; // [rsp+C8h] [rbp+20h]
 
-  v2 = *(PETHREAD **)(a2 + 16);
+  v2 = *(_QWORD *)(a2 + 16);
   if ( (dword_140377E94[*(int *)(a2 + 48)] & 0x20) == 0 )
   {
     return 0;
   }
   HookPriorityFloor = GetHookPriorityFloor(a2);
-  v23 = HookPriorityFloor;
+  v27 = HookPriorityFloor;
   v6 = 1;
   v7 = HookPriorityFloor;
   if ( (v8 & 1) == 0 && !(unsigned __int8)tagTHREADINFO::IsPriorityFloorSet(v5, HookPriorityFloor) )
@@ -53,26 +57,26 @@ char __fastcall BoostHook(__int64 a1, __int64 a2)
     {
       v6 = 0;
     }
-    v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      PsGetThreadId(*v2);
-      UserSessionState = W32GetUserSessionState();
+      PsGetThreadId(*(PETHREAD *)v2);
+      UserSessionState = W32GetUserSessionState(*(_QWORD *)(v2 + 464), v18);
       WPP_RECORDER_AND_TRACE_SF_DDd(
         WPP_GLOBAL_Control->Logger,
         v6,
-        v15,
+        v17,
         *(void **)(UserSessionState + 56744),
-        v20,
-        v21,
+        v24,
+        v25,
         0x1Fu,
-        v22);
+        v26);
     }
     return 0;
   }
   if ( (*(_DWORD *)(a2 + 64) & 0x2000) != 0 )
   {
-    if ( !(unsigned __int8)tagTHREADINFO::IsPriorityFloorSet((__int64)v2, v7) )
+    if ( !(unsigned __int8)tagTHREADINFO::IsPriorityFloorSet(v2, v7) )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 1481);
     }
@@ -83,25 +87,25 @@ char __fastcall BoostHook(__int64 a1, __int64 a2)
     ++*(_BYTE *)(a2 + 96);
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
-      || (v17 = 1, WPP_GLOBAL_Control->Level < 4u) )
+      || (v20 = 1, WPP_GLOBAL_Control->Level < 4u) )
     {
-      v17 = 0;
+      v20 = 0;
     }
-    v25 = v17;
-    v18 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v17 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v29 = v20;
+    v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v20 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      PsGetThreadId(*v2);
-      v19 = W32GetUserSessionState();
+      PsGetThreadId(*(PETHREAD *)v2);
+      v23 = W32GetUserSessionState(*(_QWORD *)(v2 + 464), v22);
       WPP_RECORDER_AND_TRACE_SF_dDDd(
         WPP_GLOBAL_Control->Logger,
-        v25,
-        v18,
-        *(void **)(v19 + 56744),
-        v20,
+        v29,
         v21,
+        *(void **)(v23 + 56744),
+        v24,
+        v25,
         0x23u,
-        v22);
+        v26);
     }
   }
   else
@@ -116,44 +120,44 @@ char __fastcall BoostHook(__int64 a1, __int64 a2)
     {
       v9 = 0;
     }
-    v24 = v9;
-    v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v28 = v9;
+    v30 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      PsGetThreadId(*v2);
-      v11 = W32GetUserSessionState();
-      WPP_RECORDER_AND_TRACE_SF_DDd(WPP_GLOBAL_Control->Logger, v24, v26, *(void **)(v11 + 56744), v20, v21, 0x20u, v22);
-      v7 = v23;
+      PsGetThreadId(*(PETHREAD *)v2);
+      v12 = W32GetUserSessionState(*(_QWORD *)(v2 + 464), v11);
+      WPP_RECORDER_AND_TRACE_SF_DDd(WPP_GLOBAL_Control->Logger, v28, v30, *(void **)(v12 + 56744), v24, v25, 0x20u, v26);
+      v7 = v27;
     }
     *(_DWORD *)(a2 + 64) |= 0x2000u;
     *(_BYTE *)(a2 + 96) = 1;
-    if ( !(unsigned __int8)tagTHREADINFO::IsPriorityFloorSet((__int64)v2, v7) )
+    if ( !(unsigned __int8)tagTHREADINFO::IsPriorityFloorSet(v2, v7) )
     {
-      if ( (unsigned __int8)tagTHREADINFO::IsPriorityFloorSet((__int64)v2, v7) )
+      if ( (unsigned __int8)tagTHREADINFO::IsPriorityFloorSet(v2, v7) )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 1472);
       }
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
-        || (v12 = 1, WPP_GLOBAL_Control->Level < 4u) )
+        || (v14 = 1, WPP_GLOBAL_Control->Level < 4u) )
       {
-        v12 = 0;
+        v14 = 0;
       }
-      v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v12 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v14 = W32GetUserSessionState();
+        v16 = W32GetUserSessionState(WPP_GLOBAL_Control, v13);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v12,
-          v13,
-          *(void **)(v14 + 56744),
+          v14,
+          v15,
+          *(void **)(v16 + 56744),
           4u,
           5u,
           0x22u,
           (GUID *)&WPP_597431aa48ea30a5ab90c223f5130bbf_Traceguids);
       }
-      tagTHREADINFO::SetPriorityFloor((__int64)v2, v7);
+      tagTHREADINFO::SetPriorityFloor(v2, v7);
     }
   }
   return 1;

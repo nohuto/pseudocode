@@ -51,7 +51,7 @@ LABEL_9:
   }
   if ( (*(_BYTE *)(BugCheckParameter2 + 64) & 2) != 0 )
   {
-    v4 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL);
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(1uLL);
     if ( KiIrqlFlags )

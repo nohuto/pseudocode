@@ -217,7 +217,7 @@ LABEL_52:
 LABEL_17:
   if ( a1->DeferredReadyListHead.Next )
   {
-    KiProcessThreadWaitList(a1, 1u, 0, 2);
+    KiProcessThreadWaitList(a1, 1, 0, 2);
   }
   result = KiShouldActivateHRTimerClock(*(__int64 *)&SharedUserData.InterruptTime.LowPart, qword_140C423A8);
   if ( result )

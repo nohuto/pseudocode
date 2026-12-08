@@ -52,7 +52,7 @@ LABEL_3:
   v9 = *(_QWORD *)(gptiCurrent + 1128LL);
   if ( v9 == a1 )
   {
-    FreeGestureInfo(v9, 1LL);
+    FreeGestureInfo(v9);
     *(_QWORD *)(gptiCurrent + 1128LL) = 0LL;
   }
 LABEL_11:

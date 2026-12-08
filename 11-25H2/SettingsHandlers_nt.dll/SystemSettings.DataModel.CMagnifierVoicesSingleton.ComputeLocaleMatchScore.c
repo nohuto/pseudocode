@@ -19,137 +19,123 @@ __int64 __fastcall SystemSettings::DataModel::CMagnifierVoicesSingleton::Compute
         unsigned __int16 *a2,
         unsigned __int16 *a3)
 {
-  __int64 v4; // r8
-  void **v5; // r9
-  unsigned __int16 **v6; // rax
-  _WORD *v7; // r9
-  unsigned __int16 *v8; // rdx
-  __int64 v9; // r8
-  void **v10; // r9
-  unsigned __int16 **v11; // rax
-  _WORD *v12; // r9
-  unsigned __int16 *v13; // rdx
-  void **v14; // r8
-  void **v15; // rcx
-  unsigned int v16; // ebx
-  void **v17; // r8
-  void **v18; // rcx
-  void **v19; // r8
-  void **v20; // rcx
-  __int64 v22; // [rsp+30h] [rbp-D0h] BYREF
-  __int64 v23; // [rsp+38h] [rbp-C8h] BYREF
-  void *v24[3]; // [rsp+40h] [rbp-C0h] BYREF
-  unsigned __int64 v25; // [rsp+58h] [rbp-A8h]
-  void *v26[3]; // [rsp+60h] [rbp-A0h] BYREF
-  unsigned __int64 v27; // [rsp+78h] [rbp-88h]
-  void *v28[4]; // [rsp+80h] [rbp-80h] BYREF
-  void *v29[4]; // [rsp+A0h] [rbp-60h] BYREF
-  void *v30[4]; // [rsp+C0h] [rbp-40h] BYREF
-  void *v31[4]; // [rsp+E0h] [rbp-20h] BYREF
+  unsigned __int16 **v4; // rax
+  _WORD *v5; // r9
+  unsigned __int16 *v6; // rdx
+  unsigned __int16 **v7; // rax
+  _WORD *v8; // r9
+  unsigned __int16 *v9; // rdx
+  void **v10; // r8
+  void **v11; // rcx
+  unsigned int v12; // ebx
+  void **v13; // r8
+  void **v14; // rcx
+  void **v15; // r8
+  void **v16; // rcx
+  __int64 v18; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 v19; // [rsp+38h] [rbp-C8h] BYREF
+  void *v20[3]; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned __int64 v21; // [rsp+58h] [rbp-A8h]
+  void *v22[3]; // [rsp+60h] [rbp-A0h] BYREF
+  unsigned __int64 v23; // [rsp+78h] [rbp-88h]
+  void *v24[4]; // [rsp+80h] [rbp-80h] BYREF
+  void *v25[4]; // [rsp+A0h] [rbp-60h] BYREF
+  void *v26[4]; // [rsp+C0h] [rbp-40h] BYREF
+  void *v27[4]; // [rsp+E0h] [rbp-20h] BYREF
 
-  std::wstring::wstring(v26, a2);
-  std::wstring::wstring(v24, a3);
-  v5 = v26;
-  if ( v27 > 7 )
+  std::wstring::wstring(v22, a2);
+  std::wstring::wstring(v20, a3);
+  v4 = (unsigned __int16 **)std::wstring::end(v22, &v18);
+  v6 = (unsigned __int16 *)v22;
+  if ( v23 > 7 )
   {
-    v5 = (void **)v26[0];
-  }
-  v6 = (unsigned __int16 **)std::wstring::end(v26, &v22, v4, (__int64)v5);
-  v8 = (unsigned __int16 *)v26;
-  if ( v27 > 7 )
-  {
-    v8 = (unsigned __int16 *)v26[0];
+    v6 = (unsigned __int16 *)v22[0];
   }
   std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
-    &v23,
+    &v19,
+    v6,
+    *v4,
+    v5,
+    _o_towlower);
+  v7 = (unsigned __int16 **)std::wstring::end(v20, &v19);
+  v9 = (unsigned __int16 *)v20;
+  if ( v21 > 7 )
+  {
+    v9 = (unsigned __int16 *)v20[0];
+  }
+  std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
+    &v18,
+    v9,
+    *v7,
     v8,
-    *v6,
-    v7,
     _o_towlower);
-  v10 = v24;
-  if ( v25 > 7 )
+  v10 = v20;
+  if ( v21 > 7 )
   {
-    v10 = (void **)v24[0];
+    v10 = (void **)v20[0];
   }
-  v11 = (unsigned __int16 **)std::wstring::end(v24, &v23, v9, (__int64)v10);
-  v13 = (unsigned __int16 *)v24;
-  if ( v25 > 7 )
+  v11 = v22;
+  if ( v23 > 7 )
   {
-    v13 = (unsigned __int16 *)v24[0];
+    v11 = (void **)v22[0];
   }
-  std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
-    &v22,
-    v13,
-    *v11,
-    v12,
-    _o_towlower);
-  v14 = v24;
-  if ( v25 > 7 )
+  v12 = 0;
+  if ( std::_Traits_equal<std::char_traits<unsigned short>>((__int64)v11, (__int64)v22[2], v10, (__int64)v20[2]) )
   {
-    v14 = (void **)v24[0];
-  }
-  v15 = v26;
-  if ( v27 > 7 )
-  {
-    v15 = (void **)v26[0];
-  }
-  v16 = 0;
-  if ( std::_Traits_equal<std::char_traits<unsigned short>>((__int64)v15, (__int64)v26[2], v14, (__int64)v24[2]) )
-  {
-    v16 = 100;
+    v12 = 100;
   }
   else
   {
-    std::wstring::substr((__int64)v26, v29, 0LL, 2uLL);
-    std::wstring::substr((__int64)v24, v28, 0LL, 2uLL);
-    v17 = v28;
-    if ( v28[3] > (void *)7 )
+    std::wstring::substr((__int64)v22, v25, 0LL, 2uLL);
+    std::wstring::substr((__int64)v20, v24, 0LL, 2uLL);
+    v13 = v24;
+    if ( v24[3] > (void *)7 )
     {
-      v17 = (void **)v28[0];
+      v13 = (void **)v24[0];
     }
-    v18 = v29;
-    if ( v29[3] > (void *)7 )
+    v14 = v25;
+    if ( v25[3] > (void *)7 )
     {
-      v18 = (void **)v29[0];
+      v14 = (void **)v25[0];
     }
-    if ( std::_Traits_equal<std::char_traits<unsigned short>>((__int64)v18, (__int64)v29[2], v17, (__int64)v28[2]) )
+    if ( std::_Traits_equal<std::char_traits<unsigned short>>((__int64)v14, (__int64)v25[2], v13, (__int64)v24[2]) )
     {
-      std::wstring::_Tidy_deallocate(v28);
-      std::wstring::_Tidy_deallocate(v29);
-      v16 = 20;
+      std::wstring::_Tidy_deallocate(v24);
+      std::wstring::_Tidy_deallocate(v25);
+      v12 = 20;
     }
     else
     {
-      std::wstring::substr((__int64)v26, v31, 3uLL, 2uLL);
-      std::wstring::substr((__int64)v24, v30, 3uLL, 2uLL);
-      v19 = v30;
-      if ( v30[3] > (void *)7 )
+      std::wstring::substr((__int64)v22, v27, 3uLL, 2uLL);
+      std::wstring::substr((__int64)v20, v26, 3uLL, 2uLL);
+      v15 = v26;
+      if ( v26[3] > (void *)7 )
       {
-        v19 = (void **)v30[0];
+        v15 = (void **)v26[0];
       }
-      v20 = v31;
-      if ( v31[3] > (void *)7 )
+      v16 = v27;
+      if ( v27[3] > (void *)7 )
       {
-        v20 = (void **)v31[0];
+        v16 = (void **)v27[0];
       }
-      if ( std::_Traits_equal<std::char_traits<unsigned short>>((__int64)v20, (__int64)v31[2], v19, (__int64)v30[2]) )
+      if ( std::_Traits_equal<std::char_traits<unsigned short>>((__int64)v16, (__int64)v27[2], v15, (__int64)v26[2]) )
       {
-        std::wstring::_Tidy_deallocate(v30);
-        std::wstring::_Tidy_deallocate(v31);
-        std::wstring::_Tidy_deallocate(v28);
-        std::wstring::_Tidy_deallocate(v29);
-        v16 = 10;
+        std::wstring::_Tidy_deallocate(v26);
+        std::wstring::_Tidy_deallocate(v27);
+        std::wstring::_Tidy_deallocate(v24);
+        std::wstring::_Tidy_deallocate(v25);
+        v12 = 10;
       }
       else
       {
-        std::wstring::_Tidy_deallocate(v30);
-        std::wstring::_Tidy_deallocate(v31);
-        std::wstring::_Tidy_deallocate(v28);
-        std::wstring::_Tidy_deallocate(v29);
+        std::wstring::_Tidy_deallocate(v26);
+        std::wstring::_Tidy_deallocate(v27);
+        std::wstring::_Tidy_deallocate(v24);
+        std::wstring::_Tidy_deallocate(v25);
       }
     }
   }
-  std::wstring::_Tidy_deallocate(v24);
-  std::wstring::_Tidy_deallocate(v26);
-  return v16;
+  std::wstring::_Tidy_deallocate(v20);
+  std::wstring::_Tidy_deallocate(v22);
+  return v12;
 }

@@ -70,7 +70,7 @@ __int64 __fastcall ExpWnfSubscribeNameInstance(
   if ( a7 == 1 )
   {
     v17 = (signed __int64 *)(v11 + 80);
-    v18 = KeAbPreAcquire((__int64)v17, 0LL, 0LL);
+    v18 = KeAbPreAcquire((__int64)v17, 0LL);
     if ( _InterlockedCompareExchange64(v17, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v17, 0, v18, (__int64)v17);
@@ -127,7 +127,7 @@ __int64 __fastcall ExpWnfSubscribeNameInstance(
     }
   }
   v23 = (unsigned __int64 *)(v11 + 80);
-  v24 = KeAbPreAcquire((__int64)v23, 0LL, 0LL);
+  v24 = KeAbPreAcquire((__int64)v23, 0LL);
   v25 = v24;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v23, 0LL) )
   {
@@ -138,7 +138,7 @@ __int64 __fastcall ExpWnfSubscribeNameInstance(
     *((_BYTE *)v25 + 10) = 1;
   }
   v26 = (volatile signed __int64 *)(a1 + 112);
-  v27 = (char *)KeAbPreAcquire(a1 + 112, 0LL, 0LL);
+  v27 = (char *)KeAbPreAcquire(a1 + 112, 0LL);
   v28 = _interlockedbittestandset64((volatile signed __int32 *)(a1 + 112), 0LL);
   v42 = v27;
   if ( v28 )

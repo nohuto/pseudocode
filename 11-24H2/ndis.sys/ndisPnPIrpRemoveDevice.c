@@ -71,7 +71,7 @@ __int64 __fastcall ndisPnPIrpRemoveDevice(
   while ( v11 != InterlockedFlags );
   if ( (InterlockedFlags & 0x200) == 0 )
   {
-    NdisTraceLoggingDeviceRemoved((__int64)a2, 4u);
+    NdisTraceLoggingDeviceRemoved((__int64)a2, 4LL);
     ndisPowerSaveStop(a2, 2);
     ndisWaitForKernelObject(&a2->PowerD0CompleteEvent);
     if ( (a2->PnPFlags & 0x100) == 0 && a2->CurrentDevicePowerState > PowerDeviceD0 )

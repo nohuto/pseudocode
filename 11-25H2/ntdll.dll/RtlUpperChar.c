@@ -13,7 +13,7 @@ CHAR RtlUpperChar(CHAR Character)
 {
   CHAR v1; // cl
 
-  RtlpIsUtf8Process(Character);
+  RtlpIsUtf8Process();
   if ( (unsigned __int8)(v1 - 97) <= 0x19u )
   {
     return v1 ^ 0x20;

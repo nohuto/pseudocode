@@ -1103,7 +1103,7 @@ LABEL_238:
       v120 = 93LL;
       goto LABEL_217;
     }
-    v135 = StreamHelper_Write<short>(v132, 0LL, (__int64 *)a2, 0LL, 0LL);
+    v135 = StreamHelper_Write<short>(v132, 0LL, (__int64 *)a2);
     v113 = v135;
     if ( v135 < 0 )
     {

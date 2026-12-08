@@ -34,26 +34,25 @@ void __fastcall WfpAlepAuthorizeSendSecureCompletion(char *Entry, int a2)
   int v14; // r12d
   int v15; // r12d
   char v16; // si
-  __int64 v17; // r8
-  int v18; // ebp
-  char v19; // al
-  __int64 v20; // r9
-  __int64 v21; // rcx
+  int v17; // ebp
+  char v18; // al
+  __int64 v19; // r9
+  __int64 v20; // rcx
   _LOOKASIDE_LIST_EX *ListIndex; // rax
-  unsigned int v23; // [rsp+C0h] [rbp+8h] BYREF
-  char v24; // [rsp+C8h] [rbp+10h] BYREF
-  __int64 v25; // [rsp+D0h] [rbp+18h] BYREF
+  int v22; // [rsp+C0h] [rbp+8h] BYREF
+  char v23; // [rsp+C8h] [rbp+10h] BYREF
+  __int64 v24; // [rsp+D0h] [rbp+18h] BYREF
 
   v2 = *((_QWORD *)Entry + 2);
   v3 = 0LL;
-  v23 = 0;
+  v22 = 0;
   v4 = a2;
   v6 = *(_QWORD *)(v2 + 496);
   v7 = *(_WORD *)(v2 + 60);
   v8 = *(_DWORD *)(v2 + 40);
   v9 = *(_DWORD *)(v2 + 44);
   if ( a2 < 0
-    || ((v24 = 0, v10 = (unsigned int *)(Entry + 226), v11 = (const UCHAR *)(Entry + 226), v7 != 2)
+    || ((v23 = 0, v10 = (unsigned int *)(Entry + 226), v11 = (const UCHAR *)(Entry + 226), v7 != 2)
       ? (v12 = Ipv6AddressType(v11))
       : (v12 = Ipv4AddressType(v11)),
         (v4 = WfpAleConnectCompletionNotification(
@@ -69,8 +68,8 @@ void __fastcall WfpAlepAuthorizeSendSecureCompletion(char *Entry, int a2)
                 1,
                 (__int64)(Entry + 244),
                 0LL,
-                &v24),
-         v3 = WfpAleAcquireStackEndpoint((_DWORD *)v6, (int *)&v23),
+                &v23),
+         v3 = WfpAleAcquireStackEndpoint((_DWORD *)v6, &v22),
          v4 < 0)
      || (*(_DWORD *)(v2 + 48) & 0x800) != 0) )
   {
@@ -86,29 +85,29 @@ void __fastcall WfpAlepAuthorizeSendSecureCompletion(char *Entry, int a2)
   {
     v13 = *(_DWORD *)(v6 + 48);
     v14 = *(_DWORD *)(v6 + 52);
-    v25 = 0LL;
+    v24 = 0LL;
     v15 = v14 & 0x10;
     v16 = (v13 & 0x10) != 0;
-    if ( (int)WfpAleLookupNlSessionState(v7, v6, &v25) >= 0 )
+    if ( (int)WfpAleLookupNlSessionState(v7, v6, &v24) >= 0 )
     {
-      v18 = v7 != 2 ? 0x29 : 0;
-      v19 = IppInspectLookupNlClientFlags(v18, v8, v16);
+      v17 = v7 != 2 ? 0x29 : 0;
+      v18 = IppInspectLookupNlClientFlags(v17, v8, v16);
       if ( v15 )
       {
-        v20 = *(_QWORD *)(v6 + 472);
+        v19 = *(_QWORD *)(v6 + 472);
       }
       else
       {
-        v20 = 0LL;
+        v19 = 0LL;
       }
       IppInspectInjectTlSend(
+        v17,
         v18,
-        v19,
         *((_QWORD *)Entry + 35),
         *((_QWORD *)Entry + 36),
         *((_DWORD *)Entry + 74),
-        v25,
-        v20,
+        v24,
+        v19,
         (__int64)(Entry + 226),
         v9,
         v8,
@@ -121,13 +120,13 @@ void __fastcall WfpAlepAuthorizeSendSecureCompletion(char *Entry, int a2)
     }
     if ( v3 != (volatile signed __int32 *)-1LL )
     {
-      InetInspectDereferenceEndpoint((__int64)v3, v23, v17);
+      InetInspectDereferenceEndpoint((__int64)v3, v22);
     }
   }
-  v21 = *((_QWORD *)Entry + 35);
-  if ( v21 )
+  v20 = *((_QWORD *)Entry + 35);
+  if ( v20 )
   {
-    NetioDereferenceNetBufferList(v21, 0LL);
+    NetioDereferenceNetBufferList(v20, 0LL);
   }
   if ( *((_QWORD *)Entry + 36) )
   {

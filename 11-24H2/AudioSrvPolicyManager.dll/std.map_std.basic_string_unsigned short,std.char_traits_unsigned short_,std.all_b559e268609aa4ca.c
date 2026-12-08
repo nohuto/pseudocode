@@ -18,146 +18,135 @@ __int64 __fastcall std::map<std::wstring,wil::com_ptr_t<IApplicationSpecificEndp
   unsigned __int64 *v4; // rbx
   __int64 v7; // rsi
   __int64 v8; // r9
-  bool v9; // r12
-  _QWORD *v10; // rdx
-  unsigned __int64 v11; // r14
-  char *v12; // rdx
-  char *v13; // rcx
-  __int64 *v14; // r9
-  unsigned __int64 v15; // rax
-  signed __int64 v16; // rcx
-  unsigned __int16 v17; // r10
-  _QWORD *v18; // rdx
-  __int64 v19; // r8
-  unsigned __int16 *v20; // rdx
+  unsigned __int64 v9; // r14
+  char *v10; // rdx
+  char *v11; // rcx
+  __int64 *v12; // r9
+  unsigned __int64 v13; // rax
+  signed __int64 v14; // rcx
+  unsigned __int16 v15; // r10
+  __int64 v16; // r8
+  unsigned __int16 *v17; // rdx
+  __int64 v18; // r10
+  unsigned __int64 v19; // r11
+  unsigned __int64 v20; // rax
   __int64 v21; // r10
-  unsigned __int64 v22; // r11
-  unsigned __int64 v23; // rax
-  __int64 v24; // r10
-  unsigned __int16 v25; // cx
-  _QWORD *v26; // rax
-  __int64 v27; // rbx
-  _QWORD v29[2]; // [rsp+30h] [rbp-30h] BYREF
-  __int128 v30; // [rsp+40h] [rbp-20h] BYREF
-  _QWORD *v31; // [rsp+90h] [rbp+30h] BYREF
+  unsigned __int16 v22; // cx
+  _QWORD *v23; // rax
+  __int64 v24; // rbx
+  _QWORD v26[2]; // [rsp+30h] [rbp-30h] BYREF
+  __int128 v27; // [rsp+40h] [rbp-20h] BYREF
+  _QWORD *v28; // [rsp+90h] [rbp+30h] BYREF
 
   v3 = *a1;
   v4 = a3 + 2;
   v7 = *a1;
   v8 = *(_QWORD *)(*a1 + 8);
-  v30 = (unsigned __int64)v8;
+  v27 = (unsigned __int64)v8;
   if ( !*(_BYTE *)(v8 + 25) )
   {
-    v9 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)a3);
+    std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)a3);
     do
     {
-      *(_QWORD *)&v30 = v8;
-      v10 = a3;
-      if ( v9 )
+      *(_QWORD *)&v27 = v8;
+      v9 = *(_QWORD *)(v8 + 48);
+      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v8 + 32) )
       {
-        v10 = (_QWORD *)*a3;
+        v11 = *(char **)v11;
       }
-      v11 = *(_QWORD *)(v8 + 48);
-      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v8 + 32, v10) )
+      v13 = *v4;
+      if ( *v4 >= v9 )
       {
-        v13 = *(char **)v13;
+        v13 = v9;
       }
-      v15 = *v4;
-      if ( *v4 >= v11 )
-      {
-        v15 = v11;
-      }
-      v16 = v13 - v12;
+      v14 = v11 - v10;
       while ( 1 )
       {
-        if ( !v15 )
+        if ( !v13 )
         {
-          if ( v11 >= *v4 )
+          if ( v9 >= *v4 )
           {
-            goto LABEL_14;
+            goto LABEL_12;
           }
-          goto LABEL_28;
+          goto LABEL_24;
         }
-        v17 = *(_WORD *)&v12[v16];
-        if ( v17 != *(_WORD *)v12 )
+        v15 = *(_WORD *)&v10[v14];
+        if ( v15 != *(_WORD *)v10 )
         {
           break;
         }
-        --v15;
-        v12 += 2;
+        --v13;
+        v10 += 2;
       }
-      if ( (v17 < *(_WORD *)v12 ? -1 : 1) >= 0 )
+      if ( (v15 < *(_WORD *)v10 ? -1 : 1) >= 0 )
       {
-LABEL_14:
-        v7 = (__int64)v14;
-        DWORD2(v30) = 1;
-        v8 = *v14;
+LABEL_12:
+        v7 = (__int64)v12;
+        DWORD2(v27) = 1;
+        v8 = *v12;
         continue;
       }
-LABEL_28:
-      DWORD2(v30) = 0;
-      v8 = v14[2];
+LABEL_24:
+      DWORD2(v27) = 0;
+      v8 = v12[2];
     }
     while ( !*(_BYTE *)(v8 + 25) );
   }
   if ( *(_BYTE *)(v7 + 25) )
   {
-LABEL_30:
+LABEL_26:
     if ( a1[1] == 0x38E38E38E38E38ELL )
     {
       std::_Xlength_error((__int64)"map/set too long");
     }
-    v31 = a3;
-    v26 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,void *>>>(
-            v29,
+    v28 = a3;
+    v23 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,void *>>>(
+            v26,
             (__int64)a1,
             v3,
             v8,
-            (__int64 *)&v31);
-    v27 = v26[1];
-    v26[1] = 0LL;
-    std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,void *>>>((__int64)v29);
+            (__int64 *)&v28);
+    v24 = v23[1];
+    v23[1] = 0LL;
+    std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>,void *>>>((__int64)v26);
     *(_QWORD *)a2 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,wil::com_ptr_t<IApplicationSpecificEndpointInfo,wil::err_returncode_policy>>>>::_Insert_node(
                       a1,
-                      (__int64)&v30,
-                      v27);
+                      (__int64)&v27,
+                      v24);
     *(_BYTE *)(a2 + 8) = 1;
   }
   else
   {
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v7 + 32) )
+    std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v7 + 32);
+    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v16) )
     {
-      v18 = (_QWORD *)*v18;
+      v18 = *a3;
     }
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v19, v18) )
+    v20 = v19;
+    if ( v19 >= *v4 )
     {
-      v21 = *a3;
+      v20 = *v4;
     }
-    v23 = v22;
-    if ( v22 >= *v4 )
+    v21 = v18 - (_QWORD)v17;
+    while ( v20 )
     {
-      v23 = *v4;
-    }
-    v24 = v21 - (_QWORD)v20;
-    while ( v23 )
-    {
-      v25 = *(unsigned __int16 *)((char *)v20 + v24);
-      if ( v25 != *v20 )
+      v22 = *(unsigned __int16 *)((char *)v17 + v21);
+      if ( v22 != *v17 )
       {
-        if ( (v25 < *v20 ? -1 : 1) < 0 )
+        if ( (v22 < *v17 ? -1 : 1) < 0 )
         {
-          goto LABEL_30;
+          goto LABEL_26;
         }
-        goto LABEL_33;
+        goto LABEL_29;
       }
-      --v23;
-      ++v20;
+      --v20;
+      ++v17;
     }
-    if ( *v4 < v22 )
+    if ( *v4 < v19 )
     {
-      goto LABEL_30;
+      goto LABEL_26;
     }
-LABEL_33:
+LABEL_29:
     *(_QWORD *)a2 = v7;
     *(_BYTE *)(a2 + 8) = 0;
   }

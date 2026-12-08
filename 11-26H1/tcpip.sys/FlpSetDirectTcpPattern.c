@@ -17,7 +17,7 @@
  *     RoReferenceEx
  */
 
-__int64 __fastcall FlpSetDirectTcpPattern(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall FlpSetDirectTcpPattern(__int64 a1, int a2, __int64 a3)
 {
   __int64 v3; // r14
   _DWORD *v5; // r15
@@ -51,7 +51,7 @@ __int64 __fastcall FlpSetDirectTcpPattern(__int64 a1, __int64 a2, __int64 a3)
   v5 = 0LL;
   *(_WORD *)&v24.OldIrql = 0;
   v24.Flags = 0;
-  if ( RoReferenceEx((volatile signed __int32 *)(a1 + 860), a2, a3, (unsigned int)a2) )
+  if ( RoReferenceEx((volatile signed __int32 *)(a1 + 860)) )
   {
     v7 = (int *)(v3 + 208);
     if ( (_DWORD)v6 == -50265846 )

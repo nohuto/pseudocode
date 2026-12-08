@@ -14,65 +14,62 @@ HWND NtUserShellForegroundBoostProcess(HANDLE ProcessHandle, HWND WindowHandle)
   int v2; // ebp
   unsigned int v4; // edi
   __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  int v8; // eax
-  PVOID v9; // rsi
+  int v6; // eax
+  PVOID v7; // rsi
   struct _EPROCESS **ProcessWin32Process; // rax
-  struct _EPROCESS **v11; // rbx
-  __int64 v12; // rdx
+  struct _EPROCESS **v9; // rbx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 v13; // rcx
-  __int64 v15; // rcx
   struct _EPROCESS **CurrentProcessWin32Process; // rax
-  struct tagPROCESSINFO *v17; // rdx
-  __int64 v18; // r8
-  ULONG v19; // eax
-  _BYTE v20[8]; // [rsp+30h] [rbp-18h] BYREF
-  __int64 v21; // [rsp+38h] [rbp-10h]
+  struct tagPROCESSINFO *v15; // rdx
+  ULONG v16; // eax
+  _BYTE v17[8]; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v18; // [rsp+38h] [rbp-10h]
   PVOID Object; // [rsp+60h] [rbp+18h] BYREF
 
   v2 = (int)WindowHandle;
   v4 = 1;
   EnterSharedCrit(0LL, 1LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v20, v5, v6, v7);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v17, v5);
   Object = 0LL;
-  v8 = ObReferenceObjectByHandle(ProcessHandle, 0x200u, (POBJECT_TYPE)PsProcessType, 1, &Object, 0LL);
-  v9 = Object;
-  if ( v8 < 0 )
+  v6 = ObReferenceObjectByHandle(ProcessHandle, 0x200u, (POBJECT_TYPE)PsProcessType, 1, &Object, 0LL);
+  v7 = Object;
+  if ( v6 < 0 )
   {
     v4 = 0;
-    v19 = RtlNtStatusToDosError(v8);
-    UserSetLastError(v19);
+    v16 = RtlNtStatusToDosError(v6);
+    UserSetLastError(v16);
   }
   else
   {
     ProcessWin32Process = (struct _EPROCESS **)PsGetProcessWin32Process((__int64)Object);
-    v11 = ProcessWin32Process;
+    v9 = ProcessWin32Process;
     if ( ProcessWin32Process
       && *ProcessWin32Process
       && (unsigned int)IsShellProcess((__int64)ProcessWin32Process)
-      && ((CurrentProcessWin32Process = (struct _EPROCESS **)PsGetCurrentProcessWin32Process(v15)) == 0LL
+      && ((CurrentProcessWin32Process = (struct _EPROCESS **)PsGetCurrentProcessWin32Process(v13)) == 0LL
        || *CurrentProcessWin32Process)
-      && v11 == CurrentProcessWin32Process )
+      && v9 == CurrentProcessWin32Process )
     {
-      LOBYTE(v17) = v2 != 0;
-      ShellForegroundBoost::Apply(v11, v17, v18);
+      LOBYTE(v15) = v2 != 0;
+      ShellForegroundBoost::Apply(v9, v15);
     }
     else
     {
       v4 = 0;
       UserSetLastError(87);
     }
-    if ( v9 )
+    if ( v7 )
     {
-      ObfDereferenceObject(v9);
+      ObfDereferenceObject(v7);
     }
   }
-  if ( v20[0] )
+  if ( v17[0] )
   {
-    v13 = v21;
-    --*(_DWORD *)(v21 + 28);
+    v11 = v18;
+    --*(_DWORD *)(v18 + 28);
   }
-  UserSessionSwitchLeaveCrit(v13, v12);
+  UserSessionSwitchLeaveCrit(v11, v10);
   return (HWND)v4;
 }

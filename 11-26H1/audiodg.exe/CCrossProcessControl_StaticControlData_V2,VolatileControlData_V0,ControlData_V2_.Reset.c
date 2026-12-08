@@ -33,10 +33,7 @@ __int64 __fastcall CCrossProcessControl<StaticControlData_V2,VolatileControlData
   {
     v5 = -2005139437;
 LABEL_9:
-    AudCPTraceLoggingErrorHelper(
-      "CCrossProcessControl<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V2>::Reset",
-      0x618u,
-      v5);
+    AudCPTraceLoggingErrorHelper("CCrossProcessControl<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V2>::Reset");
     goto LABEL_12;
   }
   v6 = *(_QWORD *)(*(_QWORD *)(a1 + 8) + 88LL);
@@ -49,7 +46,7 @@ LABEL_9:
     {
       McTemplateU0p_EventWriteTransfer(v6, v4, *(_QWORD *)(v8 + 88));
     }
-    AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags", 0x62u, 2147500037LL);
+    AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags");
     _InterlockedAnd((volatile signed __int32 *)(v9 + 164), 0xFFFFFFFE);
     v5 = -2005139387;
     goto LABEL_9;
@@ -65,9 +62,8 @@ LABEL_9:
   _InterlockedExchange64((volatile __int64 *)(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 88LL) + 152LL), 0LL);
   *(_QWORD *)(*(_QWORD *)(a1 + 8) + 200LL) = 0LL;
   *(_QWORD *)(*(_QWORD *)(a1 + 8) + 208LL) = 0LL;
-  CCrossProcessBaseEndpoint<StaticControlData_V2,VolatileControlData_V0,ControlData_V2>::DrainAndResetQueue(
-    *(_QWORD *)(a1 + 8),
-    (unsigned int)_InterlockedExchange((volatile __int32 *)(*(_QWORD *)(a1 + 8) + 176LL), 1));
+  _InterlockedExchange((volatile __int32 *)(*(_QWORD *)(a1 + 8) + 176LL), 1);
+  CCrossProcessBaseEndpoint<StaticControlData_V2,VolatileControlData_V0,ControlData_V2>::DrainAndResetQueue(*(_QWORD *)(a1 + 8));
   if ( (byte_1400E5EC1 & 4) != 0 )
   {
     McTemplateU0pqx_EventWriteTransfer(v11, v10, a1, 8);

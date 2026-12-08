@@ -25,7 +25,7 @@ char __fastcall xxxEnableNonClientDpiScaling(struct tagWND *a1)
     *(_DWORD *)(v2 + 232) |= 0x400u;
     v4 = (_QWORD *)ValidateHmonitorNoRip(*(_QWORD *)(*((_QWORD *)a1 + 5) + 256LL));
     UpdateWindowSpriteMonitor((Gre::Base **)a1, v4);
-    xxxSetWindowPos(a1, 0LL, 0LL, 0LL, 0, 0, 55);
+    xxxSetWindowPos(a1, 0LL, 0, 0, 0, 0, 55);
   }
   return 1;
 }

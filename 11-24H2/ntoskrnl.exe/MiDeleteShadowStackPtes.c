@@ -148,7 +148,7 @@ LABEL_12:
       break;
     }
     v22 = (_QWORD *)*v22;
-    IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v24, v19);
+    IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v24);
     v26 = (volatile signed __int32 *)(v24 + 24);
     v27 = v23 + 1;
     if ( !IsPfnFromChargedSlabAllocation )

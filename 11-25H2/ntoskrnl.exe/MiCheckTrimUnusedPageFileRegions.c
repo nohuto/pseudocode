@@ -32,7 +32,7 @@ char __fastcall MiCheckTrimUnusedPageFileRegions(__int64 a1)
         }
         else
         {
-          LOBYTE(v1) = PsReferencePartitionSafe(v2[23], 36000000000LL, 0LL, 0xFFFFF780000003B0uLL);
+          LOBYTE(v1) = PsReferencePartitionSafe(v2[23]);
           if ( (_BYTE)v1 )
           {
             v4[137] = v3;

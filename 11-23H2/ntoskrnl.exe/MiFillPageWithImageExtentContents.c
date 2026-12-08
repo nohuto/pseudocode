@@ -82,7 +82,7 @@ __int64 __fastcall MiFillPageWithImageExtentContents(
   *v8 = ValidPte;
   if ( v10 )
   {
-    MiWritePteShadow((__int64)v8, ValidPte);
+    MiWritePteShadow((__int64)v8);
   }
   v12 = a3 >> 12;
   v13 = 0;
@@ -149,7 +149,7 @@ LABEL_32:
   *(_QWORD *)v18 = v21;
   if ( v22 )
   {
-    MiWritePteShadow(v18, v21);
+    MiWritePteShadow(v18);
   }
   if ( v35 > 0x1000 )
   {
@@ -190,7 +190,7 @@ LABEL_32:
     *(_QWORD *)(v18 + 8) = v25;
     if ( v24 )
     {
-      MiWritePteShadow(v18 + 8, v25);
+      MiWritePteShadow(v18 + 8);
     }
   }
   memmove((void *)v32, (const void *)((v31 & 0xFFF) + (v18 << 25 >> 16)), BugCheckParameter4);
@@ -227,7 +227,7 @@ LABEL_60:
     *v8 = v27;
     if ( v28 )
     {
-      MiWritePteShadow((__int64)v8, v27);
+      MiWritePteShadow((__int64)v8);
     }
     ++v8;
     if ( --v26 )

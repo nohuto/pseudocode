@@ -67,9 +67,7 @@ LABEL_2:
       v4 = v5;
       AudCPTraceLoggingErrorHelper(
         "CCrossProcessBaseClientEndpoint<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V2>"
-        "::SetEventHandle",
-        0x192u,
-        (unsigned int)v5);
+        "::SetEventHandle");
     }
     if ( v6 )
     {

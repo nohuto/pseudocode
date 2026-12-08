@@ -29,7 +29,7 @@ __int64 __fastcall VfTargetReplaceIoCallbacks(__int64 a1, __int64 a2)
   v11 = 0LL;
   if ( ViTargetInitialized )
   {
-    VfAvlInitializeLockContext((__int64)&v11, 1, a1);
+    VfAvlInitializeLockContext((__int64)&v11, 1);
     v5 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v11, v3, v4);
     v6 = v5;
     if ( v5 )

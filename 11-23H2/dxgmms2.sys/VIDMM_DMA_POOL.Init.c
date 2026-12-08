@@ -81,15 +81,7 @@ __int64 __fastcall VIDMM_DMA_POOL::Init(VIDMM_DMA_POOL *this)
   else
   {
     WdLogSingleEntry1(v3, v2);
-    DxgkLogInternalTriageEvent(
-      v11,
-      0x40000LL,
-      v12,
-      (__int64)L"DMA buffer can only be allocated from an aperture segment.",
-      *((unsigned int *)this + 9),
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v11, 0x40000LL, v12);
     return 3221225485LL;
   }
 }

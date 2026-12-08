@@ -136,15 +136,7 @@ __int64 __fastcall VidSchFlushAdapter(struct _VIDSCH_GLOBAL *a1, int a2)
   else
   {
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v6,
-      0x40000LL,
-      v7,
-      (__int64)L"NULL pointer in pVidSchGlobal, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v6, 0x40000LL, v7);
     return 3221225485LL;
   }
 }

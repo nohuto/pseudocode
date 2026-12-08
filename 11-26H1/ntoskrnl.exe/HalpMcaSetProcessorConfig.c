@@ -14,20 +14,15 @@
 
 __int64 __fastcall HalpMcaSetProcessorConfig(__int64 a1, __int64 a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // rax
-  unsigned __int64 v8; // rax
-  unsigned __int8 v9; // bp
-  unsigned int v10; // r15d
-  unsigned int v11; // edi
-  __int64 *v12; // r8
-  __int64 v13; // r8
-  char v14; // cl
-  unsigned __int64 v15; // rdx
-  unsigned __int64 v16; // rax
-  unsigned __int64 v17; // rdx
+  __int64 v4; // rax
+  unsigned __int64 v5; // rax
+  char v6; // bp
+  unsigned int v7; // r15d
+  unsigned int v8; // edi
+  char v9; // cl
+  unsigned __int64 v10; // rdx
+  unsigned __int64 v11; // rax
+  unsigned __int64 v12; // rdx
   __int64 result; // rax
 
   if ( HalpMcaEnabled )
@@ -36,11 +31,11 @@ __int64 __fastcall HalpMcaSetProcessorConfig(__int64 a1, __int64 a2)
     {
       guard_dispatch_icall_no_overrides(a2, 379LL, *(_QWORD *)(a1 + 56));
     }
-    if ( HalpIsLmceSupported(v5, v4, v6) )
+    if ( HalpIsLmceSupported() )
     {
       ++HalpLmceSupportedCount;
-      v7 = guard_dispatch_icall_no_overrides(a2, 1232LL, 0LL);
-      guard_dispatch_icall_no_overrides(a2, 1232LL, v7 | 1);
+      v4 = guard_dispatch_icall_no_overrides(a2, 1232LL, 0LL);
+      guard_dispatch_icall_no_overrides(a2, 1232LL, v4 | 1);
     }
     else
     {
@@ -48,11 +43,11 @@ __int64 __fastcall HalpMcaSetProcessorConfig(__int64 a1, __int64 a2)
     }
     if ( !HalpMcaNumberOfBanks )
     {
-      v8 = __readmsr(0x179u);
-      HalpMcaNumberOfBanks = v8;
+      v5 = __readmsr(0x179u);
+      HalpMcaNumberOfBanks = v5;
     }
-    v9 = HalpMcaNumberOfBanks;
-    v10 = (unsigned __int8)HalpMcaNumberOfBanks;
+    v6 = HalpMcaNumberOfBanks;
+    v7 = (unsigned __int8)HalpMcaNumberOfBanks;
     DbgPrintEx(
       0x88u,
       2u,
@@ -61,38 +56,31 @@ __int64 __fastcall HalpMcaSetProcessorConfig(__int64 a1, __int64 a2)
       (unsigned __int8)HalpMcaNumberOfBanks,
       *(_DWORD *)(a1 + 36),
       *(unsigned __int8 *)(a1 + 43));
-    if ( v9 )
+    if ( v6 )
     {
-      v11 = 0;
+      v8 = 0;
       do
       {
         if ( !HalpMcaBanksValidOnBoot || PshedIsSystemWheaEnabled() )
         {
-          HalpWheaWriteMsrStatus(a2, v11);
+          HalpWheaWriteMsrStatus();
         }
-        if ( v9 > *(_BYTE *)(a1 + 43) )
-        {
-          v12 = (__int64 *)(a1 + 84);
-        }
-        else
-        {
-          v12 = (__int64 *)(a1 + 84 + 28LL * v11);
-        }
-        HalpWheaWriteMsrControl(a2, v11, *v12);
-        HalpMcaProcessorBankConfig(a2, v11++, v13);
+        HalpWheaWriteMsrControl();
+        HalpMcaProcessorBankConfig();
+        ++v8;
       }
-      while ( v11 < v10 );
+      while ( v8 < v7 );
     }
   }
-  v14 = HalpMceEnabled;
-  v15 = __readcr4();
-  v16 = v15;
-  v17 = v15 | 0x40;
-  result = v16 ^ 0x40;
-  if ( !v14 )
+  v9 = HalpMceEnabled;
+  v10 = __readcr4();
+  v11 = v10;
+  v12 = v10 | 0x40;
+  result = v11 ^ 0x40;
+  if ( !v9 )
   {
-    v17 = result;
+    v12 = result;
   }
-  __writecr4(v17);
+  __writecr4(v12);
   return result;
 }

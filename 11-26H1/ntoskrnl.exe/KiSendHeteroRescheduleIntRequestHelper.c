@@ -59,49 +59,46 @@ __int64 __fastcall KiSendHeteroRescheduleIntRequestHelper(unsigned __int64 a1, _
   char v43; // al
   unsigned int v44; // eax
   __int64 v45; // rcx
-  unsigned __int64 *v46; // r8
-  __int64 v47; // rdx
-  __int64 v48; // rsi
+  __int64 v46; // rdx
+  __int64 v47; // rsi
+  __int64 v48; // rax
   __int64 v49; // rax
-  __int64 v50; // rax
-  _QWORD *v51; // rdx
-  __int64 v52; // rcx
-  volatile signed __int64 *v53; // rdx
-  volatile __int64 *v54; // rcx
-  char v55; // al
-  __int64 v56; // rdx
-  unsigned int v57; // eax
-  unsigned __int64 v58; // [rsp+20h] [rbp-58h] BYREF
-  int v59; // [rsp+28h] [rbp-50h]
-  int v60; // [rsp+2Ch] [rbp-4Ch]
-  char *v61; // [rsp+30h] [rbp-48h]
-  __int64 v62; // [rsp+38h] [rbp-40h]
-  __int128 v63; // [rsp+40h] [rbp-38h] BYREF
-  __int128 v64; // [rsp+50h] [rbp-28h] BYREF
-  volatile signed __int64 *v65; // [rsp+60h] [rbp-18h]
-  char v66; // [rsp+C0h] [rbp+48h]
+  _QWORD *v50; // rdx
+  __int64 v51; // rcx
+  volatile __int64 *v52; // rcx
+  unsigned __int8 v53; // al
+  unsigned int v54; // eax
+  unsigned __int64 v55; // [rsp+20h] [rbp-58h] BYREF
+  int v56; // [rsp+28h] [rbp-50h]
+  int v57; // [rsp+2Ch] [rbp-4Ch]
+  char *v58; // [rsp+30h] [rbp-48h]
+  __int64 v59; // [rsp+38h] [rbp-40h]
+  __int128 v60; // [rsp+40h] [rbp-38h] BYREF
+  __int128 v61; // [rsp+50h] [rbp-28h] BYREF
+  volatile signed __int64 *v62; // [rsp+60h] [rbp-18h]
+  char v63; // [rsp+C0h] [rbp+48h]
 
   v5 = 0;
   v6 = 0LL;
-  v60 = 0;
+  v57 = 0;
   v7 = 0;
-  v62 = 0LL;
-  v66 = 0;
+  v59 = 0LL;
+  v63 = 0;
   v8 = (char *)(a4 + 13912);
-  v61 = (char *)(a4 + 13912);
+  v58 = (char *)(a4 + 13912);
   v9 = a3;
   v10 = a4;
   v11 = a2;
   if ( a1 )
   {
-    v59 = -1;
+    v56 = -1;
     while ( 1 )
     {
       _BitScanForward64(&v12, a1);
       v13 = v12;
       v14 = (*(unsigned __int8 *)(v10 + 208) << 6) + (int)v12;
       a1 ^= 1LL << v13;
-      LODWORD(v58) = 0;
+      LODWORD(v55) = 0;
       v15 = *((unsigned int *)qword_140F27D28 + v14);
       v16 = KiProcessorBlock[v15];
       v17 = v16 & 0xFFFFFFFFFFFFFFFEuLL;
@@ -143,7 +140,7 @@ LABEL_7:
       if ( (*(_BYTE *)(v16 + 35) & 1) == 0 || *(_QWORD *)(v16 + 16) )
       {
         v28 = v16 & 0xFFFFFFFFFFFFFFFEuLL;
-        v58 = v28;
+        v55 = v28;
         if ( (v17 & 1) != 0 )
         {
           v29 = *(_BYTE **)(v28 + 36632);
@@ -156,7 +153,7 @@ LABEL_7:
         }
         else
         {
-          v31 = &v58;
+          v31 = &v55;
           LODWORD(v30) = 1;
         }
         do
@@ -181,25 +178,24 @@ LABEL_7:
           {
             if ( !a2 )
             {
-              v63 = 0LL;
-              v65 = 0LL;
-              v64 = 0LL;
+              v60 = 0LL;
+              v62 = 0LL;
+              v61 = 0LL;
               _InterlockedIncrement16((volatile signed __int16 *)(v19 + 868));
-              v58 = v16 & 0xFFFFFFFFFFFFFFFEuLL;
-              v46 = &v58;
-              LODWORD(v47) = 1;
+              v55 = v16 & 0xFFFFFFFFFFFFFFFEuLL;
+              LODWORD(v46) = 1;
               do
               {
-                v47 = (unsigned int)(v47 - 1);
-                _InterlockedAnd64((volatile signed __int64 *)(*(&v58 + v47) + 48), 0LL);
+                v46 = (unsigned int)(v46 - 1);
+                _InterlockedAnd64((volatile signed __int64 *)(*(&v55 + v46) + 48), 0LL);
               }
-              while ( (_DWORD)v47 );
-              LODWORD(v58) = 0;
+              while ( (_DWORD)v46 );
+              LODWORD(v55) = 0;
               while ( _interlockedbittestandset64((volatile signed __int32 *)(v19 + 64), 0LL) )
               {
                 do
                 {
-                  KeYieldProcessorEx((unsigned int *)&v58);
+                  KeYieldProcessorEx((unsigned int *)&v55);
                 }
                 while ( *(_QWORD *)(v19 + 64) );
               }
@@ -229,7 +225,7 @@ LABEL_57:
                         continue;
                       }
                       v34 = KiProcessorBlock[v33];
-                      KiAcquirePrcbLocksForIsolationUnit(v34, 0, (_QWORD *)&v63 + 1);
+                      KiAcquirePrcbLocksForIsolationUnit(v34, 0, (_QWORD *)&v60 + 1);
                       if ( v19 == *(_QWORD *)(v34 + 8) )
                       {
                         goto LABEL_71;
@@ -239,7 +235,7 @@ LABEL_57:
                         __fastfail(0x4Au);
                       }
 LABEL_60:
-                      KiReleasePrcbLocksForIsolationUnit((__int64 *)&v63 + 1);
+                      KiReleasePrcbLocksForIsolationUnit((__int64 *)&v60 + 1);
                       continue;
                     }
                     if ( v35 == 1 )
@@ -258,7 +254,7 @@ LABEL_60:
                     if ( (int)v37 >= 0 )
                     {
                       v34 = KiProcessorBlock[v37];
-                      KiAcquirePrcbLocksForIsolationUnit(v34, 0, (_QWORD *)&v63 + 1);
+                      KiAcquirePrcbLocksForIsolationUnit(v34, 0, (_QWORD *)&v60 + 1);
                       if ( v19 == *(_QWORD *)(v34 + 16) )
                       {
                         goto LABEL_71;
@@ -270,50 +266,50 @@ LABEL_60:
                       goto LABEL_60;
                     }
                   }
-                  v48 = *(unsigned int *)(v19 + 536);
-                  if ( (int)v48 >= 0 )
+                  v47 = *(unsigned int *)(v19 + 536);
+                  if ( (int)v47 >= 0 )
                   {
-                    v34 = KiProcessorBlock[v48];
-                    KiAcquirePrcbLocksForIsolationUnit(v34, 0, (_QWORD *)&v63 + 1);
-                    if ( *(_BYTE *)(v19 + 388) == 1 && *(_DWORD *)(v19 + 536) == (_DWORD)v48 )
+                    v34 = KiProcessorBlock[v47];
+                    KiAcquirePrcbLocksForIsolationUnit(v34, 0, (_QWORD *)&v60 + 1);
+                    if ( *(_BYTE *)(v19 + 388) == 1 && *(_DWORD *)(v19 + 536) == (_DWORD)v47 )
                     {
                       goto LABEL_71;
                     }
                     goto LABEL_60;
                   }
-                  v49 = (unsigned int)v48;
-                  LODWORD(v49) = v48 & 0x7FFFFFFF;
-                  v50 = KiProcessorBlock[v49];
-                  v36 = *(volatile __int64 **)(v50 + 36616);
+                  v48 = (unsigned int)v47;
+                  LODWORD(v48) = v47 & 0x7FFFFFFF;
+                  v49 = KiProcessorBlock[v48];
+                  v36 = *(volatile __int64 **)(v49 + 36616);
                   if ( (KiVelocityFlags & 0x200000) != 0 )
                   {
-                    v65 = *(volatile signed __int64 **)(v50 + 36616);
-                    *((_QWORD *)&v64 + 1) = 0LL;
-                    v51 = (_QWORD *)_InterlockedExchange64(v36, (__int64)&v64 + 8);
-                    if ( v51 )
+                    v62 = *(volatile signed __int64 **)(v49 + 36616);
+                    *((_QWORD *)&v61 + 1) = 0LL;
+                    v50 = (_QWORD *)_InterlockedExchange64(v36, (__int64)&v61 + 8);
+                    if ( v50 )
                     {
-                      KxWaitForLockOwnerShip((__int64)&v64 + 8, v51);
+                      KxWaitForLockOwnerShip((__int64)&v61 + 8, v50);
                     }
                   }
                   else
                   {
-                    LODWORD(v58) = 0;
+                    LODWORD(v55) = 0;
                     while ( _interlockedbittestandset64((volatile signed __int32 *)v36, 0LL) )
                     {
                       do
                       {
-                        KeYieldProcessorEx((unsigned int *)&v58);
+                        KeYieldProcessorEx((unsigned int *)&v55);
                       }
                       while ( *v36 );
                     }
                   }
-                  if ( *(_BYTE *)(v19 + 388) == 1 && *(_DWORD *)(v19 + 536) == (_DWORD)v48 )
+                  if ( *(_BYTE *)(v19 + 388) == 1 && *(_DWORD *)(v19 + 536) == (_DWORD)v47 )
                   {
 LABEL_71:
-                    *(_QWORD *)&v63 = v34;
-                    *(_QWORD *)&v64 = v36;
+                    *(_QWORD *)&v60 = v34;
+                    *(_QWORD *)&v61 = v36;
                     _InterlockedDecrement16((volatile signed __int16 *)(v19 + 868));
-                    v39 = v63;
+                    v39 = v60;
                     IsEnabledNoReportingNoInline = Feature_HeteroRescheduleFixes__private_IsEnabledNoReportingNoInline();
                     if ( v32 == 2 && v39 == v16 )
                     {
@@ -324,20 +320,20 @@ LABEL_71:
                         if ( v43 == 2 && !*(_BYTE *)(v16 + 14649) )
                         {
                           v41 = *(unsigned int *)(v19 + 80);
-                          v57 = *(_DWORD *)(v19 + 84);
-                          if ( (unsigned int)v41 <= v57 )
+                          v54 = *(_DWORD *)(v19 + 84);
+                          if ( (unsigned int)v41 <= v54 )
                           {
-                            v41 = v57;
+                            v41 = v54;
                           }
                           if ( (unsigned int)v41 >= KiDynamicHeteroCpuPolicyExpectedCycles
                             && KiCheckPreferredHeteroProcessor(v19, v16, 0)
                             && !_interlockedbittestandset((volatile signed __int32 *)(v19 + 120), 0xCu) )
                           {
 LABEL_80:
-                            v45 = (__int64)v61;
+                            v45 = (__int64)v58;
                             *(_BYTE *)(v16 + 14649) = 1;
                             KiAddProcessorToSoftwareInterruptBatch(v45, v16);
-                            v66 = 1;
+                            v63 = 1;
                           }
                         }
                       }
@@ -356,7 +352,7 @@ LABEL_80:
                         }
                       }
                     }
-                    KiReleaseThreadStateLock(v41, (__int64)&v63);
+                    KiReleaseThreadStateLock(v41, (__int64)&v60);
                     *(_QWORD *)(v19 + 64) = 0LL;
                     goto LABEL_20;
                   }
@@ -366,39 +362,36 @@ LABEL_80:
                   }
                   _InterlockedAnd64(v36, 0LL);
                 }
-                _m_prefetchw((char *)&v64 + 8);
-                v52 = *((_QWORD *)&v64 + 1);
-                if ( !*((_QWORD *)&v64 + 1) )
+                _m_prefetchw((char *)&v61 + 8);
+                v51 = *((_QWORD *)&v61 + 1);
+                if ( !*((_QWORD *)&v61 + 1) )
                 {
-                  v53 = v65;
-                  if ( (__int128 *)((char *)&v64 + 8) == (__int128 *)_InterlockedCompareExchange64(
-                                                                       v65,
+                  if ( (__int128 *)((char *)&v61 + 8) == (__int128 *)_InterlockedCompareExchange64(
+                                                                       v62,
                                                                        0LL,
-                                                                       (signed __int64)&v64 + 8) )
+                                                                       (signed __int64)&v61 + 8) )
                   {
                     goto LABEL_61;
                   }
-                  v52 = KxWaitForLockChainValid((__int64 *)&v64 + 1, v53, v46);
+                  v51 = KxWaitForLockChainValid((__int64 *)&v61 + 1);
                 }
-                *((_QWORD *)&v64 + 1) = 0LL;
-                v54 = (volatile __int64 *)(v52 + 8);
-                v55 = (char)v65;
-                v56 = _InterlockedExchange64(v54, (__int64)v65);
-                LOBYTE(v56) = v55 ^ v56;
-                if ( (v56 & 4) != 0 )
+                *((_QWORD *)&v61 + 1) = 0LL;
+                v52 = (volatile __int64 *)(v51 + 8);
+                v53 = (unsigned __int8)v62;
+                if ( ((v53 ^ (unsigned __int8)_InterlockedExchange64(v52, (__int64)v62)) & 4) != 0 )
                 {
-                  KeWakeAddressAll((unsigned __int64)v54, v56, v46);
+                  KeWakeAddressAll((unsigned __int64)v52);
                 }
               }
             }
             if ( (*(_DWORD *)(v19 + 120) & 0x1000) == 0 )
             {
-              v62 |= 1LL << v13;
-              if ( v59 == -1 || *(char *)(v19 + 195) > v59 )
+              v59 |= 1LL << v13;
+              if ( v56 == -1 || *(char *)(v19 + 195) > v56 )
               {
-                v59 = *(char *)(v19 + 195);
-                v60 = v15;
-                v66 = 1;
+                v56 = *(char *)(v19 + 195);
+                v57 = v15;
+                v63 = 1;
               }
             }
           }
@@ -408,7 +401,7 @@ LABEL_80:
           goto LABEL_20;
         }
         v21 = v16 & 0xFFFFFFFFFFFFFFFEuLL;
-        v58 = v21;
+        v55 = v21;
         if ( (v17 & 1) != 0 )
         {
           v23 = *(_QWORD *)(v21 + 36632);
@@ -421,7 +414,7 @@ LABEL_80:
         }
         else
         {
-          v22 = &v58;
+          v22 = &v55;
           LODWORD(v23) = 1;
         }
         do
@@ -440,10 +433,10 @@ LABEL_20:
     }
     v11 = a2;
     v9 = a3;
-    v8 = v61;
-    v6 = v62;
-    v7 = v66;
-    v5 = v60;
+    v8 = v58;
+    v6 = v59;
+    v7 = v63;
+    v5 = v57;
   }
   KiFlushSoftwareInterruptBatch(v8);
   if ( v11 )

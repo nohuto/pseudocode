@@ -22,7 +22,6 @@ __int64 __fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,
   const struct ATL::ATLSTRINGRESOURCEIMAGE *StringResourceImage; // rax
   const struct ATL::ATLSTRINGRESOURCEIMAGE *v8; // rdi
   signed int v9; // ebx
-  int v10; // ecx
 
   v4 = a3;
   Resource = FindResourceExW(a2, (LPCWSTR)6, (LPCWSTR)(unsigned __int16)((a3 >> 4) + 1), 0);
@@ -37,10 +36,9 @@ __int64 __fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,
     return 0LL;
   }
   v9 = *(unsigned __int16 *)StringResourceImage;
-  v10 = *((_DWORD *)*a1 - 3) - v9;
-  if ( (v10 | (1 - *((_DWORD *)*a1 - 2))) < 0 )
+  if ( ((*((_DWORD *)*a1 - 3) - v9) | (1 - *((_DWORD *)*a1 - 2))) < 0 )
   {
-    ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, v9, v10 | (unsigned int)(1 - *((_DWORD *)*a1 - 2)));
+    ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, v9);
   }
   ATL::ChTraitsCRT<unsigned short>::ConvertToBaseType(
     (wchar_t *)*a1,

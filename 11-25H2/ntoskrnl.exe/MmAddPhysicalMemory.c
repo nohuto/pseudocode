@@ -11,7 +11,7 @@ NTSTATUS __stdcall MmAddPhysicalMemory(PPHYSICAL_ADDRESS StartAddress, PLARGE_IN
   LONGLONG QuadPart; // rax
   LONGLONG v4; // rdx
   int v5; // r8d
-  unsigned __int64 v6; // r9
+  ULONG_PTR v6; // r9
   int v7; // ecx
   __int64 v8; // rax
   NTSTATUS result; // eax

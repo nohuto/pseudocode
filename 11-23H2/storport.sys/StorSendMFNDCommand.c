@@ -71,33 +71,32 @@ __int64 __fastcall StorSendMFNDCommand(
   __int64 v21; // rdx
   _QWORD *ContiguousIoResources; // rax
   __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // rbx
-  __int64 v26; // rax
-  int v27; // r14d
-  char v28; // bl
-  __int64 v29; // rcx
-  int v30; // r10d
-  __int64 v31; // rcx
+  __int64 v24; // rbx
+  __int64 v25; // rax
+  int v26; // r14d
+  char v27; // bl
+  __int64 v28; // rcx
+  int v29; // r10d
+  __int64 v30; // rcx
   __int64 LockArray_high; // rdx
-  unsigned int v33; // eax
-  bool v34; // cc
-  _OWORD *v35; // rax
-  __int128 v36; // xmm1
-  __int128 v37; // xmm0
-  __int128 v38; // xmm1
-  int v40; // eax
-  KIRQL v41; // bl
-  _QWORD *v42; // [rsp+30h] [rbp-68h]
+  unsigned int v32; // eax
+  bool v33; // cc
+  _OWORD *v34; // rax
+  __int128 v35; // xmm1
+  __int128 v36; // xmm0
+  __int128 v37; // xmm1
+  int v39; // eax
+  KIRQL v40; // bl
+  _QWORD *v41; // [rsp+30h] [rbp-68h]
   _KEVENT Event; // [rsp+38h] [rbp-60h] BYREF
   LARGE_INTEGER Timeout; // [rsp+A0h] [rbp+8h] BYREF
-  void *v45; // [rsp+A8h] [rbp+10h]
-  __int64 v46; // [rsp+B0h] [rbp+18h]
-  ULONG v47; // [rsp+B8h] [rbp+20h]
+  void *v44; // [rsp+A8h] [rbp+10h]
+  __int64 v45; // [rsp+B0h] [rbp+18h]
+  ULONG v46; // [rsp+B8h] [rbp+20h]
 
-  v47 = a4;
-  v46 = a3;
-  v45 = a2;
+  v46 = a4;
+  v45 = a3;
+  v44 = a2;
   v12 = 0LL;
   memset(&Event, 0, sizeof(Event));
   v13 = 0LL;
@@ -119,30 +118,30 @@ __int64 __fastcall StorSendMFNDCommand(
   v19 = (*(_DWORD *)(a1 + 484) + 7) & 0xFFFFFFF8;
   Srb = RaidAllocateSrb(*(void **)(a1 + 8), 0xAu, 1, 0);
   ContiguousIoResources = StorAllocateContiguousIoResources(v19 + 1104, v21, a1);
-  v42 = ContiguousIoResources;
-  v25 = (__int64)ContiguousIoResources;
+  v41 = ContiguousIoResources;
+  v24 = (__int64)ContiguousIoResources;
   if ( Srb && ContiguousIoResources )
   {
     v13 = (__int64)(ContiguousIoResources + 6);
     RaidZeroXrb((__int64)(ContiguousIoResources + 6), v23, 0, 0LL);
     if ( v18 || v17 )
     {
-      v26 = v46;
-      if ( v46 )
+      v25 = v45;
+      if ( v45 )
       {
         *(_BYTE *)(v13 + 16) &= ~1u;
-        *(_QWORD *)(v13 + 104) = v26;
+        *(_QWORD *)(v13 + 104) = v25;
       }
       else
       {
-        v27 = RaidBuildMdlForXrb(v13, v45, v47);
-        if ( v27 < 0 )
+        v26 = RaidBuildMdlForXrb(v13, v44, v46);
+        if ( v26 < 0 )
         {
           goto LABEL_33;
         }
       }
     }
-    v28 = a8;
+    v27 = a8;
     if ( !a8 )
     {
       if ( Srb[2] == 40 )
@@ -154,8 +153,8 @@ __int64 __fastcall StorSendMFNDCommand(
         Srb[9] = 32;
       }
     }
-    RaSrbSetMiniportContext(a1, (__int64)Srb, (__int64)(v42 + 138));
-    if ( v28 )
+    RaSrbSetMiniportContext(a1, (__int64)Srb, (__int64)(v41 + 138));
+    if ( v27 )
     {
       *(_BYTE *)(v13 + 17) |= 8u;
     }
@@ -164,56 +163,56 @@ __int64 __fastcall StorSendMFNDCommand(
       v12 = Srb;
       v15 = &Srb[*((unsigned int *)Srb + 30)];
       *((_DWORD *)Srb + 5) = 10;
-      *((_DWORD *)Srb + 6) = v30;
+      *((_DWORD *)Srb + 6) = v29;
       Srb[3] = 0;
-      if ( IsUniqueTaggingEnabled(v29) )
+      if ( IsUniqueTaggingEnabled(v28) )
       {
         LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
         _InterlockedIncrement(*(volatile signed __int32 **)(*(_QWORD *)(a1 + 6080) + 8 * LockArray_high));
-        v31 = **(_QWORD **)(*(_QWORD *)(a1 + 6080) + 8 * LockArray_high);
-        *((_DWORD *)Srb + 11) = HIDWORD(v31);
+        v30 = **(_QWORD **)(*(_QWORD *)(a1 + 6080) + 8 * LockArray_high);
+        *((_DWORD *)Srb + 11) = HIDWORD(v30);
       }
       else
       {
-        LODWORD(v31) = -1;
+        LODWORD(v30) = -1;
       }
-      *((_DWORD *)Srb + 8) = v31;
-      *((_QWORD *)Srb + 8) = v45;
-      *((_DWORD *)Srb + 15) = v47;
-      v33 = *(_DWORD *)(a1 + 4060);
-      v34 = a9 <= v33;
+      *((_DWORD *)Srb + 8) = v30;
+      *((_QWORD *)Srb + 8) = v44;
+      *((_DWORD *)Srb + 15) = v46;
+      v32 = *(_DWORD *)(a1 + 4060);
+      v33 = a9 <= v32;
       *((_QWORD *)Srb + 12) = v13;
-      if ( !v34 )
+      if ( !v33 )
       {
-        v33 = a9;
+        v32 = a9;
       }
-      *((_DWORD *)Srb + 10) = v33;
+      *((_DWORD *)Srb + 10) = v32;
       *(_QWORD *)(v13 + 168) = Srb;
       *(_QWORD *)(v13 + 184) = *((_QWORD *)Srb + 8);
       *(_QWORD *)(v13 + 176) = *((_QWORD *)Srb + 12);
       v15[73] = Timeout.LowPart;
-      v35 = a5;
+      v34 = a5;
       *(_DWORD *)v15 = 67;
       *((_DWORD *)v15 + 1) = 80;
       v15[72] = 1;
-      v36 = v35[1];
-      *(_OWORD *)(v15 + 8) = *v35;
-      v37 = v35[2];
-      *(_OWORD *)(v15 + 24) = v36;
-      v38 = v35[3];
-      *(_OWORD *)(v15 + 40) = v37;
-      *(_OWORD *)(v15 + 56) = v38;
+      v35 = v34[1];
+      *(_OWORD *)(v15 + 8) = *v34;
+      v36 = v34[2];
+      *(_OWORD *)(v15 + 24) = v35;
+      v37 = v34[3];
+      *(_OWORD *)(v15 + 40) = v36;
+      *(_OWORD *)(v15 + 56) = v37;
     }
     KeInitializeEvent((PRKEVENT)(v13 + 664), NotificationEvent, 0);
     RaidXrbSetCompletionRoutine(v13, (__int64)RaidXrbSignalCompletion);
-    if ( v28
+    if ( v27
       && (RaidPauseAdapterQueue(a1),
           KeInitializeEvent(&Event, NotificationEvent, 0),
           StorSetIoGatewayEmptyEvent(*(_QWORD *)(a1 + 896), &Event),
           Timeout.QuadPart = -1200000000LL,
           KeWaitForSingleObject(&Event, Executive, 0, 0, &Timeout)) )
     {
-      v27 = -1073741823;
+      v26 = -1073741823;
     }
     else
     {
@@ -223,23 +222,23 @@ __int64 __fastcall StorSendMFNDCommand(
       }
       if ( *(_BYTE *)(a1 + 4306) )
       {
-        v40 = RaidAdapterRaiseIrqlAndExecuteXrb(a1, (_QWORD *)v13);
+        v39 = RaidAdapterRaiseIrqlAndExecuteXrb(a1, (_QWORD *)v13);
       }
       else
       {
-        v40 = RaidAdapterExecuteXrb(a1, (_QWORD *)v13);
+        v39 = RaidAdapterExecuteXrb(a1, (_QWORD *)v13);
       }
-      v27 = v40;
-      if ( v40 >= 0 )
+      v26 = v39;
+      if ( v39 >= 0 )
       {
         KeWaitForSingleObject((PVOID)(v13 + 664), Executive, 0, 0, 0LL);
-        v27 = RaidSrbStatusToNtStatus(Srb[3]);
+        v26 = RaidSrbStatusToNtStatus(Srb[3]);
       }
-      if ( v28 )
+      if ( v27 )
       {
-        v41 = KfRaiseIrql(2u);
+        v40 = KfRaiseIrql(2u);
         RaidResumeAndRestartAdapterQueues(a1);
-        KeLowerIrql(v41);
+        KeLowerIrql(v40);
       }
       if ( (*(_BYTE *)(v13 + 17) & 1) != 0 )
       {
@@ -250,9 +249,9 @@ __int64 __fastcall StorSendMFNDCommand(
       {
         RaidAdapterPoFxIdleComponent(a1, 0, 0);
       }
-      if ( v27 >= 0 && a10 )
+      if ( v26 >= 0 && a10 )
       {
-        v25 = (__int64)v42;
+        v24 = (__int64)v41;
         if ( v15 )
         {
           *a10 = *((_DWORD *)v15 + 21);
@@ -260,21 +259,21 @@ __int64 __fastcall StorSendMFNDCommand(
         goto LABEL_33;
       }
     }
-    v25 = (__int64)v42;
+    v24 = (__int64)v41;
   }
   else
   {
-    v27 = -1073741801;
+    v26 = -1073741801;
   }
 LABEL_33:
   if ( a11 && v15 )
   {
     *a11 = *((unsigned __int16 *)v15 + 37);
   }
-  if ( v25 )
+  if ( v24 )
   {
-    RaidXrbDeallocateResources(v13, 0, v24);
-    StorFreeContiguousIoResources(a1, v25);
+    RaidXrbDeallocateResources(v13, 0);
+    StorFreeContiguousIoResources(a1, v24);
   }
   if ( Srb )
   {
@@ -289,5 +288,5 @@ LABEL_33:
     }
     RaidFreeSrb(Srb);
   }
-  return (unsigned int)v27;
+  return (unsigned int)v26;
 }

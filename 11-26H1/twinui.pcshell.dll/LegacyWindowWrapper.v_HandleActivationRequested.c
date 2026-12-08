@@ -9,7 +9,7 @@
 
 void __fastcall LegacyWindowWrapper::v_HandleActivationRequested(LegacyWindowWrapper *this)
 {
-  unsigned int v2; // edx
+  int v2; // edx
   __int64 v3; // rax
   __m128i si128; // xmm1
   _OWORD v5[3]; // [rsp+20h] [rbp-38h]

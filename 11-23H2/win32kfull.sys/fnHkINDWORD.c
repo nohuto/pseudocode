@@ -37,7 +37,7 @@ __int64 __fastcall fnHkINDWORD(int a1, __int64 a2, __int64 a3, __int64 a4, __int
   v15 = a5;
   v6 = a6;
   v16 = *a6;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v19, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v19);
   EtwTraceBeginCallback(40LL);
   v7 = KeUserModeCallback(40LL, (__int64)v12, 48LL, (__int64)&v21, (__int64)&v20);
   EtwTraceEndCallback(40LL);

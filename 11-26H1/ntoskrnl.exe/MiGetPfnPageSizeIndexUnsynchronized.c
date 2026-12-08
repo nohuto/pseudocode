@@ -18,7 +18,7 @@ __int64 __fastcall MiGetPfnPageSizeIndexUnsynchronized(__int64 a1, int *a2, int 
   int v5; // esi
   int v6; // ebx
   unsigned int v8; // ebp
-  __int64 v9; // rdx
+  ULONG_PTR v9; // rcx
   char v10; // al
   unsigned __int8 v11; // r14
   __int64 BaseResidentPage; // r8
@@ -31,7 +31,7 @@ __int64 __fastcall MiGetPfnPageSizeIndexUnsynchronized(__int64 a1, int *a2, int 
     v9 = (a1 + 0x220000000000LL) / 48;
     if ( KeGetCurrentIrql() >= 2u )
     {
-      v10 = MiSafeLockPageAtDpc(v9, v9);
+      v10 = MiSafeLockPageAtDpc(v9);
     }
     else
     {

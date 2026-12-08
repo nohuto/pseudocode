@@ -6,20 +6,16 @@
  *     ?GetMatrix@CTransform3D@@QEAAAEBVCMILMatrix@@PEBUD2D_SIZE_F@@@Z
  */
 
-__int64 __fastcall CRenderDataBounds::PushTransform(
-        CRenderDataBounds *this,
-        struct CTransform *a2,
-        __int64 a3,
-        __int64 a4)
+__int64 __fastcall CRenderDataBounds::PushTransform(CRenderDataBounds *this, struct CTransform *a2)
 {
   const struct CMILMatrix *Matrix; // rax
-  char v7; // al
+  char v5; // al
 
   if ( ++*((_DWORD *)this + 23) == 1 )
   {
     if ( a2 )
     {
-      Matrix = CTransform3D::GetMatrix(a2, 0LL, a3, a4);
+      Matrix = CTransform3D::GetMatrix(a2, 0LL);
       *(_OWORD *)((char *)this + 24) = *(_OWORD *)Matrix;
       *(_OWORD *)((char *)this + 40) = *((_OWORD *)Matrix + 1);
       *(_OWORD *)((char *)this + 56) = *((_OWORD *)Matrix + 2);
@@ -38,9 +34,9 @@ __int64 __fastcall CRenderDataBounds::PushTransform(
       *((_QWORD *)this + 8) = 1065353216LL;
       *((_QWORD *)this + 9) = 0LL;
       *((_DWORD *)this + 20) = 0;
-      v7 = *((_BYTE *)this + 89) & 0xE9;
+      v5 = *((_BYTE *)this + 89) & 0xE9;
       *((_BYTE *)this + 88) = -86;
-      *((_BYTE *)this + 89) = v7 | 0x29;
+      *((_BYTE *)this + 89) = v5 | 0x29;
     }
   }
   return 0LL;

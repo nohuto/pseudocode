@@ -61,56 +61,55 @@ __int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, LONG *a3, __
   char *v43; // rdx
   size_t v44; // r15
   int v45; // r9d
-  unsigned __int8 v46; // di
-  BOOLEAN v48; // al
-  __int64 v49; // rbx
-  char v50; // [rsp+30h] [rbp-108h]
-  char v51; // [rsp+31h] [rbp-107h]
-  unsigned int v52; // [rsp+34h] [rbp-104h]
-  char v53[4]; // [rsp+38h] [rbp-100h] BYREF
-  unsigned int v54; // [rsp+3Ch] [rbp-FCh]
-  char v55; // [rsp+40h] [rbp-F8h]
-  char v56; // [rsp+48h] [rbp-F0h]
-  __int16 v57; // [rsp+50h] [rbp-E8h]
-  int v58; // [rsp+54h] [rbp-E4h]
-  int *v59; // [rsp+58h] [rbp-E0h]
-  __int64 v60; // [rsp+60h] [rbp-D8h]
-  __int64 v61; // [rsp+68h] [rbp-D0h]
-  __int64 v62; // [rsp+70h] [rbp-C8h]
+  BOOLEAN v47; // al
+  __int64 v48; // rbx
+  char v49; // [rsp+30h] [rbp-108h]
+  char v50; // [rsp+31h] [rbp-107h]
+  unsigned int v51; // [rsp+34h] [rbp-104h]
+  char v52[4]; // [rsp+38h] [rbp-100h] BYREF
+  unsigned int v53; // [rsp+3Ch] [rbp-FCh]
+  char v54; // [rsp+40h] [rbp-F8h]
+  char v55; // [rsp+48h] [rbp-F0h]
+  __int16 v56; // [rsp+50h] [rbp-E8h]
+  int v57; // [rsp+54h] [rbp-E4h]
+  int *v58; // [rsp+58h] [rbp-E0h]
+  __int64 v59; // [rsp+60h] [rbp-D8h]
+  __int64 v60; // [rsp+68h] [rbp-D0h]
+  __int64 v61; // [rsp+70h] [rbp-C8h]
   int CycleTime; // [rsp+78h] [rbp-C0h]
   int CurrentRunTime; // [rsp+7Ch] [rbp-BCh]
-  __int64 v65; // [rsp+80h] [rbp-B8h]
-  unsigned __int64 v66; // [rsp+88h] [rbp-B0h]
-  unsigned __int64 v67; // [rsp+90h] [rbp-A8h]
-  int v68; // [rsp+98h] [rbp-A0h]
-  int v69; // [rsp+9Ch] [rbp-9Ch]
-  signed __int64 v70; // [rsp+A0h] [rbp-98h] BYREF
-  unsigned __int64 v71; // [rsp+A8h] [rbp-90h]
-  __int64 v72; // [rsp+B0h] [rbp-88h]
+  __int64 v64; // [rsp+80h] [rbp-B8h]
+  unsigned __int64 v65; // [rsp+88h] [rbp-B0h]
+  unsigned __int64 v66; // [rsp+90h] [rbp-A8h]
+  int v67; // [rsp+98h] [rbp-A0h]
+  int v68; // [rsp+9Ch] [rbp-9Ch]
+  signed __int64 v69; // [rsp+A0h] [rbp-98h] BYREF
+  unsigned __int64 v70; // [rsp+A8h] [rbp-90h]
+  __int64 v71; // [rsp+B0h] [rbp-88h]
   LONG *p_LockNV; // [rsp+B8h] [rbp-80h]
-  unsigned __int64 v74; // [rsp+C0h] [rbp-78h]
-  _DWORD *v75; // [rsp+C8h] [rbp-70h]
-  __int128 v76; // [rsp+D0h] [rbp-68h] BYREF
-  __int64 v77; // [rsp+E0h] [rbp-58h]
-  __int128 v78; // [rsp+E8h] [rbp-50h] BYREF
+  unsigned __int64 v73; // [rsp+C0h] [rbp-78h]
+  _DWORD *v74; // [rsp+C8h] [rbp-70h]
+  __int128 v75; // [rsp+D0h] [rbp-68h] BYREF
+  __int64 v76; // [rsp+E0h] [rbp-58h]
+  __int128 v77; // [rsp+E8h] [rbp-50h] BYREF
 
-  v57 = a4;
+  v56 = a4;
   p_LockNV = a3;
   v8 = a1;
-  v67 = a1;
+  v66 = a1;
   v9 = a5;
+  v54 = a6;
   v55 = a6;
-  v56 = a6;
+  v75 = 0LL;
   v76 = 0LL;
+  v52[0] = 0;
   v77 = 0LL;
-  v53[0] = 0;
-  v78 = 0LL;
-  v58 = 0;
-  v52 = 0;
-  v70 = 0LL;
+  v57 = 0;
+  v51 = 0;
+  v69 = 0LL;
   v10 = 0LL;
-  v66 = 0LL;
-  v71 = 0LL;
+  v65 = 0LL;
+  v70 = 0LL;
   if ( a6 )
   {
     v11 = *((_QWORD *)PsGetCurrentServerSiloGlobals() + 108);
@@ -119,53 +118,53 @@ __int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, LONG *a3, __
   {
     v11 = EtwpHostSiloState;
   }
-  v72 = v11;
-  v60 = v11;
+  v71 = v11;
+  v59 = v11;
   v12 = v8;
-  v54 = v8;
+  v53 = v8;
   if ( (unsigned int)v8 >= *(_DWORD *)(v11 + 16) )
   {
     return (unsigned int)-1073741816;
   }
-  v13 = EtwpOpenLogger(v8, v11, a6, v53);
+  v13 = EtwpOpenLogger(v8, v11, a6, v52);
   v14 = v13;
-  v61 = v13;
+  v60 = v13;
   if ( !v13 )
   {
     return (unsigned int)-1073741816;
   }
-  v75 = (_DWORD *)(v13 + 12);
+  v74 = (_DWORD *)(v13 + 12);
   v15 = *(_DWORD *)(v13 + 12);
   if ( (v15 & 0x80u) == 0 )
   {
     if ( !a6 && (v15 & 0x1000000) != 0 )
     {
       ReserveTraceBufferStatus = -1073741637;
-      v52 = -1073741637;
+      v51 = -1073741637;
       goto LABEL_86;
     }
-    v62 = 0LL;
+    v61 = 0LL;
     v16 = a2 & 0x40;
-    v50 = a2 & 0x40;
+    v49 = a2 & 0x40;
     v17 = a2 & 0x80;
-    v51 = a2 & 0x80;
+    v50 = a2 & 0x80;
     if ( (a2 & 0x40) != 0 )
     {
-      if ( !HIDWORD(v67) )
+      if ( !HIDWORD(v66) )
       {
         ReserveTraceBufferStatus = -1073741306;
-        v52 = -1073741306;
-        v12 = v54;
+        v51 = -1073741306;
+        v12 = v53;
         goto LABEL_86;
       }
-      v10 = a5 + HIDWORD(v67);
-      v66 = v10;
-      v71 = v10;
+      v10 = a5 + HIDWORD(v66);
+      v65 = v10;
+      v70 = v10;
     }
     v18 = 0LL;
-    v67 = 0LL;
+    v66 = 0LL;
     v19 = a5;
-    v62 = a5;
+    v61 = a5;
     while ( 1 )
     {
       if ( v16 )
@@ -177,12 +176,12 @@ __int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, LONG *a3, __
           if ( v25 > v10 )
           {
             ReserveTraceBufferStatus = -1073741306;
-            v52 = -1073741306;
-            v12 = v54;
-            v11 = v60;
+            v51 = -1073741306;
+            v12 = v53;
+            v11 = v59;
             goto LABEL_86;
           }
-          v62 = v25;
+          v61 = v25;
           v22 = *(unsigned int *)(v25 - 4);
         }
         else
@@ -192,19 +191,19 @@ __int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, LONG *a3, __
           if ( v20 > v10 )
           {
             ReserveTraceBufferStatus = -1073741306;
-            v52 = -1073741306;
-            v12 = v54;
-            v11 = v60;
+            v51 = -1073741306;
+            v12 = v53;
+            v11 = v59;
             goto LABEL_86;
           }
-          v62 = v20;
+          v61 = v20;
           v22 = *(_QWORD *)(v20 - 8);
         }
       }
       else
       {
         v21 = v19 + 8;
-        v62 = v21;
+        v61 = v21;
         v22 = *(_QWORD *)(v21 - 8);
       }
       if ( !v22 )
@@ -221,29 +220,29 @@ __int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, LONG *a3, __
         v19 = v21 + 8;
         v23 = *(_QWORD *)(v19 - 8);
       }
-      v62 = v19;
+      v61 = v19;
       if ( v23 )
       {
         v18 += v23;
-        v67 = v18;
+        v66 = v18;
         if ( v18 < v23 )
         {
           ReserveTraceBufferStatus = -1073741675;
-          v52 = -1073741675;
-          v12 = v54;
-          v11 = v60;
+          v51 = -1073741675;
+          v12 = v53;
+          v11 = v59;
           goto LABEL_86;
         }
       }
     }
-    v78 = *(_OWORD *)a3;
+    v77 = *(_OWORD *)a3;
     v26 = a2 & 0xFE;
     if ( *(_QWORD *)(v14 + 264) )
     {
       v26 = a2;
     }
     v27 = v26 & 1;
-    v68 = v27;
+    v67 = v27;
     CycleTime = v26 & 2;
     if ( (v26 & 2) != 0 )
     {
@@ -253,7 +252,7 @@ __int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, LONG *a3, __
     {
       v28 = 0;
     }
-    v69 = v26 & 4;
+    v68 = v26 & 4;
     if ( (v26 & 4) != 0 )
     {
       v29 = 4;
@@ -280,40 +279,40 @@ __int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, LONG *a3, __
     if ( v18 > v32 )
     {
       ReserveTraceBufferStatus = -1073741306;
-      v52 = -1073741306;
-      v48 = EtwEventEnabled(EtwpEventTracingProvRegHandle, &ETW_EVENT_LOST_WPP_EVENT);
-      v49 = v61;
-      if ( v48 )
+      v51 = -1073741306;
+      v47 = EtwEventEnabled(EtwpEventTracingProvRegHandle, &ETW_EVENT_LOST_WPP_EVENT);
+      v48 = v60;
+      if ( v47 )
       {
-        EtwpTraceLostWppEvent((ULONGLONG)&v78, v57, (unsigned __int16 *)(v61 + 136), -1073741306);
+        EtwpTraceLostWppEvent((ULONGLONG)&v77, v56, (unsigned __int16 *)(v60 + 136), -1073741306);
       }
-      EtwpUpdateEventsLostCount(v49);
+      EtwpUpdateEventsLostCount(v48);
     }
     else
     {
-      v33 = EtwpReserveTraceBuffer(v14, v32, (__int64)&v76, &v70, 0);
+      v33 = EtwpReserveTraceBuffer(v14, v32, (__int64)&v75, &v69, 0);
       v34 = 0;
-      v35 = v61;
-      v36 = *(volatile signed __int32 **)(v61 + 264);
+      v35 = v60;
+      v36 = *(volatile signed __int32 **)(v60 + 264);
       if ( v36 )
       {
         v34 = _InterlockedIncrement(v36);
-        v18 = v67;
-        v58 = 0;
-        v16 = v50;
-        v37 = v71;
-        v66 = v71;
-        v17 = v51;
+        v18 = v66;
+        v57 = 0;
+        v16 = v49;
+        v37 = v70;
+        v65 = v70;
+        v17 = v50;
       }
       else
       {
-        v37 = v66;
+        v37 = v65;
       }
       if ( v33 )
       {
         *(_DWORD *)v33 = -1879048192;
         *(_WORD *)v33 = v32;
-        *(_WORD *)(v33 + 4) = v57;
+        *(_WORD *)(v33 + 4) = v56;
         if ( v17 )
         {
           v38 = 64;
@@ -324,13 +323,13 @@ __int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, LONG *a3, __
         }
         *(_WORD *)(v33 + 6) = v38 | v26 & 0x3F;
         v39 = (signed __int32 *)(v33 + 8);
-        v59 = v39;
-        if ( v68 )
+        v58 = v39;
+        if ( v67 )
         {
           *v39++ = v34;
-          v59 = v39;
+          v58 = v39;
         }
-        if ( v69 )
+        if ( v68 )
         {
           *v39++ = *p_LockNV;
         }
@@ -343,35 +342,35 @@ __int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, LONG *a3, __
           *(_OWORD *)v39 = *(_OWORD *)p_LockNV;
           v39 += 4;
         }
-        v59 = v39;
+        v58 = v39;
 LABEL_53:
         if ( (v26 & 8) != 0 )
         {
-          *(_QWORD *)v39 = v70;
+          *(_QWORD *)v39 = v69;
           v39 += 2;
-          v59 = v39;
+          v58 = v39;
         }
         if ( CurrentRunTime )
         {
           CurrentThread = KeGetCurrentThread();
           p_LockNV = &CurrentThread->Header.LockNV;
           CurrentRunTime = CurrentThread[1].CurrentRunTime;
-          v41 = v59;
-          *v59 = CurrentRunTime;
-          v59 = ++v41;
+          v41 = v58;
+          *v58 = CurrentRunTime;
+          v58 = ++v41;
           CycleTime = CurrentThread[1].CycleTime;
           *v41 = CycleTime;
           v39 = v41 + 1;
-          v59 = v39;
-          v18 = v67;
-          v58 = 0;
-          v16 = v50;
-          v37 = v71;
-          v66 = v71;
-          v17 = v51;
+          v58 = v39;
+          v18 = v66;
+          v57 = 0;
+          v16 = v49;
+          v37 = v70;
+          v65 = v70;
+          v17 = v50;
         }
-        v74 = v18;
-        v65 = a5;
+        v73 = v18;
+        v64 = a5;
         while ( 1 )
         {
           do
@@ -386,10 +385,10 @@ LABEL_53:
               v42 = v9 + 8;
               v43 = *(char **)(v42 - 8);
             }
-            v65 = v42;
+            v64 = v42;
             if ( !v43 )
             {
-              v45 = v58;
+              v45 = v57;
               goto LABEL_80;
             }
             if ( !v16 )
@@ -399,8 +398,8 @@ LABEL_53:
             if ( v42 >= v37 )
             {
               v45 = -1073741306;
-              v58 = -1073741306;
-              v52 = -1073741306;
+              v57 = -1073741306;
+              v51 = -1073741306;
               goto LABEL_80;
             }
             if ( v17 )
@@ -414,7 +413,7 @@ LABEL_65:
               v9 = v42 + 8;
               v44 = *(_QWORD *)(v9 - 8);
             }
-            v65 = v9;
+            v64 = v9;
           }
           while ( !v44 );
           if ( v44 > v18 )
@@ -427,52 +426,51 @@ LABEL_65:
           }
           memmove(v39, v43, v44);
           v18 -= v44;
-          v74 = v18;
+          v73 = v18;
           v39 = (signed __int32 *)((char *)v39 + v44);
-          v59 = v39;
-          v37 = v66;
+          v58 = v39;
+          v37 = v65;
         }
         v45 = -1073741306;
-        v58 = -1073741306;
-        v52 = -1073741306;
+        v57 = -1073741306;
+        v51 = -1073741306;
 LABEL_80:
-        v11 = v60;
-        v46 = v55;
+        v11 = v59;
         if ( v45 >= 0 )
         {
-          if ( (*v75 & 0x80000) != 0 && (!(_BYTE)KdDebuggerNotPresent && !KdPitchDebugger || KdEventLoggingPresent) )
+          if ( (*v74 & 0x80000) != 0 && (!(_BYTE)KdDebuggerNotPresent && !KdPitchDebugger || KdEventLoggingPresent) )
           {
-            EtwpSendTraceEvent(v61, (__int64)&v76);
+            EtwpSendTraceEvent(v60, (__int64)&v75);
           }
-          if ( *(_QWORD *)(v61 + 1312) )
+          if ( *(_QWORD *)(v60 + 1312) )
           {
-            EtwpInvokeEventCallback(v61, (__int64)&v76, (__int64)&v78, v46);
+            EtwpInvokeEventCallback(v60, (__int64)&v75, (__int64)&v77);
           }
         }
-        EtwpReleaseTraceBuffer((signed __int64 *)&v76);
-        ReserveTraceBufferStatus = v58;
+        EtwpReleaseTraceBuffer((signed __int64 *)&v75);
+        ReserveTraceBufferStatus = v57;
         goto LABEL_85;
       }
       ReserveTraceBufferStatus = EtwpGetReserveTraceBufferStatus(v35, v32);
-      v52 = ReserveTraceBufferStatus;
+      v51 = ReserveTraceBufferStatus;
       if ( EtwEventEnabled(EtwpEventTracingProvRegHandle, &ETW_EVENT_LOST_WPP_EVENT) )
       {
-        EtwpTraceLostWppEvent((ULONGLONG)&v78, v57, (unsigned __int16 *)(v61 + 136), ReserveTraceBufferStatus);
+        EtwpTraceLostWppEvent((ULONGLONG)&v77, v56, (unsigned __int16 *)(v60 + 136), ReserveTraceBufferStatus);
       }
     }
-    v11 = v60;
+    v11 = v59;
 LABEL_85:
-    v12 = v54;
+    v12 = v53;
     goto LABEL_86;
   }
   ReserveTraceBufferStatus = -1073741790;
-  v52 = -1073741790;
+  v51 = -1073741790;
 LABEL_86:
-  if ( v53[0] )
+  if ( v52[0] )
   {
     ExReleaseRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(v11 + 448) + 8LL * v12), 1u);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
-    return v52;
+    return v51;
   }
   return ReserveTraceBufferStatus;
 }

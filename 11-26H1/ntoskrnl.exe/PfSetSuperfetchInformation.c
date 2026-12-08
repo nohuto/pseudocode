@@ -382,7 +382,7 @@ LABEL_39:
       }
       if ( DWORD1(v41) || !*((_QWORD *)&v42 + 1) )
       {
-        v8 = PsReferencePartitionByHandle(v42, 0x1F0003u, a4, 'tPfP', &v33);
+        v8 = PsReferencePartitionByHandle(v42, 2031619, a4, 'tPfP', &v33);
         if ( v8 >= 0 )
         {
           v8 = PfpPartitionFindOrCreate(&v26, (__int64)&PfGlobals, v33);

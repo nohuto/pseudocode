@@ -42,7 +42,7 @@ _QWORD *__fastcall CcAllocateInitializeBcb(__int64 a1, __int64 a2, __int64 *a3, 
     v9[22] = a1;
     ExInitializeResourceLite2(v10, -1);
     v12 = (signed __int64 *)(a1 + 104);
-    v13 = KeAbPreAcquire(a1 + 104, 0LL, 0LL);
+    v13 = KeAbPreAcquire(a1 + 104, 0LL);
     v14 = v13;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 104), 0LL) )
     {

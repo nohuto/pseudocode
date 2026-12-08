@@ -22,24 +22,22 @@ void __fastcall MiReplicatePteChange(unsigned __int64 a1, __int64 a2, int a3)
 {
   _KPROCESS *Process; // r15
   unsigned __int64 LeafVa; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  unsigned __int64 v11; // rdi
-  __int64 *v12; // r14
+  unsigned __int64 v8; // rdi
+  __int64 *v9; // r14
+  __int64 *i; // rsi
+  __int64 v11; // rcx
+  int v12; // eax
   __int64 *v13; // rsi
-  __int64 v14; // rcx
-  int v15; // eax
-  __int64 *v16; // rsi
-  __int64 v17; // rbp
-  __int64 *v18; // rdi
-  BOOL v19; // eax
+  __int64 v14; // rbp
+  _QWORD *v15; // rdi
+  BOOL v16; // eax
+  int v17; // edx
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v25; // eax
-  bool v26; // zf
+  int v23; // eax
+  bool v24; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -47,102 +45,94 @@ void __fastcall MiReplicatePteChange(unsigned __int64 a1, __int64 a2, int a3)
   LeafVa = MiGetLeafVa(a1);
   if ( (unsigned int)MiGetSystemRegionType(LeafVa) == 1 )
   {
-    v11 = Process[1].Affinity.StaticBitmap[25];
-    v12 = (__int64 *)(v11 + 16);
+    v8 = Process[1].Affinity.StaticBitmap[25];
+    v9 = (__int64 *)(v8 + 16);
   }
   else
   {
-    v11 = 0LL;
-    v12 = &qword_140C65AD8;
+    v8 = 0LL;
+    v9 = &qword_140C65AD8;
   }
   if ( !a3 )
   {
     KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
   }
-  if ( v11 )
+  if ( v8 )
   {
-    v16 = (__int64 *)(v11 + 104);
-    v17 = 2LL;
+    v13 = (__int64 *)(v8 + 104);
+    v14 = 2LL;
     do
     {
-      if ( *v16 )
+      if ( *v13 )
       {
-        MiReplicatePteChangeToProcess(*v16, a1);
+        MiReplicatePteChangeToProcess(*v13, a1);
       }
-      ++v16;
-      --v17;
+      ++v13;
+      --v14;
     }
-    while ( v17 );
+    while ( v14 );
   }
-  v13 = (__int64 *)*v12;
-  if ( (__int64 *)*v12 != v12 )
+  for ( i = (__int64 *)*v9; i != v9; i = (__int64 *)*i )
   {
-    v8 = 0x800000LL;
-    do
+    v11 = (__int64)i + (v8 != 0 ? -1184LL : -1984LL);
+    v12 = *(_DWORD *)(v11 + 1124);
+    if ( (v12 & 0x800000) == 0 )
     {
-      v14 = (__int64)v13 + (v11 != 0 ? -1184LL : -1984LL);
-      v15 = *(_DWORD *)(v14 + 1124);
-      if ( (v15 & 0x800000) == 0 )
+      if ( (v12 & 0xC00) != 0 && (v12 & 0x80u) == 0 )
       {
-        if ( (v15 & 0xC00) != 0 && (v15 & 0x80u) == 0 )
+        if ( (_KPROCESS *)v11 != Process )
         {
-          if ( (_KPROCESS *)v14 != Process )
-          {
-            MiReplicatePteChangeToProcess(v14, a1);
-            v8 = 0x800000LL;
-          }
-        }
-        else
-        {
-          _InterlockedOr((volatile signed __int32 *)(v14 + 1124), 0x800000u);
+          MiReplicatePteChangeToProcess(v11, a1);
         }
       }
-      v13 = (__int64 *)*v13;
+      else
+      {
+        _InterlockedOr((volatile signed __int32 *)(v11 + 1124), 0x800000u);
+      }
     }
-    while ( v13 != v12 );
   }
-  if ( v11 )
+  if ( v8 )
   {
-    v18 = (__int64 *)(KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[25] + 744);
-    v19 = MiPteInShadowRange((unsigned __int64)v18);
-    v8 = 0LL;
+    v15 = (_QWORD *)(KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[25] + 744);
+    v16 = MiPteInShadowRange((unsigned __int64)v15);
+    v17 = 0;
     if ( (a2 & 1) == 0 )
     {
-      if ( v19 )
+      if ( v16 )
       {
         if ( MiPteHasShadow() )
         {
-          v8 = 1LL;
+          v17 = 1;
         }
       }
-      goto LABEL_26;
+      goto LABEL_25;
     }
-    if ( v19 )
+    if ( v16 )
     {
       if ( MiPteHasShadow() )
       {
-        v8 = 1LL;
+        v17 = 1;
         if ( HIBYTE(word_140C66DBC) )
         {
-          goto LABEL_26;
+          goto LABEL_25;
         }
       }
       else if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) == 0 )
       {
-        goto LABEL_26;
+        goto LABEL_25;
       }
       a2 |= 0x8000000000000000uLL;
     }
-LABEL_26:
-    *v18 = a2;
-    if ( (_DWORD)v8 )
+LABEL_25:
+    *v15 = a2;
+    if ( v17 )
     {
-      MiWritePteShadow((__int64)v18, a2);
+      MiWritePteShadow((__int64)v15);
     }
   }
   if ( !a3 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v8, v9, v10);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -154,10 +144,10 @@ LABEL_26:
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v25 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v26 = (v25 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v25;
-        if ( v26 )
+        v23 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v24 = (v23 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v23;
+        if ( v24 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }

@@ -13,17 +13,17 @@ BOOL NtUserEndMenu(void)
   __int64 v1; // r9
   __int64 v2; // rcx
   __int64 v3; // rdx
-  unsigned __int64 MenuStateWindow; // rax
+  struct tagWND *MenuStateWindow; // rax
 
   EnterCrit(0LL, 0LL);
   v2 = gptiCurrent;
   v3 = *(_QWORD *)(gptiCurrent + 616LL);
   if ( v3 )
   {
-    MenuStateWindow = GetMenuStateWindow(*(_QWORD **)(gptiCurrent + 616LL));
+    MenuStateWindow = (struct tagWND *)GetMenuStateWindow(*(_QWORD **)(gptiCurrent + 616LL));
     if ( MenuStateWindow )
     {
-      PostMessage(MenuStateWindow, 499LL, 0LL, 0LL);
+      PostMessage(MenuStateWindow, 0x1F3u, 0LL, 0LL);
     }
     else
     {

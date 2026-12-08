@@ -11,20 +11,17 @@
 __int64 NtUserUnregisterUserApiHook()
 {
   __int64 v0; // rdx
-  __int64 v1; // r8
-  __int64 v2; // r9
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
-  __int64 v6; // rbx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  _BYTE v10[24]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v1; // rdx
+  __int64 v2; // rcx
+  __int64 v3; // rbx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  _BYTE v7[24]; // [rsp+20h] [rbp-18h] BYREF
 
   EnterCrit(0LL, 0LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v10, v0, v1, v2);
-  v6 = (int)UnregisterUserApiHook(v4, v3, v5);
-  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v10);
-  UserSessionSwitchLeaveCrit(v8, v7);
-  return v6;
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v7, v0);
+  v3 = (int)UnregisterUserApiHook(v2, v1);
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v7);
+  UserSessionSwitchLeaveCrit(v5, v4);
+  return v3;
 }

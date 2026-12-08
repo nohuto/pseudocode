@@ -21,8 +21,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::XamlExplor
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow_WASDK>,
-         a1);
+         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow_WASDK>);
   v5 = 0LL;
   if ( v2 )
   {

@@ -85,7 +85,7 @@ LABEL_9:
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v12 = KeAbPreAcquire((__int64)&PpmIdlePolicyLock, 0LL, 0LL);
+  v12 = KeAbPreAcquire((__int64)&PpmIdlePolicyLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PpmIdlePolicyLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&PpmIdlePolicyLock, 0, v12, (__int64)&PpmIdlePolicyLock);
@@ -162,5 +162,5 @@ LABEL_30:
     ExfReleasePushLock(&PpmIdlePolicyLock);
   }
   KeAbPostRelease((ULONG_PTR)&PpmIdlePolicyLock);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

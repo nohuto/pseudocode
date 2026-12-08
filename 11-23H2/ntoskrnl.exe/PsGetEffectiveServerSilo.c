@@ -20,16 +20,15 @@
 
 PESILO PsGetEffectiveServerSilo(PESILO Silo)
 {
-  bool i; // al
-  __int64 v3; // rcx
+  _EJOB *v2; // rcx
 
   if ( !Silo )
   {
     return 0LL;
   }
-  for ( i = PsIsServerSilo((__int64)Silo); !i; i = PsIsServerSilo(*(_QWORD *)(v3 + 1288)) )
+  while ( !PsIsServerSilo((__int64)Silo) )
   {
-    ;
+    Silo = v2->ParentJob;
   }
-  return (PESILO)v3;
+  return v2;
 }

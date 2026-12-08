@@ -96,7 +96,7 @@ void __fastcall MiUpdatePrefetchPriority(__int64 a1, unsigned __int64 a2, __int6
   }
   if ( (unsigned int)MiGetPfnPriority(v9) != v5 )
   {
-    MiUpdatePfnPriority(v10, v5, 0LL);
+    MiUpdatePfnPriority(v10, v5);
   }
   _InterlockedAnd64((volatile signed __int64 *)(v9 + 24), 0x7FFFFFFFFFFFFFFFuLL);
 }

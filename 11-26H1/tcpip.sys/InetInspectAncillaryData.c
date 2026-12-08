@@ -7,12 +7,12 @@
  *     AleBfeEngineAccessCheck
  */
 
-__int64 __fastcall InetInspectAncillaryData(__int64 a1, __int16 a2, __int64 *a3, __int64 a4)
+__int64 __fastcall InetInspectAncillaryData(__int64 a1, __int16 a2, _QWORD *a3, unsigned int a4)
 {
   int v4; // r11d
   __int64 v6; // rdx
   unsigned __int64 v7; // rcx
-  __int64 *v8; // r10
+  _QWORD *v8; // r10
   int v9; // eax
   bool v11; // zf
 
@@ -23,12 +23,12 @@ __int64 __fastcall InetInspectAncillaryData(__int64 a1, __int16 a2, __int64 *a3,
   }
   while ( 1 )
   {
-    if ( (unsigned int)a4 < 0x10 )
+    if ( a4 < 0x10 )
     {
       return 0LL;
     }
     v6 = *a3;
-    if ( (unsigned __int64)*a3 < 0x10 )
+    if ( *a3 < 0x10uLL )
     {
       break;
     }
@@ -37,19 +37,19 @@ __int64 __fastcall InetInspectAncillaryData(__int64 a1, __int16 a2, __int64 *a3,
       break;
     }
     v7 = (v6 + 7) & 0xFFFFFFFFFFFFFFF8uLL;
-    if ( (unsigned int)a4 < v7 )
+    if ( a4 < v7 )
     {
       break;
     }
     v8 = a3;
-    a3 = (__int64 *)((char *)a3 + v7);
-    a4 = (unsigned int)a4 - (((_DWORD)v6 + 7) & 0xFFFFFFF8);
+    a3 = (_QWORD *)((char *)a3 + v7);
+    a4 -= (v6 + 7) & 0xFFFFFFF8;
     v9 = *((_DWORD *)v8 + 2);
     if ( v9 == v4 )
     {
       if ( *((_DWORD *)v8 + 3) == 60 )
       {
-        return AleBfeEngineAccessCheck(a1, v6, (__int64)a3, a4);
+        return AleBfeEngineAccessCheck(a1);
       }
     }
     else

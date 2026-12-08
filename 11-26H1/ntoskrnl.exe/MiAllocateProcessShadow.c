@@ -18,7 +18,7 @@
 __int64 __fastcall MiAllocateProcessShadow(unsigned __int64 a1, unsigned int a2)
 {
   ULONG_PTR *ProcessPartition; // rsi
-  unsigned __int64 v6; // rdi
+  __int64 v6; // rdi
   __int64 TopLevelPage; // rbx
 
   if ( (((unsigned __int64)MiFlags >> 23) & 3) == 0 )
@@ -36,7 +36,7 @@ __int64 __fastcall MiAllocateProcessShadow(unsigned __int64 a1, unsigned int a2)
       MiMarkPfnTradable(48 * TopLevelPage - 0x220000000000LL);
       *(_QWORD *)(a1 + 344) = KeMakeUserDirectoryTableBase(TopLevelPage << 12);
       *(_QWORD *)v6 = MiMakeValidPte(0LL, TopLevelPage, -1610612732);
-      *(_QWORD *)(a1 + 1288) = (__int64)(v6 << 25) >> 16;
+      *(_QWORD *)(a1 + 1288) = v6 << 25 >> 16;
       return 0LL;
     }
     MiReleaseNonPagedResources((__int64)ProcessPartition, 1uLL);

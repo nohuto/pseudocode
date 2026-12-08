@@ -123,15 +123,7 @@ LABEL_28:
                        (__int64)v23) != -1073741823 )
   {
     WdLogSingleEntry1(1LL, 6225LL);
-    DxgkLogInternalTriageEvent(
-      v21,
-      0x40000LL,
-      v22,
-      (__int64)L"No allocations detected in VPR during pending move",
-      6225LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v21, 0x40000LL, v22);
 LABEL_26:
     if ( v9 >= 0 )
     {

@@ -11,7 +11,7 @@
 
 __int64 __fastcall anonymous_namespace_::SetMonitorDockThresholds(
         unsigned int a1,
-        int a2,
+        __int64 a2,
         unsigned __int8 (__fastcall *a3)(WPP_TRACE_CONTROL_BLOCK *, _QWORD))
 {
   __int64 v3; // r14
@@ -33,7 +33,7 @@ __int64 __fastcall anonymous_namespace_::SetMonitorDockThresholds(
   __int64 v21; // rax
   __int64 v22; // [rsp+20h] [rbp-58h]
 
-  v3 = a2;
+  v3 = (int)a2;
   v5 = a1;
   if ( (a1 & 0xFFFFFF00) == 0 )
   {
@@ -46,7 +46,7 @@ __int64 __fastcall anonymous_namespace_::SetMonitorDockThresholds(
   v8 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_dD(
       WPP_GLOBAL_Control->Logger,
       v7,
@@ -71,7 +71,7 @@ __int64 __fastcall anonymous_namespace_::SetMonitorDockThresholds(
       v20 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v19 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v21 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+        v21 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
         WPP_RECORDER_AND_TRACE_SF_DD(
           WPP_GLOBAL_Control->Logger,
           v19,
@@ -92,7 +92,7 @@ __int64 __fastcall anonymous_namespace_::SetMonitorDockThresholds(
   {
     v14 = (int)v10->Data1;
     v10 = (GUID *)((char *)v10 + 4);
-    *(_BYTE *)(*(_QWORD *)(W32GetUserSessionState((_DWORD)v6, a2, a3) + 64568) + v14 + 4 * v3) = v5;
+    *(_BYTE *)(*(_QWORD *)(W32GetUserSessionState(v6, a2) + 64568) + v14 + 4 * v3) = v5;
     v5 >>= 8;
   }
   while ( v10 != &WPP_17061c5a74cd38c5437e584fe7ece48b_Traceguids );
@@ -102,7 +102,7 @@ __int64 __fastcall anonymous_namespace_::SetMonitorDockThresholds(
   v16 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v15 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    v17 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+    v17 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v15,

@@ -14,9 +14,9 @@
 __int64 __fastcall lambda_37b02de6af5cc70082ddb03b5db08654_::operator()(_QWORD *a1)
 {
   int *v2; // r9
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  __int64 v5; // rbx
+  __int64 *v3; // rdx
+  __int64 *v4; // r8
+  __int64 *v5; // rbx
   int v6; // ecx
   __int64 *v7; // rax
   __int64 v8; // rdi
@@ -48,33 +48,33 @@ __int64 __fastcall lambda_37b02de6af5cc70082ddb03b5db08654_::operator()(_QWORD *
   __int64 v35; // [rsp+98h] [rbp+20h] BYREF
 
   v2 = (int *)a1[1];
-  v3 = *(_QWORD *)(*a1 + 168LL);
-  v4 = *(_QWORD *)(v3 + 8);
+  v3 = *(__int64 **)(*a1 + 168LL);
+  v4 = (__int64 *)v3[1];
   v30 = 0;
   v5 = v3;
-  if ( !*(_BYTE *)(v4 + 25) )
+  if ( !*((_BYTE *)v4 + 25) )
   {
     v6 = *v2;
     do
     {
-      if ( *(_DWORD *)(v4 + 32) >= v6 )
+      if ( *((_DWORD *)v4 + 8) >= v6 )
       {
         v5 = v4;
       }
-      v7 = (__int64 *)(v4 + 16);
-      if ( *(_DWORD *)(v4 + 32) >= v6 )
+      v7 = v4 + 2;
+      if ( *((_DWORD *)v4 + 8) >= v6 )
       {
-        v7 = (__int64 *)v4;
+        v7 = v4;
       }
-      v4 = *v7;
+      v4 = (__int64 *)*v7;
     }
     while ( !*(_BYTE *)(*v7 + 25) );
   }
-  if ( *(_BYTE *)(v5 + 25) || *v2 < *(_DWORD *)(v5 + 32) )
+  if ( *((_BYTE *)v5 + 25) || *v2 < *((_DWORD *)v5 + 8) )
   {
     v5 = v3;
   }
-  v8 = *(_QWORD *)(v5 + 40);
+  v8 = v5[5];
   *(_QWORD *)v28 = v8;
   if ( v8 )
   {

@@ -16,22 +16,20 @@
 
 int *__fastcall WmipFindRegEntryByDevice(void *a1)
 {
-  __int64 v2; // r8
-  __int64 v3; // rdx
   int *RegEntryByDevice; // rax
-  KIRQL v5; // r8
-  int *v6; // rbx
-  int v8; // [rsp+48h] [rbp+10h] BYREF
+  KIRQL v3; // r8
+  int *v4; // rbx
+  int v6; // [rsp+48h] [rbp+10h] BYREF
 
   KeWaitForSingleObject(&WmipSMMutex, Executive, 0, 0, 0LL);
-  LOBYTE(v2) = KeAcquireSpinLockRaiseToDpc(&WmipRegistrationSpinLock);
-  RegEntryByDevice = WmipDoFindRegEntryByDevice(a1, v3, v2);
-  v6 = RegEntryByDevice;
+  KeAcquireSpinLockRaiseToDpc(&WmipRegistrationSpinLock);
+  RegEntryByDevice = WmipDoFindRegEntryByDevice(a1);
+  v4 = RegEntryByDevice;
   if ( RegEntryByDevice )
   {
     _InterlockedIncrement(RegEntryByDevice + 12);
   }
-  KeReleaseSpinLock(&WmipRegistrationSpinLock, v5);
-  KeReleaseMutantEx((ULONG_PTR)&WmipSMMutex, 1, 4, &v8);
-  return v6;
+  KeReleaseSpinLock(&WmipRegistrationSpinLock, v3);
+  KeReleaseMutantEx((ULONG_PTR)&WmipSMMutex, 1, 4, &v6);
+  return v4;
 }

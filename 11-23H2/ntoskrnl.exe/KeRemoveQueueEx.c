@@ -647,7 +647,7 @@ LABEL_97:
           v66 = (__int64)v63->NextThread;
           v63->NextThread = 0LL;
           _disable();
-          KiEndThreadCycleAccumulation((__int64)v63, v65, 0LL, 1LL);
+          KiEndThreadCycleAccumulation((__int64)v63, v65, 0LL);
           v67 = KeGetCurrentPrcb();
           v68 = (signed __int32 *)v67->SchedulerAssist;
           if ( v68 )
@@ -1068,7 +1068,7 @@ LABEL_274:
   v119 = KeGetCurrentPrcb();
   if ( v119->DeferredReadyListHead.Next )
   {
-    KiProcessThreadWaitList(v119, 1u, 0, 2);
+    KiProcessThreadWaitList(v119, 1, 0, 2);
   }
   KiFastExitThreadWait(v119, (__int64)CurrentThread, 1);
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )

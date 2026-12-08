@@ -26,11 +26,10 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cre
   __int64 v15; // rax
   __int64 i; // rax
   __int64 v17; // rcx
-  __int64 v18; // r8
-  int v19; // [rsp+20h] [rbp-28h]
-  __int64 v20; // [rsp+50h] [rbp+8h] BYREF
+  int v18; // [rsp+20h] [rbp-28h]
+  __int64 v19; // [rsp+50h] [rbp+8h] BYREF
 
-  v20 = a1;
+  v19 = a1;
   v7 = (_QWORD *)CreativeFramework::Health::details::s_placementToBaseScenarioEventsMap;
   v8 = *(_QWORD *)(CreativeFramework::Health::details::s_placementToBaseScenarioEventsMap + 8);
   v9 = CreativeFramework::Health::details::s_placementToBaseScenarioEventsMap;
@@ -61,13 +60,12 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cre
     {
       if ( v9 == *v7 )
       {
-        LOBYTE(a3) = 1;
         *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::Health::details::BaseScenarioEvents>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::Health::details::BaseScenarioEvents>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::Health::details::BaseScenarioEvents>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::Health::details::BaseScenarioEvents>>,void *> *>(
                            a1,
-                           &v20,
-                           a3,
+                           &v19,
+                           1,
                            (_QWORD *)v9,
-                           v19,
+                           v18,
                            a5);
         *(_BYTE *)(a2 + 8) = 1;
         return a2;
@@ -111,13 +109,12 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cre
     }
     else
     {
-      LOBYTE(v18) = v10;
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<CreativeFramework::Health::details::BaseScenarioEvents>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::Health::details::BaseScenarioEvents>>>,0>>::_Insert_at<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::Health::details::BaseScenarioEvents>> &,std::_Tree_node<std::pair<std::wstring const,std::shared_ptr<CreativeFramework::Health::details::BaseScenarioEvents>>,void *> *>(
                          v17,
-                         &v20,
-                         v18,
+                         &v19,
+                         v10,
                          (_QWORD *)v9,
-                         v19,
+                         v18,
                          a5);
       *(_BYTE *)(a2 + 8) = 1;
     }

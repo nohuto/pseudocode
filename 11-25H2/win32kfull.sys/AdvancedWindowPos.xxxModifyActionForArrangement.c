@@ -439,7 +439,7 @@ LABEL_112:
             }
             if ( v65 || v66 )
             {
-              StateString = AdvancedWindowPos::GetStateString(v93, v43, &WPP_RECORDER_INITIALIZED, &WPP_GLOBAL_Control);
+              StateString = AdvancedWindowPos::GetStateString(v93);
               v70 = W32GetUserSessionState(v69, v68);
               WPP_RECORDER_AND_TRACE_SF_s(
                 WPP_GLOBAL_Control->Logger,
@@ -532,7 +532,7 @@ LABEL_129:
           }
           if ( v71 || v72 )
           {
-            v73 = AdvancedWindowPos::GetStateString(v93, v43, &WPP_RECORDER_INITIALIZED, &WPP_GLOBAL_Control);
+            v73 = AdvancedWindowPos::GetStateString(v93);
             v76 = W32GetUserSessionState(v75, v74);
             WPP_RECORDER_AND_TRACE_SF_s(
               WPP_GLOBAL_Control->Logger,

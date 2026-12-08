@@ -183,7 +183,7 @@ LABEL_64:
     }
     v10 &= ~1u;
     v42 = *(_OWORD *)a1;
-    RtlpHpFreeVA((unsigned __int64 *)&v36, (ULONG_PTR *)&v37, 0x8000LL, &v42);
+    RtlpHpFreeVA((unsigned __int64 *)&v36, (ULONG_PTR *)&v37, 0x8000, &v42);
     v5 = 0LL;
     v36 = 0LL;
   }
@@ -303,7 +303,7 @@ LABEL_40:
   if ( v5 )
   {
     v42 = *(_OWORD *)a1;
-    RtlpHpFreeVA((unsigned __int64 *)&v36, (ULONG_PTR *)&v37, 0x8000LL, &v42);
+    RtlpHpFreeVA((unsigned __int64 *)&v36, (ULONG_PTR *)&v37, 0x8000, &v42);
   }
   return v38;
 }

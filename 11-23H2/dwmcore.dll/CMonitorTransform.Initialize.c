@@ -59,7 +59,7 @@ void __fastcall CMonitorTransform::Initialize(__int64 a1, int *a2, struct MilRec
   float v41[3]; // [rsp+2Ch] [rbp-85h] BYREF
   _BYTE v42[64]; // [rsp+38h] [rbp-79h] BYREF
   int v43; // [rsp+78h] [rbp-39h]
-  float v44; // [rsp+88h] [rbp-29h] BYREF
+  float v44; // [rsp+88h] [rbp-29h]
   float v45; // [rsp+8Ch] [rbp-25h]
   float v46; // [rsp+90h] [rbp-21h]
   float v47; // [rsp+94h] [rbp-1Dh]
@@ -127,7 +127,7 @@ void __fastcall CMonitorTransform::Initialize(__int64 a1, int *a2, struct MilRec
   }
   v46 = (float)v15;
   v47 = (float)v16;
-  CMILMatrix::InferAffineMatrix((CMILMatrix *)v11, (__int64)a3, (__int64)&v44);
+  CMILMatrix::InferAffineMatrix((CMILMatrix *)v11);
   v22 = *(_DWORD *)(v11 + 64);
   v23 = *(_OWORD *)(v11 + 16);
   *(_OWORD *)v24 = *(_OWORD *)v11;
@@ -180,7 +180,7 @@ LABEL_16:
     v45 = v33;
     v46 = v34;
     v47 = (float)v35;
-    CMILMatrix::InferAffineMatrix((CMILMatrix *)v42, (__int64)&v48, (__int64)&v44);
+    CMILMatrix::InferAffineMatrix((CMILMatrix *)v42);
     CMILMatrix::Multiply((CMILMatrix *)v11, (const struct CMILMatrix *)v42);
   }
   *(_OWORD *)(a1 + 116) = *(_OWORD *)v11;

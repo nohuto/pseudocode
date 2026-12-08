@@ -91,7 +91,7 @@ LABEL_32:
           v18 = v16 ^ (v16 ^ (v16 + 1)) & 0x1FFF;
           if ( (v16 & 0x1FFF) == 0 && *v8 >= 0 )
           {
-            v17 = SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), v11, 1, 0LL);
+            v17 = SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), v11, 1, 0);
             if ( !v17 )
             {
               if ( KeGetCurrentThread() != *(struct _KTHREAD **)(a1 + 6488) )
@@ -110,7 +110,7 @@ LABEL_32:
           }
           if ( v17 )
           {
-            SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), v11, 1, 1LL);
+            SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), v11, 1, 1);
           }
           if ( (v16 & 0x1FFF) == 0x1FFF )
           {

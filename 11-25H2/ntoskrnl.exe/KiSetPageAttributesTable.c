@@ -55,13 +55,13 @@ LABEL_11:
     goto LABEL_11;
   }
 LABEL_12:
-  ((void (*)(void))KeFlushCurrentTbImmediately)();
+  KeFlushCurrentTbImmediately();
   __writemsr(0x277u, v9);
   if ( v4 )
   {
     __wbinvd();
   }
-  KeFlushCurrentTbImmediately(631LL, HIDWORD(v9));
+  KeFlushCurrentTbImmediately();
 LABEL_15:
   if ( v0 )
   {

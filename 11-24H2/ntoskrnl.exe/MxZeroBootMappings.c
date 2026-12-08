@@ -17,11 +17,8 @@ void __fastcall MxZeroBootMappings(unsigned __int64 a1, unsigned __int64 a2, int
   unsigned __int64 i; // rdi
   __int64 v6; // rax
   unsigned __int64 v7; // rbx
-  __int64 v8; // rbx
+  ULONG_PTR v8; // rbx
   int v9; // esi
-  __int64 v10; // rcx
-  int v11; // eax
-  ULONG_PTR v12; // [rsp+40h] [rbp+8h] BYREF
 
   if ( a1 < a2 )
   {
@@ -44,18 +41,16 @@ void __fastcall MxZeroBootMappings(unsigned __int64 a1, unsigned __int64 a2, int
           MiFreeBootPageTable((v7 >> 12) & 0xFFFFFFFFFFLL);
 LABEL_10:
           v8 = CLFS_LSN_NULL_EXT;
-          v12 = CLFS_LSN_NULL_EXT;
           v9 = 0;
           if ( MiPteInShadowRange(i) )
           {
-            v11 = MiSanitizeShadowPxe(v10, (__int64)&v12);
-            v8 = v12;
-            v9 = v11;
+            v8 = CLFS_LSN_NULL_EXT;
+            v9 = MiSanitizeShadowPxe();
           }
           *(_QWORD *)i = v8;
           if ( v9 )
           {
-            MiWritePteShadow(i, v8);
+            MiWritePteShadow(i);
           }
           continue;
         }

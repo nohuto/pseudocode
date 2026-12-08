@@ -47,7 +47,7 @@ __int64 __fastcall EditionLLMouseButtonHook(__int64 a1, __int64 a2, __int64 a3, 
     v8 = gptiCurrent;
   }
   v9 = *(_DWORD *)(a2 + 12) & 1;
-  Valid = (struct tagHOOK *)PhkFirstValid(v8, 14LL);
+  Valid = (struct tagHOOK *)PhkFirstValid(v8, 14);
   if ( Valid )
   {
     InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v21, "LowLevelMouseButtonHook", 0LL);
@@ -86,7 +86,7 @@ __int64 __fastcall EditionLLMouseButtonHook(__int64 a1, __int64 a2, __int64 a3, 
     {
       *(_QWORD *)(gptiCurrent + 1408LL) = *(_QWORD *)(*(_QWORD *)(gptiCurrent + 432LL) + 896LL);
     }
-    v16 = xxxCallHook2(Valid, 0LL, v19, a2, &v20, v12);
+    v16 = xxxCallHook2(Valid, 0, v19, a2, &v20, v12);
     v17 = v22;
     *(_QWORD *)(gptiCurrent + 1408LL) = v13;
     *(_QWORD *)(gptiCurrent + 1416LL) = v14;

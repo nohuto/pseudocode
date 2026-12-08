@@ -370,7 +370,7 @@ LABEL_6:
                   v51.bottom = (float)v33;
                   v6 = CSurfaceDrawListBrush::CreateWithContentRect(
                          (__int64 *)v63,
-                         (__int64)v50,
+                         (__int16 *)v50,
                          &v51.left,
                          (__int64)&v52.right);
                   if ( (_BYTE)v53 )

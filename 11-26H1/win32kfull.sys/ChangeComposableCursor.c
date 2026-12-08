@@ -13,52 +13,39 @@
  *     SetPointer
  */
 
-__int64 __fastcall ChangeComposableCursor(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall ChangeComposableCursor(__int64 a1, __int64 a2)
 {
-  int v4; // edi
-  int v5; // ebx
+  int v2; // edi
+  int v3; // ebx
+  __int64 v4; // rcx
+  __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   __int64 result; // rax
-  __int64 v18; // rdx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // r8
-  __int64 v28; // r9
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
 
-  v4 = a1;
-  v5 = *(_DWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 37456) + ((_DWORD)a1 != 0 ? 1 : -1);
-  if ( !*(_DWORD *)(W32GetUserSessionState(v6, (unsigned int)-v4, v7, v8) + 37456) && v4 )
+  v2 = a1;
+  v3 = *(_DWORD *)(W32GetUserSessionState(a1, a2) + 37456) + ((_DWORD)a1 != 0 ? 1 : -1);
+  if ( !*(_DWORD *)(W32GetUserSessionState(v4, (unsigned int)-v2) + 37456) && v2 )
   {
-    SetPointer(0LL, v9, v11, v12);
-    *(_DWORD *)(W32GetUserSessionState(v19, v18, v20, v21) + 37460) = 1;
+    SetPointer(0LL);
+    *(_DWORD *)(W32GetUserSessionState(v11, v10) + 37460) = 1;
 LABEL_8:
-    SetPointer(1LL, v22, v23, v24);
+    SetPointer(1LL);
     goto LABEL_3;
   }
-  if ( *(_DWORD *)(W32GetUserSessionState(v10, v9, v11, v12) + 37456) == 1 && !v4 )
+  if ( *(_DWORD *)(W32GetUserSessionState(v6, v5) + 37456) == 1 && !v2 )
   {
-    SetPointer(0LL, v13, v15, v16);
-    *(_DWORD *)(W32GetUserSessionState(v26, v25, v27, v28) + 37460) = 0;
+    SetPointer(0LL);
+    *(_DWORD *)(W32GetUserSessionState(v13, v12) + 37460) = 0;
     goto LABEL_8;
   }
 LABEL_3:
-  result = W32GetUserSessionState(v14, v13, v15, v16);
-  *(_DWORD *)(result + 37456) = v5;
+  result = W32GetUserSessionState(v8, v7);
+  *(_DWORD *)(result + 37456) = v3;
   return result;
 }

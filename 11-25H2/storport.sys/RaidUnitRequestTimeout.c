@@ -18,7 +18,6 @@ char __fastcall RaidUnitRequestTimeout(__int64 a1)
 {
   int v1; // ebx
   __int64 v3; // rax
-  __int64 v4; // r8
   char result; // al
 
   v1 = *(_DWORD *)(a1 + 104);
@@ -71,7 +70,7 @@ char __fastcall RaidUnitRequestTimeout(__int64 a1)
   }
   if ( RaidUnitUnresponsiveDeviceMarkingNeeded(a1) )
   {
-    StorpTelemetryMarkUnitUnresponsive(a1, 0LL, v4);
+    StorpTelemetryMarkUnitUnresponsive(a1, 0LL);
     *(_BYTE *)(a1 + 506) |= 2u;
     if ( (byte_140176514 & 2) != 0 )
     {

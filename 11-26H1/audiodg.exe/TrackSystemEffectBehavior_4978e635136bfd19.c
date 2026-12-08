@@ -159,7 +159,7 @@ LABEL_22:
         0LL);
       v15(v9, &v23);
       v17 = AudioDgTelemetryProvider::Provider(v16);
-      if ( *(_DWORD *)v17 > 2u && tlgKeywordOn((__int64)v17, 0x400000000100LL, v17) )
+      if ( *(_DWORD *)v17 > 2u && tlgKeywordOn((__int64)v17, 0x400000000100LL) )
       {
         v26 = v23;
         v27 = a5;

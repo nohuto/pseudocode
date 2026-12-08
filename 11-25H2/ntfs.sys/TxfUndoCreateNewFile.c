@@ -30,7 +30,7 @@ void __fastcall TxfUndoCreateNewFile(
   LOBYTE(v14) = 1;
   if ( v8 )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   if ( (*(_DWORD *)(a2 + 16) & 0x1000) != 0 )
   {

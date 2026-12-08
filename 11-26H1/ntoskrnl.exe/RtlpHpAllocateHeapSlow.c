@@ -15,7 +15,7 @@
  *     RtlpLogHeapFailure
  */
 
-unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 a2, __int64 a3)
+unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 a2, int a3)
 {
   unsigned __int64 v3; // rax
   int v4; // ebp
@@ -63,7 +63,7 @@ unsigned __int64 __fastcall RtlpHpAllocateHeapSlow(__int64 a1, unsigned __int64 
   {
     return 0LL;
   }
-  v8 = RtlpHpCalculateAllocSize(v3 + a2, v5, a3, v5 & 0x10003002);
+  v8 = RtlpHpCalculateAllocSize(v3 + a2, v5);
   v10 = (unsigned __int64)RtlpHpAllocateHeapInternal(a1, a2, v8, v9, &v27);
   if ( v10 )
   {

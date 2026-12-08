@@ -16,8 +16,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::implementa
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::IRemoteSystemDisplayInfoChangedEventArgs>,
-         a1);
+         winrt::impl::guid_v<winrt::Windows::Internal::Shell::IRemoteSystemDisplayInfoChangedEventArgs>);
   v4 = 0LL;
   if ( v2 )
   {

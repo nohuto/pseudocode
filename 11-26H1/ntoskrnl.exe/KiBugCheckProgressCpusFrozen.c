@@ -8,16 +8,17 @@
  *     WheaSelLogCheckPointNoLock
  */
 
-void __fastcall KiBugCheckProgressCpusFrozen(char a1, __int64 a2, struct _KPRCB *a3)
+void __fastcall KiBugCheckProgressCpusFrozen(char a1)
 {
   unsigned int i; // edx
+  struct _KPRCB *v2; // r8
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+20h] [rbp-38h] BYREF
 
   memset(&Entry, 0, sizeof(Entry));
   for ( i = 0; i < (unsigned int)KeNumberProcessors_0; ++i )
   {
-    a3 = (struct _KPRCB *)KiProcessorBlock[i];
-    if ( a3 != KeGetCurrentPrcb() && (a3->IpiFrozen & 0xF) != 2 )
+    v2 = (struct _KPRCB *)KiProcessorBlock[i];
+    if ( v2 != KeGetCurrentPrcb() && (v2->IpiFrozen & 0xF) != 2 )
     {
       return;
     }
@@ -34,6 +35,6 @@ void __fastcall KiBugCheckProgressCpusFrozen(char a1, __int64 a2, struct _KPRCB 
   }
   else
   {
-    WheaSelLogCheckPointNoLock(81LL, (unsigned int)(a1 != 0) - 2147483552, (__int64)a3);
+    WheaSelLogCheckPointNoLock(0x51u, (unsigned int)(a1 != 0) - 2147483552);
   }
 }

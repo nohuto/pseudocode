@@ -34,9 +34,9 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
   int v11; // ebx
   __int64 v12; // rbx
   __int64 v13; // rdx
-  __int64 v14; // r8
-  _QWORD *v15; // r9
-  _QWORD *v16; // rcx
+  _QWORD *v14; // r9
+  _QWORD *v15; // rcx
+  __int64 v16; // r8
   unsigned __int64 v17; // rsi
   unsigned __int64 v18; // rdi
   _QWORD *v19; // rcx
@@ -49,7 +49,7 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
   unsigned int v27; // [rsp+3Ch] [rbp-C4h]
   const struct EndpointInfo *v28; // [rsp+40h] [rbp-C0h]
   CConstraintModelResourceManager *v29; // [rsp+48h] [rbp-B8h]
-  void *v30; // [rsp+50h] [rbp-B0h] BYREF
+  _QWORD *v30; // [rsp+50h] [rbp-B0h] BYREF
   unsigned __int64 v31; // [rsp+58h] [rbp-A8h]
   __int64 v32; // [rsp+60h] [rbp-A0h]
   int v33; // [rsp+68h] [rbp-98h]
@@ -79,16 +79,15 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
       ATL::AtlThrowImpl(-2147024882);
     }
     v13 = *(_QWORD *)(v12 + 208);
-    v14 = *(_QWORD *)(v12 + 200);
-    v15 = v30;
+    v14 = v30;
     if ( v13 )
     {
-      v16 = v30;
-      v14 -= (__int64)v30;
+      v15 = v30;
+      v16 = *(_QWORD *)(v12 + 200) - (_QWORD)v30;
       do
       {
-        *v16 = *(_QWORD *)((char *)v16 + v14);
-        ++v16;
+        *v15 = *(_QWORD *)((char *)v15 + v16);
+        ++v15;
         --v13;
       }
       while ( v13 );
@@ -108,7 +107,7 @@ __int64 __fastcall CConstraintModelResourceManager::InternalEnforceEndpointExclu
         {
           ATL::AtlThrowImpl(-2147024809);
         }
-        v19 = (_QWORD *)v15[v18];
+        v19 = (_QWORD *)v14[v18];
         v34 = v19;
         v8 = 0LL;
         v28 = 0LL;
@@ -141,7 +140,7 @@ LABEL_19:
             v19 = v34;
             if ( v20 >= v34[1] )
             {
-              v15 = v30;
+              v14 = v30;
               break;
             }
           }
@@ -160,7 +159,7 @@ LABEL_23:
             if ( !a5 )
             {
               v22 = v29;
-              v11 = CConstraintModelResourceManager::RevokeEndpointResources((_RTL_CRITICAL_SECTION *)v29, v8, v14);
+              v11 = CConstraintModelResourceManager::RevokeEndpointResources((_RTL_CRITICAL_SECTION *)v29, v8);
               if ( v11 >= 0 )
               {
                 if ( a6 )
@@ -195,7 +194,7 @@ LABEL_34:
   {
     WPP_SF_d((__int64)v10[2], 0x1Fu, (__int64)&WPP_619a658874d834e8797d606cd0d99982_Traceguids, v11);
   }
-  ATL::CAtlArray<EndpointInfo *,ATL::CElementTraits<EndpointInfo *>>::~CAtlArray<EndpointInfo *,ATL::CElementTraits<EndpointInfo *>>(&v30);
+  ATL::CAtlArray<EndpointInfo *,ATL::CElementTraits<EndpointInfo *>>::~CAtlArray<EndpointInfo *,ATL::CElementTraits<EndpointInfo *>>((void **)&v30);
   EndpointInfo::~EndpointInfo((EndpointInfo *)v36);
   return (unsigned int)v11;
 }

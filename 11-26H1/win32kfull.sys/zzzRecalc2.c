@@ -9,34 +9,30 @@
  *     ?zzzEndDeferWinEventNotify@@YAXXZ
  */
 
-void __fastcall zzzRecalc2(struct tagQ *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall zzzRecalc2(struct tagQ *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  int v13; // r15d
+  __int64 v4; // rdx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  int v7; // r15d
   struct _LIST_ENTRY *RecalcHeadPtiListEntry; // r14
   struct _LIST_ENTRY *Flink; // rdi
   _LIST_ENTRY *RecalcPtiFromListEntry; // rax
-  _LIST_ENTRY *v17; // rbp
+  _LIST_ENTRY *v11; // rbp
   _QWORD *i; // rbx
-  __int64 v19; // rsi
-  __int64 v20; // rax
-  _BYTE v21[8]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v22; // [rsp+28h] [rbp-20h]
+  __int64 v13; // rsi
+  __int64 v14; // rax
+  _BYTE v15[8]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v16; // [rsp+28h] [rbp-20h]
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   ++*(_DWORD *)(UserSessionState + 71872);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v21, v6, v7, v8);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v15, v4);
   do
   {
-    v13 = 0;
-    RecalcHeadPtiListEntry = GetRecalcHeadPtiListEntry(v10, v9, v11, v12);
+    v7 = 0;
+    RecalcHeadPtiListEntry = GetRecalcHeadPtiListEntry(v6, v5);
     Flink = RecalcHeadPtiListEntry->Flink;
     if ( RecalcHeadPtiListEntry->Flink == RecalcHeadPtiListEntry )
     {
@@ -44,30 +40,30 @@ void __fastcall zzzRecalc2(struct tagQ *a1, __int64 a2, __int64 a3, __int64 a4)
     }
     do
     {
-      RecalcPtiFromListEntry = GetRecalcPtiFromListEntry(Flink, v9, v11, v12);
-      v17 = RecalcPtiFromListEntry;
+      RecalcPtiFromListEntry = GetRecalcPtiFromListEntry(Flink, v5);
+      v11 = RecalcPtiFromListEntry;
       if ( RecalcPtiFromListEntry && (struct tagQ *)RecalcPtiFromListEntry[43].Flink == a1 )
       {
-        for ( i = *(_QWORD **)(W32GetUserSessionState(v10, v9, v11, v12) + 17944); i; i = (_QWORD *)*i )
+        for ( i = *(_QWORD **)(W32GetUserSessionState(v6, v5) + 17944); i; i = (_QWORD *)*i )
         {
-          W32GetUserSessionState(v10, v9, v11, v12);
-          v19 = i[1];
-          if ( (_LIST_ENTRY *)v19 == v17 )
+          W32GetUserSessionState(v6, v5);
+          v13 = i[1];
+          if ( (_LIST_ENTRY *)v13 == v11 )
           {
-            v19 = i[2];
+            v13 = i[2];
           }
-          else if ( (_LIST_ENTRY *)i[2] != v17 )
+          else if ( (_LIST_ENTRY *)i[2] != v11 )
           {
             continue;
           }
-          if ( *(struct tagQ **)(v19 + 688) != a1 )
+          if ( *(struct tagQ **)(v13 + 688) != a1 )
           {
-            v20 = tagTHREADINFO::AssignAttachQueue(v19, (__int64)a1);
-            if ( v20 )
+            v14 = tagTHREADINFO::AssignAttachQueue(v13, (__int64)a1);
+            if ( v14 )
             {
-              zzzDestroyQueue(v20, v19);
+              zzzDestroyQueue(v14, v13);
             }
-            v13 = 1;
+            v7 = 1;
           }
         }
       }
@@ -75,10 +71,10 @@ void __fastcall zzzRecalc2(struct tagQ *a1, __int64 a2, __int64 a3, __int64 a4)
     }
     while ( Flink != RecalcHeadPtiListEntry );
   }
-  while ( v13 );
-  if ( v21[0] )
+  while ( v7 );
+  if ( v15[0] )
   {
-    --*(_DWORD *)(v22 + 28);
+    --*(_DWORD *)(v16 + 28);
   }
   zzzEndDeferWinEventNotify();
 }

@@ -34,5 +34,5 @@ __int64 IoUpdateDumpPhysicalRanges()
   {
     IopConstructInMemoryDumpHeader();
   }
-  return KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  return KeLeaveCriticalRegionThread();
 }

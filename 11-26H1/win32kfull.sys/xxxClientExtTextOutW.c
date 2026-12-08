@@ -26,43 +26,38 @@ __int64 __fastcall xxxClientExtTextOutW(Gre::Base *a1, int a2, int a3, int a4, _
   unsigned __int8 *v13; // rdi
   unsigned int v14; // ebx
   unsigned int v16; // ebx
-  __int64 v17; // rdx
-  int v18; // r12d
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  struct tagTHREADINFO *v23; // rax
-  __int64 v24; // rcx
-  unsigned int v25; // ebx
-  __int64 v26; // rdx
-  __int64 v27; // r8
-  __int64 v28; // r9
+  int v17; // r12d
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  struct tagTHREADINFO *v20; // rax
+  __int64 v21; // rcx
+  unsigned int v22; // ebx
+  __int64 v23; // rdx
   __int64 UserSessionState; // rax
   __int64 Destination; // [rsp+60h] [rbp-308h] BYREF
-  int v31; // [rsp+68h] [rbp-300h] BYREF
-  __int64 v32; // [rsp+70h] [rbp-2F8h] BYREF
+  int v26; // [rsp+68h] [rbp-300h] BYREF
+  __int64 v27; // [rsp+70h] [rbp-2F8h] BYREF
   ULONG_PTR RegionSize; // [rsp+78h] [rbp-2F0h] BYREF
   UNICODE_STRING DestinationString; // [rsp+80h] [rbp-2E8h] BYREF
   volatile void *Source; // [rsp+90h] [rbp-2D8h] BYREF
-  __int128 v36; // [rsp+98h] [rbp-2D0h] BYREF
-  void (*v37)(void *); // [rsp+A8h] [rbp-2C0h]
-  Gre::Base *v38; // [rsp+B0h] [rbp-2B8h]
-  unsigned __int8 *v39; // [rsp+B8h] [rbp-2B0h]
-  __int64 v40; // [rsp+C0h] [rbp-2A8h]
-  unsigned __int8 v41[112]; // [rsp+D0h] [rbp-298h] BYREF
-  unsigned __int8 v42[512]; // [rsp+140h] [rbp-228h] BYREF
+  __int128 v31; // [rsp+98h] [rbp-2D0h] BYREF
+  void (*v32)(void *); // [rsp+A8h] [rbp-2C0h]
+  Gre::Base *v33; // [rsp+B0h] [rbp-2B8h]
+  unsigned __int8 *v34; // [rsp+B8h] [rbp-2B0h]
+  __int64 v35; // [rsp+C0h] [rbp-2A8h]
+  unsigned __int8 v36[112]; // [rsp+D0h] [rbp-298h] BYREF
+  unsigned __int8 v37[512]; // [rsp+140h] [rbp-228h] BYREF
 
   LODWORD(Destination) = a2;
   RegionSize = (ULONG_PTR)a1;
-  memset_0(v41, 0, 0x68uLL);
+  memset_0(v36, 0, 0x68uLL);
   Source = 0LL;
-  v31 = 0;
-  v32 = 0LL;
+  v26 = 0;
+  v27 = 0LL;
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, SourceString);
-  v10 = CreateCompatiblePublicDC(a1, &v32);
-  v38 = v10;
+  v10 = CreateCompatiblePublicDC(a1, &v27);
+  v33 = v10;
   if ( !v10 )
   {
     return 0LL;
@@ -73,27 +68,27 @@ __int64 __fastcall xxxClientExtTextOutW(Gre::Base *a1, int a2, int a3, int a4, _
     MaximumLength = 2LL * (unsigned int)(a7 + 1);
   }
   v12 = 1;
-  v13 = AllocCallbackMessage(104, 1u, MaximumLength, v42, 1, 0x200uLL);
-  v39 = v13;
+  v13 = AllocCallbackMessage(104, 1u, MaximumLength, v37, 1, 0x200uLL);
+  v34 = v13;
   if ( !v13 )
   {
     if ( v10 != a1 )
     {
       GreDeleteDC((__int64)v10);
-      GreDeleteObject(v32);
+      GreDeleteObject(v27);
     }
     return 0LL;
   }
   PtiCurrent();
-  v36 = 0LL;
-  v37 = 0LL;
-  if ( v13 != v41 && v13 != v42 )
+  v31 = 0LL;
+  v32 = 0LL;
+  if ( v13 != v36 && v13 != v37 )
   {
-    v23 = PtiCurrent();
-    *(_QWORD *)&v36 = *((_QWORD *)v23 + 47);
-    *((_QWORD *)v23 + 47) = &v36;
-    *((_QWORD *)&v36 + 1) = v13;
-    v37 = Win32FreePool;
+    v20 = PtiCurrent();
+    *(_QWORD *)&v31 = *((_QWORD *)v20 + 47);
+    *((_QWORD *)v20 + 47) = &v31;
+    *((_QWORD *)&v31 + 1) = v13;
+    v32 = Win32FreePool;
   }
   *((_QWORD *)v13 + 7) = v10;
   *((_DWORD *)v13 + 16) = Destination;
@@ -120,28 +115,28 @@ __int64 __fastcall xxxClientExtTextOutW(Gre::Base *a1, int a2, int a3, int a4, _
     goto LABEL_9;
   }
   v16 = GreSaveDC((__int64)a1);
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, v17);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(80LL);
   *((_QWORD *)v13 + 2) = 0LL;
-  v18 = KeUserModeCallback(80LL, (__int64)v13, *(unsigned int *)v13, (__int64)&Source, (__int64)&v31);
+  v17 = KeUserModeCallback(80LL, (__int64)v13, *(unsigned int *)v13, (__int64)&Source, (__int64)&v26);
   EtwTraceEndCallback(80LL);
   LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   GreRestoreDC((__int64)a1, v16);
   if ( v10 != a1 )
   {
-    if ( v18 < 0 )
+    if ( v17 < 0 )
     {
       goto LABEL_9;
     }
-    v24 = *(_QWORD *)(W32GetUserSessionState(v20, v19, v21, v22) + 58104);
-    v25 = *(_DWORD *)(v24 + 92);
-    UserSessionState = W32GetUserSessionState(v24, v26, v27, v28);
+    v21 = *(_QWORD *)(W32GetUserSessionState(v19, v18) + 58104);
+    v22 = *(_DWORD *)(v21 + 92);
+    UserSessionState = W32GetUserSessionState(v21, v23);
     GreBitBltInternal(
       a1,
       0,
       0,
       *(_DWORD *)(*(_QWORD *)(UserSessionState + 58104) + 88LL),
-      v25,
+      v22,
       (__int64)v10,
       0,
       0,
@@ -149,12 +144,12 @@ __int64 __fastcall xxxClientExtTextOutW(Gre::Base *a1, int a2, int a3, int a4, _
       0,
       0);
   }
-  if ( v18 >= 0 && v31 == 24 )
+  if ( v17 >= 0 && v26 == 24 )
   {
     Destination = 0LL;
     RtlCopyFromUser(&Destination, Source, 8uLL);
     v14 = Destination;
-    v40 = Destination;
+    v35 = Destination;
     goto LABEL_10;
   }
 LABEL_9:
@@ -163,17 +158,17 @@ LABEL_10:
   if ( v10 != a1 )
   {
     GreDeleteDC((__int64)v10);
-    GreDeleteObject(v32);
+    GreDeleteObject(v27);
   }
-  if ( v13 != v41 && v13 != v42 )
+  if ( v13 != v36 && v13 != v37 )
   {
     if ( *((_QWORD *)v13 + 4) )
     {
       RegionSize = 0LL;
       ZwFreeVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, (PVOID *)v13 + 4, &RegionSize, 0x8000u);
     }
-    *((_QWORD *)PtiCurrent() + 47) = v36;
-    ((void (__fastcall *)(_QWORD))v37)(*((_QWORD *)&v36 + 1));
+    *((_QWORD *)PtiCurrent() + 47) = v31;
+    ((void (__fastcall *)(_QWORD))v32)(*((_QWORD *)&v31 + 1));
   }
   return v14;
 }

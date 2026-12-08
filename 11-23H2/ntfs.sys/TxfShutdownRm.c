@@ -582,7 +582,7 @@ LABEL_20:
       if ( *(_DWORD *)(a1 + 24) )
       {
         NtfsCheckpointCurrentTransaction(a1);
-        NtfsReleaseQuotaControlIfOwned(a1, *(_QWORD *)(*(_QWORD *)&v14[1] + 120LL), 0LL);
+        NtfsReleaseQuotaControlIfOwned(a1);
       }
       *(_DWORD *)(*(_QWORD *)&v14[1] + 4LL) &= ~0x20000u;
       NtfsDecrementCloseCounts(a1, *v20, 0LL, 1, 0, 0, &v17);
@@ -631,7 +631,7 @@ LABEL_20:
         if ( *(_DWORD *)(a1 + 24) )
         {
           NtfsCheckpointCurrentTransaction(a1);
-          NtfsReleaseQuotaControlIfOwned(a1, *(_QWORD *)(*(_QWORD *)&v14[1] + 120LL), 0LL);
+          NtfsReleaseQuotaControlIfOwned(a1);
         }
       }
       *(_DWORD *)(*(_QWORD *)&v14[1] + 4LL) &= ~0x20000u;

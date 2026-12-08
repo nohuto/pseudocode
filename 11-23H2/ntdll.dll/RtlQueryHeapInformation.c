@@ -57,7 +57,7 @@ NTSTATUS RtlQueryHeapInformation(
           }
           else
           {
-            return RtlpQueryExtendedHeapInformation((__int64)HeapInformation, HeapInformationLength, ReturnLength, 0LL);
+            return RtlpQueryExtendedHeapInformation((__int64)HeapInformation, HeapInformationLength, ReturnLength);
           }
         case 4:
           return RtlpHpTagQueryTags(HeapInformation, HeapInformationLength, ReturnLength);

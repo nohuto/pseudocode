@@ -12,7 +12,7 @@
  *     WPP_RECORDER_SF_qZ
  */
 
-void __fastcall ndisNicActiveRequestComplete(struct _NDIS_MINIPORT_BLOCK *a1, unsigned int a2)
+void __fastcall ndisNicActiveRequestComplete(struct _NDIS_MINIPORT_BLOCK *a1, int a2)
 {
   struct _NDIS_MINIPORT_AOAC *AoAc; // rsi
   KIRQL v5; // al
@@ -25,7 +25,7 @@ void __fastcall ndisNicActiveRequestComplete(struct _NDIS_MINIPORT_BLOCK *a1, un
   KeReleaseSpinLock((PKSPIN_LOCK)AoAc, v5);
   if ( a2 )
   {
-    NdisUnexpectedAoAcError(a1, 2LL, a2);
+    NdisUnexpectedAoAcError(a1, 2);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_Lq(

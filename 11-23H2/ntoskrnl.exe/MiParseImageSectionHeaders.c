@@ -287,7 +287,7 @@ LABEL_61:
                   v46 = ZeroPte | 0x8000000000000000uLL;
                 }
                 *v11 = v46;
-                MiWritePteShadow((__int64)v11, v46);
+                MiWritePteShadow((__int64)v11);
                 goto LABEL_49;
               }
               if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

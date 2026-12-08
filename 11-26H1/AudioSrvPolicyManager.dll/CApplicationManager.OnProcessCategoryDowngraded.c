@@ -24,7 +24,7 @@ void __fastcall CApplicationManager::OnProcessCategoryDowngraded(CApplicationMan
   v2 = g_ApplicationManager;
   v4 = (CApplication *)*((_QWORD *)a2 + 28);
   v5 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-  if ( *(_DWORD *)v5 > 4u && tlgKeywordOn((__int64)v5, 0x8000LL, v5) )
+  if ( *(_DWORD *)v5 > 4u && tlgKeywordOn((__int64)v5, 0x8000LL) )
   {
     LODWORD(v8) = *((_DWORD *)a2 + 40);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(

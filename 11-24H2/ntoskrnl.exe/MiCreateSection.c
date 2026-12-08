@@ -29,7 +29,7 @@ __int64 __fastcall MiCreateSection(
         __int64 a10,
         char a11,
         int a12,
-        _BYTE *a13)
+        __int64 a13)
 {
   unsigned int i; // ebx
   int SectionPacket; // edi
@@ -98,12 +98,12 @@ LABEL_6:
     }
     if ( v31 )
     {
-      PsDereferencePartition(v31, 1883458893LL);
+      PsDereferencePartition(v31);
     }
   }
   if ( v31 )
   {
-    PsDereferencePartition(v31, 1883458893LL);
+    PsDereferencePartition(v31);
   }
   return (unsigned int)SectionPacket;
 }

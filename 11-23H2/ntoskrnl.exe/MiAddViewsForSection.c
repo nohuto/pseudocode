@@ -88,9 +88,9 @@ __int64 __fastcall MiAddViewsForSection(__int64 a1, unsigned __int64 a2, unsigne
   _DWORD *v58; // r9
   int v59; // edx
   int v60; // edx
-  __int64 v61; // r9
-  unsigned __int8 v62; // dl
-  struct _KPRCB *v63; // r10
+  unsigned __int8 v61; // dl
+  struct _KPRCB *v62; // r10
+  _DWORD *v63; // r9
   int v64; // edx
   unsigned __int8 v65; // dl
   struct _KPRCB *v66; // r10
@@ -109,8 +109,8 @@ __int64 __fastcall MiAddViewsForSection(__int64 a1, unsigned __int64 a2, unsigne
   int v79; // edx
   unsigned __int64 v80; // rbp
   unsigned __int64 v81; // rdi
-  struct _KPRCB *v82; // r9
-  unsigned __int8 v83; // cl
+  unsigned __int8 v82; // cl
+  struct _KPRCB *v83; // r9
   int v84; // eax
   _DWORD *v85; // r8
   KIRQL v86; // al
@@ -558,26 +558,22 @@ LABEL_158:
         ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v3 + 72));
         if ( (_DWORD)KiIrqlFlags )
         {
-          v62 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v62 <= 0xFu && CurrentIrql <= 0xFu && v62 >= 2u )
+          v61 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v61 <= 0xFu && CurrentIrql <= 0xFu && v61 >= 2u )
           {
-            v63 = KeGetCurrentPrcb();
-            v61 = (__int64)v63->SchedulerAssist;
+            v62 = KeGetCurrentPrcb();
+            v63 = v62->SchedulerAssist;
             v64 = ~(unsigned __int16)(-1LL << v89);
-            v16 = (v64 & *(_DWORD *)(v61 + 20)) == 0;
-            *(_DWORD *)(v61 + 20) &= v64;
+            v16 = (v64 & v63[5]) == 0;
+            v63[5] &= v64;
             if ( v16 )
             {
-              KiRemoveSystemWorkPriorityKick(v63);
+              KiRemoveSystemWorkPriorityKick(v62);
             }
           }
         }
         __writecr8(CurrentIrql);
-        MiReturnCrossPartitionSectionCharges(
-          *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v3 + 60) & 0x3FF)),
-          1,
-          v91,
-          v61);
+        MiReturnCrossPartitionSectionCharges(*(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v3 + 60) & 0x3FF)), 1, v91);
         goto LABEL_71;
       }
     }
@@ -701,28 +697,24 @@ LABEL_181:
     ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v3 + 72));
     if ( (_DWORD)KiIrqlFlags )
     {
-      v83 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v83 <= 0xFu && (unsigned __int8)v80 <= 0xFu && v83 >= 2u )
+      v82 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v82 <= 0xFu && (unsigned __int8)v80 <= 0xFu && v82 >= 2u )
       {
-        v82 = KeGetCurrentPrcb();
+        v83 = KeGetCurrentPrcb();
         v84 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v80 + 1));
-        v85 = v82->SchedulerAssist;
+        v85 = v83->SchedulerAssist;
         v16 = (v84 & v85[5]) == 0;
         v85[5] &= v84;
         if ( v16 )
         {
-          KiRemoveSystemWorkPriorityKick(v82);
+          KiRemoveSystemWorkPriorityKick(v83);
         }
       }
     }
     __writecr8(v80);
     if ( v81 )
     {
-      MiReturnCrossPartitionSectionCharges(
-        *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v3 + 60) & 0x3FF)),
-        v7,
-        v81,
-        (__int64)v82);
+      MiReturnCrossPartitionSectionCharges(*(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v3 + 60) & 0x3FF)), v7, v81);
     }
     LODWORD(v14) = FileExtents;
   }

@@ -8,36 +8,32 @@
 
 __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostChildWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindow_WASDK2,winrt::Windows::Foundation::IClosable,winrt::non_agile>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
-  __int64 v5; // rax
-  _QWORD *v6; // rcx
-  __int64 v7; // r8
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  __int64 v4; // rax
+  _QWORD *v5; // rcx
+  __int64 v6; // r8
 
   if ( winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindow_WASDK>,
-         a3,
-         a1) )
+         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindow_WASDK>) )
   {
-    v5 = v4 + 16;
-    return v5 & -(__int64)(v4 != 0);
+    v4 = v3 + 16;
+    return v4 & -(__int64)(v3 != 0);
   }
   if ( winrt::operator==(
-         v3,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindow_WASDK2>,
-         0LL) )
+         v2,
+         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostChildWindow_WASDK2>) )
   {
-    v5 = v4 + 24;
-    return v5 & -(__int64)(v4 != 0);
+    v4 = v3 + 24;
+    return v4 & -(__int64)(v3 != 0);
   }
-  if ( winrt::operator==(v6, winrt::impl::guid_v<winrt::Windows::Foundation::IClosable>) )
+  if ( winrt::operator==(v5, winrt::impl::guid_v<winrt::Windows::Foundation::IClosable>) )
   {
-    v5 = v4 + 32;
-    return v5 & -(__int64)(v4 != 0);
+    v4 = v3 + 32;
+    return v4 & -(__int64)(v3 != 0);
   }
-  return v7;
+  return v6;
 }

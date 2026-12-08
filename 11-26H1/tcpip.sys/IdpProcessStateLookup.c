@@ -20,59 +20,55 @@ __int64 __fastcall IdpProcessStateLookup(_LIST_ENTRY **a1, _QWORD *a2, int a3, _
 {
   __int64 v10; // rbx
   int v11; // edi
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rdx
-  __int64 v15; // rcx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
   PRTL_DYNAMIC_HASH_TABLE_ENTRY StateEntry; // r8
   __int64 TickCount; // rax
-  __int64 v18; // rax
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  _LOCK_STATE_EX v23[24]; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v16; // rax
+  __int64 v17; // rcx
+  _LOCK_STATE_EX v19[24]; // [rsp+30h] [rbp-48h] BYREF
 
-  *(_WORD *)&v23[0].OldIrql = 0;
-  v23[0].Flags = 0;
+  *(_WORD *)&v19[0].OldIrql = 0;
+  v19[0].Flags = 0;
   v10 = 0LL;
   v11 = 0;
-  WfpAcquireFastReadLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v23);
-  StateEntry = IdpGetStateEntry(a1, a2, v12, v13);
+  WfpAcquireFastReadLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v19);
+  StateEntry = IdpGetStateEntry(a1, a2);
   if ( StateEntry )
   {
     if ( a6 )
     {
-      TickCount = WfpGetTickCount(v15, v14, StateEntry);
+      TickCount = WfpGetTickCount(v13, v12, StateEntry);
       _InterlockedExchange64((volatile __int64 *)&StateEntry[9].Signature, TickCount);
     }
-    v18 = 256LL;
+    v16 = 256LL;
     v11 = 1;
     if ( a3 != 1 )
     {
-      v18 = 264LL;
+      v16 = 264LL;
     }
-    _InterlockedAdd64((volatile signed __int64 *)((char *)StateEntry + v18), 1uLL);
+    _InterlockedAdd64((volatile signed __int64 *)((char *)StateEntry + v16), 1uLL);
   }
-  WfpReleaseFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v23);
+  WfpReleaseFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v19);
   if ( !v11 )
   {
     if ( a5 )
     {
-      WfpAcquireFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v23);
-      if ( !IdpGetStateEntry(a1, a2, v20, v21) )
+      WfpAcquireFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v19);
+      if ( !IdpGetStateEntry(a1, a2) )
       {
         v10 = IdpCreateStateEntry(a1, a2, a3, a4);
         if ( !v10 )
         {
-          WfpReleaseFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v23);
+          WfpReleaseFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v19);
           return v10;
         }
       }
-      WfpReleaseFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v23);
+      WfpReleaseFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpTableLock, v19);
     }
     else
     {
-      v10 = WfpReportSysErrorAsNtStatus(v19, "IdpProcessStateLookup", -1070170109);
+      v10 = WfpReportSysErrorAsNtStatus(v17, "IdpProcessStateLookup", -1070170109);
     }
     if ( v10 )
     {

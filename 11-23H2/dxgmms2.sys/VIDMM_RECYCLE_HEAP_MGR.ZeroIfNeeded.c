@@ -37,7 +37,7 @@ void __fastcall VIDMM_RECYCLE_HEAP_MGR::ZeroIfNeeded(VIDMM_RECYCLE_HEAP_MGR *thi
   if ( this == (VIDMM_RECYCLE_HEAP_MGR *)-1328LL )
   {
     WdLogSingleEntry1(1LL, 592LL);
-    DxgkLogInternalTriageEvent(v11, 262146LL, v12, (__int64)L"m_pMutex != NULL", 592LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v11, 262146LL, v12);
   }
   DXGFASTMUTEX::Acquire(v15);
   v16 = 1;
@@ -94,7 +94,7 @@ LABEL_11:
     if ( *((int *)v9 + 8) <= 0 )
     {
       WdLogSingleEntry1(1LL, 535LL);
-      DxgkLogInternalTriageEvent(v13, 262146LL, v14, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v13, 262146LL, v14);
     }
     if ( (*((_DWORD *)v9 + 8))-- == 1 )
     {

@@ -7,7 +7,7 @@
  *     McTemplateK0zqqzxxxxx_EtwWriteTransfer
  */
 
-void __fastcall DXGADAPTER::UpdateVSyncStatsOnMonitorPowerChange(DXGADAPTER *this, unsigned int a2, __int64 a3)
+void __fastcall DXGADAPTER::UpdateVSyncStatsOnMonitorPowerChange(DXGADAPTER *this, unsigned int a2, unsigned __int8 a3)
 {
   unsigned int v3; // eax
   char v5; // di
@@ -17,11 +17,9 @@ void __fastcall DXGADAPTER::UpdateVSyncStatsOnMonitorPowerChange(DXGADAPTER *thi
   v3 = *((_DWORD *)this + 492);
   if ( a2 < v3 )
   {
-    LOBYTE(a3) = a3 ^ 1;
     VSYNC_TIME_STATS::MonitorPowerStateChange(
       *((_QWORD *)this + 565) + 112LL * ((*((_DWORD *)this + 772) & 0x10) != 0 ? a2 : 0),
-      (unsigned __int8)a3 + 1,
-      a3);
+      (a3 ^ 1) + 1);
   }
   else
   {

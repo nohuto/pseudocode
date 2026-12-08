@@ -20,35 +20,31 @@
  *     RtlInitUnicodeString
  */
 
-char __fastcall IopInitializeDumpPolicySettings(__int64 a1, __int64 a2)
+char __fastcall IopInitializeDumpPolicySettings(char a1)
 {
-  char v2; // di
-  const WCHAR *v3; // rdx
-  __int64 v4; // rdx
-  __int64 v5; // rcx
+  const WCHAR *v2; // rdx
   UNICODE_STRING *p_DestinationString; // rbx
-  const WCHAR *v7; // rdx
-  NTSTATUS v8; // eax
+  const WCHAR *v4; // rdx
+  NTSTATUS v5; // eax
   HANDLE Handle; // [rsp+30h] [rbp-49h] BYREF
   PVOID P; // [rsp+38h] [rbp-41h] BYREF
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-39h] BYREF
-  UNICODE_STRING v13; // [rsp+50h] [rbp-29h] BYREF
+  UNICODE_STRING v10; // [rsp+50h] [rbp-29h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+60h] [rbp-19h] BYREF
-  struct _EVENT_DATA_DESCRIPTOR v15; // [rsp+70h] [rbp-9h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v12; // [rsp+70h] [rbp-9h] BYREF
   PVOID *p_P; // [rsp+90h] [rbp+17h]
-  __int64 v17; // [rsp+98h] [rbp+1Fh]
+  __int64 v14; // [rsp+98h] [rbp+1Fh]
 
   Handle = 0LL;
   HIDWORD(UserData.Ptr) = 0;
   P = 0LL;
   DestinationString = 0LL;
-  v2 = a1;
-  v13 = 0LL;
-  if ( !(unsigned __int8)CmIsStateSeparationEnabled(a1, a2) )
+  v10 = 0LL;
+  if ( !CmIsStateSeparationEnabled() )
   {
-    v3 = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\CrashControl";
+    v2 = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\CrashControl";
 LABEL_5:
-    RtlInitUnicodeString(&DestinationString, v3);
+    RtlInitUnicodeString(&DestinationString, v2);
     if ( IopOpenRegistryKey(&Handle, 0LL, &DestinationString, 0x20019u, 0) < 0 )
     {
       goto LABEL_12;
@@ -60,7 +56,7 @@ LABEL_5:
     L"\\Registry\\Machine\\OSDATA\\System\\CurrentControlSet\\Control\\CrashControl");
   if ( IopOpenRegistryKey(&Handle, 0LL, &DestinationString, 0x20019u, 0) < 0 )
   {
-    v3 = L"\\Registry\\Machine\\OSBOOT\\System\\CurrentControlSet\\Control\\CrashControl";
+    v2 = L"\\Registry\\Machine\\OSBOOT\\System\\CurrentControlSet\\Control\\CrashControl";
     goto LABEL_5;
   }
 LABEL_6:
@@ -74,24 +70,24 @@ LABEL_6:
   }
   ObCloseHandle(Handle, 0);
 LABEL_12:
-  if ( !(unsigned __int8)CmIsStateSeparationEnabled(v5, v4) )
+  if ( !CmIsStateSeparationEnabled() )
   {
     p_DestinationString = &DestinationString;
-    v7 = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\LiveDump";
+    v4 = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\LiveDump";
 LABEL_16:
-    RtlInitUnicodeString(p_DestinationString, v7);
-    v8 = IopOpenRegistryKey(&Handle, 0LL, p_DestinationString, 0x20019u, 0);
-    if ( v8 < 0 )
+    RtlInitUnicodeString(p_DestinationString, v4);
+    v5 = IopOpenRegistryKey(&Handle, 0LL, p_DestinationString, 0x20019u, 0);
+    if ( v5 < 0 )
     {
       goto LABEL_23;
     }
     goto LABEL_17;
   }
-  RtlInitUnicodeString(&v13, L"\\Registry\\Machine\\OSDATA\\System\\CurrentControlSet\\Control\\LiveDump");
-  if ( IopOpenRegistryKey(&Handle, 0LL, &v13, 0x20019u, 0) < 0 )
+  RtlInitUnicodeString(&v10, L"\\Registry\\Machine\\OSDATA\\System\\CurrentControlSet\\Control\\LiveDump");
+  if ( IopOpenRegistryKey(&Handle, 0LL, &v10, 0x20019u, 0) < 0 )
   {
-    p_DestinationString = &v13;
-    v7 = L"\\Registry\\Machine\\OSBOOT\\System\\CurrentControlSet\\Control\\LiveDump";
+    p_DestinationString = &v10;
+    v4 = L"\\Registry\\Machine\\OSBOOT\\System\\CurrentControlSet\\Control\\LiveDump";
     goto LABEL_16;
   }
 LABEL_17:
@@ -103,9 +99,9 @@ LABEL_17:
     }
     ExFreePoolWithTag(P, 0);
   }
-  LOBYTE(v8) = ObCloseHandle(Handle, 0);
+  LOBYTE(v5) = ObCloseHandle(Handle, 0);
 LABEL_23:
-  if ( v2 )
+  if ( a1 )
   {
     if ( (int)ExSubscribeWnfStateChange(
                 &P,
@@ -125,17 +121,17 @@ LABEL_23:
       {
         P = (PVOID)0x1000000;
         p_P = &P;
-        v17 = 8LL;
+        v14 = 8LL;
         tlgWriteTransfer_EtwWriteTransfer(
           (__int64)&dword_140E06CC8,
           (unsigned __int8 *)byte_140048583,
           0LL,
           0LL,
           3u,
-          &v15);
+          &v12);
       }
     }
-    LOBYTE(v8) = IopLiveDumpRegisterWnfNotificationCallback();
+    LOBYTE(v5) = IopLiveDumpRegisterWnfNotificationCallback();
   }
-  return v8;
+  return v5;
 }

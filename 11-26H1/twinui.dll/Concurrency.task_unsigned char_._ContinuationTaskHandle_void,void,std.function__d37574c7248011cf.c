@@ -17,33 +17,31 @@ __int64 __fastcall Concurrency::task<unsigned char>::_ContinuationTaskHandle<voi
         __int64 a5,
         int a6)
 {
+  __int64 v9; // rax
   __int64 v10; // rax
-  __int64 v11; // rax
 
   Concurrency::details::_ContinuationTaskHandleBase::_ContinuationTaskHandleBase((Concurrency::details::_ContinuationTaskHandleBase *)a1);
   *(_QWORD *)a1 = &Concurrency::details::_PPLTaskHandle<unsigned char,Concurrency::task<unsigned char>::_ContinuationTaskHandle<void,void,std::function<void (void)>,std::integral_constant<bool,0>,Concurrency::details::_TypeSelectorNoAsync>,Concurrency::details::_ContinuationTaskHandleBase>::`vftable';
   *(_QWORD *)(a1 + 40) = 0LL;
   *(_QWORD *)(a1 + 48) = 0LL;
-  v10 = a3[1];
-  if ( v10 )
+  v9 = a3[1];
+  if ( v9 )
   {
-    _InterlockedIncrement((volatile signed __int32 *)(v10 + 8));
+    _InterlockedIncrement((volatile signed __int32 *)(v9 + 8));
   }
   *(_QWORD *)(a1 + 40) = *a3;
   *(_QWORD *)(a1 + 48) = a3[1];
   *(_QWORD *)a1 = &Concurrency::task<unsigned char>::_ContinuationTaskHandle<void,void,std::function<void (void)>,std::integral_constant<bool,0>,Concurrency::details::_TypeSelectorNoAsync>::`vftable';
   *(_QWORD *)(a1 + 56) = 0LL;
   *(_QWORD *)(a1 + 64) = 0LL;
-  v11 = a2[1];
-  if ( v11 )
+  v10 = a2[1];
+  if ( v10 )
   {
-    _InterlockedIncrement((volatile signed __int32 *)(v11 + 8));
+    _InterlockedIncrement((volatile signed __int32 *)(v10 + 8));
   }
   *(_QWORD *)(a1 + 56) = *a2;
   *(_QWORD *)(a1 + 64) = a2[1];
-  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(
-    a1 + 72,
-    a4);
+  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(a1 + 72);
   *(_BYTE *)(a1 + 32) = 0;
   if ( a1 + 16 != a5 )
   {

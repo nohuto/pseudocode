@@ -110,7 +110,7 @@ LABEL_9:
                               *((_QWORD *)SpinLock + 4),
                               (unsigned __int64)(unsigned __int16)((unsigned __int64)v13 >> 4) << 12,
                               1,
-                              0LL) )
+                              0) )
         {
           goto LABEL_19;
         }

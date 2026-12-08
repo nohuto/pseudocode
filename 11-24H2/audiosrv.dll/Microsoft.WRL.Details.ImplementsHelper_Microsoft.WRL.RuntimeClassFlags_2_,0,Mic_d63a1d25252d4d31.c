@@ -15,7 +15,6 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   BOOL IsEqualGUID; // eax
   _QWORD *v5; // r8
   unsigned int CanCastTo; // r9d
-  __int64 v7; // r8
 
   IsEqualGUID = InlineIsEqualGUID(a2, &GUID_475d74a7_6824_4b91_89be_33d893b255ed);
   CanCastTo = 0;
@@ -32,9 +31,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IEndpointCustomFormatHandler>::CanCastTo(
                              a1 + 536,
-                             a2,
-                             v7,
-                             2147500034LL);
+                             a2);
     }
   }
   return CanCastTo;

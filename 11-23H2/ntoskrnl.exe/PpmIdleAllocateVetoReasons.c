@@ -92,7 +92,7 @@ LABEL_8:
   v13 = 0;
   for ( PpmIdleVetoList = v7; v13 < *(_DWORD *)PpmPlatformStates; ++v13 )
   {
-    PpmIdleInstallNewVetoList(448LL * v13 + v12 + 64, v5, &Pool2[64 * (unsigned __int64)(v13 * v5)], 448LL * v13);
+    PpmIdleInstallNewVetoList(448LL * v13 + v12 + 64, v5, &Pool2[64 * (unsigned __int64)(v13 * v5)]);
     v12 = PpmPlatformStates;
   }
   ExFreePoolWithTag(v4, 'iMPP');

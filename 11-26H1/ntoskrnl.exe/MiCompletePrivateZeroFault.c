@@ -106,7 +106,7 @@ __int64 __fastcall MiCompletePrivateZeroFault(int *a1, __int64 a2)
   int v82; // edx
   __int64 PteShadow; // rax
   unsigned __int64 v84; // [rsp+40h] [rbp-C8h] BYREF
-  __int64 v85; // [rsp+48h] [rbp-C0h] BYREF
+  __int64 v85; // [rsp+48h] [rbp-C0h]
   int v86; // [rsp+50h] [rbp-B8h]
   unsigned int v87; // [rsp+54h] [rbp-B4h]
   unsigned __int64 v88; // [rsp+58h] [rbp-B0h]
@@ -219,7 +219,7 @@ __int64 __fastcall MiCompletePrivateZeroFault(int *a1, __int64 a2)
       {
         v60 = MmProtectToPteMask[v15 & 0x1F] & 0x7FF0000000000E5ELL | 0x21;
       }
-      v76 = MiUserPdeOrAbove(v13, 0xFFFFF6FB40000000uLL, 0x7FFFFFFFFFFFFFFFLL, 0LL);
+      v76 = MiUserPdeOrAbove(v13);
       v3 = v92;
       v17 = 0;
       if ( v76 )
@@ -444,13 +444,13 @@ LABEL_41:
       v47 = 0;
       if ( v13 >= 0xFFFFF6FB7DBED000uLL && v13 <= 0xFFFFF6FB7DBED7F8uLL )
       {
-        v47 = MiSanitizeShadowPxe(0xFFFFF6FB7DBED7F8uLL, (__int64)&v85);
+        v47 = MiSanitizeShadowPxe();
         DemandZeroPte = v85;
       }
       *(_QWORD *)v13 = DemandZeroPte;
       if ( v47 )
       {
-        MiWritePteShadow(v13, DemandZeroPte);
+        MiWritePteShadow(v13);
       }
       v32 = v102 | 8;
       v102 |= 8u;
@@ -486,13 +486,13 @@ LABEL_41:
     v82 = 0;
     if ( v13 >= 0xFFFFF6FB7DBED000uLL && v13 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v82 = MiSanitizeShadowPxe(0xFFFFF6FB7DBED7F8uLL, (__int64)&v85);
+      v82 = MiSanitizeShadowPxe();
       TransitionPte = v85;
     }
     *(_QWORD *)v13 = TransitionPte;
     if ( v82 )
     {
-      MiWritePteShadow(v13, TransitionPte);
+      MiWritePteShadow(v13);
     }
     if ( (*a1 & 0x100) != 0 )
     {

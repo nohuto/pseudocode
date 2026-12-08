@@ -36,7 +36,7 @@ void __fastcall HviFillMemory(__int64 a1, unsigned int a2, unsigned __int8 a3)
       {
         if ( byte_1C00AF1F5 )
         {
-          HvipApertureVmfuncSwitchEptp(1LL);
+          HvipApertureVmfuncSwitchEptp();
         }
         else if ( byte_1C00AD018 )
         {
@@ -52,7 +52,7 @@ void __fastcall HviFillMemory(__int64 a1, unsigned int a2, unsigned __int8 a3)
       {
         if ( byte_1C00AF1F5 )
         {
-          HvipApertureVmfuncSwitchEptp(0LL);
+          HvipApertureVmfuncSwitchEptp();
         }
         else if ( byte_1C00AD018 )
         {

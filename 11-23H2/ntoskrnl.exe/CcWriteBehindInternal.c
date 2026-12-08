@@ -35,7 +35,7 @@ unsigned __int8 __fastcall CcWriteBehindInternal(_QWORD *a1)
     {
       break;
     }
-    CcFlushCachePriv(v10[3], (__int64)&CcNoDelay, 1LL, (_QWORD *)v10[11], 0, (__int128 *)v1, (__int64)v10);
+    CcFlushCachePriv(v10[3], (__int64)&CcNoDelay, 1, (_QWORD *)v10[11], 0, (__int128 *)v1, (__int64)v10);
     result = CcWriteBehindPostProcess((__int64)v10, 0);
     v5 = BYTE1(v10[17]);
     v6 = result;

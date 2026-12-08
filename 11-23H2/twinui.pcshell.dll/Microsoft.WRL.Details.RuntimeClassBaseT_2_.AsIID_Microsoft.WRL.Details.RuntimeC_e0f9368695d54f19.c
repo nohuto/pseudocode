@@ -41,7 +41,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
         && v8[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
         && v8[2] == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
         && v8[3] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4]
-        || InlineIsEqualGUID(v8, &GUID_67136e8b_6914_43f0_8f25_05619927d22e, v7, v9 + 72) )
+        || InlineIsEqualGUID(v8, &GUID_67136e8b_6914_43f0_8f25_05619927d22e) )
       {
         *v7 = v10;
         CanCastTo = 0;

@@ -60,7 +60,7 @@ bool __fastcall CTargetStats::UpdatePresentStats(CTargetStats *this)
   {
     v5 = (_QWORD *)((char *)v2 + 264);
     v27[0] = 0;
-    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v2 + 33, 0LL) )
+    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v2 + 33) )
     {
       (*(void (__fastcall **)(_QWORD, _DWORD *))(*(_QWORD *)*v5 + 120LL))(*v5, v27);
     }

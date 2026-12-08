@@ -188,7 +188,7 @@ LABEL_20:
         }
         v33 = v17;
         v34 = 0x10000LL;
-        v14 = MiMapViewOfSection((__int64)Object, (__int64)v32, (unsigned __int64 *)&v22, 0LL, &v27, 1, 1u);
+        v14 = MiMapViewOfSection((__int64)Object, (__int64)v32, (unsigned __int64 *)&v22, 0LL, &v27, 1, 1);
         if ( v14 >= 0 )
         {
           v18 = v35;

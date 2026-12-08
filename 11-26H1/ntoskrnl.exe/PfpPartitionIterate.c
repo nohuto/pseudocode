@@ -105,7 +105,7 @@ __int64 __fastcall PfpPartitionIterate(__int64 a1, char a2, __int64 a3)
         if ( v17 )
         {
           v18 = guard_dispatch_icall_no_overrides(v22, a3);
-          PsDereferencePartition(v17, 1951426128LL);
+          PsDereferencePartition(v17);
           if ( v18 < 0 && (v3 & 0x80000000) == 0 )
           {
             v3 = v18;

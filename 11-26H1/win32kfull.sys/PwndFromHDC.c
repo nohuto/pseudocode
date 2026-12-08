@@ -6,17 +6,16 @@
  *     <none>
  */
 
-const struct tagWND *__fastcall PwndFromHDC(HDC a1, int a2, __int64 a3)
+const struct tagWND *__fastcall PwndFromHDC(HDC a1, __int64 a2)
 {
-  __int64 v4; // rdx
-  int v5; // ecx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 *i; // rbx
-  __int64 v7; // r8
 
-  for ( i = *(__int64 **)(*(_QWORD *)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 58104) + 24LL); ; i = (__int64 *)*i )
+  for ( i = *(__int64 **)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 58104) + 24LL); ; i = (__int64 *)*i )
   {
-    v4 = *(_QWORD *)(W32GetUserSessionState(v5, v4, v7) + 58104) + 24LL;
-    if ( i == (__int64 *)v4 )
+    v3 = *(_QWORD *)(W32GetUserSessionState(v4, v3) + 58104) + 24LL;
+    if ( i == (__int64 *)v3 )
     {
       break;
     }

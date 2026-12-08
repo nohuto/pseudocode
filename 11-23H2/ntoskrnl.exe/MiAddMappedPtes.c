@@ -130,10 +130,7 @@ LABEL_10:
       {
         LOBYTE(v24) = 1;
       }
-      DemandZeroPte = MiMakeDemandZeroPte(
-                        v24,
-                        (unsigned int)((8LL * *(unsigned int *)(v14 + 44) - 8LL * ((v23 >> 12) + ((v23 & 0xFFF) != 0))) >> 3)
-                      - (*(_DWORD *)(v14 + 52) & 0x3FFFFFFF));
+      DemandZeroPte = MiMakeDemandZeroPte(v24);
 LABEL_9:
       if ( !v16 || v17 < v12 )
       {

@@ -11,34 +11,31 @@ __int64 __fastcall winrt::impl::create_and_initialize<winrt::impl::vector_impl<w
         __int64 *a1)
 {
   _QWORD *v2; // rax
-  __int64 v3; // rdx
-  __int64 v4; // r9
-  __int64 v5; // rdx
-  __int64 v6; // r10
-  __int64 v7; // rcx
-  __int64 v8; // rax
+  __int64 v3; // r9
+  __int64 v4; // rdx
+  __int64 v5; // r10
+  __int64 v6; // rcx
+  __int64 v7; // rax
 
   v2 = operator new(0x48uLL);
   if ( !v2 )
   {
     return 0LL;
   }
-  winrt::impl::producers_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::hstring>,winrt::Windows::Foundation::Collections::IVectorView<winrt::hstring>,winrt::Windows::Foundation::Collections::IIterable<winrt::hstring>>>::producers_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::hstring>,winrt::Windows::Foundation::Collections::IVectorView<winrt::hstring>,winrt::Windows::Foundation::Collections::IIterable<winrt::hstring>>>(
-    v2 + 2,
-    v3);
+  winrt::impl::producers_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::hstring>,winrt::Windows::Foundation::Collections::IVectorView<winrt::hstring>,winrt::Windows::Foundation::Collections::IIterable<winrt::hstring>>>::producers_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::hstring>,winrt::Windows::Foundation::Collections::IVectorView<winrt::hstring>,winrt::Windows::Foundation::Collections::IIterable<winrt::hstring>>>(v2 + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  *(_QWORD *)(v4 + 8) = 1LL;
-  *(_DWORD *)(v4 + 40) = 0;
-  *(_QWORD *)v4 = &winrt::impl::heap_implements<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>>::`vftable';
-  v5 = a1[2];
-  a1[2] = v6;
-  v7 = a1[1];
-  a1[1] = v6;
-  v8 = *a1;
-  *a1 = v6;
-  *(_QWORD *)(v4 + 48) = v8;
-  *(_QWORD *)(v4 + 56) = v7;
-  *(_QWORD *)(v4 + 64) = v5;
-  *(_QWORD *)v4 = &winrt::impl::heap_implements<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>>::`vftable';
-  return v4;
+  *(_QWORD *)(v3 + 8) = 1LL;
+  *(_DWORD *)(v3 + 40) = 0;
+  *(_QWORD *)v3 = &winrt::impl::heap_implements<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>>::`vftable';
+  v4 = a1[2];
+  a1[2] = v5;
+  v6 = a1[1];
+  a1[1] = v5;
+  v7 = *a1;
+  *a1 = v5;
+  *(_QWORD *)(v3 + 48) = v7;
+  *(_QWORD *)(v3 + 56) = v6;
+  *(_QWORD *)(v3 + 64) = v4;
+  *(_QWORD *)v3 = &winrt::impl::heap_implements<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>>::`vftable';
+  return v3;
 }

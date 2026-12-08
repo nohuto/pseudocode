@@ -30,7 +30,7 @@ void __fastcall wil::TraceLoggingProvider::ReportTelemetryFailure(
   int v18; // [rsp+120h] [rbp+77h] BYREF
   int v19; // [rsp+128h] [rbp+7Fh] BYREF
 
-  if ( **((_DWORD **)this + 1) > 2u && tlgKeywordOn(*((_QWORD *)this + 1), 0x200000000000LL, a2) )
+  if ( **((_DWORD **)this + 1) > 2u && tlgKeywordOn(*((_QWORD *)this + 1), 0x200000000000LL) )
   {
     v7 = (const BYTE *)*((_QWORD *)v2 + 15);
     v8 = (const unsigned __int16 *)*((_QWORD *)v2 + 14);

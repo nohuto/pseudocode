@@ -129,7 +129,7 @@ LABEL_20:
   *v4 = v28;
   if ( v29 )
   {
-    MiWritePteShadow((__int64)v4, v28);
+    MiWritePteShadow((__int64)v4);
   }
   *(_QWORD *)(a1 + 168) = updated;
   *(_QWORD *)(v17 + 16) ^= (*(_DWORD *)(v17 + 16) ^ *(_DWORD *)(v25 + 16)) & 0x3E0;

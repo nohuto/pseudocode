@@ -37,7 +37,7 @@ __int64 __fastcall std::vector<unsigned long>::_Reserve(_QWORD *a1)
     {
       v5 = v7;
     }
-    return (__int64)std::vector<unsigned long>::_Reallocate((__int64)a1, v5, (__int64)a1);
+    return (__int64)std::vector<unsigned long>::_Reallocate((__int64)a1, v5);
   }
   return result;
 }

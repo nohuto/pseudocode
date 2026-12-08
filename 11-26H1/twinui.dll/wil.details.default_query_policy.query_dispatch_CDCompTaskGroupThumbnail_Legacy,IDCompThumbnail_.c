@@ -24,7 +24,7 @@ __int64 __fastcall wil::details::default_query_policy::query_dispatch<CDCompTask
   int v10; // r11d
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(&GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( InlineIsEqualGUID(&GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v3 = v4;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);

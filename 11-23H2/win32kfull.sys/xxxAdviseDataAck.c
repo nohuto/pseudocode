@@ -19,16 +19,15 @@ __int64 __fastcall xxxAdviseDataAck(unsigned int *a1, __int64 *a2, struct tagDDE
   BOOL v6; // eax
   __int64 v7; // r9
   int v8; // edx
-  unsigned int v9; // eax
-  __int64 v10; // rdx
-  struct tagINTDDEINFO *v11; // [rsp+30h] [rbp+8h] BYREF
+  unsigned int v9; // edx
+  struct tagINTDDEINFO *v10; // [rsp+30h] [rbp+8h] BYREF
 
-  v11 = 0LL;
+  v10 = 0LL;
   if ( *a1 != 996 )
   {
     return xxxUnexpectedClientPost(a1, a2, a3);
   }
-  v5 = xxxCopyAckIn(a1, a2, a3, &v11);
+  v5 = xxxCopyAckIn(a1, a2, a3, &v10);
   if ( (unsigned int)Feature_3892815163__private_IsEnabledDeviceUsage() )
   {
     if ( (struct tagDDECONV *)HMValidateHandleNoSecure(*(_QWORD *)a3, 10) == a3 )
@@ -52,21 +51,20 @@ LABEL_9:
   }
   v7 = *((_QWORD *)a3 + 7);
   v8 = *(_DWORD *)(v7 + 64);
-  if ( (*(_DWORD *)v11 & 0x8000LL) != 0 )
+  if ( (*(_DWORD *)v10 & 0x8000LL) != 0 )
   {
-    v9 = v8 & 0xFFFFFFFE;
     if ( (v8 & 0x400) != 0 )
     {
-      FreeListAdd(*((struct tagDDECONV **)a3 + 4), *(void **)(v7 + 48), v9);
+      FreeListAdd(*((struct tagDDECONV **)a3 + 4), *(void **)(v7 + 48), v8 & 0xFFFFFFFE);
       goto LABEL_17;
     }
-    v10 = v9;
+    v9 = v8 & 0xFFFFFFFE;
   }
   else
   {
-    v10 = v8 & 0xFFFFFFFE;
+    v9 = v8 & 0xFFFFFFFE;
   }
-  xxxClientFreeDDEHandle(*(_QWORD *)(v7 + 40), v10);
+  xxxClientFreeDDEHandle(*(_QWORD *)(v7 + 40), v9);
 LABEL_17:
   if ( !(unsigned int)Feature_3892815163__private_IsEnabledDeviceUsage() )
   {

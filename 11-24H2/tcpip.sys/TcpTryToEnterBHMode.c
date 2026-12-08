@@ -22,7 +22,7 @@ char __fastcall TcpTryToEnterBHMode(__int64 a1)
   char v2; // r12
   __int64 v4; // rcx
   __int64 v5; // rax
-  __int64 (*v6)(__int64, ...); // rax
+  __int64 (__fastcall *v6)(__int64); // rax
   int PathInformation; // eax
   __int64 v8; // r8
   __int64 v9; // r9
@@ -43,7 +43,7 @@ char __fastcall TcpTryToEnterBHMode(__int64 a1)
   __int64 v24; // rdx
   __int64 v25; // r8
   __int64 v26; // rax
-  __int64 (*v27)(__int64, ...); // rax
+  __int64 (__fastcall *v27)(__int64); // rax
   int v28; // eax
   int v29; // ecx
   char v30; // al
@@ -96,7 +96,7 @@ char __fastcall TcpTryToEnterBHMode(__int64 a1)
   *((_QWORD *)&v49 + 1) = *(_QWORD *)(a1 + 912);
   v5 = *(_QWORD *)(v4 + 48);
   v51 = 0LL;
-  v6 = *(__int64 (**)(__int64, ...))(v5 + 80);
+  v6 = *(__int64 (__fastcall **)(__int64))(v5 + 80);
   if ( v6 == IpNlpQueryPathInformation )
   {
     PathInformation = IpNlpQueryPathInformation((__int64)&v49);
@@ -221,14 +221,14 @@ char __fastcall TcpTryToEnterBHMode(__int64 a1)
         v41 = *(_QWORD *)(a1 + 912);
         v26 = *(_QWORD *)(a1 + 24);
         v43 = 0LL;
-        v27 = *(__int64 (**)(__int64, ...))(*(_QWORD *)(v26 + 48) + 80LL);
+        v27 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(v26 + 48) + 80LL);
         if ( v27 == IpNlpQueryPathInformation )
         {
-          v28 = IpNlpQueryPathInformation((__int64)&v40, v24, v25, v9);
+          v28 = IpNlpQueryPathInformation((__int64)&v40);
         }
         else
         {
-          v28 = v27((__int64)&v40, v24, v25, v9);
+          v28 = ((__int64 (__fastcall *)(__int64 *, __int64, __int64, __int64))v27)(&v40, v24, v25, v9);
         }
         v29 = v28;
         v30 = BYTE1(v48[15]);

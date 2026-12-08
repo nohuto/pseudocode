@@ -65,7 +65,7 @@ LABEL_11:
   *v6 = ValidPte;
   if ( v8 )
   {
-    MiWritePteShadow((__int64)v6, ValidPte);
+    MiWritePteShadow((__int64)v6);
   }
   KeCopyPage(v5, a2);
   v12 = ZeroPte;
@@ -98,7 +98,7 @@ LABEL_21:
   *v6 = v12;
   if ( v13 )
   {
-    MiWritePteShadow((__int64)v6, v12);
+    MiWritePteShadow((__int64)v6);
   }
   return KeFlushSingleTb(v5, 0, 1);
 }

@@ -31,7 +31,7 @@ LABEL_4:
       *(_DWORD *)(i + 56) = v2 & 0xFFFFFFFD;
       if ( v3 )
       {
-        xxxProcessNotifyWinEvent(i, gPendingNotifiesList[0]);
+        xxxProcessNotifyWinEvent(i);
       }
       else
       {

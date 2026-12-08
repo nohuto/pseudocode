@@ -61,7 +61,7 @@ __int64 __fastcall SepSetTokenLowboxNumber(__int64 a1, __int64 a2)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v17 = KeAbPreAcquire((__int64)&LowboxSessionMapLock, 0LL, 0LL);
+    v17 = KeAbPreAcquire((__int64)&LowboxSessionMapLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&LowboxSessionMapLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&LowboxSessionMapLock, 0, v17, (__int64)&LowboxSessionMapLock);
@@ -87,7 +87,7 @@ __int64 __fastcall SepSetTokenLowboxNumber(__int64 a1, __int64 a2)
       KeLeaveCriticalRegion();
       v19 = KeGetCurrentThread();
       --v19->KernelApcDisable;
-      v20 = KeAbPreAcquire((__int64)&LowboxSessionMapLock, 0LL, 0LL);
+      v20 = KeAbPreAcquire((__int64)&LowboxSessionMapLock, 0LL);
       v12 = _interlockedbittestandset64((volatile signed __int32 *)&LowboxSessionMapLock, 0LL);
       v21 = v20;
       if ( v12 )
@@ -119,7 +119,7 @@ __int64 __fastcall SepSetTokenLowboxNumber(__int64 a1, __int64 a2)
     v23 = (volatile signed __int32 *)BugCheckParameter2;
     v24 = BugCheckParameter2;
     --v22->KernelApcDisable;
-    v25 = KeAbPreAcquire(v24, 0LL, 0LL);
+    v25 = KeAbPreAcquire(v24, 0LL);
     v12 = _interlockedbittestandset64(v23, 0LL);
     v26 = (volatile signed __int64 *)BugCheckParameter2;
     v27 = v25;
@@ -149,7 +149,7 @@ __int64 __fastcall SepSetTokenLowboxNumber(__int64 a1, __int64 a2)
     v9 = (volatile signed __int32 *)BugCheckParameter2;
     v10 = BugCheckParameter2;
     --v8->KernelApcDisable;
-    v11 = KeAbPreAcquire(v10, 0LL, 0LL);
+    v11 = KeAbPreAcquire(v10, 0LL);
     v12 = _interlockedbittestandset64(v9, 0LL);
     v13 = (volatile signed __int64 *)BugCheckParameter2;
     v14 = v11;

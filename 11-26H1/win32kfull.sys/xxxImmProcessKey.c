@@ -11,7 +11,7 @@
  *     GetAppImeCompatFlags
  */
 
-__int64 __fastcall xxxImmProcessKey(struct tagQ *a1, struct tagWND *a2, int a3, __int64 a4, __int64 a5)
+__int64 __fastcall xxxImmProcessKey(struct tagQ *a1, struct tagWND *a2, int a3, unsigned __int16 a4, __int64 a5)
 {
   __int64 v7; // rdi
   __int64 v8; // rsi
@@ -22,19 +22,15 @@ __int64 __fastcall xxxImmProcessKey(struct tagQ *a1, struct tagWND *a2, int a3, 
   bool v13; // zf
   __int64 v14; // rdx
   __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  unsigned int v18; // eax
-  bool v19; // cc
-  int v20; // ebx
+  unsigned int v16; // eax
+  bool v17; // cc
+  int v18; // ebx
   __int64 result; // rax
-  int v22; // ecx
-  int v23; // edx
-  unsigned int v24; // ebx
+  int v20; // ecx
+  int v21; // edx
+  unsigned int v22; // ebx
   int AppImeCompatFlags; // ecx
-  unsigned __int16 v26; // [rsp+78h] [rbp+20h]
 
-  v26 = a4;
   if ( ((a3 - 256) & 0xFFFFFFFA) != 0 )
   {
     return 0LL;
@@ -46,7 +42,7 @@ __int64 __fastcall xxxImmProcessKey(struct tagQ *a1, struct tagWND *a2, int a3, 
     return 0LL;
   }
   v9 = (unsigned __int8)a4;
-  v10 = CheckImeHotKey(a1, (unsigned __int8)a4, a5, a4);
+  v10 = CheckImeHotKey(a1, (unsigned __int8)a4, a5);
   if ( v10 )
   {
     v11 = *((_DWORD *)v10 + 2);
@@ -58,31 +54,31 @@ __int64 __fastcall xxxImmProcessKey(struct tagQ *a1, struct tagWND *a2, int a3, 
     v12 = 0LL;
   }
   v13 = (unsigned int)Feature_KeyboardSettings_InputProfileHotKeys__private_IsEnabledDeviceUsageNoInline() == 0;
-  v18 = v11 - 256;
+  v16 = v11 - 256;
   if ( v13 )
   {
-    v19 = v18 <= 0x1F;
+    v17 = v16 <= 0x1F;
   }
   else
   {
-    if ( v18 <= 0x1F )
+    if ( v16 <= 0x1F )
     {
       goto LABEL_11;
     }
-    v19 = (unsigned int)(v11 - 67175425) <= 0xFBFDFBFF;
+    v17 = (unsigned int)(v11 - 67175425) <= 0xFBFDFBFF;
   }
-  if ( v19 )
+  if ( v17 )
   {
 LABEL_11:
     if ( *(_QWORD *)(v8 + 40) != v12 )
     {
-      v20 = *(_DWORD *)(v8 + 64);
-      LOBYTE(v7) = (v20 & *(_DWORD *)(W32GetUserSessionState(v15, v14, v16, v17) + 67216)) != 0;
+      v18 = *(_DWORD *)(v8 + 64);
+      LOBYTE(v7) = (v18 & *(_DWORD *)(W32GetUserSessionState(v15, v14) + 67216)) != 0;
       PostMessage(a2, 80LL, v7, v12);
     }
     return (GetAppImeCompatFlags(*((struct tagTHREADINFO **)a2 + 2)) & 0x800000) == 0;
   }
-  if ( (**(_DWORD **)(W32GetUserSessionState(v15, v14, v16, v17) + 21040) & 4) == 0 )
+  if ( (**(_DWORD **)(W32GetUserSessionState(v15, v14) + 21040) & 4) == 0 )
   {
     return 0LL;
   }
@@ -94,26 +90,26 @@ LABEL_11:
     {
       return 0LL;
     }
-    if ( (unsigned int)(v9 - 241) > 0xA || (v22 = 1779, v23 = 1, !_bittest(&v22, v9 - 241)) )
+    if ( (unsigned int)(v9 - 241) > 0xA || (v20 = 1779, v21 = 1, !_bittest(&v20, v9 - 241)) )
     {
-      v23 = 0;
+      v21 = 0;
     }
-    if ( (unsigned int)(a3 - 260) <= 1 && v9 != 18 && v9 != 121 && !v23
-      || (*(_DWORD *)(*(_QWORD *)(v8 + 80) + 12LL) & 8) == 0 && !v23 && (v9 == 18 || (a5 & 0x20000000) != 0) )
+    if ( (unsigned int)(a3 - 260) <= 1 && v9 != 18 && v9 != 121 && !v21
+      || (*(_DWORD *)(*(_QWORD *)(v8 + 80) + 12LL) & 8) == 0 && !v21 && (v9 == 18 || (a5 & 0x20000000) != 0) )
     {
       return 0LL;
     }
   }
   if ( v9 == 231 )
   {
-    v9 = v26 | (*((unsigned __int16 *)PtiCurrent() + 457) << 16);
+    v9 = a4 | (*((unsigned __int16 *)PtiCurrent() + 457) << 16);
   }
-  v24 = ClientImmProcessKey(*(_QWORD *)a2, *(_QWORD *)(v8 + 40), v9, a5, v11);
+  v22 = ClientImmProcessKey(*(_QWORD *)a2, *(_QWORD *)(v8 + 40), v9, a5, v11);
   AppImeCompatFlags = GetAppImeCompatFlags(*((struct tagTHREADINFO **)a2 + 2));
-  result = v24 & 0xFFFFFFFE;
+  result = v22 & 0xFFFFFFFE;
   if ( (AppImeCompatFlags & 0x800000) == 0 )
   {
-    return v24;
+    return v22;
   }
   return result;
 }

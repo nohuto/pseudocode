@@ -44,78 +44,77 @@ void __fastcall GamingPosturePositioner::OnGroupWindowTemplateApplied(
   wil::ActivityThreadWatcher *v13; // rax
   __int64 v14; // rdi
   int (__fastcall *v15)(__int64, const WCHAR *, __int64 *); // rbx
-  __int64 v16; // r8
-  int *v17; // rdx
-  int *v18; // r9
-  unsigned int *v19; // r10
-  __int64 v20; // rcx
-  struct IUnknown *v21; // rdx
-  int v22; // eax
-  const char *v23; // r9
-  __int64 v24; // [rsp+30h] [rbp-228h] BYREF
-  const WCHAR *v25; // [rsp+38h] [rbp-220h] BYREF
-  const WCHAR *v26; // [rsp+40h] [rbp-218h] BYREF
-  struct IUnknown *v27; // [rsp+48h] [rbp-210h] BYREF
-  _BYTE v28[96]; // [rsp+50h] [rbp-208h] BYREF
-  _BYTE v29[80]; // [rsp+B0h] [rbp-1A8h] BYREF
-  _QWORD v30[29]; // [rsp+100h] [rbp-158h] BYREF
-  int v31[8]; // [rsp+1E8h] [rbp-70h] BYREF
-  _QWORD v32[4]; // [rsp+208h] [rbp-50h] BYREF
+  int *v16; // rdx
+  int *v17; // r9
+  unsigned int *v18; // r10
+  __int64 v19; // rcx
+  struct IUnknown *v20; // rdx
+  int v21; // eax
+  const char *v22; // r9
+  __int64 v23; // [rsp+30h] [rbp-228h] BYREF
+  const WCHAR *v24; // [rsp+38h] [rbp-220h] BYREF
+  const WCHAR *v25; // [rsp+40h] [rbp-218h] BYREF
+  struct IUnknown *v26; // [rsp+48h] [rbp-210h] BYREF
+  _BYTE v27[96]; // [rsp+50h] [rbp-208h] BYREF
+  _BYTE v28[80]; // [rsp+B0h] [rbp-1A8h] BYREF
+  _QWORD v29[29]; // [rsp+100h] [rbp-158h] BYREF
+  int v30[8]; // [rsp+1E8h] [rbp-70h] BYREF
+  _QWORD v31[4]; // [rsp+208h] [rbp-50h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+258h] [rbp+0h]
 
   try
   {
-    v26 = a2;
-    v28[80] = 0;
-    std::string::string(v31, "OnGroupWindowTemplateApplied\\HWND=0x");
-    v9 = std::ostringstream::ostringstream(v30, v31);
-    v10 = std::operator<<<std::ostringstream,std::ios_base & (std::ios_base &),0>((__int64)v9);
     v25 = a2;
-    v11 = std::operator<<<std::ostringstream,unsigned __int64,0>(v10, (__int64 *)&v25);
-    std::ostringstream::str(v11, (__int64)v32);
-    std::ostringstream::`vbase destructor'((__int64)v30);
-    std::string::_Tidy_deallocate((__int64)v31);
-    v12 = (const char *)v32;
-    if ( v32[3] > 0xFuLL )
+    v27[80] = 0;
+    std::string::string(v30, "OnGroupWindowTemplateApplied\\HWND=0x");
+    v9 = std::ostringstream::ostringstream(v29, v30);
+    v10 = std::operator<<<std::ostringstream,std::ios_base & (std::ios_base &),0>((__int64)v9);
+    v24 = a2;
+    v11 = std::operator<<<std::ostringstream,unsigned __int64,0>(v10, (__int64 *)&v24);
+    std::ostringstream::str(v11, (__int64)v31);
+    std::ostringstream::`vbase destructor'((__int64)v29);
+    std::string::_Tidy_deallocate((__int64)v30);
+    v12 = (const char *)v31;
+    if ( v31[3] > 0xFuLL )
     {
-      v12 = (const char *)v32[0];
+      v12 = (const char *)v31[0];
     }
-    v13 = GamingPosturePositionerTelemetryProvider::WatchCurrentThread((wil::ActivityThreadWatcher *)v29, v12);
+    v13 = GamingPosturePositionerTelemetryProvider::WatchCurrentThread((wil::ActivityThreadWatcher *)v28, v12);
     std::optional<wil::ActivityThreadWatcher>::emplace<wil::ActivityThreadWatcher>(
-      (wil::ActivityThreadWatcher *)v28,
+      (wil::ActivityThreadWatcher *)v27,
       (__int64)v13);
-    wil::ActivityThreadWatcher::~ActivityThreadWatcher((wil::ActivityThreadWatcher *)v29);
-    v24 = 0LL;
+    wil::ActivityThreadWatcher::~ActivityThreadWatcher((wil::ActivityThreadWatcher *)v28);
+    v23 = 0LL;
     v14 = *((_QWORD *)this + 17);
     v15 = *(int (__fastcall **)(__int64, const WCHAR *, __int64 *))(*(_QWORD *)v14 + 48LL);
-    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(&v24);
-    if ( v15(v14, a2, &v24) >= 0 && v24 )
+    wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(&v23);
+    if ( v15(v14, a2, &v23) >= 0 && v23 )
     {
-      v25 = anonymous_namespace_::TrackedWindowStateToString(a4, (__int64)&a6->bottom, v16, (__int64)&a6->top);
+      v24 = anonymous_namespace_::TrackedWindowStateToString(a4);
       GamingPosturePositionerTelemetryProvider::RepositioningViewCompleted<HWND__ * &,unsigned short const *,long &,long &,long &,long &>(
-        (__int64 *)&v26,
-        &v25,
+        (__int64 *)&v25,
+        &v24,
         &a6->left,
+        v17,
         v18,
-        v19,
-        v17);
-      GamingPosturePositioner::GetRootSwitchableView(v20, (__int64 *)&v27, v24);
-      v21 = (struct IUnknown *)*((_QWORD *)this + 25);
-      if ( v21 && (unsigned int)SHIsSameObject(v27, v21) )
+        v16);
+      GamingPosturePositioner::GetRootSwitchableView(v19, (__int64 *)&v26, v23);
+      v20 = (struct IUnknown *)*((_QWORD *)this + 25);
+      if ( v20 && (unsigned int)SHIsSameObject(v26, v20) )
       {
-        GamingPosturePositioner::GetMainMonitor((__int64)this - 64, (__int64 *)&v25);
-        *(_OWORD *)v31 = 0LL;
-        v22 = (*(__int64 (__fastcall **)(const WCHAR *, int *))(*(_QWORD *)v25 + 88LL))(v25, v31);
-        if ( v22 >= 0 )
+        GamingPosturePositioner::GetMainMonitor((__int64)this - 64, (__int64 *)&v24);
+        *(_OWORD *)v30 = 0LL;
+        v21 = (*(__int64 (__fastcall **)(const WCHAR *, int *))(*(_QWORD *)v24 + 88LL))(v24, v30);
+        if ( v21 >= 0 )
         {
-          if ( *(_OWORD *)v31 != *(_OWORD *)((char *)this + 1060) )
+          if ( *(_OWORD *)v30 != *(_OWORD *)((char *)this + 1060) )
           {
             GamingPosturePositionerTelemetryProvider::RepositioningViewMonitorWorkAreaChanged<HWND__ * &,long &,long &,long &,long &>(
-              (__int64 *)&v26,
-              v31,
-              &v31[1],
-              &v31[2],
-              &v31[3]);
+              (__int64 *)&v25,
+              v30,
+              &v30[1],
+              &v30[2],
+              &v30[3]);
             GamingPosturePositioner::ArrangeViewForFullScreen(
               (GamingPosturePositioner *)((char *)this - 64),
               *((__int64 (__fastcall ****)(CWin32ApplicationView *, struct _GUID *, void **))this + 25));
@@ -127,20 +126,20 @@ void __fastcall GamingPosturePositioner::OnGroupWindowTemplateApplied(
             retaddr,
             2120LL,
             (__int64)"pcshell\\twinui\\shellpositioners\\lib\\gamingposturepositioner.cpp",
-            (const char *)(unsigned int)v22);
+            (const char *)(unsigned int)v21);
         }
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v25);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v24);
       }
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v27);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v24);
-      std::string::_Tidy_deallocate((__int64)v32);
-      std::_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>::~_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>((wil::ActivityThreadWatcher *)v28);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v26);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);
+      std::string::_Tidy_deallocate((__int64)v31);
+      std::_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>::~_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>((wil::ActivityThreadWatcher *)v27);
     }
     else
     {
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v24);
-      std::string::_Tidy_deallocate((__int64)v32);
-      std::_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>::~_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>((wil::ActivityThreadWatcher *)v28);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);
+      std::string::_Tidy_deallocate((__int64)v31);
+      std::_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>::~_Non_trivial_move<std::_Optional_construct_base<wil::ActivityThreadWatcher>,wil::ActivityThreadWatcher>((wil::ActivityThreadWatcher *)v27);
     }
   }
   catch ( ... )
@@ -149,6 +148,6 @@ void __fastcall GamingPosturePositioner::OnGroupWindowTemplateApplied(
       retaddr,
       (void *)0x852,
       (__int64)"pcshell\\twinui\\shellpositioners\\lib\\gamingposturepositioner.cpp",
-      v23);
+      v22);
   }
 }

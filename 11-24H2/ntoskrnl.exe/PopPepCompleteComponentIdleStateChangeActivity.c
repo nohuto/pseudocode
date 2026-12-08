@@ -16,7 +16,7 @@
 
 void __fastcall PopPepCompleteComponentIdleStateChangeActivity(__int64 a1, __int64 a2)
 {
-  unsigned int ComponentPreferedIdleState; // eax
+  int ComponentPreferedIdleState; // eax
   unsigned int i; // edx
   __int64 v6; // rsi
   __int64 v7; // rbx

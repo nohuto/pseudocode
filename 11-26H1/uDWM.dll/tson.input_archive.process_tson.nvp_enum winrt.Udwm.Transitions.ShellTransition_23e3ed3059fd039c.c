@@ -37,7 +37,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum winrt::Udwm::Transit
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v12) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v12, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v12);
     v13 = *(_QWORD *)this;
     v14 = *(int **)(*(_QWORD *)this + 8LL);
     if ( (unsigned __int64)(v14 + 1) > *(_QWORD *)(*(_QWORD *)this + 16LL) )
@@ -61,7 +61,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum winrt::Udwm::Transit
   if ( (_BYTE)v17 )
   {
     LOBYTE(v18) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v18, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v18);
     v19 = *(_QWORD *)this;
     v17 = *(int **)(*(_QWORD *)this + 8LL);
     if ( (unsigned __int64)(v17 + 1) > *(_QWORD *)(*(_QWORD *)this + 16LL) )

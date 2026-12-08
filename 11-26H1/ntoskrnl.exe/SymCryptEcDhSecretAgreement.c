@@ -68,7 +68,7 @@ __int64 __fastcall SymCryptEcDhSecretAgreement(__int64 a1, __int64 a2, int a3, i
       if ( v18 )
       {
         v20 = SymCryptEcpointCreate((_BYTE *)(v16 + v18), v17, (__int64)v8);
-        if ( (unsigned int)SymCryptEcpointIsZero((__int64)v8, *(_QWORD *)(a2 + 16), (__int64)v19, v16) )
+        if ( (unsigned int)SymCryptEcpointIsZero((__int64)v8) )
         {
           Value = 32782;
         }
@@ -84,7 +84,7 @@ __int64 __fastcall SymCryptEcDhSecretAgreement(__int64 a1, __int64 a2, int a3, i
                     v16);
           if ( !Value )
           {
-            if ( (unsigned int)SymCryptEcpointIsZero((__int64)v8, (__int64)v20, (__int64)v19, v16) )
+            if ( (unsigned int)SymCryptEcpointIsZero((__int64)v8) )
             {
               Value = 32780;
             }

@@ -108,7 +108,7 @@ LABEL_90:
         }
         if ( (_DWORD)v4 == 30 )
         {
-          WriteDxgDiagnosticsEvent_CODE_POINT_ADAPTERLUID(a1, v4, a3);
+          WriteDxgDiagnosticsEvent_CODE_POINT_ADAPTERLUID(a1);
           return;
         }
         goto LABEL_90;
@@ -150,7 +150,7 @@ LABEL_91:
                 WriteDxgDiagnosticsEvent_DRV_CDS(a1);
                 return;
               case 6:
-                WriteDxgDiagnosticsEvent_CODE_POINT(a1, v4, a3, a4);
+                WriteDxgDiagnosticsEvent_CODE_POINT(a1);
                 return;
             }
             goto LABEL_90;

@@ -64,7 +64,7 @@ LABEL_3:
   }
   while ( v4 < a3 )
   {
-    v13 = RtlpFcCompareFeatureToUpdate(&a1[4 * v11 + 1], (_DWORD *)(a2 + 32 * v4), a2 + 32 * v4, 16 * v11);
+    v13 = RtlpFcCompareFeatureToUpdate(&a1[4 * v11 + 1], (_DWORD *)(a2 + 32 * v4));
     if ( v13 )
     {
       if ( v13 == 1 )

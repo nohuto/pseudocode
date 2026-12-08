@@ -121,7 +121,7 @@ LABEL_19:
               v11 = PostMessageCheckIL(v10, 0x119u, *(unsigned int *)(v21 + 40), v20);
               if ( !v11 )
               {
-                FreeGestureInfo((int)v20, 1LL);
+                FreeGestureInfo((int)v20);
               }
               goto LABEL_27;
             }

@@ -27,7 +27,7 @@ char __fastcall ViDevObjAdd(__int64 a1)
     if ( v2 )
     {
       *((_DWORD *)v2 + 4) = 0;
-      VfAvlInitializeLockContext((__int64)&v6, 0, v2);
+      VfAvlInitializeLockContext((__int64)&v6, 0);
       VfAvlInsertReservedTreeNode((__int64)ViDevObjAvl, (__int64)&v6, v3);
       VfAvlCleanupLockContext((__int64)&v6, v4);
       return v1;

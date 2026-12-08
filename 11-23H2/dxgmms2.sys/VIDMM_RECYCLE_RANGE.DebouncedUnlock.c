@@ -61,7 +61,7 @@ __int64 __fastcall VIDMM_RECYCLE_RANGE::DebouncedUnlock(VIDMM_RECYCLE_RANGE *thi
     {
       v18 = 0;
     }
-    DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v16, 8001LL);
+    DXGETWPROFILER_BASE::PushProfilerEntry();
     v7 = VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW::UnlockRange(
            (VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW **)(*((_QWORD *)this + 9) + 88LL),
            *((_MDL **)this + 4),
@@ -114,7 +114,7 @@ LABEL_8:
     {
       v18 = 0;
     }
-    DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v16, 8001LL);
+    DXGETWPROFILER_BASE::PushProfilerEntry();
     v7 = VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW::UnlockRange(
            (VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW **)(*((_QWORD *)this + 9) + 88LL),
            *((_MDL **)this + 4),

@@ -12,65 +12,61 @@
 
 _BOOL8 __fastcall _GhostWindow(struct tagWND *a1)
 {
-  __int64 v2; // r8
-  __int64 v3; // r9
-  BOOL v4; // esi
-  __int64 v5; // rdi
-  __int64 v6; // rax
-  _KTHREAD *v7; // rcx
+  BOOL v2; // esi
+  __int64 v3; // rdi
+  __int64 v4; // rax
+  _KTHREAD *v5; // rcx
   unsigned int ThreadProcessId; // eax
-  _KTHREAD *v9; // rcx
-  __int64 v10; // rdx
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 *v14; // rcx
-  int v16; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v17; // [rsp+24h] [rbp-34h]
-  unsigned int v18; // [rsp+2Ch] [rbp-2Ch]
+  _KTHREAD *v7; // rcx
+  __int64 v8; // rdx
+  __int64 v9; // rdx
+  __int64 *v10; // rcx
+  int v12; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v13; // [rsp+24h] [rbp-34h]
+  unsigned int v14; // [rsp+2Ch] [rbp-2Ch]
   unsigned int ThreadId; // [rsp+30h] [rbp-28h]
-  __int128 v20; // [rsp+34h] [rbp-24h]
-  __int64 v21; // [rsp+68h] [rbp+10h] BYREF
+  __int128 v16; // [rsp+34h] [rbp-24h]
+  __int64 v17; // [rsp+68h] [rbp+10h] BYREF
 
   if ( (*(_BYTE *)(_HMPheFromObject((__int64)a1) + 25) & 1) != 0 )
   {
-    LODWORD(v21) = 0x20000;
+    LODWORD(v17) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 671);
   }
-  v4 = 0;
-  if ( (unsigned int)SetGhostProp(a1, (HWND)0xFFFFFFFFFFFFFFFFLL, v2, v3) )
+  v2 = 0;
+  if ( (unsigned int)SetGhostProp(a1, (HWND)0xFFFFFFFFFFFFFFFFLL) )
   {
-    v5 = *((_QWORD *)a1 + 2);
-    v4 = 1;
+    v3 = *((_QWORD *)a1 + 2);
+    v2 = 1;
     if ( !IsNonImmersiveBand((__int64)a1) )
     {
       goto LABEL_7;
     }
-    v6 = *(_QWORD *)a1;
-    v7 = *(_KTHREAD **)v5;
-    v20 = 0LL;
-    v17 = v6;
-    v16 = 1;
-    ThreadProcessId = (unsigned int)PsGetThreadProcessId(v7);
-    v9 = *(_KTHREAD **)v5;
-    v18 = ThreadProcessId;
-    ThreadId = (unsigned int)PsGetThreadId(v9);
-    v4 = SendAsyncSGHOSTINFO((struct _GHOSTINFO *const)&v16, v10);
-    if ( v4 )
+    v4 = *(_QWORD *)a1;
+    v5 = *(_KTHREAD **)v3;
+    v16 = 0LL;
+    v13 = v4;
+    v12 = 1;
+    ThreadProcessId = (unsigned int)PsGetThreadProcessId(v5);
+    v7 = *(_KTHREAD **)v3;
+    v14 = ThreadProcessId;
+    ThreadId = (unsigned int)PsGetThreadId(v7);
+    v2 = SendAsyncSGHOSTINFO((struct _GHOSTINFO *const)&v12, v8);
+    if ( v2 )
     {
 LABEL_7:
-      if ( _InterlockedCompareExchange((volatile signed __int32 *)(v5 + 520), 0, 0) >= 0 )
+      if ( _InterlockedCompareExchange((volatile signed __int32 *)(v3 + 520), 0, 0) >= 0 )
       {
-        v14 = *(__int64 **)(v5 + 456);
-        v21 = 4LL;
-        PsSetProcessFaultInformation(*v14, (__int64)&v21);
-        _InterlockedOr((volatile signed __int32 *)(v5 + 520), 0x80000000);
+        v10 = *(__int64 **)(v3 + 456);
+        v17 = 4LL;
+        PsSetProcessFaultInformation(*v10, (__int64)&v17);
+        _InterlockedOr((volatile signed __int32 *)(v3 + 520), 0x80000000);
       }
     }
     else
     {
-      RemoveGhostProp(a1, v11, v12, v13);
+      RemoveGhostProp(a1, v9);
     }
   }
-  return v4;
+  return v2;
 }

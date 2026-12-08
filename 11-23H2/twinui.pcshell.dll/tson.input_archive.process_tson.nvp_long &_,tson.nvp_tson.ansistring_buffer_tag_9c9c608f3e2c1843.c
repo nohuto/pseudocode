@@ -32,7 +32,7 @@ char __fastcall tson::input_archive::process<tson::nvp<long &>,tson::nvp<tson::a
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v13) = 17;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v13, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v13);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, v12, 4uLL);
   }
   else

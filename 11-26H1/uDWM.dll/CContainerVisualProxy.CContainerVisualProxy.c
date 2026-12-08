@@ -8,10 +8,9 @@
 
 CContainerVisualProxy *__fastcall CContainerVisualProxy::CContainerVisualProxy(
         CContainerVisualProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CVisualProxy::CVisualProxy((unsigned int *)this, (__int64)a2, a3, 23LL);
+  CVisualProxy::CVisualProxy((unsigned int *)this);
   *(_QWORD *)this = &CContainerVisualProxy::`vftable';
   return this;
 }

@@ -8,5 +8,5 @@
 
 void __fastcall CSendToMenu::InvokeCommand_::_1_::dtor_2(__int64 a1, __int64 a2)
 {
-  FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>(a2 + 432);
+  FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>((__int64 *)(a2 + 432));
 }

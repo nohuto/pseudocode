@@ -18,7 +18,7 @@ __int64 __fastcall SshpAlpcOpenGracePeriodWorker(int a1)
   int v7; // [rsp+40h] [rbp+8h] BYREF
 
   v7 = a1;
-  v2 = KeAbPreAcquire((__int64)&stru_140F06BA8, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&stru_140F06BA8, 0LL);
   v4 = v2;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&stru_140F06BA8, 0LL) )
   {

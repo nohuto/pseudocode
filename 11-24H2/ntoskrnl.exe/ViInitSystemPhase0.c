@@ -30,9 +30,8 @@ void __fastcall ViInitSystemPhase0(__int64 a1)
   char *v12; // rdi
   unsigned __int64 v13; // rdx
   char *v14; // rbx
-  __int64 v15; // rdx
-  unsigned __int64 v16; // rdx
-  int v17; // edx
+  unsigned __int64 v15; // rdx
+  int v16; // edx
   UNICODE_STRING String2; // [rsp+20h] [rbp-38h] BYREF
 
   String2 = 0LL;
@@ -151,7 +150,7 @@ LABEL_33:
     LODWORD(MmVerifyDriverBufferLength) = 0;
     if ( VfVerifyMode > 2 )
     {
-      VfSetVerifierRunningMode(2, v15);
+      VfSetVerifierRunningMode(2);
     }
     goto LABEL_35;
   }
@@ -200,27 +199,27 @@ LABEL_67:
         }
         while ( v14 < v12 )
         {
-          v16 = *(unsigned __int16 *)v14;
-          if ( (unsigned __int16)v16 <= 0x20u )
+          v15 = *(unsigned __int16 *)v14;
+          if ( (unsigned __int16)v15 <= 0x20u )
           {
-            if ( _bittest64(&v11, v16) )
+            if ( _bittest64(&v11, v15) )
             {
               break;
             }
           }
-          if ( (_WORD)v16 == 12288 )
+          if ( (_WORD)v15 == 12288 )
           {
             break;
           }
           v14 += 2;
         }
 LABEL_61:
-        v17 = 2 * ((__int64)&v14[-v10.QuadPart] >> 1);
-        if ( v17 )
+        v16 = 2 * ((__int64)&v14[-v10.QuadPart] >> 1);
+        if ( v16 )
         {
           String2.Length = 2 * ((__int64)&v14[-v10.QuadPart] >> 1);
-          String2.MaximumLength = v17 + 2;
-          if ( (unsigned __int16)(v17 + 2) < (unsigned __int16)v17 )
+          String2.MaximumLength = v16 + 2;
+          if ( (unsigned __int16)(v16 + 2) < (unsigned __int16)v16 )
           {
             break;
           }

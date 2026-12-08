@@ -28,6 +28,6 @@ __int64 __fastcall PsTerminateProcess(volatile signed __int32 *a1, unsigned int 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v3 = PspTerminateProcess(a1, (ULONG_PTR)CurrentThread, a2, 1u);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return v3;
 }

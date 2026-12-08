@@ -11,7 +11,7 @@
  *     RtlReadULongFromUser
  */
 
-_QWORD *__fastcall NtUserGetWOWClass(_QWORD *a1, unsigned int *a2)
+_QWORD *__fastcall NtUserGetWOWClass(__int64 a1, unsigned int *a2)
 {
   struct tagTHREADINFO *v4; // rdi
   unsigned __int64 ULong64FromUser; // rdx

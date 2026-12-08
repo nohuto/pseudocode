@@ -24,7 +24,7 @@ __int64 __fastcall AlpcpMapLegacyPortRemoteView(signed __int64 *SiloContext, __i
 
   v3 = *(_QWORD *)(a2 + 40);
   v4 = SiloContext + 44;
-  v7 = KeAbPreAcquire((__int64)(SiloContext + 44), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(SiloContext + 44), 0LL);
   if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v4, 0, v7, (__int64)v4);

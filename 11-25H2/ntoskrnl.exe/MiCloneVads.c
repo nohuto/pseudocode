@@ -78,56 +78,54 @@ __int64 __fastcall MiCloneVads(_QWORD *BugCheckParameter1, __int64 a2, __int64 a
   __int64 v46; // rbx
   int v47; // edi
   unsigned __int8 v48; // dl
+  int v50; // edx
+  __int64 v51; // r11
   unsigned __int64 LockedVadEvent; // rax
-  int v51; // edx
-  __int64 v52; // r8
-  __int64 v53; // r11
-  unsigned __int64 v54; // rax
-  __int64 v55; // r9
-  unsigned __int64 v56; // r12
-  _QWORD *v57; // rbx
+  __int64 v53; // r9
+  unsigned __int64 v54; // r12
+  _QWORD *v55; // rbx
   struct _KTHREAD *CurrentThread; // [rsp+30h] [rbp-D0h]
-  unsigned __int64 v59; // [rsp+38h] [rbp-C8h]
-  unsigned __int64 v61; // [rsp+40h] [rbp-C0h]
-  _QWORD *v62; // [rsp+48h] [rbp-B8h]
-  unsigned __int64 v63; // [rsp+50h] [rbp-B0h]
-  _QWORD *v64; // [rsp+58h] [rbp-A8h]
-  __int64 v66[3]; // [rsp+70h] [rbp-90h] BYREF
-  int v67; // [rsp+88h] [rbp-78h]
-  unsigned __int8 v68; // [rsp+8Ch] [rbp-74h]
-  unsigned __int64 v69; // [rsp+90h] [rbp-70h]
-  __int64 v70; // [rsp+98h] [rbp-68h]
-  __int64 v71; // [rsp+A0h] [rbp-60h]
-  unsigned __int64 v72; // [rsp+A8h] [rbp-58h]
-  __int64 v73; // [rsp+B0h] [rbp-50h]
-  __int64 v74; // [rsp+B8h] [rbp-48h]
-  __int64 v75; // [rsp+C0h] [rbp-40h]
-  __int64 v76; // [rsp+C8h] [rbp-38h] BYREF
-  int v77; // [rsp+D0h] [rbp-30h]
-  __int64 v78; // [rsp+D8h] [rbp-28h]
-  int v79; // [rsp+E0h] [rbp-20h] BYREF
-  struct _LIST_ENTRY *v80; // [rsp+E8h] [rbp-18h]
-  __int64 v81; // [rsp+F0h] [rbp-10h]
-  _DWORD *v82; // [rsp+F8h] [rbp-8h]
-  ULONG_PTR v83; // [rsp+100h] [rbp+0h]
-  _QWORD v84[26]; // [rsp+110h] [rbp+10h] BYREF
+  unsigned __int64 v57; // [rsp+38h] [rbp-C8h]
+  unsigned __int64 v59; // [rsp+40h] [rbp-C0h]
+  _QWORD *v60; // [rsp+48h] [rbp-B8h]
+  unsigned __int64 v61; // [rsp+50h] [rbp-B0h]
+  _QWORD *v62; // [rsp+58h] [rbp-A8h]
+  __int64 v64[3]; // [rsp+70h] [rbp-90h] BYREF
+  int v65; // [rsp+88h] [rbp-78h]
+  unsigned __int8 v66; // [rsp+8Ch] [rbp-74h]
+  unsigned __int64 v67; // [rsp+90h] [rbp-70h]
+  __int64 v68; // [rsp+98h] [rbp-68h]
+  __int64 v69; // [rsp+A0h] [rbp-60h]
+  unsigned __int64 v70; // [rsp+A8h] [rbp-58h]
+  __int64 v71; // [rsp+B0h] [rbp-50h]
+  __int64 v72; // [rsp+B8h] [rbp-48h]
+  __int64 v73; // [rsp+C0h] [rbp-40h]
+  __int64 v74; // [rsp+C8h] [rbp-38h] BYREF
+  int v75; // [rsp+D0h] [rbp-30h]
+  __int64 v76; // [rsp+D8h] [rbp-28h]
+  int v77; // [rsp+E0h] [rbp-20h] BYREF
+  struct _LIST_ENTRY *v78; // [rsp+E8h] [rbp-18h]
+  __int64 v79; // [rsp+F0h] [rbp-10h]
+  _DWORD *v80; // [rsp+F8h] [rbp-8h]
+  ULONG_PTR v81; // [rsp+100h] [rbp+0h]
+  _QWORD v82[26]; // [rsp+110h] [rbp+10h] BYREF
 
   v6 = a2;
   v7 = BugCheckParameter1;
-  v83 = (ULONG_PTR)BugCheckParameter1;
-  v82 = a6;
-  memset_0(v84, 0, 0xC8uLL);
-  memset_0(v66, 0, 0x70uLL);
+  v81 = (ULONG_PTR)BugCheckParameter1;
+  v80 = a6;
+  memset_0(v82, 0, 0xC8uLL);
+  memset_0(v64, 0, 0x70uLL);
   *a6 = 0;
   v9 = 0LL;
-  v63 = 0LL;
-  v59 = 0LL;
-  v76 = 0LL;
+  v61 = 0LL;
+  v57 = 0LL;
+  v74 = 0LL;
   CurrentThread = KeGetCurrentThread();
-  v67 = a5;
-  v66[2] = a4;
-  v66[0] = (__int64)v7;
-  v66[1] = v6;
+  v65 = a5;
+  v64[2] = a4;
+  v64[0] = (__int64)v7;
+  v64[1] = v6;
   while ( 1 )
   {
     v10 = v7[81];
@@ -135,9 +133,9 @@ __int64 __fastcall MiCloneVads(_QWORD *BugCheckParameter1, __int64 a2, __int64 a
     {
       v10 = 1LL;
     }
-    v64 = MiBuildNewCloneDescriptor((ULONG_PTR)v7, v10, *(_QWORD *)(v7[130] + 1064LL));
-    v11 = v64;
-    if ( !v64 )
+    v62 = MiBuildNewCloneDescriptor((ULONG_PTR)v7, v10, *(_QWORD *)(v7[130] + 1064LL));
+    v11 = v62;
+    if ( !v62 )
     {
       return 3221225626LL;
     }
@@ -159,23 +157,23 @@ __int64 __fastcall MiCloneVads(_QWORD *BugCheckParameter1, __int64 a2, __int64 a
     Pool[8] = v12;
     MiLockAweVadsExclusive((__int64)CurrentThread);
     v16 = MiLockWorkingSetExclusive((__int64)(v7 + 128));
-    v68 = v16;
-    if ( v7[81] <= v64[5] )
+    v66 = v16;
+    if ( v7[81] <= v62[5] )
     {
       *v15 = a3;
       MiDeleteCloneZombies((__int64)v7, 1);
-      v17 = v68;
+      v17 = v66;
       v7[78] = CurrentThread;
       MiUnlockWorkingSetExclusive((__int64)(v7 + 128), v17);
       MiUnlockAweVadsExclusive((__int64)CurrentThread);
-      if ( (unsigned int)MiInitializeForkMaps((__int64)v7, v6, v84) )
+      if ( (unsigned int)MiInitializeForkMaps((__int64)v7, v6, v82) )
       {
         MiLockWorkingSetExclusive((__int64)(v7 + 128));
-        v18 = v64[3];
-        v74 = v18;
-        v81 = v18;
-        v64[6] = 1LL;
-        MiInsertClone((__int64)v7, v64, 1);
+        v18 = v62[3];
+        v72 = v18;
+        v79 = v18;
+        v62[6] = 1LL;
+        MiInsertClone((__int64)v7, v62, 1);
         v19 = *(_QWORD **)(v6 + 1368);
         i = 0LL;
         while ( v19 )
@@ -189,7 +187,7 @@ __int64 __fastcall MiCloneVads(_QWORD *BugCheckParameter1, __int64 a2, __int64 a
           {
             v21 = (_QWORD **)i[1];
             v22 = i;
-            v62 = i;
+            v60 = i;
             v23 = i;
             if ( v21 )
             {
@@ -215,92 +213,92 @@ __int64 __fastcall MiCloneVads(_QWORD *BugCheckParameter1, __int64 a2, __int64 a
             Address = MiLocateAddress(v25);
             v28 = *(unsigned int *)(v27 + 52);
             v29 = (unsigned __int64)*(unsigned __int8 *)(v27 + 34) << 32;
-            v80 = Address;
+            v78 = Address;
             if ( (v28 | v29) < 0x7FFFFFFFDLL && !MiIsVadLargePrivate(v27) )
             {
-              v70 = v30;
-              v71 = v31;
+              v68 = v30;
+              v69 = v31;
               updated = ((v25 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
               v33 = 8
                   * ((*(unsigned int *)(v31 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v31 + 33) << 32)) & 0xFFFFFFFFFLL)
                   - 0x98000000000LL;
-              v61 = v33;
+              v59 = v33;
               do
               {
-                if ( v78 )
+                if ( v76 )
                 {
-                  MiFlushTbList(v78);
+                  MiFlushTbList(v76);
                   MiReleaseProcessorFlushList();
-                  v78 = 0LL;
+                  v76 = 0LL;
                 }
-                NextPageTable = MiGetNextPageTable(updated, v33, v68, 4, &v79);
-                MiUnlockWorkingSetExclusive((__int64)(v7 + 128), v68);
+                NextPageTable = MiGetNextPageTable(updated, v33, v66, 4, &v77);
+                MiUnlockWorkingSetExclusive((__int64)(v7 + 128), v66);
                 if ( NextPageTable )
                 {
-                  updated = MiUpdateForkMaps((__int64)v84, NextPageTable, &v76, (__int64)v7);
+                  updated = MiUpdateForkMaps((__int64)v82, NextPageTable, &v74, (__int64)v7);
                 }
                 else
                 {
                   updated = v33 + 8;
                 }
-                v75 = v84[8];
+                v73 = v82[8];
                 MiLockWorkingSetExclusive((__int64)(v7 + 128));
-                v35 = v62;
-                if ( (v62[6] & 0x70) != 0x50 )
+                v35 = v60;
+                if ( (v60[6] & 0x70) != 0x50 )
                 {
                   if ( updated > v33 )
                   {
                     break;
                   }
                   v36 = (updated & 0xFFFFFFFFFFFFF000uLL) + 4088;
-                  v73 = v84[5];
-                  v72 = updated;
-                  if ( v36 > v61 )
+                  v71 = v82[5];
+                  v70 = updated;
+                  if ( v36 > v59 )
                   {
-                    v36 = v61;
+                    v36 = v59;
                   }
-                  MiMakeSystemAddressValid(updated, 0, v68, 1);
+                  MiMakeSystemAddressValid(updated, 0, v66, 1);
                   do
                   {
-                    MiBuildForkPte(v66);
-                    updated = v72;
+                    MiBuildForkPte(v64);
+                    updated = v70;
                   }
-                  while ( v72 <= v36 );
-                  v33 = v61;
-                  v35 = v62;
+                  while ( v70 <= v36 );
+                  v33 = v59;
+                  v35 = v60;
                 }
               }
               while ( updated <= v33 );
               if ( (v35[6] & 0x600000) == 0x600000 )
               {
-                LockedVadEvent = MiLocateLockedVadEvent((__int64)v80, 4);
-                v54 = MiLocateLockedVadEvent(v53, v51, v52, LockedVadEvent);
+                MiLocateLockedVadEvent((__int64)v78, 4);
+                LockedVadEvent = MiLocateLockedVadEvent(v51, v50);
                 memmove(
-                  *(void **)(v54 + 24),
-                  *(const void **)(v55 + 24),
-                  (unsigned __int64)(*(_QWORD *)(v54 + 16) + 7LL) >> 3);
+                  *(void **)(LockedVadEvent + 24),
+                  *(const void **)(v53 + 24),
+                  (unsigned __int64)(*(_QWORD *)(LockedVadEvent + 16) + 7LL) >> 3);
               }
             }
           }
           while ( i );
-          v11 = v64;
+          v11 = v62;
           v6 = a2;
-          v18 = v81;
+          v18 = v79;
         }
-        if ( v77 )
+        if ( v75 )
         {
-          *v82 = 1;
+          *v80 = 1;
         }
-        if ( v78 )
+        if ( v76 )
         {
-          MiFlushTbList(v78);
+          MiFlushTbList(v76);
           MiReleaseProcessorFlushList();
-          v78 = 0LL;
+          v76 = 0LL;
         }
         v37 = (__int64 *)v11[7];
-        *(_QWORD *)(v6 + 648) += v76;
-        v9 = (v74 - v18) >> 5;
-        v76 = *(_QWORD *)(v6 + 648);
+        *(_QWORD *)(v6 + 648) += v74;
+        v9 = (v72 - v18) >> 5;
+        v74 = *(_QWORD *)(v6 + 648);
         if ( v9 )
         {
           *v37 = v9;
@@ -362,15 +360,15 @@ __int64 __fastcall MiCloneVads(_QWORD *BugCheckParameter1, __int64 a2, __int64 a
             }
           }
           while ( j );
-          v63 = v41;
-          v11 = v64;
-          v59 = v40;
-          v7 = (_QWORD *)v83;
+          v61 = v41;
+          v11 = v62;
+          v57 = v40;
+          v7 = (_QWORD *)v81;
         }
         v46 = (__int64)(v7 + 128);
         v47 = 0;
-        MiUnlockWorkingSetExclusive((__int64)(v7 + 128), v68);
-        MiFreeForkMaps((__int64)v84);
+        MiUnlockWorkingSetExclusive((__int64)(v7 + 128), v66);
+        MiFreeForkMaps((__int64)v82);
       }
       else
       {
@@ -379,32 +377,32 @@ __int64 __fastcall MiCloneVads(_QWORD *BugCheckParameter1, __int64 a2, __int64 a
       }
       MiLockAweVadsExclusive((__int64)CurrentThread);
       MiLockWorkingSetExclusive(v46);
-      v48 = v68;
+      v48 = v66;
       v7[78] = 0LL;
       MiUnlockWorkingSetExclusive(v46, v48);
       MiUnlockAweVadsExclusive((__int64)CurrentThread);
-      MiFreeForkMappingPte((__int64)v84);
+      MiFreeForkMappingPte((__int64)v82);
       if ( v15 )
       {
-        v56 = v59;
+        v54 = v57;
         do
         {
-          v56 += v15[8];
-          v57 = (_QWORD *)*v15;
+          v54 += v15[8];
+          v55 = (_QWORD *)*v15;
           ExFreePoolWithTag(v15, 0);
-          v15 = v57;
+          v15 = v55;
         }
-        while ( v57 );
-        v59 = v56;
+        while ( v55 );
+        v57 = v54;
         v6 = a2;
       }
-      if ( v59 > v63 )
+      if ( v57 > v61 )
       {
-        PsReturnProcessNonPagedPoolQuota(v6, v59 - v63);
+        PsReturnProcessNonPagedPoolQuota(v6, v57 - v61);
       }
-      if ( v69 )
+      if ( v67 )
       {
-        MiReturnFullProcessCommitment(v6, v69);
+        MiReturnFullProcessCommitment(v6, v67);
       }
       if ( !v9 || v47 < 0 )
       {
@@ -415,7 +413,7 @@ LABEL_68:
     }
     MiUnlockWorkingSetExclusive((__int64)(v7 + 128), v16);
     MiUnlockAweVadsExclusive((__int64)CurrentThread);
-    MiFreeCloneDescriptor((ULONG_PTR)v7, v64);
+    MiFreeCloneDescriptor((ULONG_PTR)v7, v62);
     PsReturnProcessNonPagedPoolQuota(v6, v12);
     ExFreePoolWithTag(v15, 0);
   }

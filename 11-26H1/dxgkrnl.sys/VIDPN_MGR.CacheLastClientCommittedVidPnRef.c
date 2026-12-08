@@ -39,7 +39,7 @@ __int64 __fastcall VIDPN_MGR::CacheLastClientCommittedVidPnRef(VIDPN_MGR *this, 
   __int64 v16; // rdi
   int PathSourceFromTarget; // edx
   int v18; // r9d
-  unsigned int v19; // r8d
+  int v19; // r8d
   __int64 v20; // rcx
   char *v21; // rcx
   char *v22; // rdi

@@ -12,13 +12,10 @@ _QWORD *__fastcall winrt::make_self<winrt::Windows::Internal::Shell::SnapCompone
         _QWORD *a1)
 {
   _QWORD *v2; // rbx
-  __int64 v3; // rdx
 
   v2 = operator new(376LL);
   memset_0(v2, 0, 0x178uLL);
-  winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::SnapFlyoutInstance(
-    (winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *)v2,
-    v3);
+  winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::SnapFlyoutInstance((winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *)v2);
   *a1 = v2;
   *v2 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::`vftable';
   return a1;

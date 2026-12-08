@@ -20,55 +20,50 @@
  *     Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline
  */
 
-void __fastcall xxxUpdateArrangeDataForMove(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall xxxUpdateArrangeDataForMove(__int64 a1, __int64 a2, int a3, int a4)
 {
-  int v5; // ebx
-  __int64 v7; // r9
-  __int64 v8; // r8
+  __int64 v7; // r8
+  __int64 v8; // r9
   __int64 v9; // r9
-  __int64 v10; // r9
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  struct tagTHREADINFO *v14; // rax
+  __int64 v10; // rdx
+  struct tagTHREADINFO *v11; // rax
   char ArrangeRectFromHitTarget; // bl
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-38h] BYREF
-  struct tagRECT v17; // [rsp+40h] [rbp-28h] BYREF
+  struct tagRECT v14; // [rsp+40h] [rbp-28h] BYREF
 
-  v5 = a3;
-  if ( ((_DWORD)a3 != 4) != ((_DWORD)a4 != 4) && *(_BYTE *)(a1 + 392) )
+  if ( (a3 != 4) != (a4 != 4) && *(_BYTE *)(a1 + 392) )
   {
-    NotifyShell::ResetArrangement(a1, (_DWORD)a3 != 4, a3, a4);
+    NotifyShell::ResetArrangement(a1, a3 != 4);
   }
-  MOVESIZEDATA::SHData_ResetRuntimeState((MOVESIZEDATA *)a1, a2, a3, a4);
+  MOVESIZEDATA::SHData_ResetRuntimeState((MOVESIZEDATA *)a1, a2);
   *(_DWORD *)(a1 + 200) &= ~0x10000000u;
-  v17 = 0LL;
-  if ( v5 == 4 && !MOVESIZEDATA::SHData_GetCustomDockTargetWindow((MOVESIZEDATA *)a1) )
+  v14 = 0LL;
+  if ( a3 == 4 && !MOVESIZEDATA::SHData_GetCustomDockTargetWindow((MOVESIZEDATA *)a1) )
   {
-    DWM_ARRANGEMENT_DATA::SetShrinkWidth((DWM_ARRANGEMENT_DATA *)(a1 + 400), 0LL, (const struct MOVESIZEDATA *)a1, v7);
+    DWM_ARRANGEMENT_DATA::SetShrinkWidth((DWM_ARRANGEMENT_DATA *)(a1 + 400), 0LL, (const struct MOVESIZEDATA *)a1);
     DWM_ARRANGEMENT_DATA::SendShrinkWidthToDwm(
       (DWM_ARRANGEMENT_DATA *)(a1 + 400),
       (const struct MOVESIZEDATA *)a1,
-      v8,
-      v9);
+      v7,
+      v8);
     DWM_ARRANGEMENT_DATA::SetPreviewInsertAfter(
       (DWM_ARRANGEMENT_DATA *)(a1 + 400),
       0LL,
       (const struct MOVESIZEDATA *)a1,
-      v10);
+      v9);
 LABEL_7:
-    MOVESIZEDATA::ClearPreviewRect((MOVESIZEDATA *)a1, v11, v12, v13);
+    MOVESIZEDATA::ClearPreviewRect((MOVESIZEDATA *)a1, v10);
     goto LABEL_8;
   }
-  v14 = PtiCurrent();
-  Win32HM_LockIntoThread<1>((__int64)v14, a2, (__int64 *)BugCheckParameter3);
-  ArrangeRectFromHitTarget = xxxGetArrangeRectFromHitTarget(a1, a2, v5 == 4, v5, (__m128i *)&v17);
+  v11 = PtiCurrent();
+  Win32HM_LockIntoThread<1>((__int64)v11, a2, (__int64 *)BugCheckParameter3);
+  ArrangeRectFromHitTarget = xxxGetArrangeRectFromHitTarget(a1, a2, a3 == 4, a3, (__m128i *)&v14);
   Win32HMThreadLockBase<tagKL,1,0>::~Win32HMThreadLockBase<tagKL,1,0>(BugCheckParameter3);
   if ( !ArrangeRectFromHitTarget )
   {
     goto LABEL_7;
   }
-  MOVESIZEDATA::SetPreviewRect((MOVESIZEDATA *)a1, &v17, v12, v13);
+  MOVESIZEDATA::SetPreviewRect((MOVESIZEDATA *)a1, &v14);
 LABEL_8:
   if ( !(unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline() )
   {

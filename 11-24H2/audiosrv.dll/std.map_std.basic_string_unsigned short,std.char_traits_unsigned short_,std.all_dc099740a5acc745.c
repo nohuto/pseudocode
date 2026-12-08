@@ -16,7 +16,7 @@
 __int64 __fastcall std::map<std::wstring,std::wstring>::_Try_emplace<std::wstring,>(
         __int64 *a1,
         __int64 a2,
-        __int64 *a3)
+        __int64 a3)
 {
   __int64 v6; // rbx
   __int64 v7; // rcx
@@ -27,7 +27,7 @@ __int64 __fastcall std::map<std::wstring,std::wstring>::_Try_emplace<std::wstrin
   __int128 v13; // [rsp+30h] [rbp-38h] BYREF
   __int128 v14; // [rsp+40h] [rbp-28h] BYREF
   __int64 v15; // [rsp+50h] [rbp-18h]
-  __int64 *v16; // [rsp+88h] [rbp+20h] BYREF
+  __int64 v16; // [rsp+88h] [rbp+20h] BYREF
 
   std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Find_lower_bound<std::wstring>(
     (__int64)a1,
@@ -37,7 +37,7 @@ __int64 __fastcall std::map<std::wstring,std::wstring>::_Try_emplace<std::wstrin
   if ( std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_SELECTION_MODE,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>>,0>>::_Lower_bound_duplicate<std::wstring>(
          v7,
          v15,
-         (__int64)a3) )
+         a3) )
   {
     *(_QWORD *)a2 = v6;
     *(_BYTE *)(a2 + 8) = 0;
@@ -56,7 +56,7 @@ __int64 __fastcall std::map<std::wstring,std::wstring>::_Try_emplace<std::wstrin
       v10,
       (__int64)(v9 + 4),
       v11,
-      (__int64 *)&v16);
+      &v16);
     *v9 = v8;
     v9[1] = v8;
     v9[2] = v8;

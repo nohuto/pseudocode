@@ -116,7 +116,7 @@ LABEL_44:
 LABEL_7:
         v13 = P;
 LABEL_8:
-        MiDecrementSubsectionViewCount((__int64 *)BugCheckParameter2, 0LL);
+        MiDecrementSubsectionViewCount((__int64 *)BugCheckParameter2, 0);
         if ( !*(_QWORD *)(BugCheckParameter2 + 80) && (*(_DWORD *)(v4 + 56) & 1) == 0 )
         {
           MiInsertUnusedSubsectionInternal((_DWORD *)BugCheckParameter2, a4);

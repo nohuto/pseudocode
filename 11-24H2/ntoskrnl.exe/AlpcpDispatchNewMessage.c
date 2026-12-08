@@ -47,7 +47,7 @@ __int64 __fastcall AlpcpDispatchNewMessage(__int64 a1)
   v17 = v2;
   CurrentThread = KeGetCurrentThread();
   v6 = (*(_DWORD *)(v1 + 416) >> 1) & 3;
-  v7 = KeAbPreAcquire((__int64)(v5 - 2), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(v5 - 2), 0LL);
   if ( _InterlockedCompareExchange64(v5 - 2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v5 - 2, 0, v7, (__int64)(v5 - 2));
@@ -81,7 +81,7 @@ __int64 __fastcall AlpcpDispatchNewMessage(__int64 a1)
   }
   if ( v8 && v9 )
   {
-    v10 = KeAbPreAcquire(v8 + 352, 0LL, 0LL);
+    v10 = KeAbPreAcquire(v8 + 352, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v8 + 352), 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(v8 + 352), 0, v10, v8 + 352);
@@ -92,7 +92,7 @@ __int64 __fastcall AlpcpDispatchNewMessage(__int64 a1)
     }
     if ( v9 != v8 )
     {
-      v11 = KeAbPreAcquire(v9 + 352, 0LL, 0LL);
+      v11 = KeAbPreAcquire(v9 + 352, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v9 + 352), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v9 + 352), 0, v11, v9 + 352);

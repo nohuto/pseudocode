@@ -25,10 +25,10 @@ _RTL_RB_TREE *__fastcall KiAbEntryGetLockedHeadEntry(__int64 a1, int a2, _KLOCK_
   unsigned __int64 v7; // rcx
   LONG *v8; // r14
   _RTL_RB_TREE *v9; // rsi
-  __int64 v10; // r8
-  __int64 v11; // r9
-  int v12; // r15d
+  int v10; // r15d
+  _RTL_BALANCED_NODE *Min; // rcx
   unsigned __int64 Root; // rax
+  int v13; // r8d
   unsigned __int64 v14; // rcx
   unsigned __int32 v15; // ecx
   unsigned __int64 v16; // rcx
@@ -43,7 +43,7 @@ _RTL_RB_TREE *__fastcall KiAbEntryGetLockedHeadEntry(__int64 a1, int a2, _KLOCK_
   __int64 v25; // rbx
   char v27; // cl
   _RTL_RB_TREE *v28; // r10
-  _RTL_BALANCED_NODE *Min; // r8
+  _RTL_BALANCED_NODE *v29; // r8
   unsigned __int64 v30; // rdx
   BOOLEAN v31; // al
   int v32; // r8d
@@ -54,24 +54,15 @@ _RTL_RB_TREE *__fastcall KiAbEntryGetLockedHeadEntry(__int64 a1, int a2, _KLOCK_
   unsigned __int64 v37; // r9
   int v38; // r8d
   _RTL_BALANCED_NODE *v39; // rax
-  __int64 v40; // rdx
-  __int64 v41; // r8
-  __int64 v42; // r9
-  __int64 v43; // rdx
-  __int64 v44; // r8
-  __int64 v45; // r9
-  __int64 v46; // rdx
-  __int64 v47; // r8
-  __int64 v48; // r9
-  unsigned __int64 v49; // [rsp+20h] [rbp-68h] BYREF
-  __int32 v50; // [rsp+28h] [rbp-60h]
-  int v51; // [rsp+2Ch] [rbp-5Ch]
-  __m128i v52; // [rsp+30h] [rbp-58h]
+  unsigned __int64 v40; // [rsp+20h] [rbp-68h] BYREF
+  __int32 v41; // [rsp+28h] [rbp-60h]
+  int v42; // [rsp+2Ch] [rbp-5Ch]
+  __m128i v43; // [rsp+30h] [rbp-58h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-48h] BYREF
   __int64 retaddr; // [rsp+88h] [rbp+0h]
-  int v55; // [rsp+90h] [rbp+8h] BYREF
+  int v46; // [rsp+90h] [rbp+8h] BYREF
 
-  v51 = 0;
+  v42 = 0;
   v3 = (*(_BYTE *)(a1 + 19) & 1) == 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( !v3 )
@@ -81,24 +72,25 @@ _RTL_RB_TREE *__fastcall KiAbEntryGetLockedHeadEntry(__int64 a1, int a2, _KLOCK_
     {
       return (_RTL_RB_TREE *)a1;
     }
-    KxReleaseQueuedSpinLock((signed __int64)a3, v40, v41, v42);
+    KxReleaseQueuedSpinLock((signed __int64)a3);
   }
-  v52 = *(__m128i *)a1;
-  if ( v52.m128i_i64[0] >= 0 && !a2 )
+  v43 = *(__m128i *)a1;
+  if ( v43.m128i_i64[0] >= 0 && !a2 )
   {
     return 0LL;
   }
-  v49 = v52.m128i_i64[0] & 0x7FFFFFFFFFFFFFFCLL;
-  v50 = v52.m128i_i32[2];
-  v7 = (((v52.m128i_i64[0] & 0x7FFFFFFFFFFFFFFCuLL) >> 4) & 0x3FF) << 6;
+  v40 = v43.m128i_i64[0] & 0x7FFFFFFFFFFFFFFCLL;
+  v41 = v43.m128i_i32[2];
+  v7 = (((v43.m128i_i64[0] & 0x7FFFFFFFFFFFFFFCuLL) >> 4) & 0x3FF) << 6;
   v8 = (LONG *)((char *)&KiAbTreeArray + v7 + 16);
   v9 = (_RTL_RB_TREE *)((char *)&KiAbTreeArray + v7);
   ExAcquireSpinLockSharedAtDpcLevel(v8);
-  v12 = 0;
+  v10 = 0;
   while ( 1 )
   {
+    Min = v9->Min;
     Root = (unsigned __int64)v9->Root;
-    if ( ((__int64)v9->Min & 1) != 0 )
+    if ( ((unsigned __int8)Min & 1) != 0 )
     {
       if ( !Root )
       {
@@ -106,28 +98,28 @@ _RTL_RB_TREE *__fastcall KiAbEntryGetLockedHeadEntry(__int64 a1, int a2, _KLOCK_
       }
       Root ^= (unsigned __int64)v9;
     }
-    v10 = (__int64)v9->Min & 1;
+    v13 = (unsigned __int8)Min & 1;
     while ( Root )
     {
       v14 = *(_QWORD *)(Root - 24) & 0x7FFFFFFFFFFFFFFCLL;
-      if ( v14 < v49 )
+      if ( v14 < v40 )
       {
         goto LABEL_33;
       }
-      if ( v14 > v49 )
+      if ( v14 > v40 )
       {
         goto LABEL_13;
       }
       v15 = *(_DWORD *)(Root - 16);
-      if ( v15 == v52.m128i_i32[2] )
+      if ( v15 == v43.m128i_i32[2] )
       {
         break;
       }
-      if ( v15 < v52.m128i_i32[2] )
+      if ( v15 < v43.m128i_i32[2] )
       {
 LABEL_33:
         v16 = *(_QWORD *)(Root + 8);
-        if ( (_DWORD)v10 && v16 )
+        if ( v13 && v16 )
         {
 LABEL_37:
           Root ^= v16;
@@ -138,7 +130,7 @@ LABEL_37:
       {
 LABEL_13:
         v16 = *(_QWORD *)Root;
-        if ( (_DWORD)v10 && v16 )
+        if ( v13 && v16 )
         {
           goto LABEL_37;
         }
@@ -152,7 +144,7 @@ LABEL_16:
       {
         v23 = (_RTL_RB_TREE *)(Root - 24);
         KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(Root - 24 + 80), a3);
-        if ( v12 )
+        if ( v10 )
         {
           ExReleaseSpinLockExclusiveFromDpcLevel(v8);
         }
@@ -165,14 +157,14 @@ LABEL_16:
           return v23;
         }
         KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 80), &LockHandle);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v43, v44, v45);
-        if ( KiAbCompareSnappedEntryState((__m128i *)a1, (__int64)&v49) )
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        if ( KiAbCompareSnappedEntryState((__m128i *)a1, (__int64)&v40) )
         {
           return v23;
         }
-        KxReleaseQueuedSpinLock((signed __int64)a3, v46, v47, v48);
+        KxReleaseQueuedSpinLock((signed __int64)a3);
       }
-      else if ( v12 )
+      else if ( v10 )
       {
         ExReleaseSpinLockExclusiveFromDpcLevel(v8);
       }
@@ -186,7 +178,7 @@ LABEL_16:
     {
       v23 = (_RTL_RB_TREE *)(Root - 24);
       KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(Root - 24 + 80), a3);
-      if ( v12 )
+      if ( v10 )
       {
         ExReleaseSpinLockExclusiveFromDpcLevel(v8);
       }
@@ -208,9 +200,9 @@ LABEL_16:
         }
         v28 = v23 + 4;
         *(_BYTE *)(a1 + 48) = v27;
-        Min = v23[4].Min;
+        v29 = v23[4].Min;
         v30 = (unsigned __int64)v23[4].Root;
-        if ( ((unsigned __int8)Min & 1) == 0 )
+        if ( ((unsigned __int8)v29 & 1) == 0 )
         {
           goto LABEL_58;
         }
@@ -219,7 +211,7 @@ LABEL_16:
           v30 ^= (unsigned __int64)v28;
 LABEL_58:
           v31 = 0;
-          v32 = (unsigned __int8)Min & 1;
+          v32 = (unsigned __int8)v29 & 1;
           if ( v30 )
           {
             while ( 1 )
@@ -332,17 +324,17 @@ LABEL_64:
       }
       goto LABEL_72;
     }
-    if ( v12 )
+    if ( v10 )
     {
       goto LABEL_22;
     }
-    v12 = 1;
-    v55 = 0;
+    v10 = 1;
+    v46 = 0;
     if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 )
     {
       break;
     }
-    if ( (unsigned int)ExpTryConvertSharedSpinLockExclusiveInstrumented(v8, retaddr, v10, v11) )
+    if ( (unsigned int)ExpTryConvertSharedSpinLockExclusiveInstrumented(v8, retaddr) )
     {
       goto LABEL_22;
     }
@@ -360,7 +352,7 @@ LABEL_108:
     {
       _InterlockedOr(v8, 0x40000000u);
     }
-    KeYieldProcessorEx(&v55);
+    KeYieldProcessorEx(&v46);
   }
 LABEL_22:
   v18 = (unsigned __int64)v9->Root;
@@ -375,7 +367,7 @@ LABEL_23:
     while ( 1 )
     {
       v20 = *(_QWORD *)(v18 - 24) & 0x7FFFFFFFFFFFFFFCLL;
-      if ( v20 < v49 || v20 <= v49 && ((v21 = *(_DWORD *)(v18 - 16), v21 == v52.m128i_i32[2]) || v21 < v52.m128i_i32[2]) )
+      if ( v20 < v40 || v20 <= v40 && ((v21 = *(_DWORD *)(v18 - 16), v21 == v43.m128i_i32[2]) || v21 < v43.m128i_i32[2]) )
       {
         v22 = *(_QWORD *)(v18 + 8);
         if ( ((__int64)v9->Min & 1) != 0 )

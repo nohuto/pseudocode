@@ -98,15 +98,7 @@ __int64 __fastcall VidSchFlushDevice(__int64 a1, int *a2, unsigned int a3, __int
   else
   {
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v14,
-      0x40000LL,
-      v15,
-      (__int64)L"NULL pointer in pVidSchDevice or pVidSchFlushData, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v14, 0x40000LL, v15);
     return 3221225485LL;
   }
   return result;

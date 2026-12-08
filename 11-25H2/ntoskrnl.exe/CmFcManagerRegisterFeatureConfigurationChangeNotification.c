@@ -34,7 +34,7 @@ __int64 __fastcall CmFcManagerRegisterFeatureConfigurationChangeNotification(
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v9 = KeAbPreAcquire((__int64)&stru_140EF7778, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)&stru_140EF7778, 0LL);
     v10 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140EF7778, 0LL);
     v11 = v9;
     if ( v10 )

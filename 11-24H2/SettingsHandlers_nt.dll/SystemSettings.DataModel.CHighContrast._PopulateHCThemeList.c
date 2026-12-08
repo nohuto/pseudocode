@@ -25,11 +25,9 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrast::_PopulateHCThemeLis
   __int64 result; // rax
   __int64 *v8; // rbx
   void *v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // rdi
+  __int64 v10; // rdi
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  void *v14; // [rsp+40h] [rbp+18h] BYREF
+  void *v12; // [rsp+40h] [rbp+18h] BYREF
 
   InitResultWait = SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::EThemeOperation>::GetInitResultWait((__int64)this);
   v6 = InitResultWait;
@@ -44,20 +42,17 @@ __int64 __fastcall SystemSettings::DataModel::CHighContrast::_PopulateHCThemeLis
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(this + 30);
     *v8 = 0LL;
     v9 = operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-    v14 = v9;
-    v12 = 0LL;
+    v12 = v9;
+    v10 = 0LL;
     if ( v9 )
     {
-      v12 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-              (__int64)v9,
-              v10,
-              v11);
-      v14 = 0LL;
+      v10 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v9);
+      v12 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v14);
-    if ( v12 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v12);
+    if ( v10 )
     {
-      *v8 = v12;
+      *v8 = v10;
       result = 0LL;
     }
     else

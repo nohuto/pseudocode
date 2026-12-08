@@ -19,11 +19,9 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,CRenderEndpointDuck
   _QWORD *v9; // rbx
   __int64 v10; // r11
   __int64 v11; // rax
-  __int64 v12; // rdx
-  __int64 v13; // rax
-  _WORD *v14; // r8
-  __int64 v15; // r10
-  __int64 v16; // rax
+  _WORD *v12; // r8
+  __int64 v13; // r10
+  __int64 v14; // rax
 
   v5 = a1[3];
   v6 = (_QWORD *)a1[1];
@@ -49,17 +47,17 @@ LABEL_9:
       }
       v8 = (_QWORD *)v8[1];
     }
-    v11 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)(v8 + 2));
-    v13 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(a3, v12, v11);
-    v16 = v13 - (_QWORD)v14;
-    while ( v15 )
+    std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)(v8 + 2));
+    v11 = std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(a3);
+    v14 = v11 - (_QWORD)v12;
+    while ( v13 )
     {
-      if ( *(_WORD *)((char *)v14 + v16) != *v14 )
+      if ( *(_WORD *)((char *)v12 + v14) != *v12 )
       {
         goto LABEL_9;
       }
-      --v15;
-      ++v14;
+      --v13;
+      ++v12;
     }
     *a2 = *v8;
     a2[1] = v8;

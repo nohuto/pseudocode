@@ -85,91 +85,90 @@ unsigned __int64 __fastcall RtlpLowFragHeapAllocFromContext(__int64 a1, unsigned
   char v60; // cl
   unsigned int v61; // ebx
   unsigned int SubSegmentBlockCount; // eax
-  __int64 v63; // rdx
-  unsigned __int8 v64; // dl
-  char v65; // r9
+  unsigned __int8 v63; // dl
+  char v64; // r9
   __int64 UserBlock; // rax
-  __int64 v67; // rdi
-  unsigned __int64 v68; // rdx
-  __int64 v69; // rbp
-  PSLIST_ENTRY v70; // rax
-  ULONG v71; // r8d
-  _QWORD *v72; // rbx
-  signed __int32 v73; // eax
-  _QWORD *v74; // r8
-  _BYTE *v75; // rcx
-  signed __int32 v76; // eax
-  __int128 **v77; // r9
-  int v78; // r8d
-  __int64 v79; // rax
-  signed __int64 v80; // rdx
-  __int128 **v81; // rcx
+  __int64 v66; // rdi
+  unsigned __int64 v67; // rdx
+  __int64 v68; // rbp
+  PSLIST_ENTRY v69; // rax
+  ULONG v70; // r8d
+  _QWORD *v71; // rbx
+  signed __int32 v72; // eax
+  _QWORD *v73; // r8
+  _BYTE *v74; // rcx
+  signed __int32 v75; // eax
+  __int128 **v76; // r9
+  int v77; // r8d
+  __int64 v78; // rax
+  signed __int64 v79; // rdx
+  __int128 **v80; // rcx
+  __int128 *v81; // rcx
   __int128 *v82; // rcx
-  __int128 *v83; // rcx
-  signed __int32 v84; // eax
-  __int128 **v85; // r8
-  _BYTE *v86; // rcx
-  signed __int32 v87; // eax
-  __int128 **v88; // r9
-  int v89; // r8d
-  __int64 v90; // rax
-  __int128 **v91; // rcx
-  unsigned __int64 v92; // rax
+  signed __int32 v83; // eax
+  __int128 **v84; // r8
+  _BYTE *v85; // rcx
+  signed __int32 v86; // eax
+  __int128 **v87; // r9
+  int v88; // r8d
+  __int64 v89; // rax
+  __int128 **v90; // rcx
+  unsigned __int64 v91; // rax
+  __int128 *v92; // rcx
   __int128 *v93; // rcx
   __int128 *v94; // rcx
-  __int128 *v95; // rcx
-  signed __int32 v96; // eax
-  __int128 **v97; // r9
-  int v98; // r8d
-  __int64 v99; // rax
-  __int128 **v100; // rcx
-  __int128 *v101; // rcx
-  signed __int32 v102; // eax
-  __int128 **v103; // r9
-  int v104; // r8d
-  __int64 v105; // rax
-  __int128 **v106; // rcx
-  signed __int32 v107; // eax
-  __int128 **v108; // r9
-  int v109; // r8d
-  __int64 v110; // rax
-  signed __int64 v111; // rdx
-  __int128 **v112; // rcx
-  __int128 *v113; // rcx
-  int v114; // [rsp+30h] [rbp-88h]
+  signed __int32 v95; // eax
+  __int128 **v96; // r9
+  int v97; // r8d
+  __int64 v98; // rax
+  __int128 **v99; // rcx
+  __int128 *v100; // rcx
+  signed __int32 v101; // eax
+  __int128 **v102; // r9
+  int v103; // r8d
+  __int64 v104; // rax
+  __int128 **v105; // rcx
+  signed __int32 v106; // eax
+  __int128 **v107; // r9
+  int v108; // r8d
+  __int64 v109; // rax
+  signed __int64 v110; // rdx
+  __int128 **v111; // rcx
+  __int128 *v112; // rcx
+  int v113; // [rsp+30h] [rbp-88h]
   __int64 i; // [rsp+30h] [rbp-88h]
-  unsigned __int16 *v116; // [rsp+38h] [rbp-80h]
-  signed __int64 v117; // [rsp+40h] [rbp-78h]
-  __int64 v118; // [rsp+48h] [rbp-70h]
-  unsigned __int16 *v119; // [rsp+50h] [rbp-68h]
-  __int64 v120; // [rsp+58h] [rbp-60h]
+  unsigned __int16 *v115; // [rsp+38h] [rbp-80h]
+  signed __int64 v116; // [rsp+40h] [rbp-78h]
+  __int64 v117; // [rsp+48h] [rbp-70h]
+  unsigned __int16 *v118; // [rsp+50h] [rbp-68h]
+  __int64 v119; // [rsp+58h] [rbp-60h]
   _SLIST_HEADER *ListHead; // [rsp+60h] [rbp-58h]
-  unsigned int v123; // [rsp+C8h] [rbp+10h]
+  unsigned int v122; // [rsp+C8h] [rbp+10h]
 
   v4 = a2 + 169LL;
   v5 = 0LL;
-  v123 = 0;
+  v122 = 0;
   v7 = (unsigned __int16 *)(a1 + 4 * v4);
-  v119 = v7;
+  v118 = v7;
   if ( (*(_BYTE *)(a1 + 672) & 1) == 0 && (*((_BYTE *)v7 + 3) & 1) != 0 )
   {
     v29 = NtCurrentTeb();
     HeapData_low = LOBYTE(v29->HeapData);
     UniqueThread_low = LODWORD(v29->ClientId.UniqueThread);
     v5 = (unsigned int)(HeapData_low - 1);
-    v123 = v5;
+    v122 = v5;
     if ( (int)v5 < 0 || RtlpAffinityState[HeapData_low] != UniqueThread_low )
     {
       v32 = HIDWORD(RtlpAffinityState[0]);
       CurrentProcessorNumber = RtlGetCurrentProcessorNumber();
       v5 = v32 & CurrentProcessorNumber;
-      v123 = v32 & CurrentProcessorNumber;
+      v122 = v32 & CurrentProcessorNumber;
       LOBYTE(v29->HeapData) = (v32 & CurrentProcessorNumber) + 1;
       qword_1801859A8[v5] = UniqueThread_low;
     }
   }
   v8 = 16LL * *v7;
-  v120 = v8;
+  v119 = v8;
   ListHead = (_SLIST_HEADER *)(a1 + 48 * (v5 + 68));
   v9 = *((unsigned __int8 *)v7 + 2);
   if ( (_DWORD)v5 )
@@ -180,7 +179,7 @@ unsigned __int64 __fastcall RtlpLowFragHeapAllocFromContext(__int64 a1, unsigned
   {
     v10 = *(_QWORD *)(a1 + 8 * v9 + 1192);
   }
-  v116 = (unsigned __int16 *)v10;
+  v115 = (unsigned __int16 *)v10;
 LABEL_6:
   while ( 2 )
   {
@@ -189,11 +188,11 @@ LABEL_6:
       v11 = *(_QWORD *)(v10 + 8);
       if ( v11 )
       {
-        v114 = 0;
+        v113 = 0;
         v12 = *(_QWORD *)(*(_QWORD *)v10 + 24LL);
         if ( (HIWORD(*(_DWORD *)(v11 + 32)) & 0x8000u) != 0 )
         {
-          v114 = 1;
+          v113 = 1;
           v47 = v12 + 4LL * *(unsigned __int16 *)(v10 + 172);
           if ( (*(_BYTE *)(v47 + 679) & 1) == 0
             && (int)RtlpAffinitizeSegmentInfoForBucket(v12, *(unsigned __int8 *)(v47 + 678)) >= 0 )
@@ -260,14 +259,14 @@ LABEL_16:
                                v15 >> 16,
                                *((unsigned __int8 *)RtlpLowFragHeapRandomData + v22),
                                v19);
-            v10 = (__int64)v116;
+            v10 = (__int64)v115;
             *(_DWORD *)(v11 + 32) = (ClearBitAndSet << 16) | ((unsigned __int16)v15 - 1);
             v25 = RtlpLFHKey ^ v16 ^ *(_DWORD *)(v16 + 24) ^ v12;
             v26 = v16 + ClearBitAndSet * HIWORD(v25) + (unsigned __int16)v25;
             if ( (*(_BYTE *)(v26 + 15) & 0x3F) == 0 )
             {
 LABEL_23:
-              if ( v114 && (unsigned int)(HIDWORD(RtlpAffinityState[0]) + 1) < LODWORD(RtlpAffinityState[0]) )
+              if ( v113 && (unsigned int)(HIDWORD(RtlpAffinityState[0]) + 1) < LODWORD(RtlpAffinityState[0]) )
               {
                 _InterlockedCompareExchange(
                   (_DWORD *)RtlpAffinityState + 1,
@@ -283,7 +282,7 @@ LABEL_23:
                 v27 = v8 - a3;
                 if ( v27 >= 0x3F )
                 {
-                  *(_QWORD *)(v26 + 16LL * *v119) = v27;
+                  *(_QWORD *)(v26 + 16LL * *v118) = v27;
                   *(_BYTE *)(v26 + 15) = -65;
                 }
                 else
@@ -294,7 +293,7 @@ LABEL_23:
               }
               goto LABEL_35;
             }
-            RtlpLogHeapFailure(15, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v116 + 24LL) + 24LL), v26, 0LL, 0LL, 0LL);
+            RtlpLogHeapFailure(15, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)v115 + 24LL) + 24LL), v26, 0LL, 0LL, 0LL);
           }
           else
           {
@@ -306,7 +305,7 @@ LABEL_23:
       }
 LABEL_35:
       v35 = (__int64 *)(v10 + 16);
-      v118 = *(_QWORD *)v10;
+      v117 = *(_QWORD *)v10;
       for ( i = v10 + 16; ; v35 = (__int64 *)i )
       {
         v36 = 0LL;
@@ -322,25 +321,25 @@ LABEL_35:
             if ( *v39 )
             {
               v49 = *(unsigned __int16 *)(v41 + 32);
-              if ( v49 > v40 && !RtlpIsSubSegmentReuseThresholdExceeded((__int64)v116, *v39) )
+              if ( v49 > v40 && !RtlpIsSubSegmentReuseThresholdExceeded((__int64)v115, *v39) )
               {
                 v36 = (volatile signed __int32 *)v41;
                 v40 = v49;
-                v38 = (volatile signed __int64 *)&v116[4 * v37 + 8];
+                v38 = (volatile signed __int64 *)&v115[4 * v37 + 8];
               }
             }
             ++v37;
             ++v39;
           }
           while ( v37 < 0x10 );
-          v8 = v120;
-          v10 = (__int64)v116;
+          v8 = v119;
+          v10 = (__int64)v115;
           if ( !v38 )
           {
             v36 = 0LL;
             goto LABEL_66;
           }
-          v42 = (_SLIST_HEADER *)(*(_QWORD *)(*(_QWORD *)(v118 + 24) + 8LL * v116[86] + 1192) + 144LL);
+          v42 = (_SLIST_HEADER *)(*(_QWORD *)(*(_QWORD *)(v117 + 24) + 8LL * v115[86] + 1192) + 144LL);
           v43 = RtlpInterlockedPopEntrySList(v42);
           if ( v43 )
           {
@@ -366,7 +365,7 @@ LABEL_35:
                 goto LABEL_46;
               }
             }
-            if ( !(unsigned int)RtlpSetSegmentInfo((__int64)v43, (volatile signed __int64 *)v116) )
+            if ( !(unsigned int)RtlpSetSegmentInfo((__int64)v43, (volatile signed __int64 *)v115) )
             {
               RtlpInterlockedPushEntrySList((__int128 *)v42, p_Next);
               v43 = 0LL;
@@ -389,7 +388,7 @@ LABEL_46:
         }
         if ( !v43 )
         {
-          v116[87] = (unsigned __int8)(((char *)v38 - (char *)v116 - 16) >> 3);
+          v115[87] = (unsigned __int8)(((char *)v38 - (char *)v115 - 16) >> 3);
         }
         if ( !v36 )
         {
@@ -400,15 +399,15 @@ LABEL_46:
         {
           goto LABEL_112;
         }
-        v83 = **(__int128 ***)v36;
+        v82 = **(__int128 ***)v36;
         *(_QWORD *)v36 = 0LL;
-        RtlpInterlockedPushEntrySList(v83, (_QWORD *)v36 + 6);
+        RtlpInterlockedPushEntrySList(v82, (_QWORD *)v36 + 6);
       }
 LABEL_66:
       v50 = 0LL;
       v51 = 0;
       v52 = 0LL;
-      v53 = (_SLIST_HEADER *)(*(_QWORD *)(*(_QWORD *)(v118 + 24) + 8LL * v116[86] + 1192) + 144LL);
+      v53 = (_SLIST_HEADER *)(*(_QWORD *)(*(_QWORD *)(v117 + 24) + 8LL * v115[86] + 1192) + 144LL);
       v54 = RtlpInterlockedPopEntrySList(v53);
       if ( !v54 )
       {
@@ -434,7 +433,7 @@ LABEL_141:
           goto LABEL_142;
         }
       }
-      if ( !(unsigned int)RtlpSetSegmentInfo((__int64)&v54[-3], (volatile signed __int64 *)v116) )
+      if ( !(unsigned int)RtlpSetSegmentInfo((__int64)&v54[-3], (volatile signed __int64 *)v115) )
       {
         v54->Next = (_SLIST_ENTRY *)v50;
         v50 = (signed __int64)v54;
@@ -449,12 +448,12 @@ LABEL_141:
       if ( _InterlockedAnd(v36 + 11, 0xFFFFFFFD) == 2 )
       {
 LABEL_140:
-        v93 = **(__int128 ***)v36;
+        v92 = **(__int128 ***)v36;
         *(_QWORD *)v36 = 0LL;
-        RtlpInterlockedPushEntrySList(v93, v54);
+        RtlpInterlockedPushEntrySList(v92, v54);
         goto LABEL_141;
       }
-      if ( !RtlpIsSubSegmentReuseable((__int64)v116, (__int64)&v54[-3]) )
+      if ( !RtlpIsSubSegmentReuseable((__int64)v115, (__int64)&v54[-3]) )
       {
         goto LABEL_141;
       }
@@ -466,30 +465,30 @@ LABEL_142:
 LABEL_67:
       if ( v36 )
       {
-        v10 = (__int64)v116;
+        v10 = (__int64)v115;
 LABEL_112:
-        *((_BYTE *)v36 + 43) = v123;
+        *((_BYTE *)v36 + 43) = v122;
         do
         {
-          v84 = *((_DWORD *)v36 + 11);
-          if ( !v84 || (v84 & 6) != 0 )
+          v83 = *((_DWORD *)v36 + 11);
+          if ( !v83 || (v83 & 6) != 0 )
           {
             goto LABEL_6;
           }
         }
-        while ( v84 != _InterlockedCompareExchange(v36 + 11, v84 | 6, v84) );
-        v85 = *(__int128 ***)v36;
+        while ( v83 != _InterlockedCompareExchange(v36 + 11, v83 | 6, v83) );
+        v84 = *(__int128 ***)v36;
         if ( *(_QWORD *)v36 == v10 )
         {
           if ( RtlGetCurrentServiceSessionId() )
           {
-            v86 = (char *)NtCurrentPeb()->SharedData + 550;
+            v85 = (char *)NtCurrentPeb()->SharedData + 550;
           }
           else
           {
-            v86 = (_BYTE *)(&SharedUserData + 896);
+            v85 = (_BYTE *)(&SharedUserData + 896);
           }
-          if ( *v86 && (NtCurrentPeb()->TracingFlags & 1) != 0 )
+          if ( *v85 && (NtCurrentPeb()->TracingFlags & 1) != 0 )
           {
             RtlpLogHeapSubSegmentActivate(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)v10 + 24LL) + 24LL), *((_QWORD *)v36 + 1));
           }
@@ -505,39 +504,39 @@ LABEL_112:
             {
               while ( 1 )
               {
-                v87 = *((_DWORD *)v36 + 11);
-                if ( !v87 || (v87 & 2) != 0 )
+                v86 = *((_DWORD *)v36 + 11);
+                if ( !v86 || (v86 & 2) != 0 )
                 {
                   break;
                 }
-                if ( v87 == _InterlockedCompareExchange(v36 + 11, v87 | 2, v87) )
+                if ( v86 == _InterlockedCompareExchange(v36 + 11, v86 | 2, v86) )
                 {
-                  v88 = *(__int128 ***)v36;
-                  v89 = 0;
+                  v87 = *(__int128 ***)v36;
+                  v88 = 0;
                   while ( 1 )
                   {
-                    v90 = ((_BYTE)v89 + (unsigned __int8)*((_WORD *)v88 + 87)) & 0xF;
-                    v80 = (signed __int64)v88[v90 + 2];
-                    v91 = &v88[v90];
-                    if ( v80 )
+                    v89 = ((_BYTE)v88 + (unsigned __int8)*((_WORD *)v87 + 87)) & 0xF;
+                    v79 = (signed __int64)v87[v89 + 2];
+                    v90 = &v87[v89];
+                    if ( v79 )
                     {
-                      if ( (*(_DWORD *)(v80 + 44) & 1) == 0
-                        && v80 == _InterlockedCompareExchange64(
-                                    (volatile signed __int64 *)v91 + 2,
+                      if ( (*(_DWORD *)(v79 + 44) & 1) == 0
+                        && v79 == _InterlockedCompareExchange64(
+                                    (volatile signed __int64 *)v90 + 2,
                                     (signed __int64)v36,
-                                    v80) )
+                                    v79) )
                       {
                         goto LABEL_130;
                       }
                     }
                     else if ( !_InterlockedCompareExchange64(
-                                 (volatile signed __int64 *)v91 + 2,
+                                 (volatile signed __int64 *)v90 + 2,
                                  (signed __int64)v36,
                                  0LL) )
                     {
                       goto LABEL_6;
                     }
-                    if ( (unsigned int)++v89 >= 0x10 )
+                    if ( (unsigned int)++v88 >= 0x10 )
                     {
                       goto LABEL_153;
                     }
@@ -553,49 +552,49 @@ LABEL_112:
           _m_prefetchw((const void *)(v36 + 11));
           if ( _InterlockedAnd(v36 + 11, 0xFFFFFFF9) != 6 )
           {
-            if ( !RtlpIsSubSegmentReuseable((__int64)v85, (__int64)v36) )
+            if ( !RtlpIsSubSegmentReuseable((__int64)v84, (__int64)v36) )
             {
               continue;
             }
             do
             {
-              v96 = *((_DWORD *)v36 + 11);
-              if ( !v96 || (v96 & 2) != 0 )
+              v95 = *((_DWORD *)v36 + 11);
+              if ( !v95 || (v95 & 2) != 0 )
               {
                 goto LABEL_6;
               }
             }
-            while ( v96 != _InterlockedCompareExchange(v36 + 11, v96 | 2, v96) );
-            v97 = *(__int128 ***)v36;
-            v98 = 0;
+            while ( v95 != _InterlockedCompareExchange(v36 + 11, v95 | 2, v95) );
+            v96 = *(__int128 ***)v36;
+            v97 = 0;
             while ( 1 )
             {
-              v99 = ((_BYTE)v98 + (unsigned __int8)*((_WORD *)v97 + 87)) & 0xF;
-              v80 = (signed __int64)v97[v99 + 2];
-              v100 = &v97[v99];
-              if ( v80 )
+              v98 = ((_BYTE)v97 + (unsigned __int8)*((_WORD *)v96 + 87)) & 0xF;
+              v79 = (signed __int64)v96[v98 + 2];
+              v99 = &v96[v98];
+              if ( v79 )
               {
-                if ( (*(_DWORD *)(v80 + 44) & 1) == 0
-                  && v80 == _InterlockedCompareExchange64((volatile signed __int64 *)v100 + 2, (signed __int64)v36, v80) )
+                if ( (*(_DWORD *)(v79 + 44) & 1) == 0
+                  && v79 == _InterlockedCompareExchange64((volatile signed __int64 *)v99 + 2, (signed __int64)v36, v79) )
                 {
 LABEL_130:
-                  _m_prefetchw((const void *)(v80 + 44));
-                  if ( _InterlockedAnd((volatile signed __int32 *)(v80 + 44), 0xFFFFFFFD) != 2 )
+                  _m_prefetchw((const void *)(v79 + 44));
+                  if ( _InterlockedAnd((volatile signed __int32 *)(v79 + 44), 0xFFFFFFFD) != 2 )
                   {
                     goto LABEL_6;
                   }
 LABEL_105:
-                  v82 = **(__int128 ***)v80;
-                  *(_QWORD *)v80 = 0LL;
-                  RtlpInterlockedPushEntrySList(v82, (_QWORD *)(v80 + 48));
+                  v81 = **(__int128 ***)v79;
+                  *(_QWORD *)v79 = 0LL;
+                  RtlpInterlockedPushEntrySList(v81, (_QWORD *)(v79 + 48));
                   goto LABEL_6;
                 }
               }
-              else if ( !_InterlockedCompareExchange64((volatile signed __int64 *)v100 + 2, (signed __int64)v36, 0LL) )
+              else if ( !_InterlockedCompareExchange64((volatile signed __int64 *)v99 + 2, (signed __int64)v36, 0LL) )
               {
                 goto LABEL_6;
               }
-              if ( (unsigned int)++v98 >= 0x10 )
+              if ( (unsigned int)++v97 >= 0x10 )
               {
 LABEL_153:
                 RtlpInterlockedPushEntrySList(
@@ -609,15 +608,15 @@ LABEL_153:
             }
           }
         }
-        v95 = **(__int128 ***)v36;
+        v94 = **(__int128 ***)v36;
         *(_QWORD *)v36 = 0LL;
-        RtlpInterlockedPushEntrySList(v95, (_QWORD *)v36 + 6);
+        RtlpInterlockedPushEntrySList(v94, (_QWORD *)v36 + 6);
         continue;
       }
       break;
     }
-    v55 = *((_DWORD *)v116 + 40);
-    v56 = *((unsigned __int8 *)v119 + 2);
+    v55 = *((_DWORD *)v115 + 40);
+    v56 = *((unsigned __int8 *)v118 + 2);
     v57 = (*(_BYTE *)(a1 + 672) & 2) != 0;
     do
     {
@@ -625,19 +624,19 @@ LABEL_153:
       v59 = 0;
       if ( (_DWORD)v58 == v56 )
       {
-        HIDWORD(v117) = HIDWORD(v58) + 1;
+        HIDWORD(v116) = HIDWORD(v58) + 1;
         if ( HIDWORD(v58) > 7 )
         {
           v59 = 1;
-          HIDWORD(v117) = 0;
+          HIDWORD(v116) = 0;
         }
       }
       else
       {
-        v117 = v56 | 0x100000000LL;
+        v116 = v56 | 0x100000000LL;
       }
     }
-    while ( v58 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 80), v117, v58) );
+    while ( v58 != _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 80), v116, v58) );
     if ( !v59 || v57 )
     {
       v60 = 3;
@@ -647,245 +646,244 @@ LABEL_153:
       }
       v55 >>= v60;
     }
-    v61 = (unsigned __int16)RtlpBucketBlockSizes[*((unsigned __int8 *)v119 + 2)];
-    SubSegmentBlockCount = RtlpGetSubSegmentBlockCount(v61, v55, *((_BYTE *)v119 + 3) & 1, *((_DWORD *)v116 + 41));
-    v63 = ((unsigned int)(((unsigned __int64)SubSegmentBlockCount + 31) >> 3) & 0xFFFFFFFC) + 68;
-    v64 = RtlpCalculateSubsegmentSizeIndex((unsigned int)v63 + SubSegmentBlockCount * (v61 + 16), v63);
-    if ( (*((_BYTE *)v119 + 3) & 6) != 0 )
+    v61 = (unsigned __int16)RtlpBucketBlockSizes[*((unsigned __int8 *)v118 + 2)];
+    SubSegmentBlockCount = RtlpGetSubSegmentBlockCount(v61, v55, *((_BYTE *)v118 + 3) & 1, *((_DWORD *)v115 + 41));
+    v63 = RtlpCalculateSubsegmentSizeIndex(((((unsigned __int64)SubSegmentBlockCount + 31) >> 3) & 0xFFFFFFFC) + 68 + SubSegmentBlockCount * (v61 + 16));
+    if ( (*((_BYTE *)v118 + 3) & 6) != 0 )
     {
-      v64 = 18;
+      v63 = 18;
     }
-    v65 = v55 >= 0x400 || v64 == 18;
+    v64 = v55 >= 0x400 || v63 == 18;
     UserBlock = RtlpAllocateUserBlock(
                   a1,
-                  v64,
-                  (unsigned __int16)RtlpBucketBlockSizes[*((unsigned __int8 *)v119 + 2)] + 16LL,
-                  v65);
-    v67 = UserBlock;
+                  v63,
+                  (unsigned __int16)RtlpBucketBlockSizes[*((unsigned __int8 *)v118 + 2)] + 16LL,
+                  v64);
+    v66 = UserBlock;
     if ( !UserBlock )
     {
       return 0LL;
     }
-    v68 = 1LL << *(_BYTE *)(UserBlock + 16);
-    if ( v68 > 0xF0000 )
+    v67 = 1LL << *(_BYTE *)(UserBlock + 16);
+    if ( v67 > 0xF0000 )
     {
-      v68 = 983040LL;
+      v67 = 983040LL;
     }
-    v69 = v68 + *(unsigned __int16 *)(UserBlock + 18);
+    v68 = v67 + *(unsigned __int16 *)(UserBlock + 18);
     _InterlockedIncrement((volatile signed __int32 *)(a1 + 56));
-    v70 = RtlpInterlockedPopEntrySList(ListHead);
-    if ( !v70 )
+    v69 = RtlpInterlockedPopEntrySList(ListHead);
+    if ( !v69 )
     {
-      v92 = RtlpLowFragHeapAllocateFromZone((PRTL_SRWLOCK)a1, v123);
-      v72 = (_QWORD *)v92;
-      if ( !v92 )
+      v91 = RtlpLowFragHeapAllocateFromZone((PRTL_SRWLOCK)a1, v122);
+      v71 = (_QWORD *)v91;
+      if ( !v91 )
       {
         goto LABEL_210;
       }
-      *(_QWORD *)(v92 + 8) = 0LL;
+      *(_QWORD *)(v91 + 8) = 0LL;
 LABEL_86:
-      *((_BYTE *)v72 + 43) = v123;
+      *((_BYTE *)v71 + 43) = v122;
       RtlpSubSegmentInitialize(
         a1,
-        (__int64)v72,
-        v67,
-        (unsigned __int16)RtlpBucketBlockSizes[*((unsigned __int8 *)v119 + 2)],
-        v69,
-        (__int64)v119);
+        (__int64)v71,
+        v66,
+        (unsigned __int16)RtlpBucketBlockSizes[*((unsigned __int8 *)v118 + 2)],
+        v68,
+        (__int64)v118);
       do
       {
-        v73 = *((_DWORD *)v72 + 11);
-        if ( !v73 || (v73 & 6) != 0 )
+        v72 = *((_DWORD *)v71 + 11);
+        if ( !v72 || (v72 & 6) != 0 )
         {
-          v10 = (__int64)v116;
+          v10 = (__int64)v115;
           goto LABEL_183;
         }
       }
-      while ( v73 != _InterlockedCompareExchange((volatile signed __int32 *)v72 + 11, v73 | 6, v73) );
-      v74 = (_QWORD *)*v72;
-      v10 = (__int64)v116;
-      if ( (unsigned __int16 *)*v72 == v116 )
+      while ( v72 != _InterlockedCompareExchange((volatile signed __int32 *)v71 + 11, v72 | 6, v72) );
+      v73 = (_QWORD *)*v71;
+      v10 = (__int64)v115;
+      if ( (unsigned __int16 *)*v71 == v115 )
       {
         if ( RtlGetCurrentServiceSessionId() )
         {
-          v75 = (char *)NtCurrentPeb()->SharedData + 550;
+          v74 = (char *)NtCurrentPeb()->SharedData + 550;
         }
         else
         {
-          v75 = (_BYTE *)(&SharedUserData + 896);
+          v74 = (_BYTE *)(&SharedUserData + 896);
         }
-        if ( *v75 && (NtCurrentPeb()->TracingFlags & 1) != 0 )
+        if ( *v74 && (NtCurrentPeb()->TracingFlags & 1) != 0 )
         {
-          RtlpLogHeapSubSegmentActivate(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)v116 + 24LL) + 24LL), v72[1]);
+          RtlpLogHeapSubSegmentActivate(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)v115 + 24LL) + 24LL), v71[1]);
         }
-        v72 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v116 + 1, (__int64)v72);
-        if ( !v72 )
+        v71 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v115 + 1, (__int64)v71);
+        if ( !v71 )
         {
           continue;
         }
-        _m_prefetchw((char *)v72 + 44);
-        if ( _InterlockedAnd((volatile signed __int32 *)v72 + 11, 0xFFFFFFF9) == 6 )
+        _m_prefetchw((char *)v71 + 44);
+        if ( _InterlockedAnd((volatile signed __int32 *)v71 + 11, 0xFFFFFFF9) == 6 )
         {
-          v94 = *(__int128 **)*v72;
-          *v72 = 0LL;
-          RtlpInterlockedPushEntrySList(v94, v72 + 6);
+          v93 = *(__int128 **)*v71;
+          *v71 = 0LL;
+          RtlpInterlockedPushEntrySList(v93, v71 + 6);
           continue;
         }
-        if ( !RtlpIsSubSegmentReuseable((__int64)v116, (__int64)v72) )
+        if ( !RtlpIsSubSegmentReuseable((__int64)v115, (__int64)v71) )
         {
           continue;
         }
         do
         {
-          v76 = *((_DWORD *)v72 + 11);
-          if ( !v76 || (v76 & 2) != 0 )
+          v75 = *((_DWORD *)v71 + 11);
+          if ( !v75 || (v75 & 2) != 0 )
           {
             goto LABEL_6;
           }
         }
-        while ( v76 != _InterlockedCompareExchange((volatile signed __int32 *)v72 + 11, v76 | 2, v76) );
-        v77 = (__int128 **)*v72;
-        v78 = 0;
+        while ( v75 != _InterlockedCompareExchange((volatile signed __int32 *)v71 + 11, v75 | 2, v75) );
+        v76 = (__int128 **)*v71;
+        v77 = 0;
         while ( 1 )
         {
-          v79 = ((_BYTE)v78 + (unsigned __int8)*((_WORD *)v77 + 87)) & 0xF;
-          v80 = (signed __int64)v77[v79 + 2];
-          v81 = &v77[v79];
-          if ( v80 )
+          v78 = ((_BYTE)v77 + (unsigned __int8)*((_WORD *)v76 + 87)) & 0xF;
+          v79 = (signed __int64)v76[v78 + 2];
+          v80 = &v76[v78];
+          if ( v79 )
           {
-            if ( (*(_DWORD *)(v80 + 44) & 1) == 0
-              && v80 == _InterlockedCompareExchange64((volatile signed __int64 *)v81 + 2, (signed __int64)v72, v80) )
+            if ( (*(_DWORD *)(v79 + 44) & 1) == 0
+              && v79 == _InterlockedCompareExchange64((volatile signed __int64 *)v80 + 2, (signed __int64)v71, v79) )
             {
               goto LABEL_104;
             }
           }
-          else if ( !_InterlockedCompareExchange64((volatile signed __int64 *)v81 + 2, (signed __int64)v72, 0LL) )
+          else if ( !_InterlockedCompareExchange64((volatile signed __int64 *)v80 + 2, (signed __int64)v71, 0LL) )
           {
             goto LABEL_6;
           }
-          if ( (unsigned int)++v78 >= 0x10 )
+          if ( (unsigned int)++v77 >= 0x10 )
           {
             goto LABEL_146;
           }
         }
       }
-      _m_prefetchw((char *)v72 + 44);
-      if ( _InterlockedAnd((volatile signed __int32 *)v72 + 11, 0xFFFFFFF9) == 6 )
+      _m_prefetchw((char *)v71 + 44);
+      if ( _InterlockedAnd((volatile signed __int32 *)v71 + 11, 0xFFFFFFF9) == 6 )
       {
-        v101 = *(__int128 **)*v72;
-        *v72 = 0LL;
-        RtlpInterlockedPushEntrySList(v101, v72 + 6);
+        v100 = *(__int128 **)*v71;
+        *v71 = 0LL;
+        RtlpInterlockedPushEntrySList(v100, v71 + 6);
         goto LABEL_183;
       }
-      if ( !RtlpIsSubSegmentReuseable((__int64)v74, (__int64)v72) )
+      if ( !RtlpIsSubSegmentReuseable((__int64)v73, (__int64)v71) )
       {
         goto LABEL_183;
       }
       do
       {
-        v107 = *((_DWORD *)v72 + 11);
-        if ( !v107 || (v107 & 2) != 0 )
+        v106 = *((_DWORD *)v71 + 11);
+        if ( !v106 || (v106 & 2) != 0 )
         {
           goto LABEL_183;
         }
       }
-      while ( v107 != _InterlockedCompareExchange((volatile signed __int32 *)v72 + 11, v107 | 2, v107) );
-      v108 = (__int128 **)*v72;
-      v109 = 0;
+      while ( v106 != _InterlockedCompareExchange((volatile signed __int32 *)v71 + 11, v106 | 2, v106) );
+      v107 = (__int128 **)*v71;
+      v108 = 0;
       while ( 1 )
       {
-        v110 = ((_BYTE)v109 + (unsigned __int8)*((_WORD *)v108 + 87)) & 0xF;
-        v111 = (signed __int64)v108[v110 + 2];
-        v112 = &v108[v110];
-        if ( v111 )
+        v109 = ((_BYTE)v108 + (unsigned __int8)*((_WORD *)v107 + 87)) & 0xF;
+        v110 = (signed __int64)v107[v109 + 2];
+        v111 = &v107[v109];
+        if ( v110 )
         {
-          if ( (*(_DWORD *)(v111 + 44) & 1) == 0
-            && v111 == _InterlockedCompareExchange64((volatile signed __int64 *)v112 + 2, (signed __int64)v72, v111) )
+          if ( (*(_DWORD *)(v110 + 44) & 1) == 0
+            && v110 == _InterlockedCompareExchange64((volatile signed __int64 *)v111 + 2, (signed __int64)v71, v110) )
           {
-            _m_prefetchw((const void *)(v111 + 44));
-            if ( _InterlockedAnd((volatile signed __int32 *)(v111 + 44), 0xFFFFFFFD) == 2 )
+            _m_prefetchw((const void *)(v110 + 44));
+            if ( _InterlockedAnd((volatile signed __int32 *)(v110 + 44), 0xFFFFFFFD) == 2 )
             {
-              v113 = **(__int128 ***)v111;
-              *(_QWORD *)v111 = 0LL;
-              RtlpInterlockedPushEntrySList(v113, (_QWORD *)(v111 + 48));
+              v112 = **(__int128 ***)v110;
+              *(_QWORD *)v110 = 0LL;
+              RtlpInterlockedPushEntrySList(v112, (_QWORD *)(v110 + 48));
             }
             do
             {
 LABEL_183:
-              v102 = *((_DWORD *)v72 + 11);
-              if ( !v102 || (v102 & 2) != 0 )
+              v101 = *((_DWORD *)v71 + 11);
+              if ( !v101 || (v101 & 2) != 0 )
               {
                 goto LABEL_6;
               }
             }
-            while ( v102 != _InterlockedCompareExchange((volatile signed __int32 *)v72 + 11, v102 | 2, v102) );
-            v103 = (__int128 **)*v72;
-            v104 = 0;
+            while ( v101 != _InterlockedCompareExchange((volatile signed __int32 *)v71 + 11, v101 | 2, v101) );
+            v102 = (__int128 **)*v71;
+            v103 = 0;
             while ( 2 )
             {
-              v105 = ((_BYTE)v104 + (unsigned __int8)*((_WORD *)v103 + 87)) & 0xF;
-              v80 = (signed __int64)v103[v105 + 2];
-              v106 = &v103[v105];
-              if ( !v80 )
+              v104 = ((_BYTE)v103 + (unsigned __int8)*((_WORD *)v102 + 87)) & 0xF;
+              v79 = (signed __int64)v102[v104 + 2];
+              v105 = &v102[v104];
+              if ( !v79 )
               {
-                if ( !_InterlockedCompareExchange64((volatile signed __int64 *)v106 + 2, (signed __int64)v72, 0LL) )
+                if ( !_InterlockedCompareExchange64((volatile signed __int64 *)v105 + 2, (signed __int64)v71, 0LL) )
                 {
                   goto LABEL_6;
                 }
 LABEL_189:
-                if ( (unsigned int)++v104 >= 0x10 )
+                if ( (unsigned int)++v103 >= 0x10 )
                 {
 LABEL_146:
                   RtlpInterlockedPushEntrySList(
-                    (__int128 *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)*v72 + 24LL)
-                                           + 8LL * *(unsigned __int16 *)(*v72 + 172LL)
+                    (__int128 *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)*v71 + 24LL)
+                                           + 8LL * *(unsigned __int16 *)(*v71 + 172LL)
                                            + 1192)
                                + 144LL),
-                    v72 + 6);
+                    v71 + 6);
                   goto LABEL_6;
                 }
                 continue;
               }
               break;
             }
-            if ( (*(_DWORD *)(v80 + 44) & 1) != 0
-              || v80 != _InterlockedCompareExchange64((volatile signed __int64 *)v106 + 2, (signed __int64)v72, v80) )
+            if ( (*(_DWORD *)(v79 + 44) & 1) != 0
+              || v79 != _InterlockedCompareExchange64((volatile signed __int64 *)v105 + 2, (signed __int64)v71, v79) )
             {
               goto LABEL_189;
             }
 LABEL_104:
-            _m_prefetchw((const void *)(v80 + 44));
-            if ( _InterlockedAnd((volatile signed __int32 *)(v80 + 44), 0xFFFFFFFD) == 2 )
+            _m_prefetchw((const void *)(v79 + 44));
+            if ( _InterlockedAnd((volatile signed __int32 *)(v79 + 44), 0xFFFFFFFD) == 2 )
             {
               goto LABEL_105;
             }
             goto LABEL_6;
           }
         }
-        else if ( !_InterlockedCompareExchange64((volatile signed __int64 *)v112 + 2, (signed __int64)v72, 0LL) )
+        else if ( !_InterlockedCompareExchange64((volatile signed __int64 *)v111 + 2, (signed __int64)v71, 0LL) )
         {
           goto LABEL_183;
         }
-        if ( (unsigned int)++v109 >= 0x10 )
+        if ( (unsigned int)++v108 >= 0x10 )
         {
           RtlpInterlockedPushEntrySList(
-            (__int128 *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)*v72 + 24LL)
-                                   + 8LL * *(unsigned __int16 *)(*v72 + 172LL)
+            (__int128 *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)*v71 + 24LL)
+                                   + 8LL * *(unsigned __int16 *)(*v71 + 172LL)
                                    + 1192)
                        + 144LL),
-            v72 + 6);
+            v71 + 6);
           goto LABEL_183;
         }
       }
     }
     break;
   }
-  v72 = &v70[-3].Next;
-  if ( v70 != (PSLIST_ENTRY)48 )
+  v71 = &v69[-3].Next;
+  if ( v69 != (PSLIST_ENTRY)48 )
   {
     goto LABEL_86;
   }
 LABEL_210:
-  RtlpFreeUserBlock(a1, v67, v71);
+  RtlpFreeUserBlock(a1, v66, v70);
   return 0LL;
 }

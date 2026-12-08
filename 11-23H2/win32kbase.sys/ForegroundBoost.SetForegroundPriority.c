@@ -18,7 +18,7 @@ int __fastcall ForegroundBoost::SetForegroundPriority(__int64 a1, int a2)
   _DWORD *v2; // rbp
   unsigned int v3; // ebx
   char v5; // si
-  unsigned int v6; // edi
+  int v6; // edi
   int v7; // r14d
   int v8; // edi
   __int64 v9; // r9

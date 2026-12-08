@@ -22,165 +22,163 @@ __int64 __fastcall RtlAddAtomToAtomTableEx(__int64 a1, WCHAR *a2, USHORT *a3, in
   _WORD *v8; // r12
   BOOLEAN v9; // al
   __int64 *v10; // r10
-  __int64 *v11; // r8
-  unsigned __int16 *v12; // rdi
-  unsigned int v13; // r11d
-  unsigned __int16 v14; // ax
-  __int64 v15; // rdi
-  __int64 *v16; // rsi
-  __int64 v17; // rbx
-  int v18; // eax
-  int v19; // edi
-  __int64 *v20; // r12
-  unsigned __int64 v21; // rbx
-  _WORD *v22; // rax
-  __int64 v23; // rsi
-  __int64 v24; // rdx
-  USHORT v25; // ax
-  __int64 v27; // [rsp+28h] [rbp-70h] BYREF
+  unsigned __int16 *v11; // rdi
+  unsigned int v12; // r11d
+  unsigned __int16 v13; // ax
+  __int64 v14; // rdi
+  __int64 *v15; // rsi
+  __int64 v16; // rbx
+  int v17; // eax
+  int v18; // edi
+  __int64 *v19; // r12
+  unsigned __int64 v20; // rbx
+  _WORD *v21; // rax
+  __int64 v22; // rsi
+  __int64 v23; // rdx
+  USHORT v24; // ax
+  __int64 v26; // [rsp+28h] [rbp-70h] BYREF
   unsigned int i; // [rsp+30h] [rbp-68h]
   unsigned int Size[3]; // [rsp+34h] [rbp-64h]
   __int64 *j; // [rsp+40h] [rbp-58h]
-  __int64 *v31; // [rsp+48h] [rbp-50h]
-  const WCHAR *v32; // [rsp+50h] [rbp-48h]
-  __int64 v33; // [rsp+58h] [rbp-40h]
-  __int64 v34; // [rsp+60h] [rbp-38h]
+  __int64 *v30; // [rsp+48h] [rbp-50h]
+  const WCHAR *v31; // [rsp+50h] [rbp-48h]
+  __int64 v32; // [rsp+58h] [rbp-40h]
+  __int64 v33; // [rsp+60h] [rbp-38h]
   USHORT IntegerAtom; // [rsp+B8h] [rbp+20h] BYREF
-  __int16 v37; // [rsp+BAh] [rbp+22h]
+  __int16 v36; // [rsp+BAh] [rbp+22h]
 
-  v37 = HIWORD(a4);
+  v36 = HIWORD(a4);
   v6 = a1;
-  v34 = a1;
+  v33 = a1;
   v7 = 0LL;
-  v33 = 0LL;
-  v31 = 0LL;
+  v32 = 0LL;
+  v30 = 0LL;
   Size[0] = 0;
   IntegerAtom = 0;
   v8 = 0LL;
-  v27 = 0LL;
+  v26 = 0LL;
   if ( RtlpLockAtomTable(a1) )
   {
     v9 = RtlGetIntegerAtom(a2, &IntegerAtom);
     v10 = 0LL;
     if ( v9 )
     {
-      v25 = IntegerAtom;
+      v24 = IntegerAtom;
       if ( IntegerAtom >= 0xC000u )
       {
-        v25 = 0;
+        v24 = 0;
         IntegerAtom = 0;
-        v19 = -1073741811;
+        v18 = -1073741811;
       }
       else
       {
-        v19 = 0;
+        v18 = 0;
       }
       if ( a3 )
       {
-        *a3 = v25;
+        *a3 = v24;
       }
       goto LABEL_53;
     }
     if ( !*a2 )
     {
-      v19 = -1073741773;
+      v18 = -1073741773;
       goto LABEL_53;
     }
-    v11 = &v27;
     i = 0;
-    v32 = 0LL;
+    v31 = 0LL;
     j = 0LL;
     *(_QWORD *)&Size[1] = 0LL;
     if ( ((unsigned __int64)a2 & 0xFFFFFFFFFFFF0000uLL) != 0 )
     {
-      v12 = a2;
-      v32 = a2;
-      v13 = 0;
-      for ( i = 0; ; i = v13 )
+      v11 = a2;
+      v31 = a2;
+      v12 = 0;
+      for ( i = 0; ; i = v12 )
       {
-        v14 = *v12;
-        if ( !*v12 )
+        v13 = *v11;
+        if ( !*v11 )
         {
           break;
         }
-        v32 = ++v12;
-        if ( v14 >= 0x61u )
+        v31 = ++v11;
+        if ( v13 >= 0x61u )
         {
-          if ( v14 > 0x7Au )
+          if ( v13 > 0x7Au )
           {
-            v14 = NLS_UPCASE(qword_1801C3038, v14, v11);
+            v13 = NLS_UPCASE(qword_1801C3038, v13);
             LODWORD(v10) = 0;
           }
           else
           {
-            v14 -= 32;
+            v13 -= 32;
           }
         }
-        v13 += v14 + (v14 >> 1) + 2 * v14;
+        v12 += v13 + (v13 >> 1) + 2 * v13;
       }
-      v15 = v12 - a2;
-      if ( (unsigned int)v15 > 0xFF )
+      v14 = v11 - a2;
+      if ( (unsigned int)v14 > 0xFF )
       {
-        v16 = 0LL;
+        v15 = 0LL;
         j = 0LL;
-        v17 = 0LL;
+        v16 = 0LL;
         *(_QWORD *)&Size[1] = 0LL;
       }
       else
       {
-        v16 = (__int64 *)(v6 + 8 * (v13 % *(_DWORD *)(v6 + 64) + 9LL));
-        for ( j = v16; ; j = (__int64 *)v17 )
+        v15 = (__int64 *)(v6 + 8 * (v12 % *(_DWORD *)(v6 + 64) + 9LL));
+        for ( j = v15; ; j = (__int64 *)v16 )
         {
-          v17 = *v16;
-          *(_QWORD *)&Size[1] = v17;
-          if ( !v17 )
+          v16 = *v15;
+          *(_QWORD *)&Size[1] = v16;
+          if ( !v16 )
           {
             break;
           }
-          if ( *(unsigned __int8 *)(v17 + 16) == (_DWORD)v15 )
+          if ( *(unsigned __int8 *)(v16 + 16) == (_DWORD)v14 )
           {
-            v18 = wcsicmp((const wchar_t *)(v17 + 18), a2);
+            v17 = wcsicmp((const wchar_t *)(v16 + 18), a2);
             LODWORD(v10) = 0;
-            if ( !v18 )
+            if ( !v17 )
             {
               break;
             }
           }
-          v16 = (__int64 *)v17;
+          v15 = (__int64 *)v16;
         }
       }
-      v31 = v16;
-      if ( !v17 )
+      v30 = v15;
+      if ( !v16 )
       {
-        Size[0] = 2 * v15;
+        Size[0] = 2 * v14;
       }
-      v7 = v33;
+      v7 = v32;
     }
     else
     {
-      v17 = 0LL;
+      v16 = 0LL;
       *(_QWORD *)&Size[1] = 0LL;
       if ( (unsigned __int16)a2 >= 0xC000u )
       {
-        v17 = RtlpAtomMapAtomToHandleEntry(a1, (unsigned __int16)a2 & 0x3FFF);
-        *(_QWORD *)&Size[1] = v17;
+        v16 = RtlpAtomMapAtomToHandleEntry(a1, (unsigned __int16)a2 & 0x3FFF);
+        *(_QWORD *)&Size[1] = v16;
       }
-      v31 = v10;
+      v30 = v10;
     }
-    if ( v17 )
+    if ( v16 )
     {
-      if ( v17 == -12 )
+      if ( v16 == -12 )
       {
-        v19 = -1073741801;
+        v18 = -1073741801;
         goto LABEL_24;
       }
-      v27 = v17 + 12;
-      v8 = (_WORD *)(v17 + 12);
+      v26 = v16 + 12;
+      v8 = (_WORD *)(v16 + 12);
     }
-    v7 = v17;
-    v19 = (int)v10;
+    v7 = v16;
+    v18 = (int)v10;
 LABEL_24:
-    if ( v19 >= 0 )
+    if ( v18 >= 0 )
     {
       if ( v7 )
       {
@@ -196,51 +194,51 @@ LABEL_24:
         {
           *a3 = *(_WORD *)(v7 + 10);
         }
-        v19 = (int)v10;
+        v18 = (int)v10;
       }
       else
       {
-        v20 = v31;
-        if ( v31 )
+        v19 = v30;
+        if ( v30 )
         {
-          v19 = -1073741801;
-          v21 = Size[0];
-          v22 = RtlpAllocateAtomTableEntry(Size[0], &v27);
-          v23 = (__int64)v22;
-          if ( v22 )
+          v18 = -1073741801;
+          v20 = Size[0];
+          v21 = RtlpAllocateAtomTableEntry(Size[0], &v26);
+          v22 = (__int64)v21;
+          if ( v21 )
           {
-            memmove(v22 + 9, a2, (unsigned int)v21);
-            v24 = (unsigned __int8)(v21 >> 1);
-            *(_BYTE *)(v23 + 16) = v24;
-            *(_WORD *)(v23 + 2 * v24 + 18) = 0;
+            memmove(v21 + 9, a2, (unsigned int)v20);
+            v23 = (unsigned __int8)(v20 >> 1);
+            *(_BYTE *)(v22 + 16) = v23;
+            *(_WORD *)(v22 + 2 * v23 + 18) = 0;
             v6 = a1;
-            if ( RtlpInsertStringAtom(a1, v23) )
+            if ( RtlpInsertStringAtom(a1, v22) )
             {
-              *(_WORD *)(v23 + 10) = *(_WORD *)(v23 + 8) | 0xC000;
-              *v20 = v23;
+              *(_WORD *)(v22 + 10) = *(_WORD *)(v22 + 8) | 0xC000;
+              *v19 = v22;
               if ( a3 )
               {
-                *a3 = *(_WORD *)(v23 + 10);
+                *a3 = *(_WORD *)(v22 + 10);
               }
-              v19 = 0;
+              v18 = 0;
             }
             else
             {
-              RtlpSysVolFree((PVOID)v23);
+              RtlpSysVolFree((PVOID)v22);
             }
             goto LABEL_53;
           }
         }
         else
         {
-          v19 = -1073741811;
+          v18 = -1073741811;
         }
       }
     }
     v6 = a1;
 LABEL_53:
     RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)(v6 + 8));
-    return (unsigned int)v19;
+    return (unsigned int)v18;
   }
   return 3221225485LL;
 }

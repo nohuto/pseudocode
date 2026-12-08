@@ -29,7 +29,7 @@ __int64 __fastcall CreateSecurityDescriptor(const unsigned __int16 *a1, __int64 
   {
     v9 = -2147024882;
 LABEL_10:
-    AudCPTraceLoggingErrorHelper("CreateSecurityDescriptor", 102LL, (unsigned int)v9);
+    AudCPTraceLoggingErrorHelper("CreateSecurityDescriptor");
     return (unsigned int)v9;
   }
   v9 = StringCchPrintfW(v7, v6, L"D:(A;OICI;0x%08I32X;;;%ws)", 983071LL, a1);

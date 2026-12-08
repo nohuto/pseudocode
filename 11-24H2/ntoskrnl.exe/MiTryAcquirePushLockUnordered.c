@@ -19,7 +19,7 @@ char __fastcall MiTryAcquirePushLockUnordered(
 
   v4 = 0;
   *a4 = 0;
-  v6 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 1LL);
+  v6 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
   if ( !_InterlockedCompareExchange64(BugCheckParameter2, 17LL, 0LL)
     || ExfTryAcquirePushLockSharedEx((signed __int64 *)BugCheckParameter2, 0) )
   {

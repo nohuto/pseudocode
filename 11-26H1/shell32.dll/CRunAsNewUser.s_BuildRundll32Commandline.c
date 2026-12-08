@@ -18,7 +18,7 @@ __int64 __fastcall CRunAsNewUser::s_BuildRundll32Commandline(
 {
   DWORD ModuleFileNameW; // eax
   int Error; // ebx
-  LPVOID v8[4]; // [rsp+30h] [rbp-D0h] BYREF
+  LPVOID v7[4]; // [rsp+30h] [rbp-D0h] BYREF
   WCHAR Filename[264]; // [rsp+50h] [rbp-B0h] BYREF
   WCHAR Dest[264]; // [rsp+260h] [rbp+160h] BYREF
 
@@ -39,21 +39,19 @@ __int64 __fastcall CRunAsNewUser::s_BuildRundll32Commandline(
   }
   if ( ExpandEnvironmentStringsForUserW(0LL, L"%systemroot%\\system32\\RunDll32.exe", Dest, 0x104u) )
   {
-    memset(v8, 0, 24);
+    memset(v7, 0, 24);
     Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
-              v8,
+              v7,
               (__int64)L"\"%s\" %s,%s %s",
-              Dest,
-              Filename,
-              L"RunAsNewUser_RunDLL",
-              a2);
+              (__int64)Dest,
+              (__int64)Filename);
     if ( Error >= 0 )
     {
       Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::DetachInitializeIfEmpty(
-                (__int64 *)v8,
+                (__int64 *)v7,
                 a3);
     }
-    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(v8);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(v7);
   }
   else
   {

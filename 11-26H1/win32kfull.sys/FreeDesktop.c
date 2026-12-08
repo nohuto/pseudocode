@@ -13,64 +13,61 @@
  *     MagpResetDesktopMonitorRenderTransforms
  */
 
-__int64 __fastcall FreeDesktop(__int64 a1, __int64 a2)
+__int64 __fastcall FreeDesktop(__int64 a1)
 {
-  __int64 v2; // rbx
-  unsigned __int32 v3; // esi
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rcx
+  __int64 v1; // rbx
+  unsigned __int32 v2; // esi
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 UserGdiSessionState; // rax
-  _KPROCESS *v9; // rax
+  _KPROCESS *v6; // rax
+  __int64 v7; // rdi
+  void *v8; // rdi
+  void *v9; // rcx
   __int64 v10; // rdx
-  __int64 v11; // rdi
-  void *v12; // rdi
-  void *v13; // rcx
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  char v18; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  char v14; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = *(_QWORD *)(a1 + 16);
-  v3 = 0;
-  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v18, a2);
-  if ( *(_QWORD *)(v2 + 224) )
+  v1 = *(_QWORD *)(a1 + 16);
+  v2 = 0;
+  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v14);
+  if ( *(_QWORD *)(v1 + 224) )
   {
     CancelMagnificationInputTransform();
   }
   if ( (unsigned int)Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline() )
   {
-    MagpClearDesktopMonitorInputTransforms(v2);
-    MagpResetDesktopMonitorRenderTransforms(v2);
+    MagpClearDesktopMonitorInputTransforms(v1);
+    MagpResetDesktopMonitorRenderTransforms(v1);
   }
-  CleanupIAMAccess((struct tagDESKTOP *)v2, v4, v5, v6);
-  *(_DWORD *)(v2 + 48) |= 4u;
-  UserGdiSessionState = W32GetUserGdiSessionState(v7);
-  FreeView(*(PRKPROCESS *)(UserGdiSessionState + 40), (struct tagDESKTOP *)v2);
-  v9 = (_KPROCESS *)ReferenceDwmProcess();
-  v11 = (__int64)v9;
+  CleanupIAMAccess((struct tagDESKTOP *)v1, v3);
+  *(_DWORD *)(v1 + 48) |= 4u;
+  UserGdiSessionState = W32GetUserGdiSessionState(v4);
+  FreeView(*(PRKPROCESS *)(UserGdiSessionState + 40), (struct tagDESKTOP *)v1);
+  v6 = (_KPROCESS *)ReferenceDwmProcess();
+  v7 = (__int64)v6;
+  if ( v6 )
+  {
+    FreeView(v6, (struct tagDESKTOP *)v1);
+    DereferenceDwmProcess(v7);
+  }
+  v8 = *(void **)(v1 + 136);
+  if ( v8 )
+  {
+    RtlDestroyHeap(*(PVOID *)(v1 + 136));
+    v2 = MmUnmapViewInSessionSpace(v8);
+    ObfDereferenceObject(*(PVOID *)(v1 + 128));
+  }
+  v9 = *(void **)(v1 + 8);
   if ( v9 )
   {
-    FreeView(v9, (struct tagDESKTOP *)v2);
-    DereferenceDwmProcess(v11);
+    Win32FreePool(v9);
   }
-  v12 = *(void **)(v2 + 136);
-  if ( v12 )
+  DeferrableUnlockObjectAssignment<tagWINDOWSTATION>((_QWORD **)(v1 + 40));
+  if ( !v14 )
   {
-    RtlDestroyHeap(*(PVOID *)(v2 + 136));
-    v3 = MmUnmapViewInSessionSpace(v12);
-    ObfDereferenceObject(*(PVOID *)(v2 + 128));
+    UserSessionSwitchLeaveCritWithNonPaged(v11, v10, v12);
   }
-  v13 = *(void **)(v2 + 8);
-  if ( v13 )
-  {
-    Win32FreePool(v13);
-  }
-  DeferrableUnlockObjectAssignment<tagWINDOWSTATION>((_QWORD *)(v2 + 40), v10);
-  if ( !v18 )
-  {
-    UserSessionSwitchLeaveCritWithNonPaged(v15, v14, v16);
-  }
-  return v3;
+  return v2;
 }

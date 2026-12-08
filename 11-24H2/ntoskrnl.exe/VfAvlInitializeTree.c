@@ -8,9 +8,9 @@
  */
 
 __int64 __fastcall VfAvlInitializeTree(
-        __int64 *a1,
+        _QWORD *a1,
         __int64 a2,
-        __int64 a3,
+        int a3,
         void (__cdecl *a4)(_RTL_AVL_TABLE *Table, PVOID Buffer))
 {
   return VfAvlInitializeTreeEx(a1, a2, a3, a4);

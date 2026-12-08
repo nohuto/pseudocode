@@ -49,7 +49,7 @@ LONG_PTR __fastcall PspTeardownPartition(_QWORD *Object)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire((__int64)(Object + 14), 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)(Object + 14), 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)Object + 28, 0LL) )
   {
@@ -79,6 +79,6 @@ LONG_PTR __fastcall PspTeardownPartition(_QWORD *Object)
     ObfDereferenceObject(v8);
     ObCloseHandle(v9, 0);
   }
-  PsDereferencePartition(v7, 1632662352LL);
+  PsDereferencePartition(v7);
   return ObfDereferenceObjectWithTag(Object, 'draH');
 }

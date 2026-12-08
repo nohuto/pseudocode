@@ -854,9 +854,7 @@ LABEL_51:
               v9 = v75;
             }
             v76 = (unsigned __int16 **)v9;
-            winrt::impl::consume_Udwm_Transitions_Private_IAnimationsTransitionManager<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>::OnMoveResizeInitiatedFromWorkAreaChange(
-              &v76,
-              *(_QWORD *)(a3 + 4));
+            winrt::impl::consume_Udwm_Transitions_Private_IAnimationsTransitionManager<winrt::Udwm::Transitions::Private::IAnimationsTransitionManager>::OnMoveResizeInitiatedFromWorkAreaChange(&v76);
             if ( v9 )
             {
               winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v76);

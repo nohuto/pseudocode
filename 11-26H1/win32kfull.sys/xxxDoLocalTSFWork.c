@@ -13,8 +13,8 @@
 void __fastcall xxxDoLocalTSFWork(
         unsigned int a1,
         struct tagWND *a2,
-        unsigned int a3,
-        unsigned int a4,
+        int a3,
+        int a4,
         char a5,
         unsigned int a6,
         struct tagTHREADINFO *a7,
@@ -32,8 +32,8 @@ void __fastcall xxxDoLocalTSFWork(
   int v21; // [rsp+58h] [rbp-50h]
   unsigned int v22; // [rsp+5Ch] [rbp-4Ch]
   __int64 v23; // [rsp+60h] [rbp-48h]
-  unsigned int v24; // [rsp+68h] [rbp-40h]
-  unsigned int v25; // [rsp+6Ch] [rbp-3Ch]
+  int v24; // [rsp+68h] [rbp-40h]
+  int v25; // [rsp+6Ch] [rbp-3Ch]
   unsigned int ThreadId; // [rsp+70h] [rbp-38h]
   unsigned int v27; // [rsp+74h] [rbp-34h]
 

@@ -28,7 +28,7 @@ __int64 __fastcall xxxDDETrackPostHook(unsigned int *a1, struct tagWND *a2, __in
   __int64 v14; // rcx
   __int64 v15; // r8
   BOOL v16; // eax
-  __int64 v17; // rdx
+  int v17; // edx
   BOOL v18; // eax
   __int64 v19; // rax
   unsigned int v20; // eax
@@ -72,16 +72,16 @@ LABEL_29:
       {
         return v6;
       }
-      v17 = 0x8000LL;
+      v17 = 0x8000;
       switch ( (unsigned __int16)*a1 )
       {
         case 0x3E2u:
-          v17 = 33025LL;
+          v17 = 33025;
           break;
         case 0x3E3u:
           break;
         case 0x3E4u:
-          v17 = 32769LL;
+          v17 = 32769;
           break;
         default:
           if ( (unsigned __int16)*a1 != 997 )
@@ -96,11 +96,11 @@ LABEL_29:
               {
                 return v6;
               }
-              v17 = 34816LL;
+              v17 = 34816;
               break;
             }
           }
-          v17 = 32899LL;
+          v17 = 32899;
           break;
       }
       if ( DdeConv )

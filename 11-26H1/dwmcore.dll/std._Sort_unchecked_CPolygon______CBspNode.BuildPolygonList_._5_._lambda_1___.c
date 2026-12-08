@@ -14,9 +14,8 @@ signed __int64 __fastcall std::_Sort_unchecked_CPolygon______CBspNode::BuildPoly
         char *a1,
         char *a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   char *v8; // rbp
   __int64 v9; // r9
   __int64 i; // rsi
@@ -27,7 +26,6 @@ signed __int64 __fastcall std::_Sort_unchecked_CPolygon______CBspNode::BuildPoly
   char *v15; // [rsp+38h] [rbp-20h]
   __int64 v16; // [rsp+60h] [rbp+8h] BYREF
 
-  v4 = a4;
   while ( 1 )
   {
     if ( (a2 - a1) >> 3 <= 32 )
@@ -40,14 +38,12 @@ signed __int64 __fastcall std::_Sort_unchecked_CPolygon______CBspNode::BuildPoly
     {
       break;
     }
-    LOBYTE(a4) = v4;
     std::_Partition_by_median_guess_unchecked_CPolygon______CBspNode::BuildPolygonList_::_5_::_lambda_1___(
       (__int64 **)&v14,
       (__int64 *)a1,
-      (unsigned __int64)a2,
-      a4);
+      (unsigned __int64)a2);
     v8 = v15;
-    LOBYTE(v9) = v4;
+    LOBYTE(v9) = a4;
     a3 = (a3 >> 2) + (a3 >> 1);
     if ( (__int64)((v14 - a1) & 0xFFFFFFFFFFFFFFF8uLL) >= (__int64)((a2 - v15) & 0xFFFFFFFFFFFFFFF8uLL) )
     {
@@ -70,7 +66,7 @@ signed __int64 __fastcall std::_Sort_unchecked_CPolygon______CBspNode::BuildPoly
           v13) )
   {
     --i;
-    LOBYTE(v13) = v4;
+    LOBYTE(v13) = a4;
     v16 = *(_QWORD *)&a1[8 * i];
   }
   v11 = (__int64 *)(a2 - 8);
@@ -78,7 +74,7 @@ signed __int64 __fastcall std::_Sort_unchecked_CPolygon______CBspNode::BuildPoly
   {
     v16 = *v11;
     *v11 = *(_QWORD *)a1;
-    LOBYTE(v13) = v4;
+    LOBYTE(v13) = a4;
     std::_Pop_heap_hole_by_index_CPolygon_____CPolygon____CBspNode::BuildPolygonList_::_5_::_lambda_1___(
       (__int64)a1,
       0LL,

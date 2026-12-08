@@ -33,59 +33,57 @@ void __fastcall CGlobalRudeWindowManager::ForEachConnectedMonitor__lambda_17b615
   int v14; // eax
   int v15; // eax
   HRESULT v16; // eax
-  __int64 v17; // r8
-  _QWORD *v18; // rax
-  __int64 v19; // r8
-  __int64 v20; // rax
-  __m128i v21; // xmm6
-  __int64 v22; // xmm0_8
+  _QWORD *v17; // rax
+  __int64 v18; // rax
+  __m128i v19; // xmm6
+  __int64 v20; // xmm0_8
+  __int64 v21; // rcx
+  IUnknown *v22; // rcx
   __int64 v23; // rcx
-  IUnknown *v24; // rcx
-  __int64 v25; // rcx
-  _QWORD *v26; // rax
-  __int64 v27; // r8
-  char v28; // di
-  HWND v29; // xmm0_8
-  __int64 v30; // rdx
-  _QWORD *v31; // rcx
-  char v32; // al
-  unsigned __int64 v33; // r8
-  void *v34; // rcx
-  IUnknown *v35; // rcx
-  __int64 v36; // rbx
-  __int64 (__fastcall *v37)(__int64, __int64, GUID *, IUnknown **); // rdi
-  IUnknown *v38; // rcx
-  int v39; // eax
-  int v40; // [rsp+28h] [rbp-E0h]
-  unsigned int v41; // [rsp+38h] [rbp-D0h]
+  _QWORD *v24; // rax
+  __int64 v25; // r8
+  char v26; // di
+  HWND v27; // xmm0_8
+  __int64 v28; // rdx
+  _QWORD *v29; // rcx
+  char v30; // al
+  unsigned __int64 v31; // r8
+  void *v32; // rcx
+  IUnknown *v33; // rcx
+  __int64 v34; // rbx
+  __int64 (__fastcall *v35)(__int64, __int64, GUID *, IUnknown **); // rdi
+  IUnknown *v36; // rcx
+  int v37; // eax
+  int v38; // [rsp+28h] [rbp-E0h]
+  unsigned int v39; // [rsp+38h] [rbp-D0h]
   IUnknown *punk; // [rsp+40h] [rbp-C8h] BYREF
-  __int64 *v43; // [rsp+48h] [rbp-C0h]
-  __int64 v44; // [rsp+50h] [rbp-B8h] BYREF
+  __int64 *v41; // [rsp+48h] [rbp-C0h]
+  __int64 v42; // [rsp+50h] [rbp-B8h] BYREF
   void *ppvOut; // [rsp+58h] [rbp-B0h] BYREF
-  __int64 v46; // [rsp+60h] [rbp-A8h] BYREF
-  __int64 v47; // [rsp+68h] [rbp-A0h] BYREF
-  __int64 v48; // [rsp+70h] [rbp-98h] BYREF
-  __int64 v49; // [rsp+78h] [rbp-90h] BYREF
-  int v50; // [rsp+80h] [rbp-88h]
-  __int64 v51; // [rsp+88h] [rbp-80h]
-  __int64 *v52; // [rsp+90h] [rbp-78h]
-  IUnknown *v53; // [rsp+98h] [rbp-70h]
-  __int64 v54; // [rsp+A0h] [rbp-68h] BYREF
-  __int64 v55; // [rsp+A8h] [rbp-60h] BYREF
-  __m128i v56; // [rsp+B0h] [rbp-58h] BYREF
-  __int64 v57; // [rsp+C0h] [rbp-48h]
-  __int64 v58; // [rsp+D8h] [rbp-30h]
-  _BYTE v59[16]; // [rsp+E0h] [rbp-28h] BYREF
-  struct tagRECT v60; // [rsp+F0h] [rbp-18h] BYREF
+  __int64 v44; // [rsp+60h] [rbp-A8h] BYREF
+  __int64 v45; // [rsp+68h] [rbp-A0h] BYREF
+  __int64 v46; // [rsp+70h] [rbp-98h] BYREF
+  __int64 v47; // [rsp+78h] [rbp-90h] BYREF
+  int v48; // [rsp+80h] [rbp-88h]
+  __int64 v49; // [rsp+88h] [rbp-80h]
+  __int64 *v50; // [rsp+90h] [rbp-78h]
+  IUnknown *v51; // [rsp+98h] [rbp-70h]
+  __int64 v52; // [rsp+A0h] [rbp-68h] BYREF
+  __int64 v53; // [rsp+A8h] [rbp-60h] BYREF
+  __m128i v54; // [rsp+B0h] [rbp-58h] BYREF
+  __int64 v55; // [rsp+C0h] [rbp-48h]
+  __int64 v56; // [rsp+D8h] [rbp-30h]
+  _BYTE v57[16]; // [rsp+E0h] [rbp-28h] BYREF
+  struct tagRECT v58; // [rsp+F0h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+140h] [rbp+38h]
 
-  v46 = a2;
+  v44 = a2;
   if ( a2 )
   {
     (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
   }
-  LODWORD(v47) = 0;
-  v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a2 + 24LL))(a2, &v47);
+  LODWORD(v45) = 0;
+  v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a2 + 24LL))(a2, &v45);
   if ( v5 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
@@ -95,11 +93,11 @@ void __fastcall CGlobalRudeWindowManager::ForEachConnectedMonitor__lambda_17b615
       (const char *)(unsigned int)v5);
   }
   v6 = 0LL;
-  v41 = 0;
+  v39 = 0;
   punk = 0LL;
-  v7 = &v46;
-  v43 = &v46;
-  if ( (_DWORD)v47 )
+  v7 = &v44;
+  v41 = &v44;
+  if ( (_DWORD)v45 )
   {
     while ( 1 )
     {
@@ -110,7 +108,7 @@ void __fastcall CGlobalRudeWindowManager::ForEachConnectedMonitor__lambda_17b615
       {
         punk = 0LL;
         ((void (__fastcall *)(IUnknown *))v10->lpVtbl->Release)(v10);
-        v6 = v41;
+        v6 = v39;
       }
       v11 = v9(v8, v6, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &punk);
       if ( v11 >= 0 )
@@ -122,32 +120,32 @@ void __fastcall CGlobalRudeWindowManager::ForEachConnectedMonitor__lambda_17b615
         53LL,
         (__int64)"shell\\inc\\ObjectArrayAdapter.h",
         (const char *)(unsigned int)v11);
-      v6 = v41 + 1;
-      v41 = v6;
-      v7 = v43;
-      if ( (unsigned int)v6 >= *((_DWORD *)v43 + 2) )
+      v6 = v39 + 1;
+      v39 = v6;
+      v7 = v41;
+      if ( (unsigned int)v6 >= *((_DWORD *)v41 + 2) )
       {
         goto LABEL_10;
       }
     }
-    v7 = v43;
-    LODWORD(v6) = v41;
+    v7 = v41;
+    LODWORD(v6) = v39;
   }
 LABEL_10:
-  v50 = v47;
-  v51 = 0LL;
-  v52 = &v46;
+  v48 = v45;
+  v49 = 0LL;
+  v50 = &v44;
 LABEL_11:
-  while ( v7 != v52 || (_DWORD)v6 != v50 )
+  while ( v7 != v50 || (_DWORD)v6 != v48 )
   {
     v12 = punk;
-    v53 = punk;
+    v51 = punk;
     if ( punk )
     {
       ((void (__fastcall *)(IUnknown *))punk->lpVtbl->AddRef)(punk);
     }
-    LODWORD(v44) = 0;
-    v13 = ((__int64 (__fastcall *)(IUnknown *, __int64 *))v12->lpVtbl[2].QueryInterface)(v12, &v44);
+    LODWORD(v42) = 0;
+    v13 = ((__int64 (__fastcall *)(IUnknown *, __int64 *))v12->lpVtbl[2].QueryInterface)(v12, &v42);
     if ( v13 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
@@ -159,12 +157,12 @@ LABEL_59:
       ((void (__fastcall *)(IUnknown *))v12->lpVtbl->Release)(v12);
       break;
     }
-    if ( !(_DWORD)v44 )
+    if ( !(_DWORD)v42 )
     {
       goto LABEL_59;
     }
-    v49 = 0LL;
-    v14 = ((__int64 (__fastcall *)(IUnknown *, __int64 *))v12->lpVtbl[1].Release)(v12, &v49);
+    v47 = 0LL;
+    v14 = ((__int64 (__fastcall *)(IUnknown *, __int64 *))v12->lpVtbl[1].Release)(v12, &v47);
     if ( v14 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -172,10 +170,10 @@ LABEL_59:
         644LL,
         (__int64)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
         (const char *)(unsigned int)v14,
-        v40);
+        v38);
     }
-    v60 = 0LL;
-    v15 = ((__int64 (__fastcall *)(IUnknown *, struct tagRECT *))v12->lpVtbl[3].QueryInterface)(v12, &v60);
+    v58 = 0LL;
+    v15 = ((__int64 (__fastcall *)(IUnknown *, struct tagRECT *))v12->lpVtbl[3].QueryInterface)(v12, &v58);
     if ( v15 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -183,7 +181,7 @@ LABEL_59:
         647LL,
         (__int64)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
         (const char *)(unsigned int)v15,
-        v40);
+        v38);
     }
     ppvOut = 0LL;
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
@@ -195,139 +193,136 @@ LABEL_59:
         650LL,
         (__int64)"shell\\twinui\\rudewindowmanager\\lib\\globalrudewindowmanager.cpp",
         (const char *)(unsigned int)v16,
-        v40);
+        v38);
     }
     std::_Hash<std::_Umap_traits<__int64,std::shared_ptr<ViewInfoAuto>,std::_Uhash_compare<__int64,std::hash<__int64>,std::equal_to<__int64>>,std::allocator<std::pair<__int64 const,std::shared_ptr<ViewInfoAuto>>>,0>>::find(
       *a3,
-      &v48,
-      (const unsigned __int8 *)&v49);
-    v18 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+      &v46,
+      (const unsigned __int8 *)&v47);
+    v17 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                       (__int64)*a3,
-                      &v54,
-                      v17);
-    v19 = v48;
-    if ( v48 == *v18 )
+                      &v52);
+    if ( v46 == *v17 )
     {
-      v21 = 0LL;
-      LODWORD(v58) = 2;
-      v22 = v58;
+      v19 = 0LL;
+      LODWORD(v56) = 2;
+      v20 = v56;
     }
     else
     {
-      v20 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v48);
-      v21 = *(__m128i *)(v20 + 8);
-      v22 = *(_QWORD *)(v20 + 24);
+      v18 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v46);
+      v19 = *(__m128i *)(v18 + 8);
+      v20 = *(_QWORD *)(v18 + 24);
     }
-    v56 = v21;
-    v57 = v22;
-    v26 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+    v54 = v19;
+    v55 = v20;
+    v24 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                       (__int64)*a3,
-                      &v55,
-                      v19);
-    if ( v27 == *v26
-      || (v28 = 1,
-          *(_DWORD *)(std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v48)
+                      &v53);
+    if ( v25 == *v24
+      || (v26 = 1,
+          *(_DWORD *)(std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v46)
                     + 24) != 1) )
     {
-      v28 = 0;
+      v26 = 0;
     }
-    v29 = (HWND)_mm_srli_si128(v21, 8).m128i_u64[0];
+    v27 = (HWND)_mm_srli_si128(v19, 8).m128i_u64[0];
     RudeWindowTraceLogging::CalculateRudeWindows::MonitorRudeness(
       (RudeWindowTraceLogging::CalculateRudeWindows *)a3[1],
       (struct IRudeWindowWin32Functions *)a3[2][100],
-      &v60,
-      v28,
-      v29,
-      (HWND)v21.m128i_i64[0]);
-    v31 = a3[2];
-    if ( *((_BYTE *)v31 + 816) || (v32 = 0, v28) )
+      &v58,
+      v26,
+      v27,
+      (HWND)v19.m128i_i64[0]);
+    v29 = a3[2];
+    if ( *((_BYTE *)v29 + 816) || (v30 = 0, v26) )
     {
-      v32 = 1;
+      v30 = 1;
     }
-    *((_BYTE *)v31 + 816) = v32;
-    if ( v29 )
+    *((_BYTE *)v29 + 816) = v30;
+    if ( v27 )
     {
-      if ( v28 )
+      if ( v26 )
       {
 LABEL_51:
-        v33 = _mm_srli_si128(v21, 8).m128i_u64[0];
+        v31 = _mm_srli_si128(v19, 8).m128i_u64[0];
         goto LABEL_37;
       }
       std::_Hash<std::_Uset_traits<HWND__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<HWND__ *>,0>>::emplace<HWND__ * const &>(
         (float *)a3[2] + 180,
-        (__int64)v59,
-        (unsigned __int8 *)&v56);
+        (__int64)v57,
+        (unsigned __int8 *)&v54);
     }
-    else if ( v28 )
+    else if ( v26 )
     {
       goto LABEL_51;
     }
-    v33 = 0LL;
+    v31 = 0LL;
 LABEL_37:
-    LOBYTE(v30) = v28;
-    (*(void (__fastcall **)(void *, __int64, unsigned __int64))(*(_QWORD *)ppvOut + 56LL))(ppvOut, v30, v33);
-    v34 = ppvOut;
+    LOBYTE(v28) = v26;
+    (*(void (__fastcall **)(void *, __int64, unsigned __int64))(*(_QWORD *)ppvOut + 56LL))(ppvOut, v28, v31);
+    v32 = ppvOut;
     if ( ppvOut )
     {
       ppvOut = 0LL;
-      (*(void (__fastcall **)(void *))(*(_QWORD *)v34 + 16LL))(v34);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)v32 + 16LL))(v32);
     }
     ((void (__fastcall *)(IUnknown *))v12->lpVtbl->Release)(v12);
-    v6 = ++v41;
-    v35 = punk;
+    v6 = ++v39;
+    v33 = punk;
     if ( punk )
     {
       punk = 0LL;
-      ((void (__fastcall *)(IUnknown *))v35->lpVtbl->Release)(v35);
-      v6 = v41;
+      ((void (__fastcall *)(IUnknown *))v33->lpVtbl->Release)(v33);
+      v6 = v39;
     }
     while ( 1 )
     {
-      v7 = v43;
-      if ( (unsigned int)v6 >= *((_DWORD *)v43 + 2) )
+      v7 = v41;
+      if ( (unsigned int)v6 >= *((_DWORD *)v41 + 2) )
       {
         break;
       }
-      v36 = *v43;
-      v37 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, IUnknown **))(*(_QWORD *)*v43 + 32LL);
-      v38 = punk;
+      v34 = *v41;
+      v35 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, IUnknown **))(*(_QWORD *)*v41 + 32LL);
+      v36 = punk;
       if ( punk )
       {
         punk = 0LL;
-        ((void (__fastcall *)(IUnknown *))v38->lpVtbl->Release)(v38);
-        v6 = v41;
+        ((void (__fastcall *)(IUnknown *))v36->lpVtbl->Release)(v36);
+        v6 = v39;
       }
-      v39 = v37(v36, v6, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &punk);
-      if ( v39 >= 0 )
+      v37 = v35(v34, v6, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &punk);
+      if ( v37 >= 0 )
       {
-        v7 = v43;
-        LODWORD(v6) = v41;
+        v7 = v41;
+        LODWORD(v6) = v39;
         goto LABEL_11;
       }
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         53LL,
         (__int64)"shell\\inc\\ObjectArrayAdapter.h",
-        (const char *)(unsigned int)v39);
-      v6 = ++v41;
+        (const char *)(unsigned int)v37);
+      v6 = ++v39;
     }
   }
-  v23 = v51;
-  if ( v51 )
+  v21 = v49;
+  if ( v49 )
   {
-    v51 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v23 + 16LL))(v23);
+    v49 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v21 + 16LL))(v21);
   }
-  v24 = punk;
+  v22 = punk;
   if ( punk )
   {
     punk = 0LL;
-    ((void (__fastcall *)(IUnknown *))v24->lpVtbl->Release)(v24);
+    ((void (__fastcall *)(IUnknown *))v22->lpVtbl->Release)(v22);
   }
-  v25 = v46;
-  if ( v46 )
+  v23 = v44;
+  if ( v44 )
   {
-    v46 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v25 + 16LL))(v25);
+    v44 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v23 + 16LL))(v23);
   }
 }

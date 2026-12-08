@@ -32,7 +32,7 @@ __int64 __fastcall CInputView_SizeOrModeChangeBase::StartThemeAnimation(
   v4 = (*(__int64 (__fastcall **)(CInputView_SizeOrModeChangeBase *, _QWORD))(*(_QWORD *)this + 112LL))(
          this,
          *((unsigned int *)a2 + 170));
-  v5 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v4, 0LL, 0LL, 0xFFFFFFFF, 1, &v15);
+  v5 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v4, 0LL, 0LL, -1, 1, &v15);
   v6 = v5;
   if ( v5 >= 0 )
   {

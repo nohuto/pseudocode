@@ -21,18 +21,17 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
   __int64 v8; // rbx
   unsigned int v9; // ecx
   unsigned int v10; // r9d
-  unsigned int v11; // edx
-  __int64 v12; // r8
-  __int64 v14; // [rsp+20h] [rbp-48h]
-  RTL_SRWLOCK *v15; // [rsp+30h] [rbp-38h] BYREF
-  int v16; // [rsp+70h] [rbp+8h] BYREF
-  __int64 v17; // [rsp+88h] [rbp+20h] BYREF
+  unsigned int v11; // r8d
+  __int64 v13; // [rsp+20h] [rbp-48h]
+  RTL_SRWLOCK *v14; // [rsp+30h] [rbp-38h] BYREF
+  int v15; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v16; // [rsp+88h] [rbp+20h] BYREF
 
-  v16 = 0;
-  v17 = 0LL;
-  XWinRT::SerializingLockPolicy::Write(&v15, (RTL_SRWLOCK *)(a1 + 72), &v16);
-  v6 = v16;
-  if ( v16 >= 0 )
+  v15 = 0;
+  v16 = 0LL;
+  XWinRT::SerializingLockPolicy::Write(&v14, (RTL_SRWLOCK *)(a1 + 72), &v15);
+  v6 = v15;
+  if ( v15 >= 0 )
   {
     v7 = (unsigned int *)(a1 + 40);
     if ( a3 )
@@ -46,12 +45,12 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
     }
     if ( v6 >= 0 )
     {
-      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v16, *(unsigned __int8 *)(a1 + 93), a1 + 96);
+      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v15, *(unsigned __int8 *)(a1 + 93), a1 + 96);
       v6 = 0;
       v8 = *(_QWORD *)(*(_QWORD *)(a1 + 56) + 8LL * a2);
-      XWinRT::InterfaceLifetimeTraits::Destroy<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation>(&v17);
+      XWinRT::InterfaceLifetimeTraits::Destroy<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation>(&v16);
       v9 = *v7;
-      v17 = v8;
+      v16 = v8;
       if ( a2 < v9 - 1
         && memmove_s(
              (void *const)(*(_QWORD *)(a1 + 56) + 8LL * a2),
@@ -66,45 +65,41 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
       {
         v10 = *(_DWORD *)(a1 + 44);
         ++*(_DWORD *)(a1 + 88);
-        --*v7;
-        v11 = v10 / 3;
-        if ( *v7 < v10 / 3 )
+        if ( --*v7 < v10 / 3 )
         {
-          v12 = 1LL;
-          if ( v10 - 1 >= v10 - v11 )
+          v11 = 1;
+          if ( v10 - 1 >= v10 - v10 / 3 )
           {
-            v12 = v11;
+            v11 = v10 / 3;
           }
           v6 = Windows::Foundation::Collections::Internal::Vector<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *>>::ResizeStorage(
                  a1,
-                 v10 - (unsigned int)v12,
-                 v12,
-                 v10 - (unsigned int)v12);
+                 v10 - v11);
         }
       }
     }
   }
-  if ( v15 )
+  if ( v14 )
   {
-    if ( LODWORD(v15->Ptr) == 1 )
+    if ( LODWORD(v14->Ptr) == 1 )
     {
-      LODWORD(v15[1].Ptr) += 0x10000000;
+      LODWORD(v14[1].Ptr) += 0x10000000;
     }
     else
     {
-      ReleaseSRWLockExclusive(v15 + 1);
+      ReleaseSRWLockExclusive(v14 + 1);
     }
   }
-  XWinRT::InterfaceLifetimeTraits::Destroy<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation>(&v17);
+  XWinRT::InterfaceLifetimeTraits::Destroy<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation>(&v16);
   if ( v6 >= 0 )
   {
-    LODWORD(v14) = a2;
+    LODWORD(v13) = a2;
     return (unsigned int)Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::Feedback::FeedbackItem *,0,1,0>::RaiseEvent(
-                           (unsigned __int8)v16,
+                           (unsigned __int8)v15,
                            *(unsigned __int8 *)(a1 + 92),
                            a1,
                            2LL,
-                           v14);
+                           v13);
   }
   return (unsigned int)v6;
 }

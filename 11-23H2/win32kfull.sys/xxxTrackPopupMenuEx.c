@@ -169,7 +169,7 @@ LABEL_7:
     {
       goto LABEL_7;
     }
-    MNAnimate(v11, 0LL);
+    MNAnimate(v11, 0);
     v14 = safe_cast_fnid_to_PMENUWND(*(_QWORD *)(*(_QWORD *)v59[0] + 56LL));
     if ( v14 )
     {

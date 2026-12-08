@@ -293,7 +293,7 @@ LABEL_10:
   }
   if ( v8 )
   {
-    PsDereferencePartition(v8, 1632857421LL);
+    PsDereferencePartition(v8);
     v8 = 0LL;
   }
   v27 = MiPopLargePfnList((__int64)v77, (*(_DWORD *)(a1 + 136) >> 4) & 3);
@@ -432,7 +432,7 @@ LABEL_78:
   }
   if ( v8 )
   {
-    PsDereferencePartition(v8, 1632857421LL);
+    PsDereferencePartition(v8);
   }
   if ( v56 )
   {

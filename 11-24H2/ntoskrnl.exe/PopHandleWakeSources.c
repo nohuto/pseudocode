@@ -16,7 +16,7 @@ LONG PopHandleWakeSources()
 {
   __int64 v0; // rsi
   bool v1; // bl
-  __int64 v2; // rdx
+  char v2; // dl
   int v3; // r14d
   SIZE_T *v4; // rbp
   int v5; // ecx
@@ -47,7 +47,7 @@ LONG PopHandleWakeSources()
   }
   PopCurrentWakeInfo = 0LL;
   PopReleaseWakeSourceSpinLock(&LockHandle);
-  LOBYTE(v2) = 0;
+  v2 = 0;
   v21 = 0;
   if ( (PopSimulate & 0x200000) != 0 || (PopFixedWakeSourceMask & 1) != 0 )
   {
@@ -59,9 +59,9 @@ LONG PopHandleWakeSources()
     v3 = 2;
     goto LABEL_9;
   }
-  if ( PopValidateRTCWake(&v21, v2) && (PopSimulate & 0x100000) == 0 )
+  if ( PopValidateRTCWake(&v21) && (PopSimulate & 0x100000) == 0 )
   {
-    LOBYTE(v2) = v21;
+    v2 = v21;
     v3 = 4;
 LABEL_9:
     if ( dword_140F0C950 < 0 || (unsigned __int64)dword_140F0C950 >= 3 )
@@ -80,7 +80,7 @@ LABEL_9:
       }
       else
       {
-        v5 = ((_BYTE)v2 != 0) + 2;
+        v5 = (v2 != 0) + 2;
       }
     }
     else

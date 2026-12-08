@@ -20,7 +20,6 @@ void __fastcall RssDeleteBinding(_DWORD *P)
   __int64 v4; // r8
   __int64 v5; // r9
   unsigned int i; // edi
-  __int64 v7; // rdx
 
   RssLockBindingPortList((__int64)P);
   v2 = P[12];
@@ -35,7 +34,7 @@ void __fastcall RssDeleteBinding(_DWORD *P)
   }
   ExFreePoolWithTag(v3, 'BssR');
   P[32] = P[32] & 0xFFFFFF97 | 0x28;
-  RssQueueBindingWorkItemUnderLock((__int64)P, v7);
+  RssQueueBindingWorkItemUnderLock((__int64)P);
   RssUnlockBindingList();
   RssDereferenceBinding(P);
 }

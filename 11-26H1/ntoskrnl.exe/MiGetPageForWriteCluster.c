@@ -22,7 +22,7 @@ __int64 __fastcall MiGetPageForWriteCluster(__int64 a1, ULONG_PTR a2, __int64 a3
 
   v17[0] = 0;
   *a5 = 1;
-  v8 = MiLockTransitionLeafPageEx(a2, v17, 0LL);
+  v8 = MiLockTransitionLeafPageEx(a2, v17, 0);
   v9 = v8;
   if ( !v8 )
   {

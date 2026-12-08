@@ -26,7 +26,7 @@ struct _MDL *__fastcall VerifierMmAllocatePagesForMdlEx(__int64 a1, __int64 a2, 
     VfFillAllocatePagesForMdl(v11, a5, a6);
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetAddToCounter(retaddr, 232LL, 0xF0u, v12->ByteCount);
+      ViTargetAddToCounter(retaddr, 0xE8u, 0xF0u, v12->ByteCount);
     }
   }
   return v12;

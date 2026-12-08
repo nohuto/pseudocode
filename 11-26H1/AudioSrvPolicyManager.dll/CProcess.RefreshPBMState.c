@@ -31,7 +31,7 @@ void __fastcall CProcess::RefreshPBMState(__int64 a1, int a2, int a3, int a4)
   if ( (*(_BYTE *)(a1 + 448) & 1) != 0 )
   {
     v6 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-    if ( *(_DWORD *)v6 > 4u && tlgKeywordOn((__int64)v6, 0x20000LL, v6) )
+    if ( *(_DWORD *)v6 > 4u && tlgKeywordOn((__int64)v6, 0x20000LL) )
     {
       v9 = *(_DWORD *)(a1 + 160);
       v10 = *(void **)(a1 + 176);

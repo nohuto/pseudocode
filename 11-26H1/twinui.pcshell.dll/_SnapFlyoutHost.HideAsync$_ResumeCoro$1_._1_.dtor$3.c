@@ -6,11 +6,8 @@
  *     ??1?$list@U?$com_ptr@USnapFlyoutInstance@implementation@SnapComponent@Shell@Internal@Windows@winrt@@@winrt@@V?$allocator@U?$com_ptr@USnapFlyoutInstance@implementation@SnapComponent@Shell@Internal@Windows@winrt@@@winrt@@@std@@@std@@QEAA@XZ
  */
 
-void __fastcall SnapFlyoutHost::HideAsync__ResumeCoro_1_::_1_::dtor_3(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall SnapFlyoutHost::HideAsync__ResumeCoro_1_::_1_::dtor_3(__int64 a1, __int64 a2)
 {
   *(_QWORD *)(a2 + 112) = *(_QWORD *)(a2 + 208) + 64LL;
-  std::list<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>>::~list<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>>(
-    *(void ***)(a2 + 112),
-    a2,
-    a3);
+  std::list<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>>::~list<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>>(*(void ***)(a2 + 112));
 }

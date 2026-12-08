@@ -16,70 +16,68 @@
 __int64 __fastcall ACPIBuildMissingChildren(__int64 a1)
 {
   __int64 **i; // rax
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 **v4; // rbx
-  __int64 *v5; // rax
+  __int64 **v2; // rbx
+  __int64 *v3; // rax
+  int v4; // eax
+  int v5; // eax
   int v6; // eax
-  int v7; // eax
-  int v8; // eax
   int ThermalZone; // eax
-  __int64 v11; // [rsp+28h] [rbp-20h]
-  __int64 v12; // [rsp+30h] [rbp-18h]
+  __int64 v9; // [rsp+28h] [rbp-20h]
+  __int64 v10; // [rsp+30h] [rbp-18h]
 
   if ( !_bittest64((const signed __int64 *)(a1 + 8), 0x33u) )
   {
-    for ( i = (__int64 **)AMLIGetFirstChild(*(_QWORD **)(a1 + 760)); ; i = (__int64 **)AMLIIterateSiblingsNext(v4) )
+    for ( i = (__int64 **)AMLIGetFirstChild(*(_QWORD **)(a1 + 760)); ; i = (__int64 **)AMLIIterateSiblingsNext(v2) )
     {
-      v4 = i;
+      v2 = i;
       if ( !i )
       {
         return 0LL;
       }
-      v5 = *i;
-      if ( !v5[13] )
+      v3 = *i;
+      if ( !v3[13] )
       {
-        v6 = *((unsigned __int16 *)v5 + 33) - 6;
-        if ( v6 )
+        v4 = *((unsigned __int16 *)v3 + 33) - 6;
+        if ( v4 )
         {
-          v7 = v6 - 4;
-          if ( v7 )
+          v5 = v4 - 4;
+          if ( v5 )
           {
-            v8 = v7 - 2;
-            if ( v8 )
+            v6 = v5 - 2;
+            if ( v6 )
             {
-              if ( v8 != 1 )
+              if ( v6 != 1 )
               {
                 continue;
               }
-              ThermalZone = OSNotifyCreateThermalZone((__int64)v4, 0x20000000000uLL);
+              ThermalZone = OSNotifyCreateThermalZone((__int64)v2, 0x20000000000uLL);
             }
             else
             {
-              ThermalZone = OSNotifyCreateProcessor((__int64)v4, 0x20000000000uLL);
+              ThermalZone = OSNotifyCreateProcessor((__int64)v2, 0x20000000000uLL);
             }
           }
           else
           {
-            ThermalZone = OSNotifyCreateOperationRegion((__int64)v4, v2, v3);
+            ThermalZone = OSNotifyCreateOperationRegion((__int64)v2);
           }
         }
         else
         {
-          ThermalZone = OSNotifyCreateDevice((__int64)v4, 0x20000000000uLL);
+          ThermalZone = OSNotifyCreateDevice((__int64)v2, 0x20000000000uLL);
         }
         if ( ThermalZone < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          LODWORD(v12) = (_DWORD)v4;
-          LODWORD(v11) = ThermalZone;
+          LODWORD(v10) = (_DWORD)v2;
+          LODWORD(v9) = ThermalZone;
           WPP_RECORDER_SF_DD(
             WPP_GLOBAL_Control->AutoLogContext,
             2u,
             0x16u,
             0x18u,
             (LPGUID)&WPP_a066bce47e7f3a3d1099cda73e5d7dd3_Traceguids,
-            v11,
-            v12);
+            v9,
+            v10);
         }
       }
     }

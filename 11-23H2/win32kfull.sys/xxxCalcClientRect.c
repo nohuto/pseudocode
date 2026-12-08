@@ -183,7 +183,7 @@ LABEL_99:
 LABEL_100:
     if ( (v14 & 0x200A0381) != 0 || (v17 & 0xC40000) != 0 )
     {
-      WindowMargins::CheckForChanges((struct tagWND *)a1, 1LL);
+      WindowMargins::CheckForChanges((struct tagWND *)a1, 1);
     }
   }
 LABEL_7:
@@ -238,7 +238,7 @@ LABEL_104:
 LABEL_109:
   if ( (v26 & 0xC40000) != 0 || (v23 & 0x200A0381) != 0 )
   {
-    WindowMargins::CheckForChanges((struct tagWND *)a1, 1LL);
+    WindowMargins::CheckForChanges((struct tagWND *)a1, 1);
   }
 LABEL_11:
   v27 = a1[5];
@@ -284,7 +284,7 @@ LABEL_113:
 LABEL_118:
             if ( (v64 & 0xC40000) != 0 || (v61 & 0x200A0381) != 0 )
             {
-              WindowMargins::CheckForChanges((struct tagWND *)a1, 1LL);
+              WindowMargins::CheckForChanges((struct tagWND *)a1, 1);
             }
             goto LABEL_70;
           }

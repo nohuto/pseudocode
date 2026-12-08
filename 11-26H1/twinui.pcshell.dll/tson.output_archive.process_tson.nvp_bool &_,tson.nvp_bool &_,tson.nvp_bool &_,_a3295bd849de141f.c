@@ -16,10 +16,8 @@ char __fastcall tson::output_archive::process<tson::nvp<bool &>,tson::nvp<bool &
         __int64 *a5,
         __int64 a6)
 {
-  __int64 v9; // r9
-
   tson::output_archive::process<tson::nvp<bool &>>(a1, a2);
   tson::output_archive::process<tson::nvp<bool &>>(a1, a3);
   tson::output_archive::process<tson::nvp<bool &>>(a1, a4);
-  return tson::output_archive::process<tson::nvp<long &>,tson::nvp<std::wstring &>>(a1, a5, a6, v9);
+  return tson::output_archive::process<tson::nvp<long &>,tson::nvp<std::wstring &>>(a1, a5, a6);
 }

@@ -30,7 +30,7 @@ errno_t __cdecl strncat_s(char *Destination, rsize_t SizeInBytes, const char *So
     if ( SizeInBytes )
     {
 LABEL_4:
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return 22;
     }
     return 0;
@@ -45,7 +45,7 @@ LABEL_11:
     v7 = 22;
 LABEL_28:
     *v5 = 0;
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return v7;
   }
   while ( *Destination )

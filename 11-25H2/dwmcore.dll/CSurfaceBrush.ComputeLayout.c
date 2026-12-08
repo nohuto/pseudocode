@@ -754,12 +754,12 @@ LABEL_58:
         wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
           &v110[1],
           v50[2]);
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v110[1], 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v110[1]) )
         {
           EnterCriticalSection((LPCRITICAL_SECTION)(v110[1] + 16LL));
         }
         CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v50);
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v110[1], 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v110[1]) )
         {
           LeaveCriticalSection((LPCRITICAL_SECTION)(v110[1] + 16LL));
         }

@@ -34,20 +34,17 @@ __int64 __fastcall HitTestScrollBar(struct tagWND *a1, int a2, struct tagPOINT a
   int v21; // eax
   unsigned int v22; // edi
   char v23; // si
-  __int64 v24; // rax
-  __int64 v25; // rdx
-  __int64 v26; // r8
-  void *v27; // r9
-  __int64 v28; // [rsp+20h] [rbp-108h]
-  __int64 v29; // [rsp+28h] [rbp-100h]
-  __int64 v30; // [rsp+30h] [rbp-F8h]
-  __int64 v31; // [rsp+38h] [rbp-F0h]
-  int v32[34]; // [rsp+A0h] [rbp-88h] BYREF
-  char v36; // [rsp+148h] [rbp+20h]
+  void *v24; // r9
+  __int64 v25; // [rsp+20h] [rbp-108h]
+  __int64 v26; // [rsp+28h] [rbp-100h]
+  __int64 v27; // [rsp+30h] [rbp-F8h]
+  __int64 v28; // [rsp+38h] [rbp-F0h]
+  int v29[34]; // [rsp+A0h] [rbp-88h] BYREF
+  char v33; // [rsp+148h] [rbp+20h]
 
   v3 = a2;
   v4 = (__int64 *)a1;
-  memset_0(v32, 0, 0x40uLL);
+  memset_0(v29, 0, 0x40uLL);
   v5 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
@@ -55,7 +52,7 @@ __int64 __fastcall HitTestScrollBar(struct tagWND *a1, int a2, struct tagPOINT a
   {
     v6 = 0;
   }
-  v36 = v6;
+  v33 = v6;
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
     || (v7 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
   {
@@ -69,13 +66,13 @@ __int64 __fastcall HitTestScrollBar(struct tagWND *a1, int a2, struct tagPOINT a
     y = a3.y;
     WPP_RECORDER_AND_TRACE_SF_qldddddddd(
       WPP_GLOBAL_Control->Logger,
-      v36,
+      v33,
       v7,
       *(void **)(UserSessionState + 56744),
-      v28,
-      v29,
-      v30,
-      v31);
+      v25,
+      v26,
+      v27,
+      v28);
     v9 = v4 + 5;
     v4 = (__int64 *)a1;
   }
@@ -124,19 +121,19 @@ __int64 __fastcall HitTestScrollBar(struct tagWND *a1, int a2, struct tagPOINT a
   }
   else
   {
-    CalcSBStuff((const struct tagWND *)v4, v32, v3);
+    CalcSBStuff((const struct tagWND *)v4, v29, v3);
     v21 = v13;
     if ( !v3 )
     {
       v21 = v12;
     }
-    if ( v21 >= v32[9] )
+    if ( v21 >= v29[9] )
     {
-      if ( v21 < v32[10] )
+      if ( v21 < v29[10] )
       {
-        if ( v21 >= v32[13] )
+        if ( v21 >= v29[13] )
         {
-          v22 = (v21 < v32[12]) + 63;
+          v22 = (v21 < v29[12]) + 63;
         }
         else
         {
@@ -161,9 +158,9 @@ __int64 __fastcall HitTestScrollBar(struct tagWND *a1, int a2, struct tagPOINT a
     v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v24 = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
-      GetHitTestCodeString(v22, v25, v26, *(_QWORD *)(v24 + 56744));
-      WPP_RECORDER_AND_TRACE_SF_qddsdddd(WPP_GLOBAL_Control->Logger, v5, v23, v27, v28, v29, v30, v31);
+      W32GetUserSessionState(WPP_GLOBAL_Control, v20);
+      GetHitTestCodeString(v22);
+      WPP_RECORDER_AND_TRACE_SF_qddsdddd(WPP_GLOBAL_Control->Logger, v5, v23, v24, v25, v26, v27, v28);
     }
     return v22;
   }

@@ -53,26 +53,24 @@ PRUNTIME_FUNCTION __fastcall MiInitializeLoadedModuleList(__int64 a1)
   unsigned __int64 LoadedModuleImageAdditionalTablesAddress; // rax
   int v14; // esi
   unsigned __int64 v15; // rbx
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  int v18; // eax
+  int v16; // eax
   int ImageInternal; // eax
   struct _LIST_ENTRY *Blink; // rbx
   __int64 *i; // rbx
   PVOID *j; // rbx
-  __int64 v23; // rdx
-  PVOID v24; // rdi
-  _QWORD *v25; // rax
-  int v26; // eax
+  __int64 v21; // rdx
+  PVOID v22; // rdi
+  _QWORD *v23; // rax
+  int v24; // eax
   PVOID *k; // rbx
-  int v29; // [rsp+30h] [rbp-99h] BYREF
+  int v27; // [rsp+30h] [rbp-99h] BYREF
   ULONG_PTR BugCheckParameter3; // [rsp+38h] [rbp-91h] BYREF
-  __int128 v31; // [rsp+40h] [rbp-89h] BYREF
-  __int64 v32; // [rsp+50h] [rbp-79h]
-  _BYTE v33[112]; // [rsp+60h] [rbp-69h] BYREF
+  __int128 v29; // [rsp+40h] [rbp-89h] BYREF
+  __int64 v30; // [rsp+50h] [rbp-79h]
+  _BYTE v31[112]; // [rsp+60h] [rbp-69h] BYREF
   unsigned __int64 retaddr; // [rsp+128h] [rbp+5Fh]
 
-  v29 = 0;
+  v27 = 0;
   BugCheckParameter3 = 0LL;
   if ( (unsigned __int64)&PsLoadedModuleResource < 0xFFFF800000000000uLL
     || MmDeterminePoolType((unsigned __int64)&PsLoadedModuleResource) == 256 )
@@ -137,7 +135,7 @@ PRUNTIME_FUNCTION __fastcall MiInitializeLoadedModuleList(__int64 a1)
       goto LABEL_50;
     }
     v12 = BugCheckParameter3;
-    MiUpdateDriverLoadInProgress(BugCheckParameter3, (_QWORD *)v9, 0x10000000LL, 2);
+    MiUpdateDriverLoadInProgress(BugCheckParameter3, (_QWORD *)v9, 0x10000000, 2);
     MmReleaseLoadLock(Lock);
     *(_QWORD *)(v9 + 144) = v12;
     *(_DWORD *)(v12 + 184) |= 2u;
@@ -147,28 +145,28 @@ PRUNTIME_FUNCTION __fastcall MiInitializeLoadedModuleList(__int64 a1)
     }
     if ( *(PVOID *)(v12 + 48) == PsNtosImageBase && (MiFlags & 0x100000) == 0 )
     {
-      LoadedModuleImageAdditionalTablesAddress = MmGetLoadedModuleImageAdditionalTablesAddress(v12, &v29);
+      LoadedModuleImageAdditionalTablesAddress = MmGetLoadedModuleImageAdditionalTablesAddress(v12, &v27);
       if ( LoadedModuleImageAdditionalTablesAddress )
       {
-        v14 = v29 + LoadedModuleImageAdditionalTablesAddress - *(_DWORD *)(v12 + 48);
+        v14 = v27 + LoadedModuleImageAdditionalTablesAddress - *(_DWORD *)(v12 + 48);
       }
       else
       {
         v14 = *(_DWORD *)(v12 + 64);
       }
       v15 = *(_QWORD *)(v12 + 48);
-      v32 = 0LL;
-      v31 = 0LL;
-      RtlpxLookupFunctionTable(v15, (__int64)&v31);
-      xmmword_141200030 = v31;
-      HIDWORD(qword_141200040) = HIDWORD(v32);
+      v30 = 0LL;
+      v29 = 0LL;
+      RtlpxLookupFunctionTable(v15, (__int64)&v29);
+      xmmword_141200030 = v29;
+      HIDWORD(qword_141200040) = HIDWORD(v30);
       LODWORD(qword_141200040) = v14;
-      RtlRemoveInvertedFunctionTable(v15, v16, v17);
+      RtlRemoveInvertedFunctionTable(v15);
     }
     if ( v8 && (*(_DWORD *)(v12 + 104) & 0x800000) == 0 )
     {
-      v18 = MiCaptureBootDriverRetpolineInfo(*(PVOID *)(v12 + 48), *(unsigned int *)(v12 + 64), (_QWORD *)(v12 + 280));
-      if ( (int)(v18 + 0x80000000) >= 0 && v18 != -1073741637 )
+      v16 = MiCaptureBootDriverRetpolineInfo(*(PVOID *)(v12 + 48), *(unsigned int *)(v12 + 64), (_QWORD *)(v12 + 280));
+      if ( (int)(v16 + 0x80000000) >= 0 && v16 != -1073741637 )
       {
         goto LABEL_50;
       }
@@ -206,19 +204,19 @@ LABEL_50:
   {
     if ( (*((_DWORD *)j + 46) & 0x80u) == 0 )
     {
-      v23 = (__int64)j[31];
-      if ( v23 )
+      v21 = (__int64)j[31];
+      if ( v21 )
       {
-        v24 = j[17];
-        if ( v24 != (PVOID)1 )
+        v22 = j[17];
+        if ( v22 != (PVOID)1 )
         {
-          v25 = MiAddEntryToImportList((__int64 *)j[17], v23);
-          if ( !v25 )
+          v23 = MiAddEntryToImportList((__int64 *)j[17], v21);
+          if ( !v23 )
           {
             goto LABEL_50;
           }
-          j[17] = v25;
-          MiFreeLoadedImportList(v24);
+          j[17] = v23;
+          MiFreeLoadedImportList(v22);
         }
       }
     }
@@ -227,11 +225,11 @@ LABEL_50:
   MiEnumerateSystemImages((__int64)MiConfigureDriverProxyState, 0LL, 0);
   if ( (MiFlags & 0x100000) != 0 || (KiSpeculationFeatures & 0x20000000000LL) != 0 && (MiFlags & 0x10000) != 0 )
   {
-    memset_0(v33, 0, 0x68uLL);
-    v26 = VslpEnterIumSecureMode(2u, 216, 0, (__int64)v33);
-    if ( v26 < 0 )
+    memset_0(v31, 0, 0x68uLL);
+    v24 = VslpEnterIumSecureMode(2u, 216, 0, (__int64)v31);
+    if ( v24 < 0 )
     {
-      KeBugCheckEx(0x422u, v26, 0LL, 2uLL, 0LL);
+      KeBugCheckEx(0x422u, v24, 0LL, 2uLL, 0LL);
     }
   }
   if ( (MiFlags & 0x10000) != 0 )

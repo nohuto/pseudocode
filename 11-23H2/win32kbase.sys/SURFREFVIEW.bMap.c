@@ -13,7 +13,7 @@ __int64 __fastcall SURFREFVIEW::bMap(SURFREFVIEW *this, struct _SURFOBJ *a2)
   if ( a2 )
   {
     *(_QWORD *)this = (char *)a2 - 24;
-    v3 = SURFACE::Map((__int64)&a2[-1].pvScan0, (__int64)this, 0LL);
+    v3 = SURFACE::Map((__int64)&a2[-1].pvScan0);
     *((_DWORD *)this + 2) = v3;
     if ( v3 != 2 )
     {

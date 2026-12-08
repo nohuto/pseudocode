@@ -8,6 +8,6 @@
 
 __int64 IopSymlinkRegistryInitCallback()
 {
-  IopSymlinkRegistryCallback(0LL);
+  IopSymlinkRegistryCallback();
   return 0LL;
 }

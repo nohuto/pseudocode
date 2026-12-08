@@ -69,7 +69,7 @@ void __fastcall TaskViewFrame::UpdateWorkAreaAsync__ResumeCoro_1(__int64 a1)
              a1 + 32,
              (__int64)CurrentAsync);
       *(_QWORD *)(a1 + 240) = v6;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v6) )
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
 LABEL_7:
         v7 = (winrt::Windows::Foundation::IUnknown *)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>>::await_resume(

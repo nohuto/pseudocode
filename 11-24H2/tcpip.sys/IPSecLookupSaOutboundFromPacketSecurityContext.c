@@ -28,42 +28,39 @@ __int64 __fastcall IPSecLookupSaOutboundFromPacketSecurityContext(
   __int64 v11; // rsi
   volatile signed __int32 **v12; // r12
   _DWORD *v13; // r13
-  int v14; // ecx
   KIRQL CurrentIrql; // bl
-  __int64 v16; // rcx
-  __int128 v17; // xmm0
-  __int64 v18; // r14
-  __int128 v19; // xmm0
-  __int128 v20; // xmm1
-  __int64 v21; // r9
-  __int64 v22; // rcx
+  __int64 v15; // rcx
+  __int128 v16; // xmm0
+  __int64 v17; // r14
+  __int128 v18; // xmm0
+  __int128 v19; // xmm1
+  __int64 v20; // r9
+  __int64 v21; // rcx
   __int64 matched; // r14
-  __int128 *v24; // r15
-  __int64 v25; // rax
-  _DWORD *v26; // rcx
-  int v28; // ecx
-  __int64 v29; // rcx
-  _OWORD *v30; // rbx
-  __int128 v31; // xmm1
-  __int128 v32; // xmm0
-  __int128 v33; // xmm1
-  __int64 v34; // rcx
-  __int64 v35; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v36; // [rsp+68h] [rbp-98h]
+  __int128 *v23; // r15
+  __int64 v24; // rax
+  _DWORD *v25; // rcx
+  int v27; // ecx
+  __int64 v28; // rcx
+  _OWORD *v29; // rbx
+  __int128 v30; // xmm1
+  __int128 v31; // xmm0
+  __int128 v32; // xmm1
+  __int64 v33; // rcx
+  __int64 v34; // [rsp+68h] [rbp-98h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+78h] [rbp-88h] BYREF
-  __int128 v38[4]; // [rsp+90h] [rbp-70h] BYREF
-  _OWORD v39[8]; // [rsp+D0h] [rbp-30h] BYREF
+  __int128 v36[4]; // [rsp+90h] [rbp-70h] BYREF
+  _OWORD v37[8]; // [rsp+D0h] [rbp-30h] BYREF
   _LOCK_STATE_EX LockState; // [rsp+168h] [rbp+68h] BYREF
-  __int128 *v42; // [rsp+170h] [rbp+70h]
+  __int128 *v40; // [rsp+170h] [rbp+70h]
 
   *(_WORD *)&LockState.OldIrql = 0;
   LockState.Flags = 0;
-  v42 = 0LL;
+  v40 = 0LL;
   v11 = 0LL;
-  memset(v38, 0, sizeof(v38));
+  memset(v36, 0, sizeof(v36));
   v12 = a6;
-  v35 = 0LL;
-  v36 = 0LL;
+  v34 = 0LL;
   *a4 = 0LL;
   *v12 = 0LL;
   *a3 = 0;
@@ -75,56 +72,55 @@ __int64 __fastcall IPSecLookupSaOutboundFromPacketSecurityContext(
     *a3 = 1;
     return v11;
   }
-  v14 = *(_DWORD *)a2 & 8;
-  if ( v14 )
+  if ( (*(_DWORD *)a2 & 8) != 0 )
   {
-    v36 = *(_QWORD *)(a2 + 520);
+    v34 = *(_QWORD *)(a2 + 520);
   }
-  *v13 = v14 != 0;
-  *a3 = IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)a2, (__int64)&v35);
+  *v13 = (*(_DWORD *)a2 & 8) != 0;
+  *a3 = IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)a2);
   CurrentIrql = KeGetCurrentIrql();
   NdisAcquireRWLockRead(gIPsecHashtableLock, &LockState, 0);
   if ( CurrentIrql != 2 && gWfpPerProContext )
   {
-    v16 = *(_QWORD *)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
-    *(_QWORD *)(v16 + 8) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-    *(_DWORD *)v16 = 4;
+    v15 = *(_QWORD *)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
+    *(_QWORD *)(v15 + 8) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+    *(_DWORD *)v15 = 4;
   }
   if ( *a3 )
   {
-    v17 = *(_OWORD *)(a2 + 8);
-    v18 = *(_QWORD *)(a2 + 96);
+    v16 = *(_OWORD *)(a2 + 8);
+    v17 = *(_QWORD *)(a2 + 96);
     LODWORD(a6) = 0;
-    v38[0] = v17;
+    v36[0] = v16;
     a5 = 0LL;
-    v19 = *(_OWORD *)(a2 + 40);
-    v38[1] = *(_OWORD *)(a2 + 24);
-    v38[2] = v19;
-    v20 = *(_OWORD *)(a2 + 56);
+    v18 = *(_OWORD *)(a2 + 40);
+    v36[1] = *(_OWORD *)(a2 + 24);
+    v36[2] = v18;
+    v19 = *(_OWORD *)(a2 + 56);
     memset(&LockHandle, 0, sizeof(LockHandle));
-    v38[3] = v20;
-    if ( v18 )
+    v36[3] = v19;
+    if ( v17 )
     {
-      AleAcquireEndpointLockEx((PKSPIN_LOCK)v18, &LockHandle, (__int64)"IPsecGetSpecificTuplesFromEndptIfAvail");
-      v28 = *(_DWORD *)(v18 + 204) - (_DWORD)a5;
-      if ( !v28 )
+      AleAcquireEndpointLockEx((PKSPIN_LOCK)v17, &LockHandle, (__int64)"IPsecGetSpecificTuplesFromEndptIfAvail");
+      v27 = *(_DWORD *)(v17 + 204) - (_DWORD)a5;
+      if ( !v27 )
       {
-        v28 = *(unsigned __int16 *)(v18 + 208) - (unsigned __int16)a5;
+        v27 = *(unsigned __int16 *)(v17 + 208) - (unsigned __int16)a5;
       }
-      if ( v28 )
+      if ( v27 )
       {
-        DWORD1(v38[3]) = *(_DWORD *)(v18 + 204);
-        WORD4(v38[3]) = *(_WORD *)(v18 + 208);
+        DWORD1(v36[3]) = *(_DWORD *)(v17 + 204);
+        WORD4(v36[3]) = *(_WORD *)(v17 + 208);
         LODWORD(a6) = 1;
       }
-      AleReleaseEndpointLock(v18, &LockHandle);
+      AleReleaseEndpointLock(v17, &LockHandle);
     }
-    v21 = *(_QWORD *)(a2 + 96);
-    v42 = v38;
-    matched = IPSecDetermineSaMatchOutbound(v35, v38, (int)a6, v21, 0LL, 0, 1, (_OWORD *)(a2 + 424), 1, 0LL, a4);
+    v20 = *(_QWORD *)(a2 + 96);
+    v40 = v36;
+    matched = IPSecDetermineSaMatchOutbound(0LL, v36, (int)a6, v20, 0LL, 0, 1, (_OWORD *)(a2 + 424), 1, 0LL, a4);
     if ( !matched )
     {
-      IPSecRefOffloadParams(v22, *a4);
+      IPSecRefOffloadParams(v21, *a4);
       *(_QWORD *)(a2 + 88) = *a4;
     }
   }
@@ -140,18 +136,18 @@ __int64 __fastcall IPSecLookupSaOutboundFromPacketSecurityContext(
   {
     *v13 = 0;
 LABEL_12:
-    v24 = v42;
-    v25 = 0LL;
+    v23 = v40;
+    v24 = 0LL;
     goto LABEL_13;
   }
   if ( (*(_DWORD *)a2 & 2) != 0 && (*(_DWORD *)a2 & 0x80000) != 0 && !IPSecIsPacketTunnelSendInjected((__int64)a1) )
   {
-    v29 = *(_QWORD *)(a2 + 616);
-    if ( v29 )
+    v28 = *(_QWORD *)(a2 + 616);
+    if ( v28 )
     {
-      if ( (*(_DWORD *)(v29 + 508) & 0x40) != 0 )
+      if ( (*(_DWORD *)(v28 + 508) & 0x40) != 0 )
       {
-        *v12 = (volatile signed __int32 *)v29;
+        *v12 = (volatile signed __int32 *)v28;
       }
     }
   }
@@ -159,14 +155,14 @@ LABEL_12:
   {
     goto LABEL_12;
   }
-  v24 = (__int128 *)(a2 + 528);
-  v30 = a7;
+  v23 = (__int128 *)(a2 + 528);
+  v29 = a7;
   if ( (*(_DWORD *)a2 & 0x10000000) != 0 && !IPSecIsPacketTunnelSendInjected((__int64)a1) )
   {
-    memset(v39, 0, 0x40uLL);
+    memset(v37, 0, 0x40uLL);
     if ( (*(_DWORD *)a2 & 0x80000) != 0 )
     {
-      v11 = IPSecFwParseTunneledInnerPkt5Tulple(a1, a2, v39);
+      v11 = IPSecFwParseTunneledInnerPkt5Tulple(a1, a2, v37);
       if ( v11 )
       {
 LABEL_30:
@@ -176,27 +172,27 @@ LABEL_30:
         {
           WPP_SF_(WPP_GLOBAL_Control->Logger, 0x19u, (__int64)&WPP_6b1a9aedeef7321e6d9ac73cf931f1cb_Traceguids);
         }
-        IPSecTraceFilter(v24, 4u);
+        IPSecTraceFilter(v23, 4u);
         return v11;
       }
-      v31 = v39[1];
-      *v30 = v39[0];
-      v32 = v39[2];
-      v30[1] = v31;
-      v33 = v39[3];
-      v30[2] = v32;
+      v30 = v37[1];
+      *v29 = v37[0];
+      v31 = v37[2];
+      v29[1] = v30;
+      v32 = v37[3];
+      v29[2] = v31;
     }
     else
     {
-      *v30 = *(_OWORD *)(a2 + 8);
-      v30[1] = *(_OWORD *)(a2 + 24);
-      v30[2] = *(_OWORD *)(a2 + 40);
-      v33 = *(_OWORD *)(a2 + 56);
+      *v29 = *(_OWORD *)(a2 + 8);
+      v29[1] = *(_OWORD *)(a2 + 24);
+      v29[2] = *(_OWORD *)(a2 + 40);
+      v32 = *(_OWORD *)(a2 + 56);
     }
-    v30[3] = v33;
+    v29[3] = v32;
   }
-  v25 = IPSecDetermineSaMatchOutbound(
-          v36,
+  v24 = IPSecDetermineSaMatchOutbound(
+          v34,
           (__int128 *)(a2 + 528),
           0,
           *(_QWORD *)(a2 + 96),
@@ -205,11 +201,11 @@ LABEL_30:
           0,
           (_OWORD *)(a2 + 424),
           *(_DWORD *)(a2 + 608),
-          v30,
+          v29,
           v12);
-  if ( !v25 )
+  if ( !v24 )
   {
-    IPSecRefOffloadParams(v34, *v12);
+    IPSecRefOffloadParams(v33, *v12);
     *(_QWORD *)(a2 + 616) = *v12;
   }
 LABEL_13:
@@ -217,16 +213,16 @@ LABEL_13:
   {
     v11 = matched;
   }
-  else if ( v25 )
+  else if ( v24 )
   {
-    v11 = v25;
+    v11 = v24;
   }
   if ( gWfpPerProContext )
   {
-    v26 = *(_DWORD **)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
-    if ( *v26 == 4 )
+    v25 = *(_DWORD **)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
+    if ( *v25 == 4 )
     {
-      *v26 = 0;
+      *v25 = 0;
     }
   }
   NdisReleaseRWLock(gIPsecHashtableLock, &LockState);

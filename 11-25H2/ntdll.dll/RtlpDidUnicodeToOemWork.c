@@ -23,7 +23,7 @@ char __fastcall RtlpDidUnicodeToOemWork(__int64 a1)
   __int64 v12; // rsi
   signed __int32 v13[14]; // [rsp+0h] [rbp-38h] BYREF
 
-  if ( (unsigned __int8)RtlpIsUtf8Process(a1) )
+  if ( RtlpIsUtf8Process() )
   {
     return 1;
   }

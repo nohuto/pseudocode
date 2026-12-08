@@ -34,7 +34,7 @@ __int64 __fastcall MiAllocateEntireImageFileExtents(
   v9 = (__rdtsc() >> 4) & 7 | 8;
   while ( v9 )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, 16LL * (v9 - 1) + 24, 893806925LL, CurrentProcessorColor | 0x80000000);
     v12 = PoolMm;
     if ( PoolMm )

@@ -34,7 +34,6 @@ __int64 __fastcall CAudioSrv::VAD_AudiosrvServiceStop(CAudioSrv *this)
   CSerialWorkQueue *v10; // rax
   AudioSessionManagerProvider *v11; // rcx
   void *v12; // rbx
-  __int64 v13; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   v2 = WPP_GLOBAL_Control;
@@ -124,7 +123,7 @@ __int64 __fastcall CAudioSrv::VAD_AudiosrvServiceStop(CAudioSrv *this)
   {
     (*(void (__fastcall **)(struct IEndpointResourceManagerProvider *))(*(_QWORD *)g_CustomEndpointResourceManagerProvider
                                                                       + 32LL))(g_CustomEndpointResourceManagerProvider);
-    wil::com_ptr_t<IEndpointResourceManagerProvider,wil::err_returncode_policy>::reset(v13);
+    wil::com_ptr_t<IEndpointResourceManagerProvider,wil::err_returncode_policy>::reset();
   }
   if ( g_pVolumeProvider )
   {

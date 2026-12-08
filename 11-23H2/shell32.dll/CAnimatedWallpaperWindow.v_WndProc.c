@@ -91,10 +91,7 @@ __int64 __fastcall CAnimatedWallpaperWindow::v_WndProc(
       {
         v17 = StartMenuColor::ApplyLuminanceCap((StartMenuColor *)(ColorizationColorAtTime & 0xFF000000 | ((unsigned __int8)ColorizationColorAtTime << 16) | BYTE2(ColorizationColorAtTime) | (BYTE1(ColorizationColorAtTime) << 8)));
         pblend = (BLENDFUNCTION)v17;
-        SetDwmColorizationColor(
-          v17 & 0xFF000000 | ((unsigned __int8)v17 << 16) | BYTE2(v17) | (BYTE1(v17) << 8),
-          (unsigned __int8)v17 << 16,
-          BYTE2(v17));
+        SetDwmColorizationColor(v17 & 0xFF000000 | ((unsigned __int8)v17 << 16) | BYTE2(v17) | (BYTE1(v17) << 8));
         if ( *((_DWORD *)v7 + 39) )
         {
           if ( pblend )

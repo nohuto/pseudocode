@@ -42,7 +42,7 @@ void __fastcall CCursorSizes::zzzUpdateGlobalCursorSize(CCursorSizes *this, cons
     }
     CPushLock::ReleaseLock(v3);
   }
-  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v12, (__int64)a2);
+  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v12);
   v7 = MonitorFromPoint(*a2, 1u, 0x12u);
   if ( v7 )
   {

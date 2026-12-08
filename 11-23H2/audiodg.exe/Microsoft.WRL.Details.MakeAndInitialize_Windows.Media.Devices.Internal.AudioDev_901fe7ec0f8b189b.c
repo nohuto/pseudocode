@@ -71,8 +71,7 @@ LABEL_7:
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Microsoft::WRL::FtmBase>::CanCastTo(
                   (__int64)&v5[1],
-                  v10,
-                  a1);
+                  v10);
     if ( CanCastTo >= 0 )
     {
       goto LABEL_7;

@@ -80,7 +80,7 @@ __int64 __fastcall EtwpClearSessionAndUnreferenceEntry(int a1, __int64 a2, char 
   v7 = 0LL;
   --CurrentThread->KernelApcDisable;
   v8 = 0;
-  v9 = KeAbPreAcquire(a2 + 664, 0LL, 0LL);
+  v9 = KeAbPreAcquire(a2 + 664, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
   {
@@ -164,7 +164,7 @@ __int64 __fastcall EtwpClearSessionAndUnreferenceEntry(int a1, __int64 a2, char 
       v28 = KeGetCurrentThread();
       --v28->KernelApcDisable;
       v29 = (unsigned __int64 *)(v24[2] + 664LL);
-      v30 = KeAbPreAcquire((__int64)v29, 0LL, 0LL);
+      v30 = KeAbPreAcquire((__int64)v29, 0LL);
       v31 = v30;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v29, 0LL) )
       {

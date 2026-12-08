@@ -41,56 +41,55 @@ void __fastcall CcScheduleReadAheadNuma(
   __int64 v14; // r11
   __int64 v15; // rbx
   unsigned int v16; // r12d
-  int Pattern; // eax
-  int *v18; // r11
-  int v19; // r14d
-  KIRQL v20; // dl
-  KSPIN_LOCK *v21; // rcx
-  __int64 v22; // r10
-  signed __int64 v23; // rcx
-  __int64 v24; // rdx
-  int v25; // r8d
-  unsigned int v26; // ecx
-  int v27; // ebx
-  __int64 v28; // r8
-  __int64 v29; // rdx
-  __int64 v30; // r8
-  PSLIST_ENTRY v31; // rbx
-  __int64 v32; // rax
+  int *v17; // r11
+  int Pattern; // r14d
+  KIRQL v19; // dl
+  KSPIN_LOCK *v20; // rcx
+  __int64 v21; // r10
+  signed __int64 v22; // rcx
+  __int64 v23; // rdx
+  int v24; // r8d
+  unsigned int v25; // ecx
+  int v26; // ebx
+  __int64 v27; // r8
+  __int64 v28; // rdx
+  __int64 v29; // r8
+  PSLIST_ENTRY v30; // rbx
+  __int64 v31; // rax
+  unsigned __int64 v32; // rcx
   unsigned __int64 v33; // rcx
-  unsigned __int64 v34; // rcx
-  KIRQL v35; // al
+  KIRQL v34; // al
+  __int64 v35; // [rsp+40h] [rbp-88h]
   __int64 v36; // [rsp+40h] [rbp-88h]
   __int64 v37; // [rsp+40h] [rbp-88h]
-  __int64 v38; // [rsp+40h] [rbp-88h]
-  __int64 v39; // [rsp+48h] [rbp-80h]
-  __int64 v40; // [rsp+50h] [rbp-78h] BYREF
-  __int64 v41; // [rsp+58h] [rbp-70h]
+  __int64 v38; // [rsp+48h] [rbp-80h]
+  __int64 v39; // [rsp+50h] [rbp-78h] BYREF
+  __int64 v40; // [rsp+58h] [rbp-70h]
   PKSPIN_LOCK SpinLock; // [rsp+60h] [rbp-68h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+68h] [rbp-60h] BYREF
   KIRQL NewIrql; // [rsp+D0h] [rbp+8h]
-  int v46; // [rsp+E0h] [rbp+18h]
-  int v47; // [rsp+E8h] [rbp+20h]
+  int v45; // [rsp+E0h] [rbp+18h]
+  int v46; // [rsp+E8h] [rbp+20h]
 
-  v46 = a3;
+  v45 = a3;
   Next = (__int64)Object[3].Next;
   CurrentNumaNode = a5;
-  v40 = 0LL;
+  v39 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   CurrentThread = a4;
   v9 = a3;
-  v47 = 0;
-  v39 = 0LL;
+  v46 = 0;
+  v38 = 0LL;
   v11 = *(_QWORD *)(*((_QWORD *)&Object[2].Next + 1) + 8LL);
-  v41 = 0LL;
+  v40 = 0LL;
   if ( v11 )
   {
-    v22 = *(_QWORD *)(v11 + 536);
-    v39 = v22;
-    v41 = *(_QWORD *)(v11 + 600);
+    v21 = *(_QWORD *)(v11 + 536);
+    v38 = v21;
+    v40 = *(_QWORD *)(v11 + 600);
     if ( !a5 )
     {
-      CurrentNumaNode = CcGetCurrentNumaNode(v22, v11);
+      CurrentNumaNode = CcGetCurrentNumaNode(v21, v11);
     }
   }
   if ( !a4 )
@@ -106,7 +105,7 @@ void __fastcall CcScheduleReadAheadNuma(
     && CcCanIWriteStreamEx(v13, v14, (__int64)Object, 0x1000000u, 0, 4, 0LL)
     && !*(_BYTE *)(CurrentNumaNode + 196) )
   {
-    v36 = v9;
+    v35 = v9;
     v15 = v9 + *(_QWORD *)a2;
     v16 = ~*(_DWORD *)(Next + 4) & (*(_DWORD *)(Next + 4) + v9);
     SpinLock = (PKSPIN_LOCK)(Next + 80);
@@ -116,7 +115,6 @@ void __fastcall CcScheduleReadAheadNuma(
       *(_DWORD *)Next |= 0x20000u;
     }
     Pattern = CcDetermineReadPattern(Next, a2);
-    v19 = Pattern;
     switch ( Pattern )
     {
       case 0:
@@ -126,118 +124,114 @@ void __fastcall CcScheduleReadAheadNuma(
         goto LABEL_16;
       case 1:
       case 2:
-        v23 = *(_QWORD *)(Next + 64);
-        v24 = 2 * v16;
-        if ( v15 + v36 + v24 < v23 )
+        v22 = *(_QWORD *)(Next + 64);
+        v23 = 2 * v16;
+        if ( v15 + v35 + v23 < v22 )
         {
           goto LABEL_16;
         }
-        v37 = *(_QWORD *)(Next + 64);
+        v36 = *(_QWORD *)(Next + 64);
         *(_QWORD *)(Next + 56) = v15 & 0xFFFFFFFFFFFFF000uLL;
-        if ( (__int64)(v15 & 0xFFFFFFFFFFFFF000uLL) >= v23 )
+        if ( (__int64)(v15 & 0xFFFFFFFFFFFFF000uLL) >= v22 )
         {
-          v37 = -(__int64)v16 & (v16 + v15 - 1);
+          v36 = -(__int64)v16 & (v16 + v15 - 1);
         }
-        v25 = v16;
-        v26 = *(_DWORD *)(Next + 48) + 1;
-        *(_DWORD *)(Next + 48) = v26;
-        if ( Pattern == 1 || v26 >= 3 )
+        v24 = v16;
+        v25 = *(_DWORD *)(Next + 48) + 1;
+        *(_DWORD *)(Next + 48) = v25;
+        if ( Pattern == 1 || v25 >= 3 )
         {
-          v25 = v24;
+          v24 = v23;
         }
-        v27 = v46;
-        v28 = (unsigned int)(v37 - *(_DWORD *)(Next + 56) + v25);
-        if ( v26 >= 3 )
+        v26 = v45;
+        v27 = (unsigned int)(v36 - *(_DWORD *)(Next + 56) + v24);
+        if ( v25 >= 3 )
         {
-          v32 = *(unsigned int *)(Next + 92);
-          if ( (_DWORD)v32 )
+          v31 = *(unsigned int *)(Next + 92);
+          if ( (_DWORD)v31 )
           {
-            v33 = v32 * v46 * v26;
-            v24 = (v33 * (unsigned __int128)0x47AE147AE147AE15uLL) >> 64;
-            v34 = v33 / 0x64;
-            if ( v34 > 0xFFFFFFFF )
+            v32 = v31 * v45 * v25;
+            v23 = (v32 * (unsigned __int128)0x47AE147AE147AE15uLL) >> 64;
+            v33 = v32 / 0x64;
+            if ( v33 > 0xFFFFFFFF )
             {
-              v34 = 0xFFFFFFFFLL;
+              v33 = 0xFFFFFFFFLL;
             }
-            if ( v34 > (unsigned int)v28 )
+            if ( v33 > (unsigned int)v27 )
             {
-              v28 = (unsigned int)v34;
+              v27 = (unsigned int)v33;
             }
           }
         }
         break;
       case 3:
-        v38 = 2LL * *(_QWORD *)v18 - *(_QWORD *)(Next + 32);
-        if ( v38 < 0 )
+        v37 = 2LL * *(_QWORD *)v17 - *(_QWORD *)(Next + 32);
+        if ( v37 < 0 )
         {
           goto LABEL_16;
         }
-        v24 = 4294963200LL;
-        v27 = (v38 & 0xFFF) + v46;
-        LODWORD(v38) = v38 & 0xFFFFF000;
-        v46 = v27;
-        *(_QWORD *)(Next + 56) = v38;
-        v28 = (v27 + 4095) & 0xFFFFF000;
+        v23 = 4294963200LL;
+        v26 = (v37 & 0xFFF) + v45;
+        LODWORD(v37) = v37 & 0xFFFFF000;
+        v45 = v26;
+        *(_QWORD *)(Next + 56) = v37;
+        v27 = (v26 + 4095) & 0xFFFFF000;
         break;
       default:
         goto LABEL_16;
     }
-    v47 = 1;
-    *(_DWORD *)(Next + 52) = v28;
+    v46 = 1;
+    *(_DWORD *)(Next + 52) = v27;
     if ( (*(_DWORD *)Next & 0x10000) == 0 )
     {
       *(_DWORD *)Next |= 0x10000u;
-      *(_DWORD *)Next ^= (*(_DWORD *)Next ^ ((unsigned int)PsGetPagePriorityThread(
-                                                             (__int64)KeGetCurrentThread(),
-                                                             v24,
-                                                             v28,
-                                                             0LL) << 18)) & 0x1C0000;
+      *(_DWORD *)Next ^= (*(_DWORD *)Next ^ ((unsigned int)PsGetPagePriorityThread((__int64)KeGetCurrentThread()) << 18)) & 0x1C0000;
       KeReleaseSpinLock((PKSPIN_LOCK)(Next + 80), NewIrql);
-      if ( (int)CcAllocateWorkQueueEntry(v39, v41, CurrentNumaNode, (PSLIST_ENTRY *)&v40) >= 0 )
+      if ( (int)CcAllocateWorkQueueEntry(v38, v40, CurrentNumaNode, (PSLIST_ENTRY *)&v39) >= 0 )
       {
         if ( (xmmword_140FC7B10 & 0x20000) != 0 )
         {
-          CcPerfLogScheduleReadAhead(v40, Object, a2, v27, v16, v19, 1);
+          CcPerfLogScheduleReadAhead(v39, Object, a2, v26, v16, Pattern, 1);
         }
         if ( (*(_DWORD *)(v11 + 152) & 0x10000000) != 0 )
         {
-          CcChargeThreadForReadAhead((__int64)Object, v29, v30, v19, CurrentThread);
+          CcChargeThreadForReadAhead((__int64)Object, v28, v29, Pattern, CurrentThread);
         }
         ObfReferenceObjectWithTag(Object, 'tlfD');
-        KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v39 + 768), &LockHandle);
+        KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v38 + 768), &LockHandle);
         ++*(_DWORD *)(v11 + 4);
         ++*(_DWORD *)(v11 + 544);
         *(_DWORD *)(v11 + 152) |= 0x4000u;
         KeReleaseInStackQueuedSpinLock(&LockHandle);
-        v31 = (PSLIST_ENTRY)v40;
-        *(_QWORD *)(Next + 112) = v40;
-        LODWORD(v31[8].Next) = 1;
-        v31[1].Next = Object;
-        *((_QWORD *)&v31[1].Next + 1) = 0LL;
-        IoReferenceIoAttributionFromThread(CurrentThread, (unsigned __int64 *)&v31[1].Next + 1);
-        CcPostWorkQueue((__int64 *)v31, CurrentNumaNode + 88);
+        v30 = (PSLIST_ENTRY)v39;
+        *(_QWORD *)(Next + 112) = v39;
+        LODWORD(v30[8].Next) = 1;
+        v30[1].Next = Object;
+        *((_QWORD *)&v30[1].Next + 1) = 0LL;
+        IoReferenceIoAttributionFromThread(CurrentThread, (unsigned __int64 *)&v30[1].Next + 1);
+        CcPostWorkQueue((__int64 *)v30, CurrentNumaNode + 88);
         return;
       }
-      v35 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(Next + 80));
+      v34 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(Next + 80));
       *(_DWORD *)Next &= ~0x10000u;
-      v21 = (KSPIN_LOCK *)(Next + 80);
-      v20 = v35;
+      v20 = (KSPIN_LOCK *)(Next + 80);
+      v19 = v34;
 LABEL_19:
-      KeReleaseSpinLock(v21, v20);
+      KeReleaseSpinLock(v20, v19);
       return;
     }
     if ( (*(_DWORD *)(v11 + 152) & 0x10000000) != 0 )
     {
-      CcChargeThreadForReadAhead((__int64)Object, v24, v28, v19, CurrentThread);
-      v18 = a2;
+      CcChargeThreadForReadAhead((__int64)Object, v23, v27, Pattern, CurrentThread);
+      v17 = a2;
     }
 LABEL_16:
     if ( (xmmword_140FC7B10 & 0x20000) != 0 )
     {
-      CcPerfLogScheduleReadAhead(0LL, Object, v18, v46, v16, v19, v47);
+      CcPerfLogScheduleReadAhead(0LL, Object, v17, v45, v16, Pattern, v46);
     }
-    v20 = NewIrql;
-    v21 = SpinLock;
+    v19 = NewIrql;
+    v20 = SpinLock;
     goto LABEL_19;
   }
 }

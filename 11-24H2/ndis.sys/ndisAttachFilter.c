@@ -22,7 +22,7 @@ void __fastcall ndisAttachFilter(struct _NDIS_MINIPORT_BLOCK *a1, struct NDIS_BI
 {
   KRef<NDIS_BIND_FILTER_DRIVER>::KRefHolder *p; // rcx
   struct _NDIS_FILTER_DRIVER_BLOCK *RunningDriver; // rbp
-  unsigned int v7; // esi
+  int v7; // esi
   __int64 v8; // r8
   struct _NDIS_MINIPORT_BLOCK *v9; // rdx
   __int64 v10; // rdx
@@ -78,12 +78,12 @@ void __fastcall ndisAttachFilter(struct _NDIS_MINIPORT_BLOCK *a1, struct NDIS_BI
     }
     if ( ndisReferenceFilterDriver(RunningDriver, 0) )
     {
-      NdisTraceLoggingRareFilterPath((__int64)RunningDriver, 2LL, v7);
+      NdisTraceLoggingRareFilterPath((__int64)RunningDriver, 2LL);
       ndisDereferenceFilterDriver(RunningDriver, 0, 0);
     }
     else
     {
-      NdisTraceLoggingRareFilterPath(0LL, 2LL, v7);
+      NdisTraceLoggingRareFilterPath(0LL, 2LL);
     }
   }
   else

@@ -19,10 +19,7 @@ void __fastcall CursorApiRouter::UpdateRoutingState(
   bool v7; // zf
   int v8; // eax
   int v9; // eax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  int v13; // eax
+  int v10; // eax
 
   v2 = *((_DWORD *)this + 10);
   v5 = 0;
@@ -36,11 +33,11 @@ void __fastcall CursorApiRouter::UpdateRoutingState(
   if ( *((_DWORD *)this + 3) != v9 )
   {
     *((_DWORD *)this + 3) = v9;
-    InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode(v9 >= 1, v10, v11, v12);
+    InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode();
     v5 = 1;
   }
   *(_DWORD *)a2 = v2;
-  v13 = *((_DWORD *)this + 10);
+  v10 = *((_DWORD *)this + 10);
   *((_DWORD *)a2 + 2) = v5;
-  *((_DWORD *)a2 + 1) = v13;
+  *((_DWORD *)a2 + 1) = v10;
 }

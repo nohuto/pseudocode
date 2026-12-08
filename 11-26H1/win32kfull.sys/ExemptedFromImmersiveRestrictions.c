@@ -12,9 +12,7 @@ __int64 __fastcall ExemptedFromImmersiveRestrictions(const struct tagTHREADINFO 
   unsigned int v2; // ebx
   __int64 v3; // rcx
   __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  int v7; // eax
+  int v5; // eax
 
   v2 = 0;
   v3 = *((_QWORD *)a1 + 57);
@@ -22,7 +20,7 @@ __int64 __fastcall ExemptedFromImmersiveRestrictions(const struct tagTHREADINFO 
   {
     return 1LL;
   }
-  LOBYTE(v7) = IAMThreadAccessGranted(a1, v4, v5, v6);
-  LOBYTE(v2) = v7 != 0;
+  LOBYTE(v5) = IAMThreadAccessGranted(a1, v4);
+  LOBYTE(v2) = v5 != 0;
   return v2;
 }

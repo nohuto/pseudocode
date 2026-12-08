@@ -32,15 +32,14 @@ void __fastcall RaidUnitPendingDpcRoutine(
   unsigned int v11; // eax
   int v12; // eax
   unsigned int v13; // eax
-  __int64 v14; // r8
-  unsigned int v15; // ecx
-  unsigned int v16; // eax
-  __int64 v17; // rdx
-  int v18; // edi
-  KSPIN_LOCK *v19; // [rsp+70h] [rbp-58h] BYREF
-  _KLOCK_QUEUE_HANDLE v20; // [rsp+78h] [rbp-50h] BYREF
+  unsigned int v14; // ecx
+  unsigned int v15; // eax
+  __int64 v16; // rdx
+  int v17; // edi
+  KSPIN_LOCK *v18; // [rsp+70h] [rbp-58h] BYREF
+  _KLOCK_QUEUE_HANDLE v19; // [rsp+78h] [rbp-50h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+90h] [rbp-38h] BYREF
-  __int64 v22; // [rsp+D8h] [rbp+10h] BYREF
+  __int64 v21; // [rsp+D8h] [rbp+10h] BYREF
 
   v4 = DeferredContext[8];
   v5 = *(_DWORD **)(v4 + 560);
@@ -50,13 +49,13 @@ void __fastcall RaidUnitPendingDpcRoutine(
   }
   if ( *(int *)(v4 + 1904) <= 0 )
   {
-    v19 = 0LL;
-    v22 = 0LL;
-    if ( (int)StorTickEventQueue(v4, v5, &v19, &v22) < 0 )
+    v18 = 0LL;
+    v21 = 0LL;
+    if ( (int)StorTickEventQueue(v4, v5, &v18, &v21) < 0 )
     {
       if ( (qword_140175460 & 0x400) != 0 )
       {
-        DbgLogRequest(*(_QWORD *)(v4 + 24), 9, v4, (__int64)v19, v22, 0LL, 0LL);
+        DbgLogRequest(*(_QWORD *)(v4 + 24), 9, v4, (__int64)v18, v21, 0LL, 0LL);
       }
       RaidUnitRequestTimeout(v4);
     }
@@ -92,11 +91,11 @@ void __fastcall RaidUnitPendingDpcRoutine(
     }
     return;
   }
-  memset(&v20, 0, sizeof(v20));
+  memset(&v19, 0, sizeof(v19));
   v7 = v5[1];
   v8 = 0;
   v9 = 0;
-  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v4 + 1920), &v20);
+  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v4 + 1920), &v19);
   v10 = *(_DWORD *)(v4 + 1904);
   if ( v10 > 0 )
   {
@@ -135,25 +134,25 @@ LABEL_26:
   }
   v9 = 1;
 LABEL_32:
-  KeReleaseInStackQueuedSpinLock(&v20);
+  KeReleaseInStackQueuedSpinLock(&v19);
   if ( *(_BYTE *)(v4 + 3368) )
   {
     if ( (*(_BYTE *)(v4 + 506) & 2) == 0 )
     {
-      v15 = *(_DWORD *)(v4 + 3376);
-      if ( v15 != -1 )
+      v14 = *(_DWORD *)(v4 + 3376);
+      if ( v14 != -1 )
       {
-        v16 = *(_DWORD *)(v4 + 1392);
-        if ( v16 < 0x1E )
+        v15 = *(_DWORD *)(v4 + 1392);
+        if ( v15 < 0x1E )
         {
-          v16 = 30;
+          v15 = 30;
         }
-        v17 = 4 * v16 - *(_DWORD *)(v4 + 1904) + 42;
-        if ( !v15 || v15 < (unsigned int)v17 )
+        v16 = 4 * v15 - *(_DWORD *)(v4 + 1904) + 42;
+        if ( !v14 || v14 < (unsigned int)v16 )
         {
-          v18 = *(_DWORD *)(v4 + 104);
-          LODWORD(v22) = v18;
-          StorpTelemetryMarkUnitUnresponsive(v4, v17, v14);
+          v17 = *(_DWORD *)(v4 + 104);
+          LODWORD(v21) = v17;
+          StorpTelemetryMarkUnitUnresponsive(v4, v16);
           *(_BYTE *)(v4 + 506) |= 2u;
           if ( (byte_140176514 & 2) != 0 )
           {
@@ -164,9 +163,9 @@ LABEL_32:
               *(const wchar_t **)(*(_QWORD *)(v4 + 24) + 4720LL),
               *(_DWORD *)(*(_QWORD *)(v4 + 24) + 56LL),
               *(_QWORD *)(v4 + 24) + 5064LL,
-              v18,
-              SBYTE1(v22),
-              SBYTE2(v22),
+              v17,
+              SBYTE1(v21),
+              SBYTE2(v21),
               v4 + 2104,
               (const char *)(v4 + 168),
               (const char *)(v4 + 177),

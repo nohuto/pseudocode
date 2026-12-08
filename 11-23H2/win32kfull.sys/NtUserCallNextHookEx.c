@@ -15,7 +15,7 @@
  *     xxxCallNextHookEx
  */
 
-__int64 __fastcall NtUserCallNextHookEx(unsigned int a1, unsigned __int64 a2, struct tagDEBUGHOOKINFO *a3, int a4)
+__int64 __fastcall NtUserCallNextHookEx(int a1, unsigned __int64 a2, struct tagDEBUGHOOKINFO *a3, int a4)
 {
   __int64 v8; // rdx
   __int64 v9; // rcx
@@ -26,7 +26,7 @@ __int64 __fastcall NtUserCallNextHookEx(unsigned int a1, unsigned __int64 a2, st
   struct tagRECT *v14; // r8
   unsigned __int64 v15; // rdx
   __int64 v16; // rax
-  unsigned int v17; // ecx
+  int v17; // ecx
   int v18; // ecx
   int v19; // ecx
   int v20; // ecx
@@ -112,12 +112,12 @@ LABEL_20:
       {
         if ( a1 == 3 )
         {
-          v16 = NtUserfnHkINLPCBTCREATESTRUCT(3u, a2, (struct tagCBT_CREATEWNDW *)a3, a4);
+          v16 = NtUserfnHkINLPCBTCREATESTRUCT(3, a2, (struct tagCBT_CREATEWNDW *)a3, a4);
           goto LABEL_33;
         }
         if ( a1 == 5 )
         {
-          v16 = NtUserfnHkINLPCBTACTIVATESTRUCT(5u, a2, (struct tagCBTACTIVATESTRUCT *)a3);
+          v16 = NtUserfnHkINLPCBTACTIVATESTRUCT(5, a2, (struct tagCBTACTIVATESTRUCT *)a3);
           goto LABEL_33;
         }
         if ( a1 != 6 )

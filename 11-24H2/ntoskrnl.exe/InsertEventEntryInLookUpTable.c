@@ -70,7 +70,7 @@ __int64 __fastcall InsertEventEntryInLookUpTable(
   {
     if ( (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) == 0 )
     {
-      v24 = KeAbPreAcquire(v5 + 272, 0LL, 0LL);
+      v24 = KeAbPreAcquire(v5 + 272, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 272), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v5 + 272), 0, v24, v5 + 272);

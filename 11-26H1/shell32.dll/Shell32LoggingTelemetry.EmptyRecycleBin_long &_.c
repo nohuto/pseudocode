@@ -18,7 +18,7 @@ char __fastcall Shell32LoggingTelemetry::EmptyRecycleBin<long &>(int *a1)
   v2 = Shell32Logging::Provider((__int64)a1);
   if ( *(_DWORD *)v2 > 5u )
   {
-    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL, v2);
+    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL);
     if ( (_BYTE)v2 )
     {
       v6 = *a1;

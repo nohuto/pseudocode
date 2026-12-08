@@ -52,20 +52,21 @@ __int64 __fastcall DbgkCaptureLiveDump(__int64 a1, void *a2, unsigned int a3, __
   PVOID Object; // [rsp+50h] [rbp-29h] BYREF
   __int64 v30; // [rsp+58h] [rbp-21h] BYREF
   _DWORD *v31; // [rsp+60h] [rbp-19h]
-  _QWORD v32[2]; // [rsp+68h] [rbp-11h] BYREF
-  __int128 v33; // [rsp+78h] [rbp-1h] BYREF
+  _QWORD *v32; // [rsp+68h] [rbp-11h]
+  __int64 v33; // [rsp+70h] [rbp-9h]
+  __int128 v34; // [rsp+78h] [rbp-1h] BYREF
 
   v4 = 0LL;
   v5 = 0LL;
-  v32[1] = a4;
+  v33 = a4;
   v6 = 0LL;
   Object = a2;
   v7 = 0LL;
   RegHandle = 0LL;
   AccessMode = KeGetCurrentThread()->PreviousMode;
-  v32[0] = 0LL;
+  v32 = 0LL;
   LODWORD(v31) = 0;
-  v33 = 0LL;
+  v34 = 0LL;
   v30 = 0LL;
   if ( !*(_DWORD *)(a1 + 44) || a3 < 0x40000 || (*(_DWORD *)a1 & 0xFFFFFFFE) != 0 )
   {
@@ -120,7 +121,7 @@ __int64 __fastcall DbgkCaptureLiveDump(__int64 a1, void *a2, unsigned int a3, __
   {
     v16 = *(_QWORD *)(a1 + 48);
     v17 = *(_DWORD *)(a1 + 40) + v15;
-    v33 = 0xC0000001uLL;
+    v34 = 0xC0000001uLL;
     Object = 0LL;
     v18 = ObReferenceObjectByHandle(
             *(HANDLE *)(v16 + 8 * v17),
@@ -146,8 +147,8 @@ __int64 __fastcall DbgkCaptureLiveDump(__int64 a1, void *a2, unsigned int a3, __
     }
     if ( v4 )
     {
-      LODWORD(v33) = v18;
-      DbgkpLkmdSqmStatus(v4, (int *)&v33);
+      LODWORD(v34) = v18;
+      DbgkpLkmdSqmStatus(v4, (int *)&v34);
     }
 LABEL_33:
     v22 = v25;
@@ -165,13 +166,13 @@ LABEL_33:
     if ( v20 )
     {
       ObfReferenceObjectWithTag(v20, 'LgbD');
-      DbgkpLkmdSnapDataEx((__int64)v11, (__int64)v6, 2112LL, 4LL, 0LL, 0LL);
+      DbgkpLkmdSnapDataEx((__int64)v11);
     }
   }
-  v21 = DbgkpLkmdSnapThread((__int64)v11, a1, (__int64)v5, (__int64)&v33);
+  v21 = DbgkpLkmdSnapThread((__int64)v11, a1, (__int64)v5, (__int64)&v34);
   if ( !v21 )
   {
-    v21 = v33;
+    v21 = v34;
   }
   if ( v7 )
   {
@@ -180,11 +181,11 @@ LABEL_33:
   DbgkpLkmdFireCallbacks((__int64)v11, 2, (__int64)v5);
   if ( v4 )
   {
-    DbgkpLkmdSqmStatus(v4, (int *)&v33);
+    DbgkpLkmdSqmStatus(v4, (int *)&v34);
   }
   ObfDereferenceObject(v5);
   v5 = 0LL;
-  if ( (_DWORD)v33 != -1073741670 )
+  if ( (_DWORD)v34 != -1073741670 )
   {
     goto LABEL_33;
   }
@@ -202,20 +203,14 @@ LABEL_44:
   }
   LODWORD(v30) = *(_DWORD *)(a1 + 44);
   v31 = v7;
-  DbgkpLkmdSnapData((__int64)v11, (__int64)&v30, 16LL);
+  DbgkpLkmdSnapData((__int64)v11);
   if ( v7 )
   {
-    DbgkpLkmdSnapData((__int64)v11, (__int64)v7, (unsigned int)RegHandle);
+    DbgkpLkmdSnapData((__int64)v11);
   }
-  if ( (int)DbgkpLkmdSnapDataEx(
-              (__int64)v11,
-              (__int64)&DbgkpLkmdLiveDumpDiagnosticInformation,
-              8LL,
-              0LL,
-              0LL,
-              (__int64)v32) >= 0 )
+  if ( (int)DbgkpLkmdSnapDataEx((__int64)v11) >= 0 )
   {
-    *(_QWORD *)v32[0] = &v30;
+    *v32 = &v30;
   }
   v12 = guard_dispatch_icall_no_overrides(v11 + 2048);
 LABEL_45:

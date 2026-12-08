@@ -28,10 +28,9 @@ __int64 __fastcall xxxReadPostMessage(
   int v16; // eax
   __int64 v17; // rax
   int v18; // ecx
-  __int64 v19; // r9
-  _QWORD *v20; // rax
+  _QWORD *v19; // rax
   UINT message; // ecx
-  _OWORD *v22; // [rsp+30h] [rbp-58h]
+  _OWORD *v21; // [rsp+30h] [rbp-58h]
 
   v10 = a6;
   v11 = 0;
@@ -57,7 +56,7 @@ __int64 __fastcall xxxReadPostMessage(
     }
     *((_DWORD *)a1 + 197) = *(_DWORD *)(v14 + 52);
     *((_DWORD *)a1 + 198) = *(_DWORD *)(v14 + 56);
-    v22 = (_OWORD *)(v14 + 16);
+    v21 = (_OWORD *)(v14 + 16);
     v17 = HMValidateHandleNoSecure(*(_QWORD *)(v14 + 16), 1);
     if ( v17 )
     {
@@ -72,19 +71,19 @@ __int64 __fastcall xxxReadPostMessage(
     *((_QWORD *)a1 + 76) = v14;
     *(_QWORD *)(*((_QWORD *)a1 + 58) + 568LL) = *(_QWORD *)(v14 + 72);
     tagTHREADINFO::UpdateInputSource((__int64)a1, v14 + 144);
-    *(_OWORD *)&a2->hwnd = *v22;
+    *(_OWORD *)&a2->hwnd = *v21;
     *(_OWORD *)&a2->wParam = *(_OWORD *)(v14 + 32);
     *(_OWORD *)&a2->time = *(_OWORD *)(v14 + 48);
     if ( v10 )
     {
-      v20 = (_QWORD *)*((_QWORD *)a1 + 64);
+      v19 = (_QWORD *)*((_QWORD *)a1 + 64);
       if ( (*(_DWORD *)(v14 + 100) & 1) != 0 )
       {
-        *v20 |= 0x1000uLL;
+        *v19 |= 0x1000uLL;
       }
       else
       {
-        *v20 &= ~0x1000uLL;
+        *v19 &= ~0x1000uLL;
       }
       if ( *((_DWORD *)*v12 + 6) == 786 )
       {
@@ -95,7 +94,7 @@ __int64 __fastcall xxxReadPostMessage(
       {
         return 0LL;
       }
-      DelQEntry((__int64)v12, v14, 1LL, v19);
+      DelQEntry((__int64)v12, v14, 1);
     }
     else
     {
@@ -108,7 +107,7 @@ __int64 __fastcall xxxReadPostMessage(
       xxxDDETrackGetMessageHook((__int64)a2);
       if ( !v10 && v14 == FindQMsg((__int64)a1, (__int64)v12, a3, a4, a5, 0) )
       {
-        *v22 = *(_OWORD *)&a2->hwnd;
+        *v21 = *(_OWORD *)&a2->hwnd;
         *(_OWORD *)(v14 + 32) = *(_OWORD *)&a2->wParam;
         *(_OWORD *)(v14 + 48) = *(_OWORD *)&a2->time;
       }

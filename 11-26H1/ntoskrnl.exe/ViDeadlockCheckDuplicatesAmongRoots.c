@@ -7,30 +7,30 @@
  *     ViDeadlockSimilarNodes
  */
 
-void __fastcall ViDeadlockCheckDuplicatesAmongRoots(__int64 a1, __int64 *a2, __int64 a3)
+void __fastcall ViDeadlockCheckDuplicatesAmongRoots(__int64 a1, __int64 *a2)
 {
-  int v3; // esi
-  _QWORD **v4; // rdi
-  _QWORD *v7; // rbx
-  _QWORD *v8; // r9
-  __int64 v9; // r9
+  int v2; // esi
+  _QWORD **v3; // rdi
+  _QWORD *v6; // rbx
+  _QWORD *v7; // r9
+  __int64 v8; // r9
 
-  v3 = 0;
-  v4 = (_QWORD **)(*(_QWORD *)(a1 + 56) + 24LL);
-  v7 = *v4;
-  while ( v7 != v4 )
+  v2 = 0;
+  v3 = (_QWORD **)(*(_QWORD *)(a1 + 56) + 24LL);
+  v6 = *v3;
+  while ( v6 != v3 )
   {
-    v8 = v7 - 5;
-    v7 = (_QWORD *)*v7;
-    if ( !*v8 && ViDeadlockSimilarNodes((__int64)v8, a1, a3, (__int64)v8) )
+    v7 = v6 - 5;
+    v6 = (_QWORD *)*v6;
+    if ( !*v7 && ViDeadlockSimilarNodes((__int64)v7, a1) )
     {
-      if ( v3 )
+      if ( v2 )
       {
-        ViDeadlockMergeNodes(a1, v9, a2);
+        ViDeadlockMergeNodes(a1, v8, a2);
       }
       else
       {
-        v3 = 1;
+        v2 = 1;
       }
     }
   }

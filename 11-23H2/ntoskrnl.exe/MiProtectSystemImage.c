@@ -37,7 +37,7 @@ char *__fastcall MiProtectSystemImage(__int64 a1)
   unsigned int v19; // r9d
   unsigned __int64 v20; // r10
   unsigned __int64 v21; // r14
-  __int64 v22; // rdx
+  int v22; // edx
   unsigned int v23; // edi
   __int64 v24; // rax
   int v25; // edx
@@ -51,7 +51,7 @@ char *__fastcall MiProtectSystemImage(__int64 a1)
   unsigned int v33; // eax
   unsigned __int64 v34; // r11
   unsigned __int64 v35; // rax
-  unsigned int v36; // [rsp+20h] [rbp-A8h]
+  int v36; // [rsp+20h] [rbp-A8h]
   int v37; // [rsp+24h] [rbp-A4h]
   unsigned int v38; // [rsp+28h] [rbp-A0h]
   int v39; // [rsp+2Ch] [rbp-9Ch]
@@ -145,7 +145,7 @@ LABEL_10:
         else
         {
           v41 = (unsigned __int64)&v1[*((unsigned int *)v8 + 3)];
-          v21 = MiGetPteAddress(v41, *((unsigned int *)v8 + 2), v41, *((unsigned int *)v8 + 4));
+          v21 = MiGetPteAddress(v41);
           if ( v19 < v18 )
           {
             v19 = v18;
@@ -163,7 +163,6 @@ LABEL_10:
             v35 = PteAddress;
             PteAddress += 8LL;
             v16 = 0LL;
-            v22 = 0LL;
             v40 = 0LL;
             v36 = 0;
             if ( v45 != v35 )
@@ -191,7 +190,7 @@ LABEL_10:
         }
         else
         {
-          v24 = MiGetPteAddress(v20, v22);
+          v24 = MiGetPteAddress(v20);
           v27 = v24;
           if ( v24 == v21 )
           {

@@ -84,11 +84,7 @@ void __fastcall Command_HandleCommandCompletionEvent(__int64 a1, __int64 a2)
       {
         goto LABEL_18;
       }
-      v12 = XilCommand_GetCommandRingBufferLogicalAddress(
-              a1,
-              (__int64)&WPP_07dbab66191e3ae246eda25bdcd833c6_Traceguids,
-              v7)
-          + 16LL * *((unsigned int *)i + 5);
+      v12 = XilCommand_GetCommandRingBufferLogicalAddress(a1) + 16LL * *((unsigned int *)i + 5);
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         if ( WPP_GLOBAL_Control->AutoLogVerboseEnabled )

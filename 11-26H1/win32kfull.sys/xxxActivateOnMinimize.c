@@ -33,23 +33,17 @@ __int64 __fastcall xxxActivateOnMinimize(struct tagWND *a1)
   __int64 v14; // r8
   char v15; // r9
   unsigned int v16; // r15d
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // r8
-  __int64 v20; // r9
-  char v21; // bp
-  char v22; // r14
-  __int64 v23; // rdx
-  __int64 v24; // rbx
-  __int64 v25; // rdi
-  __int64 v26; // rax
-  char v27; // di
-  char v28; // bp
+  char v17; // bp
+  char v18; // r14
+  __int64 v19; // rdx
+  __int64 v20; // rbx
+  __int64 v21; // rdi
+  __int64 v22; // rax
+  char v23; // di
+  char v24; // bp
   unsigned int ThreadId; // ebx
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // r9
+  __int64 v26; // rdx
+  __int64 v27; // rcx
   __int64 UserSessionState; // rax
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-38h] BYREF
 
@@ -136,21 +130,21 @@ LABEL_6:
 LABEL_30:
   v16 = 3;
   Win32HM_LockIntoThread<0>((__int64)v3, (__int64)v10, BugCheckParameter3);
-  if ( ForceForegroundChangeOnMinimize(a1, v10, v17, v18) )
+  if ( ForceForegroundChangeOnMinimize(a1, v10) )
   {
     v16 = 7;
-    v27 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v23 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
        && WPP_GLOBAL_Control->Level >= 4u;
-    v28 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v27 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v24 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v23 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
       ThreadId = (unsigned int)PsGetThreadId(*(PETHREAD *)v3);
-      UserSessionState = W32GetUserSessionState(v31, v30, v32, v33);
+      UserSessionState = W32GetUserSessionState(v27, v26);
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
-        v27,
-        v28,
+        v23,
+        v24,
         *(void **)(UserSessionState + 70528),
         4u,
         2u,
@@ -159,28 +153,28 @@ LABEL_30:
         ThreadId);
     }
   }
-  v21 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v17 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
      && WPP_GLOBAL_Control->Level >= 4u;
-  v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v21 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v18 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v17 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    v24 = *(_QWORD *)a1;
-    v25 = *(_QWORD *)v10;
-    v26 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED, v19, v20);
+    v20 = *(_QWORD *)a1;
+    v21 = *(_QWORD *)v10;
+    v22 = W32GetUserSessionState(WPP_GLOBAL_Control, &WPP_RECORDER_INITIALIZED);
     WPP_RECORDER_AND_TRACE_SF_qq(
       WPP_GLOBAL_Control->Logger,
-      v21,
-      v22,
-      *(void **)(v26 + 70528),
+      v17,
+      v18,
+      *(void **)(v22 + 70528),
       4u,
       2u,
       0xBu,
       &WPP_bd3225d05f8539ad66064093bbafd77f_Traceguids,
-      v25,
-      v24);
+      v21,
+      v20);
   }
   xxxSetForegroundWindowWithOptions(v10, v16, 0LL);
-  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v23);
+  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v19);
   return 1LL;
 }

@@ -116,7 +116,7 @@ void __fastcall HalpDmaFreeMapRegisters(__int64 a1, __int64 a2, unsigned int a3)
           __writecr8(CurrentIrql);
         }
       }
-      HalpDmaReturnPageToOwner(a1, *(_QWORD *)(a1 + 160), (__int64)v7);
+      HalpDmaReturnPageToOwner(a1, *(_QWORD *)(a1 + 160), (unsigned __int64)v7);
       v7 = v24;
       ++v3;
     }

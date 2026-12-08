@@ -13,12 +13,12 @@ _WORD *__fastcall XmIdivOp(__int64 a1)
   int v3; // eax
   int v4; // eax
   __int64 v5; // rcx
-  __int64 v6; // r9
-  __int64 v7; // r10
-  int v8; // r11d
-  _DWORD *v9; // r10
-  int v10; // eax
-  __int64 v11; // rcx
+  _DWORD *v6; // r10
+  int v7; // eax
+  __int64 v8; // r9
+  __int64 v9; // r10
+  __int64 v10; // rcx
+  int v11; // r11d
   __int64 v13; // [rsp+30h] [rbp+8h]
 
   v2 = *(int *)(a1 + 108);
@@ -29,25 +29,24 @@ _WORD *__fastcall XmIdivOp(__int64 a1)
   v3 = *(_DWORD *)(a1 + 120);
   if ( v3 )
   {
-    v9 = (_DWORD *)(a1 + 32);
+    v6 = (_DWORD *)(a1 + 32);
     if ( v3 == 1 )
     {
-      v10 = (*(unsigned __int16 *)(a1 + 24) | (*(unsigned __int16 *)v9 << 16)) / *(__int16 *)(a1 + 108);
-      if ( v10 >> 16 == -__CFSHR__(v10, 16) )
+      v7 = (*(unsigned __int16 *)(a1 + 24) | (*(unsigned __int16 *)v6 << 16)) / *(__int16 *)(a1 + 108);
+      if ( v7 >> 16 == -__CFSHR__(v7, 16) )
       {
-        XmStoreResult(a1, (unsigned __int16)v10);
-        goto LABEL_12;
+        LODWORD(v5) = (unsigned __int16)v7;
+        goto LABEL_11;
       }
     }
     else
     {
-      HIDWORD(v13) = *v9;
+      HIDWORD(v13) = *v6;
       LODWORD(v13) = *(_DWORD *)(a1 + 24);
-      v11 = v13 / v2;
-      if ( HIDWORD(v11) == (int)v11 >> 31 )
+      v5 = v13 / v2;
+      if ( HIDWORD(v5) == (int)v5 >> 31 )
       {
-        XmStoreResult(a1, v11);
-        goto LABEL_12;
+        goto LABEL_11;
       }
     }
 LABEL_10:
@@ -58,8 +57,9 @@ LABEL_10:
   {
     goto LABEL_10;
   }
-  XmStoreResult(a1, (unsigned __int8)v4);
-LABEL_12:
-  *(_QWORD *)(v6 + 88) = v7;
-  return XmStoreResult(v5, v8);
+  LODWORD(v5) = (unsigned __int8)v4;
+LABEL_11:
+  XmStoreResult(a1, v5);
+  *(_QWORD *)(v8 + 88) = v9;
+  return XmStoreResult(v10, v11);
 }

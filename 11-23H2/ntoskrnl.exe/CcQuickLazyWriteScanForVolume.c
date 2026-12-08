@@ -18,17 +18,14 @@ char __fastcall CcQuickLazyWriteScanForVolume(_QWORD *a1)
   __int64 v4; // rbp
   __int64 v5; // rdx
   int v6; // r9d
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  _QWORD *v10; // rcx
+  _QWORD *v7; // rcx
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v15; // eax
-  bool v16; // zf
-  __int64 v17; // rax
+  int v12; // eax
+  bool v13; // zf
+  __int64 v14; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   v1 = a1[6];
@@ -43,16 +40,16 @@ char __fastcall CcQuickLazyWriteScanForVolume(_QWORD *a1)
   CcLazyWriteScanVolume(v2, v5, v1, v6, (__int64)LockHandle.LockQueue.Next);
   CcFreeWorkQueueEntry((PSLIST_ENTRY)v1);
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v4 + 832), &LockHandle);
-  v10 = *(_QWORD **)(v2 + 1552);
-  if ( *v10 != v2 + 1544 )
+  v7 = *(_QWORD **)(v2 + 1552);
+  if ( *v7 != v2 + 1544 )
   {
     __fastfail(3u);
   }
-  a1[1] = v10;
+  a1[1] = v7;
   *a1 = v2 + 1544;
-  *v10 = a1;
+  *v7 = a1;
   *(_QWORD *)(v2 + 1552) = a1;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -64,24 +61,24 @@ char __fastcall CcQuickLazyWriteScanForVolume(_QWORD *a1)
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v15 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v16 = (v15 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v15;
-      if ( v16 )
+      v12 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v13 = (v12 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v12;
+      if ( v13 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
     }
   }
   __writecr8(OldIrql);
-  LOBYTE(v17) = CcDereferencePartition(v4);
+  LOBYTE(v14) = CcDereferencePartition(v4);
   if ( v2 )
   {
-    v17 = _InterlockedDecrement64((volatile signed __int64 *)(v2 + 8));
-    if ( v17 <= -1 )
+    v14 = _InterlockedDecrement64((volatile signed __int64 *)(v2 + 8));
+    if ( v14 <= -1 )
     {
       __fastfail(0xEu);
     }
   }
-  return v17;
+  return v14;
 }

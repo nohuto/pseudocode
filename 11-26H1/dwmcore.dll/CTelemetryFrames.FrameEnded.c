@@ -15,7 +15,6 @@ void __fastcall CTelemetryFrames::FrameEnded(__int64 a1, char a2, unsigned __int
   BOOL v6; // eax
   unsigned __int64 v7; // r8
   unsigned __int64 v8; // rdx
-  unsigned __int64 v9; // r9
   unsigned __int64 CycleTime; // [rsp+40h] [rbp+18h] BYREF
 
   CycleTime = a3;
@@ -49,12 +48,11 @@ void __fastcall CTelemetryFrames::FrameEnded(__int64 a1, char a2, unsigned __int
   }
   dword_1803F83E8 = 3;
   anonymous_namespace_::OutputCurrentFrameToEtw(g_qpcFrequency.QuadPart, v8, v7);
-  v9 = (unsigned __int64)(qword_1803F9C20 - xmmword_1803F97D0) % g_qpcFrequency.QuadPart;
   if ( 1000 * ((unsigned __int64)(qword_1803F9C20 - xmmword_1803F97D0) / g_qpcFrequency.QuadPart)
-     + 1000 * v9 / g_qpcFrequency.QuadPart >= (unsigned int)CCommonRegistryData::TelemetryFramesSequenceMaximumPeriodMilliseconds )
+     + 1000
+     * ((unsigned __int64)(qword_1803F9C20 - xmmword_1803F97D0) % g_qpcFrequency.QuadPart)
+     / g_qpcFrequency.QuadPart >= (unsigned int)CCommonRegistryData::TelemetryFramesSequenceMaximumPeriodMilliseconds )
   {
-    anonymous_namespace_::SealCurrentFrameSequence(
-      (unsigned int)CCommonRegistryData::TelemetryFramesSequenceMaximumPeriodMilliseconds,
-      1000 * v9 % g_qpcFrequency.QuadPart);
+    anonymous_namespace_::SealCurrentFrameSequence();
   }
 }

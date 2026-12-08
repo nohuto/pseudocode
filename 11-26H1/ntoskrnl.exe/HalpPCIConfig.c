@@ -38,19 +38,18 @@ ULONG_PTR *__fastcall HalpPCIConfig(
   __int16 v17; // r10
   unsigned int i; // eax
   __int64 v19; // rbx
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  unsigned __int64 v22; // rdi
-  unsigned int v23; // eax
-  unsigned int v24; // edx
-  unsigned int v35; // ecx
-  signed __int32 v36[8]; // [rsp+0h] [rbp-88h] BYREF
+  __int64 v20; // rcx
+  unsigned __int64 v21; // rdi
+  unsigned int v22; // eax
+  unsigned int v23; // edx
+  unsigned int v34; // ecx
+  signed __int32 v35[8]; // [rsp+0h] [rbp-88h] BYREF
   ULONG_PTR BugCheckParameter4; // [rsp+20h] [rbp-68h]
-  __int64 v38; // [rsp+28h] [rbp-60h]
-  __int64 v39; // [rsp+30h] [rbp-58h]
-  __int16 v40; // [rsp+90h] [rbp+8h]
+  __int64 v37; // [rsp+28h] [rbp-60h]
+  __int64 v38; // [rsp+30h] [rbp-58h]
+  __int16 v39; // [rsp+90h] [rbp+8h]
 
-  v40 = a1;
+  v39 = a1;
   v7 = a3;
   v8 = a4;
   v9 = a2;
@@ -68,9 +67,9 @@ ULONG_PTR *__fastcall HalpPCIConfig(
         a1 = v13[116];
         if ( (a1 & 8) != 0 && v13[118] == v10 && v13[119] == (_DWORD)v9 )
         {
-          v24 = v13[120];
-          a1 = v24 & 0x1F;
-          if ( (_DWORD)a1 == (a3 & 0x1F) && (unsigned __int8)v24 >> 5 == (unsigned __int8)a3 >> 5 )
+          v23 = v13[120];
+          a1 = v23 & 0x1F;
+          if ( (_DWORD)a1 == (a3 & 0x1F) && (unsigned __int8)v23 >> 5 == (unsigned __int8)a3 >> 5 )
           {
             v12 = 1;
           }
@@ -91,8 +90,8 @@ ULONG_PTR *__fastcall HalpPCIConfig(
   if ( qword_140FBC368 )
   {
     v15 = BugCheckParameter3;
-    LODWORD(v39) = Size;
-    LODWORD(v38) = BugCheckParameter3;
+    LODWORD(v38) = Size;
+    LODWORD(v37) = BugCheckParameter3;
     LODWORD(BugCheckParameter4) = (unsigned __int8)a3 >> 5;
     LOBYTE(a1) = a7 == 1;
     result = (ULONG_PTR *)guard_dispatch_icall_no_overrides(
@@ -101,8 +100,8 @@ ULONG_PTR *__fastcall HalpPCIConfig(
                             (unsigned int)v9,
                             a3 & 0x1F,
                             BugCheckParameter4,
+                            v37,
                             v38,
-                            v39,
                             a4);
     if ( (int)result >= 0 )
     {
@@ -146,7 +145,7 @@ ULONG_PTR *__fastcall HalpPCIConfig(
   }
   if ( v15 + Size > 0x1000 )
   {
-    v17 = v40;
+    v17 = v39;
   }
   else
   {
@@ -160,10 +159,10 @@ ULONG_PTR *__fastcall HalpPCIConfig(
       }
       _RAX = 1LL;
       __asm { cpuid }
-      v35 = (_RAX & 0xF00) == 0xF00
+      v34 = (_RAX & 0xF00) == 0xF00
           ? (((unsigned int)_RAX >> 8) & 0xF) + (unsigned __int8)((unsigned int)_RAX >> 20)
           : ((unsigned int)_RAX >> 8) & 0xF;
-      if ( v35 != 15 )
+      if ( v34 != 15 )
       {
 LABEL_63:
         HalpPciAmdK8SpecialLocationHack = 0;
@@ -174,11 +173,11 @@ LABEL_63:
     else if ( HalpPciAmdK8SpecialLocationHack != 1 )
     {
 LABEL_22:
-      v17 = v40;
+      v17 = v39;
       goto LABEL_23;
     }
-    v17 = v40;
-    if ( v40 || (_BYTE)v9 || (v7 & 0x1F) < 0x18 )
+    v17 = v39;
+    if ( v39 || (_BYTE)v9 || (v7 & 0x1F) < 0x18 )
     {
 LABEL_23:
       for ( i = 0; i < HalpPciMcfgTableCount; ++i )
@@ -188,25 +187,25 @@ LABEL_23:
           && (unsigned __int8)v9 >= *(_BYTE *)(v19 + HalpPciMcfgTable + 54)
           && (unsigned __int8)v9 <= *(_BYTE *)(v19 + HalpPciMcfgTable + 55) )
         {
-          v20 = 8 * (v7 & 0x1F | (32 * v9));
-          v21 = *(_QWORD *)(v19 + HalpPciMcfgTable + 44) + ((v20 | ((unsigned __int8)v7 >> 5)) << 12);
-          if ( !v21 )
+          v20 = *(_QWORD *)(v19 + HalpPciMcfgTable + 44)
+              + (((8 * (v7 & 0x1F | (32 * v9))) | ((unsigned __int8)v7 >> 5)) << 12);
+          if ( !v20 )
           {
             break;
           }
-          v22 = HalpPciMapMmConfigPhysicalAddress(v21, v20);
+          v21 = HalpPciMapMmConfigPhysicalAddress(v20);
           if ( Size )
           {
             do
             {
-              v23 = guard_dispatch_icall_no_overrides(v22, v8, v15);
-              v15 += v23;
-              v8 += v23;
-              v14 -= v23;
+              v22 = guard_dispatch_icall_no_overrides(v21, v8, v15);
+              v15 += v22;
+              v8 += v22;
+              v14 -= v22;
             }
             while ( v14 );
           }
-          _InterlockedOr(v36, 0);
+          _InterlockedOr(v35, 0);
           return (ULONG_PTR *)HalpPCIReleaseConfigSpaceLock(CurrentIrql);
         }
       }

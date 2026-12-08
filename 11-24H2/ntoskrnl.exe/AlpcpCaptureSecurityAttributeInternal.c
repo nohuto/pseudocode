@@ -80,7 +80,7 @@ LABEL_7:
     {
       v14 = (volatile signed __int64 *)(v12 + 48);
       v15 = *a4 - 16;
-      v16 = KeAbPreAcquire(v12 + 48, 0LL, 0LL);
+      v16 = KeAbPreAcquire(v12 + 48, 0LL);
       if ( _InterlockedCompareExchange64(v14, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v13 + 1, 0, v16, (__int64)(v13 + 1));

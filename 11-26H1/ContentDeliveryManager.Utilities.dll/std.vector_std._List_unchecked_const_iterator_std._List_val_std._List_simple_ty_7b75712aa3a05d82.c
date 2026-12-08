@@ -23,19 +23,18 @@ _QWORD *__fastcall std::vector<std::_List_unchecked_const_iterator<std::_List_va
   __int64 v11; // rsi
   unsigned __int64 v12; // r9
   unsigned __int64 v13; // rdx
-  unsigned __int64 v14; // r8
-  unsigned __int64 v15; // rcx
-  _QWORD *v16; // rax
-  __int64 v17; // rcx
-  _QWORD *v18; // rsi
-  __int64 v19; // r15
-  unsigned __int64 v20; // r14
-  __int64 v21; // r15
-  __int64 v22; // rcx
-  unsigned __int64 *v23; // rdx
-  unsigned __int64 *v24; // r14
-  unsigned __int64 v26; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v27; // [rsp+70h] [rbp+18h]
+  unsigned __int64 v14; // rcx
+  _QWORD *v15; // rax
+  __int64 v16; // rcx
+  _QWORD *v17; // rsi
+  __int64 v18; // r15
+  unsigned __int64 v19; // r14
+  __int64 v20; // r15
+  __int64 v21; // rcx
+  unsigned __int64 *v22; // rdx
+  unsigned __int64 *v23; // r14
+  unsigned __int64 v25; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v26; // [rsp+70h] [rbp+18h]
 
   v9 = ((__int64)a3 - *a1) >> 3;
   if ( a4 )
@@ -43,46 +42,46 @@ _QWORD *__fastcall std::vector<std::_List_unchecked_const_iterator<std::_List_va
     v10 = (_QWORD *)a1[1];
     if ( (a1[2] - (__int64)v10) >> 3 >= a4 )
     {
-      v21 = 8 * a4;
-      v26 = *a5;
+      v20 = 8 * a4;
+      v25 = *a5;
       if ( v10 - a3 >= a4 )
       {
-        v24 = &v10[v21 / 0xFFFFFFFFFFFFFFF8uLL];
+        v23 = &v10[v20 / 0xFFFFFFFFFFFFFFF8uLL];
         a1[1] = (__int64)std::_Uninit_move<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>(
-                           &v10[v21 / 0xFFFFFFFFFFFFFFF8uLL],
+                           &v10[v20 / 0xFFFFFFFFFFFFFFF8uLL],
                            v10,
                            v10);
-        while ( v24 != a3 )
+        while ( v23 != a3 )
         {
-          *--v10 = *--v24;
+          *--v10 = *--v23;
         }
-        v23 = &a3[(unsigned __int64)v21 / 8];
+        v22 = &a3[(unsigned __int64)v20 / 8];
       }
       else
       {
         std::_Uninit_move<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>(
           a3,
           v10,
-          &a3[(unsigned __int64)v21 / 8]);
+          &a3[(unsigned __int64)v20 / 8]);
         try
         {
           std::vector<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>>>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>>>>>>::_Ufill(
-            v22,
+            v21,
             (__int64 *)a1[1],
             a4 - ((a1[1] - (__int64)a3) >> 3),
-            (__int64 *)&v26);
+            (__int64 *)&v25);
         }
         catch ( ... )
         {
           throw;
         }
-        v23 = (unsigned __int64 *)a1[1];
-        a1[1] = (__int64)&v23[(unsigned __int64)v21 / 8];
+        v22 = (unsigned __int64 *)a1[1];
+        a1[1] = (__int64)&v22[(unsigned __int64)v20 / 8];
       }
       std::fill<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>(
         a3,
-        v23,
-        &v26);
+        v22,
+        &v25);
     }
     else
     {
@@ -93,54 +92,51 @@ _QWORD *__fastcall std::vector<std::_List_unchecked_const_iterator<std::_List_va
       }
       v12 = v11 + a4;
       v13 = (a1[2] - *a1) >> 3;
-      v14 = 0x1FFFFFFFFFFFFFFFLL - (v13 >> 1);
-      v15 = 0LL;
-      if ( v14 >= v13 )
+      v14 = 0LL;
+      if ( 0x1FFFFFFFFFFFFFFFLL - (v13 >> 1) >= v13 )
       {
-        v15 = v13 + (v13 >> 1);
+        v14 = v13 + (v13 >> 1);
       }
-      if ( v15 >= v12 )
+      if ( v14 >= v12 )
       {
-        v12 = v15;
+        v12 = v14;
       }
-      v26 = v12;
-      v16 = std::_Wrap_alloc<std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>>::allocate(
-              v15,
-              v12,
+      v25 = v12;
+      v15 = std::_Wrap_alloc<std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>>::allocate(
               v14,
               v12);
-      v18 = v16;
-      v27 = (__int64)v16;
-      v19 = ((__int64)a3 - *a1) >> 3;
+      v17 = v15;
+      v26 = (__int64)v15;
+      v18 = ((__int64)a3 - *a1) >> 3;
       try
       {
         std::vector<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>>>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>>>>>>::_Ufill(
-          v17,
-          &v16[v19],
+          v16,
+          &v15[v18],
           a4,
           a5);
         std::_Uninit_move<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>(
           (_QWORD *)*a1,
           a3,
-          v18);
+          v17);
         std::_Uninit_move<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>(
           a3,
           (_QWORD *)a1[1],
-          &v18[v19 + a4]);
+          &v17[v18 + a4]);
       }
       catch ( ... )
       {
-        operator delete(v27);
+        operator delete(v26);
         throw;
       }
-      v20 = ((a1[1] - *a1) >> 3) + a4;
+      v19 = ((a1[1] - *a1) >> 3) + a4;
       if ( *a1 )
       {
         operator delete(*a1);
       }
-      a1[2] = (__int64)&v18[v26];
-      a1[1] = (__int64)&v18[v20];
-      *a1 = (__int64)v18;
+      a1[2] = (__int64)&v17[v25];
+      a1[1] = (__int64)&v17[v19];
+      *a1 = (__int64)v17;
     }
   }
   *a2 = *a1 + 8 * v9;

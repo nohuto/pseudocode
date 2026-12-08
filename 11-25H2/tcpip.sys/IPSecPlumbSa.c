@@ -103,7 +103,7 @@ LABEL_17:
     v15 = v31;
     if ( *(_DWORD *)(a2 + 80) == 1 )
     {
-      IPSecFillOffloadAddSaV1((__int64)v29, (unsigned int)v4, v31);
+      IPSecFillOffloadAddSaV1((__int64)v29);
     }
     else
     {

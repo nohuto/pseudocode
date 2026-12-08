@@ -67,7 +67,7 @@ void __fastcall MiReturnImageBase(__int64 a1)
       MiZeroCfgSystemWideBitmap(a1, v6 - ((v1 + *(unsigned int *)(a1 + 8)) << 16));
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->SpecialApcDisable;
-      v8 = KeAbPreAcquire((__int64)&qword_140E2D8A8, 0LL, 0LL);
+      v8 = KeAbPreAcquire((__int64)&qword_140E2D8A8, 0LL);
       v9 = v8;
       if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2D8A8, 0LL) )
       {

@@ -38,7 +38,7 @@ _QWORD *__fastcall std::wstring::_Copy(__int64 *Src, unsigned __int64 a2, __int6
       }
     }
   }
-  v8 = (__int64 *)std::_Allocate<unsigned short>(v5 + 1, 0LL);
+  v8 = (__int64 *)std::_Allocate<unsigned short>(v5 + 1);
   v9 = v8;
   if ( a3 )
   {

@@ -14,5 +14,5 @@ __int64 __fastcall winrt::impl::root_implements<std::experimental::coroutine_tra
         __int64 a1)
 {
   winrt::impl::root_implements<CDesktopSpotlightNextContextMenuVerb,IExplorerCommand>::subtract_final_reference(a1);
-  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 8);
+  return winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
 }

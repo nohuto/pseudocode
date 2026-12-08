@@ -11,9 +11,9 @@
  *     ?GET_USERCRIT_DISPOSITION@@YA?AW4tagUserCritDisposition@@XZ
  */
 
-ReEnterLeaveCrit *__fastcall ReEnterLeaveCrit::ReEnterLeaveCrit(ReEnterLeaveCrit *this, __int64 a2)
+ReEnterLeaveCrit *__fastcall ReEnterLeaveCrit::ReEnterLeaveCrit(ReEnterLeaveCrit *this)
 {
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(this, a2) == 2 )
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 2 )
   {
     *(_BYTE *)this = 1;
   }

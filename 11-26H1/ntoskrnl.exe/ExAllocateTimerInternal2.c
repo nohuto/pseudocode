@@ -44,7 +44,7 @@ unsigned __int64 __fastcall ExAllocateTimerInternal2(__int64 a1, __int64 a2, _DW
     *(_BYTE *)(v9 + 152) = ExpTimerFreedCookie;
     if ( DifObjTrkIsKvEnabledForPlugin(0x32u) )
     {
-      DifObjTrkInsertItem(v10, v9, 0, 0LL);
+      DifObjTrkInsertItem(v10, v9, 0);
     }
   }
   return v9;

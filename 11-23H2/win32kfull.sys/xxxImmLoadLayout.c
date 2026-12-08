@@ -12,7 +12,7 @@
 struct tagIMEINFOEX *__fastcall xxxImmLoadLayout(__int64 a1)
 {
   __int64 v2; // rax
-  __int64 v3; // rbx
+  _OWORD *v3; // rbx
   __int64 ThreadWin32Thread; // rax
   __int128 v6; // [rsp+20h] [rbp-28h] BYREF
   __int64 v7; // [rsp+30h] [rbp-18h]
@@ -22,7 +22,7 @@ struct tagIMEINFOEX *__fastcall xxxImmLoadLayout(__int64 a1)
   if ( (*gpsi & 4) != 0 || (WORD1(a1) & 0xF000) == 0xE000 )
   {
     v2 = Win32AllocPoolZInit(352LL, 1835627349LL);
-    v3 = v2;
+    v3 = (_OWORD *)v2;
     if ( v2 )
     {
       PushW32ThreadLock(v2, &v6, (__int64)Win32FreePool);

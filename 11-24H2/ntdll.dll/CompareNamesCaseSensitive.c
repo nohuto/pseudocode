@@ -34,7 +34,7 @@ __int64 __fastcall CompareNamesCaseSensitive(__int64 a1, __int64 a2)
   v2 = 0;
   v4 = 0;
   v5 = 0LL;
-  if ( !(unsigned __int8)RtlpIsUtf8Process(a1) )
+  if ( !RtlpIsUtf8Process() )
   {
     _InterlockedOr(v24, 0);
     v5 = qword_1801D2020;

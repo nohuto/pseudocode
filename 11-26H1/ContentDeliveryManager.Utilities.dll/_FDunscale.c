@@ -27,7 +27,7 @@ __int64 __fastcall FDunscale(_WORD *a1, unsigned __int16 *a2)
       return 2LL;
     }
   }
-  else if ( (unsigned __int8)(a2[1] >> 7) || (v3 = FDnorm(a2, (__int64)a2), v3 <= 0) )
+  else if ( (unsigned __int8)(a2[1] >> 7) || (v3 = FDnorm(a2), v3 <= 0) )
   {
     a2[1] &= 0xBF7Fu;
     a2[1] |= 0x3F00u;

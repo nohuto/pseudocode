@@ -15,12 +15,10 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _QWORD *a3)
 {
   unsigned int CanCastTo; // ebx
-  __int64 v5; // r8
+  _QWORD *v5; // r8
   __int64 v6; // r9
-  _QWORD *v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rsi
-  int v10; // eax
+  __int64 v7; // rsi
+  int v8; // eax
 
   if ( *a2 == -62389853
     && a2[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
@@ -43,24 +41,24 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     if ( CanCastTo == -2147467262 )
     {
       CanCastTo = 0;
-      if ( InlineIsEqualGUID(a2, &GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c, v5, v6 + 88) )
+      if ( InlineIsEqualGUID(a2, &GUID_4b25b8ee_6129_45e4_b527_f376f89c9c8c) )
       {
-        *v7 = v8;
+        *v5 = v6;
       }
       else
       {
-        v9 = v8 + 8;
-        v10 = Microsoft::WRL::ChainInterfaces<IImmersiveMonitorNotificationSync,IImmersiveMonitorNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                v8 + 8,
-                a2,
-                v7);
-        if ( v10 < 0 )
+        v7 = v6 + 8;
+        v8 = Microsoft::WRL::ChainInterfaces<IImmersiveMonitorNotificationSync,IImmersiveMonitorNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
+               v6 + 8,
+               a2,
+               v5);
+        if ( v8 < 0 )
         {
           return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveSystemModeNotification,IImmersiveLayoutChanges,IFullScreenPositionerNotification,IRudeWindowManagerEvents,IInputHostLayoutChanges,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IEdgeUiManager,IEdgeUiManagerInternal,IEdgeUiInputCallback,IEdgeUiPolicy,ITabletModeChangeListener>>::CanCastTo(
-                                 v9 + 8,
+                                 v7 + 8,
                                  a2);
         }
-        return (unsigned int)v10;
+        return (unsigned int)v8;
       }
     }
   }

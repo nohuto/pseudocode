@@ -19,12 +19,10 @@ NTSTATUS RtlUpcaseUnicodeStringToCountedOemString(
   unsigned __int16 *p_MaximumLength; // r12
   char **p_Buffer; // rsi
   int v9; // edi
-  __int64 v10; // r8
-  __int64 v11; // r9
   ULONG BytesInOemString; // [rsp+78h] [rbp+10h] BYREF
-  BOOLEAN v13; // [rsp+80h] [rbp+18h]
+  BOOLEAN v11; // [rsp+80h] [rbp+18h]
 
-  v13 = AllocateDestinationString;
+  v11 = AllocateDestinationString;
   BytesInOemString = 0;
   RtlUnicodeToMultiByteSize(&BytesInOemString, SourceString->Buffer, SourceString->Length);
   if ( BytesInOemString )
@@ -49,7 +47,7 @@ NTSTATUS RtlUpcaseUnicodeStringToCountedOemString(
         if ( v9 >= 0 )
         {
           DestinationString->Length = BytesInOemString;
-          if ( !RtlpDidUnicodeToOemWork((__int64)DestinationString, (__int64)SourceString, v10, v11) )
+          if ( !RtlpDidUnicodeToOemWork((__int64)DestinationString, (__int64)SourceString) )
           {
             v9 = -1073741470;
           }

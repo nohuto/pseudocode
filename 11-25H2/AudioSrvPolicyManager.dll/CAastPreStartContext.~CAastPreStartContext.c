@@ -66,11 +66,7 @@ void __fastcall CAastPreStartContext::~CAastPreStartContext(CAastPreStartContext
     }
     if ( v16 || v15 )
     {
-      v5 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr(
-                                       (__int64)v2,
-                                       v17,
-                                       v16,
-                                       v15);
+      v5 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<unsigned short>>::_Myptr((__int64)v2);
       updated = CApplicationManager::UpdateEndpointVolume(v7, v5, v8, v11, v9, v6);
       if ( updated < 0 )
       {

@@ -14,7 +14,7 @@ __int64 __fastcall VerifierKeAcquireInStackQueuedSpinLockAtDpcLevel(__int64 a1, 
   ++dword_140C13928;
   if ( (MmVerifierData & 0x1000) != 0 )
   {
-    ViTargetIncrementCounter(retaddr, 164LL);
+    ViTargetIncrementCounter(retaddr, 0xA4u);
   }
   return ((__int64 (__fastcall *)(__int64, __int64))pXdvKeAcquireInStackQueuedSpinLockAtDpcLevel)(a1, a2);
 }

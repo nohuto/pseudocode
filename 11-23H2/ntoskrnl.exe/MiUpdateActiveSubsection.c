@@ -26,8 +26,8 @@ __int64 __fastcall MiUpdateActiveSubsection(_QWORD *BugCheckParameter2)
   int v10; // eax
   bool v11; // zf
   BOOL v12; // r14d
-  struct _KPRCB *v13; // r9
-  unsigned __int8 v14; // al
+  unsigned __int8 v13; // al
+  struct _KPRCB *v14; // r9
   _DWORD *v15; // r8
   int v16; // eax
   unsigned __int8 v18; // al
@@ -98,17 +98,17 @@ LABEL_18:
       ExReleaseSpinLockExclusiveFromDpcLevel(v5);
       if ( (_DWORD)KiIrqlFlags )
       {
-        v14 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v14 <= 0xFu && v6 <= 0xFu && v14 >= 2u )
+        v13 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v13 <= 0xFu && v6 <= 0xFu && v13 >= 2u )
         {
-          v13 = KeGetCurrentPrcb();
-          v15 = v13->SchedulerAssist;
+          v14 = KeGetCurrentPrcb();
+          v15 = v14->SchedulerAssist;
           v16 = ~(unsigned __int16)(-1LL << (v6 + 1));
           v11 = (v16 & v15[5]) == 0;
           v15[5] &= v16;
           if ( v11 )
           {
-            KiRemoveSystemWorkPriorityKick(v13);
+            KiRemoveSystemWorkPriorityKick(v14);
           }
         }
       }
@@ -119,8 +119,7 @@ LABEL_18:
         MiReturnCrossPartitionSectionCharges(
           *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v23 + 60) & 0x3FF)),
           v2,
-          v4,
-          (__int64)v13);
+          v4);
       }
       return (unsigned int)FileExtents;
     }

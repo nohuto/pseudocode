@@ -34,7 +34,6 @@ __int64 __fastcall GreGetDCPoint(struct HOBJ__ *a1, int a2, __int64 a3)
   __int64 v19; // rcx
   __int64 v20; // rcx
   DC *v22[8]; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v23; // [rsp+98h] [rbp+20h] BYREF
 
   v6 = 1;
   DCOBJ::DCOBJ((DCOBJ *)v22, a1);
@@ -68,7 +67,6 @@ __int64 __fastcall GreGetDCPoint(struct HOBJ__ *a1, int a2, __int64 a3)
             *(_QWORD *)a3 = *((_QWORD *)v22[0] + (*((_DWORD *)v22[0] + 10) & 1LL) + 127);
             if ( v8 && (*((_DWORD *)v7 + 9) & 0x4000) != 0 )
             {
-              v23 = 0LL;
               if ( IS_USERCRIT_OWNED_AT_ALL() )
               {
                 v14 = 0;
@@ -88,10 +86,10 @@ __int64 __fastcall GreGetDCPoint(struct HOBJ__ *a1, int a2, __int64 a3)
                 ExEnterCriticalRegionAndAcquireResourceShared(*(PERESOURCE *)(v17 + 8));
                 EtwTraceAcquiredSharedUserCrit();
               }
-              if ( (unsigned int)UserGetRedirectedWindowOrigin((__int64)a1, (__int64)&v23) )
+              if ( (unsigned int)UserGetRedirectedWindowOrigin() )
               {
-                *(_DWORD *)a3 += v23;
-                *(_DWORD *)(a3 + 4) += HIDWORD(v23);
+                *(_DWORD *)a3 = *(_DWORD *)a3;
+                *(_DWORD *)(a3 + 4) = *(_DWORD *)(a3 + 4);
               }
               if ( v14 )
               {

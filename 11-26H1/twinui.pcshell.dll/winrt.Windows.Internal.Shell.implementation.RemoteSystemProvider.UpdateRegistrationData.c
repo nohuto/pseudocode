@@ -52,22 +52,20 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSystemPro
   const struct winrt::hstring *v25; // rdi
   const struct winrt::hstring *v26; // rbx
   RTL_SRWLOCK **FactoryImplObj; // rax
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  _BYTE v30[8]; // [rsp+20h] [rbp-50h] BYREF
-  volatile signed __int32 *v31; // [rsp+28h] [rbp-48h] BYREF
-  volatile signed __int32 *v32; // [rsp+30h] [rbp-40h] BYREF
-  _BYTE v33[8]; // [rsp+38h] [rbp-38h] BYREF
-  volatile signed __int32 *v34; // [rsp+40h] [rbp-30h] BYREF
-  RTL_SRWLOCK *v35; // [rsp+48h] [rbp-28h] BYREF
-  unsigned int v36; // [rsp+50h] [rbp-20h] BYREF
-  __int128 v37; // [rsp+58h] [rbp-18h]
-  _QWORD *v38; // [rsp+B0h] [rbp+40h] BYREF
-  volatile signed __int32 *v39; // [rsp+B8h] [rbp+48h] BYREF
+  _BYTE v28[8]; // [rsp+20h] [rbp-50h] BYREF
+  volatile signed __int32 *v29; // [rsp+28h] [rbp-48h] BYREF
+  volatile signed __int32 *v30; // [rsp+30h] [rbp-40h] BYREF
+  _BYTE v31[8]; // [rsp+38h] [rbp-38h] BYREF
+  volatile signed __int32 *v32; // [rsp+40h] [rbp-30h] BYREF
+  RTL_SRWLOCK *v33; // [rsp+48h] [rbp-28h] BYREF
+  unsigned int v34; // [rsp+50h] [rbp-20h] BYREF
+  __int128 v35; // [rsp+58h] [rbp-18h]
+  _QWORD *v36; // [rsp+B0h] [rbp+40h] BYREF
+  volatile signed __int32 *v37; // [rsp+B8h] [rbp+48h] BYREF
 
   v4 = 0;
-  LODWORD(v38) = 0;
-  wil::AcquireSRWLockExclusive(&v35, &winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_lock);
+  LODWORD(v36) = 0;
+  wil::AcquireSRWLockExclusive(&v33, &winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_lock);
   v5 = 0;
   if ( !(unsigned int)winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Internal::Shell::RegistrationData>::Size(v6) )
   {
@@ -76,52 +74,52 @@ LABEL_20:
     {
       goto LABEL_23;
     }
-    v36 = 0;
-    v37 = 0LL;
+    v34 = 0;
+    v35 = 0LL;
     v19 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_registrationData
                                                         + 104LL))(
             winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_registrationData,
             *a1);
 LABEL_22:
-    winrt::check_hresult((signed int *)&v38, v19, &v36);
+    winrt::check_hresult((signed int *)&v36, v19, &v34);
     goto LABEL_23;
   }
   while ( 1 )
   {
     v7 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
            a1,
-           &v34);
+           &v32);
     v8 = v4 | 1;
-    LODWORD(v38) = v8;
+    LODWORD(v36) = v8;
     v10 = (__int64 **)winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Internal::Shell::RegistrationData>::GetAt(
                         v9,
-                        (winrt *)v33,
+                        (winrt *)v31,
                         v5);
     v8 |= 2u;
-    LODWORD(v38) = v8;
+    LODWORD(v36) = v8;
     v11 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
             v10,
-            &v32);
+            &v30);
     v4 = v8 | 4;
-    LODWORD(v38) = v4;
+    LODWORD(v36) = v4;
     if ( !winrt::operator==(v11, v7) )
     {
       goto LABEL_5;
     }
     v13 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
             a1,
-            &v31);
+            &v29);
     v14 = v4 | 8;
-    LODWORD(v38) = v14;
+    LODWORD(v36) = v14;
     v16 = (__int64 **)winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Internal::Shell::RegistrationData>::GetAt(
                         v15,
-                        (winrt *)v30,
+                        (winrt *)v28,
                         v5);
     v14 |= 0x10u;
-    LODWORD(v38) = v14;
+    LODWORD(v36) = v14;
     v17 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
             v16,
-            &v39);
+            &v37);
     v4 = v14 | 0x20;
     if ( winrt::operator==(v17, v13) )
     {
@@ -135,32 +133,32 @@ LABEL_5:
     if ( (v4 & 0x20) != 0 )
     {
       v4 &= ~0x20u;
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v39);
+      winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);
     }
     if ( (v4 & 0x10) != 0 )
     {
       v4 &= ~0x10u;
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v30);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v28);
     }
     if ( (v4 & 8) != 0 )
     {
       v4 &= ~8u;
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v31);
+      winrt::handle_type<winrt::impl::hstring_traits>::close(&v29);
     }
     if ( (v4 & 4) != 0 )
     {
       v4 &= ~4u;
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v32);
+      winrt::handle_type<winrt::impl::hstring_traits>::close(&v30);
     }
     if ( (v4 & 2) != 0 )
     {
       v4 &= ~2u;
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v33);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v31);
     }
     if ( (v4 & 1) != 0 )
     {
       v4 &= ~1u;
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v34);
+      winrt::handle_type<winrt::impl::hstring_traits>::close(&v32);
     }
     if ( v18 )
     {
@@ -173,8 +171,8 @@ LABEL_5:
   }
   if ( !*a2 )
   {
-    v36 = 0;
-    v37 = 0LL;
+    v34 = 0;
+    v35 = 0LL;
     v19 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_registrationData
                                                      + 96LL))(
             winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_registrationData,
@@ -183,49 +181,46 @@ LABEL_5:
   }
   View = winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
            a1,
-           &v34);
+           &v32);
   v22 = (__int64 **)winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Internal::Shell::RegistrationData>::GetAt(
                       v21,
-                      (winrt *)&v39,
+                      (winrt *)&v37,
                       v5);
   v23 = winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
           v22,
-          &v38);
+          &v36);
   LOBYTE(View) = winrt::operator==(v23, View);
-  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v38);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v39);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v34);
+  winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v36);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v37);
+  winrt::handle_type<winrt::impl::hstring_traits>::close(&v32);
   if ( !(_BYTE)View )
   {
-    v36 = 0;
-    v37 = 0LL;
+    v34 = 0;
+    v35 = 0LL;
     v24 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_registrationData
                                                                 + 80LL))(
             winrt::Windows::Internal::Shell::implementation::RemoteSystemProvider::m_registrationData,
             v5,
             *a1);
-    winrt::check_hresult((signed int *)&v38, v24, &v36);
+    winrt::check_hresult((signed int *)&v36, v24, &v34);
     v25 = (const struct winrt::hstring *)winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
                                            a1,
-                                           &v34);
+                                           &v32);
     v26 = (const struct winrt::hstring *)winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
                                            a1,
-                                           &v39);
-    FactoryImplObj = (RTL_SRWLOCK **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v38);
+                                           &v37);
+    FactoryImplObj = (RTL_SRWLOCK **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v36);
     winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::NotifyDisplayInfoChanged(
       *FactoryImplObj,
       v26,
       v25);
-    if ( v38 )
+    if ( v36 )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        &v38,
-        v28,
-        v29);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v36);
     }
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v39);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v34);
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v32);
   }
 LABEL_23:
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v35);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v33);
 }

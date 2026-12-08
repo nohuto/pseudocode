@@ -14,36 +14,36 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall COperationStatusTile::OnCommandCancelling(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnCommandCancelling(COperationStatusTile *this)
 {
-  COperationStatusTile *v3; // rbx
+  COperationStatusTile *v2; // rbx
   unsigned __int64 i; // rsi
-  __int64 v5; // rax
-  struct ISearchTypeAheadEventsSink *v6; // r14
-  struct IObjectCollection v7; // [rsp+20h] [rbp-38h] BYREF
-  char *v8; // [rsp+28h] [rbp-30h] BYREF
+  __int64 v4; // rax
+  struct ISearchTypeAheadEventsSink *v5; // r14
+  struct IObjectCollection v6; // [rsp+20h] [rbp-38h] BYREF
+  char *v7; // [rsp+28h] [rbp-30h] BYREF
 
-  v3 = (COperationStatusTile *)((char *)this - 56);
-  v8 = (char *)this - 56;
+  v2 = (COperationStatusTile *)((char *)this - 56);
+  v7 = (char *)this - 56;
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v8, a2, 6LL) )
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v7) )
   {
-    LOBYTE(v7.lpVtbl) = 0;
+    LOBYTE(v6.lpVtbl) = 0;
     for ( i = 0LL; i < *((_QWORD *)this + 7); ++i )
     {
-      v5 = *((_QWORD *)this + 6);
-      v6 = *(struct ISearchTypeAheadEventsSink **)(v5 + 8 * i);
-      if ( v6 )
+      v4 = *((_QWORD *)this + 6);
+      v5 = *(struct ISearchTypeAheadEventsSink **)(v4 + 8 * i);
+      if ( v5 )
       {
-        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v6 + 8LL))(*(_QWORD *)(v5 + 8 * i));
-        _CallSetFirstSuggestionsBatch(v6, &v7);
-        (*(void (__fastcall **)(struct ISearchTypeAheadEventsSink *))(*(_QWORD *)v6 + 16LL))(v6);
+        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v5 + 8LL))(*(_QWORD *)(v4 + 8 * i));
+        _CallSetFirstSuggestionsBatch(v5, &v6);
+        (*(void (__fastcall **)(struct ISearchTypeAheadEventsSink *))(*(_QWORD *)v5 + 16LL))(v5);
       }
     }
-    COperationStatusTile::_SetPauseButtonEnabled(v3, 0);
-    COperationStatusTile::_SetCancelButtonEnabled(v3, 0);
-    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v3);
+    COperationStatusTile::_SetPauseButtonEnabled(v2, 0);
+    COperationStatusTile::_SetCancelButtonEnabled(v2, 0);
+    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v2);
     COperationStatusTileProgressTimer::_HideCore(*((COperationStatusTileProgressTimer **)this + 16));
   }
-  COperationStatusTile::Release(v3);
+  COperationStatusTile::Release(v2);
 }

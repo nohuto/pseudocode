@@ -25,31 +25,32 @@ __int64 __fastcall xxxDoSysExpunge(__int64 a1, __int64 a2)
   __int64 v13; // r15
   __int64 v14; // rdx
   __int64 v15; // rcx
-  __int64 v16; // r12
-  int v17; // r14d
+  __int64 v16; // rdx
+  __int64 v17; // r12
   __int64 v18; // rdx
-  __int64 v19; // rcx
+  int v19; // r14d
+  __int64 v20; // rdx
+  __int64 v21; // rcx
   __int64 UserSessionState; // rax
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  unsigned __int16 v24; // bx
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // rax
-  __int64 v28; // rdx
-  __int64 v29; // rcx
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  unsigned __int16 v26; // bx
+  __int64 v27; // rdx
+  __int64 v28; // rcx
+  __int64 v29; // rax
   __int64 v30; // rdx
   __int64 v31; // rcx
-  __int64 v32; // rax
-  __int64 v33; // rdx
-  PERESOURCE v34; // [rsp+20h] [rbp-78h] BYREF
-  PERESOURCE v35; // [rsp+28h] [rbp-70h] BYREF
-  tagDomLock *v36; // [rsp+30h] [rbp-68h] BYREF
-  char v37; // [rsp+38h] [rbp-60h]
-  char v38; // [rsp+58h] [rbp-40h]
+  __int64 v32; // rdx
+  __int64 v33; // rcx
+  __int64 v34; // rax
+  __int64 v35; // [rsp+20h] [rbp-78h] BYREF
+  PERESOURCE v36; // [rsp+28h] [rbp-70h] BYREF
+  tagDomLock *v37; // [rsp+30h] [rbp-68h] BYREF
+  char v38; // [rsp+38h] [rbp-60h]
+  char v39; // [rsp+58h] [rbp-40h]
 
-  v34 = *(PERESOURCE *)(W32GetUserSessionState(a1, a2) + 43544);
-  LockRefactorStagingAssertOwned(&v34);
+  v35 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 43544);
+  LockRefactorStagingAssertOwned((PERESOURCE *)&v35, v35);
   v5 = 0;
   v6 = *(unsigned int *)(W32GetUserSessionState(v4, v3) + 42516);
   *(_DWORD *)(*(_QWORD *)(a1 + 464) + 400LL) = v6;
@@ -65,43 +66,43 @@ __int64 __fastcall xxxDoSysExpunge(__int64 a1, __int64 a2)
       {
         if ( *(_WORD *)(W32GetUserSessionState(v15, v14) + v11 + 42596) )
         {
-          v35 = *(PERESOURCE *)(W32GetUserSessionState(v15, v14) + 43544);
-          LockRefactorStagingAssertOwned(&v35);
+          v36 = *(PERESOURCE *)(W32GetUserSessionState(v15, v14) + 43544);
+          LockRefactorStagingAssertOwned(&v36, v16);
           v14 = *(_QWORD *)(a1 + 464);
           v15 = v5;
           if ( ((1 << v5) & *(_DWORD *)(v14 + 404)) != 0 )
           {
-            v16 = *(_QWORD *)(v13 + v14);
-            v34 = *(PERESOURCE *)(W32GetUserSessionState(v5, v14) + 43544);
-            LockRefactorStagingAssertOwned(&v34);
-            v17 = ~(1 << v5);
+            v17 = *(_QWORD *)(v13 + v14);
+            v35 = *(_QWORD *)(W32GetUserSessionState(v5, v14) + 43544);
+            LockRefactorStagingAssertOwned((PERESOURCE *)&v35, v18);
+            v19 = ~(1 << v5);
             *(_QWORD *)(v13 + *(_QWORD *)(a1 + 464)) = 0LL;
-            *(_DWORD *)(*(_QWORD *)(a1 + 464) + 404LL) &= v17;
-            UserSessionState = W32GetUserSessionState(v19, v18);
+            *(_DWORD *)(*(_QWORD *)(a1 + 464) + 404LL) &= v19;
+            UserSessionState = W32GetUserSessionState(v21, v20);
             if ( (*(_DWORD *)(UserSessionState + v12 + 42660))-- == 1 )
             {
-              v24 = *(_WORD *)(W32GetUserSessionState(v22, v21) + v11 + 42596);
-              v27 = W32GetUserSessionState(v26, v25);
-              UserDeleteAtomFromAtomTable(*(_QWORD *)(v27 + 42584), v24);
-              *(_WORD *)(W32GetUserSessionState(v29, v28) + v11 + 42596) = 0;
-              v32 = W32GetUserSessionState(v31, v30);
-              *(_DWORD *)(v32 + 42512) &= v17;
+              v26 = *(_WORD *)(W32GetUserSessionState(v24, v23) + v11 + 42596);
+              v29 = W32GetUserSessionState(v28, v27);
+              UserDeleteAtomFromAtomTable(*(_QWORD *)(v29 + 42584), v26);
+              *(_WORD *)(W32GetUserSessionState(v31, v30) + v11 + 42596) = 0;
+              v34 = W32GetUserSessionState(v33, v32);
+              *(_DWORD *)(v34 + 42512) &= v19;
             }
-            UnlockDomainSharedBase<>::UnlockDomainExclusiveBase<DLT_CLIENTLIB>::UnlockObjectLockBase<>::UnlockObjectLockBase<>((__int64)&v36);
-            if ( v36 )
+            UnlockDomainSharedBase<>::UnlockDomainExclusiveBase<DLT_CLIENTLIB>::UnlockObjectLockBase<>::UnlockObjectLockBase<>((__int64)&v37);
+            if ( v37 )
             {
-              if ( v37 )
+              if ( v38 )
               {
-                tagDomLock::UnLockExclusive(v36);
+                tagDomLock::UnLockExclusive(v37);
               }
               else
               {
-                tagDomLock::UnLockShared(v36);
+                tagDomLock::UnLockShared(v37);
               }
             }
-            v38 = 1;
-            ClientFreeLibrary(v16, v33);
-            UnlockDomainShared<>::UnlockDomainExclusive<DLT_CLIENTLIB>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)&v36);
+            v39 = 1;
+            ClientFreeLibrary(v17);
+            UnlockDomainShared<>::UnlockDomainExclusive<DLT_CLIENTLIB>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)&v37);
           }
         }
       }

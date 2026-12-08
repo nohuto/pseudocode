@@ -6,7 +6,7 @@
  *     ?UnlockInternal@VIDMM_GLOBAL@@IEAAJPEAUVIDMM_ALLOC@@@Z
  */
 
-__int64 __fastcall VIDMM_GLOBAL::Unlock(VIDMM_GLOBAL *this, volatile signed __int32 **a2)
+__int64 __fastcall VIDMM_GLOBAL::Unlock(VIDMM_GLOBAL *this, __int64 **a2)
 {
   return VIDMM_GLOBAL::UnlockInternal(this, a2);
 }

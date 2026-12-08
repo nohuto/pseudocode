@@ -40,7 +40,7 @@ __int64 __fastcall VidMmFlushCpuCacheWorker(__int64 BaseAddress, unsigned __int6
   {
     v15 = 0;
   }
-  DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v13, 8008LL);
+  DXGETWPROFILER_BASE::PushProfilerEntry();
   if ( v4 )
   {
     if ( Length < 0x80000000 )
@@ -75,15 +75,7 @@ __int64 __fastcall VidMmFlushCpuCacheWorker(__int64 BaseAddress, unsigned __int6
   else
   {
     WdLogSingleEntry1(1LL, 19378LL);
-    DxgkLogInternalTriageEvent(
-      v5,
-      0x40000LL,
-      v6,
-      (__int64)L"Allocation virtual address is zero",
-      19378LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v5, 0x40000LL, v6);
     DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v13);
     if ( v15 )
     {

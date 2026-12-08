@@ -79,7 +79,7 @@ LABEL_26:
     return (unsigned int)Section;
   }
   v15 = (volatile signed __int64 *)(SiloContext + 352);
-  v16 = KeAbPreAcquire((__int64)(SiloContext + 352), 0LL, 0LL);
+  v16 = KeAbPreAcquire((__int64)(SiloContext + 352), 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)SiloContext + 44, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)SiloContext + 44, 0, v16, (__int64)(SiloContext + 352));

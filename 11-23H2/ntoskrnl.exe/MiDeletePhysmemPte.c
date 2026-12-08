@@ -28,7 +28,7 @@ void __fastcall MiDeletePhysmemPte(__int64 a1, unsigned __int64 a2)
   *(_QWORD *)a2 = v5;
   if ( v4 )
   {
-    MiWritePteShadow(a2, v5);
+    MiWritePteShadow(a2);
   }
   MiInsertTbFlushEntry(*(_QWORD *)(a1 + 16), (__int64)(a2 << 25) >> 16, v7, 0);
 }

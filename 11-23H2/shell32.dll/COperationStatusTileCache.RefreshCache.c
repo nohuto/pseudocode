@@ -8,35 +8,35 @@
  *     _guard_xfg_dispatch_icall_nop
  */
 
-__int64 __fastcall COperationStatusTileCache::RefreshCache(COperationStatusTileCache *this, char a2, __int64 a3)
+__int64 __fastcall COperationStatusTileCache::RefreshCache(COperationStatusTileCache *this, char a2)
 {
-  char v4; // dl
+  char v3; // dl
   int refreshed; // ecx
-  int v7; // [rsp+20h] [rbp-18h] BYREF
+  int v6; // [rsp+20h] [rbp-18h] BYREF
 
-  v7 = 0;
+  v6 = 0;
   if ( a2 )
   {
-    v4 = 7;
-    v7 = 7;
+    v3 = 7;
+    v6 = 7;
   }
   else
   {
-    refreshed = (*(__int64 (__fastcall **)(_QWORD, int *))(**(_QWORD **)this + 24LL))(*(_QWORD *)this, &v7);
+    refreshed = (*(__int64 (__fastcall **)(_QWORD, int *))(**(_QWORD **)this + 24LL))(*(_QWORD *)this, &v6);
     if ( refreshed < 0 )
     {
       return (unsigned int)refreshed;
     }
-    v4 = v7;
-    if ( !v7 )
+    v3 = v6;
+    if ( !v6 )
     {
       return (unsigned int)refreshed;
     }
   }
-  refreshed = COperationStatusTileCache::_RefreshCachedValues(this, v4, a3);
+  refreshed = COperationStatusTileCache::_RefreshCachedValues(this, v3);
   if ( refreshed >= 0 )
   {
-    *((_DWORD *)this + 20) |= v7;
+    *((_DWORD *)this + 20) |= v6;
   }
   return (unsigned int)refreshed;
 }

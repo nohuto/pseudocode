@@ -64,67 +64,65 @@ __int64 MiExtendSection(__int64 a1, _QWORD *a2, unsigned int a3, __int64 a4, ...
   unsigned __int64 v45; // r14
   int SubsectionCharges; // edi
   __int64 ControlAreaPartition; // rax
-  __int64 v48; // r9
-  ULONG_PTR v49; // rbp
-  __int64 v50; // r9
-  __int64 v51; // [rsp+20h] [rbp-108h]
-  unsigned __int64 v52; // [rsp+28h] [rbp-100h]
-  __int64 v53; // [rsp+30h] [rbp-F8h]
-  __int128 v54; // [rsp+40h] [rbp-E8h] BYREF
+  ULONG_PTR v48; // rbp
+  __int64 v49; // [rsp+20h] [rbp-108h]
+  unsigned __int64 v50; // [rsp+28h] [rbp-100h]
+  __int64 v51; // [rsp+30h] [rbp-F8h]
+  __int128 v52; // [rsp+40h] [rbp-E8h] BYREF
   __int128 Privileges; // [rsp+50h] [rbp-D8h]
-  __int128 v56; // [rsp+60h] [rbp-C8h]
-  __int128 v57; // [rsp+70h] [rbp-B8h]
-  __int128 v58; // [rsp+80h] [rbp-A8h]
-  __int128 v59; // [rsp+90h] [rbp-98h]
-  __int128 v60; // [rsp+A0h] [rbp-88h]
-  __int128 v61; // [rsp+B0h] [rbp-78h]
-  __int128 v62; // [rsp+C0h] [rbp-68h]
-  __int64 v63; // [rsp+D0h] [rbp-58h]
-  unsigned __int64 v64; // [rsp+130h] [rbp+8h]
-  __int64 v68; // [rsp+148h] [rbp+20h]
-  _QWORD *v69; // [rsp+150h] [rbp+28h] BYREF
+  __int128 v54; // [rsp+60h] [rbp-C8h]
+  __int128 v55; // [rsp+70h] [rbp-B8h]
+  __int128 v56; // [rsp+80h] [rbp-A8h]
+  __int128 v57; // [rsp+90h] [rbp-98h]
+  __int128 v58; // [rsp+A0h] [rbp-88h]
+  __int128 v59; // [rsp+B0h] [rbp-78h]
+  __int128 v60; // [rsp+C0h] [rbp-68h]
+  __int64 v61; // [rsp+D0h] [rbp-58h]
+  unsigned __int64 v62; // [rsp+130h] [rbp+8h]
+  __int64 v66; // [rsp+148h] [rbp+20h]
+  _QWORD *v67; // [rsp+150h] [rbp+28h] BYREF
   va_list va; // [rsp+150h] [rbp+28h]
   va_list va1; // [rsp+158h] [rbp+30h] BYREF
 
   va_start(va1, a4);
   va_start(va, a4);
-  v69 = va_arg(va1, _QWORD *);
+  v67 = va_arg(va1, _QWORD *);
   v4 = 8 * a4;
-  v6 = &v54;
-  v51 = *(_QWORD *)a1;
+  v6 = &v52;
+  v49 = *(_QWORD *)a1;
   v5 = *(_QWORD *)a1;
   v8 = a3;
-  *v69 = 0LL;
+  *v67 = 0LL;
   v9 = (v4 + 4095) & 0xFFFFFFFFFFFFF000uLL;
-  v53 = *(_QWORD *)v5;
+  v51 = *(_QWORD *)v5;
   v10 = *(_BYTE *)(v5 + 62);
   v11 = *(_OWORD *)(a1 + 16);
-  v64 = v9;
-  v54 = *(_OWORD *)a1;
+  v62 = v9;
+  v52 = *(_OWORD *)a1;
   v12 = *(_OWORD *)(a1 + 32);
   Privileges = v11;
   v13 = 0LL;
   v14 = *(_OWORD *)(a1 + 48);
   v15 = (-(__int64)((v10 & 0xC) != 0) & 0x100000) + 0x100000;
   v16 = *(_QWORD *)(a1 + 144);
-  v56 = v12;
+  v54 = v12;
   v17 = 0LL;
   v18 = 0;
-  v52 = v15;
+  v50 = v15;
   v19 = *(_OWORD *)(a1 + 64);
-  v57 = v14;
+  v55 = v14;
   v20 = *(_OWORD *)(a1 + 80);
-  v58 = v19;
+  v56 = v19;
   v21 = *(_OWORD *)(a1 + 96);
-  v59 = v20;
+  v57 = v20;
   v22 = *(_OWORD *)(a1 + 128);
-  v60 = v21;
-  v61 = *(_OWORD *)(a1 + 112);
-  v62 = v22;
-  v63 = v16;
+  v58 = v21;
+  v59 = *(_OWORD *)(a1 + 112);
+  v60 = v22;
+  v61 = v16;
   if ( v8 )
   {
-    DWORD1(v57) ^= (DWORD1(v57) ^ (DWORD1(v57) - v8)) & 0x3FFFFFFF;
+    DWORD1(v55) ^= (DWORD1(v55) ^ (DWORD1(v55) - v8)) & 0x3FFFFFFF;
   }
   v23 = 0LL;
   while ( 1 )
@@ -150,16 +148,16 @@ LABEL_48:
     Pool[11] = Pool + 10;
     Pool[10] = Pool + 10;
     *((_QWORD *)v6 + 2) = Pool;
-    *Pool = v51;
+    *Pool = v49;
     *((_DWORD *)Pool + 11) = v24 >> 3;
     v13 += v24;
     if ( v13 > 8 * a4 )
     {
       *((_DWORD *)Pool + 13) ^= (*((_DWORD *)Pool + 13) ^ ((v13 >> 3) - a4)) & 0x3FFFFFFF;
     }
-    v28 = v53;
-    *((_WORD *)Pool + 16) = Pool[4] & 0xFFC1 | (2 * ((*(_BYTE *)(v53 + 14) >> 1) & 0x1F));
-    if ( v6 == &v54 )
+    v28 = v51;
+    *((_WORD *)Pool + 16) = Pool[4] & 0xFFC1 | (2 * ((*(_BYTE *)(v51 + 14) >> 1) & 0x1F));
+    if ( v6 == &v52 )
     {
       v29 = *((_DWORD *)v6 + 11);
       v30 = *((unsigned __int16 *)v6 + 16);
@@ -168,28 +166,28 @@ LABEL_48:
       v23 = *((unsigned int *)v6 + 9) | ((v30 & 0xFFFFFFFFFFFFFFC0uLL) << 26);
     }
     v31 = *((unsigned int *)v6 + 10);
-    v32 = v64;
+    v32 = v62;
     v23 += v31;
     v33 = v26[4] & 0x3F | (WORD2(v23) << 6);
     *((_DWORD *)v26 + 9) = v23;
     *((_WORD *)v26 + 16) = v33;
-    if ( v13 >= v64 )
+    if ( v13 >= v62 )
     {
       break;
     }
     *((_DWORD *)v26 + 10) = v27;
     v6 = (__int128 *)v26;
-    v9 = v64;
-    v15 = v52;
+    v9 = v62;
+    v15 = v50;
   }
   *((_DWORD *)v26 + 10) = (*a2 >> 12) - v23;
   *((_WORD *)v26 + 17) = *((_WORD *)v26 + 17) & 0xF | (16 * *(_WORD *)a2);
-  if ( v8 && (*(_BYTE *)(v51 + 62) & 0xC) != 0 && *(_QWORD *)(a1 + 8) )
+  if ( v8 && (*(_BYTE *)(v49 + 62) & 0xC) != 0 && *(_QWORD *)(a1 + 8) )
   {
     MiSubsectionNeedsExtents((_DWORD *)a1);
-    *v69 = a1;
+    *v67 = a1;
   }
-  appended = MiAppendSubsectionChain(a1, (__int64)&v54, 0);
+  appended = MiAppendSubsectionChain(a1, (__int64)&v52, 0);
   if ( !appended )
   {
 LABEL_14:
@@ -209,9 +207,9 @@ LABEL_16:
     while ( 1 )
     {
       v41 = v32 - v40;
-      if ( v32 - v40 > v52 )
+      if ( v32 - v40 > v50 )
       {
-        v41 = v52;
+        v41 = v50;
       }
       v42 = v41;
       v40 += v41;
@@ -220,12 +218,12 @@ LABEL_16:
       {
         goto LABEL_48;
       }
-      MiInitializePrototypePtes((ULONG_PTR)v43, v42 >> 3, (unsigned __int16 *)v39, (*(_BYTE *)(v51 + 62) & 0xC) != 4);
-      if ( (*(_BYTE *)(v51 + 62) & 0xC) != 0 )
+      MiInitializePrototypePtes((ULONG_PTR)v43, v42 >> 3, (unsigned __int16 *)v39, (*(_BYTE *)(v49 + 62) & 0xC) != 4);
+      if ( (*(_BYTE *)(v49 + 62) & 0xC) != 0 )
       {
-        if ( !*v69 )
+        if ( !*v67 )
         {
-          *v69 = v39;
+          *v67 = v39;
         }
       }
       else if ( (v18 & 2) != 0 )
@@ -234,9 +232,9 @@ LABEL_16:
       }
       MiSetSubsectionBase(v39, (__int64)v43, 0xFFFFFFFF, 0LL);
       MiUpdateSystemProtoPtesTree((unsigned __int64 *)(v39 + 120), 1);
-      v32 = v64;
+      v32 = v62;
       v39 = *(_QWORD *)(v39 + 16);
-      if ( v40 >= v64 )
+      if ( v40 >= v62 )
       {
         v8 = a3;
         goto LABEL_26;
@@ -274,35 +272,35 @@ LABEL_16:
         }
         v17 += v8;
       }
-      v32 = v64;
+      v32 = v62;
 LABEL_26:
-      appended = MiAppendSubsectionChain(a1, (__int64)&v54, v18);
+      appended = MiAppendSubsectionChain(a1, (__int64)&v52, v18);
       if ( !appended )
       {
-        v28 = v53;
+        v28 = v51;
         goto LABEL_14;
       }
       goto LABEL_16;
     }
   }
 LABEL_49:
-  ControlAreaPartition = MiGetControlAreaPartition(v51);
-  v68 = ControlAreaPartition;
+  ControlAreaPartition = MiGetControlAreaPartition(v49);
+  v66 = ControlAreaPartition;
   if ( v17 )
   {
-    MiReturnCrossPartitionSectionCharges(ControlAreaPartition, 1, v17, v48);
+    MiReturnCrossPartitionSectionCharges(ControlAreaPartition, 1, v17);
     v17 = 0LL;
   }
   if ( v38 )
   {
     do
     {
-      v49 = *(_QWORD *)(v38 + 16);
-      if ( (*(_BYTE *)(v51 + 62) & 0xC) != 0 )
+      v48 = *(_QWORD *)(v38 + 16);
+      if ( (*(_BYTE *)(v49 + 62) & 0xC) != 0 )
       {
         if ( *(_QWORD *)(v38 + 8) )
         {
-          v69 = 0LL;
+          v67 = 0LL;
           MiDeleteSubsectionPages((_QWORD *)v38, (_QWORD **)va);
         }
       }
@@ -319,12 +317,12 @@ LABEL_49:
         }
       }
       CmSiFreeMemory((PPRIVILEGE_SET)v38);
-      v38 = v49;
+      v38 = v48;
     }
-    while ( v49 );
+    while ( v48 );
     if ( v17 )
     {
-      MiReturnCrossPartitionSectionCharges(v68, 1, v17, v50);
+      MiReturnCrossPartitionSectionCharges(v66, 1, v17);
     }
   }
   return (unsigned int)SubsectionCharges;

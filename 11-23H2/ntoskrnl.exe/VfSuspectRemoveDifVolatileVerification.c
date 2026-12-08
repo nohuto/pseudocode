@@ -12,18 +12,16 @@
 
 __int64 __fastcall VfSuspectRemoveDifVolatileVerification(__int64 a1)
 {
-  unsigned __int64 v1; // rsi
-  int v3; // edi
+  int v2; // edi
 
-  v1 = *(_QWORD *)(a1 + 48);
-  VfTargetRecoverIoCallbacks(v1);
-  v3 = VfThunkApplyPristineToAllSession(a1);
-  if ( v3 >= 0 )
+  VfTargetRecoverIoCallbacks(*(_QWORD *)(a1 + 48));
+  v2 = VfThunkApplyPristineToAllSession(a1);
+  if ( v2 >= 0 )
   {
-    VfTargetDriversDisableVerifier(v1);
+    VfTargetDriversDisableVerifier();
     VfSuspectDifRemoveEntry((const UNICODE_STRING *)(a1 + 88));
     ++dword_140C13958;
     *(_DWORD *)(a1 + 104) &= ~0x2000000u;
   }
-  return (unsigned int)v3;
+  return (unsigned int)v2;
 }

@@ -17,12 +17,10 @@ __int64 __fastcall MiReturnBadPagesToBadList(__int64 a1, unsigned __int64 a2)
   __int64 v3; // rbx
   unsigned __int8 CurrentIrql; // di
   unsigned __int64 i; // rsi
-  __int64 v6; // r8
-  __int64 v7; // r9
-  int v8; // edx
-  unsigned __int8 v9; // cl
+  int v6; // edx
+  unsigned __int8 v7; // cl
   __int64 result; // rax
-  unsigned int v11; // [rsp+40h] [rbp+8h] BYREF
+  unsigned int v9; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = a2;
   v3 = 48 * a1 - 0x220000000000LL;
@@ -38,12 +36,12 @@ __int64 __fastcall MiReturnBadPagesToBadList(__int64 a1, unsigned __int64 a2)
   }
   for ( i = 0LL; i < v2; v3 += 48LL )
   {
-    v11 = 0;
+    v9 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v11);
+        KeYieldProcessorEx(&v9);
       }
       while ( *(__int64 *)(v3 + 24) < 0 );
     }
@@ -54,7 +52,7 @@ __int64 __fastcall MiReturnBadPagesToBadList(__int64 a1, unsigned __int64 a2)
     *(_DWORD *)(v3 + 32) &= 0xFFFF0000;
     MiSetPfnContainingFrame(v3, 0LL);
     *(_QWORD *)(v3 + 24) &= ~0x4000000000000000uLL;
-    MiInsertPageInList(v3, 0x20u, v6, v7);
+    MiInsertPageInList(v3, 0x20u);
     _InterlockedAnd64((volatile signed __int64 *)(v3 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     if ( (++i & 0x3F) == 0 )
     {
@@ -63,15 +61,15 @@ __int64 __fastcall MiReturnBadPagesToBadList(__int64 a1, unsigned __int64 a2)
         KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
       }
       __writecr8(CurrentIrql);
-      v9 = KeGetCurrentIrql();
-      if ( v9 != 2 )
+      v7 = KeGetCurrentIrql();
+      if ( v7 != 2 )
       {
         __writecr8(2uLL);
       }
       if ( KiIrqlFlags )
       {
-        LOBYTE(v8) = 2;
-        KiRaiseIrqlProcessIrqlFlags(v9, v8);
+        LOBYTE(v6) = 2;
+        KiRaiseIrqlProcessIrqlFlags(v7, v6);
       }
     }
   }

@@ -6,11 +6,11 @@
  *     <none>
  */
 
-__int64 __fastcall EditionEdgyResetCurrentFrame(int a1, int a2, __int64 a3)
+__int64 __fastcall EditionEdgyResetCurrentFrame(__int64 a1, __int64 a2)
 {
   __int64 result; // rax
 
-  result = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 20312) + 5400LL);
+  result = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20312) + 5400LL);
   if ( result )
   {
     *(_QWORD *)(result + 232) = 0LL;

@@ -65,7 +65,7 @@ __int64 __fastcall HalpLoadMicrocode(__int64 a1)
       Supported = HalpMcParallelLoadSupported();
     }
     HalpMcGetRollbackRequest();
-    MicrocodePatchRecord = PrExtControlOperations(8, *(_QWORD *)(a1 + 48), 8LL);
+    MicrocodePatchRecord = PrExtControlOperations(8, *(_QWORD *)(a1 + 48), 8);
     if ( MicrocodePatchRecord >= 0 )
     {
       MicrocodePatchRecord = HalpGetMicrocodePatchRecord(a1, &Src, &Size);
@@ -104,7 +104,7 @@ __int64 __fastcall HalpLoadMicrocode(__int64 a1)
                 if ( MicrocodePatchRecord >= 0 )
                 {
                   v18 = 3;
-                  MicrocodePatchRecord = PrExtControlOperations(10, (__int64)&v18, 4LL);
+                  MicrocodePatchRecord = PrExtControlOperations(10, (__int64)&v18, 4);
                   if ( MicrocodePatchRecord >= 0 )
                   {
                     v10 = 0;
@@ -149,7 +149,7 @@ LABEL_28:
                   }
 LABEL_27:
                   HalpMcUpdatePostUpdate();
-                  MicrocodePatchRecord = PrExtControlOperations(9, *(_QWORD *)(a1 + 48), 8LL);
+                  MicrocodePatchRecord = PrExtControlOperations(9, *(_QWORD *)(a1 + 48), 8);
                   if ( !v10 )
                   {
                     goto LABEL_29;

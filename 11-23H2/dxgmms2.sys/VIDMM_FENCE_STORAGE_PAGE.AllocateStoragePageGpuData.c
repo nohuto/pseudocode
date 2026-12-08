@@ -30,15 +30,7 @@ struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA *__fastcall VIDMM_FENCE_STORAGE_PAGE::A
   {
     _InterlockedIncrement(&dword_1C00768F8);
     WdLogSingleEntry1(6LL, 707LL);
-    DxgkLogInternalTriageEvent(
-      v12,
-      262145LL,
-      v13,
-      (__int64)L"Failed to allocate storage page gpu data",
-      707LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v12, 262145LL, v13);
     return 0LL;
   }
   *((_DWORD *)Pool2 + 18) = 0;

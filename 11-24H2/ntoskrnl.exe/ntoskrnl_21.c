@@ -26,7 +26,7 @@ __int64 __fastcall ntoskrnl_21(__int64 a1, _OWORD *a2)
     return 3221225485LL;
   }
   v4 = (signed __int64 *)(a1 + 47024);
-  v5 = KeAbPreAcquire(a1 + 47024, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a1 + 47024, 0LL);
   if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v4, 0, v5, (__int64)v4);

@@ -85,7 +85,7 @@ LABEL_5:
       }
       goto LABEL_11;
     }
-    MiUnmapPageInHyperSpaceWorker(UltraMapping, 0x11u, 0x80000000LL);
+    MiUnmapPageInHyperSpaceWorker(UltraMapping, 0x11u);
 LABEL_13:
     v13 = 4;
     v4 = *v8 & 0xFFFFFFFFFFLL;

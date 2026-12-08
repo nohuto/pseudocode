@@ -30,40 +30,41 @@ __int64 __fastcall HalpInterruptSetLineState(
 {
   ULONG_PTR v8; // r13
   char v9; // si
-  ULONG_PTR *i; // rax
-  __int64 v11; // rdi
+  __int64 v10; // rax
+  ULONG_PTR *v11; // rax
+  __int64 v12; // rdi
   ULONG_PTR *Lines; // r15
-  __int64 v13; // rcx
-  __int64 v14; // r12
-  __int128 v15; // xmm10
-  __int64 v16; // r14
-  ULONG_PTR v17; // rbx
-  bool v18; // zf
-  __int64 v19; // xmm0_8
-  __int128 v20; // xmm6
-  __int128 v21; // xmm7
-  __int128 v22; // xmm8
-  __int64 v23; // xmm9_8
-  _DWORD *v24; // r14
+  __int64 v14; // rcx
+  __int64 v15; // r12
+  __int128 v16; // xmm10
+  __int64 v17; // r14
+  ULONG_PTR v18; // rbx
+  bool v19; // zf
+  __int64 v20; // xmm0_8
+  __int128 v21; // xmm6
+  __int128 v22; // xmm7
+  __int128 v23; // xmm8
+  __int64 v24; // xmm9_8
+  _DWORD *v25; // r14
   int BestRouting; // r8d
-  int v27; // r8d
+  int v28; // r8d
   int Priority; // eax
-  char v29; // cl
-  ULONG_PTR v30; // rax
-  int v31; // edx
-  __int64 v32; // rcx
-  signed __int32 v33[8]; // [rsp+8h] [rbp-B9h] BYREF
+  char v30; // cl
+  ULONG_PTR v31; // rax
+  int v32; // edx
+  __int64 v33; // rcx
+  signed __int32 v34[8]; // [rsp+8h] [rbp-B9h] BYREF
   ULONG_PTR BugCheckParameter4; // [rsp+28h] [rbp-99h]
-  _QWORD v35[3]; // [rsp+38h] [rbp-89h]
-  __int128 v36; // [rsp+50h] [rbp-71h]
-  __int128 v37; // [rsp+60h] [rbp-61h]
-  __int128 v38; // [rsp+70h] [rbp-51h]
-  __int64 v39; // [rsp+108h] [rbp+47h] BYREF
-  char v40; // [rsp+118h] [rbp+57h]
-  int v41; // [rsp+120h] [rbp+5Fh] BYREF
+  _QWORD v36[3]; // [rsp+38h] [rbp-89h]
+  __int128 v37; // [rsp+50h] [rbp-71h]
+  __int128 v38; // [rsp+60h] [rbp-61h]
+  __int128 v39; // [rsp+70h] [rbp-51h]
+  __int64 v40; // [rsp+108h] [rbp+47h] BYREF
+  char v41; // [rsp+118h] [rbp+57h]
+  int v42; // [rsp+120h] [rbp+5Fh] BYREF
 
-  v41 = a4;
-  v40 = a3;
+  v42 = a4;
+  v41 = a3;
   a8 = 0;
   v8 = a2;
   if ( a5 == 3 )
@@ -80,118 +81,121 @@ __int64 __fastcall HalpInterruptSetLineState(
   {
     v9 = 0;
   }
-  v39 = *a1;
-  HalpInterruptApplyOverrides(&v39, &a5, &v41);
-  for ( i = HalpInterruptLookupController(v39); ; i = HalpInterruptLookupController(v39) )
+  v40 = *a1;
+  HalpInterruptApplyOverrides(&v40, &a5, &v42);
+  LODWORD(v10) = v40;
+  while ( 1 )
   {
-    v11 = (__int64)i;
-    if ( !i )
+    v11 = HalpInterruptLookupController(v10);
+    v12 = (__int64)v11;
+    if ( !v11 )
     {
       break;
     }
-    if ( (i[31] & 2) != 0 )
+    if ( (v11[31] & 2) != 0 )
     {
-      KeBugCheckEx(0x5Cu, 0x200uLL, HalpInterruptLastProblem, (ULONG_PTR)i, 0x7931847uLL);
+      KeBugCheckEx(0x5Cu, 0x200uLL, HalpInterruptLastProblem, (ULONG_PTR)v11, 0x7931847uLL);
     }
-    Lines = HalpInterruptFindLines((int *)&v39, (__int64)&a8);
+    Lines = HalpInterruptFindLines((int *)&v40, (__int64)&a8);
     if ( !Lines )
     {
       LODWORD(BugCheckParameter4) = 2240;
-      v31 = 18;
-      v32 = v11;
+      v32 = 18;
+      v33 = v12;
       goto LABEL_36;
     }
-    v13 = Lines[6];
-    v14 = 2LL * a8;
-    if ( *(_BYTE *)(v13 + 16LL * a8) )
+    v14 = Lines[6];
+    v15 = 2LL * a8;
+    if ( *(_BYTE *)(v14 + 16LL * a8) )
     {
-      HalpInterruptSetProblemEx(v11, 19, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x8CDu);
+      HalpInterruptSetProblemEx(v12, 19, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x8CDu);
       return (unsigned int)-1073741811;
     }
-    v15 = *(_OWORD *)(v13 + 16LL * a8);
-    v16 = 56LL * a8;
-    v17 = v16 + Lines[5];
-    v35[0] = v16;
-    v18 = *(_BYTE *)(v13 + 16LL * a8 + 12) == 0;
-    v19 = *(_QWORD *)(v17 + 48);
-    v20 = *(_OWORD *)v17;
-    v21 = *(_OWORD *)(v17 + 16);
-    v22 = *(_OWORD *)(v17 + 32);
-    *(_OWORD *)&v35[1] = *(_OWORD *)v17;
-    v36 = v21;
+    v16 = *(_OWORD *)(v14 + 16LL * a8);
+    v17 = 56LL * a8;
+    v18 = v17 + Lines[5];
+    v36[0] = v17;
+    v19 = *(_BYTE *)(v14 + 16LL * a8 + 12) == 0;
+    v20 = *(_QWORD *)(v18 + 48);
+    v21 = *(_OWORD *)v18;
+    v22 = *(_OWORD *)(v18 + 16);
+    v23 = *(_OWORD *)(v18 + 32);
+    *(_OWORD *)&v36[1] = *(_OWORD *)v18;
     v37 = v22;
-    v23 = v19;
-    *(_QWORD *)&v38 = v19;
-    if ( v18 )
+    v38 = v23;
+    v24 = v20;
+    *(_QWORD *)&v39 = v20;
+    if ( v19 )
     {
-      v27 = HalpInterruptDestinationToTarget(v13, a6, v17 + 24);
-      if ( v27 < 0 )
+      v28 = HalpInterruptDestinationToTarget(v14, a6, v18 + 24);
+      if ( v28 < 0 )
       {
-        HalpInterruptSetProblemEx(v11, 22, v27, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x91Au);
+        HalpInterruptSetProblemEx(v12, 22, v28, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x91Au);
         goto LABEL_31;
       }
-      v24 = (_DWORD *)(v17 + 16);
-      BestRouting = HalpInterruptFindBestRouting((int *)&v39, *(_QWORD *)a7, v17 + 16);
+      v25 = (_DWORD *)(v18 + 16);
+      BestRouting = HalpInterruptFindBestRouting((int *)&v40, *(_QWORD *)a7, v18 + 16);
       if ( BestRouting < 0 )
       {
         goto LABEL_24;
       }
-      *(_DWORD *)v17 = a5;
-      *(_DWORD *)(v17 + 8) = v41;
-      *(_BYTE *)(v17 + 4) = v9;
-      *(_DWORD *)(v17 + 12) = 16;
-      *(_DWORD *)(v17 + 48) = v8;
-      Priority = HalpInterruptGetPriority(v11, v8);
-      v29 = v40;
-      *(_DWORD *)(v17 + 52) = Priority;
-      *((_BYTE *)&HalpHwToSwIrqlMap + ((unsigned __int64)(unsigned __int8)v8 >> 4)) = v29;
+      *(_DWORD *)v18 = a5;
+      *(_DWORD *)(v18 + 8) = v42;
+      *(_BYTE *)(v18 + 4) = v9;
+      *(_DWORD *)(v18 + 12) = 16;
+      *(_DWORD *)(v18 + 48) = v8;
+      Priority = HalpInterruptGetPriority(v12, v8);
+      v30 = v41;
+      *(_DWORD *)(v18 + 52) = Priority;
+      *((_BYTE *)&HalpHwToSwIrqlMap + ((unsigned __int64)(unsigned __int8)v8 >> 4)) = v30;
     }
     else
     {
       if ( !HalpHvPresent
-        && (*(_DWORD *)(v17 + 48) != (_DWORD)v8
-         || *(_DWORD *)(v17 + 8) != v41
-         || *(_DWORD *)v17 != a5
-         || *(_BYTE *)(v17 + 4) != v9) )
+        && (*(_DWORD *)(v18 + 48) != (_DWORD)v8
+         || *(_DWORD *)(v18 + 8) != v42
+         || *(_DWORD *)v18 != a5
+         || *(_BYTE *)(v18 + 4) != v9) )
       {
-        HalpInterruptSetProblemEx(v11, 32, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x8F7u);
-        KeBugCheckEx(0x5Cu, 0x202uLL, v17, *(unsigned int *)(v17 + 48), v8);
+        HalpInterruptSetProblemEx(v12, 32, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x8F7u);
+        KeBugCheckEx(0x5Cu, 0x202uLL, v18, *(unsigned int *)(v18 + 48), v8);
       }
-      *(_DWORD *)(v17 + 12) |= 0x10u;
-      v24 = (_DWORD *)(v17 + 16);
+      *(_DWORD *)(v18 + 12) |= 0x10u;
+      v25 = (_DWORD *)(v18 + 16);
     }
-    _InterlockedOr(v33, 0);
-    BestRouting = HalpInterruptSetLineStateInternal(v11, (__int64)&v39, v17);
+    _InterlockedOr(v34, 0);
+    BestRouting = HalpInterruptSetLineStateInternal(v12, (__int64)&v40, v18);
     if ( BestRouting < 0 )
     {
+      v24 = v39;
       v23 = v38;
       v22 = v37;
-      v21 = v36;
-      v20 = *(_OWORD *)&v35[1];
+      v21 = *(_OWORD *)&v36[1];
 LABEL_24:
-      v16 = v35[0];
+      v17 = v36[0];
 LABEL_31:
-      v30 = Lines[5];
-      *(_OWORD *)(v30 + v16) = v20;
-      *(_OWORD *)(v30 + v16 + 16) = v21;
-      *(_OWORD *)(v30 + v16 + 32) = v22;
-      *(_QWORD *)(v30 + v16 + 48) = v23;
-      *(_OWORD *)(Lines[6] + 8 * v14) = v15;
+      v31 = Lines[5];
+      *(_OWORD *)(v31 + v17) = v21;
+      *(_OWORD *)(v31 + v17 + 16) = v22;
+      *(_OWORD *)(v31 + v17 + 32) = v23;
+      *(_QWORD *)(v31 + v17 + 48) = v24;
+      *(_OWORD *)(Lines[6] + 8 * v15) = v16;
       return (unsigned int)BestRouting;
     }
-    if ( *(_DWORD *)(v17 + 20) == *(_DWORD *)(a7 + 4) && *v24 == *(_DWORD *)a7 )
+    if ( *(_DWORD *)(v18 + 20) == *(_DWORD *)(a7 + 4) && *v25 == *(_DWORD *)a7 )
     {
       return 0;
     }
-    v39 = *(_QWORD *)v24;
+    v10 = *(_QWORD *)v25;
+    v40 = *(_QWORD *)v25;
   }
   LODWORD(BugCheckParameter4) = 2216;
-  v31 = 17;
-  v32 = 0LL;
+  v32 = 17;
+  v33 = 0LL;
 LABEL_36:
   HalpInterruptSetProblemEx(
+    v33,
     v32,
-    v31,
     0,
     (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c",
     BugCheckParameter4);

@@ -18,7 +18,7 @@ UNICODE_STRING *__fastcall MiAllocateSecureImageActivePatch(PCUNICODE_STRING Sou
   UNICODE_STRING *v5; // rbx
 
   Length = SourceString->Length;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(SourceString);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = (UNICODE_STRING *)ExAllocatePoolMm(256LL, Length + 64, 1934126413LL, CurrentProcessorColor | 0x80000000);
   v5 = PoolMm;
   if ( PoolMm )

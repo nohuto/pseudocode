@@ -11,12 +11,11 @@
 
 __int64 __fastcall CVisual::HitTestContent(CVisual *this, char a2, const struct D2D_POINT_2F *a3, bool *a4)
 {
-  __int64 v8; // r8
-  __int64 v9; // rcx
+  __int64 v8; // rcx
   __int64 result; // rax
-  unsigned int v11; // ebx
+  unsigned int v10; // ebx
   const struct D2D_RECT_F *TouchTargetBounds; // rax
-  _BYTE v13[24]; // [rsp+30h] [rbp-18h] BYREF
+  _BYTE v12[24]; // [rsp+30h] [rbp-18h] BYREF
 
   *a4 = 0;
   if ( !(*(unsigned __int8 (__fastcall **)(CVisual *))(*(_QWORD *)this + 296LL))(this) )
@@ -25,28 +24,28 @@ __int64 __fastcall CVisual::HitTestContent(CVisual *this, char a2, const struct 
   }
   if ( a2 )
   {
-    TouchTargetBounds = (const struct D2D_RECT_F *)CVisual::GetTouchTargetBounds((__int64)this, (__int64)v13, v8);
+    TouchTargetBounds = (const struct D2D_RECT_F *)CVisual::GetTouchTargetBounds((__int64)this, (__int64)v12);
     *a4 = IsPointInRect(a3, TouchTargetBounds);
   }
   if ( *a4 )
   {
     return 0LL;
   }
-  v9 = *((_QWORD *)this + 31);
-  if ( !v9 )
+  v8 = *((_QWORD *)this + 31);
+  if ( !v8 )
   {
     return 0LL;
   }
-  result = (*(__int64 (__fastcall **)(__int64, char *, const struct D2D_POINT_2F *, bool *))(*(_QWORD *)v9 + 216LL))(
-             v9,
+  result = (*(__int64 (__fastcall **)(__int64, char *, const struct D2D_POINT_2F *, bool *))(*(_QWORD *)v8 + 216LL))(
+             v8,
              (char *)this + 140,
              a3,
              a4);
-  v11 = result;
+  v10 = result;
   if ( (int)result < 0 )
   {
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, result, 0x1278u, 0LL);
-    return v11;
+    return v10;
   }
   return result;
 }

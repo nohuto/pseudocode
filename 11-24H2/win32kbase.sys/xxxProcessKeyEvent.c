@@ -150,7 +150,7 @@ LABEL_8:
     v21,
     (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
    * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64,
-    1LL,
+    1u,
     0,
     0,
     v22);

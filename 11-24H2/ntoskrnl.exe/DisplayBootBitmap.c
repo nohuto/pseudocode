@@ -26,15 +26,11 @@ int __fastcall DisplayBootBitmap(__int64 a1)
   __int64 ResourceAddress; // rdi
   __int64 v5; // rsi
   int result; // eax
-  __int64 v7; // rdx
+  __int64 v7; // rcx
   __int64 v8; // rcx
-  __int64 v9; // rcx
-  __int64 v10; // rsi
-  __int64 v11; // rdx
-  __int64 v12; // rdi
-  __int64 v13; // rcx
-  __int64 v14; // [rsp+20h] [rbp-28h]
-  __int64 v15; // [rsp+20h] [rbp-28h]
+  __int64 v9; // rsi
+  __int64 v10; // rdi
+  __int64 v11; // rcx
   HANDLE ThreadHandle; // [rsp+58h] [rbp+10h] BYREF
 
   v1 = 0;
@@ -49,39 +45,37 @@ int __fastcall DisplayBootBitmap(__int64 a1)
   if ( v2 )
   {
     InbvSetTextColor(15LL);
-    LODWORD(v14) = 0;
-    InbvSolidColorFill(0LL, 0LL, 639LL, 479LL, v14);
-    LODWORD(v15) = 0;
-    InbvSolidColorFill(0LL, 421LL, 639LL, 479LL, v15);
+    InbvSolidColorFill(0LL, 0LL, 639LL);
+    InbvSolidColorFill(0LL, 421LL, 639LL);
     ResourceAddress = InbvGetResourceAddress(6LL);
     v1 = 0;
     v5 = InbvGetResourceAddress(7LL);
-    result = InbvSetScrollRegion(32LL, 80LL, 631LL, 400LL);
+    result = InbvSetScrollRegion(32LL);
     if ( v5 )
     {
-      result = InbvBitBlt(v5, v7, 419LL);
+      result = InbvBitBlt(v5);
     }
     if ( ResourceAddress )
     {
-      result = InbvBitBlt(ResourceAddress, v7, 0LL);
+      result = InbvBitBlt(ResourceAddress);
     }
     goto LABEL_17;
   }
   if ( !InbvIsBootDriverInstalled(a1) )
   {
-    return InbvReleaseResources(v9);
+    return InbvReleaseResources(v8);
   }
   qword_140E65F18 = (__int64)DisplayFilter;
-  v10 = InbvGetResourceAddress(1LL);
-  v12 = InbvGetResourceAddress(4LL);
-  if ( v10 )
+  v9 = InbvGetResourceAddress(1LL);
+  v10 = InbvGetResourceAddress(4LL);
+  if ( v9 )
   {
     v1 = 1;
-    InbvBitBlt(v10, v11, 0LL);
+    InbvBitBlt(v9);
   }
-  if ( v12 )
+  if ( v10 )
   {
-    InbvBitBlt(v12, v11, 0LL);
+    InbvBitBlt(v10);
   }
   if ( !byte_140E0F468 )
   {
@@ -98,11 +92,11 @@ LABEL_17:
       return result;
     }
   }
-  InbvAcquireLock(v8);
+  InbvAcquireLock(v7);
   RotBarSelection = v1;
   if ( v1 == 1 )
   {
     RotBarInit();
   }
-  return InbvReleaseLock(v13);
+  return InbvReleaseLock(v11);
 }

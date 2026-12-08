@@ -11,34 +11,30 @@
  *     _GetTopLevelWindow
  */
 
-__int64 __fastcall GetWindowCloakStateComponentUIAware(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall GetWindowCloakStateComponentUIAware(const struct tagWND *a1, __int64 a2)
 {
-  const struct tagWND *v4; // rbx
+  const struct tagWND *v2; // rbx
   int IsComponent; // eax
-  __int64 v6; // r8
-  __int64 v7; // r9
-  char v8; // cl
-  __int64 v9; // rdx
-  char v10; // cl
-  unsigned int v11; // ecx
+  char v4; // cl
+  char v5; // dl
+  char v6; // cl
+  unsigned int v7; // ecx
   __int64 result; // rax
-  bool v13; // zf
+  bool v9; // zf
   struct tagWND *Host; // rax
-  __int64 v15; // r8
-  __int64 v16; // r9
-  unsigned __int8 v17; // cl
-  unsigned int v18; // eax
-  __int64 v19; // rdx
-  unsigned __int8 v20; // dl
+  unsigned __int8 v11; // cl
+  unsigned int v12; // eax
+  __int64 v13; // rdx
+  unsigned __int8 v14; // dl
 
-  v4 = a1;
-  IsComponent = CoreWindowProp::IsComponent(a1, a2, a3, a4);
-  v8 = *(_BYTE *)(*((_QWORD *)v4 + 5) + 233LL);
-  LOBYTE(v9) = v8 & 0x40;
-  v10 = v8 & 0x20;
+  v2 = a1;
+  IsComponent = CoreWindowProp::IsComponent(a1, a2);
+  v4 = *(_BYTE *)(*((_QWORD *)v2 + 5) + 233LL);
+  v5 = v4 & 0x40;
+  v6 = v4 & 0x20;
   if ( IsComponent )
   {
-    if ( (_BYTE)v9 )
+    if ( v5 )
     {
       return 1LL;
     }
@@ -46,29 +42,29 @@ __int64 __fastcall GetWindowCloakStateComponentUIAware(const struct tagWND *a1, 
     {
       while ( 1 )
       {
-        Host = CoreWindowProp::GetHost(v4, v9, v6, v7);
-        v4 = Host;
+        Host = CoreWindowProp::GetHost(v2);
+        v2 = Host;
         if ( !Host )
         {
           return 2LL;
         }
-        v17 = *(_BYTE *)(*((_QWORD *)Host + 5) + 233LL);
-        v18 = (v17 >> 4) & 2;
-        v19 = v18 | 1;
-        if ( (v17 & 0x40) == 0 )
+        v11 = *(_BYTE *)(*((_QWORD *)Host + 5) + 233LL);
+        v12 = (v11 >> 4) & 2;
+        v13 = v12 | 1;
+        if ( (v11 & 0x40) == 0 )
         {
-          v19 = v18;
+          v13 = v12;
         }
-        if ( (v19 & 1) != 0 )
+        if ( (v13 & 1) != 0 )
         {
-          return (unsigned int)v19;
+          return (unsigned int)v13;
         }
-        if ( !(unsigned int)CoreWindowProp::IsComponent(v4, v19, v15, v16) )
+        if ( !(unsigned int)CoreWindowProp::IsComponent(v2, v13) )
         {
-          v20 = *(_BYTE *)(*(_QWORD *)(GetTopLevelWindow((__int64)v4) + 40) + 233LL);
-          v11 = (v20 >> 4) & 2;
-          result = v11 | 1;
-          v13 = (v20 & 0x40) == 0;
+          v14 = *(_BYTE *)(*(_QWORD *)(GetTopLevelWindow((__int64)v2) + 40) + 233LL);
+          v7 = (v14 >> 4) & 2;
+          result = v7 | 1;
+          v9 = (v14 & 0x40) == 0;
           goto LABEL_3;
         }
       }
@@ -76,13 +72,13 @@ __int64 __fastcall GetWindowCloakStateComponentUIAware(const struct tagWND *a1, 
   }
   else
   {
-    v11 = v10 != 0 ? 2 : 0;
-    result = v11 | 1;
-    v13 = (_BYTE)v9 == 0;
+    v7 = v6 != 0 ? 2 : 0;
+    result = v7 | 1;
+    v9 = v5 == 0;
 LABEL_3:
-    if ( v13 )
+    if ( v9 )
     {
-      return v11;
+      return v7;
     }
   }
   return result;

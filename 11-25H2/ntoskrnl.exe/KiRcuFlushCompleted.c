@@ -72,7 +72,7 @@ LABEL_33:
     }
     v5 = qword_140F11E60;
     for ( i = (__int64 *)qword_140F11E70;
-          i != &qword_140F11E70 && (int)KiSrcuCompareGraceSequence(v5, i[2], (__int64)i, (__int64)i) >= 0;
+          i != &qword_140F11E70 && (int)KiSrcuCompareGraceSequence(v5, i[2]) >= 0;
           i = *(__int64 **)v7 )
     {
       if ( v3 > (*(_QWORD *)(v7 + 24) & 3uLL) )

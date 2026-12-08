@@ -25,31 +25,30 @@ __int64 __fastcall MiCreatePagefileMemoryExtents(__int64 a1, __int64 a2, unsigne
   int v10; // r12d
   unsigned __int64 v11; // rdi
   unsigned int v12; // eax
-  __int64 v13; // rcx
   int CurrentProcessorColor; // eax
   char *PoolMm; // rax
-  char *v16; // r15
-  _DWORD *v17; // rax
-  signed __int64 v18; // rbx
-  BOOLEAN v19; // r8
-  int v20; // esi
-  unsigned __int64 v21; // rax
-  unsigned __int64 v22; // rcx
-  int v23; // esi
-  unsigned __int64 v24; // rax
-  _QWORD *v25; // rdx
-  unsigned __int64 v26; // rbx
-  int v28; // [rsp+20h] [rbp-49h]
-  __int64 v29; // [rsp+70h] [rbp+7h] BYREF
+  char *v15; // r15
+  _DWORD *v16; // rax
+  signed __int64 v17; // rbx
+  BOOLEAN v18; // r8
+  int v19; // esi
+  unsigned __int64 v20; // rax
+  unsigned __int64 v21; // rcx
+  int v22; // esi
+  unsigned __int64 v23; // rax
+  _QWORD *v24; // rdx
+  unsigned __int64 v25; // rbx
+  int v27; // [rsp+20h] [rbp-49h]
+  __int64 v28; // [rsp+70h] [rbp+7h] BYREF
   PRTL_BALANCED_NODE Parent[2]; // [rsp+78h] [rbp+Fh] BYREF
-  ULONG_PTR v31; // [rsp+D0h] [rbp+67h] BYREF
+  ULONG_PTR v30; // [rsp+D0h] [rbp+67h] BYREF
   __int64 MemoryPartitionForCaching; // [rsp+E8h] [rbp+7Fh]
 
   v4 = *(_QWORD *)(a1 + 224);
-  v31 = 0LL;
+  v30 = 0LL;
   *(_OWORD *)Parent = 0LL;
-  v29 = 0LL;
-  MemoryPartitionForCaching = MiGetMemoryPartitionForCaching(v4, &v29);
+  v28 = 0LL;
+  MemoryPartitionForCaching = MiGetMemoryPartitionForCaching(v4, &v28);
   v8 = MemoryPartitionForCaching;
   if ( MemoryPartitionForCaching )
   {
@@ -68,7 +67,7 @@ __int64 __fastcall MiCreatePagefileMemoryExtents(__int64 a1, __int64 a2, unsigne
                   0LL,
                   qword_140E2DB60,
                   0LL,
-                  v28,
+                  v27,
                   v12,
                   1,
                   0x80000000,
@@ -77,75 +76,75 @@ __int64 __fastcall MiCreatePagefileMemoryExtents(__int64 a1, __int64 a2, unsigne
                   0,
                   0LL,
                   0LL,
-                  (__int64 *)&v31) >= 0 )
+                  (__int64 *)&v30) >= 0 )
       {
-        CurrentProcessorColor = MmGetCurrentProcessorColor(v13);
+        CurrentProcessorColor = MmGetCurrentProcessorColor();
         PoolMm = (char *)ExAllocatePoolMm(64LL, 40LL, 1699768653LL, CurrentProcessorColor | 0x80000000);
-        v16 = PoolMm;
+        v15 = PoolMm;
         if ( !PoolMm )
         {
-          MiFreeContiguousPages(v31, v11, 0);
+          MiFreeContiguousPages(v30, v11, 0);
           v9 = -1073741670;
           goto LABEL_30;
         }
-        v17 = PoolMm + 24;
+        v16 = PoolMm + 24;
         a3 -= v11;
-        *v17 = v10;
+        *v16 = v10;
         v10 += v11;
-        *((_DWORD *)v16 + 7) = v10 - 1;
-        *((_QWORD *)v16 + 4) = v31;
-        v18 = (signed __int64)Parent[0];
+        *((_DWORD *)v15 + 7) = v10 - 1;
+        *((_QWORD *)v15 + 4) = v30;
+        v17 = (signed __int64)Parent[0];
         if ( ((__int64)Parent[1] & 1) != 0 && Parent[0] )
         {
-          v18 = (unsigned __int64)Parent ^ (unsigned __int64)Parent[0];
+          v17 = (unsigned __int64)Parent ^ (unsigned __int64)Parent[0];
         }
-        v19 = 0;
-        v20 = (__int64)Parent[1] & 1;
-        if ( v18 )
+        v18 = 0;
+        v19 = (__int64)Parent[1] & 1;
+        if ( v17 )
         {
           while ( 1 )
           {
-            if ( (int)MiComparePageFileMemoryExtents(v17, v18) < 0 )
+            if ( (int)MiComparePageFileMemoryExtents(v16, v17) < 0 )
             {
-              v21 = *(_QWORD *)v18;
-              if ( v20 )
+              v20 = *(_QWORD *)v17;
+              if ( v19 )
               {
-                if ( !v21 )
+                if ( !v20 )
                 {
                   goto LABEL_26;
                 }
-                v21 ^= v18;
+                v20 ^= v17;
               }
-              if ( !v21 )
+              if ( !v20 )
               {
 LABEL_26:
-                v19 = 0;
+                v18 = 0;
                 break;
               }
             }
             else
             {
-              v21 = *(_QWORD *)(v18 + 8);
-              if ( v20 )
+              v20 = *(_QWORD *)(v17 + 8);
+              if ( v19 )
               {
-                if ( !v21 )
+                if ( !v20 )
                 {
                   goto LABEL_20;
                 }
-                v21 ^= v18;
+                v20 ^= v17;
               }
-              if ( !v21 )
+              if ( !v20 )
               {
 LABEL_20:
-                v19 = 1;
+                v18 = 1;
                 break;
               }
             }
-            v18 = v21;
-            v17 = v16 + 24;
+            v17 = v20;
+            v16 = v15 + 24;
           }
         }
-        RtlRbInsertNodeEx((PRTL_RB_TREE)Parent, (PRTL_BALANCED_NODE)v18, v19, (PRTL_BALANCED_NODE)v16);
+        RtlRbInsertNodeEx((PRTL_RB_TREE)Parent, (PRTL_BALANCED_NODE)v17, v18, (PRTL_BALANCED_NODE)v15);
         v8 = MemoryPartitionForCaching;
       }
       else
@@ -167,63 +166,63 @@ LABEL_2:
     v9 = -1073741670;
   }
 LABEL_30:
-  if ( v29 )
+  if ( v28 )
   {
-    MiSpecialPurposeMemoryTypeDereference(*(_QWORD *)(a1 + 224), v29, v6, v7);
+    MiSpecialPurposeMemoryTypeDereference(*(_QWORD *)(a1 + 224), v28, v6, v7);
   }
-  v22 = (unsigned __int64)Parent[0];
+  v21 = (unsigned __int64)Parent[0];
   if ( ((__int64)Parent[1] & 1) != 0 )
   {
     if ( Parent[0] )
     {
-      v22 = (unsigned __int64)Parent ^ (unsigned __int64)Parent[0];
+      v21 = (unsigned __int64)Parent ^ (unsigned __int64)Parent[0];
     }
     else
     {
-      v22 = 0LL;
+      v21 = 0LL;
     }
   }
-  v23 = (__int64)Parent[1] & 1;
-  if ( v22 )
+  v22 = (__int64)Parent[1] & 1;
+  if ( v21 )
   {
     while ( 1 )
     {
-      v24 = *(_QWORD *)v22;
-      if ( *(_QWORD *)v22 )
+      v23 = *(_QWORD *)v21;
+      if ( *(_QWORD *)v21 )
       {
         break;
       }
-      v25 = (_QWORD *)(v22 + 8);
-      v24 = *(_QWORD *)(v22 + 8);
-      if ( v24 )
+      v24 = (_QWORD *)(v21 + 8);
+      v23 = *(_QWORD *)(v21 + 8);
+      if ( v23 )
       {
 LABEL_40:
-        if ( v23 )
+        if ( v22 )
         {
-          v22 ^= v24;
+          v21 ^= v23;
         }
         else
         {
-          v22 = v24;
+          v21 = v23;
         }
-        *v25 = 0LL;
+        *v24 = 0LL;
       }
       else
       {
-        v26 = *(_QWORD *)(v22 + 16) & 0xFFFFFFFFFFFFFFFCuLL;
-        if ( v23 && v26 )
+        v25 = *(_QWORD *)(v21 + 16) & 0xFFFFFFFFFFFFFFFCuLL;
+        if ( v22 && v25 )
         {
-          v26 ^= v22;
+          v25 ^= v21;
         }
-        MiDeletePageFileMemoryExtents((_QWORD *)v22);
-        if ( !v26 )
+        MiDeletePageFileMemoryExtents((_QWORD *)v21);
+        if ( !v25 )
         {
           return v9;
         }
-        v22 = v26;
+        v21 = v25;
       }
     }
-    v25 = (_QWORD *)v22;
+    v24 = (_QWORD *)v21;
     goto LABEL_40;
   }
   return v9;

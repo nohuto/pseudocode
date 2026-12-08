@@ -69,8 +69,7 @@ LABEL_11:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,ILightDismissNotification,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IActiveZBandNotificationForMonitor,IImmersiveMonitorNotification,INotesManagerCallback,Windows::System::Private::IPendingLaunch,IPenMenuSystemTrayManagerCallback>::CanCastTo(
                   (__int64)v5 + 8,
-                  v11,
-                  (__int64)a1);
+                  v11);
     if ( CanCastTo < 0 )
     {
       goto LABEL_6;

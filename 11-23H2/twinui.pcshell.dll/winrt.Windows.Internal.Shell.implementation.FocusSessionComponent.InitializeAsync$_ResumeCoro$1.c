@@ -46,7 +46,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::FocusSessionCom
           (_QWORD *)(a1 + 16));
         *(_BYTE *)(a1 + 24) = 0;
         *(_QWORD *)(a1 + 32) = a1 + 24;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 32) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }

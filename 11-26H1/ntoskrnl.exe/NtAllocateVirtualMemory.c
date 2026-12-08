@@ -99,7 +99,7 @@ NTSTATUS __stdcall NtAllocateVirtualMemory(
       }
       else
       {
-        VirtualMemory = PsReferencePartitionByHandle(v22, 2u, PreviousMode, 'aVmM', &v16);
+        VirtualMemory = PsReferencePartitionByHandle(v22, 2, PreviousMode, 'aVmM', &v16);
         if ( VirtualMemory < 0 )
         {
           goto LABEL_13;

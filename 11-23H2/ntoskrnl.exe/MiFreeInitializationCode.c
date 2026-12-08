@@ -43,22 +43,20 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
   __int64 v19; // r10
   unsigned __int64 v20; // rbx
   __int64 result; // rax
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // r12
-  unsigned __int64 v25; // r13
-  __int64 v26; // rbp
-  __int64 v27; // r14
-  int v28; // eax
-  _OWORD v29[2]; // [rsp+30h] [rbp-78h] BYREF
-  __int128 v30; // [rsp+50h] [rbp-58h]
-  __int64 v31; // [rsp+60h] [rbp-48h]
-  __int64 v32; // [rsp+C0h] [rbp+18h]
+  __int64 v22; // r12
+  unsigned __int64 v23; // r13
+  __int64 v24; // rbp
+  __int64 v25; // r14
+  int v26; // eax
+  _OWORD v27[2]; // [rsp+30h] [rbp-78h] BYREF
+  __int128 v28; // [rsp+50h] [rbp-58h]
+  __int64 v29; // [rsp+60h] [rbp-48h]
+  __int64 v30; // [rsp+C0h] [rbp+18h]
 
-  v31 = 0LL;
+  v29 = 0LL;
   v6 = a1;
-  memset(v29, 0, sizeof(v29));
-  v30 = 0LL;
+  memset(v27, 0, sizeof(v27));
+  v28 = 0LL;
   if ( a4 )
   {
     v8 = 0LL;
@@ -71,8 +69,8 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
     v8 = a1;
   }
   v9 = (__int64)(a2 << 25) >> 16;
-  v32 = (__int64)(a3 - a2) >> 3;
-  v10 = v32 + 1;
+  v30 = (__int64)(a3 - a2) >> 3;
+  v10 = v30 + 1;
   v11 = (__int64)(a2 - MiGetPteAddress((unsigned __int64)v6)) >> 3;
   if ( !a4 )
   {
@@ -95,33 +93,33 @@ __int64 __fastcall MiFreeInitializationCode(_QWORD *a1, unsigned __int64 a2, __i
 LABEL_8:
   if ( (unsigned int)MI_IS_PHYSICAL_ADDRESS((__int64)(a2 << 25) >> 16) )
   {
-    v24 = (__int64)(a2 << 25) >> 16;
-    if ( v32 != -1 )
+    v22 = (__int64)(a2 << 25) >> 16;
+    if ( v30 != -1 )
     {
       do
       {
-        v25 = MiVaToPfnEx(v24);
-        v26 = 48 * v25 - 0x220000000000LL;
-        if ( *(_WORD *)(v26 + 32) != 1 )
+        v23 = MiVaToPfnEx(v22);
+        v24 = 48 * v23 - 0x220000000000LL;
+        if ( *(_WORD *)(v24 + 32) != 1 )
         {
-          MiBadRefCount(v26);
+          MiBadRefCount(v24);
         }
-        v27 = v10;
-        if ( 512 - (v25 & 0x1FF) <= v10 )
+        v25 = v10;
+        if ( 512 - (v23 & 0x1FF) <= v10 )
         {
-          v27 = 512 - (v25 & 0x1FF);
+          v25 = 512 - (v23 & 0x1FF);
         }
         if ( (MiFlags & 0xC000) == 0xC000 )
         {
-          v28 = KeReservePrivilegedPages(0LL, v24, v27, 0xAu);
-          if ( v28 < 0 )
+          v26 = KeReservePrivilegedPages(0LL, v22, v25, 0xAu);
+          if ( v26 < 0 )
           {
-            KeBugCheckEx(0x1Au, 0x1211BuLL, v24, v27, v28);
+            KeBugCheckEx(0x1Au, 0x1211BuLL, v22, v25, v26);
           }
         }
-        MiFreeLargeInitializationCodePages(v26, v25, v27);
-        v24 += v27 << 12;
-        v10 -= v27;
+        MiFreeLargeInitializationCodePages(v24, v23, v25);
+        v22 += v25 << 12;
+        v10 -= v25;
       }
       while ( v10 );
     }
@@ -153,23 +151,23 @@ LABEL_8:
       ControlAreaPartition = &MiSystemPartition;
     }
     AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-    MiDeleteSystemPagableVm((__int64)AnyMultiplexedVm, v19, a2, v10, v18, (__int64)v29);
+    MiDeleteSystemPagableVm((__int64)AnyMultiplexedVm, v19, a2, v10, v18, (__int64)v27);
   }
-  v20 = v30;
-  if ( (_QWORD)v30 )
+  v20 = v28;
+  if ( (_QWORD)v28 )
   {
-    *(_QWORD *)(v7 + 40) -= v30;
+    *(_QWORD *)(v7 + 40) -= v28;
     *(_QWORD *)(v7 + 48) -= v20;
     if ( v6 == PsHalImageBase || v6 == PsNtosImageBase )
     {
-      qword_140C69A68 -= v30;
+      qword_140C69A68 -= v28;
     }
     else
     {
       _InterlockedExchangeAdd(&dword_140C69A90, -(int)v20);
     }
     MiReturnResident((__int64)ControlAreaPartition, v20);
-    MiReturnCommit((__int64)ControlAreaPartition, v20 - *((_QWORD *)&v29[0] + 1), v22, v23);
+    MiReturnCommit((__int64)ControlAreaPartition, v20 - *((_QWORD *)&v27[0] + 1));
   }
   result = (unsigned __int16)MiFlags & 0xC000;
   if ( (_DWORD)result == 49152 )
@@ -177,10 +175,10 @@ LABEL_8:
     result = MI_IS_PHYSICAL_ADDRESS(v9);
     if ( !(_DWORD)result )
     {
-      result = KeReservePrivilegedPages(0LL, v9, (int)v32 + 1, 8u);
+      result = KeReservePrivilegedPages(0LL, v9, (int)v30 + 1, 8u);
       if ( (int)result < 0 )
       {
-        KeBugCheckEx(0x1Au, 0x1211AuLL, v9, v32 + 1, (int)result);
+        KeBugCheckEx(0x1Au, 0x1211AuLL, v9, v30 + 1, (int)result);
       }
     }
   }

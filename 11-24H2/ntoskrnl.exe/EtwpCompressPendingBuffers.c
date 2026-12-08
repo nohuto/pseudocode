@@ -29,7 +29,7 @@ __int64 __fastcall EtwpCompressPendingBuffers(__int64 a1)
   LONGLONG v9; // rax
 
   v1 = (unsigned __int64 *)(a1 + 1408);
-  v3 = KeAbPreAcquire(a1 + 1408, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 1408, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {

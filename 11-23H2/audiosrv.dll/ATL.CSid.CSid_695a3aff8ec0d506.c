@@ -13,25 +13,17 @@
 // Hidden C++ exception states: #wind=5
 ATL::CSid *__fastcall ATL::CSid::CSid(ATL::CSid *this, const struct ATL::CSid *a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rdx
   DWORD LengthSid; // eax
   signed int Error; // eax
 
   *(_QWORD *)this = &ATL::CSid::`vftable';
   *((_BYTE *)this + 76) = *((_BYTE *)a2 + 76);
   *((_DWORD *)this + 20) = *((_DWORD *)a2 + 20);
-  *((_QWORD *)this + 11) = ATL::CSimpleStringT<unsigned short,0>::CloneData(
-                             (volatile signed __int32 *)(*((_QWORD *)a2 + 11) - 24LL),
-                             (__int64)a2)
+  *((_QWORD *)this + 11) = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*((_QWORD *)a2 + 11) - 24LL))
                          + 6;
-  *((_QWORD *)this + 12) = ATL::CSimpleStringT<unsigned short,0>::CloneData(
-                             (volatile signed __int32 *)(*((_QWORD *)a2 + 12) - 24LL),
-                             v4)
+  *((_QWORD *)this + 12) = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*((_QWORD *)a2 + 12) - 24LL))
                          + 6;
-  *((_QWORD *)this + 13) = ATL::CSimpleStringT<unsigned short,0>::CloneData(
-                             (volatile signed __int32 *)(*((_QWORD *)a2 + 13) - 24LL),
-                             v5)
+  *((_QWORD *)this + 13) = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*((_QWORD *)a2 + 13) - 24LL))
                          + 6;
   ATL::CSimpleStringT<unsigned short,0>::CSimpleStringT<unsigned short,0>((_QWORD *)this + 14, (__int64)&ATL::g_strmgr);
   if ( *((_BYTE *)a2 + 76) )

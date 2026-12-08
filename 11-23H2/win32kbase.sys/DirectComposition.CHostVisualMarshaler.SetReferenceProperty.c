@@ -9,11 +9,11 @@
 __int64 __fastcall DirectComposition::CHostVisualMarshaler::SetReferenceProperty(
         DirectComposition::CHostVisualMarshaler *this,
         struct DirectComposition::CApplicationChannel *a2,
-        __int64 a3,
+        int a3,
         struct DirectComposition::CResourceMarshaler *a4,
         bool *a5)
 {
-  if ( (_DWORD)a3 == 10 )
+  if ( a3 == 10 )
   {
     return 3221225473LL;
   }

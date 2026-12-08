@@ -186,7 +186,7 @@ LABEL_22:
     *(_QWORD *)v17 = ValidPte;
     if ( v22 )
     {
-      MiWritePteShadow(v17, ValidPte);
+      MiWritePteShadow(v17);
     }
     goto LABEL_42;
   }
@@ -219,7 +219,7 @@ LABEL_38:
     *(_QWORD *)v17 = v24;
     if ( v66 )
     {
-      MiWritePteShadow(v17, v24);
+      MiWritePteShadow(v17);
     }
     ValidPte ^= (ValidPte ^ ((ValidPte & 0xFFFFFFFFFFFFF000uLL) + 4096)) & 0xFFFFFFFFFF000LL;
     v17 += 8LL;

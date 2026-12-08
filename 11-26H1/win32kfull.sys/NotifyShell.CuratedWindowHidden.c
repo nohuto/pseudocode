@@ -8,27 +8,27 @@
  *     WPP_RECORDER_AND_TRACE_SF_q
  */
 
-char __fastcall NotifyShell::CuratedWindowHidden(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+char __fastcall NotifyShell::CuratedWindowHidden(__int64 a1, __int64 a2)
 {
-  int v4; // eax
-  char v6; // di
-  char v7; // si
+  int v2; // eax
+  char v4; // di
+  char v5; // si
   __int64 UserSessionState; // rax
 
-  v4 = *(_DWORD *)(a1 + 380);
-  if ( (v4 & 2) != 0 )
+  v2 = *(_DWORD *)(a1 + 380);
+  if ( (v2 & 2) != 0 )
   {
-    v6 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v4 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 0x800) != 0
       && WPP_GLOBAL_Control->Level >= 4u;
-    v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
-        v6,
-        v7,
+        v4,
+        v5,
         *(void **)(UserSessionState + 70528),
         4u,
         0xCu,
@@ -37,7 +37,7 @@ char __fastcall NotifyShell::CuratedWindowHidden(__int64 a1, __int64 a2, __int64
         a1);
     }
     *(_DWORD *)(a1 + 380) &= ~2u;
-    LOBYTE(v4) = anonymous_namespace_::NotifyShellSimplePayload(*(_QWORD *)a1, 9, 0LL, 0LL, 0);
+    LOBYTE(v2) = anonymous_namespace_::NotifyShellSimplePayload(*(_QWORD *)a1, 9, 0LL, 0LL, 0);
   }
-  return v4;
+  return v2;
 }

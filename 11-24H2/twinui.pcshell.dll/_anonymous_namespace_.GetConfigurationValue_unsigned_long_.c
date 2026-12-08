@@ -28,28 +28,23 @@ __int64 __fastcall anonymous_namespace_::GetConfigurationValue_unsigned_long_(
   unsigned int v6; // ebx
   unsigned __int64 v7; // rdi
   __int64 v8; // rax
-  void **v9; // r8
-  const unsigned __int16 *v10; // rdi
-  const char *v11; // r9
-  void **v12; // r8
-  const char *v13; // r9
-  __int64 v15; // [rsp+20h] [rbp-1B8h]
-  __int64 v16; // [rsp+20h] [rbp-1B8h]
-  __int64 v17; // [rsp+28h] [rbp-1B0h]
-  const unsigned __int16 *v18; // [rsp+30h] [rbp-1A8h] BYREF
-  _BYTE v19[8]; // [rsp+38h] [rbp-1A0h] BYREF
+  const char *v9; // r9
+  const char *v10; // r9
+  char v12; // [rsp+20h] [rbp-1B8h]
+  __int64 v13; // [rsp+28h] [rbp-1B0h]
+  const unsigned __int16 *v14; // [rsp+30h] [rbp-1A8h] BYREF
+  _BYTE v15[8]; // [rsp+38h] [rbp-1A0h] BYREF
   void *Src[3]; // [rsp+40h] [rbp-198h] BYREF
-  unsigned __int64 v21; // [rsp+58h] [rbp-180h]
-  volatile signed __int32 *v22[42]; // [rsp+60h] [rbp-178h] BYREF
+  volatile signed __int32 *v17[42]; // [rsp+60h] [rbp-178h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1D8h] [rbp+0h]
 
   v5 = a4;
-  v18 = a1;
+  v14 = a1;
   GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::Start<unsigned short const * &>(
-    (GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity *)v22,
-    &v18);
+    (GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity *)v17,
+    &v14);
   v6 = 0;
-  LOBYTE(v15) = 1;
+  v12 = 1;
   std::wstring::wstring((char **)Src, L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GamingConfiguration");
   if ( a5 )
   {
@@ -73,13 +68,7 @@ __int64 __fastcall anonymous_namespace_::GetConfigurationValue_unsigned_long_(
   }
   try
   {
-    v9 = Src;
-    if ( v21 > 7 )
-    {
-      v9 = (void **)Src[0];
-    }
-    v10 = v18;
-    v17 = *(_QWORD *)wil::reg::try_get_value<unsigned long>((__int64)v19, -2147483647LL, (__int64)v9, (__int64)v18, v15);
+    v13 = *(_QWORD *)wil::reg::try_get_value<unsigned long>((__int64)v15, -2147483647LL);
   }
   catch ( ... )
   {
@@ -87,31 +76,20 @@ __int64 __fastcall anonymous_namespace_::GetConfigurationValue_unsigned_long_(
       retaddr,
       (void *)0xB6,
       (__int64)"pcshell\\twinui\\gamingposture\\lib\\gamingpostureconfiguration.cpp",
-      v11);
+      v9);
     v6 = 0;
     v5 = a4;
-    v10 = v18;
   }
-  if ( BYTE4(v17) )
+  if ( BYTE4(v13) )
   {
-    goto LABEL_16;
+    goto LABEL_12;
   }
   if ( !v5 )
   {
-    LOBYTE(v16) = 0;
-    v12 = Src;
-    if ( v21 > 7 )
-    {
-      v12 = (void **)Src[0];
-    }
+    v12 = 0;
     try
     {
-      v17 = *(_QWORD *)wil::reg::try_get_value<unsigned long>(
-                         (__int64)v19,
-                         -2147483646LL,
-                         (__int64)v12,
-                         (__int64)v10,
-                         v16);
+      v13 = *(_QWORD *)wil::reg::try_get_value<unsigned long>((__int64)v15, -2147483646LL);
     }
     catch ( ... )
     {
@@ -119,17 +97,17 @@ __int64 __fastcall anonymous_namespace_::GetConfigurationValue_unsigned_long_(
         retaddr,
         (void *)0xC2,
         (__int64)"pcshell\\twinui\\gamingposture\\lib\\gamingpostureconfiguration.cpp",
-        v13);
+        v10);
       v6 = 0;
     }
-    if ( BYTE4(v17) )
+    if ( BYTE4(v13) )
     {
-LABEL_16:
-      v6 = v17;
+LABEL_12:
+      v6 = v13;
     }
   }
-  GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::Stop<unsigned long>((__int64)v22, v6, v16);
+  GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::Stop<unsigned long>((__int64)v17, v6, v12);
   std::wstring::_Tidy_deallocate(Src);
-  GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::~GetConfigurationValueActivity(v22);
+  GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::~GetConfigurationValueActivity(v17);
   return v6;
 }

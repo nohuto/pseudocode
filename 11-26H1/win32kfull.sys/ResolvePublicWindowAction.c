@@ -27,11 +27,11 @@ char __fastcall ResolvePublicWindowAction(
   BOOL visible; // eax
   WINDOW_ACTION_KINDS v18; // eax
   RECT normalRect; // xmm0
-  WINDOW_ACTION_MODIFIERS v20; // edx
+  __int64 v20; // rdx
   int v21; // r9d
   WINDOW_ACTION_KINDS v22; // ecx
-  int v23; // r11d
-  __int64 v24; // r8
+  __int32 v23; // eax
+  int v24; // r11d
   POINT pointOnMonitor; // rax
   __int128 *v26; // rcx
   char v27; // r13
@@ -186,14 +186,14 @@ char __fastcall ResolvePublicWindowAction(
     *(_DWORD *)a2 |= 0x40u;
     *(RECT *)((char *)a2 + 44) = normalRect;
   }
-  v20 = a1->modifiers;
+  v20 = (unsigned int)a1->modifiers;
   v21 = 256;
   v22 = a1->kinds;
-  v23 = 512;
-  v24 = a1->kinds & 0x80;
+  v23 = a1->modifiers & 0x400;
+  v24 = 512;
   if ( (a1->kinds & 0x80) != 0 )
   {
-    if ( (v20 & 0x400) != 0 )
+    if ( v23 )
     {
       *(_DWORD *)a3 = 21;
       return 0;
@@ -201,7 +201,7 @@ char __fastcall ResolvePublicWindowAction(
   }
   else
   {
-    if ( (v20 & 0x400) == 0 )
+    if ( !v23 )
     {
       goto LABEL_72;
     }
@@ -232,7 +232,7 @@ char __fastcall ResolvePublicWindowAction(
     }
   }
   pointOnMonitor = a1->pointOnMonitor;
-  if ( (_DWORD)v24 )
+  if ( (a1->kinds & 0x80) != 0 )
   {
     *(_DWORD *)a2 |= 0x100u;
   }
@@ -259,7 +259,7 @@ LABEL_72:
         bottom = a1->workArea.bottom;
         left = a1->workArea.left;
         right = a1->workArea.right;
-        UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v20, v24);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
         WPP_RECORDER_AND_TRACE_SF_dddddd(
           WPP_GLOBAL_Control->Logger,
           v9,
@@ -283,7 +283,7 @@ LABEL_72:
     *((_DWORD *)a2 + 1) |= 0x80u;
     *(_OWORD *)((char *)a2 + 60) = v33;
   }
-  if ( (v23 & a1->modifiers) != 0 )
+  if ( (v24 & a1->modifiers) != 0 )
   {
     dpi = a1->dpi;
     if ( dpi < 0x60 )
@@ -297,7 +297,7 @@ LABEL_72:
       v35 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v36 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v20, v24);
+        v36 = W32GetUserSessionState(WPP_GLOBAL_Control, v20);
         WPP_RECORDER_AND_TRACE_SF_D(
           WPP_GLOBAL_Control->Logger,
           v9,

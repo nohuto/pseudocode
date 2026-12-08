@@ -11,7 +11,7 @@ __int64 __fastcall VerifierIoReleaseRemoveLockAndWaitEx(__int64 a1, __int64 a2, 
 {
   __int64 Surrogate; // rax
 
-  if ( ViRemLockInitialized && a3 != 120 && (Surrogate = ViRemLockFindSurrogate(a1)) != 0 )
+  if ( ViRemLockInitialized && a3 != 120 && (Surrogate = ViRemLockFindSurrogate()) != 0 )
   {
     return guard_dispatch_icall_no_overrides(Surrogate + 16, a2, 120LL);
   }

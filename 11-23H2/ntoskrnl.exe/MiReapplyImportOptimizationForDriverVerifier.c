@@ -85,7 +85,7 @@ __int64 __fastcall MiReapplyImportOptimizationForDriverVerifier(__int64 a1, int 
   Context[7] = (ULONG_PTR)&Context[7];
   MiInitializeDriverPatchState(a1, (__int64)v53);
   Context[2] = a1;
-  if ( !(unsigned int)MmHasImageBeenImportOptimized(a1) )
+  if ( !(unsigned int)MmHasImageBeenImportOptimized() )
   {
     v7 = -1073741436;
     goto LABEL_75;

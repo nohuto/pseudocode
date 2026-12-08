@@ -23,15 +23,14 @@ __int64 __fastcall MiValidateSectionSigningPolicy(
   int v13; // edx
   _KPROCESS *Process; // r12
   int v15; // ecx
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  int v18; // edi
-  char v19; // bl
-  char v20; // r8
-  char v21; // bl
-  int v22; // ecx
-  __int64 v23; // [rsp+28h] [rbp-40h]
-  __int64 v24; // [rsp+30h] [rbp-38h]
+  __int64 v16; // rcx
+  int v17; // edi
+  char v18; // bl
+  char v19; // r8
+  char v20; // bl
+  int v21; // ecx
+  __int64 v22; // [rsp+28h] [rbp-40h]
+  __int64 v23; // [rsp+30h] [rbp-38h]
 
   if ( a1 < 2 )
   {
@@ -46,51 +45,50 @@ __int64 __fastcall MiValidateSectionSigningPolicy(
       v13 = a6;
     }
     v15 = v13 | 0x800000;
-    LOBYTE(v24) = a9;
-    LOBYTE(v23) = a8;
+    LOBYTE(v23) = a9;
+    LOBYTE(v22) = a8;
     if ( (a7 & 8) == 0 )
     {
       v15 = v13;
     }
-    v18 = MiValidateSectionCreate(a2, a3, a4, a5, v15, v23, v24);
-    if ( v18 < 0 )
+    v17 = MiValidateSectionCreate(a2, a3, a4, a5, v15, v22, v23);
+    if ( v17 < 0 )
     {
-      v17 = (unsigned int)(a1 != 1) + 1;
+      v16 = (unsigned int)(a1 != 1) + 1;
       dword_140E2D878 = (a1 != 1) + 1;
     }
-    v19 = *(_BYTE *)(*(_QWORD *)a3 + 15LL);
-    if ( (a7 & 2) != 0 && v18 < 0 )
+    v18 = *(_BYTE *)(*(_QWORD *)a3 + 15LL);
+    if ( (a7 & 2) != 0 && v17 < 0 )
     {
-      if ( v18 != -1073740760 || (a7 & 9) != 1 )
+      if ( v17 != -1073740760 || (a7 & 9) != 1 )
       {
-        return (unsigned int)v18;
+        return (unsigned int)v17;
       }
-      v20 = a8;
-      v21 = v19 & 0xF;
-      v22 = 2;
+      v19 = a8;
+      v20 = v18 & 0xF;
+      v21 = 2;
     }
     else
     {
       if ( (a7 & 4) == 0 )
       {
-        return (unsigned int)v18;
+        return (unsigned int)v17;
       }
-      if ( v18 < 0 )
+      if ( v17 < 0 )
       {
         return 0;
       }
-      v21 = v19 & 0xF;
-      LOBYTE(v16) = a9;
-      LOBYTE(v17) = v21;
-      if ( (unsigned int)SeCompareSigningLevels(v17, v16) )
+      v20 = v18 & 0xF;
+      LOBYTE(v16) = v20;
+      if ( (unsigned int)SeCompareSigningLevels(v16) )
       {
-        return (unsigned int)v18;
+        return (unsigned int)v17;
       }
-      v20 = a9;
-      v22 = 1;
+      v19 = a9;
+      v21 = 1;
     }
-    EtwTimLogProhibitNonMicrosoftBinaries(v22, (__int64)Process, v20, v21, (unsigned __int16 *)(a2 + 88));
-    return (unsigned int)v18;
+    EtwTimLogProhibitNonMicrosoftBinaries(v21, (__int64)Process, v19, v20, (unsigned __int16 *)(a2 + 88));
+    return (unsigned int)v17;
   }
   return 3221225485LL;
 }

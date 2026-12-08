@@ -35,13 +35,13 @@ __int64 __fastcall MiLargePagePromote(__int64 a1, unsigned int a2, __int64 a3, i
   char v21; // cl
   char v22; // al
   __int64 v23; // rbx
-  unsigned int v24; // ebp
+  int v24; // ebp
   __int64 v25; // rdx
   __int64 v26; // r11
   __int64 v29; // [rsp+38h] [rbp-90h]
   unsigned __int64 v30; // [rsp+40h] [rbp-88h]
   __int64 v32; // [rsp+60h] [rbp-68h] BYREF
-  unsigned int v33; // [rsp+68h] [rbp-60h]
+  int v33; // [rsp+68h] [rbp-60h]
   int v34; // [rsp+6Ch] [rbp-5Ch]
   __int16 v35; // [rsp+70h] [rbp-58h]
   __int64 v36; // [rsp+72h] [rbp-56h]
@@ -122,7 +122,7 @@ __int64 __fastcall MiLargePagePromote(__int64 a1, unsigned int a2, __int64 a3, i
     {
       v24 = 1;
     }
-    else if ( !MiDetermineCoalescedLargePageHeatState(a2, v9, v24, (__int64)a5) )
+    else if ( !MiDetermineCoalescedLargePageHeatState(a2, v9) )
     {
       v25 = 4294967293LL;
       goto LABEL_20;

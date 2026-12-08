@@ -12,45 +12,45 @@
  *     StorFreeContiguousIoResources
  */
 
-__int64 __fastcall StorUnitExecuteNvmeSrbComplete(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall StorUnitExecuteNvmeSrbComplete(__int64 a1)
 {
-  _IRP *v3; // rbp
-  __int64 v5; // rcx
-  __int64 v6; // r14
-  __int64 v7; // r15
-  __int64 v8; // rsi
+  _IRP *v1; // rbp
+  __int64 v3; // rcx
+  __int64 v4; // r14
+  __int64 v5; // r15
+  __int64 v6; // rsi
 
-  v3 = *(_IRP **)(a1 + 160);
-  v5 = *(_QWORD *)(a1 + 168);
-  v6 = *(_QWORD *)(a1 + 224);
-  v7 = v5 + *(unsigned int *)(v5 + 120);
-  v8 = *(_QWORD *)(v6 + 24);
-  if ( (*(_BYTE *)(v5 + 3) & 0x3F) == 1 )
+  v1 = *(_IRP **)(a1 + 160);
+  v3 = *(_QWORD *)(a1 + 168);
+  v4 = *(_QWORD *)(a1 + 224);
+  v5 = v3 + *(unsigned int *)(v3 + 120);
+  v6 = *(_QWORD *)(v4 + 24);
+  if ( (*(_BYTE *)(v3 + 3) & 0x3F) == 1 )
   {
-    v3->IoStatus.Status = 0;
-    v3->IoStatus.Information = *(unsigned int *)(v5 + 60);
+    v1->IoStatus.Status = 0;
+    v1->IoStatus.Information = *(unsigned int *)(v3 + 60);
   }
   if ( (*(_BYTE *)(a1 + 17) & 1) != 0 )
   {
-    RaidAdapterPoFxIdleComponentFromMiniport(v8, *(_DWORD *)(a1 + 748));
+    RaidAdapterPoFxIdleComponentFromMiniport(v6, *(_DWORD *)(a1 + 748));
     *(_BYTE *)(a1 + 17) &= ~1u;
   }
-  if ( *(_QWORD *)(v8 + 4896) )
+  if ( *(_QWORD *)(v6 + 4896) )
   {
-    RaidAdapterPoFxIdleComponent(v8, 0, 0);
+    RaidAdapterPoFxIdleComponent(v6, 0, 0);
   }
-  if ( *(_BYTE *)(v7 + 72) == 1 )
+  if ( *(_BYTE *)(v5 + 72) == 1 )
   {
-    RaidXrbDeallocateResources(a1, 0, a3);
+    RaidXrbDeallocateResources(a1, 0);
     if ( a1 != 48 )
     {
-      StorFreeContiguousIoResources(v8, a1 - 48);
+      StorFreeContiguousIoResources(v6, a1 - 48);
     }
   }
   else
   {
-    RaFreeIoResource(*(_QWORD *)(v6 + 664) + 64LL, (_SLIST_ENTRY *)(a1 - 48));
+    RaFreeIoResource(*(_QWORD *)(v4 + 664) + 64LL, (_SLIST_ENTRY *)(a1 - 48));
   }
-  RaUnitReleaseRemoveLock(v6);
-  return RaidCompleteRequestEx(v3, 1, v3->IoStatus.Status);
+  RaUnitReleaseRemoveLock(v4);
+  return RaidCompleteRequestEx(v1, 1, v1->IoStatus.Status);
 }

@@ -99,7 +99,7 @@ _QWORD *__fastcall PsForceCrashForInvalidAccess(PEPROCESS Process)
         Object = 0LL;
         ObpReferenceObjectByHandleWithTag(
           (ULONG_PTR)ThreadHandle,
-          0x1FFFFFu,
+          0x1FFFFF,
           (__int64)PsThreadType,
           0,
           'rPmM',

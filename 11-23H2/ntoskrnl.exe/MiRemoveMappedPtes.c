@@ -54,49 +54,47 @@ void __fastcall MiRemoveMappedPtes(__int64 a1, __int64 a2)
   __int64 v24; // rbp
   BOOL v25; // edi
   KIRQL v26; // bl
-  __int64 v27; // r8
-  __int64 v28; // r9
-  unsigned __int64 v29; // rdx
+  unsigned __int64 v27; // rdx
   _QWORD *SubsectionNode; // rax
   struct _LIST_ENTRY *Flink; // r8
-  __int64 v32; // rax
-  __int64 v33; // r8
-  int v34; // eax
-  __int64 *v35; // [rsp+20h] [rbp-98h]
-  unsigned __int64 v36; // [rsp+28h] [rbp-90h] BYREF
-  unsigned __int64 v37; // [rsp+30h] [rbp-88h]
-  __int64 v38; // [rsp+38h] [rbp-80h]
-  __int64 v39; // [rsp+40h] [rbp-78h]
-  __int64 v40; // [rsp+48h] [rbp-70h]
-  __int128 v41; // [rsp+50h] [rbp-68h] BYREF
-  __int128 v42; // [rsp+60h] [rbp-58h]
-  unsigned __int8 v44; // [rsp+C8h] [rbp+10h]
-  char v45; // [rsp+D0h] [rbp+18h]
-  __int64 v46; // [rsp+D8h] [rbp+20h]
+  __int64 v30; // rax
+  __int64 v31; // r8
+  int v32; // eax
+  __int64 *v33; // [rsp+20h] [rbp-98h]
+  unsigned __int64 v34; // [rsp+28h] [rbp-90h] BYREF
+  unsigned __int64 v35; // [rsp+30h] [rbp-88h]
+  __int64 v36; // [rsp+38h] [rbp-80h]
+  __int64 v37; // [rsp+40h] [rbp-78h]
+  __int64 v38; // [rsp+48h] [rbp-70h]
+  __int128 v39; // [rsp+50h] [rbp-68h] BYREF
+  __int128 v40; // [rsp+60h] [rbp-58h]
+  unsigned __int8 v42; // [rsp+C8h] [rbp+10h]
+  char v43; // [rsp+D0h] [rbp+18h]
+  __int64 v44; // [rsp+D8h] [rbp+20h]
 
   v2 = *(_DWORD *)(a1 + 56);
   v4 = 0LL;
   v5 = 4;
-  v36 = 0LL;
-  v46 = 0LL;
+  v34 = 0LL;
+  v44 = 0LL;
   v6 = *(__int64 **)(a1 + 48);
   if ( (v2 & 4) != 0 )
   {
     v5 = 24;
   }
   v7 = *(_QWORD *)(a1 + 88);
-  v45 = v5;
+  v43 = v5;
   v9 = *v6;
   v10 = *(_QWORD *)(a1 + 32) >> 12;
-  v38 = *(_QWORD *)(qword_140C67488 + 8LL * *(unsigned __int16 *)(a2 + 174));
-  v35 = v6;
-  v40 = v9;
+  v36 = *(_QWORD *)(qword_140C67488 + 8LL * *(unsigned __int16 *)(a2 + 174));
+  v33 = v6;
+  v38 = v9;
   v11 = *(_DWORD *)(v9 + 56);
   v12 = ((v7 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v13 = 0LL;
-  v42 = 0LL;
-  DWORD2(v42) = 4;
-  v41 = 0LL;
+  v40 = 0LL;
+  DWORD2(v40) = 4;
+  v39 = 0LL;
   if ( (v11 & 0x400) != 0 )
   {
     v14 = &MiSystemPartition;
@@ -105,39 +103,39 @@ void __fastcall MiRemoveMappedPtes(__int64 a1, __int64 a2)
   {
     v14 = *(void **)(qword_140C67488 + 8LL * (*(_WORD *)(v9 + 60) & 0x3FF));
   }
-  v39 = (__int64)v14;
+  v37 = (__int64)v14;
   if ( (v11 & 0x420) != 0 )
   {
     v15 = 0LL;
-    v37 = 0LL;
+    v35 = 0LL;
   }
   else
   {
     v15 = *(_QWORD *)(a1 + 24) << 12;
-    v35 = (__int64 *)MiOffsetToProtos(v9, v15, &v36);
-    v37 = v10 + v36;
+    v33 = (__int64 *)MiOffsetToProtos(v9, v15, &v34);
+    v35 = v10 + v34;
   }
   if ( (v2 & 0x18) != 0x18 )
   {
     SubsectionNode = MiLocateSubsectionNode(v9, v15 + (v10 << 12) - 1, 0);
-    v22 = (__int64)v35;
-    MiDecrementLargeSubsections(v35, (__int64)SubsectionNode);
+    v22 = (__int64)v33;
+    MiDecrementLargeSubsections(v33, (__int64)SubsectionNode);
     v21 = 0LL;
     goto LABEL_26;
   }
-  v44 = MiLockWorkingSetShared(a2);
-  v16 = v44;
+  v42 = MiLockWorkingSetShared(a2);
+  v16 = v42;
   if ( !v10 )
   {
     goto LABEL_23;
   }
-  v17 = v38;
+  v17 = v36;
   v18 = 0LL;
   do
   {
     if ( !v13 || (v12 & 0xFFF) == 0 )
     {
-      v18 += MiTerminateWsleCluster((__int64)&v41);
+      v18 += MiTerminateWsleCluster((__int64)&v39);
       if ( v13 )
       {
         MiUnlockPageTableInternal(a2, v13);
@@ -156,16 +154,16 @@ void __fastcall MiRemoveMappedPtes(__int64 a1, __int64 a2)
       Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
       if ( Flink )
       {
-        v32 = *((_QWORD *)&Flink->Flink + ((v12 >> 3) & 0x1FF));
-        v33 = v19 | 0x20;
-        if ( (v32 & 0x20) == 0 )
+        v30 = *((_QWORD *)&Flink->Flink + ((v12 >> 3) & 0x1FF));
+        v31 = v19 | 0x20;
+        if ( (v30 & 0x20) == 0 )
         {
-          v33 = *(_QWORD *)v12;
+          v31 = *(_QWORD *)v12;
         }
-        v19 = v33;
-        if ( (v32 & 0x42) != 0 )
+        v19 = v31;
+        if ( (v30 & 0x42) != 0 )
         {
-          v19 = v33 | 0x42;
+          v19 = v31 | 0x42;
         }
       }
     }
@@ -179,7 +177,7 @@ void __fastcall MiRemoveMappedPtes(__int64 a1, __int64 a2)
       {
         MI_WSLE_LOG_ACCESS(a2, v12);
       }
-      MiAppendWsleCluster((__int64)&v41, a2, v12);
+      MiAppendWsleCluster((__int64)&v39, a2, v12);
       goto LABEL_20;
     }
     if ( (v19 & 0x400) == 0 )
@@ -203,7 +201,7 @@ LABEL_66:
           v20 |= 0x8000000000000000uLL;
 LABEL_67:
           *(_QWORD *)v12 = v20;
-          MiWritePteShadow(v12, v20);
+          MiWritePteShadow(v12);
           goto LABEL_19;
         }
         if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) == 0
@@ -215,12 +213,12 @@ LABEL_84:
         v20 |= 0x8000000000000000uLL;
         goto LABEL_18;
       }
-      v34 = MiTryDeleteTransitionPte(v12);
-      if ( v34 == 1 )
+      v32 = MiTryDeleteTransitionPte(v12);
+      if ( v32 == 1 )
       {
         continue;
       }
-      if ( v34 == 3 )
+      if ( v32 == 3 )
       {
         ++v18;
       }
@@ -257,14 +255,14 @@ LABEL_68:
 LABEL_18:
     *(_QWORD *)v12 = v20;
 LABEL_19:
-    v16 = v44;
+    v16 = v42;
 LABEL_20:
     v12 += 8LL;
     --v10;
     if ( (v12 & 0x78) == 0
       && (MiWorkingSetIsContended(a2) || (unsigned int)MiPageTableLockIsContended(a2, v13) || KeShouldYieldProcessor()) )
     {
-      v18 += MiTerminateWsleCluster((__int64)&v41);
+      v18 += MiTerminateWsleCluster((__int64)&v39);
       MiUnlockPageTableInternal(a2, v13);
       MiUnlockWorkingSetShared(a2, v16);
       v13 = 0LL;
@@ -272,16 +270,16 @@ LABEL_20:
     }
   }
   while ( v10 );
-  v9 = v40;
-  v46 = v18;
+  v9 = v38;
+  v44 = v18;
 LABEL_23:
-  v21 = MiTerminateWsleCluster((__int64)&v41) + v46;
+  v21 = MiTerminateWsleCluster((__int64)&v39) + v44;
   if ( v13 )
   {
     MiUnlockPageTableInternal(a2, v13);
   }
   MiUnlockWorkingSetShared(a2, v16);
-  v22 = (__int64)v35;
+  v22 = (__int64)v33;
 LABEL_26:
   v23 = *(_DWORD *)(v9 + 56);
   if ( (v23 & 0x20) != 0 || (v23 & 0x400) != 0 )
@@ -301,21 +299,21 @@ LABEL_26:
   v26 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v9 + 72));
   if ( v22 )
   {
-    v4 = MiRemoveViewsFromSection(v22, v37, v45);
+    v4 = MiRemoveViewsFromSection(v22, v35, v43);
   }
   --*(_QWORD *)(v9 + 48);
   --*(_QWORD *)(v9 + 40);
   MiCheckControlArea(v9, v26);
-  v29 = *(_QWORD *)(v24 + 40);
-  if ( v29 )
+  v27 = *(_QWORD *)(v24 + 40);
+  if ( v27 )
   {
-    if ( !v21 || (v29 -= v21) != 0 )
+    if ( !v21 || (v27 -= v21) != 0 )
     {
-      MiReturnCommit(v38, v29, v27, v28);
+      MiReturnCommit(v36, v27);
     }
   }
   if ( v4 )
   {
-    MiReturnCrossPartitionSectionCharges(v39, v25, v4, v28);
+    MiReturnCrossPartitionSectionCharges(v37, v25, v4);
   }
 }

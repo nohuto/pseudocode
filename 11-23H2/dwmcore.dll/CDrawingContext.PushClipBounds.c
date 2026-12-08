@@ -15,52 +15,48 @@ __int64 __fastcall CDrawingContext::PushClipBounds(
         CDrawingContext *this,
         const struct CVisual *a2,
         const struct CShape *a3,
-        const struct CMILMatrix *a4,
-        enum D2D1_ANTIALIAS_MODE a5)
+        const struct CMILMatrix *a4)
 {
-  int *v5; // rdi
-  signed __int32 v9; // eax
-  __int64 v10; // rcx
-  unsigned __int32 v11; // ebx
-  __int64 v12; // rax
-  signed __int32 v13; // eax
-  __int64 v14; // rcx
-  signed __int32 v15; // eax
-  __int64 v16; // rcx
-  __int128 v18; // [rsp+30h] [rbp-48h] BYREF
+  int *v4; // rdi
+  signed __int32 v8; // eax
+  __int64 v9; // rcx
+  unsigned __int32 v10; // ebx
+  __int64 v11; // rax
+  signed __int32 v12; // eax
+  __int64 v13; // rcx
+  signed __int32 v14; // eax
+  __int64 v15; // rcx
+  __int128 v17; // [rsp+30h] [rbp-48h] BYREF
 
-  v5 = (int *)((char *)this + 368);
-  *((_QWORD *)&v18 + 1) = a2;
-  LODWORD(v18) = 3;
-  v9 = CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Push((unsigned int *)this + 92, &v18);
-  v11 = v9;
-  if ( v9 < 0 )
+  v4 = (int *)((char *)this + 368);
+  *((_QWORD *)&v17 + 1) = a2;
+  LODWORD(v17) = 3;
+  v8 = CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Push((unsigned int *)this + 92, &v17);
+  v10 = v8;
+  if ( v8 < 0 )
   {
-    MilInstrumentationCheckHR_MaybeFailFast(v10, 0LL, 0, v9, 0xC9Cu, 0LL);
-    return v11;
+    MilInstrumentationCheckHR_MaybeFailFast(v9, 0LL, 0, v8, 0xC9Cu, 0LL);
+    return v10;
   }
-  v12 = *(_QWORD *)a3;
-  v18 = 0LL;
-  v13 = (*(__int64 (__fastcall **)(const struct CShape *, __int128 *, const struct CMILMatrix *))(v12 + 48))(
+  v11 = *(_QWORD *)a3;
+  v17 = 0LL;
+  v12 = (*(__int64 (__fastcall **)(const struct CShape *, __int128 *, const struct CMILMatrix *))(v11 + 48))(
           a3,
-          &v18,
+          &v17,
           a4);
-  v11 = v13;
-  if ( v13 < 0 )
+  v10 = v12;
+  if ( v12 < 0 )
   {
-    MilInstrumentationCheckHR_MaybeFailFast(v14, 0LL, 0, v13, 0xCA2u, 0LL);
+    MilInstrumentationCheckHR_MaybeFailFast(v13, 0LL, 0, v12, 0xCA2u, 0LL);
     goto LABEL_7;
   }
-  v15 = CScopedClipStack::PushClipBoundsToScope(
-          (CDrawingContext *)((char *)this + 896),
-          (__int64)&v18,
-          (unsigned int)a5);
-  v11 = v15;
-  if ( v15 < 0 )
+  v14 = CScopedClipStack::PushClipBoundsToScope((CDrawingContext *)((char *)this + 896), (__int64)&v17);
+  v10 = v14;
+  if ( v14 < 0 )
   {
-    MilInstrumentationCheckHR_MaybeFailFast(v16, 0LL, 0, v15, 0xCA4u, 0LL);
+    MilInstrumentationCheckHR_MaybeFailFast(v15, 0LL, 0, v14, 0xCA4u, 0LL);
 LABEL_7:
-    CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop(v5, 0LL);
+    CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop(v4, 0LL);
   }
-  return v11;
+  return v10;
 }

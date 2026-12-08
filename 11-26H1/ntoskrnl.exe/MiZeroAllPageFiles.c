@@ -35,7 +35,6 @@ __int64 MiZeroAllPageFiles()
   ULONG v9; // edi
   __int64 v10; // r15
   _KEVENT *v11; // rbp
-  __int64 v12; // rcx
   int CurrentProcessorColor; // eax
   _WORK_QUEUE_ITEM *PoolMm; // rbx
   PVOID Object[64]; // [rsp+50h] [rbp-548h] BYREF
@@ -86,7 +85,7 @@ __int64 MiZeroAllPageFiles()
       KeInitializeEvent(v11, NotificationEvent, 0);
       Object[v10] = v11;
       if ( (*(_BYTE *)(*(&MiSystemPartition + v10 + 2788) + 172) & 0x40) != 0
-        || (CurrentProcessorColor = MmGetCurrentProcessorColor(v12),
+        || (CurrentProcessorColor = MmGetCurrentProcessorColor(),
             (PoolMm = (_WORK_QUEUE_ITEM *)ExAllocatePoolMm(64LL, 48LL, 2002414925LL, CurrentProcessorColor | 0x80000000)) == 0LL) )
       {
         KeSetEvent((PRKEVENT)&Object[3 * v10 + 16], 0, 0);

@@ -23,16 +23,16 @@ __int64 __fastcall MiProcessVaContiguityInformation(unsigned __int64 a1, __int64
   unsigned __int64 v5; // r14
   _KPROCESS *Process; // rax
   int v7; // ebx
-  unsigned __int64 v8; // r8
-  __int64 v9; // r9
   bool i; // cf
-  __int64 v11; // rax
-  unsigned int v12; // edi
-  unsigned __int64 v13; // r13
+  unsigned __int64 v9; // r8
+  __int64 v10; // rax
+  unsigned int v11; // edi
+  unsigned __int64 v12; // r13
   __int64 CurrentIrql; // rcx
   _DWORD *SchedulerAssist; // r9
-  __int64 v16; // rdx
+  __int64 v15; // rdx
   __int64 LargePage; // rax
+  __int64 v17; // r8
   unsigned __int8 v18; // r10
   unsigned __int8 v19; // al
   struct _KPRCB *CurrentPrcb; // r11
@@ -57,7 +57,7 @@ __int64 __fastcall MiProcessVaContiguityInformation(unsigned __int64 a1, __int64
   v7 = 0;
   v28 = (__int64)&Process[1].ActiveProcessors.StaticBitmap[26];
   v29 = *(volatile signed __int64 **)(qword_140C67488 + 8LL * Process[1].IdealProcessor[25]);
-  if ( (int)MiAcquireNonPagedResources((void *)v29, 0x200uLL, 1024LL, 6LL) < 0 )
+  if ( (int)MiAcquireNonPagedResources((void *)v29, 0x200uLL, 1024LL, 6u) < 0 )
   {
     return 3221225626LL;
   }
@@ -65,32 +65,32 @@ __int64 __fastcall MiProcessVaContiguityInformation(unsigned __int64 a1, __int64
   for ( i = a1 < v32; i; i = a1 < v32 )
   {
     if ( (*(_DWORD *)(a1 + 8) & 0x1FFFFF) != 0
-      || (v8 = *(_QWORD *)a1, (*(_QWORD *)a1 & 0xFFFFFFFFFFE00000uLL) != *(_QWORD *)a1) )
+      || (v9 = *(_QWORD *)a1, (*(_QWORD *)a1 & 0xFFFFFFFFFFE00000uLL) != *(_QWORD *)a1) )
     {
       VaRangePhysicallyContiguous = -1073741811;
       goto LABEL_46;
     }
     if ( v4 )
     {
-      if ( v8 >= (*(unsigned int *)(v4 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v4 + 32) << 32)) << 12
-        && v8 <= (((*(unsigned int *)(v4 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v4 + 33) << 32)) << 12) | 0xFFF) )
+      if ( v9 >= (*(unsigned int *)(v4 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v4 + 32) << 32)) << 12
+        && v9 <= (((*(unsigned int *)(v4 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v4 + 33) << 32)) << 12) | 0xFFF) )
       {
         goto LABEL_16;
       }
       MiUnlockAndDereferenceVadShared((PVOID)v4);
     }
-    v11 = MiObtainReferencedVadEx(*(_QWORD *)a1, 2, (int *)&VaRangePhysicallyContiguous);
-    v4 = v11;
-    if ( !v11 )
+    v10 = MiObtainReferencedVadEx(*(_QWORD *)a1, 2, (int *)&VaRangePhysicallyContiguous);
+    v4 = v10;
+    if ( !v10 )
     {
       goto LABEL_48;
     }
-    if ( *(_QWORD *)(a1 + 8) + *(_QWORD *)a1 - 1LL > (((*(unsigned int *)(v11 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v11 + 33) << 32)) << 12) | 0xFFF) )
+    if ( *(_QWORD *)(a1 + 8) + *(_QWORD *)a1 - 1LL > (((*(unsigned int *)(v10 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v10 + 33) << 32)) << 12) | 0xFFF) )
     {
       VaRangePhysicallyContiguous = -1073741800;
       goto LABEL_47;
     }
-    if ( !MiVadSupportsPhysicalContiguityQuery(v11)
+    if ( !MiVadSupportsPhysicalContiguityQuery(v10)
       || !(unsigned int)MiVadPagesTradable(v4)
       || (unsigned int)MiGetVadCacheAttribute(v4) != 1
       || (v7 = (*(_DWORD *)(v4 + 48) >> 12) & 0x7F) == 0 )
@@ -101,19 +101,19 @@ __int64 __fastcall MiProcessVaContiguityInformation(unsigned __int64 a1, __int64
 LABEL_16:
     if ( v7 )
     {
-      v12 = v7 - 1;
+      v11 = v7 - 1;
     }
     else
     {
-      v12 = *(_DWORD *)(KiProcessorBlock[KeGetCurrentThread()->IdealProcessor] + 33364);
+      v11 = *(_DWORD *)(KiProcessorBlock[KeGetCurrentThread()->IdealProcessor] + 33364);
     }
-    v13 = *(_QWORD *)a1;
+    v12 = *(_QWORD *)a1;
     v31 = *(_QWORD *)a1 + *(_QWORD *)(a1 + 8);
     if ( *(_QWORD *)a1 < v31 )
     {
       do
       {
-        if ( !(unsigned int)MiQueryVaPhysicalContiguity(v28, v13, 1, 1) )
+        if ( !(unsigned int)MiQueryVaPhysicalContiguity(v28, v12, 1, 1) )
         {
           CurrentIrql = KeGetCurrentIrql();
           v34 = CurrentIrql;
@@ -123,15 +123,15 @@ LABEL_16:
             SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
             if ( (_BYTE)CurrentIrql == 2 )
             {
-              LODWORD(v16) = 4;
+              LODWORD(v15) = 4;
             }
             else
             {
-              v16 = (-1LL << ((unsigned __int8)CurrentIrql + 1)) & 4;
+              v15 = (-1LL << ((unsigned __int8)CurrentIrql + 1)) & 4;
             }
-            SchedulerAssist[5] |= v16;
+            SchedulerAssist[5] |= v15;
           }
-          LargePage = MiGetLargePage((__int64)v29, v13, 1, v12, 1, 4, 0LL);
+          LargePage = MiGetLargePage((__int64)v29, v12, 1, v11, 1, 4, 0LL);
           v30 = LargePage;
           if ( LargePage )
           {
@@ -147,8 +147,8 @@ LABEL_16:
               v21 = CurrentPrcb->SchedulerAssist;
               v22 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v34 + 1));
               v23 = (v22 & v21[5]) == 0;
-              v8 = (unsigned int)v22 & v21[5];
-              v21[5] = v8;
+              v17 = (unsigned int)v22 & v21[5];
+              v21[5] = v17;
               if ( v23 )
               {
                 KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
@@ -157,17 +157,16 @@ LABEL_16:
             }
           }
           __writecr8(v18);
-          v9 = v30;
           if ( !v30 )
           {
             VaRangePhysicallyContiguous = -1073741801;
             goto LABEL_46;
           }
-          VaRangePhysicallyContiguous = MiMakeVaRangePhysicallyContiguous(v28, v13, v8, v30);
+          VaRangePhysicallyContiguous = MiMakeVaRangePhysicallyContiguous(v28, v12, v17, v30);
         }
-        v13 += 0x200000LL;
+        v12 += 0x200000LL;
       }
-      while ( v13 < v31 );
+      while ( v12 < v31 );
     }
     a1 += 16LL;
   }
@@ -180,7 +179,7 @@ LABEL_46:
 LABEL_47:
   MiUnlockAndDereferenceVadShared((PVOID)v4);
 LABEL_48:
-  MiReturnCommit((__int64)v29, 0x200uLL, v8, v9);
+  MiReturnCommit((__int64)v29, 0x200uLL);
   if ( v29 != (volatile signed __int64 *)MiSystemPartition
     || (v24 = KeGetCurrentPrcb(),
         CachedResidentAvailable = (int)v24->CachedResidentAvailable,

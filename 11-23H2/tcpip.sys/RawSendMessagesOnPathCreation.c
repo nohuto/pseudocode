@@ -25,7 +25,7 @@
 
 __int64 __fastcall RawSendMessagesOnPathCreation(
         __int64 a1,
-        __int64 a2,
+        unsigned __int64 a2,
         __int64 a3,
         __int64 a4,
         __int64 a5,
@@ -57,60 +57,58 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
   unsigned __int64 v30; // r9
   __int64 v31; // r12
   __int64 v33; // r8
-  __int64 v34; // rdx
-  __int64 v35; // r8
-  _LOOKASIDE_LIST_EX *v36; // rax
-  __int64 v37; // rax
-  char *v38; // r13
+  _LOOKASIDE_LIST_EX *v34; // rax
+  __int64 v35; // rax
+  char *v36; // r13
   unsigned __int8 ProcessId; // al
-  _KPROCESS *v40; // rcx
-  char v41; // bl
-  UCHAR v42; // al
-  __int64 v43; // rdx
-  char v44; // r9
-  int v45; // r10d
-  __int64 v46; // r11
-  _DWORD *v47; // rcx
-  unsigned int v48; // eax
+  _KPROCESS *v38; // rcx
+  char v39; // bl
+  UCHAR v40; // al
+  __int64 v41; // rdx
+  char v42; // r9
+  int v43; // r10d
+  __int64 v44; // r11
+  _DWORD *v45; // rcx
+  unsigned int v46; // eax
   _MDL *Pool2; // rax
-  char *v50; // rbx
-  char *v51; // r9
-  ADDRESS_FAMILY v52; // cx
-  UCHAR v53; // al
-  int v54; // r8d
-  __int64 v55; // r9
-  __int64 v56; // rbx
-  PMDL v57; // rcx
-  _LOOKASIDE_LIST_EX *v58; // rax
-  _LOOKASIDE_LIST_EX *v59; // rax
-  __int64 v60; // rbx
-  __int64 v61; // [rsp+20h] [rbp-E0h]
-  __int64 v62; // [rsp+20h] [rbp-E0h]
-  __int64 v63; // [rsp+28h] [rbp-D8h]
-  __int64 v64; // [rsp+28h] [rbp-D8h]
-  __int64 v65; // [rsp+30h] [rbp-D0h]
-  __int64 v66; // [rsp+38h] [rbp-C8h]
-  __int64 v67; // [rsp+48h] [rbp-B8h]
+  char *v48; // rbx
+  char *v49; // r9
+  ADDRESS_FAMILY v50; // cx
+  UCHAR v51; // al
+  int v52; // r8d
+  __int64 v53; // r9
+  __int64 v54; // rbx
+  PMDL v55; // rcx
+  _LOOKASIDE_LIST_EX *v56; // rax
+  _LOOKASIDE_LIST_EX *v57; // rax
+  __int64 v58; // rbx
+  __int64 v59; // [rsp+20h] [rbp-E0h]
+  __int64 v60; // [rsp+20h] [rbp-E0h]
+  __int64 v61; // [rsp+28h] [rbp-D8h]
+  __int64 v62; // [rsp+28h] [rbp-D8h]
+  __int64 v63; // [rsp+30h] [rbp-D0h]
+  __int64 v64; // [rsp+38h] [rbp-C8h]
+  __int64 v65; // [rsp+48h] [rbp-B8h]
   KIRQL NewIrql; // [rsp+80h] [rbp-80h]
-  unsigned int v69; // [rsp+84h] [rbp-7Ch]
+  unsigned int v67; // [rsp+84h] [rbp-7Ch]
   _QWORD *VirtualAddress; // [rsp+88h] [rbp-78h]
   unsigned __int64 VirtualAddressa; // [rsp+88h] [rbp-78h]
-  char *v72; // [rsp+90h] [rbp-70h]
+  char *v70; // [rsp+90h] [rbp-70h]
   ULONG Length[2]; // [rsp+98h] [rbp-68h]
-  _MDL *v74; // [rsp+B0h] [rbp-50h]
+  _MDL *v72; // [rsp+B0h] [rbp-50h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+D0h] [rbp-30h] BYREF
-  _DWORD *v77[18]; // [rsp+F0h] [rbp-10h] BYREF
-  GUID v78; // [rsp+180h] [rbp+80h] BYREF
-  unsigned __int128 v79; // [rsp+190h] [rbp+90h] BYREF
+  _DWORD *v75[18]; // [rsp+F0h] [rbp-10h] BYREF
+  GUID v76; // [rsp+180h] [rbp+80h] BYREF
+  unsigned __int128 v77; // [rsp+190h] [rbp+90h] BYREF
 
   v12 = a4;
   v13 = a5;
   v14 = a3;
   v15 = a10;
   PathInfoAf = a1;
-  *(_QWORD *)&v78.Data1 = a7;
+  *(_QWORD *)&v76.Data1 = a7;
   v18 = 0LL;
-  v69 = 0;
+  v67 = 0;
   if ( (int)a1 < 0 )
   {
     goto LABEL_20;
@@ -119,20 +117,20 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
   {
     if ( a5 )
     {
-      v37 = *(_QWORD *)a5;
+      v35 = *(_QWORD *)a5;
       if ( *(_BYTE *)(*(_QWORD *)(*(_QWORD *)a5 + 8LL) + 88LL) )
       {
-        LODWORD(v37) = HIDWORD(KeGetPcr()[1].LockArray);
+        LODWORD(v35) = HIDWORD(KeGetPcr()[1].LockArray);
         PathInfoAf = -1073741634;
-        ++*((_QWORD *)TcpipGlobalCounters + 40 * v37 + 10);
+        ++*((_QWORD *)TcpipGlobalCounters + 40 * v35 + 10);
         if ( (unk_1C0222708 & 0x40) != 0 )
         {
-          v38 = InetFormatLocalSockAddrAtDispatchLevel(
+          v36 = InetFormatLocalSockAddrAtDispatchLevel(
                   *(_QWORD *)(a2 + 56),
                   *(_QWORD *)(a2 + 56) != v12,
                   *(_QWORD *)(a2 + 112),
                   0);
-          v72 = InetFormatSockAddrAtDispatchLevel(
+          v70 = InetFormatSockAddrAtDispatchLevel(
                   *(_WORD *)(*(_QWORD *)(a2 + 56) + 24LL),
                   *(_QWORD *)(a2 + 56) != v12,
                   1,
@@ -144,27 +142,27 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
             if ( (unk_1C0222708 & 0x40) != 0 )
             {
               ProcessId = (unsigned __int8)PsGetProcessId(*(PEPROCESS *)(a2 + 72));
-              v40 = *(_KPROCESS **)(a2 + 72);
-              v41 = ProcessId;
-              *(_QWORD *)&v78.Data1 = a2;
-              *(_QWORD *)v78.Data4 = 0LL;
-              PsGetProcessStartKey(v40);
-              SOCKADDR_SIZE(*(_WORD *)v72);
-              v42 = SOCKADDR_SIZE(*(_WORD *)v38);
+              v38 = *(_KPROCESS **)(a2 + 72);
+              v39 = ProcessId;
+              *(_QWORD *)&v76.Data1 = a2;
+              *(_QWORD *)v76.Data4 = 0LL;
+              PsGetProcessStartKey(v38);
+              SOCKADDR_SIZE(*(_WORD *)v70);
+              v40 = SOCKADDR_SIZE(*(_WORD *)v36);
               McTemplateK0qpqbr2qbr4qqqx_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
-                v43,
-                &v78,
+                v41,
+                &v76,
                 3,
                 a2,
-                v42,
-                (__int64)v38,
-                v45,
-                v46,
-                v67,
-                v41,
-                *(_DWORD *)(v43 + 8),
-                v44);
+                v40,
+                (__int64)v36,
+                v43,
+                v44,
+                v65,
+                v39,
+                *(_DWORD *)(v41 + 8),
+                v42);
             }
           }
         }
@@ -174,16 +172,16 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
   }
   if ( !v14 && (*(_DWORD *)(a2 + 24) & 0x20) == 0 )
   {
-    memset(v77, 0, 0x88uLL);
-    PathInfoAf = InetQueryPathInfoAf(v12, a5, a9, (__int64)v77, 0LL);
+    memset(v75, 0, 0x88uLL);
+    PathInfoAf = InetQueryPathInfoAf(v12, a5, a9, (__int64)v75, 0LL);
     if ( PathInfoAf < 0 )
     {
       goto LABEL_20;
     }
-    v47 = v77[14];
-    if ( v77[14] )
+    v45 = v75[14];
+    if ( v75[14] )
     {
-      if ( (unsigned int)NlppNextHopAddressType(v77[14]) == 4 )
+      if ( (unsigned int)NlppNextHopAddressType(v75[14]) == 4 )
       {
         PathInfoAf = -1073741790;
       }
@@ -192,7 +190,7 @@ __int64 __fastcall RawSendMessagesOnPathCreation(
     {
       PathInfoAf = -1073741251;
     }
-    InetDereferenceNextHopAf(v12, v47);
+    InetDereferenceNextHopAf(v12, v45);
     if ( PathInfoAf < 0 )
     {
       goto LABEL_20;
@@ -254,9 +252,9 @@ LABEL_13:
     }
     VirtualAddressa = v25 + *(_QWORD *)(v26 + 32) + *(unsigned int *)(v26 + 44);
     *(_QWORD *)Length = (unsigned int)v24;
-    v48 = MmSizeOfMdl((PVOID)VirtualAddressa, (unsigned int)v24);
-    Pool2 = (_MDL *)ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, v48, 'MPaR');
-    v74 = Pool2;
+    v46 = MmSizeOfMdl((PVOID)VirtualAddressa, (unsigned int)v24);
+    Pool2 = (_MDL *)ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, v46, 'MPaR');
+    v72 = Pool2;
     *v22 = Pool2;
     if ( !Pool2 )
     {
@@ -269,34 +267,34 @@ LABEL_13:
     Pool2->Size = 8 * ((((VirtualAddressa & 0xFFF) + *(_QWORD *)Length + 4095LL) >> 12) + 6);
     Pool2->StartVa = (PVOID)(VirtualAddressa & 0xFFFFFFFFFFFFF000uLL);
     IoBuildPartialMdl((PMDL)v15[1], Pool2, (PVOID)VirtualAddressa, Length[0]);
-    v26 = (__int64)v74;
+    v26 = (__int64)v72;
     (*v22)->Next = *(_MDL **)v15[1];
 LABEL_14:
-    LOBYTE(v63) = 0;
-    LODWORD(v61) = *((_DWORD *)v15 + 6);
+    LOBYTE(v61) = 0;
+    LODWORD(v59) = *((_DWORD *)v15 + 6);
     VirtualAddress = (_QWORD *)NetioAllocateAndReferenceNetBufferAndNetBufferList(
                                  (__int64)RawSendMessagesDatagramsComplete,
                                  (__int64)v22,
                                  v26,
                                  0LL,
-                                 v61,
-                                 v63);
+                                 v59,
+                                 v61);
     v27 = VirtualAddress;
     if ( !VirtualAddress )
     {
-      v57 = *v22;
+      v55 = *v22;
       if ( *v22 )
       {
-        if ( (v57->MdlFlags & 0x20) != 0 )
+        if ( (v55->MdlFlags & 0x20) != 0 )
         {
-          MmUnmapLockedPages(v57->MappedSystemVa, *v22);
+          MmUnmapLockedPages(v55->MappedSystemVa, *v22);
         }
         ExFreePoolWithTag(*v22, 0);
         *v22 = 0LL;
       }
 LABEL_66:
-      v58 = (_LOOKASIDE_LIST_EX *)PplpRetrieveListIndex(RawSendMessagesPool, HIDWORD(KeGetPcr()[1].LockArray));
-      ExFreeToLookasideListEx(v58, v22);
+      v56 = (_LOOKASIDE_LIST_EX *)PplpRetrieveListIndex(RawSendMessagesPool, HIDWORD(KeGetPcr()[1].LockArray));
+      ExFreeToLookasideListEx(v56, v22);
 LABEL_67:
       *((_DWORD *)v18 + 10) = -1073741801;
       goto LABEL_19;
@@ -304,16 +302,16 @@ LABEL_67:
     v22[1] = (PMDL)v18;
     *((_QWORD *)v18 + 4) += v15[3];
     _InterlockedIncrement((volatile signed __int32 *)v18 + 6);
-    ++v69;
+    ++v67;
     if ( unk_1C0222702 < 0 )
     {
       NewIrql = KfRaiseIrql(2u);
-      v50 = InetFormatLocalSockAddrAtDispatchLevel(
+      v48 = InetFormatLocalSockAddrAtDispatchLevel(
               *(_QWORD *)(a2 + 56),
               *(_QWORD *)(a2 + 56) != v12,
               *(_QWORD *)(a2 + 112),
               0);
-      v51 = InetFormatSockAddrAtDispatchLevel(
+      v49 = InetFormatSockAddrAtDispatchLevel(
               *(_WORD *)(*(_QWORD *)(a2 + 56) + 24LL),
               *(_QWORD *)(a2 + 56) != v12,
               1,
@@ -322,46 +320,46 @@ LABEL_67:
               0);
       if ( dword_1C021B774 )
       {
-        v79 = 0LL;
+        v77 = 0LL;
         if ( unk_1C0222702 < 0 )
         {
-          v52 = *(_WORD *)v51;
-          v79 = (unsigned __int64)a2;
-          SOCKADDR_SIZE(v52);
-          v53 = SOCKADDR_SIZE(*(_WORD *)v50);
-          LODWORD(v67) = v54;
-          LODWORD(v66) = v53;
-          LODWORD(v65) = *((_DWORD *)v15 + 6);
-          LODWORD(v64) = v69;
-          LODWORD(v62) = *(_DWORD *)(a2 + 64);
+          v50 = *(_WORD *)v49;
+          v77 = a2;
+          SOCKADDR_SIZE(v50);
+          v51 = SOCKADDR_SIZE(*(_WORD *)v48);
+          LODWORD(v65) = v52;
+          LODWORD(v64) = v51;
+          LODWORD(v63) = *((_DWORD *)v15 + 6);
+          LODWORD(v62) = v67;
+          LODWORD(v60) = *(_DWORD *)(a2 + 64);
           McTemplateK0pqqqqbr4qbr6_EtwWriteTransfer(
             MICROSOFT_TCPIP_PROVIDER_Context,
             &RAW_ENDPOINT_SEND_MESSAGES,
-            (const GUID *)&v79,
+            (const GUID *)&v77,
             a2,
+            v60,
             v62,
+            v63,
             v64,
+            v48,
             v65,
-            v66,
-            v50,
-            v67,
-            v55);
+            v53);
         }
       }
       KeLowerIrql(NewIrql);
       v27 = VirtualAddress;
     }
-    if ( *(_WORD *)(v12 + 24) == 23 && *(_DWORD *)(a2 + 64) == 58 && (v56 = v27[1], *(_DWORD *)(v56 + 24)) )
+    if ( *(_WORD *)(v12 + 24) == 23 && *(_DWORD *)(a2 + 64) == 58 && (v54 = v27[1], *(_DWORD *)(v54 + 24)) )
     {
       v28 = 2;
-      if ( v56 )
+      if ( v54 )
       {
         do
         {
-          IppFillChecksumAtOffset(0, 2u, v56);
-          v56 = *(_QWORD *)v56;
+          IppFillChecksumAtOffset(0, 2u, v54);
+          v54 = *(_QWORD *)v54;
         }
-        while ( v56 );
+        while ( v54 );
         v12 = a4;
         v13 = a5;
         v28 = 2;
@@ -375,7 +373,7 @@ LABEL_67:
     InetSendDatagramsOnPathAf(
       v12,
       v27,
-      *(__int64 *)&v78.Data1,
+      *(__int64 *)&v76.Data1,
       a8,
       a9,
       v13,
@@ -394,13 +392,13 @@ LABEL_67:
       goto LABEL_19;
     }
   }
-  v59 = (_LOOKASIDE_LIST_EX *)PplpRetrieveListIndex(RawSendMessagesPool, HIDWORD(KeGetPcr()[1].LockArray));
-  ExFreeToLookasideListEx(v59, v22);
+  v57 = (_LOOKASIDE_LIST_EX *)PplpRetrieveListIndex(RawSendMessagesPool, HIDWORD(KeGetPcr()[1].LockArray));
+  ExFreeToLookasideListEx(v57, v22);
   *((_DWORD *)v18 + 10) = -1073741306;
 LABEL_19:
   v29 = KfRaiseIrql(2u);
   v30 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 6;
-  *(_QWORD *)(v30 + *(_QWORD *)(v12 + 128) + 16) += v69;
+  *(_QWORD *)(v30 + *(_QWORD *)(v12 + 128) + 16) += v67;
   KeLowerIrql(v29);
 LABEL_20:
   if ( v13 )
@@ -419,16 +417,16 @@ LABEL_21:
       {
         ;
       }
-      v60 = *(_QWORD *)(a2 + 112);
+      v58 = *(_QWORD *)(a2 + 112);
       *(_QWORD *)(a2 + 112) = a6;
       KeReleaseInStackQueuedSpinLock(&LockHandle);
-      v31 = v60;
+      v31 = v58;
     }
     InetDereferenceLocalAddressAf(*(_QWORD *)(a2 + 120), v31);
   }
   if ( v12 != *(_QWORD *)(a2 + 120) && v12 )
   {
-    InetDereferenceAf(v12, a2, a3);
+    InetDereferenceAf(v12);
   }
   if ( v18 )
   {
@@ -446,12 +444,12 @@ LABEL_21:
   a11(a12, (unsigned int)PathInfoAf, v33);
   if ( _InterlockedExchangeAdd((volatile signed __int32 *)(a2 + 16), 0xFFFFFFFF) == 1 )
   {
-    RawCleanupEndpoint((char *)a2, v34, v35);
+    RawCleanupEndpoint((char *)a2);
   }
   if ( v18 )
   {
-    v36 = (_LOOKASIDE_LIST_EX *)PplpRetrieveListIndex(RawSendMessageListPool, HIDWORD(KeGetPcr()[1].LockArray));
-    ExFreeToLookasideListEx(v36, v18);
+    v34 = (_LOOKASIDE_LIST_EX *)PplpRetrieveListIndex(RawSendMessageListPool, HIDWORD(KeGetPcr()[1].LockArray));
+    ExFreeToLookasideListEx(v34, v18);
   }
   return 259LL;
 }

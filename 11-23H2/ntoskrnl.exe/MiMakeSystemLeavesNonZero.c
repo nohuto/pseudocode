@@ -85,7 +85,7 @@ LABEL_19:
     *v8 = v13;
     if ( v14 )
     {
-      LOBYTE(CurrentThread) = MiWritePteShadow((__int64)v8, v13);
+      LOBYTE(CurrentThread) = MiWritePteShadow((__int64)v8);
     }
     ++v8;
   }

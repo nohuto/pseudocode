@@ -25,13 +25,7 @@
  *     RtlReadULongFromUser
  */
 
-__int64 __fastcall EtwpTraceMessageVa(
-        unsigned __int64 a1,
-        char a2,
-        int *a3,
-        __int16 a4,
-        __int64 a5,
-        unsigned __int8 a6)
+__int64 __fastcall EtwpTraceMessageVa(unsigned __int64 a1, char a2, int *a3, __int16 a4, __int64 a5, char a6)
 {
   unsigned __int16 v7; // di
   struct _KTHREAD *CurrentThread; // rax
@@ -497,7 +491,7 @@ LABEL_123:
         }
         if ( *(_QWORD *)(v19 + 1568) )
         {
-          EtwpInvokeEventCallback(v19, (__int64)&v77, (__int64)&Destination, a6);
+          EtwpInvokeEventCallback(v19, (__int64)&v77, (__int64)&Destination);
         }
       }
       v52 = v77;

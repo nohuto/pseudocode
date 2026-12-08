@@ -7,10 +7,10 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-void __fastcall EditionxxxHandleGhostOnThreadDestroyed(struct tagTHREADINFO *a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall EditionxxxHandleGhostOnThreadDestroyed(struct tagTHREADINFO *a1, __int64 a2)
 {
-  _QWORD *v5; // rbx
-  void *v6; // rcx
+  _QWORD *v3; // rbx
+  void *v4; // rcx
 
   if ( (_InterlockedCompareExchange((volatile signed __int32 *)a1 + 130, 0, 0) & 1) == 0 )
   {
@@ -18,18 +18,18 @@ void __fastcall EditionxxxHandleGhostOnThreadDestroyed(struct tagTHREADINFO *a1,
   }
   if ( _InterlockedCompareExchange((volatile signed __int32 *)a1 + 130, 0, 0) < 0 )
   {
-    xxxHandleHealthyThread(a1, a2, a3, a4);
+    xxxHandleHealthyThread(a1, a2);
   }
-  v5 = (_QWORD *)*((_QWORD *)a1 + 161);
-  if ( v5 )
+  v3 = (_QWORD *)*((_QWORD *)a1 + 161);
+  if ( v3 )
   {
     *((_QWORD *)a1 + 161) = 0LL;
     do
     {
-      v6 = v5;
-      v5 = (_QWORD *)*v5;
-      Win32FreePool(v6);
+      v4 = v3;
+      v3 = (_QWORD *)*v3;
+      Win32FreePool(v4);
     }
-    while ( v5 );
+    while ( v3 );
   }
 }

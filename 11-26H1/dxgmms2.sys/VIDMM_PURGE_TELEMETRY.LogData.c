@@ -28,13 +28,11 @@ void __fastcall VIDMM_PURGE_TELEMETRY::LogData(VIDMM_PURGE_TELEMETRY *this)
   {
     VIDMM_PURGE_TELEMETRY::LogBucket(
       this,
-      (const struct VIDMM_PURGE_TELEMETRY::VIDMM_PURGE_TELEMETRY_BUCKET *)(v4 - 1024),
-      v3);
-    VIDMM_PURGE_TELEMETRY::LogBucket(this, (const struct VIDMM_PURGE_TELEMETRY::VIDMM_PURGE_TELEMETRY_BUCKET *)v4, v6);
+      (const struct VIDMM_PURGE_TELEMETRY::VIDMM_PURGE_TELEMETRY_BUCKET *)(v4 - 1024));
+    VIDMM_PURGE_TELEMETRY::LogBucket(this, (const struct VIDMM_PURGE_TELEMETRY::VIDMM_PURGE_TELEMETRY_BUCKET *)v4);
     VIDMM_PURGE_TELEMETRY::LogBucket(
       this,
-      (const struct VIDMM_PURGE_TELEMETRY::VIDMM_PURGE_TELEMETRY_BUCKET *)(v4 + 1024),
-      v5);
+      (const struct VIDMM_PURGE_TELEMETRY::VIDMM_PURGE_TELEMETRY_BUCKET *)(v4 + 1024));
     v3 += 0x2000000LL;
     v6 += 0x8000000LL;
     v5 += 0x20000000LL;
@@ -42,7 +40,7 @@ void __fastcall VIDMM_PURGE_TELEMETRY::LogData(VIDMM_PURGE_TELEMETRY *this)
     --v7;
   }
   while ( v7 );
-  VIDMM_PURGE_TELEMETRY::LogBucket(this, (VIDMM_PURGE_TELEMETRY *)((char *)this + 3080), 0LL);
+  VIDMM_PURGE_TELEMETRY::LogBucket(this, (VIDMM_PURGE_TELEMETRY *)((char *)this + 3080));
   _InterlockedDecrement((volatile signed __int32 *)v2 + 4);
   ExReleasePushLockSharedEx((PULONG_PTR)v2, 0);
   KeLeaveCriticalRegion();

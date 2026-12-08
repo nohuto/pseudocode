@@ -15,57 +15,50 @@
  *     WPP_RECORDER_AND_TRACE_SF_qq
  */
 
-struct tagQMSG *__fastcall _HandleDelegatedInputWorker(
-        struct tagTHREADINFO *a1,
-        __int64 a2,
-        struct tagQMSG *a3,
-        __int64 a4)
+struct tagQMSG *__fastcall _HandleDelegatedInputWorker(struct tagTHREADINFO *a1, __int64 a2, struct tagQMSG *a3)
 {
-  __int64 v4; // r15
-  unsigned int v7; // r14d
-  char v8; // si
-  struct tagQMSG *v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // r9
-  __int64 v13; // r13
-  struct tagQMSG *v14; // r12
-  char v15; // r15
-  int v17; // eax
-  __int64 v18; // rcx
-  __int64 v19; // rdx
-  int v20; // eax
+  __int64 v3; // r15
+  unsigned int v6; // r14d
+  char v7; // si
+  struct tagQMSG *v8; // rdx
+  __int64 v9; // r13
+  struct tagQMSG *v10; // r12
+  char v11; // r15
+  int v13; // eax
+  __int64 v14; // rcx
+  __int64 v15; // rdx
+  int v16; // eax
   __int64 UserSessionState; // rax
-  _BYTE v22[8]; // [rsp+50h] [rbp-38h] BYREF
-  __int64 v23; // [rsp+58h] [rbp-30h]
-  __int64 v24; // [rsp+A0h] [rbp+18h]
+  _BYTE v18[8]; // [rsp+50h] [rbp-38h] BYREF
+  __int64 v19; // [rsp+58h] [rbp-30h]
+  __int64 v20; // [rsp+A0h] [rbp+18h]
 
-  v4 = *(_QWORD *)a3;
-  v24 = *(_QWORD *)a3;
-  v7 = a2;
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v22, a2, (__int64)a3, a4);
+  v3 = *(_QWORD *)a3;
+  v20 = *(_QWORD *)a3;
+  v6 = a2;
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v18, a2);
   if ( (*((_DWORD *)a3 + 25) & 0x100) == 0 )
   {
-    EtwTraceBeginDelegatedInputWorker((__int64)a3, v7);
-    InputTraceLogging::DManip::HandleDelegatedInput(a3, v7);
-    v8 = 1;
-    if ( v7 == 1 )
+    EtwTraceBeginDelegatedInputWorker((__int64)a3, v6);
+    InputTraceLogging::DManip::HandleDelegatedInput(a3);
+    v7 = 1;
+    if ( v6 == 1 )
     {
-      v17 = *((_DWORD *)a3 + 25);
-      if ( (v17 & 0x20) != 0 )
+      v13 = *((_DWORD *)a3 + 25);
+      if ( (v13 & 0x20) != 0 )
       {
-        v18 = *((_QWORD *)a3 + 2);
-        *((_DWORD *)a3 + 25) = v17 & 0xFFFFFF9F | 0x40;
-        v19 = HMValidateHandleNoSecure(v18, 1);
-        if ( v19 )
+        v14 = *((_QWORD *)a3 + 2);
+        *((_DWORD *)a3 + 25) = v13 & 0xFFFFFF9F | 0x40;
+        v15 = HMValidateHandleNoSecure(v14, 1);
+        if ( v15 )
         {
-          v20 = *((_DWORD *)a3 + 25);
-          if ( (v20 & 0x200) != 0 )
+          v16 = *((_DWORD *)a3 + 25);
+          if ( (v16 & 0x200) != 0 )
           {
             *((_QWORD *)a3 + 2) = 0LL;
-            *((_DWORD *)a3 + 25) = v20 & 0xFFFFFDFF;
+            *((_DWORD *)a3 + 25) = v16 & 0xFFFFFDFF;
           }
-          ReassignInputMessage(a1, *(struct tagTHREADINFO **)(v19 + 16), a3);
+          ReassignInputMessage(a1, *(struct tagTHREADINFO **)(v15 + 16), a3);
           goto LABEL_17;
         }
         goto LABEL_4;
@@ -73,46 +66,46 @@ struct tagQMSG *__fastcall _HandleDelegatedInputWorker(
     }
     else
     {
-      if ( v7 == 2 )
+      if ( v6 == 2 )
       {
 LABEL_4:
         if ( !IsPointerInputMessage(*((_DWORD *)a3 + 6))
-          || !(unsigned int)DelegateReleasePointerMessage((__int64)a1, (__int64)a3, v10, v11) )
+          || !(unsigned int)DelegateReleasePointerMessage((__int64)a1, (__int64)a3) )
         {
-          CleanEventMessage(a3, v9, v10, v11);
-          DelQEntry(*((_QWORD *)a1 + 58) + 40LL, (__int64)a3, 1LL, v12);
+          CleanEventMessage(a3, v8);
+          DelQEntry(*((_QWORD *)a1 + 58) + 40LL, (__int64)a3, 1);
         }
-        v13 = *((_QWORD *)a1 + 58);
-        v14 = *(struct tagQMSG **)(v13 + 104);
-        if ( v14 == a3 )
+        v9 = *((_QWORD *)a1 + 58);
+        v10 = *(struct tagQMSG **)(v9 + 104);
+        if ( v10 == a3 )
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
-            || (v15 = 1, WPP_GLOBAL_Control->Level < 5u) )
+            || (v11 = 1, WPP_GLOBAL_Control->Level < 5u) )
           {
-            v15 = 0;
+            v11 = 0;
           }
           if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
             || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
           {
-            v8 = 0;
+            v7 = 0;
           }
-          if ( v15 || v8 )
+          if ( v11 || v7 )
           {
-            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v9, v10, v11);
+            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v8);
             WPP_RECORDER_AND_TRACE_SF_qq(
               WPP_GLOBAL_Control->Logger,
-              v15,
-              v8,
+              v11,
+              v7,
               *(void **)(UserSessionState + 70528),
               5u,
               0x12u,
               0xEu,
               (GUID *)&WPP_b09ab7a9adf635eb83e8383cf134cd45_Traceguids,
-              v13,
-              v14);
+              v9,
+              v10);
           }
-          v4 = v24;
+          v3 = v20;
           *(_QWORD *)(*((_QWORD *)a1 + 58) + 104LL) = 0LL;
         }
         goto LABEL_17;
@@ -120,16 +113,16 @@ LABEL_4:
       *((_DWORD *)a3 + 25) |= 0x10u;
     }
 LABEL_17:
-    EtwTraceEndDelegatedInputWorker((__int64)a3, v7);
-    if ( v22[0] )
+    EtwTraceEndDelegatedInputWorker((__int64)a3, v6);
+    if ( v18[0] )
     {
-      --*(_DWORD *)(v23 + 28);
+      --*(_DWORD *)(v19 + 28);
     }
-    return (struct tagQMSG *)v4;
+    return (struct tagQMSG *)v3;
   }
-  if ( v22[0] )
+  if ( v18[0] )
   {
-    --*(_DWORD *)(v23 + 28);
+    --*(_DWORD *)(v19 + 28);
   }
-  return (struct tagQMSG *)v4;
+  return (struct tagQMSG *)v3;
 }

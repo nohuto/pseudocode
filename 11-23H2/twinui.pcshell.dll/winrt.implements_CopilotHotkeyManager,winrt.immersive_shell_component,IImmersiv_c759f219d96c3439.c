@@ -15,7 +15,7 @@ __int64 __fastcall winrt::implements<CopilotHotkeyManager,winrt::immersive_shell
   _QWORD *v5; // [rsp+30h] [rbp+8h] BYREF
 
   v5 = a2;
-  if ( winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>, a1 - 48) )
+  if ( winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>) )
   {
     return (v2 + 16) & -(__int64)(v2 != 0);
   }

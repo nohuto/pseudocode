@@ -19,11 +19,8 @@ void __fastcall HalpCheckLowMemoryPreSleep(int a1)
   PHYSICAL_ADDRESS PhysicalAddress; // rax
   unsigned __int64 i; // rbx
   unsigned __int64 v5; // r8
-  __int64 v6; // rdx
+  unsigned __int64 v6; // rcx
   unsigned __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  unsigned __int64 v10; // rcx
   unsigned __int64 LowLimit; // [rsp+38h] [rbp+10h] BYREF
   unsigned __int64 HighLimit; // [rsp+40h] [rbp+18h] BYREF
 
@@ -51,11 +48,11 @@ void __fastcall HalpCheckLowMemoryPreSleep(int a1)
       if ( ((*((char *)HalpLowMemoryMap.Buffer + v5) >> (i & 7)) & 1) == 0
         && ((*((char *)HalpLowMemoryMapStack.Buffer + v5) >> (i & 7)) & 1) == 0 )
       {
-        v7 = HalpMapPhysicalMemory64(i << 12, 1u, 0, 4u);
-        if ( v7 )
+        v6 = HalpMapPhysicalMemory64(i << 12, 1u, 0, 4u);
+        if ( v6 )
         {
-          HalpPhysicalMemoryCheckSums[i] = HalpSimpleCheck(v7, v6, v8, v9);
-          HalpUnmapVirtualAddress(v10, 1u, 0);
+          HalpPhysicalMemoryCheckSums[i] = HalpSimpleCheck(v6);
+          HalpUnmapVirtualAddress(v7, 1u, 0);
         }
       }
     }

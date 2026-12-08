@@ -70,7 +70,7 @@ void __fastcall rimDoRimDevChangeAsyncWorkItem(__int64 a1)
   if ( v7 != 3 || (v15 = rimOnPnpRemoveCompleteInUserCrit(*(_QWORD *)(a1 + 24), v8), (v2 = v15) != 0) )
   {
 LABEL_3:
-    rimDoRimDevChange((__int64)v3, v8, *(unsigned int *)(a1 + 112));
+    rimDoRimDevChange((__int64)v3, v8, *(_DWORD *)(a1 + 112));
   }
   v10 = *(_DWORD *)(a1 + 112);
   switch ( v10 )

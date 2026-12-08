@@ -17,11 +17,9 @@ void __fastcall VIDMM_COMMIT_TELEMETRY::LogNoCandidatesToSuspendFound(VIDMM_COMM
   __int64 v5; // rdx
   __int64 v6; // rcx
   __int64 v7; // r9
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v8; // [rsp+40h] [rbp-30h] BYREF
   __int64 ProcessImageFileName; // [rsp+48h] [rbp-28h] BYREF
-  unsigned __int16 *v12; // [rsp+50h] [rbp-20h] BYREF
+  unsigned __int16 *v10; // [rsp+50h] [rbp-20h] BYREF
   GUID ActivityId; // [rsp+58h] [rbp-18h] BYREF
 
   if ( *((_BYTE *)this + 24)
@@ -34,23 +32,23 @@ void __fastcall VIDMM_COMMIT_TELEMETRY::LogNoCandidatesToSuspendFound(VIDMM_COMM
       if ( tlgKeywordOn((__int64)&dword_14008C048, 0x10000LL) )
       {
         v5 = *((_QWORD *)this + 1);
-        v10 = *(_QWORD *)(*(_QWORD *)(v5 + 8) + 16LL);
+        v8 = *(_QWORD *)(*(_QWORD *)(v5 + 8) + 16LL);
         ProcessImageFileName = PsGetProcessImageFileName(*(_QWORD *)(*(_QWORD *)(v5 + 8) + 16LL));
         v6 = *(_QWORD *)(*(_QWORD *)this + 24LL);
-        v12 = *(unsigned __int16 **)(v6 + 2040);
+        v10 = *(unsigned __int16 **)(v6 + 2040);
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapBuffer<_UNICODE_STRING>,_tlgWrapSz<char>,_tlgWrapperByVal<8>>(
           v6,
           byte_14007EF22,
           &ActivityId,
           v7,
-          &v12,
+          &v10,
           (void **)&ProcessImageFileName,
-          (__int64)&v10);
+          (__int64)&v8);
       }
     }
     LOBYTE(v4) = a2;
     VIDMM_COMMIT_TELEMETRY::LogAllocationInformation(this, *((__int64 ****)this + 2), v4, &ActivityId);
-    VIDMM_COMMIT_TELEMETRY::LogMemoryState(this, &ActivityId, v8, v9);
+    VIDMM_COMMIT_TELEMETRY::LogMemoryState(this, &ActivityId);
     VIDMM_COMMIT_TELEMETRY::LogProcessInformation(
       this,
       *(struct VIDMM_PROCESS_ADAPTER_INFO **)(*((_QWORD *)this + 1) + 16LL),

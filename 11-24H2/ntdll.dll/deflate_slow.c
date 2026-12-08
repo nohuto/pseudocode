@@ -136,7 +136,7 @@ __int64 __fastcall deflate_slow(__int64 a1, int a2)
     {
       if ( v18 < *(_DWORD *)(a1 + 248) && *v6 - (int)v9 <= (unsigned int)(*(_DWORD *)(a1 + 148) - 262) )
       {
-        v21 = longest_match(a1, v9, 2LL);
+        v21 = longest_match(a1, v9);
         *(_DWORD *)(a1 + 216) = v21;
         v19 = v21;
         if ( v21 <= 5
@@ -184,7 +184,7 @@ __int64 __fastcall deflate_slow(__int64 a1, int a2)
         {
           v52 = *(_QWORD *)(a1 + 160) + (unsigned int)v51;
         }
-        tr_flush_block(a1, v52, (unsigned int)(*(_DWORD *)(a1 + 228) - v51), 0);
+        tr_flush_block(a1, v52, *(_DWORD *)(a1 + 228) - v51, 0);
         v53 = *(_QWORD *)a1;
         *(_DWORD *)(a1 + 212) = *(_DWORD *)(a1 + 228);
         flush_pending(v53);
@@ -268,7 +268,7 @@ __int64 __fastcall deflate_slow(__int64 a1, int a2)
       {
         v45 = *(_QWORD *)(a1 + 160) + (unsigned int)v44;
       }
-      tr_flush_block(a1, v45, (unsigned int)(v43 - v44), 0);
+      tr_flush_block(a1, v45, v43 - v44, 0);
       v46 = *(_QWORD *)a1;
       *(_DWORD *)(a1 + 212) = *(_DWORD *)(a1 + 228);
       flush_pending(v46);
@@ -310,7 +310,7 @@ __int64 __fastcall deflate_slow(__int64 a1, int a2)
     {
       v2 = *(_QWORD *)(a1 + 160) + (unsigned int)v60;
     }
-    tr_flush_block(a1, v2, (unsigned int)(v58 - v60), 1);
+    tr_flush_block(a1, v2, v58 - v60, 1);
     v61 = *(_QWORD *)a1;
     *(_DWORD *)(a1 + 212) = *i;
     flush_pending(v61);
@@ -322,7 +322,7 @@ __int64 __fastcall deflate_slow(__int64 a1, int a2)
     {
       v62 = *(_DWORD *)(a1 + 212);
       v63 = v62 < 0 ? 0LL : *(_QWORD *)(a1 + 160) + (unsigned int)v62;
-      tr_flush_block(a1, v63, (unsigned int)(v58 - v62), 0);
+      tr_flush_block(a1, v63, v58 - v62, 0);
       v64 = *(_QWORD *)a1;
       *(_DWORD *)(a1 + 212) = *i;
       flush_pending(v64);

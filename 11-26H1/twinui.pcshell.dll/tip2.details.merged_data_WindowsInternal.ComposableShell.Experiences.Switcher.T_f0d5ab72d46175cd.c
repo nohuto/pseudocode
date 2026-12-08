@@ -12,16 +12,9 @@ __int64 __fastcall tip2::details::merged_data<WindowsInternal::ComposableShell::
         __int64 a2)
 {
   __int64 v4; // r8
-  __int128 v6; // [rsp+20h] [rbp-60h]
-  _OWORD v7[3]; // [rsp+50h] [rbp-30h] BYREF
 
-  *(_QWORD *)&v6 = 0x430001DCE099LL;
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *((_QWORD *)&v6 + 1) = "VirtualDesktopRearrangeTest";
-  v7[0] = v6;
-  v7[1] = 0x201uLL;
-  v7[2] = 0uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v7);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   *(_DWORD *)(a1 + 272) = 0;
   *(_QWORD *)a1 = &tip2::details::merged_data<WindowsInternal::ComposableShell::Experiences::Switcher::Tip::_tip_VirtualDesktopRearrangeTest,WindowsInternal::ComposableShell::Experiences::Switcher::Tip::_tip_VirtualDesktopRearrangeTest>::`vftable';
   *(_BYTE *)(a1 + 276) = 1;

@@ -72,7 +72,7 @@ __int64 __fastcall SmKmStoreAdd(__int64 a1, __int64 a2, __int64 a3, int *a4)
       }
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v26 = KeAbPreAcquire(a1 + 416, 0LL, 0LL);
+      v26 = KeAbPreAcquire(a1 + 416, 0LL);
       v27 = v26;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 416), 0LL) )
       {
@@ -108,7 +108,7 @@ __int64 __fastcall SmKmStoreAdd(__int64 a1, __int64 a2, __int64 a3, int *a4)
       {
         v10 = KeGetCurrentThread();
         --v10->KernelApcDisable;
-        v11 = KeAbPreAcquire((__int64)v9, 0LL, 0LL);
+        v11 = KeAbPreAcquire((__int64)v9, 0LL);
         v12 = v11;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
         {
@@ -143,7 +143,7 @@ LABEL_13:
   v13 = KeGetCurrentThread();
   v14 = (volatile signed __int64 *)(a1 + 416);
   --v13->KernelApcDisable;
-  v15 = KeAbPreAcquire(a1 + 416, 0LL, 0LL);
+  v15 = KeAbPreAcquire(a1 + 416, 0LL);
   v16 = v15;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 416), 0LL) )
   {
@@ -182,7 +182,7 @@ LABEL_19:
       *a4 = v19;
     }
     while ( v19 == 66559 );
-    v20 = SmEtwEnabled(4, a4, 63LL);
+    v20 = SmEtwEnabled(4);
     if ( v20 )
     {
       SmKmEtwLogStoreChange(v20, *(_QWORD *)v5, SmEventStoreCreate);

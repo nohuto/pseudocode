@@ -11,7 +11,7 @@
 
 void HalpCmciSetProcessorConfig()
 {
-  char CpuVendor; // al
+  unsigned __int8 CpuVendor; // al
   char v1; // dl
   __int64 v2; // rcx
   __int64 v3; // r8

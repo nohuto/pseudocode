@@ -17,45 +17,42 @@ char __fastcall CRecalcState::ShouldMinimizeOnMonitorRemove(
 {
   DesktopRecalcSettings *v7; // rcx
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  char v11; // bl
-  char v12; // di
-  void *v13; // r9
-  __int64 v15; // rdx
-  unsigned int v16; // edi
+  char v9; // bl
+  char v10; // di
+  void *v11; // r9
+  __int64 v13; // rdx
+  unsigned int v14; // edi
   char i; // bl
-  __int64 v18; // rdx
-  char v19; // di
-  void *v20; // r9
+  __int64 v16; // rdx
+  char v17; // di
+  void *v18; // r9
 
-  if ( !CRecalcState::IsWindowEligibleForMinimize(this, a2, (__int64)a3, (__int64)a4)
-    || !DesktopRecalcSettings::MinimizeSettingEnabled(v7) )
+  if ( !CRecalcState::IsWindowEligibleForMinimize(this, a2) || !DesktopRecalcSettings::MinimizeSettingEnabled(v7) )
   {
     return 0;
   }
   if ( *((_DWORD *)a4 + 8) == 3 )
   {
-    v11 = 1;
+    v9 = 1;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-      || (v12 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v10 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v12 = 0;
+      v10 = 0;
     }
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
       || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
     {
-      v11 = 0;
+      v9 = 0;
     }
-    if ( v12 || v11 )
+    if ( v10 || v9 )
     {
-      v13 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v8, v9, v10) + 70528);
+      v11 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v8) + 70528);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v12,
+        v10,
+        v9,
         v11,
-        v13,
         5u,
         7u,
         0x2Eu,
@@ -63,43 +60,41 @@ char __fastcall CRecalcState::ShouldMinimizeOnMonitorRemove(
     }
     return 0;
   }
-  v15 = *((_QWORD *)this + 2);
-  v16 = 0;
-  for ( i = 1; v16 < *(_DWORD *)(v15 + 4); ++v16 )
+  v13 = *((_QWORD *)this + 2);
+  v14 = 0;
+  for ( i = 1; v14 < *(_DWORD *)(v13 + 4); ++v14 )
   {
-    v18 = v15 + 72LL * v16 + 16;
-    if ( a3 != (const struct CMonitorTopology::MonitorData *)v18
+    v16 = v13 + 72LL * v14 + 16;
+    if ( a3 != (const struct CMonitorTopology::MonitorData *)v16
       && CMonitorTopology::AnyHashPresentInCurrent(
-           (CMonitorTopology *)(9LL * v16),
-           (const struct CMonitorTopology::MonitorId *)(v18 + 48),
-           v9,
-           v10) )
+           (CMonitorTopology *)(9LL * v14),
+           (const struct CMonitorTopology::MonitorId *)(v16 + 48)) )
     {
       break;
     }
-    v15 = *((_QWORD *)this + 2);
+    v13 = *((_QWORD *)this + 2);
   }
-  if ( v16 == *(_DWORD *)(*((_QWORD *)this + 2) + 4LL) )
+  if ( v14 == *(_DWORD *)(*((_QWORD *)this + 2) + 4LL) )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-      || (v19 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v17 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v19 = 0;
+      v17 = 0;
     }
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
       || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
     {
       i = 0;
     }
-    if ( v19 || i )
+    if ( v17 || i )
     {
-      v20 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v15, v9, v10) + 70528);
+      v18 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v13) + 70528);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v19,
+        v17,
         i,
-        v20,
+        v18,
         5u,
         7u,
         0x2Fu,

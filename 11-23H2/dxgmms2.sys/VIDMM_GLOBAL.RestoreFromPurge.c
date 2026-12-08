@@ -54,14 +54,6 @@ void __fastcall VIDMM_GLOBAL::RestoreFromPurge(VIDMM_GLOBAL *this)
   else
   {
     WdLogSingleEntry1(1LL, 9763LL);
-    DxgkLogInternalTriageEvent(
-      v6,
-      0x40000LL,
-      v7,
-      (__int64)L"Attempting to restore segment contents, but segments are already restored",
-      9763LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v6, 0x40000LL, v7);
   }
 }

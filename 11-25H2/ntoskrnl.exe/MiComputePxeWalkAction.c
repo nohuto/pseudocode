@@ -14,38 +14,37 @@ __int64 __fastcall MiComputePxeWalkAction(__int64 a1, unsigned __int64 a2, int a
 {
   unsigned __int64 v4; // rbx
   __int64 v6; // rbp
-  unsigned __int64 v7; // rdi
   __int64 result; // rax
   int v10; // r15d
   _KPROCESS *v11; // rax
+  unsigned __int64 v12; // rdx
   unsigned __int64 KernelWaitTime; // rcx
-  __int64 v13; // rax
+  __int64 v14; // rax
   __int64 SystemCacheReverseMap; // rax
 
   v4 = *(_QWORD *)a2;
   v6 = a3;
-  v7 = a2;
-  if ( a3 == 3 && a2 >= 0xFFFFF6FB7DBED000uLL && a2 <= 0xFFFFF6FB7DBED7F8uLL )
+  if ( a3 == 3
+    && a2 >= 0xFFFFF6FB7DBED000uLL
+    && a2 <= 0xFFFFF6FB7DBED7F8uLL
+    && (v4 & 1) != 0
+    && ((v4 & 0x42) == 0 || (v4 & 0x20) == 0) )
   {
-    a2 = *(_QWORD *)a2;
-    if ( (v4 & 1) != 0 && ((v4 & 0x42) == 0 || (v4 & 0x20) == 0) )
+    v11 = MiPteHasShadow();
+    if ( v11 )
     {
-      v11 = MiPteHasShadow();
-      if ( v11 )
+      KernelWaitTime = v11[2].KernelWaitTime;
+      if ( KernelWaitTime )
       {
-        KernelWaitTime = v11[2].KernelWaitTime;
-        if ( KernelWaitTime )
+        v14 = *(_QWORD *)(KernelWaitTime + 8 * ((a2 >> 3) & 0x1FF));
+        if ( (v14 & 0x20) != 0 )
         {
-          v13 = *(_QWORD *)(KernelWaitTime + 8 * ((v7 >> 3) & 0x1FF));
-          if ( (v13 & 0x20) != 0 )
-          {
-            a2 |= 0x20uLL;
-          }
-          v4 = a2 | 0x42;
-          if ( (v13 & 0x42) == 0 )
-          {
-            v4 = a2;
-          }
+          v12 |= 0x20uLL;
+        }
+        v4 = v12 | 0x42;
+        if ( (v14 & 0x42) == 0 )
+        {
+          v4 = v12;
         }
       }
     }
@@ -71,57 +70,51 @@ __int64 __fastcall MiComputePxeWalkAction(__int64 a1, unsigned __int64 a2, int a
     {
       return 2LL;
     }
-    result = MiWalkLeap(a1, v7, v6);
+    result = MiWalkLeap(a1, a2, v6);
     if ( (_DWORD)result == 2 )
     {
       return 1LL;
     }
   }
+  else if ( a2 == 0xFFFFF6FB7DBEDF68uLL
+         || (v10 & 0x200) != 0
+         && qword_140E375C0[0] != (PVOID)qword_140E375D8
+         && (PVOID)((v4 >> 12) & 0xFFFFFFFFFFLL) == qword_140E375C0[v6] )
+  {
+    return 1LL;
+  }
   else
   {
-    if ( v7 == 0xFFFFF6FB7DBEDF68uLL )
+    if ( (v10 & 1) == 0 )
     {
-      return 1LL;
-    }
-    if ( (v10 & 0x200) != 0
-      && qword_140E375C0[0] != (PVOID)qword_140E375D8
-      && (a2 = (unsigned __int64)qword_140E375C0, (PVOID)((v4 >> 12) & 0xFFFFFFFFFFLL) == qword_140E375C0[v6]) )
-    {
-      return 1LL;
-    }
-    else
-    {
-      if ( (v10 & 1) == 0 )
-      {
-        if ( (*(_QWORD *)(48 * ((v4 >> 12) & 0xFFFFFFFFFFLL) - 0x21FFFFFFFFE8LL) & 0x3FFFFFFFFFFFFFFFLL) == 1 )
-        {
-          return 2LL;
-        }
-        if ( (_DWORD)v6 == 1 && (*(_DWORD *)(*(_QWORD *)(a1 + 32) + 184LL) & 0xF) == 1 )
-        {
-          SystemCacheReverseMap = MiGetSystemCacheReverseMap((__int64)(v7 << 25) >> 16 << 25 >> 16, a2);
-          if ( !SystemCacheReverseMap
-            || ((*(_QWORD *)(SystemCacheReverseMap + 32) >> 6) & 0x3FFLL) != *(_WORD *)(*(_QWORD *)(a1 + 32) + 174LL) )
-          {
-            return 2LL;
-          }
-        }
-      }
-      if ( a4 != 3
-        || (_DWORD)v6 == 1
-        && (*(_DWORD *)a1 & 0x10) != 0
-        && (*(_DWORD *)a1 & 1) == 0
-        && (((*(_QWORD *)(48 * ((*(_QWORD *)v7 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL) >> 45) & 0x3FF) == 0
-         || (unsigned __int8)((*(_QWORD *)(48 * ((*(_QWORD *)v7 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL) >> 55) & 7) < (unsigned __int8)((unsigned __int8)HIBYTE(*(_WORD *)(a1 + 4)) >> 4)) )
+      if ( (*(_QWORD *)(48 * ((v4 >> 12) & 0xFFFFFFFFFFLL) - 0x21FFFFFFFFE8LL) & 0x3FFFFFFFFFFFFFFFLL) == 1 )
       {
         return 2LL;
       }
-      if ( (*(_DWORD *)a1 & 0x8000) != 0 && (int)v6 > 1 && (_DWORD)v6 == ((*(_DWORD *)(a1 + 4) >> 6) & 7) )
+      if ( (_DWORD)v6 == 1 && (*(_DWORD *)(*(_QWORD *)(a1 + 32) + 184LL) & 0xF) == 1 )
       {
-        MiMakeSystemLeavesNonZero((int *)a1, v7, v6);
+        SystemCacheReverseMap = MiGetSystemCacheReverseMap((__int64)(a2 << 25) >> 16 << 25 >> 16);
+        if ( !SystemCacheReverseMap
+          || ((*(_QWORD *)(SystemCacheReverseMap + 32) >> 6) & 0x3FFLL) != *(_WORD *)(*(_QWORD *)(a1 + 32) + 174LL) )
+        {
+          return 2LL;
+        }
       }
-      return 3LL;
     }
+    if ( a4 != 3
+      || (_DWORD)v6 == 1
+      && (*(_DWORD *)a1 & 0x10) != 0
+      && (*(_DWORD *)a1 & 1) == 0
+      && (((*(_QWORD *)(48 * ((*(_QWORD *)a2 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL) >> 45) & 0x3FF) == 0
+       || (unsigned __int8)((*(_QWORD *)(48 * ((*(_QWORD *)a2 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL) >> 55) & 7) < (unsigned __int8)((unsigned __int8)HIBYTE(*(_WORD *)(a1 + 4)) >> 4)) )
+    {
+      return 2LL;
+    }
+    if ( (*(_DWORD *)a1 & 0x8000) != 0 && (int)v6 > 1 && (_DWORD)v6 == ((*(_DWORD *)(a1 + 4) >> 6) & 7) )
+    {
+      MiMakeSystemLeavesNonZero((int *)a1, a2, v6);
+    }
+    return 3LL;
   }
   return result;
 }

@@ -51,7 +51,7 @@ __int64 __fastcall MmCommitSessionMappedView(unsigned __int64 a1, __int64 a2)
   v7 = MiGetPteAddress(v5);
   --CurrentThread->SpecialApcDisable;
   v8 = ((PteAddress - v7) >> 3) + 1;
-  v9 = KeAbPreAcquire((__int64)&qword_140E360C0, 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)&qword_140E360C0, 0LL);
   v10 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E360C0, 0LL);
   v11 = v9;
   if ( v10 )

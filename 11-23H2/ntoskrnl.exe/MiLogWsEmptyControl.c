@@ -42,7 +42,7 @@ void __fastcall MiLogWsEmptyControl(__int64 a1)
   v12 = 0;
   if ( *(_QWORD *)&qword_140C699A8 )
   {
-    MiFillLogProcessInfo(a1, &v12, &v13, a1);
+    MiFillLogProcessInfo(a1, &v12, &v13);
     if ( *v1 > 5u )
     {
       if ( tlgKeywordOn((__int64)v1, 16LL) )

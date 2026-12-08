@@ -70,7 +70,7 @@ __int64 __fastcall SmCreatePartition(__int64 a1)
       *(_QWORD *)(v9 + 2224) = SmGlobals;
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v11 = KeAbPreAcquire((__int64)&qword_140E28960, 0LL, 0LL);
+      v11 = KeAbPreAcquire((__int64)&qword_140E28960, 0LL);
       v12 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E28960, 0LL);
       v13 = v11;
       if ( v12 )

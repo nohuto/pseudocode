@@ -64,7 +64,7 @@ void PspProcessQosChangeNotificationWorker()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v1 = KeAbPreAcquire((__int64)&qword_140F06968, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&qword_140F06968, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F06968, 0LL);
   v3 = v1;
   if ( v2 )
@@ -136,7 +136,7 @@ LABEL_15:
       goto LABEL_15;
     }
     ObfDereferenceObjectWithTag(v5, 'qDsP');
-    v11 = KeAbPreAcquire((__int64)&qword_140F06968, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)&qword_140F06968, 0LL);
     v2 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F06968, 0LL);
     v12 = v11;
     if ( v2 )

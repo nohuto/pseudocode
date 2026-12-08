@@ -235,7 +235,7 @@ LABEL_59:
     ++dword_140C13948;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(a8, 176LL);
+      ViTargetIncrementCounter(a8, 0xB0u);
     }
     if ( v21 )
     {

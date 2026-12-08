@@ -18,7 +18,7 @@ __int64 MiInitializeMirroring()
   struct _KTHREAD *CurrentThread; // r15
   __int64 v2; // rbp
   int i; // esi
-  unsigned __int64 v4; // rax
+  __int64 v4; // rax
   int j; // ebx
   _OWORD Src[4]; // [rsp+20h] [rbp-88h] BYREF
 
@@ -45,7 +45,7 @@ __int64 MiInitializeMirroring()
     for ( i = 0; i < 2; ++i )
     {
       v4 = MiReservePtes((__int64)&qword_140E369E8, (((unsigned __int64)(v2 + 7) >> 3) + 4095) >> 12);
-      if ( !v4 || !(unsigned int)MiInitializeDynamicBitmap((__int64)&Src[2 * v0 + i], (__int64)(v4 << 25) >> 16, v2, 6) )
+      if ( !v4 || !(unsigned int)MiInitializeDynamicBitmap((__int64)&Src[2 * v0 + i], v4 << 25 >> 16, v2, 6) )
       {
         return 0LL;
       }

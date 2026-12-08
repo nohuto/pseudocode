@@ -14,21 +14,21 @@
  *     <none>
  */
 
-__int64 __fastcall CALL_LPK(struct tagTHREADINFO *const a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall CALL_LPK(struct tagTHREADINFO *const a1)
 {
-  __int64 v4; // rdx
-  unsigned int v5; // edi
+  __int64 v1; // rdx
+  unsigned int v2; // edi
 
-  v4 = *(unsigned int *)(*((_QWORD *)a1 + 57) + 760LL);
-  if ( (v4 & 0xF) == 0 )
+  v1 = *(unsigned int *)(*((_QWORD *)a1 + 57) + 760LL);
+  if ( (v1 & 0xF) == 0 )
   {
     return 0;
   }
-  v5 = 1;
+  v2 = 1;
   if ( (_InterlockedCompareExchange((volatile signed __int32 *)a1 + 130, 0, 0) & 1) != 0
-    || a1 == *(struct tagTHREADINFO *const *)(W32GetUserSessionState(a1, v4, a3, a4) + 19840) )
+    || a1 == *(struct tagTHREADINFO *const *)(W32GetUserSessionState(a1, v1) + 19840) )
   {
     return 0;
   }
-  return v5;
+  return v2;
 }

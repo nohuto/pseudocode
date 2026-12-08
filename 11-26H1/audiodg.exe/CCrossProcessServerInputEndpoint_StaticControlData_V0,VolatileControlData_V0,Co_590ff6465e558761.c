@@ -72,10 +72,7 @@ __int64 __fastcall CCrossProcessServerInputEndpoint<StaticControlData_V0,Volatil
       {
         McTemplateU0p_EventWriteTransfer(0LL, a2, *(_QWORD *)(a1 + 248));
       }
-      AudCPTraceLoggingErrorHelper(
-        "CCrossProcessBaseEndpointRT<struct VolatileControlData_V0>::IsValidOffset",
-        0x5Au,
-        2147500037LL);
+      AudCPTraceLoggingErrorHelper("CCrossProcessBaseEndpointRT<struct VolatileControlData_V0>::IsValidOffset");
       _InterlockedAnd((volatile signed __int32 *)(v7 + 164), 0xFFFFFFFE);
     }
   }

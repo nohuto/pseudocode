@@ -199,7 +199,7 @@ void __fastcall CDirtyRegion::GetIntersectingRedrawRects(__int64 a1, _DWORD *a2,
                           (CVisual **)v26,
                           *(const struct CVisualTree **)a1,
                           BVIKeyForCurrentWalk);
-                  if ( !COcclusionContext::IsOccluded(a1 + 16, (float *)v58.m128i_i32, v36, 0LL) )
+                  if ( !COcclusionContext::IsOccluded(a1 + 16, (float *)v58.m128i_i32, v36) )
                   {
                     v38 = *(_DWORD *)(a4 + 24);
                     v39 = v38 + 1;

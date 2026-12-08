@@ -32,7 +32,7 @@ __int64 __fastcall fnHkINLPKBDLLHOOKSTRUCT(int a1, __int64 a2, __int128 *a3, __i
   v16 = *((_QWORD *)a3 + 2);
   v13 = a4;
   v14 = a5;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v8, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v8);
   EtwTraceBeginCallback(45LL);
   v5 = KeUserModeCallback(45LL, (__int64)v11, 56LL, (__int64)v10, (__int64)&v9);
   EtwTraceEndCallback(45LL);

@@ -8,5 +8,5 @@
 
 __int64 __fastcall VerifierKeInitializeTimer(__int64 a1)
 {
-  return VerifierKeInitializeTimerEx(a1, 0LL);
+  return VerifierKeInitializeTimerEx(a1);
 }

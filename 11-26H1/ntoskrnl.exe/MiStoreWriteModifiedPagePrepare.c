@@ -185,7 +185,7 @@ LABEL_34:
           v31 = *(_QWORD *)(*(_QWORD *)&qword_140E369A0 + 24LL);
           if ( (v31 & 0x400000000002LL) == v31 )
           {
-            MiStoreLogNotCandidate(v31, v14, ClearBits);
+            MiStoreLogNotCandidate(v31, v14);
           }
         }
       }

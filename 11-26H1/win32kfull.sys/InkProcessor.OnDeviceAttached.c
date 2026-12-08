@@ -16,68 +16,67 @@ __int64 __fastcall InkProcessor::OnDeviceAttached(InkProcessor *this, struct Raw
 {
   int v4; // ebx
   InkDevice *v5; // rax
-  int v6; // edx
-  __int64 v7; // r8
-  InkDevice *v8; // rax
-  InkDevice *v9; // rdi
-  __int64 v10; // r8
-  __int64 v11; // r9
-  InkProcessor **v12; // rdx
-  InkProcessor *v13; // rcx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  InkDevice *v18; // [rsp+50h] [rbp-38h] BYREF
-  const char *v19; // [rsp+58h] [rbp-30h] BYREF
-  int v20; // [rsp+90h] [rbp+8h] BYREF
-  struct RawInputManagerDeviceObject *v21; // [rsp+A0h] [rbp+18h] BYREF
-  _QWORD *v22; // [rsp+A8h] [rbp+20h] BYREF
+  __int64 v6; // rdx
+  InkDevice *v7; // rax
+  InkDevice *v8; // rdi
+  __int64 v9; // r8
+  __int64 v10; // r9
+  InkProcessor **v11; // rdx
+  InkProcessor *v12; // rcx
+  __int64 v13; // rcx
+  __int64 v14; // r8
+  __int64 v15; // r9
+  InkDevice *v17; // [rsp+50h] [rbp-38h] BYREF
+  const char *v18; // [rsp+58h] [rbp-30h] BYREF
+  int v19; // [rsp+90h] [rbp+8h] BYREF
+  struct RawInputManagerDeviceObject *v20; // [rsp+A0h] [rbp+18h] BYREF
+  _QWORD *v21; // [rsp+A8h] [rbp+20h] BYREF
 
   W32AcquirePushLockExclusiveEx((PULONG_PTR)this, 0);
   if ( *((_BYTE *)this + 8) )
   {
     v5 = (InkDevice *)Win32AllocPoolZInit(168LL, 1349217865LL);
-    if ( v5 && (v8 = InkDevice::InkDevice(v5, v6, v7), (v9 = v8) != 0LL) )
+    if ( v5 && (v7 = InkDevice::InkDevice(v5, v6), (v8 = v7) != 0LL) )
     {
-      v4 = InkDevice::Initialize(v8, a2);
+      v4 = InkDevice::Initialize(v7, a2);
       if ( v4 < 0 )
       {
-        InkDevice::`vector deleting destructor'(v9, 1);
+        InkDevice::`vector deleting destructor'(v8, 1);
       }
       else
       {
-        v12 = (InkProcessor **)*((_QWORD *)this + 3);
-        v13 = (InkDevice *)((char *)v9 + 88);
-        if ( *v12 != (InkProcessor *)((char *)this + 16) )
+        v11 = (InkProcessor **)*((_QWORD *)this + 3);
+        v12 = (InkDevice *)((char *)v8 + 88);
+        if ( *v11 != (InkProcessor *)((char *)this + 16) )
         {
           __fastfail(3u);
         }
-        *((_QWORD *)v9 + 12) = v12;
-        *(_QWORD *)v13 = (char *)this + 16;
-        *v12 = v13;
-        *((_QWORD *)this + 3) = v13;
+        *((_QWORD *)v8 + 12) = v11;
+        *(_QWORD *)v12 = (char *)this + 16;
+        *v11 = v12;
+        *((_QWORD *)this + 3) = v12;
         InkFeedbackServer::AddInkFeedbackProvider(
           (InkProcessor *)((char *)this + 96),
-          (InkDevice *)((char *)v9 + 32),
-          v10,
-          v11);
+          (InkDevice *)((char *)v8 + 32),
+          v9,
+          v10);
         if ( (unsigned int)dword_1403B0BA0 > 4 )
         {
-          v21 = a2;
-          v19 = "Ink device attached";
-          v22 = (_QWORD *)((char *)v9 + 32);
-          v18 = v9;
-          v20 = v4;
+          v20 = a2;
+          v18 = "Ink device attached";
+          v21 = (_QWORD *)((char *)v8 + 32);
+          v17 = v8;
+          v19 = v4;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>>(
-            v14,
+            v13,
             byte_14037EC00,
+            v14,
             v15,
-            v16,
-            (__int64)&v20,
-            &v19,
-            (__int64)&v18,
-            (__int64)&v22,
-            (__int64)&v21);
+            (__int64)&v19,
+            &v18,
+            (__int64)&v17,
+            (__int64)&v21,
+            (__int64)&v20);
         }
       }
     }

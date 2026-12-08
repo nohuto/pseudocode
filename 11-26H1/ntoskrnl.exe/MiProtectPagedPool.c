@@ -52,7 +52,7 @@ __int64 __fastcall MiProtectPagedPool(ULONG_PTR a1, unsigned int a2, __int64 *a3
     }
     if ( (v3 & 0x800) != 0 )
     {
-      v17 = MiLockTransitionLeafPageEx(a1, 0LL, 0LL);
+      v17 = MiLockTransitionLeafPageEx(a1, 0LL, 0);
       v18 = v17;
       if ( !v17 )
       {

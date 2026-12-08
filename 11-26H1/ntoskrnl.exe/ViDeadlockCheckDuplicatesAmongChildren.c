@@ -22,7 +22,7 @@ void __fastcall ViDeadlockCheckDuplicatesAmongChildren(__int64 a1, __int64 a2, _
   {
     v8 = (__int64)(v5 - 3);
     v5 = (_QWORD *)*v5;
-    if ( ViDeadlockSimilarNodes(v8, a2, (__int64)a3, v8) )
+    if ( ViDeadlockSimilarNodes(v8, a2) )
     {
       if ( v7 )
       {

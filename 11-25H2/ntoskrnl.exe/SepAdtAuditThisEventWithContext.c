@@ -57,7 +57,7 @@ char __fastcall SepAdtAuditThisEventWithContext(
   }
   else
   {
-    result = SepAuditingEnabledForSubcategory(a1, a2, a3, (__int64)a4);
+    result = SepAuditingEnabledForSubcategory(a1, a2, a3);
     v9 = a1 - 100;
     v16 = result;
     v10 = result;

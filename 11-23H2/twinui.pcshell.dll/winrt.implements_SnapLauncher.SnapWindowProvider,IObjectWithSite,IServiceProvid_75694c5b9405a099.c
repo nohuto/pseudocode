@@ -16,7 +16,7 @@ __int64 __fastcall winrt::implements<SnapLauncher::SnapWindowProvider,IObjectWit
   __int64 v5; // r8
   __int64 v6; // rax
 
-  if ( !winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>, a1 - 24) )
+  if ( !winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>) )
   {
     if ( winrt::operator==(v2, &winrt::impl::guid_v<IServiceProvider>) )
     {

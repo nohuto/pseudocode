@@ -41,5 +41,5 @@ void __fastcall MiRebalanceZeroFreeLists(__int64 a1)
   {
     ExReleaseSpinLockExclusive(&dword_140E2EF40, v6);
   }
-  PsDereferencePartition(v5, 1917218125LL);
+  PsDereferencePartition(v5);
 }

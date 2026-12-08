@@ -24,7 +24,7 @@ __int64 __fastcall EmPowerPagingEnabled(char a1)
 
   memset(&Event, 0, sizeof(Event));
   v2 = 0;
-  v3 = KeAbPreAcquire((__int64)&EmpPagingLock, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&EmpPagingLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&EmpPagingLock, 0LL);
   v5 = v3;
   if ( v4 )
@@ -57,7 +57,7 @@ __int64 __fastcall EmPowerPagingEnabled(char a1)
   if ( v2 )
   {
     KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
-    v7 = KeAbPreAcquire((__int64)&EmpPagingLock, 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)&EmpPagingLock, 0LL);
     v4 = _interlockedbittestandset64((volatile signed __int32 *)&EmpPagingLock, 0LL);
     v8 = v7;
     if ( v4 )

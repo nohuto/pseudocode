@@ -23,8 +23,8 @@ __int64 __fastcall MiCreateSystemPageTable(__int64 a1, unsigned __int64 *a2, int
   ULONG_PTR v5; // r15
   unsigned __int64 v7; // rbx
   unsigned __int64 v9; // rdx
-  int v10; // ecx
-  unsigned int v11; // r8d
+  __int16 v10; // cx
+  __int16 v11; // r8
   int PageTablePages; // eax
   __int64 v13; // r12
   _QWORD *v14; // rbx

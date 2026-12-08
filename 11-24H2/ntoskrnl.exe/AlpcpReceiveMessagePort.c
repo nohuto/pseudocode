@@ -82,7 +82,7 @@ __int64 __fastcall AlpcpReceiveMessagePort(__int64 *a1, unsigned __int8 a2, LARG
 LABEL_2:
   while ( 2 )
   {
-    v9 = KeAbPreAcquire(v7 + 352, 0LL, 0LL);
+    v9 = KeAbPreAcquire(v7 + 352, 0LL);
     if ( _InterlockedCompareExchange64(v8, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(v7 + 352), 0, v9, v7 + 352);
@@ -107,7 +107,7 @@ LABEL_2:
           goto LABEL_21;
         }
         v12 = (volatile signed __int64 *)(v7 + 136);
-        v13 = KeAbPreAcquire(v7 + 136, 0LL, 0LL);
+        v13 = KeAbPreAcquire(v7 + 136, 0LL);
         v14 = v13;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 136), 0LL) )
         {
@@ -152,7 +152,7 @@ LABEL_2:
           KeAbPostRelease(v7 + 352);
           AlpcpLockForCachedReferenceBlob((ULONG_PTR)HeadLargeQueue);
           --*((_WORD *)HeadLargeQueue - 15);
-          v42 = KeAbPreAcquire(v7 + 352, 0LL, 0LL);
+          v42 = KeAbPreAcquire(v7 + 352, 0LL);
           if ( _InterlockedCompareExchange64(v8, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)(v7 + 352), 0, v42, v7 + 352);
@@ -173,7 +173,7 @@ LABEL_2:
           }
           else
           {
-            v43 = KeAbPreAcquire(v7 + 136, 0LL, 0LL);
+            v43 = KeAbPreAcquire(v7 + 136, 0LL);
             v44 = v43;
             if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
             {
@@ -280,7 +280,7 @@ LABEL_169:
           ExfReleasePushLockShared((signed __int64 *)(v7 + 352));
         }
         KeAbPostRelease(v7 + 352);
-        v35 = (char *)KeAbPreAcquire(v7 + 352, 0LL, 0LL);
+        v35 = (char *)KeAbPreAcquire(v7 + 352, 0LL);
         if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
         {
 LABEL_80:
@@ -341,7 +341,7 @@ LABEL_81:
           ExfReleasePushLockShared((signed __int64 *)(v7 + 352));
         }
         KeAbPostRelease(v7 + 352);
-        v35 = (char *)KeAbPreAcquire(v7 + 352, 0LL, 0LL);
+        v35 = (char *)KeAbPreAcquire(v7 + 352, 0LL);
         if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
         {
           goto LABEL_80;
@@ -415,7 +415,7 @@ LABEL_30:
         else
         {
           v29 = *(_DWORD *)(v6 + 48);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
           v30 = KeWaitForSingleObject(v28, WrLpcReceive, a2, (v29 & 0x200000) != 0, a3);
           v31 = KeGetCurrentThread();
           --v31->KernelApcDisable;
@@ -450,7 +450,7 @@ LABEL_30:
           ExfReleasePushLockShared((signed __int64 *)(v7 + 352));
         }
         KeAbPostRelease(v7 + 352);
-        v26 = KeAbPreAcquire(v7 + 352, 0LL, 0LL);
+        v26 = KeAbPreAcquire(v7 + 352, 0LL);
         v27 = v26;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
         {
@@ -464,7 +464,7 @@ LABEL_30:
     }
     v21 = (volatile signed __int64 *)(v7 + 224);
     CurrentThread[1].Timer.Header.LockNV = a5;
-    v22 = KeAbPreAcquire(v7 + 224, 0LL, 0LL);
+    v22 = KeAbPreAcquire(v7 + 224, 0LL);
     v23 = v22;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 224), 0LL) )
     {
@@ -506,7 +506,7 @@ LABEL_30:
     else
     {
       v33 = *(_DWORD *)(v6 + 48);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       v30 = KeWaitForSingleObject(p_KernelStack, WrLpcReceive, a2, (v33 & 0x200000) != 0, a3);
       v34 = KeGetCurrentThread();
       --v34->KernelApcDisable;
@@ -517,7 +517,7 @@ LABEL_30:
     }
     if ( v30 )
     {
-      v36 = KeAbPreAcquire(v7 + 224, 0LL, 0LL);
+      v36 = KeAbPreAcquire(v7 + 224, 0LL);
       v37 = v36;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v21, 0LL) )
       {
@@ -555,7 +555,7 @@ LABEL_39:
         ExfTryToWakePushLock(v21);
       }
       KeAbPostRelease((ULONG_PTR)v21);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       v39 = KeWaitForSingleObject(p_KernelStack, WrLpcReceive, 0, 0, 0LL);
       v40 = KeGetCurrentThread();
       --v40->KernelApcDisable;

@@ -99,7 +99,7 @@ NTSTATUS NtCancelTimer(HANDLE TimerHandle, PBOOLEAN CurrentState)
         KeReleaseSpinLock((PKSPIN_LOCK)v7 + 8, v10);
         CurrentThread = KeGetCurrentThread();
         --CurrentThread->KernelApcDisable;
-        v16 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL, 0LL);
+        v16 = KeAbPreAcquire((__int64)&ExpWakeTimerLock, 0LL);
         v17 = v16;
         if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpWakeTimerLock, 0LL) )
         {

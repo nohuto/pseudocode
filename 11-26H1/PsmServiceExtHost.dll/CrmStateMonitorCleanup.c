@@ -32,7 +32,7 @@ char __fastcall CrmStateMonitorCleanup(__int64 a1)
   int v4; // edx
   int v5; // edx
   int v6; // edx
-  __int64 v7; // rdx
+  int v7; // edx
   void *v8; // rcx
   int v9; // edx
   int v10; // edx
@@ -84,8 +84,8 @@ char __fastcall CrmStateMonitorCleanup(__int64 a1)
           CrmStateMonitorAcDcBatteryCleanup(a1);
           return CrmLogStateMonitorStop(a1);
         }
-        LODWORD(v7) = v26 - 1;
-        if ( !(_DWORD)v7 )
+        v7 = v26 - 1;
+        if ( !v7 )
         {
           CrmStateMonitorDelayedInternetLossCleanup(a1);
           return CrmLogStateMonitorStop(a1);
@@ -169,10 +169,10 @@ LABEL_53:
         {
           goto LABEL_26;
         }
-        v7 = (unsigned int)(v23 - 1);
-        if ( !(_DWORD)v7 )
+        v7 = v23 - 1;
+        if ( !v7 )
         {
-          CrmStateMonitorDisconnectedStandbyCleanup(a1, v7);
+          CrmStateMonitorDisconnectedStandbyCleanup(a1);
           return CrmLogStateMonitorStop(a1);
         }
         goto LABEL_66;
@@ -212,7 +212,7 @@ LABEL_53:
         goto LABEL_17;
       }
       v5 = v1 - 6;
-      if ( !v5 || (v6 = v5 - 1) == 0 || (LODWORD(v7) = v6 - 1, !(_DWORD)v7) )
+      if ( !v5 || (v6 = v5 - 1) == 0 || (v7 = v6 - 1) == 0 )
       {
 LABEL_17:
         v8 = *(void **)(a1 + 64);
@@ -240,7 +240,7 @@ LABEL_19:
       goto LABEL_19;
     }
     v10 = v9 - 1;
-    if ( !v10 || (v11 = v10 - 1) == 0 || (LODWORD(v7) = v11 - 1, !(_DWORD)v7) )
+    if ( !v10 || (v11 = v10 - 1) == 0 || (v7 = v11 - 1) == 0 )
     {
 LABEL_26:
       if ( *(_QWORD *)(a1 + 88) )
@@ -250,7 +250,7 @@ LABEL_26:
       return CrmLogStateMonitorStop(a1);
     }
 LABEL_66:
-    if ( (_DWORD)v7 != 1 )
+    if ( v7 != 1 )
     {
       return CrmLogStateMonitorStop(a1);
     }

@@ -22,7 +22,7 @@ __int64 __fastcall ExpFreeHeapSpecialPool(__int64 a1, unsigned __int64 a2)
   unsigned int *v6; // rbx
   ULONG_PTR v7; // rbp
   unsigned __int8 CurrentIrql; // dl
-  __int64 v9; // rdx
+  ULONG_PTR v9; // rdx
   unsigned __int64 v10; // r14
   _BYTE *v11; // r8
   _BYTE *i; // r8

@@ -75,7 +75,7 @@ __int64 __fastcall IpmiLibAddSelBugcheckRecord(__int64 a1, __int64 a2, __int64 a
         if ( v4 )
         {
           LOBYTE(v10) = -64;
-          result = IpmiLibpAddSelRawData(v7, v10, (__int64)&v13, 4LL);
+          result = IpmiLibpAddSelRawData(v7, v10, (__int64)&v13, 4u);
           if ( (int)result >= 0 )
           {
             LOBYTE(v11) = -62;

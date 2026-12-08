@@ -43,7 +43,7 @@ void __fastcall ndisAttachFilter(struct _NDIS_MINIPORT_BLOCK *a1, struct NDIS_BI
   struct _NDIS_FILTER_DRIVER_BLOCK *RunningDriver; // rbp
   LARGE_INTEGER PerformanceCounter; // rax
   unsigned int FilterIndex; // r8d
-  unsigned int v9; // esi
+  int v9; // esi
   LARGE_INTEGER v10; // rax
   LARGE_INTEGER v11; // rdx
   LARGE_INTEGER v12; // r8
@@ -173,12 +173,12 @@ void __fastcall ndisAttachFilter(struct _NDIS_MINIPORT_BLOCK *a1, struct NDIS_BI
     }
     if ( ndisReferenceFilterDriver(RunningDriver, 0) )
     {
-      NdisTraceLoggingRareFilterPath((__int64)RunningDriver, 2LL, v9);
+      NdisTraceLoggingRareFilterPath((__int64)RunningDriver, 2LL);
       ndisDereferenceFilterDriver(RunningDriver, 0, 0);
     }
     else
     {
-      NdisTraceLoggingRareFilterPath(0LL, 2LL, v9);
+      NdisTraceLoggingRareFilterPath(0LL, 2LL);
     }
   }
   else

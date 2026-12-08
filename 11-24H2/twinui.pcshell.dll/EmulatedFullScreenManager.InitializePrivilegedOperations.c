@@ -14,6 +14,5 @@ __int64 __fastcall EmulatedFullScreenManager::InitializePrivilegedOperations(
   return InitializePrivilegedOperationsHelper<Microsoft::WRL::ComPtr<IPrivilegedPresentationOperations>,>(
            a2,
            a3,
-           (__int64 *)this + 7,
-           (__int64)a2);
+           (__int64 *)this + 7);
 }

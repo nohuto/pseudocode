@@ -46,42 +46,41 @@ __int64 __fastcall CEnumTask::FilterGraphItems(CEnumTask *this, IUnknown *a2, st
   _QWORD *v12; // rax
   int v13; // eax
   char v14; // r8
-  __int64 v15; // r9
   int ShouldQuit; // esi
-  __int64 v17; // rdi
-  __int64 (__fastcall *v18)(struct IItemStore *, GUID *, __int64 *); // rbx
-  __int64 *v19; // r8
-  int v20; // eax
-  unsigned int v21; // ebx
-  int v22; // ebx
+  __int64 v16; // rdi
+  __int64 (__fastcall *v17)(struct IItemStore *, GUID *, __int64 *); // rbx
+  __int64 *v18; // r8
+  int v19; // eax
+  unsigned int v20; // ebx
+  int v21; // ebx
   struct tagITEMKEY *ItemPtr; // rbx
-  void **v24; // rax
-  const WCHAR *v25; // rax
+  void **v23; // rax
+  const WCHAR *v24; // rax
+  int v25; // eax
   int v26; // eax
-  int v27; // eax
   int ItemCount; // edi
-  struct tagITEMKEY *v29; // rbx
-  const struct _tagpropertykey *v30; // r9
+  struct tagITEMKEY *v28; // rbx
+  const struct _tagpropertykey *v29; // r9
   int ValueProperty; // eax
-  int v32; // ecx
+  int v31; // ecx
   BOOL bIgnoreCase[2]; // [rsp+20h] [rbp-D8h]
-  const char *v34; // [rsp+28h] [rbp-D0h]
-  __int64 v35; // [rsp+30h] [rbp-C8h] BYREF
-  __int64 v36; // [rsp+38h] [rbp-C0h] BYREF
-  __int64 v37[2]; // [rsp+40h] [rbp-B8h] BYREF
-  __int64 v38; // [rsp+50h] [rbp-A8h]
-  float v39; // [rsp+60h] [rbp-98h] BYREF
-  _QWORD *v40; // [rsp+68h] [rbp-90h]
-  __int64 v41; // [rsp+70h] [rbp-88h]
-  __int64 v42; // [rsp+78h] [rbp-80h] BYREF
-  __int128 v43; // [rsp+80h] [rbp-78h]
-  __int64 v44; // [rsp+90h] [rbp-68h]
-  __int64 v45; // [rsp+98h] [rbp-60h]
+  const char *v33; // [rsp+28h] [rbp-D0h]
+  __int64 v34; // [rsp+30h] [rbp-C8h] BYREF
+  __int64 v35; // [rsp+38h] [rbp-C0h] BYREF
+  __int64 v36[2]; // [rsp+40h] [rbp-B8h] BYREF
+  __int64 v37; // [rsp+50h] [rbp-A8h]
+  float v38; // [rsp+60h] [rbp-98h] BYREF
+  _QWORD *v39; // [rsp+68h] [rbp-90h]
+  __int64 v40; // [rsp+70h] [rbp-88h]
+  __int64 v41; // [rsp+78h] [rbp-80h] BYREF
+  __int128 v42; // [rsp+80h] [rbp-78h]
+  __int64 v43; // [rsp+90h] [rbp-68h]
+  __int64 v44; // [rsp+98h] [rbp-60h]
   LPCWCH lpString1[2]; // [rsp+A0h] [rbp-58h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+0h]
 
-  LOBYTE(v35) = 0;
-  v9 = IsGraphHomeFolder(a2, (bool *)&v35);
+  LOBYTE(v34) = 0;
+  v9 = IsGraphHomeFolder(a2, (bool *)&v34);
   v10 = v9;
   if ( v9 < 0 )
   {
@@ -92,74 +91,73 @@ __int64 __fastcall CEnumTask::FilterGraphItems(CEnumTask *this, IUnknown *a2, st
       (const char *)(unsigned int)v9);
     return v10;
   }
-  if ( !(_BYTE)v35 )
+  if ( !(_BYTE)v34 )
   {
     return 0LL;
   }
-  v39 = 0.0;
+  v38 = 0.0;
+  v39 = 0LL;
   v40 = 0LL;
-  v41 = 0LL;
   v12 = std::_Allocate<16,std::_Default_allocate_traits,0>(0x38uLL);
   *v12 = v12;
   v12[1] = v12;
-  v40 = v12;
+  v39 = v12;
+  v41 = 0LL;
   v42 = 0LL;
-  v43 = 0LL;
-  v44 = 7LL;
-  v45 = 8LL;
-  v39 = FLOAT_1_0;
+  v43 = 7LL;
+  v44 = 8LL;
+  v38 = FLOAT_1_0;
   std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,int>>>>>>::_Assign_grow(
-    (__int64)&v42,
+    (__int64)&v41,
     0x10uLL,
     (unsigned __int64)v12);
-  *(_OWORD *)v37 = 0LL;
-  v38 = 0LL;
-  LOBYTE(v35) = HomeFolderSettings::ShouldShowCloudFilesInQuickAccess();
-  if ( (_BYTE)v35 )
+  *(_OWORD *)v36 = 0LL;
+  v37 = 0LL;
+  LOBYTE(v34) = HomeFolderSettings::ShouldShowCloudFilesInQuickAccess();
+  if ( (_BYTE)v34 )
   {
-    v13 = CEnumTask::RemoveDuplicateItems(this, (IShellFolder *)a2, a3, a4, &v39, (__int64)v37, v35);
+    v13 = CEnumTask::RemoveDuplicateItems(this, (IShellFolder *)a2, a3, a4, &v38, (__int64)v36, v34);
   }
   else
   {
-    v13 = CEnumTask::RemoveCloudItems(this, (IShellFolder *)a2, a3, a4, v37);
+    v13 = CEnumTask::RemoveCloudItems(this, (IShellFolder *)a2, a3, a4, v36);
   }
   ShouldQuit = v13;
   if ( v13 < 0 )
   {
-    std::vector<std::pair<int,std::wstring>>::~vector<std::pair<int,std::wstring>>((__int64)v37);
-    std::unordered_map<std::wstring,long>::~unordered_map<std::wstring,long>((__int64)&v39);
+    std::vector<std::pair<int,std::wstring>>::~vector<std::pair<int,std::wstring>>((__int64)v36);
+    std::unordered_map<std::wstring,long>::~unordered_map<std::wstring,long>((__int64)&v38);
     return (unsigned int)ShouldQuit;
   }
-  v17 = v37[0];
+  v16 = v36[0];
   std::sort_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_std::pair_int_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_____________lambda_828c3aa7cd913f3e12abd86ed075fbef___(
-    (int *)v37[0],
-    (int *)v37[1],
-    v14,
-    v15);
-  v36 = 0LL;
-  v18 = **(__int64 (__fastcall ***)(struct IItemStore *, GUID *, __int64 *))a3;
-  v19 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IInvokeContextMenuCommand>>(&v36);
-  v20 = v18(a3, &GUID_35c22fea_79f6_4d3d_ae15_1699cbf54721, v19);
-  v21 = v20;
-  if ( v20 < 0 )
+    (int *)v36[0],
+    (int *)v36[1],
+    v14);
+  v35 = 0LL;
+  v17 = **(__int64 (__fastcall ***)(struct IItemStore *, GUID *, __int64 *))a3;
+  v18 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IInvokeContextMenuCommand>>(&v35);
+  v19 = v17(a3, &GUID_35c22fea_79f6_4d3d_ae15_1699cbf54721, v18);
+  v20 = v19;
+  if ( v19 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
       1442LL,
       (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\dvtasks.cpp",
-      (const char *)(unsigned int)v20);
-    Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v36);
-    std::vector<std::pair<int,std::wstring>>::~vector<std::pair<int,std::wstring>>((__int64)v37);
-    std::unordered_map<std::wstring,long>::~unordered_map<std::wstring,long>((__int64)&v39);
-    return v21;
+      (const char *)(unsigned int)v19);
+    Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v35);
+    std::vector<std::pair<int,std::wstring>>::~vector<std::pair<int,std::wstring>>((__int64)v36);
+    std::unordered_map<std::wstring,long>::~unordered_map<std::wstring,long>((__int64)&v38);
+    return v20;
   }
-  v22 = -1;
-  HIDWORD(v35) = -1;
-  while ( v17 != v37[1] )
+  v21 = -1;
+  HIDWORD(v34) = -1;
+  while ( v16 != v36[1] )
   {
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID53481887>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID53481887>::GetImpl'::`2'::impl) )
     {
-      if ( *(_DWORD *)v17 == v22 )
+      if ( *(_DWORD *)v16 == v21 )
       {
         wil::details::in1diag3::Log_HrMsg(
           retaddr,
@@ -167,64 +165,64 @@ __int64 __fastcall CEnumTask::FilterGraphItems(CEnumTask *this, IUnknown *a2, st
           (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\dvtasks.cpp",
           (const char *)0x8000FFFFLL,
           (int)"CEnumTask::FilterGraphItems: Duplicate item found in indexToRemoveList",
-          v34);
+          v33);
         goto LABEL_29;
       }
-      HIDWORD(v35) = *(_DWORD *)v17;
+      HIDWORD(v34) = *(_DWORD *)v16;
     }
-    ItemPtr = (struct tagITEMKEY *)CDSA_Base<tagITEMKEY>::GetItemPtr(a4, *(_DWORD *)v17);
+    ItemPtr = (struct tagITEMKEY *)CDSA_Base<tagITEMKEY>::GetItemPtr(a4, *(_DWORD *)v16);
     if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_FileExplorer_LaunchAndEnumerationPerfInefficiencies>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_FileExplorer_LaunchAndEnumerationPerfInefficiencies>::GetImpl'::`2'::impl)
-      && (_BYTE)v35 )
+      && (_BYTE)v34 )
     {
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(lpString1);
-      v24 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::operator&((void **)lpString1);
+      v23 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::operator&((void **)lpString1);
       if ( (int)GetStringProperty(
                   a3,
                   ItemPtr,
                   (IShellFolder *)a2,
                   &PKEY_StorageProviderFileIdentifier,
-                  (unsigned __int16 **)v24) >= 0 )
+                  (unsigned __int16 **)v23) >= 0 )
       {
-        v25 = (const WCHAR *)std::wstring::c_str((_QWORD *)(v17 + 8));
-        if ( CompareStringOrdinal(lpString1[0], -1, v25, -1, 1) != 2 )
+        v24 = (const WCHAR *)std::wstring::c_str((_QWORD *)(v16 + 8));
+        if ( CompareStringOrdinal(lpString1[0], -1, v24, -1, 1) != 2 )
         {
           wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)lpString1);
-          Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v36);
-          std::vector<std::pair<int,std::wstring>>::~vector<std::pair<int,std::wstring>>((__int64)v37);
-          std::unordered_map<std::wstring,long>::~unordered_map<std::wstring,long>((__int64)&v39);
+          Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v35);
+          std::vector<std::pair<int,std::wstring>>::~vector<std::pair<int,std::wstring>>((__int64)v36);
+          std::unordered_map<std::wstring,long>::~unordered_map<std::wstring,long>((__int64)&v38);
           return 1169LL;
         }
       }
       wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)lpString1);
     }
     bIgnoreCase[0] = 1073741826;
-    v26 = (*(__int64 (__fastcall **)(__int64, struct tagITEMKEY *, _QWORD, __int64, BOOL *))(*(_QWORD *)v36 + 152LL))(
-            v36,
+    v25 = (*(__int64 (__fastcall **)(__int64, struct tagITEMKEY *, _QWORD, __int64, BOOL *))(*(_QWORD *)v35 + 152LL))(
+            v35,
             ItemPtr,
             0LL,
             1879048194LL,
             *(BOOL **)bIgnoreCase);
-    if ( v26 < 0 )
+    if ( v25 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         1483LL,
         (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\dvtasks.cpp",
-        (const char *)(unsigned int)v26);
+        (const char *)(unsigned int)v25);
     }
-    v27 = CEnumTask::_RemoveObject(this, 1, ItemPtr);
-    if ( v27 < 0 )
+    v26 = CEnumTask::_RemoveObject(this, 1, ItemPtr);
+    if ( v26 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         1484LL,
         (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\dvtasks.cpp",
-        (const char *)(unsigned int)v27);
+        (const char *)(unsigned int)v26);
     }
-    CDSA_Base<tagITEMKEY>::DeleteItem(a4, *(_DWORD *)v17);
-    v22 = HIDWORD(v35);
+    CDSA_Base<tagITEMKEY>::DeleteItem(a4, *(_DWORD *)v16);
+    v21 = HIDWORD(v34);
 LABEL_29:
-    v17 += 40LL;
+    v16 += 40LL;
   }
   if ( a5 )
   {
@@ -232,21 +230,21 @@ LABEL_29:
     ItemCount = CDSA_Base<int>::GetItemCount((unsigned int **)a4);
     while ( --ItemCount >= 0 && ShouldQuit >= 0 )
     {
-      v29 = (struct tagITEMKEY *)CDSA_Base<tagITEMKEY>::GetItemPtr(a4, ItemCount);
-      ValueProperty = GetValueProperty(a3, v29, (IShellFolder *)a2, v30, (unsigned int *)&v35 + 1);
-      v32 = HIDWORD(v35);
+      v28 = (struct tagITEMKEY *)CDSA_Base<tagITEMKEY>::GetItemPtr(a4, ItemCount);
+      ValueProperty = GetValueProperty(a3, v28, (IShellFolder *)a2, v29, (unsigned int *)&v34 + 1);
+      v31 = HIDWORD(v34);
       if ( ValueProperty < 0 )
       {
-        v32 = 0;
+        v31 = 0;
       }
-      HIDWORD(v35) = v32;
-      if ( IsFolder(a3, v29, (IShellFolder *)a2) )
+      HIDWORD(v34) = v31;
+      if ( IsFolder(a3, v28, (IShellFolder *)a2) )
       {
         ++HIDWORD(lpString1[1]);
       }
       else
       {
-        ++*((_DWORD *)lpString1 + HIDWORD(v35));
+        ++*((_DWORD *)lpString1 + HIDWORD(v34));
       }
       ShouldQuit = CEnumTask::_ShouldQuit(this);
     }
@@ -256,8 +254,8 @@ LABEL_29:
       (int *)&lpString1[1],
       (int *)&lpString1[1] + 1);
   }
-  Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v36);
-  std::vector<std::pair<int,std::wstring>>::~vector<std::pair<int,std::wstring>>((__int64)v37);
-  std::unordered_map<std::wstring,long>::~unordered_map<std::wstring,long>((__int64)&v39);
+  Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v35);
+  std::vector<std::pair<int,std::wstring>>::~vector<std::pair<int,std::wstring>>((__int64)v36);
+  std::unordered_map<std::wstring,long>::~unordered_map<std::wstring,long>((__int64)&v38);
   return (unsigned int)ShouldQuit;
 }

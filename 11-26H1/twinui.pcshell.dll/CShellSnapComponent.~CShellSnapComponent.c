@@ -23,9 +23,7 @@
 
 void __fastcall CShellSnapComponent::~CShellSnapComponent(CShellSnapComponent *this)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  void *v4; // rcx
+  void *v2; // rcx
 
   std::_Hash<std::_Umap_traits<winrt::hstring,CShellSnapComponent::SnapLaunchData,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,CShellSnapComponent::SnapLaunchData>>,0>>::~_Hash<std::_Umap_traits<winrt::hstring,CShellSnapComponent::SnapLaunchData,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,CShellSnapComponent::SnapLaunchData>>,0>>((__int64 *)this + 229);
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((CShellSnapComponent *)((char *)this + 1824));
@@ -50,15 +48,12 @@ void __fastcall CShellSnapComponent::~CShellSnapComponent(CShellSnapComponent *t
   {
     winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)this + 116);
   }
-  winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-    (_QWORD **)this + 114,
-    v2,
-    v3);
+  winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)this + 114);
   SmartCookie::~SmartCookie((CShellSnapComponent *)((char *)this + 784));
-  v4 = (void *)*((_QWORD *)this + 95);
-  if ( v4 )
+  v2 = (void *)*((_QWORD *)this + 95);
+  if ( v2 )
   {
-    std::_Deallocate<16>(v4, (struct std::nothrow_t *)((*((_QWORD *)this + 97) - (_QWORD)v4) & 0xFFFFFFFFFFFFFFF0uLL));
+    std::_Deallocate<16>(v2, (struct std::nothrow_t *)((*((_QWORD *)this + 97) - (_QWORD)v2) & 0xFFFFFFFFFFFFFFF0uLL));
     *((_QWORD *)this + 95) = 0LL;
     *((_QWORD *)this + 96) = 0LL;
     *((_QWORD *)this + 97) = 0LL;

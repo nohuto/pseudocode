@@ -39,47 +39,45 @@ __int64 __fastcall HMFreeObject(unsigned int *a1, __int64 a2, __int64 a3)
   unsigned __int16 v14; // bp
   __int64 v15; // r14
   __int64 UserSessionState; // rax
-  __int64 v17; // rdx
-  unsigned __int64 v18; // r8
   int EtwUserHandleType; // eax
-  int v20; // r8d
-  struct _HANDLEENTRY *v21; // r8
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  char v24; // al
-  void *v25; // rcx
-  __int64 v26; // rdx
-  __int64 v27; // r8
-  __int16 v28; // ax
-  _QWORD *v29; // rax
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  __int64 v32; // rdi
-  __int64 v33; // rdx
-  __int64 v34; // r8
-  _QWORD *v36; // rax
-  unsigned int *v37; // rcx
-  __int64 v38; // rcx
-  bool v39; // zf
-  unsigned int *v40; // r8
-  __int64 v41; // rdx
-  unsigned int v42; // edx
-  void *v43; // rcx
-  _QWORD *v44; // [rsp+60h] [rbp+8h] BYREF
+  int v18; // r8d
+  struct _HANDLEENTRY *v19; // r8
+  __int64 v20; // rdx
+  __int64 v21; // r8
+  char v22; // al
+  void *v23; // rcx
+  __int64 v24; // rdx
+  __int64 v25; // r8
+  __int16 v26; // ax
+  _QWORD *v27; // rax
+  __int64 v28; // rcx
+  __int64 v29; // r8
+  __int64 v30; // rdi
+  __int64 v31; // rdx
+  __int64 v32; // r8
+  _QWORD *v34; // rax
+  unsigned int *v35; // rcx
+  __int64 v36; // rcx
+  bool v37; // zf
+  unsigned int *v38; // r8
+  __int64 v39; // rdx
+  unsigned int v40; // edx
+  void *v41; // rcx
+  _QWORD *v42; // [rsp+60h] [rbp+8h] BYREF
 
   v4 = 0LL;
-  v44 = *(_QWORD **)(W32GetUserSessionState(a1, a2, a3) + 43536);
-  LockRefactorStagingAssertOwned((PERESOURCE *)&v44, (__int64)v44, v5);
+  v42 = *(_QWORD **)(W32GetUserSessionState(a1, a2, a3) + 43536);
+  LockRefactorStagingAssertOwned((PERESOURCE *)&v42, (__int64)v42, v5);
   v6 = HMPheFromObjectWorker((int *)a1);
   BugCheckParameter4 = HMPkheFromObjectWorker((int *)a1, v7, v8);
   if ( a1[2] )
   {
-    v42 = *(unsigned __int8 *)(v6 + 24);
-    if ( v42 > 0xC )
+    v40 = *(unsigned __int8 *)(v6 + 24);
+    if ( v40 > 0xC )
     {
-      if ( v42 == 13 )
+      if ( v40 == 13 )
       {
-        LODWORD(v44) = 0x20000;
+        LODWORD(v42) = 0x20000;
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2576);
         goto LABEL_2;
       }
@@ -99,18 +97,18 @@ LABEL_25:
   }
   if ( *(_QWORD *)(BugCheckParameter4 + 16) )
   {
-    LODWORD(v44) = 0x20000;
+    LODWORD(v42) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2636);
   }
   if ( *(_BYTE *)(v6 + 24) == 16 )
   {
-    v36 = (_QWORD *)(W32GetUserSessionState(v11, v10, v12) + 45056);
-    v10 = (_QWORD *)*v36;
-    while ( v10 != v36 )
+    v34 = (_QWORD *)(W32GetUserSessionState(v11, v10, v12) + 45056);
+    v10 = (_QWORD *)*v34;
+    while ( v10 != v34 )
     {
-      v37 = (unsigned int *)(v10 - 9);
+      v35 = (unsigned int *)(v10 - 9);
       v10 = (_QWORD *)*v10;
-      if ( v37 == a1 )
+      if ( v35 == a1 )
       {
         goto LABEL_25;
       }
@@ -145,102 +143,98 @@ LABEL_12:
   --*(_DWORD *)(UserSessionState + 21004);
   if ( v15 )
   {
-    v18 = (unsigned __int64)PsGetProcessId(*(PEPROCESS *)v15) & 0xFFFFFFFC;
+    PsGetProcessId(*(PEPROCESS *)v15);
   }
-  else
-  {
-    v18 = 0LL;
-  }
-  EtwUserHandleType = GetEtwUserHandleType(*(_BYTE *)(v6 + 24), v17, v18);
-  EtwTraceUserDestroyHandle(**(_QWORD **)BugCheckParameter4, EtwUserHandleType, v20);
-  Win32JobObject::RemoveHandle(**(Win32JobObject ***)BugCheckParameter4, (_BYTE *)v6, v21);
+  EtwUserHandleType = GetEtwUserHandleType(*(_BYTE *)(v6 + 24));
+  EtwTraceUserDestroyHandle(**(_QWORD **)BugCheckParameter4, EtwUserHandleType, v18);
+  Win32JobObject::RemoveHandle(**(Win32JobObject ***)BugCheckParameter4, (_BYTE *)v6, v19);
   if ( (v14 & 0x10) != 0 )
   {
-    v38 = *((_QWORD *)a1 + 3);
+    v36 = *((_QWORD *)a1 + 3);
     *((_QWORD *)a1 + 3) = 0LL;
-    v39 = (*(_BYTE *)(v6 + 25) & 0x40) == 0;
-    v44 = (_QWORD *)v38;
-    if ( v39 )
+    v37 = (*(_BYTE *)(v6 + 25) & 0x40) == 0;
+    v42 = (_QWORD *)v36;
+    if ( v37 )
     {
-      v40 = (unsigned int *)*((_QWORD *)a1 + 5);
-      if ( !v40 || v40 == a1 )
+      v38 = (unsigned int *)*((_QWORD *)a1 + 5);
+      if ( !v38 || v38 == a1 )
       {
-        RtlFreeHeap(*(PVOID *)(v38 + 136), 0, a1);
+        RtlFreeHeap(*(PVOID *)(v36 + 136), 0, a1);
 LABEL_38:
-        DeferrableUnlockObjectAssignment<tagDESKTOP>(&v44);
+        DeferrableUnlockObjectAssignment<tagDESKTOP>(&v42);
         goto LABEL_19;
       }
-      RtlFreeHeap(*(PVOID *)(v38 + 136), 0, v40);
+      RtlFreeHeap(*(PVOID *)(v36 + 136), 0, v38);
     }
     else
     {
       GreDeleteFastMutex(*((char **)a1 + 5));
     }
-    LOBYTE(v41) = *(_BYTE *)(v6 + 24);
-    HMFreeUserOrIsolatedType(v14, v41, (char *)a1);
+    LOBYTE(v39) = *(_BYTE *)(v6 + 24);
+    HMFreeUserOrIsolatedType(v14, v39, (char *)a1);
     goto LABEL_38;
   }
   if ( (v14 & 0x40) == 0 )
   {
-    v24 = *(_BYTE *)(v6 + 24);
-    if ( v24 == 19 )
+    v22 = *(_BYTE *)(v6 + 24);
+    if ( v22 == 19 )
     {
-      v25 = *(void **)(*(_QWORD *)BugCheckParameter4 + 32LL);
+      v23 = *(void **)(*(_QWORD *)BugCheckParameter4 + 32LL);
 LABEL_18:
-      ObfDereferenceObject(v25);
+      ObfDereferenceObject(v23);
       goto LABEL_19;
     }
-    if ( v24 == 22 )
+    if ( v22 == 22 )
     {
       v4 = *(_QWORD *)(*(_QWORD *)BugCheckParameter4 + 16LL);
-      v25 = *(void **)(v4 + 32);
+      v23 = *(void **)(v4 + 32);
       goto LABEL_18;
     }
     if ( (v14 & 0x100) != 0 )
     {
-      v44 = (_QWORD *)*((_QWORD *)a1 + 3);
-      DeferrableUnlockObjectAssignment<tagDESKTOP>(&v44);
+      v42 = (_QWORD *)*((_QWORD *)a1 + 3);
+      DeferrableUnlockObjectAssignment<tagDESKTOP>(&v42);
     }
     goto LABEL_45;
   }
-  v43 = (void *)*((_QWORD *)a1 + 5);
-  if ( v43 )
+  v41 = (void *)*((_QWORD *)a1 + 5);
+  if ( v41 )
   {
-    SharedFree(v43, v22, v23);
+    SharedFree(v41, v20, v21);
 LABEL_45:
-    LOBYTE(v22) = *(_BYTE *)(v6 + 24);
-    HMFreeUserOrIsolatedType(v14, v22, (char *)a1);
+    LOBYTE(v20) = *(_BYTE *)(v6 + 24);
+    HMFreeUserOrIsolatedType(v14, v20, (char *)a1);
     goto LABEL_19;
   }
-  SharedFree(a1, v22, v23);
+  SharedFree(a1, v20, v21);
 LABEL_19:
-  v28 = (*(_WORD *)(v6 + 26) + 1) & 0x7FFF;
-  if ( v28 == 0x7FFF )
+  v26 = (*(_WORD *)(v6 + 26) + 1) & 0x7FFF;
+  if ( v26 == 0x7FFF )
   {
-    v28 = 1;
+    v26 = 1;
   }
   *(_OWORD *)v6 = 0LL;
   *(_OWORD *)(v6 + 16) = 0LL;
   *(_OWORD *)BugCheckParameter4 = 0LL;
   *(_OWORD *)(BugCheckParameter4 + 16) = 0LL;
   *(_QWORD *)(BugCheckParameter4 + 32) = 0LL;
-  *(_WORD *)(v6 + 26) = v28;
-  v29 = (_QWORD *)W32GetUserSessionState(0LL, v26, v27);
-  v32 = (__int64)(v6 - v29[2634]) >> 5;
-  if ( (v32 & 1) != 0 )
+  *(_WORD *)(v6 + 26) = v26;
+  v27 = (_QWORD *)W32GetUserSessionState(0LL, v24, v25);
+  v30 = (__int64)(v6 - v27[2634]) >> 5;
+  if ( (v30 & 1) != 0 )
   {
-    v30 = v29[2611];
-    *(_QWORD *)BugCheckParameter4 = v30;
-    v29[2611] = v32;
+    v28 = v27[2611];
+    *(_QWORD *)BugCheckParameter4 = v28;
+    v27[2611] = v30;
   }
   else
   {
-    *(_QWORD *)BugCheckParameter4 = v29[2610];
-    v29[2610] = v32;
+    *(_QWORD *)BugCheckParameter4 = v27[2610];
+    v27[2610] = v30;
   }
-  if ( !*(_DWORD *)(W32GetUserSessionState(v30, v29, v31) + 20944) && v4 )
+  if ( !*(_DWORD *)(W32GetUserSessionState(v28, v27, v29) + 20944) && v4 )
   {
-    HMUnlockObject(v4, v33, v34);
+    HMUnlockObject(v4, v31, v32);
   }
   return 1LL;
 }

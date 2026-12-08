@@ -61,7 +61,7 @@ __int64 __fastcall SymCryptEcurveInitialize(__int64 a1, __int64 a2, int *a3, _DW
   _BYTE *v38; // r15
   unsigned int i; // ebx
   _BYTE *v40; // rax
-  unsigned int *v41; // rbx
+  unsigned int *v41; // rax
   __int64 *v42; // rdx
   int v43; // eax
   unsigned int v44; // r8d
@@ -235,7 +235,7 @@ __int64 __fastcall SymCryptEcurveInitialize(__int64 a1, __int64 a2, int *a3, _DW
                        2,
                        2,
                        v37,
-                       1u,
+                       1,
                        a5,
                        (unsigned int)a3[9]) )
   {
@@ -266,13 +266,7 @@ __int64 __fastcall SymCryptEcurveInitialize(__int64 a1, __int64 a2, int *a3, _DW
       v41,
       (__int64)a5 + (unsigned int)a3[5],
       (unsigned int)(a3[9] - a3[5]));
-    SymCryptModAdd(
-      *(_DWORD **)(v7 + 616),
-      *(_QWORD *)(v7 + 632),
-      (__int64)v41,
-      *(_QWORD *)(v7 + 632),
-      (__int64)a5 + (unsigned int)a3[5],
-      (unsigned int)(a3[9] - a3[5]));
+    SymCryptModAdd(*(_DWORD **)(v7 + 616), *(_QWORD *)(v7 + 632));
     SymCryptModDivPow2(
       *(_QWORD *)(v7 + 616),
       *(_DWORD **)(v7 + 632),

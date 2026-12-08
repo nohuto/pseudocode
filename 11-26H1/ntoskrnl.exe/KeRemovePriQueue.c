@@ -63,7 +63,7 @@ __int64 __fastcall KeRemovePriQueue(ULONG_PTR a1, char a2, char a3, __int64 a4)
   __int64 v36; // r14
   __int64 v37; // rsi
   __int64 QueuePriority; // rax
-  unsigned int v39; // esi
+  int v39; // esi
   struct _KPRCB *CurrentPrcb; // rcx
   unsigned __int64 updated; // rax
   struct _KPRCB *v42; // rcx
@@ -374,7 +374,7 @@ LABEL_44:
             _interlockedbittestandreset((volatile signed __int32 *)&CurrentThread->116 + 1, 5u);
           }
           CurrentThread->QuantumTarget = v45;
-          KiSetPriorityThread((unsigned __int64)CurrentThread, 0LL, (unsigned __int64 *)v39);
+          KiSetPriorityThread((unsigned __int64)CurrentThread, 0LL, v39);
         }
         CurrentThread->ThreadLock = 0LL;
         goto LABEL_113;

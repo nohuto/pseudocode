@@ -87,7 +87,7 @@ char __fastcall MiLogCommitRequestFailed(__int64 a1, __int64 a2, __int64 a3, int
   if ( (ProcessPartition & 0x400) == 0 )
   {
     LODWORD(v35) = *(_DWORD *)(a2 + 464);
-    WORD2(v35) = PsGetSessionId(a2, 1024LL);
+    WORD2(v35) = PsGetSessionId(a2);
     WORD3(v35) = SharedUserData.BootId;
     *((_QWORD *)&v35 + 1) = *(_QWORD *)(a2 + 504);
     v7 = *(_QWORD *)(a2 + 760);

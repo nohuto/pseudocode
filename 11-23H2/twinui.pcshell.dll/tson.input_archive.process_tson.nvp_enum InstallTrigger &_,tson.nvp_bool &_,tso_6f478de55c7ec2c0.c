@@ -40,7 +40,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum InstallTrigger &>,ts
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v19) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v19, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v19);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v21, 4uLL);
     v14 = v21;
   }

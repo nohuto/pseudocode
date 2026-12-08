@@ -17,10 +17,9 @@ char __fastcall IopCheckIfMergeRequired(_QWORD *a1, int **a2)
   unsigned __int64 v8; // rdx
   __int64 *ProviderList; // rsi
   __int64 *v11; // rbx
-  char v12; // [rsp+50h] [rbp+18h] BYREF
-  __int64 v13; // [rsp+58h] [rbp+20h] BYREF
+  __int64 v12; // [rsp+58h] [rbp+20h] BYREF
 
-  v13 = 0LL;
+  v12 = 0LL;
   v4 = 0LL;
   while ( 1 )
   {
@@ -57,9 +56,9 @@ char __fastcall IopCheckIfMergeRequired(_QWORD *a1, int **a2)
     v11 = (__int64 *)*ProviderList;
     while ( v11 != ProviderList )
     {
-      PiEnumerateProviderListEntry((__int64)v11, (__int64)&v13, (__int64)&v12);
+      PiEnumerateProviderListEntry((__int64)v11, (__int64)&v12);
       v11 = (__int64 *)*v11;
-      if ( v13 && PipIsDeviceInDeviceObjectList(*a2, v13, 0LL) )
+      if ( v12 && PipIsDeviceInDeviceObjectList(*a2, v12, 0LL) )
       {
         return 1;
       }

@@ -47,7 +47,7 @@ __int64 __fastcall PopNetWnfLowPowerEpochCallback(__int64 a1)
         PopNetInLpePhase = 0;
         if ( _InterlockedExchange(&PopNetRefreshTimerState, 0) == 1 )
         {
-          KeCancelTimer2((__int64)&PopNetRefreshTimer, 0LL);
+          KeCancelTimer2((__int64)&PopNetRefreshTimer);
           if ( PopDiagHandleRegistered )
           {
             v3 = PopDiagHandle;

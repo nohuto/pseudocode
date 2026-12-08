@@ -21,15 +21,15 @@ _QWORD *__fastcall bond::DeserializeContainer<bond::BuiltInProtocols,std::vector
 {
   unsigned int v6; // ebx
   _QWORD *result; // rax
-  unsigned int v8; // [rsp+20h] [rbp-18h] BYREF
+  int v8; // [rsp+20h] [rbp-18h] BYREF
   unsigned int v9[5]; // [rsp+24h] [rbp-14h] BYREF
   __int64 v10; // [rsp+58h] [rbp+20h] BYREF
 
   v8 = 16;
   v9[0] = 0;
   bond::detail::RecursionGuard::RecursionGuard((bond::detail::RecursionGuard *)&v10);
-  bond::CompactBinaryReader<bond::InputBuffer>::ReadContainerBegin(a3, (int *)v9, (int *)&v8);
-  if ( v8 == 10 || v8 == 11 || v8 - 12 < 2 )
+  bond::CompactBinaryReader<bond::InputBuffer>::ReadContainerBegin(a3, (int *)v9, &v8);
+  if ( v8 == 10 || v8 == 11 || (unsigned int)(v8 - 12) < 2 )
   {
     v6 = v9[0];
     if ( v8 == 16 )

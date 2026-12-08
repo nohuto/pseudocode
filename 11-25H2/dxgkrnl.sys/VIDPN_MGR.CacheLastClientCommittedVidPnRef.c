@@ -38,7 +38,7 @@ __int64 __fastcall VIDPN_MGR::CacheLastClientCommittedVidPnRef(VIDPN_MGR *this, 
   char *v15; // rbx
   struct DMMVIDPNPRESENTPATH *MostImportantPath; // rbx
   int v17; // r9d
-  unsigned int v18; // r8d
+  int v18; // r8d
   int v19; // edx
   char *v20; // rax
   char *v21; // r15

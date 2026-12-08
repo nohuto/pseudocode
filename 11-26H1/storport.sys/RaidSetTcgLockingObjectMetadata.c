@@ -115,7 +115,7 @@ __int64 __fastcall RaidSetTcgLockingObjectMetadata(
             if ( TcgLockingObject >= 0 )
             {
               TcgLockingObject = TcglibSetBandMetadata(v11, (volatile __int32 *)v28, a2, v20, v17, (__int64)v19);
-              TcglibStopTransaction(v11, (volatile __int32 *)v28, (unsigned int)TcgLockingObject);
+              TcglibStopTransaction(v11, (volatile __int32 *)v28, TcgLockingObject);
               if ( TcgLockingObject < 0 )
               {
                 RtlStringCbCopyA(pszDest, 0x20uLL, "TcglibSetBandMetadata");

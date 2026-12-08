@@ -64,7 +64,7 @@ void __fastcall MiInsertHugeRangeInList(__int64 a1, __int64 a2, char a3)
   v10 = (unsigned int)(v8 >> 18) % dword_140E2DD40[0];
   v11 = (unsigned __int8)v10 | ((v23 & 1 | (2 * (v9 & 0x3F | 0x200))) << 8);
   v24 = *(_QWORD *)(v7 + 16) + 57216 * v9;
-  if ( (a3 & 0x10) != 0 || !(unsigned int)MiMarkHugeRangeTransition(v8, v10, *(_QWORD *)(v7 + 16) + 57216 * v9) )
+  if ( (a3 & 0x10) != 0 || !(unsigned int)MiMarkHugeRangeTransition(v8) )
   {
     if ( (v6 & 8) != 0 )
     {

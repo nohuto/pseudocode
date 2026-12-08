@@ -77,7 +77,7 @@ LABEL_8:
       {
         break;
       }
-      v11 = (const __m128i *)MiLockTransitionLeafPageEx(v5, 0LL, 0LL);
+      v11 = (const __m128i *)MiLockTransitionLeafPageEx(v5, 0LL, 0);
       if ( !v11 )
       {
         break;

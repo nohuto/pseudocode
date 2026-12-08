@@ -14,7 +14,6 @@ char __fastcall KiInterruptSubDispatchNoLockNoEtw()
   struct _KINTERRUPT *v1; // rsi
   unsigned __int64 SynchronizeIrql; // rcx
   unsigned __int8 CurrentIrql; // al
-  __int64 v4; // r8
   char result; // al
 
   SynchronizeIrql = v1->SynchronizeIrql;
@@ -31,7 +30,7 @@ char __fastcall KiInterruptSubDispatchNoLockNoEtw()
   KiStartInterruptCycleAccumulation((__int64)KeGetCurrentPrcb(), 1);
   _enable();
   v1->TrapFrame = (_KTRAP_FRAME *)(v0 - 128);
-  result = KiCallInterruptServiceRoutine(v1, 0, v4);
+  result = KiCallInterruptServiceRoutine(v1, 0);
   _disable();
   return result;
 }

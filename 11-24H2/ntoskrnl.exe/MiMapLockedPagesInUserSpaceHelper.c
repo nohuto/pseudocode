@@ -49,7 +49,7 @@ char __fastcall MiMapLockedPagesInUserSpaceHelper(
   v24[0] = a6;
   if ( (*(_DWORD *)(a6 + 48) & 0x70) == 0x40 )
   {
-    LockedVadEvent = MiLocateLockedVadEvent(a6, 8, 1LL);
+    LockedVadEvent = MiLocateLockedVadEvent(a6, 8);
     v22 = ((unsigned __int8)*(_DWORD *)(LockedVadEvent + 84) & (unsigned __int8)v21) == 0;
     v23 = v26;
     if ( !v22 )

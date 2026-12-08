@@ -30,7 +30,7 @@
  *     MicrosoftTelemetryAssertTriggeredNoArgsKM
  */
 
-__int64 __fastcall GrePatBlt(Gre::Base *a1, LONG a2, unsigned int a3, int a4, int a5, int a6)
+__int64 __fastcall GrePatBlt(Gre::Base *a1, LONG a2, LONG a3, int a4, int a5, int a6)
 {
   __int64 v10; // r8
   DC *v11; // rcx
@@ -118,11 +118,7 @@ __int64 __fastcall GrePatBlt(Gre::Base *a1, LONG a2, unsigned int a3, int a4, in
         v52.right = a4 + a2;
         v52.bottom = a3 + a5;
         if ( (*((_BYTE *)v41 + 32) & 0x43) == 0x43
-          || (v18 = bCvtPts1((__int64)v41, (__int64)&v52, 2LL, a3),
-              right = v52.right,
-              top = v52.top,
-              left = v52.left,
-              v18) )
+          || (v18 = bCvtPts1((__int64)v41, (__int64)&v52, 2LL), right = v52.right, top = v52.top, left = v52.left, v18) )
         {
           v19 = *((_QWORD *)v15 + 122);
           locked = 1;

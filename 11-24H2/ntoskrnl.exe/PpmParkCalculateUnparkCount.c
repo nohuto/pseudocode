@@ -41,34 +41,33 @@ char PpmParkCalculateUnparkCount()
   int v23; // r8d
   unsigned int v24; // edx
   bool v25; // zf
-  __int64 v26; // rcx
-  unsigned __int16 v27; // ax
-  __int16 v28; // dx
-  _WORD *v29; // rcx
+  unsigned __int16 v26; // ax
+  __int16 v27; // dx
+  _WORD *v28; // rcx
+  int v29; // r8d
   int v30; // r8d
-  int v31; // r8d
-  int v32[22]; // [rsp+60h] [rbp-58h] BYREF
-  char v33; // [rsp+C0h] [rbp+8h]
-  char v34; // [rsp+C8h] [rbp+10h]
-  unsigned __int16 v35; // [rsp+D8h] [rbp+20h]
+  int v31[22]; // [rsp+60h] [rbp-58h] BYREF
+  char v32; // [rsp+C0h] [rbp+8h]
+  char v33; // [rsp+C8h] [rbp+10h]
+  unsigned __int16 v34; // [rsp+D8h] [rbp+20h]
 
   v0 = 0;
-  v32[0] = 0;
+  v31[0] = 0;
   v1 = 1;
   if ( PpmIsParkingEnabled )
   {
     v2 = 61LL * dword_140F0D06C;
     v3 = PpmCurrentProfile[v2 + 24];
     v4 = HIDWORD(PpmCurrentProfile[v2 + 23]);
-    v34 = BYTE1(PpmCurrentProfile[v2 + 23]);
-    v33 = PpmCurrentProfile[v2 + 23];
+    v33 = BYTE1(PpmCurrentProfile[v2 + 23]);
+    v32 = PpmCurrentProfile[v2 + 23];
     if ( PpmCheckCurrentPipelineId == 5 )
     {
       v4 = 0;
       v3 = 0;
     }
     v5 = 0;
-    v35 = 0;
+    v34 = 0;
     if ( PpmParkNumNodes )
     {
       while ( 1 )
@@ -85,7 +84,7 @@ char PpmParkCalculateUnparkCount()
         }
 LABEL_14:
         v5 += v1;
-        v35 = v5;
+        v34 = v5;
         if ( v5 >= (unsigned int)PpmParkNumNodes )
         {
           return v1;
@@ -96,7 +95,7 @@ LABEL_14:
       {
         v10 = *(_QWORD *)(v7 + 1288) + 640LL * v8;
         v11 = *(_WORD *)v10;
-        v32[0] = v0;
+        v31[0] = v0;
         if ( ((unsigned __int8)(v8 != 0 ? 4 : 2) & *(_BYTE *)(v7 + 1184)) == 0
           || (v25 = !PpmHeteroIsMultiClassParkingEnabled(), v12 = v1, !v25) )
         {
@@ -117,13 +116,13 @@ LABEL_14:
         }
         else
         {
-          if ( v8 || *(_BYTE *)(v7 + 1185) == v14 || (v29 = *(_WORD **)(v7 + 1288), v29[323] < v29[325]) )
+          if ( v8 || *(_BYTE *)(v7 + 1185) == v14 || (v28 = *(_WORD **)(v7 + 1288), v28[323] < v28[325]) )
           {
 LABEL_19:
             v15 = *(_WORD *)(v7 + 1176);
             goto LABEL_20;
           }
-          v15 = v29[317];
+          v15 = v28[317];
         }
 LABEL_20:
         v16 = v15;
@@ -132,19 +131,19 @@ LABEL_20:
           || v20 >= (unsigned __int16)v22
           || v18 <= v17 )
         {
-          v23 = v32[0];
+          v23 = v31[0];
         }
         else
         {
           ++v20;
-          v23 = v32[0] | 1;
-          v32[0] |= 1u;
+          v23 = v31[0] | 1;
+          v31[0] |= 1u;
         }
         v24 = *(unsigned __int16 *)(v10 + 8);
         if ( v13 )
         {
           v23 |= 2u;
-          v32[0] = v23;
+          v31[0] = v23;
           v24 /= (unsigned __int16)PpmParkGranularity;
         }
         if ( (unsigned __int16)v24 < v20 )
@@ -157,9 +156,9 @@ LABEL_20:
           {
             goto LABEL_33;
           }
-          v32[0] = v23 | 4;
+          v31[0] = v23 | 4;
           *(_DWORD *)v7 = 0;
-          switch ( v34 )
+          switch ( v33 )
           {
             case 0:
 LABEL_71:
@@ -171,14 +170,14 @@ LABEL_71:
             case 2:
               goto LABEL_32;
             case 3:
-              v30 = *(unsigned __int16 *)(v7 + 1182);
-              if ( v30 + (unsigned int)(unsigned __int16)v24 >= v22 )
+              v29 = *(unsigned __int16 *)(v7 + 1182);
+              if ( v29 + (unsigned int)(unsigned __int16)v24 >= v22 )
               {
 LABEL_32:
                 LOWORD(v24) = v22;
                 goto LABEL_33;
               }
-              LOWORD(v24) = v30 + v24;
+              LOWORD(v24) = v29 + v24;
               break;
             default:
               goto LABEL_33;
@@ -186,9 +185,9 @@ LABEL_32:
         }
         else if ( (unsigned __int16)v24 > v20 && (unsigned __int16)v24 >= v21 && v9 >= v4 )
         {
-          v32[0] = v23 | 8;
+          v31[0] = v23 | 8;
           *(_DWORD *)v7 = 0;
-          switch ( v33 )
+          switch ( v32 )
           {
             case 0:
               goto LABEL_71;
@@ -198,16 +197,16 @@ LABEL_32:
             case 2:
               goto LABEL_69;
             case 3:
-              v31 = *(unsigned __int16 *)(v7 + 1182);
+              v30 = *(unsigned __int16 *)(v7 + 1182);
               v21 = PpmParkGranularity;
-              if ( (unsigned __int16)v24 <= v31 + (unsigned int)(unsigned __int16)PpmParkGranularity )
+              if ( (unsigned __int16)v24 <= v30 + (unsigned int)(unsigned __int16)PpmParkGranularity )
               {
 LABEL_69:
                 LOWORD(v24) = v21;
               }
               else
               {
-                LOWORD(v24) = v24 - v31;
+                LOWORD(v24) = v24 - v30;
               }
               break;
             default:
@@ -227,22 +226,22 @@ LABEL_33:
         *(_WORD *)(v10 + 6) = v24;
         if ( !v25 )
         {
-          v27 = *(_WORD *)(v7 + 1264);
+          v26 = *(_WORD *)(v7 + 1264);
           *(_WORD *)(v7 + 1268) = v24;
-          if ( (unsigned __int16)v24 < v27 )
+          if ( (unsigned __int16)v24 < v26 )
           {
-            *(_WORD *)(v7 + 1268) = v27;
-            v28 = 0;
+            *(_WORD *)(v7 + 1268) = v26;
+            v27 = 0;
           }
           else
           {
-            v28 = v24 - v27;
+            v27 = v24 - v26;
           }
-          *(_WORD *)(v7 + 1266) = v28;
-          PpmHeteroHgsCalculateContainmentCount(v7, v32, v20);
+          *(_WORD *)(v7 + 1266) = v27;
+          PpmHeteroHgsCalculateContainmentCount(v7, v31, v20);
         }
         PpmEventHgsCoresUnparkedCount(v7);
-        if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(v26) )
+        if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
         {
           PpmEventParkingCountSelectionEx(
             v8,
@@ -250,9 +249,9 @@ LABEL_33:
             *(_WORD *)(v10 + 8),
             *(_WORD *)(v10 + 6),
             *(_WORD *)v10,
-            v32[0],
-            v34,
+            v31[0],
             v33,
+            v32,
             v3,
             v4,
             v9);
@@ -265,9 +264,9 @@ LABEL_33:
             *(_BYTE *)(v10 + 8),
             *(_BYTE *)(v10 + 6),
             *(_BYTE *)v10,
-            v32[0],
-            v34,
+            v31[0],
             v33,
+            v32,
             v3,
             v4,
             v9);
@@ -278,7 +277,7 @@ LABEL_12:
         v8 += v1;
         if ( v8 >= *(_BYTE *)(v7 + 12) )
         {
-          v5 = v35;
+          v5 = v34;
           goto LABEL_14;
         }
       }

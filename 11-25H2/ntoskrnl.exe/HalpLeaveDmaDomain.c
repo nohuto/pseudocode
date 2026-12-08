@@ -29,7 +29,7 @@ LABEL_16:
     return 0;
   }
   v3 = (unsigned __int64 *)(a1 + 320);
-  v4 = KeAbPreAcquire(a1 + 320, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a1 + 320, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

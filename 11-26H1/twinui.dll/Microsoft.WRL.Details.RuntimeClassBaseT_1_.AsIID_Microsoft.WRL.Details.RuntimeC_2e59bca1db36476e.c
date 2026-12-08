@@ -22,29 +22,26 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsof
   __int64 v9; // r9
   _DWORD *v10; // r10
   int CanCastTo; // ebx
-  __int64 v12; // rcx
-  _DWORD *v13; // rcx
-  __int64 v14; // r9
-  _DWORD *v15; // r10
-  __int64 v16; // r11
+  _DWORD *v12; // rcx
+  __int64 v13; // r9
+  _DWORD *v14; // r10
+  __int64 v15; // r11
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1)
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
-    if ( InlineIsEqualGUID(v7, v6)
-      || (v12 = v9 & -(__int64)(v9 != -8),
-          InlineIsEqualGUID(v10, &GUID_9656c1e7_3e56_43cc_8a39_33c73d9d542b, v8, (v12 + 32) & -(__int64)(v12 != 0))) )
+    if ( InlineIsEqualGUID(v7, v6) || InlineIsEqualGUID(v10, &GUID_9656c1e7_3e56_43cc_8a39_33c73d9d542b) )
     {
       *v8 = v9;
     }
     else
     {
-      if ( !InlineIsEqualGUID(v13, &GUID_130a644e_4409_49a4_bff6_c0e3b5ed0ddb) )
+      if ( !InlineIsEqualGUID(v12, &GUID_130a644e_4409_49a4_bff6_c0e3b5ed0ddb) )
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource>::CanCastTo(
-                      v16,
                       v15,
+                      v14,
                       v8);
         if ( CanCastTo < 0 )
         {
@@ -54,7 +51,7 @@ LABEL_10:
         (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v8 + 8LL))(*v8);
         return (unsigned int)CanCastTo;
       }
-      *v8 = v14 + 8;
+      *v8 = v13 + 8;
     }
     CanCastTo = 0;
     goto LABEL_10;

@@ -10,11 +10,11 @@
 __int64 __fastcall DirectComposition::CLayerVisualMarshaler::SetReferenceProperty(
         DirectComposition::CLayerVisualMarshaler *this,
         struct DirectComposition::CApplicationChannel *a2,
-        __int64 a3,
+        int a3,
         struct DirectComposition::CResourceMarshaler *a4,
         bool *a5)
 {
-  if ( (_DWORD)a3 == 52 )
+  if ( a3 == 52 )
   {
     return DirectComposition::CResourceMarshaler::SetReferencePropertyHelper(
              a2,
@@ -27,7 +27,7 @@ __int64 __fastcall DirectComposition::CLayerVisualMarshaler::SetReferencePropert
              0,
              a5);
   }
-  if ( (_DWORD)a3 == 53 )
+  if ( a3 == 53 )
   {
     return DirectComposition::CResourceMarshaler::SetReferencePropertyHelper(
              a2,

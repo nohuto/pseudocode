@@ -25,95 +25,88 @@ void __fastcall IPSecProcessAsyncUpcallNotifySaNegotiation(__int64 *a1)
   __int64 v2; // rcx
   volatile signed __int32 *v3; // rsi
   _OWORD *v4; // rdi
-  bool v5; // zf
-  __int64 *v6; // r8
   int IsSaSiteToSiteTunnelMode; // eax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  int v11; // r10d
-  int v12; // ecx
-  int v13; // eax
-  __int64 v14; // rcx
-  volatile signed __int32 *v15; // rcx
-  unsigned __int32 v16; // edx
-  __int64 v17; // [rsp+28h] [rbp-E0h]
-  __int64 v18; // [rsp+40h] [rbp-C8h]
-  __int64 v19; // [rsp+58h] [rbp-B0h]
-  _LOCK_STATE_EX v20; // [rsp+68h] [rbp-A0h] BYREF
-  int v21; // [rsp+6Ch] [rbp-9Ch] BYREF
-  volatile signed __int32 *v22; // [rsp+70h] [rbp-98h] BYREF
-  __int64 v23; // [rsp+78h] [rbp-90h] BYREF
-  __int64 *v24; // [rsp+80h] [rbp-88h] BYREF
-  __int128 v25; // [rsp+88h] [rbp-80h]
-  _OWORD v26[3]; // [rsp+98h] [rbp-70h] BYREF
-  _QWORD v27[10]; // [rsp+C8h] [rbp-40h] BYREF
+  __int64 v6; // rdx
+  __int64 v7; // r8
+  __int64 v8; // r9
+  int v9; // r10d
+  int v10; // ecx
+  int v11; // eax
+  __int64 v12; // rcx
+  volatile signed __int32 *v13; // rcx
+  unsigned __int32 v14; // edx
+  __int64 v15; // [rsp+28h] [rbp-E0h]
+  __int64 v16; // [rsp+40h] [rbp-C8h]
+  __int64 v17; // [rsp+58h] [rbp-B0h]
+  _LOCK_STATE_EX v18; // [rsp+68h] [rbp-A0h] BYREF
+  int v19; // [rsp+6Ch] [rbp-9Ch] BYREF
+  volatile signed __int32 *v20; // [rsp+70h] [rbp-98h] BYREF
+  __int64 v21; // [rsp+78h] [rbp-90h] BYREF
+  __int64 *v22; // [rsp+80h] [rbp-88h] BYREF
+  __int128 v23; // [rsp+88h] [rbp-80h]
+  _OWORD v24[3]; // [rsp+98h] [rbp-70h] BYREF
+  _QWORD v25[10]; // [rsp+C8h] [rbp-40h] BYREF
   _BYTE Buf1[64]; // [rsp+118h] [rbp+10h] BYREF
-  __int128 v29; // [rsp+158h] [rbp+50h] BYREF
-  _BYTE v30[96]; // [rsp+168h] [rbp+60h] BYREF
+  __int128 v27; // [rsp+158h] [rbp+50h] BYREF
+  _BYTE v28[96]; // [rsp+168h] [rbp+60h] BYREF
 
-  memset(v27, 0, sizeof(v27));
-  v23 = 0LL;
-  *(_WORD *)&v20.OldIrql = 0;
-  v20.Flags = 0;
-  v21 = 0;
-  memset(v26, 0, sizeof(v26));
+  memset(v25, 0, sizeof(v25));
+  v21 = 0LL;
+  *(_WORD *)&v18.OldIrql = 0;
+  v18.Flags = 0;
+  v19 = 0;
+  memset(v24, 0, sizeof(v24));
   memset(Buf1, 0, sizeof(Buf1));
   v2 = *a1;
-  v22 = (volatile signed __int32 *)v2;
-  v24 = a1;
-  v27[0] = *(_QWORD *)(v2 + 296);
-  LODWORD(v27[1]) = *(_DWORD *)(v2 + 120);
+  v20 = (volatile signed __int32 *)v2;
+  v22 = a1;
+  v25[0] = *(_QWORD *)(v2 + 296);
+  LODWORD(v25[1]) = *(_DWORD *)(v2 + 120);
   if ( *(_DWORD *)(v2 + 120) == 4 )
   {
-    IPSecGetOutboundTrafficCharacteristicsFromLarvalSaV4(v2, (__int64)v27);
+    IPSecGetOutboundTrafficCharacteristicsFromLarvalSaV4(v2, (__int64)v25);
   }
   else
   {
-    IPSecGetOutboundTrafficCharacteristicsFromLarvalSaV6(v2, (__int64)v27);
+    IPSecGetOutboundTrafficCharacteristicsFromLarvalSaV6(v2, (__int64)v25);
   }
-  v3 = v22;
-  HIDWORD(v25) = 0;
-  *(_QWORD *)&v25 = *((_QWORD *)v22 + 38);
-  DWORD2(v25) = *((_DWORD *)v22 + 54);
-  v29 = v25;
-  IPsecCopyIPsecIdInternalToPublic((__int64 *)v22 + 28, (__int64)v30, (__int64)v26, &v21);
-  v4 = v26;
-  if ( !v21 )
+  v3 = v20;
+  HIDWORD(v23) = 0;
+  *(_QWORD *)&v23 = *((_QWORD *)v20 + 38);
+  DWORD2(v23) = *((_DWORD *)v20 + 54);
+  v27 = v23;
+  IPsecCopyIPsecIdInternalToPublic((__int64 *)v20 + 28, (__int64)v28, (__int64)v24, &v19);
+  v4 = v24;
+  if ( !v19 )
   {
     v4 = 0LL;
   }
-  v5 = memcmp(Buf1, a1 + 2, 0x40uLL) == 0;
-  v6 = 0LL;
-  if ( !v5 )
-  {
-    v6 = a1 + 2;
-  }
-  IsSaSiteToSiteTunnelMode = IPSecIsSaSiteToSiteTunnelMode((__int64)v3, v3 + 88, v6, v3 + 84);
-  v12 = v11 | 0x2000;
+  memcmp(Buf1, a1 + 2, 0x40uLL);
+  IsSaSiteToSiteTunnelMode = IPSecIsSaSiteToSiteTunnelMode((__int64)v3);
+  v10 = v9 | 0x2000;
   if ( !IsSaSiteToSiteTunnelMode )
   {
-    v12 = v11;
+    v10 = v9;
   }
-  LODWORD(v19) = *((_DWORD *)v3 + 92);
-  LODWORD(v18) = v12;
-  LODWORD(v17) = *((_DWORD *)a1 + 2);
-  v13 = IPsecDriverInitiateAcquire(
+  LODWORD(v17) = *((_DWORD *)v3 + 92);
+  LODWORD(v16) = v10;
+  LODWORD(v15) = *((_DWORD *)a1 + 2);
+  v11 = IPsecDriverInitiateAcquire(
           (__int64)engineHandle,
-          (__int64)v27,
-          v9,
+          (__int64)v25,
+          v7,
           *((unsigned int *)v3 + 54),
-          v17,
+          v15,
           (__int64)v4,
-          (__int64)&v29,
-          v18,
-          v10,
+          (__int64)&v27,
+          v16,
           v8,
-          v19,
-          (__int64)&v23);
-  if ( v13 )
+          v6,
+          v17,
+          (__int64)&v21);
+  if ( v11 )
   {
-    if ( WfpReportSysErrorAsNtStatus(v14, "IPsecDriverInitiateAcquire", v13) )
+    if ( WfpReportSysErrorAsNtStatus(v12, "IPsecDriverInitiateAcquire", v11) )
     {
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         && WPP_GLOBAL_Control->Level >= 4u
@@ -121,17 +114,17 @@ void __fastcall IPSecProcessAsyncUpcallNotifySaNegotiation(__int64 *a1)
       {
         WPP_SF_(WPP_GLOBAL_Control->Logger, 0xAu, (__int64)&WPP_d1a5204aead936276e9dec89d3fd6ff7_Traceguids);
       }
-      WfpAcquireFastWriteLock(&gIPsecHashtableLock, &v20);
-      IPSecDeleteInboundSa((__int64 *)&v22, v16);
-      WfpReleaseFastWriteLock(&gIPsecHashtableLock, &v20);
+      WfpAcquireFastWriteLock(&gIPsecHashtableLock, &v18);
+      IPSecDeleteInboundSa((__int64 *)&v20, v14);
+      WfpReleaseFastWriteLock(&gIPsecHashtableLock, &v18);
     }
   }
   else
   {
-    v15 = v22;
-    *((_QWORD *)v22 + 36) = v23;
+    v13 = v20;
+    *((_QWORD *)v20 + 36) = v21;
   }
-  IPSecDeRefSa((__int64)v15, &v22);
-  WfpFreeToNPagedLookAsideList(&stru_1C0224340, (PVOID *)&v24);
+  IPSecDeRefSa((__int64)v13, &v20);
+  WfpFreeToNPagedLookAsideList(&stru_1C0224340, (PVOID *)&v22);
   IPSecDerefOutstandingUpcall();
 }

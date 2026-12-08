@@ -317,7 +317,7 @@ __int64 __fastcall VIDMM_GLOBAL::ProcessDeferredCommand(
   __int64 v238; // r15
   _QWORD *v239; // rcx
   __int64 v240; // rcx
-  struct VIDMM_ALLOC **v241; // [rsp+20h] [rbp-E0h]
+  __int64 v241; // [rsp+20h] [rbp-E0h]
   unsigned int updated; // [rsp+50h] [rbp-B0h]
   bool v243; // [rsp+54h] [rbp-ACh]
   unsigned __int64 v245; // [rsp+60h] [rbp-A0h] BYREF
@@ -581,7 +581,7 @@ LABEL_14:
             }
             v141 = VIDMM_GLOBAL::PageInOneAllocation(
                      (__int64)QuadPart,
-                     (__int64 **)v15,
+                     (__int64)v15,
                      v139,
                      a7,
                      v9,
@@ -705,7 +705,7 @@ LABEL_14:
           }
           v134 = VIDMM_GLOBAL::PageInOneAllocation(
                    (__int64)QuadPart,
-                   (__int64 **)v15,
+                   (__int64)v15,
                    0LL,
                    a7,
                    v9,
@@ -944,15 +944,7 @@ LABEL_14:
                     v250) )
             {
               WdLogSingleEntry1(1LL, 12003LL);
-              DxgkLogInternalTriageEvent(
-                v193,
-                0x40000LL,
-                v194,
-                (__int64)L"Failed to VerifyPreferredSegmentIsSubset while updating allocation properties.",
-                12003LL,
-                0LL,
-                0LL,
-                0LL);
+              DxgkLogInternalTriageEvent(v193, 0x40000LL, v194);
               VidSchMarkDeviceAsError(*(_QWORD *)(*((_QWORD *)v15 + 1) + 32LL), 0x15u, 0LL);
             }
             MostPreferredSegment = VIDMM_GLOBAL::GetMostPreferredSegment(QuadPart, v252[0], v169, &v255);
@@ -965,15 +957,7 @@ LABEL_14:
                     (struct _VIDMM_VERIFY_BUDGET_GROUPS *)&v253) )
             {
               WdLogSingleEntry1(1LL, 12015LL);
-              DxgkLogInternalTriageEvent(
-                v196,
-                0x40000LL,
-                v197,
-                (__int64)L"Failed to VerifyBudgetGroups while updating allocation properties.",
-                12015LL,
-                0LL,
-                0LL,
-                0LL);
+              DxgkLogInternalTriageEvent(v196, 0x40000LL, v197);
               VidSchMarkDeviceAsError(*(_QWORD *)(*((_QWORD *)v15 + 1) + 32LL), 0x15u, 0LL);
             }
             v198 = *(_DWORD *)(v16 + 68) ^ (*(_DWORD *)(v16 + 68) ^ ((_DWORD)v253 << 13)) & 0x1E0000;
@@ -1084,7 +1068,7 @@ LABEL_14:
           {
             v216 = VIDMM_GLOBAL::PageInOneAllocation(
                      (__int64)QuadPart,
-                     (__int64 **)v15,
+                     (__int64)v15,
                      0LL,
                      a7,
                      a3,
@@ -1242,15 +1226,8 @@ LABEL_209:
           if ( v63 < v63 - (unsigned __int64)v62 )
           {
             WdLogSingleEntry1(1LL, 300LL);
-            DxgkLogInternalTriageEvent(
-              v221,
-              0x40000LL,
-              v222,
-              (__int64)L"Underflow encountered.\n",
-              300LL,
-              0LL,
-              0LL,
-              0LL);
+            v241 = 300LL;
+            DxgkLogInternalTriageEvent(v221, 0x40000LL, v222);
             v62 = NewAllocOwner;
             v64 = (_QWORD *)v251;
           }
@@ -1276,15 +1253,8 @@ LABEL_209:
           if ( v69 < v69 - (unsigned __int64)v62 )
           {
             WdLogSingleEntry1(1LL, 310LL);
-            DxgkLogInternalTriageEvent(
-              v223,
-              0x40000LL,
-              v224,
-              (__int64)L"Underflow encountered.\n",
-              310LL,
-              0LL,
-              0LL,
-              0LL);
+            v241 = 310LL;
+            DxgkLogInternalTriageEvent(v223, 0x40000LL, v224);
             v68 = v247;
             v62 = NewAllocOwner;
           }
@@ -1299,15 +1269,8 @@ LABEL_209:
                                      -*(_QWORD *)(v47 + 16)) < *(_QWORD *)(v47 + 16) )
             {
               WdLogSingleEntry1(1LL, 2310LL);
-              DxgkLogInternalTriageEvent(
-                v225,
-                0x40000LL,
-                v226,
-                (__int64)L"Underflow encountered.\n",
-                2310LL,
-                0LL,
-                0LL,
-                0LL);
+              v241 = 2310LL;
+              DxgkLogInternalTriageEvent(v225, 0x40000LL, v226);
             }
           }
           v71 = (_QWORD *)(v47 + 424);
@@ -1381,15 +1344,8 @@ LABEL_209:
     if ( !v21 && *(struct _KTHREAD **)(v78 + 8) == KeGetCurrentThread() )
     {
       WdLogSingleEntry1(1LL, 1453LL);
-      DxgkLogInternalTriageEvent(
-        v227,
-        262146LL,
-        v228,
-        (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-        1453LL,
-        0LL,
-        0LL,
-        0LL);
+      v241 = 1453LL;
+      DxgkLogInternalTriageEvent(v227, 262146LL, v228);
     }
     KeEnterCriticalRegion();
     if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v78, 0) )
@@ -1504,7 +1460,7 @@ LABEL_209:
             {
               if ( v106[3] != *v106 && (byte_1C0076A41 & 0x10) != 0 )
               {
-                v241 = (struct VIDMM_ALLOC **)v106[3];
+                v241 = v106[3];
                 McTemplateK0xxpqhu_EtwWriteTransfer(*(_QWORD *)v251, &EventVidMmProcessUsageChange, v87);
               }
               ++v105;
@@ -1569,7 +1525,8 @@ LABEL_146:
         if ( *(int *)(v16 + 328) <= 0 )
         {
           WdLogSingleEntry1(1LL, 535LL);
-          DxgkLogInternalTriageEvent(v230, 262146LL, v231, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+          v241 = 535LL;
+          DxgkLogInternalTriageEvent(v230, 262146LL, v231);
         }
         v21 = (*(_DWORD *)(v16 + 328))-- == 1;
         if ( v21 )
@@ -1583,15 +1540,8 @@ LABEL_146:
           if ( QuadPart != (VIDMM_GLOBAL *)-39976LL && *((struct _KTHREAD **)QuadPart + 4998) == KeGetCurrentThread() )
           {
             WdLogSingleEntry1(1LL, 1453LL);
-            DxgkLogInternalTriageEvent(
-              v232,
-              262146LL,
-              v233,
-              (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-              1453LL,
-              0LL,
-              0LL,
-              0LL);
+            v241 = 1453LL;
+            DxgkLogInternalTriageEvent(v232, 262146LL, v233);
           }
           KeEnterCriticalRegion();
           if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)QuadPart + 4997, 0) )
@@ -1644,7 +1594,7 @@ LABEL_146:
             }
             v116 = v253;
             LOBYTE(v241) = 1;
-            (*(void (__fastcall **)(_QWORD, __int64, _QWORD, _QWORD, struct VIDMM_ALLOC **, struct _VIDMM_LOCAL_ALLOC *))(**(_QWORD **)(v16 + 120) + 48LL))(
+            (*(void (__fastcall **)(_QWORD, __int64, _QWORD, _QWORD, __int64, struct _VIDMM_LOCAL_ALLOC *))(**(_QWORD **)(v16 + 120) + 48LL))(
               *(_QWORD *)(v16 + 120),
               v16,
               0LL,
@@ -1678,7 +1628,7 @@ LABEL_146:
           if ( *(int *)(v16 + 328) <= 0 )
           {
             WdLogSingleEntry1(1LL, 535LL);
-            DxgkLogInternalTriageEvent(v234, 262146LL, v235, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+            DxgkLogInternalTriageEvent(v234, 262146LL, v235);
           }
           v21 = (*(_DWORD *)(v16 + 328))-- == 1;
           if ( v21 )
@@ -1790,7 +1740,7 @@ LABEL_29:
   }
   if ( ((*((_BYTE *)v15 + 25) & 1) != 0) | *((_DWORD *)v15 + 42) && *(_WORD *)(*(_QWORD *)(v27 + 552) + 4LL) < 2u )
   {
-    v29 = VIDMM_GLOBAL::PageInOneAllocation((__int64)QuadPart, (__int64 **)v15, 0LL, a7, v9, (__int64 ***)v8, 0, -1LL);
+    v29 = VIDMM_GLOBAL::PageInOneAllocation((__int64)QuadPart, (__int64)v15, 0LL, a7, v9, (__int64 ***)v8, 0, -1LL);
     v12 = (struct _VIDSCH_SYNC_OBJECT *)v245;
     v30 = v29;
     updated = v29;

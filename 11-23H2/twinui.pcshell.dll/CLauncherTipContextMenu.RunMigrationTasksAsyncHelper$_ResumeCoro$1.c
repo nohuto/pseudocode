@@ -50,7 +50,7 @@ void __fastcall CLauncherTipContextMenu::RunMigrationTasksAsyncHelper__ResumeCor
       }
       *(_BYTE *)(a1 + 20) = 0;
       *(_QWORD *)(a1 + 24) = a1 + 20;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 24) )
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
 LABEL_8:
         _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(a1 + 24);

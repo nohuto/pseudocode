@@ -82,7 +82,7 @@ __int64 __fastcall MmUpdateUserShadowStackValue(unsigned __int64 a1, signed __in
       }
       v13 = (volatile signed __int64 *)((a1 & 0xFFF) + MiMapPageInHyperSpaceWorker(v11, 0LL, 0x80000000));
       v14 = a2 == _InterlockedCompareExchange64(v13, 0LL, a2);
-      MiUnmapPageInHyperSpaceWorker((unsigned __int64)v13, 0x11u, 0x80000000LL);
+      MiUnmapPageInHyperSpaceWorker((unsigned __int64)v13, 0x11u);
       v15 = MiCaptureDirtyBitToPfn(48 * v11 - 0x220000000000LL);
       if ( v15 )
       {

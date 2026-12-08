@@ -93,7 +93,7 @@ LABEL_47:
       KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v28);
       v10 = 3;
     }
-    v13 = KeAbPreAcquire(BugCheckParameter1 + 1928, 0LL, 0LL);
+    v13 = KeAbPreAcquire(BugCheckParameter1 + 1928, 0LL);
     v14 = v13;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 1928), 0LL) )
     {

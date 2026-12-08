@@ -100,7 +100,7 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(ULONG_PTR *a1)
               v12 = MiMapPageInHyperSpaceWorker(v17, 0LL, 0x80000000);
               *(_QWORD *)(v1 + 16) = ((v12 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
               MiStackTheftFreezeProcessors(v1);
-              MiUnmapPageInHyperSpaceWorker(v12, 0x11u, 0x80000000LL);
+              MiUnmapPageInHyperSpaceWorker(v12, 0x11u);
               *(_DWORD *)(v1 + 32) = 0;
             }
             goto LABEL_13;

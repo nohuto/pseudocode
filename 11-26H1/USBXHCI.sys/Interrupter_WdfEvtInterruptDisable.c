@@ -13,9 +13,8 @@ __int64 __fastcall Interrupter_WdfEvtInterruptDisable(__int64 a1)
 {
   char v1; // di
   __int64 v2; // rbx
-  __int64 v3; // rdx
-  __int64 v4; // rcx
-  __int64 v6; // rcx
+  __int64 v3; // rcx
+  __int64 v5; // rcx
 
   v1 = 0;
   v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
@@ -26,16 +25,14 @@ __int64 __fastcall Interrupter_WdfEvtInterruptDisable(__int64 a1)
   {
     v1 = Controller_RaiseAndTrackIrql(*(_QWORD *)(v2 + 8));
   }
-  Interrupter_InterruptDisable(v2, v3);
-  v4 = *(_QWORD *)(v2 + 8);
-  if ( *(_DWORD *)(v4 + 1204) == 1 )
+  Interrupter_InterruptDisable(v2);
+  v3 = *(_QWORD *)(v2 + 8);
+  if ( *(_DWORD *)(v3 + 1204) == 1 )
   {
-    v6 = *(_QWORD *)(v4 + 128);
-    if ( *(_QWORD *)(v6 + 40) == v2 )
+    v5 = *(_QWORD *)(v3 + 128);
+    if ( *(_QWORD *)(v5 + 40) == v2 )
     {
-      Interrupter_InterruptDisable(
-        *(_QWORD *)(*(_QWORD *)(v6 + 32) + 8LL * *(unsigned int *)(v6 + 64)),
-        *(unsigned int *)(v6 + 64));
+      Interrupter_InterruptDisable(*(_QWORD *)(*(_QWORD *)(v5 + 32) + 8LL * *(unsigned int *)(v5 + 64)));
     }
   }
   if ( v1 && KeGetCurrentIrql() == 2 )

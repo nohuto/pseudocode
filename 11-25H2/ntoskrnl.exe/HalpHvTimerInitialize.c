@@ -16,17 +16,13 @@ __int64 __fastcall HalpHvTimerInitialize(__int64 a1, __int64 a2, __int64 a3)
   unsigned __int64 v5; // rax
   __int64 v6; // rax
   __int64 result; // rax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
   __int64 MaximumProcessorCount; // rdi
-  __int64 v13; // rax
-  PVOID v14; // rax
-  __int64 *v15; // rcx
-  _QWORD *v16; // rbx
-  __int64 v17; // rdx
-  __int64 v18; // rax
+  __int64 v9; // rax
+  PVOID v10; // rax
+  __int64 *v11; // rcx
+  _QWORD *v12; // rbx
+  __int64 v13; // rdx
+  __int64 v14; // rax
 
   LODWORD(a3) = KeGetPcr()->Prcb.Number;
   v4 = 3 * a3;
@@ -50,30 +46,30 @@ __int64 __fastcall HalpHvTimerInitialize(__int64 a1, __int64 a2, __int64 a3)
       {
         return result;
       }
-      MaximumProcessorCount = (unsigned int)HalQueryMaximumProcessorCount(v9, v8, v10, v11);
-      v13 = guard_dispatch_icall_no_overrides(-1LL, MaximumProcessorCount);
-      if ( v13 )
+      MaximumProcessorCount = (unsigned int)HalQueryMaximumProcessorCount();
+      v9 = guard_dispatch_icall_no_overrides(-1LL, MaximumProcessorCount);
+      if ( v9 )
       {
-        *(_QWORD *)(a1 + 16) = v13;
-        v14 = HalMapIoSpace((LARGE_INTEGER)v13, (unsigned __int64)(unsigned int)MaximumProcessorCount << 12, MmCached);
-        v15 = (__int64 *)(a1 + 8);
-        *(_QWORD *)(a1 + 8) = v14;
-        if ( v14 )
+        *(_QWORD *)(a1 + 16) = v9;
+        v10 = HalMapIoSpace((LARGE_INTEGER)v9, (unsigned __int64)(unsigned int)MaximumProcessorCount << 12, MmCached);
+        v11 = (__int64 *)(a1 + 8);
+        *(_QWORD *)(a1 + 8) = v10;
+        if ( v10 )
         {
           if ( (unsigned int)MaximumProcessorCount > 1 )
           {
-            v16 = (_QWORD *)(a1 + 32);
-            v17 = (unsigned int)(MaximumProcessorCount - 1);
+            v12 = (_QWORD *)(a1 + 32);
+            v13 = (unsigned int)(MaximumProcessorCount - 1);
             do
             {
-              v16[1] = v15[1] + 4096;
-              v18 = *v15;
-              v15 += 3;
-              *v16 = v18 + 4096;
-              v16 += 3;
-              --v17;
+              v12[1] = v11[1] + 4096;
+              v14 = *v11;
+              v11 += 3;
+              *v12 = v14 + 4096;
+              v12 += 3;
+              --v13;
             }
-            while ( v17 );
+            while ( v13 );
           }
           return 0LL;
         }

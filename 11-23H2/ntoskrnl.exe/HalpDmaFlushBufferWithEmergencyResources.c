@@ -20,85 +20,81 @@ void __fastcall HalpDmaFlushBufferWithEmergencyResources(
         char a5,
         char a6)
 {
-  __int64 v9; // r8
-  __int64 v10; // r9
-  ULONG v11; // r15d
-  __int64 v12; // rdx
-  struct _MDL **v13; // r12
-  PMDL v14; // rbx
-  MEMORY_CACHING_TYPE v15; // edi
-  PVOID v16; // r14
-  unsigned int v17; // edi
-  int v18; // ecx
+  ULONG v9; // r15d
+  struct _MDL **v10; // r12
+  PMDL v11; // rbx
+  MEMORY_CACHING_TYPE v12; // edi
+  PVOID v13; // r14
+  unsigned int v14; // edi
+  int v15; // ecx
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v23; // eax
-  bool v24; // zf
-  _KLOCK_QUEUE_HANDLE v25; // [rsp+30h] [rbp-38h] BYREF
+  int v20; // eax
+  bool v21; // zf
+  _KLOCK_QUEUE_HANDLE v22; // [rsp+30h] [rbp-38h] BYREF
 
-  memset(&v25, 0, sizeof(v25));
-  KeAcquireInStackQueuedSpinLock(&qword_140D13098, &v25);
-  v11 = a3 & 0xFFF;
-  v12 = 4096 - v11;
-  v13 = (struct _MDL **)(a2 + 48 + 8LL * (unsigned int)((unsigned __int64)(a3 - *(_QWORD *)(a2 + 32)) >> 12));
-  v14 = MemoryDescriptorList;
+  memset(&v22, 0, sizeof(v22));
+  KeAcquireInStackQueuedSpinLock(&qword_140D13098, &v22);
+  v9 = a3 & 0xFFF;
+  v10 = (struct _MDL **)(a2 + 48 + 8LL * (unsigned int)((unsigned __int64)(a3 - *(_QWORD *)(a2 + 32)) >> 12));
+  v11 = MemoryDescriptorList;
   MemoryDescriptorList->StartVa = (PVOID)(a3 & 0xFFFFFFFFFFFFF000uLL);
-  v14->ByteOffset = v11;
-  v14->ByteCount = v12;
+  v11->ByteOffset = v9;
+  v11->ByteCount = 4096 - v9;
   while ( a4 )
   {
-    v15 = MmNonCached;
-    v14[1].Next = *v13;
+    v12 = MmNonCached;
+    v11[1].Next = *v10;
     while ( 1 )
     {
-      v16 = MmMapLockedPagesWithReservedMapping(MappingAddress, 'DlaH', v14, v15);
-      if ( v16 )
+      v13 = MmMapLockedPagesWithReservedMapping(MappingAddress, 'DlaH', v11, v12);
+      if ( v13 )
       {
         break;
       }
-      if ( ++v15 >= MmMaximumCacheType )
+      if ( ++v12 >= MmMaximumCacheType )
       {
         KeBugCheckEx(0xACu, 0x1000uLL, 0xEF01uLL, 0LL, 0LL);
       }
     }
-    v17 = a4;
-    if ( a4 >= 4096 - v11 )
+    v14 = a4;
+    if ( a4 >= 4096 - v9 )
     {
-      v17 = 4096 - v11;
+      v14 = 4096 - v9;
     }
     if ( !a6 )
     {
-      KeFlushIoBuffers(v14, a5 == 0, 1u);
+      KeFlushIoBuffers(v11, a5 == 0, 1u);
     }
-    MmUnmapReservedMapping(v16, 'DlaH', v14);
-    a4 -= v17;
-    a3 += v17;
-    ++v13;
-    v11 = 0;
-    v18 = a4;
+    MmUnmapReservedMapping(v13, 'DlaH', v11);
+    a4 -= v14;
+    a3 += v14;
+    ++v10;
+    v9 = 0;
+    v15 = a4;
     if ( a4 > 0x1000 )
     {
-      v18 = 4096;
+      v15 = 4096;
     }
-    v14->ByteCount = v18;
-    v14->StartVa = (PVOID)(a3 & 0xFFFFFFFFFFFFF000uLL);
-    v14->ByteOffset = a3 & 0xFFF;
+    v11->ByteCount = v15;
+    v11->StartVa = (PVOID)(a3 & 0xFFFFFFFFFFFFF000uLL);
+    v11->ByteOffset = a3 & 0xFFF;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v25, v12, v9, v10);
-  OldIrql = v25.OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)&v22);
+  OldIrql = v22.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v25.OldIrql <= 0xFu && CurrentIrql >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v22.OldIrql <= 0xFu && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v23 = ~(unsigned __int16)(-1LL << (v25.OldIrql + 1));
-      v24 = (v23 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v23;
-      if ( v24 )
+      v20 = ~(unsigned __int16)(-1LL << (v22.OldIrql + 1));
+      v21 = (v20 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v20;
+      if ( v21 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

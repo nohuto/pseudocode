@@ -58,15 +58,7 @@ __int64 __fastcall VIDMM_SEGMENT::MoveOneResource(
     if ( (*((_DWORD *)a2 + 17) & 0x200000) != 0 )
     {
       WdLogSingleEntry1(1LL, (__int64)a2);
-      DxgkLogInternalTriageEvent(
-        v8,
-        0x40000LL,
-        v9,
-        (__int64)L"Global allocation 0x%I64p lost content during move paging.",
-        (__int64)a2,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v8, 0x40000LL, v9);
       v10 = (struct _VIDMM_GLOBAL_ALLOC *)*((_QWORD *)a2 + 34);
       if ( v10 != (struct _VIDMM_GLOBAL_ALLOC *)((char *)a2 + 272) )
       {

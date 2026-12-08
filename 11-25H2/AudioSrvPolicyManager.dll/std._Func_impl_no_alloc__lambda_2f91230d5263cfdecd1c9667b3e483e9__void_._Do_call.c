@@ -14,11 +14,7 @@ __int64 __fastcall std::_Func_impl_no_alloc__lambda_2f91230d5263cfdecd1c9667b3e4
   __int64 v3; // r8
   int v4; // r9d
 
-  if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(
-         *(_QWORD *)(a1 + 8),
-         *(unsigned int *)(a1 + 36),
-         *(_QWORD *)(a1 + 24),
-         *(unsigned int *)(a1 + 32)) )
+  if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(*(_QWORD *)(a1 + 8)) )
   {
     v2 = *(CApplicationManager **)v2;
   }

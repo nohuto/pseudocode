@@ -1378,11 +1378,11 @@ LABEL_304:
           v98 = v119;
           if ( *v128 == 576 )
           {
-            FreeTouchInputInfo(*v119, 0LL);
+            FreeTouchInputInfo(*v119);
           }
           else if ( *v128 == 281 )
           {
-            FreeGestureInfo(*v119, 0LL);
+            FreeGestureInfo(*v119);
           }
           if ( (*v51 & 0x200) == 0 )
           {

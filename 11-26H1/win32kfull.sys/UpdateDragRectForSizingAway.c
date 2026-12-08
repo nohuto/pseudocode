@@ -10,7 +10,7 @@
  *     WPP_RECORDER_AND_TRACE_SF_dddddd
  */
 
-int __fastcall UpdateDragRectForSizingAway(__int64 a1, __int64 a2, _DWORD *a3, __int64 a4)
+int __fastcall UpdateDragRectForSizingAway(__int64 a1, __int64 a2, _DWORD *a3, char a4)
 {
   int v5; // r15d
   int result; // eax
@@ -19,7 +19,7 @@ int __fastcall UpdateDragRectForSizingAway(__int64 a1, __int64 a2, _DWORD *a3, _
   __int64 v9; // rdx
   __int64 v10; // r8
   int v11; // ecx
-  int WindowDpiLastNotify; // eax
+  unsigned int WindowDpiLastNotify; // eax
   __int64 v13; // rax
   int DpiDependentMetric; // eax
   const struct tagWND *v15; // r10
@@ -67,7 +67,7 @@ int __fastcall UpdateDragRectForSizingAway(__int64 a1, __int64 a2, _DWORD *a3, _
       v25 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v24 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, (unsigned int)a2, a3, a4);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, (unsigned int)a2);
         result = WPP_RECORDER_AND_TRACE_SF_(
                    WPP_GLOBAL_Control->Logger,
                    v24,
@@ -140,7 +140,7 @@ int __fastcall UpdateDragRectForSizingAway(__int64 a1, __int64 a2, _DWORD *a3, _
       v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v21 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v23 = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+        v23 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
         result = WPP_RECORDER_AND_TRACE_SF_(
                    WPP_GLOBAL_Control->Logger,
                    v21,
@@ -168,7 +168,7 @@ int __fastcall UpdateDragRectForSizingAway(__int64 a1, __int64 a2, _DWORD *a3, _
     v28 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v27 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v29 = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+      v29 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       result = WPP_RECORDER_AND_TRACE_SF_(
                  WPP_GLOBAL_Control->Logger,
                  v27,
@@ -228,7 +228,7 @@ LABEL_59:
     v33 = *(_DWORD *)(a1 + 52);
     v34 = *(_DWORD *)(a1 + 40);
     v35 = *(_DWORD *)(a1 + 48);
-    v36 = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+    v36 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     return WPP_RECORDER_AND_TRACE_SF_dddddd(
              WPP_GLOBAL_Control->Logger,
              v30,

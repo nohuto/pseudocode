@@ -42,5 +42,5 @@ __int64 __fastcall PiDmObjectReleaseLock(signed __int64 *BugCheckParameter2)
     ExfReleasePushLock(BugCheckParameter2);
   }
   KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

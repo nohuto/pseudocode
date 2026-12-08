@@ -44,7 +44,7 @@ void __fastcall HalpCmciSetProcessorConfigAMD(__int64 a1, char a2, __int64 a3)
   v9 = (unsigned __int8)HalpMcaNumberOfBanks;
   for ( i = (unsigned __int8)HalpMcaNumberOfBanks; v8 < v9; ++v8 )
   {
-    MsrMisc = HalpWheaReadMsrMisc(a3, v8);
+    MsrMisc = HalpWheaReadMsrMisc();
     if ( MsrMisc < 0 )
     {
       v11 = 16 * v8;

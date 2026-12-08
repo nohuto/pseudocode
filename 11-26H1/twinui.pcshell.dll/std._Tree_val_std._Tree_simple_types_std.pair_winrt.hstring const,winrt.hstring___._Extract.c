@@ -23,7 +23,7 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstri
   _QWORD *v8; // rax
   _QWORD *v9; // rcx
   __int64 v10; // rax
-  __int64 *v11; // rcx
+  _QWORD *v11; // rcx
   char v12; // dl
   bool i; // zf
   _BYTE *v14; // rdx
@@ -34,9 +34,7 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstri
   __int64 v20; // [rsp+38h] [rbp+10h] BYREF
 
   v20 = a2;
-  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(
-    &v20,
-    a2);
+  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(&v20);
   v4 = *(_QWORD **)(v3 + 16);
   if ( !*(_BYTE *)(*(_QWORD *)v3 + 25LL) )
   {
@@ -73,7 +71,7 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstri
         }
         else
         {
-          v11 = *(__int64 **)(v3 + 8);
+          v11 = *(_QWORD **)(v3 + 8);
           if ( *v11 == v3 )
           {
             *v11 = v5;

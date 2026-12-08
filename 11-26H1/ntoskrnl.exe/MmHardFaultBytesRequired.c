@@ -7,49 +7,49 @@
  *     MiSystemCacheVaSubsection
  */
 
-__int64 __fastcall MmHardFaultBytesRequired(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall MmHardFaultBytesRequired(__int64 a1)
 {
   __int64 SystemCacheReverseMap; // rax
-  unsigned __int64 v4; // rbx
-  __int64 v5; // r9
-  __int64 v6; // r11
-  unsigned __int64 v7; // r11
-  unsigned __int64 v8; // rcx
+  unsigned __int64 v2; // rbx
+  __int64 v3; // r9
+  __int64 v4; // r11
+  unsigned __int64 v5; // r11
+  unsigned __int64 v6; // rcx
   unsigned __int64 i; // rax
-  __int64 v10; // rdx
-  _QWORD *v11; // rax
-  _QWORD *v12; // r8
-  __int64 v14; // rcx
+  __int64 v8; // rdx
+  _QWORD *v9; // rax
+  _QWORD *v10; // r8
+  __int64 v12; // rcx
 
-  SystemCacheReverseMap = MiGetSystemCacheReverseMap(a1 & 0xFFFFFFFFFFFC0000uLL, a2, a3, a2);
-  v4 = MiSystemCacheVaSubsection(SystemCacheReverseMap);
-  v7 = ((unsigned __int64)(v5 & 0xFFF) + v6 + 4095) >> 12;
-  v8 = *(unsigned int *)(v4 + 44);
-  for ( i = v5 / 4096 - (*(unsigned int *)(v4 + 36) | ((unsigned __int64)(*(_DWORD *)(v4 + 32) & 0xFFC0) << 26));
-        i >= v8;
-        v8 = *(unsigned int *)(v4 + 44) )
+  SystemCacheReverseMap = MiGetSystemCacheReverseMap(a1 & 0xFFFFFFFFFFFC0000uLL);
+  v2 = MiSystemCacheVaSubsection(SystemCacheReverseMap);
+  v5 = ((unsigned __int64)(v3 & 0xFFF) + v4 + 4095) >> 12;
+  v6 = *(unsigned int *)(v2 + 44);
+  for ( i = v3 / 4096 - (*(unsigned int *)(v2 + 36) | ((unsigned __int64)(*(_DWORD *)(v2 + 32) & 0xFFC0) << 26));
+        i >= v6;
+        v6 = *(unsigned int *)(v2 + 44) )
   {
-    v14 = *(unsigned int *)(v4 + 44);
-    v4 = *(_QWORD *)(v4 + 16);
-    i -= v14;
+    v12 = *(unsigned int *)(v2 + 44);
+    v2 = *(_QWORD *)(v2 + 16);
+    i -= v12;
   }
-  v10 = *(_QWORD *)(v4 + 8);
-  v11 = (_QWORD *)(v10 + 8 * i);
-  v12 = (_QWORD *)(v10 + 8 * v8);
-  while ( v7 )
+  v8 = *(_QWORD *)(v2 + 8);
+  v9 = (_QWORD *)(v8 + 8 * i);
+  v10 = (_QWORD *)(v8 + 8 * v6);
+  while ( v5 )
   {
-    if ( v11 >= v12 )
+    if ( v9 >= v10 )
     {
-      v4 = *(_QWORD *)(v4 + 16);
-      v11 = *(_QWORD **)(v4 + 8);
-      v12 = &v11[*(unsigned int *)(v4 + 44)];
+      v2 = *(_QWORD *)(v2 + 16);
+      v9 = *(_QWORD **)(v2 + 8);
+      v10 = &v9[*(unsigned int *)(v2 + 44)];
     }
-    if ( (*v11 & 0x401LL) == 0x400 )
+    if ( (*v9 & 0x401LL) == 0x400 )
     {
       return 1LL;
     }
-    ++v11;
-    --v7;
+    ++v9;
+    --v5;
   }
   return 0LL;
 }

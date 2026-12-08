@@ -38,25 +38,24 @@
  */
 
 // write access to const memory has been detected, the output may be wrong!
-struct tagBWL *__fastcall BuildHwndList(ShellWindowManagement *this, const struct tagWND *a2, __int64 a3, int a4)
+struct tagBWL *__fastcall BuildHwndList(ShellWindowManagement *this, char a2, __int64 a3, int a4)
 {
   __int64 v4; // r15
-  char v7; // bp
-  ShellWindowManagement *v8; // rdi
   struct tagBWL *v9; // rbx
   __int64 v10; // rax
   __int64 v11; // rsi
-  __int64 v12; // rsi
-  __int64 v13; // rsi
-  __int64 v14; // rax
+  int v12; // edx
+  const struct tagWND *v13; // rdx
+  __int64 v14; // rsi
   __int64 v15; // rsi
-  _QWORD *v16; // rax
-  PERESOURCE *v18; // rax
+  __int64 v16; // rax
+  __int64 v17; // rsi
+  struct tagWND *v18; // rdx
+  _QWORD *v19; // rax
+  PERESOURCE *v21; // rax
   __int64 *ThreadWin32Thread; // rax
 
   v4 = 0LL;
-  v7 = (char)a2;
-  v8 = this;
   if ( a4 == 1 && (v9 = pbwlCache) != 0LL )
   {
     pbwlCache = 0LL;
@@ -72,71 +71,69 @@ struct tagBWL *__fastcall BuildHwndList(ShellWindowManagement *this, const struc
     *(_QWORD *)(v10 + 16) = v10 + 280;
   }
   *((_QWORD *)v9 + 3) = a3;
-  for ( *((_QWORD *)v9 + 1) = (char *)v9 + 32; v8; v8 = (ShellWindowManagement *)*((_QWORD *)v8 + 11) )
+  for ( *((_QWORD *)v9 + 1) = (char *)v9 + 32; this; this = (ShellWindowManagement *)*((_QWORD *)this + 11) )
   {
     v11 = *((_QWORD *)v9 + 3);
-    if ( (v7 & 0x10) == 0
-      || (a2 = (const struct tagWND *)*(unsigned int *)(*((_QWORD *)v8 + 5) + 236LL), (unsigned int)((_DWORD)a2 - 1) <= 1)
-      || (_DWORD)a2 == 16 )
+    if ( (a2 & 0x10) == 0
+      || (v12 = *(_DWORD *)(*((_QWORD *)this + 5) + 236LL), (unsigned int)(v12 - 1) <= 1)
+      || v12 == 16 )
     {
-      if ( (v7 & 0x20) == 0
-        || (a2 = (const struct tagWND *)*((_QWORD *)v8 + 5), (*((_BYTE *)a2 + 31) & 0x11) != 0x10)
-        || (*((_BYTE *)a2 + 20) & 0x40) != 0
-        || !ShellWindowManagement::EligibleWindow((ShellWindowManagement **)v8, a2) )
+      if ( (a2 & 0x20) == 0
+        || (v13 = (const struct tagWND *)*((_QWORD *)this + 5), (*((_BYTE *)v13 + 31) & 0x11) != 0x10)
+        || (*((_BYTE *)v13 + 20) & 0x40) != 0
+        || !ShellWindowManagement::EligibleWindow((ShellWindowManagement **)this, v13) )
       {
-        if ( !v11 || v11 == *((_QWORD *)v8 + 2) )
+        if ( !v11 || v11 == *((_QWORD *)this + 2) )
         {
-          this = (ShellWindowManagement *)*((_QWORD *)v9 + 1);
-          *(_QWORD *)this = *(_QWORD *)v8;
-          v12 = *((_QWORD *)v9 + 1) + 8LL;
-          *((_QWORD *)v9 + 1) = v12;
-          if ( v12 == *((_QWORD *)v9 + 2) )
+          **((_QWORD **)v9 + 1) = *(_QWORD *)this;
+          v14 = *((_QWORD *)v9 + 1) + 8LL;
+          *((_QWORD *)v9 + 1) = v14;
+          if ( v14 == *((_QWORD *)v9 + 2) )
           {
-            v13 = v12 - (_QWORD)v9;
-            v14 = UserReAllocPool((__int64)v9, (unsigned int)v13 + 8LL, (unsigned int)v13 + 72LL, 1819767637LL);
-            if ( !v14 )
+            v15 = v14 - (_QWORD)v9;
+            v16 = UserReAllocPool((__int64)v9, (unsigned int)v15 + 8LL, (unsigned int)v15 + 72LL, 1819767637LL);
+            if ( !v16 )
             {
               break;
             }
-            v15 = v14 + v13;
-            v9 = (struct tagBWL *)v14;
-            *(_QWORD *)(v14 + 8) = v15;
-            this = (ShellWindowManagement *)(v15 + 64);
-            *(_QWORD *)(v14 + 16) = v15 + 64;
+            v17 = v16 + v15;
+            v9 = (struct tagBWL *)v16;
+            *(_QWORD *)(v16 + 8) = v17;
+            *(_QWORD *)(v16 + 16) = v17 + 64;
           }
         }
       }
     }
-    if ( (v7 & 1) != 0 )
+    if ( (a2 & 1) != 0 )
     {
-      a2 = (const struct tagWND *)*((_QWORD *)v8 + 14);
-      if ( a2 )
+      v18 = (struct tagWND *)*((_QWORD *)this + 14);
+      if ( v18 )
       {
-        v9 = InternalBuildHwndList(v9, a2, 3);
+        v9 = InternalBuildHwndList(v9, v18, 3);
         if ( *((_QWORD *)v9 + 1) >= *((_QWORD *)v9 + 2) )
         {
           break;
         }
       }
     }
-    if ( (v7 & 2) == 0 )
+    if ( (a2 & 2) == 0 )
     {
       break;
     }
   }
-  v16 = (_QWORD *)*((_QWORD *)v9 + 1);
-  if ( (unsigned __int64)v16 >= *((_QWORD *)v9 + 2) )
+  v19 = (_QWORD *)*((_QWORD *)v9 + 1);
+  if ( (unsigned __int64)v19 >= *((_QWORD *)v9 + 2) )
   {
     Win32FreePool(v9);
     return 0LL;
   }
-  *v16 = 1LL;
-  if ( (v7 & 8) != 0 )
+  *v19 = 1LL;
+  if ( (a2 & 8) != 0 )
   {
     v9 = InternalRebuildHwndListForIMEClass(v9);
   }
-  v18 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(this, a2);
-  if ( !ExIsResourceAcquiredSharedLite(*v18) )
+  v21 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  if ( !ExIsResourceAcquiredSharedLite(*v21) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
   }

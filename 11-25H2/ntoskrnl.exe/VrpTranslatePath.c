@@ -135,7 +135,7 @@ __int64 __fastcall VrpTranslatePath(
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v14 = KeAbPreAcquire((__int64)(v10 + 2), 0LL, 0LL);
+    v14 = KeAbPreAcquire((__int64)(v10 + 2), 0LL);
     if ( _InterlockedCompareExchange64(v10 + 2, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v10 + 2, 0, v14, (__int64)(v10 + 2));
@@ -527,7 +527,7 @@ LABEL_52:
     ExfReleasePushLockShared(v10 + 2);
   }
   KeAbPostRelease((ULONG_PTR)(v10 + 2));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( v10 && v10 != Object )
   {
     ObfDereferenceObjectWithTag(v10, 'geRV');

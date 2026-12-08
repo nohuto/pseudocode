@@ -16,63 +16,61 @@
 _QWORD *__fastcall HostedApplicationExperienceManager::GetContextForView(__int64 a1, _QWORD *a2)
 {
   __int64 v2; // rbx
-  __int64 *v4; // rax
-  _QWORD *v5; // rcx
-  _QWORD *v6; // rax
-  _QWORD *v7; // r8
-  struct IUnknown *v8; // r9
+  _QWORD *v4; // rcx
+  _QWORD *v5; // rax
+  _QWORD *v6; // r8
+  struct IUnknown *v7; // r9
+  _QWORD *v8; // rax
   _QWORD *v9; // rax
-  _QWORD *v10; // rax
-  int v11; // ebx
-  _QWORD *v12; // rdx
-  int v13; // r9d
-  _QWORD v15[2]; // [rsp+28h] [rbp-30h] BYREF
-  _QWORD v16[4]; // [rsp+38h] [rbp-20h] BYREF
-  __int64 v17; // [rsp+60h] [rbp+8h] BYREF
-  _QWORD *v18; // [rsp+68h] [rbp+10h] BYREF
-  __int64 v19; // [rsp+70h] [rbp+18h] BYREF
+  int v10; // ebx
+  _QWORD *v11; // rdx
+  int v12; // r9d
+  _QWORD v14[2]; // [rsp+28h] [rbp-30h] BYREF
+  _QWORD v15[4]; // [rsp+38h] [rbp-20h] BYREF
+  __int64 v16; // [rsp+60h] [rbp+8h] BYREF
+  _QWORD *v17; // [rsp+68h] [rbp+10h] BYREF
+  __int64 v18; // [rsp+70h] [rbp+18h] BYREF
 
-  v18 = a2;
+  v17 = a2;
   v2 = a1 + 216;
-  v4 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         a1 + 216,
-         &v17);
-  v6 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-         v5,
-         &v19,
-         *v4);
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    a1 + 216,
+    &v16);
+  v5 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+         v4,
+         &v18);
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_std::shared_ptr_HostedApplicationExperienceManager::HostedApplicationActivationContext_________lambda_3480cd318d44c22fc68e2dcb317f3c35___(
-    &v18,
-    (_QWORD *)*v6,
-    v7,
-    v8);
-  v9 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    &v17,
+    (_QWORD *)*v5,
+    v6,
+    v7);
+  v8 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
          v2,
-         &v17);
-  if ( v18 == (_QWORD *)*v9 )
+         &v16);
+  if ( v17 == (_QWORD *)*v8 )
   {
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v16);
-    v11 = 1;
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v15);
+    v10 = 1;
   }
   else
   {
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v15);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v14);
     std::_Ptr_base<SplashScreen::CSplashScreenConfiguration>::_Copy_construct_from<SplashScreen::CSplashScreenConfiguration>(
-      v15,
-      v12);
-    v11 = 0;
-    v10 = v15;
+      v14,
+      v11);
+    v10 = 0;
+    v9 = v14;
   }
   std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>(
     a2,
-    v10);
-  if ( v13 )
+    v9);
+  if ( v12 )
+  {
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v14);
+  }
+  if ( v10 )
   {
     std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v15);
-  }
-  if ( v11 )
-  {
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v16);
   }
   return a2;
 }

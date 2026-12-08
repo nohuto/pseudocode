@@ -28,7 +28,7 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(
   int v13; // eax
   __int16 v14; // ax
   int v15; // ecx
-  unsigned int v16; // eax
+  int v16; // eax
   int v17; // eax
   ULONGLONG v18; // r10
   int v19; // r9d
@@ -185,11 +185,7 @@ void __fastcall EtwTimLogProhibitChildProcessCreation(
   v34 = v14;
   v73 = 0;
   v16 = EtwpTiFillProcessIdentity(v74, a2, &v38);
-  v17 = EtwpTiFillThreadIdentity(
-          (_QWORD *)&UserData + 2 * v16 + 8,
-          (__int64)KeGetCurrentThread(),
-          16LL * (v16 + 4),
-          v16);
+  v17 = EtwpTiFillThreadIdentity(&UserData.Ptr + 2 * (unsigned int)(v16 + 4), (__int64)KeGetCurrentThread());
   v20 = v17 + v19;
   if ( p_DestinationString && p_DestinationString->Length )
   {

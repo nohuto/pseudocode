@@ -21,14 +21,10 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::vector
   *a2 = 0LL;
   winrt::impl::root_implements<winrt::iterable_base<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Uri,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Uri>>::abi_guard::abi_guard(
     &v8,
-    (a1 - 16) & ((unsigned __int128)-(__int128)a1 >> 64),
-    a1 - 16,
-    a1);
+    (a1 - 16) & ((unsigned __int128)-(__int128)a1 >> 64));
   v5 = winrt::iterable_base<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Uri,winrt::impl::collection_version>::iterator::Current(
          (_QWORD *)(v4 & -(__int64)(v3 != 0)),
-         &v8,
-         v4,
-         -v3);
+         &v8);
   v6 = *v5;
   *v5 = 0LL;
   *a2 = v6;

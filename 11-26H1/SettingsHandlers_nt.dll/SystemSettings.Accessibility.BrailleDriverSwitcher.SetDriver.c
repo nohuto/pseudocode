@@ -22,16 +22,13 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleDriverSwitcher::SetDriv
   _DWORD *v7; // rdi
   __int64 v8; // rax
   __int64 v9; // rdx
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  wil::details::in1diag3 *v12; // r9
-  __int64 v14; // [rsp+30h] [rbp-78h] BYREF
-  void *v15[2]; // [rsp+38h] [rbp-70h] BYREF
-  _BYTE v16[32]; // [rsp+48h] [rbp-60h] BYREF
-  __int64 v17; // [rsp+68h] [rbp-40h]
-  void *retaddr; // [rsp+A8h] [rbp+0h]
+  wil::details::in1diag3 *v10; // r9
+  __int64 v12; // [rsp+30h] [rbp-78h] BYREF
+  void *v13[2]; // [rsp+38h] [rbp-70h] BYREF
+  _BYTE v14[32]; // [rsp+48h] [rbp-60h] BYREF
+  __int64 v15; // [rsp+68h] [rbp-40h]
 
-  v17 = a2;
+  v15 = a2;
   v6 = operator new(48LL);
   v7 = operator new(80LL);
   *(_OWORD *)v7 = 0LL;
@@ -41,29 +38,25 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleDriverSwitcher::SetDriv
   std::_Construct_in_place<std::function<void (enum SystemSettings::Accessibility::BrailleInstallationStatus,long)>,std::function<void (enum SystemSettings::Accessibility::BrailleInstallationStatus,long)>>(
     (__int64)(v7 + 4),
     a3);
-  v8 = std::wstring::wstring((__int64)v16, a2);
+  v8 = std::wstring::wstring((__int64)v14, a2);
   std::wstring::wstring((__int64)v6, v8);
   v6[4] = v7 + 4;
   v6[5] = v7;
   std::wstring::_Tidy_deallocate(v9);
-  v14 = 0LL;
-  v15[0] = CreateThread(0LL, 0LL, SystemSettings::Accessibility::BrailleDriverSwitcher::ThreadProc, v6, 0, 0LL);
+  v12 = 0LL;
+  v13[0] = CreateThread(0LL, 0LL, SystemSettings::Accessibility::BrailleDriverSwitcher::ThreadProc, v6, 0, 0LL);
   wil::unique_any_t<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>::operator=(
     a1,
-    v15);
-  wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(v15);
-  if ( wil::operator==<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>(
-         a1,
-         v10,
-         v11,
-         retaddr) )
+    v13);
+  wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(v13);
+  if ( wil::operator==<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>(a1) )
   {
     wil::details::in1diag3::Throw_GetLastError(
-      v12,
+      v10,
       (void *)0x25,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\brailledriverswitcher.cpp",
-      (const char *)v12);
+      (const char *)v10);
   }
-  std::unique_ptr__anonymous_namespace_::ThreadParams_std::default_delete__anonymous_namespace_::ThreadParams___::_unique_ptr__anonymous_namespace_::ThreadParams_std::default_delete__anonymous_namespace_::ThreadParams____0(&v14);
+  std::unique_ptr__anonymous_namespace_::ThreadParams_std::default_delete__anonymous_namespace_::ThreadParams___::_unique_ptr__anonymous_namespace_::ThreadParams_std::default_delete__anonymous_namespace_::ThreadParams____0(&v12);
   return std::wstring::_Tidy_deallocate(a2);
 }

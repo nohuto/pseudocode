@@ -29,42 +29,38 @@ char __fastcall IppForwardPackets(
         int *a8,
         _DWORD *a9)
 {
-  __int64 v13; // rax
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  int v16; // ebx
+  int v13; // ebx
   unsigned int PacketCount; // eax
-  __int64 v19; // r9
-  int v20; // eax
-  int v21; // edx
+  __int64 v16; // r9
+  int v17; // eax
+  int v18; // edx
   int InterfaceScopeZoneInline; // eax
-  int v23; // r8d
-  unsigned int *v24; // rax
-  __int64 v25; // rax
-  char v26; // dl
-  char v27; // dl
-  bool v28; // zf
-  __int64 v29; // rcx
-  int v30; // eax
-  _QWORD v31[18]; // [rsp+30h] [rbp-59h] BYREF
+  int v20; // r8d
+  unsigned int *v21; // rax
+  __int64 v22; // rax
+  char v23; // dl
+  char v24; // dl
+  bool v25; // zf
+  __int64 v26; // rcx
+  int v27; // eax
+  _QWORD v28[18]; // [rsp+30h] [rbp-59h] BYREF
   void *Buf2; // [rsp+E8h] [rbp+5Fh]
 
   Buf2 = *(void **)(a4 + 240);
-  memset(v31, 0, 0x58uLL);
+  memset(v28, 0, 0x58uLL);
   *a9 = -536850433;
-  v16 = 0;
+  v13 = 0;
   if ( !IppForwardingAllowed(a1, (__int64)a2, a4, a6, a8) )
   {
     *a9 = -536854271;
     return 0;
   }
-  LODWORD(v13) = HIDWORD(KeGetPcr()[1].LockArray);
-  PacketCount = IppGetPacketCount(*(_QWORD **)(a4 + 8), v14, v15, *(_QWORD *)(a1 + 20232) + 192 * v13);
-  *(_QWORD *)(v19 + 16) += PacketCount;
-  v20 = (*(__int64 (__fastcall **)(_QWORD))(a1 + 168))(*(_QWORD *)(a4 + 256));
-  IppGetInterfaceScopeZoneInline(a2, v20);
-  InterfaceScopeZoneInline = IppGetInterfaceScopeZoneInline((unsigned int *)a3, v21);
-  if ( v23 != InterfaceScopeZoneInline )
+  PacketCount = IppGetPacketCount(*(_QWORD **)(a4 + 8));
+  *(_QWORD *)(v16 + 16) += PacketCount;
+  v17 = (*(__int64 (__fastcall **)(_QWORD))(a1 + 168))(*(_QWORD *)(a4 + 256));
+  IppGetInterfaceScopeZoneInline(a2, v17);
+  InterfaceScopeZoneInline = IppGetInterfaceScopeZoneInline((unsigned int *)a3, v18);
+  if ( v20 != InterfaceScopeZoneInline )
   {
     *a8 = 8;
 LABEL_7:
@@ -76,63 +72,63 @@ LABEL_7:
     *a8 = 128;
     goto LABEL_7;
   }
-  v24 = a2;
+  v21 = a2;
   if ( a2 == (unsigned int *)a3 && !a6 && *(_DWORD *)a5 == 1701736521 )
   {
-    v25 = *(_QWORD *)(a3 + 48);
-    if ( *(_DWORD *)(v25 + 16) == 3 )
+    v22 = *(_QWORD *)(a3 + 48);
+    if ( *(_DWORD *)(v22 + 16) == 3 )
     {
-      LOBYTE(v16) = memcmp((const void *)(a5 + 136), Buf2, *(unsigned __int16 *)(*(_QWORD *)(a1 + 16) + 6LL)) == 0;
-      *a8 = v16 != 0 ? 129 : 7;
+      LOBYTE(v13) = memcmp((const void *)(a5 + 136), Buf2, *(unsigned __int16 *)(*(_QWORD *)(a1 + 16) + 6LL)) == 0;
+      *a8 = v13 != 0 ? 129 : 7;
       goto LABEL_7;
     }
-    if ( (*(_DWORD *)(v25 + 36) & 0x20) != 0 && *(_DWORD *)(a4 + 248) == 1 && (*(_BYTE *)(a3 + 413) & 1) != 0 )
+    if ( (*(_DWORD *)(v22 + 36) & 0x20) != 0 && *(_DWORD *)(a4 + 248) == 1 && (*(_BYTE *)(a3 + 413) & 1) != 0 )
     {
       IppSendRedirect(a4, a5);
     }
-    v24 = a2;
+    v21 = a2;
   }
   if ( a7 && a5 && *(_DWORD *)a5 == 1701736521 )
   {
     *a8 = 2;
     goto LABEL_7;
   }
-  v26 = *(_BYTE *)(a4 + 176) >> 4;
-  v31[0] = v24;
-  v27 = v26 & 1;
-  if ( v27 )
+  v23 = *(_BYTE *)(a4 + 176) >> 4;
+  v28[0] = v21;
+  v24 = v23 & 1;
+  if ( v24 )
   {
-    LODWORD(v31[1]) = 0;
+    LODWORD(v28[1]) = 0;
   }
   else
   {
-    LODWORD(v31[1]) = *(_DWORD *)(*(_QWORD *)(a4 + 216) + 24LL);
+    LODWORD(v28[1]) = *(_DWORD *)(*(_QWORD *)(a4 + 216) + 24LL);
   }
-  BYTE4(v31[1]) = v27;
-  v31[2] = a3;
+  BYTE4(v28[1]) = v24;
+  v28[2] = a3;
   if ( a5 && *(_DWORD *)a5 == 1701736521 )
   {
-    LODWORD(v31[3]) = *(_DWORD *)(*(_QWORD *)(a5 + 16) + 24LL);
+    LODWORD(v28[3]) = *(_DWORD *)(*(_QWORD *)(a5 + 16) + 24LL);
   }
   else
   {
-    LODWORD(v31[3]) = 0;
+    LODWORD(v28[3]) = 0;
   }
-  if ( a6 || !a5 || (v28 = *(_DWORD *)a5 == 1634496585, BYTE4(v31[3]) = 1, !v28) )
+  if ( a6 || !a5 || (v25 = *(_DWORD *)a5 == 1634496585, BYTE4(v28[3]) = 1, !v25) )
   {
-    BYTE4(v31[3]) = 0;
+    BYTE4(v28[3]) = 0;
   }
-  v29 = *(unsigned int *)(a1 + 24);
-  v31[4] = *(_QWORD *)(a4 + 256);
-  v31[5] = Buf2;
-  LODWORD(v31[6]) = *(_DWORD *)(a4 + 248);
-  v31[8] = *(_QWORD *)(a4 + 8);
-  v31[7] = a5;
-  v30 = IppInspectForwardedPacket(v29, v31, 1701736521LL);
-  if ( v30 >= 1 )
+  v26 = *(unsigned int *)(a1 + 24);
+  v28[4] = *(_QWORD *)(a4 + 256);
+  v28[5] = Buf2;
+  LODWORD(v28[6]) = *(_DWORD *)(a4 + 248);
+  v28[8] = *(_QWORD *)(a4 + 8);
+  v28[7] = a5;
+  v27 = IppInspectForwardedPacket(v26, v28, 1701736521LL);
+  if ( v27 >= 1 )
   {
     *a9 = -536854270;
-    if ( (unsigned int)(v30 - 1) <= 1 )
+    if ( (unsigned int)(v27 - 1) <= 1 )
     {
       *(_DWORD *)(*(_QWORD *)(a4 + 8) + 140LL) = -1073741285;
     }
@@ -140,13 +136,13 @@ LABEL_7:
     {
       *a8 = 257;
     }
-    if ( v30 != 3 )
+    if ( v27 != 3 )
     {
       *a8 = 9;
     }
     return 0;
   }
-  if ( !IppForwardPacketsPostInspection(a1, a3, (_DWORD *)a5, a4) )
+  if ( !IppForwardPacketsPostInspection((int *)a1, a3, (_DWORD *)a5, a4) )
   {
     *a9 = -536854269;
     *a8 = 255;

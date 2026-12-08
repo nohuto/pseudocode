@@ -12,9 +12,8 @@
  *     RtlLengthSecurityDescriptorStrict
  */
 
-__int64 __fastcall CmpTraceSecurityChanging(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
+__int64 __fastcall CmpTraceSecurityChanging(__int64 a1, __int64 a2, int a3, __int64 a4, __int64 a5)
 {
-  int v7; // r13d
   int v8; // eax
   UNICODE_STRING *v9; // rdi
   unsigned int v10; // ebx
@@ -45,8 +44,7 @@ __int64 __fastcall CmpTraceSecurityChanging(__int64 a1, __int64 a2, __int64 a3, 
   _DWORD v36[2]; // [rsp+E8h] [rbp+7h] BYREF
 
   FullString[0] = 0LL;
-  v7 = a3;
-  v8 = CmpConstructNameWithStatus(a1, FullString, a3);
+  v8 = CmpConstructNameWithStatus(a1, FullString);
   v9 = (UNICODE_STRING *)FullString[0];
   v10 = v8;
   if ( v8 >= 0 )
@@ -86,7 +84,7 @@ __int64 __fastcall CmpTraceSecurityChanging(__int64 a1, __int64 a2, __int64 a3, 
         v34 = v15;
         v36[1] = 0;
         v25 = a2;
-        LODWORD(FullString[0]) = v7;
+        LODWORD(FullString[0]) = a3;
         v28 = 4LL;
         v31 = a4;
         v35 = a5;

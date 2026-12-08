@@ -28,19 +28,18 @@ NTSTATUS CmCallbackGetKeyObjectIDEx(
   __int64 v8; // r9
   __int64 v9; // rdi
   NTSTATUS started; // ebx
-  __int64 v11; // r8
-  const UNICODE_STRING *v13; // [rsp+20h] [rbp-41h] BYREF
-  __int128 v14; // [rsp+28h] [rbp-39h] BYREF
+  const UNICODE_STRING *v12; // [rsp+20h] [rbp-41h] BYREF
+  __int128 v13; // [rsp+28h] [rbp-39h] BYREF
   PPRIVILEGE_SET Privileges[2]; // [rsp+38h] [rbp-29h]
-  __int128 v16; // [rsp+48h] [rbp-19h] BYREF
-  _OWORD v17[3]; // [rsp+58h] [rbp-9h] BYREF
+  __int128 v15; // [rsp+48h] [rbp-19h] BYREF
+  _OWORD v16[3]; // [rsp+58h] [rbp-9h] BYREF
 
-  v16 = 0LL;
-  memset(v17, 0, sizeof(v17));
-  CmpInitializeThreadInfo((__int64)&v16, Object, ObjectID, Cookie);
+  v15 = 0LL;
+  memset(v16, 0, sizeof(v16));
+  CmpInitializeThreadInfo((__int64)&v15);
+  v12 = 0LL;
   v13 = 0LL;
-  v14 = 0LL;
-  WORD1(v14) = -1;
+  WORD1(v13) = -1;
   *(_OWORD *)Privileges = 0LL;
   if ( !Object || *(_DWORD *)Object != 1803104306 || !v8 || Flags )
   {
@@ -58,25 +57,25 @@ NTSTATUS CmCallbackGetKeyObjectIDEx(
   }
   if ( (v9 & 1) == 0 )
   {
-    CmpAttachToRegistryProcess((__int64)v17);
+    CmpAttachToRegistryProcess((__int64)v16);
     CmpLockRegistry();
-    started = CmpStartKcbStackForTopLayerKcb((__int64)&v14, v9);
+    started = CmpStartKcbStackForTopLayerKcb((__int64)&v13, v9);
     if ( started >= 0 )
     {
-      CmpLockKcbStackShared((__int64)&v14);
-      if ( *(_QWORD *)(v9 + 80) && (int)CmpConstructNameWithStatus(v9, &v13, v11) >= 0 )
+      CmpLockKcbStackShared((__int64)&v13);
+      if ( *(_QWORD *)(v9 + 80) && (int)CmpConstructNameWithStatus(v9, &v12) >= 0 )
       {
         started = 0;
-        *ObjectName = v13;
+        *ObjectName = v12;
       }
       else
       {
         started = STATUS_INSUFFICIENT_RESOURCES;
       }
-      CmpUnlockKcbStack((__int64)&v14);
+      CmpUnlockKcbStack((__int64)&v13);
     }
     CmpUnlockRegistry();
-    CmpDetachFromRegistryProcess((__int64 *)v17);
+    CmpDetachFromRegistryProcess((__int64 *)v16);
   }
   else
   {
@@ -88,6 +87,6 @@ LABEL_15:
   {
     CmSiFreeMemory(Privileges[1]);
   }
-  CmCleanupThreadInfo((__int64 *)&v16);
+  CmCleanupThreadInfo((__int64 *)&v15);
   return started;
 }

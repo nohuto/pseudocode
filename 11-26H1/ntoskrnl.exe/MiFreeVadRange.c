@@ -41,11 +41,10 @@ __int64 __fastcall MiFreeVadRange(
   int v19; // esi
   _BYTE *v20; // r14
   int v21; // r12d
-  __int64 v22; // r8
-  int v23; // [rsp+60h] [rbp+8h] BYREF
+  int v22; // [rsp+60h] [rbp+8h] BYREF
 
   v8 = P;
-  v23 = 0;
+  v22 = 0;
   if ( P )
   {
     *(_QWORD *)P = 0LL;
@@ -54,20 +53,16 @@ __int64 __fastcall MiFreeVadRange(
   {
     goto LABEL_45;
   }
-  if ( a3 != (*(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32)) )
+  if ( a3 != (*(unsigned int *)(a1 + 24) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 32) << 32))
+    || a4 != (*(unsigned int *)(a1 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a1 + 33) << 32)) )
   {
     return 3221225496LL;
   }
-  v22 = *(unsigned int *)(a1 + 28);
-  if ( a4 != (v22 | ((unsigned __int64)*(unsigned __int8 *)(a1 + 33) << 32)) )
-  {
-    return 3221225496LL;
-  }
-  result = MiCanDeleteEnclave(a1, v8, v22);
+  result = MiCanDeleteEnclave(a1, v8);
   if ( (int)result >= 0 )
   {
 LABEL_45:
-    result = MiPrepareVadDelete(a1, a2, a3, a4, &v23);
+    result = MiPrepareVadDelete(a1, a2, a3, a4, &v22);
     if ( (int)result >= 0 )
     {
       v13 = BugCheckParameter4;
@@ -75,7 +70,7 @@ LABEL_45:
       v15 = a3 << 12;
       v16 = (a4 << 12) | 0xFFF;
       P = 0LL;
-      if ( !v23 )
+      if ( !v22 )
       {
         if ( a6 )
         {
@@ -136,7 +131,7 @@ LABEL_17:
         }
         MiLockNestedVad((__int64)v14);
       }
-      v19 = MiDeletePartialVad(a1, v15, v16, v23, (ULONG_PTR)v14);
+      v19 = MiDeletePartialVad(a1, v15, v16, v22, (ULONG_PTR)v14);
       if ( v19 >= 0 )
       {
         goto LABEL_17;

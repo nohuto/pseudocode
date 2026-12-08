@@ -22,9 +22,8 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wistd::unique_ptr<A
   __int64 v7; // rsi
   __int64 v8; // rbx
   __int64 v9; // rsi
-  __int64 i; // rax
-  __int64 v11; // rax
-  __int64 v12; // rdx
+  __int64 v10; // rax
+  __int64 v11; // rdx
   _QWORD *result; // rax
 
   v6 = case_insensitive_hash::operator()((__int64)a1, a3);
@@ -38,10 +37,11 @@ LABEL_7:
   else
   {
     v9 = *(_QWORD *)(v7 + 16 * (v6 & a1[6]));
-    for ( i = std::wstring::c_str(v8 + 16); ; i = std::wstring::c_str(v8 + 16) )
+    while ( 1 )
     {
-      v11 = std::wstring::c_str(a3, i);
-      if ( !(unsigned int)_o__wcsicmp(v11, v12) )
+      std::wstring::c_str(v8 + 16);
+      v10 = std::wstring::c_str(a3);
+      if ( !(unsigned int)_o__wcsicmp(v10, v11) )
       {
         break;
       }

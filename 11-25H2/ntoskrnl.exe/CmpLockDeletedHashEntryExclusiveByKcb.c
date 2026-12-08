@@ -25,7 +25,7 @@ char __fastcall CmpLockDeletedHashEntryExclusiveByKcb(ULONG_PTR BugCheckParamete
                           + 24
                           * ((unsigned int)(*(_DWORD *)(v2 + 1672) - 1) & ((unsigned int)(101027
                                                                                         * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9))));
-  v4 = KeAbPreAcquire((__int64)v3, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)v3, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

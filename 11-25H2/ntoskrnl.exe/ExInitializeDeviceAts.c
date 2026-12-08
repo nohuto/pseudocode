@@ -67,7 +67,7 @@ LABEL_18:
       return Interface;
     }
     v4 = 1;
-    v7 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL, 0LL);
+    v7 = KeAbPreAcquire((__int64)&ExpAtsSvmDeviceListLock, 0LL);
     v8 = _interlockedbittestandset64((volatile signed __int32 *)&ExpAtsSvmDeviceListLock, 0LL);
     v9 = v7;
     if ( v8 )

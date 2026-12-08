@@ -24,26 +24,24 @@ __int64 __fastcall xxxRecreateSmallIcons(struct tagWND *a1)
   char v6; // di
   __int64 result; // rax
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 *v11[2]; // [rsp+20h] [rbp-38h] BYREF
-  __int128 v12; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v13; // [rsp+40h] [rbp-18h]
+  __int64 *v9[2]; // [rsp+20h] [rbp-38h] BYREF
+  __int128 v10; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v11; // [rsp+40h] [rbp-18h]
 
-  SmartObjStackRefBase<tagCLS>::Init(v11, *((_QWORD *)a1 + 17));
-  v3 = (unsigned int)DestroyClassSmIcon(v11) && *(_QWORD *)(*((_QWORD *)a1 + 17) + 80LL);
-  SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)v11, v2);
+  SmartObjStackRefBase<tagCLS>::Init(v9, *((_QWORD *)a1 + 17));
+  v3 = (unsigned int)DestroyClassSmIcon(v9) && *(_QWORD *)(*((_QWORD *)a1 + 17) + 80LL);
+  SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)v9, v2);
   if ( v3 )
   {
     v4 = *((_QWORD *)a1 + 17);
-    v12 = 0LL;
-    v13 = 0LL;
-    if ( (unsigned int)ClassLock(v4, &v12) )
+    v10 = 0LL;
+    v11 = 0LL;
+    if ( (unsigned int)ClassLock(v4, &v10) )
     {
-      SmartObjStackRefBase<tagCLS>::Init(v11, *((_QWORD *)a1 + 17));
-      xxxCreateClassSmIcon((__int64 *)v11);
-      SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)v11, v5);
-      ClassUnlock(*((struct _CALLPROCDATA ***)a1 + 17), &v12);
+      SmartObjStackRefBase<tagCLS>::Init(v9, *((_QWORD *)a1 + 17));
+      xxxCreateClassSmIcon((__int64 *)v9);
+      SmartObjStackRefBase<tagCLS>::~SmartObjStackRefBase<tagCLS>((__int64 *)v9, v5);
+      ClassUnlock(*((struct _CALLPROCDATA ***)a1 + 17), &v10);
     }
   }
   v6 = *(_BYTE *)(*((_QWORD *)a1 + 5) + 23LL) & 0x20;
@@ -54,7 +52,7 @@ __int64 __fastcall xxxRecreateSmallIcons(struct tagWND *a1)
   result = IsToplevelWindowDesktopComposed((__int64)a1);
   if ( (_DWORD)result )
   {
-    return SendDwmIconChange(a1, v8, v9, v10);
+    return SendDwmIconChange(a1, v8);
   }
   return result;
 }

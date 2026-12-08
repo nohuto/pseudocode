@@ -22,7 +22,7 @@ __int64 __fastcall MiWriteValidPteNewPage(__int64 *a1, __int64 a2, int a3)
   unsigned __int64 v8; // rdx
   __int64 result; // rax
   int v10; // eax
-  unsigned __int64 v11; // [rsp+38h] [rbp+10h] BYREF
+  unsigned __int64 v11; // [rsp+38h] [rbp+10h]
 
   PteShadow = *a1;
   v5 = a2;
@@ -36,7 +36,7 @@ __int64 __fastcall MiWriteValidPteNewPage(__int64 *a1, __int64 a2, int a3)
   v11 = v8;
   if ( !a3 && (unsigned __int64)v6 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v6 <= 0xFFFFF6FB7DBED7F8uLL )
   {
-    v10 = MiSanitizeShadowPxe(0LL, (__int64)&v11);
+    v10 = MiSanitizeShadowPxe();
     v8 = v11;
     v7 = v10;
   }
@@ -63,7 +63,7 @@ __int64 __fastcall MiWriteValidPteNewPage(__int64 *a1, __int64 a2, int a3)
   }
   if ( v7 )
   {
-    return MiWritePteShadow((__int64)v6, v8);
+    return MiWritePteShadow((__int64)v6);
   }
   return result;
 }

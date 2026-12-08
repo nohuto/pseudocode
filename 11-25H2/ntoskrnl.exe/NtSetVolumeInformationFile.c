@@ -155,7 +155,7 @@ NTSTATUS __stdcall NtSetVolumeInformationFile(
       v22 = KeGetCurrentThread();
       --v22->KernelApcDisable;
       v23 = (volatile __int32 *)SiloContext;
-      v24 = (char *)KeAbPreAcquire((__int64)SiloContext + 128, 0LL, 0LL);
+      v24 = (char *)KeAbPreAcquire((__int64)SiloContext + 128, 0LL);
       v40[0] = 0;
       if ( _InterlockedExchange(v23 + 29, 1) )
       {

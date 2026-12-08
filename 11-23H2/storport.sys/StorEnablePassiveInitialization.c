@@ -7,12 +7,12 @@
  *     WPP_SF_
  */
 
-char __fastcall StorEnablePassiveInitialization(__int64 a1, __int64 a2, __int64 a3)
+char __fastcall StorEnablePassiveInitialization(__int64 a1)
 {
   _DWORD *Adapter; // rax
-  __int64 v4; // r9
+  __int64 v2; // r9
 
-  Adapter = RaidpPortGetAdapter(a1, a2, a3, a2);
+  Adapter = RaidpPortGetAdapter(a1);
   if ( !Adapter )
   {
     return 0;
@@ -29,6 +29,6 @@ char __fastcall StorEnablePassiveInitialization(__int64 a1, __int64 a2, __int64 
     }
     return 0;
   }
-  *((_QWORD *)Adapter + 533) = v4;
+  *((_QWORD *)Adapter + 533) = v2;
   return 1;
 }

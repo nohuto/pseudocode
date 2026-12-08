@@ -28,7 +28,7 @@ __int64 __fastcall AlpcpEnterStateChangeEventMessageLog(__int64 a1)
   __int64 *v13; // rax
   _UNKNOWN *retaddr; // [rsp+28h] [rbp+0h]
 
-  v2 = KeAbPreAcquire((__int64)&AlpcpMessageLogLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&AlpcpMessageLogLock, 0LL);
   v3 = _interlockedbittestandset64((volatile signed __int32 *)&AlpcpMessageLogLock, 0LL);
   v4 = v2;
   if ( v3 )

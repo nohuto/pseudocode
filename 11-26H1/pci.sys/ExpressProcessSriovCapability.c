@@ -47,6 +47,6 @@ __int64 __fastcall ExpressProcessSriovCapability(__int64 a1)
   *(_WORD *)(a1 + 410) = v13;
   PciReadDeviceConfig(v7, (unsigned __int8 *)(a1 + 404), v8, 2u);
   PciReadDeviceConfig(*(_QWORD *)(a1 + 8), (unsigned __int8 *)(a1 + 406), *v3 + 22, 2u);
-  PciEtwLogDeviceSriovCapability(*(_QWORD *)(a1 + 8), 0LL);
+  PciEtwLogDeviceSriovCapability(*(_QWORD *)(a1 + 8));
   return 0LL;
 }

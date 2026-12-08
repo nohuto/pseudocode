@@ -332,7 +332,7 @@ LABEL_16:
         {
           v61 = *(_BYTE *)(v16 + 35) & 1;
         }
-        v27 = xxxSwpActivate(v19, v61, *(_BYTE *)(v16 + 35) & 1);
+        v27 = xxxSwpActivate(v19, v61);
       }
       if ( v26 )
       {

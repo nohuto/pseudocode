@@ -26,7 +26,7 @@ char *__fastcall RtlpLocateTargetContextExExtendedFeature<CUmaMemoryAccessors>(
   if ( ((SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledUserVisibleSupervisorFeatures) & (1LL << a2)) != 0
     && (SharedUserData.XState.ControlFlags & 0xFFFFFFF8) == 0 )
   {
-    TargetContext = RtlpLocateTargetContextExXStateChunk<CUmaMemoryAccessors>(a1, (__int64)a1);
+    TargetContext = RtlpLocateTargetContextExXStateChunk<CUmaMemoryAccessors>(a1);
     if ( TargetContext )
     {
       if ( a5 < 0x7FFFFFFF0000LL )

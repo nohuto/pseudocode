@@ -16,17 +16,15 @@
 void __fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChatIris::~MeetAndChatIris(
         winrt::Windows::Internal::Shell::implementation::MeetAndChatIris *this)
 {
-  __int64 v2; // r8
-  _QWORD **v3; // rcx
+  _QWORD **v2; // rcx
 
   wil::com_ptr_t<tip2::details::merged_data<MeetAndChatManagerTip::_tip_IrisContentLoadedTest,MeetAndChatManagerTip::_tip_IrisContentLoadedTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<MeetAndChatManagerTip::_tip_IrisContentLoadedTest,MeetAndChatManagerTip::_tip_IrisContentLoadedTest>,wil::err_returncode_policy>((volatile signed __int32 **)this + 17);
-  v3 = (_QWORD **)*((_QWORD *)this + 14);
-  if ( v3 )
+  v2 = (_QWORD **)*((_QWORD *)this + 14);
+  if ( v2 )
   {
     std::_Destroy_range<std::allocator<winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp>>>(
-      v3,
-      *((_QWORD *)this + 15),
-      v2);
+      v2,
+      *((_QWORD ***)this + 15));
     std::_Deallocate<16>(
       *((void **)this + 14),
       (struct std::nothrow_t *)((*((_QWORD *)this + 16) - *((_QWORD *)this + 14)) & 0xFFFFFFFFFFFFFFF8uLL));

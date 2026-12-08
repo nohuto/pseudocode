@@ -11,14 +11,13 @@
 
 char HalpAcquireCmosSpinLockAndWait()
 {
-  __int64 v0; // r8
-  unsigned int v1; // ebx
-  __int64 v2; // rcx
+  int v0; // ebx
+  int v1; // ecx
   char result; // al
 
   HalpAcquireCmosSpinLock(0);
+  v0 = 0;
   v1 = 0;
-  v2 = 0LL;
   __outbyte(0x70u, 0xAu);
   while ( 1 )
   {
@@ -27,17 +26,17 @@ char HalpAcquireCmosSpinLockAndWait()
     {
       break;
     }
-    if ( (_DWORD)v2 == 99 )
+    if ( v1 == 99 )
     {
-      v1 = 0;
-      HalpReleaseCmosSpinLock(v2, 113LL, v0);
+      v0 = 0;
+      HalpReleaseCmosSpinLock();
       HalpAcquireCmosSpinLock(0);
     }
     else
     {
-      ++v1;
+      ++v0;
     }
-    v2 = v1;
+    v1 = v0;
     __outbyte(0x70u, 0xAu);
   }
   return result;

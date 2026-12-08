@@ -17,8 +17,6 @@
 void __fastcall TouchEdgeGestureManager::~TouchEdgeGestureManager(TouchEdgeGestureManager *this)
 {
   __int64 *v2; // rcx
-  __int64 v3; // rdx
-  __int64 v4; // r8
 
   *(_QWORD *)this = &TouchEdgeGestureManager::`vftable'{for `winrt::impl::producer_convert<TouchEdgeGestureManager,ITouchEdgeGesture,void>'};
   *((_QWORD *)this + 1) = &TouchEdgeGestureManager::`vftable'{for `winrt::impl::producer_convert<TouchEdgeGestureManager,IGameFocusEvents,void>'};
@@ -65,8 +63,5 @@ void __fastcall TouchEdgeGestureManager::~TouchEdgeGestureManager(TouchEdgeGestu
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 5);
   }
-  winrt::impl::root_implements<TouchEdgeGestureManager,winrt::Windows::Foundation::IInspectable,ITouchEdgeGesture,IGameFocusEvents>::~root_implements<TouchEdgeGestureManager,winrt::Windows::Foundation::IInspectable,ITouchEdgeGesture,IGameFocusEvents>(
-    (__int64)this + 24,
-    v3,
-    v4);
+  winrt::impl::root_implements<TouchEdgeGestureManager,winrt::Windows::Foundation::IInspectable,ITouchEdgeGesture,IGameFocusEvents>::~root_implements<TouchEdgeGestureManager,winrt::Windows::Foundation::IInspectable,ITouchEdgeGesture,IGameFocusEvents>((__int64)this + 24);
 }

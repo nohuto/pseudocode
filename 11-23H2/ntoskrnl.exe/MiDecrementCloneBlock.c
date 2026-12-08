@@ -121,7 +121,7 @@ LABEL_20:
     *(_QWORD *)a3 = v15;
     if ( v10 )
     {
-      MiWritePteShadow(a3, v15);
+      MiWritePteShadow(a3);
     }
     goto LABEL_22;
   }
@@ -155,6 +155,6 @@ LABEL_12:
   {
     v14 = 4;
   }
-  MiReturnCrossPartitionCloneCharges(a1, v11, 4LL, 0x7FFFFFFFFFFFFFLL);
+  MiReturnCrossPartitionCloneCharges(a1, v11);
   return v14;
 }

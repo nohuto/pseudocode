@@ -45,13 +45,11 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
   __int64 v36; // rdx
   int v37; // edx
   __int64 v38; // rax
-  __int64 v40; // rdi
-  __int64 v41; // rcx
-  __int64 v42; // r8
-  const wchar_t *v43; // r9
-  int v44; // eax
-  int v45; // eax
-  int v46; // [rsp+80h] [rbp+8h]
+  __int64 v40; // rcx
+  __int64 v41; // r8
+  int v42; // eax
+  int v43; // eax
+  int v44; // [rsp+80h] [rbp+8h]
 
   v7 = 0;
   v8 = *((_BYTE *)this + 444) | 0x80;
@@ -65,9 +63,7 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
     {
       if ( v13 != v12 )
       {
-        v40 = 705LL;
         WdLogSingleEntry1(1LL, 705LL);
-        v43 = L"Virtual address bit count must be the same on all physical adapters";
         goto LABEL_43;
       }
     }
@@ -76,9 +72,7 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
       *((_DWORD *)a2 + 10232) = v13;
       if ( (unsigned int)(v13 - 13) > 0x32 )
       {
-        v40 = 696LL;
         WdLogSingleEntry1(1LL, 696LL);
-        v43 = L"GpuMmu.VirtualAddressBitCount is invalid. It should be from 12 to 63\n";
         goto LABEL_43;
       }
     }
@@ -94,12 +88,10 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
                                                                 + 48))) & 0x10;
   if ( (*(_DWORD *)a5 & 0x80u) != 0 )
   {
-    v44 = *((_DWORD *)a5 + 3);
-    if ( !v44 || (v44 & 0xFFF) != 0 )
+    v42 = *((_DWORD *)a5 + 3);
+    if ( !v42 || (v42 & 0xFFF) != 0 )
     {
-      v40 = 726LL;
       WdLogSingleEntry1(1LL, 726LL);
-      v43 = L"GpuMmuCaps.LeafPageTableSizeFor64KPagesInBytes must be multiple of 4 KB when dual PTE is supported.\n";
       goto LABEL_43;
     }
   }
@@ -108,9 +100,7 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
   *((_DWORD *)this + 10) = v14;
   if ( !v14 )
   {
-    v40 = 736LL;
     WdLogSingleEntry1(1LL, 736LL);
-    v43 = L"Page table size, specified by the driver, is invalid.\n";
     goto LABEL_43;
   }
   *((_DWORD *)this + 10) = (v14 + 4095) & 0xFFFFF000;
@@ -124,37 +114,27 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
   *((_DWORD *)this + 18) = v19;
   if ( v16 > a7 )
   {
-    v40 = 748LL;
     WdLogSingleEntry1(1LL, 748LL);
-    v43 = L"PageTableSegmentId, specified by the driver, is invalid.\n";
     goto LABEL_43;
   }
   if ( v17 > a7 )
   {
-    v40 = 753LL;
     WdLogSingleEntry1(1LL, 753LL);
-    v43 = L"_PageDirectorySegmentId specified by the driver is invalid.\n";
     goto LABEL_43;
   }
   if ( v18 > a7 )
   {
-    v40 = 758LL;
     WdLogSingleEntry1(1LL, 758LL);
-    v43 = L"PagingProcessPageTableSegmentId, specified by the driver, is invalid.\n";
     goto LABEL_43;
   }
   if ( v19 > a7 )
   {
-    v40 = 763LL;
     WdLogSingleEntry1(1LL, 763LL);
-    v43 = L"_PagingProcessPageDirectorySegmentId specified by the driver is invalid.\n";
     goto LABEL_43;
   }
   if ( *((_DWORD *)a2 + 8) >= 0x10002u && (*(_DWORD *)a5 & 0x1000) != 0 && *((_DWORD *)a5 + 1) )
   {
-    v40 = 772LL;
     WdLogSingleEntry1(1LL, 772LL);
-    v43 = L"CachedPageTables can only be used with DXGK_PAGETABLEUPDATE_CPU_VIRTUAL update mode.\n";
     goto LABEL_43;
   }
   v20 = *((_DWORD *)a5 + 6);
@@ -163,15 +143,13 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
   *((_DWORD *)this + 21) = 1 << v20;
   *((_DWORD *)this + 20) = (1 << v20) - 1;
   v21 = *((_DWORD *)a5 + 1);
-  v46 = v21;
+  v44 = v21;
   *((_DWORD *)this + 108) = v21;
   if ( v20 && v20 < v15 )
   {
     if ( v21 && (unsigned int)(v21 - 1) > 1 )
     {
-      v40 = 793LL;
       WdLogSingleEntry1(1LL, 793LL);
-      v43 = L"GpuMmu.PageTableUpdateMode is invalid.\n";
       goto LABEL_43;
     }
     *((_DWORD *)this + 11) = v16;
@@ -210,7 +188,7 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
     }
     if ( (*(_DWORD *)(*((_QWORD *)a2 + 3) + 436LL) & 0x200) == 0
       && (v22 && (*((_DWORD *)a4[v22 - 1] + 20) & 0x1001) != 0 || v23 && (*((_DWORD *)a4[v23 - 1] + 20) & 0x1001) != 0)
-      && !v46 )
+      && !v44 )
     {
       MicrosoftTelemetryAssertTriggeredNoArgsKM();
     }
@@ -228,9 +206,9 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
     *((_DWORD *)this + 26) = *((_DWORD *)this + 10);
     if ( v26 == 1 )
     {
-      v45 = *((_DWORD *)a2 + 10232) - v27;
+      v43 = *((_DWORD *)a2 + 10232) - v27;
       *((_QWORD *)this + 22) = v29;
-      *((_DWORD *)this + 37) = v45;
+      *((_DWORD *)this + 37) = v43;
       *((_QWORD *)this + 21) = v27;
       *((_QWORD *)this + 23) = 1LL << v27;
       *((_QWORD *)this + 20) = ~v29;
@@ -265,9 +243,7 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
           *((_QWORD *)this + v34 + 17) = 1LL << v35;
           if ( !v37 )
           {
-            v40 = 891LL;
             WdLogSingleEntry1(1LL, 891LL);
-            v43 = L"Invalid page table size.n";
             goto LABEL_43;
           }
           ++v30;
@@ -277,17 +253,13 @@ __int64 __fastcall VIDMM_PHYSICAL_ADAPTER::InitializeGpuVaState(
             goto LABEL_38;
           }
         }
-        v40 = 876LL;
         WdLogSingleEntry1(1LL, 876LL);
-        v43 = L"The number of bits in page directory levels is inconsistent with virtual address bit count.\n";
         goto LABEL_43;
       }
 LABEL_38:
       if ( (_DWORD)v27 != v15 )
       {
-        v40 = 898LL;
         WdLogSingleEntry1(1LL, 898LL);
-        v43 = L"VirtualAddressBitCount from the caps is different from computed using PageDirectoryIndexBitCount";
         goto LABEL_43;
       }
     }
@@ -299,10 +271,8 @@ LABEL_38:
     while ( v7 <= *((_DWORD *)this + 109) );
     return 0LL;
   }
-  v40 = 785LL;
   WdLogSingleEntry1(1LL, 785LL);
-  v43 = L"GpuMmu.PageTableIndexBitCount is invalid.\n";
 LABEL_43:
-  DxgkLogInternalTriageEvent(v41, 0x40000LL, v42, (__int64)v43, v40, 0LL, 0LL, 0LL);
+  DxgkLogInternalTriageEvent(v40, 0x40000LL, v41);
   return 3221225485LL;
 }

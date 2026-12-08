@@ -18,10 +18,9 @@
  *     HalpSetProcessorStateByNtIndex
  */
 
-__int64 __fastcall HalpInterruptStartProcessor(unsigned int a1, int a2, __int64 a3, const void *a4)
+__int64 __fastcall HalpInterruptStartProcessor(unsigned int a1, int a2, char a3, const void *a4)
 {
   unsigned int v4; // edi
-  char v6; // si
   __int64 NextProcessorLocalId; // rcx
   char started; // bp
   _BYTE *v11; // r15
@@ -34,13 +33,12 @@ __int64 __fastcall HalpInterruptStartProcessor(unsigned int a1, int a2, __int64 
 
   v17 = a2;
   v4 = 0;
-  v6 = a3;
   if ( HalpInterruptProcessorCap && HalpInterruptProcessorsStarted >= (unsigned int)HalpInterruptProcessorCap )
   {
     return 2LL;
   }
-  NextProcessorLocalId = (unsigned int)HalpInterruptGetNextProcessorLocalId((unsigned int)a3, &v17, a3, (__int64)a4);
-  if ( HalpHiberInProgress || (v6 & 2) != 0 )
+  NextProcessorLocalId = (unsigned int)HalpInterruptGetNextProcessorLocalId(a3, &v17);
+  if ( HalpHiberInProgress || (a3 & 2) != 0 )
   {
     HalpInterruptProcessorRestarting = 1;
     if ( (_DWORD)NextProcessorLocalId == -1073740024 )
@@ -57,10 +55,10 @@ __int64 __fastcall HalpInterruptStartProcessor(unsigned int a1, int a2, __int64 
     return 2LL;
   }
 LABEL_9:
-  HalpInterruptProcessorHidden = (v6 & 4) != 0;
+  HalpInterruptProcessorHidden = (a3 & 4) != 0;
   started = HalpHvVpStartEnabled(NextProcessorLocalId);
   v11 = HalpInterruptGlobalStartupBlock;
-  if ( !HalpTiledMemoryMapActive || (v6 & 3) == 0 || (int)HalpMmUpdateTiledMemoryMapTargetStub() >= 0 )
+  if ( !HalpTiledMemoryMapActive || (a3 & 3) == 0 || (int)HalpMmUpdateTiledMemoryMapTargetStub() >= 0 )
   {
     v12 = v17;
     if ( a1 == -1 || (int)HalpSetProcessorStateByNtIndex(a1, v17) >= 0 )

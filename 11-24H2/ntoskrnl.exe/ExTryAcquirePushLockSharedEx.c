@@ -25,7 +25,7 @@ BOOLEAN ExTryAcquirePushLockSharedEx(PULONG_PTR PushLock, ULONG Flags)
   }
   else
   {
-    v4 = KeAbPreAcquire((__int64)PushLock, 0LL, 1LL);
+    v4 = KeAbPreAcquire((__int64)PushLock, 0LL);
   }
   if ( !_InterlockedCompareExchange64((volatile signed __int64 *)PushLock, 17LL, 0LL)
     || ExfTryAcquirePushLockSharedEx((signed __int64 *)PushLock, v2) )

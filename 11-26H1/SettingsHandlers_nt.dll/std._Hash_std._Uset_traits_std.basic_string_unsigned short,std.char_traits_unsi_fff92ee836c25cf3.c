@@ -21,7 +21,7 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
   __int64 v9; // rcx
   __int64 v11[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v3 = std::_Conditionally_enabled_hash<std::wstring,1>::operator()(a2, a2);
+  v3 = std::_Conditionally_enabled_hash<std::wstring,1>::operator()(a2);
   v5 = (__int64 *)std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Find_last<std::wstring>(
                     a1,
                     v11,

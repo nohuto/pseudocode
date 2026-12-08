@@ -45,7 +45,7 @@
  *     ?_PostTransformableMessageExtended@@YAPEAUtagQMSG@@PEAUtagWND@@I_K_JPEAUtagINPUT_MESSAGE_SOURCE@@H@Z
  */
 
-__int64 __fastcall PostMessage(unsigned __int64 a1, __int64 a2, unsigned __int64 a3, __int128 *a4)
+__int64 __fastcall PostMessage(struct tagWND *a1, unsigned int a2, unsigned __int64 a3, __int128 *a4)
 {
   unsigned int v4; // ebx
   unsigned __int64 v5; // rcx

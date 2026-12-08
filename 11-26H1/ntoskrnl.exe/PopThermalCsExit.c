@@ -12,11 +12,8 @@
 
 char PopThermalCsExit()
 {
-  __int64 v0; // rdx
-  __int64 v1; // r8
-
   PopAcquireRwLockExclusive((struct _KTHREAD *)&PopSystemThermalInfo);
-  PopThermalStandbyEndTracking(1LL, v0, v1);
+  PopThermalStandbyEndTracking(1LL);
   LOBYTE(word_140F10E30) = 1;
   if ( dword_140F10E34 )
   {

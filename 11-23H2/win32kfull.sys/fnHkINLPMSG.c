@@ -17,7 +17,7 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall fnHkINLPMSG(__int64 a1, __int64 a2, __int128 *a3, __int64 a4, __int64 a5, int a6, _DWORD *a7)
+__int64 __fastcall fnHkINLPMSG(unsigned int a1, __int64 a2, __int128 *a3, __int64 a4, __int64 a5, int a6, _DWORD *a7)
 {
   int v9; // esi
   __int64 v10; // r15
@@ -59,7 +59,7 @@ __int64 __fastcall fnHkINLPMSG(__int64 a1, __int64 a2, __int128 *a3, __int64 a4,
   v26 = 0LL;
   v28 = 0LL;
   v31 = 0LL;
-  v27[0] = (unsigned int)a1;
+  v27[0] = a1;
   v27[1] = a2;
   *((_DWORD *)a3 + 3) = 0;
   *((_DWORD *)a3 + 11) = 0;
@@ -95,7 +95,7 @@ __int64 __fastcall fnHkINLPMSG(__int64 a1, __int64 a2, __int128 *a3, __int64 a4,
   *(_QWORD *)&v28 = a4;
   *((_QWORD *)&v28 + 1) = a5;
   LODWORD(v31) = *a7;
-  v15 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
+  v15 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
   v16 = ExIsResourceAcquiredExclusiveLite(*v15) != 1 && IS_USERCRIT_OWNED_AT_ALL();
   UserSessionSwitchLeaveCrit();
   EtwTraceBeginCallback(47LL);
@@ -164,12 +164,12 @@ __int64 __fastcall fnHkINLPMSG(__int64 a1, __int64 a2, __int128 *a3, __int64 a4,
   {
     if ( v12 == 576 )
     {
-      FreeTouchInputInfo(v11, 1LL);
+      FreeTouchInputInfo(v11);
     }
     LOBYTE(v9) = ((v12 - 281) & 0xFFFFFFFD) == 0;
     if ( v9 )
     {
-      FreeGestureInfo(v11, 1LL);
+      FreeGestureInfo(v11);
       return v19;
     }
   }

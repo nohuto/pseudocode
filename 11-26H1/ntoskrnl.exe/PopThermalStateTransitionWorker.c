@@ -16,13 +16,11 @@ _QWORD *PopThermalStateTransitionWorker()
 {
   int v0; // ebx
   unsigned int v1; // edi
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  int v5[4]; // [rsp+30h] [rbp-38h] BYREF
-  _OWORD v6[2]; // [rsp+40h] [rbp-28h] BYREF
+  int v3[4]; // [rsp+30h] [rbp-38h] BYREF
+  _OWORD v4[2]; // [rsp+40h] [rbp-28h] BYREF
 
   v0 = 0;
-  memset(v6, 0, sizeof(v6));
+  memset(v4, 0, sizeof(v4));
   v1 = 2;
   while ( 1 )
   {
@@ -53,19 +51,19 @@ _QWORD *PopThermalStateTransitionWorker()
     }
     PopReleaseRwLock((signed __int64 *)&PopThermalStateTransitionContext);
     PopAcquireRwLockExclusive((struct _KTHREAD *)&PopSystemThermalInfo);
-    PopThermalStandbyEndTracking(v1, v2, v3);
+    PopThermalStandbyEndTracking(v1);
     PopReleaseRwLock((signed __int64 *)&PopSystemThermalInfo);
-    v5[2] = 0;
-    memset((char *)v6 + 8, 0, 24);
-    v5[0] = v0;
-    v5[1] = -1073741820;
-    *(_QWORD *)&v6[0] = 0x8000000001LL;
+    v3[2] = 0;
+    memset((char *)v4 + 8, 0, 24);
+    v3[0] = v0;
+    v3[1] = -1073741820;
+    *(_QWORD *)&v4[0] = 0x8000000001LL;
     PopAcquirePolicyLock();
     if ( v0 == 6 )
     {
       PopCriticalShutdownInProgress = 1;
     }
-    PopExecutePowerAction((__int64)v6, 0, v5, 5, 1u);
+    PopExecutePowerAction((__int64)v4, 0, v3, 5, 1u);
     PopReleasePolicyLock();
   }
   PopOkayToQueueNextWorkItem((__int64)&PopThermalStateTransitionWorkItem);

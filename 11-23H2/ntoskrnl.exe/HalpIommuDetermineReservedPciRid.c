@@ -22,7 +22,7 @@ __int64 __fastcall HalpIommuDetermineReservedPciRid(unsigned int *a1)
     {
       if ( *((_WORD *)v5 + 7) )
       {
-        v2 = HalpPciConvertDevicePathToRid((__int64)(v5 + 2), (__int64)v4);
+        v2 = HalpPciConvertDevicePathToRid((__int64)(v5 + 2));
         if ( v2 < 0 )
         {
           break;

@@ -14,35 +14,29 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::vector
 {
   __int64 v3; // r8
   __int64 v4; // r9
-  __int64 v5; // r9
-  winrt::hstring *v6; // rax
-  __int64 v7; // rcx
+  winrt::hstring *v5; // rax
+  __int64 v6; // rcx
   __int64 result; // rax
-  volatile signed __int32 *v9; // [rsp+30h] [rbp+8h] BYREF
+  volatile signed __int32 *v8; // [rsp+30h] [rbp+8h] BYREF
 
   *a2 = 0LL;
   winrt::impl::root_implements<winrt::iterable_base<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Uri,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Uri>>::abi_guard::abi_guard(
-    &v9,
-    (a1 - 16) & ((unsigned __int128)-(__int128)a1 >> 64),
-    a1 - 16,
-    a1);
-  v5 = -v4;
+    &v8,
+    (a1 - 16) & ((unsigned __int128)-(__int128)a1 >> 64));
   try
   {
-    v6 = winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator::Current(
-           (_QWORD *)(v3 & -(__int64)(v5 != 0)),
-           (winrt::hstring *)&v9,
-           v3,
-           v5);
-    v7 = *(_QWORD *)v6;
-    *(_QWORD *)v6 = 0LL;
-    *a2 = v7;
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v9);
+    v5 = winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator::Current(
+           (_QWORD *)(v3 & -(__int64)(v4 != 0)),
+           (winrt::hstring *)&v8);
+    v6 = *(_QWORD *)v5;
+    *(_QWORD *)v5 = 0LL;
+    *a2 = v6;
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v8);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v9);
+    return (unsigned int)*winrt::to_hresult(&v8);
   }
   return result;
 }

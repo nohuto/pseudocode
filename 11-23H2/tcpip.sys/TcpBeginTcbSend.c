@@ -866,7 +866,7 @@ LABEL_40:
                   }
                   v178 = *v177;
                   *(_QWORD *)(((unsigned __int64)v233 & 0xFFFFFFFFFFFFFFC0uLL) + 0x28) = v178;
-                  if ( (int)EQoSReferenceQoSFlow(v178, v108) < 0 )
+                  if ( (int)EQoSReferenceQoSFlow(v178) < 0 )
                   {
 LABEL_370:
                     v115 = 0LL;

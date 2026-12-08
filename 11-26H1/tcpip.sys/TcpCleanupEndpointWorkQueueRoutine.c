@@ -25,279 +25,279 @@
  *     WfpAleEndpointTeardownHandler
  */
 
-void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1, __int64 a2)
+void __fastcall TcpCleanupEndpointWorkQueueRoutine(_QWORD *a1)
 {
-  unsigned int v3; // r12d
-  _QWORD *v4; // rbx
-  _QWORD *v5; // rsi
-  _QWORD *v6; // r14
-  int v7; // eax
-  __int64 v8; // rdi
-  __int64 v9; // rax
-  PIO_WORKITEM *v10; // rcx
-  __int64 v11; // rax
-  __int64 (__fastcall *v12)(); // rax
-  __int64 v13; // rcx
-  int *v14; // rax
-  int v15; // esi
-  PKSPIN_LOCK v16; // rdi
+  unsigned int v2; // r12d
+  _QWORD *v3; // rbx
+  _QWORD *v4; // rsi
+  _QWORD *v5; // r14
+  int v6; // eax
+  __int64 v7; // rdi
+  __int64 v8; // rax
+  PIO_WORKITEM *v9; // rcx
+  __int64 v10; // rax
+  __int64 (__fastcall *v11)(); // rax
+  __int64 v12; // rcx
+  int *v13; // rax
+  int v14; // esi
+  PKSPIN_LOCK v15; // rdi
   volatile signed __int32 *CompartmentUnderLock; // rsi
-  _ERESOURCE **v18; // rax
-  __int64 v19; // r15
-  unsigned int v20; // r13d
-  _ERESOURCE *v21; // rsi
-  int v22; // eax
-  int v23; // r14d
-  void (__fastcall *v24)(_QWORD, _QWORD); // rax
-  _DWORD *v25; // rdi
-  void *v26; // rdx
+  _ERESOURCE **v17; // rax
+  __int64 v18; // r15
+  unsigned int v19; // r13d
+  _ERESOURCE *v20; // rsi
+  int v21; // eax
+  int v22; // r14d
+  void (__fastcall *v23)(_QWORD, _QWORD); // rax
+  _DWORD *v24; // rdi
+  void *v25; // rdx
+  __int64 v26; // rcx
   __int64 v27; // rcx
-  __int64 v28; // rcx
-  void *v29; // rcx
-  unsigned __int64 v30; // rdi
-  __int64 v31; // rax
-  PIO_WORKITEM *v32; // rcx
-  __int64 v33; // rax
-  __int64 (__fastcall *v34)(); // rax
-  signed __int64 v35; // rax
-  bool v36; // cc
-  signed __int64 v37; // rax
-  void *v38; // rcx
-  __int64 v39; // r9
-  __int64 v40; // rcx
+  void *v28; // rcx
+  unsigned __int64 v29; // rdi
+  __int64 v30; // rax
+  PIO_WORKITEM *v31; // rcx
+  __int64 v32; // rax
+  __int64 (__fastcall *v33)(); // rax
+  signed __int64 v34; // rax
+  bool v35; // cc
+  signed __int64 v36; // rax
+  void *v37; // rcx
+  __int64 v38; // r9
+  __int64 v39; // rcx
+  signed __int64 v40; // rax
   signed __int64 v41; // rax
-  signed __int64 v42; // rax
-  unsigned __int64 v43; // r8
-  _LOOKASIDE_LIST_EX *v44; // rbx
-  __int64 v45; // r8
-  void *v46; // rdx
-  __int64 *v47; // rdi
-  __int64 v48; // [rsp+20h] [rbp-69h]
-  KIRQL v49[4]; // [rsp+30h] [rbp-59h] BYREF
-  unsigned int v50; // [rsp+34h] [rbp-55h] BYREF
-  _QWORD *v51; // [rsp+38h] [rbp-51h]
-  _QWORD *v52; // [rsp+40h] [rbp-49h]
-  GUID v53; // [rsp+50h] [rbp-39h] BYREF
-  _OWORD v54[2]; // [rsp+60h] [rbp-29h] BYREF
-  __int128 v55; // [rsp+80h] [rbp-9h]
+  unsigned __int64 v42; // r8
+  _LOOKASIDE_LIST_EX *v43; // rbx
+  __int64 v44; // r8
+  void *v45; // rdx
+  __int64 *v46; // rdi
+  __int64 v47; // [rsp+20h] [rbp-69h]
+  KIRQL v48[4]; // [rsp+30h] [rbp-59h] BYREF
+  unsigned int v49; // [rsp+34h] [rbp-55h] BYREF
+  _QWORD *v50; // [rsp+38h] [rbp-51h]
+  _QWORD *v51; // [rsp+40h] [rbp-49h]
+  GUID v52; // [rsp+50h] [rbp-39h] BYREF
+  _OWORD v53[2]; // [rsp+60h] [rbp-29h] BYREF
+  __int128 v54; // [rsp+80h] [rbp-9h]
 
-  v3 = 0;
+  v2 = 0;
   do
   {
-    v4 = a1;
-    v5 = a1 - 18;
-    v6 = a1;
+    v3 = a1;
+    v4 = a1 - 18;
+    v5 = a1;
     a1 = (_QWORD *)*a1;
-    v52 = a1;
-    v7 = *((_DWORD *)v4 - 32);
-    v51 = v5;
-    if ( (v7 & 0x20) == 0 )
+    v51 = a1;
+    v6 = *((_DWORD *)v3 - 32);
+    v50 = v4;
+    if ( (v6 & 0x20) == 0 )
     {
       MicrosoftTelemetryAssertTriggeredMsgKM((__int64)"TCP_ENDPOINT was cleaned up without being closed");
     }
-    if ( (*(_DWORD *)(v4 - 16) & 3) == 1 )
+    if ( (*(_DWORD *)(v3 - 16) & 3) == 1 )
     {
       _InterlockedDecrement(&TcpBoundEndpointCount);
-      v45 = *(v4 - 6);
-      if ( v45 )
+      v44 = *(v3 - 6);
+      if ( v44 )
       {
-        TcpCheckAndDeplumbWakePattern(*(v4 - 14), *(v4 - 5), v45, *((_WORD *)v4 - 15), (__int64)(v6 + 3));
+        TcpCheckAndDeplumbWakePattern(*(v3 - 14), *(v3 - 5), v44, *((_WORD *)v3 - 15), (__int64)(v5 + 3));
       }
     }
-    v8 = *(v4 - 6);
-    if ( v8 )
+    v7 = *(v3 - 6);
+    if ( v7 )
     {
-      v9 = *(v4 - 5);
-      *((_QWORD *)&v54[1] + 1) = *(v4 - 6);
-      *(_OWORD *)((char *)v54 + 8) = 0LL;
-      v10 = *(PIO_WORKITEM **)(v9 + 40);
-      v11 = *(_QWORD *)(v9 + 48);
-      v55 = 0LL;
-      *(_QWORD *)&v54[0] = v10;
-      v12 = *(__int64 (__fastcall **)())(v11 + 152);
-      if ( v12 == IpNlpDereferenceLocalAddress )
+      v8 = *(v3 - 5);
+      *((_QWORD *)&v53[1] + 1) = *(v3 - 6);
+      *(_OWORD *)((char *)v53 + 8) = 0LL;
+      v9 = *(PIO_WORKITEM **)(v8 + 40);
+      v10 = *(_QWORD *)(v8 + 48);
+      v54 = 0LL;
+      *(_QWORD *)&v53[0] = v9;
+      v11 = *(__int64 (__fastcall **)())(v10 + 152);
+      if ( v11 == IpNlpDereferenceLocalAddress )
       {
-        IppDereferenceNlClient(v10);
-        IppDereferenceLocalAddress(v8);
+        IppDereferenceNlClient(v9);
+        IppDereferenceLocalAddress(v7);
       }
       else
       {
-        ((void (__fastcall *)(_OWORD *))v12)(v54);
+        ((void (__fastcall *)(_OWORD *))v11)(v53);
       }
     }
-    v13 = *(v4 - 5);
-    if ( v13 != *(v4 - 14) )
+    v12 = *(v3 - 5);
+    if ( v12 != *(v3 - 14) )
     {
-      InetDereferenceAf(v13);
+      InetDereferenceAf(v12);
     }
-    v14 = (int *)*(v4 - 7);
-    if ( v14 )
+    v13 = (int *)*(v3 - 7);
+    if ( v13 )
     {
-      v15 = *v14;
-      v16 = TcpCompartmentSet;
-      v49[0] = 0;
-      v50 = 0;
-      if ( v15 == 1 )
+      v14 = *v13;
+      v15 = TcpCompartmentSet;
+      v48[0] = 0;
+      v49 = 0;
+      if ( v14 == 1 )
       {
         CompartmentUnderLock = (volatile signed __int32 *)TcpCompartmentSet[41];
       }
       else
       {
-        RtlAcquireScalableReadLock(TcpCompartmentSet, &v50, v49);
-        CompartmentUnderLock = InetGetCompartmentUnderLock((__int64)v16, v15, 0);
-        RtlReleaseScalableReadLock((__int64)v16, v50, v49[0]);
+        RtlAcquireScalableReadLock(TcpCompartmentSet, &v49, v48);
+        CompartmentUnderLock = InetGetCompartmentUnderLock((__int64)v15, v14, 0);
+        RtlReleaseScalableReadLock((__int64)v15, v49, v48[0]);
       }
-      v18 = (_ERESOURCE **)*((_QWORD *)CompartmentUnderLock + 4);
-      v19 = (__int64)v51;
-      v20 = 5;
-      memset(v54, 0, sizeof(v54));
-      v50 = 5;
-      v21 = *v18;
-      *(_QWORD *)&v55 = 0LL;
+      v17 = (_ERESOURCE **)*((_QWORD *)CompartmentUnderLock + 4);
+      v18 = (__int64)v50;
+      v19 = 5;
+      memset(v53, 0, sizeof(v53));
+      v49 = 5;
+      v20 = *v17;
+      *(_QWORD *)&v54 = 0LL;
       do
       {
         KeEnterCriticalRegion();
-        ExAcquireResourceExclusiveLite(v21, 1u);
+        ExAcquireResourceExclusiveLite(v20, 1u);
         if ( PortTrackerEnabled )
         {
-          v22 = DeleteExclusionsByKey((RTL_BITMAP *)v21, v19, (__int64)v54, 5u, &v50);
-          v20 = v50;
+          v21 = DeleteExclusionsByKey((RTL_BITMAP *)v20, v18, (__int64)v53, 5u, &v49);
+          v19 = v49;
         }
         else
         {
-          v22 = DeleteExclusionsByKey((RTL_BITMAP *)v21, v19, 0LL, 0, 0LL);
+          v21 = DeleteExclusionsByKey((RTL_BITMAP *)v20, v18, 0LL, 0, 0LL);
         }
-        v23 = v22;
-        ExReleaseResourceLite(v21);
+        v22 = v21;
+        ExReleaseResourceLite(v20);
         KeLeaveCriticalRegion();
         if ( PortTrackerEnabled )
         {
-          if ( v20 )
+          if ( v19 )
           {
             do
             {
-              v47 = (__int64 *)v54 + v3;
-              PtClientReleasePortRange(*v47);
-              ++v3;
-              *v47 = 0LL;
+              v46 = (__int64 *)v53 + v2;
+              PtClientReleasePortRange(*v46);
+              ++v2;
+              *v46 = 0LL;
             }
-            while ( v3 < v20 );
+            while ( v2 < v19 );
           }
-          v3 = 0;
+          v2 = 0;
         }
       }
-      while ( v23 == 261 );
-      a1 = v52;
-      v5 = v51;
-      v6 = v4;
+      while ( v22 == 261 );
+      a1 = v51;
+      v4 = v50;
+      v5 = v3;
     }
-    v24 = (void (__fastcall *)(_QWORD, _QWORD))v4[1];
+    v23 = (void (__fastcall *)(_QWORD, _QWORD))v3[1];
+    if ( v23 )
+    {
+      v23(v3[2], 0LL);
+    }
+    v24 = (_DWORD *)*(v3 - 8);
     if ( v24 )
     {
-      v24(v4[2], 0LL);
+      QimInspectCleanupEndpoint(*(v3 - 8));
+      WfpStreamEndpointCleanupBegin((__int64)v24);
+      WfpAleEndpointTeardownHandler(v24);
     }
-    v25 = (_DWORD *)*(v4 - 8);
+    v25 = (void *)v3[8];
     if ( v25 )
     {
-      QimInspectCleanupEndpoint(*(v4 - 8), a2);
-      WfpStreamEndpointCleanupBegin((__int64)v25);
-      WfpAleEndpointTeardownHandler(v25);
+      InetCleanupSessionInformationAf(*(v3 - 14), v25);
     }
-    v26 = (void *)v4[8];
+    v26 = v3[11];
     if ( v26 )
     {
-      InetCleanupSessionInformationAf(*(v4 - 14), v26);
+      v45 = (void *)v3[10];
+      if ( v45 )
+      {
+        InetCleanupSessionInformationAf(v26, v45);
+      }
+      InetDereferenceAf(v3[11]);
     }
-    v27 = v4[11];
+    v27 = *(v3 - 11);
     if ( v27 )
     {
-      v46 = (void *)v4[10];
-      if ( v46 )
-      {
-        InetCleanupSessionInformationAf(v27, v46);
-      }
-      InetDereferenceAf(v4[11]);
+      ObDereferenceSecurityDescriptor(v27, 1LL);
     }
-    v28 = *(v4 - 11);
+    v28 = (void *)*(v3 - 12);
     if ( v28 )
     {
-      ObDereferenceSecurityDescriptor(v28, 1LL);
+      ObfDereferenceObject(v28);
     }
-    v29 = (void *)*(v4 - 12);
+    ObfDereferenceObject((PVOID)*(v3 - 13));
+    v29 = *(v3 - 7);
     if ( v29 )
     {
-      ObfDereferenceObject(v29);
-    }
-    ObfDereferenceObject((PVOID)*(v4 - 13));
-    v30 = *(v4 - 7);
-    if ( v30 )
-    {
-      v31 = *(v4 - 14);
-      *(_OWORD *)((char *)v54 + 8) = v30;
-      v32 = *(PIO_WORKITEM **)(v31 + 40);
-      v33 = *(_QWORD *)(v31 + 48);
-      *(_QWORD *)&v54[0] = v32;
-      v34 = *(__int64 (__fastcall **)())(v33 + 224);
-      if ( v34 == IpNlpDereferenceCompartment )
+      v30 = *(v3 - 14);
+      *(_OWORD *)((char *)v53 + 8) = v29;
+      v31 = *(PIO_WORKITEM **)(v30 + 40);
+      v32 = *(_QWORD *)(v30 + 48);
+      *(_QWORD *)&v53[0] = v31;
+      v33 = *(__int64 (__fastcall **)())(v32 + 224);
+      if ( v33 == IpNlpDereferenceCompartment )
       {
-        IppDereferenceNlClient(v32);
-        v35 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v30 + 32), 0xFFFFFFFFFFFFFFFFuLL);
-        v36 = v35 <= 1;
-        v37 = v35 - 1;
-        if ( v36 )
+        IppDereferenceNlClient(v31);
+        v34 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v29 + 32), 0xFFFFFFFFFFFFFFFFuLL);
+        v35 = v34 <= 1;
+        v36 = v34 - 1;
+        if ( v35 )
         {
-          if ( v37 )
+          if ( v36 )
           {
             __fastfail(0xEu);
           }
           IoQueueWorkItem(
-            *(PIO_WORKITEM *)(v30 + 128),
+            *(PIO_WORKITEM *)(v29 + 128),
             IppCleanupCompartmentWorkerRoutine,
             DelayedWorkQueue,
-            (PVOID)v30);
+            (PVOID)v29);
         }
       }
       else
       {
-        ((void (__fastcall *)(_OWORD *))v34)(v54);
+        ((void (__fastcall *)(_OWORD *))v33)(v53);
       }
     }
-    if ( v6[18] )
+    if ( v5[18] )
     {
-      NetioNrtDisassociateContext((__int64)v5);
+      NetioNrtDisassociateContext((__int64)v4);
     }
-    v38 = (void *)v4[19];
-    if ( v38 )
+    v37 = (void *)v3[19];
+    if ( v37 )
     {
-      ExFreePoolWithTag(v38, 'ITcT');
+      ExFreePoolWithTag(v37, 'ITcT');
     }
-    InetDereferenceAf(*(v4 - 14));
-    v40 = *(v4 - 15);
-    v41 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v40 + 16), 0xFFFFFFFFFFFFFFFFuLL);
-    v36 = v41 <= 1;
-    v42 = v41 - 1;
-    if ( v36 )
+    InetDereferenceAf(*(v3 - 14));
+    v39 = *(v3 - 15);
+    v40 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v39 + 16), 0xFFFFFFFFFFFFFFFFuLL);
+    v35 = v40 <= 1;
+    v41 = v40 - 1;
+    if ( v35 )
     {
-      if ( v42 )
+      if ( v41 )
       {
         __fastfail(0xEu);
       }
-      InetCleanupClient(v40);
+      InetCleanupClient(v39);
     }
     if ( Microsoft_Windows_Networking_CorrelationEnabled )
     {
-      *(_QWORD *)v53.Data4 = 0LL;
-      *(_QWORD *)&v53.Data1 = v5;
-      LODWORD(v48) = 1;
-      EtwEx_tidActivityInfo(v40, &ActivityStop, &v53, v39, v48);
+      *(_QWORD *)v52.Data4 = 0LL;
+      *(_QWORD *)&v52.Data1 = v4;
+      LODWORD(v47) = 1;
+      EtwEx_tidActivityInfo(v39, &ActivityStop, &v52, v38, v47);
     }
-    v43 = (unsigned __int64)(unsigned int)(HIDWORD(KeGetPcr()[1].LockArray) + 1) << 7;
-    v44 = (_LOOKASIDE_LIST_EX *)((char *)TcpEndpointPool + (v43 | 0x40));
-    if ( !*((_BYTE *)TcpEndpointPool + v43 + 176) )
+    v42 = (unsigned __int64)(unsigned int)(HIDWORD(KeGetPcr()[1].LockArray) + 1) << 7;
+    v43 = (_LOOKASIDE_LIST_EX *)((char *)TcpEndpointPool + (v42 | 0x40));
+    if ( !*((_BYTE *)TcpEndpointPool + v42 + 176) )
     {
-      PplpLazyInitializeLookasideList((__int64)TcpEndpointPool, (__int64)v44);
+      PplpLazyInitializeLookasideList((__int64)TcpEndpointPool, (__int64)v43);
     }
-    ExFreeToLookasideListEx(v44, v5);
+    ExFreeToLookasideListEx(v43, v4);
   }
   while ( a1 );
 }

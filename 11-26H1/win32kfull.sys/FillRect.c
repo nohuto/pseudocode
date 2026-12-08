@@ -35,7 +35,7 @@ int __stdcall FillRect(HDC a1, LPCRECT a2, HBRUSH a3)
   v3 = a3;
   if ( (unsigned __int64)a3 - 1 <= 0x1E )
   {
-    v3 = *(HBRUSH *)(*(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a3) + 21040) + 8LL * ((_QWORD)a3 - 1) + 4696);
+    v3 = *(HBRUSH *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040) + 8LL * ((_QWORD)a3 - 1) + 4696);
   }
   top = a2->top;
   v7 = a2->right - a2->left;

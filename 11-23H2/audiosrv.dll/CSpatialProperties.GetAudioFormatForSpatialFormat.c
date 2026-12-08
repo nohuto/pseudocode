@@ -262,7 +262,7 @@ __int64 __fastcall CSpatialProperties::GetAudioFormatForSpatialFormat(
         if ( v71 )
         {
           v39 = (_DWORD *)*((_QWORD *)this + 6);
-          if ( *v39 > 4u && tlgKeywordOn((__int64)v39, 16LL, v17) )
+          if ( *v39 > 4u && tlgKeywordOn((__int64)v39, 16LL) )
           {
             tlgWriteTransfer_EtwEventWriteTransfer(v40, (unsigned __int8 *)dword_180197069, 0LL, 0LL, 2u, &v107);
           }

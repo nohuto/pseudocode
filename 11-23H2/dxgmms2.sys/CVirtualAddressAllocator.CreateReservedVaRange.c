@@ -55,15 +55,7 @@ struct VIDMM_MAPPED_VA_RANGE *__fastcall CVirtualAddressAllocator::CreateReserve
   {
     _InterlockedIncrement(&dword_1C00768C4);
     WdLogSingleEntry1(6LL, 2297LL);
-    DxgkLogInternalTriageEvent(
-      v15,
-      262145LL,
-      v16,
-      (__int64)L"Failed to allocate VIDMM_MAPPED_VA_RANGE",
-      2297LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v15, 262145LL, v16);
   }
   return 0LL;
 }

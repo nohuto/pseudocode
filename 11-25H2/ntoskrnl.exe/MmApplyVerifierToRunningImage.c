@@ -20,7 +20,7 @@ __int64 __fastcall MmApplyVerifierToRunningImage(ULONG_PTR BugCheckParameter2, s
   result = MmIsVerifierApplicableToImage(BugCheckParameter2);
   if ( (int)result >= 0 )
   {
-    if ( MiIsImportOptimizationEnabled() && (unsigned int)MmHasImageBeenImportOptimized(BugCheckParameter2) )
+    if ( MiIsImportOptimizationEnabled() && (unsigned int)MmHasImageBeenImportOptimized() )
     {
       return MiReapplyImportOptimizationForDriverVerifier(v7, a2, a3);
     }

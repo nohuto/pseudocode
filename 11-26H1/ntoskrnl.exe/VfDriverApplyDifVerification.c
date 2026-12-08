@@ -19,11 +19,8 @@ __int64 __fastcall VfDriverApplyDifVerification(unsigned __int64 a1, __int64 a2,
   PVOID *v6; // rbx
   unsigned __int64 *v7; // rax
   unsigned int v8; // esi
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  int v13; // eax
+  __int64 v9; // rcx
+  int v10; // eax
 
   *a3 = 0;
   IsVerifierApplicableToImage = 0;
@@ -50,9 +47,9 @@ LABEL_4:
       || (IsVerifierApplicableToImage = VfSuspectApplyDifVolatileVerification((__int64)v6, a1),
           IsVerifierApplicableToImage >= 0) )
     {
-      v13 = dword_140F09000 + 1;
+      v10 = dword_140F09000 + 1;
       *a3 = 1;
-      dword_140F09000 = v13;
+      dword_140F09000 = v10;
       if ( KernelVerifier && ((VfRuleClasses & 8) != 0 || (VfRuleClasses & 1) != 0) )
       {
         ExSetPoolFlags(8uLL);
@@ -82,12 +79,12 @@ LABEL_11:
     IsVerifierApplicableToImage = -1073738629;
     goto LABEL_25;
   }
-  if ( v8 <= 1 || (unsigned int)VfUtilIsProtectedDriver((__int64)v6) )
+  if ( v8 <= 1 || (unsigned int)VfUtilIsProtectedDriver() )
   {
     IsVerifierApplicableToImage = -1073738739;
     goto LABEL_25;
   }
-  IsVerifierApplicableToImage = MmIsVerifierApplicableToImage(v10, v9, v11, v12);
+  IsVerifierApplicableToImage = MmIsVerifierApplicableToImage(v9);
   if ( IsVerifierApplicableToImage >= 0 )
   {
     goto LABEL_4;

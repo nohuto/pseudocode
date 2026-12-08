@@ -649,7 +649,7 @@ LABEL_107:
   }
   else
   {
-    ThreadPointerData = FindThreadPointerData((struct _LIST_ENTRY *)(v15 + 1224), v16);
+    ThreadPointerData = FindThreadPointerData((struct _LIST_ENTRY *)(v15 + 1224), (unsigned __int16)v16);
     if ( ThreadPointerData )
     {
       *((_DWORD *)ThreadPointerData + 12) |= 8u;

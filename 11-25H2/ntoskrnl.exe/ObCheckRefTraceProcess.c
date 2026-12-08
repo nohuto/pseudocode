@@ -43,7 +43,7 @@ NTSTATUS __fastcall ObCheckRefTraceProcess(__int64 a1)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v5 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL);
     v6 = _interlockedbittestandset64((volatile signed __int32 *)&ObpStackTraceLock, 0LL);
     v7 = v5;
     if ( v6 )

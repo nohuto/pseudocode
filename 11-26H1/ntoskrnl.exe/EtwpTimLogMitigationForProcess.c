@@ -25,7 +25,7 @@ void __fastcall EtwpTimLogMitigationForProcess(int a1, int a2, const EVENT_DESCR
   const wchar_t *v11; // rcx
   int v12; // eax
   PVOID v13; // rdi
-  unsigned int v14; // eax
+  int v14; // eax
   int v15; // eax
   int v16; // r9d
   _WORD v17[2]; // [rsp+40h] [rbp-C0h] BYREF
@@ -113,11 +113,7 @@ void __fastcall EtwpTimLogMitigationForProcess(int a1, int a2, const EVENT_DESCR
   v46 = v9;
   v47 = 0;
   v14 = EtwpTiFillProcessIdentity(v48, a4, (unsigned __int64 *)&v23);
-  v15 = EtwpTiFillThreadIdentity(
-          (_QWORD *)&UserData + 2 * v14 + 8,
-          (__int64)KeGetCurrentThread(),
-          16LL * (v14 + 4),
-          v14);
+  v15 = EtwpTiFillThreadIdentity(&UserData.Ptr + 2 * (unsigned int)(v14 + 4), (__int64)KeGetCurrentThread());
   EtwWriteEx(EtwSecurityMitigationsRegHandle, EventDescriptor, 0LL, a5 != 0, 0LL, 0LL, v15 + v16 + 4, &UserData);
   if ( (unsigned int)dword_140E09038 > 5
     && (qword_140E09048 & 0x200000000000LL) != 0

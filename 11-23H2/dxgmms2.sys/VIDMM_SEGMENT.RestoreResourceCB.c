@@ -20,9 +20,8 @@ __int64 __fastcall VIDMM_SEGMENT::RestoreResourceCB(
   __int64 v6; // rcx
   __int64 v7; // r8
   int v8; // eax
-  __int64 v9; // rbx
-  __int64 v10; // rcx
-  __int64 v11; // r8
+  __int64 v9; // rcx
+  __int64 v10; // r8
   struct _VIDMM_GLOBAL_ALLOC *i; // rbx
   _QWORD *j; // rsi
 
@@ -36,17 +35,8 @@ __int64 __fastcall VIDMM_SEGMENT::RestoreResourceCB(
     v8 = VIDMM_MEMORY_SEGMENT::TransferToSegment(this, a2, 0LL, 1);
     if ( v8 < 0 )
     {
-      v9 = v8;
       WdLogSingleEntry1(1LL, v8);
-      DxgkLogInternalTriageEvent(
-        v10,
-        0x40000LL,
-        v11,
-        (__int64)L"Failed to restore contents of resource. Status=0x%.8x",
-        v9,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v9, 0x40000LL, v10);
       for ( i = (struct _VIDMM_GLOBAL_ALLOC *)*((_QWORD *)a2 + 34);
             i != (struct _VIDMM_GLOBAL_ALLOC *)((char *)a2 + 272);
             i = *(struct _VIDMM_GLOBAL_ALLOC **)i )

@@ -61,7 +61,7 @@ __int64 __fastcall HalBuildScatterGatherListV2(
   v14 = a5;
   result = HalpCalculateScatterGatherListSize(
              a1,
-             a3,
+             (__int64 *)a3,
              a4,
              a5,
              (unsigned int *)&NumberOfBytes,

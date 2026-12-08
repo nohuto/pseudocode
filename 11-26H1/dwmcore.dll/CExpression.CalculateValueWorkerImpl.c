@@ -1605,7 +1605,6 @@ LABEL_17:
   v27 = v7 + v12[2] + 12 + v12[1];
   v28 = detail::vector_facade<CExpression::NodesDataBookmark,detail::buffer_impl<CExpression::NodesDataBookmark,16,1,detail::liberal_expansion_policy>>::reserve_region(
           (__int64 *)&v102,
-          (v5 - v3) >> 3,
           (v5 - v3) >> 3);
   v99 = 0;
   *v28 = v27;

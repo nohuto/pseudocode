@@ -58,72 +58,66 @@ __int64 __fastcall NtUserSetWindowCompositionAttribute(__int64 a1, volatile void
   unsigned __int64 left; // rcx
   __int64 v13; // rdi
   int v14; // r14d
-  unsigned int v15; // r14d
+  int v15; // r14d
   struct tagTHREADINFO *v16; // r13
   __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  int v20; // eax
-  __int64 v21; // r8
-  __int64 v22; // r9
-  __int64 v23; // r8
+  int v18; // eax
   struct tagWND *Host; // rax
-  __int64 v25; // rax
-  int v26; // eax
+  __int64 v20; // rax
+  int v21; // eax
   NTSTATUS updated; // eax
-  __int64 v28; // r8
-  char v29; // bl
+  char v23; // bl
   __int64 UserSessionState; // rax
-  bool v31; // sf
-  ULONG v32; // eax
-  __int64 v34; // [rsp+20h] [rbp-B8h]
-  __int64 v35; // [rsp+28h] [rbp-B0h]
-  __int64 v36; // [rsp+30h] [rbp-A8h]
-  __int64 v37; // [rsp+38h] [rbp-A0h]
-  __int64 v38; // [rsp+40h] [rbp-98h]
-  struct tagRECT v39; // [rsp+60h] [rbp-78h] BYREF
-  __int64 v40; // [rsp+70h] [rbp-68h]
-  int v41; // [rsp+78h] [rbp-60h]
-  __m128i v42; // [rsp+90h] [rbp-48h] BYREF
+  bool v25; // sf
+  ULONG v26; // eax
+  __int64 v28; // [rsp+20h] [rbp-B8h]
+  __int64 v29; // [rsp+28h] [rbp-B0h]
+  __int64 v30; // [rsp+30h] [rbp-A8h]
+  __int64 v31; // [rsp+38h] [rbp-A0h]
+  __int64 v32; // [rsp+40h] [rbp-98h]
+  struct tagRECT v33; // [rsp+60h] [rbp-78h] BYREF
+  __int64 v34; // [rsp+70h] [rbp-68h]
+  int v35; // [rsp+78h] [rbp-60h]
+  __m128i v36; // [rsp+90h] [rbp-48h] BYREF
   SIZE_T Length; // [rsp+A0h] [rbp-38h]
-  __m128i v44; // [rsp+A8h] [rbp-30h]
-  SIZE_T v45; // [rsp+B8h] [rbp-20h]
+  __m128i v38; // [rsp+A8h] [rbp-30h]
+  SIZE_T v39; // [rsp+B8h] [rbp-20h]
 
   v3 = STATUS_INVALID_PARAMETER;
-  v44 = 0LL;
-  v39 = 0LL;
-  v40 = 0LL;
-  v42 = 0LL;
+  v38 = 0LL;
+  v33 = 0LL;
+  v34 = 0LL;
+  v36 = 0LL;
   Length = 0LL;
-  RtlCopyFromUser(&v42, a2, 0x18uLL);
-  v44 = v42;
-  v45 = Length;
+  RtlCopyFromUser(&v36, a2, 0x18uLL);
+  v38 = v36;
+  v39 = Length;
   v4 = (unsigned int)Length;
   CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
-  v6 = (volatile void *)_mm_srli_si128(v42, 8).m128i_u64[0];
+  v6 = (volatile void *)_mm_srli_si128(v36, 8).m128i_u64[0];
   ProbeForRead(v6, (unsigned int)v4, CurrentProcessWow64Process != 0 ? 1 : 4);
-  if ( (unsigned int)(v42.m128i_i32[0] - 1) <= 0x24 )
+  if ( (unsigned int)(v36.m128i_i32[0] - 1) <= 0x24 )
   {
-    v7 = *(_QWORD *)&word_140366B78[8 * v42.m128i_i32[0]];
+    v7 = *(_QWORD *)&word_140366B78[8 * v36.m128i_i32[0]];
     if ( v4 >= v7 )
     {
-      memmove(&v39, (const void *)v6, v7);
+      memmove(&v33, (const void *)v6, v7);
       v8 = 0LL;
       v3 = 0;
-      v41 = 0;
+      v35 = 0;
       goto LABEL_6;
     }
     v3 = STATUS_BUFFER_TOO_SMALL;
-    v41 = -1073741789;
+    v35 = -1073741789;
   }
   v8 = 0LL;
 LABEL_6:
   if ( v3 < 0 )
   {
 LABEL_109:
-    v32 = RtlNtStatusToDosError(v3);
-    UserSetLastError(v32);
-    v31 = v3 < 0;
+    v26 = RtlNtStatusToDosError(v3);
+    UserSetLastError(v26);
+    v25 = v3 < 0;
     goto LABEL_110;
   }
   v9 = 1;
@@ -134,8 +128,8 @@ LABEL_109:
   {
     goto LABEL_107;
   }
-  v14 = v44.m128i_i32[0];
-  if ( v44.m128i_i32[0] != 17
+  v14 = v38.m128i_i32[0];
+  if ( v38.m128i_i32[0] != 17
     || !(unsigned int)IsTopLevelOrLayeredChildWindow(v10)
     || *(_DWORD *)(*(_QWORD *)(v13 + 40) + 236LL) == 15 )
   {
@@ -143,7 +137,7 @@ LABEL_109:
     {
       updated = SetWindowCompositionAlpha(
                   (struct tagWND *)v13,
-                  (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                  (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
 LABEL_106:
       v3 = updated;
       goto LABEL_108;
@@ -159,10 +153,10 @@ LABEL_106:
             case 30:
               updated = SetWindowCompositionSystemBackdropType(
                           (struct tagWND *)v13,
-                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
               goto LABEL_106;
             case 31:
-              updated = _DwmAsyncSetTaggedWindowRect((const struct tagWND *)v13, &v39);
+              updated = _DwmAsyncSetTaggedWindowRect((const struct tagWND *)v13, &v33);
               goto LABEL_106;
             case 32:
               updated = _DwmAsyncClearTaggedWindowRect((const struct tagWND *)v13);
@@ -170,7 +164,7 @@ LABEL_106:
             case 33:
               updated = SetWindowCompositionRemoteAppPolicy(
                           (struct tagWND *)v13,
-                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
               goto LABEL_106;
           }
           if ( v14 != 34 )
@@ -178,17 +172,17 @@ LABEL_106:
             if ( v14 == 35 )
             {
               v3 = 0;
-              left = (unsigned int)v39.left;
-              if ( v39.left )
+              left = (unsigned int)v33.left;
+              if ( v33.left )
               {
                 v11 = 4278190080LL;
-                if ( (v39.left & 0xFF000000) != 0xFF000000 )
+                if ( (v33.left & 0xFF000000) != 0xFF000000 )
                 {
 LABEL_27:
                   v3 = STATUS_INVALID_PARAMETER;
                   goto LABEL_108;
                 }
-                left = v39.left & 0xFFFFFF;
+                left = v33.left & 0xFFFFFF;
                 *(_DWORD *)(v13 + 180) = left;
               }
               else
@@ -199,7 +193,7 @@ LABEL_27:
             }
             if ( v14 == 37 )
             {
-              updated = DwmSetBorderMargins((struct tagWND *)v13, (FRAME_MARGIN *)&v39);
+              updated = DwmSetBorderMargins((struct tagWND *)v13, (FRAME_MARGIN *)&v33);
               goto LABEL_106;
             }
           }
@@ -209,14 +203,14 @@ LABEL_27:
         {
           updated = SetWindowDisableMoveSizeFeedback(
                       (struct tagWND *)v13,
-                      (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                      (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
           goto LABEL_106;
         }
         if ( v14 == 19 )
         {
           updated = SetWindowCompositionAccentPolicy(
                       (struct tagWND *)v13,
-                      (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                      (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
           goto LABEL_106;
         }
         if ( v14 != 20 )
@@ -226,37 +220,37 @@ LABEL_27:
             case 22:
               updated = SetWindowCompositionVisualOwner(
                           (struct tagWND *)v13,
-                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
               goto LABEL_106;
             case 24:
               updated = SetWindowCompositionExcludedFromDDA(
                           (struct tagWND *)v13,
-                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
               goto LABEL_106;
             case 25:
               updated = SetWindowCompositionPassiveUpdateMode(
                           (struct tagWND *)v13,
-                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
               goto LABEL_106;
             case 26:
               updated = SetWindowCompositionDarkModeColors(
                           (struct tagWND *)v13,
-                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
               goto LABEL_106;
             case 27:
               updated = SetWindowCompositionCornerStyle(
                           (struct tagWND *)v13,
-                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
               goto LABEL_106;
             case 28:
               updated = SetWindowCompositionPartColor(
                           (struct tagWND *)v13,
-                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
               goto LABEL_106;
           }
           goto LABEL_95;
         }
-        SetWindowCompositionFreezeSWR((struct tagWND *)v13, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+        SetWindowCompositionFreezeSWR((struct tagWND *)v13, (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
       }
       else
       {
@@ -269,14 +263,14 @@ LABEL_27:
           v11 = 10LL;
           if ( v14 == 10 )
           {
-            updated = _DwmAsyncSetCompositionAttribute((__int64 *)v13, 10, (__int128 *)&v39.left);
+            updated = _DwmAsyncSetCompositionAttribute((__int64 *)v13, 10, (__int128 *)&v33.left);
             goto LABEL_106;
           }
           if ( v14 == 11 )
           {
             updated = SetWindowCompositionNCRenderingExiled(
                         (struct tagWND *)v13,
-                        (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                        (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
             goto LABEL_106;
           }
           if ( v14 != 12 )
@@ -285,7 +279,7 @@ LABEL_27:
             {
               updated = SetWindowCompositionExcludeFromLivePreview(
                           (struct tagWND *)v13,
-                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                          (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
               goto LABEL_106;
             }
             if ( v14 != 14 )
@@ -294,14 +288,14 @@ LABEL_27:
               {
                 updated = SetWindowCompositionForceActiveWindowAppearance(
                             (struct tagWND *)v13,
-                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
                 goto LABEL_106;
               }
               if ( v14 == 16 )
               {
                 updated = SetWindowCompositionDisallowPeek(
                             (struct tagWND *)v13,
-                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
                 goto LABEL_106;
               }
             }
@@ -317,17 +311,17 @@ LABEL_27:
               case 2:
                 updated = SetWindowCompositionNCRenderPolicy(
                             (struct tagWND *)v13,
-                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
                 goto LABEL_106;
               case 3:
                 updated = SetWindowCompositionTransitions(
                             (struct tagWND *)v13,
-                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
                 goto LABEL_106;
               case 4:
                 updated = SetWindowCompositionAllowNCPaint(
                             (struct tagWND *)v13,
-                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
                 goto LABEL_106;
             }
             if ( v14 != 5 )
@@ -336,14 +330,14 @@ LABEL_27:
               {
                 updated = SetWindowCompositionNonClientRTLLayout(
                             (struct tagWND *)v13,
-                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
                 goto LABEL_106;
               }
               if ( v14 == 7 )
               {
                 updated = SetWindowCompositionForceIconicSWR(
                             (struct tagWND *)v13,
-                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                            (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
                 goto LABEL_106;
               }
             }
@@ -356,27 +350,27 @@ LABEL_95:
             v9 = 0;
           }
           left = (unsigned __int64)&WPP_RECORDER_INITIALIZED;
-          v29 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+          v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
           if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            UserSessionState = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, v11, v28);
+            UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v11);
             WPP_RECORDER_AND_TRACE_SF_sdq(
               WPP_GLOBAL_Control->Logger,
               v9,
-              v29,
+              v23,
               *(void **)(UserSessionState + 70528),
-              v34,
-              v35,
-              v36,
-              v37,
-              v38);
+              v28,
+              v29,
+              v30,
+              v31,
+              v32);
           }
           goto LABEL_27;
         }
       }
       updated = SetWindowCompositionHasIconicBitmap(
                   (struct tagWND *)v13,
-                  (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v39);
+                  (const struct tagWINDOWCOMPOSITIONATTRIBDATA_UNION *)&v33);
       goto LABEL_106;
     }
 LABEL_107:
@@ -385,8 +379,8 @@ LABEL_107:
   }
   v15 = 0;
   v16 = PtiCurrent();
-  LOBYTE(v20) = IAMThreadAccessGranted(v16, v17, v18, v19);
-  if ( v20 )
+  LOBYTE(v18) = IAMThreadAccessGranted(v16, v17);
+  if ( v18 )
   {
     v15 = 2;
   }
@@ -395,8 +389,8 @@ LABEL_107:
     left = *((_QWORD *)v16 + 57);
     if ( *(_QWORD *)(*(_QWORD *)(v13 + 16) + 456LL) == left
       && ((*(_BYTE *)(left + 808) & 0x30) != 0x10 || !IsTopLevelWindow(v13))
-      || (unsigned int)CoreWindowProp::IsComponent((const struct tagWND *)v13, v11, v21, v22)
-      && (Host = CoreWindowProp::GetHost((const struct tagWND *)v13, v11, v23, v22)) != 0LL
+      || (unsigned int)CoreWindowProp::IsComponent((const struct tagWND *)v13, v11)
+      && (Host = CoreWindowProp::GetHost((const struct tagWND *)v13)) != 0LL
       && (left = *((_QWORD *)Host + 2), *(_QWORD *)(left + 456) == *((_QWORD *)v16 + 57)) )
     {
       v15 = 1;
@@ -408,35 +402,35 @@ LABEL_107:
   }
   if ( v3 >= 0 )
   {
-    if ( !v39.left )
+    if ( !v33.left )
     {
-      v25 = *(_QWORD *)(v13 + 120);
-      if ( v25 )
+      v20 = *(_QWORD *)(v13 + 120);
+      if ( v20 )
       {
-        left = *(unsigned __int8 *)(*(_QWORD *)(v25 + 40) + 233LL);
-        v11 = (*(unsigned __int8 *)(*(_QWORD *)(v25 + 40) + 233LL) >> 4) & 2;
-        v26 = (*(unsigned __int8 *)(*(_QWORD *)(v25 + 40) + 233LL) >> 4) & 2 | 1;
+        left = *(unsigned __int8 *)(*(_QWORD *)(v20 + 40) + 233LL);
+        v11 = (*(unsigned __int8 *)(*(_QWORD *)(v20 + 40) + 233LL) >> 4) & 2;
+        v21 = (*(unsigned __int8 *)(*(_QWORD *)(v20 + 40) + 233LL) >> 4) & 2 | 1;
         if ( (left & 0x40) == 0 )
         {
-          v26 = v11;
+          v21 = v11;
         }
-        if ( (v26 & v15) != 0 )
+        if ( (v21 & v15) != 0 )
         {
           goto LABEL_27;
         }
       }
     }
-    updated = zzzUpdateWindowCompositionCloak((const struct tagWND *)v13, v39.left == 0, v15, v22);
+    updated = zzzUpdateWindowCompositionCloak((const struct tagWND *)v13, v33.left == 0, v15);
     goto LABEL_106;
   }
 LABEL_108:
   UserSessionSwitchLeaveCrit(left, v11);
-  v31 = v3 < 0;
+  v25 = v3 < 0;
   if ( v3 < 0 )
   {
     goto LABEL_109;
   }
 LABEL_110:
-  LOBYTE(v8) = !v31;
+  LOBYTE(v8) = !v25;
   return v8;
 }

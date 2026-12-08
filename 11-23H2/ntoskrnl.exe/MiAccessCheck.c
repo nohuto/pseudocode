@@ -75,7 +75,7 @@ LABEL_44:
         *BugCheckParameter2 = v17;
         if ( v18 )
         {
-          MiWritePteShadow((__int64)BugCheckParameter2, v17);
+          MiWritePteShadow((__int64)BugCheckParameter2);
         }
         return 2147483649LL;
       }
@@ -143,7 +143,7 @@ LABEL_32:
   *BugCheckParameter2 = v15;
   if ( v16 )
   {
-    MiWritePteShadow((__int64)BugCheckParameter2, v15);
+    MiWritePteShadow((__int64)BugCheckParameter2);
   }
   if ( !a6 )
   {

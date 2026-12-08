@@ -126,7 +126,7 @@ __int64 __fastcall PiSwIrpStartCreateWorker(__int64 a1, __int64 a2)
       *(const wchar_t **)(a1 + 80),
       *(_DWORD *)(a1 + 104));
   }
-  PiSwLock(v9, v8);
+  PiSwLock();
   if ( a2 )
   {
     v2 = *(_QWORD *)(a2 + 184);

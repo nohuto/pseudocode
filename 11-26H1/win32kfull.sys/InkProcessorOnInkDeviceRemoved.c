@@ -8,13 +8,13 @@
  *     ?OnDeviceRemoved@InkProcessor@@QEAAXPEAURawInputManagerDeviceObject@@@Z
  */
 
-void __fastcall InkProcessorOnInkDeviceRemoved(struct RawInputManagerDeviceObject *a1, int a2, __int64 a3)
+void __fastcall InkProcessorOnInkDeviceRemoved(struct RawInputManagerDeviceObject *a1, __int64 a2)
 {
-  struct InkProcessor *v4; // [rsp+38h] [rbp+10h] BYREF
+  struct InkProcessor *v3; // [rsp+38h] [rbp+10h] BYREF
 
-  v4 = 0LL;
-  if ( (int)GetInkProcessor(&v4, a2, a3) >= 0 )
+  v3 = 0LL;
+  if ( (int)GetInkProcessor(&v3, a2) >= 0 )
   {
-    InkProcessor::OnDeviceRemoved(v4, a1);
+    InkProcessor::OnDeviceRemoved(v3, a1);
   }
 }

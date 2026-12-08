@@ -25,13 +25,12 @@ bool __fastcall TcpPartitionStartOrContinueMppEvaluation(
   unsigned int v13; // ebp
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v14; // rdi
   _QWORD *v15; // r15
-  __int64 v16; // rdx
   unsigned __int64 MicrosecondCount; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-58h] BYREF
-  unsigned __int16 v20; // [rsp+90h] [rbp+8h] BYREF
-  unsigned int v21; // [rsp+98h] [rbp+10h]
+  unsigned __int16 v19; // [rsp+90h] [rbp+8h] BYREF
+  unsigned int v20; // [rsp+98h] [rbp+10h]
 
-  v21 = a2;
+  v20 = a2;
   v7 = *(_QWORD *)a1;
   memset(&LockHandle, 0, sizeof(LockHandle));
   RtlAcquireWriteLockAtDpcLevel(v7, &LockHandle);
@@ -61,17 +60,17 @@ bool __fastcall TcpPartitionStartOrContinueMppEvaluation(
       KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
       if ( (BYTE4(v14[31].Linkage.Blink) & 1) != 0 && (__int64)v14[34].Linkage.Flink - *v15 < 0 )
       {
-        v20 = 0;
-        SystemPrng((__int64)&v20, 2LL);
-        if ( a5 > v20 )
+        v19 = 0;
+        SystemPrng((__int64)&v19, 2LL);
+        if ( a5 > v19 )
         {
           ++v13;
           TcpSystemAbortTcb(&v14[-2], 1);
         }
       }
-      TcpDereferenceTcb((__int64)&v14[-2], v16);
+      TcpDereferenceTcb((__int64)&v14[-2]);
       RtlAcquireWriteLockAtDpcLevel(*(_QWORD *)a1, &LockHandle);
-      MicrosecondCount = TcpQueryMicrosecondCount(v21, 1);
+      MicrosecondCount = TcpQueryMicrosecondCount(v20, 1);
       *a3 = MicrosecondCount;
       if ( (__int64)(MicrosecondCount - *a4) > 0 )
       {

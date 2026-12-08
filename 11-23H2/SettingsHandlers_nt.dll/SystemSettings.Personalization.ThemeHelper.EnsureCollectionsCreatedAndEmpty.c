@@ -19,36 +19,30 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::EnsureCollectio
   _DWORD *v3; // rcx
   int v4; // ebx
   void *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // rsi
-  int v9; // edi
-  __int64 v10; // rdx
-  __int64 *v12; // rdi
-  _DWORD *v13; // rcx
-  void *v14; // rax
-  __int64 v15; // rdx
-  __int64 v16; // r8
+  __int64 v6; // rsi
+  int v7; // edi
+  __int64 v8; // rdx
+  __int64 *v10; // rdi
+  _DWORD *v11; // rcx
+  void *v12; // rax
+  __int64 v13; // rsi
+  __int64 *v14; // rdi
+  _DWORD *v15; // rcx
+  void *v16; // rax
   __int64 v17; // rsi
-  __int64 *v18; // rdi
-  _DWORD *v19; // rcx
-  void *v20; // rax
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // rsi
-  __int64 v24; // rdx
+  __int64 v18; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  void *v26; // [rsp+40h] [rbp+8h] BYREF
+  void *v20; // [rsp+40h] [rbp+8h] BYREF
 
   v2 = (__int64 *)((char *)this + 184);
   v3 = (_DWORD *)*((_QWORD *)this + 23);
   v4 = -2147024882;
   if ( v3 )
   {
-    v9 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear(v3);
-    if ( v9 < 0 )
+    v7 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear(v3);
+    if ( v7 < 0 )
     {
-      v10 = 257LL;
+      v8 = 257LL;
       goto LABEL_9;
     }
   }
@@ -57,119 +51,110 @@ __int64 __fastcall SystemSettings::Personalization::ThemeHelper::EnsureCollectio
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(v2);
     *v2 = 0LL;
     v5 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-    v26 = v5;
-    v8 = 0LL;
+    v20 = v5;
+    v6 = 0LL;
     if ( v5 )
     {
-      v8 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-             (__int64)v5,
-             v6,
-             v7);
-      v26 = 0LL;
+      v6 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v5);
+      v20 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v26);
-    if ( v8 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v20);
+    if ( v6 )
     {
-      *v2 = v8;
-      v9 = 0;
+      *v2 = v6;
+      v7 = 0;
     }
     else
     {
-      v9 = -2147024882;
+      v7 = -2147024882;
     }
-    if ( v9 < 0 )
+    if ( v7 < 0 )
     {
-      v10 = 253LL;
+      v8 = 253LL;
 LABEL_9:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v10,
+        v8,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
-        (const char *)(unsigned int)v9);
-      return (unsigned int)v9;
+        (const char *)(unsigned int)v7);
+      return (unsigned int)v7;
     }
   }
-  v12 = (__int64 *)((char *)this + 192);
-  v13 = (_DWORD *)*((_QWORD *)this + 24);
-  if ( v13 )
+  v10 = (__int64 *)((char *)this + 192);
+  v11 = (_DWORD *)*((_QWORD *)this + 24);
+  if ( v11 )
   {
-    v9 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear(v13);
-    if ( v9 < 0 )
+    v7 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear(v11);
+    if ( v7 < 0 )
     {
-      v10 = 266LL;
+      v8 = 266LL;
       goto LABEL_9;
     }
   }
   else
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 24);
-    *v12 = 0LL;
-    v14 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-    v26 = v14;
-    v17 = 0LL;
-    if ( v14 )
+    *v10 = 0LL;
+    v12 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
+    v20 = v12;
+    v13 = 0LL;
+    if ( v12 )
     {
-      v17 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-              (__int64)v14,
-              v15,
-              v16);
-      v26 = 0LL;
+      v13 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v12);
+      v20 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v26);
-    if ( v17 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v20);
+    if ( v13 )
     {
-      *v12 = v17;
-      v9 = 0;
+      *v10 = v13;
+      v7 = 0;
     }
     else
     {
-      v9 = -2147024882;
+      v7 = -2147024882;
     }
-    if ( v9 < 0 )
+    if ( v7 < 0 )
     {
-      v10 = 262LL;
+      v8 = 262LL;
       goto LABEL_9;
     }
   }
-  v18 = (__int64 *)((char *)this + 200);
-  v19 = (_DWORD *)*((_QWORD *)this + 25);
-  if ( v19 )
+  v14 = (__int64 *)((char *)this + 200);
+  v15 = (_DWORD *)*((_QWORD *)this + 25);
+  if ( v15 )
   {
-    v4 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear(v19);
+    v4 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Clear(v15);
     if ( v4 < 0 )
     {
-      v24 = 275LL;
+      v18 = 275LL;
       goto LABEL_29;
     }
   }
   else
   {
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 25);
-    *v18 = 0LL;
-    v20 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-    v26 = v20;
-    v23 = 0LL;
-    if ( v20 )
+    *v14 = 0LL;
+    v16 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
+    v20 = v16;
+    v17 = 0LL;
+    if ( v16 )
     {
-      v23 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-              (__int64)v20,
-              v21,
-              v22);
-      v26 = 0LL;
+      v17 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v16);
+      v20 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v26);
-    if ( v23 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v20);
+    if ( v17 )
     {
-      *v18 = v23;
+      *v14 = v17;
       v4 = 0;
     }
     if ( v4 < 0 )
     {
-      v24 = 271LL;
+      v18 = 271LL;
 LABEL_29:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v24,
+        v18,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themehelper.cpp",
         (const char *)(unsigned int)v4);
       return (unsigned int)v4;

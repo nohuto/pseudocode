@@ -28,7 +28,7 @@ void __fastcall SmpCreateInitialSession(PTP_CALLBACK_INSTANCE Instance, PVOID Co
   v10 = 0;
   v8 = 5;
   v7 = SmpUniqueProcessId;
-  started = SmpStartCsr((__int64)v6, 0LL, 0LL);
+  started = SmpStartCsr((__int64)v6);
   if ( started < 0 )
   {
     RtlInitUnicodeString(&DestinationString, L"Session Manager Core Session failure");

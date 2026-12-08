@@ -26,7 +26,7 @@ __int64 __fastcall xxxClientDrawScrollBar(__int64 a1, __int64 a2, int a3)
   v5[0] = a1;
   v5[1] = a2;
   v6 = a3;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(137LL);
   v3 = KeUserModeCallback(137LL, (__int64)v5, 24LL, (__int64)&Source, (__int64)&v10);
   EtwTraceEndCallback(137LL);

@@ -8,23 +8,18 @@
  */
 
 // Hidden C++ exception states: #wind=1
-char __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::IsLocalSessionBluetoothCapable(
+bool __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::IsLocalSessionBluetoothCapable(
         winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *this)
 {
-  __int64 v1; // rdx
-  char v2; // bl
-  __int64 v3; // r8
-  _QWORD *v5; // [rsp+30h] [rbp+8h] BYREF
+  char v1; // bl
+  _QWORD *v3; // [rsp+30h] [rbp+8h] BYREF
 
-  v5 = this;
-  v2 = *(_BYTE *)(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v5)
+  v3 = this;
+  v1 = *(_BYTE *)(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v3)
                 + 264LL);
-  if ( v5 )
+  if ( v3 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v5,
-      v1,
-      v3);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v3);
   }
-  return v2;
+  return v1;
 }

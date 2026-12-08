@@ -28,19 +28,16 @@ __int64 __fastcall NtUserSetShellWindowEx(__int64 a1)
   __int64 v11; // rcx
   __int64 v12; // rax
   __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // rcx
-  __int64 v16; // rdx
-  _QWORD *v18; // rax
-  __int64 v19; // rcx
-  __int64 v20; // rax
+  __int64 v14; // rcx
+  __int64 v15; // rdx
+  _QWORD *v17; // rax
+  __int64 v18; // rcx
+  __int64 v19; // rax
   __int64 UserSessionState; // rax
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
+  __int64 v21; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-30h] BYREF
-  _DWORD v26[2]; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v27; // [rsp+38h] [rbp-18h]
+  _DWORD v23[2]; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v24; // [rsp+38h] [rbp-18h]
 
   v2 = EnterCrit(0LL, 0LL);
   v3 = ValidateHwnd(a1);
@@ -66,20 +63,20 @@ __int64 __fastcall NtUserSetShellWindowEx(__int64 a1)
       }
       else
       {
-        v26[0] = 0x2000;
-        LODWORD(v27) = 0;
-        v26[1] = -1;
-        v18 = (_QWORD *)PsGetCurrentProcessWin32Process(v8);
-        if ( !v18 || !*v18 )
+        v23[0] = 0x2000;
+        LODWORD(v24) = 0;
+        v23[1] = -1;
+        v17 = (_QWORD *)PsGetCurrentProcessWin32Process(v8);
+        if ( !v17 || !*v17 )
         {
           goto LABEL_12;
         }
-        v20 = PsGetCurrentProcessWin32Process(v19);
-        if ( v20 )
+        v19 = PsGetCurrentProcessWin32Process(v18);
+        if ( v19 )
         {
-          v20 &= -(__int64)(*(_QWORD *)v20 != 0LL);
+          v19 &= -(__int64)(*(_QWORD *)v19 != 0LL);
         }
-        v10 = UIPrivilegeIsolation::CheckAccess(v20 + 304, (__int64)v26, 0LL);
+        v10 = UIPrivilegeIsolation::CheckAccess(v19 + 304, (__int64)v23, 0LL);
       }
       if ( v10 )
       {
@@ -89,16 +86,16 @@ __int64 __fastcall NtUserSetShellWindowEx(__int64 a1)
           v13 = -(__int64)(*(_QWORD *)v12 != 0LL);
           v12 &= v13;
         }
-        v15 = *((_QWORD *)v7 + 2);
-        if ( *(_QWORD *)(v15 + 456) == v12 )
+        v14 = *((_QWORD *)v7 + 2);
+        if ( *(_QWORD *)(v14 + 456) == v12 )
         {
-          UserSessionState = W32GetUserSessionState(v15, v13, v14);
-          LOBYTE(v26[0]) = 0;
-          v27 = 0LL;
+          UserSessionState = W32GetUserSessionState(v14, v13);
+          LOBYTE(v23[0]) = 0;
+          v24 = 0LL;
           ++*(_DWORD *)(UserSessionState + 71872);
-          AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v26, v22, v23, v24);
+          AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v23, v21);
           v6 = (unsigned __int8)RegisterShell(v7);
-          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v26);
+          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v23);
           zzzEndDeferWinEventNotify();
           goto LABEL_13;
         }
@@ -106,7 +103,7 @@ __int64 __fastcall NtUserSetShellWindowEx(__int64 a1)
 LABEL_12:
       UserSetLastError(5);
 LABEL_13:
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v16);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
     }
   }
   UserSessionSwitchLeaveCrit(v5, v4);

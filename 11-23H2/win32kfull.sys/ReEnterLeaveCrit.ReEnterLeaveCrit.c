@@ -17,12 +17,12 @@
  *     ??B?$SGDCRITTYPEgpresUser@PEAU_ERESOURCE@@@@QEAAAEAPEAU_ERESOURCE@@XZ
  */
 
-ReEnterLeaveCrit *__fastcall ReEnterLeaveCrit::ReEnterLeaveCrit(ReEnterLeaveCrit *this, __int64 a2)
+ReEnterLeaveCrit *__fastcall ReEnterLeaveCrit::ReEnterLeaveCrit(ReEnterLeaveCrit *this)
 {
-  PERESOURCE *v3; // rax
+  PERESOURCE *v2; // rax
 
-  v3 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(this, a2);
-  if ( ExIsResourceAcquiredExclusiveLite(*v3) == 1 )
+  v2 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  if ( ExIsResourceAcquiredExclusiveLite(*v2) == 1 )
   {
     *(_BYTE *)this = 1;
   }

@@ -27,29 +27,27 @@ void __fastcall CCursorSizes::zzzRefreshSizes(CCursorSizes *this)
   __int64 v8; // rsi
   INT CursorSizeFromIndex; // eax
   INT v10; // eax
-  int v11; // edx
-  int v12; // ecx
-  __int64 v13; // r8
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   __int64 i; // rdx
-  __int64 v15; // rdx
-  __int128 v16; // xmm1
-  unsigned int *v17; // rcx
-  __int64 v18; // r9
-  __int64 v19; // r8
-  unsigned int *v20; // rdx
-  __int64 v21; // r10
-  __int64 v22; // rdi
+  __int64 v14; // rdx
+  __int128 v15; // xmm1
+  unsigned int *v16; // rcx
+  __int64 v17; // r9
+  unsigned int v18; // r8d
+  unsigned int *v19; // rdx
+  __int64 v20; // r10
+  __int64 v21; // rdi
   __int64 UserSessionState; // rax
-  unsigned int v24; // ebx
-  int v25; // edx
-  __int64 v26; // r8
-  int v27; // [rsp+20h] [rbp-88h]
-  unsigned int v28[4]; // [rsp+28h] [rbp-80h] BYREF
-  __int128 v29; // [rsp+38h] [rbp-70h]
-  __int64 v30; // [rsp+48h] [rbp-60h]
-  unsigned int v31[4]; // [rsp+50h] [rbp-58h] BYREF
-  __int128 v32; // [rsp+60h] [rbp-48h]
-  __int64 v33; // [rsp+70h] [rbp-38h]
+  unsigned int v23; // ebx
+  __int64 v24; // rdx
+  int v25; // [rsp+20h] [rbp-88h]
+  unsigned int v26[4]; // [rsp+28h] [rbp-80h] BYREF
+  __int128 v27; // [rsp+38h] [rbp-70h]
+  __int64 v28; // [rsp+48h] [rbp-60h]
+  unsigned int v29[4]; // [rsp+50h] [rbp-58h] BYREF
+  __int128 v30; // [rsp+60h] [rbp-48h]
+  __int64 v31; // [rsp+70h] [rbp-38h]
 
   v2 = 0;
   v3 = *(_DWORD *)UPDWORDPointer(8232LL);
@@ -58,14 +56,14 @@ void __fastcall CCursorSizes::zzzRefreshSizes(CCursorSizes *this)
   *((_QWORD *)this + 9) = PsGetCurrentThreadId();
   v4 = 0;
   v5 = *(_OWORD *)((char *)this + 24);
-  v27 = *((_DWORD *)this + 1);
+  v25 = *((_DWORD *)this + 1);
   v6 = (_DWORD *)((char *)this + 24);
   v7 = *(_OWORD *)((char *)this + 40);
   *((_DWORD *)this + 1) = v3;
   v8 = 5LL;
-  *(_OWORD *)v28 = v5;
-  v30 = *((_QWORD *)this + 7);
-  v29 = v7;
+  *(_OWORD *)v26 = v5;
+  v28 = *((_QWORD *)this + 7);
+  v27 = v7;
   do
   {
     CursorSizeFromIndex = GetCursorSizeFromIndex(v4);
@@ -76,67 +74,67 @@ void __fastcall CCursorSizes::zzzRefreshSizes(CCursorSizes *this)
     v6 += 2;
   }
   while ( v4 < 5 );
-  for ( i = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v12, v11, v13) + 58104) + 104LL); i; i = *(_QWORD *)(v15 + 56) )
+  for ( i = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v12, v11) + 58104) + 104LL); i; i = *(_QWORD *)(v14 + 56) )
   {
     *((_DWORD *)this
     + 2 * (unsigned int)GetCursorSizesIndexFromDpi(*(unsigned __int16 *)(*(_QWORD *)(i + 40) + 64LL))
     + 6) = 1;
   }
-  v16 = *(_OWORD *)((char *)this + 40);
-  *(_OWORD *)v31 = *(_OWORD *)((char *)this + 24);
-  v33 = *((_QWORD *)this + 7);
-  v32 = v16;
+  v15 = *(_OWORD *)((char *)this + 40);
+  *(_OWORD *)v29 = *(_OWORD *)((char *)this + 24);
+  v31 = *((_QWORD *)this + 7);
+  v30 = v15;
   CPushLock::ReleaseLock((PULONG_PTR)this + 8);
-  if ( v3 != v27 )
+  if ( v3 != v25 )
   {
     InputTraceLogging::Cursor::UpdateBaseSize();
   }
-  v17 = v31;
-  v18 = 5LL;
+  v16 = v29;
+  v17 = 5LL;
   do
   {
-    v19 = *v17;
-    v20 = v28;
-    v21 = 5LL;
+    v18 = *v16;
+    v19 = v26;
+    v20 = 5LL;
     do
     {
-      if ( (_DWORD)v19 && *v20 && v17[1] == v20[1] )
+      if ( v18 && *v19 && v16[1] == v19[1] )
       {
-        v19 = 0LL;
-        *v20 = 0;
+        v18 = 0;
+        *v19 = 0;
       }
-      v20 += 2;
-      --v21;
+      v19 += 2;
+      --v20;
     }
-    while ( v21 );
-    *v17 = v19;
-    v17 += 2;
-    --v18;
+    while ( v20 );
+    *v16 = v18;
+    v16 += 2;
+    --v17;
   }
-  while ( v18 );
-  v22 = 0LL;
+  while ( v17 );
+  v21 = 0LL;
   do
   {
-    if ( v28[v22] )
+    if ( v26[v21] )
     {
-      v24 = v28[v22 + 1];
-      InputTraceLogging::Cursor::ReloadCursorSizes(v24, 0);
-      _CleanupUnneededSystemCursorSizes((struct tagCURSOR *)v24, v25, v26);
+      v23 = v26[v21 + 1];
+      InputTraceLogging::Cursor::ReloadCursorSizes(v23, 0);
+      _CleanupUnneededSystemCursorSizes((struct tagCURSOR *)v23, v24);
     }
-    if ( v31[v22] )
+    if ( v29[v21] )
     {
       v2 = 1;
-      InputTraceLogging::Cursor::ReloadCursorSizes(v31[v22 + 1], 1);
+      InputTraceLogging::Cursor::ReloadCursorSizes(v29[v21 + 1], 1);
     }
-    v22 += 2LL;
+    v21 += 2LL;
     --v8;
   }
   while ( v8 );
   if ( v2 )
   {
-    DeferMonitorIcoCurCreation((int)v17, (int)v20, v19);
+    DeferMonitorIcoCurCreation((__int64)v16, (__int64)v19);
   }
-  UserSessionState = W32GetUserSessionState((_DWORD)v17, (_DWORD)v20, v19);
+  UserSessionState = W32GetUserSessionState(v16, v19);
   CCursorSizes::zzzUpdateGlobalCursorSize(
     this,
     (const struct tagPOINT *)(*(_QWORD *)(UserSessionState + 21040) + 4960LL),

@@ -160,7 +160,7 @@ LABEL_26:
     *(_QWORD *)v27 = v22;
     if ( v23 )
     {
-      MiWritePteShadow(v27, v22);
+      MiWritePteShadow(v27);
     }
     goto LABEL_28;
   }

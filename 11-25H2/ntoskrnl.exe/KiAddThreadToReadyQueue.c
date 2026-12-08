@@ -216,9 +216,7 @@ LABEL_9:
       SharedReadyQueue = a1->SharedReadyQueue;
       a1->ReadyQueueExpectedRunTime += v38;
       KiUpdateSoftParkElectionStatisticsOnInsertion((__int64)SharedReadyQueue, a3);
-      if ( (unsigned __int8)KeIsForceParkingEnabled()
-        && (a1->IdleState & 0x20) != 0
-        && !KiIsThreadExemptFromForcePark(a3) )
+      if ( KeIsForceParkingEnabled() && (a1->IdleState & 0x20) != 0 && !KiIsThreadExemptFromForcePark(a3) )
       {
         KiArmForceParkDutyCyclingForLocalReadyQueue(a1);
       }
@@ -256,9 +254,7 @@ LABEL_25:
       *(_DWORD *)(a3 + 1784) = v24;
       v18->ReadyQueueExpectedRunTime += v24;
       KiUpdateSoftParkElectionStatisticsOnInsertion((__int64)v18, a3);
-      if ( (unsigned __int8)KeIsForceParkingEnabled()
-        && (a1->IdleState & 0x20) != 0
-        && !KiIsThreadExemptFromForcePark(a3) )
+      if ( KeIsForceParkingEnabled() && (a1->IdleState & 0x20) != 0 && !KiIsThreadExemptFromForcePark(a3) )
       {
         KiArmForceParkDutyCyclingForSharedReadyQueue((__int64)a1, (__int64)v18);
       }

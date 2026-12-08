@@ -185,7 +185,7 @@ LABEL_27:
     }
   }
 LABEL_35:
-  PciCancelStateTransition(a3, 5, 0);
+  PciCancelStateTransition(a3, 5);
 LABEL_36:
   PciBus_PowerDereference(a3, 4);
   Irp->IoStatus.Status = v8;

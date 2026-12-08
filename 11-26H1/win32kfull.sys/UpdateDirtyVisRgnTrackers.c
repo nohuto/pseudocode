@@ -6,25 +6,25 @@
  *     ?Update@CVisRgnTrackerProp@@QEAAXXZ
  */
 
-void __fastcall UpdateDirtyVisRgnTrackers(int a1, int a2, __int64 a3)
+void __fastcall UpdateDirtyVisRgnTrackers(__int64 a1, __int64 a2)
 {
-  __int64 v3; // rbx
+  __int64 v2; // rbx
   _QWORD *i; // rdi
-  CVisRgnTrackerProp *v5; // rcx
+  CVisRgnTrackerProp *v4; // rcx
 
-  v3 = W32GetUserSessionState(a1, a2, a3) + 20840;
-  for ( i = *(_QWORD **)v3; i != (_QWORD *)v3; i = (_QWORD *)*i )
+  v2 = W32GetUserSessionState(a1, a2) + 20840;
+  for ( i = *(_QWORD **)v2; i != (_QWORD *)v2; i = (_QWORD *)*i )
   {
     if ( i )
     {
-      v5 = (CVisRgnTrackerProp *)(i - 3);
+      v4 = (CVisRgnTrackerProp *)(i - 3);
     }
     else
     {
-      v5 = 0LL;
+      v4 = 0LL;
     }
-    CVisRgnTrackerProp::Update(v5);
+    CVisRgnTrackerProp::Update(v4);
   }
-  *(_QWORD *)v3 = v3;
-  *(_QWORD *)(v3 + 8) = v3;
+  *(_QWORD *)v2 = v2;
+  *(_QWORD *)(v2 + 8) = v2;
 }

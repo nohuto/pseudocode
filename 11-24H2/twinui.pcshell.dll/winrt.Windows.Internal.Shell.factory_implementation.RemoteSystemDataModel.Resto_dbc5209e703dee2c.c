@@ -46,174 +46,173 @@ char __fastcall winrt::Windows::Internal::Shell::factory_implementation::RemoteS
   bool v11; // di
   bool is_running; // al
   __int64 v13; // rcx
-  __int64 v14; // r9
-  volatile signed __int32 **v15; // rdi
-  __int64 v16; // r9
-  __int64 v17; // r12
-  __int64 *v18; // r15
-  __int64 v19; // rbx
-  __int64 v20; // rcx
-  __int64 v21; // rbx
-  void *v22; // rbx
-  __int64 v24; // [rsp+28h] [rbp-A9h] BYREF
-  __int128 v25; // [rsp+30h] [rbp-A1h] BYREF
-  __int64 v26; // [rsp+40h] [rbp-91h]
+  volatile signed __int32 **v14; // rdi
+  __int64 v15; // r9
+  __int64 v16; // r12
+  __int64 *v17; // r15
+  __int64 v18; // rbx
+  __int64 v19; // rcx
+  __int64 v20; // rbx
+  void *v21; // rbx
+  __int64 v23; // [rsp+28h] [rbp-A9h] BYREF
+  __int128 v24; // [rsp+30h] [rbp-A1h] BYREF
+  __int64 v25; // [rsp+40h] [rbp-91h]
   void *Src[2]; // [rsp+48h] [rbp-89h] BYREF
-  __int128 v28; // [rsp+58h] [rbp-79h] BYREF
-  _BYTE *v29; // [rsp+68h] [rbp-69h]
-  void (__fastcall ***v30)(_QWORD, __int64 *, __int64 *); // [rsp+70h] [rbp-61h] BYREF
-  volatile signed __int32 *v31[4]; // [rsp+78h] [rbp-59h] BYREF
-  _BYTE v32[56]; // [rsp+98h] [rbp-39h] BYREF
-  __int64 v33; // [rsp+D0h] [rbp-1h] BYREF
-  __int64 v34[10]; // [rsp+D8h] [rbp+7h] BYREF
-  volatile signed __int32 *v36; // [rsp+148h] [rbp+77h] BYREF
-  char v37; // [rsp+150h] [rbp+7Fh]
+  __int128 v27; // [rsp+58h] [rbp-79h] BYREF
+  _BYTE *v28; // [rsp+68h] [rbp-69h]
+  void (__fastcall ***v29)(_QWORD, __int64 *, __int64 *); // [rsp+70h] [rbp-61h] BYREF
+  volatile signed __int32 *v30[4]; // [rsp+78h] [rbp-59h] BYREF
+  _BYTE v31[56]; // [rsp+98h] [rbp-39h] BYREF
+  __int64 v32; // [rsp+D0h] [rbp-1h] BYREF
+  __int64 v33[10]; // [rsp+D8h] [rbp+7h] BYREF
+  volatile signed __int32 *v35; // [rsp+148h] [rbp+77h] BYREF
+  char v36; // [rsp+150h] [rbp+7Fh]
 
-  v36 = a3;
+  v35 = a3;
   v3 = a3;
-  tip2::open_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>>((struct wil::details::IFailureCallback *)v32);
+  tip2::open_and_watch_errors<tip2::tip_test<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>>((struct wil::details::IFailureCallback *)v31);
   v5 = 0;
-  v37 = 0;
-  v28 = 0LL;
+  v36 = 0;
+  v27 = 0LL;
   v6 = 0LL;
-  v29 = 0LL;
+  v28 = 0LL;
   v7 = 0;
   v8 = 0LL;
   while ( v7 < (unsigned __int64)((__int64)(*((_QWORD *)v3 + 1) - *(_QWORD *)v3) >> 3) )
   {
     v9 = *(_QWORD *)(*(_QWORD *)v3 + 8LL * v7);
-    v24 = v9;
-    v30 = 0LL;
+    v23 = v9;
+    v29 = 0LL;
     ProviderServicesForAppWindow = winrt::Windows::Internal::Shell::implementation::RemoteSystemServiceBroker::TryGetProviderServicesForAppWindow(
                                      (winrt *)Src,
-                                     &v24);
+                                     &v23);
     v11 = winrt::Windows::Foundation::operator!=(
             (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))ProviderServicesForAppWindow,
-            &v30);
+            &v29);
     winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)Src);
     if ( v11 )
     {
-      v37 = 1;
+      v36 = 1;
       if ( v8 == v6 )
       {
-        std::vector<unsigned __int64>::_Emplace_reallocate<unsigned __int64 const &>((const void **)&v28, v8, &v24);
-        v6 = v29;
-        v8 = (_BYTE *)*((_QWORD *)&v28 + 1);
+        std::vector<unsigned __int64>::_Emplace_reallocate<unsigned __int64 const &>((const void **)&v27, v8, &v23);
+        v6 = v28;
+        v8 = (_BYTE *)*((_QWORD *)&v27 + 1);
       }
       else
       {
         *(_QWORD *)v8 = v9;
         v8 += 8;
-        *((_QWORD *)&v28 + 1) = v8;
+        *((_QWORD *)&v27 + 1) = v8;
       }
     }
     else
     {
       winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper::DeleteWindow(
         *((winrt::Windows::Internal::Shell::implementation::RemoteSessionPersistenceHelper **)this + 4),
-        (const struct winrt::Windows::UI::WindowId *)&v24,
+        (const struct winrt::Windows::UI::WindowId *)&v23,
         a2);
     }
     ++v7;
-    v3 = v36;
+    v3 = v35;
   }
-  is_running = tip2::details::shared_data<1,0,0>::is_running(v33 + 8);
-  v15 = (volatile signed __int32 **)v28;
+  is_running = tip2::details::shared_data<1,0,0>::is_running(v32 + 8);
+  v14 = (volatile signed __int32 **)v27;
   if ( is_running )
   {
     tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(
-      (__int64 *)&v36,
-      &v33);
+      (__int64 *)&v35,
+      &v32);
     winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)a2, Src);
-    std::wstring::assign((void **)(v16 + 272), Src[0], (unsigned __int64)Src[1]);
-    tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(&v36);
+    std::wstring::assign((void **)(v15 + 272), Src[0], (unsigned __int64)Src[1]);
+    tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(&v35);
     tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(
-      (__int64 *)&v36,
-      &v33);
-    *((_QWORD *)v36 + 42) = (v8 - (_BYTE *)v15) >> 3;
-    tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(&v36);
+      (__int64 *)&v35,
+      &v32);
+    *((_QWORD *)v35 + 42) = (v8 - (_BYTE *)v14) >> 3;
+    tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(&v35);
   }
-  if ( v37 )
+  if ( v36 )
   {
+    v24 = 0LL;
+    v16 = 0LL;
     v25 = 0LL;
-    v17 = 0LL;
-    v26 = 0LL;
-    v18 = (__int64 *)v15;
-    if ( v15 != (volatile signed __int32 **)v8 )
+    v17 = (__int64 *)v14;
+    if ( v14 != (volatile signed __int32 **)v8 )
     {
-      v19 = *((_QWORD *)&v25 + 1);
+      v18 = *((_QWORD *)&v24 + 1);
       do
       {
-        v36 = (volatile signed __int32 *)*v18;
+        v35 = (volatile signed __int32 *)*v17;
         winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::GetDataFromFileMappings(
           (__int64)this,
-          (__int64)v31,
-          (__int64 *)&v36);
-        winrt::hstring::operator=(v31, (__int64 *)a2);
-        if ( v19 == v17 )
+          (__int64)v30,
+          (__int64 *)&v35);
+        winrt::hstring::operator=(v30, (__int64 *)a2);
+        if ( v18 == v16 )
         {
           std::vector<RemoteSystemData::RemoteSystem>::_Emplace_reallocate<RemoteSystemData::RemoteSystem &>(
-            (__int64 *)&v25,
-            v19,
-            (__int64)v31);
-          v17 = v26;
-          v19 = *((_QWORD *)&v25 + 1);
+            (__int64 *)&v24,
+            v18,
+            (__int64)v30);
+          v16 = v25;
+          v18 = *((_QWORD *)&v24 + 1);
         }
         else
         {
           std::_Default_allocator_traits<std::allocator<RemoteSystemData::RemoteSystem>>::construct<RemoteSystemData::RemoteSystem,RemoteSystemData::RemoteSystem &>(
-            v20,
             v19,
-            (__int64)v31);
-          v19 += 32LL;
-          *((_QWORD *)&v25 + 1) = v19;
+            v18,
+            (__int64)v30);
+          v18 += 32LL;
+          *((_QWORD *)&v24 + 1) = v18;
         }
         wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)Src, (RTL_SRWLOCK *)this + 16);
-        v34[0] = *(_QWORD *)a2;
+        v33[0] = *(_QWORD *)a2;
         winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Foundation::Collections::IMap<unsigned __int64,winrt::hstring>,unsigned __int64,winrt::hstring>::Insert(
           (__int64 **)this + 19,
-          v18,
-          v34);
+          v17,
+          v33);
         CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)Src);
-        winrt::handle_type<winrt::impl::hstring_traits>::close(v31);
-        ++v18;
+        winrt::handle_type<winrt::impl::hstring_traits>::close(v30);
+        ++v17;
       }
-      while ( v18 != (__int64 *)v8 );
-      v15 = (volatile signed __int32 **)v28;
+      while ( v17 != (__int64 *)v8 );
+      v14 = (volatile signed __int32 **)v27;
     }
-    lambda_dd20a21c1036dd3f8b0b2bbf83f8cf17_::operator()(v13, (__int64)v31, (unsigned __int64 *)&v25, v14);
-    v21 = 0LL;
-    while ( v15 != (volatile signed __int32 **)v8 )
+    lambda_dd20a21c1036dd3f8b0b2bbf83f8cf17_::operator()(v13, (__int64)v30, (unsigned __int64 *)&v24);
+    v20 = 0LL;
+    while ( v14 != (volatile signed __int32 **)v8 )
     {
-      v36 = *v15;
+      v35 = *v14;
       winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::UpdateModifiedPropertiesAndNotify(
         (RTL_SRWLOCK *)this,
-        (const struct winrt::Windows::UI::WindowId *)&v36,
-        (const struct RemoteSystemData::RemoteSystem *)v31,
+        (const struct winrt::Windows::UI::WindowId *)&v35,
+        (const struct RemoteSystemData::RemoteSystem *)v30,
         1);
-      ++v21;
-      ++v15;
+      ++v20;
+      ++v14;
     }
-    if ( tip2::details::shared_data<1,0,0>::is_running(v33 + 8) )
+    if ( tip2::details::shared_data<1,0,0>::is_running(v32 + 8) )
     {
       tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(
-        (__int64 *)&v36,
-        &v33);
-      *((_QWORD *)v36 + 43) = v21;
-      tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(&v36);
+        (__int64 *)&v35,
+        &v32);
+      *((_QWORD *)v35 + 43) = v20;
+      tip2::test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_data_control<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>(&v35);
     }
-    winrt::handle_type<winrt::impl::hstring_traits>::close(v31);
-    v22 = (void *)v25;
-    if ( (_QWORD)v25 )
+    winrt::handle_type<winrt::impl::hstring_traits>::close(v30);
+    v21 = (void *)v24;
+    if ( (_QWORD)v24 )
     {
       std::_Destroy_range<std::allocator<RemoteSystemData::RemoteSystem>>(
-        (volatile signed __int32 **)v25,
-        *((volatile signed __int32 ***)&v25 + 1));
-      std::_Deallocate<16,0>(v22, (const struct std::nothrow_t *)((v26 - (_QWORD)v22) & 0xFFFFFFFFFFFFFFE0uLL));
+        (volatile signed __int32 **)v24,
+        *((volatile signed __int32 ***)&v24 + 1));
+      std::_Deallocate<16,0>(v21, (const struct std::nothrow_t *)((v25 - (_QWORD)v21) & 0xFFFFFFFFFFFFFFE0uLL));
     }
-    v5 = v37;
+    v5 = v36;
   }
-  std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>::~_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>((__int64)&v28);
-  tip2::test_watcher<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_watcher<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>((__int64)v32);
+  std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>::~_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<Microsoft::WRL::ComPtr<IVirtualDesktop> const,Microsoft::WRL::ComPtr<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop>>>>>>>((__int64)&v27);
+  tip2::test_watcher<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>::~test_watcher<tip2::details::merged_data<_tip_RecoverRemoteSessionTipTest,_tip_RecoverRemoteSessionTipTest>>((__int64)v31);
   return v5;
 }

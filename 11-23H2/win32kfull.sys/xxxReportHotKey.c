@@ -19,7 +19,7 @@ void __fastcall xxxReportHotKey(const struct tagHOTKEY *a1, __int64 a2, struct t
 {
   int v4; // r15d
   unsigned int v5; // edi
-  struct tagWND *ShellWindow; // rax
+  __int64 *ShellWindow; // rax
   __int64 v7; // rdx
   __int64 v8; // rcx
   __int64 v9; // r8
@@ -31,7 +31,7 @@ void __fastcall xxxReportHotKey(const struct tagHOTKEY *a1, __int64 a2, struct t
   __int64 v15; // rbx
   __int64 v16; // rax
   __int64 v17; // rcx
-  __int64 *v18; // rbp
+  struct tagWND *v18; // rbp
   __int128 *v19; // rbx
   char v20; // r12
   const struct tagHOTKEY *v21; // rax
@@ -65,10 +65,10 @@ void __fastcall xxxReportHotKey(const struct tagHOTKEY *a1, __int64 a2, struct t
   {
     v5 = v43 | 2;
   }
-  ShellWindow = _GetShellWindow(*(struct tagDESKTOP **)(gptiCurrent + 464LL));
+  ShellWindow = (__int64 *)_GetShellWindow(*(struct tagDESKTOP **)(gptiCurrent + 464LL));
   if ( ShellWindow && (v4 == -7 || v4 == 61744) )
   {
-    xxxReportWindowHotKey((__int64)a1, (unsigned __int64)ShellWindow, v5);
+    xxxReportWindowHotKey((__int64)a1, ShellWindow, v5);
     return;
   }
   v10 = *((_WORD *)a1 + 17);
@@ -85,7 +85,7 @@ void __fastcall xxxReportHotKey(const struct tagHOTKEY *a1, __int64 a2, struct t
   v15 = *(unsigned __int16 *)(v12 + 13832);
   v16 = v11;
   v17 = *((unsigned __int16 *)a1 + 17);
-  v18 = (__int64 *)*((_QWORD *)a1 + 2);
+  v18 = (struct tagWND *)*((_QWORD *)a1 + 2);
   v19 = (__int128 *)((v16 << 16) | v15);
   v20 = (unsigned __int8)*((_WORD *)a1 + 17) >> 7;
   v40 = *(_QWORD *)a1;
@@ -125,7 +125,7 @@ LABEL_26:
       v14 = *(i - 4);
       if ( *(_QWORD *)(v14 + 440) == gpqForeground )
       {
-        v18 = (__int64 *)*(i - 3);
+        v18 = (struct tagWND *)*(i - 3);
         v4 = *((_DWORD *)i - 3);
         v10 = *((_WORD *)i - 8);
         v38 = 0LL;
@@ -137,7 +137,7 @@ LABEL_26:
     v22 = v20;
     goto LABEL_26;
   }
-  v18 = (__int64 *)*((_QWORD *)v21 - 3);
+  v18 = (struct tagWND *)*((_QWORD *)v21 - 3);
   v22 = 1;
   v4 = *((_DWORD *)v21 - 3);
   v24 = 0LL;
@@ -150,13 +150,13 @@ LABEL_28:
     {
       if ( v18 )
       {
-        if ( v18 == (__int64 *)1 )
+        if ( v18 == (struct tagWND *)1 )
         {
           if ( !gpqForeground )
           {
             return;
           }
-          v18 = *(__int64 **)(gpqForeground + 120LL);
+          v18 = *(struct tagWND **)(gpqForeground + 120LL);
           if ( !v18 )
           {
             return;
@@ -168,8 +168,8 @@ LABEL_28:
         }
         SGDGetUserSessionState(v31, v30, v32);
         InputTraceLogging::Keyboard::HotkeyInvoked();
-        _PostTransformableMessageExtended((unsigned __int64)v18, 786LL, v4, v19, a3, 1);
-        v34 = v18[2];
+        _PostTransformableMessageExtended(v18, 0x312u, v4, v19, a3, 1);
+        v34 = *((_QWORD *)v18 + 2);
       }
       else
       {
@@ -195,6 +195,6 @@ LABEL_28:
     {
       *(_QWORD *)(SGDGetUserSessionState(v28, v27, v29) + 13792) = v19;
     }
-    xxxReportHotKeyToShell(v18, (__int64)v19, v4, v23, v5);
+    xxxReportHotKeyToShell((__int64 *)v18, (__int64)v19, v4, v23, v5);
   }
 }

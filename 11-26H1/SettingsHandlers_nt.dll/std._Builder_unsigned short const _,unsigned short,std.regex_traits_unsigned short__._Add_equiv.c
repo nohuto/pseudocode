@@ -54,7 +54,7 @@ __int64 __fastcall std::_Builder<unsigned short const *,unsigned short,std::rege
             &v21,
             (__int64)v22,
             v20);
-    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v11, v11[2]);
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v11);
     v12 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v23);
     v15 = std::_Traits_equal<std::char_traits<unsigned short>>(v14, v13, v12, v23[2]);
     std::wstring::_Tidy_deallocate((__int64)v24);

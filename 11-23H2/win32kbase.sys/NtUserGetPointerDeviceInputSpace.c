@@ -18,7 +18,7 @@ __int64 __fastcall NtUserGetPointerDeviceInputSpace(__int64 a1, struct _LUID *a2
   int v8; // [rsp+70h] [rbp+18h] BYREF
   __int64 v9; // [rsp+78h] [rbp+20h] BYREF
 
-  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
+  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   v4 = 0;
   v9 = 0LL;
   v8 = 0;

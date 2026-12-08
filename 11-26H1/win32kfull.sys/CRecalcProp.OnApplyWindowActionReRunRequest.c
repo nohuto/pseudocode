@@ -7,85 +7,85 @@
  *     WPP_RECORDER_AND_TRACE_SF_q
  */
 
-char __fastcall CRecalcProp::OnApplyWindowActionReRunRequest(CRecalcProp *this, struct tagWND *a2, __int64 a3)
+char __fastcall CRecalcProp::OnApplyWindowActionReRunRequest(CRecalcProp *this, struct tagWND *a2)
 {
-  char v4; // di
-  char v5; // si
-  __int64 v6; // rbx
-  void *v7; // r9
-  char v8; // di
-  char v9; // si
-  __int64 v10; // rbx
-  void *v11; // r9
-  char v13; // bp
-  char v14; // r14
-  __int64 v15; // rbx
+  char v3; // di
+  char v4; // si
+  __int64 v5; // rbx
+  void *v6; // r9
+  char v7; // di
+  char v8; // si
+  __int64 v9; // rbx
+  void *v10; // r9
+  char v12; // bp
+  char v13; // r14
+  __int64 v14; // rbx
   __int64 UserSessionState; // rax
 
   if ( *((_DWORD *)this + 6) != 2 )
   {
-    v4 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v3 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
       && WPP_GLOBAL_Control->Level >= 3u;
-    v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v4 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v3 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v6 = *(_QWORD *)a2;
-      v7 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3) + 70528);
+      v5 = *(_QWORD *)a2;
+      v6 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 70528);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
+        v3,
         v4,
-        v5,
-        v7,
+        v6,
         3u,
         7u,
         0x65u,
         (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-        v6);
+        v5);
     }
     return 0;
   }
   if ( (*((_DWORD *)a2 + 96) & 0x10) == 0 )
   {
-    v8 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v7 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
       && WPP_GLOBAL_Control->Level >= 3u;
-    v9 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v8 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v8 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v10 = *(_QWORD *)a2;
-      v11 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3) + 70528);
+      v9 = *(_QWORD *)a2;
+      v10 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 70528);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
+        v7,
         v8,
-        v9,
-        v11,
+        v10,
         3u,
         7u,
         0x66u,
         (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-        v10);
+        v9);
     }
     return 0;
   }
-  v13 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v12 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
      && WPP_GLOBAL_Control->Level >= 4u;
-  v14 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v13 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v12 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    v15 = *(_QWORD *)a2;
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3);
+    v14 = *(_QWORD *)a2;
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,
+      v12,
       v13,
-      v14,
       *(void **)(UserSessionState + 70528),
       4u,
       7u,
       0x67u,
       (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-      v15);
+      v14);
   }
   *((_DWORD *)this + 6) = 2;
   CRecalcProp::SignalRecalcWork((__int64)this, 0);

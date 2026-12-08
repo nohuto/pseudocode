@@ -34,9 +34,7 @@ void __fastcall DerefExcludeRequest(struct tagPROCESS_HID_REQUEST *a1, int a2, i
         v9 = *(_QWORD *)v7;
         if ( !(*(_DWORD *)(v9 + 20) | *(_DWORD *)(v9 + 24) | *(_DWORD *)(v9 + 32) | *(_DWORD *)(v9 + 36)) )
         {
-          FreeHidTLCInfo(
-            (_QWORD *)v9,
-            *(_DWORD *)(v9 + 20) | *(_DWORD *)(v9 + 24) | (unsigned int)(*(_DWORD *)(v9 + 32) | *(_DWORD *)(v9 + 36)));
+          FreeHidTLCInfo((_QWORD *)v9);
         }
       }
     }

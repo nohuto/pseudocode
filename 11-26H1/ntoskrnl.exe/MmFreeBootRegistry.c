@@ -35,7 +35,7 @@ void MmFreeBootRegistry()
       ++v4;
       if ( i == v2 - 1 || *v3 + 4096 != v3[1] )
       {
-        PteAddress = MiGetPteAddress(*v3, v4);
+        PteAddress = MiGetPteAddress(*v3);
         MiDeleteBootRange(8 - 8 * v7 + PteAddress, v7);
         v4 = 0LL;
       }

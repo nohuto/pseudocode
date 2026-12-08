@@ -23,24 +23,22 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
   _QWORD *v8; // r8
   __int64 v9; // r9
   _DWORD *v10; // r11
-  __int64 v11; // rdi
   int CanCastTo; // ebx
-  _DWORD *v13; // r11
+  _DWORD *v12; // r11
+  _DWORD *v13; // rcx
   _DWORD *v14; // rcx
-  _DWORD *v15; // rcx
-  __int64 v16; // r9
+  __int64 v15; // r9
+  _DWORD *v16; // rcx
   _DWORD *v17; // rcx
   _DWORD *v18; // rcx
-  _DWORD *v19; // rcx
-  _DWORD *v20; // r11
+  _DWORD *v19; // r11
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1)
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     if ( !InlineIsEqualGUID(v7, v6) )
     {
-      v11 = v9 + 8;
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                     v9 + 8,
                     v10,
@@ -49,22 +47,22 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
       {
         goto LABEL_12;
       }
-      if ( !InlineIsEqualGUID(v13, &_uuidof__AUIWeakReferenceSource_Details_Platform__, v8, v11 + 104) )
+      if ( !InlineIsEqualGUID(v12, &_uuidof__AUIWeakReferenceSource_Details_Platform__) )
       {
-        if ( InlineIsEqualGUID(v14, &GUID_6a5e657d_223a_4875_838b_c311ed73523b, v8, v9 + 8)
-          || InlineIsEqualGUID(v15, &GUID_ea5d0de4_770d_4da0_a9f8_d7f9a140ff79, v8, v16 + 8)
-          || InlineIsEqualGUID(v17, &GUID_c44450f0_731e_4fdb_95fe_d031838a5b14, v8, v16 + 8)
-          || InlineIsEqualGUID(v18, &GUID_22d2bed2_535d_5ac7_a0a0_1af47032e0a1, v8, v16 + 8)
-          || InlineIsEqualGUID(v19, &GUID_97c8cb76_a97a_5c93_9b13_bb4bb78f99fd, v8, v16 + 8) )
+        if ( InlineIsEqualGUID(v13, &GUID_6a5e657d_223a_4875_838b_c311ed73523b)
+          || InlineIsEqualGUID(v14, &GUID_ea5d0de4_770d_4da0_a9f8_d7f9a140ff79)
+          || InlineIsEqualGUID(v16, &GUID_c44450f0_731e_4fdb_95fe_d031838a5b14)
+          || InlineIsEqualGUID(v17, &GUID_22d2bed2_535d_5ac7_a0a0_1af47032e0a1)
+          || InlineIsEqualGUID(v18, &GUID_97c8cb76_a97a_5c93_9b13_bb4bb78f99fd) )
         {
-          *v8 = v16;
+          *v8 = v15;
           CanCastTo = 0;
         }
         else
         {
           CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IImmersiveWindowMessageNotification,Microsoft::WRL::FtmBase>::CanCastTo(
-                        v16 + 8,
-                        v20);
+                        v15 + 8,
+                        v19);
         }
 LABEL_12:
         if ( CanCastTo < 0 )

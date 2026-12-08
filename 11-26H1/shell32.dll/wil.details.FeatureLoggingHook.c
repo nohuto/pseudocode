@@ -113,7 +113,7 @@ void __fastcall wil::details::FeatureLoggingHook(
           if ( v9 )
           {
             v23 = wil::details::FeatureLogging::Provider((__int64)v18);
-            if ( *(_DWORD *)v23 > 5u && tlgKeywordOn((__int64)v23, 10LL, v23) )
+            if ( *(_DWORD *)v23 > 5u && tlgKeywordOn((__int64)v23, 10LL) )
             {
               v26 = *a5;
               LOWORD(v33) = *((unsigned __int8 *)a2 + 4);
@@ -143,7 +143,7 @@ void __fastcall wil::details::FeatureLoggingHook(
     else if ( a6 )
     {
       v27 = wil::details::FeatureLogging::Provider(v13);
-      if ( *(_DWORD *)v27 > 5u && tlgKeywordOn((__int64)v27, 4LL, v27) )
+      if ( *(_DWORD *)v27 > 5u && tlgKeywordOn((__int64)v27, 4LL) )
       {
         LOBYTE(v35) = v9 != 0;
         LOBYTE(v32[0]) = (_BYTE)a7;

@@ -11,15 +11,13 @@
 // Hidden C++ exception states: #wind=17
 SharedDesktopBackgroundVisualHost *__fastcall SharedDesktopBackgroundVisualHost::SharedDesktopBackgroundVisualHost(
         SharedDesktopBackgroundVisualHost *this,
-        __int64 a2)
+        HWND a2)
 {
   unsigned int v3; // r9d
-  __int64 v5; // [rsp+48h] [rbp+10h] BYREF
+  HWND v5; // [rsp+48h] [rbp+10h] BYREF
 
   v5 = a2;
-  winrt::impl::producers_base<SharedDesktopBackgroundVisualHost,std::tuple<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider>>::producers_base<SharedDesktopBackgroundVisualHost,std::tuple<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider>>(
-    (_QWORD *)this + 2,
-    a2);
+  winrt::impl::producers_base<SharedDesktopBackgroundVisualHost,std::tuple<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider>>::producers_base<SharedDesktopBackgroundVisualHost,std::tuple<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider>>((_QWORD *)this + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   *((_QWORD *)this + 1) = 1LL;
   *(_QWORD *)this = &SharedDesktopBackgroundVisualHost::`vftable';

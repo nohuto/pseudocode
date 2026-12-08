@@ -51,5 +51,5 @@ __int64 __fastcall FsRtlReleaseAutoExpandPushLockExclusive(_DWORD *BugCheckParam
     ExfReleasePushLock(BugCheckParameter2);
   }
   KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

@@ -26,7 +26,7 @@ __int64 __fastcall ExpCommitWakeResourceShared(__int64 a1, volatile signed __int
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r15
   volatile signed __int32 *v13; // r12
-  unsigned int Priority; // edx
+  char Priority; // dl
   int v15; // eax
   volatile signed __int32 *v16; // r13
   volatile signed __int32 *v17; // rax
@@ -56,7 +56,7 @@ __int64 __fastcall ExpCommitWakeResourceShared(__int64 a1, volatile signed __int
   char v41; // [rsp+50h] [rbp-48h]
   __int64 v42; // [rsp+A0h] [rbp+8h]
   volatile signed __int32 *v43; // [rsp+A8h] [rbp+10h]
-  unsigned int i; // [rsp+C0h] [rbp+28h]
+  char i; // [rsp+C0h] [rbp+28h]
 
   result = a5 & 1;
   v8 = 2 * result + 1;

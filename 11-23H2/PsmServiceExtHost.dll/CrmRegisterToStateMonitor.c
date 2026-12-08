@@ -40,15 +40,14 @@ __int64 __fastcall CrmRegisterToStateMonitor(__int64 a1, int a2)
   unsigned int v9; // eax
   _RTL_SRWLOCK *Heap; // rax
   _RTL_SRWLOCK *v11; // rdi
-  __int64 v12; // r8
-  int v13; // [rsp+30h] [rbp-88h] BYREF
-  _EVENT_DATA_DESCRIPTOR v14; // [rsp+40h] [rbp-78h] BYREF
-  UUID *v15; // [rsp+60h] [rbp-58h]
-  int v16; // [rsp+68h] [rbp-50h]
-  int v17; // [rsp+6Ch] [rbp-4Ch]
-  int *v18; // [rsp+70h] [rbp-48h]
-  int v19; // [rsp+78h] [rbp-40h]
-  int v20; // [rsp+7Ch] [rbp-3Ch]
+  int v12; // [rsp+30h] [rbp-88h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+40h] [rbp-78h] BYREF
+  UUID *v14; // [rsp+60h] [rbp-58h]
+  int v15; // [rsp+68h] [rbp-50h]
+  int v16; // [rsp+6Ch] [rbp-4Ch]
+  int *v17; // [rsp+70h] [rbp-48h]
+  int v18; // [rsp+78h] [rbp-40h]
+  int v19; // [rsp+7Ch] [rbp-3Ch]
 
   v3 = a2;
   RtlAcquireSRWLockShared(&CrmGlobals);
@@ -73,20 +72,20 @@ __int64 __fastcall CrmRegisterToStateMonitor(__int64 a1, int a2)
     RtlReleaseSRWLockExclusive(v4 + 1);
     if ( (unsigned int)dword_1800DB250 > 5 && (qword_1800DB260 & 8) != 0 && (qword_1800DB268 & 8) == qword_1800DB268 )
     {
-      v17 = 0;
-      v20 = 0;
-      v15 = &Uuid;
-      v13 = (int)v4->Ptr;
-      v19 = 4;
-      v18 = &v13;
-      v16 = 16;
+      v16 = 0;
+      v19 = 0;
+      v14 = &Uuid;
+      v12 = (int)v4->Ptr;
+      v18 = 4;
+      v17 = &v12;
+      v15 = 16;
       tlgWriteTransfer_EventWriteTransfer(
         (__int64)&dword_1800DB250,
         (unsigned __int8 *)dword_1800BF070,
         0LL,
         0LL,
         4u,
-        &v14);
+        &v13);
     }
   }
   else
@@ -100,7 +99,7 @@ __int64 __fastcall CrmRegisterToStateMonitor(__int64 a1, int a2)
       return (unsigned int)-1073741801;
     }
     CrmStateMonitorInitialize((__int64)Heap, v3);
-    v7 = CrmStateMonitorStart(v11, a1, v12);
+    v7 = CrmStateMonitorStart(v11, a1);
     if ( v7 < 0 )
     {
       CrmStateMonitorCleanup((__int64)v11);

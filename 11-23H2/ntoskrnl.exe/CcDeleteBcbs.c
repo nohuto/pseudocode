@@ -24,15 +24,12 @@ void __fastcall CcDeleteBcbs(__int64 a1)
   _QWORD *v7; // rcx
   __int64 v8; // rbp
   _KEVENT *v9; // rcx
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
   unsigned __int64 OldIrql; // rbp
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v17; // eax
-  bool v18; // zf
+  int v14; // eax
+  bool v15; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-38h] BYREF
 
   v1 = *(_QWORD *)(a1 + 536);
@@ -81,7 +78,7 @@ void __fastcall CcDeleteBcbs(__int64 a1)
         {
           CcDeductDirtyPages(a1, *((_DWORD *)v5 + 1) >> 12);
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v10, v11, v12);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -93,10 +90,10 @@ void __fastcall CcDeleteBcbs(__int64 a1)
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v17 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-            v18 = (v17 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v17;
-            if ( v18 )
+            v14 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+            v15 = (v14 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v14;
+            if ( v15 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
             }

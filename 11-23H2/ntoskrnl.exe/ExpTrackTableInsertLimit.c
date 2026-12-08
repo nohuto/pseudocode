@@ -26,17 +26,17 @@ __int64 __fastcall ExpTrackTableInsertLimit(__int64 a1)
   __int64 *v9; // r8
   __int64 v10; // rdx
   __int64 v11; // rax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 i; // r9
-  __int64 v15; // r12
-  unsigned int v16; // r15d
-  __int64 v17; // r10
-  _QWORD *v18; // r13
-  _QWORD *v19; // r14
-  __int64 v20; // r11
-  __int64 v21; // rcx
-  _QWORD *v22; // rcx
+  unsigned int i; // r9d
+  __int64 v13; // r12
+  unsigned int v14; // r15d
+  __int64 v15; // r10
+  _QWORD *v16; // r13
+  _QWORD *v17; // r14
+  __int64 v18; // r11
+  _QWORD *v19; // rdx
+  _QWORD *v20; // rcx
+  _QWORD *v21; // rcx
+  __int64 v22; // rdx
   unsigned __int64 OldIrql; // r14
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r9
@@ -106,63 +106,65 @@ __int64 __fastcall ExpTrackTableInsertLimit(__int64 a1)
       {
 LABEL_11:
         KeAcquireInStackQueuedSpinLock(&ExpTaggedPoolLock, &LockHandle);
-        for ( i = 0LL; (unsigned int)i < *Pool2; i = (unsigned int)(i + 1) )
+        for ( i = 0; i < *Pool2; ++i )
         {
-          v15 = 14LL * (unsigned int)i;
-          v16 = (unsigned int)dword_140CF8304 >> 5;
-          v17 = -1LL << (dword_140CF8304 & 0x1F);
-          v18 = *(_QWORD **)&Pool2[v15 + 2];
-          v19 = v18 + 1;
-          v20 = (_DWORD)v18[1] & (unsigned int)v17;
+          v13 = 14LL * i;
+          v14 = (unsigned int)dword_140CF8304 >> 5;
+          v15 = -1LL << (dword_140CF8304 & 0x1F);
+          v16 = *(_QWORD **)&Pool2[v13 + 2];
+          v17 = v16 + 1;
+          v18 = (_DWORD)v16[1] & (unsigned int)v15;
           if ( (unsigned int)dword_140CF8304 >> 5 )
           {
-            v13 = 37
-                * (BYTE6(v20)
-                 + 37
-                 * (BYTE5(v20)
-                  + 37
-                  * (BYTE4(v20)
+            v19 = (char *)qword_140CF8308
+                + 8
+                * ((37
+                  * (BYTE6(v18)
                    + 37
-                   * (BYTE3(v20) + 37 * (BYTE2(v20) + 37 * (BYTE1(v20) + 37 * ((unsigned __int8)v20 + 11623883LL)))))));
-            v12 = (__int64)qword_140CF8308 + 8 * (((_DWORD)v13 + HIBYTE(v20)) & (v16 - 1));
+                   * (BYTE5(v18)
+                    + 37
+                    * (BYTE4(v18)
+                     + 37
+                     * (BYTE3(v18) + 37 * (BYTE2(v18) + 37 * (BYTE1(v18) + 37 * ((unsigned __int8)v18 + 11623883)))))))
+                  + HIBYTE(v18)) & (v14 - 1));
             while ( 1 )
             {
-              v21 = *(_QWORD *)v12;
-              v12 = v21;
-              if ( (v21 & 1) != 0 )
+              v20 = (_QWORD *)*v19;
+              v19 = v20;
+              if ( ((unsigned __int8)v20 & 1) != 0 )
               {
                 break;
               }
-              if ( v20 == (v17 & *(_QWORD *)(v21 + 8)) )
+              if ( v18 == (v15 & v20[1]) )
               {
-                if ( !v21 )
+                if ( !v20 )
                 {
                   break;
                 }
-                *v19 = v1;
-                v1 = v18 + 1;
-                *(_QWORD *)&Pool2[v15 + 2] = v21;
+                *v17 = v1;
+                v1 = v16 + 1;
+                *(_QWORD *)&Pool2[v13 + 2] = v20;
                 goto LABEL_20;
               }
             }
           }
-          v35 = *v19 & v17;
-          v22 = qword_140CF8308;
-          v12 = (37
+          v35 = *v17 & v15;
+          v21 = qword_140CF8308;
+          v22 = (37
                * (BYTE6(v35)
                 + 37
                 * (BYTE5(v35)
                  + 37
                  * (BYTE4(v35)
                   + 37 * (BYTE3(v35) + 37 * (BYTE2(v35) + 37 * (BYTE1(v35) + 37 * ((unsigned __int8)v35 + 11623883)))))))
-               + HIBYTE(v35)) & (v16 - 1);
-          *v18 = *((_QWORD *)qword_140CF8308 + v12);
-          v22[v12] = v18;
+               + HIBYTE(v35)) & (v14 - 1);
+          *v16 = *((_QWORD *)qword_140CF8308 + v22);
+          v21[v22] = v16;
           ++ExPoolLimitState;
 LABEL_20:
           ;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v12, v13, i);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {

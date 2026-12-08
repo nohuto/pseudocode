@@ -28,7 +28,7 @@ __int64 __fastcall SmpSystemStoreCreate(__int64 a1)
   v1 = (unsigned __int64 *)(a1 + 2280);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire(a1 + 2280, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a1 + 2280, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {

@@ -21,10 +21,7 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Se
   const char *v8; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v4 = anonymous_namespace_::SetStringKey(
-         (__int64)L"Software\\Microsoft\\Narrator\\NoRoam",
-         *(_QWORD *)(a1 + 80),
-         (__int64)a2);
+  v4 = anonymous_namespace_::SetStringKey((__int64)L"Software\\Microsoft\\Narrator\\NoRoam", *(_QWORD *)(a1 + 80), a2);
   v5 = v4;
   if ( v4 >= 0 )
   {

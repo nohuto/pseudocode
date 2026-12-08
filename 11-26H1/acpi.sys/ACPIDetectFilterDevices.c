@@ -27,34 +27,33 @@ __int64 __fastcall ACPIDetectFilterDevices(ULONG_PTR a1, unsigned int *a2)
   __int64 v3; // rdi
   KIRQL v4; // bl
   int v5; // ebx
-  __int64 v6; // rdx
+  KIRQL v6; // dl
   __int64 v7; // rsi
   __int64 *v8; // rsi
   int v9; // eax
   char v10; // r8
   KIRQL v11; // al
   __int64 v12; // rbx
-  __int64 v13; // rdx
-  KIRQL v14; // dl
-  char v16; // dl
-  const char *v17; // rbp
-  const char *v18; // rcx
-  NTSTATUS v19; // eax
-  ULONG_PTR v20; // rbx
-  __int64 v21; // rax
-  USHORT v22; // r9
+  KIRQL v13; // dl
+  char v15; // dl
+  const char *v16; // rbp
+  const char *v17; // rcx
+  NTSTATUS v18; // eax
+  ULONG_PTR v19; // rbx
+  __int64 v20; // rax
+  USHORT v21; // r9
+  __int64 v22; // rax
   __int64 v23; // rax
-  __int64 v24; // rax
-  const char *v25; // rdx
-  const char *v26; // rcx
-  USHORT v27; // r9
-  __int64 v28; // rax
-  __int64 v31; // [rsp+B0h] [rbp+18h] BYREF
-  _DEVICE_OBJECT *v32; // [rsp+B8h] [rbp+20h] BYREF
+  const char *v24; // rdx
+  const char *v25; // rcx
+  USHORT v26; // r9
+  __int64 v27; // rax
+  __int64 v30; // [rsp+B0h] [rbp+18h] BYREF
+  _DEVICE_OBJECT *v31; // [rsp+B8h] [rbp+20h] BYREF
 
   DeviceExtension = ACPIInternalGetDeviceExtension(a1);
-  v32 = 0LL;
   v31 = 0LL;
+  v30 = 0LL;
   v3 = DeviceExtension;
   v4 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
   if ( _bittest64((const signed __int64 *)(v3 + 8), 0x29u) )
@@ -66,19 +65,19 @@ __int64 __fastcall ACPIDetectFilterDevices(ULONG_PTR a1, unsigned int *a2)
   v5 = ACPIBuildFlushQueue(v3, 1);
   if ( v5 < 0 )
   {
-    v16 = 0;
+    v15 = 0;
+    v16 = byte_140073290;
     v17 = byte_140073290;
-    v18 = byte_140073290;
     if ( v3 )
     {
-      v21 = *(_QWORD *)(v3 + 8);
-      v16 = v3;
-      if ( (v21 & 0x200000000000LL) != 0 )
+      v20 = *(_QWORD *)(v3 + 8);
+      v15 = v3;
+      if ( (v20 & 0x200000000000LL) != 0 )
       {
-        v17 = *(const char **)(v3 + 608);
-        if ( (v21 & 0x400000000000LL) != 0 )
+        v16 = *(const char **)(v3 + 608);
+        if ( (v20 & 0x400000000000LL) != 0 )
         {
-          v18 = *(const char **)(v3 + 616);
+          v17 = *(const char **)(v3 + 616);
         }
       }
     }
@@ -86,25 +85,25 @@ __int64 __fastcall ACPIDetectFilterDevices(ULONG_PTR a1, unsigned int *a2)
     {
       return (unsigned int)v5;
     }
-    v22 = 16;
+    v21 = 16;
     goto LABEL_34;
   }
   v5 = ACPIDevicePowerFlushQueue((_QWORD *)v3);
   if ( v5 < 0 )
   {
-    v16 = 0;
+    v15 = 0;
+    v16 = byte_140073290;
     v17 = byte_140073290;
-    v18 = byte_140073290;
     if ( v3 )
     {
-      v23 = *(_QWORD *)(v3 + 8);
-      v16 = v3;
-      if ( (v23 & 0x200000000000LL) != 0 )
+      v22 = *(_QWORD *)(v3 + 8);
+      v15 = v3;
+      if ( (v22 & 0x200000000000LL) != 0 )
       {
-        v17 = *(const char **)(v3 + 608);
-        if ( (v23 & 0x400000000000LL) != 0 )
+        v16 = *(const char **)(v3 + 608);
+        if ( (v22 & 0x400000000000LL) != 0 )
         {
-          v18 = *(const char **)(v3 + 616);
+          v17 = *(const char **)(v3 + 616);
         }
       }
     }
@@ -112,21 +111,21 @@ __int64 __fastcall ACPIDetectFilterDevices(ULONG_PTR a1, unsigned int *a2)
     {
       return (unsigned int)v5;
     }
-    v22 = 17;
+    v21 = 17;
 LABEL_34:
     WPP_RECORDER_SF_Lqss(
       WPP_GLOBAL_Control->AutoLogContext,
       2u,
       0x16u,
-      v22,
+      v21,
       (GUID *)&WPP_d1301130f75538ac6625be8197f7663e_Traceguids,
       v5,
+      v15,
       v16,
-      v17,
-      v18);
+      v17);
     return (unsigned int)v5;
   }
-  LOBYTE(v6) = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
+  v6 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
   v7 = *(_QWORD *)(v3 + 800);
   if ( v7 == v3 + 800 )
   {
@@ -135,103 +134,102 @@ LABEL_34:
   else
   {
     v8 = (__int64 *)(v7 - 816);
-    ACPIInitReferenceDeviceExtension((__int64)v8, v6);
+    ACPIInitReferenceDeviceExtension((__int64)v8);
   }
   KeReleaseSpinLock(&AcpiDeviceTreeLock, v6);
   while ( v8 )
   {
-    v31 = 0LL;
-    if ( (int)ACPIGet(v8, 1096045407, -1878783998, 0LL, 0, 0LL, 0LL, (__int64)&v31, 0LL) >= 0
+    v30 = 0LL;
+    if ( (int)ACPIGet(v8, 1096045407, -1878783998, 0LL, 0, 0LL, 0LL, (__int64)&v30, 0LL) >= 0
       && ((v8[1] & 0x2000000000002LL) == 0
        || (_bittest(&AcpiOverrideAttributes, 0x17u) & ((*(_QWORD *)(v3 + 8) & 0x2000000LL) != 0)) != 0) )
     {
-      v9 = ACPIDetectFilterMatch((__int64)v8, a2, &v32);
+      v9 = ACPIDetectFilterMatch((__int64)v8, a2, &v31);
       v10 = v9;
       if ( v9 < 0 )
       {
-        v28 = v8[1];
-        v25 = byte_140073290;
-        if ( (v28 & 0x200000000000LL) != 0 )
+        v27 = v8[1];
+        v24 = byte_140073290;
+        if ( (v27 & 0x200000000000LL) != 0 )
         {
-          v26 = (const char *)v8[76];
-          if ( (v28 & 0x400000000000LL) != 0 )
+          v25 = (const char *)v8[76];
+          if ( (v27 & 0x400000000000LL) != 0 )
           {
-            v25 = (const char *)v8[77];
+            v24 = (const char *)v8[77];
           }
         }
         else
         {
-          v26 = byte_140073290;
+          v25 = byte_140073290;
         }
         if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          v27 = 19;
+          v26 = 19;
           goto LABEL_53;
         }
       }
       else
       {
-        if ( !v32 )
+        if ( !v31 )
         {
           goto LABEL_13;
         }
-        v19 = ACPIBuildFilter(*(_DRIVER_OBJECT **)(a1 + 8), (__int64)v8, v32);
-        v10 = v19;
-        if ( v19 < 0 )
+        v18 = ACPIBuildFilter(*(_DRIVER_OBJECT **)(a1 + 8), (__int64)v8, v31);
+        v10 = v18;
+        if ( v18 < 0 )
         {
-          v24 = v8[1];
-          v25 = byte_140073290;
-          if ( (v24 & 0x200000000000LL) != 0 )
+          v23 = v8[1];
+          v24 = byte_140073290;
+          if ( (v23 & 0x200000000000LL) != 0 )
           {
-            v26 = (const char *)v8[76];
-            if ( (v24 & 0x400000000000LL) != 0 )
+            v25 = (const char *)v8[76];
+            if ( (v23 & 0x400000000000LL) != 0 )
             {
-              v25 = (const char *)v8[77];
+              v24 = (const char *)v8[77];
             }
           }
           else
           {
-            v26 = byte_140073290;
+            v25 = byte_140073290;
           }
           if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
           {
-            v27 = 18;
+            v26 = 18;
 LABEL_53:
             WPP_RECORDER_SF_Lqss(
               WPP_GLOBAL_Control->AutoLogContext,
               2u,
               0x16u,
-              v27,
+              v26,
               (GUID *)&WPP_d1301130f75538ac6625be8197f7663e_Traceguids,
               v10,
               (char)v8,
-              v26,
-              v25);
+              v25,
+              v24);
           }
         }
         else
         {
-          v20 = v8[96];
-          if ( (int)AcpiQueryPciBusInterface(v20) >= 0 )
+          v19 = v8[96];
+          if ( (int)AcpiQueryPciBusInterface(v19) >= 0 )
           {
-            ACPIInternalIsPci(v20);
+            ACPIInternalIsPci(v19);
           }
-          ACPIFilterQueryBusD3ColdSupport(v20);
+          ACPIFilterQueryBusD3ColdSupport(v19);
         }
       }
     }
 LABEL_13:
     v11 = KeAcquireSpinLockRaiseToDpc(&AcpiDeviceTreeLock);
     v12 = v8[102];
-    LOBYTE(v13) = v11;
     if ( v12 == v3 + 800 )
     {
       KeReleaseSpinLock(&AcpiDeviceTreeLock, v11);
       ACPIInitDereferenceDeviceExtensionUnlocked((ULONG_PTR)v8);
       break;
     }
-    ACPIInitReferenceDeviceExtension(v12 - 816, v13);
-    KeReleaseSpinLock(&AcpiDeviceTreeLock, v14);
+    ACPIInitReferenceDeviceExtension(v12 - 816);
+    KeReleaseSpinLock(&AcpiDeviceTreeLock, v13);
     ACPIInitDereferenceDeviceExtensionUnlocked((ULONG_PTR)v8);
     v8 = (__int64 *)(v12 - 816);
   }

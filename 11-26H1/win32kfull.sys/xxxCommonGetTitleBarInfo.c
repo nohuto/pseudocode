@@ -28,18 +28,16 @@ void __fastcall xxxCommonGetTitleBarInfo(struct tagWND *a1, struct tagTITLEBARIN
   LONG v15; // ebx
   int v16; // ecx
   __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  char v20; // cl
-  char v21; // cl
-  char *v22; // rcx
-  LONG v23; // edx
+  char v18; // cl
+  char v19; // cl
+  char *v20; // rcx
+  LONG v21; // edx
   LONG bottom; // r8d
-  __int64 v25; // rax
+  __int64 v23; // rax
+  DWORD v24; // eax
+  int v25; // eax
   DWORD v26; // eax
   int v27; // eax
-  DWORD v28; // eax
-  int v29; // eax
 
   v4 = a2->rgstate[0];
   a2->rgstate[0] = v4 | 0x100000;
@@ -58,8 +56,8 @@ void __fastcall xxxCommonGetTitleBarInfo(struct tagWND *a1, struct tagTITLEBARIN
         WindowDpiLastNotify = GetWindowDpiLastNotify((__int64)a1);
       }
       else if ( !v6
-             && (v25 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
-             && (*(_DWORD *)(**(_QWORD **)(v25 + 8) + 64LL) & 1) != 0 )
+             && (v23 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 488LL)) != 0
+             && (*(_DWORD *)(**(_QWORD **)(v23 + 8) + 64LL) & 1) != 0 )
       {
         WindowDpiLastNotify = 96;
       }
@@ -76,7 +74,7 @@ void __fastcall xxxCommonGetTitleBarInfo(struct tagWND *a1, struct tagTITLEBARIN
                                               v10,
                                               v9,
                                               v12,
-                                              0LL,
+                                              0,
                                               WindowDpiLastNotify,
                                               AppCompatFlags2);
       top = a2->rcTitleBar.top;
@@ -91,18 +89,18 @@ void __fastcall xxxCommonGetTitleBarInfo(struct tagWND *a1, struct tagTITLEBARIN
         v16 = 2;
       }
       a2->rcTitleBar.bottom = v15 + GetDpiDependentMetric(v16, WindowDpiLastNotify);
-      if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL) & 8) != 0 && (unsigned int)HasCaptionIcon((__int64)a1, v17, v18, v19) )
+      if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL) & 8) != 0 && (unsigned int)HasCaptionIcon((__int64)a1) )
       {
-        v23 = a2->rcTitleBar.top;
+        v21 = a2->rcTitleBar.top;
         bottom = a2->rcTitleBar.bottom;
         if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 26LL) & 0x40) != 0 )
         {
-          v17 = (unsigned int)(v23 - bottom);
+          v17 = (unsigned int)(v21 - bottom);
           a2->rcTitleBar.right += v17 + 1;
         }
         else
         {
-          v17 = (unsigned int)(bottom + ~v23);
+          v17 = (unsigned int)(bottom + ~v21);
           a2->rcTitleBar.left += v17;
         }
       }
@@ -121,21 +119,21 @@ void __fastcall xxxCommonGetTitleBarInfo(struct tagWND *a1, struct tagTITLEBARIN
       {
         a2->rgstate[5] |= 0x8000u;
       }
-      v20 = *(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL);
-      if ( (v20 & 8) != 0 )
+      v18 = *(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL);
+      if ( (v18 & 8) != 0 )
       {
-        if ( (v20 & 1) == 0 )
+        if ( (v18 & 1) == 0 )
         {
-          v26 = a2->rgstate[3];
-          if ( (v20 & 2) != 0 )
+          v24 = a2->rgstate[3];
+          if ( (v18 & 2) != 0 )
           {
-            v27 = v26 | 1;
+            v25 = v24 | 1;
           }
           else
           {
-            v27 = v26 | 0x8000;
+            v25 = v24 | 0x8000;
           }
-          a2->rgstate[3] = v27;
+          a2->rgstate[3] = v25;
         }
         if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 21LL) & 0x20) != 0 )
         {
@@ -146,21 +144,21 @@ void __fastcall xxxCommonGetTitleBarInfo(struct tagWND *a1, struct tagTITLEBARIN
       {
         a2->rgstate[3] |= 0x8000u;
       }
-      v21 = *(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL);
-      if ( (v21 & 8) != 0 )
+      v19 = *(_BYTE *)(*((_QWORD *)a1 + 5) + 30LL);
+      if ( (v19 & 8) != 0 )
       {
-        if ( (v21 & 2) == 0 )
+        if ( (v19 & 2) == 0 )
         {
-          v28 = a2->rgstate[2];
-          if ( (v21 & 1) != 0 )
+          v26 = a2->rgstate[2];
+          if ( (v19 & 1) != 0 )
           {
-            v29 = v28 | 1;
+            v27 = v26 | 1;
           }
           else
           {
-            v29 = v28 | 0x8000;
+            v27 = v26 | 0x8000;
           }
-          a2->rgstate[2] = v29;
+          a2->rgstate[2] = v27;
         }
         if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 21LL) & 0x40) != 0 )
         {
@@ -171,12 +169,12 @@ void __fastcall xxxCommonGetTitleBarInfo(struct tagWND *a1, struct tagTITLEBARIN
       {
         a2->rgstate[2] |= 0x8000u;
       }
-      v22 = (char *)*((_QWORD *)a1 + 5);
-      if ( (v22[25] & 4) == 0 || (v22[30] & 3) != 0 )
+      v20 = (char *)*((_QWORD *)a1 + 5);
+      if ( (v20[25] & 4) == 0 || (v20[30] & 3) != 0 )
       {
         a2->rgstate[4] |= 0x8000u;
       }
-      else if ( v22[21] < 0 )
+      else if ( v20[21] < 0 )
       {
         a2->rgstate[4] |= 8u;
       }

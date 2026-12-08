@@ -64,9 +64,8 @@
  *     zzzLockDisplayAreaAndInvalidateDCCache
  */
 
-struct tagWND *__fastcall xxxSetParentWorker(struct tagWND *a1, struct tagWND *a2, struct tagWND *a3, __int64 a4)
+struct tagWND *__fastcall xxxSetParentWorker(struct tagWND **a1, struct tagWND *a2, struct tagWND **a3, int a4)
 {
-  struct tagWND *v6; // r12
   struct tagWND *v7; // rdi
   struct tagWND *DesktopWindow; // r15
   __int64 v9; // rcx
@@ -77,96 +76,67 @@ struct tagWND *__fastcall xxxSetParentWorker(struct tagWND *a1, struct tagWND *a
   int v14; // ecx
   __int64 v15; // rdx
   __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  int v19; // eax
+  int v17; // eax
+  struct tagWND *v18; // rcx
+  int v19; // esi
   __int64 v20; // rcx
-  int v21; // esi
-  __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // r9
   __int64 UserSessionState; // rax
-  __int64 v26; // rdx
-  __int64 v27; // r8
-  __int64 v28; // r9
+  __int64 v22; // rdx
   __int64 StyleWindow; // rax
-  __int64 v30; // r14
-  _DWORD *v31; // r10
-  int v32; // eax
-  __int64 v33; // rdx
-  __int64 v34; // r8
-  __int64 v35; // r9
-  __int64 v36; // r10
-  __int64 v37; // r9
+  __int64 v24; // r14
+  struct tagWND *v25; // r10
+  int v26; // eax
+  __int64 v27; // rdx
+  __int64 v28; // r10
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v39; // r8
-  __int64 v40; // r9
-  __int64 v41; // rdx
-  __int64 v42; // rdx
-  __int64 v43; // r8
-  __int64 v44; // r9
-  CHECKPOINT *v45; // rax
-  __int64 v46; // r8
-  __int64 v47; // r9
-  __int64 v48; // r9
-  __int64 v49; // rdx
-  __int64 v50; // r8
-  __int64 v51; // r9
-  __int64 v52; // r8
-  __int64 v53; // r9
-  int v54; // edx
-  __int64 v55; // rax
-  struct tagWND *v56; // rcx
+  __int64 v30; // rdx
+  __int64 v31; // rdx
+  CHECKPOINT *v32; // rax
+  __int64 v33; // rdx
+  int v34; // edx
+  struct tagWND *v35; // rax
+  struct tagWND *v36; // rcx
+  __int64 v37; // rdx
+  __int64 v38; // rax
+  struct tagTHREADINFO *v39; // rdx
+  struct tagTHREADINFO *v40; // rcx
+  unsigned int v41; // r8d
+  struct tagWND *v42; // r12
+  int v43; // r13d
+  struct tagWND *v44; // rdx
+  int v45; // ecx
+  unsigned int v46; // r9d
+  unsigned __int16 v47; // r10
+  struct tagWLDBI *v48; // rdi
+  struct tagWND *v49; // rdx
+  __int64 v50; // rdx
+  __int64 v51; // rcx
+  __int64 v52; // rbx
+  __int64 v53; // rdx
+  __int64 v54; // rdx
+  __int64 v55; // rdx
   __int64 v57; // rdx
-  __int64 v58; // r8
-  __int64 v59; // r9
-  __int64 v60; // rdx
-  __int64 v61; // r8
-  __int64 v62; // r9
-  __int64 v63; // r9
-  __int64 v64; // rax
-  struct tagTHREADINFO *v65; // rdx
-  struct tagTHREADINFO *v66; // rcx
-  unsigned int v67; // r8d
-  struct tagWND *v68; // r12
-  int v69; // r13d
-  __int64 v70; // rdx
-  int v71; // ecx
-  __int64 v72; // r9
-  unsigned __int16 v73; // r10
-  struct tagWLDBI *v74; // rdi
-  struct tagWND *v75; // rdx
-  __int64 v76; // rdx
-  __int64 v77; // rcx
-  __int64 v78; // r8
-  __int64 v79; // r9
-  __int64 v80; // rbx
-  __int64 v81; // rdx
-  __int64 v82; // rdx
-  __int64 v83; // rdx
-  __int64 v85; // rdx
-  _DWORD v86[2]; // [rsp+50h] [rbp-71h] BYREF
-  ULONG_PTR v87[2]; // [rsp+58h] [rbp-69h] BYREF
-  int v88; // [rsp+68h] [rbp-59h]
-  struct tagWND *v89; // [rsp+70h] [rbp-51h]
-  __int64 v90; // [rsp+78h] [rbp-49h]
-  char v91[8]; // [rsp+80h] [rbp-41h] BYREF
-  __int64 v92; // [rsp+88h] [rbp-39h]
+  _DWORD v58[2]; // [rsp+50h] [rbp-71h] BYREF
+  ULONG_PTR v59[2]; // [rsp+58h] [rbp-69h] BYREF
+  int v60; // [rsp+68h] [rbp-59h]
+  struct tagWND *v61; // [rsp+70h] [rbp-51h]
+  __int64 v62; // [rsp+78h] [rbp-49h]
+  char v63[8]; // [rsp+80h] [rbp-41h] BYREF
+  __int64 v64; // [rsp+88h] [rbp-39h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+90h] [rbp-31h] BYREF
-  _BYTE v94[40]; // [rsp+A0h] [rbp-21h] BYREF
-  __int128 v95; // [rsp+C8h] [rbp+7h] BYREF
-  __int64 v96[8]; // [rsp+D8h] [rbp+17h] BYREF
-  int v97; // [rsp+128h] [rbp+67h] BYREF
-  struct tagWND *v98; // [rsp+130h] [rbp+6Fh]
-  int v99; // [rsp+140h] [rbp+7Fh]
+  _BYTE v66[40]; // [rsp+A0h] [rbp-21h] BYREF
+  __int128 v67; // [rsp+C8h] [rbp+7h] BYREF
+  __int64 v68[8]; // [rsp+D8h] [rbp+17h] BYREF
+  int v69; // [rsp+128h] [rbp+67h] BYREF
+  struct tagWND *v70; // [rsp+130h] [rbp+6Fh]
+  int v71; // [rsp+140h] [rbp+7Fh]
 
-  v99 = a4;
-  v98 = a2;
-  v87[0] = -1LL;
-  v87[1] = 0LL;
-  v97 = 0;
-  v6 = a3;
-  CDwmWindowNotifyBatch::CDwmWindowNotifyBatch((CDwmWindowNotifyBatch *)v94, a1, (__int64)a3, a4);
+  v71 = a4;
+  v70 = a2;
+  v59[0] = -1LL;
+  v59[1] = 0LL;
+  v69 = 0;
+  CDwmWindowNotifyBatch::CDwmWindowNotifyBatch((CDwmWindowNotifyBatch *)v66, (struct tagWND *)a1);
   v7 = 0LL;
   if ( a2 != (struct tagWND *)-3LL )
   {
@@ -174,9 +144,9 @@ struct tagWND *__fastcall xxxSetParentWorker(struct tagWND *a1, struct tagWND *a
   }
   DesktopWindow = (struct tagWND *)GetDesktopWindow((__int64)a1);
   MessageWindow = (struct tagWND *)GetMessageWindow(v9);
-  v89 = MessageWindow;
+  v61 = MessageWindow;
   v12 = MessageWindow;
-  if ( a1 == DesktopWindow || a1 == MessageWindow )
+  if ( a1 == (struct tagWND **)DesktopWindow || a1 == (struct tagWND **)MessageWindow )
   {
     goto LABEL_124;
   }
@@ -184,7 +154,7 @@ struct tagWND *__fastcall xxxSetParentWorker(struct tagWND *a1, struct tagWND *a
   {
     v7 = DesktopWindow;
   }
-  if ( v6 && (*((struct tagWND **)v6 + 13) != v7 || v6 == a1) )
+  if ( a3 && (a3[13] != v7 || a3 == a1) )
   {
     goto LABEL_126;
   }
@@ -199,9 +169,9 @@ LABEL_124:
   }
   if ( v7 != DesktopWindow
     && v7 != v12
-    && *(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL) == *(_QWORD *)(*((_QWORD *)v7 + 2) + 456LL)
-    && (((unsigned __int8)*(_DWORD *)(*((_QWORD *)v7 + 5) + 288LL) ^ *(_BYTE *)(*((_QWORD *)a1 + 5) + 288LL)) & 0xF) != 0
-    && !IsChildWindowDpiIsolationEnabled(a1, v7) )
+    && *((_QWORD *)a1[2] + 57) == *(_QWORD *)(*((_QWORD *)v7 + 2) + 456LL)
+    && (((unsigned __int8)*(_DWORD *)(*((_QWORD *)v7 + 5) + 288LL) ^ *((_BYTE *)a1[5] + 288)) & 0xF) != 0
+    && !IsChildWindowDpiIsolationEnabled((struct tagWND *)a1, v7) )
   {
     TraceChildWindowDpiTelemetry((__int64)a1, (__int64)v7, 1);
 LABEL_19:
@@ -210,154 +180,154 @@ LABEL_125:
     UserSetLastError(v14);
     goto LABEL_126;
   }
-  if ( (*((_DWORD *)a1 + 96) & 0x10) != 0 )
+  if ( ((_DWORD)a1[48] & 0x10) != 0 )
   {
     goto LABEL_19;
   }
   Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v7);
-  if ( !(unsigned int)ValidateNewParent(a1, v7, 0LL)
-    || (W32GetUserSessionState(v16, v15, v17, v18),
-        v19 = xxxShowWindowEx(a1, 0, 0),
-        v20 = *((_QWORD *)a1 + 5),
-        v21 = v19,
-        v88 = v19,
-        (*(_BYTE *)(v20 + 31) & 0x10) != 0) )
+  if ( !(unsigned int)ValidateNewParent(a1, v7, 0)
+    || (W32GetUserSessionState(v16, v15),
+        v17 = xxxShowWindowEx((const struct tagWND *)a1, 0, 0),
+        v18 = a1[5],
+        v19 = v17,
+        v60 = v17,
+        (*((_BYTE *)v18 + 31) & 0x10) != 0) )
   {
 LABEL_29:
     Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v15);
 LABEL_126:
-    CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v94, v11);
-    Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(v87, v85);
+    CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v66, v11);
+    Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(v59, v57);
     return 0LL;
   }
-  if ( (*(_DWORD *)(v20 + 232) & 2) != 0 )
+  if ( (*((_DWORD *)v18 + 58) & 2) != 0 )
   {
-    DecomposeWindowIfNeeded(a1);
+    DecomposeWindowIfNeeded((struct tagWND *)a1);
   }
-  if ( !(unsigned int)ValidateNewParent(a1, v7, 0LL) )
+  if ( !(unsigned int)ValidateNewParent(a1, v7, 0) )
   {
-    if ( v21 )
+    if ( v19 )
     {
-      if ( *(char *)(*((_QWORD *)a1 + 5) + 19LL) >= 0 )
+      if ( *((char *)a1[5] + 19) >= 0 )
       {
-        W32GetUserSessionState(v22, v15, v23, v24);
-        xxxShowWindowEx(a1, 1u, 0);
+        W32GetUserSessionState(v20, v15);
+        xxxShowWindowEx((const struct tagWND *)a1, 1u, 0);
       }
     }
     goto LABEL_29;
   }
-  UserSessionState = W32GetUserSessionState(v22, v15, v23, v24);
-  v91[0] = 0;
-  v92 = 0LL;
+  UserSessionState = W32GetUserSessionState(v20, v15);
+  v63[0] = 0;
+  v64 = 0LL;
   ++*(_DWORD *)(UserSessionState + 71872);
-  AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v91, v26, v27, v28);
+  AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v63, v22);
   StyleWindow = GetStyleWindow((__int64)a1, 2848);
-  v30 = *((_QWORD *)a1 + 13);
-  v90 = StyleWindow;
-  Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)v87, v30);
-  v31 = (_DWORD *)*((_QWORD *)a1 + 5);
-  if ( (*(_BYTE *)(*(_QWORD *)(v30 + 40) + 26LL) & 0x40) != 0 )
+  v24 = (__int64)a1[13];
+  v62 = StyleWindow;
+  Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)v59, v24);
+  v25 = a1[5];
+  if ( (*(_BYTE *)(*(_QWORD *)(v24 + 40) + 26LL) & 0x40) != 0 )
   {
-    v32 = v31[24];
+    v26 = *((_DWORD *)v25 + 24);
   }
   else
   {
-    v32 = v31[22];
+    v26 = *((_DWORD *)v25 + 22);
   }
-  v86[0] = v32;
-  v86[1] = v31[23];
-  ScreenToClient(v30, v86);
-  if ( *(_DWORD *)(v36 + 236) != 1 )
+  v58[0] = v26;
+  v58[1] = *((_DWORD *)v25 + 23);
+  ScreenToClient(v24, v58);
+  if ( *(_DWORD *)(v28 + 236) != 1 )
   {
-    if ( v7 != DesktopWindow && v7 != v89 )
+    if ( v7 != DesktopWindow && v7 != v61 )
     {
       goto LABEL_50;
     }
-    SetOrClrWF(1, a1, 0x808u, 1);
+    SetOrClrWF(1, (struct tagWND *)a1, 0x808u, 1);
   }
   if ( v7 == DesktopWindow )
   {
-    if ( (struct tagWND *)v30 != DesktopWindow )
+    if ( (struct tagWND *)v24 != DesktopWindow )
     {
-      if ( IsWindowShellCloakedComponentUIAware((const struct tagWND *)v30, 0LL, v34, v35) )
+      if ( IsWindowShellCloakedComponentUIAware((const struct tagWND *)v24, 0LL) )
       {
-        zzzUpdateWindowCompositionCloak(a1, 0, 2LL, v37);
+        zzzUpdateWindowCompositionCloak((const struct tagWND *)a1, 0, 2);
       }
       CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
-      v41 = CurrentProcessWin32Process;
+      v30 = CurrentProcessWin32Process;
       if ( CurrentProcessWin32Process )
       {
-        v41 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
+        v30 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
       }
-      if ( (*(_BYTE *)(v41 + 808) & 0x30) == 0x10 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 233LL) & 0x40) != 0 )
+      if ( (*(_BYTE *)(v30 + 808) & 0x30) == 0x10 && (*((_BYTE *)a1[5] + 233) & 0x40) != 0 )
       {
-        zzzUpdateWindowCompositionCloak(a1, 1, 1LL, v40);
+        zzzUpdateWindowCompositionCloak((const struct tagWND *)a1, 1, 1);
       }
       if ( (*((_DWORD *)a1 + 95) & 0x400) != 0 )
       {
-        RemoveWindowFullScreen((__int64)a1, v41, v39, v40);
+        RemoveWindowFullScreen((__int64)a1);
       }
-      WindowMargins::CheckForChanges(a1, 3LL, v39, v40);
-      v45 = CHECKPOINT::Get(a1, v42, v43, v44);
-      if ( v45 )
+      WindowMargins::CheckForChanges((struct tagWND *)a1, 3LL);
+      v32 = CHECKPOINT::Get((const struct tagWND *)a1, v31);
+      if ( v32 )
       {
-        CHECKPOINT::SendNormalToDwm(v45, a1, v46, v47);
+        CHECKPOINT::SendNormalToDwm(v32, (const struct tagWND *)a1);
       }
     }
     goto LABEL_54;
   }
 LABEL_50:
-  if ( (struct tagWND *)v30 == DesktopWindow )
+  if ( (struct tagWND *)v24 == DesktopWindow )
   {
-    LOBYTE(v33) = 1;
-    if ( IsWindowShellCloakedComponentUIAware(a1, v33, v34, v35) )
+    LOBYTE(v27) = 1;
+    if ( IsWindowShellCloakedComponentUIAware((const struct tagWND *)a1, v27) )
     {
-      zzzUpdateWindowCompositionCloak(a1, 1, 2LL, v48);
+      zzzUpdateWindowCompositionCloak((const struct tagWND *)a1, 1, 2);
     }
     ResetWindowTransform((__int64)a1);
-    CRecalcProp::s_OnWindowBecomingChild(a1, v49, v50, v51);
-    WindowMargins::CheckForChanges(a1, 4LL, v52, v53);
+    CRecalcProp::s_OnWindowBecomingChild((struct tagWND *)a1, v33);
+    WindowMargins::CheckForChanges((struct tagWND *)a1, 4LL);
   }
 LABEL_54:
-  UnlinkWindow(a1, (__int64 *)v30);
-  v95 = *(_OWORD *)LockPointer(v96, (__int64)a1 + 104, (__int64)v7);
-  HMAssignmentLock((__int64)&v95, 0LL);
-  if ( !v7 || (v54 = 1, (*((_DWORD *)v7 + 95) & 0x1000) == 0) )
+  UnlinkWindow((struct tagWND *)a1, (__int64 *)v24);
+  v67 = *(_OWORD *)LockPointer(v68, (__int64)(a1 + 13), (__int64)v7);
+  HMAssignmentLock((__int64)&v67, 0LL);
+  if ( !v7 || (v34 = 1, (*((_DWORD *)v7 + 95) & 0x1000) == 0) )
   {
-    v54 = 0;
+    v34 = 0;
   }
-  SetWindowSubtreeCoreWindowStatus((__int64)a1, v54);
-  if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x40) != 0 )
+  SetWindowSubtreeCoreWindowStatus((__int64)a1, v34);
+  if ( (*((_BYTE *)a1[5] + 31) & 0x40) != 0 )
   {
-    v55 = *((_QWORD *)a1 + 15);
-    if ( v55 )
+    v35 = a1[15];
+    if ( v35 )
     {
-      if ( (*(_BYTE *)(*(_QWORD *)(v55 + 40) + 24LL) & 8) != 0 )
+      if ( (*(_BYTE *)(*((_QWORD *)v35 + 5) + 24LL) & 8) != 0 )
       {
-        SetOrClrWF(1, a1, 0x808u, 1);
+        SetOrClrWF(1, (struct tagWND *)a1, 0x808u, 1);
       }
     }
   }
-  if ( v7 == (struct tagWND *)GetDesktopWindow((__int64)a1) && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 24LL) & 8) == 0 )
+  if ( v7 == (struct tagWND *)GetDesktopWindow((__int64)a1) && (*((_BYTE *)a1[5] + 24) & 8) == 0 )
   {
-    CalcWindowFullScreen(v56);
-    v6 = (struct tagWND *)CalcForegroundInsertAfter((__int64 *)a1, v57, v58, v59);
+    CalcWindowFullScreen(v36);
+    a3 = (struct tagWND **)CalcForegroundInsertAfter((__int64 *)a1);
   }
-  LinkWindow(a1, (__int64)v6, (__int64)v7);
-  if ( v98 == (struct tagWND *)-3LL )
+  LinkWindow((struct tagWND *)a1, (__int64)a3, (__int64)v7);
+  if ( v70 == (struct tagWND *)-3LL )
   {
-    LOBYTE(v60) = 1;
-    if ( !IsWindowShellCloakedComponentUIAware(a1, v60, v61, v62) )
+    LOBYTE(v37) = 1;
+    if ( !IsWindowShellCloakedComponentUIAware((const struct tagWND *)a1, v37) )
     {
-      zzzUpdateWindowCompositionCloak(a1, 0, 2LL, v63);
+      zzzUpdateWindowCompositionCloak((const struct tagWND *)a1, 0, 2);
     }
   }
-  v64 = GetStyleWindow((__int64)a1, 2848);
-  if ( v90 )
+  v38 = GetStyleWindow((__int64)a1, 2848);
+  if ( v62 )
   {
-    if ( v64 )
+    if ( v38 )
     {
-      if ( v90 != v64 )
+      if ( v62 != v38 )
       {
         ChangeRedirectionParentInDCEs((__int64)a1, 1);
       }
@@ -367,117 +337,117 @@ LABEL_54:
       UnredirectDCEs((__int64)a1);
     }
   }
-  else if ( v64 )
+  else if ( v38 )
   {
     RedirectDCEs((__int64)a1);
   }
-  if ( v7 == (struct tagWND *)GetDesktopWindow((__int64)a1) && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 4) == 0 )
+  if ( v7 == (struct tagWND *)GetDesktopWindow((__int64)a1) && (*((_BYTE *)a1[5] + 31) & 4) == 0 )
   {
-    SetOrClrWF(1, a1, 0xF04u, 1);
-    zzzLockDisplayAreaAndInvalidateDCCache(a1, 1LL, 0LL);
+    SetOrClrWF(1, (struct tagWND *)a1, 0xF04u, 1);
+    zzzLockDisplayAreaAndInvalidateDCCache((struct tagWND *)a1, 1LL, 0LL);
   }
-  if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0xC0) == 0x40 )
+  if ( (*((_BYTE *)a1[5] + 31) & 0xC0) == 0x40 )
   {
-    if ( *((_QWORD *)a1 + 13) != GetDesktopWindow((__int64)a1) )
+    if ( a1[13] != (struct tagWND *)GetDesktopWindow((__int64)a1) )
     {
-      v65 = *(struct tagTHREADINFO **)(v30 + 16);
-      v66 = (struct tagTHREADINFO *)*((_QWORD *)a1 + 2);
-      if ( v66 != v65 )
+      v39 = *(struct tagTHREADINFO **)(v24 + 16);
+      v40 = a1[2];
+      if ( v40 != v39 )
       {
-        zzzAttachThreadInput(v66, v65, 0);
+        zzzAttachThreadInput(v40, v39, 0);
       }
     }
-    if ( v7 != (struct tagWND *)GetDesktopWindow((__int64)a1) && *((_QWORD *)a1 + 2) != *((_QWORD *)v7 + 2) )
+    if ( v7 != (struct tagWND *)GetDesktopWindow((__int64)a1) && a1[2] != *((struct tagWND **)v7 + 2) )
     {
-      v67 = 1;
-      if ( v99 )
+      v41 = 1;
+      if ( v71 )
       {
         if ( (unsigned int)Feature_UIPIEliminateATIOverride__private_IsEnabledDeviceUsageNoInline() )
         {
-          LODWORD(v98) = 0x20000;
+          LODWORD(v70) = 0x20000;
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1286);
         }
-        v67 = 32769;
+        v41 = 32769;
       }
-      zzzAttachThreadInput(*((struct tagTHREADINFO **)a1 + 2), *((struct tagTHREADINFO **)v7 + 2), v67);
+      zzzAttachThreadInput(a1[2], *((struct tagTHREADINFO **)v7 + 2), v41);
     }
   }
-  v68 = v89;
-  if ( v7 == v89 || (struct tagWND *)v30 == v89 )
+  v42 = v61;
+  if ( v7 == v61 || (struct tagWND *)v24 == v61 )
   {
-    v69 = 21;
+    v43 = 21;
   }
   else
   {
-    v69 = 5;
+    v43 = 5;
   }
-  if ( _bittest((const signed __int32 *)(v30 + 380), 0x13u) || _bittest((const signed __int32 *)a1 + 95, 0x13u) )
+  if ( _bittest((const signed __int32 *)(v24 + 380), 0x13u) || _bittest((const signed __int32 *)a1 + 95, 0x13u) )
   {
-    v70 = *((_QWORD *)a1 + 5);
-    v71 = *(_DWORD *)(v70 + 288);
-    if ( (v71 & 0xF) == 2 && (v71 & 0xF0) == 0x10 )
+    v44 = a1[5];
+    v45 = *((_DWORD *)v44 + 72);
+    if ( (v45 & 0xF) == 2 && (v45 & 0xF0) == 0x10 )
     {
       *((_DWORD *)a1 + 95) &= ~0x80000u;
     }
-    *(_DWORD *)(v70 + 232) &= ~0x400u;
-    v69 |= 0x20u;
+    *((_DWORD *)v44 + 58) &= ~0x400u;
+    v43 |= 0x20u;
   }
   if ( !IsTopLevelWindow((__int64)a1) && v7 )
   {
-    LOBYTE(v72) = *(_WORD *)(*((_QWORD *)v7 + 5) + 286LL) != v73;
+    LOBYTE(v46) = *(_WORD *)(*((_QWORD *)v7 + 5) + 286LL) != v47;
   }
-  SetDeferredDpiStateForWindowAndChildren((__int64 *)a1, (unsigned int)v72, 0LL, v72);
-  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v91);
+  SetDeferredDpiStateForWindowAndChildren((__int64 *)a1, v46, 0);
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v63);
   zzzEndDeferWinEventNotify();
-  if ( GetStyleWindow(*((_QWORD *)a1 + 13), 2818) )
+  if ( GetStyleWindow((__int64)a1[13], 2818) )
   {
-    xxxTurnOffCompositing((struct tagWND **)a1, 0LL);
+    xxxTurnOffCompositing(a1, 0LL);
   }
   xxxWindowEvent(0x800Fu, (__int64 *)a1, 0, 0, 1);
-  if ( !v30 || !v7 || (struct tagWND *)v30 == DesktopWindow || v7 == DesktopWindow )
+  if ( !v24 || !v7 || (struct tagWND *)v24 == DesktopWindow || v7 == DesktopWindow )
   {
-    v74 = 0LL;
+    v48 = 0LL;
   }
-  else if ( *(_QWORD *)(*(_QWORD *)(v30 + 40) + 256LL) == *(_QWORD *)(*((_QWORD *)v7 + 5) + 256LL) )
+  else if ( *(_QWORD *)(*(_QWORD *)(v24 + 40) + 256LL) == *(_QWORD *)(*((_QWORD *)v7 + 5) + 256LL) )
   {
-    v74 = 0LL;
+    v48 = 0LL;
   }
   else
   {
-    v74 = BuildWindowListWithDpiBoundaryInfo(a1, (struct tagWND *)v30, 0LL, &v97);
-    if ( v97 )
+    v48 = BuildWindowListWithDpiBoundaryInfo((struct tagWND *)a1, (struct tagWND *)v24, 0LL, &v69);
+    if ( v69 )
     {
       goto LABEL_109;
     }
   }
-  xxxSetWindowPos(a1, 0, 0, v69);
+  xxxSetWindowPos((struct tagWND *)a1, 0, 0, v43);
 LABEL_109:
-  v75 = (struct tagWND *)*((_QWORD *)a1 + 13);
-  if ( !v75
-    || (((unsigned __int8)*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) ^ *(_BYTE *)(*((_QWORD *)v75 + 5) + 288LL)) & 0xF) == 0
-    || v75 == DesktopWindow
-    || v75 == v68
-    || IsChildWindowDpiIsolationEnabled(a1, v75) )
+  v49 = a1[13];
+  if ( !v49
+    || (((unsigned __int8)*((_DWORD *)a1[5] + 72) ^ *(_BYTE *)(*((_QWORD *)v49 + 5) + 288LL)) & 0xF) == 0
+    || v49 == DesktopWindow
+    || v49 == v42
+    || IsChildWindowDpiIsolationEnabled((struct tagWND *)a1, v49) )
   {
-    xxxInheritWindowMonitor(a1, 0LL, 0);
+    xxxInheritWindowMonitor((struct tagWND *)a1, 0LL, 0);
   }
   else
   {
-    xxxForceUpdateProcessDpiAwarenessContext(a1, *(_DWORD *)(*(_QWORD *)(*((_QWORD *)a1 + 13) + 40LL) + 288LL));
+    xxxForceUpdateProcessDpiAwarenessContext((struct tagWND *)a1, *(_DWORD *)(*((_QWORD *)a1[13] + 5) + 288LL));
   }
-  if ( v74 )
+  if ( v48 )
   {
-    xxxUpdateWindowPositionsForDpiBoundaryChange(v74);
-    FreeListFree(v74);
+    xxxUpdateWindowPositionsForDpiBoundaryChange(v48);
+    FreeListFree(v48);
   }
-  if ( v88 )
+  if ( v60 )
   {
-    W32GetUserSessionState(v77, v76, v78, v79);
-    xxxShowWindowEx(a1, 1u, 0);
+    W32GetUserSessionState(v51, v50);
+    xxxShowWindowEx((const struct tagWND *)a1, 1u, 0);
   }
-  v80 = Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(v87, v76);
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v81);
-  CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v94, v82);
-  Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(v87, v83);
-  return (struct tagWND *)v80;
+  v52 = Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(v59, v50);
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v53);
+  CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v66, v54);
+  Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(v59, v55);
+  return (struct tagWND *)v52;
 }

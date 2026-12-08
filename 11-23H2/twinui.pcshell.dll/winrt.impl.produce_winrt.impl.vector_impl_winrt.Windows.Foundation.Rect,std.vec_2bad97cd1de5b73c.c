@@ -17,8 +17,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
   __int64 v6; // rdi
   char *v7; // rbx
   __int64 result; // rax
-  __int64 v9; // [rsp+20h] [rbp-8h]
-  int v10; // [rsp+38h] [rbp+10h] BYREF
+  int v9; // [rsp+38h] [rbp+10h] BYREF
 
   try
   {
@@ -32,10 +31,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
     {
       std::vector<winrt::Windows::Foundation::Rect>::_Clear_and_reserve_geometric(
         (void **)((v4 & -(__int64)(v4 != -40)) + 48),
-        a2,
-        (__int64)a3,
-        -(v4 + 40),
-        v9);
+        a2);
     }
     v7 = *(char **)v6;
     memmove_0(*(void **)v6, a3, v5);
@@ -44,7 +40,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v10);
+    return (unsigned int)*winrt::to_hresult(&v9);
   }
   return result;
 }

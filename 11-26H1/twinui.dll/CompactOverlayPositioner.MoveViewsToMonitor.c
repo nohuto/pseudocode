@@ -38,51 +38,49 @@ __int64 __fastcall CompactOverlayPositioner::MoveViewsToMonitor(
   int v18; // r13d
   int v19; // r14d
   int v20; // esi
-  __int64 v21; // r8
-  _QWORD *v22; // rcx
+  _QWORD *v21; // rcx
   __int64 i; // rbx
-  struct IApplicationView *v24; // rdx
-  int v25; // edi
+  struct IApplicationView *v23; // rdx
+  int v24; // edi
   struct tagSIZE *WindowForView; // rax
-  CompactOverlayPositioner *v27; // rcx
-  __int64 v28; // rax
-  __int64 v29; // r8
-  _QWORD *v30; // rcx
-  int v31; // r10d
-  int v32; // r11d
-  _QWORD *v33; // rax
-  __int64 v34; // r8
+  CompactOverlayPositioner *v26; // rcx
+  __int64 v27; // rax
+  _QWORD *v28; // rcx
+  int v29; // r10d
+  int v30; // r11d
+  _QWORD *v31; // rax
+  __int64 v32; // r8
+  char v33; // r9
+  int v34; // eax
   char v35; // r9
   int v36; // eax
-  char v37; // r9
-  int v38; // eax
-  unsigned int v39; // edi
-  int v40; // [rsp+30h] [rbp-69h] BYREF
-  int v41; // [rsp+34h] [rbp-65h] BYREF
-  int v42; // [rsp+38h] [rbp-61h] BYREF
-  int v43; // [rsp+3Ch] [rbp-5Dh]
-  int v44; // [rsp+40h] [rbp-59h]
-  __int64 v45; // [rsp+48h] [rbp-51h] BYREF
-  HWND__ v46; // [rsp+50h] [rbp-49h] BYREF
-  int v47; // [rsp+54h] [rbp-45h]
-  __int64 v48; // [rsp+58h] [rbp-41h] BYREF
-  _QWORD *v49; // [rsp+60h] [rbp-39h]
-  _QWORD *v50; // [rsp+68h] [rbp-31h]
-  __int64 v51; // [rsp+70h] [rbp-29h]
-  __int64 v52; // [rsp+78h] [rbp-21h] BYREF
-  __int64 v53; // [rsp+80h] [rbp-19h] BYREF
-  int v54[4]; // [rsp+88h] [rbp-11h] BYREF
-  __int128 v55; // [rsp+98h] [rbp-1h] BYREF
+  unsigned int v37; // edi
+  int v38; // [rsp+30h] [rbp-69h] BYREF
+  int v39; // [rsp+34h] [rbp-65h] BYREF
+  int v40; // [rsp+38h] [rbp-61h] BYREF
+  int v41; // [rsp+3Ch] [rbp-5Dh]
+  int v42; // [rsp+40h] [rbp-59h]
+  __int64 v43; // [rsp+48h] [rbp-51h] BYREF
+  HWND__ v44; // [rsp+50h] [rbp-49h] BYREF
+  int v45; // [rsp+54h] [rbp-45h]
+  __int64 v46; // [rsp+58h] [rbp-41h] BYREF
+  _QWORD *v47; // [rsp+60h] [rbp-39h]
+  _QWORD *v48; // [rsp+68h] [rbp-31h]
+  __int64 v49; // [rsp+70h] [rbp-29h]
+  __int64 v50; // [rsp+78h] [rbp-21h] BYREF
+  __int64 v51; // [rsp+80h] [rbp-19h] BYREF
+  int v52[4]; // [rsp+88h] [rbp-11h] BYREF
+  __int128 v53; // [rsp+98h] [rbp-1h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+4Fh]
 
   v6 = *(_QWORD *)a2;
-  v51 = a1;
-  v50 = a4;
-  v49 = a3;
+  v49 = a1;
+  v48 = a4;
+  v47 = a3;
   v9 = *(__int64 (__fastcall **)(struct IImmersiveMonitor *, __int128 *))(v6 + 88);
-  v40 = 0;
-  v55 = 0LL;
-  v10 = v9(a2, &v55);
+  v38 = 0;
+  v53 = 0LL;
+  v10 = v9(a2, &v53);
   if ( v10 < 0 )
   {
     v11 = 1231LL;
@@ -97,16 +95,16 @@ LABEL_3:
   v10 = (*(__int64 (__fastcall **)(__int64, struct IImmersiveMonitor *, int *))(*(_QWORD *)(a1 + 104) + 32LL))(
           a1 + 104,
           a2,
-          &v40);
+          &v38);
   if ( v10 < 0 )
   {
     v11 = 1232LL;
     goto LABEL_3;
   }
   v13 = *(_QWORD *)a2;
-  v41 = 0;
-  v42 = 0;
-  v10 = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *, int *, int *))(v13 + 112))(a2, &v41, &v42);
+  v39 = 0;
+  v40 = 0;
+  v10 = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *, int *, int *))(v13 + 112))(a2, &v39, &v40);
   if ( v10 < 0 )
   {
     v11 = 1236LL;
@@ -115,59 +113,56 @@ LABEL_3:
   SystemMetrics = GetSystemMetrics(32);
   v15 = SystemMetrics - GetSystemMetrics(5);
   v16 = GetSystemMetrics(92);
-  v17 = v40;
-  v18 = -v40;
-  v19 = v40 + DWORD1(v55);
-  v43 = DWORD2(v55) + v16 + v15 - v40;
-  v20 = v43;
-  v44 = v40 + DWORD1(v55);
+  v17 = v38;
+  v18 = -v38;
+  v19 = v38 + DWORD1(v53);
+  v41 = DWORD2(v53) + v16 + v15 - v38;
+  v20 = v41;
+  v42 = v38 + DWORD1(v53);
   std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-    v49,
-    &v45,
-    v21);
-  for ( i = v45;
+    v47,
+    &v43);
+  for ( i = v43;
         i != *std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-                (__int64)v22,
-                &v52);
-        v45 = i )
+                (__int64)v21,
+                &v50);
+        v43 = i )
   {
-    v25 = v41;
+    v24 = v39;
     WindowForView = (struct tagSIZE *)ApplicationViewHelpers::GetWindowForView(
                                         *(int (__fastcall ****)(ApplicationViewHelpers *, GUID *, __int64 *))i,
-                                        v24);
-    CompactOverlayPositioner::GetNonClientArea(v27, &v46, WindowForView, (LONG *)(i + 8), v25);
-    v28 = std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ViewSizePair>>>::operator->((__int64)&v45);
-    v30 = v50;
-    v31 = v46.unused + *(_DWORD *)(v28 + 8);
-    v32 = v47 + *(_DWORD *)(i + 12);
+                                        v23);
+    CompactOverlayPositioner::GetNonClientArea(v26, &v44, WindowForView, (LONG *)(i + 8), v24);
+    v27 = std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ViewSizePair>>>::operator->((__int64)&v43);
+    v28 = v48;
+    v29 = v44.unused + *(_DWORD *)(v27 + 8);
+    v30 = v45 + *(_DWORD *)(i + 12);
 LABEL_11:
-    if ( v19 + v32 > SHIDWORD(v55) || v20 - v31 < (int)v55 )
+    if ( v19 + v30 > SHIDWORD(v53) || v20 - v29 < (int)v53 )
     {
-      v20 = v43;
-      v19 = v44;
+      v20 = v41;
+      v19 = v42;
     }
     else
     {
       std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-        v30,
-        &v48,
-        v29);
+        v28,
+        &v46);
       while ( 1 )
       {
-        v33 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-                (__int64)v30,
-                &v53);
-        if ( v34 == *v33 )
+        v31 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+                (__int64)v28,
+                &v51);
+        if ( v32 == *v31 )
         {
           break;
         }
-        if ( *(_DWORD *)(v34 + 8) == v20 && *(_DWORD *)(v34 + 4) == v19 )
+        if ( *(_DWORD *)(v32 + 8) == v20 && *(_DWORD *)(v32 + 4) == v19 )
         {
-          v35 = 1;
+          v33 = 1;
         }
-        v29 = v34 + 16;
-        v48 = v29;
-        if ( v35 )
+        v46 = v32 + 16;
+        if ( v33 )
         {
           v20 += v18;
           v19 += v17;
@@ -175,37 +170,37 @@ LABEL_11:
         }
       }
     }
-    *(_OWORD *)v54 = 0LL;
-    v54[1] = v19;
-    v54[2] = v20;
+    *(_OWORD *)v52 = 0LL;
+    v52[1] = v19;
+    v52[2] = v20;
     if ( a5 )
     {
-      v54[3] = v32 + v19;
-      v36 = v20 - v31;
+      v52[3] = v30 + v19;
+      v34 = v20 - v29;
     }
     else
     {
-      v54[3] = v19 + *(_DWORD *)(i + 12);
-      v36 = v20 - *(_DWORD *)(i + 8);
+      v52[3] = v19 + *(_DWORD *)(i + 12);
+      v34 = v20 - *(_DWORD *)(i + 8);
     }
-    v54[0] = v36;
-    v37 = (a5 + 4) | 8;
+    v52[0] = v34;
+    v35 = (a5 + 4) | 8;
     if ( !a6 )
     {
-      v37 = a5 + 4;
+      v35 = a5 + 4;
     }
-    v38 = CompactOverlayPositioner::ApplyStyleToView(v51, a2, *(struct IUnknown **)i, v37, v54);
-    v39 = v38;
-    if ( v38 < 0 )
+    v36 = CompactOverlayPositioner::ApplyStyleToView(v49, a2, *(struct IUnknown **)i, v35, v52);
+    v37 = v36;
+    if ( v36 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         1320LL,
         (__int64)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
-        (const char *)(unsigned int)v38);
-      return v39;
+        (const char *)(unsigned int)v36);
+      return v37;
     }
-    v22 = v49;
+    v21 = v47;
     v20 += v18;
     v19 += v17;
     i += 16LL;

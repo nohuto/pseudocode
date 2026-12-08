@@ -12,55 +12,53 @@ _QWORD *__fastcall NVMeAllocateContiguousIoResources(unsigned int a1, __int64 a2
 {
   __int64 v3; // rax
   __int64 v4; // rsi
-  __int64 v6; // r9
-  __int64 v7; // rdx
-  __int64 v8; // r8
+  __int64 v6; // rdx
+  __int64 v7; // r8
+  int v8; // ebx
   int v9; // ebx
-  int v10; // ebx
-  unsigned int v11; // edi
-  PHYSICAL_ADDRESS v12; // rdx
-  PHYSICAL_ADDRESS v13; // r8
-  PHYSICAL_ADDRESS v14; // r9
-  __int64 v15; // r11
+  unsigned int v10; // edi
+  PHYSICAL_ADDRESS v11; // rdx
+  PHYSICAL_ADDRESS v12; // r8
+  PHYSICAL_ADDRESS v13; // r9
+  __int64 v14; // r11
   _QWORD *result; // rax
-  _QWORD v17[3]; // [rsp+50h] [rbp-18h] BYREF
-  __int64 v18; // [rsp+80h] [rbp+18h] BYREF
-  __int64 v19; // [rsp+88h] [rbp+20h] BYREF
+  _QWORD v16[3]; // [rsp+50h] [rbp-18h] BYREF
+  __int64 v17; // [rsp+80h] [rbp+18h] BYREF
+  __int64 v18; // [rsp+88h] [rbp+20h] BYREF
 
-  v18 = 0LL;
+  v17 = 0LL;
   v3 = a3[50];
   v4 = a1;
-  v6 = a3[174];
-  v7 = a3[175];
-  v8 = a3[176];
-  v9 = (*(_DWORD *)(v3 + 184) & 0x80u) != 0 ? 0x28 : 0;
-  v17[0] = v7;
-  v10 = v9 + 184;
-  v19 = v8;
-  v11 = v10 + v4;
-  if ( IsDmarEnabled((__int64)a3, v7, v8, v6) )
+  v6 = a3[175];
+  v7 = a3[176];
+  v8 = (*(_DWORD *)(v3 + 184) & 0x80u) != 0 ? 0x28 : 0;
+  v16[0] = v6;
+  v9 = v8 + 184;
+  v18 = v7;
+  v10 = v9 + v4;
+  if ( IsDmarEnabled((__int64)a3) )
   {
-    result = (_QWORD *)(*(__int64 (__fastcall **)(__int64, _QWORD *, __int64 *, _QWORD, _DWORD, _QWORD, unsigned int, __int64 *))(*(_QWORD *)(v15 + 8) + 272LL))(
-                         v15,
-                         v17,
-                         &v19,
-                         v11,
+    result = (_QWORD *)(*(__int64 (__fastcall **)(__int64, _QWORD *, __int64 *, _QWORD, _DWORD, _QWORD, unsigned int, __int64 *))(*(_QWORD *)(v14 + 8) + 272LL))(
+                         v14,
+                         v16,
+                         &v18,
+                         v10,
                          0,
                          0LL,
                          0x80000000,
-                         &v18);
+                         &v17);
   }
   else
   {
-    result = MmAllocateContiguousNodeMemory(v11, v12, v13, v14, 4u, 0x80000000);
+    result = MmAllocateContiguousNodeMemory(v10, v11, v12, v13, 4u, 0x80000000);
   }
   if ( result )
   {
     result[105] = 0LL;
     result[101] = (char *)result + v4;
-    *((_DWORD *)result + 198) = v10;
-    result[3] = v18;
-    *((_DWORD *)result + 4) = v11;
+    *((_DWORD *)result + 198) = v9;
+    result[3] = v17;
+    *((_DWORD *)result + 4) = v10;
   }
   return result;
 }

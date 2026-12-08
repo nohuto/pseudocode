@@ -35,18 +35,17 @@ __int64 __fastcall MiAllocateChildVads(ULONG_PTR BugCheckParameter1, _QWORD *a2)
   unsigned int v13; // esi
   int v14; // r12d
   int v15; // ecx
-  __int64 v16; // rcx
-  unsigned int v17; // ebx
+  unsigned int v16; // ebx
   int CurrentProcessorColor; // eax
   _DWORD *PoolMm; // rax
-  _DWORD *v20; // rbx
-  __int64 v21; // rax
-  int v22; // esi
-  unsigned __int64 v24; // [rsp+20h] [rbp-88h]
-  _OWORD v26[3]; // [rsp+30h] [rbp-78h] BYREF
+  _DWORD *v19; // rbx
+  __int64 v20; // rax
+  int v21; // esi
+  unsigned __int64 v23; // [rsp+20h] [rbp-88h]
+  _OWORD v25[3]; // [rsp+30h] [rbp-78h] BYREF
 
   *a2 = 0LL;
-  memset(v26, 0, sizeof(v26));
+  memset(v25, 0, sizeof(v25));
   v3 = 0LL;
   v4 = 0LL;
   for ( i = *(_QWORD **)&KeGetCurrentThread()->ApcState.Process[3].Header.Lock; i; i = (_QWORD *)*i )
@@ -87,7 +86,7 @@ __int64 __fastcall MiAllocateChildVads(ULONG_PTR BugCheckParameter1, _QWORD *a2)
       }
     }
     while ( !MiVadShouldBeForked((__int64)v8) );
-    v24 = MiVadBytes(v10);
+    v23 = MiVadBytes(v10);
     VadFlags = MiReadVadFlags(v11);
     v13 = VadFlags;
     v14 = VadFlags & 0x80000;
@@ -99,36 +98,35 @@ __int64 __fastcall MiAllocateChildVads(ULONG_PTR BugCheckParameter1, _QWORD *a2)
     {
       v15 = 0;
     }
-    v16 = (unsigned int)-v15;
-    v17 = (_DWORD)v16 != 0 ? 0xDD000000 : 0;
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v16);
-    PoolMm = ExAllocatePoolMm(64LL, v24, v17 + 1818517846, CurrentProcessorColor | 0x80000000);
-    v20 = PoolMm;
+    v16 = v15 != 0 ? 0xDD000000 : 0;
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
+    PoolMm = ExAllocatePoolMm(64LL, v23, v16 + 1818517846, CurrentProcessorColor | 0x80000000);
+    v19 = PoolMm;
     if ( !PoolMm )
     {
-      v22 = -1073741670;
+      v21 = -1073741670;
       goto LABEL_32;
     }
     MiInitializeQuotaTracker((_BYTE *)PoolMm + 68, BugCheckParameter1, 0);
-    MiCopyVadContents(v21, v8);
+    MiCopyVadContents(v20, v8);
     if ( v14 )
     {
-      v20[12] &= ~2u;
+      v19[12] &= ~2u;
     }
     else
     {
-      *((_QWORD *)v20 + 15) = v6;
+      *((_QWORD *)v19 + 15) = v6;
     }
-    *((_QWORD *)v20 + 7) &= 0xFuLL;
-    v20[9] = 0;
-    *((_QWORD *)v20 + 5) = 0LL;
-    *((_QWORD *)v20 + 1) = 0LL;
+    *((_QWORD *)v19 + 7) &= 0xFuLL;
+    v19[9] = 0;
+    *((_QWORD *)v19 + 5) = 0LL;
+    *((_QWORD *)v19 + 1) = 0LL;
     if ( !v14 && (v13 & 0x1C) == 8 && (v13 & 0x600000) != 0 )
     {
-      v20[12] &= 0xFF9FFFFF;
+      v19[12] &= 0xFF9FFFFF;
     }
-    v22 = MiCloneAncillaryVadInfo((_KPROCESS *)BugCheckParameter1, (__int64)v20, (__int64)v8);
-    if ( v22 < 0 )
+    v21 = MiCloneAncillaryVadInfo((_KPROCESS *)BugCheckParameter1, (__int64)v19, (__int64)v8);
+    if ( v21 < 0 )
     {
       break;
     }
@@ -136,16 +134,16 @@ __int64 __fastcall MiAllocateChildVads(ULONG_PTR BugCheckParameter1, _QWORD *a2)
     {
       ++*a2;
     }
-    *(_QWORD *)v20 = v3;
-    v3 = (_QWORD **)v20;
+    *(_QWORD *)v19 = v3;
+    v3 = (_QWORD **)v19;
   }
-  ExFreePoolWithTag(v20, 0);
+  ExFreePoolWithTag(v19, 0);
 LABEL_32:
   if ( v3 )
   {
-    KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v26);
+    KiStackAttachProcess((_KPROCESS *)BugCheckParameter1, 0, (__int64)v25);
     MiDeletePartialCloneVads(v3);
-    KiUnstackDetachProcess((__int64)v26, 0);
+    KiUnstackDetachProcess((__int64)v25, 0);
   }
-  return (unsigned int)v22;
+  return (unsigned int)v21;
 }

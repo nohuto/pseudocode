@@ -14,17 +14,16 @@
 void __fastcall SmpAsyncMemoryConfiguration(PTP_CALLBACK_INSTANCE Instance, PVOID Context, PTP_WORK Work)
 {
   char v3; // bl
-  __int64 v4; // rcx
-  char v5; // al
+  char v4; // al
   _DWORD SystemInformation[6]; // [rsp+20h] [rbp-18h] BYREF
-  BOOLEAN v7; // [rsp+58h] [rbp+20h] BYREF
+  BOOLEAN v6; // [rsp+58h] [rbp+20h] BYREF
 
   SystemInformation[0] = 0;
   v3 = 1;
   if ( SmpPagefileInitialize() >= 0 )
   {
     SmpNtSerializeBoot();
-    v5 = SmpHostSmss;
+    v4 = SmpHostSmss;
     if ( !SmpHostSmss )
     {
       goto LABEL_6;
@@ -32,9 +31,9 @@ void __fastcall SmpAsyncMemoryConfiguration(PTP_CALLBACK_INSTANCE Instance, PVOI
     if ( !SmpUseDedicatedDumpFile )
     {
       NtSetSystemInformation(SystemCrashDumpStateInformation, SystemInformation, 4u);
-      v5 = SmpHostSmss;
+      v4 = SmpHostSmss;
     }
-    if ( !v5 )
+    if ( !v4 )
     {
 LABEL_6:
       v3 = 0;
@@ -42,9 +41,9 @@ LABEL_6:
     }
     if ( SmpMiniNTBoot == 1 )
     {
-      v7 = 0;
-      SmpIsRamdiskBoot(&v7);
-      if ( v7 == 1 )
+      v6 = 0;
+      SmpIsRamdiskBoot(&v6);
+      if ( v6 == 1 )
       {
         v3 = 0;
       }
@@ -63,7 +62,7 @@ LABEL_6:
       {
         SmpEnableCachingOnDedicatedMemory();
       }
-      SmpCreatePagingFiles(v4);
+      SmpCreatePagingFiles();
       NtInitializeRegistry(2u);
     }
     if ( SmpCrashDumpKey )

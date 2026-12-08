@@ -121,7 +121,7 @@ LABEL_16:
 LABEL_22:
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v22 = KeAbPreAcquire(v6, 0LL, 0LL);
+  v22 = KeAbPreAcquire(v6, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)v6, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)v6, 0, v22, v6);
@@ -156,7 +156,7 @@ LABEL_22:
         }
         v25 = KeGetCurrentThread();
         --v25->KernelApcDisable;
-        v26 = KeAbPreAcquire(v8, 0LL, 0LL);
+        v26 = KeAbPreAcquire(v8, 0LL);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)v8, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx((signed __int64 *)v8, 0, v26, v8);
@@ -186,7 +186,7 @@ LABEL_41:
   {
     v27 = KeGetCurrentThread();
     --v27->KernelApcDisable;
-    v28 = KeAbPreAcquire(v8, 0LL, 0LL);
+    v28 = KeAbPreAcquire(v8, 0LL);
     v29 = v28;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
     {

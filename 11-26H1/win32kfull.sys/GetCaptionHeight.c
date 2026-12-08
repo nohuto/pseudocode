@@ -16,7 +16,7 @@ __int64 __fastcall GetCaptionHeight(__int64 a1)
   __int64 v2; // rcx
   unsigned int v3; // eax
   int v4; // r8d
-  int WindowDpiLastNotify; // eax
+  unsigned int WindowDpiLastNotify; // eax
   int v6; // ecx
   __int64 v8; // rax
   __int64 v9; // rax

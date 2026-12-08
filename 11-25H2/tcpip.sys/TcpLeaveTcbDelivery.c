@@ -32,10 +32,9 @@ __int64 __fastcall TcpLeaveTcbDelivery(LARGE_INTEGER *SpinLock, PKSPIN_LOCK a2, 
   unsigned __int64 v15; // rcx
   int v16; // ecx
   __int64 result; // rax
-  __int64 v18; // rdx
-  LARGE_INTEGER v19; // rax
-  LARGE_INTEGER v20; // r8
-  unsigned __int64 v21; // rcx
+  LARGE_INTEGER v18; // rax
+  LARGE_INTEGER v19; // r8
+  unsigned __int64 v20; // rcx
   LARGE_INTEGER PerformanceFrequency; // [rsp+50h] [rbp+8h] BYREF
 
   v5 = a2 == (PKSPIN_LOCK)&SpinLock[69];
@@ -85,17 +84,17 @@ __int64 __fastcall TcpLeaveTcbDelivery(LARGE_INTEGER *SpinLock, PKSPIN_LOCK a2, 
           if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart != *((_QWORD *)v14 + 3) )
           {
             PerformanceFrequency.QuadPart = 0LL;
-            v19 = KeQueryPerformanceCounter(&PerformanceFrequency);
-            v20 = PerformanceFrequency;
+            v18 = KeQueryPerformanceCounter(&PerformanceFrequency);
+            v19 = PerformanceFrequency;
             *((_QWORD *)v14 + 3) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-            v21 = ((1000000 * HIDWORD(v19.QuadPart) / (unsigned __int64)v20.QuadPart) << 32)
-                + (1000000LL * v19.LowPart + ((1000000 * HIDWORD(v19.QuadPart) % (unsigned __int64)v20.QuadPart) << 32))
-                / v20.QuadPart;
-            if ( (__int64)(*((_QWORD *)v14 + 2) - v21) > 0 )
+            v20 = ((1000000 * HIDWORD(v18.QuadPart) / (unsigned __int64)v19.QuadPart) << 32)
+                + (1000000LL * v18.LowPart + ((1000000 * HIDWORD(v18.QuadPart) % (unsigned __int64)v19.QuadPart) << 32))
+                / v19.QuadPart;
+            if ( (__int64)(*((_QWORD *)v14 + 2) - v20) > 0 )
             {
-              v21 = *((_QWORD *)v14 + 2);
+              v20 = *((_QWORD *)v14 + 2);
             }
-            *((_QWORD *)v14 + 2) = v21;
+            *((_QWORD *)v14 + 2) = v20;
           }
           v15 = *((_QWORD *)v14 + 2);
         }
@@ -121,7 +120,7 @@ LABEL_19:
     result = TcpShutdownTcb((PKSPIN_LOCK)&SpinLock->QuadPart);
     if ( (_BYTE)result )
     {
-      return (__int64)TcpDereferenceTcb((__int64)SpinLock, v18);
+      return (__int64)TcpDereferenceTcb((__int64)SpinLock);
     }
     return result;
   }

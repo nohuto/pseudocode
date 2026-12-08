@@ -152,7 +152,7 @@ LABEL_12:
     v23,
     v24);
   v34 = 1;
-  v35 = xxxCallHook2WithTimeoutKind(Valid, 0, v47, v54, 1u, 0);
+  v35 = xxxCallHook2WithTimeoutKind(Valid, 0, v47, v54, 1, 0);
   InputTraceLogging::Keyboard::HandleLowLevelHooks(
     v33,
     (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)

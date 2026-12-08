@@ -19,35 +19,34 @@ _BOOL8 __fastcall MiInitializePartitions(int a1, __int64 a2, __int64 a3, struct 
   struct _KTHREAD *CurrentThread; // rdi
   AutoBoost *v6; // rax
   volatile unsigned __int8 *v7; // rdx
-  __int64 v8; // rcx
-  signed __int8 v9; // cf
-  AutoBoost *v10; // rsi
-  int v11; // esi
+  signed __int8 v8; // cf
+  AutoBoost *v9; // rsi
+  int v10; // esi
 
   if ( a1 )
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
     v6 = (AutoBoost *)KeAbPreAcquire((__int64)&qword_140E2EF48, 0LL, 0LL, a4);
-    v9 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2EF48, 0LL);
-    v10 = v6;
-    if ( v9 )
+    v8 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2EF48, 0LL);
+    v9 = v6;
+    if ( v8 )
     {
       ExfAcquirePushLockExclusiveEx(&qword_140E2EF48, v6, (struct _KTHREAD *)&qword_140E2EF48);
     }
-    if ( v10 )
+    if ( v9 )
     {
       if ( (KiAbpGlobalState & 1) != 0 )
       {
         LOBYTE(v7) = 2;
-        AutoBoost::KiAbpSetEntryValue((AutoBoost *)((char *)v10 + 33), v7, 1);
+        AutoBoost::KiAbpSetEntryValue((AutoBoost *)((char *)v9 + 33), v7, 1);
       }
       else
       {
-        *((_BYTE *)v10 + 10) = 1;
+        *((_BYTE *)v9 + 10) = 1;
       }
     }
-    v11 = MiExpandPartitionIds(v8);
+    v10 = MiExpandPartitionIds();
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E2EF48, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
       ExfTryToWakePushLock((volatile signed __int64 *)&qword_140E2EF48);
@@ -58,7 +57,7 @@ _BOOL8 __fastcall MiInitializePartitions(int a1, __int64 a2, __int64 a3, struct 
     {
       KiCheckForKernelApcDelivery();
     }
-    return v11 != 0;
+    return v10 != 0;
   }
   else
   {

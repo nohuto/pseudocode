@@ -26,9 +26,7 @@ void __fastcall _lambda_e0b4c11e34a0f506294f9806534489f0_::operator()<winrt::Win
   {
     winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::System::LaunchUriResult>,winrt::Windows::System::LaunchUriResult>::GetResults(
       a2,
-      (winrt *)&v6,
-      (__int64)a3,
-      (__int64)a2);
+      (winrt *)&v6);
     if ( v6 )
     {
       v8 = CopilotHotkeyManager::m_launchResultToLaunchSuccessTypeMap[(unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_IViewVisibilityChangedEventArgs<winrt::WindowsUdk::UI::Shell::IViewVisibilityChangedEventArgs>::View(&v6)];

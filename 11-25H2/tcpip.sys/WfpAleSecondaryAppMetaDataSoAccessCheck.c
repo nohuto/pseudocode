@@ -6,26 +6,26 @@
  *     AleBfeEngineAccessCheck
  */
 
-__int64 __fastcall WfpAleSecondaryAppMetaDataSoAccessCheck(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall WfpAleSecondaryAppMetaDataSoAccessCheck(__int64 a1)
 {
-  __int64 v4; // rbx
+  __int64 v1; // rbx
   GENERIC_MAPPING *GenericMapping; // rax
-  BOOLEAN v6; // al
-  unsigned __int32 v7; // ecx
+  BOOLEAN v3; // al
+  unsigned __int32 v4; // ecx
   NTSTATUS AccessStatus; // [rsp+68h] [rbp+10h] BYREF
   ACCESS_MASK GrantedAccess; // [rsp+70h] [rbp+18h] BYREF
 
   if ( !SecondaryAppMetaDataSoSecurityDescriptor )
   {
-    return AleBfeEngineAccessCheck(a1, a2, a3, a4);
+    return AleBfeEngineAccessCheck(a1);
   }
-  v4 = *(_QWORD *)(a1 + 488);
+  v1 = *(_QWORD *)(a1 + 488);
   AccessStatus = 0;
   GrantedAccess = 0;
   GenericMapping = IoGetFileObjectGenericMapping();
-  v6 = SeAccessCheckFromState(
+  v3 = SeAccessCheckFromState(
          SecondaryAppMetaDataSoSecurityDescriptor,
-         (PTOKEN_ACCESS_INFORMATION)(v4 + 224),
+         (PTOKEN_ACCESS_INFORMATION)(v1 + 224),
          0LL,
          2u,
          0,
@@ -34,10 +34,10 @@ __int64 __fastcall WfpAleSecondaryAppMetaDataSoAccessCheck(__int64 a1, __int64 a
          1,
          &GrantedAccess,
          &AccessStatus);
-  v7 = AccessStatus;
-  if ( v6 )
+  v4 = AccessStatus;
+  if ( v3 )
   {
     return 0;
   }
-  return v7;
+  return v4;
 }

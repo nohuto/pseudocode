@@ -7,7 +7,7 @@
  *     HsaIommuSendCommand
  */
 
-__int64 __fastcall HsaDismissPageFault(_QWORD *a1, unsigned int a2, __int16 a3, unsigned __int16 a4, int a5)
+KSPIN_LOCK __fastcall HsaDismissPageFault(KSPIN_LOCK *a1, unsigned int a2, __int16 a3, unsigned __int16 a4, int a5)
 {
   __int64 v6; // r8
   unsigned __int64 v7; // rcx
@@ -28,5 +28,5 @@ __int64 __fastcall HsaDismissPageFault(_QWORD *a1, unsigned int a2, __int16 a3, 
   {
     *((_QWORD *)&v9 + 1) = (v6 ^ (v6 ^ ((unsigned __int64)a4 << 32)) & 0x1FF00000000LL) & 0xFFFF0FFFFFFFFFFFuLL | 0x100000000000LL;
   }
-  return HsaIommuSendCommand(a1, &v9, 0);
+  return HsaIommuSendCommand(a1, (KSPIN_LOCK *)&v9, 0);
 }

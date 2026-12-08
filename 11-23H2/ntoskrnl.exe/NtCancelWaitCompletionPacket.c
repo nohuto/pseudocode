@@ -24,16 +24,13 @@ NTSTATUS NtCancelWaitCompletionPacket(HANDLE WaitCompletionPacketHandle, BOOLEAN
   KIRQL v8; // r15
   KIRQL v9; // r14
   char v10; // al
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  char v14; // al
+  char v11; // al
   unsigned __int64 OldIrql; // r14
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v19; // eax
-  bool v20; // zf
+  int v16; // eax
+  bool v17; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
   PVOID Object; // [rsp+90h] [rbp+40h] BYREF
 
@@ -77,9 +74,9 @@ NTSTATUS NtCancelWaitCompletionPacket(HANDLE WaitCompletionPacketHandle, BOOLEAN
       {
         goto LABEL_14;
       }
-      v14 = *((_BYTE *)v4 + 104);
+      v11 = *((_BYTE *)v4 + 104);
       v4 = Object;
-      if ( v14 )
+      if ( v11 )
       {
         v5 = STATUS_PENDING;
       }
@@ -95,7 +92,7 @@ NTSTATUS NtCancelWaitCompletionPacket(HANDLE WaitCompletionPacketHandle, BOOLEAN
   }
   KeReleaseSpinLock((PKSPIN_LOCK)v4 + 12, v9);
 LABEL_14:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v11, v12, v13);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -107,10 +104,10 @@ LABEL_14:
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v19 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v20 = (v19 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v19;
-      if ( v20 )
+      v16 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v17 = (v16 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v16;
+      if ( v17 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

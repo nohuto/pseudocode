@@ -26,7 +26,7 @@ void __fastcall PopDiagTraceFxRundown(__int64 a1)
   --CurrentThread->KernelApcDisable;
   if ( !a1 )
   {
-    v5 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxPluginLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&PopFxPluginLock, 0, v5, (__int64)&PopFxPluginLock);
@@ -45,7 +45,7 @@ void __fastcall PopDiagTraceFxRundown(__int64 a1)
     }
     KeAbPostRelease((ULONG_PTR)&PopFxPluginLock);
   }
-  v3 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxDeviceListLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&PopFxDeviceListLock, 0, v3, (__int64)&PopFxDeviceListLock);

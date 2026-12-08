@@ -10,20 +10,18 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-void __fastcall CursorApiRouter::HandleRoutingStateActionLegacy(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall CursorApiRouter::HandleRoutingStateActionLegacy(__int64 a1, int a2)
 {
-  __int64 v4; // rbx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  void *v7; // rax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  void *v5; // rax
 
-  if ( (_DWORD)a2 == 1 )
+  if ( a2 == 1 )
   {
-    v4 = a1;
-    InputTraceLogging::Cursor::Api::SetCursorSynchronizationMode(*(_DWORD *)(a1 + 12) >= 1, a2, a3, a4);
-    LODWORD(v4) = *(_DWORD *)(v4 + 12);
-    v7 = (void *)ReferenceDwmApiPort(v6, v5);
-    if ( (int)DwmAsyncChangeCursorSynchronization(v7, v4) < 0 )
+    InputTraceLogging::Cursor::Api::SetCursorSynchronizationMode();
+    LODWORD(a1) = *(_DWORD *)(a1 + 12);
+    v5 = (void *)ReferenceDwmApiPort(v4, v3);
+    if ( (int)DwmAsyncChangeCursorSynchronization(v5, a1) < 0 )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 972);
     }

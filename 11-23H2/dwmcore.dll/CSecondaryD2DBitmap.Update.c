@@ -57,10 +57,7 @@ __int64 __fastcall CSecondaryD2DBitmap::Update(
   *(_QWORD *)&v32.right = 0LL;
   v26 = 0LL;
   v27 = 0LL;
-  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(
-          (__int64)this + 248,
-          a2,
-          (__int64)a3)
+  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain((__int64)this + 248, a2)
     || TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(v7) )
   {
     v13 = -2147024809;

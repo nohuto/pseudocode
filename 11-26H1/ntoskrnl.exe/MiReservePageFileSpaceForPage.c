@@ -159,7 +159,7 @@ LABEL_10:
       {
         goto LABEL_44;
       }
-      DemandZeroPte = MiMakeDemandZeroPte((a3 >> 2) & 0x1F, 0xFFFFDE0000000000uLL);
+      DemandZeroPte = MiMakeDemandZeroPte((a3 >> 2) & 0x1F);
       v38 = BugCheckParameter4;
 LABEL_25:
       v15 = v39;
@@ -170,7 +170,7 @@ LABEL_25:
       v15 = v39;
       goto LABEL_68;
     }
-    v28 = MiLockTransitionLeafPageEx(a2, 0LL, 0LL);
+    v28 = MiLockTransitionLeafPageEx(a2, 0LL, 0);
     v4 = 0LL;
     v11 = v28;
     LODWORD(BugCheckParameter4) = 1;

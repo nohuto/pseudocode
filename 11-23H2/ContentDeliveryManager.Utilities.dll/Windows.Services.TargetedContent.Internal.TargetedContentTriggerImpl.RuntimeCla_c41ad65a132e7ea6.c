@@ -24,21 +24,18 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
   int v7; // eax
   __int64 *v8; // rdi
   void *v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // rbx
-  __int64 v14; // r9
+  __int64 v10; // rbx
+  __int64 v11; // r9
   __int64 result; // rax
-  int v16[2]; // [rsp+20h] [rbp-18h] BYREF
+  int v13[2]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  HSTRING v18; // [rsp+50h] [rbp+18h] BYREF
+  HSTRING v15; // [rsp+50h] [rbp+18h] BYREF
   va_list va; // [rsp+50h] [rbp+18h]
-  HSTRING v20; // [rsp+58h] [rbp+20h] BYREF
+  HSTRING v17; // [rsp+58h] [rbp+20h] BYREF
   va_list va1; // [rsp+58h] [rbp+20h]
-  HSTRING v22; // [rsp+60h] [rbp+28h] BYREF
+  HSTRING v19; // [rsp+60h] [rbp+28h] BYREF
   va_list va2; // [rsp+60h] [rbp+28h]
-  HSTRING v24; // [rsp+68h] [rbp+30h] BYREF
+  HSTRING v21; // [rsp+68h] [rbp+30h] BYREF
   va_list va3; // [rsp+68h] [rbp+30h]
   va_list va4; // [rsp+70h] [rbp+38h] BYREF
 
@@ -47,13 +44,13 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
   va_start(va2, a2);
   va_start(va1, a2);
   va_start(va, a2);
-  v18 = va_arg(va1, HSTRING);
+  v15 = va_arg(va1, HSTRING);
   va_copy(va2, va1);
-  v20 = va_arg(va2, HSTRING);
+  v17 = va_arg(va2, HSTRING);
   va_copy(va3, va2);
-  v22 = va_arg(va3, HSTRING);
+  v19 = va_arg(va3, HSTRING);
   va_copy(va4, va3);
-  v24 = va_arg(va4, HSTRING);
+  v21 = va_arg(va4, HSTRING);
   try
   {
     if ( !a2 )
@@ -63,7 +60,7 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
         28LL,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
         (const char *)0x8000FFFFLL,
-        v16[0]);
+        v13[0]);
     }
     *(_DWORD *)(a1 + 72) = a2;
     v3 = Microsoft::WRL::Wrappers::HString::Set((HSTRING *)(a1 + 128), (HSTRING *)va);
@@ -74,7 +71,7 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
         31LL,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
         (const char *)(unsigned int)v3,
-        v16[0]);
+        v13[0]);
     }
     v4 = Microsoft::WRL::Wrappers::HString::Set((HSTRING *)(a1 + 136), (HSTRING *)va1);
     if ( v4 < 0 )
@@ -84,7 +81,7 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
         32LL,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
         (const char *)(unsigned int)v4,
-        v16[0]);
+        v13[0]);
     }
     v5 = Microsoft::WRL::Wrappers::HString::Set((HSTRING *)(a1 + 104), (HSTRING *)va2);
     if ( v5 < 0 )
@@ -94,7 +91,7 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
         33LL,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
         (const char *)(unsigned int)v5,
-        v16[0]);
+        v13[0]);
     }
     v6 = Microsoft::WRL::Wrappers::HString::Set((HSTRING *)(a1 + 80), (HSTRING *)va3);
     if ( v6 < 0 )
@@ -104,7 +101,7 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
         34LL,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
         (const char *)(unsigned int)v6,
-        v16[0]);
+        v13[0]);
     }
     v7 = Microsoft::WRL::Wrappers::HString::Set((HSTRING *)(a1 + 120), (HSTRING *)va4);
     if ( v7 < 0 )
@@ -114,41 +111,37 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
         35LL,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
         (const char *)(unsigned int)v7,
-        v16[0]);
+        v13[0]);
     }
     v8 = (__int64 *)(a1 + 192);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,0>>::InternalRelease((__int64 *)(a1 + 192));
     *(_QWORD *)(a1 + 192) = 0LL;
     v9 = operator new(0x88uLL, (const struct std::nothrow_t *)&std::nothrow);
-    *(_QWORD *)v16 = v9;
-    v13 = 0LL;
+    *(_QWORD *)v13 = v9;
+    v10 = 0LL;
     if ( v9 )
     {
-      v13 = Windows::Foundation::Collections::Internal::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,0,1,0>>::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,0,1,0>>(
-              (__int64)v9,
-              v10,
-              v11,
-              v12);
-      *(_QWORD *)v16 = 0LL;
+      v10 = Windows::Foundation::Collections::Internal::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,0,1,0>>::Vector<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Services::TargetedContent::Internal::TargetedContentTriggerStateTransition *,0,1,0>>((__int64)v9);
+      *(_QWORD *)v13 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>((__int64 *)v16);
-    if ( v13 )
+    Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>((__int64 *)v13);
+    if ( v10 )
     {
-      *v8 = v13;
-      v14 = 0LL;
+      *v8 = v10;
+      v11 = 0LL;
     }
     else
     {
-      v14 = 2147942414LL;
+      v11 = 2147942414LL;
     }
-    if ( (int)v14 < 0 )
+    if ( (int)v11 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
         retaddr,
         36LL,
         (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
-        (const char *)v14,
-        v16[0]);
+        (const char *)v11,
+        v13[0]);
     }
     result = 0LL;
   }
@@ -158,7 +151,7 @@ __int64 Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl
                            retaddr,
                            (void *)0x28,
                            (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\triggermanager\\targetedcontenttrigger.cpp",
-                           (const char *)v14);
+                           (const char *)v11);
   }
   return result;
 }

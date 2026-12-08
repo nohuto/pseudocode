@@ -20,8 +20,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implemen
 {
   _QWORD *v8; // rax
   __int64 v9; // rdi
-  __int64 v10; // rdx
-  __int64 v12; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v11; // [rsp+70h] [rbp+18h] BYREF
 
   v8 = operator new(224LL);
   v9 = (__int64)(v8 + 14);
@@ -31,13 +30,11 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implemen
   v8[14] = winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::InsertAsync__ResumeCoro_1;
   *((_DWORD *)v8 + 30) = 65538;
   memset_0(v8, 0, 0x70uLL);
-  std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint const &>::promise_type::promise_type(
-    v9 - 112,
-    v10);
+  std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint const &>::promise_type::promise_type(v9 - 112);
   *a2 = v9 - 96;
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);
-  v12 = 0LL;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v12);
+  v11 = 0LL;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v11);
   *(_BYTE *)(v9 + 80) = 0;
   winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent::InsertAsync__ResumeCoro_1(v9);
   return a2;

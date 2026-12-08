@@ -20,143 +20,132 @@
  *     zzzShowCaret
  */
 
-void __fastcall xxxEndScroll(HWND hWnd, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall xxxEndScroll(HWND hWnd, __int64 a2)
 {
-  int v4; // r14d
-  char v6; // di
-  char v7; // bp
+  int v2; // r14d
+  char v4; // di
+  char v5; // bp
   __int64 UserSessionState; // rax
-  __int64 v9; // rdi
-  unsigned int v10; // ebx
-  void (__fastcall *v11)(struct tagWND *, unsigned int, unsigned __int64, __int64, struct tagSBCALC *); // rax
-  struct tagSBCALC *v12; // rdx
+  __int64 v7; // rdi
+  int v8; // ebx
+  void (__fastcall *v9)(struct tagWND *, unsigned int, unsigned __int64, __int64, struct tagSBCALC *); // rax
+  struct tagSBCALC *v10; // rdx
   int MessagePos; // eax
-  __int64 v14; // r8
-  struct tagWND *v15; // rdx
+  __int64 v12; // r8
+  struct tagWND *v13; // rdx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
   __int64 v16; // rdx
   __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  __int64 v28; // rbx
-  __int64 v29; // rdx
-  __int64 v30; // rcx
-  __int64 v31; // r8
-  __int64 v32; // r9
-  __int64 v33; // rax
-  struct tagWND *v34; // rcx
-  __int64 v35; // rdx
-  __int64 v36; // r8
-  __int64 v37; // r9
-  __int64 v38; // [rsp+28h] [rbp-40h]
-  __int64 v39; // [rsp+38h] [rbp-30h]
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rbx
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  struct tagWND *v24; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // [rsp+28h] [rbp-40h]
+  __int64 v27; // [rsp+38h] [rbp-30h]
   POINT pt; // [rsp+70h] [rbp+8h]
 
-  v4 = a2;
-  v6 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v2 = a2;
+  v4 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
     && WPP_GLOBAL_Control->Level >= 4u;
-  v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_ql(
       WPP_GLOBAL_Control->Logger,
-      v6,
-      v7,
+      v4,
+      v5,
       *(void **)(UserSessionState + 70528),
       4u,
-      v38,
+      v26,
       0x2Bu,
-      v39);
+      v27);
   }
-  v9 = *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL);
-  if ( v9 )
+  v7 = *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL);
+  if ( v7 )
   {
     if ( *(HWND *)(*((_QWORD *)PtiCurrent() + 58) + 128LL) == hWnd )
     {
-      if ( *(_QWORD *)(v9 + 48) )
+      if ( *(_QWORD *)(v7 + 48) )
       {
-        v10 = *(_DWORD *)(v9 + 56);
-        *(_DWORD *)(v9 + 56) = 0;
+        v8 = *(_DWORD *)(v7 + 56);
+        *(_DWORD *)(v7 + 56) = 0;
         xxxReleaseCapture();
-        if ( v9 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL) )
+        if ( v7 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL) )
         {
-          v11 = *(void (__fastcall **)(struct tagWND *, unsigned int, unsigned __int64, __int64, struct tagSBCALC *))(v9 + 48);
-          if ( (char *)v11 != (char *)xxxTrackThumb )
+          v9 = *(void (__fastcall **)(struct tagWND *, unsigned int, unsigned __int64, __int64, struct tagSBCALC *))(v7 + 48);
+          if ( (char *)v9 != (char *)xxxTrackThumb )
           {
-            if ( v11 == xxxTrackBox )
+            if ( v9 == xxxTrackBox )
             {
-              if ( *(_QWORD *)(v9 + 64) )
+              if ( *(_QWORD *)(v7 + 64) )
               {
-                FindTimer((__int64)hWnd, 65534LL, 2LL, 1LL, 0LL);
-                *(_QWORD *)(v9 + 64) = 0LL;
+                FindTimer((__int64)hWnd, 65534LL, 2u, 1, 0LL);
+                *(_QWORD *)(v7 + 64) = 0LL;
               }
               MessagePos = GetMessagePos();
-              v14 = *((_QWORD *)hWnd + 5);
-              if ( (*(_BYTE *)(v14 + 26) & 0x40) != 0 )
+              v12 = *((_QWORD *)hWnd + 5);
+              if ( (*(_BYTE *)(v12 + 26) & 0x40) != 0 )
               {
-                pt.x = *(_DWORD *)(v14 + 96) - (__int16)MessagePos;
+                pt.x = *(_DWORD *)(v12 + 96) - (__int16)MessagePos;
               }
               else
               {
-                pt.x = (__int16)MessagePos - *(_DWORD *)(v14 + 88);
+                pt.x = (__int16)MessagePos - *(_DWORD *)(v12 + 88);
               }
-              pt.y = SHIWORD(MessagePos) - *(_DWORD *)(v14 + 92);
-              if ( PtInRect((const RECT *)(v9 + 32), pt) )
+              pt.y = SHIWORD(MessagePos) - *(_DWORD *)(v12 + 92);
+              if ( PtInRect((const RECT *)(v7 + 32), pt) )
               {
-                zzzDrawInvertScrollArea(hWnd, (struct tagSBTRACK *)v9, 0LL, v10);
+                zzzDrawInvertScrollArea(hWnd, (struct tagSBTRACK *)v7, 0, v8);
               }
             }
             goto LABEL_27;
           }
-          if ( v4 )
+          if ( v2 )
           {
-            *(_DWORD *)(v9 + 80) = *(_DWORD *)(*(_QWORD *)(v9 + 96) + 12LL);
+            *(_DWORD *)(v7 + 80) = *(_DWORD *)(*(_QWORD *)(v7 + 96) + 12LL);
           }
-          v12 = *(struct tagSBCALC **)(v9 + 24);
-          if ( !v12
-            || (xxxDoScroll(*(struct tagWND **)(v9 + 16), v12, 4u, *(_DWORD *)(v9 + 80), (*(_DWORD *)v9 >> 1) & 1),
-                v9 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL)) )
+          v10 = *(struct tagSBCALC **)(v7 + 24);
+          if ( !v10
+            || (xxxDoScroll(*(struct tagWND **)(v7 + 16), v10, 4u, *(_DWORD *)(v7 + 80), (*(_DWORD *)v7 >> 1) & 1),
+                v7 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL)) )
           {
-            DrawThumb((struct tagWND *)hWnd, v12, (*(_DWORD *)v9 >> 1) & 1);
+            DrawThumb((struct tagWND *)hWnd, v10, (*(_DWORD *)v7 >> 1) & 1);
 LABEL_27:
-            if ( v9 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL) )
+            if ( v7 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL) )
             {
-              v15 = *(struct tagWND **)(v9 + 24);
-              if ( !v15
-                || (xxxDoScroll(*(struct tagWND **)(v9 + 16), v15, 8u, 0, (*(_DWORD *)v9 >> 1) & 1),
-                    v9 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL)) )
+              v13 = *(struct tagWND **)(v7 + 24);
+              if ( !v13
+                || (xxxDoScroll(*(struct tagWND **)(v7 + 16), v13, 8u, 0, (*(_DWORD *)v7 >> 1) & 1),
+                    v7 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL)) )
               {
                 SetOrClrWF(0, (struct tagWND *)hWnd, 0x610u, 1);
                 SetOrClrWF(0, (struct tagWND *)hWnd, 0x620u, 1);
-                if ( !*(_QWORD *)(W32GetUserSessionState(v17, v16, v18, v19) + 20056)
-                  || (v25 = *(_QWORD *)(W32GetUserSessionState(v21, v20, v22, v23) + 20056), !*(_QWORD *)(v25 + 136))
-                  || (v28 = *(_QWORD *)(W32GetUserSessionState(v25, v24, v26, v27) + 20056),
-                      v28 != *((_QWORD *)PtiCurrent() + 58))
-                  || (v33 = W32GetUserSessionState(v30, v29, v31, v32),
-                      xxxWindowEvent(0x80000005, *(__int64 **)(*(_QWORD *)(v33 + 20056) + 136LL), 0, 3u, 33),
-                      v9 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL)) )
+                if ( !*(_QWORD *)(W32GetUserSessionState(v15, v14) + 20056)
+                  || (v19 = *(_QWORD *)(W32GetUserSessionState(v17, v16) + 20056), !*(_QWORD *)(v19 + 136))
+                  || (v20 = *(_QWORD *)(W32GetUserSessionState(v19, v18) + 20056), v20 != *((_QWORD *)PtiCurrent() + 58))
+                  || (v23 = W32GetUserSessionState(v22, v21),
+                      xxxWindowEvent(0x80000005, *(__int64 **)(*(_QWORD *)(v23 + 20056) + 136LL), 0, 3, 33),
+                      v7 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL)) )
                 {
-                  xxxWindowEvent(0x13u, (__int64 *)hWnd, ((*(_DWORD *)v9 & 2) != 0) | 0xFFFFFFFA, 0, 0);
-                  if ( v9 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL) )
+                  xxxWindowEvent(0x13u, (__int64 *)hWnd, ((*(_DWORD *)v7 & 2) != 0) | 0xFFFFFFFA, 0, 0);
+                  if ( v7 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL) )
                   {
-                    v34 = *(struct tagWND **)(v9 + 16);
-                    if ( !v34 || (zzzShowCaret(v34), v9 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL)) )
+                    v24 = *(struct tagWND **)(v7 + 16);
+                    if ( !v24 || (zzzShowCaret(v24), v7 == *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL)) )
                     {
-                      *(_QWORD *)(v9 + 48) = 0LL;
+                      *(_QWORD *)(v7 + 48) = 0LL;
                       *(_QWORD *)(*((_QWORD *)hWnd + 2) + 744LL) = 0LL;
-                      HMAssignmentUnlock(v9 + 16);
-                      HMAssignmentUnlock(v9 + 24);
-                      HMAssignmentUnlock(v9 + 8);
-                      UserFreeIsolatedType<tagSBTRACK>((void *)v9, v35, v36, v37);
+                      HMAssignmentUnlock(v7 + 16);
+                      HMAssignmentUnlock(v7 + 24);
+                      HMAssignmentUnlock(v7 + 8);
+                      UserFreeIsolatedType<tagSBTRACK>((void *)v7, v25);
                     }
                   }
                 }

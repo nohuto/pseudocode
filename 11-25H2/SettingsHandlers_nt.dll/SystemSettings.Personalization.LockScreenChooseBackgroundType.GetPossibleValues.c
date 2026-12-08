@@ -37,71 +37,66 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenChooseBackgroundTy
   __int64 v9; // r9
   bool IsRotatingLockScreenAllowed; // r13
   HSTRING v11; // rax
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  volatile signed __int64 *v14; // rbx
-  int v15; // ebx
-  unsigned __int64 v16; // r9
-  __int64 v17; // rdx
-  int v18; // edi
-  SystemSettings::DataModel **v19; // r14
-  HSTRING *v20; // r8
+  volatile signed __int64 *v12; // rbx
+  int v13; // ebx
+  unsigned __int64 v14; // r9
+  __int64 v15; // rdx
+  int v16; // edi
+  SystemSettings::DataModel **v17; // r14
+  HSTRING *v18; // r8
   int ResourceStringById; // eax
-  HSTRING v22; // rbx
-  __int64 v23; // rdx
-  int v24; // eax
-  struct IInspectable *v26; // [rsp+28h] [rbp-E0h] BYREF
-  volatile signed __int64 *v27; // [rsp+30h] [rbp-D8h] BYREF
+  HSTRING v20; // rbx
+  __int64 v21; // rdx
+  int v22; // eax
+  struct IInspectable *v24; // [rsp+28h] [rbp-E0h] BYREF
+  volatile signed __int64 *v25; // [rsp+30h] [rbp-D8h] BYREF
   HSTRING string[2]; // [rsp+38h] [rbp-D0h] BYREF
-  volatile signed __int32 *v29[42]; // [rsp+48h] [rbp-C0h] BYREF
+  volatile signed __int32 *v27[42]; // [rsp+48h] [rbp-C0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1D0h] [rbp+C8h]
 
   v3 = 0;
   *a2 = 0LL;
   wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (__int64)v29,
+    (__int64)v27,
     (__int64)"LockScreenChooseBackgroundTypeGetPossibleValues");
-  v29[0] = (volatile signed __int32 *)&PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues::`vftable';
-  PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues::StartActivity((PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues *)v29);
+  v27[0] = (volatile signed __int32 *)&PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues::`vftable';
+  PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues::StartActivity((PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues *)v27);
   ShouldHideSlideshowUI = SystemSettings::Personalization::CSlideshowSingleton::ShouldHideSlideshowUI(v4);
   IsRotatingLockScreenAllowed = SystemSettings::Personalization::IsRotatingLockScreenAllowed(v7, v6, v8, v9);
-  v27 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v27);
-  v27 = 0LL;
+  v25 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v25);
+  v25 = 0LL;
   v11 = (HSTRING)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
   string[0] = v11;
-  v14 = 0LL;
+  v12 = 0LL;
   if ( v11 )
   {
-    v14 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                       (__int64)v11,
-                                       v12,
-                                       v13);
+    v12 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v11);
     string[0] = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)string);
-  if ( v14 )
+  if ( v12 )
   {
-    v27 = v14;
-    v15 = 0;
+    v25 = v12;
+    v13 = 0;
   }
   else
   {
-    v15 = -2147024882;
+    v13 = -2147024882;
   }
-  if ( v15 >= 0 )
+  if ( v13 >= 0 )
   {
-    v18 = 0;
-    v19 = (SystemSettings::DataModel **)off_18040F620;
-    while ( v18 < 3 )
+    v16 = 0;
+    v17 = (SystemSettings::DataModel **)off_18040F620;
+    while ( v16 < 3 )
     {
-      if ( (v18 != 2 || !ShouldHideSlideshowUI) && (v18 || IsRotatingLockScreenAllowed) )
+      if ( (v16 != 2 || !ShouldHideSlideshowUI) && (v16 || IsRotatingLockScreenAllowed) )
       {
-        v26 = 0LL;
+        v24 = 0LL;
         WindowsDeleteString(0LL);
         string[0] = 0LL;
-        ResourceStringById = SystemSettings::DataModel::GetResourceStringById(*v19, string, v20);
-        v15 = ResourceStringById;
+        ResourceStringById = SystemSettings::DataModel::GetResourceStringById(*v17, string, v18);
+        v13 = ResourceStringById;
         if ( ResourceStringById < 0 )
         {
           wil::details::in1diag3::Return_Hr(
@@ -110,75 +105,75 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenChooseBackgroundTy
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreen.cpp",
             (const char *)(unsigned int)ResourceStringById);
           WindowsDeleteString(string[0]);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
           goto LABEL_28;
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
-        v22 = string[0];
-        v3 = SystemSettings::DataModel::PropValueHelper::CreateString(string[0], &v26);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
+        v20 = string[0];
+        v3 = SystemSettings::DataModel::PropValueHelper::CreateString(string[0], &v24);
         if ( v3 < 0 )
         {
-          v23 = 186LL;
+          v21 = 186LL;
           goto LABEL_20;
         }
         v3 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-               (__int64)v27,
+               (__int64)v25,
                0,
-               (__int64)v26,
+               (__int64)v24,
                1);
         if ( v3 < 0 )
         {
-          v23 = 187LL;
+          v21 = 187LL;
 LABEL_20:
           wil::details::in1diag3::Return_Hr(
             retaddr,
-            v23,
+            v21,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreen.cpp",
             (const char *)(unsigned int)v3);
-          WindowsDeleteString(v22);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+          WindowsDeleteString(v20);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
           goto LABEL_27;
         }
         PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues::LockScreenBackgroundTypeChoiceEvent<unsigned short const * &>(
-          (__int64)v29,
-          (const WCHAR **)&off_18040F620[v18]);
-        WindowsDeleteString(v22);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+          (__int64)v27,
+          (const WCHAR **)&off_18040F620[v16]);
+        WindowsDeleteString(v20);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
         v3 = 0;
       }
-      ++v18;
-      ++v19;
+      ++v16;
+      ++v17;
     }
-    v24 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-            (__int64)v27,
+    v22 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
+            (__int64)v25,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
             a2);
-    v15 = v24;
-    if ( v24 < 0 )
+    v13 = v22;
+    if ( v22 < 0 )
     {
-      v16 = (unsigned int)v24;
-      v17 = 192LL;
+      v14 = (unsigned int)v22;
+      v15 = 192LL;
       goto LABEL_25;
     }
     wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
-      (__int64 *)v29,
+      (__int64 *)v27,
       0);
 LABEL_27:
-    v15 = v3;
+    v13 = v3;
   }
   else
   {
-    v16 = (unsigned int)v15;
-    v17 = 175LL;
+    v14 = (unsigned int)v13;
+    v15 = 175LL;
 LABEL_25:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v17,
+      v15,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreen.cpp",
-      (const char *)v16);
+      (const char *)v14);
   }
 LABEL_28:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v27);
-  PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues::~LockScreenChooseBackgroundTypeGetPossibleValues(v29);
-  return (unsigned int)v15;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v25);
+  PersonalizeSettingsTelemetry::LockScreenChooseBackgroundTypeGetPossibleValues::~LockScreenChooseBackgroundTypeGetPossibleValues(v27);
+  return (unsigned int)v13;
 }

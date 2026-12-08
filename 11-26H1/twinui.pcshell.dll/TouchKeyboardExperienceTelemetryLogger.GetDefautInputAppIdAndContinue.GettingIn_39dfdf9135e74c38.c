@@ -14,30 +14,29 @@ char __fastcall TouchKeyboardExperienceTelemetryLogger::GetDefautInputAppIdAndCo
         unsigned int *a2)
 {
   const struct _tlgProvider_t *v4; // rax
-  __int64 v5; // r8
-  int v6; // eax
-  __int64 v7; // r8
-  __int64 v8; // r9
-  int v10; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+50h] [rbp+18h] BYREF
+  int v5; // eax
+  __int64 v6; // r8
+  __int64 v7; // r9
+  int v9; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v10; // [rsp+50h] [rbp+18h] BYREF
 
   v4 = TouchKeyboardExperienceTraceLogging::Provider();
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL, v5, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL);
     if ( (_BYTE)v4 )
     {
-      v11 = 0x1000000LL;
-      v6 = std::_Atomic_storage<unsigned int,4>::load(a2, 5LL);
-      v7 = *(_QWORD *)(a1 + 272);
-      v10 = v6;
+      v10 = 0x1000000LL;
+      v5 = std::_Atomic_storage<unsigned int,4>::load(a2, 5LL);
+      v6 = *(_QWORD *)(a1 + 272);
+      v9 = v5;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                     v8,
+                     v7,
                      byte_180853411,
-                     (const GUID *)(v7 + 8),
-                     v8,
-                     (__int64)&v10,
-                     (__int64)&v11);
+                     (const GUID *)(v6 + 8),
+                     v7,
+                     (__int64)&v9,
+                     (__int64)&v10);
     }
   }
   return (char)v4;

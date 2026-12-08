@@ -16,29 +16,28 @@
  *     MiReturnCommit
  */
 
-void __fastcall MiUnlockPageTableCharges(__int64 BugCheckParameter2, int a2, __int64 a3, __int64 a4)
+void __fastcall MiUnlockPageTableCharges(__int64 BugCheckParameter2, int a2)
 {
-  __int64 v4; // rbp
-  ULONG_PTR v5; // rbx
-  int v6; // esi
-  unsigned __int64 v7; // rdi
-  unsigned __int64 v8; // r14
-  __int64 CurrentPrcb; // r8
-  __int64 v10; // r15
-  __int64 v11; // r15
-  __int64 v12; // rdx
-  unsigned __int64 v13; // rdx
-  __int64 v14; // rdx
-  bool v15; // zf
-  signed __int32 v16; // eax
-  int IsZero; // eax
-  int v18; // [rsp+78h] [rbp+10h] BYREF
+  __int64 v2; // rbp
+  ULONG_PTR v3; // rbx
+  int v4; // esi
+  unsigned __int64 v5; // rdi
+  unsigned __int64 v6; // r14
+  __int64 v7; // r15
+  __int64 v8; // r15
+  __int64 v9; // rdx
+  unsigned __int64 v10; // rdx
+  struct _KPRCB *CurrentPrcb; // r8
+  __int64 CachedResidentAvailable; // rdx
+  bool v13; // zf
+  signed __int32 v14; // eax
+  int v15; // [rsp+78h] [rbp+10h] BYREF
 
-  v4 = 0LL;
-  v5 = BugCheckParameter2;
+  v2 = 0LL;
+  v3 = BugCheckParameter2;
   if ( a2 == 2 )
   {
-    v6 = 3;
+    v4 = 3;
     if ( !MiIsLowestPageTablePage(BugCheckParameter2) )
     {
       goto LABEL_37;
@@ -46,108 +45,102 @@ void __fastcall MiUnlockPageTableCharges(__int64 BugCheckParameter2, int a2, __i
   }
   else
   {
-    v6 = a2 != 0 ? 1 : 4;
+    v4 = a2 != 0 ? 1 : 4;
   }
-  if ( (*(_QWORD *)(v5 + 24) & 0x3FFFFFFFFFFFFFFFuLL) < 0x10000 )
+  if ( (*(_QWORD *)(v3 + 24) & 0x3FFFFFFFFFFFFFFFuLL) < 0x10000 )
   {
 LABEL_37:
     KeBugCheckEx(
       0x1Au,
       0x41791uLL,
-      v5,
-      *(_QWORD *)(v5 + 8) | 0x8000000000000000uLL,
-      *(_QWORD *)(v5 + 24) & 0x3FFFFFFFFFFFFFFFLL);
+      v3,
+      *(_QWORD *)(v3 + 8) | 0x8000000000000000uLL,
+      *(_QWORD *)(v3 + 24) & 0x3FFFFFFFFFFFFFFFLL);
   }
-  v7 = 0LL;
-  v8 = 0LL;
-  CurrentPrcb = 0x7FFFFFFFFFFFFFFFLL;
+  v5 = 0LL;
+  v6 = 0LL;
   while ( 1 )
   {
-    v10 = *(_QWORD *)(v5 + 40);
-    v18 = 0;
-    v11 = v10 & 0xFFFFFFFFFFLL;
-    if ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) )
+    v7 = *(_QWORD *)(v3 + 40);
+    v15 = 0;
+    v8 = v7 & 0xFFFFFFFFFFLL;
+    while ( _interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL) )
     {
       do
       {
-        do
-        {
-          KeYieldProcessorEx(&v18);
-        }
-        while ( *(__int64 *)(v5 + 24) < 0 );
+        KeYieldProcessorEx(&v15);
       }
-      while ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 24), 0x3FuLL) );
-      CurrentPrcb = 0x7FFFFFFFFFFFFFFFLL;
+      while ( *(__int64 *)(v3 + 24) < 0 );
     }
-    v12 = *(_QWORD *)(v5 + 24) ^ ((*(_QWORD *)(v5 + 24) - 0x10000LL) ^ *(_QWORD *)(v5 + 24)) & 0x3FFFFFFFFFFFFFFFLL;
-    *(_QWORD *)(v5 + 24) = v12;
-    v13 = v12 & 0x3FFFFFFFFFFFFFFFLL;
-    if ( v13 >= 0x10000 )
+    v9 = *(_QWORD *)(v3 + 24) ^ ((*(_QWORD *)(v3 + 24) - 0x10000LL) ^ *(_QWORD *)(v3 + 24)) & 0x3FFFFFFFFFFFFFFFLL;
+    *(_QWORD *)(v3 + 24) = v9;
+    v10 = v9 & 0x3FFFFFFFFFFFFFFFLL;
+    if ( v10 >= 0x10000 )
     {
       break;
     }
-    if ( !v4 )
+    if ( !v2 )
     {
-      v4 = *(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(v5 + 40) >> 43) & 0x3FFLL));
+      v2 = *(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(v3 + 40) >> 43) & 0x3FFLL));
     }
-    ++v7;
-    if ( !v13 )
+    ++v5;
+    if ( !v10 && (unsigned int)MiPfnShareCountIsZero(v3, 0LL) != 3 )
     {
-      IsZero = MiPfnShareCountIsZero(v5, 0LL);
-      CurrentPrcb = 0x7FFFFFFFFFFFFFFFLL;
-      if ( IsZero != 3 )
-      {
-        ++v8;
-      }
+      ++v6;
     }
-    _InterlockedAnd64((volatile signed __int64 *)(v5 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-    if ( !--v6 )
+    _InterlockedAnd64((volatile signed __int64 *)(v3 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+    if ( !--v4 )
     {
       goto LABEL_8;
     }
-    v5 = 48 * v11 - 0x220000000000LL;
+    v3 = 48 * v8 - 0x220000000000LL;
   }
-  _InterlockedAnd64((volatile signed __int64 *)(v5 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+  _InterlockedAnd64((volatile signed __int64 *)(v3 + 24), 0x7FFFFFFFFFFFFFFFuLL);
 LABEL_8:
-  if ( v7 )
+  if ( v5 )
   {
-    if ( (_UNKNOWN *)v4 == &MiSystemPartition )
+    if ( (_UNKNOWN *)v2 == &MiSystemPartition )
     {
-      CurrentPrcb = (__int64)KeGetCurrentPrcb();
-      v14 = *(int *)(CurrentPrcb + 34460);
-      if ( (_DWORD)v14 != -1 )
+      CurrentPrcb = KeGetCurrentPrcb();
+      CachedResidentAvailable = (int)CurrentPrcb->CachedResidentAvailable;
+      if ( (_DWORD)CachedResidentAvailable != -1 )
       {
-        a4 = 256LL;
-        if ( v7 + v14 <= 0x100 && v7 < 0x80000 )
+        if ( v5 + CachedResidentAvailable <= 0x100 && v5 < 0x80000 )
         {
           do
           {
-            v16 = _InterlockedCompareExchange((volatile signed __int32 *)(CurrentPrcb + 34460), v14 + v7, v14);
-            v15 = (_DWORD)v14 == v16;
-            LODWORD(v14) = v16;
-            if ( v15 )
+            v14 = _InterlockedCompareExchange(
+                    (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
+                    CachedResidentAvailable + v5,
+                    CachedResidentAvailable);
+            v13 = (_DWORD)CachedResidentAvailable == v14;
+            LODWORD(CachedResidentAvailable) = v14;
+            if ( v13 )
             {
               goto LABEL_9;
             }
           }
-          while ( v16 != -1 && v7 + v16 <= 0x100 );
+          while ( v14 != -1 && v5 + v14 <= 0x100 );
         }
-        if ( (int)v14 > 192
-          && (_DWORD)v14 == _InterlockedCompareExchange((volatile signed __int32 *)(CurrentPrcb + 34460), 192, v14) )
+        if ( (int)CachedResidentAvailable > 192
+          && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
+                                                  (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
+                                                  192,
+                                                  CachedResidentAvailable) )
         {
-          v7 += (int)v14 - 192;
+          v5 += (int)CachedResidentAvailable - 192;
         }
-        if ( !v7 )
+        if ( !v5 )
         {
           goto LABEL_9;
         }
       }
     }
-    _InterlockedExchangeAdd64((volatile signed __int64 *)(v4 + 17280), v7);
+    _InterlockedExchangeAdd64((volatile signed __int64 *)(v2 + 17280), v5);
   }
 LABEL_9:
-  if ( v8 )
+  if ( v6 )
   {
-    MiReturnCommit(v4, v8, CurrentPrcb, a4);
+    MiReturnCommit(v2, v6);
   }
 }

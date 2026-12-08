@@ -44,7 +44,7 @@ __int64 __fastcall InteractiveControlManager::SetDeviceFocus(__int64 a1, int a2,
     v10 = *v8;
     if ( *v8 && (!a2 || a2 == *(_DWORD *)(v10 + 8)) )
     {
-      InteractiveControlDevice::SetFocus(v10, a4, v5, 1LL);
+      InteractiveControlDevice::SetFocus(v10, a4, v5, 1);
     }
     ++v8;
     --v9;

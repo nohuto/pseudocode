@@ -595,7 +595,7 @@ KiInsertQueueDpc	0x241280	.text	KiInsertQueueDpc.c	b4841a66b81cf609
 HalRequestSoftwareInterrupt	0x241800	.text	HalRequestSoftwareInterrupt.c	e3bba30e05a4bbfc
 HalpInterruptSendIpi	0x241840	.text	HalpInterruptSendIpi.c	c2ebd6866fe36109
 HalRequestIpiSpecifyVector	0x241C60	.text	HalRequestIpiSpecifyVector.c	86935ac76a83366c
-NtTraceEvent	0x241D00	.text	NtTraceEvent.c	c40568b31d7d082f
+NtTraceEvent	0x241D00	.text	NtTraceEvent.c	5668558d531fdb48
 DecodeProviderTraits	0x2425CC	.text	DecodeProviderTraits.c	2d8e0d7119cca28d
 EtwWriteEx	0x242600	.text	EtwWriteEx.c	ad236bd18552b282
 EtwEventEnabled	0x242840	.text	EtwEventEnabled.c	f9f3928029a4a452
@@ -1787,7 +1787,7 @@ MiInitializePageAccessLogging	0x2DA678	.text	MiInitializePageAccessLogging.c	155
 MmEnoughMemoryForWrite	0x2DA6F4	.text	MmEnoughMemoryForWrite.c	9a44780cd5f7a401
 MiLockSectionControlArea	0x2DA7BC	.text	MiLockSectionControlArea.c	bbd854691e73c6b0
 CcCanIWrite	0x2DA890	.text	CcCanIWrite.c	41bfe2b2764ca881
-CcCanIWriteStreamEx	0x2DB390	.text	CcCanIWriteStreamEx.c	c585d358155f3c14
+CcCanIWriteStreamEx	0x2DB390	.text	CcCanIWriteStreamEx.c	528f22840f5d0b34
 CmSiProtectViewOfSection	0x2DB710	.text	CmSiProtectViewOfSection.c	cfe636fbda88d9e4
 RtlFindClearBitsAndSet	0x2DB750	.text	RtlFindClearBitsAndSet.c	d5f522ad9844bbd2
 MmGetImageFileSignatureInformation	0x2DBB00	.text	MmGetImageFileSignatureInformation.c	ff1e1b8a5ada1024
@@ -4956,8 +4956,8 @@ KiFreeLocalSharedReadyQueue	0x3840E4	.text	KiFreeLocalSharedReadyQueue.c	469f0c6
 HviGetHypervisorFeatures	0x384120	.text	HviGetHypervisorFeatures.c	3f8ed86c95411da4
 KeDoesSystemHaveHeterogeneousCoreTypes	0x384158	.text	KeDoesSystemHaveHeterogeneousCoreTypes.c	59f662cf1cf2f9e4
 EtwpUpdateSelectedGroupMasks	0x384188	.text	EtwpUpdateSelectedGroupMasks.c	57f28d274fb2c958
-EtwpTraceThreadRundown	0x3844C0	.text	EtwpTraceThreadRundown.c	f725fe47c4bade4d
-EtwpLogSystemEventUnsafe	0x3847E8	.text	EtwpLogSystemEventUnsafe.c	73db4d4a151f553d
+EtwpTraceThreadRundown	0x3844C0	.text	EtwpTraceThreadRundown.c	54d134e1535d21cd
+EtwpLogSystemEventUnsafe	0x3847E8	.text	EtwpLogSystemEventUnsafe.c	2bb6928852afb1e9
 EtwpCopyEventData	0x3849FC	.text	EtwpCopyEventData.c	fffe8d6e5e226436
 HvlQueryConnection	0x384A90	.text	HvlQueryConnection.c	4ed087cb690b549d
 HvlpTryConfigureInterface	0x384AB0	.text	HvlpTryConfigureInterface.c	362c55de06e5097b
@@ -7010,12 +7010,12 @@ SymCryptShortWeierstrassIsZero	0x4059F0	.text	SymCryptShortWeierstrassIsZero.c	a
 SymCryptShortWeierstrassNegate	0x405A20	.text	SymCryptShortWeierstrassNegate.c	12faf835aef236b5
 SymCryptShortWeierstrassOnCurve	0x405AC0	.text	SymCryptShortWeierstrassOnCurve.c	a6134d28093cd397
 SymCryptShortWeierstrassSetZero	0x405CA0	.text	SymCryptShortWeierstrassSetZero.c	302ee33e6260f3bd
-SymCryptEcpointAdd	0x405D48	.text	SymCryptEcpointAdd.c	8b461d42cf9e3ecc
+SymCryptEcpointAdd	0x405D48	.text	SymCryptEcpointAdd.c	e8392ac5cb5e74af
 SymCryptEcpointAddDiffNonZero	0x405DA0	.text	SymCryptEcpointAddDiffNonZero.c	590a97090cd95e9a
 SymCryptEcpointDouble	0x405DE4	.text	SymCryptEcpointDouble.c	590a97090cd95e9a
 SymCryptEcpointIsEqual	0x405E28	.text	SymCryptEcpointIsEqual.c	590a97090cd95e9a
 SymCryptEcpointIsZero	0x405E6C	.text	SymCryptEcpointIsZero.c	3e4a0e74dccc4e90
-SymCryptEcpointMultiScalarMul	0x405E9C	.text	SymCryptEcpointMultiScalarMul.c	40341fdac53af7c8
+SymCryptEcpointMultiScalarMul	0x405E9C	.text	SymCryptEcpointMultiScalarMul.c	b0c461095e621cc4
 SymCryptEcpointNegate	0x405F08	.text	SymCryptEcpointNegate.c	cd0f779fcfb021c0
 SymCryptEcpointOnCurve	0x405F40	.text	SymCryptEcpointOnCurve.c	3e4a0e74dccc4e90
 SymCryptEcpointScalarMul	0x405F70	.text	SymCryptEcpointScalarMul.c	402d805038ddb183
@@ -8513,7 +8513,7 @@ SepGetTokenSessionMapEntry	0x4687F0	.text	SepGetTokenSessionMapEntry.c	44414a1c9
 ?StDmCombineLazyCleanup@?$ST_STORE@USM_TRAITS@@@@SAXPEAU_ST_DATA_MGR@1@@Z	0x46948C	.text	ST_STORE_SM_TRAITS_.StDmCombineLazyCleanup.c	3c80f63f1a9d0dbd
 ?StDmCombineTargetCompare@?$ST_STORE@USM_TRAITS@@@@SAHPEAXPEBX1@Z	0x469660	.text	ST_STORE_SM_TRAITS_.StDmCombineTargetCompare.c	c0406ddeb8b49eac
 ?StDmSinglePageCopy@?$ST_STORE@USM_TRAITS@@@@SAJPEAU_ST_DATA_MGR@1@PEAXPEAD2PEAU_ST_PAGE_LOCATION@1@PEAU_STDM_READ_CONTEXT@1@@Z	0x4696D6	.text	ST_STORE_SM_TRAITS_.StDmSinglePageCopy.c	02530d4349d99f8f
-?StRegionFindCompact@?$ST_STORE@USM_TRAITS@@@@SAPEAT_ST_REGION_STATE@1@PEAU_ST_DATA_MGR@1@K@Z	0x4699D0	.text	ST_STORE_SM_TRAITS_.StRegionFindCompact.c	320dd71ac95b22a4
+?StRegionFindCompact@?$ST_STORE@USM_TRAITS@@@@SAPEAT_ST_REGION_STATE@1@PEAU_ST_DATA_MGR@1@K@Z	0x4699D0	.text	ST_STORE_SM_TRAITS_.StRegionFindCompact.c	f045bb84728fd522
 SmFpAllocate	0x469CCE	.text	SmFpAllocate.c	ca82339f8b994908
 SmFpFree	0x469DE8	.text	SmFpFree.c	cd13f115dad9d655
 ?SmWorkItemFree@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@PEAU?$SMKM_STORE@USM_TRAITS@@@@PEAU_ST_WORK_ITEM_HDR@@PEAJ@Z	0x469ED2	.text	SMKM_STORE_MGR_SM_TRAITS_.SmWorkItemFree.c	13c72543e75617f9
@@ -20547,7 +20547,7 @@ VmCheckPageCombine	0x8ABEC0	PAGE	VmCheckPageCombine.c	fb01e229b2a855a8
 EtwpEventWriteTemplateSessAndProv	0x8ABEEA	PAGE	EtwpEventWriteTemplateSessAndProv.c	3d98375fd1a6af65
 EtwpCopyJobGuidSafe	0x8ABFC4	PAGE	EtwpCopyJobGuidSafe.c	d8fce833d7b1b8c0
 EtwpLogMemInfoWs	0x8ABFE4	PAGE	EtwpLogMemInfoWs.c	7c16e59dcefea5df
-EtwpLogRegistryEvent	0x8AC30C	PAGE	EtwpLogRegistryEvent.c	0764c3592719d3e2
+EtwpLogRegistryEvent	0x8AC30C	PAGE	EtwpLogRegistryEvent.c	2789ec51a40ddd7b
 EtwpLogSessionWorkingSetInfo	0x8AC40C	PAGE	EtwpLogSessionWorkingSetInfo.c	4d8630fec5e01db9
 EtwpPerfMemInfoWork	0x8AC610	PAGE	EtwpPerfMemInfoWork.c	60ccf6c71ad0e099
 EtwpTraceRegistry	0x8AC640	PAGE	EtwpTraceRegistry.c	563a2e947eb24545
@@ -23150,7 +23150,7 @@ EtwpLogTxREvent	0x9E863C	PAGE	EtwpLogTxREvent.c	2f2908a60baec112
 EtwpPsProvTraceImage	0x9E8724	PAGE	EtwpPsProvTraceImage.c	69300c480d57fa24
 EtwpPsProvTraceJob	0x9E8858	PAGE	EtwpPsProvTraceJob.c	656a711e8a0ba8e0
 EtwpPsProvTraceThread	0x9E891C	PAGE	EtwpPsProvTraceThread.c	8170f6046f56fe96
-EtwpSetMark	0x9E8CB0	PAGE	EtwpSetMark.c	6589bf2741e87338
+EtwpSetMark	0x9E8CB0	PAGE	EtwpSetMark.c	606e9e5bab806129
 EtwpSetPmcProfileSource	0x9E8E30	PAGE	EtwpSetPmcProfileSource.c	ccf45e6d52b5684f
 EtwpTimeProfileStart	0x9E8F48	PAGE	EtwpTimeProfileStart.c	53cda1ee01fed9a3
 EtwpTraceHandle	0x9E8F8C	PAGE	EtwpTraceHandle.c	5f5c122fe7407fac
@@ -23198,7 +23198,7 @@ EtwpTiParseContextRecord	0x9ED9F8	PAGE	EtwpTiParseContextRecord.c	14ebe9e43a2cb5
 EtwpTimLogMitigationForProcess	0x9EDB6C	PAGE	EtwpTimLogMitigationForProcess.c	dbb10c1fed6b9256
 EtwWmitraceWorker	0x9EDDEC	PAGE	EtwWmitraceWorker.c	cefc51663dd02a73
 EtwpPrepareWmitraceLoggerInfo	0x9EE114	PAGE	EtwpPrepareWmitraceLoggerInfo.c	18b0c70200a6b9c9
-EtwpSendBufferToDebugger	0x9EE15C	PAGE	EtwpSendBufferToDebugger.c	d1f6f3fc9f00bee7
+EtwpSendBufferToDebugger	0x9EE15C	PAGE	EtwpSendBufferToDebugger.c	1a74613f8334a521
 EtwpSendDbgId	0x9EE284	PAGE	EtwpSendDbgId.c	88d783c6d53cc5c6
 EtwDereferenceSpinLockCounters	0x9EE388	PAGE	EtwDereferenceSpinLockCounters.c	b05f4c1faae383c6
 EtwReferenceSpinLockCounters	0x9EE3E4	PAGE	EtwReferenceSpinLockCounters.c	15fbec5532c6be76

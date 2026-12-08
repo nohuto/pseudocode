@@ -48,7 +48,7 @@ NTSTATUS __fastcall CpcGuaranteedNotifyWorker(__int64 a1, _IO_WORKITEM *a2, cons
           qword_1C00124D8,
           0LL);
         if ( !*(_BYTE *)(v7 + 133)
-          || (int)StartPccCommand(*(_QWORD *)(v5 + 256)) >= 0 && (int)ExecutePccCommand(*(_QWORD *)(v5 + 256), 0LL) >= 0 )
+          || (int)StartPccCommand(*(_QWORD *)(v5 + 256)) >= 0 && (int)ExecutePccCommand(*(_QWORD *)(v5 + 256)) >= 0 )
         {
           if ( *(_BYTE *)(v8 + 104) != 127 || *(_DWORD *)(v5 + 80) )
           {

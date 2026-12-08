@@ -25,7 +25,7 @@ __int64 __fastcall VidSchEnqueueCpuEvent(
 {
   unsigned int v8; // r12d
   NTSTATUS v9; // eax
-  __int64 v10; // r15
+  unsigned __int32 v10; // r15d
   unsigned int v11; // r13d
   struct _VIDSCH_QUEUE_PACKET **v12; // rax
   struct _VIDSCH_QUEUE_PACKET **v13; // rdi
@@ -56,20 +56,12 @@ __int64 __fastcall VidSchEnqueueCpuEvent(
   if ( a3 > 0x41 || !a3 && !a1 )
   {
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v24,
-      0x40000LL,
-      v25,
-      (__int64)L"NULL pointer in pDxgContext or other required pointer, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v24, 0x40000LL, v25);
     return 3221225485LL;
   }
   if ( (*((_DWORD *)DXGPROCESS::GetCurrent() + 106) & 0x110) != 0 )
   {
-    LODWORD(v10) = 0;
+    v10 = 0;
     v31 = Handle;
     v37 = 1;
   }
@@ -83,16 +75,8 @@ __int64 __fastcall VidSchEnqueueCpuEvent(
     if ( v9 < 0 )
     {
       WdLogSingleEntry1(1LL, v9);
-      DxgkLogInternalTriageEvent(
-        v26,
-        0x40000LL,
-        v27,
-        (__int64)L"CpuEvent is invalid, returning 0x%I64x",
-        v10,
-        0LL,
-        0LL,
-        0LL);
-      return (unsigned int)v10;
+      DxgkLogInternalTriageEvent(v26, 0x40000LL, v27);
+      return v10;
     }
   }
   v11 = v8 + a3;
@@ -118,7 +102,7 @@ LABEL_22:
         ExFreePoolWithTag(P, 0);
       }
     }
-    return (unsigned int)v10;
+    return v10;
   }
   v36 = a2 - (_QWORD)v12;
   v15 = v12;

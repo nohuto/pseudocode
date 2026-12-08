@@ -78,7 +78,7 @@ void __fastcall MiRemoveSharedCommitNode(__int64 a1, unsigned __int64 a2, char a
   if ( (a3 & 1) == 0 )
   {
     --CurrentThread->SpecialApcDisable;
-    v11 = KeAbPreAcquire(v6 + 1712, 0LL, 0LL);
+    v11 = KeAbPreAcquire(v6 + 1712, 0LL);
     v12 = v11;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 1712), 0LL) )
     {
@@ -96,7 +96,7 @@ void __fastcall MiRemoveSharedCommitNode(__int64 a1, unsigned __int64 a2, char a
   {
     --CurrentThread->SpecialApcDisable;
     v20 = (unsigned __int64 *)(v9 + 40);
-    v21 = KeAbPreAcquire(v9 + 40, 0LL, 0LL);
+    v21 = KeAbPreAcquire(v9 + 40, 0LL);
     v22 = v21;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v20, 0LL) )
     {

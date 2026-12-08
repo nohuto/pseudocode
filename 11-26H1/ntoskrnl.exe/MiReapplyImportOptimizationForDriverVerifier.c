@@ -80,7 +80,7 @@ __int64 __fastcall MiReapplyImportOptimizationForDriverVerifier(__int64 a1, stru
   v43[0] = v43;
   MiInitializeDriverPatchState(a1, (__int64)v46);
   Context.Reserved3[1] = a1;
-  if ( MmHasImageBeenImportOptimized(a1) )
+  if ( MmHasImageBeenImportOptimized() )
   {
     if ( (*(_DWORD *)(a1 + 184) & 0x80u) != 0 )
     {

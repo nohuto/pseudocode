@@ -22,7 +22,7 @@ void __fastcall MiDeleteLargeUserPde(__int64 a1, unsigned __int64 a2, int a3)
   __int64 v4; // rdi
   int v7; // ecx
   __int64 v8; // rax
-  unsigned __int64 v9; // rbx
+  volatile unsigned __int64 v9; // rbx
   unsigned __int64 v10; // r13
   __int64 v11; // rbx
   unsigned __int64 v12; // r12
@@ -103,13 +103,13 @@ LABEL_22:
     *(_QWORD *)a2 = v15;
     if ( v16 )
     {
-      MiWritePteShadow(a2, v15);
+      MiWritePteShadow(a2);
     }
     v13 = v23;
     v4 = v21;
     goto LABEL_27;
   }
-  MiRewritePteWithLockBit(*(_QWORD *)(v4 + 24), a2, ZeroPte);
+  MiRewritePteWithLockBit(*(_QWORD *)(v4 + 24), (volatile __int64 *)a2, ZeroPte);
 LABEL_27:
   if ( (v22 & 0x1000) != 0 )
   {

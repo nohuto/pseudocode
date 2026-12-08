@@ -22,7 +22,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundSlideshowShuffle::
         unsigned __int8 a2,
         struct SystemSettings::DataModel::ISettingItemTelemetry *a3)
 {
-  unsigned int v3; // esi
+  int v3; // esi
   __int128 v4; // xmm6
   HRESULT v5; // edi
   int SlideshowOptions; // eax
@@ -30,7 +30,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundSlideshowShuffle::
   __int64 v8; // rdx
   unsigned int v10[2]; // [rsp+28h] [rbp-E0h] BYREF
   LPVOID ppv; // [rsp+30h] [rbp-D8h] BYREF
-  unsigned int v12; // [rsp+38h] [rbp-D0h] BYREF
+  int v12; // [rsp+38h] [rbp-D0h] BYREF
   _QWORD v13[3]; // [rsp+40h] [rbp-C8h] BYREF
   _BYTE v14[16]; // [rsp+58h] [rbp-B0h] BYREF
   volatile signed __int32 *v15[40]; // [rsp+68h] [rbp-A0h] BYREF
@@ -65,10 +65,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundSlideshowShuffle::
   if ( SlideshowOptions >= 0 )
   {
     v12 = v3;
-    SlideshowOptions = SystemSettings::Personalization::DesktopWallpaperHelper::SetSlideshowOptions(
-                         (__int64 *)&ppv,
-                         v3,
-                         v10[0]);
+    SlideshowOptions = SystemSettings::Personalization::DesktopWallpaperHelper::SetSlideshowOptions((__int64 *)&ppv);
     v7 = SlideshowOptions;
     if ( SlideshowOptions < 0 )
     {

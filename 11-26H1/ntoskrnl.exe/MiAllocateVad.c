@@ -32,7 +32,7 @@ __int64 __fastcall MiAllocateVad(__int64 *a1, unsigned __int8 a2, unsigned __int
   __int64 v21; // rax
 
   *a1 = 0LL;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(64LL, 72LL, 1399087446LL, CurrentProcessorColor | 0x80000000);
   v11 = (__int64)PoolMm;
   if ( PoolMm )
@@ -69,7 +69,7 @@ __int64 __fastcall MiAllocateVad(__int64 *a1, unsigned __int8 a2, unsigned __int
     }
     if ( (MiReadVadFlags(v11) & 2) == 0 || !MiLocateExclusiveSecure(v17) )
     {
-      v18 = MmGetCurrentProcessorColor(v17);
+      v18 = MmGetCurrentProcessorColor();
       v19 = ExAllocatePoolMm(64LL, 104LL, 1699966285LL, v18 | 0x80000000);
       if ( v19 )
       {

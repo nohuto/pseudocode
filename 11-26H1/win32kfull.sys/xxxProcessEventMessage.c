@@ -56,154 +56,137 @@ struct tagTHREADINFO *__fastcall xxxProcessEventMessage(ULONG_PTR a1, __int64 a2
 {
   struct tagTHREADINFO *v4; // rax
   struct tagQMSG *v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
+  int v6; // ecx
+  _QWORD *v7; // rbx
   int v8; // ecx
-  _QWORD *v9; // rbx
+  int v9; // ecx
   int v10; // ecx
   int v11; // ecx
   int v12; // ecx
   int v13; // ecx
-  int v14; // ecx
-  int v15; // ecx
-  struct tagWND *v16; // rax
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // rdx
-  __int64 v21; // rax
-  const struct tagWND *v22; // rbx
-  struct tagWND *v23; // rax
-  struct tagWND *v24; // rbx
-  __int64 v25; // r9
-  __int64 v26; // rdx
+  struct tagWND *v14; // rax
+  __int64 v15; // rdx
+  __int64 v16; // rdx
+  __int64 v17; // rax
+  const struct tagWND *v18; // rbx
+  struct tagWND *v19; // rax
+  struct tagWND *v20; // rbx
+  __int64 v21; // rdx
+  int v22; // ecx
+  int v23; // ecx
+  int v24; // ecx
+  int v25; // ecx
+  int v26; // ecx
   int v27; // ecx
-  int v28; // ecx
-  int v29; // ecx
-  int v30; // ecx
-  int v31; // ecx
-  int v32; // ecx
-  _QWORD *v33; // rsi
-  struct tagQ **v34; // rcx
-  unsigned __int64 v35; // rbx
-  int v36; // eax
-  __int64 v37; // rcx
-  unsigned int v38; // esi
-  int v39; // ebx
+  _QWORD *v28; // rsi
+  struct tagQ **v29; // rcx
+  unsigned __int64 v30; // rbx
+  int v31; // eax
+  __int64 v32; // rcx
+  unsigned int v33; // esi
+  int v34; // ebx
   __int64 UserSessionState; // rax
-  __int64 v41; // rdx
-  __int64 v42; // r8
-  __int64 v43; // r9
-  __int64 v44; // rcx
-  __int64 v45; // rbx
-  __int64 v46; // rax
-  HWND v47; // rsi
-  __int64 v48; // rax
-  __int64 v49; // rbx
-  int v50; // r8d
-  unsigned int v51; // edx
+  __int64 v36; // rdx
+  __int64 v37; // rcx
+  __int64 v38; // rbx
+  __int64 v39; // rax
+  HWND v40; // rsi
+  __int64 v41; // rax
+  __int64 v42; // rbx
+  int v43; // r8d
+  unsigned int v44; // edx
+  __int64 v45; // rax
+  int v46; // ecx
+  __int64 v47; // rcx
+  int v48; // ecx
+  int v49; // ecx
+  int v50; // ecx
+  int v51; // ecx
   __int64 v52; // rax
-  int v53; // ecx
-  __int64 v54; // rcx
-  int v55; // ecx
-  int v56; // ecx
-  int v57; // ecx
-  int v58; // ecx
-  __int64 v59; // rax
-  __int64 v60; // rbx
-  struct tagWND *v61; // rax
-  __int64 v62; // r8
-  __int64 v63; // r9
-  struct tagQMSG *v64; // rdx
-  __int64 v65; // r8
-  __int64 v66; // r9
-  __int64 v67; // rdx
-  __int64 v68; // rcx
-  __int64 v69; // r8
-  __int64 v70; // r9
-  __int64 v71; // rax
-  struct tagWND *v72; // rbx
-  __int64 v73; // r8
-  __int64 v74; // r9
-  int v75; // ecx
-  int v76; // ecx
-  int v77; // ecx
-  int v78; // ecx
-  int v79; // ecx
-  int v80; // ecx
-  __int64 v81; // rax
-  MoveSizeApi *v82; // rbx
-  __int64 v83; // rdx
-  __int64 v84; // rax
-  WindowActions *v85; // rbx
-  _OWORD *v86; // rcx
-  struct tagWND *v87; // rdx
-  __int128 v88; // xmm1
-  __int128 v89; // xmm0
-  __int128 v90; // xmm1
-  __int128 v91; // xmm0
-  __int128 v92; // xmm1
-  struct _WINDOW_ACTION *v93; // r9
-  __int64 v94; // rax
-  struct tagWND *v95; // rbx
-  __int64 v96; // rdx
-  __int64 v97; // r8
-  __int64 v98; // r9
-  int v99; // r14d
-  __int64 v100; // rax
-  struct tagWND *v101; // rdi
-  __int64 v102; // rcx
-  __int64 v103; // rbx
-  __int64 v104; // rdx
+  __int64 v53; // rbx
+  struct tagWND *v54; // rax
+  struct tagQMSG *v55; // rdx
+  __int64 v56; // rdx
+  __int64 v57; // rcx
+  __int64 v58; // rax
+  struct tagWND *v59; // rbx
+  int v60; // ecx
+  int v61; // ecx
+  int v62; // ecx
+  int v63; // ecx
+  int v64; // ecx
+  int v65; // ecx
+  __int64 v66; // rax
+  MoveSizeApi *v67; // rbx
+  __int64 v68; // rdx
+  __int64 v69; // rax
+  WindowActions *v70; // rbx
+  _OWORD *v71; // rcx
+  struct tagWND *v72; // rdx
+  __int128 v73; // xmm1
+  __int128 v74; // xmm0
+  __int128 v75; // xmm1
+  __int128 v76; // xmm0
+  __int128 v77; // xmm1
+  struct _WINDOW_ACTION *v78; // r9
+  __int64 v79; // rax
+  struct tagWND *v80; // rbx
+  __int64 v81; // rdx
+  int v82; // r14d
+  __int64 v83; // rax
+  struct tagWND *v84; // rdi
+  __int64 v85; // rcx
+  __int64 v86; // rbx
+  __int64 v87; // rdx
   struct tagTHREADINFO *result; // rax
-  _QWORD v106[4]; // [rsp+40h] [rbp-89h] BYREF
-  _OWORD v107[6]; // [rsp+60h] [rbp-69h] BYREF
+  _QWORD v89[4]; // [rsp+40h] [rbp-89h] BYREF
+  _OWORD v90[6]; // [rsp+60h] [rbp-69h] BYREF
   ULONG_PTR BugCheckParameter3[6]; // [rsp+C0h] [rbp-9h] BYREF
 
   v4 = PtiCurrent();
-  v106[0] = *((_QWORD *)v4 + 47);
-  *((_QWORD *)v4 + 47) = v106;
-  v8 = *(_DWORD *)(a2 + 96);
-  v9 = *(_QWORD **)(a1 + 464);
-  v106[2] = CleanEventMessage;
-  v106[1] = a2;
-  if ( v8 > 16 )
+  v89[0] = *((_QWORD *)v4 + 47);
+  *((_QWORD *)v4 + 47) = v89;
+  v6 = *(_DWORD *)(a2 + 96);
+  v7 = *(_QWORD **)(a1 + 464);
+  v89[2] = CleanEventMessage;
+  v89[1] = a2;
+  if ( v6 > 16 )
   {
-    if ( v8 <= 24 )
+    if ( v6 <= 24 )
     {
-      if ( v8 == 24 )
+      if ( v6 == 24 )
       {
-        xxxClientUpdateDpi(*(_DWORD *)(a2 + 32), (__int64)v5);
+        xxxClientUpdateDpi(*(_DWORD *)(a2 + 32));
         goto LABEL_121;
       }
-      v53 = v8 - 17;
-      if ( !v53 )
+      v46 = v6 - 17;
+      if ( !v46 )
       {
-        v71 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-        v72 = (struct tagWND *)v71;
-        if ( !v71 )
+        v58 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+        v59 = (struct tagWND *)v58;
+        if ( !v58 )
         {
           goto LABEL_121;
         }
-        Win32HM_LockIntoThread<0>(a1, v71, BugCheckParameter3);
-        xxxArrangeWindow(v72, (const struct tagWND *)*(unsigned int *)(a2 + 32), v73, v74);
+        Win32HM_LockIntoThread<0>(a1, v58, BugCheckParameter3);
+        xxxArrangeWindow(v59, (const struct tagWND *)*(unsigned int *)(a2 + 32));
         goto LABEL_23;
       }
-      v54 = (unsigned int)(v53 - 1);
-      if ( !(_DWORD)v54 )
+      v47 = (unsigned int)(v46 - 1);
+      if ( !(_DWORD)v47 )
       {
-        if ( v9
-          && v9[17]
-          && (v9 == *(_QWORD **)(W32GetUserSessionState(v54, v5, v6, v7) + 20056)
+        if ( v7
+          && v7[17]
+          && (v7 == *(_QWORD **)(W32GetUserSessionState(v47, v5) + 20056)
            || (unsigned __int8)IsKeyboardDelegationTarget(a1))
-          && (*(_DWORD *)(W32GetUserSessionState(v68, v67, v69, v70) + 68152) & 0x80u) == 0 )
+          && (*(_DWORD *)(W32GetUserSessionState(v57, v56) + 68152) & 0x80u) == 0 )
         {
           xxxApplyGlobalInputSettings();
         }
         goto LABEL_121;
       }
-      v55 = v54 - 1;
-      if ( !v55 )
+      v48 = v47 - 1;
+      if ( !v48 )
       {
         if ( *(_DWORD *)(a2 + 24) == 809 )
         {
@@ -215,51 +198,51 @@ struct tagTHREADINFO *__fastcall xxxProcessEventMessage(ULONG_PTR a1, __int64 a2
         }
         goto LABEL_121;
       }
-      v56 = v55 - 1;
-      if ( v56 )
+      v49 = v48 - 1;
+      if ( v49 )
       {
-        v57 = v56 - 1;
-        if ( !v57 )
+        v50 = v49 - 1;
+        if ( !v50 )
         {
-          v60 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 40), 1);
-          v61 = (struct tagWND *)HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-          PostMousePointerLeaveAndCleanup(v60, v61, v62, v63);
+          v53 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 40), 1);
+          v54 = (struct tagWND *)HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+          PostMousePointerLeaveAndCleanup(v53, v54);
           goto LABEL_121;
         }
-        v58 = v57 - 1;
-        if ( !v58 )
+        v51 = v50 - 1;
+        if ( !v51 )
         {
-          CRecalcProp::s_xxxProcessRecalcSignal(*(_DWORD *)(a2 + 32), *(HWND *)(a2 + 16), v6, v7);
+          CRecalcProp::s_xxxProcessRecalcSignal(*(_DWORD *)(a2 + 32), *(HWND *)(a2 + 16));
           goto LABEL_121;
         }
-        if ( v58 != 1 )
-        {
-          goto LABEL_121;
-        }
-        v59 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-        v49 = v59;
-        if ( !v59 )
+        if ( v51 != 1 )
         {
           goto LABEL_121;
         }
-        Win32HM_LockIntoThread<0>(a1, v59, BugCheckParameter3);
-        v50 = *(_DWORD *)(a2 + 40);
-        v51 = *(_DWORD *)(a2 + 32);
+        v52 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+        v42 = v52;
+        if ( !v52 )
+        {
+          goto LABEL_121;
+        }
+        Win32HM_LockIntoThread<0>(a1, v52, BugCheckParameter3);
+        v43 = *(_DWORD *)(a2 + 40);
+        v44 = *(_DWORD *)(a2 + 32);
         goto LABEL_65;
       }
       xxxDoDeferredPointerActivate(a2);
 LABEL_84:
-      CleanEventMessage((struct tagQMSG *)a2, v64, v65, v66);
+      CleanEventMessage((struct tagQMSG *)a2, v55);
       goto LABEL_121;
     }
-    v75 = v8 - 25;
-    if ( !v75 )
+    v60 = v6 - 25;
+    if ( !v60 )
     {
       xxxClientBroadcastThemeChange(*(_QWORD *)(a2 + 32), *(_QWORD *)(a2 + 40));
       goto LABEL_121;
     }
-    v76 = v75 - 1;
-    if ( !v76 )
+    v61 = v60 - 1;
+    if ( !v61 )
     {
       if ( *(_DWORD *)(a2 + 40) )
       {
@@ -267,113 +250,113 @@ LABEL_84:
       }
       else
       {
-        v99 = *(_DWORD *)(a2 + 32);
-        v100 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-        v101 = (struct tagWND *)v100;
-        if ( v100 )
+        v82 = *(_DWORD *)(a2 + 32);
+        v83 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+        v84 = (struct tagWND *)v83;
+        if ( v83 )
         {
-          v102 = *(_QWORD *)(v100 + 16);
-          v103 = *(_QWORD *)(v102 + 488);
-          if ( *(_QWORD *)(v103 + 192) == v100 && *(_DWORD *)(v103 + 200) == v99 )
+          v85 = *(_QWORD *)(v83 + 16);
+          v86 = *(_QWORD *)(v85 + 488);
+          if ( *(_QWORD *)(v86 + 192) == v83 && *(_DWORD *)(v86 + 200) == v82 )
           {
             Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(
               BugCheckParameter3,
-              *(void **)(v102 + 488));
-            xxxCreateTooltip((struct tagDESKTOP *)v103, v101, v99);
+              *(void **)(v85 + 488));
+            xxxCreateTooltip((struct tagDESKTOP *)v86, v84, v82);
             if ( BugCheckParameter3[2] != -1LL )
             {
-              PopAndFreeW32ThreadLock((__int64)BugCheckParameter3, v104);
+              PopAndFreeW32ThreadLock((__int64)BugCheckParameter3, v87);
             }
           }
         }
       }
       goto LABEL_121;
     }
-    v77 = v76 - 1;
-    if ( !v77 )
+    v62 = v61 - 1;
+    if ( !v62 )
     {
       ShellWindowPos::xxxProcessPositionEvent((ShellWindowPos *)a2, v5);
       goto LABEL_121;
     }
-    v78 = v77 - 1;
-    if ( !v78 )
+    v63 = v62 - 1;
+    if ( !v63 )
     {
       AdvancedWindowPos::xxxProcessAsyncWindowAction(*(AdvancedWindowPos **)(a2 + 16), *(_DWORD **)(a2 + 40));
       goto LABEL_84;
     }
-    v79 = v78 - 1;
-    if ( !v79 )
+    v64 = v63 - 1;
+    if ( !v64 )
     {
-      v94 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-      v95 = (struct tagWND *)v94;
-      if ( !v94 )
+      v79 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+      v80 = (struct tagWND *)v79;
+      if ( !v79 )
       {
         goto LABEL_121;
       }
-      Win32HM_LockIntoThread<0>(a1, v94, BugCheckParameter3);
-      xxxDeliverRestoreFocusMessage(v95, v96, v97, v98);
+      Win32HM_LockIntoThread<0>(a1, v79, BugCheckParameter3);
+      xxxDeliverRestoreFocusMessage(v80, v81);
       goto LABEL_23;
     }
-    v80 = v79 - 2;
-    if ( v80 )
+    v65 = v64 - 2;
+    if ( v65 )
     {
-      if ( v80 != 1 )
+      if ( v65 != 1 )
       {
         goto LABEL_121;
       }
-      v81 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-      v82 = (MoveSizeApi *)v81;
-      if ( !v81 )
+      v66 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+      v67 = (MoveSizeApi *)v66;
+      if ( !v66 )
       {
         goto LABEL_84;
       }
-      Win32HM_LockIntoThread<0>(a1, v81, BugCheckParameter3);
-      MoveSizeApi::xxxProcessEnterMoveSizeRequest(v82, *(struct tagWND **)(a2 + 32));
+      Win32HM_LockIntoThread<0>(a1, v66, BugCheckParameter3);
+      MoveSizeApi::xxxProcessEnterMoveSizeRequest(v67, *(struct tagWND **)(a2 + 32));
     }
     else
     {
-      v84 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-      v85 = (WindowActions *)v84;
-      if ( !v84 )
+      v69 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+      v70 = (WindowActions *)v69;
+      if ( !v69 )
       {
         goto LABEL_84;
       }
-      Win32HM_LockIntoThread<0>(a1, v84, BugCheckParameter3);
-      v86 = *(_OWORD **)(a2 + 40);
-      v87 = *(struct tagWND **)(a2 + 32);
-      v88 = v86[1];
-      v107[0] = *v86;
-      v89 = v86[2];
-      v107[1] = v88;
-      v90 = v86[3];
-      v107[2] = v89;
-      v91 = v86[4];
-      v107[3] = v90;
-      v92 = v86[5];
-      v107[4] = v91;
-      v107[5] = v92;
-      WindowActions::xxxApplyActionAsync(v85, v87, (struct CMonitorTopology *)v107, v93);
+      Win32HM_LockIntoThread<0>(a1, v69, BugCheckParameter3);
+      v71 = *(_OWORD **)(a2 + 40);
+      v72 = *(struct tagWND **)(a2 + 32);
+      v73 = v71[1];
+      v90[0] = *v71;
+      v74 = v71[2];
+      v90[1] = v73;
+      v75 = v71[3];
+      v90[2] = v74;
+      v76 = v71[4];
+      v90[3] = v75;
+      v77 = v71[5];
+      v90[4] = v76;
+      v90[5] = v77;
+      WindowActions::xxxApplyActionAsync(v70, v72, (struct CMonitorTopology *)v90, v78);
     }
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v83);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v68);
     goto LABEL_84;
   }
-  if ( v8 == 16 )
+  if ( v6 == 16 )
   {
-    v52 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-    v49 = v52;
-    if ( !v52 || (*(_BYTE *)(*(_QWORD *)(v52 + 40) + 31LL) & 1) == 0 )
+    v45 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+    v42 = v45;
+    if ( !v45 || (*(_BYTE *)(*(_QWORD *)(v45 + 40) + 31LL) & 1) == 0 )
     {
       goto LABEL_121;
     }
-    Win32HM_LockIntoThread<0>(a1, v52, BugCheckParameter3);
-    v51 = 3;
-    v50 = 19;
+    Win32HM_LockIntoThread<0>(a1, v45, BugCheckParameter3);
+    v44 = 3;
+    v43 = 19;
     goto LABEL_65;
   }
-  if ( v8 > 8 )
+  if ( v6 > 8 )
   {
-    v27 = v8 - 9;
-    if ( !v27 )
+    v22 = v6 - 9;
+    if ( !v22 )
     {
       xxxProcessAsyncSendMessage(
         *(_QWORD *)(a2 + 16),
@@ -382,75 +365,75 @@ LABEL_84:
         (__int128 **)(a2 + 40));
       goto LABEL_121;
     }
-    v28 = v27 - 1;
-    if ( v28 )
+    v23 = v22 - 1;
+    if ( v23 )
     {
-      v29 = v28 - 1;
-      if ( !v29 )
+      v24 = v23 - 1;
+      if ( !v24 )
       {
-        v45 = *(_QWORD *)(a1 + 488);
-        v46 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-        v47 = (HWND)v46;
-        if ( ((*(_DWORD *)(v45 + 48) & 0x3C0) == 0
-           || **(_QWORD **)(v45 + 192) != *(_QWORD *)(a2 + 16)
-           || *(_DWORD *)(v45 + 200) != *(_DWORD *)(a2 + 32))
-          && v46 )
+        v38 = *(_QWORD *)(a1 + 488);
+        v39 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+        v40 = (HWND)v39;
+        if ( ((*(_DWORD *)(v38 + 48) & 0x3C0) == 0
+           || **(_QWORD **)(v38 + 192) != *(_QWORD *)(a2 + 16)
+           || *(_DWORD *)(v38 + 200) != *(_DWORD *)(a2 + 32))
+          && v39 )
         {
-          Win32HM_LockIntoThread<0>(a1, v46, BugCheckParameter3);
-          xxxCancelMouseMoveTracking(*(_DWORD *)(a2 + 24), v47, *(_DWORD *)(a2 + 32), *(_DWORD *)(a2 + 40));
+          Win32HM_LockIntoThread<0>(a1, v39, BugCheckParameter3);
+          xxxCancelMouseMoveTracking(*(_DWORD *)(a2 + 24), v40, *(_DWORD *)(a2 + 32), *(_DWORD *)(a2 + 40));
           goto LABEL_23;
         }
         goto LABEL_121;
       }
-      v30 = v29 - 1;
-      if ( !v30 )
+      v25 = v24 - 1;
+      if ( !v25 )
       {
         DomainShared<>::DomainExclusive<DLT_WINEVENT>::ObjectLock<>::ObjectLock<>((__int64)BugCheckParameter3);
-        v44 = *(_QWORD *)(a2 + 40);
-        if ( *(_DWORD *)(v44 + 24) )
+        v37 = *(_QWORD *)(a2 + 40);
+        if ( *(_DWORD *)(v37 + 24) )
         {
-          xxxProcessTSFEvent((struct tagNOTIFY *)v44, v41, v42, v43);
+          xxxProcessTSFEvent((struct tagNOTIFY *)v37, v36);
         }
         else
         {
-          xxxProcessNotifyWinEvent(v44);
+          xxxProcessNotifyWinEvent(v37);
         }
         DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)BugCheckParameter3);
         goto LABEL_121;
       }
-      v31 = v30 - 1;
-      if ( !v31 )
+      v26 = v25 - 1;
+      if ( !v26 )
       {
         if ( ((*(_DWORD *)(a1 + 712) | *(_DWORD *)(**(_QWORD **)(a1 + 496) + 16LL)) & 0x800) != 0 )
         {
-          xxxCallHook(*(unsigned int *)(a2 + 32), *(_QWORD *)(a2 + 40), 0LL, 10LL);
+          xxxCallHook(*(unsigned int *)(a2 + 32), *(_QWORD *)(a2 + 40), 0LL, 10);
         }
-        PostShellHookMessagesEx((LastWokenThread *)*(unsigned int *)(a2 + 32), *(_QWORD *)(a2 + 40), v6, v7);
+        PostShellHookMessagesEx((LastWokenThread *)*(unsigned int *)(a2 + 32), *(_QWORD *)(a2 + 40));
         goto LABEL_121;
       }
-      v32 = v31 - 1;
-      if ( v32 )
+      v27 = v26 - 1;
+      if ( v27 )
       {
-        if ( v32 != 1 )
+        if ( v27 != 1 )
         {
           goto LABEL_121;
         }
-        v33 = (_QWORD *)v9[17];
-        if ( !v33 )
+        v28 = (_QWORD *)v7[17];
+        if ( !v28 )
         {
-          v33 = (_QWORD *)v9[18];
-          if ( !v33 )
+          v28 = (_QWORD *)v7[18];
+          if ( !v28 )
           {
             goto LABEL_121;
           }
         }
-        v34 = (struct tagQ **)v33[2];
-        if ( (struct tagQ **)a1 != v34 )
+        v29 = (struct tagQ **)v28[2];
+        if ( (struct tagQ **)a1 != v29 )
         {
           PostEventMessageEx(
-            (struct tagTHREADINFO *)v34,
-            v34[58],
-            15LL,
+            (struct tagTHREADINFO *)v29,
+            v29[58],
+            0xFu,
             0LL,
             0,
             0LL,
@@ -458,92 +441,92 @@ LABEL_84:
             (ULONG *)(a2 + 144));
           goto LABEL_121;
         }
-        v35 = (unsigned __int64)(unsigned __int16)(*(_WORD *)(a2 + 40) - 165) << 16;
-        *(_QWORD *)(a2 + 40) = v35 | (unsigned __int16)GetMouseKeyFlags((__int64)v34[58]);
+        v30 = (unsigned __int64)(unsigned __int16)(*(_WORD *)(a2 + 40) - 165) << 16;
+        *(_QWORD *)(a2 + 40) = v30 | (unsigned __int16)GetMouseKeyFlags((__int64)v29[58]);
         tagTHREADINFO::UpdateInputSource(a1, a2 + 144);
-        Win32HM_LockIntoThread<0>(a1, (__int64)v33, BugCheckParameter3);
-        xxxSendMessage(v33, 793LL, *v33, *(_QWORD *)(a2 + 40));
+        Win32HM_LockIntoThread<0>(a1, (__int64)v28, BugCheckParameter3);
+        xxxSendMessage(v28, 793LL, *v28, *(_QWORD *)(a2 + 40));
         goto LABEL_23;
       }
-      v36 = *(_DWORD *)(a2 + 24);
-      v37 = 5LL;
-      if ( v36 == 5 )
+      v31 = *(_DWORD *)(a2 + 24);
+      v32 = 5LL;
+      if ( v31 == 5 )
       {
-        v38 = *(_DWORD *)(a2 + 40);
-        v36 = *(_DWORD *)(a2 + 32);
-        if ( v38 > 5 )
+        v33 = *(_DWORD *)(a2 + 40);
+        v31 = *(_DWORD *)(a2 + 32);
+        if ( v33 > 5 )
         {
-          v38 = 5;
+          v33 = 5;
         }
-        if ( !v38 )
+        if ( !v33 )
         {
           goto LABEL_48;
         }
       }
       else
       {
-        v38 = 1;
+        v33 = 1;
       }
-      v39 = (unsigned __int16)v36 | 0x10000;
+      v34 = (unsigned __int16)v31 | 0x10000;
       do
       {
-        UserSessionState = W32GetUserSessionState(v37, v5, v6, v7);
-        CUserPlaySound::PlaySync(*(CUserPlaySound **)(UserSessionState + 71816), v39);
-        --v38;
+        UserSessionState = W32GetUserSessionState(v32, v5);
+        CUserPlaySound::PlaySync(*(CUserPlaySound **)(UserSessionState + 71816), v34);
+        --v33;
       }
-      while ( v38 );
+      while ( v33 );
 LABEL_48:
-      xxxSoundSentry(v37, (__int64)v5, v6, v7);
+      xxxSoundSentry(v32, (__int64)v5);
       goto LABEL_121;
     }
-    v48 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-    v49 = v48;
-    if ( !v48 )
+    v41 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+    v42 = v41;
+    if ( !v41 )
     {
       goto LABEL_121;
     }
-    Win32HM_LockIntoThread<0>(a1, v48, BugCheckParameter3);
-    if ( (*(_BYTE *)(*(_QWORD *)(v49 + 40) + 31LL) & 0x10) != 0 )
+    Win32HM_LockIntoThread<0>(a1, v41, BugCheckParameter3);
+    if ( (*(_BYTE *)(*(_QWORD *)(v42 + 40) + 31LL) & 0x10) != 0 )
     {
       goto LABEL_23;
     }
-    SetVisible(v49, 1LL);
-    if ( (*(_BYTE *)(*(_QWORD *)(v49 + 40) + 31LL) & 0x20) != 0 )
+    SetVisible(v42, 1LL);
+    if ( (*(_BYTE *)(*(_QWORD *)(v42 + 40) + 31LL) & 0x20) != 0 )
     {
       goto LABEL_23;
     }
-    v50 = 1;
-    v51 = 7;
+    v43 = 1;
+    v44 = 7;
 LABEL_65:
-    xxxMinMaximize(v49, v51, v50);
+    xxxMinMaximize(v42, v44, v43);
     goto LABEL_23;
   }
-  if ( v8 != 8 )
+  if ( v6 != 8 )
   {
-    v10 = v8 - 1;
-    if ( v10 )
+    v8 = v6 - 1;
+    if ( v8 )
     {
-      v11 = v10 - 1;
-      if ( v11 )
+      v9 = v8 - 1;
+      if ( v9 )
       {
-        v12 = v11 - 1;
-        if ( v12 )
+        v10 = v9 - 1;
+        if ( v10 )
         {
-          v13 = v12 - 1;
-          if ( v13 )
+          v11 = v10 - 1;
+          if ( v11 )
           {
-            v14 = v13 - 1;
-            if ( v14 )
+            v12 = v11 - 1;
+            if ( v12 )
             {
-              v15 = v14 - 1;
-              if ( v15 )
+              v13 = v12 - 1;
+              if ( v13 )
               {
-                if ( v15 == 1 )
+                if ( v13 == 1 )
                 {
-                  v16 = (struct tagWND *)HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-                  if ( v16 )
+                  v14 = (struct tagWND *)HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+                  if ( v14 )
                   {
-                    PostTransformableMessage(v16, *(_DWORD *)(a2 + 24), *(_QWORD *)(a2 + 32), *(_QWORD *)(a2 + 40), 1);
+                    PostTransformableMessage(v14, *(_DWORD *)(a2 + 24), *(_QWORD *)(a2 + 32), *(_QWORD *)(a2 + 40), 1);
                   }
                 }
               }
@@ -559,56 +542,56 @@ LABEL_65:
           }
           else
           {
-            ProcessUpdateKeyStateEvent((__int64)v9, *(_QWORD *)(a2 + 32), *(_QWORD *)(a2 + 32) + 64LL);
+            ProcessUpdateKeyStateEvent((__int64)v7, *(_QWORD *)(a2 + 32), *(_QWORD *)(a2 + 32) + 64LL);
           }
         }
         else
         {
-          xxxProcessSetWindowPosEvent(*(_QWORD *)(a2 + 32), (__int64)v5, v6, v7);
+          xxxProcessSetWindowPosEvent(*(_QWORD *)(a2 + 32), (__int64)v5);
         }
         goto LABEL_121;
       }
-      v17 = v9[16];
-      if ( !v17 )
+      v15 = v7[16];
+      if ( !v15 )
+      {
+        goto LABEL_121;
+      }
+      Win32HM_LockIntoThread<0>(a1, v15, BugCheckParameter3);
+      xxxSendMessage(v7[16], 31LL, 0LL, 0LL);
+      SetWakeBit(a1, 2LL);
+    }
+    else
+    {
+      v17 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
+      v18 = (const struct tagWND *)v17;
+      if ( !v17 || *(char *)(*(_QWORD *)(v17 + 40) + 20LL) < 0 )
       {
         goto LABEL_121;
       }
       Win32HM_LockIntoThread<0>(a1, v17, BugCheckParameter3);
-      xxxSendMessage(v9[16], 31LL, 0LL, 0LL);
-      SetWakeBit(a1, 2LL, v18, v19);
-    }
-    else
-    {
-      v21 = HMValidateHandleNoSecure(*(_QWORD *)(a2 + 16), 1);
-      v22 = (const struct tagWND *)v21;
-      if ( !v21 || *(char *)(*(_QWORD *)(v21 + 40) + 20LL) < 0 )
-      {
-        goto LABEL_121;
-      }
-      Win32HM_LockIntoThread<0>(a1, v21, BugCheckParameter3);
-      xxxProcessShowWindowEvent(v22, *(_DWORD *)(a2 + 24), *(_QWORD *)(a2 + 32), *(_QWORD *)(a2 + 40));
+      xxxProcessShowWindowEvent(v18, *(_DWORD *)(a2 + 24), *(_QWORD *)(a2 + 32), *(_QWORD *)(a2 + 40));
     }
 LABEL_23:
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v20);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v16);
     goto LABEL_121;
   }
-  v23 = (struct tagWND *)HMValidateHandleNoSecure(*(_QWORD *)(a2 + 32), 1);
-  v24 = v23;
-  if ( v23 )
+  v19 = (struct tagWND *)HMValidateHandleNoSecure(*(_QWORD *)(a2 + 32), 1);
+  v20 = v19;
+  if ( v19 )
   {
-    if ( *(char *)(*((_QWORD *)v23 + 5) + 19LL) < 0 )
+    if ( *(char *)(*((_QWORD *)v19 + 5) + 19LL) < 0 )
     {
-      Win32HM_LockIntoThread<0>(a1, (__int64)v23, BugCheckParameter3);
-      xxxFreeWindow((struct tagTHREADINFO *)a1, v24, (__int64)BugCheckParameter3, v25);
-      Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, v26);
+      Win32HM_LockIntoThread<0>(a1, (__int64)v19, BugCheckParameter3);
+      xxxFreeWindow((struct tagTHREADINFO *)a1, v20, BugCheckParameter3);
+      Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, v21);
     }
     else
     {
-      xxxDestroyWindow(v23);
+      xxxDestroyWindow(v19);
     }
   }
 LABEL_121:
   result = PtiCurrent();
-  *((_QWORD *)result + 47) = v106[0];
+  *((_QWORD *)result + 47) = v89[0];
   return result;
 }

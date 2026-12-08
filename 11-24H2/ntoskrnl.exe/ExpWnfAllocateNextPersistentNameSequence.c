@@ -51,7 +51,7 @@ __int64 __fastcall ExpWnfAllocateNextPersistentNameSequence(_EJOB *a1, unsigned 
   {
     goto LABEL_34;
   }
-  v7 = KeAbPreAcquire((__int64)CurrentServerSiloGlobals + 912, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)CurrentServerSiloGlobals + 912, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)CurrentServerSiloGlobals + 228, 0LL) )
   {
@@ -102,7 +102,7 @@ LABEL_13:
       }
       if ( !v3 )
       {
-        v11 = KeAbPreAcquire((__int64)CurrentServerSiloGlobals + 912, 0LL, 0LL);
+        v11 = KeAbPreAcquire((__int64)CurrentServerSiloGlobals + 912, 0LL);
         v12 = v11;
         if ( _interlockedbittestandset64((volatile signed __int32 *)CurrentServerSiloGlobals + 228, 0LL) )
         {

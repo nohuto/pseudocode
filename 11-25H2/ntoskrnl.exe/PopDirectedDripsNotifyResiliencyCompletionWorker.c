@@ -21,7 +21,7 @@ __int64 __fastcall PopDirectedDripsNotifyResiliencyCompletionWorker(__int64 a1)
 
   v1 = (unsigned __int64 *)(a1 + 160);
   v3 = 0;
-  v4 = KeAbPreAcquire(a1 + 160, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a1 + 160, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {

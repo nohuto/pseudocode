@@ -10,8 +10,6 @@
 void __fastcall UdpSetSockOptEndpointSetSessionInfoComplete(_QWORD *P, int a2)
 {
   __int64 v3; // rbx
-  __int64 v4; // rdx
-  __int64 v5; // r8
 
   if ( a2 >= 0 )
   {
@@ -28,7 +26,7 @@ void __fastcall UdpSetSockOptEndpointSetSessionInfoComplete(_QWORD *P, int a2)
     else
     {
       *(_QWORD *)(v3 + 200) = 0LL;
-      UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v3 + 200), v4, v5);
+      UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v3 + 200));
     }
   }
   ExFreePoolWithTag(P, 'WEdU');

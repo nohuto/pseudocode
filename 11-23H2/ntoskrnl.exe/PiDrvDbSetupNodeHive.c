@@ -24,17 +24,15 @@
 __int64 __fastcall PiDrvDbSetupNodeHive(__int64 a1, const WCHAR *a2)
 {
   char v3; // r12
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  _DWORD *v7; // rsi
+  _DWORD *v5; // rsi
   int appended; // ebx
-  NTSTATUS v9; // eax
+  NTSTATUS v7; // eax
   unsigned __int16 Length; // r14
   unsigned __int16 i; // cx
+  __int64 v11; // r14
+  unsigned __int16 v12; // bx
   __int64 v13; // r14
-  unsigned __int16 v14; // bx
-  __int64 v15; // r14
-  int v16; // eax
+  int v14; // eax
   UNICODE_STRING Destination; // [rsp+58h] [rbp-39h] BYREF
   UNICODE_STRING UnicodeString; // [rsp+68h] [rbp-29h] BYREF
   UNICODE_STRING String1; // [rsp+78h] [rbp-19h] BYREF
@@ -64,10 +62,10 @@ __int64 __fastcall PiDrvDbSetupNodeHive(__int64 a1, const WCHAR *a2)
     {
       goto LABEL_14;
     }
-    v7 = (_DWORD *)(a1 + 64);
+    v5 = (_DWORD *)(a1 + 64);
     goto LABEL_8;
   }
-  v7 = (_DWORD *)(a1 + 64);
+  v5 = (_DWORD *)(a1 + 64);
   if ( (*(_DWORD *)(a1 + 64) & 8) == 0 )
   {
     Destination.Length = 0;
@@ -90,11 +88,11 @@ __int64 __fastcall PiDrvDbSetupNodeHive(__int64 a1, const WCHAR *a2)
       ObjectAttributes.RootDirectory = 0LL;
       ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
       *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
-      v9 = ZwOpenKey(&KeyHandle, KEY_ALL_ACCESS, &ObjectAttributes);
-      appended = v9;
-      if ( v9 != STATUS_OBJECT_NAME_NOT_FOUND )
+      v7 = ZwOpenKey(&KeyHandle, KEY_ALL_ACCESS, &ObjectAttributes);
+      appended = v7;
+      if ( v7 != STATUS_OBJECT_NAME_NOT_FOUND )
       {
-        if ( v9 < 0 )
+        if ( v7 < 0 )
         {
           goto LABEL_14;
         }
@@ -114,7 +112,7 @@ LABEL_8:
             0);
         }
         appended = PiDrvDbResolveNodeFilePaths(a1, (__int64)KeyHandle);
-        if ( appended >= 0 && (*v7 & 8) != 0 )
+        if ( appended >= 0 && (*v5 & 8) != 0 )
         {
           appended = PiDrvDbOverlayNodeHive(a1, a2, (__int64)KeyHandle);
         }
@@ -128,7 +126,7 @@ LABEL_21:
     appended = -1073741670;
     goto LABEL_14;
   }
-  if ( !(unsigned __int8)CmIsStateSeparationEnabled(v6, v5) )
+  if ( !CmIsStateSeparationEnabled() )
   {
     goto LABEL_46;
   }
@@ -167,31 +165,31 @@ LABEL_21:
         goto LABEL_14;
       }
       RtlInitUnicodeString(&String1, L"DRIVERS");
-      v13 = String1.Length;
-      v14 = Destination.Length;
+      v11 = String1.Length;
+      v12 = Destination.Length;
       if ( Destination.Length > (unsigned __int64)String1.Length + 2 )
       {
         if ( RtlSuffixUnicodeString(&String1, &Destination, 1u) )
         {
-          v14 = Destination.Length;
-          if ( Destination.Buffer[(((unsigned __int64)Destination.Length - v13) >> 1) - 1] != 92 )
+          v12 = Destination.Length;
+          if ( Destination.Buffer[(((unsigned __int64)Destination.Length - v11) >> 1) - 1] != 92 )
           {
-            Destination.Length -= v13;
+            Destination.Length -= v11;
             goto LABEL_40;
           }
         }
         else
         {
-          v14 = Destination.Length;
+          v12 = Destination.Length;
         }
       }
       RtlInitUnicodeString(&String1, L"SYSTEM");
-      v15 = String1.Length;
-      if ( v14 > (unsigned __int64)String1.Length + 2
+      v13 = String1.Length;
+      if ( v12 > (unsigned __int64)String1.Length + 2
         && RtlSuffixUnicodeString(&String1, &Destination, 1u)
-        && Destination.Buffer[(((unsigned __int64)Destination.Length - v15) >> 1) - 1] != 92 )
+        && Destination.Buffer[(((unsigned __int64)Destination.Length - v13) >> 1) - 1] != 92 )
       {
-        Destination.Length -= v15;
+        Destination.Length -= v13;
       }
 LABEL_40:
       appended = RtlAppendUnicodeStringToString(&Destination, &DestinationString);
@@ -199,11 +197,11 @@ LABEL_40:
       {
         goto LABEL_14;
       }
-      v16 = PiDrvDbLoadHive(&Destination, &UnicodeString, 0x2000, &KeyHandle);
-      appended = v16;
-      if ( v16 != -1073741772 )
+      v14 = PiDrvDbLoadHive(&Destination, &UnicodeString, 0x2000, &KeyHandle);
+      appended = v14;
+      if ( v14 != -1073741772 )
       {
-        if ( v16 < 0 )
+        if ( v14 < 0 )
         {
           goto LABEL_14;
         }

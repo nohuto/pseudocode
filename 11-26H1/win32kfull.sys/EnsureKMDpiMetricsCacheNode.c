@@ -6,30 +6,39 @@
  *     <none>
  */
 
-struct tagDpiKMMetricsCacheNode *__fastcall EnsureKMDpiMetricsCacheNode(int a1)
+struct tagDpiKMMetricsCacheNode *__fastcall EnsureKMDpiMetricsCacheNode(__int64 a1, __int64 a2)
 {
-  unsigned __int16 *v2; // rbx
+  int v2; // edi
+  unsigned __int16 *v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  unsigned __int16 *v7; // rbx
   const wchar_t *i; // r8
-  __int64 v5; // rax
+  unsigned __int16 *v10; // rax
+  __int64 v11; // rcx
+  __int64 v12; // rdx
 
-  if ( *(_QWORD *)(W32GetUserSessionState() + 67400) && **(unsigned __int16 **)(W32GetUserSessionState() + 67400) == a1 )
+  v2 = a1;
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 67400)
+    && (v3 = *(unsigned __int16 **)(W32GetUserSessionState(v4, v3) + 67400), *v3 == v2) )
   {
-    v2 = *(unsigned __int16 **)(W32GetUserSessionState() + 67400);
+    v7 = *(unsigned __int16 **)(W32GetUserSessionState(v4, v3) + 67400);
 LABEL_4:
-    if ( v2 )
+    if ( v7 )
     {
       goto LABEL_5;
     }
   }
   else
   {
-    v2 = *(unsigned __int16 **)(W32GetUserSessionState() + 67392);
-    if ( v2 )
+    v7 = *(unsigned __int16 **)(W32GetUserSessionState(v4, v3) + 67392);
+    if ( v7 )
     {
-      while ( *v2 != a1 )
+      while ( *v7 != v2 )
       {
-        v2 = (unsigned __int16 *)*((_QWORD *)v2 + 1);
-        if ( !v2 )
+        v7 = (unsigned __int16 *)*((_QWORD *)v7 + 1);
+        if ( !v7 )
         {
           goto LABEL_4;
         }
@@ -39,25 +48,28 @@ LABEL_4:
   }
   for ( i = L"d"; (__int64)i < (__int64)DesktopScaleFactorCutoffs; i += 2 )
   {
-    if ( (96 * *(_DWORD *)i + 50) / 0x64u == a1 )
+    v6 = (unsigned int)(96 * *(_DWORD *)i + 50);
+    v5 = (unsigned int)v6 / 0x64;
+    if ( (_DWORD)v5 == v2 )
     {
-      v5 = Win32AllocPoolZInit(96LL, 1768973397LL);
-      v2 = (unsigned __int16 *)v5;
-      if ( v5 )
+      v10 = (unsigned __int16 *)Win32AllocPoolZInit(96LL, 1768973397LL);
+      v7 = v10;
+      if ( v10 )
       {
-        *(_WORD *)v5 = a1;
-        *(_WORD *)(v5 + 2) = 1;
-        *(_QWORD *)(v5 + 8) = *(_QWORD *)(W32GetUserSessionState() + 67392);
-        *(_QWORD *)(W32GetUserSessionState() + 67392) = v2;
+        *v10 = v2;
+        v10[1] = 1;
+        v11 = *(_QWORD *)(W32GetUserSessionState(v6, v5) + 67392);
+        *((_QWORD *)v7 + 1) = v11;
+        *(_QWORD *)(W32GetUserSessionState(v11, v12) + 67392) = v7;
         goto LABEL_5;
       }
       break;
     }
   }
-  if ( v2 )
+  if ( v7 )
   {
 LABEL_5:
-    *(_QWORD *)(W32GetUserSessionState() + 67400) = v2;
+    *(_QWORD *)(W32GetUserSessionState(v6, v5) + 67400) = v7;
   }
-  return (struct tagDpiKMMetricsCacheNode *)v2;
+  return (struct tagDpiKMMetricsCacheNode *)v7;
 }

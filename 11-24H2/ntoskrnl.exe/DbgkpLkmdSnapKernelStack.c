@@ -63,7 +63,7 @@ __int64 __fastcall DbgkpLkmdSnapKernelStack(__int64 a1, __int64 a2, __int64 a3, 
     memset_0(v20, 0, 0x40uLL);
     v22 = *((_QWORD *)v11 + 31);
     v21 = *((_QWORD *)v11 + 20);
-    DbgkpLkmdSnapDataEx(a1, (__int64)v20, 64LL, 5LL, v10 - 64, 0LL);
+    DbgkpLkmdSnapDataEx(a1);
     *v6 = v10 - 64;
     *(_BYTE *)(a3 + 388) = -1;
   }

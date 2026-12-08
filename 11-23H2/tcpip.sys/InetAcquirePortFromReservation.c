@@ -32,7 +32,7 @@ __int64 __fastcall InetAcquirePortFromReservation(
   v14 = __ROR2__(*a6, 8);
   KeEnterCriticalRegion();
   ExAcquireResourceExclusiveLite(Resource, 1u);
-  v15 = VerifyAccessToPortReservationUnderLock((__int64)Resource, a2, (__int64)a4);
+  v15 = VerifyAccessToPortReservationUnderLock((__int64)Resource, a2);
   if ( v15 >= 0 )
   {
     Exclusion = FindExclusion((__int64 *)Resource[1].SharedWaiters, a2);

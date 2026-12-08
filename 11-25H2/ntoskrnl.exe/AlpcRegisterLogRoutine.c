@@ -30,7 +30,7 @@ __int64 AlpcRegisterLogRoutine()
     return 3221225626LL;
   }
   Pool2[2] = EtwpTraceALPC;
-  v4 = KeAbPreAcquire((__int64)&AlpcpLogLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&AlpcpLogLock, 0LL);
   v5 = _interlockedbittestandset64((volatile signed __int32 *)&AlpcpLogLock, 0LL);
   v6 = v4;
   if ( v5 )

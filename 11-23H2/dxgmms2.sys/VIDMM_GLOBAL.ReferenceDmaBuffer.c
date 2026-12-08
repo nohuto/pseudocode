@@ -65,82 +65,86 @@ __int64 __fastcall VIDMM_GLOBAL::ReferenceDmaBuffer(
   __int64 v41; // rdi
   __int64 v42; // rcx
   __int64 v43; // r8
-  __int64 v44; // rcx
-  __int64 v45; // rax
-  struct VIDMM_ALLOC *v46; // rsi
-  __int64 v47; // rcx
-  __int64 v48; // r8
-  int v49; // eax
-  _DWORD *v50; // rdx
-  int v51; // r14d
-  __int64 v52; // rcx
-  int v53; // eax
-  LONGLONG v54; // rdx
-  __int64 v55; // rdi
-  unsigned int v56; // edi
-  __int64 v58; // rcx
-  __int64 v59; // rax
-  union _LARGE_INTEGER v60; // r12
-  union _LARGE_INTEGER v61; // r14
-  __int64 v62; // r15
+  struct VIDMM_SEGMENT *v44; // rax
+  __int64 v45; // rcx
+  __int64 v46; // rax
+  struct VIDMM_ALLOC *v47; // rsi
+  __int64 v48; // rcx
+  __int64 v49; // r8
+  int v50; // eax
+  _DWORD *v51; // rdx
+  int v52; // r14d
+  __int64 v53; // rcx
+  int v54; // eax
+  LONGLONG v55; // rdx
+  __int64 v56; // rdi
+  unsigned int v57; // edi
+  __int64 v59; // rcx
+  __int64 v60; // rax
+  union _LARGE_INTEGER v61; // r12
+  union _LARGE_INTEGER v62; // r14
+  __int64 v63; // r15
   __int64 j; // rsi
-  __int64 v64; // rdx
-  __int64 v65; // r8
-  int *v66; // r9
-  signed __int32 v67[8]; // [rsp+0h] [rbp-398h] BYREF
-  __int64 v68; // [rsp+28h] [rbp-370h]
-  unsigned int v69; // [rsp+50h] [rbp-348h]
-  int v70; // [rsp+54h] [rbp-344h]
-  struct VIDMM_ALLOC *v71; // [rsp+58h] [rbp-340h]
-  unsigned __int64 *v72; // [rsp+60h] [rbp-338h]
-  VIDMM_SEGMENT *v73; // [rsp+68h] [rbp-330h]
-  union _LARGE_INTEGER v74; // [rsp+70h] [rbp-328h]
-  unsigned int v75; // [rsp+78h] [rbp-320h]
-  struct VIDMM_ALLOC *v76; // [rsp+80h] [rbp-318h]
-  struct _D3DDDI_ALLOCATIONLIST *v77; // [rsp+88h] [rbp-310h]
+  __int64 v65; // rdx
+  __int64 v66; // r8
+  int *v67; // r9
+  signed __int32 v68[8]; // [rsp+0h] [rbp-398h] BYREF
+  unsigned __int64 v69; // [rsp+20h] [rbp-378h]
+  __int64 v70; // [rsp+28h] [rbp-370h]
+  struct VIDMM_SEGMENT *v71; // [rsp+30h] [rbp-368h]
+  unsigned __int8 v72[8]; // [rsp+38h] [rbp-360h]
+  unsigned int v73; // [rsp+50h] [rbp-348h]
+  int v74; // [rsp+54h] [rbp-344h]
+  struct VIDMM_ALLOC *v75; // [rsp+58h] [rbp-340h]
+  unsigned __int64 *v76; // [rsp+60h] [rbp-338h]
+  VIDMM_SEGMENT *v77; // [rsp+68h] [rbp-330h]
+  union _LARGE_INTEGER v78; // [rsp+70h] [rbp-328h]
+  unsigned int v79; // [rsp+78h] [rbp-320h]
+  struct VIDMM_ALLOC *v80; // [rsp+80h] [rbp-318h]
+  struct _D3DDDI_ALLOCATIONLIST *v81; // [rsp+88h] [rbp-310h]
   struct VIDMM_ALLOC **QuadPart; // [rsp+90h] [rbp-308h]
-  struct VIDMM_ALLOC *v79; // [rsp+98h] [rbp-300h]
-  struct _D3DDDI_ALLOCATIONLIST *v80; // [rsp+A0h] [rbp-2F8h]
-  unsigned int *v81; // [rsp+A8h] [rbp-2F0h]
-  __int64 v82; // [rsp+B0h] [rbp-2E8h]
-  struct _VIDMM_PRIMARIES_REFERENCES *v83; // [rsp+B8h] [rbp-2E0h]
-  union _LARGE_INTEGER *v84; // [rsp+C0h] [rbp-2D8h]
-  struct DXGALLOCATION **v85; // [rsp+C8h] [rbp-2D0h]
-  __int64 v86; // [rsp+D0h] [rbp-2C8h]
+  struct VIDMM_ALLOC *v83; // [rsp+98h] [rbp-300h]
+  struct _D3DDDI_ALLOCATIONLIST *v84; // [rsp+A0h] [rbp-2F8h]
+  unsigned int *v85; // [rsp+A8h] [rbp-2F0h]
+  __int64 v86; // [rsp+B0h] [rbp-2E8h]
+  struct _VIDMM_PRIMARIES_REFERENCES *v87; // [rsp+B8h] [rbp-2E0h]
+  union _LARGE_INTEGER *v88; // [rsp+C0h] [rbp-2D8h]
+  struct DXGALLOCATION **v89; // [rsp+C8h] [rbp-2D0h]
+  __int64 v90; // [rsp+D0h] [rbp-2C8h]
   struct DXGPROCESS *Current; // [rsp+D8h] [rbp-2C0h]
-  VIDMM_SEGMENT *v88; // [rsp+E0h] [rbp-2B8h]
-  __int64 v89; // [rsp+E8h] [rbp-2B0h]
-  char *v90; // [rsp+F0h] [rbp-2A8h]
-  struct VIDMM_ALLOC **v91; // [rsp+F8h] [rbp-2A0h]
-  unsigned __int64 *v92; // [rsp+100h] [rbp-298h]
-  char *v93; // [rsp+108h] [rbp-290h]
-  PRKPROCESS *v94; // [rsp+110h] [rbp-288h]
+  VIDMM_SEGMENT *v92; // [rsp+E0h] [rbp-2B8h]
+  __int64 v93; // [rsp+E8h] [rbp-2B0h]
+  char *v94; // [rsp+F0h] [rbp-2A8h]
+  struct VIDMM_ALLOC **v95; // [rsp+F8h] [rbp-2A0h]
+  unsigned __int64 *v96; // [rsp+100h] [rbp-298h]
+  char *v97; // [rsp+108h] [rbp-290h]
+  PRKPROCESS *v98; // [rsp+110h] [rbp-288h]
   _KAPC_STATE ApcState; // [rsp+118h] [rbp-280h] BYREF
-  _BYTE v96[512]; // [rsp+150h] [rbp-248h] BYREF
+  _BYTE v100[512]; // [rsp+150h] [rbp-248h] BYREF
 
-  v75 = a4;
-  v80 = a3;
-  v81 = a7;
-  v84 = a8;
+  v79 = a4;
+  v84 = a3;
+  v85 = a7;
+  v88 = a8;
   p_QuadPart = (unsigned __int64 *)&a9->QuadPart;
-  v72 = (unsigned __int64 *)&a9->QuadPart;
-  v92 = (unsigned __int64 *)&a9->QuadPart;
-  v91 = a10;
-  v83 = a11;
-  v85 = a12;
-  v69 = 0;
+  v76 = (unsigned __int64 *)&a9->QuadPart;
+  v96 = (unsigned __int64 *)&a9->QuadPart;
+  v95 = a10;
+  v87 = a11;
+  v89 = a12;
+  v73 = 0;
   QuadPart = (struct VIDMM_ALLOC **)a2[13].QuadPart;
-  v74 = a2[14];
+  v78 = a2[14];
   Current = DXGPROCESS::GetCurrent();
-  v86 = *(_QWORD *)(a2[17].QuadPart + 16);
+  v90 = *(_QWORD *)(a2[17].QuadPart + 16);
   if ( a9 )
   {
     *a9 = a2[12];
   }
   *a10 = 0LL;
   ++*((_DWORD *)this + 1798);
-  v15 = v75;
-  *((_DWORD *)this + 1799) += v75;
+  v15 = v79;
+  *((_DWORD *)this + 1799) += v79;
   v16 = *((_DWORD *)this + 1800);
   if ( v15 > v16 )
   {
@@ -149,20 +153,20 @@ __int64 __fastcall VIDMM_GLOBAL::ReferenceDmaBuffer(
   *((_DWORD *)this + 1800) = v16;
   a2[3].HighPart |= 4u;
   v17 = *(union _LARGE_INTEGER *)(*(_QWORD *)a2[17].QuadPart + 40LL);
-  _InterlockedOr(v67, 0);
+  _InterlockedOr(v68, 0);
   a2[19] = v17;
   *(_DWORD *)a11 = 0;
-  v82 = 0LL;
-  v79 = 0LL;
+  v86 = 0LL;
+  v83 = 0LL;
   v18 = 0;
-  v69 = 0;
+  v73 = 0;
   v19 = 1;
   v20 = QuadPart;
-  v21 = v74;
-  v22 = v80;
+  v21 = v78;
+  v22 = v84;
   while ( 1 )
   {
-    v77 = v22;
+    v81 = v22;
     if ( v18 >= v15 )
     {
       break;
@@ -175,12 +179,12 @@ __int64 __fastcall VIDMM_GLOBAL::ReferenceDmaBuffer(
       *(_QWORD *)(v21.QuadPart + 16) = 0LL;
       goto LABEL_43;
     }
-    v23 = v85[v18];
+    v23 = v89[v18];
     if ( !v23 )
     {
       WdLogSingleEntry2(2LL, v22->hAllocation, v18);
       v40 = -1071775468;
-      v70 = -1071775468;
+      v74 = -1071775468;
 LABEL_125:
       if ( !p_QuadPart && v18 )
       {
@@ -197,80 +201,72 @@ LABEL_125:
       return v40;
     }
     v24 = (struct VIDMM_ALLOC *)*((_QWORD *)v23 + 3);
-    v71 = v24;
-    v76 = v24;
+    v75 = v24;
+    v80 = v24;
     v25 = **(_QWORD **)v24;
     v26 = *(_DWORD **)(v25 + 552);
     v27 = *v26 >> 14;
     if ( (*v26 & 0x4000) != 0 )
     {
-      v27 = (__int64)v79;
-      if ( v79 || (v22->Value & 1) == 0 )
+      v27 = (__int64)v83;
+      if ( v83 || (v22->Value & 1) == 0 )
       {
-        WdLogSingleEntry3(v19, (__int64)v24, (__int64)v79, v22->Value & 1);
-        DxgkLogInternalTriageEvent(
-          (__int64)v79,
-          0x40000LL,
-          (__int64)v71,
-          (__int64)L"Driver must reference only a single, writeable history buffer. Alloc:%I64X, CurrentHistoryBuffer:%I64"
-                    "X, Writeable:%d\n",
-          (__int64)v71,
-          (__int64)v79,
-          v77->Value & 1,
-          0LL);
+        WdLogSingleEntry3(v19, (__int64)v24, (__int64)v83, v22->Value & 1);
+        v44 = (struct VIDMM_SEGMENT *)(v81->Value & 1);
+        *(_QWORD *)v72 = 0LL;
+        v71 = v44;
+        v70 = (__int64)v83;
+        v69 = (unsigned __int64)v75;
+        DxgkLogInternalTriageEvent((__int64)v83, 0x40000LL, (__int64)v75);
         v40 = -1071775482;
-        v70 = -1071775482;
-        p_QuadPart = v72;
+        v74 = -1071775482;
+        p_QuadPart = v76;
         goto LABEL_125;
       }
-      v79 = v24;
+      v83 = v24;
     }
     if ( *(_BYTE *)(v25 + 81) )
     {
       if ( g_IsInternalReleaseOrDbg )
       {
         WdLogNewEntry5_WdTrace(v27);
-        v45 = WdLogNewEntry5_WdTrace(v44);
-        *(_QWORD *)(v45 + 24) = a2;
-        *(_QWORD *)(v45 + 32) = v71;
+        v46 = WdLogNewEntry5_WdTrace(v45);
+        *(_QWORD *)(v46 + 24) = a2;
+        *(_QWORD *)(v46 + 32) = v75;
       }
       v40 = -1071775482;
-      v70 = -1071775482;
-      p_QuadPart = v72;
+      v74 = -1071775482;
+      p_QuadPart = v76;
       goto LABEL_125;
     }
-    v90 = (char *)v24 + 8;
-    if ( *((_QWORD *)v24 + 1) != v86 && (*((_DWORD *)Current + 106) & 0x100) == 0 )
+    v94 = (char *)v24 + 8;
+    if ( *((_QWORD *)v24 + 1) != v90 && (*((_DWORD *)Current + 106) & 0x100) == 0 )
     {
-      WdLogSingleEntry4(2LL, v86, (__int64)v24, v18, *((_QWORD *)v24 + 1));
+      WdLogSingleEntry4(2LL, v90, (__int64)v24, v18, *((_QWORD *)v24 + 1));
       v40 = -1071775467;
-      v70 = -1071775467;
-      p_QuadPart = v72;
+      v74 = -1071775467;
+      p_QuadPart = v76;
       goto LABEL_125;
     }
     if ( *(_WORD *)(*((_QWORD *)v24 + 12) + 4LL) && a5 )
     {
       if ( DxgkVidMmAllowFailOnOfferReclaimErrors() )
       {
-        v46 = v71;
-        WdLogSingleEntry2(1LL, (__int64)a2, (__int64)v71);
-        DxgkLogInternalTriageEvent(
-          v47,
-          0x40000LL,
-          v48,
-          (__int64)L"DMA buffer 0x%p references an allocation 0x%p that is offered.\n",
-          (__int64)a2,
-          (__int64)v46,
-          0LL,
-          0LL);
+        v47 = v75;
+        WdLogSingleEntry2(1LL, (__int64)a2, (__int64)v75);
+        *(_QWORD *)v72 = 0LL;
+        v71 = 0LL;
+        v70 = (__int64)v47;
+        v69 = (unsigned __int64)a2;
+        DxgkLogInternalTriageEvent(v48, 0x40000LL, v49);
         v40 = -1071775466;
-        v70 = -1071775466;
-        p_QuadPart = v72;
+        v74 = -1071775466;
+        p_QuadPart = v76;
         goto LABEL_125;
       }
-      WdLogSingleEntry2(2LL, (__int64)a2, (__int64)v71);
-      v24 = v71;
-      v22 = v77;
+      WdLogSingleEntry2(2LL, (__int64)a2, (__int64)v75);
+      v24 = v75;
+      v22 = v81;
       v19 = 1;
     }
     *v20 = v24;
@@ -278,10 +274,10 @@ LABEL_125:
     if ( (v22->Value & 1) != 0 && *((_BYTE *)v24 + 24) && *(int *)(*((_QWORD *)this + 3) + 2552LL) >= 4608 )
     {
       WdLogSingleEntry0(3LL);
-      WdLogSingleEntry2(3LL, (__int64)a2, (__int64)v71);
+      WdLogSingleEntry2(3LL, (__int64)a2, (__int64)v75);
       v40 = -1073741790;
-      v70 = -1073741790;
-      p_QuadPart = v72;
+      v74 = -1073741790;
+      p_QuadPart = v76;
       goto LABEL_125;
     }
     v28 = (_DWORD *)(v21.QuadPart + 8);
@@ -292,39 +288,39 @@ LABEL_125:
     }
     if ( (*v28 & 1) != 0 && (**(_DWORD **)(v25 + 552) & 0x200000) != 0 )
     {
-      *((_DWORD *)v83 + 34) |= 1u;
+      *((_DWORD *)v87 + 34) |= 1u;
     }
     if ( (*v28 & 1) != 0
       && ((**(_DWORD **)(v25 + 552) >> 23) | ((unsigned __int16)**(_DWORD **)(v25 + 552) | (unsigned __int16)((unsigned int)(**(_DWORD **)(v25 + 552) | (**(_DWORD **)(v25 + 552) >> 11)) >> 11)) & 0x100u) >= 0x100 )
     {
-      v36 = v83;
-      if ( *(_DWORD *)v83 >= 0x10u )
+      v36 = v87;
+      if ( *(_DWORD *)v87 >= 0x10u )
       {
         ++*((_DWORD *)this + 1808);
       }
       else
       {
-        v93 = (char *)v24 + 104;
+        v97 = (char *)v24 + 104;
         _InterlockedIncrement((volatile signed __int32 *)v24 + 26);
         v37 = *(unsigned int *)v36;
-        v24 = v76;
-        v71 = v76;
-        *((_QWORD *)v36 + v37 + 1) = v76;
-        v21 = v74;
+        v24 = v80;
+        v75 = v80;
+        *((_QWORD *)v36 + v37 + 1) = v80;
+        v21 = v78;
       }
       ++*(_DWORD *)v36;
     }
-    v73 = *(VIDMM_SEGMENT **)(v25 + 120);
-    v29 = v72;
-    if ( v72 )
+    v77 = *(VIDMM_SEGMENT **)(v25 + 120);
+    v29 = v76;
+    if ( v76 )
     {
       goto LABEL_23;
     }
-    if ( !v73 || (*((_DWORD *)this + 1764) & 0x40) != 0 )
+    if ( !v77 || (*((_DWORD *)this + 1764) & 0x40) != 0 )
     {
-      v24 = v76;
-      v71 = v76;
-      v21 = v74;
+      v24 = v80;
+      v75 = v80;
+      v21 = v78;
 LABEL_23:
       ++*((_DWORD *)this + 1806);
       *v28 &= 0xFFFFFFC1;
@@ -347,7 +343,7 @@ LABEL_23:
           }
           v32 = 0LL;
 LABEL_29:
-          v89 = v32;
+          v93 = v32;
         }
         *(_QWORD *)(v21.QuadPart + 16) = v32;
       }
@@ -361,20 +357,20 @@ LABEL_29:
         && (*(_BYTE *)(v25 + 82) || (*(_DWORD *)(v25 + 68) & 0x400) != 0) )
       {
         DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)(v25 + 296));
-        v82 = v25;
+        v86 = v25;
         if ( !VidMmGetFullMDL((struct _VIDMM_GLOBAL_ALLOC *)v25, 0LL)
           && !*(_QWORD *)(v25 + 120)
           && (**(_DWORD **)(v25 + 552) & 0x40000000) == 0
           && (int)VIDMM_GLOBAL::ChargePinnedBackingStore(this, *(_QWORD *)(v25 + 8)) >= 0 )
         {
-          v51 = 0;
+          v52 = 0;
           memset(&ApcState, 0, sizeof(ApcState));
-          v52 = *(_QWORD *)(v25 + 88);
-          if ( v52 )
+          v53 = *(_QWORD *)(v25 + 88);
+          if ( v53 )
           {
-            v94 = *(PRKPROCESS **)(v52 + 8);
-            KeStackAttachProcess(*v94, &ApcState);
-            v51 = 1;
+            v98 = *(PRKPROCESS **)(v53 + 8);
+            KeStackAttachProcess(*v98, &ApcState);
+            v52 = 1;
           }
           if ( (int)VIDMM_GLOBAL::ProbeAndLockAllocation(
                       (union _LARGE_INTEGER **)this,
@@ -382,7 +378,7 @@ LABEL_29:
                       (struct _VIDMM_GLOBAL_ALLOC *)v25,
                       0LL,
                       *(_QWORD *)(v25 + 8),
-                      (enum _LOCK_OPERATION)v68,
+                      (enum _LOCK_OPERATION)v70,
                       0LL,
                       0) < 0 )
           {
@@ -394,56 +390,52 @@ LABEL_29:
             VidMmiAddProbeAndLockReference((struct _VIDMM_GLOBAL_ALLOC *)v25);
             *(_DWORD *)(v25 + 76) |= 2u;
           }
-          if ( v51 )
+          if ( v52 )
           {
             KeUnstackDetachProcess(&ApcState);
           }
         }
-        v82 = 0LL;
+        v86 = 0LL;
         DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v25 + 296));
-        v22 = v77;
+        v22 = v81;
         v19 = 1;
       }
-      v33 = v71;
+      v33 = v75;
       goto LABEL_37;
     }
     ++*((_DWORD *)this + 1805);
-    v49 = VIDMM_SEGMENT::DriverId(v73);
-    *v50 ^= (*v50 ^ (2 * v49)) & 0x3E;
-    v88 = v73;
-    *(_QWORD *)(v74.QuadPart + 16) = *(_QWORD *)(v25 + 128) + *((_QWORD *)v73 + 3);
-    v33 = v76;
+    v50 = VIDMM_SEGMENT::DriverId(v77);
+    *v51 ^= (*v51 ^ (2 * v50)) & 0x3E;
+    v92 = v77;
+    *(_QWORD *)(v78.QuadPart + 16) = *(_QWORD *)(v25 + 128) + *((_QWORD *)v77 + 3);
+    v33 = v80;
 LABEL_37:
-    p_QuadPart = v72;
-    if ( !v72 )
+    p_QuadPart = v76;
+    if ( !v76 )
     {
       VIDMM_GLOBAL::AddDMAReferences(v33, a6);
-      v22 = v77;
+      v22 = v81;
       v19 = 1;
     }
-    v34 = v76;
+    v34 = v80;
     if ( !*((_DWORD *)v33 + 42)
-      && (*((_BYTE *)v76 + 25) & 1) == 0
+      && (*((_BYTE *)v80 + 25) & 1) == 0
       && ((*((_BYTE *)this + 40936) & 0x10) == 0 || (*(_DWORD *)(*((_QWORD *)this + 3) + 436LL) & 0x10) == 0) )
     {
-      WdLogSingleEntry1(v19, (__int64)v76);
-      DxgkLogInternalTriageEvent(
-        v38,
-        0x40000LL,
-        v39,
-        (__int64)L"Failed to reference DMA buffer: Allocation is not requested to be resident. Alloc=0x%p",
-        (__int64)v34,
-        0LL,
-        0LL,
-        0LL);
+      WdLogSingleEntry1(v19, (__int64)v80);
+      *(_QWORD *)v72 = 0LL;
+      v71 = 0LL;
+      v70 = 0LL;
+      v69 = (unsigned __int64)v34;
+      DxgkLogInternalTriageEvent(v38, 0x40000LL, v39);
       v40 = -1073741823;
-      v70 = -1073741823;
-      VidSchMarkDeviceAsError(*(_QWORD *)(*(_QWORD *)v90 + 32LL), 0x10u, 0LL);
+      v74 = -1073741823;
+      VidSchMarkDeviceAsError(*(_QWORD *)(*(_QWORD *)v94 + 32LL), 0x10u, 0LL);
       if ( !p_QuadPart )
       {
         VIDMM_GLOBAL::RemoveDMAReferences(v34, a6);
       }
-      v18 = v69;
+      v18 = v73;
       v20 = QuadPart;
       goto LABEL_125;
     }
@@ -451,84 +443,80 @@ LABEL_37:
     if ( v35 )
     {
       v41 = v35;
-      WdLogSingleEntry2(v19, (__int64)v76, v35);
-      DxgkLogInternalTriageEvent(
-        v42,
-        0x40000LL,
-        v43,
-        (__int64)L"Driver should not specify an offer priority for allocation lists in WDDMv2. Alloc=0x%I64X, OfferPriority=%d",
-        (__int64)v34,
-        v41,
-        0LL,
-        0LL);
+      WdLogSingleEntry2(v19, (__int64)v80, v35);
+      *(_QWORD *)v72 = 0LL;
+      v71 = 0LL;
+      v70 = v41;
+      v69 = (unsigned __int64)v34;
+      DxgkLogInternalTriageEvent(v42, 0x40000LL, v43);
       v19 = 1;
     }
-    v18 = v69;
+    v18 = v73;
     v20 = QuadPart;
-    v21 = v74;
-    v22 = v80;
-    v15 = v75;
+    v21 = v78;
+    v22 = v84;
+    v15 = v79;
 LABEL_43:
     QuadPart = ++v20;
-    v80 = ++v22;
+    v84 = ++v22;
     v21.QuadPart += 24LL;
-    v74 = v21;
-    v69 = ++v18;
+    v78 = v21;
+    v73 = ++v18;
   }
-  *v91 = v79;
+  *v95 = v83;
   if ( a2[8].QuadPart )
   {
-    v73 = *(VIDMM_SEGMENT **)(a2[7].QuadPart + 120);
-    if ( !v73 || (*((_DWORD *)this + 1764) & 0x40) != 0 )
+    v77 = *(VIDMM_SEGMENT **)(a2[7].QuadPart + 120);
+    if ( !v77 || (*((_DWORD *)this + 1764) & 0x40) != 0 )
     {
       ++*((_DWORD *)this + 1806);
       a2[3].HighPart &= ~4u;
-      *v81 = 0;
-      v54 = 0LL;
+      *v85 = 0;
+      v55 = 0LL;
     }
     else
     {
       ++*((_DWORD *)this + 1805);
-      if ( (*((_DWORD *)v73 + 20) & 0x1000) != 0 )
+      if ( (*((_DWORD *)v77 + 20) & 0x1000) != 0 )
       {
-        v53 = 0;
+        v54 = 0;
       }
       else
       {
-        v53 = *((_DWORD *)v73 + 4) + 1;
+        v54 = *((_DWORD *)v77 + 4) + 1;
       }
-      *v81 = v53;
-      v54 = *(_QWORD *)(a2[7].QuadPart + 128) + *((_QWORD *)v73 + 3);
+      *v85 = v54;
+      v55 = *(_QWORD *)(a2[7].QuadPart + 128) + *((_QWORD *)v77 + 3);
     }
-    v84->QuadPart = v54;
-    v55 = a2[8].QuadPart;
-    if ( a6 + *(_DWORD *)(v55 + 172) == 0x7FFFFFFF )
+    v88->QuadPart = v55;
+    v56 = a2[8].QuadPart;
+    if ( a6 + *(_DWORD *)(v56 + 172) == 0x7FFFFFFF )
     {
-      v58 = *(int *)(v55 + 172);
+      v59 = *(int *)(v56 + 172);
       g_DxgMmsBugcheckExportIndex = v19;
-      WdLogSingleEntry5(0LL, 270LL, 41LL, v55, v58, 0LL);
+      WdLogSingleEntry5(0LL, 270LL, 41LL, v56, v59, 0LL);
       v19 = 1;
     }
-    _InterlockedExchangeAdd((volatile signed __int32 *)(v55 + 172), a6);
+    _InterlockedExchangeAdd((volatile signed __int32 *)(v56 + 172), a6);
   }
   else
   {
-    *v81 = 0;
-    *v84 = a2[11];
+    *v85 = 0;
+    *v88 = a2[11];
   }
   _InterlockedExchangeAdd((volatile signed __int32 *)&a2[4], a6);
   if ( a6 > 1 )
   {
     a2[3].HighPart |= 2u;
   }
-  v56 = v69;
+  v57 = v73;
   if ( !p_QuadPart )
   {
-    a2[18].LowPart = v69;
+    a2[18].LowPart = v73;
   }
   a2[2].LowPart = a6;
   if ( (a2[3].HighPart & 4) == 0
-    || (v59 = *(_QWORD *)(*(_QWORD *)a2[17].QuadPart + 40LL), _InterlockedOr(v67, 0), v56 = v69, a2[19].QuadPart != v59) )
+    || (v60 = *(_QWORD *)(*(_QWORD *)a2[17].QuadPart + 40LL), _InterlockedOr(v68, 0), v57 = v73, a2[19].QuadPart != v60) )
   {
     v19 = 0;
   }
@@ -538,32 +526,32 @@ LABEL_43:
   }
   if ( (qword_1C0076010 & 4) != 0 )
   {
-    v60 = a2[14];
-    v61 = a2[13];
-    v62 = *(_QWORD *)(a2[17].QuadPart + 24);
-    for ( j = 0LL; (unsigned int)j < v56; j = (unsigned int)(j + 128) )
+    v61 = a2[14];
+    v62 = a2[13];
+    v63 = *(_QWORD *)(a2[17].QuadPart + 24);
+    for ( j = 0LL; (unsigned int)j < v57; j = (unsigned int)(j + 128) )
     {
-      v64 = 128LL;
-      if ( v56 - (unsigned int)j < 0x80 )
+      v65 = 128LL;
+      if ( v57 - (unsigned int)j < 0x80 )
       {
-        v64 = v56 - (unsigned int)j;
+        v65 = v57 - (unsigned int)j;
       }
-      v65 = 0LL;
-      if ( (_DWORD)v64 )
+      v66 = 0LL;
+      if ( (_DWORD)v65 )
       {
-        v66 = (int *)v96;
+        v67 = (int *)v100;
         do
         {
-          *v66 = *(_DWORD *)(v60.QuadPart + 24LL * (unsigned int)(v65 + j) + 8) & 1;
-          v65 = (unsigned int)(v65 + 1);
-          ++v66;
+          *v67 = *(_DWORD *)(v61.QuadPart + 24LL * (unsigned int)(v66 + j) + 8) & 1;
+          v66 = (unsigned int)(v66 + 1);
+          ++v67;
         }
-        while ( (unsigned int)v65 < (unsigned int)v64 );
+        while ( (unsigned int)v66 < (unsigned int)v65 );
       }
       if ( (byte_1C0076A41 & 0x10) != 0 )
       {
-        LODWORD(v68) = v64;
-        McTemplateK0ppqPR2TR2_EtwWriteTransfer(v61.QuadPart + 8 * j, v64, v65, v62, a2, v68, v61.QuadPart + 8 * j, v96);
+        LODWORD(v70) = v65;
+        McTemplateK0ppqPR2TR2_EtwWriteTransfer(v62.QuadPart + 8 * j, v65, v66, v63, a2, v70, v62.QuadPart + 8 * j, v100);
       }
     }
   }

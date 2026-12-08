@@ -9,16 +9,15 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Foundation::Collections::Internal::IVersionedVector>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _QWORD *v3; // r8
-  __int64 v4; // r9
+  _QWORD *v2; // r8
+  __int64 v3; // r9
 
-  if ( !InlineIsEqualGUID(a2, &GUID_3d5d819d_3fce_4ca2_b167_e4a7f7e96630, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_3d5d819d_3fce_4ca2_b167_e4a7f7e96630) )
   {
     return 2147500034LL;
   }
-  *v3 = v4;
+  *v2 = v3;
   return 0LL;
 }

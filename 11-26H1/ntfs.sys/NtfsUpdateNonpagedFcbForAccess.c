@@ -14,7 +14,7 @@ int __fastcall NtfsUpdateNonpagedFcbForAccess(__int64 a1, __int16 a2, __int64 a3
   v3 = a1;
   if ( (a2 & 0x800) != 0 && a3 )
   {
-    SetFlagInterlocked16((void *)(a3 + 4), 1u, a3, a1);
+    SetFlagInterlocked16((void *)(a3 + 4), 1u);
   }
   result = *(_DWORD *)(v3 + 80) | 0x80000;
   *(_DWORD *)(v3 + 80) = result;

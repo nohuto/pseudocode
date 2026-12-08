@@ -16,79 +16,78 @@
 void __fastcall PpmApplyProfile(__int64 *a1)
 {
   __int64 v1; // rsi
-  __int64 v3; // r8
-  __int64 *v4; // rdi
-  __int64 *v5; // rax
-  __int64 *v6; // rbx
-  __int64 *v7; // r10
-  __int64 v8; // rdx
-  __int64 v9; // rax
+  __int64 *v3; // rdi
+  __int64 *v4; // rax
+  __int64 *v5; // rbx
+  __int64 *v6; // r10
+  __int64 v7; // rdx
+  __int64 v8; // rax
   __int64 i; // rcx
   __int64 j; // rcx
-  __m128i v12; // [rsp+20h] [rbp-18h] BYREF
+  __m128i v11; // [rsp+20h] [rbp-18h] BYREF
 
   v1 = dword_140F11E2C;
-  v12 = 0LL;
+  v11 = 0LL;
   PpmAcquireLock((struct _KTHREAD **)&PpmPerfPolicyLock);
   PopAcquireRwLockExclusive((struct _KTHREAD *)&PpmIdlePolicyLock);
-  v4 = PpmCurrentProfile;
-  v5 = PpmDefaultProfile;
+  v3 = PpmCurrentProfile;
+  v4 = PpmDefaultProfile;
   if ( a1 )
   {
-    v5 = a1;
+    v4 = a1;
   }
-  if ( v5 == (__int64 *)PpmLowPowerProfile )
+  if ( v4 == (__int64 *)PpmLowPowerProfile )
   {
-    v6 = PpmDefaultProfile;
+    v5 = PpmDefaultProfile;
     if ( !PpmPerfMultimediaQosSupported )
     {
-      v6 = v5;
+      v5 = v4;
     }
   }
   else
   {
-    v6 = v5;
+    v5 = v4;
   }
-  if ( PpmCurrentProfile == v6 )
+  if ( PpmCurrentProfile == v5 )
   {
     PopReleaseRwLock((signed __int64 *)&PpmIdlePolicyLock);
     PpmReleaseLock(&PpmPerfPolicyLock);
   }
   else
   {
-    PpmEndProfileAccumulation(PpmCurrentProfile, *(__int64 *)&SharedUserData.InterruptTime.LowPart, v3);
-    *((_DWORD *)v6 + 7) |= 2u;
-    *((_DWORD *)v4 + 7) &= ~2u;
-    PpmCurrentProfile = v6;
-    v8 = 0LL;
-    v6[183] = v9;
+    PpmEndProfileAccumulation(PpmCurrentProfile, *(__int64 *)&SharedUserData.InterruptTime.LowPart);
+    *((_DWORD *)v5 + 7) |= 2u;
+    *((_DWORD *)v3 + 7) &= ~2u;
+    PpmCurrentProfile = v5;
+    v7 = 0LL;
+    v5[183] = v8;
     do
     {
-      if ( v6 != v7 )
+      if ( v5 != v6 )
       {
         for ( i = 0LL; i != 2; ++i )
         {
-          v12.m128i_i64[i] |= v6[89 * v1 + 5 + 2 * v8 + i];
+          v11.m128i_i64[i] |= v5[89 * v1 + 5 + 2 * v7 + i];
         }
       }
-      if ( v4 != v7 )
+      if ( v3 != v6 )
       {
         for ( j = 0LL; j != 2; ++j )
         {
-          v12.m128i_i64[j] |= v4[89 * v1 + 5 + 2 * v8 + j];
+          v11.m128i_i64[j] |= v3[89 * v1 + 5 + 2 * v7 + j];
         }
       }
-      v8 = (unsigned int)(v8 + 1);
+      v7 = (unsigned int)(v7 + 1);
     }
-    while ( (unsigned int)v8 < 3 );
-    v12 = (__m128i)_mm_and_ps(
+    while ( (unsigned int)v7 < 3 );
+    v11 = (__m128i)_mm_and_ps(
                      (__m128)_mm_loadu_si128((const __m128i *)&PpmPolicySettingGlobalMask),
-                     (__m128)_mm_loadu_si128(&v12));
-    PpmCompareAndApplyPolicySettings(&v12, (__int64)&v4[89 * v1 + 5], (__int64)&v6[89 * v1 + 5], 0, v12.m128i_i64[0]);
-    PpmEventTraceProfileChange((__int64)v4, (__int64)v6);
+                     (__m128)_mm_loadu_si128(&v11));
+    PpmCompareAndApplyPolicySettings(&v11, (__int64)&v3[89 * v1 + 5], (__int64)&v5[89 * v1 + 5], 0, v11.m128i_i64[0]);
+    PpmEventTraceProfileChange((__int64)v3, (__int64)v5);
     if ( PpmLowPowerProfile )
     {
-      if ( v4 == (__int64 *)PpmLowPowerProfile )
+      if ( v3 == (__int64 *)PpmLowPowerProfile )
       {
         PpmAcquireLock((struct _KTHREAD **)&PpmPerfPolicyLock);
         PpmPostProcessMediaBuffering();

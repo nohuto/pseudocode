@@ -10,7 +10,7 @@
 
 char __fastcall bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::UnknownFieldOrTypeMismatch<1,bond::To<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>,bond::BuiltInProtocols,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>>>>(
         bond::InputBuffer **a1,
-        unsigned __int16 a2,
+        __int16 a2,
         __int64 a3,
         __int16 a4,
         bond::InputBuffer *a5,

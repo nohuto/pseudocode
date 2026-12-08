@@ -33,7 +33,7 @@ __int64 __fastcall ObpRemoveNamespaceFromTable(volatile signed __int32 *Object)
   CurrentThread = KeGetCurrentThread();
   v5 = (signed __int64 *)(CurrentServerSiloGlobals + 720);
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 720), 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 720), 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)CurrentServerSiloGlobals + 180, 0LL) )
   {

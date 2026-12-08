@@ -89,7 +89,7 @@ LABEL_17:
           *(_QWORD *)v3 = v9;
           if ( v10 )
           {
-            MiWritePteShadow(v3, v9);
+            MiWritePteShadow(v3);
           }
           *(_QWORD *)(v6 + 16) = *(_QWORD *)(v6 + 16) & 0xFFFFFFFFFFFFFC1FuLL | 0x20;
         }
@@ -125,7 +125,7 @@ LABEL_12:
         *(_QWORD *)v3 = v8;
         if ( (_DWORD)v6 )
         {
-          MiWritePteShadow(v3, v8);
+          MiWritePteShadow(v3);
         }
         goto LABEL_14;
       }

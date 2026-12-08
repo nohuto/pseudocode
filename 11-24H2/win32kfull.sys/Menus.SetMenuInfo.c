@@ -91,7 +91,7 @@ LABEL_7:
       }
       else if ( v9 )
       {
-        Menus::AdvanceMenuGeneration(Directory);
+        Menus::AdvanceMenuGeneration();
       }
       v7 = *(PRTL_DYNAMIC_HASH_TABLE *)&v7->NonEmptyBuckets;
     }

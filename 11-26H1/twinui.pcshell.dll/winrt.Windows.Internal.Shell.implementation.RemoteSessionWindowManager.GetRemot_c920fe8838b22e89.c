@@ -14,21 +14,16 @@ __int64 __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessio
         __int64 a2)
 {
   __int64 *FactoryImplObj; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  _QWORD *v7; // [rsp+30h] [rbp+8h] BYREF
+  _QWORD *v5; // [rsp+30h] [rbp+8h] BYREF
 
-  v7 = a1;
-  FactoryImplObj = (__int64 *)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v7);
+  v5 = a1;
+  FactoryImplObj = (__int64 *)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v5);
   winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::GetRemoteDesktopInformation(
     *FactoryImplObj,
     a2);
-  if ( v7 )
+  if ( v5 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v7,
-      v4,
-      v5);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v5);
   }
   return a2;
 }

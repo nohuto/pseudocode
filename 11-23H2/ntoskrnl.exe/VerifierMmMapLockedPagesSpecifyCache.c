@@ -54,7 +54,7 @@ LABEL_12:
     {
       if ( (MmVerifierData & 0x1000) != 0 )
       {
-        ViTargetAddToCounter(retaddr, 200LL, 0xD0u, BugCheckParameter2->ByteCount);
+        ViTargetAddToCounter(retaddr, 0xC8u, 0xD0u, BugCheckParameter2->ByteCount);
       }
     }
     return v10;

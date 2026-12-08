@@ -7,18 +7,16 @@
  *     IsNotifyGameModeExtensionRecipientsPresentPresent
  */
 
-void __fastcall RmpSystemNotifyGameModeExtensionStateChange(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall RmpSystemNotifyGameModeExtensionStateChange(__int64 a1, char a2)
 {
-  char v4; // bl
-  char v6; // al
-  __int64 v7; // rdx
+  BOOLEAN v4; // al
+  __int64 v5; // rdx
 
-  v4 = a2;
-  v6 = IsNotifyGameModeExtensionRecipientsPresentPresent(a1, a2, a3, a4);
-  v7 = 0LL;
-  if ( v6 )
+  v4 = IsNotifyGameModeExtensionRecipientsPresentPresent();
+  v5 = 0LL;
+  if ( v4 )
   {
-    LOBYTE(v7) = v4 != 0;
-    NotifySystemExpandedResourceModeStateChange(a1, v7);
+    LOBYTE(v5) = a2 != 0;
+    NotifySystemExpandedResourceModeStateChange(a1, v5);
   }
 }

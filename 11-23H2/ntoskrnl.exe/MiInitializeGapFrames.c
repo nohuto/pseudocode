@@ -46,7 +46,7 @@ __int64 __fastcall MiInitializeGapFrames(__int64 a1, __int64 *a2)
     v4 = qword_140C697D0;
   }
   v5 = MiReservePtes((__int64)&qword_140C69A00, 3u);
-  if ( v5 && (int)MiAcquireNonPagedResources(MiSystemPartition, 3uLL, 0LL, 2LL) >= 0 )
+  if ( v5 && (int)MiAcquireNonPagedResources(MiSystemPartition, 3uLL, 0LL, 2u) >= 0 )
   {
     v6 = 0;
     v7 = a2;
@@ -83,7 +83,7 @@ LABEL_9:
       *(_QWORD *)v11 = ValidPte;
       if ( v2 )
       {
-        MiWritePteShadow(v11, ValidPte);
+        MiWritePteShadow(v11);
       }
       v15 = v11 << 25 >> 16;
       v16 = 536870913;

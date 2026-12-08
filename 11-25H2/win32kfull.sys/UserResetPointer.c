@@ -7,12 +7,12 @@
  *     ?ResetCursorPointerInternal@@YAXXZ
  */
 
-void __fastcall UserResetPointer(__int64 a1, __int64 a2)
+void UserResetPointer()
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
+  __int64 v0; // rdx
+  __int64 v1; // rcx
 
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(a1, a2) )
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() )
   {
     ResetCursorPointerInternal();
   }
@@ -20,6 +20,6 @@ void __fastcall UserResetPointer(__int64 a1, __int64 a2)
   {
     EnterSharedCrit(0LL, 1LL);
     ResetCursorPointerInternal();
-    UserSessionSwitchLeaveCrit(v3, v2);
+    UserSessionSwitchLeaveCrit(v1, v0);
   }
 }

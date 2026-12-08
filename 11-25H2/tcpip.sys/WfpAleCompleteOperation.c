@@ -24,8 +24,7 @@ __int64 __fastcall WfpAleCompleteOperation(__int64 a1, __int64 a2)
   __int64 v8; // rcx
   __int64 v9; // rcx
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v10; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r11
+  __int64 v11; // r11
   __int64 Signature; // rcx
   _BYTE Source2[80]; // [rsp+30h] [rbp-68h] BYREF
 
@@ -63,17 +62,17 @@ __int64 __fastcall WfpAleCompleteOperation(__int64 a1, __int64 a2)
                   a1 + 234,
                   *(_WORD *)(a1 + 250),
                   *(_WORD *)(a1 + 232));
-          v12 = (__int64)v10;
+          v11 = (__int64)v10;
           if ( v10 )
           {
             Signature = v10[37].Signature;
             if ( Signature )
             {
               WfpAleReferenceEndpoint(Signature, 12);
-              v6[40] = *(_QWORD *)(v12 + 904);
+              v6[40] = *(_QWORD *)(v11 + 904);
               _InterlockedIncrement(&gAleASyncCount);
             }
-            TcpDereferenceTcb(v12, v11);
+            TcpDereferenceTcb(v11);
           }
         }
       }

@@ -24,14 +24,13 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   _DWORD *v8; // rcx
   struct IUnknown *v9; // r8
   _DWORD *v10; // r9
-  __int64 v11; // r10
-  int v12; // r11d
-  struct IUnknown *v13; // r8
-  int v14; // ebx
-  struct IUnknown *v15; // r8
-  _DWORD *v16; // r9
-  int v17; // r11d
-  struct IUnknown *v18; // r8
+  int v11; // r11d
+  struct IUnknown *v12; // r8
+  int v13; // ebx
+  struct IUnknown *v14; // r8
+  _DWORD *v15; // r9
+  int v16; // r11d
+  struct IUnknown *v17; // r8
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
@@ -43,61 +42,61 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
       && v5[3] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
     {
       *v4 = v6;
-      v14 = 0;
+      v13 = 0;
       goto LABEL_13;
     }
-    IsEqualGUID = InlineIsEqualGUID(v5, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4, v6 + 24);
-    v12 = -2147467262;
+    IsEqualGUID = InlineIsEqualGUID(v5, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4);
+    v11 = -2147467262;
     if ( IsEqualGUID )
     {
       *a3 = v9;
-      v14 = 0;
+      v13 = 0;
     }
     else
     {
-      if ( InlineIsEqualGUID(v8, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa, &v9[1]) )
+      if ( InlineIsEqualGUID(v8, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa) )
       {
-        *a3 = v13;
-        v14 = 0;
+        *a3 = v12;
+        v13 = 0;
       }
       else
       {
-        v14 = v12;
+        v13 = v11;
       }
-      if ( v14 == v12 )
+      if ( v13 == v11 )
       {
-        v14 = v12;
+        v13 = v11;
       }
     }
-    if ( v14 == v12 )
+    if ( v13 == v11 )
     {
-      if ( InlineIsEqualGUID(v10, &GUID_a340ae45_86bf_4c9c_b6c8_6109ca1e2f29, v11 + 88) )
+      if ( InlineIsEqualGUID(v10, &GUID_a340ae45_86bf_4c9c_b6c8_6109ca1e2f29) )
       {
-        *a3 = v15;
-        v14 = 0;
+        *a3 = v14;
+        v13 = 0;
         goto LABEL_13;
       }
-      v18 = v15 + 1;
-      if ( *v16 == -189734543
-        && v16[1] == *(_DWORD *)&GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0.Data2
-        && v16[2] == *(_DWORD *)GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0.Data4
-        && v16[3] == *(_DWORD *)&GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0.Data4[4] )
+      v17 = v14 + 1;
+      if ( *v15 == -189734543
+        && v15[1] == *(_DWORD *)&GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0.Data2
+        && v15[2] == *(_DWORD *)GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0.Data4
+        && v15[3] == *(_DWORD *)&GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0.Data4[4] )
       {
-        *a3 = v18;
-        v14 = 0;
+        *a3 = v17;
+        v13 = 0;
       }
       else
       {
-        v14 = v17;
+        v13 = v16;
       }
     }
-    if ( v14 < 0 )
+    if ( v13 < 0 )
     {
-      return (unsigned int)v14;
+      return (unsigned int)v13;
     }
 LABEL_13:
     ((void (__fastcall *)(struct IUnknown *))(*a3)->lpVtbl->AddRef)(*a3);
-    return (unsigned int)v14;
+    return (unsigned int)v13;
   }
   AsSite = CSourceViewSizePreference::GetAsSite(v6);
   *a3 = AsSite;

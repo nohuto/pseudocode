@@ -14,8 +14,8 @@ char __fastcall HalpMceHandler(__int64 a1, char a2)
   unsigned int v6; // ebx
   __int64 v7; // rbx
   char v8; // al
-  unsigned __int64 v10; // [rsp+50h] [rbp+18h]
-  unsigned __int64 v11; // [rsp+50h] [rbp+18h]
+  __int64 v10; // [rsp+50h] [rbp+18h]
+  __int64 v11; // [rsp+50h] [rbp+18h]
 
   HIDWORD(v10) = 0;
   v2 = 0;

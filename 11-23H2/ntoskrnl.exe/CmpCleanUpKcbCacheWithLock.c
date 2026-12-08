@@ -23,13 +23,9 @@ void __fastcall CmpCleanUpKcbCacheWithLock(ULONG_PTR BugCheckParameter4, __int64
   ULONG_PTR v4; // rbp
   _QWORD *v5; // rcx
   ULONG_PTR v6; // rdi
-  __int64 v7; // r9
-  unsigned __int64 v8; // r8
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // rax
-  __int64 v12; // rdx
-  _QWORD *v13; // rax
+  __int64 v7; // rax
+  __int64 v8; // rdx
+  _QWORD *v9; // rax
 
   v4 = 0LL;
   if ( !*(_QWORD *)BugCheckParameter4 )
@@ -52,17 +48,17 @@ void __fastcall CmpCleanUpKcbCacheWithLock(ULONG_PTR BugCheckParameter4, __int64
     v5 = *(_QWORD **)(BugCheckParameter4 + 192);
     if ( v5 )
     {
-      v11 = v5[3];
-      if ( v11 )
+      v7 = v5[3];
+      if ( v7 )
       {
-        v12 = *v5;
-        v4 = *(_QWORD *)(v11 + 16);
-        if ( *(_QWORD **)(*v5 + 8LL) != v5 || (v13 = (_QWORD *)v5[1], (_QWORD *)*v13 != v5) )
+        v8 = *v5;
+        v4 = *(_QWORD *)(v7 + 16);
+        if ( *(_QWORD **)(*v5 + 8LL) != v5 || (v9 = (_QWORD *)v5[1], (_QWORD *)*v9 != v5) )
         {
           __fastfail(3u);
         }
-        *v13 = v12;
-        *(_QWORD *)(v12 + 8) = v13;
+        *v9 = v8;
+        *(_QWORD *)(v8 + 8) = v9;
       }
       ExFreePoolWithTag(v5, 0);
       *(_QWORD *)(BugCheckParameter4 + 192) = 0LL;
@@ -72,14 +68,15 @@ void __fastcall CmpCleanUpKcbCacheWithLock(ULONG_PTR BugCheckParameter4, __int64
     {
       CmpLockDeletedHashEntryExclusiveByKcb(BugCheckParameter4);
       CmpRemoveKeyHashFromDeletedKcbTable(*(_QWORD *)(BugCheckParameter4 + 32), (_DWORD *)(BugCheckParameter4 + 16));
-      CmpUnlockDeletedHashEntryByKcb(BugCheckParameter4, v9, v10);
+      CmpUnlockDeletedHashEntryByKcb(BugCheckParameter4);
     }
     else
     {
-      v7 = *(_QWORD *)(BugCheckParameter4 + 32);
-      v8 = (unsigned int)(*(_DWORD *)(v7 + 1656) - 1) & ((unsigned int)(101027
-                                                                      * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9));
-      CmpRemoveKeyHashFromTableEntry(BugCheckParameter4 + 16, *(_QWORD *)(v7 + 1648) + 24 * v8, v8, v7);
+      CmpRemoveKeyHashFromTableEntry(
+        BugCheckParameter4 + 16,
+        *(_QWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1648LL)
+      + 24
+      * ((unsigned int)(*(_DWORD *)(*(_QWORD *)(BugCheckParameter4 + 32) + 1656LL) - 1) & ((unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9))));
     }
     *(_DWORD *)(BugCheckParameter4 + 8) |= 0x80000u;
     if ( v4 )

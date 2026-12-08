@@ -14,7 +14,7 @@
 unsigned __int8 *__fastcall _SfnINBOXSTRING(
         int a1,
         struct tagWND *a2,
-        unsigned int a3,
+        int a3,
         ULONG_PTR a4,
         int *a5,
         unsigned __int64 a6,

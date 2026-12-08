@@ -57,7 +57,7 @@ __int64 __fastcall PsLoadVsmEnclaveData(__int64 a1, unsigned __int64 a2, unsigne
       *((_DWORD *)Pool2 + 9) = 0;
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v15 = KeAbPreAcquire(a1 + 112, 0LL, 0LL);
+      v15 = KeAbPreAcquire(a1 + 112, 0LL);
       v16 = v15;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 112), 0LL) )
       {

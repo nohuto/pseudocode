@@ -7,7 +7,7 @@
  *     xxxCallNextHookEx
  */
 
-__int64 __fastcall NtUserfnHkINLPMSLLHOOKSTRUCT(unsigned int a1, unsigned __int64 a2, struct tagMSLLHOOKSTRUCT *a3)
+__int64 __fastcall NtUserfnHkINLPMSLLHOOKSTRUCT(int a1, unsigned __int64 a2, struct tagMSLLHOOKSTRUCT *a3)
 {
   struct tagMSLLHOOKSTRUCT v4; // [rsp+28h] [rbp-30h] BYREF
 

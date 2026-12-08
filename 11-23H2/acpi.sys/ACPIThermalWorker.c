@@ -25,7 +25,7 @@
 
 unsigned __int32 __fastcall ACPIThermalWorker(LARGE_INTEGER *a1, int a2)
 {
-  int v2; // r12d
+  __int16 v2; // r12
   unsigned __int32 result; // eax
   LARGE_INTEGER v5; // r14
   _QWORD *QuadPart; // rdi
@@ -688,7 +688,7 @@ LABEL_30:
         KeDelayExecutionThread(0, 0, &Interval);
       }
       KeWaitForSingleObject((PVOID)(v5.QuadPart + 248), Executive, 0, 0, 0LL);
-      ACPIThermalLoop((char)a1, 0x4000000LL);
+      ACPIThermalLoop((char)a1);
       if ( (v2 & 2) != 0 )
       {
         ACPIThermalReadTemperature(a1, 1);
@@ -698,7 +698,7 @@ LABEL_30:
         ACPIThermalReadTemperature(a1, 0);
       }
     }
-    return ACPIThermalLoop((char)a1, (v2 & 0xFFFFFDFD) != 0 ? 1073742338 : 0x40000000);
+    return ACPIThermalLoop((char)a1);
   }
   return result;
 }

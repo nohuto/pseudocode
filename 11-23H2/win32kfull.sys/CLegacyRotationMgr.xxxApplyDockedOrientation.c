@@ -19,12 +19,11 @@ void __fastcall CLegacyRotationMgr::xxxApplyDockedOrientation(CLegacyRotationMgr
   unsigned int *v4; // rdx
   CLegacyRotationMgr *v5; // rcx
   enum tagAR_STATE AutoRotationState; // edi
-  __int64 v7; // r9
-  int v8; // [rsp+38h] [rbp+10h] BYREF
+  int v7; // [rsp+38h] [rbp+10h] BYREF
 
   v1 = 0;
   DockedOrientationValue = 0;
-  v8 = 0;
+  v7 = 0;
   if ( dword_1C036063C )
   {
     AutoRotationState = CLegacyRotationMgr::QueryAutoRotationState(this);
@@ -39,18 +38,13 @@ void __fastcall CLegacyRotationMgr::xxxApplyDockedOrientation(CLegacyRotationMgr
     {
       DockedOrientationValue = CLegacyRotationMgr::GetDockedOrientationValue(this, v4);
     }
-    if ( !(unsigned int)CLegacyRotationMgr::xxxRotateScreen(v5, DockedOrientationValue, 0, &v8) )
+    if ( !(unsigned int)CLegacyRotationMgr::xxxRotateScreen(v5, DockedOrientationValue, 0, &v7) )
     {
-      if ( v8 )
-      {
-        v7 = 1001LL;
-      }
-      else
+      if ( !v7 )
       {
         v1 = 1;
-        v7 = 1000LL;
       }
-      TraceLoggingScreenOrientationChangeEvent(DockedOrientationValue, 2LL, v1, v7);
+      TraceLoggingScreenOrientationChangeEvent(DockedOrientationValue, 2LL, v1);
       if ( ((AutoRotationState - 64) & 0xFFFFFF3F) == 0 && AutoRotationState != 256 )
       {
         CLegacyRotationMgr::xxxSetAutoRotationStateInternal(this, 0);

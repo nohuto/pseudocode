@@ -14,7 +14,7 @@ __int64 __fastcall winrt::implements<KeyboardHosting::TabTipAdapter,IMessageProx
   __int64 v3; // r8
   __int64 v4; // r8
 
-  if ( !winrt::operator==(a2, winrt::impl::guid_v<IMessageProxyReconnectAdapterOwner>, a1 - 16) )
+  if ( !winrt::operator==(a2, winrt::impl::guid_v<IMessageProxyReconnectAdapterOwner>) )
   {
     if ( winrt::operator==(v2, winrt::impl::guid_v<IRemoteTabTipAdapter>) )
     {

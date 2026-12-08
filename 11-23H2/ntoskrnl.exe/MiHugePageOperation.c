@@ -156,7 +156,7 @@ LABEL_17:
     *v7 = v10;
     if ( v11 )
     {
-      MiWritePteShadow((__int64)v7, v10);
+      MiWritePteShadow((__int64)v7);
     }
   }
 LABEL_24:
@@ -230,7 +230,7 @@ LABEL_48:
       *v7 = v18;
       if ( v19 )
       {
-        MiWritePteShadow((__int64)v7, v18);
+        MiWritePteShadow((__int64)v7);
       }
       MmInternal[1543] = 0LL;
       if ( (_DWORD)KiIrqlFlags )
@@ -300,7 +300,7 @@ LABEL_72:
       *v7 = v30;
       if ( v29 )
       {
-        MiWritePteShadow((__int64)v7, v30);
+        MiWritePteShadow((__int64)v7);
       }
       v14 = v44;
       v17 = (__m128i *)(v16 + UltraMapping);
@@ -339,7 +339,7 @@ LABEL_84:
     *v7 = v32;
     if ( v33 )
     {
-      MiWritePteShadow((__int64)v7, v32);
+      MiWritePteShadow((__int64)v7);
     }
     if ( CurrentIrql == 17 )
     {

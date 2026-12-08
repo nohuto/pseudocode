@@ -12,7 +12,7 @@ _QWORD *__fastcall std::make_shared<WallpaperVisual,tagRECT &,std::shared_ptr<Wa
         _QWORD *a1,
         __int64 a2,
         _QWORD *a3,
-        unsigned int *a4,
+        __int64 a4,
         int *a5,
         int *a6,
         unsigned int *a7,

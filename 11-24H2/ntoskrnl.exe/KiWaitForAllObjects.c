@@ -384,7 +384,7 @@ LABEL_41:
               CurrentThread->ThreadLock = 0LL;
               if ( (v40[12] & 2) != 0 )
               {
-                v68 = KeAbPreAcquire((__int64)v40, 0LL, 1LL);
+                v68 = KeAbPreAcquire((__int64)v40, 0LL);
                 v21 = v82;
                 if ( v68 )
                 {
@@ -500,7 +500,7 @@ LABEL_41:
         v71 = v70;
         v87 = v70;
         _bittestandreset64((__int64 *)&v69, (unsigned int)v70);
-        v72 = KeAbPreAcquire((__int64)v21[v70], 0LL, 0LL);
+        v72 = KeAbPreAcquire((__int64)v21[v70], 0LL);
         v74 = v72;
         if ( !v72 )
         {
@@ -532,7 +532,7 @@ LABEL_41:
         v78 = &KeGetCurrentThread()->KernelAbEntries->Entries[(unsigned __int64)(unsigned __int8)v93[v64 + 504] >> 1];
         v79 = (__int64)v82[(unsigned int)v77];
         v85 = 8LL * (unsigned int)v77;
-        KeAbPreAcquire(v79, (__int64)v78, 0LL);
+        KeAbPreAcquire(v79, (__int64)v78);
         if ( v65 )
         {
           v78->AcquiredByte = 1;

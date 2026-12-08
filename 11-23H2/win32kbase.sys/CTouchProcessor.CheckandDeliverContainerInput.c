@@ -97,13 +97,12 @@ void __fastcall CTouchProcessor::CheckandDeliverContainerInput(
   unsigned __int64 WindowHandle; // [rsp+68h] [rbp-98h] BYREF
   __int64 v63; // [rsp+70h] [rbp-90h] BYREF
   struct tagRIMPOINTERINFONODE *v64[2]; // [rsp+80h] [rbp-80h] BYREF
-  _BYTE v65[8]; // [rsp+90h] [rbp-70h] BYREF
-  _QWORD v66[2]; // [rsp+98h] [rbp-68h] BYREF
-  int v67; // [rsp+A8h] [rbp-58h]
-  int v68; // [rsp+ACh] [rbp-54h]
+  _QWORD v65[2]; // [rsp+98h] [rbp-68h] BYREF
+  int v66; // [rsp+A8h] [rbp-58h]
+  int v67; // [rsp+ACh] [rbp-54h]
   __m128i BackTrace[10]; // [rsp+B0h] [rbp-50h] BYREF
-  _OWORD v70[15]; // [rsp+150h] [rbp+50h] BYREF
-  struct tagINPUT_TRANSFORM v71; // [rsp+240h] [rbp+140h] BYREF
+  _OWORD v69[15]; // [rsp+150h] [rbp+50h] BYREF
+  struct tagINPUT_TRANSFORM v70; // [rsp+240h] [rbp+140h] BYREF
 
   v61[0] = a4;
   Tag = a3;
@@ -146,7 +145,7 @@ LABEL_6:
         && CInputDest::GetContainerInfo(v10) )
       {
         ++v7;
-        this = (unsigned int)*CInputDest::GetContainerId(v10, (__int64)v65);
+        this = (unsigned int)*CInputDest::GetContainerId(v10);
         *(_DWORD *)v8 |= 0x1000u;
         *((_DWORD *)v10 - 87) |= 0x2000u;
         *((_DWORD *)v10 + 30) = this;
@@ -158,7 +157,7 @@ LABEL_6:
     while ( v9 < *((_DWORD *)a2 + 12) );
     if ( v7 )
     {
-      memset(v70, 0, sizeof(v70));
+      memset(v69, 0, sizeof(v69));
       v12 = *((unsigned int *)a2 + 14);
       if ( *((void **)a2 + 8) != TouchExtensibility::hDeviceUser )
       {
@@ -171,33 +170,33 @@ LABEL_6:
         {
           v14 = *(_QWORD *)(v13 + 16);
         }
-        *(_QWORD *)&v70[2] = v14;
+        *(_QWORD *)&v69[2] = v14;
       }
       v15 = *(_OWORD *)((char *)a2 + 88);
-      v70[3] = *(_OWORD *)((char *)a2 + 72);
+      v69[3] = *(_OWORD *)((char *)a2 + 72);
       v16 = *(_OWORD *)((char *)a2 + 104);
       v17 = 24 * (v12 + 10);
-      v70[4] = v15;
+      v69[4] = v15;
       v59 = v17;
       v18 = *(_OWORD *)((char *)a2 + 120);
-      v70[5] = v16;
+      v69[5] = v16;
       v19 = *(_OWORD *)((char *)a2 + 136);
-      v70[6] = v18;
+      v69[6] = v18;
       v20 = *(_OWORD *)((char *)a2 + 152);
-      v70[7] = v19;
+      v69[7] = v19;
       v21 = *(_OWORD *)((char *)a2 + 168);
-      v70[8] = v20;
+      v69[8] = v20;
       v22 = *(_OWORD *)((char *)a2 + 200);
-      v70[9] = v21;
-      v70[10] = *(_OWORD *)((char *)a2 + 184);
-      v70[11] = v22;
+      v69[9] = v21;
+      v69[10] = *(_OWORD *)((char *)a2 + 184);
+      v69[11] = v22;
       v23 = *((_QWORD *)a2 + 29);
-      LODWORD(v70[12]) = Tag;
+      LODWORD(v69[12]) = Tag;
       v24 = 0;
-      *(_QWORD *)((char *)&v70[12] + 4) = 0LL;
-      *(_QWORD *)&v70[13] = 0LL;
-      HIDWORD(v70[1]) = v12;
-      *(_QWORD *)&v70[14] = 0LL;
+      *(_QWORD *)((char *)&v69[12] + 4) = 0LL;
+      *(_QWORD *)&v69[13] = 0LL;
+      HIDWORD(v69[1]) = v12;
+      *(_QWORD *)&v69[14] = 0LL;
       if ( (_DWORD)v12 )
       {
         v25 = v12;
@@ -350,16 +349,16 @@ LABEL_50:
                 v61[0] = i;
                 if ( !v40 )
                 {
-                  v68 = 0;
-                  DWORD2(v70[1]) = v38;
-                  LODWORD(v70[0]) = 192 * v38 + v59;
-                  v66[0] = v70;
-                  *((_QWORD *)&v70[14] + 1) = UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64;
-                  v59 = v70[0];
-                  v67 = *(_DWORD *)(v37 + 468);
-                  v66[1] = a2;
+                  v67 = 0;
+                  DWORD2(v69[1]) = v38;
+                  LODWORD(v69[0]) = 192 * v38 + v59;
+                  v65[0] = v69;
+                  *((_QWORD *)&v69[14] + 1) = UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64;
+                  v59 = v69[0];
+                  v66 = *(_DWORD *)(v37 + 468);
+                  v65[1] = a2;
                   IVRootDeliver::Pointer::SendTouchInput(
-                    (IVRootDeliver::Pointer *)v66,
+                    (IVRootDeliver::Pointer *)v65,
                     (struct CContainerPointerInput *)v39);
                   if ( (*(_DWORD *)(UntrackedAllocation__lambda_992394a475252bc644037de3157b7526__unsigned___int64 + 28) & 0x10000) != 0 )
                   {
@@ -371,7 +370,7 @@ LABEL_50:
                     if ( Processor )
                     {
                       *((_DWORD *)Processor + 99) |= 2u;
-                      *((_DWORD *)Processor + 98) = v67;
+                      *((_DWORD *)Processor + 98) = v66;
                     }
                   }
                   break;
@@ -410,9 +409,9 @@ LABEL_50:
                     ContainerHwndDest = CInputDest::GetContainerHwndDest((CInputDest *)(v37 + 348));
                     *(_QWORD *)(v52 + 40) = ContainerHwndDest;
                     WindowHandle = (unsigned __int64)CInputDest::GetWindowHandle((CInputDest *)(v53 + v51 + 352));
-                    memset(&v71, 0, sizeof(v71));
-                    if ( !(unsigned int)ApiSetGetLatestInputTransform(WindowHandle, (__int64)&v71)
-                      || !CTouchProcessor::TransformPointerCoordinates(&v71, v64[0]) )
+                    memset(&v70, 0, sizeof(v70));
+                    if ( !(unsigned int)ApiSetGetLatestInputTransform(WindowHandle, (__int64)&v70)
+                      || !CTouchProcessor::TransformPointerCoordinates(&v70, v64[0]) )
                     {
                       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0

@@ -24,13 +24,12 @@ __int64 __fastcall SystemSettings::ContinuumSetting::DiscoveryMode::SetValue(
   const WCHAR *StringRawBuffer; // rax
   __int64 v9; // rcx
   const struct _tlgProvider_t *v10; // rax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  int v14; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v11; // r9
+  int v13; // [rsp+30h] [rbp-20h] BYREF
   HSTRING string; // [rsp+38h] [rbp-18h] BYREF
-  unsigned int *v16; // [rsp+40h] [rbp-10h] BYREF
-  unsigned int v17; // [rsp+90h] [rbp+40h] BYREF
-  int v18; // [rsp+98h] [rbp+48h] BYREF
+  unsigned int *v15; // [rsp+40h] [rbp-10h] BYREF
+  unsigned int v16; // [rsp+90h] [rbp+40h] BYREF
+  int v17; // [rsp+98h] [rbp+48h] BYREF
 
   inited = SystemSettings::ContinuumSetting::DiscoveryMode::InitPossibleValues(this);
   if ( inited >= 0 )
@@ -83,24 +82,24 @@ __int64 __fastcall SystemSettings::ContinuumSetting::DiscoveryMode::SetValue(
       if ( inited >= 0 )
       {
         v10 = SettingsHandlersLogging::Provider(v9);
-        if ( *(_DWORD *)v10 > 5u && tlgKeywordOn((__int64)v10, 0x400000000000LL, v11, v10) )
+        if ( *(_DWORD *)v10 > 5u && tlgKeywordOn((__int64)v10, 0x400000000000LL) )
         {
-          v17 = v6;
-          v18 = *((_DWORD *)this + 79);
+          v16 = v6;
+          v17 = *((_DWORD *)this + 79);
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-            v12,
+            v11,
             byte_18035781A,
             0LL,
-            v12,
-            (__int64)&v18,
-            (__int64)&v17);
+            v11,
+            (__int64)&v17,
+            (__int64)&v16);
         }
         *((_DWORD *)this + 79) = v6;
-        v14 = 0;
-        v16 = (unsigned int *)&v14;
+        v13 = 0;
+        v15 = (unsigned int *)&v13;
         SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::EThemeOperation>::_Notify<_lambda_dc161c2385f253b892df8be3f78e6a7d_>(
           (__int64)SystemSettings::ContinuumSetting::g_ContinuumSettingSingleton,
-          &v16);
+          &v15);
       }
     }
 LABEL_18:

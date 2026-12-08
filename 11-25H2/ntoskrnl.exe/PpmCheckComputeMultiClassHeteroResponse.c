@@ -359,7 +359,7 @@ LABEL_50:
     do
     {
       PpmEventTraceMultiClassHeteroResponseUpdate(
-        0LL,
+        0,
         *(char **)(PpmParkNodes + 1296LL * v0 + 1288),
         *(_QWORD *)(PpmParkNodes + 1296LL * v0 + 1192));
       ++v0;

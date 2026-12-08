@@ -25,7 +25,7 @@ void __fastcall TxfRedoModifySecurityFile(_LIST_ENTRY *a1, PRTL_AVL_TABLE *a2, _
   v14 = 0LL;
   if ( *(_DWORD *)(a3 + 64) < 0x94u )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   if ( (int)TxfOpenFileCheckId(
               a1,

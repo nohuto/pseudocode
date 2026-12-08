@@ -22,7 +22,7 @@ void __fastcall DxLddmPrimaryLockCleanUpSinglePDev(struct PDEVOBJ *a1)
   _QWORD *v6; // rcx
   int v7; // ecx
 
-  GreLockVisRgn(*(_QWORD *)a1);
+  GreLockVisRgn();
   GreLockSprite(*(_QWORD *)a1);
   GreLockDisplayDevice(*(_QWORD *)a1);
   v2 = (_QWORD **)(*(_QWORD *)a1 + 2600LL);
@@ -51,5 +51,5 @@ void __fastcall DxLddmPrimaryLockCleanUpSinglePDev(struct PDEVOBJ *a1)
   }
   GreUnlockDisplayDevice(*(_QWORD *)a1);
   GreUnlockSprite(*(_QWORD *)a1);
-  GreUnlockVisRgn(*(_QWORD *)a1);
+  GreUnlockVisRgn();
 }

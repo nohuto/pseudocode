@@ -13,33 +13,30 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::map_im
         bool *a2)
 {
   __int64 v4; // r9
-  __int64 v5; // rdx
-  __int64 v6; // r10
-  __int64 v7; // r11
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v5; // r10
+  __int64 v6; // r11
+  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
 
   winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
-    &v9,
+    &v8,
     (a1 - 16) & -(__int64)(a1 != 0));
   winrt::impl::collection_version::iterator_type::check_version(
     (winrt::impl::collection_version::iterator_type *)(v4 + 24),
     (const struct winrt::impl::collection_version *)(*(_QWORD *)(v4 + 32) + 40LL));
-  v6 = a1 + 24;
+  v5 = a1 + 24;
   if ( !a1 )
   {
-    v6 = 40LL;
+    v5 = 40LL;
   }
-  v7 = a1 + 32;
+  v6 = a1 + 32;
   if ( !a1 )
   {
-    v7 = 48LL;
+    v6 = 48LL;
   }
-  if ( *(_QWORD *)v6 != *(_QWORD *)v7 )
+  if ( *(_QWORD *)v5 != *(_QWORD *)v6 )
   {
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-      (_QWORD *)v6,
-      v5);
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++((_QWORD *)v5);
   }
-  *a2 = *(_QWORD *)v6 != *(_QWORD *)v7;
+  *a2 = *(_QWORD *)v5 != *(_QWORD *)v6;
   return 0LL;
 }

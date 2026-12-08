@@ -11,29 +11,28 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall UnhookWinEvent(struct _HEAD *a1, int a2, __int64 a3)
+__int64 __fastcall UnhookWinEvent(struct _HEAD *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  int v5; // edx
-  __int64 v6; // r8
-  _BYTE v8[48]; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v4; // rdx
+  _BYTE v6[48]; // [rsp+20h] [rbp-48h] BYREF
 
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( ExIsResourceAcquiredExclusiveLite(*(PERESOURCE *)(UserSessionState + 43488)) != 1 )
   {
     __int2c();
   }
-  DomainShared<DLT_HANDLEMANAGER>::DomainExclusive<>::ObjectLock<>::ObjectLock<>((__int64)v8);
+  DomainShared<DLT_HANDLEMANAGER>::DomainExclusive<>::ObjectLock<>::ObjectLock<>((__int64)v6);
   if ( (*(_BYTE *)(_HMPheFromObject((__int64)a1) + 25) & 1) != 0 || *((struct tagTHREADINFO **)a1 + 2) != PtiCurrent() )
   {
     UserSetLastError(6);
-    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v8);
+    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v6);
     return 0LL;
   }
   else
   {
-    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v8);
-    DestroyEventHook(a1, v5, v6);
+    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v6);
+    DestroyEventHook(a1, v4);
     return 1LL;
   }
 }

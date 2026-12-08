@@ -50,20 +50,17 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
   __int16 v24; // bp
   __int64 v25; // r14
   __int64 v26; // rdx
-  unsigned int PfnSlabType; // eax
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  int v30; // eax
-  int v31; // r9d
-  int v32; // r10d
-  unsigned __int64 v33; // rdx
-  int v34; // eax
-  char v35; // bp
-  int v36; // ebp
-  int v37; // ebp
-  __int32 v39; // [rsp+78h] [rbp+10h] BYREF
-  __int32 v40; // [rsp+80h] [rbp+18h] BYREF
-  int v41; // [rsp+88h] [rbp+20h] BYREF
+  int PfnSlabType; // eax
+  int v28; // r9d
+  int v29; // r10d
+  unsigned __int64 v30; // rdx
+  int v31; // eax
+  char v32; // bp
+  int v33; // ebp
+  int v34; // ebp
+  __int32 v36; // [rsp+78h] [rbp+10h] BYREF
+  __int32 v37; // [rsp+80h] [rbp+18h] BYREF
+  int v38; // [rsp+88h] [rbp+20h] BYREF
 
   v1 = *a1;
   v2 = a1;
@@ -92,17 +89,17 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
               v16 = *(_DWORD *)v3;
               do
               {
-                v36 = v14 | 0x40000000;
+                v33 = v14 | 0x40000000;
                 v14 = _InterlockedCompareExchange((volatile signed __int32 *)v3, v14 | 0x40000000, v15);
                 if ( v14 == v16 )
                 {
-                  v39 = v36;
+                  v36 = v33;
                   do
                   {
-                    KiHaltOnAddress((_BYTE *)v3, &v39, 4LL);
+                    KiHaltOnAddress((_BYTE *)v3, &v36, 4LL);
                     v14 = *(_DWORD *)v3;
                   }
-                  while ( *(_DWORD *)v3 == v36 );
+                  while ( *(_DWORD *)v3 == v33 );
                 }
                 v15 = v14;
                 v16 = v14;
@@ -125,8 +122,8 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
     }
     goto LABEL_7;
   }
-  v39 = _InterlockedExchange((volatile __int32 *)v3, *(_DWORD *)(v3 + 4) | v5);
-  if ( (v39 & 0x40000000) != 0 )
+  v36 = _InterlockedExchange((volatile __int32 *)v3, *(_DWORD *)(v3 + 4) | v5);
+  if ( (v36 & 0x40000000) != 0 )
   {
     KeWakeAddressAll(v3);
   }
@@ -138,12 +135,12 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
     v23 = 0LL;
     v24 = (*(_QWORD *)(v1 + 48) != 0LL) + 1;
     MiLockWorkingSetSharedAtDpc(v21);
-    v41 = 0;
+    v38 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v20 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v41);
+        KeYieldProcessorEx(&v38);
       }
       while ( *(__int64 *)(v20 + 24) < 0 );
     }
@@ -154,29 +151,29 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
     {
       if ( MiGetPfnKernelStack((_QWORD *)v20, v26) )
       {
-        PfnSlabType = MiGetPfnSlabType(v22);
-        v30 = MiGetPfnSlabType(v20, v28, v29, PfnSlabType);
-        if ( MiCheckSameSlabType(v20, v30, v22, v31, v32) )
+        MiGetPfnSlabType(v22);
+        PfnSlabType = MiGetPfnSlabType(v20);
+        if ( MiCheckSameSlabType(v20, PfnSlabType, v22, v28, v29) )
         {
-          v33 = *(_QWORD *)(v20 + 8);
-          if ( v25 == (__int64)(v33 << 25) >> 16 )
+          v30 = *(_QWORD *)(v20 + 8);
+          if ( v25 == (__int64)(v30 << 25) >> 16 )
           {
-            v23 = ((v33 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+            v23 = ((v30 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
             if ( (unsigned int)MiTryLockPageTableUnordered(v21, v23) )
             {
               if ( v23 )
               {
-                v35 = byte_140E2DC49 & 1;
+                v32 = byte_140E2DC49 & 1;
                 if ( *(_QWORD *)(v1 + 48) )
                 {
                   MiRemoveLockedPageChargeAndDecRef(v20);
                   *(_QWORD *)(v1 + 48) = 0LL;
                 }
-                if ( !v35 || !(unsigned int)MiSwapStackPageNoDpc(v20, v22) )
+                if ( !v32 || !(unsigned int)MiSwapStackPageNoDpc(v20, v22) )
                 {
                   MiStackTheftFreezeProcessors((_QWORD *)v1);
                 }
-                v34 = 0;
+                v31 = 0;
                 goto LABEL_45;
               }
             }
@@ -188,9 +185,9 @@ volatile signed __int32 *__fastcall MiJumpStackTarget(_QWORD *a1)
         }
       }
     }
-    v34 = -1073740748;
+    v31 = -1073740748;
 LABEL_45:
-    *(_DWORD *)(v1 + 32) = v34;
+    *(_DWORD *)(v1 + 32) = v31;
     _InterlockedAnd64((volatile signed __int64 *)(v20 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     if ( v23 )
     {
@@ -223,17 +220,17 @@ LABEL_7:
             v19 = *(_DWORD *)v8;
             do
             {
-              v37 = v17 | 0x40000000;
+              v34 = v17 | 0x40000000;
               v17 = _InterlockedCompareExchange((volatile signed __int32 *)v8, v17 | 0x40000000, v18);
               if ( v17 == v19 )
               {
-                v40 = v37;
+                v37 = v34;
                 do
                 {
-                  KiHaltOnAddress((_BYTE *)v8, &v40, 4LL);
+                  KiHaltOnAddress((_BYTE *)v8, &v37, 4LL);
                   v17 = *(_DWORD *)v8;
                 }
-                while ( *(_DWORD *)v8 == v37 );
+                while ( *(_DWORD *)v8 == v34 );
               }
               v18 = v17;
               v19 = v17;
@@ -254,8 +251,8 @@ LABEL_7:
   }
   else
   {
-    v40 = _InterlockedExchange((volatile __int32 *)v8, *(_DWORD *)(v8 + 4) | v10);
-    if ( (v40 & 0x40000000) != 0 )
+    v37 = _InterlockedExchange((volatile __int32 *)v8, *(_DWORD *)(v8 + 4) | v10);
+    if ( (v37 & 0x40000000) != 0 )
     {
       KeWakeAddressAll(v8);
     }

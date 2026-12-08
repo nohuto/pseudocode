@@ -9,40 +9,35 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CChainingHelper::RunForAllAxes__lambda_ff7ff6922ce62528cf9facebf3a4fb75___(
-        __int64 a1,
-        __int64 *a2,
-        __int64 a3,
-        __int64 a4)
+__int64 CChainingHelper::RunForAllAxes__lambda_ff7ff6922ce62528cf9facebf3a4fb75___()
 {
-  int v4; // ebx
-  __int64 v6; // rdi
+  int v0; // ebx
+  __int64 v1; // rdi
   unsigned int TemporaryConfigurationAxis; // eax
-  __int64 v8; // rdx
-  unsigned __int8 v9; // r9
-  __int64 (__fastcall *v10)(__int64, int, int, unsigned __int8, int); // r11
-  __int64 v11; // r10
-  __int64 v12; // rcx
+  __int64 v3; // rdx
+  unsigned __int8 v4; // r9
+  __int64 (__fastcall *v5)(__int64, int, int, unsigned __int8, int); // r11
+  __int64 v6; // r10
+  __int64 v7; // rcx
   __int64 result; // rax
 
-  v4 = 0;
-  v6 = 0LL;
+  v0 = 0;
+  v1 = 0LL;
   do
   {
-    LOBYTE(a4) = (*(_BYTE *)(v6 + *a2) & 2) != 0;
-    TemporaryConfigurationAxis = anonymous_namespace_::GetTemporaryConfigurationAxis(v4, *a2, a3, a4);
-    v12 = v11 + 72;
-    if ( v10 == CInteraction::SetTemporaryConfiguration )
+    TemporaryConfigurationAxis = anonymous_namespace_::GetTemporaryConfigurationAxis(v0);
+    v7 = v6 + 72;
+    if ( v5 == CInteraction::SetTemporaryConfiguration )
     {
-      result = CInteraction::SetTemporaryConfiguration(v12, TemporaryConfigurationAxis, 0, v9, *(_DWORD *)(v6 + v8 + 4));
+      result = CInteraction::SetTemporaryConfiguration(v7, TemporaryConfigurationAxis, 0, v4, *(_DWORD *)(v1 + v3 + 4));
     }
     else
     {
-      result = ((__int64 (__fastcall *)(__int64, _QWORD, _QWORD))v10)(v12, TemporaryConfigurationAxis, 0LL);
+      result = ((__int64 (__fastcall *)(__int64, _QWORD, _QWORD))v5)(v7, TemporaryConfigurationAxis, 0LL);
     }
-    ++v4;
-    v6 += 12LL;
+    ++v0;
+    v1 += 12LL;
   }
-  while ( v4 < 3 );
+  while ( v0 < 3 );
   return result;
 }

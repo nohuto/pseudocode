@@ -129,7 +129,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::SetTrack
         0);
     }
     v10 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId((__int64)v18, v21);
-    v19 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v10, v10);
+    v19 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v10);
     v20 = *(volatile signed __int32 **)(v11 + 16);
     v12 = SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance();
     winrt::hstring::operator=((volatile signed __int32 **)v12 + 30, (__int64)&v19);
@@ -162,7 +162,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetsList::SetTrack
         0);
     }
     v15 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId((__int64)v18, v21);
-    v19 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v15, v15);
+    v19 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v15);
     v20 = *(volatile signed __int32 **)(v16 + 16);
     v17 = SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance();
     winrt::hstring::operator=((volatile signed __int32 **)v17 + 31, (__int64)&v19);

@@ -8,33 +8,33 @@
  *     RoReferenceEx
  */
 
-void __fastcall EQoSUpdateAppMarkingSetting(int a1, __int64 a2)
+void __fastcall EQoSUpdateAppMarkingSetting(int a1)
 {
-  int v2; // r8d
-  int v3; // r9d
-  int v4; // eax
-  __int64 v5; // rax
-  _DWORD v6[2]; // [rsp+20h] [rbp-38h] BYREF
-  int *v7; // [rsp+28h] [rbp-30h]
-  int v8; // [rsp+30h] [rbp-28h]
-  __int128 v9; // [rsp+34h] [rbp-24h]
-  int v10; // [rsp+44h] [rbp-14h]
-  int v11; // [rsp+60h] [rbp+8h] BYREF
+  int v1; // r8d
+  int v2; // r9d
+  int v3; // eax
+  __int64 v4; // rax
+  _DWORD v5[2]; // [rsp+20h] [rbp-38h] BYREF
+  int *v6; // [rsp+28h] [rbp-30h]
+  int v7; // [rsp+30h] [rbp-28h]
+  __int128 v8; // [rsp+34h] [rbp-24h]
+  int v9; // [rsp+44h] [rbp-14h]
+  int v10; // [rsp+60h] [rbp+8h] BYREF
 
-  v11 = a1;
-  v6[1] = 0;
-  v9 = 0LL;
-  v10 = 0;
-  if ( RoReferenceEx(&dword_140230040, a2, (unsigned int)EQoSpPolicyAppMarkingSetting) )
+  v10 = a1;
+  v5[1] = 0;
+  v8 = 0LL;
+  v9 = 0;
+  if ( RoReferenceEx(&dword_140230040) )
   {
-    v4 = v3;
-    LOBYTE(v4) = v2 != 0;
-    v11 = v4;
-    v5 = *(_QWORD *)(qword_140230038 + 8);
-    v7 = &v11;
-    v6[0] = v3;
-    v8 = 4;
-    (*(void (__fastcall **)(_DWORD *))(v5 + 80))(v6);
+    v3 = v2;
+    LOBYTE(v3) = v1 != 0;
+    v10 = v3;
+    v4 = *(_QWORD *)(qword_140230038 + 8);
+    v6 = &v10;
+    v5[0] = v2;
+    v7 = 4;
+    (*(void (__fastcall **)(_DWORD *))(v4 + 80))(v5);
     EQoSDeReferenceQoSpContext((__int64)&EQoSPacerContext);
   }
 }

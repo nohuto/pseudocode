@@ -19,7 +19,7 @@
  *     MiUpdateLargePageBitMap
  */
 
-__int64 __fastcall MiFreeLargeZeroPages(unsigned __int64 a1, __int64 a2, unsigned int a3)
+__int64 __fastcall MiFreeLargeZeroPages(__int64 a1, __int64 a2, unsigned int a3)
 {
   __int64 v3; // r14
   __int64 v4; // rbp
@@ -59,7 +59,7 @@ __int64 __fastcall MiFreeLargeZeroPages(unsigned __int64 a1, __int64 a2, unsigne
       else
       {
         v12 = MiLargePageSizes[v4];
-        MiUpdateLargePageBitMap(a1, 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v9 + 0x44000000000LL) >> 4), v12, 0, 1u);
+        MiUpdateLargePageBitMap(a1, 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v9 + 0x44000000000LL) >> 4), v12, 0, 1);
         v13 = MiLockPageInline((__int64)v9);
         v15 = 0LL;
         *(_QWORD *)&v14 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v9 + 0x44000000000LL) >> 4);

@@ -51,7 +51,7 @@ LABEL_5:
   }
   do
   {
-    if ( MmIsAddressValidEx((__int64)v5, 0LL) )
+    if ( MmIsAddressValidEx((__int64)v5) )
     {
       v10 = MmGetPhysicalAddress(v5);
       v11 = IopRemovePageFromPageMap(

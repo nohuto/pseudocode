@@ -122,15 +122,10 @@ LABEL_31:
     {
       LODWORD(v17) = -1073741801;
       WdLogSingleEntry1(1LL, -1073741801LL);
-      DxgkLogInternalTriageEvent(
-        v28,
-        0x40000LL,
-        v29,
-        (__int64)L"Could not wait on fence array - filtered fence object storage allocation failed. Status = 0x%I64p",
-        -1073741801LL,
-        0LL,
-        0LL,
-        0LL);
+      HIDWORD(v36) = 0;
+      HIDWORD(v35) = 0;
+      HIDWORD(v34) = 0;
+      DxgkLogInternalTriageEvent(v28, 0x40000LL, v29);
       goto LABEL_14;
     }
     v9 = 0;
@@ -194,19 +189,14 @@ LABEL_9:
     v47 = 0LL;
     LODWORD(v34) = 24;
     Object = ObCreateObject(0LL, (__int64)ExEventObjectType, (__int64)v46, 0LL, 0LL, v34, v35, v36, (__int64)&Event);
-    v17 = Object;
+    LODWORD(v17) = Object;
     if ( Object < 0 )
     {
       WdLogSingleEntry1(1LL, Object);
-      DxgkLogInternalTriageEvent(
-        v30,
-        0x40000LL,
-        v31,
-        (__int64)L"Could not wait on fence array - kernel event object creation failed. Status = 0x%I64p",
-        v17,
-        0LL,
-        0LL,
-        0LL);
+      HIDWORD(v36) = 0;
+      HIDWORD(v35) = 0;
+      HIDWORD(v34) = 0;
+      DxgkLogInternalTriageEvent(v30, 0x40000LL, v31);
     }
     else
     {
@@ -226,15 +216,10 @@ LABEL_9:
       {
         ObfDereferenceObject(Event);
         WdLogSingleEntry1(1LL, v17);
-        DxgkLogInternalTriageEvent(
-          v32,
-          0x40000LL,
-          v33,
-          (__int64)L"Could not wait on fence array - scheduler submission of the CPU wait failed. Status = 0x%I64p",
-          v17,
-          0LL,
-          0LL,
-          0LL);
+        HIDWORD(v36) = 0;
+        HIDWORD(v35) = 0;
+        HIDWORD(v34) = 0;
+        DxgkLogInternalTriageEvent(v32, 0x40000LL, v33);
       }
       else
       {

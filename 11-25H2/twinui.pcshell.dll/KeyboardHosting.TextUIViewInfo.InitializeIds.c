@@ -26,21 +26,20 @@ void __fastcall KeyboardHosting::TextUIViewInfo::InitializeIds(KeyboardHosting::
   const wchar_t *StringRawBuffer; // rax
   __int64 v7; // rcx
   struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *v8; // rdx
-  __int64 v9; // r9
   int *i; // rcx
-  _BYTE *v11; // rdx
-  __int64 v12; // rax
-  const struct _tlgProvider_t *v13; // rbx
+  _BYTE *v10; // rdx
+  __int64 v11; // rax
+  const struct _tlgProvider_t *v12; // rbx
   const WCHAR *ViewTypesString; // rax
-  HSTRING v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  int v18; // [rsp+40h] [rbp-29h] BYREF
-  char v19; // [rsp+44h] [rbp-25h]
-  const wchar_t *v20[2]; // [rsp+50h] [rbp-19h] BYREF
-  const WCHAR *v21; // [rsp+60h] [rbp-9h] BYREF
-  PCWSTR v22; // [rsp+68h] [rbp-1h] BYREF
-  void *v23[4]; // [rsp+70h] [rbp+7h] BYREF
+  HSTRING v14; // rcx
+  __int64 v15; // r8
+  __int64 v16; // r9
+  int v17; // [rsp+40h] [rbp-29h] BYREF
+  char v18; // [rsp+44h] [rbp-25h]
+  const wchar_t *v19[2]; // [rsp+50h] [rbp-19h] BYREF
+  const WCHAR *v20; // [rsp+60h] [rbp-9h] BYREF
+  PCWSTR v21; // [rsp+68h] [rbp-1h] BYREF
+  void *v22[4]; // [rsp+70h] [rbp+7h] BYREF
 
   v1 = (char *)this + 24;
   if ( *((_QWORD *)this + 3) == *((_QWORD *)this + 4) || *(_DWORD *)this == -1 )
@@ -59,75 +58,74 @@ void __fastcall KeyboardHosting::TextUIViewInfo::InitializeIds(KeyboardHosting::
       if ( !KeyboardHosting::TextUIViewInfo::IsAppDefaultView(this) )
       {
         StringRawBuffer = WindowsGetStringRawBuffer(*v4, 0LL);
-        v20[0] = StringRawBuffer;
+        v19[0] = StringRawBuffer;
         v7 = -1LL;
         do
         {
           ++v7;
         }
         while ( StringRawBuffer[v7] );
-        v20[1] = (const wchar_t *)v7;
-        KeyboardHosting::GetViewTypeFromExperienceId((__int64)&v18, (__int64)v20);
-        if ( v19 )
+        v19[1] = (const wchar_t *)v7;
+        KeyboardHosting::GetViewTypeFromExperienceId((__int64)&v17, (__int64)v19);
+        if ( v18 )
         {
           for ( i = *(int **)v1; i != *((int **)this + 4); ++i )
           {
-            if ( *i == v18 )
+            if ( *i == v17 )
             {
               goto LABEL_18;
             }
           }
-          v11 = (_BYTE *)*((_QWORD *)v1 + 1);
-          if ( v11 == *((_BYTE **)v1 + 2) )
+          v10 = (_BYTE *)*((_QWORD *)v1 + 1);
+          if ( v10 == *((_BYTE **)v1 + 2) )
           {
             std::vector<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType>::_Emplace_reallocate<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType const &>(
               (__int64)v1,
-              v11,
-              &v18);
+              v10,
+              &v17);
           }
           else
           {
-            *(_DWORD *)v11 = v18;
+            *(_DWORD *)v10 = v17;
             *((_QWORD *)v1 + 1) += 4LL;
           }
-          LOBYTE(v9) = 0;
           std::_Sort_unchecked<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType *,std::less<void>>(
             *(int **)v1,
             *((int **)this + 4),
             (__int64)(*((_QWORD *)this + 4) - *(_QWORD *)v1) >> 2,
-            v9);
+            0);
         }
 LABEL_18:
-        v12 = ExperienceManagerUtils::WindowFromViewWrapper(
+        v11 = ExperienceManagerUtils::WindowFromViewWrapper(
                 *((__int64 (__fastcall ****)(__int64, int *, __int64))this + 7),
                 v8);
-        if ( v12 )
+        if ( v11 )
         {
-          *(_DWORD *)this = v12;
+          *(_DWORD *)this = v11;
         }
-        v13 = TouchKeyboardExperienceTraceLogging::Provider();
-        if ( *(_DWORD *)v13 > 5u )
+        v12 = TouchKeyboardExperienceTraceLogging::Provider();
+        if ( *(_DWORD *)v12 > 5u )
         {
-          ViewTypesString = (const WCHAR *)KeyboardHosting::TextUIViewInfo::GetViewTypesString((__int64)this, v23);
+          ViewTypesString = (const WCHAR *)KeyboardHosting::TextUIViewInfo::GetViewTypesString((__int64)this, v22);
           if ( *((_QWORD *)ViewTypesString + 3) > 7uLL )
           {
             ViewTypesString = *(const WCHAR **)ViewTypesString;
           }
-          v15 = (HSTRING)*((_QWORD *)this + 2);
-          v21 = ViewTypesString;
-          v18 = *(_DWORD *)this;
-          v22 = WindowsGetStringRawBuffer(v15, 0LL);
-          v20[0] = (const wchar_t *)"InitializeIds:ApplicationViewId initialized";
+          v14 = (HSTRING)*((_QWORD *)this + 2);
+          v20 = ViewTypesString;
+          v17 = *(_DWORD *)this;
+          v21 = WindowsGetStringRawBuffer(v14, 0LL);
+          v19[0] = (const wchar_t *)"InitializeIds:ApplicationViewId initialized";
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-            (__int64)v13,
+            (__int64)v12,
             byte_18088018A,
+            v15,
             v16,
-            v17,
-            v20,
-            &v22,
-            (__int64)&v18,
-            &v21);
-          std::wstring::_Tidy_deallocate(v23);
+            v19,
+            &v21,
+            (__int64)&v17,
+            &v20);
+          std::wstring::_Tidy_deallocate(v22);
         }
       }
     }

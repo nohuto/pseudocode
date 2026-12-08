@@ -54,7 +54,7 @@ void __fastcall PopDiagTracePowerLimitRequestValueUpdate(__int64 a1, __int64 a2)
         {
           if ( a2 )
           {
-            PoStoreDiagnosticContext(a2, 0LL, &NumberOfBytes, 0LL);
+            PoStoreDiagnosticContext(a2, 0LL, &NumberOfBytes);
             v9 = (unsigned __int64 *)ExAllocatePool2(POOL_FLAG_PAGED, NumberOfBytes, 'PEVT');
             v4 = v9;
             if ( !v9 )

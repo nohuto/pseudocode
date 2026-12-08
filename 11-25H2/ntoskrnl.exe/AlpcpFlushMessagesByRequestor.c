@@ -39,7 +39,7 @@ __int64 __fastcall AlpcpFlushMessagesByRequestor(__int64 a1, unsigned __int64 *a
   {
     v8 = a2 + 25;
   }
-  v9 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)v8, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
   {
@@ -94,7 +94,7 @@ LABEL_8:
       {
         v17 = a2 + 25;
       }
-      v18 = KeAbPreAcquire((__int64)v17, 0LL, 0LL);
+      v18 = KeAbPreAcquire((__int64)v17, 0LL);
       v19 = v18;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v17, 0LL) )
       {

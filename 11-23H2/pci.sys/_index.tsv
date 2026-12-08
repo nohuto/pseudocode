@@ -841,7 +841,7 @@ PciDeviceMatchCallback	0x54FE0	PAGE	PciDeviceMatchCallback.c	d2dc5a29b28f65a4
 PciDevice_QueryCapabilities	0x55040	PAGE	PciDevice_QueryCapabilities.c	b5a8dff19cd4ccb6
 PciQueryPowerCapabilities	0x55200	PAGE	PciQueryPowerCapabilities.c	fbacf750f9da3dd2
 PciQueryDeviceID	0x55490	PAGE	PciQueryDeviceID.c	bdf8a7316248fda2
-PciDevice_QueryId	0x55570	PAGE	PciDevice_QueryId.c	4156965e3ca27c99
+PciDevice_QueryId	0x55570	PAGE	PciDevice_QueryId.c	a1dc8d91efd9ec94
 PciQueryCompatibleIDs	0x556B0	PAGE	PciQueryCompatibleIDs.c	1826bba760d9e7aa
 PciQueryHardwareIDs	0x55A80	PAGE	PciQueryHardwareIDs.c	381e53741eb77bab
 PciQueryInstanceID	0x55D1C	PAGE	PciQueryInstanceID.c	aed0f5ffcbbc6e33

@@ -19,41 +19,40 @@ __int64 __fastcall WfpReinjectTunnelPacketTL(__int64 a1)
   int v5; // r14d
   char v6; // bp
   int v7; // esi
-  __int64 v8; // r8
-  char v9; // al
-  __int64 v10; // r8
-  unsigned int v12; // [rsp+A0h] [rbp+8h] BYREF
-  __int64 v13; // [rsp+A8h] [rbp+10h] BYREF
+  char v8; // al
+  __int64 v9; // r8
+  int v11; // [rsp+A0h] [rbp+8h] BYREF
+  __int64 v12; // [rsp+A8h] [rbp+10h] BYREF
 
-  v12 = 0;
-  v3 = WfpAleAcquireStackEndpoint(*(_DWORD **)(a1 + 88), (int *)&v12);
+  v11 = 0;
+  v3 = WfpAleAcquireStackEndpoint(*(_DWORD **)(a1 + 88), &v11);
   if ( v3 )
   {
     v4 = *(_QWORD *)(a1 + 88);
-    v13 = 0LL;
+    v12 = 0LL;
     v5 = *(_DWORD *)(v4 + 52) & 0x10;
     v6 = (*(_DWORD *)(v4 + 48) & 0x10) != 0;
     LOWORD(v2) = *(_DWORD *)(a1 + 48) != 0 ? 23 : 2;
-    v7 = WfpAleLookupNlSessionState(v2, v4, &v13);
+    v7 = WfpAleLookupNlSessionState(v2, v4, &v12);
     if ( v7 >= 0 )
     {
-      v9 = IppInspectLookupNlClientFlags(*(_DWORD *)(a1 + 48), *(_DWORD *)(a1 + 96), v6);
+      v8 = IppInspectLookupNlClientFlags(*(_DWORD *)(a1 + 48), *(_DWORD *)(a1 + 96), v6);
       if ( v5 )
       {
-        v10 = *(_QWORD *)(*(_QWORD *)(a1 + 88) + 472LL);
+        v9 = *(_QWORD *)(*(_QWORD *)(a1 + 88) + 472LL);
       }
       else
       {
-        v10 = 0LL;
+        v9 = 0LL;
       }
       IppInspectInjectTlSend(
         *(_DWORD *)(a1 + 48),
-        v9,
+        v8,
         *(_QWORD *)(a1 + 72),
         *(_QWORD *)(a1 + 104),
         *(_DWORD *)(a1 + 112),
-        v13,
-        v10,
+        v12,
+        v9,
         a1 + 52,
         *(_DWORD *)(a1 + 100),
         *(_DWORD *)(a1 + 96),
@@ -66,7 +65,7 @@ __int64 __fastcall WfpReinjectTunnelPacketTL(__int64 a1)
     }
     if ( v3 != (volatile signed __int32 *)-1LL )
     {
-      InetInspectDereferenceEndpoint((__int64)v3, v12, v8);
+      InetInspectDereferenceEndpoint((__int64)v3, v11);
     }
   }
   else

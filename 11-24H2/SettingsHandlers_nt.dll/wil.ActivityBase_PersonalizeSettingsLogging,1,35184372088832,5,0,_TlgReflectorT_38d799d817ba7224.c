@@ -20,7 +20,6 @@ void __fastcall wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,
   void *v6; // rbx
   HANDLE v7; // rax
   const struct _tlgProvider_t *v8; // rax
-  __int64 v9; // r8
 
   v2 = *(volatile signed __int32 **)(a1 + 232);
   if ( v2 )
@@ -47,7 +46,7 @@ void __fastcall wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,
   {
     *(_DWORD *)a1 = 2;
     v8 = PersonalizeSettingsLogging::Provider();
-    _tlgWriteActivityAutoStop<35184372088832,5>(v8, a1 + 8, v9);
+    _tlgWriteActivityAutoStop<35184372088832,5>(v8, a1 + 8);
   }
   *(_DWORD *)a1 = 3;
 }

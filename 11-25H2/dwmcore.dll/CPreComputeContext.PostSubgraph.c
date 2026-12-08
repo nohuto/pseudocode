@@ -106,48 +106,49 @@ __int64 __fastcall CPreComputeContext::PostSubgraph(CPreComputeContext *this, co
   int v71; // ebx
   unsigned int v72; // eax
   DWORD v73; // r9d
-  __int64 v74; // r8
-  __int64 v75; // r9
   void *InputHandle; // r13
-  int v77; // eax
-  __int64 *v78; // rdx
-  __int128 v79; // xmm0
-  __int64 *v80; // rdi
-  __int64 v81; // rax
-  __int64 v82; // rdx
-  unsigned int v83; // ebx
-  unsigned int v84; // eax
-  __int64 v85; // rcx
-  __int64 v86; // rax
+  int v75; // eax
+  __int64 *v76; // rdx
+  __int128 v77; // xmm0
+  __int64 *v78; // rdi
+  __int64 v79; // rax
+  unsigned int v80; // edx
+  int v81; // ebx
+  unsigned int v82; // eax
+  DWORD v83; // r9d
+  __int64 v84; // rcx
+  __int64 v85; // rax
+  __int64 v86; // rcx
   _OWORD *v87; // rax
-  CBspPreComputeHelper *v88; // rbx
-  CBspPreComputeHelper *v89; // r12
-  const struct CVisual *v90; // r8
-  int v91; // eax
-  unsigned int v92; // edi
-  int v93; // eax
-  bool v94; // al
-  CPreComputeContext::SubTreeContext *v95; // rcx
-  unsigned __int8 v96; // [rsp+30h] [rbp-A9h]
-  int v97[2]; // [rsp+38h] [rbp-A1h] BYREF
-  CPreComputeContext::SubTreeContext *v98; // [rsp+40h] [rbp-99h]
-  __int128 v99; // [rsp+48h] [rbp-91h] BYREF
-  _BYTE v100[24]; // [rsp+58h] [rbp-81h] BYREF
-  __int128 v101; // [rsp+70h] [rbp-69h] BYREF
-  __int64 v102; // [rsp+80h] [rbp-59h]
-  _BYTE v103[72]; // [rsp+90h] [rbp-49h] BYREF
-  __int128 v104; // [rsp+E0h] [rbp+7h] BYREF
-  __int64 v105; // [rsp+F0h] [rbp+17h]
+  __int64 v88; // rdx
+  CBspPreComputeHelper *v89; // rbx
+  CBspPreComputeHelper *v90; // r12
+  const struct CVisual *v91; // r8
+  int v92; // eax
+  unsigned int v93; // edi
+  int v94; // eax
+  bool v95; // al
+  CPreComputeContext::SubTreeContext *v96; // rcx
+  unsigned __int8 v97; // [rsp+30h] [rbp-A9h]
+  int v98[2]; // [rsp+38h] [rbp-A1h] BYREF
+  CPreComputeContext::SubTreeContext *v99; // [rsp+40h] [rbp-99h]
+  __int128 v100; // [rsp+48h] [rbp-91h] BYREF
+  _BYTE v101[24]; // [rsp+58h] [rbp-81h] BYREF
+  __int128 v102; // [rsp+70h] [rbp-69h] BYREF
+  __int64 v103; // [rsp+80h] [rbp-59h]
+  _BYTE v104[72]; // [rsp+90h] [rbp-49h] BYREF
+  __int128 v105; // [rsp+E0h] [rbp+7h] BYREF
+  __int64 v106; // [rsp+F0h] [rbp+17h]
   wil::details::in1diag3 *retaddr; // [rsp+138h] [rbp+5Fh]
 
   v4 = *((_QWORD *)this + 1);
   v5 = *((_QWORD *)this + 194);
   TreeData = 0LL;
-  *(_QWORD *)&v99 = *((_QWORD *)this + 195);
+  *(_QWORD *)&v100 = *((_QWORD *)this + 195);
   v7 = (CPreComputeContext::SubTreeContext *)(v4 - 352);
   v8 = *(_QWORD *)a2;
-  v98 = v7;
-  v96 = 0;
+  v99 = v7;
+  v97 = 0;
   if ( (*(unsigned __int8 (__fastcall **)(const struct CVisualTree *))(v8 + 184))(a2) )
   {
     TreeData = CVisual::FindTreeData((CVisual *)v5, a2);
@@ -173,7 +174,7 @@ __int64 __fastcall CPreComputeContext::PostSubgraph(CPreComputeContext *this, co
   }
   if ( (*(_BYTE *)(v5 + 96) & 1) != 0 )
   {
-    v96 = 1;
+    v97 = 1;
     v14 = 0LL;
     TransformParentDataInternal = CVisual::GetTransformParentDataInternal((CVisual *)v5);
     if ( TransformParentDataInternal
@@ -183,7 +184,7 @@ __int64 __fastcall CPreComputeContext::PostSubgraph(CPreComputeContext *this, co
       v19 = *(_QWORD *)this;
       v14 = TransformParent;
       v20 = (_OWORD *)*((_QWORD *)this + 1);
-      *(_QWORD *)v97 = v20;
+      *(_QWORD *)v98 = v20;
       while ( (_OWORD *)v19 != v20 )
       {
         if ( v14 != CVisual::GetTransformParent((CVisual *)v5, *(CVisual ***)(v19 + 328), v18) )
@@ -191,7 +192,7 @@ __int64 __fastcall CPreComputeContext::PostSubgraph(CPreComputeContext *this, co
           v21 = 1;
           goto LABEL_15;
         }
-        v20 = *(_OWORD **)v97;
+        v20 = *(_OWORD **)v98;
         v19 += 352LL;
       }
     }
@@ -211,24 +212,23 @@ LABEL_15:
     if ( CCommonRegistryData::EnableDwmMoveRectHints
       && (*(unsigned __int8 (__fastcall **)(const struct CVisualTree *))(*(_QWORD *)a2 + 184LL))(a2) )
     {
-      memset(v100, 0, sizeof(v100));
+      memset(v101, 0, sizeof(v101));
       v24 = *((_DWORD *)this + 368);
-      v102 = *(_OWORD *)&_mm_unpackhi_pd(*(__m128d *)&v100[8], *(__m128d *)&v100[8]);
-      v101 = *(_OWORD *)v100;
-      v25 = v24 ? (__int128 *)(*((_QWORD *)this + 183) + 24LL * (unsigned int)(v24 - 1)) : &v101;
+      v103 = *(_OWORD *)&_mm_unpackhi_pd(*(__m128d *)&v101[8], *(__m128d *)&v101[8]);
+      v102 = *(_OWORD *)v101;
+      v25 = v24 ? (__int128 *)(*((_QWORD *)this + 183) + 24LL * (unsigned int)(v24 - 1)) : &v102;
       v26 = *v25;
       v27 = *((_QWORD *)v25 + 2);
       v28 = *(_QWORD *)v25;
-      v105 = v27;
-      v104 = v26;
+      v106 = v27;
+      v105 = v26;
       if ( v28 == v5 )
       {
-        *(_OWORD *)v100 = *(_OWORD *)(v5 + 152);
+        *(_OWORD *)v101 = *(_OWORD *)(v5 + 152);
         CPreComputeContext::ConsiderMoveRectHintCandidate(
           (__int64 *)this,
           v5,
-          (const struct D2D_RECT_F *)((char *)&v104 + 8),
-          (__int64)v100);
+          (const struct D2D_RECT_F *)((char *)&v105 + 8));
         v29 = *((_DWORD *)this + 368);
         if ( v29 )
         {
@@ -268,8 +268,8 @@ LABEL_15:
     }
     *(_DWORD *)(v5 + 96) = (v35 << 8) ^ (*(_DWORD *)(v5 + 96) ^ (v35 << 8)) & 0xFFFC00FF;
   }
-  v36 = v99;
-  if ( (_QWORD)v99 )
+  v36 = v100;
+  if ( (_QWORD)v100 )
   {
     v37 = CVisual::HasInputSink((CVisual *)v5);
     v38 = *(_DWORD *)(v5 + 96);
@@ -284,12 +284,12 @@ LABEL_15:
       v40 = v39;
     }
     v41 = v40;
-    if ( (v38 & 0x100) != 0 && (*(_DWORD *)(v99 + 96) & 0x100) != 0 )
+    if ( (v38 & 0x100) != 0 && (*(_DWORD *)(v100 + 96) & 0x100) != 0 )
     {
       v41 = v40 | 0x200;
     }
-    v42 = (v38 | *(_DWORD *)(v99 + 96) | (v41 << 8)) ^ ((v38 | *(_DWORD *)(v99 + 96) | (v41 << 8)) ^ *(_DWORD *)(v99 + 96)) & 0xFFFC00FF;
-    *(_DWORD *)(v99 + 96) = v42;
+    v42 = (v38 | *(_DWORD *)(v100 + 96) | (v41 << 8)) ^ ((v38 | *(_DWORD *)(v100 + 96) | (v41 << 8)) ^ *(_DWORD *)(v100 + 96)) & 0xFFFC00FF;
+    *(_DWORD *)(v100 + 96) = v42;
     if ( (v42 & 1) != 0 )
     {
       TMil3DRect<float,TMilRect_<float,D2D_RECT_F,D3D_RECT_F,D2D_POINTANDSIZE_F,RectUniqueness::NotNeeded>,D3D_RECT_F,MilPointAndSizeF,RectUniqueness::NotNeeded>::UnionUnsafe(
@@ -367,7 +367,7 @@ LABEL_15:
   }
   if ( (*(_BYTE *)(v5 + 107) & 1) != 0 )
   {
-    v54 = CPreComputeContext::ProcessPostSubgraphBackdropInput(this, (struct CVisual *)v5, v96);
+    v54 = CPreComputeContext::ProcessPostSubgraphBackdropInput(this, (struct CVisual *)v5, v97);
     v55 = v54;
     if ( v54 < 0 )
     {
@@ -381,7 +381,7 @@ LABEL_15:
   }
   if ( (**(_DWORD **)(v5 + 232) & 0x400000) != 0 )
   {
-    v56 = CPreComputeContext::ProcessPostSubgraphWindowBackgroundTreatment(this, (struct CVisual *)v5, v96);
+    v56 = CPreComputeContext::ProcessPostSubgraphWindowBackgroundTreatment(this, (struct CVisual *)v5, v97);
     v57 = v56;
     if ( v56 < 0 )
     {
@@ -395,7 +395,7 @@ LABEL_15:
   }
   if ( (*(_BYTE *)(v5 + 96) & 4) != 0 )
   {
-    --*((_DWORD *)v98 + 85);
+    --*((_DWORD *)v99 + 85);
     v58 = CPreComputeContext::AddLocalBoundsToSubTreesDirtyRegion(this, (struct CVisual *)v5);
     v59 = v58;
     if ( v58 < 0 )
@@ -409,24 +409,24 @@ LABEL_15:
     }
     if ( dword_18044ADB8 && (*(int *)(v5 + 264) > 0 || *(int *)(v5 + 268) > 0) )
     {
-      v60 = (void **)DwmDbg::DbgString::DbgString((char **)&v99, word_180342B2C);
-      *(_QWORD *)v100 = 0LL;
-      *(_QWORD *)&v100[8] = a2;
-      *(_QWORD *)v103 = &v103[24];
-      *(_QWORD *)&v103[8] = &v103[24];
-      *(_QWORD *)&v103[16] = &v103[56];
+      v60 = (void **)DwmDbg::DbgString::DbgString((char **)&v100, word_180342B2C);
+      *(_QWORD *)v101 = 0LL;
+      *(_QWORD *)&v101[8] = a2;
+      *(_QWORD *)v104 = &v104[24];
+      *(_QWORD *)&v104[8] = &v104[24];
+      *(_QWORD *)&v104[16] = &v104[56];
       detail::vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>::push_back(
-        (detail::liberal_expansion_policy *)v103,
-        v100);
-      v61 = DwmDbg::DbgString::DbgString((char **)v97, "PreCompute-AddedDirtyRectInPostSubgraph");
-      DwmDbg::Backdrops::LogTreeWalkEtwEvent(v61, (const void *)v5, (__int64 *)a2, (__int64)v103, v60);
-      detail::vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>::~vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>((__int64)v103);
+        (detail::liberal_expansion_policy *)v104,
+        v101);
+      v61 = DwmDbg::DbgString::DbgString((char **)v98, "PreCompute-AddedDirtyRectInPostSubgraph");
+      DwmDbg::Backdrops::LogTreeWalkEtwEvent(v61, (const void *)v5, (__int64 *)a2, (__int64)v104, v60);
+      detail::vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>::~vector_facade<CVisualTreePath::VisualTreePathUnit,detail::buffer_impl<CVisualTreePath::VisualTreePathUnit,2,1,detail::liberal_expansion_policy>>((__int64)v104);
     }
   }
   if ( TreeData )
   {
     v62 = *(_BYTE *)(v5 + 104);
-    v99 = 0LL;
+    v100 = 0LL;
     if ( (v62 & 0x40) != 0 && v62 >> 7 != (((*(int *)(v5 + 96) >> 8) & 0x20) != 0) )
     {
       v63 = (*(_DWORD *)(v5 + 96) >> 6) ^ (v62 ^ (*(_DWORD *)(v5 + 96) >> 6)) & 0x7F;
@@ -451,9 +451,9 @@ LABEL_15:
       {
         v65 = 0LL;
       }
-      *(_QWORD *)&v99 = v65;
+      *(_QWORD *)&v100 = v65;
       v68 = (_QWORD *)((char *)this + 1432);
-      DWORD2(v99) = v63 >> 7;
+      DWORD2(v100) = v63 >> 7;
       v69 = *((_DWORD *)this + 364);
       v70 = v69 + 1;
       if ( v69 + 1 < v69 )
@@ -472,19 +472,19 @@ LABEL_112:
       }
       if ( v70 > *((_DWORD *)this + 363) )
       {
-        *(_QWORD *)v97 = &v99;
-        v71 = DynArrayImpl<0>::Grow((__int64)this + 1432, 0x10u, 1, 0, (unsigned __int64 *)v97);
+        *(_QWORD *)v98 = &v100;
+        v71 = DynArrayImpl<0>::Grow((__int64)this + 1432, 0x10u, 1, 0, (unsigned __int64 *)v98);
         v73 = v71;
         if ( v71 < 0 )
         {
           v72 = 192;
           goto LABEL_112;
         }
-        *(_OWORD *)((unsigned int)(16 * (*((_DWORD *)this + 364))++) + *v68) = **(_OWORD **)v97;
+        *(_OWORD *)((unsigned int)(16 * (*((_DWORD *)this + 364))++) + *v68) = **(_OWORD **)v98;
       }
       else
       {
-        *(_OWORD *)(*v68 + 16LL * *((unsigned int *)this + 364)) = v99;
+        *(_OWORD *)(*v68 + 16LL * *((unsigned int *)this + 364)) = v100;
         *((_DWORD *)this + 364) = v70;
       }
     }
@@ -493,122 +493,122 @@ LABEL_112:
     {
       if ( ((*(_BYTE *)(v5 + 104) & 0x20) != 0 || *((_BYTE *)this + 1616)) && IsNotifyInputSinkParentedPresent() )
       {
-        v77 = *((_DWORD *)this + 290);
-        v78 = 0LL;
-        if ( v77 )
+        v75 = *((_DWORD *)this + 290);
+        v76 = 0LL;
+        if ( v75 )
         {
-          v78 = (__int64 *)(*((_QWORD *)this + 144) + 8LL * (unsigned int)(v77 - 1));
+          v76 = (__int64 *)(*((_QWORD *)this + 144) + 8LL * (unsigned int)(v75 - 1));
         }
-        NotifyInputSinkParented((__int64)InputHandle, *v78);
+        NotifyInputSinkParented((__int64)InputHandle, *v76);
       }
       if ( (*(_BYTE *)(v5 + 104) & 0x20) != 0 || CTreeData::WorldTransformChangedInCurrentFrame((CTreeData *)TreeData) )
       {
-        v79 = *(_OWORD *)(TreeData + 35);
-        v80 = (__int64 *)((char *)this + 1512);
-        *(_QWORD *)v103 = InputHandle;
-        v81 = *((unsigned int *)this + 384);
-        *(_OWORD *)&v103[8] = v79;
-        v82 = (unsigned int)(v81 + 1);
-        *(_OWORD *)&v103[24] = *(_OWORD *)(TreeData + 37);
-        *(_OWORD *)&v103[40] = *(_OWORD *)(TreeData + 39);
-        *(_OWORD *)&v103[56] = *(_OWORD *)(TreeData + 41);
-        if ( (unsigned int)v82 < (unsigned int)v81 )
+        v77 = *(_OWORD *)(TreeData + 35);
+        v78 = (__int64 *)((char *)this + 1512);
+        *(_QWORD *)v104 = InputHandle;
+        v79 = *((unsigned int *)this + 384);
+        *(_OWORD *)&v104[8] = v77;
+        v80 = v79 + 1;
+        *(_OWORD *)&v104[24] = *(_OWORD *)(TreeData + 37);
+        *(_OWORD *)&v104[40] = *(_OWORD *)(TreeData + 39);
+        *(_OWORD *)&v104[56] = *(_OWORD *)(TreeData + 41);
+        if ( (int)v79 + 1 < (unsigned int)v79 )
         {
+          v81 = -2147024362;
+          v82 = 181;
           v83 = -2147024362;
-          v84 = 181;
-          LODWORD(v75) = -2147024362;
 LABEL_125:
-          MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v75, v84, 0LL);
+          MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v83, v82, 0LL);
           wil::details::in1diag3::Return_Hr(
             retaddr,
             1539LL,
             (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\engine\\precomputecontext.cpp",
-            (const char *)v83);
-          return v83;
+            (const char *)(unsigned int)v81);
+          return (unsigned int)v81;
         }
-        if ( (unsigned int)v82 > *((_DWORD *)this + 383) )
+        if ( v80 > *((_DWORD *)this + 383) )
         {
-          *(_QWORD *)v97 = v103;
-          v83 = DynArrayImpl<0>::Grow((__int64)this + 1512, 0x48u, 1, 0, (unsigned __int64 *)v97);
-          v75 = v83;
-          if ( (v83 & 0x80000000) != 0 )
+          *(_QWORD *)v98 = v104;
+          v81 = DynArrayImpl<0>::Grow((__int64)this + 1512, 0x48u, 1, 0, (unsigned __int64 *)v98);
+          v83 = v81;
+          if ( v81 < 0 )
           {
-            v84 = 192;
+            v82 = 192;
             goto LABEL_125;
           }
-          v85 = *v80;
-          v87 = *(_OWORD **)v97;
-          v82 = (unsigned int)(72 * *((_DWORD *)this + 384));
-          *(_OWORD *)(v82 + v85) = **(_OWORD **)v97;
-          *(_OWORD *)(v82 + v85 + 16) = v87[1];
-          *(_OWORD *)(v82 + v85 + 32) = v87[2];
-          *(_OWORD *)(v82 + v85 + 48) = v87[3];
-          *(_QWORD *)(v82 + v85 + 64) = *((_QWORD *)v87 + 8);
+          v86 = *v78;
+          v87 = *(_OWORD **)v98;
+          v88 = (unsigned int)(72 * *((_DWORD *)this + 384));
+          *(_OWORD *)(v88 + v86) = **(_OWORD **)v98;
+          *(_OWORD *)(v88 + v86 + 16) = v87[1];
+          *(_OWORD *)(v88 + v86 + 32) = v87[2];
+          *(_OWORD *)(v88 + v86 + 48) = v87[3];
+          *(_QWORD *)(v88 + v86 + 64) = *((_QWORD *)v87 + 8);
           ++*((_DWORD *)this + 384);
         }
         else
         {
-          v85 = 9 * v81;
-          v86 = *v80;
-          *(_OWORD *)(v86 + 8 * v85) = *(_OWORD *)v103;
-          *(_OWORD *)(v86 + 8 * v85 + 16) = *(_OWORD *)&v103[16];
-          *(_OWORD *)(v86 + 8 * v85 + 32) = *(_OWORD *)&v103[32];
-          *(_OWORD *)(v86 + 8 * v85 + 48) = *(_OWORD *)&v103[48];
-          *(_QWORD *)(v86 + 8 * v85 + 64) = *(_QWORD *)&v103[64];
-          *((_DWORD *)this + 384) = v82;
+          v84 = 9 * v79;
+          v85 = *v78;
+          *(_OWORD *)(v85 + 8 * v84) = *(_OWORD *)v104;
+          *(_OWORD *)(v85 + 8 * v84 + 16) = *(_OWORD *)&v104[16];
+          *(_OWORD *)(v85 + 8 * v84 + 32) = *(_OWORD *)&v104[32];
+          *(_OWORD *)(v85 + 8 * v84 + 48) = *(_OWORD *)&v104[48];
+          *(_QWORD *)(v85 + 8 * v84 + 64) = *(_QWORD *)&v104[64];
+          *((_DWORD *)this + 384) = v80;
         }
-        if ( IsNotifyInputSinkTransformChangedPresent(v85, v82, v74, v75) )
+        if ( IsNotifyInputSinkTransformChangedPresent() )
         {
-          NotifyInputSinkTransformChanged((__int64)InputHandle, (__int64)&v103[8]);
+          NotifyInputSinkTransformChanged((__int64)InputHandle, (__int64)&v104[8]);
         }
       }
     }
     *(_BYTE *)(v5 + 104) &= ~0x20u;
   }
-  v88 = *(CBspPreComputeHelper **)this;
-  v89 = (CBspPreComputeHelper *)*((_QWORD *)this + 1);
-  while ( v88 != v89 )
+  v89 = *(CBspPreComputeHelper **)this;
+  v90 = (CBspPreComputeHelper *)*((_QWORD *)this + 1);
+  while ( v89 != v90 )
   {
-    if ( v5 == *(_QWORD *)(*((_QWORD *)v88 + 41) + 72LL) )
+    if ( v5 == *(_QWORD *)(*((_QWORD *)v89 + 41) + 72LL) )
     {
-      v90 = 0LL;
+      v91 = 0LL;
     }
     else
     {
-      v90 = *(const struct CVisual **)(v5 + 88);
+      v91 = *(const struct CVisual **)(v5 + 88);
     }
-    v91 = CBspPreComputeHelper::PreComputePostSubgraph(v88, (struct CVisual *)v5, v90);
-    v92 = v91;
-    if ( v91 < 0 )
+    v92 = CBspPreComputeHelper::PreComputePostSubgraph(v89, (struct CVisual *)v5, v91);
+    v93 = v92;
+    if ( v92 < 0 )
     {
       wil::details::in1diag3::Return_Hr(
         retaddr,
         1556LL,
         (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\engine\\precomputecontext.cpp",
-        (const char *)(unsigned int)v91);
-      return v92;
+        (const char *)(unsigned int)v92);
+      return v93;
     }
-    v88 = (CBspPreComputeHelper *)((char *)v88 + 352);
+    v89 = (CBspPreComputeHelper *)((char *)v89 + 352);
   }
   if ( (*(_DWORD *)(v5 + 96) & 0x40000000) != 0 )
   {
-    v93 = *((_DWORD *)this + 272);
-    if ( v93 )
+    v94 = *((_DWORD *)this + 272);
+    if ( v94 )
     {
-      *((_DWORD *)this + 272) = v93 - 1;
+      *((_DWORD *)this + 272) = v94 - 1;
     }
   }
-  v94 = CVisual::Has3DContent((CVisual *)v5);
-  v95 = v98;
-  if ( v94 )
+  v95 = CVisual::Has3DContent((CVisual *)v5);
+  v96 = v99;
+  if ( v95 )
   {
-    --*((_DWORD *)v98 + 84);
+    --*((_DWORD *)v99 + 84);
   }
   *(_BYTE *)(v5 + 104) &= 0xE0u;
   *(_BYTE *)(v5 + 96) = 0;
-  if ( *(_QWORD *)(*((_QWORD *)v95 + 41) + 72LL) == v5 )
+  if ( *(_QWORD *)(*((_QWORD *)v96 + 41) + 72LL) == v5 )
   {
-    CPreComputeContext::SubTreeContext::EndWalk(v95, 0);
+    CPreComputeContext::SubTreeContext::EndWalk(v96, 0);
 LABEL_137:
     detail::vector_facade<CPreComputeContext::SubTreeContext,detail::buffer_impl<CPreComputeContext::SubTreeContext,3,1,detail::liberal_expansion_policy>>::pop_back((__int64 *)this);
   }

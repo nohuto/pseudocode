@@ -13,7 +13,7 @@ __int64 __fastcall MmLoadSystemImage(
         UNICODE_STRING *a1,
         const UNICODE_STRING *a2,
         UNICODE_STRING *a3,
-        unsigned int a4,
+        int a4,
         __int64 *a5,
         _QWORD *a6)
 {

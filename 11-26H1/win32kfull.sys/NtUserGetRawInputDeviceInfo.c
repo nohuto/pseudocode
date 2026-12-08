@@ -16,187 +16,185 @@
 __int64 __fastcall NtUserGetRawInputDeviceInfo(__int64 a1, int a2, _WORD *a3, unsigned int *a4)
 {
   __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
   unsigned int ULongFromUser; // eax
-  SIZE_T v11; // r15
-  __int64 v12; // rdi
-  unsigned int v13; // esi
-  __int64 v14; // rdx
-  __int64 v15; // rcx
+  SIZE_T v9; // r15
+  __int64 v10; // rdi
+  unsigned int v11; // esi
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  int v14; // ebx
+  int v15; // ebx
   int v16; // ebx
-  int v17; // ebx
-  int v18; // ebx
-  _OWORD *v19; // rax
-  int v20; // ecx
-  unsigned int v21; // ebx
-  _OWORD *v22; // rax
-  int v24; // ecx
-  volatile void *v25; // [rsp+20h] [rbp-78h] BYREF
-  int v26; // [rsp+28h] [rbp-70h]
-  unsigned int v27; // [rsp+2Ch] [rbp-6Ch]
-  _BYTE v28[8]; // [rsp+70h] [rbp-28h] BYREF
-  __int64 v29; // [rsp+78h] [rbp-20h]
+  _OWORD *v17; // rax
+  int v18; // ecx
+  unsigned int v19; // ebx
+  _OWORD *v20; // rax
+  int v22; // ecx
+  volatile void *v23; // [rsp+20h] [rbp-78h] BYREF
+  int v24; // [rsp+28h] [rbp-70h]
+  unsigned int v25; // [rsp+2Ch] [rbp-6Ch]
+  _BYTE v26[8]; // [rsp+70h] [rbp-28h] BYREF
+  __int64 v27; // [rsp+78h] [rbp-20h]
 
-  v27 = 0;
-  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v25, 1LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v28, v7, v8, v9);
+  v25 = 0;
+  EnterLeaveCritShared::EnterLeaveCritShared((__int64 *)&v23, 1LL);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v26, v7);
   ULongFromUser = RtlReadULongFromUser(a4);
-  v11 = ULongFromUser;
-  v27 = ULongFromUser;
-  v12 = HMValidateHandleWithDescriptor(a1, 0x13u, 0);
-  if ( !v12 )
+  v9 = ULongFromUser;
+  v25 = ULongFromUser;
+  v10 = HMValidateHandleWithDescriptor(a1, 0x13u, 0);
+  if ( !v10 )
   {
-    v24 = 6;
+    v22 = 6;
 LABEL_34:
-    UserSetLastError(v24);
-    v21 = -1;
+    UserSetLastError(v22);
+    v19 = -1;
     goto LABEL_29;
   }
   switch ( a2 )
   {
     case 536870917:
-      if ( *(_DWORD *)(v12 + 48) == 2 )
+      if ( *(_DWORD *)(v10 + 48) == 2 )
       {
-        v13 = *(_DWORD *)(*(_QWORD *)(v12 + 464) + 104LL);
+        v11 = *(_DWORD *)(*(_QWORD *)(v10 + 464) + 104LL);
       }
       else
       {
-        v13 = 0;
+        v11 = 0;
       }
       break;
     case 536870919:
-      v13 = (*(unsigned __int16 *)(v12 + 192) >> 1) + 1;
+      v11 = (*(unsigned __int16 *)(v10 + 192) >> 1) + 1;
       break;
     case 536870923:
-      v13 = 32;
+      v11 = 32;
       break;
     case 536870924:
-      v13 = 44;
+      v11 = 44;
       break;
     default:
-      v24 = 87;
+      v22 = 87;
       goto LABEL_34;
   }
   if ( a3 )
   {
-    if ( (unsigned int)v11 >= v13 )
+    if ( (unsigned int)v9 >= v11 )
     {
-      ProbeForWrite(a3, v11, 4u);
-      v16 = a2 - 536870917;
-      if ( !v16 )
+      ProbeForWrite(a3, v9, 4u);
+      v14 = a2 - 536870917;
+      if ( !v14 )
       {
-        if ( *(_DWORD *)(v12 + 48) == 2 )
+        if ( *(_DWORD *)(v10 + 48) == 2 )
         {
-          memmove(a3, *(const void **)(*(_QWORD *)(v12 + 464) + 16LL), v13);
+          memmove(a3, *(const void **)(*(_QWORD *)(v10 + 464) + 16LL), v11);
         }
         goto LABEL_28;
       }
-      v17 = v16 - 2;
-      if ( !v17 )
+      v15 = v14 - 2;
+      if ( !v15 )
       {
-        if ( v13 <= 2 )
+        if ( v11 <= 2 )
         {
-          v21 = -1;
-          v26 = -1;
+          v19 = -1;
+          v24 = -1;
           goto LABEL_29;
         }
-        memmove(a3, *(const void **)(v12 + 200), *(unsigned __int16 *)(v12 + 192));
+        memmove(a3, *(const void **)(v10 + 200), *(unsigned __int16 *)(v10 + 192));
         a3[1] = 92;
-        a3[v13 - 1] = 0;
+        a3[v11 - 1] = 0;
         goto LABEL_28;
       }
-      v18 = v17 - 4;
-      if ( !v18 )
+      v16 = v15 - 4;
+      if ( !v16 )
       {
-        v25 = a3;
-        if ( (_DWORD)v11 == v13 )
+        v23 = a3;
+        if ( (_DWORD)v9 == v11 )
         {
-          ProbeForWrite(v25, 0x20uLL, 4u);
-          v19 = v25;
-          *(_OWORD *)v25 = 0LL;
-          v19[1] = 0LL;
-          *(_DWORD *)v25 = v13;
-          v20 = *(_DWORD *)(v12 + 48);
-          if ( v20 )
+          ProbeForWrite(v23, 0x20uLL, 4u);
+          v17 = v23;
+          *(_OWORD *)v23 = 0LL;
+          v17[1] = 0LL;
+          *(_DWORD *)v23 = v11;
+          v18 = *(_DWORD *)(v10 + 48);
+          if ( v18 )
           {
-            v15 = (unsigned int)(v20 - 1);
-            if ( (_DWORD)v15 )
+            v13 = (unsigned int)(v18 - 1);
+            if ( (_DWORD)v13 )
             {
-              if ( (_DWORD)v15 == 1 )
+              if ( (_DWORD)v13 == 1 )
               {
-                *((_DWORD *)v25 + 1) = 2;
-                *((_DWORD *)v25 + 2) = *(unsigned __int16 *)(*(_QWORD *)(v12 + 464) + 110LL);
-                *((_DWORD *)v25 + 3) = *(unsigned __int16 *)(*(_QWORD *)(v12 + 464) + 112LL);
-                *((_DWORD *)v25 + 4) = *(unsigned __int16 *)(*(_QWORD *)(v12 + 464) + 114LL);
-                *((_WORD *)v25 + 10) = *(_WORD *)(*(_QWORD *)(v12 + 464) + 42LL);
-                v15 = *(unsigned __int16 *)(*(_QWORD *)(v12 + 464) + 40LL);
-                *((_WORD *)v25 + 11) = v15;
+                *((_DWORD *)v23 + 1) = 2;
+                *((_DWORD *)v23 + 2) = *(unsigned __int16 *)(*(_QWORD *)(v10 + 464) + 110LL);
+                *((_DWORD *)v23 + 3) = *(unsigned __int16 *)(*(_QWORD *)(v10 + 464) + 112LL);
+                *((_DWORD *)v23 + 4) = *(unsigned __int16 *)(*(_QWORD *)(v10 + 464) + 114LL);
+                *((_WORD *)v23 + 10) = *(_WORD *)(*(_QWORD *)(v10 + 464) + 42LL);
+                v13 = *(unsigned __int16 *)(*(_QWORD *)(v10 + 464) + 40LL);
+                *((_WORD *)v23 + 11) = v13;
               }
             }
             else
             {
-              *((_DWORD *)v25 + 1) = 1;
-              *((_DWORD *)v25 + 2) = *(_DWORD *)(v12 + 492);
-              *((_DWORD *)v25 + 3) = *(_DWORD *)(v12 + 496);
-              *((_DWORD *)v25 + 4) = *(unsigned __int16 *)(v12 + 466);
-              *((_DWORD *)v25 + 5) = *(unsigned __int16 *)(v12 + 468);
-              *((_DWORD *)v25 + 6) = *(unsigned __int16 *)(v12 + 470);
-              v15 = *(unsigned __int16 *)(v12 + 472);
-              *((_DWORD *)v25 + 7) = v15;
+              *((_DWORD *)v23 + 1) = 1;
+              *((_DWORD *)v23 + 2) = *(_DWORD *)(v10 + 492);
+              *((_DWORD *)v23 + 3) = *(_DWORD *)(v10 + 496);
+              *((_DWORD *)v23 + 4) = *(unsigned __int16 *)(v10 + 466);
+              *((_DWORD *)v23 + 5) = *(unsigned __int16 *)(v10 + 468);
+              *((_DWORD *)v23 + 6) = *(unsigned __int16 *)(v10 + 470);
+              v13 = *(unsigned __int16 *)(v10 + 472);
+              *((_DWORD *)v23 + 7) = v13;
             }
           }
           else
           {
-            *((_DWORD *)v25 + 1) = 0;
-            *((_DWORD *)v25 + 2) = *(_WORD *)(v12 + 464) & 0x7FFF;
-            *((_DWORD *)v25 + 3) = *(unsigned __int16 *)(v12 + 466);
-            *((_DWORD *)v25 + 4) = *(unsigned __int16 *)(v12 + 468);
-            v15 = *(unsigned __int16 *)(v12 + 464) >> 15;
-            *((_DWORD *)v25 + 5) = v15;
+            *((_DWORD *)v23 + 1) = 0;
+            *((_DWORD *)v23 + 2) = *(_WORD *)(v10 + 464) & 0x7FFF;
+            *((_DWORD *)v23 + 3) = *(unsigned __int16 *)(v10 + 466);
+            *((_DWORD *)v23 + 4) = *(unsigned __int16 *)(v10 + 468);
+            v13 = *(unsigned __int16 *)(v10 + 464) >> 15;
+            *((_DWORD *)v23 + 5) = v13;
           }
           goto LABEL_28;
         }
 LABEL_21:
-        v21 = -1;
-        v26 = -1;
+        v19 = -1;
+        v24 = -1;
         UserSetLastError(87);
         goto LABEL_29;
       }
-      if ( v18 == 1 )
+      if ( v16 == 1 )
       {
-        v25 = a3;
-        if ( (_DWORD)v11 != v13 )
+        v23 = a3;
+        if ( (_DWORD)v9 != v11 )
         {
           goto LABEL_21;
         }
-        ProbeForWrite(v25, 0x2CuLL, 4u);
-        v22 = v25;
-        *(_OWORD *)v25 = 0LL;
-        v22[1] = 0LL;
-        *((_QWORD *)v22 + 4) = 0LL;
-        *((_DWORD *)v22 + 10) = 0;
-        RIMFillDeviceHealthInfo((__int64)v25, v12);
+        ProbeForWrite(v23, 0x2CuLL, 4u);
+        v20 = v23;
+        *(_OWORD *)v23 = 0LL;
+        v20[1] = 0LL;
+        *((_QWORD *)v20 + 4) = 0LL;
+        *((_DWORD *)v20 + 10) = 0;
+        RIMFillDeviceHealthInfo((__int64)v23, v10);
       }
 LABEL_28:
-      v21 = v13;
+      v19 = v11;
       goto LABEL_29;
     }
-    v21 = -1;
-    RtlWriteULongToUser(a4, v13);
+    v19 = -1;
+    RtlWriteULongToUser(a4, v11);
     UserSetLastError(122);
   }
   else
   {
-    RtlWriteULongToUser(a4, v13);
-    v21 = 0;
+    RtlWriteULongToUser(a4, v11);
+    v19 = 0;
   }
 LABEL_29:
-  if ( v28[0] )
+  if ( v26[0] )
   {
-    v15 = v29;
-    --*(_DWORD *)(v29 + 28);
+    v13 = v27;
+    --*(_DWORD *)(v27 + 28);
   }
-  UserSessionSwitchLeaveCrit(v15, v14);
-  return v21;
+  UserSessionSwitchLeaveCrit(v13, v12);
+  return v19;
 }

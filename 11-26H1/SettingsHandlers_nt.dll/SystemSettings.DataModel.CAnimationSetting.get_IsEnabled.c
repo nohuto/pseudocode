@@ -13,7 +13,7 @@ __int64 __fastcall SystemSettings::DataModel::CAnimationSetting::get_IsEnabled(
   char v2; // al
   char *v3; // rdx
 
-  v2 = std::_Atomic_storage<bool,1>::load((__int64)this + 265, a2);
+  v2 = std::_Atomic_storage<bool,1>::load((__int64)this + 265);
   *v3 = v2;
   return 0LL;
 }

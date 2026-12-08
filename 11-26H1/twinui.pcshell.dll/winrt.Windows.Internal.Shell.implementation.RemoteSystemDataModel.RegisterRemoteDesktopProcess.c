@@ -14,21 +14,16 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSystemDat
         __int64 **a2)
 {
   winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **FactoryImplObj; // rax
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  _QWORD *v7; // [rsp+40h] [rbp+18h] BYREF
+  _QWORD *v5; // [rsp+40h] [rbp+18h] BYREF
 
-  FactoryImplObj = (winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v7);
+  FactoryImplObj = (winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v5);
   winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::RegisterRemoteDesktopProcess(
     *FactoryImplObj,
     a1,
     a2,
     0);
-  if ( v7 )
+  if ( v5 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v7,
-      v5,
-      v6);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v5);
   }
 }

@@ -24,34 +24,29 @@
 bool __fastcall IsImageInAppPackageFolder(_WORD *a1)
 {
   bool v2; // bl
-  __int64 v4; // r8
-  char **v5; // r9
-  unsigned __int16 **v6; // rax
-  _WORD *v7; // r9
-  unsigned __int16 *v8; // rdx
-  void **v9; // rax
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  void **v12; // r9
-  unsigned __int16 **v13; // rax
-  _WORD *v14; // r9
-  unsigned __int16 *v15; // rdx
-  __int64 v16; // rdx
-  unsigned __int64 v17; // r8
-  void **v18; // rax
-  void **v19; // rax
-  int v20; // eax
-  const wchar_t *v21; // [rsp+30h] [rbp-79h] BYREF
-  __int64 v22; // [rsp+38h] [rbp-71h]
-  __int64 v23; // [rsp+40h] [rbp-69h] BYREF
-  __int64 *v24[4]; // [rsp+48h] [rbp-61h] BYREF
-  _BYTE v25[32]; // [rsp+68h] [rbp-41h] BYREF
-  const wchar_t *v26; // [rsp+88h] [rbp-21h] BYREF
-  void *v27[2]; // [rsp+90h] [rbp-19h] BYREF
-  unsigned __int64 v28; // [rsp+A0h] [rbp-9h]
-  unsigned __int64 v29; // [rsp+A8h] [rbp-1h]
-  char *v30[3]; // [rsp+B0h] [rbp+7h] BYREF
-  unsigned __int64 v31; // [rsp+C8h] [rbp+1Fh]
+  unsigned __int16 **v4; // rax
+  _WORD *v5; // r9
+  unsigned __int16 *v6; // rdx
+  void **v7; // rax
+  __int64 v8; // rcx
+  unsigned __int16 **v9; // rax
+  _WORD *v10; // r9
+  unsigned __int16 *v11; // rdx
+  __int64 v12; // rdx
+  unsigned __int64 v13; // r8
+  void **v14; // rax
+  void **v15; // rax
+  int v16; // eax
+  const wchar_t *v17; // [rsp+30h] [rbp-79h] BYREF
+  __int64 v18; // [rsp+38h] [rbp-71h]
+  __int64 v19; // [rsp+40h] [rbp-69h] BYREF
+  __int64 *v20[4]; // [rsp+48h] [rbp-61h] BYREF
+  _BYTE v21[32]; // [rsp+68h] [rbp-41h] BYREF
+  const wchar_t *v22; // [rsp+88h] [rbp-21h] BYREF
+  void *v23[2]; // [rsp+90h] [rbp-19h] BYREF
+  unsigned __int64 v24; // [rsp+A0h] [rbp-9h]
+  unsigned __int64 v25; // [rsp+A8h] [rbp-1h]
+  char *v26[4]; // [rsp+B0h] [rbp+7h] BYREF
   __int64 *Src[4]; // [rsp+D0h] [rbp+27h] BYREF
 
   v2 = 0;
@@ -62,90 +57,80 @@ bool __fastcall IsImageInAppPackageFolder(_WORD *a1)
   {
     return 0;
   }
-  std::wstring::wstring(v30, a1);
-  v5 = v30;
-  if ( v31 > 7 )
+  std::wstring::wstring(v26, a1);
+  v4 = (unsigned __int16 **)std::wstring::end(v26, &v19);
+  v6 = (unsigned __int16 *)v26;
+  if ( v26[3] > (char *)7 )
   {
-    v5 = (char **)v30[0];
-  }
-  v6 = (unsigned __int16 **)std::wstring::end(v30, &v23, v4, (__int64)v5);
-  v8 = (unsigned __int16 *)v30;
-  if ( v31 > 7 )
-  {
-    v8 = (unsigned __int16 *)v30[0];
+    v6 = (unsigned __int16 *)v26[0];
   }
   std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
-    &v21,
-    v8,
-    *v6,
-    v7,
+    &v17,
+    v6,
+    *v4,
+    v5,
     *(__int64 (__fastcall **)(_QWORD))&_o_towlower);
-  v26 = 0LL;
-  v9 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v26);
-  if ( SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, 0LL, (PWSTR *)v9) >= 0 )
+  v22 = 0LL;
+  v7 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v22);
+  if ( SHGetKnownFolderPath(&FOLDERID_LocalAppData, 0, 0LL, (PWSTR *)v7) >= 0 )
   {
-    v21 = L"packages";
-    v22 = 8LL;
-    std::filesystem::_Convert_stringoid_to_wide<std::filesystem::_Normal_conversion>((__int64)v25, (__int64)&v21);
-    v21 = v26;
-    v10 = -1LL;
+    v17 = L"packages";
+    v18 = 8LL;
+    std::filesystem::_Convert_stringoid_to_wide<std::filesystem::_Normal_conversion>((__int64)v21, (__int64)&v17);
+    v17 = v22;
+    v8 = -1LL;
     do
     {
-      ++v10;
+      ++v8;
     }
-    while ( v26[v10] );
-    v22 = v10;
-    std::filesystem::_Convert_stringoid_to_wide<std::filesystem::_Normal_conversion>((__int64)v24, (__int64)&v21);
-    std::filesystem::operator/((std::filesystem *)Src, v24, (std::filesystem *)v25);
-    std::wstring::_Tidy_deallocate((__int64)v24);
-    std::wstring::_Tidy_deallocate((__int64)v25);
-    std::wstring::wstring(v27, Src);
-    v12 = v27;
-    if ( v29 > 7 )
+    while ( v22[v8] );
+    v18 = v8;
+    std::filesystem::_Convert_stringoid_to_wide<std::filesystem::_Normal_conversion>((__int64)v20, (__int64)&v17);
+    std::filesystem::operator/((std::filesystem *)Src, v20, (std::filesystem *)v21);
+    std::wstring::_Tidy_deallocate((__int64)v20);
+    std::wstring::_Tidy_deallocate((__int64)v21);
+    std::wstring::wstring(v23, Src);
+    v9 = (unsigned __int16 **)std::wstring::end(v23, &v17);
+    v11 = (unsigned __int16 *)v23;
+    if ( v25 > 7 )
     {
-      v12 = (void **)v27[0];
-    }
-    v13 = (unsigned __int16 **)std::wstring::end(v27, &v21, v11, (__int64)v12);
-    v15 = (unsigned __int16 *)v27;
-    if ( v29 > 7 )
-    {
-      v15 = (unsigned __int16 *)v27[0];
+      v11 = (unsigned __int16 *)v23[0];
     }
     std::transform<std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,std::_String_iterator<std::_String_val<std::_Simple_types<unsigned short>>>,unsigned short (*)(unsigned short)>(
-      &v23,
-      v15,
-      *v13,
-      v14,
+      &v19,
+      v11,
+      *v9,
+      v10,
       *(__int64 (__fastcall **)(_QWORD))&_o_towlower);
-    v17 = v28;
-    if ( v28 )
+    v13 = v24;
+    if ( v24 )
     {
-      v18 = v27;
-      if ( v29 > 7 )
+      v14 = v23;
+      if ( v25 > 7 )
       {
-        v18 = (void **)v27[0];
+        v14 = (void **)v23[0];
       }
-      v16 = 92LL;
-      if ( *((_WORD *)v18 + v28 - 1) != 92 )
+      v12 = 92LL;
+      if ( *((_WORD *)v14 + v24 - 1) != 92 )
       {
-        v19 = v27;
-        if ( v29 > 7 )
+        v15 = v23;
+        if ( v25 > 7 )
         {
-          v19 = (void **)v27[0];
+          v15 = (void **)v23[0];
         }
-        if ( *((_WORD *)v19 + v28 - 1) != 47 )
+        if ( *((_WORD *)v15 + v24 - 1) != 47 )
         {
-          std::wstring::push_back(v27, 92LL);
-          v17 = v28;
+          std::wstring::push_back(v23, 92LL);
+          v13 = v24;
         }
       }
     }
-    LOBYTE(v20) = std::wstring::compare((__int64)v30, v16, v17, (unsigned __int16 *)v27);
-    v2 = v20 == 0;
-    std::wstring::_Tidy_deallocate((__int64)v27);
+    LOBYTE(v16) = std::wstring::compare((__int64)v26, v12, v13, (unsigned __int16 *)v23);
+    v2 = v16 == 0;
+    std::wstring::_Tidy_deallocate((__int64)v23);
     std::wstring::_Tidy_deallocate((__int64)Src);
   }
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v26);
-  std::wstring::_Tidy_deallocate((__int64)v30);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v22);
+  std::wstring::_Tidy_deallocate((__int64)v26);
   return v2;
 }

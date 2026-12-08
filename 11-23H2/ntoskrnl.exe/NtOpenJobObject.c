@@ -32,7 +32,7 @@ NTSTATUS NtOpenJobObject(PHANDLE JobHandle, ACCESS_MASK DesiredAccess, PCOBJECT_
   }
   if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
   {
-    EtwTraceJob(0LL, 0, (unsigned int)v8, 0x722u);
+    EtwTraceJob(0LL, 0LL, (unsigned int)v8, 0x722u);
   }
   return v8;
 }

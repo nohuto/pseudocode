@@ -48,7 +48,8 @@ void __fastcall StorpTelemetrySendUnitPauseRequestCounters(__int64 a1)
   int *v37; // [rsp+110h] [rbp+10h]
   __int64 v38; // [rsp+118h] [rbp+18h]
 
-  if ( *(_QWORD *)(a1 + 2272)
+  if ( *(_DWORD *)(a1 + 2272)
+    || *(_DWORD *)(a1 + 2276)
     || *(_DWORD *)(a1 + 2280)
     || (v2 = *(_QWORD *)(a1 + 24), *(_DWORD *)(v2 + 5356))
     || *(_DWORD *)(v2 + 5352) )

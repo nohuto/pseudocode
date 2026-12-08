@@ -80,5 +80,5 @@ __int64 __fastcall PostMessageCheckIL(__int64 a1, unsigned int a2, unsigned __in
       }
     }
   }
-  return PostMessage((unsigned __int64)v8, a2, a3, a4);
+  return PostMessage(v8, a2, a3, a4);
 }

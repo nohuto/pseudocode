@@ -466,7 +466,7 @@ LABEL_383:
           {
             *((_QWORD *)PtiCurrent() + 151) = 0LL;
           }
-          FreeTouchInputInfo(a4, 1LL);
+          FreeTouchInputInfo(a4);
           goto LABEL_447;
         }
         if ( v6 != 577 && v6 - 578 > 1 )

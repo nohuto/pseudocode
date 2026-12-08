@@ -12,40 +12,36 @@
 
 __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>,0>>::_Init(
         __int64 *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        __int64 a2)
 {
-  __int64 *v4; // rbx
-  unsigned __int64 v6; // rdi
-  unsigned __int64 *v8; // r8
+  __int64 *v2; // rbx
+  unsigned __int64 v4; // rdi
+  unsigned __int64 *v6; // r8
   __int64 result; // rax
-  __int64 v10; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+58h] [rbp+10h] BYREF
+  __int64 v8; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v9; // [rsp+58h] [rbp+10h] BYREF
 
-  v4 = a1 + 2;
-  v6 = 2 * a2;
+  v2 = a1 + 2;
+  v4 = 2 * a2;
   if ( (a1[4] - a1[2]) >> 3 < (unsigned __int64)(2 * a2) )
   {
-    if ( v6 > 0x1FFFFFFFFFFFFFFFLL )
+    if ( v4 > 0x1FFFFFFFFFFFFFFFLL )
     {
       std::_Xlength_error("vector<T> too long");
     }
     std::vector<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>>>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>>>>>>::_Reallocate(
       a1 + 2,
-      v6,
-      a3,
-      a4);
+      v4);
   }
-  v8 = (unsigned __int64 *)*v4;
-  v10 = *a1;
-  v4[1] = (__int64)v8;
+  v6 = (unsigned __int64 *)*v2;
+  v8 = *a1;
+  v2[1] = (__int64)v6;
   std::vector<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>>::_Insert_n(
-    v4,
-    &v11,
-    v8,
+    v2,
+    &v9,
     v6,
-    &v10);
+    v4,
+    &v8);
   result = a2 - 1;
   a1[5] = a2 - 1;
   a1[6] = a2;

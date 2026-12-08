@@ -19,6 +19,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   const struct _GUID *v7; // r9
   _QWORD *v8; // r10
   __int64 v9; // r11
+  _QWORD *v10; // r10
 
   if ( *(_DWORD *)a2 == 1834041537
     && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data2
@@ -39,7 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     }
     else if ( InlineIsEqualGUID(v6, &GUID_61a26427_a66a_4772_8cb9_1aabdb6c618e) )
     {
-      *v8 = v4 + 8;
+      *v10 = v4 + 8;
     }
     else
     {
@@ -49,8 +50,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IBrowserSettings,IPickerInternal,IEnumerationBlockOptions>>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IPackageExecutionStateChangeNotification,IApplicationStateChangeHandler,ISortHintProvider,IApplicationHost,IPickerPrivate>>::CanCastTo(
                              v9 + 32,
-                             v7,
-                             (__int64)v8);
+                             v7);
     }
   }
   return v3;

@@ -369,7 +369,7 @@ LABEL_64:
           v33 = v4[1];
           if ( v33 == 1 )
           {
-            v35 = NvmeNamespaceDsmDeallocate(a1, (__int64)v4);
+            v35 = NvmeNamespaceDsmDeallocate(a1);
           }
           else
           {

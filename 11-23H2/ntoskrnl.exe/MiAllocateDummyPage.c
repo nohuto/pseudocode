@@ -27,7 +27,7 @@ __int64 MiAllocateDummyPage()
   _DWORD *SchedulerAssist; // r9
   bool v10; // zf
 
-  MiAcquireNonPagedResources(MiSystemPartition, 1uLL, 0LL, 1LL);
+  MiAcquireNonPagedResources(MiSystemPartition, 1uLL, 0LL, 1u);
   Page = MiGetPage((__int64)MiSystemPartition, 0, 520);
   if ( Page == -1 )
   {

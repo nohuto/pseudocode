@@ -13,8 +13,6 @@
 void __stdcall IoDetachDevice(PDEVICE_OBJECT TargetDevice)
 {
   KIRQL v2; // di
-  __int64 v3; // r9
-  __int64 v4; // r8
   struct _DEVOBJ_EXTENSION *DeviceObjectExtension; // rax
   const void *retaddr; // [rsp+28h] [rbp+0h]
 
@@ -23,7 +21,6 @@ void __stdcall IoDetachDevice(PDEVICE_OBJECT TargetDevice)
   {
     IovDetachDevice(TargetDevice, retaddr);
   }
-  v4 = 0LL;
   TargetDevice->AttachedDevice->DeviceObjectExtension->AttachedTo = 0LL;
   DeviceObjectExtension = TargetDevice->DeviceObjectExtension;
   TargetDevice->AttachedDevice = 0LL;
@@ -33,7 +30,6 @@ void __stdcall IoDetachDevice(PDEVICE_OBJECT TargetDevice)
   }
   else
   {
-    LOBYTE(v4) = v2;
-    IopCompleteUnloadOrDelete((ULONG_PTR)TargetDevice, 0, v4, v3);
+    IopCompleteUnloadOrDelete((ULONG_PTR)TargetDevice, 0, v2);
   }
 }

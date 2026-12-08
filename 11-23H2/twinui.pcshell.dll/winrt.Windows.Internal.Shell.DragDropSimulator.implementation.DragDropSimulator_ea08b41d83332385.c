@@ -49,7 +49,7 @@ void __fastcall winrt::Windows::Internal::Shell::DragDropSimulator::implementati
              a1 + 32,
              (__int64)v3);
       *(_QWORD *)(a1 + 96) = v4;
-      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v4) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         goto LABEL_5;
       }

@@ -88,7 +88,7 @@ __int64 __fastcall PopBootStatCheckIntegrity(__int64 a1)
   v18 = 1;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire((__int64)&PopBootStatLock, 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)&PopBootStatLock, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&PopBootStatLock, 0LL) )
   {

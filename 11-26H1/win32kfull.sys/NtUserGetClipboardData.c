@@ -147,7 +147,7 @@ LABEL_10:
     v17 = 4LL;
   }
   if ( !*(_DWORD *)v17
-    || (unsigned int)InForegroundQueue((const struct tagPROCESSINFO **)v4, 1) && (a1 == 1 || a1 == 13) )
+    || (unsigned int)InForegroundQueue((const struct tagPROCESSINFO **)v4, 1u) && (a1 == 1 || a1 == 13) )
   {
     Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v40, v8);
     Feature_ReadClipboardEvent__private_IsEnabledPreCheck();

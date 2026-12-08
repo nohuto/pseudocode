@@ -52,32 +52,29 @@ __int64 __fastcall PopAllocateIrp(
   PIRP v25; // rcx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
   struct _IO_STACK_LOCATION *v27; // rax
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  __int64 v30; // r9
-  __int64 *v31; // rax
-  unsigned int v32; // r15d
-  unsigned int v33; // r15d
-  __int64 v34; // rbx
+  __int64 *v28; // rax
+  unsigned int v29; // r15d
+  unsigned int v30; // r15d
+  __int64 v31; // rbx
   unsigned __int64 OldIrql; // r14
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *SchedulerAssist; // r8
-  int v39; // eax
-  bool v40; // zf
-  unsigned int v42; // [rsp+48h] [rbp-41h]
+  int v36; // eax
+  bool v37; // zf
+  unsigned int v39; // [rsp+48h] [rbp-41h]
   LONG SpinLock[2]; // [rsp+50h] [rbp-39h] BYREF
   PIRP Irp; // [rsp+58h] [rbp-31h] BYREF
   PVOID Object; // [rsp+60h] [rbp-29h]
   LARGE_INTEGER Interval; // [rsp+68h] [rbp-21h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+70h] [rbp-19h] BYREF
-  char v49; // [rsp+E0h] [rbp+57h]
+  char v46; // [rsp+E0h] [rbp+57h]
 
   BugCheckParameter4 = 0LL;
   *(_QWORD *)&LockHandle.OldIrql = 0LL;
   Irp = 0LL;
   *(_QWORD *)SpinLock = 0LL;
-  v49 = 0;
+  v46 = 0;
   *a10 = 0LL;
   v14 = 0LL;
   v15 = 0LL;
@@ -150,18 +147,18 @@ LABEL_12:
           v27[-1].DeviceObject = AttachedDeviceReferenceWithTag;
           KeAcquireInStackQueuedSpinLock(&PopIrpLock, &LockHandle);
           PopIrpLockThread = (__int64)KeGetCurrentThread();
-          v31 = (__int64 *)qword_140C3D5F8;
+          v28 = (__int64 *)qword_140C3D5F8;
           if ( *(__int64 **)qword_140C3D5F8 != &PopIrpList )
           {
             __fastfail(3u);
           }
-          v34 = *(_QWORD *)SpinLock;
+          v31 = *(_QWORD *)SpinLock;
           PopIrpLockThread = 0LL;
           **(_QWORD **)SpinLock = &PopIrpList;
-          *(_QWORD *)(v34 + 8) = v31;
-          *v31 = v34;
-          qword_140C3D5F8 = v34;
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v28, v29, v30);
+          *(_QWORD *)(v31 + 8) = v28;
+          *v28 = v31;
+          qword_140C3D5F8 = v31;
+          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
           OldIrql = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
@@ -173,14 +170,14 @@ LABEL_12:
             {
               CurrentPrcb = KeGetCurrentPrcb();
               SchedulerAssist = CurrentPrcb->SchedulerAssist;
-              v39 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-              v40 = (v39 & SchedulerAssist[5]) == 0;
-              SchedulerAssist[5] &= v39;
-              if ( v40 )
+              v36 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+              v37 = (v36 & SchedulerAssist[5]) == 0;
+              SchedulerAssist[5] &= v36;
+              if ( v37 )
               {
                 KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
               }
-              v34 = *(_QWORD *)SpinLock;
+              v31 = *(_QWORD *)SpinLock;
             }
           }
           __writecr8(OldIrql);
@@ -188,9 +185,9 @@ LABEL_12:
           v14 = 0LL;
           Object = 0LL;
           v21 = 0;
-          v49 = 0;
+          v46 = 0;
           *a10 = Irp;
-          *a11 = v34;
+          *a11 = v31;
 LABEL_45:
           if ( Irp )
           {
@@ -207,38 +204,38 @@ LABEL_45:
           v15 = PopFxLockDevice(*(_QWORD *)(v18 + 40), 0);
           if ( v15 )
           {
-            v49 = 1;
+            v46 = 1;
           }
         }
       }
       Interval.QuadPart = -500000LL;
-      v32 = 0;
+      v29 = 0;
       while ( 1 )
       {
-        if ( v32 && KeGetCurrentIrql() <= 1u )
+        if ( v29 && KeGetCurrentIrql() <= 1u )
         {
           KeDelayExecutionThread(0, 0, &Interval);
         }
-        ++v32;
+        ++v29;
         *(_QWORD *)SpinLock = ExAllocateFromNPagedLookasideList(&PopIrpDataLookaside);
         v14 = *(_QWORD **)SpinLock;
         if ( *(_QWORD *)SpinLock )
         {
           break;
         }
-        if ( !a6 || v32 >= 0xA )
+        if ( !a6 || v29 >= 0xA )
         {
           goto LABEL_45;
         }
       }
-      v33 = 0;
+      v30 = 0;
       while ( 1 )
       {
-        if ( v33 && KeGetCurrentIrql() <= 1u )
+        if ( v30 && KeGetCurrentIrql() <= 1u )
         {
           KeDelayExecutionThread(0, 0, &Interval);
         }
-        v42 = v33 + 1;
+        v39 = v30 + 1;
         Irp = IoAllocateIrp(AttachedDeviceReferenceWithTag->StackSize + 1, 0);
         v22 = Irp;
         if ( Irp )
@@ -249,8 +246,8 @@ LABEL_45:
         {
           goto LABEL_46;
         }
-        v33 = v42;
-        if ( v42 >= 0xA )
+        v30 = v39;
+        if ( v39 >= 0xA )
         {
           goto LABEL_57;
         }
@@ -281,7 +278,7 @@ LABEL_46:
   {
     ObfDereferenceObjectWithTag(Object, 'rIoP');
   }
-  if ( v49 )
+  if ( v46 )
   {
     PopFxReleaseDevice(v15);
   }

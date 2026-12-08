@@ -27,7 +27,6 @@ __int64 __fastcall MiDecommitInitializePacket(
         __int64 a9)
 {
   __int64 v9; // r10
-  unsigned __int64 v10; // r13
   unsigned int v12; // ebx
   __int64 v13; // r12
   __int64 v14; // r9
@@ -35,7 +34,7 @@ __int64 __fastcall MiDecommitInitializePacket(
   __int64 v16; // r11
   int v17; // eax
   char v18; // cl
-  __int64 v19; // rdx
+  int v19; // edx
   __int64 v20; // r8
   int v21; // r8d
   int v22; // edx
@@ -50,7 +49,6 @@ __int64 __fastcall MiDecommitInitializePacket(
   _QWORD v31[2]; // [rsp+48h] [rbp-50h] BYREF
 
   v9 = a3;
-  v10 = a2;
   if ( a5 && (a7 & 0x20) == 0 )
   {
     MiIsStoreProcess((__int64)KeGetCurrentThread()->ApcState.Process);
@@ -59,8 +57,9 @@ __int64 __fastcall MiDecommitInitializePacket(
   {
     *(_QWORD *)a1 = a6;
     v12 = *(_DWORD *)(a6 + 48);
-    a2 = (*(unsigned int *)(a6 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a6 + 33) << 32)) & 0xFFFFFFFFFLL;
-    *(_QWORD *)(a1 + 136) = 8 * a2 - 0x98000000000LL;
+    *(_QWORD *)(a1 + 136) = 8
+                          * ((*(unsigned int *)(a6 + 28) | ((unsigned __int64)*(unsigned __int8 *)(a6 + 33) << 32)) & 0xFFFFFFFFFLL)
+                          - 0x98000000000LL;
   }
   else
   {
@@ -69,8 +68,8 @@ __int64 __fastcall MiDecommitInitializePacket(
   *(_QWORD *)(a1 + 40) = a4;
   *(_QWORD *)(a1 + 24) = a9;
   v13 = 16LL;
-  v14 = (__int64)(v10 << 25) >> 16;
-  *(_QWORD *)(a1 + 72) = v10 + 8 * v9 - 8;
+  v14 = (__int64)(a2 << 25) >> 16;
+  *(_QWORD *)(a1 + 72) = a2 + 8 * v9 - 8;
   if ( a5 )
   {
     v15 = (struct _LIST_ENTRY **)(a5 + 1024);
@@ -78,12 +77,12 @@ __int64 __fastcall MiDecommitInitializePacket(
     *(_QWORD *)(a1 + 8) = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(a5 + 1198));
     if ( (a7 & 0x20) == 0 )
     {
-      *(_QWORD *)(a1 + 120) = MiMakeDemandZeroPte(16, a2, v15, v14);
+      *(_QWORD *)(a1 + 120) = MiMakeDemandZeroPte(16);
     }
   }
   else
   {
-    v27 = MiVaToFlushVm((__int64)(v10 << 25) >> 16);
+    v27 = MiVaToFlushVm((__int64)(a2 << 25) >> 16);
     *(_QWORD *)(a1 + 32) = v27;
     v15 = v27;
     *(_QWORD *)(a1 + 8) = *((_QWORD *)qword_140E2EF88 + *((unsigned __int16 *)v27 + 87));
@@ -94,16 +93,16 @@ __int64 __fastcall MiDecommitInitializePacket(
   v19 = (_DWORD)v15[23] & 0xF;
   v20 = 4LL;
   *(_DWORD *)(a1 + 100) = v17 ^ v18 & 0xF0;
-  if ( (_DWORD)v19 != 2 )
+  if ( v19 != 2 )
   {
-    if ( (_DWORD)v19 == 3 )
+    if ( v19 == 3 )
     {
       if ( (a7 & 0x20) == 0 )
       {
-        *(_QWORD *)(a1 + 120) = MiMakeDemandZeroPte(16, v19, 4LL, v14);
+        *(_QWORD *)(a1 + 120) = MiMakeDemandZeroPte(16);
       }
     }
-    else if ( (_DWORD)v19 != 4 )
+    else if ( v19 != 4 )
     {
       goto LABEL_12;
     }
@@ -114,14 +113,13 @@ __int64 __fastcall MiDecommitInitializePacket(
     v30[2] = (unsigned int)v9;
     v30[1] = v14;
     v31[1] = 24LL;
-    if ( (int)v19 - 3 > (unsigned int)v16 )
+    if ( v19 - 3 > (unsigned int)v16 )
     {
       v29 = v20;
     }
     v31[0] = v30;
     v30[0] = v29;
     EtwTraceKernelEvent((unsigned int)v31, v16, 536870913, 633, 290462468);
-    v20 = 4LL;
     v16 = 1LL;
   }
 LABEL_12:
@@ -145,7 +143,7 @@ LABEL_12:
     {
       goto LABEL_22;
     }
-    DemandZeroPte = MiMakeDemandZeroPte((v12 >> 5) & 0x1F, 0x7FFFFFFFELL, v20, v14);
+    DemandZeroPte = MiMakeDemandZeroPte((v12 >> 5) & 0x1F);
 LABEL_38:
     *(_QWORD *)(a1 + 120) = DemandZeroPte;
     *(_QWORD *)(a1 + 128) = DemandZeroPte;
@@ -185,7 +183,7 @@ LABEL_22:
   {
     *(_DWORD *)(a1 + 100) = v23 | 8;
   }
-  result = MiDecommitComputeCheckPte(a1, v10);
+  result = MiDecommitComputeCheckPte(a1, a2);
   *(_BYTE *)(a1 + 101) = 17;
   return result;
 }

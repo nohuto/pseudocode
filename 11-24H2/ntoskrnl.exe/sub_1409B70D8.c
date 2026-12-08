@@ -47,7 +47,7 @@ __int64 __fastcall sub_1409B70D8(__int64 a1, unsigned int a2, __int64 *a3, _QWOR
     CurrentThread = KeGetCurrentThread();
     v10 = (signed __int64 *)(a1 + 224);
     --CurrentThread->SpecialApcDisable;
-    v11 = KeAbPreAcquire(a1 + 224, 0LL, 0LL);
+    v11 = KeAbPreAcquire(a1 + 224, 0LL);
     if ( _InterlockedCompareExchange64(v10, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v10, 0, v11, (__int64)v10);
@@ -95,7 +95,7 @@ __int64 __fastcall sub_1409B70D8(__int64 a1, unsigned int a2, __int64 *a3, _QWOR
       }
       v15 = KeGetCurrentThread();
       --v15->SpecialApcDisable;
-      v16 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+      v16 = KeAbPreAcquire((__int64)v10, 0LL);
       v18 = v16;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
       {

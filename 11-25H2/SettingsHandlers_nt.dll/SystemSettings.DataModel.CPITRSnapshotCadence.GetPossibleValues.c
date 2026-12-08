@@ -26,99 +26,94 @@ __int64 __fastcall SystemSettings::DataModel::CPITRSnapshotCadence::GetPossibleV
 {
   int v4; // edi
   HSTRING v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  volatile signed __int64 *v8; // rbx
-  int v9; // ebx
-  unsigned __int64 v10; // r9
-  __int64 v11; // rdx
-  __int64 v12; // rbx
-  char v13; // r14
-  unsigned int v14; // r15d
-  unsigned int *v15; // r12
-  HSTRING *v16; // r8
+  volatile signed __int64 *v6; // rbx
+  int v7; // ebx
+  unsigned __int64 v8; // r9
+  __int64 v9; // rdx
+  __int64 v10; // rbx
+  char v11; // r14
+  unsigned int v12; // r15d
+  unsigned int *v13; // r12
+  HSTRING *v14; // r8
   int ResourceStringById; // eax
-  unsigned int v18; // edi
-  HSTRING v19; // rbx
+  unsigned int v16; // edi
+  HSTRING v17; // rbx
   const unsigned __int16 *StringRawBuffer; // rax
-  int v21; // eax
-  int v22; // eax
-  __int64 v23; // rdi
-  HSTRING *v25; // r8
-  int v26; // eax
-  __int64 v27; // rbx
-  unsigned int v28; // edi
-  const unsigned __int16 *v29; // rax
-  int v30; // eax
-  int v31; // eax
-  struct IInspectable **v32; // r8
+  int v19; // eax
+  int v20; // eax
+  __int64 v21; // rdi
+  HSTRING *v23; // r8
+  int v24; // eax
+  __int64 v25; // rbx
+  unsigned int v26; // edi
+  const unsigned __int16 *v27; // rax
+  int v28; // eax
+  int v29; // eax
+  struct IInspectable **v30; // r8
   int ResourceStringValue; // eax
-  int v34; // eax
+  int v32; // eax
   HSTRING string; // [rsp+20h] [rbp-E0h] BYREF
-  volatile signed __int64 *v36; // [rsp+28h] [rbp-D8h] BYREF
-  struct IInspectable *v37; // [rsp+30h] [rbp-D0h] BYREF
-  struct IInspectable *v38; // [rsp+38h] [rbp-C8h] BYREF
-  _QWORD *v39; // [rsp+40h] [rbp-C0h]
+  volatile signed __int64 *v34; // [rsp+28h] [rbp-D8h] BYREF
+  struct IInspectable *v35; // [rsp+30h] [rbp-D0h] BYREF
+  struct IInspectable *v36; // [rsp+38h] [rbp-C8h] BYREF
+  _QWORD *v37; // [rsp+40h] [rbp-C0h]
   wchar_t Buffer[264]; // [rsp+50h] [rbp-B0h] BYREF
-  wchar_t v41[264]; // [rsp+260h] [rbp+160h] BYREF
+  wchar_t v39[264]; // [rsp+260h] [rbp+160h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+4B8h] [rbp+3B8h]
 
-  v39 = a2;
+  v37 = a2;
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::GetImpl'::`2'::impl);
   v4 = 0;
   *a2 = 0LL;
-  v36 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v36);
-  v36 = 0LL;
+  v34 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v34);
+  v34 = 0LL;
   v5 = (HSTRING)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
   string = v5;
-  v8 = 0LL;
+  v6 = 0LL;
   if ( v5 )
   {
-    v8 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                      (__int64)v5,
-                                      v6,
-                                      v7);
+    v6 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v5);
     string = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&string);
-  if ( v8 )
+  if ( v6 )
   {
-    v36 = v8;
-    v9 = 0;
+    v34 = v6;
+    v7 = 0;
   }
   else
   {
-    v9 = -2147024882;
+    v7 = -2147024882;
   }
-  if ( v9 < 0 )
+  if ( v7 < 0 )
   {
-    v10 = (unsigned int)v9;
-    v11 = 669LL;
+    v8 = (unsigned int)v7;
+    v9 = 669LL;
 LABEL_37:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v11,
+      v9,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\restore\\pointintimerestore.cpp",
-      (const char *)v10);
+      (const char *)v8);
     goto LABEL_20;
   }
-  v12 = *(_QWORD *)(*((_QWORD *)this + 11) + 24LL);
+  v10 = *(_QWORD *)(*((_QWORD *)this + 11) + 24LL);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::GetImpl'::`2'::impl);
-  if ( *(_BYTE *)(v12 + 232) )
+  if ( *(_BYTE *)(v10 + 232) )
   {
-    v13 = 0;
-    v14 = 0;
-    v15 = (unsigned int *)&unk_1803895D0;
-    while ( v14 < 5 )
+    v11 = 0;
+    v12 = 0;
+    v13 = (unsigned int *)&unk_1803895D0;
+    while ( v12 < 5 )
     {
       WindowsDeleteString(0LL);
       string = 0LL;
       ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
                              (SystemSettings::DataModel *)L"SystemSettings_Misc_PointInTimeRestore_SnapshotCadence_HourlyValue",
                              &string,
-                             v16);
-      v9 = ResourceStringById;
+                             v14);
+      v7 = ResourceStringById;
       if ( ResourceStringById < 0 )
       {
         wil::details::in1diag3::Return_Hr(
@@ -130,108 +125,108 @@ LABEL_23:
         WindowsDeleteString(string);
         goto LABEL_20;
       }
-      v18 = *v15;
-      v19 = string;
+      v16 = *v13;
+      v17 = string;
       StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-      v21 = StringCchPrintfW(Buffer, 260LL, StringRawBuffer, v18);
-      v4 = v21;
-      if ( v21 < 0 )
+      v19 = StringCchPrintfW(Buffer, 260LL, StringRawBuffer, v16);
+      v4 = v19;
+      if ( v19 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           684LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\restore\\pointintimerestore.cpp",
-          (const char *)(unsigned int)v21);
+          (const char *)(unsigned int)v19);
         goto LABEL_18;
       }
-      v37 = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v37);
-      v22 = SystemSettings::DataModel::PropValueHelper::CreateString(Buffer, &v37);
-      v4 = v22;
-      if ( v22 < 0 )
+      v35 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
+      v20 = SystemSettings::DataModel::PropValueHelper::CreateString(Buffer, &v35);
+      v4 = v20;
+      if ( v20 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           688LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\restore\\pointintimerestore.cpp",
-          (const char *)(unsigned int)v22);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v37);
+          (const char *)(unsigned int)v20);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
 LABEL_18:
-        WindowsDeleteString(v19);
+        WindowsDeleteString(v17);
         goto LABEL_19;
       }
       Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-        (__int64)v36,
+        (__int64)v34,
         0,
-        (__int64)v37,
+        (__int64)v35,
         1);
-      v23 = *(_QWORD *)(*((_QWORD *)this + 11) + 24LL);
+      v21 = *(_QWORD *)(*((_QWORD *)this + 11) + 24LL);
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::GetImpl'::`2'::impl);
-      if ( *(_DWORD *)(v23 + 236) == 60 * *v15 )
+      if ( *(_DWORD *)(v21 + 236) == 60 * *v13 )
       {
-        v13 = 1;
+        v11 = 1;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v37);
-      WindowsDeleteString(v19);
-      ++v14;
-      ++v15;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
+      WindowsDeleteString(v17);
+      ++v12;
+      ++v13;
       v4 = 0;
     }
-    if ( !v13 )
+    if ( !v11 )
     {
       WindowsDeleteString(0LL);
       string = 0LL;
-      v26 = SystemSettings::DataModel::GetResourceStringById(
+      v24 = SystemSettings::DataModel::GetResourceStringById(
               (SystemSettings::DataModel *)L"SystemSettings_Misc_PointInTimeRestore_SnapshotCadence_CustomValue",
               &string,
-              v25);
-      v9 = v26;
-      if ( v26 < 0 )
+              v23);
+      v7 = v24;
+      if ( v24 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           706LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\restore\\pointintimerestore.cpp",
-          (const char *)(unsigned int)v26);
+          (const char *)(unsigned int)v24);
         goto LABEL_23;
       }
-      v27 = *(_QWORD *)(*((_QWORD *)this + 11) + 24LL);
+      v25 = *(_QWORD *)(*((_QWORD *)this + 11) + 24LL);
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::GetImpl'::`2'::impl);
-      v28 = *(_DWORD *)(v27 + 236);
-      v19 = string;
-      v29 = WindowsGetStringRawBuffer(string, 0LL);
-      v30 = StringCchPrintfW(v41, 260LL, v29, v28);
-      v4 = v30;
-      if ( v30 < 0 )
+      v26 = *(_DWORD *)(v25 + 236);
+      v17 = string;
+      v27 = WindowsGetStringRawBuffer(string, 0LL);
+      v28 = StringCchPrintfW(v39, 260LL, v27, v26);
+      v4 = v28;
+      if ( v28 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           710LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\restore\\pointintimerestore.cpp",
-          (const char *)(unsigned int)v30);
+          (const char *)(unsigned int)v28);
         goto LABEL_18;
       }
-      v38 = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v38);
-      v31 = SystemSettings::DataModel::PropValueHelper::CreateString(v41, &v38);
-      v4 = v31;
-      if ( v31 < 0 )
+      v36 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v36);
+      v29 = SystemSettings::DataModel::PropValueHelper::CreateString(v39, &v36);
+      v4 = v29;
+      if ( v29 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           714LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\restore\\pointintimerestore.cpp",
-          (const char *)(unsigned int)v31);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v38);
+          (const char *)(unsigned int)v29);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v36);
         goto LABEL_18;
       }
       Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-        (__int64)v36,
+        (__int64)v34,
         0,
-        (__int64)v38,
+        (__int64)v36,
         1);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v38);
-      WindowsDeleteString(v19);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v36);
+      WindowsDeleteString(v17);
       v4 = 0;
     }
   }
@@ -242,8 +237,8 @@ LABEL_18:
     ResourceStringValue = SystemSettings::DataModel::GetResourceStringValue(
                             (SystemSettings::DataModel *)L"SystemSettings_Misc_PointInTimeRestore_SnapshotCadence_DisabledValue",
                             (struct IInspectable **)&string,
-                            v32);
-    v9 = ResourceStringValue;
+                            v30);
+    v7 = ResourceStringValue;
     if ( ResourceStringValue < 0 )
     {
       wil::details::in1diag3::Return_Hr(
@@ -255,26 +250,26 @@ LABEL_18:
       goto LABEL_20;
     }
     Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-      (__int64)v36,
+      (__int64)v34,
       0,
       (__int64)string,
       1);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
   }
-  v34 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-          (__int64)v36,
+  v32 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
+          (__int64)v34,
           &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
-          v39);
-  v9 = v34;
-  if ( v34 < 0 )
+          v37);
+  v7 = v32;
+  if ( v32 < 0 )
   {
-    v10 = (unsigned int)v34;
-    v11 = 729LL;
+    v8 = (unsigned int)v32;
+    v9 = 729LL;
     goto LABEL_37;
   }
 LABEL_19:
-  v9 = v4;
+  v7 = v4;
 LABEL_20:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v36);
-  return (unsigned int)v9;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v34);
+  return (unsigned int)v7;
 }

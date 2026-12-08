@@ -24,8 +24,7 @@
 void __fastcall PostIAMShellHookMessage(unsigned int a1, __int64 a2)
 {
   struct tagTHREADINFO *v4; // rax
-  __int64 v5; // r9
 
   v4 = PtiCurrent();
-  PostIAMShellHookMessageEx(*((_QWORD *)v4 + 61), a1, a2, v5);
+  PostIAMShellHookMessageEx(*((_QWORD *)v4 + 61), a1, a2);
 }

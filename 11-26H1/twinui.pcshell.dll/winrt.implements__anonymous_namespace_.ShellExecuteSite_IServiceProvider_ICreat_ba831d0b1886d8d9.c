@@ -9,25 +9,20 @@
  */
 
 __int64 __fastcall winrt::implements__anonymous_namespace_::ShellExecuteSite_IServiceProvider_ICreatingProcess_::Release(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  _QWORD *v3; // rbx
-  unsigned int v4; // edi
+  _QWORD *v1; // rbx
+  unsigned int v2; // edi
 
-  v3 = (_QWORD *)(a1 + 16);
-  v4 = winrt::impl::root_implements__anonymous_namespace_::ShellExecuteSite_IServiceProvider_ICreatingProcess_::subtract_final_reference(
-         a1 + 16,
-         a2,
-         a3);
-  if ( !v4 )
+  v1 = (_QWORD *)(a1 + 16);
+  v2 = winrt::impl::root_implements__anonymous_namespace_::ShellExecuteSite_IServiceProvider_ICreatingProcess_::subtract_final_reference(a1 + 16);
+  if ( !v2 )
   {
-    std::_Atomic_storage<unsigned __int64,8>::store(v3 + 1);
-    if ( v3 )
+    std::_Atomic_storage<unsigned __int64,8>::store(v1 + 1);
+    if ( v1 )
     {
-      (*(void (__fastcall **)(_QWORD *, _QWORD))(*v3 + 8LL))(v3, v4 + 1);
+      (*(void (__fastcall **)(_QWORD *, _QWORD))(*v1 + 8LL))(v1, v2 + 1);
     }
   }
-  return v4;
+  return v2;
 }

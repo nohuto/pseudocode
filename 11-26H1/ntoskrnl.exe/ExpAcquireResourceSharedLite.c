@@ -29,7 +29,7 @@
 char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
 {
   int v4; // edx
-  struct _KTHREAD *CurrentThread; // r15
+  LegacyAutoBoost *CurrentThread; // r15
   int v6; // r14d
   unsigned __int8 CurrentIrql; // di
   _QWORD *v8; // rdx
@@ -49,7 +49,7 @@ char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
 
   *(_QWORD *)&LockHandle.OldIrql = 0LL;
   memset_0(v21, 0, 0x40uLL);
-  CurrentThread = KeGetCurrentThread();
+  CurrentThread = (LegacyAutoBoost *)KeGetCurrentThread();
   v6 = DWORD1(PerfGlobalGroupMask) & 0x20000;
   __incgsdword(0x914Cu);
   LockHandle.LockQueue.Lock = (unsigned __int64 *volatile)(a1 + 96);
@@ -103,7 +103,7 @@ char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
       }
       return v10;
     }
-    if ( *(char *)(a1 + 26) < 0 && *(struct _KTHREAD **)(a1 + 48) == CurrentThread )
+    if ( *(char *)(a1 + 26) < 0 && *(LegacyAutoBoost **)(a1 + 48) == CurrentThread )
     {
       v16 = *(_DWORD *)(a1 + 56) & 7 | ((*(_DWORD *)(a1 + 56) & 0xFFFFFFF8) + 8);
       *(_DWORD *)(a1 + 56) = v16;
@@ -127,7 +127,7 @@ char __fastcall ExpAcquireResourceSharedLite(__int64 a1, char a2)
     }
   }
   while ( !EmptyEntry );
-  if ( *(struct _KTHREAD **)EmptyEntry == CurrentThread )
+  if ( *(LegacyAutoBoost **)EmptyEntry == CurrentThread )
   {
     v19 = *(_DWORD *)(EmptyEntry + 8) & 7 | ((*(_DWORD *)(EmptyEntry + 8) & 0xFFFFFFF8) + 8);
     *(_DWORD *)(EmptyEntry + 8) = v19;
@@ -181,7 +181,7 @@ LABEL_23:
       ExpApplyPrewaitBoost(a1);
       ExpWaitForResource((_DWORD *)a1, (__int64)v21, 0x10244u);
       v18 = ExpGetThreadResourceHint((__int64)CurrentThread);
-      ExpBoostIoAfterAcquire(a1, (__int64)CurrentThread, v18);
+      ExpBoostIoAfterAcquire(a1, CurrentThread, v18);
       goto LABEL_23;
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);

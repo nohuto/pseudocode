@@ -29,7 +29,7 @@
 
 __int64 __fastcall PopPowerRequestCreateCommon(_DWORD *a1, char a2, _QWORD *a3)
 {
-  unsigned __int8 v5; // r13
+  char v5; // r13
   __int64 Process; // rsi
   int v7; // r12d
   int v8; // ecx

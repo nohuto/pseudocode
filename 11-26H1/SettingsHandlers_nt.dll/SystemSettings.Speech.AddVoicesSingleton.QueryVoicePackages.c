@@ -40,303 +40,287 @@ __int64 __fastcall SystemSettings::Speech::AddVoicesSingleton::QueryVoicePackage
   int v2; // edi
   LanguageFeaturesRegistrar *v3; // rbx
   const enum PayloadType (*v4)[1]; // r8
-  __int64 v5; // r9
-  __int64 *v6; // rbx
-  __int64 *v7; // rsi
+  __int64 *v5; // rbx
+  __int64 *v6; // rsi
+  __int64 v7; // rcx
   __int64 v8; // rcx
   __int64 v9; // rcx
-  __int64 v10; // rcx
-  int *v11; // rdx
-  int v12; // xmm1_4
+  int *v10; // rdx
+  int v11; // xmm1_4
+  __int64 v12; // rcx
   __int64 v13; // rcx
   __int64 v14; // rcx
   __int64 v15; // rcx
   __int64 v16; // rcx
   __int64 v17; // rcx
   __int64 v18; // rcx
-  __int64 v19; // rcx
-  __int64 v20; // r9
-  __int64 v21; // r15
-  __int64 v22; // rsi
+  __int64 v19; // r15
+  __int64 v20; // rsi
+  const WCHAR *v21; // rax
+  __int64 v22; // rax
   const WCHAR *v23; // rax
-  __int64 v24; // rax
-  const WCHAR *v25; // rax
-  __int64 v26; // rdx
-  __int64 v27; // r8
+  const __m128i *v24; // rax
+  __int64 v25; // r8
+  __int16 v26; // r9
+  unsigned __int64 v27; // rbx
   const __m128i *v28; // rax
   __int64 v29; // r8
   __int16 v30; // r9
-  unsigned __int64 v31; // rbx
-  __int64 v32; // rdx
-  __int64 v33; // r8
-  const __m128i *v34; // rax
-  __int64 v35; // r8
-  __int16 v36; // r9
-  unsigned __int64 v37; // rax
-  __int64 v38; // rax
-  __int64 v39; // rbx
-  _QWORD *v40; // rax
-  __int64 v41; // rax
-  _QWORD *v42; // rdi
-  _QWORD *v43; // rbx
-  __int64 *v44; // rdx
-  __int64 v45; // rcx
-  __int64 v46; // rcx
-  __int64 v47; // rcx
-  _QWORD *v48; // rcx
-  int v49; // xmm1_4
-  __int64 v50; // rdx
-  __int64 v52; // [rsp+20h] [rbp-308h]
-  __int64 v53; // [rsp+28h] [rbp-300h] BYREF
-  char v54; // [rsp+30h] [rbp-2F8h]
-  _QWORD v55[3]; // [rsp+38h] [rbp-2F0h] BYREF
-  __int64 v56; // [rsp+50h] [rbp-2D8h] BYREF
-  _BYTE v57[32]; // [rsp+58h] [rbp-2D0h] BYREF
-  _QWORD v58[4]; // [rsp+78h] [rbp-2B0h] BYREF
-  __int128 v59; // [rsp+98h] [rbp-290h] BYREF
-  __int64 v60; // [rsp+A8h] [rbp-280h]
-  __int128 v61; // [rsp+B0h] [rbp-278h] BYREF
-  __int64 v62; // [rsp+C0h] [rbp-268h]
-  __int128 v63; // [rsp+C8h] [rbp-260h] BYREF
-  __int64 v64; // [rsp+D8h] [rbp-250h]
-  __int64 v65; // [rsp+E0h] [rbp-248h]
-  LanguageFeaturesRegistrar *v66; // [rsp+E8h] [rbp-240h] BYREF
-  int v67; // [rsp+F0h] [rbp-238h] BYREF
-  __int64 v68; // [rsp+F8h] [rbp-230h]
-  __int64 v69; // [rsp+100h] [rbp-228h]
-  __int64 v70; // [rsp+108h] [rbp-220h]
-  __int64 v71; // [rsp+110h] [rbp-218h]
-  __int64 v72; // [rsp+118h] [rbp-210h]
-  __int64 v73; // [rsp+120h] [rbp-208h]
-  __int64 v74; // [rsp+128h] [rbp-200h]
-  _BYTE v75[16]; // [rsp+130h] [rbp-1F8h] BYREF
-  unsigned __int64 v76; // [rsp+140h] [rbp-1E8h]
-  _OWORD v77[2]; // [rsp+150h] [rbp-1D8h] BYREF
-  _BYTE v78[32]; // [rsp+170h] [rbp-1B8h] BYREF
-  _QWORD v79[8]; // [rsp+190h] [rbp-198h] BYREF
-  __int64 v80; // [rsp+1D0h] [rbp-158h] BYREF
-  _QWORD *v81; // [rsp+1D8h] [rbp-150h]
+  unsigned __int64 v31; // rax
+  __int64 v32; // rax
+  __int64 v33; // rbx
+  _QWORD *v34; // rax
+  __int64 v35; // rax
+  _QWORD *v36; // rdi
+  _QWORD *v37; // rbx
+  __int64 *v38; // rdx
+  __int64 v39; // rcx
+  __int64 v40; // rcx
+  __int64 v41; // rcx
+  _QWORD *v42; // rcx
+  int v43; // xmm1_4
+  __int64 v44; // rdx
+  char v46; // [rsp+24h] [rbp-304h]
+  __int64 v47; // [rsp+28h] [rbp-300h] BYREF
+  char v48; // [rsp+30h] [rbp-2F8h]
+  _QWORD v49[3]; // [rsp+38h] [rbp-2F0h] BYREF
+  __int64 v50; // [rsp+50h] [rbp-2D8h] BYREF
+  _BYTE v51[32]; // [rsp+58h] [rbp-2D0h] BYREF
+  _QWORD v52[4]; // [rsp+78h] [rbp-2B0h] BYREF
+  __int128 v53; // [rsp+98h] [rbp-290h] BYREF
+  __int64 v54; // [rsp+A8h] [rbp-280h]
+  __int128 v55; // [rsp+B0h] [rbp-278h] BYREF
+  __int64 v56; // [rsp+C0h] [rbp-268h]
+  __int128 v57; // [rsp+C8h] [rbp-260h] BYREF
+  __int64 v58; // [rsp+D8h] [rbp-250h]
+  __int64 v59; // [rsp+E0h] [rbp-248h]
+  LanguageFeaturesRegistrar *v60; // [rsp+E8h] [rbp-240h] BYREF
+  int v61; // [rsp+F0h] [rbp-238h] BYREF
+  __int64 v62; // [rsp+F8h] [rbp-230h]
+  __int64 v63; // [rsp+100h] [rbp-228h]
+  __int64 v64; // [rsp+108h] [rbp-220h]
+  __int64 v65; // [rsp+110h] [rbp-218h]
+  __int64 v66; // [rsp+118h] [rbp-210h]
+  __int64 v67; // [rsp+120h] [rbp-208h]
+  __int64 v68; // [rsp+128h] [rbp-200h]
+  _BYTE v69[16]; // [rsp+130h] [rbp-1F8h] BYREF
+  unsigned __int64 v70; // [rsp+140h] [rbp-1E8h]
+  _OWORD v71[2]; // [rsp+150h] [rbp-1D8h] BYREF
+  _BYTE v72[32]; // [rsp+170h] [rbp-1B8h] BYREF
+  _QWORD v73[8]; // [rsp+190h] [rbp-198h] BYREF
+  __int64 v74; // [rsp+1D0h] [rbp-158h] BYREF
+  _QWORD *v75; // [rsp+1D8h] [rbp-150h]
   WCHAR LCData[8]; // [rsp+210h] [rbp-118h] BYREF
-  __int128 v83; // [rsp+220h] [rbp-108h]
-  WCHAR v84[4]; // [rsp+230h] [rbp-F8h] BYREF
-  _BYTE v85[200]; // [rsp+238h] [rbp-F0h] BYREF
+  __int128 v77; // [rsp+220h] [rbp-108h]
+  WCHAR v78[4]; // [rsp+230h] [rbp-F8h] BYREF
+  _BYTE v79[200]; // [rsp+238h] [rbp-F0h] BYREF
 
   v2 = 0;
   v3 = (LanguageFeaturesRegistrar *)operator new(104LL);
-  memset_0(v85, 0, 0xC0uLL);
-  *(_QWORD *)v84 = L"LanguageFeaturesOnDemand";
-  LanguageFeaturesRegistrar::LanguageFeaturesRegistrar(v3, (const struct CbsLanguageSession *)v84, v4);
-  v66 = v3;
-  v61 = 0LL;
-  v62 = 0LL;
-  std::unordered_map<std::wstring,CbsLanguageFeature>::unordered_map<std::wstring,CbsLanguageFeature>((__int64)&v67);
-  v55[0] = this;
-  v55[1] = &v61;
-  v55[2] = &v67;
+  memset_0(v79, 0, 0xC0uLL);
+  *(_QWORD *)v78 = L"LanguageFeaturesOnDemand";
+  LanguageFeaturesRegistrar::LanguageFeaturesRegistrar(v3, (const struct CbsLanguageSession *)v78, v4);
+  v60 = v3;
+  v55 = 0LL;
+  v56 = 0LL;
+  std::unordered_map<std::wstring,CbsLanguageFeature>::unordered_map<std::wstring,CbsLanguageFeature>((__int64)&v61);
+  v49[0] = this;
+  v49[1] = &v55;
+  v49[2] = &v61;
   BaseLanguageFeaturesRegistrar_CbsLanguageFeature_::ForEachFeature__lambda_0c21c4d63fed7423a3052121ba639055___(
     (__int64)v3,
-    v55);
-  LOBYTE(v5) = BYTE4(v52);
+    v49);
   std::_Sort_unchecked_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_______lambda_4cc455746347ff45eaae3436abde72a8___(
-    (__int128 *)v61,
-    *((__int128 **)&v61 + 1),
-    (__int64)(*((_QWORD *)&v61 + 1) - v61) >> 5,
-    v5);
-  v6 = (__int64 *)((char *)this + 232);
-  v7 = (__int64 *)((char *)this + 240);
-  if ( (__int128 *)((char *)this + 232) != &v61 )
+    (__int128 *)v55,
+    *((__int128 **)&v55 + 1),
+    (__int64)(*((_QWORD *)&v55 + 1) - v55) >> 5,
+    v46);
+  v5 = (__int64 *)((char *)this + 232);
+  v6 = (__int64 *)((char *)this + 240);
+  if ( (__int128 *)((char *)this + 232) != &v55 )
   {
+    v7 = *v5;
+    *v5 = v55;
+    *(_QWORD *)&v55 = v7;
     v8 = *v6;
-    *v6 = v61;
-    *(_QWORD *)&v61 = v8;
-    v9 = *v7;
-    *v7 = *((_QWORD *)&v61 + 1);
-    *((_QWORD *)&v61 + 1) = v9;
-    v10 = *((_QWORD *)this + 31);
-    *((_QWORD *)this + 31) = v62;
-    v62 = v10;
+    *v6 = *((_QWORD *)&v55 + 1);
+    *((_QWORD *)&v55 + 1) = v8;
+    v9 = *((_QWORD *)this + 31);
+    *((_QWORD *)this + 31) = v56;
+    v56 = v9;
   }
-  v11 = (int *)((char *)this + 376);
-  if ( (int *)((char *)this + 376) != &v67 )
+  v10 = (int *)((char *)this + 376);
+  if ( (int *)((char *)this + 376) != &v61 )
   {
-    v12 = *v11;
-    *v11 = v67;
-    v67 = v12;
-    v13 = *((_QWORD *)this + 48);
-    *((_QWORD *)this + 48) = v68;
-    v68 = v13;
-    v14 = *((_QWORD *)this + 49);
-    *((_QWORD *)this + 49) = v69;
-    v69 = v14;
-    v15 = *((_QWORD *)this + 50);
-    *((_QWORD *)this + 50) = v70;
-    v70 = v15;
-    v16 = *((_QWORD *)this + 51);
-    *((_QWORD *)this + 51) = v71;
-    v71 = v16;
-    v17 = *((_QWORD *)this + 52);
-    *((_QWORD *)this + 52) = v72;
-    v72 = v17;
-    v18 = *((_QWORD *)this + 53);
-    *((_QWORD *)this + 53) = v73;
-    v73 = v18;
-    v19 = *((_QWORD *)this + 54);
-    *((_QWORD *)this + 54) = v74;
-    v74 = v19;
+    v11 = *v10;
+    *v10 = v61;
+    v61 = v11;
+    v12 = *((_QWORD *)this + 48);
+    *((_QWORD *)this + 48) = v62;
+    v62 = v12;
+    v13 = *((_QWORD *)this + 49);
+    *((_QWORD *)this + 49) = v63;
+    v63 = v13;
+    v14 = *((_QWORD *)this + 50);
+    *((_QWORD *)this + 50) = v64;
+    v64 = v14;
+    v15 = *((_QWORD *)this + 51);
+    *((_QWORD *)this + 51) = v65;
+    v65 = v15;
+    v16 = *((_QWORD *)this + 52);
+    *((_QWORD *)this + 52) = v66;
+    v66 = v16;
+    v17 = *((_QWORD *)this + 53);
+    *((_QWORD *)this + 53) = v67;
+    v67 = v17;
+    v18 = *((_QWORD *)this + 54);
+    *((_QWORD *)this + 54) = v68;
+    v68 = v18;
   }
-  std::unordered_map<std::wstring,std::wstring>::unordered_map<std::wstring,std::wstring>((__int64)&v80);
-  std::unordered_map<std::wstring,std::wstring>::unordered_map<std::wstring,std::wstring>((__int64)v79);
-  v21 = *v6;
-  v22 = *v7;
-  while ( v21 != v22 )
+  std::unordered_map<std::wstring,std::wstring>::unordered_map<std::wstring,std::wstring>((__int64)&v74);
+  std::unordered_map<std::wstring,std::wstring>::unordered_map<std::wstring,std::wstring>((__int64)v73);
+  v19 = *v5;
+  v20 = *v6;
+  while ( v19 != v20 )
   {
     *(_OWORD *)LCData = 0LL;
-    v83 = 0LL;
-    v23 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v21);
-    if ( GetLocaleInfoEx(v23, 0x59u, LCData, 16) > 0 )
+    v77 = 0LL;
+    v21 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v19);
+    if ( GetLocaleInfoEx(v21, 0x59u, LCData, 16) > 0 )
     {
-      std::wstring::wstring((__int64)v75, (__int64)LCData);
-      if ( v76 < 2 )
+      std::wstring::wstring((__int64)v69, (__int64)LCData);
+      if ( v70 < 2 )
       {
-        v24 = (__int64)std::wstring::wstring(v58, (__int64)v75);
+        v22 = (__int64)std::wstring::wstring(v52, (__int64)v69);
         v2 |= 2u;
       }
       else
       {
-        v24 = std::wstring::substr((__int64)v75, (__int64)v57, 0LL, 2uLL);
+        v22 = std::wstring::substr((__int64)v69, (__int64)v51, 0LL, 2uLL);
         v2 |= 1u;
       }
-      LODWORD(v52) = v2;
-      std::wstring::wstring((__int64)v78, v24);
+      std::wstring::wstring((__int64)v72, v22);
       if ( (v2 & 2) != 0 )
       {
         v2 &= ~2u;
-        LODWORD(v52) = v2;
-        std::wstring::_Tidy_deallocate((__int64)v58);
+        std::wstring::_Tidy_deallocate((__int64)v52);
       }
       if ( (v2 & 1) != 0 )
       {
         v2 &= ~1u;
-        LODWORD(v52) = v2;
-        std::wstring::_Tidy_deallocate((__int64)v57);
+        std::wstring::_Tidy_deallocate((__int64)v51);
       }
-      v63 = 0LL;
-      v64 = 0LL;
-      v65 = 7LL;
-      LOWORD(v63) = 0;
+      v57 = 0LL;
+      v58 = 0LL;
+      v59 = 7LL;
+      LOWORD(v57) = 0;
       std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Try_emplace<std::wstring const &,std::wstring>(
-        &v80,
-        (__int64)&v53,
-        (__int64)v78,
-        (__int64)&v63);
-      std::wstring::_Tidy_deallocate((__int64)&v63);
-      if ( v54 )
+        &v74,
+        (__int64)&v47,
+        (__int64)v72,
+        (__int64)&v57);
+      std::wstring::_Tidy_deallocate((__int64)&v57);
+      if ( v48 )
       {
-        memset_0(v84, 0, 0xAAuLL);
-        v25 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v21);
-        if ( GetLocaleInfoEx(v25, 0x6Fu, v84, 85) <= 0 )
+        memset_0(v78, 0, 0xAAuLL);
+        v23 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v19);
+        if ( GetLocaleInfoEx(v23, 0x6Fu, v78, 85) <= 0 )
         {
           std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::erase<std::_List_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,std::wstring>>>>,0>(
-            &v80,
-            &v56,
-            v53);
+            &v74,
+            &v50,
+            v47);
         }
         else
         {
-          std::wstring::wstring((__int64)&v63, (__int64)v84);
-          std::wstring::wstring(v77, (__int64)&v63);
-          v28 = (const __m128i *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(
-                                   (__int64)&v63,
-                                   v26,
-                                   v27,
-                                   32LL,
-                                   v52);
-          v31 = std::_Traits_find_ch<std::char_traits<unsigned short>>(v28, v64, v29, v30);
-          v34 = (const __m128i *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v63, v32, v33, 40LL);
-          v37 = std::_Traits_find_ch<std::char_traits<unsigned short>>(v34, v64, v35, v36);
-          if ( v37 < v31 )
+          std::wstring::wstring((__int64)&v57, (__int64)v78);
+          std::wstring::wstring(v71, (__int64)&v57);
+          v24 = (const __m128i *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v57);
+          v27 = std::_Traits_find_ch<std::char_traits<unsigned short>>(v24, v58, v25, v26);
+          v28 = (const __m128i *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v57);
+          v31 = std::_Traits_find_ch<std::char_traits<unsigned short>>(v28, v58, v29, v30);
+          if ( v31 < v27 )
           {
-            v31 = v37;
+            v27 = v31;
           }
-          if ( v31 != -1LL )
+          if ( v27 != -1LL )
           {
-            v38 = std::wstring::substr((__int64)&v63, (__int64)v57, 0LL, v31);
-            std::wstring::operator=(v77, v38);
-            std::wstring::_Tidy_deallocate((__int64)v57);
+            v32 = std::wstring::substr((__int64)&v57, (__int64)v51, 0LL, v27);
+            std::wstring::operator=(v71, v32);
+            std::wstring::_Tidy_deallocate((__int64)v51);
           }
-          v39 = v53;
-          std::wstring::operator=((_OWORD *)(v53 + 48), (__int64)v77);
-          v40 = (_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Try_emplace<std::wstring const &,>(
-                            v79,
-                            (__int64)v55,
-                            v39 + 48);
-          std::wstring::operator=(*v40 + 48LL, (__int64)v78);
-          std::wstring::_Tidy_deallocate((__int64)v77);
-          std::wstring::_Tidy_deallocate((__int64)&v63);
+          v33 = v47;
+          std::wstring::operator=((_OWORD *)(v47 + 48), (__int64)v71);
+          v34 = (_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Try_emplace<std::wstring const &,>(
+                            v73,
+                            (__int64)v49,
+                            v33 + 48);
+          std::wstring::operator=(*v34 + 48LL, (__int64)v72);
+          std::wstring::_Tidy_deallocate((__int64)v71);
+          std::wstring::_Tidy_deallocate((__int64)&v57);
         }
       }
-      std::wstring::_Tidy_deallocate((__int64)v78);
-      std::wstring::_Tidy_deallocate((__int64)v75);
+      std::wstring::_Tidy_deallocate((__int64)v72);
+      std::wstring::_Tidy_deallocate((__int64)v69);
     }
-    v21 += 32LL;
+    v19 += 32LL;
   }
-  v59 = 0LL;
-  v41 = 0LL;
-  v60 = 0LL;
-  v42 = v81;
-  v43 = (_QWORD *)*v81;
-  while ( v43 != v42 )
+  v53 = 0LL;
+  v35 = 0LL;
+  v54 = 0LL;
+  v36 = v75;
+  v37 = (_QWORD *)*v75;
+  while ( v37 != v36 )
   {
-    if ( *((_QWORD *)&v59 + 1) == v41 )
+    if ( *((_QWORD *)&v53 + 1) == v35 )
     {
       std::vector<std::wstring>::_Emplace_reallocate<std::wstring const &>(
-        (__int64 *)&v59,
-        *((__int64 *)&v59 + 1),
-        (__int64)(v43 + 6));
+        (__int64 *)&v53,
+        *((__int64 *)&v53 + 1),
+        (__int64)(v37 + 6));
     }
     else
     {
       std::vector<std::wstring>::_Emplace_back_with_unused_capacity<std::wstring const &>(
-        (__int64)&v59,
-        (__int64)(v43 + 6));
+        (__int64)&v53,
+        (__int64)(v37 + 6));
     }
-    v43 = (_QWORD *)*v43;
-    v41 = v60;
+    v37 = (_QWORD *)*v37;
+    v35 = v54;
   }
-  LOBYTE(v20) = 0;
   std::_Sort_unchecked<std::wstring *,std::less<void>>(
-    (__int128 *)v59,
-    *((__int128 **)&v59 + 1),
-    (__int64)(*((_QWORD *)&v59 + 1) - v59) >> 5,
-    v20);
-  v44 = (__int64 *)((char *)this + 448);
-  if ( (__int128 *)((char *)this + 448) != &v59 )
+    (__int128 *)v53,
+    *((__int128 **)&v53 + 1),
+    (__int64)(*((_QWORD *)&v53 + 1) - v53) >> 5,
+    0);
+  v38 = (__int64 *)((char *)this + 448);
+  if ( (__int128 *)((char *)this + 448) != &v53 )
   {
-    v45 = *v44;
-    *v44 = v59;
-    *(_QWORD *)&v59 = v45;
-    v46 = *((_QWORD *)this + 57);
-    *((_QWORD *)this + 57) = *((_QWORD *)&v59 + 1);
-    *((_QWORD *)&v59 + 1) = v46;
-    v47 = *((_QWORD *)this + 58);
-    *((_QWORD *)this + 58) = v60;
-    v60 = v47;
+    v39 = *v38;
+    *v38 = v53;
+    *(_QWORD *)&v53 = v39;
+    v40 = *((_QWORD *)this + 57);
+    *((_QWORD *)this + 57) = *((_QWORD *)&v53 + 1);
+    *((_QWORD *)&v53 + 1) = v40;
+    v41 = *((_QWORD *)this + 58);
+    *((_QWORD *)this + 58) = v54;
+    v54 = v41;
   }
-  v48 = (_QWORD *)((char *)this + 472);
-  if ( (_QWORD *)((char *)this + 472) != v79 )
+  v42 = (_QWORD *)((char *)this + 472);
+  if ( (_QWORD *)((char *)this + 472) != v73 )
   {
-    v49 = *(_DWORD *)v48;
-    *(_DWORD *)v48 = v79[0];
-    LODWORD(v79[0]) = v49;
+    v43 = *(_DWORD *)v42;
+    *(_DWORD *)v42 = v73[0];
+    LODWORD(v73[0]) = v43;
     std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Swap_val(
-      v48,
-      v79);
+      v42,
+      v73);
   }
-  std::vector<std::wstring>::_Tidy((__int64)&v59);
-  std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::~_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>((__int64)v79);
-  std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::~_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>((__int64)&v80);
-  std::_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>::~_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>((__int64)&v67);
-  std::vector<std::wstring>::_Tidy((__int64)&v61);
-  std::unique_ptr<LanguageFeaturesRegistrar>::~unique_ptr<LanguageFeaturesRegistrar>((__int64 *)&v66, v50);
+  std::vector<std::wstring>::_Tidy((__int64)&v53);
+  std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::~_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>((__int64)v73);
+  std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::~_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>((__int64)&v74);
+  std::_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>::~_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>((__int64)&v61);
+  std::vector<std::wstring>::_Tidy((__int64)&v55);
+  std::unique_ptr<LanguageFeaturesRegistrar>::~unique_ptr<LanguageFeaturesRegistrar>((__int64 *)&v60, v44);
   return 0LL;
 }

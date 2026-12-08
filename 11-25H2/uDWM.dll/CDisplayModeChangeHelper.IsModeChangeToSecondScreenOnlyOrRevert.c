@@ -19,20 +19,19 @@ __int64 __fastcall CDisplayModeChangeHelper::IsModeChangeToSecondScreenOnlyOrRev
 {
   struct CDWMDisplay *v4; // rbx
   CDWMDisplay *v5; // rdi
-  __int64 v6; // r8
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // r10
-  void *v12; // r11
-  CDWMDisplay *v13; // [rsp+50h] [rbp-30h] BYREF
-  __int64 v14; // [rsp+58h] [rbp-28h] BYREF
-  void *v15; // [rsp+60h] [rbp-20h] BYREF
-  __int64 v16; // [rsp+68h] [rbp-18h] BYREF
-  void *v17; // [rsp+70h] [rbp-10h] BYREF
-  int v18; // [rsp+A8h] [rbp+28h] BYREF
-  int v19; // [rsp+B0h] [rbp+30h] BYREF
-  struct CDWMDisplay *v20; // [rsp+B8h] [rbp+38h] BYREF
+  __int64 v7; // rcx
+  __int64 v8; // r8
+  __int64 v9; // r9
+  __int64 v10; // r10
+  void *v11; // r11
+  CDWMDisplay *v12; // [rsp+50h] [rbp-30h] BYREF
+  __int64 v13; // [rsp+58h] [rbp-28h] BYREF
+  void *v14; // [rsp+60h] [rbp-20h] BYREF
+  __int64 v15; // [rsp+68h] [rbp-18h] BYREF
+  void *v16; // [rsp+70h] [rbp-10h] BYREF
+  int v17; // [rsp+A8h] [rbp+28h] BYREF
+  int v18; // [rsp+B0h] [rbp+30h] BYREF
+  struct CDWMDisplay *v19; // [rsp+B8h] [rbp+38h] BYREF
 
   if ( *a3 != a3[1] )
   {
@@ -42,18 +41,18 @@ __int64 __fastcall CDisplayModeChangeHelper::IsModeChangeToSecondScreenOnlyOrRev
   {
     return 0LL;
   }
-  v20 = 0LL;
-  v13 = 0LL;
-  if ( (int)CDWMDisplaySet::GetPrimaryDisplay(a1, &v13) < 0
-    || (v20 = 0LL, (int)CDWMDisplaySet::GetPrimaryDisplay(a2, &v20) < 0)
-    || (v4 = v20, !*((_BYTE *)v20 + 288)) )
+  v19 = 0LL;
+  v12 = 0LL;
+  if ( (int)CDWMDisplaySet::GetPrimaryDisplay(a1, &v12) < 0
+    || (v19 = 0LL, (int)CDWMDisplaySet::GetPrimaryDisplay(a2, &v19) < 0)
+    || (v4 = v19, !*((_BYTE *)v19 + 288)) )
   {
-    wil::com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>::~com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>(&v20);
-    wil::com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>::~com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>(&v13);
+    wil::com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>::~com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>(&v19);
+    wil::com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>::~com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>(&v12);
     return 0LL;
   }
-  v5 = v13;
-  if ( CDWMDisplay::IsSamePhysicalDisplay(v13, v20) )
+  v5 = v12;
+  if ( CDWMDisplay::IsSamePhysicalDisplay(v12, v19) )
   {
     CDWMDisplay::Release(v4);
     if ( v5 )
@@ -62,27 +61,27 @@ __int64 __fastcall CDisplayModeChangeHelper::IsModeChangeToSecondScreenOnlyOrRev
     }
     return 0LL;
   }
-  if ( (unsigned int)dword_18012F130 > 5 && tlgKeywordOn((__int64)&dword_18012F130, 2LL, v6, *((_QWORD *)v5 + 21)) )
+  if ( (unsigned int)dword_18012F130 > 5 && tlgKeywordOn((__int64)&dword_18012F130, 2LL) )
   {
-    v14 = v11;
-    v18 = *((_DWORD *)v4 + 47);
-    v15 = (char *)v4 + 96;
-    v16 = v10;
-    v19 = *((_DWORD *)v5 + 47);
-    v17 = v12;
+    v13 = v10;
+    v17 = *((_DWORD *)v4 + 47);
+    v14 = (char *)v4 + 96;
+    v15 = v9;
+    v18 = *((_DWORD *)v5 + 47);
+    v16 = v11;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-      v8,
+      v7,
       byte_180119C0D,
+      v8,
       v9,
-      v10,
-      &v17,
-      (__int64)&v19,
-      (__int64)&v16,
-      &v15,
+      &v16,
       (__int64)&v18,
-      (__int64)&v14);
+      (__int64)&v15,
+      &v14,
+      (__int64)&v17,
+      (__int64)&v13);
   }
-  wil::com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>::~com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>(&v20);
-  wil::com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>::~com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>(&v13);
+  wil::com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>::~com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>(&v19);
+  wil::com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>::~com_ptr_t<CDWMDisplay const,wil::err_returncode_policy>(&v12);
   return 10LL;
 }

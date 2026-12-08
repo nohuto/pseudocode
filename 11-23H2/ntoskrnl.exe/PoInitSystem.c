@@ -119,7 +119,7 @@
  *     ZwUpdateWnfStateData
  */
 
-bool __fastcall PoInitSystem(__int64 a1, __int64 a2)
+bool __fastcall PoInitSystem(int a1, __int64 a2)
 {
   int TimebrokerServiceSid; // eax
   __int64 v4; // r8
@@ -144,7 +144,7 @@ bool __fastcall PoInitSystem(__int64 a1, __int64 a2)
   PerformanceFrequency.QuadPart = 0LL;
   v21 = 0LL;
   DataBuffer = 0LL;
-  if ( !(_DWORD)a1 )
+  if ( !a1 )
   {
     KeQueryPerformanceCounter(&PerformanceFrequency);
     PopQpcFrequency = PerformanceFrequency.QuadPart;
@@ -408,9 +408,9 @@ LABEL_84:
     }
     return TimebrokerServiceSid >= 0;
   }
-  if ( (_DWORD)a1 == 1 )
+  if ( a1 == 1 )
   {
-    if ( (unsigned __int8)HviIsAnyHypervisorPresent(a1, a2) )
+    if ( HviIsAnyHypervisorPresent() )
     {
       PpmExitLatencyCheckEnabled = 0;
       PpmExitLatencySamplingPercentage = 0;
@@ -475,9 +475,9 @@ LABEL_84:
     }
     return TimebrokerServiceSid >= 0;
   }
-  if ( (_DWORD)a1 != 2 )
+  if ( a1 != 2 )
   {
-    if ( (_DWORD)a1 != 3 )
+    if ( a1 != 3 )
     {
       goto LABEL_84;
     }

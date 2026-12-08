@@ -35,7 +35,7 @@ __int64 __fastcall MiIdentifyImageDiscardablePages(__int64 *a1)
   v3 >>= 12;
   v4 = v3 + v1;
   v5 = (((_BYTE)v3 + (_BYTE)v1) & 0x3F) != 0;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(64LL, 8 * (v5 + (v4 >> 6)), 1296188496LL, CurrentProcessorColor | 0x80000000);
   if ( !PoolMm )
   {

@@ -31,14 +31,14 @@ __int64 __fastcall MiUpdatePrivateDemandZeroView(__int64 a1, __int64 a2, int a3)
   __int64 v15; // rcx
   __int64 v17; // rcx
   int v18; // ecx
-  __int64 DemandZeroPte; // rax
+  char v19; // cl
   signed __int64 v20; // rax
   __int64 v21; // r13
   unsigned __int64 v22; // rax
   unsigned __int64 v23; // rax
   unsigned __int64 v24; // rsi
   unsigned int v25; // r12d
-  __int64 v26; // rbx
+  __int64 DemandZeroPte; // rbx
   __int64 v27; // rdx
   __int64 v28; // rcx
   char v29; // bp
@@ -160,15 +160,15 @@ LABEL_25:
       v18 = *(_DWORD *)(v10 + 32) >> 1;
       if ( (*(_DWORD *)(v10 + 32) & 8) != 0 )
       {
-        DemandZeroPte = MiMakeDemandZeroPte(v18 & 2 | 4u);
+        v19 = v18 & 2 | 4;
       }
       else
       {
-        DemandZeroPte = MiMakeDemandZeroPte(v18 & 0x1F);
+        v19 = v18 & 0x1F;
       }
       v24 = 0LL;
       v25 = 0;
-      v26 = DemandZeroPte;
+      DemandZeroPte = MiMakeDemandZeroPte(v19);
       v29 = MiLockWorkingSetShared(v32);
       LOBYTE(v36) = v29;
       while ( 1 )
@@ -182,7 +182,7 @@ LABEL_25:
           break;
         }
 LABEL_41:
-        *(_QWORD *)v11 = v26;
+        *(_QWORD *)v11 = DemandZeroPte;
         ++v25;
         v11 += 8LL;
         LODWORD(v21) = v21 - 1;

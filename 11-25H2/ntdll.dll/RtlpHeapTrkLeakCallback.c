@@ -59,7 +59,7 @@ __int64 __fastcall RtlpHeapTrkLeakCallback(__int64 a1, __int64 a2, unsigned __in
     {
       if ( a2 )
       {
-        Stack = RtlpHeapTrkFindStack((a3 >> 3) | 0xE000000000000000uLL, a2, a3 >> 3);
+        Stack = RtlpHeapTrkFindStack((a3 >> 3) | 0xE000000000000000uLL);
         v7 = Stack;
         if ( Stack )
         {

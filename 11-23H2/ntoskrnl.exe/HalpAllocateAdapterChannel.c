@@ -16,19 +16,18 @@ __int64 __fastcall HalpAllocateAdapterChannel(__int64 a1, __int64 a2, unsigned i
   __int64 v6; // rsi
   int v11; // ecx
   __int16 v12; // cx
-  __int64 v13; // r9
-  int v14; // eax
-  int v15; // ecx
-  unsigned int v16; // eax
-  unsigned int v17; // ebp
+  int v13; // eax
+  int v14; // ecx
+  unsigned int v15; // eax
+  unsigned int v16; // ebp
   _DWORD *SchedulerAssist; // r9
-  char v19; // r15
+  char v18; // r15
   unsigned __int8 CurrentIrql; // bl
-  unsigned __int8 v21; // al
+  unsigned __int8 v20; // al
   struct _KPRCB *CurrentPrcb; // r10
-  _DWORD *v23; // r9
-  int v24; // edx
-  bool v25; // zf
+  _DWORD *v22; // r9
+  int v23; // edx
+  bool v24; // zf
 
   LODWORD(v6) = 4;
   if ( (*(_DWORD *)(a2 + 20) & 2) != 0 )
@@ -53,22 +52,21 @@ __int64 __fastcall HalpAllocateAdapterChannel(__int64 a1, __int64 a2, unsigned i
     v12 = v11 & 0xFFFB;
   }
   *(_QWORD *)(a2 + 24) = a6;
-  v13 = (unsigned int)(a4 << 12);
   *(_DWORD *)(a2 + 40) = a3;
   *(_DWORD *)(a2 + 16) = 1;
-  v14 = v13 | v12 & 0xFFF;
-  v15 = v14 | 1;
-  v16 = v14 & 0xFFFFFFFE;
-  v17 = (a5 & 1) != 0 ? 0xC000009A : 0;
+  v13 = (a4 << 12) | v12 & 0xFFF;
+  v14 = v13 | 1;
+  v15 = v13 & 0xFFFFFFFE;
+  v16 = (a5 & 1) != 0 ? 0xC000009A : 0;
   if ( (a5 & 1) == 0 )
   {
-    v15 = v16;
+    v14 = v15;
   }
-  *(_DWORD *)(a2 + 20) = v15;
-  if ( HalpDmaStartWcb(a1, (_QWORD *)a2, v15 & 1, v13) )
+  *(_DWORD *)(a2 + 20) = v14;
+  if ( HalpDmaStartWcb(a1, (_QWORD *)a2, v14 & 1) )
   {
     *(_QWORD *)(a1 + 352) = a2;
-    v19 = 0;
+    v18 = 0;
     CurrentIrql = 0;
     *(_DWORD *)(a1 + 248) = a3;
     *(_DWORD *)(a1 + 388) = 1;
@@ -86,25 +84,25 @@ __int64 __fastcall HalpAllocateAdapterChannel(__int64 a1, __int64 a2, unsigned i
         }
         SchedulerAssist[5] |= v6;
       }
-      v19 = 1;
+      v18 = 1;
     }
     if ( HalpAllocateDmaResourcesInternal(a1, 1, 0LL, (__int64)SchedulerAssist) )
     {
-      v17 = 0;
+      v16 = 0;
     }
-    if ( v19 )
+    if ( v18 )
     {
       if ( (_DWORD)KiIrqlFlags )
       {
-        v21 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v21 <= 0xFu && CurrentIrql <= 0xFu && v21 >= 2u )
+        v20 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v20 <= 0xFu && CurrentIrql <= 0xFu && v20 >= 2u )
         {
           CurrentPrcb = KeGetCurrentPrcb();
-          v23 = CurrentPrcb->SchedulerAssist;
-          v24 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-          v25 = (v24 & v23[5]) == 0;
-          v23[5] &= v24;
-          if ( v25 )
+          v22 = CurrentPrcb->SchedulerAssist;
+          v23 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+          v24 = (v23 & v22[5]) == 0;
+          v22[5] &= v23;
+          if ( v24 )
           {
             KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
@@ -113,5 +111,5 @@ __int64 __fastcall HalpAllocateAdapterChannel(__int64 a1, __int64 a2, unsigned i
       __writecr8(CurrentIrql);
     }
   }
-  return v17;
+  return v16;
 }

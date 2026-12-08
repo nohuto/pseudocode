@@ -6,23 +6,22 @@
  *     ?FindIAMThread@@YAPEAUtagIAM_THREAD@@QEBUtagTHREADINFO@@@Z
  */
 
-__int64 __fastcall EnableIAMThreadAccess(const struct tagTHREADINFO *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall EnableIAMThreadAccess(const struct tagTHREADINFO *a1, __int64 a2)
 {
-  unsigned int v4; // edi
+  unsigned int v2; // edi
   _QWORD *IAMThread; // rbx
-  int v7; // edx
-  int v8; // ecx
-  __int64 v9; // r8
-  __int64 v10; // rax
-  __int64 v11; // rcx
-  struct tagIAM_THREAD *v12; // rax
-  __int64 v13; // rdx
-  struct tagIAM_THREAD **v14; // rcx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rax
+  __int64 v8; // rcx
+  struct tagIAM_THREAD *v9; // rax
+  __int64 v10; // rdx
+  struct tagIAM_THREAD **v11; // rcx
 
-  v4 = 0;
+  v2 = 0;
   if ( (_DWORD)a2 )
   {
-    IAMThread = FindIAMThread(a1, a2, a3, a4);
+    IAMThread = FindIAMThread(a1, a2);
     if ( IAMThread )
     {
 LABEL_13:
@@ -32,37 +31,37 @@ LABEL_13:
     IAMThread = (_QWORD *)Win32AllocPoolZInit(32LL, 1869443925LL);
     if ( IAMThread )
     {
-      v10 = W32GetUserSessionState(v8, v7, v9) + 72448;
-      v11 = *(_QWORD *)v10;
-      if ( *(_QWORD *)(*(_QWORD *)v10 + 8LL) != v10 )
+      v7 = W32GetUserSessionState(v6, v5) + 72448;
+      v8 = *(_QWORD *)v7;
+      if ( *(_QWORD *)(*(_QWORD *)v7 + 8LL) != v7 )
       {
         goto LABEL_5;
       }
-      *IAMThread = v11;
-      IAMThread[1] = v10;
-      *(_QWORD *)(v11 + 8) = IAMThread;
-      *(_QWORD *)v10 = IAMThread;
+      *IAMThread = v8;
+      IAMThread[1] = v7;
+      *(_QWORD *)(v8 + 8) = IAMThread;
+      *(_QWORD *)v7 = IAMThread;
       IAMThread[2] = a1;
       goto LABEL_13;
     }
   }
   else
   {
-    v12 = FindIAMThread(a1, a2, a3, a4);
-    if ( v12 )
+    v9 = FindIAMThread(a1, a2);
+    if ( v9 )
     {
-      v13 = *(_QWORD *)v12;
-      if ( *(struct tagIAM_THREAD **)(*(_QWORD *)v12 + 8LL) != v12
-        || (v14 = (struct tagIAM_THREAD **)*((_QWORD *)v12 + 1), *v14 != v12) )
+      v10 = *(_QWORD *)v9;
+      if ( *(struct tagIAM_THREAD **)(*(_QWORD *)v9 + 8LL) != v9
+        || (v11 = (struct tagIAM_THREAD **)*((_QWORD *)v9 + 1), *v11 != v9) )
       {
 LABEL_5:
         __fastfail(3u);
       }
-      *v14 = (struct tagIAM_THREAD *)v13;
-      *(_QWORD *)(v13 + 8) = v14;
-      Win32FreePool(v12);
+      *v11 = (struct tagIAM_THREAD *)v10;
+      *(_QWORD *)(v10 + 8) = v11;
+      Win32FreePool(v9);
       return 1;
     }
   }
-  return v4;
+  return v2;
 }

@@ -537,7 +537,7 @@ LABEL_95:
         }
         if ( (int)IsvConvertLogFontWSupported() >= 0 )
         {
-          vConvertLogFontW((__int64)v92, *(_QWORD *)this + 1796LL);
+          vConvertLogFontW();
         }
         if ( *(_DWORD *)(*(_QWORD *)this + 2108LL) == 1 )
         {
@@ -557,7 +557,7 @@ LABEL_95:
         }
         if ( (int)IsvConvertLogFontWSupported() >= 0 )
         {
-          vConvertLogFontW((__int64)v92, *(_QWORD *)this + 1888LL);
+          vConvertLogFontW();
         }
         v75 = hfontCreate((__int64)v92, 5LL);
         *(_QWORD *)(*(_QWORD *)this + 1432LL) = v75;
@@ -565,7 +565,7 @@ LABEL_95:
         {
           *(_QWORD *)(*(_QWORD *)this + 1432LL) = *(_QWORD *)(*(_QWORD *)(v36 + 3168) + 104LL);
         }
-        vConvertLogFontW((__int64)v92, *(_QWORD *)this + 1980LL);
+        vConvertLogFontW();
         v76 = hfontCreate((__int64)v92, 6LL);
         v17 = v87;
         v23 = a11;

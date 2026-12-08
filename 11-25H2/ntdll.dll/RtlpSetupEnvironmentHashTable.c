@@ -12,7 +12,7 @@ __int64 RtlpSetupEnvironmentHashTable()
 
   RtlpEnvironmentHashTable = 0LL;
   xmmword_1801D78B0 = 0LL;
-  EnvironmentHashTable = (char *)RtlpAllocateEnvironmentHashTable(0x100uLL, 0LL);
+  EnvironmentHashTable = (char *)RtlpAllocateEnvironmentHashTable(0x100uLL);
   if ( !EnvironmentHashTable )
   {
     return 3221225626LL;

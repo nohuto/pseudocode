@@ -26,7 +26,7 @@ __int64 __fastcall PopUmpoProcessPowerMessage(__int64 a1)
   switch ( *(_DWORD *)a1 )
   {
     case 4:
-      result = PopSetNewPolicyValue(a1 + 8, (unsigned int)(*(_DWORD *)a1 - 4));
+      result = PopSetNewPolicyValue(a1 + 8);
       if ( (int)result < 0 )
       {
         return result;
@@ -39,7 +39,7 @@ __int64 __fastcall PopUmpoProcessPowerMessage(__int64 a1)
       }
       break;
     case 8:
-      PopPowerRequestHandleRequestOverrideQueryResponse((int *)(a1 + 8), (unsigned int)(*(_DWORD *)a1 - 8));
+      PopPowerRequestHandleRequestOverrideQueryResponse((int *)(a1 + 8));
       break;
     case 0xA:
       if ( *(_BYTE *)(a1 + 8) )

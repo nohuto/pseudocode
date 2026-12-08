@@ -15,31 +15,30 @@ char IopLiveDumpTraceBufferAllocation()
   __int64 v2; // [rsp+20h] [rbp-49h] BYREF
   __int64 v3; // [rsp+28h] [rbp-41h] BYREF
   __int64 v4; // [rsp+30h] [rbp-39h] BYREF
-  __int64 v5; // [rsp+38h] [rbp-31h] BYREF
-  _QWORD v6[14]; // [rsp+40h] [rbp-29h] BYREF
+  _QWORD v5[15]; // [rsp+38h] [rbp-31h] BYREF
 
   result = IopLiveDumpIsTracingEnabled();
   if ( result )
   {
     v2 = *(_QWORD *)(v1 + 688) << 12;
     v3 = *(_QWORD *)(v1 + 696) << 12;
-    v5 = *(_QWORD *)(v1 + 704) << 12;
+    v5[0] = *(_QWORD *)(v1 + 704) << 12;
     v4 = *(unsigned int *)(v1 + 152);
-    v6[0] = &v2;
-    v6[2] = &v3;
-    v6[4] = &v4;
-    v6[6] = &v5;
-    v6[8] = v1 + 768;
-    v6[10] = v1 + 776;
-    v6[12] = v1 + 296;
-    v6[1] = 8LL;
-    v6[3] = 8LL;
-    v6[5] = 8LL;
-    v6[7] = 8LL;
-    v6[9] = 8LL;
-    v6[11] = 8LL;
-    v6[13] = 8LL;
-    return IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_BUFFER_ALLOCATION, 7LL, (__int64)v6);
+    v5[1] = &v2;
+    v5[3] = &v3;
+    v5[5] = &v4;
+    v5[7] = v5;
+    v5[9] = v1 + 768;
+    v5[11] = v1 + 776;
+    v5[13] = v1 + 296;
+    v5[2] = 8LL;
+    v5[4] = 8LL;
+    v5[6] = 8LL;
+    v5[8] = 8LL;
+    v5[10] = 8LL;
+    v5[12] = 8LL;
+    v5[14] = 8LL;
+    return IopLiveDumpTrace();
   }
   return result;
 }

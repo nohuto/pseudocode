@@ -173,87 +173,86 @@ __int64 __fastcall RaUnitDeviceControlIrp(__int64 a1, __int64 a2)
   char v96; // al
   WPP_TRACE_CONTROL_BLOCK *v97; // rcx
   __int64 v98; // rcx
-  __int64 v99; // r8
-  char v100; // r8
+  char v99; // r8
   unsigned int LockingObjectMetadata; // eax
+  __int64 v101; // rcx
   __int64 v102; // rcx
   __int64 v103; // rcx
-  __int64 v104; // rcx
-  __int64 v105; // rdx
-  unsigned int *v106; // rax
-  __int64 v107; // rcx
-  const EVENT_DESCRIPTOR *v108; // rdx
-  __int64 v109; // rdx
-  _BYTE *v110; // r9
-  unsigned __int8 v111; // r10
-  char v112; // r11
-  char *v113; // r12
-  unsigned int v114; // ecx
-  unsigned int v115; // r8d
-  unsigned int *v116; // rax
-  __int64 v117; // rax
-  unsigned __int64 v118; // r11
-  char v119; // cl
-  char v120; // r12
-  char v121; // r8
-  _BYTE *v122; // rcx
-  _BYTE *v123; // rax
-  unsigned int v124; // eax
-  unsigned __int64 v125; // r8
-  unsigned __int8 v126; // al
-  char v127; // al
-  __int64 v128; // rcx
-  unsigned int v129; // eax
-  unsigned __int64 v130; // r8
-  signed __int32 v131; // eax
-  signed __int32 v132; // ett
-  __int64 v134; // [rsp+20h] [rbp-89h]
-  int v135; // [rsp+20h] [rbp-89h]
-  __int64 v136; // [rsp+28h] [rbp-81h]
-  int v137; // [rsp+28h] [rbp-81h]
-  __int64 v138; // [rsp+30h] [rbp-79h]
-  unsigned int v139; // [rsp+30h] [rbp-79h]
-  char v140; // [rsp+38h] [rbp-71h]
-  char v141; // [rsp+40h] [rbp-69h]
-  char v142; // [rsp+48h] [rbp-61h]
-  __int64 v143; // [rsp+50h] [rbp-59h]
+  __int64 v104; // rdx
+  unsigned int *v105; // rax
+  __int64 v106; // rcx
+  const EVENT_DESCRIPTOR *v107; // rdx
+  __int64 v108; // rdx
+  _BYTE *v109; // r9
+  unsigned __int8 v110; // r10
+  char v111; // r11
+  char *v112; // r12
+  unsigned int v113; // ecx
+  unsigned int v114; // r8d
+  unsigned int *v115; // rax
+  __int64 v116; // rax
+  unsigned __int64 v117; // r11
+  char v118; // cl
+  char v119; // r12
+  char v120; // r8
+  _BYTE *v121; // rcx
+  _BYTE *v122; // rax
+  unsigned int v123; // eax
+  unsigned __int64 v124; // r8
+  unsigned __int8 v125; // al
+  char v126; // al
+  __int64 v127; // rcx
+  unsigned int v128; // eax
+  unsigned __int64 v129; // r8
+  signed __int32 v130; // eax
+  signed __int32 v131; // ett
+  __int64 v133; // [rsp+20h] [rbp-89h]
+  int v134; // [rsp+20h] [rbp-89h]
+  __int64 v135; // [rsp+28h] [rbp-81h]
+  int v136; // [rsp+28h] [rbp-81h]
+  __int64 v137; // [rsp+30h] [rbp-79h]
+  unsigned int v138; // [rsp+30h] [rbp-79h]
+  char v139; // [rsp+38h] [rbp-71h]
+  char v140; // [rsp+40h] [rbp-69h]
+  char v141; // [rsp+48h] [rbp-61h]
+  __int64 v142; // [rsp+50h] [rbp-59h]
+  char v143; // [rsp+60h] [rbp-49h]
   char v144; // [rsp+60h] [rbp-49h]
   char v145; // [rsp+60h] [rbp-49h]
   char v146; // [rsp+60h] [rbp-49h]
-  char v147; // [rsp+60h] [rbp-49h]
+  char v147; // [rsp+61h] [rbp-48h]
   char v148; // [rsp+61h] [rbp-48h]
   char v149; // [rsp+61h] [rbp-48h]
   char v150; // [rsp+61h] [rbp-48h]
-  char v151; // [rsp+61h] [rbp-48h]
+  char v151; // [rsp+62h] [rbp-47h]
   char v152; // [rsp+62h] [rbp-47h]
   char v153; // [rsp+62h] [rbp-47h]
   char v154; // [rsp+62h] [rbp-47h]
-  char v155; // [rsp+62h] [rbp-47h]
-  unsigned __int8 v156; // [rsp+62h] [rbp-47h]
-  char v157; // [rsp+63h] [rbp-46h]
-  int v158; // [rsp+64h] [rbp-45h]
+  unsigned __int8 v155; // [rsp+62h] [rbp-47h]
+  char v156; // [rsp+63h] [rbp-46h]
+  int v157; // [rsp+64h] [rbp-45h]
+  unsigned int v158; // [rsp+64h] [rbp-45h]
   unsigned int v159; // [rsp+64h] [rbp-45h]
   unsigned int v160; // [rsp+64h] [rbp-45h]
   unsigned int v161; // [rsp+64h] [rbp-45h]
-  unsigned int v162; // [rsp+64h] [rbp-45h]
-  unsigned int v163; // [rsp+68h] [rbp-41h]
-  int v164; // [rsp+68h] [rbp-41h]
-  unsigned int v165; // [rsp+68h] [rbp-41h]
-  int v166; // [rsp+68h] [rbp-41h]
-  unsigned int v167; // [rsp+68h] [rbp-41h]
-  char v168; // [rsp+6Ch] [rbp-3Dh]
-  _BYTE v169[3]; // [rsp+6Dh] [rbp-3Ch] BYREF
-  __int64 v170; // [rsp+70h] [rbp-39h]
-  GUID v171; // [rsp+78h] [rbp-31h] BYREF
+  unsigned int v162; // [rsp+68h] [rbp-41h]
+  int v163; // [rsp+68h] [rbp-41h]
+  unsigned int v164; // [rsp+68h] [rbp-41h]
+  int v165; // [rsp+68h] [rbp-41h]
+  unsigned int v166; // [rsp+68h] [rbp-41h]
+  char v167; // [rsp+6Ch] [rbp-3Dh]
+  _BYTE v168[3]; // [rsp+6Dh] [rbp-3Ch] BYREF
+  __int64 v169; // [rsp+70h] [rbp-39h]
+  GUID v170; // [rsp+78h] [rbp-31h] BYREF
   GUID Guid; // [rsp+88h] [rbp-21h] BYREF
-  GUID v173; // [rsp+98h] [rbp-11h] BYREF
-  GUID v174; // [rsp+A8h] [rbp-1h] BYREF
-  GUID v175; // [rsp+B8h] [rbp+Fh] BYREF
+  GUID v172; // [rsp+98h] [rbp-11h] BYREF
+  GUID v173; // [rsp+A8h] [rbp-1h] BYREF
+  GUID v174; // [rsp+B8h] [rbp+Fh] BYREF
 
   v2 = *(_QWORD *)(a2 + 184);
   v3 = 0;
-  v169[0] = 0;
-  v175 = 0LL;
+  v168[0] = 0;
+  v174 = 0LL;
   v6 = *(_DWORD *)(v2 + 24);
   v7 = 0;
   if ( v6 != 2955532 )
@@ -262,7 +261,7 @@ __int64 __fastcall RaUnitDeviceControlIrp(__int64 a1, __int64 a2)
     {
       goto LABEL_218;
     }
-    IoGetActivityIdIrp((PIRP)a2, &v175);
+    IoGetActivityIdIrp((PIRP)a2, &v174);
     if ( v6 == 315396
       || (v74 = v6 - 315412, (unsigned int)v74 <= 0x34) && (v75 = 0x11000011000001LL, _bittest64(&v75, v74)) )
     {
@@ -271,10 +270,10 @@ __int64 __fastcall RaUnitDeviceControlIrp(__int64 a1, __int64 a2)
         goto LABEL_218;
       }
       v79 = *(unsigned __int8 **)(a2 + 184);
-      v139 = v6;
+      v138 = v6;
       v77 = v79[1];
-      v137 = v79[1];
-      v135 = *v79;
+      v136 = v79[1];
+      v134 = *v79;
       v78 = &EventPassThrough;
     }
     else
@@ -284,13 +283,13 @@ __int64 __fastcall RaUnitDeviceControlIrp(__int64 a1, __int64 a2)
         goto LABEL_218;
       }
       v76 = *(unsigned __int8 **)(a2 + 184);
-      v139 = v6;
+      v138 = v6;
       v77 = v76[1];
-      v137 = v76[1];
-      v135 = *v76;
+      v136 = v76[1];
+      v134 = *v76;
       v78 = (const EVENT_DESCRIPTOR *)&EventIOCTL;
     }
-    McTemplateK0pddd_EtwWriteTransfer(v77, v78, &v175, a2, v135, v137, v139);
+    McTemplateK0pddd_EtwWriteTransfer(v77, v78, &v174, a2, v134, v136, v138);
 LABEL_218:
     v80 = RaUnitAcquireRemoveLock(a1, a2, 1);
     inserted = v80;
@@ -304,8 +303,8 @@ LABEL_218:
       {
         goto LABEL_288;
       }
-      v171 = 0LL;
-      IoGetActivityIdIrp((PIRP)a2, &v171);
+      v170 = 0LL;
+      IoGetActivityIdIrp((PIRP)a2, &v170);
       v11 = *(_QWORD *)(a2 + 184);
       if ( *(_BYTE *)v11 == 14 )
       {
@@ -313,7 +312,7 @@ LABEL_218:
         {
           goto LABEL_288;
         }
-        p_Guid = &v171;
+        p_Guid = &v170;
         goto LABEL_286;
       }
       if ( *(_BYTE *)v11 == 15 )
@@ -325,29 +324,29 @@ LABEL_218:
         v16 = *(_QWORD *)(v11 + 8);
         v82 = 0;
         v83 = 0LL;
-        v146 = 0;
+        v145 = 0;
         v84 = 0;
-        v151 = 0;
+        v150 = 0;
         v85 = 0;
         v86 = 0;
         if ( *(_BYTE *)(v16 + 2) == 40 )
         {
           v87 = 0LL;
-          v155 = 0;
+          v154 = 0;
           if ( *(_DWORD *)(v16 + 20) )
           {
             goto LABEL_288;
           }
           v10 = 0LL;
-          v166 = 0;
-          v161 = *(_DWORD *)(v16 + 56);
-          if ( !v161 )
+          v165 = 0;
+          v160 = *(_DWORD *)(v16 + 56);
+          if ( !v160 )
           {
             goto LABEL_259;
           }
           v88 = *(_DWORD *)(v16 + 56);
           v89 = (unsigned int *)(v16 + 120);
-          v170 = v16 + 120;
+          v169 = v16 + 120;
           while ( 1 )
           {
             v90 = *v89;
@@ -377,7 +376,7 @@ LABEL_218:
                     v10 = v90 + 56;
                     if ( v90 + 56 <= v91 )
                     {
-                      v155 = 1;
+                      v154 = 1;
                       if ( *(_BYTE *)(v90 + v16 + 10) )
                       {
                         v87 = (char *)(v90 + v16 + 24);
@@ -447,24 +446,24 @@ LABEL_262:
                           v16 = (unsigned __int64)&v83[v95];
                           if ( (unsigned __int64)(v83 + 13) > v16 )
                           {
-                            v146 = 0;
+                            v145 = 0;
                           }
                           else
                           {
-                            v146 = v83[12];
+                            v145 = v83[12];
                           }
                           if ( (unsigned __int64)(v83 + 14) > v16 )
                           {
-                            v151 = 0;
+                            v150 = 0;
                           }
                           else
                           {
-                            v151 = *(_BYTE *)v10;
+                            v150 = *(_BYTE *)v10;
                           }
                           LOBYTE(v16) = 1;
                         }
-                        v86 = v151;
-                        v7 = v146;
+                        v86 = v150;
+                        v7 = v145;
                       }
                       if ( (_BYTE)v16 )
                       {
@@ -477,29 +476,29 @@ LABEL_282:
                         v85 = 0;
                         v96 = 0;
                       }
-                      v143 = a2;
-                      v142 = v96;
-                      v141 = v3;
-                      v140 = v85;
-                      LOBYTE(v138) = v82;
-                      LOBYTE(v136) = v93;
-                      v32 = &v171;
+                      v142 = a2;
+                      v141 = v96;
+                      v140 = v3;
+                      v139 = v85;
+                      LOBYTE(v137) = v82;
+                      LOBYTE(v135) = v93;
+                      v32 = &v170;
                       goto LABEL_70;
                     }
                   }
                 }
-                if ( v155 )
+                if ( v154 )
                 {
                   goto LABEL_258;
                 }
-                LODWORD(v10) = v166;
-                v88 = v161;
+                LODWORD(v10) = v165;
+                v88 = v160;
               }
             }
             v10 = (unsigned int)(v10 + 1);
-            v89 = (unsigned int *)(v170 + 4);
-            v166 = v10;
-            v170 += 4LL;
+            v89 = (unsigned int *)(v169 + 4);
+            v165 = v10;
+            v169 += 4LL;
             if ( (unsigned int)v10 >= v88 )
             {
               goto LABEL_258;
@@ -531,23 +530,23 @@ LABEL_282:
         {
           v3 = *v81;
         }
-        v13 = &v171;
+        v13 = &v170;
 LABEL_13:
-        LODWORD(v136) = *(_DWORD *)(a2 + 48);
-        LODWORD(v134) = v3;
-        McTemplateK0pqd_EtwWriteTransfer(v10, v11, v13, a2, v134, v136);
+        LODWORD(v135) = *(_DWORD *)(a2 + 48);
+        LODWORD(v133) = v3;
+        McTemplateK0pqd_EtwWriteTransfer(v10, v11, v13, a2, v133, v135);
         goto LABEL_288;
       }
       if ( (byte_140176522 & 0x20) == 0 )
       {
         goto LABEL_288;
       }
-      p_Guid = &v171;
+      p_Guid = &v170;
 LABEL_16:
       v15 = &EventPnpRequestComplete;
 LABEL_287:
-      LODWORD(v134) = *(_DWORD *)(a2 + 48);
-      McTemplateK0pd_EtwWriteTransfer(v10, v15, p_Guid, a2, v134);
+      LODWORD(v133) = *(_DWORD *)(a2 + 48);
+      McTemplateK0pd_EtwWriteTransfer(v10, v15, p_Guid, a2, v133);
       goto LABEL_288;
     }
     v97 = WPP_GLOBAL_Control;
@@ -555,14 +554,14 @@ LABEL_287:
       && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
       && WPP_GLOBAL_Control->Level >= 4u )
     {
-      LODWORD(v136) = v6;
+      LODWORD(v135) = v6;
       WPP_SF_qqD(
         WPP_GLOBAL_Control->Logger,
         0x19u,
         (__int64)&WPP_fbfa966872c83051eb8421b120ec15cd_Traceguids,
         a1,
         a2,
-        v136);
+        v135);
     }
     inserted = ExtensionUnitIoctlReplace((__int64)v97, a1, a2);
     if ( inserted != -1073741822 )
@@ -572,26 +571,26 @@ LABEL_569:
         && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
         && WPP_GLOBAL_Control->Level >= 4u )
       {
-        LODWORD(v138) = inserted;
-        LODWORD(v136) = v6;
+        LODWORD(v137) = inserted;
+        LODWORD(v135) = v6;
         WPP_SF_qqDD(
           WPP_GLOBAL_Control->Logger,
           0x1Au,
           (__int64)&WPP_fbfa966872c83051eb8421b120ec15cd_Traceguids,
           a1,
           a2,
-          v136,
-          v138);
+          v135,
+          v137);
       }
       if ( !v7 )
       {
-        v130 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 6;
-        v131 = *(_DWORD *)(v130 + *(_QWORD *)(a1 + 40));
-        while ( (v131 & 1) == 0 )
+        v129 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 6;
+        v130 = *(_DWORD *)(v129 + *(_QWORD *)(a1 + 40));
+        while ( (v130 & 1) == 0 )
         {
-          v132 = v131;
-          v131 = _InterlockedCompareExchange((volatile signed __int32 *)(v130 + *(_QWORD *)(a1 + 40)), v131 - 2, v131);
-          if ( v132 == v131 )
+          v131 = v130;
+          v130 = _InterlockedCompareExchange((volatile signed __int32 *)(v129 + *(_QWORD *)(a1 + 40)), v130 - 2, v130);
+          if ( v131 == v130 )
           {
             return inserted;
           }
@@ -655,7 +654,7 @@ LABEL_569:
               }
               goto LABEL_563;
             case 0x2DE814u:
-              LockingObjectMetadata = RaUnitSetQOSIoctl(a1, a2, v99);
+              LockingObjectMetadata = RaUnitSetQOSIoctl(a1, a2);
               goto LABEL_566;
           }
           goto LABEL_475;
@@ -845,7 +844,7 @@ LABEL_569:
                   if ( !RaIsDeviceDFxPoweredDown(*(_QWORD *)(a1 + 8))
                     || (*(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) & 1) != 0 )
                   {
-                    LockingObjectMetadata = RaUnitStorageInternalQueryPropertyIoctl(a1, a2, v169);
+                    LockingObjectMetadata = RaUnitStorageInternalQueryPropertyIoctl(a1, a2, v168);
                     goto LABEL_566;
                   }
                   goto LABEL_563;
@@ -897,7 +896,7 @@ LABEL_569:
                   if ( !RaIsDeviceDFxPoweredDown(*(_QWORD *)(a1 + 8))
                     || (*(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) & 1) != 0 )
                   {
-                    v100 = 0;
+                    v99 = 0;
                     goto LABEL_311;
                   }
 LABEL_563:
@@ -913,17 +912,17 @@ LABEL_563:
                   if ( !RaIsDeviceDFxPoweredDown(*(_QWORD *)(a1 + 8))
                     || (*(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) & 1) != 0 )
                   {
-                    v100 = 1;
+                    v99 = 1;
 LABEL_311:
-                    LockingObjectMetadata = RaUnitAtaPassThroughIoctl(a1, (_IRP *)a2, v100);
+                    LockingObjectMetadata = RaUnitAtaPassThroughIoctl(a1, (_IRP *)a2, v99);
 LABEL_566:
                     inserted = LockingObjectMetadata;
 LABEL_567:
-                    v129 = ExtensionUnitIoctlPost(v102, a1, a2);
-                    v7 = v169[0];
-                    if ( v129 != -1073741822 )
+                    v128 = ExtensionUnitIoctlPost(v101, a1, a2);
+                    v7 = v168[0];
+                    if ( v128 != -1073741822 )
                     {
-                      inserted = v129;
+                      inserted = v128;
                     }
                     goto LABEL_569;
                   }
@@ -938,40 +937,40 @@ LABEL_475:
                 {
                   goto LABEL_544;
                 }
-                v171 = 0LL;
-                IoGetActivityIdIrp((PIRP)a2, &v171);
-                v105 = *(_QWORD *)(a2 + 184);
-                if ( *(_BYTE *)v105 == 14 )
+                v170 = 0LL;
+                IoGetActivityIdIrp((PIRP)a2, &v170);
+                v104 = *(_QWORD *)(a2 + 184);
+                if ( *(_BYTE *)v104 == 14 )
                 {
                   if ( (byte_140176522 & 8) == 0 )
                   {
                     goto LABEL_544;
                   }
-                  v108 = &EventNonReadWriteRequestComplete;
+                  v107 = &EventNonReadWriteRequestComplete;
                   goto LABEL_543;
                 }
-                if ( *(_BYTE *)v105 != 15 )
+                if ( *(_BYTE *)v104 != 15 )
                 {
-                  if ( *(_BYTE *)v105 != 27 )
+                  if ( *(_BYTE *)v104 != 27 )
                   {
                     goto LABEL_544;
                   }
-                  if ( *(_BYTE *)(v105 + 1) == 7 && !*(_DWORD *)(v105 + 8) )
+                  if ( *(_BYTE *)(v104 + 1) == 7 && !*(_DWORD *)(v104 + 8) )
                   {
                     if ( (byte_140176522 & 0x40) != 0 )
                     {
-                      v106 = *(unsigned int **)(a2 + 56);
-                      if ( v106 )
+                      v105 = *(unsigned int **)(a2 + 56);
+                      if ( v105 )
                       {
-                        v107 = *v106;
+                        v106 = *v105;
                       }
                       else
                       {
-                        v107 = 0LL;
+                        v106 = 0LL;
                       }
-                      LODWORD(v136) = *(_DWORD *)(a2 + 48);
-                      LODWORD(v134) = v107;
-                      McTemplateK0pqd_EtwWriteTransfer(v107, v105, &v171, a2, v134, v136);
+                      LODWORD(v135) = *(_DWORD *)(a2 + 48);
+                      LODWORD(v133) = v106;
+                      McTemplateK0pqd_EtwWriteTransfer(v106, v104, &v170, a2, v133, v135);
                     }
                     goto LABEL_544;
                   }
@@ -979,204 +978,204 @@ LABEL_475:
                   {
                     goto LABEL_544;
                   }
-                  v108 = &EventPnpRequestComplete;
+                  v107 = &EventPnpRequestComplete;
 LABEL_543:
-                  LODWORD(v134) = *(_DWORD *)(a2 + 48);
-                  McTemplateK0pd_EtwWriteTransfer(v104, v108, &v171, a2, v134);
+                  LODWORD(v133) = *(_DWORD *)(a2 + 48);
+                  McTemplateK0pd_EtwWriteTransfer(v103, v107, &v170, a2, v133);
                   goto LABEL_544;
                 }
                 if ( byte_140176521 >= 0 )
                 {
                   goto LABEL_544;
                 }
-                v109 = *(_QWORD *)(v105 + 8);
-                v110 = 0LL;
-                v147 = 0;
+                v108 = *(_QWORD *)(v104 + 8);
+                v109 = 0LL;
+                v146 = 0;
+                v110 = 0;
                 v111 = 0;
-                v112 = 0;
-                v157 = 0;
                 v156 = 0;
-                if ( *(_BYTE *)(v109 + 2) == 40 )
+                v155 = 0;
+                if ( *(_BYTE *)(v108 + 2) == 40 )
                 {
-                  v113 = 0LL;
-                  v168 = 0;
-                  if ( *(_DWORD *)(v109 + 20) )
+                  v112 = 0LL;
+                  v167 = 0;
+                  if ( *(_DWORD *)(v108 + 20) )
                   {
                     goto LABEL_544;
                   }
-                  v114 = 0;
-                  v167 = 0;
-                  v162 = *(_DWORD *)(v109 + 56);
-                  if ( !v162 )
+                  v113 = 0;
+                  v166 = 0;
+                  v161 = *(_DWORD *)(v108 + 56);
+                  if ( !v161 )
                   {
                     goto LABEL_516;
                   }
-                  v115 = *(_DWORD *)(v109 + 56);
-                  v116 = (unsigned int *)(v109 + 120);
-                  v170 = v109 + 120;
+                  v114 = *(_DWORD *)(v108 + 56);
+                  v115 = (unsigned int *)(v108 + 120);
+                  v169 = v108 + 120;
                   while ( 1 )
                   {
-                    v117 = *v116;
-                    if ( (unsigned int)v117 >= 0x80 )
+                    v116 = *v115;
+                    if ( (unsigned int)v116 >= 0x80 )
                     {
-                      v118 = *(unsigned int *)(v109 + 16);
-                      if ( (unsigned int)v117 < (unsigned int)v118 )
+                      v117 = *(unsigned int *)(v108 + 16);
+                      if ( (unsigned int)v116 < (unsigned int)v117 )
                       {
-                        if ( *(_DWORD *)(v109 + v117) == 64 )
+                        if ( *(_DWORD *)(v108 + v116) == 64 )
                         {
-                          if ( v117 + 40 <= v118 )
+                          if ( v116 + 40 <= v117 )
                           {
-                            if ( *(_BYTE *)(v109 + v117 + 10) )
+                            if ( *(_BYTE *)(v108 + v116 + 10) )
                             {
-                              v113 = (char *)((unsigned int)v117 + v109 + 24);
+                              v112 = (char *)((unsigned int)v116 + v108 + 24);
                             }
-                            v110 = *(_BYTE **)(v109 + (unsigned int)v117 + 16);
+                            v109 = *(_BYTE **)(v108 + (unsigned int)v116 + 16);
 LABEL_514:
-                            v111 = *(_BYTE *)(v109 + (unsigned int)v117 + 9);
-                            v147 = *(_BYTE *)(v109 + v117 + 8);
+                            v110 = *(_BYTE *)(v108 + (unsigned int)v116 + 9);
+                            v146 = *(_BYTE *)(v108 + v116 + 8);
 LABEL_515:
-                            v112 = 0;
+                            v111 = 0;
 LABEL_516:
-                            if ( v113 )
+                            if ( v112 )
                             {
-                              v119 = *v113;
-                              v120 = v147;
+                              v118 = *v112;
+                              v119 = v146;
                               goto LABEL_519;
                             }
                             goto LABEL_544;
                           }
                         }
-                        else if ( *(_DWORD *)(v109 + v117) == 65 )
+                        else if ( *(_DWORD *)(v108 + v116) == 65 )
                         {
-                          if ( v117 + 56 <= v118 )
+                          if ( v116 + 56 <= v117 )
                           {
-                            v168 = 1;
-                            if ( *(_BYTE *)(v109 + v117 + 10) )
+                            v167 = 1;
+                            if ( *(_BYTE *)(v108 + v116 + 10) )
                             {
-                              v113 = (char *)((unsigned int)v117 + v109 + 24);
+                              v112 = (char *)((unsigned int)v116 + v108 + 24);
                             }
-                            v110 = *(_BYTE **)(v109 + (unsigned int)v117 + 16);
-                            v111 = *(_BYTE *)(v109 + (unsigned int)v117 + 9);
-                            v147 = *(_BYTE *)(v109 + v117 + 8);
+                            v109 = *(_BYTE **)(v108 + (unsigned int)v116 + 16);
+                            v110 = *(_BYTE *)(v108 + (unsigned int)v116 + 9);
+                            v146 = *(_BYTE *)(v108 + v116 + 8);
                           }
                         }
-                        else if ( *(_DWORD *)(v109 + v117) == 66 && v117 + 40 <= v118 )
+                        else if ( *(_DWORD *)(v108 + v116) == 66 && v116 + 40 <= v117 )
                         {
-                          if ( *(_DWORD *)(v109 + v117 + 12) )
+                          if ( *(_DWORD *)(v108 + v116 + 12) )
                           {
-                            v113 = (char *)(v117 + v109 + 32);
+                            v112 = (char *)(v116 + v108 + 32);
                           }
-                          v110 = *(_BYTE **)(v109 + (unsigned int)v117 + 24);
+                          v109 = *(_BYTE **)(v108 + (unsigned int)v116 + 24);
                           goto LABEL_514;
                         }
-                        if ( v168 )
+                        if ( v167 )
                         {
                           goto LABEL_515;
                         }
-                        v114 = v167;
-                        v115 = v162;
+                        v113 = v166;
+                        v114 = v161;
                       }
                     }
-                    ++v114;
-                    v116 = (unsigned int *)(v170 + 4);
-                    v167 = v114;
-                    v170 += 4LL;
-                    if ( v114 >= v115 )
+                    ++v113;
+                    v115 = (unsigned int *)(v169 + 4);
+                    v166 = v113;
+                    v169 += 4LL;
+                    if ( v113 >= v114 )
                     {
                       goto LABEL_515;
                     }
                   }
                 }
-                v119 = *(_BYTE *)(v109 + 72);
-                v110 = *(_BYTE **)(v109 + 32);
-                v111 = *(_BYTE *)(v109 + 11);
-                v120 = *(_BYTE *)(v109 + 4);
-                if ( *(_BYTE *)(v109 + 2) )
+                v118 = *(_BYTE *)(v108 + 72);
+                v109 = *(_BYTE **)(v108 + 32);
+                v110 = *(_BYTE *)(v108 + 11);
+                v119 = *(_BYTE *)(v108 + 4);
+                if ( *(_BYTE *)(v108 + 2) )
                 {
                   goto LABEL_544;
                 }
 LABEL_519:
-                if ( ((v119 - 8) & 0x5D) != 0 )
+                if ( ((v118 - 8) & 0x5D) != 0 )
                 {
 LABEL_544:
                   IofCompleteRequest((PIRP)a2, 0);
                   goto LABEL_567;
                 }
-                if ( *(_BYTE *)(v109 + 3) == 1 || !v110 || !v111 )
+                if ( *(_BYTE *)(v108 + 3) == 1 || !v109 || !v110 )
                 {
                   goto LABEL_539;
                 }
-                v121 = 0;
-                v122 = &v110[v111];
-                v123 = v110 + 8;
-                if ( (unsigned __int8)((*v110 & 0x7F) - 114) <= 1u )
+                v120 = 0;
+                v121 = &v109[v110];
+                v122 = v109 + 8;
+                if ( (unsigned __int8)((*v109 & 0x7F) - 114) <= 1u )
                 {
-                  if ( v123 > v122 )
+                  if ( v122 > v121 )
                   {
                     goto LABEL_537;
                   }
-                  v157 = v110[2];
-                  v112 = v110[1] & 0xF;
-                  v126 = v110[3];
+                  v156 = v109[2];
+                  v111 = v109[1] & 0xF;
+                  v125 = v109[3];
                 }
                 else
                 {
-                  if ( v123 > v122 )
+                  if ( v122 > v121 )
                   {
                     goto LABEL_537;
                   }
-                  v112 = v110[2] & 0xF;
-                  v124 = v111;
-                  if ( (unsigned int)(unsigned __int8)v110[7] + 8 <= v111 )
+                  v111 = v109[2] & 0xF;
+                  v123 = v110;
+                  if ( (unsigned int)(unsigned __int8)v109[7] + 8 <= v110 )
                   {
-                    v124 = (unsigned __int8)v110[7] + 8;
+                    v123 = (unsigned __int8)v109[7] + 8;
                   }
-                  v125 = (unsigned __int64)&v110[v124];
-                  if ( (unsigned __int64)(v110 + 13) > v125 )
+                  v124 = (unsigned __int64)&v109[v123];
+                  if ( (unsigned __int64)(v109 + 13) > v124 )
                   {
-                    v157 = 0;
+                    v156 = 0;
                   }
                   else
                   {
-                    v157 = v110[12];
+                    v156 = v109[12];
                   }
-                  if ( (unsigned __int64)(v110 + 14) > v125 )
+                  if ( (unsigned __int64)(v109 + 14) > v124 )
                   {
-                    v156 = 0;
+                    v155 = 0;
 LABEL_536:
-                    v121 = 1;
+                    v120 = 1;
 LABEL_537:
-                    if ( v121 )
+                    if ( v120 )
                     {
-                      v127 = v157;
-                      v128 = v156;
+                      v126 = v156;
+                      v127 = v155;
 LABEL_540:
-                      LOBYTE(v138) = v120;
-                      LOBYTE(v136) = *(_BYTE *)(v109 + 3);
-                      LODWORD(v134) = *(_DWORD *)(a2 + 48);
+                      LOBYTE(v137) = v119;
+                      LOBYTE(v135) = *(_BYTE *)(v108 + 3);
+                      LODWORD(v133) = *(_DWORD *)(a2 + 48);
                       McTemplateK0pduuuuup_EtwWriteTransfer(
-                        v128,
-                        v109,
-                        &v171,
-                        a2,
-                        v134,
-                        v136,
-                        v138,
-                        v112,
                         v127,
-                        v128,
+                        v108,
+                        &v170,
+                        a2,
+                        v133,
+                        v135,
+                        v137,
+                        v111,
+                        v126,
+                        v127,
                         a2);
                       goto LABEL_544;
                     }
 LABEL_539:
-                    v112 = 0;
-                    v127 = 0;
-                    v128 = 0LL;
+                    v111 = 0;
+                    v126 = 0;
+                    v127 = 0LL;
                     goto LABEL_540;
                   }
-                  v126 = v110[13];
+                  v125 = v109[13];
                 }
-                v156 = v126;
+                v155 = v125;
                 goto LABEL_536;
               }
             }
@@ -1191,10 +1190,10 @@ LABEL_539:
 LABEL_462:
         if ( !RaIsDeviceDFxPoweredDown(*(_QWORD *)(a1 + 8)) || (*(_BYTE *)(*(_QWORD *)(a2 + 184) + 3LL) & 1) != 0 )
         {
-          v103 = *(_QWORD *)(a1 + 24);
+          v102 = *(_QWORD *)(a1 + 24);
           ++*(_BYTE *)(a2 + 67);
           *(_QWORD *)(a2 + 184) += 72LL;
-          LockingObjectMetadata = IofCallDriver(*(PDEVICE_OBJECT *)(v103 + 8), (PIRP)a2);
+          LockingObjectMetadata = IofCallDriver(*(PDEVICE_OBJECT *)(v102 + 8), (PIRP)a2);
           goto LABEL_566;
         }
         goto LABEL_563;
@@ -1296,8 +1295,8 @@ LABEL_462:
       {
         goto LABEL_208;
       }
-      v174 = 0LL;
-      IoGetActivityIdIrp((PIRP)a2, &v174);
+      v173 = 0LL;
+      IoGetActivityIdIrp((PIRP)a2, &v173);
       v50 = *(_QWORD *)(a2 + 184);
       switch ( *(_BYTE *)v50 )
       {
@@ -1316,7 +1315,7 @@ LABEL_462:
           v54 = *(_QWORD *)(v50 + 8);
           v55 = 0;
           v56 = 0LL;
-          v150 = 0;
+          v149 = 0;
           v57 = 0;
           v58 = 0;
           v59 = 0;
@@ -1334,21 +1333,21 @@ LABEL_462:
             goto LABEL_208;
           }
           v61 = 0LL;
-          v154 = 0;
+          v153 = 0;
           if ( *(_DWORD *)(v54 + 20) )
           {
             goto LABEL_208;
           }
           v62 = 0;
-          v165 = 0;
-          v160 = *(_DWORD *)(v54 + 56);
-          if ( !v160 )
+          v164 = 0;
+          v159 = *(_DWORD *)(v54 + 56);
+          if ( !v159 )
           {
             goto LABEL_181;
           }
           v63 = *(_DWORD *)(v54 + 56);
           v64 = (unsigned int *)(v54 + 120);
-          v170 = v54 + 120;
+          v169 = v54 + 120;
           while ( 1 )
           {
             v65 = *v64;
@@ -1408,11 +1407,11 @@ LABEL_184:
                             v54 = (unsigned __int64)&v56[v71];
                             if ( (unsigned __int64)(v56 + 13) > v54 )
                             {
-                              v150 = 0;
+                              v149 = 0;
                             }
                             else
                             {
-                              v150 = v56[12];
+                              v149 = v56[12];
                             }
                             if ( (unsigned __int64)(v56 + 14) <= v54 )
                             {
@@ -1420,7 +1419,7 @@ LABEL_184:
                             }
                             LOBYTE(v54) = 1;
                           }
-                          v59 = v150;
+                          v59 = v149;
                         }
                         if ( (_BYTE)v54 )
                         {
@@ -1437,7 +1436,7 @@ LABEL_203:
                         McTemplateK0pduuuuup_EtwWriteTransfer(
                           v73,
                           v54,
-                          &v174,
+                          &v173,
                           a2,
                           *(_DWORD *)(a2 + 48),
                           v68,
@@ -1455,7 +1454,7 @@ LABEL_203:
                 {
                   if ( v65 + 56 <= v66 )
                   {
-                    v154 = 1;
+                    v153 = 1;
                     if ( *(_BYTE *)(v65 + v54 + 10) )
                     {
                       v61 = (char *)(v65 + v54 + 24);
@@ -1474,18 +1473,18 @@ LABEL_203:
                   v56 = *(_BYTE **)(v65 + v54 + 24);
                   goto LABEL_180;
                 }
-                if ( v154 )
+                if ( v153 )
                 {
                   goto LABEL_181;
                 }
-                v62 = v165;
-                v63 = v160;
+                v62 = v164;
+                v63 = v159;
               }
             }
             ++v62;
-            v64 = (unsigned int *)(v170 + 4);
-            v165 = v62;
-            v170 += 4LL;
+            v64 = (unsigned int *)(v169 + 4);
+            v164 = v62;
+            v169 += 4LL;
             if ( v62 >= v63 )
             {
               goto LABEL_181;
@@ -1505,7 +1504,7 @@ LABEL_203:
               {
                 v52 = 0LL;
               }
-              McTemplateK0pqd_EtwWriteTransfer(v52, v50, &v174, a2, v52, *(_DWORD *)(a2 + 48));
+              McTemplateK0pqd_EtwWriteTransfer(v52, v50, &v173, a2, v52, *(_DWORD *)(a2 + 48));
             }
             goto LABEL_208;
           }
@@ -1520,7 +1519,7 @@ LABEL_208:
         default:
           goto LABEL_208;
       }
-      McTemplateK0pd_EtwWriteTransfer(v49, v53, &v174, a2, *(_DWORD *)(a2 + 48));
+      McTemplateK0pd_EtwWriteTransfer(v49, v53, &v173, a2, *(_DWORD *)(a2 + 48));
       goto LABEL_208;
     }
     v8 = StorEtwLoggingEnabled == 0;
@@ -1532,8 +1531,8 @@ LABEL_208:
     {
       goto LABEL_288;
     }
-    v173 = 0LL;
-    IoGetActivityIdIrp((PIRP)a2, &v173);
+    v172 = 0LL;
+    IoGetActivityIdIrp((PIRP)a2, &v172);
     v11 = *(_QWORD *)(a2 + 184);
     if ( *(_BYTE *)v11 == 14 )
     {
@@ -1541,7 +1540,7 @@ LABEL_208:
       {
         goto LABEL_288;
       }
-      p_Guid = &v173;
+      p_Guid = &v172;
       goto LABEL_286;
     }
     if ( *(_BYTE *)v11 == 15 )
@@ -1553,9 +1552,9 @@ LABEL_208:
       v16 = *(_QWORD *)(v11 + 8);
       v34 = 0;
       v35 = 0LL;
-      v145 = 0;
+      v144 = 0;
       v36 = 0;
-      v149 = 0;
+      v148 = 0;
       v37 = 0;
       v38 = 0;
       if ( *(_BYTE *)(v16 + 2) != 40 )
@@ -1571,21 +1570,21 @@ LABEL_208:
         goto LABEL_117;
       }
       v39 = 0LL;
-      v153 = 0;
+      v152 = 0;
       if ( *(_DWORD *)(v16 + 20) )
       {
         goto LABEL_288;
       }
       v10 = 0LL;
-      v164 = 0;
-      v159 = *(_DWORD *)(v16 + 56);
-      if ( !v159 )
+      v163 = 0;
+      v158 = *(_DWORD *)(v16 + 56);
+      if ( !v158 )
       {
         goto LABEL_114;
       }
       v40 = *(_DWORD *)(v16 + 56);
       v41 = (unsigned int *)(v16 + 120);
-      v170 = v16 + 120;
+      v169 = v16 + 120;
       while ( 1 )
       {
         v42 = *v41;
@@ -1615,7 +1614,7 @@ LABEL_208:
                 v10 = v42 + 56;
                 if ( v42 + 56 <= v43 )
                 {
-                  v153 = 1;
+                  v152 = 1;
                   if ( *(_BYTE *)(v42 + v16 + 10) )
                   {
                     v39 = (char *)(v42 + v16 + 24);
@@ -1685,24 +1684,24 @@ LABEL_117:
                       v16 = (unsigned __int64)&v35[v47];
                       if ( (unsigned __int64)(v35 + 13) > v16 )
                       {
-                        v145 = 0;
+                        v144 = 0;
                       }
                       else
                       {
-                        v145 = v35[12];
+                        v144 = v35[12];
                       }
                       if ( (unsigned __int64)(v35 + 14) > v16 )
                       {
-                        v149 = 0;
+                        v148 = 0;
                       }
                       else
                       {
-                        v149 = *(_BYTE *)v10;
+                        v148 = *(_BYTE *)v10;
                       }
                       LOBYTE(v16) = 1;
                     }
-                    v38 = v149;
-                    v7 = v145;
+                    v38 = v148;
+                    v7 = v144;
                   }
                   if ( (_BYTE)v16 )
                   {
@@ -1715,32 +1714,32 @@ LABEL_137:
                     v37 = 0;
                     v48 = 0;
                   }
-                  v143 = a2;
-                  v142 = v48;
-                  v141 = v3;
-                  v140 = v37;
-                  LOBYTE(v138) = v34;
-                  LOBYTE(v136) = v45;
-                  v32 = &v173;
+                  v142 = a2;
+                  v141 = v48;
+                  v140 = v3;
+                  v139 = v37;
+                  LOBYTE(v137) = v34;
+                  LOBYTE(v135) = v45;
+                  v32 = &v172;
 LABEL_70:
-                  LODWORD(v134) = *(_DWORD *)(a2 + 48);
-                  McTemplateK0pduuuuup_EtwWriteTransfer(v10, v16, v32, a2, v134, v136, v138, v140, v141, v142, v143);
+                  LODWORD(v133) = *(_DWORD *)(a2 + 48);
+                  McTemplateK0pduuuuup_EtwWriteTransfer(v10, v16, v32, a2, v133, v135, v137, v139, v140, v141, v142);
                   goto LABEL_288;
                 }
               }
             }
-            if ( v153 )
+            if ( v152 )
             {
               goto LABEL_113;
             }
-            LODWORD(v10) = v164;
-            v40 = v159;
+            LODWORD(v10) = v163;
+            v40 = v158;
           }
         }
         v10 = (unsigned int)(v10 + 1);
-        v41 = (unsigned int *)(v170 + 4);
-        v164 = v10;
-        v170 += 4LL;
+        v41 = (unsigned int *)(v169 + 4);
+        v163 = v10;
+        v169 += 4LL;
         if ( (unsigned int)v10 >= v40 )
         {
           goto LABEL_113;
@@ -1762,14 +1761,14 @@ LABEL_70:
       {
         v3 = *v33;
       }
-      v13 = &v173;
+      v13 = &v172;
       goto LABEL_13;
     }
     if ( (byte_140176522 & 0x20) == 0 )
     {
       goto LABEL_288;
     }
-    p_Guid = &v173;
+    p_Guid = &v172;
     goto LABEL_16;
   }
   v8 = StorEtwLoggingEnabled == 0;
@@ -1828,29 +1827,29 @@ LABEL_286:
   v16 = *(_QWORD *)(v11 + 8);
   v17 = 0;
   v18 = 0LL;
-  v144 = 0;
+  v143 = 0;
   v19 = 0;
-  v148 = 0;
+  v147 = 0;
   v20 = 0;
   v21 = 0;
   if ( *(_BYTE *)(v16 + 2) == 40 )
   {
     v22 = 0LL;
-    v152 = 0;
+    v151 = 0;
     if ( *(_DWORD *)(v16 + 20) )
     {
       goto LABEL_288;
     }
     v10 = 0LL;
-    v158 = 0;
-    v163 = *(_DWORD *)(v16 + 56);
-    if ( !v163 )
+    v157 = 0;
+    v162 = *(_DWORD *)(v16 + 56);
+    if ( !v162 )
     {
       goto LABEL_45;
     }
     v23 = *(_DWORD *)(v16 + 56);
     v24 = (unsigned int *)(v16 + 120);
-    v170 = v16 + 120;
+    v169 = v16 + 120;
     while ( 1 )
     {
       v25 = *v24;
@@ -1892,7 +1891,7 @@ LABEL_45:
               v10 = v25 + 56;
               if ( v25 + 56 <= v26 )
               {
-                v152 = 1;
+                v151 = 1;
                 if ( *(_BYTE *)(v25 + v16 + 10) )
                 {
                   v22 = (char *)(v25 + v16 + 24);
@@ -1916,18 +1915,18 @@ LABEL_45:
               }
             }
           }
-          if ( v152 )
+          if ( v151 )
           {
             goto LABEL_44;
           }
-          LODWORD(v10) = v158;
-          v23 = v163;
+          LODWORD(v10) = v157;
+          v23 = v162;
         }
       }
       v10 = (unsigned int)(v10 + 1);
-      v24 = (unsigned int *)(v170 + 4);
-      v158 = v10;
-      v170 += 4LL;
+      v24 = (unsigned int *)(v169 + 4);
+      v157 = v10;
+      v169 += 4LL;
       if ( (unsigned int)v10 >= v23 )
       {
         goto LABEL_44;
@@ -1978,24 +1977,24 @@ LABEL_48:
         v16 = (unsigned __int64)&v18[v30];
         if ( (unsigned __int64)(v18 + 13) > v16 )
         {
-          v144 = 0;
+          v143 = 0;
         }
         else
         {
-          v144 = v18[12];
+          v143 = v18[12];
         }
         if ( (unsigned __int64)(v18 + 14) > v16 )
         {
-          v148 = 0;
+          v147 = 0;
         }
         else
         {
-          v148 = *(_BYTE *)v10;
+          v147 = *(_BYTE *)v10;
         }
         LOBYTE(v16) = 1;
       }
-      v21 = v148;
-      v7 = v144;
+      v21 = v147;
+      v7 = v143;
     }
     if ( (_BYTE)v16 )
     {
@@ -2008,12 +2007,12 @@ LABEL_68:
       v20 = 0;
       v31 = 0;
     }
-    v143 = a2;
-    v142 = v31;
-    v141 = v3;
-    v140 = v20;
-    LOBYTE(v138) = v17;
-    LOBYTE(v136) = v28;
+    v142 = a2;
+    v141 = v31;
+    v140 = v3;
+    v139 = v20;
+    LOBYTE(v137) = v17;
+    LOBYTE(v135) = v28;
     v32 = &Guid;
     goto LABEL_70;
   }

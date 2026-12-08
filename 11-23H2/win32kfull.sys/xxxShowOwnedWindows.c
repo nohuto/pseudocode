@@ -48,7 +48,7 @@ void __fastcall xxxShowOwnedWindows(__int64 a1, unsigned int a2, __int64 a3)
   if ( (*(_BYTE *)(v4 + 31) & 0xC0) != 0x40 )
   {
     DesktopWindow = GetDesktopWindow(a1);
-    v8 = BuildHwndList(*(ShellWindowManagement **)(DesktopWindow + 112), (const struct tagWND *)2, 0LL, 1);
+    v8 = BuildHwndList(*(ShellWindowManagement **)(DesktopWindow + 112), 2, 0LL, 1);
     v29 = v8;
     if ( v8 )
     {

@@ -15,52 +15,50 @@ char __fastcall CHidInput::OnRIMDeviceCreated(
         struct RawInputManagerDeviceObject *a2,
         struct DEVICEINFO *a3)
 {
-  struct RawInputManagerDeviceObject *v4; // r8
-  char v5; // si
-  __int64 v6; // rcx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // rbx
-  bool v10; // zf
-  __int64 v11; // rdx
+  char v4; // si
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rbx
+  bool v9; // zf
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 v12; // rcx
-  __int64 v13; // rcx
 
-  v4 = a2;
-  v5 = 1;
+  v4 = 1;
   if ( (*((_DWORD *)a2 + 64) & 0x80u) != 0 )
   {
-    v6 = *((_QWORD *)a2 + 69);
+    v5 = *((_QWORD *)a2 + 69);
     LOBYTE(a2) = 22;
-    v9 = HMCreateHandleForObject(v6, (__int64)a2, (__int64)v4);
-    if ( v9 )
+    v8 = HMCreateHandleForObject(v5, (__int64)a2);
+    if ( v8 )
     {
       if ( *((_DWORD *)a3 + 2) != 1 )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 834);
       }
-      _InterlockedIncrement((volatile signed __int32 *)(v9 + 8));
-      if ( *(_QWORD *)(v9 + 800) != -1LL )
+      _InterlockedIncrement((volatile signed __int32 *)(v8 + 8));
+      if ( *(_QWORD *)(v8 + 800) != -1LL )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 841);
       }
-      v10 = *(_DWORD *)(v9 + 24) == 7;
-      *(_QWORD *)(v9 + 800) = *(_QWORD *)a3;
-      if ( v10 && PTPTelemetry::ShouldPtpSettingFire(v8, v7) )
+      v9 = *(_DWORD *)(v8 + 24) == 7;
+      *(_QWORD *)(v8 + 800) = *(_QWORD *)a3;
+      if ( v9 && PTPTelemetry::ShouldPtpSettingFire(v7, v6) )
       {
-        PTPTelemetry::PTPConfigUpdateEx(a3, v7);
-        if ( *(_BYTE *)(W32GetUserSessionState(v12, v11) + 13082) )
+        PTPTelemetry::PTPConfigUpdateEx(a3, v6);
+        if ( *(_BYTE *)(W32GetUserSessionState(v11, v10) + 13082) )
         {
-          *(_BYTE *)(W32GetUserSessionState(v13, v7) + 13080) = 1;
+          *(_BYTE *)(W32GetUserSessionState(v12, v6) + 13080) = 1;
         }
       }
-      LOBYTE(v7) = 1;
-      UpdatePointerDeviceSystemMetrics(a3, v7);
+      LOBYTE(v6) = 1;
+      UpdatePointerDeviceSystemMetrics(a3, v6);
     }
     else
     {
       return 0;
     }
   }
-  return v5;
+  return v4;
 }

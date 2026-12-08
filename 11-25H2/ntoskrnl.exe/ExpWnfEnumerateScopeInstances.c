@@ -44,7 +44,7 @@ _EX_RUNDOWN_REF *__fastcall ExpWnfEnumerateScopeInstances(__int64 a1, _EX_RUNDOW
   }
   v10 = (signed __int64 *)(v9 + 8 * (3 * v4 + 4));
   v11 = (_EX_RUNDOWN_REF **)(v9 + 8 * (3 * v4 + 5));
-  v12 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+  v12 = KeAbPreAcquire((__int64)v10, 0LL);
   if ( _InterlockedCompareExchange64(v10, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v10, 0, v12, (__int64)v10);

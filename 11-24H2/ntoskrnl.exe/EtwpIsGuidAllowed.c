@@ -20,7 +20,7 @@ bool __fastcall EtwpIsGuidAllowed(__int64 a1, const void *a2)
   size_t v7; // rax
 
   v2 = (signed __int64 *)(a1 + 688);
-  v5 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a1 + 688, 0LL);
   if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v2, 0, v5, (__int64)v2);

@@ -100,7 +100,7 @@ __int64 __fastcall PopFxBuildDripsBlockingDeviceList(unsigned __int64 a1, __int6
   Data = -1;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire((__int64)&PopFxBlockingDeviceListLock, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&PopFxBlockingDeviceListLock, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&PopFxBlockingDeviceListLock, 0LL);
   v8 = v6;
   if ( v7 )
@@ -111,7 +111,7 @@ __int64 __fastcall PopFxBuildDripsBlockingDeviceList(unsigned __int64 a1, __int6
   {
     *((_BYTE *)v8 + 10) = 1;
   }
-  v9 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)&PopFxDeviceListLock, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&PopFxDeviceListLock, 0LL);
   v10 = v9;
   if ( v7 )

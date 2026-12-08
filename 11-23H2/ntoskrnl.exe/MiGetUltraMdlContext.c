@@ -22,20 +22,17 @@ PSLIST_ENTRY MiGetUltraMdlContext()
   PSLIST_ENTRY result; // rax
   PVOID Pool; // rdi
   int v5; // ebx
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v13; // eax
-  bool v14; // zf
-  __int128 v15; // [rsp+20h] [rbp-38h] BYREF
+  int v10; // eax
+  bool v11; // zf
+  __int128 v12; // [rsp+20h] [rbp-38h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v15 = 0LL;
+  v12 = 0LL;
   v0 = KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0];
   v1 = 0;
   v2 = __rdtsc() >> 4;
@@ -60,8 +57,8 @@ PSLIST_ENTRY MiGetUltraMdlContext()
   {
     return 0LL;
   }
-  MiInitializePageColorBase(0LL, v0 + 1, (__int64)&v15);
-  if ( !(unsigned int)MiCreateUltraThreadContextHelper((__int64)Pool + 8, 3u, (__int64)&v15, 0) )
+  MiInitializePageColorBase(0LL, v0 + 1, (__int64)&v12);
+  if ( !(unsigned int)MiCreateUltraThreadContextHelper((__int64)Pool + 8, 3u, (__int64)&v12, 0) )
   {
     ExFreePoolWithTag(Pool, 0);
     return 0LL;
@@ -76,7 +73,7 @@ PSLIST_ENTRY MiGetUltraMdlContext()
   {
     ++dword_140C685F0;
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v6, v7, v8);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -88,10 +85,10 @@ PSLIST_ENTRY MiGetUltraMdlContext()
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v13 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v14 = (v13 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v13;
-      if ( v14 )
+      v10 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v11 = (v10 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v10;
+      if ( v11 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

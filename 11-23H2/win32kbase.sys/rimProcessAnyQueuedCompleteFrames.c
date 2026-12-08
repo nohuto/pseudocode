@@ -120,7 +120,7 @@ int __fastcall rimProcessAnyQueuedCompleteFrames(struct RawInputManagerObject *a
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 898);
       }
       *((_BYTE *)a1 + 776) = 0;
-      InputTraceLogging::RIM::DispatchFrame((v7 + 72) & -(__int64)(v7 != 0), (__int64)v6, 1LL);
+      InputTraceLogging::RIM::DispatchFrame((v7 + 72) & -(__int64)(v7 != 0), (__int64)v6);
       v23 = 0LL;
       v22 = 0LL;
       v21 = 0;

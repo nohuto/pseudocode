@@ -8,90 +8,88 @@
  *     memset_0
  */
 
-void __fastcall EmonCompleteInitializeProfiling(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall EmonCompleteInitializeProfiling(__int64 a1, __int64 a2)
 {
-  __int64 v4; // r14
-  __int64 v5; // rcx
-  __int64 v6; // rax
-  unsigned int v7; // edi
-  __int64 v8; // rax
-  unsigned int v9; // ebx
-  __int64 v10; // rsi
+  __int64 v2; // r14
+  __int64 v3; // rax
+  unsigned int v4; // edi
+  __int64 v5; // rax
+  unsigned int v6; // ebx
+  __int64 v7; // rsi
   unsigned int MaximumRegisteredProcessorCount; // eax
-  __int64 v12; // r8
-  __int64 v13; // rdi
-  _PROCESSOR_PROFILE_CONTROL_AREA *v14; // rbx
-  size_t v15; // rdi
-  size_t v16; // r8
-  unsigned __int64 v17; // rcx
-  void *v18; // rcx
+  __int64 v9; // r8
+  __int64 v10; // rdi
+  _PROCESSOR_PROFILE_CONTROL_AREA *v11; // rbx
+  size_t v12; // rdi
+  size_t v13; // r8
+  unsigned __int64 v14; // rcx
+  void *v15; // rcx
   unsigned int PebsBufferBase; // ecx
-  _PROCESSOR_PROFILE_CONTROL_AREA *v20; // [rsp+30h] [rbp+8h] BYREF
+  _PROCESSOR_PROFILE_CONTROL_AREA *v17; // [rsp+30h] [rbp+8h] BYREF
 
   if ( EmonPebsAvailable )
   {
     LODWORD(a2) = KeGetPcr()->Prcb.Number;
-    v4 = (unsigned int)a2;
-    v5 = KiProcessorBlock[a2];
-    v6 = *(_QWORD *)(v5 + 88);
-    if ( v6 )
+    v2 = (unsigned int)a2;
+    v3 = *(_QWORD *)(KiProcessorBlock[a2] + 88);
+    if ( v3 )
     {
-      v7 = *(_DWORD *)(v6 + 4);
+      v4 = *(_DWORD *)(v3 + 4);
     }
     else
     {
-      v7 = 0;
+      v4 = 0;
     }
-    v8 = v6 + 24;
-    if ( v8 )
+    v5 = v3 + 24;
+    if ( v5 )
     {
-      v9 = *(_DWORD *)(v8 + 4);
+      v6 = *(_DWORD *)(v5 + 4);
     }
     else
     {
-      v9 = 0;
+      v6 = 0;
     }
-    v10 = 4096LL;
+    v7 = 4096LL;
     if ( ((_DWORD)a2
-       || (MaximumRegisteredProcessorCount = HalpQueryMaximumRegisteredProcessorCount(v5, a2, a3, a4),
+       || (MaximumRegisteredProcessorCount = HalpQueryMaximumRegisteredProcessorCount(),
            (int)KeAllocateProcessorProfileStructures(
                   MaximumRegisteredProcessorCount,
                   4096LL,
                   (_PROCESSOR_PROFILE_CONTROL_AREA **)&EmonDsManagementAreas,
                   1) >= 0))
-      && (v20 = (_PROCESSOR_PROFILE_CONTROL_AREA *)(EmonDsManagementAreas + 160 * v4),
-          (int)KeAllocateProcessorProfileStructures(0, 0LL, &v20, 0) >= 0) )
+      && (v17 = (_PROCESSOR_PROFILE_CONTROL_AREA *)(EmonDsManagementAreas + 160 * v2),
+          (int)KeAllocateProcessorProfileStructures(0, 0LL, &v17, 0) >= 0) )
     {
       if ( EmonPebsEntrySize )
       {
-        v10 = EmonPebsEntrySize * (0x1000u / EmonPebsEntrySize);
+        v7 = EmonPebsEntrySize * (0x1000u / EmonPebsEntrySize);
       }
-      v12 = v7;
-      v13 = v9;
-      v14 = v20;
-      v15 = 8 * v13;
-      v16 = 8 * v12;
+      v9 = v4;
+      v10 = v6;
+      v11 = v17;
+      v12 = 8 * v10;
+      v13 = 8 * v9;
       if ( EmonPebs64Bit )
       {
-        v17 = v20->PebsDsSaveArea.As32Bit.PebsGpCounterReset[0];
-        v20->PebsDsSaveArea.As32Bit.PebsGpCounterReset[1] = v17;
-        v14->PebsDsSaveArea.As32Bit.PebsGpCounterReset[2] = v10 + v17;
-        v14->PebsDsSaveArea.As32Bit.PebsGpCounterReset[3] = v17;
-        memset_0(&v14->RawBuffer + 8, 0, v16);
-        v18 = &v14->RawBuffer + 16;
+        v14 = v17->PebsDsSaveArea.As32Bit.PebsGpCounterReset[0];
+        v17->PebsDsSaveArea.As32Bit.PebsGpCounterReset[1] = v14;
+        v11->PebsDsSaveArea.As32Bit.PebsGpCounterReset[2] = v7 + v14;
+        v11->PebsDsSaveArea.As32Bit.PebsGpCounterReset[3] = v14;
+        memset_0(&v11->RawBuffer + 8, 0, v13);
+        v15 = &v11->RawBuffer + 16;
       }
       else
       {
-        PebsBufferBase = v20->PebsDsSaveArea.As32Bit.PebsBufferBase;
-        v20->PebsDsSaveArea.As32Bit.PebsBufferBase = PebsBufferBase;
-        v14->PebsDsSaveArea.As32Bit.PebsIndex = PebsBufferBase;
-        v14->PebsDsSaveArea.As32Bit.PebsAbsoluteMaximum = PebsBufferBase + v10;
-        v14->PebsDsSaveArea.As32Bit.PebsInterruptThreshold = PebsBufferBase;
-        memset_0(&v14->RawBuffer + 4, 0, v16);
-        v18 = &v14->RawBuffer + 12;
+        PebsBufferBase = v17->PebsDsSaveArea.As32Bit.PebsBufferBase;
+        v17->PebsDsSaveArea.As32Bit.PebsBufferBase = PebsBufferBase;
+        v11->PebsDsSaveArea.As32Bit.PebsIndex = PebsBufferBase;
+        v11->PebsDsSaveArea.As32Bit.PebsAbsoluteMaximum = PebsBufferBase + v7;
+        v11->PebsDsSaveArea.As32Bit.PebsInterruptThreshold = PebsBufferBase;
+        memset_0(&v11->RawBuffer + 4, 0, v13);
+        v15 = &v11->RawBuffer + 12;
       }
-      memset_0(v18, 0, v15);
-      __writemsr(0x600u, (unsigned __int64)v14);
+      memset_0(v15, 0, v12);
+      __writemsr(0x600u, (unsigned __int64)v11);
     }
     else
     {

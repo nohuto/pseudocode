@@ -47,7 +47,7 @@ BOOLEAN CcCopyWriteEx(
   v27 = 0LL;
   v26.QuadPart = 0LL;
   v28 = 0LL;
-  BaseIoPriorityThread = PsGetBaseIoPriorityThread((__int64)KeGetCurrentThread(), (__int64)FileOffset);
+  BaseIoPriorityThread = PsGetBaseIoPriorityThread((__int64)KeGetCurrentThread());
   if ( (BaseIoPriorityThread >= 2 || (struct _KTHREAD *)v12 != KeGetCurrentThread() || !*(_DWORD *)(v12 + 1504))
     && BaseIoPriorityThread <= 0
     || (FileObject->Flags & 0x10) != 0 )

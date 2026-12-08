@@ -9,7 +9,7 @@
 
 __int64 __fastcall HalpCalculateScatterGatherListSize(
         __int64 a1,
-        __int64 a2,
+        __int64 *a2,
         __int64 a3,
         unsigned int a4,
         unsigned int *a5,
@@ -17,7 +17,6 @@ __int64 __fastcall HalpCalculateScatterGatherListSize(
         int *a7)
 {
   __int64 v7; // rbx
-  __int64 v8; // rdi
   int v9; // esi
   int AdapterCacheAlignment; // ebp
   __int64 v11; // r9
@@ -39,14 +38,13 @@ __int64 __fastcall HalpCalculateScatterGatherListSize(
   bool v28; // cc
 
   v7 = a4;
-  v8 = a2;
   v9 = 0;
-  AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1, a2);
-  if ( v8 )
+  AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1);
+  if ( a2 )
   {
     v13 = v11 & 0xFFF;
     v14 = 0;
-    v15 = *(_DWORD *)(v8 + 32) + *(_DWORD *)(v8 + 40) + *(_DWORD *)(v8 + 44) - v11;
+    v15 = *((_DWORD *)a2 + 8) + *((_DWORD *)a2 + 10) + *((_DWORD *)a2 + 11) - v11;
     v16 = v15;
     if ( v15 >= (unsigned int)v7 )
     {
@@ -86,8 +84,8 @@ LABEL_17:
     }
     while ( 1 )
     {
-      v8 = *(_QWORD *)v8;
-      if ( !v8 )
+      a2 = (__int64 *)*a2;
+      if ( !a2 )
       {
         goto LABEL_3;
       }
@@ -118,9 +116,9 @@ LABEL_17:
 LABEL_31:
       ++v9;
 LABEL_32:
-      v16 = *(_DWORD *)(v8 + 40);
+      v16 = *((_DWORD *)a2 + 10);
       v15 += v16;
-      v13 = *(_DWORD *)(v8 + 44);
+      v13 = *((_DWORD *)a2 + 11);
       if ( v15 >= (unsigned int)v7 )
       {
         goto LABEL_3;

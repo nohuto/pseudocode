@@ -16,12 +16,11 @@ __int64 __fastcall NtUserSetMirrorRendering(HWND a1, int a2)
   __int64 v6; // rdx
   __int64 v7; // rcx
   int v8; // edi
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  Gre::Base *v12; // rcx
-  int v13; // eax
-  __int64 v14; // rdx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  Gre::Base *v11; // rcx
+  int v12; // eax
+  __int64 v13; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = EnterCrit(0LL, 0LL);
@@ -33,17 +32,17 @@ __int64 __fastcall NtUserSetMirrorRendering(HWND a1, int a2)
     if ( (_DWORD)v6 != 669 && (_DWORD)v6 != 671 )
     {
       Win32HM_LockIntoThread<0>(v4, v5, BugCheckParameter3);
-      v12 = *(Gre::Base **)(*(_QWORD *)(W32GetUserSessionState(v10, v9, v11) + 58104) + 40LL);
+      v11 = *(Gre::Base **)(*(_QWORD *)(W32GetUserSessionState(v10, v9) + 58104) + 40LL);
       if ( a2 )
       {
-        v13 = GreEnableMirrorRendering(v12, a1);
+        v12 = GreEnableMirrorRendering(v11, a1);
       }
       else
       {
-        v13 = GreDisableMirrorRendering(v12, a1);
+        v12 = GreDisableMirrorRendering(v11, a1);
       }
-      v8 = v13;
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
+      v8 = v12;
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
     }
   }
   UserSessionSwitchLeaveCrit(v7, v6);

@@ -19,7 +19,7 @@ __int64 __fastcall CItemIDFactory<TASKIDL,587303731>::GetPropertyFromIDList(
 
   *(_OWORD *)&a3->vt = 0LL;
   a3->bstrblobVal.pData = 0LL;
-  PropertyStorage = CItemIDFactory<TASKIDL,587303731>::GetPropertyStorage(a1, (__int64)&cb, (__int64)a3, 2147942487LL);
+  PropertyStorage = CItemIDFactory<TASKIDL,587303731>::GetPropertyStorage(a1, (__int64)&cb);
   if ( PropertyStorage )
   {
     v5 = PSGetPropertyFromPropertyStorage((PCUSERIALIZEDPROPSTORAGE)PropertyStorage, cb, v6, a3);

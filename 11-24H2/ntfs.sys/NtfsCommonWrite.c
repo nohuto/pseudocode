@@ -2333,7 +2333,7 @@ LABEL_165:
                             {
                               v221 = 0LL;
                             }
-                            NtfsReleasePagingRefCount(v221, *(_QWORD *)(v274 + 104), 0LL);
+                            NtfsReleasePagingRefCount(v221, *(_QWORD *)(v274 + 104));
                             LOBYTE(v258) = v258 & 0xDF;
                             v53 = *(_QWORD *)v259;
                           }
@@ -2368,7 +2368,7 @@ LABEL_723:
                                 {
                                   v242 = 0LL;
                                 }
-                                NtfsReleasePagingRefCount(v242, *(_QWORD *)(v274 + 104), 0LL);
+                                NtfsReleasePagingRefCount(v242, *(_QWORD *)(v274 + 104));
                                 LOBYTE(v258) = v258 & 0xDF;
                                 v53 = *(_QWORD *)v259;
                               }

@@ -8,21 +8,20 @@
  *     HMValidateHandleNoSecure
  */
 
-void __fastcall TooltipDismiss::DismissTooltips(TooltipDismiss *this, int a2, __int64 a3)
+void __fastcall TooltipDismiss::DismissTooltips(TooltipDismiss *this, __int64 a2)
 {
-  int v3; // edx
-  TooltipDismiss *v4; // rcx
+  __int64 v2; // rdx
+  TooltipDismiss *v3; // rcx
   _QWORD *i; // rbx
-  __int64 v6; // r8
-  struct tagWND *v7; // rax
+  struct tagWND *v5; // rax
 
-  for ( i = *(_QWORD **)(W32GetUserSessionState((_DWORD)this, a2, a3) + 72464); i; i = (_QWORD *)i[1] )
+  for ( i = *(_QWORD **)(W32GetUserSessionState(this, a2) + 72464); i; i = (_QWORD *)i[1] )
   {
-    v7 = (struct tagWND *)HMValidateHandleNoSecure(*i, 1);
-    if ( v7 )
+    v5 = (struct tagWND *)HMValidateHandleNoSecure(*i, 1);
+    if ( v5 )
     {
-      PostMessage(v7, 0x345u, 0LL, 0LL);
+      PostMessage(v5, 0x345u, 0LL, 0LL);
     }
   }
-  TooltipDismiss::ClearTooltipRegisteredList(v4, v3, v6);
+  TooltipDismiss::ClearTooltipRegisteredList(v3, v2);
 }

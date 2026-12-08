@@ -30,45 +30,44 @@ __int64 __fastcall NtUserMagGetContextInformation(__int64 a1, int a2, volatile v
   unsigned int v18; // edi
   void *v19; // rax
   struct tagTHREADINFO *v20; // rdi
-  int v21; // edx
-  int v22; // ecx
-  __int64 v23; // r8
+  __int64 v21; // rdx
+  __int64 v22; // rcx
   __int64 UserSessionState; // rax
   size_t Length; // [rsp+30h] [rbp-158h] BYREF
-  _OWORD *v26; // [rsp+38h] [rbp-150h]
-  __int64 v27; // [rsp+80h] [rbp-108h]
-  void *v28; // [rsp+88h] [rbp-100h]
-  void *v29; // [rsp+90h] [rbp-F8h]
+  _OWORD *v25; // [rsp+38h] [rbp-150h]
+  __int64 v26; // [rsp+80h] [rbp-108h]
+  void *v27; // [rsp+88h] [rbp-100h]
+  void *v28; // [rsp+90h] [rbp-F8h]
   __int128 Destination; // [rsp+98h] [rbp-F0h] BYREF
-  __int128 v31; // [rsp+A8h] [rbp-E0h]
-  __int128 v32; // [rsp+B8h] [rbp-D0h]
-  _OWORD v33[2]; // [rsp+D0h] [rbp-B8h] BYREF
-  __int64 v34; // [rsp+F0h] [rbp-98h]
+  __int128 v30; // [rsp+A8h] [rbp-E0h]
+  __int128 v31; // [rsp+B8h] [rbp-D0h]
+  _OWORD v32[2]; // [rsp+D0h] [rbp-B8h] BYREF
+  __int64 v33; // [rsp+F0h] [rbp-98h]
 
   v8 = 0LL;
   LODWORD(Length) = 0;
-  memset_0(v33, 0, 0x68uLL);
-  v29 = 0LL;
+  memset_0(v32, 0, 0x68uLL);
   v28 = 0LL;
+  v27 = 0LL;
   v9 = 0LL;
-  v26 = 0LL;
+  v25 = 0LL;
   v10 = 1;
   EnterCrit(1LL, 0LL);
   if ( a1 == -3 )
   {
-    v27 = -1LL;
+    v26 = -1LL;
   }
   else if ( a1 )
   {
-    v27 = ValidateHwnd(a1);
-    if ( !v27 )
+    v26 = ValidateHwnd(a1);
+    if ( !v26 )
     {
       goto LABEL_5;
     }
   }
   else
   {
-    v27 = 0LL;
+    v26 = 0LL;
   }
   if ( a2 >= 15 )
   {
@@ -95,18 +94,18 @@ __int64 __fastcall NtUserMagGetContextInformation(__int64 a1, int a2, volatile v
           goto LABEL_29;
         }
         v9 = (_OWORD *)Win32AllocPoolZInit(48LL, 1735226197LL);
-        v26 = v9;
+        v25 = v9;
         if ( !v9 )
         {
           goto LABEL_66;
         }
         Destination = 0LL;
+        v30 = 0LL;
         v31 = 0LL;
-        v32 = 0LL;
         RtlCopyFromUser(&Destination, a3, 0x30uLL);
         *v9 = Destination;
-        v9[1] = v31;
-        v9[2] = v32;
+        v9[1] = v30;
+        v9[2] = v31;
         v8 = v9;
       }
       else
@@ -120,7 +119,7 @@ __int64 __fastcall NtUserMagGetContextInformation(__int64 a1, int a2, volatile v
             {
               goto LABEL_29;
             }
-            v8 = v33;
+            v8 = v32;
             LODWORD(Length) = 4;
             goto LABEL_76;
           }
@@ -155,13 +154,13 @@ __int64 __fastcall NtUserMagGetContextInformation(__int64 a1, int a2, volatile v
           }
         }
         Destination = 0LL;
-        v31 = 0LL;
-        *(_QWORD *)&v32 = 0LL;
+        v30 = 0LL;
+        *(_QWORD *)&v31 = 0LL;
         RtlCopyFromUser(&Destination, a3, 0x28uLL);
-        v33[0] = Destination;
-        v33[1] = v31;
-        v34 = v32;
-        v8 = v33;
+        v32[0] = Destination;
+        v32[1] = v30;
+        v33 = v31;
+        v8 = v32;
       }
 LABEL_75:
       LODWORD(Length) = v18;
@@ -181,7 +180,7 @@ LABEL_75:
       v18 = ULongFromUser;
     }
     v19 = (void *)Win32AllocPoolZInit(v18, 1735226197LL);
-    v28 = v19;
+    v27 = v19;
 LABEL_73:
     if ( v19 )
     {
@@ -208,7 +207,7 @@ LABEL_66:
       v18 = ULongFromUser;
     }
     v19 = (void *)Win32AllocPoolZInit(v18, 1735226197LL);
-    v29 = v19;
+    v28 = v19;
     goto LABEL_73;
   }
   v12 = (unsigned int)a2;
@@ -230,7 +229,7 @@ LABEL_66:
       {
         goto LABEL_29;
       }
-      v8 = v33;
+      v8 = v32;
       LODWORD(Length) = 16;
       goto LABEL_76;
     }
@@ -245,7 +244,7 @@ LABEL_66:
       {
         goto LABEL_29;
       }
-      v8 = v33;
+      v8 = v32;
       LODWORD(Length) = 32;
       goto LABEL_76;
     }
@@ -260,7 +259,7 @@ LABEL_66:
       {
         goto LABEL_29;
       }
-      v8 = v33;
+      v8 = v32;
       LODWORD(Length) = 36;
       goto LABEL_76;
     }
@@ -285,15 +284,15 @@ LABEL_29:
     LensContextInformation = STATUS_INVALID_BUFFER_SIZE;
     goto LABEL_6;
   }
-  v8 = v33;
+  v8 = v32;
   LODWORD(Length) = 100;
 LABEL_76:
   v20 = PtiCurrent();
-  UserSessionState = W32GetUserSessionState(v22, v21, v23);
+  UserSessionState = W32GetUserSessionState(v22, v21);
   LensContextInformation = MagGetLensContextInformation(
                              (_QWORD *)(UserSessionState + 67168),
                              (__int64)v20,
-                             (struct tagWND *)v27,
+                             (struct tagWND *)v26,
                              (unsigned int)a2,
                              (__int64)v8,
                              &Length);
@@ -314,13 +313,13 @@ LABEL_7:
   {
     Win32FreePool(v9);
   }
+  if ( v27 )
+  {
+    Win32FreePool(v27);
+  }
   if ( v28 )
   {
     Win32FreePool(v28);
-  }
-  if ( v29 )
-  {
-    Win32FreePool(v29);
   }
   UserSessionSwitchLeaveCrit(v12, v11);
   return v14;

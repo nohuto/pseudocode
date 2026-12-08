@@ -242,7 +242,7 @@ LABEL_6:
         *(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(v13.QuadPart + 704) + v21),
         1u);
 LABEL_116:
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
     }
     return (unsigned int)-1073741816;
   }
@@ -716,7 +716,7 @@ LABEL_99:
   if ( v15 )
   {
     ExReleaseRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(v13.QuadPart + 704) + v21), 1u);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   return v70;
 }

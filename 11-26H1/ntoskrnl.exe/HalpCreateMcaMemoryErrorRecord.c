@@ -33,14 +33,14 @@ __int64 __fastcall HalpCreateMcaMemoryErrorRecord(__int64 a1, __int64 a2, __int6
   unsigned int v20; // edi
   __int64 v21; // rcx
   __int64 v22; // r15
-  char CpuVendor; // al
+  unsigned __int8 CpuVendor; // al
   int v24; // edx
   __int128 v25; // xmm6
   int v26; // eax
   size_t v27; // r8
   unsigned int v28; // r13d
   __int64 v29; // rcx
-  char v30; // al
+  unsigned __int8 v30; // al
   UINT64 v31; // rcx
   unsigned int v32; // ecx
   int v33; // ecx

@@ -15,12 +15,10 @@
  *     ?SetTargetWindow@InteractiveControlDevice@@IEAAXPEAUtagWND@@@Z
  */
 
-void __fastcall InteractiveControlDevice::SetFocus(__int64 a1, struct tagWND *a2, __int64 a3, __int64 a4)
+void __fastcall InteractiveControlDevice::SetFocus(__int64 a1, struct tagWND *a2, unsigned int a3, int a4)
 {
   int v4; // ebx
   struct _LIST_ENTRY *v5; // rbp
-  int v6; // r12d
-  unsigned int v7; // r14d
   __int64 v10; // rax
   struct InteractiveControlInput *v11; // r13
   __int64 v12; // rcx
@@ -35,8 +33,6 @@ void __fastcall InteractiveControlDevice::SetFocus(__int64 a1, struct tagWND *a2
 
   v4 = 0;
   v5 = (struct _LIST_ENTRY *)(a1 + 16);
-  v6 = a4;
-  v7 = a3;
   v19 = 0LL;
   if ( *(_DWORD *)(a1 + 364) && *(_QWORD *)(a1 + 368) )
   {
@@ -63,7 +59,7 @@ void __fastcall InteractiveControlDevice::SetFocus(__int64 a1, struct tagWND *a2
       v13 = (struct tagWND *)ValidateHwnd(v12);
       if ( v13 )
       {
-        InteractiveControlInput::GenerateMessages((__int64)v11, v13, *(_DWORD *)(a1 + 64), 0x10u);
+        InteractiveControlInput::GenerateMessages((__int64)v11, v13, *(_DWORD *)(a1 + 64), 16);
       }
       v14 = (InteractiveControlInput *)Win32AllocPool(112LL, 1819440195LL);
       if ( v14 )
@@ -91,24 +87,24 @@ void __fastcall InteractiveControlDevice::SetFocus(__int64 a1, struct tagWND *a2
       }
     }
     InteractiveControlDevice::QueueInput((InteractiveControlDevice *)a1, v5, (_LIST_ENTRY *)v15);
-    InteractiveControlInput::GenerateMessages((__int64)v15, a2, v7, 8u);
+    InteractiveControlInput::GenerateMessages((__int64)v15, a2, a3, 8);
 LABEL_19:
     InteractiveControlDevice::SetTargetWindow((InteractiveControlDevice *)a1, a2);
   }
-  if ( v6 && v7 != *(_DWORD *)(a1 + 64) )
+  if ( a4 && a3 != *(_DWORD *)(a1 + 64) )
   {
-    v17 = v7;
-    if ( v7 && (v17 = v7 - 1, (unsigned int)v17 <= 1) )
+    v17 = a3;
+    if ( a3 && (v17 = a3 - 1, (unsigned int)v17 <= 1) )
     {
       v18 = 0;
       v4 = 1;
     }
     else
     {
-      v18 = *((_DWORD *)InteractiveControlManager::Instance(v17, (__int64)a2, a3, a4) + 27);
+      v18 = *((_DWORD *)InteractiveControlManager::Instance(v17, (__int64)a2) + 27);
     }
     v20 = v4;
-    *(_DWORD *)(a1 + 64) = v7;
+    *(_DWORD *)(a1 + 64) = a3;
     InteractiveControlDevice::SetComponentResolution(a1, STATUS_WAIT_3, v18, &v20);
   }
 }

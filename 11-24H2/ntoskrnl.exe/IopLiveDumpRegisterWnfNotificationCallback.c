@@ -15,7 +15,7 @@ char IopLiveDumpRegisterWnfNotificationCallback()
 {
   int v0; // eax
   __int64 v2; // [rsp+30h] [rbp-50h] BYREF
-  const char *v3; // [rsp+38h] [rbp-48h] BYREF
+  const char *v3; // [rsp+38h] [rbp-48h]
   int v4; // [rsp+40h] [rbp-40h]
   int v5; // [rsp+44h] [rbp-3Ch]
   struct _EVENT_DATA_DESCRIPTOR v6; // [rsp+48h] [rbp-38h] BYREF
@@ -39,7 +39,7 @@ char IopLiveDumpRegisterWnfNotificationCallback()
       v5 = 0;
       v3 = "Failed to subscribe for policy value change notification";
       v4 = 56;
-      LOBYTE(v0) = IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_LIVEDUMP_POLICY_OPERATION_FAILURE, 1LL, (__int64)&v3);
+      LOBYTE(v0) = IopLiveDumpTrace();
     }
     if ( (unsigned int)dword_140E06EA0 > 5 )
     {

@@ -44,7 +44,7 @@ __int64 __fastcall CResourceProxy::Create<CCombinedGeometryProxy>(struct IDwmCha
     v13 = 0LL;
     goto LABEL_7;
   }
-  v9 = CCombinedGeometryProxy::CCombinedGeometryProxy(v8, a1, v12);
+  v9 = CCombinedGeometryProxy::CCombinedGeometryProxy(v8, a1);
   v13 = v9;
   if ( !v9 )
   {

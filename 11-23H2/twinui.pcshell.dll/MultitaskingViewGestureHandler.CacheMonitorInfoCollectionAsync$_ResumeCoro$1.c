@@ -50,7 +50,7 @@ void __fastcall MultitaskingViewGestureHandler::CacheMonitorInfoCollectionAsync_
                a1 + 40,
                (__int64)CurrentAsync);
         *(_QWORD *)(a1 + 24) = v4;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v4) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
 LABEL_7:
           v5 = (winrt::Windows::Foundation::IUnknown *)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>>::await_resume(

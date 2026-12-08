@@ -54,7 +54,7 @@ LABEL_4:
     v11 = *(_BYTE *)(v9 + 46);
     if ( (v11 & 0xEu) < 4 || (v11 & 0xEu) >= 0xA )
     {
-      MmFreePoolMemory(a2, a3, 0x4000LL);
+      MmFreePoolMemory(a2, a3);
       v11 = *(_BYTE *)(v9 + 46);
     }
     v12 = v8;
@@ -155,7 +155,7 @@ LABEL_4:
                a1 + 16,
                (__int64)(*a2 - *(_QWORD *)(a1 + 8)) / 0x100000,
                ~((__int64)(*a2 - *(_QWORD *)(a1 + 8)) / 0x100000));
-    LODWORD(v10) = RtlpHpEnvFreeVA(a2, a3, 0x8000LL);
+    LODWORD(v10) = RtlpHpEnvFreeVA(a2, a3, 0x8000);
     *(_QWORD *)(Capped + 24) -= *a3 >> 20;
   }
   return (int)v10;

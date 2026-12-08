@@ -20,9 +20,8 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::im
   __int64 v3; // rdi
   _QWORD *v4; // rbx
   __int64 v5; // rdx
-  __int64 v6; // rdx
-  void *v7; // r8
-  _QWORD v9[3]; // [rsp+28h] [rbp-30h] BYREF
+  void *v6; // r8
+  _QWORD v8[3]; // [rsp+28h] [rbp-30h] BYREF
 
   v2 = operator new(208LL);
   v3 = (__int64)(v2 + 14);
@@ -30,15 +29,13 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::im
   *((_DWORD *)v2 + 30) = 65538;
   v4 = v2;
   memset_0(v2, 0, 0x68uLL);
-  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(
-    v3 - 112,
-    v5);
+  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(v3 - 112);
   *v4 = &winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::`vftable';
   *a1 = (__int64)(v4 + 2);
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a1);
-  v9[0] = 0LL;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v9);
+  v8[0] = 0LL;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v8);
   *(_BYTE *)(v3 + 80) = 0;
-  winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::UseMrtShim_WASDK__ResumeCoro_1(v3, v6, v7);
+  winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::UseMrtShim_WASDK__ResumeCoro_1(v3, v5, v6);
   return a1;
 }

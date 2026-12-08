@@ -56,13 +56,12 @@ __int64 __fastcall ParseAcquire(__int64 a1, __int64 a2, void *a3)
   unsigned int v39; // eax
   DWORD v40; // edx
   __int64 v41; // rdx
-  __int64 v42; // rdx
-  int v43; // eax
-  unsigned int v44; // ebp
-  bool v45; // al
-  __int64 v46; // rcx
-  KIRQL v47; // [rsp+78h] [rbp+10h]
-  _QWORD *v48; // [rsp+88h] [rbp+20h] BYREF
+  int v42; // eax
+  unsigned int v43; // ebp
+  bool v44; // al
+  __int64 v45; // rcx
+  KIRQL v46; // [rsp+78h] [rbp+10h]
+  _QWORD *v47; // [rsp+88h] [rbp+20h] BYREF
 
   v3 = *(_DWORD *)(a2 + 16);
   LODWORD(v5) = (_DWORD)a3;
@@ -125,15 +124,15 @@ LABEL_39:
         *(_WORD *)(*(_QWORD *)(a2 + 48) + 2LL) = 1;
         if ( (_DWORD)v5 )
         {
-          v45 = IsCompatableDSDTRevision();
-          v46 = -1LL;
+          v44 = IsCompatableDSDTRevision();
+          v45 = -1LL;
           v6 = -1;
-          if ( !v45 )
+          if ( !v44 )
           {
-            v46 = 0xFFFFFFFFLL;
+            v45 = 0xFFFFFFFFLL;
           }
           LODWORD(v5) = 0;
-          *(_QWORD *)(*(_QWORD *)(a2 + 48) + 16LL) = v46;
+          *(_QWORD *)(*(_QWORD *)(a2 + 48) + 16LL) = v45;
         }
         else
         {
@@ -168,7 +167,7 @@ LABEL_6:
   v12 = *(KSPIN_LOCK **)(a2 + 32);
   v13 = *(_WORD *)(a2 + 40);
   v14 = KeAcquireSpinLockRaiseToDpc(v12 + 23);
-  v47 = v14;
+  v46 = v14;
   if ( *(_DWORD *)v12 < *(_DWORD *)(a1 + 112) )
   {
     LODWORD(v5) = -1072431083;
@@ -216,7 +215,7 @@ LABEL_6:
   v18 = 0LL;
   v19 = KeAcquireSpinLockRaiseToDpc(&gmutHeap);
   v20 = (__int64)v16;
-  v48 = v16;
+  v47 = v16;
   byte_14008BB30 = v19;
   v21 = v16;
 LABEL_12:
@@ -246,7 +245,6 @@ LABEL_48:
         {
           if ( (unsigned int)gdwGlobalHeapBlkSize < 0x70 )
           {
-            v41 = 0x38 % (unsigned int)gdwGlobalHeapBlkSize;
             if ( (unsigned int)gdwGlobalHeapBlkSize * (0x38 / (unsigned int)gdwGlobalHeapBlkSize + 1) > 0x800000 )
             {
               LODWORD(gdwGlobalHeapBlkSize) = 56;
@@ -255,21 +253,17 @@ LABEL_48:
             {
               LODWORD(gdwGlobalHeapBlkSize) = gdwGlobalHeapBlkSize * (0x38 / (unsigned int)gdwGlobalHeapBlkSize + 1);
             }
-            v34 = NewGlobalHeap(&v48, v41);
           }
-          else
-          {
-            v34 = NewGlobalHeap(&v48);
-          }
+          v34 = NewGlobalHeap(&v47);
         }
         else
         {
-          v34 = NewLocalHeap(&v48);
+          v34 = NewLocalHeap(&v47);
         }
         if ( !v34 )
         {
-          v20 = (__int64)v48;
-          v48[2] = v16;
+          v20 = (__int64)v47;
+          v47[2] = v16;
           v18[3] = v20;
           v17 = *(_QWORD *)(v20 + 32);
           *(_QWORD *)(v20 + 32) = v17 + 56;
@@ -283,7 +277,7 @@ LABEL_48:
       }
       v21 = *(_QWORD **)(v20 + 24);
       v20 = (__int64)v21;
-      v48 = v21;
+      v47 = v21;
       goto LABEL_12;
     }
     if ( *(_DWORD *)(v17 + 4) >= 0x38u )
@@ -335,7 +329,7 @@ LABEL_20:
     LogError(-1073741670);
     AcpiDiagTraceAmlError(a1, -1073741670);
     PrintDebugMessage(4u, 0LL, 0LL, 0LL, 0LL);
-    KeReleaseSpinLock(v12 + 23, v47);
+    KeReleaseSpinLock(v12 + 23, v46);
     goto LABEL_34;
   }
   v24 = (__int64 *)(a1 + 48);
@@ -376,7 +370,7 @@ LABEL_67:
   *((_DWORD *)v12 + 1) = 1;
   v12[1] = (KSPIN_LOCK)v23;
   *(_DWORD *)(a1 + 112) = v30;
-  KeReleaseSpinLock(v12 + 23, v47);
+  KeReleaseSpinLock(v12 + 23, v46);
 LABEL_33:
   LODWORD(v5) = 0;
   *(_DWORD *)(a2 + 16) |= 0x80000u;
@@ -391,20 +385,20 @@ LABEL_37:
     {
       if ( (v31 & 0x80000) != 0 )
       {
-        v42 = *(_QWORD *)(a2 + 32);
+        v41 = *(_QWORD *)(a2 + 32);
         *(_DWORD *)(a2 + 16) = v31 & 0xFFF7FFFF;
-        ReleaseASLMutex(a1, v42, 0);
+        ReleaseASLMutex(a1, v41, 0);
       }
-      v43 = *(_DWORD *)(a2 + 16);
-      if ( (v43 & 0x20000) != 0 )
+      v42 = *(_DWORD *)(a2 + 16);
+      if ( (v42 & 0x20000) != 0 )
       {
-        *(_DWORD *)(a2 + 16) = v43 & 0xFFFDFFFF;
-        v44 = ReleaseGL(a1);
-        if ( v44 )
+        *(_DWORD *)(a2 + 16) = v42 & 0xFFFDFFFF;
+        v43 = ReleaseGL(a1);
+        if ( v43 )
         {
           LogError(-1072431101);
           AcpiDiagTraceAmlError(a1, -1072431101);
-          PrintDebugMessage(0xACu, (const void *)v44, 0LL, 0LL, 0LL);
+          PrintDebugMessage(0xACu, (const void *)v43, 0LL, 0LL, 0LL);
           LODWORD(v5) = -1072431101;
         }
       }

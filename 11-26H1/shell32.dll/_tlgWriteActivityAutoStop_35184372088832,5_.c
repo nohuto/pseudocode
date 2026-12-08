@@ -16,16 +16,16 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall _tlgWriteActivityAutoStop<35184372088832,5>(_DWORD *a1, __int64 a2)
+void __fastcall _tlgWriteActivityAutoStop<35184372088832,5>(_DWORD *a1)
 {
-  __int64 v2; // rcx
-  const GUID *v3; // r8
+  __int64 v1; // rcx
+  const GUID *v2; // r8
 
-  if ( *a1 > 5u && tlgKeywordOn((__int64)a1, 0x200000000000LL, a2) )
+  if ( *a1 > 5u && tlgKeywordOn((__int64)a1, 0x200000000000LL) )
   {
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<>(
-      v2,
+      v1,
       byte_180697FBA,
-      v3);
+      v2);
   }
 }

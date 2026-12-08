@@ -193,7 +193,7 @@ LABEL_8:
   v11 = CmpCreateHive(
           &BugCheckParameter3,
           2u,
-          0x8000LL,
+          0x8000,
           0,
           0LL,
           (__int64)v85,

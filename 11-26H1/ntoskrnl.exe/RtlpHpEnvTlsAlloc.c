@@ -19,7 +19,7 @@ __int64 RtlpHpEnvTlsAlloc()
   __int64 v7; // rdx
   __int64 v8; // rcx
 
-  v0 = ExSaAllocate(8u, 0, 1883797573LL);
+  v0 = ExSaAllocate(8u, 0);
   v1 = v0;
   if ( v0 == -1 )
   {

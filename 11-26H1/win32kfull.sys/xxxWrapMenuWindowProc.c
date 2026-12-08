@@ -7,7 +7,7 @@
  *     xxxMenuWindowProc
  */
 
-unsigned __int64 __fastcall xxxWrapMenuWindowProc(struct tagTHREADINFO **a1, unsigned int a2, HDC a3, __int64 a4)
+unsigned __int64 __fastcall xxxWrapMenuWindowProc(struct tagTHREADINFO **a1, unsigned int a2, HDC a3, ULONG_PTR a4)
 {
   if ( (unsigned int)CheckProcessIdentity((struct tagWND *)a1, a2, (unsigned __int64)a3, a4) )
   {

@@ -21,8 +21,7 @@ __int64 __fastcall std::vector<winrt::com_ptr<winrt::Windows::Internal::GamingOv
   {
     std::_Destroy_range<std::allocator<winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp>>>(
       v6,
-      *(_QWORD *)(a1 + 8),
-      a3);
+      *(_QWORD ***)(a1 + 8));
     std::_Deallocate<16>(
       *(void **)a1,
       (struct std::nothrow_t *)((*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFF8uLL));

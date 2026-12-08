@@ -21,7 +21,7 @@ _OWORD *__fastcall RtlpHpSegAlloc(__int64 a1, __int64 a2, __int64 a3, __int64 a4
   unsigned __int64 v11; // rdi
   unsigned __int64 v12; // r9
   int v13; // r14d
-  __int64 v14; // r9
+  unsigned __int64 v14; // r9
   int v15; // r12d
   unsigned int v16; // eax
   _OWORD *v17; // rdi
@@ -70,7 +70,7 @@ _OWORD *__fastcall RtlpHpSegAlloc(__int64 a1, __int64 a2, __int64 a3, __int64 a4
     && (v15
      || (unsigned int)`RtlpHpMemoryTypePageSize'::`2'::PageSize[*(unsigned __int8 *)(a1 + 41)] > 0x100000
      || (*(_BYTE *)(a1 + 13) & 7) != 0
-     && (int)RtlpHpSegPageRangeComputeLargePageCost((_QWORD *)a1, (__int64)v17, a2, v14) <= 2) )
+     && (int)RtlpHpSegPageRangeComputeLargePageCost((_QWORD *)a1, (__int64)v17, a2) <= 2) )
   {
     RtlHeapZero(v17, (a2 + 15) & 0xFFFFFFFFFFFFFFF0uLL);
   }

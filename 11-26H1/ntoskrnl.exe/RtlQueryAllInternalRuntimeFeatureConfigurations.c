@@ -18,59 +18,55 @@ NTSTATUS RtlQueryAllInternalRuntimeFeatureConfigurations(
         PRTL_FEATURE_CONFIGURATION Configurations,
         PSIZE_T ConfigurationCount)
 {
-  __int64 v7; // rdi
-  _QWORD *v8; // rsi
+  __int64 v6; // rdi
+  _QWORD *v7; // rsi
   volatile signed __int64 *BufferManager; // rbp
-  __int64 v10; // r8
-  __int64 v11; // rdi
+  __int64 v9; // r8
+  __int64 v10; // rdi
   NTSTATUS AllInternalFeatureConfigurationsFromBufferSet; // eax
-  NTSTATUS v13; // ebx
+  NTSTATUS v12; // ebx
   NTSTATUS AllGovernedFeaturesFromBufferSet; // eax
-  __int64 v16; // [rsp+20h] [rbp-48h] BYREF
-  _QWORD v17[8]; // [rsp+28h] [rbp-40h] BYREF
+  __int64 v15; // [rsp+20h] [rbp-48h] BYREF
+  _QWORD v16[8]; // [rsp+28h] [rbp-40h] BYREF
 
-  v17[0] = 0LL;
-  v16 = 0LL;
-  v7 = *(_QWORD *)&ConfigurationType;
-  v8 = *(_QWORD **)&FeatureId;
+  v16[0] = 0LL;
+  v15 = 0LL;
+  v6 = *(_QWORD *)&ConfigurationType;
+  v7 = *(_QWORD **)&FeatureId;
   BufferManager = (volatile signed __int64 *)RtlpFcGetBufferManager();
-  RtlpFcBufferManagerReferenceBuffers((__int64)BufferManager, (__int64)v17, &v16);
-  v10 = v7;
-  v11 = v16;
-  AllInternalFeatureConfigurationsFromBufferSet = RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet(
-                                                    v16,
-                                                    1u,
-                                                    v10,
-                                                    (__int64)ChangeStamp);
-  v13 = AllInternalFeatureConfigurationsFromBufferSet;
+  RtlpFcBufferManagerReferenceBuffers((__int64)BufferManager, (__int64)v16, &v15);
+  v9 = v6;
+  v10 = v15;
+  AllInternalFeatureConfigurationsFromBufferSet = RtlpFcQueryAllInternalFeatureConfigurationsFromBufferSet(v15, 1u, v9);
+  v12 = AllInternalFeatureConfigurationsFromBufferSet;
   if ( (int)(AllInternalFeatureConfigurationsFromBufferSet + 0x80000000) < 0
     || AllInternalFeatureConfigurationsFromBufferSet == STATUS_BUFFER_OVERFLOW )
   {
     AllGovernedFeaturesFromBufferSet = RtlpFcQueryAllGovernedFeaturesFromBufferSet(
-                                         v11,
+                                         v10,
                                          Configurations,
                                          ConfigurationCount);
     if ( ((AllGovernedFeaturesFromBufferSet + 0x80000000) & 0x80000000) != 0
       || AllGovernedFeaturesFromBufferSet == STATUS_BUFFER_OVERFLOW )
     {
-      if ( v13 == STATUS_BUFFER_OVERFLOW || AllGovernedFeaturesFromBufferSet == STATUS_BUFFER_OVERFLOW )
+      if ( v12 == STATUS_BUFFER_OVERFLOW || AllGovernedFeaturesFromBufferSet == STATUS_BUFFER_OVERFLOW )
       {
-        v13 = STATUS_BUFFER_OVERFLOW;
+        v12 = STATUS_BUFFER_OVERFLOW;
       }
       else
       {
-        if ( v8 )
+        if ( v7 )
         {
-          *v8 = v17[0];
+          *v7 = v16[0];
         }
-        v13 = 0;
+        v12 = 0;
       }
     }
     else
     {
-      v13 = AllGovernedFeaturesFromBufferSet;
+      v12 = AllGovernedFeaturesFromBufferSet;
     }
   }
-  RtlpFcBufferManagerDereferenceBuffers(BufferManager, v11);
-  return v13;
+  RtlpFcBufferManagerDereferenceBuffers(BufferManager, v10);
+  return v12;
 }

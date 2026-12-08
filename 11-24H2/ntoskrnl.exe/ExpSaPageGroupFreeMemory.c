@@ -20,7 +20,7 @@ bool __fastcall ExpSaPageGroupFreeMemory(__int64 a1, unsigned __int64 a2, unsign
 
   v3 = (unsigned __int64 *)(a1 + 24);
   v4 = a3;
-  v7 = KeAbPreAcquire(a1 + 24, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 24, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

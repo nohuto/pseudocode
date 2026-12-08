@@ -49,7 +49,7 @@ __int64 __fastcall CTopLevelWindow3D::CreateTimelineForTransform(
   {
     v15[1] = v11;
     v16 = v10;
-    CTimelineBase::CTimelineBase(v13, a3, a4, a5, (int *)v15, 0LL, *(__int64 *)&v15[0]);
+    CTimelineBase::CTimelineBase(v13, a3, a4, a5, (int *)v15, 0LL);
     *(_QWORD *)v13 = &CTimeline<float>::`vftable';
     *(_QWORD *)(a1 + 8 * v8 + 288) = v13;
   }

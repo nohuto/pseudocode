@@ -33,7 +33,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum InteractionType &>,t
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v11) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v11, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v11);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v14, 4uLL);
     v6 = v14;
   }

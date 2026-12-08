@@ -7,32 +7,31 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall UnregisterDManipHook(int a1, int a2, __int64 a3)
+__int64 __fastcall UnregisterDManipHook(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rbx
-  __int64 v4; // rcx
+  __int64 v3; // rcx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  int v9; // ecx
+  __int64 v5; // rdx
+  __int64 v7; // rcx
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v4);
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v3);
   if ( CurrentProcessWin32Process )
   {
-    v6 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-    CurrentProcessWin32Process &= v6;
+    v5 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
+    CurrentProcessWin32Process &= v5;
   }
   if ( CurrentProcessWin32Process == *(_QWORD *)(UserSessionState + 65312) )
   {
-    v9 = *(_DWORD *)(UserSessionState + 66392);
+    v7 = *(unsigned int *)(UserSessionState + 66392);
     *(_QWORD *)(UserSessionState + 65312) = 0LL;
-    if ( v9 >= 0 )
+    if ( (int)v7 >= 0 )
     {
-      RemoveHmodDependency(v9);
+      RemoveHmodDependency(v7);
       *(_DWORD *)(UserSessionState + 66392) = -1;
     }
-    _InterlockedAnd(*(volatile signed __int32 **)(W32GetUserSessionState(v9, v6, v7) + 21040), 0xFFFFFFEF);
+    _InterlockedAnd(*(volatile signed __int32 **)(W32GetUserSessionState(v7, v5) + 21040), 0xFFFFFFEF);
     return 1LL;
   }
   else

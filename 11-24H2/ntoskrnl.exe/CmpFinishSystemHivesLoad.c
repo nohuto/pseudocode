@@ -235,7 +235,7 @@ LABEL_15:
               {
                 KeWaitForSingleObject(v49 - 6, Executive, 0, 0, 0LL);
               }
-              v50 = KeAbPreAcquire((__int64)v49, 0LL, 0LL);
+              v50 = KeAbPreAcquire((__int64)v49, 0LL);
               v51 = v50;
               if ( _interlockedbittestandset64((volatile signed __int32 *)v49, 0LL) )
               {
@@ -318,7 +318,7 @@ LABEL_15:
           v20 = 1;
           CmpInterlockedFunction();
           v21 = (volatile signed __int32 *)&CmpMachineHiveList[v10 + 17];
-          v22 = KeAbPreAcquire((__int64)v21, 0LL, 0LL);
+          v22 = KeAbPreAcquire((__int64)v21, 0LL);
           v23 = v22;
           if ( _interlockedbittestandset64(v21, 0LL) )
           {
@@ -395,7 +395,7 @@ LABEL_73:
       if ( !Event )
       {
         v30 = (volatile signed __int32 *)&CmpMachineHiveList[v10 + 17];
-        v31 = KeAbPreAcquire((__int64)v30, 0LL, 0LL);
+        v31 = KeAbPreAcquire((__int64)v30, 0LL);
         v32 = v31;
         if ( _interlockedbittestandset64(v30, 0LL) )
         {
@@ -446,7 +446,7 @@ LABEL_74:
       if ( !Event && !v12 )
       {
         v41 = (volatile signed __int32 *)&CmpMachineHiveList[v10 + 17];
-        v42 = KeAbPreAcquire((__int64)v41, 0LL, 0LL);
+        v42 = KeAbPreAcquire((__int64)v41, 0LL);
         v43 = v42;
         if ( _interlockedbittestandset64(v41, 0LL) )
         {
@@ -510,7 +510,7 @@ LABEL_74:
     v56 = &qword_140E09938;
     do
     {
-      v57 = KeAbPreAcquire((__int64)v56, 0LL, 0LL);
+      v57 = KeAbPreAcquire((__int64)v56, 0LL);
       v58 = v57;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v56, 0LL) )
       {

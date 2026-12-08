@@ -55,228 +55,226 @@ void KiQuantumEnd()
   unsigned __int64 EntryLock; // r15
   unsigned int v5; // ebx
   char v6; // bl
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  int v9; // eax
-  int v10; // ecx
-  _BYTE *v11; // rax
-  unsigned int v12; // esi
-  __int64 *v13; // r14
-  __int64 v14; // rbx
-  __int64 v15; // r9
-  char v16; // dl
-  char v17; // cl
-  char v18; // r8
+  int v7; // eax
+  int v8; // ecx
+  _BYTE *v9; // rax
+  unsigned int v10; // esi
+  __int64 *v11; // r14
+  __int64 v12; // rbx
+  __int64 v13; // r9
+  char v14; // dl
+  char v15; // cl
+  char v16; // r8
   unsigned int AllBoosts; // ecx
-  bool v20; // cf
-  __int64 v21; // rcx
-  unsigned __int8 *v22; // rax
-  __int64 v23; // rdx
-  unsigned __int64 *v24; // r8
-  __int64 v25; // rcx
-  unsigned __int8 v26; // al
+  bool v18; // cf
+  __int64 v19; // rcx
+  unsigned __int8 *v20; // rax
+  __int64 v21; // rdx
+  unsigned __int64 *v22; // r8
+  __int64 v23; // rcx
+  unsigned __int8 v24; // al
   unsigned int LowPart; // esi
-  char v28; // r8
-  bool v29; // sf
-  __int64 v30; // rbx
-  char v31; // r14
-  struct _KLOCK_ENTRY *v32; // r15
-  struct _KLOCK_ENTRY *v33; // r14
-  _KI_RESCHEDULE_CONTEXT_ENTRY *v34; // rdx
+  char v26; // r8
+  bool v27; // sf
+  __int64 v28; // rbx
+  char v29; // r14
+  struct _KLOCK_ENTRY *v30; // r15
+  struct _KLOCK_ENTRY *v31; // r14
+  _KI_RESCHEDULE_CONTEXT_ENTRY *v32; // rdx
   unsigned __int8 AllCompareThreadStateFlags; // cl
-  char v36; // r12
-  __int64 v37; // r14
-  int v38; // r15d
+  char v34; // r12
+  __int64 v35; // r14
+  int v36; // r15d
   _KCORE_CONTROL_BLOCK *CoreControlBlock; // rcx
-  unsigned __int64 v40; // rcx
-  int v41; // edx
-  unsigned __int64 *v42; // r11
-  unsigned int v43; // r9d
-  unsigned __int8 *v44; // rax
-  __int64 v45; // rsi
-  _BYTE *v46; // rax
-  unsigned __int64 *v47; // rdx
+  unsigned __int64 v38; // rcx
+  int v39; // edx
+  unsigned __int64 *v40; // r11
+  unsigned int v41; // r9d
+  unsigned __int8 *v42; // rax
+  __int64 v43; // rsi
+  _BYTE *v44; // rax
+  unsigned __int64 *v45; // rdx
   int IsEnabledNoReportingNoInline; // eax
-  __int64 v49; // r8
-  char v50; // cl
-  __int64 v51; // r10
-  __int64 v52; // rdx
-  unsigned __int64 v53; // r8
-  int v54; // eax
-  _KI_RESCHEDULE_CONTEXT *v55; // r13
-  bool v56; // zf
+  __int64 v47; // r8
+  char v48; // cl
+  __int64 v49; // r10
+  __int64 v50; // rdx
+  unsigned __int64 v51; // r8
+  int v52; // eax
+  _KI_RESCHEDULE_CONTEXT *v53; // r13
+  bool v54; // zf
   _KI_RESCHEDULE_CONTEXT_ENTRY *ProcessorEntries; // rsi
-  unsigned int v58; // r10d
+  unsigned int v56; // r10d
   unsigned int i; // r8d
-  _KI_RESCHEDULE_CONTEXT_ENTRY *v60; // r11
-  _KCORE_CONTROL_BLOCK *v61; // r13
-  __int64 v62; // r14
-  unsigned int v63; // r12d
-  _KPRCB *v64; // rsi
-  unsigned int v65; // r15d
-  char v66; // bl
-  int v67; // eax
-  unsigned int v68; // ecx
-  unsigned int v69; // ecx
-  char v70; // dl
-  char v71; // cl
-  signed int v72; // eax
-  char v73; // al
-  _KCORE_CONTROL_BLOCK *v74; // r13
-  __int64 v75; // r14
-  char v76; // bl
+  _KI_RESCHEDULE_CONTEXT_ENTRY *v58; // r11
+  _KCORE_CONTROL_BLOCK *v59; // r13
+  __int64 v60; // r14
+  unsigned int v61; // r12d
+  _KPRCB *v62; // rsi
+  unsigned int v63; // r15d
+  char v64; // bl
+  int v65; // eax
+  unsigned int v66; // ecx
+  unsigned int v67; // ecx
+  char v68; // dl
+  char v69; // cl
+  signed int v70; // eax
+  char v71; // al
+  _KCORE_CONTROL_BLOCK *v72; // r13
+  __int64 v73; // r14
+  char v74; // bl
   unsigned int ProcessorCount; // r12d
-  _KPRCB *v78; // rsi
-  unsigned int v79; // r15d
-  __int64 v80; // rdx
+  _KPRCB *v76; // rsi
+  unsigned int v77; // r15d
+  __int64 v78; // rdx
+  __int64 v79; // rdx
+  _BYTE *v80; // rax
   __int64 v81; // rdx
-  _BYTE *v82; // rax
-  __int64 v83; // rdx
-  unsigned __int64 *v84; // r8
+  unsigned __int64 *v82; // r8
   int QuantumReset; // ebx
-  char v86; // al
-  unsigned int v87; // ebx
-  __int64 v88; // rcx
-  __int64 v89; // rdx
-  __int64 v90; // rax
+  char v84; // al
+  unsigned int v85; // ebx
+  __int64 v86; // rcx
+  __int64 v87; // rdx
+  __int64 v88; // rax
   _RTL_BALANCED_NODE *Min; // rcx
-  _RTL_BALANCED_NODE *v92; // r8
-  int v93; // edx
-  bool v94; // cc
-  _KI_RESCHEDULE_CONTEXT_ENTRY *v95; // r8
+  _RTL_BALANCED_NODE *v90; // r8
+  int v91; // edx
+  bool v92; // cc
+  _KI_RESCHEDULE_CONTEXT_ENTRY *v93; // r8
   unsigned int j; // edx
-  _KI_RESCHEDULE_CONTEXT_ENTRY *v97; // r9
-  unsigned __int8 v98; // dl
+  _KI_RESCHEDULE_CONTEXT_ENTRY *v95; // r9
+  unsigned __int8 v96; // dl
   _KPRCB *Prcb; // rcx
   _KTHREAD *IdleThread; // rax
   unsigned int k; // r10d
-  _KI_RESCHEDULE_CONTEXT_ENTRY *v102; // rdx
-  _KPRCB *v103; // rcx
-  _KTHREAD *v104; // rax
-  _BYTE *v105; // rax
-  unsigned __int64 v106; // rdx
-  unsigned __int64 *v107; // r8
+  _KI_RESCHEDULE_CONTEXT_ENTRY *v100; // rdx
+  _KPRCB *v101; // rcx
+  _KTHREAD *v102; // rax
+  _BYTE *v103; // rax
+  unsigned __int64 v104; // rdx
+  unsigned __int64 *v105; // r8
   char IsUserVaAccessAllowed; // bl
-  __int64 v109; // r8
-  struct _KTHREAD *v110; // rdx
-  struct LegacyAutoBoost::_KI_AB_TREE_LOCK_HANDLE *v111; // r8
-  struct _KPRCB *v112; // rcx
-  __int64 v113; // rdx
-  unsigned int v114; // eax
-  volatile unsigned int v115; // esi
-  int v116; // esi
-  _BYTE *v117; // rax
-  __int64 v118; // rdx
-  unsigned __int64 *v119; // r8
-  __int64 v120; // r8
-  __int64 v121; // r15
-  _KI_RESCHEDULE_CONTEXT_ENTRY *v122; // rdi
+  __int64 v107; // r8
+  struct _KTHREAD *v108; // rdx
+  struct LegacyAutoBoost::_KI_AB_TREE_LOCK_HANDLE *v109; // r8
+  struct _KPRCB *v110; // rcx
+  __int64 v111; // rdx
+  unsigned int v112; // eax
+  volatile unsigned int v113; // esi
+  int v114; // esi
+  _BYTE *v115; // rax
+  __int64 v116; // rdx
+  unsigned __int64 *v117; // r8
+  __int64 v118; // r8
+  __int64 v119; // r15
+  _KI_RESCHEDULE_CONTEXT_ENTRY *v120; // rdi
   unsigned __int16 *p_Count; // rcx
   char *u6; // r12
-  __int64 v125; // r14
-  char *v126; // rbx
+  __int64 v123; // r14
+  char *v124; // rbx
+  char v125; // al
+  __int64 v126; // rcx
   char v127; // al
-  __int64 v128; // rcx
-  char v129; // al
-  unsigned int v130; // edx
-  __int64 v131; // rcx
+  unsigned int v128; // edx
+  __int64 v129; // rcx
+  __int64 v130; // rdx
+  int v131; // edx
   __int64 v132; // rdx
-  int v133; // edx
-  __int64 v134; // rdx
+  __int64 v133; // rcx
+  unsigned int v134; // edx
   __int64 v135; // rcx
-  unsigned int v136; // edx
-  __int64 v137; // rcx
-  __int64 v138; // rdx
-  unsigned int v139; // r8d
-  _KI_RESCHEDULE_CONTEXT_ENTRY *v140; // rax
-  unsigned int v141; // edi
-  int v142; // edx
-  unsigned int v143; // r9d
-  unsigned int v144; // esi
-  unsigned int v145; // eax
-  struct _LIST_ENTRY *v146; // rsi
-  char v147; // bl
-  unsigned int v148; // ebx
-  __int64 v149; // rax
-  struct _LIST_ENTRY *v150; // r15
-  struct _LIST_ENTRY *v151; // r12
+  __int64 v136; // rdx
+  unsigned int v137; // r8d
+  _KI_RESCHEDULE_CONTEXT_ENTRY *v138; // rax
+  unsigned int v139; // edi
+  int v140; // edx
+  unsigned int v141; // r9d
+  unsigned int v142; // esi
+  unsigned int v143; // eax
+  struct _LIST_ENTRY *v144; // rsi
+  char v145; // bl
+  unsigned int v146; // ebx
+  __int64 v147; // rax
+  struct _LIST_ENTRY *v148; // r15
+  struct _LIST_ENTRY *v149; // r12
   __int64 p_Blink; // r13
-  bool v153; // cl
-  struct _LIST_ENTRY *v154; // r14
-  int v155; // eax
-  int v156; // eax
-  struct _LIST_ENTRY *v157; // r15
-  int v158; // ecx
-  int v159; // ecx
-  _BYTE *v160; // rax
-  unsigned int v161; // ebx
-  __int64 *v162; // rsi
-  __int64 v163; // r14
-  __int64 v164; // r9
-  char v165; // dl
-  char v166; // cl
-  char v167; // r8
+  bool v151; // cl
+  struct _LIST_ENTRY *v152; // r14
+  int v153; // eax
+  int v154; // eax
+  struct _LIST_ENTRY *v155; // r15
+  int v156; // ecx
+  int v157; // ecx
+  _BYTE *v158; // rax
+  unsigned int v159; // ebx
+  __int64 *v160; // rsi
+  __int64 v161; // r14
+  __int64 v162; // r9
+  char v163; // dl
+  char v164; // cl
+  char v165; // r8
   unsigned int WaiterCounts; // ecx
-  __int64 v169; // rcx
-  unsigned __int64 *v170; // r8
-  __int64 v171; // rdx
-  int v172; // edi
-  struct _LIST_ENTRY *v173; // rbx
-  volatile signed __int32 *v174; // r14
-  __int64 v175; // r13
-  unsigned int v176; // esi
+  __int64 v167; // rcx
+  unsigned __int64 *v168; // r8
+  __int64 v169; // rdx
+  int v170; // edi
+  struct _LIST_ENTRY *v171; // rbx
+  volatile signed __int32 *v172; // r14
+  __int64 v173; // r13
+  unsigned int v174; // esi
   unsigned __int64 Flink; // r12
-  char v178; // si
+  char v176; // si
   __int16 Blink_high; // cx
   unsigned __int64 Blink; // rcx
-  __int64 v181; // rax
+  __int64 v179; // rax
   int GuestSchedulerAssistPriority; // eax
-  unsigned __int8 *v183; // rax
-  char v184; // dl
-  int v185; // ebx
-  int v186; // eax
-  int v187; // ecx
-  int v188; // edx
-  unsigned int v189; // ecx
-  __int64 v190; // [rsp+30h] [rbp-89h]
-  __int64 v191; // [rsp+38h] [rbp-81h] BYREF
-  struct _SINGLE_LIST_ENTRY v192; // [rsp+40h] [rbp-79h] BYREF
-  struct _KLOCK_ENTRY *v193; // [rsp+48h] [rbp-71h]
-  unsigned int v194; // [rsp+50h] [rbp-69h]
-  unsigned int v195; // [rsp+54h] [rbp-65h]
-  struct _LIST_ENTRY *v196; // [rsp+58h] [rbp-61h]
-  __int64 v197; // [rsp+60h] [rbp-59h]
-  int v198; // [rsp+68h] [rbp-51h]
-  unsigned int v199; // [rsp+6Ch] [rbp-4Dh]
-  unsigned __int64 v200; // [rsp+70h] [rbp-49h] BYREF
-  __int128 v201; // [rsp+78h] [rbp-41h] BYREF
-  __int128 v202; // [rsp+88h] [rbp-31h] BYREF
-  volatile signed __int64 *v203; // [rsp+98h] [rbp-21h]
-  unsigned __int64 v204; // [rsp+A0h] [rbp-19h] BYREF
-  __int64 v205; // [rsp+A8h] [rbp-11h] BYREF
-  __int64 v206; // [rsp+B0h] [rbp-9h] BYREF
-  __int128 v207; // [rsp+B8h] [rbp-1h]
-  unsigned __int64 v208; // [rsp+120h] [rbp+67h] BYREF
-  unsigned __int64 v209; // [rsp+128h] [rbp+6Fh] BYREF
-  _KI_RESCHEDULE_CONTEXT_ENTRY *v210; // [rsp+130h] [rbp+77h]
-  _KAFFINITY_EX *v211; // [rsp+138h] [rbp+7Fh]
+  unsigned __int8 *v181; // rax
+  char v182; // dl
+  int v183; // ebx
+  int v184; // eax
+  int v185; // ecx
+  int v186; // edx
+  unsigned int v187; // ecx
+  __int64 v188; // [rsp+30h] [rbp-89h]
+  __int64 v189; // [rsp+38h] [rbp-81h] BYREF
+  struct _SINGLE_LIST_ENTRY v190; // [rsp+40h] [rbp-79h] BYREF
+  struct _KLOCK_ENTRY *v191; // [rsp+48h] [rbp-71h]
+  unsigned int v192; // [rsp+50h] [rbp-69h]
+  unsigned int v193; // [rsp+54h] [rbp-65h]
+  struct _LIST_ENTRY *v194; // [rsp+58h] [rbp-61h]
+  __int64 v195; // [rsp+60h] [rbp-59h]
+  int v196; // [rsp+68h] [rbp-51h]
+  unsigned int v197; // [rsp+6Ch] [rbp-4Dh]
+  unsigned __int64 v198; // [rsp+70h] [rbp-49h] BYREF
+  __int128 v199; // [rsp+78h] [rbp-41h] BYREF
+  __int128 v200; // [rsp+88h] [rbp-31h] BYREF
+  volatile signed __int64 *v201; // [rsp+98h] [rbp-21h]
+  unsigned __int64 v202; // [rsp+A0h] [rbp-19h] BYREF
+  __int64 v203; // [rsp+A8h] [rbp-11h] BYREF
+  __int64 v204; // [rsp+B0h] [rbp-9h] BYREF
+  __int128 v205; // [rsp+B8h] [rbp-1h]
+  unsigned __int64 v206; // [rsp+120h] [rbp+67h] BYREF
+  unsigned __int64 v207; // [rsp+128h] [rbp+6Fh] BYREF
+  _KI_RESCHEDULE_CONTEXT_ENTRY *v208; // [rsp+130h] [rbp+77h]
+  _KAFFINITY_EX *v209; // [rsp+138h] [rbp+7Fh]
 
-  v192.Next = 0LL;
+  v190.Next = 0LL;
   v0 = 0;
   CurrentPrcb = (__int64)KeGetCurrentPrcb();
   LODWORD(v2) = 1;
-  LOBYTE(v208) = 0;
-  v190 = CurrentPrcb;
+  LOBYTE(v206) = 0;
+  v188 = CurrentPrcb;
   v3 = *(struct _KLOCK_ENTRY **)(CurrentPrcb + 8);
-  v191 = 0LL;
-  v193 = v3;
+  v189 = 0LL;
+  v191 = v3;
   if ( v3 == *(struct _KLOCK_ENTRY **)(CurrentPrcb + 24) )
   {
     goto LABEL_38;
   }
   EntryLock = v3->EntryLock;
   v5 = 0;
-  v209 = EntryLock;
+  v207 = EntryLock;
   while ( _interlockedbittestandset64((volatile signed __int32 *)&v3->WaiterTree.8, 0LL) )
   {
     do
@@ -300,23 +298,23 @@ void KiQuantumEnd()
     {
       QuantumReset = 127;
 LABEL_153:
-      v87 = KiCyclesPerClockQuantum * QuantumReset;
+      v85 = KiCyclesPerClockQuantum * QuantumReset;
       if ( (*(_DWORD *)&v3[1].TreeNode.0 & 0x20) != 0 )
       {
         _interlockedbittestandreset((volatile signed __int32 *)&v3[1].TreeNode.16, 5u);
       }
-      v3->TreeNode.ParentValue = EntryLock + v87;
+      v3->TreeNode.ParentValue = EntryLock + v85;
       if ( *(_QWORD *)(CurrentPrcb + 200) != *(_QWORD *)(CurrentPrcb + 36640)
         && !_bittestandreset((signed __int32 *)&v3[1].TreeNode.Right + 1, 7u)
         && (*(_QWORD *)(CurrentPrcb + 36640) & (*(_QWORD *)(CurrentPrcb + 200) | *(_QWORD *)(*(_QWORD *)(CurrentPrcb + 192)
                                                                                            + 16LL))) != *(_QWORD *)(CurrentPrcb + 36640) )
       {
-        v88 = *(_QWORD *)(KiProcessorBlock[HIDWORD(v3[6].WaiterTree.Root)] + 192);
-        v89 = *(_QWORD *)(v88 + 24) & *(_QWORD *)(v88 + 80);
-        v90 = *(unsigned __int16 *)(v88 + 136);
+        v86 = *(_QWORD *)(KiProcessorBlock[HIDWORD(v3[6].WaiterTree.Root)] + 192);
+        v87 = *(_QWORD *)(v86 + 24) & *(_QWORD *)(v86 + 80);
+        v88 = *(unsigned __int16 *)(v86 + 136);
         Min = v3[6].OwnerTree.Min;
-        v92 = (unsigned __int16)v90 >= LOWORD(Min->Children[0]) ? 0LL : Min->Children[v90 + 1];
-        if ( ((unsigned __int64)v92 & v89) != 0 )
+        v90 = (unsigned __int16)v88 >= LOWORD(Min->Children[0]) ? 0LL : Min->Children[v88 + 1];
+        if ( ((unsigned __int64)v90 & v87) != 0 )
         {
           HIDWORD(v3[1].TreeNode.Right) |= 0x80u;
           _interlockedbittestandset((volatile signed __int32 *)&v3[1].TreeNode.16, 0xCu);
@@ -325,206 +323,206 @@ LABEL_153:
       goto LABEL_9;
     }
     IsEnabledNoReportingNoInline = Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline();
-    v50 = BYTE3(v3[2].TreeNode.Left);
+    v48 = BYTE3(v3[2].TreeNode.Left);
     if ( !IsEnabledNoReportingNoInline )
     {
-      if ( v50 >= 16 && (*(_DWORD *)&v3[1].TreeNode.0 & 0x400000) == 0 )
+      if ( v48 >= 16 && (*(_DWORD *)&v3[1].TreeNode.0 & 0x400000) == 0 )
       {
-        LODWORD(v208) = SBYTE3(v3[2].TreeNode.Left);
+        LODWORD(v206) = SBYTE3(v3[2].TreeNode.Left);
         goto LABEL_126;
       }
-      v184 = 6;
-      v185 = SBYTE6(v3[9].EntryLock);
+      v182 = 6;
+      v183 = SBYTE6(v3[9].EntryLock);
       if ( KiSchedulerForegroundBoostDecayPolicy )
       {
-        KiClearForegroundBoost((__int64)v3, 7LL);
+        KiClearForegroundBoost((__int64)v3);
       }
-      v186 = KiComputeThreadPriority((struct _KTHREAD *)v3, v184, 0);
-      v187 = SBYTE3(v3[6].TreeNode.ParentValue);
-      v188 = v186;
-      if ( (char)v185 >= 1 )
+      v184 = KiComputeThreadPriority((struct _KTHREAD *)v3, v182, 0);
+      v185 = SBYTE3(v3[6].TreeNode.ParentValue);
+      v186 = v184;
+      if ( (char)v183 >= 1 )
       {
-        v187 = v185 + v187 - 1;
+        v185 = v183 + v185 - 1;
       }
-      if ( v186 < v187 )
+      if ( v184 < v185 )
       {
-        v188 = v187;
+        v186 = v185;
       }
       HIWORD(v3[5].EntryLock) &= 0xF00Fu;
-      v73 = BYTE6(v3[9].EntryLock);
-      LODWORD(v208) = v188;
-      if ( v73 < 1 )
+      v71 = BYTE6(v3[9].EntryLock);
+      LODWORD(v206) = v186;
+      if ( v71 < 1 )
       {
         goto LABEL_125;
       }
 LABEL_176:
-      BYTE6(v3[9].EntryLock) = v73 - 1;
+      BYTE6(v3[9].EntryLock) = v71 - 1;
       goto LABEL_126;
     }
-    if ( v50 >= 16 && (*(_DWORD *)&v3[1].TreeNode.0 & 0x400000) == 0 )
+    if ( v48 >= 16 && (*(_DWORD *)&v3[1].TreeNode.0 & 0x400000) == 0 )
     {
-      LODWORD(v208) = SBYTE3(v3[2].TreeNode.Left);
+      LODWORD(v206) = SBYTE3(v3[2].TreeNode.Left);
 LABEL_126:
-      v74 = *(_KCORE_CONTROL_BLOCK **)(CurrentPrcb + 36632);
-      v75 = 0LL;
-      v76 = CurrentPrcb & 0xFE | 1;
-      ProcessorCount = v74->ProcessorCount;
+      v72 = *(_KCORE_CONTROL_BLOCK **)(CurrentPrcb + 36632);
+      v73 = 0LL;
+      v74 = CurrentPrcb & 0xFE | 1;
+      ProcessorCount = v72->ProcessorCount;
       if ( (_BYTE)ProcessorCount )
       {
         do
         {
-          v78 = v74->Prcbs[v75];
-          v79 = 0;
-          while ( _interlockedbittestandset64((volatile signed __int32 *)&v78->PrcbLock, 0LL) )
+          v76 = v72->Prcbs[v73];
+          v77 = 0;
+          while ( _interlockedbittestandset64((volatile signed __int32 *)&v76->PrcbLock, 0LL) )
           {
             do
             {
-              if ( (++v79 & HvlLongSpinCountMask) == 0
+              if ( (++v77 & HvlLongSpinCountMask) == 0
                 && (HvlEnlightenments & 0x40) != 0
                 && KiCheckVpBackingLongSpinWaitHypercall() )
               {
-                HvlNotifyLongSpinWait(v79);
+                HvlNotifyLongSpinWait(v77);
               }
               else
               {
                 _mm_pause();
               }
             }
-            while ( v78->PrcbLock );
+            while ( v76->PrcbLock );
           }
-          v75 = (unsigned int)(v75 + 1);
+          v73 = (unsigned int)(v73 + 1);
         }
-        while ( (unsigned int)v75 < ProcessorCount );
-        EntryLock = v209;
+        while ( (unsigned int)v73 < ProcessorCount );
+        EntryLock = v207;
       }
-      CurrentPrcb = v190;
-      v80 = 0LL;
-      v3 = v193;
-      if ( !*(_QWORD *)(v190 + 16) )
+      CurrentPrcb = v188;
+      v78 = 0LL;
+      v3 = v191;
+      if ( !*(_QWORD *)(v188 + 16) )
       {
-        v80 = v190;
+        v78 = v188;
       }
-      if ( !KiUpdateVPBackingThreadPriority((struct _KTHREAD *)v193, v80, v49, 0) )
+      if ( !KiUpdateVPBackingThreadPriority((struct _KTHREAD *)v191, v78, v47, 0) )
       {
-        KiUpdateThreadPriority(v190, v81, (__int64)v193, v208, *(_QWORD *)(v190 + 16) == 0LL);
+        KiUpdateThreadPriority(v188, v79, (__int64)v191, v206, *(_QWORD *)(v188 + 16) == 0LL);
       }
-      v208 = v190 & 0xFFFFFFFFFFFFFFFEuLL;
-      if ( (v76 & 1) != 0 )
+      v206 = v188 & 0xFFFFFFFFFFFFFFFEuLL;
+      if ( (v74 & 1) != 0 )
       {
-        v82 = *(_BYTE **)((v190 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
-        LODWORD(v83) = (unsigned __int8)*v82;
-        v84 = (unsigned __int64 *)(v82 + 8);
-        if ( !*v82 )
+        v80 = *(_BYTE **)((v188 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
+        LODWORD(v81) = (unsigned __int8)*v80;
+        v82 = (unsigned __int64 *)(v80 + 8);
+        if ( !*v80 )
         {
           goto LABEL_142;
         }
       }
       else
       {
-        v84 = &v208;
-        LODWORD(v83) = 1;
+        v82 = &v206;
+        LODWORD(v81) = 1;
       }
       do
       {
-        v83 = (unsigned int)(v83 - 1);
-        _InterlockedAnd64((volatile signed __int64 *)(v84[v83] + 48), 0LL);
+        v81 = (unsigned int)(v81 - 1);
+        _InterlockedAnd64((volatile signed __int64 *)(v82[v81] + 48), 0LL);
       }
-      while ( (_DWORD)v83 );
+      while ( (_DWORD)v81 );
 LABEL_142:
-      v191 = 0LL;
-      QuantumReset = KiQueryQuantumReset((__int64)v193);
-      LOBYTE(v208) = 1;
+      v189 = 0LL;
+      QuantumReset = KiQueryQuantumReset((__int64)v191);
+      LOBYTE(v206) = 1;
       if ( KiSchedulerForegroundBoostDecayPolicy )
       {
-        if ( (*(_DWORD *)&v193[6].TreeNode.Children[0][5].0 & 0x2000) != 0 )
+        if ( (*(_DWORD *)&v191[6].TreeNode.Children[0][5].0 & 0x2000) != 0 )
         {
-          v86 = BYTE3(v193[2].TreeNode.Left);
-          if ( v86 < 16 && (*(_DWORD *)&v193[1].TreeNode.0 & 8) == 0 && v86 > 0 )
+          v84 = BYTE3(v191[2].TreeNode.Left);
+          if ( v84 < 16 && (*(_DWORD *)&v191[1].TreeNode.0 & 8) == 0 && v84 > 0 )
           {
-            KiScheduleNextForegroundBoost((__int64)v193);
+            KiScheduleNextForegroundBoost((__int64)v191);
           }
         }
       }
       goto LABEL_153;
     }
-    v66 = 2;
+    v64 = 2;
     if ( KiSchedulerForegroundBoostDecayPolicy )
     {
-      v66 = 3;
+      v64 = 3;
       if ( (v3[5].EntryLock & 0xF000000000000LL) != 0 )
       {
         v3[9].BoostBitmap.AllBoosts = SharedUserData.TickCount.LowPart;
         HIWORD(v3[5].EntryLock) &= 0xFFF0u;
       }
     }
-    v67 = Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline();
-    v68 = SBYTE3(v3[6].TreeNode.ParentValue);
-    LODWORD(v208) = v68;
-    v49 = v68;
-    if ( v67 )
+    v65 = Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline();
+    v66 = SBYTE3(v3[6].TreeNode.ParentValue);
+    LODWORD(v206) = v66;
+    v47 = v66;
+    if ( v65 )
     {
-      if ( (char)v68 < 16 )
+      if ( (char)v66 < 16 )
       {
-        if ( (v66 & 1) == 0 )
+        if ( (v64 & 1) == 0 )
         {
-          v69 = v68 + (HIWORD(v3[5].EntryLock) & 0xF);
-          if ( !__OFSUB__(v69, (_DWORD)v49) && v69 != (_DWORD)v49 )
+          v67 = v66 + (HIWORD(v3[5].EntryLock) & 0xF);
+          if ( !__OFSUB__(v67, (_DWORD)v47) && v67 != (_DWORD)v47 )
           {
-            LODWORD(v49) = v49 + (HIWORD(v3[5].EntryLock) & 0xF);
+            LODWORD(v47) = v47 + (HIWORD(v3[5].EntryLock) & 0xF);
           }
         }
-        v70 = BYTE6(v3[9].EntryLock);
-        v71 = v70 - 1;
-        if ( v70 <= 1 )
+        v68 = BYTE6(v3[9].EntryLock);
+        v69 = v68 - 1;
+        if ( v68 <= 1 )
         {
-          v71 = 0;
+          v69 = 0;
         }
-        v49 = (unsigned int)(v71 + (_DWORD)v49);
-        if ( (int)v49 >= 16 )
+        v47 = (unsigned int)(v69 + (_DWORD)v47);
+        if ( (int)v47 >= 16 )
         {
-          v49 = 15LL;
+          v47 = 15LL;
         }
-        LODWORD(v208) = v49;
+        LODWORD(v206) = v47;
       }
-      v72 = *(_DWORD *)&v3[9].WaiterTree.0;
-      if ( !v72 )
+      v70 = *(_DWORD *)&v3[9].WaiterTree.0;
+      if ( !v70 )
       {
         goto LABEL_124;
       }
-      _BitScanReverse((unsigned int *)&v72, v72);
-      v94 = (int)v49 < v72;
+      _BitScanReverse((unsigned int *)&v70, v70);
+      v92 = (int)v47 < v70;
     }
     else
     {
-      v93 = v68;
-      if ( (char)v68 < 16 )
+      v91 = v66;
+      if ( (char)v66 < 16 )
       {
-        if ( (v66 & 1) == 0 )
+        if ( (v64 & 1) == 0 )
         {
-          v189 = v68 + (HIWORD(v3[5].EntryLock) & 0xF);
-          if ( !__OFSUB__(v189, (_DWORD)v49) && v189 != (_DWORD)v49 )
+          v187 = v66 + (HIWORD(v3[5].EntryLock) & 0xF);
+          if ( !__OFSUB__(v187, (_DWORD)v47) && v187 != (_DWORD)v47 )
           {
-            v93 = v49 + (HIWORD(v3[5].EntryLock) & 0xF);
+            v91 = v47 + (HIWORD(v3[5].EntryLock) & 0xF);
           }
         }
-        if ( (int)v49 + SBYTE6(v3[9].EntryLock) > v93 )
+        if ( (int)v47 + SBYTE6(v3[9].EntryLock) > v91 )
         {
-          v93 = v49 + SBYTE6(v3[9].EntryLock);
+          v91 = v47 + SBYTE6(v3[9].EntryLock);
         }
-        if ( v93 >= 16 && (*(_DWORD *)&v3[1].TreeNode.0 & 0x400000) == 0 )
+        if ( v91 >= 16 && (*(_DWORD *)&v3[1].TreeNode.0 & 0x400000) == 0 )
         {
-          v93 = 15;
+          v91 = 15;
         }
       }
-      v72 = *(_DWORD *)&v3[9].WaiterTree.0;
-      v49 = (unsigned int)v93;
-      LODWORD(v208) = v93;
-      if ( !v72 )
+      v70 = *(_DWORD *)&v3[9].WaiterTree.0;
+      v47 = (unsigned int)v91;
+      LODWORD(v206) = v91;
+      if ( !v70 )
       {
 LABEL_124:
         HIWORD(v3[5].EntryLock) &= 0xF00Fu;
-        v73 = BYTE6(v3[9].EntryLock);
-        if ( v73 < 1 )
+        v71 = BYTE6(v3[9].EntryLock);
+        if ( v71 < 1 )
         {
 LABEL_125:
           BYTE6(v3[9].EntryLock) = 0;
@@ -532,72 +530,72 @@ LABEL_125:
         }
         goto LABEL_176;
       }
-      _BitScanReverse((unsigned int *)&v72, v72);
-      v94 = v93 < v72;
+      _BitScanReverse((unsigned int *)&v70, v70);
+      v92 = v91 < v70;
     }
-    if ( v94 )
+    if ( v92 )
     {
-      v49 = (unsigned int)v72;
+      v47 = (unsigned int)v70;
     }
-    LODWORD(v208) = v49;
+    LODWORD(v206) = v47;
     goto LABEL_124;
   }
 LABEL_9:
+  v199 = 0LL;
   v201 = 0LL;
-  v203 = 0LL;
-  v202 = 0LL;
-  v6 = KiAcquireThreadStateLockForWrite((__int64)v3, (__int64 *)&v201);
-  v9 = KiComputeThreadQos((__int64)v3, v7, v8);
-  if ( v9 != BYTE4(v3[5].EntryLock) )
+  v200 = 0LL;
+  v6 = KiAcquireThreadStateLockForWrite((__int64)v3, (__int64 *)&v199);
+  v7 = KiComputeThreadQos((__int64)v3);
+  if ( v7 != BYTE4(v3[5].EntryLock) )
   {
-    BYTE4(v3[5].EntryLock) = v9;
+    BYTE4(v3[5].EntryLock) = v7;
   }
   if ( v6 == 2 )
   {
-    if ( *(_QWORD *)(v201 + 16) )
+    if ( *(_QWORD *)(v199 + 16) )
     {
       goto LABEL_21;
     }
-    v10 = *(_DWORD *)&v3[1].TreeNode.0 >> 1;
-    v206 = v201;
-    if ( (v10 & 1) != 0 )
+    v8 = *(_DWORD *)&v3[1].TreeNode.0 >> 1;
+    v204 = v199;
+    if ( (v8 & 1) != 0 )
     {
-      v11 = *(_BYTE **)(v201 + 36632);
-      v12 = (unsigned __int8)*v11;
-      v13 = (__int64 *)(v11 + 8);
-      if ( !*v11 )
+      v9 = *(_BYTE **)(v199 + 36632);
+      v10 = (unsigned __int8)*v9;
+      v11 = (__int64 *)(v9 + 8);
+      if ( !*v9 )
       {
         goto LABEL_21;
       }
     }
     else
     {
-      v13 = &v206;
-      v12 = 1;
+      v11 = &v204;
+      v10 = 1;
     }
-    v14 = 0LL;
+    v12 = 0LL;
     do
     {
-      v15 = *(_QWORD *)(v13[v14] + 56);
-      v16 = 64;
-      v17 = *(_BYTE *)(v15 + 64) ^ (BYTE4(v3[5].EntryLock) ^ *(_BYTE *)(v15 + 64)) & 7;
-      v18 = v17 ^ ((8 * BYTE5(v3[5].EntryLock)) ^ v17) & 0x38;
+      v13 = *(_QWORD *)(v11[v12] + 56);
+      v14 = 64;
+      v15 = *(_BYTE *)(v13 + 64) ^ (BYTE4(v3[5].EntryLock) ^ *(_BYTE *)(v13 + 64)) & 7;
+      v16 = v15 ^ ((8 * BYTE5(v3[5].EntryLock)) ^ v15) & 0x38;
       AllBoosts = v3->BoostBitmap.AllBoosts;
       if ( AllBoosts <= v3->BoostBitmap.WaiterCounts )
       {
         AllBoosts = v3->BoostBitmap.WaiterCounts;
       }
-      v20 = AllBoosts < KiDynamicHeteroCpuPolicyExpectedCycles;
-      v21 = v13[v14];
-      if ( v20 )
+      v18 = AllBoosts < KiDynamicHeteroCpuPolicyExpectedCycles;
+      v19 = v11[v12];
+      if ( v18 )
       {
-        v16 = 0;
+        v14 = 0;
       }
-      *(_BYTE *)(v15 + 64) = v18 & 0xBF | v16;
-      KiUpdateThreadQosGroupingSummaries(v21);
-      v14 = (unsigned int)(v14 + 1);
+      *(_BYTE *)(v13 + 64) = v16 & 0xBF | v14;
+      KiUpdateThreadQosGroupingSummaries(v19);
+      v12 = (unsigned int)(v12 + 1);
     }
-    while ( (unsigned int)v14 < v12 );
+    while ( (unsigned int)v12 < v10 );
   }
   else
   {
@@ -605,369 +603,369 @@ LABEL_9:
     {
       goto LABEL_21;
     }
-    v159 = *(_DWORD *)&v3[1].TreeNode.0 >> 1;
-    v205 = v201;
-    if ( (v159 & 1) != 0 )
+    v157 = *(_DWORD *)&v3[1].TreeNode.0 >> 1;
+    v203 = v199;
+    if ( (v157 & 1) != 0 )
     {
-      v160 = *(_BYTE **)(v201 + 36632);
-      v161 = (unsigned __int8)*v160;
-      v162 = (__int64 *)(v160 + 8);
-      if ( !*v160 )
+      v158 = *(_BYTE **)(v199 + 36632);
+      v159 = (unsigned __int8)*v158;
+      v160 = (__int64 *)(v158 + 8);
+      if ( !*v158 )
       {
         goto LABEL_21;
       }
     }
     else
     {
-      v162 = &v205;
-      v161 = 1;
+      v160 = &v203;
+      v159 = 1;
     }
-    v163 = 0LL;
+    v161 = 0LL;
     do
     {
-      v164 = *(_QWORD *)(v162[v163] + 56);
-      v165 = 64;
-      v166 = *(_BYTE *)(v164 + 64) ^ (BYTE4(v3[5].EntryLock) ^ *(_BYTE *)(v164 + 64)) & 7;
-      v167 = v166 ^ ((8 * BYTE5(v3[5].EntryLock)) ^ v166) & 0x38;
+      v162 = *(_QWORD *)(v160[v161] + 56);
+      v163 = 64;
+      v164 = *(_BYTE *)(v162 + 64) ^ (BYTE4(v3[5].EntryLock) ^ *(_BYTE *)(v162 + 64)) & 7;
+      v165 = v164 ^ ((8 * BYTE5(v3[5].EntryLock)) ^ v164) & 0x38;
       WaiterCounts = v3->BoostBitmap.AllBoosts;
       if ( WaiterCounts <= v3->BoostBitmap.WaiterCounts )
       {
         WaiterCounts = v3->BoostBitmap.WaiterCounts;
       }
-      v20 = WaiterCounts < KiDynamicHeteroCpuPolicyExpectedCycles;
-      v169 = v162[v163];
-      if ( v20 )
+      v18 = WaiterCounts < KiDynamicHeteroCpuPolicyExpectedCycles;
+      v167 = v160[v161];
+      if ( v18 )
       {
-        v165 = 0;
+        v163 = 0;
       }
-      *(_BYTE *)(v164 + 64) = v167 & 0xBF | v165;
-      KiUpdateThreadQosGroupingSummaries(v169);
-      v163 = (unsigned int)(v163 + 1);
+      *(_BYTE *)(v162 + 64) = v165 & 0xBF | v163;
+      KiUpdateThreadQosGroupingSummaries(v167);
+      v161 = (unsigned int)(v161 + 1);
     }
-    while ( (unsigned int)v163 < v161 );
+    while ( (unsigned int)v161 < v159 );
   }
 LABEL_21:
-  if ( !(_QWORD)v201 )
+  if ( !(_QWORD)v199 )
   {
     goto LABEL_28;
   }
-  v209 = *((_QWORD *)&v201 + 1) & 0xFFFFFFFFFFFFFFFEuLL;
-  if ( (BYTE8(v201) & 1) != 0 )
+  v207 = *((_QWORD *)&v199 + 1) & 0xFFFFFFFFFFFFFFFEuLL;
+  if ( (BYTE8(v199) & 1) != 0 )
   {
-    if ( (BYTE8(v201) & 1) == 1 )
+    if ( (BYTE8(v199) & 1) == 1 )
     {
-      v22 = *(unsigned __int8 **)((*((_QWORD *)&v201 + 1) & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
-      LODWORD(v23) = *v22;
-      v24 = (unsigned __int64 *)(v22 + 8);
+      v20 = *(unsigned __int8 **)((*((_QWORD *)&v199 + 1) & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
+      LODWORD(v21) = *v20;
+      v22 = (unsigned __int64 *)(v20 + 8);
     }
     else
     {
-      v24 = 0LL;
-      LODWORD(v23) = 0;
+      v22 = 0LL;
+      LODWORD(v21) = 0;
     }
-    if ( !(_DWORD)v23 )
+    if ( !(_DWORD)v21 )
     {
       goto LABEL_27;
     }
   }
   else
   {
-    v24 = &v209;
-    LODWORD(v23) = 1;
+    v22 = &v207;
+    LODWORD(v21) = 1;
   }
   do
   {
-    v23 = (unsigned int)(v23 - 1);
-    _InterlockedAnd64((volatile signed __int64 *)(v24[v23] + 48), 0LL);
+    v21 = (unsigned int)(v21 - 1);
+    _InterlockedAnd64((volatile signed __int64 *)(v22[v21] + 48), 0LL);
   }
-  while ( (_DWORD)v23 );
+  while ( (_DWORD)v21 );
 LABEL_27:
-  *((_QWORD *)&v201 + 1) = 0LL;
+  *((_QWORD *)&v199 + 1) = 0LL;
 LABEL_28:
-  if ( (_QWORD)v202 )
+  if ( (_QWORD)v200 )
   {
     if ( (KiVelocityFlags & 0x200000) != 0 )
     {
-      _m_prefetchw((char *)&v202 + 8);
-      v25 = *((_QWORD *)&v202 + 1);
-      if ( *((_QWORD *)&v202 + 1) )
+      _m_prefetchw((char *)&v200 + 8);
+      v23 = *((_QWORD *)&v200 + 1);
+      if ( *((_QWORD *)&v200 + 1) )
       {
         goto LABEL_33;
       }
-      if ( (__int128 *)_InterlockedCompareExchange64(v203, 0LL, (signed __int64)&v202 + 8) != (__int128 *)((char *)&v202 + 8) )
+      if ( (__int128 *)_InterlockedCompareExchange64(v201, 0LL, (signed __int64)&v200 + 8) != (__int128 *)((char *)&v200 + 8) )
       {
-        v25 = KxWaitForLockChainValid((__int64 *)&v202 + 1);
+        v23 = KxWaitForLockChainValid((__int64 *)&v200 + 1);
 LABEL_33:
-        *((_QWORD *)&v202 + 1) = 0LL;
-        v26 = (unsigned __int8)v203;
-        if ( ((v26 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v25 + 8), (__int64)v203)) & 4) != 0 )
+        *((_QWORD *)&v200 + 1) = 0LL;
+        v24 = (unsigned __int8)v201;
+        if ( ((v24 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v23 + 8), (__int64)v201)) & 4) != 0 )
         {
-          KeWakeAddressAll(v25 + 8);
+          KeWakeAddressAll(v23 + 8);
         }
       }
     }
     else
     {
-      _InterlockedAnd64((volatile signed __int64 *)v202, 0LL);
+      _InterlockedAnd64((volatile signed __int64 *)v200, 0LL);
     }
   }
   if ( KiCheckPreferredHeteroProcessor((__int64)v3, CurrentPrcb, 1) )
   {
     _interlockedbittestandset((volatile signed __int32 *)&v3[1].TreeNode.16, 0xCu);
   }
-  v0 = v208;
+  v0 = v206;
   v3->WaiterTree.Min = 0LL;
 LABEL_38:
   LowPart = SharedUserData.TickCount.LowPart;
-  v28 = 0;
-  v29 = (signed int)(*(_DWORD *)(CurrentPrcb + 14664) - SharedUserData.TickCount.LowPart) < 0;
-  LODWORD(v210) = SharedUserData.TickCount.LowPart;
-  LOBYTE(v209) = 0;
-  if ( v29 )
+  v26 = 0;
+  v27 = (signed int)(*(_DWORD *)(CurrentPrcb + 14664) - SharedUserData.TickCount.LowPart) < 0;
+  LODWORD(v208) = SharedUserData.TickCount.LowPart;
+  LOBYTE(v207) = 0;
+  if ( v27 )
   {
-    LOBYTE(v209) = 1;
+    LOBYTE(v207) = 1;
     if ( KiShouldScanSharedReadyQueue(CurrentPrcb) )
     {
-      v113 = *(_QWORD *)(CurrentPrcb + 36616);
-      if ( (*(_DWORD *)(v113 + 8) & 0x7FFE) != 0 )
+      v111 = *(_QWORD *)(CurrentPrcb + 36616);
+      if ( (*(_DWORD *)(v111 + 8) & 0x7FFE) != 0 )
       {
-        KiScanSharedReadyThreads(v112, v113, 0);
-        v28 = 1;
+        KiScanSharedReadyThreads(v110, v111, 0);
+        v26 = 1;
       }
     }
   }
   if ( KiGroupSchedulingEnabled )
   {
-    KiGroupSchedulingQuantumEnd((struct _KPRCB *)CurrentPrcb, &v191, (__int64)v3, v0);
-    v30 = v191;
-    v28 = v209;
-    v197 = v191;
+    KiGroupSchedulingQuantumEnd((struct _KPRCB *)CurrentPrcb, &v189, (__int64)v3, v0);
+    v28 = v189;
+    v26 = v207;
+    v195 = v189;
   }
   else
   {
-    v61 = *(_KCORE_CONTROL_BLOCK **)(CurrentPrcb + 36632);
-    v30 = CurrentPrcb | 1;
-    v62 = 0LL;
-    v197 = CurrentPrcb | 1;
-    v191 = CurrentPrcb | 1;
-    v63 = v61->ProcessorCount;
-    if ( (_BYTE)v63 )
+    v59 = *(_KCORE_CONTROL_BLOCK **)(CurrentPrcb + 36632);
+    v28 = CurrentPrcb | 1;
+    v60 = 0LL;
+    v195 = CurrentPrcb | 1;
+    v189 = CurrentPrcb | 1;
+    v61 = v59->ProcessorCount;
+    if ( (_BYTE)v61 )
     {
       do
       {
-        v64 = v61->Prcbs[v62];
-        v65 = 0;
-        while ( _interlockedbittestandset64((volatile signed __int32 *)&v64->PrcbLock, 0LL) )
+        v62 = v59->Prcbs[v60];
+        v63 = 0;
+        while ( _interlockedbittestandset64((volatile signed __int32 *)&v62->PrcbLock, 0LL) )
         {
           do
           {
-            if ( (++v65 & HvlLongSpinCountMask) == 0
+            if ( (++v63 & HvlLongSpinCountMask) == 0
               && (HvlEnlightenments & 0x40) != 0
               && KiCheckVpBackingLongSpinWaitHypercall() )
             {
-              HvlNotifyLongSpinWait(v65);
+              HvlNotifyLongSpinWait(v63);
             }
             else
             {
               _mm_pause();
             }
           }
-          while ( v64->PrcbLock );
+          while ( v62->PrcbLock );
         }
-        v62 = (unsigned int)(v62 + 1);
+        v60 = (unsigned int)(v60 + 1);
       }
-      while ( (unsigned int)v62 < v63 );
-      v28 = v209;
-      LowPart = (unsigned int)v210;
+      while ( (unsigned int)v60 < v61 );
+      v26 = v207;
+      LowPart = (unsigned int)v208;
     }
-    CurrentPrcb = v190;
+    CurrentPrcb = v188;
   }
-  if ( v28 )
+  if ( v26 )
   {
-    v114 = LowPart + 75;
-    v115 = *(_DWORD *)(CurrentPrcb + 33880);
-    *(_DWORD *)(CurrentPrcb + 14664) = v114;
-    v116 = v115 & 0x7FFE;
-    if ( v116 )
+    v112 = LowPart + 75;
+    v113 = *(_DWORD *)(CurrentPrcb + 33880);
+    *(_DWORD *)(CurrentPrcb + 14664) = v112;
+    v114 = v113 & 0x7FFE;
+    if ( v114 )
     {
-      v141 = *(_DWORD *)(CurrentPrcb + 33888);
-      v199 = v141;
-      v207 = 0LL;
-      v142 = 10;
-      v196 = 0LL;
-      v143 = SharedUserData.TickCount.LowPart - 300;
-      LODWORD(v211) = 10;
-      LODWORD(v209) = SharedUserData.TickCount.LowPart - 300;
-      v144 = __ROR4__(v116, v141);
-      LODWORD(v210) = 16;
-      v194 = KiLockQuantumTarget;
+      v139 = *(_DWORD *)(CurrentPrcb + 33888);
+      v197 = v139;
+      v205 = 0LL;
+      v140 = 10;
+      v194 = 0LL;
+      v141 = SharedUserData.TickCount.LowPart - 300;
+      LODWORD(v209) = 10;
+      LODWORD(v207) = SharedUserData.TickCount.LowPart - 300;
+      v142 = __ROR4__(v114, v139);
+      LODWORD(v208) = 16;
+      v192 = KiLockQuantumTarget;
       while ( 1 )
       {
-        _BitScanForward(&v145, v144);
-        v198 = v144 ^ (1 << v145);
-        v146 = v196;
-        v147 = v141 + v145;
-        v141 = (unsigned int)v210;
-        v148 = v147 & 0x1F;
-        v149 = 16LL * v148;
-        v195 = v148;
-        v200 = v149 + CurrentPrcb + 33984;
-        v150 = *(struct _LIST_ENTRY **)(CurrentPrcb + v149 + 33984);
+        _BitScanForward(&v143, v142);
+        v196 = v142 ^ (1 << v143);
+        v144 = v194;
+        v145 = v139 + v143;
+        v139 = (unsigned int)v208;
+        v146 = v145 & 0x1F;
+        v147 = 16LL * v146;
+        v193 = v146;
+        v198 = v147 + CurrentPrcb + 33984;
+        v148 = *(struct _LIST_ENTRY **)(CurrentPrcb + v147 + 33984);
         do
         {
-          v151 = v150;
-          p_Blink = (__int64)&v150[-14].Blink;
-          v153 = 0;
-          v154 = v150;
-          v150 = v150->Flink;
-          if ( ((__int64)v151[-6].Flink & 0x400000) != 0 )
+          v149 = v148;
+          p_Blink = (__int64)&v148[-14].Blink;
+          v151 = 0;
+          v152 = v148;
+          v148 = v148->Flink;
+          if ( ((__int64)v149[-6].Flink & 0x400000) != 0 )
           {
             GuestSchedulerAssistPriority = KiReadGuestSchedulerAssistPriority(p_Blink, 0LL);
-            v142 = (int)v211;
-            v143 = v209;
-            v153 = GuestSchedulerAssistPriority != LODWORD(v151[50].Blink);
+            v140 = (int)v209;
+            v141 = v207;
+            v151 = GuestSchedulerAssistPriority != LODWORD(v149[50].Blink);
           }
-          v155 = v143 - HIDWORD(v151[13].Blink);
-          CurrentPrcb = v190;
-          if ( v155 > 0 )
+          v153 = v141 - HIDWORD(v149[13].Blink);
+          CurrentPrcb = v188;
+          if ( v153 > 0 )
           {
-            KiRemoveThreadFromReadyQueue(v190, (__int64)v154, v148);
+            KiRemoveThreadFromReadyQueue(v188, (__int64)v152, v146);
             KiEnterDeferredReadyState(p_Blink);
-            v142 = (_DWORD)v211 - 1;
-            LODWORD(v211) = (_DWORD)v211 - 1;
+            v140 = (_DWORD)v209 - 1;
+            LODWORD(v209) = (_DWORD)v209 - 1;
 LABEL_296:
-            v143 = v209;
-            v154->Flink = v146;
-            v146 = v154;
+            v141 = v207;
+            v152->Flink = v144;
+            v144 = v152;
             goto LABEL_272;
           }
-          if ( v153 )
+          if ( v151 )
           {
-            KiRemoveThreadFromReadyQueue(v190, (__int64)v154, v148);
+            KiRemoveThreadFromReadyQueue(v188, (__int64)v152, v146);
             KiEnterDeferredReadyState(p_Blink);
-            v142 = (int)v211;
+            v140 = (int)v209;
             goto LABEL_296;
           }
 LABEL_272:
-          --v141;
+          --v139;
         }
-        while ( v150 != (struct _LIST_ENTRY *)v200 && v142 && v141 );
-        LODWORD(v210) = v141;
-        LOBYTE(v141) = v199;
-        v156 = (int)v210;
-        v196 = v146;
-        v144 = v198;
-        if ( !v198 || !v142 || !(_DWORD)v210 )
+        while ( v148 != (struct _LIST_ENTRY *)v198 && v140 && v139 );
+        LODWORD(v208) = v139;
+        LOBYTE(v139) = v197;
+        v154 = (int)v208;
+        v194 = v144;
+        v142 = v196;
+        if ( !v196 || !v140 || !(_DWORD)v208 )
         {
-          v157 = v196;
+          v155 = v194;
           LODWORD(v2) = 1;
-          v30 = v197;
-          if ( !v196 )
+          v28 = v195;
+          if ( !v194 )
           {
 LABEL_277:
-            if ( v156 && v142 )
+            if ( v154 && v140 )
             {
-              v158 = 1;
+              v156 = 1;
             }
             else
             {
-              v158 = 1;
-              if ( v195 + 1 <= 0xE )
+              v156 = 1;
+              if ( v193 + 1 <= 0xE )
               {
-                v158 = v195 + 1;
+                v156 = v193 + 1;
               }
             }
-            *(_DWORD *)(CurrentPrcb + 33888) = v158;
+            *(_DWORD *)(CurrentPrcb + 33888) = v156;
             break;
           }
-          v200 = v197 & 0xFFFFFFFFFFFFFFFEuLL;
-          if ( (v197 & 1) != 0 )
+          v198 = v195 & 0xFFFFFFFFFFFFFFFEuLL;
+          if ( (v195 & 1) != 0 )
           {
-            if ( (v197 & 1) == 1 )
+            if ( (v195 & 1) == 1 )
             {
-              v183 = *(unsigned __int8 **)((v197 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
-              LODWORD(v171) = *v183;
-              v170 = (unsigned __int64 *)(v183 + 8);
+              v181 = *(unsigned __int8 **)((v195 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
+              LODWORD(v169) = *v181;
+              v168 = (unsigned __int64 *)(v181 + 8);
             }
             else
             {
-              v170 = 0LL;
-              LODWORD(v171) = 0;
+              v168 = 0LL;
+              LODWORD(v169) = 0;
             }
-            if ( !(_DWORD)v171 )
+            if ( !(_DWORD)v169 )
             {
 LABEL_305:
-              v172 = v209;
-              v191 = 0LL;
+              v170 = v207;
+              v189 = 0LL;
               while ( 1 )
               {
-                v173 = v157;
-                LOBYTE(v209) = 0;
-                v174 = (volatile signed __int32 *)v157;
-                v175 = (__int64)&v157[-14].Blink;
-                v157 = v157->Flink;
-                v176 = 0;
-                Flink = (unsigned __int64)v173[-9].Flink;
-                while ( _interlockedbittestandset64(v174 - 38, 0LL) )
+                v171 = v155;
+                LOBYTE(v207) = 0;
+                v172 = (volatile signed __int32 *)v155;
+                v173 = (__int64)&v155[-14].Blink;
+                v155 = v155->Flink;
+                v174 = 0;
+                Flink = (unsigned __int64)v171[-9].Flink;
+                while ( _interlockedbittestandset64(v172 - 38, 0LL) )
                 {
                   do
                   {
-                    if ( (++v176 & HvlLongSpinCountMask) == 0
+                    if ( (++v174 & HvlLongSpinCountMask) == 0
                       && (HvlEnlightenments & 0x40) != 0
                       && KiCheckVpBackingLongSpinWaitHypercall() )
                     {
-                      HvlNotifyLongSpinWait(v176);
+                      HvlNotifyLongSpinWait(v174);
                     }
                     else
                     {
                       _mm_pause();
                     }
                   }
-                  while ( *((_QWORD *)v174 - 19) );
+                  while ( *((_QWORD *)v172 - 19) );
                 }
-                v178 = BYTE3(v173[-2].Blink);
-                if ( v172 - HIDWORD(v173[13].Blink) <= 0 || v178 >= 15 )
+                v176 = BYTE3(v171[-2].Blink);
+                if ( v170 - HIDWORD(v171[13].Blink) <= 0 || v176 >= 15 )
                 {
                   goto LABEL_320;
                 }
-                Blink_high = HIWORD(v173[18].Blink);
-                LOBYTE(v209) = 1;
+                Blink_high = HIWORD(v171[18].Blink);
+                LOBYTE(v207) = 1;
                 if ( (Blink_high & 0xFF0u) < 0xF0 )
                 {
-                  HIWORD(v173[18].Blink) = Blink_high & 0xF00F | 0xF0;
+                  HIWORD(v171[18].Blink) = Blink_high & 0xF00F | 0xF0;
                 }
-                KiUpdateThreadPriority(0LL, 240LL, v175, 15, 0);
-                Blink = (unsigned __int64)v173[-12].Blink;
+                KiUpdateThreadPriority(0LL, 240LL, v173, 15, 0);
+                Blink = (unsigned __int64)v171[-12].Blink;
                 if ( Flink > Blink )
                 {
-                  v181 = v194;
+                  v179 = v192;
                 }
                 else
                 {
-                  if ( Blink - Flink >= v194 )
+                  if ( Blink - Flink >= v192 )
                   {
                     goto LABEL_320;
                   }
-                  v181 = v194;
+                  v179 = v192;
                 }
-                v173[-12].Blink = (struct _LIST_ENTRY *)(Flink + v181);
+                v171[-12].Blink = (struct _LIST_ENTRY *)(Flink + v179);
 LABEL_320:
-                v56 = (_BYTE)v209 == 0;
-                *((_QWORD *)v174 - 19) = 0LL;
-                if ( !v56 && (BYTE8(PerfGlobalGroupMask[0]) & 1) != 0 )
+                v54 = (_BYTE)v207 == 0;
+                *((_QWORD *)v172 - 19) = 0LL;
+                if ( !v54 && (BYTE8(PerfGlobalGroupMask[0]) & 1) != 0 )
                 {
-                  EtwTraceAntiStarvationBoost(v175, v178, 15);
+                  EtwTraceAntiStarvationBoost(v173, v176, 15);
                 }
-                CurrentPrcb = v190;
-                KiDeferredReadyThread((struct _KPRCB *)v190, v175, 0LL);
-                if ( !v157 )
+                CurrentPrcb = v188;
+                KiDeferredReadyThread((struct _KPRCB *)v188, v173, 0LL);
+                if ( !v155 )
                 {
                   LODWORD(v2) = 1;
-                  KiAcquirePrcbLocksForIsolationUnit(v190, 1, &v191);
-                  v30 = v191;
-                  v156 = (int)v210;
-                  v142 = (int)v211;
-                  v197 = v191;
+                  KiAcquirePrcbLocksForIsolationUnit(v188, 1, &v189);
+                  v28 = v189;
+                  v154 = (int)v208;
+                  v140 = (int)v209;
+                  v195 = v189;
                   goto LABEL_277;
                 }
               }
@@ -975,152 +973,152 @@ LABEL_320:
           }
           else
           {
-            v170 = &v200;
-            LODWORD(v171) = 1;
+            v168 = &v198;
+            LODWORD(v169) = 1;
           }
           do
           {
-            v171 = (unsigned int)(v171 - 1);
-            _InterlockedAnd64((volatile signed __int64 *)(v170[v171] + 48), 0LL);
+            v169 = (unsigned int)(v169 - 1);
+            _InterlockedAnd64((volatile signed __int64 *)(v168[v169] + 48), 0LL);
           }
-          while ( (_DWORD)v171 );
+          while ( (_DWORD)v169 );
           goto LABEL_305;
         }
       }
     }
   }
-  v31 = v208;
+  v29 = v206;
   if ( !*(_QWORD *)(CurrentPrcb + 16) )
   {
-    if ( (_BYTE)v208 )
+    if ( (_BYTE)v206 )
     {
-      v33 = v193;
+      v31 = v191;
     }
     else
     {
-      v32 = v193;
-      if ( (*(_DWORD *)&v193[1].TreeNode.0 & 0x1000) == 0 )
+      v30 = v191;
+      if ( (*(_DWORD *)&v191[1].TreeNode.0 & 0x1000) == 0 )
       {
         goto LABEL_58;
       }
-      v33 = v193;
+      v31 = v191;
     }
-    v192.Next = 0LL;
-    v55 = *(_KI_RESCHEDULE_CONTEXT **)(CurrentPrcb + 14440);
-    memset_0(v55, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
-    KiStartRescheduleContext((__int64)v55, &v191, 0LL);
-    v56 = (*(_DWORD *)&v33[1].TreeNode.0 & 0x1000) == 0;
-    ProcessorEntries = v55->ProcessorEntries;
-    v58 = v55->ProcessorCount;
-    v210 = v55->ProcessorEntries;
-    if ( v56 )
+    v190.Next = 0LL;
+    v53 = *(_KI_RESCHEDULE_CONTEXT **)(CurrentPrcb + 14440);
+    memset_0(v53, 0, sizeof(_KI_RESCHEDULE_CONTEXT));
+    KiStartRescheduleContext((__int64)v53, &v189, 0LL);
+    v54 = (*(_DWORD *)&v31[1].TreeNode.0 & 0x1000) == 0;
+    ProcessorEntries = v53->ProcessorEntries;
+    v56 = v53->ProcessorCount;
+    v208 = v53->ProcessorEntries;
+    if ( v54 )
     {
-      v34 = 0LL;
+      v32 = 0LL;
       for ( i = 0; ; ++i )
       {
-        v60 = v55->ProcessorEntries;
-        if ( i >= v58 )
+        v58 = v53->ProcessorEntries;
+        if ( i >= v56 )
         {
           break;
         }
-        if ( v55->ProcessorEntries[i].Prcb == (_KPRCB *)CurrentPrcb )
+        if ( v53->ProcessorEntries[i].Prcb == (_KPRCB *)CurrentPrcb )
         {
-          v34 = &ProcessorEntries[i];
+          v32 = &ProcessorEntries[i];
           break;
         }
       }
-      AllCompareThreadStateFlags = v34->AllCompareThreadStateFlags;
-      v34->___u5[0] |= 2u;
-      v34->AllCompareThreadStateFlags = AllCompareThreadStateFlags | 8;
+      AllCompareThreadStateFlags = v32->AllCompareThreadStateFlags;
+      v32->___u5[0] |= 2u;
+      v32->AllCompareThreadStateFlags = AllCompareThreadStateFlags | 8;
       if ( (AllCompareThreadStateFlags & 2) != 0 )
       {
-        v139 = 0;
-        if ( v55->ProcessorCount )
+        v137 = 0;
+        if ( v53->ProcessorCount )
         {
           do
           {
-            ProcessorEntries = v60;
-            v210 = v60;
-            v140 = &v60[v139];
-            if ( v140 != v34 )
+            ProcessorEntries = v58;
+            v208 = v58;
+            v138 = &v58[v137];
+            if ( v138 != v32 )
             {
-              v140->AllCompareThreadStateFlags |= 8u;
-              v140->___u5[0] |= 2u;
+              v138->AllCompareThreadStateFlags |= 8u;
+              v138->___u5[0] |= 2u;
             }
-            ++v139;
-            v60 = v55->ProcessorEntries;
+            ++v137;
+            v58 = v53->ProcessorEntries;
           }
-          while ( v139 < v55->ProcessorCount );
+          while ( v137 < v53->ProcessorCount );
         }
         else
         {
-          v210 = v55->ProcessorEntries;
+          v208 = v53->ProcessorEntries;
         }
       }
       else
       {
-        v210 = v55->ProcessorEntries;
+        v208 = v53->ProcessorEntries;
       }
     }
     else
     {
-      v95 = 0LL;
+      v93 = 0LL;
       for ( j = 0; ; ++j )
       {
-        v97 = v55->ProcessorEntries;
-        if ( j >= v58 )
+        v95 = v53->ProcessorEntries;
+        if ( j >= v56 )
         {
           break;
         }
-        if ( v55->ProcessorEntries[j].Prcb == (_KPRCB *)CurrentPrcb )
+        if ( v53->ProcessorEntries[j].Prcb == (_KPRCB *)CurrentPrcb )
         {
-          v95 = &ProcessorEntries[j];
+          v93 = &ProcessorEntries[j];
           break;
         }
       }
-      v95->___u5[0] |= 2u;
-      v98 = v95->AllCompareThreadStateFlags;
-      Prcb = v95->Prcb;
-      v95->CompareThread = v95->Prcb->IdleThread;
-      v95->AllCompareThreadStateFlags = v98 & 0xC0 | 5;
+      v93->___u5[0] |= 2u;
+      v96 = v93->AllCompareThreadStateFlags;
+      Prcb = v93->Prcb;
+      v93->CompareThread = v93->Prcb->IdleThread;
+      v93->AllCompareThreadStateFlags = v96 & 0xC0 | 5;
       IdleThread = Prcb->IdleThread;
-      *((_BYTE *)&v95->0 + 1) &= ~1u;
-      v95->NewThread = IdleThread;
-      if ( (v98 & 2) != 0 )
+      *((_BYTE *)&v93->0 + 1) &= ~1u;
+      v93->NewThread = IdleThread;
+      if ( (v96 & 2) != 0 )
       {
-        for ( k = 0; k < v55->ProcessorCount; v97 = v55->ProcessorEntries )
+        for ( k = 0; k < v53->ProcessorCount; v95 = v53->ProcessorEntries )
         {
-          v102 = &v97[k];
-          if ( v102 != v95 )
+          v100 = &v95[k];
+          if ( v100 != v93 )
           {
-            v102->___u5[0] |= 2u;
-            v103 = v102->Prcb;
-            v102->CompareThread = v102->Prcb->IdleThread;
-            v102->AllCompareThreadStateFlags = v102->AllCompareThreadStateFlags & 0xC0 | 5;
-            v104 = v103->IdleThread;
-            *((_BYTE *)&v102->0 + 1) &= ~1u;
-            v102->NewThread = v104;
+            v100->___u5[0] |= 2u;
+            v101 = v100->Prcb;
+            v100->CompareThread = v100->Prcb->IdleThread;
+            v100->AllCompareThreadStateFlags = v100->AllCompareThreadStateFlags & 0xC0 | 5;
+            v102 = v101->IdleThread;
+            *((_BYTE *)&v100->0 + 1) &= ~1u;
+            v100->NewThread = v102;
           }
           ++k;
         }
-        v55->MaximumThreadIsolationWidth = KiIsolationWidthLogicalProcessor;
+        v53->MaximumThreadIsolationWidth = KiIsolationWidthLogicalProcessor;
       }
     }
-    KiSearchForNewThreadsForRescheduleContext(&v55->ProcessorCount, (__int64 *)&v192);
-    v36 = 0;
-    v37 = 0LL;
-    v38 = (WORD2(xmmword_140FC1C10) & 0x400) != 0 ? 2 : 0;
-    if ( v55->ProcessorCount )
+    KiSearchForNewThreadsForRescheduleContext(&v53->ProcessorCount, (__int64 *)&v190);
+    v34 = 0;
+    v35 = 0LL;
+    v36 = (WORD2(xmmword_140FC1C10) & 0x400) != 0 ? 2 : 0;
+    if ( v53->ProcessorCount )
     {
       do
       {
-        v36 |= KiCommitRescheduleContextEntry(&ProcessorEntries[v37], (struct _KPRCB *)v190, v38, &v192);
-        v37 = (unsigned int)(v37 + 1);
+        v34 |= KiCommitRescheduleContextEntry(&ProcessorEntries[v35], (struct _KPRCB *)v188, v36, &v190);
+        v35 = (unsigned int)(v35 + 1);
       }
-      while ( (unsigned int)v37 < v55->ProcessorCount );
-      v30 = v197;
+      while ( (unsigned int)v35 < v53->ProcessorCount );
+      v28 = v195;
     }
-    if ( v55->IsolationWidth == KiIsolationWidthCore )
+    if ( v53->IsolationWidth == KiIsolationWidthCore )
     {
       CoreControlBlock = ProcessorEntries->Prcb->CoreControlBlock;
       if ( ++CoreControlBlock->ScanStartIndex >= CoreControlBlock->ProcessorCount )
@@ -1128,344 +1126,344 @@ LABEL_320:
         CoreControlBlock->ScanStartIndex = 0;
       }
     }
-    if ( !v36 && !v192.Next )
+    if ( !v34 && !v190.Next )
     {
-      CurrentPrcb = v190;
+      CurrentPrcb = v188;
 LABEL_56:
-      v31 = v208;
+      v29 = v206;
       goto LABEL_57;
     }
-    v209 = v30 & 0xFFFFFFFFFFFFFFFEuLL;
-    if ( (v30 & 1) != 0 )
+    v207 = v28 & 0xFFFFFFFFFFFFFFFEuLL;
+    if ( (v28 & 1) != 0 )
     {
-      v117 = *(_BYTE **)((v30 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
-      LODWORD(v118) = (unsigned __int8)*v117;
-      v119 = (unsigned __int64 *)(v117 + 8);
-      if ( !*v117 )
+      v115 = *(_BYTE **)((v28 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
+      LODWORD(v116) = (unsigned __int8)*v115;
+      v117 = (unsigned __int64 *)(v115 + 8);
+      if ( !*v115 )
       {
         goto LABEL_208;
       }
     }
     else
     {
-      v119 = &v209;
-      LODWORD(v118) = 1;
+      v117 = &v207;
+      LODWORD(v116) = 1;
     }
     do
     {
-      v118 = (unsigned int)(v118 - 1);
-      _InterlockedAnd64((volatile signed __int64 *)(v119[v118] + 48), 0LL);
+      v116 = (unsigned int)(v116 - 1);
+      _InterlockedAnd64((volatile signed __int64 *)(v117[v116] + 48), 0LL);
     }
-    while ( (_DWORD)v118 );
+    while ( (_DWORD)v116 );
 LABEL_208:
-    v191 = 0LL;
-    if ( v36 )
+    v189 = 0LL;
+    if ( v34 )
     {
-      if ( v55->ProcessorCount )
+      if ( v53->ProcessorCount )
       {
-        v120 = v190;
-        v121 = 0LL;
-        v122 = v210;
-        p_Count = (unsigned __int16 *)(v190 + 13920);
-        v211 = (_KAFFINITY_EX *)(v190 + 13920);
-        u6 = v210->___u6;
+        v118 = v188;
+        v119 = 0LL;
+        v120 = v208;
+        p_Count = (unsigned __int16 *)(v188 + 13920);
+        v209 = (_KAFFINITY_EX *)(v188 + 13920);
+        u6 = v208->___u6;
         while ( 1 )
         {
-          v125 = (__int64)v122[v121].Prcb;
-          if ( (v55->ProcessorEntries[v121].___u6[0] & 0x10) != 0 )
+          v123 = (__int64)v120[v119].Prcb;
+          if ( (v53->ProcessorEntries[v119].___u6[0] & 0x10) != 0 )
           {
             break;
           }
-          v126 = &u6[40 * v121];
-          if ( (*v126 & 8) == 0 || !*(_BYTE *)(v125 + 7) )
+          v124 = &u6[40 * v119];
+          if ( (*v124 & 8) == 0 || !*(_BYTE *)(v123 + 7) )
           {
             goto LABEL_216;
           }
-          v127 = *(_BYTE *)(v120 + 13913);
-          if ( v127 )
+          v125 = *(_BYTE *)(v118 + 13913);
+          if ( v125 )
           {
-            if ( v127 == 1 )
+            if ( v125 == 1 )
             {
-              v130 = *(_DWORD *)(v120 + 13916);
-              if ( v130 == *(_DWORD *)(v125 + 36) )
+              v128 = *(_DWORD *)(v118 + 13916);
+              if ( v128 == *(_DWORD *)(v123 + 36) )
               {
                 goto LABEL_216;
               }
-              *(_BYTE *)(v120 + 13913) = 2;
-              KeAddProcessorAffinityEx(p_Count, v130);
-              v120 = v190;
+              *(_BYTE *)(v118 + 13913) = 2;
+              KeAddProcessorAffinityEx(p_Count, v128);
+              v118 = v188;
             }
-            v131 = *(unsigned __int8 *)(v125 + 208);
-            v132 = *(_QWORD *)(v125 + 200);
-            if ( *(_WORD *)(v120 + 13920) <= (unsigned __int16)v131 )
+            v129 = *(unsigned __int8 *)(v123 + 208);
+            v130 = *(_QWORD *)(v123 + 200);
+            if ( *(_WORD *)(v118 + 13920) <= (unsigned __int16)v129 )
             {
-              if ( *(_WORD *)(v120 + 13922) <= (unsigned __int16)v131 )
+              if ( *(_WORD *)(v118 + 13922) <= (unsigned __int16)v129 )
               {
                 goto LABEL_216;
               }
-              *(_WORD *)(v120 + 13920) = v131 + 1;
+              *(_WORD *)(v118 + 13920) = v129 + 1;
             }
-            *(_QWORD *)(v120 + 8 * v131 + 13928) |= v132;
+            *(_QWORD *)(v118 + 8 * v129 + 13928) |= v130;
           }
           else
           {
-            *(_BYTE *)(v120 + 13913) = 1;
-            *(_DWORD *)(v120 + 13916) = *(_DWORD *)(v125 + 36);
+            *(_BYTE *)(v118 + 13913) = 1;
+            *(_DWORD *)(v118 + 13916) = *(_DWORD *)(v123 + 36);
           }
 LABEL_216:
-          if ( (*v126 & 2) != 0 )
+          if ( (*v124 & 2) != 0 )
           {
-            EtwTraceScheduleThread((__int64)v122[v121].NewThread, v125, 0LL);
-            v120 = v190;
+            EtwTraceScheduleThread((__int64)v120[v119].NewThread, v123, 0LL);
+            v118 = v188;
           }
-          if ( (*v126 & 4) != 0 )
+          if ( (*v124 & 4) != 0 )
           {
-            if ( *(_QWORD *)(v125 + 36728) )
+            if ( *(_QWORD *)(v123 + 36728) )
             {
-              if ( *(_QWORD *)(v120 + 36728) )
+              if ( *(_QWORD *)(v118 + 36728) )
               {
-                if ( v120 != v125 )
+                if ( v118 != v123 )
                 {
-                  v133 = **(_DWORD **)(v125 + 36728);
-                  if ( (v133 & 0x100000) != 0
-                    || (v133 & 0x40000) != 0 && (unsigned __int8)v133 < v122[v121].KickPriority )
+                  v131 = **(_DWORD **)(v123 + 36728);
+                  if ( (v131 & 0x100000) != 0
+                    || (v131 & 0x40000) != 0 && (unsigned __int8)v131 < v120[v119].KickPriority )
                   {
-                    v56 = HvlpVirtualProcessorsIdentityMapped == 0;
-                    v134 = *(_QWORD *)(v120 + 36728);
-                    *(_DWORD *)(v134 + 12) = 2;
-                    v135 = *(unsigned int *)(v125 + 36);
-                    LODWORD(v209) = *(_DWORD *)(v125 + 36);
-                    if ( v56 )
+                    v54 = HvlpVirtualProcessorsIdentityMapped == 0;
+                    v132 = *(_QWORD *)(v118 + 36728);
+                    *(_DWORD *)(v132 + 12) = 2;
+                    v133 = *(unsigned int *)(v123 + 36);
+                    LODWORD(v207) = *(_DWORD *)(v123 + 36);
+                    if ( v54 )
                     {
-                      v122 = v210;
-                      LODWORD(v135) = (unsigned __int8)byte_140FC8141[2 * (unsigned int)v135] | ((unsigned __int8)HvlpVirtualProcessorMapping[2 * v135] << 6);
-                      LODWORD(v209) = v135;
+                      v120 = v208;
+                      LODWORD(v133) = (unsigned __int8)byte_140FC8141[2 * (unsigned int)v133] | ((unsigned __int8)HvlpVirtualProcessorMapping[2 * v133] << 6);
+                      LODWORD(v207) = v133;
                     }
-                    *(_DWORD *)(v134 + 8) = v135;
+                    *(_DWORD *)(v132 + 8) = v133;
                     if ( (BYTE4(xmmword_140FC1C10) & 0x20) != 0 )
                     {
-                      EtwTraceXSchedulerPriorityKickSend(*(_DWORD *)(v125 + 36), 2);
-                      LODWORD(v135) = v209;
-                      v120 = v190;
+                      EtwTraceXSchedulerPriorityKickSend(*(_DWORD *)(v123 + 36), 2);
+                      LODWORD(v133) = v207;
+                      v118 = v188;
                     }
-                    __writemsr(0x400000C2u, (unsigned int)v135);
+                    __writemsr(0x400000C2u, (unsigned int)v133);
                   }
                 }
               }
             }
           }
-          if ( (*v126 & 1) != 0 )
+          if ( (*v124 & 1) != 0 )
           {
-            _InterlockedDecrement16(&v122[v121].NewThread->KeReferenceCount);
+            _InterlockedDecrement16(&v120[v119].NewThread->KeReferenceCount);
           }
-          v121 = (unsigned int)(v121 + 1);
-          p_Count = &v211->Count;
-          if ( (unsigned int)v121 >= v55->ProcessorCount )
+          v119 = (unsigned int)(v119 + 1);
+          p_Count = &v209->Count;
+          if ( (unsigned int)v119 >= v53->ProcessorCount )
           {
-            v128 = v120;
+            v126 = v118;
             LODWORD(v2) = 1;
             goto LABEL_224;
           }
         }
-        v129 = *(_BYTE *)(v120 + 13913);
-        if ( v129 )
+        v127 = *(_BYTE *)(v118 + 13913);
+        if ( v127 )
         {
-          if ( v129 == 1 )
+          if ( v127 == 1 )
           {
-            v136 = *(_DWORD *)(v120 + 13916);
-            if ( v136 == *(_DWORD *)(v125 + 36) )
+            v134 = *(_DWORD *)(v118 + 13916);
+            if ( v134 == *(_DWORD *)(v123 + 36) )
             {
               goto LABEL_230;
             }
-            *(_BYTE *)(v120 + 13913) = 2;
-            KeAddProcessorAffinityEx(p_Count, v136);
-            v120 = v190;
+            *(_BYTE *)(v118 + 13913) = 2;
+            KeAddProcessorAffinityEx(p_Count, v134);
+            v118 = v188;
           }
-          v137 = *(unsigned __int8 *)(v125 + 208);
-          v138 = *(_QWORD *)(v125 + 200);
-          if ( *(_WORD *)(v120 + 13920) <= (unsigned __int16)v137 )
+          v135 = *(unsigned __int8 *)(v123 + 208);
+          v136 = *(_QWORD *)(v123 + 200);
+          if ( *(_WORD *)(v118 + 13920) <= (unsigned __int16)v135 )
           {
-            if ( *(_WORD *)(v120 + 13922) <= (unsigned __int16)v137 )
+            if ( *(_WORD *)(v118 + 13922) <= (unsigned __int16)v135 )
             {
               goto LABEL_230;
             }
-            *(_WORD *)(v120 + 13920) = v137 + 1;
+            *(_WORD *)(v118 + 13920) = v135 + 1;
           }
-          *(_QWORD *)(v120 + 8 * v137 + 13928) |= v138;
+          *(_QWORD *)(v118 + 8 * v135 + 13928) |= v136;
         }
         else
         {
-          *(_BYTE *)(v120 + 13913) = 1;
-          *(_DWORD *)(v120 + 13916) = *(_DWORD *)(v125 + 36);
+          *(_BYTE *)(v118 + 13913) = 1;
+          *(_DWORD *)(v118 + 13916) = *(_DWORD *)(v123 + 36);
         }
 LABEL_230:
-        v126 = &u6[40 * v121];
+        v124 = &u6[40 * v119];
         goto LABEL_216;
       }
-      v128 = v190;
+      v126 = v188;
 LABEL_224:
-      KiFlushSoftwareInterruptBatch((char *)(v128 + 13912));
+      KiFlushSoftwareInterruptBatch((char *)(v126 + 13912));
     }
-    CurrentPrcb = v190;
-    if ( v192.Next )
+    CurrentPrcb = v188;
+    if ( v190.Next )
     {
-      KiReadyDeferredReadyList((struct _KPRCB *)v190, &v192);
+      KiReadyDeferredReadyList((struct _KPRCB *)v188, &v190);
     }
-    KiAcquirePrcbLocksForIsolationUnit(v190, 0, &v191);
-    v30 = v191;
+    KiAcquirePrcbLocksForIsolationUnit(v188, 0, &v189);
+    v28 = v189;
     goto LABEL_56;
   }
 LABEL_57:
-  v32 = v193;
+  v30 = v191;
 LABEL_58:
-  v40 = v30 & 0xFFFFFFFFFFFFFFFEuLL;
-  v204 = v30 & 0xFFFFFFFFFFFFFFFEuLL;
-  v41 = v30 & 1;
-  if ( (v30 & 1) == 0 )
+  v38 = v28 & 0xFFFFFFFFFFFFFFFEuLL;
+  v202 = v28 & 0xFFFFFFFFFFFFFFFEuLL;
+  v39 = v28 & 1;
+  if ( (v28 & 1) == 0 )
   {
     goto LABEL_64;
   }
-  v42 = 0LL;
-  v43 = 0;
-  v30 &= ~1uLL;
-  if ( v41 )
+  v40 = 0LL;
+  v41 = 0;
+  v28 &= ~1uLL;
+  if ( v39 )
   {
-    if ( v41 == 1 )
+    if ( v39 == 1 )
     {
-      v44 = *(unsigned __int8 **)(v40 + 36632);
-      v43 = *v44;
-      v42 = (unsigned __int64 *)(v44 + 8);
+      v42 = *(unsigned __int8 **)(v38 + 36632);
+      v41 = *v42;
+      v40 = (unsigned __int64 *)(v42 + 8);
     }
-    if ( !v43 )
+    if ( !v41 )
     {
       goto LABEL_63;
     }
   }
   else
   {
-    v42 = &v204;
-    v43 = 1;
+    v40 = &v202;
+    v41 = 1;
   }
-  LODWORD(v51) = 0;
-  v52 = 0LL;
+  LODWORD(v49) = 0;
+  v50 = 0LL;
   do
   {
-    v53 = v42[v52];
-    if ( v40 == v53 )
+    v51 = v40[v50];
+    if ( v38 == v51 )
     {
-      v54 = v51;
-      v51 = (unsigned int)(v51 + 1);
-      if ( v54 )
+      v52 = v49;
+      v49 = (unsigned int)(v49 + 1);
+      if ( v52 )
       {
-        v40 = *(&v204 + v51);
+        v38 = *(&v202 + v49);
       }
       else
       {
-        v40 = -1LL;
+        v38 = -1LL;
       }
     }
     else
     {
-      _InterlockedAnd64((volatile signed __int64 *)(v53 + 48), 0LL);
+      _InterlockedAnd64((volatile signed __int64 *)(v51 + 48), 0LL);
     }
-    v52 = (unsigned int)(v52 + 1);
+    v50 = (unsigned int)(v50 + 1);
   }
-  while ( (unsigned int)v52 < v43 );
+  while ( (unsigned int)v50 < v41 );
 LABEL_63:
-  v191 = v30;
+  v189 = v28;
 LABEL_64:
-  v45 = *(_QWORD *)(CurrentPrcb + 16);
-  if ( !v45 )
+  v43 = *(_QWORD *)(CurrentPrcb + 16);
+  if ( !v43 )
   {
     goto LABEL_65;
   }
-  if ( v32 == *(struct _KLOCK_ENTRY **)(CurrentPrcb + 24) )
+  if ( v30 == *(struct _KLOCK_ENTRY **)(CurrentPrcb + 24) )
   {
     goto LABEL_182;
   }
-  v208 = v30 & 0xFFFFFFFFFFFFFFFEuLL;
-  if ( (v30 & 1) != 0 )
+  v206 = v28 & 0xFFFFFFFFFFFFFFFEuLL;
+  if ( (v28 & 1) != 0 )
   {
-    v105 = *(_BYTE **)((v30 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
-    v106 = (unsigned __int8)*v105;
-    v107 = (unsigned __int64 *)(v105 + 8);
-    if ( !*v105 )
+    v103 = *(_BYTE **)((v28 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
+    v104 = (unsigned __int8)*v103;
+    v105 = (unsigned __int64 *)(v103 + 8);
+    if ( !*v103 )
     {
       goto LABEL_181;
     }
   }
   else
   {
-    v107 = &v208;
-    LODWORD(v106) = 1;
+    v105 = &v206;
+    LODWORD(v104) = 1;
   }
   do
   {
-    v106 = (unsigned int)(v106 - 1);
-    _InterlockedAnd64((volatile signed __int64 *)(v107[v106] + 48), 0LL);
+    v104 = (unsigned int)(v104 - 1);
+    _InterlockedAnd64((volatile signed __int64 *)(v105[v104] + 48), 0LL);
   }
-  while ( (_DWORD)v106 );
+  while ( (_DWORD)v104 );
 LABEL_181:
-  v191 = 0LL;
-  KiAbProcessPreContextSwitch(v32, (struct _KTHREAD *)v106);
-  KiCaptureTotalCyclesCurrentThread(CurrentPrcb, (__int64)v32);
-  KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 0, &v191);
-  v45 = *(_QWORD *)(CurrentPrcb + 16);
-  v30 = v191;
-  if ( !v45 )
+  v189 = 0LL;
+  KiAbProcessPreContextSwitch(v30, (struct _KTHREAD *)v104);
+  KiCaptureTotalCyclesCurrentThread(CurrentPrcb, (__int64)v30);
+  KiAcquirePrcbLocksForIsolationUnit(CurrentPrcb, 0, &v189);
+  v43 = *(_QWORD *)(CurrentPrcb + 16);
+  v28 = v189;
+  if ( !v43 )
   {
     goto LABEL_65;
   }
 LABEL_182:
-  if ( v31 )
+  if ( v29 )
   {
-    BYTE5(v32[6].TreeNode.ParentValue) = 0;
+    BYTE5(v30[6].TreeNode.ParentValue) = 0;
   }
-  if ( v32 == *(struct _KLOCK_ENTRY **)(CurrentPrcb + 24) )
+  if ( v30 == *(struct _KLOCK_ENTRY **)(CurrentPrcb + 24) )
   {
 LABEL_65:
-    v208 = v30 & 0xFFFFFFFFFFFFFFFEuLL;
-    if ( (v30 & 1) != 0 )
+    v206 = v28 & 0xFFFFFFFFFFFFFFFEuLL;
+    if ( (v28 & 1) != 0 )
     {
-      v46 = *(_BYTE **)((v30 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
-      LODWORD(v2) = (unsigned __int8)*v46;
-      v47 = (unsigned __int64 *)(v46 + 8);
-      if ( !*v46 )
+      v44 = *(_BYTE **)((v28 & 0xFFFFFFFFFFFFFFFEuLL) + 36632);
+      LODWORD(v2) = (unsigned __int8)*v44;
+      v45 = (unsigned __int64 *)(v44 + 8);
+      if ( !*v44 )
       {
         goto LABEL_68;
       }
     }
     else
     {
-      v47 = &v208;
+      v45 = &v206;
     }
     do
     {
       v2 = (unsigned int)(v2 - 1);
-      _InterlockedAnd64((volatile signed __int64 *)(v47[v2] + 48), 0LL);
+      _InterlockedAnd64((volatile signed __int64 *)(v45[v2] + 48), 0LL);
     }
     while ( (_DWORD)v2 );
 LABEL_68:
-    if ( v32 != *(struct _KLOCK_ENTRY **)(CurrentPrcb + 24) )
+    if ( v30 != *(struct _KLOCK_ENTRY **)(CurrentPrcb + 24) )
     {
-      KeCheckAndApplyBamQos(CurrentPrcb, (__int64)v32);
+      KeCheckAndApplyBamQos(CurrentPrcb, (__int64)v30);
     }
     return;
   }
   *(_QWORD *)(CurrentPrcb + 16) = 0LL;
-  KiUpdatePriorityMatrixForRunningTransition(CurrentPrcb, v45);
-  BYTE3(v32[7].TreeNode.Right) = 30;
-  KiQueueReadyThread((struct _KPRCB *)CurrentPrcb, &v191, (__int64 *)v32, 0);
+  KiUpdatePriorityMatrixForRunningTransition(CurrentPrcb, v43);
+  BYTE3(v30[7].TreeNode.Right) = 30;
+  KiQueueReadyThread((struct _KPRCB *)CurrentPrcb, &v189, (__int64 *)v30, 0);
   IsUserVaAccessAllowed = KeIsUserVaAccessAllowed(0LL);
   if ( KeSmapEnabled )
   {
     __asm { stac }
   }
-  LOBYTE(v109) = 1;
-  ((void (__fastcall *)(struct _KLOCK_ENTRY *, __int64, __int64))KiSwapContext)(v32, v45, v109);
+  LOBYTE(v107) = 1;
+  ((void (__fastcall *)(struct _KLOCK_ENTRY *, __int64, __int64))KiSwapContext)(v30, v43, v107);
   if ( !IsUserVaAccessAllowed && KeSmapEnabled )
   {
     __asm { clac }
   }
-  KiAbProcessPostContextSwitch((__int64)v32, v110, v111);
+  KiAbProcessPostContextSwitch((__int64)v30, v108, v109);
 }

@@ -70,7 +70,7 @@ __int64 __fastcall MiAllocateNewSubAllocatedRegion(__int64 a1, unsigned __int64 
   }
   Process = (ULONG_PTR)CurrentThread->ApcState.Process;
   v31 = *(_QWORD *)(Process + 1040);
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(64LL, 72LL, 1399087446LL, CurrentProcessorColor | 0x80000000);
   v6 = (ULONG_PTR)PoolMm;
   if ( !PoolMm )
@@ -146,8 +146,7 @@ __int64 __fastcall MiAllocateNewSubAllocatedRegion(__int64 a1, unsigned __int64 
   *(_QWORD *)(v15 + 48) = 0LL;
   *(_DWORD *)(v15 + 64) = 0;
   if ( (MiReadVadFlags(v6) & 2) != 0 && MiLocateExclusiveSecure(v18)
-    || (v19 = MmGetCurrentProcessorColor(v18),
-        (v20 = ExAllocatePoolMm(64LL, 104LL, 1699966285LL, v19 | 0x80000000)) == 0LL) )
+    || (v19 = MmGetCurrentProcessorColor(), (v20 = ExAllocatePoolMm(64LL, 104LL, 1699966285LL, v19 | 0x80000000)) == 0LL) )
   {
     inserted = -1073741670;
     goto LABEL_14;

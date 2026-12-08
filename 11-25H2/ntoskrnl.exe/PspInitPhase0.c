@@ -68,7 +68,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
   int v37; // [rsp+88h] [rbp-78h]
   int v38; // [rsp+8Ch] [rbp-74h]
   __int64 (__fastcall *v39)(); // [rsp+98h] [rbp-68h]
-  void (__fastcall *v40)(__int64, __int64, __int64, __int64); // [rsp+A0h] [rbp-60h]
+  void (__fastcall *v40)(__int64, __int64); // [rsp+A0h] [rbp-60h]
   void (__fastcall *v41)(char *); // [rsp+A8h] [rbp-58h]
   int v42; // [rsp+D8h] [rbp-28h]
   PVOID Object; // [rsp+E0h] [rbp-20h] BYREF
@@ -231,7 +231,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
     BYTE2(v31) &= 0x7Bu;
     v41 = PspJobDelete;
     v32 = 2048LL;
-    v40 = (void (__fastcall *)(__int64, __int64, __int64, __int64))PspJobClose;
+    v40 = (void (__fastcall *)(__int64, __int64))PspJobClose;
     v37 = 0;
     v38 = 1832;
     v34 = 2031679;
@@ -246,7 +246,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
       LODWORD(v32) = 32;
       v39 = (__int64 (__fastcall *)())PspProcessOpen;
       v37 = 4096;
-      v40 = (void (__fastcall *)(__int64, __int64, __int64, __int64))&PspProcessClose;
+      v40 = (void (__fastcall *)(__int64, __int64))&PspProcessClose;
       v38 = 2112;
       v34 = 0x1FFFFF;
       v35 = 1052672;
@@ -319,7 +319,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
                 HIDWORD(v32) = 402;
                 v33 = PspActivityReferenceMapping;
                 v34 = 2031616;
-                v40 = (void (__fastcall *)(__int64, __int64, __int64, __int64))PspCloseActivityReference;
+                v40 = (void (__fastcall *)(__int64, __int64))PspCloseActivityReference;
                 if ( (int)ObCreateObjectType(&DestinationString, &v31, 0LL, &PspActivityReferenceObjectType) >= 0 )
                 {
                   RtlInitUnicodeString(&DestinationString, L"ProcessStateChange");

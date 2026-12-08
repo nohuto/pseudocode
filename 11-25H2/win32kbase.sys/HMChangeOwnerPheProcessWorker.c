@@ -24,9 +24,8 @@ __int64 __fastcall HMChangeOwnerPheProcessWorker(__int64 a1, __int64 a2)
   __int64 v12; // rbx
   HANDLE ProcessId; // rax
   unsigned __int8 v14; // cl
-  __int64 v15; // rdx
   int EtwUserHandleType; // eax
-  int v17; // r8d
+  int v16; // r8d
   __int64 result; // rax
 
   UserSessionState = W32GetUserSessionState(a1, a2);
@@ -64,8 +63,8 @@ __int64 __fastcall HMChangeOwnerPheProcessWorker(__int64 a1, __int64 a2)
   ProcessId = PsGetProcessId(**(PEPROCESS **)(a2 + 464));
   v14 = *(_BYTE *)(a1 + 24);
   *(_QWORD *)(a1 + 8) = ProcessId;
-  EtwUserHandleType = GetEtwUserHandleType(v14, v15, (unsigned int)ProcessId & 0xFFFFFFFC);
-  EtwTraceUserUpdateHandleOwner(**(_QWORD **)(v5 + 8 * v7), EtwUserHandleType, v17);
+  EtwUserHandleType = GetEtwUserHandleType(v14);
+  EtwTraceUserUpdateHandleOwner(**(_QWORD **)(v5 + 8 * v7), EtwUserHandleType, v16);
   result = *(_QWORD *)(v5 + 8 * v7 + 8);
   ++*(_DWORD *)(result + 68);
   return result;

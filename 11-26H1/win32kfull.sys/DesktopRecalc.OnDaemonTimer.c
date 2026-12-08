@@ -9,12 +9,11 @@
 
 void __fastcall DesktopRecalc::OnDaemonTimer(DesktopRecalc *this)
 {
-  int v1; // edx
-  int v2; // ecx
-  __int64 v3; // r8
+  __int64 v1; // rdx
+  __int64 v2; // rcx
 
   if ( !(unsigned int)Feature_DisableRecalcOverMonitorSleep__private_IsEnabledDeviceUsageNoInline() )
   {
-    CRapidHpdInfo::OnTimer(v2, v1, v3);
+    CRapidHpdInfo::OnTimer(v2, v1);
   }
 }

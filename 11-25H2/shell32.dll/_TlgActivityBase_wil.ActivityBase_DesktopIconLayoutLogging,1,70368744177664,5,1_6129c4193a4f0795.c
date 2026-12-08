@@ -11,13 +11,12 @@ void __fastcall _TlgActivityBase<wil::ActivityBase<DesktopIconLayoutLogging,1,70
         _DWORD *a1)
 {
   const struct _tlgProvider_t *v2; // rax
-  __int64 v3; // r8
 
   if ( *a1 == 1 )
   {
     *a1 = 2;
     v2 = DesktopIconLayoutLogging::Provider((__int64)a1);
-    _tlgWriteActivityAutoStop<70368744177664,5>(v2, (__int64)(a1 + 2), v3);
+    _tlgWriteActivityAutoStop<70368744177664,5>(v2, (__int64)(a1 + 2));
   }
   *a1 = 3;
 }

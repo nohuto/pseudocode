@@ -12,51 +12,49 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<CLockScreenStatics>(
         _BYTE *a1,
         __int64 a2,
-        const struct _GUID *a3,
-        __int64 a4)
+        const struct _GUID *a3)
 {
-  int v8; // ebx
+  int v6; // ebx
   __int64 result; // rax
-  __int64 v10; // rbx
-  volatile int *v11; // rdx
+  __int64 v8; // rbx
+  volatile int *v9; // rdx
   int CanCastTo; // esi
-  __int64 v13[3]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v11[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v13[0] = 0LL;
-  v8 = Microsoft::WRL::Details::MakeAndInitialize<CLockScreenStatics,CLockScreenStatics,>(v13);
-  if ( v8 >= 0 )
+  v11[0] = 0LL;
+  v6 = Microsoft::WRL::Details::MakeAndInitialize<CLockScreenStatics,CLockScreenStatics,>(v11);
+  if ( v6 >= 0 )
   {
-    v10 = v13[0];
+    v8 = v11[0];
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Windows::ApplicationModel::Background::IBackgroundExecutionManagerStatics,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                  v13[0],
-                  a3,
-                  a4);
+                  v11[0],
+                  a3);
     if ( CanCastTo >= 0 )
     {
       if ( (*a1 & 4) == 0 )
       {
-        Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v10 + 20), v11);
+        Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v8 + 20), v9);
       }
-      *(_DWORD *)(v10 + 40) = *(_DWORD *)a1;
+      *(_DWORD *)(v8 + 40) = *(_DWORD *)a1;
       result = 0LL;
-      *(_QWORD *)(v10 + 32) = a2;
+      *(_QWORD *)(v8 + 32) = a2;
     }
     else
     {
-      if ( v10 )
+      if ( v8 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
       }
       return (unsigned int)CanCastTo;
     }
   }
   else
   {
-    if ( v13[0] )
+    if ( v11[0] )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v13[0] + 16LL))(v13[0]);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v11[0] + 16LL))(v11[0]);
     }
-    return (unsigned int)v8;
+    return (unsigned int)v6;
   }
   return result;
 }

@@ -43,7 +43,7 @@ void *__fastcall RtlpFcBufferManagerUpdateBuffers(volatile __int64 *a1, volatile
   }
   while ( v7 );
   a1[v8 + 27] = a2;
-  RtlUpdateSwapReference(a1, v8, a3);
+  RtlUpdateSwapReference(a1, v8);
   a1[v5 + 27] = 0LL;
   return memset_thunk_772440563353939046((void *)&a1[v9 + 3], 0, 0x60uLL);
 }

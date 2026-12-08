@@ -630,7 +630,7 @@ LABEL_198:
     }
   }
 LABEL_41:
-  v36 = StorRemoveIoGatewayItem((__int64)v119, 0LL, 0LL);
+  v36 = StorRemoveIoGatewayItem((__int64)v119, 0LL);
   v37 = v116;
   if ( v36 )
   {

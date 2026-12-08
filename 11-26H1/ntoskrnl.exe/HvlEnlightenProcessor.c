@@ -24,19 +24,18 @@ __int64 __fastcall HvlEnlightenProcessor(char a1)
   ULONG v4; // r8d
   char v5; // cl
   unsigned __int64 v6; // rdx
-  __int64 v7; // rdx
-  char v8; // bl
+  char v7; // bl
   unsigned int LpIndexFromProcessorIndex; // eax
   unsigned int *LpcbByLpIndex; // rdi
-  __int64 v11; // rcx
-  unsigned __int64 v12; // rbx
+  __int64 v10; // rcx
+  unsigned __int64 v11; // rbx
   _UNKNOWN *retaddr; // [rsp+28h] [rbp+0h] BYREF
-  unsigned __int64 v14; // [rsp+38h] [rbp+10h] BYREF
-  __int64 v15; // [rsp+40h] [rbp+18h] BYREF
+  unsigned __int64 v13; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v14; // [rsp+40h] [rbp+18h] BYREF
 
   result = (__int64)&retaddr;
+  v13 = 0LL;
   v14 = 0LL;
-  v15 = 0LL;
   if ( HvlHypervisorConnected )
   {
     if ( !a1 || (result = HvlpFlags >> 1, (HvlpFlags & 2) == 0) )
@@ -44,11 +43,11 @@ __int64 __fastcall HvlEnlightenProcessor(char a1)
       CurrentPrcb = KeGetCurrentPrcb();
       if ( !a1 )
       {
-        HvlpGetRegister64(589827, &v14);
-        v3 = v14;
-        v4 = (unsigned int)v14 >> 6;
-        v5 = v14 & 0x3F;
-        HvlpVirtualProcessorMapping[2 * CurrentPrcb->Number] = (unsigned int)v14 >> 6;
+        HvlpGetRegister64(589827, &v13);
+        v3 = v13;
+        v4 = (unsigned int)v13 >> 6;
+        v5 = v13 & 0x3F;
+        HvlpVirtualProcessorMapping[2 * CurrentPrcb->Number] = (unsigned int)v13 >> 6;
         HvlpVirtualProcessorMapping[2 * CurrentPrcb->Number + 1] = v5;
         if ( v3 != CurrentPrcb->Number )
         {
@@ -74,11 +73,11 @@ __int64 __fastcall HvlEnlightenProcessor(char a1)
       }
       if ( (HvlpFlags & 0x80000) != 0 )
       {
-        v14 = 0LL;
+        v13 = 0LL;
         if ( (HvlpFlags & 2) != 0 )
         {
-          HvlpGetRegister64(589843, &v14);
-          v6 = v14;
+          HvlpGetRegister64(589843, &v13);
+          v6 = v13;
         }
         else
         {
@@ -87,18 +86,17 @@ __int64 __fastcall HvlEnlightenProcessor(char a1)
         HvlpSetRegister64(589843, v6 | 1);
       }
       HvlpSetupSchedulerAssist((__int64)CurrentPrcb);
-      v8 = HvlpFlags;
+      v7 = HvlpFlags;
       if ( (HvlpFlags & 2) != 0 )
       {
         LpIndexFromProcessorIndex = HvlGetLpIndexFromProcessorIndex(CurrentPrcb->Number);
         LpcbByLpIndex = (unsigned int *)HvlpGetLpcbByLpIndex(LpIndexFromProcessorIndex);
-        if ( (v8 & 0x20) != 0 )
+        if ( (v7 & 0x20) != 0 )
         {
-          HvlpGetRegister64(655379, &v15);
-          v7 = v15;
-          if ( (v15 & 1) == 0 )
+          HvlpGetRegister64(655379, &v14);
+          if ( (v14 & 1) == 0 )
           {
-            HvlpSetRegister64(655379, v15 | 1);
+            HvlpSetRegister64(655379, v14 | 1);
           }
         }
       }
@@ -106,28 +104,26 @@ __int64 __fastcall HvlEnlightenProcessor(char a1)
       {
         LpcbByLpIndex = 0LL;
       }
-      v11 = HvlpFlags >> 5;
+      v10 = HvlpFlags >> 5;
       if ( (HvlpFlags & 0x20) != 0 )
       {
-        v12 = ((unsigned __int64)((HvlpFlags & 0x10) == 0) << 17) | 0x30;
+        v11 = ((unsigned __int64)((HvlpFlags & 0x10) == 0) << 17) | 0x30;
         if ( (HvlpFlags & 0x2000000) != 0 )
         {
-          HvlpSetRegister64(655360, v12);
+          HvlpSetRegister64(655360, v11);
         }
         if ( (HvlpFlags & 2) != 0 )
         {
-          v7 = HIDWORD(v12);
-          v11 = 1073741972LL;
-          __writemsr(0x40000094u, v12);
+          __writemsr(0x40000094u, v11);
         }
-        HvlSharedIsr(v11, v7);
+        HvlSharedIsr();
       }
       result = HvlpFlags >> 1;
       if ( (HvlpFlags & 2) != 0 )
       {
         if ( CurrentPrcb->Number )
         {
-          return HvlpDiscoverTopologyLocal(v11, LpcbByLpIndex[2], LpcbByLpIndex + 3, LpcbByLpIndex + 4);
+          return HvlpDiscoverTopologyLocal(v10, LpcbByLpIndex[2], LpcbByLpIndex + 3, LpcbByLpIndex + 4);
         }
       }
     }

@@ -33,25 +33,18 @@ void __fastcall UpdateWindowMonitor(struct tagWND *ShadowWindow, struct tagMONIT
   int v5; // r9d
   unsigned int v6; // ecx
   int v7; // r9d
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // rbx
-  char v11; // bl
-  __int64 v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rcx
-  int v17; // ebx
-  __int64 v18; // rcx
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  _BYTE v25[16]; // [rsp+30h] [rbp-28h] BYREF
-  _BYTE v26[24]; // [rsp+40h] [rbp-18h] BYREF
+  unsigned int v8; // r9d
+  __int64 v9; // rbx
+  char v10; // bl
+  __int64 v11; // rax
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  int v14; // ebx
+  __int64 v15; // rcx
+  __int64 v16; // rdx
+  __int64 v17; // rdx
+  _BYTE v18[16]; // [rsp+30h] [rbp-28h] BYREF
+  _BYTE v19[24]; // [rsp+40h] [rbp-18h] BYREF
 
   if ( a2 )
   {
@@ -67,38 +60,34 @@ void __fastcall UpdateWindowMonitor(struct tagWND *ShadowWindow, struct tagMONIT
       *((_DWORD *)ShadowWindow + 95) = v7;
       if ( IsTopLevelWindow((__int64)ShadowWindow) && (*(_DWORD *)(*((_QWORD *)ShadowWindow + 5) + 288LL) & 0xF) == 2 )
       {
-        SetDeferredDpiStateForWindowAndChildren(
-          (__int64 *)ShadowWindow,
-          ((unsigned int)v9 >> 18) & 1,
-          0LL,
-          ((unsigned int)v9 >> 18) & 1);
+        SetDeferredDpiStateForWindowAndChildren((__int64 *)ShadowWindow, (v8 >> 18) & 1, 0);
       }
-      UpdateWindowMonitorAndDpiInfoHelper(ShadowWindow, a2, v8, v9);
-      v10 = *((_QWORD *)ShadowWindow + 5);
-      *(_DWORD *)(v10 + 232) = *(_DWORD *)(v10 + 232) & 0xFFFFFBFF | ((unsigned __int8)ShouldUseLogPixelsForWindowMetrics(ShadowWindow) << 10);
-      v11 = IsChildWindowDpiBoundary(ShadowWindow);
-      v12 = *((_QWORD *)ShadowWindow + 5);
-      if ( v11 )
+      UpdateWindowMonitorAndDpiInfoHelper(ShadowWindow, a2);
+      v9 = *((_QWORD *)ShadowWindow + 5);
+      *(_DWORD *)(v9 + 232) = *(_DWORD *)(v9 + 232) & 0xFFFFFBFF | ((unsigned __int8)ShouldUseLogPixelsForWindowMetrics(ShadowWindow) << 10);
+      v10 = IsChildWindowDpiBoundary(ShadowWindow);
+      v11 = *((_QWORD *)ShadowWindow + 5);
+      if ( v10 )
       {
-        if ( (*(_BYTE *)(v12 + 26) & 8) == 0 )
+        if ( (*(_BYTE *)(v11 + 26) & 8) == 0 )
         {
           ComposeWindow(ShadowWindow, 1);
         }
       }
-      else if ( (*(_DWORD *)(v12 + 232) & 2) != 0 )
+      else if ( (*(_DWORD *)(v11 + 232) & 2) != 0 )
       {
         if ( IsChildWindowCoordinateSpaceBoundary(ShadowWindow) )
         {
           ComposeWindow(ShadowWindow, 2);
           if ( GetTopLevelWindow((__int64)ShadowWindow) )
           {
-            AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v25, v22, v23, v24);
+            AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v18, v17);
             xxxInternalInvalidate(*((struct tagWND **)ShadowWindow + 13), (HRGN)1, 0x485u);
-            AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v25);
+            AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v18);
           }
         }
       }
-      if ( !IsTopLevelWindow((__int64)ShadowWindow) && !v11 )
+      if ( !IsTopLevelWindow((__int64)ShadowWindow) && !v10 )
       {
         break;
       }
@@ -110,19 +99,19 @@ void __fastcall UpdateWindowMonitor(struct tagWND *ShadowWindow, struct tagMONIT
           {
             if ( (*(_DWORD *)(**(_QWORD **)(*((_QWORD *)PtiCurrent() + 61) + 8LL) + 64LL) & 1) != 0 )
             {
-              v16 = *((_QWORD *)ShadowWindow + 5);
-              if ( (*(_DWORD *)(v16 + 288) & 0x4000000F) == 0x40000000
-                && (*(_BYTE *)(v16 + 27) & 0x20) != 0
-                && (*(_BYTE *)(v16 + 26) & 0x20) == 0 )
+              v13 = *((_QWORD *)ShadowWindow + 5);
+              if ( (*(_DWORD *)(v13 + 288) & 0x4000000F) == 0x40000000
+                && (*(_BYTE *)(v13 + 27) & 0x20) != 0
+                && (*(_BYTE *)(v13 + 26) & 0x20) == 0 )
               {
                 GreLockVisRgn();
-                v17 = RecreateRedirectionBitmap((struct _POINTL **)ShadowWindow, 0, 0, 0, 0, 0LL);
-                GreUnlockVisRgn(v18);
-                if ( v17 >= 0 )
+                v14 = RecreateRedirectionBitmap((struct _POINTL **)ShadowWindow, 0, 0, 0, 0, 0LL);
+                GreUnlockVisRgn(v15);
+                if ( v14 >= 0 )
                 {
-                  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v26, v19, v20, v21);
+                  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v19, v16);
                   xxxInternalInvalidate(ShadowWindow, (HRGN)1, 0x85u);
-                  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v26);
+                  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v19);
                 }
               }
             }
@@ -133,7 +122,7 @@ void __fastcall UpdateWindowMonitor(struct tagWND *ShadowWindow, struct tagMONIT
       UpdateTopLevelWindowDPITransform(ShadowWindow, (__int64)a2);
       if ( (*(_BYTE *)(*(_QWORD *)(*((_QWORD *)ShadowWindow + 17) + 8LL) + 10LL) & 2) != 0 )
       {
-        ShadowWindow = FindShadowWindow(ShadowWindow, v13, v14, v15);
+        ShadowWindow = FindShadowWindow(ShadowWindow, v12);
         if ( ShadowWindow )
         {
           continue;

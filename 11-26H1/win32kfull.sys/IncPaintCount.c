@@ -13,8 +13,6 @@ int __fastcall IncPaintCount(__int64 a1)
   __int64 v3; // rax
   __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // r9
 
   v1 = *(_QWORD *)(a1 + 16);
   v2 = *(_DWORD *)(v1 + 632);
@@ -28,7 +26,7 @@ int __fastcall IncPaintCount(__int64 a1)
     {
       _InterlockedOr((volatile signed __int32 *)(*(_QWORD *)(v1 + 480) + 8LL), 0x20u);
       _InterlockedOr((volatile signed __int32 *)(*(_QWORD *)(v1 + 480) + 4LL), 0x20u);
-      W32GetUserSessionState(v5, v4, v6, v7);
+      W32GetUserSessionState(v5, v4);
       v3 = *(_QWORD *)(v1 + 480);
       if ( (*(_DWORD *)(v3 + 16) & 0x20) != 0 )
       {

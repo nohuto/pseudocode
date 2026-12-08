@@ -71,6 +71,6 @@ NTSTATUS __stdcall IoGetDeviceObjectPointer(
     }
     ZwClose(Handle);
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v8;
 }

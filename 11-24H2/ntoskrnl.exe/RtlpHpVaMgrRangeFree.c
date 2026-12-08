@@ -31,7 +31,7 @@ __int64 __fastcall RtlpHpVaMgrRangeFree(__int64 a1, __int64 a2)
   v5 = result;
   if ( result )
   {
-    return MmFreePoolMemory(&v6, (ULONG_PTR *)&v5, 0x8000LL);
+    return MmFreePoolMemory(&v6, (ULONG_PTR *)&v5);
   }
   return result;
 }

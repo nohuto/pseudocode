@@ -79,7 +79,7 @@ __int64 __fastcall HalpIommuUnblockDevice(__int128 *Src, void *a2, __int64 **a3)
     {
       goto LABEL_28;
     }
-    v17 = KeAbPreAcquire((__int64)&HalpDeviceBlockUnblockPushLock, 0LL, 0LL);
+    v17 = KeAbPreAcquire((__int64)&HalpDeviceBlockUnblockPushLock, 0LL);
     v18 = v17;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&HalpDeviceBlockUnblockPushLock, 0LL) )
     {

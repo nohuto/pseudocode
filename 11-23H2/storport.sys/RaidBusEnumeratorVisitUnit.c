@@ -117,12 +117,9 @@ LABEL_23:
           v8 = *a1 + 336;
           v28 = v21 + 88;
           *(_QWORD *)&v25[0] = 0x7800000002LL;
-          v5 = RaCallMiniportUnitControl(v8, 11LL, (__int64)v25);
+          v5 = RaCallMiniportUnitControl(v8);
           if ( v5 >= 0
-            || (v16 = *a1 + 336,
-                *(_QWORD *)&v25[0] = 0x6C00000001LL,
-                v5 = RaCallMiniportUnitControl(v16, 11LL, (__int64)v25),
-                v5 >= 0) )
+            || (v16 = *a1 + 336, *(_QWORD *)&v25[0] = 0x6C00000001LL, v5 = RaCallMiniportUnitControl(v16), v5 >= 0) )
           {
             Pool = RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x6CuLL, 0x32316152u, *(void **)(*a1 + 8));
             v24 = Pool;

@@ -35,32 +35,29 @@ __int64 __fastcall MiDeleteSlabEntriesForIdentity(__int64 a1, __int64 a2, char a
   __int64 v20; // r8
   __int64 v21; // rdi
   __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  __int64 v25; // rdx
-  int v27; // [rsp+20h] [rbp-48h]
-  char v28; // [rsp+78h] [rbp+10h]
-  int v29; // [rsp+80h] [rbp+18h]
-  int v30; // [rsp+88h] [rbp+20h]
+  int v24; // [rsp+20h] [rbp-48h]
+  char v25; // [rsp+78h] [rbp+10h]
+  int v26; // [rsp+80h] [rbp+18h]
+  int v27; // [rsp+88h] [rbp+20h]
 
   v3 = (LONG *)(a2 + 16);
   v5 = 0;
   v6 = 0LL;
-  v29 = 0;
+  v26 = 0;
   v8 = (LONG *)(a2 + 16);
-  v27 = MiPageSizes[((unsigned __int64)*(unsigned __int16 *)(a2 + 136) >> 3) & 3];
+  v24 = MiPageSizes[((unsigned __int64)*(unsigned __int16 *)(a2 + 136) >> 3) & 3];
   if ( (a3 & 1) != 0 )
   {
     v9 = 17;
-    v30 = 1;
-    v28 = 17;
+    v27 = 1;
+    v25 = 17;
     ExAcquireSpinLockExclusiveAtDpcLevel(v8);
   }
   else
   {
-    v30 = 0;
+    v27 = 0;
     v9 = ExAcquireSpinLockExclusive(v8);
-    v28 = v9;
+    v25 = v9;
   }
   v10 = *(_QWORD *)(a2 + 8);
   if ( (v10 & 1) != 0 )
@@ -109,29 +106,29 @@ __int64 __fastcall MiDeleteSlabEntriesForIdentity(__int64 a1, __int64 a2, char a
       {
         goto LABEL_22;
       }
-      if ( *((_DWORD *)v15 + 21) == v27 )
+      if ( *((_DWORD *)v15 + 21) == v24 )
       {
         break;
       }
-      if ( v30 )
+      if ( v27 )
       {
         ExReleaseSpinLockExclusiveFromDpcLevel(v3);
         v19 = MiUnlinkTransitionSlabPages(v18, v14);
         LOBYTE(v20) = -1;
         v21 = v19;
         MiChangeSlabEntryIdentity(a2, v14, v20);
-        MiRelinkTransitionSlabPages(v21, v22, v23, v24);
+        MiRelinkTransitionSlabPages(v21);
         ExAcquireSpinLockExclusiveAtDpcLevel(v3);
 LABEL_22:
-        v5 = v29;
+        v5 = v26;
         goto LABEL_23;
       }
       v5 = 1;
-      v29 = 1;
+      v26 = 1;
 LABEL_23:
       if ( !v11 )
       {
-        v9 = v28;
+        v9 = v25;
         goto LABEL_25;
       }
     }
@@ -144,9 +141,9 @@ LABEL_25:
   ExReleaseSpinLockExclusiveFromDpcLevel(v3);
   while ( v6 )
   {
-    v25 = (__int64)v6;
+    v22 = (__int64)v6;
     v6 = (_QWORD *)*v6;
-    MiFreeSlabEntry(a2, v25);
+    MiFreeSlabEntry(a2, v22);
   }
   if ( v9 != 17 )
   {

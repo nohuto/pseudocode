@@ -37,7 +37,6 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<CEnd
 
   v8 = std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring>(
          (__int64)a1,
-         a3,
          a3);
   std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>>>,0>>::_Find_last<std::wstring>(
     a1,

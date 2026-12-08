@@ -94,40 +94,38 @@ __int64 __fastcall HMAllocObjectEx(__int64 a1, __int64 a2, unsigned __int8 a3, u
   __int64 v66; // r9
   __int64 v67; // rdi
   __int64 CurrentProcess; // rax
-  unsigned int ProcessSessionId; // eax
-  __int64 v70; // rdx
   int EtwUserHandleType; // eax
-  __int64 v72; // rcx
+  __int64 v70; // rcx
+  __int64 v71; // r8
+  int (*v72)(void); // rax
   __int64 v73; // r8
-  int (*v74)(void); // rax
-  __int64 v75; // r8
-  __int64 v76; // r9
-  unsigned int v77; // r12d
-  __int64 (__fastcall *v78)(__int64, _QWORD, _QWORD); // rax
-  __int64 v79; // rax
-  void *v80; // r12
-  __int64 v81; // rcx
-  PVOID v82; // rax
-  __int64 v83; // rdx
-  __int64 v84; // rcx
-  unsigned int v85; // eax
-  __int64 v86; // r9
-  __int64 v87; // rax
-  ULONG v88; // ecx
-  _QWORD *v89; // rax
-  _DWORD *v90; // rdx
+  __int64 v74; // r9
+  unsigned int v75; // r12d
+  __int64 (__fastcall *v76)(__int64, _QWORD, _QWORD); // rax
+  __int64 v77; // rax
+  void *v78; // r12
+  __int64 v79; // rcx
+  PVOID v80; // rax
+  __int64 v81; // rdx
+  __int64 v82; // rcx
+  unsigned int v83; // eax
+  __int64 v84; // r9
+  __int64 v85; // rax
+  ULONG v86; // ecx
+  _QWORD *v87; // rax
+  _DWORD *v88; // rdx
   unsigned __int64 i; // rax
-  BOOL v92; // [rsp+40h] [rbp-F8h]
-  __int64 v93; // [rsp+48h] [rbp-F0h]
-  __int64 v94; // [rsp+48h] [rbp-F0h]
-  __int64 v95; // [rsp+50h] [rbp-E8h]
+  BOOL v90; // [rsp+40h] [rbp-F8h]
+  __int64 v91; // [rsp+48h] [rbp-F0h]
+  __int64 v92; // [rsp+48h] [rbp-F0h]
+  __int64 v93; // [rsp+50h] [rbp-E8h]
   __m128i BackTrace[10]; // [rsp+60h] [rbp-D8h] BYREF
   ULONG Tag; // [rsp+150h] [rbp+18h]
   char Taga; // [rsp+150h] [rbp+18h]
 
   v5 = a3;
-  v95 = 0LL;
-  v92 = 0;
+  v93 = 0LL;
+  v90 = 0;
   v8 = *(_ERESOURCE **)(W32GetUserSessionState(a1, a2) + 43536);
   if ( !*(_DWORD *)(W32GetUserSessionState(v10, v9) + 20944)
     && (unsigned int)GET_USERCRIT_DISPOSITION() != 2
@@ -145,7 +143,7 @@ __int64 __fastcall HMAllocObjectEx(__int64 a1, __int64 a2, unsigned __int8 a3, u
       return 0LL;
     }
     v12 = *(_QWORD *)(a1 + 464);
-    v95 = v12;
+    v93 = v12;
     if ( *(_DWORD *)(v12 + 68) >= gUserProcessHandleQuota )
     {
       goto LABEL_57;
@@ -181,36 +179,36 @@ LABEL_57:
   if ( (v14 & 0x10) != 0 && a2 )
   {
     v23 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v16, v15, v18, v19) + 48);
-    v74 = *(int (**)(void))(v23 + 2952);
-    if ( v74 && v74() >= 0 )
+    v72 = *(int (**)(void))(v23 + 2952);
+    if ( v72 && v72() >= 0 )
     {
       Pool2 = (__int64)HMAllocateUserOrIsolatedType(a4, v14, v5);
       if ( Pool2 )
       {
-        v77 = *(_DWORD *)((char *)&gahti + v13 + 16);
-        v78 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(
+        v75 = *(_DWORD *)((char *)&gahti + v13 + 16);
+        v76 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(
                                                                                 v23,
                                                                                 v22,
-                                                                                v75,
-                                                                                v76)
+                                                                                v73,
+                                                                                v74)
                                                                             + 48)
                                                                 + 2960LL);
-        if ( v78 )
+        if ( v76 )
         {
-          v79 = v78(a2, v77, ((_DWORD)v5 << 16) | 5u);
-          *(_QWORD *)(Pool2 + 40) = v79;
-          if ( v79 )
+          v77 = v76(a2, v75, ((_DWORD)v5 << 16) | 5u);
+          *(_QWORD *)(Pool2 + 40) = v77;
+          if ( v77 )
           {
-            v80 = *(void **)(Pool2 + 24);
+            v78 = *(void **)(Pool2 + 24);
             ObfReferenceObject((PVOID)a2);
             *(_QWORD *)(Pool2 + 24) = a2;
-            if ( v80 )
+            if ( v78 )
             {
-              ObfDereferenceObject(v80);
+              ObfDereferenceObject(v78);
             }
-            v81 = *(_QWORD *)(Pool2 + 40);
+            v79 = *(_QWORD *)(Pool2 + 40);
             *(_QWORD *)(Pool2 + 32) = Pool2;
-            v23 = v81 - *(_QWORD *)(a2 + 136);
+            v23 = v79 - *(_QWORD *)(a2 + 136);
             *(_QWORD *)(Pool2 + 48) = v23;
             goto LABEL_26;
           }
@@ -232,7 +230,7 @@ LABEL_57:
   }
   if ( (v14 & 0x40) == 0 )
   {
-    v92 = !a2 && (v14 & 0x20) != 0;
+    v90 = !a2 && (v14 & 0x20) != 0;
     if ( (v14 & 0x200) != 0 )
     {
       Pool2 = (__int64)HMAllocateIsolatedType(v5);
@@ -273,7 +271,7 @@ LABEL_57:
       }
       else if ( v25 == 2 )
       {
-        v88 = Tag;
+        v86 = Tag;
         if ( (Tag & *(_DWORD *)(v24 + 80)) != Tag )
         {
 LABEL_97:
@@ -286,19 +284,19 @@ LABEL_18:
           }
           goto LABEL_20;
         }
-        v90 = (_DWORD *)(v24 + 48);
+        v88 = (_DWORD *)(v24 + 48);
         for ( i = 0LL; ; ++i )
         {
-          v94 = i;
+          v92 = i;
           if ( i >= *(unsigned int *)(v24 + 84) )
           {
             goto LABEL_97;
           }
-          if ( *v90 == Tag )
+          if ( *v88 == Tag )
           {
             break;
           }
-          ++v90;
+          ++v88;
         }
         Taga = 0;
         if ( a4 < 0x1000uLL || (a4 & 0xFFF) != 0 )
@@ -306,7 +304,7 @@ LABEL_18:
           Taga = 1;
           v21 = a4 + 16LL;
         }
-        Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_PAGED, v21, v88);
+        Pool2 = (__int64)ExAllocatePool2(POOL_FLAG_PAGED, v21, v86);
         if ( Pool2 )
         {
           _InterlockedIncrement64((volatile signed __int64 *)(v24 + 128));
@@ -317,7 +315,7 @@ LABEL_18:
             if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<1>(
                    v24,
                    (unsigned __int64 *)Pool2,
-                   v94,
+                   v92,
                    BackTrace) )
             {
               Pool2 += 16LL;
@@ -327,7 +325,7 @@ LABEL_18:
           else if ( NSInstrumentation::CLeakTrackingAllocator::AssociateAllocationWithBacktrace<0>(
                       v24,
                       Pool2,
-                      v94,
+                      v92,
                       BackTrace) )
           {
             goto LABEL_20;
@@ -345,9 +343,9 @@ LABEL_20:
     }
     if ( (_BYTE)v5 == 1 )
     {
-      v87 = Win32AllocPoolWithQuotaZInitImpl(v23, 0x168uLL, 1685549909LL);
-      *(_QWORD *)(Pool2 + 40) = v87;
-      if ( !v87 )
+      v85 = Win32AllocPoolWithQuotaZInitImpl(v23, 0x168uLL, 1685549909LL);
+      *(_QWORD *)(Pool2 + 40) = v85;
+      if ( !v85 )
       {
         HMFreeUserOrIsolatedType(v14, 1LL, (char *)Pool2);
         Pool2 = 0LL;
@@ -369,13 +367,13 @@ LABEL_21:
   }
   if ( !*(_DWORD *)((char *)&gahti + v13 + 16) )
   {
-    v89 = SharedAlloc(a4, v15);
-    Pool2 = (__int64)v89;
-    if ( v89 )
+    v87 = SharedAlloc(a4, v15);
+    Pool2 = (__int64)v87;
+    if ( v87 )
     {
-      v89[3] = 0LL;
-      v89[4] = 0LL;
-      v23 = (__int64)v89 - *(_QWORD *)(W32GetUserSessionState(v23, v22) + 21048);
+      v87[3] = 0LL;
+      v87[4] = 0LL;
+      v23 = (__int64)v87 - *(_QWORD *)(W32GetUserSessionState(v23, v22) + 21048);
       *(_QWORD *)(Pool2 + 48) = v23;
       *(_QWORD *)(Pool2 + 40) = 0LL;
       goto LABEL_26;
@@ -387,9 +385,9 @@ LABEL_21:
   {
     goto LABEL_25;
   }
-  v82 = SharedAlloc(*(unsigned int *)((char *)&gahti + v13 + 16), v22);
-  *(_QWORD *)(Pool2 + 40) = v82;
-  if ( !v82 )
+  v80 = SharedAlloc(*(unsigned int *)((char *)&gahti + v13 + 16), v22);
+  *(_QWORD *)(Pool2 + 40) = v80;
+  if ( !v80 )
   {
     GreDeleteFastMutex((char *)Pool2);
     UserSetLastError(8);
@@ -397,19 +395,19 @@ LABEL_21:
   }
   *(_QWORD *)(Pool2 + 24) = 0LL;
   *(_QWORD *)(Pool2 + 32) = 0LL;
-  v23 = *(_QWORD *)(W32GetUserSessionState(v84, v83) + 21048);
+  v23 = *(_QWORD *)(W32GetUserSessionState(v82, v81) + 21048);
   *(_QWORD *)(Pool2 + 48) = *(_QWORD *)(Pool2 + 40) - v23;
 LABEL_26:
   v29 = *v20;
-  v93 = *v20;
+  v91 = *v20;
   v30 = *(_QWORD *)(W32GetUserSessionState(v23, v22) + 21072) + 32 * v29;
   v33 = W32GetUserSessionState(v32, v31);
   v34 = 5 * v29;
   v35 = (__int64 *)(*(_QWORD *)(v33 + 21016) + 40 * v29);
   *v20 = *v35;
-  if ( (unsigned int)v93 > *(_DWORD *)(W32GetUserSessionState(v34, v36) + 21000) )
+  if ( (unsigned int)v91 > *(_DWORD *)(W32GetUserSessionState(v34, v36) + 21000) )
   {
-    *(_DWORD *)(W32GetUserSessionState(v38, v37) + 21000) = v93;
+    *(_DWORD *)(W32GetUserSessionState(v38, v37) + 21000) = v91;
   }
   *(_BYTE *)(v30 + 24) = v5;
   v35[3] = 0LL;
@@ -429,7 +427,7 @@ LABEL_26:
   {
     *(_QWORD *)v30 = 0LL;
   }
-  if ( v92 )
+  if ( v90 )
   {
     *(_BYTE *)(v30 + 25) |= 0x40u;
   }
@@ -456,10 +454,10 @@ LABEL_26:
   v39 = W32GetUserSessionState(v38, v37);
   v42 = *(unsigned int *)(W32GetUserSessionState(v41, v40) + 21080);
   v43 = *(_QWORD *)(v39 + 21072);
-  v44 = v93 * v42;
+  v44 = v91 * v42;
   v45 = *(unsigned __int16 *)(v44 + v43 + 26);
   LOBYTE(v43) = *(_BYTE *)(v44 + v43 + 25);
-  v46 = v93 | (v45 << 16);
+  v46 = v91 | (v45 << 16);
   v47 = v46 | 0x80000000;
   if ( (v43 & 0x80u) == 0LL )
   {
@@ -473,16 +471,16 @@ LABEL_26:
     *v49 = v48;
     v49[1] = *(_QWORD *)(Pool2 + 48);
   }
-  if ( v95 )
+  if ( v93 )
   {
-    v50 = *(_DWORD *)(v95 + 68) + 1;
-    *(_DWORD *)(v95 + 68) = v50;
-    if ( v50 > *(_DWORD *)(v95 + 72) )
+    v50 = *(_DWORD *)(v93 + 68) + 1;
+    *(_DWORD *)(v93 + 68) = v50;
+    if ( v50 > *(_DWORD *)(v93 + 72) )
     {
-      *(_DWORD *)(v95 + 72) = v50;
+      *(_DWORD *)(v93 + 72) = v50;
     }
   }
-  v51 = W32GetUserSessionState(v95, v48);
+  v51 = W32GetUserSessionState(v93, v48);
   ++*(_DWORD *)(v51 + 21004);
   v54 = *(_DWORD *)(W32GetUserSessionState(v53, v52) + 21004);
   if ( v54 > *(_DWORD *)(W32GetUserSessionState(v56, v55) + 21008) )
@@ -497,22 +495,22 @@ LABEL_26:
     if ( (Microsoft_Windows_Win32kEnableBits & 0x10000000000LL) != 0 )
     {
       CurrentProcess = PsGetCurrentProcess(v63, v62, v65, v66);
-      ProcessSessionId = PsGetProcessSessionIdEx(CurrentProcess);
-      EtwUserHandleType = GetEtwUserHandleType(v5, v70, ProcessSessionId);
+      PsGetProcessSessionIdEx(CurrentProcess);
+      EtwUserHandleType = GetEtwUserHandleType(v5);
       McTemplateK0pqqq_EtwWriteTransfer(
-        v72,
+        v70,
         &UserCreateHandle,
-        v73,
+        v71,
         v67,
         EtwUserHandleType,
-        v73,
+        v71,
         ProcessId & 0xFFFFFFFC);
     }
   }
   else
   {
-    v85 = GetEtwUserHandleType(v5);
-    EtwTraceUserCreateHandle(*(_QWORD *)Pool2, v85, 0LL, v86);
+    v83 = GetEtwUserHandleType(v5);
+    EtwTraceUserCreateHandle(*(_QWORD *)Pool2, v83, 0LL, v84);
   }
   result = *v35;
   v35[2] = 0LL;

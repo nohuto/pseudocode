@@ -20,11 +20,10 @@ __int64 __fastcall FullScreenPositioner::SetViewStateForDesiredAppState(
   int v5; // eax
   unsigned int v6; // ebx
   __int64 v7; // rdx
-  __int64 v8; // r8
-  int v9; // ebx
-  __int64 v10; // r9
-  __int64 v11; // rdx
-  int v12; // eax
+  int v8; // ebx
+  __int64 v9; // r9
+  __int64 v10; // rdx
+  int v11; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   void *ppvOut; // [rsp+58h] [rbp+20h] BYREF
 
@@ -40,33 +39,32 @@ __int64 __fastcall FullScreenPositioner::SetViewStateForDesiredAppState(
         (const char *)0x8000FFFFLL);
       return v6;
     }
-    v8 = -a3;
-    v9 = ((_DWORD)v8 != 0) + 1;
-    Microsoft::WRL::Details::Make<ApplicationViewOperation,>((__int64 *)&ppvOut, a2, v8);
+    v8 = (a3 != 0) + 1;
+    Microsoft::WRL::Details::Make<ApplicationViewOperation,>((__int64 *)&ppvOut);
     if ( ppvOut )
     {
-      *((_DWORD *)ppvOut + 18) = v9;
-      v12 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*a2)[40])(a2);
-      v6 = v12;
-      if ( v12 >= 0 )
+      *((_DWORD *)ppvOut + 18) = v8;
+      v11 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*a2)[40])(a2);
+      v6 = v11;
+      if ( v11 >= 0 )
       {
         v6 = 0;
         goto LABEL_17;
       }
-      v10 = (unsigned int)v12;
-      v11 = 921LL;
+      v9 = (unsigned int)v11;
+      v10 = 921LL;
     }
     else
     {
       v6 = -2147024882;
-      v10 = 2147942414LL;
-      v11 = 919LL;
+      v9 = 2147942414LL;
+      v10 = 919LL;
     }
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v11,
+      v10,
       (__int64)"pcshell\\twinui\\fullscreen\\lib\\fullscreenpositioner.cpp",
-      (const char *)v10);
+      (const char *)v9);
 LABEL_17:
     Microsoft::WRL::ComPtr<ApplicationViewOperation>::InternalRelease((__int64 *)&ppvOut);
     return v6;

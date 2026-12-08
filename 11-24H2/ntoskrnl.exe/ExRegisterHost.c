@@ -35,12 +35,10 @@ __int64 __fastcall ExRegisterHost(_QWORD *a1, __int64 a2, __int64 a3)
   char *PoolWithTag; // rdi
   struct _KTHREAD *CurrentThread; // rax
   __int64 *v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  signed __int8 v12; // cf
-  __int64 *v13; // rbp
+  signed __int8 v10; // cf
+  __int64 *v11; // rbp
   volatile signed __int64 *Host; // rbp
-  _QWORD *v15; // rax
+  _QWORD *v13; // rax
 
   v5 = 0;
   PoolWithTag = (char *)ExAllocatePoolWithTag(
@@ -63,18 +61,18 @@ __int64 __fastcall ExRegisterHost(_QWORD *a1, __int64 a2, __int64 a3)
   *((_QWORD *)PoolWithTag + 9) = *(_QWORD *)(a3 + 32);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire((__int64)&ExpHostListLock, 0LL, 0LL);
-  v12 = _interlockedbittestandset64((volatile signed __int32 *)&ExpHostListLock, 0LL);
-  v13 = v9;
-  if ( v12 )
+  v9 = KeAbPreAcquire((__int64)&ExpHostListLock, 0LL);
+  v10 = _interlockedbittestandset64((volatile signed __int32 *)&ExpHostListLock, 0LL);
+  v11 = v9;
+  if ( v10 )
   {
     ExfAcquirePushLockExclusiveEx(&ExpHostListLock, (char *)v9, (__int64)&ExpHostListLock);
   }
-  if ( v13 )
+  if ( v11 )
   {
-    *((_BYTE *)v13 + 10) = 1;
+    *((_BYTE *)v11 + 10) = 1;
   }
-  Host = (volatile signed __int64 *)ExpFindHost(*(_WORD *)a3, v10, v11);
+  Host = (volatile signed __int64 *)ExpFindHost(*(_WORD *)a3);
   if ( Host )
   {
     v5 = -1073741771;
@@ -83,14 +81,14 @@ __int64 __fastcall ExRegisterHost(_QWORD *a1, __int64 a2, __int64 a3)
   }
   else
   {
-    v15 = (_QWORD *)qword_140FDB040;
+    v13 = (_QWORD *)qword_140FDB040;
     if ( *(__int64 **)qword_140FDB040 != &ExpHostList )
     {
       __fastfail(3u);
     }
     *(_QWORD *)PoolWithTag = &ExpHostList;
-    *((_QWORD *)PoolWithTag + 1) = v15;
-    *v15 = PoolWithTag;
+    *((_QWORD *)PoolWithTag + 1) = v13;
+    *v13 = PoolWithTag;
     qword_140FDB040 = (__int64)PoolWithTag;
     *a1 = PoolWithTag;
   }

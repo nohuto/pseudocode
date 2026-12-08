@@ -30,7 +30,7 @@ __int64 __fastcall CreateKModule(unsigned int *a1, __int64 *a2)
     if ( !ModuleParameters )
     {
       PoolWithTag = ExAllocatePoolWithTag(PagedPool, 0x90uLL, 'biLN');
-      if ( PoolWithTag && (v6 = KModule::KModule((__int64)PoolWithTag, a1, (__int64)v9)) != 0 )
+      if ( PoolWithTag && (v6 = KModule::KModule((__int64)PoolWithTag, a1)) != 0 )
       {
         *a2 = v6;
         ModuleParameters = 0;

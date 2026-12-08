@@ -53,8 +53,8 @@ void __fastcall KiForceParkDutyCycleDpcCallback(__int64 a1, struct _KPRCB *a2)
     if ( DpcTransition == KiForceParkDutyCycleTransitionDisarm )
     {
       KiReleasePrcbLocksForIsolationUnit(&v14);
-      KeCancelTimer2((__int64)&ForceParkDutyCycleData->StartSingleDutyCycleTimer, 0LL);
-      KeCancelTimer2((__int64)&ForceParkDutyCycleData->StopSingleDutyCycleTimer, 0LL);
+      KeCancelTimer2((__int64)&ForceParkDutyCycleData->StartSingleDutyCycleTimer);
+      KeCancelTimer2((__int64)&ForceParkDutyCycleData->StopSingleDutyCycleTimer);
     }
     goto LABEL_20;
   }

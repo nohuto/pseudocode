@@ -44,7 +44,7 @@ __int64 __fastcall CmpKeyEnumStackStartFromKcbStack(__int16 *a1, __int64 a2, __i
     v8 = (_OWORD *)(v9 + 32);
   }
   while ( v10 != 1 );
-  started = CmpStartKeyNodeStack((__int64)&v23, *(_WORD *)(a2 + 2), 0LL, v8);
+  started = CmpStartKeyNodeStack((__int64)&v23, *(_WORD *)(a2 + 2));
   if ( started >= 0 )
   {
     v12 = *(__int16 *)(a2 + 2);

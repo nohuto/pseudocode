@@ -357,7 +357,7 @@ LABEL_36:
   {
     NtClose(EventHandle);
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   PsSetCurrentThreadPrefetching(0);
   KiUnstackDetachProcess((__int64)v57, 0);
   ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)v1);

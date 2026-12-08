@@ -66,8 +66,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<TouchpadVolumeGest
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ITouchpadGesture>::CanCastTo(
                       v3 + 8,
-                      v6,
-                      (__int64)a1);
+                      v6);
         if ( CanCastTo < 0 )
         {
           goto LABEL_10;

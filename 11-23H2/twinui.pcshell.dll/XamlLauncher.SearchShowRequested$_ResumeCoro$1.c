@@ -47,14 +47,13 @@ void __fastcall XamlLauncher::SearchShowRequested__ResumeCoro_1(char *a1)
   winrt::hstring *v13; // rax
   HSTRING Reserved1; // rdx
   int v15; // eax
-  __int64 v16; // rdx
-  int v17; // [rsp+20h] [rbp-B8h]
+  int v16; // [rsp+20h] [rbp-B8h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+0h]
 
   try
   {
-    LOWORD(v17) = *((_WORD *)a1 + 4);
-    switch ( (__int16)v17 )
+    LOWORD(v16) = *((_WORD *)a1 + 4);
+    switch ( (__int16)v16 )
     {
       case -1:
       case 3:
@@ -72,7 +71,7 @@ void __fastcall XamlLauncher::SearchShowRequested__ResumeCoro_1(char *a1)
                (__int64)(a1 + 40),
                (__int64 *)(v2 + 496));
         *((_QWORD *)a1 + 4) = v4;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v4) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -137,15 +136,12 @@ LABEL_6:
             2027LL,
             (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
             (const char *)(unsigned int)v15,
-            v17);
+            v16);
         }
         *((_QWORD *)a1 + 19) = 0LL;
         winrt::hstring::~hstring((volatile signed __int32 **)a1 + 22);
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 168));
-        LOBYTE(v16) = 1;
-        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          v5,
-          v16);
+        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(v5);
         winrt::impl::consume_Windows_Foundation_IDeferral<winrt::Windows::Foundation::IDeferral>::Complete((_QWORD *)a1 + 2);
         winrt::com_ptr<XamlLauncher>::release_ref((volatile signed __int32 **)a1 + 3);
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 16));

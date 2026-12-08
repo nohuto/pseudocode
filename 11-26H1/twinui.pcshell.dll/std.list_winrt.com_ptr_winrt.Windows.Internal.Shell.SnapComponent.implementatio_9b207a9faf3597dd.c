@@ -22,34 +22,32 @@ void __fastcall std::list<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapCo
   __int64 v7; // r8
   __int64 v8; // rcx
   _QWORD *v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // [rsp+20h] [rbp-30h] BYREF
-  __int64 v13; // [rsp+28h] [rbp-28h]
-  _QWORD *v14; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v15; // [rsp+38h] [rbp-18h]
-  __int128 v16; // [rsp+40h] [rbp-10h]
+  __int64 v10; // [rsp+20h] [rbp-30h] BYREF
+  __int64 v11; // [rsp+28h] [rbp-28h]
+  _QWORD *v12; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v13; // [rsp+38h] [rbp-18h]
+  __int128 v14; // [rsp+40h] [rbp-10h]
 
-  v14 = a1;
-  v15 = 0LL;
-  v16 = 0LL;
+  v12 = a1;
+  v13 = 0LL;
+  v14 = 0LL;
   std::_List_node_insert_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>::_Append_range_unchecked<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>>>,std::_Iterator_base0>,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>>>,std::_Iterator_base0>>(
-    (__int64 *)&v14,
+    (__int64 *)&v12,
     a2,
     a3);
-  v12 = (__int64)v14;
-  v13 = 0LL;
+  v10 = (__int64)v12;
+  v11 = 0LL;
   size_of = std::_Get_size_of_n<24>(1uLL);
   v5 = std::_Allocate<16,std::_Default_allocate_traits>(size_of);
   v6 = v5;
-  v7 = v15;
-  v15 = 0LL;
+  v7 = v13;
+  v13 = 0LL;
   if ( v7 )
   {
-    v8 = *((_QWORD *)&v16 + 1);
-    *v5 = *((_QWORD *)&v16 + 1);
-    v9 = (_QWORD *)v16;
-    v6[1] = v16;
+    v8 = *((_QWORD *)&v14 + 1);
+    *v5 = *((_QWORD *)&v14 + 1);
+    v9 = (_QWORD *)v14;
+    v6[1] = v14;
     *(_QWORD *)(v8 + 8) = v6;
     *v9 = v6;
   }
@@ -59,11 +57,8 @@ void __fastcall std::list<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapCo
     v5[1] = v5;
   }
   a1[1] = v7;
-  v13 = 0LL;
+  v11 = 0LL;
   *a1 = v6;
-  std::_Alloc_construct_ptr<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<UwpWindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<UwpWindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>((__int64)&v12);
-  std::_List_node_insert_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>::~_List_node_insert_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>(
-    (__int64)&v14,
-    v10,
-    v11);
+  std::_Alloc_construct_ptr<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<UwpWindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_List_node<wil::com_ptr_t<CRefCountedObject<UwpWindowEventDispatcher::PendingActivationData>,wil::err_exception_policy>,void *>>>((__int64)&v10);
+  std::_List_node_insert_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>::~_List_node_insert_op2<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>((__int64)&v12);
 }

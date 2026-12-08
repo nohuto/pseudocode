@@ -14,11 +14,9 @@
 char __fastcall UDwmTrace::IsEnabled(__int64 a1)
 {
   __int64 *v1; // rax
-  __int64 v2; // rdx
-  __int64 v3; // r8
 
   v1 = wil::details::static_lazy<UDwmTrace>::get(
          a1,
          (void (__cdecl *)())_lambda_87e3050d7bd177bdce03acb9ca29079f_::_lambda_invoker_cdecl_);
-  return wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v1, v2, v3);
+  return wil::TraceLoggingProvider::IsEnabled_((wil::TraceLoggingProvider *)v1);
 }

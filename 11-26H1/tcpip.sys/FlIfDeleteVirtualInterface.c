@@ -23,15 +23,14 @@ __int64 __fastcall FlIfDeleteVirtualInterface(__int64 a1, int a2, int a3, unsign
   NET_IFINDEX v14; // r12d
   char v15; // r14
   __int64 v16; // r8
-  __int64 v17; // r8
-  _QWORD *v18; // rcx
-  void **v19; // rax
-  __int64 v21; // [rsp+28h] [rbp-90h]
-  __int64 v22; // [rsp+38h] [rbp-80h]
-  int v23; // [rsp+60h] [rbp-58h]
-  __int128 v24; // [rsp+68h] [rbp-50h] BYREF
+  _QWORD *v17; // rcx
+  void **v18; // rax
+  __int64 v20; // [rsp+28h] [rbp-90h]
+  __int64 v21; // [rsp+38h] [rbp-80h]
+  int v22; // [rsp+60h] [rbp-58h]
+  __int128 v23; // [rsp+68h] [rbp-50h] BYREF
 
-  v24 = 0LL;
+  v23 = 0LL;
   v5 = a4;
   KeEnterCriticalRegion();
   ExAcquireResourceExclusiveLite(&Resource, 1u);
@@ -70,7 +69,7 @@ LABEL_32:
   v13 = VirtualInterfaceUnderLock + 78;
 LABEL_7:
   v14 = *((_DWORD *)VirtualInterfaceUnderLock + 20);
-  v23 = *((_DWORD *)VirtualInterfaceUnderLock + 17);
+  v22 = *((_DWORD *)VirtualInterfaceUnderLock + 17);
   v15 = 0;
   if ( !v14 )
   {
@@ -124,7 +123,7 @@ LABEL_18:
       *(_QWORD *)(a1 + 1088),
       v5,
       v10 + 3,
-      v23,
+      v22,
       *((_DWORD *)v10 + 15),
       *((_DWORD *)v10 + 14),
       *((_DWORD *)v10 + 16),
@@ -134,28 +133,28 @@ LABEL_18:
   v11 = 0;
   if ( v15 )
   {
-    InternalCleanupPersistentStore(2, (__int64 *)v10 + 9, v16);
-    InternalCleanupPersistentStore(23, (__int64 *)v10 + 9, v17);
+    InternalCleanupPersistentStore(2, (__int64 *)v10 + 9);
+    InternalCleanupPersistentStore(23, (__int64 *)v10 + 9);
     FlIfpDeleteInterfaceSubKey(
       (__int64)v10,
       (__int64)L"\\Registry\\Machine\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\\Interfaces");
     FlIfpDeleteInterfaceSubKey(
       (__int64)v10,
       (__int64)L"\\Registry\\Machine\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces");
-    LODWORD(v22) = 0;
-    v24 = 0LL;
-    *(_QWORD *)&v24 = v10[2];
-    DWORD2(v24) = *((_DWORD *)v10 + 14);
-    LODWORD(v21) = 16;
-    NsiSetAllParameters(0LL, 3LL, (__int64)&NPI_MS_NDIS_MODULEID, 15LL, (__int64)&v24, v21, 0LL, v22);
+    LODWORD(v21) = 0;
+    v23 = 0LL;
+    *(_QWORD *)&v23 = v10[2];
+    DWORD2(v23) = *((_DWORD *)v10 + 14);
+    LODWORD(v20) = 16;
+    NsiSetAllParameters(0LL, 3LL, (__int64)&NPI_MS_NDIS_MODULEID, 15LL, (__int64)&v23, v20, 0LL, v21);
     NdisIfFreeNetLuidIndex(6u, ((unsigned __int64)v10[9] >> 24) & 0xFFFFFF);
-    v18 = *v10;
-    if ( *((PVOID **)*v10 + 1) != v10 || (v19 = (void **)v10[1], *v19 != v10) )
+    v17 = *v10;
+    if ( *((PVOID **)*v10 + 1) != v10 || (v18 = (void **)v10[1], *v18 != v10) )
     {
       __fastfail(3u);
     }
-    *v19 = v18;
-    v18[1] = v19;
+    *v18 = v17;
+    v17[1] = v18;
     ExFreePoolWithTag(v10, 0);
     v11 = 0;
   }

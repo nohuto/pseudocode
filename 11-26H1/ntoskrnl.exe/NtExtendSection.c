@@ -35,7 +35,7 @@ NTSTATUS NtExtendSection(HANDLE SectionHandle, PLARGE_INTEGER NewSectionSize)
   v9[0].QuadPart = ULong64FromUser;
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)SectionHandle,
-             0x10u,
+             16,
              (__int64)MmSectionObjectType,
              PreviousMode,
              'cSmM',

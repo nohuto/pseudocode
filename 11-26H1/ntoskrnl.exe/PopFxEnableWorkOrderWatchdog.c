@@ -91,7 +91,7 @@ __int64 __fastcall PopFxEnableWorkOrderWatchdog(__int64 a1, unsigned int a2)
     v4 = 4 * KiEncodeTolerableDelayValue(v16);
   }
   v21 = 0;
-  v7 = KiObjTrkTimerPend(v2 + 16);
+  v7 = KiObjTrkTimerPend();
   v8 = KiWaitNever ^ __ROR8__((unsigned __int64)v5 ^ _byteswap_uint64(KiWaitAlways ^ (v2 + 80)), KiWaitNever);
   CurrentIrql = KeGetCurrentIrql();
   v22 = CurrentIrql;

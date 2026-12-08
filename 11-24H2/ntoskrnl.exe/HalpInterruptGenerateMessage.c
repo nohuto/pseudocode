@@ -23,7 +23,7 @@ __int64 __fastcall HalpInterruptGenerateMessage(__int64 a1, __int64 a2, _QWORD *
   int v16; // r8d
   int v17; // eax
   __int128 v19; // [rsp+40h] [rbp-30h] BYREF
-  __int128 v20; // [rsp+50h] [rbp-20h] BYREF
+  __int128 v20; // [rsp+50h] [rbp-20h]
   __int64 v21; // [rsp+60h] [rbp-10h]
 
   v4 = HalpInterruptController;
@@ -45,7 +45,7 @@ __int64 __fastcall HalpInterruptGenerateMessage(__int64 a1, __int64 a2, _QWORD *
       }
       v13 = *(_DWORD *)(a1 + 8);
       DWORD2(v19) = 4;
-      ProcessorIdByNtNumber = HalGetProcessorIdByNtNumber(v13, (__int64)&v20);
+      ProcessorIdByNtNumber = HalGetProcessorIdByNtNumber(v13);
       if ( ProcessorIdByNtNumber < 0 )
       {
         HalpInterruptSetProblemEx(

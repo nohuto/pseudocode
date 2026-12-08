@@ -73,49 +73,47 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
   __int16 v48; // bx
   char *MessageIndication; // rax
   __int64 v50; // rax
-  __int64 v51; // rdx
-  __int64 v52; // r8
-  __int64 v53; // rax
-  __int64 v54; // rcx
-  KIRQL v55[4]; // [rsp+50h] [rbp-B0h] BYREF
-  __int16 v56; // [rsp+54h] [rbp-ACh] BYREF
+  __int64 v51; // rax
+  __int64 v52; // rcx
+  KIRQL v53[4]; // [rsp+50h] [rbp-B0h] BYREF
+  __int16 v54; // [rsp+54h] [rbp-ACh] BYREF
   int i; // [rsp+58h] [rbp-A8h]
-  unsigned int v58; // [rsp+5Ch] [rbp-A4h] BYREF
-  __int64 v59; // [rsp+60h] [rbp-A0h]
-  __int64 v60; // [rsp+68h] [rbp-98h]
-  __int64 v61; // [rsp+70h] [rbp-90h] BYREF
+  unsigned int v56; // [rsp+5Ch] [rbp-A4h] BYREF
+  __int64 v57; // [rsp+60h] [rbp-A0h]
+  __int64 v58; // [rsp+68h] [rbp-98h]
+  __int64 v59; // [rsp+70h] [rbp-90h] BYREF
   PVOID Entry; // [rsp+78h] [rbp-88h]
-  __int64 v63; // [rsp+80h] [rbp-80h]
-  __int16 *v64; // [rsp+88h] [rbp-78h]
-  _NET_BUFFER *v65; // [rsp+90h] [rbp-70h]
-  __int128 v66; // [rsp+98h] [rbp-68h] BYREF
+  __int64 v61; // [rsp+80h] [rbp-80h]
+  __int16 *v62; // [rsp+88h] [rbp-78h]
+  _NET_BUFFER *v63; // [rsp+90h] [rbp-70h]
+  __int128 v64; // [rsp+98h] [rbp-68h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+A8h] [rbp-58h] BYREF
-  _KLOCK_QUEUE_HANDLE v68; // [rsp+C0h] [rbp-40h] BYREF
+  _KLOCK_QUEUE_HANDLE v66; // [rsp+C0h] [rbp-40h] BYREF
   SOCKADDR_IN6_LH a; // [rsp+D8h] [rbp-28h] BYREF
-  IN6_ADDR v70; // [rsp+F8h] [rbp-8h] BYREF
+  IN6_ADDR v68; // [rsp+F8h] [rbp-8h] BYREF
 
   LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
-  v60 = a2;
+  v58 = a2;
   v3 = a2;
-  v59 = a1;
+  v57 = a1;
   v4 = a1;
-  for ( i = LockArray_high; v3; v60 = v3 )
+  for ( i = LockArray_high; v3; v58 = v3 )
   {
     v5 = *(_QWORD *)(v3 + 8);
     v6 = *(_NET_BUFFER **)(v5 + 8);
-    v65 = v6;
+    v63 = v6;
     if ( v6->DataLength >= 8 )
     {
       DataBuffer = NdisGetDataBuffer(v6, 8u, 0LL, 1u, 0);
       CurrentMdl = v6->CurrentMdl;
       v9 = DataBuffer;
-      v64 = DataBuffer;
+      v62 = DataBuffer;
       if ( CurrentMdl->ByteCount - v6->CurrentMdlOffset >= 8 )
       {
         v10 = *(_QWORD *)(v3 + 32);
         v11 = UdpCompartmentSet;
-        v55[0] = 0;
-        v58 = 0;
+        v53[0] = 0;
+        v56 = 0;
         v12 = ***(_DWORD ***)(v10 + 8);
         if ( v12 == 1 )
         {
@@ -123,9 +121,9 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
         }
         else
         {
-          RtlAcquireScalableReadLock((PKSPIN_LOCK)UdpCompartmentSet, &v58, v55);
+          RtlAcquireScalableReadLock((PKSPIN_LOCK)UdpCompartmentSet, &v56, v53);
           CompartmentUnderLock = InetGetCompartmentUnderLock((__int64)v11, v12, 0);
-          RtlReleaseScalableReadLock((__int64)v11, v58, v55[0]);
+          RtlReleaseScalableReadLock((__int64)v11, v56, v53[0]);
         }
         v14 = (__int64 *)*((_QWORD *)CompartmentUnderLock + 4);
         v15 = *(_QWORD *)(v3 + 32);
@@ -133,7 +131,7 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
         v16 = *v14;
         v17 = (unsigned __int16)__ROR2__(*v9, 8);
         v18 = *(_QWORD *)(*v14 + 8 * (v17 >> 8) + 224);
-        v63 = v18;
+        v61 = v18;
         _InterlockedIncrement((volatile signed __int32 *)(v18 + 8));
         v20 = 0LL;
         if ( !KeTestSpinLock((PKSPIN_LOCK)v18) )
@@ -159,19 +157,19 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
             v20 = *(_QWORD *)(v21 + 16);
             if ( v20 )
             {
-              v22 = v59;
+              v22 = v57;
               do
               {
-                v56 = 0;
+                v54 = 0;
                 if ( (v20 & 3) != 0 )
                 {
                   LOBYTE(v19) = v20 & 3;
                   v23 = (*(__int64 (__fastcall **)(unsigned __int64, __int64, __int16 *))(v16 + 112))(
                           v20 & 0xFFFFFFFFFFFFFFFCuLL,
                           v19,
-                          &v56);
+                          &v54);
                   if ( v23 != -1
-                    && (!v56 || v56 == *(_WORD *)(v22 + 24))
+                    && (!v54 || v54 == *(_WORD *)(v22 + 24))
                     && (!v23 || v23 == *(_QWORD *)(v15 + 16))
                     && (v20 & 3) == 1
                     && (*(_DWORD *)((v20 & 0xFFFFFFFFFFFFFFFCuLL) + 16) & 2) == 0 )
@@ -191,9 +189,9 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
                 v20 = *(_QWORD *)(v20 & 0xFFFFFFFFFFFFFFFCuLL);
               }
               while ( v20 );
-              v3 = v60;
-              v18 = v63;
-              v4 = v59;
+              v3 = v58;
+              v18 = v61;
+              v4 = v57;
             }
           }
         }
@@ -201,26 +199,26 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
         v24 = v20 & 0xFFFFFFFFFFFFFFFCuLL;
         if ( v24 )
         {
-          v25 = v64;
+          v25 = v62;
           v26 = v24 - 112;
           if ( (unsigned int)InetInspectReceiveControlMessage(
                                v26,
                                *(_QWORD *)(v26 + 64),
                                *(_WORD *)(v4 + 24),
                                17,
-                               *v64,
-                               v64[1],
+                               *v62,
+                               v62[1],
                                v3) )
           {
             v27 = *(unsigned __int8 *)(v3 + 153);
             v28 = *(unsigned __int8 *)(v3 + 152);
-            v66 = 0LL;
+            v64 = 0LL;
             memset(&a, 0, sizeof(a));
             v29 = InetMapIcmpTypeCodeToStatusAf(v4, v28, v27);
             v30 = *(_QWORD *)(v26 + 32);
             v31 = *(_DWORD *)(v3 + 168);
             v32 = *(const IN_ADDR **)(v3 + 160);
-            LODWORD(v66) = v29;
+            LODWORD(v64) = v29;
             v33 = *(_WORD *)(v30 + 24);
             if ( v33 == 23 )
             {
@@ -239,15 +237,15 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
                 }
                 else
                 {
-                  v70 = 0LL;
-                  if ( (((unsigned __int8)&v70.u.Byte[8] - 32) & 1) != 0 )
+                  v68 = 0LL;
+                  if ( (((unsigned __int8)&v68.u.Byte[8] - 32) & 1) != 0 )
                   {
-                    v70 = v34;
+                    v68 = v34;
                   }
                   p_sin6_addr = &a.sin6_addr;
-                  if ( (((unsigned __int8)&v70.u.Byte[8] - 32) & 1) != 0 )
+                  if ( (((unsigned __int8)&v68.u.Byte[8] - 32) & 1) != 0 )
                   {
-                    p_sin6_addr = &v70;
+                    p_sin6_addr = &v68;
                   }
                   if ( p_sin6_addr->u.Byte[0] == 0xFE && (p_sin6_addr->u.Byte[1] & 0xC0) == 0x80
                     || IN6_IS_ADDR_LOOPBACK(p_sin6_addr) )
@@ -291,23 +289,23 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
               INETADDR_SETSOCKADDR(v33, (PSOCKADDR)&a, v32, (SCOPE_ID)v31, v25[1]);
             }
             v39 = *(_QWORD *)(v26 + 192);
-            *((_QWORD *)&v66 + 1) = &a;
-            (**(void (__fastcall ***)(__int64, __int128 *))(v26 + 184))(v39, &v66);
-            memset(&v68, 0, sizeof(v68));
+            *((_QWORD *)&v64 + 1) = &a;
+            (**(void (__fastcall ***)(__int64, __int128 *))(v26 + 184))(v39, &v64);
+            memset(&v66, 0, sizeof(v66));
             _InterlockedIncrement((volatile signed __int32 *)(v26 + 8));
             if ( !KeTestSpinLock((PKSPIN_LOCK)v26) )
             {
               _InterlockedDecrement((volatile signed __int32 *)(v26 + 8));
-              KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)v26, &v68);
+              KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)v26, &v66);
               _InterlockedIncrement((volatile signed __int32 *)(v26 + 8));
-              KeReleaseInStackQueuedSpinLockFromDpcLevel(&v68);
+              KeReleaseInStackQueuedSpinLockFromDpcLevel(&v66);
             }
             if ( (*(_DWORD *)(v26 + 20) & 0x40000) != 0 )
             {
-              v45 = v65;
-              v61 = 0LL;
+              v45 = v63;
+              v59 = 0LL;
               LODWORD(Entry) = 0;
-              NetioAdvanceNetBuffer(v65, 8u);
+              NetioAdvanceNetBuffer(v63, 8u);
               *(_DWORD *)(v3 + 48) += 8;
               if ( *(_QWORD *)(v26 + 32) == v4 )
               {
@@ -334,10 +332,10 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
               *v25 = v48;
               if ( MessageIndication )
               {
-                v53 = *(_QWORD *)(v26 + 184);
-                v54 = *(_QWORD *)(v26 + 192);
-                LODWORD(v61) = 8;
-                (*(void (__fastcall **)(__int64, __int64 *))(v53 + 8))(v54, &v61);
+                v51 = *(_QWORD *)(v26 + 184);
+                v52 = *(_QWORD *)(v26 + 192);
+                LODWORD(v59) = 8;
+                (*(void (__fastcall **)(__int64, __int64 *))(v51 + 8))(v52, &v59);
                 if ( Entry )
                 {
                   UdpDeleteMessageIndication((PVOID *)Entry);
@@ -367,7 +365,7 @@ void __fastcall UdpReceiveControlMessages(__int64 a1, __int64 a2)
             else
             {
               *(_QWORD *)(v26 + 200) = 0LL;
-              UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v26 + 200), v51, v52);
+              UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v26 + 200));
             }
           }
         }

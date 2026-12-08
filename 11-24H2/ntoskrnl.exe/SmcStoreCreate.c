@@ -121,7 +121,7 @@ __int64 __fastcall SmcStoreCreate(__int64 a1, int a2, _DWORD *a3, unsigned int a
   {
     v12 = -1073741670;
 LABEL_18:
-    SmcStoreSlotAbort(v11, v14, 0LL);
+    SmcStoreSlotAbort(v11, v14, 0);
     goto LABEL_19;
   }
   v12 = SmKmKeyGenGenerate((signed __int64 *)(a1 + 512), (unsigned __int16 *)(v11 + 552), v22, v21);

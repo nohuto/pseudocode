@@ -44,23 +44,22 @@ void __fastcall CMouseProcessor::DetectAndApplyMouseMovePostStrategy(
   __int64 v20; // rcx
   char PtiFromInputDest; // al
   __int64 v22; // rax
-  __int64 v23; // rcx
-  _OWORD *v24; // rax
-  __int128 v25; // xmm1
-  __int128 v26; // xmm0
-  __int128 v27; // xmm1
-  __int128 v28; // xmm0
-  __int128 v29; // xmm1
-  __int128 v30; // xmm0
-  _OWORD v31[7]; // [rsp+30h] [rbp-D0h] BYREF
-  _DWORD v32[40]; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 *v33; // [rsp+158h] [rbp+58h] BYREF
-  const struct CMouseProcessor::CMoveEvent *v34; // [rsp+168h] [rbp+68h] BYREF
+  _OWORD *v23; // rax
+  __int128 v24; // xmm1
+  __int128 v25; // xmm0
+  __int128 v26; // xmm1
+  __int128 v27; // xmm0
+  __int128 v28; // xmm1
+  __int128 v29; // xmm0
+  _OWORD v30[7]; // [rsp+30h] [rbp-D0h] BYREF
+  _DWORD v31[40]; // [rsp+A0h] [rbp-60h] BYREF
+  __int64 *v32; // [rsp+158h] [rbp+58h] BYREF
+  const struct CMouseProcessor::CMoveEvent *v33; // [rsp+168h] [rbp+68h] BYREF
 
-  v34 = a4;
+  v33 = a4;
   if ( !*(_DWORD *)a2 )
   {
-    LODWORD(v33) = 0x20000;
+    LODWORD(v32) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 5390);
   }
   v9 = *((_QWORD *)a4 + 1);
@@ -79,7 +78,7 @@ void __fastcall CMouseProcessor::DetectAndApplyMouseMovePostStrategy(
   {
     if ( !*(_QWORD *)(v9 + 8) )
     {
-      LODWORD(v34) = 0x20000;
+      LODWORD(v33) = 0x20000;
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 5412);
     }
     goto LABEL_24;
@@ -106,15 +105,15 @@ void __fastcall CMouseProcessor::DetectAndApplyMouseMovePostStrategy(
   QHelper::SetMouseMovePoint(a2, a3, v16);
   if ( (unsigned int)dword_1C027F830 > 5 && tlgKeywordOn((__int64)&dword_1C027F830, 64LL) )
   {
-    v33 = Queue;
-    v34 = *(const struct CMouseProcessor::CMoveEvent **)(*((_QWORD *)v34 + 1) + 88LL);
+    v32 = Queue;
+    v33 = *(const struct CMouseProcessor::CMoveEvent **)(*((_QWORD *)v33 + 1) + 88LL);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>>(
       (__int64)&dword_1C027F830,
       byte_1C02562C7,
       v17,
       v18,
-      (__int64)&v34,
-      (__int64)&v33);
+      (__int64)&v33,
+      (__int64)&v32);
   }
   UserWindow = (__int64 *)CInputDest::GetUserWindow(a2);
   PtiFromInputDest = anonymous_namespace_::GetPtiFromInputDest(v20, 0);
@@ -136,26 +135,25 @@ LABEL_24:
     *(_DWORD *)(v22 + 396) |= 0x20u;
   }
   ApiSetEditionWakeThreadForInput((__int64)a2);
-  v23 = Queue[18];
-  if ( v23 && ((unsigned __int64)GetAppCompatFlags2QuadWord(*(_QWORD *)(v23 + 16)) & 0x2000000000000LL) != 0 )
+  if ( Queue[18] && ((unsigned __int64)GetAppCompatFlags2QuadWord() & 0x2000000000000LL) != 0 )
   {
-    v24 = INPUTDEST_FROM_PWND(v32, Queue[18]);
-    v25 = v24[1];
-    v31[0] = *v24;
-    v26 = v24[2];
-    v31[1] = v25;
-    v27 = v24[3];
-    v31[2] = v26;
-    v28 = v24[4];
-    v31[3] = v27;
-    v29 = v24[5];
-    v31[4] = v28;
-    v30 = v24[6];
-    v31[5] = v29;
-    v31[6] = v30;
-    if ( !CInputDest::operator==((int *)a2, (__int64)v31) )
+    v23 = INPUTDEST_FROM_PWND(v31, Queue[18]);
+    v24 = v23[1];
+    v30[0] = *v23;
+    v25 = v23[2];
+    v30[1] = v24;
+    v26 = v23[3];
+    v30[2] = v25;
+    v27 = v23[4];
+    v30[3] = v26;
+    v28 = v23[5];
+    v30[4] = v27;
+    v29 = v23[6];
+    v30[5] = v28;
+    v30[6] = v29;
+    if ( !CInputDest::operator==((int *)a2, (__int64)v30) )
     {
-      LODWORD(v34) = 0x20000;
+      LODWORD(v33) = 0x20000;
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 5490);
     }
     CMouseProcessor::PostMouseMoveToInputDest(this, (__int64)a2, v9, (unsigned __int16 *)a3, 0, (__int64)a5);

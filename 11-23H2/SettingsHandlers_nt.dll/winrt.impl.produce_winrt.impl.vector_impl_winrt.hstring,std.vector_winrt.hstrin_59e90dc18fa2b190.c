@@ -20,9 +20,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::hstring,
   }
   try
   {
-    winrt::vector_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring>::RemoveAtEnd(
-      (volatile signed __int32 *)v2,
-      40LL);
+    winrt::vector_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring>::RemoveAtEnd((volatile signed __int32 *)v2);
     result = 0LL;
   }
   catch ( ... )

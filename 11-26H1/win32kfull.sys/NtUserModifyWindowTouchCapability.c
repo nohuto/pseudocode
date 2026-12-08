@@ -16,12 +16,10 @@ __int64 __fastcall NtUserModifyWindowTouchCapability(__int64 a1, int a2, int a3)
   __int64 v8; // rcx
   int v9; // ebx
   __int64 v10; // rsi
-  int v12; // edx
-  int v13; // ecx
-  __int64 v14; // r8
+  __int64 v12; // rdx
+  __int64 v13; // rcx
   __int64 UserSessionState; // rax
-  __int64 v16; // r9
-  int v17; // ecx
+  int v15; // ecx
 
   EnterCrit(0LL, 0LL);
   v6 = ValidateHwnd(a1);
@@ -31,7 +29,7 @@ __int64 __fastcall NtUserModifyWindowTouchCapability(__int64 a1, int a2, int a3)
   {
     if ( (a2 & 0xFFFFFFFC) != 0 )
     {
-      v17 = 1004;
+      v15 = 1004;
     }
     else
     {
@@ -39,19 +37,19 @@ __int64 __fastcall NtUserModifyWindowTouchCapability(__int64 a1, int a2, int a3)
       {
         if ( a3 )
         {
-          v9 = SetTouchWindowFlags(v10, a2 | 0x10000u, v14);
+          v9 = SetTouchWindowFlags(v10, a2 | 0x10000u);
         }
         else
         {
-          UserSessionState = W32GetUserSessionState(v13, v12, v14);
+          UserSessionState = W32GetUserSessionState(v13, v12);
           v9 = 1;
-          InternalRemoveProp(v10, *(unsigned __int16 *)(UserSessionState + 42530), 1LL, v16);
+          InternalRemoveProp(v10, *(unsigned __int16 *)(UserSessionState + 42530), 1u);
         }
         goto LABEL_2;
       }
-      v17 = 5;
+      v15 = 5;
     }
-    UserSetLastError(v17);
+    UserSetLastError(v15);
   }
 LABEL_2:
   UserSessionSwitchLeaveCrit(v8, v7);

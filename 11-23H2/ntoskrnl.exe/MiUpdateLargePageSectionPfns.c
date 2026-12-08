@@ -94,7 +94,7 @@ LABEL_14:
       *(_QWORD *)v13 = v16;
       if ( v15 )
       {
-        MiWritePteShadow(v13, v16);
+        MiWritePteShadow(v13);
       }
       v18 = (unsigned __int8)MiLockPageInline((__int64)(v14 - 5));
       MiSetPfnTbFlushStamp((__int64)(v14 - 5), 0, 1);

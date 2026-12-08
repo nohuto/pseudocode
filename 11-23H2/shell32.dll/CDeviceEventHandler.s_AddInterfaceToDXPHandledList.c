@@ -13,37 +13,34 @@
 __int64 __fastcall CDeviceEventHandler::s_AddInterfaceToDXPHandledList(const struct _GUID *a1, char *a2)
 {
   __int64 v2; // rcx
-  __int64 v3; // r8
-  int v4; // r9d
-  __int64 v5; // rdx
-  __int128 v7; // [rsp+20h] [rbp-238h] BYREF
-  unsigned __int16 v8[264]; // [rsp+30h] [rbp-228h] BYREF
+  int v3; // r9d
+  __int64 v4; // rdx
+  __int128 v6; // [rsp+20h] [rbp-238h] BYREF
+  unsigned __int16 v7[264]; // [rsp+30h] [rbp-228h] BYREF
 
-  v7 = (__int128)*a1;
-  v4 = StringCchCopyW((char *)v8, 260LL, a2);
-  if ( v4 >= 0 )
+  v6 = (__int128)*a1;
+  v3 = StringCchCopyW((char *)v7, 260LL, a2);
+  if ( v3 >= 0 )
   {
-    v5 = (__int64)*(&CDeviceEventHandler::s_saDOCD + 1);
+    v4 = (__int64)*(&CDeviceEventHandler::s_saDOCD + 1);
     if ( *(&CDeviceEventHandler::s_saDOCD + 1) != *((void **)&xmmword_180827D98 + 1) )
     {
 LABEL_5:
-      *(&CDeviceEventHandler::s_saDOCD + 1) = (void *)(v5 + 1);
+      *(&CDeviceEventHandler::s_saDOCD + 1) = (void *)(v4 + 1);
       CTSimpleArray<DISPLAY_OBJECT_CONTAINER_DATA,4294967294,CTPolicyCoTaskMem<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardCompareHelper<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardMergeHelper<DISPLAY_OBJECT_CONTAINER_DATA>>::_InternalSetAtIndex<DISPLAY_OBJECT_CONTAINER_DATA const &>(
         v2,
-        v5,
-        &v7);
-      return (unsigned int)v4;
+        v4,
+        &v6);
+      return (unsigned int)v3;
     }
-    v4 = CTSimpleArray<DISPLAY_OBJECT_CONTAINER_DATA,4294967294,CTPolicyCoTaskMem<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardCompareHelper<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardMergeHelper<DISPLAY_OBJECT_CONTAINER_DATA>>::_EnsureCapacity(
+    v3 = CTSimpleArray<DISPLAY_OBJECT_CONTAINER_DATA,4294967294,CTPolicyCoTaskMem<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardCompareHelper<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardMergeHelper<DISPLAY_OBJECT_CONTAINER_DATA>>::_EnsureCapacity(
            v2,
-           (unsigned __int64)*(&CDeviceEventHandler::s_saDOCD + 1) + 1,
-           v3,
-           0LL);
-    if ( v4 >= 0 )
+           (unsigned __int64)*(&CDeviceEventHandler::s_saDOCD + 1) + 1);
+    if ( v3 >= 0 )
     {
-      v5 = (__int64)*(&CDeviceEventHandler::s_saDOCD + 1);
+      v4 = (__int64)*(&CDeviceEventHandler::s_saDOCD + 1);
       goto LABEL_5;
     }
   }
-  return (unsigned int)v4;
+  return (unsigned int)v3;
 }

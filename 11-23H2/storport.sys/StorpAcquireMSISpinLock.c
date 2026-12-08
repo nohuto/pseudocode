@@ -25,7 +25,7 @@ __int64 __fastcall StorpAcquireMSISpinLock(__int64 a1, __int64 a2, _DWORD *a3)
     }
     return (unsigned int)-1056964602;
   }
-  Adapter = RaidpPortGetAdapter(a1, a2, a3, (unsigned int)a2);
+  Adapter = RaidpPortGetAdapter(a1);
   if ( !Adapter )
   {
     return (unsigned int)-1056964602;

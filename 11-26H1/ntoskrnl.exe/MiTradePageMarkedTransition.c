@@ -90,7 +90,7 @@ LABEL_67:
   }
   if ( (v3 & 0x200000) != 0 )
   {
-    LODWORD(Page) = MiIsPageOnBadList(v7 - 0x220000000000LL, a2, a3, a3);
+    LODWORD(Page) = MiIsPageOnBadList(v7 - 0x220000000000LL);
     if ( (_DWORD)Page )
     {
       _InterlockedAdd(&dword_140EF9680, 1u);

@@ -34,7 +34,7 @@
 __int64 *__fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListener::TryCreateAppExecutionDataForAppState(
         __int64 a1,
         __int64 *a2,
-        unsigned int a3,
+        int a3,
         __int64 (__fastcall ***a4)(ApplicationViewHelpers *, GUID *, __int64 *))
 {
   int v7; // r13d
@@ -45,7 +45,7 @@ __int64 *__fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListe
   Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListener *v13; // rcx
   const char *v14; // r9
   WCHAR *v15; // rbx
-  unsigned int v16; // r12d
+  int v16; // r12d
   DWORD ProcessIdForApplicationView; // eax
   DWORD v18; // edx
   __int64 AppIdInfoForApplicationView; // rbx
@@ -73,7 +73,7 @@ __int64 *__fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListe
   RTL_SRWLOCK *v41; // [rsp+90h] [rbp-A8h] BYREF
   int v42; // [rsp+98h] [rbp-A0h] BYREF
   int v43; // [rsp+9Ch] [rbp-9Ch]
-  unsigned int v44; // [rsp+A0h] [rbp-98h] BYREF
+  int v44; // [rsp+A0h] [rbp-98h] BYREF
   LPCWSTR v45; // [rsp+A8h] [rbp-90h] BYREF
   __int64 v46; // [rsp+B0h] [rbp-88h] BYREF
   const WCHAR *v47[2]; // [rsp+B8h] [rbp-80h] BYREF
@@ -302,7 +302,7 @@ LABEL_23:
     &v44,
     (__int64 *)&v41,
     (__int64 *)&v35,
-    (__int64 *)v47);
+    v47);
   LOBYTE(v33[0]) = 1;
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&pszPath);
   ListenerTelemetrySignalTracker::~ListenerTelemetrySignalTracker((ListenerTelemetrySignalTracker *)v33);

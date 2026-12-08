@@ -41,7 +41,7 @@ _DWORD *__fastcall MiAllocateUserPhysicalRanges(__int64 a1, unsigned __int64 a2,
   }
   else
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, 8 * v4 + 48, 1917873485LL, CurrentProcessorColor | 0x80000000);
     v9 = PoolMm;
     if ( !PoolMm )

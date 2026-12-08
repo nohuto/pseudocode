@@ -22,7 +22,7 @@ errno_t __cdecl wctomb_s_l(int *SizeConverted, char *MbCh, size_t SizeInBytes, w
     }
     if ( SizeInBytes > 0x7FFFFFFF )
     {
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return 22;
     }
     if ( MbCh )

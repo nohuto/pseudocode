@@ -39,32 +39,29 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, char
   char v20; // si
   int v21; // eax
   unsigned int v22; // ebx
-  __int64 v23; // rbx
+  ULONG_PTR v23; // rbx
   unsigned __int64 v24; // rdx
   unsigned __int64 v25; // rcx
-  __int64 v26; // rcx
-  __int64 v27; // r14
+  __int64 v26; // r14
   __int64 result; // rax
   _KPROCESS *Process; // r8
   unsigned __int64 KernelWaitTime; // r9
-  __int64 v31; // rcx
-  _KPROCESS *v32; // r8
-  unsigned __int64 v33; // r9
-  __int64 v34; // rdx
-  unsigned __int64 v35; // rdi
-  unsigned __int64 v36; // rcx
-  __int64 v37; // rax
+  __int64 v30; // rcx
+  _KPROCESS *v31; // r8
+  unsigned __int64 v32; // r9
+  __int64 v33; // rdx
+  unsigned __int64 v34; // rdi
+  unsigned __int64 v35; // rcx
+  __int64 v36; // rax
+  ULONG_PTR v37; // rdi
   int v38; // eax
-  ULONG_PTR v39; // rdi
-  int v40; // eax
-  int v41; // [rsp+30h] [rbp-58h]
-  int v42; // [rsp+34h] [rbp-54h]
-  ULONG_PTR v43[2]; // [rsp+38h] [rbp-50h] BYREF
-  int v47; // [rsp+A8h] [rbp+20h]
+  int v39; // [rsp+30h] [rbp-58h]
+  int v40; // [rsp+34h] [rbp-54h]
+  int v44; // [rsp+A8h] [rbp+20h]
 
   v5 = 0;
-  v41 = 10;
-  v42 = 0;
+  v39 = 10;
+  v40 = 0;
   v8 = 0xFFFFF68000000000uLL;
   v9 = 1;
   v10 = 0;
@@ -81,13 +78,13 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, char
         KernelWaitTime = Process[2].KernelWaitTime;
         if ( KernelWaitTime )
         {
-          v31 = *(_QWORD *)(KernelWaitTime + 8 * ((v11 >> 3) & 0x1FF));
-          if ( (v31 & 0x20) != 0 )
+          v30 = *(_QWORD *)(KernelWaitTime + 8 * ((v11 >> 3) & 0x1FF));
+          if ( (v30 & 0x20) != 0 )
           {
             v13 = v12 | 0x20;
           }
           v12 = v13 | 0x42;
-          if ( (v31 & 0x42) == 0 )
+          if ( (v30 & 0x42) == 0 )
           {
             v12 = v13;
           }
@@ -107,19 +104,19 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, char
       v17 = *(_QWORD *)v11;
       if ( (v16 & 1) != 0 && ((v16 & 0x42) == 0 || (v16 & 0x20) == 0) && (MiFlags & 0x600000) != 0 )
       {
-        v32 = KeGetCurrentThread()->ApcState.Process;
-        if ( v32->AddressPolicy != 1 )
+        v31 = KeGetCurrentThread()->ApcState.Process;
+        if ( v31->AddressPolicy != 1 )
         {
-          v33 = v32[2].KernelWaitTime;
-          if ( v33 )
+          v32 = v31[2].KernelWaitTime;
+          if ( v32 )
           {
-            v34 = *(_QWORD *)(v33 + 8 * ((v11 >> 3) & 0x1FF));
-            if ( (v34 & 0x20) != 0 )
+            v33 = *(_QWORD *)(v32 + 8 * ((v11 >> 3) & 0x1FF));
+            if ( (v33 & 0x20) != 0 )
             {
               v17 = v16 | 0x20;
             }
             v16 = v17 | 0x42;
-            if ( (v34 & 0x42) == 0 )
+            if ( (v33 & 0x42) == 0 )
             {
               v16 = v17;
             }
@@ -130,13 +127,13 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, char
     v18 = a4 & 1;
     v19 = !(a4 & 1);
     v20 = HIBYTE(v16) & 0xF | (16 * ((v16 >> 60) & 7));
-    v41 = v19 + 9;
+    v39 = v19 + 9;
     if ( (HIBYTE(v16) & 0xF) == 8 )
     {
-      v42 = 1;
-      v40 = MiUnlockWsle(a1, a2, v14, v19);
+      v40 = 1;
+      v38 = MiUnlockWsle(a1, a2, v14, v19);
       v15 = 1;
-      v10 = v40;
+      v10 = v38;
     }
     v8 = 0xFFFFF68000000000uLL;
   }
@@ -153,7 +150,7 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, char
   if ( v15 )
   {
     v21 = 0;
-    v47 = 0;
+    v44 = 0;
     if ( (a4 & 4) != 0 && v9 )
     {
       v22 = 0;
@@ -176,10 +173,10 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, char
       }
       *(_QWORD *)(v14 + 24) |= 0x4000000000000000uLL;
       v21 = 64;
-      v47 = 64;
+      v44 = 64;
       v8 = 0xFFFFF68000000000uLL;
     }
-    if ( v42 )
+    if ( v40 )
     {
       goto LABEL_33;
     }
@@ -213,17 +210,15 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, char
     }
     if ( (v24 & 0x20) != 0 )
     {
-      v43[0] = CLFS_LSN_NULL_EXT;
       if ( MiPteInShadowRange(v11) )
       {
-        v38 = MiSanitizeShadowPxe(v26, (__int64)v43);
-        v23 = v43[0];
-        v5 = v38;
+        v23 = CLFS_LSN_NULL_EXT;
+        v5 = MiSanitizeShadowPxe();
       }
       *(_QWORD *)v11 = v23;
       if ( v5 )
       {
-        MiWritePteShadow(v11, v23);
+        MiWritePteShadow(v11);
       }
     }
     else
@@ -236,16 +231,16 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, char
       {
         MiCheckLinearProtectedPteAccessedBit(v11, CLFS_LSN_NULL_EXT, 128);
       }
-      v39 = _InterlockedExchange64((volatile __int64 *)v11, CLFS_LSN_NULL_EXT);
+      v37 = _InterlockedExchange64((volatile __int64 *)v11, CLFS_LSN_NULL_EXT);
       if ( MiPteInShadowRange(v11) )
       {
-        MiWritePteShadow(v11, CLFS_LSN_NULL_EXT);
+        MiWritePteShadow(v11);
       }
-      if ( (v39 & 0x20) == 0 )
+      if ( (v37 & 0x20) == 0 )
       {
         if ( _bittest64(&MiFlags, 0x24u) && v11 >= 0xFFFFF6C000000000uLL )
         {
-          MiCheckLinearProtectedPteAccessedBit(v11, v39, v47);
+          MiCheckLinearProtectedPteAccessedBit(v11, v37, v44);
         }
         v10 = 0;
         goto LABEL_32;
@@ -253,29 +248,29 @@ __int64 __fastcall MiTerminateWsle(__int64 a1, unsigned __int64 a2, int a3, char
     }
     v10 = 1;
 LABEL_32:
-    v21 = v47;
+    v21 = v44;
 LABEL_33:
     if ( v21 )
     {
       _InterlockedAnd64((volatile signed __int64 *)(v14 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     }
 LABEL_35:
-    v27 = a1;
+    v26 = a1;
     goto LABEL_36;
   }
-  v27 = a1;
-  v35 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE(v11) >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
+  v26 = a1;
+  v34 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE(v11) >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
   MiLockNestedPageTable(a1, v11);
-  v36 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE(v11) >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-  if ( (*(_DWORD *)(v36 + 36) & 0x4000000) != 0 )
+  v35 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE(v11) >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
+  if ( (*(_DWORD *)(v35 + 36) & 0x4000000) != 0 )
   {
-    v37 = HIDWORD(*(_QWORD *)v36);
+    v36 = HIDWORD(*(_QWORD *)v35);
   }
   else
   {
-    v37 = *(_QWORD *)(v36 + 16) >> 16;
+    v36 = *(_QWORD *)(v35 + 16) >> 16;
   }
-  if ( (v37 & 0x3FF) != 0 )
+  if ( (v36 & 0x3FF) != 0 )
   {
     goto LABEL_72;
   }
@@ -285,7 +280,7 @@ LABEL_35:
     {
       MiCleanupLazyStampedPageTable(a1, v11);
     }
-    if ( (unsigned __int16)*(_QWORD *)(v35 + 24) != 1 )
+    if ( (unsigned __int16)*(_QWORD *)(v34 + 24) != 1 )
     {
 LABEL_72:
       MiUnlockPageTable(a1, v11);
@@ -298,7 +293,7 @@ LABEL_72:
 LABEL_36:
   if ( (a4 & 2) == 0 )
   {
-    MiRemoveWsle(v27, a2, v20, v41, v9);
+    MiRemoveWsle(v26, a2, v20, v39, v9);
   }
   result = 1LL;
   *a5 = v10;

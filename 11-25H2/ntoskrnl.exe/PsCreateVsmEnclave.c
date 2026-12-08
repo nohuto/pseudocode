@@ -67,7 +67,7 @@ __int64 __fastcall PsCreateVsmEnclave(
     CurrentThread = KeGetCurrentThread();
     v13 = (unsigned __int64 *)(a1 + 1624);
     --CurrentThread->KernelApcDisable;
-    v14 = KeAbPreAcquire(a1 + 1624, 0LL, 0LL);
+    v14 = KeAbPreAcquire(a1 + 1624, 0LL);
     v15 = v14;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v13, 0LL) )
     {
@@ -142,7 +142,7 @@ __int64 __fastcall PsCreateVsmEnclave(
       }
       v24 = KeGetCurrentThread();
       --v24->KernelApcDisable;
-      v25 = KeAbPreAcquire(a1 + 1624, 0LL, 0LL);
+      v25 = KeAbPreAcquire(a1 + 1624, 0LL);
       v26 = v25;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 1624), 0LL) )
       {

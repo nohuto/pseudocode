@@ -9,6 +9,7 @@
 
 LOGICAL NtUserMessageBeep(ULONG Type)
 {
+  char v1; // bl
   __int64 v2; // rdx
   __int64 v3; // rcx
   LOGICAL v4; // ebx
@@ -18,8 +19,9 @@ LOGICAL NtUserMessageBeep(ULONG Type)
   int v9; // [rsp+48h] [rbp+10h] BYREF
   const unsigned __int16 *v10; // [rsp+50h] [rbp+18h] BYREF
 
+  v1 = Type;
   EnterCrit(0LL, 0LL);
-  v4 = xxxMessageBeep(Type);
+  v4 = xxxMessageBeep(v1);
   if ( v4 )
   {
     CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v3);

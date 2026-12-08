@@ -60,7 +60,7 @@ __int64 __fastcall sub_1407CFF70(__int64 a1, _DWORD *a2, _DWORD *a3, unsigned in
   if ( !*(_QWORD *)a1 && *(_QWORD *)(a1 + 46832) )
   {
     v10 = (signed __int64 *)(a1 + 47024);
-    v11 = KeAbPreAcquire(a1 + 47024, 0LL, 0LL);
+    v11 = KeAbPreAcquire(a1 + 47024, 0LL);
     if ( _InterlockedCompareExchange64(v10, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v10, 0, v11, (__int64)v10);
@@ -106,7 +106,7 @@ LABEL_16:
     {
       goto LABEL_44;
     }
-    v15 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+    v15 = KeAbPreAcquire((__int64)v10, 0LL);
     v16 = v15;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
     {

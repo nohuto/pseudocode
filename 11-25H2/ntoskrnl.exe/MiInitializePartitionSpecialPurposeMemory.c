@@ -69,7 +69,7 @@ __int64 __fastcall MiInitializePartitionSpecialPurposeMemory(__int64 a1, _OWORD 
     *(_QWORD *)&Parameter = v8;
     *((_QWORD *)&Parameter + 1) = a2;
     v9 = (volatile signed __int64 *)(v8 + 17672);
-    v10 = KeAbPreAcquire(v8 + 17672, 0LL, 0LL);
+    v10 = KeAbPreAcquire(v8 + 17672, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 17672), 0LL) )
     {

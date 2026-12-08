@@ -56,14 +56,13 @@ void __fastcall CControlCenterExperienceManager::DismissRequested__ResumeCoro_1(
   int *v18; // r8
   int v19; // eax
   int v20; // edx
-  __int64 v21; // rdx
-  int v22; // [rsp+20h] [rbp-A8h]
+  int v21; // [rsp+20h] [rbp-A8h]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
 
   try
   {
-    LOWORD(v22) = *((_WORD *)a1 + 4);
-    switch ( (__int16)v22 )
+    LOWORD(v21) = *((_WORD *)a1 + 4);
+    switch ( (__int16)v21 )
     {
       case -1:
       case 3:
@@ -139,7 +138,7 @@ void __fastcall CControlCenterExperienceManager::DismissRequested__ResumeCoro_1(
                   (__int64)(a1 + 136),
                   v2 + 92);
           *((_QWORD *)a1 + 16) = v13;
-          if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v13) )
+          if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
           {
             *((_WORD *)a1 + 4) = 4;
             winrt::impl::notify_awaiter<winrt::apartment_context &>::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,CJumpViewExperienceManager *,winrt::WindowsUdk::UI::Shell::DismissShellViewRequestedEventArgs>::promise_type>(
@@ -174,15 +173,12 @@ LABEL_9:
               1105LL,
               (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\controlcenterexperiencemanager.cpp",
               (const char *)(unsigned int)v19,
-              v22);
+              v21);
           }
           wil::ActivityBase<ControlCenterLogging,1,70368744177664,5,50331648,_TlgReflectorTag_Param0IsProviderType>::Stop(
             (__int64 *)a1 + 22,
             v20);
-          LOBYTE(v21) = 1;
-          winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-            (_QWORD *)(v14 + 528),
-            v21);
+          winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result((_QWORD *)(v14 + 528));
           ControlCenterUITelemetry::ControlCenterTelemetry::DismissControlCenterV1::~DismissControlCenterV1((volatile signed __int32 **)a1 + 22);
         }
         winrt::impl::consume_Windows_Foundation_IDeferral<winrt::Windows::Foundation::IDeferral>::Complete((_QWORD *)a1 + 2);

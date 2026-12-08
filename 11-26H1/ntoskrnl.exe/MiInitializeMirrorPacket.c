@@ -9,7 +9,7 @@
  *     MmGetCurrentProcessorColor
  */
 
-__int64 __fastcall MiInitializeMirrorPacket(char *a1, __int64 a2)
+__int64 __fastcall MiInitializeMirrorPacket(_QWORD *a1, __int64 a2)
 {
   int v4; // ecx
   unsigned int v5; // edi
@@ -40,12 +40,12 @@ __int64 __fastcall MiInitializeMirrorPacket(char *a1, __int64 a2)
   }
   memset_0(a1, 0, 0x48uLL);
   *((_DWORD *)a1 + 2) = v5;
-  *(_QWORD *)a1 = a2;
+  *a1 = a2;
   *((_DWORD *)a1 + 3) = 8;
   *((_DWORD *)a1 + 16) = 0;
   *((_WORD *)a1 + 10) = 4369;
-  *((_QWORD *)a1 + 3) = KeGetCurrentThread();
-  *((_QWORD *)a1 + 5) = (unsigned __int64)(a1 + 32) & -(__int64)((v5 & 0x200) != 0);
+  a1[3] = KeGetCurrentThread();
+  a1[5] = (unsigned __int64)(a1 + 4) & -(__int64)((v5 & 0x200) != 0);
   *((_DWORD *)a1 + 4) = 0;
   if ( (v5 & 1) != 0 )
   {
@@ -76,14 +76,14 @@ LABEL_23:
   *((_DWORD *)a1 + 16) = 4 * v6;
   if ( (dword_140E36988 & 8) != 0 )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(a1 + 32);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, 4080LL, 2051566925LL, CurrentProcessorColor | 0x80000000);
-    *((_QWORD *)a1 + 6) = PoolMm;
+    a1[6] = PoolMm;
     if ( !PoolMm )
     {
       return 3221225626LL;
     }
-    *((_QWORD *)a1 + 7) = 255LL;
+    a1[7] = 255LL;
   }
   return 0LL;
 }

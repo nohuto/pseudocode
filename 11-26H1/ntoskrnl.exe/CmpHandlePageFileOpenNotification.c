@@ -16,14 +16,14 @@
  *     ExAcquireRundownProtection_0
  */
 
-__int64 __fastcall CmpHandlePageFileOpenNotification(__int64 a1, __int64 a2, __int64 a3)
+__int64 CmpHandlePageFileOpenNotification()
 {
-  unsigned int v3; // ebx
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  struct _KLOCK_ENTRIES *v6; // r9
-  unsigned int v7; // ebx
-  __int64 *v8; // rcx
+  unsigned int v0; // ebx
+  __int64 v1; // rdx
+  __int64 v2; // r8
+  struct _KLOCK_ENTRIES *v3; // r9
+  unsigned int v4; // ebx
+  __int64 *v5; // rcx
   _EX_RUNDOWN_REF *NextActiveHive; // rbx
   _EX_RUNDOWN_REF *Count; // rdi
   _KAPC_STATE ApcState; // [rsp+20h] [rbp-48h] BYREF
@@ -33,21 +33,21 @@ __int64 __fastcall CmpHandlePageFileOpenNotification(__int64 a1, __int64 a2, __i
   {
     return (unsigned int)-1073741790;
   }
-  else if ( (unsigned __int8)CmpAcquireShutdownRundown(a1, a2, a3) )
+  else if ( CmpAcquireShutdownRundown() )
   {
-    v7 = 0;
+    v4 = 0;
     if ( CmpWellKnownVolumeList )
     {
       do
       {
-        v8 = (&CmpWellKnownVolumeList)[2 * v7 + 1];
-        if ( v8 )
+        v5 = (&CmpWellKnownVolumeList)[2 * v4 + 1];
+        if ( v5 )
         {
-          CmpVolumeContextSendDeviceUsageNotification((__int64)v8, v4, v5, v6);
+          CmpVolumeContextSendDeviceUsageNotification((__int64)v5, v1, v2, v3);
         }
-        ++v7;
+        ++v4;
       }
-      while ( (&CmpWellKnownVolumeList)[2 * v7] );
+      while ( (&CmpWellKnownVolumeList)[2 * v4] );
     }
     CmpAttachToRegistryProcess(&ApcState);
     NextActiveHive = 0LL;
@@ -69,12 +69,12 @@ __int64 __fastcall CmpHandlePageFileOpenNotification(__int64 a1, __int64 a2, __i
       CmpRecheckHiveVolumePolicy((__int64)NextActiveHive);
     }
     CmpDetachFromRegistryProcess((__int64)&ApcState);
-    v3 = 0;
+    v0 = 0;
     CmpReleaseShutdownRundown();
   }
   else
   {
     return (unsigned int)-1073741431;
   }
-  return v3;
+  return v0;
 }

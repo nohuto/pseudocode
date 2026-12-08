@@ -74,13 +74,13 @@ void __fastcall NvmeAdapterFirmwareActivateIoctlCompletion(char *Context, _IRP *
   unsigned int v61; // ecx
   unsigned int v62; // ecx
   unsigned int v63; // ecx
-  __int64 v64; // rdx
+  unsigned int v64; // edx
   __int16 v65; // r10
   __int64 v66; // r9
   WORK_QUEUE_TYPE v67; // r11d
   const wchar_t *v68; // r9
   _IO_WORKITEM *v69; // rcx
-  __int64 v70; // rdx
+  unsigned int v70; // edx
   const wchar_t *v71; // r9
   _IO_WORKITEM *v72; // rcx
   unsigned __int64 v73; // rcx
@@ -536,7 +536,7 @@ LABEL_44:
     {
       goto LABEL_120;
     }
-    if ( IsNvmeFirmwareActivateWithoutResetEnabled((__int64)Context, v64) && (*((_QWORD *)Context + 121) & 0x400LL) == 0 )
+    if ( IsNvmeFirmwareActivateWithoutResetEnabled((__int64)Context) && (*((_QWORD *)Context + 121) & 0x400LL) == 0 )
     {
       IoQueueWorkItemEx(*((PIO_WORKITEM *)Context + 166), NvmeAdapterFirmwareUpdateIdentifyWorker, v67, Context);
       v68 = L"Queued identify update worker after firmware activation.";
@@ -580,7 +580,7 @@ LABEL_104:
   }
   if ( (v64 & 0xE00) == 0x200 )
   {
-    v70 = (unsigned int)v64 >> 1;
+    v70 = v64 >> 1;
     if ( (unsigned __int8)v70 == 7 )
     {
       v71 = L"Controller reported invalid image on firmware activate.";
@@ -626,7 +626,7 @@ LABEL_104:
         v68 = L"Queued controller reset after firmware activation (2).";
         goto LABEL_104;
       }
-      if ( IsNvmeFirmwareActivateWithoutResetEnabled((__int64)Context, v70)
+      if ( IsNvmeFirmwareActivateWithoutResetEnabled((__int64)Context)
         && (*((_QWORD *)Context + 121) & 0x400LL) == 0
         && (*((_QWORD *)Context + 121) & 0x10000LL) == 0 )
       {

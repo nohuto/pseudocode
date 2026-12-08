@@ -50,8 +50,7 @@ __int64 __fastcall Microsoft::WRL::AsWeak<KeyboardHosting::TextUIController>(vol
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,IInspectable,Microsoft::WRL::FtmBase,IWeakReferenceSource,IApplicationFrameEventHandler,IImmersiveLayoutChanges,ILightDismissNotification,IDWMStoryboardListener>::CanCastTo(
                   (__int64)a1,
-                  v5,
-                  (__int64)&v17);
+                  v5);
     a1 = v17;
     if ( (CanCastTo & 0x80000000) == 0 )
     {

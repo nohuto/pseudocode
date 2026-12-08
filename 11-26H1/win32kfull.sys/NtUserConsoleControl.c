@@ -37,7 +37,7 @@ NTSTATUS NtUserConsoleControl(CONSOLECONTROL Command, PVOID ConsoleInformation, 
         }
         v9 = v3;
         RtlCopyFromUser(&Destination, ConsoleInformation, v3);
-        v8 = xxxConsoleControl(Command, (struct _CONSOLE_PROCESS_INFO *)&Destination, (unsigned int)v3);
+        v8 = xxxConsoleControl(Command, (struct _CONSOLE_PROCESS_INFO *)&Destination, v3);
         RtlCopyToUser(ConsoleInformation, &Destination, v9);
       }
       else

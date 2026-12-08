@@ -35,7 +35,7 @@ bool __fastcall CRoundedRectangleGeometryData::TryMerge(
   float v23; // [rsp+2Ch] [rbp-3Ch]
   _BYTE v24[16]; // [rsp+30h] [rbp-38h] BYREF
 
-  CRoundedRectangleGeometryData::GetBaseRect((__int64)a1, (__int64)&v20, a3, a1);
+  CRoundedRectangleGeometryData::GetBaseRect((__int64)a1, (__int64)&v20);
   BaseRect = CRoundedRectangleGeometryData::GetBaseRect((__int64)a2, (__int64)v24);
   v7 = v20;
   v8 = *(float *)BaseRect;

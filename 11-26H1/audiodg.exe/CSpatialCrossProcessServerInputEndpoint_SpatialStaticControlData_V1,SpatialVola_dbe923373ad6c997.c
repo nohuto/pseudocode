@@ -15,13 +15,13 @@
 
 int __fastcall CSpatialCrossProcessServerInputEndpoint<SpatialStaticControlData_V1,SpatialVolatileControlData_V0,SpatialControlData_V1>::ReleaseInputDataPointer(
         __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        __int64 a2)
 {
-  char v5; // r14
-  __int64 v6; // rbx
-  int v7; // edi
+  char v3; // r14
+  __int64 v4; // rbx
+  char v5; // r8
+  int v6; // edi
+  char v7; // r9
   int v8; // ebp
   __int64 v9; // rcx
   char v10; // r8
@@ -39,7 +39,7 @@ int __fastcall CSpatialCrossProcessServerInputEndpoint<SpatialStaticControlData_
   char v23; // [rsp+70h] [rbp+8h] BYREF
   char v24; // [rsp+88h] [rbp+20h] BYREF
 
-  v5 = a2;
+  v3 = a2;
   if ( (byte_1400E5EC1 & 4) != 0 )
   {
     McTemplateU0pqxxx_EventWriteTransfer(
@@ -51,33 +51,31 @@ int __fastcall CSpatialCrossProcessServerInputEndpoint<SpatialStaticControlData_
       *(_BYTE *)(*(_QWORD *)(a1 + 88) + 1568LL),
       *(_DWORD *)(*(_QWORD *)(a1 + 88) + 1560LL));
   }
-  v6 = *(_QWORD *)(a1 + 88);
-  if ( _InterlockedExchange((volatile __int32 *)(*(_QWORD *)(*(_QWORD *)(v6 + 1368) + 1344LL) + 68LL), 0) )
+  v4 = *(_QWORD *)(a1 + 88);
+  if ( _InterlockedExchange((volatile __int32 *)(*(_QWORD *)(*(_QWORD *)(v4 + 1368) + 1344LL) + 68LL), 0) )
   {
-    LOBYTE(a3) = 1;
-    v7 = 1;
+    v5 = 1;
+    v6 = 1;
   }
   else
   {
-    LOBYTE(a3) = 0;
-    v7 = 0;
+    v5 = 0;
+    v6 = 0;
   }
-  if ( _InterlockedExchange((volatile __int32 *)(*(_QWORD *)(*(_QWORD *)(v6 + 1368) + 1344LL) + 72LL), 0) )
+  if ( _InterlockedExchange((volatile __int32 *)(*(_QWORD *)(*(_QWORD *)(v4 + 1368) + 1344LL) + 72LL), 0) )
   {
-    LOBYTE(a4) = 1;
+    v7 = 1;
     v8 = 1;
   }
   else
   {
-    LOBYTE(a4) = 0;
+    v7 = 0;
     v8 = 0;
   }
-  if ( ((_BYTE)a3 || (_BYTE)a4)
-    && (unsigned int)dword_1400E5418 > 5
-    && tlgKeywordOn((__int64)&dword_1400E5418, 1LL, a3, a4) )
+  if ( (v5 || v7) && (unsigned int)dword_1400E5418 > 5 && tlgKeywordOn((__int64)&dword_1400E5418, 1LL) )
   {
     v24 = v10;
-    v12 = (const GUID *)(*(_QWORD *)(v6 + 1368) + 832LL);
+    v12 = (const GUID *)(*(_QWORD *)(v4 + 1368) + 832LL);
     v23 = v11;
     v22 = v12;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>>(
@@ -90,8 +88,8 @@ int __fastcall CSpatialCrossProcessServerInputEndpoint<SpatialStaticControlData_
       (__int64)&v23);
   }
   CSpatialCrossProcessEndpointTraceLogger::RegisterGlitches(
-    (CSpatialCrossProcessEndpointTraceLogger *)(*(_QWORD *)(v6 + 1368) + 824LL),
-    v7,
+    (CSpatialCrossProcessEndpointTraceLogger *)(*(_QWORD *)(v4 + 1368) + 824LL),
+    v6,
     v8);
   v14 = *(_QWORD *)(a1 + 88);
   v15 = 0;
@@ -138,7 +136,7 @@ LABEL_20:
   *(_BYTE *)(v20 + 1400) = 0;
   if ( (byte_1400E5EC1 & 4) != 0 )
   {
-    LODWORD(v20) = McTemplateU0pqxxx_EventWriteTransfer(v14, v13, *(_QWORD *)(a1 + 88), 8, v5, v15, 0);
+    LODWORD(v20) = McTemplateU0pqxxx_EventWriteTransfer(v14, v13, *(_QWORD *)(a1 + 88), 8, v3, v15, 0);
   }
   return v20;
 }

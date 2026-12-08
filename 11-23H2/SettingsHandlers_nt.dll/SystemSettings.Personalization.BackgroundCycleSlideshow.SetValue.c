@@ -103,10 +103,7 @@ LABEL_10:
       goto LABEL_15;
     }
     v13 = &dword_1802F5658[v5];
-    SlideshowOptions = SystemSettings::Personalization::DesktopWallpaperHelper::SetSlideshowOptions(
-                         (__int64 *)&ppv,
-                         v16[1],
-                         (unsigned int)*v13);
+    SlideshowOptions = SystemSettings::Personalization::DesktopWallpaperHelper::SetSlideshowOptions((__int64 *)&ppv);
     if ( SlideshowOptions < 0 )
     {
       v12 = 1295LL;

@@ -27,16 +27,16 @@
 void __fastcall zzzDestroyQueue(tagQ *this, tagTHREADINFO *a2)
 {
   int v2; // esi
-  char v5; // dl
-  __int64 v6; // rdx
-  __int64 v7; // rbp
-  __int64 v8; // r11
-  __int64 v9; // r8
-  __int64 v10; // r10
-  int v11; // r9d
-  __int64 v12; // r14
-  __int64 v13; // rdx
-  int v14; // eax
+  __int64 v5; // rcx
+  char v6; // dl
+  __int64 v7; // rdx
+  __int64 v8; // rbp
+  __int64 v9; // r11
+  __int64 v10; // r8
+  __int64 v11; // r10
+  int v12; // r9d
+  __int64 v13; // r14
+  __int64 v14; // rcx
   __int64 v15; // [rsp+20h] [rbp-48h]
 
   v2 = 0;
@@ -48,14 +48,14 @@ void __fastcall zzzDestroyQueue(tagQ *this, tagTHREADINFO *a2)
   {
     if ( *((tagTHREADINFO **)this + 9) == a2 )
     {
-      v5 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      v6 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         && (WPP_GLOBAL_Control->Flags[0] & 0x40000) != 0
         && WPP_GLOBAL_Control->Level >= 4u;
-      if ( v5 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      if ( v6 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         WPP_RECORDER_AND_TRACE_SF_qqq(
           WPP_GLOBAL_Control->Logger,
-          v5,
+          v6,
           WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED,
           gBaseLog,
           v15,
@@ -67,60 +67,60 @@ void __fastcall zzzDestroyQueue(tagQ *this, tagTHREADINFO *a2)
     }
     if ( a2 && (*((tagTHREADINFO **)this + 13) == a2 || *((tagTHREADINFO **)this + 12) == a2) )
     {
-      v6 = *((_QWORD *)this + 60);
-      v7 = 0LL;
+      v7 = *((_QWORD *)this + 60);
       v8 = 0LL;
       v9 = 0LL;
-      while ( v6 )
+      v10 = 0LL;
+      while ( v7 )
       {
-        if ( (*(_DWORD *)(v6 + 496) & 1) == 0 )
+        if ( (*(_DWORD *)(v7 + 496) & 1) == 0 )
         {
-          v10 = *((_QWORD *)a2 + 57);
-          v7 = v6;
-          v11 = *(_DWORD *)(v10 + 8);
-          if ( (v11 & 6) != 0 && (*(_BYTE *)(*(_QWORD *)(v6 + 456) + 16LL) & 6) != 0 )
+          v11 = *((_QWORD *)a2 + 57);
+          v8 = v7;
+          v12 = *(_DWORD *)(v11 + 8);
+          if ( (v12 & 6) != 0 && (*(_BYTE *)(*(_QWORD *)(v7 + 456) + 16LL) & 6) != 0 )
           {
-            v8 = v6;
+            v9 = v7;
           }
-          if ( (v11 & 1) != 0 && (*(_BYTE *)(*(_QWORD *)(v6 + 456) + 16LL) & 1) != 0 )
+          if ( (v12 & 1) != 0 && (*(_BYTE *)(*(_QWORD *)(v7 + 456) + 16LL) & 1) != 0 )
           {
-            v9 = v6;
+            v10 = v7;
           }
-          if ( (*(_DWORD *)(v10 + 16) & 0x400) != 0 && (*(_DWORD *)(*(_QWORD *)(v6 + 456) + 16LL) & 0x400) != 0 )
+          if ( (*(_DWORD *)(v11 + 16) & 0x400) != 0 && (*(_DWORD *)(*(_QWORD *)(v7 + 456) + 16LL) & 0x400) != 0 )
           {
-            v9 = v6;
+            v10 = v7;
           }
         }
-        v6 = *(_QWORD *)(v6 + 1536);
+        v7 = *(_QWORD *)(v7 + 1536);
       }
-      v12 = v7;
-      if ( v8 )
-      {
-        v12 = v8;
-      }
+      v13 = v8;
       if ( v9 )
       {
-        v7 = v9;
+        v13 = v9;
+      }
+      if ( v10 )
+      {
+        v8 = v10;
       }
       if ( qword_1C028D580 && (int)qword_1C028D580() >= 0 )
       {
-        if ( v12 )
+        if ( v13 )
         {
-          SetWakeBit(v12, *(_DWORD *)(*((_QWORD *)a2 + 57) + 8LL) & 6);
+          SetWakeBit(v13, *(_DWORD *)(*((_QWORD *)a2 + 57) + 8LL) & 6);
         }
-        if ( v7 )
+        if ( v8 )
         {
-          SetWakeBit(v7, *(_DWORD *)(*((_QWORD *)a2 + 57) + 8LL) & 1);
-          SetWakeBit(v7, *(_DWORD *)(*((_QWORD *)a2 + 57) + 8LL) & 0x400);
+          SetWakeBit(v8, *(_DWORD *)(*((_QWORD *)a2 + 57) + 8LL) & 1);
+          SetWakeBit(v8, *(_DWORD *)(*((_QWORD *)a2 + 57) + 8LL) & 0x400);
         }
       }
       if ( *((tagTHREADINFO **)this + 13) == a2 )
       {
-        *((_QWORD *)this + 13) = v7;
+        *((_QWORD *)this + 13) = v8;
       }
       if ( *((tagTHREADINFO **)this + 12) == a2 )
       {
-        *((_QWORD *)this + 12) = v12;
+        *((_QWORD *)this + 12) = v13;
         ApiSetEditionUpdateRawMouseMode((__int64)this);
       }
     }
@@ -128,21 +128,11 @@ void __fastcall zzzDestroyQueue(tagQ *this, tagTHREADINFO *a2)
   }
   else
   {
-    if ( (tagQ *)gpqForeground == this )
+    if ( (tagQ *)gpqForeground == this && *((_QWORD *)this + 15) )
     {
-      v13 = *((_QWORD *)this + 15);
-      if ( v13 )
-      {
-        v14 = 49;
-        if ( gdwDeferWinEvent )
-        {
-          v14 = 51;
-        }
-        LODWORD(v15) = v14;
-        xxxWindowEvent(2147483651LL, v13, 0LL, 6LL, v15);
-      }
+      xxxWindowEvent(2147483651LL);
     }
-    if ( qword_1C028D5A0 && (int)qword_1C028D5A0() >= 0 && qword_1C028D5A8 )
+    if ( qword_1C028D5A0 && (int)qword_1C028D5A0(v5) >= 0 && qword_1C028D5A8 )
     {
       qword_1C028D5A8(this);
     }
@@ -151,15 +141,15 @@ void __fastcall zzzDestroyQueue(tagQ *this, tagTHREADINFO *a2)
     HMAssignmentUnlock((__int64 *)this + 17);
     if ( (int)IsClearDelegationCaptureSupported() >= 0 )
     {
-      ClearDelegationCapture((__int64)this);
+      ClearDelegationCapture();
     }
     HMAssignmentUnlock((__int64 *)this + 38);
     LockQCursor((__int64)this, 0LL);
     if ( (int)IsFreeMessageListSupported() >= 0 )
     {
-      FreeMessageList((__int64)this + 24);
+      FreeMessageList();
     }
-    if ( qword_1C028D5C0 && (int)qword_1C028D5C0() >= 0 && (tagQ *)gpqForeground == this && qword_1C028D5C8 )
+    if ( qword_1C028D5C0 && (int)qword_1C028D5C0(v14) >= 0 && (tagQ *)gpqForeground == this && qword_1C028D5C8 )
     {
       qword_1C028D5C8(0LL);
     }

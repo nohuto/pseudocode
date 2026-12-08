@@ -33,24 +33,24 @@
  *     MiReturnCommit
  */
 
-__int64 __fastcall MiAcquireNonPagedResources(void *a1, unsigned __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall MiAcquireNonPagedResources(void *a1, unsigned __int64 a2, __int64 a3, unsigned int a4)
 {
-  unsigned __int64 v7; // r8
-  __int64 v8; // r8
-  __int64 v9; // r9
+  int v7; // eax
+  char v8; // r8
 
   if ( (a4 & 1) != 0 )
   {
-    MiChargeCommit((__int64)a1, a2, 4uLL, a4);
+    MiChargeCommit((__int64)a1, a2, 4);
     MiChargeResident(a1, a2, 0xFFFFFFFFLL);
     return 0LL;
   }
-  v7 = ((unsigned int)a4 >> 1) & 1 | 2;
+  v7 = (a4 >> 1) & 1;
+  v8 = v7 | 2;
   if ( (a4 & 4) == 0 )
   {
-    v7 = ((unsigned int)a4 >> 1) & 1;
+    v8 = v7;
   }
-  if ( !(unsigned int)MiChargeCommit((__int64)a1, a2, v7, a4) )
+  if ( !(unsigned int)MiChargeCommit((__int64)a1, a2, v8) )
   {
     return 3221225773LL;
   }
@@ -58,6 +58,6 @@ __int64 __fastcall MiAcquireNonPagedResources(void *a1, unsigned __int64 a2, __i
   {
     return 0LL;
   }
-  MiReturnCommit((__int64)a1, a2, v8, v9);
+  MiReturnCommit((__int64)a1, a2);
   return 3221225626LL;
 }

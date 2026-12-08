@@ -62,7 +62,7 @@ __int64 __fastcall InetSetAllPortExclusionGrantingParameters(__int64 a1)
   }
   KeEnterCriticalRegion();
   ExAcquireResourceSharedLite((PERESOURCE)v2, 1u);
-  v11 = InetVerifyExclusionFlags(*(__int64 **)(v2 + 136), v13, v6);
+  v11 = InetVerifyExclusionFlags(*(__int64 **)(v2 + 136), v13);
   ExReleaseResourceLite((PERESOURCE)v2);
   KeLeaveCriticalRegion();
   if ( v11 )

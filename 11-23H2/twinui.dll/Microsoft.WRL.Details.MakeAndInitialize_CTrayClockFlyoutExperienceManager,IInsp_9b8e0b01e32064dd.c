@@ -58,8 +58,7 @@ LABEL_5:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Windows::Internal::Shell::Experience::ITrayClockFlyoutExperienceManager,IWeakReferenceSource>::CanCastTo(
                   (__int64)v6,
-                  v8,
-                  (__int64)a1);
+                  v8);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(CTrayClockFlyoutExperienceManager *))(*(_QWORD *)*a1 + 8LL))(*a1);

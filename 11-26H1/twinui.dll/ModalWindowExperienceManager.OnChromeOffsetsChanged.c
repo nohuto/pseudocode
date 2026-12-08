@@ -19,41 +19,36 @@ __int64 __fastcall ModalWindowExperienceManager::OnChromeOffsetsChanged(
         struct IApplicationFrame *a2)
 {
   __int64 v4; // rbx
-  __int64 v5; // r8
-  _QWORD **v6; // rax
-  __int64 v7; // r8
-  _QWORD *v8; // rax
-  unsigned int v9; // ebx
-  __int64 v11; // rax
-  __int64 v12; // rsi
-  __int64 v13[3]; // [rsp+20h] [rbp-18h] BYREF
+  _QWORD **v5; // rax
+  _QWORD *v6; // rax
+  unsigned int v7; // ebx
+  __int64 v9; // rsi
+  __int64 v10[3]; // [rsp+20h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+30h]
-  __int64 v15; // [rsp+70h] [rbp+38h] BYREF
-  __int64 v16; // [rsp+78h] [rbp+40h]
-  _RTL_CRITICAL_SECTION *v17; // [rsp+80h] [rbp+48h]
-  __int64 v18; // [rsp+88h] [rbp+50h] BYREF
+  __int64 v12; // [rsp+70h] [rbp+38h] BYREF
+  __int64 v13; // [rsp+78h] [rbp+40h]
+  _RTL_CRITICAL_SECTION *v14; // [rsp+80h] [rbp+48h]
+  __int64 v15; // [rsp+88h] [rbp+50h] BYREF
 
-  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v13);
+  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v10);
   v4 = 0LL;
-  v16 = 0LL;
+  v13 = 0LL;
   EnterCriticalSection(this + 5);
-  v17 = this + 5;
-  v6 = (_QWORD **)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+  v14 = this + 5;
+  v5 = (_QWORD **)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                     (__int64)&this[6].LockCount,
-                    &v18,
-                    v5);
+                    &v15);
   std::find_if_std::_List_iterator_std::_List_val_std::_List_simple_types_std::pair___int64_const__std::shared_ptr_ViewInfoAuto___________lambda_864298cd80e95d490f2720c0bb5c0bdd___(
-    &v15,
+    &v12,
     *(_QWORD **)this[6].OwningThread,
-    *v6,
+    *v5,
     (__int64)a2);
-  v8 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+  v6 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                    (__int64)&this[6].LockCount,
-                   &v18,
-                   v7);
-  if ( v15 == *v8 )
+                   &v15);
+  if ( v12 == *v6 )
   {
-    v9 = -2147023728;
+    v7 = -2147023728;
     wil::details::in1diag3::Return_Hr(
       retaddr,
       2195LL,
@@ -71,14 +66,14 @@ __int64 __fastcall ModalWindowExperienceManager::OnChromeOffsetsChanged(
   }
   else
   {
-    v11 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v15);
-    std::shared_ptr<ViewInfoAuto>::operator=(v13, v11 + 8);
-    v12 = *(_QWORD *)(v13[0] + 8);
-    if ( v12 )
+    std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v12);
+    std::shared_ptr<ViewInfoAuto>::operator=(v10);
+    v9 = *(_QWORD *)(v10[0] + 8);
+    if ( v9 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v12 + 8LL))(*(_QWORD *)(v13[0] + 8));
-      v4 = v12;
-      v16 = v12;
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v9 + 8LL))(*(_QWORD *)(v10[0] + 8));
+      v4 = v9;
+      v13 = v9;
     }
     if ( this != (_RTL_CRITICAL_SECTION *)-200LL )
     {
@@ -89,8 +84,8 @@ __int64 __fastcall ModalWindowExperienceManager::OnChromeOffsetsChanged(
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 96LL))(v4);
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
     }
-    v9 = 0;
+    v7 = 0;
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v13);
-  return v9;
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v10);
+  return v7;
 }

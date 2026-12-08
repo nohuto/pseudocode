@@ -33,7 +33,7 @@ char __fastcall PopFxRegisterDeviceWithPep(ULONG_PTR a1, __int64 a2, _QWORD *a3,
     CurrentThread = KeGetCurrentThread();
     v8 = 0;
     --CurrentThread->KernelApcDisable;
-    v10 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxPluginLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&PopFxPluginLock, 0, v10, (__int64)&PopFxPluginLock);

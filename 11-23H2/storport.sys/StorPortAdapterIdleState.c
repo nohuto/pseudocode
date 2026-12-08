@@ -11,7 +11,7 @@
 
 void __fastcall StorPortAdapterIdleState(__int64 a1, ULONG a2, __int64 a3)
 {
-  int v3; // esi
+  unsigned int v3; // esi
   POHANDLE **v6; // rdi
   unsigned __int64 v7; // rcx
   bool v8; // zf

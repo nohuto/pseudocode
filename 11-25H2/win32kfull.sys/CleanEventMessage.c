@@ -54,7 +54,7 @@ void __fastcall CleanEventMessage(struct tagQMSG *a1)
       }
       break;
     case 0x14:
-      FreePointerMessageParams((__int64)a1);
+      FreePointerMessageParams((__int64)a1, (unsigned int)(*((_DWORD *)a1 + 24) - 20));
       return;
     case 0x1B:
       ShellWindowPos::FreePositionEvent((void **)a1, (struct tagQMSG *)(unsigned int)(*((_DWORD *)a1 + 24) - 27));

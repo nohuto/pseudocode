@@ -116,27 +116,14 @@ void __fastcall VIDMM_GLOBAL::ResetBackingStore(VIDMM_GLOBAL *this, struct _VIDM
         if ( v9 != -1071775472 )
         {
           WdLogSingleEntry1(1LL, 7232LL);
-          DxgkLogInternalTriageEvent(
-            v14,
-            0x40000LL,
-            v15,
-            (__int64)L"Expected either STATUS_SUCCESS or STATUS_GRAPHICS_INVALID_ALLOCATION_USAGE from Reset",
-            7232LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v14, 0x40000LL, v15);
         }
         _InterlockedIncrement(&dword_1C00767F8);
         WdLogSingleEntry1(6LL, 7236LL);
-        DxgkLogInternalTriageEvent(
-          v16,
-          262145LL,
-          v17,
-          (__int64)L"Couldn't allocate virtual address range to reset backing store.",
-          7236LL,
-          0LL,
-          0LL,
-          0LL);
+        HIDWORD(v20) = 0;
+        HIDWORD(v19) = 0;
+        HIDWORD(v18) = 0;
+        DxgkLogInternalTriageEvent(v16, 262145LL, v17);
       }
       *((_DWORD *)a2 + 17) |= 0x8000000u;
 LABEL_10:

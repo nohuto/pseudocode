@@ -15,7 +15,7 @@ volatile signed __int32 *__fastcall ExAcquireCacheAwarePushLockExclusive(volatil
   volatile signed __int32 **v5; // rbx
   volatile signed __int32 *v6; // rcx
 
-  result = (volatile signed __int32 *)KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+  result = (volatile signed __int32 *)KeAbPreAcquire((__int64)a1, 0LL);
   v3 = a1 + 1;
   v4 = (char *)result;
   v5 = a1 + 32;

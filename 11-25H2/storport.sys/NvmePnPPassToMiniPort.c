@@ -172,7 +172,7 @@ __int64 NvmePnPPassToMiniPort(__int64 a1, int a2, __int64 a3, ...)
   }
 LABEL_36:
   RaidXrbDeallocateResources(v17, 0);
-  NVMeFreeContiguousIoResources(v3, (__int64)ContiguousIoResources);
+  NVMeFreeContiguousIoResources(v3);
 LABEL_37:
   if ( Srb )
   {

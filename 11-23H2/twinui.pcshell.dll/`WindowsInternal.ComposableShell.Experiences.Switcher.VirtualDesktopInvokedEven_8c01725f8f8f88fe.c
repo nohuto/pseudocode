@@ -14,12 +14,11 @@ _QWORD *__fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::Vir
         __int64 (__fastcall ***a2)(_QWORD, __int64, __int64 *))
 {
   __int64 v3; // rbx
-  __int64 v4; // rdx
   __int64 WeakReference; // rsi
 
   *a1 = &`WindowsInternal::ComposableShell::Experiences::Switcher::VirtualDesktopInvokedEventHandler::VirtualDesktopInvokedEventHandler'::`2'::__abi_PointerToMemberWeakRefCapture::`vftable';
   v3 = __abi_winrt_cast_to(0, a2, (__int64)&_uuidof__AUIWeakReferenceSource_Details_Platform__);
-  WeakReference = Platform::Details::IWeakReferenceSource::GetWeakReference(v3, v4);
+  WeakReference = Platform::Details::IWeakReferenceSource::GetWeakReference(v3);
   a1[1] = __abi_winrt_ptr_ctor(WeakReference);
   if ( WeakReference )
   {

@@ -34,15 +34,7 @@ __int64 __fastcall VidSchSetPriorityHwContext(__int64 a1, unsigned int a2, __int
   else
   {
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v5,
-      0x40000LL,
-      v6,
-      (__int64)L"NULL pointer in pVidSchContext, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v5, 0x40000LL, v6);
     return 3221225485LL;
   }
 }

@@ -78,7 +78,7 @@ LABEL_11:
     IsVerifierApplicableToImage = -1073738629;
     goto LABEL_25;
   }
-  if ( v6 <= 1 || (unsigned int)VfUtilIsProtectedDriver((__int64)v3) )
+  if ( v6 <= 1 || (unsigned int)VfUtilIsProtectedDriver() )
   {
     IsVerifierApplicableToImage = -1073738739;
     goto LABEL_25;

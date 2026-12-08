@@ -53,26 +53,25 @@ __int64 __fastcall RaidAdapterSendSrbIoControlSynchronously(
   __int64 v16; // rdx
   _QWORD *ContiguousIoResources; // rax
   __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // rsi
-  int v21; // r14d
-  char v22; // r12
+  __int64 v19; // rsi
+  int v20; // r14d
+  char v21; // r12
+  int v22; // eax
   int v23; // eax
-  int v24; // eax
-  __int64 v25; // rbx
-  __int64 v26; // rcx
+  __int64 v24; // rbx
+  __int64 v25; // rcx
   __int64 LockArray_high; // rdx
-  _IRP *v28; // rax
-  int v29; // eax
-  KIRQL v30; // bl
-  __int64 v32; // [rsp+30h] [rbp-58h]
+  _IRP *v27; // rax
+  int v28; // eax
+  KIRQL v29; // bl
+  __int64 v31; // [rsp+30h] [rbp-58h]
   _KEVENT Event; // [rsp+38h] [rbp-50h] BYREF
   LARGE_INTEGER Timeout; // [rsp+90h] [rbp+8h] BYREF
-  unsigned int *v35; // [rsp+A0h] [rbp+18h]
-  ULONG v36; // [rsp+A8h] [rbp+20h]
+  unsigned int *v34; // [rsp+A0h] [rbp+18h]
+  ULONG v35; // [rsp+A8h] [rbp+20h]
 
-  v36 = a4;
-  v35 = a3;
+  v35 = a4;
+  v34 = a3;
   v7 = *(_DWORD *)(a1 + 484);
   v10 = *(_BYTE *)(a1 + 442);
   v13 = *(void **)(a1 + 8);
@@ -80,19 +79,19 @@ __int64 __fastcall RaidAdapterSendSrbIoControlSynchronously(
   v14 = 0LL;
   Srb = RaidAllocateSrb(v13, 2u, v10, 0);
   ContiguousIoResources = StorAllocateContiguousIoResources(((v7 + 7) & 0xFFFFFFF8) + 1104, v16, a1);
-  v32 = (__int64)ContiguousIoResources;
+  v31 = (__int64)ContiguousIoResources;
   if ( Srb && ContiguousIoResources )
   {
-    v20 = (__int64)(ContiguousIoResources + 6);
+    v19 = (__int64)(ContiguousIoResources + 6);
     RaidZeroXrb((__int64)(ContiguousIoResources + 6), v18, 0, 0LL);
-    v21 = RaidBuildMdlForXrb(v20, a3, a4);
-    if ( v21 >= 0 )
+    v20 = RaidBuildMdlForXrb(v19, a3, a4);
+    if ( v20 >= 0 )
     {
-      v22 = a6;
-      v23 = a7;
+      v21 = a6;
+      v22 = a7;
       if ( !a6 )
       {
-        v23 = a7 | 0x102;
+        v22 = a7 | 0x102;
         if ( Srb[2] == 40 )
         {
           *((_WORD *)Srb + 19) = 32;
@@ -102,62 +101,62 @@ __int64 __fastcall RaidAdapterSendSrbIoControlSynchronously(
           Srb[9] = 32;
         }
       }
-      v24 = v23 | 1;
+      v23 = v22 | 1;
       if ( *(_BYTE *)(a1 + 442) == 1 )
       {
-        v25 = *((unsigned int *)Srb + 13);
+        v24 = *((unsigned int *)Srb + 13);
         v14 = Srb;
         *((_DWORD *)Srb + 5) = 2;
-        *((_DWORD *)Srb + 6) = v24;
+        *((_DWORD *)Srb + 6) = v23;
         if ( (unsigned int)Feature_Servicing_UniqueTagging__private_IsEnabledDeviceUsage() && IsUniqueTaggingEnabled(a1) )
         {
           LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
           _InterlockedIncrement(*(volatile signed __int32 **)(*(_QWORD *)(a1 + 6080) + 8 * LockArray_high));
-          v26 = **(_QWORD **)(*(_QWORD *)(a1 + 6080) + 8 * LockArray_high);
-          *((_DWORD *)Srb + 11) = HIDWORD(v26);
+          v25 = **(_QWORD **)(*(_QWORD *)(a1 + 6080) + 8 * LockArray_high);
+          *((_DWORD *)Srb + 11) = HIDWORD(v25);
         }
         else
         {
-          LODWORD(v26) = -1;
+          LODWORD(v25) = -1;
         }
-        *((_DWORD *)Srb + 8) = v26;
-        *((_QWORD *)Srb + 8) = v35;
-        *((_DWORD *)Srb + 15) = v36;
+        *((_DWORD *)Srb + 8) = v25;
+        *((_QWORD *)Srb + 8) = v34;
+        *((_DWORD *)Srb + 15) = v35;
         *((_WORD *)Srb + 18) = IoGetIoPriorityHint(a2);
         *((_DWORD *)Srb + 10) = *(_DWORD *)(a1 + 4060);
-        *((_QWORD *)Srb + 12) = v20;
+        *((_QWORD *)Srb + 12) = v19;
         *((_QWORD *)Srb + 10) = a2;
-        *(_WORD *)&Srb[v25 + 8] = 0;
-        Srb[v25 + 10] = 0;
-        *(_QWORD *)(v20 + 168) = Srb;
-        *(_QWORD *)(v20 + 184) = *((_QWORD *)Srb + 8);
-        v28 = (_IRP *)*((_QWORD *)Srb + 12);
+        *(_WORD *)&Srb[v24 + 8] = 0;
+        Srb[v24 + 10] = 0;
+        *(_QWORD *)(v19 + 168) = Srb;
+        *(_QWORD *)(v19 + 184) = *((_QWORD *)Srb + 8);
+        v27 = (_IRP *)*((_QWORD *)Srb + 12);
       }
       else
       {
-        *((_DWORD *)Srb + 3) = v24;
-        *((_QWORD *)Srb + 3) = v35;
-        *((_DWORD *)Srb + 4) = v36;
+        *((_DWORD *)Srb + 3) = v23;
+        *((_QWORD *)Srb + 3) = v34;
+        *((_DWORD *)Srb + 4) = v35;
         *(_WORD *)Srb = 88;
         Srb[2] = 2;
         Srb[8] = -1;
         *((_DWORD *)Srb + 5) = *(_DWORD *)(a1 + 4060);
-        *((_QWORD *)Srb + 6) = v20;
+        *((_QWORD *)Srb + 6) = v19;
         *(_WORD *)(Srb + 5) = 0;
         Srb[7] = 0;
-        *(_QWORD *)(v20 + 168) = Srb;
-        *(_QWORD *)(v20 + 184) = *((_QWORD *)Srb + 3);
-        v28 = a2;
+        *(_QWORD *)(v19 + 168) = Srb;
+        *(_QWORD *)(v19 + 184) = *((_QWORD *)Srb + 3);
+        v27 = a2;
       }
-      *(_QWORD *)(v20 + 176) = v28;
-      RaSrbSetMiniportContext(a1, (__int64)Srb, v32 + 1104);
-      if ( v22 )
+      *(_QWORD *)(v19 + 176) = v27;
+      RaSrbSetMiniportContext(a1, (__int64)Srb, v31 + 1104);
+      if ( v21 )
       {
-        *(_BYTE *)(v20 + 17) |= 8u;
+        *(_BYTE *)(v19 + 17) |= 8u;
       }
-      KeInitializeEvent((PRKEVENT)(v20 + 664), NotificationEvent, 0);
-      *(_QWORD *)(v20 + 656) = RaidXrbSignalCompletion;
-      if ( v22
+      KeInitializeEvent((PRKEVENT)(v19 + 664), NotificationEvent, 0);
+      *(_QWORD *)(v19 + 656) = RaidXrbSignalCompletion;
+      if ( v21
         && (RaidPauseAdapterQueue(a1),
             KeInitializeEvent(&Event, NotificationEvent, 0),
             StorSetIoGatewayEmptyEvent(*(_QWORD *)(a1 + 896), &Event),
@@ -165,7 +164,7 @@ __int64 __fastcall RaidAdapterSendSrbIoControlSynchronously(
             KeWaitForSingleObject(&Event, Executive, 0, 0, &Timeout)) )
       {
         a2->IoStatus.Information = 0LL;
-        v21 = -1073741823;
+        v20 = -1073741823;
       }
       else
       {
@@ -183,7 +182,7 @@ __int64 __fastcall RaidAdapterSendSrbIoControlSynchronously(
               WPP_GLOBAL_Control->Logger,
               0x3Fu,
               (__int64)&WPP_8c24bdd9ebcf387ab12248bfb6384bf4_Traceguids,
-              v20,
+              v19,
               v14,
               *((_QWORD *)v14 + 13));
           }
@@ -196,44 +195,44 @@ __int64 __fastcall RaidAdapterSendSrbIoControlSynchronously(
             WPP_GLOBAL_Control->Logger,
             0x40u,
             (__int64)&WPP_8c24bdd9ebcf387ab12248bfb6384bf4_Traceguids,
-            v20,
+            v19,
             Srb,
             *((_QWORD *)Srb + 7));
         }
         if ( *(_BYTE *)(a1 + 4306) )
         {
-          v29 = RaidAdapterRaiseIrqlAndExecuteXrb(a1, (_QWORD *)v20);
+          v28 = RaidAdapterRaiseIrqlAndExecuteXrb(a1, (_QWORD *)v19);
         }
         else
         {
-          v29 = RaidAdapterExecuteXrb(a1, (_QWORD *)v20);
+          v28 = RaidAdapterExecuteXrb(a1, (_QWORD *)v19);
         }
-        v21 = v29;
-        if ( v29 >= 0 )
+        v20 = v28;
+        if ( v28 >= 0 )
         {
-          KeWaitForSingleObject((PVOID)(v20 + 664), Executive, 0, 0, 0LL);
-          v21 = RaidSrbStatusToNtStatus(Srb[3]);
+          KeWaitForSingleObject((PVOID)(v19 + 664), Executive, 0, 0, 0LL);
+          v20 = RaidSrbStatusToNtStatus(Srb[3]);
         }
-        if ( v22 )
+        if ( v21 )
         {
-          v30 = KfRaiseIrql(2u);
+          v29 = KfRaiseIrql(2u);
           RaidResumeAndRestartAdapterQueues(a1);
-          KeLowerIrql(v30);
+          KeLowerIrql(v29);
         }
-        if ( (*(_BYTE *)(v20 + 17) & 1) != 0 )
+        if ( (*(_BYTE *)(v19 + 17) & 1) != 0 )
         {
-          RaidAdapterPoFxIdleComponentFromMiniport(a1, *(_DWORD *)(v20 + 748));
-          *(_BYTE *)(v20 + 17) &= ~1u;
+          RaidAdapterPoFxIdleComponentFromMiniport(a1, *(_DWORD *)(v19 + 748));
+          *(_BYTE *)(v19 + 17) &= ~1u;
         }
         if ( *(_QWORD *)(a1 + 4896) )
         {
           RaidAdapterPoFxIdleComponent(a1, 0, 0);
         }
-        if ( v21 >= 0 )
+        if ( v20 >= 0 )
         {
-          if ( !a5 || (v21 = a5(v35[5]), v21 >= 0) )
+          if ( !a5 || (v20 = a5(v34[5]), v20 >= 0) )
           {
-            v21 = PortSrbTranslateSrbToNtStatus(Srb[3]);
+            v20 = PortSrbTranslateSrbToNtStatus(Srb[3]);
           }
         }
       }
@@ -241,15 +240,15 @@ __int64 __fastcall RaidAdapterSendSrbIoControlSynchronously(
   }
   else
   {
-    v20 = 0LL;
-    v21 = -1073741801;
+    v19 = 0LL;
+    v20 = -1073741801;
     if ( !ContiguousIoResources )
     {
       goto LABEL_48;
     }
   }
-  RaidXrbDeallocateResources(v20, 0, v19);
-  StorFreeContiguousIoResources(a1, v32);
+  RaidXrbDeallocateResources(v19, 0);
+  StorFreeContiguousIoResources(a1, v31);
 LABEL_48:
   if ( Srb )
   {
@@ -269,5 +268,5 @@ LABEL_48:
     }
     ExFreePoolWithTag(Srb, 'rSaR');
   }
-  return (unsigned int)v21;
+  return (unsigned int)v20;
 }

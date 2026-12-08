@@ -47,11 +47,7 @@ LABEL_11:
   *a3 = v7;
   if ( v7 )
   {
-    winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(
-      (__int64)v4,
-      v7,
-      a3,
-      0LL);
+    winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef((__int64)v4);
   }
   else
   {

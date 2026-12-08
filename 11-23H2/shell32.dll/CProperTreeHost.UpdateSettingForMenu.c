@@ -16,7 +16,7 @@ __int64 __fastcall CProperTreeHost::UpdateSettingForMenu(IUnknown **a1, int a2)
   v5 = 0;
   if ( v4 )
   {
-    return (unsigned int)CProperTreeHost::UpdateSetting((__int64)(a1 + 48), a2, 0LL);
+    return (unsigned int)CProperTreeHost::UpdateSetting((__int64)(a1 + 48), a2);
   }
   return v5;
 }

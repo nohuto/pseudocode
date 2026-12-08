@@ -28,7 +28,7 @@ __int64 __fastcall NvmeFabricControllerQueueReceiveAuthChallenge(__int64 a1, __i
   char v16; // dl
   char v17; // cl
   int v18; // ecx
-  __int64 v19; // rdx
+  unsigned __int16 v19; // dx
   __int16 KeyLength; // ax
   __int64 v21; // rdx
   unsigned int v22; // r9d
@@ -203,16 +203,16 @@ LABEL_40:
     goto LABEL_40;
   }
 LABEL_35:
-  v19 = *(unsigned __int16 *)(v13 + 1586);
+  v19 = *(_WORD *)(v13 + 1586);
   if ( (v19 & 3) != 0 )
   {
     goto LABEL_40;
   }
-  if ( (unsigned __int16)v19 > 0x400u )
+  if ( v19 > 0x400u )
   {
     goto LABEL_40;
   }
-  KeyLength = DhGetKeyLength(v18, v19, v15, v12);
+  KeyLength = DhGetKeyLength(v18);
   if ( (_WORD)v21 != KeyLength
     || !*(_DWORD *)(v13 + 1588)
     || v21 + (unsigned __int64)*(unsigned __int8 *)(v13 + 1582) + 16 > 0x1000 )

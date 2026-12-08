@@ -142,7 +142,7 @@ LABEL_7:
                 v1 + 104,
                 v4);
         *(_QWORD *)(v1 + 352) = v12;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v12) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
 LABEL_10:
           winrt::impl::notify_awaiter<winrt::apartment_context &>::await_resume(*(_QWORD *)(v1 + 352));

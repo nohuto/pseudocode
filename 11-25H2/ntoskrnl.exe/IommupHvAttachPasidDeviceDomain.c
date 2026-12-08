@@ -44,7 +44,7 @@ __int64 __fastcall IommupHvAttachPasidDeviceDomain(__int64 a1, __int64 a2, __int
   if ( *(_DWORD *)(a2 + 8) != 1 )
   {
     v7 = (unsigned __int64 *)(a2 + 104);
-    v8 = KeAbPreAcquire(a2 + 104, 0LL, 0LL);
+    v8 = KeAbPreAcquire(a2 + 104, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
     {

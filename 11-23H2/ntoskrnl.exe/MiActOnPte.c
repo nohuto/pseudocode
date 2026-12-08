@@ -158,7 +158,7 @@ __int64 __fastcall MiActOnPte(
 LABEL_14:
         if ( v17 == 2 )
         {
-          updated = MiUpdatePfnPriority(v19, a6, v10 == 0LL);
+          updated = MiUpdatePfnPriority(v19, a6);
           _InterlockedAnd64((volatile signed __int64 *)(v19 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           v29 = (__int64)v55;
           if ( updated != -1 && !v10 )
@@ -262,7 +262,7 @@ LABEL_106:
       {
         if ( a5 == 2 )
         {
-          MiUpdatePfnPriority(v19, a6, 1LL);
+          MiUpdatePfnPriority(v19, a6);
           goto LABEL_45;
         }
         v32 = *(_BYTE *)(v19 + 34);

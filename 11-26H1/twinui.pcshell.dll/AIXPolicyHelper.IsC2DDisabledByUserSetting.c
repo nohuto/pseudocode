@@ -13,10 +13,6 @@ bool __fastcall AIXPolicyHelper::IsC2DDisabledByUserSetting(AIXPolicyHelper *thi
   char v3; // [rsp+30h] [rbp+8h] BYREF
   char v4; // [rsp+34h] [rbp+Ch]
 
-  wil::reg::try_get_value<unsigned int>(
-    (__int64)&v3,
-    a2,
-    (__int64)L"Software\\Microsoft\\Windows\\Shell\\ClickToDo",
-    (__int64)L"DisableClickToDo");
+  wil::reg::try_get_value<unsigned int>((__int64)&v3, a2);
   return v4 && *(_DWORD *)std::optional<enum winrt::WindowsUdk::UI::Shell::ShellView>::value((__int64)&v3) == 1;
 }

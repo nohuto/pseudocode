@@ -78,8 +78,7 @@ void __fastcall RaidUnitProcessBusyRequest(__int64 a1, __int64 a2, _BYTE *a3)
   }
   v10 = 0x1000D0000LL;
   v11 = (v9 & 0x102) != 0x102 && (v9 & 0x80010) == 0 && ((unsigned int)v8 > 0x20 || !_bittest64(&v10, v8));
-  LOBYTE(v10) = 1;
-  v12 = RaUnitAcquireRemoveLock(a1, (__int64)v5, v10);
+  v12 = RaUnitAcquireRemoveLock(a1, (__int64)v5, 1);
   if ( v12 >= 0 )
   {
     *(_BYTE *)(v3 + 3) &= ~0x80u;

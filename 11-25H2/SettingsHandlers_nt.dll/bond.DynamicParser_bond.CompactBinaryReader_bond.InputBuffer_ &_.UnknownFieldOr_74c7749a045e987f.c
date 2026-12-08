@@ -11,7 +11,7 @@
 
 char __fastcall bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::UnknownFieldOrTypeMismatch<1,bond::To<Windows::Data::Input::RadialControllerActionsCache,bond::BuiltInProtocols,bond::RequiredFieldValiadator<Windows::Data::Input::RadialControllerActionsCache>>>(
         bond::InputBuffer **a1,
-        unsigned __int16 a2,
+        __int16 a2,
         __int64 a3,
         __int16 a4,
         bond::InputBuffer *a5,

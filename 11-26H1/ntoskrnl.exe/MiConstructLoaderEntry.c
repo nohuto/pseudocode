@@ -72,7 +72,7 @@ __int64 __fastcall MiConstructLoaderEntry(__int128 *a1, const void **a2, const v
   v9 = 0LL;
   *a5 = 0LL;
   DWORD1(v46) = 0;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(0LL);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(256LL, v6 + 2, 1413770573LL, CurrentProcessorColor | 0x80000000);
   *((_QWORD *)&v46 + 1) = PoolMm;
   v12 = PoolMm;
@@ -117,7 +117,7 @@ LABEL_51:
     v41 = -1073741701;
     goto LABEL_51;
   }
-  v19 = MmGetCurrentProcessorColor(v18);
+  v19 = MmGetCurrentProcessorColor();
   v20 = ExAllocatePoolMm(64LL, v17 + 304, 1682730317LL, v19 | 0x80000000);
   v21 = (__int64)v20;
   if ( !v20
@@ -261,7 +261,7 @@ LABEL_42:
   if ( v48 )
   {
     v34 = MiReferenceControlAreaFile(v30);
-    if ( IoIsDeviceEjectable(*(_QWORD *)(v34 + 8), *(_QWORD *)(v34 + 8), v34) || (*(_DWORD *)(v35 + 52) & 0x11) != 0 )
+    if ( IoIsDeviceEjectable(*(_QWORD *)(v34 + 8)) || (*(_DWORD *)(v35 + 52) & 0x11) != 0 )
     {
       v24 = 0;
     }

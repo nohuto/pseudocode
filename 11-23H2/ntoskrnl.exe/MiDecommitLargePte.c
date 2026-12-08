@@ -116,7 +116,7 @@ LABEL_20:
     *v11 = v13;
     if ( v14 )
     {
-      MiWritePteShadow((__int64)v11, v13);
+      MiWritePteShadow((__int64)v11);
     }
     ++v12;
     ++v11;

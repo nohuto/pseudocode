@@ -9,24 +9,24 @@
  *     ?Reallocate@?$CSimpleStringT@G$0A@@ATL@@AEAAXH@Z
  */
 
-void __fastcall ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(__int64 *a1, unsigned int a2)
+void __fastcall ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(__int64 *a1, signed int a2)
 {
   __int64 v2; // rax
-  __int64 v3; // r8
+  signed int v3; // r8d
   int v5; // ecx
   int v6; // eax
   int v7; // eax
 
   v2 = *a1;
   v3 = a2;
-  if ( *(_DWORD *)(*a1 - 16) > (signed int)a2 )
+  if ( *(_DWORD *)(*a1 - 16) > a2 )
   {
-    v3 = *(unsigned int *)(v2 - 16);
+    v3 = *(_DWORD *)(v2 - 16);
   }
   if ( *(int *)(v2 - 8) <= 1 )
   {
     v5 = *(_DWORD *)(v2 - 12);
-    if ( v5 < (int)v3 )
+    if ( v5 < v3 )
     {
       if ( v5 <= 0x40000000 )
       {
@@ -37,11 +37,11 @@ void __fastcall ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(__int64 *a1
         v6 = 0x100000;
       }
       v7 = v5 + v6;
-      if ( v7 >= (int)v3 )
+      if ( v7 >= v3 )
       {
-        v3 = (unsigned int)v7;
+        v3 = v7;
       }
-      ATL::CSimpleStringT<unsigned short,0>::Reallocate(a1, v3, v3);
+      ATL::CSimpleStringT<unsigned short,0>::Reallocate(a1, v3);
     }
   }
   else

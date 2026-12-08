@@ -15,12 +15,11 @@ __int64 __fastcall NtUserfnPOINTERINPUT(
         unsigned __int64 a3,
         __int64 a4,
         __int64 a5,
-        unsigned int a6)
+        int a6)
 {
   __int64 v10; // rbx
   struct tagTHREADINFO *v11; // r10
   char v12; // dl
-  __int64 v13; // r8
 
   v10 = 0LL;
   v11 = PtiCurrentShared();
@@ -30,18 +29,9 @@ __int64 __fastcall NtUserfnPOINTERINPUT(
     return v10;
   }
   v12 = a6;
-  v13 = a6 - 689;
-  if ( a6 != 689 )
+  if ( a6 != 689 && a6 != 691 && (unsigned int)(a6 - 695) > 1 )
   {
-    v13 = a6 - 691;
-    if ( a6 != 691 )
-    {
-      v13 = a6 - 695;
-      if ( (unsigned int)v13 > 1 )
-      {
-        return v10;
-      }
-    }
+    return v10;
   }
   if ( a2 == 528 )
   {
@@ -58,7 +48,7 @@ __int64 __fastcall NtUserfnPOINTERINPUT(
     return xxxSendPointerMessage((struct _LIST_ENTRY *)v11, a3, a1, a2, v10, a5, v12);
   }
   if ( (a2 != 592 || (*((_DWORD *)v11 + 320) & 0x2000) != 0)
-    && IsPointerInputMessage(a2, a6, v13)
+    && IsPointerInputMessage(a2)
     && *(_QWORD *)(*(_QWORD *)(a1 + 16) + 432LL) == *((_QWORD *)v11 + 54) )
   {
     return xxxSendPointerMessage((struct _LIST_ENTRY *)v11, a3, a1, a2, v10, a5, v12);

@@ -18,36 +18,31 @@ void __fastcall lambda_2f7fc8b500d57ad36b179527aa3b33ab_::operator()_winrt::Wind
         __int64 *a1,
         volatile signed __int32 *a2)
 {
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v5; // rbx
-  _BYTE v6[56]; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v7; // [rsp+58h] [rbp-10h]
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v8; // [rsp+80h] [rbp+18h] BYREF
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v3; // rbx
+  _BYTE v4[56]; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v5; // [rsp+58h] [rbp-10h]
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *v6; // [rsp+80h] [rbp+18h] BYREF
 
-  v8 = 0LL;
+  v6 = 0LL;
   tip2::tip_test<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>>::open_helper(
-    (volatile signed __int32 **)&v8,
+    (volatile signed __int32 **)&v6,
     a2);
   tip2::tip_test<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>>::watch_errors(
-    (volatile signed __int32 **)&v8,
-    (__int64)v6);
-  wil::com_ptr_t<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v8);
+    (volatile signed __int32 **)&v6,
+    (__int64)v4);
+  wil::com_ptr_t<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v6);
   winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(
     a1,
-    (struct IUnknown *)&v8);
-  v5 = v8;
-  if ( v8 )
+    (struct IUnknown *)&v6);
+  v3 = v6;
+  if ( v6 )
   {
-    winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::SwitchToLocalVirtualDesktopInLocalSession(v8);
-    tip2::details::shared_data<1,0,0>::complete_without_lock(v7 + 8);
+    winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::SwitchToLocalVirtualDesktopInLocalSession(v6);
+    tip2::details::shared_data<1,0,0>::complete_without_lock(v5 + 8);
   }
-  if ( v5 )
+  if ( v3 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      (_QWORD **)&v8,
-      v3,
-      v4);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)&v6);
   }
-  tip2::test_watcher<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>>::~test_watcher<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>>((__int64)v6);
+  tip2::test_watcher<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>>::~test_watcher<tip2::details::merged_data<winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest,winrt::TransitionScreenUI::implementation::_tip_WaitOnLocalPCTest>>((__int64)v4);
 }

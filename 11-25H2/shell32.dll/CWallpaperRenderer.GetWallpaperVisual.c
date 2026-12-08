@@ -363,7 +363,7 @@ LABEL_76:
             &v55,
             (__int64)&v53,
             &v55.LockSemaphore,
-            &v48,
+            (__int64)&v48,
             &v52,
             (int *)&v51,
             &v50,

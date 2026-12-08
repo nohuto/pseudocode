@@ -14,12 +14,12 @@
  *     MiReservePtes
  */
 
-unsigned __int64 __fastcall MiMapSinglePage(unsigned __int64 a1, __int64 a2, int a3, char a4)
+__int64 __fastcall MiMapSinglePage(unsigned __int64 a1, __int64 a2, int a3, char a4)
 {
   __int64 v7; // rbx
   _QWORD *v8; // rdi
   unsigned int v9; // r8d
-  unsigned __int64 result; // rax
+  __int64 result; // rax
 
   v7 = a1;
   if ( a1 )
@@ -36,7 +36,7 @@ unsigned __int64 __fastcall MiMapSinglePage(unsigned __int64 a1, __int64 a2, int
   v8 = (_QWORD *)result;
   if ( result )
   {
-    v7 = (__int64)(result << 25) >> 16;
+    v7 = result << 25 >> 16;
     if ( (a4 & 2) != 0 )
     {
       *(_QWORD *)result = 0LL;

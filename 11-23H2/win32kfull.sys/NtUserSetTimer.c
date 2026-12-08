@@ -14,34 +14,32 @@ ULONG_PTR NtUserSetTimer(HWND WindowHandle, ULONG_PTR IDEvent, ULONG Elapse, TIM
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 v11; // r8
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  ULONG_PTR v14; // rbx
-  PERESOURCE *v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
+  ULONG_PTR v12; // rbx
+  PERESOURCE *v13; // rax
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // r9
   __int64 CurrentThreadWin32Thread; // rax
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  unsigned __int64 v23; // rbp
-  __int64 v24; // r8
-  __int64 v25; // r9
-  ULONG v26; // edi
-  ULONG v27; // esi
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  unsigned __int64 v21; // rbp
+  __int64 v22; // r8
+  __int64 v23; // r9
+  ULONG v24; // edi
+  ULONG v25; // esi
   _QWORD *CurrentProcessWin32Process; // rax
-  __int64 v29; // rax
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // r9
+  __int64 v27; // rax
+  __int64 v28; // rdx
+  __int64 v29; // rcx
+  __int64 v30; // r8
+  __int64 v31; // r9
 
   EnterCrit(0LL, 0LL);
-  v14 = 0LL;
+  v12 = 0LL;
   if ( !*(_QWORD *)(SGDGetUserSessionState(v10, v9, v11) + 8)
-    || (v15 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v13, v12),
-        !ExIsResourceAcquiredSharedLite(*v15)) )
+    || (v13 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(),
+        !ExIsResourceAcquiredSharedLite(*v13)) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 226);
     if ( (gdwExtraInstrumentations & 1) != 0 )
@@ -50,40 +48,40 @@ ULONG_PTR NtUserSetTimer(HWND WindowHandle, ULONG_PTR IDEvent, ULONG Elapse, TIM
     }
     DbgkWerCaptureLiveKernelDump((__int64)L"NTUSER", 400LL, 42LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0);
   }
-  CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread(v17, v16, v18, v19);
+  CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread(v15, v14, v16, v17);
   ++*(_DWORD *)(CurrentThreadWin32Thread + 48);
   if ( WindowHandle )
   {
-    v23 = ValidateHwnd((__int64)WindowHandle);
-    if ( !v23 )
+    v21 = ValidateHwnd((__int64)WindowHandle);
+    if ( !v21 )
     {
       goto LABEL_27;
     }
   }
   else
   {
-    v23 = 0LL;
+    v21 = 0LL;
   }
-  v26 = 10;
+  v24 = 10;
   if ( Elapse >= 0xA )
   {
-    v26 = Elapse;
+    v24 = Elapse;
   }
-  v27 = ToleranceDelay;
-  if ( v26 > 0x7FFFFFFF )
+  v25 = ToleranceDelay;
+  if ( v24 > 0x7FFFFFFF )
   {
-    v26 = 0x7FFFFFFF;
+    v24 = 0x7FFFFFFF;
   }
   if ( ToleranceDelay == 2147483637 )
   {
-    v27 = 0x7FFFFFFF - v26;
+    v25 = 0x7FFFFFFF - v24;
   }
-  else if ( ToleranceDelay != -1 && (v26 + ToleranceDelay < v26 || v26 + ToleranceDelay > 0x7FFFFFFF) )
+  else if ( ToleranceDelay != -1 && (v24 + ToleranceDelay < v24 || v24 + ToleranceDelay > 0x7FFFFFFF) )
   {
     UserSetLastError(87);
     goto LABEL_27;
   }
-  if ( !v23 )
+  if ( !v21 )
   {
     goto LABEL_26;
   }
@@ -92,18 +90,18 @@ ULONG_PTR NtUserSetTimer(HWND WindowHandle, ULONG_PTR IDEvent, ULONG Elapse, TIM
   {
     CurrentProcessWin32Process = 0LL;
   }
-  if ( CurrentProcessWin32Process == *(_QWORD **)(*(_QWORD *)(v23 + 16) + 432LL) )
+  if ( CurrentProcessWin32Process == *(_QWORD **)(*(_QWORD *)(v21 + 16) + 432LL) )
   {
 LABEL_26:
-    v14 = InternalSetTimer(v23, IDEvent, v26, (__int64)TimerFunc, v27, 0);
+    v12 = InternalSetTimer(v21, IDEvent, v24, (__int64)TimerFunc, v25, 0);
   }
   else
   {
     UserSetLastError(5);
   }
 LABEL_27:
-  v29 = PsGetCurrentThreadWin32Thread(v22, v21, v24, v25);
-  --*(_DWORD *)(v29 + 48);
-  UserSessionSwitchLeaveCrit(v31, v30, v32, v33);
-  return v14;
+  v27 = PsGetCurrentThreadWin32Thread(v20, v19, v22, v23);
+  --*(_DWORD *)(v27 + 48);
+  UserSessionSwitchLeaveCrit(v29, v28, v30, v31);
+  return v12;
 }

@@ -28,7 +28,7 @@ __int64 __fastcall CSecondarySysmemBitmap::Update(__int64 a1, struct tagRECT *a2
   _BYTE v17[16]; // [rsp+38h] [rbp-50h] BYREF
 
   v6 = 0;
-  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(a1 + 32, a2, (__int64)a3)
+  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(a1 + 32, a2)
     || TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(v7) )
   {
     v6 = -2147024809;

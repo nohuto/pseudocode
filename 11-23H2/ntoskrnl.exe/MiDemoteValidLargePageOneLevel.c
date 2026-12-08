@@ -178,7 +178,7 @@ LABEL_9:
     *(_QWORD *)v15 = v16;
     if ( v17 )
     {
-      MiWritePteShadow(v15, v16);
+      MiWritePteShadow(v15);
     }
     v15 += 8LL;
     v13 ^= (v13 ^ ((v13 & 0xFFFFFFFFFFFFF000uLL) + 4096)) & 0xFFFFFFFFFF000LL;
@@ -186,7 +186,7 @@ LABEL_9:
     v14 = v13;
   }
   while ( (v15 & 0xFFF) != 0 );
-  MiUnmapPageInHyperSpaceWorker(v47, v39, 0x80000000LL);
+  MiUnmapPageInHyperSpaceWorker(v47, v39);
   v18 = *(_DWORD *)v42;
   v19 = -2080374780;
   v20 = v46;
@@ -266,7 +266,7 @@ LABEL_9:
   }
   if ( v18 == 1 )
   {
-    MiUpdateLargePageBitMap((unsigned __int64)MiSystemPartition, v46, v26 >> 12, 0, 1u);
+    MiUpdateLargePageBitMap((__int64)MiSystemPartition, v46, v26 >> 12, 0, 1);
   }
   MiFlushTbList((__int64)v51);
   return 1LL;

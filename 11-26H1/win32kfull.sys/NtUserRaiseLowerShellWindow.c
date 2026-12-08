@@ -57,7 +57,7 @@ NTSTATUS NtUserRaiseLowerShellWindow(HWND WindowHandle, BOOLEAN SetWithOptions)
           if ( v2 )
           {
             SetOrClrWF(0, v9, 0x420u, 1);
-            if ( !xxxSetForegroundWindowWithOptions((__int64)v9, 31LL, 4LL, 0LL) )
+            if ( !xxxSetForegroundWindowWithOptions((__int64)v9, 31LL, 4, 0) )
             {
               goto LABEL_17;
             }
@@ -66,7 +66,7 @@ NTSTATUS NtUserRaiseLowerShellWindow(HWND WindowHandle, BOOLEAN SetWithOptions)
           {
             SetOrClrWF(1, v9, 0x420u, 1);
           }
-          v8 = xxxSetWindowPos(v9, v2 == 0, 0LL, 0LL, 0, 0, 19);
+          v8 = xxxSetWindowPos(v9, v2 == 0, 0, 0, 0, 0, 19);
 LABEL_17:
           Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v15);
           goto LABEL_18;

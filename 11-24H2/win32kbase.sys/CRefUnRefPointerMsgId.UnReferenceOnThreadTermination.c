@@ -11,5 +11,5 @@ void __fastcall CRefUnRefPointerMsgId::UnReferenceOnThreadTermination(__int64 a1
   __int64 UserSessionState; // rax
 
   UserSessionState = W32GetUserSessionState(a1, a2);
-  CTouchProcessor::UnreferenceMsgDataExternal(*(PERESOURCE **)(UserSessionState + 3256), a1, 8, 0LL);
+  CTouchProcessor::UnreferenceMsgDataExternal(*(PERESOURCE **)(UserSessionState + 3256), a1, 8);
 }

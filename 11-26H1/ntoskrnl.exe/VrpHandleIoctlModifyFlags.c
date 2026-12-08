@@ -35,7 +35,7 @@ __int64 __fastcall VrpHandleIoctlModifyFlags(
   }
   else
   {
-    JobSilo = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 6u, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
+    JobSilo = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 6, (__int64)PsJobType, a3, 'RVmC', &Job, 0LL, 0LL);
     if ( JobSilo >= 0 )
     {
       JobSilo = PsGetJobSilo(Job, &Silo);

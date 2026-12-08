@@ -53,7 +53,7 @@ __int64 __fastcall MiFindHotPatchRecord(
   if ( !a2 )
   {
     --CurrentThread->SpecialApcDisable;
-    v14 = KeAbPreAcquire((__int64)&qword_140E37610, 0LL, 0LL);
+    v14 = KeAbPreAcquire((__int64)&qword_140E37610, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E37610, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E37610, 0, v14, (__int64)&qword_140E37610);

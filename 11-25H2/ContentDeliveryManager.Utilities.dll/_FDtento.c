@@ -30,7 +30,7 @@ float __fastcall FDtento(float *a1, int a2, _DWORD *a3)
   }
   else
   {
-    FXp_setw((__int64)v7, 3, (__int64)a3);
+    FXp_setw((__int64)v7, 3, 10.0);
   }
   while ( 1 )
   {

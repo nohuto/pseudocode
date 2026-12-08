@@ -53,9 +53,9 @@ __int64 __fastcall MiDeleteCachedSubsection(__int64 a1)
   _DWORD *v20; // r8
   int v21; // eax
   unsigned __int64 inserted; // rdi
-  __int64 v23; // r9
-  unsigned __int8 v24; // cl
-  struct _KPRCB *v25; // r10
+  unsigned __int8 v23; // cl
+  struct _KPRCB *v24; // r10
+  _DWORD *v25; // r9
   int v26; // eax
   int v27; // ebx
   unsigned __int8 v28; // al
@@ -101,10 +101,10 @@ __int64 __fastcall MiDeleteCachedSubsection(__int64 a1)
   int v68; // eax
   unsigned __int64 v69; // r12
   __int64 *v70; // rdi
-  struct _KPRCB *v71; // r9
-  unsigned __int8 v72; // cl
-  bool v73; // cf
-  unsigned __int8 v74; // al
+  unsigned __int8 v71; // cl
+  bool v72; // cf
+  unsigned __int8 v73; // al
+  struct _KPRCB *v74; // r9
   _DWORD *v75; // r8
   int v76; // eax
   ULONG_PTR v77; // [rsp+40h] [rbp-68h]
@@ -200,24 +200,24 @@ LABEL_25:
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v3 + 72));
       if ( (_DWORD)KiIrqlFlags )
       {
-        v24 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v24 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v24 >= 2u )
+        v23 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v23 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v23 >= 2u )
         {
-          v25 = KeGetCurrentPrcb();
-          v23 = (__int64)v25->SchedulerAssist;
+          v24 = KeGetCurrentPrcb();
+          v25 = v24->SchedulerAssist;
           v26 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
-          v12 = (v26 & *(_DWORD *)(v23 + 20)) == 0;
-          *(_DWORD *)(v23 + 20) &= v26;
+          v12 = (v26 & v25[5]) == 0;
+          v25[5] &= v26;
           if ( v12 )
           {
-            KiRemoveSystemWorkPriorityKick((__int64)v25);
+            KiRemoveSystemWorkPriorityKick((__int64)v24);
           }
         }
       }
       __writecr8(v6);
       if ( inserted )
       {
-        MiReturnCrossPartitionSectionCharges(a1, 1, inserted, v23);
+        MiReturnCrossPartitionSectionCharges(a1, 1, inserted);
       }
       return 3221225504LL;
     }
@@ -451,21 +451,21 @@ LABEL_109:
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v3 + 72));
       if ( (_DWORD)KiIrqlFlags )
       {
-        v72 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v72 <= 0xFu && (unsigned __int8)v55 <= 0xFu )
+        v71 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v71 <= 0xFu && (unsigned __int8)v55 <= 0xFu )
         {
-          v73 = v72 < 2u;
+          v72 = v71 < 2u;
 LABEL_140:
-          if ( !v73 )
+          if ( !v72 )
           {
-            v71 = KeGetCurrentPrcb();
-            v75 = v71->SchedulerAssist;
+            v74 = KeGetCurrentPrcb();
+            v75 = v74->SchedulerAssist;
             v76 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v55 + 1));
             v12 = (v76 & v75[5]) == 0;
             v75[5] &= v76;
             if ( v12 )
             {
-              KiRemoveSystemWorkPriorityKick((__int64)v71);
+              KiRemoveSystemWorkPriorityKick((__int64)v74);
             }
           }
         }
@@ -482,10 +482,10 @@ LABEL_140:
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v3 + 72));
       if ( (_DWORD)KiIrqlFlags )
       {
-        v74 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v74 <= 0xFu && (unsigned __int8)v55 <= 0xFu )
+        v73 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v73 <= 0xFu && (unsigned __int8)v55 <= 0xFu )
         {
-          v73 = v74 < 2u;
+          v72 = v73 < 2u;
           goto LABEL_140;
         }
       }
@@ -498,7 +498,7 @@ LABEL_145:
     }
     if ( v69 )
     {
-      MiReturnCrossPartitionSectionCharges(a1, 1, v69, (__int64)v71);
+      MiReturnCrossPartitionSectionCharges(a1, 1, v69);
     }
     if ( P )
     {

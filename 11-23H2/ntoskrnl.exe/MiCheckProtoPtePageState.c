@@ -36,40 +36,37 @@ __int64 __fastcall MiCheckProtoPtePageState(ULONG_PTR BugCheckParameter1, unsign
   unsigned __int8 CurrentIrql; // si
   __int64 v14; // rax
   __int64 v15; // rcx
-  __int64 v16; // r9
-  __int64 v17; // r10
-  char v18; // si
-  void *v19; // rbx
-  struct _KPRCB *v20; // rdx
+  __int64 v16; // r10
+  char v17; // si
+  void *v18; // rbx
+  struct _KPRCB *v19; // rdx
   signed __int32 CachedResidentAvailable; // eax
-  signed __int32 v22; // ett
-  unsigned __int64 v23; // rsi
-  volatile signed __int64 *v24; // rbx
+  signed __int32 v21; // ett
+  unsigned __int64 v22; // rsi
+  volatile signed __int64 *v23; // rbx
   char i; // al
   __int64 result; // rax
   _DWORD *SchedulerAssist; // r8
-  __int64 v28; // r9
-  __int64 v29; // r8
-  __int64 v30; // r9
-  unsigned __int8 v31; // al
+  __int64 v27; // r9
+  unsigned __int8 v28; // al
   struct _KPRCB *CurrentPrcb; // r10
-  _DWORD *v33; // r9
-  int v34; // eax
-  bool v35; // zf
-  unsigned __int8 v36; // al
-  struct _KPRCB *v37; // r10
-  _DWORD *v38; // r9
-  int v39; // eax
-  unsigned __int8 v40; // cl
-  struct _KPRCB *v41; // r10
-  _DWORD *v42; // r9
-  int v43; // edx
-  unsigned __int8 v44; // cl
-  struct _KPRCB *v45; // r9
-  _DWORD *v46; // r8
-  int v47; // eax
-  int v48; // [rsp+60h] [rbp+8h] BYREF
-  int v49; // [rsp+70h] [rbp+18h] BYREF
+  _DWORD *v30; // r9
+  int v31; // eax
+  bool v32; // zf
+  unsigned __int8 v33; // al
+  struct _KPRCB *v34; // r10
+  _DWORD *v35; // r9
+  int v36; // eax
+  unsigned __int8 v37; // cl
+  struct _KPRCB *v38; // r10
+  _DWORD *v39; // r9
+  int v40; // edx
+  unsigned __int8 v41; // cl
+  struct _KPRCB *v42; // r9
+  _DWORD *v43; // r8
+  int v44; // eax
+  int v45; // [rsp+60h] [rbp+8h] BYREF
+  int v46; // [rsp+70h] [rbp+18h] BYREF
 
   v4 = (__int64 *)(((BugCheckParameter1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   while ( 2 )
@@ -120,22 +117,22 @@ LABEL_7:
         SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
         if ( CurrentIrql == 2 )
         {
-          LODWORD(v28) = 4;
+          LODWORD(v27) = 4;
         }
         else
         {
-          v28 = (-1LL << (CurrentIrql + 1)) & 4;
+          v27 = (-1LL << (CurrentIrql + 1)) & 4;
         }
-        SchedulerAssist[5] |= v28;
+        SchedulerAssist[5] |= v27;
       }
-      v48 = 0;
+      v45 = 0;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v12 + 24), 0x3FuLL) )
       {
         do
         {
           do
           {
-            KeYieldProcessorEx(&v48);
+            KeYieldProcessorEx(&v45);
           }
           while ( *(__int64 *)(v12 + 24) < 0 );
         }
@@ -150,15 +147,15 @@ LABEL_7:
         _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), v5);
         if ( (_DWORD)KiIrqlFlags )
         {
-          v31 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v31 <= 0xFu && CurrentIrql <= 0xFu && v31 >= 2u )
+          v28 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v28 <= 0xFu && CurrentIrql <= 0xFu && v28 >= 2u )
           {
             CurrentPrcb = KeGetCurrentPrcb();
-            v33 = CurrentPrcb->SchedulerAssist;
-            v34 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-            v35 = (v34 & v33[5]) == 0;
-            v33[5] &= v34;
-            if ( v35 )
+            v30 = CurrentPrcb->SchedulerAssist;
+            v31 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+            v32 = (v31 & v30[5]) == 0;
+            v30[5] &= v31;
+            if ( v32 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
               v5 = 0x7FFFFFFFFFFFFFFFLL;
@@ -178,17 +175,17 @@ LABEL_7:
         _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), v5);
         if ( (_DWORD)KiIrqlFlags )
         {
-          v36 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v36 <= 0xFu && CurrentIrql <= 0xFu && v36 >= 2u )
+          v33 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v33 <= 0xFu && CurrentIrql <= 0xFu && v33 >= 2u )
           {
-            v37 = KeGetCurrentPrcb();
-            v38 = v37->SchedulerAssist;
-            v39 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-            v35 = (v39 & v38[5]) == 0;
-            v38[5] &= v39;
-            if ( v35 )
+            v34 = KeGetCurrentPrcb();
+            v35 = v34->SchedulerAssist;
+            v36 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+            v32 = (v36 & v35[5]) == 0;
+            v35[5] &= v36;
+            if ( v32 )
             {
-              KiRemoveSystemWorkPriorityKick(v37);
+              KiRemoveSystemWorkPriorityKick(v34);
             }
           }
         }
@@ -200,17 +197,17 @@ LABEL_44:
       _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), v5);
       if ( (_DWORD)KiIrqlFlags )
       {
-        v44 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v44 <= 0xFu && CurrentIrql <= 0xFu && v44 >= 2u )
+        v41 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v41 <= 0xFu && CurrentIrql <= 0xFu && v41 >= 2u )
         {
-          v45 = KeGetCurrentPrcb();
-          v46 = v45->SchedulerAssist;
-          v47 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-          v35 = (v47 & v46[5]) == 0;
-          v46[5] &= v47;
-          if ( v35 )
+          v42 = KeGetCurrentPrcb();
+          v43 = v42->SchedulerAssist;
+          v44 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+          v32 = (v44 & v43[5]) == 0;
+          v43[5] &= v44;
+          if ( v32 )
           {
-            KiRemoveSystemWorkPriorityKick(v45);
+            KiRemoveSystemWorkPriorityKick(v42);
           }
         }
       }
@@ -230,47 +227,47 @@ LABEL_33:
   {
     goto LABEL_22;
   }
-  v17 = *(_QWORD *)(v12 + 40);
-  if ( v17 < 0 && (*(_DWORD *)(v12 + 16) & 0x400LL) != 0 || (unsigned int)MiIsPfnCommitNotCharged(v15) )
+  v16 = *(_QWORD *)(v12 + 40);
+  if ( v16 < 0 && (*(_DWORD *)(v12 + 16) & 0x400LL) != 0 || (unsigned int)MiIsPfnCommitNotCharged(v15) )
   {
-    v18 = 1;
-    v19 = *(void **)(qword_140C67488 + 8 * (((unsigned __int64)v17 >> 43) & 0x3FF));
-    if ( (unsigned int)MiChargeCommit((__int64)v19, 1uLL, 4uLL, v16) )
+    v17 = 1;
+    v18 = *(void **)(qword_140C67488 + 8 * (((unsigned __int64)v16 >> 43) & 0x3FF));
+    if ( (unsigned int)MiChargeCommit((__int64)v18, 1uLL, 4) )
     {
       goto LABEL_18;
     }
   }
   else
   {
-    v18 = 0;
-    v19 = *(void **)(qword_140C67488 + 8 * (((unsigned __int64)v17 >> 43) & 0x3FF));
+    v17 = 0;
+    v18 = *(void **)(qword_140C67488 + 8 * (((unsigned __int64)v16 >> 43) & 0x3FF));
 LABEL_18:
-    if ( v19 == &MiSystemPartition )
+    if ( v18 == &MiSystemPartition )
     {
-      v20 = KeGetCurrentPrcb();
-      CachedResidentAvailable = v20->CachedResidentAvailable;
+      v19 = KeGetCurrentPrcb();
+      CachedResidentAvailable = v19->CachedResidentAvailable;
       while ( CachedResidentAvailable )
       {
         if ( CachedResidentAvailable == -1 )
         {
           break;
         }
-        v22 = CachedResidentAvailable;
+        v21 = CachedResidentAvailable;
         CachedResidentAvailable = _InterlockedCompareExchange(
-                                    (volatile signed __int32 *)&v20->CachedResidentAvailable,
+                                    (volatile signed __int32 *)&v19->CachedResidentAvailable,
                                     CachedResidentAvailable - 1,
                                     CachedResidentAvailable);
-        if ( v22 == CachedResidentAvailable )
+        if ( v21 == CachedResidentAvailable )
         {
           goto LABEL_22;
         }
       }
     }
-    if ( !(unsigned int)MiChargePartitionResidentAvailable((__int64)v19, 1uLL, 0xFFFFFFFFLL) )
+    if ( !(unsigned int)MiChargePartitionResidentAvailable((__int64)v18, 1uLL, 0xFFFFFFFFLL) )
     {
-      if ( v18 )
+      if ( v17 )
       {
-        MiReturnCommit((__int64)v19, 1uLL, v29, v30);
+        MiReturnCommit((__int64)v18, 1uLL);
       }
       goto LABEL_23;
     }
@@ -278,42 +275,42 @@ LABEL_22:
     ++*(_WORD *)(v12 + 32);
   }
 LABEL_23:
-  v23 = *a2;
-  v24 = (volatile signed __int64 *)(*(_QWORD *)(v12 + 8) | 0x8000000000000000uLL);
+  v22 = *a2;
+  v23 = (volatile signed __int64 *)(*(_QWORD *)(v12 + 8) | 0x8000000000000000uLL);
   for ( i = *(_BYTE *)(v12 + 34); (i & 0x20) != 0; i = *(_BYTE *)(v12 + 34) )
   {
     _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-    if ( (_BYTE)v23 != 17 )
+    if ( (_BYTE)v22 != 17 )
     {
       if ( (_DWORD)KiIrqlFlags )
       {
-        v40 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v40 <= 0xFu && (unsigned __int8)v23 <= 0xFu && v40 >= 2u )
+        v37 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v37 <= 0xFu && (unsigned __int8)v22 <= 0xFu && v37 >= 2u )
         {
-          v41 = KeGetCurrentPrcb();
-          v42 = v41->SchedulerAssist;
-          v43 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v23 + 1));
-          v35 = (v43 & v42[5]) == 0;
-          v42[5] &= v43;
-          if ( v35 )
+          v38 = KeGetCurrentPrcb();
+          v39 = v38->SchedulerAssist;
+          v40 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v22 + 1));
+          v32 = (v40 & v39[5]) == 0;
+          v39[5] &= v40;
+          if ( v32 )
           {
-            KiRemoveSystemWorkPriorityKick(v41);
+            KiRemoveSystemWorkPriorityKick(v38);
           }
         }
       }
-      __writecr8(v23);
+      __writecr8(v22);
     }
-    v49 = 0;
+    v46 = 0;
     while ( (*(_BYTE *)(v12 + 34) & 0x20) != 0 )
     {
-      KeYieldProcessorEx(&v49);
+      KeYieldProcessorEx(&v46);
     }
     MiLockPageInline(v12);
   }
   *(_BYTE *)(v12 + 34) = i | 0x20;
-  if ( (*(_QWORD *)(v12 + 24) & 0x4000000000000000LL) == 0 && (*(_BYTE *)v24 & 0x20) == 0 )
+  if ( (*(_QWORD *)(v12 + 24) & 0x4000000000000000LL) == 0 && (*(_BYTE *)v23 & 0x20) == 0 )
   {
-    MiWriteValidPteVolatile(v24, 1, 0);
+    MiWriteValidPteVolatile(v23, 1, 0);
   }
   _InterlockedAnd64((volatile signed __int64 *)(v12 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   return v12;

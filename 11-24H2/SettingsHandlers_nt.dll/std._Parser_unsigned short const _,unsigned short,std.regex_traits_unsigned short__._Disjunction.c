@@ -15,52 +15,45 @@
  */
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Disjunction(
-        __int64 a1,
-        __int64 a2)
+        __int64 a1)
 {
-  __int64 v2; // rsi
-  _DWORD *v4; // rax
-  __int64 v5; // rdi
-  __int64 v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // rbp
-  __int64 v9; // rdx
-  __int64 v10; // rax
+  __int64 v1; // rsi
+  _DWORD *v3; // rax
+  __int64 v4; // rdi
+  __int64 v5; // rax
+  __int64 v6; // rbp
+  __int64 v7; // rax
 
-  v2 = *(_QWORD *)(a1 + 72);
-  LOBYTE(v4) = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Alternative(
-                 a1,
-                 a2);
-  if ( (_BYTE)v4 )
+  v1 = *(_QWORD *)(a1 + 72);
+  LOBYTE(v3) = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Alternative(a1);
+  if ( (_BYTE)v3 )
   {
-    v5 = a1 + 64;
+    v4 = a1 + 64;
   }
   else
   {
     if ( *(_DWORD *)(a1 + 124) != 124 )
     {
-      return (char)v4;
+      return (char)v3;
     }
-    v5 = a1 + 64;
-    v6 = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_New_node(a1 + 64, 8);
-    std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_End_group(a1 + 64, v6);
+    v4 = a1 + 64;
+    v5 = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_New_node(a1 + 64, 8);
+    std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_End_group(a1 + 64, v5);
   }
-  v4 = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Begin_if(v5, v2);
-  v8 = (__int64)v4;
+  v3 = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Begin_if(v4, v1);
+  v6 = (__int64)v3;
   while ( *(_DWORD *)(a1 + 124) == 124 )
   {
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-      (unsigned __int16 **)a1,
-      v7);
-    if ( !std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Alternative(a1, v9) )
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
+    if ( !std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Alternative(a1) )
     {
-      v10 = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_New_node(v5, 8);
-      std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_End_group(v5, v10);
+      v7 = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_New_node(v4, 8);
+      std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_End_group(v4, v7);
     }
-    LOBYTE(v4) = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Else_if(
-                   v5,
-                   v2,
-                   v8);
+    LOBYTE(v3) = std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Else_if(
+                   v4,
+                   v1,
+                   v6);
   }
-  return (char)v4;
+  return (char)v3;
 }

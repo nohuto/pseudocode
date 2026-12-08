@@ -23,7 +23,7 @@ __int64 __fastcall ExpWnfInvalidateDataStores(void *Buf1, size_t Size)
   void *v8; // rsi
 
   v2 = (unsigned int)Size;
-  v4 = KeAbPreAcquire((__int64)&ExpWnfPermenentDataStoresListLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&ExpWnfPermenentDataStoresListLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&ExpWnfPermenentDataStoresListLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(
@@ -42,7 +42,7 @@ __int64 __fastcall ExpWnfInvalidateDataStores(void *Buf1, size_t Size)
   {
     if ( *(i - 1) && *((_DWORD *)i + 5) == (_DWORD)v2 && !memcmp(Buf1, i + 3, v2) )
     {
-      v6 = KeAbPreAcquire((__int64)(i - 2), 0LL, 0LL);
+      v6 = KeAbPreAcquire((__int64)(i - 2), 0LL);
       v7 = v6;
       if ( _interlockedbittestandset64((volatile signed __int32 *)i - 4, 0LL) )
       {

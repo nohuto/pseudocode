@@ -31,35 +31,34 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
   int v14; // ecx
   unsigned int *v15; // r12
   unsigned int v16; // r9d
-  __int64 v17; // r8
-  int v18; // edx
-  __int64 v19; // rax
-  __int128 v20; // xmm0
-  int v22; // [rsp+30h] [rbp-40h] BYREF
-  RTL_SRWLOCK *v23; // [rsp+38h] [rbp-38h] BYREF
+  int v17; // edx
+  __int64 v18; // rax
+  __int128 v19; // xmm0
+  int v21; // [rsp+30h] [rbp-40h] BYREF
+  RTL_SRWLOCK *v22; // [rsp+38h] [rbp-38h] BYREF
   void *Block[2]; // [rsp+40h] [rbp-30h] BYREF
-  unsigned int v25; // [rsp+50h] [rbp-20h] BYREF
-  _DWORD *v26; // [rsp+58h] [rbp-18h]
-  _BYTE v27[16]; // [rsp+60h] [rbp-10h] BYREF
-  __int64 v28; // [rsp+B0h] [rbp+40h] BYREF
+  unsigned int v24; // [rsp+50h] [rbp-20h] BYREF
+  _DWORD *v25; // [rsp+58h] [rbp-18h]
+  _BYTE v26[16]; // [rsp+60h] [rbp-10h] BYREF
+  __int64 v27; // [rsp+B0h] [rbp+40h] BYREF
 
-  v28 = a3;
-  v22 = 0;
-  v25 = -2147483627;
-  v26 = 0LL;
+  v27 = a3;
+  v21 = 0;
+  v24 = -2147483627;
+  v25 = 0LL;
   XWinRT::AutoValue<XWinRT::detail::GitStorageType<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *>>::AutoValue<XWinRT::detail::GitStorageType<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *>>(
     (__int64)Block,
-    &v28,
-    &v22);
-  v7 = v22;
-  if ( v22 < 0 )
+    &v27,
+    &v21);
+  v7 = v21;
+  if ( v21 < 0 )
   {
     v10 = (volatile signed __int32 *)Block[0];
     goto LABEL_30;
   }
-  XWinRT::SerializingLockPolicy::Write(&v23, (RTL_SRWLOCK *)(a1 + 128), &v22);
-  v7 = v22;
-  if ( v22 < 0 )
+  XWinRT::SerializingLockPolicy::Write(&v22, (RTL_SRWLOCK *)(a1 + 128), &v21);
+  v7 = v21;
+  if ( v21 < 0 )
   {
     goto LABEL_8;
   }
@@ -82,11 +81,11 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
       goto LABEL_8;
     }
     v13 = XWinRT::detail::ReentrancyGuard<1>::ReentrancyGuard<1>(
-            (__int64)v27,
+            (__int64)v26,
             *(_DWORD *)(a1 + 176),
             (_DWORD *)(a1 + 180));
-    XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v25, v13);
-    v7 = XWinRT::detail::ReentrancyGuard<1>::hr(&v25);
+    XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v24, v13);
+    v7 = XWinRT::detail::ReentrancyGuard<1>::hr(&v24);
     v14 = v7;
     v15 = v12;
     if ( v7 >= 0 )
@@ -94,16 +93,14 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
       v16 = *(_DWORD *)(a1 + 100);
       if ( *v9 + 1 > v16 )
       {
-        v17 = v16 >> 1;
-        v18 = 1;
-        if ( v16 + 1 <= (unsigned int)v17 + v16 )
+        v17 = 1;
+        if ( v16 + 1 <= (v16 >> 1) + v16 )
         {
-          v18 = v16 >> 1;
+          v17 = v16 >> 1;
         }
         v7 = Windows::Foundation::Collections::Internal::Vector<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *,1,1,0>>::ResizeStorage(
                a1,
-               v16 + v18,
-               v17);
+               v16 + v17);
         v15 = (unsigned int *)(a1 + 96);
         v14 = v7;
       }
@@ -119,14 +116,14 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
             (const void *const)(*(_QWORD *)(a1 + 112) + 16LL * a2),
             16LL * (*v12 - a2)) )
     {
-      v19 = *(_QWORD *)(a1 + 112);
+      v18 = *(_QWORD *)(a1 + 112);
       v10 = 0LL;
-      v20 = *(_OWORD *)Block;
+      v19 = *(_OWORD *)Block;
       LOBYTE(Block[1]) = 0;
-      *(_OWORD *)(v19 + 16LL * a2) = v20;
-      LODWORD(v19) = *(_DWORD *)(a1 + 96);
+      *(_OWORD *)(v18 + 16LL * a2) = v19;
+      LODWORD(v18) = *(_DWORD *)(a1 + 96);
       ++*(_DWORD *)(a1 + 144);
-      *v15 = v19 + 1;
+      *v15 = v18 + 1;
       if ( (unsigned __int8)*(_QWORD *)(*(_QWORD *)(a1 + 112) + 16LL * a2 + 8) )
       {
         ++*(_DWORD *)(a1 + 104);
@@ -143,10 +140,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::A
 LABEL_8:
   v10 = (volatile signed __int32 *)Block[0];
 LABEL_9:
-  if ( v23 )
+  if ( v22 )
   {
-    v11 = v23 + 1;
-    if ( LODWORD(v23->Ptr) == 1 )
+    v11 = v22 + 1;
+    if ( LODWORD(v22->Ptr) == 1 )
     {
       LODWORD(v11->Ptr) += 0x10000000;
     }
@@ -158,7 +155,7 @@ LABEL_9:
   if ( v7 >= 0 )
   {
     v7 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *,1,1,0>::RaiseEvent(
-           (__int64)&v25,
+           (__int64)&v24,
            a1 + 152,
            (a1 + 16) & -(__int64)(a1 != 0),
            1,
@@ -173,9 +170,9 @@ LABEL_30:
   {
     (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v10 + 16LL))(v10);
   }
-  if ( v26 )
+  if ( v25 )
   {
-    *v26 = 0;
+    *v25 = 0;
   }
   return (unsigned int)v7;
 }

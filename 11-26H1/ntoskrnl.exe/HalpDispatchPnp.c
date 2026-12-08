@@ -16,30 +16,30 @@
  *     IofCompleteRequest
  */
 
-NTSTATUS __fastcall HalpDispatchPnp(_QWORD *SiloContext, PIRP Irp, __int64 a3, __int64 a4)
+NTSTATUS __fastcall HalpDispatchPnp(_QWORD *SiloContext, PIRP Irp)
 {
-  _DWORD *v4; // r8
+  _DWORD *v2; // r8
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rdx
   int MinorFunction; // ecx
   int Status; // ebx
+  int v8; // ecx
+  int v9; // ecx
   int v10; // ecx
   int v11; // ecx
   int v12; // ecx
-  int v13; // ecx
-  int v14; // ecx
   IO_STATUS_BLOCK *p_IoStatus; // rax
   int DeviceRelations; // eax
   NTSTATUS Interface; // eax
+  int v17; // ecx
+  __int64 v18; // rcx
   int v19; // ecx
-  __int64 v20; // rcx
+  int v20; // ecx
   int v21; // ecx
   int v22; // ecx
-  int v23; // ecx
-  int v24; // ecx
 
-  v4 = (_DWORD *)SiloContext[8];
+  v2 = (_DWORD *)SiloContext[8];
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-  if ( *v4 == 192 )
+  if ( *v2 == 192 )
   {
     MinorFunction = CurrentStackLocation->MinorFunction;
     if ( (_BYTE)MinorFunction == 7 )
@@ -57,15 +57,25 @@ LABEL_13:
       Status = 0;
       if ( CurrentStackLocation->MinorFunction )
       {
-        v10 = MinorFunction - 1;
-        if ( !v10 )
+        v8 = MinorFunction - 1;
+        if ( !v8 )
         {
           p_IoStatus = &Irp->IoStatus;
-          if ( v4[8] != 132 )
+          if ( v2[8] != 132 )
           {
             Status = -1073741823;
           }
           goto LABEL_11;
+        }
+        v9 = v8 - 1;
+        if ( !v9 )
+        {
+          goto LABEL_10;
+        }
+        v10 = v9 - 1;
+        if ( !v10 )
+        {
+          goto LABEL_10;
         }
         v11 = v10 - 1;
         if ( !v11 )
@@ -73,31 +83,21 @@ LABEL_13:
           goto LABEL_10;
         }
         v12 = v11 - 1;
-        if ( !v12 )
-        {
-          goto LABEL_10;
-        }
-        v13 = v12 - 1;
-        if ( !v13 )
-        {
-          goto LABEL_10;
-        }
-        v14 = v13 - 1;
-        if ( !v14 || v14 == 1 )
+        if ( !v12 || v12 == 1 )
         {
           goto LABEL_10;
         }
         goto LABEL_46;
       }
-      if ( v4[8] == 129 )
+      if ( v2[8] == 129 )
       {
         HalpInitializeLateSystemActions();
         HalpInitSystemHelper(0x19u, 26, 0LL);
       }
       goto LABEL_10;
     }
-    v19 = MinorFunction - 8;
-    if ( !v19 )
+    v17 = MinorFunction - 8;
+    if ( !v17 )
     {
       DeviceRelations = HalpQueryInterface(
                           (__int64)SiloContext,
@@ -109,26 +109,26 @@ LABEL_13:
                           &Irp->IoStatus.Information);
       goto LABEL_13;
     }
-    v20 = (unsigned int)(v19 - 1);
-    if ( !(_DWORD)v20 )
+    v18 = (unsigned int)(v17 - 1);
+    if ( !(_DWORD)v18 )
     {
-      DeviceRelations = HalpQueryCapabilities(v20, (__int64)CurrentStackLocation->Parameters.Create.SecurityContext);
+      DeviceRelations = HalpQueryCapabilities(v18, (__int64)CurrentStackLocation->Parameters.Create.SecurityContext);
       goto LABEL_13;
     }
-    v21 = v20 - 1;
-    if ( !v21 )
+    v19 = v18 - 1;
+    if ( !v19 )
     {
-      DeviceRelations = HalpQueryResources((__int64)SiloContext, &Irp->IoStatus.Information, (__int64)v4, a4);
+      DeviceRelations = HalpQueryResources((__int64)SiloContext, &Irp->IoStatus.Information);
       goto LABEL_13;
     }
-    v22 = v21 - 1;
-    if ( v22 )
+    v20 = v19 - 1;
+    if ( v20 )
     {
-      v23 = v22 - 8;
-      if ( v23 )
+      v21 = v20 - 8;
+      if ( v21 )
       {
-        v24 = v23 - 1;
-        if ( v24 && v24 != 2 )
+        v22 = v21 - 1;
+        if ( v22 && v22 != 2 )
         {
 LABEL_46:
           p_IoStatus = &Irp->IoStatus;
@@ -149,16 +149,12 @@ LABEL_16:
                           &Irp->IoStatus.Information);
       goto LABEL_13;
     }
-    if ( v4[8] == 129 )
+    if ( v2[8] == 129 )
     {
-      DeviceRelations = HalpQueryAcpiResourceRequirements(
-                          &Irp->IoStatus.Information,
-                          (__int64)CurrentStackLocation,
-                          (__int64)v4,
-                          a4);
+      DeviceRelations = HalpQueryAcpiResourceRequirements(&Irp->IoStatus.Information);
       goto LABEL_13;
     }
-    if ( v4[8] == 130 || (unsigned int)(v4[8] - 131) < 2 )
+    if ( v2[8] == 130 || (unsigned int)(v2[8] - 131) < 2 )
     {
       Status = 0;
     }
@@ -176,7 +172,7 @@ LABEL_15:
     Status = p_IoStatus->Status;
     goto LABEL_16;
   }
-  if ( *v4 != 193 )
+  if ( *v2 != 193 )
   {
     Status = -1073741808;
     goto LABEL_10;

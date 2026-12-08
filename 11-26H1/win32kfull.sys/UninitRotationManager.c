@@ -6,19 +6,18 @@
  *     <none>
  */
 
-__int64 __fastcall UninitRotationManager(int a1, int a2, __int64 a3)
+__int64 __fastcall UninitRotationManager(__int64 a1, __int64 a2)
 {
-  int v3; // edx
-  void *v4; // rcx
-  __int64 v5; // r8
+  __int64 v2; // rdx
+  void *v3; // rcx
   __int64 result; // rax
 
-  v4 = *(void **)(W32GetUserSessionState(a1, a2, a3) + 67200);
-  if ( v4 )
+  v3 = *(void **)(W32GetUserSessionState(a1, a2) + 67200);
+  if ( v3 )
   {
-    Win32FreePool(v4);
+    Win32FreePool(v3);
   }
-  result = W32GetUserSessionState((_DWORD)v4, v3, v5);
+  result = W32GetUserSessionState(v3, v2);
   *(_QWORD *)(result + 67200) = 0LL;
   return result;
 }

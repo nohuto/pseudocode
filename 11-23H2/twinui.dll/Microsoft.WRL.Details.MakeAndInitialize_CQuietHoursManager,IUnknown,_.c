@@ -72,7 +72,7 @@ LABEL_15:
     }
     goto LABEL_16;
   }
-  if ( !InlineIsEqualGUID(v9, &GUID_35c5cdb8_978e_42f8_bb8e_37d7e7fe7b2e, v4 + 104) )
+  if ( !InlineIsEqualGUID(v9, &GUID_35c5cdb8_978e_42f8_bb8e_37d7e7fe7b2e) )
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveWindowMessageNotification,Microsoft::WRL::FtmBase>::CanCastTo(
                   (__int64)&v10[1],

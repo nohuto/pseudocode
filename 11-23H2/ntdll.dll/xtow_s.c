@@ -28,7 +28,7 @@ __int64 __fastcall xtow_s(unsigned int a1, __int16 *a2, unsigned __int64 a3, uns
   if ( a3 <= (unsigned __int64)(a5 != 0) + 1 )
   {
 LABEL_4:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 34LL;
   }
   if ( a4 - 2 <= 0x22 )
@@ -81,7 +81,7 @@ LABEL_4:
   else
   {
 LABEL_18:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22LL;
   }
 }

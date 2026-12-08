@@ -11,7 +11,7 @@ void __fastcall lambda_ac4863598604ec72e89080dc7a8a9967_::operator()(__int64 a1)
 {
   int v2; // ebx
   __int64 v3; // rcx
-  __int64 (__fastcall *v4)(__int64, __int64); // rax
+  __int64 (__fastcall *v4)(__int64); // rax
   RTL_SRWLOCK *v5; // rcx
 
   AcquireSRWLockShared(CApplicationManagerUtility::g_pIAMGlobals);
@@ -20,14 +20,14 @@ void __fastcall lambda_ac4863598604ec72e89080dc7a8a9967_::operator()(__int64 a1)
   if ( v2 != 2 )
   {
     v3 = *(_QWORD *)(a1 + 16);
-    v4 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v3 + 24LL);
+    v4 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 24LL);
     if ( v4 == CAsyncCallbackWithLambda__lambda_54ac9d587a7c1793639a2e20f13dcbfb____::Invoke )
     {
-      CAsyncCallbackWithLambda__lambda_54ac9d587a7c1793639a2e20f13dcbfb____::Invoke(v3, 0LL);
+      CAsyncCallbackWithLambda__lambda_54ac9d587a7c1793639a2e20f13dcbfb____::Invoke(v3);
     }
     else
     {
-      v4(v3, 0LL);
+      ((void (__fastcall *)(__int64, _QWORD))v4)(v3, 0LL);
     }
   }
   AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);

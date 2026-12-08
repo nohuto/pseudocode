@@ -8,7 +8,7 @@
 
 unsigned __int8 *__fastcall SfnINCBOXSTRING(
         struct tagWND *a1,
-        unsigned int a2,
+        int a2,
         ULONG_PTR a3,
         int *a4,
         unsigned __int64 a5,

@@ -24,11 +24,7 @@ __int64 __fastcall CWindowsPolicyManager::GetDuckingManager(
   *a2 = 0LL;
   if ( v2 )
   {
-    if ( InlineIsEqualGUID(
-           &GUID_6b8591c8_b7d6_455d_8003_822bfd39c679,
-           &GUID_00000000_0000_0000_c000_000000000046,
-           v2,
-           a2) )
+    if ( InlineIsEqualGUID(&GUID_6b8591c8_b7d6_455d_8003_822bfd39c679, &GUID_00000000_0000_0000_c000_000000000046) )
     {
       *v5 = v4;
       goto LABEL_8;

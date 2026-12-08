@@ -39,13 +39,13 @@ errno_t __cdecl wcscpy_s(wchar_t *Destination, rsize_t SizeInWords, const wchar_
       v4 = 22;
 LABEL_8:
       *v3 = 0;
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return v4;
     }
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22;
   }
 }

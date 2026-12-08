@@ -74,13 +74,13 @@ ULONG_PTR __fastcall MiSwapNumaStandbyPage(ULONG_PTR BugCheckParameter3, unsigne
   struct _KPRCB *v39; // r9
   _DWORD *v40; // r8
   int v41; // eax
-  unsigned __int64 v42; // rdx
-  __int64 v43; // r11
-  unsigned __int8 v44; // al
-  struct _KPRCB *v45; // r9
-  _DWORD *v46; // r8
-  int v47; // eax
-  ULONG_PTR v49; // r9
+  __int64 v42; // r11
+  unsigned __int8 v43; // al
+  struct _KPRCB *v44; // r9
+  _DWORD *v45; // r8
+  int v46; // eax
+  ULONG_PTR v48; // r9
+  unsigned __int64 v49; // rdx
   volatile signed __int32 *v50; // r8
   unsigned int v51; // eax
   unsigned __int64 v52; // rcx
@@ -368,19 +368,19 @@ LABEL_55:
     {
       goto LABEL_84;
     }
-    v49 = v26 & 0x1F;
-    v42 = 1LL;
+    v48 = v26 & 0x1F;
+    LOBYTE(v49) = 1;
     v50 = (volatile signed __int32 *)(*((_QWORD *)&xmmword_140C67F60 + 1) + 4 * (v26 >> 5));
-    if ( v49 + 1 > 0x20 )
+    if ( v48 + 1 > 0x20 )
     {
       if ( (v26 & 0x1F) != 0 )
       {
-        _InterlockedOr(v50++, ((1 << (32 - (v26 & 0x1F))) - 1) << v49);
-        v42 = 1LL - (32 - (unsigned int)(v26 & 0x1F));
-        if ( v42 >= 0x20 )
+        _InterlockedOr(v50++, ((1 << (32 - (v26 & 0x1F))) - 1) << v48);
+        v49 = 1LL - (32 - (unsigned int)(v26 & 0x1F));
+        if ( v49 >= 0x20 )
         {
-          v52 = v42 >> 5;
-          v42 += -32LL * (v42 >> 5);
+          v52 = v49 >> 5;
+          v49 += -32LL * (v49 >> 5);
           do
           {
             *v50++ = -1;
@@ -388,14 +388,14 @@ LABEL_55:
           }
           while ( v52 );
         }
-        if ( !v42 )
+        if ( !v49 )
         {
 LABEL_84:
           v53 = *(_QWORD *)v32 & 0xFFFFFFFFFFLL;
           v54 = *(_QWORD *)(v32 + 24) & 0xFFFFFFFFFFLL;
           if ( (*(_BYTE *)(v32 + 35) & 8) != 0 )
           {
-            if ( MiIsDecayPfn(v54, v42, 48 * v54 - 0x220000000000LL, v53) )
+            if ( MiIsDecayPfn(v54) )
             {
               updated = MiUpdateTransitionPteFrame(v55[2], v4);
               *(_QWORD *)(v59 + 16) = updated;
@@ -415,7 +415,7 @@ LABEL_84:
           }
           else
           {
-            if ( v54 == v43 )
+            if ( v54 == v42 )
             {
               *(_QWORD *)(v19 + 16) = v4;
             }
@@ -423,7 +423,7 @@ LABEL_84:
             {
               *(_QWORD *)(48 * v54 - 0x220000000000LL) ^= (*(_QWORD *)(48 * v54 - 0x220000000000LL) ^ v4) & 0xFFFFFFFFFFLL;
             }
-            if ( v53 == v43 )
+            if ( v53 == v42 )
             {
               *(_QWORD *)(v19 + 24) = v4;
 LABEL_97:
@@ -476,11 +476,11 @@ LABEL_111:
               *v66 = v68;
               if ( v69 )
               {
-                MiWritePteShadow((__int64)v66, v68);
+                MiWritePteShadow((__int64)v66);
               }
               if ( v64 != v26 )
               {
-                MiUnmapPageInHyperSpaceWorker((unsigned __int64)v66, 0x11u, 0x80000000LL);
+                MiUnmapPageInHyperSpaceWorker((unsigned __int64)v66, 0x11u);
               }
               MiCopyPage(v4, v26, 6);
               _InterlockedOr(v77, 0);
@@ -534,11 +534,11 @@ LABEL_111:
           goto LABEL_97;
         }
       }
-      v51 = (1 << v42) - 1;
+      v51 = (1 << v49) - 1;
     }
     else
     {
-      v51 = 1 << v49;
+      v51 = 1 << v48;
     }
     _InterlockedOr(v50, v51);
     goto LABEL_84;
@@ -550,17 +550,17 @@ LABEL_111:
   MiReleaseFreshPage(v84);
   if ( (_DWORD)KiIrqlFlags )
   {
-    v44 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v44 <= 0xFu && CurrentIrql <= 0xFu && v44 >= 2u )
+    v43 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v43 <= 0xFu && CurrentIrql <= 0xFu && v43 >= 2u )
     {
-      v45 = KeGetCurrentPrcb();
-      v46 = v45->SchedulerAssist;
-      v47 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-      v31 = (v47 & v46[5]) == 0;
-      v46[5] &= v47;
+      v44 = KeGetCurrentPrcb();
+      v45 = v44->SchedulerAssist;
+      v46 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+      v31 = (v46 & v45[5]) == 0;
+      v45[5] &= v46;
       if ( v31 )
       {
-        KiRemoveSystemWorkPriorityKick(v45);
+        KiRemoveSystemWorkPriorityKick(v44);
       }
     }
   }

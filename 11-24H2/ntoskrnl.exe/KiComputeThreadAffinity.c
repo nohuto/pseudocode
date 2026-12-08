@@ -130,7 +130,7 @@ __int64 __fastcall KiComputeThreadAffinity(__int64 a1)
         while ( v12 );
         if ( v10 > 1 )
         {
-          KiComputeCpuSetAffinity(a1, &v36, (__int64)v11, 0LL);
+          KiComputeCpuSetAffinity(a1, &v36);
           Count = v36.Count;
           v14 = 0;
           v15 = v36.Size;

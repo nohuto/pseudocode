@@ -28,7 +28,7 @@ int __fastcall std::_Func_impl_no_alloc__lambda_88256cf923e72a7a761bf6b1dc79a490
   v11 = *a3;
   v12 = *a2;
   LODWORD(a5) = v6;
-  v9 = anonymous_namespace_::TrackedWindowStateToString(v5, (__int64)a2, (__int64)a3, (__int64)a4);
+  v9 = anonymous_namespace_::TrackedWindowStateToString(v5);
   return GamingPosturePositionerTelemetryProvider::EvaluatingPositionChangePolicyForView<HWND__ * &,unsigned short const * &,unsigned short const * &,unsigned long &,unsigned short const *,long const &,long const &,long const &,long const &,int const &>(
            &v12,
            &v11,

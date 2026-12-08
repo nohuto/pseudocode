@@ -6,27 +6,27 @@
  *     WPP_RECORDER_AND_TRACE_SF_
  */
 
-__int64 __fastcall InitOLEFormats(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall InitOLEFormats(__int64 a1, __int64 a2)
 {
-  char v3; // bl
-  char v4; // di
+  char v2; // bl
+  char v3; // di
   unsigned int i; // ebx
   __int64 UserSessionState; // rax
 
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 4) == 0
-    || (v3 = 1, WPP_GLOBAL_Control->Level < 4u) )
+    || (v2 = 1, WPP_GLOBAL_Control->Level < 4u) )
   {
-    v3 = 0;
+    v2 = 0;
   }
-  v4 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v3 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v3 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v2 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
+      v2,
       v3,
-      v4,
       *(void **)(UserSessionState + 70528),
       4u,
       3u,

@@ -44,12 +44,8 @@
  *     ??0AtomicExecutionCheck@@QEAA@W4AtomicExecutionArm@@@Z
  */
 
-AtomicExecutionCheck *__fastcall AtomicExecutionCheck::AtomicExecutionCheck(
-        AtomicExecutionCheck *this,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+AtomicExecutionCheck *__fastcall AtomicExecutionCheck::AtomicExecutionCheck(AtomicExecutionCheck *this, __int64 a2)
 {
-  AtomicExecutionCheck::AtomicExecutionCheck(this, a2, a3, a4);
+  AtomicExecutionCheck::AtomicExecutionCheck(this, a2);
   return this;
 }

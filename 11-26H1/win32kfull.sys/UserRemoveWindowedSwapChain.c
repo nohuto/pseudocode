@@ -18,29 +18,25 @@ __int64 __fastcall UserRemoveWindowedSwapChain(__int64 a1, int a2)
   __int64 v5; // rax
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  struct tagWND *v9; // rbx
-  __int64 v10; // rdx
-  __int64 v11; // r9
+  struct tagWND *v8; // rbx
+  __int64 v9; // rdx
   __int64 Prop; // rax
-  CSwapChainProp *v14; // rax
-  CSwapChainProp *v15; // rsi
-  __int64 v16; // r8
-  __int64 v17; // r9
+  CSwapChainProp *v12; // rax
+  CSwapChainProp *v13; // rsi
 
   v4 = 0;
   EnterCrit(1LL, 0LL);
   v5 = ValidateHwnd(a1);
-  v9 = (struct tagWND *)v5;
+  v8 = (struct tagWND *)v5;
   if ( v5 )
   {
     v7 = *(_WORD *)(*(_QWORD *)(v5 + 40) + 42LL) & 0x2FFF;
     if ( (_DWORD)v7 != 669 )
     {
-      v10 = *(unsigned __int16 *)(W32GetUserSessionState(v7, v6, v8) + 43430);
+      v9 = *(unsigned __int16 *)(W32GetUserSessionState(v7, v6) + 43430);
       if ( a2 )
       {
-        Prop = GetProp((__int64)v9, v10, 1LL, v11);
+        Prop = GetProp((__int64)v8, v9, 1u);
         if ( Prop )
         {
           *(_DWORD *)(Prop + 32) = 1;
@@ -48,18 +44,18 @@ __int64 __fastcall UserRemoveWindowedSwapChain(__int64 a1, int a2)
       }
       else
       {
-        v14 = (CSwapChainProp *)InternalRemoveProp((__int64)v9, v10, 1LL, v11);
-        v15 = v14;
-        if ( v14 )
+        v12 = (CSwapChainProp *)InternalRemoveProp((__int64)v8, v9, 1u);
+        v13 = v12;
+        if ( v12 )
         {
-          *((_QWORD *)v14 + 2) = 0LL;
-          CSwapChainProp::ClearCompositionSurfaceObj(v14);
-          if ( !(unsigned int)IsWindowBeingDestroyed((__int64)v9) )
+          *((_QWORD *)v12 + 2) = 0LL;
+          CSwapChainProp::ClearCompositionSurfaceObj(v12);
+          if ( !(unsigned int)IsWindowBeingDestroyed((__int64)v8) )
           {
-            CSwapChainProp::NotifyDwm(v15, v9);
+            CSwapChainProp::NotifyDwm(v13, v8);
           }
-          (**(void (__fastcall ***)(CSwapChainProp *))v15)(v15);
-          RemoveVisRgnTracker((__int64)v9, 2, v16, v17);
+          (**(void (__fastcall ***)(CSwapChainProp *))v13)(v13);
+          RemoveVisRgnTracker((__int64)v8, 2);
         }
       }
       v4 = 1;

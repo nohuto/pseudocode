@@ -81,7 +81,7 @@ LABEL_5:
 LABEL_6:
   if ( v7 )
   {
-    PsDereferencePartition(v7, 1951426128LL);
+    PsDereferencePartition(v7);
   }
   return v11;
 }

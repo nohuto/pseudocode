@@ -6,51 +6,52 @@
  *     ReleaseWallpaperSettings
  */
 
-__int64 __fastcall SetGlobalWallpaperSettings(const struct tagWALLPAPERSETTINGS *a1, int a2, __int64 a3)
+__int64 __fastcall SetGlobalWallpaperSettings(const struct tagWALLPAPERSETTINGS *a1, __int64 a2)
 {
-  const struct tagWALLPAPERSETTINGS *v3; // rdi
-  unsigned int v4; // esi
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
-  _DWORD *v8; // rdx
-  int v9; // ecx
-  __int64 v10; // r8
-  __int64 v11; // rbx
-  __int64 v12; // rax
-  _OWORD *v13; // rcx
-  __int128 v14; // xmm1
-  __int128 v15; // xmm0
-  __int128 v16; // xmm1
-  __int128 v17; // xmm0
-  __int128 v18; // xmm1
-  __int128 v19; // xmm0
+  const struct tagWALLPAPERSETTINGS *v2; // rdi
+  unsigned int v3; // esi
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  _DWORD *v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rbx
+  __int64 v9; // rax
+  _OWORD *v10; // rcx
+  __int128 v11; // xmm1
+  __int128 v12; // xmm0
+  __int128 v13; // xmm1
+  __int128 v14; // xmm0
+  __int128 v15; // xmm1
+  __int128 v16; // xmm0
+  __int128 v17; // xmm1
+  _OWORD *v18; // rcx
+  _OWORD *v19; // rax
   __int128 v20; // xmm1
-  _OWORD *v21; // rcx
-  _OWORD *v22; // rax
-  __int128 v23; // xmm1
-  __int128 v24; // xmm0
-  __int128 v25; // xmm1
-  __int128 v26; // xmm0
-  __int128 v27; // xmm1
-  __int128 v28; // xmm0
-  __int128 v29; // xmm1
+  __int128 v21; // xmm0
+  __int128 v22; // xmm1
+  __int128 v23; // xmm0
+  __int128 v24; // xmm1
+  __int128 v25; // xmm0
+  __int128 v26; // xmm1
   __int64 UserSessionState; // rax
-  int v31; // edx
-  int v32; // ecx
-  __int64 v33; // r8
-  __int64 v34; // rbx
-  int v35; // edx
-  int v36; // ecx
-  __int64 v37; // r8
-  int v38; // edx
-  int v39; // ecx
-  __int64 v40; // r8
-  int v41; // edx
-  __int64 v42; // r8
-  __int64 v43; // rbx
-  _OWORD *v44; // rcx
-  __int64 v45; // rax
+  __int64 v28; // rdx
+  __int64 v29; // rcx
+  __int64 v30; // rbx
+  __int64 v31; // rdx
+  __int64 v32; // rcx
+  __int64 v33; // rdx
+  __int64 v34; // rcx
+  __int64 v35; // rdx
+  __int64 v36; // rbx
+  _OWORD *v37; // rcx
+  __int64 v38; // rax
+  __int128 v39; // xmm1
+  __int128 v40; // xmm0
+  __int128 v41; // xmm1
+  __int128 v42; // xmm0
+  __int128 v43; // xmm1
+  __int128 v44; // xmm0
+  __int128 v45; // xmm1
   __int128 v46; // xmm1
   __int128 v47; // xmm0
   __int128 v48; // xmm1
@@ -58,136 +59,129 @@ __int64 __fastcall SetGlobalWallpaperSettings(const struct tagWALLPAPERSETTINGS 
   __int128 v50; // xmm1
   __int128 v51; // xmm0
   __int128 v52; // xmm1
-  __int128 v53; // xmm1
-  __int128 v54; // xmm0
-  __int128 v55; // xmm1
-  __int128 v56; // xmm0
-  __int128 v57; // xmm1
-  __int128 v58; // xmm0
-  __int128 v59; // xmm1
-  _BYTE v61[528]; // [rsp+20h] [rbp-218h] BYREF
+  _BYTE v54[528]; // [rsp+20h] [rbp-218h] BYREF
 
-  v3 = a1;
-  v4 = 0;
-  if ( *(_QWORD *)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 63920) )
+  v2 = a1;
+  v3 = 0;
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 63920) )
   {
-    v8 = *(_DWORD **)(W32GetUserSessionState(v6, v5, v7) + 63920);
-    if ( *v8 == 1 )
+    v6 = *(_DWORD **)(W32GetUserSessionState(v5, v4) + 63920);
+    if ( *v6 == 1 )
     {
-      v11 = 4LL;
-      v12 = 4LL;
-      v13 = v61;
+      v8 = 4LL;
+      v9 = 4LL;
+      v10 = v54;
       do
       {
-        v14 = *((_OWORD *)v3 + 1);
-        *v13 = *(_OWORD *)v3;
-        v15 = *((_OWORD *)v3 + 2);
-        v13[1] = v14;
-        v16 = *((_OWORD *)v3 + 3);
-        v13[2] = v15;
-        v17 = *((_OWORD *)v3 + 4);
-        v13[3] = v16;
-        v18 = *((_OWORD *)v3 + 5);
-        v13[4] = v17;
-        v19 = *((_OWORD *)v3 + 6);
-        v13[5] = v18;
-        v20 = *((_OWORD *)v3 + 7);
-        v3 = (const struct tagWALLPAPERSETTINGS *)((char *)v3 + 128);
-        v13[6] = v19;
-        v13 += 8;
-        *(v13 - 1) = v20;
-        --v12;
+        v11 = *((_OWORD *)v2 + 1);
+        *v10 = *(_OWORD *)v2;
+        v12 = *((_OWORD *)v2 + 2);
+        v10[1] = v11;
+        v13 = *((_OWORD *)v2 + 3);
+        v10[2] = v12;
+        v14 = *((_OWORD *)v2 + 4);
+        v10[3] = v13;
+        v15 = *((_OWORD *)v2 + 5);
+        v10[4] = v14;
+        v16 = *((_OWORD *)v2 + 6);
+        v10[5] = v15;
+        v17 = *((_OWORD *)v2 + 7);
+        v2 = (const struct tagWALLPAPERSETTINGS *)((char *)v2 + 128);
+        v10[6] = v16;
+        v10 += 8;
+        *(v10 - 1) = v17;
+        --v9;
       }
-      while ( v12 );
-      *(_DWORD *)v13 = *(_DWORD *)v3;
-      v21 = *(_OWORD **)(W32GetUserSessionState((_DWORD)v13, (_DWORD)v8, v10) + 63920);
-      v22 = v61;
+      while ( v9 );
+      *(_DWORD *)v10 = *(_DWORD *)v2;
+      v18 = *(_OWORD **)(W32GetUserSessionState(v10, v6) + 63920);
+      v19 = v54;
       do
       {
-        v23 = v22[1];
-        *v21 = *v22;
-        v24 = v22[2];
-        v21[1] = v23;
-        v25 = v22[3];
-        v21[2] = v24;
-        v26 = v22[4];
-        v21[3] = v25;
-        v27 = v22[5];
-        v21[4] = v26;
-        v28 = v22[6];
-        v21[5] = v27;
-        v29 = v22[7];
-        v22 += 8;
-        v21[6] = v28;
-        v21 += 8;
-        *(v21 - 1) = v29;
-        --v11;
+        v20 = v19[1];
+        *v18 = *v19;
+        v21 = v19[2];
+        v18[1] = v20;
+        v22 = v19[3];
+        v18[2] = v21;
+        v23 = v19[4];
+        v18[3] = v22;
+        v24 = v19[5];
+        v18[4] = v23;
+        v25 = v19[6];
+        v18[5] = v24;
+        v26 = v19[7];
+        v19 += 8;
+        v18[6] = v25;
+        v18 += 8;
+        *(v18 - 1) = v26;
+        --v8;
       }
-      while ( v11 );
+      while ( v8 );
 LABEL_14:
-      v4 = 1;
-      *(_DWORD *)v21 = *(_DWORD *)v22;
-      return v4;
+      v3 = 1;
+      *(_DWORD *)v18 = *(_DWORD *)v19;
+      return v3;
     }
-    UserSessionState = W32GetUserSessionState(v9, (_DWORD)v8, v10);
+    UserSessionState = W32GetUserSessionState(v7, v6);
     ReleaseWallpaperSettings(*(_DWORD **)(UserSessionState + 63920));
-    *(_QWORD *)(W32GetUserSessionState(v32, v31, v33) + 63920) = 0LL;
+    *(_QWORD *)(W32GetUserSessionState(v29, v28) + 63920) = 0LL;
   }
-  v34 = Win32AllocPoolZInit(516LL, 1347908437LL);
-  *(_QWORD *)(W32GetUserSessionState(v36, v35, v37) + 63920) = v34;
-  if ( *(_QWORD *)(W32GetUserSessionState(v39, v38, v40) + 63920) )
+  v30 = Win32AllocPoolZInit(516LL, 1347908437LL);
+  *(_QWORD *)(W32GetUserSessionState(v32, v31) + 63920) = v30;
+  if ( *(_QWORD *)(W32GetUserSessionState(v34, v33) + 63920) )
   {
-    v43 = 4LL;
-    v44 = v61;
-    v45 = 4LL;
+    v36 = 4LL;
+    v37 = v54;
+    v38 = 4LL;
     do
     {
-      v46 = *((_OWORD *)v3 + 1);
-      *v44 = *(_OWORD *)v3;
-      v47 = *((_OWORD *)v3 + 2);
-      v44[1] = v46;
-      v48 = *((_OWORD *)v3 + 3);
-      v44[2] = v47;
-      v49 = *((_OWORD *)v3 + 4);
-      v44[3] = v48;
-      v50 = *((_OWORD *)v3 + 5);
-      v44[4] = v49;
-      v51 = *((_OWORD *)v3 + 6);
-      v44[5] = v50;
-      v52 = *((_OWORD *)v3 + 7);
-      v3 = (const struct tagWALLPAPERSETTINGS *)((char *)v3 + 128);
-      v44[6] = v51;
-      v44 += 8;
-      *(v44 - 1) = v52;
-      --v45;
+      v39 = *((_OWORD *)v2 + 1);
+      *v37 = *(_OWORD *)v2;
+      v40 = *((_OWORD *)v2 + 2);
+      v37[1] = v39;
+      v41 = *((_OWORD *)v2 + 3);
+      v37[2] = v40;
+      v42 = *((_OWORD *)v2 + 4);
+      v37[3] = v41;
+      v43 = *((_OWORD *)v2 + 5);
+      v37[4] = v42;
+      v44 = *((_OWORD *)v2 + 6);
+      v37[5] = v43;
+      v45 = *((_OWORD *)v2 + 7);
+      v2 = (const struct tagWALLPAPERSETTINGS *)((char *)v2 + 128);
+      v37[6] = v44;
+      v37 += 8;
+      *(v37 - 1) = v45;
+      --v38;
     }
-    while ( v45 );
-    *(_DWORD *)v44 = *(_DWORD *)v3;
-    v21 = *(_OWORD **)(W32GetUserSessionState((_DWORD)v44, v41, v42) + 63920);
-    v22 = v61;
+    while ( v38 );
+    *(_DWORD *)v37 = *(_DWORD *)v2;
+    v18 = *(_OWORD **)(W32GetUserSessionState(v37, v35) + 63920);
+    v19 = v54;
     do
     {
-      v53 = v22[1];
-      *v21 = *v22;
-      v54 = v22[2];
-      v21[1] = v53;
-      v55 = v22[3];
-      v21[2] = v54;
-      v56 = v22[4];
-      v21[3] = v55;
-      v57 = v22[5];
-      v21[4] = v56;
-      v58 = v22[6];
-      v21[5] = v57;
-      v59 = v22[7];
-      v22 += 8;
-      v21[6] = v58;
-      v21 += 8;
-      *(v21 - 1) = v59;
-      --v43;
+      v46 = v19[1];
+      *v18 = *v19;
+      v47 = v19[2];
+      v18[1] = v46;
+      v48 = v19[3];
+      v18[2] = v47;
+      v49 = v19[4];
+      v18[3] = v48;
+      v50 = v19[5];
+      v18[4] = v49;
+      v51 = v19[6];
+      v18[5] = v50;
+      v52 = v19[7];
+      v19 += 8;
+      v18[6] = v51;
+      v18 += 8;
+      *(v18 - 1) = v52;
+      --v36;
     }
-    while ( v43 );
+    while ( v36 );
     goto LABEL_14;
   }
-  return v4;
+  return v3;
 }

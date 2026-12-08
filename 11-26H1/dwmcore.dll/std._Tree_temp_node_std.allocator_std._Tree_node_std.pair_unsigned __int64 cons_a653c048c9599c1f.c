@@ -15,36 +15,33 @@ _QWORD *std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<unsigned _
 {
   _QWORD *v5; // rax
   _QWORD **v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // rcx
-  _QWORD *v10; // [rsp+58h] [rbp+20h] BYREF
+  __int64 v7; // rcx
+  _QWORD *v9; // [rsp+58h] [rbp+20h] BYREF
   va_list va; // [rsp+58h] [rbp+20h]
-  _QWORD **v12; // [rsp+60h] [rbp+28h]
+  _QWORD **v11; // [rsp+60h] [rbp+28h]
   va_list va1; // [rsp+68h] [rbp+30h] BYREF
 
   va_start(va1, a3);
   va_start(va, a3);
-  v10 = va_arg(va1, _QWORD *);
-  v12 = va_arg(va1, _QWORD **);
+  v9 = va_arg(va1, _QWORD *);
+  v11 = va_arg(va1, _QWORD **);
   *a1 = a2;
   a1[1] = 0LL;
   v5 = std::_Allocate<16,std::_Default_allocate_traits>(0x38uLL);
-  v6 = v12;
+  v6 = v11;
   a1[1] = v5;
-  v10 = *v6;
+  v9 = *v6;
   ____0V__tuple_AEB_K_std__V__tuple___V_1__0A___Z_S___pair___CB_KV__shared_ptr___BY0A_E_std___std__AEAA_AEAV__tuple_AEB_K_1_AEAV__tuple___V_1_U__integer_sequence__K_0A__1_U__integer_sequence__K_S_1__Z(
     v5 + 4,
-    (_QWORD **)va,
-    v7,
-    (__int64)v10);
+    (_QWORD **)va);
   *(_QWORD *)a1[1] = a3;
-  v8 = 0LL;
+  v7 = 0LL;
   *(_QWORD *)(a1[1] + 8LL) = a3;
   *(_QWORD *)(a1[1] + 16LL) = a3;
   do
   {
-    *(_BYTE *)(a1[1] + v8++ + 24) = 0;
+    *(_BYTE *)(a1[1] + v7++ + 24) = 0;
   }
-  while ( v8 < 2 );
+  while ( v7 < 2 );
   return a1;
 }

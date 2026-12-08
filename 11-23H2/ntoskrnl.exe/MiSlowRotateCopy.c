@@ -83,7 +83,7 @@ char __fastcall MiSlowRotateCopy(__int64 a1, __int64 a2, __int64 a3)
       *(_QWORD *)v11 = v13;
       if ( v8 )
       {
-        MiWritePteShadow(v11, v13);
+        MiWritePteShadow(v11);
       }
       v14 = ZeroPte;
       v8 = 0;
@@ -114,7 +114,7 @@ LABEL_25:
       *(_QWORD *)v12 = v14;
       if ( v15 )
       {
-        MiWritePteShadow(v12, v14);
+        MiWritePteShadow(v12);
       }
       result = MiReturnPteMappingSet((__int64)&v17);
       v10 = v19;

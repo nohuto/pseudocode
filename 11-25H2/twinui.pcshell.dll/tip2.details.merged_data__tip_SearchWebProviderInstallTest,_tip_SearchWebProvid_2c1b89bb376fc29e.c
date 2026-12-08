@@ -9,16 +9,8 @@
 __int64 __fastcall tip2::details::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>::merged_data<_tip_SearchWebProviderInstallTest,_tip_SearchWebProviderInstallTest>(
         __int64 a1)
 {
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  _OWORD v4[3]; // [rsp+50h] [rbp-30h] BYREF
-
-  *(_QWORD *)&v3 = 0xD30002B5E0F0LL;
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *((_QWORD *)&v3 + 1) = "SearchWebProviderInstallTest";
-  v4[0] = v3;
-  v4[2] = 0uLL;
-  v4[1] = 0x201uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v4);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   *(_DWORD *)(a1 + 272) = 0;
   *(_BYTE *)(a1 + 276) = 0;
   *(_OWORD *)(a1 + 280) = 0LL;

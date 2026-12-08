@@ -22,77 +22,75 @@ __int64 __fastcall CShellExperienceDispatcher::UnregisterForShellExperienceViewE
         struct EventRegistrationToken a2)
 {
   RTL_SRWLOCK *v3; // rbx
-  __int64 *v5; // rax
-  _QWORD *v6; // rcx
-  __int64 *v7; // rax
-  __int64 v8; // r8
-  __int64 v9; // r10
-  _QWORD *v10; // rax
-  unsigned int v11; // edi
-  _QWORD *v12; // rax
-  int v13; // eax
-  HSTRING v14[2]; // [rsp+20h] [rbp-48h] BYREF
+  _QWORD *v5; // rcx
+  __int64 *v6; // rax
+  __int64 v7; // r8
+  __int64 v8; // r10
+  _QWORD *v9; // rax
+  unsigned int v10; // edi
+  _QWORD *v11; // rax
+  int v12; // eax
+  HSTRING v13[2]; // [rsp+20h] [rbp-48h] BYREF
   HSTRING string[2]; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v16; // [rsp+40h] [rbp-28h] BYREF
-  char v17; // [rsp+50h] [rbp-18h]
+  __int64 v15; // [rsp+40h] [rbp-28h] BYREF
+  char v16; // [rsp+50h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+20h]
-  __int64 v19; // [rsp+90h] [rbp+28h] BYREF
+  __int64 v18; // [rsp+90h] [rbp+28h] BYREF
   __int64 value; // [rsp+98h] [rbp+30h] BYREF
-  RTL_SRWLOCK *v21; // [rsp+A0h] [rbp+38h] BYREF
-  __int64 v22; // [rsp+A8h] [rbp+40h] BYREF
+  RTL_SRWLOCK *v20; // [rsp+A0h] [rbp+38h] BYREF
+  __int64 v21; // [rsp+A8h] [rbp+40h] BYREF
 
   value = a2.value;
   *(_OWORD *)string = 0LL;
-  v16 = 0LL;
-  v17 = 0;
+  v15 = 0LL;
+  v16 = 0;
   v3 = this + 18;
   AcquireSRWLockExclusive(this + 18);
-  v21 = v3;
+  v20 = v3;
   if ( this[16].Ptr )
   {
-    v5 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-           (__int64)&this[7],
-           &v22);
-    v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-           v6,
-           v14,
-           *v5);
+    std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+      (__int64)&this[7],
+      &v21);
+    v6 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+           v5,
+           v13);
     std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_ShellExperienceListener_______lambda_1040ec8d33de62e0808946354559ba63___(
-      &v19,
-      *v7,
-      v8,
+      &v18,
+      *v6,
+      v7,
       &value);
-    v10 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-            v9,
-            &v22);
-    if ( v19 == *v10 )
+    v9 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+           v8,
+           &v21);
+    if ( v18 == *v9 )
     {
-      v11 = -2147319765;
+      v10 = -2147319765;
       wil::details::in1diag3::Return_Hr(
         retaddr,
         497LL,
         (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellexperi"
                  "encedispatcher.cpp",
         (const char *)0x8002802BLL);
-      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v21);
+      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v20);
     }
     else
     {
-      ShellExperienceListener::operator=((__int64)string, v19);
-      v12 = _lambda_a507778de687e4b032a352983cd46984_::_lambda_a507778de687e4b032a352983cd46984_(
-              v14,
+      ShellExperienceListener::operator=((__int64)string, v18);
+      v11 = _lambda_a507778de687e4b032a352983cd46984_::_lambda_a507778de687e4b032a352983cd46984_(
+              v13,
               (__int64)&this[-20],
-              (__int64)&v19);
-      v13 = wil::ResultFromException__lambda_6218bdb20e298fb02dde0bef72b01437___((__int64)v12);
-      v11 = v13;
-      if ( v13 < 0 )
+              (__int64)&v18);
+      v12 = wil::ResultFromException__lambda_6218bdb20e298fb02dde0bef72b01437___((__int64)v11);
+      v10 = v12;
+      if ( v12 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           505LL,
           (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellexpe"
                    "riencedispatcher.cpp",
-          (const char *)(unsigned int)v13);
+          (const char *)(unsigned int)v12);
       }
       if ( v3 )
       {
@@ -100,7 +98,7 @@ __int64 __fastcall CShellExperienceDispatcher::UnregisterForShellExperienceViewE
       }
     }
     ShellExperienceListener::~ShellExperienceListener((ShellExperienceListener *)string);
-    return v11;
+    return v10;
   }
   else
   {
@@ -108,7 +106,7 @@ __int64 __fastcall CShellExperienceDispatcher::UnregisterForShellExperienceViewE
     {
       ReleaseSRWLockExclusive(v3);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v15);
     if ( string[1] )
     {
       (*(void (__fastcall **)(HSTRING))(*(_QWORD *)string[1] + 16LL))(string[1]);

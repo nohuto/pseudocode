@@ -15,32 +15,31 @@
 int __fastcall MmFreeSecurePoolMemory(ULONG_PTR BugCheckParameter2, ULONG_PTR BugCheckParameter3, int a3)
 {
   int SystemRegionType; // eax
-  __int64 v7; // rcx
-  int v8; // esi
-  unsigned __int64 v9; // rax
+  int v7; // esi
+  unsigned __int64 v8; // rax
 
   SystemRegionType = MiGetSystemRegionType(BugCheckParameter2);
   if ( SystemRegionType != 14 )
   {
     KeBugCheckEx(0x1Au, 0x51582uLL, BugCheckParameter2, BugCheckParameter3, SystemRegionType);
   }
-  if ( !(unsigned int)MiIsSystemVaAllocated(v7, BugCheckParameter2, BugCheckParameter3) )
+  if ( !(unsigned int)MiIsSystemVaAllocated() )
   {
     KeBugCheckEx(0x1Au, 0x51583uLL, BugCheckParameter2, BugCheckParameter3, 0LL);
   }
-  v8 = a3 | 0x4000;
+  v7 = a3 | 0x4000;
   if ( (a3 & 0x8000) == 0 )
   {
-    v8 = a3;
+    v7 = a3;
   }
-  v9 = MiClearNonPagedPtes(BugCheckParameter2, BugCheckParameter3 >> 12, v8, 3);
-  if ( v9 )
+  v8 = MiClearNonPagedPtes(BugCheckParameter2, BugCheckParameter3 >> 12, v7, 3);
+  if ( v8 )
   {
-    LODWORD(v9) = MiCountSystemPool(14, v9, 0);
+    LODWORD(v8) = MiCountSystemPool(14, v8, 0);
   }
-  if ( (v8 & 0x8000) != 0 )
+  if ( (v7 & 0x8000) != 0 )
   {
-    LODWORD(v9) = MiReturnSystemVa(BugCheckParameter2, BugCheckParameter2 + BugCheckParameter3, 14LL);
+    LODWORD(v8) = MiReturnSystemVa(BugCheckParameter2, BugCheckParameter2 + BugCheckParameter3, 14);
   }
-  return v9;
+  return v8;
 }

@@ -31,15 +31,13 @@ __int64 __fastcall VIDMM_DEVICE::Resume(VIDMM_DEVICE *this, unsigned __int8 a2, 
   __int64 v18; // rbx
   VIDMM_COMMIT_TELEMETRY *v19; // rcx
   __int64 v20; // rax
-  LARGE_INTEGER v21; // rax
-  __int64 v22; // r8
-  __int64 v23; // rdx
-  __int64 v24; // r10
-  __int64 v25; // r9
-  _QWORD *v26; // rax
-  _BYTE v27[8]; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v21; // rdx
+  __int64 v22; // r10
+  __int64 v23; // r9
+  _QWORD *v24; // rax
+  _BYTE v25[8]; // [rsp+30h] [rbp-38h] BYREF
   PULONG_PTR PushLock; // [rsp+38h] [rbp-30h]
-  int v29; // [rsp+40h] [rbp-28h]
+  int v27; // [rsp+40h] [rbp-28h]
 
   if ( g_IsInternalReleaseOrDbg )
   {
@@ -66,11 +64,11 @@ __int64 __fastcall VIDMM_DEVICE::Resume(VIDMM_DEVICE *this, unsigned __int8 a2, 
       *((struct VIDMM_PROCESS **)this + 1),
       this,
       1);
-    DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v27, (struct _KTHREAD **)(*(_QWORD *)this + 44512LL), 0);
+    DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v25, (struct _KTHREAD **)(*(_QWORD *)this + 44512LL), 0);
     DXGPUSHLOCK::AcquireExclusive(PushLock);
-    v29 = 2;
+    v27 = 2;
     VIDMM_GLOBAL::RemoveFromPenaltyBoxByListEntry(v12, (struct _LIST_ENTRY *)this + 12);
-    DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v27);
+    DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v25);
     TimeIncrement = KeQueryTimeIncrement();
     v15 = *((_BYTE *)this + 58) & 0xED;
     *((_QWORD *)this + 31) = 0LL;
@@ -82,24 +80,21 @@ __int64 __fastcall VIDMM_DEVICE::Resume(VIDMM_DEVICE *this, unsigned __int8 a2, 
     {
       --*(_DWORD *)(*(_QWORD *)this + 44656LL);
       *((_BYTE *)this + 58) &= ~4u;
-      v21 = KeQueryPerformanceCounter(0LL);
-      BucketIdForAllocationSizePow2 = (unsigned int)GetBucketIdForAllocationSizePow2(
-                                                      *(_QWORD *)(**(_QWORD **)this + 288LL),
-                                                      v21.QuadPart,
-                                                      v22,
-                                                      v21.QuadPart - *((_QWORD *)this + 6));
-      ++*(_DWORD *)(v24 + 4 * BucketIdForAllocationSizePow2 + 8);
-      *(_QWORD *)(v24 + 8 * BucketIdForAllocationSizePow2 + 96) += v25;
-      *(_QWORD *)(v24 + 8 * BucketIdForAllocationSizePow2 + 272) += v23 - PerformanceCounter.QuadPart;
-      *(_BYTE *)(v24 + 976) = 1;
+      KeQueryPerformanceCounter(0LL);
+      BucketIdForAllocationSizePow2 = (unsigned int)GetBucketIdForAllocationSizePow2(*(_QWORD *)(**(_QWORD **)this
+                                                                                               + 288LL));
+      ++*(_DWORD *)(v22 + 4 * BucketIdForAllocationSizePow2 + 8);
+      *(_QWORD *)(v22 + 8 * BucketIdForAllocationSizePow2 + 96) += v23;
+      *(_QWORD *)(v22 + 8 * BucketIdForAllocationSizePow2 + 272) += v21 - PerformanceCounter.QuadPart;
+      *(_BYTE *)(v22 + 976) = 1;
     }
     if ( g_IsInternalReleaseOrDbg )
     {
-      v26 = (_QWORD *)WdLogNewEntry5_WdTrace(v16);
-      v26[3] = this;
+      v24 = (_QWORD *)WdLogNewEntry5_WdTrace(v16);
+      v24[3] = this;
       v16 = *((_DWORD *)this + 15) & 7;
-      v26[5] = 0LL;
-      v26[4] = v16;
+      v24[5] = 0LL;
+      v24[4] = v16;
     }
     if ( (*((_BYTE *)this + 60) & 7) == 3 )
     {

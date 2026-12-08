@@ -51,7 +51,7 @@ __int64 __fastcall CInteractionContextTransformHelper::UpdateTransform(
   __int128 v41; // [rsp+B8h] [rbp-50h] BYREF
   __int64 v42; // [rsp+C8h] [rbp-40h]
 
-  if ( !IsEqualMatrix((float *)a2, (float *)this, 0LL) )
+  if ( !IsEqualMatrix((float *)a2, (float *)this) )
   {
     v6 = *((_QWORD *)a2 + 2);
     v35 = *(_OWORD *)a2;

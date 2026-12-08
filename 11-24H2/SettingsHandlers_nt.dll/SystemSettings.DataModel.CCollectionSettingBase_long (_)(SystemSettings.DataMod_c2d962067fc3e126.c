@@ -23,25 +23,23 @@ __int64 __fastcall SystemSettings::DataModel::CCollectionSettingBase<long (*)(Sy
 {
   __int64 *v4; // rdi
   void *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // rbx
-  int v9; // ebx
+  __int64 v6; // rbx
+  int v7; // ebx
   __int64 result; // rax
+  int v9; // eax
+  unsigned int v10; // ebx
   int v11; // eax
   unsigned int v12; // ebx
-  int v13; // eax
-  unsigned int v14; // ebx
-  const char *v15; // r9
-  __int64 v16; // rax
+  const char *v13; // r9
+  __int64 v14; // rax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v18; // [rsp+40h] [rbp+8h] BYREF
-  RTL_SRWLOCK *v19; // [rsp+48h] [rbp+10h] BYREF
-  void *v20; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v16; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v17; // [rsp+48h] [rbp+10h] BYREF
+  void *v18; // [rsp+50h] [rbp+18h] BYREF
 
   *a2 = 0LL;
-  v18 = 0LL;
-  wil::AcquireSRWLockExclusive(&v19, a1 + 27);
+  v16 = 0LL;
+  wil::AcquireSRWLockExclusive(&v17, a1 + 27);
   v4 = (__int64 *)&a1[26];
   if ( a1[26].Ptr )
   {
@@ -50,46 +48,43 @@ __int64 __fastcall SystemSettings::DataModel::CCollectionSettingBase<long (*)(Sy
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((volatile signed __int64 **)&a1[26]);
   *v4 = 0LL;
   v5 = operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-  v20 = v5;
-  v8 = 0LL;
+  v18 = v5;
+  v6 = 0LL;
   if ( v5 )
   {
-    v8 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-           (__int64)v5,
-           v6,
-           v7);
-    v20 = 0LL;
+    v6 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v5);
+    v18 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v20);
-  if ( v8 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v18);
+  if ( v6 )
   {
-    *v4 = v8;
-    v9 = 0;
+    *v4 = v6;
+    v7 = 0;
   }
   else
   {
-    v9 = -2147024882;
+    v7 = -2147024882;
   }
-  if ( v9 >= 0 )
+  if ( v7 >= 0 )
   {
 LABEL_9:
-    v11 = Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::As<IInspectable>(
-            (__int64 *)&a1[26],
-            &v18);
-    v12 = v11;
-    if ( v11 >= 0 )
+    v9 = Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::As<IInspectable>(
+           (__int64 *)&a1[26],
+           &v16);
+    v10 = v9;
+    if ( v9 >= 0 )
     {
-      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v19);
+      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v17);
       try
       {
-        v13 = (*((__int64 (**)(void))a1->Ptr + 33))();
-        v14 = v13;
-        if ( v13 >= 0 )
+        v11 = (*((__int64 (**)(void))a1->Ptr + 33))();
+        v12 = v11;
+        if ( v11 >= 0 )
         {
-          v16 = v18;
-          v18 = 0LL;
-          *a2 = v16;
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
+          v14 = v16;
+          v16 = 0LL;
+          *a2 = v14;
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
           result = 0LL;
         }
         else
@@ -98,9 +93,9 @@ LABEL_9:
             retaddr,
             2996LL,
             (__int64)"onecoreuap\\internal\\shell\\inc\\SettingHandlersBaseCore.h",
-            (const char *)(unsigned int)v13);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
-          result = v14;
+            (const char *)(unsigned int)v11);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+          result = v12;
         }
       }
       catch ( ... )
@@ -109,7 +104,7 @@ LABEL_9:
                                retaddr,
                                (void *)0xBBA,
                                (__int64)"onecoreuap\\internal\\shell\\inc\\SettingHandlersBaseCore.h",
-                               v15);
+                               v13);
       }
     }
     else
@@ -118,10 +113,10 @@ LABEL_9:
         retaddr,
         2993LL,
         (__int64)"onecoreuap\\internal\\shell\\inc\\SettingHandlersBaseCore.h",
-        (const char *)(unsigned int)v11);
-      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v19);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
-      return v12;
+        (const char *)(unsigned int)v9);
+      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v17);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+      return v10;
     }
   }
   else
@@ -130,10 +125,10 @@ LABEL_9:
       retaddr,
       2989LL,
       (__int64)"onecoreuap\\internal\\shell\\inc\\SettingHandlersBaseCore.h",
-      (const char *)(unsigned int)v9);
-    wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v19);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
-    return (unsigned int)v9;
+      (const char *)(unsigned int)v7);
+    wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v17);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+    return (unsigned int)v7;
   }
   return result;
 }

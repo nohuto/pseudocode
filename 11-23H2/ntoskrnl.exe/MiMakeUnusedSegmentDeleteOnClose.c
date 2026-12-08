@@ -27,9 +27,9 @@ __int64 __fastcall MiMakeUnusedSegmentDeleteOnClose(__int64 a1)
   int v12; // eax
   bool v13; // zf
   unsigned __int64 inserted; // rbp
-  __int64 SchedulerAssist; // r9
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *SchedulerAssist; // r9
   int v18; // eax
   unsigned __int8 v19; // al
   struct _KPRCB *v20; // r9
@@ -62,10 +62,10 @@ __int64 __fastcall MiMakeUnusedSegmentDeleteOnClose(__int64 a1)
         if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v5 <= 0xFu && CurrentIrql >= 2u )
         {
           CurrentPrcb = KeGetCurrentPrcb();
-          SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
+          SchedulerAssist = CurrentPrcb->SchedulerAssist;
           v18 = ~(unsigned __int16)(-1LL << (v5 + 1));
-          v13 = (v18 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-          *(_DWORD *)(SchedulerAssist + 20) &= v18;
+          v13 = (v18 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v18;
           if ( v13 )
           {
             KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
@@ -75,7 +75,7 @@ __int64 __fastcall MiMakeUnusedSegmentDeleteOnClose(__int64 a1)
       __writecr8(v5);
       if ( inserted )
       {
-        MiReturnCrossPartitionSectionCharges(a1, 1, inserted, SchedulerAssist);
+        MiReturnCrossPartitionSectionCharges(a1, 1, inserted);
       }
     }
     else

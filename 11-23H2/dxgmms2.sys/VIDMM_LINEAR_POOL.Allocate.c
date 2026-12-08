@@ -127,7 +127,7 @@ LABEL_3:
       if ( !*((_DWORD *)this + 4) )
       {
         WdLogSingleEntry1(1LL, 543LL);
-        DxgkLogInternalTriageEvent(v33, 0x40000LL, v34, (__int64)L"Trying to decrement beyond 0.", 543LL, 0LL, 0LL, 0LL);
+        DxgkLogInternalTriageEvent(v33, 0x40000LL, v34);
       }
       --*((_DWORD *)this + 4);
     }

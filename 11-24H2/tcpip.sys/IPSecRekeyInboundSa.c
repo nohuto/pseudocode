@@ -119,7 +119,7 @@ LABEL_7:
     }
     if ( (unsigned int)IPSecIsSaNonRasTunnelMode(v15) )
     {
-      IPSecSetNonRasTunnelIndexingInfo(v19, (__int64)v28);
+      IPSecSetNonRasTunnelIndexingInfo(v19);
       v4 = *(_DWORD *)(a1 + 368);
     }
     v20 = *(_OWORD *)(a1 + 240);

@@ -118,7 +118,7 @@ void __fastcall RmpEnforcementUnoptimizeHost(__int64 a1, char a2)
     *(_DWORD *)(a1 + 1272) ^= (*(_DWORD *)(a1 + 1268) ^ *(_DWORD *)(a1 + 1272)) & 0x100;
     HampHostReleaseLockExclusiveEx((struct _RM_HAM_ACTIVITY_HOST *)v2);
     RmpReleaseGlobalLock();
-    if ( (int)RmpSystemChangePsmApplicationState((_QWORD *)a1, 0, 0LL) < 0 )
+    if ( (int)RmpSystemChangePsmApplicationState((_QWORD *)a1, 0) < 0 )
     {
       MicrosoftTelemetryAssertTriggeredNoArgs();
     }

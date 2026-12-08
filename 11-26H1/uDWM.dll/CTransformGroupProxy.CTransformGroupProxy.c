@@ -8,14 +8,13 @@
 
 CTransformGroupProxy *__fastcall CTransformGroupProxy::CTransformGroupProxy(
         CTransformGroupProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CTransformGroupProxy *v3; // rcx
+  CTransformGroupProxy *v2; // rcx
   CTransformGroupProxy *result; // rax
 
-  CResourceProxy::CResourceProxy(this, (__int64)a2, a3, 21LL);
-  result = v3;
-  *(_QWORD *)v3 = &CTransform3dGroupProxy::`vftable';
+  CResourceProxy::CResourceProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CTransform3dGroupProxy::`vftable';
   return result;
 }

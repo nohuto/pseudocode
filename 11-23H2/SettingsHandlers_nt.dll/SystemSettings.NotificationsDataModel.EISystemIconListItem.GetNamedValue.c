@@ -30,70 +30,68 @@ __int64 __fastcall SystemSettings::NotificationsDataModel::EISystemIconListItem:
   const unsigned __int16 *v6; // r8
   __int64 v7; // rbx
   HSTRING v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // rdi
-  int v12; // edi
-  unsigned __int64 v13; // r9
-  __int64 v14; // rdx
-  const unsigned __int16 **v15; // rdi
-  int v16; // r14d
-  int v17; // eax
-  __int64 v19; // rdx
-  const unsigned __int16 *v20; // r8
-  __int64 v21; // rdi
-  __int64 (__fastcall *v22)(__int64, HSTRING *); // rbx
+  __int64 v9; // rdi
+  int v10; // edi
+  unsigned __int64 v11; // r9
+  __int64 v12; // rdx
+  const unsigned __int16 **v13; // rdi
+  int v14; // r14d
+  int v15; // eax
+  __int64 v17; // rdx
+  const unsigned __int16 *v18; // r8
+  __int64 v19; // rdi
+  __int64 (__fastcall *v20)(__int64, HSTRING *); // rbx
   int String; // eax
-  unsigned int v24; // ebx
-  __int64 v25; // rdx
+  unsigned int v22; // ebx
+  __int64 v23; // rdx
   bool IsHstringEqual; // al
-  SystemSettings::NotificationsDataModel::TrayScaInfo *v27; // rdi
+  SystemSettings::NotificationsDataModel::TrayScaInfo *v25; // rdi
   int NamedValue; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]
-  HSTRING v30; // [rsp+50h] [rbp+30h] BYREF
-  __int64 v31; // [rsp+58h] [rbp+38h] BYREF
+  HSTRING v28; // [rsp+50h] [rbp+30h] BYREF
+  __int64 v29; // [rsp+58h] [rbp+38h] BYREF
 
   *a3 = 0LL;
   if ( !SystemSettings::DataModel::IsHstringEqual(a2, L"PossibleValues", (const unsigned __int16 *)a3) )
   {
     if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802D1A30, v6) )
     {
-      v30 = 0LL;
-      v21 = *((_QWORD *)this + 26);
-      v22 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v21 + 72LL);
+      v28 = 0LL;
+      v19 = *((_QWORD *)this + 26);
+      v20 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v19 + 72LL);
       wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>::reset(
-        &v30,
+        &v28,
         0LL);
-      String = v22(v21, &v30);
-      v24 = String;
+      String = v20(v19, &v28);
+      v22 = String;
       if ( String < 0 )
       {
-        v25 = 232LL;
+        v23 = 232LL;
 LABEL_29:
         wil::details::in1diag3::Return_Hr(
           retaddr,
-          v25,
+          v23,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\notifications\\eisystemiconlistitem.cpp",
           (const char *)(unsigned int)String);
-        Windows::Internal::String::~String(&v30);
-        return v24;
+        Windows::Internal::String::~String(&v28);
+        return v22;
       }
-      String = SystemSettings::DataModel::PropValueHelper::CreateString(v30, a3);
-      v24 = String;
+      String = SystemSettings::DataModel::PropValueHelper::CreateString(v28, a3);
+      v22 = String;
       if ( String < 0 )
       {
-        v25 = 233LL;
+        v23 = 233LL;
         goto LABEL_29;
       }
     }
     else
     {
-      IsHstringEqual = SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802D1A20, v20);
-      v27 = (SystemSettings::NotificationsDataModel::TrayScaInfo *)*((_QWORD *)this + 26);
+      IsHstringEqual = SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802D1A20, v18);
+      v25 = (SystemSettings::NotificationsDataModel::TrayScaInfo *)*((_QWORD *)this + 26);
       if ( !IsHstringEqual )
       {
-        NamedValue = SystemSettings::NotificationsDataModel::TrayScaInfo::GetNamedValue(v27, a2, a3);
-        v24 = NamedValue;
+        NamedValue = SystemSettings::NotificationsDataModel::TrayScaInfo::GetNamedValue(v25, a2, a3);
+        v22 = NamedValue;
         if ( NamedValue >= 0 )
         {
           return 0LL;
@@ -103,111 +101,108 @@ LABEL_29:
           243LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\notifications\\eisystemiconlistitem.cpp",
           (const char *)(unsigned int)NamedValue);
-        return v24;
+        return v22;
       }
-      v30 = 0LL;
+      v28 = 0LL;
       wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>::reset(
-        &v30,
+        &v28,
         0LL);
-      String = SystemSettings::NotificationsDataModel::TrayScaInfo::GetGlyph(v27, &v30);
-      v24 = String;
+      String = SystemSettings::NotificationsDataModel::TrayScaInfo::GetGlyph(v25, &v28);
+      v22 = String;
       if ( String < 0 )
       {
-        v25 = 238LL;
+        v23 = 238LL;
         goto LABEL_29;
       }
-      String = SystemSettings::DataModel::PropValueHelper::CreateString(v30, a3);
-      v24 = String;
+      String = SystemSettings::DataModel::PropValueHelper::CreateString(v28, a3);
+      v22 = String;
       if ( String < 0 )
       {
-        v25 = 239LL;
+        v23 = 239LL;
         goto LABEL_29;
       }
     }
-    Windows::Internal::String::~String(&v30);
+    Windows::Internal::String::~String(&v28);
     return 0LL;
   }
   v7 = 0LL;
-  v31 = 0LL;
+  v29 = 0LL;
   v8 = (HSTRING)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-  v30 = v8;
-  v11 = 0LL;
+  v28 = v8;
+  v9 = 0LL;
   if ( v8 )
   {
-    v11 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-            (__int64)v8,
-            v9,
-            v10);
-    v30 = 0LL;
+    v9 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v8);
+    v28 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v30);
-  if ( v11 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v28);
+  if ( v9 )
   {
-    v7 = v11;
-    v31 = v11;
-    v12 = 0;
+    v7 = v9;
+    v29 = v9;
+    v10 = 0;
   }
   else
   {
-    v12 = -2147024882;
+    v10 = -2147024882;
   }
-  if ( v12 < 0 )
+  if ( v10 < 0 )
   {
-    v13 = (unsigned int)v12;
-    v14 = 219LL;
+    v11 = (unsigned int)v10;
+    v12 = 219LL;
 LABEL_16:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v14,
+      v12,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\notifications\\eisystemiconlistitem.cpp",
-      (const char *)v13);
+      (const char *)v11);
 LABEL_23:
-    wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v31);
-    return (unsigned int)v12;
+    wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v29);
+    return (unsigned int)v10;
   }
-  v15 = (const unsigned __int16 **)off_1802ADA40;
+  v13 = (const unsigned __int16 **)off_1802ADA40;
   do
   {
-    v30 = 0LL;
-    v16 = SystemSettings::DataModel::PropValueHelper::CreateString(*v15, (struct IInspectable **)&v30);
-    if ( v16 < 0 )
+    v28 = 0LL;
+    v14 = SystemSettings::DataModel::PropValueHelper::CreateString(*v13, (struct IInspectable **)&v28);
+    if ( v14 < 0 )
     {
-      v19 = 223LL;
+      v17 = 223LL;
       goto LABEL_22;
     }
-    v16 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+    v14 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
             v7,
             0,
-            (__int64)v30,
+            (__int64)v28,
             1);
-    if ( v16 < 0 )
+    if ( v14 < 0 )
     {
-      v19 = 224LL;
+      v17 = 224LL;
 LABEL_22:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v19,
+        v17,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\notifications\\eisystemiconlistitem.cpp",
-        (const char *)(unsigned int)v16);
-      wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v30);
-      v12 = v16;
+        (const char *)(unsigned int)v14);
+      wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v28);
+      v10 = v14;
       goto LABEL_23;
     }
-    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v30);
-    ++v15;
+    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v28);
+    ++v13;
   }
-  while ( v15 != (const unsigned __int16 **)&off_1802ADA58 );
+  while ( v13 != (const unsigned __int16 **)&off_1802ADA58 );
   if ( v7 )
   {
-    v17 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
+    v15 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
             v7,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
             a3);
-    v12 = v17;
-    if ( v17 < 0 )
+    v10 = v15;
+    if ( v15 < 0 )
     {
-      v13 = (unsigned int)v17;
-      v14 = 227LL;
+      v11 = (unsigned int)v15;
+      v12 = 227LL;
       goto LABEL_16;
     }
   }
@@ -215,6 +210,6 @@ LABEL_22:
   {
     *a3 = 0LL;
   }
-  wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v31);
+  wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v29);
   return 0LL;
 }

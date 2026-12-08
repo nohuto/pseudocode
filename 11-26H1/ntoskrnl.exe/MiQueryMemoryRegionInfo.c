@@ -29,7 +29,7 @@ __int64 __fastcall MiQueryMemoryRegionInfo(__int64 a1)
   __int64 ProcessPartition; // rax
   int v12; // r8d
   __int64 v13; // r11
-  _QWORD *v14; // r10
+  __int64 v14; // r10
   unsigned __int16 *ControlAreaPartition; // r9
   __int64 *v16; // rax
   __int64 v17; // r15
@@ -42,21 +42,19 @@ __int64 __fastcall MiQueryMemoryRegionInfo(__int64 a1)
   int v25; // eax
   int v26; // edx
   unsigned __int64 LockedVadEvent; // rax
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  int v30; // edx
-  _OWORD v31[3]; // [rsp+20h] [rbp-78h] BYREF
-  unsigned __int8 v32; // [rsp+A0h] [rbp+8h]
-  int v33; // [rsp+A8h] [rbp+10h]
-  unsigned int v34; // [rsp+B0h] [rbp+18h]
+  int v28; // edx
+  _OWORD v29[3]; // [rsp+20h] [rbp-78h] BYREF
+  unsigned __int8 v30; // [rsp+A0h] [rbp+8h]
+  int v31; // [rsp+A8h] [rbp+10h]
+  unsigned int v32; // [rsp+B0h] [rbp+18h]
   __int64 VadPageSize; // [rsp+B8h] [rbp+20h]
 
   v1 = *(_QWORD *)(a1 + 136);
-  memset(v31, 0, sizeof(v31));
+  memset(v29, 0, sizeof(v29));
   VadFlags = MiReadVadFlags(v1);
   v4 = *(unsigned __int8 *)(v1 + 32);
   v5 = *(_DWORD *)a1;
-  v33 = MmProtectToValue[(VadFlags >> 5) & 0x1F];
+  v31 = MmProtectToValue[(VadFlags >> 5) & 0x1F];
   if ( (VadFlags & 0x80000) != 0 )
   {
     v6 = 0x20000;
@@ -86,8 +84,8 @@ __int64 __fastcall MiQueryMemoryRegionInfo(__int64 a1)
 LABEL_5:
   v7 = *(unsigned __int8 *)(v1 + 33);
   v8 = *(unsigned int *)(v1 + 28);
-  v34 = *(_DWORD *)(v1 + 24);
-  v32 = *(_BYTE *)(v1 + 32);
+  v32 = *(_DWORD *)(v1 + 24);
+  v30 = *(_BYTE *)(v1 + 32);
   if ( (*(unsigned int *)(v1 + 52) | ((unsigned __int64)*(unsigned __int8 *)(v1 + 34) << 32)) >= 0x7FFFFFFFDLL )
   {
     v9 = 0LL;
@@ -113,10 +111,10 @@ LABEL_5:
       LockedVadEvent = MiLocateLockedVadEvent(v1, 0x10u);
       if ( LockedVadEvent )
       {
-        v14 = *(_QWORD **)(LockedVadEvent + 56);
+        v14 = *(_QWORD *)(LockedVadEvent + 56);
         if ( v14 )
         {
-          if ( !PsReferencePartitionSafe(*(_QWORD *)(LockedVadEvent + 56), v28, v29, *v14, v31[0], v31[1], v31[2]) )
+          if ( !PsReferencePartitionSafe(*(_QWORD *)(LockedVadEvent + 56)) )
           {
             MiReadVadFlags(v1);
             *(_QWORD *)(a1 + 24) = 0LL;
@@ -141,14 +139,14 @@ LABEL_5:
   v18 = (v13 | (v4 << 32)) << 12;
   if ( v14 )
   {
-    PsDereferencePartition((__int64)v14);
+    PsDereferencePartition(v14);
   }
   v19 = MiReadVadFlags(v1);
-  *(_QWORD *)&v31[0] = v18;
-  DWORD2(v31[0]) = v33;
+  *(_QWORD *)&v29[0] = v18;
+  DWORD2(v29[0]) = v31;
   v20 = *(_DWORD *)a1 == 7;
-  memset((char *)&v31[1] + 8, 0, 24);
-  *(_QWORD *)&v31[1] = (((v8 | (v7 << 32)) - (v34 | ((unsigned __int64)v32 << 32))) << 12) + 4096;
+  memset((char *)&v29[1] + 8, 0, 24);
+  *(_QWORD *)&v29[1] = (((v8 | (v7 << 32)) - (v32 | ((unsigned __int64)v30 << 32))) << 12) + 4096;
   if ( v20 )
   {
     if ( v6 == 0x20000 )
@@ -162,49 +160,49 @@ LABEL_5:
     }
     else
     {
-      v30 = 8 * (*(_DWORD *)(a1 + 72) & 4);
-      HIDWORD(v31[0]) = v30;
+      v28 = 8 * (*(_DWORD *)(a1 + 72) & 4);
+      HIDWORD(v29[0]) = v28;
       if ( v6 == 0x40000 )
       {
-        v26 = v30 | 2;
+        v26 = v28 | 2;
       }
       else if ( v6 == 0x1000000 )
       {
-        v26 = v30 | 4;
+        v26 = v28 | 4;
       }
       else
       {
-        v26 = v30 | 8;
+        v26 = v28 | 8;
       }
     }
-    HIDWORD(v31[0]) = v26;
+    HIDWORD(v29[0]) = v26;
     switch ( VadPageSize )
     {
       case 0x10LL:
-        HIDWORD(v31[0]) = v26 | 0x80;
+        HIDWORD(v29[0]) = v26 | 0x80;
         break;
       case 0x200LL:
-        HIDWORD(v31[0]) = v26 | 0x800;
+        HIDWORD(v29[0]) = v26 | 0x800;
         break;
       case 0x40000LL:
-        HIDWORD(v31[0]) = v26 | 0x1000;
+        HIDWORD(v29[0]) = v26 | 0x1000;
         break;
     }
   }
   else
   {
-    HIDWORD(v31[0]) = v6;
+    HIDWORD(v29[0]) = v6;
   }
   v21 = *(_QWORD *)(a1 + 16);
   v22 = 24LL;
   if ( v21 >= 0x20 )
   {
     v22 = 32LL;
-    *((_QWORD *)&v31[1] + 1) = v9 << 12;
+    *((_QWORD *)&v29[1] + 1) = v9 << 12;
   }
   if ( v21 >= 0x28 )
   {
-    *(_QWORD *)&v31[2] = v17;
+    *(_QWORD *)&v29[2] = v17;
     v22 = 40LL;
     if ( v21 >= 0x30 )
     {
@@ -216,11 +214,11 @@ LABEL_5:
       {
         v23 = 0xFFFFFFFFLL;
       }
-      *((_QWORD *)&v31[2] + 1) = v23;
+      *((_QWORD *)&v29[2] + 1) = v23;
       v22 = 48LL;
     }
   }
-  *(_QWORD *)(a1 + 64) = v31;
+  *(_QWORD *)(a1 + 64) = v29;
   *(_QWORD *)(a1 + 56) = v22;
   return MiQueryReturnResults(a1);
 }

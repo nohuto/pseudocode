@@ -16,20 +16,17 @@
 void __fastcall CProjectedShadowCaster::InvalidateMaskContent(CProjectedShadowCaster *this)
 {
   __int64 v2; // rcx
-  __int64 v3; // rdx
-  CProjectedShadowScene **v4; // rdi
+  CProjectedShadowScene **v3; // rdi
   CProjectedShadowScene **i; // rbx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = **((_QWORD **)this + 11);
-  v6 = v2;
+  v5 = v2;
   while ( v2 != *((_QWORD *)this + 11) )
   {
     Microsoft::WRL::ComPtr<CShadowMaskProducer>::InternalRelease((volatile signed __int32 **)(v2 + 80));
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(
-      &v6,
-      v3);
-    v2 = v6;
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v5);
+    v2 = v5;
   }
   if ( !CCommonRegistryData::DisableProjectedShadows )
   {
@@ -39,8 +36,8 @@ void __fastcall CProjectedShadowCaster::InvalidateMaskContent(CProjectedShadowCa
       this);
     if ( !CCommonRegistryData::DisableProjectedShadows )
     {
-      v4 = (CProjectedShadowScene **)*((_QWORD *)this + 14);
-      for ( i = (CProjectedShadowScene **)*((_QWORD *)this + 13); i != v4; ++i )
+      v3 = (CProjectedShadowScene **)*((_QWORD *)this + 14);
+      for ( i = (CProjectedShadowScene **)*((_QWORD *)this + 13); i != v3; ++i )
       {
         CProjectedShadowScene::RequestRedrawAll(*i);
       }

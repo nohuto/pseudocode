@@ -17,15 +17,14 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<CEnd
   _QWORD *v7; // rsi
   bool v8; // di
   __int64 v9; // r10
-  bool i; // al
-  __int64 v11; // rdx
-  _QWORD *v12; // rcx
-  __int64 v13; // r9
-  _QWORD *v14; // r10
-  char *v15; // r11
-  char *v16; // r8
-  __int64 v17; // rdx
-  signed __int64 v18; // r8
+  __int64 v10; // rdx
+  _QWORD *v11; // rcx
+  __int64 v12; // r9
+  _QWORD *v13; // r10
+  char *v14; // r11
+  char *v15; // r8
+  __int64 v16; // rdx
+  signed __int64 v17; // r8
   _QWORD *result; // rax
 
   v4 = a1[1];
@@ -39,47 +38,44 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,wil::com_ptr_t<CEnd
   else
   {
     v7 = (_QWORD *)*v6;
-    v8 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a3, a2, a3, *(_QWORD *)(a3 + 16));
-    for ( i = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v9 + 16, *(_QWORD *)(v9 + 32));
-          ;
-          i = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(
-                v14[1] + 16LL,
-                *(_QWORD *)(v14[1] + 32LL)) )
+    v8 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a3);
+    while ( 1 )
     {
-      if ( i )
+      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v9 + 16) )
       {
-        v12 = (_QWORD *)*v12;
+        v11 = (_QWORD *)*v11;
       }
-      v16 = v15;
+      v15 = v14;
       if ( v8 )
       {
-        v16 = *(char **)v15;
+        v15 = *(char **)v14;
       }
-      if ( v13 == v11 )
+      if ( v12 == v10 )
       {
         break;
       }
 LABEL_14:
-      if ( v14 == v7 )
+      if ( v13 == v7 )
       {
-        *a2 = v14;
+        *a2 = v13;
         a2[1] = 0LL;
         return a2;
       }
+      v9 = v13[1];
     }
-    v17 = v13;
-    v18 = v16 - (char *)v12;
-    while ( v17 )
+    v16 = v12;
+    v17 = v15 - (char *)v11;
+    while ( v16 )
     {
-      if ( *(_WORD *)((char *)v12 + v18) != *(_WORD *)v12 )
+      if ( *(_WORD *)((char *)v11 + v17) != *(_WORD *)v11 )
       {
         goto LABEL_14;
       }
-      --v17;
-      v12 = (_QWORD *)((char *)v12 + 2);
+      --v16;
+      v11 = (_QWORD *)((char *)v11 + 2);
     }
-    *a2 = *v14;
-    a2[1] = v14;
+    *a2 = *v13;
+    a2[1] = v13;
     return a2;
   }
   return result;

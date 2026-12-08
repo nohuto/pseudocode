@@ -25,12 +25,12 @@
 __int64 __fastcall GetRedirectionBitmap(__int64 a1)
 {
   __int64 v2; // rbx
-  __int64 UserSessionState; // rax
+  __int64 v3; // rax
   __int64 v4; // rdi
   __int64 v5; // r15
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // rax
+  __int64 UserSessionState; // rax
   __int64 v9; // rcx
   int v10; // esi
   tagObjLock **v11; // rdi
@@ -40,19 +40,19 @@ __int64 __fastcall GetRedirectionBitmap(__int64 a1)
   char v16; // [rsp+48h] [rbp-18h]
 
   v2 = 0LL;
-  UserSessionState = W32GetUserSessionState();
+  v3 = ((__int64 (*)(void))W32GetUserSessionState)();
   v4 = *(_QWORD *)(a1 + 144);
-  v5 = *(unsigned __int16 *)(UserSessionState + 42558);
+  v5 = *(unsigned __int16 *)(v3 + 42558);
   v15 = 0;
-  W32GetUserSessionState();
+  ((__int64 (*)(void))W32GetUserSessionState)();
   v14 = 0LL;
   v16 = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v7, v6) == 1 )
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
   {
     v16 = 1;
-    v8 = W32GetUserSessionState();
+    UserSessionState = W32GetUserSessionState(v7, v6);
     v9 = 0LL;
-    if ( v4 != v8 + 43656 )
+    if ( v4 != UserSessionState + 43656 )
     {
       v9 = v4;
     }

@@ -115,7 +115,7 @@ _DWORD *__fastcall CmpGetNameControlBlock(__m128i *a1, unsigned int *a2)
   v12 = (unsigned __int64 *)((char *)CmpNameCacheTable
                            + 16
                            * (((unsigned __int16)(-30045 * (v3 ^ (v3 >> 9))) ^ (unsigned __int16)((unsigned __int64)v11 >> 9)) & 0x7FF));
-  v13 = KeAbPreAcquire((__int64)v12, 0LL, 0LL);
+  v13 = KeAbPreAcquire((__int64)v12, 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
   {

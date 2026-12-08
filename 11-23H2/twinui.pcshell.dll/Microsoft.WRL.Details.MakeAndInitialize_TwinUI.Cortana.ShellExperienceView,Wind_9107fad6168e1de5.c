@@ -48,8 +48,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<TwinUI::Cortana::S
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Windows::Internal::Shell::Experience::IShellExperienceView,IWeakReferenceSource,TwinUI::Cortana::IShellExperienceViewLifetime>::CanCastTo(
                       (__int64)v12,
-                      v14,
-                      (__int64)a1);
+                      v14);
         if ( CanCastTo >= 0 )
         {
           (*((void (__fastcall **)(RTL_SRWLOCK *))(*a1)->Ptr + 1))(*a1);

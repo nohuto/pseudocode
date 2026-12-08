@@ -173,7 +173,7 @@ void __fastcall AutoBoost::KiAbpThreadUnboostCpuPriority(
 LABEL_42:
     if ( v21 < *(char *)(BugCheckParameter1 + 195) )
     {
-      KiSetPriorityThread(BugCheckParameter1, v7, (unsigned __int64 *)(unsigned int)v21);
+      KiSetPriorityThread(BugCheckParameter1, v7, v21);
     }
 LABEL_44:
     *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;

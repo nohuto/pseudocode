@@ -70,7 +70,7 @@ void __fastcall GreSuspendDirectDraw(HDEV a1, __int64 a2, __int64 a3, __int64 a4
         v21 = *(_QWORD *)(v19 + 2568);
         if ( ((v21 + 4) & 0xFFFFFFFFFFFFFFFBuLL) != 0 && (*(_DWORD *)(v21 + 160) & 0x800000) != 0 )
         {
-          GreLockVisRgn(v20);
+          GreLockVisRgn();
           GreAcquireSemaphore<8,PDEVOBJ>(v20, v22, v23);
           v30 = 0;
           DxgkWin32kInterface = DxDdGetDxgkWin32kInterface(v24);
@@ -91,7 +91,7 @@ void __fastcall GreSuspendDirectDraw(HDEV a1, __int64 a2, __int64 a3, __int64 a4
             (__int64 (__fastcall *)(__int64))GreReleaseSemaphoreSharedInternal,
             *(_QWORD *)(v20 + 48),
             v27);
-          GreUnlockVisRgn(v20);
+          GreUnlockVisRgn();
         }
       }
     }

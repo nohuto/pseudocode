@@ -30,11 +30,11 @@ signed __int32 __fastcall SshSessionManagerTracePostSleepNotification(
   v9 = 0LL;
   if ( a1 )
   {
-    SshpSessionManagerInterruptTimeToSystemTime(a1, (__int64)&v8);
+    SshpSessionManagerInterruptTimeToSystemTime(a1);
   }
   if ( v6 )
   {
-    SshpSessionManagerInterruptTimeToSystemTime(v6, (__int64)&v9);
+    SshpSessionManagerInterruptTimeToSystemTime(v6);
   }
   v10[1] = 8LL;
   v10[0] = &v8;

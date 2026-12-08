@@ -98,9 +98,7 @@ signed __int64 __fastcall MiReplaceSecondaryListStandbyPage(__int64 a1, __int64 
   {
     goto LABEL_11;
   }
-  if ( v38 < 0xFFFFDE0000000000uLL
-    || v38 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-    || MiIsDecayPfn(v14 / 48, (__int64)((unsigned __int128)(v14 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+  if ( v38 < 0xFFFFDE0000000000uLL || v38 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL || MiIsDecayPfn(v14 / 48) )
   {
 LABEL_29:
     v17 = 5;

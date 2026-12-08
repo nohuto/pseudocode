@@ -37,18 +37,18 @@ void __fastcall CExpressionManager::NotifyInteractionTrackerExpressionProcessing
   __int64 *v18; // r9
   __int64 v19; // rax
   __int64 v20; // rcx
-  __int64 v21; // r9
-  __int64 v22; // rbx
-  char v23; // al
-  char v24; // r10
+  char *v21; // rbx
+  char v22; // al
+  char v23; // r10
+  char v24; // r9
   bool v25; // al
-  __int64 v26; // r8
+  int v26; // r8d
   int v27; // edx
   unsigned __int8 v28; // r10
   char v29; // al
   char v30; // [rsp+20h] [rbp-50h] BYREF
   int v31; // [rsp+24h] [rbp-4Ch] BYREF
-  __int64 v32; // [rsp+28h] [rbp-48h] BYREF
+  char *v32; // [rsp+28h] [rbp-48h] BYREF
   _QWORD v33[3]; // [rsp+30h] [rbp-40h] BYREF
   __int64 v34; // [rsp+48h] [rbp-28h] BYREF
   int v35; // [rsp+50h] [rbp-20h]
@@ -180,67 +180,67 @@ LABEL_12:
                     v17);
             if ( v19 != *(_QWORD *)(v7 + 224) )
             {
-              v22 = *(_QWORD *)(v19 + 24);
-              if ( v22 )
+              v21 = *(char **)(v19 + 24);
+              if ( v21 )
               {
-                v23 = *(_BYTE *)(v22 + 36);
-                if ( (v23 & 1) != 0 )
+                v22 = v21[36];
+                if ( (v22 & 1) != 0 )
                 {
-                  v24 = *(_BYTE *)v22;
-                  LOBYTE(v21) = 0;
+                  v23 = *v21;
+                  v24 = 0;
                   v25 = 0;
                   v31 = 0;
                   LOBYTE(v20) = 0;
                   v30 = 0;
-                  v26 = 0LL;
+                  v26 = 0;
                   v27 = 0;
-                  if ( (v24 & 1) != 0 )
+                  if ( (v23 & 1) != 0 )
                   {
-                    v26 = *(unsigned int *)(v22 + 4);
-                    LOBYTE(v21) = 1;
-                    v25 = (v24 & 2) != 0;
+                    v26 = *((_DWORD *)v21 + 1);
+                    v24 = 1;
+                    v25 = (v23 & 2) != 0;
                     v31 = v26;
                     v30 = v25;
                     v20 = v25;
                     v27 = v26;
                   }
-                  v28 = *(_BYTE *)(v22 + 12);
+                  v28 = v21[12];
                   if ( (v28 & 1) != 0 )
                   {
                     v20 = v28;
-                    v27 = *(_DWORD *)(v22 + 16) | v26;
-                    LOBYTE(v21) = 1;
+                    v27 = *((_DWORD *)v21 + 4) | v26;
+                    v24 = 1;
                     v31 = v27;
                     LOBYTE(v20) = v25 || (v28 & 2) != 0;
                     v30 = v20;
                   }
-                  v29 = *(_BYTE *)(v22 + 24);
+                  v29 = v21[24];
                   if ( (v29 & 1) != 0 )
                   {
-                    LOBYTE(v21) = 1;
-                    v31 = *(_DWORD *)(v22 + 28) | v27;
+                    v24 = 1;
+                    v31 = *((_DWORD *)v21 + 7) | v27;
                     v30 = v20 | ((v29 & 2) != 0);
                   }
-                  if ( (_BYTE)v21 )
+                  if ( v24 )
                   {
-                    v33[0] = v22;
+                    v33[0] = v21;
                     v33[1] = &v30;
                     v33[2] = &v31;
                     CChainingHelper::RunForAllAxes__lambda_40b2a6404f1a20f79c4b9feef5831a62___(v20, (__int64)v33);
                   }
                   else
                   {
-                    v32 = v22;
-                    CChainingHelper::RunForAllAxes__lambda_ff7ff6922ce62528cf9facebf3a4fb75___(v20, &v32, v26, v21);
+                    v32 = v21;
+                    CChainingHelper::RunForAllAxes__lambda_ff7ff6922ce62528cf9facebf3a4fb75___(v20, (__int64)&v32);
                   }
-                  v23 = *(_BYTE *)(v22 + 36) & 0xFE;
-                  *(_BYTE *)(v22 + 36) = v23;
+                  v22 = v21[36] & 0xFE;
+                  v21[36] = v22;
                 }
-                if ( (v23 & 2) != 0 )
+                if ( (v22 & 2) != 0 )
                 {
-                  v32 = v22;
-                  CChainingHelper::RunForAllAxes__lambda_f3ac08a02e4a7ab098607de630a59e6d___(v20, &v32);
-                  *(_BYTE *)(v22 + 36) &= ~2u;
+                  v32 = v21;
+                  CChainingHelper::RunForAllAxes__lambda_f3ac08a02e4a7ab098607de630a59e6d___(v20, (__int64)&v32);
+                  v21[36] &= ~2u;
                 }
               }
             }

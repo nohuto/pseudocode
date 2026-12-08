@@ -13,7 +13,7 @@
  *     HalpMceInitializeErrorPacketContents
  */
 
-void __fastcall HalpHandlePreviousMcaErrorsOnProcessor(__int64 a1, GUID *a2, unsigned __int64 a3)
+void __fastcall HalpHandlePreviousMcaErrorsOnProcessor(__int64 a1, GUID *a2, __int64 a3)
 {
   char v5; // r14
   GUID *v6; // rdi

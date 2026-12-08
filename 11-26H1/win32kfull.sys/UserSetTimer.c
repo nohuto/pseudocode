@@ -8,30 +8,29 @@
  *     SetRITTimer
  */
 
-__int64 __fastcall UserSetTimer(int a1, __int64 a2)
+__int64 __fastcall UserSetTimer(int a1)
 {
-  int v2; // edx
-  int v3; // ecx
-  __int64 v4; // r8
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // rbx
-  int v10; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v1; // rdx
+  __int64 v2; // rcx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // r8
+  __int64 v6; // rbx
+  int v8; // [rsp+30h] [rbp+8h] BYREF
 
-  v10 = a1;
-  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v10, a2);
-  if ( *(_QWORD *)(W32GetUserSessionState(v3, v2, v4) + 58704) )
+  v8 = a1;
+  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v8);
+  if ( *(_QWORD *)(W32GetUserSessionState(v2, v1) + 58704) )
   {
-    v8 = SetRITTimer(0LL, 0x32u, (__int64)GreSynchronizeTimer, 0);
+    v6 = SetRITTimer(0LL, 0x32u, (__int64)GreSynchronizeTimer, 0);
   }
   else
   {
-    v8 = 0LL;
+    v6 = 0LL;
   }
-  if ( !(_BYTE)v10 )
+  if ( !(_BYTE)v8 )
   {
-    UserSessionSwitchLeaveCritWithNonPaged(v6, v5, v7);
+    UserSessionSwitchLeaveCritWithNonPaged(v4, v3, v5);
   }
-  return v8;
+  return v6;
 }

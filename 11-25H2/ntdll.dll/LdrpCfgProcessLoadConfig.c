@@ -60,34 +60,33 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, __int64 a2, __int64 a3)
   NTSTATUS result; // eax
   PVOID *v45; // rsi
   PVOID v46; // r8
-  __int64 (__fastcall *v47)(__int64, __int64); // rax
-  __int64 v48; // rdx
+  void (__fastcall *v47)(PVOID, _QWORD); // rax
+  int v48; // eax
   int v49; // eax
-  int v50; // eax
-  unsigned __int64 v51; // rdx
-  unsigned __int64 v52; // rcx
+  unsigned __int64 v50; // rdx
+  unsigned __int64 v51; // rcx
   ULONG NewProtection; // [rsp+30h] [rbp-A9h] BYREF
-  __int64 (__fastcall **v54)(); // [rsp+38h] [rbp-A1h]
-  unsigned __int64 v55; // [rsp+40h] [rbp-99h]
-  __int64 (__fastcall **v56)(); // [rsp+48h] [rbp-91h]
+  __int64 (__fastcall **v53)(); // [rsp+38h] [rbp-A1h]
+  unsigned __int64 v54; // [rsp+40h] [rbp-99h]
+  __int64 (__fastcall **v55)(); // [rsp+48h] [rbp-91h]
   ULONG_PTR RegionSize; // [rsp+50h] [rbp-89h] BYREF
   PVOID BaseAddress; // [rsp+58h] [rbp-81h] BYREF
-  __int64 (__fastcall **v59)(); // [rsp+60h] [rbp-79h]
-  __int64 (__fastcall **v60)(); // [rsp+68h] [rbp-71h]
-  __int64 (__fastcall **v61)(); // [rsp+70h] [rbp-69h]
-  __int64 v62; // [rsp+78h] [rbp-61h]
+  __int64 (__fastcall **v58)(); // [rsp+60h] [rbp-79h]
+  __int64 (__fastcall **v59)(); // [rsp+68h] [rbp-71h]
+  __int64 (__fastcall **v60)(); // [rsp+70h] [rbp-69h]
+  __int64 v61; // [rsp+78h] [rbp-61h]
   ULONG Size[4]; // [rsp+80h] [rbp-59h] BYREF
   unsigned __int64 Base; // [rsp+90h] [rbp-49h] BYREF
-  _QWORD v65[11]; // [rsp+98h] [rbp-41h]
+  _QWORD v64[11]; // [rsp+98h] [rbp-41h]
 
   v3 = 0LL;
-  v62 = a2;
-  v54 = 0LL;
-  v61 = 0LL;
-  v56 = 0LL;
-  v55 = 0LL;
-  v59 = 0LL;
+  v61 = a2;
+  v53 = 0LL;
   v60 = 0LL;
+  v55 = 0LL;
+  v54 = 0LL;
+  v58 = 0LL;
+  v59 = 0LL;
   v7 = 0LL;
   memset_thunk_772440563353939046(&Base, 0, 0x60uLL);
   NewProtection = 0;
@@ -101,16 +100,16 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, __int64 a2, __int64 a3)
     *(_DWORD *)(a1 + 280) = v10;
     if ( (v10 & v9) != 0 && LdrpIsModuleUnderSystem32(a1) )
     {
-      v49 = *(_DWORD *)(a1 + 280);
+      v48 = *(_DWORD *)(a1 + 280);
       if ( a1 == LdrpImageEntry )
       {
-        v50 = v49 | 0x200;
+        v49 = v48 | 0x200;
       }
       else
       {
-        v50 = v49 | 0x100;
+        v49 = v48 | 0x100;
       }
-      *(_DWORD *)(a1 + 280) = v50;
+      *(_DWORD *)(a1 + 280) = v49;
     }
     if ( (*(_DWORD *)(a3 + 144) & 0x1000) != 0 )
     {
@@ -143,23 +142,23 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, __int64 a2, __int64 a3)
     v16 = 1;
     if ( (v15 & 0x1000000) != 0 )
     {
-      v51 = *(_QWORD *)(a3 + 304);
-      v61 = (__int64 (__fastcall **)())v51;
-      if ( v51 && (v52 = *(_QWORD *)(a1 + 48), v51 >= v52) && v51 <= *(unsigned int *)(a1 + 64) + v52 - 8 )
+      v50 = *(_QWORD *)(a3 + 304);
+      v60 = (__int64 (__fastcall **)())v50;
+      if ( v50 && (v51 = *(_QWORD *)(a1 + 48), v50 >= v51) && v50 <= *(unsigned int *)(a1 + 64) + v51 - 8 )
       {
-        Base = v51;
-        v65[0] = LdrpCgRoutineCallback;
+        Base = v50;
+        v64[0] = LdrpCgRoutineCallback;
         v8 = 1LL;
       }
       else
       {
-        v61 = 0LL;
+        v60 = 0LL;
       }
     }
-    if ( LdrControlFlowGuardEnforced() && (*(_WORD *)(v62 + 94) & 0x4000) != 0 && (v15 & 0x100) != 0 )
+    if ( LdrControlFlowGuardEnforced() && (*(_WORD *)(v61 + 94) & 0x4000) != 0 && (v15 & 0x100) != 0 )
     {
       v7 = *(__int64 (__fastcall ***)())(a3 + 112);
-      v54 = v7;
+      v53 = v7;
       if ( v7
         && (v17 = *(_QWORD *)(a1 + 48), v18 = (unsigned __int64 *)(a1 + 48), (unsigned __int64)v7 >= v17)
         && (v19 = (unsigned int *)(a1 + 64), (unsigned __int64)v7 <= *(unsigned int *)(a1 + 64) + v17 - 8) )
@@ -171,14 +170,14 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, __int64 a2, __int64 a3)
         v24 = (unsigned int *)(a1 + 64);
         v25 = (unsigned __int64 *)(a1 + 48);
         ++v8;
-        v65[v20] = LdrpCfgCheckRoutineCallback;
+        v64[v20] = LdrpCfgCheckRoutineCallback;
         v26 = (unsigned int *)(a1 + 64);
-        v65[v20 - 1] = v7;
+        v64[v20 - 1] = v7;
       }
       else
       {
         v21 = (unsigned __int64 *)(a1 + 48);
-        v54 = 0LL;
+        v53 = 0LL;
         v26 = (unsigned int *)(a1 + 64);
         v18 = v21;
         v19 = v26;
@@ -189,44 +188,44 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, __int64 a2, __int64 a3)
         v7 = 0LL;
       }
       v27 = *(__int64 (__fastcall ***)())(a3 + 120);
-      v56 = v27;
+      v55 = v27;
       if ( v27
         && (v28 = *v25, (unsigned __int64)v27 >= v28)
-        && (v29 = *v24, v30 = v56, (unsigned __int64)v56 <= v29 + v28 - 8) )
+        && (v29 = *v24, v30 = v55, (unsigned __int64)v55 <= v29 + v28 - 8) )
       {
         v31 = 2 * v8++;
-        v65[v31 - 1] = v56;
-        v65[v31] = LdrpCfgDispatchRoutineCallback;
+        v64[v31 - 1] = v55;
+        v64[v31] = LdrpCfgDispatchRoutineCallback;
       }
       else
       {
         v30 = 0LL;
-        v56 = 0LL;
-        v54 = v7;
+        v55 = 0LL;
+        v53 = v7;
       }
       if ( *(_DWORD *)a3 >= 0x130u )
       {
         v32 = *(_QWORD *)(a3 + 280);
-        v55 = v32;
-        if ( v32 && v32 >= *v23 && (v33 = *v22, v34 = (__int64 (__fastcall **)())v55, v55 <= v33 + *v23 - 8) )
+        v54 = v32;
+        if ( v32 && v32 >= *v23 && (v33 = *v22, v34 = (__int64 (__fastcall **)())v54, v54 <= v33 + *v23 - 8) )
         {
           if ( v8 >= 6 )
           {
             return STATUS_DATA_ERROR;
           }
           v35 = 2 * v8++;
-          v65[v35 - 1] = v55;
-          v65[v35] = LdrpCfgCheckRoutineCallback;
+          v64[v35 - 1] = v54;
+          v64[v35] = LdrpCfgCheckRoutineCallback;
         }
         else
         {
           v34 = 0LL;
-          v55 = 0LL;
+          v54 = 0LL;
         }
         v36 = *(_QWORD *)(a3 + 288);
-        v54 = v7;
-        v56 = v30;
-        v59 = (__int64 (__fastcall **)())v36;
+        v53 = v7;
+        v55 = v30;
+        v58 = (__int64 (__fastcall **)())v36;
         if ( v36 && v36 >= *v21 && v36 <= *v26 + *v21 - 8 )
         {
           if ( v8 >= 6 )
@@ -234,19 +233,19 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, __int64 a2, __int64 a3)
             return STATUS_DATA_ERROR;
           }
           v37 = 2 * v8++;
-          v65[v37 - 1] = v36;
-          v65[v37] = LdrpCfgDispatchRoutineCallback;
+          v64[v37 - 1] = v36;
+          v64[v37] = LdrpCfgDispatchRoutineCallback;
         }
         else
         {
           v36 = 0LL;
-          v59 = 0LL;
-          v55 = (unsigned __int64)v34;
-          v56 = v30;
-          v54 = v7;
+          v58 = 0LL;
+          v54 = (unsigned __int64)v34;
+          v55 = v30;
+          v53 = v7;
         }
         v38 = *(_QWORD *)(a3 + 296);
-        v60 = (__int64 (__fastcall **)())v38;
+        v59 = (__int64 (__fastcall **)())v38;
         if ( v38 && v38 >= *v18 && v38 <= *v19 + *v18 - 8 )
         {
           if ( v8 >= 6 )
@@ -254,23 +253,23 @@ NTSTATUS __fastcall LdrpCfgProcessLoadConfig(__int64 a1, __int64 a2, __int64 a3)
             return STATUS_DATA_ERROR;
           }
           v39 = 2 * v8++;
-          v65[v39 - 1] = v38;
-          v65[v39] = LdrpCfgDispatchRoutineCallback;
+          v64[v39 - 1] = v38;
+          v64[v39] = LdrpCfgDispatchRoutineCallback;
         }
         else
         {
-          v60 = 0LL;
-          v59 = (__int64 (__fastcall **)())v36;
-          v55 = (unsigned __int64)v34;
-          v56 = v30;
-          v54 = v7;
+          v59 = 0LL;
+          v58 = (__int64 (__fastcall **)())v36;
+          v54 = (unsigned __int64)v34;
+          v55 = v30;
+          v53 = v7;
         }
 LABEL_39:
         qsort(&Base, v8, 0x10uLL, LdrpSortLoadConfigFptrs);
         while ( v3 < v8 )
         {
           RegionSize = 8LL;
-          v45 = (PVOID *)&v65[2 * v3 - 1];
+          v45 = (PVOID *)&v64[2 * v3 - 1];
           BaseAddress = *v45;
           result = ZwProtectVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, &RegionSize, 4u, &NewProtection);
           if ( result >= 0 )
@@ -278,19 +277,18 @@ LABEL_39:
             v46 = *v45;
             do
             {
-              v47 = (__int64 (__fastcall *)(__int64, __int64))v45[1];
-              v48 = *(unsigned int *)(a3 + 144);
-              if ( v47 == LdrpCfgCheckRoutineCallback )
+              v47 = (void (__fastcall *)(PVOID, _QWORD))v45[1];
+              if ( (char *)v47 == (char *)LdrpCfgCheckRoutineCallback )
               {
-                LdrpCfgCheckRoutineCallback((__int64)v46, v48);
+                LdrpCfgCheckRoutineCallback((__int64)v46);
               }
-              else if ( v47 == LdrpCfgDispatchRoutineCallback )
+              else if ( (char *)v47 == (char *)LdrpCfgDispatchRoutineCallback )
               {
-                LdrpCfgDispatchRoutineCallback((__int64)v46, v48);
+                LdrpCfgDispatchRoutineCallback();
               }
               else
               {
-                v47((__int64)v46, v48);
+                v47(v46, *(unsigned int *)(a3 + 144));
               }
               ++v3;
               v45 += 2;
@@ -307,8 +305,8 @@ LABEL_39:
                        &RegionSize,
                        NewProtection,
                        &NewProtection);
-            v7 = v54;
-            v34 = (__int64 (__fastcall **)())v55;
+            v7 = v53;
+            v34 = (__int64 (__fastcall **)())v54;
             if ( result >= 0 )
             {
               continue;
@@ -328,27 +326,27 @@ LABEL_39:
             || v40 == LdrpValidateUserCallTargetES
             || v40 == (__int64 (__fastcall *)())qword_1801F0548 )
           {
-            if ( !v56
-              || (v41 = *v56, *v56 == (__int64 (__fastcall *)())qword_1801F0550)
+            if ( !v55
+              || (v41 = *v55, *v55 == (__int64 (__fastcall *)())qword_1801F0550)
               || v41 == LdrpDispatchUserCallTargetES
               || v41 == LdrpDispatchUserCallTarget
               || v41 == (__int64 (__fastcall *)())qword_1801F0558 )
             {
               if ( !v34 || *v34 == v40 )
               {
-                if ( !v59
-                  || (v42 = *v59, *v59 == (__int64 (__fastcall *)())qword_1801F0550)
+                if ( !v58
+                  || (v42 = *v58, *v58 == (__int64 (__fastcall *)())qword_1801F0550)
                   || v42 == LdrpDispatchUserCallTargetES
                   || v42 == (__int64 (__fastcall *)())qword_1801F0558
                   || v42 == LdrpDispatchUserCallTarget )
                 {
-                  if ( !v60
-                    || (v43 = *v60, *v60 == (__int64 (__fastcall *)())qword_1801F0550)
+                  if ( !v59
+                    || (v43 = *v59, *v59 == (__int64 (__fastcall *)())qword_1801F0550)
                     || v43 == LdrpDispatchUserCallTargetES
                     || v43 == LdrpDispatchUserCallTarget
                     || v43 == (__int64 (__fastcall *)())qword_1801F0558 )
                   {
-                    if ( !v61 || *v61 == LdrpCgLogFailure )
+                    if ( !v60 || *v60 == LdrpCgLogFailure )
                     {
                       return 0;
                     }

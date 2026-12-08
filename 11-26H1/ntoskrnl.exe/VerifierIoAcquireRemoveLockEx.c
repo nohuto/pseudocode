@@ -20,7 +20,7 @@ __int64 __fastcall VerifierIoAcquireRemoveLockEx(__int64 a1, __int64 a2, __int64
   {
     return guard_dispatch_icall_no_overrides(a1, a2, a3, a4, a5);
   }
-  Surrogate = ViRemLockFindSurrogate(a1);
+  Surrogate = ViRemLockFindSurrogate();
   if ( !Surrogate )
   {
     return guard_dispatch_icall_no_overrides(a1, a2, a3, a4, a5);

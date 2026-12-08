@@ -10,19 +10,9 @@ __int64 __fastcall tip2::details::merged_data<SystemSettings::Personalization::_
         __int64 a1)
 {
   __int64 result; // rax
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  __int128 v4; // [rsp+30h] [rbp-50h]
-  _OWORD v5[3]; // [rsp+50h] [rbp-30h] BYREF
 
   *(_QWORD *)a1 = &Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Devices::Enumeration::DeviceInformationCollection *>::`vftable';
-  *((_QWORD *)&v4 + 1) = 0LL;
-  *(_QWORD *)&v3 = 0xC100034C7F97LL;
-  *((_QWORD *)&v3 + 1) = "ReorderWidgetsInUIListTest";
-  LOWORD(v4) = 257;
-  v5[0] = v3;
-  v5[1] = v4;
-  v5[2] = 0uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v5);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   *(_DWORD *)(a1 + 264) = 0;
   *(_DWORD *)(a1 + 268) = 0;
   *(_QWORD *)a1 = &tip2::details::merged_data<SystemSettings::Personalization::_tip_ReorderWidgetsInUIListTest,SystemSettings::Personalization::_tip_ReorderWidgetsInUIListTest>::`vftable';

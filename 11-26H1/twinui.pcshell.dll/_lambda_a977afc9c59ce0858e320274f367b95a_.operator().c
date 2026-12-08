@@ -17,7 +17,7 @@ __int64 __fastcall lambda_a977afc9c59ce0858e320274f367b95a_::operator()(int **a1
   const char *v2; // r9
   __int64 v3; // rcx
   __int64 v4; // rdi
-  _DWORD *v5; // rax
+  int *v5; // rax
   int *v6; // rcx
   HWND Ancestor; // rax
   __int64 result; // rax
@@ -42,7 +42,7 @@ __int64 __fastcall lambda_a977afc9c59ce0858e320274f367b95a_::operator()(int **a1
       {
         HIDWORD(WindowThreadProcessId) = 0;
         WindowThreadProcessId = GetWindowThreadProcessId((HWND)v4, (LPDWORD)&WindowThreadProcessId + 1);
-        v5 = (_DWORD *)(*(__int64 (__fastcall **)(int *, _BYTE *))(*((_QWORD *)*a1 + 2) + 288LL))(*a1 + 4, v10);
+        v5 = (int *)(*(__int64 (__fastcall **)(int *, _BYTE *))(*((_QWORD *)*a1 + 2) + 288LL))(*a1 + 4, v10);
         ViewManagerInteropTraceLogging::WindowCreated<unsigned int,HWND__ * const &,unsigned long const &,unsigned long &>(
           v5,
           (__int64 *)&Rect.left,

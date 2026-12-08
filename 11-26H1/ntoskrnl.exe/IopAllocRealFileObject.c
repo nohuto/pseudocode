@@ -54,7 +54,7 @@ __int64 __fastcall IopAllocRealFileObject(
   _GENERAL_LOOKASIDE *P; // rsi
   int v13; // eax
   __int64 v14; // r14
-  unsigned __int8 v15; // r12
+  char v15; // r12
   int Information; // esi
   LUID v17; // rbx
   struct _KTHREAD *CurrentThread; // rsi

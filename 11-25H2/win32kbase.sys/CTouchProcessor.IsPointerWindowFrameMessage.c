@@ -23,73 +23,70 @@ __int64 __fastcall CTouchProcessor::IsPointerWindowFrameMessage(
         int a6)
 {
   unsigned int v9; // ebx
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  CTouchProcessor *v14; // rcx
+  CTouchProcessor *v11; // rcx
   struct CPointerMsgData *NonConstMsgData; // rax
-  CTouchProcessor *v16; // rcx
-  _QWORD *v17; // rdi
-  struct CPointerMsgData *v18; // rbp
-  PERESOURCE *v19; // rcx
-  CPointerInfoNode *v21; // r14
-  HWND v22; // [rsp+20h] [rbp-68h] BYREF
-  PERESOURCE *v23[7]; // [rsp+28h] [rbp-60h] BYREF
+  CTouchProcessor *v13; // rcx
+  _QWORD *v14; // rdi
+  struct CPointerMsgData *v15; // rbp
+  PERESOURCE *v16; // rcx
+  CPointerInfoNode *v18; // r14
+  HWND v19; // [rsp+20h] [rbp-68h] BYREF
+  PERESOURCE *v20[7]; // [rsp+28h] [rbp-60h] BYREF
 
   v9 = 0;
-  v22 = 0LL;
-  CInpLockGuardExclusiveIfNeeded::CInpLockGuardExclusiveIfNeeded((CInpLockGuardExclusiveIfNeeded *)v23, this + 4, a2);
-  if ( !(unsigned int)IsPointerInputMessageWithState(a4, v11, v12, v13) || a6 && (unsigned int)(a4 - 585) <= 1 )
+  v19 = 0LL;
+  CInpLockGuardExclusiveIfNeeded::CInpLockGuardExclusiveIfNeeded((CInpLockGuardExclusiveIfNeeded *)v20, this + 4, a2);
+  if ( !(unsigned int)IsPointerInputMessageWithState(a4) || a6 && (unsigned int)(a4 - 585) <= 1 )
   {
     goto LABEL_11;
   }
-  NonConstMsgData = CTouchProcessor::GetNonConstMsgData(v14, (__int64)a2);
+  NonConstMsgData = CTouchProcessor::GetNonConstMsgData(v11, (__int64)a2);
   if ( !NonConstMsgData )
   {
     goto LABEL_11;
   }
-  v17 = CTouchProcessor::ReferenceFrame((__int64)this, *((_DWORD *)NonConstMsgData + 7));
-  if ( !v17 )
+  v14 = CTouchProcessor::ReferenceFrame((__int64)this, *((_DWORD *)NonConstMsgData + 7));
+  if ( !v14 )
   {
     goto LABEL_11;
   }
-  v18 = CTouchProcessor::GetNonConstMsgData(v16, a5);
-  if ( !v18 )
+  v15 = CTouchProcessor::GetNonConstMsgData(v13, a5);
+  if ( !v15 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 13716);
   }
-  if ( *((_DWORD *)v18 + 7) != *((_DWORD *)v17 + 10) )
+  if ( *((_DWORD *)v15 + 7) != *((_DWORD *)v14 + 10) )
   {
-    v19 = this;
+    v16 = this;
 LABEL_10:
-    CTouchProcessor::UnreferenceFrame(v19, (__int64)v17);
+    CTouchProcessor::UnreferenceFrame(v16, (__int64)v14);
 LABEL_11:
-    CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v23);
+    CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v20);
     return 0LL;
   }
-  if ( *((_DWORD *)v18 + 8) >= *((_DWORD *)v17 + 12) )
+  if ( *((_DWORD *)v15 + 8) >= *((_DWORD *)v14 + 12) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 13723);
   }
-  v21 = (CPointerInfoNode *)(v17[30] + 520LL * *((unsigned int *)v18 + 8));
-  if ( !(unsigned int)CPointerInfoNode::IsValid(v21) )
+  v18 = (CPointerInfoNode *)(v14[30] + 520LL * *((unsigned int *)v15 + 8));
+  if ( !(unsigned int)CPointerInfoNode::IsValid(v18) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 13725);
   }
-  v19 = this;
-  if ( (*(_DWORD *)v21 & 0x100) == 0 )
+  v16 = this;
+  if ( (*(_DWORD *)v18 & 0x100) == 0 )
   {
     goto LABEL_10;
   }
-  if ( (unsigned int)CTouchProcessor::GetPointerEventTarget(this, v21, &v22) )
+  if ( (unsigned int)CTouchProcessor::GetPointerEventTarget(this, v18, &v19) )
   {
-    CTouchProcessor::UnreferenceFrame(this, (__int64)v17);
-    LOBYTE(v9) = v22 == a3;
+    CTouchProcessor::UnreferenceFrame(this, (__int64)v14);
+    LOBYTE(v9) = v19 == a3;
   }
   else
   {
-    CTouchProcessor::UnreferenceFrame(this, (__int64)v17);
+    CTouchProcessor::UnreferenceFrame(this, (__int64)v14);
   }
-  CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v23);
+  CInpLockGuardExclusiveIfNeeded::~CInpLockGuardExclusiveIfNeeded(v20);
   return v9;
 }

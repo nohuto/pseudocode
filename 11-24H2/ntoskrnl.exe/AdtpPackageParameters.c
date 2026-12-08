@@ -313,7 +313,7 @@ LABEL_45:
               AdtpEtwBuildDashString(v15 + 16LL * v10);
               goto LABEL_45;
             case 1:
-              if ( !AdtpIsCorrectlyFormedUnicodeString(*(_WORD **)(v20 + v14 + 24), *(_QWORD *)(v20 + v14 + 24)) )
+              if ( !AdtpIsCorrectlyFormedUnicodeString(*(_WORD **)(v20 + v14 + 24)) )
               {
                 goto LABEL_50;
               }
@@ -322,7 +322,7 @@ LABEL_48:
               goto LABEL_17;
             case 2:
               v68 = *(unsigned __int16 **)(v20 + v14 + 24);
-              if ( !AdtpIsCorrectlyFormedUnicodeString(v68, v17) )
+              if ( !AdtpIsCorrectlyFormedUnicodeString(v68) )
               {
                 goto LABEL_50;
               }

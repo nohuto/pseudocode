@@ -46,18 +46,15 @@ __int64 __fastcall VrpHandleIoctlInitializeJobForVreg(
   UNICODE_STRING *KeyContext; // rax
   _GUID ContainerId; // xmm0
   wchar_t *Pool2; // rax
-  __int64 v20; // rdx
-  __int64 v21; // rdx
-  __int64 v22; // r8
   __int64 Tag; // [rsp+20h] [rbp-40h]
-  int v26; // [rsp+A8h] [rbp+48h]
+  int v23; // [rsp+A8h] [rbp+48h]
   PVOID SiloContext; // [rsp+B8h] [rbp+58h] BYREF
 
   Job = 0LL;
   v7 = 0LL;
   SiloContext = 0LL;
   v8 = 0LL;
-  v26 = 0;
+  v23 = 0;
   RootKeyObjectForSilo = 0LL;
   Silo = 0LL;
   v10 = 0LL;
@@ -65,7 +62,7 @@ __int64 __fastcall VrpHandleIoctlInitializeJobForVreg(
   {
     goto LABEL_2;
   }
-  JobSilo = ObCreateObjectEx(0, (_DWORD *)VrpJobContextType, 0LL, 1u, Tag, 96, 0, 0, &SiloContext, 0LL);
+  JobSilo = ObCreateObjectEx(0, (_DWORD *)VrpJobContextType, 0LL, 1, Tag, 96, 0, 0, &SiloContext, 0LL);
   if ( JobSilo < 0 )
   {
     v7 = SiloContext;
@@ -153,14 +150,14 @@ LABEL_2:
           v8[1].Length = 0;
           v8[1].MaximumLength = CmRegistryRootName.Length;
           RtlUnicodeStringCopy(v8 + 1, &CmRegistryRootName);
-          JobSilo = CmInitSiloNamespace((__int64)v10, v20);
+          JobSilo = CmInitSiloNamespace();
           if ( JobSilo >= 0 )
           {
             JobSilo = PsInsertSiloContext(v10, VrpSiloContextSlot, v7);
             if ( JobSilo >= 0 )
             {
-              v26 = 1;
-              RootKeyObjectForSilo = (void *)CmGetRootKeyObjectForSilo((__int64)v10, v21, v22);
+              v23 = 1;
+              RootKeyObjectForSilo = (void *)CmGetRootKeyObjectForSilo();
               JobSilo = CmSetCallbackObjectContext(RootKeyObjectForSilo, &VrpCallbackCookie, v8, 0LL);
               if ( JobSilo >= 0 )
               {
@@ -176,7 +173,7 @@ LABEL_2:
     }
   }
 LABEL_27:
-  if ( v26 )
+  if ( v23 )
   {
     PsRemoveSiloContext(v10, VrpSiloContextSlot, 0LL);
   }

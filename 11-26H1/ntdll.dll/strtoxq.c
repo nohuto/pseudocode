@@ -32,7 +32,7 @@ unsigned __int64 __fastcall strtoxq(__int64 a1, unsigned __int8 *a2, unsigned __
   }
   if ( !a2 || a4 && (unsigned int)(a4 - 2) > 0x22 )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0LL;
   }
   v7 = *a2;

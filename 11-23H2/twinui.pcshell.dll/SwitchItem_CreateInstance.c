@@ -64,8 +64,7 @@ LABEL_9:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<ObservableItem>,ISwitchItem,ISwitchItemInternal>::CanCastTo(
                   (__int64)v16,
-                  a3,
-                  (__int64)a4);
+                  a3);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);

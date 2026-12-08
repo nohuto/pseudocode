@@ -26,7 +26,7 @@ __int64 __fastcall EtwpTrackDebugIdForSession(__int64 a1, const void *a2, unsign
 
   v3 = (unsigned __int64 *)(a1 + 688);
   v4 = a3;
-  v7 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 688, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

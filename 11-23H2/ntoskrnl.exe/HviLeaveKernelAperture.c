@@ -14,7 +14,7 @@ void HviLeaveKernelAperture()
   {
     if ( byte_140D1C1EE )
     {
-      HvipApertureVmfuncSwitchEptp(0LL);
+      HvipApertureVmfuncSwitchEptp();
     }
     else
     {

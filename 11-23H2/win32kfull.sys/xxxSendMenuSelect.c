@@ -113,7 +113,7 @@ _QWORD *__fastcall xxxSendMenuSelect(__int64 *a1, struct tagWND *a2, __int64 a3,
     }
     v25 = *v15;
   }
-  if ( !(unsigned int)xxxCallMsgFilter((unsigned int *)&v21, 2u) )
+  if ( !(unsigned int)xxxCallMsgFilter((unsigned int *)&v21, 2) )
   {
     xxxSendNotifyMessage(a1, 287LL, v24, v25, 1);
   }

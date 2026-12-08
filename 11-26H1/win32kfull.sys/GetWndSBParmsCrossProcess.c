@@ -12,48 +12,43 @@
  *     WPP_RECORDER_AND_TRACE_SF_qsDddddd
  */
 
-bool __fastcall GetWndSBParmsCrossProcess(const struct tagWND *a1, int a2, _DWORD *a3)
+bool __fastcall GetWndSBParmsCrossProcess(const struct tagWND *a1, int a2, unsigned int *a3)
 {
-  _DWORD *v3; // r13
+  unsigned int *v3; // r13
   char v6; // di
   char v7; // r14
-  int v8; // edx
-  __int64 v9; // r8
-  char v10; // r14
-  __int64 v11; // rbx
-  __int64 v12; // rax
-  __int64 CurrentProcessWow64Process; // rax
-  __int64 v15; // r8
-  int v16; // r14d
-  unsigned __int64 v17; // rax
-  unsigned __int64 v18; // rax
-  int v19; // edx
-  int v20; // eax
-  __int64 v21; // rax
-  int v22; // eax
-  __int64 v23; // rax
-  __int64 v24; // rax
-  __int64 v25; // rax
+  __int64 v8; // rdx
+  char v9; // r14
+  __int64 v10; // rbx
   __int64 UserSessionState; // rax
-  __int64 v27; // rdx
-  __int64 v28; // r8
-  void *v29; // r9
-  __int64 v30; // [rsp+20h] [rbp-118h]
-  __int64 v31; // [rsp+28h] [rbp-110h]
-  __int64 v32; // [rsp+30h] [rbp-108h]
-  __int64 v33; // [rsp+38h] [rbp-100h]
-  char v34; // [rsp+80h] [rbp-B8h]
-  unsigned __int64 *Address; // [rsp+88h] [rbp-B0h]
+  __int64 CurrentProcessWow64Process; // rax
+  unsigned int v14; // r14d
+  unsigned __int64 v15; // rax
+  unsigned __int64 v16; // rax
+  __int64 v17; // rdx
+  unsigned int v18; // eax
+  __int64 v19; // rax
+  unsigned int v20; // eax
+  __int64 v21; // rax
+  __int64 v22; // rax
+  __int64 v23; // rax
+  void *v24; // r9
+  __int64 v25; // [rsp+20h] [rbp-118h]
+  __int64 v26; // [rsp+28h] [rbp-110h]
+  __int64 v27; // [rsp+30h] [rbp-108h]
+  __int64 v28; // [rsp+38h] [rbp-100h]
+  char v29; // [rsp+80h] [rbp-B8h]
+  unsigned int *Address; // [rsp+88h] [rbp-B0h]
   _QWORD *Addressb; // [rsp+88h] [rbp-B0h]
   volatile void **Addressc; // [rsp+88h] [rbp-B0h]
   volatile void *Addressa; // [rsp+88h] [rbp-B0h]
-  char v39; // [rsp+94h] [rbp-A4h]
-  __int128 v41; // [rsp+C8h] [rbp-70h]
-  __int128 v42; // [rsp+D8h] [rbp-60h]
+  char v34; // [rsp+94h] [rbp-A4h]
+  __int128 v36; // [rsp+C8h] [rbp-70h]
+  __int128 v37; // [rsp+D8h] [rbp-60h]
 
   v3 = a3;
   v6 = 1;
-  v39 = 1;
+  v34 = 1;
   v7 = 1;
   if ( !GETCLIENTWNDINFO(a1) || !*(_QWORD *)(GETCLIENTWNDINFO(a1) + 32) )
   {
@@ -61,58 +56,58 @@ bool __fastcall GetWndSBParmsCrossProcess(const struct tagWND *a1, int a2, _DWOR
   }
   if ( v7 )
   {
-    Address = *(unsigned __int64 **)(GETCLIENTWNDINFO(a1) + 32);
+    Address = *(unsigned int **)(GETCLIENTWNDINFO(a1) + 32);
     CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
     ProbeForRead(Address, 0x24uLL, CurrentProcessWow64Process != 0 ? 1 : 4);
-    v41 = *(_OWORD *)Address;
-    v42 = *((_OWORD *)Address + 1);
-    v16 = *((_DWORD *)Address + 8);
-    v17 = Address[2];
+    v36 = *(_OWORD *)Address;
+    v37 = *((_OWORD *)Address + 1);
+    v14 = Address[8];
+    v15 = *((_QWORD *)Address + 2);
     if ( a2 != 1 )
     {
-      v17 = *Address;
+      v15 = *(_QWORD *)Address;
     }
-    v18 = HIDWORD(v17);
-    v19 = v3[1];
-    if ( (v19 & 1) != 0 )
+    v16 = HIDWORD(v15);
+    v17 = v3[1];
+    if ( (v17 & 1) != 0 )
     {
-      v3[2] = v18;
-      v20 = DWORD2(v42);
+      v3[2] = v16;
+      v18 = DWORD2(v37);
       if ( a2 != 1 )
       {
-        v20 = DWORD2(v41);
+        v18 = DWORD2(v36);
       }
-      v3[3] = v20;
+      v3[3] = v18;
     }
-    if ( (v19 & 2) != 0 )
+    if ( (v17 & 2) != 0 )
     {
-      v21 = HIDWORD(*((_QWORD *)&v42 + 1));
+      v19 = HIDWORD(*((_QWORD *)&v37 + 1));
       if ( a2 != 1 )
       {
-        LODWORD(v21) = HIDWORD(v41);
+        LODWORD(v19) = HIDWORD(v36);
       }
-      v3[4] = v21;
+      v3[4] = v19;
     }
-    if ( (v19 & 4) != 0 )
+    if ( (v17 & 4) != 0 )
     {
-      v22 = v16;
+      v20 = v14;
       if ( a2 != 1 )
       {
-        v22 = v42;
+        v20 = v37;
       }
-      v3[5] = v22;
+      v3[5] = v20;
     }
-    if ( (v19 & 0x10) != 0 )
+    if ( (v17 & 0x10) != 0 )
     {
       Addressb = *(_QWORD **)(*((_QWORD *)a1 + 2) + 512LL);
-      v23 = PsGetCurrentProcessWow64Process();
-      ProbeForRead(Addressb, 0x138uLL, v23 != 0 ? 1 : 4);
+      v21 = PsGetCurrentProcessWow64Process();
+      ProbeForRead(Addressb, 0x138uLL, v21 != 0 ? 1 : 4);
       Addressc = (volatile void **)Addressb[35];
-      v24 = PsGetCurrentProcessWow64Process();
-      ProbeForRead(Addressc, 0x18uLL, v24 != 0 ? 1 : 4);
+      v22 = PsGetCurrentProcessWow64Process();
+      ProbeForRead(Addressc, 0x18uLL, v22 != 0 ? 1 : 4);
       Addressa = *Addressc;
-      v25 = PsGetCurrentProcessWow64Process();
-      ProbeForRead(Addressa, 0x68uLL, v25 != 0 ? 1 : 4);
+      v23 = PsGetCurrentProcessWow64Process();
+      ProbeForRead(Addressa, 0x68uLL, v23 != 0 ? 1 : 4);
       if ( Addressa && *((_DWORD *)Addressa + 22) == a2 && *((const struct tagWND **)Addressa + 1) == a1 )
       {
         v3[6] = *((_DWORD *)Addressa + 21);
@@ -121,9 +116,9 @@ bool __fastcall GetWndSBParmsCrossProcess(const struct tagWND *a1, int a2, _DWOR
       {
         if ( a2 != 1 )
         {
-          v16 = v42;
+          v14 = v37;
         }
-        v3[6] = v16;
+        v3[6] = v14;
       }
     }
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -131,14 +126,14 @@ bool __fastcall GetWndSBParmsCrossProcess(const struct tagWND *a1, int a2, _DWOR
       || WPP_GLOBAL_Control->Level < 4u )
     {
       v6 = 0;
-      v39 = 0;
+      v34 = 0;
     }
-    v34 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v29 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, v19, v15);
-      GetScrollbarTypeString(a2, v27, v28, *(_QWORD *)(UserSessionState + 70528));
-      WPP_RECORDER_AND_TRACE_SF_qsDddddd(WPP_GLOBAL_Control->Logger, v39, v34, v29, v30, v31, v32, v33);
+      W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v17);
+      GetScrollbarTypeString(a2);
+      WPP_RECORDER_AND_TRACE_SF_qsDddddd(WPP_GLOBAL_Control->Logger, v34, v29, v24, v25, v26, v27, v28);
       v3 = a3;
     }
     return (v3[1] & 0x17) != 0;
@@ -152,21 +147,21 @@ bool __fastcall GetWndSBParmsCrossProcess(const struct tagWND *a1, int a2, _DWOR
     {
       v6 = 0;
     }
-    v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v9 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v11 = *(_QWORD *)a1;
-      v12 = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, v8, v9);
+      v10 = *(_QWORD *)a1;
+      UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v8);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
         v6,
-        v10,
-        *(void **)(v12 + 70528),
+        v9,
+        *(void **)(UserSessionState + 70528),
         2u,
         9u,
         0x11u,
         (GUID *)&WPP_2e67e9fa08d535185c46e09b0a9d78fc_Traceguids,
-        v11);
+        v10);
     }
     return 0;
   }

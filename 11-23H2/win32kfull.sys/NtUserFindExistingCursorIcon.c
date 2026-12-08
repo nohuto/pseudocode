@@ -180,7 +180,7 @@ LABEL_35:
       i = 0LL;
       if ( DWORD2(v32) )
       {
-        v25 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v9, v8);
+        v25 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
         if ( !ExIsResourceAcquiredSharedLite(*v25) )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);

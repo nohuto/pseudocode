@@ -23,9 +23,7 @@ void __fastcall TouchGestureProcessor::~TouchGestureProcessor(TouchGestureProces
   v3 = (TouchGestureProcessor *)((char *)this + 24);
   if ( *((_QWORD *)this + 3) )
   {
-    winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled(
-      (_QWORD *)this + 3,
-      0LL);
+    winrt::impl::consume_Windows_UI_Internal_Input_IShellGesturesController<winrt::Windows::UI::Internal::Input::IShellGesturesController>::TouchGesturesEnabled((_QWORD *)this + 3);
     (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)v3 + 88LL))(*(_QWORD *)v3, *((_QWORD *)this + 5));
     (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)v3 + 104LL))(*(_QWORD *)v3, *((_QWORD *)this + 6));
     (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)v3 + 120LL))(*(_QWORD *)v3, *((_QWORD *)this + 7));

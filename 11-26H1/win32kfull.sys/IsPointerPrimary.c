@@ -6,28 +6,26 @@
  *     <none>
  */
 
-__int64 __fastcall IsPointerPrimary(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall IsPointerPrimary(__int64 a1, __int64 a2)
 {
-  unsigned __int16 v4; // di
-  __int64 v5; // rbx
+  unsigned __int16 v2; // di
+  __int64 v3; // rbx
   __int64 UserSessionState; // rax
   __int64 result; // rax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rbx
-  __int64 v13; // rax
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rbx
+  __int64 v9; // rax
 
-  v4 = a2;
-  v5 = a1 + 1208;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  result = CTouchProcessor::GetThreadPointerData(*(_QWORD *)(UserSessionState + 3248), v5, v4, 0LL, 0LL, 0LL);
-  v12 = result;
+  v2 = a2;
+  v3 = a1 + 1208;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  result = CTouchProcessor::GetThreadPointerData(*(_QWORD *)(UserSessionState + 3248), v3, v2, 0LL, 0LL, 0LL);
+  v8 = result;
   if ( result )
   {
-    v13 = W32GetUserSessionState(v9, v8, v10, v11);
-    return CTouchProcessor::IsPointerPrimary(*(_QWORD *)(v13 + 3248), v12);
+    v9 = W32GetUserSessionState(v7, v6);
+    return CTouchProcessor::IsPointerPrimary(*(_QWORD *)(v9 + 3248), v8);
   }
   return result;
 }

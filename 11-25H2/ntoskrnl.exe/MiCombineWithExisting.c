@@ -51,25 +51,23 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   unsigned int v25; // edi
   __int64 v27; // [rsp+30h] [rbp-C8h]
   int v28; // [rsp+30h] [rbp-C8h]
-  __int64 *v30; // [rsp+40h] [rbp-B8h]
-  unsigned __int64 v31; // [rsp+48h] [rbp-B0h]
-  unsigned __int64 v32; // [rsp+50h] [rbp-A8h]
-  __int128 v35; // [rsp+68h] [rbp-90h] BYREF
-  __int128 v36; // [rsp+78h] [rbp-80h]
-  __int128 *v37; // [rsp+90h] [rbp-68h] BYREF
-  int v38; // [rsp+98h] [rbp-60h]
-  int v39; // [rsp+9Ch] [rbp-5Ch]
+  unsigned __int64 v30; // [rsp+48h] [rbp-B0h]
+  unsigned __int64 v31; // [rsp+50h] [rbp-A8h]
+  __int128 v34; // [rsp+68h] [rbp-90h] BYREF
+  __int128 v35; // [rsp+78h] [rbp-80h]
+  __int128 *v36; // [rsp+90h] [rbp-68h] BYREF
+  int v37; // [rsp+98h] [rbp-60h]
+  int v38; // [rsp+9Ch] [rbp-5Ch]
 
   v27 = *(_QWORD *)(a1 + 112);
-  v31 = *(_QWORD *)(a2 + 16) & 0xFFFFFFFFFFFFF000uLL;
+  v30 = *(_QWORD *)(a2 + 16) & 0xFFFFFFFFFFFFF000uLL;
+  v34 = 0LL;
   v35 = 0LL;
-  v36 = 0LL;
-  v5 = (volatile signed __int64 *)(((v31 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+  v5 = (volatile signed __int64 *)(((v30 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
   v6 = ((unsigned __int64)*v5 >> 12) & 0xFFFFFFFFFFLL;
-  v32 = v6;
+  v31 = v6;
   v7 = 48 * v6 - 0x220000000000LL;
   v8 = (unsigned __int64 *)(a3 + 32);
-  v30 = *(__int64 **)a1;
   v9 = MiLockProtoPoolPage(a3 + 32, 0LL);
   if ( !v9 )
   {
@@ -86,7 +84,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   v13 = *(_QWORD *)(a1 + 96);
   MiMapSinglePage(v13, v6, -1073741808, 0);
   MiMapSinglePage(v13 + 4096, v12, -1073741808, 0);
-  v14 = MiConfirmCombinePageContents(a1, v12, *v30);
+  v14 = MiConfirmCombinePageContents(a1, v12);
   *(_QWORD *)(((v13 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) = CLFS_LSN_NULL_EXT;
   *(_QWORD *)((((v13 + 4096) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) = CLFS_LSN_NULL_EXT;
   if ( v14 )
@@ -106,7 +104,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   }
   v16 = MiMakePrototypePteDirect((__int64)v8) | 0x800;
   v18 = 0;
-  WsleContents = MiGetWsleContents(v17, v31);
+  WsleContents = MiGetWsleContents(v17, v30);
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v7 + 24), 0x3FuLL) )
   {
     do
@@ -133,7 +131,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x8000001) != 0 )
   {
     v21 = 1;
-    MiIdentifyPfn(v32, (__int64 *)&v35);
+    MiIdentifyPfn(v31, (__int64 *)&v34);
   }
   else
   {
@@ -149,10 +147,10 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   *(_QWORD *)(a2 + 16) = v7;
   if ( v22 )
   {
-    MiInsertTbFlushEntry(a4, v31, 1LL, 0);
+    MiInsertTbFlushEntry(a4, v30, 1LL, 0);
     *(_DWORD *)(a4 + 20) |= 1u;
   }
-  MiRemoveWsle(v20, v31, WsleContents, 10, 1);
+  MiRemoveWsle(v20, v30, WsleContents, 10, 1);
   v24 = 48 * v23 - 0x220000000000LL;
   v25 = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(v24 + 24), 0x3FuLL) )
@@ -177,11 +175,11 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   MiResolveProtoCombine((unsigned __int64)v5, v20, v8);
   if ( v21 )
   {
-    v39 = 0;
-    v37 = &v35;
-    *((_QWORD *)&v36 + 1) = v8;
-    v38 = 32;
-    EtwTraceKernelEvent((int)&v37, 1, 0x28000001u, 634, 290462468);
+    v38 = 0;
+    v36 = &v34;
+    *((_QWORD *)&v35 + 1) = v8;
+    v37 = 32;
+    EtwTraceKernelEvent((int)&v36, 1, 0x28000001u, 634, 290462468);
   }
   ++**(_QWORD **)(a1 + 104);
   return 0LL;

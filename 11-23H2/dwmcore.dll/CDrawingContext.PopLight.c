@@ -16,7 +16,7 @@ __int64 __fastcall CDrawingContext::PopLight(CDrawingContext *this)
   unsigned __int32 v4; // ebx
   __int128 v6; // [rsp+30h] [rbp-18h] BYREF
 
-  CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop((int *)this + 92, &v6, this);
+  CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop((int *)this + 92, &v6);
   v2 = CLightStack::Pop((CLightStack *)(v1 + 560));
   v4 = v2;
   if ( v2 < 0 )

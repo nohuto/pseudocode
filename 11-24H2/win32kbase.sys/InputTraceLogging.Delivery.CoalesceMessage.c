@@ -11,84 +11,84 @@
  *     IsPointerInputMessage
  */
 
-void __fastcall InputTraceLogging::Delivery::CoalesceMessage(const struct tagQMSG *a1, __int64 a2)
+void __fastcall InputTraceLogging::Delivery::CoalesceMessage(const struct tagQMSG *a1)
 {
-  int v2; // ecx
-  int v3; // r8d
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int64 v6; // r10
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // r10
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // r10
-  __int64 v13; // [rsp+50h] [rbp-20h] BYREF
-  __int64 v14; // [rsp+58h] [rbp-18h] BYREF
-  _QWORD v15[2]; // [rsp+60h] [rbp-10h] BYREF
-  int v16; // [rsp+80h] [rbp+10h] BYREF
-  __int64 v17; // [rsp+90h] [rbp+20h] BYREF
-  __int64 v18; // [rsp+98h] [rbp+28h] BYREF
+  int v1; // ecx
+  int v2; // r8d
+  __int64 v3; // r8
+  __int64 v4; // r9
+  __int64 v5; // r10
+  __int64 v6; // r8
+  __int64 v7; // r9
+  __int64 v8; // r10
+  __int64 v9; // r8
+  __int64 v10; // r9
+  __int64 v11; // r10
+  __int64 v12; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v13; // [rsp+58h] [rbp-18h] BYREF
+  _QWORD v14[2]; // [rsp+60h] [rbp-10h] BYREF
+  int v15; // [rsp+80h] [rbp+10h] BYREF
+  __int64 v16; // [rsp+90h] [rbp+20h] BYREF
+  __int64 v17; // [rsp+98h] [rbp+28h] BYREF
 
-  if ( IsPointerInputMessage(*((_DWORD *)a1 + 6), a2, *((unsigned int *)a1 + 6), (__int64)a1) )
+  if ( IsPointerInputMessage(*((_DWORD *)a1 + 6)) )
   {
     if ( (unsigned int)dword_1402ACF00 > 4 && tlgKeywordOn((__int64)&dword_1402ACF00, 16LL) )
     {
-      LODWORD(v18) = *(unsigned __int16 *)(v5 + 34);
-      v14 = *(_QWORD *)(v5 + 40);
-      LOWORD(v16) = *(_WORD *)(v5 + 32);
-      v15[0] = *(_QWORD *)(v5 + 160);
-      v13 = v6;
-      LODWORD(v17) = v4;
+      LODWORD(v17) = *(unsigned __int16 *)(v4 + 34);
+      v13 = *(_QWORD *)(v4 + 40);
+      LOWORD(v15) = *(_WORD *)(v4 + 32);
+      v14[0] = *(_QWORD *)(v4 + 160);
+      v12 = v5;
+      LODWORD(v16) = v3;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<2>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
         (__int64)&dword_1402ACF00,
         byte_14028AA15,
+        v3,
         v4,
-        v5,
-        (__int64)v15,
-        (__int64)&v16,
-        (__int64)&v14,
-        (__int64)&v18,
+        (__int64)v14,
+        (__int64)&v15,
+        (__int64)&v13,
         (__int64)&v17,
-        (__int64)&v13);
+        (__int64)&v16,
+        (__int64)&v12);
     }
   }
-  else if ( (unsigned int)(v3 - 256) > 9 )
+  else if ( (unsigned int)(v2 - 256) > 9 )
   {
-    if ( InputTraceLogging::IsMouseInputMessage(v2)
+    if ( InputTraceLogging::IsMouseInputMessage(v1)
       && (unsigned int)dword_1402ACF00 > 4
       && tlgKeywordOn((__int64)&dword_1402ACF00, 16LL) )
     {
-      v18 = *(_QWORD *)(v11 + 160);
-      v17 = v12;
-      v16 = v10;
+      v17 = *(_QWORD *)(v10 + 160);
+      v16 = v11;
+      v15 = v9;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
         (__int64)&dword_1402ACF00,
         byte_14028AAAF,
+        v9,
         v10,
-        v11,
-        (__int64)&v18,
-        (__int64)&v16,
-        (__int64)&v17);
+        (__int64)&v17,
+        (__int64)&v15,
+        (__int64)&v16);
     }
   }
   else if ( (unsigned int)dword_1402ACF00 > 4 && tlgKeywordOn((__int64)&dword_1402ACF00, 16LL) )
   {
-    LODWORD(v17) = *(unsigned __int16 *)(v8 + 40);
-    v15[0] = *(_QWORD *)(v8 + 32);
-    v14 = *(_QWORD *)(v8 + 160);
-    v18 = v9;
-    v16 = v7;
+    LODWORD(v16) = *(unsigned __int16 *)(v7 + 40);
+    v14[0] = *(_QWORD *)(v7 + 32);
+    v13 = *(_QWORD *)(v7 + 160);
+    v17 = v8;
+    v15 = v6;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
       (__int64)&dword_1402ACF00,
       byte_14028AB20,
+      v6,
       v7,
-      v8,
-      (__int64)&v14,
-      (__int64)v15,
-      (__int64)&v17,
+      (__int64)&v13,
+      (__int64)v14,
       (__int64)&v16,
-      (__int64)&v18);
+      (__int64)&v15,
+      (__int64)&v17);
   }
 }

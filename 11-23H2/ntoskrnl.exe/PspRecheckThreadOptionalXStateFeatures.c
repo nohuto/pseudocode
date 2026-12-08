@@ -32,7 +32,7 @@ __int64 __fastcall PspRecheckThreadOptionalXStateFeatures(__int64 a1, unsigned _
     if ( (*(_DWORD *)(a2 + 116) & 0x800000) == 0 )
     {
       ProcessorNodeNumberByIndex = KeGetProcessorNodeNumberByIndex(*(_DWORD *)(a2 + 588));
-      KernelStack = MmCreateKernelStack(0x20u, ProcessorNodeNumberByIndex, a2);
+      KernelStack = MmCreateKernelStack(32, ProcessorNodeNumberByIndex, a2);
       if ( !KernelStack )
       {
         v5 = -1073741801;

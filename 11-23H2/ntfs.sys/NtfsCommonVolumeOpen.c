@@ -624,7 +624,7 @@ LABEL_152:
     {
       v50 = NtfsAcquireExclusiveVcb(a1, v55, 0);
     }
-    NtfsUpdateDeleteNotificationVolumeSetting(a1, v55, 0LL);
+    NtfsUpdateDeleteNotificationVolumeSetting(a1, v55);
   }
   if ( v50 )
   {

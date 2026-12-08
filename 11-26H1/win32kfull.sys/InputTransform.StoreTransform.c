@@ -27,65 +27,62 @@ __int64 __fastcall InputTransform::StoreTransform(
   __int64 v11; // rbx
   __int64 v12; // rdx
   _DWORD *v13; // rsi
-  __int64 v14; // rdx
-  const struct tagWND *v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  struct tagWND *v18; // rax
+  const struct tagWND *v14; // rcx
+  struct tagWND *v15; // rax
   __int64 TopLevelWindow; // rax
-  __int64 v20; // rdi
-  float *v21; // rcx
-  float *v22; // rax
-  float v23; // xmm2_4
-  __int128 v24; // xmm1
+  __int64 v17; // rdi
+  float *v18; // rcx
+  float *v19; // rax
+  float v20; // xmm2_4
+  __int128 v21; // xmm1
   __int128 Source1; // [rsp+30h] [rbp-50h] BYREF
-  __int128 v26; // [rsp+40h] [rbp-40h]
-  __int128 v27; // [rsp+50h] [rbp-30h]
-  __int128 v28; // [rsp+60h] [rbp-20h]
+  __int128 v23; // [rsp+40h] [rbp-40h]
+  __int128 v24; // [rsp+50h] [rbp-30h]
+  __int128 v25; // [rsp+60h] [rbp-20h]
 
   v4 = *((_QWORD *)this + 5);
   v6 = *((_OWORD *)a2 + 1);
   Source1 = *(_OWORD *)a2;
   v8 = *((_OWORD *)a2 + 2);
-  v26 = v6;
+  v23 = v6;
   v9 = *((_OWORD *)a2 + 3);
-  v27 = v8;
-  v28 = v9;
+  v24 = v8;
+  v25 = v9;
   if ( (*(_DWORD *)(v4 + 288) & 0xF) != 2 )
   {
-    v18 = (unsigned int)IsIndependentInputWindow(this) ? GetCompositionInputWindowUIOwner(v15, v14, v16, v17) : this;
-    TopLevelWindow = GetTopLevelWindow((__int64)v18);
-    v20 = TopLevelWindow;
+    v15 = (unsigned int)IsIndependentInputWindow(this) ? GetCompositionInputWindowUIOwner(v14) : this;
+    TopLevelWindow = GetTopLevelWindow((__int64)v15);
+    v17 = TopLevelWindow;
     if ( TopLevelWindow )
     {
-      v21 = *(float **)(TopLevelWindow + 216);
-      if ( v21 )
+      v18 = *(float **)(TopLevelWindow + 216);
+      if ( v18 )
       {
-        if ( *v21 != v21[5] )
+        if ( *v18 != v18[5] )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 343);
         }
         if ( *((float *)&Source1 + 2) != 0.0
           || *((float *)&Source1 + 3) != 0.0
-          || *((float *)&v26 + 2) != 0.0
-          || *((float *)&v26 + 3) != 0.0
-          || *(float *)&v27 != 0.0
-          || *((float *)&v27 + 1) != 0.0
-          || *((float *)&v27 + 2) != 1.0
-          || *((float *)&v27 + 3) != 0.0
-          || *((float *)&v28 + 2) != 0.0
-          || *((float *)&v28 + 3) != 1.0 )
+          || *((float *)&v23 + 2) != 0.0
+          || *((float *)&v23 + 3) != 0.0
+          || *(float *)&v24 != 0.0
+          || *((float *)&v24 + 1) != 0.0
+          || *((float *)&v24 + 2) != 1.0
+          || *((float *)&v24 + 3) != 0.0
+          || *((float *)&v25 + 2) != 0.0
+          || *((float *)&v25 + 3) != 1.0 )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 355);
         }
-        *(float *)&Source1 = *(float *)&Source1 / **(float **)(v20 + 216);
-        *((float *)&Source1 + 1) = *((float *)&Source1 + 1) / **(float **)(v20 + 216);
-        *(float *)&v26 = *(float *)&v26 / **(float **)(v20 + 216);
-        *((float *)&v26 + 1) = *((float *)&v26 + 1) / **(float **)(v20 + 216);
-        v22 = *(float **)(v20 + 216);
-        v23 = *((float *)&v28 + 1) - v22[13];
-        *(float *)&v28 = (float)(*(float *)&v28 - v22[12]) / *v22;
-        *((float *)&v28 + 1) = v23 / **(float **)(v20 + 216);
+        *(float *)&Source1 = *(float *)&Source1 / **(float **)(v17 + 216);
+        *((float *)&Source1 + 1) = *((float *)&Source1 + 1) / **(float **)(v17 + 216);
+        *(float *)&v23 = *(float *)&v23 / **(float **)(v17 + 216);
+        *((float *)&v23 + 1) = *((float *)&v23 + 1) / **(float **)(v17 + 216);
+        v19 = *(float **)(v17 + 216);
+        v20 = *((float *)&v25 + 1) - v19[13];
+        *(float *)&v25 = (float)(*(float *)&v25 - v19[12]) / *v19;
+        *((float *)&v25 + 1) = v20 / **(float **)(v17 + 216);
       }
     }
   }
@@ -117,11 +114,11 @@ LABEL_8:
       }
     }
     *(_OWORD *)(v11 + 24) = Source1;
-    *(_OWORD *)(v11 + 40) = v26;
-    *(_OWORD *)(v11 + 56) = v27;
-    v24 = v28;
+    *(_OWORD *)(v11 + 40) = v23;
+    *(_OWORD *)(v11 + 56) = v24;
+    v21 = v25;
     *v13 |= 1u;
-    *(_OWORD *)(v11 + 72) = v24;
+    *(_OWORD *)(v11 + 72) = v21;
     goto LABEL_8;
   }
   return result;

@@ -18,7 +18,7 @@ char *__fastcall PspLockJobAssignment(__int64 a1)
   {
     --*(_WORD *)(a1 + 486);
   }
-  result = (char *)KeAbPreAcquire((__int64)&PspJobAssignmentLock, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)&PspJobAssignmentLock, 0LL);
   v2 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&PspJobAssignmentLock, 0LL) )
   {

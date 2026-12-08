@@ -25,42 +25,41 @@ __int64 __fastcall CBitmapResourceRenderStrategy::GetBrushParametersWorker(
   int v12; // ebx
   int v13; // esi
   char v14; // di
-  unsigned __int64 v15; // rax
-  unsigned __int64 v16; // rdx
-  __int64 v17; // rdx
-  float v18; // xmm7_4
-  float v19; // xmm6_4
-  _QWORD *v20; // rax
-  __int64 v21; // rax
-  CSurfaceDrawListBrush *v22; // rdi
-  __int128 v23; // xmm0
-  int v24; // xmm1_4
-  void (__fastcall ***v25)(_QWORD, __int64); // rcx
-  unsigned int v26; // esi
-  __int128 v28; // [rsp+38h] [rbp-41h]
-  __int128 v29; // [rsp+48h] [rbp-31h] BYREF
-  char v30; // [rsp+58h] [rbp-21h]
-  float v31; // [rsp+60h] [rbp-19h] BYREF
-  __int64 v32; // [rsp+64h] [rbp-15h]
-  int v33; // [rsp+6Ch] [rbp-Dh]
-  float v34; // [rsp+70h] [rbp-9h]
-  int v35; // [rsp+74h] [rbp-5h]
-  float v36; // [rsp+78h] [rbp-1h]
-  float v37; // [rsp+7Ch] [rbp+3h]
-  int v38; // [rsp+80h] [rbp+7h]
-  char v39; // [rsp+E0h] [rbp+67h] BYREF
-  char v40; // [rsp+E8h] [rbp+6Fh] BYREF
-  __int16 v41; // [rsp+E9h] [rbp+70h]
+  __int64 v15; // rax
+  int v16; // rdx^4
+  float v17; // xmm7_4
+  float v18; // xmm6_4
+  _QWORD *v19; // rax
+  __int64 v20; // rax
+  CSurfaceDrawListBrush *v21; // rdi
+  __int128 v22; // xmm0
+  int v23; // xmm1_4
+  void (__fastcall ***v24)(_QWORD, __int64); // rcx
+  unsigned int v25; // esi
+  __int128 v27; // [rsp+38h] [rbp-41h]
+  __int128 v28; // [rsp+48h] [rbp-31h] BYREF
+  char v29; // [rsp+58h] [rbp-21h]
+  float v30; // [rsp+60h] [rbp-19h] BYREF
+  __int64 v31; // [rsp+64h] [rbp-15h]
+  int v32; // [rsp+6Ch] [rbp-Dh]
+  float v33; // [rsp+70h] [rbp-9h]
+  int v34; // [rsp+74h] [rbp-5h]
+  float v35; // [rsp+78h] [rbp-1h]
+  float v36; // [rsp+7Ch] [rbp+3h]
+  int v37; // [rsp+80h] [rbp+7h]
+  char v38; // [rsp+E0h] [rbp+67h] BYREF
+  char v39; // [rsp+E8h] [rbp+6Fh] BYREF
+  __int16 v40; // [rsp+E9h] [rbp+70h]
 
   v5 = a5;
   CBrushDrawListGenerator::Reset(a5);
   v10 = *(_QWORD *)a2;
-  v30 = 0;
-  v29 = 0LL;
+  v29 = 0;
+  v28 = 0LL;
   v11 = *(void (__fastcall **)(struct IBitmapResource *, char *))(v10 + 64);
-  wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)&v29 + 1);
-  v11(a2, (char *)&v29 + 8);
-  *(_QWORD *)&v29 = a2;
+  wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)&v28 + 1);
+  v11(a2, (char *)&v28 + 8);
+  *(_QWORD *)&v28 = a2;
   (*(void (__fastcall **)(struct IBitmapResource *))(*(_QWORD *)a2 + 8LL))(a2);
   v12 = 1;
   if ( a4 )
@@ -76,85 +75,84 @@ __int64 __fastcall CBitmapResourceRenderStrategy::GetBrushParametersWorker(
     v14 = 0;
   }
   LODWORD(v15) = 0;
-  v16 = 0LL;
-  if ( *((_QWORD *)&v29 + 1) )
+  v16 = 0;
+  if ( *((_QWORD *)&v28 + 1) )
   {
-    v15 = *(_QWORD *)(*(__int64 (__fastcall **)(_QWORD, char *))(**((_QWORD **)&v29 + 1) + 32LL))(
-                       *((_QWORD *)&v29 + 1),
-                       &v39);
-    v16 = v15;
+    v15 = *(_QWORD *)(*(__int64 (__fastcall **)(_QWORD, char *))(**((_QWORD **)&v28 + 1) + 32LL))(
+                       *((_QWORD *)&v28 + 1),
+                       &v38);
+    v16 = HIDWORD(v15);
   }
-  v17 = HIDWORD(v16);
-  v32 = 0LL;
-  v33 = 0;
-  v35 = 0;
-  v38 = 1065353216;
-  v18 = 1.0 / (float)(int)v15;
-  v31 = v18;
-  v19 = 1.0 / (float)(int)v17;
-  v34 = v19;
+  v31 = 0LL;
+  v32 = 0;
+  v34 = 0;
+  v37 = 1065353216;
+  v17 = 1.0 / (float)(int)v15;
+  v30 = v17;
+  v18 = 1.0 / (float)v16;
+  v33 = v18;
+  v35 = 0.0 - (float)(v17 * 0.0);
   v36 = 0.0 - (float)(v18 * 0.0);
-  v37 = 0.0 - (float)(v19 * 0.0);
-  v20 = CThreadLocalObjectCache<CSurfaceDrawListBrush,CSurfaceDrawListBrush>::Alloc((unsigned int)v15, v17);
-  if ( v20 )
+  v19 = CThreadLocalObjectCache<CSurfaceDrawListBrush,CSurfaceDrawListBrush>::Alloc();
+  if ( v19 )
   {
-    v40 = v14;
-    v41 = 257;
-    v21 = CSurfaceDrawListBrush::CSurfaceDrawListBrush((__int64)v20, (__int64 *)&v29, (__int64)&v40, &v31, 1);
-    v22 = (CSurfaceDrawListBrush *)v21;
-    if ( v21 )
+    v39 = v14;
+    v40 = 257;
+    v20 = CSurfaceDrawListBrush::CSurfaceDrawListBrush((__int64)v19, (__int64 *)&v28, (__int64)&v39, &v30, 1);
+    v21 = (CSurfaceDrawListBrush *)v20;
+    if ( v20 )
     {
-      *(_BYTE *)(v21 + 52) = 1;
-      v23 = *(_OWORD *)((char *)a3 + 24);
-      *(_DWORD *)(v21 + 48) = 50529027;
-      *(_OWORD *)(v21 + 32) = v23;
-      *((float *)&v28 + 1) = v19 * *((float *)a3 + 7);
-      *(float *)&v28 = v18 * *((float *)a3 + 6);
-      *((_QWORD *)&v28 + 1) = __PAIR64__(v19 * *((float *)a3 + 9), v18 * *((float *)a3 + 8));
-      *(_OWORD *)(v21 + 120) = v28;
-      *(_OWORD *)(v21 + 8) = *(_OWORD *)a3;
-      *(_QWORD *)(v21 + 24) = *((_QWORD *)a3 + 2);
+      *(_BYTE *)(v20 + 52) = 1;
+      v22 = *(_OWORD *)((char *)a3 + 24);
+      *(_DWORD *)(v20 + 48) = 50529027;
+      *(_OWORD *)(v20 + 32) = v22;
+      *((float *)&v27 + 1) = v18 * *((float *)a3 + 7);
+      *(float *)&v27 = v17 * *((float *)a3 + 6);
+      *((_QWORD *)&v27 + 1) = __PAIR64__(v18 * *((float *)a3 + 9), v17 * *((float *)a3 + 8));
+      *(_OWORD *)(v20 + 120) = v27;
+      *(_OWORD *)(v20 + 8) = *(_OWORD *)a3;
+      *(_QWORD *)(v20 + 24) = *((_QWORD *)a3 + 2);
       if ( *((_BYTE *)a1 + 140) )
       {
-        v24 = *((_DWORD *)a3 + 7);
-        *(_DWORD *)(v21 + 136) = *((_DWORD *)a3 + 6);
-        *(_DWORD *)(v21 + 140) = v24;
-        *(_BYTE *)(v21 + 147) = 1;
+        v23 = *((_DWORD *)a3 + 7);
+        *(_DWORD *)(v20 + 136) = *((_DWORD *)a3 + 6);
+        *(_DWORD *)(v20 + 140) = v23;
+        *(_BYTE *)(v20 + 147) = 1;
       }
-      v25 = (void (__fastcall ***)(_QWORD, __int64))*((_QWORD *)v5 + 1);
-      *((_QWORD *)v5 + 1) = v21;
-      if ( v25 )
+      v24 = (void (__fastcall ***)(_QWORD, __int64))*((_QWORD *)v5 + 1);
+      *((_QWORD *)v5 + 1) = v20;
+      if ( v24 )
       {
-        (**v25)(v25, 1LL);
+        (**v24)(v24, 1LL);
       }
       if ( *((_DWORD *)v5 + 10) > 1u )
       {
         v12 = *((_DWORD *)v5 + 10);
       }
-      v26 = 0;
+      v25 = 0;
       *((_DWORD *)v5 + 10) = v12;
       goto LABEL_21;
     }
   }
   else
   {
-    v22 = 0LL;
+    v21 = 0LL;
   }
-  v26 = -2147024882;
+  v25 = -2147024882;
   MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x8007000E, 0x1Fu, 0LL);
   MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x8007000E, 0x384u, 0LL);
-  if ( v22 )
+  if ( v21 )
   {
-    CSurfaceDrawListBrush::`vector deleting destructor'(v22, 1);
+    CSurfaceDrawListBrush::`vector deleting destructor'(v21, 1);
   }
 LABEL_21:
-  if ( *((_QWORD *)&v29 + 1) )
+  if ( *((_QWORD *)&v28 + 1) )
   {
-    (*(void (__fastcall **)(_QWORD))(**((_QWORD **)&v29 + 1) + 16LL))(*((_QWORD *)&v29 + 1));
+    (*(void (__fastcall **)(_QWORD))(**((_QWORD **)&v28 + 1) + 16LL))(*((_QWORD *)&v28 + 1));
   }
-  if ( (_QWORD)v29 )
+  if ( (_QWORD)v28 )
   {
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v29 + 16LL))(v29);
+    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v28 + 16LL))(v28);
   }
-  return v26;
+  return v25;
 }

@@ -35,7 +35,7 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Update
   v3 = anonymous_namespace_::SetStringKey(
          (__int64)L"Software\\Microsoft\\Narrator\\NoRoam",
          (__int64)L"BrailleDeviceId",
-         (__int64)a2);
+         a2);
   v4 = v3;
   if ( v3 >= 0 )
   {

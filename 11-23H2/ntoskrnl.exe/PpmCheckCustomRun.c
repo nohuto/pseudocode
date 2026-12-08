@@ -59,7 +59,7 @@ void __fastcall PpmCheckCustomRun(int a1)
   CurrentPrcb = KeGetCurrentPrcb();
   CurrentThread = (__int64)CurrentPrcb->CurrentThread;
   _disable();
-  KiEndThreadCycleAccumulation((__int64)CurrentPrcb, CurrentThread, 0LL, 0LL);
+  KiEndThreadCycleAccumulation((__int64)CurrentPrcb, CurrentThread, 0LL);
   v5 = KeGetCurrentPrcb();
   v6 = (signed __int32 *)v5->SchedulerAssist;
   if ( v6 )

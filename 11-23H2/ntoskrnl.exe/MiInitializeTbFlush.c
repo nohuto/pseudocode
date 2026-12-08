@@ -100,7 +100,7 @@ LABEL_34:
         *v8 = v9;
         if ( v10 )
         {
-          MiWritePteShadow((__int64)v8, v9);
+          MiWritePteShadow((__int64)v8);
         }
         ++v8;
         v6 += 4096LL;

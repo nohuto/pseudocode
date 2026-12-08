@@ -12,7 +12,6 @@ __int64 __fastcall NtUserLockWindowStation(__int64 a1)
   __int64 v3; // rdx
   __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // r8
   PVOID Object; // [rsp+38h] [rbp+10h] BYREF
 
   v2 = 0;
@@ -21,7 +20,7 @@ __int64 __fastcall NtUserLockWindowStation(__int64 a1)
   LOBYTE(v3) = 1;
   if ( (int)ValidateHwinsta(a1, v3, 0LL, (__int64)&Object) >= 0 )
   {
-    v2 = LockWindowStation((__int64)Object, v4, v6);
+    v2 = LockWindowStation((__int64)Object, v4);
     ObfDereferenceObject(Object);
   }
   UserSessionSwitchLeaveCrit(v5, v4);

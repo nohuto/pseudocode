@@ -64,7 +64,7 @@ void __fastcall tson::load_nothrow(tson *this, struct tson::input_archive *a2, s
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v6) = 14;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v6, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v6);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, a2, 2uLL);
   }
   else
@@ -79,7 +79,7 @@ void __fastcall tson::load_nothrow(tson *this, struct tson::input_archive *a2, s
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v7) = 14;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v7, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v7);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, v3, 2uLL);
   }
   else
@@ -221,7 +221,7 @@ LABEL_65:
     if ( tson::input_archive::search(this) )
     {
       LOBYTE(v27) = 12;
-      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v27, 2147944029LL);
+      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v27);
       tson::read_buffer::consume<unsigned char>(*(_QWORD *)this, (_BYTE *)a2 + 24);
       return;
     }
@@ -240,7 +240,7 @@ LABEL_65:
     {
       LOBYTE(v26) = 13;
 LABEL_70:
-      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v26, 2147944029LL);
+      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v26);
       v24 = 2LL;
       goto LABEL_71;
     }
@@ -255,7 +255,7 @@ LABEL_70:
     {
       LOBYTE(v25) = 17;
 LABEL_33:
-      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v25, 2147944029LL);
+      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v25);
       v24 = 4LL;
       goto LABEL_71;
     }
@@ -270,7 +270,7 @@ LABEL_33:
     {
       LOBYTE(v23) = 21;
 LABEL_30:
-      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v23, 2147944029LL);
+      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v23);
       v24 = 8LL;
 LABEL_71:
       tson::read_buffer::consume_n(*(tson::read_buffer **)this, (char *)a2 + 24, v24);
@@ -287,7 +287,7 @@ LABEL_71:
     if ( tson::input_archive::search(this) )
     {
       LOBYTE(v17) = 10;
-      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v17, 2147944029LL);
+      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v17);
       v18 = *(_QWORD *)this;
       v19 = *(char **)(*(_QWORD *)this + 8LL);
       if ( (unsigned __int64)v19 < *(_QWORD *)(*(_QWORD *)this + 16LL) )
@@ -318,7 +318,7 @@ LABEL_25:
     if ( tson::input_archive::search(this) )
     {
       LOBYTE(v13) = 11;
-      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v13, 2147944029LL);
+      tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v13);
       v14 = *(_QWORD *)this;
       v15 = *(char **)(*(_QWORD *)this + 8LL);
       if ( (unsigned __int64)v15 >= *(_QWORD *)(*(_QWORD *)this + 16LL) )

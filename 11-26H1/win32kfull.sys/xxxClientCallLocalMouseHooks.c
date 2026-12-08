@@ -28,7 +28,7 @@ volatile void *__fastcall xxxClientCallLocalMouseHooks(int a1, __int64 a2, int a
   *(_OWORD *)((char *)&v8[1] + 8) = *(_OWORD *)(a2 + 16);
   *((_QWORD *)&v8[2] + 1) = *(_QWORD *)(a2 + 32);
   LODWORD(v9) = a3;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(120LL);
   v3 = KeUserModeCallback(120LL, (__int64)v8, 56LL, (__int64)Source, (__int64)&v5);
   EtwTraceEndCallback(120LL);

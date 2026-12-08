@@ -59,7 +59,7 @@ HBITMAP __fastcall MulCreateDeviceBitmapEx(
   v15 = a1;
   if ( _bittest((const signed __int32 *)(v8 + 40), 0x1Au) )
   {
-    if ( (a4 & 2) != 0 || !(unsigned int)GreDwmUseDeviceBitmapsForMultiAdapter((Gre::Base *)a1, a4 & 2, (__int64)a1) )
+    if ( (a4 & 2) != 0 || !(unsigned int)GreDwmUseDeviceBitmapsForMultiAdapter((Gre::Base *)a1) )
     {
       return 0LL;
     }

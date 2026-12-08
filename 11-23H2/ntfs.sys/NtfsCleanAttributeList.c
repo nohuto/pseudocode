@@ -108,7 +108,7 @@ void __fastcall NtfsCleanAttributeList(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
       }
       NtfsRaiseStatusInternal((__int64)a1, 0xC0000102, (__int64 *)(a2 + 8), a2, 226438LL);
     }
-    if ( !NtfsIsZeroMemory(v22, (unsigned int)(v17 - (_DWORD)v22), (unsigned int)(v17 - (_DWORD)v22)) )
+    if ( !NtfsIsZeroMemory(v22, (unsigned int)(v17 - (_DWORD)v22)) )
     {
       memset(v24, 0, v23);
       *a4 = 1;

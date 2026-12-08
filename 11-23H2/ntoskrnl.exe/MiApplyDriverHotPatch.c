@@ -44,46 +44,42 @@ __int64 __fastcall MiApplyDriverHotPatch(unsigned __int64 a1, unsigned __int64 a
   _DWORD *v9; // rcx
   unsigned int v10; // r12d
   unsigned int v11; // ebx
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  unsigned int v15; // ebx
+  unsigned int v12; // ebx
   signed int SectionStrongImageReference; // ebx
-  char *SessionVm; // rax
+  unsigned __int64 SessionVm; // rax
+  __int64 v15; // r12
+  int v16; // eax
+  void *v17; // rcx
   __int64 v18; // r12
-  int v19; // eax
-  void *v20; // rcx
-  __int64 v21; // r12
-  __int64 v22; // r12
-  char *v23; // r12
-  int v24; // eax
-  int v25; // eax
-  int v26; // eax
+  char *v19; // r12
+  int v20; // eax
+  int v21; // eax
+  int v22; // eax
   unsigned int BugCheckParameter4; // [rsp+28h] [rbp-E0h]
-  BOOL v28; // [rsp+48h] [rbp-C0h] BYREF
-  int v29; // [rsp+4Ch] [rbp-BCh]
-  __int64 v30; // [rsp+50h] [rbp-B8h]
+  BOOL v24; // [rsp+48h] [rbp-C0h] BYREF
+  int v25; // [rsp+4Ch] [rbp-BCh]
+  __int64 v26; // [rsp+50h] [rbp-B8h]
   char *HotPatchBase; // [rsp+58h] [rbp-B0h]
-  _QWORD v32[8]; // [rsp+68h] [rbp-A0h] BYREF
-  _QWORD *v33; // [rsp+A8h] [rbp-60h]
-  void *v34; // [rsp+B0h] [rbp-58h]
-  _RTL_BITMAP_EX v35[7]; // [rsp+B8h] [rbp-50h] BYREF
-  _RTL_BITMAP_EX v36[10]; // [rsp+128h] [rbp+20h] BYREF
-  int v37; // [rsp+1E0h] [rbp+D8h]
+  _QWORD v28[8]; // [rsp+68h] [rbp-A0h] BYREF
+  _QWORD *v29; // [rsp+A8h] [rbp-60h]
+  void *v30; // [rsp+B0h] [rbp-58h]
+  _RTL_BITMAP_EX v31[7]; // [rsp+B8h] [rbp-50h] BYREF
+  _RTL_BITMAP_EX v32[10]; // [rsp+128h] [rbp+20h] BYREF
+  int v33; // [rsp+1E0h] [rbp+D8h]
 
-  v28 = 0;
-  LODWORD(v30) = 0;
-  v29 = 0;
-  v37 = 0;
+  v24 = 0;
+  LODWORD(v26) = 0;
+  v25 = 0;
+  v33 = 0;
   v6 = 0LL;
-  memset(v32, 0, sizeof(v32));
+  memset(v28, 0, sizeof(v28));
   if ( (*(_DWORD *)(a2 + 196) & 0x20) != 0 )
   {
     return 3221225496LL;
   }
-  v32[3] = RtlFindHotPatchInformation(*(char **)(a1 + 48));
-  v8 = (_DWORD *)v32[3];
-  HotPatchBase = RtlFindHotPatchBase((unsigned int *)v32[3]);
+  v28[3] = RtlFindHotPatchInformation(*(char **)(a1 + 48));
+  v8 = (_DWORD *)v28[3];
+  HotPatchBase = RtlFindHotPatchBase((unsigned int *)v28[3]);
   if ( !HotPatchBase )
   {
     return 3221225595LL;
@@ -94,100 +90,99 @@ __int64 __fastcall MiApplyDriverHotPatch(unsigned __int64 a1, unsigned __int64 a
   {
     return 3221225595LL;
   }
-  memset(v35, 0, 0x68uLL);
-  v35[0].SizeOfBitMap = a2;
-  v35[0].Buffer = (unsigned __int64 *)HotPatchBase;
-  LODWORD(v35[1].Buffer) = (v11 >> 12) + ((v11 & 0xFFF) != 0);
-  memset(v36, 0, 0x68uLL);
-  v36[0].SizeOfBitMap = a1;
-  LODWORD(v36[1].Buffer) = (v10 >> 12) + ((v10 & 0xFFF) != 0);
+  memset(v31, 0, 0x68uLL);
+  v31[0].SizeOfBitMap = a2;
+  v31[0].Buffer = (unsigned __int64 *)HotPatchBase;
+  LODWORD(v31[1].Buffer) = (v11 >> 12) + ((v11 & 0xFFF) != 0);
+  memset(v32, 0, 0x68uLL);
+  v32[0].SizeOfBitMap = a1;
+  LODWORD(v32[1].Buffer) = (v10 >> 12) + ((v10 & 0xFFF) != 0);
   if ( !*(_QWORD *)(a2 + 280) )
   {
     goto LABEL_11;
   }
-  result = VslDetermineHotPatchUndoTableSize(*(_QWORD *)(a2 + 48), &v28);
+  result = VslDetermineHotPatchUndoTableSize(*(_QWORD *)(a2 + 48), &v24);
   if ( (int)result < 0 )
   {
     return result;
   }
-  v15 = v28;
-  if ( !v28 )
+  v12 = v24;
+  if ( !v24 )
   {
     goto LABEL_11;
   }
-  v32[5] = MiAllocatePool(256LL, v28, 0x54555048u);
-  if ( !v32[5] )
+  v28[5] = MiAllocatePool(256LL, v24, 0x54555048u);
+  if ( !v28[5] )
   {
     return 3221225626LL;
   }
-  SectionStrongImageReference = VslObtainHotPatchUndoTable(*(PVOID *)(a2 + 48), v32[5], v15);
+  SectionStrongImageReference = VslObtainHotPatchUndoTable(*(PVOID *)(a2 + 48), v28[5], v12);
   if ( SectionStrongImageReference >= 0 )
   {
 LABEL_11:
     if ( (a4 & 1) != 0 )
     {
-      SessionVm = (char *)MiGetSessionVm(v13, v12, v14);
+      SessionVm = MiGetSessionVm();
     }
     else
     {
-      SessionVm = MiGetAnyMultiplexedVm(1);
+      SessionVm = (unsigned __int64)MiGetAnyMultiplexedVm(1);
     }
-    v33 = 0LL;
-    v18 = (__int64)SessionVm;
-    v19 = *(_DWORD *)(a1 + 196);
-    v20 = *(void **)(a2 + 136);
-    v34 = v20;
-    if ( (v19 & 0x20) == 0 && v20 != (void *)1 )
+    v29 = 0LL;
+    v15 = SessionVm;
+    v16 = *(_DWORD *)(a1 + 196);
+    v17 = *(void **)(a2 + 136);
+    v30 = v17;
+    if ( (v16 & 0x20) == 0 && v17 != (void *)1 )
     {
       if ( (a4 & 1) != 0 )
       {
-        v33 = MiSessionLookupImage(*(_QWORD *)(a2 + 48));
-        v20 = (void *)v33[11];
-        v34 = v20;
+        v29 = MiSessionLookupImage(*(_QWORD *)(a2 + 48));
+        v17 = (void *)v29[11];
+        v30 = v17;
       }
-      v6 = MiAddEntryToImportList((__int64 *)v20, a1);
+      v6 = MiAddEntryToImportList((__int64 *)v17, a1);
       if ( !v6 )
       {
         SectionStrongImageReference = -1073741670;
         goto LABEL_64;
       }
     }
-    SectionStrongImageReference = MiPrepareDriverPatchState((__int64)v35, v18);
+    SectionStrongImageReference = MiPrepareDriverPatchState((__int64)v31, v15);
     if ( SectionStrongImageReference < 0 )
     {
       goto LABEL_64;
     }
-    SectionStrongImageReference = MiPrepareDriverPatchState((__int64)v36, v18);
+    SectionStrongImageReference = MiPrepareDriverPatchState((__int64)v32, v15);
     if ( SectionStrongImageReference < 0 )
     {
       goto LABEL_64;
     }
-    v21 = *((unsigned int *)HotPatchBase + 6);
-    v32[0] = v35;
-    v22 = (__int64)v8 + v21;
-    v32[4] = v22;
-    v32[1] = v36;
-    v32[2] = a3;
-    v28 = !(a4 & 1);
-    SectionStrongImageReference = MiIdentifyPatchImageDataPages((__int64)v32, v28);
+    v18 = *((unsigned int *)HotPatchBase + 6);
+    v28[0] = v31;
+    v28[4] = (char *)v8 + v18;
+    v28[1] = v32;
+    v28[2] = a3;
+    v24 = !(a4 & 1);
+    SectionStrongImageReference = MiIdentifyPatchImageDataPages((__int64)v28, v24);
     if ( SectionStrongImageReference < 0 )
     {
       goto LABEL_64;
     }
-    SectionStrongImageReference = MiIdentifyImageDiscardablePages((__int64 *)v35);
+    SectionStrongImageReference = MiIdentifyImageDiscardablePages((__int64 *)v31);
     if ( SectionStrongImageReference < 0 )
     {
       goto LABEL_64;
     }
     if ( (*(_BYTE *)(a1 + 196) & 0x20) == 0 && (a4 & 1) != 0 )
     {
-      SectionStrongImageReference = MiCheckPatchesInSupportedSections((__int64)v32);
+      SectionStrongImageReference = MiCheckPatchesInSupportedSections((__int64)v28);
       if ( SectionStrongImageReference < 0 )
       {
         goto LABEL_64;
       }
     }
-    SectionStrongImageReference = MiPrepareDriverForHotPatch((__int64)v32);
+    SectionStrongImageReference = MiPrepareDriverForHotPatch((__int64)v28);
     if ( SectionStrongImageReference < 0 )
     {
       goto LABEL_64;
@@ -200,53 +195,53 @@ LABEL_11:
     }
     if ( (*(_DWORD *)(a1 + 196) & 0x20) != 0 )
     {
-      v23 = HotPatchBase;
+      v19 = HotPatchBase;
       goto LABEL_45;
     }
     if ( (MiFlags & 0x40000) == 0
-      || !(unsigned int)RtlPatchContainsCallTarget(v8, v22)
+      || !(unsigned int)RtlPatchContainsCallTarget(v8)
       || (SectionStrongImageReference = MiAllocateKernelCfgBitmapPageTables(
                                           *(_QWORD *)(a1 + 48),
                                           *(_DWORD *)(a1 + 64),
-                                          0LL),
+                                          0),
           SectionStrongImageReference >= 0) )
     {
-      v23 = HotPatchBase;
-      v24 = VslApplyHotPatch(
+      v19 = HotPatchBase;
+      v20 = VslApplyHotPatch(
               *((_QWORD *)HotPatchBase + 7),
               *(_QWORD *)(a1 + 112),
               *(_QWORD *)(a2 + 48),
               a2,
               *(_QWORD *)(a1 + 48),
               a1,
-              v28 | 2u,
+              v24 | 2u,
               0LL);
-      SectionStrongImageReference = v24;
-      if ( v24 < 0 )
+      SectionStrongImageReference = v20;
+      if ( v20 < 0 )
       {
-        if ( v24 == -1073740628 )
+        if ( v20 == -1073740628 )
         {
           KeBugCheckEx(0x1Au, 0x485019uLL, *(_QWORD *)(a2 + 48), *(_QWORD *)(a1 + 48), 0LL);
         }
         goto LABEL_64;
       }
-      SectionStrongImageReference = MiApplyHotPatchToDriverDataPages((__int64)v32);
+      SectionStrongImageReference = MiApplyHotPatchToDriverDataPages((__int64)v28);
       if ( SectionStrongImageReference >= 0 )
       {
         if ( (*(_DWORD *)(a2 + 196) & 0x100) != 0 )
         {
-          v32[6] = RtlFindExportedRoutineByName(*(PVOID *)(a1 + 48), "__PatchMainCallout__");
+          v28[6] = RtlFindExportedRoutineByName(*(PVOID *)(a1 + 48), "__PatchMainCallout__");
         }
-        if ( v32[6] )
+        if ( v28[6] )
         {
-          LODWORD(v32[7]) = 0;
-          SectionStrongImageReference = MiInvokePatchCallback(a1, (__int64)&v32[6]);
+          LODWORD(v28[7]) = 0;
+          SectionStrongImageReference = MiInvokePatchCallback(a1, (__int64)&v28[6]);
           if ( SectionStrongImageReference < 0 )
           {
             goto LABEL_64;
           }
-          v8 = (_DWORD *)v32[3];
-          v29 = 1;
+          v8 = (_DWORD *)v28[3];
+          v25 = 1;
         }
         if ( (a4 & 1) != 0 )
         {
@@ -256,70 +251,70 @@ LABEL_11:
             (UNICODE_STRING *)(a1 + 72),
             SectionStrongImageReference,
             3);
-          v25 = MiActOnPatchInAllSessions(a2, a1, 0, (__int64)v32);
-          LODWORD(v30) = 1;
-          SectionStrongImageReference = v25;
-          if ( v25 < 0 )
+          v21 = MiActOnPatchInAllSessions(a2, a1, 0, (__int64)v28);
+          LODWORD(v26) = 1;
+          SectionStrongImageReference = v21;
+          if ( v21 < 0 )
           {
             goto LABEL_64;
           }
-          v8 = (_DWORD *)v32[3];
+          v8 = (_DWORD *)v28[3];
         }
 LABEL_45:
         if ( (*(_DWORD *)(a1 + 196) & 0x20) == 0 )
         {
           MiUpdatePatchInProgress(a2, a1, 0);
-          v37 = 1;
+          v33 = 1;
         }
-        v26 = VslApplyHotPatch(
-                *((_QWORD *)v23 + 7),
+        v22 = VslApplyHotPatch(
+                *((_QWORD *)v19 + 7),
                 *(_QWORD *)(a1 + 112),
                 *(_QWORD *)(a2 + 48),
                 a2,
                 *(_QWORD *)(a1 + 48),
                 a1,
-                v28,
+                v24,
                 0LL);
-        SectionStrongImageReference = v26;
-        if ( v26 >= 0 )
+        SectionStrongImageReference = v22;
+        if ( v22 >= 0 )
         {
-          if ( v32[6] )
+          if ( v28[6] )
           {
-            LODWORD(v32[7]) = 1;
-            MiInvokePatchCallback(a1, (__int64)&v32[6]);
-            v29 = 0;
+            LODWORD(v28[7]) = 1;
+            MiInvokePatchCallback(a1, (__int64)&v28[6]);
+            v25 = 0;
             if ( (a4 & 1) != 0 )
             {
-              MiActOnPatchInAllSessions(a2, a1, 3, (__int64)&v32[6]);
+              MiActOnPatchInAllSessions(a2, a1, 3, (__int64)&v28[6]);
             }
-            v8 = (_DWORD *)v32[3];
+            v8 = (_DWORD *)v28[3];
           }
           if ( v6 )
           {
             if ( (a4 & 1) != 0 )
             {
-              v33[11] = v6;
+              v29[11] = v6;
             }
             else
             {
               *(_QWORD *)(a2 + 136) = v6;
             }
-            MiFreeLoadedImportList(v34);
+            MiFreeLoadedImportList(v30);
             v6 = 0LL;
           }
           *(_QWORD *)(a2 + 280) = a1;
           if ( (*(_DWORD *)(a1 + 196) & 0x20) == 0 )
           {
             MiLinkHotPatchToBase(a2, a1, v8[2]);
-            v37 = 0;
+            v33 = 0;
           }
-          LODWORD(v30) = 0;
+          LODWORD(v26) = 0;
         }
-        else if ( v26 == -1073740628 )
+        else if ( v22 == -1073740628 )
         {
           KeBugCheckEx(0x1Au, 0x48501AuLL, *(_QWORD *)(a2 + 48), *(_QWORD *)(a1 + 48), 0LL);
         }
-        if ( v37 )
+        if ( v33 )
         {
           MiUpdatePatchInProgress(a2, a1, 1);
         }
@@ -327,24 +322,24 @@ LABEL_45:
     }
   }
 LABEL_64:
-  MiUnlockDriverPages(v35);
-  MiUnlockDriverPages(v36);
-  if ( v32[5] )
+  MiUnlockDriverPages(v31);
+  MiUnlockDriverPages(v32);
+  if ( v28[5] )
   {
-    ExFreePoolWithTag((PVOID)v32[5], 0);
+    ExFreePoolWithTag((PVOID)v28[5], 0);
   }
   if ( v6 )
   {
     MiFreeLoadedImportList(v6);
   }
-  if ( v29 )
+  if ( v25 )
   {
-    LODWORD(v32[7]) = 2;
-    MiInvokePatchCallback(a1, (__int64)&v32[6]);
+    LODWORD(v28[7]) = 2;
+    MiInvokePatchCallback(a1, (__int64)&v28[6]);
   }
-  if ( (_DWORD)v30 )
+  if ( (_DWORD)v26 )
   {
-    MiActOnPatchInAllSessions(a2, a1, 2, (__int64)v32);
+    MiActOnPatchInAllSessions(a2, a1, 2, (__int64)v28);
   }
   return (unsigned int)SectionStrongImageReference;
 }

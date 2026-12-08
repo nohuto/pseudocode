@@ -23,118 +23,116 @@ void __fastcall MiSynchronizeFastPageInsert(
         __int64 a5,
         __int64 a6)
 {
-  __int64 v9; // rdx
-  ULONG_PTR v10; // r9
+  ULONG_PTR v9; // r9
+  unsigned int v10; // r8d
   unsigned int v11; // r8d
-  unsigned int v12; // r8d
-  __int64 v13; // rdi
-  __int64 v14; // rbx
-  __int64 v15; // rsi
-  unsigned __int64 v16; // rcx
-  __int64 v17; // rcx
-  __int64 v18; // r12
-  unsigned int v19; // r13d
+  __int64 v12; // rdi
+  __int64 v13; // rbx
+  __int64 v14; // rsi
+  unsigned __int64 v15; // rcx
+  __int64 v16; // rcx
+  __int64 v17; // r12
+  unsigned int v18; // r13d
   unsigned int Number; // edi
-  __int64 v21; // r14
-  __int64 v22; // rbx
+  __int64 v20; // r14
+  __int64 v21; // rbx
+  unsigned int v22; // esi
   unsigned int v23; // esi
-  unsigned int v24; // esi
-  unsigned __int8 v25; // cl
-  __int64 v26; // r8
-  unsigned __int8 v27; // r10
-  __int64 v28; // rcx
-  int v29; // r11d
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  _DWORD *v32; // r9
-  __int64 v33; // r8
-  unsigned int v34; // ebx
-  int v35; // ebp
-  __int64 v36; // rsi
-  __int64 v37; // r14
+  unsigned __int8 v24; // cl
+  __int64 v25; // r8
+  unsigned __int8 v26; // r10
+  __int64 v27; // rcx
+  int v28; // r11d
+  __int64 v29; // rdx
+  __int64 v30; // rcx
+  _DWORD *v31; // r9
+  __int64 v32; // r8
+  unsigned int v33; // ebx
+  int v34; // ebp
+  __int64 v35; // rsi
+  __int64 v36; // r14
   int i; // ecx
-  int v39; // r10d
-  __int64 v40; // rbp
-  signed __int32 v41; // eax
-  signed __int32 v42; // ett
-  ULONG_PTR v43; // rsi
-  __int64 v44; // r9
-  __int64 v45; // r14
-  _QWORD *v46; // r10
+  int v38; // r10d
+  __int64 v39; // rbp
+  signed __int32 v40; // eax
+  signed __int32 v41; // ett
+  ULONG_PTR v42; // rsi
+  __int64 v43; // r9
+  __int64 v44; // r14
+  _QWORD *v45; // r10
   int k; // r11d
-  __int64 v48; // r8
-  __int64 v49; // rdx
-  __int64 v50; // rax
-  __int64 v51; // r8
-  ULONG_PTR v52; // rdi
-  __int64 v53; // rsi
-  __int64 v54; // r14
-  __int64 v55; // r13
-  int v56; // ecx
-  int v57; // r12d
-  __int64 v58; // r15
-  __int64 v59; // rbx
+  __int64 v47; // r8
+  __int64 v48; // rdx
+  __int64 v49; // rax
+  __int64 v50; // r8
+  ULONG_PTR v51; // rdi
+  __int64 v52; // rsi
+  __int64 v53; // r14
+  __int64 v54; // r13
+  int v55; // ecx
+  int v56; // r12d
+  __int64 v57; // r15
+  __int64 v58; // rbx
+  unsigned int v59; // ebp
   unsigned int v60; // ebp
-  unsigned int v61; // ebp
-  unsigned __int8 v62; // r11
-  unsigned __int8 v63; // r10
+  unsigned __int8 v61; // r11
+  unsigned __int8 v62; // r10
   int m; // r8d
-  __int64 v65; // r9
-  __int64 v66; // r10
+  __int64 v64; // r9
+  __int64 v65; // r10
   __int64 n; // rdx
-  __int64 v68; // rax
-  __int64 v69; // r8
-  __int64 v70; // r11
-  unsigned __int64 v71; // r8
-  __int64 v72; // rdx
+  __int64 v67; // rax
+  __int64 v68; // r8
+  __int64 v69; // r11
+  unsigned __int64 v70; // r8
+  __int64 v71; // rdx
   int j; // ecx
-  __int64 v74; // rax
-  __int64 v75; // r8
+  __int64 v73; // rax
+  __int64 v74; // r8
+  unsigned __int8 v75; // cl
   unsigned __int8 v76; // cl
-  unsigned __int8 v77; // cl
-  bool v78; // cf
-  __int64 v79; // rcx
-  int v80; // r10d
-  __int64 v81; // rdx
-  unsigned __int8 v82; // cl
-  unsigned __int8 v83; // [rsp+20h] [rbp-F8h]
-  unsigned int v84; // [rsp+24h] [rbp-F4h]
-  int v85; // [rsp+24h] [rbp-F4h]
-  int v86; // [rsp+28h] [rbp-F0h]
-  int v87; // [rsp+2Ch] [rbp-ECh]
-  int v88; // [rsp+34h] [rbp-E4h]
-  __int64 v89; // [rsp+38h] [rbp-E0h]
+  bool v77; // cf
+  __int64 v78; // rcx
+  int v79; // r10d
+  __int64 v80; // rdx
+  unsigned __int8 v81; // cl
+  unsigned __int8 v82; // [rsp+20h] [rbp-F8h]
+  unsigned int v83; // [rsp+24h] [rbp-F4h]
+  int v84; // [rsp+24h] [rbp-F4h]
+  int v85; // [rsp+28h] [rbp-F0h]
+  int v86; // [rsp+2Ch] [rbp-ECh]
+  int v87; // [rsp+34h] [rbp-E4h]
+  __int64 v88; // [rsp+38h] [rbp-E0h]
   ULONG_PTR BugCheckParameter2; // [rsp+40h] [rbp-D8h]
-  _DWORD *v91; // [rsp+48h] [rbp-D0h]
-  __int64 v92; // [rsp+48h] [rbp-D0h]
-  __int64 v93; // [rsp+50h] [rbp-C8h]
-  char v94; // [rsp+58h] [rbp-C0h]
-  __int64 v95; // [rsp+60h] [rbp-B8h]
-  __int64 v96; // [rsp+68h] [rbp-B0h]
-  __int64 v97; // [rsp+70h] [rbp-A8h]
-  __int64 v98; // [rsp+78h] [rbp-A0h]
-  __int64 v99; // [rsp+80h] [rbp-98h]
-  __int64 v100; // [rsp+88h] [rbp-90h]
-  __int64 v101; // [rsp+90h] [rbp-88h]
-  __int64 v102; // [rsp+98h] [rbp-80h]
-  _DWORD v103[10]; // [rsp+A0h] [rbp-78h]
-  __int128 v104; // [rsp+C8h] [rbp-50h]
+  _DWORD *v90; // [rsp+48h] [rbp-D0h]
+  __int64 v91; // [rsp+48h] [rbp-D0h]
+  __int64 v92; // [rsp+50h] [rbp-C8h]
+  char v93; // [rsp+58h] [rbp-C0h]
+  __int64 v94; // [rsp+60h] [rbp-B8h]
+  __int64 v95; // [rsp+68h] [rbp-B0h]
+  __int64 v96; // [rsp+70h] [rbp-A8h]
+  __int64 v97; // [rsp+78h] [rbp-A0h]
+  __int64 v98; // [rsp+80h] [rbp-98h]
+  __int64 v99; // [rsp+88h] [rbp-90h]
+  __int64 v100; // [rsp+90h] [rbp-88h]
+  __int64 v101; // [rsp+98h] [rbp-80h]
+  _DWORD v102[10]; // [rsp+A0h] [rbp-78h]
+  __int128 v103; // [rsp+C8h] [rbp-50h]
   void *retaddr; // [rsp+118h] [rbp+0h]
-  unsigned __int8 v107; // [rsp+130h] [rbp+18h]
-  unsigned __int8 v109; // [rsp+140h] [rbp+28h]
+  unsigned __int8 v106; // [rsp+130h] [rbp+18h]
+  unsigned __int8 v108; // [rsp+140h] [rbp+28h]
 
-  v104 = 0LL;
-  v9 = (unsigned __int128)((__int64)(a3 + 0x220000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64;
-  v10 = (__int64)(a3 + 0x220000000000LL) / 48;
-  BugCheckParameter2 = v10;
+  v103 = 0LL;
+  v9 = (__int64)(a3 + 0x220000000000LL) / 48;
+  BugCheckParameter2 = v9;
   if ( a5 )
   {
-    v18 = (a5 + 0x220000000000LL) / 48;
-    v87 = 1;
-    v19 = 1;
+    v17 = (a5 + 0x220000000000LL) / 48;
+    v86 = 1;
+    v18 = 1;
     goto LABEL_15;
   }
-  v11 = *(_DWORD *)(a3 + 32);
+  v10 = *(_DWORD *)(a3 + 32);
   if ( (*(_QWORD *)(a3 + 40) & 0x20000000000000LL) != 0 )
   {
     goto LABEL_187;
@@ -142,43 +140,43 @@ void __fastcall MiSynchronizeFastPageInsert(
   if ( (*(_DWORD *)(a3 + 32) & 0x8000000) == 0 )
   {
 LABEL_4:
-    v12 = HIBYTE(v11) & 7;
+    v11 = HIBYTE(v10) & 7;
     goto LABEL_5;
   }
-  if ( a3 < 0xFFFFDE0000000000uLL || a3 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL || MiIsDecayPfn(v10, v9) )
+  if ( a3 < 0xFFFFDE0000000000uLL || a3 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL || MiIsDecayPfn(v9) )
   {
 LABEL_187:
-    v12 = 5;
+    v11 = 5;
   }
   else
   {
-    if ( (v11 & 0x70000) == 0x60000 || (unsigned int)MiGetPfnSlabType(v70) != 9 )
+    if ( (v10 & 0x70000) == 0x60000 || (unsigned int)MiGetPfnSlabType(v69) != 9 )
     {
       goto LABEL_4;
     }
-    v12 = 5;
+    v11 = 5;
   }
 LABEL_5:
-  v13 = v12;
-  v14 = 0LL;
-  v15 = 88LL * v12;
-  while ( (unsigned int)v14 < 2 )
+  v12 = v11;
+  v13 = 0LL;
+  v14 = 88LL * v11;
+  while ( (unsigned int)v13 < 2 )
   {
-    v16 = *(_QWORD *)(a1 + ((unsigned __int64)(unsigned int)v14 << 6) + 8 * v13 + 16320);
-    if ( v16 >= 0x1000 )
+    v15 = *(_QWORD *)(a1 + ((unsigned __int64)(unsigned int)v13 << 6) + 8 * v12 + 16320);
+    if ( v15 >= 0x1000 )
     {
-      v78 = v16 < 0x2000;
-      v79 = a1 + 3680;
-      if ( !v78 )
+      v77 = v15 < 0x2000;
+      v78 = a1 + 3680;
+      if ( !v77 )
       {
-        ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v15 + v79));
+        ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v14 + v78));
 LABEL_10:
-        v17 = v13 + 8 * v14;
-        if ( *(_QWORD *)(a1 + 8 * v17 + 16320) >= 0x1000uLL )
+        v16 = v12 + 8 * v13;
+        if ( *(_QWORD *)(a1 + 8 * v16 + 16320) >= 0x1000uLL )
         {
-          *(_QWORD *)(a1 + 8 * v17 + 16320) = 0LL;
+          *(_QWORD *)(a1 + 8 * v16 + 16320) = 0LL;
           *(_BYTE *)(a6 + 2) = 1;
-          if ( (_DWORD)v14 )
+          if ( (_DWORD)v13 )
           {
             *(_BYTE *)(a6 + 2) = 2;
           }
@@ -186,24 +184,24 @@ LABEL_10:
         }
         return;
       }
-      if ( ExTryAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v15 + v79)) )
+      if ( ExTryAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v14 + v78)) )
       {
         goto LABEL_10;
       }
     }
-    v14 = (unsigned int)(v14 + 1);
+    v13 = (unsigned int)(v13 + 1);
   }
-  if ( (_DWORD)v14 != 2 )
+  if ( (_DWORD)v13 != 2 )
   {
     goto LABEL_10;
   }
-  v10 = BugCheckParameter2;
-  v18 = -1LL;
-  v19 = 64;
-  v87 = 1;
+  v9 = BugCheckParameter2;
+  v17 = -1LL;
+  v18 = 64;
+  v86 = 1;
 LABEL_15:
   Number = KeGetPcr()->Prcb.Number;
-  v96 = v18;
+  v95 = v17;
   if ( (unsigned int)KeNumberProcessors_0 >= 0x40 )
   {
     Number &= 0x3Fu;
@@ -212,433 +210,433 @@ LABEL_15:
   {
     Number *= 0x40 / (unsigned int)KeNumberProcessors_0;
   }
-  v86 = 0;
-  v21 = 48 * v10;
-  v102 = 48 * v10;
-  v84 = 0;
-  v88 = 0;
-  v95 = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(48 * v10 - 0x21FFFFFFFFD8LL) >> 43) & 0x3FFLL));
-  v22 = (unsigned int)MiPageToNode(v10);
+  v85 = 0;
+  v20 = 48 * v9;
+  v101 = 48 * v9;
+  v83 = 0;
+  v87 = 0;
+  v94 = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(48 * v9 - 0x21FFFFFFFFD8LL) >> 43) & 0x3FFLL));
+  v21 = (unsigned int)MiPageToNode(v9);
   if ( a5 )
   {
-    v24 = 5;
+    v23 = 5;
     goto LABEL_22;
   }
-  v23 = *(_DWORD *)(v21 - 0x21FFFFFFFFE0LL);
-  if ( (*(_QWORD *)(v21 - 0x21FFFFFFFFD8LL) & 0x20000000000000LL) != 0 )
+  v22 = *(_DWORD *)(v20 - 0x21FFFFFFFFE0LL);
+  if ( (*(_QWORD *)(v20 - 0x21FFFFFFFFD8LL) & 0x20000000000000LL) != 0 )
   {
     goto LABEL_188;
   }
-  if ( (*(_DWORD *)(v21 - 0x21FFFFFFFFE0LL) & 0x8000000) != 0 )
+  if ( (*(_DWORD *)(v20 - 0x21FFFFFFFFE0LL) & 0x8000000) != 0 )
   {
-    if ( (unsigned __int64)(v21 - 0x220000000000LL) >= 0xFFFFDE0000000000uLL
-      && v21 - 0x220000000000LL < (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-      && !MiIsDecayPfn(v21 / 48, (__int64)((unsigned __int128)(v21 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+    if ( (unsigned __int64)(v20 - 0x220000000000LL) >= 0xFFFFDE0000000000uLL
+      && v20 - 0x220000000000LL < (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
+      && !MiIsDecayPfn(v20 / 48) )
     {
-      if ( (v23 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v75) == 9 )
+      if ( (v22 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v74) == 9 )
       {
-        v24 = 5;
+        v23 = 5;
         goto LABEL_22;
       }
       goto LABEL_21;
     }
 LABEL_188:
-    v24 = 5;
+    v23 = 5;
     goto LABEL_22;
   }
 LABEL_21:
-  v24 = HIBYTE(v23) & 7;
+  v23 = HIBYTE(v22) & 7;
 LABEL_22:
   if ( qword_140E2DAA8 )
   {
-    v25 = *((_BYTE *)MiSearchChannelTable(BugCheckParameter2) + 12);
+    v24 = *((_BYTE *)MiSearchChannelTable(BugCheckParameter2) + 12);
   }
   else
   {
-    v25 = 0;
+    v24 = 0;
   }
-  v26 = 56320 * v22 + *(_QWORD *)(v95 + 16);
-  v83 = v25;
-  v99 = v22;
-  v98 = 56320 * v22;
+  v25 = 56320 * v21 + *(_QWORD *)(v94 + 16);
+  v82 = v24;
+  v98 = v21;
+  v97 = 56320 * v21;
   if ( a4 < 9 )
   {
     if ( a4 == 8 )
     {
-      v27 = *(_BYTE *)(qword_140E3D480 + 2 * ((unsigned __int64)(v21 / 48) >> 9) + 1) & 0x7F;
+      v26 = *(_BYTE *)(qword_140E3D480 + 2 * ((unsigned __int64)(v20 / 48) >> 9) + 1) & 0x7F;
     }
     else
     {
-      v27 = 0;
+      v26 = 0;
     }
-    v26 = 704LL * v27 + *(_QWORD *)(232LL * a4 + v26 + 14824);
-    v28 = 88LL * v24;
+    v25 = 704LL * v26 + *(_QWORD *)(232LL * a4 + v25 + 14824);
+    v27 = 88LL * v23;
   }
   else
   {
-    v27 = BYTE8(v104);
-    v28 = 88 * (v24 | (8LL * v25)) + 4160;
+    v26 = BYTE8(v103);
+    v27 = 88 * (v23 | (8LL * v24)) + 4160;
   }
-  v29 = 0;
-  v30 = a6 + 24;
-  v31 = v26 + v28;
-  v97 = v95 + ((unsigned __int64)v24 << 9);
-  v32 = (_DWORD *)(a2 + 32);
-  v107 = v27;
-  v33 = v97 + 12224;
-  v89 = v97 + 12224;
-  v93 = v24;
-  v100 = a2 + 40;
-  v34 = 0;
-  v91 = (_DWORD *)(a2 + 32);
-  v101 = v31 + 40;
-  v94 = Number - 1;
+  v28 = 0;
+  v29 = a6 + 24;
+  v30 = v25 + v27;
+  v96 = v94 + ((unsigned __int64)v23 << 9);
+  v31 = (_DWORD *)(a2 + 32);
+  v106 = v26;
+  v32 = v96 + 12224;
+  v88 = v96 + 12224;
+  v92 = v23;
+  v99 = a2 + 40;
+  v33 = 0;
+  v90 = (_DWORD *)(a2 + 32);
+  v100 = v30 + 40;
+  v93 = Number - 1;
   while ( 1 )
   {
-    v35 = v86;
-    if ( v34 >= v19 )
+    v34 = v85;
+    if ( v33 >= v18 )
     {
       break;
     }
-    if ( v18 == -1 || v86 )
+    if ( v17 == -1 || v85 )
     {
-      v37 = *(_QWORD *)(v33 + 8LL * Number);
-      if ( v37 != -1 )
+      v36 = *(_QWORD *)(v32 + 8LL * Number);
+      if ( v36 != -1 )
       {
-        v36 = 48 * v37 - 0x220000000000LL;
+        v35 = 48 * v36 - 0x220000000000LL;
         goto LABEL_31;
       }
-      ++v84;
-      ++v34;
-      v32 = v91;
+      ++v83;
+      ++v33;
+      v31 = v90;
       Number = ((_BYTE)Number + 1) & 0x3F;
     }
     else
     {
-      v36 = a5;
-      v37 = v18;
+      v35 = a5;
+      v36 = v17;
 LABEL_31:
       for ( i = 0; i < 4; ++i )
       {
-        if ( *(_BYTE *)(a6 + 24LL * i + 24) && v36 == *(_QWORD *)(a6 + 24LL * i + 16) )
+        if ( *(_BYTE *)(a6 + 24LL * i + 24) && v35 == *(_QWORD *)(a6 + 24LL * i + 16) )
         {
-          v39 = v88;
+          v38 = v87;
           goto LABEL_36;
         }
       }
-      if ( _interlockedbittestandset64((volatile signed __int32 *)(v36 + 24), 0x3FuLL) )
+      if ( _interlockedbittestandset64((volatile signed __int32 *)(v35 + 24), 0x3FuLL) )
       {
 LABEL_50:
-        v30 = a6 + 24;
+        v29 = a6 + 24;
 LABEL_51:
-        v32 = v91;
-        ++v34;
+        v31 = v90;
+        ++v33;
         Number = ((_BYTE)Number + 1) & 0x3F;
         continue;
       }
-      if ( v18 != -1 && !v86 && (*(_DWORD *)(v36 + 32) & 0x8000000) == 0 )
+      if ( v17 != -1 && !v85 && (*(_DWORD *)(v35 + 32) & 0x8000000) == 0 )
       {
-        _InterlockedAnd64((volatile signed __int64 *)(v36 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-        v43 = BugCheckParameter2;
-        ++v34;
+        _InterlockedAnd64((volatile signed __int64 *)(v35 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+        v42 = BugCheckParameter2;
+        ++v33;
 LABEL_136:
-        v30 = a6 + 24;
+        v29 = a6 + 24;
         goto LABEL_78;
       }
-      v39 = v88;
-      *(_BYTE *)(a6 + 24LL * v88 + 24) = 1;
+      v38 = v87;
+      *(_BYTE *)(a6 + 24LL * v87 + 24) = 1;
 LABEL_36:
-      v40 = 3LL * v39;
-      *(_QWORD *)(a6 + 8 * v40 + 8) = v37;
-      *(_QWORD *)(a6 + 8 * v40 + 16) = v36;
-      if ( !v29 )
+      v39 = 3LL * v38;
+      *(_QWORD *)(a6 + 8 * v39 + 8) = v36;
+      *(_QWORD *)(a6 + 8 * v39 + 16) = v35;
+      if ( !v28 )
       {
         if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
         {
-          _m_prefetchw(v32);
-          v41 = *v32 & 0x7FFFFFFF;
+          _m_prefetchw(v31);
+          v40 = *v31 & 0x7FFFFFFF;
           while ( 1 )
           {
-            v42 = v41;
-            v41 = _InterlockedCompareExchange(v32, v41 + 1, v41);
-            if ( v42 == v41 )
+            v41 = v40;
+            v40 = _InterlockedCompareExchange(v31, v40 + 1, v40);
+            if ( v41 == v40 )
             {
               break;
             }
-            if ( v41 < 0 )
+            if ( v40 < 0 )
             {
-              ExpWaitForSpinLockSharedAndAcquire(v32, 0xFFu);
+              ExpWaitForSpinLockSharedAndAcquire(v31, 0xFFu);
               goto LABEL_142;
             }
           }
         }
         else
         {
-          ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v32, 0xFFu);
+          ExpAcquireSpinLockSharedAtDpcLevelInstrumented(v31, 0xFFu);
 LABEL_142:
-          v39 = v88;
-          v33 = v89;
+          v38 = v87;
+          v32 = v88;
         }
-        v29 = 1;
+        v28 = 1;
       }
-      if ( v18 != -1 && !v86 )
+      if ( v17 != -1 && !v85 )
       {
         goto LABEL_168;
       }
-      if ( *(_QWORD *)(v33 + 8LL * Number) != v37 )
+      if ( *(_QWORD *)(v32 + 8LL * Number) != v36 )
       {
-        if ( *(_BYTE *)(a6 + 8 * v40 + 24) )
+        if ( *(_BYTE *)(a6 + 8 * v39 + 24) )
         {
-          _InterlockedAnd64((volatile signed __int64 *)(v36 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-          *(_BYTE *)(a6 + 8 * v40 + 24) = 0;
+          _InterlockedAnd64((volatile signed __int64 *)(v35 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+          *(_BYTE *)(a6 + 8 * v39 + 24) = 0;
         }
-        v32 = v91;
-        v30 = a6 + 24;
+        v31 = v90;
+        v29 = a6 + 24;
         Number &= 0x3Fu;
         continue;
       }
-      if ( v18 == -1 || v86 )
+      if ( v17 == -1 || v85 )
       {
-        if ( v39 )
+        if ( v38 )
         {
-          v71 = (8LL * (*(_DWORD *)(v36 + 36) & 0xFFE00000)) | (((*(_QWORD *)v36 >> 20) | *(_QWORD *)(v36 + 40) & 0xF80000000000000uLL) >> 20);
+          v70 = (8LL * (*(_DWORD *)(v35 + 36) & 0xFFE00000)) | (((*(_QWORD *)v35 >> 20) | *(_QWORD *)(v35 + 40) & 0xF80000000000000uLL) >> 20);
         }
         else
         {
-          v71 = *(_QWORD *)v36 & 0xFFFFFFFFFFLL;
+          v70 = *(_QWORD *)v35 & 0xFFFFFFFFFFLL;
         }
       }
       else
       {
 LABEL_168:
-        v71 = *(_QWORD *)(v36 + 40) & 0xFFFFFFFFFFLL;
+        v70 = *(_QWORD *)(v35 + 40) & 0xFFFFFFFFFFLL;
       }
-      if ( v71 == 0x3FFFFFFFFFLL )
+      if ( v70 == 0x3FFFFFFFFFLL )
       {
-        v72 = v100;
-        if ( v39 )
+        v71 = v99;
+        if ( v38 )
         {
-          v72 = v101;
+          v71 = v100;
         }
       }
       else
       {
-        v72 = 48 * v71 - 0x220000000000LL;
+        v71 = 48 * v70 - 0x220000000000LL;
       }
       for ( j = 0; j < 4; ++j )
       {
-        if ( *(_BYTE *)(a6 + 24LL * j + 24) && v72 == *(_QWORD *)(a6 + 24LL * j + 16) )
+        if ( *(_BYTE *)(a6 + 24LL * j + 24) && v71 == *(_QWORD *)(a6 + 24LL * j + 16) )
         {
           goto LABEL_175;
         }
       }
-      if ( !_interlockedbittestandset64((volatile signed __int32 *)(v72 + 24), 0x3FuLL) )
+      if ( !_interlockedbittestandset64((volatile signed __int32 *)(v71 + 24), 0x3FuLL) )
       {
-        *(_BYTE *)(a6 + 24 * (v39 + 1LL) + 24) = 1;
+        *(_BYTE *)(a6 + 24 * (v38 + 1LL) + 24) = 1;
 LABEL_175:
-        v35 = v86;
-        v43 = BugCheckParameter2;
-        v103[v86] = Number;
-        v74 = 3LL * (v39 + 1);
-        *(_QWORD *)(a6 + 8 * v74 + 8) = v71;
-        *(_QWORD *)(a6 + 8 * v74 + 16) = v72;
-        if ( v86 || MiIsDecayPfn(BugCheckParameter2, v72) )
+        v34 = v85;
+        v42 = BugCheckParameter2;
+        v102[v85] = Number;
+        v73 = 3LL * (v38 + 1);
+        *(_QWORD *)(a6 + 8 * v73 + 8) = v70;
+        *(_QWORD *)(a6 + 8 * v73 + 16) = v71;
+        if ( v85 || MiIsDecayPfn(BugCheckParameter2) )
         {
-          v32 = v91;
+          v31 = v90;
           goto LABEL_136;
         }
-        v88 = v80 + 2;
-        v86 = 1;
-        v81 = *(_QWORD *)(v95 + 16);
+        v87 = v79 + 2;
+        v85 = 1;
+        v80 = *(_QWORD *)(v94 + 16);
         if ( a4 < 9 )
         {
-          v82 = 0;
+          v81 = 0;
           if ( a4 == 8 )
           {
-            v82 = v107;
+            v81 = v106;
           }
-          v33 = *(_QWORD *)(v98 + 232LL * a4 + v81 + 14816) + ((v93 | (8LL * v82)) << 9);
+          v32 = *(_QWORD *)(v97 + 232LL * a4 + v80 + 14816) + ((v92 | (8LL * v81)) << 9);
         }
         else
         {
-          v33 = v81 + (((v93 | (8LL * v83)) + 110 * v99) << 9) + 5568;
+          v32 = v80 + (((v92 | (8LL * v82)) + 110 * v98) << 9) + 5568;
         }
-        LOBYTE(Number) = v94;
-        v34 = -1;
-        v89 = v33;
-        v19 = 64;
-        v84 = 0;
+        LOBYTE(Number) = v93;
+        v33 = -1;
+        v88 = v32;
+        v18 = 64;
+        v83 = 0;
         goto LABEL_50;
       }
-      v30 = a6 + 24;
-      v33 = v89;
-      if ( !*(_BYTE *)(a6 + 8 * v40 + 24) )
+      v29 = a6 + 24;
+      v32 = v88;
+      if ( !*(_BYTE *)(a6 + 8 * v39 + 24) )
       {
         goto LABEL_51;
       }
-      _InterlockedAnd64((volatile signed __int64 *)(v36 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      v32 = v91;
-      ++v34;
-      *(_BYTE *)(a6 + 8 * v40 + 24) = 0;
+      _InterlockedAnd64((volatile signed __int64 *)(v35 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+      v31 = v90;
+      ++v33;
+      *(_BYTE *)(a6 + 8 * v39 + 24) = 0;
       Number = ((_BYTE)Number + 1) & 0x3F;
     }
   }
-  v43 = BugCheckParameter2;
+  v42 = BugCheckParameter2;
 LABEL_78:
-  if ( v34 != 64 && (v34 != 1 || v18 == -1 || v35) )
+  if ( v33 != 64 && (v33 != 1 || v17 == -1 || v34) )
   {
-    v44 = 0LL;
+    v43 = 0LL;
     *(_BYTE *)a6 = 1;
-    v85 = 0;
-    v45 = v93;
-    v46 = (_QWORD *)(v102 - 0x21FFFFFFFFF0LL);
-    for ( k = 1; ; v87 = k )
+    v84 = 0;
+    v44 = v92;
+    v45 = (_QWORD *)(v101 - 0x21FFFFFFFFF0LL);
+    for ( k = 1; ; v86 = k )
     {
-      if ( (unsigned int)v44 >= 2 )
+      if ( (unsigned int)v43 >= 2 )
       {
         return;
       }
-      if ( v18 == -1 || k != 1 )
+      if ( v17 == -1 || k != 1 )
       {
         break;
       }
 LABEL_118:
-      v43 = BugCheckParameter2;
-      v44 = (unsigned int)(v44 + 1);
+      v42 = BugCheckParameter2;
+      v43 = (unsigned int)(v43 + 1);
       ++k;
-      v85 = v44;
+      v84 = v43;
     }
     if ( k )
     {
       if ( k == 1 )
       {
-        v49 = v97 + 12224;
+        v48 = v96 + 12224;
       }
       else
       {
-        v48 = *(_QWORD *)(v95 + 16);
+        v47 = *(_QWORD *)(v94 + 16);
         if ( a4 < 9 )
         {
-          v77 = 0;
+          v76 = 0;
           if ( a4 == 8 )
           {
-            v77 = v107;
+            v76 = v106;
           }
-          v49 = *(_QWORD *)(v98 + 232LL * a4 + v48 + 14816) + ((v45 | (8LL * v77)) << 9);
+          v48 = *(_QWORD *)(v97 + 232LL * a4 + v47 + 14816) + ((v44 | (8LL * v76)) << 9);
         }
         else
         {
-          v49 = v48 + (((v45 | (8LL * v83)) + 110 * v99) << 9) + 5568;
+          v48 = v47 + (((v44 | (8LL * v82)) + 110 * v98) << 9) + 5568;
         }
       }
     }
     else
     {
-      v49 = v97 + 8128;
+      v48 = v96 + 8128;
     }
-    v50 = (unsigned int)v103[v44];
-    v51 = (unsigned int)v44;
-    v92 = (unsigned int)v44;
-    v52 = *(_QWORD *)(v49 + 8 * v50);
-    *(_QWORD *)(v49 + 8 * v50) = v43;
-    if ( v52 == -1LL || v52 >= qword_140E34B70 && v52 < qword_140E34B70 + 2048 )
+    v49 = (unsigned int)v102[v43];
+    v50 = (unsigned int)v43;
+    v91 = (unsigned int)v43;
+    v51 = *(_QWORD *)(v48 + 8 * v49);
+    *(_QWORD *)(v48 + 8 * v49) = v42;
+    if ( v51 == -1LL || v51 >= qword_140E34B70 && v51 < qword_140E34B70 + 2048 )
     {
 LABEL_116:
       if ( BugCheckParameter2 != -1LL
         && (BugCheckParameter2 < qword_140E34B70 || BugCheckParameter2 >= qword_140E34B70 + 2048) )
       {
-        v68 = 8LL;
-        if ( (*v46 & 0x400LL) == 0 )
+        v67 = 8LL;
+        if ( (*v45 & 0x400LL) == 0 )
         {
-          v68 = 0x10000000LL;
+          v67 = 0x10000000LL;
         }
-        *v46 |= v68;
+        *v45 |= v67;
       }
-      v45 = v93;
-      _InterlockedIncrement64((volatile signed __int64 *)(a1 + 8 * (v93 | (8 * v51 + 2040))));
-      if ( k == 1 && MiIsDecayPfn(BugCheckParameter2, BugCheckParameter2) )
+      v44 = v92;
+      _InterlockedIncrement64((volatile signed __int64 *)(a1 + 8 * (v92 | (8 * v50 + 2040))));
+      if ( k == 1 && MiIsDecayPfn(BugCheckParameter2) )
       {
         return;
       }
       goto LABEL_118;
     }
-    v104 = 0LL;
-    v53 = 48 * v52;
-    v54 = *(_QWORD *)(48 * v52 - 0x21FFFFFFFFF0LL);
-    v55 = -9LL;
-    if ( (v54 & 0x400) == 0 )
+    v103 = 0LL;
+    v52 = 48 * v51;
+    v53 = *(_QWORD *)(48 * v51 - 0x21FFFFFFFFF0LL);
+    v54 = -9LL;
+    if ( (v53 & 0x400) == 0 )
     {
-      v55 = -268435457LL;
+      v54 = -268435457LL;
     }
-    if ( v52 < qword_140E34B70 || v52 >= qword_140E34B70 + 2048 )
+    if ( v51 < qword_140E34B70 || v51 >= qword_140E34B70 + 2048 )
     {
       if ( byte_140E3C0E6 )
       {
-        v56 = *(unsigned __int8 *)(qword_140E3D480 + 2 * ((unsigned __int64)(v53 / 48) >> 9));
-        if ( (_BYTE)v56 )
+        v55 = *(unsigned __int8 *)(qword_140E3D480 + 2 * ((unsigned __int64)(v52 / 48) >> 9));
+        if ( (_BYTE)v55 )
         {
-          v57 = v56 - 1;
+          v56 = v55 - 1;
         }
         else
         {
-          v57 = 9;
+          v56 = 9;
         }
       }
       else
       {
-        v57 = 9;
+        v56 = 9;
       }
     }
     else
     {
-      v57 = 9;
+      v56 = 9;
     }
-    v58 = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v53 - 0x21FFFFFFFFD8LL) >> 43) & 0x3FFLL));
-    v59 = (unsigned int)MiPageToNode(v52);
-    v60 = *(_DWORD *)(v53 - 0x21FFFFFFFFE0LL);
-    if ( (*(_QWORD *)(v53 - 0x21FFFFFFFFD8LL) & 0x20000000000000LL) == 0 )
+    v57 = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v52 - 0x21FFFFFFFFD8LL) >> 43) & 0x3FFLL));
+    v58 = (unsigned int)MiPageToNode(v51);
+    v59 = *(_DWORD *)(v52 - 0x21FFFFFFFFE0LL);
+    if ( (*(_QWORD *)(v52 - 0x21FFFFFFFFD8LL) & 0x20000000000000LL) == 0 )
     {
-      if ( (*(_DWORD *)(v53 - 0x21FFFFFFFFE0LL) & 0x8000000) == 0 )
+      if ( (*(_DWORD *)(v52 - 0x21FFFFFFFFE0LL) & 0x8000000) == 0 )
       {
         goto LABEL_97;
       }
-      if ( (unsigned __int64)(v53 - 0x220000000000LL) >= 0xFFFFDE0000000000uLL
-        && v53 - 0x220000000000LL < (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-        && !MiIsDecayPfn(v53 / 48, (__int64)((unsigned __int128)(v53 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+      if ( (unsigned __int64)(v52 - 0x220000000000LL) >= 0xFFFFDE0000000000uLL
+        && v52 - 0x220000000000LL < (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
+        && !MiIsDecayPfn(v52 / 48) )
       {
-        if ( (v60 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v69) == 9 )
+        if ( (v59 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v68) == 9 )
         {
-          v61 = 5;
+          v60 = 5;
           goto LABEL_98;
         }
 LABEL_97:
-        v61 = HIBYTE(v60) & 7;
+        v60 = HIBYTE(v59) & 7;
 LABEL_98:
         if ( qword_140E2DAA8 )
         {
-          v62 = *((_BYTE *)MiSearchChannelTable(v52) + 12);
+          v61 = *((_BYTE *)MiSearchChannelTable(v51) + 12);
         }
         else
         {
-          v62 = 0;
+          v61 = 0;
         }
-        if ( v57 < 9 )
+        if ( v56 < 9 )
         {
-          if ( v57 == 8 )
+          if ( v56 == 8 )
           {
-            v63 = *(_BYTE *)(qword_140E3D480 + 2 * ((unsigned __int64)(v53 / 48) >> 9) + 1) & 0x7F;
+            v62 = *(_BYTE *)(qword_140E3D480 + 2 * ((unsigned __int64)(v52 / 48) >> 9) + 1) & 0x7F;
           }
           else
           {
-            v63 = 0;
+            v62 = 0;
           }
         }
         else
         {
-          v63 = BYTE8(v104);
+          v62 = BYTE8(v103);
         }
-        v109 = v63;
-        if ( v87 != 3 )
+        v108 = v62;
+        if ( v86 != 3 )
         {
           for ( m = 0; m < 3; ++m )
           {
@@ -646,68 +644,68 @@ LABEL_98:
             {
               if ( m == 1 )
               {
-                v66 = v58 + ((unsigned __int64)v61 << 9) + 12224;
+                v65 = v57 + ((unsigned __int64)v60 << 9) + 12224;
               }
               else
               {
-                v65 = *(_QWORD *)(v58 + 16);
-                if ( v57 < 9 )
+                v64 = *(_QWORD *)(v57 + 16);
+                if ( v56 < 9 )
                 {
-                  v76 = 0;
-                  if ( v57 == 8 )
+                  v75 = 0;
+                  if ( v56 == 8 )
                   {
-                    v76 = v63;
+                    v75 = v62;
                   }
-                  v66 = *(_QWORD *)(56320 * v59 + v65 + 232LL * v57 + 14816) + ((v61 | (8LL * v76)) << 9);
+                  v65 = *(_QWORD *)(56320 * v58 + v64 + 232LL * v56 + 14816) + ((v60 | (8LL * v75)) << 9);
                 }
                 else
                 {
-                  v66 = v65 + ((110 * v59 + (v61 | (8LL * v62))) << 9) + 5568;
+                  v65 = v64 + ((110 * v58 + (v60 | (8LL * v61))) << 9) + 5568;
                 }
               }
             }
             else
             {
-              v66 = v58 + ((unsigned __int64)v61 << 9) + 8128;
+              v65 = v57 + ((unsigned __int64)v60 << 9) + 8128;
             }
-            if ( m != v87 )
+            if ( m != v86 )
             {
               for ( n = 0LL; (unsigned int)n < 0x40; n = (unsigned int)(n + 1) )
               {
-                if ( v52 == *(_QWORD *)(v66 + 8 * n) )
+                if ( v51 == *(_QWORD *)(v65 + 8 * n) )
                 {
                   goto LABEL_115;
                 }
               }
             }
-            v63 = v109;
+            v62 = v108;
           }
         }
-        *(_QWORD *)(v53 - 0x21FFFFFFFFF0LL) = v55 & v54;
+        *(_QWORD *)(v52 - 0x21FFFFFFFFF0LL) = v54 & v53;
 LABEL_115:
-        k = v87;
-        v18 = v96;
-        v46 = (_QWORD *)(v102 - 0x21FFFFFFFFF0LL);
-        v51 = v92;
-        LODWORD(v44) = v85;
+        k = v86;
+        v17 = v95;
+        v45 = (_QWORD *)(v101 - 0x21FFFFFFFFF0LL);
+        v50 = v91;
+        LODWORD(v43) = v84;
         goto LABEL_116;
       }
     }
-    v61 = 5;
+    v60 = 5;
     goto LABEL_98;
   }
-  if ( v29 )
+  if ( v28 )
   {
     *(_BYTE *)a6 = 1;
-    if ( *(_BYTE *)v30 )
+    if ( *(_BYTE *)v29 )
     {
       _InterlockedAnd64((volatile signed __int64 *)(*(_QWORD *)(a6 + 16) + 24LL), 0x7FFFFFFFFFFFFFFFuLL);
-      *(_BYTE *)v30 = 0;
+      *(_BYTE *)v29 = 0;
     }
-    if ( *(_BYTE *)(v30 + 24) )
+    if ( *(_BYTE *)(v29 + 24) )
     {
-      _InterlockedAnd64((volatile signed __int64 *)(*(_QWORD *)(v30 + 16) + 24LL), 0x7FFFFFFFFFFFFFFFuLL);
-      *(_BYTE *)(v30 + 24) = 0;
+      _InterlockedAnd64((volatile signed __int64 *)(*(_QWORD *)(v29 + 16) + 24LL), 0x7FFFFFFFFFFFFFFFuLL);
+      *(_BYTE *)(v29 + 24) = 0;
     }
     if ( *(_BYTE *)(a6 + 72) )
     {
@@ -721,24 +719,24 @@ LABEL_115:
     }
     if ( (BYTE6(PerfGlobalGroupMask) & 1) == 0 || PopHibernateInProgress )
     {
-      _InterlockedAnd(v32, 0xBFFFFFFF);
-      _InterlockedDecrement(v32);
+      _InterlockedAnd(v31, 0xBFFFFFFF);
+      _InterlockedDecrement(v31);
     }
     else
     {
-      ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v32, retaddr);
-      v32 = v91;
+      ExpReleaseSpinLockSharedFromDpcLevelInstrumented(v31, retaddr);
+      v31 = v90;
     }
     *(_BYTE *)a6 = 0;
   }
-  if ( v34 != 1 || v18 == -1 || v35 )
+  if ( v33 != 1 || v17 == -1 || v34 )
   {
     *(_BYTE *)(a6 + 2) = 1;
-    if ( v35 )
+    if ( v34 )
     {
       *(_BYTE *)(a6 + 2) = 2;
     }
-    if ( v84 >= 0x20 )
+    if ( v83 >= 0x20 )
     {
       *(_BYTE *)(a6 + 1) = 1;
     }
@@ -747,5 +745,5 @@ LABEL_115:
   {
     *(_BYTE *)(a6 + 2) = 3;
   }
-  ExAcquireSpinLockExclusiveAtDpcLevel(v32);
+  ExAcquireSpinLockExclusiveAtDpcLevel(v31);
 }

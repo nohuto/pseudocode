@@ -25,16 +25,15 @@ void __fastcall xxxDoSysExpunge(__int64 a1)
   int v13; // edi
   unsigned int DLT; // eax
   __int64 DomainLockRef; // rax
-  __int64 v17; // rdx
-  int v18; // esi
-  char *v19; // rdi
-  tagDomLock *v20; // rcx
-  __int64 v21; // [rsp+20h] [rbp-68h]
-  char v22; // [rsp+28h] [rbp-60h] BYREF
-  __int64 v23; // [rsp+30h] [rbp-58h]
-  char v24; // [rsp+38h] [rbp-50h]
-  __int64 v25; // [rsp+40h] [rbp-48h]
-  char v26; // [rsp+48h] [rbp-40h]
+  int v17; // esi
+  char *v18; // rdi
+  tagDomLock *v19; // rcx
+  __int64 v20; // [rsp+20h] [rbp-68h]
+  char v21; // [rsp+28h] [rbp-60h] BYREF
+  __int64 v22; // [rsp+30h] [rbp-58h]
+  char v23; // [rsp+38h] [rbp-50h]
+  __int64 v24; // [rsp+40h] [rbp-48h]
+  char v25; // [rsp+48h] [rbp-40h]
 
   LockRefactorStagingAssertOwned((PERESOURCE *)gDomainClientLibLock);
   v2 = 0;
@@ -70,42 +69,42 @@ void __fastcall xxxDoSysExpunge(__int64 a1)
               gdwSysExpungeMask &= v13;
               *(_WORD *)((char *)&aatomSysLoaded + v4) = 0;
             }
-            DLT = DLT_CLIENTLIB::getDLT(v10, v9, v11, v12, v21);
+            DLT = DLT_CLIENTLIB::getDLT(v10, v9, v11, v12, v20);
             DomainLockRef = GetDomainLockRef(DLT);
-            v23 = gDomainDummyLock;
-            v21 = DomainLockRef;
-            v22 = 1;
-            v24 = 0;
-            v25 = 0LL;
-            v26 = 0;
+            v22 = gDomainDummyLock;
+            v20 = DomainLockRef;
+            v21 = 1;
+            v23 = 0;
+            v24 = 0LL;
+            v25 = 0;
             if ( DomainLockRef )
             {
               tagDomLock::UnLockExclusive(DomainLockRef);
             }
-            v26 = 1;
-            ClientFreeLibrary(v8, v17);
-            if ( v26 )
+            v25 = 1;
+            ClientFreeLibrary(v8);
+            if ( v25 )
             {
-              v18 = 0;
-              v19 = &v22;
+              v17 = 0;
+              v18 = &v21;
               do
               {
-                v20 = (tagDomLock *)*((_QWORD *)v19 - 1);
-                if ( v20 )
+                v19 = (tagDomLock *)*((_QWORD *)v18 - 1);
+                if ( v19 )
                 {
-                  if ( *v19 )
+                  if ( *v18 )
                   {
-                    tagDomLock::LockExclusive(v20);
+                    tagDomLock::LockExclusive(v19);
                   }
                   else
                   {
-                    tagDomLock::LockShared(v20);
+                    tagDomLock::LockShared(v19);
                   }
                 }
-                ++v18;
-                v19 += 16;
+                ++v17;
+                v18 += 16;
               }
-              while ( !v18 );
+              while ( !v17 );
             }
           }
         }

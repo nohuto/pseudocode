@@ -127,7 +127,7 @@ __int64 __fastcall NtUserShellMigrateWindow(__int64 a1, __int64 a2, unsigned int
       v35 = 85;
       goto LABEL_18;
     }
-    if ( IsHungWindow(v17) )
+    if ( IsHungWindow(v17, v21) )
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0

@@ -29,62 +29,58 @@
  *     EditionUpdateRawMouseMode
  */
 
-int __fastcall SetWakeBit(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+int __fastcall SetWakeBit(__int64 a1, __int64 a2)
 {
-  unsigned int v4; // esi
-  __int64 v6; // rax
-  __int64 *v7; // rdi
-  __int64 v8; // rdx
+  unsigned int v2; // esi
+  __int64 v4; // rax
+  __int64 *v5; // rdi
+  __int64 v6; // rdx
   __int64 UserSessionState; // rdi
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rcx
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
+  __int64 v8; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
 
-  v4 = a2;
-  LODWORD(v6) = _InterlockedCompareExchange((volatile signed __int32 *)(a1 + 520), 0, 0);
-  if ( (v6 & 1) == 0 )
+  v2 = a2;
+  LODWORD(v4) = _InterlockedCompareExchange((volatile signed __int32 *)(a1 + 520), 0, 0);
+  if ( (v4 & 1) == 0 )
   {
-    v7 = (__int64 *)(a1 + 464);
+    v5 = (__int64 *)(a1 + 464);
     if ( (a2 & 6) != 0 )
     {
-      *(_QWORD *)(*v7 + 112) = a1;
-      EditionUpdateRawMouseMode(*v7, a2, a3, a4);
+      *(_QWORD *)(*v5 + 112) = a1;
+      EditionUpdateRawMouseMode(*v5, a2);
     }
-    if ( (v4 & 2) != 0 )
+    if ( (v2 & 2) != 0 )
     {
-      CaptureLogicalCursorPosToQMouseMove(*v7);
+      CaptureLogicalCursorPosToQMouseMove(*v5);
     }
-    if ( (v4 & 0x401) != 0 )
+    if ( (v2 & 0x401) != 0 )
     {
-      *(_QWORD *)(*v7 + 120) = a1;
+      *(_QWORD *)(*v5 + 120) = a1;
     }
-    _InterlockedOr((volatile signed __int32 *)(*(_QWORD *)(a1 + 480) + 8LL), v4);
-    _InterlockedOr((volatile signed __int32 *)(*(_QWORD *)(a1 + 480) + 4LL), v4);
-    UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-    if ( (v4 & 0x1C07) != 0 )
+    _InterlockedOr((volatile signed __int32 *)(*(_QWORD *)(a1 + 480) + 8LL), v2);
+    _InterlockedOr((volatile signed __int32 *)(*(_QWORD *)(a1 + 480) + 4LL), v2);
+    UserSessionState = W32GetUserSessionState(a1, a2);
+    if ( (v2 & 0x1C07) != 0 )
     {
-      v12 = *(_QWORD *)(a1 + 456);
-      if ( (*(_DWORD *)(v12 + 12) & 0x400000) != 0 )
+      v8 = *(_QWORD *)(a1 + 456);
+      if ( (*(_DWORD *)(v8 + 12) & 0x400000) != 0 )
       {
-        if ( (v4 & 2) == 0
-          || (v14 = *(_QWORD *)(W32GetUserSessionState(v12, v8, v10, v11) + 21040),
-              *(_DWORD *)(v14 + 4960) != *(_DWORD *)(UserSessionState + 37392))
-          || *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v14, v13, v15, v16) + 21040) + 4964LL) != *(_DWORD *)(UserSessionState + 37396) )
+        if ( (v2 & 2) == 0
+          || (v10 = *(_QWORD *)(W32GetUserSessionState(v8, v6) + 21040),
+              *(_DWORD *)(v10 + 4960) != *(_DWORD *)(UserSessionState + 37392))
+          || *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v10, v9) + 21040) + 4964LL) != *(_DWORD *)(UserSessionState + 37396) )
         {
           *(_DWORD *)(*(_QWORD *)(a1 + 456) + 12LL) &= ~0x400000u;
           ForegroundBoost::SetForegroundPriority(a1, 1LL, 8LL);
         }
       }
     }
-    v6 = *(_QWORD *)(a1 + 480);
-    if ( (*(_DWORD *)(v6 + 16) & v4) != 0 )
+    v4 = *(_QWORD *)(a1 + 480);
+    if ( (*(_DWORD *)(v4 + 16) & v2) != 0 )
     {
-      LODWORD(v6) = KeSetEvent(*(PRKEVENT *)(a1 + 760), 2, 0);
+      LODWORD(v4) = KeSetEvent(*(PRKEVENT *)(a1 + 760), 2, 0);
     }
   }
-  return v6;
+  return v4;
 }

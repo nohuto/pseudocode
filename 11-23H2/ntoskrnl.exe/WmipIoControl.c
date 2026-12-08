@@ -146,7 +146,7 @@ LABEL_71:
               v11 = -1073741808;
               goto LABEL_12;
             }
-            AllDataMultiple = WmipReceiveNotifications((_DWORD *)MasterIrp, (int *)DesiredAccess, (__int64)a2);
+            AllDataMultiple = WmipReceiveNotifications((unsigned int *)MasterIrp, (int *)DesiredAccess, (__int64)a2);
             goto LABEL_10;
           default:
             goto LABEL_56;

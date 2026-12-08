@@ -32,7 +32,7 @@ _QWORD *__fastcall PopThermalUpdateTelemetryClientCount(char a1)
   }
   else if ( !--PopThermalTelemetryClientCount )
   {
-    KeCancelTimer2((__int64)&PopThermalTelemetryTimer, 0LL);
+    KeCancelTimer2((__int64)&PopThermalTelemetryTimer);
   }
   return PopReleaseRwLock((signed __int64 *)&PopThermalTelemetryLock);
 }

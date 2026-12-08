@@ -88,83 +88,81 @@ __int64 __fastcall WLGeneric_Unlocking_Execute(struct _StateMachineCallContext *
   RTL_SRWLOCK *v31; // rbx
   BOOL IsBoundToConsole; // eax
   int v33; // eax
-  __int64 v34; // r8
-  __int64 v35; // r9
-  int v36; // ebx
-  CUser *v37; // rcx
-  _LUID *v38; // rbx
-  NTSTATUS v39; // eax
+  int v34; // ebx
+  CUser *v35; // rcx
+  _LUID *v36; // rbx
+  NTSTATUS v37; // eax
   int updated; // eax
   int LastLogonInfoPolicy; // r14d
-  unsigned int v42; // r14d
-  unsigned int v43; // r14d
-  int v45; // [rsp+60h] [rbp-2C8h]
-  CUser *v46; // [rsp+68h] [rbp-2C0h]
-  bool v47[4]; // [rsp+70h] [rbp-2B8h] BYREF
-  BOOL v48; // [rsp+74h] [rbp-2B4h]
-  int v49; // [rsp+78h] [rbp-2B0h]
+  unsigned int v40; // r14d
+  unsigned int v41; // r14d
+  int v43; // [rsp+60h] [rbp-2C8h]
+  CUser *v44; // [rsp+68h] [rbp-2C0h]
+  bool v45[4]; // [rsp+70h] [rbp-2B8h] BYREF
+  BOOL v46; // [rsp+74h] [rbp-2B4h]
+  int v47; // [rsp+78h] [rbp-2B0h]
   HANDLE TokenHandle; // [rsp+80h] [rbp-2A8h] BYREF
-  unsigned int v51; // [rsp+88h] [rbp-2A0h] BYREF
+  unsigned int v49; // [rsp+88h] [rbp-2A0h] BYREF
   unsigned int IsAuditingLogFull; // [rsp+8Ch] [rbp-29Ch] BYREF
   _LUID SourceLuid; // [rsp+90h] [rbp-298h] BYREF
   int AssignedAccessType; // [rsp+98h] [rbp-290h]
-  int v55; // [rsp+9Ch] [rbp-28Ch]
+  int v53; // [rsp+9Ch] [rbp-28Ch]
   PVOID Buffer; // [rsp+A0h] [rbp-288h] BYREF
-  RTL_SRWLOCK *v57; // [rsp+A8h] [rbp-280h] BYREF
-  int v58; // [rsp+B0h] [rbp-278h] BYREF
-  unsigned int v59; // [rsp+B4h] [rbp-274h] BYREF
-  unsigned int v60; // [rsp+B8h] [rbp-270h] BYREF
+  RTL_SRWLOCK *v55; // [rsp+A8h] [rbp-280h] BYREF
+  int v56; // [rsp+B0h] [rbp-278h] BYREF
+  unsigned int v57; // [rsp+B4h] [rbp-274h] BYREF
+  unsigned int v58; // [rsp+B8h] [rbp-270h] BYREF
   PSID Sid; // [rsp+C0h] [rbp-268h]
-  int v62; // [rsp+C8h] [rbp-260h]
-  int v63; // [rsp+CCh] [rbp-25Ch] BYREF
-  _FILETIME v64[2]; // [rsp+D0h] [rbp-258h] BYREF
-  BOOL v65; // [rsp+E0h] [rbp-248h]
-  int v66; // [rsp+E4h] [rbp-244h]
-  int v67; // [rsp+E8h] [rbp-240h]
-  const wchar_t *v68; // [rsp+F0h] [rbp-238h] BYREF
-  __int64 v69; // [rsp+F8h] [rbp-230h] BYREF
-  GUID *v70; // [rsp+100h] [rbp-228h] BYREF
-  CUser *v71; // [rsp+108h] [rbp-220h]
+  int v60; // [rsp+C8h] [rbp-260h]
+  int v61; // [rsp+CCh] [rbp-25Ch] BYREF
+  _FILETIME v62[2]; // [rsp+D0h] [rbp-258h] BYREF
+  BOOL v63; // [rsp+E0h] [rbp-248h]
+  int v64; // [rsp+E4h] [rbp-244h]
+  int v65; // [rsp+E8h] [rbp-240h]
+  const wchar_t *v66; // [rsp+F0h] [rbp-238h] BYREF
+  __int64 v67; // [rsp+F8h] [rbp-230h] BYREF
+  GUID *v68; // [rsp+100h] [rbp-228h] BYREF
+  CUser *v69; // [rsp+108h] [rbp-220h]
   ULONG ReturnLength[4]; // [rsp+110h] [rbp-218h] BYREF
-  __int128 v73; // [rsp+120h] [rbp-208h] BYREF
-  __int128 v74; // [rsp+130h] [rbp-1F8h]
-  __int128 v75; // [rsp+170h] [rbp-1B8h]
-  __int128 v76; // [rsp+180h] [rbp-1A8h]
-  _OWORD v77[2]; // [rsp+190h] [rbp-198h] BYREF
-  struct _QUOTA_LIMITS v78; // [rsp+1B0h] [rbp-178h]
-  __int128 v79; // [rsp+1E0h] [rbp-148h]
-  __int128 v80; // [rsp+1F0h] [rbp-138h]
-  GUID v81; // [rsp+200h] [rbp-128h] BYREF
-  struct _QUOTA_LIMITS v82; // [rsp+210h] [rbp-118h] BYREF
-  __int128 v83; // [rsp+240h] [rbp-E8h] BYREF
-  __int128 v84; // [rsp+250h] [rbp-D8h]
-  __int128 v85; // [rsp+260h] [rbp-C8h]
+  __int128 v71; // [rsp+120h] [rbp-208h] BYREF
+  __int128 v72; // [rsp+130h] [rbp-1F8h]
+  __int128 v73; // [rsp+170h] [rbp-1B8h]
+  __int128 v74; // [rsp+180h] [rbp-1A8h]
+  _OWORD v75[2]; // [rsp+190h] [rbp-198h] BYREF
+  struct _QUOTA_LIMITS v76; // [rsp+1B0h] [rbp-178h]
+  __int128 v77; // [rsp+1E0h] [rbp-148h]
+  __int128 v78; // [rsp+1F0h] [rbp-138h]
+  GUID v79; // [rsp+200h] [rbp-128h] BYREF
+  struct _QUOTA_LIMITS v80; // [rsp+210h] [rbp-118h] BYREF
+  __int128 v81; // [rsp+240h] [rbp-E8h] BYREF
+  __int128 v82; // [rsp+250h] [rbp-D8h]
+  __int128 v83; // [rsp+260h] [rbp-C8h]
   wchar_t String2[8]; // [rsp+270h] [rbp-B8h] BYREF
-  __int128 v87; // [rsp+280h] [rbp-A8h]
+  __int128 v85; // [rsp+280h] [rbp-A8h]
   void *TokenInformation; // [rsp+290h] [rbp-98h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+328h] [rbp+0h]
 
   v1 = 0;
-  v81.Data1 = 0;
+  v79.Data1 = 0;
   v2 = (RTL_SRWLOCK **)*((_QWORD *)a1 + 1);
   Ptr = (struct _CRED_PROV_CREDENTIAL *)(*v2)[14].Ptr;
   SourceLuid = 0LL;
   TokenHandle = 0LL;
   Buffer = 0LL;
-  v60 = 0;
-  IsAuditingLogFull = 0;
-  memset(&v82, 0, sizeof(v82));
-  v48 = 0;
-  v51 = 0;
-  v4 = 7;
-  v64[0] = 0LL;
-  v64[1] = 0LL;
-  GetSystemTimeAsFileTime(v64);
-  v83 = 0LL;
-  v84 = 0LL;
-  v85 = 0LL;
-  v55 = 1;
   v58 = 0;
+  IsAuditingLogFull = 0;
+  memset(&v80, 0, sizeof(v80));
+  v46 = 0;
+  v49 = 0;
+  v4 = 7;
+  v62[0] = 0LL;
+  v62[1] = 0LL;
+  GetSystemTimeAsFileTime(v62);
+  v81 = 0LL;
+  v82 = 0LL;
+  v83 = 0LL;
+  v53 = 1;
+  v56 = 0;
   if ( (*(_BYTE *)Ptr & 4) != 0 || LODWORD(v2[4][65].Ptr) )
   {
     IsLogonFromUnlockEnabled = 1;
@@ -173,17 +171,17 @@ __int64 __fastcall WLGeneric_Unlocking_Execute(struct _StateMachineCallContext *
   {
     IsLogonFromUnlockEnabled = CSession::IsLogonFromUnlockEnabled((CSession *)1, v2);
   }
-  v49 = IsLogonFromUnlockEnabled;
-  v45 = 0;
-  v46 = 0LL;
+  v47 = IsLogonFromUnlockEnabled;
+  v43 = 0;
+  v44 = 0LL;
   if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
     && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
     && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
   {
     WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x53u, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
   }
-  DWORD2(v83) = 1;
-  LODWORD(v83) = 1;
+  DWORD2(v81) = 1;
+  LODWORD(v81) = 1;
   WLEventWrite(&WLDiagEvt_Unlock_Start);
   v10 = CloudPCHelpers::IsBootToCloudModeRegistryCheck(v7, v6, v8, v9);
   WlDisplayStatusByResourceId(v10 != 0 ? 7140 : 1005, 2, 0x10u, 0LL);
@@ -220,12 +218,12 @@ __int64 __fastcall WLGeneric_Unlocking_Execute(struct _StateMachineCallContext *
           Ptr,
           &SourceLuid,
           &TokenHandle,
-          &v82,
+          &v80,
           &Buffer,
-          &v60,
+          &v58,
           (int *)v2 + 13,
           (int *)v2 + 14,
-          &v58);
+          &v56);
   LastLogonInfo = v17;
   if ( v17 )
   {
@@ -241,9 +239,9 @@ __int64 __fastcall WLGeneric_Unlocking_Execute(struct _StateMachineCallContext *
     }
     goto LABEL_16;
   }
-  v18 = 2 - (v58 != 0);
-  v55 = v18;
-  v67 = v18;
+  v18 = 2 - (v56 != 0);
+  v53 = v18;
+  v65 = v18;
   AssignedAccessType = GetAssignedAccessType(TokenHandle);
   v19 = NtQueryInformationToken(TokenHandle, TokenUser, &TokenInformation, 0x54u, ReturnLength);
   if ( v19 < 0 )
@@ -260,13 +258,13 @@ __int64 __fastcall WLGeneric_Unlocking_Execute(struct _StateMachineCallContext *
         v19);
       v21 = WPP_GLOBAL_Control;
     }
-    v20 = v48;
+    v20 = v46;
   }
   else
   {
     v20 = RtlEqualSid(TokenInformation, v2[4][20].Ptr) != 0;
-    v48 = v20;
-    v65 = v20;
+    v46 = v20;
+    v63 = v20;
     v21 = WPP_GLOBAL_Control;
   }
   if ( v21 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v21 + 7) & 0x4000) != 0 && *((_BYTE *)v21 + 25) >= 4u )
@@ -282,23 +280,23 @@ __int64 __fastcall WLGeneric_Unlocking_Execute(struct _StateMachineCallContext *
   {
     goto LABEL_132;
   }
-  if ( !v49 )
+  if ( !v47 )
   {
     LastLogonInfo = 5;
     *((_DWORD *)v2 + 15) = 1400;
 LABEL_16:
-    Data1 = v81.Data1;
+    Data1 = v79.Data1;
 LABEL_17:
     v15 = 0;
 LABEL_174:
-    v30 = v46;
+    v30 = v44;
     goto LABEL_175;
   }
   if ( IsWinStationConnectAndLockDesktopPresent() && IsWinStationConnectAndLockDesktopPresent() )
   {
-    v57 = 0LL;
-    v59 = 0;
-    if ( (unsigned __int8)WinStationGetAllUserSessions(0LL, (__int64)TokenInformation, (__int64)&v57, (__int64)&v59) )
+    v55 = 0LL;
+    v57 = 0;
+    if ( (unsigned __int8)WinStationGetAllUserSessions(0LL, (__int64)TokenInformation, (__int64)&v55, (__int64)&v57) )
     {
       v23 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
@@ -308,7 +306,7 @@ LABEL_174:
         WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x58u, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
         v23 = WPP_GLOBAL_Control;
       }
-      v51 = 1;
+      v49 = 1;
       if ( (*(_BYTE *)Ptr & 4) != 0 )
       {
         if ( v23 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v23 + 7) & 0x1000) != 0 && *((_BYTE *)v23 + 25) >= 4u )
@@ -324,9 +322,9 @@ LABEL_174:
           WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x5Au, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
         }
       }
-      LODWORD(v2[2][36].Ptr) = HIDWORD(v57->Ptr);
-      WinStationFreeUserSessionInfo((__int64)v57, v59);
-      v57 = 0LL;
+      LODWORD(v2[2][36].Ptr) = HIDWORD(v55->Ptr);
+      WinStationFreeUserSessionInfo((__int64)v55, v57);
+      v55 = 0LL;
     }
     else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
@@ -335,7 +333,7 @@ LABEL_174:
       WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x5Bu, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
     }
   }
-  if ( !v51 )
+  if ( !v49 )
   {
     if ( (*(_BYTE *)Ptr & 4) != 0 )
     {
@@ -377,7 +375,7 @@ LABEL_174:
       }
       LODWORD(v2[2][47].Ptr) = 1;
       LastLogonInfo = 5;
-      Data1 = v81.Data1;
+      Data1 = v79.Data1;
       v15 = 0;
       goto LABEL_174;
     }
@@ -388,28 +386,28 @@ LABEL_174:
                           SourceLuid,
                           TokenInformation) )
     {
-      memset_0(&v73, 0, 0x70uLL);
-      *(_QWORD *)&v73 = *(RTL_SRWLOCK **)((char *)v2 + 52);
-      *((_LUID *)&v73 + 1) = SourceLuid;
-      *(_QWORD *)&v74 = TokenHandle;
+      memset_0(&v71, 0, 0x70uLL);
+      *(_QWORD *)&v71 = *(RTL_SRWLOCK **)((char *)v2 + 52);
+      *((_LUID *)&v71 + 1) = SourceLuid;
+      *(_QWORD *)&v72 = TokenHandle;
       TokenHandle = 0LL;
-      *((_QWORD *)&v74 + 1) = v2[8];
-      LODWORD(v75) = IsAuditingLogFull;
-      *((_QWORD *)&v75 + 1) = Sid;
+      *((_QWORD *)&v72 + 1) = v2[8];
+      LODWORD(v73) = IsAuditingLogFull;
+      *((_QWORD *)&v73 + 1) = Sid;
       Sid = 0LL;
-      *(_QWORD *)&v76 = __PAIR64__(v60, v18);
-      *((_QWORD *)&v76 + 1) = Buffer;
+      *(_QWORD *)&v74 = __PAIR64__(v58, v18);
+      *((_QWORD *)&v74 + 1) = Buffer;
       Buffer = 0LL;
-      v77[0] = v73;
-      v77[1] = v74;
-      v78 = v82;
-      v79 = v75;
-      v80 = v76;
-      LastLogonInfo = CGlobalStore::SetPreSwitchUserLogonInfo(&(*v2)->Ptr, v77, v34, v35);
+      v75[0] = v71;
+      v75[1] = v72;
+      v76 = v80;
+      v77 = v73;
+      v78 = v74;
+      LastLogonInfo = CGlobalStore::SetPreSwitchUserLogonInfo(&(*v2)->Ptr, v75);
       if ( !LastLogonInfo )
       {
         v1 = 33;
-        v62 = 33;
+        v60 = 33;
         Data1 = 2;
         goto LABEL_17;
       }
@@ -423,14 +421,14 @@ LABEL_174:
       }
       goto LABEL_171;
     }
-    v45 = 1;
-    v66 = 1;
+    v43 = 1;
+    v64 = 1;
     if ( IsWinStationIsBoundToCacheTerminalPresent()
       && (unsigned int)CandidateAccountManagerPolicy::IsSequentialLogonEnforced()
       && LODWORD(v2[4][65].Ptr) != 2 )
     {
-      v36 = WinStationConsumeCacheSession();
-      v63 = v36;
+      v34 = WinStationConsumeCacheSession();
+      v61 = v34;
       if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
         && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
@@ -439,11 +437,11 @@ LABEL_174:
           *((_QWORD *)WPP_GLOBAL_Control + 2),
           0x64u,
           (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids,
-          v36);
+          v34);
       }
-      if ( v36 )
+      if ( v34 )
       {
-        WinlogonProvider::ConsumeCacheSessionFailed<unsigned long &>(&v63);
+        WinlogonProvider::ConsumeCacheSessionFailed<unsigned long &>(&v61);
       }
     }
     LODWORD(v2[4][65].Ptr) = 3;
@@ -464,7 +462,7 @@ LABEL_132:
       }
       CSession::SetAutoLock((__int64)v2[2], 1, 3);
       HIDWORD(v2[2][47].Ptr) = 1;
-      v37 = WPP_GLOBAL_Control;
+      v35 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
         || (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) == 0
         || *((_BYTE *)WPP_GLOBAL_Control + 25) < 5u )
@@ -473,24 +471,24 @@ LABEL_132:
       }
       WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x66u, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
     }
-    v37 = WPP_GLOBAL_Control;
+    v35 = WPP_GLOBAL_Control;
 LABEL_144:
     if ( AssignedAccessType == 1 )
     {
-      if ( v37 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v37 + 7) & 0x1000) != 0 && *((_BYTE *)v37 + 25) >= 4u )
+      if ( v35 != (CUser *)&WPP_GLOBAL_Control && (*((_DWORD *)v35 + 7) & 0x1000) != 0 && *((_BYTE *)v35 + 25) >= 4u )
       {
-        WPP_SF_(*((_QWORD *)v37 + 2), 0x67u, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
+        WPP_SF_(*((_QWORD *)v35 + 2), 0x67u, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
       }
       CSession::SetAutoLock((__int64)v2[2], 2, 5);
     }
-    v15 = v45;
-    if ( v49 && !v45 )
+    v15 = v43;
+    if ( v47 && !v43 )
     {
-      v38 = (_LUID *)WLAlloc(0x10uLL);
-      RtlCopyLuid(v38, &SourceLuid);
-      v38[1] = (_LUID)TokenHandle;
-      v39 = TpSimpleTryPost((PTP_CALLBACK_ROUTINE)TransferCredentialsWorkerThread, v38, 0LL);
-      if ( v39 < 0 )
+      v36 = (_LUID *)WLAlloc(0x10uLL);
+      RtlCopyLuid(v36, &SourceLuid);
+      v36[1] = (_LUID)TokenHandle;
+      v37 = TpSimpleTryPost((PTP_CALLBACK_ROUTINE)TransferCredentialsWorkerThread, v36, 0LL);
+      if ( v37 < 0 )
       {
         if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
           && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x4000) != 0
@@ -500,7 +498,7 @@ LABEL_144:
             *((_QWORD *)WPP_GLOBAL_Control + 2),
             0x68u,
             (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids,
-            v39);
+            v37);
         }
       }
       else
@@ -512,7 +510,7 @@ LABEL_144:
                 (CUser *)v2[4],
                 (struct _MSV1_0_INTERACTIVE_PROFILE *)Buffer,
                 (const struct _FILETIME *)v2 + 8,
-                &v82);
+                &v80);
     LastLogonInfo = updated;
     if ( !updated )
     {
@@ -550,7 +548,7 @@ LABEL_144:
         updated);
     }
 LABEL_163:
-    Data1 = v81.Data1;
+    Data1 = v79.Data1;
     goto LABEL_174;
   }
   *((_DWORD *)v2 + 15) = 0;
@@ -558,14 +556,14 @@ LABEL_163:
   if ( v24 )
   {
     v25 = CUser::CUser(v24);
-    v46 = v25;
+    v44 = v25;
   }
   else
   {
     v25 = 0LL;
-    v46 = 0LL;
+    v44 = 0LL;
   }
-  v71 = v25;
+  v69 = v25;
   if ( !v25 )
   {
     LastLogonInfo = 14;
@@ -599,9 +597,9 @@ LABEL_76:
                     *(_QWORD *)&SourceLuid,
                     TokenHandle,
                     (__int64)Buffer,
-                    v55,
+                    v53,
                     (_DWORD *)v2 + 16,
-                    &v82);
+                    &v80);
   if ( LastLogonInfo )
   {
     v26 = WPP_GLOBAL_Control;
@@ -621,7 +619,7 @@ LABEL_171:
   v28 = CMachine::GetLastLogonInfoPolicy((BYTE *)v2[1], 0);
   if ( v28 )
   {
-    LastLogonInfo = CUser::RetrieveLastLogonInfo((_LUID *)v46);
+    LastLogonInfo = CUser::RetrieveLastLogonInfo((_LUID *)v44);
     if ( LastLogonInfo )
     {
       if ( v28 == 1 )
@@ -641,42 +639,42 @@ LABEL_171:
       }
     }
   }
-  wil::srwlock::lock_shared(*v2 + 8, &v57);
-  *(_QWORD *)&v81.Data1 = 0LL;
-  if ( (int)CGlobalStore::GetGlobalTraceLoggingActivity((__int64)*v2, &v81) >= 0 )
+  wil::srwlock::lock_shared(*v2 + 8, &v55);
+  *(_QWORD *)&v79.Data1 = 0LL;
+  if ( (int)CGlobalStore::GetGlobalTraceLoggingActivity((__int64)*v2, &v79) >= 0 )
   {
-    v29 = *(_QWORD *)&v81.Data1;
-    if ( *(_QWORD *)&v81.Data1 )
+    v29 = *(_QWORD *)&v79.Data1;
+    if ( *(_QWORD *)&v79.Data1 )
     {
       *(_OWORD *)String2 = 0LL;
-      v87 = 0LL;
+      v85 = 0LL;
       IsAuditingLogFull = 16;
       CMachine::GetName((CMachine *)v2[1], String2, &IsAuditingLogFull);
-      WLGetTSActivityId(&v81);
+      WLGetTSActivityId(&v79);
       if ( (unsigned int)dword_1400DE788 > 5 )
       {
         if ( tlgKeywordOn((__int64)&dword_1400DE788, 0x200000000000LL) )
         {
-          v68 = (const wchar_t *)*((_QWORD *)v46 + 13);
-          v47[0] = _wcsicmp(v68, String2) != 0;
-          v51 = (unsigned int)v2[2][11].Ptr;
-          v69 = 0x1000000LL;
-          v70 = &v81;
+          v66 = (const wchar_t *)*((_QWORD *)v44 + 13);
+          v45[0] = _wcsicmp(v66, String2) != 0;
+          v49 = (unsigned int)v2[2][11].Ptr;
+          v67 = 0x1000000LL;
+          v68 = &v79;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapSz<unsigned short>>(
-            v51,
+            v49,
             byte_1400C5504,
             (const GUID *)(v29 + 8),
-            &v81,
-            (__int64 *)&v70,
-            (__int64)&v69,
-            (__int64)&v51,
-            (__int64)v47,
-            (const BYTE **)&v68);
+            &v79,
+            (__int64 *)&v68,
+            (__int64)&v67,
+            (__int64)&v49,
+            (__int64)v45,
+            (const BYTE **)&v66);
         }
       }
     }
   }
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v57);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v55);
   if ( AssignedAccessType == 1 )
   {
     if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
@@ -687,22 +685,22 @@ LABEL_171:
     }
     CSession::SetAutoLock((__int64)v2[2], 2, 5);
   }
-  v2[5] = (RTL_SRWLOCK *)v46;
+  v2[5] = (RTL_SRWLOCK *)v44;
   v30 = 0LL;
-  v71 = 0LL;
+  v69 = 0LL;
   v1 = 32;
-  v62 = 32;
+  v60 = 32;
   LastLogonInfo = 0;
   Data1 = 3;
   v15 = 0;
 LABEL_175:
-  Timer::Stop(v64);
-  DWORD2(v84) = LastLogonInfo;
-  LODWORD(v84) = 1;
-  DWORD2(v85) = Timer::ElapsedULONG((Timer *)v64);
-  LODWORD(v85) = 1;
-  WinSqmAddToStream(0LL, 6415LL, 3LL, (__int64)&v83);
-  if ( v49 && Sid )
+  Timer::Stop(v62);
+  DWORD2(v82) = LastLogonInfo;
+  LODWORD(v82) = 1;
+  DWORD2(v83) = Timer::ElapsedULONG((Timer *)v62);
+  LODWORD(v83) = 1;
+  WinSqmAddToStream(0LL, 6415LL, 3LL, (__int64)&v81);
+  if ( v47 && Sid )
   {
     RtlFreeSid(Sid);
   }
@@ -712,11 +710,11 @@ LABEL_175:
   }
   if ( Buffer )
   {
-    if ( v55 )
+    if ( v53 )
     {
-      if ( v55 != 1 )
+      if ( v53 != 1 )
       {
-        if ( v55 == 2 )
+        if ( v53 == 2 )
         {
           MemoryFree(Buffer);
         }
@@ -742,13 +740,13 @@ LABEL_187:
   }
   else
   {
-    v42 = Data1 - 1;
-    if ( v42 )
+    v40 = Data1 - 1;
+    if ( v40 )
     {
-      v43 = v42 - 1;
-      if ( v43 )
+      v41 = v40 - 1;
+      if ( v41 )
       {
-        if ( v43 == 1 )
+        if ( v41 == 1 )
         {
           *((_DWORD *)v2 + 12) = 0;
           v1 = 32;
@@ -766,7 +764,7 @@ LABEL_187:
       CGlobalStore::FreeCredentials((CGlobalStore *)*v2);
     }
   }
-  if ( !v48 && !v15 && !v1 )
+  if ( !v46 && !v15 && !v1 )
   {
     v1 = 1;
   }

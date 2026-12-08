@@ -12,11 +12,10 @@ char KiSetCacheInformation()
 {
   KPCR *Pcr; // rdi
   struct _KPRCB *CurrentPrcb; // rbx
-  __int64 v2; // rcx
   unsigned int Type; // eax
-  unsigned int v4; // esi
+  unsigned int v3; // esi
   _CACHE_DESCRIPTOR *Cache; // r8
-  int v6; // r10d
+  int v5; // r10d
   unsigned __int8 Associativity; // r9
 
   Pcr = KeGetPcr();
@@ -27,17 +26,16 @@ char KiSetCacheInformation()
   }
   else
   {
-    v2 = (unsigned int)CurrentPrcb->CpuVendor - 2;
-    if ( (unsigned int)v2 > 1 )
+    if ( (unsigned int)CurrentPrcb->CpuVendor - 2 > 1 )
     {
       KeBugCheck(0x5Du);
     }
-    LOBYTE(Type) = KiSetCacheInformationIntel(v2);
+    LOBYTE(Type) = KiSetCacheInformationIntel();
   }
-  v4 = 0;
+  v3 = 0;
   Cache = CurrentPrcb->Cache;
   Pcr->SecondLevelCacheSize = 0;
-  v6 = 0;
+  v5 = 0;
   if ( CurrentPrcb->CacheCount )
   {
     while ( 1 )
@@ -52,7 +50,7 @@ char KiSetCacheInformation()
       }
 LABEL_16:
       ++Cache;
-      if ( ++v6 >= CurrentPrcb->CacheCount )
+      if ( ++v5 >= CurrentPrcb->CacheCount )
       {
         return Type;
       }
@@ -76,9 +74,9 @@ LABEL_12:
       }
       goto LABEL_16;
     }
-    if ( Cache->Size / Associativity > v4 )
+    if ( Cache->Size / Associativity > v3 )
     {
-      v4 = Cache->Size / Associativity;
+      v3 = Cache->Size / Associativity;
       Pcr->SecondLevelCacheSize = Cache->Size;
       Pcr->SecondLevelCacheAssociativity = Associativity;
     }

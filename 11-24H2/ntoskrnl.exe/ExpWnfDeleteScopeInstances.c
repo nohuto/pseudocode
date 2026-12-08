@@ -21,7 +21,7 @@ __int64 __fastcall ExpWnfDeleteScopeInstances(__int64 a1, unsigned int a2)
 
   v4 = (unsigned __int64 *)(a1 + 32 + 24LL * a2);
   v5 = a1 + 40 + 24LL * a2;
-  v6 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)v4, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

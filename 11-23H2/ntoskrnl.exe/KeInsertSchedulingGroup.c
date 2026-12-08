@@ -36,24 +36,21 @@ __int64 __fastcall KeInsertSchedulingGroup(__int64 a1, __int64 a2, __int64 a3)
   _QWORD *v20; // rdx
   _QWORD *v21; // rax
   bool v22; // zf
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // r9
   __int64 result; // rax
   unsigned __int64 OldIrql; // rbx
-  __int64 v28; // rcx
-  _QWORD *v29; // rcx
-  unsigned int v30; // ecx
-  unsigned int v31; // ecx
-  int v32; // eax
-  __int64 v33; // r8
+  __int64 v25; // rcx
+  _QWORD *v26; // rcx
+  unsigned int v27; // ecx
+  unsigned int v28; // ecx
+  int v29; // eax
+  __int64 v30; // r8
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
-  int v37; // [rsp+80h] [rbp+8h] BYREF
-  __int64 v38; // [rsp+88h] [rbp+10h]
+  int v34; // [rsp+80h] [rbp+8h] BYREF
+  __int64 v35; // [rsp+88h] [rbp+10h]
 
-  v38 = a2;
+  v35 = a2;
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( !KiGroupSchedulingEnabled )
   {
@@ -95,10 +92,10 @@ __int64 __fastcall KeInsertSchedulingGroup(__int64 a1, __int64 a2, __int64 a3)
     *(_QWORD *)(v9 + 400) = 0LL;
     if ( a3 )
     {
-      v28 = v8 + a3 + 128;
-      *(_QWORD *)(v9 + 408) = v28;
-      *(_QWORD *)(v9 + 416) = *(_QWORD *)(v28 + 416);
-      v13 = *(_BYTE *)(v28 + 113) + 1;
+      v25 = v8 + a3 + 128;
+      *(_QWORD *)(v9 + 408) = v25;
+      *(_QWORD *)(v9 + 416) = *(_QWORD *)(v25 + 416);
+      v13 = *(_BYTE *)(v25 + 113) + 1;
     }
     else
     {
@@ -111,14 +108,14 @@ __int64 __fastcall KeInsertSchedulingGroup(__int64 a1, __int64 a2, __int64 a3)
   if ( a3 )
   {
     *(_QWORD *)(a1 + 96) = a3;
-    v29 = *(_QWORD **)(a3 + 88);
-    if ( *v29 != a3 + 80 )
+    v26 = *(_QWORD **)(a3 + 88);
+    if ( *v26 != a3 + 80 )
     {
       goto LABEL_58;
     }
     *v6 = a3 + 80;
-    *(_QWORD *)(a1 + 64) = v29;
-    *v29 = v6;
+    *(_QWORD *)(a1 + 64) = v26;
+    *v26 = v6;
     *(_QWORD *)(a3 + 88) = v6;
   }
   else
@@ -142,12 +139,12 @@ __int64 __fastcall KeInsertSchedulingGroup(__int64 a1, __int64 a2, __int64 a3)
     {
       v18 = KiProcessorBlock[v17];
       v19 = a1 + 424LL * v17;
-      v37 = 0;
+      v34 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v18 + 48), 0LL) )
       {
         do
         {
-          KeYieldProcessorEx(&v37);
+          KeYieldProcessorEx(&v34);
         }
         while ( *(_QWORD *)(v18 + 48) );
       }
@@ -157,7 +154,7 @@ __int64 __fastcall KeInsertSchedulingGroup(__int64 a1, __int64 a2, __int64 a3)
       {
         break;
       }
-      v22 = (v38 & 0x400000000LL) == 0;
+      v22 = (v35 & 0x400000000LL) == 0;
       *v21 = v18 + 34184;
       *(_QWORD *)(v19 + 208) = v20;
       *v20 = v21;
@@ -190,43 +187,43 @@ LABEL_23:
   {
     if ( a3 )
     {
-      v31 = *(_DWORD *)(a3 + 12);
-      if ( v31 )
+      v28 = *(_DWORD *)(a3 + 12);
+      if ( v28 )
       {
-        v32 = (unsigned __int16)a2;
-        if ( (unsigned __int16)a2 >= v31 )
+        v29 = (unsigned __int16)a2;
+        if ( (unsigned __int16)a2 >= v28 )
         {
           goto LABEL_41;
         }
       }
-      v33 = a3;
+      v30 = a3;
       *(_DWORD *)(a3 + 12) = (unsigned __int16)a2;
     }
     else
     {
-      v31 = KiGroupSchedulingMinimumRate;
+      v28 = KiGroupSchedulingMinimumRate;
       if ( KiGroupSchedulingMinimumRate )
       {
-        v32 = (unsigned __int16)a2;
+        v29 = (unsigned __int16)a2;
         if ( (unsigned __int16)a2 >= (unsigned int)KiGroupSchedulingMinimumRate )
         {
 LABEL_41:
-          *(_DWORD *)(a1 + 8) = (v32 << 7) / v31;
+          *(_DWORD *)(a1 + 8) = (v29 << 7) / v28;
 LABEL_42:
           KiUpdateCpuTargetByRate((unsigned __int16 *)a1, 0);
           goto LABEL_29;
         }
       }
-      v33 = 0LL;
+      v30 = 0LL;
       KiGroupSchedulingMinimumRate = (unsigned __int16)a2;
     }
-    KiAssignSchedulingGroupWeights(1, 0, v33);
+    KiAssignSchedulingGroupWeights(1, 0, v30);
     goto LABEL_42;
   }
   if ( a3 )
   {
-    v30 = *(_DWORD *)(a3 + 16);
-    if ( !v30 || (unsigned __int16)a2 < v30 )
+    v27 = *(_DWORD *)(a3 + 16);
+    if ( !v27 || (unsigned __int16)a2 < v27 )
     {
       *(_DWORD *)(a3 + 16) = (unsigned __int16)a2;
     }
@@ -242,7 +239,7 @@ LABEL_42:
   }
   KiAssignSchedulingGroupWeights(0, 0, a3);
 LABEL_29:
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v23, v24, v25);
+  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

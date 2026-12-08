@@ -9,42 +9,38 @@
  *     xxxProcessHidInput
  */
 
-void __fastcall ProcessHidRawInput(struct DEVICEINFO *a1, void *a2, __int64 a3, __int64 a4)
+void __fastcall ProcessHidRawInput(struct DEVICEINFO *a1, void *a2, unsigned int a3)
 {
-  unsigned int v5; // ebx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  const char **v9; // rbx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  const char **v8; // rbx
   __int64 *CurrentThreadWin32Thread; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rcx
-  _BYTE v15[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v16; // [rsp+28h] [rbp-10h]
-  const char **v17; // [rsp+58h] [rbp+20h] BYREF
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  _BYTE v12[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v13; // [rsp+28h] [rbp-10h]
+  const char **v14; // [rsp+58h] [rbp+20h] BYREF
 
-  v5 = a3;
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v15, (__int64)a2, a3, a4);
-  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v17, "RawHidInput", 0LL);
-  xxxProcessHidInput(a1, a2, v5);
-  v9 = v17;
-  if ( v17 )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v12, (__int64)a2);
+  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v14, "RawHidInput", 0LL);
+  xxxProcessHidInput(a1, a2, a3);
+  v8 = v14;
+  if ( v14 )
   {
-    CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v8, v7);
+    CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v7, v6);
     if ( CurrentThreadWin32Thread )
     {
-      v14 = *CurrentThreadWin32Thread;
+      v11 = *CurrentThreadWin32Thread;
     }
     else
     {
-      v14 = 0LL;
+      v11 = 0LL;
     }
-    *(_QWORD *)(v14 + 376) = v9[6];
-    InputTraceLogging::ThreadLockedPerfRegion::Cleanup(&v17, v11, v12, v13);
+    *(_QWORD *)(v11 + 376) = v8[6];
+    InputTraceLogging::ThreadLockedPerfRegion::Cleanup(&v14, v10);
   }
-  if ( v15[0] )
+  if ( v12[0] )
   {
-    --*(_DWORD *)(v16 + 28);
+    --*(_DWORD *)(v13 + 28);
   }
 }

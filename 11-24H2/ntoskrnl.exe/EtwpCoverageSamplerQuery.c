@@ -188,7 +188,7 @@ LABEL_106:
   KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+  v9 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
   {
@@ -246,7 +246,7 @@ LABEL_106:
   *(_QWORD *)&v92 = &v92;
   v17 = KeGetCurrentThread();
   --v17->KernelApcDisable;
-  v18 = KeAbPreAcquire(v6 + 1176, 0LL, 0LL);
+  v18 = KeAbPreAcquire(v6 + 1176, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 1176), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(v6 + 1176), 0, v18, v6 + 1176);
@@ -401,7 +401,7 @@ LABEL_34:
       BugCheckParameter2a = *(_QWORD *)(v91 + 1320);
       v106 = KeGetCurrentThread();
       --v106->KernelApcDisable;
-      v50 = KeAbPreAcquire(BugCheckParameter2a, 0LL, 0LL);
+      v50 = KeAbPreAcquire(BugCheckParameter2a, 0LL);
       v51 = v50;
       if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2a, 0LL) )
       {
@@ -428,7 +428,7 @@ LABEL_34:
       BugCheckParameter2a = *(_QWORD *)(v91 + 1328);
       v108 = KeGetCurrentThread();
       --v108->KernelApcDisable;
-      v53 = KeAbPreAcquire(BugCheckParameter2a, 0LL, 0LL);
+      v53 = KeAbPreAcquire(BugCheckParameter2a, 0LL);
       v54 = v53;
       if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2a, 0LL) )
       {
@@ -582,7 +582,7 @@ LABEL_34:
     }
     v113 = KeGetCurrentThread();
     --v113->KernelApcDisable;
-    v63 = (char *)KeAbPreAcquire(v6 + 1176, 0LL, 0LL);
+    v63 = (char *)KeAbPreAcquire(v6 + 1176, 0LL);
     v87 = v63;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v6 + 1176), 0LL) )
     {

@@ -62,7 +62,7 @@ __int64 __fastcall MiReferenceControlArea(__int64 a1, __int64 a2, __int64 *a3)
     if ( !*p_ImageSectionObject )
     {
       *p_ImageSectionObject = a2;
-      v17 = KeAbPreAcquire((__int64)p_ImageSectionObject, 0LL, 0LL);
+      v17 = KeAbPreAcquire((__int64)p_ImageSectionObject, 0LL);
       if ( v17 )
       {
         *((_BYTE *)v17 + 10) = 1;
@@ -190,7 +190,7 @@ LABEL_11:
     *a3 = v10;
     return 0LL;
   }
-  v21 = KeAbPreAcquire((__int64)p_ImageSectionObject, 0LL, 0LL);
+  v21 = KeAbPreAcquire((__int64)p_ImageSectionObject, 0LL);
   v23 = (ULONG_PTR)v21;
   if ( v21 )
   {
@@ -214,7 +214,7 @@ LABEL_11:
   KeWaitForGate(&v26, 18LL, 0LL);
   if ( v23 )
   {
-    KeAbPreAcquire((__int64)p_ImageSectionObject, v23, 0LL);
+    KeAbPreAcquire((__int64)p_ImageSectionObject, v23);
     KeAbPostReleaseEx((ULONG_PTR)p_ImageSectionObject, v23);
   }
   *a3 = 0LL;

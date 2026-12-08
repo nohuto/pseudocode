@@ -96,7 +96,7 @@ LABEL_26:
 LABEL_22:
       RtlAvlInsertNodeEx((unsigned __int64 *)&qword_140C69948, (unsigned __int64)v13, v12, v2);
 LABEL_23:
-      MiUpdateLargePageBitMap((unsigned __int64)MiSystemPartition, v9, v10, 0, 0);
+      MiUpdateLargePageBitMap((__int64)MiSystemPartition, v9, v10, 0, 0);
 LABEL_7:
       v6 = *(_QWORD **)(v4 + 8);
       v7 = v4;

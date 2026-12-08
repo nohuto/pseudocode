@@ -14,12 +14,11 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         _DWORD *a2,
         _QWORD *a3)
 {
-  __int64 v5; // r8
   unsigned int CanCastTo; // r11d
   BOOL IsEqualGUID; // eax
-  _DWORD *v8; // rcx
-  _QWORD *v9; // r8
-  __int64 v10; // r9
+  _DWORD *v6; // rcx
+  _QWORD *v7; // r8
+  __int64 v8; // r9
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                 a1,
@@ -27,18 +26,18 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046, v5, a1 + 104);
+    IsEqualGUID = InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046);
     CanCastTo = 0;
-    if ( IsEqualGUID || InlineIsEqualGUID(v8, &GUID_faacf24c_7de0_4ea3_9d2a_0dcc7475e219, v9, v10 + 8) )
+    if ( IsEqualGUID || InlineIsEqualGUID(v6, &GUID_faacf24c_7de0_4ea3_9d2a_0dcc7475e219) )
     {
-      *v9 = v10;
+      *v7 = v8;
     }
     else
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IPrivilegedOperationsConsumer,IApplicationFrameEventHandler,IImmersiveLayoutChanges,IImmersiveSessionIdleNotification,Windows::Shell::ModalExperienceHelpers::IDesktopModalExperiencePreparation,Windows::Shell::ModalExperienceHelpers::IDependentExperienceHandler,IHolographicViewTransitionNotification,IImmersiveShellHookNotification,Microsoft::WRL::FtmBase>::CanCastTo(
-                             v10 + 8,
+                             v8 + 8,
                              a2,
-                             v9);
+                             v7);
     }
   }
   return CanCastTo;

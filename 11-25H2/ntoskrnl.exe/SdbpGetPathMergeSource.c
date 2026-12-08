@@ -33,7 +33,7 @@ __int64 __fastcall SdbpGetPathMergeSource(wchar_t *a1, size_t a2, const wchar_t 
   v8 = v7;
   if ( v7 >= 0 )
   {
-    return (unsigned int)SdbpGetPathAppPatch(a1, a2, v10, 0LL);
+    return (unsigned int)SdbpGetPathAppPatch(a1, a2, v10);
   }
   else
   {

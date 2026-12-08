@@ -25,31 +25,30 @@ __int64 __fastcall WindowingEnvironmentManager::GetWindowingEnvironmentConfigByI
   struct IWindowingEnvironmentConfig *v9; // rcx
   const char *v10; // r9
   __int64 result; // rax
-  __int64 v12; // rdx
-  RTL_SRWLOCK *v13; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v14[4]; // [rsp+28h] [rbp-20h] BYREF
+  RTL_SRWLOCK *v12; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v13[4]; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
-  int v16; // [rsp+50h] [rbp+8h] BYREF
-  struct IWindowingEnvironmentConfig *v17; // [rsp+60h] [rbp+18h] BYREF
-  __int64 *v18; // [rsp+68h] [rbp+20h] BYREF
+  int v15; // [rsp+50h] [rbp+8h] BYREF
+  struct IWindowingEnvironmentConfig *v16; // [rsp+60h] [rbp+18h] BYREF
+  __int64 *v17; // [rsp+68h] [rbp+20h] BYREF
 
   *a3 = 0LL;
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v13, this + 3);
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v12, this + 3);
   v6 = *(__int64 **)this[4].Ptr;
-  v18 = v6;
+  v17 = v6;
   try
   {
     while ( v6 != this[4].Ptr )
     {
       v7 = wil::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>::com_ptr_t<IVirtualDesktop,wil::err_returncode_policy>(
-             v14,
+             v13,
              v6 + 5);
       wil::com_ptr_t<IWindowingEnvironmentConfigInternal,wil::err_exception_policy>::query<IWindowingEnvironmentConfig>(
         (__int64 (__fastcall ****)(_QWORD, GUID *, _QWORD *))v7,
-        &v17);
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v14);
-      v16 = 0;
-      v8 = (*(__int64 (__fastcall **)(struct IWindowingEnvironmentConfig *, int *))(*(_QWORD *)v17 + 32LL))(v17, &v16);
+        &v16);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v13);
+      v15 = 0;
+      v8 = (*(__int64 (__fastcall **)(struct IWindowingEnvironmentConfig *, int *))(*(_QWORD *)v16 + 32LL))(v16, &v15);
       if ( v8 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
@@ -57,37 +56,35 @@ __int64 __fastcall WindowingEnvironmentManager::GetWindowingEnvironmentConfigByI
           149LL,
           (__int64)"pcshell\\twinui\\windowingenvironment\\lib\\windowingenvironmentmanager.cpp",
           (const char *)(unsigned int)v8,
-          (int)v13);
+          (int)v12);
       }
-      if ( v16 == a2 )
+      if ( v15 == a2 )
       {
-        v9 = v17;
-        if ( v17 )
+        v9 = v16;
+        if ( v16 )
         {
-          *a3 = v17;
+          *a3 = v16;
           (*(void (__fastcall **)(struct IWindowingEnvironmentConfig *))(*(_QWORD *)v9 + 8LL))(v9);
         }
         else
         {
           *a3 = 0LL;
         }
-        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v17);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v16);
         break;
       }
-      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v17);
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-        &v18,
-        v12);
-      v6 = v18;
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v16);
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v17);
+      v6 = v17;
     }
     if ( *a3 )
     {
-      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v13);
+      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v12);
       result = 0LL;
     }
     else
     {
-      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v13);
+      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v12);
       result = 2147943568LL;
     }
   }

@@ -187,7 +187,7 @@ __int64 __fastcall EtwpRegisterUMProvider(__int64 a1, ULONGLONG a2, unsigned int
     v17 = (char **)(v16 + 16LL * v12);
     --CurrentThread->KernelApcDisable;
     v18 = (signed __int64 *)(v16 + 48);
-    v19 = KeAbPreAcquire(v16 + 48, 0LL, 0LL);
+    v19 = KeAbPreAcquire(v16 + 48, 0LL);
     if ( _InterlockedCompareExchange64(v18, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v18, 0, v19, (__int64)v18);
@@ -214,7 +214,7 @@ __int64 __fastcall EtwpRegisterUMProvider(__int64 a1, ULONGLONG a2, unsigned int
       ExfReleasePushLockShared(v18);
     }
     KeAbPostRelease((ULONG_PTR)v18);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( !v13 )
     {
       v13 = EtwpAddGuidEntry(a1, (unsigned int *)v7, v103);
@@ -252,7 +252,7 @@ LABEL_61:
       v87 = KeGetCurrentThread();
       --v87->KernelApcDisable;
       v88 = (unsigned __int64 *)(*((_QWORD *)v13 + 82) + 664LL);
-      v89 = KeAbPreAcquire((__int64)v88, 0LL, 0LL);
+      v89 = KeAbPreAcquire((__int64)v88, 0LL);
       v90 = v89;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v88, 0LL) )
       {
@@ -266,7 +266,7 @@ LABEL_61:
     }
     v24 = KeGetCurrentThread();
     --v24->KernelApcDisable;
-    v25 = KeAbPreAcquire((__int64)(v13 + 664), 0LL, 0LL);
+    v25 = KeAbPreAcquire((__int64)(v13 + 664), 0LL);
     v26 = v25;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v13 + 166, 0LL) )
     {
@@ -440,7 +440,7 @@ LABEL_54:
         ExfReleasePushLock((_QWORD *)v13 + 83);
       }
       KeAbPostRelease((ULONG_PTR)(v13 + 664));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       v52 = *((_QWORD *)v13 + 82);
       if ( v52 )
       {
@@ -458,7 +458,7 @@ LABEL_54:
           ExfReleasePushLock(v91);
         }
         KeAbPostRelease((ULONG_PTR)v91);
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
       }
       if ( v10 )
       {

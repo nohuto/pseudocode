@@ -21,7 +21,7 @@ BOOL NtUserRedrawWindow(HWND WindowHandle, const PRECT lprcUpdate, HRGN hrgnUpda
   __int64 v12; // rcx
   struct tagWND *v13; // r14
   __int64 v14; // rdx
-  __int64 v15; // r9
+  ULONG v15; // r9d
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-88h] BYREF
   __int128 Destination; // [rsp+40h] [rbp-78h] BYREF
   __int128 *v19; // [rsp+50h] [rbp-68h]
@@ -58,8 +58,7 @@ BOOL NtUserRedrawWindow(HWND WindowHandle, const PRECT lprcUpdate, HRGN hrgnUpda
   }
   else
   {
-    v15 = Flags;
-    LODWORD(v15) = Flags | 0x10000;
+    v15 = Flags | 0x10000;
     if ( v13 )
     {
       v15 = Flags;

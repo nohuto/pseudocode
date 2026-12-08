@@ -27,7 +27,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     AsSite = CSourceViewSizePreference::GetAsSite(v5);
     *a3 = AsSite;
@@ -36,7 +36,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   }
   if ( InlineIsEqualGUID(v4, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90)
     || InlineIsEqualGUID(v6, &GUID_00000003_0000_0000_c000_000000000046)
-    || InlineIsEqualGUID(v8, &GUID_1a7e31ea_c744_4ac4_a0f6_d274c9314863, &v7[4]) )
+    || InlineIsEqualGUID(v8, &GUID_1a7e31ea_c744_4ac4_a0f6_d274c9314863) )
   {
     *a3 = v7;
     CanCastTo = 0;

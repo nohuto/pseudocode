@@ -9,17 +9,14 @@
  *     RtlpIsUtf8Process
  */
 
-// local variable allocation has failed, the output may be wrong!
 CHAR RtlUpperChar(CHAR Character)
 {
-  __int64 v1; // rdx
-  int v2; // r8d
-  CHAR v3; // cl
+  CHAR v1; // cl
 
-  RtlpIsUtf8Process(Character, v1, v2);
-  if ( (unsigned __int8)(v3 - 97) <= 0x19u )
+  RtlpIsUtf8Process();
+  if ( (unsigned __int8)(v1 - 97) <= 0x19u )
   {
-    return v3 ^ 0x20;
+    return v1 ^ 0x20;
   }
-  return v3;
+  return v1;
 }

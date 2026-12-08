@@ -77,7 +77,7 @@ void **__fastcall KiInitSystem(struct _KPROCESS *a1)
     --v2;
   }
   while ( v2 );
-  IsEnabledDeviceUsageNoInline = Feature_Servicing_InlinePreWakeupPriorityBoosting__private_IsEnabledDeviceUsageNoInline(0LL);
+  IsEnabledDeviceUsageNoInline = Feature_Servicing_InlinePreWakeupPriorityBoosting__private_IsEnabledDeviceUsageNoInline();
   KiDynamicProcessorLock.Count = 1;
   KiDynamicProcessorLock.Owner = 0LL;
   KiDynamicProcessorLock.Event.Header.WaitListHead.Blink = &KiDynamicProcessorLock.Event.Header.WaitListHead;

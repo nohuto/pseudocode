@@ -15,24 +15,22 @@ __int64 __fastcall fc::config_vector<fc::key_value<unsigned short const *,unsign
   unsigned __int64 v4; // rsi
   unsigned __int64 v5; // rbp
   unsigned __int64 v6; // rbx
-  __int64 v7; // r8
-  unsigned __int64 v8; // r9
+  unsigned __int64 v7; // r9
   __int64 result; // rax
 
   v4 = fc::config_vector<fc::key_value<unsigned short const *,unsigned __int64,semanticSearchQueryMinLength_props::__semanticScriptToMinLength_type_names>>::begin((__int64)a1);
   v5 = fc::config_vector<fc::key_value<unsigned short const *,unsigned __int64,semanticSearchQueryMinLength_props::__semanticScriptToMinLength_type_names>>::end(a1);
   v6 = fc::config_vector<fc::key_value<unsigned short const *,unsigned __int64,semanticSearchQueryMinLength_props::__semanticScriptToMinLength_type_names>>::begin((__int64)a2);
-  v8 = fc::config_vector<fc::key_value<unsigned short const *,unsigned __int64,semanticSearchQueryMinLength_props::__semanticScriptToMinLength_type_names>>::end(a2);
+  v7 = fc::config_vector<fc::key_value<unsigned short const *,unsigned __int64,semanticSearchQueryMinLength_props::__semanticScriptToMinLength_type_names>>::end(a2);
   while ( v4 < v5 )
   {
-    if ( v6 >= v8 )
+    if ( v6 >= v7 )
     {
       return 1LL;
     }
     result = fc::details::key_cmp<unsigned short const *,wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void wil::details::FreeProcessHeap(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,0>(
                (char **)(v4 + 16),
-               (char **)(v6 + 16),
-               v7);
+               (char **)(v6 + 16));
     if ( (_DWORD)result )
     {
       return result;
@@ -40,5 +38,5 @@ __int64 __fastcall fc::config_vector<fc::key_value<unsigned short const *,unsign
     v4 += 64LL;
     v6 += 64LL;
   }
-  return (unsigned int)-(v6 < v8);
+  return (unsigned int)-(v6 < v7);
 }

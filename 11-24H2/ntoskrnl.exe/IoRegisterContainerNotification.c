@@ -60,7 +60,7 @@ NTSTATUS __stdcall IoRegisterContainerNotification(
   v9 = *((_QWORD *)NotificationInformation + 1);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v11 = KeAbPreAcquire((__int64)&IopSessionNotificationLock, 0LL, 0LL);
+  v11 = KeAbPreAcquire((__int64)&IopSessionNotificationLock, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&IopSessionNotificationLock, 0LL) )
   {

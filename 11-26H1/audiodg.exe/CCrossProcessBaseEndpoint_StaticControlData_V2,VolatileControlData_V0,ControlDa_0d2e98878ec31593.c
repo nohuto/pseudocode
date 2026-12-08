@@ -83,12 +83,10 @@ char __fastcall CCrossProcessBaseEndpoint<StaticControlData_V2,VolatileControlDa
     }
     else
     {
-      AudCPTraceLoggingErrorHelper("IsValidQueueIndex", 0x2Cu, 2147500037LL);
+      AudCPTraceLoggingErrorHelper("IsValidQueueIndex");
       AudCPTraceLoggingErrorHelper(
         "CCrossProcessBaseEndpoint<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V2>::GetN"
-        "extTimestampMessage",
-        0x5AEu,
-        2147500037LL);
+        "extTimestampMessage");
     }
   }
   return v3;

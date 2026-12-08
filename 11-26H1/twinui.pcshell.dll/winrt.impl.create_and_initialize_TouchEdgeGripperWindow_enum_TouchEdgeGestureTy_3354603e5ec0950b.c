@@ -11,7 +11,7 @@
 
 // Hidden C++ exception states: #wind=3
 _QWORD *__fastcall winrt::impl::create_and_initialize_TouchEdgeGripperWindow_enum_TouchEdgeGestureType___IImmersiveMonitor___bool____lambda_c23e8e667a3c4ca3ee30dd3b90606dcd___(
-        unsigned int *a1,
+        int *a1,
         struct IImmersiveMonitor **a2,
         char *a3,
         _QWORD *a4)

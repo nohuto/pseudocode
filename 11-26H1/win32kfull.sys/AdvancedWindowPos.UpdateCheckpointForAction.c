@@ -11,7 +11,7 @@ void __fastcall AdvancedWindowPos::UpdateCheckpointForAction(
         const struct tagWND *a1,
         CHECKPOINT *a2,
         const struct tagRECT *a3,
-        __int64 a4)
+        char a4)
 {
   char v7; // bl
   char v8; // si
@@ -36,7 +36,7 @@ void __fastcall AdvancedWindowPos::UpdateCheckpointForAction(
     }
     if ( v8 || v7 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v8,
@@ -62,7 +62,7 @@ void __fastcall AdvancedWindowPos::UpdateCheckpointForAction(
     }
     if ( v11 || v10 )
     {
-      v12 = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+      v12 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v11,
@@ -88,7 +88,7 @@ void __fastcall AdvancedWindowPos::UpdateCheckpointForAction(
     }
     if ( v14 || v13 )
     {
-      v15 = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+      v15 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v14,

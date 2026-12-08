@@ -10,42 +10,38 @@
 
 __int64 __fastcall std::vector<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>>>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>>>>>>::_Reallocate(
         __int64 *a1,
-        unsigned __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        unsigned __int64 a2)
 {
-  _QWORD *v6; // rax
-  _QWORD *v7; // rdi
-  __int64 v8; // rsi
+  _QWORD *v4; // rax
+  _QWORD *v5; // rdi
+  __int64 v6; // rsi
   __int64 result; // rax
-  __int64 v10; // [rsp+40h] [rbp+8h]
+  __int64 v8; // [rsp+40h] [rbp+8h]
 
-  v6 = std::_Wrap_alloc<std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>>::allocate(
+  v4 = std::_Wrap_alloc<std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>>::allocate(
          (__int64)a1,
-         a2,
-         a3,
-         a4);
-  v7 = v6;
-  v10 = (__int64)v6;
+         a2);
+  v5 = v4;
+  v8 = (__int64)v4;
   try
   {
     std::_Uninit_move<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0> *,std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>(
       (_QWORD *)*a1,
       (_QWORD *)a1[1],
-      v6);
-    v8 = (a1[1] - *a1) >> 3;
+      v4);
+    v6 = (a1[1] - *a1) >> 3;
     if ( *a1 )
     {
       operator delete(*a1);
     }
-    a1[2] = (__int64)&v7[a2];
-    result = (__int64)&v7[v8];
+    a1[2] = (__int64)&v5[a2];
+    result = (__int64)&v5[v6];
     a1[1] = result;
-    *a1 = (__int64)v7;
+    *a1 = (__int64)v5;
   }
   catch ( ... )
   {
-    operator delete(v10);
+    operator delete(v8);
     throw;
   }
   return result;

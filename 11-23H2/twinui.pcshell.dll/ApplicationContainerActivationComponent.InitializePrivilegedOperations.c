@@ -23,8 +23,7 @@ __int64 __fastcall ApplicationContainerActivationComponent::InitializePrivileged
     v3 = InitializePrivilegedOperationsHelper<wil::com_ptr_t<IPrivilegedForegroundOperations,wil::err_exception_policy>,>(
            a2,
            a3,
-           (__int64 *)this + 8,
-           (__int64)a2);
+           (__int64 *)this + 8);
     if ( v3 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(

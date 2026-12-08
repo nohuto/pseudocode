@@ -7,45 +7,44 @@
  *     ?IS_USERCRIT_OWNED_EXCLUSIVE@@YA_NXZ
  */
 
-__int64 __fastcall DestroyWindowStation(__int64 a1, __int64 a2)
+__int64 __fastcall DestroyWindowStation(__int64 a1)
 {
-  __int64 v2; // rsi
-  int v4; // edx
-  int v5; // ecx
-  bool v6; // bl
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 *i; // rdi
-  __int64 v11; // r8
-  __int64 v12; // rax
+  __int64 v1; // rsi
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  bool v5; // bl
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  _QWORD **i; // rdi
+  __int64 v9; // r8
+  _QWORD *v10; // rax
 
-  v2 = *(_QWORD *)(a1 + 24);
+  v1 = *(_QWORD *)(a1 + 24);
   if ( *(_DWORD *)(a1 + 36) == 1 )
   {
-    v6 = IS_USERCRIT_OWNED_EXCLUSIVE(a1, a2);
-    if ( !v6 )
+    v5 = IS_USERCRIT_OWNED_EXCLUSIVE();
+    if ( !v5 )
     {
       EnterCrit(1LL, 0LL);
     }
-    for ( i = (__int64 *)(W32GetUserSessionState(v5, v4, v7) + 64648); ; i = (__int64 *)(v12 + 8) )
+    for ( i = (_QWORD **)(W32GetUserSessionState(v4, v3) + 64648); ; i = (_QWORD **)(v10 + 1) )
     {
-      v12 = *i;
-      if ( !*i || v2 == v12 )
+      v10 = *i;
+      if ( !*i || (_QWORD *)v1 == v10 )
       {
         break;
       }
     }
     if ( *i )
     {
-      DeferrableUnlockObjectAssignment<tagWINDOWSTATION>(i, v8);
-      *i = *(_QWORD *)(v2 + 8);
-      *(_QWORD *)(v2 + 8) = 0LL;
+      DeferrableUnlockObjectAssignment<tagWINDOWSTATION>(i);
+      *i = *(_QWORD **)(v1 + 8);
+      *(_QWORD *)(v1 + 8) = 0LL;
     }
-    *(_DWORD *)(v2 + 32) |= 0x100u;
-    if ( !v6 )
+    *(_DWORD *)(v1 + 32) |= 0x100u;
+    if ( !v5 )
     {
-      UserSessionSwitchLeaveCritWithNonPaged(v9, v8, v11);
+      UserSessionSwitchLeaveCritWithNonPaged(v7, v6, v9);
     }
   }
   return 0LL;

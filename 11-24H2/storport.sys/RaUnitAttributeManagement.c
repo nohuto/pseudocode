@@ -16,7 +16,7 @@ __int64 __fastcall RaUnitAttributeManagement(__int64 a1, __int64 a2)
   int v2; // ebx
   unsigned int v4; // esi
   __int64 v5; // rax
-  __int64 v6; // rdx
+  unsigned int v6; // edx
   bool v7; // zf
   unsigned __int64 v8; // rcx
   __int64 v9; // rdx
@@ -59,8 +59,8 @@ __int64 __fastcall RaUnitAttributeManagement(__int64 a1, __int64 a2)
   v5 = *(_QWORD *)(a2 + 24);
   if ( v5 )
   {
-    v6 = *(unsigned int *)(v5 + 8);
-    if ( (unsigned int)v6 <= 1 )
+    v6 = *(_DWORD *)(v5 + 8);
+    if ( v6 <= 1 )
     {
       if ( *(_DWORD *)(v5 + 12) == 0x80000000 )
       {

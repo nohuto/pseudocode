@@ -37,7 +37,7 @@ __int64 __fastcall ExGetSuiteMask(char *a1, char a2)
     }
     while ( v6 );
     v3 &= ~v4;
-    if ( ExpGetProductInfoSuiteTypeMap(ReturnedProductType, (__int64)&v8, 0LL) )
+    if ( ExpGetProductInfoSuiteTypeMap(ReturnedProductType, (__int64)&v8) )
     {
       v3 |= HIDWORD(v8);
     }

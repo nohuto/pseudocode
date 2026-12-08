@@ -18,9 +18,7 @@ void __fastcall KiRcuStartGracePeriod(_QWORD *a1)
   _QWORD *v4; // rcx
   int v5; // edi
   __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  int v9; // [rsp+30h] [rbp+8h] BYREF
+  int v7; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = KeAcquireSpinLockRaiseToDpc(&qword_140F11E58);
   v3 = qword_140F11E68 + 1;
@@ -37,9 +35,9 @@ void __fastcall KiRcuStartGracePeriod(_QWORD *a1)
   qword_140F11E68 = v3;
   KeReleaseSpinLock(&qword_140F11E58, v2);
   v5 = 0;
-  v9 = 0;
-  KiRcuForEachParticipatingCpu(v6, &v9, v7, v8);
-  if ( v9 )
+  v7 = 0;
+  KiRcuForEachParticipatingCpu(v6, &v7);
+  if ( v7 )
   {
     LOBYTE(v5) = (a1[3] & 0xFFFFFFFFFFFFFFFCuLL) < 8;
     KiRcuFlushCompleted(v5);

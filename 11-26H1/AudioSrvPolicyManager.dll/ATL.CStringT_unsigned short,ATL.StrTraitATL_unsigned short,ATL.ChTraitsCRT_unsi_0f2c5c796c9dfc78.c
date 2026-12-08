@@ -15,15 +15,13 @@ __int64 *__fastcall ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short
         char *a2)
 {
   __int64 v4; // r8
-  __int64 v5; // r8
 
   ATL::CSimpleStringT<unsigned short,0>::CSimpleStringT<unsigned short,0>(a1, (__int64)&ATL::g_strmgr);
   if ( !ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CheckImplicitLoad(
           (ATL::CAtlBaseModule *)a1,
-          (__int64)a2,
-          v4) )
+          (__int64)a2) )
   {
-    ATL::CSimpleStringT<unsigned short,0>::SetString(a1, a2, v5);
+    ATL::CSimpleStringT<unsigned short,0>::SetString(a1, a2, v4);
   }
   return a1;
 }

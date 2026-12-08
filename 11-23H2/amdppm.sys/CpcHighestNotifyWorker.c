@@ -73,7 +73,7 @@ int __fastcall CpcHighestNotifyWorker(__int64 a1, _IO_WORKITEM *a2, const char *
       qword_1C00124D8,
       0LL);
     if ( !*(_BYTE *)(v8 + 134)
-      || (int)StartPccCommand(*(_QWORD *)(v5 + 256)) >= 0 && (int)ExecutePccCommand(*(_QWORD *)(v5 + 256), 0LL) >= 0 )
+      || (int)StartPccCommand(*(_QWORD *)(v5 + 256)) >= 0 && (int)ExecutePccCommand(*(_QWORD *)(v5 + 256)) >= 0 )
     {
       v10 = (int *)(v5 + 80);
       if ( *(_BYTE *)(v9 + 8) != 127 || *v10 )

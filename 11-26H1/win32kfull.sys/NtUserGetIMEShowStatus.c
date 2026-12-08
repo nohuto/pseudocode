@@ -8,15 +8,14 @@
 
 LOGICAL NtUserGetIMEShowStatus(void)
 {
-  int v0; // edx
-  int v1; // ecx
-  __int64 v2; // r8
+  __int64 v0; // rdx
+  __int64 v1; // rcx
   LOGICAL IMEShowStatus; // ebx
-  __int64 v4; // rdx
-  __int64 v5; // rcx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
 
   EnterCrit(0LL, 0LL);
-  IMEShowStatus = GetIMEShowStatus(v1, v0, v2);
-  UserSessionSwitchLeaveCrit(v5, v4);
+  IMEShowStatus = GetIMEShowStatus(v1, v0);
+  UserSessionSwitchLeaveCrit(v4, v3);
   return IMEShowStatus;
 }

@@ -17,7 +17,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::UI::Themes::imple
   _QWORD *v7; // [rsp+30h] [rbp+8h] BYREF
 
   v7 = a2;
-  if ( winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>, a1 - 64) )
+  if ( winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>) )
   {
     v6 = v3 + 32;
     return v6 & -(__int64)(v3 != 0);

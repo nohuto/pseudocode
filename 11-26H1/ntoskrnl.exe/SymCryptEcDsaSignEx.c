@@ -186,7 +186,7 @@ LABEL_30:
         v43 = a1;
         while ( 1 )
         {
-          Value = SymCryptModInv(*(_DWORD **)(v9 + 624), (__int64)v49, (__int64)v49, a6 & 1, (__int64)v25, v16);
+          Value = SymCryptModInv(*(_DWORD **)(v9 + 624), (__int64)v49);
           if ( Value )
           {
             break;
@@ -206,14 +206,14 @@ LABEL_30:
           {
             do
             {
-              SymCryptModAdd(*(_DWORD **)(v9 + 624), (__int64)v40, (__int64)v40, (__int64)v40, (__int64)v25, v16);
+              SymCryptModAdd(*(_DWORD **)(v9 + 624), (__int64)v40);
               ++Value;
             }
             while ( Value < *(_DWORD *)(v9 + 64) );
           }
-          SymCryptModMul(*(_DWORD **)(v9 + 624), (__int64)v47, (__int64)v40, (__int64)v40, (__int64)v25, v16);
-          SymCryptModAdd(*(_DWORD **)(v9 + 624), (__int64)v54, (__int64)v40, (__int64)v40, (__int64)v25, v16);
-          SymCryptModMul(*(_DWORD **)(v9 + 624), (__int64)v40, (__int64)v49, (__int64)v40, (__int64)v25, v16);
+          SymCryptModMul(*(_DWORD **)(v9 + 624), (__int64)v47);
+          SymCryptModAdd(*(_DWORD **)(v9 + 624), (__int64)v54);
+          SymCryptModMul(*(_DWORD **)(v9 + 624), (__int64)v40);
           IsZero = SymCryptModElementIsZero(*(_QWORD *)(v9 + 624), (__int64)v40);
           if ( !((unsigned int)SymCryptModElementIsZero(*(_QWORD *)(v9 + 624), (__int64)v47) | IsZero) )
           {
@@ -240,7 +240,7 @@ LABEL_30:
             goto LABEL_30;
           }
 LABEL_21:
-          SymCryptEcpointSetRandom(v9, v55, (__int64)v51, (__int64)v25, v16);
+          SymCryptEcpointSetRandom(v9);
           SymCryptIntToModElement(v55, *(_DWORD **)(v9 + 624), v49, v25, v16);
         }
       }

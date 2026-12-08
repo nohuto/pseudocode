@@ -30,7 +30,7 @@ void __fastcall ObDestroyHandleRevocationBlock(_EX_RUNDOWN_REF *a1)
   CurrentThread = KeGetCurrentThread();
   p_Count = &a1[2].Count;
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire((__int64)&a1[2], 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&a1[2], 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)p_Count, 0LL) )
   {

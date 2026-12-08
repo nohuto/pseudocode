@@ -22,7 +22,7 @@ __int64 __fastcall CMouseProcessor::MouseInputDataEx::MouseInputDataEx(__int64 a
 
   v11 = 0uLL;
   v12 = *(_OWORD *)&_mm_unpackhi_pd((__m128d)0LL, (__m128d)0LL);
-  v8 = CMouseProcessor::EventTime::Now(v15, a2);
+  v8 = CMouseProcessor::EventTime::Now(v15);
   v9 = v8[2];
   v13 = *(_OWORD *)&v8->LowPart;
   v14 = v9;

@@ -20,8 +20,7 @@ void __fastcall ExpressRootPortEnableInterrupts(__int64 a1)
   int v4; // r9d
   KIRQL v5; // si
   unsigned int *v6; // r10
-  __int64 v7; // rdx
-  int v8; // eax
+  int v7; // eax
 
   if ( *(_BYTE *)(a1 + 1856) )
   {
@@ -44,18 +43,18 @@ void __fastcall ExpressRootPortEnableInterrupts(__int64 a1)
             && ((*(_BYTE *)(*(_QWORD *)(**(_QWORD **)(a1 + 8) + 136LL) + 72LL) & 8) != 0
              || (PciSystemWideHackFlags & 0x80u) != 0) )
           {
-            ExpressBridgeEnablePcInterrupt(a1, v7);
+            ExpressBridgeEnablePcInterrupt(a1);
             *(_DWORD *)(a1 + 1808) |= 8u;
           }
         }
       }
     }
     ExpressRootPortEnablePmeInterrupt(a1);
-    v8 = *(_DWORD *)(a1 + 1808) | 1;
-    *(_DWORD *)(a1 + 1808) = v8;
+    v7 = *(_DWORD *)(a1 + 1808) | 1;
+    *(_DWORD *)(a1 + 1808) = v7;
     if ( *(_BYTE *)(a1 + 1792) )
     {
-      if ( (v8 & 2) == 0 )
+      if ( (v7 & 2) == 0 )
       {
         ExpressBridgeClearSpuriousHotPlugStatus(a1);
         PciEnableDisableHotPlugInterrupts(*(_QWORD *)(a1 + 1800), 1u);

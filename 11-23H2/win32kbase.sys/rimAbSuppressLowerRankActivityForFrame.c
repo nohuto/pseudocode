@@ -209,7 +209,7 @@ __int64 __fastcall rimAbSuppressLowerRankActivityForFrame(HANDLE *a1, __int64 a2
       return v6;
     }
     RIMInsertSimulatedKeepAliveStateForActiveContacts((__int64)a1, *(_QWORD *)(a2 + 16), v27, v33);
-    v6 = RIMCompletePointerDeviceFrame(a1, *(LARGE_INTEGER **)(a2 + 16), 5u);
+    v6 = RIMCompletePointerDeviceFrame(a1, *(LARGE_INTEGER **)(a2 + 16));
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
       || (v23 = 1, WPP_GLOBAL_Control->Level < 4u) )

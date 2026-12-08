@@ -134,14 +134,14 @@ LABEL_4:
       v12 = *(_QWORD *)(a1 + 664);
       if ( (!v12 || (*(_DWORD *)(v12 + 64) & 2) == 0) && qword_1C028D820 && (int)qword_1C028D820() >= 0 )
       {
-        PostPlaySoundMessage(8LL);
+        PostPlaySoundMessage();
       }
     }
     if ( (unsigned int)IsShellProcess(a1) && *(_QWORD *)(a1 + 344) == grpdeskIODefault )
     {
       if ( (int)IsCleanupIAMAccessSupported() >= 0 )
       {
-        CleanupIAMAccess(*(_QWORD *)(a1 + 344));
+        CleanupIAMAccess();
       }
       if ( (*(_DWORD *)(*(_QWORD *)(a1 + 664) + 64LL) & 2) == 0 )
       {

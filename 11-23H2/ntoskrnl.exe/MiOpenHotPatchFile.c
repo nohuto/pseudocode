@@ -33,10 +33,10 @@ __int64 __fastcall MiOpenHotPatchFile(
   int SystemSection; // ebx
   __int64 v11; // r9
   int v12; // r14d
-  unsigned int v13; // ebx
+  int v13; // ebx
   unsigned int v14; // esi
   int v15; // eax
-  unsigned int SessionId; // ecx
+  int SessionId; // ecx
   __int64 *v17; // rax
   ULONG64 v18; // rsi
   unsigned __int16 Machine; // ax

@@ -6,35 +6,35 @@
  *     ?BoundaryFromValue@@YA?AW4Boundary@@MMM@Z
  */
 
-__int64 __fastcall CInteractionTracker::BoundaryFromValue(float *a1, float a2, int a3, __int64 a4)
+__int64 __fastcall CInteractionTracker::BoundaryFromValue(float *a1, float a2, int a3)
 {
-  float v5; // xmm1_4
-  float v6; // xmm2_4
-  int v7; // r8d
+  float v4; // xmm1_4
+  float v5; // xmm2_4
+  int v6; // r8d
 
+  v4 = 0.0;
   v5 = 0.0;
-  v6 = 0.0;
   if ( a3 )
   {
-    v7 = a3 - 1;
-    if ( v7 )
+    v6 = a3 - 1;
+    if ( v6 )
     {
-      if ( v7 == 1 )
+      if ( v6 == 1 )
       {
-        v5 = a1[61];
-        v6 = a1[62];
+        v4 = a1[61];
+        v5 = a1[62];
       }
     }
     else
     {
-      v5 = a1[50];
-      v6 = a1[53];
+      v4 = a1[50];
+      v5 = a1[53];
     }
   }
   else
   {
-    v5 = a1[49];
-    v6 = a1[52];
+    v4 = a1[49];
+    v5 = a1[52];
   }
-  return BoundaryFromValue(a2, v5, v6, a4);
+  return BoundaryFromValue(a2, v4, v5);
 }

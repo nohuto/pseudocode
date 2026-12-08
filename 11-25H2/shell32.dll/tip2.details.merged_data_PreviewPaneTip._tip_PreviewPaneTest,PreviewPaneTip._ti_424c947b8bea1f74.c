@@ -10,16 +10,8 @@
 __int64 __fastcall tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>(
         __int64 a1)
 {
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  _OWORD v4[3]; // [rsp+50h] [rbp-30h] BYREF
-
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *(_QWORD *)&v3 = 0x5100034F2F95LL;
-  *((_QWORD *)&v3 + 1) = "PreviewPaneTest";
-  v4[0] = v3;
-  v4[1] = 1uLL;
-  v4[2] = 0uLL;
-  tip2::details::shared_data<0,0,1>::shared_data<0,0,1>(a1 + 8, a1, (__int64)v4);
+  tip2::details::shared_data<0,0,1>::shared_data<0,0,1>(a1 + 8, a1);
   PreviewPaneTip::_tip_PreviewPaneTest::_tip_PreviewPaneTest((PreviewPaneTip::_tip_PreviewPaneTest *)(a1 + 256));
   *(_QWORD *)a1 = &tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>::`vftable';
   *(_DWORD *)(a1 + 360) = 1;

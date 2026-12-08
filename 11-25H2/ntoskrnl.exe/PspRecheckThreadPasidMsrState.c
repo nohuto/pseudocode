@@ -16,7 +16,7 @@ __int64 __fastcall PspRecheckThreadPasidMsrState(__int64 a1, __int64 a2)
   __int64 v6; // rbx
 
   v3 = 0;
-  if ( ExIsSvmPasidMsrUpdateRequiredForProcess(a1, a2) && *(char *)(a2 + 1449) >= 0 )
+  if ( ExIsSvmPasidMsrUpdateRequiredForProcess(a1) && *(char *)(a2 + 1449) >= 0 )
   {
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x70uLL, 'vSsP');
     if ( Pool2 )

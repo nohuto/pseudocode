@@ -16,7 +16,7 @@
 __int64 __fastcall NtfsPrepareCompressedWriteBuffer(
         _LIST_ENTRY *a1,
         __int64 a2,
-        __int64 a3,
+        LARGE_INTEGER a3,
         __int64 a4,
         ULONG UncompressedBufferSize,
         __int64 a6)
@@ -35,7 +35,7 @@ __int64 __fastcall NtfsPrepareCompressedWriteBuffer(
   ULONG v20; // [rsp+50h] [rbp-68h] BYREF
   PUCHAR UncompressedBuffer; // [rsp+58h] [rbp-60h] BYREF
   PVOID Bcb; // [rsp+60h] [rbp-58h] BYREF
-  __int64 v23; // [rsp+D0h] [rbp+18h]
+  LARGE_INTEGER v23; // [rsp+D0h] [rbp+18h]
   ULONG FinalCompressedSize; // [rsp+D8h] [rbp+20h] BYREF
 
   v23 = a3;
@@ -91,7 +91,7 @@ __int64 __fastcall NtfsPrepareCompressedWriteBuffer(
   else
   {
     v10 = UncompressedBufferSize;
-    NtfsMapStream(a1, a2, (LARGE_INTEGER)a3, UncompressedBufferSize, &Bcb, (PVOID *)&UncompressedBuffer);
+    NtfsMapStream(a1, a2, a3, UncompressedBufferSize, &Bcb, (PVOID *)&UncompressedBuffer);
     v11 = UncompressedBuffer;
   }
   v12 = STATUS_BUFFER_TOO_SMALL;
@@ -112,7 +112,7 @@ LABEL_10:
     v11 = UncompressedBuffer;
     goto LABEL_11;
   }
-  if ( (*(_DWORD *)(a2 + 192) & 0x80000) != 0 && NtfsIsZeroMemory(v11, v10, a3) )
+  if ( (*(_DWORD *)(a2 + 192) & 0x80000) != 0 && NtfsIsZeroMemory(v11, v10) )
   {
     if ( NtfsStatusDebugFlags )
     {

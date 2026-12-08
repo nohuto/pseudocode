@@ -82,7 +82,7 @@ __int64 __fastcall CStackComposer::GetFinalBitmap(WCHAR *this, HBITMAP *a2, __in
           || (v8 = RenderIcon((SHSTOCKICONID)*(_DWORD *)&this[2 * v11 + 42], this + 170, CompatibleDC, v23), v8 >= 0) )
         {
           Gdiplus::Graphics::Graphics((Gdiplus::Graphics *)&v26, (__int64)CompatibleDC);
-          Gdiplus::Graphics::SetInterpolationMode((__int64)&v26, 6LL);
+          Gdiplus::Graphics::SetInterpolationMode((__int64)&v26);
           v14 = v26;
           v15 = GdipSetSmoothingMode(v26, 4LL);
           v16 = v27;

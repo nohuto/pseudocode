@@ -64,7 +64,7 @@ LABEL_13:
 LABEL_19:
     if ( (v9 & 8) != 0 && (*(_DWORD *)(v3 + 4) & 0x20) != 0 || v10 )
     {
-      result = MiAddRun((_QWORD *)a1, v4);
+      result = MiAddRun((__int64 *)a1, v4);
       if ( (int)result < 0 )
       {
         return result;

@@ -27,13 +27,12 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolyg
   __int64 v17; // rcx
   __int64 v18; // r11
   bool v19; // zf
-  __int64 v20; // rdx
-  _QWORD *v21; // rax
-  __int64 v22; // rcx
-  __int64 v23; // r11
-  __int128 v24; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v25; // [rsp+30h] [rbp-28h]
-  __int64 v26; // [rsp+60h] [rbp+8h] BYREF
+  _QWORD *v20; // rax
+  __int64 v21; // rcx
+  __int64 v22; // r11
+  __int128 v23; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v24; // [rsp+30h] [rbp-28h]
+  __int64 v25; // [rsp+60h] [rbp+8h] BYREF
 
   v4 = (_QWORD *)*a1;
   if ( !*(_BYTE *)(a3 + 25) )
@@ -53,11 +52,11 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolyg
 LABEL_10:
       std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>,0>>::_Find_lower_bound<D2D_VECTOR_2F>(
         (__int64)a1,
-        (float **)&v24,
+        (float **)&v23,
         a4);
       if ( std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>,0>>::_Lower_bound_duplicate<D2D_VECTOR_2F>(
              v12,
-             v25,
+             v24,
              a4) )
       {
         *(_QWORD *)a2 = v13;
@@ -65,7 +64,7 @@ LABEL_10:
         *(_BYTE *)(a2 + 16) = 1;
         goto LABEL_6;
       }
-      *(_OWORD *)a2 = v24;
+      *(_OWORD *)a2 = v23;
 LABEL_13:
       *(_BYTE *)(a2 + 16) = 0;
       goto LABEL_6;
@@ -75,8 +74,8 @@ LABEL_13:
            a4,
            v11) )
     {
-      v26 = a3;
-      v16 = std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>>,std::_Iterator_base0>::operator--(&v26);
+      v25 = a3;
+      v16 = std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>>,std::_Iterator_base0>::operator--(&v25);
       if ( !CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::CompareEdgeDirection::operator()(
               v17,
               (float *)(*v16 + 28),
@@ -98,16 +97,14 @@ LABEL_19:
     }
     if ( CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::CompareEdgeDirection::operator()(v14, v15, a4) )
     {
-      v26 = a3;
-      v21 = std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(
-              &v26,
-              v20);
-      v23 = *v21;
-      if ( !*(_BYTE *)(*v21 + 25LL)
+      v25 = a3;
+      v20 = std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v25);
+      v22 = *v20;
+      if ( !*(_BYTE *)(*v20 + 25LL)
         && !CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::CompareEdgeDirection::operator()(
-              v22,
+              v21,
               a4,
-              (float *)(v23 + 28)) )
+              (float *)(v22 + 28)) )
       {
         goto LABEL_10;
       }
@@ -115,7 +112,7 @@ LABEL_19:
       *(_BYTE *)(a2 + 16) = 0;
       if ( v19 )
       {
-        *(_QWORD *)a2 = v23;
+        *(_QWORD *)a2 = v22;
         goto LABEL_19;
       }
     }

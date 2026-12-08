@@ -16,9 +16,9 @@ __int64 __fastcall MiReturnSystemPtes(__int64 a1, int a2, __int64 a3, __int64 a4
   bool v9; // cf
   __int64 v10; // rax
   __int64 v11; // rdx
-  __int64 v12; // r8
+  int v12; // r8d
   unsigned __int64 v13; // rbx
-  unsigned int v15; // eax
+  int v15; // eax
 
   v4 = *(_DWORD *)(a1 + 40);
   v6 = 16 * a4;
@@ -35,12 +35,12 @@ __int64 __fastcall MiReturnSystemPtes(__int64 a1, int a2, __int64 a3, __int64 a4
   }
   _InterlockedAdd64((volatile signed __int64 *)(a1 + 56), -v6);
   v11 = (v10 + 8 * v8) << 25;
-  v12 = *(unsigned int *)(a1 + 44);
+  v12 = *(_DWORD *)(a1 + 44);
   v13 = (v11 + (v6 << 28)) >> 16;
   if ( a2 == 1 )
   {
     v15 = 10;
-    if ( (_DWORD)v12 == 8 )
+    if ( v12 == 8 )
     {
       v15 = 12;
     }

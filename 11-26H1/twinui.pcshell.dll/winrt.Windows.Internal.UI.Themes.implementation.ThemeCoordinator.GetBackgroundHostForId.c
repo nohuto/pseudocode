@@ -22,32 +22,31 @@ __int64 *__fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeC
         unsigned __int64 a3)
 {
   bool v6; // si
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  __int64 v10; // [rsp+28h] [rbp-30h] BYREF
-  __int64 v11; // [rsp+38h] [rbp-20h]
+  __int64 v7; // rdx
+  __int64 v9; // [rsp+28h] [rbp-30h] BYREF
+  __int64 v10; // [rsp+38h] [rbp-20h]
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  RTL_SRWLOCK *v13; // [rsp+60h] [rbp+8h] BYREF
-  __int64 *v14; // [rsp+68h] [rbp+10h]
-  unsigned __int64 v15; // [rsp+70h] [rbp+18h] BYREF
+  RTL_SRWLOCK *v12; // [rsp+60h] [rbp+8h] BYREF
+  __int64 *v13; // [rsp+68h] [rbp+10h]
+  unsigned __int64 v14; // [rsp+70h] [rbp+18h] BYREF
 
-  v15 = a3;
-  v14 = a2;
+  v14 = a3;
+  v13 = a2;
   *a2 = 0LL;
   v6 = 1;
-  wil::AcquireSRWLockExclusive(&v13, (RTL_SRWLOCK *)(a1 + 208));
+  wil::AcquireSRWLockExclusive(&v12, (RTL_SRWLOCK *)(a1 + 208));
   std::_Tree<std::_Tmap_traits<HWND__ *,ExeData,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,ExeData>>,0>>::_Find_lower_bound<HWND__ *>(
     (__int64 *)(a1 + 240),
-    &v10,
-    &v15);
-  v8 = v11;
-  if ( *(_BYTE *)(v11 + 25) || a3 < *(_QWORD *)(v11 + 32) )
+    &v9,
+    &v14);
+  v7 = v10;
+  if ( *(_BYTE *)(v10 + 25) || a3 < *(_QWORD *)(v10 + 32) )
   {
-    v8 = *(_QWORD *)(a1 + 240);
+    v7 = *(_QWORD *)(a1 + 240);
   }
   else
   {
-    v6 = v11 == *(_QWORD *)(a1 + 240);
+    v6 = v10 == *(_QWORD *)(a1 + 240);
   }
   if ( v6 )
   {
@@ -58,7 +57,7 @@ __int64 *__fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeC
       (const char *)0x8000FFFFLL,
       1);
   }
-  winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref(a2, *(_QWORD *)(v8 + 40), v7);
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v13);
+  winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref(a2, *(_QWORD *)(v7 + 40));
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v12);
   return a2;
 }

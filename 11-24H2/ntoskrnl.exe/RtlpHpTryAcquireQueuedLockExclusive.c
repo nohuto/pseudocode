@@ -43,7 +43,7 @@ __int64 __fastcall RtlpHpTryAcquireQueuedLockExclusive(LONG *BugCheckParameter2,
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v9 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 1LL);
+    v9 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
     if ( !_interlockedbittestandset64(BugCheckParameter2, 0LL) )
     {
       if ( v9 )

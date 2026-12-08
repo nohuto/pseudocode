@@ -17,24 +17,26 @@
  *     <none>
  */
 
-__int64 __fastcall GetDpiCacheIndex(int a1)
+__int64 __fastcall GetDpiCacheIndex(__int64 a1, __int64 a2)
 {
-  unsigned int v2; // edi
-  int v3; // edx
+  int v2; // ebx
+  unsigned int v3; // edi
+  int v4; // edx
 
-  v2 = -1;
-  if ( a1 == *(unsigned __int16 *)(*(_QWORD *)(W32GetUserSessionState() + 21040) + 6998LL) )
+  v2 = a1;
+  v3 = -1;
+  if ( (_DWORD)a1 == *(unsigned __int16 *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040) + 6998LL) )
   {
     return 0;
   }
-  else if ( a1 >= 96 && a1 == 24 * (a1 / 0x18u) )
+  else if ( v2 >= 96 && v2 == 24 * (v2 / 0x18u) )
   {
-    v3 = (a1 - 72) / 24;
-    if ( v3 >= 18 )
+    v4 = (v2 - 72) / 24;
+    if ( v4 >= 18 )
     {
       return (unsigned int)-1;
     }
-    return (unsigned int)v3;
+    return (unsigned int)v4;
   }
-  return v2;
+  return v3;
 }

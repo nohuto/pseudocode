@@ -23,7 +23,7 @@ __int64 __fastcall HideInkCursorProvider::DoHideInkCursorStop(
   v9 = a2;
   if ( (*((_DWORD *)this + 14))-- == 1 )
   {
-    ForceHidePenCursor(0, (int)a2, a3);
+    ForceHidePenCursor(0LL, (__int64)a2);
   }
   if ( (unsigned int)dword_1403B0BA0 > 4 )
   {

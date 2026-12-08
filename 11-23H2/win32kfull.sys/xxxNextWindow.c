@@ -258,7 +258,7 @@ __int64 __fastcall xxxNextWindow(__int64 a1, int a2)
             SmartObjStackRefBase<tagMENU>::~SmartObjStackRefBase<tagMENU>((__int64 *)&v64);
             if ( gspwndAltTab )
             {
-              PostMessage((unsigned __int64)gspwndAltTab, 16LL, 0LL, 0LL);
+              PostMessage((struct tagWND *)gspwndAltTab, 0x10u, 0LL, 0LL);
             }
             v63 = Window;
             v62 = &gspwndAltTab;

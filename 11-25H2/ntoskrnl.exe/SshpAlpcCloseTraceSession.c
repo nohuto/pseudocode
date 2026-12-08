@@ -15,7 +15,7 @@ __int64 SshpAlpcCloseTraceSession()
   __int64 *v1; // rbx
   _QWORD v3[3]; // [rsp+20h] [rbp-18h] BYREF
 
-  v0 = KeAbPreAcquire((__int64)&stru_140F06C08, 0LL, 0LL);
+  v0 = KeAbPreAcquire((__int64)&stru_140F06C08, 0LL);
   v1 = v0;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&stru_140F06C08, 0LL) )
   {

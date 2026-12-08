@@ -24,12 +24,11 @@ BOOL NtUserSetCursorPos(LONG X, LONG Y)
   __int64 v12; // rdx
   char v14; // si
   int LastError; // ebx
-  int v16; // edx
-  int v17; // ecx
-  __int64 v18; // r8
-  __int64 v19; // rax
-  __int64 v20; // [rsp+40h] [rbp-38h]
-  const char **v21; // [rsp+90h] [rbp+18h] BYREF
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // rax
+  __int64 v19; // [rsp+40h] [rbp-38h]
+  const char **v20; // [rsp+90h] [rbp+18h] BYREF
 
   v4 = 1;
   v5 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -38,7 +37,7 @@ BOOL NtUserSetCursorPos(LONG X, LONG Y)
   v6 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(X, Y, WPP_GLOBAL_Control);
+    UserSessionState = W32GetUserSessionState(X, Y);
     WPP_RECORDER_AND_TRACE_SF_DD(
       WPP_GLOBAL_Control->Logger,
       v5,
@@ -51,7 +50,7 @@ BOOL NtUserSetCursorPos(LONG X, LONG Y)
       X,
       Y);
   }
-  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v21, "SetCursorPos", 0LL);
+  InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(&v20, "SetCursorPos", 0LL);
   EnterCrit(0LL, 0LL);
   v8 = zzzSetCursorPos((unsigned int)X, (unsigned int)Y);
   v11 = v8;
@@ -68,21 +67,21 @@ BOOL NtUserSetCursorPos(LONG X, LONG Y)
     if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
       LastError = UserGetLastError();
-      v19 = W32GetUserSessionState(v17, v16, v18);
-      LODWORD(v20) = LastError;
+      v18 = W32GetUserSessionState(v17, v16);
+      LODWORD(v19) = LastError;
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
         v4,
         v14,
-        *(void **)(v19 + 70528),
+        *(void **)(v18 + 70528),
         2u,
         0x14u,
         0x30u,
         (GUID *)&WPP_873ea751ae4c34c9f820d6af63ad9a48_Traceguids,
-        v20);
+        v19);
     }
   }
   UserSessionSwitchLeaveCrit(v10, v9);
-  InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v21, v12);
+  InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegion(&v20, v12);
   return v11;
 }

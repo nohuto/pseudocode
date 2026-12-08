@@ -119,7 +119,7 @@ LABEL_2:
 LABEL_24:
         CurrentThread = KeGetCurrentThread();
         --CurrentThread->KernelApcDisable;
-        v15 = KeAbPreAcquire((__int64)&VslpReservedTransferLock, 0LL, 0LL);
+        v15 = KeAbPreAcquire((__int64)&VslpReservedTransferLock, 0LL);
         v16 = v15;
         if ( _interlockedbittestandset64((volatile signed __int32 *)&VslpReservedTransferLock, 0LL) )
         {

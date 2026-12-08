@@ -26,7 +26,7 @@ __int64 __fastcall MiMapHotPatchImageInSystemSpace(_QWORD *a1)
   unsigned int v14; // r8d
   struct _MDL **v15; // r9
   struct _MDL *v16; // rcx
-  unsigned __int64 v17; // rdi
+  __int64 v17; // rdi
   int v18; // [rsp+60h] [rbp+8h] BYREF
 
   v18 = 0;
@@ -81,7 +81,7 @@ __int64 __fastcall MiMapHotPatchImageInSystemSpace(_QWORD *a1)
   }
   MiFillSystemPtes((_QWORD *)v17, (unsigned int)v3, (__int64)v7, 4u, 2, &v18);
   v5->MdlFlags |= 1u;
-  v5->MappedSystemVa = (PVOID)((__int64)(v17 << 25) >> 16);
+  v5->MappedSystemVa = (PVOID)(v17 << 25 >> 16);
   result = 0LL;
   a1[8] = v5;
   return result;

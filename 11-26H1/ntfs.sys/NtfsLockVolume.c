@@ -135,7 +135,7 @@ LABEL_34:
         {
           NtfsAcquireExclusiveVcb((__int64)a1, v8, 0);
         }
-        NtfsUpdateDeleteNotificationVolumeSetting((__int64)a1, v8, 0LL);
+        NtfsUpdateDeleteNotificationVolumeSetting((__int64)a1, v8);
         ExAcquireFastMutexUnsafe((PFAST_MUTEX)(v8 + 6256));
         *(_DWORD *)(v8 + 6436) &= ~HIDWORD(v26);
         ExReleaseFastMutexUnsafe((PFAST_MUTEX)(v8 + 6256));

@@ -9,73 +9,73 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall InputTraceLogging::Mouse::QueueUserModeInput(__int64 a1, const struct CInputDest *a2, __int64 a3)
+void __fastcall InputTraceLogging::Mouse::QueueUserModeInput(__int64 a1, const struct CInputDest *a2)
 {
-  __int64 v4; // r9
-  int v5; // eax
-  __int64 v6; // r8
-  __int64 v7; // rdx
+  __int64 v3; // r9
+  int v4; // eax
+  __int64 v5; // r8
+  __int64 v6; // rdx
   __int64 WindowDetails; // rax
-  __int128 v9; // xmm1
-  __int64 v10; // r8
-  __int64 v11; // r9
-  int v12; // [rsp+60h] [rbp-29h] BYREF
-  int v13; // [rsp+64h] [rbp-25h] BYREF
-  __int128 v14; // [rsp+68h] [rbp-21h] BYREF
-  __int64 v15; // [rsp+78h] [rbp-11h] BYREF
-  __int64 v16; // [rsp+80h] [rbp-9h] BYREF
-  __int128 v17; // [rsp+88h] [rbp-1h]
-  __int128 v18; // [rsp+98h] [rbp+Fh]
-  __int64 v19; // [rsp+A8h] [rbp+1Fh]
-  _BYTE v20[48]; // [rsp+B0h] [rbp+27h] BYREF
-  __int64 v21; // [rsp+100h] [rbp+77h] BYREF
-  __int64 v22; // [rsp+108h] [rbp+7Fh] BYREF
+  __int128 v8; // xmm1
+  __int64 v9; // r8
+  __int64 v10; // r9
+  int v11; // [rsp+60h] [rbp-29h] BYREF
+  int v12; // [rsp+64h] [rbp-25h] BYREF
+  __int128 v13; // [rsp+68h] [rbp-21h] BYREF
+  __int64 v14; // [rsp+78h] [rbp-11h] BYREF
+  __int64 v15; // [rsp+80h] [rbp-9h] BYREF
+  __int128 v16; // [rsp+88h] [rbp-1h]
+  __int128 v17; // [rsp+98h] [rbp+Fh]
+  __int64 v18; // [rsp+A8h] [rbp+1Fh]
+  _BYTE v19[48]; // [rsp+B0h] [rbp+27h] BYREF
+  __int64 v20; // [rsp+100h] [rbp+77h] BYREF
+  __int64 v21; // [rsp+108h] [rbp+7Fh] BYREF
 
-  if ( !InputTraceLogging::Enabled(0, a2, a3, a2) )
+  if ( !InputTraceLogging::Enabled(0) )
   {
     return;
   }
-  v5 = *(_DWORD *)(v4 + 92);
-  if ( v5 == 1 )
+  v4 = *(_DWORD *)(v3 + 92);
+  if ( v4 == 1 )
   {
-    v6 = *(_QWORD *)(v4 + 80);
+    v5 = *(_QWORD *)(v3 + 80);
 LABEL_4:
-    v7 = 0LL;
+    v6 = 0LL;
     goto LABEL_5;
   }
-  v6 = 0LL;
-  if ( v5 != 2 )
+  v5 = 0LL;
+  if ( v4 != 2 )
   {
     goto LABEL_4;
   }
-  v7 = *(_QWORD *)(v4 + 80);
+  v6 = *(_QWORD *)(v3 + 80);
 LABEL_5:
-  WindowDetails = InputTraceLogging::GetWindowDetails((__int64)v20, v7, v6);
-  v9 = *(_OWORD *)(WindowDetails + 16);
-  v17 = *(_OWORD *)WindowDetails;
-  v19 = *(_QWORD *)(WindowDetails + 32);
-  v18 = v9;
+  WindowDetails = InputTraceLogging::GetWindowDetails((__int64)v19, v6, v5);
+  v8 = *(_OWORD *)(WindowDetails + 16);
+  v16 = *(_OWORD *)WindowDetails;
+  v18 = *(_QWORD *)(WindowDetails + 32);
+  v17 = v8;
   if ( (unsigned int)dword_1C027F830 > 4 && tlgKeywordOn((__int64)&dword_1C027F830, 64LL) )
   {
+    v13 = v16;
+    LODWORD(v20) = HIDWORD(v18);
+    LODWORD(v21) = v18;
+    v11 = HIDWORD(v17);
+    v12 = DWORD2(v17);
     v14 = v17;
-    LODWORD(v21) = HIDWORD(v19);
-    LODWORD(v22) = v19;
-    v12 = HIDWORD(v18);
-    v13 = DWORD2(v18);
-    v15 = v18;
-    v16 = a1;
+    v15 = a1;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
       (__int64)&dword_1C027F830,
       (unsigned __int8 *)dword_1C0255FAE,
+      v9,
       v10,
-      v11,
-      (__int64)&v16,
-      (const WCHAR **)&v15,
-      (__int64)&v13,
+      (__int64)&v15,
+      (const WCHAR **)&v14,
       (__int64)&v12,
-      (__int64)&v22,
+      (__int64)&v11,
       (__int64)&v21,
-      (const WCHAR **)&v14 + 1,
-      (void **)&v14);
+      (__int64)&v20,
+      (const WCHAR **)&v13 + 1,
+      (void **)&v13);
   }
 }

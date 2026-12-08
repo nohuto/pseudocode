@@ -34,7 +34,7 @@ __int64 __fastcall CmpWaitOnHiveWriteQueue(__int64 a1, ULONG_PTR a2)
   HvUnlockHiveFlusherExclusive(a1);
   CmpUnlockRegistry();
   CmpTraceHiveFlushStartWaitForActive();
-  v4 = KeAbPreAcquire(a2, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a2, 0LL);
   v6 = (__int64)v4;
   if ( v4 )
   {
@@ -43,7 +43,7 @@ __int64 __fastcall CmpWaitOnHiveWriteQueue(__int64 a1, ULONG_PTR a2)
   KeWaitForSingleObject(&Object, Executive, 0, 0, 0LL);
   if ( v6 )
   {
-    v8 = KeAbPreAcquire(a2, v6, 0LL);
+    v8 = KeAbPreAcquire(a2, v6);
     KeAbPostReleaseEx(a2, (ULONG_PTR)v8);
   }
   CmpTraceHiveFlushFinishWaitForActive();

@@ -30,58 +30,55 @@ __int64 HalpHpetDiscover()
   unsigned int v11; // r13d
   __int64 v12; // rbx
   unsigned int *v13; // r15
-  __int64 v14; // r8
-  int v15; // eax
-  unsigned int v16; // ebx
-  int v17; // edi
-  unsigned __int8 v18; // dl
-  int v19; // eax
-  __int64 v20; // r9
-  char v21; // cl
-  __int64 v22; // r8
-  __int64 v23; // r9
-  signed __int32 v25[8]; // [rsp+8h] [rbp-100h] BYREF
-  int v26; // [rsp+28h] [rbp-E0h] BYREF
-  unsigned int v27; // [rsp+30h] [rbp-D8h]
-  __int64 v28; // [rsp+38h] [rbp-D0h] BYREF
-  __int64 (__fastcall *v29)(); // [rsp+40h] [rbp-C8h]
-  __int64 (*v30)(__int64); // [rsp+48h] [rbp-C0h]
-  void (__fastcall *v31)(__int64); // [rsp+50h] [rbp-B8h]
-  __int64 (__fastcall *v32)(int *, int, unsigned __int64); // [rsp+58h] [rbp-B0h]
-  __int64 (__fastcall *v33)(); // [rsp+60h] [rbp-A8h]
-  _OWORD *v34; // [rsp+90h] [rbp-78h]
-  int v35; // [rsp+98h] [rbp-70h]
-  int v36; // [rsp+9Ch] [rbp-6Ch]
-  __int64 v37; // [rsp+A0h] [rbp-68h]
-  int v38; // [rsp+A8h] [rbp-60h]
-  int v39; // [rsp+ACh] [rbp-5Ch]
-  int v40; // [rsp+B0h] [rbp-58h]
-  int v41; // [rsp+B4h] [rbp-54h]
-  int v42; // [rsp+B8h] [rbp-50h]
-  int v43; // [rsp+BCh] [rbp-4Ch]
-  int v44; // [rsp+C0h] [rbp-48h]
-  int v45; // [rsp+C4h] [rbp-44h]
-  __int64 v46; // [rsp+C8h] [rbp-40h]
-  unsigned int *v47; // [rsp+D0h] [rbp-38h]
-  unsigned __int64 v48; // [rsp+D8h] [rbp-30h]
-  _OWORD v49[2]; // [rsp+E0h] [rbp-28h] BYREF
-  __int64 v50; // [rsp+100h] [rbp-8h]
+  int v14; // eax
+  unsigned int v15; // ebx
+  int v16; // edi
+  unsigned __int8 v17; // dl
+  int v18; // eax
+  char v19; // cl
+  int v20; // r9d
+  signed __int32 v22[8]; // [rsp+8h] [rbp-100h] BYREF
+  int v23; // [rsp+28h] [rbp-E0h] BYREF
+  unsigned int v24; // [rsp+30h] [rbp-D8h]
+  __int64 v25; // [rsp+38h] [rbp-D0h] BYREF
+  __int64 (__fastcall *v26)(); // [rsp+40h] [rbp-C8h]
+  __int64 (*v27)(); // [rsp+48h] [rbp-C0h]
+  void (__fastcall *v28)(__int64); // [rsp+50h] [rbp-B8h]
+  __int64 (__fastcall *v29)(int *, int, unsigned __int64); // [rsp+58h] [rbp-B0h]
+  __int64 (__fastcall *v30)(); // [rsp+60h] [rbp-A8h]
+  _OWORD *v31; // [rsp+90h] [rbp-78h]
+  int v32; // [rsp+98h] [rbp-70h]
+  int v33; // [rsp+9Ch] [rbp-6Ch]
+  __int64 v34; // [rsp+A0h] [rbp-68h]
+  int v35; // [rsp+A8h] [rbp-60h]
+  int v36; // [rsp+ACh] [rbp-5Ch]
+  int v37; // [rsp+B0h] [rbp-58h]
+  int v38; // [rsp+B4h] [rbp-54h]
+  int v39; // [rsp+B8h] [rbp-50h]
+  int v40; // [rsp+BCh] [rbp-4Ch]
+  int v41; // [rsp+C0h] [rbp-48h]
+  int v42; // [rsp+C4h] [rbp-44h]
+  __int64 v43; // [rsp+C8h] [rbp-40h]
+  unsigned int *v44; // [rsp+D0h] [rbp-38h]
+  unsigned __int64 v45; // [rsp+D8h] [rbp-30h]
+  _OWORD v46[2]; // [rsp+E0h] [rbp-28h] BYREF
+  __int64 v47; // [rsp+100h] [rbp-8h]
 
-  LOWORD(v26) = 0;
-  memset(v49, 0, sizeof(v49));
-  v50 = 0LL;
+  LOWORD(v23) = 0;
+  memset(v46, 0, sizeof(v46));
+  v47 = 0LL;
   AcpiTable = HalSocGetAcpiTable(1413828680);
   v2 = AcpiTable;
   if ( AcpiTable )
   {
-    if ( !AcpiTable[40] && (int)HalSocRequestConfigurationData(1, v1, (char *)&v26 + 1) >= 0 )
+    if ( !AcpiTable[40] && (int)HalSocRequestConfigurationData(1, v1, (char *)&v23 + 1) >= 0 )
     {
       HalpHpetPhysicalAddress = *(LARGE_INTEGER *)(v2 + 44);
-      if ( !HalpHpetPhysicalAddress.HighPart || BYTE1(v26) )
+      if ( !HalpHpetPhysicalAddress.HighPart || BYTE1(v23) )
       {
-        v47 = (unsigned int *)HalMapIoSpace(HalpHpetPhysicalAddress, 0x400uLL, MmNonCached);
-        v3 = v47;
-        if ( v47 )
+        v44 = (unsigned int *)HalMapIoSpace(HalpHpetPhysicalAddress, 0x400uLL, MmNonCached);
+        v3 = v44;
+        if ( v44 )
         {
           if ( HalRegisterPermanentAddressUsage(HalpHpetPhysicalAddress, 0x400u) >= 0 )
           {
@@ -101,7 +98,7 @@ __int64 HalpHpetDiscover()
                   HalpHpetLegacyInterrupts = 1;
                 }
                 v6 = (((unsigned __int64)v3[1] >> 1) + 1000000000000000LL) / v3[1];
-                v48 = v6;
+                v45 = v6;
                 if ( v5 == 4318 )
                 {
                   HalpHpetLegacyInterrupts = 0;
@@ -116,88 +113,88 @@ __int64 HalpHpetDiscover()
                 {
                   v12 = (unsigned int)v6;
                   v13 = v3 + 64;
-                  v46 = (unsigned int)v6;
+                  v43 = (unsigned int)v6;
                   while ( 1 )
                   {
-                    memset_0(&v28, 0, 0x90uLL);
-                    v34 = v49;
-                    v50 = 0LL;
-                    v29 = HalpHpetInitialize;
-                    v37 = v12;
-                    v31 = HalpHpetAcknowledgeInterrupt;
-                    memset((char *)v49 + 4, 0, 20);
-                    v28 = 0x9000000001LL;
-                    v32 = HalpHpetArmTimer;
-                    v33 = HalpHpetStop;
-                    v15 = (v11 + 1) | ((unsigned __int8)v2[52] << 16);
-                    LODWORD(v49[0]) = v11;
-                    v45 = v15;
-                    *((LARGE_INTEGER *)&v49[1] + 1) = HalpHpetPhysicalAddress;
-                    v16 = *v13 & 0xFFFFBFFB;
-                    v36 = 31;
-                    v35 = 40;
-                    v43 = 1;
-                    v42 = 1;
-                    v44 = 3;
-                    v38 = 1;
-                    v39 = 48;
-                    *v13 = v16;
-                    v27 = v11 + 1;
-                    _InterlockedOr(v25, 0);
-                    if ( (v16 & 0x10) != 0 )
+                    memset_0(&v25, 0, 0x90uLL);
+                    v31 = v46;
+                    v47 = 0LL;
+                    v26 = HalpHpetInitialize;
+                    v34 = v12;
+                    v28 = HalpHpetAcknowledgeInterrupt;
+                    memset((char *)v46 + 4, 0, 20);
+                    v25 = 0x9000000001LL;
+                    v29 = HalpHpetArmTimer;
+                    v30 = HalpHpetStop;
+                    v14 = (v11 + 1) | ((unsigned __int8)v2[52] << 16);
+                    LODWORD(v46[0]) = v11;
+                    v42 = v14;
+                    *((LARGE_INTEGER *)&v46[1] + 1) = HalpHpetPhysicalAddress;
+                    v15 = *v13 & 0xFFFFBFFB;
+                    v33 = 31;
+                    v32 = 40;
+                    v40 = 1;
+                    v39 = 1;
+                    v41 = 3;
+                    v35 = 1;
+                    v36 = 48;
+                    *v13 = v15;
+                    v24 = v11 + 1;
+                    _InterlockedOr(v22, 0);
+                    if ( (v15 & 0x10) != 0 )
                     {
-                      v17 = 112;
-                      BYTE12(v49[0]) = 1;
-                      v39 = 112;
+                      v16 = 112;
+                      BYTE12(v46[0]) = 1;
+                      v36 = 112;
                     }
                     else
                     {
-                      v17 = v39;
+                      v16 = v36;
                     }
-                    if ( (v16 & 0x20) != 0 )
+                    if ( (v15 & 0x20) != 0 )
                     {
-                      *v13 = v16 | 0x100;
-                      _InterlockedOr(v25, 0);
-                      v16 = *v13;
+                      *v13 = v15 | 0x100;
+                      _InterlockedOr(v22, 0);
+                      v15 = *v13;
                       if ( (*v13 & 0x100) == 0 )
                       {
                         goto LABEL_41;
                       }
-                      v17 = v39;
+                      v16 = v36;
                     }
-                    v18 = 0;
-                    LODWORD(v50) = v16;
+                    v17 = 0;
+                    LODWORD(v47) = v15;
                     if ( HalpHpetLegacyInterrupts )
                     {
-                      v19 = HalSocRequestConfigurationData(2, 0LL, (char *)&v26);
-                      v21 = v26;
-                      if ( v19 < 0 )
+                      v18 = HalSocRequestConfigurationData(2, 0LL, (char *)&v23);
+                      v19 = v23;
+                      if ( v18 < 0 )
                       {
-                        v21 = 0;
+                        v19 = 0;
                       }
-                      LOBYTE(v26) = v21;
+                      LOBYTE(v23) = v19;
                       if ( !v11 )
                       {
-                        v17 |= 0x100u;
-                        v39 = v17;
-                        v40 = v21 == 0 ? 2 : 0;
+                        v16 |= 0x100u;
+                        v36 = v16;
+                        v37 = v19 == 0 ? 2 : 0;
                         v7 |= 4u;
                         goto LABEL_39;
                       }
                       if ( v11 == 1 )
                       {
-                        v40 = 8;
-                        v17 |= 0x100u;
-                        v39 = v17;
+                        v37 = 8;
+                        v16 |= 0x100u;
+                        v36 = v16;
                         v7 |= 0x100u;
 LABEL_39:
-                        if ( (v17 & 0xF00) != 0 )
+                        if ( (v16 & 0xF00) != 0 )
                         {
-                          HalpTimerRegister((__int64)&v28, 0LL, v14, v20);
+                          HalpTimerRegister((__int64)&v25, 0LL);
                         }
                         goto LABEL_41;
                       }
-                      if ( (v16 & 0x8000) != 0 )
+                      if ( (v15 & 0x8000) != 0 )
                       {
                         goto LABEL_39;
                       }
@@ -205,56 +202,55 @@ LABEL_39:
                     else
                     {
                       v20 = ~v7 & v13[1];
-                      if ( (~v7 & v13[1]) != 0 )
+                      if ( v20 )
                       {
-                        while ( v18 < 0x20u )
+                        while ( v17 < 0x20u )
                         {
-                          v14 = (unsigned int)(1 << v18);
-                          if ( ((unsigned int)v14 & (unsigned int)v20) != 0 )
+                          if ( ((1 << v17) & v20) != 0 )
                           {
-                            LOWORD(v17) = v39 | 0x200;
-                            v39 |= 0x200u;
-                            v41 = v18 + (unsigned __int16)HalpHpetGsiOffset;
-                            v7 |= v14;
-                            BYTE4(v49[0]) = v18;
+                            LOWORD(v16) = v36 | 0x200;
+                            v36 |= 0x200u;
+                            v38 = v17 + (unsigned __int16)HalpHpetGsiOffset;
+                            v7 |= 1 << v17;
+                            BYTE4(v46[0]) = v17;
                             goto LABEL_39;
                           }
-                          ++v18;
+                          ++v17;
                         }
-                        LOWORD(v17) = v39;
+                        LOWORD(v16) = v36;
                         goto LABEL_39;
                       }
                     }
 LABEL_41:
-                    v11 = v27;
+                    v11 = v24;
                     v13 += 8;
-                    v12 = v46;
-                    if ( v27 >= v10 )
+                    v12 = v43;
+                    if ( v24 >= v10 )
                     {
-                      v3 = v47;
+                      v3 = v44;
                       break;
                     }
                   }
                 }
 LABEL_43:
-                memset_0(&v28, 0, 0x90uLL);
-                v28 = 0x9000000001LL;
-                v50 = 0LL;
-                v37 = (unsigned int)v48;
-                memset(v49, 0, sizeof(v49));
-                LODWORD(v49[0]) = -1;
-                v34 = v49;
-                v29 = HalpHpetInitialize;
-                v30 = HalpHpetQueryCounter;
-                v31 = HalpHpetAcknowledgeInterrupt;
-                v32 = HalpHpetArmTimer;
-                v45 = (unsigned __int8)v2[52] << 16;
-                v36 = 32;
-                v35 = 40;
-                v44 = 3;
-                v38 = 1;
-                v39 = 2;
-                HalpTimerRegister((__int64)&v28, 0LL, v22, v23);
+                memset_0(&v25, 0, 0x90uLL);
+                v25 = 0x9000000001LL;
+                v47 = 0LL;
+                v34 = (unsigned int)v45;
+                memset(v46, 0, sizeof(v46));
+                LODWORD(v46[0]) = -1;
+                v31 = v46;
+                v26 = HalpHpetInitialize;
+                v27 = HalpHpetQueryCounter;
+                v28 = HalpHpetAcknowledgeInterrupt;
+                v29 = HalpHpetArmTimer;
+                v42 = (unsigned __int8)v2[52] << 16;
+                v33 = 32;
+                v32 = 40;
+                v41 = 3;
+                v35 = 1;
+                v36 = 2;
+                HalpTimerRegister((__int64)&v25, 0LL);
               }
             }
           }

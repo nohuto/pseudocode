@@ -26,20 +26,20 @@ __int64 __fastcall MiAppendSubsectionChain(__int64 a1, __int64 a2, char a3)
   int v13; // eax
   unsigned __int64 v14; // rax
   unsigned __int64 j; // rdi
-  __int64 v16; // r9
   __int64 i; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *SchedulerAssist; // r8
-  int v22; // eax
-  unsigned __int8 v23; // al
-  struct _KPRCB *v24; // r9
-  _DWORD *v25; // r8
-  int v26; // eax
+  int v21; // eax
+  unsigned __int8 v22; // al
+  struct _KPRCB *v23; // r9
+  _DWORD *v24; // r8
+  int v25; // eax
   __int64 inserted; // rax
-  __int64 v28; // rax
-  unsigned __int8 v29; // al
-  struct _KPRCB *v30; // r11
+  __int64 v27; // rax
+  unsigned __int8 v28; // al
+  struct _KPRCB *v29; // r11
+  _DWORD *v30; // r9
   int v31; // eax
   __int64 v34; // [rsp+78h] [rbp+20h]
 
@@ -68,9 +68,9 @@ __int64 __fastcall MiAppendSubsectionChain(__int64 a1, __int64 a2, char a3)
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v22 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v11 + 1));
-            v12 = (v22 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v22;
+            v21 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v11 + 1));
+            v12 = (v21 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v21;
             if ( v12 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
@@ -100,17 +100,17 @@ __int64 __fastcall MiAppendSubsectionChain(__int64 a1, __int64 a2, char a3)
     ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v34 + 72));
     if ( (_DWORD)KiIrqlFlags )
     {
-      v23 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v23 <= 0xFu && (unsigned __int8)v11 <= 0xFu && v23 >= 2u )
+      v22 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v22 <= 0xFu && (unsigned __int8)v11 <= 0xFu && v22 >= 2u )
       {
-        v24 = KeGetCurrentPrcb();
-        v25 = v24->SchedulerAssist;
-        v26 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v11 + 1));
-        v12 = (v26 & v25[5]) == 0;
-        v25[5] &= v26;
+        v23 = KeGetCurrentPrcb();
+        v24 = v23->SchedulerAssist;
+        v25 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v11 + 1));
+        v12 = (v25 & v24[5]) == 0;
+        v24[5] &= v25;
         if ( v12 )
         {
-          KiRemoveSystemWorkPriorityKick(v24);
+          KiRemoveSystemWorkPriorityKick(v23);
         }
       }
     }
@@ -141,9 +141,9 @@ LABEL_4:
   {
     do
     {
-      v28 = MiDecrementSubsectionViewCount((__int64 *)v4, 24);
+      v27 = MiDecrementSubsectionViewCount((__int64 *)v4, 24);
       v4 = *(_QWORD *)(v4 + 16);
-      v7 += v28;
+      v7 += v27;
     }
     while ( v4 );
 LABEL_41:
@@ -163,28 +163,24 @@ LABEL_41:
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v34 + 72));
   if ( (_DWORD)KiIrqlFlags )
   {
-    v29 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v29 <= 0xFu && (unsigned __int8)v11 <= 0xFu && v29 >= 2u )
+    v28 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v28 <= 0xFu && (unsigned __int8)v11 <= 0xFu && v28 >= 2u )
     {
-      v30 = KeGetCurrentPrcb();
-      v16 = (__int64)v30->SchedulerAssist;
+      v29 = KeGetCurrentPrcb();
+      v30 = v29->SchedulerAssist;
       v31 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v11 + 1));
-      v12 = (v31 & *(_DWORD *)(v16 + 20)) == 0;
-      *(_DWORD *)(v16 + 20) &= v31;
+      v12 = (v31 & v30[5]) == 0;
+      v30[5] &= v31;
       if ( v12 )
       {
-        KiRemoveSystemWorkPriorityKick(v30);
+        KiRemoveSystemWorkPriorityKick(v29);
       }
     }
   }
   __writecr8(v11);
   if ( v7 )
   {
-    MiReturnCrossPartitionSectionCharges(
-      *(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v34 + 60) & 0x3FF)),
-      1,
-      v7,
-      v16);
+    MiReturnCrossPartitionSectionCharges(*(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v34 + 60) & 0x3FF)), 1, v7);
   }
   return 0LL;
 }

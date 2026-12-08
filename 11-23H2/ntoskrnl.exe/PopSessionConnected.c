@@ -25,7 +25,7 @@ char __fastcall PopSessionConnected(int a1, __int64 a2, __int64 a3)
     qword_140C39E00 = (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
                      * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64;
     dword_140C39E08 = 2;
-    PopDiagTraceAdaptiveOverrideTriggered(qword_140C39E00, 1LL, 2LL, 0LL);
+    PopDiagTraceAdaptiveOverrideTriggered(qword_140C39E00, 1LL, 2LL);
   }
   return PopAdaptiveGetSessionStateUnsafe(a1, a2 + 8, a3);
 }

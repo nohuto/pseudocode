@@ -46,34 +46,33 @@ _QWORD *__fastcall WfpAleStreamLayerChanged(__int16 a1)
   __int64 v25; // rdx
   __int64 v26; // r8
   __int64 v27; // rax
-  __int64 v28; // rdx
   KSPIN_LOCK *p_Signature; // r15
-  __int64 v30; // rsi
-  _BYTE *v31; // rdi
-  bool v32; // zf
+  __int64 v29; // rsi
+  _BYTE *v30; // rdi
+  bool v31; // zf
   void *Signature; // rdi
-  _LIST_ENTRY *v34; // rcx
-  KIRQL v35; // al
-  __int64 v36; // rax
-  __int64 v37; // [rsp+28h] [rbp-108h]
-  __int64 v38; // [rsp+30h] [rbp-100h]
-  __int64 v39; // [rsp+38h] [rbp-F8h]
-  int v40; // [rsp+48h] [rbp-E8h]
-  _QWORD *v41; // [rsp+B0h] [rbp-80h] BYREF
-  _LIST_ENTRY *v42; // [rsp+B8h] [rbp-78h]
-  _KLOCK_QUEUE_HANDLE v43; // [rsp+C0h] [rbp-70h] BYREF
+  _LIST_ENTRY *v33; // rcx
+  KIRQL v34; // al
+  __int64 v35; // rax
+  __int64 v36; // [rsp+28h] [rbp-108h]
+  __int64 v37; // [rsp+30h] [rbp-100h]
+  __int64 v38; // [rsp+38h] [rbp-F8h]
+  int v39; // [rsp+48h] [rbp-E8h]
+  _QWORD *v40; // [rsp+B0h] [rbp-80h] BYREF
+  _LIST_ENTRY *v41; // [rsp+B8h] [rbp-78h]
+  _KLOCK_QUEUE_HANDLE v42; // [rsp+C0h] [rbp-70h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+D8h] [rbp-58h] BYREF
   _RTL_DYNAMIC_HASH_TABLE_ENUMERATOR Enumerator[2]; // [rsp+F0h] [rbp-40h] BYREF
-  _BYTE *v46; // [rsp+178h] [rbp+48h] BYREF
+  _BYTE *v45; // [rsp+178h] [rbp+48h] BYREF
 
-  v1 = &v41;
-  v41 = &v41;
+  v1 = &v40;
+  v40 = &v40;
   v3 = endpointHandleTable;
-  v42 = (_LIST_ENTRY *)&v41;
+  v41 = (_LIST_ENTRY *)&v40;
   memset(Enumerator, 0, 48);
   v4 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  memset(&v43, 0, sizeof(v43));
+  memset(&v42, 0, sizeof(v42));
   if ( *(_DWORD *)endpointHandleTable )
   {
     do
@@ -102,29 +101,29 @@ _QWORD *__fastcall WfpAleStreamLayerChanged(__int16 a1)
           break;
         }
         p_Signature = &v9[-22].Signature;
+        v29 = 0LL;
+        v45 = 0LL;
         v30 = 0LL;
-        v46 = 0LL;
-        v31 = 0LL;
         if ( gAleDebugEnabled )
         {
-          v36 = WfpPoolAllocNonPaged(0x19uLL, 'LelA', &v46);
-          v31 = v46;
-          v30 = v36;
-          if ( !v36 )
+          v35 = WfpPoolAllocNonPaged(0x19uLL, 'LelA', &v45);
+          v30 = v45;
+          v29 = v35;
+          if ( !v35 )
           {
-            WfpStringCchCopyA("WfpAleStreamLayerChanged", 0x19uLL, v46);
+            WfpStringCchCopyA("WfpAleStreamLayerChanged", 0x19uLL, v45);
           }
         }
-        KeAcquireInStackQueuedSpinLock(p_Signature, &v43);
+        KeAcquireInStackQueuedSpinLock(p_Signature, &v42);
         while ( LODWORD(v10[-21].Linkage.Flink) )
         {
           ;
         }
-        v32 = gAleDebugEnabled == 1;
+        v31 = gAleDebugEnabled == 1;
         v10[-21].Linkage.Blink = (_LIST_ENTRY *)KeGetCurrentThread();
-        if ( v32 && !v30 )
+        if ( v31 && !v29 )
         {
-          v10[-21].Signature = (ULONG_PTR)v31;
+          v10[-21].Signature = (ULONG_PTR)v30;
         }
         if ( LODWORD(v10[-20].Linkage.Blink) == 6
           && (v10[-20].Signature & 0x10) == 0
@@ -133,26 +132,26 @@ _QWORD *__fastcall WfpAleStreamLayerChanged(__int16 a1)
           && WORD2(v10[-19].Linkage.Flink) == a1
           && WfpAleReferenceEndpoint((__int64)p_Signature, 15) )
         {
-          v34 = v42;
-          if ( v42->Flink != (_LIST_ENTRY *)&v41 )
+          v33 = v41;
+          if ( v41->Flink != (_LIST_ENTRY *)&v40 )
           {
 LABEL_40:
             __fastfail(3u);
           }
-          v10[2].Linkage.Flink = v42;
-          v10[1].Signature = (ULONG_PTR)&v41;
-          v34->Flink = (_LIST_ENTRY *)&v10[1].Signature;
-          v42 = (_LIST_ENTRY *)&v10[1].Signature;
+          v10[2].Linkage.Flink = v41;
+          v10[1].Signature = (ULONG_PTR)&v40;
+          v33->Flink = (_LIST_ENTRY *)&v10[1].Signature;
+          v41 = (_LIST_ENTRY *)&v10[1].Signature;
         }
-        v32 = gAleDebugEnabled == 1;
+        v31 = gAleDebugEnabled == 1;
         Signature = 0LL;
         v10[-21].Linkage.Blink = 0LL;
-        if ( v32 )
+        if ( v31 )
         {
           Signature = (void *)v10[-21].Signature;
           v10[-21].Signature = 0LL;
         }
-        KeReleaseInStackQueuedSpinLock(&v43);
+        KeReleaseInStackQueuedSpinLock(&v42);
         if ( gAleDebugEnabled == 1 && Signature )
         {
           ExFreePoolWithTag(Signature, 0);
@@ -166,17 +165,17 @@ LABEL_40:
       ++v4;
     }
     while ( v4 < *(_DWORD *)endpointHandleTable );
-    v1 = v41;
+    v1 = v40;
   }
   v11 = 1;
   while ( 1 )
   {
-    result = &v41;
-    if ( v1 == &v41 )
+    result = &v40;
+    if ( v1 == &v40 )
     {
       return result;
     }
-    if ( (_QWORD **)v1[1] != &v41 )
+    if ( (_QWORD **)v1[1] != &v40 )
     {
       goto LABEL_40;
     }
@@ -185,14 +184,14 @@ LABEL_40:
     {
       goto LABEL_40;
     }
-    v41 = (_QWORD *)*v1;
-    *(_QWORD *)(v13 + 8) = &v41;
+    v40 = (_QWORD *)*v1;
+    *(_QWORD *)(v13 + 8) = &v40;
     v14 = WfpAleOobAcquireStreamEndpoint(v1 - 69);
     v15 = v14;
     if ( v14 )
     {
       v16 = *(_DWORD **)(v14 + 32);
-      v46 = 0LL;
+      v45 = 0LL;
       NextHopFromPath = IpNlpGetNextHopFromPath(v16);
       v18 = (volatile signed __int64 *)NextHopFromPath;
       if ( NextHopFromPath )
@@ -208,7 +207,7 @@ LABEL_40:
         v18 = 0LL;
         v19 = 0LL;
       }
-      KfdAleAcquireFlowHandleForFlow((__int64)(v1 - 69), 0LL, (__int64)&v46);
+      KfdAleAcquireFlowHandleForFlow((__int64)(v1 - 69), 0LL, (__int64)&v45);
       v20 = WfpAleReauthorizeConnection(
               (_DWORD *)v1 - 138,
               *((_WORD *)v1 - 246),
@@ -219,7 +218,7 @@ LABEL_40:
               6,
               (unsigned int *)*(v1 - 65),
               *((_WORD *)v1 - 244),
-              v40,
+              v39,
               0LL,
               0,
               0,
@@ -262,38 +261,38 @@ LABEL_40:
         v23 = *((_DWORD *)v1 - 126);
         v24 = *(v1 - 10);
         v25 = *((unsigned __int16 *)v1 - 245);
-        v39 = (__int64)&v46;
+        v38 = (__int64)&v45;
         v26 = *((unsigned __int16 *)v1 - 244);
-        LOBYTE(v38) = (v23 & 0x1000000) != 0;
+        LOBYTE(v37) = (v23 & 0x1000000) != 0;
         v27 = *(v1 - 65);
-        LODWORD(v37) = !v22;
+        LODWORD(v36) = !v22;
         if ( (unsigned __int8)WfpStreamIsFilterPresent(
                                 *((unsigned __int16 *)v1 - 246),
                                 v25,
                                 v26,
                                 v24,
                                 v27,
+                                v36,
                                 v37,
-                                v38,
-                                (__int64)&v46) )
+                                (__int64)&v45) )
         {
-          v35 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v15);
+          v34 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v15);
           *(_DWORD *)(v15 + 808) |= 0x100u;
-          KeReleaseSpinLock((PKSPIN_LOCK)v15, v35);
-          AleAcquireEndpointLockEx(v1 - 69, &v43, "WfpAleStreamLayerChanged");
+          KeReleaseSpinLock((PKSPIN_LOCK)v15, v34);
+          AleAcquireEndpointLockEx(v1 - 69, &v42, "WfpAleStreamLayerChanged");
           _InterlockedOr((volatile signed __int32 *)v1 - 125, 0x100u);
           if ( (*(_DWORD *)(v1 - 63) & 0x1000000) == 0 )
           {
             _InterlockedOr((volatile signed __int32 *)v1 - 125, 0x200u);
           }
           _InterlockedOr((volatile signed __int32 *)v1 - 125, 0x400u);
-          AleReleaseEndpointLock((__int64)(v1 - 69), &v43);
+          AleReleaseEndpointLock((__int64)(v1 - 69), &v42);
         }
       }
       KfdAleReleaseFlowHandleForFlow((__int64)(v1 - 69));
-      TcpDereferenceTcb(v15, v28);
+      TcpDereferenceTcb(v15);
     }
     WfpAleDereferenceEndpoint((__int64)(v1 - 69), 15);
-    v1 = v41;
+    v1 = v40;
   }
 }

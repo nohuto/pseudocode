@@ -149,7 +149,7 @@ LABEL_24:
   --CurrentThread->KernelApcDisable;
   v19 = (signed __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)v14);
   v20 = v19 + 1;
-  v21 = KeAbPreAcquire((__int64)v19, 0LL, 0LL);
+  v21 = KeAbPreAcquire((__int64)v19, 0LL);
   if ( _InterlockedCompareExchange64(v19, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v19, 0, v21, (__int64)v19);
@@ -177,7 +177,7 @@ LABEL_33:
           ExfReleasePushLockShared(v19);
         }
         KeAbPostRelease((ULONG_PTR)v19);
-        KeLeaveCriticalRegionThread((__int64)CurrentThread);
+        KeLeaveCriticalRegionThread();
         v25 = v18 + 4;
         goto LABEL_51;
       }
@@ -189,7 +189,7 @@ LABEL_33:
         ExfReleasePushLockShared(v19);
       }
       KeAbPostRelease((ULONG_PTR)v19);
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
       if ( v4 + 40 < v4 )
       {
         return (unsigned int)-1073741670;
@@ -206,7 +206,7 @@ LABEL_33:
       memmove(Pool2 + 4, (const void *)a2, v4);
       --CurrentThread->KernelApcDisable;
       v20 = v19 + 1;
-      v24 = KeAbPreAcquire((__int64)v19, 0LL, 0LL);
+      v24 = KeAbPreAcquire((__int64)v19, 0LL);
       if ( _InterlockedCompareExchange64(v19, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v19, 0, v24, (__int64)v19);
@@ -252,7 +252,7 @@ LABEL_43:
     ExfReleasePushLockShared(v19);
   }
   KeAbPostRelease((ULONG_PTR)v19);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   if ( v18 )
   {
     ExFreePoolWithTag(v18, 'cSbO');

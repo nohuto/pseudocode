@@ -73,7 +73,7 @@ __int64 __fastcall MmProcessWorkingSetControl(
   }
   result = ObpReferenceObjectByHandleWithTag(
              BugCheckParameter1,
-             0x2000u,
+             0x2000,
              (__int64)PsProcessType,
              a4,
              'sWmM',

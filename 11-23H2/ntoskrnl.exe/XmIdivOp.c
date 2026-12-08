@@ -13,10 +13,10 @@ _WORD *__fastcall XmIdivOp(__int64 a1)
   int v3; // eax
   int v4; // eax
   __int64 v5; // rcx
-  __int64 v6; // rcx
-  __int64 v7; // r9
-  int v8; // r10d
-  __int64 v9; // r11
+  __int64 v6; // r9
+  __int64 v7; // r11
+  __int64 v8; // rcx
+  int v9; // r10d
   _DWORD *v11; // r11
   int v12; // eax
   __int64 v13; // [rsp+30h] [rbp+8h]
@@ -35,8 +35,8 @@ _WORD *__fastcall XmIdivOp(__int64 a1)
       v12 = (*(unsigned __int16 *)(a1 + 24) | (*(unsigned __int16 *)v11 << 16)) / *(__int16 *)(a1 + 108);
       if ( ((v12 ^ (2 * (__int16)v12)) & 0xFFFF0000) == 0 )
       {
-        XmStoreResult(a1, (unsigned __int16)v12);
-        goto LABEL_7;
+        LODWORD(v5) = (unsigned __int16)v12;
+        goto LABEL_6;
       }
     }
     else
@@ -49,18 +49,17 @@ _WORD *__fastcall XmIdivOp(__int64 a1)
         goto LABEL_6;
       }
     }
-LABEL_12:
+LABEL_11:
     longjmp((_JBTYPE *)(a1 + 160), 3);
   }
   v4 = *(__int16 *)(a1 + 24) / *(char *)(a1 + 108);
   if ( ((v4 ^ (2 * (char)v4)) & 0xFFFFFF00) != 0 )
   {
-    goto LABEL_12;
+    goto LABEL_11;
   }
   LODWORD(v5) = (unsigned __int8)v4;
 LABEL_6:
   XmStoreResult(a1, v5);
-LABEL_7:
-  *(_QWORD *)(v7 + 88) = v9;
-  return XmStoreResult(v6, v8);
+  *(_QWORD *)(v6 + 88) = v7;
+  return XmStoreResult(v8, v9);
 }

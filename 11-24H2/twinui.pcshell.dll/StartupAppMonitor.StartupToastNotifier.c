@@ -155,92 +155,86 @@ void __fastcall StartupAppMonitor::StartupToastNotifier(void **a1)
   void **v113; // rdi
   const WCHAR *v114; // rax
   unsigned __int32 v115; // eax
-  _QWORD *v116; // rax
-  __int64 v117; // rdx
+  const unsigned __int16 *v116; // rax
+  const unsigned __int16 *v117; // r8
   const unsigned __int16 *v118; // rax
-  const unsigned __int16 *v119; // r8
-  _QWORD *v120; // rax
-  const unsigned __int16 *v121; // rax
-  const unsigned __int16 *v122; // rdx
-  char v123; // r8
-  const WCHAR *v124; // rax
-  unsigned __int32 v125; // eax
-  _QWORD *v126; // rax
-  __int64 v127; // rdx
-  const unsigned __int16 *v128; // rax
-  const unsigned __int16 *v129; // r8
-  _QWORD *v130; // rax
-  const unsigned __int16 *v131; // rax
-  const unsigned __int16 *v132; // rdx
-  char v133; // r8
+  const unsigned __int16 *v119; // rdx
+  char v120; // r8
+  const WCHAR *v121; // rax
+  unsigned __int32 v122; // eax
+  const unsigned __int16 *v123; // rax
+  const unsigned __int16 *v124; // r8
+  const unsigned __int16 *v125; // rax
+  const unsigned __int16 *v126; // rdx
+  char v127; // r8
   unsigned int phkResult; // [rsp+20h] [rbp-338h]
   unsigned int phkResulta; // [rsp+20h] [rbp-338h]
   unsigned int phkResultb; // [rsp+20h] [rbp-338h]
   unsigned int phkResultc; // [rsp+20h] [rbp-338h]
   BYTE Data[8]; // [rsp+50h] [rbp-308h] BYREF
-  void *v139[2]; // [rsp+60h] [rbp-2F8h] BYREF
-  HKEY v140; // [rsp+70h] [rbp-2E8h] BYREF
-  void *v141[2]; // [rsp+78h] [rbp-2E0h] BYREF
+  void *v133[2]; // [rsp+60h] [rbp-2F8h] BYREF
+  HKEY v134; // [rsp+70h] [rbp-2E8h] BYREF
+  void *v135[2]; // [rsp+78h] [rbp-2E0h] BYREF
   DWORD cbData; // [rsp+88h] [rbp-2D0h] BYREF
-  int v143; // [rsp+8Ch] [rbp-2CCh]
+  int v137; // [rsp+8Ch] [rbp-2CCh]
   DWORD Type; // [rsp+90h] [rbp-2C8h] BYREF
   HKEY hKey; // [rsp+98h] [rbp-2C0h] BYREF
   HANDLE *lpHandles[2]; // [rsp+A0h] [rbp-2B8h] BYREF
-  HANDLE *v147; // [rsp+B0h] [rbp-2A8h]
-  HANDLE *v148; // [rsp+B8h] [rbp-2A0h]
-  __int64 v149; // [rsp+C0h] [rbp-298h] BYREF
-  __int128 v150; // [rsp+D0h] [rbp-288h] BYREF
-  void *v151; // [rsp+E0h] [rbp-278h]
-  __int64 v152[3]; // [rsp+E8h] [rbp-270h] BYREF
-  HKEY v153; // [rsp+100h] [rbp-258h] BYREF
+  HANDLE *v141; // [rsp+B0h] [rbp-2A8h]
+  HANDLE *v142; // [rsp+B8h] [rbp-2A0h]
+  __int64 v143; // [rsp+C0h] [rbp-298h] BYREF
+  __int128 v144; // [rsp+D0h] [rbp-288h] BYREF
+  void *v145; // [rsp+E0h] [rbp-278h]
+  __int64 v146[3]; // [rsp+E8h] [rbp-270h] BYREF
+  HKEY v147; // [rsp+100h] [rbp-258h] BYREF
   LPCWSTR lpSubKey[2]; // [rsp+108h] [rbp-250h] BYREF
-  unsigned __int64 v155; // [rsp+118h] [rbp-240h]
-  unsigned __int64 v156; // [rsp+120h] [rbp-238h]
-  LPCWSTR v157[2]; // [rsp+128h] [rbp-230h] BYREF
-  unsigned __int64 v158; // [rsp+138h] [rbp-220h]
-  unsigned __int64 v159; // [rsp+140h] [rbp-218h]
+  unsigned __int64 v149; // [rsp+118h] [rbp-240h]
+  unsigned __int64 v150; // [rsp+120h] [rbp-238h]
+  LPCWSTR v151[2]; // [rsp+128h] [rbp-230h] BYREF
+  unsigned __int64 v152; // [rsp+138h] [rbp-220h]
+  unsigned __int64 v153; // [rsp+140h] [rbp-218h]
   LPCWSTR lpValueName[2]; // [rsp+148h] [rbp-210h] BYREF
-  unsigned __int64 v161; // [rsp+158h] [rbp-200h]
-  unsigned __int64 v162; // [rsp+160h] [rbp-1F8h]
-  __int128 v163; // [rsp+168h] [rbp-1F0h] BYREF
-  unsigned __int64 v164; // [rsp+178h] [rbp-1E0h]
-  unsigned __int64 v165; // [rsp+180h] [rbp-1D8h]
-  int v166; // [rsp+188h] [rbp-1D0h]
-  __int64 v167; // [rsp+190h] [rbp-1C8h]
-  __int128 v168; // [rsp+198h] [rbp-1C0h] BYREF
-  unsigned __int64 v169; // [rsp+1A8h] [rbp-1B0h]
-  __int64 v170; // [rsp+1B0h] [rbp-1A8h]
+  unsigned __int64 v155; // [rsp+158h] [rbp-200h]
+  unsigned __int64 v156; // [rsp+160h] [rbp-1F8h]
+  __int128 v157; // [rsp+168h] [rbp-1F0h] BYREF
+  unsigned __int64 v158; // [rsp+178h] [rbp-1E0h]
+  unsigned __int64 v159; // [rsp+180h] [rbp-1D8h]
+  int v160; // [rsp+188h] [rbp-1D0h]
+  __int64 v161; // [rsp+190h] [rbp-1C8h]
+  __int128 v162; // [rsp+198h] [rbp-1C0h] BYREF
+  unsigned __int64 v163; // [rsp+1A8h] [rbp-1B0h]
+  __int64 v164; // [rsp+1B0h] [rbp-1A8h]
   LPBYTE lpData[2]; // [rsp+1C0h] [rbp-198h] BYREF
-  __m128i v172; // [rsp+1D0h] [rbp-188h]
-  void *v173[2]; // [rsp+1E0h] [rbp-178h]
-  unsigned __int64 v174; // [rsp+1F0h] [rbp-168h]
-  unsigned __int64 v175; // [rsp+1F8h] [rbp-160h]
-  HKEY v176; // [rsp+200h] [rbp-158h] BYREF
+  __m128i v166; // [rsp+1D0h] [rbp-188h]
+  void *v167[2]; // [rsp+1E0h] [rbp-178h]
+  unsigned __int64 v168; // [rsp+1F0h] [rbp-168h]
+  unsigned __int64 v169; // [rsp+1F8h] [rbp-160h]
+  HKEY v170; // [rsp+200h] [rbp-158h] BYREF
   void *Src[2]; // [rsp+208h] [rbp-150h] BYREF
-  unsigned __int64 v178; // [rsp+218h] [rbp-140h]
-  unsigned __int64 v179; // [rsp+220h] [rbp-138h]
-  void *v180[2]; // [rsp+228h] [rbp-130h] BYREF
-  unsigned __int64 v181; // [rsp+238h] [rbp-120h]
-  unsigned __int64 v182; // [rsp+240h] [rbp-118h]
-  void *v183[2]; // [rsp+248h] [rbp-110h] BYREF
-  unsigned __int64 v184; // [rsp+258h] [rbp-100h]
-  unsigned __int64 v185; // [rsp+260h] [rbp-F8h]
-  void *v186[2]; // [rsp+268h] [rbp-F0h] BYREF
-  unsigned __int64 v187; // [rsp+278h] [rbp-E0h]
-  unsigned __int64 v188; // [rsp+280h] [rbp-D8h]
-  int v189; // [rsp+288h] [rbp-D0h]
-  __int64 v190; // [rsp+290h] [rbp-C8h]
-  void *v191[2]; // [rsp+298h] [rbp-C0h] BYREF
-  unsigned __int64 v192; // [rsp+2A8h] [rbp-B0h]
-  unsigned __int64 v193; // [rsp+2B0h] [rbp-A8h]
-  void *v194[3]; // [rsp+2C0h] [rbp-98h] BYREF
-  unsigned __int64 v195; // [rsp+2D8h] [rbp-80h]
-  __int128 v196; // [rsp+2E0h] [rbp-78h] BYREF
-  __m128i v197; // [rsp+2F0h] [rbp-68h]
-  void *v198[4]; // [rsp+300h] [rbp-58h] BYREF
+  unsigned __int64 v172; // [rsp+218h] [rbp-140h]
+  unsigned __int64 v173; // [rsp+220h] [rbp-138h]
+  void *v174[2]; // [rsp+228h] [rbp-130h] BYREF
+  unsigned __int64 v175; // [rsp+238h] [rbp-120h]
+  unsigned __int64 v176; // [rsp+240h] [rbp-118h]
+  void *v177[2]; // [rsp+248h] [rbp-110h] BYREF
+  unsigned __int64 v178; // [rsp+258h] [rbp-100h]
+  unsigned __int64 v179; // [rsp+260h] [rbp-F8h]
+  void *v180[2]; // [rsp+268h] [rbp-F0h] BYREF
+  unsigned __int64 v181; // [rsp+278h] [rbp-E0h]
+  unsigned __int64 v182; // [rsp+280h] [rbp-D8h]
+  int v183; // [rsp+288h] [rbp-D0h]
+  __int64 v184; // [rsp+290h] [rbp-C8h]
+  void *v185[2]; // [rsp+298h] [rbp-C0h] BYREF
+  unsigned __int64 v186; // [rsp+2A8h] [rbp-B0h]
+  unsigned __int64 v187; // [rsp+2B0h] [rbp-A8h]
+  void *v188[3]; // [rsp+2C0h] [rbp-98h] BYREF
+  unsigned __int64 v189; // [rsp+2D8h] [rbp-80h]
+  __int128 v190; // [rsp+2E0h] [rbp-78h] BYREF
+  __m128i v191; // [rsp+2F0h] [rbp-68h]
+  void *v192[4]; // [rsp+300h] [rbp-58h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+358h] [rbp+0h]
 
-  v143 = 0;
+  v137 = 0;
   hKey = 0LL;
   v2 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
   v3 = RegOpenKeyExW(
@@ -261,16 +255,16 @@ void __fastcall StartupAppMonitor::StartupToastNotifier(void **a1)
         phkResult);
     }
     *(_OWORD *)lpHandles = 0LL;
-    v147 = 0LL;
+    v141 = 0LL;
     v4 = a1 + 22;
-    v148 = a1 + 22;
-    v139[0] = a1[22];
-    std::vector<void *>::_Emplace_reallocate<void *>((const void **)lpHandles, 0LL, v139);
-    v139[0] = StartupAppMonitor::s_showNotificationMapUpdateEvent;
+    v142 = a1 + 22;
+    v133[0] = a1[22];
+    std::vector<void *>::_Emplace_reallocate<void *>((const void **)lpHandles, 0LL, v133);
+    v133[0] = StartupAppMonitor::s_showNotificationMapUpdateEvent;
     v5 = lpHandles[1];
-    if ( lpHandles[1] == v147 )
+    if ( lpHandles[1] == v141 )
     {
-      std::vector<void *>::_Emplace_reallocate<void *>((const void **)lpHandles, (_BYTE *)lpHandles[1], v139);
+      std::vector<void *>::_Emplace_reallocate<void *>((const void **)lpHandles, (_BYTE *)lpHandles[1], v133);
       v6 = lpHandles[1];
     }
     else
@@ -309,7 +303,7 @@ LABEL_209:
       {
         std::_Deallocate<16,0>(
           v11,
-          (const struct std::nothrow_t *)(((char *)v147 - (char *)v11) & 0xFFFFFFFFFFFFFFF8uLL));
+          (const struct std::nothrow_t *)(((char *)v141 - (char *)v11) & 0xFFFFFFFFFFFFFFF8uLL));
       }
       if ( hKey )
       {
@@ -317,15 +311,15 @@ LABEL_209:
       }
       return;
     }
-    std::chrono::steady_clock::now(&v149);
-    v151 = &StartupAppMonitor::s_showNotificationMapMutex;
+    std::chrono::steady_clock::now(&v143);
+    v145 = &StartupAppMonitor::s_showNotificationMapMutex;
     std::_Mutex_base::lock((std::_Mutex_base *)&StartupAppMonitor::s_showNotificationMapMutex);
-    v141[0] = 0LL;
-    v141[1] = 0LL;
+    v135[0] = 0LL;
+    v135[1] = 0LL;
     v14 = (_QWORD **)std::_Allocate<16,std::_Default_allocate_traits,0>(48LL);
     *v14 = v14;
     v14[1] = v14;
-    v141[0] = v14;
+    v135[0] = v14;
     v15 = *(_QWORD **)StartupAppMonitor::s_showNotificationMap;
     while ( 1 )
     {
@@ -335,17 +329,17 @@ LABEL_209:
         v56 = v14;
         while ( v55 != v56 )
         {
-          std::wstring::wstring((__int64)v198, (__int64)(v55 + 2));
-          *(_OWORD *)v139 = *(_OWORD *)std::_Tree<std::_Tmap_traits<std::wstring,STARTUPAPPINFO,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,STARTUPAPPINFO>>,0>>::_Eqrange<std::wstring>(
+          std::wstring::wstring((__int64)v192, (__int64)(v55 + 2));
+          *(_OWORD *)v133 = *(_OWORD *)std::_Tree<std::_Tmap_traits<std::wstring,STARTUPAPPINFO,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,STARTUPAPPINFO>>,0>>::_Eqrange<std::wstring>(
                                          v57,
-                                         v152,
-                                         (unsigned __int16 *)v198);
+                                         v146,
+                                         (unsigned __int16 *)v192);
           std::_Tree<std::_Tmap_traits<std::wstring,STARTUPAPPINFO,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,STARTUPAPPINFO>>,0>>::_Erase(
             v58,
-            (__int64 *)v139);
-          std::wstring::_Tidy_deallocate(v198);
+            (__int64 *)v133);
+          std::wstring::_Tidy_deallocate(v192);
           v55 = (_QWORD *)*v55;
-          v14 = (_QWORD **)v141[0];
+          v14 = (_QWORD **)v135[0];
         }
         *v14[1] = 0LL;
         v105 = (void **)*v14;
@@ -361,15 +355,15 @@ LABEL_209:
           }
           while ( v113 );
         }
-        operator delete(v141[0], (const struct std::nothrow_t *)0x30);
+        operator delete(v135[0], (const struct std::nothrow_t *)0x30);
         _Mtx_unlock((_Mtx_t)&StartupAppMonitor::s_showNotificationMapMutex);
         v6 = lpHandles[1];
-        v4 = v148;
+        v4 = v142;
         goto LABEL_5;
       }
-      *(_OWORD *)v173 = 0LL;
-      v174 = 0LL;
-      v175 = 0LL;
+      *(_OWORD *)v167 = 0LL;
+      v168 = 0LL;
+      v169 = 0LL;
       v16 = v15[6];
       v17 = v15 + 4;
       if ( v15[7] > 7uLL )
@@ -380,11 +374,11 @@ LABEL_209:
       {
         std::_Xlen_string();
       }
-      v175 = 7LL;
+      v169 = 7LL;
       if ( v16 <= 7 )
       {
-        v174 = v16;
-        *(_OWORD *)v173 = *v17;
+        v168 = v16;
+        *(_OWORD *)v167 = *v17;
         goto LABEL_15;
       }
       v71 = v16 | 7;
@@ -419,17 +413,17 @@ LABEL_209:
       }
       v73 = (void *)std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>(v72);
 LABEL_133:
-      v173[0] = v73;
-      v174 = v16;
-      v175 = v71;
+      v167[0] = v73;
+      v168 = v16;
+      v169 = v71;
       memcpy_0(v73, v17, 2 * v16 + 2);
 LABEL_15:
-      v139[0] = &v176;
-      v176 = (HKEY)v15[8];
+      v133[0] = &v170;
+      v170 = (HKEY)v15[8];
       v18 = v15 + 9;
       *(_OWORD *)Src = 0LL;
-      v178 = 0LL;
-      v179 = 0LL;
+      v172 = 0LL;
+      v173 = 0LL;
       v19 = v15[11];
       if ( v15[12] > 7uLL )
       {
@@ -439,7 +433,7 @@ LABEL_15:
       {
         std::_Xlen_string();
       }
-      v179 = 7LL;
+      v173 = 7LL;
       if ( v19 > 7 )
       {
         v61 = v19 | 7;
@@ -453,19 +447,19 @@ LABEL_15:
         }
         size_of = std::_Get_size_of_n<2>(v61 + 1);
         Src[0] = std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
-        v178 = v19;
-        v179 = v61;
+        v172 = v19;
+        v173 = v61;
         memcpy_0(Src[0], v18, 2 * v19 + 2);
       }
       else
       {
-        v178 = v19;
+        v172 = v19;
         *(_OWORD *)Src = *(_OWORD *)v18;
       }
       v20 = v15 + 13;
-      *(_OWORD *)v180 = 0LL;
-      v181 = 0LL;
-      v182 = 0LL;
+      *(_OWORD *)v174 = 0LL;
+      v175 = 0LL;
+      v176 = 0LL;
       v21 = v15[15];
       if ( v15[16] > 7uLL )
       {
@@ -475,7 +469,7 @@ LABEL_15:
       {
         std::_Xlen_string();
       }
-      v182 = 7LL;
+      v176 = 7LL;
       if ( v21 > 7 )
       {
         v63 = v21 | 7;
@@ -488,20 +482,20 @@ LABEL_15:
           v63 = 10LL;
         }
         v64 = std::_Get_size_of_n<2>(v63 + 1);
-        v180[0] = std::_Allocate<16,std::_Default_allocate_traits,0>(v64);
-        v181 = v21;
-        v182 = v63;
-        memcpy_0(v180[0], v20, 2 * v21 + 2);
+        v174[0] = std::_Allocate<16,std::_Default_allocate_traits,0>(v64);
+        v175 = v21;
+        v176 = v63;
+        memcpy_0(v174[0], v20, 2 * v21 + 2);
       }
       else
       {
-        v181 = v21;
-        *(_OWORD *)v180 = *(_OWORD *)v20;
+        v175 = v21;
+        *(_OWORD *)v174 = *(_OWORD *)v20;
       }
       v22 = v15 + 17;
-      *(_OWORD *)v183 = 0LL;
-      v184 = 0LL;
-      v185 = 0LL;
+      *(_OWORD *)v177 = 0LL;
+      v178 = 0LL;
+      v179 = 0LL;
       v23 = v15[19];
       if ( v15[20] > 7uLL )
       {
@@ -511,7 +505,7 @@ LABEL_15:
       {
         std::_Xlen_string();
       }
-      v185 = 7LL;
+      v179 = 7LL;
       if ( v23 > 7 )
       {
         v65 = v23 | 7;
@@ -524,20 +518,20 @@ LABEL_15:
           v65 = 10LL;
         }
         v66 = std::_Get_size_of_n<2>(v65 + 1);
-        v183[0] = std::_Allocate<16,std::_Default_allocate_traits,0>(v66);
-        v184 = v23;
-        v185 = v65;
-        memcpy_0(v183[0], v22, 2 * v23 + 2);
+        v177[0] = std::_Allocate<16,std::_Default_allocate_traits,0>(v66);
+        v178 = v23;
+        v179 = v65;
+        memcpy_0(v177[0], v22, 2 * v23 + 2);
       }
       else
       {
-        v184 = v23;
-        *(_OWORD *)v183 = *(_OWORD *)v22;
+        v178 = v23;
+        *(_OWORD *)v177 = *(_OWORD *)v22;
       }
       v24 = v15 + 21;
-      *(_OWORD *)v186 = 0LL;
-      v187 = 0LL;
-      v188 = 0LL;
+      *(_OWORD *)v180 = 0LL;
+      v181 = 0LL;
+      v182 = 0LL;
       v25 = v15[23];
       if ( v15[24] > 7uLL )
       {
@@ -547,7 +541,7 @@ LABEL_15:
       {
         std::_Xlen_string();
       }
-      v188 = 7LL;
+      v182 = 7LL;
       if ( v25 > 7 )
       {
         v67 = v25 | 7;
@@ -560,22 +554,22 @@ LABEL_15:
           v67 = 10LL;
         }
         v68 = std::_Get_size_of_n<2>(v67 + 1);
-        v186[0] = std::_Allocate<16,std::_Default_allocate_traits,0>(v68);
-        v187 = v25;
-        v188 = v67;
-        memcpy_0(v186[0], v24, 2 * v25 + 2);
+        v180[0] = std::_Allocate<16,std::_Default_allocate_traits,0>(v68);
+        v181 = v25;
+        v182 = v67;
+        memcpy_0(v180[0], v24, 2 * v25 + 2);
       }
       else
       {
-        v187 = v25;
-        *(_OWORD *)v186 = *(_OWORD *)v24;
+        v181 = v25;
+        *(_OWORD *)v180 = *(_OWORD *)v24;
       }
-      v189 = *((_DWORD *)v15 + 50);
-      v190 = v15[26];
+      v183 = *((_DWORD *)v15 + 50);
+      v184 = v15[26];
       v26 = v15 + 27;
-      *(_OWORD *)v191 = 0LL;
-      v192 = 0LL;
-      v193 = 0LL;
+      *(_OWORD *)v185 = 0LL;
+      v186 = 0LL;
+      v187 = 0LL;
       v27 = v15[29];
       if ( v15[30] > 7uLL )
       {
@@ -585,7 +579,7 @@ LABEL_15:
       {
         std::_Xlen_string();
       }
-      v193 = 7LL;
+      v187 = 7LL;
       if ( v27 > 7 )
       {
         v69 = v27 | 7;
@@ -598,39 +592,39 @@ LABEL_15:
           v69 = 10LL;
         }
         v70 = std::_Get_size_of_n<2>(v69 + 1);
-        v191[0] = std::_Allocate<16,std::_Default_allocate_traits,0>(v70);
-        v192 = v27;
-        v193 = v69;
-        memcpy_0(v191[0], v26, 2 * v27 + 2);
+        v185[0] = std::_Allocate<16,std::_Default_allocate_traits,0>(v70);
+        v186 = v27;
+        v187 = v69;
+        memcpy_0(v185[0], v26, 2 * v27 + 2);
       }
       else
       {
-        v192 = v27;
-        *(_OWORD *)v191 = *(_OWORD *)v26;
+        v186 = v27;
+        *(_OWORD *)v185 = *(_OWORD *)v26;
       }
-      v153 = v176;
+      v147 = v170;
       *(_OWORD *)lpSubKey = 0LL;
-      v155 = 0LL;
-      v156 = 0LL;
-      v28 = v178;
+      v149 = 0LL;
+      v150 = 0LL;
+      v28 = v172;
       v29 = Src;
-      if ( v179 > 7 )
+      if ( v173 > 7 )
       {
         v29 = (void **)Src[0];
       }
-      if ( v178 > 0x7FFFFFFFFFFFFFFELL )
+      if ( v172 > 0x7FFFFFFFFFFFFFFELL )
       {
         std::_Xlen_string();
       }
-      v156 = 7LL;
-      if ( v178 <= 7 )
+      v150 = 7LL;
+      if ( v172 <= 7 )
       {
-        v155 = v178;
+        v149 = v172;
         *(_OWORD *)lpSubKey = *(_OWORD *)v29;
         goto LABEL_45;
       }
-      v74 = v178 | 7;
-      if ( (v178 | 7) > 0x7FFFFFFFFFFFFFFELL )
+      v74 = v172 | 7;
+      if ( (v172 | 7) > 0x7FFFFFFFFFFFFFFELL )
       {
         v74 = 0x7FFFFFFFFFFFFFFELL;
         v75 = -2LL;
@@ -662,32 +656,32 @@ LABEL_15:
       v76 = (WCHAR *)std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>(v75);
 LABEL_141:
       lpSubKey[0] = v76;
-      v155 = v28;
-      v156 = v74;
+      v149 = v28;
+      v150 = v74;
       memcpy_0(v76, v29, 2 * v28 + 2);
 LABEL_45:
-      *(_OWORD *)v157 = 0LL;
-      v158 = 0LL;
-      v159 = 0LL;
-      v30 = v181;
-      v31 = v180;
-      if ( v182 > 7 )
+      *(_OWORD *)v151 = 0LL;
+      v152 = 0LL;
+      v153 = 0LL;
+      v30 = v175;
+      v31 = v174;
+      if ( v176 > 7 )
       {
-        v31 = (void **)v180[0];
+        v31 = (void **)v174[0];
       }
-      if ( v181 > 0x7FFFFFFFFFFFFFFELL )
+      if ( v175 > 0x7FFFFFFFFFFFFFFELL )
       {
         std::_Xlen_string();
       }
-      v159 = 7LL;
-      if ( v181 <= 7 )
+      v153 = 7LL;
+      if ( v175 <= 7 )
       {
-        v158 = v181;
-        *(_OWORD *)v157 = *(_OWORD *)v31;
+        v152 = v175;
+        *(_OWORD *)v151 = *(_OWORD *)v31;
         goto LABEL_50;
       }
-      v77 = v181 | 7;
-      if ( (v181 | 7) > 0x7FFFFFFFFFFFFFFELL )
+      v77 = v175 | 7;
+      if ( (v175 | 7) > 0x7FFFFFFFFFFFFFFELL )
       {
         v77 = 0x7FFFFFFFFFFFFFFELL;
         v78 = -2LL;
@@ -718,33 +712,33 @@ LABEL_45:
       }
       v79 = (WCHAR *)std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>(v78);
 LABEL_149:
-      v157[0] = v79;
-      v158 = v30;
-      v159 = v77;
+      v151[0] = v79;
+      v152 = v30;
+      v153 = v77;
       memcpy_0(v79, v31, 2 * v30 + 2);
 LABEL_50:
       *(_OWORD *)lpValueName = 0LL;
-      v161 = 0LL;
-      v162 = 0LL;
-      v32 = v184;
-      v33 = v183;
-      if ( v185 > 7 )
+      v155 = 0LL;
+      v156 = 0LL;
+      v32 = v178;
+      v33 = v177;
+      if ( v179 > 7 )
       {
-        v33 = (void **)v183[0];
+        v33 = (void **)v177[0];
       }
-      if ( v184 > 0x7FFFFFFFFFFFFFFELL )
+      if ( v178 > 0x7FFFFFFFFFFFFFFELL )
       {
         std::_Xlen_string();
       }
-      v162 = 7LL;
-      if ( v184 <= 7 )
+      v156 = 7LL;
+      if ( v178 <= 7 )
       {
-        v161 = v184;
+        v155 = v178;
         *(_OWORD *)lpValueName = *(_OWORD *)v33;
         goto LABEL_55;
       }
-      v80 = v184 | 7;
-      if ( (v184 | 7) > 0x7FFFFFFFFFFFFFFELL )
+      v80 = v178 | 7;
+      if ( (v178 | 7) > 0x7FFFFFFFFFFFFFFELL )
       {
         v80 = 0x7FFFFFFFFFFFFFFELL;
         v81 = -2LL;
@@ -776,32 +770,32 @@ LABEL_50:
       v82 = (WCHAR *)std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>(v81);
 LABEL_157:
       lpValueName[0] = v82;
-      v161 = v32;
-      v162 = v80;
+      v155 = v32;
+      v156 = v80;
       memcpy_0(v82, v33, 2 * v32 + 2);
 LABEL_55:
-      v163 = 0LL;
-      v164 = 0LL;
-      v165 = 0LL;
-      v34 = v187;
-      v35 = v186;
-      if ( v188 > 7 )
+      v157 = 0LL;
+      v158 = 0LL;
+      v159 = 0LL;
+      v34 = v181;
+      v35 = v180;
+      if ( v182 > 7 )
       {
-        v35 = (void **)v186[0];
+        v35 = (void **)v180[0];
       }
-      if ( v187 > 0x7FFFFFFFFFFFFFFELL )
+      if ( v181 > 0x7FFFFFFFFFFFFFFELL )
       {
         std::_Xlen_string();
       }
-      v165 = 7LL;
-      if ( v187 <= 7 )
+      v159 = 7LL;
+      if ( v181 <= 7 )
       {
-        v164 = v187;
-        v163 = *(_OWORD *)v35;
+        v158 = v181;
+        v157 = *(_OWORD *)v35;
         goto LABEL_60;
       }
-      v83 = v187 | 7;
-      if ( (v187 | 7) > 0x7FFFFFFFFFFFFFFELL )
+      v83 = v181 | 7;
+      if ( (v181 | 7) > 0x7FFFFFFFFFFFFFFELL )
       {
         v83 = 0x7FFFFFFFFFFFFFFELL;
         v84 = -2LL;
@@ -832,36 +826,36 @@ LABEL_55:
       }
       v85 = (void *)std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>(v84);
 LABEL_165:
-      *(_QWORD *)&v163 = v85;
-      v164 = v34;
-      v165 = v83;
+      *(_QWORD *)&v157 = v85;
+      v158 = v34;
+      v159 = v83;
       memcpy_0(v85, v35, 2 * v34 + 2);
 LABEL_60:
-      v166 = v189;
-      v36 = v190;
-      v167 = v190;
-      v168 = 0LL;
-      v169 = 0LL;
-      v170 = 0LL;
-      v37 = v192;
-      v38 = v191;
-      if ( v193 > 7 )
+      v160 = v183;
+      v36 = v184;
+      v161 = v184;
+      v162 = 0LL;
+      v163 = 0LL;
+      v164 = 0LL;
+      v37 = v186;
+      v38 = v185;
+      if ( v187 > 7 )
       {
-        v38 = (void **)v191[0];
+        v38 = (void **)v185[0];
       }
-      if ( v192 > 0x7FFFFFFFFFFFFFFELL )
+      if ( v186 > 0x7FFFFFFFFFFFFFFELL )
       {
         std::_Xlen_string();
       }
-      v170 = 7LL;
-      if ( v192 <= 7 )
+      v164 = 7LL;
+      if ( v186 <= 7 )
       {
-        v169 = v192;
-        v168 = *(_OWORD *)v38;
+        v163 = v186;
+        v162 = *(_OWORD *)v38;
         goto LABEL_65;
       }
-      v86 = v192 | 7;
-      if ( (v192 | 7) > 0x7FFFFFFFFFFFFFFELL )
+      v86 = v186 | 7;
+      if ( (v186 | 7) > 0x7FFFFFFFFFFFFFFELL )
       {
         v86 = 0x7FFFFFFFFFFFFFFELL;
         v87 = -2LL;
@@ -892,85 +886,85 @@ LABEL_60:
       }
       v88 = (void *)std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>(v87);
 LABEL_173:
-      *(_QWORD *)&v168 = v88;
-      v169 = v37;
-      v170 = v86;
+      *(_QWORD *)&v162 = v88;
+      v163 = v37;
+      v164 = v86;
       memcpy_0(v88, v38, 2 * v37 + 2);
-      v36 = v167;
+      v36 = v161;
 LABEL_65:
-      if ( v149 - v36 >= 10000000000LL )
+      if ( v143 - v36 >= 10000000000LL )
       {
         v39 = (const WCHAR *)lpValueName;
-        if ( v162 > 7 )
+        if ( v156 > 7 )
         {
           v39 = lpValueName[0];
         }
         Value = RegQueryValueExW(hKey, v39, 0LL, 0LL, 0LL, 0LL);
         if ( Value == 2 )
         {
-          if ( (unsigned int)(v166 - 3) <= 1 )
+          if ( (unsigned int)(v160 - 3) <= 1 )
           {
-            v108 = &v163;
-            if ( v165 > 7 )
+            v108 = &v157;
+            if ( v159 > 7 )
             {
-              v108 = (__int128 *)v163;
+              v108 = (__int128 *)v157;
             }
-            *(_QWORD *)&v150 = v108;
-            *((_QWORD *)&v150 + 1) = v164;
-            std::filesystem::_Convert_stringoid_to_wide<std::filesystem::_Normal_conversion>(v194, &v150);
-            v109 = v143 | 1;
-            v143 |= 1u;
-            if ( std::filesystem::exists((std::filesystem *)v194, v110) )
+            *(_QWORD *)&v144 = v108;
+            *((_QWORD *)&v144 + 1) = v158;
+            std::filesystem::_Convert_stringoid_to_wide<std::filesystem::_Normal_conversion>(v188, &v144);
+            v109 = v137 | 1;
+            v137 |= 1u;
+            if ( std::filesystem::exists((std::filesystem *)v188, v110) )
             {
-              std::wstring::wstring((__int64)lpData, (__int64)v194);
-              v143 = v109 | 2;
-              StartupNotification::GetFileDescription(&v196, lpData);
+              std::wstring::wstring((__int64)lpData, (__int64)v188);
+              v137 = v109 | 2;
+              StartupNotification::GetFileDescription(&v190, lpData);
               std::wstring::_Tidy_deallocate((void **)lpData);
-              if ( v197.m128i_i64[0] )
+              if ( v191.m128i_i64[0] )
               {
-                *(_DWORD *)Data = v166;
-                v124 = (const WCHAR *)std::wstring::c_str(lpValueName);
-                v125 = RegSetValueExW(hKey, v124, 0, 4u, Data, 4u);
-                if ( v125 )
+                *(_DWORD *)Data = v160;
+                v121 = (const WCHAR *)std::wstring::c_str(lpValueName);
+                v122 = RegSetValueExW(hKey, v121, 0, 4u, Data, 4u);
+                if ( v122 )
                 {
                   wil::details::in1diag3::_Throw_Win32(
                     retaddr,
                     251LL,
                     (__int64)"pcshell\\twinui\\startupappmonitor\\lib\\startupappmonitorimpl.cpp",
-                    (const char *)v125,
+                    (const char *)v122,
                     phkResultc);
                 }
-                std::list<std::wstring>::_Emplace<std::wstring const &>((__int64)v141, (__int64)v141[0], (__int64)v157);
-                v126 = std::wstring::c_str(v157);
-                v128 = (const unsigned __int16 *)std::wstring::c_str(&v168, v127, v126);
-                if ( StartupAppMonitor::IsStartupAppEnabled(v153, v128, v129) )
+                std::list<std::wstring>::_Emplace<std::wstring const &>((__int64)v135, (__int64)v135[0], (__int64)v151);
+                std::wstring::c_str(v151);
+                v123 = (const unsigned __int16 *)std::wstring::c_str(&v162);
+                if ( StartupAppMonitor::IsStartupAppEnabled(v147, v123, v124) )
                 {
-                  v130 = std::wstring::c_str(lpValueName);
-                  v131 = (const unsigned __int16 *)std::wstring::c_str(&v196, v130);
-                  StartupNotification::ShowStartupAppNotification(v131, v132, v133);
+                  std::wstring::c_str(lpValueName);
+                  v125 = (const unsigned __int16 *)std::wstring::c_str(&v190);
+                  StartupNotification::ShowStartupAppNotification(v125, v126, v127);
                 }
               }
-              std::wstring::_Tidy_deallocate((void **)&v196);
+              std::wstring::_Tidy_deallocate((void **)&v190);
             }
             else
             {
-              std::list<std::wstring>::_Emplace<std::wstring const &>((__int64)v141, (__int64)v141[0], (__int64)v157);
+              std::list<std::wstring>::_Emplace<std::wstring const &>((__int64)v135, (__int64)v135[0], (__int64)v151);
             }
-            std::wstring::_Tidy_deallocate(v194);
+            std::wstring::_Tidy_deallocate(v188);
           }
           else
           {
-            v140 = 0LL;
+            v134 = 0LL;
             v41 = lpSubKey;
-            if ( v156 > 7 )
+            if ( v150 > 7 )
             {
               v41 = (LPCWSTR *)lpSubKey[0];
             }
-            if ( v155 >= 0x39 )
+            if ( v149 >= 0x39 )
             {
               for ( i = v41; ; i = (LPCWSTR *)((char *)v45 + 2) )
               {
-                v43 = ((char *)v41 + 2 * v155 - 112 - (char *)i) >> 1;
+                v43 = ((char *)v41 + 2 * v149 - 112 - (char *)i) >> 1;
                 v44 = i;
                 v45 = 0LL;
                 if ( v43 )
@@ -1011,13 +1005,13 @@ LABEL_77:
             }
             v48 = -1LL;
 LABEL_83:
-            v140 = 0LL;
+            v134 = 0LL;
             v49 = (const WCHAR *)lpSubKey;
-            if ( v156 > 7 )
+            if ( v150 > 7 )
             {
               v49 = lpSubKey[0];
             }
-            v50 = RegCreateKeyExW(v153, v49, 0, 0LL, 0, v48 != 0 ? 281 : 537, 0LL, &v140, 0LL);
+            v50 = RegCreateKeyExW(v147, v49, 0, 0LL, 0, v48 != 0 ? 281 : 537, 0LL, &v134, 0LL);
             if ( v50 )
             {
               wil::details::in1diag3::_Throw_Win32(
@@ -1028,17 +1022,17 @@ LABEL_83:
                 phkResulta);
             }
             cbData = 0;
-            v51 = (const WCHAR *)v157;
-            if ( v159 > 7 )
+            v51 = (const WCHAR *)v151;
+            if ( v153 > 7 )
             {
-              v51 = v157[0];
+              v51 = v151[0];
             }
-            v52 = RegQueryValueExW(v140, v51, 0LL, 0LL, 0LL, &cbData);
+            v52 = RegQueryValueExW(v134, v51, 0LL, 0LL, 0LL, &cbData);
             if ( v52 )
             {
               if ( v52 == 2 )
               {
-                std::list<std::wstring>::_Emplace<std::wstring const &>((__int64)v141, (__int64)v141[0], (__int64)v157);
+                std::list<std::wstring>::_Emplace<std::wstring const &>((__int64)v135, (__int64)v135[0], (__int64)v151);
               }
             }
             else
@@ -1046,11 +1040,11 @@ LABEL_83:
               Type = 0;
               v89 = (unsigned __int64)cbData >> 1;
               *(_OWORD *)lpData = 0LL;
-              v172.m128i_i64[0] = 0LL;
-              v172.m128i_i64[1] = 7LL;
+              v166.m128i_i64[0] = 0LL;
+              v166.m128i_i64[1] = 7LL;
               if ( v89 <= 7 )
               {
-                v172.m128i_i64[0] = (unsigned __int64)cbData >> 1;
+                v166.m128i_i64[0] = (unsigned __int64)cbData >> 1;
                 if ( v89 )
                 {
                   v111 = lpData;
@@ -1072,8 +1066,8 @@ LABEL_83:
                 v91 = std::_Get_size_of_n<2>(v90 + 1);
                 v92 = (BYTE *)std::_Allocate<16,std::_Default_allocate_traits,0>(v91);
                 lpData[0] = v92;
-                v172.m128i_i64[0] = v89;
-                v172.m128i_i64[1] = v90;
+                v166.m128i_i64[0] = v89;
+                v166.m128i_i64[1] = v90;
                 v93 = v92;
                 for ( m = v89; m; --m )
                 {
@@ -1083,51 +1077,51 @@ LABEL_83:
                 *(_WORD *)&v92[2 * v89] = 0;
               }
               v95 = (BYTE *)lpData;
-              if ( v172.m128i_i64[1] > 7uLL )
+              if ( v166.m128i_i64[1] > 7uLL )
               {
                 v95 = lpData[0];
               }
-              v96 = (const WCHAR *)v157;
-              if ( v159 > 7 )
+              v96 = (const WCHAR *)v151;
+              if ( v153 > 7 )
               {
-                v96 = v157[0];
+                v96 = v151[0];
               }
-              if ( !RegQueryValueExW(v140, v96, 0LL, &Type, v95, &cbData) && Type - 1 <= 1 )
+              if ( !RegQueryValueExW(v134, v96, 0LL, &Type, v95, &cbData) && Type - 1 <= 1 )
               {
                 if ( Type == 2 )
                 {
                   v97 = lpData;
-                  if ( v172.m128i_i64[1] > 7uLL )
+                  if ( v166.m128i_i64[1] > 7uLL )
                   {
                     v97 = (LPBYTE *)lpData[0];
                   }
-                  wil::ExpandEnvironmentStringsW<std::wstring,256>((void **)&v196, (__int64)v97);
+                  wil::ExpandEnvironmentStringsW<std::wstring,256>((void **)&v190, (__int64)v97);
                   v98 = *(_OWORD *)lpData;
-                  v99 = v172;
-                  *(_OWORD *)lpData = v196;
-                  v172 = v197;
-                  v196 = v98;
-                  v197 = v99;
+                  v99 = v166;
+                  *(_OWORD *)lpData = v190;
+                  v166 = v191;
+                  v190 = v98;
+                  v191 = v99;
                   v100 = _mm_srli_si128(v99, 8).m128i_u64[0];
                   if ( v100 > 7 )
                   {
                     v101 = (const struct std::nothrow_t *)(2 * v100 + 2);
                     *(_QWORD *)Data = v101;
                     v102 = (void *)v98;
-                    v139[0] = (void *)v98;
+                    v133[0] = (void *)v98;
                     if ( (unsigned __int64)v101 >= 0x1000 )
                     {
-                      std::_Adjust_manually_vector_aligned(v139, (unsigned __int64 *)Data);
+                      std::_Adjust_manually_vector_aligned(v133, (unsigned __int64 *)Data);
                       v101 = *(const struct std::nothrow_t **)Data;
-                      v102 = v139[0];
+                      v102 = v133[0];
                     }
                     operator delete(v102, v101);
                   }
                 }
-                StartupNotification::GetFileDescription(v194, lpData);
-                if ( v194[2] )
+                StartupNotification::GetFileDescription(v188, lpData);
+                if ( v188[2] )
                 {
-                  *(_DWORD *)Data = v166;
+                  *(_DWORD *)Data = v160;
                   v114 = (const WCHAR *)std::wstring::c_str(lpValueName);
                   v115 = RegSetValueExW(hKey, v114, 0, 4u, Data, 4u);
                   if ( v115 )
@@ -1140,72 +1134,72 @@ LABEL_83:
                       phkResultb);
                   }
                   std::list<std::wstring>::_Emplace<std::wstring const &>(
-                    (__int64)v141,
-                    (__int64)v141[0],
-                    (__int64)v157);
-                  v116 = std::wstring::c_str(v157);
-                  v118 = (const unsigned __int16 *)std::wstring::c_str(&v168, v117, v116);
-                  if ( StartupAppMonitor::IsStartupAppEnabled(v153, v118, v119) )
+                    (__int64)v135,
+                    (__int64)v135[0],
+                    (__int64)v151);
+                  std::wstring::c_str(v151);
+                  v116 = (const unsigned __int16 *)std::wstring::c_str(&v162);
+                  if ( StartupAppMonitor::IsStartupAppEnabled(v147, v116, v117) )
                   {
-                    v120 = std::wstring::c_str(lpValueName);
-                    v121 = (const unsigned __int16 *)std::wstring::c_str(v194, v120);
-                    StartupNotification::ShowStartupAppNotification(v121, v122, v123);
+                    std::wstring::c_str(lpValueName);
+                    v118 = (const unsigned __int16 *)std::wstring::c_str(v188);
+                    StartupNotification::ShowStartupAppNotification(v118, v119, v120);
                   }
                 }
-                if ( v195 > 7 )
+                if ( v189 > 7 )
                 {
-                  v106 = (void *)(2 * v195 + 2);
-                  v139[0] = v106;
-                  v107 = (const struct std::nothrow_t *)v194[0];
-                  *(void **)Data = v194[0];
+                  v106 = (void *)(2 * v189 + 2);
+                  v133[0] = v106;
+                  v107 = (const struct std::nothrow_t *)v188[0];
+                  *(void **)Data = v188[0];
                   if ( (unsigned __int64)v106 >= 0x1000 )
                   {
-                    std::_Adjust_manually_vector_aligned((void **)Data, (unsigned __int64 *)v139);
-                    v106 = v139[0];
+                    std::_Adjust_manually_vector_aligned((void **)Data, (unsigned __int64 *)v133);
+                    v106 = v133[0];
                     v107 = *(const struct std::nothrow_t **)Data;
                   }
                   operator delete(v107, (const struct std::nothrow_t *)v106);
                 }
               }
-              if ( v172.m128i_i64[1] > 7uLL )
+              if ( v166.m128i_i64[1] > 7uLL )
               {
-                v103 = (void *)(2 * v172.m128i_i64[1] + 2);
-                v139[0] = v103;
+                v103 = (void *)(2 * v166.m128i_i64[1] + 2);
+                v133[0] = v103;
                 v104 = lpData[0];
                 *(LPBYTE *)Data = lpData[0];
                 if ( (unsigned __int64)v103 >= 0x1000 )
                 {
-                  std::_Adjust_manually_vector_aligned((void **)Data, (unsigned __int64 *)v139);
-                  v103 = v139[0];
+                  std::_Adjust_manually_vector_aligned((void **)Data, (unsigned __int64 *)v133);
+                  v103 = v133[0];
                   v104 = *(LPBYTE *)Data;
                 }
                 operator delete(v104, (const struct std::nothrow_t *)v103);
               }
             }
-            if ( v140 )
+            if ( v134 )
             {
-              RegCloseKey(v140);
+              RegCloseKey(v134);
             }
           }
         }
         else if ( !Value )
         {
-          std::list<std::wstring>::_Emplace<std::wstring const &>((__int64)v141, (__int64)v141[0], (__int64)v157);
+          std::list<std::wstring>::_Emplace<std::wstring const &>((__int64)v135, (__int64)v135[0], (__int64)v151);
         }
       }
-      STARTUPAPPINFO::~STARTUPAPPINFO((STARTUPAPPINFO *)&v153);
-      STARTUPAPPINFO::~STARTUPAPPINFO((STARTUPAPPINFO *)&v176);
-      if ( v175 > 7 )
+      STARTUPAPPINFO::~STARTUPAPPINFO((STARTUPAPPINFO *)&v147);
+      STARTUPAPPINFO::~STARTUPAPPINFO((STARTUPAPPINFO *)&v170);
+      if ( v169 > 7 )
       {
-        v59 = (void *)(2 * v175 + 2);
-        v139[0] = v59;
-        v60 = (HKEY)v173[0];
-        v140 = (HKEY)v173[0];
+        v59 = (void *)(2 * v169 + 2);
+        v133[0] = v59;
+        v60 = (HKEY)v167[0];
+        v134 = (HKEY)v167[0];
         if ( (unsigned __int64)v59 >= 0x1000 )
         {
-          std::_Adjust_manually_vector_aligned((void **)&v140, (unsigned __int64 *)v139);
-          v59 = v139[0];
-          v60 = v140;
+          std::_Adjust_manually_vector_aligned((void **)&v134, (unsigned __int64 *)v133);
+          v59 = v133[0];
+          v60 = v134;
         }
         operator delete(v60, (const struct std::nothrow_t *)v59);
       }
@@ -1222,7 +1216,7 @@ LABEL_83:
         n = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min((_QWORD *)v53);
       }
       v15 = n;
-      v14 = (_QWORD **)v141[0];
+      v14 = (_QWORD **)v135[0];
     }
   }
   catch ( ... )

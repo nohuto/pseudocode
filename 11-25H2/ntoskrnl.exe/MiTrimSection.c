@@ -177,7 +177,7 @@ __int64 __fastcall MiTrimSection(_QWORD *a1, _DWORD *a2, int a3, char a4)
   CurrentThread = KeGetCurrentThread();
   MayContainPage = 0;
   --CurrentThread->SpecialApcDisable;
-  v21 = KeAbPreAcquire(v6 + 104, 0LL, 0LL);
+  v21 = KeAbPreAcquire(v6 + 104, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 104), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(v6 + 104), 0, v21, v6 + 104);

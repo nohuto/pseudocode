@@ -45,40 +45,41 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
   char v27; // r12
   __int64 v28; // rax
   struct tagQMSG *v29; // rsi
-  int v30; // eax
-  __int64 v31; // rax
-  struct tagQ *v32; // rax
-  char v33; // r12
-  char v34; // r15
-  char v35; // si
-  char v36; // di
-  int v37; // eax
-  struct tagQ *v38; // rdi
-  __int64 v39; // rbp
-  char v40; // bl
-  char v41; // si
-  __int64 v42; // r9
+  __int64 v30; // rdx
+  int v31; // eax
+  __int64 v32; // rax
+  struct tagQ *v33; // rax
+  char v34; // r12
+  char v35; // r15
+  char v36; // si
+  char v37; // di
+  int v38; // eax
+  struct tagQ *v39; // rdi
+  __int64 v40; // rbp
+  char v41; // bl
+  char v42; // si
+  __int64 v43; // r9
   __int64 UserSessionState; // rax
-  char v44; // di
-  char v45; // si
-  __int64 v46; // rax
-  char v47; // di
-  char v48; // bl
-  __int64 v49; // rax
+  char v45; // di
+  char v46; // si
+  __int64 v47; // rax
+  char v48; // di
+  char v49; // bl
   __int64 v50; // rax
   __int64 v51; // rax
-  __int64 v52; // [rsp+20h] [rbp-98h]
-  __int64 v53; // [rsp+28h] [rbp-90h]
-  struct tagTHREADINFO *v54; // [rsp+70h] [rbp-48h]
-  struct tagQMSG *v55; // [rsp+78h] [rbp-40h]
-  __int64 v56; // [rsp+C0h] [rbp+8h]
-  __int64 v58; // [rsp+D8h] [rbp+20h]
+  __int64 v52; // rax
+  __int64 v53; // [rsp+20h] [rbp-98h]
+  __int64 v54; // [rsp+28h] [rbp-90h]
+  struct tagTHREADINFO *v55; // [rsp+70h] [rbp-48h]
+  struct tagQMSG *v56; // [rsp+78h] [rbp-40h]
+  __int64 v57; // [rsp+C0h] [rbp+8h]
+  __int64 v59; // [rsp+D8h] [rbp+20h]
 
   v3 = a3;
   v6 = PtiCurrent();
   v7 = 0LL;
-  v54 = v6;
-  v58 = 0LL;
+  v55 = v6;
+  v59 = 0LL;
   v8 = v6;
   v9 = 0LL;
   v10 = 0LL;
@@ -91,28 +92,28 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
       v13 = v11;
       if ( v11 && (*((_QWORD *)v11 + 172) & 0x20000000LL) != 0 && IsHiddenByInputService((__int64)a1) )
       {
-        *((_QWORD *)v11 + 172) = v42 & 0xFFFFFFFFDFFFFFFFuLL;
+        *((_QWORD *)v11 + 172) = v43 & 0xFFFFFFFFDFFFFFFFuLL;
         v13 = (struct tagTHREADINFO *)*((_QWORD *)a1 + 13);
       }
       if ( (*((_DWORD *)v8 + 344) & 0x40000) != 0 )
       {
-        v30 = *((_DWORD *)a1 + 6);
+        v31 = *((_DWORD *)a1 + 6);
         if ( v13 == v8 )
         {
-          v37 = v30 - 256;
-          if ( (!v37 || (unsigned int)(v37 - 1) <= 1) && v3 )
+          v38 = v31 - 256;
+          if ( (!v38 || (unsigned int)(v38 - 1) <= 1) && v3 )
           {
             *((_QWORD *)a1 + 13) = v3;
           }
         }
-        else if ( v30 == 513 || v30 == 516 )
+        else if ( v31 == 513 || v31 == 516 )
         {
-          v31 = HMValidateHandleNoSecure(*((_QWORD *)a1 + 2), 1);
+          v32 = HMValidateHandleNoSecure(*((_QWORD *)a1 + 2), 1);
           v7 = 0LL;
           v12 = &WPP_RECORDER_INITIALIZED;
-          if ( v31 )
+          if ( v32 )
           {
-            if ( *(struct tagTHREADINFO **)(v31 + 16) == v8 )
+            if ( *(struct tagTHREADINFO **)(v32 + 16) == v8 )
             {
               *((_QWORD *)a1 + 13) = v8;
             }
@@ -120,34 +121,34 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
         }
       }
       v14 = *((_QWORD *)a1 + 13);
-      v56 = v9;
+      v57 = v9;
       if ( a1 == *((struct tagQMSG **)a2 + 13) )
       {
-        v38 = *(struct tagQ **)(v14 + 472);
-        if ( a2 != v38 && *((_QWORD *)v38 + 11) == v7 )
+        v39 = *(struct tagQ **)(v14 + 472);
+        if ( a2 != v39 && *((_QWORD *)v39 + 11) == v7 )
         {
-          v39 = *((_QWORD *)a2 + 11);
-          if ( v39 )
+          v40 = *((_QWORD *)a2 + 11);
+          if ( v40 )
           {
-            if ( *(struct tagQ **)(v39 + 472) == v38 )
+            if ( *(struct tagQ **)(v40 + 472) == v39 )
             {
               if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                 || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
-                || (v40 = 1, WPP_GLOBAL_Control->Level < 4u) )
+                || (v41 = 1, WPP_GLOBAL_Control->Level < 4u) )
               {
-                v40 = v7;
+                v41 = v7;
               }
-              v41 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)v12;
-              if ( v40 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != v12 )
+              v42 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)v12;
+              if ( v41 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != v12 )
               {
                 UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v11);
                 WPP_RECORDER_AND_TRACE_SF_qqq(
                   WPP_GLOBAL_Control->Logger,
-                  v40,
                   v41,
+                  v42,
                   *(void **)(UserSessionState + 56744),
                   4u,
-                  v53,
+                  v54,
                   0x26u,
                   (GUID *)&WPP_242f804777a53de10312d921ed16f97f_Traceguids);
                 v7 = 0LL;
@@ -156,26 +157,26 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
               *(_QWORD *)(*(_QWORD *)(v14 + 472) + 88LL) = *((_QWORD *)a2 + 11);
               if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                 || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
-                || (v44 = 1, WPP_GLOBAL_Control->Level < 4u) )
+                || (v45 = 1, WPP_GLOBAL_Control->Level < 4u) )
               {
-                v44 = v7;
+                v45 = v7;
               }
-              v45 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)v12;
-              if ( v44 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != v12 )
+              v46 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)v12;
+              if ( v45 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != v12 )
               {
-                v46 = W32GetUserSessionState(WPP_GLOBAL_Control, v11);
+                v47 = W32GetUserSessionState(WPP_GLOBAL_Control, v11);
                 WPP_RECORDER_AND_TRACE_SF_qqq(
                   WPP_GLOBAL_Control->Logger,
-                  v44,
                   v45,
-                  *(void **)(v46 + 56744),
+                  v46,
+                  *(void **)(v47 + 56744),
                   4u,
-                  v53,
+                  v54,
                   0x27u,
                   (GUID *)&WPP_242f804777a53de10312d921ed16f97f_Traceguids);
                 v7 = 0LL;
               }
-              v9 = v56;
+              v9 = v57;
               *((_QWORD *)a2 + 11) = v7;
             }
           }
@@ -200,12 +201,12 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
           if ( v10 && *((_DWORD *)a1 + 12) - *((_DWORD *)v10 + 12) >= 0 )
           {
             v16 += 40LL;
-            v58 = v16;
+            v59 = v16;
           }
           else
           {
             v10 = (struct tagQMSG *)(v16 + 40);
-            v58 = v16 + 40;
+            v59 = v16 + 40;
           }
         }
         v22 = *(struct tagQMSG **)v10;
@@ -226,7 +227,7 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
         *((_DWORD *)a1 + 25) &= 0xFFFE1FFF;
         InputTraceLogging::Delivery::UpdateISODState(a1, v16, v17, v18);
         v23 = a1;
-        v24 = v58;
+        v24 = v59;
         v25 = a1;
         a1 = *(struct tagQMSG **)a1;
         v7 = 0LL;
@@ -238,12 +239,12 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
         }
         else
         {
-          *((_QWORD *)v23 + 1) = *(_QWORD *)(v58 + 8);
-          *(_QWORD *)(v58 + 8) = v23;
+          *((_QWORD *)v23 + 1) = *(_QWORD *)(v59 + 8);
+          *(_QWORD *)(v59 + 8) = v23;
         }
         *(_QWORD *)v10 = v25;
-        v55 = v25;
-        ++*(_DWORD *)(v58 + 16);
+        v56 = v25;
+        ++*(_DWORD *)(v59 + 16);
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
           || (v26 = 1, WPP_GLOBAL_Control->Level < 4u) )
@@ -253,14 +254,14 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
         v27 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v26 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v28 = W32GetUserSessionState(WPP_GLOBAL_Control, v58);
+          v28 = W32GetUserSessionState(WPP_GLOBAL_Control, v59);
           WPP_RECORDER_AND_TRACE_SF_qiqdd(
             WPP_GLOBAL_Control->Logger,
             v26,
             v27,
             *(void **)(v28 + 56744),
-            v52,
             v53,
+            v54,
             0x29u,
             (GUID *)&WPP_242f804777a53de10312d921ed16f97f_Traceguids);
           v7 = 0LL;
@@ -272,32 +273,32 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
         }
         if ( v25 == *((struct tagQMSG **)a2 + 13) )
         {
-          v32 = *(struct tagQ **)(v21 + 472);
-          if ( a2 != v32 )
+          v33 = *(struct tagQ **)(v21 + 472);
+          if ( a2 != v33 )
           {
-            if ( !*((_QWORD *)v32 + 13) )
+            if ( !*((_QWORD *)v33 + 13) )
             {
               if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                 || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
-                || (v33 = 1, WPP_GLOBAL_Control->Level < 5u) )
-              {
-                v33 = 0;
-              }
-              if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-                || (v34 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+                || (v34 = 1, WPP_GLOBAL_Control->Level < 5u) )
               {
                 v34 = 0;
               }
-              if ( v33 || v34 )
+              if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
+                || (v35 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
               {
-                v50 = W32GetUserSessionState(WPP_GLOBAL_Control, v24);
+                v35 = 0;
+              }
+              if ( v34 || v35 )
+              {
+                v51 = W32GetUserSessionState(WPP_GLOBAL_Control, v24);
                 WPP_RECORDER_AND_TRACE_SF_qqq(
                   WPP_GLOBAL_Control->Logger,
-                  v33,
                   v34,
-                  *(void **)(v50 + 56744),
+                  v35,
+                  *(void **)(v51 + 56744),
                   5u,
-                  v53,
+                  v54,
                   0x2Au,
                   (GUID *)&WPP_242f804777a53de10312d921ed16f97f_Traceguids);
                 v7 = 0LL;
@@ -306,23 +307,23 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
             }
             if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
               || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
-              || (v35 = 1, WPP_GLOBAL_Control->Level < 5u) )
-            {
-              v35 = 0;
-            }
-            if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-              || (v36 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+              || (v36 = 1, WPP_GLOBAL_Control->Level < 5u) )
             {
               v36 = 0;
             }
-            if ( v35 || v36 )
+            if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
+              || (v37 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
             {
-              v51 = W32GetUserSessionState(WPP_GLOBAL_Control, v24);
+              v37 = 0;
+            }
+            if ( v36 || v37 )
+            {
+              v52 = W32GetUserSessionState(WPP_GLOBAL_Control, v24);
               WPP_RECORDER_AND_TRACE_SF_qq(
                 WPP_GLOBAL_Control->Logger,
-                v35,
                 v36,
-                *(void **)(v51 + 56744),
+                v37,
+                *(void **)(v52 + 56744),
                 5u,
                 0x12u,
                 0x2Bu,
@@ -336,7 +337,7 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
         {
           break;
         }
-        v10 = v55;
+        v10 = v56;
         v9 = v21;
         *((_QWORD *)a1 + 1) = 0LL;
       }
@@ -352,23 +353,23 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
         {
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 0x20000) == 0
-            || (v47 = 1, WPP_GLOBAL_Control->Level < 5u) )
-          {
-            v47 = v19;
-          }
-          if ( *(_QWORD *)&WPP_RECORDER_INITIALIZED == v20
-            || (v48 = 1, WPP_GLOBAL_Control->AutoLogVerboseEnabled == (_WORD)v19) )
+            || (v48 = 1, WPP_GLOBAL_Control->Level < 5u) )
           {
             v48 = v19;
           }
-          if ( v47 || v48 )
+          if ( *(_QWORD *)&WPP_RECORDER_INITIALIZED == v20
+            || (v49 = 1, WPP_GLOBAL_Control->AutoLogVerboseEnabled == (_WORD)v19) )
           {
-            v49 = W32GetUserSessionState(WPP_GLOBAL_Control, v16);
+            v49 = v19;
+          }
+          if ( v48 || v49 )
+          {
+            v50 = W32GetUserSessionState(WPP_GLOBAL_Control, v16);
             WPP_RECORDER_AND_TRACE_SF_qq(
               WPP_GLOBAL_Control->Logger,
-              v47,
               v48,
-              *(void **)(v49 + 56744),
+              v49,
+              *(void **)(v50 + 56744),
               5u,
               0x12u,
               0x28u,
@@ -378,15 +379,15 @@ void __fastcall RedistributeInput(struct tagQMSG *a1, struct tagQ *a2, struct ta
           *((_QWORD *)a2 + 13) = v19;
         }
         CleanEventMessage(v29);
-        FreeQEntry(v29);
+        FreeQEntry(v29, v30);
         v7 = 0LL;
         if ( !a1 )
         {
           break;
         }
-        v9 = v56;
+        v9 = v57;
       }
-      v8 = v54;
+      v8 = v55;
       v3 = a3;
     }
   }

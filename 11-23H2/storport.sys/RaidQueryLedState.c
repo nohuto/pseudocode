@@ -20,7 +20,7 @@ __int64 __fastcall RaidQueryLedState(_DEVICE_OBJECT *a1, int *a2)
   LedStateByAcpiDsm = RaidQueryLedStateByAcpiDsm(a1, a2);
   if ( LedStateByAcpiDsm == -1073741637 )
   {
-    LedStateByAcpiDsm = RaidQueryLedStateByNpem(a1, (unsigned int *)a2, 3221225659LL);
+    LedStateByAcpiDsm = RaidQueryLedStateByNpem(a1, (unsigned int *)a2);
   }
   if ( LedStateByAcpiDsm >= 0 )
   {

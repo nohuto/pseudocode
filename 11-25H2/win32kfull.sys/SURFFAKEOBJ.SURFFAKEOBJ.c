@@ -49,7 +49,7 @@ SURFFAKEOBJ *__fastcall SURFFAKEOBJ::SURFFAKEOBJ(SURFFAKEOBJ *this, HDEV a2, str
       v11 = 76LL;
     }
     *(_WORD *)v11 = 1;
-    IsEnabledDeviceUsageNoInline = Feature_3930301755__private_IsEnabledDeviceUsageNoInline(v11, 76LL);
+    IsEnabledDeviceUsageNoInline = Feature_3930301755__private_IsEnabledDeviceUsageNoInline();
     v13 = (SURFFAKEOBJ *)*((_QWORD *)this + 4);
     if ( IsEnabledDeviceUsageNoInline )
     {

@@ -10,38 +10,32 @@
 __int64 __fastcall tip::details::test_merged_data<_tip_MakePhysicalDeviceAccessKeyVolatileTipTest>::serialize(
         unsigned __int64 a1,
         __int64 a2,
-        __int64 a3)
+        char a3)
 {
   unsigned __int64 v3; // rbx
-  char v4; // si
-  __int64 v7; // r9
-  __int64 v8; // rcx
+  __int64 v7; // rcx
   __int64 result; // rax
-  _QWORD v10[2]; // [rsp+20h] [rbp-28h] BYREF
-  _QWORD v11[3]; // [rsp+30h] [rbp-18h] BYREF
+  _QWORD v9[2]; // [rsp+20h] [rbp-28h] BYREF
+  _QWORD v10[3]; // [rsp+30h] [rbp-18h] BYREF
 
   v3 = a1 + 176;
-  v4 = a3;
   if ( (a3 & 1) != 0 )
   {
-    v7 = *(_QWORD *)(*(_QWORD *)(a2 + 32) + 32LL);
-    v8 = *(_QWORD *)(v7 + 32);
-    *(_QWORD *)(v8 + 408) = "test";
+    v7 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 32) + 32LL) + 32LL);
+    *(_QWORD *)(v7 + 408) = "test";
     result = cereal::OutputArchive<cereal::JSONOutputArchive,0>::operator()<_tip_MakePhysicalDeviceAccessKeyVolatileTipTest &>(
-               v8,
-               v3 & ((unsigned __int128)-(__int128)a1 >> 64),
-               a3,
-               v7);
+               v7,
+               v3 & ((unsigned __int128)-(__int128)a1 >> 64));
   }
-  if ( (v4 & 2) != 0 )
+  if ( (a3 & 2) != 0 )
   {
-    v10[1] = a1 + 152;
-    v11[0] = "metrics";
-    v10[0] = v3 & -(__int64)(a1 != 0);
-    v11[1] = v10;
+    v9[1] = a1 + 152;
+    v10[0] = "metrics";
+    v9[0] = v3 & -(__int64)(a1 != 0);
+    v10[1] = v9;
     return cereal::OutputArchive<cereal::JSONOutputArchive,0>::operator()<cereal::NameValuePair<tip::details::test_data_metrics<KeyboardHostingTipTests::_tip_InputAppViewCoordinatorShowRequestTest> &>>(
              a2,
-             v11);
+             v10);
   }
   return result;
 }

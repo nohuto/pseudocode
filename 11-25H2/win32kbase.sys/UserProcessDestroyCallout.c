@@ -158,7 +158,7 @@ void __fastcall UserProcessDestroyCallout(struct _W32PROCESS *this, __int64 a2)
     }
     *(_DWORD *)(W32GetUserSessionState(v29, v28) + 21000) = v30;
     v34 = *(_QWORD *)(W32GetUserSessionState(v33, v32) + 44480);
-    GreLockVisRgn(*(_QWORD *)(v34 + 48));
+    GreLockVisRgn();
     v37 = *(__int64 **)(v34 + 24);
     if ( v37 != (__int64 *)(v34 + 24) )
     {
@@ -173,7 +173,7 @@ void __fastcall UserProcessDestroyCallout(struct _W32PROCESS *this, __int64 a2)
       }
       while ( v38 != (__int64 *)(v34 + 24) );
     }
-    GreUnlockVisRgn(*(_QWORD *)(v34 + 48));
+    GreUnlockVisRgn();
     v22 = *(_QWORD *)(W32GetWin32kBaseApiSetTable(v40, v39, v41, v42) + 48);
     v43 = *(int (**)(void))(v22 + 6592);
     if ( v43 )

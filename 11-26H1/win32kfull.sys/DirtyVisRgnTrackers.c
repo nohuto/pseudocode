@@ -39,18 +39,14 @@ void __fastcall DirtyVisRgnTrackers(struct tagWND *a1, __int64 a2)
   __int64 *i; // rcx
   __int64 v9; // rdx
   char v10; // al
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // rdx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rax
   __int64 v14; // rcx
   __int64 v15; // rax
-  __int64 v16; // rcx
-  __int64 v17; // rax
-  __int64 v18; // rax
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  CVisRgnTrackerProp *v22; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v16; // rax
+  __int64 v17; // rdx
+  CVisRgnTrackerProp *v18; // [rsp+30h] [rbp+8h] BYREF
 
   if ( a1 )
   {
@@ -78,37 +74,37 @@ void __fastcall DirtyVisRgnTrackers(struct tagWND *a1, __int64 a2)
           }
         }
         EtwTraceDwmVisRgnDirty(*(_QWORD *)v2, *v7);
-        v13 = *((_QWORD *)v2 + 13);
-        if ( !v13 )
+        v11 = *((_QWORD *)v2 + 13);
+        if ( !v11 )
         {
           goto LABEL_18;
         }
-        v14 = *((_QWORD *)v2 + 3);
-        v15 = 0LL;
-        if ( v14 )
+        v12 = *((_QWORD *)v2 + 3);
+        v13 = 0LL;
+        if ( v12 )
         {
-          v16 = *(_QWORD *)(v14 + 8);
-          if ( v16 )
+          v14 = *(_QWORD *)(v12 + 8);
+          if ( v14 )
           {
-            v15 = *(_QWORD *)(v16 + 24);
+            v13 = *(_QWORD *)(v14 + 24);
           }
         }
-        if ( v13 != v15 )
+        if ( v11 != v13 )
         {
 LABEL_18:
-          v17 = *((_QWORD *)v2 + 3);
+          v15 = *((_QWORD *)v2 + 3);
           v6 = 0;
-          if ( (!v17 || (v18 = *(_QWORD *)(v17 + 8)) == 0 || v2 != *(struct tagWND **)(v18 + 24))
+          if ( (!v15 || (v16 = *(_QWORD *)(v15 + 8)) == 0 || v2 != *(struct tagWND **)(v16 + 24))
             && (*(_BYTE *)(v7[5] + 31) & 2) != 0 )
           {
-            v22 = 0LL;
-            if ( (unsigned int)CWindowProp::GetProp<CVisRgnTrackerProp>((__int64)v7, (__int64 *)&v22, v11, v12) )
+            v18 = 0LL;
+            if ( (unsigned int)CWindowProp::GetProp<CVisRgnTrackerProp>((__int64)v7, (__int64 *)&v18) )
             {
-              CVisRgnTrackerProp::MarkDirty(v22, v13, v11, v12);
+              CVisRgnTrackerProp::MarkDirty(v18, v11);
             }
           }
         }
-        MarkDirtyWorker(v2, v13, v11, v12);
+        MarkDirtyWorker(v2, v11);
         if ( !v6 )
         {
           while ( 1 )
@@ -120,7 +116,7 @@ LABEL_18:
             }
             if ( (*(_BYTE *)(*((_QWORD *)v2 + 5) + 31LL) & 0x14) == 0x14 )
             {
-              MarkDirtyWorker(v2, v19, v20, v21);
+              MarkDirtyWorker(v2, v17);
             }
           }
         }

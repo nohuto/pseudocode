@@ -34,7 +34,7 @@ LONG __fastcall EtwpRealtimeUpdateConsumers(__int64 a1)
   v1 = (unsigned __int64 *)(a1 + 688);
   if ( (*(_DWORD *)(a1 + 824) & 0x20) != 0 )
   {
-    v4 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+    v4 = KeAbPreAcquire(a1 + 688, 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
     {
@@ -81,7 +81,7 @@ LONG __fastcall EtwpRealtimeUpdateConsumers(__int64 a1)
   if ( (result & 0x10) != 0 )
   {
     v12 = -1073741162;
-    v13 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+    v13 = KeAbPreAcquire((__int64)v1, 0LL);
     v14 = v13;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
     {

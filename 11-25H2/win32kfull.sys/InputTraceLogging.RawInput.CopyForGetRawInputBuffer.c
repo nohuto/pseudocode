@@ -11,104 +11,104 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall InputTraceLogging::RawInput::CopyForGetRawInputBuffer(struct tagHIDDATA *a1, __int64 a2, __int64 a3)
+void __fastcall InputTraceLogging::RawInput::CopyForGetRawInputBuffer(struct tagHIDDATA *a1)
 {
-  __int64 v3; // r8
-  __int64 v4; // r9
-  __int64 v5; // r11
-  int v6; // r10d
+  __int64 v1; // r8
+  __int64 v2; // r9
+  __int64 v3; // r11
+  int v4; // r10d
+  __int64 v5; // r8
+  __int64 v6; // r9
   __int64 v7; // r8
   __int64 v8; // r9
   __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // r8
-  __int64 *v12; // r9
-  int v13; // r10d
-  int v14; // [rsp+60h] [rbp-20h] BYREF
-  int v15; // [rsp+64h] [rbp-1Ch] BYREF
-  int v16; // [rsp+68h] [rbp-18h] BYREF
-  _QWORD v17[2]; // [rsp+70h] [rbp-10h] BYREF
-  int v18; // [rsp+98h] [rbp+18h] BYREF
-  __int64 v19; // [rsp+A0h] [rbp+20h] BYREF
-  __int64 v20; // [rsp+A8h] [rbp+28h] BYREF
+  __int64 *v10; // r9
+  int v11; // r10d
+  int v12; // [rsp+60h] [rbp-20h] BYREF
+  int v13; // [rsp+64h] [rbp-1Ch] BYREF
+  int v14; // [rsp+68h] [rbp-18h] BYREF
+  _QWORD v15[2]; // [rsp+70h] [rbp-10h] BYREF
+  int v16; // [rsp+98h] [rbp+18h] BYREF
+  __int64 v17; // [rsp+A0h] [rbp+20h] BYREF
+  __int64 v18; // [rsp+A8h] [rbp+28h] BYREF
 
-  if ( InputTraceLogging::Enabled(0x40000, 0, a3, a1) )
+  if ( InputTraceLogging::Enabled(0x40000, 0) )
   {
-    v6 = *(_DWORD *)(v4 + 56);
-    if ( v6 )
+    v4 = *(_DWORD *)(v2 + 56);
+    if ( v4 )
     {
-      if ( v6 == 1 )
+      if ( v4 == 1 )
       {
-        if ( (unsigned int)dword_1403BFC60 > 4 && tlgKeywordOn((__int64)&dword_1403BFC60, v5) )
+        if ( (unsigned int)dword_1403BFC60 > 4 && tlgKeywordOn((__int64)&dword_1403BFC60, v3) )
         {
-          LODWORD(v19) = *(_DWORD *)(v8 + 92);
-          LODWORD(v20) = *(_DWORD *)(v8 + 88);
-          LOWORD(v18) = *(_WORD *)(v8 + 82);
-          v17[0] = *(_QWORD *)v8;
+          LODWORD(v17) = *(_DWORD *)(v6 + 92);
+          LODWORD(v18) = *(_DWORD *)(v6 + 88);
+          LOWORD(v16) = *(_WORD *)(v6 + 82);
+          v15[0] = *(_QWORD *)v6;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
             (__int64)&dword_1403BFC60,
             byte_14038AE89,
-            v7,
-            v8,
-            (__int64)v17,
+            v5,
+            v6,
+            (__int64)v15,
+            (__int64)&v16,
             (__int64)&v18,
-            (__int64)&v20,
-            (__int64)&v19);
+            (__int64)&v17);
         }
       }
-      else if ( v6 == 2 )
+      else if ( v4 == 2 )
       {
-        if ( (unsigned int)dword_1403BFC60 > 4 && tlgKeywordOn((__int64)&dword_1403BFC60, v5) )
+        if ( (unsigned int)dword_1403BFC60 > 4 && tlgKeywordOn((__int64)&dword_1403BFC60, v3) )
         {
-          v18 = *(_DWORD *)(v10 + 84);
-          LODWORD(v19) = *(_DWORD *)(v10 + 80);
-          v20 = *(_QWORD *)v10;
+          v16 = *(_DWORD *)(v8 + 84);
+          LODWORD(v17) = *(_DWORD *)(v8 + 80);
+          v18 = *(_QWORD *)v8;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
             (__int64)&dword_1403BFC60,
             byte_14038AD70,
-            v9,
-            v10,
-            (__int64)&v20,
-            (__int64)&v19,
-            (__int64)&v18);
+            v7,
+            v8,
+            (__int64)&v18,
+            (__int64)&v17,
+            (__int64)&v16);
         }
       }
-      else if ( (unsigned int)dword_1403BFC60 > 4 && tlgKeywordOn((__int64)&dword_1403BFC60, v5) )
+      else if ( (unsigned int)dword_1403BFC60 > 4 && tlgKeywordOn((__int64)&dword_1403BFC60, v3) )
       {
-        v19 = *v12;
-        v18 = v13;
+        v17 = *v10;
+        v16 = v11;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
           (__int64)&dword_1403BFC60,
           byte_14038ADBC,
-          v11,
-          (__int64)v12,
-          (__int64)&v19,
-          (__int64)&v18);
+          v9,
+          (__int64)v10,
+          (__int64)&v17,
+          (__int64)&v16);
       }
     }
     else if ( (unsigned int)dword_1403BFC60 > 4
-           && (v5 & qword_1403BFC70) != 0
-           && (v5 & qword_1403BFC78) == qword_1403BFC78 )
+           && (v3 & qword_1403BFC70) != 0
+           && (v3 & qword_1403BFC78) == qword_1403BFC78 )
     {
-      v14 = *(_DWORD *)(v4 + 100);
-      v15 = *(_DWORD *)(v4 + 96);
-      v16 = *(_DWORD *)(v4 + 92);
-      LOWORD(v18) = *(_WORD *)(v4 + 86);
-      LOWORD(v19) = *(_WORD *)(v4 + 84);
-      LOWORD(v20) = *(_WORD *)(v4 + 80);
-      v17[0] = *(_QWORD *)v4;
+      v12 = *(_DWORD *)(v2 + 100);
+      v13 = *(_DWORD *)(v2 + 96);
+      v14 = *(_DWORD *)(v2 + 92);
+      LOWORD(v16) = *(_WORD *)(v2 + 86);
+      LOWORD(v17) = *(_WORD *)(v2 + 84);
+      LOWORD(v18) = *(_WORD *)(v2 + 80);
+      v15[0] = *(_QWORD *)v2;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<2>,_tlgWrapperByVal<2>,_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
         (__int64)&dword_1403BFC60,
         byte_14038AE05,
-        v3,
-        v4,
-        (__int64)v17,
-        (__int64)&v20,
-        (__int64)&v19,
+        v1,
+        v2,
+        (__int64)v15,
         (__int64)&v18,
+        (__int64)&v17,
         (__int64)&v16,
-        (__int64)&v15,
-        (__int64)&v14);
+        (__int64)&v14,
+        (__int64)&v13,
+        (__int64)&v12);
     }
   }
 }

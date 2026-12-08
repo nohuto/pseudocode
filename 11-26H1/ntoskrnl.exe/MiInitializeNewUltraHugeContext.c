@@ -22,20 +22,19 @@ __int64 __fastcall MiInitializeNewUltraHugeContext(__int64 a1, __int64 a2)
   __int64 v7; // rbx
   int v8; // r13d
   __int64 v9; // rdi
-  __int64 v10; // rdx
   unsigned __int64 UltraMapping; // r10
-  __int64 v12; // r8
-  _QWORD *v13; // rdx
+  __int64 v11; // r8
+  _QWORD *v12; // rdx
   __int64 result; // rax
   int ProtectionPfnCompatible; // eax
-  unsigned __int64 v16; // rax
-  __int64 v17; // rcx
-  _OWORD v18[5]; // [rsp+20h] [rbp-58h] BYREF
+  unsigned __int64 v15; // rax
+  __int64 v16; // rcx
+  _OWORD v17[5]; // [rsp+20h] [rbp-58h] BYREF
   int UltraThreadContext; // [rsp+80h] [rbp+8h]
 
   v2 = *(_BYTE *)(a2 + 68) == 0;
   v3 = *(_QWORD *)(a2 + 168);
-  v18[0] = 0LL;
+  v17[0] = 0LL;
   if ( v2 )
   {
     v7 = 48 * v3 - 0x220000000000LL;
@@ -55,13 +54,13 @@ __int64 __fastcall MiInitializeNewUltraHugeContext(__int64 a1, __int64 a2)
   ++*(_DWORD *)(a2 + 316);
   *(_QWORD *)(a1 + 328) = a2;
   **(_BYTE **)(a2 + 96) |= 1u;
-  MiInitializePageColorBase(0LL, 3, *(_DWORD *)(a2 + 312) + 1, (__int64)v18);
-  UltraThreadContext = MiCreateUltraThreadContext(a2 + 176, (__int64)v18, 1, 12LL);
+  MiInitializePageColorBase(0LL, 3, *(_DWORD *)(a2 + 312) + 1, (__int64)v17);
+  UltraThreadContext = MiCreateUltraThreadContext(a2 + 176, (__int64)v17, 1, 12LL);
   if ( v8 )
   {
     MiLockHugePfnInternal(v9, 0);
   }
-  else if ( MiSafeLockPageAtDpc(v3, v10) == 17 )
+  else if ( MiSafeLockPageAtDpc(v3) == 17 )
   {
     v7 = 0LL;
   }
@@ -87,16 +86,16 @@ __int64 __fastcall MiInitializeNewUltraHugeContext(__int64 a1, __int64 a2)
   else if ( UltraThreadContext )
   {
     UltraMapping = MiGetUltraMapping(a2 + 176, 0LL, 0x40000LL, 5);
-    v12 = *(_QWORD *)(*(_QWORD *)(a1 + 80) + 136LL);
-    v13 = *(_QWORD **)(v12 + 40);
-    if ( *v13 != v12 + 32 )
+    v11 = *(_QWORD *)(*(_QWORD *)(a1 + 80) + 136LL);
+    v12 = *(_QWORD **)(v11 + 40);
+    if ( *v12 != v11 + 32 )
     {
       __fastfail(3u);
     }
-    *(_QWORD *)(a2 + 80) = v13;
-    *(_QWORD *)(a2 + 72) = v12 + 32;
-    *v13 = a2 + 72;
-    *(_QWORD *)(v12 + 40) = a2 + 72;
+    *(_QWORD *)(a2 + 80) = v12;
+    *(_QWORD *)(a2 + 72) = v11 + 32;
+    *v12 = a2 + 72;
+    *(_QWORD *)(v11 + 40) = a2 + 72;
     *(_QWORD *)(a2 + 304) = UltraMapping;
     *(_QWORD *)(a2 + 40) = UltraMapping;
     if ( v7 )
@@ -107,11 +106,11 @@ __int64 __fastcall MiInitializeNewUltraHugeContext(__int64 a1, __int64 a2)
     {
       ProtectionPfnCompatible = 4;
     }
-    v16 = MiWriteLargePte(UltraMapping, v3, 0, ProtectionPfnCompatible | 0xA4000000);
-    v17 = *(_QWORD *)(a2 + 40) + 0x3FFFFFFFLL;
+    v15 = MiWriteLargePte(UltraMapping, v3, 0, ProtectionPfnCompatible | 0xA4000000);
+    v16 = *(_QWORD *)(a2 + 40) + 0x3FFFFFFFLL;
     *(_DWORD *)(a2 + 64) = 0;
-    *(_QWORD *)(a2 + 48) = v17;
-    *(_QWORD *)(a2 + 32) = v16;
+    *(_QWORD *)(a2 + 48) = v16;
+    *(_QWORD *)(a2 + 32) = v15;
     if ( v7 )
     {
       _InterlockedAnd64((volatile signed __int64 *)(v7 + 24), 0x7FFFFFFFFFFFFFFFuLL);

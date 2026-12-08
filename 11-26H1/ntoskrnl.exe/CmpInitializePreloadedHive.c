@@ -120,7 +120,7 @@ LABEL_41:
   Destination.MaximumLength = Destination.Length + 2;
   v15 = CmpCreateHive(
           &v24,
-          (HANDLE)1,
+          1u,
           (*(_DWORD *)(a1 + 24) & 8) != 0 ? 274 : 18,
           2u,
           *(_QWORD *)(a1 + 32),

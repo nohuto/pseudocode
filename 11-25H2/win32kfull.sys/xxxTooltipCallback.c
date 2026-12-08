@@ -26,7 +26,7 @@ __int64 __fastcall xxxTooltipCallback(int a1, __int64 a2, __int64 a3)
   v4[0] = a1;
   v5 = a2;
   v6 = a3;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&v8, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&v8);
   EtwTraceBeginCallback(132LL);
   KeUserModeCallback(132LL, (__int64)v4, 24LL, (__int64)&v9, (__int64)&v7);
   EtwTraceEndCallback(132LL);

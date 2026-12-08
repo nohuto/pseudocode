@@ -14,12 +14,11 @@ char __fastcall CVisual::TransformFromParent(CVisual *this, const struct tagPOIN
 {
   char v4; // di
   float *v5; // rdx
-  __int64 v6; // r9
   float y; // xmm1_4
-  LONG v8; // ecx
+  LONG v7; // ecx
   float x; // [rsp+20h] [rbp-68h] BYREF
-  float v11; // [rsp+24h] [rbp-64h]
-  _BYTE v12[64]; // [rsp+30h] [rbp-58h] BYREF
+  float v10; // [rsp+24h] [rbp-64h]
+  _BYTE v11[64]; // [rsp+30h] [rbp-58h] BYREF
 
   *a3 = *a2;
   v4 = 1;
@@ -27,16 +26,16 @@ char __fastcall CVisual::TransformFromParent(CVisual *this, const struct tagPOIN
   a3->y -= *((_DWORD *)this + 31);
   if ( (*((_BYTE *)this + 92) & 2) != 0 )
   {
-    CVisual::GetCurrentTransform(this, (struct D2DMatrix *)v12);
-    if ( D2DMatrixInverse((struct D2DMatrix *)v12, v5, (const struct D2DMatrix *)v12) )
+    CVisual::GetCurrentTransform(this, (struct D2DMatrix *)v11);
+    if ( D2DMatrixInverse((struct D2DMatrix *)v11, v5, (const struct D2DMatrix *)v11) )
     {
       y = (float)a3->y;
       x = (float)a3->x;
-      v11 = y;
-      D3DXVec2TransformCoord((struct D2DVector2 *)&x, (const struct D2DVector2 *)&x, (const struct D2DMatrix *)v12, v6);
-      v8 = (int)x;
-      a3->y = (int)v11;
-      a3->x = v8;
+      v10 = y;
+      D3DXVec2TransformCoord((struct D2DVector2 *)&x, (const struct D2DVector2 *)&x, (const struct D2DMatrix *)v11);
+      v7 = (int)x;
+      a3->y = (int)v10;
+      a3->x = v7;
     }
     else
     {

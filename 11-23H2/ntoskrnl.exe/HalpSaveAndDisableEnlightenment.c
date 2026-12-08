@@ -7,13 +7,12 @@
  *     HalpTimerUpdateApiConsumers
  */
 
-__int64 __fastcall HalpSaveAndDisableEnlightenment(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 HalpSaveAndDisableEnlightenment()
 {
   __int64 result; // rax
-  char v5; // dl
+  char v1; // dl
 
-  LOBYTE(a2) = a1;
-  result = HalpInterruptModel(a1, a2, a3, a4);
+  result = HalpInterruptModel();
   if ( (_DWORD)result == 1 )
   {
     dword_140C622DC = dword_140C6255C;
@@ -84,7 +83,7 @@ __int64 __fastcall HalpSaveAndDisableEnlightenment(__int64 a1, __int64 a2, __int
     qword_140C62600 = 0LL;
     qword_140C626C8 = 0LL;
     qword_140C62640 = 0LL;
-    if ( !v5 )
+    if ( !v1 )
     {
       qword_140C62628 = 0LL;
     }

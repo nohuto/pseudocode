@@ -34,35 +34,27 @@ __int64 __fastcall DrawMenuItemCheckMark(Gre::Base *a1, struct tagITEM *a2)
   __int64 v17; // r12
   __int64 v18; // rdx
   __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
   char Layout; // al
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // r9
-  int v26; // ebx
-  bool v27; // zf
-  char v28; // al
-  int v29; // edi
+  __int64 v21; // rdx
+  int v22; // ebx
+  bool v23; // zf
+  char v24; // al
+  int v25; // edi
+  __int64 v26; // rax
+  __int64 v27; // rax
+  __int64 v28; // rdx
+  __int64 v29; // rcx
   __int64 v30; // rax
-  __int64 v31; // rax
-  __int64 v32; // rdx
-  __int64 v33; // rcx
-  __int64 v34; // r8
-  __int64 v35; // r9
-  __int64 v36; // rax
-  __int64 v37; // rdx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // r9
-  __int64 v41; // r10
-  int v43; // [rsp+60h] [rbp-C8h]
-  int v44; // [rsp+64h] [rbp-C4h]
-  int v45; // [rsp+68h] [rbp-C0h]
-  int v46; // [rsp+6Ch] [rbp-BCh]
-  _BYTE v47[46]; // [rsp+70h] [rbp-B8h] BYREF
-  __int16 v48; // [rsp+9Eh] [rbp-8Ah]
-  int v49; // [rsp+A0h] [rbp-88h]
+  __int64 v31; // rdx
+  __int64 v32; // rcx
+  __int64 v33; // r10
+  int v35; // [rsp+60h] [rbp-C8h]
+  int v36; // [rsp+64h] [rbp-C4h]
+  int v37; // [rsp+68h] [rbp-C0h]
+  int v38; // [rsp+6Ch] [rbp-BCh]
+  _BYTE v39[46]; // [rsp+70h] [rbp-B8h] BYREF
+  __int16 v40; // [rsp+9Eh] [rbp-8Ah]
+  int v41; // [rsp+A0h] [rbp-88h]
 
   v2 = 2;
   v5 = 1;
@@ -77,49 +69,49 @@ __int64 __fastcall DrawMenuItemCheckMark(Gre::Base *a1, struct tagITEM *a2)
     v11 = v10;
   }
   v12 = v8[1] & 8;
-  v44 = v11 / 2;
+  v36 = v11 / 2;
   v13 = v11 / 2;
   v14 = -(__int64)((_DWORD)v12 != 0) & 0xFFFFFFFFFFFFFFF8uLL;
   v15 = *(Gre::Base **)((char *)v8 + v14 + 32);
   if ( v15 )
   {
-    UserSessionState = W32GetUserSessionState(v14, v12, v8, 0LL);
+    UserSessionState = W32GetUserSessionState(v14, v12);
     v17 = GreSelectBitmap(*(_QWORD *)(UserSessionState + 44392), (__int64)v15);
     if ( v17 )
     {
-      memset_0(v47, 0, 0x68uLL);
-      v45 = GreSetTextColor((__int64)a1, 0);
-      v46 = GreSetBkColor((__int64)a1, 0xFFFFFF);
+      memset_0(v39, 0, 0x68uLL);
+      v37 = GreSetTextColor((__int64)a1, 0);
+      v38 = GreSetBkColor((__int64)a1, 0xFFFFFF);
       if ( (**(_DWORD **)a2 & 0x2000) != 0 )
       {
         v2 = *(_DWORD *)(*(_QWORD *)a2 + 72LL) - v9[2];
       }
-      if ( (unsigned int)GreExtGetObjectW(v15, 104, (__int64)v47) == 104 && v48 == 32 && !v49 )
+      if ( (unsigned int)GreExtGetObjectW(v15, 104, (__int64)v39) == 104 && v40 == 32 && !v41 )
       {
-        LOBYTE(v43) = 0;
-        HIWORD(v43) = 511;
+        LOBYTE(v35) = 0;
+        HIWORD(v35) = 511;
         Layout = GreGetLayout((__int64)a1);
-        v26 = v9[3];
-        v27 = (Layout & 1) == 0;
-        v28 = 0;
-        v29 = v9[2];
-        if ( !v27 )
+        v22 = v9[3];
+        v23 = (Layout & 1) == 0;
+        v24 = 0;
+        v25 = v9[2];
+        if ( !v23 )
         {
-          v28 = 0x80;
+          v24 = 0x80;
         }
-        BYTE1(v43) = v28;
-        v30 = W32GetUserSessionState(128LL, v23, v24, v25);
-        GreAlphaBlend((__int64)a1, v2, v44, v9[3], v9[3], *(_QWORD *)(v30 + 44392), 0, 0, v29, v26, v43, 0LL);
+        BYTE1(v35) = v24;
+        v26 = W32GetUserSessionState(128LL, v21);
+        GreAlphaBlend((__int64)a1, v2, v36, v9[3], v9[3], *(_QWORD *)(v26 + 44392), 0, 0, v25, v22, v35, 0LL);
       }
       else
       {
-        v31 = W32GetUserSessionState(v19, v18, v20, v21);
-        GreBitBltInternal(a1, v2, v44, v9[2], v9[3], *(_QWORD *)(v31 + 44392), 0, 0, 0xB8074Au, 0xFFFFFFu, 0);
+        v27 = W32GetUserSessionState(v19, v18);
+        GreBitBltInternal(a1, v2, v36, v9[2], v9[3], *(_QWORD *)(v27 + 44392), 0, 0, 0xB8074Au, 0xFFFFFFu, 0);
       }
-      GreSetTextColor((__int64)a1, v45);
-      GreSetBkColor((__int64)a1, v46);
-      v36 = W32GetUserSessionState(v33, v32, v34, v35);
-      GreSelectBitmap(*(_QWORD *)(v36 + 44392), v17);
+      GreSetTextColor((__int64)a1, v37);
+      GreSetBkColor((__int64)a1, v38);
+      v30 = W32GetUserSessionState(v29, v28);
+      GreSelectBitmap(*(_QWORD *)(v30 + 44392), v17);
     }
   }
   else if ( (_DWORD)v12 )
@@ -133,14 +125,14 @@ __int64 __fastcall DrawMenuItemCheckMark(Gre::Base *a1, struct tagITEM *a2)
       v2 = *(_DWORD *)(*(_QWORD *)a2 + 72LL) - v9[2];
     }
     if ( (GreGetLayout((__int64)a1) & 1) != 0
-      && a1 != *(Gre::Base **)(*(_QWORD *)(W32GetUserSessionState(v38, v37, v39, v40) + 58104) + 72LL) )
+      && a1 != *(Gre::Base **)(*(_QWORD *)(W32GetUserSessionState(v32, v31) + 58104) + 72LL) )
     {
       v6 = 3;
     }
-    v41 = PrepareHDCBITSBitmap(0LL);
-    if ( v41 )
+    v33 = PrepareHDCBITSBitmap(0LL);
+    if ( v33 )
     {
-      BltColor(a1, 0LL, v41, v2, v13, v9[2], v9[3], *v9, v9[1], v6);
+      BltColor(a1, 0LL, v33, v2, v13, v9[2], v9[3], *v9, v9[1], v6);
     }
   }
   else

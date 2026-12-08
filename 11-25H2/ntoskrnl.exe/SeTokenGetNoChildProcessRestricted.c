@@ -23,7 +23,7 @@ void SeTokenGetNoChildProcessRestricted(
   ExAcquireResourceSharedLite(*((PERESOURCE *)Token + 6), 1u);
   v9 = *((_DWORD *)Token + 50);
   ExReleaseResourceLite(*((PERESOURCE *)Token + 6));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   *Enforced = (v9 & 0x80000) != 0;
   *UnlessSecure = (v9 & 0x100000) != 0;
   *AuditOnly = (v9 & 0x200000) != 0;

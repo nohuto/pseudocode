@@ -37,7 +37,7 @@ __int64 __fastcall ObQueryRefTraceInformation(char *Address, SIZE_T Length, unsi
   v6 = 40;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ObpStackTraceLock, 0LL) )
   {

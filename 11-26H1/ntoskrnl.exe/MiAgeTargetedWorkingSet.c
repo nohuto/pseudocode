@@ -53,7 +53,7 @@ void __fastcall MiAgeTargetedWorkingSet(__int64 a1, __int64 a2)
   v5 = *(_DWORD *)(a1 + 184);
   if ( BYTE2(v5) == 2 && (v5 & 0xF) == 0 )
   {
-    PfLogForegroundProcess(a1, a2);
+    PfLogForegroundProcess(a1);
   }
   v6 = *((_QWORD *)qword_140E2EF88 + *(unsigned __int16 *)(a1 + 174));
   v7 = MiLockWorkingSetShared(a1);

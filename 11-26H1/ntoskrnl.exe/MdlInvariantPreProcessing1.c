@@ -100,7 +100,7 @@ int __fastcall MdlInvariantPreProcessing1(__int64 a1, __int64 a2, __int64 a3)
             }
             if ( (MmVerifierData & 0x4000) != 0 )
             {
-              Pool2 = RtlpComputeCrcInternal(v10, v22, 0LL, (__int64)&Crc64Ctrl);
+              Pool2 = RtlpComputeCrcInternal(v10, v22, 0LL);
               v23 = Pool2;
               if ( MdlInfo[1] != Pool2 )
               {
@@ -131,7 +131,7 @@ int __fastcall MdlInvariantPreProcessing1(__int64 a1, __int64 a2, __int64 a3)
           }
           else
           {
-            v16 = RtlpComputeCrcInternal(v10, (unsigned int)v15, 0LL, (__int64)&Crc64Ctrl);
+            v16 = RtlpComputeCrcInternal(v10, (unsigned int)v15, 0LL);
             v17 = *(_QWORD *)(a1 + 168);
             *((_QWORD *)&v26 + 1) = v16;
             *(_QWORD *)&v27 = v10;

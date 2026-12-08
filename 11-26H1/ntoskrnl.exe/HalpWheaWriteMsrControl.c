@@ -13,7 +13,7 @@ __int64 HalpWheaWriteMsrControl()
   __int64 v1; // rcx
   __int64 v2; // rdx
 
-  if ( (unsigned __int8)HalpGetCpuVendor() == 1 && HalpMcaScalableRasSupported )
+  if ( HalpGetCpuVendor() == 1 && HalpMcaScalableRasSupported )
   {
     v2 = (unsigned int)(16 * v0 - 1073733632);
   }

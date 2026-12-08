@@ -24,26 +24,24 @@ double *__fastcall Xp_mulh(double *a1, int a2, double a3)
   int v11; // edx
   double *v12; // rcx
   double v13; // xmm0_8
-  __int64 v14; // r8
-  __int64 v15; // r8
   __int64 i; // rax
-  double v17; // xmm0_8
-  _WORD v19[2]; // [rsp+20h] [rbp-60h] BYREF
-  int v20; // [rsp+24h] [rbp-5Ch]
-  double v21; // [rsp+28h] [rbp-58h] BYREF
-  double v22[4]; // [rsp+30h] [rbp-50h] BYREF
+  double v15; // xmm0_8
+  _WORD v17[2]; // [rsp+20h] [rbp-60h] BYREF
+  int v18; // [rsp+24h] [rbp-5Ch]
+  double v19; // [rsp+28h] [rbp-58h] BYREF
+  double v20[4]; // [rsp+30h] [rbp-50h] BYREF
 
   v3 = a2;
   if ( a2 <= 0 )
   {
 LABEL_9:
     v6 = 0;
-    v20 = 0;
+    v18 = 0;
     v7 = 1;
     if ( (int)v3 > 0 )
     {
       v8 = 0LL;
-      v9 = (char *)v22 - (char *)a1;
+      v9 = (char *)v20 - (char *)a1;
       v10 = 1LL;
       do
       {
@@ -68,44 +66,44 @@ LABEL_9:
               goto LABEL_18;
             }
           }
-          v22[v10] = 0.0;
+          v20[v10] = 0.0;
           v10 = 8LL;
           v7 = 8;
         }
 LABEL_18:
-        if ( v22[0] == 0.0 )
+        if ( v20[0] == 0.0 )
         {
           break;
         }
-        v21 = v22[0];
-        v19[0] = 0;
-        Dunscale(v19, (unsigned __int16 *)&v21, 0LL);
-        Dint(&v21, 26);
-        Dscale((unsigned __int16 *)&v21, v19[0]);
-        Xp_addh(a1, v3, v14);
-        Xp_addh(a1, v3, v15);
+        v19 = v20[0];
+        v17[0] = 0;
+        Dunscale(v17, (unsigned __int16 *)&v19);
+        Dint(&v19, 26);
+        Dscale((unsigned __int16 *)&v19, v17[0]);
+        Xp_addh(a1, v3, v19);
+        Xp_addh(a1, v3, v20[0] - v19);
         for ( i = 1LL; i < v10; ++i )
         {
-          v17 = v22[i];
-          v22[i - 1] = v17;
-          if ( v17 == 0.0 )
+          v15 = v20[i];
+          v20[i - 1] = v15;
+          if ( v15 == 0.0 )
           {
             break;
           }
         }
         ++v8;
-        v6 = v20 + 1;
+        v6 = v18 + 1;
         v9 -= 8LL;
         --v7;
-        ++v20;
+        ++v18;
         --v10;
       }
       while ( v8 < v3 );
     }
     return a1;
   }
-  v22[0] = a3 * *a1;
-  v5 = Dtest(v22);
+  v20[0] = a3 * *a1;
+  v5 = Dtest(v20);
   if ( v5 < 0 )
   {
     *a1 = 0.0;
@@ -114,11 +112,11 @@ LABEL_18:
   if ( v5 == 2 )
   {
     Feraise(1);
-    *a1 = v22[0];
+    *a1 = v20[0];
   }
   else
   {
-    *a1 = v22[0];
+    *a1 = v20[0];
     if ( v5 <= 0 )
     {
       return a1;

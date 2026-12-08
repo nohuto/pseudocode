@@ -16,7 +16,7 @@ __int64 __fastcall PsIumEnableOnDemandDebugWithResponse(ULONG_PTR a1, volatile v
 
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   Object = 0LL;
-  v6 = ObpReferenceObjectByHandleWithTag(a1, 0x2000u, (__int64)PsProcessType, PreviousMode, 'yQsP', &Object, 0LL, 0LL);
+  v6 = ObpReferenceObjectByHandleWithTag(a1, 0x2000, (__int64)PsProcessType, PreviousMode, 'yQsP', &Object, 0LL, 0LL);
   if ( v6 >= 0 )
   {
     v6 = VslEnableOnDemandDebugWithResponse((__int64)Object, a2, a3);

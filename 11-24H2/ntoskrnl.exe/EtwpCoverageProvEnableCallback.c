@@ -40,7 +40,7 @@ void EtwpCoverageProvEnableCallback()
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v2 = KeAbPreAcquire((__int64)&EtwpCoverageLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&EtwpCoverageLock, 0LL);
   v3 = _interlockedbittestandset64((volatile signed __int32 *)&EtwpCoverageLock, 0LL);
   v4 = v2;
   if ( v3 )

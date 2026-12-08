@@ -12,27 +12,26 @@
 char __fastcall RtlpInsertStringAtom(__int64 a1, __int64 a2)
 {
   __int64 Handle; // rax
-  __int64 v5; // r8
-  __int64 v6; // rbx
-  unsigned int v7; // eax
+  __int64 v5; // rbx
+  unsigned int v6; // eax
   struct _KTHREAD *CurrentThread; // rax
-  _QWORD *v10; // rax
+  _QWORD *v9; // rax
 
   Handle = ExCreateHandleEx(*(_QWORD *)(a1 + 16), a2, 0, 0, 0LL);
-  v6 = Handle;
+  v5 = Handle;
   if ( Handle )
   {
-    v7 = (unsigned int)Handle >> 2;
-    if ( v7 <= 0xFFFF && v7 + 49152 >= v7 && v7 + 49152 <= 0xFFFF )
+    v6 = (unsigned int)Handle >> 2;
+    if ( v6 <= 0xFFFF && v6 + 49152 >= v6 && v6 + 49152 <= 0xFFFF )
     {
-      *(_WORD *)(a2 + 8) = v7;
-      *(_WORD *)(a2 + 10) = v7 - 0x4000;
+      *(_WORD *)(a2 + 8) = v6;
+      *(_WORD *)(a2 + 10) = v6 - 0x4000;
       return 1;
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v10 = (_QWORD *)ExMapHandleToPointer(*(unsigned int **)(a1 + 16), v6, v5);
-    ExDestroyHandle(*(_QWORD *)(a1 + 16), v6, v10);
+    v9 = (_QWORD *)ExMapHandleToPointer(*(unsigned int **)(a1 + 16), v5);
+    ExDestroyHandle(*(_QWORD *)(a1 + 16), v5, v9);
     KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
   }
   return 0;

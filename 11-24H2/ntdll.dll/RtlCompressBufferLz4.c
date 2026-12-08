@@ -9,7 +9,7 @@
 
 __int64 __fastcall RtlCompressBufferLz4(
         __int16 a1,
-        __m128i *a2,
+        const __m128i *a2,
         signed int a3,
         __int8 *a4,
         int a5,

@@ -35,19 +35,18 @@ BOOL NtUserSetWindowPos(HWND WindowHandle, HWND WindowHandleInsertAfter, LONG X,
   __int64 v20; // r15
   __int64 v21; // r12
   unsigned int CurrentThreadDpiAwarenessContext; // eax
-  int v23; // edx
-  __int64 v24; // r8
-  char v25; // bl
-  char v26; // r14
+  __int64 v23; // rdx
+  char v24; // bl
+  char v25; // r14
   __int64 UserSessionState; // rax
-  __int64 v28; // rdx
+  __int64 v27; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-20h] BYREF
-  ULONG_PTR v31[2]; // [rsp+60h] [rbp-10h] BYREF
-  int v32; // [rsp+B0h] [rbp+40h] BYREF
-  int v33; // [rsp+B8h] [rbp+48h] BYREF
+  ULONG_PTR v30[2]; // [rsp+60h] [rbp-10h] BYREF
+  int v31; // [rsp+B0h] [rbp+40h] BYREF
+  int v32; // [rsp+B8h] [rbp+48h] BYREF
 
-  v33 = Y;
-  v32 = X;
+  v32 = Y;
+  v31 = X;
   v9 = 0;
   BugCheckParameter3[0] = 0LL;
   v10 = EnterCrit(0LL, 0LL);
@@ -59,7 +58,7 @@ BOOL NtUserSetWindowPos(HWND WindowHandle, HWND WindowHandleInsertAfter, LONG X,
     v15 = *(_WORD *)(v13 + 42) & 0x2FFF;
     if ( v15 != 669 && v15 != 671 )
     {
-      Win32HM_LockIntoThread<0>(v10, (__int64)v14, v31);
+      Win32HM_LockIntoThread<0>(v10, (__int64)v14, v30);
       v16 = Flags;
       if ( (Flags & 0xFFFD9800) != 0 )
       {
@@ -77,7 +76,7 @@ BOOL NtUserSetWindowPos(HWND WindowHandle, HWND WindowHandleInsertAfter, LONG X,
         {
           if ( (v16 & 2) == 0 )
           {
-            ConstrainWindowPos(&v32, &v33);
+            ConstrainWindowPos(&v31, &v32);
           }
           if ( (v16 & 1) == 0 )
           {
@@ -92,7 +91,7 @@ BOOL NtUserSetWindowPos(HWND WindowHandle, HWND WindowHandleInsertAfter, LONG X,
           CurrentThreadDpiAwarenessContext = W32GetCurrentThreadDpiAwarenessContext(v19);
           if ( (unsigned __int8)ShouldVirtualizeWindowRect((__int64)v14, CurrentThreadDpiAwarenessContext) )
           {
-            TransformSWPCoords(v14, &v32, &v33, &cx, &cy, v16);
+            TransformSWPCoords(v14, &v31, &v32, &cx, &cy, v16);
           }
           if ( (v16 & 0x43) == 0x43
             && (*(_BYTE *)(*((_QWORD *)v14 + 5) + 31LL) & 0x10) == 0
@@ -101,18 +100,18 @@ BOOL NtUserSetWindowPos(HWND WindowHandle, HWND WindowHandleInsertAfter, LONG X,
           {
             if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
               || (WPP_GLOBAL_Control->Flags[0] & 0x800) == 0
-              || (v25 = 1, WPP_GLOBAL_Control->Level < 4u) )
+              || (v24 = 1, WPP_GLOBAL_Control->Level < 4u) )
             {
-              v25 = 0;
+              v24 = 0;
             }
-            v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-            if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+            v25 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+            if ( v24 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
             {
-              UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v23, v24);
+              UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v23);
               WPP_RECORDER_AND_TRACE_SF_q(
                 WPP_GLOBAL_Control->Logger,
+                v24,
                 v25,
-                v26,
                 *(void **)(UserSessionState + 70528),
                 4u,
                 0xCu,
@@ -126,8 +125,8 @@ BOOL NtUserSetWindowPos(HWND WindowHandle, HWND WindowHandleInsertAfter, LONG X,
           else
           {
             Win32HM_LockIntoThread<1>(v10, v21, (__int64 *)BugCheckParameter3);
-            v9 = xxxSetWindowPos(v14, v20, (unsigned int)v32, (unsigned int)v33, cx, cy, v16);
-            Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v28);
+            v9 = xxxSetWindowPos(v14, v20, v31, v32, cx, cy, v16);
+            Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v27);
           }
           goto LABEL_31;
         }
@@ -135,7 +134,7 @@ BOOL NtUserSetWindowPos(HWND WindowHandle, HWND WindowHandleInsertAfter, LONG X,
       }
       UserSetLastError(v17);
 LABEL_31:
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v31, v18);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v30, v18);
     }
   }
   UserSessionSwitchLeaveCrit(v13, v12);

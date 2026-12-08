@@ -42,7 +42,7 @@ double *__fastcall Xp_mulx(double *a1, int a2, double *a3, int a4, char *Src)
           }
           memcpy_0(v9, Src, 8 * v7);
           Xp_mulh((double *)v9, v7, a3[v11]);
-          Xp_addx(a1, v7, (__int64)v9, v7);
+          Xp_addx(a1, v7, (double *)v9, v7);
           ++v11;
         }
         while ( v11 < v10 );

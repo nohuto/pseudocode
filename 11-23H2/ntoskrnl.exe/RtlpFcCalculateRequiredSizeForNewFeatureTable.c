@@ -56,7 +56,7 @@ NTSTATUS __fastcall RtlpFcCalculateRequiredSizeForNewFeatureTable(
         {
           goto LABEL_21;
         }
-        v13 = RtlpFcCompareFeatureToUpdate(v10, v12, a3, v4);
+        v13 = RtlpFcCompareFeatureToUpdate(v10, v12);
         if ( v13 )
         {
           if ( v13 != 1 )

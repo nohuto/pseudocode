@@ -34,21 +34,19 @@ __int64 __fastcall xxxHotTrackMenu(HWND hWnd, unsigned int a2, int a3)
   Gre::Base *DCEx; // rsi
   __int64 v18; // rdx
   __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
   __int64 UserSessionState; // rax
-  __int64 v23; // rax
-  int v24; // ecx
+  __int64 v21; // rax
+  int v22; // ecx
   unsigned __int16 WindowDpiLastNotify; // bx
-  __int64 v26; // rax
+  __int64 v24; // rax
   struct tagDpiKMMetricsCacheNode *DpiMetricsForDpi; // rax
   int TextAlign; // edi
-  HDC v29; // rdx
-  __int64 v30; // rdx
-  __int64 v31; // rdx
+  HDC v27; // rdx
+  __int64 v28; // rdx
+  __int64 v29; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-30h] BYREF
-  __int64 *v34[2]; // [rsp+40h] [rbp-20h] BYREF
-  __int64 v35; // [rsp+50h] [rbp-10h]
+  __int64 *v32[2]; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v33; // [rsp+50h] [rbp-10h]
 
   if ( (*(_BYTE *)(*((_QWORD *)hWnd + 5) + 16LL) & 1) == 0 )
   {
@@ -59,32 +57,32 @@ __int64 __fastcall xxxHotTrackMenu(HWND hWnd, unsigned int a2, int a3)
   {
     return 0LL;
   }
-  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v34, v6);
-  if ( v35 )
+  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v32, v6);
+  if ( v33 )
   {
-    v7 = v35;
+    v7 = v33;
   }
   else
   {
-    v7 = *v34[0];
+    v7 = *v32[0];
   }
   v10 = MNGetpItemFromIndex(v7, a2);
   if ( !v10 )
   {
 LABEL_30:
-    SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v34, v8);
+    SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v32, v8);
     return 0LL;
   }
   if ( !v9 )
   {
-    v9 = *v34[0];
+    v9 = *v32[0];
   }
   Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, v9);
-  xxxMNRecomputeBarIfNeeded((__int64)hWnd, v34, v11, v12);
-  v13 = v35;
-  if ( !v35 )
+  xxxMNRecomputeBarIfNeeded((__int64)hWnd, v32, v11, v12);
+  v13 = v33;
+  if ( !v33 )
   {
-    v13 = *v34[0];
+    v13 = *v32[0];
   }
   if ( !MNIspItemValid(v13, v10) )
   {
@@ -106,21 +104,21 @@ LABEL_29:
 LABEL_16:
   *(_DWORD *)(*(_QWORD *)v10 + 4LL) = v16;
   DCEx = (Gre::Base *)_GetDCEx(hWnd, 0LL, 0x10003u);
-  UserSessionState = W32GetUserSessionState(v19, v18, v20, v21);
+  UserSessionState = W32GetUserSessionState(v19, v18);
   GreSelectBrush((__int64)DCEx, *(_QWORD *)(*(_QWORD *)(UserSessionState + 21040) + 4752LL));
-  v23 = *((_QWORD *)hWnd + 5);
-  v24 = *(_DWORD *)(v23 + 288) & 0xF;
-  if ( v24 == 3 )
+  v21 = *((_QWORD *)hWnd + 5);
+  v22 = *(_DWORD *)(v21 + 288) & 0xF;
+  if ( v22 == 3 )
   {
-    WindowDpiLastNotify = (*(_DWORD *)(v23 + 288) >> 8) & 0x1FF;
+    WindowDpiLastNotify = (*(_DWORD *)(v21 + 288) >> 8) & 0x1FF;
   }
-  else if ( (*(_DWORD *)(v23 + 232) & 0x400) != 0 )
+  else if ( (*(_DWORD *)(v21 + 232) & 0x400) != 0 )
   {
     WindowDpiLastNotify = GetWindowDpiLastNotify((__int64)hWnd);
   }
-  else if ( !v24
-         && (v26 = *(_QWORD *)(*((_QWORD *)hWnd + 2) + 488LL)) != 0
-         && (*(_DWORD *)(**(_QWORD **)(v26 + 8) + 64LL) & 1) != 0 )
+  else if ( !v22
+         && (v24 = *(_QWORD *)(*((_QWORD *)hWnd + 2) + 488LL)) != 0
+         && (*(_DWORD *)(**(_QWORD **)(v24 + 8) + 64LL) & 1) != 0 )
   {
     WindowDpiLastNotify = 96;
   }
@@ -131,17 +129,17 @@ LABEL_16:
   DpiMetricsForDpi = GetDpiMetricsForDpi(WindowDpiLastNotify);
   GreSelectFont(DCEx, *((_QWORD *)DpiMetricsForDpi + 1));
   TextAlign = GreGetTextAlign((__int64)DCEx);
-  if ( *(_QWORD *)(*v34[0] + 88) )
+  if ( *(_QWORD *)(*v32[0] + 88) )
   {
-    if ( (***(_DWORD ***)(*v34[0] + 88) & 0x2000) != 0 )
+    if ( (***(_DWORD ***)(*v32[0] + 88) & 0x2000) != 0 )
     {
       GreSetTextAlign((__int64)DCEx, TextAlign | 0x100);
     }
   }
-  xxxDrawMenuItem(DCEx, WindowDpiLastNotify, v34, v10, 0, 0LL);
+  xxxDrawMenuItem(DCEx, WindowDpiLastNotify, v32, v10, 0, 0LL);
   GreSetTextAlign((__int64)DCEx, TextAlign);
-  _ReleaseDC((HWND)DCEx, v29);
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v30);
-  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v34, v31);
+  _ReleaseDC((HWND)DCEx, v27);
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v28);
+  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v32, v29);
   return 1LL;
 }

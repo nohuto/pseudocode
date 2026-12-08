@@ -25,16 +25,13 @@
 
 bool __fastcall std::wstring::_Equal(__int64 a1, __int64 a2)
 {
-  __int64 v2; // rax
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  __int64 v5; // r10
-  const wchar_t *v6; // rax
-  __int64 v7; // r10
-  const wchar_t *v8; // rdx
-  __int64 v9; // r9
+  __int64 v2; // r10
+  const wchar_t *v3; // rax
+  __int64 v4; // r10
+  const wchar_t *v5; // rdx
+  __int64 v6; // r9
 
-  v2 = std::_WChar_traits<wchar_t>::length(a2);
-  v6 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v5, v3, v4, v2);
-  return std::_Traits_equal<std::char_traits<unsigned short>>(v6, *(_QWORD *)(v7 + 16), v8, v9);
+  std::_WChar_traits<wchar_t>::length(a2);
+  v3 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v2);
+  return std::_Traits_equal<std::char_traits<unsigned short>>(v3, *(_QWORD *)(v4 + 16), v5, v6);
 }

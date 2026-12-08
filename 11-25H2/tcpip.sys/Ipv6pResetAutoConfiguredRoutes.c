@@ -30,26 +30,25 @@ void __fastcall Ipv6pResetAutoConfiguredRoutes(__int64 a1, unsigned int a2)
   KIRQL v18; // r13
   _QWORD *v19; // r8
   _QWORD *v20; // rbx
-  __int64 v21; // r9
-  __int64 v22; // [rsp+28h] [rbp-41h]
-  int v23; // [rsp+40h] [rbp-29h]
-  __int64 v24; // [rsp+48h] [rbp-21h] BYREF
-  __int64 v25; // [rsp+50h] [rbp-19h] BYREF
+  __int64 v21; // [rsp+28h] [rbp-41h]
+  int v22; // [rsp+40h] [rbp-29h]
+  __int64 v23; // [rsp+48h] [rbp-21h] BYREF
+  __int64 v24; // [rsp+50h] [rbp-19h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+58h] [rbp-11h] BYREF
-  __int128 v27; // [rsp+70h] [rbp+7h] BYREF
-  __int64 v28; // [rsp+80h] [rbp+17h]
-  char v29; // [rsp+D0h] [rbp+67h]
-  __int16 v30; // [rsp+E0h] [rbp+77h] BYREF
-  int v31; // [rsp+E8h] [rbp+7Fh] BYREF
+  __int128 v26; // [rsp+70h] [rbp+7h] BYREF
+  __int64 v27; // [rsp+80h] [rbp+17h]
+  char v28; // [rsp+D0h] [rbp+67h]
+  __int16 v29; // [rsp+E0h] [rbp+77h] BYREF
+  int v30; // [rsp+E8h] [rbp+7Fh] BYREF
 
   v2 = *(_QWORD *)a1;
-  v24 = 0LL;
+  v23 = 0LL;
   v3 = (*(_BYTE *)(a1 + 392) & 2) == 0;
   v4 = 0;
   v5 = v2 + 256;
-  v25 = 0LL;
-  v30 = 0;
+  v24 = 0LL;
   v29 = 0;
+  v28 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( !v3 )
   {
@@ -71,20 +70,20 @@ void __fastcall Ipv6pResetAutoConfiguredRoutes(__int64 a1, unsigned int a2)
     }
     while ( v8 <= *(_DWORD *)(v2 + 264) );
   }
-  v31 = 1;
+  v30 = 1;
+  v26 = 0LL;
   v27 = 0LL;
-  v28 = 0LL;
   do
   {
-    LOWORD(v22) = 0;
-    v23 = PtEnumOverTable(*(_QWORD *)(v5 + 320), 0LL, 0LL, (__int64)&v27, 0LL, v22, (__int64)&v31, (__int64)&v24);
-    if ( !v31 )
+    LOWORD(v21) = 0;
+    v22 = PtEnumOverTable(*(_QWORD *)(v5 + 320), 0LL, 0LL, (__int64)&v26, 0LL, v21, (__int64)&v30, (__int64)&v23);
+    if ( !v30 )
     {
       break;
     }
-    PtGetKey(v24, (__int64)&v25, (__int64)&v30);
-    v10 = v24;
-    if ( !v24 )
+    PtGetKey(v23, (__int64)&v24, (__int64)&v29);
+    v10 = v23;
+    if ( !v23 )
     {
       continue;
     }
@@ -113,19 +112,19 @@ void __fastcall Ipv6pResetAutoConfiguredRoutes(__int64 a1, unsigned int a2)
           IppStartUnicastRouteTimer(v2, v10);
         }
 LABEL_12:
-        v4 = v29;
+        v4 = v28;
         goto LABEL_13;
       }
       IppDeleteUnicastRoute(v2, v10, 6);
       v4 = 1;
-      v29 = 1;
+      v28 = 1;
 LABEL_13:
       v10 = v12;
     }
     while ( v12 );
     v5 = v2 + 256;
   }
-  while ( v23 != -1073741197 );
+  while ( v22 != -1073741197 );
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( v4 )
   {
@@ -141,16 +140,10 @@ LABEL_13:
     do
     {
       v20 = (_QWORD *)*v19;
-      v21 = a2;
-      if ( v19[2] != a1 )
-      {
-        v21 = 0xFFFFFFFFLL;
-      }
       IppRefreshSitePrefixLifetimeHelper(
         *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4,
         (__int64)v15,
-        (__int64)v19,
-        v21);
+        (__int64)v19);
       v19 = v20;
     }
     while ( v20 != v17 );

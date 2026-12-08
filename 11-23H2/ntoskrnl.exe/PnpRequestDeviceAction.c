@@ -243,7 +243,7 @@ LABEL_18:
       }
     }
     __writecr8(v17);
-    PnpDeviceActionWorker(0LL);
+    PnpDeviceActionWorker();
   }
   else if ( PnpEnumerationInProgress || !PnPBootDriversLoaded )
   {

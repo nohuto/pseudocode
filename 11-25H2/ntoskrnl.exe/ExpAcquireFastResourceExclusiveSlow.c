@@ -170,7 +170,7 @@ LABEL_17:
       ExpWaitForFastResource((__int64)a1, (__int64)&v40, 66084);
       if ( a4 )
       {
-        KeAbPreAcquire((__int64)a1, (__int64)a4, 0LL);
+        KeAbPreAcquire((__int64)a1, (__int64)a4);
       }
       goto LABEL_21;
     }

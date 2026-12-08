@@ -17,8 +17,7 @@ char __fastcall CMouseProcessor::BufferedMouseInputList::AddInputToList(
         unsigned __int64 *a5)
 {
   _QWORD *v9; // rbx
-  __int64 v10; // r8
-  CMouseProcessor::BufferedMouseInputList **v12; // rcx
+  CMouseProcessor::BufferedMouseInputList **v11; // rcx
 
   if ( !CInputThreadBase::IsInputThread((CInputThreadBase *)gpInputThread) )
   {
@@ -41,16 +40,16 @@ char __fastcall CMouseProcessor::BufferedMouseInputList::AddInputToList(
   {
     return 0;
   }
-  v12 = (CMouseProcessor::BufferedMouseInputList **)*((_QWORD *)this + 2);
-  if ( *v12 != (CMouseProcessor::BufferedMouseInputList *)((char *)this + 8) )
+  v11 = (CMouseProcessor::BufferedMouseInputList **)*((_QWORD *)this + 2);
+  if ( *v11 != (CMouseProcessor::BufferedMouseInputList *)((char *)this + 8) )
   {
     __fastfail(3u);
   }
-  v9[1] = v12;
+  v9[1] = v11;
   *v9 = (char *)this + 8;
-  *v12 = (CMouseProcessor::BufferedMouseInputList *)v9;
+  *v11 = (CMouseProcessor::BufferedMouseInputList *)v9;
   *((_QWORD *)this + 2) = v9;
   *a5 = (*(_QWORD *)this)++;
-  InputTraceLogging::Mouse::QueueUserModeInput(*a5, (const struct CInputDest *)(v9 + 3), v10);
+  InputTraceLogging::Mouse::QueueUserModeInput(*a5, (const struct CInputDest *)(v9 + 3));
   return 1;
 }

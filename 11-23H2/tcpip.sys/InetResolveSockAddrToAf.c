@@ -22,9 +22,9 @@ __int64 __fastcall InetResolveSockAddrToAf(
         _WORD *a8,
         __int64 *a9)
 {
-  __int64 v10; // rdx
-  __int64 v12; // r8
+  __int16 v10; // dx
   ADDRESS_FAMILY sin6_family; // ax
+  char v13; // r8
   __int64 v14; // rcx
   _WORD *v15; // rdi
   __int64 result; // rax
@@ -32,27 +32,26 @@ __int64 __fastcall InetResolveSockAddrToAf(
   bool v18; // zf
   __int64 v19; // rax
 
-  v10 = *(unsigned __int16 *)(a2 + 24);
-  v12 = a1;
+  v10 = *(_WORD *)(a2 + 24);
   sin6_family = a->sin6_family;
-  if ( (_WORD)v10 != a->sin6_family && (sin6_family || a4) )
+  if ( v10 != a->sin6_family && (sin6_family || a4) )
   {
     result = 3221225991LL;
     goto LABEL_27;
   }
-  if ( (_WORD)v10 != 23 || a4 )
+  if ( v10 != 23 || a4 )
   {
     if ( sin6_family == 23 )
     {
-      LOBYTE(v12) = IN6ADDR_ISUNSPECIFIED(a);
+      v13 = IN6ADDR_ISUNSPECIFIED(a);
     }
     else
     {
-      LOBYTE(v12) = a->sin6_flowinfo == 0;
+      v13 = a->sin6_flowinfo == 0;
     }
     v14 = a2;
     v15 = a8;
-    *a6 = v12;
+    *a6 = v13;
   }
   else
   {
@@ -96,7 +95,7 @@ LABEL_8:
     }
     if ( v14 != a2 )
     {
-      InetDereferenceAf(v14, v10, v12);
+      InetDereferenceAf(v14);
     }
   }
   result = 3221225488LL;

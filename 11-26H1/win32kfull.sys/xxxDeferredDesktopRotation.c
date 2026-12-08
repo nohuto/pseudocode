@@ -21,14 +21,12 @@ unsigned __int64 xxxDeferredDesktopRotation(void)
   struct CMonitorTopology *v4; // rbx
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
   __int64 UserSessionState; // rax
-  __int64 v10; // rdx
-  _QWORD v12[2]; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v13; // [rsp+40h] [rbp-28h]
-  _BYTE v14[32]; // [rsp+48h] [rbp-20h] BYREF
-  int v15; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v8; // rdx
+  _QWORD v10[2]; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v11; // [rsp+40h] [rbp-28h]
+  _BYTE v12[32]; // [rsp+48h] [rbp-20h] BYREF
+  int v13; // [rsp+70h] [rbp+8h] BYREF
 
   if ( !(unsigned int)Feature_RemoveDeferredRotation__private_IsEnabledDeviceUsageNoInline() )
   {
@@ -43,23 +41,23 @@ unsigned __int64 xxxDeferredDesktopRotation(void)
         *(_DWORD *)(v2 + 64) = v3 & 0xFFFFFFFD;
         v4 = (struct CMonitorTopology *)v0[677];
         v0[677] = 0LL;
-        CMonitorTopology::Win32RawThreadLock::Win32RawThreadLock((CMonitorTopology::Win32RawThreadLock *)v14, v4);
-        Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v12, v0);
-        v15 = 0;
-        UserSessionState = W32GetUserSessionState(v6, v5, v7, v8);
+        CMonitorTopology::Win32RawThreadLock::Win32RawThreadLock((CMonitorTopology::Win32RawThreadLock *)v12, v4);
+        Win32RawLockedNtObject<tagDESKTOP>::Win32RawLockedNtObject<tagDESKTOP>(v10, v0);
+        v13 = 0;
+        UserSessionState = W32GetUserSessionState(v6, v5);
         xxxDesktopsRecalcAndBroadcastDisplayChange(
           (__int64)v0,
           v4,
-          *(unsigned __int16 *)(*(_QWORD *)(UserSessionState + 21040) + 6996LL),
-          1LL,
-          &v15,
+          *(_WORD *)(*(_QWORD *)(UserSessionState + 21040) + 6996LL),
+          1,
+          &v13,
           0LL);
-        if ( v13 != -1 )
+        if ( v11 != -1 )
         {
-          PopAndFreeW32ThreadLock((__int64)v12, v10);
-          v13 = -1LL;
+          PopAndFreeW32ThreadLock((__int64)v10, v8);
+          v11 = -1LL;
         }
-        PopAndFreeW32ThreadLock((__int64)v14, v10);
+        PopAndFreeW32ThreadLock((__int64)v12, v8);
       }
     }
   }

@@ -116,9 +116,7 @@ void __fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::GetCreat
         v6 = L"338389";
       }
       v54 = (unsigned __int16 *)v6;
-      winrt::single_threaded_map<winrt::hstring,winrt::hstring,std::less<winrt::hstring>,std::allocator<std::pair<winrt::hstring const,winrt::hstring>>>(
-        (_QWORD *)(v1 + 16),
-        (__int64)L"338389");
+      winrt::single_threaded_map<winrt::hstring,winrt::hstring,std::less<winrt::hstring>,std::allocator<std::pair<winrt::hstring const,winrt::hstring>>>((_QWORD *)(v1 + 16));
       v7 = wil::details::FeatureImpl<__WilFeatureTraits_Feature_SoftLandingBatching>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_SoftLandingBatching>::GetImpl'::`2'::impl);
       *(_QWORD *)(v1 + 624) = v1 - 112;
       *(_QWORD *)(v1 + 608) = v1 - 112;

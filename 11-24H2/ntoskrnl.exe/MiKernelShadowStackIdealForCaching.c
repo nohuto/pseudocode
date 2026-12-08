@@ -19,8 +19,7 @@ __int64 __fastcall MiKernelShadowStackIdealForCaching(
   _QWORD *v8; // rdi
   __int64 v9; // r9
   ULONG_PTR v10; // r14
-  __int64 v11; // rdx
-  unsigned int v13; // r8d
+  unsigned int v12; // r8d
 
   *a3 = 0LL;
   v4 = 0;
@@ -46,9 +45,9 @@ __int64 __fastcall MiKernelShadowStackIdealForCaching(
         v4 = 1;
       }
       v9 = *a3;
-      if ( (*(_DWORD *)(*a3 + 4) & 8) != 0 && (unsigned int)MiGetPfnSlabType(48 * v10 - 0x220000000000LL, v11, 1LL) == 9 )
+      if ( (*(_DWORD *)(*a3 + 4) & 8) != 0 && (unsigned int)MiGetPfnSlabType(48 * v10 - 0x220000000000LL) == 9 )
       {
-        v4 = v13;
+        v4 = v12;
       }
       ++v8;
     }

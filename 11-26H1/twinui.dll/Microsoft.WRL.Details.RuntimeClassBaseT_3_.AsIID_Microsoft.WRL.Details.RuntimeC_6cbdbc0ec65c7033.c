@@ -27,18 +27,18 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
   _DWORD *v13; // r10
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1)
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     if ( InlineIsEqualGUID(v6, &GUID_8d2a8bc4_d46e_4079_bdcb_7c4c0841d5e8)
-      || InlineIsEqualGUID(v7, &GUID_00000038_0000_0000_c000_000000000046, v8, v9 + 8) )
+      || InlineIsEqualGUID(v7, &GUID_00000038_0000_0000_c000_000000000046) )
     {
       *v8 = v9;
       CanCastTo = 0;
     }
     else
     {
-      if ( InlineIsEqualGUID(v11, &GUID_602076f4_9793_429d_a999_f951052e28e9, v8, v9 + 8) )
+      if ( InlineIsEqualGUID(v11, &GUID_602076f4_9793_429d_a999_f951052e28e9) )
       {
         *v8 = v12;
         CanCastTo = 0;

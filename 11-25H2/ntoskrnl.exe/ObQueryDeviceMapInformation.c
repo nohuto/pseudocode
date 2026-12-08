@@ -78,7 +78,7 @@ __int64 __fastcall ObQueryDeviceMapInformation(_KPROCESS *a1, __int64 a2, int a3
   v9 = ServerSiloGlobals;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v11 = KeAbPreAcquire((__int64)(v9 + 15), 0LL, 0LL);
+  v11 = KeAbPreAcquire((__int64)(v9 + 15), 0LL);
   if ( _InterlockedCompareExchange64(v9 + 15, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v9 + 15, 0, v11, (__int64)(v9 + 15));

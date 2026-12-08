@@ -68,7 +68,7 @@ LABEL_23:
     *v8 = v16;
     if ( v17 )
     {
-      MiWritePteShadow((__int64)v8, v16);
+      MiWritePteShadow((__int64)v8);
     }
     KeFlushSingleTb(v7, 0, 1);
     goto LABEL_3;
@@ -124,7 +124,7 @@ LABEL_7:
   *v8 = ValidPte;
   if ( v13 )
   {
-    MiWritePteShadow((__int64)v8, ValidPte);
+    MiWritePteShadow((__int64)v8);
   }
   return v7;
 }

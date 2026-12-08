@@ -215,7 +215,7 @@ __int64 __fastcall PiPnpRtlCmActionCallback(
         P = 0LL;
         FilteredDeviceInterfaceList = PiPnpRtlGatherPanelRemoveInfo(v48, a2, (char ***)&P);
       }
-      goto LABEL_120;
+      goto LABEL_118;
     }
     v19 = v18 - 1;
     if ( v19 )
@@ -264,7 +264,7 @@ LABEL_28:
       Object = PiDmGetObject(5, a2, &P);
       if ( Object < 0 )
       {
-        goto LABEL_178;
+        goto LABEL_176;
       }
       v68 = (volatile signed __int64 *)P;
       DestinationString.Buffer = *(wchar_t **)(a6 + 24);
@@ -297,7 +297,7 @@ LABEL_28:
       Object = PiDmGetObject(6, a2, &P);
       if ( Object < 0 )
       {
-        goto LABEL_178;
+        goto LABEL_176;
       }
       v68 = (volatile signed __int64 *)P;
       DestinationString.Buffer = *(wchar_t **)(a6 + 24);
@@ -321,7 +321,7 @@ LABEL_28:
     {
       PiDmObjectRelease((char *)v68);
     }
-LABEL_178:
+LABEL_176:
     *(_DWORD *)a6 = Object;
     return (unsigned int)-1073741536;
   }
@@ -397,7 +397,7 @@ LABEL_178:
     {
       return 0;
     }
-LABEL_89:
+LABEL_87:
     PiDmObjectRelease((char *)v34);
     return 0;
   }
@@ -432,7 +432,7 @@ LABEL_89:
     {
       PiDmRemoveCacheReferenceForObject(v60, v7, v63);
     }
-    goto LABEL_89;
+    goto LABEL_87;
   }
   v11 = v10 - 1;
   if ( !v11 )
@@ -453,7 +453,7 @@ LABEL_89:
         P = 0LL;
         FilteredDeviceInterfaceList = PiPnpRtlGatherInterfaceDeleteInfo(a2, (char ***)&P);
       }
-LABEL_120:
+LABEL_118:
       v9 = FilteredDeviceInterfaceList;
       if ( FilteredDeviceInterfaceList >= 0 )
       {
@@ -503,14 +503,14 @@ LABEL_120:
       {
         IsNullGuid = PnpIsNullGuid(Size);
         v52 = KMPnPEvt_DeviceDelete_Failure;
-        goto LABEL_130;
+        goto LABEL_128;
       }
     }
     else if ( (byte_140EF0312 & 0x10) != 0 )
     {
       IsNullGuid = PnpIsNullGuid(Size);
       v52 = KMPnPEvt_DeviceDelete_Success;
-LABEL_130:
+LABEL_128:
       v53 = Size;
       if ( IsNullGuid )
       {
@@ -671,7 +671,7 @@ LABEL_53:
       v42 = CmMapCmObjectTypeToPnpObjectType(v6);
       PiPnpRtlCacheObjectBaseKey((__int64)v8, v7, v42, v43);
       v33 = (v9 & 0x80000000) != 0;
-LABEL_78:
+LABEL_76:
       if ( v33 )
       {
         return v9;
@@ -695,12 +695,7 @@ LABEL_51:
     LODWORD(Size[0]) = v29;
     if ( v6 == 1 )
     {
-      if ( (int)CmIsDeviceRegPropWritable((unsigned int)(v6 - 1), *(_DWORD *)(a6 + 24), (__int64)v74) >= 0 && !v74[0] )
-      {
-LABEL_99:
-        v32 = -1073741790;
-        goto LABEL_74;
-      }
+      CmIsDeviceRegPropWritable((unsigned int)(v6 - 1), *(_DWORD *)(a6 + 24));
       DeviceRegProp = CmGetDeviceRegProp(
                         *(_QWORD **)&PiPnpRtlCtx,
                         v7,
@@ -717,12 +712,13 @@ LABEL_99:
       {
 LABEL_64:
         v9 = 0;
-        goto LABEL_75;
+        goto LABEL_73;
       }
       v41 = *(_DWORD *)(a6 + 24);
       if ( (unsigned int)(v41 - 1) <= 0x24 && CmClassPropertyRead(v41) && !CmClassPropertyWrite(v41) )
       {
-        goto LABEL_99;
+        v32 = -1073741790;
+        goto LABEL_72;
       }
       DeviceRegProp = CmGetInstallerClassRegProp(
                         *(__int64 *)&PiPnpRtlCtx,
@@ -738,11 +734,11 @@ LABEL_64:
     {
       if ( v76 != *(_DWORD *)(a6 + 28) || LODWORD(Size[0]) != *(_DWORD *)(a6 + 40) )
       {
-        goto LABEL_100;
+        goto LABEL_98;
       }
       if ( !memcmp(Pool2, *(const void **)(a6 + 32), LODWORD(Size[0])) )
       {
-        goto LABEL_74;
+        goto LABEL_72;
       }
     }
     if ( v32 == -1073741275 )
@@ -751,10 +747,10 @@ LABEL_64:
       {
         goto LABEL_64;
       }
-LABEL_74:
+LABEL_72:
       *(_DWORD *)a6 = v32;
       v9 = -1073741536;
-LABEL_75:
+LABEL_73:
       if ( Pool2 )
       {
         ExFreePoolWithTag(Pool2, 'GpnP');
@@ -762,16 +758,16 @@ LABEL_75:
       v33 = (v9 & 0x80000000) != 0;
       if ( v9 )
       {
-        goto LABEL_78;
+        goto LABEL_76;
       }
       goto LABEL_51;
     }
-LABEL_100:
+LABEL_98:
     if ( v32 != -1073741790 )
     {
       goto LABEL_64;
     }
-    goto LABEL_74;
+    goto LABEL_72;
   }
   if ( *(int *)a6 >= 0 )
   {

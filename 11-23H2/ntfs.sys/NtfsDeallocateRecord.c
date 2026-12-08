@@ -34,7 +34,7 @@ __int64 __fastcall NtfsDeallocateRecord(__int64 a1, __int64 a2, ULONG a3, __int6
   unsigned __int64 v5; // rbx
   __int64 v8; // rdi
   unsigned int v9; // r12d
-  __int64 v10; // rdx
+  int v10; // edx
   ULONG LowPart; // ecx
   int v12; // r10d
   __int64 v13; // r9
@@ -124,8 +124,8 @@ __int64 __fastcall NtfsDeallocateRecord(__int64 a1, __int64 a2, ULONG a3, __int6
   StartingIndex = 0;
   BitMapBuffer = 0LL;
   v64 = *(_QWORD *)(v8 + 184);
-  v10 = *(unsigned int *)(a2 + 28);
-  v60 = *(_DWORD *)(a2 + 28);
+  v10 = *(_DWORD *)(a2 + 28);
+  v60 = v10;
   LowPart = *(_DWORD *)(a2 + 36);
   FileOffset.LowPart = LowPart;
   v12 = *(_DWORD *)(a2 + 32);
@@ -136,9 +136,9 @@ __int64 __fastcall NtfsDeallocateRecord(__int64 a1, __int64 a2, ULONG a3, __int6
   }
   if ( !*(_QWORD *)(a2 + 8) && *(_BYTE *)(*a4 + 8) )
   {
-    NtfsUninitializeRecordAllocation((__int64 *)a2, v10, 726LL, v13);
+    NtfsUninitializeRecordAllocation((__int64 *)a2);
     LowPart = FileOffset.LowPart;
-    LODWORD(v10) = v60;
+    v10 = v60;
   }
   if ( !*(_BYTE *)(v13 + v8) )
   {

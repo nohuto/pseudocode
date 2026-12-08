@@ -839,8 +839,8 @@ LABEL_68:
       }
 LABEL_124:
       Win32FreePool((char *)v7);
-      vEnableSynchronize((__int64)a2);
-      vEnableSynchronize((__int64)a1);
+      vEnableSynchronize();
+      vEnableSynchronize();
     }
   }
   return v6;

@@ -23,28 +23,29 @@ __int64 __fastcall CFilterEffectLayer::CalcDeviceTransformDelta(
   __int128 v11; // xmm0
   _OWORD v13[4]; // [rsp+20h] [rbp-29h] BYREF
   int v14; // [rsp+60h] [rbp+17h]
-  _DWORD v15[2]; // [rsp+70h] [rbp+27h] BYREF
-  float v16; // [rsp+78h] [rbp+2Fh]
-  float v17; // [rsp+7Ch] [rbp+33h]
-  float v18; // [rsp+80h] [rbp+37h] BYREF
-  float v19; // [rsp+84h] [rbp+3Bh]
-  float v20; // [rsp+88h] [rbp+3Fh]
-  float v21; // [rsp+8Ch] [rbp+43h]
+  int v15; // [rsp+70h] [rbp+27h]
+  int v16; // [rsp+74h] [rbp+2Bh]
+  float v17; // [rsp+78h] [rbp+2Fh]
+  float v18; // [rsp+7Ch] [rbp+33h]
+  float v19; // [rsp+80h] [rbp+37h]
+  float v20; // [rsp+84h] [rbp+3Bh]
+  float v21; // [rsp+88h] [rbp+3Fh]
+  float v22; // [rsp+8Ch] [rbp+43h]
 
   v3 = _mm_cvtsi32_si128(*((_DWORD *)this + 6));
   v4 = _mm_cvtsi32_si128(*((_DWORD *)this + 4));
   v5 = _mm_cvtsi32_si128(*((_DWORD *)this + 7));
   v6 = _mm_cvtsi32_si128(*((_DWORD *)this + 5));
   v14 = 0;
-  v15[0] = 0;
-  v15[1] = 0;
-  v18 = _mm_cvtepi32_ps(v4).m128_f32[0];
-  v19 = _mm_cvtepi32_ps(v6).m128_f32[0];
-  v16 = _mm_cvtepi32_ps(v3).m128_f32[0];
-  v17 = _mm_cvtepi32_ps(v5).m128_f32[0];
-  v20 = v16 + v18;
+  v15 = 0;
+  v16 = 0;
+  v19 = _mm_cvtepi32_ps(v4).m128_f32[0];
+  v20 = _mm_cvtepi32_ps(v6).m128_f32[0];
+  v17 = _mm_cvtepi32_ps(v3).m128_f32[0];
+  v18 = _mm_cvtepi32_ps(v5).m128_f32[0];
   v21 = v17 + v19;
-  CMILMatrix::InferAffineMatrix((CMILMatrix *)v13, (__int64)&v18, (__int64)v15);
+  v22 = v18 + v20;
+  CMILMatrix::InferAffineMatrix((CMILMatrix *)v13);
   v7 = v13[1];
   v8 = v14;
   v9 = v13[2];

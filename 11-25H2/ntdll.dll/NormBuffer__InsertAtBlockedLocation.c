@@ -8,7 +8,7 @@
  *     NormBuffer__Insert
  */
 
-char __fastcall NormBuffer__InsertAtBlockedLocation(_QWORD *a1, int a2, char a3, __int64 a4)
+char __fastcall NormBuffer__InsertAtBlockedLocation(_QWORD *a1, int a2, char a3, char a4)
 {
   __int16 *v5; // r8
 
@@ -19,6 +19,6 @@ char __fastcall NormBuffer__InsertAtBlockedLocation(_QWORD *a1, int a2, char a3,
   }
   else
   {
-    return NormBuffer__Insert(a1, a2, v5, a4);
+    return NormBuffer__Insert(a1, a2, v5);
   }
 }

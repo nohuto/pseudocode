@@ -11,29 +11,27 @@
  *     IsModelessMenuNotificationWindow
  */
 
-struct tagWND *__fastcall GetActiveTrackPwnd(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+struct tagWND *__fastcall GetActiveTrackPwnd(const struct tagWND *a1, __int64 a2)
 {
   struct tagWND *EnabledPopup; // rbx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rdi
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // rdi
 
   EnabledPopup = a1;
-  if ( (unsigned int)CoreWindowProp::CompositeAppHasForeground(a1, a2, a3, a4) )
+  if ( (unsigned int)CoreWindowProp::CompositeAppHasForeground(a1, a2) )
   {
     return 0LL;
   }
-  LOBYTE(v6) = *(_BYTE *)(*((_QWORD *)EnabledPopup + 5) + 31LL) & 0xC0;
-  if ( (_BYTE)v6 == 64 )
+  LOBYTE(v4) = *(_BYTE *)(*((_QWORD *)EnabledPopup + 5) + 31LL) & 0xC0;
+  if ( (_BYTE)v4 == 64 )
   {
     do
     {
       EnabledPopup = (struct tagWND *)*((_QWORD *)EnabledPopup + 13);
-      LOBYTE(v5) = *(_BYTE *)(*((_QWORD *)EnabledPopup + 5) + 31LL) & 0xC0;
+      LOBYTE(v3) = *(_BYTE *)(*((_QWORD *)EnabledPopup + 5) + 31LL) & 0xC0;
     }
-    while ( (_BYTE)v5 == 64 );
+    while ( (_BYTE)v3 == 64 );
   }
   if ( (*(_BYTE *)(*((_QWORD *)EnabledPopup + 5) + 31LL) & 8) != 0 )
   {
@@ -47,9 +45,9 @@ struct tagWND *__fastcall GetActiveTrackPwnd(const struct tagWND *a1, __int64 a2
   {
     return 0LL;
   }
-  v9 = *(_QWORD *)(*((_QWORD *)EnabledPopup + 2) + 464LL);
-  if ( v9 == *(_QWORD *)(W32GetUserSessionState(v6, v5, v7, v8) + 20056)
-    && (EnabledPopup == *(struct tagWND **)(v9 + 144)
+  v5 = *(_QWORD *)(*((_QWORD *)EnabledPopup + 2) + 464LL);
+  if ( v5 == *(_QWORD *)(W32GetUserSessionState(v4, v3) + 20056)
+    && (EnabledPopup == *(struct tagWND **)(v5 + 144)
      || (unsigned int)IsModelessMenuNotificationWindow((__int64)EnabledPopup)) )
   {
     return 0LL;

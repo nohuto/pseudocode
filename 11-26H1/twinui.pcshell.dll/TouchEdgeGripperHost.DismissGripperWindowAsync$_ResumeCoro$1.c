@@ -38,10 +38,7 @@ void __fastcall TouchEdgeGripperHost::DismissGripperWindowAsync__ResumeCoro_1(__
   __int64 v6; // rdx
   __int64 v7; // r13
   TouchEdgeGripperWindow *v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  char v13; // [rsp+B8h] [rbp+10h]
+  char v10; // [rsp+B8h] [rbp+10h]
 
   try
   {
@@ -115,21 +112,17 @@ LABEL_20:
             v8 = *(TouchEdgeGripperWindow **)(v7 + 56);
             if ( v8 )
             {
-              v13 = *((_BYTE *)v8 + 160);
+              v10 = *((_BYTE *)v8 + 160);
               TouchEdgeGripperWindow::Dismiss(v8, *(_BYTE *)(a1 + 256));
               *(_QWORD *)(a1 + 224) = 0LL;
               winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>::operator=(
                 (_QWORD **)(v7 + 56),
-                (_QWORD *)(a1 + 224),
-                v9);
+                (_QWORD *)(a1 + 224));
               if ( *(_QWORD *)(a1 + 224) )
               {
-                winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-                  (_QWORD **)(a1 + 224),
-                  v10,
-                  v11);
+                winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)(a1 + 224));
               }
-              TouchEdgeGripperHost::NotifyGripperDismissedIfNecessaryAsync(v7, (_BYTE *)(a1 + 232), v13);
+              TouchEdgeGripperHost::NotifyGripperDismissedIfNecessaryAsync(v7, (_BYTE *)(a1 + 232), v10);
             }
             CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)(a1 + 216));
           }

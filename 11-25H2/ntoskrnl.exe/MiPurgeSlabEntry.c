@@ -21,9 +21,6 @@ __int64 __fastcall MiPurgeSlabEntry(unsigned __int64 a1, unsigned __int64 a2, __
   __int64 v9; // rbx
   _QWORD *v10; // r15
   unsigned int v11; // edi
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
 
   result = 6 * a1;
   v6 = a3;
@@ -80,7 +77,7 @@ LABEL_16:
           return result;
         }
       }
-      if ( (a4 & 1) != 0 || MiIsFreeSlabPage(v8, v12, v13, v14) )
+      if ( (a4 & 1) != 0 || MiIsFreeSlabPage(v8) )
       {
         goto LABEL_16;
       }

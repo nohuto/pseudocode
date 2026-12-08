@@ -50,7 +50,7 @@ __int64 __fastcall MiPopulateCfgBitMap(
   }
   v11 = a1[2];
   v12 = (volatile signed __int64 *)(v11 + 40);
-  v13 = KeAbPreAcquire(v11 + 40, 0LL, 0LL);
+  v13 = KeAbPreAcquire(v11 + 40, 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 40), 0LL) )
   {

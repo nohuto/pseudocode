@@ -28,7 +28,7 @@ __int64 __fastcall RtlpFlsAlloc(__int64 a1, __int64 a2, __int64 a3, __int64 a4, 
   __int64 v18; // rdx
   __int64 v19; // rax
 
-  v6 = KeAbPreAcquire((__int64)&PspTlsContext, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&PspTlsContext, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&PspTlsContext, 0LL);
   v8 = v6;
   if ( v7 )

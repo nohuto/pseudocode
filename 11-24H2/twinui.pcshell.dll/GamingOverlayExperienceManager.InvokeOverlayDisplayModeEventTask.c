@@ -32,8 +32,7 @@ __int64 __fastcall GamingOverlayExperienceManager::InvokeOverlayDisplayModeEvent
   v8 = v2 == 2;
   v3 = Microsoft::WRL::EventSource<Windows::Foundation::IEventHandler<bool>,Microsoft::WRL::InvokeModeOptions<-2>>::DoInvoke<_lambda_813c1a060ca2f05baf3690d2c7f23b38_>(
          (__int64)this + 1560,
-         &v6,
-         (__int64)this + 136);
+         &v6);
   v4 = v3;
   if ( v3 < 0 )
   {

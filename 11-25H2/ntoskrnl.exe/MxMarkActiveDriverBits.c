@@ -53,7 +53,7 @@ signed __int64 *__fastcall MxMarkActiveDriverBits(
           v13 = a1[1] + (v12 >> 3);
           if ( (*(_QWORD *)(((v13 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL) & 0x800LL) == 0 )
           {
-            MiSplitBitmapPages(0xBu, a1[1] + (v12 >> 3), (v12 & 7) + 1, 0LL);
+            MiSplitBitmapPages(0xBu, a1[1] + (v12 >> 3), (v12 & 7) + 1);
             KeZeroSinglePage((_OWORD *)(v13 & 0xFFFFFFFFFFFFF000uLL));
           }
           if ( *a1 <= v12 )

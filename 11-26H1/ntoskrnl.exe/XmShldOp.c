@@ -14,6 +14,7 @@ _WORD *__fastcall XmShldOp(__int64 a1)
   unsigned int v4; // edx
   unsigned int v5; // ebx
   unsigned int v6; // r11d
+  int v7; // edx
 
   v1 = *(_BYTE *)(a1 + 144);
   v2 = *(_DWORD *)(a1 + 104);
@@ -47,7 +48,8 @@ _WORD *__fastcall XmShldOp(__int64 a1)
       v2 = (unsigned __int16)(((_WORD)v2 << v3) | (v4 >> (16 - v3)));
       v6 = v2 >> 15;
     }
-    *(_DWORD *)(a1 + 16) = (v6 << 7) | (v2 == 0 ? 0x40 : 0) | (*(_DWORD *)(a1 + 16) ^ ((unsigned __int8)v5 ^ (unsigned __int8)*(_DWORD *)(a1 + 16)) & 1 ^ (*(_BYTE *)(a1 + 16) ^ ((unsigned __int8)v5 ^ (unsigned __int8)*(_DWORD *)(a1 + 16)) & 1 ^ (unsigned __int8)(4 * ~(*((_BYTE *)XmBitCount + (v2 & 0xF)) + *((_BYTE *)XmBitCount + ((unsigned __int8)v2 >> 4))))) & 4) & 0xFFFFFF3F;
+    v7 = *(_DWORD *)(a1 + 16) ^ ((unsigned __int8)v5 ^ (unsigned __int8)*(_DWORD *)(a1 + 16)) & 1;
+    *(_DWORD *)(a1 + 16) = (v6 << 7) | (v2 == 0 ? 0x40 : 0) | (v7 ^ ((unsigned __int8)v7 ^ (unsigned __int8)(4 * ~(*((_BYTE *)XmBitCount + (v2 & 0xF)) + *((_BYTE *)XmBitCount + ((unsigned __int8)v2 >> 4))))) & 4) & 0xFFFFFF3F;
   }
   return XmStoreResult(a1, v2);
 }

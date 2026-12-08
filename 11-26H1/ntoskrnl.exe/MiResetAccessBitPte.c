@@ -154,9 +154,7 @@ LABEL_47:
         v23 = HIBYTE(v22) & 7;
         goto LABEL_48;
       }
-      if ( v10 < 0xFFFFDE0000000000uLL
-        || v10 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-        || MiIsDecayPfn(v7 / 48, (__int64)((unsigned __int128)(v7 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+      if ( v10 < 0xFFFFDE0000000000uLL || v10 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL || MiIsDecayPfn(v7 / 48) )
       {
 LABEL_72:
         v23 = 5;

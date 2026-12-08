@@ -15,9 +15,8 @@ PVOID __fastcall TcpTcbControlReceive(__int64 a1, unsigned __int64 a2, __int64 a
   __int64 v8; // rdi
   __int64 v9; // rsi
   __int64 v10; // rdi
-  __int64 v11; // rdx
   _WORD *Pool2; // rax
-  _DWORD *v14; // rdx
+  _DWORD *v13; // rdx
 
   v3 = *(_WORD *)(a1 + 24);
   if ( v3 == 23 )
@@ -54,15 +53,15 @@ LABEL_7:
             || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x24uLL, 'ITcT'), (*(_QWORD *)(v10 + 296) = Pool2) != 0LL) )
           {
             *Pool2 = *(_WORD *)(a1 + 24);
-            v14 = *(_DWORD **)(a3 + 168);
+            v13 = *(_DWORD **)(a3 + 168);
             if ( *(_WORD *)(a1 + 24) == 2 )
             {
-              *(_DWORD *)(*(_QWORD *)(v10 + 296) + 4LL) = *v14;
+              *(_DWORD *)(*(_QWORD *)(v10 + 296) + 4LL) = *v13;
               *(_DWORD *)(*(_QWORD *)(v10 + 296) + 28LL) = 1;
             }
             else
             {
-              *(_OWORD *)(*(_QWORD *)(v10 + 296) + 8LL) = *(_OWORD *)v14;
+              *(_OWORD *)(*(_QWORD *)(v10 + 296) + 8LL) = *(_OWORD *)v13;
               *(_DWORD *)(*(_QWORD *)(v10 + 296) + 28LL) = 58;
             }
             do
@@ -83,5 +82,5 @@ LABEL_7:
     }
   }
   KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)a2);
-  return TcpDereferenceTcb(a2, v11);
+  return TcpDereferenceTcb(a2);
 }

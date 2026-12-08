@@ -120,7 +120,7 @@ void __fastcall KeBoostPriorityThread(struct _KTHREAD *a1, int a2)
           _interlockedbittestandreset((volatile signed __int32 *)&a1->116 + 1, 5u);
         }
         a1->QuantumTarget = v20;
-        KiSetPriorityThread((unsigned __int64)a1, &v22, (unsigned __int64 *)(unsigned int)v13);
+        KiSetPriorityThread((unsigned __int64)a1, &v22, v13);
         v4 = v13;
       }
     }

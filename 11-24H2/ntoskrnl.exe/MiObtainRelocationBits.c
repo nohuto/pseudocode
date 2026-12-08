@@ -34,7 +34,7 @@ unsigned __int64 __fastcall MiObtainRelocationBits(__int64 a1, unsigned __int16 
   CurrentThread = KeGetCurrentThread();
   v5 = a2;
   --CurrentThread->SpecialApcDisable;
-  v7 = KeAbPreAcquire((__int64)&qword_140E2D7A8, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&qword_140E2D7A8, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2D7A8, 0LL) )
   {

@@ -11,9 +11,8 @@
  *     ??$_Sort_unchecked@PEAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@U?$less@X@2@@std@@YAXPEAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@0_JU?$less@X@0@@Z
  */
 
-__int64 __fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(__int64 a1, char *a2, __int64 a3, __int64 a4)
+__int64 __fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(__int64 a1, char *a2, __int64 a3, char a4)
 {
-  char v4; // bl
   char *v5; // rax
   char *v7; // rdi
   __int64 i; // rsi
@@ -21,7 +20,6 @@ __int64 __fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(__int64 
   char *v11; // [rsp+20h] [rbp-18h] BYREF
   __int64 v12; // [rsp+28h] [rbp-10h]
 
-  v4 = a4;
   v5 = &a2[-a1];
   v7 = a2;
   for ( i = a1; ; v5 = &v7[-i] )
@@ -34,10 +32,9 @@ __int64 __fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(__int64 
     {
       break;
     }
-    LOBYTE(a4) = v4;
-    std::_Partition_by_median_guess_unchecked<std::wstring *,std::less<void>>(&v11, (char *)i, (unsigned __int64)v7, a4);
+    std::_Partition_by_median_guess_unchecked<std::wstring *,std::less<void>>(&v11, (char *)i, (unsigned __int64)v7);
     a3 = (a3 >> 2) + (a3 >> 1);
-    LOBYTE(v9) = v4;
+    LOBYTE(v9) = a4;
     if ( (__int64)((unsigned __int64)&v11[-i] & 0xFFFFFFFFFFFFFFE0uLL) >= (__int64)((unsigned __int64)&v7[-v12] & 0xFFFFFFFFFFFFFFE0uLL) )
     {
       std::_Sort_unchecked<std::wstring *,std::less<void>>(v12, v7, a3, v9);
@@ -49,6 +46,6 @@ __int64 __fastcall std::_Sort_unchecked<std::wstring *,std::less<void>>(__int64 
       i = v12;
     }
   }
-  std::_Make_heap_unchecked<std::wstring *,std::less<void>>(i, (__int64)v7, v4);
-  return std::_Sort_heap_unchecked<std::wstring *,std::less<void>>(i, (__int64)v7, v4);
+  std::_Make_heap_unchecked<std::wstring *,std::less<void>>(i, (__int64)v7, a4);
+  return std::_Sort_heap_unchecked<std::wstring *,std::less<void>>(i, (__int64)v7, a4);
 }

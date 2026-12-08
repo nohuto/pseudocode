@@ -7,51 +7,51 @@
  *     HalpWheaWriteMsrStatus
  */
 
-__int64 __fastcall HalpMcaReadErrorUncorrected(__int64 a1, __int64 a2)
+unsigned __int8 HalpMcaReadErrorUncorrected()
 {
-  __int64 result; // rax
-  _BYTE *v3; // rdx
-  __int64 *v4; // r9
-  __int64 v5; // r8
+  unsigned __int8 result; // al
+  _BYTE *v1; // rdx
+  __int64 *v2; // r9
+  __int64 v3; // r8
 
-  result = HalpGetCpuVendor(a1, a2);
-  v5 = *v4;
-  if ( (_BYTE)result == 1 )
+  result = HalpGetCpuVendor();
+  v3 = *v2;
+  if ( result == 1 )
   {
-    result = v5 & 0x2000100000000000LL;
-    if ( (v5 & 0x2000100000000000LL) != 0x2000000000000000LL )
+    result = 0;
+    if ( (v3 & 0x2000100000000000LL) != 0x2000000000000000LL )
     {
       return result;
     }
-    if ( (v5 & 0x1000000000000000LL) != 0 )
+    if ( (v3 & 0x1000000000000000LL) != 0 )
     {
-      *v3 = 1;
-      if ( (v5 & 0x200000000000000LL) == 0 )
+      *v1 = 1;
+      if ( (v3 & 0x200000000000000LL) == 0 )
       {
-        if ( *((_BYTE *)v4 + 8) )
+        if ( *((_BYTE *)v2 + 8) )
         {
-          v3[1] = 1;
+          v1[1] = 1;
         }
       }
       return result;
     }
-    return HalpWheaWriteMsrStatus(v4[2], *((unsigned int *)v4 + 3));
+    return HalpWheaWriteMsrStatus(v2[2]);
   }
-  if ( (v5 & 0x2000000000000000LL) == 0 )
+  if ( (v3 & 0x2000000000000000LL) == 0 )
   {
     return result;
   }
-  if ( (v5 & 0x1000000000000000LL) == 0 )
+  if ( (v3 & 0x1000000000000000LL) == 0 )
   {
-    return HalpWheaWriteMsrStatus(v4[2], *((unsigned int *)v4 + 3));
+    return HalpWheaWriteMsrStatus(v2[2]);
   }
-  if ( (v5 & 0x200000000000000LL) != 0 || !*((_BYTE *)v4 + 8) )
+  if ( (v3 & 0x200000000000000LL) != 0 || !*((_BYTE *)v2 + 8) )
   {
-    *v3 = 1;
+    *v1 = 1;
   }
-  else if ( (v5 & 0x100000000000000LL) != 0 )
+  else if ( (v3 & 0x100000000000000LL) != 0 )
   {
-    *(_WORD *)v3 = 257;
+    *(_WORD *)v1 = 257;
   }
   return result;
 }

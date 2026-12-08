@@ -47,7 +47,7 @@ void __fastcall VirtualDesktopSwitcherHost::DismissAsync__ResumeCoro_1(__int64 a
                a1 + 40,
                (__int64 *)(v1 + 440));
         *(_QWORD *)(a1 + 32) = v3;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v3) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
 LABEL_11:
           winrt::impl::notify_awaiter<winrt::apartment_context &>::await_resume(*(_QWORD *)(a1 + 32));

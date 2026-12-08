@@ -84,7 +84,7 @@ void __fastcall PostDeviceNotification(
       {
         v15 = 713;
       }
-      PostMessage(0xFFFFFFFFFFFFFFFFuLL, v15, a5, 0LL);
+      PostMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, v15, a5, 0LL);
     }
   }
   if ( a1 )

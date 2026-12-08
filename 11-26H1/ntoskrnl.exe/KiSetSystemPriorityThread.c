@@ -72,7 +72,7 @@ void __fastcall KiSetSystemPriorityThread(ULONG_PTR BugCheckParameter1, int a2)
   *(_DWORD *)(BugCheckParameter1 + 856) |= 1 << v2;
   if ( *(char *)(BugCheckParameter1 + 195) < v2 )
   {
-    KiSetPriorityThread(BugCheckParameter1, &v11, (unsigned __int64 *)(unsigned int)v2);
+    KiSetPriorityThread(BugCheckParameter1, &v11, v2);
   }
   *(_QWORD *)(BugCheckParameter1 + 64) = 0LL;
   CurrentPrcb = KeGetCurrentPrcb();

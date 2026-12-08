@@ -11,7 +11,7 @@ struct tagBWL *__fastcall xxxTurnOffCompositing(ShellWindowManagement **a1, int 
 {
   struct tagBWL *result; // rax
   ShellWindowManagement *v4; // rbx
-  unsigned int v5; // edi
+  char v5; // di
   __int64 v6; // rdx
   __int64 v7; // rcx
   __int64 v8; // r8

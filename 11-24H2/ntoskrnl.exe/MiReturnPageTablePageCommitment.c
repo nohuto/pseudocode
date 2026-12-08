@@ -102,7 +102,7 @@ unsigned __int8 __fastcall MiReturnPageTablePageCommitment(
   }
   v51 = v12;
   v55 = v13;
-  MiVadPageTableChargeLevel(a6, v13);
+  MiVadPageTableChargeLevel(a6);
   v14 = MiVadPureReserve(a6);
   v16 = 0;
   v17 = *(_QWORD *)(v9 + 1040) + 768LL;

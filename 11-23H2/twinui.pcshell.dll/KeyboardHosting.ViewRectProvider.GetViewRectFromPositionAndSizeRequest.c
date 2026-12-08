@@ -124,8 +124,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
           v52 = *(_OWORD *)(a5 + 48);
           ViewRectRelativeToInside = KeyboardHosting::ViewRectHelper::GetViewRectRelativeToInside(
                                        (__int64)&v49,
-                                       (const struct Windows::Foundation::Rect *)&v56,
-                                       (__int64)&v54);
+                                       (const struct Windows::Foundation::Rect *)&v56);
           if ( ViewRectRelativeToInside >= 0 )
           {
             goto LABEL_30;
@@ -154,8 +153,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
           v52 = *(_OWORD *)(a5 + 48);
           ViewRectRelativeToInside = KeyboardHosting::ViewRectHelper::GetViewRectRelativeToInside(
                                        (__int64)&v49,
-                                       (const struct Windows::Foundation::Rect *)&v56,
-                                       (__int64)&v54);
+                                       (const struct Windows::Foundation::Rect *)&v56);
           if ( ViewRectRelativeToInside >= 0 )
           {
             goto LABEL_13;
@@ -202,8 +200,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
         v52 = *(_OWORD *)(a5 + 48);
         v37 = KeyboardHosting::ViewRectHelper::GetViewRectRelativeToInside(
                 (__int64)&v49,
-                (const struct Windows::Foundation::Rect *)&v56,
-                (__int64)&v54);
+                (const struct Windows::Foundation::Rect *)&v56);
         if ( v37 < 0 )
         {
           v38 = 83LL;
@@ -244,8 +241,7 @@ __int64 __fastcall KeyboardHosting::ViewRectProvider::GetViewRectFromPositionAnd
         v52 = *(_OWORD *)(a5 + 48);
         v37 = KeyboardHosting::ViewRectHelper::GetViewRectRelativeToInside(
                 (__int64)&v49,
-                (const struct Windows::Foundation::Rect *)&v53,
-                (__int64)&v54);
+                (const struct Windows::Foundation::Rect *)&v53);
         if ( v37 < 0 )
         {
           v38 = 94LL;

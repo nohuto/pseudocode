@@ -63,7 +63,7 @@ __int64 IppPopulateNetworkTable()
       if ( *(_QWORD *)&SharedUserData.SystemTime.LowPart / 10000LL - *(_QWORD *)(v2 + v21 + 8) / 10000LL <= 2592000000LL )
       {
         v19 = *(_OWORD *)(v22 + 16LL * v0);
-        v3 = IppAddNetworkTableEntry(&v19, -1, 2LL * v0);
+        v3 = IppAddNetworkTableEntry(&v19, -1);
         if ( !v3 )
         {
           KeReleaseSpinLock(&qword_140230A58, v1);

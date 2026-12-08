@@ -25,7 +25,7 @@ __int64 __fastcall winrt::impl::interface_list<IServiceProvider,IImmersiveShellC
   }
   if ( v4 )
   {
-    if ( winrt::operator==(v3, &winrt::impl::guid_v<IImmersiveShellComponent>, 0LL, a1) )
+    if ( winrt::operator==(v3, &winrt::impl::guid_v<IImmersiveShellComponent>) )
     {
       v9 = v6 + 16;
     }

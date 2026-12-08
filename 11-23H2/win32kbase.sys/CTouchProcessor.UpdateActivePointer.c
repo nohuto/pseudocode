@@ -39,21 +39,20 @@ __int64 __fastcall CTouchProcessor::UpdateActivePointer(
   struct CInputPointerNode *NodeById; // rdi
   char v19; // dl
   char v20; // dl
-  __int64 v21; // r8
+  char v22; // dl
   char v23; // dl
   char v24; // dl
   char v25; // dl
-  char v26; // dl
-  __int64 v27; // rcx
-  __int64 v28; // r9
-  int v29; // eax
+  __int64 v26; // rcx
+  __int64 v27; // r9
+  int v28; // eax
   struct CInputDest *Target; // rax
-  unsigned __int16 v31; // cx
-  unsigned __int16 v32; // dx
-  char v33; // dl
-  __int64 v34; // [rsp+28h] [rbp-150h]
-  __int64 v35; // [rsp+38h] [rbp-140h]
-  _BYTE v39[128]; // [rsp+A0h] [rbp-D8h] BYREF
+  unsigned __int16 v30; // cx
+  unsigned __int16 v31; // dx
+  char v32; // dl
+  __int64 v33; // [rsp+28h] [rbp-150h]
+  __int64 v34; // [rsp+38h] [rbp-140h]
+  _BYTE v38[128]; // [rsp+A0h] [rbp-D8h] BYREF
 
   v9 = (char *)a3 + 160;
   v11 = *((_WORD *)a3 + 80);
@@ -138,9 +137,8 @@ __int64 __fastcall CTouchProcessor::UpdateActivePointer(
         0x33u,
         (GUID *)&WPP_2c5ea56a6e6f31fa38ff36b2483c7d67_Traceguids);
     }
-    v21 = 2LL;
-LABEL_34:
-    InputTraceLogging::Pointer::DropInput((__int64)a2, (__int64)v9, v21);
+LABEL_33:
+    InputTraceLogging::Pointer::DropInput((__int64)a2, (__int64)v9);
     return 0LL;
   }
   if ( !v14 && (*((_DWORD *)v9 + 5) & 1) == 0 )
@@ -149,38 +147,38 @@ LABEL_34:
     {
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-        || (v23 = 1, WPP_GLOBAL_Control->Level < 2u) )
+        || (v22 = 1, WPP_GLOBAL_Control->Level < 2u) )
       {
-        v23 = 0;
+        v22 = 0;
       }
-      if ( v23 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      if ( v22 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         WPP_RECORDER_AND_TRACE_SF_LL(
           WPP_GLOBAL_Control->Logger,
-          v23,
+          v22,
           WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED,
           gBaseLog,
           2u,
-          v34,
+          v33,
           0x34u,
-          v35);
+          v34);
       }
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-        || (v24 = 1, WPP_GLOBAL_Control->Level < 5u) )
+        || (v23 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        v24 = 0;
+        v23 = 0;
       }
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
         || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
       {
         v15 = 0;
       }
-      if ( v24 || v15 )
+      if ( v23 || v15 )
       {
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v24,
+          v23,
           v15,
           WPP_GLOBAL_Control->AutoLogContext,
           5u,
@@ -188,23 +186,22 @@ LABEL_34:
           0x35u,
           (GUID *)&WPP_2c5ea56a6e6f31fa38ff36b2483c7d67_Traceguids);
       }
-      v21 = 3LL;
-      goto LABEL_34;
+      goto LABEL_33;
     }
     if ( !CTouchProcessor::SetNewValidState(this, v13, NodeById) )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1553);
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-        || (v25 = 1, WPP_GLOBAL_Control->Level < 2u) )
+        || (v24 = 1, WPP_GLOBAL_Control->Level < 2u) )
       {
-        v25 = 0;
+        v24 = 0;
       }
-      if ( v25 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      if ( v24 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v25,
+          v24,
           WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED,
           gBaseLog,
           2u,
@@ -214,20 +211,20 @@ LABEL_34:
       }
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-        || (v26 = 1, WPP_GLOBAL_Control->Level < 5u) )
+        || (v25 = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        v26 = 0;
+        v25 = 0;
       }
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
         || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
       {
         v15 = 0;
       }
-      if ( v26 || v15 )
+      if ( v25 || v15 )
       {
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v26,
+          v25,
           v15,
           WPP_GLOBAL_Control->AutoLogContext,
           5u,
@@ -235,28 +232,27 @@ LABEL_34:
           0x37u,
           (GUID *)&WPP_2c5ea56a6e6f31fa38ff36b2483c7d67_Traceguids);
       }
-      v21 = 4LL;
-      goto LABEL_34;
+      goto LABEL_33;
     }
   }
-  v27 = *((_QWORD *)NodeById + 5);
-  if ( !v27 )
+  v26 = *((_QWORD *)NodeById + 5);
+  if ( !v26 )
   {
-    v27 = *((_QWORD *)NodeById + 6);
+    v26 = *((_QWORD *)NodeById + 6);
   }
-  if ( !v27 )
+  if ( !v26 )
   {
     *(_OWORD *)((char *)NodeById + 40) = *((_OWORD *)v9 + 10);
   }
-  v28 = *((_QWORD *)v9 + 11);
+  v27 = *((_QWORD *)v9 + 11);
   *((_DWORD *)v9 + 45) = -__CFSHR__(*((_DWORD *)a2 + 57), 9);
-  v29 = *((unsigned __int16 *)NodeById + 16);
+  v28 = *((unsigned __int16 *)NodeById + 16);
   *((_DWORD *)v9 + 5) &= ~0x4000000u;
-  *((_DWORD *)v9 + 3) = v29;
-  CTouchProcessor::UpdateStateIndicator(this, NodeById, v13, v28, *(POINT *)(v9 + 48));
+  *((_DWORD *)v9 + 3) = v28;
+  CTouchProcessor::UpdateStateIndicator(this, NodeById, v13, v27, *(POINT *)(v9 + 48));
   Target = CTouchProcessor::UpdateInputCaptureAndGetTarget(
              this,
-             (struct CInputDest *)v39,
+             (struct CInputDest *)v38,
              a2,
              (__int64)v9,
              (__int64)NodeById,
@@ -265,28 +261,28 @@ LABEL_34:
              (int *)a7,
              a8);
   CInputDest::operator=((__int64)a4, Target);
-  CInputDest::SetEmpty((CInputDest *)v39);
+  CInputDest::SetEmpty((CInputDest *)v38);
   *((_DWORD *)a3 + 119) = *((_DWORD *)NodeById + 58);
   *a6 |= v14;
-  v31 = *a6 | (2 * (*((_DWORD *)NodeById + 75) & 4));
+  v30 = *a6 | (2 * (*((_DWORD *)NodeById + 75) & 4));
+  *a6 = v30;
+  v31 = v30 | (2 * (*((_WORD *)NodeById + 150) & 1));
   *a6 = v31;
-  v32 = v31 | (2 * (*((_WORD *)NodeById + 150) & 1));
-  *a6 = v32;
-  *a6 = v32 | (2 * (*((_DWORD *)NodeById + 75) & 2));
+  *a6 = v31 | (2 * (*((_DWORD *)NodeById + 75) & 2));
   *a5 = *((_DWORD *)NodeById + 16) & 0x1F0;
   *((_DWORD *)NodeById + 16) = v13;
-  v33 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v32 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
      && WPP_GLOBAL_Control->Level >= 5u;
   if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
     v15 = 0;
   }
-  if ( v33 || v15 )
+  if ( v32 || v15 )
   {
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v33,
+      v32,
       v15,
       WPP_GLOBAL_Control->AutoLogContext,
       5u,

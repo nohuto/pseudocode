@@ -37,19 +37,18 @@ void __fastcall TcpInjectReceive(LARGE_INTEGER *SpinLock, char a2, __int64 a3, _
   unsigned __int64 v21; // rcx
   __int64 v22; // r8
   __int64 v23; // rdx
-  __int64 v24; // rdx
-  LARGE_INTEGER *v25; // rcx
-  char v26; // r8
-  __int64 v27; // rcx
-  __int64 v28; // [rsp+20h] [rbp-C8h]
-  KIRQL v29; // [rsp+74h] [rbp-74h]
-  GUID v32; // [rsp+88h] [rbp-60h] BYREF
-  GUID v33; // [rsp+98h] [rbp-50h] BYREF
+  LARGE_INTEGER *v24; // rcx
+  char v25; // r8
+  __int64 v26; // rcx
+  __int64 v27; // [rsp+20h] [rbp-C8h]
+  KIRQL v28; // [rsp+74h] [rbp-74h]
+  GUID v31; // [rsp+88h] [rbp-60h] BYREF
+  GUID v32; // [rsp+98h] [rbp-50h] BYREF
 
   v9 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&SpinLock->QuadPart);
   LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
   v11 = v9;
-  v29 = v9;
+  v28 = v9;
   if ( (TcpStartedModules & 0x100) != 0 )
   {
     v12 = (char *)TimerTable + 240 * LockArray_high;
@@ -59,7 +58,7 @@ void __fastcall TcpInjectReceive(LARGE_INTEGER *SpinLock, char a2, __int64 a3, _
       *((_QWORD *)v12 + 3) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
     }
     v13 = *((_QWORD *)v12 + 2);
-    v11 = v29;
+    v11 = v28;
   }
   else
   {
@@ -80,12 +79,12 @@ void __fastcall TcpInjectReceive(LARGE_INTEGER *SpinLock, char a2, __int64 a3, _
       && (!TcpipTraceFiltersExist || (SpinLock[100].QuadPart & 0x8000000000LL) != 0)
       && (unk_1402338A3 & 8) != 0 )
     {
-      *(_QWORD *)v33.Data4 = 0LL;
-      *(_QWORD *)&v33.Data1 = SpinLock;
+      *(_QWORD *)v32.Data4 = 0LL;
+      *(_QWORD *)&v32.Data1 = SpinLock;
       McTemplateK0ppppqpqqqq_EtwWriteTransfer(
         MICROSOFT_TCPIP_PROVIDER_Context,
         &TCP_DELIVERY_INJECTING_DATA,
-        &v33,
+        &v32,
         SpinLock,
         p_QuadPart,
         0LL,
@@ -131,13 +130,13 @@ void __fastcall TcpInjectReceive(LARGE_INTEGER *SpinLock, char a2, __int64 a3, _
           && WPP_GLOBAL_Control->Level >= 5u
           && (WPP_GLOBAL_Control->Flags[0] & 0x80u) != 0 )
         {
-          LODWORD(v28) = a6 - v16;
+          LODWORD(v27) = a6 - v16;
           WPP_SF_qD(
             WPP_GLOBAL_Control->Logger,
             0xAu,
             (__int64)&WPP_fc3cd616abed323a4f521f7662fb6da6_Traceguids,
             SpinLock,
-            v28);
+            v27);
         }
         TcpAdvanceTcbRcvWnd((__int64)SpinLock, v17);
         SpinLock[15].LowPart |= 0x400u;
@@ -146,9 +145,9 @@ void __fastcall TcpInjectReceive(LARGE_INTEGER *SpinLock, char a2, __int64 a3, _
       {
         goto LABEL_21;
       }
-      if ( (v26 & 0x40) == 0 )
+      if ( (v25 & 0x40) == 0 )
       {
-        TcpAcceptFin(v25, v24);
+        TcpAcceptFin(v24, v23);
       }
       if ( (SpinLock[15].HighPart & 2) != 0 || (SpinLock[15].LowPart & 0x80u) != 0 )
       {
@@ -160,14 +159,14 @@ void __fastcall TcpInjectReceive(LARGE_INTEGER *SpinLock, char a2, __int64 a3, _
       }
       TcpDeliverFinToClient((PKSPIN_LOCK)&SpinLock->QuadPart);
     }
-    TcpDereferenceTcb((__int64)SpinLock, v23);
+    TcpDereferenceTcb((__int64)SpinLock);
 LABEL_21:
     if ( (SpinLock[15].LowPart & 2) != 0 && a6 + a5 && v17 > 0 )
     {
       v18 = LockArray_high;
       if ( !TcpTotalInOrderTcbInput(SpinLock) )
       {
-        TcpDelayOrScheduleAck(v27, LockArray_high, v14, *((unsigned __int16 *)p_QuadPart + 48));
+        TcpDelayOrScheduleAck(v26, LockArray_high, v14, *((unsigned __int16 *)p_QuadPart + 48));
         *((_WORD *)p_QuadPart + 48) = 0;
       }
     }
@@ -200,12 +199,12 @@ LABEL_21:
     && (!TcpipTraceFiltersExist || (SpinLock[100].QuadPart & 0x8000000000LL) != 0)
     && (unk_1402338A6 & 1) != 0 )
   {
-    *(_QWORD *)&v32.Data1 = SpinLock;
-    *(_QWORD *)v32.Data4 = 0LL;
+    *(_QWORD *)&v31.Data1 = SpinLock;
+    *(_QWORD *)v31.Data4 = 0LL;
     McTemplateK0ppppqpqqqq_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &TCP_TCB_INJECT_RCV_FAILURE,
-      &v32,
+      &v31,
       SpinLock,
       0LL,
       0LL,

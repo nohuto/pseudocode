@@ -71,28 +71,27 @@ char __fastcall NtfsVerifyAttributeRecord(__int64 a1, __int64 a2, unsigned int *
   unsigned int v60; // eax
   unsigned int *v61; // rdx
   int v62; // eax
-  __int64 v63; // r8
   char IsFatNameValid; // al
   PWCH Buffer; // r9
   USHORT Length; // r8
-  __int64 v67; // [rsp+20h] [rbp-88h]
-  int v68; // [rsp+20h] [rbp-88h]
-  __int64 v69; // [rsp+28h] [rbp-80h]
-  unsigned int v70; // [rsp+28h] [rbp-80h]
-  __int64 v71; // [rsp+30h] [rbp-78h]
-  int v72; // [rsp+30h] [rbp-78h]
-  __int64 v73; // [rsp+40h] [rbp-68h]
-  __int64 v74; // [rsp+48h] [rbp-60h]
-  char *v75; // [rsp+50h] [rbp-58h]
-  UNICODE_STRING v76; // [rsp+58h] [rbp-50h] BYREF
-  char v77; // [rsp+B0h] [rbp+8h]
-  __int64 v79; // [rsp+C0h] [rbp+18h] BYREF
+  __int64 v66; // [rsp+20h] [rbp-88h]
+  int v67; // [rsp+20h] [rbp-88h]
+  __int64 v68; // [rsp+28h] [rbp-80h]
+  unsigned int v69; // [rsp+28h] [rbp-80h]
+  __int64 v70; // [rsp+30h] [rbp-78h]
+  int v71; // [rsp+30h] [rbp-78h]
+  __int64 v72; // [rsp+40h] [rbp-68h]
+  __int64 v73; // [rsp+48h] [rbp-60h]
+  char *v74; // [rsp+50h] [rbp-58h]
+  UNICODE_STRING v75; // [rsp+58h] [rbp-50h] BYREF
+  char v76; // [rsp+B0h] [rbp+8h]
+  __int64 v78; // [rsp+C0h] [rbp+18h] BYREF
 
   v4 = *(_QWORD *)(a1 + 96);
   v5 = a3[1];
-  v74 = v4;
+  v73 = v4;
   v8 = a2;
-  v76 = 0LL;
+  v75 = 0LL;
   if ( v5 < 0xE )
   {
     *(_QWORD *)(a4 + 80) |= 0x10000000uLL;
@@ -116,11 +115,11 @@ char __fastcall NtfsVerifyAttributeRecord(__int64 a1, __int64 a2, unsigned int *
     if ( v5 < v11 )
     {
       *(_QWORD *)(a4 + 80) |= 0x10000000uLL;
-      v72 = *((unsigned __int16 *)a3 + 7);
-      v70 = *a3;
-      v68 = v11;
+      v71 = *((unsigned __int16 *)a3 + 7);
+      v69 = *a3;
+      v67 = v11;
 LABEL_12:
-      NtfsRepairLogAddMsg(a4, 27118, L"%x%x%x%x", a3[1], v68, v70, v72);
+      NtfsRepairLogAddMsg(a4, 27118, L"%x%x%x%x", a3[1], v67, v69, v71);
       return 0;
     }
   }
@@ -130,9 +129,9 @@ LABEL_12:
     if ( v5 < 0x18 )
     {
       *(_QWORD *)(a4 + 80) |= 0x10000000uLL;
-      v72 = *((unsigned __int16 *)a3 + 7);
-      v70 = *a3;
-      v68 = 24;
+      v71 = *((unsigned __int16 *)a3 + 7);
+      v69 = *a3;
+      v67 = 24;
       goto LABEL_12;
     }
   }
@@ -150,8 +149,8 @@ LABEL_12:
       {
         *(_QWORD *)(a4 + 80) |= 0x40000000uLL;
         v13 = 27121;
-        LODWORD(v69) = 72;
-        LODWORD(v67) = 48;
+        LODWORD(v68) = 72;
+        LODWORD(v66) = 48;
         goto LABEL_18;
       }
       goto LABEL_20;
@@ -402,17 +401,17 @@ LABEL_79:
           goto LABEL_95;
         }
       }
-      v77 = 1;
+      v76 = 1;
       if ( (a3[3] & 0x80FF) != 0 )
       {
 LABEL_95:
-        v77 = 0;
+        v76 = 0;
       }
       v39 = (char *)a3 + *((unsigned __int16 *)a3 + 16);
       v40 = *((_QWORD *)a3 + 2);
       v41 = (char *)a3 + a3[1];
-      v75 = v41;
-      v73 = 0LL;
+      v74 = v41;
+      v72 = 0LL;
       v42 = *v39;
       if ( !*v39 )
       {
@@ -444,9 +443,9 @@ LABEL_95:
     {
       return 0;
     }
-    v79 = 0LL;
-    memmove(&v79, v43, (unsigned int)v46);
-    v40 += v79;
+    v78 = 0LL;
+    memmove(&v78, v43, (unsigned int)v46);
+    v40 += v78;
     v39 = v48;
     if ( (_DWORD)v47 )
     {
@@ -456,18 +455,18 @@ LABEL_95:
       {
         v49 = -1LL;
       }
-      v79 = v49;
-      memmove(&v79, v39, (unsigned int)v47);
-      v51 = v79 + v73;
-      v73 += v79;
+      v78 = v49;
+      memmove(&v78, v39, (unsigned int)v47);
+      v51 = v78 + v72;
+      v72 += v78;
       v36 += v40 - v44;
       v39 = v50;
     }
     else
     {
-      v51 = v73;
+      v51 = v72;
     }
-    if ( v77 )
+    if ( v76 )
     {
       if ( !(_DWORD)v47 )
       {
@@ -476,17 +475,17 @@ LABEL_95:
     }
     else if ( !(_DWORD)v47 )
     {
-      v4 = v74;
+      v4 = v73;
       goto LABEL_113;
     }
-    v4 = v74;
-    if ( v40 + v51 - v44 - 1 >= *(_QWORD *)(v74 + 296) )
+    v4 = v73;
+    if ( v40 + v51 - v44 - 1 >= *(_QWORD *)(v73 + 296) )
     {
       return 0;
     }
 LABEL_113:
     v42 = *v39;
-    v41 = v75;
+    v41 = v74;
   }
   while ( *v39 );
   v8 = a2;
@@ -540,10 +539,10 @@ LABEL_115:
     if ( (a3[3] & 0xC0FF) != 0 && *((_QWORD *)a3 + 5) % (1LL << *((_BYTE *)a3 + 34)) )
     {
       *(_QWORD *)(a4 + 88) |= 0x40000uLL;
-      LODWORD(v71) = *((unsigned __int16 *)a3 + 7);
-      LODWORD(v69) = *a3;
-      LODWORD(v67) = 1 << *((_BYTE *)a3 + 34);
-      NtfsRepairLogAddMsg(a4, 27143, L"%I64x%x%x%x", *((_QWORD *)a3 + 5), v67, v69, v71);
+      LODWORD(v70) = *((unsigned __int16 *)a3 + 7);
+      LODWORD(v68) = *a3;
+      LODWORD(v66) = 1 << *((_BYTE *)a3 + 34);
+      NtfsRepairLogAddMsg(a4, 27143, L"%I64x%x%x%x", *((_QWORD *)a3 + 5), v66, v68, v70);
       return 0;
     }
 LABEL_130:
@@ -557,10 +556,10 @@ LABEL_130:
       {
         *(_QWORD *)(a4 + 88) |= 0x100000uLL;
         v13 = 27145;
-        LODWORD(v69) = *((unsigned __int16 *)a3 + 7);
-        LODWORD(v67) = *a3;
+        LODWORD(v68) = *((unsigned __int16 *)a3 + 7);
+        LODWORD(v66) = *a3;
 LABEL_18:
-        NtfsRepairLogAddMsg(a4, v13, L"%x%x%x", a3[4], v67, v69);
+        NtfsRepairLogAddMsg(a4, v13, L"%x%x%x", a3[4], v66, v68);
         return 0;
       }
       v57 = (char *)a3 + *((unsigned __int16 *)a3 + 10);
@@ -568,8 +567,8 @@ LABEL_18:
       if ( !(_BYTE)v58 )
       {
         *(_QWORD *)(a4 + 88) |= 0x80000uLL;
-        LODWORD(v67) = *((unsigned __int16 *)a3 + 7);
-        NtfsRepairLogAddMsg(a4, 27146, L"%x%x", *a3, v67);
+        LODWORD(v66) = *((unsigned __int16 *)a3 + 7);
+        NtfsRepairLogAddMsg(a4, 27146, L"%x%x", *a3, v66);
         v59 = Feature_2179086651__private_IsEnabledDeviceUsageNoInline();
         LOWORD(v27) = 100;
         if ( v59 )
@@ -587,31 +586,29 @@ LABEL_18:
       if ( 2 * v58 + 66 != a3[4] )
       {
         *(_QWORD *)(a4 + 88) |= 0x100000uLL;
-        LODWORD(v69) = *((unsigned __int16 *)a3 + 7);
-        LODWORD(v67) = *a3;
-        NtfsRepairLogAddMsg(a4, 27145, L"%x%x%x", a3[4], v67, v69);
+        LODWORD(v68) = *((unsigned __int16 *)a3 + 7);
+        LODWORD(v66) = *a3;
+        NtfsRepairLogAddMsg(a4, 27145, L"%x%x%x", a3[4], v66, v68);
         goto LABEL_143;
       }
-      v63 = (unsigned __int8)v57[64];
-      v76.Buffer = (PWCH)(v57 + 66);
-      v76.MaximumLength = 2 * v58;
-      v76.Length = 2 * v58;
+      v75.Buffer = (PWCH)(v57 + 66);
+      v75.MaximumLength = 2 * v58;
+      v75.Length = 2 * v58;
       if ( (v57[65] & 2) != 0 )
       {
-        LOWORD(v63) = 2 * v58;
-        IsFatNameValid = NtfsIsFatNameValid(v4, &v76, v63, (__int64)(v57 + 66));
-        Buffer = v76.Buffer;
-        Length = v76.Length;
+        IsFatNameValid = NtfsIsFatNameValid(v4, &v75);
+        Buffer = v75.Buffer;
+        Length = v75.Length;
       }
       else
       {
-        IsFatNameValid = NtfsIsFileNameValid(&v76.Length, 0);
+        IsFatNameValid = NtfsIsFileNameValid(&v75.Length, 0);
       }
       if ( !IsFatNameValid && (*(_DWORD *)(v8 + 8) != 5 || Length != 2 || *Buffer != 46) )
       {
         *(_QWORD *)(a4 + 88) |= 0x200000uLL;
-        LODWORD(v67) = *((unsigned __int16 *)a3 + 7);
-        NtfsRepairLogAddMsg(a4, 27147, L"%x%x", *a3, v67);
+        LODWORD(v66) = *((unsigned __int16 *)a3 + 7);
+        NtfsRepairLogAddMsg(a4, 27147, L"%x%x", *a3, v66);
 LABEL_143:
         v62 = Feature_2179086651__private_IsEnabledDeviceUsageNoInline();
         v27 = (unsigned __int8)v57[64];
@@ -637,8 +634,8 @@ LABEL_41:
     *(_QWORD *)(a4 + 88) |= 0x10uLL;
     v14 = 27127;
 LABEL_22:
-    LODWORD(v67) = *((unsigned __int16 *)a3 + 7);
-    NtfsRepairLogAddMsg(a4, v14, L"%x%x", *a3, v67);
+    LODWORD(v66) = *((unsigned __int16 *)a3 + 7);
+    NtfsRepairLogAddMsg(a4, v14, L"%x%x", *a3, v66);
   }
   return 0;
 }

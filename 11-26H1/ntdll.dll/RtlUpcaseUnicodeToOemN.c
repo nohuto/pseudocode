@@ -24,7 +24,7 @@ NTSTATUS RtlUpcaseUnicodeToOemN(
   unsigned int v9; // r10d
   signed __int32 v11[8]; // [rsp+0h] [rbp-48h] BYREF
 
-  if ( (unsigned __int8)RtlpIsUtf8Process(OemString, MaxBytesInOemString, BytesInOemString, UnicodeString) )
+  if ( RtlpIsUtf8Process() )
   {
     return UpcaseUnicodeToUTF8NHelper(v6, v5, v7, (__int64)v8, v9);
   }

@@ -43,7 +43,7 @@ void __fastcall RmpActivityHostAddToTables(struct _RM_ACTIVITY_HOST *a1)
     {
       v5 = 4LL;
     }
-    v6 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v5, 0LL);
+    v6 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v5);
     if ( v6 )
     {
       if ( (((_DWORD)v5 - 1) & (unsigned int)v5) != 0 )
@@ -107,7 +107,7 @@ void __fastcall RmpActivityHostAddToTables(struct _RM_ACTIVITY_HOST *a1)
       *(_QWORD *)(v4 + 8) = v6;
       if ( v17 )
       {
-        CempHeapFreeForHashTable(v17, 0LL);
+        CempHeapFreeForHashTable(v17);
       }
     }
   }

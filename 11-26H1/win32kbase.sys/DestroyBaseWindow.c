@@ -58,11 +58,7 @@ __int64 __fastcall DestroyBaseWindow(struct _HEAD *a1, __int64 a2, __int64 a3)
     *v7 = (char *)v9;
     *(_QWORD *)(v9 + 8) = v7;
     UserSessionState = W32GetUserSessionState(v5, v4);
-    CTouchProcessor::UnreferenceMsgDataExternal(
-      *(PERESOURCE **)(UserSessionState + 3248),
-      *((_QWORD *)v8 + 2),
-      7,
-      (__int64)v8);
+    CTouchProcessor::UnreferenceMsgDataExternal(*(PERESOURCE **)(UserSessionState + 3248), *((_QWORD *)v8 + 2), 7);
     GreDeleteFastMutex(v8);
   }
   v11 = (char *)*((_QWORD *)a1 + 15);

@@ -162,7 +162,7 @@ LABEL_12:
         *a4 = v14;
       }
       while ( v14 == 66559 );
-      v15 = (REGHANDLE *)SmEtwEnabled(0, a4, 63LL);
+      v15 = (REGHANDLE *)SmEtwEnabled(0);
       if ( v15 )
       {
         SmKmEtwLogStoreChange(v15, *(_QWORD *)v7, SmEventStoreCreate);

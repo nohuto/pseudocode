@@ -72,7 +72,7 @@ LABEL_15:
               {
                 goto LABEL_10;
               }
-              NdisUnexpectedAoAcError((struct _NDIS_MINIPORT_BLOCK *)a1, 3LL, 0LL);
+              NdisUnexpectedAoAcError((struct _NDIS_MINIPORT_BLOCK *)a1, 3);
               if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
               {
                 WPP_RECORDER_SF_Lq(

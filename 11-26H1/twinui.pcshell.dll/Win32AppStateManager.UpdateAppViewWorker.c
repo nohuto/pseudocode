@@ -66,61 +66,60 @@ __int64 __fastcall Win32AppStateManager::UpdateAppViewWorker(__int64 a1, HWND a2
   __int64 v25; // rcx
   __int64 ExeDataForPid; // rax
   __int64 v27; // rbx
-  __int64 v28; // rdx
-  __int64 v29; // r12
+  __int64 v28; // r12
   __int64 ProcessExePathAndAppId; // rbx
-  const WCHAR *v31; // rcx
-  __int128 *v32; // rdx
+  const WCHAR *v30; // rcx
+  __int128 *v31; // rdx
   __int64 AppIdForSpecialCategoryApp; // rax
-  __int64 v34; // rax
-  __int128 *v35; // rdx
-  _OWORD *v36; // rax
-  __int128 *v37; // rdx
+  __int64 v33; // rax
+  __int128 *v34; // rdx
+  _OWORD *v35; // rax
+  __int128 *v36; // rdx
   DWORD dwProcessId[2]; // [rsp+38h] [rbp-C8h] BYREF
-  DWORD v40; // [rsp+50h] [rbp-B0h] BYREF
-  _OWORD v41[2]; // [rsp+58h] [rbp-A8h] BYREF
-  _OWORD v42[2]; // [rsp+78h] [rbp-88h] BYREF
-  char v43; // [rsp+98h] [rbp-68h]
-  __int64 v44; // [rsp+A0h] [rbp-60h]
-  _BYTE v45[80]; // [rsp+A8h] [rbp-58h] BYREF
-  __int128 v46; // [rsp+F8h] [rbp-8h] BYREF
-  __int64 v47; // [rsp+108h] [rbp+8h]
-  unsigned __int64 v48; // [rsp+110h] [rbp+10h]
-  __int128 v49; // [rsp+118h] [rbp+18h] BYREF
-  __int64 v50; // [rsp+128h] [rbp+28h]
-  unsigned __int64 v51; // [rsp+130h] [rbp+30h]
-  RTL_SRWLOCK *v52[5]; // [rsp+138h] [rbp+38h] BYREF
-  _OWORD v53[4]; // [rsp+160h] [rbp+60h] BYREF
+  DWORD v39; // [rsp+50h] [rbp-B0h] BYREF
+  _OWORD v40[2]; // [rsp+58h] [rbp-A8h] BYREF
+  _OWORD v41[2]; // [rsp+78h] [rbp-88h] BYREF
+  char v42; // [rsp+98h] [rbp-68h]
+  __int64 v43; // [rsp+A0h] [rbp-60h]
+  _BYTE v44[80]; // [rsp+A8h] [rbp-58h] BYREF
+  __int128 v45; // [rsp+F8h] [rbp-8h] BYREF
+  __int64 v46; // [rsp+108h] [rbp+8h]
+  unsigned __int64 v47; // [rsp+110h] [rbp+10h]
+  __int128 v48; // [rsp+118h] [rbp+18h] BYREF
+  __int64 v49; // [rsp+128h] [rbp+28h]
+  unsigned __int64 v50; // [rsp+130h] [rbp+30h]
+  RTL_SRWLOCK *v51[5]; // [rsp+138h] [rbp+38h] BYREF
+  _OWORD v52[4]; // [rsp+160h] [rbp+60h] BYREF
 
-  v44 = a4;
+  v43 = a4;
   v7 = 0;
   v8 = 0;
-  std::wstring::wstring((__int64)&v46);
-  v52[0] = v9;
+  std::wstring::wstring((__int64)&v45);
+  v51[0] = v9;
   Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)dwProcessId, (RTL_SRWLOCK *)(a1 + 96));
   std::_Tree<std::_Tmap_traits<HWND__ *,ExeData,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,ExeData>>,0>>::find(
     (__int64 *)(a1 + 104),
-    (__int64)v53,
-    v52);
-  if ( *(_QWORD *)&v53[0] == *(_QWORD *)(a1 + 104) )
+    (__int64)v52,
+    v51);
+  if ( *(_QWORD *)&v52[0] == *(_QWORD *)(a1 + 104) )
   {
-    v43 = 0;
+    v42 = 0;
   }
   else
   {
-    ExeData::ExeData((ExeData *)&v40, (__int64 **)(*(_QWORD *)&v53[0] + 40LL));
-    v43 = 1;
+    ExeData::ExeData((ExeData *)&v39, (__int64 **)(*(_QWORD *)&v52[0] + 40LL));
+    v42 = 1;
   }
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)dwProcessId);
   if ( a3 != 1 )
   {
-    std::wstring::wstring((__int64)&v49);
-    if ( v43 )
+    std::wstring::wstring((__int64)&v48);
+    if ( v42 )
     {
-      v23 = v40;
+      v23 = v39;
 LABEL_26:
-      std::wstring::operator=((char *)&v49, (char *)v41, v22);
-      std::wstring::operator=((char *)&v46, (char *)v42, v24);
+      std::wstring::operator=((char *)&v48, (char *)v40, v22);
+      std::wstring::operator=((char *)&v45, (char *)v41, v24);
       goto LABEL_58;
     }
     dwProcessId[0] = 0;
@@ -128,137 +127,135 @@ LABEL_26:
     v23 = dwProcessId[0];
     if ( dwProcessId[0] && v23 != GetCurrentProcessId() )
     {
-      Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)v53, (RTL_SRWLOCK *)(a1 + 56));
+      Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)v52, (RTL_SRWLOCK *)(a1 + 56));
       v25 = **(_QWORD **)(a1 + 64);
       *(_QWORD *)dwProcessId = v25;
       while ( !*(_BYTE *)(v25 + 25) )
       {
-        ExeDataForPid = Win32AppInfo::FindExeDataForPid(*(_QWORD *)(v25 + 64), (__int64)v45, v23);
+        ExeDataForPid = Win32AppInfo::FindExeDataForPid(*(_QWORD *)(v25 + 64), (__int64)v44, v23);
         v27 = ExeDataForPid;
         if ( *(_BYTE *)(ExeDataForPid + 72) )
         {
-          if ( v43 )
+          if ( v42 )
           {
-            v40 = *(_DWORD *)ExeDataForPid;
-            std::wstring::operator=(v41, ExeDataForPid + 8);
-            std::wstring::operator=(v42, v27 + 40);
+            v39 = *(_DWORD *)ExeDataForPid;
+            std::wstring::operator=(v40, ExeDataForPid + 8);
+            std::wstring::operator=(v41, v27 + 40);
           }
           else
           {
-            ExeData::ExeData(&v40, (_DWORD *)ExeDataForPid);
-            v43 = 1;
+            ExeData::ExeData(&v39, (_DWORD *)ExeDataForPid);
+            v42 = 1;
           }
         }
-        else if ( v43 )
+        else if ( v42 )
         {
-          ExeData::~ExeData((ExeData *)&v40);
-          v43 = 0;
+          ExeData::~ExeData((ExeData *)&v39);
+          v42 = 0;
         }
-        std::_Optional_destruct_base<ExeData,0>::~_Optional_destruct_base<ExeData,0>((ExeData *)v45);
-        if ( v43 )
+        std::_Optional_destruct_base<ExeData,0>::~_Optional_destruct_base<ExeData,0>((ExeData *)v44);
+        if ( v42 )
         {
-          v29 = a1 + 96;
-          ExeDataCache::SaveExeData(a1 + 96, (__int64)a2, v40, (__int64)v41, (__int64)v42);
+          v28 = a1 + 96;
+          ExeDataCache::SaveExeData(a1 + 96, (__int64)a2, v39, (__int64)v40, (__int64)v41);
           goto LABEL_41;
         }
-        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-          dwProcessId,
-          v28);
+        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(dwProcessId);
         v25 = *(_QWORD *)dwProcessId;
       }
-      v29 = a1 + 96;
+      v28 = a1 + 96;
 LABEL_41:
-      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)v53);
-      if ( v43 )
+      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)v52);
+      if ( v42 )
       {
         goto LABEL_26;
       }
-      ProcessExePathAndAppId = TryGetProcessExePathAndAppId((__int64)v53, v23);
-      std::wstring::operator=(&v49, ProcessExePathAndAppId);
-      std::wstring::operator=(&v46, ProcessExePathAndAppId + 32);
-      std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>((__int64)v53);
-      if ( v50 )
+      ProcessExePathAndAppId = TryGetProcessExePathAndAppId((__int64)v52);
+      std::wstring::operator=(&v48, ProcessExePathAndAppId);
+      std::wstring::operator=(&v45, ProcessExePathAndAppId + 32);
+      std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>((__int64)v52);
+      if ( v49 )
       {
-        if ( v47 )
+        if ( v46 )
         {
-          AppUsageTelemetry::DebugInfo<unsigned short const (&)[59]>(v31);
+          AppUsageTelemetry::DebugInfo<unsigned short const (&)[59]>(v30);
         }
         else
         {
-          v32 = &v49;
-          if ( v51 > 7 )
+          v31 = &v48;
+          if ( v50 > 7 )
           {
-            v32 = (__int128 *)v49;
+            v31 = (__int128 *)v48;
           }
-          AppIdForSpecialCategoryApp = GetAppIdForSpecialCategoryApp((__int64)v53, v32, v23);
-          std::wstring::operator=(&v46, AppIdForSpecialCategoryApp);
-          std::wstring::_Tidy_deallocate((__int64)v53);
+          AppIdForSpecialCategoryApp = GetAppIdForSpecialCategoryApp((__int64)v52, v31, v23);
+          std::wstring::operator=(&v45, AppIdForSpecialCategoryApp);
+          std::wstring::_Tidy_deallocate((__int64)v52);
         }
-        if ( !v47 )
+        if ( !v46 )
         {
-          Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)v53, (RTL_SRWLOCK *)(a1 + 120));
-          v34 = std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Find<std::wstring>(
+          Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)v52, (RTL_SRWLOCK *)(a1 + 120));
+          v33 = std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Find<std::wstring>(
                   a1 + 128,
-                  (const wchar_t *)&v49);
-          if ( v34 == *(_QWORD *)(a1 + 128) )
+                  (const wchar_t *)&v48);
+          if ( v33 == *(_QWORD *)(a1 + 128) )
           {
-            std::wstring::wstring((__int64)v52);
+            std::wstring::wstring((__int64)v51);
           }
           else
           {
-            std::wstring::wstring(v52, (__int64 **)(v34 + 64));
+            std::wstring::wstring(v51, (__int64 **)(v33 + 64));
           }
-          wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)v53);
-          std::wstring::operator=(&v46, (__int64)v52);
-          std::wstring::_Tidy_deallocate((__int64)v52);
-          if ( !v47 )
+          wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>((RTL_SRWLOCK **)v52);
+          std::wstring::operator=(&v45, (__int64)v51);
+          std::wstring::_Tidy_deallocate((__int64)v51);
+          if ( !v46 )
           {
-            v35 = &v49;
-            if ( v51 > 7 )
+            v34 = &v48;
+            if ( v50 > 7 )
             {
-              v35 = (__int128 *)v49;
+              v34 = (__int128 *)v48;
             }
-            v36 = ComputeAppIdFromExePath(v53, v35);
-            std::wstring::operator=(&v46, (__int64)v36);
-            std::wstring::_Tidy_deallocate((__int64)v53);
-            wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)v53, (RTL_SRWLOCK *)(a1 + 120));
+            v35 = ComputeAppIdFromExePath(v52, v34);
+            std::wstring::operator=(&v45, (__int64)v35);
+            std::wstring::_Tidy_deallocate((__int64)v52);
+            wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)v52, (RTL_SRWLOCK *)(a1 + 120));
             std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Emplace<std::wstring const &,std::wstring const &>(
               (__int64 *)(a1 + 128),
-              (__int64)v52,
-              (wchar_t *)&v49,
-              (__int64 **)&v46);
-            CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)v53);
+              (__int64)v51,
+              (wchar_t *)&v48,
+              (__int64 **)&v45);
+            CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)v52);
           }
           v8 = 0;
         }
-        ExeDataCache::SaveExeData(v29, (__int64)a2, v23, (__int64)&v49, (__int64)&v46);
+        ExeDataCache::SaveExeData(v28, (__int64)a2, v23, (__int64)&v48, (__int64)&v45);
 LABEL_58:
-        wil::AcquireSRWLockExclusive(v52, (RTL_SRWLOCK *)(a1 + 56));
+        wil::AcquireSRWLockExclusive(v51, (RTL_SRWLOCK *)(a1 + 56));
         std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Win32AppInfo>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>,0>>::find(
           (__int64 *)(a1 + 64),
-          (__int64 *)v53,
-          (const wchar_t *)&v46);
-        if ( *(_QWORD *)&v53[0] == *(_QWORD *)(a1 + 64) )
+          (__int64 *)v52,
+          (const wchar_t *)&v45);
+        if ( *(_QWORD *)&v52[0] == *(_QWORD *)(a1 + 64) )
         {
-          std::make_shared<Win32AppInfo,std::wstring &>(v53, (__int64 **)&v46);
-          Win32AppInfo::UpdateView(*(__int64 *)&v53[0], v23, (__int64 **)&v49, (__int64)a2, a3);
+          std::make_shared<Win32AppInfo,std::wstring &>(v52, (__int64 **)&v45);
+          Win32AppInfo::UpdateView(*(__int64 *)&v52[0], v23, (__int64 **)&v48, (__int64)a2, a3);
           std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Win32AppInfo>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>,0>>::_Emplace<std::wstring &,std::shared_ptr<Win32AppInfo>>(
             (__int64 *)(a1 + 64),
             (__int64)dwProcessId,
-            (wchar_t *)&v46,
-            v53);
+            (wchar_t *)&v45,
+            v52);
           v8 = 1;
-          if ( *((_QWORD *)&v53[0] + 1) )
+          if ( *((_QWORD *)&v52[0] + 1) )
           {
-            std::_Ref_count_base::_Decref(*((std::_Ref_count_base **)&v53[0] + 1));
+            std::_Ref_count_base::_Decref(*((std::_Ref_count_base **)&v52[0] + 1));
           }
         }
         else
         {
-          Win32AppInfo::UpdateView(*(_QWORD *)(*(_QWORD *)&v53[0] + 64LL), v23, (__int64 **)&v49, (__int64)a2, a3);
+          Win32AppInfo::UpdateView(*(_QWORD *)(*(_QWORD *)&v52[0] + 64LL), v23, (__int64 **)&v48, (__int64)a2, a3);
         }
-        CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(v52);
-        std::wstring::_Tidy_deallocate((__int64)&v49);
+        CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(v51);
+        std::wstring::_Tidy_deallocate((__int64)&v48);
         if ( v8 )
         {
           goto LABEL_63;
@@ -266,21 +263,21 @@ LABEL_58:
         goto LABEL_67;
       }
     }
-    std::wstring::_Tidy_deallocate((__int64)&v49);
+    std::wstring::_Tidy_deallocate((__int64)&v48);
     goto LABEL_67;
   }
-  if ( v43 )
+  if ( v42 )
   {
-    std::wstring::operator=((char *)&v46, (char *)v42, v10);
-    wil::AcquireSRWLockExclusive(v52, (RTL_SRWLOCK *)(a1 + 56));
+    std::wstring::operator=((char *)&v45, (char *)v41, v10);
+    wil::AcquireSRWLockExclusive(v51, (RTL_SRWLOCK *)(a1 + 56));
     std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Win32AppInfo>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>,0>>::find(
       (__int64 *)(a1 + 64),
-      (__int64 *)v53,
-      (const wchar_t *)&v46);
-    v11 = *(_QWORD *)&v53[0];
-    if ( *(_QWORD *)&v53[0] != *(_QWORD *)(a1 + 64) )
+      (__int64 *)v52,
+      (const wchar_t *)&v45);
+    v11 = *(_QWORD *)&v52[0];
+    if ( *(_QWORD *)&v52[0] != *(_QWORD *)(a1 + 64) )
     {
-      Win32AppInfo::UpdateView(*(_QWORD *)(*(_QWORD *)&v53[0] + 64LL), v40, (__int64 **)v41, (__int64)a2, 1);
+      Win32AppInfo::UpdateView(*(_QWORD *)(*(_QWORD *)&v52[0] + 64LL), v39, (__int64 **)v40, (__int64)a2, 1);
       v12 = **(__int64 ***)(*(_QWORD *)(v11 + 64) + 32LL);
       while ( !*((_BYTE *)v12 + 25) )
       {
@@ -315,18 +312,18 @@ LABEL_58:
         v17);
     }
 LABEL_20:
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(v52);
-    *(_QWORD *)&v53[0] = a2;
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(v51);
+    *(_QWORD *)&v52[0] = a2;
     wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)dwProcessId, (RTL_SRWLOCK *)(a1 + 96));
     std::_Tree<std::_Tmap_traits<HWND__ *,ExeData,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,ExeData>>,0>>::find(
       (__int64 *)(a1 + 104),
-      (__int64)v52,
-      v53);
-    if ( v52[0] != *(RTL_SRWLOCK **)(a1 + 104) )
+      (__int64)v51,
+      v52);
+    if ( v51[0] != *(RTL_SRWLOCK **)(a1 + 104) )
     {
       v19 = std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,CDesktopPositioner::WindowCloakInfo>>>::_Extract(
               (_QWORD *)(a1 + 104),
-              (__int64)v52[0]);
+              (__int64)v51[0]);
       std::_Tree_node<std::pair<HWND__ * const,ExeData>,void *>::_Freenode<std::allocator<std::_Tree_node<std::pair<HWND__ * const,ExeData>,void *>>>(
         v20,
         v19);
@@ -334,19 +331,19 @@ LABEL_20:
     CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)dwProcessId);
     if ( v7 )
     {
-      Win32AppStateManager::RemoveAppFromTerminationTarget(a1, (const wchar_t *)&v46, 1);
+      Win32AppStateManager::RemoveAppFromTerminationTarget(a1, (const wchar_t *)&v45, 1);
       v8 = 0;
 LABEL_63:
-      v37 = &v46;
-      if ( v48 > 7 )
+      v36 = &v45;
+      if ( v47 > 7 )
       {
-        v37 = (__int128 *)v46;
+        v36 = (__int128 *)v45;
       }
       LOBYTE(v21) = v8;
-      (*(void (__fastcall **)(__int64, __int128 *, __int64))(*(_QWORD *)v44 + 24LL))(v44, v37, v21);
+      (*(void (__fastcall **)(__int64, __int128 *, __int64))(*(_QWORD *)v43 + 24LL))(v43, v36, v21);
     }
   }
 LABEL_67:
-  std::_Optional_destruct_base<ExeData,0>::~_Optional_destruct_base<ExeData,0>((ExeData *)&v40);
-  return std::wstring::_Tidy_deallocate((__int64)&v46);
+  std::_Optional_destruct_base<ExeData,0>::~_Optional_destruct_base<ExeData,0>((ExeData *)&v39);
+  return std::wstring::_Tidy_deallocate((__int64)&v45);
 }

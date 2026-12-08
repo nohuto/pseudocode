@@ -257,7 +257,7 @@ __int64 __fastcall rimAbSuppressLowerRankActivityForFrame(struct RawInputManager
     }
 LABEL_56:
     RIMInsertSimulatedKeepAliveStateForActiveContacts((__int64)a1, *(_QWORD **)(a2 + 16), v52, v62);
-    v7 = RIMCompletePointerDeviceFrame(a1, *(_QWORD *)(a2 + 16), 5u);
+    v7 = RIMCompletePointerDeviceFrame(a1, *(_QWORD *)(a2 + 16), 5);
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (v45 = WPP_GLOBAL_Control->Flags[0], (v45 & 1) == 0)
       || (v47 = 1, WPP_GLOBAL_Control->Level < 4u) )

@@ -124,7 +124,7 @@ LABEL_3:
     if ( v14 < 0 )
     {
 LABEL_24:
-      MiDecommitRegion(a2, v17, v18 + v17 - 1);
+      MiDecommitRegion(a2, v17);
       goto LABEL_4;
     }
     if ( v29 )

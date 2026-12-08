@@ -28,7 +28,7 @@ __int64 __fastcall IopAllocRealFileObject(
         __int64 a2,
         __int64 a3,
         int a4,
-        unsigned __int8 a5,
+        char a5,
         __int64 a6,
         __int64 a7,
         char a8,

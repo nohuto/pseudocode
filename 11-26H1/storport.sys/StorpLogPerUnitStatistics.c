@@ -13,81 +13,79 @@
  *     StorpTelemetrySendUnitQos
  */
 
-void __fastcall StorpLogPerUnitStatistics(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall StorpLogPerUnitStatistics(__int64 a1, __int16 a2)
 {
-  __int16 v3; // di
-  __int16 v5; // bp
-  __int16 v6; // r14
+  __int16 v4; // bp
+  __int16 v5; // r14
   PIO_WORKITEM WorkItem; // rax
-  _IO_WORKITEM *v8; // rsi
-  PIO_WORKITEM v9; // rax
-  _IO_WORKITEM *v10; // rdi
+  _IO_WORKITEM *v7; // rsi
+  PIO_WORKITEM v8; // rax
+  _IO_WORKITEM *v9; // rdi
 
-  v3 = a2;
   if ( (a2 & 4) != 0 )
   {
     StorpTelemetrySendUnitPerfData(a1);
   }
-  v5 = v3 & 0x10;
-  if ( (v3 & 0x10) != 0 )
+  v4 = a2 & 0x10;
+  if ( (a2 & 0x10) != 0 )
   {
     StorpTelemetrySendUnitErrorDataSummary(a1);
   }
-  v6 = v3 & 0x20;
-  if ( (v3 & 0x20) != 0 && *(_BYTE *)(a1 + 3368) == 1 )
+  v5 = a2 & 0x20;
+  if ( (a2 & 0x20) != 0 && *(_BYTE *)(a1 + 3368) == 1 )
   {
-    StorpTelemetrySendUnitQos(a1, a2, a3);
+    StorpTelemetrySendUnitQos(a1);
   }
-  if ( (v3 & 8) != 0 )
+  if ( (a2 & 8) != 0 )
   {
     StorpTelemetrySendAdaptiveIdleCounters(a1);
   }
-  if ( (v3 & 0x80u) != 0 )
+  if ( (a2 & 0x80u) != 0 )
   {
     if ( RaidUnitDeviceHealthTelemetrySupported(a1) )
     {
       WorkItem = IoAllocateWorkItem(*(PDEVICE_OBJECT *)(a1 + 8));
-      v8 = WorkItem;
+      v7 = WorkItem;
       if ( WorkItem )
       {
         if ( (int)RaUnitAcquireRemoveLock(a1, (__int64)WorkItem, 0) < 0 )
         {
-          IoFreeWorkItem(v8);
+          IoFreeWorkItem(v7);
         }
         else
         {
-          IoQueueWorkItem(v8, StorpDeviceHealthWorkItemRoutine, NormalWorkQueue, v8);
+          IoQueueWorkItem(v7, StorpDeviceHealthWorkItemRoutine, NormalWorkQueue, v7);
         }
       }
     }
   }
-  if ( (v3 & 0x40) != 0 )
+  if ( (a2 & 0x40) != 0 )
   {
     StorpTelemetrySendUnitPauseRequestCounters(a1);
   }
-  if ( (v3 & 0x100) != 0 )
+  if ( (a2 & 0x100) != 0 )
   {
     if ( *(_QWORD *)(a1 + 112) )
     {
       if ( *(_DWORD *)(a1 + 56) == 1 && *(_DWORD *)(a1 + 3432) == 17 )
       {
-        v9 = IoAllocateWorkItem(*(PDEVICE_OBJECT *)(a1 + 8));
-        v10 = v9;
-        if ( v9 )
+        v8 = IoAllocateWorkItem(*(PDEVICE_OBJECT *)(a1 + 8));
+        v9 = v8;
+        if ( v8 )
         {
-          if ( (int)RaUnitAcquireRemoveLock(a1, (__int64)v9, 0) < 0 )
+          if ( (int)RaUnitAcquireRemoveLock(a1, (__int64)v8, 0) < 0 )
           {
-            IoFreeWorkItem(v10);
+            IoFreeWorkItem(v9);
           }
           else
           {
-            IoQueueWorkItem(v10, StorpDeviceLogPagesWorkItemRoutine, NormalWorkQueue, v10);
+            IoQueueWorkItem(v9, StorpDeviceLogPagesWorkItemRoutine, NormalWorkQueue, v9);
           }
         }
       }
     }
   }
-  if ( v5 || v6 )
+  if ( v4 || v5 )
   {
     *(_DWORD *)(a1 + 2264) = 0;
     *(_DWORD *)(a1 + 1400) = 0;

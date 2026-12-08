@@ -18,22 +18,19 @@
 
 // Hidden C++ exception states: #wind=1 #try_helpers=1
 void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker::SetEventHookForWindowAsync__ResumeCoro_1(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  __int64 v4; // r14
-  __int64 v5; // r10
-  const struct winrt::impl::slim_source_location *v6; // rax
+  __int64 v2; // r14
+  __int64 v3; // r10
+  const struct winrt::impl::slim_source_location *v4; // rax
   signed int WindowFromWindowId; // eax
-  HWND v8; // rbx
+  HWND v6; // rbx
   DWORD idThread; // eax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  HWINEVENTHOOK v12; // rax
+  __int64 v8; // rdx
+  HWINEVENTHOOK v9; // rax
   _BYTE pExceptionObject[88]; // [rsp+50h] [rbp-58h] BYREF
 
-  v4 = a1 + 8;
+  v2 = a1 + 8;
   switch ( *(_WORD *)(a1 + 8) )
   {
     case 0xFFFF:
@@ -45,16 +42,16 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker:
         *(_QWORD *)(a1 + 184),
         (__int64 *)(a1 + 16));
       *(_QWORD *)(a1 + 160) = a1 - 112;
-      *(_QWORD *)(a1 + 24) = v5 + 24;
+      *(_QWORD *)(a1 + 24) = v3 + 24;
       *(_DWORD *)(a1 + 32) = 0;
       *(_BYTE *)(a1 + 36) = 0;
       if ( *(_DWORD *)(a1 - 112 + 96) == 2 )
       {
-        v6 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 88);
-        winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)pExceptionObject, v6);
+        v4 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 88);
+        winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)pExceptionObject, v4);
         throw (winrt::hresult_canceled *)pExceptionObject;
       }
-      *(_WORD *)v4 = 4;
+      *(_WORD *)v2 = 4;
       if ( `winrt::resume_foreground'::`2'::awaitable::await_suspend(a1 + 24, a1) )
       {
         return;
@@ -69,37 +66,34 @@ LABEL_9:
       *(_QWORD *)(a1 + 136) = 0LL;
       WindowFromWindowId = GetWindowFromWindowId(*(_QWORD *)(a1 + 192), a1 + 112);
       winrt::check_hresult((signed int *)(a1 + 144), WindowFromWindowId, (unsigned int *)(a1 + 120));
-      v8 = *(HWND *)(a1 + 112);
-      idThread = GetWindowThreadProcessId(v8, (LPDWORD)(a1 + 40));
+      v6 = *(HWND *)(a1 + 112);
+      idThread = GetWindowThreadProcessId(v6, (LPDWORD)(a1 + 40));
       if ( idThread )
       {
-        v12 = SetWinEventHook(
-                0x8001u,
-                0x8001u,
-                0LL,
-                winrt::Windows::Internal::Shell::implementation::WindowsTracker::WinEventProc,
-                *(_DWORD *)(a1 + 40),
-                idThread,
-                0);
-        *(_QWORD *)(a1 + 48) = v8;
-        *(_QWORD *)(a1 + 56) = v12;
+        v9 = SetWinEventHook(
+               0x8001u,
+               0x8001u,
+               0LL,
+               winrt::Windows::Internal::Shell::implementation::WindowsTracker::WinEventProc,
+               *(_DWORD *)(a1 + 40),
+               idThread,
+               0);
+        *(_QWORD *)(a1 + 48) = v6;
+        *(_QWORD *)(a1 + 56) = v9;
         std::_Hash<std::_Umap_traits<HWND__ *,HWINEVENTHOOK__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<std::pair<HWND__ * const,HWINEVENTHOOK__ *>>,0>>::emplace<std::pair<HWND__ * const,HWINEVENTHOOK__ *>>(
-          (float *)(*(_QWORD *)(v4 + 176) + 40LL),
+          (float *)(*(_QWORD *)(v2 + 176) + 40LL),
           a1 + 64,
           (unsigned __int8 *)(a1 + 48));
       }
       if ( *(_QWORD *)(a1 + 16) )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref(
-          (__int64 *)(a1 + 16),
-          v10,
-          v11);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref((__int64 *)(a1 + 16));
       }
       *(_QWORD *)(a1 + 80) = *(_QWORD *)(a1 + 160);
-      *(_WORD *)v4 = 0;
+      *(_WORD *)v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint,bool>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
               (__int64 *)(a1 + 80),
-              v10) )
+              v8) )
       {
         goto LABEL_14;
       }
@@ -107,10 +101,7 @@ LABEL_9:
     case 5:
       if ( *(_QWORD *)(a1 + 16) )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref(
-          (__int64 *)(a1 + 16),
-          (__int64)&_ImageBase,
-          a3);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref((__int64 *)(a1 + 16));
       }
 LABEL_14:
       *(_QWORD *)(a1 + 160) = a1 - 112;

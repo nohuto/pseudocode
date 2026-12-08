@@ -617,7 +617,7 @@ LABEL_22:
                         if ( (v166 & 1) != 0
                           || (*(_BYTE *)(v12[24] + 65LL) & 3) != 0 && (*(_DWORD *)(v12[6] + 4LL) & 0x20) != 0 )
                         {
-                          MatchingLcbPair = (unsigned int *)NtfsFindMatchingLcbPair(v12, 0LL);
+                          MatchingLcbPair = (unsigned int *)NtfsFindMatchingLcbPair(v12);
                           ++*(_WORD *)(*(_QWORD *)v225 + 188LL);
                           ++*(_DWORD *)(v164 + 20);
                           if ( MatchingLcbPair )
@@ -708,7 +708,7 @@ LABEL_22:
                     {
                       goto LABEL_342;
                     }
-                    v68 = NtfsFindMatchingLcbPair(v12, 0LL);
+                    v68 = NtfsFindMatchingLcbPair(v12);
                     v69 = *((_DWORD *)v12 + 8);
                     v261 = v69;
                     if ( v68 )
@@ -1869,7 +1869,7 @@ LABEL_905:
                   BYTE1(v218) |= 0x40u;
                   if ( (v218 & 0x10000000) == 0 )
                   {
-                    v59 = NtfsFindMatchingLcbPair(v12, 0LL);
+                    v59 = NtfsFindMatchingLcbPair(v12);
                     v240 = v59;
                     if ( v59 )
                     {

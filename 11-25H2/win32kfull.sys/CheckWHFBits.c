@@ -8,66 +8,69 @@
  *     PhkFirstValid
  */
 
-void __fastcall CheckWHFBits(struct tagTHREADINFO *a1, int a2)
+void __fastcall CheckWHFBits(PRKPROCESS **a1, __int64 a2)
 {
-  int v4; // r15d
-  BOOL v5; // esi
+  unsigned int v2; // r14d
+  __int64 v4; // rdx
+  int v5; // r15d
+  BOOL v6; // esi
   __int64 Valid; // rax
   __int64 CurrentProcessWin32Process; // rax
-  PRKPROCESS *v8; // rcx
-  int v9; // edx
-  PERESOURCE v10; // [rsp+70h] [rbp+18h] BYREF
-  int v11; // [rsp+78h] [rbp+20h]
+  PRKPROCESS *v9; // rcx
+  int v10; // edx
+  PERESOURCE v11; // [rsp+70h] [rbp+18h] BYREF
+  int v12; // [rsp+78h] [rbp+20h]
 
-  v10 = *(PERESOURCE *)(W32GetUserSessionState() + 43512);
-  LockRefactorStagingAssertAny(&v10);
-  v4 = 1;
+  v2 = a2;
+  v11 = *(PERESOURCE *)(W32GetUserSessionState(a1, a2) + 43512);
+  LockRefactorStagingAssertAny(&v11, v4);
   v5 = 1;
-  LODWORD(v10) = 1;
-  Valid = PhkFirstValid((__int64)a1, a2);
+  v6 = 1;
+  LODWORD(v11) = 1;
+  Valid = PhkFirstValid((__int64)a1, v2);
   if ( Valid )
   {
     if ( (*(_DWORD *)(Valid + 64) & 1) != 0 )
     {
-      v5 = 0;
+      v6 = 0;
     }
     else
     {
-      v4 = 0;
-      v5 = PhkFirstGlobalValid((__int64)a1, a2) == 0;
+      v5 = 0;
+      v6 = PhkFirstGlobalValid((__int64)a1, v2) == 0;
     }
-    LODWORD(v10) = v5;
+    LODWORD(v11) = v6;
   }
-  if ( v4 )
+  if ( v5 )
   {
-    *((_DWORD *)a1 + 182) &= ~(1 << (a2 + 1));
-    if ( *((_QWORD *)a1 + 66) )
+    *((_DWORD *)a1 + 182) &= ~(1 << (v2 + 1));
+    if ( a1[66] )
     {
       CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
       if ( CurrentProcessWin32Process )
       {
         CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
       }
-      v8 = (PRKPROCESS *)*((_QWORD *)a1 + 58);
-      if ( v8 == (PRKPROCESS *)CurrentProcessWin32Process )
+      v9 = a1[58];
+      if ( v9 == (PRKPROCESS *)CurrentProcessWin32Process )
       {
-        v9 = 0;
+        v10 = 0;
       }
       else
       {
-        KeAttachProcess(*v8);
-        v9 = 1;
+        KeAttachProcess(*v9);
+        v10 = 1;
       }
-      v11 = v9;
-      *(_DWORD *)(*((_QWORD *)a1 + 66) + 56LL) = *((_DWORD *)a1 + 182);
-      if ( v9 )
+      v12 = v10;
+      *((_DWORD *)a1[66] + 14) = *((_DWORD *)a1 + 182);
+      if ( v10 )
       {
         KeDetachProcess();
       }
     }
   }
-  if ( v5 )
+  if ( v6 )
   {
-    *(_DWORD *)(**((_QWORD **)a1 + 64) + 16LL) &= ~(1 << (a2 + 1));
+    *((_DWORD *)*a1[64] + 4) &= ~(1 << (v2 + 1));
   }
 }

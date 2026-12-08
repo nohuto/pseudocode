@@ -55,7 +55,7 @@ LABEL_9:
   *a2 = v3;
   if ( v6 )
   {
-    MiWritePteShadow((__int64)a2, v3);
+    MiWritePteShadow((__int64)a2);
   }
   return MiUnlockProtoPoolPage(v4, v9);
 }

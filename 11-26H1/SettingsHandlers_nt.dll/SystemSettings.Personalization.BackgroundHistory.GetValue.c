@@ -18,7 +18,7 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundHistory::GetValue(
   unsigned int v5; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v2 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 256, a2);
+  v2 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 256);
   String = SystemSettings::DataModel::PropValueHelper::CreateString(v2, v3);
   v5 = String;
   if ( String >= 0 )

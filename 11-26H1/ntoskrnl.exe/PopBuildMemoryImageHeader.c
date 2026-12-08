@@ -43,9 +43,9 @@ __int64 __fastcall PopBuildMemoryImageHeader(_QWORD *MemoryMap, int a2)
   PVOID v21; // rbp
   int v22; // ecx
   int IsEnabledNoReportingNoInline; // eax
-  unsigned int v24; // edx
+  int v24; // ecx
   int v25; // edx
-  __int64 v26; // rcx
+  unsigned int v26; // ecx
 
   if ( a2 )
   {
@@ -141,15 +141,14 @@ LABEL_14:
     }
     IsEnabledNoReportingNoInline = Feature_SrtmAntiRollback__private_IsEnabledNoReportingNoInline();
     v24 = *(_DWORD *)(v3 + 1148);
-    v26 = v24;
     v25 = v24 | 0x800;
-    LODWORD(v26) = v26 & 0xFFFFF7FF;
+    v26 = v24 & 0xFFFFF7FF;
     if ( !IsEnabledNoReportingNoInline )
     {
       v25 = v26;
     }
     *(_DWORD *)(v3 + 1148) = v25;
-    if ( (unsigned int)Feature_PlutonIntelDynamicUpgrade__private_IsEnabledDeviceUsageNoInline(v26) )
+    if ( (unsigned int)Feature_PlutonIntelDynamicUpgrade__private_IsEnabledDeviceUsageNoInline() )
     {
       *(_DWORD *)(v3 + 1148) |= 0x80000u;
     }

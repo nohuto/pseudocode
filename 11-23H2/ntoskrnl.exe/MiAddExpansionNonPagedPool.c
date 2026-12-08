@@ -35,7 +35,7 @@ void __fastcall MiAddExpansionNonPagedPool(__int64 a1, __int64 a2)
 
   if ( a2 )
   {
-    v2 = MiSwizzleInvalidPte(128LL, a2, a1);
+    v2 = MiSwizzleInvalidPte(128LL);
     v4 = 48 * v3 - 0x220000000000LL;
     v6 = 0LL;
     v7 = v4 + 48 * v5;

@@ -11,33 +11,33 @@
  *     WPP_SF_q
  */
 
-__int64 __fastcall RaUnitClearUnresponsiveAttribute(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall RaUnitClearUnresponsiveAttribute(__int64 a1)
 {
-  bool v3; // zf
-  __int64 v5; // r14
+  bool v1; // zf
+  __int64 v3; // r14
   char IsUnitControlSupported; // al
-  __int64 v7; // rcx
-  __int64 v8; // rdx
-  _OWORD v10[2]; // [rsp+70h] [rbp+7h] BYREF
-  __int128 v11; // [rsp+90h] [rbp+27h]
-  __int64 v12; // [rsp+A0h] [rbp+37h]
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  _OWORD v8[2]; // [rsp+70h] [rbp+7h] BYREF
+  __int128 v9; // [rsp+90h] [rbp+27h]
+  __int64 v10; // [rsp+A0h] [rbp+37h]
 
-  v3 = (*(_BYTE *)(a1 + 506) & 2) == 0;
-  memset(v10, 0, sizeof(v10));
-  v12 = 0LL;
-  v11 = 0LL;
-  if ( !v3 )
+  v1 = (*(_BYTE *)(a1 + 506) & 2) == 0;
+  memset(v8, 0, sizeof(v8));
+  v10 = 0LL;
+  v9 = 0LL;
+  if ( !v1 )
   {
-    v5 = a1 + 24;
+    v3 = a1 + 24;
     if ( (byte_140176514 & 4) != 0 )
     {
       McTemplateK0zqjuuujsssq_EtwWriteTransfer(
         *(_DWORD *)(a1 + 104) >> 8,
         &EventUnitResponsive,
         a1 + 242,
-        *(const wchar_t **)(*(_QWORD *)v5 + 4720LL),
-        *(_DWORD *)(*(_QWORD *)v5 + 56LL),
-        *(_QWORD *)v5 + 5064LL,
+        *(const wchar_t **)(*(_QWORD *)v3 + 4720LL),
+        *(_DWORD *)(*(_QWORD *)v3 + 56LL),
+        *(_QWORD *)v3 + 5064LL,
         *(_DWORD *)(a1 + 104),
         BYTE1(*(_DWORD *)(a1 + 104)),
         BYTE2(*(_DWORD *)(a1 + 104)),
@@ -47,7 +47,7 @@ __int64 __fastcall RaUnitClearUnresponsiveAttribute(__int64 a1, __int64 a2, __in
         (const char *)(a1 + 242),
         4);
     }
-    StorpTelemetryMarkUnitResponsive(a1, a2, a3);
+    StorpTelemetryMarkUnitResponsive(a1);
     *(_BYTE *)(a1 + 506) &= ~2u;
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0
@@ -55,30 +55,30 @@ __int64 __fastcall RaUnitClearUnresponsiveAttribute(__int64 a1, __int64 a2, __in
     {
       WPP_SF_q(WPP_GLOBAL_Control->Logger, 0x33u, (__int64)&WPP_fbfa966872c83051eb8421b120ec15cd_Traceguids, a1);
     }
-    if ( (*(_BYTE *)(*(_QWORD *)v5 + 112LL) & 2) != 0 )
+    if ( (*(_BYTE *)(*(_QWORD *)v3 + 112LL) & 2) != 0 )
     {
       IsUnitControlSupported = RaidIsUnitControlSupported(a1, 31);
-      v7 = 0LL;
+      v5 = 0LL;
       if ( IsUnitControlSupported )
       {
-        v8 = *(_QWORD *)v5;
-        *(_QWORD *)&v10[0] = 0x3800000038LL;
-        DWORD2(v10[0]) = 1;
-        BYTE12(v10[0]) = 1;
-        WORD4(v11) = 1;
-        HIDWORD(v11) = 4;
-        WORD5(v11) = *(_WORD *)(v8 + 56);
-        LOWORD(v12) = *(_WORD *)(a1 + 104);
-        BYTE2(v12) = *(_BYTE *)(a1 + 106);
-        if ( *(_DWORD *)v8 == 1094997074 )
+        v6 = *(_QWORD *)v3;
+        *(_QWORD *)&v8[0] = 0x3800000038LL;
+        DWORD2(v8[0]) = 1;
+        BYTE12(v8[0]) = 1;
+        WORD4(v9) = 1;
+        HIDWORD(v9) = 4;
+        WORD5(v9) = *(_WORD *)(v6 + 56);
+        LOWORD(v10) = *(_WORD *)(a1 + 104);
+        BYTE2(v10) = *(_BYTE *)(a1 + 106);
+        if ( *(_DWORD *)v6 == 1094997074 )
         {
-          v7 = v8 + 376;
+          v5 = v6 + 376;
         }
-        else if ( *(_DWORD *)v8 == 1314275652 )
+        else if ( *(_DWORD *)v6 == 1314275652 )
         {
-          v7 = v8 + 168;
+          v5 = v6 + 168;
         }
-        RaCallMiniportUnitControl(v7, 31LL, (__int64)v10);
+        RaCallMiniportUnitControl(v5, 31LL, (__int64)v8);
       }
     }
   }

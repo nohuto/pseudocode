@@ -1110,7 +1110,7 @@ CreateNewEventEntry	0x55FD8	.text	CreateNewEventEntry.c	6ef50325d923c20c
 DestroyEventEntry	0x56218	.text	DestroyEventEntry.c	8a3b05766e7f63f9
 EnableFlushTimer	0x56240	.text	EnableFlushTimer.c	cf9894f3584835d7
 InsertEventEntryInLookUpTable	0x5629C	.text	InsertEventEntryInLookUpTable.c	bac7b67f10045875
-MicrosoftTelemetryAssertTriggeredNoArgsKM	0x56600	.text	MicrosoftTelemetryAssertTriggeredNoArgsKM.c	e26ac68841ccf916
+MicrosoftTelemetryAssertTriggeredNoArgsKM	0x56600	.text	MicrosoftTelemetryAssertTriggeredNoArgsKM.c	7dd14e2c425a45f0
 MicrosoftTelemetryAssertTriggeredWorker	0x56630	.text	MicrosoftTelemetryAssertTriggeredWorker.c	62014cb6f74151f6
 TakeTelemetryAssertsLock	0x56B30	.text	TakeTelemetryAssertsLock.c	51be4260f16f908b
 ??0DXGK_LOG@@QEAA@XZ	0x56B6C	.text	DXGK_LOG.DXGK_LOG.c	e86205eacbcdb73a

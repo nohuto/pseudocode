@@ -84,7 +84,7 @@ __int64 __fastcall RaUnitDeviceControlIrp(__int64 a1, __int64 a2)
   unsigned __int8 v7; // r12
   unsigned __int64 v8; // rax
   __int64 v9; // rcx
-  __int64 v10; // r8
+  unsigned __int64 v10; // r8
   signed __int32 v11; // eax
   signed __int32 v12; // ett
   unsigned int inserted; // r14d
@@ -1248,7 +1248,7 @@ LABEL_523:
                 }
                 goto LABEL_596;
               case 0x2DE814u:
-                InfoIoctl = RaUnitSetQOSIoctl(a1, a2, v10);
+                InfoIoctl = RaUnitSetQOSIoctl(a1, a2);
                 goto LABEL_82;
             }
           }

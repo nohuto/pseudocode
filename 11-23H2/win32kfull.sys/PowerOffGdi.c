@@ -19,7 +19,7 @@ __int64 PowerOffGdi()
   __int64 v6; // rdx
   __int64 v7; // rcx
   __int64 v8; // r8
-  unsigned __int64 v9; // rcx
+  struct tagWND *v9; // rcx
 
   TransitionCursorSuppressionState(2LL, 0LL);
   MDEVPowerState = DrvQueryMDEVPowerState(*(_QWORD *)(gpDispInfo + 16LL));
@@ -44,10 +44,10 @@ __int64 PowerOffGdi()
         result = *(_QWORD *)(result + 8);
         if ( result )
         {
-          v9 = *(_QWORD *)(result + 168);
+          v9 = *(struct tagWND **)(result + 168);
           if ( v9 )
           {
-            return PostMessage(v9, 536LL, 0xCuLL, 0LL);
+            return PostMessage(v9, 0x218u, 0xCuLL, 0LL);
           }
         }
       }

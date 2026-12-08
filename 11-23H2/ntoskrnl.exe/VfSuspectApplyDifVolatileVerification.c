@@ -29,7 +29,7 @@ __int64 __fastcall VfSuspectApplyDifVolatileVerification(__int64 a1, unsigned __
       if ( VfDifCallbackReplacementRequested() && (v5 = VfTargetReplaceIoCallbacks(v2), v5 < 0) )
       {
         VfThunkApplyPristineToAllSession(a1);
-        VfTargetDriversDisableVerifier(a1);
+        VfTargetDriversDisableVerifier();
       }
       else
       {

@@ -95,7 +95,7 @@ NTSTATUS NtSetEaFile(HANDLE FileHandle, PIO_STATUS_BLOCK IoStatusBlock, PVOID Bu
       v14 = KeGetCurrentThread();
       --v14->KernelApcDisable;
       v15 = (volatile __int32 *)SiloContext;
-      v16 = (char *)KeAbPreAcquire((__int64)SiloContext + 128, 0LL, 0LL);
+      v16 = (char *)KeAbPreAcquire((__int64)SiloContext + 128, 0LL);
       v31[0] = 0;
       if ( _InterlockedExchange(v15 + 29, 1) )
       {

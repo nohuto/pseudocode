@@ -31,7 +31,6 @@ __int64 __fastcall WfpAleCompleteOperation(__int64 a1, __int64 a2)
   __int64 v13; // rcx
   KIRQL v14; // bl
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v15; // rbp
-  __int64 v16; // rdx
   __int64 Signature; // rcx
   _BYTE Source2[80]; // [rsp+30h] [rbp-88h] BYREF
 
@@ -82,7 +81,7 @@ __int64 __fastcall WfpAleCompleteOperation(__int64 a1, __int64 a2)
                 v6[40] = v15[37].Signature;
                 _InterlockedIncrement(&gAleASyncCount);
               }
-              TcpDereferenceTcb((__int64)v15, v16);
+              TcpDereferenceTcb((__int64)v15);
             }
           }
         }

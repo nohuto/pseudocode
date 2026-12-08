@@ -15,27 +15,18 @@ char __fastcall TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNee
         _DWORD *a1,
         _DWORD *a2)
 {
-  bool IsEmpty; // al
-  _DWORD *v3; // r8
-  _DWORD *v4; // r9
-  __int64 v5; // rdx
-  char v6; // dl
-  _DWORD *v7; // r8
+  _DWORD *v2; // r8
+  _DWORD *v3; // r9
+  char v4; // dl
+  _DWORD *v5; // r8
 
-  if ( *a1 == *a2 && a1[1] == a2[1] && a1[2] == a2[2] && a1[3] == a2[3] )
+  if ( *a1 == *a2 && a1[1] == a2[1] && a1[2] == a2[2] && a1[3] == a2[3]
+    || TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(a1)
+    && TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(v2)
+    || TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsInfinite(v3)
+    && TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsInfinite(v5) )
   {
     return 1;
   }
-  IsEmpty = TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(a1, a2, a2, a1);
-  LOBYTE(v5) = 0;
-  if ( IsEmpty && TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(v3, v5) )
-  {
-    return 1;
-  }
-  if ( TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsInfinite(v4)
-    && TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsInfinite(v7) )
-  {
-    return 1;
-  }
-  return v6;
+  return v4;
 }

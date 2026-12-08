@@ -20,7 +20,7 @@ LONG __fastcall MiFinishResume(unsigned int a1)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v3 = KeAbPreAcquire((__int64)&qword_140E301C8, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&qword_140E301C8, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E301C8, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E301C8, 0, v3, (__int64)&qword_140E301C8);

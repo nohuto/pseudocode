@@ -96,7 +96,7 @@ BOOLEAN __fastcall PciEtwLogDevicePnpRequirement(__int64 a1, _IO_RESOURCE_DESCRI
                 v8 = a1;
                 if ( v10 )
                 {
-                  ExpressDetermineSlotNumber(v10, (_DWORD *)&v24[0].Ptr + 1, a1, 1114202960LL);
+                  ExpressDetermineSlotNumber(v10, (_DWORD *)&v24[0].Ptr + 1);
                 }
                 break;
               case 0x42696350:

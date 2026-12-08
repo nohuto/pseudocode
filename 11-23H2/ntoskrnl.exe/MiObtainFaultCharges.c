@@ -18,14 +18,14 @@
  *     MiReturnFaultCharges
  */
 
-unsigned __int64 __fastcall MiObtainFaultCharges(void *a1, unsigned __int64 a2, char a3, __int64 a4)
+unsigned __int64 __fastcall MiObtainFaultCharges(void *a1, unsigned __int64 a2, char a3)
 {
   struct _KPRCB *CurrentPrcb; // r8
   unsigned __int64 CachedResidentAvailable; // rdx
-  bool v9; // zf
-  unsigned __int32 v10; // eax
-  unsigned __int64 v11; // rbx
-  __int64 v13; // r8
+  bool v8; // zf
+  unsigned __int32 v9; // eax
+  unsigned __int64 v10; // rbx
+  __int64 v12; // r8
 
   do
   {
@@ -41,26 +41,26 @@ unsigned __int64 __fastcall MiObtainFaultCharges(void *a1, unsigned __int64 a2, 
           {
             break;
           }
-          v10 = _InterlockedCompareExchange(
-                  (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
-                  CachedResidentAvailable - a2,
-                  CachedResidentAvailable);
-          v9 = (_DWORD)CachedResidentAvailable == v10;
-          LODWORD(CachedResidentAvailable) = v10;
-          if ( v9 )
+          v9 = _InterlockedCompareExchange(
+                 (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
+                 CachedResidentAvailable - a2,
+                 CachedResidentAvailable);
+          v8 = (_DWORD)CachedResidentAvailable == v9;
+          LODWORD(CachedResidentAvailable) = v9;
+          if ( v8 )
           {
             goto LABEL_5;
           }
         }
-        while ( a2 <= v10 );
+        while ( a2 <= v9 );
       }
     }
-    v13 = 1LL;
+    v12 = 1LL;
     if ( a2 != 1 )
     {
-      v13 = 1024LL;
+      v12 = 1024LL;
     }
-    if ( (unsigned int)MiChargePartitionResidentAvailable((__int64)a1, a2, v13) )
+    if ( (unsigned int)MiChargePartitionResidentAvailable((__int64)a1, a2, v12) )
     {
       break;
     }
@@ -81,23 +81,23 @@ LABEL_5:
   {
     return a2;
   }
-  v11 = a2;
-  while ( !(unsigned int)MiChargeCommit((__int64)a1, v11, 1uLL, a4) )
+  v10 = a2;
+  while ( !(unsigned int)MiChargeCommit((__int64)a1, v10, 1) )
   {
-    v11 >>= 1;
-    if ( !v11 )
+    v10 >>= 1;
+    if ( !v10 )
     {
       if ( (a3 & 2) != 0 )
       {
-        v11 = 1LL;
-        MiChargeCommit((__int64)a1, 1uLL, 4uLL, a4);
+        v10 = 1LL;
+        MiChargeCommit((__int64)a1, 1uLL, 4);
       }
       break;
     }
   }
-  if ( v11 != a2 )
+  if ( v10 != a2 )
   {
-    MiReturnFaultCharges((__int64)a1, a2 - v11, 0LL);
+    MiReturnFaultCharges((__int64)a1, a2 - v10, 0);
   }
-  return v11;
+  return v10;
 }

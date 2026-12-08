@@ -22,26 +22,22 @@ unsigned __int64 __fastcall QimInspectBindEndpoint(__int64 a1, __int16 a2, __int
   __int64 v9; // rax
   __int64 v10; // rbx
   __int64 v11; // rdi
-  __int64 v12; // rdx
-  __int64 v13; // rdx
-  __int64 v14; // rdx
-  __int64 v15; // rdx
-  __int64 v16; // [rsp+20h] [rbp-69h] BYREF
-  __int128 v17; // [rsp+28h] [rbp-61h] BYREF
-  __int128 v18; // [rsp+38h] [rbp-51h]
+  __int64 v12; // [rsp+20h] [rbp-69h] BYREF
+  __int128 v13; // [rsp+28h] [rbp-61h] BYREF
+  __int128 v14; // [rsp+38h] [rbp-51h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-41h] BYREF
-  _QWORD v20[16]; // [rsp+60h] [rbp-29h] BYREF
-  __int64 v21; // [rsp+F0h] [rbp+67h] BYREF
-  __int64 v22; // [rsp+108h] [rbp+7Fh] BYREF
+  _QWORD v16[16]; // [rsp+60h] [rbp-29h] BYREF
+  __int64 v17; // [rsp+F0h] [rbp+67h] BYREF
+  __int64 v18; // [rsp+108h] [rbp+7Fh] BYREF
 
-  v16 = 0LL;
-  v22 = 0LL;
-  memset(&LockHandle, 0, sizeof(LockHandle));
-  result = (unsigned __int64)memset(v20, 0, 0x48uLL);
-  v7 = *(_DWORD *)(a1 + 648);
-  v21 = 0LL;
-  v17 = 0LL;
+  v12 = 0LL;
   v18 = 0LL;
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  result = (unsigned __int64)memset(v16, 0, 0x48uLL);
+  v7 = *(_DWORD *)(a1 + 648);
+  v17 = 0LL;
+  v13 = 0LL;
+  v14 = 0LL;
   if ( (v7 & 2) != 0 )
   {
     v8 = 8;
@@ -60,8 +56,8 @@ unsigned __int64 __fastcall QimInspectBindEndpoint(__int64 a1, __int16 a2, __int
         v11 = *(_QWORD *)(v9 + 16);
         QimClearEQoSProfileFromQimContext(a1 + 632);
         KeReleaseInStackQueuedSpinLock(&LockHandle);
-        EQoSDereferenceQoSProfile(v10, v12);
-        EQoSDereferenceQoSFlow(v11, v13);
+        EQoSDereferenceQoSProfile(v10);
+        EQoSDereferenceQoSFlow(v11);
         _InterlockedAnd((volatile signed __int32 *)(a1 + 648), 0xFFFFFFF7);
       }
       _InterlockedAnd((volatile signed __int32 *)(a1 + 648), 0xFFFFFFDF);
@@ -81,22 +77,22 @@ LABEL_7:
       _InterlockedOr((volatile signed __int32 *)(a1 + 648), 0x80u);
       return result;
     }
-    QimCaptureSecurityInfoFromAleEndpoint(a1, &v16, &v22, &v21);
-    v20[8] = v21;
-    LOWORD(v20[0]) = 71;
+    QimCaptureSecurityInfoFromAleEndpoint(a1, &v12, &v18, &v17);
+    v16[8] = v17;
+    LOWORD(v16[0]) = 71;
     if ( a2 )
     {
-      WORD2(v20[2]) = a2;
-      LOWORD(v20[0]) = 199;
+      WORD2(v16[2]) = a2;
+      LOWORD(v16[0]) = 199;
     }
-    v20[6] = v22;
-    v20[7] = v16;
-    HIWORD(v20[2]) = a3;
-    HIDWORD(v20[3]) = 17;
-    EQoSPolicyUDPPartialMatch((__int64)v20, 0, (__int64)&v17);
-    if ( (v17 & 3) != 0 )
+    v16[6] = v18;
+    v16[7] = v12;
+    HIWORD(v16[2]) = a3;
+    HIDWORD(v16[3]) = 17;
+    EQoSPolicyUDPPartialMatch((__int64)v16, 0, (__int64)&v13);
+    if ( (v13 & 3) != 0 )
     {
-      if ( (v17 & 2) != 0 )
+      if ( (v13 & 2) != 0 )
       {
         v8 = 32;
         goto LABEL_16;
@@ -106,18 +102,18 @@ LABEL_7:
       {
         ;
       }
-      if ( QimAttachEQoSProfileToQimContext(a1 + 632, *((__int64 *)&v17 + 1), v18) )
+      if ( QimAttachEQoSProfileToQimContext(a1 + 632, *((__int64 *)&v13 + 1), v14) )
       {
         KeReleaseInStackQueuedSpinLock(&LockHandle);
 LABEL_16:
         _InterlockedOr((volatile signed __int32 *)(a1 + 648), v8);
-        result = DWORD2(v18);
-        *(_DWORD *)(a1 + 652) = DWORD2(v18);
+        result = DWORD2(v14);
+        *(_DWORD *)(a1 + 652) = DWORD2(v14);
         goto LABEL_7;
       }
       KeReleaseInStackQueuedSpinLock(&LockHandle);
-      EQoSDereferenceQoSProfile(*((__int64 *)&v17 + 1), v14);
-      EQoSDereferenceQoSFlow(v18, v15);
+      EQoSDereferenceQoSProfile(*((__int64 *)&v13 + 1));
+      EQoSDereferenceQoSFlow(v14);
     }
     v8 = 16;
     goto LABEL_16;

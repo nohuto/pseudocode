@@ -116,7 +116,7 @@ void __fastcall ShellWindowPos::xxxProcessPositionEvent(ShellWindowPos *this, st
           v45 = 0LL;
           ThreadLock((__int64)v10, (__int64)&v44);
           ThreadDesktopWindow = (ShellWindowManagement *)GetThreadDesktopWindow(*((struct tagTHREADINFO **)v5 + 2));
-          v36 = BuildHwndList(ThreadDesktopWindow, (const struct tagWND *)2, 0LL, 1);
+          v36 = BuildHwndList(ThreadDesktopWindow, 2, 0LL, 1);
           if ( v36 )
           {
             v40 = 0LL;

@@ -10,16 +10,15 @@
 
 __int64 __fastcall CDispBrokerRotationMgr::xxxAutoRotateScreen(CDispBrokerRotationMgr *this)
 {
-  __int64 v2; // r8
-  _BYTE v4[8]; // [rsp+30h] [rbp-38h] BYREF
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v5; // [rsp+38h] [rbp-30h] BYREF
+  _BYTE v3[8]; // [rsp+30h] [rbp-38h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v4; // [rsp+38h] [rbp-30h] BYREF
   GUID ActivityId; // [rsp+40h] [rbp-28h] BYREF
 
-  v4[0] = 0;
+  v3[0] = 0;
   ActivityId = 0LL;
   EtwActivityIdControl(3u, &ActivityId);
-  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 18LL, 0LL, (__int64)&v5, (__int64)v4);
-  CDispBrokerRotationMgr::RequestAsyncRefreshOrientation(this, v5, v2);
-  CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v4);
+  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 18LL, 0LL, (__int64)&v4, (__int64)v3);
+  CDispBrokerRotationMgr::RequestAsyncRefreshOrientation(this, v4);
+  CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v3);
   return 0LL;
 }

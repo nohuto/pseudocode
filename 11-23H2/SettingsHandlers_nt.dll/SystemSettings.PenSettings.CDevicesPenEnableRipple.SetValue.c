@@ -15,8 +15,7 @@ __int64 __fastcall SystemSettings::PenSettings::CDevicesPenEnableRipple::SetValu
   BOOL v3; // ebx
   unsigned int v4; // eax
   wil::TraceLoggingProvider *v5; // rax
-  __int64 v6; // r8
-  PenSettingsTelemetry *v7; // rcx
+  PenSettingsTelemetry *v6; // rcx
   unsigned int pvParam; // [rsp+40h] [rbp+18h] BYREF
 
   pvParam = 0;
@@ -34,10 +33,10 @@ __int64 __fastcall SystemSettings::PenSettings::CDevicesPenEnableRipple::SetValu
     pvParam = v4;
     v3 = SystemParametersInfoW(0x201Fu, 0, (PVOID)v4, 3u);
     v5 = PenSettingsTelemetry::Instance();
-    if ( wil::TraceLoggingProvider::IsEnabled_(v5, 0, v6) )
+    if ( wil::TraceLoggingProvider::IsEnabled_(v5, 0) )
     {
       PenSettingsTelemetry::Instance();
-      PenSettingsTelemetry::ShowVisualEffectsSettingChanged_(v7, a2);
+      PenSettingsTelemetry::ShowVisualEffectsSettingChanged_(v6, a2);
     }
   }
   return !v3 ? 0x80004005 : 0;

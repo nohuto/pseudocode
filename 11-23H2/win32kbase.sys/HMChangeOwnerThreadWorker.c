@@ -26,19 +26,18 @@ LONG_PTR __fastcall HMChangeOwnerThreadWorker(__int64 a1, __int64 a2)
   __int64 v9; // rcx
   HANDLE ThreadId; // rax
   unsigned __int8 v11; // cl
-  __int64 v12; // rdx
   int EtwUserHandleType; // eax
-  int v14; // r8d
+  int v13; // r8d
   LONG_PTR result; // rax
-  __int64 v16; // rcx
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  __int64 *v20; // rsi
-  __int64 v21; // rcx
-  __int64 v22; // rdx
-  __int64 v23; // rax
-  __int64 v24; // rsi
+  __int64 v15; // rcx
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // r8
+  __int64 *v19; // rsi
+  __int64 v20; // rcx
+  __int64 v21; // rdx
+  __int64 v22; // rax
+  __int64 v23; // rsi
   __int64 CurrentProcessWin32Process; // rax
 
   v2 = *(_QWORD *)(a1 + 16);
@@ -56,12 +55,12 @@ LONG_PTR __fastcall HMChangeOwnerThreadWorker(__int64 a1, __int64 a2)
   ThreadId = PsGetThreadId(*(PETHREAD *)a2);
   v11 = v7[24];
   *((_QWORD *)v7 + 1) = ThreadId;
-  EtwUserHandleType = GetEtwUserHandleType(v11, v12, (unsigned int)ThreadId & 0xFFFFFFFC);
-  EtwTraceUserUpdateHandleOwner(*(_QWORD *)v4[v8], EtwUserHandleType, v14);
+  EtwUserHandleType = GetEtwUserHandleType(v11);
+  EtwTraceUserUpdateHandleOwner(*(_QWORD *)v4[v8], EtwUserHandleType, v13);
   *(_QWORD *)(a1 + 16) = v4[v8 + 1];
   result = v4[v8 + 1];
   ++*(_DWORD *)(*(_QWORD *)(result + 432) + 68LL);
-  v16 = (unsigned int)(unsigned __int8)v7[24] - 1;
+  v15 = (unsigned int)(unsigned __int8)v7[24] - 1;
   if ( v7[24] == 1 )
   {
     ++*(_DWORD *)(a2 + 912);
@@ -81,7 +80,7 @@ LONG_PTR __fastcall HMChangeOwnerThreadWorker(__int64 a1, __int64 a2)
       {
         --*(_DWORD *)(v2 + 920);
         if ( !gbInDestroyHandleTableObjects
-          && !IS_USERCRIT_OWNED_EXCLUSIVE(v16)
+          && !IS_USERCRIT_OWNED_EXCLUSIVE(v15)
           && (!IS_USERCRIT_OWNED_AT_ALL()
            || !tagDomLock::IsLockedExclusive(&gDomainHandleManagerLock)
            && !tagDomLock::IsLockedShared(&gDomainHandleManagerLock)) )
@@ -106,52 +105,52 @@ LONG_PTR __fastcall HMChangeOwnerThreadWorker(__int64 a1, __int64 a2)
     if ( *(_QWORD *)(a2 + 432) != result )
     {
       if ( (int)IsGetClassPtrSupported() < 0
-        || ((v19 = hModuleWin,
-             v17 = *(_QWORD *)(a2 + 432),
-             v18 = **(unsigned __int16 **)(*(_QWORD *)(a1 + 136) + 8LL),
+        || ((v18 = hModuleWin,
+             v16 = *(_QWORD *)(a2 + 432),
+             v17 = **(unsigned __int16 **)(*(_QWORD *)(a1 + 136) + 8LL),
              !qword_1C028DC30)
-          ? (v20 = 0LL)
-          : (v20 = (__int64 *)qword_1C028DC30(v18, v17, hModuleWin)),
-            !v20) )
+          ? (v19 = 0LL)
+          : (v19 = (__int64 *)qword_1C028DC30(v17, v16, hModuleWin)),
+            !v19) )
       {
-        v23 = *(_QWORD *)(a1 + 24);
-        if ( v23 )
+        v22 = *(_QWORD *)(a1 + 24);
+        if ( v22 )
         {
-          v24 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v23 + 40) + 56LL) + 16LL) + 432LL);
+          v23 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v22 + 40) + 56LL) + 16LL) + 432LL);
         }
         else
         {
-          CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v18, v17, v19);
-          v24 = CurrentProcessWin32Process;
+          CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v17, v16, v18);
+          v23 = CurrentProcessWin32Process;
           if ( CurrentProcessWin32Process )
           {
-            v24 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
+            v23 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process;
           }
         }
         if ( (int)IsGetClassPtrSupported() >= 0 && qword_1C028DC30 )
         {
-          v20 = (__int64 *)qword_1C028DC30(*((unsigned __int16 *)gpsi + 455), v24, hModuleWin);
+          v19 = (__int64 *)qword_1C028DC30(*((unsigned __int16 *)gpsi + 455), v23, hModuleWin);
         }
         else
         {
-          v20 = 0LL;
+          v19 = 0LL;
         }
       }
       if ( qword_1C028DC38 && (int)qword_1C028DC38() >= 0 && qword_1C028DC40 )
       {
         qword_1C028DC40(*(_QWORD *)(v2 + 432), a1);
       }
-      v21 = *v20;
-      if ( *v20 )
+      v20 = *v19;
+      if ( *v19 )
       {
-        v22 = *(_QWORD *)(v21 + 16);
+        v21 = *(_QWORD *)(v20 + 16);
       }
       else
       {
-        v22 = 0LL;
+        v21 = 0LL;
       }
-      *(_QWORD *)(*(_QWORD *)(a1 + 40) + 128LL) = v22;
-      *(_QWORD *)(a1 + 136) = v21;
+      *(_QWORD *)(*(_QWORD *)(a1 + 40) + 128LL) = v21;
+      *(_QWORD *)(a1 + 136) = v20;
       result = (LONG_PTR)qword_1C028DC48;
       if ( qword_1C028DC48 )
       {

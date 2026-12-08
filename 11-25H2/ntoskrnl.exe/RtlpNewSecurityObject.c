@@ -452,11 +452,11 @@ __int64 __fastcall RtlpNewSecurityObject(
     if ( !Pool2 )
     {
       ExReleaseResourceLite(*((PERESOURCE *)SubjectSecurityContext->PrimaryToken + 6));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       if ( SubjectSecurityContext->ClientToken )
       {
         ExReleaseResourceLite(*((PERESOURCE *)SubjectSecurityContext->ClientToken + 6));
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
       }
       return 3221225626LL;
     }
@@ -517,11 +517,11 @@ __int64 __fastcall RtlpNewSecurityObject(
       v247 = 0LL;
     }
     ExReleaseResourceLite(*((PERESOURCE *)SubjectSecurityContext->PrimaryToken + 6));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( SubjectSecurityContext->ClientToken )
     {
       ExReleaseResourceLite(*((PERESOURCE *)SubjectSecurityContext->ClientToken + 6));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
     }
     v17 = (char *)v244;
     v11 = v236;

@@ -52,11 +52,8 @@ void __fastcall MiRestoreTransitionPte(ULONG_PTR BugCheckParameter2, char a2)
   __int64 TopLevelPfn; // rax
   unsigned __int64 v19; // rdx
   bool v20; // zf
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  unsigned __int64 v24; // rbx
-  unsigned __int64 v25; // rax
+  unsigned __int64 v21; // rbx
+  unsigned __int64 v22; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-48h] BYREF
 
   v2 = *(_QWORD *)(BugCheckParameter2 + 40) >> 53;
@@ -153,11 +150,11 @@ LABEL_8:
   *v4 = v11;
   if ( v13 )
   {
-    MiWritePteShadow((__int64)v4, v11);
+    MiWritePteShadow((__int64)v4);
   }
   if ( v12 )
   {
-    MiUnmapPageInHyperSpaceWorker((unsigned __int64)v4, 0x11u, 0x80000000LL);
+    MiUnmapPageInHyperSpaceWorker((unsigned __int64)v4, 0x11u);
   }
   if ( *(__int64 *)(BugCheckParameter2 + 40) < 0 )
   {
@@ -193,43 +190,42 @@ LABEL_8:
       if ( ListEntry )
       {
         KeAcquireInStackQueuedSpinLockAtDpcLevel(&SpinLock, &LockHandle);
-        v24 = (unsigned __int64)ListEntry;
+        v21 = (unsigned __int64)ListEntry;
         if ( !ListEntry )
         {
           goto LABEL_53;
         }
-        v21 = 4095LL;
-        v25 = (__int64)ListEntry[2].Next & 0xFFF;
-        if ( v25 )
+        v22 = (__int64)ListEntry[2].Next & 0xFFF;
+        if ( v22 )
         {
           ListEntry[2].Next->Next = (_SLIST_ENTRY *)(0xAAAAAAAAAAAAAAABuLL
                                                    * ((__int64)(BugCheckParameter2 + 0x220000000000LL) >> 4));
-          *(_QWORD *)(v24 + 32) += 8LL;
-          v25 = *(_QWORD *)(v24 + 32) & 0xFFFLL;
+          *(_QWORD *)(v21 + 32) += 8LL;
+          v22 = *(_QWORD *)(v21 + 32) & 0xFFFLL;
         }
-        if ( v25 < 0xC00 )
+        if ( v22 < 0xC00 )
         {
-          if ( v25 )
+          if ( v22 )
           {
-            v24 = 0LL;
+            v21 = 0LL;
           }
           else
           {
-            *(_QWORD *)(v24 + 24) = SharedUserData.TickCountQuad;
+            *(_QWORD *)(v21 + 24) = SharedUserData.TickCountQuad;
           }
         }
         else
         {
 LABEL_53:
-          v24 = (unsigned int)dword_140C680A8;
+          v21 = (unsigned int)dword_140C680A8;
         }
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v21, v22, v23);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
       }
       else
       {
-        v24 = (unsigned int)dword_140C680A8;
+        v21 = (unsigned int)dword_140C680A8;
       }
-      if ( v24 )
+      if ( v21 )
       {
         KiInsertQueueDpc((ULONG_PTR)&dword_140C68360, 0LL, 0LL, 0LL, 0);
       }

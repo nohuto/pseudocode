@@ -319,7 +319,7 @@ __int64 __fastcall RIMOnAsyncWorkItemNotification(char *a1)
               }
               else
               {
-                ApiSetPostPointerDeviceOutOfRangeMessage(v42, 480LL);
+                ApiSetPostPointerDeviceOutOfRangeMessage(v42);
               }
               break;
             case 5:

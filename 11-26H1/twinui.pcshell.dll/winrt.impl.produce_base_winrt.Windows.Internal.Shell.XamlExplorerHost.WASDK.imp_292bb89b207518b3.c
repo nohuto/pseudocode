@@ -9,25 +9,20 @@
  */
 
 __int64 __fastcall winrt::impl::produce_base<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::IXamlApplication_WASDK,void>::Release(
-        unsigned __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        unsigned __int64 a1)
 {
-  _QWORD *v3; // rbx
-  unsigned int v4; // edi
+  _QWORD *v1; // rbx
+  unsigned int v2; // edi
 
-  v3 = (_QWORD *)((a1 - 24) & ((unsigned __int128)-(__int128)a1 >> 64));
-  v4 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::XamlApplication_WASDK,winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider,winrt::composing,winrt::Microsoft::UI::Xaml::IApplicationOverrides>::subtract_final_reference(
-         (__int64)v3,
-         a2,
-         a3);
-  if ( !v4 )
+  v1 = (_QWORD *)((a1 - 24) & ((unsigned __int128)-(__int128)a1 >> 64));
+  v2 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::XamlApplication_WASDK,winrt::Microsoft::UI::Xaml::Markup::IXamlMetadataProvider,winrt::composing,winrt::Microsoft::UI::Xaml::IApplicationOverrides>::subtract_final_reference((__int64)v1);
+  if ( !v2 )
   {
-    std::_Atomic_storage<unsigned __int64,8>::store(v3 + 2);
-    if ( v3 )
+    std::_Atomic_storage<unsigned __int64,8>::store(v1 + 2);
+    if ( v1 )
     {
-      (*(void (__fastcall **)(_QWORD *, __int64))(*v3 + 8LL))(v3, 1LL);
+      (*(void (__fastcall **)(_QWORD *, __int64))(*v1 + 8LL))(v1, 1LL);
     }
   }
-  return v4;
+  return v2;
 }

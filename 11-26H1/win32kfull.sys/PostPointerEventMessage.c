@@ -13,102 +13,101 @@
  *     W32GetCurrentWin32kSessionId
  */
 
-__int64 __fastcall PostPointerEventMessage(__int64 a1, unsigned int a2, __int64 a3, unsigned int a4)
+__int64 __fastcall PostPointerEventMessage(__int64 a1, __int64 a2, __int64 a3, unsigned int a4)
 {
-  __int64 v5; // r15
+  unsigned int v6; // r13d
   __int64 result; // rax
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // r8
-  _QWORD *v12; // r12
-  _QWORD *v13; // rdi
-  struct tagWND *v14; // rbx
-  const struct tagTHREADINFO *v15; // rsi
-  _DWORD *v16; // rbx
+  _QWORD *v11; // r12
+  _QWORD *v12; // rdi
+  struct tagWND *v13; // rbx
+  const struct tagTHREADINFO *v14; // rsi
+  _DWORD *v15; // rbx
   int CurrentWin32kSessionId; // eax
-  __int64 v18; // [rsp+88h] [rbp+17h] BYREF
-  __int64 v19; // [rsp+90h] [rbp+1Fh] BYREF
-  InputTransform *v20; // [rsp+98h] [rbp+27h] BYREF
-  struct tagQ *v21; // [rsp+A0h] [rbp+2Fh] BYREF
+  __int64 v17; // [rsp+88h] [rbp+17h] BYREF
+  __int64 v18; // [rsp+90h] [rbp+1Fh] BYREF
+  InputTransform *v19; // [rsp+98h] [rbp+27h] BYREF
+  struct tagQ *v20; // [rsp+A0h] [rbp+2Fh] BYREF
 
-  v5 = a3;
-  result = W32GetUserSessionState(a1, a2, a3);
-  v12 = (_QWORD *)(result + 17744);
-  v13 = *(_QWORD **)(result + 17744);
+  v6 = a2;
+  result = W32GetUserSessionState(a1, a2);
+  v11 = (_QWORD *)(result + 17744);
+  v12 = *(_QWORD **)(result + 17744);
   if ( !a4 )
   {
     result = PHIDTtoPT(a1);
-    v5 = (int)result;
+    a3 = (int)result;
   }
-  if ( v13 != v12 )
+  if ( v12 != v11 )
   {
     result = a4;
     while ( 1 )
     {
-      v14 = (struct tagWND *)*(v13 - 2);
-      v15 = (const struct tagTHREADINFO *)*((_QWORD *)v14 + 2);
+      v13 = (struct tagWND *)*(v12 - 2);
+      v14 = (const struct tagTHREADINFO *)*((_QWORD *)v13 + 2);
       if ( (_DWORD)result )
       {
         break;
       }
-      if ( *((_DWORD *)v13 - 2) )
+      if ( *((_DWORD *)v12 - 2) )
       {
-        v10 = *(_QWORD *)(W32GetUserSessionState(v10, v9, v11) + 20312);
-        if ( *((_QWORD *)v15 + 61) == v10
-          && (*(_DWORD *)(a1 + 24) != 7 || ShouldReceiveTouchpadMessages(v15, *(_QWORD *)v14)) )
+        v10 = *(_QWORD *)(W32GetUserSessionState(v10, v9) + 20312);
+        if ( *((_QWORD *)v14 + 61) == v10
+          && (*(_DWORD *)(a1 + 24) != 7 || ShouldReceiveTouchpadMessages(v14, *(_QWORD *)v13)) )
         {
-          PostMessage(v14, a2, v5, *(_QWORD *)(a1 + 800));
+          PostMessage(v13, v6, a3, *(_QWORD *)(a1 + 800));
         }
         goto LABEL_22;
       }
 LABEL_23:
-      v13 = (_QWORD *)*v13;
-      if ( v13 == v12 )
+      v12 = (_QWORD *)*v12;
+      if ( v12 == v11 )
       {
         return result;
       }
     }
-    if ( a2 == 568 && (unsigned __int64)(v5 - 1) <= 1 )
+    if ( v6 == 568 && (unsigned __int64)(a3 - 1) <= 1 )
     {
-      v16 = *(_DWORD **)(*((_QWORD *)v15 + 61) + 40LL);
+      v15 = *(_DWORD **)(*((_QWORD *)v14 + 61) + 40LL);
       CurrentWin32kSessionId = W32GetCurrentWin32kSessionId();
-      LODWORD(v9) = *v16 == CurrentWin32kSessionId;
-      if ( *v16 == CurrentWin32kSessionId )
+      v9 = *v15 == CurrentWin32kSessionId;
+      if ( *v15 == CurrentWin32kSessionId )
       {
         goto LABEL_12;
       }
     }
     else
     {
-      v9 = *(_QWORD *)(W32GetUserSessionState(v10, v9, v11) + 20312);
-      if ( *((_QWORD *)v15 + 61) == v9 )
+      v9 = *(_QWORD *)(W32GetUserSessionState(v10, v9) + 20312);
+      if ( *((_QWORD *)v14 + 61) == v9 )
       {
-        LODWORD(v9) = 1;
+        v9 = 1LL;
 LABEL_12:
         if ( *(_DWORD *)(a1 + 24) == 7 )
         {
-          LODWORD(v9) = ShouldReceiveTouchpadMessages(v15, *(_QWORD *)*(v13 - 2));
+          v9 = ShouldReceiveTouchpadMessages(v14, *(_QWORD *)*(v12 - 2));
         }
         if ( (_DWORD)v9 )
         {
-          v20 = (InputTransform *)*(v13 - 2);
-          v18 = 0LL;
-          v19 = *((_QWORD *)v20 + 2);
-          v21 = *(struct tagQ **)(v19 + 464);
+          v19 = (InputTransform *)*(v12 - 2);
+          v17 = 0LL;
+          v18 = *((_QWORD *)v19 + 2);
+          v20 = *(struct tagQ **)(v18 + 464);
           if ( (unsigned int)AdjustPwndPtiPqForDelegation(
-                               (__int64 *)&v21,
                                (__int64 *)&v20,
-                               &v19,
-                               a2,
+                               (__int64 *)&v19,
+                               &v18,
+                               v6,
                                0LL,
-                               (_DWORD *)&v18 + 1,
-                               &v18) )
+                               (_DWORD *)&v17 + 1,
+                               &v17) )
           {
             PostInputMessage(
-              v21,
               v20,
-              a2,
-              v5,
+              v19,
+              v6,
+              a3,
               *(_QWORD *)(a1 + 800),
               0,
               0LL,
@@ -117,9 +116,9 @@ LABEL_12:
               0LL,
               0LL,
               0LL,
-              SHIDWORD(v18),
+              SHIDWORD(v17),
+              v17,
               v18,
-              v19,
               -1LL);
           }
         }

@@ -16,9 +16,8 @@ int __fastcall std::_Sort_unchecked<Windows::Internal::String *,std::less<void>>
         Windows::Internal::String *a1,
         Windows::Internal::String *a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   signed __int64 v5; // rax
   Windows::Internal::String *v7; // rsi
   Windows::Internal::String *i; // rdi
@@ -33,7 +32,6 @@ int __fastcall std::_Sort_unchecked<Windows::Internal::String *,std::less<void>>
   Windows::Internal::String *v18; // [rsp+38h] [rbp-20h]
   HSTRING string; // [rsp+60h] [rbp+8h] BYREF
 
-  v4 = a4;
   v5 = a2 - a1;
   v7 = a2;
   for ( i = a1; ; v5 = v7 - i )
@@ -46,16 +44,14 @@ int __fastcall std::_Sort_unchecked<Windows::Internal::String *,std::less<void>>
     {
       break;
     }
-    LOBYTE(a4) = v4;
     std::_Partition_by_median_guess_unchecked<Windows::Internal::String *,std::less<void>>(
       &v17,
       (HSTRING *)i,
-      (HSTRING *)v7,
-      a4);
+      (HSTRING *)v7);
     v9 = v17;
     v10 = v18;
     a3 = (a3 >> 2) + (a3 >> 1);
-    LOBYTE(v11) = v4;
+    LOBYTE(v11) = a4;
     if ( (__int64)(((char *)v17 - (char *)i) & 0xFFFFFFFFFFFFFFF8uLL) >= (__int64)((v7 - v18) & 0xFFFFFFFFFFFFFFF8uLL) )
     {
       std::_Sort_unchecked<Windows::Internal::String *,std::less<void>>(v18, v7, a3, v11);
@@ -76,7 +72,7 @@ int __fastcall std::_Sort_unchecked<Windows::Internal::String *,std::less<void>>
       v15 = *v14;
       *v14 = 0LL;
       string = v15;
-      LOBYTE(v16) = v4;
+      LOBYTE(v16) = a4;
       std::_Pop_heap_hole_by_index<Windows::Internal::String *,Windows::Internal::String,std::less<void>>(
         (__int64)i,
         --v13,
@@ -91,5 +87,5 @@ int __fastcall std::_Sort_unchecked<Windows::Internal::String *,std::less<void>>
     }
     while ( v13 > 0 );
   }
-  return std::_Sort_heap_unchecked<Windows::Internal::String *,std::less<void>>((HSTRING *)i, (__int64)v7, v4);
+  return std::_Sort_heap_unchecked<Windows::Internal::String *,std::less<void>>((HSTRING *)i, (__int64)v7, a4);
 }

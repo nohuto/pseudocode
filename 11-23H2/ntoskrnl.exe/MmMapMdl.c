@@ -123,7 +123,7 @@ LABEL_29:
         *(_QWORD *)v14 = v19;
         if ( v20 )
         {
-          MiWritePteShadow(v14, v19);
+          MiWritePteShadow(v14);
         }
         v14 += 8LL;
       }

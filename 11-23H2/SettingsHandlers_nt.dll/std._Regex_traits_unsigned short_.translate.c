@@ -13,29 +13,24 @@
 
 __int64 __fastcall std::_Regex_traits<unsigned short>::translate(__int64 *a1, unsigned __int16 a2)
 {
-  __int64 v2; // rcx
-  unsigned __int16 *v3; // rax
-  unsigned __int16 v4; // bx
-  unsigned __int16 v6; // [rsp+20h] [rbp-38h] BYREF
-  _BYTE v7[6]; // [rsp+22h] [rbp-36h] BYREF
-  _QWORD v8[4]; // [rsp+28h] [rbp-30h] BYREF
+  unsigned __int16 *v2; // rax
+  unsigned __int16 v3; // bx
+  _QWORD v6[4]; // [rsp+28h] [rbp-30h] BYREF
 
-  v2 = *a1;
-  v6 = a2;
-  std::collate<unsigned short>::transform(v2, (__int64)v8, (__int64)&v6, (__int64)v7);
-  if ( v8[2] == 1LL )
+  std::collate<unsigned short>::transform(*a1, (__int64)v6);
+  if ( v6[2] == 1LL )
   {
-    v3 = (unsigned __int16 *)v8;
-    if ( v8[3] >= 8uLL )
+    v2 = (unsigned __int16 *)v6;
+    if ( v6[3] >= 8uLL )
     {
-      v3 = (unsigned __int16 *)v8[0];
+      v2 = (unsigned __int16 *)v6[0];
     }
-    v4 = *v3;
+    v3 = *v2;
   }
   else
   {
-    v4 = v6;
+    v3 = a2;
   }
-  std::wstring::_Tidy_deallocate((__int64)v8);
-  return v4;
+  std::wstring::_Tidy_deallocate((__int64)v6);
+  return v3;
 }

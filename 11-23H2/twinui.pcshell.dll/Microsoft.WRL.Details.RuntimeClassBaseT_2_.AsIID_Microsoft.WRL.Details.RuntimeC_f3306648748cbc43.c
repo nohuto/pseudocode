@@ -23,7 +23,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   int CanCastTo; // ebx
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( *v5 == -62389853
       && v5[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
@@ -35,7 +35,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     }
     else
     {
-      if ( InlineIsEqualGUID(v3, &GUID_d8d60399_a0f1_f987_5551_321fd1b49864, v4 + 24) )
+      if ( InlineIsEqualGUID(v3, &GUID_d8d60399_a0f1_f987_5551_321fd1b49864) )
       {
         *v6 = v7;
         CanCastTo = 0;

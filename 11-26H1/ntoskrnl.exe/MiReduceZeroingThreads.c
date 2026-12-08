@@ -64,7 +64,7 @@ __int64 __fastcall MiReduceZeroingThreads(__int64 a1, __int64 a2, _DWORD *a3)
       {
         if ( *(_DWORD *)(*(_QWORD *)(v6 + 88) + 48 * v13 + 32)
           && *(_DWORD *)(v6 + 12) <= *(_DWORD *)(v6 + 8)
-          && (unsigned int)MiMoveZeroThreadsToOtherCores(v6, (unsigned int)v13) )
+          && (unsigned int)MiMoveZeroThreadsToOtherCores(v6) )
         {
           v12 = 1;
         }

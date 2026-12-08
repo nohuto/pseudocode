@@ -40,7 +40,7 @@ __int64 __fastcall IoWriteDeferredLiveDumpData(__int64 a1)
 
   v2 = 0LL;
   IopLiveDumpTraceInterfaceStart(1LL);
-  IopLiveDumpTraceNoArgs((__int64)LIVEDUMP_EVENT_WRITE_DEFERRED_DUMPDATA_TO_FILE_START);
+  IopLiveDumpTraceNoArgs();
   if ( *(_QWORD *)(a1 + 64) )
   {
     MillisecondCounter = IopLiveDumpGetMillisecondCounter(0);

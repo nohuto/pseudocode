@@ -13,25 +13,18 @@
  *     SeOperationAuditAlarm
  */
 
-char __fastcall ObpAuditObjectAccess(
-        __int64 a1,
-        unsigned __int64 a2,
-        __int64 *a3,
-        unsigned __int64 a4,
-        unsigned int a5)
+char __fastcall ObpAuditObjectAccess(__int64 a1, unsigned __int64 a2, __int64 *a3, unsigned __int64 a4, int a5)
 {
   _DWORD *HandleExtraInfo; // r14
   struct _KTHREAD *CurrentThread; // rbp
   char v11; // bl
   __int64 v12; // r8
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  void **v15; // rax
-  unsigned int v16; // r8d
-  void *v17; // r10
-  __int64 v18; // rcx
-  signed __int32 v20[12]; // [rsp+0h] [rbp-78h] BYREF
-  void *v21; // [rsp+30h] [rbp-48h]
+  void **v13; // rax
+  unsigned int v14; // r8d
+  void *v15; // r10
+  __int64 v16; // rcx
+  signed __int32 v18[12]; // [rsp+0h] [rbp-78h] BYREF
+  void *v19; // [rsp+30h] [rbp-48h]
 
   if ( !*(_DWORD *)(a1 + 4) )
   {
@@ -67,27 +60,26 @@ char __fastcall ObpAuditObjectAccess(
   _m_prefetchw(HandleExtraInfo);
   if ( a4 == ExGetHandlePointer(a3) )
   {
-    v14 = a5 & *HandleExtraInfo;
     if ( (a5 & *HandleExtraInfo) != 0 )
     {
       *HandleExtraInfo &= ~a5;
-      v15 = (void **)OBJECT_HEADER_TO_AUDIT_INFO(a4, v13, v14);
-      if ( v15 )
+      v13 = (void **)OBJECT_HEADER_TO_AUDIT_INFO(a4);
+      if ( v13 )
       {
-        v17 = *v15;
+        v15 = *v13;
       }
-      v21 = v17;
-      v20[8] = v16;
-      v18 = a4 >> 8;
-      LOBYTE(v18) = ObHeaderCookie ^ *(_BYTE *)(a4 + 24) ^ BYTE1(a4);
+      v19 = v15;
+      v18[8] = v14;
+      v16 = a4 >> 8;
+      LOBYTE(v16) = ObHeaderCookie ^ *(_BYTE *)(a4 + 24) ^ BYTE1(a4);
       SeOperationAuditAlarm(
-        v18,
+        v16,
         (volatile signed __int64 *)(a4 + 48),
         a2,
-        (unsigned __int16 *)(ObTypeIndexTable[(unsigned __int8)v18] + 16),
-        v16,
-        v20[10],
-        v17);
+        (unsigned __int16 *)(ObTypeIndexTable[(unsigned __int8)v16] + 16),
+        v14,
+        v18[10],
+        v15);
     }
   }
   else
@@ -95,7 +87,7 @@ char __fastcall ObpAuditObjectAccess(
     v11 = 0;
   }
   _InterlockedIncrement64(a3);
-  _InterlockedOr(v20, 0);
+  _InterlockedOr(v18, 0);
   if ( *(_QWORD *)(a1 + 48) )
   {
     ExfUnblockPushLock(a1 + 48, 0LL);

@@ -24,7 +24,7 @@ __int64 __fastcall MiSelectImageBase(__int64 a1, __int64 a2, int a3, int a4, __i
   int v8; // r10d
   __int64 v9; // r11
   __int64 v11; // rcx
-  unsigned int v12; // esi
+  int v12; // esi
   int ImageWowSubsystemIndex; // esi
   __int64 v14; // r9
   unsigned __int64 v15; // rax
@@ -175,7 +175,7 @@ LABEL_19:
       }
       goto LABEL_18;
     }
-    v22 = MiSelectOverflowDllBase(a1, v17, v12);
+    v22 = MiSelectOverflowDllBase(a1, v17);
 LABEL_45:
     v6 = 1;
     goto LABEL_18;

@@ -15,7 +15,7 @@ __int64 __fastcall PspBindProcessSessionToJob(__int64 a1, __int64 a2)
   int v4; // r10d
   signed __int32 v6; // eax
 
-  SessionId = PsGetSessionId(a2, a2, a1);
+  SessionId = PsGetSessionId(a2);
   if ( v4 == SessionId )
   {
     return 0LL;

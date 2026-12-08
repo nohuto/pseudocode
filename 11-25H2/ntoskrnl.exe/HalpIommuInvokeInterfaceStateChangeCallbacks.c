@@ -29,7 +29,7 @@ __int64 __fastcall HalpIommuInvokeInterfaceStateChangeCallbacks(__int64 a1, char
   v13 = 0;
   v14 = 0;
   v5 = 0LL;
-  v6 = KeAbPreAcquire((__int64)&IommuInterfaceStateChangeCallbackPushLock, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&IommuInterfaceStateChangeCallbackPushLock, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&IommuInterfaceStateChangeCallbackPushLock, 0LL);
   v8 = v6;
   if ( v7 )

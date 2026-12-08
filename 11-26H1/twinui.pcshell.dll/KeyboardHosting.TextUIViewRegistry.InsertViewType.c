@@ -27,310 +27,305 @@ __int64 __fastcall KeyboardHosting::TextUIViewRegistry::InsertViewType(
         int a4)
 {
   unsigned int v8; // ebx
-  __int64 v9; // r9
   std::_Ref_count_base **m; // rax
-  std::_Ref_count_base *v11; // rdi
-  std::_Ref_count_base *v12; // rax
-  const struct _tlgProvider_t *v13; // rax
-  __int64 v14; // r8
+  std::_Ref_count_base *v10; // rdi
+  std::_Ref_count_base *v11; // rax
+  const struct _tlgProvider_t *v12; // rax
+  __int64 v13; // r8
+  __int64 v14; // r9
   _DWORD *n; // rax
   _BYTE *v16; // rdx
-  __int64 v17; // r9
-  std::_Ref_count_base *v18; // rdi
-  _BYTE *v19; // rdx
+  std::_Ref_count_base *v17; // rdi
+  _BYTE *v18; // rdx
   _DWORD *i; // rax
-  int *v21; // r12
-  unsigned __int64 v22; // rdi
-  int **v23; // rax
-  int *v24; // rdx
+  int *v20; // r12
+  unsigned __int64 v21; // rdi
+  int **v22; // rax
+  int *v23; // rdx
   _DWORD *j; // rcx
-  const struct _tlgProvider_t *v26; // rax
-  __int64 v27; // r8
-  __int64 v28; // r9
-  RTL_SRWLOCK **v29; // rcx
-  const struct _tlgProvider_t *v30; // rax
-  __int64 v31; // r8
-  __int64 v32; // r9
+  const struct _tlgProvider_t *v25; // rax
+  __int64 v26; // r8
+  __int64 v27; // r9
+  RTL_SRWLOCK **v28; // rcx
+  const struct _tlgProvider_t *v29; // rax
+  __int64 v30; // r8
+  __int64 v31; // r9
   int ViewInfo; // edi
-  __int64 v34; // rdx
-  __int64 v35; // r9
-  std::_Ref_count_base *v36; // rdi
-  _BYTE *v37; // rdx
+  __int64 v33; // rdx
+  std::_Ref_count_base *v34; // rdi
+  _BYTE *v35; // rdx
   _DWORD *k; // rax
-  std::_Ref_count_base *v40[2]; // [rsp+40h] [rbp-29h] BYREF
-  RTL_SRWLOCK *v41; // [rsp+50h] [rbp-19h] BYREF
-  RTL_SRWLOCK *v42; // [rsp+58h] [rbp-11h] BYREF
+  std::_Ref_count_base *v38[2]; // [rsp+40h] [rbp-29h] BYREF
+  RTL_SRWLOCK *v39; // [rsp+50h] [rbp-19h] BYREF
+  RTL_SRWLOCK *v40; // [rsp+58h] [rbp-11h] BYREF
   unsigned int PrimaryViewId; // [rsp+60h] [rbp-9h]
-  std::_Ref_count_base *v44[2]; // [rsp+68h] [rbp-1h] BYREF
-  __int128 v45; // [rsp+78h] [rbp+Fh]
-  char v46; // [rsp+88h] [rbp+1Fh]
+  std::_Ref_count_base *v42[2]; // [rsp+68h] [rbp-1h] BYREF
+  __int128 v43; // [rsp+78h] [rbp+Fh]
+  char v44; // [rsp+88h] [rbp+1Fh]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
-  RTL_SRWLOCK *v48; // [rsp+D0h] [rbp+67h] BYREF
-  int v49; // [rsp+E0h] [rbp+77h] BYREF
-  int v50; // [rsp+E8h] [rbp+7Fh] BYREF
+  RTL_SRWLOCK *v46; // [rsp+D0h] [rbp+67h] BYREF
+  int v47; // [rsp+E0h] [rbp+77h] BYREF
+  int v48; // [rsp+E8h] [rbp+7Fh] BYREF
 
-  v49 = a3;
+  v47 = a3;
   PrimaryViewId = KeyboardHosting::TextUIViewRegistry::GetPrimaryViewId((RTL_SRWLOCK *)this);
-  v44[0] = this;
-  LODWORD(v44[1]) = PrimaryViewId;
-  v45 = *(_OWORD *)v44;
-  v46 = 1;
+  v42[0] = this;
+  LODWORD(v42[1]) = PrimaryViewId;
+  v43 = *(_OWORD *)v42;
+  v44 = 1;
   v8 = 0;
   if ( !a4 )
   {
-    *(_OWORD *)v40 = 0LL;
-    if ( (int)KeyboardHosting::TextUIViewRegistry::FindViewInfo((RTL_SRWLOCK *)this, a2, (__int64 *)v40) >= 0 )
+    *(_OWORD *)v38 = 0LL;
+    if ( (int)KeyboardHosting::TextUIViewRegistry::FindViewInfo((RTL_SRWLOCK *)this, a2, (__int64 *)v38) >= 0 )
     {
-      wil::AcquireSRWLockExclusive(&v48, (RTL_SRWLOCK *)this);
-      v18 = v40[0];
-      v19 = (_BYTE *)*((_QWORD *)v40[0] + 4);
-      for ( i = (_DWORD *)*((_QWORD *)v40[0] + 3); i != (_DWORD *)v19; ++i )
+      wil::AcquireSRWLockExclusive(&v46, (RTL_SRWLOCK *)this);
+      v17 = v38[0];
+      v18 = (_BYTE *)*((_QWORD *)v38[0] + 4);
+      for ( i = (_DWORD *)*((_QWORD *)v38[0] + 3); i != (_DWORD *)v18; ++i )
       {
         if ( *i == a3 )
         {
           goto LABEL_70;
         }
       }
-      if ( v19 == *((_BYTE **)v40[0] + 5) )
+      if ( v18 == *((_BYTE **)v38[0] + 5) )
       {
         std::vector<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType>::_Emplace_reallocate<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType const &>(
-          (const void **)v40[0] + 3,
-          v19,
-          &v49);
+          (const void **)v38[0] + 3,
+          v18,
+          &v47);
       }
       else
       {
-        *(_DWORD *)v19 = a3;
-        *((_QWORD *)v18 + 4) += 4LL;
+        *(_DWORD *)v18 = a3;
+        *((_QWORD *)v17 + 4) += 4LL;
       }
-      LOBYTE(v17) = 0;
       std::_Sort_unchecked<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType *,std::less<void>>(
-        *((char **)v18 + 3),
-        *((int **)v18 + 4),
-        (__int64)(*((_QWORD *)v18 + 4) - *((_QWORD *)v18 + 3)) >> 2,
-        v17);
+        *((char **)v17 + 3),
+        *((int **)v17 + 4),
+        (__int64)(*((_QWORD *)v17 + 4) - *((_QWORD *)v17 + 3)) >> 2,
+        0);
 LABEL_70:
-      v29 = &v48;
+      v28 = &v46;
 LABEL_71:
-      Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v29);
-      if ( v40[1] )
+      Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v28);
+      if ( v38[1] )
       {
-        std::_Ref_count_base::_Decref(v40[1]);
+        std::_Ref_count_base::_Decref(v38[1]);
       }
       goto LABEL_73;
     }
-    wil::AcquireSRWLockExclusive(&v41, (RTL_SRWLOCK *)this);
+    wil::AcquireSRWLockExclusive(&v39, (RTL_SRWLOCK *)this);
+    v20 = 0LL;
     v21 = 0LL;
-    v22 = 0LL;
-    v23 = (int **)*((_QWORD *)this + 1);
-    if ( v23 != *((int ***)this + 2) )
+    v22 = (int **)*((_QWORD *)this + 1);
+    if ( v22 != *((int ***)this + 2) )
     {
       do
       {
-        v24 = *v23;
-        if ( *((_BYTE *)*v23 + 8) == 2 && *v24 == -1 )
+        v23 = *v22;
+        if ( *((_BYTE *)*v22 + 8) == 2 && *v23 == -1 )
         {
-          for ( j = (_DWORD *)*((_QWORD *)v24 + 3); j != *((_DWORD **)v24 + 4); ++j )
+          for ( j = (_DWORD *)*((_QWORD *)v23 + 3); j != *((_DWORD **)v23 + 4); ++j )
           {
             if ( *j == a3 )
             {
-              v21 = *v23;
-              ++v22;
+              v20 = *v22;
+              ++v21;
               break;
             }
           }
         }
-        v23 += 2;
+        v22 += 2;
       }
-      while ( v23 != *((int ***)this + 2) );
-      if ( v22 == 1 )
+      while ( v22 != *((int ***)this + 2) );
+      if ( v21 == 1 )
       {
-        if ( v21 )
+        if ( v20 )
         {
-          *v21 = a2;
-          v26 = TouchKeyboardExperienceTraceLogging::Provider();
-          if ( *(_DWORD *)v26 > 5u )
+          *v20 = a2;
+          v25 = TouchKeyboardExperienceTraceLogging::Provider();
+          if ( *(_DWORD *)v25 > 5u )
           {
-            v49 = v21[1];
-            v50 = a3;
-            LODWORD(v48) = a2;
-            v42 = (RTL_SRWLOCK *)"InsertViewType:StampedNewTypeEntry";
+            v47 = v20[1];
+            v48 = a3;
+            LODWORD(v46) = a2;
+            v40 = (RTL_SRWLOCK *)"InsertViewType:StampedNewTypeEntry";
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-              (__int64)v26,
+              (__int64)v25,
               byte_18085B0BF,
+              v26,
               v27,
-              v28,
-              (const wchar_t **)&v42,
+              (const wchar_t **)&v40,
+              (__int64)&v46,
               (__int64)&v48,
-              (__int64)&v50,
-              (__int64)&v49);
+              (__int64)&v47);
           }
-          v29 = &v41;
+          v28 = &v39;
           goto LABEL_71;
         }
       }
-      else if ( v22 > 1 )
+      else if ( v21 > 1 )
       {
-        v30 = TouchKeyboardExperienceTraceLogging::Provider();
-        if ( *(_DWORD *)v30 > 5u )
+        v29 = TouchKeyboardExperienceTraceLogging::Provider();
+        if ( *(_DWORD *)v29 > 5u )
         {
-          v49 = v22;
-          v50 = a3;
-          LODWORD(v48) = a2;
-          v42 = (RTL_SRWLOCK *)"InsertViewType:AmbiguousNewTypeMatch";
+          v47 = v21;
+          v48 = a3;
+          LODWORD(v46) = a2;
+          v40 = (RTL_SRWLOCK *)"InsertViewType:AmbiguousNewTypeMatch";
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-            (__int64)v30,
+            (__int64)v29,
             byte_18085B14B,
+            v30,
             v31,
-            v32,
-            (const wchar_t **)&v42,
+            (const wchar_t **)&v40,
+            (__int64)&v46,
             (__int64)&v48,
-            (__int64)&v50,
-            (__int64)&v49);
+            (__int64)&v47);
         }
-        Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v41);
-        if ( v40[1] )
+        Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v39);
+        if ( v38[1] )
         {
-          std::_Ref_count_base::_Decref(v40[1]);
+          std::_Ref_count_base::_Decref(v38[1]);
         }
         v8 = -2147023728;
         goto LABEL_73;
       }
     }
-    Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v41);
+    Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v39);
     ViewInfo = KeyboardHosting::TextUIViewRegistry::InitializeViewInfosIfNeeded((RTL_SRWLOCK *)this);
     if ( ViewInfo >= 0 )
     {
-      ViewInfo = KeyboardHosting::TextUIViewRegistry::FindViewInfo((RTL_SRWLOCK *)this, a2, (__int64 *)v40);
+      ViewInfo = KeyboardHosting::TextUIViewRegistry::FindViewInfo((RTL_SRWLOCK *)this, a2, (__int64 *)v38);
       if ( ViewInfo >= 0 )
       {
-        wil::AcquireSRWLockExclusive(&v48, (RTL_SRWLOCK *)this);
-        v36 = v40[0];
-        v37 = (_BYTE *)*((_QWORD *)v40[0] + 4);
-        for ( k = (_DWORD *)*((_QWORD *)v40[0] + 3); k != (_DWORD *)v37; ++k )
+        wil::AcquireSRWLockExclusive(&v46, (RTL_SRWLOCK *)this);
+        v34 = v38[0];
+        v35 = (_BYTE *)*((_QWORD *)v38[0] + 4);
+        for ( k = (_DWORD *)*((_QWORD *)v38[0] + 3); k != (_DWORD *)v35; ++k )
         {
           if ( *k == a3 )
           {
             goto LABEL_70;
           }
         }
-        if ( v37 == *((_BYTE **)v40[0] + 5) )
+        if ( v35 == *((_BYTE **)v38[0] + 5) )
         {
           std::vector<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType>::_Emplace_reallocate<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType const &>(
-            (const void **)v40[0] + 3,
-            v37,
-            &v49);
+            (const void **)v38[0] + 3,
+            v35,
+            &v47);
         }
         else
         {
-          *(_DWORD *)v37 = a3;
-          *((_QWORD *)v36 + 4) += 4LL;
+          *(_DWORD *)v35 = a3;
+          *((_QWORD *)v34 + 4) += 4LL;
         }
-        LOBYTE(v35) = 0;
         std::_Sort_unchecked<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType *,std::less<void>>(
-          *((char **)v36 + 3),
-          *((int **)v36 + 4),
-          (__int64)(*((_QWORD *)v36 + 4) - *((_QWORD *)v36 + 3)) >> 2,
-          v35);
+          *((char **)v34 + 3),
+          *((int **)v34 + 4),
+          (__int64)(*((_QWORD *)v34 + 4) - *((_QWORD *)v34 + 3)) >> 2,
+          0);
         goto LABEL_70;
       }
-      v34 = 949LL;
+      v33 = 949LL;
     }
     else
     {
-      v34 = 948LL;
+      v33 = 948LL;
     }
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v34,
+      v33,
       (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\textuiviewregistry.cpp",
       (const char *)(unsigned int)ViewInfo);
-    if ( v40[1] )
+    if ( v38[1] )
     {
-      std::_Ref_count_base::_Decref(v40[1]);
+      std::_Ref_count_base::_Decref(v38[1]);
     }
     v8 = ViewInfo;
     goto LABEL_73;
   }
-  wil::AcquireSRWLockExclusive(&v42, (RTL_SRWLOCK *)this);
+  wil::AcquireSRWLockExclusive(&v40, (RTL_SRWLOCK *)this);
   for ( m = (std::_Ref_count_base **)*((_QWORD *)this + 1); m != *((std::_Ref_count_base ***)this + 2); m += 2 )
   {
-    v11 = *m;
-    if ( *((_DWORD *)*m + 1) == a4 && *((_BYTE *)v11 + 8) == 2 )
+    v10 = *m;
+    if ( *((_DWORD *)*m + 1) == a4 && *((_BYTE *)v10 + 8) == 2 )
     {
-      if ( v11 )
+      if ( v10 )
       {
         goto LABEL_13;
       }
       break;
     }
   }
-  v48 = 0LL;
+  v46 = 0LL;
   std::make_shared<KeyboardHosting::TextUIViewInfo,std::nullptr_t>(
-    v44,
-    (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **)&v48);
-  v12 = v44[0];
-  *((_DWORD *)v44[0] + 1) = a4;
-  *((_BYTE *)v12 + 8) = 2;
-  *((_BYTE *)v12 + 88) = 1;
+    v42,
+    (struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper **)&v46);
+  v11 = v42[0];
+  *((_DWORD *)v42[0] + 1) = a4;
+  *((_BYTE *)v11 + 8) = 2;
+  *((_BYTE *)v11 + 88) = 1;
   std::vector<std::shared_ptr<KeyboardHosting::TextUIViewInfo>>::emplace_back<std::shared_ptr<KeyboardHosting::TextUIViewInfo> &>(
     (char **)this + 1,
-    v44);
-  v11 = v44[0];
-  v13 = TouchKeyboardExperienceTraceLogging::Provider();
-  if ( *(_DWORD *)v13 > 5u )
+    v42);
+  v10 = v42[0];
+  v12 = TouchKeyboardExperienceTraceLogging::Provider();
+  if ( *(_DWORD *)v12 > 5u )
   {
-    v50 = a4;
-    LODWORD(v48) = a3;
-    LODWORD(v41) = a2;
-    v40[0] = (std::_Ref_count_base *)"InsertViewType:CreatedPlaceholderByPid";
+    v48 = a4;
+    LODWORD(v46) = a3;
+    LODWORD(v39) = a2;
+    v38[0] = (std::_Ref_count_base *)"InsertViewType:CreatedPlaceholderByPid";
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-      (__int64)v13,
+      (__int64)v12,
       byte_18085B105,
+      v13,
       v14,
-      v9,
-      (const wchar_t **)v40,
-      (__int64)&v41,
-      (__int64)&v48,
-      (__int64)&v50);
+      (const wchar_t **)v38,
+      (__int64)&v39,
+      (__int64)&v46,
+      (__int64)&v48);
   }
-  if ( v44[1] )
+  if ( v42[1] )
   {
-    std::_Ref_count_base::_Decref(v44[1]);
+    std::_Ref_count_base::_Decref(v42[1]);
   }
 LABEL_13:
-  if ( *(_DWORD *)v11 == -1 )
+  if ( *(_DWORD *)v10 == -1 )
   {
-    *(_DWORD *)v11 = a2;
+    *(_DWORD *)v10 = a2;
   }
-  for ( n = (_DWORD *)*((_QWORD *)v11 + 3); n != *((_DWORD **)v11 + 4); ++n )
+  for ( n = (_DWORD *)*((_QWORD *)v10 + 3); n != *((_DWORD **)v10 + 4); ++n )
   {
     if ( *n == a3 )
     {
       goto LABEL_23;
     }
   }
-  v16 = (_BYTE *)*((_QWORD *)v11 + 4);
-  if ( v16 == *((_BYTE **)v11 + 5) )
+  v16 = (_BYTE *)*((_QWORD *)v10 + 4);
+  if ( v16 == *((_BYTE **)v10 + 5) )
   {
     std::vector<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType>::_Emplace_reallocate<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType const &>(
-      (const void **)v11 + 3,
+      (const void **)v10 + 3,
       v16,
-      &v49);
+      &v47);
   }
   else
   {
     *(_DWORD *)v16 = a3;
-    *((_QWORD *)v11 + 4) += 4LL;
+    *((_QWORD *)v10 + 4) += 4LL;
   }
-  LOBYTE(v9) = 0;
   std::_Sort_unchecked<enum Windows::UI::Internal::Text::Core::CoreKeyboardViewType *,std::less<void>>(
-    *((char **)v11 + 3),
-    *((int **)v11 + 4),
-    (__int64)(*((_QWORD *)v11 + 4) - *((_QWORD *)v11 + 3)) >> 2,
-    v9);
+    *((char **)v10 + 3),
+    *((int **)v10 + 4),
+    (__int64)(*((_QWORD *)v10 + 4) - *((_QWORD *)v10 + 3)) >> 2,
+    0);
 LABEL_23:
-  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v42);
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v40);
 LABEL_73:
   KeyboardHosting::TextUIViewRegistry::PublishPrimaryViewIdIfChanged((RTL_SRWLOCK *)this, PrimaryViewId);
   return v8;

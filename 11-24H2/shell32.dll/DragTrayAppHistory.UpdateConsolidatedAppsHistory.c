@@ -29,216 +29,214 @@ void __fastcall DragTrayAppHistory::UpdateConsolidatedAppsHistory(__int64 a1, co
 {
   _QWORD *v4; // r12
   __int64 *v5; // rax
-  __int64 v6; // r9
-  __int64 *v7; // rbx
-  __int64 *v8; // rdi
-  _QWORD *v9; // rax
-  __int128 v10; // rdi
-  __int64 *v11; // rbx
-  _QWORD *v12; // rax
+  __int64 *v6; // rbx
+  __int64 *v7; // rdi
+  _QWORD *v8; // rax
+  __int128 v9; // rdi
+  __int64 *v10; // rbx
+  _QWORD *v11; // rax
   __int64 i; // rdi
-  char *v14; // r14
-  __int64 v15; // rsi
-  _QWORD *v16; // rdi
-  int v17; // r14d
-  __int64 **v18; // rax
-  bool v19; // bl
-  __int64 **v20; // rax
-  char *v21; // rbx
-  char v22; // [rsp+20h] [rbp-E0h]
-  int v23; // [rsp+24h] [rbp-DCh]
-  __int64 *v24; // [rsp+28h] [rbp-D8h] BYREF
-  __int64 v25; // [rsp+30h] [rbp-D0h] BYREF
-  char *v26[4]; // [rsp+38h] [rbp-C8h] BYREF
-  const WCHAR *v27; // [rsp+58h] [rbp-A8h]
-  __int64 *v28[2]; // [rsp+60h] [rbp-A0h] BYREF
-  __int128 v29; // [rsp+70h] [rbp-90h] BYREF
-  _QWORD *v30; // [rsp+80h] [rbp-80h]
-  __int128 v31; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v32; // [rsp+98h] [rbp-68h]
-  __int128 v33; // [rsp+A0h] [rbp-60h] BYREF
-  __int64 v34; // [rsp+B0h] [rbp-50h]
-  __int64 *v35; // [rsp+B8h] [rbp-48h] BYREF
-  __int64 *v36; // [rsp+C0h] [rbp-40h]
-  __int64 v37; // [rsp+C8h] [rbp-38h]
-  __int64 v38; // [rsp+D0h] [rbp-30h] BYREF
-  __int64 *v39; // [rsp+D8h] [rbp-28h]
-  __int64 v40; // [rsp+E0h] [rbp-20h]
-  __int64 v41; // [rsp+E8h] [rbp-18h] BYREF
-  __int128 v42; // [rsp+F0h] [rbp-10h]
-  __int64 v43; // [rsp+100h] [rbp+0h]
-  __int64 v44; // [rsp+108h] [rbp+8h]
+  char *v13; // r14
+  __int64 v14; // rsi
+  _QWORD *v15; // rdi
+  int v16; // r14d
+  __int64 **v17; // rax
+  bool v18; // bl
+  __int64 **v19; // rax
+  char *v20; // rbx
+  char v21; // [rsp+20h] [rbp-E0h]
+  int v22; // [rsp+24h] [rbp-DCh]
+  __int64 *v23; // [rsp+28h] [rbp-D8h] BYREF
+  __int64 v24; // [rsp+30h] [rbp-D0h] BYREF
+  char *v25[4]; // [rsp+38h] [rbp-C8h] BYREF
+  const WCHAR *v26; // [rsp+58h] [rbp-A8h]
+  __int64 *v27[2]; // [rsp+60h] [rbp-A0h] BYREF
+  __int128 v28; // [rsp+70h] [rbp-90h] BYREF
+  _QWORD *v29; // [rsp+80h] [rbp-80h]
+  __int128 v30; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v31; // [rsp+98h] [rbp-68h]
+  __int128 v32; // [rsp+A0h] [rbp-60h] BYREF
+  __int64 v33; // [rsp+B0h] [rbp-50h]
+  __int64 *v34; // [rsp+B8h] [rbp-48h] BYREF
+  __int64 *v35; // [rsp+C0h] [rbp-40h]
+  __int64 v36; // [rsp+C8h] [rbp-38h]
+  __int64 v37; // [rsp+D0h] [rbp-30h] BYREF
+  __int64 *v38; // [rsp+D8h] [rbp-28h]
+  __int64 v39; // [rsp+E0h] [rbp-20h]
+  __int64 v40; // [rsp+E8h] [rbp-18h] BYREF
+  __int128 v41; // [rsp+F0h] [rbp-10h]
+  __int64 v42; // [rsp+100h] [rbp+0h]
+  __int64 v43; // [rsp+108h] [rbp+8h]
 
-  v27 = a2;
+  v26 = a2;
   v4 = 0LL;
-  DragTrayAppHistory::ReadExtensionHistoryFromSubKey((_WORD **)a1, &v35, *(_WORD **)(a1 + 8), a2);
-  DragTrayAppHistory::ReadExtensionHistoryFromSubKey((_WORD **)a1, &v31, *(_WORD **)(a1 + 16), a2);
+  DragTrayAppHistory::ReadExtensionHistoryFromSubKey((_WORD **)a1, &v34, *(_WORD **)(a1 + 8), a2);
+  DragTrayAppHistory::ReadExtensionHistoryFromSubKey((_WORD **)a1, &v30, *(_WORD **)(a1 + 16), a2);
+  v32 = 0LL;
   v33 = 0LL;
-  v34 = 0LL;
-  LODWORD(v38) = 0;
+  LODWORD(v37) = 0;
+  v38 = 0LL;
   v39 = 0LL;
-  v40 = 0LL;
   v5 = (__int64 *)std::_Allocate<16,std::_Default_allocate_traits,0>(0x58uLL);
   *v5 = (__int64)v5;
   v5[1] = (__int64)v5;
-  v39 = v5;
+  v38 = v5;
+  v40 = 0LL;
   v41 = 0LL;
-  v42 = 0LL;
-  v43 = 7LL;
-  v44 = 8LL;
-  LODWORD(v38) = 1065353216;
+  v42 = 7LL;
+  v43 = 8LL;
+  LODWORD(v37) = 1065353216;
   std::_Hash_vec<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<std::wstring>>,std::_Iterator_base0>>>::_Assign_grow(
-    (__int64)&v41,
+    (__int64)&v40,
     0x10uLL,
     (unsigned __int64)v5);
+  v6 = v34;
   v7 = v35;
-  v8 = v36;
-  while ( v7 != v8 )
+  while ( v6 != v7 )
   {
-    v25 = v7[4];
-    std::wstring::wstring(v26, L"share");
-    v9 = (_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,std::pair<unsigned __int64,std::wstring>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::pair<unsigned __int64,std::wstring>>>,0>>::_Try_emplace<std::wstring const &,>(
-                     (float *)&v38,
-                     (__int64)v28,
-                     (unsigned __int8 *)v7);
-    std::pair<unsigned __int64,std::wstring>::operator=<std::pair<unsigned __int64,std::wstring>,0>(*v9 + 48LL, &v25);
-    std::wstring::_Tidy_deallocate((__int64)v26);
-    v7 += 5;
+    v24 = v6[4];
+    std::wstring::wstring(v25, L"share");
+    v8 = (_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,std::pair<unsigned __int64,std::wstring>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::pair<unsigned __int64,std::wstring>>>,0>>::_Try_emplace<std::wstring const &,>(
+                     (float *)&v37,
+                     (__int64)v27,
+                     (unsigned __int8 *)v6);
+    std::pair<unsigned __int64,std::wstring>::operator=<std::pair<unsigned __int64,std::wstring>,0>(*v8 + 48LL, &v24);
+    std::wstring::_Tidy_deallocate((__int64)v25);
+    v6 += 5;
   }
-  v10 = v31;
-  v11 = v39;
-  while ( (_QWORD)v10 != *((_QWORD *)&v10 + 1) )
+  v9 = v30;
+  v10 = v38;
+  while ( (_QWORD)v9 != *((_QWORD *)&v9 + 1) )
   {
     std::_Hash<std::_Umap_traits<std::wstring,std::pair<unsigned __int64,std::wstring>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::pair<unsigned __int64,std::wstring>>>,0>>::find<void>(
-      &v38,
-      &v24,
-      v10);
-    if ( v24 == v11 || *(_QWORD *)(v10 + 32) > (unsigned __int64)v24[6] )
+      &v37,
+      &v23,
+      v9);
+    if ( v23 == v10 || *(_QWORD *)(v9 + 32) > (unsigned __int64)v23[6] )
     {
-      v25 = *(_QWORD *)(v10 + 32);
-      std::wstring::wstring(v26, L"openwith");
-      v12 = (_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,std::pair<unsigned __int64,std::wstring>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::pair<unsigned __int64,std::wstring>>>,0>>::_Try_emplace<std::wstring const &,>(
-                        (float *)&v38,
-                        (__int64)v28,
-                        (unsigned __int8 *)v10);
-      std::pair<unsigned __int64,std::wstring>::operator=<std::pair<unsigned __int64,std::wstring>,0>(*v12 + 48LL, &v25);
-      std::wstring::_Tidy_deallocate((__int64)v26);
-      v11 = v39;
+      v24 = *(_QWORD *)(v9 + 32);
+      std::wstring::wstring(v25, L"openwith");
+      v11 = (_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,std::pair<unsigned __int64,std::wstring>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::pair<unsigned __int64,std::wstring>>>,0>>::_Try_emplace<std::wstring const &,>(
+                        (float *)&v37,
+                        (__int64)v27,
+                        (unsigned __int8 *)v9);
+      std::pair<unsigned __int64,std::wstring>::operator=<std::pair<unsigned __int64,std::wstring>,0>(*v11 + 48LL, &v24);
+      std::wstring::_Tidy_deallocate((__int64)v25);
+      v10 = v38;
     }
-    *(_QWORD *)&v10 = v10 + 40;
+    *(_QWORD *)&v9 = v9 + 40;
   }
-  for ( i = *v11; (__int64 *)i != v11; i = *(_QWORD *)i )
+  for ( i = *v10; (__int64 *)i != v10; i = *(_QWORD *)i )
   {
-    std::wstring::wstring(&v25, (__int64 **)(i + 16));
-    v26[3] = *(char **)(i + 48);
-    std::vector<std::pair<std::wstring,unsigned __int64>>::push_back(&v33, (__int64)&v25);
-    std::wstring::_Tidy_deallocate((__int64)&v25);
+    std::wstring::wstring(&v24, (__int64 **)(i + 16));
+    v25[3] = *(char **)(i + 48);
+    std::vector<std::pair<std::wstring,unsigned __int64>>::push_back(&v32, (__int64)&v24);
+    std::wstring::_Tidy_deallocate((__int64)&v24);
   }
-  v14 = (char *)v33;
-  LOBYTE(v6) = v22;
+  v13 = (char *)v32;
   std::_Sort_unchecked<std::pair<std::wstring,unsigned __int64> *,_lambda_c64cf85db19960042912251fc75bc007_>(
-    v33,
-    *((char **)&v33 + 1),
-    0xCCCCCCCCCCCCCCCDuLL * ((__int64)(*((_QWORD *)&v33 + 1) - v33) >> 3),
-    v6);
+    v32,
+    *((char **)&v32 + 1),
+    0xCCCCCCCCCCCCCCCDuLL * ((__int64)(*((_QWORD *)&v32 + 1) - v32) >> 3),
+    v21);
+  v28 = 0LL;
   v29 = 0LL;
-  v30 = 0LL;
-  v23 = 0;
-  LODWORD(v24) = 0;
-  v15 = (__int64)v14;
-  if ( v14 != *((char **)&v33 + 1) )
+  v22 = 0;
+  LODWORD(v23) = 0;
+  v14 = (__int64)v13;
+  if ( v13 != *((char **)&v32 + 1) )
   {
-    v16 = (_QWORD *)*((_QWORD *)&v29 + 1);
-    v17 = (int)v24;
+    v15 = (_QWORD *)*((_QWORD *)&v28 + 1);
+    v16 = (int)v23;
     do
     {
-      v18 = std::find_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<std::pair<std::wstring,unsigned __int64>>>>,_lambda_d083f5b37182685e1adaf36d7df53482_>(
-              &v24,
+      v17 = std::find_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<std::pair<std::wstring,unsigned __int64>>>>,_lambda_d083f5b37182685e1adaf36d7df53482_>(
+              &v23,
+              v34,
               v35,
-              v36,
-              v15);
-      v19 = *v18 != v36;
-      v20 = std::find_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<std::pair<std::wstring,unsigned __int64>>>>,_lambda_d083f5b37182685e1adaf36d7df53482_>(
-              v28,
-              (__int64 *)v31,
-              *((__int64 **)&v31 + 1),
-              v15);
-      if ( v19 && v23 < *(_DWORD *)(a1 + 36) )
+              v14);
+      v18 = *v17 != v35;
+      v19 = std::find_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<std::pair<std::wstring,unsigned __int64>>>>,_lambda_d083f5b37182685e1adaf36d7df53482_>(
+              v27,
+              (__int64 *)v30,
+              *((__int64 **)&v30 + 1),
+              v14);
+      if ( v18 && v22 < *(_DWORD *)(a1 + 36) )
       {
-        if ( v16 == v4 )
+        if ( v15 == v4 )
         {
           std::vector<std::pair<std::wstring,unsigned __int64>>::_Emplace_reallocate<std::pair<std::wstring,unsigned __int64> const &>(
-            &v29,
-            v16,
-            v15);
-          v4 = v30;
-          v16 = (_QWORD *)*((_QWORD *)&v29 + 1);
+            &v28,
+            v15,
+            v14);
+          v4 = v29;
+          v15 = (_QWORD *)*((_QWORD *)&v28 + 1);
         }
         else
         {
           std::_Default_allocator_traits<std::allocator<std::pair<std::wstring,unsigned __int64>>>::construct<std::pair<std::wstring,unsigned __int64>,std::pair<std::wstring,unsigned __int64> const &>(
-            *((__int64 *)&v31 + 1),
-            v16,
-            v15);
-          v16 += 5;
-          *((_QWORD *)&v29 + 1) = v16;
+            *((__int64 *)&v30 + 1),
+            v15,
+            v14);
+          v15 += 5;
+          *((_QWORD *)&v28 + 1) = v15;
         }
-        ++v23;
+        ++v22;
       }
-      else if ( *v20 != *((__int64 **)&v31 + 1) && v17 < *(_DWORD *)(a1 + 40) )
+      else if ( *v19 != *((__int64 **)&v30 + 1) && v16 < *(_DWORD *)(a1 + 40) )
       {
-        if ( v16 == v4 )
+        if ( v15 == v4 )
         {
           std::vector<std::pair<std::wstring,unsigned __int64>>::_Emplace_reallocate<std::pair<std::wstring,unsigned __int64> const &>(
-            &v29,
-            v16,
-            v15);
-          v4 = v30;
-          v16 = (_QWORD *)*((_QWORD *)&v29 + 1);
+            &v28,
+            v15,
+            v14);
+          v4 = v29;
+          v15 = (_QWORD *)*((_QWORD *)&v28 + 1);
         }
         else
         {
           std::_Default_allocator_traits<std::allocator<std::pair<std::wstring,unsigned __int64>>>::construct<std::pair<std::wstring,unsigned __int64>,std::pair<std::wstring,unsigned __int64> const &>(
-            *((__int64 *)&v31 + 1),
-            v16,
-            v15);
-          v16 += 5;
-          *((_QWORD *)&v29 + 1) = v16;
+            *((__int64 *)&v30 + 1),
+            v15,
+            v14);
+          v15 += 5;
+          *((_QWORD *)&v28 + 1) = v15;
         }
-        ++v17;
+        ++v16;
       }
-      if ( 0xCCCCCCCCCCCCCCCDuLL * ((__int64)((__int64)v16 - v29) >> 3) >= *(int *)(a1 + 32) )
+      if ( 0xCCCCCCCCCCCCCCCDuLL * ((__int64)((__int64)v15 - v28) >> 3) >= *(int *)(a1 + 32) )
       {
         break;
       }
-      v15 += 40LL;
+      v14 += 40LL;
     }
-    while ( v15 != *((_QWORD *)&v33 + 1) );
-    v14 = (char *)v33;
+    while ( v14 != *((_QWORD *)&v32 + 1) );
+    v13 = (char *)v32;
   }
-  DragTrayAppHistory::WriteExtensionHistoryToSubKey((_WORD **)a1, *(_WORD **)(a1 + 24), v27, &v29);
-  v21 = (char *)v29;
-  if ( (_QWORD)v29 )
+  DragTrayAppHistory::WriteExtensionHistoryToSubKey((_WORD **)a1, *(_WORD **)(a1 + 24), v26, &v28);
+  v20 = (char *)v28;
+  if ( (_QWORD)v28 )
   {
-    std::_Destroy_range<std::allocator<std::pair<std::wstring,unsigned __int64>>>(v29, *((__int64 *)&v29 + 1));
-    std::_Deallocate<16,0>(v21, (const struct std::nothrow_t *)(8 * (((char *)v30 - v21) >> 3)));
+    std::_Destroy_range<std::allocator<std::pair<std::wstring,unsigned __int64>>>(v28, *((__int64 *)&v28 + 1));
+    std::_Deallocate<16,0>(v20, (const struct std::nothrow_t *)(8 * (((char *)v29 - v20) >> 3)));
   }
-  __1___Hash_V___Umap_traits_V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std__U__pair__KV__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___2_V___Uhash_compare_V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std__U__hash_V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___2_U__equal_to_V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___2__2_V__allocator_U__pair___CBV__basic_string_GU__char_traits_G_std__V__allocator_G_2__std__U__pair__KV__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___2__std___2__0A__std___std__QEAA_XZ(&v38);
-  if ( v14 )
+  __1___Hash_V___Umap_traits_V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std__U__pair__KV__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___2_V___Uhash_compare_V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std__U__hash_V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___2_U__equal_to_V__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___2__2_V__allocator_U__pair___CBV__basic_string_GU__char_traits_G_std__V__allocator_G_2__std__U__pair__KV__basic_string_GU__char_traits_G_std__V__allocator_G_2__std___2__std___2__0A__std___std__QEAA_XZ(&v37);
+  if ( v13 )
   {
-    std::_Destroy_range<std::allocator<std::pair<std::wstring,unsigned __int64>>>((__int64)v14, *((__int64 *)&v33 + 1));
-    std::_Deallocate<16,0>(v14, (const struct std::nothrow_t *)(8 * ((v34 - (__int64)v14) >> 3)));
+    std::_Destroy_range<std::allocator<std::pair<std::wstring,unsigned __int64>>>((__int64)v13, *((__int64 *)&v32 + 1));
+    std::_Deallocate<16,0>(v13, (const struct std::nothrow_t *)(8 * ((v33 - (__int64)v13) >> 3)));
   }
-  if ( (_QWORD)v31 )
+  if ( (_QWORD)v30 )
   {
-    std::_Destroy_range<std::allocator<std::pair<std::wstring,unsigned __int64>>>(v31, *((__int64 *)&v31 + 1));
-    std::_Deallocate<16,0>((char *)v31, (const struct std::nothrow_t *)(8 * ((v32 - (__int64)v31) >> 3)));
+    std::_Destroy_range<std::allocator<std::pair<std::wstring,unsigned __int64>>>(v30, *((__int64 *)&v30 + 1));
+    std::_Deallocate<16,0>((char *)v30, (const struct std::nothrow_t *)(8 * ((v31 - (__int64)v30) >> 3)));
+    v30 = 0LL;
     v31 = 0LL;
-    v32 = 0LL;
   }
-  if ( v35 )
+  if ( v34 )
   {
-    std::_Destroy_range<std::allocator<std::pair<std::wstring,unsigned __int64>>>((__int64)v35, (__int64)v36);
-    std::_Deallocate<16,0>((char *)v35, (const struct std::nothrow_t *)(8 * ((v37 - (__int64)v35) >> 3)));
+    std::_Destroy_range<std::allocator<std::pair<std::wstring,unsigned __int64>>>((__int64)v34, (__int64)v35);
+    std::_Deallocate<16,0>((char *)v34, (const struct std::nothrow_t *)(8 * ((v36 - (__int64)v34) >> 3)));
   }
 }

@@ -22,11 +22,9 @@ __int64 __fastcall ndisRequestNicQuiet(_QWORD *Context, char a2)
   POWER_STATE v5; // edi
   unsigned int v6; // ecx
   __int64 v7; // rdx
-  unsigned int v8; // eax
-  unsigned int v9; // edi
-  unsigned int v11; // eax
-  int v12; // r14d
-  char v13[8]; // [rsp+28h] [rbp-30h]
+  unsigned int v8; // edi
+  int v10; // r14d
+  char v11[8]; // [rsp+28h] [rbp-30h]
 
   v2 = Context[557];
   v5.SystemState = PowerSystemSleeping3;
@@ -57,11 +55,10 @@ LABEL_4:
   v5.SystemState = (int)Context[159];
   ndisMInvokeDevicePowerNotify((struct _NDIS_MINIPORT_BLOCK *)Context, v6);
   ndisWdmSendOidPmParametersForAoAc((struct _NDIS_MINIPORT_BLOCK *)Context);
-  v11 = ndisRequestWaitWake((struct _NDIS_MINIPORT_BLOCK *)Context, ndisNicQuietWaitWakeCallback);
-  v12 = v11;
-  if ( v11 != 259 )
+  v10 = ndisRequestWaitWake((struct _NDIS_MINIPORT_BLOCK *)Context, ndisNicQuietWaitWakeCallback);
+  if ( v10 != 259 )
   {
-    NdisUnexpectedAoAcError((struct _NDIS_MINIPORT_BLOCK *)Context, 5LL, v11);
+    NdisUnexpectedAoAcError((struct _NDIS_MINIPORT_BLOCK *)Context, 5);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_Lq(
@@ -70,7 +67,7 @@ LABEL_4:
         0xEu,
         0x20u,
         (LPGUID)&WPP_f95a930beee8328147ea537ccd3c5542_Traceguids,
-        v12,
+        v10,
         Context);
     }
   }
@@ -82,7 +79,6 @@ LABEL_6:
          ndisNicQuietRequestComplete,
          Context,
          NdisMEventDx_NicQuiet);
-  v9 = v8;
   if ( v8 == 259 )
   {
     if ( a2 )
@@ -93,19 +89,19 @@ LABEL_6:
   }
   else
   {
-    NdisUnexpectedAoAcError((struct _NDIS_MINIPORT_BLOCK *)Context, 6LL, v8);
+    NdisUnexpectedAoAcError((struct _NDIS_MINIPORT_BLOCK *)Context, 6);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      *(_DWORD *)v13 = v9;
+      *(_DWORD *)v11 = v8;
       WPP_RECORDER_SF_Lq(
         WPP_GLOBAL_Control->AutoLogContext,
         2u,
         0xEu,
         0x22u,
         (LPGUID)&WPP_f95a930beee8328147ea537ccd3c5542_Traceguids,
-        *(_QWORD *)v13,
+        *(_QWORD *)v11,
         Context);
     }
-    return v9;
+    return v8;
   }
 }

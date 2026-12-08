@@ -171,7 +171,7 @@ LABEL_5:
     if ( a5 )
     {
       ExReleaseResourceLite(*(PERESOURCE *)(a4 + 48));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
     }
     v19 = *((unsigned __int8 *)v12 + 1);
     if ( (_BYTE)v19 )

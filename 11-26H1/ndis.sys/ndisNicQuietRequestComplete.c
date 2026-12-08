@@ -44,7 +44,7 @@ void __fastcall ndisNicQuietRequestComplete(
   }
   else
   {
-    NdisUnexpectedAoAcError(Context, 8LL, (unsigned int)Status);
+    NdisUnexpectedAoAcError(Context, 8);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_Lq(

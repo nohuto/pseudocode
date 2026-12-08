@@ -57,41 +57,48 @@
  *     GetDpiCacheIndex
  */
 
-__int64 __fastcall GetDpiDependentMetric(int a1, int a2)
+__int64 __fastcall GetDpiDependentMetric(int a1, __int64 a2)
 {
   __int64 v2; // rbp
+  unsigned int v3; // edi
   int DpiCacheIndex; // eax
-  char v5; // bl
-  __int64 v6; // rsi
-  unsigned int v7; // r8d
-  unsigned int v8; // r8d
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  char v7; // bl
+  __int64 v8; // rsi
+  __int64 v9; // rdx
+  unsigned int v10; // r8d
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  unsigned int v13; // r8d
 
   v2 = a1;
-  DpiCacheIndex = GetDpiCacheIndex(a2);
+  v3 = a2;
+  DpiCacheIndex = GetDpiCacheIndex((unsigned int)a2, a2);
   if ( DpiCacheIndex == -1 )
   {
     DpiCacheIndex = 1;
-    v5 = 1;
+    v7 = 1;
   }
   else
   {
-    v5 = 0;
+    v7 = 0;
   }
-  v6 = v2 + 30LL * DpiCacheIndex;
-  v7 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState() + 21040) + 4 * v6 + 2284);
-  if ( v7 == -1 )
+  v8 = v2 + 30LL * DpiCacheIndex;
+  v10 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v6, v5) + 21040) + 4 * v8 + 2284);
+  if ( v10 == -1 )
   {
-    EnsureDpiDepSysMetCacheForPlateau(a2);
-    v7 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState() + 21040) + 4 * v6 + 2284);
-    if ( v7 == -1 )
+    EnsureDpiDepSysMetCacheForPlateau(v3, v9);
+    v10 = *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v12, v11) + 21040) + 4 * v8 + 2284);
+    if ( v10 == -1 )
     {
-      v7 = 0;
+      v10 = 0;
     }
   }
-  if ( v5 )
+  if ( v7 )
   {
-    v8 = (int)((unsigned __int64)(715827883LL * (int)(a2 * v7 + 48)) >> 32) >> 4;
-    return (v8 >> 31) + v8;
+    v13 = (int)((unsigned __int64)(715827883LL * (int)(v3 * v10 + 48)) >> 32) >> 4;
+    return (v13 >> 31) + v13;
   }
-  return v7;
+  return v10;
 }

@@ -36,7 +36,7 @@ void __stdcall ObMakeTemporaryObject(PVOID Object)
   v2 = (char *)Object - 48;
   v3 = (unsigned __int64 *)((char *)Object - 32);
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire((__int64)v3, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)v3, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

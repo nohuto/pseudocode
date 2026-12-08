@@ -18,7 +18,6 @@
 
 void __fastcall PopUpdateConsoleDisplayState(int a1)
 {
-  __int64 v2; // rcx
   int Buffer; // [rsp+50h] [rbp+8h] BYREF
 
   if ( PopConsoleDisplayState != a1 )
@@ -34,7 +33,7 @@ void __fastcall PopUpdateConsoleDisplayState(int a1)
     ZwUpdateWnfStateData(&WNF_UBPM_CONSOLE_MONITOR, &Buffer, 4u, 0LL, 0LL, 0, 0);
     PopSpoilBatteryEstimate(0, PopConsoleDisplayState == 0);
     PopAcquireRwLockExclusive((unsigned __int64 *)&PopSystemIdleLock);
-    PopUpdateLastUserInputTime(v2);
+    PopUpdateLastUserInputTime();
     dword_140C09810 = a1;
     PopReleaseRwLock(&PopSystemIdleLock);
   }

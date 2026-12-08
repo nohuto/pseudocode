@@ -56,56 +56,47 @@
  *     xxxSetWindowPosAndBand
  */
 
-_BOOL8 __fastcall xxxSetWindowPos(struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4, int a5, int a6, int a7)
+_BOOL8 __fastcall xxxSetWindowPos(struct tagWND *a1, __int64 a2, int a3, int a4, int a5, int a6, int a7)
 {
-  unsigned int v7; // r14d
-  unsigned int v8; // r15d
   bool v11; // di
   int v12; // eax
   BOOL v13; // ebp
   __int64 v14; // rdx
   __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // r9
+  __int64 v16; // rdx
   struct tagWND *CompositeAppFrameWindow; // rax
-  struct tagWND *v22; // rsi
-  int v23; // edi
-  __int64 v24; // rdx
+  struct tagWND *v18; // rsi
+  int v19; // edi
+  __int64 v20; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+40h] [rbp-28h] BYREF
 
-  v7 = a4;
-  v8 = a3;
-  v11 = !a2 && (unsigned int)CoreWindowProp::IsComponent(a1, 0LL, a3, a4) && (a7 & 0xFFFFFFEF) == 3;
+  v11 = !a2 && (unsigned int)CoreWindowProp::IsComponent(a1, 0LL) && (a7 & 0xFFFFFFEF) == 3;
   v12 = a7 | 0x60400;
   if ( !v11 )
   {
     v12 = a7;
   }
-  v13 = xxxSetWindowPosAndBand(a1, a2, v8, v7, a5, a6, v12);
+  v13 = xxxSetWindowPosAndBand(a1, a2, a3, a4, a5, a6, v12);
   if ( !(unsigned int)Feature_ApplyWindowActionConvergence2__private_IsEnabledDeviceUsageNoInline() )
   {
     if ( v13 )
     {
-      if ( v11
-        && *(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL) == *(_QWORD *)(W32GetUserSessionState(v15, v14, v16, v17) + 20056) )
+      if ( v11 && *(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL) == *(_QWORD *)(W32GetUserSessionState(v15, v14) + 20056) )
       {
-        CompositeAppFrameWindow = CoreWindowProp::GetCompositeAppFrameWindow(a1, v18, v19, v20);
-        v22 = CompositeAppFrameWindow;
+        CompositeAppFrameWindow = CoreWindowProp::GetCompositeAppFrameWindow(a1, v16);
+        v18 = CompositeAppFrameWindow;
         if ( CompositeAppFrameWindow )
         {
-          v23 = 394259;
+          v19 = 394259;
           Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(
             BugCheckParameter3,
             (__int64)CompositeAppFrameWindow);
-          if ( (*(_BYTE *)(*((_QWORD *)v22 + 5) + 24LL) & 8) == 0 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 24LL) & 8) == 0 )
+          if ( (*(_BYTE *)(*((_QWORD *)v18 + 5) + 24LL) & 8) == 0 && (*(_BYTE *)(*((_QWORD *)a1 + 5) + 24LL) & 8) == 0 )
           {
-            v23 = 2491411;
+            v19 = 2491411;
           }
-          xxxSetWindowPosAndBand(v22, (__int64)a1, 0LL, 0LL, 0, 0, v23);
-          Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v24);
+          xxxSetWindowPosAndBand(v18, (__int64)a1, 0, 0, 0, 0, v19);
+          Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v20);
         }
       }
     }

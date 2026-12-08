@@ -68,7 +68,7 @@ LABEL_2:
       {
         goto LABEL_20;
       }
-      if ( MiInvalidPteConforms(*v7, v9, v10) )
+      if ( MiInvalidPteConforms(*v7) )
       {
         if ( qword_140E2DD00 )
         {

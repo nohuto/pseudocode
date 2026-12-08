@@ -16,25 +16,21 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         const struct IInspectable *a3)
 {
   int v4; // eax
-  __int64 v5; // rdx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = *((_DWORD *)this + 93);
   if ( v4 == 1 )
   {
     SnapFlyoutTelemetry::SnapFlyoutInstance_FlyoutClosed<unsigned int &>((int *)this + 80);
-    LOBYTE(v5) = 1;
-    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(
-      (_QWORD *)this + 37,
-      v5);
+    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked((_QWORD *)this + 37);
   }
   else if ( v4 == 2 )
   {
     SnapFlyoutTelemetry::SnapFlyoutInstance_BarClosed<unsigned int &>((int *)this + 80);
   }
   *(_WORD *)((char *)this + 339) = 256;
-  v6 = 0LL;
+  v5 = 0LL;
   winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::XamlContent(
     (_QWORD *)this + 37,
-    &v6);
+    &v5);
 }

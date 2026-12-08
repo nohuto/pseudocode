@@ -11,61 +11,47 @@
  *     ?StartObject@?$PrettyWriter@V?$BasicOStreamWrapper@V?$basic_ostream@DU?$char_traits@D@std@@@std@@@tip_rapidjson@@U?$UTF8@D@2@U32@VCrtAllocator@2@$01@tip_rapidjson@@QEAA_NXZ
  */
 
-void __fastcall cereal::JSONOutputArchive::finishNode(
-        cereal::JSONOutputArchive *this,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+void __fastcall cereal::JSONOutputArchive::finishNode(cereal::JSONOutputArchive *this)
 {
-  unsigned __int64 v5; // r8
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  int v8; // edx
-  __int64 v9; // rdx
-  __int64 v10; // rdx
-  bool v11; // zf
+  unsigned __int64 v2; // r8
+  int v3; // edx
+  int v4; // edx
+  int v5; // edx
+  bool v6; // zf
 
-  v5 = *((_QWORD *)this + 61) - 1LL + *((_QWORD *)this + 60);
-  v6 = (*((_QWORD *)this + 59) - 1LL) & (v5 >> 2);
-  v7 = v5 & 3;
-  v8 = *(_DWORD *)(*(_QWORD *)(*((_QWORD *)this + 58) + 8 * v6) + 4 * v7);
-  if ( !v8 )
+  v2 = *((_QWORD *)this + 61) - 1LL + *((_QWORD *)this + 60);
+  v3 = *(_DWORD *)(*(_QWORD *)(*((_QWORD *)this + 58) + 8 * ((*((_QWORD *)this + 59) - 1LL) & (v2 >> 2))) + 4 * (v2 & 3));
+  if ( !v3 )
   {
     tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::StartObject((__int64)this + 328);
     goto LABEL_9;
   }
-  v9 = (unsigned int)(v8 - 1);
-  if ( !(_DWORD)v9 )
+  v4 = v3 - 1;
+  if ( !v4 )
   {
 LABEL_9:
-    tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::EndObject(
-      (__int64)this + 328,
-      v9,
-      v7,
-      a4);
+    tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::EndObject((__int64)this + 328);
     goto LABEL_10;
   }
-  v10 = (unsigned int)(v9 - 1);
-  if ( !(_DWORD)v10 )
+  v5 = v4 - 1;
+  if ( !v5 )
   {
-    tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::StartArray(
-      (__int64)this + 328,
-      v10);
+    tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::StartArray((__int64)this + 328);
     goto LABEL_7;
   }
-  if ( (_DWORD)v10 == 1 )
+  if ( v5 == 1 )
   {
 LABEL_7:
     tip_rapidjson::PrettyWriter<tip_rapidjson::BasicOStreamWrapper<std::ostream>,tip_rapidjson::UTF8<char>,tip_rapidjson::UTF8<char>,tip_rapidjson::CrtAllocator,2>::EndArray((__int64)this + 328);
   }
 LABEL_10:
-  v11 = (*((_QWORD *)this + 61))-- == 1LL;
-  if ( v11 )
+  v6 = (*((_QWORD *)this + 61))-- == 1LL;
+  if ( v6 )
   {
     *((_QWORD *)this + 60) = 0LL;
   }
-  v11 = (*((_QWORD *)this + 56))-- == 1LL;
-  if ( v11 )
+  v6 = (*((_QWORD *)this + 56))-- == 1LL;
+  if ( v6 )
   {
     *((_QWORD *)this + 55) = 0LL;
   }

@@ -15,7 +15,6 @@ int __fastcall MiInitializeSystemVa(__int64 a1)
   unsigned int v2; // edi
   int v3; // ebx
   int result; // eax
-  __int64 v5; // rdx
 
   if ( (*(_DWORD *)(*(_QWORD *)(a1 + 240) + 132LL) & 8) != 0 )
   {
@@ -50,7 +49,7 @@ LABEL_9:
 LABEL_11:
           MiAssignHalEntropy(a1);
           MiSetSystemRegionTypes();
-          return MiRebaseDynamicRelocationRegions(a1, v5);
+          return MiRebaseDynamicRelocationRegions(a1);
         }
         if ( !dword_140E303C8 )
         {

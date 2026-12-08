@@ -15,21 +15,18 @@ void __fastcall HalpDmaReturnToContiguousPool(__int64 a1, unsigned __int64 a2, c
 {
   ULONG v5; // ebp
   unsigned __int8 CurrentIrql; // di
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
   unsigned __int64 OldIrql; // rbx
-  unsigned __int8 v11; // al
+  unsigned __int8 v8; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v14; // eax
-  bool v15; // zf
+  int v11; // eax
+  bool v12; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v17; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v14; // [rsp+50h] [rbp+8h] BYREF
 
-  v17 = 0LL;
+  v14 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v5 = HalpDmaTranslationEntryToIndex(a1, a2, &v17);
+  v5 = HalpDmaTranslationEntryToIndex(a1, a2, &v14);
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql != 15 )
   {
@@ -42,19 +39,19 @@ void __fastcall HalpDmaReturnToContiguousPool(__int64 a1, unsigned __int64 a2, c
   }
   if ( CurrentIrql != 15 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
-      v11 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v11 <= 0xFu && LockHandle.OldIrql <= 0xFu && v11 >= 2u )
+      v8 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v8 <= 0xFu && LockHandle.OldIrql <= 0xFu && v8 >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v14 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v15 = (v14 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v14;
-        if ( v15 )
+        v11 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v12 = (v11 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v11;
+        if ( v12 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

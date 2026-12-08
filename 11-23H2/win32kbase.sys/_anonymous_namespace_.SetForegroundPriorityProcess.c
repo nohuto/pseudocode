@@ -8,19 +8,19 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-__int64 __fastcall anonymous_namespace_::SetForegroundPriorityProcess(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall anonymous_namespace_::SetForegroundPriorityProcess(__int64 a1, __int64 a2, int a3)
 {
   __int64 result; // rax
   __int64 v5; // rsi
   char v6; // di
-  __int64 v7; // r8
+  int v7; // r8d
   int v8; // edx
   __int64 v9; // rdx
   char ProcessPriorityClass; // al
   __int64 v11; // rdx
 
   result = *(unsigned int *)(a2 + 496);
-  if ( (result & 0xC) != 0 || (result & 1) != 0 || (result & 0x40000) != 0 && (_DWORD)a3 != 1 )
+  if ( (result & 0xC) != 0 || (result & 1) != 0 || (result & 0x40000) != 0 && a3 != 1 )
   {
     return result;
   }
@@ -36,7 +36,7 @@ LABEL_9:
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 258);
     }
-    result = anonymous_namespace_::SetProcessPriorityByClass(a1, 0, a3);
+    result = anonymous_namespace_::SetProcessPriorityByClass(a1, 0);
     if ( v6 )
     {
       LOBYTE(v9) = v6;
@@ -45,20 +45,20 @@ LABEL_9:
     return result;
   }
   v6 = 0;
-  if ( !(_DWORD)a3 )
+  if ( !a3 )
   {
     goto LABEL_9;
   }
-  v7 = (unsigned int)(a3 - 1);
-  if ( !(_DWORD)v7 )
+  v7 = a3 - 1;
+  if ( !v7 )
   {
     v8 = 1;
-    return anonymous_namespace_::SetProcessPriorityByClass(a1, v8, v7);
+    return anonymous_namespace_::SetProcessPriorityByClass(a1, v8);
   }
-  if ( (_DWORD)v7 == 1 )
+  if ( v7 == 1 )
   {
     v8 = 2;
-    return anonymous_namespace_::SetProcessPriorityByClass(a1, v8, v7);
+    return anonymous_namespace_::SetProcessPriorityByClass(a1, v8);
   }
   return result;
 }

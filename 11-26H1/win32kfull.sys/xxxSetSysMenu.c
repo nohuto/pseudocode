@@ -59,62 +59,60 @@ __int64 __fastcall xxxSetSysMenu(struct tagWND *a1, __int64 a2)
   __int64 v27; // rsi
   __int64 v28; // rdx
   HWND v30; // rbx
-  __int64 v31; // r8
-  __int64 v32; // r9
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  __int64 v35; // rax
-  _QWORD *v36; // rcx
-  _QWORD *v37; // [rsp+20h] [rbp-60h] BYREF
-  __int64 v38; // [rsp+28h] [rbp-58h] BYREF
+  __int64 v31; // rdx
+  __int64 v32; // rcx
+  __int64 v33; // rax
+  _QWORD *v34; // rcx
+  _QWORD *v35; // [rsp+20h] [rbp-60h] BYREF
+  __int64 v36; // [rsp+28h] [rbp-58h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-50h] BYREF
-  ULONG_PTR v40[2]; // [rsp+40h] [rbp-40h] BYREF
-  _QWORD **v41[2]; // [rsp+50h] [rbp-30h] BYREF
-  _QWORD *v42; // [rsp+60h] [rbp-20h]
-  __int64 v43[2]; // [rsp+68h] [rbp-18h] BYREF
-  __int64 v44; // [rsp+78h] [rbp-8h]
-  __int64 v45; // [rsp+B8h] [rbp+38h] BYREF
+  ULONG_PTR v38[2]; // [rsp+40h] [rbp-40h] BYREF
+  _QWORD **v39[2]; // [rsp+50h] [rbp-30h] BYREF
+  _QWORD *v40; // [rsp+60h] [rbp-20h]
+  __int64 v41[2]; // [rsp+68h] [rbp-18h] BYREF
+  __int64 v42; // [rsp+78h] [rbp-8h]
+  __int64 v43; // [rsp+B8h] [rbp+38h] BYREF
 
-  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v41, a2);
+  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v39, a2);
   SysMenuPtr = (_QWORD *)xxxGetSysMenuPtr(a1, v3);
   v5 = 0;
-  v42 = 0LL;
+  v40 = 0LL;
   v6 = SysMenuPtr;
-  if ( SysMenuPtr != *v41[0] )
+  if ( SysMenuPtr != *v39[0] )
   {
-    SmartObjStackRefBase<tagMENU>::DecrementCountAndTryFree((__int64 *)v41);
+    SmartObjStackRefBase<tagMENU>::DecrementCountAndTryFree((__int64 *)v39);
     if ( v6 )
     {
-      v41[0] = *((_QWORD ***)v6 + 19);
-      ++*((_DWORD *)v41[0] + 2);
+      v39[0] = *((_QWORD ***)v6 + 19);
+      ++*((_DWORD *)v39[0] + 2);
     }
     else
     {
-      v41[0] = (_QWORD **)gSmartObjNullRef;
+      v39[0] = (_QWORD **)gSmartObjNullRef;
     }
   }
-  if ( !SmartObjStackRef<tagMENU>::operator==((__int64)v41) )
+  if ( !SmartObjStackRef<tagMENU>::operator==((__int64)v39) )
   {
-    v8 = (__int64)v42;
-    if ( !v42 )
+    v8 = (__int64)v40;
+    if ( !v40 )
     {
-      v8 = (__int64)*v41[0];
+      v8 = (__int64)*v39[0];
     }
     SubMenu = GetSubMenu(v8);
-    v42 = 0LL;
-    if ( (_QWORD *)SubMenu == *v41[0]
-      || ((SmartObjStackRefBase<tagMENU>::DecrementCountAndTryFree((__int64 *)v41), !SubMenu)
-        ? (v41[0] = (_QWORD **)gSmartObjNullRef)
-        : (_QWORD **)(v41[0] = *(_QWORD ***)(SubMenu + 152), ++*((_DWORD *)v41[0] + 2)),
-          (v7 = (__int64)v42) == 0) )
+    v40 = 0LL;
+    if ( (_QWORD *)SubMenu == *v39[0]
+      || ((SmartObjStackRefBase<tagMENU>::DecrementCountAndTryFree((__int64 *)v39), !SubMenu)
+        ? (v39[0] = (_QWORD **)gSmartObjNullRef)
+        : (_QWORD **)(v39[0] = *(_QWORD ***)(SubMenu + 152), ++*((_DWORD *)v39[0] + 2)),
+          (v7 = (__int64)v40) == 0) )
     {
-      if ( !*v41[0] )
+      if ( !*v39[0] )
       {
         goto LABEL_42;
       }
-      v7 = (__int64)*v41[0];
+      v7 = (__int64)*v39[0];
     }
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v40, v7);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v38, v7);
     v10 = *((_QWORD *)a1 + 5);
     v11 = 0;
     v12 = 0;
@@ -161,26 +159,26 @@ LABEL_23:
     {
       goto LABEL_39;
     }
-    xxxEnableMenuItem((__int64)v41, 61440LL, v13);
-    xxxEnableMenuItem((__int64)v41, 61472LL, v5);
-    xxxEnableMenuItem((__int64)v41, 61488LL, v12);
-    SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v43, v20);
+    xxxEnableMenuItem((__int64)v39, 61440LL, v13);
+    xxxEnableMenuItem((__int64)v39, 61472LL, v5);
+    xxxEnableMenuItem((__int64)v39, 61488LL, v12);
+    SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v41, v20);
     v21 = PtiCurrent();
-    v37 = (_QWORD *)gSmartObjNullRef;
-    v38 = *((_QWORD *)v21 + 216);
-    *((_QWORD *)v21 + 216) = &v38;
-    v22 = v44;
-    if ( !v44 )
-    {
-      v22 = *(_QWORD *)v43[0];
-    }
-    v23 = v42;
-    v45 = v22;
+    v35 = (_QWORD *)gSmartObjNullRef;
+    v36 = *((_QWORD *)v21 + 216);
+    *((_QWORD *)v21 + 216) = &v36;
+    v22 = v42;
     if ( !v42 )
     {
-      v23 = *v41[0];
+      v22 = *(_QWORD *)v41[0];
     }
-    v24 = MNLookUpItem(v23, 61728LL, 0, &v45);
+    v23 = v40;
+    v43 = v22;
+    if ( !v40 )
+    {
+      v23 = *v39[0];
+    }
+    v24 = MNLookUpItem(v23, 61728LL, 0, &v43);
     if ( v24 )
     {
       v25 = *(_QWORD *)v24;
@@ -191,73 +189,73 @@ LABEL_23:
     {
       v26 = -1;
     }
-    v27 = v45;
-    v44 = 0LL;
-    if ( v45 != *(_QWORD *)v43[0] )
+    v27 = v43;
+    v42 = 0LL;
+    if ( v43 != *(_QWORD *)v41[0] )
     {
-      SmartObjStackRefBase<tagMENU>::DecrementCountAndTryFree(v43);
+      SmartObjStackRefBase<tagMENU>::DecrementCountAndTryFree(v41);
       if ( v27 )
       {
-        v43[0] = *(_QWORD *)(v27 + 152);
-        ++*(_DWORD *)(v43[0] + 8);
+        v41[0] = *(_QWORD *)(v27 + 152);
+        ++*(_DWORD *)(v41[0] + 8);
       }
       else
       {
-        v43[0] = gSmartObjNullRef;
+        v41[0] = gSmartObjNullRef;
       }
     }
-    if ( (*(_DWORD *)((*v41[0])[5] + 40LL) & 0x100) != 0 && (*v41[0])[10] )
+    if ( (*(_DWORD *)((*v39[0])[5] + 40LL) & 0x100) != 0 && (*v39[0])[10] )
     {
       if ( v14 == v26 )
       {
         goto LABEL_38;
       }
-      v30 = (HWND)(*v41[0])[10];
+      v30 = (HWND)(*v39[0])[10];
       Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v30);
-      xxxRedrawTitle(v30, 4096LL, v31, v32);
-      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v33);
+      xxxRedrawTitle(v30, 4096LL);
+      Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v31);
     }
     else if ( v14 == v26 )
     {
       goto LABEL_38;
     }
-    v34 = v44;
-    if ( v44 )
+    v32 = v42;
+    if ( v42 )
     {
       goto LABEL_49;
     }
-    if ( *(_QWORD *)v43[0] )
+    if ( *(_QWORD *)v41[0] )
     {
-      v34 = *(_QWORD *)v43[0];
+      v32 = *(_QWORD *)v41[0];
 LABEL_49:
-      v35 = MNGetPopupFromMenu(v34, 0LL);
-      SmartObjStackRefBase<tagPOPUPMENU>::operator=((__int64 *)&v37, v35);
-      if ( *v37 )
+      v33 = MNGetPopupFromMenu(v32, 0LL);
+      SmartObjStackRefBase<tagPOPUPMENU>::operator=((__int64 *)&v35, v33);
+      if ( *v35 )
       {
-        xxxMNUpdateShownMenu((__int64 *)&v37, 0LL, 1u);
+        xxxMNUpdateShownMenu((__int64 *)&v35, 0LL, 1u);
       }
     }
 LABEL_38:
-    SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)&v37, v25);
-    SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v43, v28);
+    SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)&v35, v25);
+    SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v41, v28);
 LABEL_39:
-    xxxEnableMenuItem((__int64)v41, 61456LL, v11);
+    xxxEnableMenuItem((__int64)v39, 61456LL, v11);
     if ( v15 == 61536 )
     {
-      _SetCloseDefault(v41);
+      _SetCloseDefault(v39);
     }
     else
     {
-      v36 = v42;
-      if ( !v42 )
+      v34 = v40;
+      if ( !v40 )
       {
-        v36 = *v41[0];
+        v34 = *v39[0];
       }
-      SetMenuDefaultItem(v36, v15, 0);
+      SetMenuDefaultItem(v34, v15, 0);
     }
-    Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(v40);
+    Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(v38);
   }
 LABEL_42:
-  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v41, v7);
+  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v39, v7);
   return 1LL;
 }

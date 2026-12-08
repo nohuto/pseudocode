@@ -17,269 +17,269 @@
  *     qsort
  */
 
-char __fastcall PpmCheckComputeHeteroResponse(__int64 a1)
+char PpmCheckComputeHeteroResponse()
 {
-  unsigned int v2; // ecx
-  int v3; // esi
-  __int64 v4; // rdi
-  __int64 v5; // rax
-  __int64 v6; // r14
-  __int16 v7; // cx
-  __int64 v8; // r12
-  __int64 v9; // rdx
-  __int64 v10; // r15
-  size_t v11; // rbx
+  unsigned int v1; // ecx
+  int v2; // esi
+  __int64 v3; // rdi
+  __int64 v4; // rax
+  __int64 v5; // r14
+  __int16 v6; // cx
+  __int64 v7; // r12
+  __int64 v8; // rdx
+  __int64 v9; // r15
+  size_t v10; // rbx
   __int64 Prcb; // rax
-  unsigned int v13; // edx
-  __int64 v14; // rcx
-  unsigned int v15; // eax
-  __int64 v16; // r9
-  __int64 v17; // rcx
-  __int64 v18; // r10
-  __int64 v19; // rax
-  __int64 v20; // r9
-  __int64 v21; // rdx
-  _QWORD *v22; // r8
+  unsigned int v12; // edx
+  __int64 v13; // rcx
+  unsigned int v14; // eax
+  __int64 v15; // r9
+  __int64 v16; // rcx
+  __int64 v17; // r10
+  __int64 v18; // rax
+  __int64 v19; // r9
+  __int64 v20; // rdx
+  _QWORD *v21; // r8
+  __int64 v22; // rax
   __int64 v23; // rax
-  __int64 v24; // rax
-  unsigned int *v25; // rcx
-  __int64 v26; // rdx
-  __int64 v27; // rax
-  unsigned __int8 v28; // cl
-  unsigned int v29; // r13d
-  __int64 v30; // rbx
-  __int64 *v31; // rdi
-  unsigned int v32; // r9d
-  __int64 v33; // rax
-  int v34; // ecx
-  int v35; // r12d
-  int v36; // eax
-  unsigned int v37; // r9d
-  unsigned __int8 v38; // al
-  unsigned int v39; // edx
-  bool v40; // zf
-  __int64 v41; // [rsp+28h] [rbp-E0h]
-  __int64 v42; // [rsp+30h] [rbp-D8h]
-  __int64 v43; // [rsp+38h] [rbp-D0h] BYREF
-  __int64 v44; // [rsp+40h] [rbp-C8h]
-  __int64 *v45; // [rsp+48h] [rbp-C0h]
-  __int128 v46; // [rsp+50h] [rbp-B8h] BYREF
-  __int64 v47; // [rsp+60h] [rbp-A8h]
-  __int64 v48; // [rsp+68h] [rbp-A0h]
-  _DWORD v49[64]; // [rsp+78h] [rbp-90h] BYREF
+  unsigned int *v24; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // rax
+  unsigned __int8 v27; // cl
+  unsigned int v28; // r13d
+  __int64 v29; // rbx
+  __int64 *v30; // rdi
+  unsigned int v31; // r9d
+  __int64 v32; // rax
+  int v33; // ecx
+  int v34; // r12d
+  int v35; // eax
+  unsigned int v36; // r9d
+  unsigned __int8 v37; // al
+  unsigned int v38; // edx
+  bool v39; // zf
+  __int64 v40; // [rsp+28h] [rbp-E0h]
+  __int64 v41; // [rsp+30h] [rbp-D8h]
+  __int64 v42; // [rsp+38h] [rbp-D0h] BYREF
+  __int64 v43; // [rsp+40h] [rbp-C8h]
+  __int64 *v44; // [rsp+48h] [rbp-C0h]
+  __int128 v45; // [rsp+50h] [rbp-B8h] BYREF
+  __int64 v46; // [rsp+60h] [rbp-A8h]
+  __int64 v47; // [rsp+68h] [rbp-A0h]
+  _DWORD v48[64]; // [rsp+78h] [rbp-90h] BYREF
   _DWORD Base[64]; // [rsp+178h] [rbp+70h] BYREF
-  _QWORD v51[64]; // [rsp+278h] [rbp+170h] BYREF
+  _QWORD v50[64]; // [rsp+278h] [rbp+170h] BYREF
 
+  v45 = 0LL;
   v46 = 0LL;
-  v47 = 0LL;
-  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(a1) )
+  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
     return PpmCheckComputeHeteroResponseEx();
   }
-  v45 = &PpmCurrentProfile[61 * dword_140F0CECC + 5];
+  v44 = &PpmCurrentProfile[61 * dword_140F0CECC + 5];
   if ( PpmHeteroPolicy != 4 )
   {
     goto LABEL_56;
   }
   if ( !PpmHeteroIsMultiClassParkingEnabled() )
   {
-    v2 = 0;
-    LODWORD(v44) = 0;
+    v1 = 0;
+    LODWORD(v43) = 0;
     if ( PpmParkNumNodes )
     {
       while ( 1 )
       {
-        v3 = 0;
-        v4 = PpmParkNodes + 1296LL * v2;
-        v48 = v4;
-        if ( !PpmHeteroHgsParkingEnabled || *(_WORD *)(*(_QWORD *)(v4 + 1288) + 640LL) || PpmHeteroPolicy )
+        v2 = 0;
+        v3 = PpmParkNodes + 1296LL * v1;
+        v47 = v3;
+        if ( !PpmHeteroHgsParkingEnabled || *(_WORD *)(*(_QWORD *)(v3 + 1288) + 640LL) || PpmHeteroPolicy )
         {
           break;
         }
 LABEL_55:
-        LODWORD(v44) = ++v2;
-        if ( v2 >= PpmParkNumNodes )
+        LODWORD(v43) = ++v1;
+        if ( v1 >= PpmParkNumNodes )
         {
           goto LABEL_56;
         }
       }
-      v5 = *(_QWORD *)(v4 + 1288);
-      v6 = 0LL;
-      v7 = *(_WORD *)(v4 + 4);
-      v8 = 0LL;
-      v9 = *(_QWORD *)(v4 + 16);
-      LODWORD(v43) = 0;
-      v10 = *(unsigned __int16 *)(v5 + 648);
-      v11 = 0LL;
-      LOWORD(v47) = v7;
-      *((_QWORD *)&v46 + 1) = v9;
-      *(_QWORD *)&v46 = 0LL;
-      while ( !(unsigned int)KeEnumerateNextProcessor(&v43, (unsigned __int16 **)&v46) )
+      v4 = *(_QWORD *)(v3 + 1288);
+      v5 = 0LL;
+      v6 = *(_WORD *)(v3 + 4);
+      v7 = 0LL;
+      v8 = *(_QWORD *)(v3 + 16);
+      LODWORD(v42) = 0;
+      v9 = *(unsigned __int16 *)(v4 + 648);
+      v10 = 0LL;
+      LOWORD(v46) = v6;
+      *((_QWORD *)&v45 + 1) = v8;
+      *(_QWORD *)&v45 = 0LL;
+      while ( !(unsigned int)KeEnumerateNextProcessor(&v42, (unsigned __int16 **)&v45) )
       {
-        Prcb = KeGetPrcb(v43);
-        v13 = *(_DWORD *)(Prcb + 35288);
+        Prcb = KeGetPrcb(v42);
+        v12 = *(_DWORD *)(Prcb + 35288);
         if ( PpmCheckCurrentPipelineId != 5 )
         {
-          v13 -= *(_DWORD *)(Prcb + 35296);
+          v12 -= *(_DWORD *)(Prcb + 35296);
         }
-        Base[v11] = PpmHeteroUtilityToNormalizedUtility(Prcb + 35248, v13);
-        v15 = PpmHeteroUtilityToNormalizedUtility(v14, *(_DWORD *)(v14 + 52));
-        v8 += v16;
-        v6 += v15;
-        v49[v11] = v15;
-        v11 = (unsigned int)(v11 + 1);
+        Base[v10] = PpmHeteroUtilityToNormalizedUtility(Prcb + 35248, v12);
+        v14 = PpmHeteroUtilityToNormalizedUtility(v13, *(_DWORD *)(v13 + 52));
+        v7 += v15;
+        v5 += v14;
+        v48[v10] = v14;
+        v10 = (unsigned int)(v10 + 1);
       }
-      qsort(Base, v11, 4uLL, (int (__cdecl *)(const void *, const void *))PpmUtilityComparer);
-      qsort(v49, v11, 4uLL, (int (__cdecl *)(const void *, const void *))PpmUtilityComparer);
-      v17 = *(unsigned __int16 *)(v4 + 10);
-      v18 = 0LL;
-      v19 = *(_QWORD *)(v4 + 1128);
-      v20 = 0LL;
-      v43 = 0LL;
-      if ( (_DWORD)v17 )
+      qsort(Base, v10, 4uLL, (int (__cdecl *)(const void *, const void *))PpmUtilityComparer);
+      qsort(v48, v10, 4uLL, (int (__cdecl *)(const void *, const void *))PpmUtilityComparer);
+      v16 = *(unsigned __int16 *)(v3 + 10);
+      v17 = 0LL;
+      v18 = *(_QWORD *)(v3 + 1128);
+      v19 = 0LL;
+      v42 = 0LL;
+      if ( (_DWORD)v16 )
       {
-        v21 = (unsigned int)v17;
-        v22 = (_QWORD *)(v19 + 8 * v17);
+        v20 = (unsigned int)v16;
+        v21 = (_QWORD *)(v18 + 8 * v16);
         do
         {
-          v20 += *v22 * v8;
-          v23 = v21;
-          v17 = (unsigned int)(v17 - 1);
-          --v21;
-          v51[v17] = v20;
-          v24 = *v22-- * v23;
-          v18 += v24;
+          v19 += *v21 * v7;
+          v22 = v20;
+          v16 = (unsigned int)(v16 - 1);
+          --v20;
+          v50[v16] = v19;
+          v23 = *v21-- * v22;
+          v17 += v23;
         }
-        while ( (_DWORD)v17 );
-        v43 = v18;
+        while ( (_DWORD)v16 );
+        v42 = v17;
       }
-      if ( (_DWORD)v10 )
+      if ( (_DWORD)v9 )
       {
-        v25 = v49;
-        v26 = v10;
+        v24 = v48;
+        v25 = v9;
         do
         {
-          v27 = *v25++;
-          v6 -= v27;
-          --v26;
+          v26 = *v24++;
+          v5 -= v26;
+          --v25;
         }
-        while ( v26 );
+        while ( v25 );
       }
-      v28 = *(_BYTE *)(*(_QWORD *)(v4 + 1288) + 640LL);
+      v27 = *(_BYTE *)(*(_QWORD *)(v3 + 1288) + 640LL);
       if ( PpmHeteroHgsParkingEnabled )
       {
-        v28 = *(_BYTE *)(v4 + 10);
+        v27 = *(_BYTE *)(v3 + 10);
       }
-      v29 = v28;
-      LODWORD(v30) = v10;
-      if ( (unsigned int)v10 >= v28 )
+      v28 = v27;
+      LODWORD(v29) = v9;
+      if ( (unsigned int)v9 >= v27 )
       {
 LABEL_35:
         while ( 1 )
         {
-          v35 = v30;
-          if ( !(_DWORD)v30 )
+          v34 = v29;
+          if ( !(_DWORD)v29 )
           {
             break;
           }
-          v30 = (unsigned int)(v30 - 1);
-          v6 += (unsigned int)v49[v30];
-          v36 = PpmHeteroUtilityGreaterThanOrEqualThreshold(
-                  v18,
-                  (unsigned int)Base[v30],
-                  v51[v30],
-                  *((unsigned __int8 *)v45 + v30 + 179),
+          v29 = (unsigned int)(v29 - 1);
+          v5 += (unsigned int)v48[v29];
+          v35 = PpmHeteroUtilityGreaterThanOrEqualThreshold(
+                  v17,
+                  (unsigned int)Base[v29],
+                  v50[v29],
+                  *((unsigned __int8 *)v44 + v29 + 179),
                   0);
-          v18 = v43;
-          if ( v36 )
+          v17 = v42;
+          if ( v35 )
           {
-            if ( (unsigned int)PpmHeteroUtilityGreaterThanOrEqualThreshold(v43, v6, 0LL, v37, 0) )
+            if ( (unsigned int)PpmHeteroUtilityGreaterThanOrEqualThreshold(v42, v5, 0LL, v36, 0) )
             {
-              LODWORD(v30) = v35;
+              LODWORD(v29) = v34;
               break;
             }
-            v18 = v43;
+            v17 = v42;
           }
         }
-        v34 = (unsigned int)v30 < (unsigned int)v10;
+        v33 = (unsigned int)v29 < (unsigned int)v9;
       }
       else
       {
-        v31 = v45;
+        v30 = v44;
         while ( (unsigned int)PpmHeteroUtilityGreaterThanOrEqualThreshold(
-                                v18,
-                                (unsigned int)Base[(unsigned int)v30],
-                                v51[(unsigned int)v30],
-                                *((unsigned __int8 *)v31 + (unsigned int)v30 + 307),
+                                v17,
+                                (unsigned int)Base[(unsigned int)v29],
+                                v50[(unsigned int)v29],
+                                *((unsigned __int8 *)v30 + (unsigned int)v29 + 307),
                                 0) )
         {
-          if ( !(unsigned int)PpmHeteroUtilityGreaterThanOrEqualThreshold(v43, v6, 0LL, v32, 0) )
+          if ( !(unsigned int)PpmHeteroUtilityGreaterThanOrEqualThreshold(v42, v5, 0LL, v31, 0) )
           {
             break;
           }
-          v33 = (unsigned int)v49[(unsigned int)v30];
-          LODWORD(v30) = v30 + 1;
-          v6 -= v33;
-          if ( (unsigned int)v30 >= v29 )
+          v32 = (unsigned int)v48[(unsigned int)v29];
+          LODWORD(v29) = v29 + 1;
+          v5 -= v32;
+          if ( (unsigned int)v29 >= v28 )
           {
             break;
           }
-          v18 = v43;
+          v17 = v42;
         }
-        v4 = v48;
-        if ( (unsigned int)v30 <= (unsigned int)v10 )
+        v3 = v47;
+        if ( (unsigned int)v29 <= (unsigned int)v9 )
         {
-          v18 = v43;
+          v17 = v42;
           goto LABEL_35;
         }
-        v34 = 2;
+        v33 = 2;
       }
-      if ( *(char *)(v4 + 1188) == v34 )
+      if ( *(char *)(v3 + 1188) == v33 )
       {
-        v38 = *(_BYTE *)(v4 + 1186) + 1;
-        v39 = v38;
-        *(_BYTE *)(v4 + 1186) = v38;
+        v37 = *(_BYTE *)(v3 + 1186) + 1;
+        v38 = v37;
+        *(_BYTE *)(v3 + 1186) = v37;
       }
       else
       {
-        v39 = 1;
-        *(_BYTE *)(v4 + 1188) = v34;
-        *(_BYTE *)(v4 + 1186) = 1;
-        v3 = 4;
+        v38 = 1;
+        *(_BYTE *)(v3 + 1188) = v33;
+        *(_BYTE *)(v3 + 1186) = 1;
+        v2 = 4;
       }
       if ( PpmCheckCurrentPipelineId == 5 )
       {
-        v3 |= 0x10u;
+        v2 |= 0x10u;
 LABEL_51:
-        *(_WORD *)(*(_QWORD *)(v4 + 1288) + 646LL) = (unsigned __int8)v30;
+        *(_WORD *)(*(_QWORD *)(v3 + 1288) + 646LL) = (unsigned __int8)v29;
         goto LABEL_52;
       }
-      if ( v34 == 2 )
+      if ( v33 == 2 )
       {
-        if ( v39 >= *((unsigned __int8 *)v45 + 178) )
+        if ( v38 >= *((unsigned __int8 *)v44 + 178) )
         {
-          v3 |= 0x20u;
+          v2 |= 0x20u;
           goto LABEL_51;
         }
       }
-      else if ( v34 == 1 && v39 >= *((unsigned __int8 *)v45 + 177) )
+      else if ( v33 == 1 && v38 >= *((unsigned __int8 *)v44 + 177) )
       {
-        v3 |= 0x40u;
+        v2 |= 0x40u;
         goto LABEL_51;
       }
 LABEL_52:
-      v40 = PpmHeteroHgsParkingEnabled == 0;
-      *(_BYTE *)(v4 + 1184) = *(_BYTE *)(v4 + 1184) & 0xF9 | 4;
-      if ( !v40 )
+      v39 = PpmHeteroHgsParkingEnabled == 0;
+      *(_BYTE *)(v3 + 1184) = *(_BYTE *)(v3 + 1184) & 0xF9 | 4;
+      if ( !v39 )
       {
-        v3 |= 0x80u;
-        *(_WORD *)(*(_QWORD *)(v4 + 1288) + 648LL) = *(_WORD *)(*(_QWORD *)(v4 + 1288) + 646LL);
-        *(_WORD *)(v4 + 1264) = *(_WORD *)(*(_QWORD *)(v4 + 1288) + 646LL);
+        v2 |= 0x80u;
+        *(_WORD *)(*(_QWORD *)(v3 + 1288) + 648LL) = *(_WORD *)(*(_QWORD *)(v3 + 1288) + 646LL);
+        *(_WORD *)(v3 + 1264) = *(_WORD *)(*(_QWORD *)(v3 + 1288) + 646LL);
       }
-      LODWORD(v42) = v3 | 1;
-      LOBYTE(v41) = v30;
-      PpmEventTraceHeteroResponse(v4, (__int64)Base, v51, v43, v41, v42);
-      v2 = v44;
+      LODWORD(v41) = v2 | 1;
+      LOBYTE(v40) = v29;
+      PpmEventTraceHeteroResponse(v3, (__int64)Base, v50, v42, v40, v41);
+      v1 = v43;
       goto LABEL_55;
     }
 LABEL_56:

@@ -19,6 +19,5 @@ int __fastcall WindowReadyState::WaitFlags::Clear(int *a1, __int64 *a2, int a3)
   return ViewManagerInteropTraceLogging::WindowReadiness_FlagChange<HWND__ * const &,enum WindowReadinessWaitFlags const &,enum WindowReadinessWaitFlags &>(
            a2,
            &v5,
-           a1,
-           (__int64)a2);
+           a1);
 }

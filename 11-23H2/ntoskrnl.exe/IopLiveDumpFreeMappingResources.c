@@ -22,7 +22,7 @@ void __fastcall IopLiveDumpFreeMappingResources(__int64 a1)
       v3 = (unsigned __int64 *)(*(_QWORD *)(a1 + 896) + 16LL * i);
       if ( *v3 )
       {
-        MmReleaseDumpHibernateResources(*v3, 0x10000uLL);
+        MmReleaseDumpHibernateResources(*v3, 0x10000LL);
       }
       v4 = (struct _MDL *)v3[1];
       if ( v4 )

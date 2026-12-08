@@ -12,25 +12,22 @@
 
 __int64 __fastcall SetCaretBlinkTime(int a1)
 {
-  int v2; // edx
-  int v3; // ecx
-  __int64 v4; // r8
-  struct tagTHREADINFO *v5; // rax
-  __int64 v6; // rbx
-  __int64 v7; // r8
-  __int64 v8; // r9
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  struct tagTHREADINFO *v4; // rax
+  __int64 v5; // rbx
 
   if ( !(unsigned int)CheckWinstaAttributeAccess(16LL) || (unsigned int)CheckDesktopPolicy(0LL, 4LL) )
   {
     return 0LL;
   }
-  *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v3, v2, v4) + 21040) + 4984LL) = a1;
-  v5 = PtiCurrent();
-  v6 = *((_QWORD *)v5 + 58);
-  if ( *(_QWORD *)(v6 + 512) )
+  *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v3, v2) + 21040) + 4984LL) = a1;
+  v4 = PtiCurrent();
+  v5 = *((_QWORD *)v4 + 58);
+  if ( *(_QWORD *)(v5 + 512) )
   {
-    RemoveCaretTimer(*(struct tagWND **)(v6 + 464), *((struct tagQ **)v5 + 58));
-    CreateCaretTimer(*(struct tagWND **)(v6 + 464), (struct tagQ *)v6, v7, v8);
+    RemoveCaretTimer(*(struct tagWND **)(v5 + 464), *((struct tagQ **)v4 + 58));
+    CreateCaretTimer(*(struct tagWND **)(v5 + 464), (struct tagQ *)v5);
   }
   return 1LL;
 }

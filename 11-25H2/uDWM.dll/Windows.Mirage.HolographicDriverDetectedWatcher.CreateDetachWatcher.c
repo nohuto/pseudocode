@@ -20,9 +20,7 @@ __int64 __fastcall Windows::Mirage::HolographicDriverDetectedWatcher::CreateDeta
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   v7 = a2;
-  if ( Microsoft::WRL::operator!=<Windows::UI::Composition::ICompositionProjectedShadowReceiver>(
-         (_QWORD *)(a1 + 24),
-         a1) )
+  if ( Microsoft::WRL::operator!=<Windows::UI::Composition::ICompositionProjectedShadowReceiver>((_QWORD *)(a1 + 24)) )
   {
     wil::details::in1diag3::_FailFast_Hr(
       retaddr,

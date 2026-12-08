@@ -17,10 +17,9 @@
  *     RtlAvlRemoveNode
  */
 
-__int64 __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, __int64 a2, __int64 a3)
+__int64 __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, __int64 a2, int a3)
 {
   void *v3; // rsi
-  int v4; // r12d
   struct _KTHREAD *CurrentThread; // rbp
   __int64 *v8; // rax
   signed __int8 v9; // cf
@@ -39,8 +38,7 @@ __int64 __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, __int64 a2, __in
   $782CF2A81CAEA01CE164638178FA3227 *v23; // rdx
 
   v3 = 0LL;
-  v4 = a3;
-  if ( (_DWORD)a3 )
+  if ( a3 )
   {
     CurrentThread = 0LL;
   }
@@ -48,7 +46,7 @@ __int64 __fastcall MiInsertHotPatchRecord(unsigned __int64 *a1, __int64 a2, __in
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    v8 = KeAbPreAcquire((__int64)&qword_140E37610, 0LL, a3);
+    v8 = KeAbPreAcquire((__int64)&qword_140E37610, 0LL);
     v9 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E37610, 0LL);
     v10 = v8;
     if ( v9 )
@@ -125,7 +123,7 @@ LABEL_27:
   RtlAvlInsertNodeEx(a1, (unsigned __int64)v15, v16, (_QWORD *)a2);
   v18 = 0;
 LABEL_28:
-  if ( !v4 )
+  if ( !a3 )
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&qword_140E37610, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {

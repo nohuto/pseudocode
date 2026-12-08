@@ -53,7 +53,7 @@ unsigned __int64 __fastcall MiSetOriginalPtePfnFromFreeList(unsigned __int64 *a1
   }
   else
   {
-    result = MiSwizzleInvalidPte(128LL, a1);
+    result = MiSwizzleInvalidPte(128LL);
     *v2 = result;
   }
   return result;

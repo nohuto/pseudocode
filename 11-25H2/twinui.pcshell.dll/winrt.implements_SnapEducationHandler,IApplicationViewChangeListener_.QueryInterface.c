@@ -38,10 +38,6 @@ __int64 __fastcall winrt::implements<SnapEducationHandler,IApplicationViewChange
                            a2,
                            a3);
   }
-  winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(
-    a1 + 8,
-    a2,
-    a3,
-    0LL);
+  winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(a1 + 8);
   return v5;
 }

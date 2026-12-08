@@ -28,30 +28,28 @@ void __fastcall FreeHidData(__int64 a1)
   __int64 v11; // rcx
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // rdx
-  __int64 v15; // rcx
   __int64 UserSessionState; // rax
-  bool v17; // [rsp+38h] [rbp+10h] BYREF
+  bool v15; // [rsp+38h] [rbp+10h] BYREF
 
-  v17 = 0;
+  v15 = 0;
   v2 = _HMPheFromObjectWorker(a1);
   v3 = 0;
-  if ( !*(_DWORD *)(W32GetUserSessionState(v5, v4) + 20944) && (unsigned int)GET_USERCRIT_DISPOSITION(v7, v6) == 2 )
+  if ( !*(_DWORD *)(W32GetUserSessionState(v5, v4) + 20944) && (unsigned int)GET_USERCRIT_DISPOSITION() == 2 )
   {
-    v11 = *(_QWORD *)(W32GetUserSessionState(v9, v8) + 20952);
-    v3 = v11 == 0;
-    v17 = v11 == 0;
-    if ( v11 )
+    v9 = *(_QWORD *)(W32GetUserSessionState(v7, v6) + 20952);
+    v3 = v9 == 0;
+    v15 = v9 == 0;
+    if ( v9 )
     {
-      if ( v2 != *(_QWORD *)(W32GetUserSessionState(v11, v10) + 20952) )
+      if ( v2 != *(_QWORD *)(W32GetUserSessionState(v9, v8) + 20952) )
       {
-        UserSessionState = W32GetUserSessionState(v15, v14);
+        UserSessionState = W32GetUserSessionState(v13, v12);
         ++*(_DWORD *)(UserSessionState + 20960);
       }
     }
     else
     {
-      *(_QWORD *)(W32GetUserSessionState(0LL, v10) + 20952) = v2;
+      *(_QWORD *)(W32GetUserSessionState(0LL, v8) + 20952) = v2;
     }
   }
   if ( (unsigned int)HMMarkObjectDestroy(a1) )
@@ -60,11 +58,11 @@ void __fastcall FreeHidData(__int64 a1)
     HMFreeObject(a1);
     if ( v3 )
     {
-      *(_QWORD *)(W32GetUserSessionState(v13, v12) + 20952) = 0LL;
+      *(_QWORD *)(W32GetUserSessionState(v11, v10) + 20952) = 0LL;
     }
   }
   else
   {
-    IdentifyPrimaryDestroyTarget::~IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v17);
+    IdentifyPrimaryDestroyTarget::~IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)&v15);
   }
 }

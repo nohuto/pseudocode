@@ -19,12 +19,11 @@ bool __fastcall CmpIsHiveAlreadyLoaded(__int64 a1, __int64 a2, char a3, __int64 
   __int64 v11; // rdx
   __int64 v12; // rcx
   _EX_RUNDOWN_REF *i; // rcx
-  __int64 v14; // r8
   __int64 *NextActiveHive; // rax
-  __int64 *v16; // rdi
-  __int64 v17; // rcx
-  __int64 v18; // rbx
-  __int64 v20[3]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 *v15; // rdi
+  __int64 v16; // rcx
+  __int64 v17; // rbx
+  __int64 v19[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v5 = 0;
   if ( (a3 & 0x20) == 0 )
@@ -54,26 +53,26 @@ bool __fastcall CmpIsHiveAlreadyLoaded(__int64 a1, __int64 a2, char a3, __int64 
     }
     else if ( (a3 & 0x10) != 0 )
     {
-      for ( i = 0LL; ; i = (_EX_RUNDOWN_REF *)v16 )
+      for ( i = 0LL; ; i = (_EX_RUNDOWN_REF *)v15 )
       {
         NextActiveHive = CmpGetNextActiveHive(i);
-        v16 = NextActiveHive;
+        v15 = NextActiveHive;
         if ( !NextActiveHive )
         {
           break;
         }
         if ( (NextActiveHive[514] & 0x20) != 0
           && CmpIsThisSameFile(a2, (void *)NextActiveHive[193])
-          && (v16[514] & 0x40) == 0 )
+          && (v15[514] & 0x40) == 0 )
         {
-          v20[0] = 0LL;
-          v17 = v16[367];
-          *a4 = (__int64)v16;
-          CmpConstructNameWithStatus(v17, v20, v14);
-          v18 = v20[0];
-          *a5 = v20[0];
-          ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)v16 + 205);
-          return v18 != 0;
+          v19[0] = 0LL;
+          v16 = v15[367];
+          *a4 = (__int64)v15;
+          CmpConstructNameWithStatus(v16, v19);
+          v17 = v19[0];
+          *a5 = v19[0];
+          ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)v15 + 205);
+          return v17 != 0;
         }
       }
     }

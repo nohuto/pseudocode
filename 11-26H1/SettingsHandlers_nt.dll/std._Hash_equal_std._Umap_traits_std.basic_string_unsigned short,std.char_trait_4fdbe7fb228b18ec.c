@@ -19,15 +19,11 @@ char __fastcall std::_Hash_equal<std::_Umap_traits<std::wstring,std::wstring,std
   __int64 v6; // rcx
   __int64 appended; // rax
   __int64 v8; // rsi
-  __int64 v9; // rax
-  __int64 v10; // rdx
+  const wchar_t *v9; // rax
+  const wchar_t *v10; // r8
   const wchar_t *v11; // rax
   const wchar_t *v12; // r8
-  __int64 v13; // rax
-  __int64 v14; // rdx
-  const wchar_t *v15; // rax
-  const wchar_t *v16; // r8
-  _QWORD v18[3]; // [rsp+20h] [rbp-18h] BYREF
+  _QWORD v14[3]; // [rsp+20h] [rbp-18h] BYREF
 
   if ( *(_QWORD *)(a1 + 16) != a2[2] )
   {
@@ -40,22 +36,22 @@ char __fastcall std::_Hash_equal<std::_Umap_traits<std::wstring,std::wstring,std
     appended = std::_Fnv1a_append_bytes(v6, v5, 2LL * i[4]);
     v8 = std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Find_last<std::wstring>(
            a2,
-           v18,
+           v14,
            (__int64)(i + 2),
            appended)[1];
     if ( !v8 )
     {
       return 0;
     }
-    v9 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v8 + 16);
-    v11 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)(i + 2), v10, v9);
-    if ( !std::_Traits_equal<std::char_traits<unsigned short>>(v11, i[4], v12, *(_QWORD *)(v8 + 32)) )
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v8 + 16);
+    v9 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)(i + 2));
+    if ( !std::_Traits_equal<std::char_traits<unsigned short>>(v9, i[4], v10, *(_QWORD *)(v8 + 32)) )
     {
       return 0;
     }
-    v13 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v8 + 48);
-    v15 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)(i + 6), v14, v13);
-    if ( !std::_Traits_equal<std::char_traits<unsigned short>>(v15, i[8], v16, *(_QWORD *)(v8 + 64)) )
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v8 + 48);
+    v11 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)(i + 6));
+    if ( !std::_Traits_equal<std::char_traits<unsigned short>>(v11, i[8], v12, *(_QWORD *)(v8 + 64)) )
     {
       return 0;
     }

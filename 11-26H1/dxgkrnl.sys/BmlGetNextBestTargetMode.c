@@ -46,24 +46,23 @@ __int64 __fastcall BmlGetNextBestTargetMode(
   __int64 v28; // rax
   __int64 v29; // rdx
   __int64 v30; // r8
-  __int64 v31; // r9
-  __int64 v32; // rcx
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  __int64 v35; // r8
-  _DWORD *v36; // rdx
-  char v37; // r8
+  __int64 v31; // rcx
+  __int64 v32; // rdx
+  __int64 v33; // rcx
+  __int64 v34; // r8
+  _DWORD *v35; // rdx
+  char v36; // r8
   D3DDDI_RATIONAL PresentationVSync; // rax
-  unsigned int v39; // r10d
-  __int64 v40; // rdx
-  UINT v41; // r11d
+  unsigned int v38; // r10d
+  __int64 v39; // rdx
+  UINT v40; // r11d
   struct DXGADAPTER *ContainingAdapter; // rax
   __int64 result; // rax
-  int v44; // ebp
-  D3DDDI_RATIONAL v45; // rcx
+  int v43; // ebp
+  D3DDDI_RATIONAL v44; // rcx
   bool refreshed; // al
-  const struct _D3DDDI_RATIONAL *v47; // rdx
-  char v49; // [rsp+A8h] [rbp+30h]
+  const struct _D3DDDI_RATIONAL *v46; // rdx
+  char v48; // [rsp+A8h] [rbp+30h]
 
   v10 = (unsigned __int16)a3;
   v13 = WdLogNewEntry5_WdTrace(a1, a2, a3);
@@ -96,13 +95,13 @@ __int64 __fastcall BmlGetNextBestTargetMode(
   {
     v19 = 0LL;
     v20 = 120 * v10;
-    v49 = 0;
+    v48 = 0;
     *(_QWORD *)(120 * v10 + a1 + 100) = 0LL;
     if ( (*(_DWORD *)(a1 + 8) & 8) != 0 )
     {
       WdLogNewEntry5_WdTrace(v17, v16, v14);
       WdLogGlobalForLineNumber = 2764;
-      v49 = 1;
+      v48 = 1;
     }
     NextMode = 0LL;
     v22 = (_QWORD *)((char *)a4 + 48);
@@ -127,23 +126,22 @@ __int64 __fastcall BmlGetNextBestTargetMode(
       v25[7] = *((unsigned int *)NextMode + 24);
       WdLogGlobalForLineNumber = 2777;
       v28 = WdLogNewEntry5_WdTrace(v26, v25, v27);
-      v32 = *((unsigned int *)NextMode + 32);
-      *(_QWORD *)(v28 + 24) = v32;
+      v31 = *((unsigned int *)NextMode + 32);
+      *(_QWORD *)(v28 + 24) = v31;
       ++*(_DWORD *)(v20 + a1 + 100);
       WdLogGlobalForLineNumber = 2779;
-      if ( NextMode == (struct DMMVIDPNTARGETMODE *)v18
-        || (LOBYTE(v31) = v49, !BmlDoesTargetModeObeyConstraint(a1, v10, (__int64)NextMode, v31)) )
+      if ( NextMode == (struct DMMVIDPNTARGETMODE *)v18 || !BmlDoesTargetModeObeyConstraint(a1, v10, (__int64)NextMode) )
       {
-        WdLogNewEntry5_WdTrace(v32, v29, v30);
+        WdLogNewEntry5_WdTrace(v31, v29, v30);
         WdLogGlobalForLineNumber = 2787;
       }
       else
       {
         ++*(_DWORD *)(v20 + a1 + 104);
-        if ( (unsigned int)BmlCompareTargetModes(a1, a2, v10, (__int64)NextMode, v19, v49) == 1
-          && (!v18 || (unsigned int)BmlCompareTargetModes(a1, a2, v10, (__int64)NextMode, v18, v49) == -1) )
+        if ( (unsigned int)BmlCompareTargetModes(a1, a2, v10, (__int64)NextMode, v19, v48) == 1
+          && (!v18 || (unsigned int)BmlCompareTargetModes(a1, a2, v10, (__int64)NextMode, v18, v48) == -1) )
         {
-          WdLogNewEntry5_WdTrace(v34, v33, v35);
+          WdLogNewEntry5_WdTrace(v33, v32, v34);
           WdLogGlobalForLineNumber = 2816;
           v19 = (__int64)NextMode;
         }
@@ -159,80 +157,80 @@ LABEL_33:
       WdLogGlobalForLineNumber = 2973;
       return result;
     }
-    v36 = *(_DWORD **)(v20 + a1 + 16);
+    v35 = *(_DWORD **)(v20 + a1 + 16);
     *a7 = *(_DWORD *)(v19 + 24);
-    if ( (*v36 & 0x1000000) == 0 )
+    if ( (*v35 & 0x1000000) == 0 )
     {
       *a8 = DMMVIDEOSIGNALMODE::GetPresentationVSync((const struct _D3DKMDT_VIDEO_SIGNAL_INFO *)(v19 + 72));
       *a9 = 1;
-      if ( (v37 & 1) != 0
+      if ( (v36 & 1) != 0
         && DMMVIDPNTARGETMODE::SupportVirtualRefreshRate((DMMVIDPNTARGETMODE *)v19)
         && (unsigned int)BmlDetermineBoostMultiplier(v19, (unsigned int *)&qword_1401693D8) )
       {
         PresentationVSync = DMMVIDEOSIGNALMODE::GetPresentationVSync((const struct _D3DKMDT_VIDEO_SIGNAL_INFO *)(v19 + 72));
-        v40 = qword_1401693D8;
-        v41 = v39 * PresentationVSync.Denominator;
-        if ( __PAIR64__(v39 * PresentationVSync.Denominator, PresentationVSync.Numerator) == qword_1401693D8 && v39 > 1 )
+        v39 = qword_1401693D8;
+        v40 = v38 * PresentationVSync.Denominator;
+        if ( __PAIR64__(v38 * PresentationVSync.Denominator, PresentationVSync.Numerator) == qword_1401693D8 && v38 > 1 )
         {
           a8->Numerator = PresentationVSync.Numerator;
-          a8->Denominator = v41;
-          *a9 = v39;
+          a8->Denominator = v40;
+          *a9 = v38;
         }
         else if ( PresentationVSync.Numerator * (unsigned __int64)(unsigned int)dword_1401693D4 < (unsigned int)dword_1401693D0
-                                                                                                * (unsigned __int64)(v41 + PresentationVSync.Denominator) )
+                                                                                                * (unsigned __int64)(v40 + PresentationVSync.Denominator) )
         {
-          if ( v39 > 1 )
+          if ( v38 > 1 )
           {
             if ( PresentationVSync.Numerator * (unsigned __int64)HIDWORD(qword_1401693E0) < (unsigned int)qword_1401693E0
-                                                                                          * (unsigned __int64)v41
-              || __PAIR64__(v41, PresentationVSync.Numerator) == qword_1401693E0 )
+                                                                                          * (unsigned __int64)v40
+              || __PAIR64__(v40, PresentationVSync.Numerator) == qword_1401693E0 )
             {
-              *a9 = v39;
+              *a9 = v38;
               a8->Numerator = PresentationVSync.Numerator;
-              a8->Denominator = v41;
+              a8->Denominator = v40;
             }
             else
             {
-              *a9 = v39;
-              *a8 = (D3DDDI_RATIONAL)v40;
+              *a9 = v38;
+              *a8 = (D3DDDI_RATIONAL)v39;
             }
           }
         }
         else
         {
           a8->Numerator = PresentationVSync.Numerator;
-          *a9 = v39 + 1;
-          a8->Denominator = v41 + PresentationVSync.Denominator;
+          *a9 = v38 + 1;
+          a8->Denominator = v40 + PresentationVSync.Denominator;
         }
       }
       goto LABEL_27;
     }
-    v44 = v36[60];
-    if ( v44 == -1 )
+    v43 = v35[60];
+    if ( v43 == -1 )
     {
-      v44 = BmlDetermineBoostMultiplier(v19, v36 + 56);
+      v43 = BmlDetermineBoostMultiplier(v19, v35 + 56);
     }
     if ( DMMVIDPNTARGETMODE::SupportVirtualRefreshRate((DMMVIDPNTARGETMODE *)v19) )
     {
       refreshed = DMMVIDPNTARGETMODE::SupportVirtualRefreshRate(
                     (DMMVIDPNTARGETMODE *)v19,
                     (const struct _D3DDDI_RATIONAL *)(*(_QWORD *)(v20 + a1 + 16) + 224LL));
-      v47 = (const struct _D3DDDI_RATIONAL *)(*(_QWORD *)(v20 + a1 + 16) + 224LL);
+      v46 = (const struct _D3DDDI_RATIONAL *)(*(_QWORD *)(v20 + a1 + 16) + 224LL);
       if ( refreshed )
       {
-        v45 = *v47;
-        v15 = v44;
+        v44 = *v46;
+        v15 = v43;
         goto LABEL_32;
       }
-      if ( DMMVIDPNTARGETMODE::SupportVirtualRefreshRate((DMMVIDPNTARGETMODE *)v19, v47) )
+      if ( DMMVIDPNTARGETMODE::SupportVirtualRefreshRate((DMMVIDPNTARGETMODE *)v19, v46) )
       {
-        v45 = *(D3DDDI_RATIONAL *)(*(_QWORD *)(v20 + a1 + 16) + 224LL);
+        v44 = *(D3DDDI_RATIONAL *)(*(_QWORD *)(v20 + a1 + 16) + 224LL);
         goto LABEL_32;
       }
     }
-    v45 = DMMVIDEOSIGNALMODE::GetPresentationVSync((const struct _D3DKMDT_VIDEO_SIGNAL_INFO *)(v19 + 72));
+    v44 = DMMVIDEOSIGNALMODE::GetPresentationVSync((const struct _D3DKMDT_VIDEO_SIGNAL_INFO *)(v19 + 72));
 LABEL_32:
-    *a8 = v45;
+    *a8 = v44;
     *a9 = v15;
 LABEL_27:
     ContainingAdapter = VIDPN_MGR::GetContainingAdapter(*(VIDPN_MGR **)(a2 + 48));

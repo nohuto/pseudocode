@@ -93,7 +93,7 @@ LABEL_4:
   *(_QWORD *)a2 = ValidPte;
   if ( v16 )
   {
-    MiWritePteShadow(a2, ValidPte);
+    MiWritePteShadow(a2);
   }
   v17 = (unsigned __int64 *)(((__int64)(a2 << 25) >> 16) + 3944);
   v18 = 0;
@@ -125,7 +125,7 @@ LABEL_7:
   *v17 = v12;
   if ( v18 )
   {
-    MiWritePteShadow((__int64)v17, v12);
+    MiWritePteShadow((__int64)v17);
   }
   return v10;
 }

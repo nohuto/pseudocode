@@ -26,7 +26,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::scoped_input_iterable<winrt
     v7 = v3 & -(__int64)(v3 != -25);
     winrt::make<winrt::iterable_base<winrt::impl::scoped_input_iterable<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,std::pair<winrt::hstring const,winrt::hstring> const *>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,winrt::impl::no_collection_version>::iterator,winrt::impl::scoped_input_iterable<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,std::pair<winrt::hstring const,winrt::hstring> const *> *>(
       &v6,
-      &v7);
+      (__int64)&v7);
     v4 = v6;
     v6 = 0LL;
     *a2 = v4;

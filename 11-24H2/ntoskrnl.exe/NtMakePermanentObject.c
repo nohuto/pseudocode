@@ -42,7 +42,7 @@ NTSTATUS NtMakePermanentObject(HANDLE Handle)
     v6 = (unsigned __int64 *)((char *)Object - 32);
     v7 = (char *)Object - 32;
     --CurrentThread->KernelApcDisable;
-    v8 = KeAbPreAcquire((__int64)v7, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)v7, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
     {

@@ -9,14 +9,12 @@
 __int64 InitSMSLookaside()
 {
   __int64 v0; // rbx
-  int v1; // edx
-  int v2; // ecx
-  __int64 v3; // r8
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
+  __int64 v1; // rdx
+  __int64 v2; // rcx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
 
   v0 = Win32AllocPagedLookasideList(136LL, 1634497365LL, 1836282709LL, 8LL);
-  *(_QWORD *)(W32GetUserSessionState(v2, v1, v3) + 70456) = v0;
-  return *(_QWORD *)(W32GetUserSessionState(v5, v4, v6) + 70456) == 0LL ? 0xC0000017 : 0;
+  *(_QWORD *)(W32GetUserSessionState(v2, v1) + 70456) = v0;
+  return *(_QWORD *)(W32GetUserSessionState(v4, v3) + 70456) == 0LL ? 0xC0000017 : 0;
 }

@@ -21,19 +21,17 @@ __int64 __fastcall xxxDWP_DoNCActivate(struct tagWND *a1, char a2, __int64 a3)
   int v6; // r14d
   int v7; // ecx
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
   __int64 result; // rax
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // rbx
-  void *v15; // rax
-  __int64 v16; // rcx
-  __int16 v17; // bp
-  HRGN v18; // rsi
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rbx
+  void *v13; // rax
+  __int64 v14; // rcx
+  __int16 v15; // bp
+  HRGN v16; // rsi
   Gre::Base *DCEx; // rdi
-  __int64 v20; // rcx
-  HDC v21; // rdx
+  __int64 v18; // rcx
+  HDC v19; // rdx
   int WindowBorders; // eax
 
   v5 = 4108;
@@ -50,28 +48,28 @@ __int64 __fastcall xxxDWP_DoNCActivate(struct tagWND *a1, char a2, __int64 a3)
   SetOrClrWF(v7, a1, 0x40u, 1);
   if ( a3 != -1 )
   {
-    v16 = *((_QWORD *)a1 + 5);
-    if ( (*(_BYTE *)(v16 + 31) & 0x10) != 0 && (*(_BYTE *)(v16 + 17) & 1) == 0 )
+    v14 = *((_QWORD *)a1 + 5);
+    if ( (*(_BYTE *)(v14 + 31) & 0x10) != 0 && (*(_BYTE *)(v14 + 17) & 1) == 0 )
     {
-      v17 = AreNonClientAreasToBePainted(a1, v8, v9, v10);
-      if ( v17 )
+      v15 = AreNonClientAreasToBePainted(a1, v8);
+      if ( v15 )
       {
-        v18 = (HRGN)UserValidateCopyRgn(a3);
-        DCEx = (Gre::Base *)_GetDCEx((HWND)a1, v18, 0x10001u);
+        v16 = (HRGN)UserValidateCopyRgn(a3);
+        DCEx = (Gre::Base *)_GetDCEx((HWND)a1, v16, 0x10001u);
         if ( DCEx )
         {
-          v20 = *((_QWORD *)a1 + 5);
-          if ( (*(_BYTE *)(v20 + 16) & 1) != 0 )
+          v18 = *((_QWORD *)a1 + 5);
+          if ( (*(_BYTE *)(v18 + 16) & 1) != 0 )
           {
-            WindowBorders = GetWindowBorders(*(_DWORD *)(v20 + 28), *(_DWORD *)(v20 + 24));
+            WindowBorders = GetWindowBorders(*(_DWORD *)(v18 + 28), *(_DWORD *)(v18 + 24));
             xxxMenuBarDraw(a1, DCEx, WindowBorders, WindowBorders);
           }
-          xxxDrawCaptionBar(a1, DCEx, v5 | v17);
-          _ReleaseDC((HWND)DCEx, v21);
+          xxxDrawCaptionBar(a1, DCEx, v5 | v15);
+          _ReleaseDC((HWND)DCEx, v19);
         }
         else
         {
-          GreDeleteObject((__int64)v18);
+          GreDeleteObject((__int64)v16);
         }
       }
     }
@@ -82,9 +80,9 @@ __int64 __fastcall xxxDWP_DoNCActivate(struct tagWND *a1, char a2, __int64 a3)
     result = *((_QWORD *)a1 + 5);
     if ( (*(_BYTE *)(result + 26) & 8) != 0 )
     {
-      v14 = *(_QWORD *)a1;
-      v15 = (void *)ReferenceDwmApiPort(v13, v12);
-      return DwmAsyncActivationChange(v15, v14, v6);
+      v12 = *(_QWORD *)a1;
+      v13 = (void *)ReferenceDwmApiPort(v11, v10);
+      return DwmAsyncActivationChange(v13, v12, v6);
     }
   }
   return result;

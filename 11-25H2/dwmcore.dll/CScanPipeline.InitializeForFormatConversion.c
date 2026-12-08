@@ -68,7 +68,7 @@ __int64 __fastcall CScanPipeline::InitializeForFormatConversion(
   si128 = _mm_load_si128((const __m128i *)&_xmm);
   v23[0] = this;
   v23[1] = this + 80;
-  appended = ScanPipelineBuilder::Append_Convert((int *)v23, (__int64)a2, (__int64)a3, (__int64)v13);
+  appended = ScanPipelineBuilder::Append_Convert((int *)v23, (__int64)a2, (__int64)a3);
   v10 = appended;
   if ( appended < 0 )
   {

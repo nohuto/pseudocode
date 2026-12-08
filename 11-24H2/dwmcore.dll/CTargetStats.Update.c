@@ -64,7 +64,7 @@ void __fastcall CTargetStats::Update(CTargetStats *this, LARGE_INTEGER a2)
       {
         v7 = (_QWORD *)((char *)v4 + 264);
         PerformanceCount.LowPart = 0;
-        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v4 + 33, 0LL) )
+        if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v4 + 33) )
         {
           (*(void (__fastcall **)(_QWORD, LARGE_INTEGER *))(*(_QWORD *)*v7 + 120LL))(*v7, &PerformanceCount);
         }

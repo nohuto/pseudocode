@@ -11,12 +11,12 @@ __int64 __fastcall DisplayID_FindCtaExtendedDataBlock(__int64 *a1, char a2, _QWO
 {
   __int64 result; // rax
   __int64 v8; // rdx
-  unsigned __int8 *v9; // rcx
-  unsigned __int8 *v10; // r8
+  _BYTE *v9; // rcx
+  unsigned __int64 v10; // r8
   char v11; // dl
-  unsigned __int8 *v12; // r10
+  _BYTE *v12; // r10
   _BYTE *v13; // r9
-  unsigned __int8 *v14; // [rsp+40h] [rbp+18h] BYREF
+  _BYTE *v14; // [rsp+40h] [rbp+18h] BYREF
 
   *a3 = 0LL;
   *a4 = 0;
@@ -24,21 +24,21 @@ __int64 __fastcall DisplayID_FindCtaExtendedDataBlock(__int64 *a1, char a2, _QWO
   result = DisplayID_GetBlock(a1, 129, &v14);
   if ( (int)result >= 0 )
   {
-    if ( *v14 == 0x81 && (v8 = v14[2], (unsigned __int8)v8 <= 0xF8u) )
+    if ( *v14 == 0x81 && (v8 = (unsigned __int8)v14[2], (unsigned __int8)v8 <= 0xF8u) )
     {
       if ( (unsigned __int8)v8 < 0xFDu && (_BYTE)v8 != 0 )
       {
         if ( (_BYTE)v8 )
         {
           v9 = v14 + 3;
-          v10 = &v14[v8 + 3];
-          if ( v14 + 3 < v10 )
+          v10 = (unsigned __int64)&v14[v8 + 3];
+          if ( (unsigned __int64)(v14 + 3) < v10 )
           {
             do
             {
               v11 = *v9 & 0x1F;
               v12 = &v9[(unsigned __int8)(v11 + 1)];
-              if ( v12 > v10 )
+              if ( (unsigned __int64)v12 > v10 )
               {
                 break;
               }
@@ -58,7 +58,7 @@ __int64 __fastcall DisplayID_FindCtaExtendedDataBlock(__int64 *a1, char a2, _QWO
               }
               v9 += (unsigned __int8)(v11 + 1);
             }
-            while ( v12 < v10 );
+            while ( (unsigned __int64)v12 < v10 );
           }
         }
       }

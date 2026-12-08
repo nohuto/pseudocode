@@ -22,8 +22,6 @@ void __fastcall InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegi
   __int64 v3; // rbx
   __int64 *CurrentThreadWin32Thread; // rax
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
 
   v2 = *this;
   v3 = 0LL;
@@ -35,6 +33,6 @@ void __fastcall InputTraceLogging::ThreadLockedPerfRegion::~ThreadLockedPerfRegi
       v3 = *CurrentThreadWin32Thread;
     }
     *(_QWORD *)(v3 + 376) = v2[6];
-    InputTraceLogging::ThreadLockedPerfRegion::Cleanup(this, v6, v7, v8);
+    InputTraceLogging::ThreadLockedPerfRegion::Cleanup(this, v6);
   }
 }

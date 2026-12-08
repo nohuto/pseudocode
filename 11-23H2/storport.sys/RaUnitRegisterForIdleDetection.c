@@ -20,42 +20,38 @@ __int64 __fastcall RaUnitRegisterForIdleDetection(unsigned __int8 *CallbackConte
   __int64 v2; // rsi
   int v5; // edi
   unsigned __int8 v6; // al
-  __int64 v7; // r8
-  __int64 v8; // rax
-  __int64 v9; // r14
-  int v10; // r12d
-  int v11; // esi
-  int v12; // r13d
-  __int64 v13; // r8
-  __int64 v15; // rax
-  int v16; // ecx
-  __int64 v17; // r8
-  int v18; // edx
-  __int64 v19; // rcx
-  char v20; // di
-  SIZE_T v21; // rdx
-  __int64 v22; // rax
+  __int64 v7; // rax
+  __int64 v8; // r14
+  int v9; // r12d
+  int v10; // esi
+  int v11; // r13d
+  __int64 v12; // r8
+  __int64 v14; // rax
+  int v15; // ecx
+  __int64 v16; // r8
+  int v17; // edx
+  char v18; // di
+  SIZE_T v19; // rdx
+  __int64 v20; // rax
   char *Pool; // rax
-  char *v24; // rsi
-  int v25; // ecx
-  _EX_RUNDOWN_REF_CACHE_AWARE *v26; // rcx
-  int v27; // eax
-  __int64 v28; // r8
-  _DWORD *v29; // rcx
-  int v30; // eax
-  __int64 v31; // rdx
-  __int64 *v32; // rcx
+  char *v22; // rsi
+  int v23; // ecx
+  _EX_RUNDOWN_REF_CACHE_AWARE *v24; // rcx
+  int v25; // eax
+  __int64 v26; // r8
+  _DWORD *v27; // rcx
+  int v28; // eax
+  __int64 v29; // rdx
+  __int64 v30; // r8
+  __int64 *v31; // rcx
   PVOID *Handle; // [rsp+20h] [rbp-79h]
-  unsigned int v34; // [rsp+48h] [rbp-51h]
-  int v35; // [rsp+80h] [rbp-19h]
-  int v36; // [rsp+84h] [rbp-15h]
-  __int128 v37; // [rsp+88h] [rbp-11h] BYREF
-  __int64 v38; // [rsp+98h] [rbp-1h]
-  __int128 v39; // [rsp+A0h] [rbp+7h] BYREF
+  unsigned int v33; // [rsp+48h] [rbp-51h]
+  int v34; // [rsp+80h] [rbp-19h]
+  int v35; // [rsp+84h] [rbp-15h]
 
   v2 = *((_QWORD *)CallbackContext + 3);
-  v36 = 0;
-  v35 = -1;
+  v35 = 0;
+  v34 = -1;
   v5 = 0;
   if ( RuntimePowerDisabled )
   {
@@ -76,25 +72,13 @@ LABEL_61:
       goto LABEL_16;
     }
     v6 = _interlockedbittestandset((volatile signed __int32 *)CallbackContext + 114, 0);
-    v36 = v6;
+    v35 = v6;
     if ( !v6 )
     {
       CallbackContext[449] ^= (CallbackContext[449] ^ (4 * (*(_DWORD *)(a2 + 8) >> 1))) & 4;
       if ( RaidIsUnitControlSupported((__int64)CallbackContext, 4) )
       {
-        v19 = *((_QWORD *)CallbackContext + 3);
-        v39 = 0LL;
-        v38 = 0LL;
-        v37 = 0LL;
-        LOWORD(v39) = 1;
-        DWORD1(v39) = 4;
-        WORD1(v39) = *(_WORD *)(v19 + 56);
-        WORD4(v39) = *((_WORD *)CallbackContext + 48);
-        BYTE10(v39) = CallbackContext[98];
-        *((_QWORD *)&v37 + 1) = &v39;
-        *(_QWORD *)&v37 = 0x1800000001LL;
-        LOBYTE(v38) = 1;
-        v5 = RaCallMiniportUnitControl(v19 + 336, 4LL, (__int64)&v37);
+        v5 = RaCallMiniportUnitControl(*((_QWORD *)CallbackContext + 3) + 336LL);
       }
       if ( *((_QWORD *)CallbackContext + 224) )
       {
@@ -102,8 +86,8 @@ LABEL_61:
       }
       if ( (*(_BYTE *)(v2 + 104) & 0x20) != 0 )
       {
-        v20 = 0;
-        v21 = 264LL;
+        v18 = 0;
+        v19 = 264LL;
         if ( (*(_BYTE *)(v2 + 110) & 0x40) == 0 )
         {
           goto LABEL_41;
@@ -117,109 +101,109 @@ LABEL_61:
 LABEL_14:
           CallbackContext[449] &= ~4u;
 LABEL_15:
-          RaidSetD3Cold(*((_DEVICE_OBJECT **)CallbackContext + 1), (CallbackContext[449] & 4) != 0, v7);
+          RaidSetD3Cold(*((_DEVICE_OBJECT **)CallbackContext + 1), (CallbackContext[449] & 4) != 0);
           goto LABEL_16;
         }
-        v20 = 0;
+        v18 = 0;
       }
-      v22 = *(_QWORD *)(v2 + 4896);
-      v21 = 264LL;
-      if ( v22 && (*(_DWORD *)(v22 + 20) & 0x100) == 0 )
+      v20 = *(_QWORD *)(v2 + 4896);
+      v19 = 264LL;
+      if ( v20 && (*(_DWORD *)(v20 + 20) & 0x100) == 0 )
       {
-        v20 = 1;
-        v21 = 296LL;
+        v18 = 1;
+        v19 = 296LL;
       }
 LABEL_41:
-      Pool = (char *)RaidAllocatePool(POOL_FLAG_NON_PAGED, v21, 0x4F506152u, *((void **)CallbackContext + 1));
-      v24 = Pool;
+      Pool = (char *)RaidAllocatePool(POOL_FLAG_NON_PAGED, v19, 0x4F506152u, *((void **)CallbackContext + 1));
+      v22 = Pool;
       if ( Pool )
       {
-        v25 = *((_DWORD *)Pool + 8);
+        v23 = *((_DWORD *)Pool + 8);
         *((_DWORD *)Pool + 4) = 0;
-        *((_DWORD *)Pool + 8) = v25 & 0xFFFFFFF1 | 0xA;
+        *((_DWORD *)Pool + 8) = v23 & 0xFFFFFFF1 | 0xA;
         *((_QWORD *)Pool + 11) = Pool + 80;
         *((_QWORD *)Pool + 10) = Pool + 80;
         KeInitializeSpinLock((PKSPIN_LOCK)Pool + 12);
-        *((_QWORD *)v24 + 1) = v24 + 184;
-        *((_DWORD *)v24 + 47) = 16;
-        *((_DWORD *)v24 + 46) = 1;
-        *((_DWORD *)v24 + 48) = 1;
-        *((_DWORD *)v24 + 52) = 1;
-        *((_DWORD *)v24 + 50) = 1;
-        *((_DWORD *)v24 + 51) = 32;
-        *(_OWORD *)(v24 + 216) = xmmword_1C008A070;
-        *((_DWORD *)v24 + 58) = 1;
-        *((_DWORD *)v24 + 59) = 32;
-        *((_QWORD *)v24 + 30) = 0LL;
-        *((_QWORD *)v24 + 31) = 0LL;
-        *((_DWORD *)v24 + 64) = -1;
-        if ( v20 )
+        *((_QWORD *)v22 + 1) = v22 + 184;
+        *((_DWORD *)v22 + 47) = 16;
+        *((_DWORD *)v22 + 46) = 1;
+        *((_DWORD *)v22 + 48) = 1;
+        *((_DWORD *)v22 + 52) = 1;
+        *((_DWORD *)v22 + 50) = 1;
+        *((_DWORD *)v22 + 51) = 32;
+        *(_OWORD *)(v22 + 216) = xmmword_1C008A070;
+        *((_DWORD *)v22 + 58) = 1;
+        *((_DWORD *)v22 + 59) = 32;
+        *((_QWORD *)v22 + 30) = 0LL;
+        *((_QWORD *)v22 + 31) = 0LL;
+        *((_DWORD *)v22 + 64) = -1;
+        if ( v18 )
         {
-          *((_DWORD *)v24 + 49) |= 0x100u;
-          *((_DWORD *)v24 + 52) = 2;
-          *((_DWORD *)v24 + 66) = 1;
-          *((_DWORD *)v24 + 67) = 32;
-          *((_QWORD *)v24 + 34) = 0LL;
-          *((_QWORD *)v24 + 35) = 0LL;
-          *((_DWORD *)v24 + 72) = -1;
-          *((_DWORD *)v24 + 8) |= 0x1000u;
+          *((_DWORD *)v22 + 49) |= 0x100u;
+          *((_DWORD *)v22 + 52) = 2;
+          *((_DWORD *)v22 + 66) = 1;
+          *((_DWORD *)v22 + 67) = 32;
+          *((_QWORD *)v22 + 34) = 0LL;
+          *((_QWORD *)v22 + 35) = 0LL;
+          *((_DWORD *)v22 + 72) = -1;
+          *((_DWORD *)v22 + 8) |= 0x1000u;
         }
         v5 = RaidRegisterForRuntimePowerManagement(
                *((PDEVICE_OBJECT *)CallbackContext + 1),
-               (int *)v24 + 46,
+               (int *)v22 + 46,
                (__int64)CallbackContext,
-               (POHANDLE *)v24);
+               (POHANDLE *)v22);
         if ( v5 >= 0 )
         {
-          if ( *(_QWORD *)v24 )
+          if ( *(_QWORD *)v22 )
           {
-            PoFxSetComponentLatency(*(POHANDLE *)v24, 0, 0xFFFFFFFFFFFFFFFFuLL);
-            PoFxSetComponentResidency(*(POHANDLE *)v24, 0, 0xFFFFFFFFFFFFFFFFuLL);
-            v26 = (_EX_RUNDOWN_REF_CACHE_AWARE *)*((_QWORD *)CallbackContext + 223);
-            *((_QWORD *)CallbackContext + 224) = v24;
-            ExReInitializeRundownProtectionCacheAware(v26);
+            PoFxSetComponentLatency(*(POHANDLE *)v22, 0, 0xFFFFFFFFFFFFFFFFuLL);
+            PoFxSetComponentResidency(*(POHANDLE *)v22, 0, 0xFFFFFFFFFFFFFFFFuLL);
+            v24 = (_EX_RUNDOWN_REF_CACHE_AWARE *)*((_QWORD *)CallbackContext + 223);
+            *((_QWORD *)CallbackContext + 224) = v22;
+            ExReInitializeRundownProtectionCacheAware(v24);
             CallbackContext[449] |= 0x80u;
 LABEL_47:
             *(_DWORD *)(*((_QWORD *)CallbackContext + 224) + 32LL) ^= (*(_DWORD *)(a2 + 8) ^ *(_DWORD *)(*((_QWORD *)CallbackContext + 224) + 32LL)) & 1;
-            v27 = *((_DWORD *)CallbackContext + 467);
-            v28 = *((_QWORD *)CallbackContext + 224);
-            if ( v27 != -1 )
+            v25 = *((_DWORD *)CallbackContext + 467);
+            v26 = *((_QWORD *)CallbackContext + 224);
+            if ( v25 != -1 )
             {
               goto LABEL_58;
             }
-            v29 = *(_DWORD **)(v28 + 8);
-            if ( *v29 < 2u )
+            v27 = *(_DWORD **)(v26 + 8);
+            if ( *v27 < 2u )
             {
               goto LABEL_57;
             }
-            v30 = v29[3];
-            if ( (v30 & 0x10) != 0 )
+            v28 = v27[3];
+            if ( (v28 & 0x10) != 0 )
             {
-              v27 = v29[4];
+              v25 = v27[4];
               goto LABEL_58;
             }
-            if ( *v29 >= 3u && (v30 & 0x20) != 0 )
+            if ( *v27 >= 3u && (v28 & 0x20) != 0 )
             {
-              v27 = 0;
+              v25 = 0;
             }
             else
             {
 LABEL_57:
-              v27 = 300000;
+              v25 = 300000;
             }
 LABEL_58:
-            *(_DWORD *)(v28 + 24) = v27;
+            *(_DWORD *)(v26 + 24) = v25;
             *(_DWORD *)(*((_QWORD *)CallbackContext + 224) + 20LL) = *(_DWORD *)(a2 + 12);
             RaidUnitPoFxSetDeviceIdleTimeout((__int64)CallbackContext, *(_DWORD *)(a2 + 12), 1);
             PoFxStartDevicePowerManagement(**((POHANDLE **)CallbackContext + 224));
-            v7 = *((_QWORD *)CallbackContext + 224);
-            if ( (*(_DWORD *)(v7 + 32) & 0x100) != 0 )
+            v30 = *((_QWORD *)CallbackContext + 224);
+            if ( (*(_DWORD *)(v30 + 32) & 0x100) != 0 )
             {
-              LOBYTE(v31) = 1;
+              LOBYTE(v29) = 1;
               PoRegisterCoalescingCallback(
                 (__int64)&RaidUnitIoCoalescingCallback,
-                v31,
-                v7 + 104,
+                v29,
+                v30 + 104,
                 (__int64)CallbackContext);
               PoRegisterPowerSettingCallback(
                 *((PDEVICE_OBJECT *)CallbackContext + 1),
@@ -240,7 +224,7 @@ LABEL_58:
           }
           v5 = -1073741823;
         }
-        ExFreePoolWithTag(v24, 'OPaR');
+        ExFreePoolWithTag(v22, 'OPaR');
       }
       else
       {
@@ -255,11 +239,11 @@ LABEL_26:
     }
     goto LABEL_61;
   }
-  v15 = *((_QWORD *)CallbackContext + 224);
-  v16 = *(_DWORD *)(a2 + 12);
-  if ( v16 != *(_DWORD *)(v15 + 20) )
+  v14 = *((_QWORD *)CallbackContext + 224);
+  v15 = *(_DWORD *)(a2 + 12);
+  if ( v15 != *(_DWORD *)(v14 + 20) )
   {
-    *(_DWORD *)(v15 + 20) = v16;
+    *(_DWORD *)(v14 + 20) = v15;
     if ( _bittest((const signed __int32 *)(*((_QWORD *)CallbackContext + 224) + 32LL), 8u) )
     {
       RaidUnitAdaptiveIdleTimeout((unsigned int *)CallbackContext);
@@ -269,58 +253,58 @@ LABEL_26:
       RaidUnitPoFxSetDeviceIdleTimeout((__int64)CallbackContext, *(_DWORD *)(a2 + 12), 0);
     }
   }
-  v17 = *((_QWORD *)CallbackContext + 224);
-  v18 = *(_DWORD *)(a2 + 8) & 1;
-  if ( v18 != (*(_DWORD *)(v17 + 32) & 1) )
+  v16 = *((_QWORD *)CallbackContext + 224);
+  v17 = *(_DWORD *)(a2 + 8) & 1;
+  if ( v17 != (*(_DWORD *)(v16 + 32) & 1) )
   {
-    *(_DWORD *)(v17 + 32) = v18 | *(_DWORD *)(v17 + 32) & 0xFFFFFFFE;
+    *(_DWORD *)(v16 + 32) = v17 | *(_DWORD *)(v16 + 32) & 0xFFFFFFFE;
   }
   ExReleaseRundownProtectionCacheAware(*((PEX_RUNDOWN_REF_CACHE_AWARE *)CallbackContext + 223));
 LABEL_16:
   if ( StorEtwLoggingEnabled )
   {
-    v8 = *((_QWORD *)CallbackContext + 3);
-    v9 = 0LL;
+    v7 = *((_QWORD *)CallbackContext + 3);
+    v8 = 0LL;
+    v9 = 0;
     v10 = 0;
     v11 = 0;
-    v12 = 0;
-    if ( v8 )
+    if ( v7 )
     {
-      v35 = *(_DWORD *)(v8 + 56);
+      v34 = *(_DWORD *)(v7 + 56);
     }
     if ( RaidUnitCheckAndAcquirePoFx((__int64)CallbackContext) )
     {
-      v32 = (__int64 *)*((_QWORD *)CallbackContext + 224);
-      v9 = *v32;
-      v11 = v32[4] & 1;
-      v12 = *((_DWORD *)v32 + 5);
-      v10 = *(_DWORD *)(v32[1] + 24);
+      v31 = (__int64 *)*((_QWORD *)CallbackContext + 224);
+      v8 = *v31;
+      v10 = v31[4] & 1;
+      v11 = *((_DWORD *)v31 + 5);
+      v9 = *(_DWORD *)(v31[1] + 24);
       ExReleaseRundownProtectionCacheAware(*((PEX_RUNDOWN_REF_CACHE_AWARE *)CallbackContext + 223));
     }
     if ( (byte_1C0093A02 & 0x10) != 0 )
     {
-      v34 = (*(_DWORD *)(a2 + 8) >> 1) & 1;
-      LODWORD(Handle) = v35;
+      v33 = (*(_DWORD *)(a2 + 8) >> 1) & 1;
+      LODWORD(Handle) = v34;
       McTemplateK0pquuudttqqttq_EtwWriteTransfer(
         *(_DWORD *)(a2 + 8) & 1,
-        v34,
-        v13,
-        v9,
+        v33,
+        v12,
+        v8,
         Handle,
         CallbackContext[96],
         CallbackContext[97],
         CallbackContext[98],
         v5,
-        v34,
+        v33,
         *(_DWORD *)(a2 + 8) & 1,
         *(_DWORD *)(a2 + 12),
-        v10,
+        v9,
         (CallbackContext[449] >> 2) & 1,
-        v11,
-        v12);
+        v10,
+        v11);
     }
   }
-  if ( !v36 )
+  if ( !v35 )
   {
     *((_DWORD *)CallbackContext + 114) &= ~1u;
   }

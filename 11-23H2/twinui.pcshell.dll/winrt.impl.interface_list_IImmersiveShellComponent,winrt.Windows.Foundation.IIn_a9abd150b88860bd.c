@@ -18,7 +18,7 @@ __int64 __fastcall winrt::impl::interface_list<IImmersiveShellComponent,winrt::W
   _QWORD **v6; // r9
   __int64 v9; // rax
 
-  if ( !winrt::operator==(*a2, &winrt::impl::guid_v<IImmersiveShellComponent>, a1) )
+  if ( !winrt::operator==(*a2, &winrt::impl::guid_v<IImmersiveShellComponent>) )
   {
     if ( winrt::operator==(v2, &winrt::impl::guid_v<IInspectable>) )
     {
@@ -30,8 +30,7 @@ __int64 __fastcall winrt::impl::interface_list<IImmersiveShellComponent,winrt::W
       {
         return winrt::impl::interface_list<IImmersiveMonitorNotification,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification>::find<winrt::Windows::Internal::UI::Themes::implementation::ThemeCoordinator,winrt::impl::iid_finder>(
                  v5,
-                 v6,
-                 v5);
+                 v6);
       }
       v9 = v5 + 24;
     }

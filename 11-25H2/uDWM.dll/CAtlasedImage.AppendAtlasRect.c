@@ -66,7 +66,7 @@ __int64 __fastcall CAtlasedImage::AppendAtlasRect(tagRECT *a1, __int64 a2, const
       rc = *v18;
     }
   }
-  ClipRectAndSimilarRect((__int64)&rc, (float *)&v26, (__int64)&v25);
+  ClipRectAndSimilarRect((__int64)&rc, (float *)&v26);
   v5 = v25;
 LABEL_6:
   if ( (float)(*((float *)&v26 + 2) - *(float *)&v26) > 0.0

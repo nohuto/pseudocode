@@ -7,11 +7,11 @@
  *     WPP_SF_d
  */
 
-__int64 __fastcall EQoSHiveLoadCallback(__int64 a1)
+__int64 EQoSHiveLoadCallback()
 {
   __int64 result; // rax
 
-  result = EQoSHiveLoadTryPolicyChange(a1);
+  result = EQoSHiveLoadTryPolicyChange();
   if ( (_DWORD)result
     && WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && WPP_GLOBAL_Control->Level >= 2u

@@ -15,31 +15,30 @@ void __fastcall CInteractionTracker::SendPendingCallbacks(CInteractionTracker *t
   __int64 v3; // rdi
   char *v4; // rdi
   char v5; // si
-  __int64 v6; // r9
-  int v7; // eax
-  float v8; // xmm2_4
-  char v9; // al
-  char v10; // r9
-  __int64 v11; // rax
-  int v12; // r8d
-  __int64 v13; // rdx
+  int v6; // eax
+  float v7; // xmm2_4
+  char v8; // al
+  char v9; // r9
+  __int64 v10; // rax
+  int v11; // r8d
+  __int64 v12; // rdx
   unsigned int i; // edx
-  __int64 v15; // rsi
+  __int64 v14; // rsi
   unsigned int ChannelCallbackId; // eax
-  __int64 v17; // xmm0_8
-  int v18; // ecx
-  __int64 v19; // xmm0_8
-  __int64 v20; // rcx
-  __int64 v21; // rax
+  __int64 v16; // xmm0_8
+  int v17; // ecx
+  __int64 v18; // xmm0_8
+  __int64 v19; // rcx
+  __int64 v20; // rax
+  __int64 v21; // [rsp+20h] [rbp-58h]
   __int64 v22; // [rsp+20h] [rbp-58h]
-  __int64 v23; // [rsp+20h] [rbp-58h]
-  __int64 v24; // [rsp+30h] [rbp-48h]
-  __int64 v25; // [rsp+38h] [rbp-40h]
-  int v26; // [rsp+40h] [rbp-38h]
-  __int64 v27; // [rsp+50h] [rbp-28h] BYREF
-  int v28; // [rsp+58h] [rbp-20h]
-  __int64 v29; // [rsp+60h] [rbp-18h] BYREF
-  __int64 v30; // [rsp+68h] [rbp-10h]
+  __int64 v23; // [rsp+30h] [rbp-48h]
+  __int64 v24; // [rsp+38h] [rbp-40h]
+  int v25; // [rsp+40h] [rbp-38h]
+  __int64 v26; // [rsp+50h] [rbp-28h] BYREF
+  int v27; // [rsp+58h] [rbp-20h]
+  __int64 v28; // [rsp+60h] [rbp-18h] BYREF
+  __int64 v29; // [rsp+68h] [rbp-10h]
 
   v1 = *((_QWORD *)this + 7);
   if ( v1 && *(_DWORD *)(v1 + 108) && *((_DWORD *)this + 18) && (*((_BYTE *)this + 192) & 1) != 0 )
@@ -48,37 +47,35 @@ void __fastcall CInteractionTracker::SendPendingCallbacks(CInteractionTracker *t
     v5 = *((_DWORD *)this + 126)
       && !*(_DWORD *)(*((_QWORD *)this + 60) + 24LL * (unsigned int)(*((_DWORD *)this + 126) - 1));
     CInteractionTracker::SendPendingStateChangeCallbacks(this, v5);
-    v6 = *((unsigned __int8 *)this + 540);
-    if ( (v6 & 6) != 0 )
+    if ( (*((_BYTE *)this + 540) & 6) != 0 )
     {
-      v7 = *((_DWORD *)this + 24);
-      v8 = *((float *)this + 36);
-      LOBYTE(v6) = (v6 & 4) != 0;
-      v27 = *((_QWORD *)this + 11);
-      v28 = v7;
-      v9 = CInteractionTracker::SendValuesChangedCallbackIfNecessary((__int64)this, &v27, v8, v6);
+      v6 = *((_DWORD *)this + 24);
+      v7 = *((float *)this + 36);
+      v26 = *((_QWORD *)this + 11);
+      v27 = v6;
+      v8 = CInteractionTracker::SendValuesChangedCallbackIfNecessary((__int64)this, &v26, v7);
       *((_BYTE *)this + 540) &= 0xF9u;
-      v10 = v9;
+      v9 = v8;
       if ( !v5 )
       {
         return;
       }
-      v11 = *(_QWORD *)v4;
-      v12 = *((_DWORD *)this + 24);
-      v13 = 3LL * (unsigned int)(*((_DWORD *)v4 + 6) - 1);
-      *(_QWORD *)(v11 + 8 * v13 + 4) = *((_QWORD *)this + 11);
-      *(_DWORD *)(v11 + 8 * v13 + 12) = v12;
+      v10 = *(_QWORD *)v4;
+      v11 = *((_DWORD *)this + 24);
+      v12 = 3LL * (unsigned int)(*((_DWORD *)v4 + 6) - 1);
+      *(_QWORD *)(v10 + 8 * v12 + 4) = *((_QWORD *)this + 11);
+      *(_DWORD *)(v10 + 8 * v12 + 12) = v11;
       *(_DWORD *)(*(_QWORD *)v4 + 24LL * (unsigned int)(*((_DWORD *)v4 + 6) - 1) + 16) = *((_DWORD *)this + 36);
     }
     else
     {
-      v10 = 0;
+      v9 = 0;
       if ( !v5 )
       {
         return;
       }
     }
-    if ( *((char *)this + 540) >= 0 && !v10 )
+    if ( *((char *)this + 540) >= 0 && !v9 )
     {
       CInteractionTracker::SendPendingStateChangeCallbacks(this, 0);
     }
@@ -92,36 +89,36 @@ void __fastcall CInteractionTracker::SendPendingCallbacks(CInteractionTracker *t
     {
       for ( i = 0; i < *((_DWORD *)this + 126); ++i )
       {
-        v15 = 3LL * i;
+        v14 = 3LL * i;
         if ( !*(_DWORD *)(*((_QWORD *)this + 60) + 24LL * i) )
         {
           ChannelCallbackId = CNotificationResource::GetChannelCallbackId(this);
-          v17 = *((_QWORD *)this + 11);
-          v18 = *((_DWORD *)this + 24);
-          v29 = ChannelCallbackId;
-          v30 = *((unsigned int *)this + 18);
-          v26 = *((_DWORD *)this + 49);
+          v16 = *((_QWORD *)this + 11);
+          v17 = *((_DWORD *)this + 24);
+          v28 = ChannelCallbackId;
+          v29 = *((unsigned int *)this + 18);
+          v25 = *((_DWORD *)this + 49);
+          v26 = v16;
+          *(double *)&v18 = *((float *)this + 36);
           v27 = v17;
-          *(double *)&v19 = *((float *)this + 36);
-          v28 = v18;
-          LOWORD(v22) = 0;
-          CoreUICallSend(v3, (__int64)&v29, 2LL, 8LL, v22, (__int64)&unk_180343F04, (__int64)&v27, v19, v26);
-          v20 = (unsigned int)CNotificationResource::GetChannelCallbackId(this);
-          v30 = *((unsigned int *)this + 18);
-          v21 = *((_QWORD *)this + 60);
-          v29 = v20;
-          LODWORD(v25) = *(unsigned __int8 *)(v21 + 8 * v15 + 20);
-          LODWORD(v24) = *((_DWORD *)this + 49);
-          LOWORD(v23) = 3;
+          LOWORD(v21) = 0;
+          CoreUICallSend(v3, (__int64)&v28, 2LL, 8LL, v21, (__int64)&unk_180343F04, (__int64)&v26, v18, v25);
+          v19 = (unsigned int)CNotificationResource::GetChannelCallbackId(this);
+          v29 = *((unsigned int *)this + 18);
+          v20 = *((_QWORD *)this + 60);
+          v28 = v19;
+          LODWORD(v24) = *(unsigned __int8 *)(v20 + 8 * v14 + 20);
+          LODWORD(v23) = *((_DWORD *)this + 49);
+          LOWORD(v22) = 3;
           CoreUICallSend(
             v3,
-            (__int64)&v29,
+            (__int64)&v28,
             2LL,
             8LL,
-            v23,
+            v22,
             (__int64)&Microsoft::CoreUI::MessageCall::DWMCoreCallbacks_g_parameters_R2zrAyFwjWqsppRzeRelrl6I2ZE,
-            v24,
-            v25);
+            v23,
+            v24);
           break;
         }
       }

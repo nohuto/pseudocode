@@ -103,7 +103,7 @@ int __fastcall PipApplyFunctionToServiceInstances(
           PnpUnicodeStringToWstrFree(a5, (__int64)&v17);
           if ( RegistryValue >= 0 )
           {
-            v15 = PipAddDevicesToBootDriverWorker((__int64)Handle, (__int64)&v17, a6);
+            v15 = PipAddDevicesToBootDriverWorker((__int64)Handle, (__int64)&v17);
             ZwClose(Handle);
             if ( !v15 )
             {

@@ -9,11 +9,11 @@
  *     MiReleaseDriverPtes
  */
 
-void __fastcall MiReturnSystemImageAddress(unsigned __int64 a1, unsigned __int64 a2)
+void __fastcall MiReturnSystemImageAddress(unsigned __int64 a1)
 {
   unsigned __int64 PteAddress; // rax
-  __int64 v3; // rdx
+  __int64 v2; // rdx
 
-  PteAddress = MiGetPteAddress(a1, (unsigned int)(a2 >> 12));
-  MiReleaseDriverPtes(PteAddress, v3);
+  PteAddress = MiGetPteAddress(a1);
+  MiReleaseDriverPtes(PteAddress, v2);
 }

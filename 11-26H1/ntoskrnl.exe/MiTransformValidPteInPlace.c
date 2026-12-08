@@ -57,7 +57,7 @@ void __fastcall MiTransformValidPteInPlace(
       if ( (unsigned __int64)BugCheckParameter4 >= 0xFFFFF6FB7DBED000uLL
         && (unsigned __int64)BugCheckParameter4 <= 0xFFFFF6FB7DBED7F8uLL )
       {
-        MiWritePteShadow((__int64)BugCheckParameter4, v9);
+        MiWritePteShadow((__int64)BugCheckParameter4);
       }
       MiIssueFlushTbEntire(2, -1);
     }

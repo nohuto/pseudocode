@@ -8,12 +8,13 @@
 
 LOGICAL NtUserEnsureDpiDepSysMetCacheForPlateau(ULONG Dpi)
 {
-  LOGICAL v2; // ebx
-  __int64 v3; // rdx
-  __int64 v4; // rcx
+  __int64 v2; // rdx
+  LOGICAL v3; // ebx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
 
   EnterCrit(0LL, 0LL);
-  v2 = EnsureDpiDepSysMetCacheForPlateau(Dpi);
-  UserSessionSwitchLeaveCrit(v4, v3);
-  return v2;
+  v3 = EnsureDpiDepSysMetCacheForPlateau(Dpi, v2);
+  UserSessionSwitchLeaveCrit(v5, v4);
+  return v3;
 }

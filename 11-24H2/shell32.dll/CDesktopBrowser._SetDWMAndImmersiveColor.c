@@ -13,17 +13,16 @@
 void __fastcall CDesktopBrowser::_SetDWMAndImmersiveColor(CDesktopBrowser *this, int a2)
 {
   COLORREF v2; // ebx
-  __int64 v3; // r8
-  __int64 v4; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v3; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = ((unsigned __int8)a2 << 16) | BYTE2(a2) | (BYTE1(a2) << 8);
-  v4 = 0LL;
+  v3 = 0LL;
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_41486951>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_41486951>::GetImpl'::`2'::impl) )
   {
     v2 = StartMenuColor::ApplyLuminanceCap((StartMenuColor *)v2);
   }
-  HIDWORD(v4) = v2;
-  LODWORD(v4) = v2;
-  SetUserColorPreference((__int64)&v4, 0LL);
-  SetDwmColorizationColor(HIDWORD(v4) & 0xFF00FF00 | (BYTE4(v4) << 16) | BYTE6(v4), HIDWORD(v4) & 0xFF00FF00, v3);
+  HIDWORD(v3) = v2;
+  LODWORD(v3) = v2;
+  SetUserColorPreference((__int64)&v3, 0LL);
+  SetDwmColorizationColor(HIDWORD(v3) & 0xFF00FF00 | (BYTE4(v3) << 16) | BYTE6(v3));
 }

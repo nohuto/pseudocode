@@ -26,11 +26,11 @@ __int64 __fastcall DisplayID_IsValidVersion2(__int64 a1)
     return 3LL;
   }
   v4 = 0LL;
-  if ( (int)DisplayID_GetBlock(a1, (unsigned __int8 *)0x22, &v4) < 0 )
+  if ( (int)DisplayID_GetBlock((__int64 *)a1, 34, &v4) < 0 )
   {
     return 4LL;
   }
-  if ( (int)DisplayID_GetBlock(a1, (unsigned __int8 *)0x21, &v4) < 0 )
+  if ( (int)DisplayID_GetBlock((__int64 *)a1, 33, &v4) < 0 )
   {
     return 5;
   }

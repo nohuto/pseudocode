@@ -218,6 +218,6 @@ LABEL_59:
   {
     return 34;
   }
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+  invalid_parameter();
   return 22;
 }

@@ -27,7 +27,7 @@ __int64 __fastcall winrt::impl::implements_delegate<winrt::Windows::Foundation::
     v3 = a2[1] + 0x3F3A9F5644C6376FLL;
   }
   if ( !v3
-    || winrt::operator==(a2, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>, a3, a1)
+    || winrt::operator==(a2, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>)
     || winrt::operator==(v6, &winrt::impl::guid_v<winrt::impl::IAgileObject>) )
   {
     *a3 = v4;

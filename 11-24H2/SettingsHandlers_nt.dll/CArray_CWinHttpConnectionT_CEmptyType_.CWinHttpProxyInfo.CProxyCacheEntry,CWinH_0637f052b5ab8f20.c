@@ -20,7 +20,7 @@ __int64 __fastcall CArray<CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CP
   SIZE_T v4; // r14
   int v6; // r15d
   int v7; // ebx
-  __int64 *v8; // r14
+  _QWORD *v8; // r14
   int v9; // ebx
   __int64 v10; // rcx
   void *v12; // [rsp+40h] [rbp+8h] BYREF
@@ -42,7 +42,7 @@ LABEL_20:
   if ( a2 <= 0 )
   {
 LABEL_14:
-    v8 = (__int64 *)(a1 + 8);
+    v8 = (_QWORD *)(a1 + 8);
     if ( a2 < *(_DWORD *)(a1 + 4) )
     {
       v9 = a2;
@@ -51,7 +51,7 @@ LABEL_14:
         v10 = *v8 + 24LL * v9;
         if ( v10 )
         {
-          CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry::~CProxyCacheEntry(v10, *v8);
+          CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::CProxyCacheEntry::~CProxyCacheEntry(v10);
         }
         ++v9;
       }
@@ -59,7 +59,7 @@ LABEL_14:
     }
     v12 = 0LL;
     SP<unsigned short,SP_MEM<unsigned short>>::Reset((void **)(a1 + 8));
-    *v8 = (__int64)v2;
+    *v8 = v2;
     *(_DWORD *)(a1 + 4) = v6;
     *(_DWORD *)a1 = a2;
     goto LABEL_20;

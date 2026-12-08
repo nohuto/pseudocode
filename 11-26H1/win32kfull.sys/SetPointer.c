@@ -10,8 +10,8 @@
  *     ?SetPointerInternal@@YAX_NW4CursorImageReason@Cursor@InputTraceLogging@@@Z
  */
 
-char __fastcall SetPointer(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+char __fastcall SetPointer(__int64 a1)
 {
   LOBYTE(a1) = (_DWORD)a1 != 0;
-  return SetPointerInternal(a1, 6LL, a3, a4);
+  return SetPointerInternal(a1, 6LL);
 }

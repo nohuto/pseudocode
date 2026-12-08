@@ -32,32 +32,30 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
   const unsigned __int16 *v8; // r8
   __int64 v9; // rbx
   void *v10; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
+  __int64 v11; // r9
   RTL_SRWLOCK *Instance; // rax
-  _OWORD *v15; // rdi
+  _OWORD *v13; // rdi
   volatile signed __int32 **i; // rdi
-  volatile signed __int32 **v17; // rax
-  int v18; // eax
-  unsigned int v19; // ebx
-  const char *v20; // r9
+  volatile signed __int32 **v15; // rax
+  int v16; // eax
+  unsigned int v17; // ebx
+  const char *v18; // r9
   __int64 result; // rax
-  bool v22; // bl
+  bool v20; // bl
   int String; // eax
+  unsigned int v22; // ebx
+  int v23; // eax
   unsigned int v24; // ebx
-  int v25; // eax
-  unsigned int v26; // ebx
-  RTL_SRWLOCK v27; // [rsp+20h] [rbp-48h] BYREF
-  std::_Ref_count_base *v28; // [rsp+28h] [rbp-40h]
-  __int128 v29; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v30; // [rsp+40h] [rbp-28h]
+  RTL_SRWLOCK v25; // [rsp+20h] [rbp-48h] BYREF
+  std::_Ref_count_base *v26; // [rsp+28h] [rbp-40h]
+  __int128 v27; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v28; // [rsp+40h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  volatile signed __int64 *v32; // [rsp+80h] [rbp+18h] BYREF
-  __int64 v33; // [rsp+88h] [rbp+20h] BYREF
+  volatile signed __int64 *v30; // [rsp+80h] [rbp+18h] BYREF
+  __int64 v31; // [rsp+88h] [rbp+20h] BYREF
 
   v6 = 0LL;
-  LODWORD(v32) = 0;
+  LODWORD(v30) = 0;
   *a3 = 0LL;
   IsHstringEqual = SystemSettings::DataModel::IsHstringEqual(a2, L"Value", (const unsigned __int16 *)a3);
   try
@@ -65,59 +63,56 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
     if ( IsHstringEqual )
     {
       v9 = 0LL;
-      v32 = 0LL;
+      v30 = 0LL;
       v10 = operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-      v33 = (__int64)v10;
+      v31 = (__int64)v10;
       if ( v10 )
       {
-        v6 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-               (__int64)v10,
-               v11,
-               v12);
-        v33 = 0LL;
+        v6 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v10);
+        v31 = 0LL;
       }
-      Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v33);
+      Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v31);
       if ( v6 )
       {
         v9 = v6;
-        v32 = (volatile signed __int64 *)v6;
-        v13 = 0LL;
+        v30 = (volatile signed __int64 *)v6;
+        v11 = 0LL;
       }
       else
       {
-        v13 = 2147942414LL;
+        v11 = 2147942414LL;
       }
-      if ( (int)v13 < 0 )
+      if ( (int)v11 < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
           retaddr,
           2623LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
-          (const char *)v13,
-          (int)v27.Ptr);
+          (const char *)v11,
+          (int)v25.Ptr);
       }
-      Instance = SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v27);
+      Instance = SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v25);
       std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>(
-        (__int64)&v29,
+        (__int64)&v27,
         (__int64 **)Instance->Ptr + 30);
-      v15 = (_OWORD *)((char *)this + 216);
-      if ( (__int128 *)((char *)this + 216) != &v29 )
+      v13 = (_OWORD *)((char *)this + 216);
+      if ( (__int128 *)((char *)this + 216) != &v27 )
       {
         std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::_Tidy((__int64)this + 216);
-        *v15 = v29;
-        *((_QWORD *)this + 29) = v30;
-        v29 = 0LL;
-        v30 = 0LL;
+        *v13 = v27;
+        *((_QWORD *)this + 29) = v28;
+        v27 = 0LL;
+        v28 = 0LL;
       }
-      std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::_Tidy((__int64)&v29);
-      if ( v28 )
+      std::vector<wil::com_ptr_t<SystemSettings::DataModel::CopilotHWKeyAppItem,wil::err_returncode_policy>>::_Tidy((__int64)&v27);
+      if ( v26 )
       {
-        std::_Ref_count_base::_Decref(v28);
+        std::_Ref_count_base::_Decref(v26);
       }
-      for ( i = *(volatile signed __int32 ***)v15; ; ++i )
+      for ( i = *(volatile signed __int32 ***)v13; ; ++i )
       {
-        v17 = (volatile signed __int32 **)*((_QWORD *)this + 28);
-        if ( i == v17 )
+        v15 = (volatile signed __int32 **)*((_QWORD *)this + 28);
+        if ( i == v15 )
         {
           break;
         }
@@ -127,53 +122,53 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
           *i,
           1);
       }
-      v33 = ((__int64)v17 - *((_QWORD *)this + 27)) >> 3;
-      PersonalizeSettingsTelemetry::CopilotHWKeyAppPickerLength<unsigned __int64>((int *)&v33);
+      v31 = ((__int64)v15 - *((_QWORD *)this + 27)) >> 3;
+      PersonalizeSettingsTelemetry::CopilotHWKeyAppPickerLength<unsigned __int64>((int *)&v31);
       if ( v9 )
       {
-        v18 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IIterable<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IObservableVector<SystemSettings::DataModel::ISettingItem *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
+        v16 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IIterable<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IObservableVector<SystemSettings::DataModel::ISettingItem *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
                 v9,
                 &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                 a3);
-        v19 = v18;
-        if ( v18 < 0 )
+        v17 = v16;
+        if ( v16 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             2634LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
-            (const char *)(unsigned int)v18);
-          wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v32);
-          return v19;
+            (const char *)(unsigned int)v16);
+          wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v30);
+          return v17;
         }
       }
       else
       {
         *a3 = 0LL;
       }
-      wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v32);
+      wil::com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>::~com_ptr_t<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>,wil::err_returncode_policy>(&v30);
     }
     else if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180397300, v8) )
     {
-      v22 = 0;
+      v20 = 0;
       if ( winrt::impl::call_factory_cast<bool (*)(winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7 const &),winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7,_lambda_4e5520e07e2a58037a4a6cdfef71092b_>() )
       {
         LOBYTE(v6) = 1;
-        if ( *((_BYTE *)SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v27)->Ptr + 264) )
+        if ( *((_BYTE *)SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v25)->Ptr + 264) )
         {
-          v22 = 1;
+          v20 = 1;
         }
       }
-      if ( (v6 & 1) != 0 && v28 )
+      if ( (v6 & 1) != 0 && v26 )
       {
-        std::_Ref_count_base::_Decref(v28);
+        std::_Ref_count_base::_Decref(v26);
       }
-      if ( v22 )
+      if ( v20 )
       {
         String = SystemSettings::DataModel::PropValueHelper::CreateString(
                    L"SystemSettings_Personalize_TextInput_NoAppsDialogStore",
                    a3);
-        v24 = String;
+        v22 = String;
         if ( String < 0 )
         {
           wil::details::in1diag3::Return_Hr(
@@ -181,23 +176,23 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
             2641LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
             (const char *)(unsigned int)String);
-          return v24;
+          return v22;
         }
       }
       else
       {
-        v25 = SystemSettings::DataModel::PropValueHelper::CreateString(
+        v23 = SystemSettings::DataModel::PropValueHelper::CreateString(
                 L"SystemSettings_Personalize_TextInput_NoAppsDialogSearch",
                 a3);
-        v26 = v25;
-        if ( v25 < 0 )
+        v24 = v23;
+        if ( v23 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             2645LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
-            (const char *)(unsigned int)v25);
-          return v26;
+            (const char *)(unsigned int)v23);
+          return v24;
         }
       }
     }
@@ -205,12 +200,12 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPic
   }
   catch ( ... )
   {
-    LODWORD(v32) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v30) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0xA5B,
                      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
-                     v20);
-    return (unsigned int)v32;
+                     v18);
+    return (unsigned int)v30;
   }
   return result;
 }

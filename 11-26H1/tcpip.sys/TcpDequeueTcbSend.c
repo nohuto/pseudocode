@@ -415,7 +415,7 @@ LABEL_26:
       TcpTcbChangeCongestionState(a1, 0);
       if ( (*(_BYTE *)(a1 + 792) & 7) == 6 )
       {
-        Bbr2SetCongestionState((_DWORD *)a1, 0LL);
+        Bbr2SetCongestionState((_DWORD *)a1, 0);
       }
       v8 = 1;
     }

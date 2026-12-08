@@ -61,7 +61,7 @@ __int64 __fastcall MiSwapStackPageNoDpc(__int64 a1, __int64 a2)
     MiCopyPage(
       0xAAAAAAAAAAAAAAABuLL * ((a2 + 0x220000000000LL) >> 4),
       0xAAAAAAAAAAAAAAABuLL * ((a1 + 0x220000000000LL) >> 4),
-      0x44u);
+      68);
     if ( (MiFlags & 0x2000000) != 0 )
     {
       _mm_lfence();

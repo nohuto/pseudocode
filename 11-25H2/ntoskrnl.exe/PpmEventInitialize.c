@@ -8,11 +8,11 @@
  *     PpmEventInitializeEx
  */
 
-NTSTATUS __fastcall PpmEventInitialize(__int64 a1)
+NTSTATUS PpmEventInitialize()
 {
   NTSTATUS result; // eax
 
-  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(a1) )
+  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
     return PpmEventInitializeEx();
   }

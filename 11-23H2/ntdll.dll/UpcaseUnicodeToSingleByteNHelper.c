@@ -20,7 +20,7 @@ __int64 __fastcall UpcaseUnicodeToSingleByteNHelper(
   __int64 v9; // r12
   unsigned int v10; // r11d
   __int64 v12; // rdi
-  __int64 v13; // r10
+  unsigned __int16 v13; // ax
 
   v7 = a5;
   v9 = qword_180184808;
@@ -38,7 +38,7 @@ __int64 __fastcall UpcaseUnicodeToSingleByteNHelper(
     v12 = v7;
     do
     {
-      v13 = (unsigned __int16)NLS_UPCASE(v9, *(unsigned __int16 *)(a7 + 2LL * *(unsigned __int8 *)(*a4++ + a6)));
+      v13 = NLS_UPCASE(v9, *(unsigned __int16 *)(a7 + 2LL * *(unsigned __int8 *)(*a4++ + a6)));
       *a1++ = *(_BYTE *)(v13 + a6);
       --v12;
     }

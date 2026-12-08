@@ -21,7 +21,7 @@
 __int64 __fastcall DirectComposition::CVisualMarshaler::SetReferenceProperty(
         DirectComposition::CVisualMarshaler *this,
         struct DirectComposition::CApplicationChannel *a2,
-        __int64 a3,
+        int a3,
         struct DirectComposition::CResourceMarshaler *a4,
         bool *a5)
 {
@@ -33,11 +33,10 @@ __int64 __fastcall DirectComposition::CVisualMarshaler::SetReferenceProperty(
   v5 = 0;
   v7 = a3;
   *a5 = 0;
-  switch ( (_DWORD)a3 )
+  switch ( a3 )
   {
     case 3:
-      if ( a4
-        && !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 187, a3, (unsigned int)a3) )
+      if ( a4 && !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 187) )
       {
         return (unsigned int)-1073741811;
       }
@@ -79,7 +78,7 @@ __int64 __fastcall DirectComposition::CVisualMarshaler::SetReferenceProperty(
                4096,
                0,
                a5);
-    case 0xA:
+    case 10:
       return DirectComposition::CResourceMarshaler::SetReferencePropertyHelper(
                a2,
                (struct DirectComposition::CResourceMarshaler **)this + 21,
@@ -90,7 +89,7 @@ __int64 __fastcall DirectComposition::CVisualMarshaler::SetReferenceProperty(
                2048,
                0,
                a5);
-    case 0x16:
+    case 22:
       if ( a4 )
       {
         v11 = *((_DWORD *)a4 + 8);
@@ -121,10 +120,10 @@ __int64 __fastcall DirectComposition::CVisualMarshaler::SetReferenceProperty(
                0x100000,
                0,
                a5);
-    case 0x26:
+    case 38:
 LABEL_8:
       if ( !a4
-        || DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 196, a3, (unsigned int)a3)
+        || DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 196)
         || v7 != 4 && DirectComposition::CResourceMarshaler::IsDerivedResourceType(v12, 200) )
       {
         return DirectComposition::CVisualMarshaler::SetTransformParent(
@@ -135,7 +134,7 @@ LABEL_8:
                  a5);
       }
       return 3221225485LL;
-    case 0x27:
+    case 39:
       return DirectComposition::CResourceMarshaler::SetReferencePropertyHelper(
                a2,
                (struct DirectComposition::CResourceMarshaler **)this + 28,
@@ -146,7 +145,7 @@ LABEL_8:
                0x4000000,
                0,
                a5);
-    case 0x31:
+    case 49:
       return DirectComposition::CResourceMarshaler::SetReferencePropertyHelper(
                a2,
                (struct DirectComposition::CResourceMarshaler **)this + 29,

@@ -45,7 +45,7 @@ NTSTATUS NtCreateProcessStateChange(
   {
     inserted = ObpReferenceObjectByHandleWithTag(
                  (ULONG_PTR)ProcessHandle,
-                 0x200u,
+                 512,
                  (__int64)PsProcessType,
                  PreviousMode,
                  'cPsP',

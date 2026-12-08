@@ -28,15 +28,7 @@ __int64 __fastcall VidMmiEnsureVirtualAddressRangeValid(unsigned __int64 a1, SIZ
   {
     _InterlockedIncrement((volatile signed __int32 *)&gVidMmLowResourceAccumulated);
     WdLogSingleEntry1(6LL, 1200LL);
-    DxgkLogInternalTriageEvent(
-      v4,
-      262145LL,
-      v5,
-      (__int64)L"Failed to allocate memory for Mdl.\n",
-      1200LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v4, 262145LL, v5);
     return 3221225495LL;
   }
 }

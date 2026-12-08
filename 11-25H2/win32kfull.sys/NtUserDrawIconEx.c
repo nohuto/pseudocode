@@ -15,7 +15,7 @@
 __int64 __fastcall NtUserDrawIconEx(
         Gre::Base *a1,
         LONG a2,
-        unsigned int a3,
+        LONG a3,
         __int64 a4,
         int a5,
         int a6,

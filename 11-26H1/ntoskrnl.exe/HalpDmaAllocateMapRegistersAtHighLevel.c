@@ -70,7 +70,7 @@ __int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, ULONG *a2)
     {
       if ( v2 )
       {
-        result = HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(a1, a1, v4, (__int64)&v27);
+        result = HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(a1, a1, v4);
         v8 = v27;
         v10 = result;
         if ( v27 == v4 )
@@ -90,11 +90,7 @@ __int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, ULONG *a2)
     }
     if ( *(_BYTE *)(a1 + 442) )
     {
-      ScatterPagesFromScatterPoolAtHighLevel = HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(
-                                                 a1,
-                                                 v6,
-                                                 v4 - v8,
-                                                 (__int64)&v26);
+      ScatterPagesFromScatterPoolAtHighLevel = HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(a1, v6, v4 - v8);
       if ( ScatterPagesFromScatterPoolAtHighLevel )
       {
         v13 = HalpDmaPrependTranslations(ScatterPagesFromScatterPoolAtHighLevel, v26, v10);

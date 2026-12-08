@@ -8,15 +8,15 @@
  *     HviIsAnyHypervisorPresent
  */
 
-char __fastcall HviIsKernelApertureAvailable(__int64 a1, __int64 a2)
+char HviIsKernelApertureAvailable()
 {
-  __int128 v13; // [rsp+20h] [rbp-38h]
-  __int128 v14; // [rsp+30h] [rbp-28h] BYREF
+  __int128 v11; // [rsp+20h] [rbp-38h]
+  __int128 v12; // [rsp+30h] [rbp-28h] BYREF
 
-  v13 = 0LL;
-  v14 = 0LL;
-  HviGetHypervisorFeatures((__int64)&v14, a2);
-  if ( (v14 & 0x100000000000LL) != 0 && HviIsAnyHypervisorPresent() )
+  v11 = 0LL;
+  v12 = 0LL;
+  HviGetHypervisorFeatures((__int64)&v12);
+  if ( (v12 & 0x100000000000LL) != 0 && HviIsAnyHypervisorPresent() )
   {
     _RAX = 0x40000000LL;
     __asm { cpuid }
@@ -24,8 +24,8 @@ char __fastcall HviIsKernelApertureAvailable(__int64 a1, __int64 a2)
     {
       _RAX = 1073741831LL;
       __asm { cpuid }
-      BYTE8(v13) = _RCX;
+      BYTE8(v11) = _RCX;
     }
   }
-  return BYTE8(v13) & 1;
+  return BYTE8(v11) & 1;
 }

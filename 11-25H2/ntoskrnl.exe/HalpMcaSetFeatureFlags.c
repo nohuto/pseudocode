@@ -8,65 +8,60 @@
  *     HalpIsCmciImplemented
  */
 
-char __fastcall HalpMcaSetFeatureFlags(__int64 a1, __int64 a2)
+char HalpMcaSetFeatureFlags()
 {
-  unsigned __int64 v2; // rax
-  __int64 v3; // rdx
-  __int64 v4; // rcx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  signed __int32 v8[8]; // [rsp+0h] [rbp-30h] BYREF
-  int v9; // [rsp+40h] [rbp+10h] BYREF
-  unsigned int v10; // [rsp+48h] [rbp+18h] BYREF
-  int v11; // [rsp+50h] [rbp+20h] BYREF
+  unsigned __int64 v0; // rax
+  signed __int32 v2[8]; // [rsp+0h] [rbp-30h] BYREF
+  int v3; // [rsp+40h] [rbp+10h] BYREF
+  unsigned int v4; // [rsp+48h] [rbp+18h] BYREF
+  int v5; // [rsp+50h] [rbp+20h] BYREF
 
-  v9 = 0;
-  v10 = 0;
-  v11 = 0;
-  LOBYTE(v2) = HalpGetCpuVendor(a1, a2);
-  if ( (_BYTE)v2 == 2 )
+  v3 = 0;
+  v4 = 0;
+  v5 = 0;
+  LOBYTE(v0) = HalpGetCpuVendor();
+  if ( (_BYTE)v0 == 2 )
   {
     HalpMceBroadcast = 1;
-    if ( !HalpIsCmciImplemented(v4, v3) )
+    if ( !HalpIsCmciImplemented() )
     {
       HalpMcaPollForCmc = 1;
     }
-    v2 = __readmsr(0x179u);
-    if ( (v2 & 0x1000000) != 0 )
+    v0 = __readmsr(0x179u);
+    if ( (v0 & 0x1000000) != 0 )
     {
       HalpMcaRecoverySupported = 1;
     }
-    if ( (v2 & 0x4000000) != 0 )
+    if ( (v0 & 0x4000000) != 0 )
     {
       HalpMcaExtendedLoggingSupported = 1;
     }
   }
   else
   {
-    if ( (_BYTE)v2 != 1 )
+    if ( (_BYTE)v0 != 1 )
     {
       goto LABEL_17;
     }
-    HalpCpuID(0x80000000, &v10, &v9, &v9, &v9);
-    v6 = 2147483655LL;
-    if ( v10 >= 0x80000007 )
+    HalpCpuID(0x80000000, &v4, &v3, &v3, &v3);
+    if ( v4 >= 0x80000007 )
     {
-      HalpCpuID(0x80000007, &v9, &v11, &v9, &v9);
-      if ( (v11 & 2) != 0 )
+      HalpCpuID(0x80000007, &v3, &v5, &v3, &v3);
+      if ( (v5 & 2) != 0 )
       {
         HalpMcaRecoverySupported = 1;
       }
-      if ( (v11 & 1) != 0 )
+      if ( (v5 & 1) != 0 )
       {
         HalpMcaOverflowRecoverySupported = 1;
       }
-      if ( (v11 & 8) != 0 )
+      if ( (v5 & 8) != 0 )
       {
         HalpMcaScalableRasSupported = 1;
       }
     }
-    LOBYTE(v2) = HalpIsCmciImplemented(v6, v5);
-    if ( !(_BYTE)v2 )
+    LOBYTE(v0) = HalpIsCmciImplemented();
+    if ( !(_BYTE)v0 )
     {
 LABEL_17:
       HalpMcaPollForCmc = 1;
@@ -74,6 +69,6 @@ LABEL_17:
   }
   HalpMcaBanksValidOnBoot = 1;
   HalpMcaMiscImplemented = 1;
-  _InterlockedOr(v8, 0);
-  return v2;
+  _InterlockedOr(v2, 0);
+  return v0;
 }

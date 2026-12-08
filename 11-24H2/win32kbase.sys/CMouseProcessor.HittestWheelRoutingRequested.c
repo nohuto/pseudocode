@@ -11,17 +11,13 @@
 char __fastcall CMouseProcessor::HittestWheelRoutingRequested(CMouseProcessor *this, __int64 a2)
 {
   struct tagTHREADINFO *MouseWheelForegroundThread; // rax
-  __int64 v3; // rdx
-  char v4; // r8
+  char v3; // r8
 
   MouseWheelForegroundThread = CMouseProcessor::GetMouseWheelForegroundThread((__int64)this, a2);
-  v4 = 0;
+  v3 = 0;
   if ( MouseWheelForegroundThread )
   {
-    return anonymous_namespace_::HasThreadRequestedHittestMouseWheelRouting(
-             (__int64)MouseWheelForegroundThread,
-             v3,
-             0LL) != 0;
+    return anonymous_namespace_::HasThreadRequestedHittestMouseWheelRouting((__int64)MouseWheelForegroundThread) != 0;
   }
-  return v4;
+  return v3;
 }

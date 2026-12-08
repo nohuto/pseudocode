@@ -180,7 +180,7 @@ __int64 __fastcall CTouchProcessor::PopulatePointerInfoNode(
         0x2Bu,
         (GUID *)&WPP_75b61cfbdfe03d1e7ee052dfd10a24f6_Traceguids);
     }
-    InputTraceLogging::Pointer::DropInput((__int64)a2, (__int64)a3 + 160, 1LL);
+    InputTraceLogging::Pointer::DropInput((__int64)a2, (__int64)a3 + 160);
 LABEL_34:
     CInputDest::~CInputDest((CInputDest *)v57, v18, v19);
     return 0LL;
@@ -245,7 +245,7 @@ LABEL_34:
   }
   if ( *((_DWORD *)a3 + 129) )
   {
-    InputTraceLogging::Pointer::DropInput((__int64)a2, (__int64)a3 + 160, 7LL);
+    InputTraceLogging::Pointer::DropInput((__int64)a2, (__int64)a3 + 160);
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
       || (LOBYTE(v18) = 1, WPP_GLOBAL_Control->Level < 5u) )

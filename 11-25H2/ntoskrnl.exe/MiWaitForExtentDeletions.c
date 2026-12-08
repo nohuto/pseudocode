@@ -24,7 +24,7 @@ __int64 __fastcall MiWaitForExtentDeletions(__int64 a1, unsigned __int8 a2)
   _QWORD v12[2]; // [rsp+30h] [rbp-10h] BYREF
 
   v10 = 0;
-  v3 = KeAbPreAcquire((__int64)&qword_140E2D860, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&qword_140E2D860, 0LL);
   v5 = (ULONG_PTR)v3;
   if ( v3 )
   {
@@ -41,7 +41,7 @@ __int64 __fastcall MiWaitForExtentDeletions(__int64 a1, unsigned __int8 a2)
   result = KeWaitForGate(&v8, 18LL);
   if ( v5 )
   {
-    KeAbPreAcquire((__int64)&qword_140E2D860, v5, 0LL);
+    KeAbPreAcquire((__int64)&qword_140E2D860, v5);
     return KeAbPostReleaseEx((ULONG_PTR)&qword_140E2D860, v5);
   }
   return result;

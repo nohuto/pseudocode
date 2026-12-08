@@ -33,7 +33,7 @@ __int64 __fastcall HolographicPositioner::_OnManagedWin32AppFocusGained(
   int v18; // [rsp+58h] [rbp+20h] BYREF
 
   v17 = a3;
-  HolographicPositioner::_FindViewHostItem((__int64)this, v15, (__int64)a2);
+  HolographicPositioner::_FindViewHostItem((__int64)this, v15);
   if ( v15[0] )
   {
     v18 = 6;

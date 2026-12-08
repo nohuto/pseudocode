@@ -85,7 +85,7 @@ __int64 __fastcall KiExitDispatcher(__int64 a1, char a2, _PROCESSOR_NUMBER a3, u
   __int64 v13; // r15
   __int64 *v14; // r14
   __int64 *v15; // r13
-  unsigned __int8 Group; // r11
+  char Group; // r11
   char v17; // r10
   int v18; // eax
   int v19; // r14d

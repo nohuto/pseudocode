@@ -6,16 +6,15 @@
  *     ?zzzRefreshSizes@CCursorSizes@@QEAAXXZ
  */
 
-void __fastcall EditionzzzUpdateCursorSizes(int a1, int a2, __int64 a3)
+void __fastcall EditionzzzUpdateCursorSizes(__int64 a1, __int64 a2)
 {
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
+  __int64 v2; // rdx
+  __int64 v3; // rcx
   __int64 UserSessionState; // rax
 
-  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 37520) )
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 37520) )
   {
-    UserSessionState = W32GetUserSessionState(v4, v3, v5);
+    UserSessionState = W32GetUserSessionState(v3, v2);
     CCursorSizes::zzzRefreshSizes(*(CCursorSizes **)(UserSessionState + 37520));
   }
 }

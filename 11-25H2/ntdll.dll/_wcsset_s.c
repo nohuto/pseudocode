@@ -30,7 +30,7 @@ errno_t __cdecl wcsset_s(wchar_t *Destination, size_t SizeInWords, wchar_t Value
     {
       *Destination = 0;
 LABEL_8:
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return 22;
     }
   }

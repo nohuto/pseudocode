@@ -11,25 +11,19 @@
  */
 
 __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_ClassEscape(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  int v3; // eax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
+  int v1; // eax
+  __int64 v4; // rcx
 
-  v3 = *(_DWORD *)(a1 + 128);
-  if ( (v3 & 0x4000) != 0 && *(_WORD *)(a1 + 120) == 92 )
+  v1 = *(_DWORD *)(a1 + 128);
+  if ( (v1 & 0x4000) != 0 && *(_WORD *)(a1 + 120) == 92 )
   {
     *(_DWORD *)(a1 + 116) = 92;
-    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-      (unsigned __int16 **)a1,
-      a2,
-      a3);
+    std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
     return 1LL;
   }
-  if ( (v3 & 0x20000) != 0
+  if ( (v1 & 0x20000) != 0
     && std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_CharacterClassEscape(
          a1,
          0) )
@@ -40,12 +34,10 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
   {
     if ( *(_DWORD *)(a1 + 116) )
     {
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v7, 2u);
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v4, 2u);
       JUMPOUT(0x180133466LL);
     }
     return 1LL;
   }
-  return (unsigned __int8)std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_CharacterEscape(
-                            a1,
-                            v6);
+  return (unsigned __int8)std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_CharacterEscape(a1);
 }

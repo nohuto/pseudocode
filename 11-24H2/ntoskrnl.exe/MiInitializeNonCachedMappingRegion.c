@@ -18,7 +18,7 @@ __int64 MiInitializeNonCachedMappingRegion()
   v0 = qword_140E38CD0;
   v1 = qword_140E38CC8;
   v2 = 0;
-  if ( !(unsigned int)MiInitializeDynamicRegion(6, qword_140E38CC8, qword_140E38CD0) )
+  if ( !(unsigned int)MiInitializeDynamicRegion(6) )
   {
     return 0LL;
   }

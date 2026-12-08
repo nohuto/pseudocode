@@ -215,7 +215,7 @@ LABEL_51:
                   PsReferenceSiloContext((PVOID)v13);
                   CurrentThread = KeGetCurrentThread();
                   --CurrentThread->SpecialApcDisable;
-                  v26 = (char *)KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 15), 0LL, 0LL);
+                  v26 = (char *)KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 15), 0LL);
                   if ( _interlockedbittestandset64((volatile signed __int32 *)CurrentServerSiloGlobals + 30, 0LL) )
                   {
                     ExfAcquirePushLockExclusiveEx(

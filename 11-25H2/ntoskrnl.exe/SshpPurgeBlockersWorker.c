@@ -41,7 +41,7 @@ char SshpPurgeBlockersWorker()
         !result;
         result = SshpWorkItemTryAllowNextWorker((__int64)&SshpPurgeBlockersWorkItem) )
   {
-    v1 = KeAbPreAcquire((__int64)&SshpLibraryListLock, 0LL, 0LL);
+    v1 = KeAbPreAcquire((__int64)&SshpLibraryListLock, 0LL);
     v2 = v1;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&SshpLibraryListLock, 0LL) )
     {
@@ -53,7 +53,7 @@ char SshpPurgeBlockersWorker()
     }
     for ( i = (__int64 *)SshpLibraryList; i != &SshpLibraryList; i = (__int64 *)*i )
     {
-      v4 = KeAbPreAcquire((__int64)(i + 2), 0LL, 0LL);
+      v4 = KeAbPreAcquire((__int64)(i + 2), 0LL);
       v5 = v4;
       if ( _interlockedbittestandset64((volatile signed __int32 *)i + 4, 0LL) )
       {
@@ -103,7 +103,7 @@ char SshpPurgeBlockersWorker()
       v17 = (__int64 *)*v17;
       v10[1] = (__int64)&v17;
       v11 = &SshpBlockerCollections + 6 * *((int *)v9 + 10);
-      v12 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+      v12 = KeAbPreAcquire((__int64)v11, 0LL);
       v13 = v12;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
       {

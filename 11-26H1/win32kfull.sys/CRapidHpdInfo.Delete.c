@@ -11,45 +11,43 @@
  *     ?TraceLoggingRapidHpdComplete@@YAXIIIIIU_GUID@@IIIIIIH@Z
  */
 
-void __fastcall CRapidHpdInfo::Delete(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall CRapidHpdInfo::Delete(__int64 a1, __int64 a2)
 {
-  int v4; // esi
+  int v2; // esi
   __int64 UserSessionState; // rdi
+  __int64 v4; // rcx
+  int v5; // eax
   __int64 v6; // r8
-  __int64 v7; // r9
-  __int64 v8; // rcx
-  int v9; // eax
-  __int64 v10; // r8
-  unsigned int v11; // ebx
-  __int64 v12; // r8
-  CMonitorTopology **v13; // rbx
-  struct _GUID v14; // [rsp+70h] [rbp-18h] BYREF
+  unsigned int v7; // ebx
+  __int64 v8; // r8
+  CMonitorTopology **v9; // rbx
+  struct _GUID v10; // [rsp+70h] [rbp-18h] BYREF
 
-  v4 = a1;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  v8 = *(_QWORD *)(UserSessionState + 72512);
-  if ( v8 )
+  v2 = a1;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v4 = *(_QWORD *)(UserSessionState + 72512);
+  if ( v4 )
   {
-    v9 = CMonitorTopology::CompareToCurrent(*(_QWORD *)(v8 + 40), 0LL, v6, v7);
-    v10 = *(_QWORD *)(UserSessionState + 72512);
-    v11 = v9;
-    v14 = *(struct _GUID *)(v10 + 24);
+    v5 = CMonitorTopology::CompareToCurrent(*(_QWORD *)(v4 + 40), 0LL);
+    v6 = *(_QWORD *)(UserSessionState + 72512);
+    v7 = v5;
+    v10 = *(struct _GUID *)(v6 + 24);
     InputTraceLogging::DesktopRecalc::RapidHpdComplete(
-      v4,
+      v2,
       *(unsigned int *)(*(_QWORD *)(UserSessionState + 72512) + 20LL),
       (unsigned int)((((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
                     * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64)
-    - *(_DWORD *)v10,
-      *(unsigned int *)(v10 + 16),
+    - *(_DWORD *)v6,
+      *(unsigned int *)(v6 + 16),
       ((((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
       * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64)
-    - *(_DWORD *)(v10 + 8),
-      (__int64)&v14,
-      v9);
-    v12 = *(_QWORD *)(UserSessionState + 72512);
-    v14 = *(struct _GUID *)(v12 + 24);
+    - *(_DWORD *)(v6 + 8),
+      (__int64)&v10,
+      v5);
+    v8 = *(_QWORD *)(UserSessionState + 72512);
+    v10 = *(struct _GUID *)(v8 + 24);
     TraceLoggingRapidHpdComplete(
-      v4,
+      v2,
       *(_DWORD *)(*(_QWORD *)(UserSessionState + 72512) + 20LL),
       ((((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
       * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64)
@@ -57,20 +55,20 @@ void __fastcall CRapidHpdInfo::Delete(__int64 a1, __int64 a2, __int64 a3, __int6
       *(_DWORD *)(*(_QWORD *)(UserSessionState + 72512) + 16LL),
       ((((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
       * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64)
-    - *(_DWORD *)(v12 + 8),
-      &v14,
-      v11,
+    - *(_DWORD *)(v8 + 8),
+      &v10,
+      v7,
       0,
       0,
       0,
       0,
       0,
       1);
-    v13 = *(CMonitorTopology ***)(UserSessionState + 72512);
-    if ( v13 )
+    v9 = *(CMonitorTopology ***)(UserSessionState + 72512);
+    if ( v9 )
     {
-      CMonitorTopology::Release(v13[5]);
-      Win32FreePool(v13);
+      CMonitorTopology::Release(v9[5]);
+      Win32FreePool(v9);
     }
     *(_QWORD *)(UserSessionState + 72512) = 0LL;
   }

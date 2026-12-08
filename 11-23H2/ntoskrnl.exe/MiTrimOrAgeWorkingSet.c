@@ -36,19 +36,16 @@ __int64 __fastcall MiTrimOrAgeWorkingSet(__int64 a1, __int64 a2, int a3)
   __int64 v17; // rdx
   int v19; // r8d
   char v20; // dl
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // r9
   unsigned __int64 OldIrql; // rdi
-  unsigned __int64 v25; // rax
+  unsigned __int64 v22; // rax
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r9
   _DWORD *SchedulerAssist; // r8
-  int v29; // eax
-  bool v30; // zf
+  int v26; // eax
+  bool v27; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-48h] BYREF
-  char v32; // [rsp+90h] [rbp+18h]
-  int v33; // [rsp+90h] [rbp+18h]
+  char v29; // [rsp+90h] [rbp+18h]
+  int v30; // [rsp+90h] [rbp+18h]
 
   if ( *(_BYTE *)(a1 + 186) == 2 && (*(_BYTE *)(a1 + 184) & 7) == 0 )
   {
@@ -76,17 +73,17 @@ __int64 __fastcall MiTrimOrAgeWorkingSet(__int64 a1, __int64 a2, int a3)
     MiEmptyWorkingSetInitiate(a1, 0, 0LL, -1LL);
   }
   v7 = MiLockWorkingSetShared(a1);
-  v32 = v7;
+  v29 = v7;
   v8 = v7;
   if ( (a3 & 0x300) != 0 )
   {
     MiTrimWorkingSet(a1, *(_QWORD *)(a1 + 144), v7, 0, 2);
-    v8 = v32;
+    v8 = v29;
   }
   if ( (a3 & 0x80u) != 0 )
   {
     MiTrimWorkingSet(a1, *(_QWORD *)(a1 + 144), v8, 0, 4);
-    v8 = v32;
+    v8 = v29;
   }
   v9 = *(unsigned __int16 *)(v6 + 2346);
   TickCountQuad = 0LL;
@@ -95,10 +92,10 @@ __int64 __fastcall MiTrimOrAgeWorkingSet(__int64 a1, __int64 a2, int a3)
   if ( (a3 & 1) != 0 )
   {
     *(_BYTE *)(a2 + 1) = *((_BYTE *)MiTrimPassToAge + (*(_BYTE *)a2 & 0x7F));
-    v25 = MiComputeTrimAmount(a2, a1);
-    if ( v25 )
+    v22 = MiComputeTrimAmount(a2, a1);
+    if ( v22 )
     {
-      *(_QWORD *)(a2 + 96) += MiTrimWorkingSet(a1, v25, v32, *(unsigned __int8 *)(a2 + 1), 17);
+      *(_QWORD *)(a2 + 96) += MiTrimWorkingSet(a1, v22, v29, *(unsigned __int8 *)(a2 + 1), 17);
     }
     v19 = 0;
     if ( ((*(_BYTE *)a2 & 0x7F) == 0 && *(char *)a2 >= 0 || (*(_BYTE *)a2 & 0x7F) == 4) && *(_WORD *)(v6 + 2346) )
@@ -109,7 +106,7 @@ __int64 __fastcall MiTrimOrAgeWorkingSet(__int64 a1, __int64 a2, int a3)
     {
       goto LABEL_15;
     }
-    v20 = v32;
+    v20 = v29;
   }
   else
   {
@@ -119,7 +116,7 @@ __int64 __fastcall MiTrimOrAgeWorkingSet(__int64 a1, __int64 a2, int a3)
       v11 = 1;
       if ( !v12 && *(_BYTE *)(v6 + 55) && v9 - 1 <= 8 )
       {
-        v12 = MiAgeWorkingSet(a1, v32, 2, 0xAu);
+        v12 = MiAgeWorkingSet(a1, v29, 2, 0xAu);
       }
       goto LABEL_15;
     }
@@ -141,7 +138,7 @@ __int64 __fastcall MiTrimOrAgeWorkingSet(__int64 a1, __int64 a2, int a3)
   v12 = MiAgeWorkingSet(a1, v20, v19, v9);
   v11 = 1;
 LABEL_15:
-  v8 = v32;
+  v8 = v29;
 LABEL_16:
   if ( !v12 )
   {
@@ -170,16 +167,16 @@ LABEL_16:
     TickCountQuad = SharedUserData.TickCountQuad;
     MiDrainOldAccessBuffers(a1, SharedUserData.TickCountQuad);
   }
-  MiUnlockWorkingSetShared(a1, v32);
+  MiUnlockWorkingSetShared(a1, v29);
   MiDetachAndUnlockWorkingSet(a1, v17);
   if ( (*(_BYTE *)(a1 + 184) & 7) == 1 )
   {
     memset(&LockHandle, 0, sizeof(LockHandle));
     KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
-    v33 = *(_DWORD *)(a1 + 184);
-    BYTE1(v33) = BYTE1(v33) & 0xF9 | 4;
-    *(_WORD *)(a1 + 184) = v33;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v21, v22, v23);
+    v30 = *(_DWORD *)(a1 + 184);
+    BYTE1(v30) = BYTE1(v30) & 0xF9 | 4;
+    *(_WORD *)(a1 + 184) = v30;
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -191,10 +188,10 @@ LABEL_16:
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v29 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v30 = (v29 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v29;
-        if ( v30 )
+        v26 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v27 = (v26 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v26;
+        if ( v27 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

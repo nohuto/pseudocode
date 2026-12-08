@@ -83,29 +83,28 @@ NTSTATUS __stdcall PsImpersonateClient(
   AutoBoost *Pool2; // rax
   _WORD *v37; // r8
   int appended; // eax
-  unsigned int v39; // eax
-  __int64 v40; // r8
-  int v41; // eax
-  int v42; // r9d
-  char v43; // [rsp+40h] [rbp-C0h]
-  char v44; // [rsp+41h] [rbp-BFh] BYREF
-  BOOLEAN v45; // [rsp+42h] [rbp-BEh]
+  int v39; // eax
+  int v40; // eax
+  int v41; // r9d
+  char v42; // [rsp+40h] [rbp-C0h]
+  char v43; // [rsp+41h] [rbp-BFh] BYREF
+  BOOLEAN v44; // [rsp+42h] [rbp-BEh]
   ULONG DestinationSidLength[2]; // [rsp+48h] [rbp-B8h]
-  PVOID v47; // [rsp+50h] [rbp-B0h]
+  PVOID v46; // [rsp+50h] [rbp-B0h]
   PVOID Object; // [rsp+58h] [rbp-A8h] BYREF
-  PVOID v49; // [rsp+60h] [rbp-A0h] BYREF
+  PVOID v48; // [rsp+60h] [rbp-A0h] BYREF
   PSID SourceSid; // [rsp+68h] [rbp-98h]
-  AutoBoost *v51; // [rsp+70h] [rbp-90h] BYREF
-  _QWORD v52[4]; // [rsp+78h] [rbp-88h] BYREF
-  __int128 v53; // [rsp+98h] [rbp-68h]
-  _QWORD v54[4]; // [rsp+A8h] [rbp-58h] BYREF
-  __int128 v55; // [rsp+C8h] [rbp-38h]
+  AutoBoost *v50; // [rsp+70h] [rbp-90h] BYREF
+  _QWORD v51[4]; // [rsp+78h] [rbp-88h] BYREF
+  __int128 v52; // [rsp+98h] [rbp-68h]
+  _QWORD v53[4]; // [rsp+A8h] [rbp-58h] BYREF
+  __int128 v54; // [rsp+C8h] [rbp-38h]
   struct _EVENT_DATA_DESCRIPTOR UserData[8]; // [rsp+E0h] [rbp-20h] BYREF
 
   Process = Thread->Process;
-  v45 = CopyOnOpen;
+  v44 = CopyOnOpen;
   v7 = (__int64)Token;
-  v44 = 0;
+  v43 = 0;
   if ( !Token )
   {
     if ( (*(_DWORD *)(&Thread[1].SwapListEntry + 1) & 8) == 0 )
@@ -114,7 +113,7 @@ NTSTATUS __stdcall PsImpersonateClient(
     }
     CurrentThread = KeGetCurrentThread();
     v18 = 0LL;
-    v47 = 0LL;
+    v46 = 0LL;
     --CurrentThread->SpecialApcDisable;
     p_WaitBlockList = (unsigned __int64 *)&Thread[1].WaitBlockList;
     v22 = (AutoBoost *)KeAbPreAcquire(
@@ -141,19 +140,19 @@ NTSTATUS __stdcall PsImpersonateClient(
     if ( (*(_DWORD *)(&Thread[1].SwapListEntry + 1) & 8) != 0 )
     {
       v18 = (void *)(*(_QWORD *)((char *)&Thread[1].116 + 4) & 0xFFFFFFFFFFFFFFF8uLL);
-      v47 = Thread[1].WaitBlock[1].Thread;
+      v46 = Thread[1].WaitBlock[1].Thread;
       Thread[1].WaitBlock[1].Thread = 0LL;
       _InterlockedAnd((volatile signed __int32 *)&Thread[1].SwapListEntry + 2, 0xFFFFFFF7);
       if ( PsIsProcessLoggingEnabled((__int64)Process, (__int64)Process, 256) )
       {
-        v51 = 0LL;
+        v50 = 0LL;
         if ( EtwEventEnabled(EtwThreatIntProvRegHandle, &THREATINT_PROCESS_IMPERSONATION_REVERT) )
         {
           if ( EtwProviderEnabled(EtwThreatIntProvRegHandle, 0, 0x8000000000uLL) )
           {
-            v39 = EtwpTiFillProcessIdentity(UserData, (__int64)Process, (unsigned __int64 *)&v51);
-            v41 = EtwpTiFillThreadIdentity(&UserData[v39].Ptr, (__int64)Thread, v40, v39);
-            EtwWrite(EtwThreatIntProvRegHandle, &THREATINT_PROCESS_IMPERSONATION_REVERT, 0LL, v41 + v42, UserData);
+            v39 = EtwpTiFillProcessIdentity(UserData, (__int64)Process, (unsigned __int64 *)&v50);
+            v40 = EtwpTiFillThreadIdentity(&UserData[v39].Ptr, (__int64)Thread);
+            EtwWrite(EtwThreatIntProvRegHandle, &THREATINT_PROCESS_IMPERSONATION_REVERT, 0LL, v40 + v41, UserData);
           }
         }
       }
@@ -172,9 +171,9 @@ LABEL_28:
       {
         ObfDereferenceObjectWithTag(v18, 'tlfD');
       }
-      if ( v47 )
+      if ( v46 )
       {
-        ObfDereferenceObjectWithTag(v47, 'tlfD');
+        ObfDereferenceObjectWithTag(v46, 'tlfD');
       }
       return 0;
     }
@@ -187,15 +186,15 @@ LABEL_26:
   }
   SourceSid = 0LL;
   v9 = PsReferencePrimaryTokenWithTag((__int64)Process, 0x746C6644u);
-  LODWORD(v47) = ImpersonationLevel;
+  LODWORD(v46) = ImpersonationLevel;
   if ( !v9 )
   {
     goto LABEL_11;
   }
-  if ( (int)SeTokenCanImpersonate((_DWORD *)v9, (_DWORD *)v7, ImpersonationLevel, &v44) >= 0 )
+  if ( (int)SeTokenCanImpersonate((_DWORD *)v9, (_DWORD *)v7, ImpersonationLevel, &v43) >= 0 )
   {
-    v43 = 0;
-    if ( !v44 )
+    v42 = 0;
+    if ( !v43 )
     {
 LABEL_5:
       _m_prefetchw(&Process[1].ActiveProcessors);
@@ -219,15 +218,15 @@ LABEL_5:
         ObpPushStackInfo(v9 - 48, -1, 0x746C6644u);
       }
 LABEL_10:
-      if ( v43 )
+      if ( v42 )
       {
 LABEL_12:
         CurrentThread = KeGetCurrentThread();
-        v14 = v7 & 0xFFFFFFFFFFFFFFF8uLL | (unsigned __int8)v47 & 3 | (4LL * (EffectiveOnly & 1));
+        v14 = v7 & 0xFFFFFFFFFFFFFFF8uLL | (unsigned __int8)v46 & 3 | (4LL * (EffectiveOnly & 1));
         --CurrentThread->SpecialApcDisable;
         *(_QWORD *)DestinationSidLength = v14;
         v15 = (AutoBoost *)KeAbPreAcquire((__int64)&Thread[1].WaitBlockList, 0LL, 0LL, v10);
-        v51 = v15;
+        v50 = v15;
         v17 = v15;
         if ( _interlockedbittestandset64((volatile signed __int32 *)&Thread[1].WaitBlockList, 0LL) )
         {
@@ -235,7 +234,7 @@ LABEL_12:
             (unsigned __int64 *)&Thread[1].WaitBlockList,
             v15,
             (PETHREAD)((char *)Thread + 1424));
-          v17 = v51;
+          v17 = v50;
         }
         if ( v17 )
         {
@@ -251,18 +250,18 @@ LABEL_12:
         if ( (*(_DWORD *)(&Thread[1].SwapListEntry + 1) & 8) != 0 )
         {
           v18 = (void *)(*(_QWORD *)((char *)&Thread[1].116 + 4) & 0xFFFFFFFFFFFFFFF8uLL);
-          v47 = Thread[1].WaitBlock[1].Thread;
+          v46 = Thread[1].WaitBlock[1].Thread;
           Thread[1].WaitBlock[1].Thread = 0LL;
         }
         else
         {
           v18 = 0LL;
-          v47 = 0LL;
+          v46 = 0LL;
           _InterlockedOr((volatile signed __int32 *)&Thread[1].SwapListEntry + 2, 8u);
         }
         *($C17738AB0CB82571272AB983E999EC72 *)((char *)&Thread[1].116 + 4) = *($C17738AB0CB82571272AB983E999EC72 *)DestinationSidLength;
         Thread[1].WaitBlock[1].Thread = (struct _KTHREAD *)SourceSid;
-        if ( v45 )
+        if ( v44 )
         {
           _InterlockedOr((volatile signed __int32 *)&Thread[1].SwapListEntry + 2, 0x100u);
         }
@@ -291,22 +290,22 @@ LABEL_11:
       goto LABEL_12;
     }
     SourceSid = (PSID)SeQueryTokenTrustSid(v9);
-    v54[0] = 48LL;
-    v49 = 0LL;
-    memset(&v54[1], 0, 24);
-    v55 = 0LL;
-    inserted = SepDuplicateToken(v7, v54, 0, 2, ImpersonationLevel, 0, 0, (char **)&v49);
+    v53[0] = 48LL;
+    v48 = 0LL;
+    memset(&v53[1], 0, 24);
+    v54 = 0LL;
+    inserted = SepDuplicateToken(v7, v53, 0, 2, ImpersonationLevel, 0, 0, (char **)&v48);
     DestinationSidLength[0] = inserted;
     if ( inserted >= 0 )
     {
-      v33 = v49;
-      Object = v49;
-      v51 = 0LL;
+      v33 = v48;
+      Object = v48;
+      v50 = 0LL;
       if ( SourceSid )
       {
         DestinationSidLength[0] = 4 * *((unsigned __int8 *)SourceSid + 1) + 8;
         Pool2 = (AutoBoost *)ExAllocatePool2(POOL_FLAG_PAGED, DestinationSidLength[0], 'iSeS');
-        v51 = Pool2;
+        v50 = Pool2;
         if ( !Pool2 )
         {
           inserted = -1073741670;
@@ -322,24 +321,24 @@ LABEL_11:
         ExFreePoolWithTag(v34, 0);
         v33 = Object;
       }
-      v33[138] = v51;
-      inserted = ObInsertObjectEx(v49, 0LL, 0, 0, 0, 0LL, 0LL);
+      v33[138] = v50;
+      inserted = ObInsertObjectEx(v48, 0LL, 0, 0, 0, 0LL, 0LL);
       DestinationSidLength[0] = inserted;
       if ( inserted >= 0 )
       {
-        v35 = v49;
-        if ( (*((_DWORD *)v49 + 50) & 0x4000) == 0
-          || (v37 = (_WORD *)*((_QWORD *)v49 + 98)) == 0LL
-          || (appended = SepAppendAceToTokenObjectAcl((__int64)v49, 983551, v37),
-              v35 = v49,
+        v35 = v48;
+        if ( (*((_DWORD *)v48 + 50) & 0x4000) == 0
+          || (v37 = (_WORD *)*((_QWORD *)v48 + 98)) == 0LL
+          || (appended = SepAppendAceToTokenObjectAcl((__int64)v48, 983551, v37),
+              v35 = v48,
               DestinationSidLength[0] = appended,
               appended >= 0) )
         {
           SepFinalizeTokenAcls(v35);
-          v31 = v49;
-          SourceSid = v49;
+          v31 = v48;
+          SourceSid = v48;
 LABEL_76:
-          if ( v45 )
+          if ( v44 )
           {
             SeSetTokenTrustLink((__int64)v31, (void *)v7);
             goto LABEL_5;
@@ -347,10 +346,10 @@ LABEL_76:
           v7 = (__int64)v31;
           SourceSid = 0LL;
 LABEL_91:
-          v43 = 1;
+          v42 = 1;
           goto LABEL_5;
         }
-        ObfDereferenceObject(v49);
+        ObfDereferenceObject(v48);
         inserted = DestinationSidLength[0];
       }
     }
@@ -366,20 +365,20 @@ LABEL_64:
   }
   v19 = *(_DWORD *)(v7 + 192) == 2;
   v25 = 1;
-  LODWORD(v47) = 1;
+  LODWORD(v46) = 1;
   if ( v19 )
   {
     if ( *(int *)(v7 + 196) < 1 )
     {
       v25 = *(_DWORD *)(v7 + 196);
     }
-    LODWORD(v47) = v25;
+    LODWORD(v46) = v25;
   }
-  v52[0] = 48LL;
+  v51[0] = 48LL;
   Object = 0LL;
-  memset(&v52[1], 0, 24);
-  v53 = 0LL;
-  v26 = SepDuplicateToken(v7, v52, 0, 2, v25, 0, 0, (char **)&Object);
+  memset(&v51[1], 0, 24);
+  v52 = 0LL;
+  v26 = SepDuplicateToken(v7, v51, 0, 2, v25, 0, 0, (char **)&Object);
   DestinationSidLength[0] = v26;
   if ( v26 < 0 )
   {

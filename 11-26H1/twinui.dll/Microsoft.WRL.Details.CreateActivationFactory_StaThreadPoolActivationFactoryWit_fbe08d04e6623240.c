@@ -13,43 +13,41 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<StaThreadPoolActivationFactoryWithInitialize<CCachedFileUpdateManager,Microsoft::WRL::Details::Nil>>(
         _DWORD *a1,
         __int64 a2,
-        _DWORD *a3,
-        __int64 a4)
+        _DWORD *a3)
 {
   int CanCastTo; // edi
-  volatile int *v10; // rdx
-  __int64 v11; // r10
-  __int64 v12; // r11
-  _QWORD v13[3]; // [rsp+20h] [rbp-18h] BYREF
+  volatile int *v8; // rdx
+  __int64 v9; // r10
+  __int64 v10; // r11
+  _QWORD v11[3]; // [rsp+20h] [rbp-18h] BYREF
 
   *a1 |= 4u;
-  v13[0] = 0LL;
-  CanCastTo = Microsoft::WRL::Details::MakeAndInitialize<StaThreadPoolActivationFactoryWithInitialize<CCachedFileUpdateManager,Microsoft::WRL::Details::Nil>,StaThreadPoolActivationFactoryWithInitialize<CCachedFileUpdateManager,Microsoft::WRL::Details::Nil>,>(v13);
+  v11[0] = 0LL;
+  CanCastTo = Microsoft::WRL::Details::MakeAndInitialize<StaThreadPoolActivationFactoryWithInitialize<CCachedFileUpdateManager,Microsoft::WRL::Details::Nil>,StaThreadPoolActivationFactoryWithInitialize<CCachedFileUpdateManager,Microsoft::WRL::Details::Nil>,>(v11);
   if ( CanCastTo < 0 )
   {
-    if ( v13[0] )
+    if ( v11[0] )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v13[0] + 8LL) + 16LL))(v13[0] + 8LL);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v11[0] + 8LL) + 16LL))(v11[0] + 8LL);
     }
     return (unsigned int)CanCastTo;
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                v13[0] + 8LL,
-                a3,
-                a4);
+                v11[0] + 8LL,
+                a3);
   if ( CanCastTo < 0 )
   {
-    if ( v11 )
+    if ( v9 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
     }
     return (unsigned int)CanCastTo;
   }
   if ( (*(_BYTE *)a1 & 4) == 0 )
   {
-    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v12 + 12), v10);
+    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v10 + 12), v8);
   }
-  *(_DWORD *)(v11 + 40) = *a1;
-  *(_QWORD *)(v11 + 32) = a2;
+  *(_DWORD *)(v9 + 40) = *a1;
+  *(_QWORD *)(v9 + 32) = a2;
   return 0LL;
 }

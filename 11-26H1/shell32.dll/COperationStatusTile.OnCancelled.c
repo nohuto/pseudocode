@@ -15,36 +15,36 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall COperationStatusTile::OnCancelled(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnCancelled(COperationStatusTile *this)
 {
-  COperationStatusTile *v3; // rbx
+  COperationStatusTile *v2; // rbx
+  __int64 v3; // rcx
   __int64 v4; // rcx
-  __int64 v5; // rcx
-  __int64 v6; // r8
-  char *v7; // [rsp+30h] [rbp-28h] BYREF
-  _EVENT_DATA_DESCRIPTOR v8; // [rsp+38h] [rbp-20h] BYREF
+  __int64 v5; // r8
+  char *v6; // [rsp+30h] [rbp-28h] BYREF
+  _EVENT_DATA_DESCRIPTOR v7; // [rsp+38h] [rbp-20h] BYREF
 
-  v3 = (COperationStatusTile *)((char *)this - 56);
-  v7 = (char *)this - 56;
+  v2 = (COperationStatusTile *)((char *)this - 56);
+  v6 = (char *)this - 56;
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v7, a2, 6LL) )
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v6) )
   {
     if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
     {
       McTemplateU0qq_EtwEventWriteTransfer(
-        v4,
+        v3,
         &OperationManager_Cancelled_Info,
         *((unsigned int *)this + 41),
         *((_DWORD *)this + 40));
     }
-    COperationStatusTile::_SetIndeterminateMode(v3, 0);
-    COperationStatusTile::_SetCancelButtonEnabled(v3, 0);
-    COperationStatusTile::_SetPauseButtonEnabled(v3, 0);
+    COperationStatusTile::_SetIndeterminateMode(v2, 0);
+    COperationStatusTile::_SetCancelButtonEnabled(v2, 0);
+    COperationStatusTile::_SetPauseButtonEnabled(v2, 0);
     if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
     {
-      McGenEventWrite_EtwEventWriteTransfer(v5, &OperationManager_TileCancelled_Info, v6, 1u, &v8);
+      McGenEventWrite_EtwEventWriteTransfer(v4, &OperationManager_TileCancelled_Info, v5, 1u, &v7);
     }
     (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 38) + 80LL))(*((_QWORD *)this + 38));
   }
-  COperationStatusTile::Release(v3);
+  COperationStatusTile::Release(v2);
 }

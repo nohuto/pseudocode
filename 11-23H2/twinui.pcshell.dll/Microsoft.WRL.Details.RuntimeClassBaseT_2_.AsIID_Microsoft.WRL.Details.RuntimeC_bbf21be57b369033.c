@@ -22,10 +22,9 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   Microsoft::WRL::FtmBase *v6; // r11
   int CanCastTo; // ebx
   _DWORD *v8; // r10
-  __int64 v9; // r11
-  __int64 v10; // r8
-  _DWORD *v11; // r10
-  __int64 v13; // rax
+  __int64 v9; // r8
+  _DWORD *v10; // r10
+  __int64 v12; // rax
 
   *a3 = 0LL;
   if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
@@ -33,15 +32,15 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     CanCastTo = Microsoft::WRL::FtmBase::CanCastTo(v6, v5, v4);
     if ( CanCastTo == -2147467262 )
     {
-      if ( InlineIsEqualGUID(v8, &GUID_1ef1ecfa_786a_4d06_b024_4a61c7049b29, v9 + 32) )
+      if ( InlineIsEqualGUID(v8, &GUID_1ef1ecfa_786a_4d06_b024_4a61c7049b29) )
       {
-        *a3 = v10;
+        *a3 = v9;
         CanCastTo = 0;
         goto LABEL_6;
       }
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::ChainInterfaces<IAppLayoutBuilder,IAppLayout,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>::CanCastTo(
-                    v10 + 8,
-                    v11,
+                    v9 + 8,
+                    v10,
                     a3);
     }
     if ( CanCastTo < 0 )
@@ -52,8 +51,8 @@ LABEL_6:
     (*(void (__fastcall **)(__int64))(*(_QWORD *)*a3 + 8LL))(*a3);
     return (unsigned int)CanCastTo;
   }
-  v13 = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>,IDropFeedback,ITemporaryAppVisual,IImmersiveApplicationNotification,ITempAppVisualHost>::CastToUnknown((__int64)v6);
-  *a3 = v13;
-  (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 8LL))(v13);
+  v12 = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>,IDropFeedback,ITemporaryAppVisual,IImmersiveApplicationNotification,ITempAppVisualHost>::CastToUnknown((__int64)v6);
+  *a3 = v12;
+  (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 8LL))(v12);
   return 0LL;
 }

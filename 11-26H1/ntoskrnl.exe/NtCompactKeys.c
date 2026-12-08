@@ -28,34 +28,32 @@ NTSTATUS NtCompactKeys(ULONG Count, HANDLE KeyArray[])
   ULONG v4; // ebx
   struct _PRIVILEGE_SET *TransientPoolWithQuota; // rsi
   ULONG v6; // r15d
-  char v7; // r14
+  BOOLEAN v7; // r14
   NTSTATUS v8; // edi
   KPROCESSOR_MODE PreviousMode; // r14
   __int64 v10; // rcx
   char v11; // al
   SIZE_T v12; // rdi
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r12
+  __int64 v13; // r8
+  __int64 v14; // r12
   ULONG i; // r14d
-  __int64 v18; // r13
-  __int64 v19; // rax
-  int v20; // ecx
-  __int128 v22; // [rsp+48h] [rbp-50h] BYREF
-  __int64 v23; // [rsp+58h] [rbp-40h]
-  char v25; // [rsp+B0h] [rbp+18h]
-  char v26; // [rsp+B8h] [rbp+20h]
+  __int64 v16; // r13
+  __int64 v17; // rax
+  int v18; // ecx
+  __int128 v20; // [rsp+48h] [rbp-50h] BYREF
+  __int64 v21; // [rsp+58h] [rbp-40h]
+  char v23; // [rsp+B0h] [rbp+18h]
+  BOOLEAN v24; // [rsp+B8h] [rbp+20h]
 
   v3 = Count;
-  v22 = 0LL;
-  v23 = 0LL;
+  v20 = 0LL;
+  v21 = 0LL;
   v4 = 0;
   TransientPoolWithQuota = 0LL;
   v6 = 0;
-  v25 = 0;
+  v23 = 0;
   v7 = 0;
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v22);
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v20);
   v8 = CmCheckNoTxContext();
   if ( v8 < 0 )
   {
@@ -105,7 +103,7 @@ LABEL_5:
     v8 = CmObReferenceObjectByHandle(
            *((void **)&TransientPoolWithQuota->PrivilegeCount + v6),
            0x20006u,
-           v15,
+           v13,
            PreviousMode,
            (PVOID *)TransientPoolWithQuota + v6,
            0LL);
@@ -117,36 +115,36 @@ LABEL_5:
     }
     ++v6;
   }
-  v7 = CmpAcquireShutdownRundown(v14, v13, v15);
-  v26 = v7;
+  v7 = CmpAcquireShutdownRundown();
+  v24 = v7;
   if ( v7 )
   {
     CmpLockRegistryExclusive();
-    v25 = 1;
-    v16 = 0LL;
+    v23 = 1;
+    v14 = 0LL;
     for ( i = 0; i < v3; ++i )
     {
-      v18 = *((_QWORD *)&TransientPoolWithQuota->PrivilegeCount + i);
-      v8 = CmpPerformKeyBodyDeletionCheck(v18, 0LL);
+      v16 = *((_QWORD *)&TransientPoolWithQuota->PrivilegeCount + i);
+      v8 = CmpPerformKeyBodyDeletionCheck(v16, 0LL);
       if ( v8 < 0 )
       {
         goto LABEL_36;
       }
       if ( !i )
       {
-        v16 = *(_QWORD *)(*(_QWORD *)(v18 + 8) + 32LL);
+        v14 = *(_QWORD *)(*(_QWORD *)(v16 + 8) + 32LL);
       }
-      v19 = *(_QWORD *)(v18 + 8);
-      if ( v16 != *(_QWORD *)(v19 + 32) || (v20 = *(_DWORD *)(v19 + 184), (v20 & 0x40000) != 0) || (v20 & 0x100000) != 0 )
+      v17 = *(_QWORD *)(v16 + 8);
+      if ( v14 != *(_QWORD *)(v17 + 32) || (v18 = *(_DWORD *)(v17 + 184), (v18 & 0x40000) != 0) || (v18 & 0x100000) != 0 )
       {
         v8 = STATUS_INVALID_PARAMETER;
         goto LABEL_36;
       }
-      if ( *(_WORD *)(v19 + 66) )
+      if ( *(_WORD *)(v17 + 66) )
       {
         v8 = STATUS_NOT_IMPLEMENTED;
 LABEL_36:
-        v7 = v26;
+        v7 = v24;
         goto LABEL_23;
       }
       v3 = Count;
@@ -154,12 +152,12 @@ LABEL_36:
     v8 = 0;
     CmpUnlockRegistry();
     CmpLogUnsupportedOperation(7u);
-    v7 = v26;
+    v7 = v24;
     goto LABEL_5;
   }
   v8 = STATUS_TOO_LATE;
 LABEL_23:
-  v11 = v25;
+  v11 = v23;
 LABEL_39:
   if ( v11 )
   {
@@ -181,6 +179,6 @@ LABEL_39:
     }
     CmSiFreeMemory(TransientPoolWithQuota);
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v22);
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v20);
   return v8;
 }

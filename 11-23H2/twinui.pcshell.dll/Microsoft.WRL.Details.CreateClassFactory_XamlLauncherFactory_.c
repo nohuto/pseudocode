@@ -50,8 +50,7 @@ __int64 __fastcall Microsoft::WRL::Details::CreateClassFactory<XamlLauncherFacto
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<6>,0,IClassFactory,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
                     (__int64)v8,
-                    a3,
-                    (__int64)a4);
+                    a3);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);

@@ -295,7 +295,7 @@ __int64 __fastcall CTopLevelWindow::ValidateVisual(CTopLevelWindow *this)
     }
     v33 = 0;
     v102 = 0;
-    CurrentStyle = CTopLevelWindow::GetCurrentStyle(*((_QWORD *)this + 94), 0LL);
+    CurrentStyle = CTopLevelWindow::GetCurrentStyle(*((_QWORD *)this + 94));
     if ( CurrentStyle != *((_DWORD *)this + 156) )
     {
       v33 = 1;

@@ -430,11 +430,7 @@ LABEL_75:
           if ( *(_DWORD *)(BugCheckParameter2 + 36)
             && (unsigned int)((__int64)(BugCheckParameter3 - *(_QWORD *)(BugCheckParameter2 + 8)) >> 3) << 24 < ((*(_DWORD *)(BugCheckParameter2 + 32) >> 20) | (*(_DWORD *)(BugCheckParameter2 + 40) << 9)) )
           {
-            v36 = MiSwizzleInvalidPte(
-                    (16 * (*(_DWORD *)(BugCheckParameter2 + 32) & 0x3E | 0x40LL)) | (((BugCheckParameter2
-                                                                                     - qword_140E37F50) << 9)
-                                                                                   + 4096) & 0x3FFFFFFFFFF000LL,
-                    0x3FFFFFFFFFF000LL);
+            v36 = MiSwizzleInvalidPte((16 * (*(_DWORD *)(BugCheckParameter2 + 32) & 0x3E | 0x40LL)) | (((BugCheckParameter2 - qword_140E37F50) << 9) + 4096) & 0x3FFFFFFFFFF000LL);
           }
           *(_QWORD *)BugCheckParameter3 = v36;
         }

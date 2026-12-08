@@ -25,9 +25,9 @@ __int64 __fastcall SysMmEnableIommu(__int64 a1, unsigned int a2)
   __int64 v8; // rcx
   __int64 v9; // rax
   __int64 v10; // rax
-  _DWORD *v11; // r14
-  int v12; // eax
-  char v13; // dl
+  __int64 v11; // rdx
+  _DWORD *v12; // r14
+  int v13; // eax
   __int64 v14; // r8
   __int64 v15; // [rsp+20h] [rbp-28h]
 
@@ -49,7 +49,7 @@ __int64 __fastcall SysMmEnableIommu(__int64 a1, unsigned int a2)
     WdLogGlobalForLineNumber = 2928;
   }
   v10 = WdLogNewEntry5_WdTrace(v8, v7);
-  v11 = (_DWORD *)(a1 + 96);
+  v12 = (_DWORD *)(a1 + 96);
   *(_QWORD *)(v10 + 24) = a1;
   *(_QWORD *)(v10 + 32) = v3;
   WdLogGlobalForLineNumber = 2933;
@@ -66,24 +66,24 @@ __int64 __fastcall SysMmEnableIommu(__int64 a1, unsigned int a2)
   }
   if ( (_DWORD)v3 == 128 )
   {
-    v13 = 0;
+    v11 = 0LL;
   }
   else
   {
     if ( (_DWORD)v3 != 256 )
     {
-      v12 = SmmIommuSwitchToTranslation(a1);
+      v13 = SmmIommuSwitchToTranslation(a1);
       goto LABEL_13;
     }
-    v13 = 1;
+    LOBYTE(v11) = 1;
   }
-  v12 = SmmIommuSwitchToGpuVaIoMmu(a1, v13);
+  v13 = SmmIommuSwitchToGpuVaIoMmu(a1, v11);
 LABEL_13:
   v5 = (unsigned __int64 *)(a1 + 64);
-  v6 = v12;
-  if ( v12 >= 0 )
+  v6 = v13;
+  if ( v13 >= 0 )
   {
-    v11 = (_DWORD *)(a1 + 96);
+    v12 = (_DWORD *)(a1 + 96);
 LABEL_15:
     SmmTelemetryEnableIommu((const struct SYSMM_ADAPTER *)a1);
     if ( (Microsoft_Windows_DxgKrnl_SysMmEnableBits & 1) != 0 )
@@ -91,7 +91,7 @@ LABEL_15:
       LODWORD(v15) = v3;
       McTemplateK0pt_EtwWriteTransfer(SysMmControlGuid_Context, &EnableIommu, v14, a1, v15);
     }
-    *v11 |= v3;
+    *v12 |= v3;
   }
 LABEL_18:
   SmmReleasePushLockExclusive<1>(v5);

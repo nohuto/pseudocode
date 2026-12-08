@@ -33,18 +33,16 @@ __int64 __fastcall RegisterRawInputDevices(__int64 a1, unsigned int a2, int a3)
   __int64 v15; // rdx
   __int64 v16; // r8
   __int64 v17; // r9
-  int v18; // edx
-  int v19; // ecx
-  __int64 v20; // r8
-  int v21; // edx
-  int v22; // ecx
-  __int64 v23; // r8
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rdx
+  __int64 v21; // rcx
   __int64 UserSessionState; // rax
-  __int64 v25; // rdx
-  __int64 v26; // r8
+  __int64 v23; // rdx
+  __int64 v24; // r8
   __int64 ProcessHidTable; // rax
-  __int128 v29; // [rsp+30h] [rbp-38h] BYREF
-  unsigned int v30; // [rsp+78h] [rbp+10h] BYREF
+  __int128 v27; // [rsp+30h] [rbp-38h] BYREF
+  unsigned int v28; // [rsp+78h] [rbp+10h] BYREF
 
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(a1);
   v7 = (struct tagPROCESS_HID_TABLE **)CurrentProcessWin32Process;
@@ -63,8 +61,8 @@ __int64 __fastcall RegisterRawInputDevices(__int64 a1, unsigned int a2, int a3)
   while ( v9 < a2 )
   {
     v11 = (__int64)v7[103];
-    v29 = *(_OWORD *)(a1 + 16LL * v9);
-    if ( !(unsigned int)HidRequestValidityCheck((unsigned __int16 *)&v29, v11, a3) )
+    v27 = *(_OWORD *)(a1 + 16LL * v9);
+    if ( !(unsigned int)HidRequestValidityCheck((unsigned __int16 *)&v27, v11, a3) )
     {
       goto LABEL_14;
     }
@@ -86,19 +84,19 @@ LABEL_14:
   for ( i = 0; i < a2; ++i )
   {
     v13 = (const struct tagRAWINPUTDEVICE *)(a1 + 16LL * i);
-    v30 = 0;
-    v14 = SearchProcessHidRequest((struct tagPROCESSINFO *)v7, v13->usUsagePage, v13->usUsage, &v30);
+    v28 = 0;
+    v14 = SearchProcessHidRequest((struct tagPROCESSINFO *)v7, v13->usUsagePage, v13->usUsage, &v28);
     if ( (v13->dwFlags & 1) != 0 )
     {
       if ( v14 )
       {
-        FreeHidProcessRequest(v14, v30, v7[103]);
+        FreeHidProcessRequest(v14, v28, v7[103]);
         InputTraceLogging::RawInput::UnregisterRawInputDevice(v13);
       }
     }
     else
     {
-      if ( !(unsigned int)SetProcDeviceRequest(v7, v13, v14, v30, a3) )
+      if ( !(unsigned int)SetProcDeviceRequest(v7, v13, v14, v28, a3) )
       {
         goto LABEL_14;
       }
@@ -110,10 +108,10 @@ LABEL_15:
   {
     AdjustLegacyDeviceFlags((struct tagPROCESSINFO *)v7);
     FixupOrphanedExclusiveRequests((struct tagPROCESSINFO *)v7);
-    CleanupFreedTLCInfo(v19, v18, v20);
-    UserSessionState = W32GetUserSessionState(v22, v21, v23);
+    CleanupFreedTLCInfo(v19, v18);
+    UserSessionState = W32GetUserSessionState(v21, v20);
     CHidInput::HandleDirectStartStopDeviceReadRequest(*(_QWORD *)(UserSessionState + 17880));
-    InputTraceLogging::RawInput::RawInputListener(v7[103], v25, v26);
+    InputTraceLogging::RawInput::RawInputListener(v7[103], v23, v24);
   }
   return v10;
 }

@@ -40,12 +40,14 @@ __int64 __fastcall RtlGetNeutralFallback(__int64 a1, wchar_t *a2, _UNICODE_STRIN
   unsigned int v29; // ebx
   unsigned __int64 v30; // rdi
   unsigned __int16 v31; // bx
-  __int64 Lcid; // [rsp+20h] [rbp-48h] BYREF
-  __int16 v34; // [rsp+28h] [rbp-40h]
+  DWORD Lcid; // [rsp+20h] [rbp-48h] BYREF
+  int v34; // [rsp+24h] [rbp-44h] BYREF
+  __int16 v35; // [rsp+28h] [rbp-40h]
   UNICODE_STRING String; // [rsp+30h] [rbp-38h] BYREF
 
   v34 = 0;
-  Lcid = 0LL;
+  v35 = 0;
+  Lcid = 0;
   NameFromLangListNode = 0;
   if ( a1 && a3 && a4 )
   {
@@ -98,9 +100,9 @@ LABEL_42:
               {
                 *a4 = 1;
               }
-              WORD2(Lcid) = *(_WORD *)(v16 + v17 + 8) >> 14;
-              v34 = *(_WORD *)(v16 + v17 + 10);
-              NameFromLangListNode = GetNameFromLangListNode(a1, (unsigned __int16 *)&Lcid + 2, a3, 0LL, Lcid);
+              LOWORD(v34) = *(_WORD *)(v16 + v17 + 8) >> 14;
+              v35 = *(_WORD *)(v16 + v17 + 10);
+              NameFromLangListNode = GetNameFromLangListNode(a1, (unsigned __int16 *)&v34, a3);
               if ( (NameFromLangListNode & 0x80000000) != 0 )
               {
                 *(_QWORD *)&String.Length = 0LL;
@@ -127,7 +129,7 @@ LABEL_22:
       *(_QWORD *)&String.Length = 0LL;
       String.Buffer = 0LL;
     }
-    if ( RtlCultureNameToLCID(&String, (PLCID)&Lcid) && (((_DWORD)Lcid - 4096) & 0xFFFFFBFF) == 0 )
+    if ( RtlCultureNameToLCID(&String, &Lcid) && ((Lcid - 4096) & 0xFFFFFBFF) == 0 )
     {
       *a4 = 1;
       return NameFromLangListNode;

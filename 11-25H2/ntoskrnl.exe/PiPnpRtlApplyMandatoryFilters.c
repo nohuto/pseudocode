@@ -51,7 +51,7 @@ __int64 __fastcall PiPnpRtlApplyMandatoryFilters(
   ExAcquireResourceSharedLite(*((PERESOURCE *)ClientToken + 6), 1u);
   v13 = *((_DWORD *)ClientToken + 30);
   ExReleaseResourceLite(*((PERESOURCE *)ClientToken + 6));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( !v13
     || (SessionById = PsGetSessionById(v13)) != 0LL
     && (v19 = *(_EJOB **)(SessionById[93] + 160LL),

@@ -31,7 +31,7 @@ void __fastcall ObClearProcessDeviceMap(__int64 a1)
     CurrentThread = KeGetCurrentThread();
     v5 = (unsigned __int64 *)(ServerSiloGlobals + 120);
     --CurrentThread->SpecialApcDisable;
-    v6 = KeAbPreAcquire((__int64)(ServerSiloGlobals + 120), 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)(ServerSiloGlobals + 120), 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
     {

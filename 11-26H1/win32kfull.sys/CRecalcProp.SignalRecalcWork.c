@@ -30,36 +30,28 @@ void __fastcall CRecalcProp::SignalRecalcWork(__int64 a1, int a2)
   char v11; // di
   __int64 v12; // rbx
   __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
   __int64 UserSessionState; // rax
-  char v17; // r13
-  char v18; // di
-  unsigned int v19; // ebx
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rax
-  char v25; // bp
-  char v26; // di
-  unsigned int v27; // ebx
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // r8
-  __int64 v31; // r9
-  __int64 v32; // rax
-  char v33; // di
-  unsigned int v34; // ebx
-  __int64 v35; // rdx
-  __int64 v36; // rcx
-  __int64 v37; // r8
-  __int64 v38; // r9
-  __int64 v39; // rax
-  unsigned __int64 v40; // [rsp+28h] [rbp-60h]
-  struct tagINPUT_MESSAGE_SOURCE *v41; // [rsp+38h] [rbp-50h]
-  __int64 v42; // [rsp+40h] [rbp-48h]
-  struct tagWND *v44; // [rsp+90h] [rbp+8h]
+  char v15; // r13
+  char v16; // di
+  unsigned int v17; // ebx
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rax
+  char v21; // bp
+  char v22; // di
+  unsigned int v23; // ebx
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int64 v26; // rax
+  char v27; // di
+  unsigned int v28; // ebx
+  __int64 v29; // rdx
+  __int64 v30; // rcx
+  __int64 v31; // rax
+  unsigned __int64 v32; // [rsp+28h] [rbp-60h]
+  struct tagINPUT_MESSAGE_SOURCE *v33; // [rsp+38h] [rbp-50h]
+  __int64 v34; // [rsp+40h] [rbp-48h]
+  struct tagWND *v36; // [rsp+90h] [rbp+8h]
 
   v2 = a1;
   v3 = a2;
@@ -94,23 +86,23 @@ void __fastcall CRecalcProp::SignalRecalcWork(__int64 a1, int a2)
     v10 = *(__int64 **)(v2 + 16);
     v11 = ThreadId;
     v12 = *v10;
-    UserSessionState = W32GetUserSessionState(v10, v13, v14, v15);
+    UserSessionState = W32GetUserSessionState(v10, v13);
     WPP_RECORDER_AND_TRACE_SF_qds(
       WPP_GLOBAL_Control->Logger,
       v6,
       v7,
       *(void **)(UserSessionState + 70528),
       5u,
-      v40,
+      v32,
       0x41u,
-      (__int64)v41,
+      (__int64)v33,
       v12,
       v11,
       v8);
     v2 = a1;
   }
-  v44 = 0LL;
-  v17 = 0;
+  v36 = 0LL;
+  v15 = 0;
   if ( (_DWORD)v3 )
   {
     if ( (unsigned int)(v3 - 1) <= 1 )
@@ -119,78 +111,78 @@ void __fastcall CRecalcProp::SignalRecalcWork(__int64 a1, int a2)
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-          || (v18 = 1, WPP_GLOBAL_Control->Level < 5u) )
+          || (v16 = 1, WPP_GLOBAL_Control->Level < 5u) )
         {
-          v18 = 0;
+          v16 = 0;
         }
         if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
           || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
         {
           v5 = 0;
         }
-        if ( v18 || v5 )
+        if ( v16 || v5 )
         {
-          v19 = (unsigned int)PsGetThreadId(*(PETHREAD *)v4);
-          v24 = W32GetUserSessionState(v21, v20, v22, v23);
-          LODWORD(v42) = v19;
+          v17 = (unsigned int)PsGetThreadId(*(PETHREAD *)v4);
+          v20 = W32GetUserSessionState(v19, v18);
+          LODWORD(v34) = v17;
           WPP_RECORDER_AND_TRACE_SF_D(
             WPP_GLOBAL_Control->Logger,
-            v18,
+            v16,
             v5,
-            *(void **)(v24 + 70528),
+            *(void **)(v20 + 70528),
             5u,
             7u,
             0x42u,
             (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-            v42);
+            v34);
         }
         return;
       }
-      v17 = 1;
+      v15 = 1;
     }
   }
   else
   {
-    v44 = *(struct tagWND **)(v2 + 16);
+    v36 = *(struct tagWND **)(v2 + 16);
   }
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-    || (v25 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v21 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v25 = 0;
+    v21 = 0;
   }
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-    || (v26 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+    || (v22 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
   {
-    v26 = 0;
+    v22 = 0;
   }
-  if ( v25 || v26 )
+  if ( v21 || v22 )
   {
-    v27 = (unsigned int)PsGetThreadId(*(PETHREAD *)v4);
-    v32 = W32GetUserSessionState(v29, v28, v30, v31);
-    LODWORD(v42) = v27;
+    v23 = (unsigned int)PsGetThreadId(*(PETHREAD *)v4);
+    v26 = W32GetUserSessionState(v25, v24);
+    LODWORD(v34) = v23;
     WPP_RECORDER_AND_TRACE_SF_D(
       WPP_GLOBAL_Control->Logger,
-      v25,
-      v26,
-      *(void **)(v32 + 70528),
+      v21,
+      v22,
+      *(void **)(v26 + 70528),
       5u,
       7u,
       0x43u,
       (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-      v42);
+      v34);
   }
   if ( (unsigned int)PostEventMessageEx(
                        (struct tagTHREADINFO *)v4,
                        *(struct tagQ **)(v4 + 464),
-                       22LL,
-                       v44,
+                       0x16u,
+                       v36,
                        0,
                        v3,
                        0LL,
                        0LL) )
   {
-    if ( v17 )
+    if ( v15 )
     {
       *(_QWORD *)(v4 + 1360) |= 0x4000000000uLL;
     }
@@ -203,22 +195,22 @@ void __fastcall CRecalcProp::SignalRecalcWork(__int64 a1, int a2)
     {
       v5 = 0;
     }
-    v33 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v27 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v34 = (unsigned int)PsGetThreadId(*(PETHREAD *)v4);
-      v39 = W32GetUserSessionState(v36, v35, v37, v38);
-      LODWORD(v42) = v34;
+      v28 = (unsigned int)PsGetThreadId(*(PETHREAD *)v4);
+      v31 = W32GetUserSessionState(v30, v29);
+      LODWORD(v34) = v28;
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
         v5,
-        v33,
-        *(void **)(v39 + 70528),
+        v27,
+        *(void **)(v31 + 70528),
         2u,
         7u,
         0x44u,
         (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-        v42);
+        v34);
     }
   }
 }

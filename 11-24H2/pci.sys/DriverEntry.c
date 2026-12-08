@@ -53,42 +53,40 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
   char *v9; // rsi
   __int64 v10; // rdx
   __int64 v11; // rcx
-  int RegistryValue; // eax
-  __int64 v13; // rcx
-  PVOID v14; // rbx
+  PVOID v12; // rbx
   unsigned __int8 *AcpiTable; // rax
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v20; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v14; // rcx
+  __int64 v15; // r8
+  __int64 v16; // r9
+  __int64 v18; // [rsp+40h] [rbp-C0h] BYREF
   PVOID P; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v22; // [rsp+50h] [rbp-B0h] BYREF
+  __int64 v20; // [rsp+50h] [rbp-B0h] BYREF
   HANDLE Handle; // [rsp+58h] [rbp-A8h] BYREF
   HANDLE KeyHandle; // [rsp+60h] [rbp-A0h] BYREF
-  PVOID v25; // [rsp+68h] [rbp-98h] BYREF
+  PVOID v23; // [rsp+68h] [rbp-98h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+70h] [rbp-90h] BYREF
-  UNICODE_STRING v27; // [rsp+A0h] [rbp-60h] BYREF
-  _WORD v28[2]; // [rsp+B0h] [rbp-50h] BYREF
-  int v29; // [rsp+B4h] [rbp-4Ch]
-  PVOID v30; // [rsp+B8h] [rbp-48h]
+  UNICODE_STRING v25; // [rsp+A0h] [rbp-60h] BYREF
+  _WORD v26[2]; // [rsp+B0h] [rbp-50h] BYREF
+  int v27; // [rsp+B4h] [rbp-4Ch]
+  PVOID v28; // [rsp+B8h] [rbp-48h]
   UNICODE_STRING DestinationString; // [rsp+C0h] [rbp-40h] BYREF
-  __int128 v32; // [rsp+D0h] [rbp-30h] BYREF
-  __int64 v33; // [rsp+E0h] [rbp-20h]
-  int v34; // [rsp+E8h] [rbp-18h]
+  __int128 v30; // [rsp+D0h] [rbp-30h] BYREF
+  __int64 v31; // [rsp+E0h] [rbp-20h]
+  int v32; // [rsp+E8h] [rbp-18h]
   _OWORD SystemInformation[2]; // [rsp+F0h] [rbp-10h] BYREF
   _WHEA_ERROR_SOURCE_CONFIGURATION Configuration; // [rsp+110h] [rbp+10h] BYREF
 
   memset(&ObjectAttributes, 0, 44);
-  v29 = 0;
+  v27 = 0;
   P = 0LL;
   memset(SystemInformation, 0, sizeof(SystemInformation));
-  LODWORD(v20) = 0;
-  v25 = 0LL;
+  LODWORD(v18) = 0;
+  v23 = 0LL;
   DestinationString = 0LL;
-  v33 = 0LL;
-  v27 = 0LL;
-  v34 = 0;
-  v32 = 0LL;
+  v31 = 0LL;
+  v25 = 0LL;
+  v32 = 0;
+  v30 = 0LL;
   wil_InitializeFeatureStaging();
   *(_QWORD *)&WPP_MAIN_CB.Type = 0LL;
   unk_140044AA8 = &WPP_ThisDir_CTLGUID_PciDriverTraceGuid;
@@ -172,13 +170,13 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
             NumaInformation = PciBuildHackTable(KeyHandle);
             if ( NumaInformation >= 0 )
             {
-              LODWORD(v22) = PciRegisterWithEM((__int64)DriverObject);
-              NumaInformation = v22;
-              if ( (int)v22 >= 0 )
+              LODWORD(v20) = PciRegisterWithEM((__int64)DriverObject);
+              NumaInformation = v20;
+              if ( (int)v20 >= 0 )
               {
                 PciTestSigningEnabled = PciIsTestSigningEnabled();
-                LODWORD(v22) = PciGetDebugPorts(v11, v10);
-                if ( (int)v22 < 0 )
+                LODWORD(v20) = PciGetDebugPorts(v11, v10);
+                if ( (int)v20 < 0 )
                 {
                   PciDebugPortsCount = 0;
                 }
@@ -187,12 +185,12 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
                        0LL,
                        0x20019u,
                        &Handle,
-                       (NTSTATUS *)&v22) )
+                       (NTSTATUS *)&v20) )
                 {
                   PciCfgGetDeviceConfigSpaceCaptureOverride(Handle);
-                  if ( (int)PciGetRegistryValue(L"PciCfgLogSize", L"Control\\PnP\\PCI", Handle, 4, &P, (ULONG *)&v20) >= 0 )
+                  if ( (int)PciGetRegistryValue(L"PciCfgLogSize", L"Control\\PnP\\PCI", Handle, 4, &P, (ULONG *)&v18) >= 0 )
                   {
-                    if ( (_DWORD)v20 == 4 && *(_DWORD *)P )
+                    if ( (_DWORD)v18 == 4 && *(_DWORD *)P )
                     {
                       PciCfgAccessLogSize = *(_DWORD *)P;
                     }
@@ -200,36 +198,34 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
                     P = 0LL;
                   }
                   PciLockDeviceResources = 0;
-                  RegistryValue = PciGetRegistryValue(L"SystemStartOptions", L"Control", Handle, 1, &v25, (ULONG *)&v20);
-                  v13 = 2LL;
-                  if ( RegistryValue >= 0 )
+                  if ( (int)PciGetRegistryValue(L"SystemStartOptions", L"Control", Handle, 1, &v23, (ULONG *)&v18) >= 0 )
                   {
-                    v14 = v25;
-                    v27.Buffer = L"PCILOCK";
-                    v28[1] = v20;
-                    v28[0] = v20 - 2;
-                    *(_DWORD *)&v27.Length = 1048590;
-                    v30 = v25;
-                    if ( PciUnicodeStringStrStr((__int64)v28, &v27) )
+                    v12 = v23;
+                    v25.Buffer = L"PCILOCK";
+                    v26[1] = v18;
+                    v26[0] = v18 - 2;
+                    *(_DWORD *)&v25.Length = 1048590;
+                    v28 = v23;
+                    if ( PciUnicodeStringStrStr((__int64)v26, &v25) )
                     {
                       PciLockDeviceResources = 1;
                     }
-                    ExFreePoolWithTag(v14, 'BicP');
-                    v25 = 0LL;
+                    ExFreePoolWithTag(v12, 'BicP');
+                    v23 = 0LL;
                   }
                   if ( !PciLockDeviceResources
-                    && (int)PciGetRegistryValue(L"PCILock", L"Control\\BiosInfo\\PCI", Handle, 4, &P, (ULONG *)&v20) >= 0 )
+                    && (int)PciGetRegistryValue(L"PCILock", L"Control\\BiosInfo\\PCI", Handle, 4, &P, (ULONG *)&v18) >= 0 )
                   {
-                    if ( (_DWORD)v20 == 4 && *(_DWORD *)P == 1 )
+                    if ( (_DWORD)v18 == 4 && *(_DWORD *)P == 1 )
                     {
                       PciLockDeviceResources = 1;
                     }
                     ExFreePoolWithTag(P, 'BicP');
                     P = 0LL;
                   }
-                  LODWORD(v22) = PciGetSystemWideHackFlags(v13);
-                  NumaInformation = v22;
-                  if ( (int)v22 >= 0 )
+                  LODWORD(v20) = PciGetSystemWideHackFlags();
+                  NumaInformation = v20;
+                  if ( (int)v20 >= 0 )
                   {
                     TestOscOverride = 0;
                     PciQueryInterruptSteeringInformation();
@@ -240,9 +236,9 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
                                 Handle,
                                 4,
                                 &P,
-                                (ULONG *)&v20) >= 0 )
+                                (ULONG *)&v18) >= 0 )
                     {
-                      if ( P && (_DWORD)v20 == 4 )
+                      if ( P && (_DWORD)v18 == 4 )
                       {
                         PciEnableNativeModeATA = *(_DWORD *)P;
                         ExFreePoolWithTag(P, 'BicP');
@@ -256,9 +252,9 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
                                 Handle,
                                 3,
                                 &P,
-                                (ULONG *)&v20) >= 0
+                                (ULONG *)&v18) >= 0
                       && P
-                      && (_DWORD)v20 == 4 )
+                      && (_DWORD)v18 == 4 )
                     {
                       PciUsb4SoftwareControlGranted = *(_BYTE *)P;
                       ExFreePoolWithTag(P, 'BicP');
@@ -281,7 +277,7 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
                     PciEnableLegacyPcieRuntimePme = 0;
                     PciInitCfgAccessLogList();
                     PciSystemMsiEnabled = 0;
-                    if ( (int)HalGetInterruptTargetInformation(2LL, 0LL, (__int64)&v32) >= 0 && (BYTE8(v32) & 1) != 0 )
+                    if ( (int)HalGetInterruptTargetInformation(2LL, 0LL, (__int64)&v30) >= 0 && (BYTE8(v30) & 1) != 0 )
                     {
                       PciSystemMsiEnabled = 1;
                     }
@@ -355,10 +351,10 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
                           Configuration.Uninitialize = (WHEA_ERROR_SOURCE_UNINITIALIZE)26;
                           Configuration.Recover = (WHEA_ERROR_SOURCE_RECOVER)"PCI TraceLogging Enabled!";
                           tlgWriteTransfer_EtwWriteTransfer(
-                            v16,
+                            v14,
                             (unsigned __int8 *)dword_14003DD92,
-                            v17,
-                            v18,
+                            v15,
+                            v16,
                             3u,
                             (_EVENT_DATA_DESCRIPTOR *)&Configuration);
                         }
@@ -398,7 +394,7 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
                 }
                 else
                 {
-                  NumaInformation = v22;
+                  NumaInformation = v20;
                 }
               }
             }

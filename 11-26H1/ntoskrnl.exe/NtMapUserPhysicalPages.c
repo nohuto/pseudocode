@@ -64,7 +64,7 @@ NTSTATUS NtMapUserPhysicalPages(PVOID VirtualAddress, SIZE_T NumberOfPages, PULO
   }
   if ( NumberOfPages > 0x200 )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(0xFFFFFFFFFFFFELL);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = (char *)ExAllocatePoolMm(64LL, 8 * v12, 2001890637LL, CurrentProcessorColor | 0x80000000);
     if ( !PoolMm )
     {

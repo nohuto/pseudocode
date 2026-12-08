@@ -90,7 +90,7 @@ __int64 __fastcall WheaInitialize(__int64 a1, unsigned int a2)
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v14 = KeAbPreAcquire((__int64)&WheapConfigTableLock, 0LL, 0LL);
+    v14 = KeAbPreAcquire((__int64)&WheapConfigTableLock, 0LL);
     v15 = v14;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&WheapConfigTableLock, 0LL) )
     {

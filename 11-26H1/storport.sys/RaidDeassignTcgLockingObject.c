@@ -112,7 +112,7 @@ LABEL_28:
 LABEL_25:
         RtlStringCbCopyA(pszDest, 0x20uLL, v15);
 LABEL_27:
-        TcglibStopTransaction(v11, (volatile __int32 *)v23, (unsigned int)TcgLockingObject);
+        TcglibStopTransaction(v11, (volatile __int32 *)v23, TcgLockingObject);
         goto LABEL_28;
       }
     }

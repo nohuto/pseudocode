@@ -251,7 +251,7 @@ LABEL_20:
         {
           if ( v15 || (!v46 || v32 >= 0) && (v42 = MiGetLeafVa(v20), (MiGetWsleContents(v43, v42) & 0xF) != 9) )
           {
-            MiMakePteClean(v20, (__int64)&v53);
+            MiMakePteClean((volatile __int64 *)v20, (__int64)&v53);
           }
         }
         v20 += 8LL;

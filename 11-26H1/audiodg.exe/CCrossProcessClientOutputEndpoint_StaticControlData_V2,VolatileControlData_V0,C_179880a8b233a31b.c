@@ -151,10 +151,7 @@ LABEL_33:
   {
     McTemplateU0p_EventWriteTransfer(a1, a2, v3);
   }
-  AudCPTraceLoggingErrorHelper(
-    "CCrossProcessBaseEndpointRT<struct VolatileControlData_V0>::IsValidOffset",
-    0x5Au,
-    2147500037LL);
+  AudCPTraceLoggingErrorHelper("CCrossProcessBaseEndpointRT<struct VolatileControlData_V0>::IsValidOffset");
   _InterlockedAnd((volatile signed __int32 *)(v9 + 164), 0xFFFFFFFE);
 LABEL_34:
   v24 = *(_QWORD *)(v6 - 24);

@@ -147,7 +147,7 @@ LABEL_20:
       }
     }
   }
-  result = (struct tagSMWP *)_DeferWindowPos((__int64)v9, (__int64)a2, 0LL, 0LL, 0, 0, 0, a6 | 0x13, 0);
+  result = (struct tagSMWP *)_DeferWindowPos((__int64)v9, (__int64)a2, 0LL, 0, 0, 0, 0, a6 | 0x13, 0);
   if ( !result )
   {
     return 0LL;

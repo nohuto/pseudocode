@@ -35,7 +35,7 @@ __int64 __fastcall DxgkEngQueryRemoteVidPnSourceFromGdiDisplayName(
   *(_DWORD *)&SourceString[32] = v2->VidPnSourceId;
   v3 = 0;
   SourceString[31] = 0;
-  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(MmUserProbeAddress);
+  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   RtlInitUnicodeString(&DestinationString, SourceString);
   DeviceFromName = DrvGetDeviceFromName(&DestinationString);
   if ( DeviceFromName && (*(_DWORD *)(DeviceFromName + 160) & 0x4000000) != 0 )

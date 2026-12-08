@@ -33,16 +33,14 @@ __int64 __fastcall SepIsMinTCB(
   unsigned __int64 v20; // rdx
   unsigned int v21; // edi
   __int64 v22; // rsi
-  __int64 v23; // rdx
-  unsigned __int64 v24; // rcx
-  int v25; // eax
-  char v26; // al
-  unsigned __int8 v27; // di
-  char *v28; // r14
-  char v29; // al
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  char v32; // bl
+  unsigned __int64 v23; // rcx
+  int v24; // eax
+  char v25; // al
+  unsigned __int8 v26; // di
+  char *v27; // r14
+  char v28; // al
+  __int64 v29; // rcx
+  char v30; // bl
   UNICODE_STRING String1; // [rsp+50h] [rbp-38h] BYREF
 
   String1 = 0LL;
@@ -98,55 +96,53 @@ LABEL_13:
     v22 = 3LL * v21;
     if ( RtlEqualUnicodeString(&String1, (PCUNICODE_STRING)&SeMsMinTCBList[3 * v21], 1u) )
     {
-      v25 = dword_140B5A744[6 * v21];
-      if ( !v25 || v25 == dword_140EFF2D0 )
+      v24 = dword_140B5A744[6 * v21];
+      if ( !v24 || v24 == dword_140EFF2D0 )
       {
         _mm_lfence();
-        v26 = byte_140B5A742[24 * v21];
-        if ( v26 || !a3 )
+        v25 = byte_140B5A742[24 * v21];
+        if ( v25 || !a3 )
         {
           a3 = byte_140B5A742[24 * v21];
-          v27 = a3;
-          if ( v26 )
+          v26 = a3;
+          if ( v25 )
           {
             goto LABEL_24;
           }
-          v28 = a5;
+          v27 = a5;
           *a5 = byte_140B5A740[8 * v22];
-          v29 = byte_140B5A741[8 * v22];
+          v28 = byte_140B5A741[8 * v22];
         }
         else
         {
-          v27 = a3;
+          v26 = a3;
 LABEL_24:
-          v28 = a5;
-          v24 = (unsigned __int64)a3 >> 4;
-          *a5 = SeProtectedMapping[2 * v24];
-          v29 = byte_140B544A9[2 * v24];
+          v27 = a5;
+          v23 = (unsigned __int64)a3 >> 4;
+          *a5 = SeProtectedMapping[2 * v23];
+          v28 = byte_140B544A9[2 * v23];
         }
-        LOBYTE(v23) = a4;
-        *a6 = v29;
-        LOBYTE(v24) = *v28;
-        if ( !(unsigned int)SeCompareSigningLevels(v24, v23) )
+        *a6 = v28;
+        LOBYTE(v23) = *v27;
+        if ( !(unsigned int)SeCompareSigningLevels(v23) )
         {
-          *v28 = a4;
+          *v27 = a4;
         }
-        LOBYTE(v31) = *a6;
-        LOBYTE(v30) = a4;
-        if ( !(unsigned int)SeCompareSigningLevels(v31, v30) )
+        LOBYTE(v29) = *a6;
+        if ( !(unsigned int)SeCompareSigningLevels(v29) )
         {
           *a6 = a4;
         }
-        v32 = a3 & 7;
-        if ( v32 != 1 && ((a2 & 1) != 0 || v32 == 2) )
+        v30 = a3 & 7;
+        if ( v30 != 1 && ((a2 & 1) != 0 || v30 == 2) )
         {
           if ( (*a6 & 0xFu) < 4 )
           {
-            *a6 = *v28;
+            *a6 = *v27;
           }
-          v27 = *a7 & 8 ^ v27 & 0xF2 | 2;
+          v26 = *a7 & 8 ^ v26 & 0xF2 | 2;
         }
-        *a7 = v27;
+        *a7 = v26;
         SepCheckAndSetAuditModeForProcess(&String1, a6, a7);
         return 0;
       }

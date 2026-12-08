@@ -9,18 +9,17 @@
 
 HANDLE __fastcall NtUserDwmGetRemoteSessionOcclusionEvent(__int64 a1, __int64 a2, __int64 a3)
 {
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 UserSessionState; // rax
-  int v8; // eax
+  int v7; // eax
   HANDLE Handle; // [rsp+50h] [rbp+8h] BYREF
 
   Handle = 0LL;
   if ( (unsigned int)UserUnsafeIsCurrentProcessDwm(a1, a2, a3) )
   {
-    UserSessionState = W32GetUserSessionState(v4, v3, v5);
-    v8 = ObOpenObjectByPointer(
+    UserSessionState = W32GetUserSessionState(v4, v3);
+    v7 = ObOpenObjectByPointer(
            *(PVOID *)(UserSessionState + 69800),
            0,
            0LL,
@@ -28,9 +27,9 @@ HANDLE __fastcall NtUserDwmGetRemoteSessionOcclusionEvent(__int64 a1, __int64 a2
            (POBJECT_TYPE)ExEventObjectType,
            1,
            &Handle);
-    if ( v8 < 0 )
+    if ( v7 < 0 )
     {
-      UserSetLastStatus(v8, 1);
+      UserSetLastStatus(v7, 1);
     }
   }
   else

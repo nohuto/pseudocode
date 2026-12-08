@@ -17,7 +17,7 @@ bool __fastcall CcAmILowPriorityWriter(__int64 a1)
   bool v4; // di
 
   v1 = *(_QWORD *)(a1 + 536);
-  v2 = KeAbPreAcquire(v1 + 1280, 0LL, 0LL);
+  v2 = KeAbPreAcquire(v1 + 1280, 0LL);
   v3 = v2;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 1280), 0LL) )
   {

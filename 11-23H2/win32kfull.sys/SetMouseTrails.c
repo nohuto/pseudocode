@@ -53,7 +53,7 @@ __int64 __fastcall SetMouseTrails(int a1)
     {
       if ( *(_DWORD *)(SGDGetUserSessionState(v15, v14, v16) + 15944) )
       {
-        return PostMessage(*(_QWORD *)(*(_QWORD *)(gTermIO[2] + 472LL) + 24LL), 1025LL, 0LL, 0LL);
+        return PostMessage(*(struct tagWND **)(*(_QWORD *)(gTermIO[2] + 472LL) + 24LL), 0x401u, 0LL, 0LL);
       }
       else
       {

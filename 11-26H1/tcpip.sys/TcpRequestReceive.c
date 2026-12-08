@@ -28,13 +28,12 @@ __int64 __fastcall TcpRequestReceive(LARGE_INTEGER *SpinLock, __int64 a2)
   _WORD *v13; // rax
   _WORD *v14; // rbx
   int v15; // eax
-  __int64 v16; // rdx
   ULONG LowPart; // eax
-  unsigned int v19; // ebp
-  __int64 v20; // [rsp+30h] [rbp-88h]
-  int v21; // [rsp+38h] [rbp-80h]
-  ULONG v22; // [rsp+60h] [rbp-58h]
-  GUID v23; // [rsp+70h] [rbp-48h] BYREF
+  unsigned int v18; // ebp
+  __int64 v19; // [rsp+30h] [rbp-88h]
+  int v20; // [rsp+38h] [rbp-80h]
+  ULONG v21; // [rsp+60h] [rbp-58h]
+  GUID v22; // [rsp+70h] [rbp-48h] BYREF
 
   v4 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&SpinLock->QuadPart);
   v5 = *(_DWORD *)(a2 + 16) & 1;
@@ -73,19 +72,19 @@ LABEL_34:
     LowPart = SpinLock[15].LowPart;
     if ( (LowPart & 0x100) != 0 )
     {
-      v19 = -1073741299;
+      v18 = -1073741299;
     }
     else if ( (LowPart & 0x200) != 0 || (LowPart & 0x80u) == 0 )
     {
-      v19 = -1073741247;
+      v18 = -1073741247;
     }
     else
     {
-      v19 = 0;
+      v18 = 0;
       *(_QWORD *)(a2 + 48) = 0LL;
     }
     KeReleaseSpinLock((PKSPIN_LOCK)&SpinLock->QuadPart, v4);
-    return v19;
+    return v18;
   }
   if ( !p_QuadPart[3] )
   {
@@ -169,25 +168,25 @@ LABEL_11:
     && (!TcpipTraceFiltersExist || (SpinLock[100].QuadPart & 0x8000000000LL) != 0)
     && (unk_140236823 & 1) != 0 )
   {
-    v22 = SpinLock[66].LowPart;
-    v21 = *(_DWORD *)(a2 + 16);
-    v20 = *(_QWORD *)(a2 + 40);
-    *(_QWORD *)v23.Data4 = 0LL;
-    *(_QWORD *)&v23.Data1 = SpinLock;
+    v21 = SpinLock[66].LowPart;
+    v20 = *(_DWORD *)(a2 + 16);
+    v19 = *(_QWORD *)(a2 + 40);
+    *(_QWORD *)v22.Data4 = 0LL;
+    *(_QWORD *)&v22.Data1 = SpinLock;
     McTemplateK0ppppqpqqqq_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &TCP_RECEIVE_REQUEST,
-      &v23,
+      &v22,
       SpinLock,
       p_QuadPart,
       v14,
+      v19,
       v20,
-      v21,
       0LL,
       0,
       0,
       0,
-      v22);
+      v21);
   }
   if ( p_QuadPart[1] )
   {
@@ -203,6 +202,6 @@ LABEL_11:
     __fastfail(0xEu);
   }
   TcpDeliverInput(SpinLock, p_QuadPart, 1, v4);
-  TcpDereferenceTcb((__int64)SpinLock, v16);
+  TcpDereferenceTcb((__int64)SpinLock);
   return 259LL;
 }

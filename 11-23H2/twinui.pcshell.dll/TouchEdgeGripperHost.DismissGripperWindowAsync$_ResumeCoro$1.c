@@ -64,7 +64,7 @@ void __fastcall TouchEdgeGripperHost::DismissGripperWindowAsync__ResumeCoro_1(un
           (_QWORD *)(a1 + 16));
         *(_BYTE *)(a1 + 24) = 0;
         *(_QWORD *)(a1 + 32) = a1 + 24;
-        if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 32) )
+        if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           *(_WORD *)(a1 + 8) = 4;
           ___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std_____notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__U__IAsyncOperation_UIRandomAccessStreamReference_Streams_Storage_Windows_winrt___Foundation_Windows_2__experimental_std___experimental_std___Z(
@@ -103,7 +103,7 @@ LABEL_11:
         *(_QWORD *)(a1 + 120) = v5 + 72;
         *(_DWORD *)(a1 + 128) = 0;
         *(_BYTE *)(a1 + 132) = 0;
-        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(a1 + 120)
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready()
           || (*(_WORD *)(a1 + 8) = 8,
               !winrt::impl::notify_awaiter<winrt::Windows::System::DispatcherQueue &>::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,TouchEdgeGripperHost *,bool>::promise_type>(
                  a1 + 120,

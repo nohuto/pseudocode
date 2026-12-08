@@ -17,9 +17,7 @@ void __fastcall MiDelayFaultingThread(unsigned int a1)
 {
   ULONG64 v1; // rdi
   _KPROCESS *Process; // rsi
-  unsigned int v4; // esi
-  __int64 v5; // rcx
-  __int64 v6; // r8
+  __int64 v4; // rcx
   LARGE_INTEGER Interval; // [rsp+38h] [rbp+10h] BYREF
   unsigned __int64 QpcTimeStamp; // [rsp+40h] [rbp+18h] BYREF
 
@@ -36,16 +34,14 @@ void __fastcall MiDelayFaultingThread(unsigned int a1)
   Interval.QuadPart = -10000LL * (unsigned __int16)a1;
   if ( (a1 & 0x10000) != 0 )
   {
-    v4 = MiWaitForAvailablePages(
-           *((_QWORD *)qword_140E2EF88 + HIWORD(Process[2].ProcessListEntry.Blink)),
-           &Interval,
-           (a1 & 0x20000) != 0 ? 2 : 0,
-           HIWORD(Process[2].ProcessListEntry.Blink));
+    MiWaitForAvailablePages(
+      *((_QWORD *)qword_140E2EF88 + HIWORD(Process[2].ProcessListEntry.Blink)),
+      &Interval,
+      (a1 & 0x20000) != 0 ? 2 : 0);
   }
   else
   {
     KeDelayExecutionThread(0, 0, &Interval);
-    v4 = 0;
   }
   if ( v1 )
   {
@@ -56,7 +52,7 @@ void __fastcall MiDelayFaultingThread(unsigned int a1)
       {
         if ( tlgKeywordOn(*(__int64 *)&qword_140E369A0, 1LL) )
         {
-          MiLogDelayFaultingThread(v5, a1, v6 - v1, v4);
+          MiLogDelayFaultingThread(v4, a1);
         }
       }
     }

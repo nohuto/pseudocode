@@ -92,7 +92,7 @@ LABEL_6:
   {
     --CurrentThread->SpecialApcDisable;
     v11 = (unsigned __int64 *)(v7 + 1712);
-    v12 = KeAbPreAcquire(v7 + 1712, 0LL, 0LL);
+    v12 = KeAbPreAcquire(v7 + 1712, 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
     {
@@ -108,7 +108,7 @@ LABEL_6:
   {
     --CurrentThread->SpecialApcDisable;
     v14 = (unsigned __int64 *)(v8 + 40);
-    v15 = KeAbPreAcquire(v8 + 40, 0LL, 0LL);
+    v15 = KeAbPreAcquire(v8 + 40, 0LL);
     v16 = v15;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v14, 0LL) )
     {

@@ -20,61 +20,59 @@ struct tagCURSOR *__fastcall _DuplicateCursor(struct tagCURSOR *a1)
   __int64 EmptyCursorObject; // rax
   UINT DpiForSystem; // eax
   unsigned int DpiDependentMetric; // eax
-  __int64 v6; // r8
-  __int64 v7; // r9
   size_t Length; // [rsp+28h] [rbp-E0h]
-  unsigned int v10; // [rsp+38h] [rbp-D0h] BYREF
-  __int128 v11; // [rsp+40h] [rbp-C8h] BYREF
-  __int128 v12; // [rsp+50h] [rbp-B8h]
-  struct _UNICODE_STRING v13; // [rsp+60h] [rbp-A8h] BYREF
-  _BYTE v14[16]; // [rsp+78h] [rbp-90h] BYREF
-  __int16 v15; // [rsp+88h] [rbp-80h]
-  __int16 v16; // [rsp+94h] [rbp-74h]
-  __int16 v17; // [rsp+96h] [rbp-72h]
-  __int128 v18; // [rsp+98h] [rbp-70h]
-  unsigned int v19; // [rsp+C8h] [rbp-40h]
-  int v20; // [rsp+CCh] [rbp-3Ch]
-  int v21; // [rsp+D0h] [rbp-38h]
+  unsigned int v8; // [rsp+38h] [rbp-D0h] BYREF
+  __int128 v9; // [rsp+40h] [rbp-C8h] BYREF
+  __int128 v10; // [rsp+50h] [rbp-B8h]
+  struct _UNICODE_STRING v11; // [rsp+60h] [rbp-A8h] BYREF
+  _BYTE v12[16]; // [rsp+78h] [rbp-90h] BYREF
+  __int16 v13; // [rsp+88h] [rbp-80h]
+  __int16 v14; // [rsp+94h] [rbp-74h]
+  __int16 v15; // [rsp+96h] [rbp-72h]
+  __int128 v16; // [rsp+98h] [rbp-70h]
+  unsigned int v17; // [rsp+C8h] [rbp-40h]
+  int v18; // [rsp+CCh] [rbp-3Ch]
+  int v19; // [rsp+D0h] [rbp-38h]
 
   v1 = 0LL;
-  v10 = 0;
-  v11 = 0LL;
-  v12 = 0LL;
-  if ( _InternalGetIconInfo(a1, (struct _ICONINFO *)&v11, 0LL, 0LL, &v10, 0) )
+  v8 = 0;
+  v9 = 0LL;
+  v10 = 0LL;
+  if ( _InternalGetIconInfo(a1, (struct _ICONINFO *)&v9, 0LL, 0LL, &v8, 0) )
   {
     EmptyCursorObject = _CreateEmptyCursorObject(0);
     v1 = (struct tagCURSOR *)HMValidateHandleWithDescriptor(EmptyCursorObject, 3u, 0);
     if ( v1 )
     {
-      v13 = 0LL;
-      memset_0(v14, 0, 0x88uLL);
-      if ( (_DWORD)v11 )
+      v11 = 0LL;
+      memset_0(v12, 0, 0x88uLL);
+      if ( (_DWORD)v9 )
       {
-        v15 = 3;
+        v13 = 3;
       }
       else
       {
-        v15 = 1;
+        v13 = 1;
       }
-      v19 = v10;
-      v20 = *((_DWORD *)a1 + 35);
-      v21 = *((_DWORD *)a1 + 36);
-      v16 = WORD2(v11);
-      v17 = WORD4(v11);
-      v18 = v12;
+      v17 = v8;
+      v18 = *((_DWORD *)a1 + 35);
+      v19 = *((_DWORD *)a1 + 36);
+      v14 = WORD2(v9);
+      v15 = WORD4(v9);
+      v16 = v10;
       DpiForSystem = GetDpiForSystem();
       DpiDependentMetric = GetDpiDependentMetric(7, DpiForSystem);
       LODWORD(Length) = 0;
-      if ( !_SetCursorIconDataEx(v1, &v13, &v13, (struct tagCURSORDATA *)v14, Length, DpiDependentMetric) )
+      if ( !_SetCursorIconDataEx(v1, &v11, &v11, (struct tagCURSORDATA *)v12, Length, DpiDependentMetric) )
       {
-        _DestroyCursor(v1, 0LL, v6, v7);
+        _DestroyCursor(v1, 0LL);
         return 0LL;
       }
     }
     else
     {
-      GreDeleteObject(v12);
-      GreDeleteObject(*((__int64 *)&v12 + 1));
+      GreDeleteObject(v10);
+      GreDeleteObject(*((__int64 *)&v10 + 1));
     }
   }
   return v1;

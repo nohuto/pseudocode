@@ -103,7 +103,7 @@ __int64 __fastcall CImageData::Draw(CImageData *this, HDC a2, struct tagRECT *a3
     v26 = v21;
     if ( _((_QWORD *)this + 18, &ImageFormatTIFF) )
     {
-      Gdiplus::Graphics::SetInterpolationMode((__int64)&v25, 6LL);
+      Gdiplus::Graphics::SetInterpolationMode((__int64)&v25);
     }
     if ( (unsigned int)Gdiplus::Graphics::DrawImage(
                          (__int64)&v25,

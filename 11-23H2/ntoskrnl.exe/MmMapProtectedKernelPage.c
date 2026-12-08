@@ -54,7 +54,7 @@ LABEL_9:
   *PteAddress = ValidPte;
   if ( v4 )
   {
-    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)PteAddress, ValidPte);
+    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)PteAddress);
   }
   return (char)CurrentThread;
 }

@@ -21,7 +21,7 @@ struct tagRECT *__fastcall CMonitorTopology::PhysicalToLogicalDPIRect(
   if ( !a5 )
   {
     v10 = *a3;
-    v5 = CMonitorTopology::MonitorDataFromRect(this, &v10, 2uLL, 0x12u);
+    v5 = CMonitorTopology::MonitorDataFromRect(this, &v10, 2, 0x12u);
   }
   CMonitorTopology::MonitorData::PhysicalToLogicalDPIRect(v5, retstr, (__m128i *)a3, a4);
   return retstr;

@@ -46,7 +46,7 @@ __int64 __fastcall RpcTryInitializeUserSettings(struct TSSession *a1)
   if ( !*((_BYTE *)a1 + 1092) )
   {
     v2 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-    if ( *(_DWORD *)v2 > 4u && tlgKeywordOn((__int64)v2, 0x20000LL, v2) )
+    if ( *(_DWORD *)v2 > 4u && tlgKeywordOn((__int64)v2, 0x20000LL) )
     {
       v18[0] = *(_DWORD *)a1;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(

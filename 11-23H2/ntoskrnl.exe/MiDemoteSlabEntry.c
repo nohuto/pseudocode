@@ -17,7 +17,7 @@
  *     MiUpdateSlabPagePlaceholderState
  */
 
-__int64 __fastcall MiDemoteSlabEntry(unsigned __int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall MiDemoteSlabEntry(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 v4; // r13
   __int64 v6; // r12
@@ -220,7 +220,7 @@ LABEL_8:
   }
   _InterlockedAnd(v28, v29);
 LABEL_28:
-  MiUpdateLargePageBitMap(a1, *(_QWORD *)(v4 + 24), 0x200uLL, 0, 1u);
+  MiUpdateLargePageBitMap(a1, *(_QWORD *)(v4 + 24), 0x200uLL, 0, 1);
   v30 = v55;
   if ( v6 != 0x3FFFFFFFFFLL )
   {

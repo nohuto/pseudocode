@@ -18,21 +18,18 @@ __int64 __fastcall PiDrvDbInit(__int64 a1)
   const WCHAR **i; // rbx
   __int64 v4; // rcx
   __int64 v5; // rcx
-  int v6; // eax
-  int v8; // eax
-  unsigned int v10; // [rsp+40h] [rbp+8h] BYREF
+  int v8; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = 0;
-  v10 = 0;
+  v8 = 0;
   if ( (_DWORD)a1 )
   {
     if ( (_DWORD)a1 == 2 )
     {
-      v8 = PiDrvDbSetupNodes(2, 0LL);
-      v1 = v8;
-      if ( v8 >= 0 )
+      v1 = PiDrvDbSetupNodes(2);
+      if ( v1 >= 0 )
       {
-        return (unsigned int)PiDrvDbSuspendNodes(0LL, (unsigned int)v8);
+        return (unsigned int)PiDrvDbSuspendNodes(0LL);
       }
     }
   }
@@ -59,18 +56,17 @@ __int64 __fastcall PiDrvDbInit(__int64 a1)
         {
           if ( v1 >= 0 )
           {
-            v1 = PiDrvDbEnumDriverStoreNodes(v4, (int *)&v10);
+            v1 = PiDrvDbEnumDriverStoreNodes(v4, &v8);
             if ( v1 >= 0 )
             {
-              v1 = v10;
-              if ( (v10 & 0x80000000) == 0 )
+              v1 = v8;
+              if ( v8 >= 0 )
               {
                 LOBYTE(v5) = 1;
-                v6 = PiDrvDbSuspendNodes(v5, v10);
-                v1 = v6;
-                if ( v6 >= 0 )
+                v1 = PiDrvDbSuspendNodes(v5);
+                if ( v1 >= 0 )
                 {
-                  return (unsigned int)PiDrvDbSetupNodes(0, (unsigned int)v6);
+                  return (unsigned int)PiDrvDbSetupNodes(0);
                 }
               }
             }

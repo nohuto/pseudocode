@@ -44,7 +44,7 @@ void __fastcall tson::input_archive::process<tson::nvp<enum winrt::Windows::Appl
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v22) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v22, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v22);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v23, 4uLL);
     v17 = v23;
   }

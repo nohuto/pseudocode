@@ -56,7 +56,7 @@ __int64 __fastcall xxxDesktopThreadWaiter(char a1, unsigned __int8 a2)
       if ( gptiCurrent == gptiForeground
         && ((*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(**(_QWORD **)(gptiCurrent + 472LL) + 16LL)) & 0x1000) != 0 )
       {
-        xxxCallHook(0LL, 0LL, 0LL, 11);
+        xxxCallHook(0, 0LL, 0LL, 11);
       }
       xxxUpdateInputHangInfo(0LL, 0);
       zzzWakeInputIdle(gptiCurrent);

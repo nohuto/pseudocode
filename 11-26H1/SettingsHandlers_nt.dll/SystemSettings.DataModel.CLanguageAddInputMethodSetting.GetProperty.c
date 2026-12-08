@@ -23,13 +23,11 @@ __int64 __fastcall SystemSettings::DataModel::CLanguageAddInputMethodSetting::Ge
   const unsigned __int16 *v6; // r8
   __int64 *v7; // rdi
   void *v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // rsi
-  CInputMethodsData *v12; // rcx
+  __int64 v9; // rsi
+  CInputMethodsData *v10; // rcx
   __int64 result; // rax
-  CInputMethodsData *v14; // rcx
-  void *v15; // [rsp+40h] [rbp+18h] BYREF
+  CInputMethodsData *v12; // rcx
+  void *v13; // [rsp+40h] [rbp+18h] BYREF
 
   WindowsGetStringRawBuffer((HSTRING)a2, 0LL);
   *a3 = 0LL;
@@ -51,20 +49,17 @@ __int64 __fastcall SystemSettings::DataModel::CLanguageAddInputMethodSetting::Ge
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((volatile int **)this + 34);
   *v7 = 0LL;
   v8 = operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-  v15 = v8;
-  v11 = 0LL;
+  v13 = v8;
+  v9 = 0LL;
   if ( v8 )
   {
-    v11 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-            (__int64)v8,
-            v9,
-            v10);
-    v15 = 0LL;
+    v9 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v8);
+    v13 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v15);
-  if ( v11 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v13);
+  if ( v9 )
   {
-    *v7 = v11;
+    *v7 = v9;
     result = 0LL;
   }
   else
@@ -73,11 +68,11 @@ __int64 __fastcall SystemSettings::DataModel::CLanguageAddInputMethodSetting::Ge
   }
   if ( (int)result >= 0 )
   {
-    result = CInputMethodsData::SetLanguage(v12, *((char **)this + 31));
+    result = CInputMethodsData::SetLanguage(v10, *((char **)this + 31));
     if ( (int)result >= 0 )
     {
       result = CInputMethodsData::EnumerateSupportedInputMethods(
-                 v14,
+                 v12,
                  ((unsigned __int64)this + 216) & -(__int64)(this != 0LL));
       if ( (int)result >= 0 )
       {

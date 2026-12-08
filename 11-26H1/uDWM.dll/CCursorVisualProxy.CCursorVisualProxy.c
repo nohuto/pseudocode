@@ -6,12 +6,9 @@
  *     ??0CVisualProxy@@QEAA@PEAUIDwmChannel@@IW4Enum@DwmResourceType@@@Z
  */
 
-CCursorVisualProxy *__fastcall CCursorVisualProxy::CCursorVisualProxy(
-        CCursorVisualProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+CCursorVisualProxy *__fastcall CCursorVisualProxy::CCursorVisualProxy(CCursorVisualProxy *this, struct IDwmChannel *a2)
 {
-  CVisualProxy::CVisualProxy((unsigned int *)this, (__int64)a2, a3, 4LL);
+  CVisualProxy::CVisualProxy((unsigned int *)this);
   *(_QWORD *)this = &CVisualProxy::`vftable';
   return this;
 }

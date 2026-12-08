@@ -24,7 +24,7 @@ BOOL NtUserGetClipCursor(LPRECT lpRect)
   __int64 v8; // [rsp+40h] [rbp-38h] BYREF
   struct tagRECT v9; // [rsp+50h] [rbp-28h] BYREF
 
-  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(lpRect);
+  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   v2 = 0;
   if ( (unsigned int)ApiSetCheckCursorClipAccess(1u, 0) )
   {

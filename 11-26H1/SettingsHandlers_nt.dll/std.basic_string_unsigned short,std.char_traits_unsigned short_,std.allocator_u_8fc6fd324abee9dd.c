@@ -15,18 +15,15 @@
 
 char __fastcall std::wstring::compare(__int64 a1, __int64 a2, size_t a3, const wchar_t *a4)
 {
-  __int64 v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  const wchar_t *v10; // rax
-  size_t v11; // r9
+  const wchar_t *v7; // rax
+  size_t v8; // r9
 
   std::_String_val<std::_Simple_types<unsigned short>>::_Check_offset(a1, 0LL);
-  v7 = std::_WChar_traits<wchar_t>::length((__int64)a4);
+  std::_WChar_traits<wchar_t>::length((__int64)a4);
   if ( *(_QWORD *)(a1 + 16) < a3 )
   {
     a3 = *(_QWORD *)(a1 + 16);
   }
-  v10 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1, v8, v9, v7);
-  return std::_Traits_compare<std::char_traits<unsigned short>>(v10, a3, a4, v11);
+  v7 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
+  return std::_Traits_compare<std::char_traits<unsigned short>>(v7, a3, a4, v8);
 }

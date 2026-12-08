@@ -287,7 +287,7 @@ LABEL_21:
       result = ACPIIoctlAcquireGlobalLock(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
       break;
     case 0x32C014u:
-      result = ACPIIoctlReleaseGlobalLock(BugCheckParameter3, Irp, (__int64)CurrentStackLocation, a4);
+      result = ACPIIoctlReleaseGlobalLock(BugCheckParameter3, Irp, (__int64)CurrentStackLocation);
       break;
     case 0x32C020u:
       return ACPIIoctlEnumChildren((ULONG_PTR)v7, Irp, (__int64)CurrentStackLocation);

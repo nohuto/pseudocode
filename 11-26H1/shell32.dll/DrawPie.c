@@ -58,7 +58,7 @@ __int64 __fastcall DrawPie(__int64 a1, _DWORD *a2, int a3, int a4)
       v19 = 0;
       if ( !v13
         && !(unsigned int)Gdiplus::Graphics::SetCompositingMode((__int64)&v18)
-        && !(unsigned int)Gdiplus::Graphics::SetInterpolationMode((__int64)&v18, 7LL) )
+        && !(unsigned int)Gdiplus::Graphics::SetInterpolationMode((__int64)&v18) )
       {
         v22[2] = v9;
         v22[3] = v9;

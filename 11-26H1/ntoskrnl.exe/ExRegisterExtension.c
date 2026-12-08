@@ -40,7 +40,7 @@ __int64 __fastcall ExRegisterExtension(__int64 *a1, int a2, __int64 a3, struct _
   int v24; // eax
   _QWORD *v25; // rcx
   _OWORD v27[5]; // [rsp+20h] [rbp-58h] BYREF
-  unsigned int v28; // [rsp+88h] [rbp+10h]
+  int v28; // [rsp+88h] [rbp+10h]
 
   v27[0] = 0LL;
   if ( a2 == 65537 && (*(_QWORD *)(a3 + 8) || !*(_WORD *)(a3 + 6)) )
@@ -65,7 +65,7 @@ __int64 __fastcall ExRegisterExtension(__int64 *a1, int a2, __int64 a3, struct _
       }
     }
     v28 = *(_DWORD *)(a3 + 2);
-    Host = ExpFindHost(*(_WORD *)a3, (__int64)v8, v28);
+    Host = ExpFindHost(*(_WORD *)a3);
     v13 = Host;
     if ( Host )
     {

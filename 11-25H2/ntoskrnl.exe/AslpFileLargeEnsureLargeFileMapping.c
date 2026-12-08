@@ -117,7 +117,7 @@ __int64 __fastcall AslpFileLargeEnsureLargeFileMapping(__int64 a1, __int64 a2)
 LABEL_34:
     v5 += 8;
   }
-  FileKind = AslpFileLargeMapCreate(&v21, a2 + 8, (__int64)v5);
+  FileKind = AslpFileLargeMapCreate(&v21, a2 + 8);
   if ( FileKind >= 0 )
   {
     v17 = v21;

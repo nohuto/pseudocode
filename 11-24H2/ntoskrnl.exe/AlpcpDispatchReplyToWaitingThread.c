@@ -78,7 +78,7 @@ __int64 __fastcall AlpcpDispatchReplyToWaitingThread(__int64 a1)
     *(_QWORD *)(v1 + 200) = 0LL;
     if ( *(_WORD *)(a1 + 54) == 11 )
     {
-      v8 = KeAbPreAcquire(v5 + 352, 0LL, 0LL);
+      v8 = KeAbPreAcquire(v5 + 352, 0LL);
       v9 = v8;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v5 + 352), 0LL) )
       {
@@ -132,7 +132,7 @@ __int64 __fastcall AlpcpDispatchReplyToWaitingThread(__int64 a1)
     if ( v14 )
     {
       v15 = (unsigned __int64 *)(v14 + 176);
-      v16 = KeAbPreAcquire(v14 + 176, 0LL, 0LL);
+      v16 = KeAbPreAcquire(v14 + 176, 0LL);
       v17 = v16;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v15, 0LL) )
       {
@@ -165,7 +165,7 @@ __int64 __fastcall AlpcpDispatchReplyToWaitingThread(__int64 a1)
     {
       v25 = *(_QWORD *)(v5 + 16);
       v26 = (volatile signed __int64 *)(v25 - 16);
-      v27 = KeAbPreAcquire(v25 - 16, 0LL, 0LL);
+      v27 = KeAbPreAcquire(v25 - 16, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v25 - 16), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v25 - 16), 0, v27, v25 - 16);
@@ -196,7 +196,7 @@ __int64 __fastcall AlpcpDispatchReplyToWaitingThread(__int64 a1)
       AlpcpCaptureMessageDataSafe(v1);
       *(_QWORD *)(v1 + 176) = 0LL;
     }
-    v21 = KeAbPreAcquire(v5 + 352, 0LL, 0LL);
+    v21 = KeAbPreAcquire(v5 + 352, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 352), 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(v5 + 352), 0, v21, v5 + 352);

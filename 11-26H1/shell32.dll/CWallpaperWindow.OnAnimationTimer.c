@@ -30,10 +30,7 @@ void __fastcall CWallpaperWindow::OnAnimationTimer(CWallpaperWindow *this)
     {
       v7 = StartMenuColor::ApplyLuminanceCap((StartMenuColor *)(v2 & 0xFF000000 | ((unsigned __int8)v2 << 16) | BYTE2(v2) | (BYTE1(v2) << 8)));
       v6 = v7;
-      SetDwmColorizationColor(
-        v7 & 0xFF000000 | ((unsigned __int8)v7 << 16) | BYTE2(v7) | (BYTE1(v7) << 8),
-        (unsigned __int8)v7 << 16,
-        BYTE2(v7));
+      SetDwmColorizationColor(v7 & 0xFF000000 | ((unsigned __int8)v7 << 16) | BYTE2(v7) | (BYTE1(v7) << 8));
       if ( v5 )
       {
         if ( v6 )

@@ -40,21 +40,19 @@ __int64 __fastcall MiCheckProtoPtePageState(__int64 a1, ULONG_PTR a2, char a3, _
   volatile signed __int64 *v22; // rdx
   signed __int64 i; // rcx
   signed __int64 v24; // rax
-  __int64 v25; // rdx
-  __int64 v26; // r8
-  BOOL v28; // eax
+  BOOL v26; // eax
   unsigned __int64 LeafPfnBuddy; // rax
-  unsigned __int8 v30; // al
-  _QWORD *v31; // rcx
-  _QWORD v32[8]; // [rsp+60h] [rbp+0h] BYREF
+  unsigned __int8 v28; // al
+  _QWORD *v29; // rcx
+  _QWORD v30[8]; // [rsp+60h] [rbp+0h] BYREF
 
-  v4 = (__int64 **)((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL);
+  v4 = (__int64 **)((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL);
   v7 = a1;
   v8 = 0LL;
   LOBYTE(v9) = 0;
   v10 = 0LL;
   v11 = (__int64 *)(((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-  *(_QWORD *)((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL) = v11;
+  *(_QWORD *)((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL) = v11;
   v12 = a3 & 1;
 LABEL_2:
   while ( 2 )
@@ -101,9 +99,9 @@ LABEL_2:
           {
             goto LABEL_35;
           }
-          v28 = MiInvalidPteConforms(*v11);
+          v26 = MiInvalidPteConforms(*v11);
           v11 = *v4;
-          if ( v28 )
+          if ( v26 )
           {
             v17 = v10;
             if ( qword_140E2DB00 )
@@ -119,13 +117,12 @@ LABEL_2:
             }
 LABEL_9:
             ContainingPageTable = v13 & (v17 >> 12);
-            v19 = MiSafeLockPage(ContainingPageTable, v7, v14);
             goto LABEL_10;
           }
         }
         ContainingPageTable = MiGetContainingPageTable(a2);
-        v19 = MiSafeLockPage(ContainingPageTable, v25, v26);
 LABEL_10:
+        v19 = MiSafeLockPage(ContainingPageTable);
         v11 = *v4;
         v14 = byte_140E37E30;
         v7 = a1;
@@ -162,9 +159,9 @@ LABEL_10:
     }
     if ( (v9 & 1) == 0 && v8 )
     {
-      v30 = *(_BYTE *)(v21 + 34) & 7;
+      v28 = *(_BYTE *)(v21 + 34) & 7;
       _InterlockedAnd64((volatile signed __int64 *)(v21 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      if ( v30 < 6u )
+      if ( v28 < 6u )
       {
         goto LABEL_31;
       }
@@ -208,25 +205,25 @@ LABEL_35:
   memset_0(v4 + 8, 0, 0x40uLL);
   if ( (*(_BYTE *)(v21 + 34) & 0x20) != 0 )
   {
-    *(_DWORD *)(((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL) + 0x50) = 0;
+    *(_DWORD *)(((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL) + 0x50) = 0;
     LeafPfnBuddy = MiGetLeafPfnBuddy((_QWORD *)v21, 1LL);
     if ( LeafPfnBuddy )
     {
-      v31 = *(_QWORD **)(LeafPfnBuddy + 8);
-      if ( *v31 != LeafPfnBuddy )
+      v29 = *(_QWORD **)(LeafPfnBuddy + 8);
+      if ( *v29 != LeafPfnBuddy )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)(((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL) + 0x48) = v31;
-      *(_QWORD *)(((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL) + 0x40) = LeafPfnBuddy;
-      *v31 = v4 + 8;
+      *(_QWORD *)(((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL) + 0x48) = v29;
+      *(_QWORD *)(((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL) + 0x40) = LeafPfnBuddy;
+      *v29 = v4 + 8;
       *(_QWORD *)(LeafPfnBuddy + 8) = v4 + 8;
     }
     else
     {
-      *(_QWORD *)(((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL) + 0x48) = ((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL)
+      *(_QWORD *)(((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL) + 0x48) = ((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL)
                                                                           + 64;
-      *(_QWORD *)(((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL) + 0x40) = ((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL)
+      *(_QWORD *)(((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL) + 0x40) = ((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL)
                                                                           + 64;
       *(_QWORD *)v21 = ((unsigned __int64)(v4 + 8) >> 3) ^ (*(_QWORD *)v21 ^ ((unsigned __int64)(v4 + 8) >> 3)) & 0xFFFFF00000000001uLL;
     }
@@ -237,7 +234,7 @@ LABEL_35:
     {
       do
       {
-        KeYieldProcessorEx((unsigned int *)((unsigned __int64)v32 & 0xFFFFFFFFFFFFFFC0uLL));
+        KeYieldProcessorEx((unsigned int *)((unsigned __int64)v30 & 0xFFFFFFFFFFFFFFC0uLL));
       }
       while ( *(__int64 *)(v21 + 24) < 0 );
     }

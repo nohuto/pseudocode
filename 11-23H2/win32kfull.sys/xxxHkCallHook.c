@@ -24,9 +24,8 @@
  *     SfnDWORD
  */
 
-__int64 __fastcall xxxHkCallHook(__int64 a1, __int64 a2, unsigned __int64 a3, __int64 a4)
+__int64 __fastcall xxxHkCallHook(__int64 a1, int a2, unsigned __int64 a3, __int64 a4)
 {
-  int v6; // esi
   __int64 v8; // r14
   PERESOURCE *v9; // rax
   PERESOURCE *v10; // rax
@@ -82,17 +81,16 @@ __int64 __fastcall xxxHkCallHook(__int64 a1, __int64 a2, unsigned __int64 a3, __
   unsigned __int64 v61; // [rsp+A8h] [rbp-A0h]
   _BYTE v62[56]; // [rsp+D0h] [rbp-78h] BYREF
 
-  v6 = a2;
   v51 = a1;
   v8 = 0LL;
   v59 = 0LL;
   v58 = 0LL;
   if ( !gbInDestroyHandleTableObjects )
   {
-    v9 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
+    v9 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
     if ( ExIsResourceAcquiredExclusiveLite(*v9) != 1 )
     {
-      v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
+      v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
       if ( !ExIsResourceAcquiredSharedLite(*v10) )
       {
         goto LABEL_8;
@@ -118,7 +116,7 @@ LABEL_8:
     }
     else
     {
-      v14 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
+      v14 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
       if ( !ExIsResourceAcquiredSharedLite(*v14) )
       {
         v50[0] = 0x20000;
@@ -170,12 +168,12 @@ LABEL_8:
         case -1:
         case 6:
           SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::UnlockObjectLock<>((__int64)v62);
-          v8 = CallfnHkINLPMSG(v6, v23, a3, (__int128 *)a4, v12, (struct _PFNCLIENT *)v22, v50[0]);
+          v8 = CallfnHkINLPMSG(a2, v23, a3, (__int128 *)a4, v12, (struct _PFNCLIENT *)v22, v50[0]);
           SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)v62);
           goto LABEL_75;
         case 0:
           v25 = fnHkOPTINLPEVENTMSG(
-                  (unsigned __int16)v6 | ((unsigned __int16)v23 << 16),
+                  (unsigned __int16)a2 | ((unsigned __int16)v23 << 16),
                   a3,
                   (__int128 *)a4,
                   (__int64)v12,
@@ -183,7 +181,7 @@ LABEL_8:
           goto LABEL_74;
         case 1:
           v8 = fnHkOPTINLPEVENTMSG(
-                 (unsigned __int16)v6 | ((unsigned __int16)v23 << 16),
+                 (unsigned __int16)a2 | ((unsigned __int16)v23 << 16),
                  *(_QWORD *)v51,
                  (__int128 *)a4,
                  (__int64)v12,
@@ -196,7 +194,7 @@ LABEL_8:
         case 3:
           v50[0] = v21;
           v25 = fnHkINLPMSG(
-                  (unsigned __int16)v6 | ((unsigned __int16)v23 << 16),
+                  (unsigned __int16)a2 | ((unsigned __int16)v23 << 16),
                   a3,
                   (__int128 *)a4,
                   (__int64)v12,
@@ -205,9 +203,9 @@ LABEL_8:
                   v50);
           goto LABEL_74;
         case 5:
-          if ( v6 )
+          if ( a2 )
           {
-            switch ( v6 )
+            switch ( a2 )
             {
               case 3:
                 LOBYTE(v8) = (v21 & 2) != 0;
@@ -229,7 +227,7 @@ LABEL_8:
               case 6:
 LABEL_47:
                 v25 = fnHkINLPMOUSEHOOKSTRUCTEX(
-                        (unsigned __int16)v6 | ((unsigned __int16)v23 << 16),
+                        (unsigned __int16)a2 | ((unsigned __int16)v23 << 16),
                         a3,
                         (__int128 *)a4,
                         (__int64)v12,
@@ -239,7 +237,7 @@ LABEL_47:
               default:
 LABEL_33:
                 v25 = fnHkINDWORD(
-                        (unsigned __int16)v6 | ((unsigned __int16)v23 << 16),
+                        (unsigned __int16)a2 | ((unsigned __int16)v23 << 16),
                         a3,
                         a4,
                         (__int64)v12,
@@ -262,7 +260,7 @@ LABEL_74:
         case 9:
           SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::UnlockObjectLock<>((__int64)v62);
           v8 = fnHkINLPDEBUGHOOKSTRUCT(
-                 (unsigned __int16)v6 | ((unsigned __int16)v23 << 16),
+                 (unsigned __int16)a2 | ((unsigned __int16)v23 << 16),
                  a3,
                  (struct tagDEBUGHOOKINFO *)a4,
                  (__int64)v12,
@@ -270,7 +268,7 @@ LABEL_74:
           SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)v62);
           goto LABEL_75;
         case 10:
-          if ( v6 != 5 )
+          if ( a2 != 5 )
           {
             goto LABEL_33;
           }
@@ -287,7 +285,7 @@ LABEL_74:
           v57 = v12;
           *(_DWORD *)(gptiCurrent + 704LL) = 1;
           v8 = fnHkINLPKBDLLHOOKSTRUCT(
-                 (unsigned __int16)v6 | (*(unsigned __int16 *)(v51 + 48) << 16),
+                 (unsigned __int16)a2 | (*(unsigned __int16 *)(v51 + 48) << 16),
                  a3,
                  (__int128 *)a4,
                  (__int64)v12,
@@ -301,7 +299,7 @@ LABEL_74:
           v57 = v12;
           *(_DWORD *)(gptiCurrent + 704LL) = 1;
           v8 = fnHkINLPMSLLHOOKSTRUCT(
-                 (unsigned __int16)v6 | (*(unsigned __int16 *)(v51 + 48) << 16),
+                 (unsigned __int16)a2 | (*(unsigned __int16 *)(v51 + 48) << 16),
                  a3,
                  (__int128 *)a4,
                  (__int64)v12,
@@ -379,7 +377,7 @@ LABEL_75:
         v41 = (__int64 *)_HMObjectFromHandle(*(_QWORD *)(a4 + 24));
         LOBYTE(v8) = v37 != 0;
         LODWORD(v49) = v8 + 2;
-        v42 = SfnDWORD(v41, (unsigned int)v52, v40, v39, (__int64)v12, v51, v49, *(__int64 *)v50);
+        v42 = SfnDWORD(v41, v52, v40, v39, (__int64)v12, v51, v49, *(__int64 *)v50);
 LABEL_73:
         v8 = v42;
         SharedUserCritOnly::UnlockDomainShared<DLT_HOOK>::UnlockDomainExclusive<>::UnlockObjectLock<>::~UnlockObjectLock<>((__int64)v62);

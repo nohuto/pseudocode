@@ -7,15 +7,15 @@
  *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
  */
 
-__int64 __fastcall HolographicPositioner::FrameworkViewTypeChangedForView(__int64 a1, __int64 a2)
+__int64 __fastcall HolographicPositioner::FrameworkViewTypeChangedForView(__int64 a1)
 {
-  int v2; // eax
-  unsigned int v3; // ebx
+  int v1; // eax
+  unsigned int v2; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v2 = HolographicPositioner::_RaiseFrameworkViewTypeChanged(a1 - 168, a2);
-  v3 = v2;
-  if ( v2 >= 0 )
+  v1 = HolographicPositioner::_RaiseFrameworkViewTypeChanged(a1 - 168);
+  v2 = v1;
+  if ( v1 >= 0 )
   {
     return 0LL;
   }
@@ -23,6 +23,6 @@ __int64 __fastcall HolographicPositioner::FrameworkViewTypeChangedForView(__int6
     retaddr,
     896LL,
     (__int64)"pcshell\\twinui\\holographicpositioner\\lib\\holographicpositioner.cpp",
-    (const char *)(unsigned int)v2);
-  return v3;
+    (const char *)(unsigned int)v1);
+  return v2;
 }

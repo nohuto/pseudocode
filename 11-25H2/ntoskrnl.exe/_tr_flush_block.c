@@ -16,9 +16,8 @@
  *     send_all_trees
  */
 
-char __fastcall tr_flush_block(__int64 a1, __int64 a2, __int64 a3, int a4)
+char __fastcall tr_flush_block(__int64 a1, __int64 a2, unsigned int a3, int a4)
 {
-  unsigned int v5; // esi
   int v8; // r9d
   int v9; // eax
   __int64 v10; // r10
@@ -54,7 +53,6 @@ char __fastcall tr_flush_block(__int64 a1, __int64 a2, __int64 a3, int a4)
   char result; // al
   __int64 v41; // rcx
 
-  v5 = a3;
   v8 = 0;
   if ( *(int *)(a1 + 252) <= 0 )
   {
@@ -67,7 +65,7 @@ LABEL_11:
   }
   if ( *(_DWORD *)(*(_QWORD *)a1 + 72LL) == 2 )
   {
-    v9 = detect_data_type((_WORD *)a1, a2, a3, 0LL);
+    v9 = detect_data_type((_WORD *)a1);
     *(_DWORD *)(v10 + 72) = v9;
   }
   build_tree((int *)a1, a1 + 2960);
@@ -95,9 +93,9 @@ LABEL_11:
     goto LABEL_11;
   }
 LABEL_12:
-  if ( v5 + 4 <= v18 && a2 )
+  if ( a3 + 4 <= v18 && a2 )
   {
-    tr_stored_block(a1, a2, v5, a4);
+    tr_stored_block(a1, a2, a3, a4);
   }
   else
   {

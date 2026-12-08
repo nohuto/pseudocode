@@ -17,9 +17,7 @@
 __int64 __fastcall HalpProcInitSystem(__int64 a1, __int64 a2, __int64 a3)
 {
   int v4; // ebx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int128 v8; // [rsp+40h] [rbp+8h] BYREF
+  __int128 v6; // [rsp+40h] [rbp+8h] BYREF
 
   v4 = a1;
   if ( (_DWORD)a1 == 4 )
@@ -44,10 +42,10 @@ __int64 __fastcall HalpProcInitSystem(__int64 a1, __int64 a2, __int64 a3)
     {
       if ( (_DWORD)a1 == 32 )
       {
-        LODWORD(v8) = 1;
-        PrExtControlOperations(10, &v8, 4);
+        LODWORD(v6) = 1;
+        PrExtControlOperations(10, &v6, 4);
         HalpMcUpdatePostUpdate();
-        PrExtLogToTelemetry(v6, v5);
+        PrExtLogToTelemetry();
       }
       return 0LL;
     }

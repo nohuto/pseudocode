@@ -16,8 +16,7 @@ void __fastcall MiDelayFaultingThread(unsigned int a1)
 {
   ULONG64 v1; // rdi
   _KPROCESS *Process; // rsi
-  unsigned int v4; // esi
-  ULONG64 v5; // rax
+  ULONG64 v4; // rax
   LARGE_INTEGER Interval; // [rsp+38h] [rbp+10h] BYREF
   unsigned __int64 QpcTimeStamp; // [rsp+40h] [rbp+18h] BYREF
 
@@ -33,19 +32,18 @@ void __fastcall MiDelayFaultingThread(unsigned int a1)
   Interval.QuadPart = -10000LL * (unsigned __int16)a1;
   if ( (a1 & 0x10000) != 0 )
   {
-    v4 = MiWaitForAvailablePages(
-           *((_QWORD *)qword_140E30108 + HIWORD(Process[2].ProcessListEntry.Blink)),
-           &Interval,
-           BYTE2(a1) & 2);
+    MiWaitForAvailablePages(
+      *((_QWORD *)qword_140E30108 + HIWORD(Process[2].ProcessListEntry.Blink)),
+      &Interval,
+      BYTE2(a1) & 2);
   }
   else
   {
     KeDelayExecutionThread(0, 0, &Interval);
-    v4 = 0;
   }
   if ( v1 )
   {
-    v5 = KeQueryUnbiasedInterruptTimePrecise(&QpcTimeStamp);
-    MiLogDelayFaultingThread(a1, v5 - v1, v4);
+    v4 = KeQueryUnbiasedInterruptTimePrecise(&QpcTimeStamp);
+    MiLogDelayFaultingThread(a1, v4 - v1);
   }
 }

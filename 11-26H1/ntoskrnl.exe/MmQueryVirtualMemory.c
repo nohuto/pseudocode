@@ -47,7 +47,7 @@ __int64 __fastcall MmQueryVirtualMemory(
   _DWORD *p_LockNV; // rcx
   int locked; // edi
   int MemoryPhysicalContiguity; // ebx
-  unsigned int v17; // edx
+  int v17; // edx
   PVOID Object; // [rsp+40h] [rbp-C0h] BYREF
   __int64 *v19; // [rsp+48h] [rbp-B8h]
   __int64 v20; // [rsp+50h] [rbp-B0h] BYREF
@@ -221,6 +221,6 @@ LABEL_27:
   }
   else
   {
-    return MiQueryBasicInfo((__int64)v21, v20);
+    return MiQueryBasicInfo((__int64)v21);
   }
 }

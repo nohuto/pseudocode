@@ -240,8 +240,7 @@ __int64 __fastcall SyncProviderRecycleBinLinks::UpdateLocation(SyncProviderRecyc
                 {
                   v25 = CSimpleHashTable_DirectUI::Element___SyncProviderRecycleBinLinks::ElementData___CDefaultHashPolicy_DirectUI::Element____CDefaultKeyCompare_DirectUI::Element____CDefaultResizePolicy_CDefaultRehashPolicy_::s_EnumAdaptor__lambda_bbd800a050a3b62209283f06f1265ba1___(
                           (__int64 **)cy,
-                          (__int64 *)(v26 + 8 + 24LL * v27),
-                          v26 + 8 * (3LL * v27 + 2));
+                          (__int64 *)(v26 + 8 + 24LL * v27));
                   v26 = *((_QWORD *)this + 28);
                 }
                 ++v27;

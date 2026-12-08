@@ -51,7 +51,7 @@ LABEL_8:
   *(_QWORD *)v1 = v4;
   if ( v5 )
   {
-    MiWritePteShadow(v1, v4);
+    MiWritePteShadow(v1);
   }
   return MiLockAndInsertPageInFreeList(a1);
 }

@@ -14,7 +14,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Init(VIDMM_RECYCLE_HEAP_MGR *this, st
 {
   _KEVENT *v3; // rax
   _LOOKASIDE_LIST_EX *v4; // rax
-  __int64 v5; // rdi
+  NTSTATUS v5; // edi
   unsigned __int64 v6; // rdi
   _QWORD *v7; // rsi
   PVOID v8; // rax
@@ -26,17 +26,13 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Init(VIDMM_RECYCLE_HEAP_MGR *this, st
   struct _KTHREAD **v14; // rdx
   _QWORD *v15; // rax
   _QWORD *v16; // rbx
-  __int64 v18; // rbx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  const wchar_t *v21; // r9
-  __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  _BYTE v26[8]; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v18; // rcx
+  __int64 v19; // r8
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  _BYTE v22[8]; // [rsp+50h] [rbp-28h] BYREF
   PULONG_PTR PushLock; // [rsp+58h] [rbp-20h]
-  int v28; // [rsp+60h] [rbp-18h]
+  int v24; // [rsp+60h] [rbp-18h]
 
   *((_QWORD *)this + 1) = a2;
   v3 = (_KEVENT *)operator new(0x18uLL, 0x30316956u, POOL_FLAG_NON_PAGED);
@@ -44,11 +40,9 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Init(VIDMM_RECYCLE_HEAP_MGR *this, st
   if ( !v3 )
   {
     _InterlockedIncrement(&dword_1C0076864);
-    v18 = 9881LL;
     WdLogSingleEntry1(6LL, 9881LL);
-    v21 = L"Couldn't allocate our shutdown event\n";
 LABEL_23:
-    DxgkLogInternalTriageEvent(v19, 262145LL, v20, (__int64)v21, v18, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v18, 262145LL, v19);
     return 3221225495LL;
   }
   KeInitializeEvent(v3, NotificationEvent, 0);
@@ -57,25 +51,16 @@ LABEL_23:
   if ( !v4 )
   {
     _InterlockedIncrement(&dword_1C0076864);
-    v18 = 9895LL;
     WdLogSingleEntry1(6LL, 9895LL);
-    v21 = L"Couldn't allocate our range pool lookaside list\n";
     goto LABEL_23;
   }
-  LODWORD(v5) = ExInitializeLookasideListEx(v4, 0LL, 0LL, PagedPool, 0, 0xB0uLL, '21iV', 0);
-  if ( (int)v5 < 0 )
+  v5 = ExInitializeLookasideListEx(v4, 0LL, 0LL, PagedPool, 0, 0xB0uLL, '21iV', 0);
+  if ( v5 < 0 )
   {
     _InterlockedIncrement(&dword_1C0076864);
     WdLogSingleEntry1(6LL, 9904LL);
-    DxgkLogInternalTriageEvent(
-      v22,
-      262145LL,
-      v23,
-      (__int64)L"Couldn't initialize our range pool lookaside list\n",
-      9904LL,
-      0LL,
-      0LL,
-      0LL);
+LABEL_18:
+    DxgkLogInternalTriageEvent(v20, 262145LL, v21);
     return (unsigned int)v5;
   }
   else
@@ -89,9 +74,7 @@ LABEL_23:
       if ( !v8 )
       {
         _InterlockedIncrement(&dword_1C0076864);
-        v18 = 9916LL;
         WdLogSingleEntry1(6LL, 9916LL);
-        v21 = L"Couldn't initialize our extra range pool elements\n";
         goto LABEL_23;
       }
       ++v6;
@@ -104,9 +87,7 @@ LABEL_23:
     if ( !v9 )
     {
       _InterlockedIncrement(&dword_1C0076864);
-      v18 = 9927LL;
       WdLogSingleEntry1(6LL, 9927LL);
-      v21 = L"Couldn't allocate our multirange pool lookaside list\n";
       goto LABEL_23;
     }
     v10 = ExInitializeLookasideListEx(v9, 0LL, 0LL, PagedPool, 0, 0xF0uLL, '21iV', 0);
@@ -115,16 +96,7 @@ LABEL_23:
     {
       _InterlockedIncrement(&dword_1C0076864);
       WdLogSingleEntry1(6LL, v10);
-      DxgkLogInternalTriageEvent(
-        v24,
-        262145LL,
-        v25,
-        (__int64)L"Couldn't initialize our multirange pool lookaside list. Status = 0x%I64x\n",
-        v5,
-        0LL,
-        0LL,
-        0LL);
-      return (unsigned int)v5;
+      goto LABEL_18;
     }
     v11 = 0LL;
     v12 = (_QWORD *)((char *)this + 1656);
@@ -135,9 +107,7 @@ LABEL_23:
       if ( !v13 )
       {
         _InterlockedIncrement(&dword_1C0076864);
-        v18 = 9948LL;
         WdLogSingleEntry1(6LL, 9948LL);
-        v21 = L"Couldn't initialize our extra multirange pool elements\n";
         goto LABEL_23;
       }
       ++v11;
@@ -146,11 +116,11 @@ LABEL_23:
     while ( v11 < 4 );
     v14 = (struct _KTHREAD **)VIDMM_RECYCLE_HEAP_MGR::_GlobalHeapManagerListLock;
     *((_DWORD *)this + 405) = 4;
-    DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v26, v14, 0);
+    DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v22, v14, 0);
     DXGPUSHLOCK::AcquireExclusive(PushLock);
     v15 = (_QWORD *)qword_1C00769A8;
     v16 = (_QWORD *)((char *)this + 1600);
-    v28 = 2;
+    v24 = 2;
     if ( *(struct _LIST_ENTRY **)qword_1C00769A8 != &VIDMM_RECYCLE_HEAP_MGR::_GlobalHeapManagerListHead )
     {
       __fastfail(3u);
@@ -159,7 +129,7 @@ LABEL_23:
     v16[1] = v15;
     *v15 = v16;
     qword_1C00769A8 = (__int64)v16;
-    DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v26);
+    DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v22);
     return 0LL;
   }
 }

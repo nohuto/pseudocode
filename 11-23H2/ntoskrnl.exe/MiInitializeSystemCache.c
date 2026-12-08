@@ -13,7 +13,6 @@ __int64 __fastcall MiInitializeSystemCache(__int64 a1)
   _QWORD *v2; // rax
   __int64 v3; // rcx
   __int64 v4; // rdi
-  __int64 SystemBase; // rax
 
   v2 = (_QWORD *)(a1 + 1848);
   v3 = 4LL;
@@ -36,8 +35,8 @@ __int64 __fastcall MiInitializeSystemCache(__int64 a1)
   }
   qword_140C67170[0] = 0LL;
   byte_140C69B78 = byte_140C69B78 & 0xF8 | 2;
-  SystemBase = MiQuerySystemBase(3);
-  if ( (unsigned int)MiInitializeDynamicRegion(8, SystemBase, 0x100000000000LL) )
+  MiQuerySystemBase(3);
+  if ( (unsigned int)MiInitializeDynamicRegion(8) )
   {
     v4 = 0x100000000LL;
     return MiInitializeSystemWorkingSetList(a1, a1 + 17344, 2, v4);

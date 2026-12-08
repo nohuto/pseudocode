@@ -53,125 +53,123 @@ char __fastcall StorpTelemetryMiniportEventWStr(
   char v38; // r15
   char v39; // di
   __int64 v40; // rcx
-  __int64 v41; // r8
-  __int64 *v42; // r9
-  const wchar_t *v43; // rdx
+  const wchar_t *v41; // rdx
+  __int64 v42; // r9
+  int v43; // ecx
   __int64 v44; // r9
-  int v45; // ecx
+  __int64 *v45; // r10
   __int64 v46; // r9
-  __int64 *v47; // r10
-  __int64 v48; // r9
-  __int64 v49; // r9
-  int v50; // r11d
-  __int64 v51; // r8
-  __int64 v52; // r9
-  int v54; // [rsp+28h] [rbp-E0h]
-  int v55; // [rsp+30h] [rbp-D8h]
-  ULONG v56; // [rsp+38h] [rbp-D0h]
-  char v57; // [rsp+48h] [rbp-C0h] BYREF
-  char v58; // [rsp+49h] [rbp-BFh] BYREF
-  char v59; // [rsp+4Ah] [rbp-BEh] BYREF
-  char v60; // [rsp+4Bh] [rbp-BDh] BYREF
-  int v61; // [rsp+4Ch] [rbp-BCh] BYREF
-  __int64 v62; // [rsp+50h] [rbp-B8h] BYREF
-  __int64 *v63; // [rsp+58h] [rbp-B0h] BYREF
-  __int64 v64; // [rsp+60h] [rbp-A8h]
-  __int64 v65; // [rsp+68h] [rbp-A0h] BYREF
-  __int64 v66; // [rsp+70h] [rbp-98h] BYREF
-  __int64 v67; // [rsp+78h] [rbp-90h] BYREF
-  __int64 v68; // [rsp+80h] [rbp-88h] BYREF
-  __int64 v69; // [rsp+88h] [rbp-80h] BYREF
-  __int64 v70; // [rsp+90h] [rbp-78h] BYREF
-  __int64 v71; // [rsp+98h] [rbp-70h] BYREF
-  __int64 v72; // [rsp+A0h] [rbp-68h] BYREF
-  __int64 v73; // [rsp+A8h] [rbp-60h] BYREF
-  __int128 v74; // [rsp+B0h] [rbp-58h]
-  _EVENT_DATA_DESCRIPTOR v75[2]; // [rsp+C8h] [rbp-40h] BYREF
-  __int64 *v76; // [rsp+E8h] [rbp-20h]
-  __int64 v77; // [rsp+F0h] [rbp-18h]
-  char *v78; // [rsp+F8h] [rbp-10h]
-  __int64 v79; // [rsp+100h] [rbp-8h]
-  _BYTE v80[16]; // [rsp+108h] [rbp+0h] BYREF
-  int *v81; // [rsp+118h] [rbp+10h]
-  __int64 v82; // [rsp+120h] [rbp+18h]
-  __int64 *v83; // [rsp+128h] [rbp+20h]
-  __int64 v84; // [rsp+130h] [rbp+28h]
-  __int64 v85; // [rsp+138h] [rbp+30h]
-  __int64 v86; // [rsp+140h] [rbp+38h]
-  int *v87; // [rsp+148h] [rbp+40h]
-  __int64 v88; // [rsp+150h] [rbp+48h]
-  __int64 *v89; // [rsp+158h] [rbp+50h] BYREF
-  int v90; // [rsp+160h] [rbp+58h]
-  int v91; // [rsp+164h] [rbp+5Ch]
-  char *v92; // [rsp+168h] [rbp+60h] BYREF
-  __int64 v93; // [rsp+170h] [rbp+68h]
-  char *v94; // [rsp+178h] [rbp+70h]
-  __int64 v95; // [rsp+180h] [rbp+78h]
-  char *v96; // [rsp+188h] [rbp+80h] BYREF
-  __int64 v97; // [rsp+190h] [rbp+88h]
-  __int64 *v98; // [rsp+198h] [rbp+90h]
-  __int64 v99; // [rsp+1A0h] [rbp+98h]
-  _BYTE v100[16]; // [rsp+1A8h] [rbp+A0h] BYREF
-  _QWORD v101[2]; // [rsp+1B8h] [rbp+B0h] BYREF
-  _BYTE v102[16]; // [rsp+1C8h] [rbp+C0h] BYREF
-  __int64 *v103; // [rsp+1D8h] [rbp+D0h]
-  __int64 v104; // [rsp+1E0h] [rbp+D8h]
-  _BYTE v105[16]; // [rsp+1E8h] [rbp+E0h] BYREF
-  __int64 *v106; // [rsp+1F8h] [rbp+F0h]
-  __int64 v107; // [rsp+200h] [rbp+F8h]
-  _BYTE v108[16]; // [rsp+208h] [rbp+100h] BYREF
-  __int64 *v109; // [rsp+218h] [rbp+110h]
-  __int64 v110; // [rsp+220h] [rbp+118h]
-  _BYTE v111[16]; // [rsp+228h] [rbp+120h] BYREF
-  __int64 *v112; // [rsp+238h] [rbp+130h]
-  __int64 v113; // [rsp+240h] [rbp+138h]
-  _BYTE v114[16]; // [rsp+248h] [rbp+140h] BYREF
-  __int64 *v115; // [rsp+258h] [rbp+150h]
-  __int64 v116; // [rsp+260h] [rbp+158h]
-  _BYTE v117[16]; // [rsp+268h] [rbp+160h] BYREF
-  __int64 *v118; // [rsp+278h] [rbp+170h]
-  __int64 v119; // [rsp+280h] [rbp+178h]
-  _BYTE v120[16]; // [rsp+288h] [rbp+180h] BYREF
-  __int64 *v121; // [rsp+298h] [rbp+190h]
-  __int64 v122; // [rsp+2A0h] [rbp+198h]
-  _BYTE v123[16]; // [rsp+2A8h] [rbp+1A0h] BYREF
-  __int64 *v124; // [rsp+2B8h] [rbp+1B0h]
-  __int64 v125; // [rsp+2C0h] [rbp+1B8h]
-  _BYTE v126[16]; // [rsp+2C8h] [rbp+1C0h] BYREF
-  __int64 *v127; // [rsp+2D8h] [rbp+1D0h]
-  __int64 v128; // [rsp+2E0h] [rbp+1D8h]
-  _OWORD v129[8]; // [rsp+2E8h] [rbp+1E0h] BYREF
-  __int64 v130; // [rsp+370h] [rbp+268h]
-  wchar_t v131[68]; // [rsp+378h] [rbp+270h] BYREF
-  __int64 v132; // [rsp+400h] [rbp+2F8h]
-  wchar_t v133[68]; // [rsp+408h] [rbp+300h] BYREF
-  __int64 v134; // [rsp+490h] [rbp+388h]
-  wchar_t v135[68]; // [rsp+498h] [rbp+390h] BYREF
-  __int64 v136; // [rsp+520h] [rbp+418h]
-  wchar_t v137[68]; // [rsp+528h] [rbp+420h] BYREF
-  __int64 v138; // [rsp+5B0h] [rbp+4A8h]
-  wchar_t v139[68]; // [rsp+5B8h] [rbp+4B0h] BYREF
-  __int64 v140; // [rsp+640h] [rbp+538h]
-  wchar_t v141[68]; // [rsp+648h] [rbp+540h] BYREF
-  __int64 v142; // [rsp+6D0h] [rbp+5C8h]
-  wchar_t v143[68]; // [rsp+6D8h] [rbp+5D0h] BYREF
-  int v144[2]; // [rsp+760h] [rbp+658h]
-  __int128 v145; // [rsp+768h] [rbp+660h] BYREF
-  char v146; // [rsp+778h] [rbp+670h]
-  __int64 v147; // [rsp+788h] [rbp+680h] BYREF
-  wchar_t v148; // [rsp+790h] [rbp+688h]
+  __int64 v47; // r9
+  int v48; // r11d
+  __int64 v49; // r8
+  __int64 v50; // r9
+  int v52; // [rsp+28h] [rbp-E0h]
+  int v53; // [rsp+30h] [rbp-D8h]
+  ULONG v54; // [rsp+38h] [rbp-D0h]
+  char v55; // [rsp+48h] [rbp-C0h] BYREF
+  char v56; // [rsp+49h] [rbp-BFh] BYREF
+  char v57; // [rsp+4Ah] [rbp-BEh] BYREF
+  char v58; // [rsp+4Bh] [rbp-BDh] BYREF
+  int v59; // [rsp+4Ch] [rbp-BCh] BYREF
+  __int64 v60; // [rsp+50h] [rbp-B8h] BYREF
+  __int64 *v61; // [rsp+58h] [rbp-B0h] BYREF
+  __int64 v62; // [rsp+60h] [rbp-A8h]
+  __int64 v63; // [rsp+68h] [rbp-A0h] BYREF
+  __int64 v64; // [rsp+70h] [rbp-98h] BYREF
+  __int64 v65; // [rsp+78h] [rbp-90h] BYREF
+  __int64 v66; // [rsp+80h] [rbp-88h] BYREF
+  __int64 v67; // [rsp+88h] [rbp-80h] BYREF
+  __int64 v68; // [rsp+90h] [rbp-78h] BYREF
+  __int64 v69; // [rsp+98h] [rbp-70h] BYREF
+  __int64 v70; // [rsp+A0h] [rbp-68h] BYREF
+  __int64 v71; // [rsp+A8h] [rbp-60h] BYREF
+  __int128 v72; // [rsp+B0h] [rbp-58h]
+  _EVENT_DATA_DESCRIPTOR v73[2]; // [rsp+C8h] [rbp-40h] BYREF
+  __int64 *v74; // [rsp+E8h] [rbp-20h]
+  __int64 v75; // [rsp+F0h] [rbp-18h]
+  char *v76; // [rsp+F8h] [rbp-10h]
+  __int64 v77; // [rsp+100h] [rbp-8h]
+  _BYTE v78[16]; // [rsp+108h] [rbp+0h] BYREF
+  int *v79; // [rsp+118h] [rbp+10h]
+  __int64 v80; // [rsp+120h] [rbp+18h]
+  __int64 *v81; // [rsp+128h] [rbp+20h]
+  __int64 v82; // [rsp+130h] [rbp+28h]
+  __int64 v83; // [rsp+138h] [rbp+30h]
+  __int64 v84; // [rsp+140h] [rbp+38h]
+  int *v85; // [rsp+148h] [rbp+40h]
+  __int64 v86; // [rsp+150h] [rbp+48h]
+  __int64 *v87; // [rsp+158h] [rbp+50h] BYREF
+  int v88; // [rsp+160h] [rbp+58h]
+  int v89; // [rsp+164h] [rbp+5Ch]
+  char *v90; // [rsp+168h] [rbp+60h] BYREF
+  __int64 v91; // [rsp+170h] [rbp+68h]
+  char *v92; // [rsp+178h] [rbp+70h]
+  __int64 v93; // [rsp+180h] [rbp+78h]
+  char *v94; // [rsp+188h] [rbp+80h] BYREF
+  __int64 v95; // [rsp+190h] [rbp+88h]
+  __int64 *v96; // [rsp+198h] [rbp+90h]
+  __int64 v97; // [rsp+1A0h] [rbp+98h]
+  _BYTE v98[16]; // [rsp+1A8h] [rbp+A0h] BYREF
+  _QWORD v99[2]; // [rsp+1B8h] [rbp+B0h] BYREF
+  _BYTE v100[16]; // [rsp+1C8h] [rbp+C0h] BYREF
+  __int64 *v101; // [rsp+1D8h] [rbp+D0h]
+  __int64 v102; // [rsp+1E0h] [rbp+D8h]
+  _BYTE v103[16]; // [rsp+1E8h] [rbp+E0h] BYREF
+  __int64 *v104; // [rsp+1F8h] [rbp+F0h]
+  __int64 v105; // [rsp+200h] [rbp+F8h]
+  _BYTE v106[16]; // [rsp+208h] [rbp+100h] BYREF
+  __int64 *v107; // [rsp+218h] [rbp+110h]
+  __int64 v108; // [rsp+220h] [rbp+118h]
+  _BYTE v109[16]; // [rsp+228h] [rbp+120h] BYREF
+  __int64 *v110; // [rsp+238h] [rbp+130h]
+  __int64 v111; // [rsp+240h] [rbp+138h]
+  _BYTE v112[16]; // [rsp+248h] [rbp+140h] BYREF
+  __int64 *v113; // [rsp+258h] [rbp+150h]
+  __int64 v114; // [rsp+260h] [rbp+158h]
+  _BYTE v115[16]; // [rsp+268h] [rbp+160h] BYREF
+  __int64 *v116; // [rsp+278h] [rbp+170h]
+  __int64 v117; // [rsp+280h] [rbp+178h]
+  _BYTE v118[16]; // [rsp+288h] [rbp+180h] BYREF
+  __int64 *v119; // [rsp+298h] [rbp+190h]
+  __int64 v120; // [rsp+2A0h] [rbp+198h]
+  _BYTE v121[16]; // [rsp+2A8h] [rbp+1A0h] BYREF
+  __int64 *v122; // [rsp+2B8h] [rbp+1B0h]
+  __int64 v123; // [rsp+2C0h] [rbp+1B8h]
+  _BYTE v124[16]; // [rsp+2C8h] [rbp+1C0h] BYREF
+  __int64 *v125; // [rsp+2D8h] [rbp+1D0h]
+  __int64 v126; // [rsp+2E0h] [rbp+1D8h]
+  _OWORD v127[8]; // [rsp+2E8h] [rbp+1E0h] BYREF
+  __int64 v128; // [rsp+370h] [rbp+268h]
+  wchar_t v129[68]; // [rsp+378h] [rbp+270h] BYREF
+  __int64 v130; // [rsp+400h] [rbp+2F8h]
+  wchar_t v131[68]; // [rsp+408h] [rbp+300h] BYREF
+  __int64 v132; // [rsp+490h] [rbp+388h]
+  wchar_t v133[68]; // [rsp+498h] [rbp+390h] BYREF
+  __int64 v134; // [rsp+520h] [rbp+418h]
+  wchar_t v135[68]; // [rsp+528h] [rbp+420h] BYREF
+  __int64 v136; // [rsp+5B0h] [rbp+4A8h]
+  wchar_t v137[68]; // [rsp+5B8h] [rbp+4B0h] BYREF
+  __int64 v138; // [rsp+640h] [rbp+538h]
+  wchar_t v139[68]; // [rsp+648h] [rbp+540h] BYREF
+  __int64 v140; // [rsp+6D0h] [rbp+5C8h]
+  wchar_t v141[68]; // [rsp+6D8h] [rbp+5D0h] BYREF
+  int v142[2]; // [rsp+760h] [rbp+658h]
+  __int128 v143; // [rsp+768h] [rbp+660h] BYREF
+  char v144; // [rsp+778h] [rbp+670h]
+  __int64 v145; // [rsp+788h] [rbp+680h] BYREF
+  wchar_t v146; // [rsp+790h] [rbp+688h]
 
-  LODWORD(v64) = a1;
-  v63 = a7;
-  memset_0(v129, 0, 0x480uLL);
-  memset_0(&v147, 0, 0x82uLL);
+  LODWORD(v62) = a1;
+  v61 = a7;
+  memset_0(v127, 0, 0x480uLL);
+  memset_0(&v145, 0, 0x82uLL);
   LOBYTE(Unit) = 0;
-  v61 = 0;
+  v59 = 0;
   v12 = -1LL;
-  v146 = 0;
+  v144 = 0;
   v13 = -1LL;
-  v145 = 0LL;
-  v74 = 0LL;
+  v143 = 0LL;
+  v72 = 0LL;
   do
   {
     ++v13;
@@ -184,22 +182,22 @@ char __fastcall StorpTelemetryMiniportEventWStr(
     {
       v36 = (unsigned int)v13;
     }
-    LOBYTE(Unit) = (unsigned __int8)memmove(&v147, a2, 2 * v36);
+    LOBYTE(Unit) = (unsigned __int8)memmove(&v145, a2, 2 * v36);
     v14 = aNull_0[4];
   }
   else
   {
     v14 = aNull_0[4];
-    v148 = aNull_0[4];
-    v147 = *(_QWORD *)L"NULL";
+    v146 = aNull_0[4];
+    v145 = *(_QWORD *)L"NULL";
   }
   v15 = 0;
   if ( a6 )
   {
-    v16 = v129;
+    v16 = v127;
     v17 = a8;
-    Unit = (__int64 *)((char *)v63 - (char *)a8);
-    v63 = (__int64 *)((char *)v63 - (__int64)a8);
+    Unit = (__int64 *)((char *)v61 - (char *)a8);
+    v61 = (__int64 *)((char *)v61 - (__int64)a8);
     do
     {
       v18 = *(_WORD **)((char *)Unit + (_QWORD)v17);
@@ -220,10 +218,10 @@ char __fastcall StorpTelemetryMiniportEventWStr(
         {
           v20 = (unsigned int)v19;
         }
-        memmove(&v129[9 * v15], v18, 2 * v20);
+        memmove(&v127[9 * v15], v18, 2 * v20);
         v14 = aNull_0[4];
         *((_QWORD *)v16 + 17) = *v17;
-        Unit = v63;
+        Unit = v61;
       }
       else
       {
@@ -237,32 +235,21 @@ LABEL_11:
     }
     while ( v15 < a6 );
   }
-  if ( !a4 )
-  {
-    goto LABEL_52;
-  }
-  if ( *(_WORD *)a4 != 1 )
-  {
-    goto LABEL_52;
-  }
-  if ( *(_DWORD *)(a4 + 4) < 4u )
-  {
-    goto LABEL_52;
-  }
-  v37 = *(_BYTE *)(a4 + 8);
-  v38 = *(_BYTE *)(a4 + 9);
-  v39 = *(_BYTE *)(a4 + 10);
-  BYTE2(v61) = v39;
-  LOBYTE(v61) = v37;
-  BYTE1(v61) = v38;
-  Unit = RaidAdapterFindUnit(a3, v61);
-  v42 = Unit;
-  if ( Unit )
+  if ( a4
+    && *(_WORD *)a4 == 1
+    && *(_DWORD *)(a4 + 4) >= 4u
+    && (v37 = *(_BYTE *)(a4 + 8),
+        v38 = *(_BYTE *)(a4 + 9),
+        v39 = *(_BYTE *)(a4 + 10),
+        BYTE2(v59) = v39,
+        LOBYTE(v59) = v37,
+        BYTE1(v59) = v38,
+        (Unit = RaidAdapterFindUnit(a3, v59)) != 0LL) )
   {
     Unit = (__int64 *)Unit[20];
     if ( Unit )
     {
-      v145 = *(_OWORD *)((char *)Unit + 90);
+      v143 = *(_OWORD *)((char *)Unit + 90);
     }
     if ( a5 )
     {
@@ -272,250 +259,246 @@ LABEL_11:
         if ( (qword_140177190 & 0x400000000000LL) == qword_140177190 )
         {
           v27 = *(const wchar_t **)(a3 + 4784);
-          v76 = &v73;
-          v73 = 0x1000000LL;
-          v78 = &v57;
-          v77 = 8LL;
-          v57 = 1;
-          v79 = 1LL;
-          tlgCreate1Sz_wchar_t((__int64)v80, v27);
+          v74 = &v71;
+          v71 = 0x1000000LL;
+          v76 = &v55;
+          v75 = 8LL;
+          v55 = 1;
+          v77 = 1LL;
+          tlgCreate1Sz_wchar_t((__int64)v78, v27);
           v31 = *(_DWORD *)(v28 + 3432);
-          v81 = (int *)&v63;
-          LODWORD(v62) = *(_DWORD *)(a3 + 56);
-          v83 = &v62;
-          v85 = a3 + 5128;
-          v61 = v64;
-          v87 = &v61;
+          v79 = (int *)&v61;
+          LODWORD(v60) = *(_DWORD *)(a3 + 56);
+          v81 = &v60;
+          v83 = a3 + 5128;
+          v59 = v62;
+          v85 = &v59;
           v32 = -1LL;
-          LODWORD(v63) = v31;
+          LODWORD(v61) = v31;
+          v80 = 4LL;
           v82 = 4LL;
-          v84 = 4LL;
-          v86 = 16LL;
-          v88 = 4LL;
+          v84 = 16LL;
+          v86 = 4LL;
           do
           {
             ++v32;
           }
-          while ( *((_WORD *)&v147 + v32) != (_WORD)v30 );
-          v91 = v30;
-          v90 = 2 * v32 + 2;
-          v89 = &v147;
-          v92 = &v60;
-          v60 = v37;
-          v94 = &v59;
+          while ( *((_WORD *)&v145 + v32) != (_WORD)v30 );
+          v89 = v30;
+          v88 = 2 * v32 + 2;
+          v87 = &v145;
+          v90 = &v58;
+          v58 = v37;
+          v92 = &v57;
+          v91 = 1LL;
+          v94 = &v56;
+          v57 = v38;
           v93 = 1LL;
-          v96 = &v58;
-          v59 = v38;
+          v56 = v39;
           v95 = 1LL;
-          v58 = v39;
-          v97 = 1LL;
-          v98 = v29;
-          v99 = 16LL;
-          tlgCreate1Sz_char((__int64)v100, (char *)(v28 + 168));
-          tlgCreate1Sz_char((__int64)v101, (char *)(v33 + 177));
-          tlgCreate1Sz_char((__int64)v102, (char *)(v34 + 242));
+          v96 = v29;
+          v97 = 16LL;
+          tlgCreate1Sz_char((__int64)v98, (char *)(v28 + 168));
+          tlgCreate1Sz_char((__int64)v99, (char *)(v33 + 177));
+          tlgCreate1Sz_char((__int64)v100, (char *)(v34 + 242));
           do
           {
             ++v12;
           }
-          while ( *((_BYTE *)&v145 + v12) != (_BYTE)v35 );
-          HIDWORD(v104) = v35;
-          v103 = (__int64 *)&v145;
-          LODWORD(v104) = v12 + 1;
-          tlgCreate1Sz_wchar_t((__int64)v105, (const wchar_t *)v129);
-          v72 = v130;
-          v106 = &v72;
-          v107 = 8LL;
-          tlgCreate1Sz_wchar_t((__int64)v108, v131);
-          v71 = v132;
-          v109 = &v71;
-          v110 = 8LL;
-          tlgCreate1Sz_wchar_t((__int64)v111, v133);
-          v70 = v134;
-          v112 = &v70;
-          v113 = 8LL;
-          tlgCreate1Sz_wchar_t((__int64)v114, v135);
-          v69 = v136;
-          v115 = &v69;
-          v116 = 8LL;
-          tlgCreate1Sz_wchar_t((__int64)v117, v137);
-          v68 = v138;
-          v118 = &v68;
-          v119 = 8LL;
-          tlgCreate1Sz_wchar_t((__int64)v120, v139);
-          v67 = v140;
-          v121 = &v67;
-          v122 = 8LL;
-          tlgCreate1Sz_wchar_t((__int64)v123, v141);
-          v66 = v142;
-          v124 = &v66;
-          v125 = 8LL;
-          tlgCreate1Sz_wchar_t((__int64)v126, v143);
-          v128 = 8LL;
-          v127 = &v65;
+          while ( *((_BYTE *)&v143 + v12) != (_BYTE)v35 );
+          HIDWORD(v102) = v35;
+          v101 = (__int64 *)&v143;
+          LODWORD(v102) = v12 + 1;
+          tlgCreate1Sz_wchar_t((__int64)v103, (const wchar_t *)v127);
+          v70 = v128;
+          v104 = &v70;
+          v105 = 8LL;
+          tlgCreate1Sz_wchar_t((__int64)v106, v129);
+          v69 = v130;
+          v107 = &v69;
+          v108 = 8LL;
+          tlgCreate1Sz_wchar_t((__int64)v109, v131);
+          v68 = v132;
+          v110 = &v68;
+          v111 = 8LL;
+          tlgCreate1Sz_wchar_t((__int64)v112, v133);
+          v67 = v134;
+          v113 = &v67;
+          v114 = 8LL;
+          tlgCreate1Sz_wchar_t((__int64)v115, v135);
+          v66 = v136;
+          v116 = &v66;
+          v117 = 8LL;
+          tlgCreate1Sz_wchar_t((__int64)v118, v137);
+          v65 = v138;
+          v119 = &v65;
+          v120 = 8LL;
+          tlgCreate1Sz_wchar_t((__int64)v121, v139);
+          v64 = v140;
+          v122 = &v64;
+          v123 = 8LL;
+          tlgCreate1Sz_wchar_t((__int64)v124, v141);
+          v126 = 8LL;
+          v125 = &v63;
           v26 = (unsigned __int8 *)&dword_140165970;
-          v56 = 34;
+          v54 = 34;
           goto LABEL_30;
         }
       }
     }
     else if ( (unsigned int)dword_140177178 > 5 )
     {
-      LOBYTE(Unit) = tlgKeywordOn(v40, 0x400000000000LL, v41, v42);
+      LOBYTE(Unit) = tlgKeywordOn(v40, 0x400000000000LL);
       if ( (_BYTE)Unit )
       {
-        v43 = *(const wchar_t **)(a3 + 4784);
-        v76 = &v65;
-        v65 = 0x1000000LL;
-        v78 = &v58;
-        v77 = 8LL;
-        v58 = 1;
-        v79 = 1LL;
-        tlgCreate1Sz_wchar_t((__int64)v80, v43);
-        v45 = *(_DWORD *)(v44 + 3432);
-        v81 = &v61;
-        LODWORD(v62) = *(_DWORD *)(a3 + 56);
-        v83 = &v62;
-        v85 = a3 + 5128;
-        LODWORD(v63) = v64;
-        v61 = v45;
-        v87 = (int *)&v63;
+        v41 = *(const wchar_t **)(a3 + 4784);
+        v74 = &v63;
+        v63 = 0x1000000LL;
+        v76 = &v56;
+        v75 = 8LL;
+        v56 = 1;
+        v77 = 1LL;
+        tlgCreate1Sz_wchar_t((__int64)v78, v41);
+        v43 = *(_DWORD *)(v42 + 3432);
+        v79 = &v59;
+        LODWORD(v60) = *(_DWORD *)(a3 + 56);
+        v81 = &v60;
+        v83 = a3 + 5128;
+        LODWORD(v61) = v62;
+        v59 = v43;
+        v85 = (int *)&v61;
+        v80 = 4LL;
         v82 = 4LL;
-        v84 = 4LL;
-        v86 = 16LL;
-        v88 = 4LL;
-        tlgCreate1Sz_wchar_t((__int64)&v89, (const wchar_t *)&v147);
-        v59 = v37;
-        v92 = &v59;
+        v84 = 16LL;
+        v86 = 4LL;
+        tlgCreate1Sz_wchar_t((__int64)&v87, (const wchar_t *)&v145);
+        v57 = v37;
+        v90 = &v57;
+        v91 = 1LL;
+        v92 = &v58;
+        v58 = v38;
+        v94 = &v55;
         v93 = 1LL;
-        v94 = &v60;
-        v60 = v38;
-        v96 = &v57;
+        v55 = v39;
         v95 = 1LL;
-        v57 = v39;
-        v97 = 1LL;
-        v98 = v47;
-        v99 = 16LL;
-        tlgCreate1Sz_char((__int64)v100, (char *)(v46 + 168));
-        tlgCreate1Sz_char((__int64)v101, (char *)(v48 + 177));
-        tlgCreate1Sz_char((__int64)v102, (char *)(v49 + 242));
+        v96 = v45;
+        v97 = 16LL;
+        tlgCreate1Sz_char((__int64)v98, (char *)(v44 + 168));
+        tlgCreate1Sz_char((__int64)v99, (char *)(v46 + 177));
+        tlgCreate1Sz_char((__int64)v100, (char *)(v47 + 242));
         do
         {
           ++v12;
         }
-        while ( *((_BYTE *)&v145 + v12) != (_BYTE)v50 );
-        HIDWORD(v104) = v50;
-        v103 = (__int64 *)&v145;
-        LODWORD(v104) = v12 + 1;
-        tlgCreate1Sz_wchar_t((__int64)v105, (const wchar_t *)v129);
-        v66 = v130;
-        v106 = &v66;
-        v107 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v108, v131);
-        v67 = v132;
-        v109 = &v67;
-        v110 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v111, v133);
-        v68 = v134;
-        v112 = &v68;
-        v113 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v114, v135);
-        v69 = v136;
-        v115 = &v69;
-        v116 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v117, v137);
-        v70 = v138;
-        v118 = &v70;
-        v119 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v120, v139);
-        v71 = v140;
-        v121 = &v71;
-        v122 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v123, v141);
-        v72 = v142;
-        v124 = &v72;
-        v125 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v126, v143);
-        v127 = &v73;
-        v73 = *(_QWORD *)v144;
-        v128 = 8LL;
-        LOBYTE(Unit) = tlgWriteEx_EtwWriteEx(*(__int64 *)v144, byte_140168512, v51, v52, v54, v55, 0x22u, v75);
+        while ( *((_BYTE *)&v143 + v12) != (_BYTE)v48 );
+        HIDWORD(v102) = v48;
+        v101 = (__int64 *)&v143;
+        LODWORD(v102) = v12 + 1;
+        tlgCreate1Sz_wchar_t((__int64)v103, (const wchar_t *)v127);
+        v64 = v128;
+        v104 = &v64;
+        v105 = 8LL;
+        tlgCreate1Sz_wchar_t((__int64)v106, v129);
+        v65 = v130;
+        v107 = &v65;
+        v108 = 8LL;
+        tlgCreate1Sz_wchar_t((__int64)v109, v131);
+        v66 = v132;
+        v110 = &v66;
+        v111 = 8LL;
+        tlgCreate1Sz_wchar_t((__int64)v112, v133);
+        v67 = v134;
+        v113 = &v67;
+        v114 = 8LL;
+        tlgCreate1Sz_wchar_t((__int64)v115, v135);
+        v68 = v136;
+        v116 = &v68;
+        v117 = 8LL;
+        tlgCreate1Sz_wchar_t((__int64)v118, v137);
+        v69 = v138;
+        v119 = &v69;
+        v120 = 8LL;
+        tlgCreate1Sz_wchar_t((__int64)v121, v139);
+        v70 = v140;
+        v122 = &v70;
+        v123 = 8LL;
+        tlgCreate1Sz_wchar_t((__int64)v124, v141);
+        v125 = &v71;
+        v71 = *(_QWORD *)v142;
+        v126 = 8LL;
+        LOBYTE(Unit) = tlgWriteEx_EtwWriteEx(*(__int64 *)v142, byte_140168512, v49, v50, v52, v53, 0x22u, v73);
       }
     }
   }
-  else
+  else if ( (unsigned int)dword_140177178 > 5 && (qword_140177188 & 0x400000000000LL) != 0 )
   {
-LABEL_52:
-    if ( (unsigned int)dword_140177178 > 5 && (qword_140177188 & 0x400000000000LL) != 0 )
+    LOBYTE(Unit) = 0;
+    if ( (qword_140177190 & 0x400000000000LL) == qword_140177190 )
     {
-      LOBYTE(Unit) = 0;
-      if ( (qword_140177190 & 0x400000000000LL) == qword_140177190 )
+      v21 = *(const wchar_t **)(a3 + 4784);
+      v74 = &v71;
+      v71 = 0x1000000LL;
+      v76 = &v55;
+      v75 = 8LL;
+      v55 = 1;
+      v77 = 1LL;
+      tlgCreate1Sz_wchar_t((__int64)v78, v21);
+      v23 = *(_DWORD *)(a3 + 4340);
+      v79 = (int *)&v61;
+      LODWORD(v60) = *(_DWORD *)(a3 + 56);
+      v81 = &v60;
+      v83 = a3 + 5128;
+      v59 = v62;
+      v85 = &v59;
+      LODWORD(v61) = v23;
+      v80 = 4LL;
+      v82 = 4LL;
+      v84 = 16LL;
+      v86 = 4LL;
+      do
       {
-        v21 = *(const wchar_t **)(a3 + 4784);
-        v76 = &v73;
-        v73 = 0x1000000LL;
-        v78 = &v57;
-        v77 = 8LL;
-        v57 = 1;
-        v79 = 1LL;
-        tlgCreate1Sz_wchar_t((__int64)v80, v21);
-        v23 = *(_DWORD *)(a3 + 4340);
-        v81 = (int *)&v63;
-        LODWORD(v62) = *(_DWORD *)(a3 + 56);
-        v83 = &v62;
-        v85 = a3 + 5128;
-        v61 = v64;
-        v87 = &v61;
-        LODWORD(v63) = v23;
-        v82 = 4LL;
-        v84 = 4LL;
-        v86 = 16LL;
-        v88 = 4LL;
-        do
-        {
-          ++v12;
-        }
-        while ( *((_WORD *)&v147 + v12) != (_WORD)v22 );
-        v91 = v22;
-        v89 = &v147;
-        v90 = 2 * v12 + 2;
-        tlgCreate1Sz_wchar_t((__int64)&v92, (const wchar_t *)v129);
-        v72 = v130;
-        v94 = (char *)&v72;
-        v95 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)&v96, v131);
-        v71 = v132;
-        v98 = &v71;
-        v99 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v100, v133);
-        v70 = v134;
-        v101[0] = &v70;
-        v101[1] = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v102, v135);
-        v69 = v136;
-        v103 = &v69;
-        v104 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v105, v137);
-        v68 = v138;
-        v106 = &v68;
-        v107 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v108, v139);
-        v67 = v140;
-        v109 = &v67;
-        v110 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v111, v141);
-        v66 = v142;
-        v112 = &v66;
-        v113 = 8LL;
-        tlgCreate1Sz_wchar_t((__int64)v114, v143);
-        v116 = 8LL;
-        v115 = &v65;
-        v26 = (unsigned __int8 *)&unk_1401691F7;
-        v56 = 26;
-LABEL_30:
-        v65 = *(_QWORD *)v144;
-        LOBYTE(Unit) = tlgWriteEx_EtwWriteEx(*(__int64 *)v144, v26, v24, v25, v54, v55, v56, v75);
+        ++v12;
       }
+      while ( *((_WORD *)&v145 + v12) != (_WORD)v22 );
+      v89 = v22;
+      v87 = &v145;
+      v88 = 2 * v12 + 2;
+      tlgCreate1Sz_wchar_t((__int64)&v90, (const wchar_t *)v127);
+      v70 = v128;
+      v92 = (char *)&v70;
+      v93 = 8LL;
+      tlgCreate1Sz_wchar_t((__int64)&v94, v129);
+      v69 = v130;
+      v96 = &v69;
+      v97 = 8LL;
+      tlgCreate1Sz_wchar_t((__int64)v98, v131);
+      v68 = v132;
+      v99[0] = &v68;
+      v99[1] = 8LL;
+      tlgCreate1Sz_wchar_t((__int64)v100, v133);
+      v67 = v134;
+      v101 = &v67;
+      v102 = 8LL;
+      tlgCreate1Sz_wchar_t((__int64)v103, v135);
+      v66 = v136;
+      v104 = &v66;
+      v105 = 8LL;
+      tlgCreate1Sz_wchar_t((__int64)v106, v137);
+      v65 = v138;
+      v107 = &v65;
+      v108 = 8LL;
+      tlgCreate1Sz_wchar_t((__int64)v109, v139);
+      v64 = v140;
+      v110 = &v64;
+      v111 = 8LL;
+      tlgCreate1Sz_wchar_t((__int64)v112, v141);
+      v114 = 8LL;
+      v113 = &v63;
+      v26 = (unsigned __int8 *)&unk_1401691F7;
+      v54 = 26;
+LABEL_30:
+      v63 = *(_QWORD *)v142;
+      LOBYTE(Unit) = tlgWriteEx_EtwWriteEx(*(__int64 *)v142, v26, v24, v25, v52, v53, v54, v73);
     }
   }
   return (char)Unit;

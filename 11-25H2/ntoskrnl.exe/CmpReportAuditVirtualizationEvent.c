@@ -24,20 +24,17 @@ __int64 __fastcall CmpReportAuditVirtualizationEvent(__int64 a1, __int64 a2)
 {
   UNICODE_STRING *p_UnicodeString; // rsi
   UNICODE_STRING *v5; // rdi
-  __int64 v6; // rdx
   int AllocatedFullProcessImageName; // ebx
-  __int64 v8; // r8
-  ULONG v9; // r12d
-  __int64 v10; // r8
-  ULONG v11; // r8d
-  ULONG v12; // r14d
+  ULONG v7; // r12d
+  ULONG v8; // r8d
+  ULONG v9; // r14d
   _KPROCESS *CurrentThreadProcess; // rax
-  ULONG v14; // r8d
-  NTSTATUS v15; // eax
+  ULONG v11; // r8d
+  NTSTATUS v12; // eax
   UNICODE_STRING UnicodeString; // [rsp+30h] [rbp-D0h] BYREF
   PVOID P; // [rsp+40h] [rbp-C0h] BYREF
   __int64 Data; // [rsp+48h] [rbp-B8h] BYREF
-  UNICODE_STRING v20; // [rsp+50h] [rbp-B0h] BYREF
+  UNICODE_STRING v17; // [rsp+50h] [rbp-B0h] BYREF
   UNICODE_STRING DestinationString; // [rsp+60h] [rbp-A0h] BYREF
   _SE_ADT_PARAMETER_ARRAY AuditParameters; // [rsp+70h] [rbp-90h] BYREF
 
@@ -46,7 +43,7 @@ __int64 __fastcall CmpReportAuditVirtualizationEvent(__int64 a1, __int64 a2)
   DestinationString = 0LL;
   p_UnicodeString = 0LL;
   v5 = 0LL;
-  v20 = 0LL;
+  v17 = 0LL;
   UnicodeString = 0LL;
   RtlInitUnicodeString(&DestinationString, L"Security");
   AuditParameters.AuditId = 5039;
@@ -55,31 +52,31 @@ __int64 __fastcall CmpReportAuditVirtualizationEvent(__int64 a1, __int64 a2)
   AuditParameters.ParameterCount = 0;
   Data = *(_QWORD *)(CmpEffectiveTokenForSubject((__int64 *)a2, 0LL) + 24);
   AllocatedFullProcessImageName = SeSetAuditParameter(&AuditParameters, SeAdtParmTypeLogonId, 0, &Data);
-  v9 = ++AuditParameters.ParameterCount;
+  v7 = ++AuditParameters.ParameterCount;
   if ( AllocatedFullProcessImageName < 0 )
   {
     goto LABEL_18;
   }
   if ( CmpVEEnabled && (*(_DWORD *)(a1 + 184) & 0x1000000) != 0 )
   {
-    v5 = (UNICODE_STRING *)CmpConstructName(a1, v6, v8);
+    v5 = (UNICODE_STRING *)CmpConstructName(a1);
     if ( !v5 )
     {
 LABEL_5:
       AllocatedFullProcessImageName = -1073741670;
       goto LABEL_18;
     }
-    AllocatedFullProcessImageName = CmVirtualKCBToRealPath(a1, &UnicodeString, v10);
+    AllocatedFullProcessImageName = CmVirtualKCBToRealPath(a1, &UnicodeString);
     if ( AllocatedFullProcessImageName >= 0 )
     {
       p_UnicodeString = &UnicodeString;
 LABEL_11:
-      AllocatedFullProcessImageName = SeSetAuditParameter(&AuditParameters, SeAdtParmTypeString, v9, p_UnicodeString);
-      v11 = ++AuditParameters.ParameterCount;
+      AllocatedFullProcessImageName = SeSetAuditParameter(&AuditParameters, SeAdtParmTypeString, v7, p_UnicodeString);
+      v8 = ++AuditParameters.ParameterCount;
       if ( AllocatedFullProcessImageName >= 0 )
       {
-        AllocatedFullProcessImageName = SeSetAuditParameter(&AuditParameters, SeAdtParmTypeString, v11, v5);
-        v12 = ++AuditParameters.ParameterCount;
+        AllocatedFullProcessImageName = SeSetAuditParameter(&AuditParameters, SeAdtParmTypeString, v8, v5);
+        v9 = ++AuditParameters.ParameterCount;
         if ( AllocatedFullProcessImageName >= 0 )
         {
           CurrentThreadProcess = PsGetCurrentThreadProcess();
@@ -89,15 +86,15 @@ LABEL_11:
             AllocatedFullProcessImageName = SeSetAuditParameter(
                                               &AuditParameters,
                                               SeAdtParmTypePtr,
-                                              v12,
+                                              v9,
                                               *(PVOID *)(a2 + 24));
-            v14 = ++AuditParameters.ParameterCount;
+            v11 = ++AuditParameters.ParameterCount;
             if ( AllocatedFullProcessImageName >= 0 )
             {
-              v15 = SeSetAuditParameter(&AuditParameters, SeAdtParmTypeFileSpec, v14, P);
+              v12 = SeSetAuditParameter(&AuditParameters, SeAdtParmTypeFileSpec, v11, P);
               ++AuditParameters.ParameterCount;
-              AllocatedFullProcessImageName = v15;
-              if ( v15 >= 0 )
+              AllocatedFullProcessImageName = v12;
+              if ( v12 >= 0 )
               {
                 AllocatedFullProcessImageName = SeReportSecurityEventWithSubCategory(
                                                   0,
@@ -118,13 +115,13 @@ LABEL_11:
   }
   else
   {
-    p_UnicodeString = (UNICODE_STRING *)CmpConstructName(a1, v6, v8);
+    p_UnicodeString = (UNICODE_STRING *)CmpConstructName(a1);
     if ( !p_UnicodeString )
     {
       goto LABEL_5;
     }
-    RtlInitUnicodeString(&v20, 0LL);
-    AllocatedFullProcessImageName = CmRealKCBToVirtualPath(a1, &v20, a2, &UnicodeString);
+    RtlInitUnicodeString(&v17, 0LL);
+    AllocatedFullProcessImageName = CmRealKCBToVirtualPath(a1, &v17, a2, &UnicodeString);
     if ( AllocatedFullProcessImageName >= 0 )
     {
       v5 = &UnicodeString;

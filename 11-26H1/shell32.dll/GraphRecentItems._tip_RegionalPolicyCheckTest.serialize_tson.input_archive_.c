@@ -36,7 +36,7 @@ char __fastcall GraphRecentItems::_tip_RegionalPolicyCheckTest::serialize<tson::
   if ( tson::input_archive::search((tson::input_archive *)a2) )
   {
     LOBYTE(v5) = 18;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v5, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v5);
     tson::read_buffer::consume_n(*(tson::read_buffer **)a2, &v13, 4uLL);
     v4 = v13;
   }

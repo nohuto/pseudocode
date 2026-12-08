@@ -111,7 +111,7 @@ void __fastcall KiProcessExpiredTimerList(struct _KPRCB *a1, _DWORD *a2, __int64
       {
         if ( a1->DeferredReadyListHead.Next )
         {
-          KiProcessThreadWaitList(a1, 1u, 0, 2);
+          KiProcessThreadWaitList(a1, 1, 0, 2);
         }
         if ( !v5 )
         {
@@ -235,6 +235,6 @@ LABEL_34:
   }
   if ( a1->DeferredReadyListHead.Next )
   {
-    KiProcessThreadWaitList(a1, 1u, 0, 2);
+    KiProcessThreadWaitList(a1, 1, 0, 2);
   }
 }

@@ -23,7 +23,7 @@ void __fastcall CmFcManagerUnregisterFeatureConfigurationChangeNotification(__in
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire((__int64)&stru_140EF7778, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&stru_140EF7778, 0LL);
   v5 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140EF7778, 0LL);
   v6 = v4;
   if ( v5 )

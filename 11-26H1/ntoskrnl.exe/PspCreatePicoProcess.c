@@ -45,7 +45,7 @@ __int64 __fastcall PspCreatePicoProcess(__int64 a1, __int64 a2, _QWORD *a3)
   {
     return (unsigned int)-1073741811;
   }
-  v7 = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 0x80u, (__int64)PsProcessType, 0, 'rCsP', &v22, 0LL, 0LL);
+  v7 = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 128, (__int64)PsProcessType, 0, 'rCsP', &v22, 0LL, 0LL);
   if ( v7 < 0 )
   {
     return (unsigned int)v7;
@@ -55,7 +55,7 @@ __int64 __fastcall PspCreatePicoProcess(__int64 a1, __int64 a2, _QWORD *a3)
   {
     goto LABEL_10;
   }
-  v7 = ObpReferenceObjectByHandleWithTag(v8, 9u, (__int64)SeTokenObjectType, 0, 'rCsP', &v19, 0LL, 0LL);
+  v7 = ObpReferenceObjectByHandleWithTag(v8, 9, (__int64)SeTokenObjectType, 0, 'rCsP', &v19, 0LL, 0LL);
   if ( v7 >= 0 )
   {
     v5 = (void *)v19;
@@ -91,7 +91,7 @@ LABEL_10:
     {
       v7 = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)Handle,
-             0x80u,
+             128,
              (__int64)PsProcessType,
              0,
              'rCsP',

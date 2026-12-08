@@ -27,7 +27,7 @@ __int64 __fastcall CPeopleBarJumpViewExperienceManager::OnViewHidden(
       (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\peoplebarjumpviewexperiencemanager.cpp",
       (const char *)(unsigned int)v3);
   }
-  v4 = CSingleViewShellExperience::ShowBorder((__int64)this + 8, 0, 0LL, 0LL, 0LL);
+  v4 = CSingleViewShellExperience::ShowBorder((__int64)this + 8, 0);
   if ( v4 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(

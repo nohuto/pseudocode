@@ -54,7 +54,7 @@ __int64 __fastcall IommupPasidDeviceCreate(__int64 a1, int a2, __int64 *a3)
       *(_QWORD *)(v9 + 56) = v16;
     }
     *(_QWORD *)(v9 + 16) = a1;
-    v12 = KeAbPreAcquire(a1 + 376, 0LL, 0LL);
+    v12 = KeAbPreAcquire(a1 + 376, 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 376), 0LL) )
     {

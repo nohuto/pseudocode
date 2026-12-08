@@ -36,26 +36,22 @@ int *__fastcall KiAddThreadToPrcbQueue(__int64 a1, __int64 a2, int a3, int a4, c
   _QWORD *v19; // rcx
   __int64 v20; // rcx
   __int64 v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rcx
-  __int64 v24; // rax
-  unsigned __int8 v25; // dl
+  __int64 v22; // rax
+  unsigned __int8 v23; // dl
   int *result; // rax
-  _QWORD *v27; // rdx
-  _QWORD *v28; // rcx
-  _QWORD *v29; // rax
-  __int64 v30; // rax
-  int v31; // eax
-  bool v32; // zf
-  __int64 v33; // rax
-  __int64 v34; // rcx
-  __int64 v35; // rdx
-  __int64 v36; // rcx
-  bool v37; // bl
-  _QWORD *v38; // rax
-  _QWORD *v39; // rdx
-  __int128 v40; // [rsp+20h] [rbp-38h] BYREF
-  int v41; // [rsp+68h] [rbp+10h] BYREF
+  _QWORD *v25; // rdx
+  _QWORD *v26; // rcx
+  _QWORD *v27; // rax
+  __int64 v28; // rax
+  int v29; // eax
+  bool v30; // zf
+  __int64 v31; // rax
+  __int64 v32; // rcx
+  bool v33; // bl
+  _QWORD *v34; // rax
+  _QWORD *v35; // rdx
+  __int128 v36; // [rsp+20h] [rbp-38h] BYREF
+  int v37; // [rsp+68h] [rbp+10h] BYREF
 
   v7 = a3;
   if ( (*(_DWORD *)(a2 + 120) & 0x400000) != 0 )
@@ -64,26 +60,26 @@ int *__fastcall KiAddThreadToPrcbQueue(__int64 a1, __int64 a2, int a3, int a4, c
   }
   if ( (*(_DWORD *)(a2 + 120) & 0x400000) != 0 )
   {
-    v37 = 0;
+    v33 = 0;
     if ( (unsigned int)KiReadGuestSchedulerAssistPriority(a2, 0LL) != *(_DWORD *)(a2 + 1024) )
     {
       KxAcquireSpinLock(&KiUpdateVpThreadPriorityLock);
-      v38 = (_QWORD *)(a2 + 1008);
+      v34 = (_QWORD *)(a2 + 1008);
       if ( *(_QWORD *)(a2 + 1008) == 1LL )
       {
-        v39 = (_QWORD *)qword_140F230A8;
-        v37 = KiUpdateVpThreadPriorityListHead == (_QWORD)&KiUpdateVpThreadPriorityListHead;
+        v35 = (_QWORD *)qword_140F230A8;
+        v33 = KiUpdateVpThreadPriorityListHead == (_QWORD)&KiUpdateVpThreadPriorityListHead;
         if ( *(__int64 **)qword_140F230A8 != &KiUpdateVpThreadPriorityListHead )
         {
           goto LABEL_15;
         }
-        *v38 = &KiUpdateVpThreadPriorityListHead;
-        *(_QWORD *)(a2 + 1016) = v39;
-        *v39 = v38;
+        *v34 = &KiUpdateVpThreadPriorityListHead;
+        *(_QWORD *)(a2 + 1016) = v35;
+        *v35 = v34;
         qword_140F230A8 = a2 + 1008;
       }
       KxReleaseSpinLock((volatile signed __int64 *)&KiUpdateVpThreadPriorityLock);
-      if ( v37 )
+      if ( v33 )
       {
         KeInsertQueueDpc(&KiUpdateVpThreadPriorityDpc, 0LL, 0LL);
       }
@@ -107,25 +103,25 @@ int *__fastcall KiAddThreadToPrcbQueue(__int64 a1, __int64 a2, int a3, int a4, c
     {
       v15 = *(_QWORD *)(a1 + 36424);
       v16 = (_QWORD *)(v15 + 16 * (v7 + 4));
-      v40 = 0LL;
+      v36 = 0LL;
       if ( (KiVelocityFlags & 0x200000) != 0 )
       {
-        *((_QWORD *)&v40 + 1) = v15;
-        *(_QWORD *)&v40 = 0LL;
-        v17 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v15, (__int64)&v40);
+        *((_QWORD *)&v36 + 1) = v15;
+        *(_QWORD *)&v36 = 0LL;
+        v17 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)v15, (__int64)&v36);
         if ( v17 )
         {
-          KxWaitForLockOwnerShip((__int64)&v40, v17);
+          KxWaitForLockOwnerShip((__int64)&v36, v17);
         }
       }
       else
       {
-        v41 = 0;
+        v37 = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)v15, 0LL) )
         {
           do
           {
-            KeYieldProcessorEx(&v41);
+            KeYieldProcessorEx(&v37);
           }
           while ( *(_QWORD *)v15 );
         }
@@ -153,32 +149,30 @@ LABEL_21:
         *(_DWORD *)(a2 + 1784) = v21;
         *(_QWORD *)(v15 + 16) += v21;
         KiUpdateSoftParkElectionStatisticsOnInsertion(v15, a2);
-        if ( (unsigned __int8)KeIsForceParkingEnabled(v23, v22)
-          && (*(_BYTE *)(a1 + 35) & 0x20) != 0
-          && !KiIsThreadExemptFromForcePark(a2) )
+        if ( KeIsForceParkingEnabled() && (*(_BYTE *)(a1 + 35) & 0x20) != 0 && !KiIsThreadExemptFromForcePark(a2) )
         {
           KiArmForceParkDutyCyclingForSharedReadyQueue(a1, v15);
         }
         if ( (KiVelocityFlags & 0x200000) != 0 )
         {
-          _m_prefetchw(&v40);
-          v24 = v40;
-          if ( (_QWORD)v40 )
+          _m_prefetchw(&v36);
+          v22 = v36;
+          if ( (_QWORD)v36 )
           {
             goto LABEL_28;
           }
           if ( (__int128 *)_InterlockedCompareExchange64(
-                             *((volatile signed __int64 **)&v40 + 1),
+                             *((volatile signed __int64 **)&v36 + 1),
                              0LL,
-                             (signed __int64)&v40) != &v40 )
+                             (signed __int64)&v36) != &v36 )
           {
-            v24 = KxWaitForLockChainValid((__int64 *)&v40);
+            v22 = KxWaitForLockChainValid((__int64 *)&v36);
 LABEL_28:
-            *(_QWORD *)&v40 = 0LL;
-            v25 = BYTE8(v40);
-            if ( ((v25 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v24 + 8), *((__int64 *)&v40 + 1))) & 4) != 0 )
+            *(_QWORD *)&v36 = 0LL;
+            v23 = BYTE8(v36);
+            if ( ((v23 ^ (unsigned __int8)_InterlockedExchange64((volatile __int64 *)(v22 + 8), *((__int64 *)&v36 + 1))) & 4) != 0 )
             {
-              KeWakeAddressAll(v24 + 8);
+              KeWakeAddressAll(v22 + 8);
             }
           }
         }
@@ -207,48 +201,46 @@ LABEL_15:
   {
     v12 = 0;
   }
-  v27 = (_QWORD *)(a2 + 216);
-  v28 = (_QWORD *)(a1 + 16 * (v7 + 2116));
+  v25 = (_QWORD *)(a2 + 216);
+  v26 = (_QWORD *)(a1 + 16 * (v7 + 2116));
   if ( a4 )
   {
-    v30 = *v28;
-    if ( *(_QWORD **)(*v28 + 8LL) != v28 )
+    v28 = *v26;
+    if ( *(_QWORD **)(*v26 + 8LL) != v26 )
     {
       goto LABEL_15;
     }
-    *v27 = v30;
-    *(_QWORD *)(a2 + 224) = v28;
-    *(_QWORD *)(v30 + 8) = v27;
-    *v28 = v27;
+    *v25 = v28;
+    *(_QWORD *)(a2 + 224) = v26;
+    *(_QWORD *)(v28 + 8) = v25;
+    *v26 = v25;
     _bittestandset((signed __int32 *)(a1 + 33756), v7);
   }
   else
   {
-    v29 = (_QWORD *)v28[1];
-    if ( (_QWORD *)*v29 != v28 )
+    v27 = (_QWORD *)v26[1];
+    if ( (_QWORD *)*v27 != v26 )
     {
       goto LABEL_15;
     }
-    *v27 = v28;
-    *(_QWORD *)(a2 + 224) = v29;
-    *v29 = v27;
-    v28[1] = v27;
+    *v25 = v26;
+    *(_QWORD *)(a2 + 224) = v27;
+    *v27 = v25;
+    v26[1] = v25;
   }
-  v31 = *(_DWORD *)(a1 + 33752);
-  v32 = ++*(_DWORD *)(a1 + 34420) == 1;
-  *(_DWORD *)(a1 + 33752) = v31 | (1 << v7);
-  if ( v32 && !*(_QWORD *)(a1 + 33840) )
+  v29 = *(_DWORD *)(a1 + 33752);
+  v30 = ++*(_DWORD *)(a1 + 34420) == 1;
+  *(_DWORD *)(a1 + 33752) = v29 | (1 << v7);
+  if ( v30 && !*(_QWORD *)(a1 + 33840) )
   {
     _InterlockedOr64((volatile signed __int64 *)(*(_QWORD *)(a1 + 192) + 384LL), *(_QWORD *)(a1 + 200));
   }
-  v33 = *(unsigned int *)(a2 + 84);
-  *(_DWORD *)(a2 + 1784) = v33;
-  v34 = *(_QWORD *)(a1 + 36424);
-  *(_QWORD *)(a1 + 34424) += v33;
-  KiUpdateSoftParkElectionStatisticsOnInsertion(v34, a2);
-  if ( (unsigned __int8)KeIsForceParkingEnabled(v36, v35)
-    && (*(_BYTE *)(a1 + 35) & 0x20) != 0
-    && !KiIsThreadExemptFromForcePark(a2) )
+  v31 = *(unsigned int *)(a2 + 84);
+  *(_DWORD *)(a2 + 1784) = v31;
+  v32 = *(_QWORD *)(a1 + 36424);
+  *(_QWORD *)(a1 + 34424) += v31;
+  KiUpdateSoftParkElectionStatisticsOnInsertion(v32, a2);
+  if ( KeIsForceParkingEnabled() && (*(_BYTE *)(a1 + 35) & 0x20) != 0 && !KiIsThreadExemptFromForcePark(a2) )
   {
     KiArmForceParkDutyCyclingForLocalReadyQueue((_QWORD *)a1);
   }

@@ -29,34 +29,32 @@ __int64 __fastcall ItemsUnavailableDialog::DoDisplayDialogSync(ItemsUnavailableD
   int v9; // edi
   __int64 v10; // r8
   TASKDIALOG_FLAGS v11; // ebx
-  __int64 v12; // rdx
-  bool v13; // bl
+  bool v12; // bl
   _QWORD *ThreadLocalStoragePointer; // rax
+  const TASKDIALOG_BUTTON *v14; // rax
   __int64 v15; // rdx
-  const TASKDIALOG_BUTTON *v16; // rax
-  __int64 v17; // rdx
-  unsigned __int16 v19; // [rsp+30h] [rbp-D0h] BYREF
-  _BYTE v20[4]; // [rsp+38h] [rbp-C8h] BYREF
-  unsigned int v21; // [rsp+3Ch] [rbp-C4h]
-  unsigned int v22; // [rsp+40h] [rbp-C0h]
-  unsigned __int16 v23; // [rsp+44h] [rbp-BCh]
-  unsigned __int16 v24; // [rsp+48h] [rbp-B8h]
-  unsigned __int16 *v25[2]; // [rsp+50h] [rbp-B0h] BYREF
+  unsigned __int16 v17; // [rsp+30h] [rbp-D0h] BYREF
+  _BYTE v18[4]; // [rsp+38h] [rbp-C8h] BYREF
+  unsigned int v19; // [rsp+3Ch] [rbp-C4h]
+  unsigned int v20; // [rsp+40h] [rbp-C0h]
+  unsigned __int16 v21; // [rsp+44h] [rbp-BCh]
+  unsigned __int16 v22; // [rsp+48h] [rbp-B8h]
+  unsigned __int16 *v23[2]; // [rsp+50h] [rbp-B0h] BYREF
   TASKDIALOGCONFIG pTaskConfig; // [rsp+60h] [rbp-A0h] BYREF
   int pnButton; // [rsp+100h] [rbp+0h] BYREF
-  _QWORD v28[3]; // [rsp+108h] [rbp+8h] BYREF
-  _QWORD v29[3]; // [rsp+120h] [rbp+20h] BYREF
+  _QWORD v26[3]; // [rsp+108h] [rbp+8h] BYREF
+  _QWORD v27[3]; // [rsp+120h] [rbp+20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+158h] [rbp+58h]
 
-  ItemsUnavailableDialog::GetDialogParams((__int64)this, (__int64)v20);
-  memset(v29, 0, sizeof(v29));
-  memset(v28, 0, sizeof(v28));
-  if ( v20[2] )
+  ItemsUnavailableDialog::GetDialogParams((__int64)this, (__int64)v18);
+  memset(v27, 0, sizeof(v27));
+  memset(v26, 0, sizeof(v26));
+  if ( v18[2] )
   {
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
-           (__int64)v29,
+           (__int64)v27,
            g_hinst,
-           v21,
+           v19,
            *((_QWORD *)this + 3));
     v6 = v5;
     if ( v5 < 0 )
@@ -69,9 +67,9 @@ LABEL_7:
       goto LABEL_41;
     }
     v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
-           (__int64)v28,
+           (__int64)v26,
            g_hinst,
-           v22,
+           v20,
            *((_QWORD *)this + 3));
     v6 = v5;
     if ( v5 < 0 )
@@ -83,13 +81,13 @@ LABEL_7:
   else
   {
     v6 = -2147467259;
-    if ( v20[1] )
+    if ( v18[1] )
     {
-      if ( !Windows::Internal::ResourceString::FindAndSize(g_hinst, v21, v4, (const unsigned __int16 **)v25, &v19)
+      if ( !Windows::Internal::ResourceString::FindAndSize(g_hinst, v19, v4, (const unsigned __int16 **)v23, &v17)
         || (v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-                   (__int64)v29,
-                   v25[0],
-                   v19),
+                   (__int64)v27,
+                   v23[0],
+                   v17),
             v6 < 0) )
       {
         v8 = (unsigned int)v6;
@@ -97,9 +95,9 @@ LABEL_7:
         goto LABEL_7;
       }
       v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
-             (__int64)v28,
+             (__int64)v26,
              g_hinst,
-             v22,
+             v20,
              *((_QWORD *)this + 4));
       v6 = v5;
       if ( v5 < 0 )
@@ -111,21 +109,21 @@ LABEL_7:
     else
     {
       v9 = -2147467259;
-      if ( !Windows::Internal::ResourceString::FindAndSize(g_hinst, v21, v4, (const unsigned __int16 **)v25, &v19)
+      if ( !Windows::Internal::ResourceString::FindAndSize(g_hinst, v19, v4, (const unsigned __int16 **)v23, &v17)
         || (v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-                   (__int64)v29,
-                   v25[0],
-                   v19),
+                   (__int64)v27,
+                   v23[0],
+                   v17),
             v9 < 0) )
       {
-        v17 = 640LL;
+        v15 = 640LL;
         goto LABEL_40;
       }
-      if ( !Windows::Internal::ResourceString::FindAndSize(g_hinst, v22, v10, (const unsigned __int16 **)v25, &v19)
+      if ( !Windows::Internal::ResourceString::FindAndSize(g_hinst, v20, v10, (const unsigned __int16 **)v23, &v17)
         || (v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
-                   (__int64)v28,
-                   v25[0],
-                   v19),
+                   (__int64)v26,
+                   v23[0],
+                   v17),
             v6 < 0) )
       {
         v8 = (unsigned int)v6;
@@ -135,7 +133,7 @@ LABEL_7:
     }
   }
   v11 = 16781312;
-  if ( v20[0] )
+  if ( v18[0] )
   {
     v11 = 16781328;
   }
@@ -144,29 +142,29 @@ LABEL_7:
   pTaskConfig.hwndParent = (HWND)*((_QWORD *)this + 1);
   pTaskConfig.hInstance = g_hinst;
   pTaskConfig.dwFlags = v11;
-  v13 = 1;
+  v12 = 1;
   pTaskConfig.nDefaultButton = 1;
-  pTaskConfig.pszWindowTitle = (PCWSTR)v29[0];
-  pTaskConfig.pszContent = (PCWSTR)v28[0];
-  pTaskConfig.hMainIcon = (HICON)(unsigned __int16)-(v20[0] != 0);
+  pTaskConfig.pszWindowTitle = (PCWSTR)v27[0];
+  pTaskConfig.pszContent = (PCWSTR)v26[0];
+  pTaskConfig.hMainIcon = (HICON)(unsigned __int16)-(v18[0] != 0);
   pnButton = 1;
   ThreadLocalStoragePointer = NtCurrentTeb()->ThreadLocalStoragePointer;
-  if ( v20[0] )
+  if ( v18[0] )
   {
-    v15 = ThreadLocalStoragePointer[tls_index];
-    if ( __TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA > *(_DWORD *)(v15 + 4) )
+    if ( __TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA > *(_DWORD *)(ThreadLocalStoragePointer[tls_index]
+                                                                                               + 4LL) )
     {
-      Init_thread_header(&__TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA, v15, 4LL);
+      Init_thread_header(&__TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA);
       if ( __TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA == -1 )
       {
-        qword_180824674 = v23;
+        qword_180824674 = v21;
         dword_18082467C = 2;
-        qword_180824680 = v24;
+        qword_180824680 = v22;
         Init_thread_footer(&__TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA);
       }
     }
     pTaskConfig.cButtons = 2;
-    v16 = (const TASKDIALOG_BUTTON *)&`ItemsUnavailableDialog::DoDisplayDialogSync'::`59'::buttons;
+    v14 = (const TASKDIALOG_BUTTON *)&`ItemsUnavailableDialog::DoDisplayDialogSync'::`59'::buttons;
     pnButton = 2;
   }
   else
@@ -174,27 +172,27 @@ LABEL_7:
     if ( __TSS1__DN___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA > *(_DWORD *)(ThreadLocalStoragePointer[tls_index]
                                                                                                + 4LL) )
     {
-      Init_thread_header(&__TSS1__DN___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA, v12, 4LL);
+      Init_thread_header(&__TSS1__DN___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA);
       if ( __TSS1__DN___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA == -1 )
       {
-        qword_180824664 = v23;
+        qword_180824664 = v21;
         Init_thread_footer(&__TSS1__DN___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA);
       }
     }
     pTaskConfig.cButtons = 1;
-    v16 = (const TASKDIALOG_BUTTON *)&`ItemsUnavailableDialog::DoDisplayDialogSync'::`61'::buttons;
+    v14 = (const TASKDIALOG_BUTTON *)&`ItemsUnavailableDialog::DoDisplayDialogSync'::`61'::buttons;
   }
-  pTaskConfig.pButtons = v16;
+  pTaskConfig.pButtons = v14;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID53375151>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID53375151>::GetImpl'::`2'::impl) )
   {
     v9 = MessageBoxHelper::TaskDialogIndirectScaled(&pTaskConfig, &pnButton);
     if ( v9 < 0 )
     {
-      v17 = 686LL;
+      v15 = 686LL;
 LABEL_40:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v17,
+        v15,
         (__int64)"shell\\shell32\\itemhelp.cpp",
         (const char *)(unsigned int)v9);
       v6 = v9;
@@ -206,18 +204,18 @@ LABEL_40:
     v9 = TaskDialogIndirect(&pTaskConfig, &pnButton, 0LL, 0LL);
     if ( v9 < 0 )
     {
-      v17 = 690LL;
+      v15 = 690LL;
       goto LABEL_40;
     }
   }
-  if ( !v20[0] || pnButton != 1 )
+  if ( !v18[0] || pnButton != 1 )
   {
-    v13 = 0;
+    v12 = 0;
   }
-  *a2 = v13;
+  *a2 = v12;
   v6 = 0;
 LABEL_41:
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::~NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>((__int64)v28);
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::~NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>((__int64)v29);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::~NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>((__int64)v26);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::~NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>((__int64)v27);
   return (unsigned int)v6;
 }

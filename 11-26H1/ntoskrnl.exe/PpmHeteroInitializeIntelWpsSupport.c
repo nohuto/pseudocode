@@ -34,28 +34,26 @@ __int64 PpmHeteroInitializeIntelWpsSupport()
   unsigned int v28; // ecx
   int v29; // eax
   int v30; // edi
-  __int64 v31; // rdx
-  __int64 v32; // rcx
-  unsigned int v33; // ebx
+  unsigned int v31; // ebx
   PVOID Pool2; // rax
-  unsigned __int64 v35; // [rsp+30h] [rbp-D0h]
-  struct _KAFFINITY_EX v36; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned __int64 v33; // [rsp+30h] [rbp-D0h]
+  struct _KAFFINITY_EX v34; // [rsp+40h] [rbp-C0h] BYREF
 
-  memset_0(&v36.8, 0, sizeof(v36.8));
+  memset_0(&v34.8, 0, sizeof(v34.8));
   _RAX = 0LL;
   __asm { cpuid }
   if ( (unsigned int)_RAX < 7 )
   {
     return 3221225659LL;
   }
-  *(_QWORD *)&v36.Count = 2097153LL;
-  memset_0(&v36.8, 0, sizeof(v36.8));
-  RtlpCopyAffinityEx(&v36, 0x20u, &KeActiveProcessors);
+  *(_QWORD *)&v34.Count = 2097153LL;
+  memset_0(&v34.8, 0, sizeof(v34.8));
+  RtlpCopyAffinityEx(&v34, 0x20u, &KeActiveProcessors);
   CurrentPrcb = KeGetCurrentPrcb();
-  Count = v36.Count;
-  if ( v36.Count >= CurrentPrcb->PackageProcessorSet.Count )
+  Count = v34.Count;
+  if ( v34.Count >= CurrentPrcb->PackageProcessorSet.Count )
   {
-    p_PackageProcessorSet = &v36;
+    p_PackageProcessorSet = &v34;
     Count = CurrentPrcb->PackageProcessorSet.Count;
   }
   else
@@ -65,7 +63,7 @@ __int64 PpmHeteroInitializeIntelWpsSupport()
   v8 = 0;
   if ( Count )
   {
-    while ( v36.Bitmap[v8] == CurrentPrcb->PackageProcessorSet.Bitmap[v8] )
+    while ( v34.Bitmap[v8] == CurrentPrcb->PackageProcessorSet.Bitmap[v8] )
     {
       if ( ++v8 >= Count )
       {
@@ -156,7 +154,7 @@ LABEL_11:
   PpmHeteroHgsCapabilityBits = v30;
   PpmHeteroHgsTableMdl = (__int64)p_Next;
   PpmHeteroRegisterWpsUpdates = (__int64)PpmHeteroRegisterWpsUpdatesIntel;
-  v35 = 1LL;
+  v33 = 1LL;
   PpmHeteroWpsParkingTableEntry = 0LL;
   PpmHeteroHgsEnabled = 1;
   PpmHeteroHgsDynamicUpdateEnabled = 1;
@@ -170,7 +168,7 @@ LABEL_11:
   }
   if ( (unsigned int)Feature_WpsInitTableCollection__private_IsEnabledDeviceUsageNoInline() )
   {
-    if ( !(unsigned int)Feature_WpsInitTableDelivery__private_IsEnabledDeviceUsageNoInline(v32, v31) )
+    if ( !(unsigned int)Feature_WpsInitTableDelivery__private_IsEnabledDeviceUsageNoInline() )
     {
 LABEL_35:
       PpmHeteroCheckInitTableBit = (__int64)PpmHeteroCheckInitTableBitIntel;
@@ -179,7 +177,7 @@ LABEL_35:
     if ( (v20 & 0x2000000) != 0 )
     {
       v25 = 9;
-      LODWORD(v35) = 9;
+      LODWORD(v33) = 9;
       goto LABEL_35;
     }
     PpmHeteroInitTableState = 2;
@@ -188,20 +186,20 @@ LABEL_37:
   if ( !PpmHeteroHgsThreadDisabled && (v20 & 0x800000) != 0 )
   {
     PpmHeteroHgsThreadEnabled = 1;
-    LODWORD(v35) = v25 | 2;
+    LODWORD(v33) = v25 | 2;
   }
-  __writemsr(0x17D1u, v35);
+  __writemsr(0x17D1u, v33);
   if ( PpmHeteroHgsThreadEnabled )
   {
     KiHgsPlusEnabled = 1;
     PpmHeteroHgsDynamicUpdateReasonEnabled = 1;
     PpmHeteroWpsParkingUpdateReasonEnabled = 0;
-    v33 = 2 * PpmHeteroWorkloadClasses;
+    v31 = 2 * PpmHeteroWorkloadClasses;
     PpmHeteroHgsOldUpdateReason = ExAllocatePool2(
                                     POOL_FLAG_NON_PAGED,
                                     (unsigned int)(2 * PpmHeteroWorkloadClasses),
                                     'pMPP');
-    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v33, 'pMPP');
+    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v31, 'pMPP');
     PpmHeteroHgsNewUpdateReason = Pool2;
     PpmHgsUpdateChangeReasonOffset = 8;
     if ( !PpmHeteroHgsOldUpdateReason || !Pool2 )

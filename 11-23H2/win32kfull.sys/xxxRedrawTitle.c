@@ -54,7 +54,7 @@ __int64 __fastcall xxxRedrawTitle(HWND hWnd, unsigned int a2)
   if ( IsTrayWindow((struct tagWND *)hWnd, 1) && (v3 & 0xC) != 0 )
   {
     v7 = *(_QWORD *)hWnd;
-    xxxCallHook(6LL, *(_QWORD *)hWnd, 0LL, 10);
+    xxxCallHook(6, *(_QWORD *)hWnd, 0LL, 10);
     PostShellHookMessagesEx(6u, v7, 0LL);
   }
   return v5;

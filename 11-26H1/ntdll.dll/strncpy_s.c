@@ -27,7 +27,7 @@ errno_t __cdecl strncpy_s(char *Destination, rsize_t SizeInBytes, const char *So
     if ( SizeInBytes )
     {
 LABEL_4:
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return 22;
     }
     return 0;
@@ -105,6 +105,6 @@ LABEL_21:
   v7 = 22;
 LABEL_25:
   *Destination = 0;
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+  invalid_parameter();
   return v7;
 }

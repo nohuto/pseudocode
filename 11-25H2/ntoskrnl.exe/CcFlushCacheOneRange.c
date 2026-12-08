@@ -93,7 +93,7 @@ __int64 __fastcall CcFlushCacheOneRange(__int64 *a1)
     v6 = 0LL;
     v36 = (*((_DWORD *)a1 + 10) + *((_DWORD *)a1 + 12) - v4) & 0x3FFFF;
     v7 = 0x40000 - v36;
-    v8 = KeAbPreAcquire(v1 + 104, 0LL, 0LL);
+    v8 = KeAbPreAcquire(v1 + 104, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v1 + 104), 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(v1 + 104), 0, v8, v1 + 104);

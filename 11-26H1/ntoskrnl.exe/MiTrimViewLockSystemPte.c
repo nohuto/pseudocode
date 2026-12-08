@@ -13,21 +13,20 @@
 __int64 __fastcall MiTrimViewLockSystemPte(__int64 a1)
 {
   unsigned __int64 v1; // rdi
-  unsigned int SystemRegionType; // eax
-  __int64 v4; // rdx
-  int v5; // ecx
-  struct _LIST_ENTRY **v6; // rax
-  int v7; // r8d
+  int SystemRegionType; // eax
+  int v4; // ecx
+  struct _LIST_ENTRY **v5; // rax
+  int v6; // r8d
 
   v1 = *(_QWORD *)(a1 + 272);
   SystemRegionType = MiGetSystemRegionType(v1);
-  if ( !MiSystemVaTypeHasWsles(SystemRegionType, v4, SystemRegionType) )
+  if ( !MiSystemVaTypeHasWsles(SystemRegionType) )
   {
     return 3221225497LL;
   }
-  v6 = MiSystemVaTypeToVm(v5);
-  *(_QWORD *)(a1 + 24) = v6;
-  if ( !v6 || !(unsigned int)MiSynchronizeSystemVa((__int64)v6, v1, v7, 0, a1 + 72) )
+  v5 = MiSystemVaTypeToVm(v4);
+  *(_QWORD *)(a1 + 24) = v5;
+  if ( !v5 || !(unsigned int)MiSynchronizeSystemVa((__int64)v5, v1, v6, 0, a1 + 72) )
   {
     return 3221225497LL;
   }

@@ -59,7 +59,7 @@ __int64 __fastcall IpSecEspInitOutbound(__int64 a1, __int64 a2, __int64 a3, ULON
   int v39; // ecx
   __int64 IV; // rax
   unsigned int *v41; // rcx
-  unsigned int v42; // eax
+  int v42; // eax
   ULONG cbInput; // [rsp+60h] [rbp-88h]
   int v44; // [rsp+64h] [rbp-84h]
   __int64 v45; // [rsp+68h] [rbp-80h]
@@ -256,7 +256,7 @@ LABEL_36:
     IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(SecurityContext + 8), &v49);
     IPSecGetDstIPsecIPAddrFromFilter(v41, &v47);
     v42 = WfpErrorToNtStatus(v13);
-    IpsecReportPacketDropToPktMon(a1, v42, 50LL, v4, 0, &v49, &v47, 0, 0, 0, -536838138);
+    IpsecReportPacketDropToPktMon(a1, v42, 50, v4, 0, (__int64)&v49, (__int64)&v47, 0, 0, 0, -536838138);
   }
   v35 = WfpErrorToNtStatus(v13);
   IPSecFireDiagEvent((int *)(SecurityContext + 8), 0LL, 0LL, 0, *(_DWORD *)(CurrentSecurityInfo + 4), v35, a1);

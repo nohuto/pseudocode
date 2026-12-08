@@ -10,42 +10,40 @@
  *     xxxEndDeferWindowPosEx
  */
 
-__int64 __fastcall xxxSetWindowRgn(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall xxxSetWindowRgn(__int64 a1, __int64 a2, int a3)
 {
-  unsigned int v4; // edi
-  int v5; // ebp
-  unsigned __int64 v7; // rax
-  __int64 v8; // rbx
-  _OWORD *v9; // rcx
-  __int64 v10; // rax
+  unsigned int v3; // edi
+  unsigned __int64 v6; // rax
+  __int64 v7; // rbx
+  _OWORD *v8; // rcx
+  __int64 v9; // rax
 
-  v4 = 0;
-  v5 = a3;
+  v3 = 0;
   if ( a2 )
   {
-    v7 = UserValidateCopyRgn(a2);
-    v8 = v7;
-    if ( !v7 )
+    v6 = UserValidateCopyRgn(a2);
+    v7 = v6;
+    if ( !v6 )
     {
 LABEL_9:
-      GreDeleteObject(v8);
-      return v4;
+      GreDeleteObject(v7);
+      return v3;
     }
-    MirrorRegion(a1, v7, 0);
+    MirrorRegion(a1, v6, 0);
   }
   else
   {
-    v8 = 1LL;
+    v7 = 1LL;
   }
-  v9 = InternalBeginDeferWindowPos(1LL, a2, a3, a4);
-  if ( !v9
-    || (v10 = _DeferWindowPos((__int64)v9, a1, 0LL, 0LL, 0, 0, 0, v5 != 0 ? 16783415 : 16783423, 0)) == 0
-    || (*(_QWORD *)(*(_QWORD *)(v10 + 40) + 112LL) = v8, (v4 = xxxEndDeferWindowPosEx((struct tagSMWP *)v10, 0)) == 0) )
+  v8 = InternalBeginDeferWindowPos(1LL, a2);
+  if ( !v8
+    || (v9 = _DeferWindowPos((__int64)v8, a1, 0LL, 0, 0, 0, 0, a3 != 0 ? 16783415 : 16783423, 0)) == 0
+    || (*(_QWORD *)(*(_QWORD *)(v9 + 40) + 112LL) = v7, (v3 = xxxEndDeferWindowPosEx((struct tagSMWP *)v9, 0)) == 0) )
   {
-    if ( v8 != 1 )
+    if ( v7 != 1 )
     {
       goto LABEL_9;
     }
   }
-  return v4;
+  return v3;
 }

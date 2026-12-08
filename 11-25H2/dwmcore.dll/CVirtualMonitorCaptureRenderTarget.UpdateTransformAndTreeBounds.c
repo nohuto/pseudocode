@@ -9,24 +9,21 @@
  */
 
 void __fastcall CVirtualMonitorCaptureRenderTarget::UpdateTransformAndTreeBounds(
-        CVirtualMonitorCaptureRenderTarget *this,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        CVirtualMonitorCaptureRenderTarget *this)
 {
-  CMILMatrix *v5; // rbx
-  char v6; // al
-  __int64 v7; // rdx
-  struct Windows::Foundation::Numerics::float4x4 *v8; // r8
+  CMILMatrix *v2; // rbx
+  char v3; // al
+  __int64 v4; // rdx
+  struct Windows::Foundation::Numerics::float4x4 *v5; // r8
 
-  v5 = (CVirtualMonitorCaptureRenderTarget *)((char *)this + 216);
+  v2 = (CVirtualMonitorCaptureRenderTarget *)((char *)this + 216);
   if ( *((_QWORD *)this + 14) )
   {
-    COffScreenRenderTarget::CalcTransform(this, a2, a3, a4);
+    COffScreenRenderTarget::CalcTransform(this);
   }
   else
   {
-    *(_QWORD *)v5 = 1065353216LL;
+    *(_QWORD *)v2 = 1065353216LL;
     *((_QWORD *)this + 28) = 0LL;
     *((_DWORD *)this + 58) = 0;
     *(_QWORD *)((char *)this + 236) = 1065353216LL;
@@ -36,13 +33,13 @@ void __fastcall CVirtualMonitorCaptureRenderTarget::UpdateTransformAndTreeBounds
     *((_QWORD *)this + 33) = 0LL;
     *((_DWORD *)this + 68) = 0;
     *((_DWORD *)this + 69) = 1065353216;
-    v6 = *((_BYTE *)this + 281) & 0xE9;
+    v3 = *((_BYTE *)this + 281) & 0xE9;
     *((_BYTE *)this + 280) = -86;
-    *((_BYTE *)this + 281) = v6 | 0x29;
+    *((_BYTE *)this + 281) = v3 | 0x29;
   }
   CMILMatrix::Translate(
-    v5,
+    v2,
     COERCE_FLOAT(COERCE_UNSIGNED_INT((float)*((int *)this + 793)) ^ _xmm),
     COERCE_FLOAT(COERCE_UNSIGNED_INT((float)*((int *)this + 794)) ^ _xmm));
-  COffScreenRenderTarget::CalcTreeBounds(this, v7, v8);
+  COffScreenRenderTarget::CalcTreeBounds(this, v4, v5);
 }

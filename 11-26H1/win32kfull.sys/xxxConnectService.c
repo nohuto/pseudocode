@@ -24,34 +24,32 @@ __int64 __fastcall xxxConnectService(__int64 a1, HANDLE *a2, HANDLE *a3)
   __int64 v12; // rax
   __int64 v13; // r8
   __int64 v14; // rax
-  int v15; // edx
-  __int64 v16; // r8
-  char v17; // di
-  char v18; // r13
-  int v19; // edx
-  __int64 v20; // r8
-  char v21; // r13
-  __int64 v22; // rax
+  __int64 v15; // rdx
+  char v16; // di
+  char v17; // r13
+  __int64 v18; // rdx
+  char v19; // r13
+  __int64 v20; // rax
   __int64 UserSessionState; // rax
   HANDLE TokenHandle; // [rsp+60h] [rbp-F8h] BYREF
   HANDLE Handle; // [rsp+68h] [rbp-F0h] BYREF
-  __int128 v26; // [rsp+70h] [rbp-E8h] BYREF
-  __int128 v27; // [rsp+80h] [rbp-D8h]
-  __int128 v28; // [rsp+90h] [rbp-C8h]
-  __int64 *v29; // [rsp+A0h] [rbp-B8h]
-  void *v30; // [rsp+A8h] [rbp-B0h]
-  __int64 v31; // [rsp+B0h] [rbp-A8h]
+  __int128 v24; // [rsp+70h] [rbp-E8h] BYREF
+  __int128 v25; // [rsp+80h] [rbp-D8h]
+  __int128 v26; // [rsp+90h] [rbp-C8h]
+  __int64 *v27; // [rsp+A0h] [rbp-B8h]
+  void *v28; // [rsp+A8h] [rbp-B0h]
+  __int64 v29; // [rsp+B0h] [rbp-A8h]
   UNICODE_STRING DestinationString; // [rsp+B8h] [rbp-A0h] BYREF
-  _QWORD v33[3]; // [rsp+D0h] [rbp-88h] BYREF
-  _QWORD v34[3]; // [rsp+E8h] [rbp-70h] BYREF
-  _QWORD v35[11]; // [rsp+100h] [rbp-58h] BYREF
+  _QWORD v31[3]; // [rsp+D0h] [rbp-88h] BYREF
+  _QWORD v32[3]; // [rsp+E8h] [rbp-70h] BYREF
+  _QWORD v33[11]; // [rsp+100h] [rbp-58h] BYREF
   ULONG TokenInformationLength; // [rsp+178h] [rbp+20h] BYREF
 
   TokenHandle = 0LL;
   TokenInformationLength = 0;
+  v24 = 0LL;
+  v25 = 0LL;
   v26 = 0LL;
-  v27 = 0LL;
-  v28 = 0LL;
   DestinationString = 0LL;
   result = OpenEffectiveToken((__int64)&TokenHandle);
   if ( (int)result < 0 )
@@ -70,7 +68,7 @@ __int64 __fastcall xxxConnectService(__int64 a1, HANDLE *a2, HANDLE *a3)
     goto LABEL_18;
   }
   v4 = (__int64 *)Win32AllocPoolZInit(TokenInformationLength, 1869902677LL);
-  v29 = v4;
+  v27 = v4;
   if ( !v4 )
   {
     ZwClose(TokenHandle);
@@ -100,46 +98,46 @@ LABEL_37:
           if ( v14 )
           {
             v5 = (void *)v14;
-            v31 = v14;
+            v29 = v14;
             SecurityDescriptor = (void *)CreateSecurityDescriptor(v14, TokenInformationLength, 0LL);
-            v30 = SecurityDescriptor;
+            v28 = SecurityDescriptor;
             if ( SecurityDescriptor )
             {
               Win32RawLockedItemNoCleanup<_ACCESS_ALLOWED_ACE,0>::Win32RawLockedItemNoCleanup<_ACCESS_ALLOWED_ACE,0>(
-                v35,
+                v33,
                 (__int64)v4,
                 (__int64)Win32FreePool);
               Win32RawLockedItemNoCleanup<_ACCESS_ALLOWED_ACE,0>::Win32RawLockedItemNoCleanup<_ACCESS_ALLOWED_ACE,0>(
-                v34,
+                v32,
                 (__int64)v5,
                 (__int64)Win32FreePool);
               Win32RawLockedItemNoCleanup<_ACCESS_ALLOWED_ACE,0>::Win32RawLockedItemNoCleanup<_ACCESS_ALLOWED_ACE,0>(
-                v33,
+                v31,
                 (__int64)SecurityDescriptor,
                 (__int64)Win32FreePool);
-              LODWORD(v26) = 48;
-              *((_QWORD *)&v26 + 1) = 0LL;
-              DWORD2(v27) = 128;
-              *(_QWORD *)&v27 = a1;
-              v28 = (unsigned __int64)SecurityDescriptor;
-              Desktop = xxxCreateWindowStation((__int64)&v26, 0, 0x2000000LL, 0LL, 0, 0, 0LL, 0LL, 0, 0, -1, &Handle);
+              LODWORD(v24) = 48;
+              *((_QWORD *)&v24 + 1) = 0LL;
+              DWORD2(v25) = 128;
+              *(_QWORD *)&v25 = a1;
+              v26 = (unsigned __int64)SecurityDescriptor;
+              Desktop = xxxCreateWindowStation((__int64)&v24, 0LL, 0x2000000u, 0LL, 0, 0, 0LL, 0LL, 0, 0, -1, &Handle);
               if ( Desktop < 0 )
               {
                 *a2 = 0LL;
               }
               else
               {
-                v17 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+                v16 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                    && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
                    && WPP_GLOBAL_Control->Level >= 4u;
-                v18 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-                if ( v17 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+                v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+                if ( v16 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
                 {
-                  UserSessionState = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, v15, v16);
+                  UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v15);
                   WPP_RECORDER_AND_TRACE_SF_(
                     WPP_GLOBAL_Control->Logger,
+                    v16,
                     v17,
-                    v18,
                     *(void **)(UserSessionState + 70528),
                     4u,
                     3u,
@@ -147,12 +145,12 @@ LABEL_37:
                     &WPP_f59640b178de34a03197c9252588230b_Traceguids);
                 }
                 RtlInitUnicodeString(&DestinationString, L"Default");
-                LODWORD(v26) = 48;
-                *((_QWORD *)&v26 + 1) = Handle;
-                DWORD2(v27) = 192;
-                *(_QWORD *)&v27 = &DestinationString;
-                v28 = 0LL;
-                Desktop = xxxCreateDesktopEx((__int64)&v26, 0, 0x2000000, 0, a2, 1);
+                LODWORD(v24) = 48;
+                *((_QWORD *)&v24 + 1) = Handle;
+                DWORD2(v25) = 192;
+                *(_QWORD *)&v25 = &DestinationString;
+                v26 = 0LL;
+                Desktop = xxxCreateDesktopEx((__int64)&v24, 0, 0x2000000, 0, a2, 1);
                 if ( Desktop >= 0 )
                 {
                   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -161,15 +159,15 @@ LABEL_37:
                   {
                     v7 = 0;
                   }
-                  v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+                  v19 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
                   if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
                   {
-                    v22 = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, v19, v20);
+                    v20 = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v18);
                     WPP_RECORDER_AND_TRACE_SF_(
                       WPP_GLOBAL_Control->Logger,
                       v7,
-                      v21,
-                      *(void **)(v22 + 70528),
+                      v19,
+                      *(void **)(v20 + 70528),
                       4u,
                       3u,
                       0xBu,
@@ -183,9 +181,9 @@ LABEL_37:
                   Handle = 0LL;
                 }
               }
+              Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>::~Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>(v31);
+              Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>::~Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>(v32);
               Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>::~Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>(v33);
-              Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>::~Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>(v34);
-              Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>::~Win32RawLockedItemNoCleanup<tagINTDDEINFO,0>(v35);
               goto LABEL_18;
             }
           }

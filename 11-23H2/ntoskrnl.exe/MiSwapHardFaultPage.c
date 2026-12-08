@@ -50,7 +50,7 @@ LABEL_8:
   *a1 = updated;
   if ( v8 )
   {
-    MiWritePteShadow((__int64)a1, updated);
+    MiWritePteShadow((__int64)a1);
   }
   MiLockNestedPageAtDpcInline(a3);
   MiCopyPfnEntryEx(a3, (__int128 *)a2);

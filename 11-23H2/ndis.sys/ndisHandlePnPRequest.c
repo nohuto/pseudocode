@@ -117,40 +117,39 @@ NTSTATUS __fastcall ndisHandlePnPRequest(struct _IRP *a1, __int64 a2, __int64 a3
   unsigned int v72; // eax
   bool v73; // zf
   int v74; // eax
-  LPGUID MessageGuid; // [rsp+20h] [rbp-59h]
-  unsigned int *v76; // [rsp+28h] [rbp-51h]
-  struct _NDIS_MINIPORT_BLOCK **v77; // [rsp+30h] [rbp-49h]
+  unsigned int *v75; // [rsp+28h] [rbp-51h]
+  struct _NDIS_MINIPORT_BLOCK **v76; // [rsp+30h] [rbp-49h]
   unsigned int pNetLuidIndex; // [rsp+50h] [rbp-29h] BYREF
-  struct _NDIS_MINIPORT_BLOCK *v79; // [rsp+58h] [rbp-21h] BYREF
+  struct _NDIS_MINIPORT_BLOCK *v78; // [rsp+58h] [rbp-21h] BYREF
   PVOID P[2]; // [rsp+60h] [rbp-19h] BYREF
-  __int128 v81; // [rsp+70h] [rbp-9h] BYREF
+  __int128 v80; // [rsp+70h] [rbp-9h] BYREF
   UNICODE_STRING DestinationString; // [rsp+80h] [rbp+7h] BYREF
-  __int64 v83; // [rsp+E0h] [rbp+67h] BYREF
+  void *v82; // [rsp+E0h] [rbp+67h] BYREF
   void *Src; // [rsp+E8h] [rbp+6Fh] BYREF
-  int v85; // [rsp+F0h] [rbp+77h] BYREF
-  unsigned int v86; // [rsp+F8h] [rbp+7Fh]
+  int v84; // [rsp+F0h] [rbp+77h] BYREF
+  unsigned int v85; // [rsp+F8h] [rbp+7Fh]
 
   CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
   v5 = 0;
   v6 = 0;
   P[0] = 0LL;
-  v86 = 0;
+  v85 = 0;
   DestinationString = 0LL;
   FileObject = CurrentStackLocation->FileObject;
   active = 0;
-  v85 = 0;
+  v84 = 0;
   LODWORD(Src) = 0;
   pNetLuidIndex = 0;
   FsContext = (char *)FileObject->FsContext;
-  v79 = 0LL;
-  *(_QWORD *)&v81 = CurrentStackLocation;
+  v78 = 0LL;
+  *(_QWORD *)&v80 = CurrentStackLocation;
   if ( !FsContext )
   {
     return STATUS_NO_SUCH_FILE;
   }
   v12 = *FsContext;
   LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
-  LOBYTE(v83) = *FsContext;
+  LOBYTE(v82) = *FsContext;
   if ( (LowPart & 3) != 0 )
   {
     return STATUS_INVALID_PARAMETER;
@@ -246,10 +245,10 @@ LABEL_27:
       {
         goto LABEL_46;
       }
-      v22 = v81;
+      v22 = v80;
       v23 = (unsigned __int64)a1->AssociatedIrp.MasterIrp;
       Src = 0LL;
-      v81 = 0LL;
+      v80 = 0LL;
       v24 = *(_DWORD *)(v22 + 16);
       if ( Options >= 0x28 )
       {
@@ -276,37 +275,37 @@ LABEL_27:
               *Pool2 = *(_DWORD *)v23;
               Pool2[1] = *(_DWORD *)(v23 + 4);
               v16.MasterIrp = (_IRP *)Pool2;
-              v83 = (__int64)(Pool2 + 18);
+              v82 = Pool2 + 18;
               if ( !ndisValidateNdisVarDataDesc32InputString(
                       v23,
                       v24,
                       (unsigned __int16 *)(v23 + 16),
                       v28,
-                      (__int64)&v81) )
+                      (__int64)&v80) )
               {
                 goto LABEL_41;
               }
-              ndisMoveUnicodeStringToNdisVarDataDesc((__int64)&v81, v29, (void **)&v83, v29 + 24);
+              ndisMoveUnicodeStringToNdisVarDataDesc((__int64)&v80, v29, &v82, v29 + 24);
               if ( !ndisValidateNdisVarDataDesc32InputString(
                       v23,
                       v24,
                       (unsigned __int16 *)(v23 + 24),
                       v30,
-                      (__int64)&v81) )
+                      (__int64)&v80) )
               {
                 goto LABEL_41;
               }
-              ndisMoveUnicodeStringToNdisVarDataDesc((__int64)&v81, v29, (void **)&v83, v29 + 40);
+              ndisMoveUnicodeStringToNdisVarDataDesc((__int64)&v80, v29, &v82, v29 + 40);
               if ( !ndisValidateNdisVarDataDesc32InputString(
                       v23,
                       v24,
                       (unsigned __int16 *)(v23 + 32),
                       v31,
-                      (__int64)&v81) )
+                      (__int64)&v80) )
               {
                 goto LABEL_41;
               }
-              ndisMoveUnicodeStringToNdisVarDataDesc((__int64)&v81, v29, (void **)&v83, v29 + 56);
+              ndisMoveUnicodeStringToNdisVarDataDesc((__int64)&v80, v29, &v82, v29 + 56);
               v32 = *(_DWORD *)(v23 + 12);
               if ( !ndisValidateEmbeddedBufferBounds(
                       v23,
@@ -322,7 +321,7 @@ LABEL_27:
                 goto LABEL_41;
               }
               v33 = Src;
-              v34 = (char *)((v83 + 7) & 0xFFFFFFFFFFFFFFF8uLL);
+              v34 = (char *)(((unsigned __int64)v82 + 7) & 0xFFFFFFFFFFFFFFF8uLL);
               *(_DWORD *)(v29 + 16) = v32;
               *(_QWORD *)(v29 + 8) = &v34[-v29];
               memmove(v34, v33, v32);
@@ -510,7 +509,7 @@ LABEL_76:
     else
     {
       NdisTraceLoggingRareFeaturePath();
-      if ( !(_BYTE)v83 )
+      if ( !(_BYTE)v82 )
       {
         return STATUS_ACCESS_DENIED;
       }
@@ -523,7 +522,7 @@ LABEL_76:
 LABEL_25:
     active = -1073741789;
 LABEL_26:
-    v20 = v86;
+    v20 = v85;
     goto LABEL_27;
   }
   if ( LowPart <= 0x170808 )
@@ -590,7 +589,7 @@ LABEL_26:
               }
               v54 = *(_DWORD *)&v16.MasterIrp->AllocationProcessorNumber;
               v55 = ndisReferenceMiniportByNetLuid((union _NET_LUID_LH)v16.MasterIrp->MdlAddress, 0x6Eu);
-              v79 = v55;
+              v78 = v55;
               v56 = v55;
               if ( v55 )
               {
@@ -619,22 +618,22 @@ LABEL_26:
                 }
                 v5 = -1071448058;
               }
-              v85 = v5;
+              v84 = v5;
               v59 = _InterlockedExchange((volatile __int32 *)&ndisIdleCondition, v54);
               if ( v59 != v54 && *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
               {
-                LODWORD(v77) = v54;
-                LODWORD(v76) = v59;
+                LODWORD(v76) = v54;
+                LODWORD(v75) = v59;
                 WPP_RECORDER_SF_LL(
                   WPP_GLOBAL_Control->AutoLogContext,
                   4u,
                   0xEu,
                   0x1Au,
                   (LPGUID)&WPP_c76b8a1161053093fae3a3dbe71d858b_Traceguids,
-                  v76,
-                  v77);
+                  v75,
+                  v76);
               }
-              return v85;
+              return v84;
             }
             if ( !ndisAoAcRefMiniportForIoctl(
                     (struct _NDIS_DEVICE_OBJECT_OPEN_CONTEXT *)FsContext,
@@ -642,12 +641,12 @@ LABEL_26:
                     (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp,
                     1,
                     MPREF_AOAC_WAKE_DISABLE,
-                    &v85,
-                    &v79) )
+                    &v84,
+                    &v78) )
             {
-              return v85;
+              return v84;
             }
-            v61 = ndisAoAcEnableRemoteWake(v79, (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp, 0LL, v60);
+            v61 = ndisAoAcEnableRemoteWake(v78, (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp, 0LL, v60);
             v62 = 6;
           }
           else
@@ -658,16 +657,16 @@ LABEL_26:
                     (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp,
                     1,
                     MPREF_AOAC_WAKE_ENABLE,
-                    &v85,
-                    &v79) )
+                    &v84,
+                    &v78) )
             {
-              return v85;
+              return v84;
             }
             LOBYTE(v64) = 1;
-            v61 = ndisAoAcEnableRemoteWake(v79, (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp, v64, v65);
+            v61 = ndisAoAcEnableRemoteWake(v78, (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp, v64, v65);
             v62 = 5;
           }
-          v63 = v79;
+          v63 = v78;
           active = v61;
         }
         else
@@ -678,23 +677,23 @@ LABEL_26:
                   (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp,
                   0,
                   MPREF_AOAC_NA_RELEASE,
-                  &v85,
-                  &v79) )
+                  &v84,
+                  &v78) )
           {
-            return v85;
+            return v84;
           }
-          v66 = v79;
-          if ( (v79->Flags & 0x80u) == 0 )
+          v66 = v78;
+          if ( (v78->Flags & 0x80u) == 0 )
           {
             active = ndisNicActiveRelease(
-                       v79,
+                       v78,
                        (struct _NDIS_DEVICE_OBJECT_OPEN_CONTEXT *)FsContext,
                        (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp);
           }
           else
           {
             ndisWdfNicActiveReleaseSleepStudy(
-              v79,
+              v78,
               (struct _NDIS_DEVICE_OBJECT_OPEN_CONTEXT *)FsContext,
               (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp);
           }
@@ -710,16 +709,16 @@ LABEL_26:
                 (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp,
                 1,
                 MPREF_AOAC_NA_ACQUIRE,
-                &v85,
-                &v79) )
+                &v84,
+                &v78) )
         {
-          return v85;
+          return v84;
         }
-        v67 = v79;
-        if ( (v79->Flags & 0x80u) == 0 )
+        v67 = v78;
+        if ( (v78->Flags & 0x80u) == 0 )
         {
           active = ndisNicActiveAcquire(
-                     v79,
+                     v78,
                      (struct _NDIS_DEVICE_OBJECT_OPEN_CONTEXT *)FsContext,
                      (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp,
                      a1);
@@ -727,7 +726,7 @@ LABEL_26:
         else
         {
           ndisWdfNicActiveAcquireSleepStudy(
-            v79,
+            v78,
             (struct _NDIS_DEVICE_OBJECT_OPEN_CONTEXT *)FsContext,
             (struct _NDIS_PM_NIC_ACTIVE *)v16.MasterIrp);
         }
@@ -745,8 +744,8 @@ LABEL_26:
     {
       return STATUS_BUFFER_TOO_SMALL;
     }
-    v83 = 0LL;
-    v81 = 0LL;
+    v82 = 0LL;
+    v80 = 0LL;
     *(_OWORD *)P = 0LL;
     if ( !ndisValidateNdisOffsetAndLengthInputString(
             (__int64)a1,
@@ -755,16 +754,15 @@ LABEL_26:
       || !ndisValidateNdisOffsetAndLengthInputString(
             (__int64)a1,
             (unsigned int *)&v16.MasterIrp->MdlAddress + 1,
-            (__int64)&v81)
+            (__int64)&v80)
       || !ndisValidateNdisOffsetAndLengthInputBufferBounds(
             (__int64)a1,
             &v16.MasterIrp->Flags + 1,
-            (unsigned __int64 *)&v83) )
+            (unsigned __int64 *)&v82) )
     {
       return STATUS_INVALID_PARAMETER;
     }
-    LODWORD(MessageGuid) = v16.MasterIrp->AssociatedIrp.IrpCount;
-    return ndisPnpInvokeTdi(*(_DWORD *)v16.MasterIrp, (__int64)P, (__int64)&v81, v83, (__int64)MessageGuid);
+    return ndisPnpInvokeTdi(*(_DWORD *)v16.MasterIrp, (__int64)P, (__int64)&v80);
   }
   v68 = LowPart - 1509388;
   if ( !v68 )
@@ -821,7 +819,7 @@ LABEL_194:
         {
           return STATUS_UNKNOWN_REVISION;
         }
-        LODWORD(v83) = 0;
+        LODWORD(v82) = 0;
         v73 = LOBYTE(v16.MasterIrp->MdlAddress) == 0;
         if ( LOBYTE(v16.MasterIrp->MdlAddress) )
         {
@@ -837,11 +835,11 @@ LABEL_194:
                 !v73,
                 (wchar_t *)v16.MasterIrp,
                 Length,
-                (unsigned int *)&v83);
+                (unsigned int *)&v82);
         active = v74;
         if ( !v74 || v74 == -2147483643 )
         {
-          a1->IoStatus.Information = (unsigned int)v83;
+          a1->IoStatus.Information = (unsigned int)v82;
           if ( v74 == -2147483643 )
           {
             a1->Flags &= ~0x40u;

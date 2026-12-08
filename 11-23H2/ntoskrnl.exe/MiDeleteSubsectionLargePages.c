@@ -37,24 +37,22 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, _QWORD *a2, __int64
   _DWORD *SchedulerAssist; // r9
   int v20; // eax
   __int64 v21; // rbx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // rsi
-  __int64 v25; // rcx
-  __int64 v26; // rbx
-  struct _KPRCB *v27; // r8
+  __int64 v22; // rsi
+  __int64 v23; // rcx
+  __int64 v24; // rbx
+  struct _KPRCB *v25; // r8
   __int64 CachedResidentAvailable; // rdx
-  signed __int32 v29; // eax
-  signed __int32 v31[8]; // [rsp+0h] [rbp-88h] BYREF
-  __int64 v33; // [rsp+98h] [rbp+10h] BYREF
-  __int64 v34; // [rsp+A0h] [rbp+18h]
-  __int64 v35; // [rsp+A8h] [rbp+20h]
+  signed __int32 v27; // eax
+  signed __int32 v29[8]; // [rsp+0h] [rbp-88h] BYREF
+  __int64 v31; // [rsp+98h] [rbp+10h] BYREF
+  __int64 v32; // [rsp+A0h] [rbp+18h]
+  __int64 v33; // [rsp+A8h] [rbp+20h]
 
-  v34 = a3;
-  v33 = 0LL;
+  v32 = a3;
+  v31 = 0LL;
   v3 = 0LL;
   v4 = 0LL;
-  v35 = 0LL;
+  v33 = 0LL;
   v5 = 0LL;
   v6 = a2;
   v7 = a1;
@@ -71,7 +69,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, _QWORD *a2, __int64
           0xAAAAAAAAAAAAAAABuLL * ((__int64)(v6 + 0x44000000000LL) >> 4),
           0x200uLL,
           0,
-          1u);
+          1);
         v11 = v6 + 3072;
         if ( v6 < v6 + 3072 )
         {
@@ -87,7 +85,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, _QWORD *a2, __int64
             *v12 = v15;
             if ( v16 )
             {
-              _InterlockedOr(v31, 0);
+              _InterlockedOr(v29, 0);
               MiSetPfnTbFlushStamp((__int64)(v12 - 3), KiTbFlushTimeStamp, 1);
               MiInsertPageInFreeOrZeroedList(v8, 2);
               ++v5;
@@ -125,14 +123,14 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, _QWORD *a2, __int64
             ++v8;
           }
           while ( (unsigned __int64)(v12 - 3) < v13 );
-          v3 = v35;
+          v3 = v33;
         }
       }
       else
       {
         MiConvertSmallPageRangeToLarge(0xAAAAAAAAAAAAAAABuLL * ((__int64)(v6 + 0x44000000000LL) >> 4), 1);
-        v3 += MiFreeLargePages(*(_QWORD *)(qword_140C67488 + 8 * ((v6[5] >> 43) & 0x3FFLL)), (__int64)v6, &v33, &v33, 3);
-        v35 = v3;
+        v3 += MiFreeLargePages(*(_QWORD *)(qword_140C67488 + 8 * ((v6[5] >> 43) & 0x3FFLL)), (__int64)v6, &v31, &v31, 3);
+        v33 = v3;
         v4 += 512LL;
       }
       v6 = (_QWORD *)LeafPfnBuddy;
@@ -141,23 +139,23 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, _QWORD *a2, __int64
     v7 = a1;
   }
   v21 = 8LL * *((unsigned int *)v7 + 11);
-  MmUnlockPreChargedPagedPool(v7[1], v21);
+  MmUnlockPreChargedPagedPool(v7[1]);
   MmReturnChargesToLockPagedPool(v7[1], v21);
-  v24 = *v7;
-  v25 = *(_WORD *)(*v7 + 60) & 0x3FF;
-  v26 = *(_QWORD *)(qword_140C67488 + 8 * v25);
+  v22 = *v7;
+  v23 = *(_WORD *)(*v7 + 60) & 0x3FF;
+  v24 = *(_QWORD *)(qword_140C67488 + 8 * v23);
   if ( !v5 )
   {
     goto LABEL_35;
   }
-  MiReturnCommit(*(_QWORD *)(qword_140C67488 + 8 * v25), v5, v22, v23);
-  if ( (_UNKNOWN *)v26 != &MiSystemPartition
-    || (v27 = KeGetCurrentPrcb(),
-        CachedResidentAvailable = (int)v27->CachedResidentAvailable,
+  MiReturnCommit(*(_QWORD *)(qword_140C67488 + 8 * v23), v5);
+  if ( (_UNKNOWN *)v24 != &MiSystemPartition
+    || (v25 = KeGetCurrentPrcb(),
+        CachedResidentAvailable = (int)v25->CachedResidentAvailable,
         (_DWORD)CachedResidentAvailable == -1) )
   {
 LABEL_34:
-    _InterlockedExchangeAdd64((volatile signed __int64 *)(v26 + 17280), v5);
+    _InterlockedExchangeAdd64((volatile signed __int64 *)(v24 + 17280), v5);
     goto LABEL_35;
   }
   if ( v5 + CachedResidentAvailable > 0x100 || v5 >= 0x80000 )
@@ -165,7 +163,7 @@ LABEL_34:
 LABEL_30:
     if ( (int)CachedResidentAvailable > 192
       && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
-                                              (volatile signed __int32 *)&v27->CachedResidentAvailable,
+                                              (volatile signed __int32 *)&v25->CachedResidentAvailable,
                                               192,
                                               CachedResidentAvailable) )
     {
@@ -179,25 +177,25 @@ LABEL_30:
   }
   while ( 1 )
   {
-    v29 = _InterlockedCompareExchange(
-            (volatile signed __int32 *)&v27->CachedResidentAvailable,
+    v27 = _InterlockedCompareExchange(
+            (volatile signed __int32 *)&v25->CachedResidentAvailable,
             CachedResidentAvailable + v5,
             CachedResidentAvailable);
-    v16 = (_DWORD)CachedResidentAvailable == v29;
-    LODWORD(CachedResidentAvailable) = v29;
+    v16 = (_DWORD)CachedResidentAvailable == v27;
+    LODWORD(CachedResidentAvailable) = v27;
     if ( v16 )
     {
       break;
     }
-    if ( v29 == -1 || v5 + v29 > 0x100 )
+    if ( v27 == -1 || v5 + v27 > 0x100 )
     {
       goto LABEL_30;
     }
   }
 LABEL_35:
-  *(_QWORD *)(v24 + 120) ^= (*(_QWORD *)(v24 + 120) ^ (*(_QWORD *)(v24 + 120) - v4)) & 0xFFFFFFFFFLL;
+  *(_QWORD *)(v22 + 120) ^= (*(_QWORD *)(v22 + 120) ^ (*(_QWORD *)(v22 + 120) - v4)) & 0xFFFFFFFFFLL;
   _InterlockedExchangeAdd64(
-    (volatile signed __int64 *)(*(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v24 + 60) & 0x3FF)) + 17848LL),
+    (volatile signed __int64 *)(*(_QWORD *)(qword_140C67488 + 8LL * (*(_WORD *)(v22 + 60) & 0x3FF)) + 17848LL),
     -v4);
   return v3;
 }

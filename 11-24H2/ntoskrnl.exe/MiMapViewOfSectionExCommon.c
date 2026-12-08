@@ -90,7 +90,7 @@ LABEL_12:
                               a14);
     if ( MapExtendedParameters >= 0 )
     {
-      MapExtendedParameters = MiMapExParametersInitialize((__int64)v26, &v22, (__int64)v31);
+      MapExtendedParameters = MiMapExParametersInitialize((__int64)v26, &v22);
       if ( MapExtendedParameters >= 0 )
       {
         v29 = a11;

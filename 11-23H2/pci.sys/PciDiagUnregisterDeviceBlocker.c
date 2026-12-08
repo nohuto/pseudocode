@@ -21,6 +21,6 @@ void __fastcall PciDiagUnregisterDeviceBlocker(__int64 a1)
   KeReleaseSpinLock(v1, v3);
   if ( v4 )
   {
-    SleepstudyHelperDestroyBlocker(v4);
+    SleepstudyHelperDestroyBlocker();
   }
 }

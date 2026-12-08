@@ -41,7 +41,7 @@ __int64 __fastcall EtwpFindOrCreateGuidEntry(__int64 a1, unsigned int *a2, unsig
   v12 = (char **)(v10 + 16LL * a3);
   --CurrentThread->KernelApcDisable;
   v13 = (signed __int64 *)(v10 + 48);
-  v14 = KeAbPreAcquire(v10 + 48, 0LL, 0LL);
+  v14 = KeAbPreAcquire(v10 + 48, 0LL);
   if ( _InterlockedCompareExchange64(v13, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v13, 0, v14, (__int64)v13);
@@ -68,7 +68,7 @@ __int64 __fastcall EtwpFindOrCreateGuidEntry(__int64 a1, unsigned int *a2, unsig
     ExfReleasePushLockShared(v13);
   }
   KeAbPostRelease((ULONG_PTR)v13);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( v5 || (v5 = EtwpAddGuidEntry(a1, a2, a3)) != 0LL )
   {
     if ( a4 )

@@ -146,8 +146,8 @@ LABEL_8:
         v21 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
                 v28,
                 (__int64)L"%s%s",
-                v19,
-                L";");
+                (__int64)v19,
+                (__int64)L";");
         v5 = v21;
         if ( v21 < 0 )
         {
@@ -158,7 +158,7 @@ LABEL_8:
                 v29,
                 (__int64)L"%s%s",
                 v12,
-                L";");
+                (__int64)L";");
         v5 = v21;
         if ( v21 < 0 )
         {

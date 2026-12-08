@@ -8,14 +8,13 @@
 
 ULONG_PTR NtUserDwmLockScreenUpdates(LOGICAL LockUpdates)
 {
-  int v2; // edx
-  __int64 v3; // r8
-  ULONG_PTR v4; // rbx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
+  __int64 v2; // rdx
+  ULONG_PTR v3; // rbx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
 
   EnterCrit(0LL, 0LL);
-  v4 = DwmLockScreenUpdates(LockUpdates, v2, v3);
-  UserSessionSwitchLeaveCrit(v6, v5);
-  return v4;
+  v3 = DwmLockScreenUpdates(LockUpdates, v2);
+  UserSessionSwitchLeaveCrit(v5, v4);
+  return v3;
 }

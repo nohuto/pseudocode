@@ -248,7 +248,7 @@ LABEL_71:
     v17 = -1073741789;
     goto LABEL_85;
   }
-  if ( (unsigned int)Feature_EUSB2__private_IsEnabledDeviceUsageNoInline(v11, v10) )
+  if ( (unsigned int)Feature_EUSB2__private_IsEnabledDeviceUsageNoInline() )
   {
     if ( RtlCompareMemory(a2, &GUID_USB_CAPABILITY_CONTROLLER_EUSB2_DOUBLE_ISOCH_COMPATIBLE, 0x10uLL) == 16 )
     {

@@ -51,7 +51,7 @@ __int64 __fastcall CarReportDifPluginRuleViolation(__int64 a1, unsigned int a2, 
       }
       else
       {
-        RuleClassConfigurationEntryByRuleClassId = CarFindRuleClassConfigurationEntryByRuleClassId(a1, a1, a3, a2);
+        RuleClassConfigurationEntryByRuleClassId = CarFindRuleClassConfigurationEntryByRuleClassId(a1, a1);
         if ( !RuleClassConfigurationEntryByRuleClassId )
         {
           RuleViolationDetails = -1073741275;

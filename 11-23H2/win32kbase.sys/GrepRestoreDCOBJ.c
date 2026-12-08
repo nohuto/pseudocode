@@ -110,7 +110,7 @@ __int64 __fastcall GrepRestoreDCOBJ(struct XDCOBJ *a1, int a2)
       }
       else
       {
-        GreLockVisRgn(v8);
+        GreLockVisRgn();
       }
     }
     v9 = *(_DWORD *)(*(_QWORD *)a1 + 36LL) & 0x800;
@@ -155,7 +155,7 @@ __int64 __fastcall GrepRestoreDCOBJ(struct XDCOBJ *a1, int a2)
         DEC_SHARE_REF_CNT_LAZY_DEL_LOGFONT(*(struct HOBJ__ ***)(*(_QWORD *)a1 + 152LL));
         DEC_SHARE_REF_CNT(*(_QWORD *)(*(_QWORD *)a1 + 96LL));
       }
-      vRestoreRegion((__int64)a1, (unsigned int)(*(_DWORD *)(*(_QWORD *)a1 + 104LL) - 1));
+      vRestoreRegion((__int64)a1);
       if ( qword_1C028C750 && (int)qword_1C028C750() >= 0 && qword_1C028C758 )
       {
         qword_1C028C758(a1, (unsigned int)(*(_DWORD *)(*(_QWORD *)a1 + 104LL) - 1));
@@ -297,7 +297,7 @@ LABEL_45:
       }
       else
       {
-        GreUnlockVisRgn(v8);
+        GreUnlockVisRgn();
       }
     }
   }

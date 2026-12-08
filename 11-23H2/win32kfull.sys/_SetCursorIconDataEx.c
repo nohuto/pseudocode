@@ -52,7 +52,7 @@ char __fastcall _SetCursorIconDataEx(
   __int64 v31; // rcx
   __int64 v32; // rax
   __int64 v33; // rcx
-  __int64 v34; // rcx
+  int v34; // ecx
   int *v35; // r12
   void **v36; // r15
   __int64 v37; // rcx
@@ -89,7 +89,7 @@ char __fastcall _SetCursorIconDataEx(
   __int64 v68; // rax
   __int64 v70; // rcx
   void *v71; // [rsp+28h] [rbp-100h]
-  _DWORD *v72; // [rsp+50h] [rbp-D8h]
+  int *v72; // [rsp+50h] [rbp-D8h]
   _QWORD v73[2]; // [rsp+60h] [rbp-C8h] BYREF
   PWCH v74; // [rsp+70h] [rbp-B8h]
   __int64 v75; // [rsp+78h] [rbp-B0h]
@@ -107,7 +107,7 @@ char __fastcall _SetCursorIconDataEx(
     DpiForSystem = GetDpiForSystem();
     DpiDependentMetric = GetDpiDependentMetric(7, DpiForSystem);
   }
-  v72 = (_DWORD *)((char *)a1 + 80);
+  v72 = (int *)((char *)a1 + 80);
   v11 = (AtomicExecutionCheck *)*((unsigned int *)a1 + 20);
   LODWORD(v11) = (unsigned int)v11 & 0xFFFFF7FF;
   *((_DWORD *)a1 + 20) = (_DWORD)v11;
@@ -214,7 +214,7 @@ LABEL_21:
         return 0;
       }
     }
-    v34 = (unsigned int)(*(_DWORD *)v73[0] | *v72);
+    v34 = *(_DWORD *)v73[0] | *v72;
     *v72 = v34;
     *((_WORD *)a1 + 37) = *((_WORD *)a4 + 8);
     *((_DWORD *)a1 + 19) = DpiDependentMetric;
@@ -352,7 +352,7 @@ LABEL_101:
       }
       return 1;
     }
-    v56 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v34, v72);
+    v56 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
     if ( !ExIsResourceAcquiredSharedLite(*v56) )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);

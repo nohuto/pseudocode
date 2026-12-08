@@ -20,7 +20,7 @@ __int64 __fastcall ExpWnfLookupNameInstance(__int64 a1, unsigned __int64 a2, _EX
   _EX_RUNDOWN_REF *v8; // rbx
   unsigned __int64 v9; // rtt
 
-  v6 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v6 = KeAbPreAcquire(a1 + 48, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 48), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 48), 0, v6, a1 + 48);

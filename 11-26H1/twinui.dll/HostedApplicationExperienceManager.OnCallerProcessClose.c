@@ -23,73 +23,71 @@
 __int64 __fastcall HostedApplicationExperienceManager::OnCallerProcessClose(RTL_SRWLOCK *this, int a2)
 {
   RTL_SRWLOCK *v4; // rsi
-  __int64 *v5; // rax
-  _QWORD *v6; // rcx
-  int ***v7; // rax
-  int **v8; // r8
-  int ***v9; // rax
-  int **v10; // rbx
-  unsigned int v11; // ebx
-  __int64 v12; // rcx
-  __int64 v14[2]; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v15[2]; // [rsp+30h] [rbp-10h] BYREF
+  _QWORD *v5; // rcx
+  int ***v6; // rax
+  int **v7; // r8
+  int ***v8; // rax
+  int **v9; // rbx
+  unsigned int v10; // ebx
+  __int64 v11; // rcx
+  __int64 v13[2]; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v14[2]; // [rsp+30h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
-  RTL_SRWLOCK *v17; // [rsp+60h] [rbp+20h] BYREF
-  int **v18; // [rsp+70h] [rbp+30h] BYREF
-  __int64 v19; // [rsp+78h] [rbp+38h] BYREF
+  RTL_SRWLOCK *v16; // [rsp+60h] [rbp+20h] BYREF
+  int **v17; // [rsp+70h] [rbp+30h] BYREF
+  __int64 v18; // [rsp+78h] [rbp+38h] BYREF
 
-  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v15);
-  wil::AcquireSRWLockExclusive(&v17, this + 26);
+  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v14);
+  wil::AcquireSRWLockExclusive(&v16, this + 26);
   v4 = this + 27;
-  v5 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-         (__int64)&this[27],
-         &v19);
-  v7 = (int ***)std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-                  v6,
-                  v14,
-                  *v5);
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    (__int64)&this[27],
+    &v18);
+  v6 = (int ***)std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+                  v5,
+                  v13);
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_std::shared_ptr_HostedApplicationExperienceManager::HostedApplicationActivationContext_________lambda_d2fe8b30910e40e77afc18c5b34391b6___(
-    &v18,
-    *v7,
-    v8,
+    &v17,
+    *v6,
+    v7,
     a2);
-  v9 = (int ***)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+  v8 = (int ***)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
                   (__int64)&this[27],
-                  &v19);
-  v10 = v18;
-  if ( v18 != *v9 )
+                  &v18);
+  v9 = v17;
+  if ( v17 != *v8 )
   {
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v14);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Ptr_base<Concurrency::details::_ExceptionHolder>(v13);
     std::_Ptr_base<SplashScreen::CSplashScreenConfiguration>::_Copy_construct_from<SplashScreen::CSplashScreenConfiguration>(
-      v14,
-      v10);
-    std::shared_ptr<ViewInfoAuto>::swap(v14, v15);
-    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v14);
+      v13,
+      v9);
+    std::shared_ptr<ViewInfoAuto>::swap(v13, v14);
+    std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v13);
     std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::erase(
       (__int64)v4,
-      &v18,
-      (__int64)v10);
+      &v17,
+      (__int64)v9);
   }
-  v11 = 0;
-  if ( std::operator==<InputGlobalToolHandler>(v15) )
+  v10 = 0;
+  if ( std::operator==<InputGlobalToolHandler>(v14) )
   {
-    v11 = -2147023728;
+    v10 = -2147023728;
     wil::details::in1diag3::Return_Hr(
       retaddr,
       779LL,
       (__int64)"shell\\twinui\\applicationhost\\hostedapplicationexperiencemanager.cpp",
       (const char *)0x80070490LL);
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v17);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v16);
   }
   else
   {
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v17);
-    v12 = *(_QWORD *)(v15[0] + 40);
-    if ( v12 )
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v16);
+    v11 = *(_QWORD *)(v14[0] + 40);
+    if ( v11 )
     {
-      (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v12 + 344LL))(v12, 0LL);
+      (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v11 + 344LL))(v11, 0LL);
     }
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v15);
-  return v11;
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v14);
+  return v10;
 }

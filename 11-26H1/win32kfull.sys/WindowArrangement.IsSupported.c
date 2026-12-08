@@ -12,20 +12,16 @@
  *     IsNonImmersiveBand
  */
 
-char __fastcall WindowArrangement::IsSupported(
-        WindowArrangement *this,
-        const struct tagWND *a2,
-        __int64 a3,
-        __int64 a4)
+char __fastcall WindowArrangement::IsSupported(WindowArrangement *this, const struct tagWND *a2)
 {
-  char v5; // bl
+  char v3; // bl
 
-  v5 = 1;
-  if ( !anonymous_namespace_::TestFeature(1LL, (__int64)a2, a3, a4)
+  v3 = 1;
+  if ( !anonymous_namespace_::TestFeature(1LL, (__int64)a2)
     || !IsNonImmersiveBand((__int64)this)
     || _bittest64((const signed __int64 *)PtiCurrent() + 85, 0x20u) )
   {
     return 0;
   }
-  return v5;
+  return v3;
 }

@@ -13,19 +13,17 @@
 
 void __fastcall CursorApiRouter::RefreshRoutingState(CursorApiRouter *this)
 {
-  __int64 v2; // r8
-  __int64 v3; // r9
-  __int64 v4; // [rsp+20h] [rbp-18h] BYREF
-  int v5; // [rsp+28h] [rbp-10h]
+  __int64 v2; // [rsp+20h] [rbp-18h] BYREF
+  int v3; // [rsp+28h] [rbp-10h]
 
   if ( (unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
   {
-    v4 = 0LL;
-    v5 = 0;
+    v2 = 0LL;
+    v3 = 0;
     W32AcquirePushLockExclusiveEx((PULONG_PTR)this + 6, 0);
-    CursorApiRouter::UpdateRoutingState(this, (struct CursorApiRouter::RoutingStateChange *)&v4, v2, v3);
+    CursorApiRouter::UpdateRoutingState(this, (struct CursorApiRouter::RoutingStateChange *)&v2);
     W32ReleasePushLockExclusiveEx((CursorApiRouter *)((char *)this + 48), 0);
-    CursorApiRouter::ApplyRoutingStateChange((__int64)this, (unsigned int *)&v4, 2);
+    CursorApiRouter::ApplyRoutingStateChange((__int64)this, (unsigned int *)&v2, 2);
   }
   else
   {

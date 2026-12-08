@@ -70,7 +70,7 @@ __int64 __fastcall SmProcessCompressionReadStatsRequest(char *Destination, SIZE_
   }
   if ( v15 )
   {
-    v8 = PsReferencePartitionByHandle(v15, 1u, a4, 'RQmS', &v13);
+    v8 = PsReferencePartitionByHandle(v15, 1, a4, 'RQmS', &v13);
     if ( v8 < 0 )
     {
       goto LABEL_27;

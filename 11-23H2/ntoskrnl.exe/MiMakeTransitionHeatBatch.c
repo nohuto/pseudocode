@@ -57,7 +57,6 @@ __int64 __fastcall MiMakeTransitionHeatBatch(_QWORD *a1, __int64 a2, unsigned __
       PrototypePteBoundaries = MiGetPrototypePteBoundaries(v6, &v30);
       if ( PrototypePteBoundaries )
       {
-        v15 = v30;
         v12 = v6 & 0xFFFFFFFFFFFFF000uLL;
         v18 = PrototypePteBoundaries + 8 * v30;
         v16 = (v6 & 0xFFFFFFFFFFFFF000uLL) + 4088;
@@ -70,7 +69,7 @@ __int64 __fastcall MiMakeTransitionHeatBatch(_QWORD *a1, __int64 a2, unsigned __
           v16 = v18 - 8;
         }
 LABEL_19:
-        TransitionPageHeatList = MiGetTransitionPageHeatList(v15);
+        TransitionPageHeatList = MiGetTransitionPageHeatList();
         v7 = (__int64)TransitionPageHeatList;
         if ( TransitionPageHeatList )
         {

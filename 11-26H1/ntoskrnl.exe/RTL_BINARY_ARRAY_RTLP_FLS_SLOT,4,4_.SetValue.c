@@ -22,7 +22,7 @@ __int64 __fastcall RTL_BINARY_ARRAY<RTLP_FLS_SLOT,4,4>::SetValue(__int64 a1, uns
   v9 = *(_OWORD **)(a1 + 8 * v8);
   if ( !v9 )
   {
-    v9 = RTL_BINARY_ARRAY<RTLP_FLS_SLOT,4,4>::ChunkAllocate(a1, v8, 0LL, a1);
+    v9 = RTL_BINARY_ARRAY<RTLP_FLS_SLOT,4,4>::ChunkAllocate(a1, v8);
     if ( !v9 )
     {
       return 3221225495LL;

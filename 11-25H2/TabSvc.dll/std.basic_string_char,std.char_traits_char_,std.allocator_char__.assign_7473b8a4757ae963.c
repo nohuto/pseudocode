@@ -52,7 +52,7 @@ LABEL_27:
   }
   if ( v8 == -1LL )
   {
-    std::string::_Xlen((__int64)a1);
+    std::string::_Xlen();
   }
   if ( (unsigned __int64)a1[3] >= v8 )
   {

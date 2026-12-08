@@ -1462,7 +1462,7 @@ LABEL_315:
                     {
                       if ( (v55 & 2) != 0 )
                       {
-                        NtfsReleasePagingRefCount(v156, *(_QWORD *)(*(_QWORD *)(FsContext + 176) + 104LL), v75);
+                        NtfsReleasePagingRefCount(v156, *(_QWORD *)(*(_QWORD *)(FsContext + 176) + 104LL));
                       }
                       else
                       {

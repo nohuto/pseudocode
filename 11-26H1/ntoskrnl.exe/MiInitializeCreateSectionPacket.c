@@ -161,12 +161,12 @@ LABEL_12:
   {
     return 3221225485LL;
   }
-  result = PsReferencePartitionByHandle(a9, 2u, a11, 'pCMM', &v28);
+  result = PsReferencePartitionByHandle(a9, 2, a11, 'pCMM', &v28);
   if ( (int)result >= 0 )
   {
     if ( *v28 == &MiSystemPartition )
     {
-      PsDereferencePartition((__int64)v28, 1883458893LL);
+      PsDereferencePartition((__int64)v28);
     }
     else
     {

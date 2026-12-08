@@ -146,15 +146,7 @@ void VIDMM_GLOBAL::ReadConfiguration(void)
   {
     _InterlockedAdd(&dword_1C00768A0, 1u);
     WdLogSingleEntry1(6LL, 47LL);
-    DxgkLogInternalTriageEvent(
-      v16,
-      262145LL,
-      v17,
-      (__int64)L"Couldn't allocate buffer to query system memory size",
-      47LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v16, 262145LL, v17);
     v1 = 0x20000000LL;
   }
   qword_1C0076290 = v1;

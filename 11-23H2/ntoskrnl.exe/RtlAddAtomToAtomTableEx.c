@@ -62,7 +62,7 @@ __int64 __fastcall RtlAddAtomToAtomTableEx(__int64 a1, const WCHAR *a2, USHORT *
     }
     if ( *a2 )
     {
-      v8 = RtlpHashStringToAtom(a1, (unsigned __int64)a2, 0LL, (__int64 *)&v22, &Size, &v20, (unsigned __int64 *)&v21);
+      v8 = RtlpHashStringToAtom(a1, (unsigned __int64)a2, 0, (__int64 *)&v22, &Size, &v20, (unsigned __int64 *)&v21);
       v18 = v8;
       if ( v8 < 0 )
       {

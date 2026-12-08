@@ -23,9 +23,7 @@ __int64 __fastcall OOBEExperienceManager::v_OnSubscribeToServices(
   _BYTE v9[112]; // [rsp+28h] [rbp-90h] BYREF
   __int64 v10; // [rsp+98h] [rbp-20h]
 
-  wistd::function_void___cdecl_unsigned_short_const___unsigned___int64__::function_void___cdecl_unsigned_short_const___unsigned___int64____lambda_4c5c73e35d5656749a20c40f00e0f557__void_(
-    (__int64)v9,
-    0LL);
+  wistd::function_void___cdecl_unsigned_short_const___unsigned___int64__::function_void___cdecl_unsigned_short_const___unsigned___int64____lambda_4c5c73e35d5656749a20c40f00e0f557__void_((__int64)v9);
   wnf_array_subscription = wil::details::make_wnf_array_subscription_state<unsigned short>(
                              v3,
                              (__int64)v9,

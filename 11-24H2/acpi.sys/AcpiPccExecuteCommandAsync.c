@@ -90,7 +90,7 @@ __int64 __fastcall AcpiPccExecuteCommandAsync(__int64 a1, char a2, __int64 a3, _
         {
           KeStallExecutionProcessor((v11 + 5) / 0xA);
         }
-        AcpiPccRingDoorbell(0LL, a1, 0LL, 0LL);
+        AcpiPccRingDoorbell(0LL, a1);
       }
       else
       {

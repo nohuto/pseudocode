@@ -19,338 +19,328 @@ void __fastcall InputTraceLogging::Delivery::GetMessageW(
         struct tagBWND *a4,
         bool a5)
 {
-  __int64 v7; // r8
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  const char *v11; // r14
-  const wchar_t *v12; // rax
-  __int64 v13; // rax
-  DWORD v14; // r12d
-  const wchar_t *v15; // r13
+  __int64 v8; // rcx
+  const char *v9; // r14
+  const wchar_t *v10; // rax
+  __int64 v11; // rax
+  DWORD v12; // r12d
+  const wchar_t *v13; // r13
   unsigned int ThreadId; // eax
-  PETHREAD *v17; // rcx
-  DWORD v18; // r15d
-  int v19; // ebx
-  char v20; // dl
-  int v21; // ecx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  int v24; // r10d
-  __int64 v25; // r11
-  char v26; // dl
-  __int64 v27; // r8
-  __int64 v28; // r9
-  int v29; // r10d
-  __int64 v30; // r11
-  unsigned __int8 *v31; // rdx
-  const char *v32; // rcx
-  const wchar_t *v33; // rdx
-  const wchar_t *v34; // rcx
-  const char *v35; // rcx
+  PETHREAD *v15; // rcx
+  DWORD v16; // r15d
+  int v17; // ebx
+  char v18; // dl
+  int v19; // ecx
+  __int64 v20; // r8
+  __int64 v21; // r9
+  int v22; // r10d
+  __int64 v23; // r11
+  char v24; // dl
+  __int64 v25; // r8
+  __int64 v26; // r9
+  int v27; // r10d
+  __int64 v28; // r11
+  unsigned __int8 *v29; // rdx
+  const char *v30; // rcx
+  const wchar_t *v31; // rdx
+  const wchar_t *v32; // rcx
+  const char *v33; // rcx
   const char *hwnd; // rcx
-  const wchar_t *v37; // rcx
-  int v38; // [rsp+B0h] [rbp-80h] BYREF
-  int v39; // [rsp+B4h] [rbp-7Ch] BYREF
-  DWORD v40; // [rsp+B8h] [rbp-78h] BYREF
+  const wchar_t *v35; // rcx
+  int v36; // [rsp+B0h] [rbp-80h] BYREF
+  int v37; // [rsp+B4h] [rbp-7Ch] BYREF
+  DWORD v38; // [rsp+B8h] [rbp-78h] BYREF
   DWORD time; // [rsp+BCh] [rbp-74h] BYREF
-  int v42; // [rsp+C0h] [rbp-70h] BYREF
-  int v43; // [rsp+C4h] [rbp-6Ch] BYREF
-  const wchar_t *v44; // [rsp+C8h] [rbp-68h] BYREF
-  LPARAM v45; // [rsp+D0h] [rbp-60h] BYREF
-  const char *v46; // [rsp+D8h] [rbp-58h] BYREF
+  int v40; // [rsp+C0h] [rbp-70h] BYREF
+  int v41; // [rsp+C4h] [rbp-6Ch] BYREF
+  const wchar_t *v42; // [rsp+C8h] [rbp-68h] BYREF
+  LPARAM v43; // [rsp+D0h] [rbp-60h] BYREF
+  const char *v44; // [rsp+D8h] [rbp-58h] BYREF
   const wchar_t *lParam; // [rsp+E0h] [rbp-50h] BYREF
   const wchar_t *wParam; // [rsp+E8h] [rbp-48h] BYREF
-  const char *v49; // [rsp+F0h] [rbp-40h] BYREF
-  const char *v50; // [rsp+F8h] [rbp-38h] BYREF
-  const wchar_t *v51; // [rsp+100h] [rbp-30h] BYREF
-  const char *v52; // [rsp+108h] [rbp-28h] BYREF
-  int v53; // [rsp+110h] [rbp-20h] BYREF
-  const wchar_t *v54; // [rsp+118h] [rbp-18h] BYREF
-  struct tagBWND *v55; // [rsp+168h] [rbp+38h] BYREF
+  const char *v47; // [rsp+F0h] [rbp-40h] BYREF
+  const char *v48; // [rsp+F8h] [rbp-38h] BYREF
+  const wchar_t *v49; // [rsp+100h] [rbp-30h] BYREF
+  const char *v50; // [rsp+108h] [rbp-28h] BYREF
+  int v51; // [rsp+110h] [rbp-20h] BYREF
+  const wchar_t *v52; // [rsp+118h] [rbp-18h] BYREF
+  struct tagBWND *v53; // [rsp+168h] [rbp+38h] BYREF
 
-  v55 = a4;
-  v7 = (unsigned int)dword_1403B0AC0;
-  if ( !dword_1403B0AC0 )
-  {
-    return;
-  }
-  v9 = qword_1403B0AD0;
-  if ( (qword_1403B0AD0 & 0x10) == 0 || (qword_1403B0AD8 & 0x10) != qword_1403B0AD8 )
+  v53 = a4;
+  if ( !dword_1403B0AC0 || (qword_1403B0AD0 & 0x10) == 0 || (qword_1403B0AD8 & 0x10) != qword_1403B0AD8 )
   {
     return;
   }
   if ( a3 )
   {
-    v10 = *((_QWORD *)a3 + 2);
-    v11 = *(const char **)(*((_QWORD *)a3 + 17) + 104LL);
+    v8 = *((_QWORD *)a3 + 2);
+    v9 = *(const char **)(*((_QWORD *)a3 + 17) + 104LL);
     if ( *(_DWORD *)(*((_QWORD *)a3 + 5) + 184LL) )
     {
-      v12 = (const wchar_t *)*((_QWORD *)a3 + 23);
+      v10 = (const wchar_t *)*((_QWORD *)a3 + 23);
     }
     else
     {
-      v12 = &pszFormat;
+      v10 = &pszFormat;
     }
-    v44 = v12;
-    v13 = *(_QWORD *)(v10 + 456);
-    v14 = *(_DWORD *)(v13 + 56);
-    v15 = (const wchar_t *)(v13 + 968);
-    ThreadId = (unsigned int)PsGetThreadId(*(PETHREAD *)v10);
-    v17 = (PETHREAD *)*((_QWORD *)a3 + 33);
-    v18 = ThreadId;
-    if ( v17 )
+    v42 = v10;
+    v11 = *(_QWORD *)(v8 + 456);
+    v12 = *(_DWORD *)(v11 + 56);
+    v13 = (const wchar_t *)(v11 + 968);
+    ThreadId = (unsigned int)PsGetThreadId(*(PETHREAD *)v8);
+    v15 = (PETHREAD *)*((_QWORD *)a3 + 33);
+    v16 = ThreadId;
+    if ( v15 )
     {
-      PsGetThreadId(*v17);
+      PsGetThreadId(*v15);
     }
-    v19 = *((_DWORD *)a3 + 65);
-    v9 = qword_1403B0AD0;
-    v7 = (unsigned int)dword_1403B0AC0;
+    v17 = *((_DWORD *)a3 + 65);
   }
   else
   {
-    v19 = 0;
-    v44 = 0LL;
-    v18 = 0;
-    v14 = 0;
-    v15 = 0LL;
-    v11 = 0LL;
+    v17 = 0;
+    v42 = 0LL;
+    v16 = 0;
+    v12 = 0;
+    v13 = 0LL;
+    v9 = 0LL;
   }
-  if ( IsPointerInputMessage(a1->message, v9, v7) )
+  if ( IsPointerInputMessage(a1->message) )
   {
-    LOWORD(v55) = a1->wParam;
-    if ( (_WORD)v55 == 1 )
+    LOWORD(v53) = a1->wParam;
+    if ( (_WORD)v53 == 1 )
     {
-      if ( (unsigned int)v22 > 4 && (v20 & 0x10) != 0 && (v25 & 0x10) == v25 )
+      if ( (unsigned int)v20 > 4 && (v18 & 0x10) != 0 && (v23 & 0x10) == v23 )
       {
         hwnd = (const char *)a1->hwnd;
-        v39 = a5;
-        v40 = WORD1(a1->wParam);
-        v46 = (const char *)*((_QWORD *)a2 + 58);
+        v37 = a5;
+        v38 = WORD1(a1->wParam);
+        v44 = (const char *)*((_QWORD *)a2 + 58);
         time = a1->time;
         lParam = (const wchar_t *)a1->lParam;
         wParam = (const wchar_t *)a1->wParam;
-        v45 = (LPARAM)hwnd;
-        v49 = hwnd;
-        v50 = v11;
-        LODWORD(v55) = v19;
-        v53 = v24;
-        LODWORD(v54) = v18;
-        v38 = v14;
-        v51 = v15;
-        v42 = v23;
-        v43 = v23;
+        v43 = (LPARAM)hwnd;
+        v47 = hwnd;
+        v48 = v9;
+        LODWORD(v53) = v17;
+        v51 = v22;
+        LODWORD(v52) = v16;
+        v36 = v12;
+        v49 = v13;
+        v40 = v21;
+        v41 = v21;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
           (__int64)&dword_1403B0AC0,
           byte_140379EB7,
-          v22,
-          v23,
-          (__int64)&v43,
-          (__int64)&v42,
-          (__int64)&v49,
+          v20,
+          v21,
+          (__int64)&v41,
+          (__int64)&v40,
+          (__int64)&v47,
           (__int64)&wParam,
           (__int64)&lParam,
           (__int64)&time,
-          (__int64)&v46,
-          (__int64)&v40,
-          (__int64)&v39,
-          (__int64)&v45,
-          &v51,
+          (__int64)&v44,
           (__int64)&v38,
-          (__int64)&v54,
+          (__int64)&v37,
+          (__int64)&v43,
+          &v49,
+          (__int64)&v36,
+          (__int64)&v52,
+          (__int64)&v51,
           (__int64)&v53,
-          (__int64)&v55,
-          &v44,
-          &v50);
+          &v42,
+          &v48);
       }
     }
-    else if ( (unsigned int)v22 > 4 && (v20 & 0x10) != 0 && (v25 & 0x10) == v25 )
+    else if ( (unsigned int)v20 > 4 && (v18 & 0x10) != 0 && (v23 & 0x10) == v23 )
     {
-      v35 = (const char *)a1->hwnd;
-      wParam = v44;
-      v39 = a5;
-      v38 = WORD1(a1->wParam);
-      v45 = *((_QWORD *)a2 + 58);
-      LODWORD(v54) = a1->time;
-      v51 = (const wchar_t *)a1->lParam;
-      v50 = (const char *)a1->wParam;
-      v46 = v35;
-      v52 = v35;
-      v49 = v11;
-      v43 = v19;
-      v42 = v24;
-      time = v18;
-      v40 = v14;
-      lParam = v15;
-      v53 = v23;
-      LODWORD(v44) = v23;
+      v33 = (const char *)a1->hwnd;
+      wParam = v42;
+      v37 = a5;
+      v36 = WORD1(a1->wParam);
+      v43 = *((_QWORD *)a2 + 58);
+      LODWORD(v52) = a1->time;
+      v49 = (const wchar_t *)a1->lParam;
+      v48 = (const char *)a1->wParam;
+      v44 = v33;
+      v50 = v33;
+      v47 = v9;
+      v41 = v17;
+      v40 = v22;
+      time = v16;
+      v38 = v12;
+      lParam = v13;
+      v51 = v21;
+      LODWORD(v42) = v21;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<2>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
         (__int64)&dword_1403B0AC0,
         byte_14037A0AB,
-        v22,
-        v23,
-        (__int64)&v55,
-        (__int64)&v44,
+        v20,
+        v21,
         (__int64)&v53,
-        (__int64)&v52,
-        (__int64)&v50,
-        (__int64)&v51,
-        (__int64)&v54,
-        (__int64)&v45,
-        (__int64)&v38,
-        (__int64)&v39,
-        (__int64)&v46,
-        &lParam,
-        (__int64)&v40,
-        (__int64)&time,
         (__int64)&v42,
+        (__int64)&v51,
+        (__int64)&v50,
+        (__int64)&v48,
+        (__int64)&v49,
+        (__int64)&v52,
         (__int64)&v43,
+        (__int64)&v36,
+        (__int64)&v37,
+        (__int64)&v44,
+        &lParam,
+        (__int64)&v38,
+        (__int64)&time,
+        (__int64)&v40,
+        (__int64)&v41,
         &wParam,
-        &v49);
+        &v47);
     }
   }
-  else if ( InputTraceLogging::IsMouseInputMessage(v21) )
+  else if ( InputTraceLogging::IsMouseInputMessage(v19) )
   {
-    if ( (unsigned int)v27 > 4 && (v26 & 0x10) != 0 && (v30 & 0x10) == v30 )
+    if ( (unsigned int)v25 > 4 && (v24 & 0x10) != 0 && (v28 & 0x10) == v28 )
     {
-      v31 = (unsigned __int8 *)&unk_140379FB7;
+      v29 = (unsigned __int8 *)&unk_140379FB7;
 LABEL_24:
-      v32 = (const char *)a1->hwnd;
-      v49 = (const char *)v44;
+      v30 = (const char *)a1->hwnd;
+      v47 = (const char *)v42;
       time = a5;
-      v46 = (const char *)*((_QWORD *)a2 + 58);
-      v40 = a1->time;
-      v45 = a1->lParam;
-      v51 = (const wchar_t *)a1->wParam;
-      v38 = v28;
-      v39 = v28;
-      v50 = v32;
-      lParam = (const wchar_t *)v32;
-      wParam = v15;
-      v42 = v14;
-      v43 = v18;
-      LODWORD(v44) = v29;
-      LODWORD(v55) = v19;
-      v52 = v11;
+      v44 = (const char *)*((_QWORD *)a2 + 58);
+      v38 = a1->time;
+      v43 = a1->lParam;
+      v49 = (const wchar_t *)a1->wParam;
+      v36 = v26;
+      v37 = v26;
+      v48 = v30;
+      lParam = (const wchar_t *)v30;
+      wParam = v13;
+      v40 = v12;
+      v41 = v16;
+      LODWORD(v42) = v27;
+      LODWORD(v53) = v17;
+      v50 = v9;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
         (__int64)&dword_1403B0AC0,
-        v31,
-        v27,
-        v28,
+        v29,
+        v25,
+        v26,
+        (__int64)&v36,
+        (__int64)&v37,
+        (__int64)&v48,
+        (__int64)&v49,
+        (__int64)&v43,
         (__int64)&v38,
-        (__int64)&v39,
-        (__int64)&v50,
-        (__int64)&v51,
-        (__int64)&v45,
-        (__int64)&v40,
-        (__int64)&v46,
+        (__int64)&v44,
         (__int64)&time,
         (__int64)&lParam,
         &wParam,
+        (__int64)&v40,
+        (__int64)&v41,
         (__int64)&v42,
-        (__int64)&v43,
-        (__int64)&v44,
-        (__int64)&v55,
-        (const wchar_t **)&v49,
-        &v52);
+        (__int64)&v53,
+        (const wchar_t **)&v47,
+        &v50);
     }
   }
   else
   {
-    if ( (unsigned int)v28 >= 0x100 )
+    if ( (unsigned int)v26 >= 0x100 )
     {
-      if ( (unsigned int)v28 <= 0x109 )
+      if ( (unsigned int)v26 <= 0x109 )
       {
-        if ( (unsigned int)v27 > 4 && (v26 & 0x10) != 0 && (v30 & 0x10) == v30 )
+        if ( (unsigned int)v25 > 4 && (v24 & 0x10) != 0 && (v28 & 0x10) == v28 )
         {
-          v37 = (const wchar_t *)a1->hwnd;
-          v49 = (const char *)v44;
+          v35 = (const wchar_t *)a1->hwnd;
+          v47 = (const char *)v42;
           time = a5;
-          v46 = (const char *)*((_QWORD *)a2 + 58);
-          v40 = a1->time;
-          lParam = v37;
-          v45 = (LPARAM)v37;
-          v52 = v11;
-          LODWORD(v55) = v19;
-          LODWORD(v44) = v29;
-          v43 = v18;
-          v42 = v14;
-          wParam = v15;
-          v39 = v28;
-          v38 = v28;
+          v44 = (const char *)*((_QWORD *)a2 + 58);
+          v38 = a1->time;
+          lParam = v35;
+          v43 = (LPARAM)v35;
+          v50 = v9;
+          LODWORD(v53) = v17;
+          LODWORD(v42) = v27;
+          v41 = v16;
+          v40 = v12;
+          wParam = v13;
+          v37 = v26;
+          v36 = v26;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
             (__int64)&dword_1403B0AC0,
             byte_14037A2BA,
-            v27,
-            v28,
+            v25,
+            v26,
+            (__int64)&v36,
+            (__int64)&v37,
+            (__int64)&v43,
             (__int64)&v38,
-            (__int64)&v39,
-            (__int64)&v45,
-            (__int64)&v40,
-            (__int64)&v46,
+            (__int64)&v44,
             (__int64)&time,
             (__int64)&lParam,
             &wParam,
+            (__int64)&v40,
+            (__int64)&v41,
             (__int64)&v42,
-            (__int64)&v43,
-            (__int64)&v44,
-            (__int64)&v55,
-            (const wchar_t **)&v49,
-            &v52);
+            (__int64)&v53,
+            (const wchar_t **)&v47,
+            &v50);
         }
         return;
       }
     }
-    else if ( (_DWORD)v28 == 255 )
+    else if ( (_DWORD)v26 == 255 )
     {
-      if ( (unsigned int)v27 > 4 && (v26 & 0x10) != 0 && (v30 & 0x10) == v30 )
+      if ( (unsigned int)v25 > 4 && (v24 & 0x10) != 0 && (v28 & 0x10) == v28 )
       {
-        v33 = (const wchar_t *)a1->hwnd;
-        v34 = (const wchar_t *)a1->lParam;
-        v49 = (const char *)v44;
+        v31 = (const wchar_t *)a1->hwnd;
+        v32 = (const wchar_t *)a1->lParam;
+        v47 = (const char *)v42;
         time = a5;
-        v46 = (const char *)*((_QWORD *)a2 + 58);
-        v40 = a1->time;
-        v50 = (const char *)a1->wParam;
-        lParam = v33;
-        v45 = (LPARAM)v34;
-        v51 = v34;
-        v54 = v33;
-        v52 = v11;
-        LODWORD(v55) = v19;
-        LODWORD(v44) = v29;
-        v43 = v18;
-        v42 = v14;
-        wParam = v15;
-        v39 = 255;
-        v38 = 255;
+        v44 = (const char *)*((_QWORD *)a2 + 58);
+        v38 = a1->time;
+        v48 = (const char *)a1->wParam;
+        lParam = v31;
+        v43 = (LPARAM)v32;
+        v49 = v32;
+        v52 = v31;
+        v50 = v9;
+        LODWORD(v53) = v17;
+        LODWORD(v42) = v27;
+        v41 = v16;
+        v40 = v12;
+        wParam = v13;
+        v37 = 255;
+        v36 = 255;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapSz<char>>(
           (__int64)&dword_1403B0AC0,
           byte_14037A1BA,
-          v27,
-          v28,
+          v25,
+          v26,
+          (__int64)&v36,
+          (__int64)&v37,
+          (__int64)&v52,
+          (__int64)&v48,
+          (__int64)&v49,
           (__int64)&v38,
-          (__int64)&v39,
-          (__int64)&v54,
-          (__int64)&v50,
-          (__int64)&v51,
-          (__int64)&v40,
-          (__int64)&v45,
-          (__int64)&v46,
+          (__int64)&v43,
+          (__int64)&v44,
           (__int64)&time,
           (__int64)&lParam,
           &wParam,
+          (__int64)&v40,
+          (__int64)&v41,
           (__int64)&v42,
-          (__int64)&v43,
-          (__int64)&v44,
-          (__int64)&v55,
-          (const wchar_t **)&v49,
-          &v52);
+          (__int64)&v53,
+          (const wchar_t **)&v47,
+          &v50);
       }
       return;
     }
-    if ( ((_DWORD)v28 == 571 || (_DWORD)v28 == 572) && (unsigned int)v27 > 4 && (v26 & 0x10) != 0 && (v30 & 0x10) == v30 )
+    if ( ((_DWORD)v26 == 571 || (_DWORD)v26 == 572) && (unsigned int)v25 > 4 && (v24 & 0x10) != 0 && (v28 & 0x10) == v28 )
     {
-      v31 = (unsigned __int8 *)&unk_14037A3A1;
+      v29 = (unsigned __int8 *)&unk_14037A3A1;
       goto LABEL_24;
     }
   }

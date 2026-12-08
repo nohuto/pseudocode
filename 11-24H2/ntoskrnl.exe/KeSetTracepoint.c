@@ -200,7 +200,7 @@ LABEL_43:
   {
 LABEL_54:
     v26 = v9;
-    v27 = KeAbPreAcquire((__int64)&KiTpStateLock, 0LL, 0LL);
+    v27 = KeAbPreAcquire((__int64)&KiTpStateLock, 0LL);
     v28 = v27;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&KiTpStateLock, 0LL) )
     {

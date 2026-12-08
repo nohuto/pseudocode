@@ -29,28 +29,25 @@ __int64 MiInitializeCacheFlushing()
   unsigned __int8 CurrentIrql; // si
   __int64 v5; // r12
   __int64 v6; // r15
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  unsigned int v10; // eax
-  SIZE_T v11; // r13
+  unsigned int v7; // eax
+  SIZE_T v8; // r13
   PVOID Pool; // r15
-  LARGE_INTEGER v13; // r14
-  LARGE_INTEGER v14; // rbx
-  LARGE_INTEGER v15; // rax
-  LARGE_INTEGER v16; // rcx
+  LARGE_INTEGER v10; // r14
+  LARGE_INTEGER v11; // rbx
+  LARGE_INTEGER v12; // rax
+  LARGE_INTEGER v13; // rcx
   _DWORD *SchedulerAssist; // r9
-  int v18; // edx
-  unsigned __int8 v19; // al
+  int v15; // edx
+  unsigned __int8 v16; // al
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v21; // r8
-  int v22; // eax
-  bool v23; // zf
-  signed __int32 v24[8]; // [rsp+0h] [rbp-70h] BYREF
-  LARGE_INTEGER v25; // [rsp+20h] [rbp-50h] BYREF
-  unsigned __int64 v26; // [rsp+28h] [rbp-48h] BYREF
-  int v27; // [rsp+30h] [rbp-40h] BYREF
-  int v28; // [rsp+34h] [rbp-3Ch] BYREF
+  _DWORD *v18; // r8
+  int v19; // eax
+  bool v20; // zf
+  signed __int32 v21[8]; // [rsp+0h] [rbp-70h] BYREF
+  LARGE_INTEGER v22; // [rsp+20h] [rbp-50h] BYREF
+  unsigned __int64 v23; // [rsp+28h] [rbp-48h] BYREF
+  int v24; // [rsp+30h] [rbp-40h] BYREF
+  int v25; // [rsp+34h] [rbp-3Ch] BYREF
   LARGE_INTEGER PerformanceFrequency; // [rsp+38h] [rbp-38h] BYREF
   _OWORD SystemInformation[2]; // [rsp+40h] [rbp-30h] BYREF
 
@@ -64,8 +61,8 @@ __int64 MiInitializeCacheFlushing()
   v1 = result;
   if ( result != -1 )
   {
-    v26 = 0LL;
-    v25.QuadPart = 0LL;
+    v23 = 0LL;
+    v22.QuadPart = 0LL;
     v2 = 48 * result - 0x220000000000LL;
     MiFinalizePageAttribute(v2, 1, 0);
     CurrentIrql = KeGetCurrentIrql();
@@ -77,103 +74,103 @@ __int64 MiInitializeCacheFlushing()
       SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
       if ( CurrentIrql == 2 )
       {
-        v18 = 4;
+        v15 = 4;
       }
       else
       {
         v3 = (unsigned int)CurrentIrql + 1;
-        v18 = (-1LL << (CurrentIrql + 1)) & 4;
+        v15 = (-1LL << (CurrentIrql + 1)) & 4;
       }
-      SchedulerAssist[5] |= v18;
+      SchedulerAssist[5] |= v15;
     }
     do
     {
       MiZeroPhysicalPage(v3, v1, 0, 0);
-      v27 = 0;
+      v24 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v27);
+          KeYieldProcessorEx(&v24);
         }
         while ( *(__int64 *)(v2 + 24) < 0 );
       }
       *(_BYTE *)(v2 + 34) &= 0x3Fu;
       _InterlockedAnd64((volatile signed __int64 *)(v2 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      MiFlushCacheForAttributeChange(v1, 1LL, 0, &v26);
-      v28 = 0;
+      MiFlushCacheForAttributeChange(v1, 1LL, 0, &v23);
+      v25 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 24), 0x3FuLL) )
       {
         do
         {
-          KeYieldProcessorEx(&v28);
+          KeYieldProcessorEx(&v25);
         }
         while ( *(__int64 *)(v2 + 24) < 0 );
       }
       *(_BYTE *)(v2 + 34) = *(_BYTE *)(v2 + 34) & 0x3F | 0x40;
       _InterlockedAnd64((volatile signed __int64 *)(v2 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      MiFlushEntireTbDueToAttributeChange(v8, v7, v9);
+      MiFlushEntireTbDueToAttributeChange();
       --v6;
     }
     while ( v6 );
-    v26 >>= 2;
-    if ( v26 )
+    v23 >>= 2;
+    if ( v23 )
     {
-      v10 = dword_140C65B98;
+      v7 = dword_140C65B98;
       if ( !dword_140C65B98 )
       {
-        v10 = 256;
+        v7 = 256;
       }
-      v11 = 3 * (v10 >> 2);
-      Pool = MiAllocatePool(64LL, v11, 0x20206D4Du);
+      v8 = 3 * (v7 >> 2);
+      Pool = MiAllocatePool(64LL, v8, 0x20206D4Du);
       if ( Pool )
       {
-        v13 = v25;
+        v10 = v22;
         do
         {
-          memset(Pool, 0, v11);
+          memset(Pool, 0, v8);
           PerformanceFrequency.QuadPart = 0LL;
-          v14 = KeQueryPerformanceCounter(&PerformanceFrequency);
+          v11 = KeQueryPerformanceCounter(&PerformanceFrequency);
           if ( PerformanceFrequency.QuadPart != 10000000 )
           {
-            v14.QuadPart = 10000000 * v14.QuadPart / PerformanceFrequency.QuadPart;
+            v11.QuadPart = 10000000 * v11.QuadPart / PerformanceFrequency.QuadPart;
           }
-          _InterlockedOr(v24, 0);
+          _InterlockedOr(v21, 0);
           ++dword_140C65BC4;
           KeInvalidateAllCaches();
-          _InterlockedOr(v24, 0);
-          v25.QuadPart = 0LL;
-          v15 = KeQueryPerformanceCounter(&v25);
-          if ( v25.QuadPart != 10000000 )
+          _InterlockedOr(v21, 0);
+          v22.QuadPart = 0LL;
+          v12 = KeQueryPerformanceCounter(&v22);
+          if ( v22.QuadPart != 10000000 )
           {
-            v15.QuadPart = 10000000 * v15.QuadPart / v25.QuadPart;
+            v12.QuadPart = 10000000 * v12.QuadPart / v22.QuadPart;
           }
-          _InterlockedOr(v24, 0);
-          v16 = v14;
-          if ( v15.QuadPart >= (unsigned __int64)v14.QuadPart )
+          _InterlockedOr(v21, 0);
+          v13 = v11;
+          if ( v12.QuadPart >= (unsigned __int64)v11.QuadPart )
           {
-            v16 = v15;
+            v13 = v12;
           }
-          v13.QuadPart += v16.QuadPart - v14.QuadPart;
+          v10.QuadPart += v13.QuadPart - v11.QuadPart;
           --v5;
         }
         while ( v5 );
         ExFreePoolWithTag(Pool, 0);
-        dword_140C65BCC = (v13.QuadPart & 0xFFFFFFFFFFFFFFFEuLL) / v26;
+        dword_140C65BCC = (v10.QuadPart & 0xFFFFFFFFFFFFFFFEuLL) / v23;
         LOBYTE(v5) = 2;
       }
     }
     if ( (_DWORD)KiIrqlFlags )
     {
-      v19 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v19 <= 0xFu && CurrentIrql <= 0xFu && v19 >= (unsigned __int8)v5 )
+      v16 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v16 <= 0xFu && CurrentIrql <= 0xFu && v16 >= (unsigned __int8)v5 )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        v21 = CurrentPrcb->SchedulerAssist;
-        v22 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-        v23 = (v22 & v21[5]) == 0;
-        v21[5] &= v22;
-        if ( v23 )
+        v18 = CurrentPrcb->SchedulerAssist;
+        v19 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+        v20 = (v19 & v18[5]) == 0;
+        v18[5] &= v19;
+        if ( v20 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

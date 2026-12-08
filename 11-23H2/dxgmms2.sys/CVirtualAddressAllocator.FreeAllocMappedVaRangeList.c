@@ -255,15 +255,7 @@ LABEL_43:
         if ( this != (CVirtualAddressAllocator *)-56LL && *((struct _KTHREAD **)this + 8) == KeGetCurrentThread() )
         {
           WdLogSingleEntry1(1LL, 1453LL);
-          DxgkLogInternalTriageEvent(
-            v25,
-            262146LL,
-            v26,
-            (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-            1453LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v25, 262146LL, v26);
         }
         KeEnterCriticalRegion();
         if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)this + 7, 0) )

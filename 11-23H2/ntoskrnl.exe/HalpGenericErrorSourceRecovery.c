@@ -16,7 +16,7 @@ __int64 __fastcall HalpGenericErrorSourceRecovery(__int64 a1, _DWORD *a2)
   _DWORD *v7; // rdi
   __int64 v8; // rcx
   unsigned __int64 v9; // r8
-  __int64 v10; // rdx
+  __int64 *v10; // rdx
   __int64 *v11; // rcx
   unsigned int v12; // eax
   __int64 v13; // rcx
@@ -74,13 +74,13 @@ LABEL_18:
     }
     v8 = *v2;
     v9 = v8 + (unsigned int)*(v7 - 3);
-    v10 = v8 + a1;
+    v10 = (__int64 *)(v8 + a1);
     v11 = 0LL;
     if ( *(unsigned int *)(a1 + 20) >= v9 )
     {
-      v11 = (__int64 *)v10;
+      v11 = v10;
     }
-    v12 = HalpGhesMemoryErrorHandler(v11, v10);
+    v12 = HalpGhesMemoryErrorHandler(v11);
 LABEL_14:
     v5 = v12;
     goto LABEL_16;

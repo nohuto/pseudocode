@@ -18,7 +18,7 @@ bool __fastcall ShouldGenerateMipMessage(struct tagTHREADINFO *a1, const struct 
   result = 0;
   if ( a2 )
   {
-    if ( !*((_QWORD *)a1 + 82) && IsMiPEnabledForThread((__int64)a1, a2, a3) )
+    if ( !*((_QWORD *)a1 + 82) && IsMiPEnabledForThread((__int64)a1) )
     {
       v5 = *(_DWORD *)(v3 + 100);
       if ( (v5 & 0x20) == 0 && (v5 & 0x8000000) == 0 && (IsMiPEnabledForWindow(v4) || v7) )

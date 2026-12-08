@@ -83,7 +83,7 @@ NTSTATUS NtProtectVirtualMemory(
   }
   else
   {
-    ProtectionMask = MiMakeProtectionMask(v5 & 0xFF807FF, BaseAddress, BaseAddress, v6);
+    ProtectionMask = MiMakeProtectionMask(v5 & 0xFF807FF);
     if ( ProtectionMask == -1 )
     {
       return STATUS_INVALID_PAGE_PROTECTION;

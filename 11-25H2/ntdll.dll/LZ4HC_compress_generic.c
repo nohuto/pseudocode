@@ -10,13 +10,20 @@
  *     memset$thunk$772440563353939046
  */
 
-__int64 __fastcall LZ4HC_compress_generic(__int64 a1, __m128i *a2, __int8 *a3, int *a4, int a5, __int64 a6, int a7)
+__int64 __fastcall LZ4HC_compress_generic(
+        __int64 a1,
+        const __m128i *a2,
+        __int8 *a3,
+        int *a4,
+        int a5,
+        __int64 a6,
+        int a7)
 {
   unsigned int v7; // ebx
   int *v8; // r12
   unsigned __int64 v10; // r15
   __int64 v11; // r10
-  __m128i *v12; // r8
+  const __m128i *v12; // r8
   const __m128i *v13; // r11
   __int64 v14; // rdx
   __int8 *v15; // rdi
@@ -933,7 +940,7 @@ LABEL_138:
       if ( v19 < 4 )
       {
         v13 = v442;
-        v12 = (__m128i *)((char *)v31 + 1);
+        v12 = (const __m128i *)((char *)v31 + 1);
         v441 = v12;
         goto LABEL_641;
       }
@@ -2897,7 +2904,7 @@ LABEL_640:
       v442 = v377;
       v13 = v377;
       v441 = v377;
-      v12 = (__m128i *)v377;
+      v12 = v377;
 LABEL_641:
       if ( (unsigned __int64)v12 > v472 )
       {

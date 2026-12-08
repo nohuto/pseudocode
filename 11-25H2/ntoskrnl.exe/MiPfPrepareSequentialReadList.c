@@ -63,7 +63,7 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
   __int64 v20; // rbx
   volatile signed __int64 *v21; // r9
   _SLIST_ENTRY *v22; // r8
-  _QWORD *v23; // rdx
+  unsigned __int64 v23; // rdx
   _QWORD *v24; // r8
   unsigned __int64 v25; // r9
   __int64 v26; // r15
@@ -82,13 +82,13 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
   unsigned int *v40; // r10
   unsigned int v41; // esi
   unsigned int v42; // eax
-  unsigned __int64 v43; // r8
-  unsigned __int64 v44; // rbx
-  __int64 v45; // r8
-  __int64 *v46; // r9
-  unsigned __int64 **v47; // rax
+  _QWORD *v43; // rdx
+  unsigned __int64 v44; // r8
+  unsigned __int64 v45; // rbx
+  __int64 v46; // r8
+  __int64 *v47; // r9
+  unsigned __int64 **v48; // rax
   __int64 PteAddress; // rax
-  __int64 v49; // rax
   __int64 v50; // rdx
   unsigned __int64 v51; // r12
   _QWORD *v52; // rbx
@@ -113,7 +113,7 @@ __int64 __fastcall MiPfPrepareSequentialReadList(
   unsigned int *v72; // [rsp+A8h] [rbp-58h]
   _QWORD *v73; // [rsp+B0h] [rbp-50h]
   unsigned __int64 *v74; // [rsp+B8h] [rbp-48h]
-  _QWORD *v75; // [rsp+C0h] [rbp-40h]
+  unsigned __int64 v75; // [rsp+C0h] [rbp-40h]
   PVOID P; // [rsp+C8h] [rbp-38h]
   unsigned int v77; // [rsp+D0h] [rbp-30h]
   unsigned __int64 v78; // [rsp+D8h] [rbp-28h] BYREF
@@ -254,7 +254,7 @@ LABEL_94:
     }
     if ( (unsigned __int64)v35 < v79 )
     {
-      v23 = v73;
+      v43 = v73;
       goto LABEL_36;
     }
     if ( v35 )
@@ -341,20 +341,20 @@ LABEL_90:
     {
       v80 = 0LL;
     }
-    v23 = v73;
+    v43 = v73;
     v40 = v72;
     if ( v73 )
     {
       HIDWORD(v65) = HIDWORD(v57);
-      v43 = v59;
+      v44 = v59;
       v74 = (unsigned __int64 *)v59;
       LODWORD(v65) = v57 ^ (*(_DWORD *)(v81 + 12) ^ v57) & 0x1FF | 0x200;
       v36 = v65;
 LABEL_37:
-      v44 = *v35;
+      v45 = *v35;
       if ( (*v35 & 1) == 0 )
       {
-        if ( (v44 & 0x400) != 0 )
+        if ( (v45 & 0x400) != 0 )
         {
           if ( (*(_BYTE *)(a2 + 62) & 0xC) == 4 )
           {
@@ -372,38 +372,38 @@ LABEL_37:
           }
           else
           {
-            if ( v23 )
+            if ( v43 )
             {
               v74 = v35;
-              v36 += (__int64)((__int64)v35 - v43) >> 3 << 12;
-              *v23++ = v36;
-              v73 = v23;
+              v36 += (__int64)((__int64)v35 - v44) >> 3 << 12;
+              *v43 = v36;
+              v73 = v43 + 1;
             }
 LABEL_42:
-            v45 = (__int64)v35;
-            v46 = (__int64 *)v82;
-            v47 = v82;
+            v46 = (__int64)v35;
+            v47 = (__int64 *)v82;
+            v48 = v82;
             if ( v66 )
             {
-              v47 = v66;
+              v48 = v66;
             }
-            v66 = v47;
+            v66 = v48;
             *v82 = v35;
             if ( v40 != v33
-              || (PteAddress = MiGetPteAddress((unsigned __int64)v84, v23, v35),
-                  v49 = MiGetPteAddress((unsigned __int64)v35, PteAddress),
-                  v50 != v49) )
+              || (MiGetPteAddress((unsigned __int64)v84),
+                  PteAddress = MiGetPteAddress((unsigned __int64)v35),
+                  v50 != PteAddress) )
             {
-              v45 |= 2uLL;
+              v46 |= 2uLL;
               v72 = v33;
-              *v46 = v45;
+              *v47 = v46;
             }
             v84 = v35;
             if ( v35 == v80 )
             {
-              *v46 = v45 | 1;
+              *v47 = v46 | 1;
             }
-            v82 = (unsigned __int64 **)(v46 + 1);
+            v82 = (unsigned __int64 **)(v47 + 1);
             if ( !MiObtainFaultCharges(ControlAreaPartition, 1uLL, 1) )
             {
               v15 = v68;
@@ -422,7 +422,7 @@ LABEL_8:
               }
               if ( v15 )
               {
-                v18 = (__int64)v75;
+                v18 = v75;
                 if ( !v75 )
                 {
                   goto LABEL_15;
@@ -473,7 +473,7 @@ LABEL_15:
               }
               goto LABEL_17;
             }
-            if ( (unsigned int)MiUseSlabAllocator((__int64)ControlAreaPartition, v33, v44, v41, &v70)
+            if ( (unsigned int)MiUseSlabAllocator((__int64)ControlAreaPartition, v33, v45, v41, &v70)
               && (v55 = v70, v70 <= 4) )
             {
               NextPageColor = MiGetNextPageColor((__int64)&v90);
@@ -496,11 +496,11 @@ LABEL_97:
             }
             else
             {
-              if ( (unsigned __int64)v75 > AvailablePagesExcludeSlists + 160 )
+              if ( v75 > AvailablePagesExcludeSlists + 160 )
               {
                 goto LABEL_97;
               }
-              v75 = (_QWORD *)((char *)v75 + 1);
+              ++v75;
             }
             ++v68;
           }
@@ -508,7 +508,7 @@ LABEL_53:
           v37 = a2;
           goto LABEL_54;
         }
-        if ( (v44 & 0x800) == 0 )
+        if ( (v45 & 0x800) == 0 )
         {
           if ( (unsigned int)IS_PTE_NOT_DEMAND_ZERO(*v35) )
           {
@@ -521,13 +521,13 @@ LABEL_53:
       goto LABEL_53;
     }
 LABEL_36:
-    v43 = (unsigned __int64)v74;
+    v44 = (unsigned __int64)v74;
     goto LABEL_37;
   }
   v23 = v75;
   if ( v75 )
   {
-    MiReturnFaultCharges((__int64)ControlAreaPartition, (unsigned __int64)v75, 1LL);
+    MiReturnFaultCharges((__int64)ControlAreaPartition, v75, 1LL);
   }
 LABEL_17:
   v27 = P;
@@ -535,7 +535,7 @@ LABEL_17:
   {
     if ( *((_DWORD *)P + 1) )
     {
-      MiIssuePageHeatList(P, (unsigned __int64)v23, v24, v25);
+      MiIssuePageHeatList(P, v23, v24, v25);
     }
     ExFreePoolWithTag(v27, 0);
   }

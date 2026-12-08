@@ -10,141 +10,139 @@
 FILETIME **__fastcall std::_Partition_by_median_guess_unchecked_winrt::com_ptr_IApplicationView_____lambda_6875e63b3d0ecbbc887d662ab41e20e0___(
         FILETIME **a1,
         FILETIME *a2,
-        char *a3,
-        __int64 a4)
+        char *a3)
 {
-  FILETIME *v7; // rbx
-  FILETIME v8; // rcx
-  FILETIME *v9; // rdi
-  FILETIME *v10; // rdx
+  FILETIME *v6; // rbx
+  FILETIME v7; // rcx
+  FILETIME *v8; // rdi
+  FILETIME *v9; // rdx
+  FILETIME *v10; // rsi
   FILETIME *v11; // rsi
-  FILETIME *v12; // rsi
-  FILETIME *v13; // r14
-  bool v14; // zf
-  FILETIME *v15; // r15
+  FILETIME *v12; // r14
+  bool v13; // zf
+  FILETIME *v14; // r15
+  FILETIME v15; // rcx
   FILETIME v16; // rcx
-  FILETIME v17; // rcx
   FILETIME **result; // rax
 
-  v7 = &a2[(a3 - (char *)a2) >> 4];
+  v6 = &a2[(a3 - (char *)a2) >> 4];
   std::_Guess_median_unchecked_winrt::com_ptr_IApplicationView_____lambda_6875e63b3d0ecbbc887d662ab41e20e0___(
     a2,
-    v7,
-    (FILETIME *)a3 - 1,
-    a4);
-  v9 = v7 + 1;
-  if ( a2 < v7 )
+    v6,
+    (FILETIME *)a3 - 1);
+  v8 = v6 + 1;
+  if ( a2 < v6 )
   {
-    v10 = v7;
+    v9 = v6;
     do
     {
-      v11 = v7 - 1;
-      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v8, &v10[-1], v7) )
+      v10 = v6 - 1;
+      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, &v9[-1], v6) )
       {
         break;
       }
-      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v8, v7, &v7[-1]) )
+      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, v6, &v6[-1]) )
       {
         break;
       }
-      --v7;
-      v10 = v11;
+      --v6;
+      v9 = v10;
     }
-    while ( a2 < v11 );
+    while ( a2 < v10 );
   }
-  while ( v9 < (FILETIME *)a3
-       && !lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v8, v9, v7)
-       && !lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v8, v7, v9) )
+  while ( v8 < (FILETIME *)a3
+       && !lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, v8, v6)
+       && !lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, v6, v8) )
   {
-    ++v9;
+    ++v8;
   }
-  v12 = v9;
-  v13 = v7;
+  v11 = v8;
+  v12 = v6;
   while ( 1 )
   {
-    while ( v12 < (FILETIME *)a3 )
+    while ( v11 < (FILETIME *)a3 )
     {
-      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v8, v7, v12) )
+      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, v6, v11) )
       {
         goto LABEL_17;
       }
-      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v8, v12, v7) )
+      if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, v11, v6) )
       {
         break;
       }
-      if ( v9 != v12 )
+      if ( v8 != v11 )
       {
-        v8 = *v9;
-        *v9 = *v12;
-        *v12 = v8;
+        v7 = *v8;
+        *v8 = *v11;
+        *v11 = v7;
       }
-      ++v9;
+      ++v8;
 LABEL_17:
-      ++v12;
+      ++v11;
     }
-    v14 = v13 == a2;
-    if ( v13 > a2 )
+    v13 = v12 == a2;
+    if ( v12 > a2 )
     {
-      v15 = v13 - 1;
+      v14 = v12 - 1;
       do
       {
-        if ( !lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v8, v15, v7) )
+        if ( !lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, v14, v6) )
         {
-          if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v8, v7, v15) )
+          if ( lambda_6875e63b3d0ecbbc887d662ab41e20e0_::operator()(v7, v6, v14) )
           {
             break;
           }
-          if ( --v7 != v15 )
+          if ( --v6 != v14 )
           {
-            v8 = *v7;
-            *v7 = *v15;
-            *v15 = v8;
+            v7 = *v6;
+            *v6 = *v14;
+            *v14 = v7;
           }
         }
-        --v13;
-        --v15;
+        --v12;
+        --v14;
       }
-      while ( a2 < v13 );
-      v14 = v13 == a2;
+      while ( a2 < v12 );
+      v13 = v12 == a2;
     }
-    if ( v14 )
+    if ( v13 )
     {
       break;
     }
-    --v13;
-    if ( v12 != (FILETIME *)a3 )
+    --v12;
+    if ( v11 != (FILETIME *)a3 )
     {
-      v8 = *v12;
-      *v12 = *v13;
-      *v13 = v8;
+      v7 = *v11;
+      *v11 = *v12;
+      *v12 = v7;
       goto LABEL_17;
     }
-    if ( v13 != --v7 )
+    if ( v12 != --v6 )
     {
-      v17 = *v13;
-      *v13 = *v7;
-      *v7 = v17;
+      v16 = *v12;
+      *v12 = *v6;
+      *v6 = v16;
     }
-    v8 = *v7;
-    *v7 = *--v9;
-    *v9 = v8;
+    v7 = *v6;
+    *v6 = *--v8;
+    *v8 = v7;
   }
-  if ( v12 != (FILETIME *)a3 )
+  if ( v11 != (FILETIME *)a3 )
   {
-    if ( v9 != v12 )
+    if ( v8 != v11 )
     {
-      v16 = *v7;
-      *v7 = *v9;
-      *v9 = v16;
+      v15 = *v6;
+      *v6 = *v8;
+      *v8 = v15;
     }
-    v8 = *v7;
-    ++v9;
-    *v7++ = *v12;
-    *v12 = v8;
+    v7 = *v6;
+    ++v8;
+    *v6++ = *v11;
+    *v11 = v7;
     goto LABEL_17;
   }
   result = a1;
-  *a1 = v7;
-  a1[1] = v9;
+  *a1 = v6;
+  a1[1] = v8;
   return result;
 }

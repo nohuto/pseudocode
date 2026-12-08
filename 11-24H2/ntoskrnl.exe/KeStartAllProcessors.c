@@ -79,57 +79,56 @@ __int64 KeStartAllProcessors()
   __int64 v17; // rdx
   __int64 v18; // r8
   __int64 v19; // r9
-  __int64 v20; // r9
   int started; // eax
-  __int64 v22; // rax
-  _OWORD *v23; // rcx
-  __int128 v24; // xmm1
-  SIZE_T v25; // rdx
-  MEMORY_CACHING_TYPE v26; // r8d
-  __int64 v27; // r8
-  __int64 v28; // rdx
-  _OWORD *v29; // rbx
-  _OWORD *v30; // rax
-  __int64 v31; // rdx
-  _OWORD *v32; // rcx
-  __int64 v33; // rax
-  __int128 v34; // xmm1
-  __int128 v35; // xmm0
-  int v36; // ebx
+  __int64 v21; // rax
+  _OWORD *v22; // rcx
+  __int128 v23; // xmm1
+  SIZE_T v24; // rdx
+  MEMORY_CACHING_TYPE v25; // r8d
+  __int64 v26; // r8
+  unsigned int v27; // edx
+  _OWORD *v28; // rbx
+  _OWORD *v29; // rax
+  __int64 v30; // rdx
+  _OWORD *v31; // rcx
+  __int64 v32; // rax
+  __int128 v33; // xmm1
+  __int128 v34; // xmm0
+  int v35; // ebx
   struct _KPRCB *CurrentPrcb; // rax
-  char v38; // dl
-  __int64 v39; // rcx
+  char v37; // dl
+  __int64 v38; // rcx
   unsigned int i; // ebx
-  int v41; // eax
-  __int64 v42; // rcx
-  int v44; // [rsp+38h] [rbp-D0h] BYREF
-  ULONG_PTR v45; // [rsp+3Ch] [rbp-CCh] BYREF
-  unsigned int v46; // [rsp+44h] [rbp-C4h] BYREF
-  unsigned int v47; // [rsp+48h] [rbp-C0h] BYREF
-  unsigned int v48; // [rsp+4Ch] [rbp-BCh] BYREF
-  __int64 v49; // [rsp+50h] [rbp-B8h] BYREF
-  __int64 v50; // [rsp+58h] [rbp-B0h] BYREF
-  _QWORD v51[3]; // [rsp+60h] [rbp-A8h] BYREF
-  _QWORD v52[2]; // [rsp+78h] [rbp-90h] BYREF
-  int v53; // [rsp+88h] [rbp-80h]
-  int v54; // [rsp+8Ch] [rbp-7Ch]
-  unsigned int v55; // [rsp+90h] [rbp-78h]
-  int v56; // [rsp+94h] [rbp-74h]
-  unsigned int v57; // [rsp+9Ch] [rbp-6Ch]
-  unsigned int v58; // [rsp+A0h] [rbp-68h]
-  __int128 v59; // [rsp+168h] [rbp+60h] BYREF
-  __int64 v60; // [rsp+178h] [rbp+70h]
+  int v40; // eax
+  __int64 v41; // rcx
+  int v43; // [rsp+38h] [rbp-D0h] BYREF
+  ULONG_PTR v44; // [rsp+3Ch] [rbp-CCh] BYREF
+  unsigned int v45; // [rsp+44h] [rbp-C4h] BYREF
+  unsigned int v46; // [rsp+48h] [rbp-C0h] BYREF
+  unsigned int v47; // [rsp+4Ch] [rbp-BCh] BYREF
+  __int64 v48; // [rsp+50h] [rbp-B8h] BYREF
+  __int64 v49; // [rsp+58h] [rbp-B0h] BYREF
+  _QWORD v50[3]; // [rsp+60h] [rbp-A8h] BYREF
+  _QWORD v51[2]; // [rsp+78h] [rbp-90h] BYREF
+  int v52; // [rsp+88h] [rbp-80h]
+  int v53; // [rsp+8Ch] [rbp-7Ch]
+  unsigned int v54; // [rsp+90h] [rbp-78h]
+  int v55; // [rsp+94h] [rbp-74h]
+  unsigned int v56; // [rsp+9Ch] [rbp-6Ch]
+  unsigned int v57; // [rsp+A0h] [rbp-68h]
+  __int128 v58; // [rsp+168h] [rbp+60h] BYREF
+  __int64 v59; // [rsp+178h] [rbp+70h]
   ULONG_PTR BugCheckParameter1[184]; // [rsp+188h] [rbp+80h] BYREF
 
   v0 = 0;
-  HIDWORD(v52[0]) = 0;
-  memset_0(v52, 0, 0xE4uLL);
-  v49 = 0LL;
+  HIDWORD(v51[0]) = 0;
+  memset_0(v51, 0, 0xE4uLL);
+  v48 = 0LL;
+  v45 = 0;
+  LOWORD(v43) = 0;
+  v44 = 0LL;
   v46 = 0;
-  LOWORD(v44) = 0;
-  v45 = 0LL;
   v47 = 0;
-  v48 = 0;
   if ( (int)KiCompleteBootProcessorContextInitialization() < 0 )
   {
     goto LABEL_70;
@@ -150,14 +149,14 @@ __int64 KeStartAllProcessors()
   }
   KiBarrierWait = 1;
   memset_0(BugCheckParameter1, 0, sizeof(BugCheckParameter1));
-  KiComputeEstimatedMaximumProcessors((unsigned int *)&v49, (unsigned int *)&v45 + 1, &v46);
-  v4 = v46;
-  if ( (int)KiAllocateProcessorLookupStructures(v46) < 0 )
+  KiComputeEstimatedMaximumProcessors((unsigned int *)&v48, (unsigned int *)&v44 + 1, &v45);
+  v4 = v45;
+  if ( (int)KiAllocateProcessorLookupStructures(v45) < 0 )
   {
     goto LABEL_70;
   }
   KeMaximumProcessors = v4;
-  v5 = KiMaximumGroups == 1 ? HIDWORD(v45) : (unsigned __int16)KiMaximumGroups << 6;
+  v5 = KiMaximumGroups == 1 ? HIDWORD(v44) : (unsigned __int16)KiMaximumGroups << 6;
   v6 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 32 * v5, '  eK');
   if ( !v6 )
   {
@@ -169,56 +168,56 @@ __int64 KeStartAllProcessors()
   KiCpuSetData = (__int64)&v6[v7 + v7];
   LODWORD(KiCpuSetAffinitySize) = 8 * v5;
   KiCreateCpuSetForProcessor(KiProcessorBlock[0]);
-  v8 = KiComputeProcessorDataSize(SHIDWORD(v45), &v47, &v48);
-  v51[0] = v47;
-  v51[1] = v48;
+  v8 = KiComputeProcessorDataSize(SHIDWORD(v44), &v46, &v47);
+  v50[0] = v46;
+  v50[1] = v47;
   v9 = v8;
-  if ( (int)HvlStartBootLogicalProcessors(v48) < 0 )
+  if ( (int)HvlStartBootLogicalProcessors(v47) < 0 )
   {
     goto LABEL_70;
   }
   v10 = 0;
   v11 = 0;
-  while ( v10 < 0x7FF && (unsigned int)KeNumberProcessors_0 < (unsigned int)v49 )
+  while ( v10 < 0x7FF && (unsigned int)KeNumberProcessors_0 < (unsigned int)v48 )
   {
-    LODWORD(v45) = -1;
-    LOWORD(v44) = -1;
-    if ( !(unsigned int)KiQueryProcessorNode(++v10, (int *)&v45, (unsigned __int16 *)&v44) )
+    LODWORD(v44) = -1;
+    LOWORD(v43) = -1;
+    if ( !(unsigned int)KiQueryProcessorNode(++v10, (int *)&v44, (unsigned __int16 *)&v43) )
     {
       ++v11;
-      memset_0(v52, 0, 0xE8uLL);
-      if ( !ExCreatePoolTagTable(v11, v44) )
+      memset_0(v51, 0, 0xE8uLL);
+      if ( !ExCreatePoolTagTable(v11, v43) )
       {
         goto LABEL_70;
       }
-      IndependentPages = MmAllocateIndependentPagesEx(v9, (unsigned __int16)v44, (__int64)v51, 2u);
+      IndependentPages = MmAllocateIndependentPagesEx(v9, (unsigned __int16)v43, (__int64)v50, 2u);
       if ( !IndependentPages )
       {
         goto LABEL_70;
       }
-      v52[1] = IndependentPages;
-      v56 = HIDWORD(v45);
+      v51[1] = IndependentPages;
+      v55 = HIDWORD(v44);
+      v56 = v46;
       v57 = v47;
-      v58 = v48;
-      v53 = v9;
-      v54 = (unsigned __int16)v44;
-      v55 = v11;
-      if ( (int)KiAllocateProcessorStateInitializationParameters((__int64)v52, (unsigned __int16)v44) < 0 )
+      v52 = v9;
+      v53 = (unsigned __int16)v43;
+      v54 = v11;
+      if ( (int)KiAllocateProcessorStateInitializationParameters((__int64)v51, (unsigned __int16)v43) < 0 )
       {
         goto LABEL_70;
       }
-      v13 = KeNodeBlock[(unsigned __int16)v44];
-      v14 = KiInitializeProcessorState(BugCheckParameter1, (_QWORD *)KeLoaderBlock_0, (__int64)v52);
+      v13 = KeNodeBlock[(unsigned __int16)v43];
+      v14 = KiInitializeProcessorState(BugCheckParameter1, (_QWORD *)KeLoaderBlock_0, (__int64)v51);
       v15 = v14;
       if ( !v14 )
       {
         goto LABEL_70;
       }
-      v16 = (_OWORD *)KeNodeBlock[(unsigned __int16)v44];
+      v16 = (_OWORD *)KeNodeBlock[(unsigned __int16)v43];
       KiRcuProcessorInitialize(v14, 1);
-      if ( (unsigned int)HvlInitializeProcessor(v15, v11, v45)
+      if ( (unsigned int)HvlInitializeProcessor(v15, v11, v44)
         || !(unsigned int)MmInitializeProcessor(v15)
-        || (int)KiInitializePrcbContext(v15, (unsigned __int16)v44) < 0
+        || (int)KiInitializePrcbContext(v15, (unsigned __int16)v43) < 0
         || (int)KeInitializeTimerTable(v15) < 0
         || (int)EtwInitializeProcessor(v15) < 0
         || (int)KiAllocatePrcbThreads((_QWORD *)v15, v17, v18, v19) < 0
@@ -230,61 +229,61 @@ __int64 KeStartAllProcessors()
       {
         goto LABEL_70;
       }
-      started = HalStartNextProcessor(BugCheckParameter1, v11, (unsigned int)v45, v20);
+      started = HalStartNextProcessor(BugCheckParameter1, v11, v44);
       if ( started == 3 )
       {
-        KeBugCheckEx(0x1DFu, (ULONG_PTR)BugCheckParameter1, 3uLL, v11, (unsigned int)v45);
+        KeBugCheckEx(0x1DFu, (ULONG_PTR)BugCheckParameter1, 3uLL, v11, (unsigned int)v44);
       }
       if ( started != 4 )
       {
-        v22 = 6LL;
-        v23 = (_OWORD *)v13;
+        v21 = 6LL;
+        v22 = (_OWORD *)v13;
         do
         {
-          *v23 = *v16;
-          v23[1] = v16[1];
-          v23[2] = v16[2];
-          v23[3] = v16[3];
-          v23[4] = v16[4];
-          v23[5] = v16[5];
-          v23[6] = v16[6];
-          v23 += 8;
-          v24 = v16[7];
+          *v22 = *v16;
+          v22[1] = v16[1];
+          v22[2] = v16[2];
+          v22[3] = v16[3];
+          v22[4] = v16[4];
+          v22[5] = v16[5];
+          v22[6] = v16[6];
+          v22 += 8;
+          v23 = v16[7];
           v16 += 8;
-          *(v23 - 1) = v24;
-          --v22;
+          *(v22 - 1) = v23;
+          --v21;
         }
-        while ( v22 );
-        *v23 = *v16;
-        v23[1] = v16[1];
-        v23[2] = v16[2];
-        *((_QWORD *)v23 + 6) = *((_QWORD *)v16 + 6);
-        KeNodeBlock[(unsigned __int16)v44] = v13;
+        while ( v21 );
+        *v22 = *v16;
+        v22[1] = v16[1];
+        v22[2] = v16[2];
+        *((_QWORD *)v22 + 6) = *((_QWORD *)v16 + 6);
+        KeNodeBlock[(unsigned __int16)v43] = v13;
         KiRcuProcessorInitialize(v15, 0);
         KiFreeForceParkingData(v15);
         KiFreeIdleSearchStructures(v15);
         KiFreeStaticRescheduleContext(v15);
         KiFreeLocalSharedReadyQueue(v15);
         KiFreePrcbThreads(v15);
-        HvlDeleteProcessor((struct _KPRCB *)v15, v25, v26);
+        HvlDeleteProcessor((struct _KPRCB *)v15, v24, v25);
         MmDeleteProcessor(v15);
         EtwDeleteProcessor(v15);
         ExDeletePoolTagTable(v11);
-        KiUnshadowProcessorAllocation(v15, (__int64)BugCheckParameter1, v52);
+        KiUnshadowProcessorAllocation(v15, (__int64)BugCheckParameter1, v51);
         v0 = 0;
-        v27 = *(unsigned __int8 *)(v15 + 209);
-        v28 = *(unsigned __int8 *)(v15 + 208);
+        v26 = *(unsigned __int8 *)(v15 + 209);
+        v27 = *(unsigned __int8 *)(v15 + 208);
         *((_DWORD *)KiGlobalState + *(unsigned int *)(v15 + 36)) = 0;
-        *((_DWORD *)qword_140F23818 + 64 * (unsigned __int64)(unsigned int)v28 + v27) = 0;
+        *((_DWORD *)qword_140F23818 + 64 * (unsigned __int64)v27 + v26) = 0;
         *(_QWORD *)(v15 + 192) = 0LL;
-        KiFreeProcessorStateInitializationParameters((__int64)v52, v28, v27);
+        KiFreeProcessorStateInitializationParameters((__int64)v51);
         break;
       }
       v0 = 0;
-      HIDWORD(v49) = 0;
+      HIDWORD(v48) = 0;
       while ( *(_QWORD *)(KeLoaderBlock_0 + 136) )
       {
-        KeYieldProcessorEx((_DWORD *)&v49 + 1);
+        KeYieldProcessorEx((_DWORD *)&v48 + 1);
       }
       KiConfigureProcessorBlock(v15);
       KiUpdateProcessorCount(v11, *(unsigned __int8 *)(v15 + 208));
@@ -292,16 +291,16 @@ __int64 KeStartAllProcessors()
   }
   if ( (unsigned __int16)KeNumberNodes <= 1u )
   {
-    v50 = 0LL;
-    v36 = 0;
+    v49 = 0LL;
+    v35 = 0;
+    v58 = 0LL;
     v59 = 0LL;
-    v60 = 0LL;
-    KeInitializeSchedulerSubNodeEnumerationContext(&v59, KeNodeBlock[0]);
-    while ( !(unsigned int)KeEnumerateNextSchedulerSubNodeInNode(&v59, &v50) )
+    KeInitializeSchedulerSubNodeEnumerationContext(&v58, KeNodeBlock[0]);
+    while ( !(unsigned int)KeEnumerateNextSchedulerSubNodeInNode(&v58, &v49) )
     {
-      v36 += __popcnt(*(_QWORD *)(v50 + 128));
+      v35 += __popcnt(*(_QWORD *)(v49 + 128));
     }
-    if ( v36 == (_DWORD)KeNumberProcessors_0 )
+    if ( v35 == (_DWORD)KeNumberProcessors_0 )
     {
       goto LABEL_52;
     }
@@ -310,39 +309,39 @@ LABEL_70:
   }
   while ( v0 < (unsigned __int16)KeNumberNodes )
   {
-    v29 = (_OWORD *)(0x140000000LL + 824LL * v0 + 16629440);
-    if ( (_OWORD *)KeNodeBlock[v0] == v29 )
+    v28 = (_OWORD *)(0x140000000LL + 824LL * v0 + 16629440);
+    if ( (_OWORD *)KeNodeBlock[v0] == v28 )
     {
-      v30 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x380uLL, '  eK');
-      v31 = (__int64)v30;
-      if ( !v30 )
+      v29 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x380uLL, '  eK');
+      v30 = (__int64)v29;
+      if ( !v29 )
       {
         goto LABEL_70;
       }
-      v32 = v30;
-      v33 = 6LL;
+      v31 = v29;
+      v32 = 6LL;
       do
       {
-        *v32 = *v29;
-        v32[1] = v29[1];
-        v32[2] = v29[2];
-        v32[3] = v29[3];
-        v32[4] = v29[4];
-        v32[5] = v29[5];
-        v32[6] = v29[6];
-        v32 += 8;
-        v34 = v29[7];
-        v29 += 8;
-        *(v32 - 1) = v34;
-        --v33;
+        *v31 = *v28;
+        v31[1] = v28[1];
+        v31[2] = v28[2];
+        v31[3] = v28[3];
+        v31[4] = v28[4];
+        v31[5] = v28[5];
+        v31[6] = v28[6];
+        v31 += 8;
+        v33 = v28[7];
+        v28 += 8;
+        *(v31 - 1) = v33;
+        --v32;
       }
-      while ( v33 );
-      v35 = *v29;
-      KeNodeBlock[v0] = v31;
-      *v32 = v35;
-      v32[1] = v29[1];
-      v32[2] = v29[2];
-      *((_QWORD *)v32 + 6) = *((_QWORD *)v29 + 6);
+      while ( v32 );
+      v34 = *v28;
+      KeNodeBlock[v0] = v30;
+      *v31 = v34;
+      v31[1] = v28[1];
+      v31[2] = v28[2];
+      *((_QWORD *)v31 + 6) = *((_QWORD *)v28 + 6);
     }
     ++v0;
   }
@@ -360,9 +359,9 @@ LABEL_52:
   }
   else if ( KeDynamicPartitioningSupported )
   {
-    KeMaximumProcessors = v46;
+    KeMaximumProcessors = v45;
     CurrentPrcb = KeGetCurrentPrcb();
-    if ( v46 > KeRegisteredProcessors * CurrentPrcb->CoresPerPhysicalProcessor * CurrentPrcb->LogicalProcessorsPerCore )
+    if ( v45 > KeRegisteredProcessors * CurrentPrcb->CoresPerPhysicalProcessor * CurrentPrcb->LogicalProcessorsPerCore )
     {
       KeMaximumProcessors = KeRegisteredProcessors
                           * CurrentPrcb->CoresPerPhysicalProcessor
@@ -383,15 +382,15 @@ LABEL_52:
   }
   for ( i = 0; i < (unsigned int)KeNumberProcessors_0; ++i )
   {
-    v41 = KiInitializeThreadCycleTable(KiProcessorBlock[i]);
-    if ( v41 < 0 )
+    v40 = KiInitializeThreadCycleTable(KiProcessorBlock[i]);
+    if ( v40 < 0 )
     {
-      KeBugCheckEx(0x32u, v41, 0xCuLL, 0LL, 0LL);
+      KeBugCheckEx(0x32u, v40, 0xCuLL, 0LL, 0LL);
     }
   }
-  KiConfigureAllSchedulingInformation(v39, v38);
-  LOBYTE(v42) = 1;
-  guard_dispatch_icall_no_overrides(v42);
+  KiConfigureAllSchedulingInformation(v38, v37);
+  LOBYTE(v41) = 1;
+  guard_dispatch_icall_no_overrides(v41);
   KiBootProcessorsStarted = 1;
   KiBootProcessorCount = KeQueryActiveProcessorCountEx(0xFFFFu);
   KiBarrierWait = 0;

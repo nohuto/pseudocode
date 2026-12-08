@@ -13,17 +13,17 @@
 __int64 __fastcall DirectComposition::CSpriteVisualMarshaler::SetReferenceProperty(
         DirectComposition::CSpriteVisualMarshaler *this,
         struct DirectComposition::CApplicationChannel *a2,
-        __int64 a3,
+        int a3,
         struct DirectComposition::CResourceMarshaler *a4,
         bool *a5)
 {
   unsigned int v8; // edi
 
-  switch ( (_DWORD)a3 )
+  switch ( a3 )
   {
-    case 0xA:
+    case 10:
       return 3221225485LL;
-    case 0x34:
+    case 52:
       v8 = 0;
       if ( a4 && !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 17) )
       {
@@ -43,7 +43,7 @@ __int64 __fastcall DirectComposition::CSpriteVisualMarshaler::SetReferenceProper
         *a5 = 1;
       }
       return v8;
-    case 0x35:
+    case 53:
       return DirectComposition::CResourceMarshaler::SetReferencePropertyHelper(
                a2,
                (struct DirectComposition::CResourceMarshaler **)this + 48,

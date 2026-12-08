@@ -22,7 +22,7 @@ __int64 __fastcall SHLaunchSearch(HWND a1, struct IUnknown *a2, const ITEMIDLIST
   {
     if ( (unsigned int)_ItemWantsFindComputer(a3) )
     {
-      return !SHFindComputer((__int64)a3, 0LL) ? 0x80004005 : 0;
+      return !SHFindComputer() ? 0x80004005 : 0;
     }
     else if ( IsExplorerDefaultSearchProvider() )
     {

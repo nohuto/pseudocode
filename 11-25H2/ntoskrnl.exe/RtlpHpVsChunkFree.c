@@ -83,17 +83,15 @@ unsigned __int64 __fastcall RtlpHpVsChunkFree(
   unsigned __int64 v68; // rax
   unsigned int v70; // r9d
   unsigned int v71; // r8d
-  unsigned int v72; // edx
-  __int64 v73; // r9
-  unsigned __int64 v74; // rdi
-  unsigned int v75; // r12d
-  unsigned __int64 v76; // rdx
-  __int64 v77; // rcx
-  unsigned int v78; // edx
-  unsigned __int64 v79; // r8
-  unsigned int v80; // [rsp+70h] [rbp+8h]
+  unsigned __int64 v72; // rdi
+  unsigned int v73; // r12d
+  unsigned __int64 v74; // rdx
+  __int64 v75; // rcx
+  unsigned int v76; // edx
+  unsigned __int64 v77; // r8
+  unsigned int v78; // [rsp+70h] [rbp+8h]
 
-  v80 = 0;
+  v78 = 0;
   v8 = a3 + 48;
   v10 = (_RTL_RB_TREE *)a2;
   while ( 1 )
@@ -206,11 +204,11 @@ unsigned __int64 __fastcall RtlpHpVsChunkFree(
     }
     if ( v12 != v13 )
     {
-      v76 = a4 + 16LL * v13;
+      v74 = a4 + 16LL * v13;
       *(_WORD *)(a4 + 2) = WORD1(RtlpHpHeapGlobals) ^ v13 ^ WORD1(a4);
-      if ( v76 < a3 + 48 + 16LL * *(unsigned __int16 *)(a3 + 32) )
+      if ( v74 < a3 + 48 + 16LL * *(unsigned __int16 *)(a3 + 32) )
       {
-        *(_WORD *)(v76 + 4) = WORD2(v76) ^ WORD2(RtlpHpHeapGlobals) ^ v13;
+        *(_WORD *)(v74 + 4) = WORD2(v74) ^ WORD2(RtlpHpHeapGlobals) ^ v13;
       }
     }
     if ( v13 == *(unsigned __int16 *)(a3 + 32) )
@@ -218,7 +216,7 @@ unsigned __int64 __fastcall RtlpHpVsChunkFree(
       RtlpHpVsSubsegmentCleanup(a1, a3);
       return a3;
     }
-    if ( v13 <= v80 )
+    if ( v13 <= v78 )
     {
       break;
     }
@@ -228,20 +226,18 @@ unsigned __int64 __fastcall RtlpHpVsChunkFree(
     {
       break;
     }
-    v72 = v71 - v70;
-    v73 = v70 >> 12;
-    v74 = *(_QWORD *)(a3 + 16) & (-1LL << v73) & (0xFFFFFFFFFFFFFFFFuLL >> (63
-                                                                          - (unsigned __int8)((unsigned __int64)(v71 - 1) >> 12)));
-    if ( v72 < 0x1000 )
+    v72 = *(_QWORD *)(a3 + 16) & (-1LL << (v70 >> 12)) & (0xFFFFFFFFFFFFFFFFuLL >> (63
+                                                                                  - (unsigned __int8)((unsigned __int64)(v71 - 1) >> 12)));
+    if ( v71 - v70 < 0x1000 )
     {
       break;
     }
-    if ( !v74 )
+    if ( !v72 )
     {
       break;
     }
-    v75 = __popcnt(v74);
-    if ( (a5 & 1) == 0 && !(unsigned int)RtlpHpVsCommitLimitCheck(a1, a3, v75, v73) )
+    v73 = __popcnt(v72);
+    if ( (a5 & 1) == 0 && !(unsigned int)RtlpHpVsCommitLimitCheck(a1, a3, v73) )
     {
       break;
     }
@@ -251,7 +247,7 @@ unsigned __int64 __fastcall RtlpHpVsChunkFree(
     {
       RtlpHpReleaseQueuedLockExclusive(*(unsigned __int8 *)(a1 + 3), a6);
     }
-    RtlpHpVsSubsegmentCommitPages(a1, a3, v74, v75, 0);
+    RtlpHpVsSubsegmentCommitPages(a1, a3, v72, v73, 0);
     if ( (*(_BYTE *)(a1 + 5) & 1) == 0 )
     {
       RtlpHpAcquireQueuedLockExclusive((int *)(a2 + 8), *(unsigned __int8 *)(a1 + 3), a6);
@@ -259,7 +255,7 @@ unsigned __int64 __fastcall RtlpHpVsChunkFree(
     *(_DWORD *)(a4 + 8) &= ~0x200u;
     v8 = a3 + 48;
     v10 = (_RTL_RB_TREE *)a2;
-    v80 = v13;
+    v78 = v13;
   }
   if ( (*(_BYTE *)(a1 + 4) & 1) == 0 || ((a4 + 32) & 0xFFF) == 0 )
   {
@@ -269,18 +265,18 @@ unsigned __int64 __fastcall RtlpHpVsChunkFree(
                                                   * (unsigned __int64)(WORD1(RtlpHpHeapGlobals) ^ WORD1(a4) ^ *(unsigned __int16 *)(a4 + 2)) )
   {
     v36 = ((a4 + 4111) & 0xFFFFFFFFFFFFF000uLL) - 32;
-    v77 = (__int64)(v36 - a4) >> 4;
-    v78 = (WORD1(RtlpHpHeapGlobals) ^ WORD1(a4) ^ *(unsigned __int16 *)(a4 + 2)) - v77;
-    *(_WORD *)(a4 + 2) = v77 ^ WORD1(RtlpHpHeapGlobals) ^ WORD1(a4);
+    v75 = (__int64)(v36 - a4) >> 4;
+    v76 = (WORD1(RtlpHpHeapGlobals) ^ WORD1(a4) ^ *(unsigned __int16 *)(a4 + 2)) - v75;
+    *(_WORD *)(a4 + 2) = v75 ^ WORD1(RtlpHpHeapGlobals) ^ WORD1(a4);
     *(_OWORD *)v36 = 0LL;
     *(_OWORD *)(v36 + 16) = 0LL;
-    *(_WORD *)(v36 + 2) = v78;
-    *(_WORD *)(v36 + 4) = v77;
+    *(_WORD *)(v36 + 2) = v76;
+    *(_WORD *)(v36 + 4) = v75;
     *(_QWORD *)v36 ^= RtlpHpHeapGlobals ^ v36;
-    v79 = v36 + 16LL * v78;
-    if ( v79 < a3 + 16 * (*(unsigned __int16 *)(a3 + 32) + 3LL) )
+    v77 = v36 + 16LL * v76;
+    if ( v77 < a3 + 16 * (*(unsigned __int16 *)(a3 + 32) + 3LL) )
     {
-      *(_WORD *)(v79 + 4) = WORD2(RtlpHpHeapGlobals) ^ WORD2(v79) ^ v78;
+      *(_WORD *)(v77 + 4) = WORD2(RtlpHpHeapGlobals) ^ WORD2(v77) ^ v76;
     }
   }
   else

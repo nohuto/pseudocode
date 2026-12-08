@@ -12,7 +12,7 @@
 __int64 __fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>>,0>>::_Insert_nohint<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,void *> *>(
         const void **a1,
         __int64 a2,
-        size_t a3,
+        __int64 a3,
         const void **a4,
         __int64 a5)
 {
@@ -22,22 +22,23 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::
   _QWORD *v10; // rdx
   unsigned __int64 v11; // r15
   const void *v12; // r12
-  int v13; // eax
-  __int64 v14; // rbx
-  __int64 v15; // rcx
+  size_t v13; // r8
+  int v14; // eax
+  __int64 v15; // rbx
+  __int64 v16; // rcx
   __int64 result; // rax
-  __int64 v17; // rax
+  __int64 v18; // rax
   __int64 i; // rax
-  _QWORD *v19; // rcx
-  size_t v20; // r12
-  size_t v21; // r15
-  size_t v22; // r8
-  int v23; // eax
-  __int64 v24; // rdi
-  int v25; // [rsp+20h] [rbp-38h]
-  const void **v26; // [rsp+60h] [rbp+8h] BYREF
+  _QWORD *v20; // rcx
+  size_t v21; // r12
+  size_t v22; // r15
+  size_t v23; // r8
+  int v24; // eax
+  __int64 v25; // rdi
+  int v26; // [rsp+20h] [rbp-38h]
+  const void **v27; // [rsp+60h] [rbp+8h] BYREF
 
-  v26 = a1;
+  v27 = a1;
   v7 = *(_QWORD *)(Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_name_to_value_HandwritingPanelLineHeightType
                  + 8);
   v8 = Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_name_to_value_HandwritingPanelLineHeightType;
@@ -55,10 +56,10 @@ LABEL_2:
         v10 = (_QWORD *)*v10;
       }
       v12 = a4[2];
-      a3 = *(_QWORD *)(v7 + 48);
+      v13 = *(_QWORD *)(v7 + 48);
       if ( (unsigned __int64)v12 < v11 )
       {
-        a3 = (size_t)a4[2];
+        v13 = (size_t)a4[2];
       }
       if ( (unsigned __int64)a4[3] >= 0x10 )
       {
@@ -68,18 +69,18 @@ LABEL_2:
       {
         a1 = a4;
       }
-      if ( !a3 || (v13 = memcmp_0(a1, v10, a3)) == 0 )
+      if ( !v13 || (v14 = memcmp_0(a1, v10, v13)) == 0 )
       {
         if ( (unsigned __int64)v12 >= v11 )
         {
-          v13 = v12 != (const void *)v11;
+          v14 = v12 != (const void *)v11;
         }
         else
         {
-          v13 = -1;
+          v14 = -1;
         }
       }
-      if ( v13 < 0 )
+      if ( v14 < 0 )
       {
         v7 = *(_QWORD *)v7;
         goto LABEL_2;
@@ -87,95 +88,93 @@ LABEL_2:
       v9 = 0;
       v7 = *(_QWORD *)(v7 + 16);
     }
-    v14 = v8;
+    v15 = v8;
     if ( v9 )
     {
       if ( v8 == *(_QWORD *)Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_name_to_value_HandwritingPanelLineHeightType )
       {
-        LOBYTE(a3) = 1;
         *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,void *> *>(
                            (__int64)a1,
-                           (__int64 *)&v26,
-                           a3,
+                           (__int64 *)&v27,
+                           1,
                            (_QWORD *)v8,
-                           v25,
+                           v26,
                            a5);
         *(_BYTE *)(a2 + 8) = 1;
         return a2;
       }
       if ( *(_BYTE *)(v8 + 25) )
       {
-        v14 = *(_QWORD *)(v8 + 16);
+        v15 = *(_QWORD *)(v8 + 16);
       }
       else
       {
-        v17 = *(_QWORD *)v8;
+        v18 = *(_QWORD *)v8;
         if ( *(_BYTE *)(*(_QWORD *)v8 + 25LL) )
         {
-          for ( i = *(_QWORD *)(v8 + 8); !*(_BYTE *)(i + 25) && v14 == *(_QWORD *)i; i = *(_QWORD *)(i + 8) )
+          for ( i = *(_QWORD *)(v8 + 8); !*(_BYTE *)(i + 25) && v15 == *(_QWORD *)i; i = *(_QWORD *)(i + 8) )
           {
-            v14 = i;
+            v15 = i;
           }
-          if ( !*(_BYTE *)(v14 + 25) )
+          if ( !*(_BYTE *)(v15 + 25) )
           {
-            v14 = i;
+            v15 = i;
           }
         }
         else
         {
           do
           {
-            v14 = v17;
-            v17 = *(_QWORD *)(v17 + 16);
+            v15 = v18;
+            v18 = *(_QWORD *)(v18 + 16);
           }
-          while ( !*(_BYTE *)(v17 + 25) );
+          while ( !*(_BYTE *)(v18 + 25) );
         }
       }
     }
-    v19 = (_QWORD *)(v14 + 32);
-    v20 = (size_t)a4[2];
+    v20 = (_QWORD *)(v15 + 32);
+    v21 = (size_t)a4[2];
     if ( (unsigned __int64)a4[3] >= 0x10 )
     {
       a4 = (const void **)*a4;
     }
-    v21 = *(_QWORD *)(v14 + 48);
-    v22 = v20;
-    if ( v21 < v20 )
+    v22 = *(_QWORD *)(v15 + 48);
+    v23 = v21;
+    if ( v22 < v21 )
     {
-      v22 = *(_QWORD *)(v14 + 48);
+      v23 = *(_QWORD *)(v15 + 48);
     }
-    if ( *(_QWORD *)(v14 + 56) >= 0x10uLL )
+    if ( *(_QWORD *)(v15 + 56) >= 0x10uLL )
     {
-      v19 = (_QWORD *)*v19;
+      v20 = (_QWORD *)*v20;
     }
-    if ( !v22 || (v23 = memcmp_0(v19, a4, v22)) == 0 )
+    if ( !v23 || (v24 = memcmp_0(v20, a4, v23)) == 0 )
     {
-      if ( v21 >= v20 )
+      if ( v22 >= v21 )
       {
-        v23 = v21 != v20;
+        v24 = v22 != v21;
       }
       else
       {
-        v23 = -1;
+        v24 = -1;
       }
     }
-    if ( v23 >= 0 )
+    if ( v24 >= 0 )
     {
-      v24 = a5;
+      v25 = a5;
       std::string::_Tidy((const void **)(a5 + 32), 1, 0LL);
-      operator delete(v24);
-      *(_QWORD *)a2 = v14;
+      operator delete(v25);
+      *(_QWORD *)a2 = v15;
       *(_BYTE *)(a2 + 8) = 0;
     }
     else
     {
-      LOBYTE(v22) = v9;
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,void *> *>(
-                         (__int64)v19,
-                         (__int64 *)&v26,
-                         v22,
+                         (__int64)v20,
+                         (__int64 *)&v27,
+                         v9,
                          (_QWORD *)v8,
-                         v25,
+                         v26,
                          a5);
       *(_BYTE *)(a2 + 8) = 1;
     }
@@ -184,7 +183,7 @@ LABEL_2:
   catch ( ... )
   {
     std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>>,0>>::_Destroy_if_not_nil(
-      v15,
+      v16,
       a5);
     throw;
   }

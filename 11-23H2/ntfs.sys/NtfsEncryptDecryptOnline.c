@@ -759,7 +759,7 @@ LABEL_47:
     v117 = 1;
     v114 = 1;
 LABEL_136:
-    NtfsReleaseQuotaControlIfOwned(a1, v52);
+    NtfsReleaseQuotaControlIfOwned(a1);
     NtfsAcquireExclusiveFcb(a1, *(_QWORD *)(a3 + 176), a3, 8);
     v12 |= 1u;
     v107 = v12;
@@ -984,7 +984,6 @@ LABEL_249:
     LOBYTE(v59) = v117;
     while ( 1 )
     {
-      v52 = 0LL;
       if ( (_BYTE)v59 || v112 <= 0 )
       {
         goto LABEL_136;

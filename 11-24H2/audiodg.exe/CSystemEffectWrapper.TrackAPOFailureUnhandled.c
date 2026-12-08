@@ -16,14 +16,13 @@ __int64 __fastcall CSystemEffectWrapper::TrackAPOFailureUnhandled(CSystemEffectW
   __int64 v5; // rcx
   const struct _tlgProvider_t *v6; // rax
   __int64 v7; // r8
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int16 *v10; // rcx
-  int v11; // eax
-  __int16 v12; // dx
-  __int16 v14; // [rsp+50h] [rbp+8h] BYREF
-  int v15; // [rsp+60h] [rbp+18h] BYREF
-  char *v16; // [rsp+68h] [rbp+20h] BYREF
+  __int64 v8; // r9
+  __int16 *v9; // rcx
+  int v10; // eax
+  __int16 v11; // dx
+  __int16 v13; // [rsp+50h] [rbp+8h] BYREF
+  int v14; // [rsp+60h] [rbp+18h] BYREF
+  char *v15; // [rsp+68h] [rbp+20h] BYREF
 
   v2 = *((_DWORD *)this + 20);
   if ( (unsigned int)(v2 - 1) <= 2 )
@@ -33,22 +32,22 @@ __int64 __fastcall CSystemEffectWrapper::TrackAPOFailureUnhandled(CSystemEffectW
     v6 = AudioDgTelemetryProvider::Provider(v5);
     if ( *(_DWORD *)v6 > 2u )
     {
-      if ( tlgKeywordOn((__int64)v6, 256LL, v7, v6) )
+      if ( tlgKeywordOn((__int64)v6, 256LL) )
       {
-        v10 = (__int16 *)*((_QWORD *)this + 9);
-        v11 = *((_DWORD *)this + 20);
-        v16 = v4;
-        v12 = *v10;
-        v15 = v11;
-        v14 = v12;
+        v9 = (__int16 *)*((_QWORD *)this + 9);
+        v10 = *((_DWORD *)this + 20);
+        v15 = v4;
+        v11 = *v9;
+        v14 = v10;
+        v13 = v11;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapperByVal<2>>(
-          v9,
-          byte_1400B0A91,
           v8,
-          v9,
-          (__int64)&v15,
-          (__int64 *)&v16,
-          (__int64)&v14);
+          byte_1400B0A91,
+          v7,
+          v8,
+          (__int64)&v14,
+          (__int64 *)&v15,
+          (__int64)&v13);
       }
     }
   }

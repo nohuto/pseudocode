@@ -20,9 +20,8 @@ BOOL __stdcall STROBJ_bEnum(STROBJ *pstro, ULONG *pc, PGLYPHPOS *ppgpos)
   unsigned int v11; // edx
   struct _GLYPHPOS *v12; // rbp
   struct _FONTOBJ **v13; // rcx
-  ULONG GlyphData; // eax
-  ULONG v15; // r9d
-  ULONG v16; // edx
+  ULONG GlyphData; // r9d
+  ULONG v15; // edx
 
   pwszOrg = (int)pstro[4].pwszOrg;
   if ( (pwszOrg & 0x1400) != 0 )
@@ -42,21 +41,21 @@ BOOL __stdcall STROBJ_bEnum(STROBJ *pstro, ULONG *pc, PGLYPHPOS *ppgpos)
   if ( !v11
     || (v12 = (struct _GLYPHPOS *)(*(_QWORD *)&pstro[1].rclBkGround.top + 24 * v9),
         (v13 = *(struct _FONTOBJ ***)&pstro[1].ulCharInc) == 0LL)
-    || (GlyphData = RFONTOBJ::cGetGlyphData(v13, v11, v12), (v15 = GlyphData) == 0) )
+    || (GlyphData = RFONTOBJ::cGetGlyphData(v13, v11, v12)) == 0 )
   {
     *pc = 0;
     return 0;
   }
-  v16 = pstro[1].cGlyphs;
-  if ( v16 )
+  v15 = pstro[1].cGlyphs;
+  if ( v15 )
   {
     if ( pstro->ulCharInc )
     {
-      vGetPosInfo((__int64)pstro, v16, &v12->ptl, GlyphData);
+      vGetPosInfo((__int64)pstro, v15, &v12->ptl);
     }
   }
-  pstro[1].cGlyphs += v15;
-  *pc = v15;
+  pstro[1].cGlyphs += GlyphData;
+  *pc = GlyphData;
   *ppgpos = v12;
   LOBYTE(v10) = pstro[1].cGlyphs < pstro->cGlyphs;
   return v10;

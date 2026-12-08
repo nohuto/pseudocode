@@ -31,7 +31,7 @@ __int64 __fastcall xxxTranslateMessage(__int64 a1, int a2)
   unsigned int v16; // r12d
   __int64 v17; // r14
   __int64 v18; // rax
-  unsigned __int64 v19; // rbp
+  struct tagWND *v19; // rbp
   _WORD *v20; // r15
   __int64 v21; // rcx
   __int64 *v22; // rax
@@ -101,7 +101,7 @@ LABEL_3:
         {
           v17 = v18;
         }
-        v19 = ValidateHwnd(*(_QWORD *)a1);
+        v19 = (struct tagWND *)ValidateHwnd(*(_QWORD *)a1);
         if ( v19 )
         {
           v20 = v28;

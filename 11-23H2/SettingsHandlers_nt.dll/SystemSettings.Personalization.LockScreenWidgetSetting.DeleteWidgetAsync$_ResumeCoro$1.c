@@ -72,7 +72,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Delete
         SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId(v3, (_QWORD *)Block + 5);
         Block[72] = 0;
         *((_QWORD *)Block + 10) = Block + 72;
-        if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(Block + 80) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -83,7 +83,7 @@ void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Delete
         return;
       case 4:
 LABEL_6:
-        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ((__int64)(Block + 80));
+        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
         v5 = Block + 40;
         if ( *((_QWORD *)Block + 8) >= 8uLL )
         {
@@ -101,7 +101,7 @@ LABEL_6:
         *((_QWORD *)Block + 15) = v6;
         *((_QWORD *)Block + 16) = 0LL;
         Block[136] = 1;
-        if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(Block + 112) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_11;
         }

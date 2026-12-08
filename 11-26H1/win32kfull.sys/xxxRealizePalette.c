@@ -22,12 +22,11 @@ __int64 __fastcall xxxRealizePalette(Gre::Base *a1)
   __int64 v6; // r9
   __int64 v7; // rax
   __int64 v8; // rdi
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
+  __int64 v9; // rdx
+  __int64 v10; // rcx
   __int64 i; // rcx
   __int64 j; // rax
-  __int64 v14; // rdx
+  __int64 v13; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v2 = GreRealizePalette((__int64)a1);
@@ -41,8 +40,8 @@ __int64 __fastcall xxxRealizePalette(Gre::Base *a1)
       if ( v7 )
       {
         Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v7);
-        xxxBroadcastPaletteChanged(v8, 0LL);
-        for ( i = *(_QWORD *)(W32GetUserSessionState(v10, v9, v11) + 64648); i; i = *(_QWORD *)(i + 8) )
+        xxxBroadcastPaletteChanged(v8);
+        for ( i = *(_QWORD *)(W32GetUserSessionState(v10, v9) + 64648); i; i = *(_QWORD *)(i + 8) )
         {
           for ( j = *(_QWORD *)(i + 16); j; j = *(_QWORD *)(j + 32) )
           {
@@ -53,7 +52,7 @@ __int64 __fastcall xxxRealizePalette(Gre::Base *a1)
           }
         }
         GreRealizePalette((__int64)a1);
-        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
+        Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v13);
       }
     }
   }

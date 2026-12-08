@@ -24,10 +24,10 @@ __int64 __fastcall MWaitIdleCheck(__int64 a1)
     }
     if ( ((GenAddr | v3) & 0x10) != 0 )
     {
-      WriteGenAddr((unsigned __int8 *)&dword_140019C24, 16LL);
+      WriteGenAddr((unsigned __int8 *)&dword_140019C24, 0x10uLL);
       if ( qword_140019C34 )
       {
-        WriteGenAddr((unsigned __int8 *)&dword_140019C30, 16LL);
+        WriteGenAddr((unsigned __int8 *)&dword_140019C30, 0x10uLL);
       }
       return (unsigned int)-1073741823;
     }

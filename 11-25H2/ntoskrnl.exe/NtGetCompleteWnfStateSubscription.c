@@ -93,6 +93,6 @@ LABEL_3:
       }
     }
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v9;
 }

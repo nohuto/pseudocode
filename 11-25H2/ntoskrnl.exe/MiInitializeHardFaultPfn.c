@@ -67,7 +67,7 @@ __int64 __fastcall MiInitializeHardFaultPfn(unsigned __int64 a1, __int64 a2, uns
   v17 = *(_DWORD *)(a1 + 32);
   BYTE2(v17) = BYTE2(v17) & 0xF8 | 2;
   *(_DWORD *)(a1 + 32) = v17;
-  MiFinalizePageAttribute(a1, a5, 1LL);
+  MiFinalizePageAttribute(a1, a5, 1);
   *(_QWORD *)(a1 + 24) &= 0xC000000000000000uLL;
   result = 0x7FFFFFFFFFFFFFFFLL;
   _InterlockedAnd64((volatile signed __int64 *)(a1 + 24), 0x7FFFFFFFFFFFFFFFuLL);

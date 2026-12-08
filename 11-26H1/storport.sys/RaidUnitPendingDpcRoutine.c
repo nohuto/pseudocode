@@ -32,14 +32,13 @@ void __fastcall RaidUnitPendingDpcRoutine(
   unsigned int v11; // ecx
   int v12; // edx
   unsigned int v13; // ecx
-  __int64 v14; // r8
-  unsigned int v15; // ecx
-  unsigned int v16; // eax
-  __int64 v17; // rdx
-  int v18; // edi
-  KSPIN_LOCK *v19; // [rsp+70h] [rbp-38h] BYREF
+  unsigned int v14; // ecx
+  unsigned int v15; // eax
+  __int64 v16; // rdx
+  int v17; // edi
+  KSPIN_LOCK *v18; // [rsp+70h] [rbp-38h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+78h] [rbp-30h] BYREF
-  __int64 v21; // [rsp+B8h] [rbp+10h] BYREF
+  __int64 v20; // [rsp+B8h] [rbp+10h] BYREF
 
   v4 = DeferredContext[8];
   v5 = *(_DWORD **)(v4 + 560);
@@ -79,20 +78,20 @@ void __fastcall RaidUnitPendingDpcRoutine(
       {
         if ( (*(_BYTE *)(v4 + 506) & 2) == 0 )
         {
-          v15 = *(_DWORD *)(v4 + 3376);
-          if ( v15 != -1 )
+          v14 = *(_DWORD *)(v4 + 3376);
+          if ( v14 != -1 )
           {
-            v16 = *(_DWORD *)(v4 + 1392);
-            if ( v16 < 0x1E )
+            v15 = *(_DWORD *)(v4 + 1392);
+            if ( v15 < 0x1E )
             {
-              v16 = 30;
+              v15 = 30;
             }
-            v17 = 4 * v16 - *(_DWORD *)(v4 + 1904) + 42;
-            if ( !v15 || v15 < (unsigned int)v17 )
+            v16 = 4 * v15 - *(_DWORD *)(v4 + 1904) + 42;
+            if ( !v14 || v14 < (unsigned int)v16 )
             {
-              v18 = *(_DWORD *)(v4 + 104);
-              LODWORD(v21) = v18;
-              StorpTelemetryMarkUnitUnresponsive(v4, v17, v14);
+              v17 = *(_DWORD *)(v4 + 104);
+              LODWORD(v20) = v17;
+              StorpTelemetryMarkUnitUnresponsive(v4, v16);
               *(_BYTE *)(v4 + 506) |= 2u;
               if ( (byte_1401784B4 & 2) != 0 )
               {
@@ -103,9 +102,9 @@ void __fastcall RaidUnitPendingDpcRoutine(
                   *(const wchar_t **)(*(_QWORD *)(v4 + 24) + 4784LL),
                   *(_DWORD *)(*(_QWORD *)(v4 + 24) + 56LL),
                   *(_QWORD *)(v4 + 24) + 5128LL,
-                  v18,
-                  SBYTE1(v21),
-                  SBYTE2(v21),
+                  v17,
+                  SBYTE1(v20),
+                  SBYTE2(v20),
                   v4 + 2104,
                   (const char *)(v4 + 168),
                   (const char *)(v4 + 177),
@@ -158,13 +157,13 @@ void __fastcall RaidUnitPendingDpcRoutine(
     }
     else
     {
-      v19 = 0LL;
-      v21 = 0LL;
-      if ( (int)StorTickEventQueue(v4, v5, &v19, &v21) < 0 )
+      v18 = 0LL;
+      v20 = 0LL;
+      if ( (int)StorTickEventQueue(v4, v5, &v18, &v20) < 0 )
       {
         if ( (qword_140177448 & 0x400) != 0 )
         {
-          DbgLogRequest(*(_QWORD *)(v4 + 24), 9, v4, (__int64)v19, v21, 0LL, 0LL);
+          DbgLogRequest(*(_QWORD *)(v4 + 24), 9, v4, (__int64)v18, v20, 0LL, 0LL);
         }
         RaidUnitRequestTimeout(v4);
       }

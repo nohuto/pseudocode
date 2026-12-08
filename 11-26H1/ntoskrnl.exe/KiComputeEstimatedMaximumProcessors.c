@@ -19,7 +19,7 @@ __int64 __fastcall KiComputeEstimatedMaximumProcessors(unsigned int *a1, unsigne
   bool v13; // zf
   __int64 result; // rax
 
-  v6 = HalEnumerateProcessors((unsigned int)KeRegisteredProcessors);
+  v6 = HalEnumerateProcessors(KeRegisteredProcessors);
   MaximumProcessorCount = HalQueryMaximumProcessorCount();
   if ( KeBootprocSpecified && KeBootprocSpecified < v6 )
   {

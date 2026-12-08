@@ -51,7 +51,7 @@ struct tagWLDBI *__fastcall BuildWindowListWithDpiBoundaryInfo(
   v30 = 0;
   v7 = a4;
   v8 = a3;
-  if ( a3 || (v5 = 1, v8 = BuildHwndList(a1, (const struct tagWND *)1, 0LL, 1), v30 = 1, v8) )
+  if ( a3 || (v5 = 1, v8 = BuildHwndList(a1, 1, 0LL, 1), v30 = 1, v8) )
   {
     v10 = (_QWORD *)((char *)v8 + 32);
     v11 = *((_QWORD *)v8 + 4);

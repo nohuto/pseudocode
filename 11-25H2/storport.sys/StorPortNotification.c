@@ -554,10 +554,8 @@ LABEL_73:
               LODWORD(ActivityId) = v3[14];
               McTemplateK0pq_EtwWriteTransfer((__int64)va, &EventLinkUp, 0x140000000LL, v39, ActivityId);
             }
-            if ( !StorPortResume(
-                    *((_QWORD *)v3 + 77) + 16LL,
-                    (__int64)a2,
-                    (unsigned int)_InterlockedExchange(v3 + 519, 1)) )
+            _InterlockedExchange(v3 + 519, 1);
+            if ( !StorPortResume(*((_QWORD *)v3 + 77) + 16LL) )
             {
               break;
             }
@@ -1405,7 +1403,7 @@ LABEL_196:
         {
           goto LABEL_195;
         }
-        RaProcessMFNDChildControllerEvent((__int64)v3, (__int64)v153);
+        RaProcessMFNDChildControllerEvent((__int64)v3);
         v121 = 0LL;
         break;
       case 32769:

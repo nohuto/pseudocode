@@ -68,7 +68,7 @@ struct tagWND *__fastcall TopLevelTouchTarget(
   LODWORD(v7) = 0;
   v8 = 0LL;
   v9 = 0LL;
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v37, (__int64)a2, (__int64)a3, (__int64)a4);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v37, (__int64)a2);
   v11 = (struct tagWND *)*((_QWORD *)a1 + 14);
   if ( !v11 )
   {

@@ -42,7 +42,7 @@ __int64 __fastcall InteractiveControlManager::SetDeviceHapticsMode(__int64 a1, i
   {
     if ( *v7 )
     {
-      v9 = InteractiveControlDevice::SetHapticsMode(*v7, v5, a3, a4);
+      v9 = InteractiveControlDevice::SetHapticsMode(*v7, v5);
       v4 = v9;
       if ( v9 < 0 && (unsigned int)dword_1403B0B68 > 2 )
       {

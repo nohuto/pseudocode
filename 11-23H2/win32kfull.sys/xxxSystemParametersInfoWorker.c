@@ -1468,7 +1468,7 @@ LABEL_105:
               SetAccessEnabledFlag();
               if ( ((*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(**(_QWORD **)(gptiCurrent + 472LL) + 16LL)) & 0x800) != 0 )
               {
-                xxxCallHook(11LL, 3uLL, 0LL, 10);
+                xxxCallHook(11, 3uLL, 0LL, 10);
               }
               PostShellHookMessagesEx(0xBu, 3LL, 0LL);
               v18 = v12;

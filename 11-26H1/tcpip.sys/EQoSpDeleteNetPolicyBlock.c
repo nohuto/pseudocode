@@ -58,7 +58,7 @@ LABEL_16:
       v9[1] = (__int64)v10;
       if ( _InterlockedDecrement((volatile signed __int32 *)v8 + 8) == 1 )
       {
-        EQoSCleanupQoSProfile((void **)v8, (__int64)v10);
+        EQoSCleanupQoSProfile((void **)v8);
       }
     }
   }

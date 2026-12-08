@@ -30,12 +30,11 @@ void __fastcall IoShutdownSystem(int a1)
   struct _DEVICE_OBJECT *v2; // rdi
   IRP *v3; // rax
   PVOID *v4; // rax
-  __int64 v5; // rdx
-  PVOID *v6; // rbx
+  PVOID *v5; // rbx
   struct _DEVICE_OBJECT *AttachedDeviceReference; // rdi
-  IRP *v8; // rax
-  PVOID *v9; // rax
-  PVOID *v10; // rbx
+  IRP *v7; // rax
+  PVOID *v8; // rax
+  PVOID *v9; // rbx
   struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+40h] [rbp-30h] BYREF
   _KEVENT Event; // [rsp+50h] [rbp-20h] BYREF
   int SystemInformation; // [rsp+80h] [rbp+10h] BYREF
@@ -58,21 +57,21 @@ void __fastcall IoShutdownSystem(int a1)
       IopShutdownBaseFileSystems((LONG_PTR **)&IopTapeFileSystemQueueHead);
       while ( 1 )
       {
-        v9 = (PVOID *)IopInterlockedRemoveHeadList((_QWORD **)&IopNotifyLastChanceShutdownQueueHead);
-        v10 = v9;
-        if ( !v9 )
+        v8 = (PVOID *)IopInterlockedRemoveHeadList((_QWORD **)&IopNotifyLastChanceShutdownQueueHead);
+        v9 = v8;
+        if ( !v8 )
         {
           break;
         }
-        AttachedDeviceReference = IoGetAttachedDeviceReference((PDEVICE_OBJECT)v9[2]);
-        v8 = IoBuildSynchronousFsdRequest(0x10u, AttachedDeviceReference, 0LL, 0, 0LL, &Event, &IoStatusBlock);
-        if ( v8 && IofCallDriver(AttachedDeviceReference, v8) == STATUS_PENDING )
+        AttachedDeviceReference = IoGetAttachedDeviceReference((PDEVICE_OBJECT)v8[2]);
+        v7 = IoBuildSynchronousFsdRequest(0x10u, AttachedDeviceReference, 0LL, 0, 0LL, &Event, &IoStatusBlock);
+        if ( v7 && IofCallDriver(AttachedDeviceReference, v7) == STATUS_PENDING )
         {
           KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
         }
         ObfDereferenceObject(AttachedDeviceReference);
-        ObfDereferenceObject(v10[2]);
-        ExFreePoolWithTag(v10, 0);
+        ObfDereferenceObject(v9[2]);
+        ExFreePoolWithTag(v9, 0);
         KeResetEvent(&Event);
       }
     }
@@ -91,7 +90,7 @@ void __fastcall IoShutdownSystem(int a1)
     while ( 1 )
     {
       v4 = (PVOID *)IopInterlockedRemoveHeadList((_QWORD **)&IopNotifyShutdownQueueHead);
-      v6 = v4;
+      v5 = v4;
       if ( !v4 )
       {
         break;
@@ -103,8 +102,8 @@ void __fastcall IoShutdownSystem(int a1)
         KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
       }
       ObfDereferenceObject(v2);
-      ObfDereferenceObject(v6[2]);
-      ExFreePoolWithTag(v6, 0);
+      ObfDereferenceObject(v5[2]);
+      ExFreePoolWithTag(v5, 0);
       KeResetEvent(&Event);
     }
     if ( (MmVerifierData & 0x10) != 0 )
@@ -113,7 +112,7 @@ void __fastcall IoShutdownSystem(int a1)
     }
     if ( (SystemInformation & 0x10) != 0 )
     {
-      IoNotifyDump(5, v5);
+      IoNotifyDump(5);
     }
     SystemInformation = 2;
     ZwSetSystemInformation(SystemSoftRebootInformation, &SystemInformation, 4u);

@@ -9,14 +9,14 @@
  *     MmFreePoolMemory
  */
 
-__int64 __fastcall RtlpHpEnvFreeVA(unsigned __int64 *a1, ULONG_PTR *a2, __int64 a3)
+__int64 __fastcall RtlpHpEnvFreeVA(unsigned __int64 *a1, ULONG_PTR *a2, int a3)
 {
   unsigned __int64 v4; // r9
   ULONG_PTR v5; // r10
 
-  if ( (_DWORD)a3 != 0x8000 )
+  if ( a3 != 0x8000 )
   {
-    return MmFreePoolMemory(a1, a2, a3);
+    return MmFreePoolMemory(a1, a2);
   }
   v4 = (*a1 + 0x1FFFFF) & 0xFFFFFFFFFFE00000uLL;
   v5 = *a1 + *a2 - v4;
@@ -24,7 +24,7 @@ __int64 __fastcall RtlpHpEnvFreeVA(unsigned __int64 *a1, ULONG_PTR *a2, __int64 
   *a2 = v5;
   if ( v5 )
   {
-    return MmFreePoolMemory(a1, a2, a3);
+    return MmFreePoolMemory(a1, a2);
   }
   else
   {

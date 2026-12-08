@@ -12,11 +12,9 @@
 __int64 __fastcall xxxDiscardPointerFrameMessagesInternal(unsigned __int16 a1)
 {
   struct tagTHREADINFO *v2; // rdi
-  __int64 v3; // r8
-  __int64 v4; // r9
   struct tagTHREADPOINTERDATA *ThreadPointerData; // rax
-  __int64 v6; // rdx
-  int v7; // ecx
+  __int64 v4; // rdx
+  int v5; // ecx
 
   v2 = PtiCurrent();
   ThreadPointerData = (struct tagTHREADPOINTERDATA *)*((_QWORD *)v2 + 154);
@@ -29,7 +27,7 @@ __int64 __fastcall xxxDiscardPointerFrameMessagesInternal(unsigned __int16 a1)
   }
   else
   {
-    ThreadPointerData = FindThreadPointerData((struct _LIST_ENTRY *)((char *)v2 + 1208), a1, v3, v4);
+    ThreadPointerData = FindThreadPointerData((struct _LIST_ENTRY *)((char *)v2 + 1208), a1);
   }
   if ( !ThreadPointerData )
   {
@@ -39,22 +37,22 @@ __int64 __fastcall xxxDiscardPointerFrameMessagesInternal(unsigned __int16 a1)
   {
     goto LABEL_8;
   }
-  v6 = *((_QWORD *)ThreadPointerData + 3);
-  if ( !v6 )
+  v4 = *((_QWORD *)ThreadPointerData + 3);
+  if ( !v4 )
   {
     goto LABEL_8;
   }
   if ( (*((_DWORD *)ThreadPointerData + 12) & 1) == 0 )
   {
-    v7 = 5;
+    v5 = 5;
     goto LABEL_9;
   }
-  if ( !(unsigned int)xxxDiscardPointerWindowFrameMessages(v2, v6, v3) )
+  if ( !(unsigned int)xxxDiscardPointerWindowFrameMessages(v2, v4) )
   {
 LABEL_8:
-    v7 = 87;
+    v5 = 87;
 LABEL_9:
-    UserSetLastError(v7);
+    UserSetLastError(v5);
     return 0LL;
   }
   return 1LL;

@@ -32,7 +32,7 @@ __int64 __fastcall MiDuplicateCloneLeaf(__int64 *a1, unsigned __int64 *a2, __int
   ULONG_PTR v13; // r9
   __int64 v14; // r8
   unsigned __int64 v15; // r15
-  unsigned int v16; // ecx
+  __int16 v16; // cx
   volatile signed __int32 *v17; // r14
   int v18; // edx
   int v19; // r10d
@@ -204,7 +204,7 @@ LABEL_22:
   }
   if ( (unsigned __int8)BYTE2(*(_DWORD *)(v15 + 32)) >> 6 != v32 )
   {
-    MiChangePageAttribute(v15, v32, 3LL);
+    MiChangePageAttribute(v15, v32);
   }
   v36 = *(_DWORD *)(v15 + 32);
   HIBYTE(v36) ^= (PfnPriority ^ HIBYTE(v36)) & 7;

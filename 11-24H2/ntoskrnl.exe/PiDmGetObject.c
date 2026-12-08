@@ -209,6 +209,6 @@ LABEL_24:
   _InterlockedIncrement((volatile signed __int32 *)(v20 + 8));
 LABEL_19:
   ExReleaseResourceLite(v6);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v3;
 }

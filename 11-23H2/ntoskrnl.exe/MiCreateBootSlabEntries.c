@@ -21,21 +21,20 @@ __int64 __fastcall MiCreateBootSlabEntries(__int64 a1, unsigned __int64 a2, __in
   __int64 v8; // r13
   RTL_BITMAP *Pool; // rax
   __int64 v10; // rdi
-  __int64 v11; // r8
-  __int64 v12; // r9
-  _DWORD *v13; // r10
-  int v14; // eax
-  __int64 v15; // r14
-  __int64 *v17; // r11
-  int v18; // ebx
-  __int64 v19; // rbp
+  _DWORD *v11; // r10
+  int v12; // eax
+  __int64 v13; // r14
+  __int64 *v15; // r11
+  int v16; // ebx
+  __int64 v17; // rbp
   __int64 updated; // rax
-  unsigned __int64 v21; // rbx
+  int v19; // r9d
+  unsigned __int64 v20; // rbx
   struct _KPRCB *CurrentPrcb; // r9
-  unsigned __int64 v23; // r8
+  unsigned __int64 v22; // r8
   __int64 CachedResidentAvailable; // rdx
-  bool v25; // zf
-  signed __int32 v26; // eax
+  bool v24; // zf
+  signed __int32 v25; // eax
 
   v4 = a4;
   v5 = a3;
@@ -59,76 +58,76 @@ __int64 __fastcall MiCreateBootSlabEntries(__int64 a1, unsigned __int64 a2, __in
     *(_QWORD *)&Pool[2].SizeOfBitMap = v6 + 511;
     Pool[1].Buffer = (unsigned int *)v6;
     RtlSetAllBits(Pool + 3);
-    v13 = (_DWORD *)(v10 + 140);
+    v11 = (_DWORD *)(v10 + 140);
     if ( v4 )
     {
-      *v13 |= 3u;
+      *v11 |= 3u;
     }
-    v14 = dword_140C6F46C;
-    if ( _bittest(&v14, *(_DWORD *)(a1 + 80)) )
+    v12 = dword_140C6F46C;
+    if ( _bittest(&v12, *(_DWORD *)(a1 + 80)) )
     {
-      *v13 |= 2u;
+      *v11 |= 2u;
     }
-    v15 = 0LL;
+    v13 = 0LL;
     if ( *(_DWORD *)(a1 + 80) <= 3u )
     {
-      v17 = (__int64 *)v8;
-      v18 = 512;
+      v15 = (__int64 *)v8;
+      v16 = 512;
       v8 += 24576LL;
       do
       {
-        v19 = v15;
-        if ( !*(v17 - 1) )
+        v17 = v13;
+        if ( !*(v15 - 1) )
         {
-          updated = MiUpdatePageFileHighInPte(*v17, (*v13 & 2) != 0 ? 7LL : 3LL);
-          *v17 = updated;
-          ++v15;
+          updated = MiUpdatePageFileHighInPte(*v15, (*v11 & 2) != 0 ? 7LL : 3LL);
+          *v15 = updated;
+          ++v13;
           --qword_140C69A70;
-          if ( (_DWORD)v12 )
+          if ( v19 )
           {
-            v15 = v19;
+            v13 = v17;
           }
         }
-        v17 += 6;
-        --v18;
+        v15 += 6;
+        --v16;
       }
-      while ( v18 );
+      while ( v16 );
     }
-    if ( (*v13 & 1) != 0 )
+    if ( (*v11 & 1) != 0 )
     {
       qword_140C6FAD0 += 512LL;
     }
-    if ( (*v13 & 2) != 0 )
+    if ( (*v11 & 2) != 0 )
     {
       goto LABEL_12;
     }
-    v21 = 512 - v15;
-    if ( v15 != 512 )
+    v20 = 512 - v13;
+    if ( v13 != 512 )
     {
-      MiReturnCommit((__int64)MiSystemPartition, 512 - v15, v11, v12);
+      MiReturnCommit((__int64)MiSystemPartition, 512 - v13);
       CurrentPrcb = KeGetCurrentPrcb();
-      v23 = 512 - v15;
+      v22 = 512 - v13;
       CachedResidentAvailable = (int)CurrentPrcb->CachedResidentAvailable;
       if ( (_DWORD)CachedResidentAvailable == -1 )
       {
         goto LABEL_32;
       }
-      if ( v21 + CachedResidentAvailable <= 0x100 && v21 < 0x80000 )
+      if ( v20 + CachedResidentAvailable <= 0x100 && v20 < 0x80000 )
       {
         do
         {
-          v26 = _InterlockedCompareExchange(
+          v25 = _InterlockedCompareExchange(
                   (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
-                  CachedResidentAvailable + v21,
+                  CachedResidentAvailable + v20,
                   CachedResidentAvailable);
-          v25 = (_DWORD)CachedResidentAvailable == v26;
-          LODWORD(CachedResidentAvailable) = v26;
-          if ( v25 )
+          v24 = (_DWORD)CachedResidentAvailable == v25;
+          LODWORD(CachedResidentAvailable) = v25;
+          if ( v24 )
           {
             goto LABEL_33;
           }
         }
-        while ( v26 != -1 && v21 + v26 <= 0x100 );
+        while ( v25 != -1 && v20 + v25 <= 0x100 );
       }
       if ( (int)CachedResidentAvailable > 192
         && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
@@ -136,24 +135,24 @@ __int64 __fastcall MiCreateBootSlabEntries(__int64 a1, unsigned __int64 a2, __in
                                                 192,
                                                 CachedResidentAvailable) )
       {
-        v23 = v21 + (int)CachedResidentAvailable - 192;
+        v22 = v20 + (int)CachedResidentAvailable - 192;
       }
-      if ( v23 )
+      if ( v22 )
       {
 LABEL_32:
-        _InterlockedExchangeAdd64(&qword_140C6F880, v23);
+        _InterlockedExchangeAdd64(&qword_140C6F880, v22);
       }
 LABEL_33:
-      qword_140C69A68 -= v21;
+      qword_140C69A68 -= v20;
     }
-    qword_140C6FAD8 += v15;
+    qword_140C6FAD8 += v13;
 LABEL_12:
     if ( _bittest64((const signed __int64 *)qword_140C6F430, v6 >> 9) )
     {
       KeBugCheckEx(0x1Au, 0x3030311uLL, *(_QWORD *)(v10 + 24), *(int *)(a1 + 80), 0LL);
     }
     _bittestandset64((signed __int64 *)qword_140C6F430, v6 >> 9);
-    MiUpdateLargePageBitMap((unsigned __int64)MiSystemPartition, v6, 0x200uLL, 1u, 0);
+    MiUpdateLargePageBitMap((__int64)MiSystemPartition, v6, 0x200uLL, 1, 0);
     MiInsertSlabEntry((__int64)MiSystemPartition, a1, v10, 0);
     v4 = a4;
     v6 += 512LL;

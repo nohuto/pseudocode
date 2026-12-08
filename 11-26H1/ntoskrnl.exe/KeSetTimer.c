@@ -69,7 +69,7 @@ BOOLEAN __stdcall KeSetTimer(PKTIMER Timer, LARGE_INTEGER DueTime, PKDPC Dpc)
   }
   else
   {
-    DifObjTrkInsertItem(0x31u, (unsigned __int64)Timer, 0, 0LL);
+    DifObjTrkInsertItem(0x31u, (unsigned __int64)Timer, 0);
     v32 = 1;
   }
   v8 = (_KDPC *)(KiWaitNever ^ __ROR8__((unsigned __int64)Timer ^ _byteswap_uint64(KiWaitAlways ^ v5), KiWaitNever));

@@ -27,17 +27,15 @@ __int64 __fastcall NtUserUpdateWindowTrackingInfo(__int64 a1, volatile void *a2,
   int v14; // ecx
   __int64 v15; // rdx
   __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  int v19; // eax
+  int v17; // eax
   __int64 ULong64FromUser; // rax
-  int v21; // ebx
-  __int64 v22; // rax
-  __int64 v24; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v25; // [rsp+28h] [rbp-40h]
-  __int64 v26; // [rsp+30h] [rbp-38h]
+  int v19; // ebx
+  __int64 v20; // rax
+  __int64 v22; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v23; // [rsp+28h] [rbp-40h]
+  __int64 v24; // [rsp+30h] [rbp-38h]
   ULONG_PTR BugCheckParameter3[5]; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v28; // [rsp+88h] [rbp+20h] BYREF
+  __int64 v26; // [rsp+88h] [rbp+20h] BYREF
 
   v6 = (const struct tagTHREADINFO *)EnterCrit(0LL, 1LL);
   v7 = ValidateHwnd(a1);
@@ -53,24 +51,24 @@ __int64 __fastcall NtUserUpdateWindowTrackingInfo(__int64 a1, volatile void *a2,
       if ( IsShellParticipatesInSizing(v10, v12) )
       {
         if ( *((_QWORD *)v6 + 57) == *((_QWORD *)ShellWindowManagement::GetThread(v13) + 57)
-          && (LOBYTE(v19) = IAMThreadAccessGranted(v6, v16, v17, v18), v19) )
+          && (LOBYTE(v17) = IAMThreadAccessGranted(v6, v16), v17) )
         {
           ULong64FromUser = RtlReadULong64FromUser(a2);
-          v21 = ULong64FromUser;
-          v25 = ULong64FromUser;
-          v24 = ULong64FromUser;
-          v22 = RtlReadULong64FromUser(a3);
-          v26 = v22;
-          v28 = v22;
-          if ( v21 > 0
-            && SHIDWORD(v25) > 0
-            && (int)v22 > 0
-            && SHIDWORD(v22) > 0
-            && v21 >= (int)v22
-            && SHIDWORD(v25) >= SHIDWORD(v26) )
+          v19 = ULong64FromUser;
+          v23 = ULong64FromUser;
+          v22 = ULong64FromUser;
+          v20 = RtlReadULong64FromUser(a3);
+          v24 = v20;
+          v26 = v20;
+          if ( v19 > 0
+            && SHIDWORD(v23) > 0
+            && (int)v20 > 0
+            && SHIDWORD(v20) > 0
+            && v19 >= (int)v20
+            && SHIDWORD(v23) >= SHIDWORD(v24) )
           {
-            ShellWindowManagement::TransformWindowTrackInfo((__int64)v10, (INT *)&v24, (INT *)&v28, 1);
-            updated = UpdateSizeTrackingInfo(v10, (int *)&v24, (int *)&v28);
+            ShellWindowManagement::TransformWindowTrackInfo((__int64)v10, (INT *)&v22, (INT *)&v26, 1);
+            updated = UpdateSizeTrackingInfo(v10, (int *)&v22, (int *)&v26);
             goto LABEL_7;
           }
           v14 = 87;

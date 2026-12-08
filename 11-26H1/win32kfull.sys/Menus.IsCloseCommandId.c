@@ -9,31 +9,30 @@
 
 bool __fastcall Menus::IsCloseCommandId(int a1)
 {
-  int v2; // edx
-  __int64 v3; // r8
-  char v4; // bl
-  char v5; // di
-  void *v6; // r9
-  char v7; // bl
-  char v8; // di
-  void *v9; // r9
+  __int64 v2; // rdx
+  char v3; // bl
+  char v4; // di
+  void *v5; // r9
+  char v6; // bl
+  char v7; // di
+  void *v8; // r9
 
   if ( !(unsigned int)Feature_UM_Menus_Followups__private_IsEnabledDeviceUsageNoInline() )
   {
     if ( a1 == 32864 )
     {
-      v4 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      v3 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         && (WPP_GLOBAL_Control->Flags[0] & 0x2000) != 0
         && WPP_GLOBAL_Control->Level >= 2u;
-      v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v4 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v3 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v6 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v2, v3) + 70528);
+        v5 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v2) + 70528);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
+          v3,
           v4,
           v5,
-          v6,
           2u,
           0xEu,
           0xFu,
@@ -45,18 +44,18 @@ LABEL_20:
     }
     if ( a1 == 49264 )
     {
-      v7 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      v6 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         && (WPP_GLOBAL_Control->Flags[0] & 0x2000) != 0
         && WPP_GLOBAL_Control->Level >= 2u;
-      v8 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v9 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v2, v3) + 70528);
+        v8 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v2) + 70528);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
+          v6,
           v7,
           v8,
-          v9,
           2u,
           0xEu,
           0x10u,

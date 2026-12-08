@@ -14,24 +14,24 @@ __int64 __fastcall Microsoft::WRL::SimpleClassFactory<EDPNotificationHost,0>::Cr
         __int64 a3,
         _QWORD *a4)
 {
-  int v6; // ebx
-  struct IUnknown *v8; // [rsp+38h] [rbp+10h] BYREF
+  int v4; // ebx
+  struct IUnknown *v6; // [rsp+38h] [rbp+10h] BYREF
 
   *a4 = 0LL;
   if ( a2 )
   {
-    v6 = -2147221232;
+    v4 = -2147221232;
     RoOriginateError(2147746064LL, 0LL);
   }
   else
   {
-    v8 = 0LL;
-    v6 = Microsoft::WRL::Details::MakeAndInitialize<EDPNotificationHost,IUnknown,>(&v8);
-    if ( v6 >= 0 )
+    v6 = 0LL;
+    v4 = Microsoft::WRL::Details::MakeAndInitialize<EDPNotificationHost,IUnknown,>(&v6);
+    if ( v4 >= 0 )
     {
-      v6 = Microsoft::WRL::ComPtr<IShellTaskScheduler>::CopyTo(&v8, a3, (__int64)a4);
+      v4 = Microsoft::WRL::ComPtr<IShellTaskScheduler>::CopyTo(&v6);
     }
-    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v8);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v6);
   }
-  return (unsigned int)v6;
+  return (unsigned int)v4;
 }

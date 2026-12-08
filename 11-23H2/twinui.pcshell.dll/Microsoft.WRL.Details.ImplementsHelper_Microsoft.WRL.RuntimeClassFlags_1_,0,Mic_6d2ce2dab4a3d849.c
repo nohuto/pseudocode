@@ -21,6 +21,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _QWORD *v9; // r8
   __int64 v10; // r10
   _DWORD *v11; // r11
+  _QWORD *v12; // r8
 
   IsEqualGUID = InlineIsEqualGUID(a2, &GUID_b70e5050_39a7_528d_9cca_78e9a03e2720);
   v6 = 0;
@@ -31,13 +32,13 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   else
   {
     v7 = v5 + 8;
-    if ( InlineIsEqualGUID(v3, &GUID_c6d1be9f_c3ef_5ac8_9005_e82eb498d9ea, v4, 0LL) )
+    if ( InlineIsEqualGUID(v3, &GUID_c6d1be9f_c3ef_5ac8_9005_e82eb498d9ea) )
     {
       *v9 = v7;
     }
     else if ( InlineIsEqualGUID(v8, &GUID_7681de37_57d4_54ac_b882_609203cf9c12) )
     {
-      *v9 = v7 + 8;
+      *v12 = v7 + 8;
     }
     else
     {
@@ -47,8 +48,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource,Microsoft::WRL::FtmBase>::CanCastTo(
                              v10 + 32,
-                             v11,
-                             (__int64)v9);
+                             v11);
     }
   }
   return v6;

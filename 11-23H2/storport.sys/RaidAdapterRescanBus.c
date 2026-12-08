@@ -48,7 +48,7 @@ __int64 __fastcall RaidAdapterRescanBus(__int64 a1, int *a2, _BYTE *a3)
     *(_QWORD *)(a1 + 4200) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
     if ( (unsigned int)RaidIsAdapterControlSupported(a1, 11) )
     {
-      RaCallMiniportAdapterControl(a1 + 336, 11LL, 0LL);
+      RaCallMiniportAdapterControl(a1 + 336);
     }
     v13 = *(_DWORD *)(a1 + 4760);
     v14 = RaidAdapterEnumerateBus((unsigned __int8 *)a1, v12, &v18);

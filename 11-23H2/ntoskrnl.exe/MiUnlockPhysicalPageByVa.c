@@ -28,24 +28,22 @@ __int64 __fastcall MiUnlockPhysicalPageByVa(_QWORD *a1, unsigned __int64 a2, int
   int v19; // edi
   __int64 v20; // rbx
   __int64 v21; // r15
-  __int64 v22; // r8
-  __int64 v23; // r9
-  __int64 v24; // [rsp+80h] [rbp+8h] BYREF
-  unsigned __int64 v25; // [rsp+88h] [rbp+10h]
+  __int64 v22; // [rsp+80h] [rbp+8h] BYREF
+  unsigned __int64 v23; // [rsp+88h] [rbp+10h]
   ULONG_PTR BugCheckParameter4; // [rsp+98h] [rbp+20h] BYREF
 
-  v25 = a2;
+  v23 = a2;
   v6 = a1[21];
   v7 = MI_READ_PTE_LOCK_FREE(a2);
   v8 = v7;
-  v24 = v7;
+  v22 = v7;
   v9 = 1LL;
   if ( (v7 & 1) == 0 )
   {
     if ( (v7 & 0x400) != 0 )
     {
       MiReleaseWalkLocks((__int64)a1);
-      v24 = (__int64)(a2 << 25) >> 16;
+      v22 = (__int64)(a2 << 25) >> 16;
       return 2LL;
     }
     v18 = v7;
@@ -63,7 +61,7 @@ __int64 __fastcall MiUnlockPhysicalPageByVa(_QWORD *a1, unsigned __int64 a2, int
     v10 = (v18 >> 12) & 0xFFFFFFFFFFLL;
     goto LABEL_18;
   }
-  v10 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v24) >> 12) & 0xFFFFFFFFFFLL;
+  v10 = ((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v22) >> 12) & 0xFFFFFFFFFFLL;
   if ( a3 < 1 )
   {
 LABEL_18:
@@ -74,12 +72,12 @@ LABEL_18:
       v21 = v9;
       do
       {
-        LODWORD(v24) = 1;
+        LODWORD(v22) = 1;
         BugCheckParameter4 = 0x3FFFFFFFFFLL;
-        MiProbeUnlockPage(v20, v19 + 256, (__int64 *)&BugCheckParameter4, (int *)&v24);
+        MiProbeUnlockPage(v20, v19 + 256, (__int64 *)&BugCheckParameter4, (int *)&v22);
         if ( BugCheckParameter4 != 0x3FFFFFFFFFLL )
         {
-          MiUnlockPageTableCharges(48 * BugCheckParameter4 - 0x220000000000LL, v24, v22, v23);
+          MiUnlockPageTableCharges(48 * BugCheckParameter4 - 0x220000000000LL, v22);
         }
         v20 += 48LL;
         --v21;

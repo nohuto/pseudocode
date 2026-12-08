@@ -23,27 +23,25 @@ void __fastcall CImageData::_CopyImageProperties(CImageData *this, struct Image 
   int PropertyIdList; // eax
   __int64 v11; // rsi
   unsigned int PropertyItemSize; // eax
-  unsigned int v13; // r15d
-  HLOCAL v14; // rax
-  void *v15; // rdi
+  HLOCAL v13; // rdi
   int Width; // eax
-  int v17; // eax
+  int v15; // eax
   HLOCAL hMem; // [rsp+20h] [rbp-48h] BYREF
-  unsigned __int64 v19; // [rsp+28h] [rbp-40h] BYREF
+  unsigned __int64 v17; // [rsp+28h] [rbp-40h] BYREF
 
-  LODWORD(v19) = 0;
-  PropertyCount = GdipGetPropertyCount(*((_QWORD *)a2 + 1), (__int64)&v19);
+  LODWORD(v17) = 0;
+  PropertyCount = GdipGetPropertyCount(*((_QWORD *)a2 + 1), (__int64)&v17);
   if ( PropertyCount )
   {
     *((_DWORD *)a2 + 4) = PropertyCount;
   }
-  v6 = v19;
-  if ( (_DWORD)v19 )
+  v6 = v17;
+  if ( (_DWORD)v17 )
   {
-    v7 = (unsigned int)v19;
+    v7 = (unsigned int)v17;
     hMem = 0LL;
-    v19 = 0LL;
-    if ( (int)ULongLongMult(v7, 4uLL, &v19) >= 0 && (int)CTLocalAllocPolicy::Alloc(v8, 64, v19, &hMem) >= 0 )
+    v17 = 0LL;
+    if ( (int)ULongLongMult(v7, 4uLL, &v17) >= 0 && (int)CTLocalAllocPolicy::Alloc(v8, 64, v17, &hMem) >= 0 )
     {
       v9 = (unsigned int *)hMem;
       PropertyIdList = GdipGetPropertyIdList(*((_QWORD *)a2 + 1), v6, (__int64)hMem);
@@ -71,23 +69,21 @@ LABEL_25:
             goto LABEL_24;
         }
         PropertyItemSize = Gdiplus::Image::GetPropertyItemSize(a2, v9[v11]);
-        v13 = PropertyItemSize;
         if ( !PropertyItemSize )
         {
           goto LABEL_24;
         }
-        v14 = LocalAlloc(0x40u, PropertyItemSize);
-        v15 = v14;
-        if ( !v14 )
+        v13 = LocalAlloc(0x40u, PropertyItemSize);
+        if ( !v13 )
         {
           goto LABEL_24;
         }
-        if ( !(unsigned int)Gdiplus::Image::GetPropertyItem((__int64)a2, v9[v11], v13, (__int64)v14) )
+        if ( !(unsigned int)Gdiplus::Image::GetPropertyItem((__int64)a2) )
         {
           break;
         }
 LABEL_23:
-        LocalFree(v15);
+        LocalFree(v13);
 LABEL_24:
         ++v11;
         if ( !--v6 )
@@ -107,12 +103,12 @@ LABEL_24:
         }
         Width = Gdiplus::Image::GetHeight(a3);
       }
-      _SetPropertyItemValue((struct Gdiplus::PropertyItem *)v15, Width);
+      _SetPropertyItemValue((struct Gdiplus::PropertyItem *)v13, Width);
 LABEL_21:
-      v17 = GdipSetPropertyItem(*((_QWORD *)a3 + 1), (__int64)v15);
-      if ( v17 )
+      v15 = GdipSetPropertyItem(*((_QWORD *)a3 + 1), (__int64)v13);
+      if ( v15 )
       {
-        *((_DWORD *)a3 + 4) = v17;
+        *((_DWORD *)a3 + 4) = v15;
       }
       goto LABEL_23;
     }

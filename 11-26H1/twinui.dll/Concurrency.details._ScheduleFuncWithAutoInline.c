@@ -18,49 +18,47 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall Concurrency::details::_ScheduleFuncWithAutoInline(__int64 a1, int a2)
 {
-  void *v4; // rsi
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // rbx
-  __int64 v8; // rax
-  void (__fastcall ***v9)(_QWORD, void (__fastcall *)(__int64), void *); // rcx
-  std::_Ref_count_base *v10; // rbx
-  void *v11; // [rsp+50h] [rbp+18h] BYREF
+  void *v3; // rsi
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rbx
+  __int64 v7; // rax
+  void (__fastcall ***v8)(_QWORD, void (__fastcall *)(__int64), void *); // rcx
+  std::_Ref_count_base *v9; // rbx
+  void *v10; // [rsp+50h] [rbp+18h] BYREF
 
-  v4 = operator new(64LL);
-  v11 = v4;
-  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(
-    (__int64)v4,
-    a1);
+  v3 = operator new(64LL);
+  v10 = v3;
+  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>((__int64)v3);
   if ( a2 == -1 )
   {
-    Concurrency::details::_TaskProcThunk::_Bridge((__int64)v4);
+    Concurrency::details::_TaskProcThunk::_Bridge((__int64)v3);
   }
   else
   {
-    std::call_once<_lambda_0e64988457575224279dcb6d61e61bdd_,>(v6, v5);
-    v7 = `Concurrency::details::_GetStaticAmbientSchedulerRef'::`2'::_S_scheduler_address;
-    v8 = *(_QWORD *)(`Concurrency::details::_GetStaticAmbientSchedulerRef'::`2'::_S_scheduler_address + 8);
+    std::call_once<_lambda_0e64988457575224279dcb6d61e61bdd_,>(v5, v4);
+    v6 = `Concurrency::details::_GetStaticAmbientSchedulerRef'::`2'::_S_scheduler_address;
+    v7 = *(_QWORD *)(`Concurrency::details::_GetStaticAmbientSchedulerRef'::`2'::_S_scheduler_address + 8);
+    if ( v7 )
+    {
+      _InterlockedIncrement((volatile signed __int32 *)(v7 + 8));
+    }
+    v8 = *(void (__fastcall ****)(_QWORD, void (__fastcall *)(__int64), void *))v6;
+    v9 = *(std::_Ref_count_base **)(v6 + 8);
     if ( v8 )
     {
-      _InterlockedIncrement((volatile signed __int32 *)(v8 + 8));
-    }
-    v9 = *(void (__fastcall ****)(_QWORD, void (__fastcall *)(__int64), void *))v7;
-    v10 = *(std::_Ref_count_base **)(v7 + 8);
-    if ( v9 )
-    {
-      (**v9)(v9, Concurrency::details::_TaskProcThunk::_Bridge, v4);
+      (**v8)(v8, Concurrency::details::_TaskProcThunk::_Bridge, v3);
     }
     else
     {
       Concurrency::details::_DefaultPPLTaskScheduler::schedule(
-        (Concurrency::details::_DefaultPPLTaskScheduler *)&v11,
+        (Concurrency::details::_DefaultPPLTaskScheduler *)&v10,
         (void (*)(void *))Concurrency::details::_TaskProcThunk::_Bridge,
-        v4);
+        v3);
     }
-    if ( v10 )
+    if ( v9 )
     {
-      std::_Ref_count_base::_Decref(v10);
+      std::_Ref_count_base::_Decref(v9);
     }
   }
 }

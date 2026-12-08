@@ -143,7 +143,7 @@ LABEL_5:
   *(_QWORD *)v10 = ValidPte;
   if ( v12 )
   {
-    MiWritePteShadow(v10, ValidPte);
+    MiWritePteShadow(v10);
   }
   v14 = (__int64)(a2 << 25) >> 16;
   memmove((void *)Phase0Mapping, (const void *)v14, v13);
@@ -158,7 +158,7 @@ LABEL_15:
       *v21 = v20;
       if ( v22 )
       {
-        MiWritePteShadow((__int64)v21, v20);
+        MiWritePteShadow((__int64)v21);
       }
       v4 = Phase0Mapping;
       goto LABEL_11;
@@ -214,7 +214,7 @@ LABEL_9:
   *(_QWORD *)v10 = v15;
   if ( v16 )
   {
-    MiWritePteShadow(v10, v15);
+    MiWritePteShadow(v10);
   }
 LABEL_11:
   v41 = v41 ^ (v41 ^ (v6 << 12)) & 0xFFFFFFFFFF000LL | 0x20;

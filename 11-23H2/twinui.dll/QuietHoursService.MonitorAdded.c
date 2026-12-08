@@ -7,13 +7,13 @@
  *     ?SubscribeToMonitorEvents@QuietHoursService@@AEAAJPEAUIImmersiveMonitor@@@Z
  */
 
-__int64 __fastcall QuietHoursService::MonitorAdded(__int64 **this, IUnknown *a2)
+__int64 __fastcall QuietHoursService::MonitorAdded(QuietHoursService *this, IUnknown *a2)
 {
   int v2; // eax
   unsigned int v3; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v2 = QuietHoursService::SubscribeToMonitorEvents(this - 13, a2);
+  v2 = QuietHoursService::SubscribeToMonitorEvents((QuietHoursService *)((char *)this - 104), a2);
   v3 = v2;
   if ( v2 >= 0 )
   {

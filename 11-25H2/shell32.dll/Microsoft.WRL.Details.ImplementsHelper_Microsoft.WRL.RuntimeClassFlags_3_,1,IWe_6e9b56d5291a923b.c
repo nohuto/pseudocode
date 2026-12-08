@@ -33,7 +33,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   }
   else
   {
-    if ( InlineIsEqualGUID(v2, &GUID_8a9b29f1_7ca7_49de_9bd3_3c5b7184f616, v3, 0LL) )
+    if ( InlineIsEqualGUID(v2, &GUID_8a9b29f1_7ca7_49de_9bd3_3c5b7184f616) )
     {
       *v7 = v9;
     }

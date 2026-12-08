@@ -49,12 +49,12 @@ LABEL_4:
     {
       if ( IsArranged(*((const struct tagWND **)a1 + 2)) )
       {
-        NotifyShell::ArrangementCompleted(*((const struct tagWND **)a1 + 2), *((unsigned int *)a1 + 94), 1LL);
+        NotifyShell::ArrangementCompleted(*((const struct tagWND **)a1 + 2), *((unsigned int *)a1 + 94), 1);
         LastWokenThread::Set(*(_QWORD *)(v6 + 16), 1LL, 0LL);
       }
       else if ( (*((_DWORD *)a1 + 50) & 0x20000000) != 0 )
       {
-        NotifyShell::ArrangementCompleted(*((const struct tagWND **)a1 + 2), *((unsigned int *)a1 + 94), 2LL);
+        NotifyShell::ArrangementCompleted(*((const struct tagWND **)a1 + 2), *((unsigned int *)a1 + 94), 2);
       }
     }
     v7 = 3LL;
@@ -62,6 +62,6 @@ LABEL_4:
     {
       v7 = 1LL;
     }
-    NotifyShell::DragSizeInfo(*((const struct tagWND **)a1 + 2), v7, 0LL);
+    NotifyShell::DragSizeInfo(*((const struct tagWND **)a1 + 2), v7, 0);
   }
 }

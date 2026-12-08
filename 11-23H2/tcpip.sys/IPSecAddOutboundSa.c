@@ -91,7 +91,7 @@ __int64 __fastcall IPSecAddOutboundSa(
   IPSecTranslateUserModeFlags(a1, 0, v24);
   v13 = (int *)(v8 + 63);
   *((_DWORD *)v8 + 126) |= *(_DWORD *)(a2 + 504) & 0x10008001;
-  IPSecSetupSaLifetime((__int64)v8, (_DWORD *)(a1 + 16), a1 + 28);
+  IPSecSetupSaLifetime((__int64)v8, (_DWORD *)(a1 + 16));
   v14 = *(__int64 **)(a1 + 64);
   if ( v14 )
   {

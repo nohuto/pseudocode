@@ -12,7 +12,6 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
         volatile signed __int32 *a2)
 {
   int v4; // ebx
-  __int64 v5; // r8
 
   v4 = Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::CheckValidStateForAsyncInfoCall(a1);
   if ( v4 < 0 )
@@ -23,8 +22,7 @@ __int64 __fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperatio
   {
     Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::ErrorCode(
       a1,
-      a2,
-      v5);
+      a2);
   }
   return (unsigned int)v4;
 }

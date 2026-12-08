@@ -33,7 +33,7 @@ __int64 __fastcall MiMarkLargePagePte(__int64 a1, unsigned __int64 a2, int a3)
         }
         while ( v8 );
       }
-      MiUpdateLargePageBitMap((unsigned __int64)MiSystemPartition, v6, v7, 1u, 0);
+      MiUpdateLargePageBitMap((__int64)MiSystemPartition, v6, v7, 1, 0);
     }
   }
   return 0LL;

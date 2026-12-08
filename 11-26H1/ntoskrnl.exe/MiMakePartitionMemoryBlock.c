@@ -21,139 +21,138 @@
 
 void __fastcall MiMakePartitionMemoryBlock(ULONG_PTR *a1)
 {
-  __int64 v2; // rcx
-  _QWORD *v3; // rax
-  _QWORD *v4; // rbx
-  _QWORD *v5; // rax
-  _QWORD *v6; // rcx
-  _QWORD *v7; // rax
-  __int64 v8; // r15
-  int v9; // edi
-  unsigned __int64 v10; // rbx
+  _QWORD *v2; // rax
+  _QWORD *v3; // rbx
+  _QWORD *v4; // rax
+  _QWORD *v5; // rcx
+  _QWORD *v6; // rax
+  __int64 v7; // r15
+  int v8; // edi
+  unsigned __int64 v9; // rbx
   int CurrentProcessorColor; // eax
   _DWORD *PoolMm; // rax
-  void *v13; // r14
-  _QWORD *v14; // rbx
+  void *v12; // r14
+  _QWORD *v13; // rbx
   _QWORD *i; // rax
-  _QWORD *v16; // rax
-  _QWORD *v17; // rcx
-  _QWORD *v18; // rax
-  __int64 v19; // [rsp+20h] [rbp-99h] BYREF
-  __int128 v20; // [rsp+28h] [rbp-91h]
-  __int64 v21; // [rsp+38h] [rbp-81h]
-  _BYTE v22[40]; // [rsp+40h] [rbp-79h] BYREF
-  unsigned __int64 v23; // [rsp+68h] [rbp-51h]
-  __int64 v24; // [rsp+70h] [rbp-49h]
-  _BYTE v25[64]; // [rsp+90h] [rbp-29h] BYREF
-  _DWORD *v26; // [rsp+D0h] [rbp+17h]
+  _QWORD *v15; // rax
+  _QWORD *v16; // rcx
+  _QWORD *v17; // rax
+  __int64 v18; // [rsp+20h] [rbp-99h] BYREF
+  __int128 v19; // [rsp+28h] [rbp-91h]
+  __int64 v20; // [rsp+38h] [rbp-81h]
+  _BYTE v21[40]; // [rsp+40h] [rbp-79h] BYREF
+  unsigned __int64 v22; // [rsp+68h] [rbp-51h]
+  __int64 v23; // [rsp+70h] [rbp-49h]
+  _BYTE v24[64]; // [rsp+90h] [rbp-29h] BYREF
+  _DWORD *v25; // [rsp+D0h] [rbp+17h]
 
-  v19 = 0LL;
-  v21 = 0LL;
-  memset_0(v25, 0, 0x48uLL);
-  memset_0(v22, 0, 0x48uLL);
+  v18 = 0LL;
+  v20 = 0LL;
+  memset_0(v24, 0, 0x48uLL);
+  memset_0(v21, 0, 0x48uLL);
   if ( a1 != &MiSystemPartition )
   {
-    v3 = (_QWORD *)a1[3];
-    v4 = 0LL;
+    v2 = (_QWORD *)a1[3];
+    v3 = 0LL;
+    while ( v2 )
+    {
+      v3 = v2;
+      v2 = (_QWORD *)*v2;
+    }
     while ( v3 )
     {
-      v4 = v3;
-      v3 = (_QWORD *)*v3;
-    }
-    while ( v4 )
-    {
-      v5 = (_QWORD *)v4[1];
-      v6 = v4;
-      if ( v5 )
+      v4 = (_QWORD *)v3[1];
+      v5 = v3;
+      if ( v4 )
       {
-        v4 = (_QWORD *)v4[1];
-        if ( *v5 )
+        v3 = (_QWORD *)v3[1];
+        if ( *v4 )
         {
           do
           {
-            v4 = (_QWORD *)*v4;
+            v3 = (_QWORD *)*v3;
           }
-          while ( *v4 );
+          while ( *v3 );
         }
       }
       else
       {
         do
         {
-          v7 = v4;
-          v4 = (_QWORD *)(v4[2] & 0xFFFFFFFFFFFFFFFCuLL);
+          v6 = v3;
+          v3 = (_QWORD *)(v3[2] & 0xFFFFFFFFFFFFFFFCuLL);
         }
-        while ( v4 && (_QWORD *)*v4 != v7 );
+        while ( v3 && (_QWORD *)*v3 != v6 );
       }
-      MiActOnPartitionNodePages(v6, 7u, 0, (__int64)v22);
+      MiActOnPartitionNodePages(v5, 7u, 0, (__int64)v21);
     }
-    v8 = v24;
-    v9 = 1;
-    v20 = 0LL;
-    if ( !v24 )
+    v7 = v23;
+    v8 = 1;
+    v19 = 0LL;
+    if ( !v23 )
     {
       goto LABEL_33;
     }
-    v10 = v23;
-    if ( v23 <= 0x7FFFFFFFFFFFFFFLL )
+    v9 = v22;
+    if ( v22 <= 0x7FFFFFFFFFFFFFFLL )
     {
-      CurrentProcessorColor = MmGetCurrentProcessorColor(v2);
-      PoolMm = ExAllocatePoolMm(64LL, 16 * v10 + 16, 1817013581LL, CurrentProcessorColor | 0x80000000);
-      v13 = PoolMm;
+      CurrentProcessorColor = MmGetCurrentProcessorColor();
+      PoolMm = ExAllocatePoolMm(64LL, 16 * v9 + 16, 1817013581LL, CurrentProcessorColor | 0x80000000);
+      v12 = PoolMm;
       if ( PoolMm )
       {
-        v26 = PoolMm;
-        *PoolMm = v10;
-        v14 = 0LL;
-        *((_QWORD *)PoolMm + 1) = v8;
+        v25 = PoolMm;
+        *PoolMm = v9;
+        v13 = 0LL;
+        *((_QWORD *)PoolMm + 1) = v7;
         for ( i = (_QWORD *)a1[3]; i; i = (_QWORD *)*i )
         {
-          v14 = i;
+          v13 = i;
         }
-        while ( v14 )
+        while ( v13 )
         {
-          v16 = (_QWORD *)v14[1];
-          v17 = v14;
-          if ( v16 )
+          v15 = (_QWORD *)v13[1];
+          v16 = v13;
+          if ( v15 )
           {
-            v14 = (_QWORD *)v14[1];
-            if ( *v16 )
+            v13 = (_QWORD *)v13[1];
+            if ( *v15 )
             {
               do
               {
-                v14 = (_QWORD *)*v14;
+                v13 = (_QWORD *)*v13;
               }
-              while ( *v14 );
+              while ( *v13 );
             }
           }
           else
           {
             do
             {
-              v18 = v14;
-              v14 = (_QWORD *)(v14[2] & 0xFFFFFFFFFFFFFFFCuLL);
+              v17 = v13;
+              v13 = (_QWORD *)(v13[2] & 0xFFFFFFFFFFFFFFFCuLL);
             }
-            while ( v14 && (_QWORD *)*v14 != v18 );
+            while ( v13 && (_QWORD *)*v13 != v17 );
           }
-          MiActOnPartitionNodePages(v17, 8u, 0, (__int64)v25);
+          MiActOnPartitionNodePages(v16, 8u, 0, (__int64)v24);
         }
-        *(_QWORD *)&v20 = MiConvertInitialMemoryBlock((__int64)a1, (__int64)v13);
-        ExFreePoolWithTag(v13, 0);
-        if ( (_QWORD)v20 )
+        *(_QWORD *)&v19 = MiConvertInitialMemoryBlock((__int64)a1, (__int64)v12);
+        ExFreePoolWithTag(v12, 0);
+        if ( (_QWORD)v19 )
         {
-          *((_QWORD *)&v20 + 1) = MiCreateNodeLists((__int64)a1, v20);
-          if ( *((_QWORD *)&v20 + 1) )
+          *((_QWORD *)&v19 + 1) = MiCreateNodeLists((__int64)a1, v19);
+          if ( *((_QWORD *)&v19 + 1) )
           {
 LABEL_33:
-            MiUpdatePartitionMemory((__int64)a1, (__int64)&v19, v9);
+            MiUpdatePartitionMemory((__int64)a1, (__int64)&v18, v8);
             return;
           }
-          MiDereferencePageRuns(v20);
-          *(_QWORD *)&v20 = 0LL;
+          MiDereferencePageRuns(v19);
+          *(_QWORD *)&v19 = 0LL;
         }
       }
     }
-    v9 = 0;
+    v8 = 0;
     goto LABEL_33;
   }
 }

@@ -42,7 +42,7 @@ __int64 __fastcall RtlRemoveDynamicUserFunctionTable(__int64 a1)
   Process = CurrentThread->Process;
   --CurrentThread->SpecialApcDisable;
   p_SwapListEntry = (volatile signed __int64 *)&Process[3].SwapListEntry;
-  v5 = KeAbPreAcquire((__int64)&Process[3].SwapListEntry, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&Process[3].SwapListEntry, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&Process[3].SwapListEntry, 0LL) )
   {

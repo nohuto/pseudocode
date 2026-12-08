@@ -11,92 +11,84 @@
  *     HasRawInputForegroundTarget
  */
 
-__int64 __fastcall HandleRawInput(void *a1, struct _KEYBOARD_INPUT_DATA *a2, __int64 a3, __int64 a4)
+__int64 __fastcall HandleRawInput(void *a1, struct _KEYBOARD_INPUT_DATA *a2, unsigned int *a3)
 {
-  unsigned int v7; // ebx
-  int v8; // edx
-  __int64 v9; // r8
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
-  int v13; // r14d
-  __int64 v14; // rsi
-  int v15; // r15d
-  int v16; // eax
-  int v18; // edx
-  __int16 v19; // ax
-  unsigned __int16 v20; // ax
-  _BYTE v21[8]; // [rsp+30h] [rbp-30h] BYREF
-  __int64 v22; // [rsp+38h] [rbp-28h]
-  __int128 v23; // [rsp+40h] [rbp-20h] BYREF
-  __int64 v24; // [rsp+50h] [rbp-10h]
+  unsigned int v6; // ebx
+  __int64 v7; // rdx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  int v10; // r14d
+  __int64 v11; // rsi
+  int v12; // r15d
+  int v13; // eax
+  int v15; // edx
+  __int16 v16; // ax
+  unsigned __int16 v17; // ax
+  _BYTE v18[8]; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v19; // [rsp+38h] [rbp-28h]
+  __int128 v20; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v21; // [rsp+50h] [rbp-10h]
 
-  v7 = 0;
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v21, (__int64)a2, a3, a4);
-  v23 = 0LL;
-  v24 = 0LL;
-  v13 = HasRawInputForegroundTarget(&v23, v8, v9);
-  v14 = *((_QWORD *)&v23 + 1);
-  if ( !*(_DWORD *)(a3 + 20) )
+  v6 = 0;
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v18, (__int64)a2);
+  v20 = 0LL;
+  v21 = 0LL;
+  v10 = HasRawInputForegroundTarget(&v20, v7);
+  v11 = *((_QWORD *)&v20 + 1);
+  if ( !a3[5] )
   {
     goto LABEL_2;
   }
-  if ( !v13 )
+  if ( !v10 )
   {
 LABEL_9:
-    if ( v21[0] )
+    if ( v18[0] )
     {
-      --*(_DWORD *)(v22 + 28);
+      --*(_DWORD *)(v19 + 28);
     }
-    return v7;
+    return v6;
   }
-  if ( (*(_DWORD *)(*((_QWORD *)&v23 + 1) + 1360LL) & 0x200000) != 0 )
+  if ( (*(_DWORD *)(*((_QWORD *)&v20 + 1) + 1360LL) & 0x200000) != 0 )
   {
 LABEL_2:
-    v15 = 0;
-    if ( v13 )
+    v12 = 0;
+    if ( v10 )
     {
-      v16 = PostRawKeyboardInputToForeground(
-              (__int64 **)&v23,
-              *(_DWORD *)a3,
-              a1,
-              a2,
-              *(_DWORD *)(a3 + 4),
-              *(_WORD *)(a3 + 8));
-      v14 = *((_QWORD *)&v23 + 1);
-      v15 = v16;
+      v13 = PostRawKeyboardInputToForeground((__int64 **)&v20, *a3, a1, a2, a3[1], *((_WORD *)a3 + 4));
+      v11 = *((_QWORD *)&v20 + 1);
+      v12 = v13;
     }
-    if ( !*(_DWORD *)(a3 + 20) )
+    if ( !a3[5] )
     {
-      if ( *(_DWORD *)(W32GetUserSessionState(v11, v10, v12) + 17888) )
+      if ( *(_DWORD *)(W32GetUserSessionState(v9, v8) + 17888) )
       {
-        PostRawKeyboardInputToSinks(*(_DWORD *)a3, a1, a2, *(_DWORD *)(a3 + 4), *(_WORD *)(a3 + 8), v15);
+        PostRawKeyboardInputToSinks(*a3, a1, a2, a3[1], *((_WORD *)a3 + 4), v12);
       }
-      if ( *(_DWORD *)(a3 + 12) )
+      if ( a3[3] )
       {
         goto LABEL_12;
       }
     }
-    if ( !v13 )
+    if ( !v10 )
     {
       goto LABEL_9;
     }
   }
-  if ( !*(_DWORD *)(a3 + 16) )
+  if ( !a3[4] )
   {
-    if ( (unsigned int)HasHidTable(v14) )
+    if ( (unsigned int)HasHidTable(v11) )
     {
-      v18 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v14 + 456) + 824LL) + 100LL);
-      if ( (v18 & 0x20) != 0 )
+      v15 = *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v11 + 456) + 824LL) + 100LL);
+      if ( (v15 & 0x20) != 0 )
       {
-        if ( (*(_DWORD *)(v14 + 1360) & 0x200000) != 0 || (v19 = *(_WORD *)(a3 + 8), v19 != 18) && v19 != 9 )
+        if ( (*(_DWORD *)(v11 + 1360) & 0x200000) != 0 || (v16 = *((_WORD *)a3 + 4), v16 != 18) && v16 != 9 )
         {
-          if ( (v18 & 0x400) == 0 || (v20 = *(_WORD *)(a3 + 8), v20 < 0xA6u) || v20 > 0xB7u )
+          if ( (v15 & 0x400) == 0 || (v17 = *((_WORD *)a3 + 4), v17 < 0xA6u) || v17 > 0xB7u )
           {
-            v7 = 1;
-            AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v21);
-            AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v21);
-            return v7;
+            v6 = 1;
+            AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v18);
+            AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v18);
+            return v6;
           }
         }
       }
@@ -104,10 +96,10 @@ LABEL_2:
     goto LABEL_9;
   }
 LABEL_12:
-  v7 = 1;
-  if ( v21[0] )
+  v6 = 1;
+  if ( v18[0] )
   {
-    --*(_DWORD *)(v22 + 28);
+    --*(_DWORD *)(v19 + 28);
   }
-  return v7;
+  return v6;
 }

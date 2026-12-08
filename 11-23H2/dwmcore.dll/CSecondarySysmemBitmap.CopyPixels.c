@@ -13,11 +13,10 @@
 __int64 __fastcall CSecondarySysmemBitmap::CopyPixels(
         __int64 a1,
         _DWORD *a2,
-        __int64 a3,
+        unsigned int a3,
         unsigned int a4,
         unsigned __int8 *a5)
 {
-  unsigned int v6; // ebp
   _DWORD *v8; // rdx
   __int64 v9; // rcx
   __int64 v10; // r10
@@ -31,8 +30,7 @@ __int64 __fastcall CSecondarySysmemBitmap::CopyPixels(
   __int64 v18; // rcx
   unsigned int v19; // ebx
 
-  v6 = a3;
-  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(a1 + 32, a2, a3)
+  if ( !TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::DoesContain(a1 + 32, a2)
     || TMilRect<unsigned int,MilRectU,Mil3DRectU,RectUniqueness::NotNeeded>::IsEmpty(v8) )
   {
     v19 = -2147024809;
@@ -50,7 +48,7 @@ __int64 __fastcall CSecondarySysmemBitmap::CopyPixels(
             v14,
             *(_DWORD *)(v16 + 152) - v15,
             (unsigned __int8 *)(*(_QWORD *)(v16 + 144) + v15),
-            v6,
+            a3,
             a4,
             a5);
     v19 = v17;

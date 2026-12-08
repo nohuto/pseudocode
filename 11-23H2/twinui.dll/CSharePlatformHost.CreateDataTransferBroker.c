@@ -28,8 +28,7 @@ __int64 __fastcall CSharePlatformHost::CreateDataTransferBroker(
   v9 = this & -(__int64)(this != 104);
   v6 = Microsoft::WRL::Details::MakeAndInitialize<CDataTransferBrokerCallbacks,IDataTransferBrokerCallbacks,ISharePlatformHost * &>(
          &v8,
-         (__int64 *)&v9,
-         v9);
+         (__int64 *)&v9);
   if ( v6 >= 0 )
   {
     TraceLoggingCorrelationVector::TraceLoggingCorrelationVector((TraceLoggingCorrelationVector *)v10);

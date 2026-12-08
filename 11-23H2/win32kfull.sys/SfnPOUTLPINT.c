@@ -34,46 +34,45 @@ unsigned __int8 *__fastcall SfnPOUTLPINT(
   unsigned __int64 v15; // rdi
   unsigned __int8 *result; // rax
   void *v17; // r13
-  __int64 v18; // rdx
-  __int64 v19; // rax
+  __int64 v18; // rax
+  __int64 v19; // rcx
   __int64 v20; // rcx
-  __int64 v21; // rcx
-  int v22; // esi
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // rcx
-  __int64 *v27; // rcx
-  __int64 v28; // rsi
-  ULONG64 v29; // rcx
-  _BYTE v30[4]; // [rsp+30h] [rbp-398h] BYREF
-  int v31; // [rsp+34h] [rbp-394h] BYREF
-  unsigned __int8 *v32; // [rsp+38h] [rbp-390h]
-  unsigned __int64 v33; // [rsp+58h] [rbp-370h] BYREF
+  int v21; // esi
+  __int64 v22; // rdx
+  __int64 v23; // rcx
+  __int64 v24; // r8
+  __int64 v25; // rcx
+  __int64 *v26; // rcx
+  __int64 v27; // rsi
+  ULONG64 v28; // rcx
+  _BYTE v29[4]; // [rsp+30h] [rbp-398h] BYREF
+  int v30; // [rsp+34h] [rbp-394h] BYREF
+  unsigned __int8 *v31; // [rsp+38h] [rbp-390h]
+  unsigned __int64 v32; // [rsp+58h] [rbp-370h] BYREF
   SIZE_T Length; // [rsp+60h] [rbp-368h] BYREF
-  void *v35[2]; // [rsp+68h] [rbp-360h]
+  void *v34[2]; // [rsp+68h] [rbp-360h]
   volatile void *Address; // [rsp+78h] [rbp-350h]
-  __int128 v37; // [rsp+90h] [rbp-338h]
-  __int64 v38; // [rsp+A0h] [rbp-328h]
-  __int128 v39; // [rsp+A8h] [rbp-320h] BYREF
-  __int64 v40; // [rsp+B8h] [rbp-310h]
-  __int64 v41; // [rsp+C0h] [rbp-308h]
-  __int128 v42; // [rsp+E8h] [rbp-2E0h] BYREF
-  __int64 v43; // [rsp+F8h] [rbp-2D0h]
-  __int128 v44; // [rsp+100h] [rbp-2C8h]
-  volatile void *v45; // [rsp+110h] [rbp-2B8h]
-  unsigned __int8 v46[96]; // [rsp+120h] [rbp-2A8h] BYREF
-  unsigned __int8 v47[512]; // [rsp+180h] [rbp-248h] BYREF
+  __int128 v36; // [rsp+90h] [rbp-338h]
+  __int64 v37; // [rsp+A0h] [rbp-328h]
+  __int128 v38; // [rsp+A8h] [rbp-320h] BYREF
+  __int64 v39; // [rsp+B8h] [rbp-310h]
+  __int64 v40; // [rsp+C0h] [rbp-308h]
+  __int128 v41; // [rsp+E8h] [rbp-2E0h] BYREF
+  __int64 v42; // [rsp+F8h] [rbp-2D0h]
+  __int128 v43; // [rsp+100h] [rbp-2C8h]
+  volatile void *v44; // [rsp+110h] [rbp-2B8h]
+  unsigned __int8 v45[96]; // [rsp+120h] [rbp-2A8h] BYREF
+  unsigned __int8 v46[512]; // [rsp+180h] [rbp-248h] BYREF
 
-  v35[0] = a4;
-  memset_0(v46, 0, sizeof(v46));
-  v11 = v46;
-  v33 = 0LL;
-  v31 = 0;
+  v34[0] = a4;
+  memset_0(v45, 0, sizeof(v45));
+  v11 = v45;
+  v32 = 0LL;
+  v30 = 0;
+  v41 = 0LL;
   v42 = 0LL;
-  v43 = 0LL;
+  v36 = 0LL;
   v37 = 0LL;
-  v38 = 0LL;
   v12 = PtiCurrentShared();
   v13 = v12;
   if ( a1 )
@@ -90,19 +89,19 @@ unsigned __int8 *__fastcall SfnPOUTLPINT(
     goto LABEL_33;
   }
   Length = (unsigned int)v15;
-  result = AllocCallbackMessage(96, 1u, (unsigned int)v15, v47, 0, 0x200uLL);
+  result = AllocCallbackMessage(96, 1u, (unsigned int)v15, v46, 0, 0x200uLL);
   v11 = result;
-  v32 = result;
+  v31 = result;
   if ( !result )
   {
     return result;
   }
   PtiCurrentShared();
+  v38 = 0LL;
   v39 = 0LL;
-  v40 = 0LL;
-  if ( v11 != v46 && v11 != v47 )
+  if ( v11 != v45 && v11 != v46 )
   {
-    PushW32ThreadLock((__int64)v11, &v39, (__int64)Win32FreePool);
+    PushW32ThreadLock((__int64)v11, &v38, (__int64)Win32FreePool);
   }
   *((_QWORD *)v11 + 5) = v14;
   *((_DWORD *)v11 + 12) = a2;
@@ -112,8 +111,8 @@ unsigned __int8 *__fastcall SfnPOUTLPINT(
   if ( (a7 & 2) != 0 )
   {
     *((_DWORD *)v11 + 22) = v15;
-    v17 = v35[0];
-    if ( (int)CaptureCallbackData((struct _CAPTUREBUF *)v11, (char *)v35[0], v15, (void **)v11 + 10) < 0 )
+    v17 = v34[0];
+    if ( (int)CaptureCallbackData((struct _CAPTUREBUF *)v11, (char *)v34[0], v15, (void **)v11 + 10) < 0 )
     {
       goto LABEL_33;
     }
@@ -125,78 +124,78 @@ unsigned __int8 *__fastcall SfnPOUTLPINT(
       goto LABEL_33;
     }
     *((_DWORD *)v11 + 22) = v15;
-    v17 = v35[0];
+    v17 = v34[0];
   }
-  ThreadLock((__int64)a1, (__int64)&v42);
-  v19 = *((_QWORD *)v13 + 61);
-  *(_OWORD *)v35 = *(_OWORD *)(v19 + 64);
-  v37 = *(_OWORD *)v35;
-  v38 = *(_QWORD *)(v19 + 80);
-  *(_QWORD *)(v19 + 72) = v14;
+  ThreadLock((__int64)a1, (__int64)&v41);
+  v18 = *((_QWORD *)v13 + 61);
+  *(_OWORD *)v34 = *(_OWORD *)(v18 + 64);
+  v36 = *(_OWORD *)v34;
+  v37 = *(_QWORD *)(v18 + 80);
+  *(_QWORD *)(v18 + 72) = v14;
   if ( a1 )
   {
-    v20 = *a1;
+    v19 = *a1;
+  }
+  else
+  {
+    v19 = 0LL;
+  }
+  *(_QWORD *)(*((_QWORD *)v13 + 61) + 64LL) = v19;
+  if ( a1 )
+  {
+    v20 = *(_QWORD *)(a1[5] + 224);
   }
   else
   {
     v20 = 0LL;
   }
-  *(_QWORD *)(*((_QWORD *)v13 + 61) + 64LL) = v20;
-  if ( a1 )
-  {
-    v21 = *(_QWORD *)(a1[5] + 224);
-  }
-  else
-  {
-    v21 = 0LL;
-  }
-  *(_QWORD *)(*((_QWORD *)v13 + 61) + 80LL) = v21;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v30, v18);
+  *(_QWORD *)(*((_QWORD *)v13 + 61) + 80LL) = v20;
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v29);
   EtwTraceBeginCallback(37LL);
   *((_QWORD *)v11 + 2) = 0LL;
-  v22 = KeUserModeCallback(37LL, (__int64)v11, *(unsigned int *)v11, (__int64)&v33, (__int64)&v31);
+  v21 = KeUserModeCallback(37LL, (__int64)v11, *(unsigned int *)v11, (__int64)&v32, (__int64)&v30);
   EtwTraceEndCallback(37LL);
-  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v30);
-  ThreadUnlock1(v24, v23, v25);
-  v26 = *((_QWORD *)v13 + 61);
-  *(_OWORD *)(v26 + 64) = *(_OWORD *)v35;
-  *(_QWORD *)(v26 + 80) = v38;
-  if ( v22 >= 0 && v31 == 24 )
+  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v29);
+  ThreadUnlock1(v23, v22, v24);
+  v25 = *((_QWORD *)v13 + 61);
+  *(_OWORD *)(v25 + 64) = *(_OWORD *)v34;
+  *(_QWORD *)(v25 + 80) = v37;
+  if ( v21 >= 0 && v30 == 24 )
   {
-    v27 = (__int64 *)v33;
-    if ( v33 + 8 < v33 || v33 + 8 > MmUserProbeAddress )
+    v26 = (__int64 *)v32;
+    if ( v32 + 8 < v32 || v32 + 8 > MmUserProbeAddress )
     {
-      v27 = (__int64 *)MmUserProbeAddress;
+      v26 = (__int64 *)MmUserProbeAddress;
     }
-    v28 = *v27;
-    v41 = *v27;
+    v27 = *v26;
+    v40 = *v26;
     if ( (_DWORD)v15 && (!a8 || (*(_DWORD *)(a8 + 84) & 5) == 0) && (a7 & 2) == 0 )
     {
-      v29 = v33;
-      if ( v33 + 24 < v33 || v33 + 24 > MmUserProbeAddress )
+      v28 = v32;
+      if ( v32 + 24 < v32 || v32 + 24 > MmUserProbeAddress )
       {
-        v29 = MmUserProbeAddress;
+        v28 = MmUserProbeAddress;
       }
-      *(_OWORD *)v35 = *(_OWORD *)v29;
-      Address = *(volatile void **)(v29 + 16);
-      v44 = *(_OWORD *)v35;
-      v45 = Address;
+      *(_OWORD *)v34 = *(_OWORD *)v28;
+      Address = *(volatile void **)(v28 + 16);
+      v43 = *(_OWORD *)v34;
+      v44 = Address;
       ProbeForRead(Address, Length, 4u);
       memmove(v17, (const void *)Address, Length);
     }
     goto LABEL_34;
   }
 LABEL_33:
-  v28 = 0LL;
+  v27 = 0LL;
 LABEL_34:
-  if ( v11 != v46 && v11 != v47 )
+  if ( v11 != v45 && v11 != v46 )
   {
     if ( *((_QWORD *)v11 + 4) )
     {
       Length = 0LL;
       ZwFreeVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, (PVOID *)v11 + 4, &Length, 0x8000u);
     }
-    PopAndFreeAlwaysW32ThreadLock((__int64)&v39);
+    PopAndFreeAlwaysW32ThreadLock((__int64)&v38);
   }
-  return (unsigned __int8 *)v28;
+  return (unsigned __int8 *)v27;
 }

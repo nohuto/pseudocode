@@ -9,10 +9,10 @@
  *     MiDereferenceControlAreaBySection
  */
 
-void __fastcall MiDereferenceFailedControlArea(unsigned int *a1)
+void __fastcall MiDereferenceFailedControlArea(int *a1)
 {
-  __int64 v1; // rdx
-  unsigned __int64 v2; // r8
+  int v1; // edx
+  unsigned __int64 v2; // rcx
   __int64 v3; // rcx
 
   v1 = *a1;
@@ -21,7 +21,7 @@ void __fastcall MiDereferenceFailedControlArea(unsigned int *a1)
   {
     MiDereferenceControlAreaBySection(v2, !(v1 & 1));
   }
-  else if ( MiAweControlArea(v2, v1, v2) )
+  else if ( MiAweControlArea(v2) )
   {
     MiDeleteSectionAwe(v3);
   }

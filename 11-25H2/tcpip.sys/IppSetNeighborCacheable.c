@@ -26,7 +26,7 @@ unsigned __int64 __fastcall IppSetNeighborCacheable(__int64 a1, char a2)
   }
   else
   {
-    result = IppReferenceNeighborRaw(a1, 1uLL, a1) & 0xFFFFFFFFFFFFFFFEuLL;
+    result = IppReferenceNeighborRaw(a1, 1uLL) & 0xFFFFFFFFFFFFFFFEuLL;
     if ( result == 2 )
     {
       _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v3 + 8) + 316LL));

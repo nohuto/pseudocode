@@ -8,7 +8,7 @@
  *     WriteGenAddrHidden
  */
 
-void __fastcall WriteGenAddrHiddenEx(unsigned int a1, unsigned __int8 *a2, __int64 a3)
+void __fastcall WriteGenAddrHiddenEx(unsigned int a1, unsigned __int8 *a2, unsigned __int64 a3)
 {
   unsigned __int8 v4; // dl
 

@@ -10,7 +10,7 @@
 
 __int64 __fastcall xxxSendPointerMessage(
         __int64 a1,
-        unsigned __int16 a2,
+        __int64 a2,
         __int64 a3,
         unsigned int a4,
         __int64 a5,
@@ -28,7 +28,7 @@ __int64 __fastcall xxxSendPointerMessage(
     Blink = (struct tagTHREADPOINTERDATA *)v9[1].Blink;
     if ( Blink )
     {
-      if ( *((_WORD *)Blink + 8) == a2 )
+      if ( *((_WORD *)Blink + 8) == (_WORD)a2 )
       {
         goto LABEL_4;
       }

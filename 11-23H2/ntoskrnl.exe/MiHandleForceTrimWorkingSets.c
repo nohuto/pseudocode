@@ -18,14 +18,14 @@
 void __fastcall MiHandleForceTrimWorkingSets(__int64 a1)
 {
   __int64 v1; // rsi
-  __int64 *v2; // rdi
-  __int64 v3; // rdx
-  __int64 v4; // r9
-  __int64 *v5; // r8
-  __int64 **v6; // rax
+  _QWORD *v2; // rdi
+  int v3; // r9d
+  _QWORD *v4; // r8
+  _QWORD *v5; // rdx
+  _QWORD *v6; // rax
   _QWORD *v7; // rax
   __int16 v8; // r12
-  __int64 *v9; // rdx
+  _QWORD *v9; // rdx
   __int64 v10; // rax
   __int64 v11; // r13
   int v12; // eax
@@ -37,7 +37,7 @@ void __fastcall MiHandleForceTrimWorkingSets(__int64 a1)
   bool v18; // zf
   char v19; // bl
   __int64 v20; // rdx
-  __int64 **v21; // rax
+  _QWORD *v21; // rax
   __int64 v22; // rax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 v24; // al
@@ -50,50 +50,50 @@ void __fastcall MiHandleForceTrimWorkingSets(__int64 a1)
   int v31; // [rsp+70h] [rbp+30h]
 
   v1 = *(_QWORD *)(a1 + 16920);
-  v2 = (__int64 *)(a1 + 16928);
+  v2 = (_QWORD *)(a1 + 16928);
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock(&qword_140C69880, &LockHandle);
-  v4 = 0LL;
+  v3 = 0;
   *(_DWORD *)(v1 + 40) &= ~0x400u;
-  v5 = (__int64 *)*v2;
-  if ( (__int64 *)*v2 == v2 )
+  v4 = (_QWORD *)*v2;
+  if ( (_QWORD *)*v2 == v2 )
   {
     goto LABEL_37;
   }
   do
   {
-    v3 = (__int64)v5;
-    v5 = (__int64 *)*v5;
-    if ( (*(_DWORD *)(v3 + 164) & 3) != 0 && (*(_DWORD *)(v3 + 164) & 4) != 0 )
+    v5 = v4;
+    v4 = (_QWORD *)*v4;
+    if ( (*((_DWORD *)v5 + 41) & 3) != 0 && (*((_DWORD *)v5 + 41) & 4) != 0 )
     {
-      v6 = *(__int64 ***)(v3 + 8);
-      if ( v5[1] != v3 )
+      v6 = (_QWORD *)v5[1];
+      if ( (_QWORD *)v4[1] != v5 )
       {
         goto LABEL_36;
       }
-      if ( *v6 != (__int64 *)v3 )
+      if ( (_QWORD *)*v6 != v5 )
       {
         goto LABEL_36;
       }
-      *v6 = v5;
-      v5[1] = (__int64)v6;
+      *v6 = v4;
+      v4[1] = v6;
       v7 = (_QWORD *)*v2;
-      if ( *(__int64 **)(*v2 + 8) != v2 )
+      if ( *(_QWORD **)(*v2 + 8LL) != v2 )
       {
         goto LABEL_36;
       }
-      *(_QWORD *)v3 = v7;
-      v4 = (unsigned int)(v4 + 1);
-      *(_QWORD *)(v3 + 8) = v2;
-      v7[1] = v3;
-      *v2 = v3;
+      *v5 = v7;
+      ++v3;
+      v5[1] = v2;
+      v7[1] = v5;
+      *v2 = v5;
     }
   }
-  while ( v5 != v2 );
-  if ( !(_DWORD)v4 )
+  while ( v4 != v2 );
+  if ( !v3 )
   {
 LABEL_37:
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v3, (__int64)v5, v4);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -110,13 +110,13 @@ LABEL_37:
   *(_WORD *)(v1 + 52) = 257;
   while ( 1 )
   {
-    v9 = (__int64 *)*v2;
-    if ( (__int64 *)*v2 == v2 )
+    v9 = (_QWORD *)*v2;
+    if ( (_QWORD *)*v2 == v2 )
     {
       goto LABEL_28;
     }
     v10 = *v9;
-    if ( (__int64 *)v9[1] != v2 || *(__int64 **)(v10 + 8) != v9 )
+    if ( (_QWORD *)v9[1] != v2 || *(_QWORD **)(v10 + 8) != v9 )
     {
       goto LABEL_36;
     }
@@ -135,7 +135,7 @@ LABEL_37:
       v30 = *(_DWORD *)(v11 + 184);
       BYTE1(v30) = BYTE1(v30) & 0xF9 | 2;
       *(_WORD *)(v11 + 184) = v30;
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle, (__int64)v9, (__int64)v5, v4);
+      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
       v13 = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -167,34 +167,34 @@ LABEL_37:
     }
     else
     {
-      v21 = (__int64 **)v2[1];
-      if ( *v21 != v2 )
+      v21 = (_QWORD *)v2[1];
+      if ( (_QWORD *)*v21 != v2 )
       {
         goto LABEL_36;
       }
-      *v9 = (__int64)v2;
-      v9[1] = (__int64)v21;
+      *v9 = v2;
+      v9[1] = v21;
       *v21 = v9;
-      v2[1] = (__int64)v9;
+      v2[1] = v9;
     }
   }
   v22 = *v2;
-  if ( *(__int64 **)(*v2 + 8) != v2 )
+  if ( *(_QWORD **)(*v2 + 8LL) != v2 )
   {
 LABEL_36:
     __fastfail(3u);
   }
   *v9 = v22;
-  v9[1] = (__int64)v2;
+  v9[1] = v2;
   *(_QWORD *)(v22 + 8) = v9;
-  *v2 = (__int64)v9;
+  *v2 = v9;
 LABEL_28:
   *(_WORD *)(v1 + 52) = 0;
   if ( !*(_DWORD *)(v1 + 40) )
   {
     KeSetEvent((PRKEVENT)v1, 0, 0);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, (__int64)v9, (__int64)v5, v4);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {

@@ -55,7 +55,7 @@ __int64 __fastcall MiTryLockProtoPoolPageAtDpc(__int64 *a1, __int64 a2, __int64 
     {
       MiWriteValidPteVolatile(v7, 1, 0);
     }
-    if ( !a4 || (v9 = MiTryLockLeafPage(a1, 1LL, a4), v9 >= 0) )
+    if ( !a4 || (v9 = MiTryLockLeafPage(a1, 1, a4), v9 >= 0) )
     {
       MiAddLockedPageCharge(v10, 1);
       v13 = *(_DWORD *)(v10 + 32);

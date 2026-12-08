@@ -336,7 +336,7 @@ LABEL_134:
     {
       if ( qword_1C028D268 && (int)qword_1C028D268() >= 0 )
       {
-        SubsystemProcess = UserJobCallout((__int64)a3);
+        SubsystemProcess = UserJobCallout();
         goto LABEL_139;
       }
       goto LABEL_134;

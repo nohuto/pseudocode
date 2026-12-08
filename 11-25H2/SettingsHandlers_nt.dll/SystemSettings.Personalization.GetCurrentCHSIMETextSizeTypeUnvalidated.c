@@ -22,18 +22,17 @@ __int64 SystemSettings::Personalization::GetCurrentCHSIMETextSizeTypeUnvalidated
   __int64 v3; // r8
   void **v4; // rcx
   unsigned __int64 v5; // rax
-  __int64 v6; // r8
-  wchar_t **v7; // rdx
-  wchar_t **v8; // r11
-  _QWORD *v9; // rax
-  _QWORD *v10; // rdx
-  unsigned int v11; // r8d
-  __int64 v12; // r10
-  int v13; // r9d
-  int v14; // ecx
+  wchar_t **v6; // rdx
+  wchar_t **v7; // r11
+  _QWORD *v8; // rax
+  _QWORD *v9; // rdx
+  unsigned int v10; // r8d
+  __int64 v11; // r10
+  int v12; // r9d
+  int v13; // ecx
   DWORD pcbData; // [rsp+40h] [rbp-C0h] BYREF
-  void *v17[4]; // [rsp+48h] [rbp-B8h] BYREF
-  void *v18[5]; // [rsp+68h] [rbp-98h] BYREF
+  void *v16[4]; // [rsp+48h] [rbp-B8h] BYREF
+  void *v17[5]; // [rsp+68h] [rbp-98h] BYREF
   _WORD pvData[264]; // [rsp+90h] [rbp-70h] BYREF
 
   v0 = 0;
@@ -58,45 +57,43 @@ __int64 SystemSettings::Personalization::GetCurrentCHSIMETextSizeTypeUnvalidated
   }
   if ( !v2 )
   {
-    std::wstring::wstring(v17, pvData);
-    v4 = v17;
-    if ( v17[3] > (void *)7 )
+    std::wstring::wstring(v16, pvData);
+    v4 = v16;
+    if ( v16[3] > (void *)7 )
     {
-      v4 = (void **)v17[0];
+      v4 = (void **)v16[0];
     }
-    v5 = std::_Traits_find_ch<std::char_traits<unsigned short>>(v4, (__int64)v17[2], v3, 59);
+    v5 = std::_Traits_find_ch<std::char_traits<unsigned short>>(v4, (__int64)v16[2], v3, 59);
     if ( v5 != -1LL )
     {
-      std::wstring::substr((__int64)v17, v18, 0LL, v5);
-      v6 = 0LL;
-      v7 = off_180332838;
-      v8 = off_180332878;
-      while ( (__int64)v7 < (__int64)v8 )
+      std::wstring::substr((__int64)v16, v17, 0LL, v5);
+      v6 = off_180332838;
+      v7 = off_180332878;
+      while ( (__int64)v6 < (__int64)v7 )
       {
-        v9 = std::wstring::c_str(v18, v7, v6);
-        v12 = *v10 - (_QWORD)v9;
+        v8 = std::wstring::c_str(v17);
+        v11 = *v9 - (_QWORD)v8;
         do
         {
-          v13 = *(unsigned __int16 *)((char *)v9 + v12);
-          v14 = *(unsigned __int16 *)v9 - v13;
-          if ( v14 )
+          v12 = *(unsigned __int16 *)((char *)v8 + v11);
+          v13 = *(unsigned __int16 *)v8 - v12;
+          if ( v13 )
           {
             break;
           }
-          v9 = (_QWORD *)((char *)v9 + 2);
+          v8 = (_QWORD *)((char *)v8 + 2);
         }
-        while ( v13 );
-        if ( !v14 )
+        while ( v12 );
+        if ( !v13 )
         {
-          v0 = v11;
+          v0 = v10;
           break;
         }
-        v6 = v11 + 1;
-        v7 = (wchar_t **)(v10 + 2);
+        v6 = (wchar_t **)(v9 + 2);
       }
-      std::wstring::_Tidy_deallocate(v18);
+      std::wstring::_Tidy_deallocate(v17);
     }
-    std::wstring::_Tidy_deallocate(v17);
+    std::wstring::_Tidy_deallocate(v16);
   }
   return v0;
 }

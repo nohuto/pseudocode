@@ -33,27 +33,26 @@ __int64 __fastcall CmpVEExecuteOpenLogic(
         struct _SECURITY_SUBJECT_CONTEXT *a6)
 {
   int v10; // ebx
-  __int64 v12; // r8
   char PathByName; // bl
-  void *v14; // rcx
-  ULONG_PTR v15; // rbp
-  ULONG_PTR v16; // rdx
+  void *v13; // rcx
+  ULONG_PTR v14; // rbp
+  ULONG_PTR v15; // rdx
   unsigned __int64 CellFlat; // rax
-  unsigned __int64 v18; // r14
-  __int64 v19; // rcx
-  unsigned int v20; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v21; // [rsp+38h] [rbp-30h] BYREF
-  __int64 *v22; // [rsp+40h] [rbp-28h] BYREF
-  ULONG_PTR v23; // [rsp+48h] [rbp-20h] BYREF
+  unsigned __int64 v17; // r14
+  __int64 v18; // rcx
+  unsigned int v19; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v20; // [rsp+38h] [rbp-30h] BYREF
+  __int64 *v21; // [rsp+40h] [rbp-28h] BYREF
+  ULONG_PTR v22; // [rsp+48h] [rbp-20h] BYREF
   __m128i P; // [rsp+50h] [rbp-18h] BYREF
 
-  v20 = 0;
-  v23 = 0LL;
-  v21 = 0LL;
+  v19 = 0;
   v22 = 0LL;
+  v20 = 0LL;
+  v21 = 0LL;
   P = 0LL;
   RtlInitUnicodeString((PUNICODE_STRING)&P, 0LL);
-  HvpGetCellContextInitialize((__int64)&v21);
+  HvpGetCellContextInitialize((__int64)&v20);
   if ( CmpVEEnabled )
   {
     if ( (*(_DWORD *)(a2 + 24) & 0x10) != 0 )
@@ -83,27 +82,27 @@ __int64 __fastcall CmpVEExecuteOpenLogic(
             CmpAttachToRegistryProcess((PRKAPC_STATE)(a2 + 168));
             *(_DWORD *)(a2 + 160) |= 1u;
           }
-          v10 = CmVirtualKCBToRealPath(BugCheckParameter2, (UNICODE_STRING *)&P, v12);
+          v10 = CmVirtualKCBToRealPath(BugCheckParameter2, (UNICODE_STRING *)&P);
           if ( v10 >= 0 )
           {
-            v10 = CmpBlockHiveWrites(0LL, 16, &v22);
+            v10 = CmpBlockHiveWrites(0LL, 16, &v21);
             if ( v10 < 0 )
             {
-              if ( v22 )
+              if ( v21 )
               {
-                CmpUnblockHiveWrites(0LL, 16, (__int64)v22);
+                CmpUnblockHiveWrites(0LL, 16, (__int64)v21);
               }
             }
             else
             {
-              PathByName = CmpFindPathByNameEx(0LL, &P, 0LL, 16, &v20, &v23);
-              CmpUnblockHiveWrites(0LL, 16, (__int64)v22);
+              PathByName = CmpFindPathByNameEx(0LL, &P, 0LL, 16, &v19, &v22);
+              CmpUnblockHiveWrites(0LL, 16, (__int64)v21);
               if ( PathByName )
               {
-                v14 = (void *)a4->m128i_i64[1];
-                if ( v14 )
+                v13 = (void *)a4->m128i_i64[1];
+                if ( v13 )
                 {
-                  ExFreePoolWithTag(v14, 0);
+                  ExFreePoolWithTag(v13, 0);
                 }
                 *a4 = P;
                 RtlInitUnicodeString((PUNICODE_STRING)&P, 0LL);
@@ -116,17 +115,17 @@ __int64 __fastcall CmpVEExecuteOpenLogic(
                          !CmpIsKeyDeleted(BugCheckParameter2, 0LL)) )
               {
                 HvLockHiveFlusherShared(*(_QWORD *)(BugCheckParameter2 + 32));
-                v15 = *(_QWORD *)(BugCheckParameter2 + 32);
-                v16 = *(unsigned int *)(BugCheckParameter2 + 40);
-                if ( (*(_BYTE *)(v15 + 140) & 1) != 0 )
+                v14 = *(_QWORD *)(BugCheckParameter2 + 32);
+                v15 = *(unsigned int *)(BugCheckParameter2 + 40);
+                if ( (*(_BYTE *)(v14 + 140) & 1) != 0 )
                 {
-                  CellFlat = HvpGetCellFlat(v15, v16, &v21);
+                  CellFlat = HvpGetCellFlat(v14, v15, &v20);
                 }
                 else
                 {
-                  CellFlat = HvpGetCellPaged(v15, v16, (__int64)&v21);
+                  CellFlat = HvpGetCellPaged(v14, v15, (__int64)&v20);
                 }
-                v18 = CellFlat;
+                v17 = CellFlat;
                 if ( CellFlat )
                 {
                   v10 = HvpMarkCellDirty(
@@ -136,28 +135,28 @@ __int64 __fastcall CmpVEExecuteOpenLogic(
                           0);
                   if ( v10 >= 0 )
                   {
-                    *(_WORD *)(v18 + 2) |= 0x100u;
+                    *(_WORD *)(v17 + 2) |= 0x100u;
                     *(_WORD *)(BugCheckParameter2 + 186) |= 0x100u;
                     *(_DWORD *)a2 |= 8u;
                     v10 = 260;
                   }
-                  v19 = *(_QWORD *)(BugCheckParameter2 + 32);
-                  if ( (*(_BYTE *)(v19 + 140) & 1) != 0 )
+                  v18 = *(_QWORD *)(BugCheckParameter2 + 32);
+                  if ( (*(_BYTE *)(v18 + 140) & 1) != 0 )
                   {
-                    HvpReleaseCellFlat(v19, (__int64)&v21);
+                    HvpReleaseCellFlat(v18, (__int64)&v20);
                   }
                   else
                   {
-                    HvpReleaseCellPaged(v19, (unsigned int *)&v21);
+                    HvpReleaseCellPaged(v18, (unsigned int *)&v20);
                   }
                 }
                 else
                 {
                   v10 = -1073741670;
                 }
-                if ( v15 )
+                if ( v14 )
                 {
-                  HvUnlockHiveFlusherShared(v15);
+                  HvUnlockHiveFlusherShared(v14);
                 }
               }
               else

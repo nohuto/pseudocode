@@ -12,7 +12,7 @@
  *     MmUnmapLockedPages
  */
 
-__int64 __fastcall MiPfCompleteCoalescedIo(char *P, unsigned __int64 a2)
+__int64 __fastcall MiPfCompleteCoalescedIo(char *P, char *a2)
 {
   unsigned int v2; // ebp
   unsigned int *v5; // r14

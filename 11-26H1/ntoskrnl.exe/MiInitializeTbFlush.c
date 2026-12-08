@@ -9,9 +9,9 @@
  *     MiReservePtes
  */
 
-unsigned __int64 __fastcall MiInitializeTbFlush(unsigned int a1)
+__int64 __fastcall MiInitializeTbFlush(unsigned int a1)
 {
-  unsigned __int64 result; // rax
+  __int64 result; // rax
   unsigned __int64 v3; // r14
   int v4; // edi
   unsigned __int64 ValidPte; // rax

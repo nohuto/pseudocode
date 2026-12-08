@@ -24,7 +24,7 @@ void __fastcall ExitBHMode(__int64 a1)
   __int64 v8; // rax
   __int64 (__fastcall *v9)(__int64 **); // rax
   __int64 v10; // rax
-  __int64 (*v11)(__int64, ...); // rax
+  __int64 (__fastcall *v11)(__int64); // rax
   int PathInformation; // eax
   int v13; // ecx
   char v14; // al
@@ -75,7 +75,7 @@ void __fastcall ExitBHMode(__int64 a1)
     v18[1] = *(_QWORD *)(a1 + 912);
     v10 = *(_QWORD *)(a1 + 24);
     v18[3] = 0LL;
-    v11 = *(__int64 (**)(__int64, ...))(*(_QWORD *)(v10 + 48) + 80LL);
+    v11 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(v10 + 48) + 80LL);
     if ( v11 == IpNlpQueryPathInformation )
     {
       PathInformation = IpNlpQueryPathInformation((__int64)v18);

@@ -139,7 +139,7 @@ LABEL_16:
   }
   if ( (unsigned __int64)(v44 - 0x220000000000LL) < 0xFFFFDE0000000000uLL
     || v44 - 0x220000000000LL >= (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-    || MiIsDecayPfn(v44 / 48, (__int64)((unsigned __int128)(v44 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+    || MiIsDecayPfn(v44 / 48) )
   {
 LABEL_54:
     v19 = 5;

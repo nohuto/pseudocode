@@ -95,7 +95,7 @@ void __fastcall NtfsCleanChildFileRecord(_LIST_ENTRY *a1, __int64 a2, __int64 a3
         }
         NtfsRaiseStatusInternal((__int64)a1, 0xC0000102, (__int64 *)(a2 + 8), a2, 227079LL);
       }
-      if ( !NtfsIsZeroMemory(v16, (unsigned int)(v18 - (_DWORD)v16), (unsigned int)(v18 - (_DWORD)v16)) )
+      if ( !NtfsIsZeroMemory(v16, (unsigned int)(v18 - (_DWORD)v16)) )
       {
         memset(a4, 0, v19);
         v5 = 1;
@@ -116,10 +116,7 @@ void __fastcall NtfsCleanChildFileRecord(_LIST_ENTRY *a1, __int64 a2, __int64 a3
         }
         NtfsRaiseStatusInternal((__int64)a1, 0xC0000102, (__int64 *)(a2 + 8), a2, 227116LL);
       }
-      if ( !NtfsIsZeroMemory(
-              (_BYTE *)(v20 + *(unsigned int *)(v7 + 16)),
-              (unsigned int)(v14 - v21),
-              (unsigned int)(v14 - v21)) )
+      if ( !NtfsIsZeroMemory((_BYTE *)(v20 + *(unsigned int *)(v7 + 16)), (unsigned int)(v14 - v21)) )
       {
         memset(a4, 0, v22);
         v5 = 1;
@@ -154,7 +151,7 @@ LABEL_29:
     v5 = 1;
   }
   v23 = (_BYTE *)(v7 + 8);
-  if ( !NtfsIsZeroMemory(v23, (unsigned int)(v10 - (_DWORD)v23), (unsigned int)(v10 - (_DWORD)v23)) )
+  if ( !NtfsIsZeroMemory(v23, (unsigned int)(v10 - (_DWORD)v23)) )
   {
     memset(v23, 0, v24);
     v5 = 1;

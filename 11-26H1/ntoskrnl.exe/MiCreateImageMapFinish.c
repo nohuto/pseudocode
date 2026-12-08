@@ -24,7 +24,7 @@ __int64 __fastcall MiCreateImageMapFinish(__int64 *a1)
   __int64 v8; // r9
   __int64 v9; // rax
   __int16 v10; // r10
-  __int64 v11; // rdx
+  int v11; // edx
   __int64 v12; // r8
   __int16 v13; // r10
   unsigned __int8 v14; // r11
@@ -34,15 +34,14 @@ __int64 __fastcall MiCreateImageMapFinish(__int64 *a1)
   __int64 v18; // rsi
   struct _FILE_OBJECT *v19; // r15
   __int64 result; // rax
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  int v23; // ecx
-  __int16 v24; // dx
-  int v25; // r8d
-  __int16 v26; // r9
-  __int16 v27; // [rsp+40h] [rbp-38h]
-  __int128 v28; // [rsp+48h] [rbp-30h] BYREF
-  _QWORD v29[2]; // [rsp+58h] [rbp-20h] BYREF
+  __int64 v21; // rcx
+  int v22; // ecx
+  __int16 v23; // dx
+  int v24; // r8d
+  __int16 v25; // r9
+  __int16 v26; // [rsp+40h] [rbp-38h]
+  __int128 v27; // [rsp+48h] [rbp-30h] BYREF
+  _QWORD v28[2]; // [rsp+58h] [rbp-20h] BYREF
 
   v1 = (__int64 *)a1[7];
   v3 = a1[2];
@@ -57,22 +56,22 @@ __int64 __fastcall MiCreateImageMapFinish(__int64 *a1)
   v6 = (_QWORD *)a1[9];
   v7 = 0;
   v8 = a1[18];
-  *(_QWORD *)&v28 = v8;
+  *(_QWORD *)&v27 = v8;
   if ( !*v6 && !a1[10] && (v5 & 0x4000) == 0 && (*((_BYTE *)a1 + 12) & 4) == 0 )
   {
     v7 = *(_DWORD *)(v8 + 24) < 0x1000u;
   }
   v9 = *a1;
   v10 = *((_WORD *)a1 + 85);
-  v11 = *((unsigned int *)a1 + 3);
-  v29[0] = *a1;
-  v27 = v10;
+  v11 = *((_DWORD *)a1 + 3);
+  v28[0] = *a1;
+  v26 = v10;
   if ( (v11 & 2) == 0
-    && (IoIsDeviceEjectable(*(_QWORD *)(v9 + 8), v11, *(_QWORD *)(v9 + 8))
+    && (IoIsDeviceEjectable(*(_QWORD *)(v9 + 8))
      || (v13 & 0x400) != 0 && ((unsigned __int8)*(_DWORD *)(v12 + 52) & v14) != 0
      || (v13 & 0x800) != 0 && (*(_DWORD *)(v12 + 52) & 0x10) != 0) )
   {
-    LODWORD(v11) = v11 | 2;
+    v11 |= 2u;
     *((_DWORD *)a1 + 3) = v11;
   }
   v15 = *(_QWORD *)(v4 + 16);
@@ -85,8 +84,8 @@ __int64 __fastcall MiCreateImageMapFinish(__int64 *a1)
     }
     a1[12] = v15;
     _InterlockedAdd64((volatile signed __int64 *)(v3 + 23480), v15);
-    LODWORD(v11) = *((_DWORD *)a1 + 3);
-    v8 = v28;
+    v11 = *((_DWORD *)a1 + 3);
+    v8 = v27;
   }
   v16 = *((_DWORD *)v1 + 14);
   if ( (v16 & 0x20000) != 0 && (v11 & 4) == 0 && (*(_DWORD *)(v8 + 20) & 0x1000000) == 0 )
@@ -98,53 +97,51 @@ __int64 __fastcall MiCreateImageMapFinish(__int64 *a1)
   {
     MiInitializeImageProtos((__int64)v1, v17);
   }
-  v18 = v28;
+  v18 = v27;
   if ( v7 )
   {
-    MiInitializeImageHeaderPage((__int64)v1, a1[11], *(unsigned int *)(v28 + 24));
+    MiInitializeImageHeaderPage((__int64)v1, a1[11], *(unsigned int *)(v27 + 24));
   }
-  if ( *(_WORD *)(v28 + 48) == 267 )
+  if ( *(_WORD *)(v27 + 48) == 267 )
   {
     *(_WORD *)(v4 + 12) |= 0x8000u;
   }
   if ( (*((_DWORD *)a1 + 3) & 2) != 0 )
   {
-    v23 = *((_DWORD *)v1 + 14);
-    *((_DWORD *)v1 + 14) = v23 | 0x800;
+    v22 = *((_DWORD *)v1 + 14);
+    *((_DWORD *)v1 + 14) = v22 | 0x800;
     if ( (v5 & 0x80040) != 0 )
     {
-      *((_DWORD *)v1 + 14) = v23 | 0x40800;
+      *((_DWORD *)v1 + 14) = v22 | 0x40800;
     }
-    v19 = (struct _FILE_OBJECT *)v29[0];
+    v19 = (struct _FILE_OBJECT *)v28[0];
     if ( (PerfGlobalGroupMask[0] & 4) != 0 )
     {
-      v21 = 0LL;
-      v22 = *(_QWORD *)(v29[0] + 8LL);
-      v28 = *(unsigned __int64 *)(v29[0] + 24LL);
-      WORD6(v28) = v27;
-      DWORD2(v28) = *(_DWORD *)(v22 + 52);
+      v21 = *(_QWORD *)(v28[0] + 8LL);
+      v27 = *(unsigned __int64 *)(v28[0] + 24LL);
+      WORD6(v27) = v26;
+      DWORD2(v27) = *(_DWORD *)(v21 + 52);
       if ( (v5 & 0x80000) != 0 )
       {
-        v21 = 1LL;
-        HIWORD(v28) = 1;
+        HIWORD(v27) = 1;
       }
-      if ( IoIsDeviceEjectable(v22, v21, 4LL) )
+      if ( IoIsDeviceEjectable(v21) )
       {
-        v24 |= v26;
-        HIWORD(v28) = v24;
+        v23 |= v25;
+        HIWORD(v27) = v23;
       }
       if ( (v5 & 0x40) != 0 )
       {
-        HIWORD(v28) = v25 | v24;
+        HIWORD(v27) = v24 | v23;
       }
-      v29[1] = 16LL;
-      v29[0] = &v28;
-      EtwTraceKernelEvent((unsigned int)v29, 1, v25, 617, 5249026);
+      v28[1] = 16LL;
+      v28[0] = &v27;
+      EtwTraceKernelEvent((unsigned int)v28, 1, v24, 617, 5249026);
     }
   }
   else
   {
-    v19 = (struct _FILE_OBJECT *)v29[0];
+    v19 = (struct _FILE_OBJECT *)v28[0];
   }
   if ( (v5 & 0x4000) == 0 )
   {

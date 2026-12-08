@@ -8,14 +8,13 @@
  *     KeIsEnqueueStoreSupported
  */
 
-char __fastcall ExIsSvmPasidMsrUpdateRequiredForProcess(__int64 a1, __int64 a2)
+char __fastcall ExIsSvmPasidMsrUpdateRequiredForProcess(__int64 a1)
 {
-  char v2; // dl
+  char v1; // dl
 
-  LOBYTE(a2) = 0;
-  if ( ExIsSvmEnabledForProcess(a1, a2) && KeIsEnqueueStoreSupported() )
+  if ( ExIsSvmEnabledForProcess(a1) && KeIsEnqueueStoreSupported() )
   {
     return 1;
   }
-  return v2;
+  return v1;
 }

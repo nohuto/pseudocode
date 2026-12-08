@@ -13,140 +13,84 @@
  */
 
 // Hidden C++ exception states: #wind=1
-void __fastcall _DrawPie(struct Gdiplus::Graphics *a1, const struct tagRECT *a2, int a3, int a4)
+void __fastcall _DrawPie(struct Gdiplus::Graphics *a1, const struct tagRECT *a2, unsigned int a3)
 {
-  int v8; // edi
-  int v9; // esi
   int PathLastPoint; // eax
-  int v11; // ecx
+  int v7; // ecx
   LONG top; // edx
-  int v13; // r8d
-  int v14; // ecx
-  LONG v15; // edx
-  int v16; // r8d
-  int v17; // ecx
+  int v9; // r8d
+  int v10; // ecx
+  LONG v11; // edx
+  int v12; // r8d
+  int v13; // ecx
   DWORD SysColor; // eax
-  float v19; // xmm1_4
-  float v20; // xmm2_4
-  __int64 v21; // [rsp+28h] [rbp-89h]
-  __int64 v22; // [rsp+28h] [rbp-89h]
-  __int64 v23; // [rsp+30h] [rbp-81h]
-  __int64 v24; // [rsp+30h] [rbp-81h]
-  __int64 v25; // [rsp+38h] [rbp-79h]
-  __int64 v26; // [rsp+40h] [rbp-71h]
-  DWORD v27; // [rsp+48h] [rbp-69h] BYREF
+  DWORD v15; // [rsp+48h] [rbp-69h] BYREF
   LONG left; // [rsp+4Ch] [rbp-65h] BYREF
-  LONG v29; // [rsp+50h] [rbp-61h]
-  int v30; // [rsp+54h] [rbp-5Dh]
-  int v31; // [rsp+58h] [rbp-59h]
-  char v32[8]; // [rsp+60h] [rbp-51h] BYREF
-  __int64 v33; // [rsp+68h] [rbp-49h]
-  float v34[2]; // [rsp+78h] [rbp-39h] BYREF
-  __int64 v35; // [rsp+80h] [rbp-31h] BYREF
+  LONG v17; // [rsp+50h] [rbp-61h]
+  int v18; // [rsp+54h] [rbp-5Dh]
+  int v19; // [rsp+58h] [rbp-59h]
+  char v20[8]; // [rsp+60h] [rbp-51h] BYREF
+  __int64 v21; // [rsp+68h] [rbp-49h]
+  float v22[2]; // [rsp+78h] [rbp-39h] BYREF
+  __int64 v23; // [rsp+80h] [rbp-31h] BYREF
   int Path; // [rsp+88h] [rbp-29h]
 
-  v27 = -16777216;
-  Gdiplus::SolidBrush::SolidBrush((Gdiplus::SolidBrush *)v32, (const struct Gdiplus::Color *)&v27);
-  v8 = a2->bottom - a4 - a2->top - 1;
-  v9 = a2->right - a2->left - 1;
-  if ( (unsigned int)a3 > 0x1F4 )
+  v15 = -16777216;
+  Gdiplus::SolidBrush::SolidBrush((Gdiplus::SolidBrush *)v20, (const struct Gdiplus::Color *)&v15);
+  if ( a3 > 0x1F4 )
   {
-    v27 = -15511443;
-    Gdiplus::SolidBrush::SetColor((__int64)v32, &v27);
-    v35 = 0LL;
-    Path = GdipCreatePath(0LL, (__int64)&v35);
-    *(float *)&v25 = (float)((float)((float)a3 * 360.0) / 1000.0) - 180.0;
-    LODWORD(v23) = 0;
-    LODWORD(v21) = v8;
-    Gdiplus::GraphicsPath::AddArc(
-      (__int64)&v35,
-      (unsigned int)a2->left,
-      (unsigned int)(a4 + a2->top),
-      (unsigned int)v9,
-      v21,
-      v23,
-      v25);
-    v34[1] = 0.0;
-    v34[0] = 0.0;
-    PathLastPoint = GdipGetPathLastPoint(v35, (__int64)v34);
-    v11 = Path;
+    v15 = -15511443;
+    Gdiplus::SolidBrush::SetColor((__int64)v20, &v15);
+    v23 = 0LL;
+    Path = GdipCreatePath(0LL, (__int64)&v23);
+    Gdiplus::GraphicsPath::AddArc((__int64)&v23, (unsigned int)a2->left);
+    v22[1] = 0.0;
+    v22[0] = 0.0;
+    PathLastPoint = GdipGetPathLastPoint(v23, (__int64)v22);
+    v7 = Path;
     if ( PathLastPoint )
     {
-      v11 = PathLastPoint;
+      v7 = PathLastPoint;
     }
-    Path = v11;
+    Path = v7;
     top = a2->top;
-    v13 = a2->bottom - top;
-    v14 = a2->right - (int)v34[0];
-    left = (int)v34[0];
-    v29 = top;
-    v30 = v14;
-    v31 = v13;
+    v9 = a2->bottom - top;
+    v10 = a2->right - (int)v22[0];
+    left = (int)v22[0];
+    v17 = top;
+    v18 = v10;
+    v19 = v9;
     Gdiplus::Graphics::SetClip((__int64)a1, (unsigned int *)&left);
-    LODWORD(v24) = v8;
-    LODWORD(v22) = v9;
-    Gdiplus::Graphics::FillEllipse(
-      (__int64)a1,
-      (__int64)v32,
-      (unsigned int)a2->left,
-      (unsigned int)(a4 + a2->top),
-      v22,
-      v24);
-    v15 = a2->top;
-    v16 = a2->bottom - v15;
-    v17 = a2->right - a2->left;
+    Gdiplus::Graphics::FillEllipse((__int64)a1, (__int64)v20);
+    v11 = a2->top;
+    v12 = a2->bottom - v11;
+    v13 = a2->right - a2->left;
     left = a2->left;
-    v29 = v15;
-    v30 = v17;
-    v31 = v16;
+    v17 = v11;
+    v18 = v13;
+    v19 = v12;
     Gdiplus::Graphics::SetClip((__int64)a1, (unsigned int *)&left);
-    GdipDeletePath(v35);
+    GdipDeletePath(v23);
   }
-  if ( (unsigned int)a3 < 0x3E8 )
+  if ( a3 < 0x3E8 )
   {
-    v27 = -5460820;
-    Gdiplus::SolidBrush::SetColor((__int64)v32, &v27);
-    LODWORD(v23) = v8;
-    LODWORD(v21) = v9;
-    Gdiplus::Graphics::FillEllipse((__int64)a1, (__int64)v32, (unsigned int)a2->left, (unsigned int)a2->top, v21, v23);
+    v15 = -5460820;
+    Gdiplus::SolidBrush::SetColor((__int64)v20, &v15);
+    Gdiplus::Graphics::FillEllipse((__int64)a1, (__int64)v20);
   }
-  v27 = -14245670;
-  Gdiplus::SolidBrush::SetColor((__int64)v32, &v27);
+  v15 = -14245670;
+  Gdiplus::SolidBrush::SetColor((__int64)v20, &v15);
   if ( a3 == 1000 )
   {
-    LODWORD(v23) = v8;
-    LODWORD(v21) = v9;
-    Gdiplus::Graphics::FillEllipse((__int64)a1, (__int64)v32, (unsigned int)a2->left, (unsigned int)a2->top, v21, v23);
+    Gdiplus::Graphics::FillEllipse((__int64)a1, (__int64)v20);
   }
   else if ( a3 )
   {
-    *(float *)&v26 = (float)((float)a3 * 360.0) / 1000.0;
-    *(float *)&v25 = FLOAT_180_0;
-    LODWORD(v23) = v8;
-    LODWORD(v21) = v9;
-    Gdiplus::Graphics::FillPie(
-      (__int64)a1,
-      (__int64)v32,
-      (unsigned int)a2->left,
-      (unsigned int)a2->top,
-      v21,
-      v23,
-      v25,
-      v26);
+    Gdiplus::Graphics::FillPie((__int64)a1, (__int64)v20);
   }
   SysColor = GetSysColor(5);
-  v27 = BYTE2(SysColor) | ((BYTE1(SysColor) | ((SysColor | 0xFFFFFF00) << 8)) << 8);
-  Gdiplus::SolidBrush::SetColor((__int64)v32, &v27);
-  v19 = (float)v8 * 0.19999999;
-  v20 = (float)v9 * 0.19999999;
-  LODWORD(v23) = v8 - (int)(float)(v19 + v19);
-  LODWORD(v21) = v9 - (int)(float)(v20 + v20);
-  Gdiplus::Graphics::FillEllipse(
-    (__int64)a1,
-    (__int64)v32,
-    (unsigned int)(int)(float)((float)a2->left + v20),
-    (unsigned int)(int)(float)((float)a2->top + v19),
-    v21,
-    v23);
-  GdipDeleteBrush(v33);
+  v15 = BYTE2(SysColor) | ((BYTE1(SysColor) | ((SysColor | 0xFFFFFF00) << 8)) << 8);
+  Gdiplus::SolidBrush::SetColor((__int64)v20, &v15);
+  Gdiplus::Graphics::FillEllipse((__int64)a1, (__int64)v20);
+  GdipDeleteBrush(v21);
 }

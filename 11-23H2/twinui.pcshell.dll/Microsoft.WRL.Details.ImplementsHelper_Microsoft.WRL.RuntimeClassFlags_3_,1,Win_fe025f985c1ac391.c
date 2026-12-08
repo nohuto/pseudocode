@@ -36,7 +36,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       goto LABEL_11;
     }
-    if ( InlineIsEqualGUID(v4, &GUID_00000018_0000_0000_c000_000000000046, 0LL) )
+    if ( InlineIsEqualGUID(v4, &GUID_00000018_0000_0000_c000_000000000046) )
     {
       *v9 = v10 + 40;
       v11 = v7;

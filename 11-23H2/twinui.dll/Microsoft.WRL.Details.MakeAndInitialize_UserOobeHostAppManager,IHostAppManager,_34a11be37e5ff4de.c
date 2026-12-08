@@ -60,8 +60,7 @@ LABEL_5:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CXHHostAppManagerBase>,IOOBEExperienceNotification>::CanCastTo(
                   (__int64)v8,
-                  v10,
-                  (__int64)a1);
+                  v10);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(UserOobeHostAppManager *))(*(_QWORD *)*a1 + 8LL))(*a1);

@@ -18,20 +18,18 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Se
 {
   __int64 v5; // rbx
   __int64 v6; // rsi
-  __int64 v7; // rax
-  __int64 v8; // rdx
-  const wchar_t *v9; // rax
-  const wchar_t *v10; // r8
-  int v11; // eax
-  unsigned int v12; // ebx
+  const wchar_t *v7; // rax
+  const wchar_t *v8; // r8
+  int v9; // eax
+  unsigned int v10; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  __int64 v14; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v12; // [rsp+30h] [rbp+8h] BYREF
 
   std::_Tree<std::_Tmap_traits<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<std::pair<std::wstring,std::wstring>>>>,0>>::find(
     *(__int64 **)(a1 + 88),
-    &v14,
+    &v12,
     a1);
-  if ( v14 == **(_QWORD **)(a1 + 88) )
+  if ( v12 == **(_QWORD **)(a1 + 88) )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
@@ -42,27 +40,27 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Se
   }
   else
   {
-    v5 = *(_QWORD *)(v14 + 64);
-    v6 = *(_QWORD *)(v14 + 72);
+    v5 = *(_QWORD *)(v12 + 64);
+    v6 = *(_QWORD *)(v12 + 72);
     while ( v5 != v6 )
     {
-      v7 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v5);
-      v9 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2, v8, v7);
-      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v9, *(_QWORD *)(a2 + 16), v10, *(_QWORD *)(v5 + 16)) )
+      std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v5);
+      v7 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
+      if ( std::_Traits_equal<std::char_traits<unsigned short>>(v7, *(_QWORD *)(a2 + 16), v8, *(_QWORD *)(v5 + 16)) )
       {
-        v11 = anonymous_namespace_::SetStringKey(
-                (__int64)L"Software\\Microsoft\\Narrator\\NoRoam",
-                *(_QWORD *)(a1 + 72),
-                v5 + 32);
-        v12 = v11;
-        if ( v11 < 0 )
+        v9 = anonymous_namespace_::SetStringKey(
+               (__int64)L"Software\\Microsoft\\Narrator\\NoRoam",
+               *(_QWORD *)(a1 + 72),
+               v5 + 32);
+        v10 = v9;
+        if ( v9 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             3476LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
-            (const char *)(unsigned int)v11);
-          return v12;
+            (const char *)(unsigned int)v9);
+          return v10;
         }
         return 0LL;
       }

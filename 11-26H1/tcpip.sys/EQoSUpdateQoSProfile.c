@@ -27,12 +27,10 @@ char __fastcall EQoSUpdateQoSProfile(__int64 a1, _OWORD *a2, _DWORD *a3)
   WPP_TRACE_CONTROL_BLOCK *v15; // rcx
   unsigned __int16 v16; // dx
   __int64 v17; // rcx
-  __int64 v18; // rdx
-  volatile signed __int32 *v19; // rsi
-  volatile signed __int32 *v20; // rax
-  __int64 v21; // rdx
+  volatile signed __int32 *v18; // rsi
+  volatile signed __int32 *v19; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
-  volatile signed __int32 *v24; // [rsp+80h] [rbp+30h] BYREF
+  volatile signed __int32 *v22; // [rsp+80h] [rbp+30h] BYREF
 
   v3 = a1 + 16;
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -70,7 +68,7 @@ LABEL_37:
     *(_OWORD *)(a1 + 56) = a2[1];
     *(_OWORD *)(a1 + 72) = a2[2];
     v13 = *(volatile signed __int32 **)(a1 + 88);
-    v24 = v13;
+    v22 = v13;
     if ( v13 == (volatile signed __int32 *)(a1 + 88) )
     {
       goto LABEL_37;
@@ -103,25 +101,25 @@ LABEL_23:
       RtlAcquireWriteLockAtDpcLevel(v3, &LockHandle);
       if ( (v13[5] & 1) != 0 )
       {
-        v19 = v13;
-        v20 = EQoSpLookupQoSProfileFlow(a1, *((_QWORD *)v13 + 3), &v24);
-        v13 = v20;
-        if ( v20 )
+        v18 = v13;
+        v19 = EQoSpLookupQoSProfileFlow(a1, *((_QWORD *)v13 + 3), &v22);
+        v13 = v19;
+        if ( v19 )
         {
-          v24 = v20;
-          EQoSpDereferenceFlowUnit((PVOID)v20, v21);
+          v22 = v19;
+          EQoSpDereferenceFlowUnit((PVOID)v19);
         }
         else
         {
-          v13 = v24;
+          v13 = v22;
         }
-        EQoSpDereferenceFlowUnit((PVOID)v19, v21);
+        EQoSpDereferenceFlowUnit((PVOID)v18);
         goto LABEL_36;
       }
-      EQoSpDereferenceFlowUnit((PVOID)v13, v18);
+      EQoSpDereferenceFlowUnit((PVOID)v13);
 LABEL_35:
       v13 = *(volatile signed __int32 **)v13;
-      v24 = v13;
+      v22 = v13;
 LABEL_36:
       if ( v13 == (volatile signed __int32 *)(a1 + 88) )
       {

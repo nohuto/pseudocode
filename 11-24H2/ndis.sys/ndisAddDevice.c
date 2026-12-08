@@ -1092,8 +1092,7 @@ LABEL_168:
 LABEL_169:
   if ( dword_14011F7E8 )
   {
-    LOBYTE(v7) = v13;
-    NdisTraceLoggingDeviceAddSuccess((struct _NDIS_MINIPORT_BLOCK *)DeviceExtension, v26, v7);
+    NdisTraceLoggingDeviceAddSuccess((struct _NDIS_MINIPORT_BLOCK *)DeviceExtension, v26);
   }
   *((_DWORD *)DeviceExtension + 1042) = *(_DWORD *)&a1[2].Data4[4];
   wistd::unique_ptr<Rtl::KString,wistd::default_delete<Rtl::KString>>::operator=(

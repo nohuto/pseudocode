@@ -25,7 +25,7 @@ void __fastcall SmpCreateInitialSession(PTP_CALLBACK_INSTANCE Instance, PVOID Co
   v12 = 0;
   v10 = 5;
   v9 = SmpUniqueProcessId;
-  started = SmpStartCsr((__int64)v8, 0LL, 0LL);
+  started = SmpStartCsr((__int64)v8);
   if ( started < 0 )
   {
     v4 = 2LL * (_InterlockedIncrement(SmpGlobalLog) % 64);

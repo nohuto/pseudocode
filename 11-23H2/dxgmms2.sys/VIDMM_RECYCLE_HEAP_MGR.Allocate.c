@@ -179,7 +179,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Allocate(
   if ( a1 == (VIDMM_RECYCLE_HEAP_MGR **)-1328LL )
   {
     WdLogSingleEntry1(1LL, 592LL);
-    DxgkLogInternalTriageEvent(v14, 262146LL, v15, (__int64)L"m_pMutex != NULL", 592LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v14, 262146LL, v15);
   }
   v16 = (__int64)v124;
   KeEnterCriticalRegion();
@@ -188,7 +188,7 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Allocate(
     if ( *(int *)(v16 + 32) <= 0 )
     {
       WdLogSingleEntry1(1LL, 491LL);
-      DxgkLogInternalTriageEvent(v18, 262146LL, v19, (__int64)L"m_OwnerAcquireCount > 0", 491LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v18, 262146LL, v19);
     }
     ++*(_DWORD *)(v16 + 32);
   }
@@ -210,12 +210,12 @@ __int64 __fastcall VIDMM_RECYCLE_HEAP_MGR::Allocate(
     if ( *(_QWORD *)(v16 + 24) )
     {
       WdLogSingleEntry1(1LL, 515LL);
-      DxgkLogInternalTriageEvent(v22, 262146LL, v23, (__int64)L"NULL == m_OwningThread", 515LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v22, 262146LL, v23);
     }
     if ( *(_DWORD *)(v16 + 32) )
     {
       WdLogSingleEntry1(1LL, 516LL);
-      DxgkLogInternalTriageEvent(v24, 262146LL, v25, (__int64)L"0 == m_OwnerAcquireCount", 516LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v24, 262146LL, v25);
     }
     *(_QWORD *)(v16 + 24) = KeGetCurrentThread();
     *(_DWORD *)(v16 + 32) = 1;
@@ -449,7 +449,7 @@ LABEL_42:
     {
       v128 = 0;
     }
-    DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v126, 8004LL);
+    DXGETWPROFILER_BASE::PushProfilerEntry();
     v123 = v10;
     WdLogSingleEntry3(4LL, (__int64)(v13 + 11), v12, v10);
     v36 = v13 + 17;
@@ -1099,7 +1099,7 @@ LABEL_43:
     if ( *(int *)(v30 + 32) <= 0 )
     {
       WdLogSingleEntry1(1LL, 535LL);
-      DxgkLogInternalTriageEvent(v31, 262146LL, v32, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v31, 262146LL, v32);
     }
     if ( (*(_DWORD *)(v30 + 32))-- == 1 )
     {

@@ -36,7 +36,7 @@ __int64 __fastcall CResourceProxy::Create<CContainerVisualProxy>(struct IDwmChan
     v14 = v8;
     if ( v8 )
     {
-      v9 = CContainerVisualProxy::CContainerVisualProxy(v8, a1, v12);
+      v9 = CContainerVisualProxy::CContainerVisualProxy(v8, a1);
     }
     else
     {

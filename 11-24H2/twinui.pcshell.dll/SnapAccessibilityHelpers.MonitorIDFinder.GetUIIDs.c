@@ -95,6 +95,6 @@ __int64 __fastcall SnapAccessibilityHelpers::MonitorIDFinder::GetUIIDs(__int64 *
     *(int **)a2,
     *(int **)(a2 + 8),
     (__int64)(*(_QWORD *)(a2 + 8) - *(_QWORD *)a2) >> 2,
-    0LL);
+    0);
   return a2;
 }

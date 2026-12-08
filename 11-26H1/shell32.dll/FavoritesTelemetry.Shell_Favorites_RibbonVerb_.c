@@ -33,7 +33,7 @@ void __fastcall FavoritesTelemetry::Shell_Favorites_RibbonVerb_(
   {
     FileExplorerTelemetryDesktop::GetHashFromShellItem(this, punk, v16);
     v9 = FileExplorerLogging::Provider(v8);
-    if ( *(_DWORD *)v9 > 5u && tlgKeywordOn((__int64)v9, 0x200000000000LL, v9) )
+    if ( *(_DWORD *)v9 > 5u && tlgKeywordOn((__int64)v9, 0x200000000000LL) )
     {
       v13 = a4;
       v15 = (__int64)v16;

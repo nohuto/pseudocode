@@ -36,7 +36,7 @@ __int64 __fastcall MiResolvePrivateZeroFault(int *a1)
   __int64 LargePage; // r13
   __int64 v14; // rax
   __int64 v15; // r11
-  unsigned int v16; // r15d
+  int v16; // r15d
   __int64 v17; // r12
   unsigned int v18; // ecx
   unsigned __int64 v20; // rax

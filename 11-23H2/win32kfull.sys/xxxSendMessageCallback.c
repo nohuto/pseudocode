@@ -118,7 +118,7 @@ __int64 __fastcall xxxSendMessageCallback(
         v34[1] = a3;
         v34[0] = v32;
         *(_QWORD *)&v36 = 0LL;
-        xxxCallHook(0LL, 0LL, (unsigned int *)v34, 4);
+        xxxCallHook(0, 0LL, (unsigned int *)v34, 4);
       }
     }
     SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v40);
@@ -153,15 +153,7 @@ LABEL_25:
           else
           {
             LODWORD(v30) = 1;
-            SfnDWORD(
-              (__int64 *)a1,
-              (unsigned int)v11,
-              a6,
-              v31,
-              (__int64)a5,
-              *(_QWORD *)(gpsi + 752LL),
-              (__int64)v30,
-              0LL);
+            SfnDWORD((__int64 *)a1, v11, a6, v31, (__int64)a5, *(_QWORD *)(gpsi + 752LL), (__int64)v30, 0LL);
           }
           **(_DWORD **)(gptiCurrent + 456LL) &= ~4u;
           v26 = *(unsigned int **)(gptiCurrent + 456LL);
@@ -192,7 +184,7 @@ LABEL_25:
           *(_QWORD *)&v35 = a3;
           v34[1] = v32;
           v34[0] = v31;
-          xxxCallHook(0LL, 0LL, (unsigned int *)v34, 12);
+          xxxCallHook(0, 0LL, (unsigned int *)v34, 12);
         }
       }
       SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)v40);

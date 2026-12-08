@@ -63,7 +63,7 @@ __int64 __fastcall NotesManager::_ReLaunchApplicationIfPreviouslyOpen(NotesManag
           std::wstring::wstring((__int64)v13, v6);
           v9[0] = 1;
           NotesManagerTelemetry::LaunchApplication<bool>(v9);
-          std::wstring::wstring(v10, (__int64)v13);
+          std::wstring::wstring(v10);
           LODWORD(v11) = 1;
           v12 = L"/LaunchKind:Reboot";
           v2 = Windows::Internal::ComTaskPool::QueueTask__lambda_45e028afa451403ab174d330af078cd5___(v7, (__int64)v10);

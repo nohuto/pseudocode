@@ -50,7 +50,7 @@ __int64 __fastcall TlgRegisterAggregateProviderEx(__int64 a1, __int64 a2, __int6
   }
   else
   {
-    v10 = KeAbPreAcquire((__int64)&qword_140EF01D8, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&qword_140EF01D8, 0LL);
     v11 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140EF01D8, 0LL);
     v12 = v10;
     if ( v11 )

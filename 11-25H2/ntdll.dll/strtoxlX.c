@@ -29,7 +29,7 @@ __int64 __fastcall strtoxlX(__int64 a1, unsigned __int8 *a2, unsigned __int8 **a
   }
   if ( !a2 || a4 && a4 - 2 > 0x22 )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0LL;
   }
   v9 = *a2;

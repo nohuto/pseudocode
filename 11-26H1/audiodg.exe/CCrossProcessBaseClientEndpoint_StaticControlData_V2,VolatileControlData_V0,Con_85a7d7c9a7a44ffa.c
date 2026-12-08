@@ -163,14 +163,14 @@ LABEL_21:
     {
       McTemplateU0p_EventWriteTransfer(v22, v21, v16 + 8);
     }
-    AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags", 0x62u, 2147500037LL);
+    AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags");
     _InterlockedAnd((volatile signed __int32 *)(v16 + 172), 0xFFFFFFFE);
     goto LABEL_21;
   }
   v27 = *(_DWORD *)(v16 + 336);
   if ( v27 && (*(_DWORD *)(v16 + 8) >= v27 || *(_DWORD *)(v16 + 12) >= *(_DWORD *)(v16 + 336)) )
   {
-    AudCPTraceLoggingErrorHelper("IsValidQueueIndex", 0x2Cu, 2147500037LL);
+    AudCPTraceLoggingErrorHelper("IsValidQueueIndex");
     goto LABEL_21;
   }
   *(_QWORD *)(a1 - 224) = 0LL;

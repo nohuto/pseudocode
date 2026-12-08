@@ -6,7 +6,7 @@
  *     ?IsHotKey@@YAPEAUtagHOTKEY@@II@Z
  */
 
-_BOOL8 __fastcall EditionIsHotKey(int a1, int a2, __int64 a3)
+_BOOL8 __fastcall EditionIsHotKey(__int64 a1, __int64 a2)
 {
-  return IsHotKey(a1, a2, a3) != 0LL;
+  return IsHotKey(a1, a2) != 0LL;
 }

@@ -18,14 +18,11 @@ void MiAllocatePfnRepurposeLogDispatch()
   volatile unsigned __int64 TickCountQuad; // rsi
   _SLIST_ENTRY *Pool; // rax
   _SLIST_ENTRY *v2; // rdi
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  PSLIST_ENTRY v6; // rbx
+  PSLIST_ENTRY v3; // rbx
   _SLIST_ENTRY *Next; // rax
-  __int64 v8; // rax
+  __int64 v5; // rax
   unsigned int Alignment_low; // edi
-  int v10; // edi
+  int v7; // edi
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -41,7 +38,7 @@ void MiAllocatePfnRepurposeLogDispatch()
     Pool[1].Next = (_SLIST_ENTRY *)SharedUserData.TickCountQuad;
   }
   KeAcquireInStackQueuedSpinLockAtDpcLevel(&SpinLock, &LockHandle);
-  v6 = ListEntry;
+  v3 = ListEntry;
   if ( !dword_140C680A8 )
   {
 LABEL_13:
@@ -58,35 +55,35 @@ LABEL_13:
   {
     if ( ((__int64)ListEntry[2].Next & 0xFFFLL) != 0 )
     {
-      v6 = 0LL;
+      v3 = 0LL;
       goto LABEL_6;
     }
     goto LABEL_13;
   }
 LABEL_6:
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v3, v4, v5);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   if ( v2 )
   {
     ExFreePoolWithTag(v2, 0);
   }
-  if ( v6 )
+  if ( v3 )
   {
-    Next = v6[2].Next;
-    if ( Next == (_SLIST_ENTRY *)(&v6[4].Next + 1) )
+    Next = v3[2].Next;
+    if ( Next == (_SLIST_ENTRY *)(&v3[4].Next + 1) )
     {
       goto LABEL_27;
     }
     if ( ((unsigned __int16)Next & 0xFFF) != 0 )
     {
-      if ( (_SLIST_ENTRY *)SharedUserData.TickCountQuad < v6[1].Next )
+      if ( (_SLIST_ENTRY *)SharedUserData.TickCountQuad < v3[1].Next )
       {
         TickCountQuad = SharedUserData.TickCountQuad;
       }
-      v8 = (__int64)(&v6[2].Next[-1].Next + 1);
-      *((_QWORD *)&v6[1].Next + 1) = TickCountQuad;
-      *((_QWORD *)&v6[2].Next + 1) = v8;
+      v5 = (__int64)(&v3[2].Next[-1].Next + 1);
+      *((_QWORD *)&v3[1].Next + 1) = TickCountQuad;
+      *((_QWORD *)&v3[2].Next + 1) = v5;
     }
-    v6[2].Next = (PSLIST_ENTRY)((char *)v6 + 72);
+    v3[2].Next = (PSLIST_ENTRY)((char *)v3 + 72);
     if ( !ExAcquireRundownProtection_0(&RunRef) )
     {
       goto LABEL_27;
@@ -94,23 +91,23 @@ LABEL_6:
     Alignment_low = LOWORD(ListHead.Alignment);
     if ( LOWORD(ListHead.Alignment) < (unsigned int)dword_140D0C368 )
     {
-      RtlpInterlockedPushEntrySList(&ListHead, v6);
+      RtlpInterlockedPushEntrySList(&ListHead, v3);
       if ( !Event.Header.SignalState && Alignment_low >= 8 )
       {
         KeSetEvent(&Event, 0, 0);
       }
-      v10 = 1;
+      v7 = 1;
     }
     else
     {
       _InterlockedExchangeAdd((volatile signed __int32 *)&xmmword_140C65510, 0x64u);
-      v10 = 0;
+      v7 = 0;
     }
     ExReleaseRundownProtection_0(&RunRef);
-    if ( !v10 )
+    if ( !v7 )
     {
 LABEL_27:
-      ExFreePoolWithTag(v6, 0);
+      ExFreePoolWithTag(v3, 0);
     }
   }
 }

@@ -47,25 +47,23 @@ void __fastcall TcpCreateAndConnectTcbInspectConnectRequestComplete(
   __int64 v23; // rcx
   int *v24; // rdx
   int v25; // r14d
-  __int64 v26; // rdx
-  __int64 v27; // r8
-  __int64 v28; // rax
-  __int64 v29; // rcx
-  __int64 v30; // rcx
-  __int64 v31; // rax
-  __int64 v32; // rax
-  ADDRESS_FAMILY *v33; // r10
-  UCHAR v34; // al
-  int v35; // edx
-  __int64 v36; // r8
-  __int64 v37; // r10
-  _QWORD v38[2]; // [rsp+60h] [rbp-69h] BYREF
-  _QWORD v39[14]; // [rsp+70h] [rbp-59h] BYREF
-  GUID v40; // [rsp+E0h] [rbp+17h] BYREF
+  __int64 v26; // rax
+  __int64 v27; // rcx
+  __int64 v28; // rcx
+  __int64 v29; // rax
+  __int64 v30; // rax
+  ADDRESS_FAMILY *v31; // r10
+  UCHAR v32; // al
+  int v33; // edx
+  __int64 v34; // r8
+  __int64 v35; // r10
+  _QWORD v36[2]; // [rsp+60h] [rbp-69h] BYREF
+  _QWORD v37[14]; // [rsp+70h] [rbp-59h] BYREF
+  GUID v38; // [rsp+E0h] [rbp+17h] BYREF
 
   v6 = 0;
   v7 = a2;
-  v38[0] = 0LL;
+  v36[0] = 0LL;
   if ( a3 )
   {
     *(_DWORD *)(a1 + 816) |= 0x2000000u;
@@ -110,16 +108,16 @@ void __fastcall TcpCreateAndConnectTcbInspectConnectRequestComplete(
         *(_BYTE *)(*(_QWORD *)(a1 + 688) + 224LL) = 1;
         *(_QWORD *)(*(_QWORD *)(a1 + 688) + 216LL) = a6;
       }
-      v9 = TcpResolveModifiedConnectRequestToPathAndAf(a1, v38);
+      v9 = TcpResolveModifiedConnectRequestToPathAndAf(a1, v36);
     }
     else
     {
-      v9 = TcpResolveConnectRequestToPathAndAf(a1, v38);
+      v9 = TcpResolveConnectRequestToPathAndAf(a1, v36);
     }
     v7 = v9;
   }
-  v10 = v38[0];
-  *(_QWORD *)(a1 + 24) = v38[0];
+  v10 = v36[0];
+  *(_QWORD *)(a1 + 24) = v36[0];
   if ( *(_BYTE *)(a1 + 685) )
   {
     v7 = -1073741536;
@@ -133,22 +131,22 @@ LABEL_18:
   }
   if ( !TcpipIsServerSKU )
   {
-    memset(v39, 0, 0x68uLL);
+    memset(v37, 0, 0x68uLL);
     v17 = *(_QWORD *)(a1 + 16);
-    v39[0] = v10;
-    v39[9] = 0x100000001LL;
+    v37[0] = v10;
+    v37[9] = 0x100000001LL;
     v18 = *(_QWORD *)(v17 + 48);
-    LODWORD(v39[2]) = 32;
+    LODWORD(v37[2]) = 32;
     v19 = *(__int64 (__fastcall **)(__int64))(v18 + 88);
     if ( v19 == IpNlpSetPathInfo )
     {
-      IpNlpSetPathInfo((__int64)v39);
+      IpNlpSetPathInfo((__int64)v37);
     }
     else
     {
-      v19((__int64)v39);
+      v19((__int64)v37);
     }
-    if ( SLODWORD(v39[10]) >= 0 )
+    if ( SLODWORD(v37[10]) >= 0 )
     {
       *(_WORD *)(a1 + 814) |= 4u;
     }
@@ -166,35 +164,35 @@ LABEL_18:
     v24 = *(int **)(a1 + 1120);
     v25 = *v24;
     InetDereferenceCompartmentAf(v12, v24);
-    InetDereferenceAf(*(_QWORD *)(a1 + 16), v26, v27);
-    v28 = *(_QWORD *)(a1 + 688);
-    v29 = *(_QWORD *)(v28 + 232);
-    if ( *(_QWORD *)(v28 + 248) == v29 )
+    InetDereferenceAf(*(_QWORD *)(a1 + 16));
+    v26 = *(_QWORD *)(a1 + 688);
+    v27 = *(_QWORD *)(v26 + 232);
+    if ( *(_QWORD *)(v26 + 248) == v27 )
     {
-      CarAcquireCacheAwareReference(*(_QWORD *)(v29 + 16), 1);
+      CarAcquireCacheAwareReference(*(_QWORD *)(v27 + 16), 1);
     }
-    v30 = *(_QWORD *)(*(_QWORD *)(a1 + 688) + 232LL);
+    v28 = *(_QWORD *)(*(_QWORD *)(a1 + 688) + 232LL);
     *(_DWORD *)(a1 + 116) |= 0x10u;
-    *(_QWORD *)(a1 + 16) = v30;
-    v31 = InetFindAndReferenceCompartmentAf(v30, v25);
-    *(_QWORD *)(a1 + 1120) = v31;
-    if ( !v31 )
+    *(_QWORD *)(a1 + 16) = v28;
+    v29 = InetFindAndReferenceCompartmentAf(v28, v25);
+    *(_QWORD *)(a1 + 1120) = v29;
+    if ( !v29 )
     {
       if ( dword_1C021B774 && (!TcpipTraceFiltersExist || *(char *)(a1 + 814) < 0) && (unk_1C0222701 & 8) != 0 )
       {
-        v32 = *(_QWORD *)(a1 + 688);
-        *(_QWORD *)v40.Data4 = 0LL;
-        *(_QWORD *)&v40.Data1 = a1;
-        SOCKADDR_SIZE(*(_WORD *)(v32 + 184));
-        v34 = SOCKADDR_SIZE(*v33);
+        v30 = *(_QWORD *)(a1 + 688);
+        *(_QWORD *)v38.Data4 = 0LL;
+        *(_QWORD *)&v38.Data1 = a1;
+        SOCKADDR_SIZE(*(_WORD *)(v30 + 184));
+        v32 = SOCKADDR_SIZE(*v31);
         McTemplateK0qbr0qbr2qqqpx_EtwWriteTransfer(
           MICROSOFT_TCPIP_PROVIDER_Context,
           &TCP_CONNECT_TCB_FAILED_COMPARTMENT_V1,
-          &v40,
-          v34,
-          v37,
+          &v38,
+          v32,
           v35,
-          v36,
+          v33,
+          v34,
           0,
           0,
           v25,

@@ -25,47 +25,45 @@ void __fastcall FilePickerTelemetryDesktop::PerformPostPickerTasks::Stop(
   __int64 v10; // rdi
   __int64 v11; // rcx
   const struct _tlgProvider_t *v12; // rax
-  __int64 v13; // r8
-  __int64 v14; // rcx
-  __int64 v15; // r9
-  __int64 v16; // r8
-  __int64 v17; // rcx
-  const struct _tlgProvider_t *v18; // rax
-  __int64 v19; // rdi
+  __int64 v13; // rcx
+  __int64 v14; // r9
+  __int64 v15; // r8
+  __int64 v16; // rcx
+  const struct _tlgProvider_t *v17; // rax
+  __int64 v18; // rdi
   DWORD CurrentThreadId; // eax
-  __int64 v21; // r8
-  __int64 v22; // r9
-  __int64 v23; // rdi
-  __int64 v24; // rcx
-  const struct _tlgProvider_t *v25; // rax
-  __int64 v26; // r8
-  __int64 v27; // r9
-  const WCHAR *v28; // rcx
-  __int64 v29; // r8
-  __int64 v30; // rcx
-  const struct _tlgProvider_t *v31; // rax
-  __int64 v32; // rdi
-  DWORD v33; // eax
-  __int64 v34; // r8
-  int v35; // [rsp+C0h] [rbp-80h] BYREF
-  int v36; // [rsp+C4h] [rbp-7Ch] BYREF
-  DWORD v37; // [rsp+C8h] [rbp-78h] BYREF
-  int v38; // [rsp+CCh] [rbp-74h] BYREF
-  int v39; // [rsp+D0h] [rbp-70h] BYREF
-  const WCHAR *v40; // [rsp+D8h] [rbp-68h] BYREF
-  int v41; // [rsp+E0h] [rbp-60h] BYREF
-  int v42; // [rsp+E4h] [rbp-5Ch] BYREF
-  int v43; // [rsp+E8h] [rbp-58h] BYREF
-  const WCHAR *v44; // [rsp+F0h] [rbp-50h] BYREF
-  __int64 v45; // [rsp+F8h] [rbp-48h] BYREF
-  const CHAR *v46; // [rsp+100h] [rbp-40h] BYREF
-  const CHAR *v47; // [rsp+108h] [rbp-38h] BYREF
-  const CHAR *v48; // [rsp+110h] [rbp-30h] BYREF
-  const CHAR *v49; // [rsp+118h] [rbp-28h] BYREF
-  const CHAR *v50; // [rsp+120h] [rbp-20h] BYREF
-  const CHAR *v51; // [rsp+128h] [rbp-18h] BYREF
-  const CHAR *v52[2]; // [rsp+130h] [rbp-10h] BYREF
-  DWORD v53; // [rsp+170h] [rbp+30h] BYREF
+  __int64 v20; // r8
+  __int64 v21; // r9
+  __int64 v22; // rdi
+  __int64 v23; // rcx
+  const struct _tlgProvider_t *v24; // rax
+  __int64 v25; // r9
+  const WCHAR *v26; // rcx
+  __int64 v27; // r8
+  __int64 v28; // rcx
+  const struct _tlgProvider_t *v29; // rax
+  __int64 v30; // rdi
+  DWORD v31; // eax
+  __int64 v32; // r8
+  int v33; // [rsp+C0h] [rbp-80h] BYREF
+  int v34; // [rsp+C4h] [rbp-7Ch] BYREF
+  DWORD v35; // [rsp+C8h] [rbp-78h] BYREF
+  int v36; // [rsp+CCh] [rbp-74h] BYREF
+  int v37; // [rsp+D0h] [rbp-70h] BYREF
+  const WCHAR *v38; // [rsp+D8h] [rbp-68h] BYREF
+  int v39; // [rsp+E0h] [rbp-60h] BYREF
+  int v40; // [rsp+E4h] [rbp-5Ch] BYREF
+  int v41; // [rsp+E8h] [rbp-58h] BYREF
+  const WCHAR *v42; // [rsp+F0h] [rbp-50h] BYREF
+  __int64 v43; // [rsp+F8h] [rbp-48h] BYREF
+  const CHAR *v44; // [rsp+100h] [rbp-40h] BYREF
+  const CHAR *v45; // [rsp+108h] [rbp-38h] BYREF
+  const CHAR *v46; // [rsp+110h] [rbp-30h] BYREF
+  const CHAR *v47; // [rsp+118h] [rbp-28h] BYREF
+  const CHAR *v48; // [rsp+120h] [rbp-20h] BYREF
+  const CHAR *v49; // [rsp+128h] [rbp-18h] BYREF
+  const CHAR *v50[2]; // [rsp+130h] [rbp-10h] BYREF
+  DWORD v51; // [rsp+170h] [rbp+30h] BYREF
 
   v4 = *((_QWORD *)this + 34);
   v6 = a2;
@@ -76,150 +74,150 @@ void __fastcall FilePickerTelemetryDesktop::PerformPostPickerTasks::Stop(
     {
       wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
       v12 = FileExplorerLogging::Provider(v11);
-      if ( *(_DWORD *)v12 > 5u && tlgKeywordOn((__int64)v12, 0x400000000000LL, v13, v12) )
+      if ( *(_DWORD *)v12 > 5u && tlgKeywordOn((__int64)v12, 0x400000000000LL) )
       {
-        v44 = *(const WCHAR **)(v10 + 120);
-        v45 = *(_QWORD *)(v10 + 112);
-        v16 = *((_QWORD *)this + 34);
-        v43 = *(_DWORD *)(v10 + 104);
-        v46 = *(const CHAR **)(v10 + 96);
-        v47 = *(const CHAR **)(v10 + 88);
-        v39 = *(_DWORD *)(v10 + 80);
-        v48 = *(const CHAR **)(v10 + 72);
-        v36 = *(_DWORD *)(v10 + 32);
-        v49 = *(const CHAR **)(v10 + 24);
-        v37 = *(_DWORD *)v10;
-        v50 = *(const CHAR **)(v10 + 128);
-        v38 = *(_DWORD *)(v10 + 64);
-        v51 = *(const CHAR **)(v10 + 56);
-        v35 = *(_DWORD *)(v10 + 8);
-        v53 = a4;
-        v41 = v6;
-        v42 = a3;
-        v52[0] = (const CHAR *)0x1000000;
-        v40 = 0LL;
+        v42 = *(const WCHAR **)(v10 + 120);
+        v43 = *(_QWORD *)(v10 + 112);
+        v15 = *((_QWORD *)this + 34);
+        v41 = *(_DWORD *)(v10 + 104);
+        v44 = *(const CHAR **)(v10 + 96);
+        v45 = *(const CHAR **)(v10 + 88);
+        v37 = *(_DWORD *)(v10 + 80);
+        v46 = *(const CHAR **)(v10 + 72);
+        v34 = *(_DWORD *)(v10 + 32);
+        v47 = *(const CHAR **)(v10 + 24);
+        v35 = *(_DWORD *)v10;
+        v48 = *(const CHAR **)(v10 + 128);
+        v36 = *(_DWORD *)(v10 + 64);
+        v49 = *(const CHAR **)(v10 + 56);
+        v33 = *(_DWORD *)(v10 + 8);
+        v51 = a4;
+        v39 = v6;
+        v40 = a3;
+        v50[0] = (const CHAR *)0x1000000;
+        v38 = 0LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-          v14,
+          v13,
           byte_18047E19C,
-          (const GUID *)(v16 + 8),
-          v15,
-          (__int64)&v40,
-          (__int64)v52,
-          (__int64)&v35,
-          &v51,
+          (const GUID *)(v15 + 8),
+          v14,
           (__int64)&v38,
-          &v50,
-          (__int64)&v37,
-          (const WCHAR **)&v49,
+          (__int64)v50,
+          (__int64)&v33,
+          &v49,
           (__int64)&v36,
           &v48,
-          (__int64)&v39,
-          &v47,
-          (const WCHAR **)&v46,
-          (__int64)&v43,
-          (const CHAR **)&v45,
-          &v44,
-          (__int64)&v42,
+          (__int64)&v35,
+          (const WCHAR **)&v47,
+          (__int64)&v34,
+          &v46,
+          (__int64)&v37,
+          &v45,
+          (const WCHAR **)&v44,
           (__int64)&v41,
-          (__int64)&v53);
+          (const CHAR **)&v43,
+          &v42,
+          (__int64)&v40,
+          (__int64)&v39,
+          (__int64)&v51);
       }
     }
     else
     {
       wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
-      v18 = FileExplorerLogging::Provider(v17);
-      v19 = (__int64)v18;
-      if ( *(_DWORD *)v18 > 5u && tlgKeywordOn((__int64)v18, 0x400000000000LL) )
+      v17 = FileExplorerLogging::Provider(v16);
+      v18 = (__int64)v17;
+      if ( *(_DWORD *)v17 > 5u && tlgKeywordOn((__int64)v17, 0x400000000000LL) )
       {
-        v53 = a4;
-        v35 = v6;
-        v38 = a3;
+        v51 = a4;
+        v33 = v6;
+        v36 = a3;
         CurrentThreadId = GetCurrentThreadId();
-        v21 = *((_QWORD *)this + 34);
-        v37 = CurrentThreadId;
-        v36 = *(_DWORD *)(v21 + 72);
-        v40 = 0LL;
+        v20 = *((_QWORD *)this + 34);
+        v35 = CurrentThreadId;
+        v34 = *(_DWORD *)(v20 + 72);
+        v38 = 0LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-          v19,
+          v18,
           byte_18047E119,
-          (const GUID *)(v21 + 8),
-          v22,
-          (__int64)&v40,
-          (__int64)&v36,
-          (__int64)&v37,
+          (const GUID *)(v20 + 8),
+          v21,
           (__int64)&v38,
+          (__int64)&v34,
           (__int64)&v35,
-          (__int64)&v53);
+          (__int64)&v36,
+          (__int64)&v33,
+          (__int64)&v51);
       }
     }
   }
-  else if ( v9 < 0 && (v23 = v4 + 80, v9 == *(_DWORD *)(v23 + 8)) && v23 )
+  else if ( v9 < 0 && (v22 = v4 + 80, v9 == *(_DWORD *)(v22 + 8)) && v22 )
   {
     wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
-    v25 = FileExplorerLogging::Provider(v24);
-    if ( *(_DWORD *)v25 > 5u && tlgKeywordOn((__int64)v25, 0x400000000000LL, v26, v25) )
+    v24 = FileExplorerLogging::Provider(v23);
+    if ( *(_DWORD *)v24 > 5u && tlgKeywordOn((__int64)v24, 0x400000000000LL) )
     {
-      v28 = *(const WCHAR **)(v23 + 120);
-      v29 = *((_QWORD *)this + 34);
-      v52[0] = *(const CHAR **)(v23 + 112);
-      v53 = *(_DWORD *)(v23 + 104);
-      v51 = *(const CHAR **)(v23 + 96);
-      v50 = *(const CHAR **)(v23 + 88);
-      v35 = *(_DWORD *)(v23 + 80);
-      v49 = *(const CHAR **)(v23 + 72);
-      v38 = *(_DWORD *)(v23 + 32);
-      v48 = *(const CHAR **)(v23 + 24);
-      v37 = *(_DWORD *)v23;
-      v47 = *(const CHAR **)(v23 + 128);
-      v36 = *(_DWORD *)(v23 + 64);
-      v46 = *(const CHAR **)(v23 + 56);
-      v39 = *(_DWORD *)(v23 + 8);
-      v40 = v28;
-      v45 = 0x1000000LL;
-      v44 = 0LL;
+      v26 = *(const WCHAR **)(v22 + 120);
+      v27 = *((_QWORD *)this + 34);
+      v50[0] = *(const CHAR **)(v22 + 112);
+      v51 = *(_DWORD *)(v22 + 104);
+      v49 = *(const CHAR **)(v22 + 96);
+      v48 = *(const CHAR **)(v22 + 88);
+      v33 = *(_DWORD *)(v22 + 80);
+      v47 = *(const CHAR **)(v22 + 72);
+      v36 = *(_DWORD *)(v22 + 32);
+      v46 = *(const CHAR **)(v22 + 24);
+      v35 = *(_DWORD *)v22;
+      v45 = *(const CHAR **)(v22 + 128);
+      v34 = *(_DWORD *)(v22 + 64);
+      v44 = *(const CHAR **)(v22 + 56);
+      v37 = *(_DWORD *)(v22 + 8);
+      v38 = v26;
+      v43 = 0x1000000LL;
+      v42 = 0LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>>(
-        v27,
+        v25,
         byte_18047DFEB,
-        (const GUID *)(v29 + 8),
-        v27,
-        (__int64)&v44,
-        (__int64)&v45,
-        (__int64)&v39,
-        &v46,
+        (const GUID *)(v27 + 8),
+        v25,
+        (__int64)&v42,
+        (__int64)&v43,
+        (__int64)&v37,
+        &v44,
+        (__int64)&v34,
+        &v45,
+        (__int64)&v35,
+        (const WCHAR **)&v46,
         (__int64)&v36,
         &v47,
-        (__int64)&v37,
-        (const WCHAR **)&v48,
-        (__int64)&v38,
-        &v49,
-        (__int64)&v35,
-        &v50,
-        (const WCHAR **)&v51,
-        (__int64)&v53,
-        v52,
-        &v40);
+        (__int64)&v33,
+        &v48,
+        (const WCHAR **)&v49,
+        (__int64)&v51,
+        v50,
+        &v38);
     }
   }
   else
   {
     wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
-    v31 = FileExplorerLogging::Provider(v30);
-    v32 = (__int64)v31;
-    if ( *(_DWORD *)v31 > 5u && tlgKeywordOn((__int64)v31, 0x400000000000LL) )
+    v29 = FileExplorerLogging::Provider(v28);
+    v30 = (__int64)v29;
+    if ( *(_DWORD *)v29 > 5u && tlgKeywordOn((__int64)v29, 0x400000000000LL) )
     {
-      v33 = GetCurrentThreadId();
-      v34 = *((_QWORD *)this + 34);
-      v53 = v33;
-      v35 = *(_DWORD *)(v34 + 72);
-      v40 = 0LL;
+      v31 = GetCurrentThreadId();
+      v32 = *((_QWORD *)this + 34);
+      v51 = v31;
+      v33 = *(_DWORD *)(v32 + 72);
+      v38 = 0LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v32,
+        v30,
         byte_18047DF94,
-        (const GUID *)(v34 + 8),
+        (const GUID *)(v32 + 8),
         0LL,
-        (__int64)&v40,
-        (__int64)&v35,
-        (__int64)&v53);
+        (__int64)&v38,
+        (__int64)&v33,
+        (__int64)&v51);
     }
   }
   wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread((__int64)this);

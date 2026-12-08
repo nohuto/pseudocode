@@ -24,21 +24,20 @@ void __fastcall winrt::event<winrt::Windows::Foundation::EventHandler<unsigned i
   __int64 v10; // rsi
   __int64 v11; // rcx
   PVOID *token; // rax
-  __int64 v13; // r8
-  unsigned int *v14; // [rsp+50h] [rbp+8h] BYREF
-  PVOID v15; // [rsp+68h] [rbp+20h] BYREF
+  unsigned int *v13; // [rsp+50h] [rbp+8h] BYREF
+  PVOID v14; // [rsp+68h] [rbp+20h] BYREF
 
   v6 = 0LL;
-  v14 = 0LL;
+  v13 = 0LL;
   _Platform_AcquireSRWLockExclusive(a1 + 1);
   Ptr = (unsigned int *)a1->Ptr;
   v8 = 0LL;
   if ( a1->Ptr )
   {
-    v14 = (unsigned int *)a1->Ptr;
+    v13 = (unsigned int *)a1->Ptr;
     _InterlockedExchangeAdd((volatile signed __int32 *)Ptr, 1u);
     v8 = Ptr;
-    v6 = v14;
+    v6 = v13;
   }
   ReleaseSRWLockExclusive_0(a1 + 1);
   if ( v8 )
@@ -52,14 +51,14 @@ void __fastcall winrt::event<winrt::Windows::Foundation::EventHandler<unsigned i
               a2,
               a3) )
       {
-        token = winrt::event<winrt::Windows::Foundation::EventHandler<unsigned int>>::get_token(v11, &v15, v9);
-        winrt::event<winrt::Windows::Foundation::EventHandler<unsigned int>>::remove((__int64)a1, *token, v13);
+        token = winrt::event<winrt::Windows::Foundation::EventHandler<unsigned int>>::get_token(v11, &v14, v9);
+        winrt::event<winrt::Windows::Foundation::EventHandler<unsigned int>>::remove((__int64)a1, *token);
       }
       ++v9;
     }
   }
   if ( v6 )
   {
-    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::EventHandler<winrt::Windows::Internal::Shell::RemoteSystemTimeOutInfoChangedEventArgs>>>::unconditional_release_ref(&v14);
+    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::EventHandler<winrt::Windows::Internal::Shell::RemoteSystemTimeOutInfoChangedEventArgs>>>::unconditional_release_ref(&v13);
   }
 }

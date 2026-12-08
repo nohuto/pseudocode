@@ -42,7 +42,7 @@ char __fastcall _tip_ApplyFilterTip::serialize<tson::input_archive>(__int64 a1, 
     goto LABEL_6;
   }
   LOBYTE(v4) = 10;
-  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v4, 2147944029LL);
+  tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v4);
   v5 = *a2;
   v6 = *(char **)(*a2 + 8);
   if ( (unsigned __int64)v6 < *(_QWORD *)(*a2 + 16) )

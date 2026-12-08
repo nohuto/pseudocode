@@ -62,48 +62,44 @@ __int64 __fastcall VIDMM_GLOBAL::InitPagingProcessVaSpace(VIDMM_GLOBAL *this, un
   __int64 v30; // rdx
   PVOID v31; // rax
   __int64 v32; // rax
-  __int64 v33; // rdi
-  __int64 v34; // rcx
-  __int64 v35; // r8
-  const wchar_t *v36; // r9
-  __int64 v37; // rax
-  unsigned int v38; // ecx
-  int v39; // edx
-  __int64 *v40; // rax
-  __int64 v41; // r12
-  __int64 v42; // rax
-  __int64 v43; // rsi
+  __int64 v33; // rcx
+  __int64 v34; // r8
+  __int64 v35; // rax
+  unsigned int v36; // ecx
+  int v37; // edx
+  __int64 *v38; // rax
+  __int64 v39; // r12
+  __int64 v40; // rax
+  __int64 v41; // rsi
   unsigned __int64 LogicalAddress; // rdi
   struct _MDL *FullMDL; // rax
-  CVirtualAddressAllocator *v46; // r12
-  int v47; // eax
-  int v48; // edi
-  __int64 v49; // rcx
-  __int64 v50; // r8
-  __int64 v51; // rcx
-  __int64 v52; // r8
-  VIDMM_MAPPED_VA_RANGE *v53; // [rsp+80h] [rbp-80h]
-  unsigned __int64 v54; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v55; // [rsp+90h] [rbp-70h] BYREF
-  unsigned __int64 v56; // [rsp+98h] [rbp-68h]
-  __int64 v57; // [rsp+A0h] [rbp-60h] BYREF
-  __int128 v58; // [rsp+A8h] [rbp-58h] BYREF
-  _OWORD v59[10]; // [rsp+C0h] [rbp-40h] BYREF
-  __int64 v60; // [rsp+170h] [rbp+70h] BYREF
-  unsigned int v61; // [rsp+178h] [rbp+78h] BYREF
-  char v62; // [rsp+180h] [rbp+80h]
-  CVirtualAddressAllocator *v63; // [rsp+188h] [rbp+88h] BYREF
+  CVirtualAddressAllocator *v44; // r12
+  int v45; // eax
+  int v46; // edi
+  __int64 v47; // rcx
+  __int64 v48; // r8
+  VIDMM_MAPPED_VA_RANGE *v49; // [rsp+80h] [rbp-80h]
+  unsigned __int64 v50; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v51; // [rsp+90h] [rbp-70h] BYREF
+  unsigned __int64 v52; // [rsp+98h] [rbp-68h]
+  __int64 v53; // [rsp+A0h] [rbp-60h] BYREF
+  __int128 v54; // [rsp+A8h] [rbp-58h] BYREF
+  _OWORD v55[10]; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v56; // [rsp+170h] [rbp+70h] BYREF
+  unsigned int v57; // [rsp+178h] [rbp+78h] BYREF
+  char v58; // [rsp+180h] [rbp+80h]
+  CVirtualAddressAllocator *v59; // [rsp+188h] [rbp+88h] BYREF
 
-  v62 = a3;
+  v58 = a3;
   v3 = a2;
   v5 = a2;
   v6 = *((_QWORD *)this + 5028) + 1616LL * a2;
   v7 = 0;
-  LOBYTE(v61) = 0;
+  LOBYTE(v57) = 0;
   if ( (unsigned int)Feature_DxgkGpuVaIoMmu__private_IsEnabledDeviceUsage() )
   {
     v7 = *(_BYTE *)(*((_QWORD *)this + 2) + 1880LL);
-    LOBYTE(v61) = v7;
+    LOBYTE(v57) = v7;
   }
   if ( (*(_BYTE *)(v6 + 444) & 0x30) != 0x30
     && (!*(_BYTE *)(*((_QWORD *)this + 3) + 2856LL) || (*(_BYTE *)(v6 + 444) & 1) == 0)
@@ -117,26 +113,17 @@ __int64 __fastcall VIDMM_GLOBAL::InitPagingProcessVaSpace(VIDMM_GLOBAL *this, un
   if ( (unsigned int)(dword_1C0076458 - 1) > 0x3D )
   {
     WdLogSingleEntry1(1LL, 7896LL);
-    DxgkLogInternalTriageEvent(
-      v51,
-      0x40000LL,
-      v52,
-      (__int64)L"Invalid _Config.PagingProcessVaSpaceBitCount",
-      7896LL,
-      0LL,
-      0LL,
-      0LL);
-    return 3221225485LL;
+    goto LABEL_38;
   }
   HwQueue = 0;
   if ( KeGetCurrentThread() == *(struct _KTHREAD **)(*(_QWORD *)this + 8LL) )
   {
     *((_BYTE *)this + 40936) |= 0x40u;
     v9 = (CVirtualAddressAllocator *)*((_QWORD *)this + v3 + 5052);
-    v63 = v9;
+    v59 = v9;
     if ( !(unsigned int)Feature_DxgkGpuVaIoMmu__private_IsEnabledDeviceUsage() || (*(_BYTE *)(v6 + 444) & 1) != 0 )
     {
-      if ( v62 )
+      if ( v58 )
       {
         CVirtualAddressAllocator::EvictRootPageTable(v9, v3, 0);
       }
@@ -144,7 +131,7 @@ __int64 __fastcall VIDMM_GLOBAL::InitPagingProcessVaSpace(VIDMM_GLOBAL *this, un
       {
         v10 = *((_DWORD *)this + 926);
         v11 = 0LL;
-        LOBYTE(v60) = 0;
+        LOBYTE(v56) = 0;
         if ( v10 )
         {
           v12 = (__int64 *)*((_QWORD *)this + 464);
@@ -169,7 +156,7 @@ __int64 __fastcall VIDMM_GLOBAL::InitPagingProcessVaSpace(VIDMM_GLOBAL *this, un
             --v13;
           }
           while ( v13 );
-          LOBYTE(v60) = HwQueue;
+          LOBYTE(v56) = HwQueue;
         }
         v16 = v11 >> 2;
         if ( 1LL << dword_1C0076458 < v16 )
@@ -182,7 +169,7 @@ __int64 __fastcall VIDMM_GLOBAL::InitPagingProcessVaSpace(VIDMM_GLOBAL *this, un
           {
             v16 = 0x800000LL;
           }
-          if ( (_BYTE)v61 )
+          if ( (_BYTE)v57 )
           {
             v16 += 0x8000000LL;
           }
@@ -194,25 +181,18 @@ __int64 __fastcall VIDMM_GLOBAL::InitPagingProcessVaSpace(VIDMM_GLOBAL *this, un
           v16 = ~v18 & (v18 + v16);
           v17 = 2 * v16;
         }
-        if ( v17 > *((_QWORD *)v63 + 2) )
+        if ( v17 > *((_QWORD *)v59 + 2) )
         {
           *((_BYTE *)this + 40936) &= ~0x40u;
           WdLogSingleEntry2(1LL, v17, 8004LL);
-          DxgkLogInternalTriageEvent(
-            v19,
-            0x40000LL,
-            v20,
-            (__int64)L"The paging process virtual address space size is too big: 0x%I64x",
-            v17,
-            8004LL,
-            0LL,
-            0LL);
+LABEL_38:
+          DxgkLogInternalTriageEvent(v19, 0x40000LL, v20);
           return 3221225485LL;
         }
         HwQueue = CVirtualAddressAllocator::ReserveVirtualAddressRangeNoAccess(
-                    (struct _KTHREAD **)v63,
+                    (struct _KTHREAD **)v59,
                     v17,
-                    (__int64)v63,
+                    (__int64)v59,
                     0LL,
                     0LL,
                     (_BYTE)HwQueue != 0 ? 0x10000 : 4096,
@@ -220,24 +200,16 @@ __int64 __fastcall VIDMM_GLOBAL::InitPagingProcessVaSpace(VIDMM_GLOBAL *this, un
         if ( HwQueue < 0 )
         {
           WdLogSingleEntry1(1LL, v17);
-          DxgkLogInternalTriageEvent(
-            v23,
-            0x40000LL,
-            v24,
-            (__int64)L"Failed to allocate a range for the paging process VA space: 0x%I64x",
-            v17,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v23, 0x40000LL, v24);
 LABEL_41:
           *((_BYTE *)this + 40936) &= ~0x40u;
           return (unsigned int)HwQueue;
         }
-        v9 = v63;
-        CVirtualAddressAllocator::FreeVirtualAddressRange(v63, *((_RTL_BALANCED_NODE **)this + 5118), v22);
+        v9 = v59;
+        CVirtualAddressAllocator::FreeVirtualAddressRange(v59, *((_RTL_BALANCED_NODE **)this + 5118), v22);
         v25 = v16 + *((_QWORD *)this + 5118);
         *((_QWORD *)this + 5119) = v25;
-        if ( (_BYTE)v60 )
+        if ( (_BYTE)v56 )
         {
           *((_QWORD *)this + 5120) = v25;
           *((_QWORD *)this + 5121) = v25 + v16;
@@ -252,17 +224,17 @@ LABEL_41:
         *((_DWORD *)this + 10244) = v27 & 0xFFFF0000;
       }
     }
-    v53 = 0LL;
+    v49 = 0LL;
     v28 = *(_QWORD *)(*((_QWORD *)this + 2) + 744LL);
-    v54 = v28;
+    v50 = v28;
     if ( *(_BYTE *)(v28 + 55) )
     {
       v29 = (_QWORD *)(*(_QWORD *)(v28 + 280) + 8 * v5);
       if ( !*v29 )
       {
         v30 = *(_QWORD *)(v28 + 272);
-        memset(v59, 0, 48);
-        HwQueue = VidSchCreateHwQueue(0LL, *(_QWORD *)(v30 + 8 * v5), (__int64)v59, v29);
+        memset(v55, 0, 48);
+        HwQueue = VidSchCreateHwQueue(0LL, *(_QWORD *)(v30 + 8 * v5), (__int64)v55, v29);
         if ( HwQueue < 0 )
         {
           goto LABEL_41;
@@ -273,7 +245,7 @@ LABEL_41:
           0);
       }
     }
-    LOBYTE(v61) = *(_BYTE *)(v6 + 445) & 8;
+    LOBYTE(v57) = *(_BYTE *)(v6 + 445) & 8;
     if ( !(unsigned int)Feature_DxgkGpuVaIoMmu__private_IsEnabledDeviceUsage() || (*(_BYTE *)(v6 + 444) & 1) != 0 )
     {
       v31 = VIDMM_MAPPED_VA_RANGE::operator new();
@@ -298,8 +270,8 @@ LABEL_41:
       {
         v32 = 0LL;
       }
-      v53 = (VIDMM_MAPPED_VA_RANGE *)v32;
-      v55 = 0LL;
+      v49 = (VIDMM_MAPPED_VA_RANGE *)v32;
+      v51 = 0LL;
       HwQueue = CVirtualAddressAllocator::CommitVirtualAddressRange(
                   v9,
                   v32,
@@ -308,45 +280,41 @@ LABEL_41:
                   0LL,
                   &xmmword_1C004F0D8,
                   0,
-                  &v55,
+                  &v51,
                   0LL);
       if ( HwQueue < 0 )
       {
-        v33 = 8112LL;
         WdLogSingleEntry1(1LL, 8112LL);
-LABEL_58:
-        v36 = L"Failed to commit VA space for the paging process";
+LABEL_93:
+        DxgkLogInternalTriageEvent(v33, 0x40000LL, v34);
 LABEL_94:
-        DxgkLogInternalTriageEvent(v34, 0x40000LL, v35, (__int64)v36, v33, 0LL, 0LL, 0LL);
-LABEL_95:
-        if ( v53 )
+        if ( v49 )
         {
-          VIDMM_MAPPED_VA_RANGE::ReleaseVaRangeReference(v53);
+          VIDMM_MAPPED_VA_RANGE::ReleaseVaRangeReference(v49);
         }
         goto LABEL_41;
       }
-      if ( (_BYTE)v61 )
+      if ( (_BYTE)v57 )
       {
-        v37 = *((_QWORD *)this + 5120);
-        v60 = 0LL;
-        *((_QWORD *)v53 + 12) = v37;
-        *((_QWORD *)v53 + 13) = *((_QWORD *)this + 5121);
-        v9 = v63;
+        v35 = *((_QWORD *)this + 5120);
+        v56 = 0LL;
+        *((_QWORD *)v49 + 12) = v35;
+        *((_QWORD *)v49 + 13) = *((_QWORD *)this + 5121);
+        v9 = v59;
         HwQueue = CVirtualAddressAllocator::CommitVirtualAddressRange(
-                    v63,
-                    v53,
+                    v59,
+                    v49,
                     (unsigned int)v3,
                     4294967293LL,
                     0LL,
                     &xmmword_1C004F0D8,
                     0,
-                    &v60,
+                    &v56,
                     0LL);
         if ( HwQueue < 0 )
         {
-          v33 = 8136LL;
           WdLogSingleEntry1(1LL, 8136LL);
-          goto LABEL_58;
+          goto LABEL_93;
         }
       }
       HwQueue = VIDMM_PAGE_DIRECTORY::MapPageTablesToVaSpace(
@@ -354,46 +322,44 @@ LABEL_95:
                   v9);
       if ( HwQueue < 0 )
       {
-        v33 = 8146LL;
         WdLogSingleEntry1(1LL, 8146LL);
-        v36 = L"Failed to map page tables to the VA space of the paging process";
-        goto LABEL_94;
+        goto LABEL_93;
       }
     }
-    v38 = 0;
-    v56 = (unsigned __int64)*((unsigned int *)this + v5 + 29) >> 12;
-    v61 = 0;
+    v36 = 0;
+    v52 = (unsigned __int64)*((unsigned int *)this + v5 + 29) >> 12;
+    v57 = 0;
     do
     {
-      v39 = 0;
-      v40 = (__int64 *)(*((_QWORD *)this + v5 + 79) + 96LL);
-      v41 = *v40;
-      while ( (__int64 *)v41 != v40 )
+      v37 = 0;
+      v38 = (__int64 *)(*((_QWORD *)this + v5 + 79) + 96LL);
+      v39 = *v38;
+      while ( (__int64 *)v39 != v38 )
       {
-        if ( v38 == v39 )
+        if ( v36 == v37 )
         {
-          goto LABEL_70;
+          goto LABEL_69;
         }
-        v41 = *(_QWORD *)v41;
-        ++v39;
+        v39 = *(_QWORD *)v39;
+        ++v37;
       }
-      v41 = 0LL;
-LABEL_70:
-      v60 = *(_QWORD *)(v41 + 64);
-      if ( (unsigned int)Feature_DxgkGpuVaIoMmu__private_IsEnabledDeviceUsage() && !v60 )
+      v39 = 0LL;
+LABEL_69:
+      v56 = *(_QWORD *)(v39 + 64);
+      if ( (unsigned int)Feature_DxgkGpuVaIoMmu__private_IsEnabledDeviceUsage() && !v56 )
       {
-        v46 = v63;
+        v44 = v59;
       }
       else
       {
-        if ( !*(_QWORD *)(v41 + 96) )
+        if ( !*(_QWORD *)(v39 + 96) )
         {
-          v42 = CVirtualAddressAllocator::MapVirtualAddressRange(
-                  (struct VIDMM_VAD **)v63,
-                  v41,
+          v40 = CVirtualAddressAllocator::MapVirtualAddressRange(
+                  (struct VIDMM_VAD **)v59,
+                  v39,
                   0LL,
                   4,
-                  v56 << 12,
+                  v52 << 12,
                   0LL,
                   *((_QWORD *)this + 5118),
                   *((_QWORD *)this + 5119),
@@ -404,64 +370,58 @@ LABEL_70:
                   0LL,
                   0,
                   0);
-          if ( !v42 )
+          if ( !v40 )
           {
             HwQueue = -1073741823;
-            v33 = 8202LL;
             WdLogSingleEntry1(1LL, 8202LL);
-            v36 = L"Failed to map virtual address for paging buffer";
-            goto LABEL_94;
+            goto LABEL_93;
           }
-          *(_QWORD *)(v41 + 96) = *(_QWORD *)(v42 + 96);
+          *(_QWORD *)(v39 + 96) = *(_QWORD *)(v40 + 96);
         }
-        v43 = *(_QWORD *)(v60 + 128);
-        v58 = 0LL;
-        LogicalAddress = SysMmGetLogicalAddress(*(void *const *)(*(_QWORD *)(v41 + 56) + 544LL));
-        FullMDL = VidMmGetFullMDL(*(struct _VIDMM_GLOBAL_ALLOC **)(v41 + 56), 0LL);
-        VidMmiInitializeAdlForMdl((struct _DXGK_ADL *)&v58, FullMDL, LogicalAddress);
-        v46 = v63;
-        v57 = 0LL;
+        v41 = *(_QWORD *)(v56 + 128);
+        v54 = 0LL;
+        LogicalAddress = SysMmGetLogicalAddress(*(void *const *)(*(_QWORD *)(v39 + 56) + 544LL));
+        FullMDL = VidMmGetFullMDL(*(struct _VIDMM_GLOBAL_ALLOC **)(v39 + 56), 0LL);
+        VidMmiInitializeAdlForMdl((struct _DXGK_ADL *)&v54, FullMDL, LogicalAddress);
+        v44 = v59;
+        v53 = 0LL;
         HwQueue = CVirtualAddressAllocator::CommitVirtualAddressRange(
-                    v63,
-                    v43 - 24,
+                    v59,
+                    v41 - 24,
                     (unsigned int)v3,
                     0LL,
                     0LL,
-                    &v58,
+                    &v54,
                     0,
-                    &v57,
+                    &v53,
                     0LL);
         if ( HwQueue < 0 )
         {
-          v33 = 8226LL;
           WdLogSingleEntry1(1LL, 8226LL);
-          v36 = L"Failed to commit virtual address range for paging buffer";
-          goto LABEL_94;
+          goto LABEL_93;
         }
         v5 = v3;
       }
-      v38 = v61 + 1;
-      v61 = v38;
+      v36 = v57 + 1;
+      v57 = v36;
     }
-    while ( v38 < 2 );
+    while ( v36 < 2 );
     if ( (**(_DWORD **)(*((_QWORD *)this + 3) + 2824LL) & 0x10000000) != 0 )
     {
-      HwQueue = VidSchRecommitSchedulingLogs(*(_QWORD *)(*((_QWORD *)this + 2) + 744LL), v3, 1LL);
+      HwQueue = VidSchRecommitSchedulingLogs(*(_QWORD *)(*((_QWORD *)this + 2) + 744LL), v3);
       if ( HwQueue < 0 )
       {
-        v33 = 8239LL;
         WdLogSingleEntry1(1LL, 8239LL);
-        v36 = L"Failed to recommit virtual address range for scheduling logs";
-        goto LABEL_94;
+        goto LABEL_93;
       }
     }
-    if ( !*(_BYTE *)(v54 + 55) )
+    if ( !*(_BYTE *)(v50 + 55) )
     {
-      goto LABEL_90;
+      goto LABEL_89;
     }
     if ( *((_QWORD *)this + v5 + 813) )
     {
-      v47 = VIDMM_GLOBAL::RecommitSystemFenceGpuVA(this, v3);
+      v45 = VIDMM_GLOBAL::RecommitSystemFenceGpuVA(this, v3);
     }
     else
     {
@@ -475,56 +435,48 @@ LABEL_70:
                   1);
       if ( HwQueue < 0 )
       {
-        goto LABEL_95;
+        goto LABEL_94;
       }
-      v47 = VIDMM_DEVICE::MapPagingQueueGpuVAs(*((VIDMM_DEVICE **)this + 5049), v3);
+      v45 = VIDMM_DEVICE::MapPagingQueueGpuVAs(*((VIDMM_DEVICE **)this + 5049), v3);
     }
-    HwQueue = v47;
-    if ( v47 >= 0 )
+    HwQueue = v45;
+    if ( v45 >= 0 )
     {
-LABEL_90:
+LABEL_89:
       if ( !(unsigned int)Feature_DxgkGpuVaIoMmu__private_IsEnabledDeviceUsage() || (*(_BYTE *)(v6 + 444) & 1) != 0 )
       {
-        v54 = 0LL;
-        LODWORD(v60) = 0;
-        v61 = 0;
-        v63 = 0LL;
+        v50 = 0LL;
+        LODWORD(v56) = 0;
+        v57 = 0;
+        v59 = 0LL;
         CVirtualAddressAllocator::GetPageDirectoryData(
-          v46,
+          v44,
           v3,
-          &v54,
-          (unsigned int *)&v60,
-          &v61,
-          (unsigned __int64 *)&v63);
+          &v50,
+          (unsigned int *)&v56,
+          &v57,
+          (unsigned __int64 *)&v59);
         VidSchSetPagingNodePageDirectory(
           *(_QWORD **)(*((_QWORD *)this + 2) + 744LL),
           v3,
-          v60,
-          v61,
-          (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v63);
+          v56,
+          v57,
+          (DXGK_MULTIPLANE_OVERLAY_PLANE3 **)v59);
       }
       *(_BYTE *)(v6 + 444) &= ~0x80u;
       *(_BYTE *)(v6 + 445) &= ~1u;
     }
-    goto LABEL_95;
+    goto LABEL_94;
   }
-  memset((char *)v59 + 8, 0, 0x50uLL);
-  LODWORD(v59[0]) = 118;
-  DWORD1(v59[0]) = v3;
-  v48 = VIDMM_GLOBAL::QueueSystemCommandAndWait(this, (struct _VIDMM_SYSTEM_COMMAND *)v59, 1);
-  if ( v48 >= 0 )
+  memset((char *)v55 + 8, 0, 0x50uLL);
+  LODWORD(v55[0]) = 118;
+  DWORD1(v55[0]) = v3;
+  v46 = VIDMM_GLOBAL::QueueSystemCommandAndWait(this, (struct _VIDMM_SYSTEM_COMMAND *)v55, 1);
+  if ( v46 >= 0 )
   {
     return 0LL;
   }
   WdLogSingleEntry1(1LL, 7911LL);
-  DxgkLogInternalTriageEvent(
-    v49,
-    0x40000LL,
-    v50,
-    (__int64)L"Failed to initialize paging process VA space",
-    7911LL,
-    0LL,
-    0LL,
-    0LL);
-  return (unsigned int)v48;
+  DxgkLogInternalTriageEvent(v47, 0x40000LL, v48);
+  return (unsigned int)v46;
 }

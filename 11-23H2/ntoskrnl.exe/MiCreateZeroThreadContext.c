@@ -19,12 +19,10 @@ _KEVENT *__fastcall MiCreateZeroThreadContext(struct _LIST_ENTRY *a1)
   __int64 v4; // r9
   unsigned int v5; // edi
   _KEVENT *PoolMm; // rax
-  __int64 v7; // r8
-  __int64 v8; // r9
-  _KEVENT *v9; // rbp
-  int v10; // edi
-  int v11; // r9d
-  _QWORD *v12; // r11
+  _KEVENT *v7; // rbp
+  int v8; // edi
+  int v9; // r9d
+  _QWORD *v10; // r11
   _KEVENT *result; // rax
 
   Blink = (int)a1[10].Blink[3].Blink;
@@ -33,23 +31,23 @@ _KEVENT *__fastcall MiCreateZeroThreadContext(struct _LIST_ENTRY *a1)
   LODWORD(v4) = ClosestNodeWithProcessors | 0x80000000;
   v5 = ClosestNodeWithProcessors;
   PoolMm = (_KEVENT *)ExAllocatePoolMm(64LL, 0x190uLL, 0x745A694Du, v4);
-  v9 = PoolMm;
+  v7 = PoolMm;
   if ( PoolMm )
   {
-    MiInitializeColorTable(&PoolMm[14].Header.WaitListHead.Blink, Blink, v7, v8);
-    MiInitializePageColorBase(0LL, v5 + 1, (__int64)&v9[15].Header.WaitListHead);
-    v10 = v5 << byte_140C65B4D;
-    v11 = (__rdtsc() >> 4) & (unsigned __int16)((1 << byte_140C65B4E) - 1);
-    *v12 = v9 + 16;
-    v9[16].Header.LockNV = v10 | v11;
-    if ( (unsigned int)MiCreateUltraThreadContext((__int64)&v9[8].Header.WaitListHead.Blink, (__int64)v12, 14, 1) )
+    MiInitializeColorTable(&PoolMm[14].Header.WaitListHead.Blink, Blink);
+    MiInitializePageColorBase(0LL, v5 + 1, (__int64)&v7[15].Header.WaitListHead);
+    v8 = v5 << byte_140C65B4D;
+    v9 = (__rdtsc() >> 4) & (unsigned __int16)((1 << byte_140C65B4E) - 1);
+    *v10 = v7 + 16;
+    v7[16].Header.LockNV = v8 | v9;
+    if ( (unsigned int)MiCreateUltraThreadContext((__int64)&v7[8].Header.WaitListHead.Blink, (__int64)v10, 14, 1) )
     {
-      KeInitializeEvent(v9 + 6, SynchronizationEvent, 0);
-      result = v9;
-      v9[3].Header.WaitListHead.Blink = a1;
+      KeInitializeEvent(v7 + 6, SynchronizationEvent, 0);
+      result = v7;
+      v7[3].Header.WaitListHead.Blink = a1;
       return result;
     }
-    ExFreePoolWithTag(v9, 0);
+    ExFreePoolWithTag(v7, 0);
   }
   return 0LL;
 }

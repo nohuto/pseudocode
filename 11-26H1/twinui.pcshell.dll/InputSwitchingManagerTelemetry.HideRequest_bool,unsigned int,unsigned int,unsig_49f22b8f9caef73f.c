@@ -16,47 +16,46 @@ char InputSwitchingManagerTelemetry::HideRequest<bool,unsigned int,unsigned int,
 {
   const struct _tlgProvider_t *v6; // rax
   __int64 v7; // r8
-  __int64 v8; // r8
-  __int64 v9; // r9
-  char v10; // dl
-  _BYTE v12[4]; // [rsp+50h] [rbp-20h] BYREF
-  int v13; // [rsp+54h] [rbp-1Ch] BYREF
-  int v14; // [rsp+58h] [rbp-18h] BYREF
-  __int64 v15; // [rsp+60h] [rbp-10h] BYREF
-  const WCHAR *v16; // [rsp+68h] [rbp-8h] BYREF
-  __int64 v17; // [rsp+98h] [rbp+28h] BYREF
+  __int64 v8; // r9
+  char v9; // dl
+  _BYTE v11[4]; // [rsp+50h] [rbp-20h] BYREF
+  int v12; // [rsp+54h] [rbp-1Ch] BYREF
+  int v13; // [rsp+58h] [rbp-18h] BYREF
+  __int64 v14; // [rsp+60h] [rbp-10h] BYREF
+  const WCHAR *v15; // [rsp+68h] [rbp-8h] BYREF
+  __int64 v16; // [rsp+98h] [rbp+28h] BYREF
   va_list va; // [rsp+98h] [rbp+28h]
-  char *v19; // [rsp+A0h] [rbp+30h]
+  char *v18; // [rsp+A0h] [rbp+30h]
   va_list va1; // [rsp+A8h] [rbp+38h] BYREF
 
   va_start(va1, a3);
   va_start(va, a3);
-  v17 = va_arg(va1, _QWORD);
-  v19 = va_arg(va1, char *);
+  v16 = va_arg(va1, _QWORD);
+  v18 = va_arg(va1, char *);
   v6 = InputSwitchingManagerTelemetry::Provider((__int64)a1);
   if ( *(_DWORD *)v6 > 5u )
   {
-    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL, v7, v6);
+    LOBYTE(v6) = tlgKeywordOn((__int64)v6, 0x400000000000LL);
     if ( (_BYTE)v6 )
     {
-      v16 = L"InputSwitchHide";
-      v13 = *a3;
-      v10 = *v19;
-      v14 = *a2;
-      v12[0] = *a1;
-      LOBYTE(v17) = v10;
-      v15 = 50331648LL;
+      v15 = L"InputSwitchHide";
+      v12 = *a3;
+      v9 = *v18;
+      v13 = *a2;
+      v11[0] = *a1;
+      LOBYTE(v16) = v9;
+      v14 = 50331648LL;
       LOBYTE(v6) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<1>,_tlgWrapperByVal<8>>(
-                     v9,
-                     byte_18087A855,
                      v8,
-                     v9,
-                     (__int64)v12,
-                     (__int64)&v14,
+                     byte_18087A855,
+                     v7,
+                     v8,
+                     (__int64)v11,
                      (__int64)&v13,
-                     &v16,
+                     (__int64)&v12,
+                     &v15,
                      (__int64)va,
-                     (__int64)&v15);
+                     (__int64)&v14);
     }
   }
   return (char)v6;

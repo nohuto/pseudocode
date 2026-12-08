@@ -660,7 +660,7 @@ LABEL_419:
           {
             CurrentThread = KeGetCurrentThread();
             --CurrentThread->KernelApcDisable;
-            v73 = KeAbPreAcquire((__int64)&ExpConDrvLoadLock, 0LL, 0LL);
+            v73 = KeAbPreAcquire((__int64)&ExpConDrvLoadLock, 0LL);
             v74 = v73;
             if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpConDrvLoadLock, 0LL) )
             {

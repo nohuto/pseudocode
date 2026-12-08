@@ -19,12 +19,11 @@ void __fastcall TppDirectExecuteCallback(PTP_CALLBACK_INSTANCE Instance, _RTL_SR
   unsigned __int64 *v5; // rax
   unsigned __int64 v6; // rcx
   _RTL_SRWLOCK *v7; // rcx
-  __int64 v8; // rdx
-  void (__fastcall *v9)(PTP_CALLBACK_INSTANCE, _RTL_SRWLOCK *, _QWORD, __int128 *); // rax
-  __int128 v10; // [rsp+30h] [rbp-28h]
-  __int128 v11; // [rsp+40h] [rbp-18h] BYREF
+  void (__fastcall *v8)(PTP_CALLBACK_INSTANCE, _RTL_SRWLOCK *, _QWORD, __int128 *); // rax
+  __int128 v9; // [rsp+30h] [rbp-28h]
+  __int128 v10; // [rsp+40h] [rbp-18h] BYREF
 
-  v11 = 0LL;
+  v10 = 0LL;
   RtlAcquireSRWLockExclusive(a2 + 4);
   Value = (_RTL_SRWLOCK *)a2[5].Value;
   v5 = (unsigned __int64 *)&a2[5];
@@ -53,27 +52,27 @@ void __fastcall TppDirectExecuteCallback(PTP_CALLBACK_INSTANCE Instance, _RTL_SR
   }
   if ( Value )
   {
-    v10 = *(_OWORD *)&Value[-4].0;
-    v11 = *(_OWORD *)&Value[-2].0;
-    TppFreeDirectParams((__int64)&Value[-4], v8);
+    v9 = *(_OWORD *)&Value[-4].0;
+    v10 = *(_OWORD *)&Value[-2].0;
+    TppFreeDirectParams((__int64)&Value[-4]);
     Instance->Callback = a2[7].Ptr;
     Instance->Context = a2;
-    v9 = (void (__fastcall *)(PTP_CALLBACK_INSTANCE, _RTL_SRWLOCK *, _QWORD, __int128 *))a2[7].Value;
-    if ( (char *)v9 == (char *)TppWaitCompletion )
+    v8 = (void (__fastcall *)(PTP_CALLBACK_INSTANCE, _RTL_SRWLOCK *, _QWORD, __int128 *))a2[7].Value;
+    if ( (char *)v8 == (char *)TppWaitCompletion )
     {
-      TppWaitCompletion(Instance, (__int64)a2, *((__int64 *)&v10 + 1));
+      TppWaitCompletion(Instance, (__int64)a2, *((__int64 *)&v9 + 1));
     }
-    else if ( (char *)v9 == (char *)TppAlpcpExecuteCallback )
+    else if ( (char *)v8 == (char *)TppAlpcpExecuteCallback )
     {
-      TppAlpcpExecuteCallback(Instance, (__int64)a2, *((__int64 *)&v10 + 1), (__int64)&v11);
+      TppAlpcpExecuteCallback(Instance, (__int64)a2, *((__int64 *)&v9 + 1));
     }
-    else if ( (char *)v9 == (char *)TppIopExecuteCallback )
+    else if ( (char *)v8 == (char *)TppIopExecuteCallback )
     {
-      TppIopExecuteCallback((PTP_WORK)Instance, (__int64)a2, *((__int64 *)&v10 + 1), (__int64)&v11);
+      TppIopExecuteCallback((PTP_WORK)Instance, (__int64)a2, *((__int64 *)&v9 + 1), (__int64)&v10);
     }
     else
     {
-      v9(Instance, a2, *((_QWORD *)&v10 + 1), &v11);
+      v8(Instance, a2, *((_QWORD *)&v9 + 1), &v10);
     }
   }
 }

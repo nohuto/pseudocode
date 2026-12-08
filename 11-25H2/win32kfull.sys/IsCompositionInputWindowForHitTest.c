@@ -22,29 +22,25 @@ bool __fastcall IsCompositionInputWindowForHitTest(struct tagWND *a1, __int64 a2
   __int64 v11; // rcx
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // rdx
+  __int64 v14; // rax
   __int64 v15; // rcx
-  __int64 v16; // rax
-  __int64 v17; // rcx
-  tagObjLock **v18; // rsi
-  __int64 v19; // rbx
+  tagObjLock **v16; // rsi
+  __int64 v17; // rbx
   __int64 UserSessionState; // rax
-  __int64 v21; // rsi
-  __int64 v22; // r15
+  __int64 v19; // rsi
+  __int64 v20; // r15
+  __int64 v21; // rdx
+  __int64 v22; // rcx
   __int64 v23; // rdx
   __int64 v24; // rcx
-  __int64 v25; // rdx
+  __int64 v25; // rax
   __int64 v26; // rcx
-  __int64 v27; // rdx
-  __int64 v28; // rcx
-  __int64 v29; // rax
-  __int64 v30; // rcx
-  int v31; // r14d
-  tagObjLock **v32; // rsi
+  int v27; // r14d
+  tagObjLock **v28; // rsi
   __int64 Prop; // rsi
-  __int128 v34; // [rsp+30h] [rbp-30h] BYREF
-  char v35; // [rsp+40h] [rbp-20h]
-  char v36; // [rsp+48h] [rbp-18h]
+  __int128 v30; // [rsp+30h] [rbp-30h] BYREF
+  char v31; // [rsp+40h] [rbp-20h]
+  char v32; // [rsp+48h] [rbp-18h]
 
   v2 = a1;
   v3 = a1;
@@ -93,45 +89,45 @@ LABEL_5:
   if ( (v4 & 0x1000) != 0 )
   {
     UserSessionState = W32GetUserSessionState(a1, a2);
-    v21 = *((_QWORD *)v2 + 18);
-    v22 = *(unsigned __int16 *)(UserSessionState + 43454);
-    v35 = 0;
-    W32GetUserSessionState(v24, v23);
-    v34 = 0LL;
-    v36 = 0;
-    if ( (unsigned int)GET_USERCRIT_DISPOSITION(v26, v25) == 1 )
+    v19 = *((_QWORD *)v2 + 18);
+    v20 = *(unsigned __int16 *)(UserSessionState + 43454);
+    v31 = 0;
+    W32GetUserSessionState(v22, v21);
+    v30 = 0LL;
+    v32 = 0;
+    if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
     {
-      v36 = 1;
-      v29 = W32GetUserSessionState(v28, v27);
-      v30 = 0LL;
-      if ( v21 != v29 + 43656 )
+      v32 = 1;
+      v25 = W32GetUserSessionState(v24, v23);
+      v26 = 0LL;
+      if ( v19 != v25 + 43656 )
       {
-        v30 = v21;
+        v26 = v19;
       }
-      *(_QWORD *)&v34 = v30;
-      v31 = 0;
-      v32 = (tagObjLock **)&v34;
+      *(_QWORD *)&v30 = v26;
+      v27 = 0;
+      v28 = (tagObjLock **)&v30;
       do
       {
-        if ( *v32 )
+        if ( *v28 )
         {
-          tagObjLock::LockExclusive(*v32);
+          tagObjLock::LockExclusive(*v28);
         }
-        ++v31;
-        ++v32;
+        ++v27;
+        ++v28;
       }
-      while ( !v31 );
-      v35 = 1;
+      while ( !v27 );
+      v31 = 1;
     }
-    Prop = RealGetProp(*((_QWORD *)v2 + 18), v22, 1LL);
-    if ( v35 && v36 )
+    Prop = RealGetProp(*((_QWORD *)v2 + 18), v20, 1LL);
+    if ( v31 && v32 )
     {
-      a1 = (struct tagWND *)v34;
-      if ( (_QWORD)v34 )
+      a1 = (struct tagWND *)v30;
+      if ( (_QWORD)v30 )
       {
-        tagObjLock::UnLockExclusive((tagObjLock *)v34);
+        tagObjLock::UnLockExclusive((tagObjLock *)v30);
       }
-      v35 = 0;
+      v31 = 0;
     }
     if ( Prop && *(_DWORD *)(Prop + 28) )
     {
@@ -146,47 +142,47 @@ LABEL_5:
   v8 = *((_QWORD *)v2 + 18);
   v9 = *(unsigned __int16 *)(v7 + 43456);
   W32GetUserSessionState(v11, v10);
-  v35 = 0;
-  v34 = 0LL;
-  v36 = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v13, v12) == 1 )
+  v31 = 0;
+  v30 = 0LL;
+  v32 = 0;
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
   {
-    v36 = 1;
-    v16 = W32GetUserSessionState(v15, v14);
-    v17 = 0LL;
-    if ( v8 != v16 + 43656 )
+    v32 = 1;
+    v14 = W32GetUserSessionState(v13, v12);
+    v15 = 0LL;
+    if ( v8 != v14 + 43656 )
     {
-      v17 = v8;
+      v15 = v8;
     }
-    *(_QWORD *)&v34 = v17;
-    if ( !v35 )
+    *(_QWORD *)&v30 = v15;
+    if ( !v31 )
     {
-      v18 = (tagObjLock **)&v34;
+      v16 = (tagObjLock **)&v30;
       do
       {
-        if ( *v18 )
+        if ( *v16 )
         {
-          tagObjLock::LockExclusive(*v18);
+          tagObjLock::LockExclusive(*v16);
         }
         ++v6;
-        ++v18;
+        ++v16;
       }
       while ( !v6 );
-      v35 = 1;
+      v31 = 1;
     }
   }
-  v19 = RealGetProp(*((_QWORD *)v2 + 18), v9, 1LL);
-  if ( v35 && v36 )
+  v17 = RealGetProp(*((_QWORD *)v2 + 18), v9, 1LL);
+  if ( v31 && v32 )
   {
-    if ( (_QWORD)v34 )
+    if ( (_QWORD)v30 )
     {
-      tagObjLock::UnLockExclusive((tagObjLock *)v34);
+      tagObjLock::UnLockExclusive((tagObjLock *)v30);
     }
-    v35 = 0;
+    v31 = 0;
   }
-  if ( !v19 )
+  if ( !v17 )
   {
     return 1;
   }
-  return (*(_DWORD *)(v19 + 52) & 2) == 0;
+  return (*(_DWORD *)(v17 + 52) & 2) == 0;
 }

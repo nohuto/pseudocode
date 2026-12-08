@@ -6,7 +6,7 @@
  *     ?ValidateAndAttachQueueToInputWindow@@YAJPEAUHWND__@@PEAVIInputQueue@@@Z
  */
 
-__int64 __fastcall UserValidateAndAttachQueueToInputWindowApiExt(__int64 a1, struct IInputQueue *a2)
+__int64 __fastcall UserValidateAndAttachQueueToInputWindowApiExt(HWND a1, struct IInputQueue *a2)
 {
   return ValidateAndAttachQueueToInputWindow(a1, a2);
 }

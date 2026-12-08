@@ -8,42 +8,42 @@
  *     MiReturnCommit
  */
 
-__int64 __fastcall MiDeletePagingFiles(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall MiDeletePagingFiles(__int64 a1)
 {
-  unsigned int v4; // eax
-  unsigned __int64 v5; // rbx
-  __int64 v6; // rdi
-  char **v8; // r14
-  __int64 v9; // rbp
-  char *v10; // rcx
+  unsigned int v1; // eax
+  unsigned __int64 v2; // rbx
+  __int64 v3; // rdi
+  char **v5; // r14
+  __int64 v6; // rbp
+  char *v7; // rcx
 
-  v4 = *(_DWORD *)(a1 + 17048);
-  v5 = 0LL;
-  v6 = 0LL;
-  if ( v4 )
+  v1 = *(_DWORD *)(a1 + 17048);
+  v2 = 0LL;
+  v3 = 0LL;
+  if ( v1 )
   {
-    v8 = (char **)(a1 + 17056);
-    v9 = v4;
+    v5 = (char **)(a1 + 17056);
+    v6 = v1;
     do
     {
-      v10 = *v8;
-      if ( *v8 )
+      v7 = *v5;
+      if ( *v5 )
       {
-        if ( (v10[204] & 0x50) == 0 )
+        if ( (v7[204] & 0x50) == 0 )
         {
-          v6 += *(_QWORD *)v10;
-          v5 += 2LL;
+          v3 += *(_QWORD *)v7;
+          v2 += 2LL;
         }
-        MiDeletePagefile(v10, 1);
+        MiDeletePagefile(v7, 1);
       }
-      ++v8;
-      --v9;
+      ++v5;
+      --v6;
     }
-    while ( v9 );
-    if ( v5 )
+    while ( v6 );
+    if ( v2 )
     {
-      MiReturnCommit(a1, v5, a3, a4);
+      MiReturnCommit(a1, v2);
     }
   }
-  return v6;
+  return v3;
 }

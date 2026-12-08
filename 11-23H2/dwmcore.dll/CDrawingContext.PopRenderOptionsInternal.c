@@ -32,7 +32,7 @@ void __fastcall CDrawingContext::PopRenderOptionsInternal(CDrawingContext *this,
   v2 = this;
   if ( a2 )
   {
-    CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop((int *)this + 92, &v9, this);
+    CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop((int *)this + 92, &v9);
   }
   v3 = *((_DWORD *)v2 + 216);
   if ( v3 )

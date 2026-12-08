@@ -23,9 +23,6 @@ __int64 __fastcall MiCombiningInProgress(__int64 *a1, _QWORD *a2, int a3)
   _QWORD *v13; // rax
   __int64 v14; // rcx
   _QWORD *v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
 
   v3 = *a1;
   v7 = 0;
@@ -44,7 +41,7 @@ __int64 __fastcall MiCombiningInProgress(__int64 *a1, _QWORD *a2, int a3)
         --*((_DWORD *)a1 + 16);
         if ( dword_140E30084 == 1 )
         {
-          MiFlushEntireTbDueToAttributeChange(v17, v16, v18);
+          MiFlushEntireTbDueToAttributeChange();
         }
         --dword_140E30084;
         return MiReleaseSpinLockExclusive(&dword_140E30080, v8);

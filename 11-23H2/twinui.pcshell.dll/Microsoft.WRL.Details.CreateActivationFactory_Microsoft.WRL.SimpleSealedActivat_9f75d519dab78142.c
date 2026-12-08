@@ -15,56 +15,54 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<Microsoft::WRL::SimpleSealedActivationFactory<SystemTray::TrayInfoTipActivator,0>>(
         _BYTE *a1,
         __int64 a2,
-        _DWORD *a3,
-        __int64 a4)
+        _DWORD *a3)
 {
-  void *v8; // rax
-  __int64 v9; // rbx
+  void *v6; // rax
+  __int64 v7; // rbx
+  volatile int *v8; // rdx
+  volatile int *v9; // rdx
   volatile int *v10; // rdx
-  volatile int *v11; // rdx
-  volatile int *v12; // rdx
   int CanCastTo; // esi
   __int64 result; // rax
-  void *v15; // [rsp+20h] [rbp-18h] BYREF
+  void *v13; // [rsp+20h] [rbp-18h] BYREF
 
-  v8 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
-  v15 = v8;
-  v9 = (__int64)v8;
-  if ( v8 )
+  v6 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
+  v13 = v6;
+  v7 = (__int64)v6;
+  if ( v6 )
   {
-    Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>((__int64)v8);
-    *(_QWORD *)v9 = &Microsoft::WRL::SimpleSealedActivationFactory<SystemTray::TrayInfoTipActivator,0>::`vftable';
+    Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>((__int64)v6);
+    *(_QWORD *)v7 = &Microsoft::WRL::SimpleSealedActivationFactory<SystemTray::TrayInfoTipActivator,0>::`vftable';
     Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::AddRef(
-      v9,
-      v10);
+      v7,
+      v8);
     Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(
-      v9,
-      v11);
+      v7,
+      v9);
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                  v9,
-                  a3,
-                  a4);
+                  v7,
+                  a3);
     if ( CanCastTo < 0 )
     {
       Microsoft::WRL::ActivationFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(
-        v9,
-        v12);
+        v7,
+        v10);
       return (unsigned int)CanCastTo;
     }
     else
     {
       if ( (*a1 & 4) == 0 )
       {
-        Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v9 + 12), v12);
+        Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v7 + 12), v10);
       }
-      *(_DWORD *)(v9 + 32) = *(_DWORD *)a1;
+      *(_DWORD *)(v7 + 32) = *(_DWORD *)a1;
       result = 0LL;
-      *(_QWORD *)(v9 + 24) = a2;
+      *(_QWORD *)(v7 + 24) = a2;
     }
   }
   else
   {
-    Microsoft::WRL::Details::MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>::~MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>(&v15);
+    Microsoft::WRL::Details::MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>::~MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>(&v13);
     return 2147942414LL;
   }
   return result;

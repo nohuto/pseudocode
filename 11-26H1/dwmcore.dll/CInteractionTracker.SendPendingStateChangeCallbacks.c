@@ -99,7 +99,7 @@ void __fastcall CInteractionTracker::SendPendingStateChangeCallbacks(__m128 *thi
       v12 = *(float *)(v8->m128_u64[0] + 24 * v10 + 16);
       v50 = *(_QWORD *)(v8->m128_u64[0] + 24 * v10 + 4);
       v51 = v11;
-      CInteractionTracker::SendValuesChangedCallbackIfNecessary((__int64)this, &v50, v12, 0LL);
+      CInteractionTracker::SendValuesChangedCallbackIfNecessary((__int64)this, &v50, v12);
     }
     v13 = *(_DWORD *)(v8->m128_u64[0] + 24 * v10);
     if ( v13 )
@@ -215,7 +215,7 @@ void __fastcall CInteractionTracker::SendPendingStateChangeCallbacks(__m128 *thi
       v25 = *(float *)(v23 + 24 * v10 + 16);
       v58 = *(_QWORD *)(v23 + 24 * v10 + 4);
       v59 = v24;
-      CInteractionTracker::SendValuesChangedCallbackIfNecessary((__int64)this, &v58, v25, 0LL);
+      CInteractionTracker::SendValuesChangedCallbackIfNecessary((__int64)this, &v58, v25);
     }
     v26 = 3 * v10;
     v10 = (unsigned int)(v10 + 1);

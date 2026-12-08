@@ -43,45 +43,44 @@ __int64 __fastcall RegisterKernelPepPerf(__int64 a1)
   __int64 v25; // r12
   _QWORD *v26; // r14
   char *v27; // rdi
-  __int64 v28; // rdx
-  int v29; // r10d
-  int v30; // esi
-  unsigned int v31; // eax
-  __int64 v32; // rdx
-  __int64 v33; // r8
-  int v34; // ecx
-  void *v35; // rax
-  bool v36; // zf
-  __int64 v37; // rdx
-  __int64 v38; // r8
-  int v39; // ecx
-  void *v40; // rax
-  __int64 v41; // r10
-  int v43; // [rsp+30h] [rbp-48h]
-  __int64 v44; // [rsp+38h] [rbp-40h] BYREF
-  __int64 v45; // [rsp+40h] [rbp-38h]
-  _OWORD v46[3]; // [rsp+48h] [rbp-30h] BYREF
-  int v48; // [rsp+C8h] [rbp+50h] BYREF
-  int v49; // [rsp+D0h] [rbp+58h]
-  int v50; // [rsp+D8h] [rbp+60h]
+  int v28; // r10d
+  int v29; // esi
+  unsigned int v30; // eax
+  __int64 v31; // rdx
+  __int64 v32; // r8
+  int v33; // ecx
+  void *v34; // rax
+  bool v35; // zf
+  __int64 v36; // rdx
+  __int64 v37; // r8
+  int v38; // ecx
+  void *v39; // rax
+  __int64 v40; // r10
+  int v42; // [rsp+30h] [rbp-48h]
+  __int64 v43; // [rsp+38h] [rbp-40h] BYREF
+  __int64 v44; // [rsp+40h] [rbp-38h]
+  _OWORD v45[3]; // [rsp+48h] [rbp-30h] BYREF
+  int v47; // [rsp+C8h] [rbp+50h] BYREF
+  int v48; // [rsp+D0h] [rbp+58h]
+  int v49; // [rsp+D8h] [rbp+60h]
 
-  v44 = 0LL;
+  v43 = 0LL;
   v2 = *(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD))(WdfFunctions_01015 + 2504);
-  v48 = 0;
-  memset(v46, 0, 32);
+  v47 = 0;
+  memset(v45, 0, 32);
   v2(WdfDriverGlobals, qword_1C00124D8, 0LL);
   v3 = *(_QWORD *)(a1 + 1192);
   v4 = 0LL;
   Pool2 = 0LL;
-  v45 = v3;
-  v43 = *(_DWORD *)(v3 + 20);
-  if ( v43 )
+  v44 = v3;
+  v42 = *(_DWORD *)(v3 + 20);
+  if ( v42 )
   {
-    v49 = *(_DWORD *)(v3 + 52);
-    v7 = v49 != -1;
-    PerfDomain = GetPerfDomain(a1, (__int64)v46, &v48);
+    v48 = *(_DWORD *)(v3 + 52);
+    v7 = v48 != -1;
+    PerfDomain = GetPerfDomain(a1, (__int64)v45, &v47);
     v9 = *(_BYTE **)(a1 + 560);
-    v50 = PerfDomain;
+    v49 = PerfDomain;
     if ( !v9 || !v9[48] )
     {
       v9 = 0LL;
@@ -91,12 +90,12 @@ __int64 __fastcall RegisterKernelPepPerf(__int64 a1)
     {
       goto LABEL_9;
     }
-    ResetEnumerationContext((__int64 *)v46);
+    ResetEnumerationContext((__int64 *)v45);
     v10 = Pool2 + 40;
-    while ( !(unsigned int)EnumerateNextDevice((__int64 *)v46, &v44) )
+    while ( !(unsigned int)EnumerateNextDevice((__int64 *)v45, &v43) )
     {
-      v11 = v44;
-      *((_QWORD *)v10 + 1) = *(_QWORD *)(v44 + 1120);
+      v11 = v43;
+      *((_QWORD *)v10 + 1) = *(_QWORD *)(v43 + 1120);
       *(_QWORD *)v10 = *(_QWORD *)(v11 + 1192);
       v6 = PepNotifyPerfConstraints(v11, (_DWORD *)v10 + 6, (_DWORD *)v10 + 4);
       if ( v6 < 0 )
@@ -118,13 +117,13 @@ __int64 __fastcall RegisterKernelPepPerf(__int64 a1)
       *((_DWORD *)v10 + 7) = 100 * v12 / v13;
       v10 += 72;
     }
-    v15 = v50;
-    inited = AllocateAndInitKernelPerfStatesRegistration(a1, v50, v7 + 1);
+    v15 = v49;
+    inited = AllocateAndInitKernelPerfStatesRegistration(a1, v49, v7 + 1);
     v4 = inited;
     if ( inited )
     {
-      v17 = v48;
-      *((_WORD *)inited + 2) = v48;
+      v17 = v47;
+      *((_WORD *)inited + 2) = v47;
       if ( *(_BYTE *)(v3 + 37) )
       {
         inited[56] = PepPerfStateControlHandler;
@@ -146,7 +145,7 @@ __int64 __fastcall RegisterKernelPepPerf(__int64 a1)
       *((_BYTE *)v4 + 6) = 0;
       v19 = v9 && v9[59];
       *((_BYTE *)v4 + 7) = v19;
-      *((_DWORD *)v4 + 5) = v43;
+      *((_DWORD *)v4 + 5) = v42;
       *((_DWORD *)v4 + 6) = *(_DWORD *)(v3 + 24);
       v20 = *(_DWORD *)(v3 + 28);
       *((_DWORD *)v4 + 7) = v20;
@@ -171,7 +170,7 @@ __int64 __fastcall RegisterKernelPepPerf(__int64 a1)
       }
       else
       {
-        v24 = (unsigned int)(*(_DWORD *)(v3 + 4) * v43 + (*(_DWORD *)(v3 + 8) >> 1)) / *(_DWORD *)(v3 + 8);
+        v24 = (unsigned int)(*(_DWORD *)(v3 + 4) * v42 + (*(_DWORD *)(v3 + 8) >> 1)) / *(_DWORD *)(v3 + 8);
       }
       *((_DWORD *)v4 + 11) = v24;
       if ( *(_BYTE *)(v3 + 36) )
@@ -186,73 +185,73 @@ __int64 __fastcall RegisterKernelPepPerf(__int64 a1)
       v25 = v4[69];
       v26 = (_QWORD *)v4[70];
       v27 = Pool2;
-      ResetEnumerationContext((__int64 *)v46);
-      if ( !(unsigned int)EnumerateNextDevice((__int64 *)v46, &v44) )
+      ResetEnumerationContext((__int64 *)v45);
+      if ( !(unsigned int)EnumerateNextDevice((__int64 *)v45, &v43) )
       {
-        v30 = v49;
+        v29 = v48;
         do
         {
-          v31 = PepTranslateLimitReason(*((_DWORD *)v27 + 14), v28);
-          InitCommonPerfStateContext(v44, (__int64 *)v27, v25, *((_DWORD *)v27 + 17), v31);
+          v30 = PepTranslateLimitReason(*((_DWORD *)v27 + 14));
+          InitCommonPerfStateContext(v43, (__int64 *)v27, v25, *((_DWORD *)v27 + 17), v30);
           *(_QWORD *)(a1 + 216) = v27;
           *v26++ = v27;
-          if ( v30 != -1 )
+          if ( v29 != -1 )
           {
             *v26++ = v27;
           }
           v25 += 32LL;
           v27 += 72;
         }
-        while ( !(unsigned int)EnumerateNextDevice((__int64 *)v46, &v44) );
-        v3 = v45;
-        v29 = 1;
+        while ( !(unsigned int)EnumerateNextDevice((__int64 *)v45, &v43) );
+        v3 = v44;
+        v28 = 1;
       }
-      v32 = *(unsigned int *)(v3 + 48);
-      v33 = v4[68];
-      *(_QWORD *)(v33 + 8) = 100LL;
-      *(_BYTE *)(v33 + 16) = v29 & *(_BYTE *)(v3 + 8 * v32 + 56);
-      v34 = *(_DWORD *)(v3 + 8 * v32 + 56) & 6;
-      *(_BYTE *)(v33 + 17) = v34 == 2;
-      *(_BYTE *)(v33 + 18) = v29 & (*(_DWORD *)(v3 + 8 * v32 + 56) >> 7);
-      v35 = PepInstantaneousFrequencyRead;
-      if ( v34 == 2 )
+      v31 = *(unsigned int *)(v3 + 48);
+      v32 = v4[68];
+      *(_QWORD *)(v32 + 8) = 100LL;
+      *(_BYTE *)(v32 + 16) = v28 & *(_BYTE *)(v3 + 8 * v31 + 56);
+      v33 = *(_DWORD *)(v3 + 8 * v31 + 56) & 6;
+      *(_BYTE *)(v32 + 17) = v33 == 2;
+      *(_BYTE *)(v32 + 18) = v28 & (*(_DWORD *)(v3 + 8 * v31 + 56) >> 7);
+      v34 = PepInstantaneousFrequencyRead;
+      if ( v33 == 2 )
       {
-        v35 = PepDifferentialFrequencyRead;
+        v34 = PepDifferentialFrequencyRead;
       }
-      v36 = v49 == -1;
-      *(_QWORD *)v33 = v35;
-      *((_DWORD *)v4 + 9) = v29;
-      if ( !v36 )
+      v35 = v48 == -1;
+      *(_QWORD *)v32 = v34;
+      *((_DWORD *)v4 + 9) = v28;
+      if ( !v35 )
       {
-        v37 = *(unsigned int *)(v3 + 52);
-        v38 = v4[68];
-        *(_DWORD *)(v38 + 32) = 100;
-        *(_DWORD *)(v38 + 36) = v29;
-        *(_BYTE *)(v38 + 40) = v29 & *(_BYTE *)(v3 + 8 * v37 + 56);
-        v39 = *(_DWORD *)(v3 + 8 * v37 + 56) & 6;
-        *(_BYTE *)(v38 + 41) = v39 == 2;
-        *(_BYTE *)(v38 + 42) = v29 & (*(_DWORD *)(v3 + 8 * v37 + 56) >> 7);
-        v40 = PepInstantaneousPerfRead;
-        if ( v39 == 2 )
+        v36 = *(unsigned int *)(v3 + 52);
+        v37 = v4[68];
+        *(_DWORD *)(v37 + 32) = 100;
+        *(_DWORD *)(v37 + 36) = v28;
+        *(_BYTE *)(v37 + 40) = v28 & *(_BYTE *)(v3 + 8 * v36 + 56);
+        v38 = *(_DWORD *)(v3 + 8 * v36 + 56) & 6;
+        *(_BYTE *)(v37 + 41) = v38 == 2;
+        *(_BYTE *)(v37 + 42) = v28 & (*(_DWORD *)(v3 + 8 * v36 + 56) >> 7);
+        v39 = PepInstantaneousPerfRead;
+        if ( v38 == 2 )
         {
-          v40 = PepDifferentialPerfRead;
+          v39 = PepDifferentialPerfRead;
         }
-        *(_QWORD *)(v38 + 24) = v40;
-        *((_DWORD *)v4 + 9) += v29;
+        *(_QWORD *)(v37 + 24) = v39;
+        *((_DWORD *)v4 + 9) += v28;
       }
-      *((_BYTE *)v4 + 15) = v29;
+      *((_BYTE *)v4 + 15) = v28;
       v6 = ((__int64 (__fastcall *)(_QWORD *))qword_1C00127C8)(v4);
       if ( v6 >= 0 )
       {
-        ResetEnumerationContext((__int64 *)v46);
-        if ( !(unsigned int)EnumerateNextDevice((__int64 *)v46, &v44) )
+        ResetEnumerationContext((__int64 *)v45);
+        if ( !(unsigned int)EnumerateNextDevice((__int64 *)v45, &v43) )
         {
           Pool2 = 0LL;
           do
           {
-            *(_QWORD *)(v44 + 1200) = v41;
+            *(_QWORD *)(v43 + 1200) = v40;
           }
-          while ( !(unsigned int)EnumerateNextDevice((__int64 *)v46, &v44) );
+          while ( !(unsigned int)EnumerateNextDevice((__int64 *)v45, &v43) );
         }
       }
       else if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )

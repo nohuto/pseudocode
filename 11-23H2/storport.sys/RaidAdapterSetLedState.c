@@ -32,7 +32,7 @@ __int64 __fastcall RaidAdapterSetLedState(__int64 a1, _IRP *a2)
       v7 = RaidSetLedStateByAcpiDsm(*(_DEVICE_OBJECT **)(a1 + 8), MasterIrp);
       if ( v7 == -1073741637 )
       {
-        v7 = RaidSetLedStateByNpem(*(_QWORD **)(a1 + 8), MasterIrp, 3221225659LL);
+        v7 = RaidSetLedStateByNpem(*(_QWORD **)(a1 + 8), MasterIrp);
       }
       if ( v7 >= 0 )
       {

@@ -8,10 +8,9 @@
  */
 
 ReEnterLeaveCritIfNotOwnedAtAll *__fastcall ReEnterLeaveCritIfNotOwnedAtAll::ReEnterLeaveCritIfNotOwnedAtAll(
-        ReEnterLeaveCritIfNotOwnedAtAll *this,
-        __int64 a2)
+        ReEnterLeaveCritIfNotOwnedAtAll *this)
 {
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(this, a2) )
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() )
   {
     *(_BYTE *)this = 0;
   }

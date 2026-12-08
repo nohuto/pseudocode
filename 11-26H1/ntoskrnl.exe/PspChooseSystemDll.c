@@ -11,23 +11,22 @@
 int __fastcall PspChooseSystemDll(__int64 a1)
 {
   BOOLEAN IsProcessorFeaturePresent; // al
-  __int64 v3; // rcx
-  int v4; // ebx
-  __int128 v5; // xmm0
-  char v6; // dl
+  int v3; // ebx
+  __int128 v4; // xmm0
+  char v5; // dl
 
   IsProcessorFeaturePresent = RtlIsProcessorFeaturePresent(0x5Au);
-  v4 = *(_DWORD *)(*(_QWORD *)(KeLoaderBlock_0 + 240) + 3856LL) & 0x10;
-  if ( IsProcessorFeaturePresent && PspIsApxNtdllEnabled(v3, KeLoaderBlock_0) && !v4 )
+  v3 = *(_DWORD *)(*(_QWORD *)(KeLoaderBlock_0 + 240) + 3856LL) & 0x10;
+  if ( IsProcessorFeaturePresent && PspIsApxNtdllEnabled() && !v3 )
   {
-    v5 = *(_OWORD *)PspNativeSystemApxDllPath;
-    v6 = 1;
+    v4 = *(_OWORD *)PspNativeSystemApxDllPath;
+    v5 = 1;
   }
   else
   {
-    v5 = *(_OWORD *)PspNativeSystemMpDllPath;
-    v6 = 0;
+    v4 = *(_OWORD *)PspNativeSystemMpDllPath;
+    v5 = 0;
   }
-  *(_OWORD *)(a1 + 16) = v5;
-  return PspPersistApxState(v4 != 0, v6);
+  *(_OWORD *)(a1 + 16) = v4;
+  return PspPersistApxState(v3 != 0, v5);
 }

@@ -154,7 +154,7 @@ LABEL_7:
         if ( v11 )
         {
           PsThawMultiProcess(v7, 0, 1u);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
         }
         if ( v12 < 0 )
         {

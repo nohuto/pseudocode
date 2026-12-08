@@ -44,7 +44,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CKeyboardOcclusion
                   a1);
     if ( CanCastTo == -2147467262 )
     {
-      if ( InlineIsEqualGUID(v7, &GUID_4fb9f2b9_bdd6_47b9_9ebe_703eacdc1c8e, v3 + 14) )
+      if ( InlineIsEqualGUID(v7, &GUID_4fb9f2b9_bdd6_47b9_9ebe_703eacdc1c8e) )
       {
         *a1 = v8;
         CanCastTo = 0;
@@ -52,8 +52,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CKeyboardOcclusion
       }
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveShellHookNotification,ITabletModeChangeListener>::CanCastTo(
                     (__int64)(v8 + 2),
-                    v9,
-                    (__int64)a1);
+                    v9);
     }
     if ( CanCastTo < 0 )
     {

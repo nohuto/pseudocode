@@ -10,5 +10,5 @@
 __int64 __fastcall FsRtlReleaseAutoExpandPushLockShared(ULONG_PTR a1)
 {
   ExReleaseAutoExpandPushLockShared(a1, 0LL);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

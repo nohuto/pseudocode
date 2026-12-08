@@ -39,7 +39,7 @@ void __fastcall EtwpCompressionProc(unsigned int *a1)
   }
   if ( !v5 )
   {
-    v6 = KeAbPreAcquire((__int64)(a1 + 352), 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)(a1 + 352), 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 352, 0LL) )
     {

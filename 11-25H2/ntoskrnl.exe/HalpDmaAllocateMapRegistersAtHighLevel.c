@@ -13,13 +13,13 @@
  *     HalpDmaPrependTranslations
  */
 
-__int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, unsigned int *a2)
+__int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, int *a2)
 {
   char v2; // al
   char v3; // r13
-  unsigned int v4; // r14d
+  int v4; // r14d
   __int64 v6; // r15
-  unsigned int v8; // esi
+  int v8; // esi
   __int64 v9; // rdi
   bool v10; // zf
   __int64 result; // rax
@@ -35,7 +35,7 @@ __int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, unsigned i
   __int64 v21; // rax
   __int64 v22; // rax
   int v23; // [rsp+70h] [rbp+40h] BYREF
-  unsigned int v24; // [rsp+78h] [rbp+48h] BYREF
+  int v24; // [rsp+78h] [rbp+48h] BYREF
 
   v2 = *(_BYTE *)(a1 + 442);
   v3 = 0;
@@ -67,7 +67,7 @@ __int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, unsigned i
     {
       if ( v2 )
       {
-        result = HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(a1, a1, v4, (__int64)&v24);
+        result = HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(a1, a1);
         v8 = v24;
         v9 = result;
         if ( v24 == v4 )
@@ -77,7 +77,7 @@ __int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, unsigned i
       }
       else
       {
-        result = HalpDmaAllocateContiguousPagesFromContiguousPoolAtHighLevel(a1, a1, v4);
+        result = HalpDmaAllocateContiguousPagesFromContiguousPoolAtHighLevel(a1, a1);
         v9 = result;
         if ( result )
         {
@@ -87,11 +87,7 @@ __int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, unsigned i
     }
     if ( *(_BYTE *)(a1 + 442) )
     {
-      ScatterPagesFromScatterPoolAtHighLevel = HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(
-                                                 a1,
-                                                 v6,
-                                                 v4 - v8,
-                                                 (__int64)&v23);
+      ScatterPagesFromScatterPoolAtHighLevel = HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel(a1, v6);
       if ( ScatterPagesFromScatterPoolAtHighLevel )
       {
         v13 = HalpDmaPrependTranslations(ScatterPagesFromScatterPoolAtHighLevel, v23, v9);
@@ -133,7 +129,7 @@ __int64 __fastcall HalpDmaAllocateMapRegistersAtHighLevel(__int64 a1, unsigned i
     }
     else
     {
-      result = HalpDmaAllocateContiguousPagesFromContiguousPoolAtHighLevel(a1, v6, v4);
+      result = HalpDmaAllocateContiguousPagesFromContiguousPoolAtHighLevel(a1, v6);
       v9 = result;
       if ( result )
       {

@@ -13,8 +13,6 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
         winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager *this)
 {
   __int64 *v2; // rcx
-  __int64 v3; // rdx
-  __int64 v4; // r8
 
   v2 = (__int64 *)((char *)this + 96);
   if ( *v2 )
@@ -27,8 +25,5 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
   {
     winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)this + 7);
   }
-  winrt::impl::root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::composable,winrt::composing,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>::~root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::composable,winrt::composing,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>(
-    (__int64)this,
-    v3,
-    v4);
+  winrt::impl::root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::composable,winrt::composing,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>::~root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::composable,winrt::composing,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>((__int64)this);
 }

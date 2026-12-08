@@ -22,22 +22,20 @@ __int64 KiSetClockIntervalToMinimumRequested()
   unsigned int v1; // ebx
   bool v2; // si
   ULONGLONG InterruptTimePrecise; // rax
-  __int64 v4; // r8
-  unsigned int v5; // r10d
-  unsigned __int64 v6; // r11
+  unsigned int v4; // r10d
+  unsigned __int64 v5; // r11
   unsigned int ClockIntervalOneShot; // r9d
-  __int64 v8; // rcx
-  unsigned int v9; // r8d
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  char v12; // dl
-  char v13; // di
-  unsigned int v14; // ebx
+  __int64 v7; // rcx
+  unsigned int v8; // r8d
+  __int64 v9; // rdx
+  char v10; // dl
+  char v11; // di
+  unsigned int v12; // ebx
   struct _KPRCB *CurrentPrcb; // rcx
   unsigned __int32 *SchedulerAssist; // r8
-  unsigned __int32 v17; // eax
-  __int64 v18; // rdx
-  unsigned __int32 v19; // ett
+  unsigned __int32 v15; // eax
+  __int64 v16; // rdx
+  unsigned __int32 v17; // ett
   LARGE_INTEGER PerformanceCounter; // [rsp+30h] [rbp+8h] BYREF
 
   PerformanceCounter.QuadPart = 0LL;
@@ -59,62 +57,61 @@ __int64 KiSetClockIntervalToMinimumRequested()
   v1 = *(_DWORD *)(Min + 28);
   v2 = KeDisableInterrupts();
   InterruptTimePrecise = RtlGetInterruptTimePrecise(&PerformanceCounter);
-  v5 = -1;
-  v6 = InterruptTimePrecise;
+  v4 = -1;
+  v5 = InterruptTimePrecise;
   ClockIntervalOneShot = -1;
   if ( KiClockOwnerOneShotRequest )
   {
-    ClockIntervalOneShot = KiGetClockIntervalOneShot(KiClockOwnerOneShotRequest, InterruptTimePrecise, v4);
+    ClockIntervalOneShot = KiGetClockIntervalOneShot(KiClockOwnerOneShotRequest, InterruptTimePrecise);
   }
-  v8 = KiClockOwnerOneShotCorrectiveRequest;
-  if ( KiClockOwnerOneShotCorrectiveRequest > v6
+  v7 = KiClockOwnerOneShotCorrectiveRequest;
+  if ( KiClockOwnerOneShotCorrectiveRequest > v5
     || KiClockOwnerOneShotRequestState == 2 && !KiClockOwnerOneShotCorrectiveRequest )
   {
-    v9 = KePseudoHrTimeIncrement;
-    v10 = KiLastPseudoHrTimerExpiration;
+    v8 = KePseudoHrTimeIncrement;
+    v9 = KiLastPseudoHrTimerExpiration;
     if ( KiLastPseudoHrTimerExpiration + (unsigned __int64)(unsigned int)KePseudoHrTimeIncrement > KiLastNonHrTimerExpiration
                                                                                                  + (unsigned __int64)(unsigned int)KeNonHrTimeIncrement )
     {
-      v10 = KiLastNonHrTimerExpiration;
-      v9 = KeNonHrTimeIncrement;
+      v9 = KiLastNonHrTimerExpiration;
+      v8 = KeNonHrTimeIncrement;
     }
-    v11 = v9 - (v6 - v10) % v9;
-    v5 = KiGetClockIntervalOneShot(v6 + (unsigned int)v11, v6, v11);
+    v4 = KiGetClockIntervalOneShot(v5 + v8 - (v5 - v9) % v8, v5);
   }
-  v12 = 0;
-  v13 = 0;
-  if ( ClockIntervalOneShot > v1 || ClockIntervalOneShot > v5 )
+  v10 = 0;
+  v11 = 0;
+  if ( ClockIntervalOneShot > v1 || ClockIntervalOneShot > v4 )
   {
-    if ( v5 >= v1 )
+    if ( v4 >= v1 )
     {
       ClockIntervalOneShot = v1;
-      KiClockOwnerOneShotCorrectiveRequest = v6;
+      KiClockOwnerOneShotCorrectiveRequest = v5;
     }
     else
     {
-      v12 = 1;
-      KiClockOwnerOneShotCorrectiveRequest = v8;
-      v13 = 1;
-      ClockIntervalOneShot = v5;
+      v10 = 1;
+      KiClockOwnerOneShotCorrectiveRequest = v7;
+      v11 = 1;
+      ClockIntervalOneShot = v4;
     }
   }
   else
   {
     KiClockOwnerOneShotCorrectiveRequest = 0LL;
-    v12 = 1;
+    v10 = 1;
   }
   if ( KiClockOwnerOneShotRequestState != 2
     && (ClockIntervalOneShot == KiLastRequestedTimeIncrement || ClockIntervalOneShot == KeTimeIncrement) )
   {
-    v14 = KeTimeIncrement;
+    v12 = KeTimeIncrement;
   }
   else
   {
-    v14 = KiSetClockTickRate(ClockIntervalOneShot, v12);
+    v12 = KiSetClockTickRate(ClockIntervalOneShot, v10);
   }
-  if ( v13 )
+  if ( v11 )
   {
-    PoTraceSystemTimerResolutionKernel(v14, 1129271880, 1);
+    PoTraceSystemTimerResolutionKernel(v12, 1129271880, 1);
   }
   if ( v2 )
   {
@@ -123,21 +120,21 @@ __int64 KiSetClockIntervalToMinimumRequested()
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
-      v17 = *SchedulerAssist;
+      v15 = *SchedulerAssist;
       do
       {
-        v18 = v17;
-        LODWORD(v18) = v17 & 0xFFDFFFFF;
-        v19 = v17;
-        v17 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v17 & 0xFFDFFFFF, v17);
+        v16 = v15;
+        LODWORD(v16) = v15 & 0xFFDFFFFF;
+        v17 = v15;
+        v15 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v15 & 0xFFDFFFFF, v15);
       }
-      while ( v19 != v17 );
-      if ( (v17 & 0x200000) != 0 )
+      while ( v17 != v15 );
+      if ( (v15 & 0x200000) != 0 )
       {
-        KiRemoveSystemWorkPriorityKick(CurrentPrcb, v18, SchedulerAssist);
+        KiRemoveSystemWorkPriorityKick(CurrentPrcb, v16, SchedulerAssist);
       }
     }
     _enable();
   }
-  return v14;
+  return v12;
 }

@@ -27,15 +27,14 @@ __int64 __fastcall CAppInstanceFolder::_BindToLocalCopy(
   int SyncEventForDownload; // ebx
   DWORD v11; // eax
   __int64 v12; // rdx
-  __int64 v13; // r9
-  __int64 v14; // rdx
+  __int64 v13; // rdx
   DWORD FileAttributesFromSFGAOFlags; // eax
-  void *v17; // [rsp+30h] [rbp-20h] BYREF
+  void *v16; // [rsp+30h] [rbp-20h] BYREF
   struct IShellItem *ppvItem; // [rsp+38h] [rbp-18h] BYREF
   LPVOID pv; // [rsp+40h] [rbp-10h] BYREF
   HANDLE hHandle; // [rsp+48h] [rbp-8h] BYREF
-  unsigned int v21; // [rsp+70h] [rbp+20h] BYREF
-  __int64 v22; // [rsp+78h] [rbp+28h] BYREF
+  unsigned int v20; // [rsp+70h] [rbp+20h] BYREF
+  __int64 v21; // [rsp+78h] [rbp+28h] BYREF
 
   ppvItem = 0LL;
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvItem);
@@ -64,47 +63,46 @@ __int64 __fastcall CAppInstanceFolder::_BindToLocalCopy(
       }
       else if ( !v11 )
       {
-        v22 = 0LL;
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v22);
+        v21 = 0LL;
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v21);
         SyncEventForDownload = CItemIDFactory<APPINSTITEM,1346449985>::GetPropertyStorageFromIDList(
                                  &a2->mkid.cb,
                                  v12,
-                                 &v22,
-                                 v13);
+                                 &v21);
         if ( SyncEventForDownload >= 0 )
         {
           pv = 0LL;
           CoTaskMemFree(0LL);
-          SyncEventForDownload = IPropertyStore_GetString(v22, (__int64)&PKEY_AppToAppItemLocalFileName, (PWSTR *)&pv);
+          SyncEventForDownload = IPropertyStore_GetString(v21, (__int64)&PKEY_AppToAppItemLocalFileName, (PWSTR *)&pv);
           if ( SyncEventForDownload >= 0 )
           {
-            v21 = 0;
-            SyncEventForDownload = IPropertyStore_GetUInt32(v22, v14, &v21);
+            v20 = 0;
+            SyncEventForDownload = IPropertyStore_GetUInt32(v21, v13, &v20);
             if ( SyncEventForDownload >= 0 )
             {
-              v17 = 0LL;
-              Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v17);
-              FileAttributesFromSFGAOFlags = GetFileAttributesFromSFGAOFlags(v21);
+              v16 = 0LL;
+              Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
+              FileAttributesFromSFGAOFlags = GetFileAttributesFromSFGAOFlags(v20);
               SyncEventForDownload = SHSimpleItemFromAttributes(
                                        (PCWSTR)pv,
                                        FileAttributesFromSFGAOFlags,
                                        &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
-                                       &v17);
+                                       &v16);
               if ( SyncEventForDownload >= 0 )
               {
-                SyncEventForDownload = (*(__int64 (__fastcall **)(void *, struct IBindCtx *, const GUID *, const struct _GUID *, void **))(*(_QWORD *)v17 + 24LL))(
-                                         v17,
+                SyncEventForDownload = (*(__int64 (__fastcall **)(void *, struct IBindCtx *, const GUID *, const struct _GUID *, void **))(*(_QWORD *)v16 + 24LL))(
+                                         v16,
                                          a3,
                                          &BHID_SFObject,
                                          riid,
                                          ppv);
               }
-              Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v17);
+              Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
             }
           }
           CoTaskMemFree(pv);
         }
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v22);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v21);
       }
     }
     CAutoHandle<void *>::~CAutoHandle<void *>(&hHandle);

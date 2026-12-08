@@ -367,7 +367,7 @@ LABEL_37:
       }
       else if ( (_InterlockedExchange(Argument, *((_DWORD *)Argument + 1) | v21) & 0x40000000) != 0 )
       {
-        KeWakeAddressAll((unsigned __int64)Argument, CoreProcessorSet);
+        KeWakeAddressAll((unsigned __int64)Argument);
       }
     }
     if ( (KiSpeculationFeatures & 0x20000000000LL) != 0 )

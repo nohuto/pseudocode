@@ -18,7 +18,7 @@ void __fastcall MiDecrementSubsection(__int64 *BugCheckParameter2)
   LONG *v2; // r14
   int v3; // ebx
   unsigned __int64 v4; // rbp
-  unsigned int v5; // r15d
+  char v5; // r15
   ULONG_PTR v6; // rdi
   unsigned __int64 v7; // rsi
   __int64 v8; // r13

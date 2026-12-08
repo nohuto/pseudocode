@@ -79,7 +79,7 @@ __int64 __fastcall RtlpHpEnvAllocVA(
     v23 = v19 - v23;
     if ( v23 )
     {
-      v21 = RtlpHpEnvFreeVA(&a8, &v23, 0x8000LL);
+      v21 = RtlpHpEnvFreeVA(&a8, &v23, 0x8000);
       v20 = v23;
       PoolMemory = v21;
     }
@@ -87,7 +87,7 @@ __int64 __fastcall RtlpHpEnvAllocVA(
     v23 = v22 - v20 - v12;
     if ( v22 - v20 != v12 )
     {
-      PoolMemory = RtlpHpEnvFreeVA(&a8, &v23, 0x8000LL);
+      PoolMemory = RtlpHpEnvFreeVA(&a8, &v23, 0x8000);
     }
     *a1 = v19;
     *a2 = v12;

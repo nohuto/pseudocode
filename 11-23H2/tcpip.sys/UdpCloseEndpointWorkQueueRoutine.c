@@ -18,8 +18,6 @@ void __fastcall UdpCloseEndpointWorkQueueRoutine(_QWORD *a1)
   PERESOURCE *CompartmentContext; // rax
   int *v6; // rax
   PERESOURCE *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
 
   do
   {
@@ -53,7 +51,7 @@ void __fastcall UdpCloseEndpointWorkQueueRoutine(_QWORD *a1)
       else
       {
         *v3 = 0LL;
-        UdpCleanupEndpointWorkQueueRoutine(v3, v8, v9);
+        UdpCleanupEndpointWorkQueueRoutine(v3);
       }
     }
   }

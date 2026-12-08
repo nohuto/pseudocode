@@ -40,9 +40,6 @@ char MiShutdownSystem()
   PVOID Pool; // rax
   PVOID v11; // rsi
   PVOID v12; // rcx
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
 
   if ( !dword_140C67F04 )
   {
@@ -119,7 +116,7 @@ char MiShutdownSystem()
       v6 = (PVOID *)*v6;
     }
     MmReleaseLoadLock(v7);
-    MiDeletePagingFiles((__int64)MiSystemPartition, v13, v14, v15);
+    MiDeletePagingFiles((__int64)MiSystemPartition);
   }
   return 1;
 }

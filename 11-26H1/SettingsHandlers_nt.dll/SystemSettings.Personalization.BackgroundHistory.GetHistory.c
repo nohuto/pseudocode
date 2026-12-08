@@ -27,110 +27,105 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundHistory::GetHistor
         struct IInspectable **a2)
 {
   struct IInspectable *v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  volatile int *v7; // rbx
-  int v8; // ebx
-  unsigned __int64 v9; // r9
-  __int64 v10; // rdx
+  volatile int *v5; // rbx
+  int v6; // ebx
+  unsigned __int64 v7; // r9
+  __int64 v8; // rdx
   unsigned int i; // ebx
-  __int64 v12; // r9
-  SystemSettings::Personalization *v13; // rcx
-  const unsigned __int16 *v14; // rdx
-  __int64 *v15; // rcx
+  __int64 v10; // r9
+  SystemSettings::Personalization *v11; // rcx
+  const unsigned __int16 *v12; // rdx
+  __int64 *v13; // rcx
   int updated; // eax
-  void **v18; // [rsp+20h] [rbp-E0h]
-  volatile int *v19; // [rsp+30h] [rbp-D0h] BYREF
-  struct IInspectable *v20; // [rsp+38h] [rbp-C8h] BYREF
-  struct IInspectable *v21; // [rsp+40h] [rbp-C0h] BYREF
+  void **v16; // [rsp+20h] [rbp-E0h]
+  volatile int *v17; // [rsp+30h] [rbp-D0h] BYREF
+  struct IInspectable *v18; // [rsp+38h] [rbp-C8h] BYREF
+  struct IInspectable *v19; // [rsp+40h] [rbp-C0h] BYREF
   LPCWSTR pszPath; // [rsp+48h] [rbp-B8h] BYREF
-  __int64 v23; // [rsp+50h] [rbp-B0h]
-  __int64 v24; // [rsp+58h] [rbp-A8h]
-  unsigned __int16 v25[264]; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v21; // [rsp+50h] [rbp-B0h]
+  __int64 v22; // [rsp+58h] [rbp-A8h]
+  unsigned __int16 v23[264]; // [rsp+60h] [rbp-A0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+298h] [rbp+198h]
 
   *a2 = 0LL;
-  v19 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v19);
-  v19 = 0LL;
+  v17 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
+  v17 = 0LL;
   v4 = (struct IInspectable *)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-  v20 = v4;
-  v7 = 0LL;
+  v18 = v4;
+  v5 = 0LL;
   if ( v4 )
   {
-    v7 = (volatile int *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                           (__int64)v4,
-                           v5,
-                           v6);
-    v20 = 0LL;
+    v5 = (volatile int *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
+    v18 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v20);
-  if ( v7 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v18);
+  if ( v5 )
   {
-    v19 = v7;
-    v8 = 0;
+    v17 = v5;
+    v6 = 0;
   }
   else
   {
-    v8 = -2147024882;
+    v6 = -2147024882;
   }
-  if ( v8 < 0 )
+  if ( v6 < 0 )
   {
-    v9 = (unsigned int)v8;
-    v10 = 194LL;
+    v7 = (unsigned int)v6;
+    v8 = 194LL;
     goto LABEL_26;
   }
   for ( i = 0; i < 5; ++i )
   {
-    LODWORD(v18) = i;
-    if ( StringCchPrintfW(v25, 0x104uLL, (size_t *)L"%s%u", L"BackgroundHistoryPath", v18) < 0 )
+    LODWORD(v16) = i;
+    if ( StringCchPrintfW(v23, 0x104uLL, (size_t *)L"%s%u", L"BackgroundHistoryPath", v16) < 0 )
     {
       continue;
     }
     pszPath = 0LL;
-    v23 = 0LL;
-    v24 = 0LL;
+    v21 = 0LL;
+    v22 = 0LL;
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszPath);
-    v23 = -1LL;
-    v24 = -1LL;
+    v21 = -1LL;
+    v22 = -1LL;
     if ( (int)SHRegAllocData(
                 HKEY_CURRENT_USER,
                 L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Wallpapers",
-                v25,
-                v12,
+                v23,
+                v10,
                 (void **)&pszPath) >= 0
       && PathFileExistsW(pszPath) )
     {
-      if ( SystemSettings::Personalization::IsVideoWallpaperSupported(v13) )
+      if ( SystemSettings::Personalization::IsVideoWallpaperSupported(v11) )
       {
-        v21 = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
-        if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(pszPath, &v21) >= 0 )
+        v19 = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+        if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(pszPath, &v19) >= 0 )
         {
           Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-            (__int64)v19,
+            (__int64)v17,
             0,
-            (__int64)v21,
+            (__int64)v19,
             1);
         }
-        v15 = (__int64 *)&v21;
+        v13 = (__int64 *)&v19;
 LABEL_20:
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v15);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v13);
         goto LABEL_21;
       }
-      if ( !SystemSettings::Personalization::IsVideoThemeFile(pszPath, v14) )
+      if ( !SystemSettings::Personalization::IsVideoThemeFile(pszPath, v12) )
       {
-        v20 = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
-        if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(pszPath, &v20) >= 0 )
+        v18 = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
+        if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(pszPath, &v18) >= 0 )
         {
           Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-            (__int64)v19,
+            (__int64)v17,
             0,
-            (__int64)v20,
+            (__int64)v18,
             1);
         }
-        v15 = (__int64 *)&v20;
+        v13 = (__int64 *)&v18;
         goto LABEL_20;
       }
     }
@@ -138,33 +133,33 @@ LABEL_21:
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszPath);
   }
   updated = SystemSettings::Personalization::BackgroundHistory::UpdateCacheHistoryList(this);
-  v8 = updated;
+  v6 = updated;
   if ( updated < 0 )
   {
-    v10 = 251LL;
+    v8 = 251LL;
     goto LABEL_25;
   }
   updated = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-              (__int64)v19,
+              (__int64)v17,
               &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
               a2);
-  v8 = updated;
+  v6 = updated;
   if ( updated >= 0 )
   {
-    v8 = 0;
+    v6 = 0;
   }
   else
   {
-    v10 = 253LL;
+    v8 = 253LL;
 LABEL_25:
-    v9 = (unsigned int)updated;
+    v7 = (unsigned int)updated;
 LABEL_26:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v10,
+      v8,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\backgroundhistory.cpp",
-      (const char *)v9);
+      (const char *)v7);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v19);
-  return (unsigned int)v8;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
+  return (unsigned int)v6;
 }

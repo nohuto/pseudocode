@@ -37,37 +37,35 @@ void __fastcall MiOutPageSingleKernelStack(__int64 a1, _QWORD *a2, __int64 a3)
   __int64 v13; // rsi
   __int64 v14; // rbp
   ULONG_PTR v15; // r13
-  __int64 v16; // rdx
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // rdi
-  __int64 v20; // r12
-  __int64 *v21; // r14
-  __int64 v22; // r15
-  __int64 v23; // rdi
-  unsigned __int64 v24; // rsi
-  unsigned int v25; // ebp
-  int v26; // eax
-  unsigned int v27; // edi
-  unsigned __int64 v28; // [rsp+20h] [rbp-88h]
-  unsigned __int64 v29; // [rsp+28h] [rbp-80h]
-  unsigned __int64 v30; // [rsp+30h] [rbp-78h]
-  char *v31; // [rsp+40h] [rbp-68h]
-  unsigned __int64 v32; // [rsp+48h] [rbp-60h]
+  __int64 v16; // rcx
+  __int64 v17; // rdi
+  __int64 v18; // r12
+  __int64 *v19; // r14
+  __int64 v20; // r15
+  __int64 v21; // rdi
+  unsigned __int64 v22; // rsi
+  unsigned int v23; // ebp
+  int v24; // eax
+  unsigned int v25; // edi
+  unsigned __int64 v26; // [rsp+20h] [rbp-88h]
+  unsigned __int64 v27; // [rsp+28h] [rbp-80h]
+  unsigned __int64 v28; // [rsp+30h] [rbp-78h]
+  char *v29; // [rsp+40h] [rbp-68h]
+  unsigned __int64 v30; // [rsp+48h] [rbp-60h]
   __int64 DemandZeroPte; // [rsp+50h] [rbp-58h]
-  unsigned __int64 v34; // [rsp+58h] [rbp-50h]
-  unsigned __int8 v36; // [rsp+B8h] [rbp+10h]
-  unsigned int v38; // [rsp+C8h] [rbp+20h]
+  unsigned __int64 v32; // [rsp+58h] [rbp-50h]
+  unsigned __int8 v34; // [rsp+B8h] [rbp+10h]
+  unsigned int v36; // [rsp+C8h] [rbp+20h]
 
-  v29 = (((unsigned __int64)(*a2 - 4096LL) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
+  v27 = (((unsigned __int64)(*a2 - 4096LL) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v4 = (((unsigned __int64)(a2[2] - 8LL) >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
-  v34 = v4;
-  v28 = (__int64)(v4 << 25) >> 16;
+  v32 = v4;
+  v26 = (__int64)(v4 << 25) >> 16;
   v5 = ((a2[1] >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   v6 = (_QWORD *)v4;
-  v30 = v5;
-  v38 = ((__int64)(v29 - v4) >> 3) + 1;
-  DemandZeroPte = MiMakeDemandZeroPte(31, a1);
+  v28 = v5;
+  v36 = ((__int64)(v27 - v4) >> 3) + 1;
+  DemandZeroPte = MiMakeDemandZeroPte(31);
   WorkingSetSwapSupport = 0LL;
   v11 = *(_QWORD *)(v10 + 544);
   v12 = *(unsigned __int16 *)(v11 + 1198);
@@ -83,121 +81,121 @@ void __fastcall MiOutPageSingleKernelStack(__int64 a1, _QWORD *a2, __int64 a3)
     v8 = 0x7FFFFFFFF8LL;
   }
   v15 = v7 + (v8 & (v5 >> 9));
-  v32 = (v8 & (v29 >> 9)) + v7;
-  v31 = MiVaToFlushVm(v4);
-  v36 = MiLockWorkingSetShared((__int64)v31);
-  MiLockNestedPageTable((__int64)v31, v15);
-  if ( v15 != v32 )
+  v30 = (v8 & (v27 >> 9)) + v7;
+  v29 = MiVaToFlushVm(v4);
+  v34 = MiLockWorkingSetShared((__int64)v29);
+  MiLockNestedPageTable((__int64)v29, v15);
+  if ( v15 != v30 )
   {
-    MiLockNestedPageTable((__int64)v31, v15 + 8);
+    MiLockNestedPageTable((__int64)v29, v15 + 8);
   }
   *(_QWORD *)(a2[2] - 8LL) = a1;
-  if ( (unsigned __int64)MiGetWorkingSetSwapSupport(v13, a1) > 2 )
+  if ( (unsigned __int64)MiGetWorkingSetSwapSupport(v13) > 2 )
   {
     ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v14 + 1184));
-    if ( (unsigned __int64)MiGetWorkingSetSwapSupport(v13, v16) <= 2 )
+    if ( (unsigned __int64)MiGetWorkingSetSwapSupport(v13) <= 2 )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v14 + 1184));
     }
     else
     {
-      WorkingSetSwapSupport = MiGetWorkingSetSwapSupport(v18, v17);
+      WorkingSetSwapSupport = MiGetWorkingSetSwapSupport(v16);
     }
   }
   do
   {
-    v19 = (*v6 >> 12) & 0xFFFFFFFFFFLL;
+    v17 = (*v6 >> 12) & 0xFFFFFFFFFFLL;
     if ( WorkingSetSwapSupport )
     {
       MiOutSwapKernelStackPage(WorkingSetSwapSupport, v14, (__int64)v6);
     }
-    *v6 = MiMakeTransitionPte(v19, 31);
-    MiLockAndDecrementShareCount(48 * v19 - 0x220000000000LL, 2);
+    *v6 = MiMakeTransitionPte(v17, 31);
+    MiLockAndDecrementShareCount(48 * v17 - 0x220000000000LL, 2);
     ++v6;
   }
-  while ( (unsigned __int64)v6 <= v29 );
-  v20 = (__int64)v31;
+  while ( (unsigned __int64)v6 <= v27 );
+  v18 = (__int64)v29;
   if ( WorkingSetSwapSupport )
   {
     ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v14 + 1184));
   }
-  v21 = (__int64 *)(v34 - 8);
-  if ( v34 - 8 >= v30 )
+  v19 = (__int64 *)(v32 - 8);
+  if ( v32 - 8 >= v28 )
   {
     do
     {
-      if ( (*v21 & 1) == 0 )
+      if ( (*v19 & 1) == 0 )
       {
         break;
       }
-      v22 = ((unsigned __int64)*v21 >> 12) & 0xFFFFFFFFFFLL;
-      v23 = 48 * v22 - 0x220000000000LL;
-      v24 = 48 * (*(_QWORD *)(v23 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
-      v25 = 0;
-      while ( _interlockedbittestandset64((volatile signed __int32 *)(v23 + 24), 0x3FuLL) )
+      v20 = ((unsigned __int64)*v19 >> 12) & 0xFFFFFFFFFFLL;
+      v21 = 48 * v20 - 0x220000000000LL;
+      v22 = 48 * (*(_QWORD *)(v21 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
+      v23 = 0;
+      while ( _interlockedbittestandset64((volatile signed __int32 *)(v21 + 24), 0x3FuLL) )
       {
         do
         {
-          if ( (++v25 & HvlLongSpinCountMask) == 0
+          if ( (++v23 & HvlLongSpinCountMask) == 0
             && (HvlEnlightenments & 0x40) != 0
             && KiCheckVpBackingLongSpinWaitHypercall() )
           {
-            HvlNotifyLongSpinWait(v25);
+            HvlNotifyLongSpinWait(v23);
           }
           else
           {
             _mm_pause();
           }
         }
-        while ( *(__int64 *)(v23 + 24) < 0 );
+        while ( *(__int64 *)(v21 + 24) < 0 );
       }
-      if ( (unsigned __int16)*(_DWORD *)(v23 + 32) == 1 )
+      if ( (unsigned __int16)*(_DWORD *)(v21 + 32) == 1 )
       {
-        *v21 = DemandZeroPte;
-        *(_QWORD *)(v23 + 24) |= 0x4000000000000000uLL;
-        MiSetPfnIdentity(v23, 0);
+        *v19 = DemandZeroPte;
+        *(_QWORD *)(v21 + 24) |= 0x4000000000000000uLL;
+        MiSetPfnIdentity(v21, 0);
       }
       else
       {
-        *v21 = MiMakeTransitionPte(v22, 31);
+        *v19 = MiMakeTransitionPte(v20, 31);
       }
-      v26 = MiDecrementShareCountEx(v23, 0LL);
-      _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-      if ( v26 != 3 )
+      v24 = MiDecrementShareCountEx(v21, 0LL);
+      _InterlockedAnd64((volatile signed __int64 *)(v21 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+      if ( v24 != 3 )
       {
-        v27 = 0;
-        while ( _interlockedbittestandset64((volatile signed __int32 *)(v24 + 24), 0x3FuLL) )
+        v25 = 0;
+        while ( _interlockedbittestandset64((volatile signed __int32 *)(v22 + 24), 0x3FuLL) )
         {
           do
           {
-            if ( (++v27 & HvlLongSpinCountMask) == 0
+            if ( (++v25 & HvlLongSpinCountMask) == 0
               && (HvlEnlightenments & 0x40) != 0
               && KiCheckVpBackingLongSpinWaitHypercall() )
             {
-              HvlNotifyLongSpinWait(v27);
+              HvlNotifyLongSpinWait(v25);
             }
             else
             {
               _mm_pause();
             }
           }
-          while ( *(__int64 *)(v24 + 24) < 0 );
+          while ( *(__int64 *)(v22 + 24) < 0 );
         }
-        MiDecrementShareCountEx(v24, 0LL);
-        _InterlockedAnd64((volatile signed __int64 *)(v24 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+        MiDecrementShareCountEx(v22, 0LL);
+        _InterlockedAnd64((volatile signed __int64 *)(v22 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       }
-      ++v38;
-      --v21;
-      v28 -= 4096LL;
+      ++v36;
+      --v19;
+      v26 -= 4096LL;
     }
-    while ( (unsigned __int64)v21 >= v30 );
-    v20 = (__int64)v31;
+    while ( (unsigned __int64)v19 >= v28 );
+    v18 = (__int64)v29;
   }
-  if ( v15 != v32 )
+  if ( v15 != v30 )
   {
-    MiUnlockPageTable(v20, v15 + 8);
+    MiUnlockPageTable(v18, v15 + 8);
   }
-  MiUnlockPageTable(v20, v15);
-  MiUnlockWorkingSetShared(v20, v36);
-  MiInsertTbFlushEntry(a3, v28, v38, 0);
+  MiUnlockPageTable(v18, v15);
+  MiUnlockWorkingSetShared(v18, v34);
+  MiInsertTbFlushEntry(a3, v26, v36, 0);
 }

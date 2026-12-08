@@ -114,7 +114,7 @@ __int64 __fastcall PspInsertThread(
   *(_QWORD *)v37 = 0LL;
   if ( (*a4 & 0x20) == 0 )
   {
-    v15 = (char *)KeAbPreAcquire(BugCheckParameter1 + 456, 0LL, 0LL);
+    v15 = (char *)KeAbPreAcquire(BugCheckParameter1 + 456, 0LL);
     v42 = v15;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 456), 0LL) )
     {
@@ -207,7 +207,7 @@ LABEL_29:
         {
           v13 |= 2u;
         }
-        v24 = KeAbPreAcquire(BugCheckParameter1 + 1504, 0LL, 0LL);
+        v24 = KeAbPreAcquire(BugCheckParameter1 + 1504, 0LL);
         v25 = v24;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(BugCheckParameter1 + 1504), 0LL) )
         {

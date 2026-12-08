@@ -31,22 +31,20 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   unsigned int j; // edi
   __int64 Prcb; // rbx
   struct _KPRCB *v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  char v11; // si
-  int v12; // ecx
-  signed __int32 v13[8]; // [rsp+8h] [rbp-100h] BYREF
-  _DWORD v14[4]; // [rsp+28h] [rbp-E0h] BYREF
-  struct _KAFFINITY_EX v15; // [rsp+38h] [rbp-D0h] BYREF
-  struct _KAFFINITY_EX v16; // [rsp+148h] [rbp+40h] BYREF
+  char v9; // si
+  int v10; // ecx
+  signed __int32 v11[8]; // [rsp+8h] [rbp-100h] BYREF
+  _DWORD v12[4]; // [rsp+28h] [rbp-E0h] BYREF
+  struct _KAFFINITY_EX v13; // [rsp+38h] [rbp-D0h] BYREF
+  struct _KAFFINITY_EX v14; // [rsp+148h] [rbp+40h] BYREF
 
   v1 = a1;
-  memset_0(&v15.8, 0, sizeof(v15.8));
-  memset_0(&v16.8, 0, sizeof(v16.8));
+  memset_0(&v13.8, 0, sizeof(v13.8));
+  memset_0(&v14.8, 0, sizeof(v14.8));
   CurrentPrcb = KeGetCurrentPrcb();
-  v16.Reserved = 0;
-  *(_DWORD *)&v16.Count = 2097153;
-  memset_0(&v16.8, 0, sizeof(v16.8));
+  v14.Reserved = 0;
+  *(_DWORD *)&v14.Count = 2097153;
+  memset_0(&v14.8, 0, sizeof(v14.8));
   if ( KiForceIdlePendingDpcCount )
   {
     for ( i = 0LL; (unsigned int)i < (unsigned int)KeNumberProcessors_0; i = (unsigned int)(i + 1) )
@@ -57,7 +55,7 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
       }
       else
       {
-        KeAddProcessorAffinityEx(&v16.Count, i);
+        KeAddProcessorAffinityEx(&v14.Count, i);
       }
     }
     v3 = 0;
@@ -72,26 +70,26 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   }
   if ( (_BYTE)v1 )
   {
-    v15.Reserved = 0;
-    *(_DWORD *)&v15.Count = 2097153;
-    memset_0(&v15.8, 0, sizeof(v15.8));
-    KiCopyAffinityEx(&v15, 0x20u, (struct _KAFFINITY_EX *)&KeActiveProcessors);
+    v13.Reserved = 0;
+    *(_DWORD *)&v13.Count = 2097153;
+    memset_0(&v13.8, 0, sizeof(v13.8));
+    KiCopyAffinityEx(&v13, 0x20u, (struct _KAFFINITY_EX *)&KeActiveProcessors);
   }
   else
   {
-    _InterlockedOr(v13, 0);
-    v15.Reserved = 0;
-    *(_DWORD *)&v15.Count = 2097153;
-    memset_0(&v15.8, 0, sizeof(v15.8));
-    KiCopyAffinityEx(&v15, v15.Size, &KiForceIdleUnparkRestoreMask);
-    KiOrAffinityEx(&v15, &KiForceIdleSoftParkRestoreMask, &v15, v15.Size);
+    _InterlockedOr(v11, 0);
+    v13.Reserved = 0;
+    *(_DWORD *)&v13.Count = 2097153;
+    memset_0(&v13.8, 0, sizeof(v13.8));
+    KiCopyAffinityEx(&v13, v13.Size, &KiForceIdleUnparkRestoreMask);
+    KiOrAffinityEx(&v13, &KiForceIdleSoftParkRestoreMask, &v13, v13.Size);
   }
   if ( !v3 )
   {
-    KeAndAffinityEx2(&v15, &v16, (__int64)&v15);
+    KeAndAffinityEx2(&v13, &v14, (__int64)&v13);
   }
-  v5 = KeCountSetBitsAffinityEx(&v15.Count);
-  if ( (unsigned int)KeCheckProcessorAffinityEx(&v15.Count, CurrentPrcb->Number) )
+  v5 = KeCountSetBitsAffinityEx(&v13.Count);
+  if ( (unsigned int)KeCheckProcessorAffinityEx(&v13.Count, CurrentPrcb->Number) )
   {
     KiForceIdlePendingDpcCount = v5 - 1;
   }
@@ -102,12 +100,11 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
   for ( j = 0; j < (unsigned int)KeNumberProcessors_0; ++j )
   {
     Prcb = KeGetPrcb(j);
-    if ( KiCheckPrcbAffinityEx(&v15, Prcb) )
+    if ( KiCheckPrcbAffinityEx(&v13, Prcb) )
     {
       if ( v8 == KeGetCurrentPrcb() )
       {
-        LOBYTE(v8) = v1;
-        KiForceIdleParkUnparkProcessor((struct _KPRCB *)Prcb, (__int64)v8, v9, v10);
+        KiForceIdleParkUnparkProcessor((struct _KPRCB *)Prcb, v1);
       }
       else
       {
@@ -116,13 +113,13 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
     }
     else if ( !(_BYTE)v1 )
     {
-      v11 = 0;
-      v14[0] = 0;
+      v9 = 0;
+      v12[0] = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)(Prcb + 48), 0LL) )
       {
         do
         {
-          KeYieldProcessorEx(v14);
+          KeYieldProcessorEx(v12);
         }
         while ( *(_QWORD *)(Prcb + 48) );
       }
@@ -130,15 +127,15 @@ void __fastcall KiForceIdleUpdateSchedulerParkState(unsigned __int8 a1)
         && (*(_DWORD *)(Prcb + 33752) | *(_DWORD *)(*(_QWORD *)(Prcb + 36424) + 8LL) || *(_QWORD *)(Prcb + 33840)) )
       {
         *(_BYTE *)(Prcb + 14523) = 1;
-        v11 = 1;
+        v9 = 1;
       }
       _InterlockedAnd64((volatile signed __int64 *)(Prcb + 48), 0LL);
-      if ( v11 )
+      if ( v9 )
       {
-        v12 = *(_DWORD *)(Prcb + 36);
-        if ( KeGetPcr()->Prcb.Number != v12 )
+        v10 = *(_DWORD *)(Prcb + 36);
+        if ( KeGetPcr()->Prcb.Number != v10 )
         {
-          KiSendSoftwareInterrupt(v12, 2);
+          KiSendSoftwareInterrupt(v10, 2);
         }
       }
     }

@@ -14,7 +14,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
   __int64 v4; // rcx
   __int64 result; // rax
   __int64 v6; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v7; // [rsp+28h] [rbp-10h]
+  int v7; // [rsp+28h] [rbp-10h]
   int v8; // [rsp+48h] [rbp+10h] BYREF
 
   v4 = a1 + 24;
@@ -23,16 +23,12 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows:
     v4 = 40LL;
   }
   v6 = a3;
-  LODWORD(v7) = a2;
+  v7 = a2;
   try
   {
     winrt::vector_base<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Uri>::ReplaceAll(
       (volatile signed __int32 *)v4,
-      (__int64)&v6,
-      a3,
-      40LL,
-      v6,
-      v7);
+      (__int64)&v6);
     result = 0LL;
   }
   catch ( ... )

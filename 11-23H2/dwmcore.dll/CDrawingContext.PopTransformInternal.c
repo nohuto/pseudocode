@@ -43,7 +43,7 @@ void __fastcall CDrawingContext::PopTransformInternal(CDrawingContext *this, cha
   v2 = this;
   if ( a2 )
   {
-    CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop((int *)this + 92, &v5, this);
+    CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop((int *)this + 92, &v5);
     if ( *((_QWORD *)&v5 + 1) )
     {
       CWatermarkStack<unsigned int,64,2,10>::Pop((int *)v2 + 116);

@@ -77,7 +77,7 @@ void __fastcall MiLogStrongCodeDriverLoadFailure(const CHAR *Src, __int64 a2)
     }
     while ( Src[v5] );
     v6 = *(unsigned __int16 *)(a2 + 88);
-    CurrentProcessorColor = MmGetCurrentProcessorColor(Src);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = (LIST_ENTRY **)ExAllocatePoolMm(256LL, v5 + v6 + 49, 1178889549LL, CurrentProcessorColor | 0x80000000);
     v9 = PoolMm;
     if ( PoolMm )

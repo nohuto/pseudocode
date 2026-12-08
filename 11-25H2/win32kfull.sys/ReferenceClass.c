@@ -24,18 +24,17 @@ __int64 __fastcall ReferenceClass(__int64 a1, __int64 a2)
   __int64 v11; // r15
   __int64 v12; // rbp
   PVOID v13; // rax
-  __int64 v14; // r8
-  __int16 v15; // r9
-  void **v16; // r14
-  __int64 v17; // rcx
-  const void *v18; // rdx
-  unsigned __int64 v19; // rcx
-  _QWORD *v20; // rcx
-  __int64 v21; // rdx
+  __int16 v14; // r9
+  void **v15; // r14
+  __int64 v16; // rcx
+  const void *v17; // rdx
+  unsigned __int64 v18; // rcx
+  _QWORD *v19; // rcx
+  __int64 v20; // rdx
+  __int64 v21; // rax
   __int64 v22; // rax
-  __int64 v23; // rax
-  char *v24; // [rsp+20h] [rbp-38h] BYREF
-  _QWORD *v25; // [rsp+28h] [rbp-30h]
+  char *v23; // [rsp+20h] [rbp-38h] BYREF
+  _QWORD *v24; // [rsp+28h] [rbp-30h]
 
   v2 = *(struct tagDESKTOP **)(a2 + 24);
   v5 = 0LL;
@@ -76,37 +75,37 @@ __int64 __fastcall ReferenceClass(__int64 a1, __int64 a2)
       v13 = ClassAllocString(v2, (int)v12 + 1, v10);
       if ( v13 )
       {
-        v15 = 0;
-        v16 = (void **)((char *)i + 104);
+        v14 = 0;
+        v15 = (void **)((char *)i + 104);
         if ( v2 )
         {
-          tagCLS::SharedPointerFieldlpszAnsiClassName<char>::operator=((_QWORD *)i + 13, (__int64)v13, v14, 0LL);
+          tagCLS::SharedPointerFieldlpszAnsiClassName<char>::operator=((_QWORD *)i + 13, (__int64)v13);
         }
         else
         {
-          *v16 = v13;
+          *v15 = v13;
           *(_QWORD *)(*((_QWORD *)i + 1) + 48LL) = 0LL;
         }
-        v17 = *(_QWORD *)(a1 + 96);
-        if ( (v17 & 0xFFFFFFFFFFFF0000uLL) == 0 )
+        v16 = *(_QWORD *)(a1 + 96);
+        if ( (v16 & 0xFFFFFFFFFFFF0000uLL) == 0 )
         {
           goto LABEL_36;
         }
-        v22 = -1LL;
+        v21 = -1LL;
         do
         {
-          ++v22;
+          ++v21;
         }
-        while ( *(_WORD *)(v17 + 2 * v22) != v15 );
-        v5 = 2 * v22 + 2;
-        v23 = Win32AllocPoolWithQuotaZInit(v5, 2020897621LL);
-        if ( (v23 & 0xFFFFFFFFFFFF0000uLL) == 0 )
+        while ( *(_WORD *)(v16 + 2 * v21) != v14 );
+        v5 = 2 * v21 + 2;
+        v22 = Win32AllocPoolWithQuotaZInit(v5, 2020897621LL);
+        if ( (v22 & 0xFFFFFFFFFFFF0000uLL) == 0 )
         {
-          v11 = v23;
+          v11 = v22;
         }
         *(_QWORD *)(*((_QWORD *)i + 1) + 40LL) = v11;
-        *((_QWORD *)i + 12) = v23;
-        if ( v23 )
+        *((_QWORD *)i + 12) = v22;
+        if ( v22 )
         {
 LABEL_36:
           if ( InitLookAsideRef<tagCLS>((__int64)i) )
@@ -115,37 +114,37 @@ LABEL_36:
             LockObjectAssignment((__int64)i + 32, (__int64)v2);
             *(_QWORD *)i = *(_QWORD *)(a1 + 64);
             *((_QWORD *)i + 8) = 0LL;
-            v18 = *(const void **)(a1 + 104);
+            v17 = *(const void **)(a1 + 104);
             *(_QWORD *)(a1 + 64) = i;
-            memmove(*v16, v18, v12 + 1);
-            v19 = *((_QWORD *)i + 12);
-            if ( (v19 & 0xFFFFFFFFFFFF0000uLL) != 0 )
+            memmove(*v15, v17, v12 + 1);
+            v18 = *((_QWORD *)i + 12);
+            if ( (v18 & 0xFFFFFFFFFFFF0000uLL) != 0 )
             {
-              memmove((void *)v19, *(const void **)(a1 + 96), v5);
+              memmove((void *)v18, *(const void **)(a1 + 96), v5);
             }
             *((_QWORD *)i + 11) = 0LL;
             *(_QWORD *)(*((_QWORD *)i + 1) + 56LL) = 0LL;
             *((_QWORD *)i + 14) = 0LL;
             *((_QWORD *)i + 10) = 0LL;
-            v24 = (char *)i + 80;
-            v25 = *(_QWORD **)(a1 + 80);
-            HMAssignmentLock((__int64)&v24, 0LL);
-            v20 = *(_QWORD **)(a1 + 112);
-            if ( v20 )
+            v23 = (char *)i + 80;
+            v24 = *(_QWORD **)(a1 + 80);
+            HMAssignmentLock((__int64)&v23, 0LL);
+            v19 = *(_QWORD **)(a1 + 112);
+            if ( v19 )
             {
-              v21 = *v20;
+              v20 = *v19;
             }
             else
             {
-              v21 = 0LL;
+              v20 = 0LL;
             }
-            *(_QWORD *)(*((_QWORD *)i + 1) + 56LL) = v21;
-            v25 = v20;
-            v24 = (char *)i + 112;
-            HMAssignmentLock((__int64)&v24, 0LL);
-            v25 = *(_QWORD **)(a1 + 88);
-            v24 = (char *)i + 88;
-            HMAssignmentLock((__int64)&v24, 0LL);
+            *(_QWORD *)(*((_QWORD *)i + 1) + 56LL) = v20;
+            v24 = v19;
+            v23 = (char *)i + 112;
+            HMAssignmentLock((__int64)&v23, 0LL);
+            v24 = *(_QWORD **)(a1 + 88);
+            v23 = (char *)i + 88;
+            HMAssignmentLock((__int64)&v23, 0LL);
             *((_QWORD *)i + 6) = 0LL;
             *((_DWORD *)i + 18) = 0;
 LABEL_21:
@@ -156,7 +155,7 @@ LABEL_21:
           }
           Win32FreePool(*((void **)i + 12));
         }
-        ClassFree((PVOID *)v2, (char *)*v16);
+        ClassFree((PVOID *)v2, (char *)*v15);
       }
       ClassFree((PVOID *)v2, (PVOID *)i);
     }

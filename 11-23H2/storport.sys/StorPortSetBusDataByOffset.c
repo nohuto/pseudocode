@@ -20,7 +20,7 @@ __int64 __fastcall StorPortSetBusDataByOffset(
   unsigned int v8; // r9d
   unsigned int v9; // r11d
 
-  Adapter = RaidpPortGetAdapter(a1, a2, a3, 0LL);
+  Adapter = RaidpPortGetAdapter(a1);
   if ( Adapter )
   {
     return (*((unsigned int (__fastcall **)(_QWORD, _QWORD, __int64, _QWORD, int))Adapter + 89))(

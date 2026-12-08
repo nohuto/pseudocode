@@ -198,7 +198,7 @@ LABEL_43:
     if ( v15 != IoFileObjectType )
     {
       if ( v15 == (POBJECT_TYPE *)IoDeviceObjectType
-        && SepAuditingEnabledForSubcategory(129, a3, a4, 129LL)
+        && SepAuditingEnabledForSubcategory(129, a3, a4)
         && SepIsRemovableStorageDevice(a1) )
       {
 LABEL_18:
@@ -209,7 +209,7 @@ LABEL_15:
       v16 = 119;
       goto LABEL_12;
     }
-    if ( SepAuditingEnabledForSubcategory(129, a3, a4, 129LL) && SepIsRemovableStorageDevice(*(_QWORD *)(a1 + 8)) )
+    if ( SepAuditingEnabledForSubcategory(129, a3, a4) && SepIsRemovableStorageDevice(*(_QWORD *)(a1 + 8)) )
     {
       goto LABEL_18;
     }

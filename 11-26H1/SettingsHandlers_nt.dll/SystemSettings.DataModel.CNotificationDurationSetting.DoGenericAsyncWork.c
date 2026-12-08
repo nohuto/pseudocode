@@ -87,11 +87,7 @@ void __fastcall SystemSettings::DataModel::CNotificationDurationSetting::DoGener
       &v16,
       *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v14,
       v8);
-    v9 = std::_Atomic_storage<unsigned int,4>::load(
-           (unsigned int *)this + 54,
-           5LL,
-           v16,
-           *(_QWORD *)(*(_QWORD *)v16 + 72LL));
+    v9 = std::_Atomic_storage<unsigned int,4>::load((unsigned int *)this + 54, 5LL);
     v12 = v11(v10, v9);
     if ( v12 < 0 )
     {

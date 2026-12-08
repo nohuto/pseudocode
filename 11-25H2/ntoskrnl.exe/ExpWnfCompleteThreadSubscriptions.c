@@ -38,7 +38,7 @@ __int64 __fastcall ExpWnfCompleteThreadSubscriptions(_QWORD *a1, __int64 *a2, __
     return 3221225485LL;
   }
   v8 = a1 + 10;
-  v9 = KeAbPreAcquire((__int64)(a1 + 10), 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)(a1 + 10), 0LL);
   if ( _InterlockedCompareExchange64(a1 + 10, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(a1 + 10, 0, v9, (__int64)(a1 + 10));
@@ -48,7 +48,7 @@ __int64 __fastcall ExpWnfCompleteThreadSubscriptions(_QWORD *a1, __int64 *a2, __
     *((_BYTE *)v9 + 10) = 1;
   }
   v10 = a1 + 13;
-  v11 = KeAbPreAcquire((__int64)(a1 + 13), 0LL, 0LL);
+  v11 = KeAbPreAcquire((__int64)(a1 + 13), 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 26, 0LL) )
   {

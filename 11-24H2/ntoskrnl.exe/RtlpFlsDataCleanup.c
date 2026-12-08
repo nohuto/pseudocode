@@ -60,7 +60,7 @@ void __fastcall RtlpFlsDataCleanup(__int64 a1, void **a2, char a3)
             {
               v15 = 0LL;
             }
-            v16 = KeAbPreAcquire((__int64)v15, 0LL, 0LL);
+            v16 = KeAbPreAcquire((__int64)v15, 0LL);
             if ( _InterlockedCompareExchange64(v15, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx(v15, 0, v16, (__int64)v15);
@@ -87,7 +87,7 @@ void __fastcall RtlpFlsDataCleanup(__int64 a1, void **a2, char a3)
               ExfReleasePushLockShared(v15);
             }
             KeAbPostRelease((ULONG_PTR)v15);
-            v17 = KeAbPreAcquire((__int64)v15, 0LL, 0LL);
+            v17 = KeAbPreAcquire((__int64)v15, 0LL);
             v18 = v17;
             if ( _interlockedbittestandset64((volatile signed __int32 *)v15, 0LL) )
             {

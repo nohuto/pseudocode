@@ -18,7 +18,7 @@ __int64 __fastcall winrt::impl::interface_list<IPinManagerInterop3,IObjectWithSi
   __int64 v6; // r8
   _QWORD **v7; // r9
 
-  if ( winrt::operator==(*a2, winrt::impl::guid_v<IPinManagerInterop3>, a1)
+  if ( winrt::operator==(*a2, winrt::impl::guid_v<IPinManagerInterop3>)
     || winrt::operator==(v2, winrt::impl::guid_v<IPinManagerInterop2>)
     || winrt::operator==(v4, winrt::impl::guid_v<IPinManagerInterop>) )
   {

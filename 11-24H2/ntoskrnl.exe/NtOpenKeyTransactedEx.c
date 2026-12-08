@@ -19,64 +19,61 @@ NTSTATUS NtOpenKeyTransactedEx(
         ULONG OpenOptions,
         HANDLE TransactionHandle)
 {
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
   KPROCESSOR_MODE PreviousMode; // r9
-  NTSTATUS v13; // eax
-  __int64 v14; // rbx
-  NTSTATUS v15; // edi
-  KPROCESSOR_MODE v16; // r9
-  NTSTATUS v17; // eax
+  NTSTATUS v10; // eax
+  __int64 v11; // rbx
+  NTSTATUS v12; // edi
+  KPROCESSOR_MODE v13; // r9
+  NTSTATUS v14; // eax
   PVOID Object; // [rsp+30h] [rbp-38h] BYREF
-  __int128 v20; // [rsp+38h] [rbp-30h] BYREF
-  __int64 v21; // [rsp+48h] [rbp-20h]
+  __int128 v17; // [rsp+38h] [rbp-30h] BYREF
+  __int64 v18; // [rsp+48h] [rbp-20h]
 
-  v20 = 0LL;
-  v21 = 0LL;
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v20);
-  if ( !(unsigned __int8)CmpAcquireShutdownRundown(v10, v9, v11) )
+  v17 = 0LL;
+  v18 = 0LL;
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v17);
+  if ( !CmpAcquireShutdownRundown() )
   {
-    v15 = STATUS_TOO_LATE;
+    v12 = STATUS_TOO_LATE;
     goto LABEL_8;
   }
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   Object = 0LL;
-  v13 = ObReferenceObjectByHandle(TransactionHandle, 4u, CmRegistryTransactionType, PreviousMode, &Object, 0LL);
-  v14 = (__int64)Object;
-  v15 = v13;
-  if ( v13 != STATUS_OBJECT_TYPE_MISMATCH )
+  v10 = ObReferenceObjectByHandle(TransactionHandle, 4u, CmRegistryTransactionType, PreviousMode, &Object, 0LL);
+  v11 = (__int64)Object;
+  v12 = v10;
+  if ( v10 != STATUS_OBJECT_TYPE_MISMATCH )
   {
-    if ( v13 < 0 )
+    if ( v10 < 0 )
     {
       goto LABEL_5;
     }
-    v14 = (unsigned __int64)Object | 1;
+    v11 = (unsigned __int64)Object | 1;
     goto LABEL_4;
   }
-  v16 = KeGetCurrentThread()->PreviousMode;
+  v13 = KeGetCurrentThread()->PreviousMode;
   Object = 0LL;
-  v17 = ObReferenceObjectByHandle(TransactionHandle, 4u, (POBJECT_TYPE)TmTransactionObjectType, v16, &Object, 0LL);
-  v14 = (__int64)Object;
-  v15 = v17;
-  if ( v17 >= 0 )
+  v14 = ObReferenceObjectByHandle(TransactionHandle, 4u, (POBJECT_TYPE)TmTransactionObjectType, v13, &Object, 0LL);
+  v11 = (__int64)Object;
+  v12 = v14;
+  if ( v14 >= 0 )
   {
 LABEL_4:
-    v15 = CmOpenKey(
+    v12 = CmOpenKey(
             (unsigned __int64)KeyHandle,
             DesiredAccess,
             (__int64)ObjectAttributes,
             OpenOptions,
-            v14,
+            v11,
             KeGetCurrentThread()->PreviousMode);
   }
 LABEL_5:
-  if ( v14 )
+  if ( v11 )
   {
-    CmpTransDereferenceTransaction(v14);
+    CmpTransDereferenceTransaction(v11);
   }
   CmpReleaseShutdownRundown();
 LABEL_8:
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v20);
-  return v15;
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v17);
+  return v12;
 }

@@ -17,17 +17,16 @@ ULONG NtUserGetClassName(HWND WindowHandle, BOOL RealClassName, PUNICODE_STRING 
   __int64 v8; // rbx
   ULONG AtomName; // edi
   volatile void *ULong64FromUser; // r14
-  int v11; // edx
-  __int64 v12; // r8
-  __int64 v13; // rcx
-  unsigned __int16 v14; // si
-  int v15; // ebx
-  unsigned int v16; // ebx
-  __int64 v17; // rbx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  unsigned __int16 v13; // si
+  int v14; // ebx
+  unsigned int v15; // ebx
+  __int64 v16; // rbx
   int ULongFromUser; // [rsp+40h] [rbp-38h]
-  __int64 v20; // [rsp+98h] [rbp+20h] BYREF
+  __int64 v19; // [rsp+98h] [rbp+20h] BYREF
 
-  EnterLeaveCritShared::EnterLeaveCritShared(&v20, 1LL);
+  EnterLeaveCritShared::EnterLeaveCritShared(&v19, 1LL);
   v8 = ValidateHwnd((__int64)WindowHandle);
   AtomName = 0;
   if ( v8 )
@@ -35,31 +34,31 @@ ULONG NtUserGetClassName(HWND WindowHandle, BOOL RealClassName, PUNICODE_STRING 
     ULongFromUser = RtlReadULongFromUser((unsigned int *)&ClassName->Length);
     ULong64FromUser = (volatile void *)RtlReadULong64FromUser(&ClassName->Buffer);
     ProbeForWrite(ULong64FromUser, HIWORD(ULongFromUser), 2u);
-    v13 = *(_QWORD *)(*(_QWORD *)(v8 + 136) + 8LL);
-    v14 = *(_WORD *)(v13 + 2);
+    v12 = *(_QWORD *)(*(_QWORD *)(v8 + 136) + 8LL);
+    v13 = *(_WORD *)(v12 + 2);
     if ( RealClassName )
     {
-      v15 = *(_WORD *)(*(_QWORD *)(v8 + 40) + 42LL) & 0x2FFF;
-      if ( v15 )
+      v14 = *(_WORD *)(*(_QWORD *)(v8 + 40) + 42LL) & 0x2FFF;
+      if ( v14 )
       {
-        if ( v15 == 694 )
+        if ( v14 == 694 )
         {
-          LODWORD(v20) = 0x20000;
+          LODWORD(v19) = 0x20000;
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 9824);
         }
-        v16 = v15 - 666;
-        if ( v16 < 0x1F )
+        v15 = v14 - 666;
+        if ( v15 < 0x1F )
         {
           _mm_lfence();
-          v17 = byte_14036E670[v16];
-          if ( (_BYTE)v17 != 25 && (_BYTE)v17 != 22 )
+          v16 = byte_14036E670[v15];
+          if ( (_BYTE)v16 != 25 && (_BYTE)v16 != 22 )
           {
-            v14 = *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v13, v11, v12) + 21040) + 2 * v17 + 868);
+            v13 = *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v12, v11) + 21040) + 2 * v16 + 868);
           }
         }
       }
     }
-    AtomName = UserGetAtomName(v14, (__int64)ULong64FromUser, HIWORD(ULongFromUser) >> 1);
+    AtomName = UserGetAtomName(v13, (__int64)ULong64FromUser, HIWORD(ULongFromUser) >> 1);
   }
   UserSessionSwitchLeaveCrit(v7, v6);
   return AtomName;

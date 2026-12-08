@@ -218,7 +218,7 @@ LABEL_13:
     if ( *(_QWORD *)(BugCheckParameter1 + 1400) )
     {
       PspLockProcessExclusive(*(_QWORD *)(BugCheckParameter1 + 544), (__int64)CurrentThread);
-      v9 = KeAbPreAcquire((__int64)(v7 + 188), 0LL, 0LL);
+      v9 = KeAbPreAcquire((__int64)(v7 + 188), 0LL);
       v10 = v9;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v7 + 376, 0LL) )
       {

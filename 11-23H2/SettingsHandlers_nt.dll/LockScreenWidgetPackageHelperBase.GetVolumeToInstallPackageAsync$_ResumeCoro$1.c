@@ -58,10 +58,9 @@ void __fastcall LockScreenWidgetPackageHelperBase::GetVolumeToInstallPackageAsyn
   __int64 v18; // rcx
   __int64 *v19; // rax
   _QWORD *v20; // rdx
-  __int64 v21; // rcx
-  __int64 *v22; // rax
-  __int64 v23; // rbx
-  __int64 v24; // rdx
+  __int64 *v21; // rax
+  __int64 v22; // rbx
+  __int64 v23; // rdx
   _BYTE pExceptionObject[232]; // [rsp+40h] [rbp-E8h] BYREF
 
   v2 = (__int16 *)(a1 + 8);
@@ -91,7 +90,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::GetVolumeToInstallPackageAsyn
              a1 + 56,
              (__int64)v4);
       *(_QWORD *)(a1 + 352) = v5;
-      if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v5) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         goto LABEL_6;
       }
@@ -187,7 +186,7 @@ LABEL_6:
            v13,
            (__int64)v15);
     *(_QWORD *)(a1 + 368) = v5;
-    if ( !(unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v5) )
+    if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
     {
       break;
     }
@@ -260,7 +259,7 @@ LABEL_17:
           a1 + 280,
           (__int64)v20,
           (_QWORD *)((a1 - 40) & -(__int64)(*(_BYTE *)(a1 - 19) != 0)));
-        if ( !(unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v21) )
+        if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           *v2 = 8;
           winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *>::promise_type>(
@@ -269,11 +268,11 @@ LABEL_17:
           return;
         }
 LABEL_27:
-        v22 = (__int64 *)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>>::await_resume(
+        v21 = (__int64 *)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>>::await_resume(
                            a1 + 280,
                            (winrt *)(a1 + 312));
         v9 = (__int64 *)(a1 + 24);
-        winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), v22);
+        winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(a1 + 24), v21);
         winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 312));
         winrt::enable_await_cancellation::~enable_await_cancellation((volatile __int64 **)(a1 + 280));
         winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 272));
@@ -288,20 +287,20 @@ LABEL_28:
       winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 88));
       v8 = (__int64 *)(a1 + 32);
 LABEL_30:
-      v23 = *(_QWORD *)(a1 + 336);
-      winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(v23 + 96), v9);
+      v22 = *(_QWORD *)(a1 + 336);
+      winrt::Windows::Foundation::IUnknown::operator=((__int64 *)(v22 + 96), v9);
       winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(v8);
       winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>(v9);
       winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 16));
       if ( winrt_suspend_handler )
       {
-        winrt_suspend_handler(v23);
+        winrt_suspend_handler(v22);
       }
-      *(_QWORD *)(a1 + 320) = v23;
+      *(_QWORD *)(a1 + 320) = v22;
       *v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>,LockScreenWidgetPackageHelperBase *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>,void>::final_suspend_awaiter::await_suspend(
               (__int64 *)(a1 + 320),
-              v24) )
+              v23) )
       {
 LABEL_33:
         std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Management::Deployment::PackageVolume>,LockScreenWidgetPackageHelperBase *>::promise_type::~promise_type(a1 - 112);

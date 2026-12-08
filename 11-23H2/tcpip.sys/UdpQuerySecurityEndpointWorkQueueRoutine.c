@@ -13,8 +13,6 @@ void __fastcall UdpQuerySecurityEndpointWorkQueueRoutine(PVOID *P)
   PVOID *v3; // rsi
   char *v4; // rbx
   __int64 v5; // rcx
-  __int64 v6; // rdx
-  __int64 v7; // r8
 
   do
   {
@@ -44,7 +42,7 @@ void __fastcall UdpQuerySecurityEndpointWorkQueueRoutine(PVOID *P)
       else
       {
         *((_QWORD *)v4 + 25) = 0LL;
-        UdpCleanupEndpointWorkQueueRoutine((_QWORD *)v4 + 25, v6, v7);
+        UdpCleanupEndpointWorkQueueRoutine((_QWORD *)v4 + 25);
       }
     }
     ExFreePoolWithTag(v3, 'WEdU');

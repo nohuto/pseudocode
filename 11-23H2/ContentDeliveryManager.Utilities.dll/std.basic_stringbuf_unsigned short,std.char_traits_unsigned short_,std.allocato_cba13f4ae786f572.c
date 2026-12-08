@@ -106,7 +106,7 @@ LABEL_16:
   if ( v16 )
   {
     v17 = v16 + v15;
-    v18 = std::_Allocate<unsigned short>(v16 + v15, 0LL);
+    v18 = std::_Allocate<unsigned short>(v16 + v15);
     v19 = (__int64)v18;
     v20 = **v14;
     if ( v15 )

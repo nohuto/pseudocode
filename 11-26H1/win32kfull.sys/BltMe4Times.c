@@ -15,82 +15,78 @@ void __fastcall BltMe4Times(int a1, int a2, int a3, HDC a4, struct tagCURSOR *a5
   int v9; // r14d
   __int64 v10; // rdx
   __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  HDC v14; // r13
-  HBRUSH v15; // rsi
+  HDC v12; // r13
+  HBRUSH v13; // rsi
   __int16 *OemBitmapInfoForCurrentThread; // rax
-  signed int v17; // r12d
-  LONG v18; // edi
-  LONG v19; // ebx
-  LONG v20; // ecx
-  int v21; // edi
-  unsigned int v22; // esi
-  __int64 v23; // rbx
-  __int64 v24; // rdx
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  __int64 v28; // rcx
-  int v29; // [rsp+50h] [rbp-58h]
-  __int64 v30; // [rsp+58h] [rbp-50h]
-  RECT v31; // [rsp+60h] [rbp-48h] BYREF
-  int v32; // [rsp+B0h] [rbp+8h]
-  unsigned int v35; // [rsp+D8h] [rbp+30h]
+  signed int v15; // r12d
+  LONG v16; // edi
+  LONG v17; // ebx
+  LONG v18; // ecx
+  int v19; // edi
+  int v20; // esi
+  __int64 v21; // rbx
+  __int64 v22; // rdx
+  __int64 v23; // rcx
+  __int64 v24; // rcx
+  int v25; // [rsp+50h] [rbp-58h]
+  __int64 v26; // [rsp+58h] [rbp-50h]
+  RECT v27; // [rsp+60h] [rbp-48h] BYREF
+  int v28; // [rsp+B0h] [rbp+8h]
+  unsigned int v31; // [rsp+D8h] [rbp+30h]
 
-  v32 = a1;
+  v28 = a1;
   v6 = a1;
   v9 = 1;
-  v14 = (HDC)PrepareHDCBITSBitmap(0LL);
-  if ( v14 )
+  v12 = (HDC)PrepareHDCBITSBitmap(0LL);
+  if ( v12 )
   {
-    v35 = a6 & 0x10;
-    if ( v35 )
+    v31 = a6 & 0x10;
+    if ( v31 )
     {
-      v15 = *(HBRUSH *)(*(_QWORD *)(W32GetUserSessionState(v11, v10, v12, v13) + 21040) + 4856LL);
+      v13 = *(HBRUSH *)(*(_QWORD *)(W32GetUserSessionState(v11, v10) + 21040) + 4856LL);
     }
     else
     {
-      v15 = *(HBRUSH *)(*(_QWORD *)(W32GetUserSessionState(v11, v10, v12, v13) + 21040) + 4712LL);
+      v13 = *(HBRUSH *)(*(_QWORD *)(W32GetUserSessionState(v11, v10) + 21040) + 4712LL);
     }
-    v30 = 2LL;
-    v29 = (a2 - a3) / 2;
+    v26 = 2LL;
+    v25 = (a2 - a3) / 2;
     do
     {
       OemBitmapInfoForCurrentThread = (__int16 *)GetOemBitmapInfoForCurrentThread(v6);
-      v17 = 8913094;
-      v18 = *OemBitmapInfoForCurrentThread;
-      v19 = OemBitmapInfoForCurrentThread[1];
-      v20 = v18 + OemBitmapInfoForCurrentThread[2];
+      v15 = 8913094;
+      v16 = *OemBitmapInfoForCurrentThread;
+      v17 = OemBitmapInfoForCurrentThread[1];
+      v18 = v16 + OemBitmapInfoForCurrentThread[2];
       LODWORD(OemBitmapInfoForCurrentThread) = OemBitmapInfoForCurrentThread[3];
-      v31.right = v20;
-      v31.left = v18;
-      v31.top = v19;
-      v31.bottom = v19 + (_DWORD)OemBitmapInfoForCurrentThread;
-      FillRect(v14, &v31, v15);
-      v21 = v29 + v18;
-      v22 = v29 + v19;
-      v23 = 2LL;
+      v27.right = v18;
+      v27.left = v16;
+      v27.top = v17;
+      v27.bottom = v17 + (_DWORD)OemBitmapInfoForCurrentThread;
+      FillRect(v12, &v27, v13);
+      v19 = v25 + v16;
+      v20 = v25 + v17;
+      v21 = 2LL;
       do
       {
-        BltIcon((__int64)v14, v21 + 1, v22, a3, a3, a4, (__int64)a5, (v9 ^ 1) + 1, v17);
+        BltIcon((__int64)v12, v19 + 1, v20, a3, a3, a4, (__int64)a5, (v9 ^ 1) + 1, v15);
         v9 ^= 1u;
-        v17 = 6684742;
-        --v23;
+        v15 = 6684742;
+        --v21;
       }
-      while ( v23 );
-      v6 = ++v32;
-      v28 = *(_QWORD *)(W32GetUserSessionState(v25, v24, v26, v27) + 21040);
-      if ( v35 )
+      while ( v21 );
+      v6 = ++v28;
+      v24 = *(_QWORD *)(W32GetUserSessionState(v23, v22) + 21040);
+      if ( v31 )
       {
-        v15 = *(HBRUSH *)(v28 + 4816);
+        v13 = *(HBRUSH *)(v24 + 4816);
       }
       else
       {
-        v15 = *(HBRUSH *)(v28 + 4720);
+        v13 = *(HBRUSH *)(v24 + 4720);
       }
-      --v30;
+      --v26;
     }
-    while ( v30 );
+    while ( v26 );
   }
 }

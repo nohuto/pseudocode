@@ -33,10 +33,10 @@ __int64 __fastcall GetHmodTableIndexLocked(__int64 a1, __int64 a2)
   __int64 v24; // rdx
   __int64 v25; // rcx
   __int64 v26; // rax
-  PERESOURCE v27; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v27; // [rsp+48h] [rbp+10h] BYREF
 
-  v27 = *(PERESOURCE *)(W32GetUserSessionState(a1, a2) + 43544);
-  LockRefactorStagingAssertOwned(&v27);
+  v27 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 43544);
+  LockRefactorStagingAssertOwned((PERESOURCE *)&v27, v27);
   UserSessionState = W32GetUserSessionState(v4, v3);
   v8 = UserAddAtomToAtomTableEx(*(_QWORD *)(UserSessionState + 42584), a1, 0LL, 2LL);
   if ( !v8 )

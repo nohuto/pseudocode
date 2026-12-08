@@ -31,7 +31,7 @@ BOOLEAN __stdcall KeSetTimerEx(PKTIMER Timer, LARGE_INTEGER DueTime, LONG Period
 
   v19 = Period;
   v18 = 0;
-  v7 = KiObjTrkTimerPend((__int64)Timer);
+  v7 = KiObjTrkTimerPend();
   v8 = KiWaitNever;
   v9 = v7;
   v10 = (_KDPC *)(KiWaitNever ^ __ROR8__(

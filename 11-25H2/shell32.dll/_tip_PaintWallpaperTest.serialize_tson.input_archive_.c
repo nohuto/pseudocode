@@ -21,7 +21,7 @@ __int64 *__fastcall _tip_PaintWallpaperTest::serialize<tson::input_archive>(__in
   if ( tson::input_archive::search((tson::input_archive *)a2) )
   {
     LOBYTE(v4) = 15;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v4, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v4);
     tson::read_buffer::consume_n(*(tson::read_buffer **)a2, (void *)(a1 + 16), 4uLL);
   }
   else

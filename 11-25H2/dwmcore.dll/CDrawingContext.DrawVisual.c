@@ -45,7 +45,7 @@ __int64 __fastcall CDrawingContext::DrawVisual(CDrawingContext *this, struct CVi
   else
   {
     v11 = 0;
-    CVisual::GetRootTransform(a2, (struct CMILMatrix *)v10, 0, 0LL);
+    CVisual::GetRootTransform(a2, (struct CMILMatrix *)v10, 0, 0);
     TopByReference = (__m128 *)CMatrixStack::GetTopByReference((CDrawingContext *)((char *)this + 272));
     CMILMatrix::Multiply(v10, TopByReference);
     v7 = v13;

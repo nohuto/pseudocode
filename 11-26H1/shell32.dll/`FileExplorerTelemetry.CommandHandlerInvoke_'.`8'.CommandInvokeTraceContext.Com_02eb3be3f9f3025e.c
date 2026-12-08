@@ -18,7 +18,7 @@ __int64 __fastcall `FileExplorerTelemetry::CommandHandlerInvoke_'::`8'::CommandI
   __int64 v5; // r9
   __int64 result; // rax
 
-  wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(a1, a2, a2, a1);
+  wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(a1, a2);
   wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
     (_QWORD *)(v3 + 8),
     (__int64 *)(v2 + 8));

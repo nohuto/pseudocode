@@ -20,22 +20,20 @@ __int64 __fastcall SystemSettings::DataModel::ExecuteAdminComObject(
         const struct _GUID *a4,
         const struct _GUID *a5)
 {
-  const struct _GUID *v6; // r14
   int RunningObjectTable; // ebx
-  LPRUNNINGOBJECTTABLE v8; // rbx
+  LPRUNNINGOBJECTTABLE v7; // rbx
   HRESULT (__cdecl *GetObjectW)(IRunningObjectTable *, IMoniker *, IUnknown **); // rdi
-  HINSTANCE *v10; // rdx
+  HINSTANCE *v9; // rdx
   signed int LastError; // eax
-  int v12; // esi
-  LPRUNNINGOBJECTTABLE v14; // rbx
-  HRESULT (__cdecl *v15)(IRunningObjectTable *, IMoniker *, IUnknown **); // rdi
+  int v11; // esi
+  LPRUNNINGOBJECTTABLE v13; // rbx
+  HRESULT (__cdecl *v14)(IRunningObjectTable *, IMoniker *, IUnknown **); // rdi
   SHELLEXECUTEINFOW pExecInfo; // [rsp+28h] [rbp-41h] BYREF
   LPRUNNINGOBJECTTABLE pprot; // [rsp+D0h] [rbp+67h] BYREF
   LPMONIKER ppmk; // [rsp+D8h] [rbp+6Fh] BYREF
-  const struct _GUID *v20; // [rsp+E0h] [rbp+77h] BYREF
+  const struct _GUID *v19; // [rsp+E0h] [rbp+77h] BYREF
 
-  v20 = a4;
-  v6 = a5;
+  v19 = a4;
   *(_QWORD *)&a5->Data1 = 0LL;
   pprot = 0LL;
   ppmk = 0LL;
@@ -47,22 +45,19 @@ __int64 __fastcall SystemSettings::DataModel::ExecuteAdminComObject(
     RunningObjectTable = CreateClassMoniker(&GUID_e0ba3bf5_25ef_459f_9ee0_855fd3666692, &ppmk);
     if ( RunningObjectTable >= 0 )
     {
-      v20 = 0LL;
-      v8 = pprot;
+      v19 = 0LL;
+      v7 = pprot;
       GetObjectW = pprot->lpVtbl->GetObjectW;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
       RunningObjectTable = ((__int64 (__fastcall *)(LPRUNNINGOBJECTTABLE, LPMONIKER, const struct _GUID **))GetObjectW)(
-                             v8,
+                             v7,
                              ppmk,
-                             &v20);
+                             &v19);
       if ( RunningObjectTable >= 0 )
       {
-        RunningObjectTable = Microsoft::WRL::ComPtr<IUnknown>::CopyTo(
-                               &v20,
-                               (__int64)&GUID_6c69a927_921c_4d37_a8cb_9f1d8dbdbab2,
-                               (__int64)v6);
+        RunningObjectTable = Microsoft::WRL::ComPtr<IUnknown>::CopyTo(&v19);
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
     }
   }
   if ( RunningObjectTable != -2147221021 )
@@ -81,7 +76,7 @@ __int64 __fastcall SystemSettings::DataModel::ExecuteAdminComObject(
     pExecInfo.fMask = 1792;
     RunningObjectTable = SystemSettings::AdminLauncher::Client::DoShellExecute(
                            (SystemSettings::AdminLauncher::Client *)&pExecInfo,
-                           v10);
+                           v9);
     goto LABEL_13;
   }
   if ( !ShellExecuteExW(&pExecInfo) )
@@ -101,28 +96,25 @@ LABEL_13:
   }
   RunningObjectTable = 0;
 LABEL_14:
-  v12 = 12000;
-  while ( v12-- )
+  v11 = 12000;
+  while ( v11-- )
   {
-    v20 = 0LL;
-    v14 = pprot;
-    v15 = pprot->lpVtbl->GetObjectW;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
-    RunningObjectTable = ((__int64 (__fastcall *)(LPRUNNINGOBJECTTABLE, LPMONIKER, const struct _GUID **))v15)(
-                           v14,
+    v19 = 0LL;
+    v13 = pprot;
+    v14 = pprot->lpVtbl->GetObjectW;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+    RunningObjectTable = ((__int64 (__fastcall *)(LPRUNNINGOBJECTTABLE, LPMONIKER, const struct _GUID **))v14)(
+                           v13,
                            ppmk,
-                           &v20);
+                           &v19);
     if ( RunningObjectTable >= 0 )
     {
-      RunningObjectTable = Microsoft::WRL::ComPtr<IUnknown>::CopyTo(
-                             &v20,
-                             (__int64)&GUID_6c69a927_921c_4d37_a8cb_9f1d8dbdbab2,
-                             (__int64)v6);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
+      RunningObjectTable = Microsoft::WRL::ComPtr<IUnknown>::CopyTo(&v19);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
       break;
     }
     Sleep(0xAu);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
   }
 LABEL_19:
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppmk);

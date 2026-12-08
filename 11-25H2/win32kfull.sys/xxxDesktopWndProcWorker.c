@@ -108,7 +108,7 @@ LABEL_48:
           }
           break;
         case 0x401u:
-          if ( !IsRemoteConnection()
+          if ( !IsRemoteConnection(v9, v8)
             && *(_DWORD *)(W32GetUserSessionState(v28, v27) + 17320)
             && !*(_QWORD *)(W32GetUserSessionState(v30, v29) + 17328) )
           {

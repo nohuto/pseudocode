@@ -15,22 +15,18 @@ winrt *__fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncO
 {
   signed int v4; // edx
   enum AsyncStatus v5; // edx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  unsigned int v9; // [rsp+28h] [rbp-20h] BYREF
-  __int128 v10; // [rsp+30h] [rbp-18h]
-  winrt *v11; // [rsp+58h] [rbp+10h] BYREF
+  unsigned int v7; // [rsp+28h] [rbp-20h] BYREF
+  __int128 v8; // [rsp+30h] [rbp-18h]
+  winrt *v9; // [rsp+58h] [rbp+10h] BYREF
 
-  v11 = a2;
-  v9 = 0;
+  v9 = a2;
+  v7 = 0;
   v4 = *(_DWORD *)(a1 + 20);
-  v10 = 0LL;
-  winrt::check_hresult((signed int *)&v11, v4, &v9);
+  v8 = 0LL;
+  winrt::check_hresult((signed int *)&v9, v4, &v7);
   winrt::impl::check_status_canceled((winrt::impl *)*(unsigned int *)(a1 + 16), v5);
   winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::System::LaunchUriResult>,winrt::Windows::System::LaunchUriResult>::GetResults(
     *(__int64 **)(a1 + 8),
-    a2,
-    v6,
-    v7);
+    a2);
   return a2;
 }

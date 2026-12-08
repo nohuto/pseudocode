@@ -26,7 +26,7 @@ void __fastcall ViTargetTrackContiguousMemory(unsigned __int64 a1, __int64 a2, _
 
   v14 = 0LL;
   v15 = 0LL;
-  if ( ViTargetUpdateTreeAllowed(a1) )
+  if ( ViTargetUpdateTreeAllowed() )
   {
     Pool2 = (__int64 *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x28uLL, 'aCfV');
     v7 = Pool2;

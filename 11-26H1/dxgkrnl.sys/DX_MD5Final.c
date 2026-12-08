@@ -44,7 +44,7 @@ void __fastcall DX_MD5Final(struct MD5_CTX *a1)
     v5 = (unsigned int)(v5 + 4);
     v14[i] = v7 | ((*((unsigned __int8 *)a1 + v8 + 24) | v9) << 8);
   }
-  TransformMD5((int *)a1 + 2, v14, v5);
+  TransformMD5((int *)a1 + 2, v14);
   v10 = 0LL;
   for ( j = 0LL; j != 4; ++j )
   {

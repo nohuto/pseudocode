@@ -90,7 +90,7 @@ BOOLEAN __fastcall PciEtwLogLinkStatus(__int64 a1, __int64 a2)
         v5 = a1;
         if ( v9 )
         {
-          ExpressDetermineSlotNumber(v9, (_DWORD *)v22 + 1, a1, 1114202960LL);
+          ExpressDetermineSlotNumber(v9, (_DWORD *)v22 + 1);
         }
         break;
       case 0x42696350:

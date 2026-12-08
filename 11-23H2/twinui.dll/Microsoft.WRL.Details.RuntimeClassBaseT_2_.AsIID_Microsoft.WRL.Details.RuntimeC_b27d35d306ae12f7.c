@@ -22,13 +22,13 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( *v6 == -62389853
       && v6[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
       && v6[2] == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
       && v6[3] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4]
-      || InlineIsEqualGUID(v4, &GUID_24677459_c19e_43f9_8ea8_984d017abafa, v5 + 24) )
+      || InlineIsEqualGUID(v4, &GUID_24677459_c19e_43f9_8ea8_984d017abafa) )
     {
       *a3 = v5;
       CanCastTo = 0;
@@ -37,8 +37,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveApplicationNotification>::CanCastTo(
                     v5 + 8,
-                    v7,
-                    (__int64)a3);
+                    v7);
       if ( CanCastTo < 0 )
       {
         return (unsigned int)CanCastTo;

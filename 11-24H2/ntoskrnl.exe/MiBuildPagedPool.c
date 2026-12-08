@@ -17,7 +17,7 @@ __int64 MiBuildPagedPool()
   unsigned __int64 v4; // rbx
 
   v0 = qword_140E38C50;
-  if ( !(unsigned int)MiInitializeDynamicRegion(5, qword_140E38C48, qword_140E38C50) )
+  if ( !(unsigned int)MiInitializeDynamicRegion(5) )
   {
     return 0LL;
   }

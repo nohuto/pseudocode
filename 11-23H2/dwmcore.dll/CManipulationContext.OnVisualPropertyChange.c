@@ -68,7 +68,7 @@ void __fastcall CManipulationContext::OnVisualPropertyChange(struct CVisual *a1,
         v11 = *((_QWORD *)v8 + 13);
         if ( v11 )
         {
-          InputQueueType = CInputSinkStruct::GetInputQueueType(v11, 5, 0LL);
+          InputQueueType = CInputSinkStruct::GetInputQueueType(v11, 5);
         }
         lambda_9a9771997357178f95a5eaf72b6b0000_::operator()(v19, (__int64 *)&v20, InputQueueType);
         v12 = 0;
@@ -82,14 +82,14 @@ void __fastcall CManipulationContext::OnVisualPropertyChange(struct CVisual *a1,
         v15 = *((_QWORD *)v23 + 13);
         if ( v15 )
         {
-          v14 = CInputSinkStruct::GetInputQueueType(v15, 4, 0LL);
+          v14 = CInputSinkStruct::GetInputQueueType(v15, 4);
         }
         lambda_9a9771997357178f95a5eaf72b6b0000_::operator()(v19, (__int64 *)&v21 + 1, v14);
         v16 = 0;
         v17 = *((_QWORD *)v23 + 13);
         if ( v17 )
         {
-          v16 = CInputSinkStruct::GetInputQueueType(v17, 2, 0LL);
+          v16 = CInputSinkStruct::GetInputQueueType(v17, 2);
         }
         lambda_9a9771997357178f95a5eaf72b6b0000_::operator()(v19, (__int64 *)&v21, v16);
         v9 = v22;

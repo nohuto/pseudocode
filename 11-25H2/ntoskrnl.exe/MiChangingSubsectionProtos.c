@@ -88,7 +88,7 @@ __int64 __fastcall MiChangingSubsectionProtos(__int64 *BugCheckParameter2, char 
         v15 = v13;
         if ( (*(_DWORD *)(v13 + 8) & 0x40) == 0 )
         {
-          v16 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+          v16 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
           v14 = (ULONG_PTR)v16;
           v13 = v15;
           if ( v16 )
@@ -124,7 +124,7 @@ __int64 __fastcall MiChangingSubsectionProtos(__int64 *BugCheckParameter2, char 
     }
     if ( !v13 )
     {
-      v19 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+      v19 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
       if ( v19 )
       {
         *((_BYTE *)v19 + 10) = 1;
@@ -135,7 +135,7 @@ __int64 __fastcall MiChangingSubsectionProtos(__int64 *BugCheckParameter2, char 
     KeWaitForGate(a3 + 16, 18LL);
     if ( v14 )
     {
-      KeAbPreAcquire((__int64)BugCheckParameter2, v14, 0LL);
+      KeAbPreAcquire((__int64)BugCheckParameter2, v14);
       KeAbPostReleaseEx((ULONG_PTR)BugCheckParameter2, v14);
     }
     v5 = v22;

@@ -41,7 +41,7 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   GUID *StartContext; // r13
   NTSTATUS v11; // ecx
   unsigned int v12; // r10d
-  __int64 FileObject; // r9
+  PFILE_OBJECT FileObject; // r9
   __int64 v14; // rcx
   __int64 v15; // rdi
   __int64 p_Flags; // r14
@@ -122,34 +122,33 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   __int64 v92; // r9
   unsigned int v93; // ebx
   __int64 v94; // rax
-  unsigned __int16 v95; // cx
-  __int64 v96; // r8
-  unsigned __int16 v97; // dx
-  bool v98; // cf
+  unsigned __int16 v95; // r8
+  unsigned __int16 v96; // dx
+  bool v97; // cf
   int Status; // eax
-  signed int v100; // r13d
-  char v101; // al
-  _QWORD *v102; // r8
+  signed int v99; // r13d
+  char v100; // al
+  _QWORD *v101; // r8
   int inserted; // eax
-  GUID *v104; // rcx
-  GUID *v105; // r9
-  char v106; // al
-  _QWORD *v107; // r8
-  int v108; // eax
+  GUID *v103; // rcx
+  GUID *v104; // r9
+  char v105; // al
+  _QWORD *v106; // r8
+  int v107; // eax
   PCLIENT_ID ClientId; // [rsp+20h] [rbp-E0h]
-  char v110; // [rsp+40h] [rbp-C0h]
-  bool v111; // [rsp+41h] [rbp-BFh]
-  GUID *v112; // [rsp+48h] [rbp-B8h] BYREF
+  char v109; // [rsp+40h] [rbp-C0h]
+  bool v110; // [rsp+41h] [rbp-BFh]
+  GUID *v111; // [rsp+48h] [rbp-B8h] BYREF
   HANDLE ThreadHandle; // [rsp+50h] [rbp-B0h] BYREF
-  GUID *v114; // [rsp+58h] [rbp-A8h]
-  __int64 v115; // [rsp+60h] [rbp-A0h] BYREF
-  __int64 v116; // [rsp+68h] [rbp-98h]
-  __int64 v117; // [rsp+70h] [rbp-90h]
+  GUID *v113; // [rsp+58h] [rbp-A8h]
+  __int64 v114; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v115; // [rsp+68h] [rbp-98h]
+  __int64 v116; // [rsp+70h] [rbp-90h]
   PERESOURCE Resource; // [rsp+78h] [rbp-88h]
   ERESOURCE_THREAD ResourceThreadId; // [rsp+80h] [rbp-80h]
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+88h] [rbp-78h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+B8h] [rbp-48h] BYREF
-  _KLOCK_QUEUE_HANDLE v122; // [rsp+D0h] [rbp-30h] BYREF
+  _KLOCK_QUEUE_HANDLE v121; // [rsp+D0h] [rbp-30h] BYREF
   _MDL TargetMdl[4]; // [rsp+F0h] [rbp-10h] BYREF
 
   v3 = a1 + 384;
@@ -160,11 +159,11 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
   v8 = 0;
   ResourceThreadId = *(_QWORD *)(a3 + 48);
   StartContext = 0LL;
-  v117 = v3;
-  v114 = 0LL;
-  v112 = 0LL;
-  v110 = 1;
-  v111 = 0;
+  v116 = v3;
+  v113 = 0LL;
+  v111 = 0LL;
+  v109 = 1;
+  v110 = 0;
   if ( v6 )
   {
     v8 = 1;
@@ -173,21 +172,21 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
       Status = a2->IoStatus.Status;
       if ( Status >= 0 && (unsigned int)(Status - 1073741834) > 1 )
       {
-        v100 = NtfsCopyAlignedMdlDataForRead(v6);
-        if ( v100 < 0 )
+        v99 = NtfsCopyAlignedMdlDataForRead(v6);
+        if ( v99 < 0 )
         {
           if ( NtfsStatusDebugFlags
-            && (unsigned int)v100 < 0xFFFFFFED
-            && v100 != -1073741802
-            && v100 != -1073741807
-            && (unsigned int)(v100 + 2147483643) > 1
-            && v100 != -1073741608 )
+            && (unsigned int)v99 < 0xFFFFFFED
+            && v99 != -1073741802
+            && v99 != -1073741807
+            && (unsigned int)(v99 + 2147483643) > 1
+            && v99 != -1073741608 )
           {
-            NtfsStatusTraceAndDebugInternal(0LL, v100, 0xC3C51u);
+            NtfsStatusTraceAndDebugInternal(0LL, v99, 0xC3C51u);
           }
-          a2->IoStatus.Status = v100;
+          a2->IoStatus.Status = v99;
         }
-        StartContext = v114;
+        StartContext = v113;
       }
     }
     a2->MdlAddress = *(PMDL *)(*(_QWORD *)(a3 + 32) + 16LL);
@@ -213,17 +212,17 @@ __int64 __fastcall NtfsMasterIrpAsyncCompletionRoutine(__int64 a1, _IRP *a2, __i
       {
         NtfsIoFailurePostFileObjectError(v3, a2, *(_QWORD *)(a3 + 88), 0LL, 0LL, a2->IoStatus.Status);
       }
-      NtfsInitializeIrpContextInternal(a2, 1, 0, &v112);
-      StartContext = v112;
-      v114 = v112;
-      if ( v112 )
+      NtfsInitializeIrpContextInternal(a2, 1, 0, &v111);
+      StartContext = v111;
+      v113 = v111;
+      if ( v111 )
       {
-        *(_QWORD *)&v112[13].Data1 = a3;
+        *(_QWORD *)&v111[13].Data1 = a3;
         *(_QWORD *)&StartContext[32].Data1 = *(_QWORD *)(a3 + 88);
-        v110 = 0;
-        v98 = (*(_DWORD *)a3 & 0x20) != 0;
+        v109 = 0;
+        v97 = (*(_DWORD *)a3 & 0x20) != 0;
         *(_DWORD *)&StartContext->Data4[4] = *(_DWORD *)&StartContext->Data4[4] & 0x7FFFFFEF | 0x10;
-        v111 = v98;
+        v110 = v97;
       }
     }
   }
@@ -240,7 +239,7 @@ LABEL_5:
       v12 = *(_DWORD *)a3;
       if ( (*(_DWORD *)a3 & 2) == 0 )
       {
-        FileObject = (__int64)CurrentStackLocation->FileObject;
+        FileObject = CurrentStackLocation->FileObject;
         if ( FileObject )
         {
           if ( CurrentStackLocation->MajorFunction == 3 )
@@ -250,31 +249,29 @@ LABEL_5:
               v14 = *(_QWORD *)(a3 + 72);
               if ( v14 )
               {
-                SetFlagInterlocked16((void *)(v14 + 4), 1u, a3, FileObject);
+                SetFlagInterlocked16((void *)(v14 + 4), 1u);
               }
             }
-            *(_DWORD *)(FileObject + 80) |= 0x80000u;
+            FileObject->Flags |= 0x80000u;
           }
           else
           {
             v39 = *(_QWORD *)(a3 + 72);
             if ( v39 )
             {
-              v95 = (v12 >> 11) & 1;
-              v96 = v95;
-              LOWORD(v96) = v95 | 2;
+              v95 = (v12 >> 11) & 1 | 2;
               if ( (v12 & 0x200) == 0 )
               {
-                LOWORD(v96) = (v12 >> 11) & 1;
+                v95 = (v12 >> 11) & 1;
               }
-              v97 = v96 | 4;
+              v96 = v95 | 4;
               if ( (v12 & 0x400) == 0 )
               {
-                v97 = v96;
+                v96 = v95;
               }
-              SetFlagInterlocked16((void *)(v39 + 4), v97, v96, FileObject);
+              SetFlagInterlocked16((void *)(v39 + 4), v96);
             }
-            *(_DWORD *)(FileObject + 80) |= 0x1000u;
+            FileObject->Flags |= 0x1000u;
           }
         }
       }
@@ -489,7 +486,7 @@ LABEL_61:
           }
           ExFreeToLookasideListEx((PLOOKASIDE_LIST_EX)(NtfsCompressCtxLookasideList + 96 * v43), (PVOID)(v42 - 8));
           *(_QWORD *)(a3 + 64) = 0LL;
-          v3 = v117;
+          v3 = v116;
           goto LABEL_64;
         }
         if ( v35 != 294
@@ -514,17 +511,17 @@ LABEL_58:
       v24 = *(_QWORD *)(v15 + 128);
       v25 = *(__int64 **)(v15 + 120);
       memset(&LockHandle, 0, sizeof(LockHandle));
-      v116 = 0LL;
+      v115 = 0LL;
       v26 = *v25;
       if ( *(_QWORD *)(*v25 + 8) )
       {
-        v115 = v24;
+        v114 = v24;
         v27 = v24 + v23 - 1;
-        v116 = v27;
+        v115 = v27;
         KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v26, &LockHandle);
         v28 = *(_QWORD **)(v26 + 8);
         v29 = 0LL;
-        LODWORD(v112) = 0;
+        LODWORD(v111) = 0;
 LABEL_33:
         if ( v28 )
         {
@@ -556,46 +553,46 @@ LABEL_33:
           v36 = *(_QWORD *)(v26 + 24);
           if ( v36 )
           {
-            v112 = (GUID *)(v26 + 24);
+            v111 = (GUID *)(v26 + 24);
             do
             {
               ThreadHandle = *(HANDLE *)(v36 + 40);
-              if ( AreRangeLocksOverlapping(&v115, (__int64 *)ThreadHandle)
+              if ( AreRangeLocksOverlapping(&v114, (__int64 *)ThreadHandle)
                 && ((v38 = *(_BYTE *)(v36 + 36), (v38 & 2) != 0)
                  || *(_QWORD *)(v26 + 24) == v36
                  || FsLibPrivateCheckFirstWaitingRangeLockForAccess(v26, v37, v38))
                 && ((v38 & 1) == 0
-                  ? (v101 = FsLibPrivateSearchArrayForRange(*(_QWORD **)(v26 + 16), v37))
-                  : (v101 = FsLibPrivateCheckForExclusiveRangeLockAccess(v26, v37)),
-                    v101) )
+                  ? (v100 = FsLibPrivateSearchArrayForRange(*(_QWORD **)(v26 + 16), v37))
+                  : (v100 = FsLibPrivateCheckForExclusiveRangeLockAccess(v26, v37)),
+                    v100) )
               {
-                v102 = *(_QWORD **)(v36 + 48);
+                v101 = *(_QWORD **)(v36 + 48);
                 if ( (*(_BYTE *)(v36 + 36) & 1) != 0 )
                 {
-                  inserted = FsLibPrivateInsertRangeLockExclusive(v26, ThreadHandle, v102);
+                  inserted = FsLibPrivateInsertRangeLockExclusive(v26, ThreadHandle, v101);
                 }
                 else
                 {
-                  inserted = FsLibPrivateInsertRangeLockShared(v26, ThreadHandle, v102);
+                  inserted = FsLibPrivateInsertRangeLockShared(v26, ThreadHandle, v101);
                 }
                 *(_DWORD *)(v36 + 32) = inserted;
-                v104 = v112;
-                *(_QWORD *)&v112->Data1 = *(_QWORD *)v36;
+                v103 = v111;
+                *(_QWORD *)&v111->Data1 = *(_QWORD *)v36;
                 if ( v36 == *(_QWORD *)(v26 + 32) )
                 {
-                  *(_QWORD *)(v26 + 32) = v104;
+                  *(_QWORD *)(v26 + 32) = v103;
                 }
                 KeSetEvent((PRKEVENT)(v36 + 8), 0, 0);
-                v105 = v112;
+                v104 = v111;
               }
               else
               {
-                v112 = (GUID *)v36;
-                v105 = (GUID *)v36;
+                v111 = (GUID *)v36;
+                v104 = (GUID *)v36;
               }
-              v36 = *(_QWORD *)&v105->Data1;
+              v36 = *(_QWORD *)&v104->Data1;
             }
-            while ( *(_QWORD *)&v105->Data1 );
+            while ( *(_QWORD *)&v104->Data1 );
           }
         }
         else
@@ -603,7 +600,7 @@ LABEL_33:
           v35 = -1073741698;
           if ( *(_QWORD *)(v26 + 24) )
           {
-            FsLibPrivateCheckWaitingRangeLocks(v26, v26, &v115);
+            FsLibPrivateCheckWaitingRangeLocks(v26, v26, &v114);
           }
         }
         KeReleaseInStackQueuedSpinLock(&LockHandle);
@@ -631,19 +628,19 @@ LABEL_33:
       v56 = *(_QWORD *)(v15 + 136);
       v57 = *(_QWORD *)(v15 + 128);
       v58 = *(_QWORD ***)(v15 + 120);
-      memset(&v122, 0, sizeof(v122));
-      v116 = 0LL;
+      memset(&v121, 0, sizeof(v121));
+      v115 = 0LL;
       v59 = *v58;
       ThreadHandle = v59;
       if ( v59[2] )
       {
-        v115 = v57;
+        v114 = v57;
         v60 = v57 + v56 - 1;
-        v116 = v60;
-        KeAcquireInStackQueuedSpinLock(v59, &v122);
+        v115 = v60;
+        KeAcquireInStackQueuedSpinLock(v59, &v121);
         v61 = (_QWORD *)v59[2];
         v62 = 0LL;
-        LODWORD(v112) = 0;
+        LODWORD(v111) = 0;
 LABEL_103:
         if ( v61 )
         {
@@ -672,7 +669,7 @@ LABEL_103:
             ExFreeToNPagedLookasideList(&FsLibRangeLockIntLookasideList, v61);
           }
           v68 = v59 + 3;
-          LODWORD(v112) = 0;
+          LODWORD(v111) = 0;
           v35 = 0;
           v69 = v59[3];
           if ( v69 )
@@ -682,25 +679,25 @@ LABEL_103:
             do
             {
               ThreadHandle = *(HANDLE *)(v69 + 40);
-              if ( AreRangeLocksOverlapping(&v115, (__int64 *)ThreadHandle)
+              if ( AreRangeLocksOverlapping(&v114, (__int64 *)ThreadHandle)
                 && ((v73 = *(_BYTE *)(v69 + 36), (v73 & 2) != 0)
                  || *v68 == v69
                  || FsLibPrivateCheckFirstWaitingRangeLockForAccess((__int64)v70, v72, v73))
                 && ((v73 & 1) == 0
-                  ? (v106 = FsLibPrivateSearchArrayForRange((_QWORD *)v70[2], v72))
-                  : (v106 = FsLibPrivateCheckForExclusiveRangeLockAccess((__int64)v70, v72)),
-                    v106) )
+                  ? (v105 = FsLibPrivateSearchArrayForRange((_QWORD *)v70[2], v72))
+                  : (v105 = FsLibPrivateCheckForExclusiveRangeLockAccess((__int64)v70, v72)),
+                    v105) )
               {
-                v107 = *(_QWORD **)(v69 + 48);
+                v106 = *(_QWORD **)(v69 + 48);
                 if ( (*(_BYTE *)(v69 + 36) & 1) != 0 )
                 {
-                  v108 = FsLibPrivateInsertRangeLockExclusive((__int64)v70, ThreadHandle, v107);
+                  v107 = FsLibPrivateInsertRangeLockExclusive((__int64)v70, ThreadHandle, v106);
                 }
                 else
                 {
-                  v108 = FsLibPrivateInsertRangeLockShared((__int64)v70, ThreadHandle, v107);
+                  v107 = FsLibPrivateInsertRangeLockShared((__int64)v70, ThreadHandle, v106);
                 }
-                *(_DWORD *)(v69 + 32) = v108;
+                *(_DWORD *)(v69 + 32) = v107;
                 *v71 = *(_QWORD *)v69;
                 if ( v69 == v70[4] )
                 {
@@ -715,7 +712,7 @@ LABEL_103:
               v69 = *v71;
             }
             while ( *v71 );
-            v35 = (int)v112;
+            v35 = (int)v111;
           }
         }
         else
@@ -723,10 +720,10 @@ LABEL_103:
           v35 = -1073741698;
           if ( v59[3] )
           {
-            FsLibPrivateCheckWaitingRangeLocks((__int64)v59, (__int64)v59, &v115);
+            FsLibPrivateCheckWaitingRangeLocks((__int64)v59, (__int64)v59, &v114);
           }
         }
-        KeReleaseInStackQueuedSpinLock(&v122);
+        KeReleaseInStackQueuedSpinLock(&v121);
       }
       else
       {
@@ -740,7 +737,7 @@ LABEL_103:
     }
     NtfsStatusTraceAndDebugInternal(0LL, v35, v77);
 LABEL_57:
-    StartContext = v114;
+    StartContext = v113;
     goto LABEL_58;
   }
 LABEL_64:
@@ -770,7 +767,7 @@ LABEL_67:
   {
     ExReleaseRundownProtection((PEX_RUNDOWN_REF)(*(_QWORD *)(v3 + 11784) + 32LL));
   }
-  if ( !v110 )
+  if ( !v109 )
   {
     if ( *(_DWORD *)&StartContext[1].Data4[4] )
     {
@@ -902,7 +899,7 @@ LABEL_98:
     }
     else
     {
-      NtfsAddToWorkqueInternal((__int64)StartContext, (__int64)a2, 0, !v111);
+      NtfsAddToWorkqueInternal((__int64)StartContext, (__int64)a2, 0, !v110);
     }
     return 3221225494LL;
   }

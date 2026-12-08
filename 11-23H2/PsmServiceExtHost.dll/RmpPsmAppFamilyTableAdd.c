@@ -34,7 +34,7 @@ void __fastcall RmpPsmAppFamilyTableAdd(struct _RM_SERVICE_GLOBALS *a1, struct _
     {
       v4 = 4LL;
     }
-    v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v4, 0LL);
+    v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v4);
     if ( v5 )
     {
       if ( (((_DWORD)v4 - 1) & (unsigned int)v4) != 0 )
@@ -98,7 +98,7 @@ void __fastcall RmpPsmAppFamilyTableAdd(struct _RM_SERVICE_GLOBALS *a1, struct _
       *(_QWORD *)(v2 + 8) = v5;
       if ( v16 )
       {
-        CempHeapFreeForHashTable(v16, 0LL);
+        CempHeapFreeForHashTable(v16);
       }
     }
   }

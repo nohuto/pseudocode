@@ -10,14 +10,12 @@
  *     ?NdisTraceLoggingUnexpectedSelectiveSuspendError@@YAXPEAU_NDIS_MINIPORT_BLOCK@@GJ@Z
  */
 
-void __fastcall NdisUnexpectedSsError(struct _NDIS_MINIPORT_BLOCK *a1, __int64 a2, __int64 a3)
+void __fastcall NdisUnexpectedSsError(struct _NDIS_MINIPORT_BLOCK *a1, __int16 a2)
 {
   struct _NDIS_SELECTIVE_SUSPEND *SelectiveSuspend; // rbx
-  __int16 v4; // di
 
   SelectiveSuspend = a1->SelectiveSuspend;
-  v4 = a2;
-  NdisTraceLoggingUnexpectedSelectiveSuspendError(a1, a2, a3);
+  NdisTraceLoggingUnexpectedSelectiveSuspendError(a1);
   *((_WORD *)SelectiveSuspend + 313) = *((_WORD *)SelectiveSuspend + 312);
-  *((_WORD *)SelectiveSuspend + 312) = v4;
+  *((_WORD *)SelectiveSuspend + 312) = a2;
 }

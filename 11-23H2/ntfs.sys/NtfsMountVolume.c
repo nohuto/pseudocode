@@ -394,233 +394,231 @@ __int64 __fastcall NtfsMountVolume(char *a1, PIRP Irp, _QWORD *a3, _QWORD *a4)
   int v273; // esi
   int v274; // r15d
   unsigned __int16 v275; // r13
-  __int64 v276; // r9
-  char v277; // r8
-  unsigned int v278; // edx
-  __int64 v279; // rcx
-  _QWORD *v280; // rax
-  _QWORD *v281; // rdx
-  __int64 v282; // rcx
-  signed __int64 v283; // rdx
-  signed __int64 v284; // rcx
-  signed __int64 v285; // rax
-  _QWORD *v286; // r9
-  signed __int64 v287; // r8
-  signed __int64 v288; // rax
-  _QWORD *v289; // rbx
-  int v290; // edx
-  char v291; // al
-  __int64 v292; // r9
-  unsigned __int16 v293; // ax
-  unsigned __int16 v294; // dx
-  __int16 v295; // r8
-  __int64 v296; // r8
-  unsigned int v297; // r8d
-  int v298; // ecx
-  __int64 v299; // rdi
-  int v300; // eax
-  int v301; // ecx
-  int v302; // edx
-  int v303; // r8d
-  int v304; // r10d
-  int v305; // ebx
-  unsigned __int16 v306; // si
-  ULONGLONG v307; // rbx
+  char v276; // r8
+  unsigned int v277; // edx
+  _QWORD *v278; // rax
+  _QWORD *v279; // rdx
+  __int64 v280; // rcx
+  signed __int64 v281; // rdx
+  signed __int64 v282; // rcx
+  signed __int64 v283; // rax
+  _QWORD *v284; // r9
+  signed __int64 v285; // r8
+  signed __int64 v286; // rax
+  _QWORD *v287; // rbx
+  int v288; // edx
+  char v289; // al
+  __int64 v290; // r9
+  unsigned __int16 v291; // ax
+  unsigned __int16 v292; // dx
+  __int16 v293; // r8
+  __int64 v294; // r8
+  unsigned int v295; // r8d
+  int v296; // ecx
+  __int64 v297; // rdi
+  int v298; // eax
+  int v299; // ecx
+  int v300; // edx
+  int v301; // r8d
+  int v302; // r10d
+  int v303; // ebx
+  unsigned __int16 v304; // si
+  ULONGLONG v305; // rbx
   PIRP Irpa; // [rsp+198h] [rbp-7B8h]
-  int v309; // [rsp+1A0h] [rbp-7B0h]
+  int v307; // [rsp+1A0h] [rbp-7B0h]
   PETHREAD IoIssuerThread; // [rsp+1A8h] [rbp-7A8h]
-  __int16 v311[2]; // [rsp+2D8h] [rbp-678h] BYREF
-  char v312; // [rsp+2DCh] [rbp-674h]
-  _BYTE v313[3]; // [rsp+2DDh] [rbp-673h] BYREF
-  __int64 v314; // [rsp+2E0h] [rbp-670h]
-  char v315; // [rsp+2E8h] [rbp-668h]
-  char v316; // [rsp+2E9h] [rbp-667h]
+  __int16 v309[2]; // [rsp+2D8h] [rbp-678h] BYREF
+  char v310; // [rsp+2DCh] [rbp-674h]
+  _BYTE v311[3]; // [rsp+2DDh] [rbp-673h] BYREF
+  __int64 v312; // [rsp+2E0h] [rbp-670h]
+  char v313; // [rsp+2E8h] [rbp-668h]
+  char v314; // [rsp+2E9h] [rbp-667h]
   PVOID Context; // [rsp+2F0h] [rbp-660h]
-  unsigned int v318; // [rsp+2F8h] [rbp-658h]
-  int v319; // [rsp+2FCh] [rbp-654h]
-  char v320; // [rsp+300h] [rbp-650h] BYREF
-  char v321; // [rsp+301h] [rbp-64Fh]
-  char v322; // [rsp+302h] [rbp-64Eh]
-  char v323; // [rsp+303h] [rbp-64Dh]
-  char v324; // [rsp+304h] [rbp-64Ch] BYREF
-  bool v325; // [rsp+305h] [rbp-64Bh]
-  bool v326; // [rsp+306h] [rbp-64Ah]
-  char v327; // [rsp+307h] [rbp-649h]
-  char v328; // [rsp+308h] [rbp-648h]
-  char v329; // [rsp+309h] [rbp-647h] BYREF
-  char v330; // [rsp+30Ah] [rbp-646h]
-  char v331[4]; // [rsp+30Bh] [rbp-645h] BYREF
-  char v332; // [rsp+30Fh] [rbp-641h]
-  char v333; // [rsp+310h] [rbp-640h]
+  unsigned int v316; // [rsp+2F8h] [rbp-658h]
+  int v317; // [rsp+2FCh] [rbp-654h]
+  char v318; // [rsp+300h] [rbp-650h] BYREF
+  char v319; // [rsp+301h] [rbp-64Fh]
+  char v320; // [rsp+302h] [rbp-64Eh]
+  char v321; // [rsp+303h] [rbp-64Dh]
+  char v322; // [rsp+304h] [rbp-64Ch] BYREF
+  bool v323; // [rsp+305h] [rbp-64Bh]
+  bool v324; // [rsp+306h] [rbp-64Ah]
+  char v325; // [rsp+307h] [rbp-649h]
+  char v326; // [rsp+308h] [rbp-648h]
+  char v327; // [rsp+309h] [rbp-647h] BYREF
+  char v328; // [rsp+30Ah] [rbp-646h]
+  char v329[4]; // [rsp+30Bh] [rbp-645h] BYREF
+  char v330; // [rsp+30Fh] [rbp-641h]
+  char v331; // [rsp+310h] [rbp-640h]
   PVOID Context1; // [rsp+318h] [rbp-638h]
-  char *v335; // [rsp+320h] [rbp-630h]
-  int v336; // [rsp+328h] [rbp-628h]
-  char v337; // [rsp+32Dh] [rbp-623h]
-  char *v338; // [rsp+330h] [rbp-620h]
-  ULONG *v339; // [rsp+338h] [rbp-618h]
-  __int64 v340; // [rsp+340h] [rbp-610h]
-  __int64 *v341; // [rsp+348h] [rbp-608h]
-  unsigned __int64 v342; // [rsp+350h] [rbp-600h]
-  unsigned int *v343; // [rsp+358h] [rbp-5F8h]
+  char *v333; // [rsp+320h] [rbp-630h]
+  int v334; // [rsp+328h] [rbp-628h]
+  char v335; // [rsp+32Dh] [rbp-623h]
+  char *v336; // [rsp+330h] [rbp-620h]
+  ULONG *v337; // [rsp+338h] [rbp-618h]
+  __int64 v338; // [rsp+340h] [rbp-610h]
+  __int64 *v339; // [rsp+348h] [rbp-608h]
+  unsigned __int64 v340; // [rsp+350h] [rbp-600h]
+  unsigned int *v341; // [rsp+358h] [rbp-5F8h]
   PVOID VirtualAddress; // [rsp+360h] [rbp-5F0h] BYREF
-  __int64 *v345; // [rsp+368h] [rbp-5E8h]
+  __int64 *v343; // [rsp+368h] [rbp-5E8h]
   ULONG ReturnLength; // [rsp+370h] [rbp-5E0h] BYREF
-  PIRP v347; // [rsp+378h] [rbp-5D8h]
-  int v348[2]; // [rsp+380h] [rbp-5D0h] BYREF
-  unsigned int *v349; // [rsp+388h] [rbp-5C8h]
-  __int64 v350; // [rsp+390h] [rbp-5C0h] BYREF
+  PIRP v345; // [rsp+378h] [rbp-5D8h]
+  int v346[2]; // [rsp+380h] [rbp-5D0h] BYREF
+  unsigned int *v347; // [rsp+388h] [rbp-5C8h]
+  __int64 v348; // [rsp+390h] [rbp-5C0h] BYREF
   PVOID P[2]; // [rsp+398h] [rbp-5B8h] BYREF
   PVOID Src; // [rsp+3B0h] [rbp-5A0h] BYREF
-  PVOID v353; // [rsp+3B8h] [rbp-598h]
-  char v354; // [rsp+3C1h] [rbp-58Fh]
-  int v355; // [rsp+3C4h] [rbp-58Ch]
-  int v356; // [rsp+3C8h] [rbp-588h]
-  int v357; // [rsp+3CCh] [rbp-584h]
-  int v358; // [rsp+3D0h] [rbp-580h]
-  _DWORD *v359; // [rsp+3D8h] [rbp-578h]
-  __int64 *v360; // [rsp+3E0h] [rbp-570h]
-  __int16 v361; // [rsp+3E8h] [rbp-568h]
-  PDEVICE_OBJECT v362; // [rsp+3F0h] [rbp-560h] BYREF
-  __int64 *v363; // [rsp+3F8h] [rbp-558h]
-  _DWORD *v364; // [rsp+400h] [rbp-550h]
+  PVOID v351; // [rsp+3B8h] [rbp-598h]
+  char v352; // [rsp+3C1h] [rbp-58Fh]
+  int v353; // [rsp+3C4h] [rbp-58Ch]
+  int v354; // [rsp+3C8h] [rbp-588h]
+  int v355; // [rsp+3CCh] [rbp-584h]
+  int v356; // [rsp+3D0h] [rbp-580h]
+  _DWORD *v357; // [rsp+3D8h] [rbp-578h]
+  __int64 *v358; // [rsp+3E0h] [rbp-570h]
+  __int16 v359; // [rsp+3E8h] [rbp-568h]
+  PDEVICE_OBJECT v360; // [rsp+3F0h] [rbp-560h] BYREF
+  __int64 *v361; // [rsp+3F8h] [rbp-558h]
+  _DWORD *v362; // [rsp+400h] [rbp-550h]
   LARGE_INTEGER Lsn; // [rsp+408h] [rbp-548h] BYREF
-  int v366; // [rsp+410h] [rbp-540h]
-  unsigned int v367[3]; // [rsp+414h] [rbp-53Ch] BYREF
-  __int64 v368; // [rsp+420h] [rbp-530h] BYREF
-  __int64 v369; // [rsp+428h] [rbp-528h] BYREF
-  __int64 v370; // [rsp+430h] [rbp-520h] BYREF
+  int v364; // [rsp+410h] [rbp-540h]
+  unsigned int v365[3]; // [rsp+414h] [rbp-53Ch] BYREF
+  __int64 v366; // [rsp+420h] [rbp-530h] BYREF
+  __int64 v367; // [rsp+428h] [rbp-528h] BYREF
+  __int64 v368; // [rsp+430h] [rbp-520h] BYREF
   PDEVICE_OBJECT TargetDevice; // [rsp+438h] [rbp-518h]
   PERESOURCE Resource; // [rsp+440h] [rbp-510h]
-  __int64 v373; // [rsp+448h] [rbp-508h] BYREF
-  unsigned __int8 *v374; // [rsp+450h] [rbp-500h]
-  int v375[2]; // [rsp+458h] [rbp-4F8h]
-  PVOID v376; // [rsp+460h] [rbp-4F0h]
-  unsigned int *v377; // [rsp+468h] [rbp-4E8h]
-  _DWORD *v378; // [rsp+470h] [rbp-4E0h]
-  __int64 v379; // [rsp+478h] [rbp-4D8h]
-  int v380; // [rsp+480h] [rbp-4D0h]
-  LONGLONG *v381; // [rsp+488h] [rbp-4C8h]
-  PVOID *v382; // [rsp+490h] [rbp-4C0h]
-  PVOID v383; // [rsp+498h] [rbp-4B8h]
-  __int64 v384; // [rsp+4A0h] [rbp-4B0h]
-  _QWORD *v385; // [rsp+4A8h] [rbp-4A8h]
-  int v386; // [rsp+4B0h] [rbp-4A0h]
-  ULONG *v387; // [rsp+4B8h] [rbp-498h]
-  __int64 *v388; // [rsp+4C0h] [rbp-490h]
-  _QWORD *v389; // [rsp+4D0h] [rbp-480h]
+  __int64 v371; // [rsp+448h] [rbp-508h] BYREF
+  unsigned __int8 *v372; // [rsp+450h] [rbp-500h]
+  int v373[2]; // [rsp+458h] [rbp-4F8h]
+  PVOID v374; // [rsp+460h] [rbp-4F0h]
+  unsigned int *v375; // [rsp+468h] [rbp-4E8h]
+  _DWORD *v376; // [rsp+470h] [rbp-4E0h]
+  __int64 v377; // [rsp+478h] [rbp-4D8h]
+  int v378; // [rsp+480h] [rbp-4D0h]
+  LONGLONG *v379; // [rsp+488h] [rbp-4C8h]
+  PVOID *v380; // [rsp+490h] [rbp-4C0h]
+  PVOID v381; // [rsp+498h] [rbp-4B8h]
+  __int64 v382; // [rsp+4A0h] [rbp-4B0h]
+  _QWORD *v383; // [rsp+4A8h] [rbp-4A8h]
+  int v384; // [rsp+4B0h] [rbp-4A0h]
+  ULONG *v385; // [rsp+4B8h] [rbp-498h]
+  __int64 *v386; // [rsp+4C0h] [rbp-490h]
+  _QWORD *v387; // [rsp+4D0h] [rbp-480h]
   $D24474CE3B68EBF89E5A61C71CBC75EE *p_Parameters; // [rsp+4D8h] [rbp-478h]
-  PIRP v391; // [rsp+4E0h] [rbp-470h]
-  _DWORD *v392; // [rsp+4E8h] [rbp-468h]
+  PIRP v389; // [rsp+4E0h] [rbp-470h]
+  _DWORD *v390; // [rsp+4E8h] [rbp-468h]
   _IO_STATUS_BLOCK IoStatus; // [rsp+4F0h] [rbp-460h] BYREF
-  unsigned __int16 v394; // [rsp+500h] [rbp-450h]
-  unsigned __int8 v395; // [rsp+502h] [rbp-44Eh]
-  __int16 v396; // [rsp+504h] [rbp-44Ch]
-  char v397; // [rsp+506h] [rbp-44Ah]
-  __int16 v398; // [rsp+508h] [rbp-448h]
-  __int16 v399; // [rsp+50Ah] [rbp-446h]
-  char v400; // [rsp+50Ch] [rbp-444h]
-  __int16 v401; // [rsp+50Eh] [rbp-442h]
-  __int16 v402; // [rsp+510h] [rbp-440h]
-  __int16 v403; // [rsp+512h] [rbp-43Eh]
-  int v404; // [rsp+514h] [rbp-43Ch]
-  int v405; // [rsp+518h] [rbp-438h]
-  unsigned __int64 v406; // [rsp+520h] [rbp-430h]
+  unsigned __int16 v392; // [rsp+500h] [rbp-450h]
+  unsigned __int8 v393; // [rsp+502h] [rbp-44Eh]
+  __int16 v394; // [rsp+504h] [rbp-44Ch]
+  char v395; // [rsp+506h] [rbp-44Ah]
+  __int16 v396; // [rsp+508h] [rbp-448h]
+  __int16 v397; // [rsp+50Ah] [rbp-446h]
+  char v398; // [rsp+50Ch] [rbp-444h]
+  __int16 v399; // [rsp+50Eh] [rbp-442h]
+  __int16 v400; // [rsp+510h] [rbp-440h]
+  __int16 v401; // [rsp+512h] [rbp-43Eh]
+  int v402; // [rsp+514h] [rbp-43Ch]
+  int v403; // [rsp+518h] [rbp-438h]
+  unsigned __int64 v404; // [rsp+520h] [rbp-430h]
   LARGE_INTEGER FileOffset; // [rsp+528h] [rbp-428h] BYREF
-  __int64 v408; // [rsp+530h] [rbp-420h] BYREF
-  unsigned __int16 v409; // [rsp+538h] [rbp-418h]
-  __int16 v410; // [rsp+53Ah] [rbp-416h]
-  int v411; // [rsp+53Ch] [rbp-414h]
-  __int64 v412; // [rsp+540h] [rbp-410h]
-  char *v413; // [rsp+548h] [rbp-408h]
-  void *v414; // [rsp+550h] [rbp-400h]
-  unsigned int v415; // [rsp+558h] [rbp-3F8h]
-  int v416; // [rsp+55Ch] [rbp-3F4h]
-  __int64 v417; // [rsp+560h] [rbp-3F0h] BYREF
-  _WORD *v418; // [rsp+568h] [rbp-3E8h]
-  __int64 *v419; // [rsp+570h] [rbp-3E0h]
-  unsigned __int64 v420; // [rsp+580h] [rbp-3D0h]
-  ULONGLONG v421; // [rsp+590h] [rbp-3C0h]
-  _IO_STACK_LOCATION *v422; // [rsp+598h] [rbp-3B8h]
-  int v423[36]; // [rsp+5A8h] [rbp-3A8h] BYREF
-  _CC_FILE_SIZES *v424; // [rsp+638h] [rbp-318h]
+  __int64 v406; // [rsp+530h] [rbp-420h] BYREF
+  unsigned __int16 v407; // [rsp+538h] [rbp-418h]
+  __int16 v408; // [rsp+53Ah] [rbp-416h]
+  int v409; // [rsp+53Ch] [rbp-414h]
+  __int64 v410; // [rsp+540h] [rbp-410h]
+  char *v411; // [rsp+548h] [rbp-408h]
+  void *v412; // [rsp+550h] [rbp-400h]
+  unsigned int v413; // [rsp+558h] [rbp-3F8h]
+  int v414; // [rsp+55Ch] [rbp-3F4h]
+  __int64 v415; // [rsp+560h] [rbp-3F0h] BYREF
+  _WORD *v416; // [rsp+568h] [rbp-3E8h]
+  __int64 *v417; // [rsp+570h] [rbp-3E0h]
+  unsigned __int64 v418; // [rsp+580h] [rbp-3D0h]
+  ULONGLONG v419; // [rsp+590h] [rbp-3C0h]
+  _IO_STACK_LOCATION *v420; // [rsp+598h] [rbp-3B8h]
+  int v421[36]; // [rsp+5A8h] [rbp-3A8h] BYREF
+  _CC_FILE_SIZES *v422; // [rsp+638h] [rbp-318h]
   GUID Guid[2]; // [rsp+658h] [rbp-2F8h] BYREF
   PVOID Bcb[2]; // [rsp+678h] [rbp-2D8h] BYREF
-  __int128 v427; // [rsp+688h] [rbp-2C8h]
-  __int128 v428; // [rsp+698h] [rbp-2B8h]
-  __int128 v429; // [rsp+6A8h] [rbp-2A8h]
+  __int128 v425; // [rsp+688h] [rbp-2C8h]
+  __int128 v426; // [rsp+698h] [rbp-2B8h]
+  __int128 v427; // [rsp+6A8h] [rbp-2A8h]
   PMDL MemoryDescriptorList[2]; // [rsp+6B8h] [rbp-298h]
-  __int128 v431; // [rsp+6C8h] [rbp-288h]
-  __int128 v432; // [rsp+6D8h] [rbp-278h]
-  __int128 v433; // [rsp+6E8h] [rbp-268h]
-  _QWORD v434[10]; // [rsp+6F8h] [rbp-258h] BYREF
+  __int128 v429; // [rsp+6C8h] [rbp-288h]
+  __int128 v430; // [rsp+6D8h] [rbp-278h]
+  __int128 v431; // [rsp+6E8h] [rbp-268h]
+  _QWORD v432[10]; // [rsp+6F8h] [rbp-258h] BYREF
   ULONGLONG UnbiasedInterruptTime; // [rsp+748h] [rbp-208h]
-  __int64 v436; // [rsp+758h] [rbp-1F8h]
-  __int64 v437; // [rsp+760h] [rbp-1F0h]
-  __int64 v438; // [rsp+768h] [rbp-1E8h]
-  __int64 v439; // [rsp+770h] [rbp-1E0h]
-  __int64 v440; // [rsp+778h] [rbp-1D8h]
-  __int64 v441; // [rsp+780h] [rbp-1D0h]
-  __int64 v442; // [rsp+788h] [rbp-1C8h]
-  __int64 v443; // [rsp+790h] [rbp-1C0h]
-  __int64 v444; // [rsp+798h] [rbp-1B8h]
-  __int64 v445; // [rsp+7A0h] [rbp-1B0h]
-  __int64 v446; // [rsp+7A8h] [rbp-1A8h]
-  wchar_t v447[16]; // [rsp+7B8h] [rbp-198h] BYREF
-  unsigned __int16 v448; // [rsp+828h] [rbp-128h] BYREF
-  wchar_t v449[56]; // [rsp+898h] [rbp-B8h] BYREF
+  __int64 v434; // [rsp+758h] [rbp-1F8h]
+  __int64 v435; // [rsp+760h] [rbp-1F0h]
+  __int64 v436; // [rsp+768h] [rbp-1E8h]
+  __int64 v437; // [rsp+770h] [rbp-1E0h]
+  __int64 v438; // [rsp+778h] [rbp-1D8h]
+  __int64 v439; // [rsp+780h] [rbp-1D0h]
+  __int64 v440; // [rsp+788h] [rbp-1C8h]
+  __int64 v441; // [rsp+790h] [rbp-1C0h]
+  __int64 v442; // [rsp+798h] [rbp-1B8h]
+  __int64 v443; // [rsp+7A0h] [rbp-1B0h]
+  __int64 v444; // [rsp+7A8h] [rbp-1A8h]
+  wchar_t v445[16]; // [rsp+7B8h] [rbp-198h] BYREF
+  unsigned __int16 v446; // [rsp+828h] [rbp-128h] BYREF
+  wchar_t v447[56]; // [rsp+898h] [rbp-B8h] BYREF
 
-  v340 = (__int64)Irp;
-  v378 = a1;
-  v414 = a1;
+  v338 = (__int64)Irp;
+  v376 = a1;
+  v412 = a1;
   v5 = a1;
   Context1 = a1;
-  v347 = Irp;
-  v391 = Irp;
-  v385 = a3;
-  v389 = a4;
+  v345 = Irp;
+  v389 = Irp;
+  v383 = a3;
+  v387 = a4;
+  v316 = 0;
+  v356 = 0;
+  v355 = 0;
   v318 = 0;
-  v358 = 0;
-  v357 = 0;
-  v320 = 0;
-  v362 = 0LL;
+  v360 = 0LL;
   Context = 0LL;
-  v383 = 0LL;
-  v353 = 0LL;
-  v376 = 0LL;
+  v381 = 0LL;
+  v351 = 0LL;
+  v374 = 0LL;
   ReturnLength = 0;
   *(_OWORD *)Bcb = 0LL;
+  v425 = 0LL;
+  v426 = 0LL;
   v427 = 0LL;
-  v428 = 0LL;
-  v429 = 0LL;
   *(_OWORD *)MemoryDescriptorList = 0LL;
+  v429 = 0LL;
+  v430 = 0LL;
   v431 = 0LL;
-  v432 = 0LL;
-  v433 = 0LL;
   IoStatus = 0LL;
-  v331[2] = 0;
-  v331[0] = 0;
-  v315 = 0;
-  v321 = 0;
-  v332 = 0;
-  v312 = 1;
-  v323 = 0;
-  v316 = 0;
-  v324 = 0;
-  v331[3] = 0;
-  v328 = 0;
+  v329[2] = 0;
+  v329[0] = 0;
+  v313 = 0;
+  v319 = 0;
   v330 = 0;
-  v311[0] = 0;
+  v310 = 1;
+  v321 = 0;
+  v314 = 0;
+  v322 = 0;
+  v329[3] = 0;
+  v326 = 0;
+  v328 = 0;
+  v309[0] = 0;
   Lsn.QuadPart = 0LL;
-  memset(v423, 0, 0x58uLL);
+  memset(v421, 0, 0x58uLL);
   memset(Guid, 0, 24);
   *(_OWORD *)P = 0LL;
-  v313[0] = 0;
-  v322 = 0;
-  v373 = 0LL;
-  v314 = 4588718LL;
-  v434[0] = KeQueryUnbiasedInterruptTime();
-  v384 = v434[0];
-  v342 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+  v311[0] = 0;
+  v320 = 0;
+  v371 = 0LL;
+  v312 = 4588718LL;
+  v432[0] = KeQueryUnbiasedInterruptTime();
+  v382 = v432[0];
+  v340 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
   if ( Irp )
   {
     ActivityIdIrp = IoGetActivityIdIrp(Irp, (LPGUID)Guid[0].Data4);
@@ -651,16 +649,16 @@ __int64 __fastcall NtfsMountVolume(char *a1, PIRP Irp, _QWORD *a3, _QWORD *a4)
     {
       return 3221225807LL;
     }
-    v297 = 4588758;
+    v295 = 4588758;
     goto LABEL_719;
   }
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-  v422 = CurrentStackLocation;
+  v420 = CurrentStackLocation;
   TargetDevice = CurrentStackLocation->Parameters.MountVolume.DeviceObject;
   p_Parameters = ($D24474CE3B68EBF89E5A61C71CBC75EE *)&CurrentStackLocation->Parameters;
-  *(_QWORD *)v375 = CurrentStackLocation->Parameters.Create.SecurityContext;
-  v382 = (PVOID *)(*(_QWORD *)v375 + 16LL);
-  v9 = *(_QWORD *)(*(_QWORD *)v375 + 16LL);
+  *(_QWORD *)v373 = CurrentStackLocation->Parameters.Create.SecurityContext;
+  v380 = (PVOID *)(*(_QWORD *)v373 + 16LL);
+  v9 = *(_QWORD *)(*(_QWORD *)v373 + 16LL);
   if ( (*(_DWORD *)(v9 + 52) & 4) != 0 )
   {
     Irp->IoStatus.Information = 0LL;
@@ -673,7 +671,7 @@ __int64 __fastcall NtfsMountVolume(char *a1, PIRP Irp, _QWORD *a3, _QWORD *a4)
     {
       return 3221225807LL;
     }
-    v297 = 4588779;
+    v295 = 4588779;
     goto LABEL_719;
   }
   *(_DWORD *)(v9 + 48) &= ~2u;
@@ -697,35 +695,35 @@ __int64 __fastcall NtfsMountVolume(char *a1, PIRP Irp, _QWORD *a3, _QWORD *a4)
     Context = 0LL;
     VirtualAddress = 0LL;
     Src = 0LL;
-    v11 = NtfsInitializeDevice((_LIST_ENTRY *)v5, *(__int64 *)v375, TargetDevice, v331, &v362);
-    v318 = v11;
+    v11 = NtfsInitializeDevice((_LIST_ENTRY *)v5, *(__int64 *)v373, TargetDevice, v329, &v360);
+    v316 = v11;
     if ( v11 < 0 )
     {
 LABEL_520:
-      if ( v315 )
+      if ( v313 )
       {
         ExReleaseResourceLite((PERESOURCE)(p_Flags + 6880));
-        v315 = 0;
+        v313 = 0;
       }
-      if ( v383 )
+      if ( v381 )
       {
-        CcUnpinData(v383);
+        CcUnpinData(v381);
       }
-      if ( v376 )
+      if ( v374 )
       {
-        ExFreePoolWithTag(v376, 0);
+        ExFreePoolWithTag(v374, 0);
       }
-      if ( v353 )
+      if ( v351 )
       {
-        ExFreePoolWithTag(v353, 0);
+        ExFreePoolWithTag(v351, 0);
       }
-      if ( v323 )
+      if ( v321 )
       {
-        NtfsCloseAttributesFromRestart((__int64)v5, (__int64)p_Flags, v312);
+        NtfsCloseAttributesFromRestart((__int64)v5, (__int64)p_Flags, v310);
       }
       for ( i = 0; ; ++i )
       {
-        v319 = i;
+        v317 = i;
         if ( i >= 8 )
         {
           break;
@@ -747,11 +745,11 @@ LABEL_520:
           MemoryDescriptorList[i] = 0LL;
         }
       }
-      if ( v362 )
+      if ( v360 )
       {
-        p_Flags = (char *)&v362[1].Flags;
-        Context = &v362[1].Flags;
-        v241 = *(_QWORD *)&v362[1].Queue.Wcb.NumberOfChannels;
+        p_Flags = (char *)&v360[1].Flags;
+        Context = &v360[1].Flags;
+        v241 = *(_QWORD *)&v360[1].Queue.Wcb.NumberOfChannels;
         if ( v241 && ExIsResourceAcquiredSharedLite((PERESOURCE)(*(_QWORD *)(*(_QWORD *)(v241 + 176) + 104LL) + 64LL)) )
         {
           NtfsReleaseFcbEx((__int64)v5, *(_QWORD *)(*((_QWORD *)p_Flags + 6) + 176LL), 0);
@@ -779,17 +777,17 @@ LABEL_520:
             NtfsReleaseFcbEx((__int64)v5, *(_QWORD *)(*((_QWORD *)p_Flags + 10) + 176LL), 0);
           }
           NtfsDeleteInternalAttributeStream((__int64)v5, *((_QWORD *)p_Flags + 10), 1, 0);
-          if ( !v328 )
+          if ( !v326 )
           {
             *((_QWORD *)p_Flags + 10) = 0LL;
           }
         }
         if ( *((_QWORD *)p_Flags + 16) )
         {
-          if ( !v312 )
+          if ( !v310 )
           {
-            v329 = 0;
-            NtfsDecrementCloseCounts((__int64)v5, *((_QWORD *)p_Flags + 16), 0LL, 1, 0, 0, &v329);
+            v327 = 0;
+            NtfsDecrementCloseCounts((__int64)v5, *((_QWORD *)p_Flags + 16), 0LL, 1, 0, 0, &v327);
           }
           if ( ExIsResourceAcquiredSharedLite((PERESOURCE)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)p_Flags + 16) + 176LL)
                                                                      + 104LL)
@@ -798,7 +796,7 @@ LABEL_520:
             NtfsReleaseFcbEx((__int64)v5, *(_QWORD *)(*((_QWORD *)p_Flags + 16) + 176LL), 0);
           }
           NtfsDeleteInternalAttributeStream((__int64)v5, *((_QWORD *)p_Flags + 16), 1, 0);
-          if ( !v312 )
+          if ( !v310 )
           {
             *((_QWORD *)p_Flags + 16) = 0LL;
           }
@@ -838,10 +836,10 @@ LABEL_520:
         {
           NtfsReleaseFcbEx((__int64)v5, *(_QWORD *)(*((_QWORD *)p_Flags + 12) + 176LL), 0);
         }
-        if ( !v312 )
+        if ( !v310 )
         {
 LABEL_615:
-          if ( v385 )
+          if ( v383 )
           {
             _InterlockedAdd((volatile signed __int32 *)p_Flags + 65, 1u);
             _InterlockedAdd((volatile signed __int32 *)Context + 67, 1u);
@@ -851,18 +849,18 @@ LABEL_615:
             p_Flags = (char *)Context;
           }
 LABEL_562:
-          if ( v331[0] )
+          if ( v329[0] )
           {
             NtfsReleaseVcbCheckDelete(v5);
-            if ( v312 )
+            if ( v310 )
             {
               p_Flags = 0LL;
             }
             Context = p_Flags;
           }
-          if ( !v312 )
+          if ( !v310 )
           {
-            v434[9] = KeQueryUnbiasedInterruptTime();
+            v432[9] = KeQueryUnbiasedInterruptTime();
           }
           NtfsForEachVcb(
             (__int64)v5,
@@ -871,12 +869,12 @@ LABEL_562:
             (void (__fastcall *)(__int64, __int64 *, __int64))NtfsCheckVcbForDeletion,
             0LL,
             0);
-          if ( v312 )
+          if ( v310 )
           {
             goto LABEL_569;
           }
           v258 = (unsigned __int16 *)Context;
-          v360 = (__int64 *)Context;
+          v358 = (__int64 *)Context;
           *((_QWORD *)Context + 838) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
           IoRegisterPlugPlayNotification(
             EventCategoryTargetDeviceChange,
@@ -890,94 +888,94 @@ LABEL_562:
           {
             if ( (unsigned __int8)(byte_1C00A7098 - 1) <= 2u
               || (qword_1C00A7080 & 0x8000000) == 0
-              || (v291 = 1, (qword_1C00A7088 & 0x8000000) != qword_1C00A7088) )
+              || (v289 = 1, (qword_1C00A7088 & 0x8000000) != qword_1C00A7088) )
             {
-              v291 = 0;
+              v289 = 0;
             }
-            v337 = v291;
-            if ( v291 && (!v5 || (*((_DWORD *)v5 + 4) & 0x100000) == 0) )
+            v335 = v289;
+            if ( v289 && (!v5 || (*((_DWORD *)v5 + 4) & 0x100000) == 0) )
             {
-              v292 = *((_QWORD *)v258 + 31);
-              v293 = *(_WORD *)(v292 + 6);
-              if ( v293 > 0x40u || (v294 = *(_WORD *)(v292 + 6), (v293 & 1) != 0) )
+              v290 = *((_QWORD *)v258 + 31);
+              v291 = *(_WORD *)(v290 + 6);
+              if ( v291 > 0x40u || (v292 = *(_WORD *)(v290 + 6), (v291 & 1) != 0) )
               {
-                v294 = 0;
+                v292 = 0;
               }
-              v295 = *(_WORD *)(v292 + 6);
-              v409 = v294;
-              if ( v293 > 0x40u || (v293 & 1) != 0 )
+              v293 = *(_WORD *)(v290 + 6);
+              v407 = v292;
+              if ( v291 > 0x40u || (v291 & 1) != 0 )
               {
-                v295 = 0;
+                v293 = 0;
               }
-              v410 = v295;
-              v411 = 0;
-              v296 = 0LL;
-              v412 = 0LL;
-              if ( v294 )
+              v408 = v293;
+              v409 = 0;
+              v294 = 0LL;
+              v410 = 0LL;
+              if ( v292 )
               {
-                v296 = v292 + 32;
-                v412 = v292 + 32;
+                v294 = v290 + 32;
+                v410 = v290 + 32;
               }
               if ( (!v5 || (*((_DWORD *)v5 + 4) & 0x100000) == 0)
                 && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 0x4000000) != 0 )
               {
                 LODWORD(IoIssuerThread) = v258[3968] >> 1;
-                LODWORD(Irpa) = v294 >> 1;
+                LODWORD(Irpa) = v292 >> 1;
                 McTemplateU0ppww_EtwWriteTransfer(
                   (__int64)&NtfsLog_Context,
                   &mount_c5139,
                   v5,
                   v258,
                   Irpa,
-                  v296,
+                  v294,
                   IoIssuerThread,
                   *((_QWORD *)v258 + 993));
               }
             }
           }
           UnbiasedInterruptTime = KeQueryUnbiasedInterruptTime();
-          Resource = (PERESOURCE)(UnbiasedInterruptTime - v384);
-          v259 = (UnbiasedInterruptTime - v384) / 0xA;
-          v389 = (_QWORD *)v259;
+          Resource = (PERESOURCE)(UnbiasedInterruptTime - v382);
+          v259 = (UnbiasedInterruptTime - v382) / 0xA;
+          v387 = (_QWORD *)v259;
           v260 = 0LL;
-          v420 = 0LL;
+          v418 = 0LL;
           v261 = 0LL;
-          v406 = 0LL;
-          v355 = 0;
-          v356 = 0;
+          v404 = 0LL;
+          v353 = 0;
+          v354 = 0;
           NtfsFillVcbVolumeGuid((__int64)v5);
-          NtfsRepairGetVolumeId((__int64)v5, (__int64)v258, 0, (__int64)P, v313);
-          v436 = 0LL;
+          NtfsRepairGetVolumeId((__int64)v5, (__int64)v258, 0, (__int64)P, v311);
+          v434 = 0LL;
           v262 = 1;
-          v380 = 1;
+          v378 = 1;
           while ( v262 < 11 )
           {
-            v263 = (v434[v262] - v434[v262 - 1]) / 0xAuLL;
-            *(&v436 + v262) = v263;
+            v263 = (v432[v262] - v432[v262 - 1]) / 0xAuLL;
+            *(&v434 + v262) = v263;
             if ( v263 > v260 )
             {
-              v356 = v355;
+              v354 = v353;
               v261 = v260;
-              v406 = v260;
+              v404 = v260;
               v260 = v263;
-              v420 = v263;
-              v355 = v262;
+              v418 = v263;
+              v353 = v262;
             }
             else if ( v263 > v261 )
             {
-              v356 = v262;
+              v354 = v262;
               v261 = v263;
-              v406 = v263;
+              v404 = v263;
             }
-            v380 = ++v262;
+            v378 = ++v262;
           }
           if ( v259 )
           {
-            v342 = (1000 * v260 / v259 + 5) / 0xA;
+            v340 = (1000 * v260 / v259 + 5) / 0xA;
           }
           else
           {
-            v342 = 0LL;
+            v340 = 0LL;
           }
           if ( v259 )
           {
@@ -987,9 +985,9 @@ LABEL_562:
           {
             TargetDevice = 0LL;
           }
-          IoPerfPrintTimeInterval(v259, 1u, v449, 50LL);
-          IoPerfPrintTimeInterval(v260, 1u, &v448, 50LL);
-          IoPerfPrintTimeInterval(v261, 1u, v447, 50LL);
+          IoPerfPrintTimeInterval(v259, 1u, v447);
+          IoPerfPrintTimeInterval(v260, 1u, &v446);
+          IoPerfPrintTimeInterval(v261, 1u, v445);
           if ( (Microsoft_Windows_NtfsEnableBits & 0x800) != 0 )
           {
             v264 = *((_QWORD *)v258 + 31);
@@ -1001,7 +999,7 @@ LABEL_562:
             {
               v267 = 0;
             }
-            LODWORD(v341) = v267;
+            LODWORD(v339) = v267;
             v268 = *(unsigned __int16 *)(v264 + 6);
             if ( (unsigned __int16)v268 > 0x40u || (v268 & 1) != 0 )
             {
@@ -1015,42 +1013,44 @@ LABEL_562:
             v274 = v258[3372] >> 1;
             v275 = v258[3968] >> 1;
             LOWORD(v268) = (unsigned __int16)v268 >> 1;
-            LODWORD(v335) = v268;
-            LOWORD(v336) = LOWORD(P[0]) >> 1;
+            LODWORD(v333) = v268;
+            LOWORD(v334) = LOWORD(P[0]) >> 1;
             McTemplateK0jhzr1hzr3hzr5jqzr8qzr10qzr12qzr14qqzr17pxzxzxxzxttxxxxxxxxxx_EtwWriteTransfer(
               (__int64)NtfsGeneralEventProvider_Context,
               (__int64)&NTFS_VOLUME_MOUNTED,
               *(const GUID **)&Guid[0].Data1,
-              (__int64)(v360 + 988),
+              (__int64)(v358 + 988),
               LOWORD(P[0]) >> 1,
               (__int64)P[1],
               v268,
               (__int64)&p_Parameters[1],
               v275,
-              v360[993],
+              v358[993],
               (__int64)(v258 + 3944),
               v274,
-              v360[844],
+              v358[844],
               v273,
-              v360[846],
+              v358[846],
               v272,
-              v360[848],
+              v358[848],
               v271,
-              v360[850],
-              (char)v341,
+              v358[850],
+              (char)v339,
               v270,
-              v360[852],
+              v358[852],
               0,
-              (char)v389,
-              v449,
-              v355,
-              &v448,
-              v342,
-              v356,
+              (char)v387,
               v447,
+              v353,
+              &v446,
+              v340,
+              v354,
+              v445,
               (char)TargetDevice,
               v269,
               v265 != 0,
+              v435,
+              v436,
               v437,
               v438,
               v439,
@@ -1058,85 +1058,80 @@ LABEL_562:
               v441,
               v442,
               v443,
-              v444,
-              v445,
-              v446);
+              v444);
             v5 = (char *)Context1;
-            v258 = (unsigned __int16 *)v360;
+            v258 = (unsigned __int16 *)v358;
           }
-          if ( v313[0] )
+          if ( v311[0] )
           {
             ExFreePoolWithTag(P[1], 0);
-            v313[0] = 0;
+            v311[0] = 0;
           }
           NtfsTelemetryFillVcbVolumeState((__int64)v258);
           if ( NtfsTelemetryGuard(0x800u) )
           {
-            LOWORD(v309) = 11;
-            NtfsTelemetryMount((__int64)v5, Guid, (__int64)v258, v318, (__int64)Resource, v309, (__int64)v434);
+            LOWORD(v307) = 11;
+            NtfsTelemetryMount((__int64)v5, Guid, (__int64)v258, v316, (__int64)Resource, v307, (__int64)v432);
           }
           NtfsPurgeFileRecordCache((__int64)v5);
           ExAcquireResourceExclusiveLite((PERESOURCE)(v258 + 3440), 1u);
-          v315 = 1;
+          v313 = 1;
           ExAcquireResourceExclusiveLite(&::Resource, 1u);
-          v321 = 1;
+          v319 = 1;
           NtfsSetIrpContextVcb((__int64)v5, (__int64)v258);
           if ( (dword_1C00A81B8 & 0x1000) != 0 )
           {
             ExReleaseResourceLite(&::Resource);
-            v321 = 0;
+            v319 = 0;
             ExReleaseResourceLite((PERESOURCE)(v258 + 3440));
-            v315 = 0;
+            v313 = 0;
             NtfsShutdownVolume(v5);
             ExAcquireResourceExclusiveLite((PERESOURCE)(v258 + 3440), 1u);
-            v315 = 1;
+            v313 = 1;
             ExAcquireResourceExclusiveLite(&::Resource, 1u);
-            v321 = 1;
+            v319 = 1;
           }
-          LOBYTE(v276) = 1;
-          NtfsSetVcbShortNameCreationFlag((__int64)v5, (__int64)v258, LOBYTE(v311[0]) >> 7, v276);
+          NtfsSetVcbShortNameCreationFlag((__int64)v5, (__int64)v258, LOBYTE(v309[0]) >> 7);
           NtfsSetVcbCorruptionHandlingFlags((__int64)v258);
-          v277 = 0;
-          v327 = 0;
-          v278 = dword_1C00A85C4;
+          v276 = 0;
+          v325 = 0;
+          v277 = dword_1C00A85C4;
           if ( dword_1C00A85C4 >= 0 && (dword_1C00A85C4 & 0x40000000) == 0 )
           {
-            v278 = dword_1C00A85C4 | 0x80000000;
-            dword_1C00A85C4 = v278;
-            v277 = 1;
-            v327 = 1;
-            if ( (v278 & 1) != 0 )
+            v277 = dword_1C00A85C4 | 0x80000000;
+            dword_1C00A85C4 = v277;
+            v276 = 1;
+            v325 = 1;
+            if ( (v277 & 1) != 0 )
             {
-              v278 |= 2u;
-              dword_1C00A85C4 = v278;
+              v277 |= 2u;
+              dword_1C00A85C4 = v277;
             }
           }
-          v279 = *(_QWORD *)(*((_QWORD *)v258 + 31) + 16LL);
-          if ( (*(_DWORD *)(v279 + 48) & 0x100) != 0 && (v278 & 2) != 0 )
+          if ( (*(_DWORD *)(*(_QWORD *)(*((_QWORD *)v258 + 31) + 16LL) + 48LL) & 0x100) != 0 && (v277 & 2) != 0 )
           {
             if ( byte_1C00A7CDA == 1
-              && ((v279 = qword_1C00A85C8) == 0
-               || (LOBYTE(v279) = *((_BYTE *)v258 + 488),
-                   *((_QWORD *)v258 + 37) <= (qword_1C00A85C8 + *((unsigned int *)v258 + 120)) >> v279)) )
+              && (!qword_1C00A85C8
+               || *((_QWORD *)v258 + 37) <= (qword_1C00A85C8 + *((unsigned int *)v258 + 120)) >> *((_BYTE *)v258 + 488)) )
             {
-              if ( (v278 & 1) != 0 )
+              if ( (v277 & 1) != 0 )
               {
-                v290 = v278 & 0xFFFFFFFE;
+                v288 = v277 & 0xFFFFFFFE;
 LABEL_703:
-                v327 = 1;
-                v277 = 1;
-                dword_1C00A85C4 = v290;
+                v325 = 1;
+                v276 = 1;
+                dword_1C00A85C4 = v288;
               }
             }
-            else if ( (v278 & 1) == 0 )
+            else if ( (v277 & 1) == 0 )
             {
-              v290 = v278 | 1;
+              v288 = v277 | 1;
               goto LABEL_703;
             }
           }
-          if ( v277 )
+          if ( v276 )
           {
-            NtfsUpdateDisableLastAccessValue(v279);
+            NtfsUpdateDisableLastAccessValue();
           }
           NtfsUpdateProjectedCorruptionState((__int64)v5, (__int64)v258);
           if ( (*((_DWORD *)v258 + 1) & 0x8000823) == 1
@@ -1145,135 +1140,135 @@ LABEL_703:
           {
             NtfsSendVolumeCorruptionActionEvent((__int64)v5, (__int64)v258);
           }
-          v280 = v258 + 4;
-          v281 = (_QWORD *)qword_1C00A7E40;
+          v278 = v258 + 4;
+          v279 = (_QWORD *)qword_1C00A7E40;
           if ( *(__int64 **)qword_1C00A7E40 != &qword_1C00A7E38 )
           {
             __fastfail(3u);
           }
-          *v280 = &qword_1C00A7E38;
-          *((_QWORD *)v258 + 2) = v281;
-          *v281 = v280;
+          *v278 = &qword_1C00A7E38;
+          *((_QWORD *)v258 + 2) = v279;
+          *v279 = v278;
           qword_1C00A7E40 = (__int64)(v258 + 4);
           KeAcquireGuardedMutex((PKGUARDED_MUTEX)(v258 + 360));
-          v282 = *((_QWORD *)v258 + 41);
-          *((_QWORD *)v258 + 41) = v282;
-          if ( v282 > *((_QWORD *)v258 + 1050) )
+          v280 = *((_QWORD *)v258 + 41);
+          *((_QWORD *)v258 + 41) = v280;
+          if ( v280 > *((_QWORD *)v258 + 1050) )
           {
-            *((_QWORD *)v258 + 1050) = v282;
+            *((_QWORD *)v258 + 1050) = v280;
           }
-          if ( v282 < *((_QWORD *)v258 + 1049) )
+          if ( v280 < *((_QWORD *)v258 + 1049) )
           {
-            *((_QWORD *)v258 + 1049) = v282;
+            *((_QWORD *)v258 + 1049) = v280;
           }
-          v283 = *((_QWORD *)v258 + 38) - *((_QWORD *)v258 + 806) - (v282 >> 8) - v282;
-          if ( v283 <= 0 )
+          v281 = *((_QWORD *)v258 + 38) - *((_QWORD *)v258 + 806) - (v280 >> 8) - v280;
+          if ( v281 <= 0 )
           {
-            v283 = 0LL;
+            v281 = 0LL;
           }
           do
           {
-            v284 = *((_QWORD *)v258 + 1053);
-            v285 = v284;
-            if ( v283 < v284 )
+            v282 = *((_QWORD *)v258 + 1053);
+            v283 = v282;
+            if ( v281 < v282 )
             {
-              v285 = _InterlockedCompareExchange64((volatile signed __int64 *)v258 + 1053, v283, v284);
+              v283 = _InterlockedCompareExchange64((volatile signed __int64 *)v258 + 1053, v281, v282);
             }
           }
-          while ( v285 != v284 );
-          v286 = Context;
+          while ( v283 != v282 );
+          v284 = Context;
           do
           {
-            v287 = v286[1054];
-            v288 = v287;
-            if ( v283 > v287 )
+            v285 = v284[1054];
+            v286 = v285;
+            if ( v281 > v285 )
             {
-              v288 = _InterlockedCompareExchange64(v286 + 1054, v283, v287);
+              v286 = _InterlockedCompareExchange64(v284 + 1054, v281, v285);
             }
           }
-          while ( v288 != v287 );
+          while ( v286 != v285 );
           KeReleaseGuardedMutex((PKGUARDED_MUTEX)(v258 + 360));
           ExReleaseResourceLite(&::Resource);
-          v321 = 0;
-          v289 = Context;
+          v319 = 0;
+          v287 = Context;
           if ( (*((_DWORD *)Context + 1748) & 8) != 0 )
           {
             NtfsTriggerSpotVerify((__int64)v5, (__int64)Context, dword_1C00A8028);
           }
           ExReleaseResourceLite((PERESOURCE)(v258 + 3440));
-          v315 = 0;
-          if ( v385 )
+          v313 = 0;
+          if ( v383 )
           {
-            *v385 = v289;
+            *v383 = v287;
           }
-          if ( *(_QWORD *)v375 )
+          if ( *(_QWORD *)v373 )
           {
-            EfsNotifyVolumeMount(*v382);
+            EfsNotifyVolumeMount(*v380);
           }
-          KeClearEvent((PRKEVENT)(*(_QWORD *)(v289[791] + 24LL) + 1280LL));
-          _InterlockedOr((volatile signed __int32 *)(v289[791] + 136LL), 0x4000u);
-          ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)(v289[791] + 24LL) + 912LL), 1u);
+          KeClearEvent((PRKEVENT)(*(_QWORD *)(v287[791] + 24LL) + 1280LL));
+          _InterlockedOr((volatile signed __int32 *)(v287[791] + 136LL), 0x4000u);
+          ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)(v287[791] + 24LL) + 912LL), 1u);
 LABEL_569:
-          v254 = v318;
+          v254 = v316;
           if ( NtfsStatusDebugFlags
-            && v318
-            && v318 < 0xFFFFFFED
-            && v318 != 259
-            && v318 != -1073741807
-            && v318 - 298 > 1
-            && v318 != 294
-            && v318 + 2147483643 > 1
-            && v318 != -1073741802
-            && v318 != -1073741608 )
+            && v316
+            && v316 < 0xFFFFFFED
+            && v316 != 259
+            && v316 != -1073741807
+            && v316 - 298 > 1
+            && v316 != 294
+            && v316 + 2147483643 > 1
+            && v316 != -1073741802
+            && v316 != -1073741608 )
           {
-            NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, v318, 0x4615DCu);
+            NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, v316, 0x4615DCu);
           }
-          NtfsExtendedCompleteRequestInternal((__int64)v5, (_IRP *)v340, v254, v391 != 0LL, v254 >= 0);
+          NtfsExtendedCompleteRequestInternal((__int64)v5, (_IRP *)v338, v254, v389 != 0LL, v254 >= 0);
           if ( v254 >= 0 )
           {
             ObfDereferenceObject(*((PVOID *)Context + 28));
           }
           return (unsigned int)v254;
         }
-        v369 = 0LL;
+        v367 = 0LL;
         *((_DWORD *)v5 + 6) = 0;
         do
         {
-          v320 = 0;
+          v318 = 0;
           NtfsReleaseAllResources((__int64)v5);
           if ( (*((_DWORD *)v5 + 92) & 1) != 0 || (*((_DWORD *)v5 + 4) & 0x3000) != 0 )
           {
-            NtfsProcessAttachedCorruptions((__int64)v5, &v320);
+            NtfsProcessAttachedCorruptions((__int64)v5, &v318);
           }
         }
-        while ( v320 );
+        while ( v318 );
         NtfsFillVcbVolumeGuid((__int64)v5);
         NtfsFillVcbVolumeName((__int64)v5, (__int64)p_Flags, 0);
-        if ( v330 && v11 != STATUS_CANT_WAIT && v11 != STATUS_LOG_FILE_FULL )
+        if ( v328 && v11 != STATUS_CANT_WAIT && v11 != STATUS_LOG_FILE_FULL )
         {
-          NtfsRepairGetVolumeId((__int64)v5, (__int64)p_Flags, 1, (__int64)P, v313);
+          NtfsRepairGetVolumeId((__int64)v5, (__int64)p_Flags, 1, (__int64)P, v311);
           if ( (Microsoft_Windows_NtfsEnableBits & 0x1000000) != 0 )
           {
-            v298 = *((_DWORD *)p_Flags + 1685);
-            if ( (unsigned int)(v298 - 1) > 0x12 )
+            v296 = *((_DWORD *)p_Flags + 1685);
+            if ( (unsigned int)(v296 - 1) > 0x12 )
+            {
+              v296 = 0;
+            }
+            LODWORD(v339) = v296;
+            v297 = *((_QWORD *)p_Flags + 31);
+            v298 = *(unsigned __int16 *)(v297 + 6);
+            if ( (unsigned __int16)v298 > 0x40u || (v298 & 1) != 0 )
             {
               v298 = 0;
             }
-            LODWORD(v341) = v298;
-            v299 = *((_QWORD *)p_Flags + 31);
-            v300 = *(unsigned __int16 *)(v299 + 6);
-            if ( (unsigned __int16)v300 > 0x40u || (v300 & 1) != 0 )
-            {
-              v300 = 0;
-            }
-            v301 = *((unsigned __int16 *)p_Flags + 3404) >> 1;
-            v302 = *((unsigned __int16 *)p_Flags + 3396) >> 1;
-            v303 = *((unsigned __int16 *)p_Flags + 3388) >> 1;
-            v304 = *((unsigned __int16 *)p_Flags + 3380) >> 1;
-            v305 = *((unsigned __int16 *)p_Flags + 3372) >> 1;
-            v306 = *((_WORD *)p_Flags + 3968) >> 1;
-            LOWORD(v300) = (unsigned __int16)v300 >> 1;
-            v336 = v300;
+            v299 = *((unsigned __int16 *)p_Flags + 3404) >> 1;
+            v300 = *((unsigned __int16 *)p_Flags + 3396) >> 1;
+            v301 = *((unsigned __int16 *)p_Flags + 3388) >> 1;
+            v302 = *((unsigned __int16 *)p_Flags + 3380) >> 1;
+            v303 = *((unsigned __int16 *)p_Flags + 3372) >> 1;
+            v304 = *((_WORD *)p_Flags + 3968) >> 1;
+            LOWORD(v298) = (unsigned __int16)v298 >> 1;
+            v334 = v298;
             McTemplateK0jhzr1hzr3hzr5jqzr8qzr10qzr12qzr14qqzr17di_EtwWriteTransfer(
               (__int64)NtfsGeneralEventProvider_Context,
               (__int64)&MOUNT_FAILED,
@@ -1281,74 +1276,74 @@ LABEL_569:
               (__int64)(p_Flags + 7904),
               LOWORD(P[0]) >> 1,
               (__int64)P[1],
-              v300,
-              v299 + 32,
-              v306,
+              v298,
+              v297 + 32,
+              v304,
               *((_QWORD *)p_Flags + 993),
               (__int64)(p_Flags + 7888),
-              v305,
-              *((_QWORD *)p_Flags + 844),
-              v304,
-              *((_QWORD *)p_Flags + 846),
               v303,
-              *((_QWORD *)p_Flags + 848),
+              *((_QWORD *)p_Flags + 844),
               v302,
-              *((_QWORD *)p_Flags + 850),
-              (char)v341,
+              *((_QWORD *)p_Flags + 846),
               v301,
+              *((_QWORD *)p_Flags + 848),
+              v300,
+              *((_QWORD *)p_Flags + 850),
+              (char)v339,
+              v299,
               *((_QWORD *)p_Flags + 852),
               v11,
-              v314);
+              v312);
             v5 = (char *)Context1;
           }
-          if ( v313[0] )
+          if ( v311[0] )
           {
             ExFreePoolWithTag(P[1], 0);
-            v313[0] = 0;
+            v311[0] = 0;
           }
-          v307 = KeQueryUnbiasedInterruptTime();
-          v421 = v307;
+          v305 = KeQueryUnbiasedInterruptTime();
+          v419 = v305;
           if ( NtfsTelemetryGuard(0x200u) )
           {
-            NtfsTelemetryFailedMount((__int128 **)Guid, (__int64)p_Flags, v11, v314, v307 - v384);
+            NtfsTelemetryFailedMount((__int128 **)Guid, (__int64)p_Flags, v11, v312, v305 - v382);
           }
         }
-        NtfsPerformDismountOnVcb(v5, (__int64)p_Flags, 1, 1, 6, &v369);
+        NtfsPerformDismountOnVcb(v5, (__int64)p_Flags, 1, 1, 6, &v367);
         if ( (*((_DWORD *)v5 + 3) & 0x8000) != 0
           || (v253 = *(_DWORD *)(*((_QWORD *)v5 + 17) + 20LL), v253 == -1073741432)
           || v253 == -1073741608 )
         {
-          if ( v369 )
+          if ( v367 )
           {
-            p_Parameters->ProviderId = v369;
+            p_Parameters->ProviderId = v367;
           }
         }
         NtfsSetIrpContextVcb((__int64)v5, 0LL);
       }
-      if ( v312 )
+      if ( v310 )
       {
         goto LABEL_562;
       }
       goto LABEL_615;
     }
     p_Flags = (char *)*((_QWORD *)v5 + 12);
-    v335 = p_Flags;
+    v333 = p_Flags;
     Context = p_Flags;
-    v338 = p_Flags;
-    *((_DWORD *)p_Flags + 2153) = HIDWORD(v342);
+    v336 = p_Flags;
+    *((_DWORD *)p_Flags + 2153) = HIDWORD(v340);
     *((_DWORD *)p_Flags + 2152) = SharedUserData.SystemTime.LowPart;
     PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)528, *((unsigned int *)p_Flags + 91), 'oMtN');
-    v353 = PoolWithTag;
-    v342 = (unsigned __int64)PoolWithTag;
-    BootSector = NtfsReadBootSector((_LIST_ENTRY *)v5, (_IRP *)v340, (__int64)p_Flags, PoolWithTag, 3);
-    v416 = BootSector;
+    v351 = PoolWithTag;
+    v340 = (unsigned __int64)PoolWithTag;
+    BootSector = NtfsReadBootSector((_LIST_ENTRY *)v5, (_IRP *)v338, (__int64)p_Flags, PoolWithTag, 3);
+    v414 = BootSector;
     if ( !NtfsIsBootSectorNtfs((__int64)PoolWithTag, (__int64)p_Flags) )
     {
       v11 = STATUS_UNRECOGNIZED_VOLUME;
       if ( !NtfsStatusDebugFlags )
       {
 LABEL_12:
-        v318 = v11;
+        v316 = v11;
 LABEL_13:
         p_Flags = (char *)Context;
         goto LABEL_520;
@@ -1358,35 +1353,35 @@ LABEL_104:
       NtfsStatusTraceAndDebugInternal(0LL, 0xC000014F, v87);
       goto LABEL_12;
     }
-    v330 = 1;
+    v328 = 1;
     NtfsInitializePerVolumeTelemetry((__int64)p_Flags);
-    v314 = 0x1B300460553LL;
+    v312 = 0x1B300460553LL;
     NtfsFillVcbVolumeGuid((__int64)v5);
     NtfsFillVcbVolumeName((__int64)v5, (__int64)p_Flags, 0);
     NtfsTelemetryFillVcbMountGuid((UUID *)p_Flags);
-    v14 = v353;
-    v394 = *(_WORD *)((char *)v353 + 11);
-    v15 = v394;
-    v395 = *((_BYTE *)v353 + 13);
-    v16 = v395;
-    v396 = *((_WORD *)v353 + 7);
-    v397 = *((_BYTE *)v353 + 16);
-    v398 = *(_WORD *)((char *)v353 + 17);
-    v399 = *(_WORD *)((char *)v353 + 19);
-    v400 = *((_BYTE *)v353 + 21);
-    v401 = *((_WORD *)v353 + 11);
-    v402 = *((_WORD *)v353 + 12);
-    v403 = *((_WORD *)v353 + 13);
-    v404 = *((_DWORD *)v353 + 7);
-    v405 = *((_DWORD *)v353 + 8);
-    *((_DWORD *)p_Flags + 91) = v394;
+    v14 = v351;
+    v392 = *(_WORD *)((char *)v351 + 11);
+    v15 = v392;
+    v393 = *((_BYTE *)v351 + 13);
+    v16 = v393;
+    v394 = *((_WORD *)v351 + 7);
+    v395 = *((_BYTE *)v351 + 16);
+    v396 = *(_WORD *)((char *)v351 + 17);
+    v397 = *(_WORD *)((char *)v351 + 19);
+    v398 = *((_BYTE *)v351 + 21);
+    v399 = *((_WORD *)v351 + 11);
+    v400 = *((_WORD *)v351 + 12);
+    v401 = *((_WORD *)v351 + 13);
+    v402 = *((_DWORD *)v351 + 7);
+    v403 = *((_DWORD *)v351 + 8);
+    *((_DWORD *)p_Flags + 91) = v392;
     v17 = v15 * NtfsGetTrueSectorsPerCluster(v16);
     v18 = (unsigned int *)(p_Flags + 356);
-    *(_QWORD *)&v367[1] = p_Flags + 356;
+    *(_QWORD *)&v365[1] = p_Flags + 356;
     *((_DWORD *)p_Flags + 89) = v17;
     if ( (unsigned int)(v17 - 512) > 0x1FFE00 || ((v17 - 1) & v17) != 0 )
     {
-      v314 = 0x1B400460597LL;
+      v312 = 0x1B400460597LL;
       v11 = STATUS_UNRECOGNIZED_VOLUME;
       if ( !NtfsStatusDebugFlags )
       {
@@ -1397,15 +1392,15 @@ LABEL_104:
     }
     NtfsComputeTrimLimitsForVolume(p_Flags);
     *((_QWORD *)p_Flags + 53) = v14[5];
-    v381 = (LONGLONG *)(p_Flags + 408);
+    v379 = (LONGLONG *)(p_Flags + 408);
     *((_QWORD *)p_Flags + 51) = v14[6];
     *((_QWORD *)p_Flags + 52) = v14[7];
-    v314 = 0x1B5004605B3LL;
-    v343 = (unsigned int *)(p_Flags + 4);
-    v349 = (unsigned int *)(p_Flags + 4);
+    v312 = 0x1B5004605B3LL;
+    v341 = (unsigned int *)(p_Flags + 4);
+    v347 = (unsigned int *)(p_Flags + 4);
     if ( (*((_DWORD *)p_Flags + 1) & 0x2000000) == 0 )
     {
-      NtfsSynchronizeBootSectors((_LIST_ENTRY *)v5, (_IRP *)v340, (__int64)p_Flags, v14, BootSector);
+      NtfsSynchronizeBootSectors((_LIST_ENTRY *)v5, (_IRP *)v338, (__int64)p_Flags, v14, BootSector);
     }
     v19 = p_Flags + 6700;
     if ( (dword_1C00A81B8 & 0x20) != 0 )
@@ -1420,12 +1415,12 @@ LABEL_104:
     *((_DWORD *)p_Flags + 120) = *v18 - 1;
     *((_DWORD *)p_Flags + 121) = ~(v20 - 1);
     v21 = p_Flags + 488;
-    v364 = p_Flags + 488;
+    v362 = p_Flags + 488;
     *((_DWORD *)p_Flags + 122) = 0;
     v22 = 0;
     while ( 1 )
     {
-      v319 = v20;
+      v317 = v20;
       v23 = *((_DWORD *)p_Flags + 122);
       if ( v20 <= 1 )
       {
@@ -1445,13 +1440,13 @@ LABEL_104:
     v26 = *(_BYTE *)v21;
     *((_DWORD *)p_Flags + 2060) = (v25 + *((_QWORD *)p_Flags + 1029)) >> *(_BYTE *)v21;
     *((_QWORD *)p_Flags + 70) = (v25 + *((_QWORD *)p_Flags + 69)) >> v26;
-    v27 = (char *)v353;
-    v28 = v342;
-    v29 = *(char *)(v342 + 64);
+    v27 = (char *)v351;
+    v28 = v340;
+    v29 = *(char *)(v340 + 64);
     v30 = (unsigned int *)(p_Flags + 360);
-    v31 = *(unsigned int **)&v367[1];
-    v339 = (ULONG *)(p_Flags + 360);
-    if ( *((char *)v353 + 64) >= 0 )
+    v31 = *(unsigned int **)&v365[1];
+    v337 = (ULONG *)(p_Flags + 360);
+    if ( *((char *)v351 + 64) >= 0 )
     {
       *((_DWORD *)p_Flags + 90) = v29 << v22;
       v176 = v27[64];
@@ -1470,11 +1465,11 @@ LABEL_104:
     }
     *((_DWORD *)p_Flags + 98) = v176;
 LABEL_30:
-    v387 = (ULONG *)(p_Flags + 360);
+    v385 = (ULONG *)(p_Flags + 360);
     v34 = *v30;
     if ( *v30 > 0x40000 )
     {
-      v314 = 0x22700460622LL;
+      v312 = 0x22700460622LL;
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal(0LL, 0xC0000032, 0x460623u);
@@ -1482,12 +1477,12 @@ LABEL_30:
       v11 = STATUS_DISK_CORRUPT_ERROR;
       goto LABEL_12;
     }
-    v392 = p_Flags + 492;
+    v390 = p_Flags + 492;
     *((_DWORD *)p_Flags + 123) = 0;
     v35 = 0;
     while ( 1 )
     {
-      v319 = v34;
+      v317 = v34;
       v36 = *((_DWORD *)p_Flags + 123);
       if ( v34 <= 1 )
       {
@@ -1506,7 +1501,7 @@ LABEL_30:
     v38 = *(_BYTE *)v21;
     *((_DWORD *)p_Flags + 100) = 0x100000000LL >> *(_BYTE *)v21;
     v39 = *(char *)(v28 + 68);
-    if ( *((char *)v353 + 68) < 0 )
+    if ( *((char *)v351 + 68) < 0 )
     {
       v177 = 1 << -(char)v39;
       *((_DWORD *)p_Flags + 88) = v177;
@@ -1534,9 +1529,9 @@ LABEL_30:
       *((_WORD *)p_Flags + 388) = -256;
     }
     *((_DWORD *)p_Flags + 86) = (5 * *v30) >> 4;
-    v41 = v353;
-    *((_QWORD *)p_Flags + 55) = *((_QWORD *)v353 + 9);
-    *(_DWORD *)(*(_QWORD *)v375 + 24LL) = v41[18];
+    v41 = v351;
+    *((_QWORD *)p_Flags + 55) = *((_QWORD *)v351 + 9);
+    *(_DWORD *)(*(_QWORD *)v373 + 24LL) = v41[18];
     v42 = *v31;
     v43 = v42;
     if ( (unsigned int)v42 < 0x10000 )
@@ -1549,7 +1544,7 @@ LABEL_30:
     *((_QWORD *)p_Flags + 982) = v44;
     *((_QWORD *)p_Flags + 983) = v44 - 0x40000000;
     *((_QWORD *)p_Flags + 602) = v44 >> *(_BYTE *)v21;
-    if ( (*((_DWORD *)*v382 + 12) & 0x100) != 0 )
+    if ( (*((_DWORD *)*v380 + 12) & 0x100) != 0 )
     {
       ++*((_DWORD *)p_Flags + 70);
       dword_1C00A81B8 |= 0x100000u;
@@ -1563,43 +1558,43 @@ LABEL_30:
       SetFlagInterlocked((unsigned int *)p_Flags + 6, 0x8000000u);
     }
     NtfsInitializeMftViewCounts((__int64)p_Flags);
-    v314 = 0x1B6004606E9LL;
-    v45 = v382;
-    v11 = ObQueryNameString(*v382, 0LL, 0, &ReturnLength);
-    v318 = v11;
+    v312 = 0x1B6004606E9LL;
+    v45 = v380;
+    v11 = ObQueryNameString(*v380, 0LL, 0, &ReturnLength);
+    v316 = v11;
     if ( v11 == STATUS_INFO_LENGTH_MISMATCH )
     {
-      v376 = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), ReturnLength, 'oMtN');
-      v11 = ObQueryNameString(*v45, (POBJECT_NAME_INFORMATION)v376, ReturnLength, &ReturnLength);
-      v318 = v11;
+      v374 = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), ReturnLength, 'oMtN');
+      v11 = ObQueryNameString(*v45, (POBJECT_NAME_INFORMATION)v374, ReturnLength, &ReturnLength);
+      v316 = v11;
     }
     if ( v11 < 0 )
     {
-      v314 = 0x1B700460713LL;
+      v312 = 0x1B700460713LL;
       goto LABEL_520;
     }
-    v314 = 0x1B800460717LL;
-    v46 = (const void **)v376;
-    v47 = *(_WORD *)v376;
-    v418 = p_Flags + 7936;
+    v312 = 0x1B800460717LL;
+    v46 = (const void **)v374;
+    v47 = *(_WORD *)v374;
+    v416 = p_Flags + 7936;
     *((_WORD *)p_Flags + 3968) = v47;
     *((_WORD *)p_Flags + 3969) = v47;
     v48 = ExAllocatePoolWithTag((POOL_TYPE)(PoolType | 0x10), *(unsigned __int16 *)v46, 'oMtN');
-    v419 = (__int64 *)(p_Flags + 7944);
+    v417 = (__int64 *)(p_Flags + 7944);
     *((_QWORD *)p_Flags + 993) = v48;
     memmove(v48, v46[1], *(unsigned __int16 *)v46);
-    v434[1] = KeQueryUnbiasedInterruptTime();
-    v49 = 4 * *v339;
-    v50 = v364;
-    v51 = (v49 + *((_DWORD *)p_Flags + 120)) >> *v364;
-    v415 = (v49 + *((_DWORD *)p_Flags + 120)) >> *v364;
-    v52 = **(_DWORD **)&v367[1];
-    if ( v49 >= **(_DWORD **)&v367[1] )
+    v432[1] = KeQueryUnbiasedInterruptTime();
+    v49 = 4 * *v337;
+    v50 = v362;
+    v51 = (v49 + *((_DWORD *)p_Flags + 120)) >> *v362;
+    v413 = (v49 + *((_DWORD *)p_Flags + 120)) >> *v362;
+    v52 = **(_DWORD **)&v365[1];
+    if ( v49 >= **(_DWORD **)&v365[1] )
     {
       v52 = v49;
     }
     v53 = *((_QWORD *)p_Flags + 52);
-    if ( *v381 <= v53 )
+    if ( *v379 <= v53 )
     {
       v54 = *((_QWORD *)p_Flags + 52) - *((_QWORD *)p_Flags + 51);
     }
@@ -1608,9 +1603,9 @@ LABEL_30:
       v54 = *((_QWORD *)p_Flags + 51) - v53;
     }
     v55 = v52;
-    if ( v54 << *(_BYTE *)v364 < v52 )
+    if ( v54 << *(_BYTE *)v362 < v52 )
     {
-      v314 = 0x1B900460756LL;
+      v312 = 0x1B900460756LL;
       v11 = STATUS_UNRECOGNIZED_VOLUME;
       if ( !NtfsStatusDebugFlags )
       {
@@ -1619,19 +1614,19 @@ LABEL_30:
       v87 = 4589399;
       goto LABEL_104;
     }
-    if ( **(_DWORD **)&v367[1] > (unsigned int)dword_1C00A8488 )
+    if ( **(_DWORD **)&v365[1] > (unsigned int)dword_1C00A8488 )
     {
-      v318 = NtfsReallocateReservedCompressionBuffers((__int64)v5, (__int64)p_Flags);
-      if ( (v318 & 0x80000000) != 0 )
+      v316 = NtfsReallocateReservedCompressionBuffers((__int64)v5, (__int64)p_Flags);
+      if ( (v316 & 0x80000000) != 0 )
       {
-        v314 = 0x22300460766LL;
-        v11 = v318;
+        v312 = 0x22300460766LL;
+        v11 = v316;
         if ( !NtfsStatusDebugFlags
-          || v318 >= 0xFFFFFFED
-          || v318 == -1073741802
-          || v318 == -1073741807
-          || v318 + 2147483643 <= 1
-          || v318 == -1073741608 )
+          || v316 >= 0xFFFFFFED
+          || v316 == -1073741802
+          || v316 == -1073741807
+          || v316 + 2147483643 <= 1
+          || v316 == -1073741608 )
         {
           goto LABEL_13;
         }
@@ -1642,19 +1637,19 @@ LABEL_288:
       }
     }
     v56 = (int *)*((_QWORD *)p_Flags + 699);
-    if ( **(_DWORD **)&v367[1] > (unsigned int)v56[36] && v56 == &dword_1C00A84D8 )
+    if ( **(_DWORD **)&v365[1] > (unsigned int)v56[36] && v56 == &dword_1C00A84D8 )
     {
-      v318 = NtfsReallocateReservedUsaBuffer((__int64)v5, (__int64)p_Flags);
-      if ( (v318 & 0x80000000) != 0 )
+      v316 = NtfsReallocateReservedUsaBuffer((__int64)v5, (__int64)p_Flags);
+      if ( (v316 & 0x80000000) != 0 )
       {
-        v314 = 0x20F00460773LL;
-        v11 = v318;
+        v312 = 0x20F00460773LL;
+        v11 = v316;
         if ( !NtfsStatusDebugFlags
-          || v318 >= 0xFFFFFFED
-          || v318 == -1073741802
-          || v318 == -1073741807
-          || v318 + 2147483643 <= 1
-          || v318 == -1073741608 )
+          || v316 >= 0xFFFFFFED
+          || v316 == -1073741802
+          || v316 == -1073741807
+          || v316 + 2147483643 <= 1
+          || v316 == -1073741608 )
         {
           goto LABEL_13;
         }
@@ -1662,41 +1657,41 @@ LABEL_288:
         goto LABEL_288;
       }
     }
-    v377 = (unsigned int *)(p_Flags + 24);
+    v375 = (unsigned int *)(p_Flags + 24);
     if ( (*((_DWORD *)p_Flags + 6) & 0x10) == 0 && *((_QWORD *)p_Flags + 37) << *v50 >= 0xC0000000uLL )
     {
       IoPerfInitializeEntityData((struct _IO_PERF_ENTITY_DATA *)(p_Flags + 10560), (__int64)p_Flags, dword_1C00A85E4);
     }
     *((_QWORD *)p_Flags + 588) = L"$STANDARD_INFORMATION";
     *((_DWORD *)p_Flags + 1178) = 17;
-    v314 = 0x1BA0046078FLL;
-    v345 = (__int64 *)(p_Flags + 48);
+    v312 = 0x1BA0046078FLL;
+    v343 = (__int64 *)(p_Flags + 48);
     NtfsOpenSystemFile((_LIST_ENTRY *)v5, (_WORD **)p_Flags + 6, (__int64)p_Flags, 0, v55, 128, 1);
-    v363 = (__int64 *)(p_Flags + 48);
+    v361 = (__int64 *)(p_Flags + 48);
     v57 = 54;
     if ( !NtfsDiskAccountingEnabled )
     {
       v57 = 38;
     }
     CcSetAdditionalCacheAttributesEx(*(PFILE_OBJECT *)(*((_QWORD *)p_Flags + 6) + 272LL), v57);
-    v342 = v51;
-    v388 = (__int64 *)v51;
+    v340 = v51;
+    v386 = (__int64 *)v51;
     Lsn.QuadPart = v51;
-    v314 = 0x1BB004607AALL;
-    if ( !(unsigned __int8)NtfsAddNtfsMcbEntry(*((_QWORD *)p_Flags + 6) + 384LL, 0LL, *v381, v51, 0, 1u) )
+    v312 = 0x1BB004607AALL;
+    if ( !(unsigned __int8)NtfsAddNtfsMcbEntry(*((_QWORD *)p_Flags + 6) + 384LL, 0LL, *v379, v51, 0, 1u) )
     {
-      v314 = 0x1BC004607B3LL;
+      v312 = 0x1BC004607B3LL;
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC000009A, 0x4607B4u);
       }
       NtfsRaiseStatusInternal((__int64)v5, 0xC000009A, 0LL, 0LL, 4589492LL);
     }
-    v314 = 0x1BD004607BBLL;
-    v341 = (__int64 *)(p_Flags + 56);
+    v312 = 0x1BD004607BBLL;
+    v339 = (__int64 *)(p_Flags + 56);
     NtfsOpenSystemFile((_LIST_ENTRY *)v5, (_WORD **)p_Flags + 7, (__int64)p_Flags, 1, v55, 128, 1);
     CcSetAdditionalCacheAttributes(*(PFILE_OBJECT *)(*((_QWORD *)p_Flags + 7) + 272LL), 1u, 1u);
-    v314 = 0x1BE004607C7LL;
+    v312 = 0x1BE004607C7LL;
     if ( !(unsigned __int8)NtfsAddNtfsMcbEntry(
                              *((_QWORD *)p_Flags + 7) + 384LL,
                              0LL,
@@ -1705,24 +1700,24 @@ LABEL_288:
                              0,
                              1u) )
     {
-      v314 = 0x1BF004607D0LL;
+      v312 = 0x1BF004607D0LL;
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC000009A, 0x4607D1u);
       }
       NtfsRaiseStatusInternal((__int64)v5, 0xC000009A, 0LL, 0LL, 4589521LL);
     }
-    v314 = 0x1C1004607F9LL;
+    v312 = 0x1C1004607F9LL;
     v58 = p_Flags + 192;
     NtfsOpenSystemFile(
       (_LIST_ENTRY *)v5,
       (_WORD **)p_Flags + 24,
       (__int64)p_Flags,
       3,
-      *((_QWORD *)p_Flags + 37) << *(_BYTE *)v364,
+      *((_QWORD *)p_Flags + 37) << *(_BYTE *)v362,
       128,
       0);
-    v314 = 0x1C200460803LL;
+    v312 = 0x1C200460803LL;
     if ( !(unsigned __int8)NtfsAddNtfsMcbEntry(
                              *((_QWORD *)p_Flags + 24) + 384LL,
                              0LL,
@@ -1731,7 +1726,7 @@ LABEL_288:
                              0,
                              1u) )
     {
-      v314 = 0x1C30046080CLL;
+      v312 = 0x1C30046080CLL;
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC000009A, 0x46080Du);
@@ -1746,7 +1741,7 @@ LABEL_288:
     *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v58 + 176LL) + 4LL) |= 8u;
     *(_WORD *)(*(_QWORD *)(*(_QWORD *)v58 + 176LL) + 190LL) = 1;
     *(_WORD *)(*(_QWORD *)(*(_QWORD *)v58 + 176LL) + 188LL) = 1;
-    v314 = 0x1C400460827LL;
+    v312 = 0x1C400460827LL;
     v60 = 0;
     v61 = 0;
     v62 = 0;
@@ -1757,46 +1752,46 @@ LABEL_288:
     v67 = 0;
     v68 = 0;
     v69 = 0;
-    v319 = 0;
+    v317 = 0;
     v5 = (char *)Context1;
     while ( v61 < 4 )
     {
-      v331[1] = 0;
-      LODWORD(v370) = 0;
-      v348[1] = 0;
-      v348[0] = v60;
+      v329[1] = 0;
+      LODWORD(v368) = 0;
+      v346[1] = 0;
+      v346[0] = v60;
       if ( v62 )
       {
-        HIWORD(v348[1]) = v60;
+        HIWORD(v346[1]) = v60;
       }
       else
       {
-        HIWORD(v348[1]) = 1;
+        HIWORD(v346[1]) = 1;
         v63 = v64;
         v65 = v66;
         v67 = v68;
-        v69 = v319;
+        v69 = v317;
       }
-      v319 = 2 * v69;
-      NtfsReadMftRecord((__int64)v5, (__int64)p_Flags, v348, 0LL, 0, 2, &Bcb[2 * v63], &VirtualAddress);
-      NtfsMapStream((_LIST_ENTRY *)v5, *v341, (LARGE_INTEGER)(v65 * *v339), *v339, &Bcb[v319 + 1], &Src);
-      v70 = NtfsCheckFileRecord((__int64)v5, (__int64)VirtualAddress, (__int64)v348, 0LL, 0, (unsigned int *)&v370);
-      v331[1] = v70;
+      v317 = 2 * v69;
+      NtfsReadMftRecord((__int64)v5, (__int64)p_Flags, v346, 0LL, 0, 2, &Bcb[2 * v63], &VirtualAddress);
+      NtfsMapStream((_LIST_ENTRY *)v5, *v339, (LARGE_INTEGER)(v65 * *v337), *v337, &Bcb[v317 + 1], &Src);
+      v70 = NtfsCheckFileRecord((__int64)v5, (__int64)VirtualAddress, (__int64)v346, 0LL, 0, (unsigned int *)&v368);
+      v329[1] = v70;
       if ( v70 && !v67 )
       {
-        memset(v423, 0, 0x58uLL);
-        v84 = v345;
+        memset(v421, 0, 0x58uLL);
+        v84 = v343;
         if ( !NtfsLookupInFileRecord(
                 (_LIST_ENTRY *)v5,
-                *(_QWORD *)(*v345 + 176),
-                (int *)(*(_QWORD *)(*v345 + 176) + 8LL),
+                *(_QWORD *)(*v343 + 176),
+                (int *)(*(_QWORD *)(*v343 + 176) + 8LL),
                 32LL,
                 0LL,
                 0LL,
                 0,
                 0LL,
                 0,
-                (unsigned __int64)v423)
+                (unsigned __int64)v421)
           && NtfsLookupInFileRecord(
                (_LIST_ENTRY *)v5,
                *(_QWORD *)(*v84 + 176),
@@ -1807,46 +1802,46 @@ LABEL_288:
                0,
                0LL,
                0,
-               (unsigned __int64)v423) )
+               (unsigned __int64)v421) )
         {
-          v85 = *(unsigned __int16 *)(*(_QWORD *)v423 + 20LL);
-          if ( *(_BYTE *)(v85 + *(_QWORD *)v423 + 64) != 3 )
+          v85 = *(unsigned __int16 *)(*(_QWORD *)v421 + 20LL);
+          if ( *(_BYTE *)(v85 + *(_QWORD *)v421 + 64) != 3 )
           {
             goto LABEL_101;
           }
-          v86 = *(_DWORD *)(v85 + *(_QWORD *)v423 + 66) - 5046308;
-          if ( *(_DWORD *)(v85 + *(_QWORD *)v423 + 66) == 5046308 )
+          v86 = *(_DWORD *)(v85 + *(_QWORD *)v421 + 66) - 5046308;
+          if ( *(_DWORD *)(v85 + *(_QWORD *)v421 + 66) == 5046308 )
           {
-            v86 = *(unsigned __int16 *)(v85 + *(_QWORD *)v423 + 70) - 70;
+            v86 = *(unsigned __int16 *)(v85 + *(_QWORD *)v421 + 70) - 70;
           }
           if ( v86 )
           {
 LABEL_101:
             v70 = 0;
-            v331[1] = 0;
+            v329[1] = 0;
           }
         }
-        NtfsCleanupAttributeContext((__int64)v5, v423);
+        NtfsCleanupAttributeContext((__int64)v5, v421);
       }
       if ( !v70 )
       {
         if ( VirtualAddress == Src
-          || !NtfsCheckFileRecord((__int64)v5, (__int64)Src, (__int64)v348, 0LL, 0, (unsigned int *)&v370)
-          || (*v343 & 0x2000000) != 0 )
+          || !NtfsCheckFileRecord((__int64)v5, (__int64)Src, (__int64)v346, 0LL, 0, (unsigned int *)&v368)
+          || (*v341 & 0x2000000) != 0 )
         {
-          NtfsAttachCorruption_BadOrOrphanFRS((__int64)v5, 2, 0x60046089FLL, 0LL, v348, 0LL, 0);
+          NtfsAttachCorruption_BadOrOrphanFRS((__int64)v5, 2, 0x60046089FLL, 0LL, v346, 0LL, 0);
           NtfsAttachRepairInfoPriv((__int64)v5, 256, 0LL, (_LIST_ENTRY *)0x60046089FLL);
           if ( NtfsStatusDebugFlags )
           {
             NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC0000032, 0x46089Fu);
           }
-          NtfsRaiseStatusInternal((__int64)v5, 0xC0000032, (__int64 *)v348, 0LL, 4589727LL);
+          NtfsRaiseStatusInternal((__int64)v5, 0xC0000032, (__int64 *)v346, 0LL, 4589727LL);
         }
         Lsn.QuadPart = 0x7FFFFFFFFFFFFFFFLL;
-        v180 = v339;
-        NtfsPinMappedData((__int64)v5, *v345, (LARGE_INTEGER)(v60 * *v339), *v339, &Bcb[v319]);
+        v180 = v337;
+        NtfsPinMappedData((__int64)v5, *v343, (LARGE_INTEGER)(v60 * *v337), *v337, &Bcb[v317]);
         memmove(VirtualAddress, Src, *v180);
-        CcSetDirtyPinnedData(Bcb[v319], &Lsn);
+        CcSetDirtyPinnedData(Bcb[v317], &Lsn);
       }
       v69 = ++v60;
       v61 = v60;
@@ -1857,22 +1852,22 @@ LABEL_101:
       v66 = v60;
       v67 = v60;
       v68 = v60;
-      v319 = v60;
+      v317 = v60;
     }
     v71 = (char *)VirtualAddress + *((unsigned __int16 *)VirtualAddress + 10);
-    v413 = v71;
-    v314 = 0x1C5004608AALL;
+    v411 = v71;
+    v312 = 0x1C5004608AALL;
     while ( 1 )
     {
       v71 += *((unsigned int *)v71 + 1);
-      v413 = v71;
+      v411 = v71;
       if ( *(_DWORD *)v71 == 112 )
       {
         break;
       }
       if ( *(_DWORD *)v71 == -1 )
       {
-        v314 = 0x1C700460925LL;
+        v312 = 0x1C700460925LL;
         if ( NtfsStatusDebugFlags )
         {
           NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC0000012, 0x460926u);
@@ -1881,29 +1876,29 @@ LABEL_101:
       }
     }
     v72 = &v71[*((unsigned __int16 *)v71 + 10)];
-    v361 = *((_WORD *)v72 + 5);
-    v311[0] = v361;
+    v359 = *((_WORD *)v72 + 5);
+    v309[0] = v359;
     v73 = v72[8];
-    v374 = (unsigned __int8 *)(p_Flags + 778);
+    v372 = (unsigned __int8 *)(p_Flags + 778);
     p_Flags[778] = v73;
     Resource = (PERESOURCE)(p_Flags + 779);
     p_Flags[779] = v72[9];
-    LOBYTE(v336) = v73;
+    LOBYTE(v334) = v73;
     if ( (unsigned __int8)(v73 - 1) > 2u )
     {
-      v314 = 0x1C6004608C8LL;
+      v312 = 0x1C6004608C8LL;
       if ( NtfsStatusDebugFlags )
       {
         NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC0000012, 0x4608C9u);
       }
       NtfsRaiseStatusInternal((__int64)v5, 0xC0000012, 0LL, 0LL, 4589769LL);
     }
-    v325 = (unsigned __int8)v73 > 1u;
-    v74 = v377;
-    v75 = (*v377 & 0x40000) == 0;
-    if ( (*v377 & 0x40000) != 0 )
+    v323 = (unsigned __int8)v73 > 1u;
+    v74 = v375;
+    v75 = (*v375 & 0x40000) == 0;
+    if ( (*v375 & 0x40000) != 0 )
     {
-      v362->Flags |= 0x10000000u;
+      v360->Flags |= 0x10000000u;
       v75 = (*v74 & 0x40000) == 0;
     }
     if ( !v75 || (*((_WORD *)v72 + 5) & 0x400) != 0 )
@@ -1911,15 +1906,15 @@ LABEL_101:
       SetFlagInterlocked(v74, 0x100000u);
       if ( (*v74 & 0x40000) != 0 )
       {
-        v362->Flags &= ~0x40000u;
+        v360->Flags &= ~0x40000u;
       }
     }
-    v434[2] = KeQueryUnbiasedInterruptTime();
+    v432[2] = KeQueryUnbiasedInterruptTime();
     NtfsInitializeRestartTable(0x28u, 8u, 0, 0, (PERESOURCE)p_Flags + 8);
     NtfsInitializeRestartTable(0x28u, 5u, 0, 1, (PERESOURCE)(p_Flags + 1064));
     NtfsUpdateOatVersion((__int64)p_Flags, 1);
     *((_DWORD *)p_Flags + 204) = NtfsCalcMaxDirtyPagesInDirtyPageTable((__int64)p_Flags);
-    v314 = 0x1CA0046097ALL;
+    v312 = 0x1CA0046097ALL;
     NtfsOpenSystemFile((_LIST_ENTRY *)v5, (_WORD **)p_Flags + 8, (__int64)p_Flags, 2, 0LL, 128, 1);
     *((_QWORD *)p_Flags + 27) = *(_QWORD *)(*((_QWORD *)p_Flags + 8) + 272LL);
     v76 = 23;
@@ -1927,10 +1922,10 @@ LABEL_101:
     {
       v76 = 7;
     }
-    CcSetAdditionalCacheAttributesEx(*(PFILE_OBJECT *)(*((_QWORD *)v338 + 8) + 272LL), v76);
-    v314 = 0x1CB0046099BLL;
+    CcSetAdditionalCacheAttributesEx(*(PFILE_OBJECT *)(*((_QWORD *)v336 + 8) + 272LL), v76);
+    v312 = 0x1CB0046099BLL;
     NtfsPreloadAllocationInternal((__int64)v5, *((_QWORD *)p_Flags + 8), 0, 0LL, 0x7FFFFFFFFFFFFFFFLL, 0LL);
-    v319 = 0;
+    v317 = 0;
     v77 = 0;
     v78 = 0;
     v79 = 0;
@@ -1948,22 +1943,22 @@ LABEL_101:
       }
       v77 = v79 + 1;
       v81 = v77;
-      v319 = v79 + 1;
+      v317 = v79 + 1;
       v78 = ++v79;
       v80 = v77;
     }
     NtfsPurgeFileRecordCache((__int64)v5);
-    NtfsPurgeCacheSection((__int64)v5, (__int64 *)*v345, 0LL, 0, 0);
-    v434[3] = KeQueryUnbiasedInterruptTime();
-    SetFlagInterlocked(v343, 0x10u);
-    v359 = v5 + 12;
+    NtfsPurgeCacheSection((__int64)v5, (__int64 *)*v343, 0LL, 0, 0);
+    v432[3] = KeQueryUnbiasedInterruptTime();
+    SetFlagInterlocked(v341, 0x10u);
+    v357 = v5 + 12;
     v75 = (*((_DWORD *)v5 + 3) & 0x800000) == 0;
     v88 = *((_DWORD *)v5 + 3) & 0x800000;
-    v366 = v88;
+    v364 = v88;
     if ( !v75 )
     {
-      SetFlagInterlocked(v349, 0x20000000u);
-      v181 = v378[112];
+      SetFlagInterlocked(v347, 0x20000000u);
+      v181 = v376[112];
       if ( (*(_DWORD *)(*(_QWORD *)(*((_QWORD *)p_Flags + 31) + 16LL) + 48LL) & 0x100) != 0 )
       {
         NtfsForceFullChkdsk((__int64)v5, 2, 0x7004609E7LL, v181);
@@ -1973,54 +1968,54 @@ LABEL_101:
         NtfsForceProactiveScan((__int64)v5, 2, 0x1B0004609EELL, v181);
       }
     }
-    v314 = 0x1CC004609F5LL;
-    v318 = 0;
-    v324 = 0;
+    v312 = 0x1CC004609F5LL;
+    v316 = 0;
+    v322 = 0;
     NtfsStartLogFile((__int64)v5, *((_QWORD *)p_Flags + 8), (__int64)p_Flags, (__int64)(v5 + 448));
     if ( (unsigned int)(*((_DWORD *)v5 + 112) - 11) <= 1 )
     {
-      SetFlagInterlocked(v377, 0x20u);
+      SetFlagInterlocked(v375, 0x20u);
     }
-    v89 = v345;
+    v89 = v343;
     CcSetLogHandleForFileEx(
-      *(_QWORD *)(*v345 + 272),
+      *(_QWORD *)(*v343 + 272),
       *((_QWORD *)p_Flags + 29),
       (__int64)LfsFlushToLsn,
       (__int64)NtfsQueryLogFileUsage,
       *(_QWORD *)(*((_QWORD *)p_Flags + 8) + 272LL));
     CcSetLogHandleForFileEx(
-      *(_QWORD *)(*v341 + 272),
+      *(_QWORD *)(*v339 + 272),
       *((_QWORD *)p_Flags + 29),
       (__int64)LfsFlushToLsn,
       (__int64)NtfsQueryLogFileUsage,
       *(_QWORD *)(*((_QWORD *)p_Flags + 8) + 272LL));
     CcSetLoggedDataThreshold(*((_QWORD *)p_Flags + 29), *((unsigned int *)p_Flags + 204));
-    v323 = 1;
-    v314 = 0x1CD00460A1ALL;
-    if ( (*v343 & 0x2000000) == 0 )
+    v321 = 1;
+    v312 = 0x1CD00460A1ALL;
+    if ( (*v341 & 0x2000000) == 0 )
     {
-      v331[2] = NtfsRestartVolume((_LIST_ENTRY *)v5, (__int64)p_Flags, (__int64)&v324);
-      if ( v331[2] )
+      v329[2] = NtfsRestartVolume((_LIST_ENTRY *)v5, (__int64)p_Flags, (__int64)&v322);
+      if ( v329[2] )
       {
-        SetFlagInterlocked(v377, 0x40u);
+        SetFlagInterlocked(v375, 0x40u);
       }
     }
-    if ( !v88 && (*v359 & 0x800000) != 0 )
+    if ( !v88 && (*v357 & 0x800000) != 0 )
     {
-      v314 = 0x1CF00460A59LL;
+      v312 = 0x1CF00460A59LL;
       *((_DWORD *)v5 + 5) = -1073741608;
       NtfsRaiseStatusInternal((__int64)v5, 0xC00000D8, 0LL, 0LL, 4590171LL);
     }
-    if ( v324 )
+    if ( v322 )
     {
       FileOffset.QuadPart = 0LL;
       NtfsSetAndGetVolumeTimes((_LIST_ENTRY *)v5, p_Flags, 1);
       *((_DWORD *)v5 + 5) = 0;
-      FileOffset.QuadPart = 3LL << *v392;
-      CcFlushCache((PSECTION_OBJECT_POINTERS)(*(_QWORD *)(*v89 + 280) + 16LL), &FileOffset, *v339, 0LL);
+      FileOffset.QuadPart = 3LL << *v390;
+      CcFlushCache((PSECTION_OBJECT_POINTERS)(*(_QWORD *)(*v89 + 280) + 16LL), &FileOffset, *v337, 0LL);
     }
-    v434[4] = KeQueryUnbiasedInterruptTime();
-    CcFlushCache((PSECTION_OBJECT_POINTERS)(*(_QWORD *)(*v341 + 280) + 16LL), 0LL, 0, &IoStatus);
+    v432[4] = KeQueryUnbiasedInterruptTime();
+    CcFlushCache((PSECTION_OBJECT_POINTERS)(*(_QWORD *)(*v339 + 280) + 16LL), 0LL, 0, &IoStatus);
     Status = IoStatus.Status;
     if ( IoStatus.Status >= 0 )
     {
@@ -2028,17 +2023,17 @@ LABEL_101:
       Status = IoStatus.Status;
     }
     NtfsCleanupTransaction((__int64)v5, Status, 1);
-    ClearFlagInterlocked(v349, 16);
-    v91 = v364;
-    v92 = v342;
-    v93 = v342 << *v364;
+    ClearFlagInterlocked(v347, 16);
+    v91 = v362;
+    v92 = v340;
+    v93 = v340 << *v362;
     v94 = *v89;
     v95 = *(_DWORD *)(*v89 + 192);
     if ( (v95 & 0x20000) != 0 && *(_QWORD *)(v94 + 24) > v93 && *(_QWORD *)(v94 + 448) > v93 )
     {
       if ( (v95 & 0x200) != 0 )
       {
-        v335 = (char *)Context;
+        v333 = (char *)Context;
       }
       *(_QWORD *)(*v89 + 448) = v93;
     }
@@ -2061,20 +2056,20 @@ LABEL_101:
     if ( v182 <= v96[5] )
     {
 LABEL_119:
-      v98 = v363;
+      v98 = v361;
       goto LABEL_120;
     }
     if ( (v97 & 0x200) != 0 )
     {
-      v335 = (char *)Context;
+      v333 = (char *)Context;
     }
     v183 = *v89;
     v184 = *(_DWORD *)(*v89 + 192);
-    v98 = v363;
+    v98 = v361;
     if ( (v184 & 0x20000) != 0 )
     {
       v185 = *(_QWORD *)(v183 + 448);
-      v186 = *v363;
+      v186 = *v361;
       if ( v185 < v182 )
       {
         v187 = (*(_DWORD *)(v186 + 192) & 0x200) == 0;
@@ -2089,7 +2084,7 @@ LABEL_119:
           {
             if ( (v184 & 0x200) != 0 && v185 != v188 )
             {
-              v335 = (char *)Context;
+              v333 = (char *)Context;
             }
             *(_QWORD *)(*v89 + 448) = v188;
           }
@@ -2103,7 +2098,7 @@ LABEL_119:
 LABEL_342:
         if ( !v187 )
         {
-          v335 = (char *)Context;
+          v333 = (char *)Context;
         }
 LABEL_344:
         *(_QWORD *)(*v89 + 448) = v182;
@@ -2115,7 +2110,7 @@ LABEL_120:
     *(_QWORD *)(*v89 + 32) = v92 << *v91;
     if ( (*(_DWORD *)(*v89 + 192) & 0x200) != 0 )
     {
-      v335 = (char *)Context;
+      v333 = (char *)Context;
     }
     v99 = *v89;
     v100 = *(_DWORD *)(*v89 + 192);
@@ -2141,16 +2136,16 @@ LABEL_120:
         }
         if ( (v100 & 0x200) != 0 && v190 != v193 )
         {
-          v335 = (char *)Context;
+          v333 = (char *)Context;
         }
         v194 = ((v92 << *v91) + 4095) & 0xFFFFFFFFFFFFF000uLL;
 LABEL_361:
         *(_QWORD *)(*v89 + 448) = v194;
 LABEL_123:
         *(_QWORD *)(*v89 + 40) = v92 << *v91;
-        v314 = 0x1D200460ABDLL;
+        v312 = 0x1D200460ABDLL;
         v101 = 0;
-        v319 = 0;
+        v317 = 0;
         v102 = 0;
         v103 = 0;
         v104 = 0;
@@ -2163,30 +2158,30 @@ LABEL_123:
         v111 = 0;
         while ( v102 < 4 )
         {
-          v367[0] = 0;
-          v350 = v101;
+          v365[0] = 0;
+          v348 = v101;
           if ( v103 )
           {
-            HIWORD(v350) = v101;
+            HIWORD(v348) = v101;
           }
           else
           {
-            HIWORD(v350) = 1;
+            HIWORD(v348) = 1;
             v104 = v105;
             v106 = v107;
             v108 = v109;
             v110 = v111;
           }
-          v319 = 2 * v108;
+          v317 = 2 * v108;
           v112 = 2 * v104;
           v113 = &Bcb[v112];
           v114 = v110;
-          NtfsPinStream((__int64)v5, *v345, (LARGE_INTEGER)(v106 << *v392), *v339, v113, &VirtualAddress);
-          Mdl = IoAllocateMdl(VirtualAddress, *v339, 0, 0, 0LL);
+          NtfsPinStream((__int64)v5, *v343, (LARGE_INTEGER)(v106 << *v390), *v337, v113, &VirtualAddress);
+          Mdl = IoAllocateMdl(VirtualAddress, *v337, 0, 0, 0LL);
           MemoryDescriptorList[v112] = Mdl;
           if ( !Mdl )
           {
-            v314 = 0x1D300460ADELL;
+            v312 = 0x1D300460ADELL;
             if ( NtfsStatusDebugFlags )
             {
               NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC000009A, 0x460ADFu);
@@ -2194,14 +2189,14 @@ LABEL_123:
             NtfsRaiseStatusInternal((__int64)v5, 0xC000009A, 0LL, 0LL, 4590303LL);
           }
           MmProbeAndLockPages(Mdl, 0, IoReadAccess);
-          v116 = (unsigned int)(v319 + 1);
-          NtfsPinStream((__int64)v5, *v341, (LARGE_INTEGER)(v114 << *v392), *v339, &Bcb[v116], &Src);
-          v117 = v339;
-          v118 = IoAllocateMdl(Src, *v339, 0, 0, 0LL);
+          v116 = (unsigned int)(v317 + 1);
+          NtfsPinStream((__int64)v5, *v339, (LARGE_INTEGER)(v114 << *v390), *v337, &Bcb[v116], &Src);
+          v117 = v337;
+          v118 = IoAllocateMdl(Src, *v337, 0, 0, 0LL);
           MemoryDescriptorList[v116] = v118;
           if ( !v118 )
           {
-            v314 = 0x1D400460AF7LL;
+            v312 = 0x1D400460AF7LL;
             if ( NtfsStatusDebugFlags )
             {
               NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC000009A, 0x460AF8u);
@@ -2209,17 +2204,17 @@ LABEL_123:
             NtfsRaiseStatusInternal((__int64)v5, 0xC000009A, 0LL, 0LL, 4590328LL);
           }
           MmProbeAndLockPages(v118, 0, IoReadAccess);
-          if ( !NtfsCheckFileRecord((__int64)v5, (__int64)VirtualAddress, (__int64)&v350, 0LL, 0, v367) )
+          if ( !NtfsCheckFileRecord((__int64)v5, (__int64)VirtualAddress, (__int64)&v348, 0LL, 0, v365) )
           {
-            if ( VirtualAddress == Src || !NtfsCheckFileRecord((__int64)v5, (__int64)Src, (__int64)&v350, 0LL, 0, v367) )
+            if ( VirtualAddress == Src || !NtfsCheckFileRecord((__int64)v5, (__int64)Src, (__int64)&v348, 0LL, 0, v365) )
             {
-              NtfsAttachCorruption_BadOrOrphanFRS((__int64)v5, 2, 0x800460B25LL, 0LL, &v350, 0LL, 0);
+              NtfsAttachCorruption_BadOrOrphanFRS((__int64)v5, 2, 0x800460B25LL, 0LL, &v348, 0LL, 0);
               NtfsAttachRepairInfoPriv((__int64)v5, 256, 0LL, (_LIST_ENTRY *)0x800460B25LL);
               if ( NtfsStatusDebugFlags )
               {
                 NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, 0xC0000032, 0x460B25u);
               }
-              NtfsRaiseStatusInternal((__int64)v5, 0xC0000032, &v350, 0LL, 4590373LL);
+              NtfsRaiseStatusInternal((__int64)v5, 0xC0000032, &v348, 0LL, 4590373LL);
             }
             Lsn.QuadPart = 0x7FFFFFFFFFFFFFFFLL;
             memmove(VirtualAddress, Src, *v117);
@@ -2227,7 +2222,7 @@ LABEL_123:
           }
           v108 = ++v101;
           v102 = v101;
-          v319 = v101;
+          v317 = v101;
           v103 = v101;
           v104 = v101;
           v105 = v101;
@@ -2237,20 +2232,20 @@ LABEL_123:
           v110 = v101;
           v111 = v101;
         }
-        v314 = 0x1D500460B35LL;
-        v119 = v345;
-        NtfsUnloadNtfsMcbRange((_QWORD *)(*v345 + 384), 0LL, 0x7FFFFFFFFFFFFFFFLL, 1u, 0);
-        v120 = v341;
-        NtfsUnloadNtfsMcbRange((_QWORD *)(*v341 + 384), 0LL, 0x7FFFFFFFFFFFFFFFLL, 1u, 0);
+        v312 = 0x1D500460B35LL;
+        v119 = v343;
+        NtfsUnloadNtfsMcbRange((_QWORD *)(*v343 + 384), 0LL, 0x7FFFFFFFFFFFFFFFLL, 1u, 0);
+        v120 = v339;
+        NtfsUnloadNtfsMcbRange((_QWORD *)(*v339 + 384), 0LL, 0x7FFFFFFFFFFFFFFFLL, 1u, 0);
         ClearFlagInterlocked((_DWORD *)(*v119 + 192), 512);
         ClearFlagInterlocked((_DWORD *)(*v120 + 192), 512);
-        v314 = 0x1D600460B4ALL;
+        v312 = 0x1D600460B4ALL;
         v121 = 0LL;
         while ( 1 )
         {
           NextChildScb = (_CC_FILE_SIZES *)NtfsGetNextChildScb(*(_QWORD *)(*v119 + 176), (__int64)v121, 1);
           v121 = NextChildScb;
-          v424 = NextChildScb;
+          v422 = NextChildScb;
           if ( !NextChildScb )
           {
             break;
@@ -2273,27 +2268,27 @@ LABEL_123:
             break;
           }
         }
-        v314 = 0x1D700460B74LL;
-        p_Flags = v335;
-        v387 = (ULONG *)(v335 + 396);
-        v123 = *((_DWORD *)v338 + 124);
+        v312 = 0x1D700460B74LL;
+        p_Flags = v333;
+        v385 = (ULONG *)(v333 + 396);
+        v123 = *((_DWORD *)v336 + 124);
         v124 = 15LL << v123;
-        if ( *((_DWORD *)v335 + 99) )
+        if ( *((_DWORD *)v333 + 99) )
         {
           v124 = 15LL >> v123;
         }
-        NtfsPreloadAllocationInternal((__int64)v378, *v363, 0, 0LL, v124, 0LL);
-        v408 = 0LL;
-        v417 = 0LL;
-        v368 = 0x1000000000000LL;
-        if ( (unsigned __int8)NtfsLookupRealAllocationInternal((__int64)v5, *v119, 0, 0LL, &v408, &v417, 0LL, 0LL) )
+        NtfsPreloadAllocationInternal((__int64)v376, *v361, 0, 0LL, v124, 0LL);
+        v406 = 0LL;
+        v415 = 0LL;
+        v366 = 0x1000000000000LL;
+        if ( (unsigned __int8)NtfsLookupRealAllocationInternal((__int64)v5, *v119, 0, 0LL, &v406, &v415, 0LL, 0LL) )
         {
-          if ( *v381 == v408 )
+          if ( *v379 == v406 )
           {
-            v314 = 0x1DA00460BB5LL;
-            v125 = v341;
-            NtfsPreloadAllocationInternal((__int64)v5, *v341, 0, 0LL, 0x7FFFFFFFFFFFFFFFLL, 0LL);
-            v314 = 0x1DB00460BC0LL;
+            v312 = 0x1DA00460BB5LL;
+            v125 = v339;
+            NtfsPreloadAllocationInternal((__int64)v5, *v339, 0, 0LL, 0x7FFFFFFFFFFFFFFFLL, 0LL);
+            v312 = 0x1DB00460BC0LL;
             NtfsUpdateScbFromAttribute((__int64)v5, *v119, 0LL);
             ClearFlagInterlocked((_DWORD *)(*v119 + 192), 0x80000);
             *(_WORD *)(*v119 + 444) &= 0xFF00u;
@@ -2302,7 +2297,7 @@ LABEL_123:
               *(_DWORD *)(*v119 + 436) = 0;
               *(_BYTE *)(*v119 + 446) = 0;
             }
-            v314 = 0x1DC00460BCDLL;
+            v312 = 0x1DC00460BCDLL;
             NtfsUpdateScbFromAttribute((__int64)v5, *v125, 0LL);
             ClearFlagInterlocked((_DWORD *)(*v125 + 192), 0x80000);
             *(_WORD *)(*v125 + 444) &= 0xFF00u;
@@ -2313,7 +2308,7 @@ LABEL_123:
             }
             v126 = 0;
             v127 = 0;
-            v319 = 0;
+            v317 = 0;
             v128 = 0;
             v129 = 0;
             while ( v126 < 8 )
@@ -2324,20 +2319,20 @@ LABEL_123:
               {
                 CcUnpinData(v130);
                 Bcb[v131] = 0LL;
-                v319 = v128;
+                v317 = v128;
               }
               v132 = MemoryDescriptorList[v131];
               MmUnlockPages(v132);
               IoFreeMdl(v132);
               MemoryDescriptorList[v131] = 0LL;
-              v126 = v319 + 1;
+              v126 = v317 + 1;
               v129 = v126;
-              v127 = ++v319;
+              v127 = ++v317;
               v128 = v126;
             }
-            v133 = v345;
-            CcFlushCache((PSECTION_OBJECT_POINTERS)(*(_QWORD *)(*v345 + 280) + 16LL), 0LL, 0, &IoStatus);
-            v314 = 0x1DD00460BFBLL;
+            v133 = v343;
+            CcFlushCache((PSECTION_OBJECT_POINTERS)(*(_QWORD *)(*v343 + 280) + 16LL), 0LL, 0, &IoStatus);
+            v312 = 0x1DD00460BFBLL;
             ++*(_DWORD *)(*v133 + 204);
             NtfsPurgeFileRecordCache((__int64)v5);
             NtfsDeleteInternalAttributeStream((__int64)v5, *v133, 1, 0);
@@ -2345,39 +2340,39 @@ LABEL_123:
             NtfsSetCcFileSizes(*(_FILE_OBJECT **)(*v133 + 272), *v133, (_CC_FILE_SIZES *)(*v133 + 24));
             CcSetAdditionalCacheAttributes(*(PFILE_OBJECT *)(*v133 + 272), 1u, 0);
             --*(_DWORD *)(*v133 + 204);
-            SetFlagInterlocked(v349, 0x100u);
+            SetFlagInterlocked(v347, 0x100u);
             NtfsPreloadAllocationInternal((__int64)v5, *v133, 0, 0LL, 0x7FFFFFFFFFFFFFFFLL, 0LL);
-            ClearFlagInterlocked(v349, 256);
-            v318 = NtfsCloseAttributesFromRestart((__int64)v5, (__int64)p_Flags, 0);
-            v323 = 0;
-            if ( (v318 & 0x80000000) != 0 )
+            ClearFlagInterlocked(v347, 256);
+            v316 = NtfsCloseAttributesFromRestart((__int64)v5, (__int64)p_Flags, 0);
+            v321 = 0;
+            if ( (v316 & 0x80000000) != 0 )
             {
-              v314 = 0x1DE00460C30LL;
+              v312 = 0x1DE00460C30LL;
               if ( NtfsStatusDebugFlags
-                && v318 < 0xFFFFFFED
-                && v318 != -1073741802
-                && v318 != -1073741807
-                && v318 + 2147483643 > 1
-                && v318 != -1073741608 )
+                && v316 < 0xFFFFFFED
+                && v316 != -1073741802
+                && v316 != -1073741807
+                && v316 + 2147483643 > 1
+                && v316 != -1073741608 )
               {
-                NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, v318, 0x460C31u);
+                NtfsStatusTraceAndDebugInternal((_LIST_ENTRY *)v5, v316, 0x460C31u);
               }
-              NtfsRaiseStatusInternal((__int64)v5, v318, 0LL, 0LL, 4590641LL);
+              NtfsRaiseStatusInternal((__int64)v5, v316, 0LL, 0LL, 4590641LL);
             }
             KeAcquireGuardedMutex((PKGUARDED_MUTEX)(p_Flags + 576));
             *((_QWORD *)p_Flags + 679) = 0LL;
             KeSetEvent((PRKEVENT)(p_Flags + 632), 0, 0);
             KeReleaseGuardedMutex((PKGUARDED_MUTEX)(p_Flags + 576));
-            v314 = 0x1DF00460C42LL;
+            v312 = 0x1DF00460C42LL;
             *((_DWORD *)v5 + 96) = 11;
-            NtfsCheckpointVolume(v5, v331[2], 0, *((_QWORD *)p_Flags + 103));
-            v314 = 0x1E000460C53LL;
-            NtfsPerformPrefetch(*(PFILE_OBJECT *)(*v133 + 272), 0LL, 32 * *v339);
-            v434[5] = KeQueryUnbiasedInterruptTime();
-            v314 = 0x1E100460C5FLL;
+            NtfsCheckpointVolume(v5, v329[2], 0, *((_QWORD *)p_Flags + 103));
+            v312 = 0x1E000460C53LL;
+            NtfsPerformPrefetch(*(PFILE_OBJECT *)(*v133 + 272), 0LL, 32 * *v337);
+            v432[5] = KeQueryUnbiasedInterruptTime();
+            v312 = 0x1E100460C5FLL;
             NtfsOpenSystemFile((_LIST_ENTRY *)v5, (_WORD **)p_Flags + 16, (__int64)p_Flags, 10, 0LL, 128, 0);
             NtfsIncrementCloseCounts((__int64)v5, *((_QWORD *)p_Flags + 16), 1, 0);
-            v314 = 0x1E200460C6FLL;
+            v312 = 0x1E200460C6FLL;
             v134 = *((_QWORD *)p_Flags + 16);
             if ( *(_DWORD *)(v134 + 36) || (v135 = *(_DWORD *)(v134 + 32), (v135 & 1) != 0) || v135 - 512 > 0x1FE00 )
             {
@@ -2410,7 +2405,7 @@ LABEL_123:
               1u,
               *((PVOID *)p_Flags + 98),
               &IoStatus,
-              *(PETHREAD *)(v340 + 152));
+              *(PETHREAD *)(v338 + 152));
             if ( IoStatus.Status < 0 )
             {
               NtfsAttachCorruption_BadOrOrphanFRS(
@@ -2436,7 +2431,7 @@ LABEL_123:
             *((_QWORD *)p_Flags + 99) = RtlCrc64(*((const void **)p_Flags + 98), *(unsigned int *)(v134 + 32), 0LL);
             if ( Source1 )
             {
-              if ( dword_1C00A81C0 == *((_DWORD *)v338 + 195)
+              if ( dword_1C00A81C0 == *((_DWORD *)v336 + 195)
                 && RtlCompareMemory(Source1, *((const void **)p_Flags + 98), *(unsigned int *)(v134 + 32)) == *(_DWORD *)(v134 + 32) )
               {
                 ExFreePoolWithTag(*((PVOID *)p_Flags + 98), 0);
@@ -2446,27 +2441,27 @@ LABEL_123:
             else
             {
               Source1 = (void *)*((_QWORD *)p_Flags + 98);
-              dword_1C00A81C0 = *((_DWORD *)v338 + 195);
+              dword_1C00A81C0 = *((_DWORD *)v336 + 195);
               qword_1C00A81D0 = *((_QWORD *)p_Flags + 99);
             }
-            v434[6] = KeQueryUnbiasedInterruptTime();
-            v314 = 0x1E300460CBCLL;
+            v432[6] = KeQueryUnbiasedInterruptTime();
+            v312 = 0x1E300460CBCLL;
             NtfsOpenSystemFile((_LIST_ENTRY *)v5, (_WORD **)p_Flags + 9, (__int64)p_Flags, 6, 0LL, 128, 1);
             *((_QWORD *)p_Flags + 197) = *((_QWORD *)p_Flags + 9);
             NtfsOpenSystemFile((_LIST_ENTRY *)v5, (_WORD **)p_Flags + 11, (__int64)p_Flags, 8, 0LL, 128, 1);
             v136 = (__int64 *)(p_Flags + 208);
-            v388 = (__int64 *)(p_Flags + 208);
+            v386 = (__int64 *)(p_Flags + 208);
             NtfsOpenSystemFile((_LIST_ENTRY *)v5, (_WORD **)p_Flags + 26, (__int64)p_Flags, 0, 0LL, 176, 1);
-            v314 = 0x1E600460CE8LL;
-            SetFlagInterlocked(v349, 0x100u);
-            NtfsPreloadAllocationInternal((__int64)v5, *((_QWORD *)p_Flags + 26), 1, 0LL, 0x7FFFFFFFFFFFFFFFLL, &v373);
-            ClearFlagInterlocked(v349, 256);
-            v137 = (__int64)((*(_QWORD *)(*v133 + 32) / (__int64)*v339 + 63) & 0xFFFFFFFFFFFFFFC0uLL) / 8;
-            v379 = v137;
-            if ( (v373 + 1) << *(_BYTE *)v364 != *(_QWORD *)(*((_QWORD *)p_Flags + 26) + 24LL)
+            v312 = 0x1E600460CE8LL;
+            SetFlagInterlocked(v347, 0x100u);
+            NtfsPreloadAllocationInternal((__int64)v5, *((_QWORD *)p_Flags + 26), 1, 0LL, 0x7FFFFFFFFFFFFFFFLL, &v371);
+            ClearFlagInterlocked(v347, 256);
+            v137 = (__int64)((*(_QWORD *)(*v133 + 32) / (__int64)*v337 + 63) & 0xFFFFFFFFFFFFFFC0uLL) / 8;
+            v377 = v137;
+            if ( (v371 + 1) << *(_BYTE *)v362 != *(_QWORD *)(*((_QWORD *)p_Flags + 26) + 24LL)
               || v137 > *(_QWORD *)(*((_QWORD *)p_Flags + 26) + 32LL) )
             {
-              NtfsRepairGetVolumeId((__int64)v5, (__int64)p_Flags, 1, (__int64)P, v313);
+              NtfsRepairGetVolumeId((__int64)v5, (__int64)p_Flags, 1, (__int64)P, v311);
               if ( (Microsoft_Windows_NtfsEnableBits & 0x40000000) != 0 )
               {
                 v197 = *((_DWORD *)p_Flags + 1685);
@@ -2474,7 +2469,7 @@ LABEL_123:
                 {
                   v197 = 0;
                 }
-                v319 = v197;
+                v317 = v197;
                 v198 = *((_QWORD *)p_Flags + 31);
                 v199 = *(unsigned __int16 *)(v198 + 6);
                 if ( (unsigned __int16)v199 > 0x40u || (v199 & 1) != 0 )
@@ -2489,40 +2484,40 @@ LABEL_123:
                 v205 = *((unsigned __int16 *)p_Flags + 3380) >> 1;
                 v206 = *((unsigned __int16 *)p_Flags + 3372) >> 1;
                 v207 = (__int64)(p_Flags + 7888);
-                v208 = *v418 >> 1;
+                v208 = *v416 >> 1;
                 LOWORD(v199) = (unsigned __int16)v199 >> 1;
-                LODWORD(v341) = v199;
+                LODWORD(v339) = v199;
                 McTemplateK0jhzr1hzr3hzr5jqzr8qzr10qzr12qzr14qqzr17iiiidiiiiiutduui_EtwWriteTransfer(
                   (__int64)NtfsGeneralEventProvider_Context,
                   (__int64)&BAD_MFT_BITMAP_SIZE,
                   *(const GUID **)&Guid[0].Data1,
-                  (__int64)(v335 + 7904),
+                  (__int64)(v333 + 7904),
                   LOWORD(P[0]) >> 1,
                   (__int64)P[1],
                   v199,
                   v198 + 32,
                   v208,
-                  *v419,
+                  *v417,
                   v207,
                   v206,
-                  *((_QWORD *)v335 + 844),
+                  *((_QWORD *)v333 + 844),
                   v205,
-                  *((_QWORD *)v335 + 846),
+                  *((_QWORD *)v333 + 846),
                   v204,
-                  *((_QWORD *)v335 + 848),
+                  *((_QWORD *)v333 + 848),
                   v203,
-                  *((_QWORD *)v335 + 850),
-                  v319,
+                  *((_QWORD *)v333 + 850),
+                  v317,
                   v202,
-                  *((_QWORD *)v335 + 852),
+                  *((_QWORD *)v333 + 852),
                   *(_QWORD *)(v201 + 24),
                   *(_QWORD *)(v201 + 32),
                   *(_QWORD *)(v200 + 24),
                   *(_QWORD *)(v200 + 32),
-                  *v339,
+                  *v337,
                   -1,
                   -1,
-                  v373,
+                  v371,
                   -1,
                   0x7FFFFFFFFFFFFFFFLL,
                   2,
@@ -2531,18 +2526,18 @@ LABEL_123:
                   *((_BYTE *)Context1 + 28),
                   *((_BYTE *)Context1 + 29),
                   0x24800460D42LL);
-                p_Flags = v335;
+                p_Flags = v333;
                 v5 = (char *)Context1;
-                v136 = v388;
-                v133 = v345;
+                v136 = v386;
+                v133 = v343;
               }
-              if ( v313[0] )
+              if ( v311[0] )
               {
                 ExFreePoolWithTag(P[1], 0);
-                v313[0] = 0;
+                v311[0] = 0;
               }
             }
-            v138 = (v373 + 1) << *(_BYTE *)v364;
+            v138 = (v371 + 1) << *(_BYTE *)v362;
             v139 = *v136;
             v140 = *(_QWORD *)(*v136 + 24);
             if ( v138 == v140 )
@@ -2550,34 +2545,34 @@ LABEL_123:
 LABEL_158:
               v141 = *v136;
               v142 = *(_QWORD *)(*v136 + 32);
-              v143 = v379;
-              if ( v379 <= v142 )
+              v143 = v377;
+              if ( v377 <= v142 )
               {
                 goto LABEL_159;
               }
-              if ( v379 > *(_QWORD *)(v141 + 24) )
+              if ( v377 > *(_QWORD *)(v141 + 24) )
               {
                 v143 = *(_QWORD *)(v141 + 24);
               }
-              v379 = v143;
+              v377 = v143;
               if ( v143 <= v142 )
               {
 LABEL_159:
-                if ( v322 )
+                if ( v320 )
                 {
-                  v314 = 0x22500460D94LL;
+                  v312 = 0x22500460D94LL;
                   NtfsAcquireExclusiveScbEx(v5, *v136, 0);
                   NtfsWriteFileSizes((__int64)v5, *v136, 0LL, 0, 1, 0);
                   NtfsCheckpointCurrentTransaction((__int64)v5);
                   NtfsReleaseFcbEx((__int64)v5, *(_QWORD *)(*v136 + 176), 0);
                 }
-                NtfsSetVcbTieringVolumeFlags((__int64)v5, (__int64)p_Flags, v311[0]);
-                v314 = 0x1E800460DB4LL;
+                NtfsSetVcbTieringVolumeFlags((__int64)v5, (__int64)p_Flags, v309[0]);
+                v312 = 0x1E800460DB4LL;
                 NtfsInitializeClusterAllocation((_LIST_ENTRY *)v5, (__int64)p_Flags);
                 NtfsSetAndGetVolumeTimes((_LIST_ENTRY *)v5, p_Flags, 0);
-                v314 = 0x1E900460DC6LL;
-                memset(v423, 0, 0x58uLL);
-                v354 = NtfsLookupInFileRecord(
+                v312 = 0x1E900460DC6LL;
+                memset(v421, 0, 0x58uLL);
+                v352 = NtfsLookupInFileRecord(
                          (_LIST_ENTRY *)v5,
                          *(_QWORD *)(*v133 + 176),
                          (int *)(*(_QWORD *)(*v133 + 176) + 8LL),
@@ -2587,9 +2582,9 @@ LABEL_159:
                          0,
                          0LL,
                          0,
-                         (unsigned __int64)v423);
-                v144 = *v363;
-                if ( !v354 )
+                         (unsigned __int64)v421);
+                v144 = *v361;
+                if ( !v352 )
                 {
                   NtfsAttachCorruption_BadOrOrphanFRS(
                     (__int64)v5,
@@ -2616,18 +2611,18 @@ LABEL_159:
                   NtfsCreateInternalAttributeStream((__int64)v5, *v133, 1, 0, 0LL, 0LL);
                 }
                 v145 = 256;
-                v386 = 256;
-                v146 = v339;
-                v147 = *v339;
-                if ( *v339 << 8 < **(_DWORD **)&v367[1] )
+                v384 = 256;
+                v146 = v337;
+                v147 = *v337;
+                if ( *v337 << 8 < **(_DWORD **)&v365[1] )
                 {
-                  v145 = *v387;
-                  v386 = *v387;
+                  v145 = *v385;
+                  v384 = *v385;
                 }
-                NtfsInitializeRecordAllocation((_LIST_ENTRY *)v5, *v133, (__int64 *)v423, v147, v145, v145, *v133 + 576);
-                NtfsCleanupAttributeContext((__int64)v5, v423);
-                v314 = 0x1EA00460E0FLL;
-                NtfsGetVolumeInformation((_LIST_ENTRY *)v5, (__int64)p_Flags, *(__int64 *)v375, v311);
+                NtfsInitializeRecordAllocation((_LIST_ENTRY *)v5, *v133, (__int64 *)v421, v147, v145, v145, *v133 + 576);
+                NtfsCleanupAttributeContext((__int64)v5, v421);
+                v312 = 0x1EA00460E0FLL;
+                NtfsGetVolumeInformation((_LIST_ENTRY *)v5, (__int64)p_Flags, *(__int64 *)v373, v309);
                 v148 = *v146 >> 3;
                 *((_DWORD *)p_Flags + 125) = v148;
                 if ( v148 > 0x140 )
@@ -2636,31 +2631,31 @@ LABEL_159:
                   v148 = 320;
                 }
                 *((_DWORD *)p_Flags + 126) = v148 - 32;
-                v314 = 0x1EB00460E25LL;
+                v312 = 0x1EB00460E25LL;
                 NtfsScanMftBitmap((__int64)v5, (__int64)p_Flags);
-                v149 = *v374;
-                if ( *v374 == 1 )
+                v149 = *v372;
+                if ( *v372 == 1 )
                 {
-                  v150 = v316;
-                  if ( (*v359 & 0x8000) == 0 )
+                  v150 = v314;
+                  if ( (*v357 & 0x8000) == 0 )
                   {
                     v150 = 1;
                   }
-                  v316 = v150;
+                  v314 = v150;
                 }
                 if ( v149 == 3 )
                 {
-                  v175 = v316;
-                  if ( (v311[0] & 4) != 0 )
+                  v175 = v314;
+                  if ( (v309[0] & 4) != 0 )
                   {
                     v175 = 1;
                   }
-                  v316 = v175;
+                  v314 = v175;
                 }
-                v151 = v343;
-                if ( v316 && (*v343 & 0x2000000) != 0 )
+                v151 = v341;
+                if ( v314 && (*v341 & 0x2000000) != 0 )
                 {
-                  v314 = 0x1EC00460E4ALL;
+                  v312 = 0x1EC00460E4ALL;
                   if ( NtfsStatusDebugFlags )
                   {
                     NtfsStatusTraceAndDebugInternal(0LL, 0xC00000A2, 0x460E4Bu);
@@ -2668,13 +2663,13 @@ LABEL_159:
                   v11 = STATUS_MEDIA_WRITE_PROTECTED;
                   goto LABEL_12;
                 }
-                v434[7] = KeQueryUnbiasedInterruptTime();
+                v432[7] = KeQueryUnbiasedInterruptTime();
                 if ( (*v151 & 0x2000000) == 0 )
                 {
-                  v314 = 0x22400460E9DLL;
+                  v312 = 0x22400460E9DLL;
                   NtfsGrowMftsAttributeListAllocation((__int64)v5, (__int64)p_Flags);
                 }
-                if ( !v316 && (unsigned __int8)v336 <= 1u || SkipNtOfs )
+                if ( !v314 && (unsigned __int8)v334 <= 1u || SkipNtOfs )
                 {
                   if ( !*((_QWORD *)p_Flags + 4) )
                   {
@@ -2684,174 +2679,174 @@ LABEL_159:
                 }
                 else
                 {
-                  v314 = 0x1FB00460EC7LL;
-                  NtfsUpgradeAttributeDefTable((_LIST_ENTRY *)v5, (__int64)p_Flags, v325);
-                  v314 = 0x1ED00460ECFLL;
+                  v312 = 0x1FB00460EC7LL;
+                  NtfsUpgradeAttributeDefTable((_LIST_ENTRY *)v5, (__int64)p_Flags, v323);
+                  v312 = 0x1ED00460ECFLL;
                   NtfsOpenRootDirectory((_LIST_ENTRY *)v5, (__int64)p_Flags);
-                  v314 = 0x1EE00460ED7LL;
+                  v312 = 0x1EE00460ED7LL;
                   NtfsInitializeSecurityFile((_LIST_ENTRY *)v5, (__int64)p_Flags);
-                  v314 = 0x1EF00460EDFLL;
+                  v312 = 0x1EF00460EDFLL;
                   NtfsInitializeExtendDirectory((_LIST_ENTRY *)v5, (__int64)p_Flags);
-                  v314 = 0x1F000460EE7LL;
+                  v312 = 0x1F000460EE7LL;
                   NtfsInitializeQuotaFile((_LIST_ENTRY *)v5, (__int64)p_Flags);
-                  v314 = 0x1F100460EEFLL;
-                  NtfsInitializeObjectIdFile((_LIST_ENTRY *)v5, (__int64)p_Flags, v325);
-                  v314 = 0x1F200460EF7LL;
-                  NtfsInitializeReparseFile((_LIST_ENTRY *)v5, (__int64)p_Flags, v325);
-                  v314 = 0x1F300460F06LL;
-                  NtfsInitializeRepairLog((_LIST_ENTRY *)v5, (__int64)p_Flags, v311[0]);
-                  if ( (v311[0] & 0x1000) == 0 && (*v377 & 0x40000) == 0 )
+                  v312 = 0x1F100460EEFLL;
+                  NtfsInitializeObjectIdFile((_LIST_ENTRY *)v5, (__int64)p_Flags, v323);
+                  v312 = 0x1F200460EF7LL;
+                  NtfsInitializeReparseFile((_LIST_ENTRY *)v5, (__int64)p_Flags, v323);
+                  v312 = 0x1F300460F06LL;
+                  NtfsInitializeRepairLog((_LIST_ENTRY *)v5, (__int64)p_Flags, v309[0]);
+                  if ( (v309[0] & 0x1000) == 0 && (*v375 & 0x40000) == 0 )
                   {
-                    v314 = 0x1F400460F2CLL;
-                    v358 = NtfsInitializeCorruptLog((_LIST_ENTRY *)v5, (__int64)p_Flags, 0);
-                    v314 = 0x1F500460F46LL;
-                    v357 = NtfsInitializeCorruptLog((_LIST_ENTRY *)v5, (__int64)p_Flags, 1);
+                    v312 = 0x1F400460F2CLL;
+                    v356 = NtfsInitializeCorruptLog((_LIST_ENTRY *)v5, (__int64)p_Flags, 0);
+                    v312 = 0x1F500460F46LL;
+                    v355 = NtfsInitializeCorruptLog((_LIST_ENTRY *)v5, (__int64)p_Flags, 1);
                   }
-                  v314 = 0x1F600460F61LL;
+                  v312 = 0x1F600460F61LL;
                   NtfsInitializeDeletedDirectory((_LIST_ENTRY *)v5, (__int64)p_Flags);
-                  v314 = 0x1F700460F75LL;
+                  v312 = 0x1F700460F75LL;
                   NtfsInitializeUpcaseInfo((_LIST_ENTRY *)v5, (__int64)p_Flags);
-                  if ( (v311[0] & 0x10) != 0 )
+                  if ( (v309[0] & 0x10) != 0 )
                   {
-                    SetFlagInterlocked(v349, 0x100000u);
+                    SetFlagInterlocked(v347, 0x100000u);
                   }
                   else
                   {
-                    v314 = 0x1F800460F8DLL;
+                    v312 = 0x1F800460F8DLL;
                     NtfsInitializeUsnJournal(
                       (_LIST_ENTRY *)v5,
                       (__int64)p_Flags,
                       0,
-                      v311[0] & 8,
+                      v309[0] & 8,
                       (__int64 *)p_Flags + 237);
-                    if ( (*v343 & 0x2000000) == 0 && (v311[0] & 8) != 0 )
+                    if ( (*v341 & 0x2000000) == 0 && (v309[0] & 8) != 0 )
                     {
-                      v314 = 0x1F900460FA7LL;
-                      NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 8u, 0, 1, v311);
+                      v312 = 0x1F900460FA7LL;
+                      NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 8u, 0, 1, v309);
                     }
                   }
-                  v314 = 0x22100460FB6LL;
+                  v312 = 0x22100460FB6LL;
                   NtfsInitializeStorageReserve((_LIST_ENTRY *)v5, (__int64)p_Flags);
-                  v152 = v343;
-                  if ( (*v343 & 0x2000000) == 0 )
+                  v152 = v341;
+                  if ( (*v341 & 0x2000000) == 0 )
                   {
-                    v314 = 0x1FA00460FC0LL;
+                    v312 = 0x1FA00460FC0LL;
                     NtfsUpgradeSecurity((_LIST_ENTRY *)v5, (__int64)p_Flags);
                   }
                   NtfsCleanupTransaction((__int64)v5, 0, 0);
-                  if ( v316 )
+                  if ( v314 )
                   {
-                    *((_WORD *)v338 + 389) = 259;
+                    *((_WORD *)v336 + 389) = 259;
                     p_Flags[9033] |= 0x40u;
                   }
                   if ( (*v152 & 0x2000000) == 0 )
                   {
-                    v314 = 0x1FC00460FEDLL;
-                    v331[3] = NtfsUpdateVolumeInfo(
+                    v312 = 0x1FC00460FEDLL;
+                    v329[3] = NtfsUpdateVolumeInfo(
                                 (_LIST_ENTRY *)v5,
                                 (__int64)p_Flags,
-                                *v374,
+                                *v372,
                                 (unsigned __int8)Resource->SystemResourcesList.Flink);
                   }
-                  v314 = 0x1FD00460FFALL;
+                  v312 = 0x1FD00460FFALL;
                   NtfsOpenSystemFile((_LIST_ENTRY *)v5, (_WORD **)p_Flags + 10, (__int64)p_Flags, 4, 0LL, 128, 0);
                   NtfsIncrementCloseCounts((__int64)v5, *((_QWORD *)p_Flags + 10), 1, 0);
-                  v328 = 1;
+                  v326 = 1;
                   v153 = *(_QWORD *)(*((_QWORD *)p_Flags + 10) + 176LL);
                   if ( (*(_DWORD *)(v153 + 4) & 8) == 0 )
                   {
                     NtfsUpdateFcbInfoFromDisk((_LIST_ENTRY *)v5, 1, 0, v153, 0LL, 0LL);
                   }
-                  if ( *((int *)v5 + 5) < 0 && v316 )
+                  if ( *((int *)v5 + 5) < 0 && v314 )
                   {
-                    *v359 |= 0x8000u;
+                    *v357 |= 0x8000u;
                   }
-                  if ( v331[3] )
+                  if ( v329[3] )
                   {
-                    v314 = 0x1FE00461021LL;
-                    NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 4u, 0, 1, v311);
+                    v312 = 0x1FE00461021LL;
+                    NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 4u, 0, 1, v309);
                   }
                 }
-                v434[8] = KeQueryUnbiasedInterruptTime();
-                v154 = v343;
-                if ( (v311[0] & 0x8008) != 0 && (*v343 & 0x2000000) == 0 )
+                v432[8] = KeQueryUnbiasedInterruptTime();
+                v154 = v341;
+                if ( (v309[0] & 0x8008) != 0 && (*v341 & 0x2000000) == 0 )
                 {
-                  v314 = 0x1FF00461045LL;
-                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0x8008u, 0, 1, v311);
+                  v312 = 0x1FF00461045LL;
+                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0x8008u, 0, 1, v309);
                 }
                 if ( (*v154 & 0x2000000) == 0 )
                 {
-                  v314 = 0x20000461051LL;
+                  v312 = 0x20000461051LL;
                   NtfsCheckpointCurrentTransaction((__int64)v5);
                 }
                 Resource = (PERESOURCE)(p_Flags + 6880);
                 ExAcquireResourceExclusiveLite((PERESOURCE)(p_Flags + 6880), 1u);
-                v315 = 1;
-                v155 = v358 == -1073739766 || (v358 == -1073739764 || v358 == -1073739759) && (v311[0] & 1) != 0;
-                v326 = v155;
-                if ( (unsigned int)(v357 + 1073739766) > 7
-                  || (v173 = 133, v174 = _bittest(&v173, v357 + 1073739766), v333 = 1, !v174) )
+                v313 = 1;
+                v155 = v356 == -1073739766 || (v356 == -1073739764 || v356 == -1073739759) && (v309[0] & 1) != 0;
+                v324 = v155;
+                if ( (unsigned int)(v355 + 1073739766) > 7
+                  || (v173 = 133, v174 = _bittest(&v173, v355 + 1073739766), v331 = 1, !v174) )
                 {
-                  v333 = 0;
+                  v331 = 0;
                 }
-                v359 = p_Flags + 176;
+                v357 = p_Flags + 176;
                 if ( *((_QWORD *)p_Flags + 22) && *((_DWORD *)p_Flags + 1794) )
                 {
                   *((_DWORD *)p_Flags + 1747) |= 8u;
                 }
                 v156 = (__int64 *)(p_Flags + 184);
-                v342 = (unsigned __int64)(p_Flags + 184);
+                v340 = (unsigned __int64)(p_Flags + 184);
                 if ( *((_QWORD *)p_Flags + 23) && *((_DWORD *)p_Flags + 1812) )
                 {
                   *((_DWORD *)p_Flags + 1747) |= 2u;
                 }
-                v157 = v343;
-                if ( (*v343 & 0x2000000) == 0 )
+                v157 = v341;
+                if ( (*v341 & 0x2000000) == 0 )
                 {
-                  v314 = 0x2010046107DLL;
-                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0, 0, 1, v311);
-                  v156 = (__int64 *)v342;
-                  v157 = v343;
+                  v312 = 0x2010046107DLL;
+                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0, 0, 1, v309);
+                  v156 = (__int64 *)v340;
+                  v157 = v341;
                 }
-                if ( (v311[0] & 1) != 0 )
+                if ( (v309[0] & 1) != 0 )
                 {
                   *v157 |= 8u;
-                  if ( (v311[0] & 0x300) == 0 && (*((_DWORD *)p_Flags + 1747) & 2) == 0 && !v155 )
+                  if ( (v309[0] & 0x300) == 0 && (*((_DWORD *)p_Flags + 1747) & 2) == 0 && !v155 )
                   {
-                    v311[0] |= 0x200u;
+                    v309[0] |= 0x200u;
                     p_Flags[9032] |= 0x80u;
                   }
                 }
-                else if ( (v311[0] & 0x300) != 0 || (*((_DWORD *)p_Flags + 1747) & 2) != 0 )
+                else if ( (v309[0] & 0x300) != 0 || (*((_DWORD *)p_Flags + 1747) & 2) != 0 )
                 {
-                  v311[0] &= 0xFCFFu;
-                  v332 = 1;
+                  v309[0] &= 0xFCFFu;
+                  v330 = 1;
                   p_Flags[9033] |= 1u;
                 }
-                if ( v332 )
+                if ( v330 )
                 {
                   v236 = *v156;
                   if ( *v156 )
                   {
-                    v314 = 0x202004610D5LL;
+                    v312 = 0x202004610D5LL;
                     NtfsCorruptLogPurgeRecords((__int64)v5, v236, 0xEu, -805304307, 0xFFFFFFFFFFFFFFFFuLL, 0LL);
                     *((_DWORD *)p_Flags + 1747) &= ~2u;
                   }
-                  v158 = v359;
-                  v237 = *(_QWORD *)v359;
-                  if ( !*(_QWORD *)v359 )
+                  v158 = v357;
+                  v237 = *(_QWORD *)v357;
+                  if ( !*(_QWORD *)v357 )
                   {
                     goto LABEL_222;
                   }
-                  v314 = 0x203004610EDLL;
+                  v312 = 0x203004610EDLL;
                   NtfsCorruptLogPurgeRecords((__int64)v5, v237, 0xEu, -805304307, 0xFFFFFFFFFFFFFFFFuLL, 0LL);
                   *((_DWORD *)p_Flags + 1747) &= ~8u;
                 }
-                v158 = v359;
+                v158 = v357;
 LABEL_222:
-                v159 = v338;
-                v160 = *((_DWORD *)v338 + 1747);
-                if ( (v311[0] & 0x100) != 0 )
+                v159 = v336;
+                v160 = *((_DWORD *)v336 + 1747);
+                if ( (v309[0] & 0x100) != 0 )
                 {
                   v161 = v160 | 1;
                 }
@@ -2859,8 +2854,8 @@ LABEL_222:
                 {
                   v161 = v160 & 0xFFFFFFFE;
                 }
-                *((_DWORD *)v338 + 1747) = v161;
-                if ( (v311[0] & 0x200) != 0 )
+                *((_DWORD *)v336 + 1747) = v161;
+                if ( (v309[0] & 0x200) != 0 )
                 {
                   v162 = v161 | 4;
                 }
@@ -2869,7 +2864,7 @@ LABEL_222:
                   v162 = v161 & 0xFFFFFFFB;
                 }
                 *((_DWORD *)v159 + 1747) = v162;
-                if ( v155 || v333 )
+                if ( v155 || v331 )
                 {
                   v163 = (unsigned int *)(p_Flags + 6988);
                   v162 = *((_DWORD *)p_Flags + 1747) | 4;
@@ -2880,7 +2875,7 @@ LABEL_222:
                   v163 = (unsigned int *)(v159 + 6988);
                 }
                 LOBYTE(v164) = v162;
-                if ( !*(_QWORD *)v342 && (v162 & 4) != 0 )
+                if ( !*(_QWORD *)v340 && (v162 & 4) != 0 )
                 {
                   *v163 = v162 & 0xFFFFFFFB;
                   v164 = v162 & 0xFFFFFFFA | 1;
@@ -2902,12 +2897,12 @@ LABEL_222:
                   *((_DWORD *)p_Flags + 1830) = *((_DWORD *)p_Flags + 1794);
                 }
                 *((_DWORD *)p_Flags + 1746) |= 1u;
-                v167 = v343;
-                if ( (*v343 & 0x2000000) == 0 )
+                v167 = v341;
+                if ( (*v341 & 0x2000000) == 0 )
                 {
-                  v314 = 0x20400461153LL;
-                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0, 0, 1, v311);
-                  v314 = 0x2050046115CLL;
+                  v312 = 0x20400461153LL;
+                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0, 0, 1, v309);
+                  v312 = 0x2050046115CLL;
                   NtfsCheckpointCurrentTransaction((__int64)v5);
                 }
                 if ( (*v163 & 3) == 0 )
@@ -2915,49 +2910,49 @@ LABEL_222:
                   FsRtlBalanceReads(TargetDevice);
                 }
                 ExReleaseResourceLite(Resource);
-                v315 = 0;
-                if ( (*v167 & 0x2000000) == 0 && (v311[0] & 0x40) != 0 )
+                v313 = 0;
+                if ( (*v167 & 0x2000000) == 0 && (v309[0] & 0x40) != 0 )
                 {
-                  v314 = 0x20600461178LL;
-                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0x40u, 0, 1, v311);
-                  v314 = 0x20700461186LL;
+                  v312 = 0x20600461178LL;
+                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0x40u, 0, 1, v309);
+                  v312 = 0x20700461186LL;
                   NtfsCheckpointCurrentTransaction((__int64)v5);
                 }
                 if ( (*v167 & 0x100000) != 0 )
                 {
-                  v314 = 0x209004611A4LL;
+                  v312 = 0x209004611A4LL;
                   NtfsPostSpecial((__int64)v5, (__int64)p_Flags, NtfsDeleteUsnSpecial, (_QWORD *)p_Flags + 268, 13);
                 }
-                if ( (*v167 & 0x2000000) == 0 && *v374 >= 3u && (v361 & 8) != 0 )
+                if ( (*v167 & 0x2000000) == 0 && *v372 >= 3u && (v359 & 8) != 0 )
                 {
-                  v314 = 0x20A004611B6LL;
-                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0x20u, 0x20u, 1, v311);
+                  v312 = 0x20A004611B6LL;
+                  NtfsSetVolumeInformationFlags((__int64)v5, (__int64)p_Flags, 0x20u, 0x20u, 1, v309);
                   if ( (*((_DWORD *)p_Flags + 1126) & 0x70) != 0 )
                   {
-                    v314 = 0x20B004611C5LL;
+                    v312 = 0x20B004611C5LL;
                     NtfsMarkQuotaCorrupt((__int64)v5, (__int64)p_Flags);
                   }
                   NtfsCheckpointCurrentTransaction((__int64)v5);
                 }
-                if ( (v311[0] & 0x20) != 0 )
+                if ( (v309[0] & 0x20) != 0 )
                 {
-                  v314 = 0x20C004611D9LL;
+                  v312 = 0x20C004611D9LL;
                   NtfsPostSpecial((__int64)v5, (__int64)p_Flags, NtfsRepairObjectId, 0LL, 14);
                 }
-                v168 = *(void **)(*v345 + 272);
-                *v389 = v168;
+                v168 = *(void **)(*v343 + 272);
+                *v387 = v168;
                 if ( v168 )
                 {
                   ObfReferenceObject(v168);
                 }
-                v314 = 0x222004611F9LL;
+                v312 = 0x222004611F9LL;
                 NtfsCheckSecurityFragmentation((__int64)v5, (__int64)p_Flags);
                 v11 = 0;
-                v318 = 0;
-                v312 = 0;
+                v316 = 0;
+                v310 = 0;
                 SetFlagInterlocked(v167, 0x10000000u);
                 NtfsSetVcbCorruptionHandlingFlags((__int64)p_Flags);
-                StackSize = v362->StackSize;
+                StackSize = v360->StackSize;
                 v170 = qword_1C00A7E30;
                 v171 = *(_BYTE *)(qword_1C00A7E30 + 76);
                 if ( StackSize > v171 )
@@ -2984,8 +2979,8 @@ LABEL_222:
               if ( v229 <= *(_QWORD *)(v141 + 40) )
               {
 LABEL_481:
-                *(_QWORD *)(*v136 + 32) = v379;
-                v322 |= 1u;
+                *(_QWORD *)(*v136 + 32) = v377;
+                v320 |= 1u;
                 goto LABEL_159;
               }
               if ( (v228 & 0x200) != 0 )
@@ -2997,7 +2992,7 @@ LABEL_481:
               if ( (v231 & 0x20000) != 0 )
               {
                 v232 = *(_QWORD *)(v230 + 448);
-                v233 = *((_QWORD *)v338 + 26);
+                v233 = *((_QWORD *)v336 + 26);
                 if ( v232 < v229 )
                 {
                   v234 = (*(_DWORD *)(v233 + 192) & 0x200) == 0;
@@ -3054,7 +3049,7 @@ LABEL_433:
               if ( *(_QWORD *)(v139 + 40) <= v220 )
               {
 LABEL_454:
-                v322 = 1;
+                v320 = 1;
                 goto LABEL_158;
               }
               if ( (*(_DWORD *)(*v136 + 192) & 0x200) != 0 )
@@ -3067,7 +3062,7 @@ LABEL_454:
               if ( (v222 & 0x20000) != 0 )
               {
                 v223 = *(_QWORD *)(v221 + 448);
-                v224 = *((_QWORD *)v338 + 26);
+                v224 = *((_QWORD *)v336 + 26);
                 if ( v223 < v220 )
                 {
                   v225 = (*(_DWORD *)(v224 + 192) & 0x200) == 0;
@@ -3135,7 +3130,7 @@ LABEL_432:
             if ( (v215 & 0x20000) != 0 )
             {
               v216 = *(_QWORD *)(v214 + 448);
-              v217 = *((_QWORD *)v338 + 26);
+              v217 = *((_QWORD *)v336 + 26);
               if ( v216 < v213 )
               {
                 v218 = (*(_DWORD *)(v217 + 192) & 0x200) == 0;
@@ -3174,7 +3169,7 @@ LABEL_431:
             *(_QWORD *)(*v136 + 40) = v213;
             goto LABEL_432;
           }
-          v314 = 0x1D800460B9ELL;
+          v312 = 0x1D800460B9ELL;
           if ( NtfsStatusDebugFlags )
           {
             NtfsStatusTraceAndDebugInternal(0LL, 0xC0000032, 0x460B9Fu);
@@ -3183,7 +3178,7 @@ LABEL_431:
         }
         else
         {
-          v314 = 0x1D900460BAALL;
+          v312 = 0x1D900460BAALL;
           if ( NtfsStatusDebugFlags )
           {
             NtfsStatusTraceAndDebugInternal(0LL, 0xC0000032, 0x460BABu);
@@ -3191,8 +3186,8 @@ LABEL_431:
           v196 = 0x16B00460BB0LL;
         }
         v11 = STATUS_DISK_CORRUPT_ERROR;
-        v318 = -1073741774;
-        NtfsPostVcbIsCorrupt((__int64)v5, 3221225522LL, &v368, 0LL, v196);
+        v316 = -1073741774;
+        NtfsPostVcbIsCorrupt((__int64)v5, 3221225522LL, &v366, 0LL, v196);
         goto LABEL_13;
       }
       if ( (*(_DWORD *)(v191 + 192) & 0x200) == 0 )
@@ -3209,7 +3204,7 @@ LABEL_360:
     }
     if ( !v192 )
     {
-      v335 = (char *)Context;
+      v333 = (char *)Context;
     }
     goto LABEL_360;
   }
@@ -3220,9 +3215,9 @@ LABEL_360:
   NtfsExtendedCompleteRequestInternal((__int64)v5, Irp, -1073741489, Irp != 0LL, 0);
   if ( NtfsStatusDebugFlags )
   {
-    v297 = 4588791;
+    v295 = 4588791;
 LABEL_719:
-    NtfsStatusTraceAndDebugInternal(0LL, 0xC000014F, v297);
+    NtfsStatusTraceAndDebugInternal(0LL, 0xC000014F, v295);
   }
   return 3221225807LL;
 }

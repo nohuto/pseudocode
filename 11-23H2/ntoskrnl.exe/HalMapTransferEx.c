@@ -178,7 +178,7 @@ LABEL_21:
     v60 = v24;
   }
   v26 = a6;
-  HalpDmaCheckMdlAccessibility(a1, (_QWORD *)v15, a4, *a6, &v69, &Mdl);
+  HalpDmaCheckMdlAccessibility(a1, (__int64 *)v15, a4, *a6, &v69, &Mdl);
   v13 = *(_DWORD *)(a1 + 520) == 3;
   v61 = 0LL;
   if ( v13 )

@@ -42,20 +42,19 @@ __int64 __fastcall MiCaptureImageCfgContext(
   unsigned __int64 v28; // r15
   __int64 v29; // rdi
   unsigned int v30; // r12d
-  unsigned __int64 v31; // rcx
   int CurrentProcessorColor; // eax
   char *PoolMm; // rax
-  char *v34; // r14
+  char *v33; // r14
   unsigned int i; // eax
-  unsigned __int64 v36; // rdx
-  int v37; // edx
-  int v38; // eax
+  unsigned __int64 v35; // rdx
+  int v36; // edx
+  int v37; // eax
+  int v38; // ecx
   int v39; // ecx
-  int v40; // ecx
-  unsigned int v42; // [rsp+24h] [rbp-74h]
-  int v43; // [rsp+30h] [rbp-68h]
-  unsigned __int64 v44; // [rsp+40h] [rbp-58h]
-  unsigned int v48; // [rsp+D0h] [rbp+38h]
+  unsigned int v41; // [rsp+24h] [rbp-74h]
+  int v42; // [rsp+30h] [rbp-68h]
+  unsigned __int64 v43; // [rsp+40h] [rbp-58h]
+  unsigned int v47; // [rsp+D0h] [rbp+38h]
 
   v13 = 0;
   *a10 = 0;
@@ -69,9 +68,9 @@ __int64 __fastcall MiCaptureImageCfgContext(
   {
     v17 = *(_QWORD *)(a8 + 128);
     v18 = *(_DWORD *)(a8 + 136);
-    v48 = v18;
+    v47 = v18;
     v19 = *(_DWORD *)(a8 + 144);
-    v42 = v19;
+    v41 = v19;
     if ( (v19 & 0x4000) != 0 && a9 >= 0xB0 )
     {
       v15 = *(_QWORD *)(a8 + 160);
@@ -83,9 +82,9 @@ __int64 __fastcall MiCaptureImageCfgContext(
   {
     v17 = *(unsigned int *)(a8 + 80);
     v18 = *(_DWORD *)(a8 + 84);
-    v48 = v18;
+    v47 = v18;
     v19 = *(_DWORD *)(a8 + 88);
-    v42 = v19;
+    v41 = v19;
     if ( (v19 & 0x4000) != 0 && a9 >= 0x70 )
     {
       v15 = *(unsigned int *)(a8 + 104);
@@ -93,7 +92,7 @@ __int64 __fastcall MiCaptureImageCfgContext(
     }
     v20 = *(unsigned int *)(a8 + 76);
   }
-  v44 = v20;
+  v43 = v20;
   if ( (v19 & 0x400) == 0 || !v17 )
   {
     v27 = 0;
@@ -105,7 +104,7 @@ __int64 __fastcall MiCaptureImageCfgContext(
     *(_DWORD *)&stru_140E2D510.WaitBlockFill11[56] = 4;
     goto LABEL_49;
   }
-  v43 = v19 & 0x4000;
+  v42 = v19 & 0x4000;
   if ( (v19 & 0x4000) != 0 && v15 )
   {
     if ( v15 < a4 || !v16 || v16 >= 0xFFFFFFFF / v21 )
@@ -132,16 +131,15 @@ __int64 __fastcall MiCaptureImageCfgContext(
   v28 = v17 - a4;
   v29 = v18 * v21;
   v30 = v18 * v21;
-  v31 = v29 + v28;
-  if ( v29 + v28 <= v28 || v31 > *(unsigned int *)(v26 + 16) || (int)v29 + 4 < (unsigned int)v29 )
+  if ( v29 + v28 <= v28 || v29 + v28 > *(unsigned int *)(v26 + 16) || (int)v29 + 4 < (unsigned int)v29 )
   {
     v27 = -1073741819;
     *(_DWORD *)&stru_140E2D510.WaitBlockFill11[56] = 5;
     goto LABEL_49;
   }
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v31);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = (char *)ExAllocatePoolMm(256LL, v30, 1413704013LL, CurrentProcessorColor | 0x80000000);
-  v34 = PoolMm;
+  v33 = PoolMm;
   if ( !PoolMm )
   {
     v27 = -1073741670;
@@ -153,31 +151,31 @@ __int64 __fastcall MiCaptureImageCfgContext(
   MiLogRelocationRva(v28, v29, a2, a1);
   for ( i = 0; i < (unsigned int)v29; i += v21 )
   {
-    v36 = *(unsigned int *)&v34[i];
-    if ( v36 >= a5 )
+    v35 = *(unsigned int *)&v33[i];
+    if ( v35 >= a5 )
     {
       *(_DWORD *)&stru_140E2D510.WaitBlockFill11[56] = 8;
 LABEL_32:
       v27 = -1073741701;
       break;
     }
-    if ( i && (unsigned int)v36 < v13 )
+    if ( i && (unsigned int)v35 < v13 )
     {
       *(_DWORD *)&stru_140E2D510.WaitBlockFill11[56] = 9;
       goto LABEL_32;
     }
-    v13 = *(_DWORD *)&v34[i];
+    v13 = *(_DWORD *)&v33[i];
   }
   if ( v27 < 0 )
   {
     goto LABEL_54;
   }
-  if ( !v44 )
+  if ( !v43 )
   {
     v14 = a11;
     goto LABEL_38;
   }
-  if ( v44 < a4 || v44 >= a4 + a5 )
+  if ( v43 < a4 || v43 >= a4 + a5 )
   {
     v27 = -1073741701;
     *(_DWORD *)&stru_140E2D510.WaitBlockFill11[56] = 10;
@@ -186,47 +184,47 @@ LABEL_54:
     goto LABEL_49;
   }
   v14 = a11;
-  *(_DWORD *)(a11 + 24) = v44 - a4;
+  *(_DWORD *)(a11 + 24) = v43 - a4;
 LABEL_38:
-  v37 = *a10;
+  v36 = *a10;
   *a10 |= 1u;
   if ( (*(_WORD *)(a6 + 60) & 0x4000) != 0 )
   {
-    *a10 = v37 | 3;
-    v38 = 3;
-    v39 = 19;
+    *a10 = v36 | 3;
+    v37 = 3;
+    v38 = 19;
   }
   else
   {
-    v39 = 17;
-    v38 = 1;
+    v38 = 17;
+    v37 = 1;
   }
-  if ( (v42 & 0x8000) != 0 )
+  if ( (v41 & 0x8000) != 0 )
   {
-    *a10 = v37 | v39;
+    *a10 = v36 | v38;
   }
   else
   {
-    v39 = v38;
+    v38 = v37;
   }
-  v40 = v37 | v39;
-  if ( v43 )
+  v39 = v36 | v38;
+  if ( v42 )
   {
-    v40 |= 8u;
-    *a10 = v40;
+    v39 |= 8u;
+    *a10 = v39;
   }
-  if ( (v42 & 0x100000) != 0 )
+  if ( (v41 & 0x100000) != 0 )
   {
-    v40 |= 0x20u;
-    *a10 = v40;
+    v39 |= 0x20u;
+    *a10 = v39;
   }
-  if ( (v42 & 0x400000) != 0 )
+  if ( (v41 & 0x400000) != 0 )
   {
-    *a10 = v40 | 0x40;
+    *a10 = v39 | 0x40;
   }
-  *(_DWORD *)v14 = v42;
-  *(_QWORD *)(v14 + 8) = v34;
-  *(_DWORD *)(v14 + 16) = v48;
+  *(_DWORD *)v14 = v41;
+  *(_QWORD *)(v14 + 8) = v33;
+  *(_DWORD *)(v14 + 16) = v47;
   *(_DWORD *)(v14 + 20) = v21;
 LABEL_49:
   if ( v27 < 0 )

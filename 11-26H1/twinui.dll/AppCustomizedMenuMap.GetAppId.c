@@ -17,11 +17,11 @@
 // Hidden C++ exception states: #wind=1
 RTL_SRWLOCK *__fastcall AppCustomizedMenuMap::GetAppId(RTL_SRWLOCK *a1, RTL_SRWLOCK *a2)
 {
-  RTL_SRWLOCK *v5; // [rsp+48h] [rbp+10h] BYREF
+  RTL_SRWLOCK *v4; // [rsp+48h] [rbp+10h] BYREF
 
-  v5 = a2;
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v5, a1 + 29);
-  std::wstring::wstring(a2, (__int64)&a1[30]);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v5);
+  v4 = a2;
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v4, a1 + 29);
+  std::wstring::wstring(a2);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v4);
   return a2;
 }

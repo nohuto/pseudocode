@@ -30,7 +30,7 @@ __int64 __fastcall MiComputeProcessUserVa(__int64 a1, __int64 a2, __int64 a3, _Q
     {
       return result;
     }
-    MiUpdateChargedWsles(a1 + 1664, 4LL);
+    MiUpdateChargedWsles(a1 + 1664);
   }
   if ( !a2 && a3 && (*(_DWORD *)(a3 + 56) & 0x20) != 0 && (*(_DWORD *)(a1 + 1124) & 0x20000) == 0 )
   {

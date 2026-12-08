@@ -38,228 +38,225 @@ __int64 __fastcall CmCreateKey(
 {
   HANDLE *v10; // r14
   unsigned int v11; // r12d
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  char v15; // si
+  BOOLEAN v12; // si
   char PreviousMode; // si
-  size_t v17; // rcx
-  unsigned __int64 v18; // r8
-  unsigned __int16 v19; // dx
-  __int64 v20; // rax
-  __int64 v21; // rcx
-  unsigned __int64 v22; // rcx
-  unsigned __int64 v23; // rdx
-  unsigned __int16 v24; // ax
+  size_t v14; // rcx
+  unsigned __int64 v15; // r8
+  unsigned __int16 v16; // dx
+  __int64 v17; // rax
+  __int64 v18; // rcx
+  unsigned __int64 v19; // rcx
+  unsigned __int64 v20; // rdx
+  unsigned __int16 v21; // ax
   struct _PRIVILEGE_SET *TransientPoolWithQuota; // rax
-  struct _PRIVILEGE_SET *v26; // r14
-  int v27; // ebx
-  void *v28; // rax
-  POBJECT_TYPE *v29; // rbx
+  struct _PRIVILEGE_SET *v23; // r14
+  int v24; // ebx
+  void *v25; // rax
+  POBJECT_TYPE *v26; // rbx
   _EJOB *CurrentSilo; // rax
-  _QWORD *v31; // rax
+  _QWORD *v28; // rax
+  __int64 v29; // rcx
+  KPROCESSOR_MODE v31; // r9
   __int64 v32; // rcx
-  KPROCESSOR_MODE v34; // r9
-  __int64 v35; // rcx
-  __int64 v36; // rcx
-  char v37; // [rsp+40h] [rbp-238h]
+  __int64 v33; // rcx
+  BOOLEAN v34; // [rsp+40h] [rbp-238h]
   HANDLE Handle; // [rsp+48h] [rbp-230h] BYREF
-  unsigned int v39; // [rsp+50h] [rbp-228h]
+  unsigned int v36; // [rsp+50h] [rbp-228h]
   PVOID Object; // [rsp+58h] [rbp-220h] BYREF
   PPRIVILEGE_SET Privileges; // [rsp+60h] [rbp-218h]
   size_t Size; // [rsp+68h] [rbp-210h]
-  __m128i v43; // [rsp+70h] [rbp-208h] BYREF
-  __int64 v44; // [rsp+80h] [rbp-1F8h]
-  HANDLE *v45; // [rsp+88h] [rbp-1F0h]
-  __m128i v46; // [rsp+90h] [rbp-1E8h]
-  __m128i v47; // [rsp+A0h] [rbp-1D8h]
+  __m128i v40; // [rsp+70h] [rbp-208h] BYREF
+  __int64 v41; // [rsp+80h] [rbp-1F8h]
+  HANDLE *v42; // [rsp+88h] [rbp-1F0h]
+  __m128i v43; // [rsp+90h] [rbp-1E8h]
+  __m128i v44; // [rsp+A0h] [rbp-1D8h]
   void *Src; // [rsp+B0h] [rbp-1C8h]
-  HANDLE *v49; // [rsp+B8h] [rbp-1C0h]
-  ULONG_PTR v50; // [rsp+C0h] [rbp-1B8h]
-  _DWORD *v51; // [rsp+C8h] [rbp-1B0h]
-  __m128i v52; // [rsp+D0h] [rbp-1A8h]
-  _OWORD v53[19]; // [rsp+E0h] [rbp-198h] BYREF
-  _OWORD v54[2]; // [rsp+210h] [rbp-68h] BYREF
+  HANDLE *v46; // [rsp+B8h] [rbp-1C0h]
+  ULONG_PTR v47; // [rsp+C0h] [rbp-1B8h]
+  _DWORD *v48; // [rsp+C8h] [rbp-1B0h]
+  __m128i v49; // [rsp+D0h] [rbp-1A8h]
+  _OWORD v50[19]; // [rsp+E0h] [rbp-198h] BYREF
+  _OWORD v51[2]; // [rsp+210h] [rbp-68h] BYREF
 
   v10 = a1;
-  v45 = a1;
+  v42 = a1;
   Size = (size_t)a5;
-  v49 = a1;
-  v50 = a3;
-  v51 = a7;
+  v46 = a1;
+  v47 = a3;
+  v48 = a7;
   Handle = 0LL;
+  v40 = 0LL;
   v43 = 0LL;
-  v46 = 0LL;
   Privileges = 0LL;
   LODWORD(Object) = 0;
-  memset(v54, 0, sizeof(v54));
-  v44 = 0LL;
+  memset(v51, 0, sizeof(v51));
+  v41 = 0LL;
   if ( CmpTraceRoutine )
   {
-    EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v54, 0x20000u);
+    EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v51, 0x20000u);
   }
-  memset(v53, 0, 0x128uLL);
-  LODWORD(v53[6]) = -1;
-  *((_QWORD *)&v53[9] + 1) = &v53[9];
-  *(_QWORD *)&v53[9] = &v53[9];
-  memset((char *)&v53[13] + 8, 0, 0x50uLL);
-  HIDWORD(v53[1]) = a2 & 0x300;
+  memset(v50, 0, 0x128uLL);
+  LODWORD(v50[6]) = -1;
+  *((_QWORD *)&v50[9] + 1) = &v50[9];
+  *(_QWORD *)&v50[9] = &v50[9];
+  memset((char *)&v50[13] + 8, 0, 0x50uLL);
+  HIDWORD(v50[1]) = a2 & 0x300;
   v11 = a2 & 0xFFFFFCFF;
-  v39 = v11;
-  v15 = CmpAcquireShutdownRundown(v13, v12, v14);
-  v37 = v15;
-  if ( v15 )
+  v36 = v11;
+  v12 = CmpAcquireShutdownRundown();
+  v34 = v12;
+  if ( v12 )
   {
     PreviousMode = KeGetCurrentThread()->PreviousMode;
     if ( PreviousMode == 1 )
     {
       if ( a5 )
       {
-        v47 = 0LL;
-        v17 = 0x7FFFFFFF0000LL;
+        v44 = 0LL;
+        v14 = 0x7FFFFFFF0000LL;
         if ( Size < 0x7FFFFFFF0000LL )
         {
-          v17 = Size;
+          v14 = Size;
         }
-        v47.m128i_i32[0] = *(_DWORD *)v17;
-        v18 = *(_QWORD *)(v17 + 8);
-        Src = (void *)v18;
-        v47.m128i_i64[1] = v18;
-        v46 = v47;
-        v19 = _mm_cvtsi128_si32(v47);
-        if ( v19 )
+        v44.m128i_i32[0] = *(_DWORD *)v14;
+        v15 = *(_QWORD *)(v14 + 8);
+        Src = (void *)v15;
+        v44.m128i_i64[1] = v15;
+        v43 = v44;
+        v16 = _mm_cvtsi128_si32(v44);
+        if ( v16 )
         {
-          if ( (v18 & 1) != 0 )
+          if ( (v15 & 1) != 0 )
           {
             ExRaiseDatatypeMisalignment();
           }
-          v17 = v19 + v18;
-          if ( v17 > 0x7FFFFFFF0000LL || v19 + v18 < v18 )
+          v14 = v16 + v15;
+          if ( v14 > 0x7FFFFFFF0000LL || v16 + v15 < v15 )
           {
             MEMORY[0x7FFFFFFF0000] = 0;
           }
         }
-        if ( (v47.m128i_i8[0] & 1) != 0 )
+        if ( (v44.m128i_i8[0] & 1) != 0 )
         {
-          v27 = -1073741811;
-          v15 = v37;
+          v24 = -1073741811;
+          v12 = v34;
           goto LABEL_45;
         }
-        if ( v19 )
+        if ( v16 )
         {
-          Size = v19;
-          TransientPoolWithQuota = (struct _PRIVILEGE_SET *)CmpAllocateTransientPoolWithQuota(v17, v19, 0x78634D43u);
+          Size = v16;
+          TransientPoolWithQuota = (struct _PRIVILEGE_SET *)CmpAllocateTransientPoolWithQuota(v14, v16, 0x78634D43u);
           Privileges = TransientPoolWithQuota;
           if ( !TransientPoolWithQuota )
           {
-            v27 = -1073741670;
-            v15 = v37;
+            v24 = -1073741670;
+            v12 = v34;
             goto LABEL_45;
           }
-          v26 = TransientPoolWithQuota;
+          v23 = TransientPoolWithQuota;
           memmove(TransientPoolWithQuota, Src, Size);
-          v46.m128i_i64[1] = (__int64)v26;
-          v10 = v45;
+          v43.m128i_i64[1] = (__int64)v23;
+          v10 = v42;
         }
       }
-      v20 = (__int64)v10;
+      v17 = (__int64)v10;
       if ( (unsigned __int64)v10 >= 0x7FFFFFFF0000LL )
       {
-        v20 = 0x7FFFFFFF0000LL;
+        v17 = 0x7FFFFFFF0000LL;
       }
-      *(_QWORD *)v20 = 0LL;
+      *(_QWORD *)v17 = 0LL;
       if ( a7 )
       {
-        v21 = (__int64)a7;
+        v18 = (__int64)a7;
         if ( (unsigned __int64)a7 >= 0x7FFFFFFF0000LL )
         {
-          v21 = 0x7FFFFFFF0000LL;
+          v18 = 0x7FFFFFFF0000LL;
         }
-        *(_DWORD *)v21 = *(_DWORD *)v21;
+        *(_DWORD *)v18 = *(_DWORD *)v18;
       }
       if ( (a3 & 3) != 0 )
       {
         ExRaiseDatatypeMisalignment();
       }
-      v22 = *(_QWORD *)(a3 + 16);
-      v45 = (HANDLE *)v22;
-      v52 = 0LL;
-      if ( v22 >= 0x7FFFFFFF0000LL )
+      v19 = *(_QWORD *)(a3 + 16);
+      v42 = (HANDLE *)v19;
+      v49 = 0LL;
+      if ( v19 >= 0x7FFFFFFF0000LL )
       {
-        v22 = 0x7FFFFFFF0000LL;
+        v19 = 0x7FFFFFFF0000LL;
       }
-      v52.m128i_i32[0] = *(_DWORD *)v22;
-      v23 = *(_QWORD *)(v22 + 8);
-      v52.m128i_i64[1] = v23;
-      v43 = v52;
-      v24 = _mm_cvtsi128_si32(v52);
-      if ( v24 )
+      v49.m128i_i32[0] = *(_DWORD *)v19;
+      v20 = *(_QWORD *)(v19 + 8);
+      v49.m128i_i64[1] = v20;
+      v40 = v49;
+      v21 = _mm_cvtsi128_si32(v49);
+      if ( v21 )
       {
-        if ( (v23 & 1) != 0 )
+        if ( (v20 & 1) != 0 )
         {
           ExRaiseDatatypeMisalignment();
         }
-        if ( v24 + v23 > 0x7FFFFFFF0000LL || v24 + v23 < v23 )
+        if ( v21 + v20 > 0x7FFFFFFF0000LL || v21 + v20 < v20 )
         {
           MEMORY[0x7FFFFFFF0000] = 0;
         }
       }
-      if ( (v43.m128i_i8[0] & 1) != 0 )
+      if ( (v40.m128i_i8[0] & 1) != 0 )
       {
-        v27 = -1073741811;
-        v15 = v37;
+        v24 = -1073741811;
+        v12 = v34;
         goto LABEL_45;
       }
-      v28 = *(void **)(a3 + 8);
-      Handle = v28;
+      v25 = *(void **)(a3 + 8);
+      Handle = v25;
     }
     else
     {
       if ( a5 )
       {
-        v46 = *a5;
+        v43 = *a5;
       }
-      v43 = *(__m128i *)*(_QWORD *)(a3 + 16);
-      v28 = *(void **)(a3 + 8);
-      Handle = v28;
+      v40 = *(__m128i *)*(_QWORD *)(a3 + 16);
+      v25 = *(void **)(a3 + 8);
+      Handle = v25;
     }
     if ( CmpTraceRoutine )
     {
-      if ( v28 )
+      if ( v25 )
       {
-        v34 = KeGetCurrentThread()->PreviousMode;
+        v31 = KeGetCurrentThread()->PreviousMode;
         Object = 0LL;
-        if ( ObReferenceObjectByHandle(Handle, 0, (POBJECT_TYPE)CmKeyObjectType, v34, &Object, 0LL) >= 0 )
+        if ( ObReferenceObjectByHandle(Handle, 0, (POBJECT_TYPE)CmKeyObjectType, v31, &Object, 0LL) >= 0 )
         {
-          v44 = *((_QWORD *)Object + 1);
+          v41 = *((_QWORD *)Object + 1);
           ObfDereferenceObject(Object);
         }
       }
     }
     if ( (a6 & 0x100001F) == a6 )
     {
-      DWORD2(v53[1]) = a6;
-      LODWORD(v53[0]) = 1;
-      *((_QWORD *)&v53[0] + 1) = v46.m128i_i64[1];
-      WORD2(v53[0]) = v46.m128i_i16[0];
-      *((_QWORD *)&v53[4] + 1) = a8;
-      v29 = CmKeyObjectType;
+      DWORD2(v50[1]) = a6;
+      LODWORD(v50[0]) = 1;
+      *((_QWORD *)&v50[0] + 1) = v43.m128i_i64[1];
+      WORD2(v50[0]) = v43.m128i_i16[0];
+      *((_QWORD *)&v50[4] + 1) = a8;
+      v26 = CmKeyObjectType;
       CurrentSilo = PsGetCurrentSilo();
-      v27 = ObOpenObjectByNameEx(a3, (__int64)v29, PreviousMode, 0LL, v11, (__int64)v53, CurrentSilo, &Handle);
-      if ( v27 >= 0 )
+      v24 = ObOpenObjectByNameEx(a3, (__int64)v26, PreviousMode, 0LL, v11, (__int64)v50, CurrentSilo, &Handle);
+      if ( v24 >= 0 )
       {
         *v10 = Handle;
         if ( a7 )
         {
-          *a7 = v53[2];
+          *a7 = v50[2];
         }
       }
-      v15 = v37;
+      v12 = v34;
     }
     else
     {
-      v27 = -1073741811;
-      v15 = v37;
+      v24 = -1073741811;
+      v12 = v34;
     }
   }
   else
@@ -268,47 +265,47 @@ __int64 __fastcall CmCreateKey(
     {
       KeBugCheckEx(0x51u, 0xEuLL, 1uLL, a3, 0LL);
     }
-    v27 = -1073741431;
+    v24 = -1073741431;
   }
 LABEL_45:
   if ( CmpTraceRoutine )
   {
-    v35 = v44;
-    LOBYTE(v35) = 10;
-    CmpTraceRoutine(v35, v54, (unsigned int)v27, 0LL, v44, &v43);
+    v32 = v41;
+    LOBYTE(v32) = 10;
+    CmpTraceRoutine(v32, v51, (unsigned int)v24, 0LL, v41, &v40);
   }
   if ( Privileges )
   {
     CmSiFreeMemory(Privileges);
   }
-  if ( *((_QWORD *)&v53[5] + 1) )
+  if ( *((_QWORD *)&v50[5] + 1) )
   {
     CmpLockRegistry();
-    CmpDereferenceKeyControlBlock(*((ULONG_PTR *)&v53[5] + 1));
+    CmpDereferenceKeyControlBlock(*((ULONG_PTR *)&v50[5] + 1));
     CmpUnlockRegistry();
   }
-  v31 = *(_QWORD **)&v53[9];
-  v32 = **(_QWORD **)&v53[9];
-  if ( *(_OWORD **)(*(_QWORD *)&v53[9] + 8LL) != &v53[9] || *(_QWORD *)(v32 + 8) != *(_QWORD *)&v53[9] )
+  v28 = *(_QWORD **)&v50[9];
+  v29 = **(_QWORD **)&v50[9];
+  if ( *(_OWORD **)(*(_QWORD *)&v50[9] + 8LL) != &v50[9] || *(_QWORD *)(v29 + 8) != *(_QWORD *)&v50[9] )
   {
     goto LABEL_72;
   }
-  *(_QWORD *)&v53[9] = **(_QWORD **)&v53[9];
-  *(_QWORD *)(v32 + 8) = &v53[9];
-  if ( v31 != (_QWORD *)&v53[9] )
+  *(_QWORD *)&v50[9] = **(_QWORD **)&v50[9];
+  *(_QWORD *)(v29 + 8) = &v50[9];
+  if ( v28 != (_QWORD *)&v50[9] )
   {
     while ( 1 )
     {
-      CmpFreeExtraParameter(v31);
-      v31 = *(_QWORD **)&v53[9];
-      v36 = **(_QWORD **)&v53[9];
-      if ( *(_OWORD **)(*(_QWORD *)&v53[9] + 8LL) != &v53[9] || *(_QWORD *)(v36 + 8) != *(_QWORD *)&v53[9] )
+      CmpFreeExtraParameter(v28);
+      v28 = *(_QWORD **)&v50[9];
+      v33 = **(_QWORD **)&v50[9];
+      if ( *(_OWORD **)(*(_QWORD *)&v50[9] + 8LL) != &v50[9] || *(_QWORD *)(v33 + 8) != *(_QWORD *)&v50[9] )
       {
         break;
       }
-      *(_QWORD *)&v53[9] = **(_QWORD **)&v53[9];
-      *(_QWORD *)(v36 + 8) = &v53[9];
-      if ( v31 == (_QWORD *)&v53[9] )
+      *(_QWORD *)&v50[9] = **(_QWORD **)&v50[9];
+      *(_QWORD *)(v33 + 8) = &v50[9];
+      if ( v28 == (_QWORD *)&v50[9] )
       {
         goto LABEL_54;
       }
@@ -317,9 +314,9 @@ LABEL_72:
     __fastfail(3u);
   }
 LABEL_54:
-  if ( v15 )
+  if ( v12 )
   {
     CmpReleaseShutdownRundown();
   }
-  return (unsigned int)v27;
+  return (unsigned int)v24;
 }

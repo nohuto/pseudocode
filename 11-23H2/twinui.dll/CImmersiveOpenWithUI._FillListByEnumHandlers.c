@@ -351,8 +351,7 @@ LABEL_72:
         {
           v31 = CSimpleHashTable_DirectUI::Element___CImmersiveOpenWithUI::ElementData___CDefaultHashPolicy_DirectUI::Element____CDefaultKeyCompare_DirectUI::Element____CDefaultResizePolicy_CDefaultRehashPolicy_::s_EnumAdaptor__lambda_76f8a25bbad76c808e6f91738ccd0de9___(
                   (__int64)&ppEnumHandler,
-                  (__int64 *)(v6 + 8 + 24LL * v30),
-                  v6 + 8 * (v12 + 2));
+                  (__int64 *)(v6 + 8 + 24LL * v30));
           v6 = *((_QWORD *)this + 56);
           v29 = v31;
         }

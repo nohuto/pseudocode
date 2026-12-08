@@ -16,7 +16,7 @@ char *MiAcquireKernelCfgLock()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  result = (char *)KeAbPreAcquire((__int64)&qword_140E2D9A0, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)&qword_140E2D9A0, 0LL);
   v2 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2D9A0, 0LL) )
   {

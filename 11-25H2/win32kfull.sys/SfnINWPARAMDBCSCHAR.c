@@ -29,32 +29,31 @@ __int64 __fastcall SfnINWPARAMDBCSCHAR(
   struct tagTHREADINFO *v10; // rax
   struct tagTHREADINFO *v11; // rsi
   __int64 v12; // rdi
-  __int64 v13; // rdx
-  __int64 v14; // rax
+  __int64 v13; // rax
+  __int64 v14; // rcx
   __int64 v15; // rcx
-  __int64 v16; // rcx
-  int v17; // ebx
-  __int64 v18; // rdx
-  __int64 v19; // rax
-  __int128 v21; // [rsp+48h] [rbp-B0h]
-  __int64 v22; // [rsp+58h] [rbp-A0h]
+  int v16; // ebx
+  __int64 v17; // rdx
+  __int64 v18; // rax
+  __int128 v20; // [rsp+48h] [rbp-B0h]
+  __int64 v21; // [rsp+58h] [rbp-A0h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+60h] [rbp-98h] BYREF
-  __int64 v24; // [rsp+70h] [rbp-88h] BYREF
-  int v25; // [rsp+78h] [rbp-80h]
-  int v26; // [rsp+7Ch] [rbp-7Ch]
-  __int64 v27; // [rsp+80h] [rbp-78h]
-  __int64 v28; // [rsp+88h] [rbp-70h]
-  __int64 v29; // [rsp+90h] [rbp-68h]
-  __int64 v30; // [rsp+98h] [rbp-60h]
-  int v31; // [rsp+A0h] [rbp-58h]
-  int v32; // [rsp+A4h] [rbp-54h]
+  __int64 v23; // [rsp+70h] [rbp-88h] BYREF
+  int v24; // [rsp+78h] [rbp-80h]
+  int v25; // [rsp+7Ch] [rbp-7Ch]
+  __int64 v26; // [rsp+80h] [rbp-78h]
+  __int64 v27; // [rsp+88h] [rbp-70h]
+  __int64 v28; // [rsp+90h] [rbp-68h]
+  __int64 v29; // [rsp+98h] [rbp-60h]
+  int v30; // [rsp+A0h] [rbp-58h]
+  int v31; // [rsp+A4h] [rbp-54h]
   volatile void *Source; // [rsp+100h] [rbp+8h] BYREF
-  int v34; // [rsp+108h] [rbp+10h] BYREF
-  __int64 v35; // [rsp+110h] [rbp+18h] BYREF
+  int v33; // [rsp+108h] [rbp+10h] BYREF
+  __int64 v34; // [rsp+110h] [rbp+18h] BYREF
 
-  v35 = a3;
+  v34 = a3;
   Source = 0LL;
-  v34 = 0;
+  v33 = 0;
   v10 = PtiCurrent();
   v11 = v10;
   if ( a1 )
@@ -65,45 +64,45 @@ __int64 __fastcall SfnINWPARAMDBCSCHAR(
   {
     v12 = 0LL;
   }
-  v26 = 0;
-  v32 = 0;
-  v24 = v12;
-  v25 = a2;
-  v31 = a7 & 1;
+  v25 = 0;
+  v31 = 0;
+  v23 = v12;
+  v24 = a2;
+  v30 = a7 & 1;
   if ( (a7 & 1) != 0 )
   {
-    RtlWCSMessageWParamCharToMB(a2, (unsigned __int16 *)&v35);
+    RtlWCSMessageWParamCharToMB(a2, (unsigned __int16 *)&v34);
   }
-  v27 = v35;
-  v28 = a4;
-  v29 = a5;
-  v30 = Destination;
+  v26 = v34;
+  v27 = a4;
+  v28 = a5;
+  v29 = Destination;
   Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)a1);
-  v14 = *((_QWORD *)v11 + 66);
-  v21 = *(_OWORD *)(v14 + 64);
-  v22 = *(_QWORD *)(v14 + 80);
-  *(_QWORD *)(v14 + 72) = v12;
+  v13 = *((_QWORD *)v11 + 66);
+  v20 = *(_OWORD *)(v13 + 64);
+  v21 = *(_QWORD *)(v13 + 80);
+  *(_QWORD *)(v13 + 72) = v12;
   if ( a1 )
   {
-    v15 = *a1;
+    v14 = *a1;
+  }
+  else
+  {
+    v14 = 0LL;
+  }
+  *(_QWORD *)(*((_QWORD *)v11 + 66) + 64LL) = v14;
+  if ( a1 )
+  {
+    v15 = *(_QWORD *)(a1[5] + 224);
   }
   else
   {
     v15 = 0LL;
   }
-  *(_QWORD *)(*((_QWORD *)v11 + 66) + 64LL) = v15;
-  if ( a1 )
-  {
-    v16 = *(_QWORD *)(a1[5] + 224);
-  }
-  else
-  {
-    v16 = 0LL;
-  }
-  *(_QWORD *)(*((_QWORD *)v11 + 66) + 80LL) = v16;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&a5, v13);
+  *(_QWORD *)(*((_QWORD *)v11 + 66) + 80LL) = v15;
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&a5);
   EtwTraceBeginCallback(95LL);
-  v17 = KeUserModeCallback(95LL, (__int64)&v24, 56LL, (__int64)&Source, (__int64)&v34);
+  v16 = KeUserModeCallback(95LL, (__int64)&v23, 56LL, (__int64)&Source, (__int64)&v33);
   EtwTraceEndCallback(95LL);
   if ( (_DWORD)a5 )
   {
@@ -116,11 +115,11 @@ __int64 __fastcall SfnINWPARAMDBCSCHAR(
       EnterCrit(0LL, HIDWORD(a5));
     }
   }
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v18);
-  v19 = *((_QWORD *)v11 + 66);
-  *(_OWORD *)(v19 + 64) = v21;
-  *(_QWORD *)(v19 + 80) = v22;
-  if ( v17 < 0 || v34 != 24 )
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v17);
+  v18 = *((_QWORD *)v11 + 66);
+  *(_OWORD *)(v18 + 64) = v20;
+  *(_QWORD *)(v18 + 80) = v21;
+  if ( v16 < 0 || v33 != 24 )
   {
     return 0LL;
   }

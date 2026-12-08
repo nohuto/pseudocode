@@ -13,9 +13,8 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CompactOverlayPositioner::SetViewSizeConstraints(__int64 a1, struct IUnknown *a2, __int64 a3)
+__int64 __fastcall CompactOverlayPositioner::SetViewSizeConstraints(__int64 a1, struct IUnknown *a2, int a3)
 {
-  int v3; // esi
   char v5; // di
   __int64 *v6; // rbx
   _QWORD *v7; // rax
@@ -29,7 +28,6 @@ __int64 __fastcall CompactOverlayPositioner::SetViewSizeConstraints(__int64 a1, 
   _QWORD *v16; // [rsp+50h] [rbp+8h] BYREF
   __int64 v17; // [rsp+68h] [rbp+20h] BYREF
 
-  v3 = a3;
   v5 = 0;
   v6 = (__int64 *)(a1 + 184);
   v16 = **(_QWORD ***)(a1 + 184);
@@ -37,8 +35,7 @@ __int64 __fastcall CompactOverlayPositioner::SetViewSizeConstraints(__int64 a1, 
   {
     v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
            v6,
-           &v17,
-           a3);
+           &v17);
     if ( v8 == *v7 )
     {
       break;
@@ -47,7 +44,7 @@ __int64 __fastcall CompactOverlayPositioner::SetViewSizeConstraints(__int64 a1, 
     if ( (unsigned int)SHIsSameObject(*(struct IUnknown **)v9, a2) )
     {
       v5 = 1;
-      *(_DWORD *)(v9 + 8) = v3;
+      *(_DWORD *)(v9 + 8) = a3;
     }
     std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizePair>>>::operator++(&v16);
     if ( v5 )
@@ -59,7 +56,7 @@ __int64 __fastcall CompactOverlayPositioner::SetViewSizeConstraints(__int64 a1, 
   Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v12);
   try
   {
-    v13 = v3;
+    v13 = a3;
     v14 = 0;
     std::list<ViewSizeConstraintsPair>::push_back(v6, (__int64)&v12);
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v12);

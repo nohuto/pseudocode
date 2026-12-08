@@ -96,7 +96,7 @@ NTSTATUS NtSetInformationJobObject(
   unsigned int v8; // ecx
   struct _KTHREAD *CurrentThread; // rdi
   char PreviousMode; // r13
-  unsigned int v11; // edx
+  int v11; // edx
   NTSTATUS result; // eax
   __int64 v13; // rdx
   int v14; // edi
@@ -680,7 +680,7 @@ LABEL_570:
               {
                 v14 = ObpReferenceObjectByHandleWithTag(
                         BugCheckParameter1[1],
-                        2u,
+                        2,
                         (__int64)IoCompletionObjectType,
                         PreviousMode,
                         'bJsP',

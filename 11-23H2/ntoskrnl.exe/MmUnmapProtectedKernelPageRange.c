@@ -64,7 +64,7 @@ LABEL_9:
     *(_QWORD *)PteAddress = v5;
     if ( v6 )
     {
-      MiWritePteShadow(PteAddress, v5);
+      MiWritePteShadow(PteAddress);
     }
     goto LABEL_13;
   }

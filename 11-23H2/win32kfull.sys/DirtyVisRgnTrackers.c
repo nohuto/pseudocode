@@ -46,20 +46,20 @@ void __fastcall DirtyVisRgnTrackers(__int64 a1)
   __int64 *v4; // rdx
   __int64 v5; // rcx
   char v6; // al
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 *v9; // rax
+  __int64 v7; // r8
+  __int64 *v8; // rax
+  __int64 v9; // rdx
   __int64 v10; // rcx
   char v11; // r14
   __int64 v12; // rax
   CVisRgnTrackerProp *Prop; // rax
-  void *v14; // r8
-  __int64 v15; // rdi
-  __int64 v16; // r15
-  PERESOURCE *v17; // rax
-  int v18; // esi
-  tagObjLock **v19; // rdi
-  struct _LIST_ENTRY *v20; // rdx
+  __int64 v14; // rdx
+  void *v15; // r8
+  __int64 v16; // rdi
+  __int64 v17; // r15
+  PERESOURCE *v18; // rax
+  int v19; // esi
+  tagObjLock **v20; // rdi
   __int64 v21; // rdi
   _LIST_ENTRY *Flink; // rcx
   _LIST_ENTRY *v23; // rax
@@ -103,70 +103,68 @@ void __fastcall DirtyVisRgnTrackers(__int64 a1)
         {
 LABEL_11:
           EtwTraceDwmVisRgnDirty(*v1, *v3);
-          v8 = v1[13];
-          v9 = v1 + 3;
-          if ( !v8 )
+          v7 = v1[13];
+          v8 = v1 + 3;
+          if ( !v7 )
           {
             goto LABEL_17;
           }
-          v10 = *v9;
-          v7 = 0LL;
-          if ( *v9 )
+          v9 = 0LL;
+          if ( *v8 )
           {
-            v10 = *(_QWORD *)(v10 + 8);
+            v10 = *(_QWORD *)(*v8 + 8);
             if ( v10 )
             {
-              v7 = *(_QWORD *)(v10 + 24);
+              v9 = *(_QWORD *)(v10 + 24);
             }
           }
-          if ( v8 == v7 )
+          if ( v7 == v9 )
           {
             v11 = 1;
           }
           else
           {
 LABEL_17:
-            v10 = *v9;
             v11 = 0;
-            if ( (!*v9 || (v12 = *(_QWORD *)(v10 + 8)) == 0 || v1 != *(__int64 **)(v12 + 24))
+            if ( (!*v8 || (v12 = *(_QWORD *)(*v8 + 8)) == 0 || v1 != *(__int64 **)(v12 + 24))
               && (*(_BYTE *)(v3[5] + 31) & 2) != 0 )
             {
               Prop = (CVisRgnTrackerProp *)GetProp((__int64)v3, CVisRgnTrackerProp::s_atom, 1u);
               if ( Prop )
               {
-                CVisRgnTrackerProp::MarkDirty(Prop, v7, v14);
+                CVisRgnTrackerProp::MarkDirty(Prop, v14, v15);
               }
             }
           }
-          v15 = v1[18];
-          v16 = CVisRgnTrackerProp::s_atom;
+          v16 = v1[18];
+          v17 = CVisRgnTrackerProp::s_atom;
           v25 = 0LL;
           v26 = 0;
           v27 = 0;
-          v17 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v10, v7);
-          if ( ExIsResourceAcquiredExclusiveLite(*v17) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
+          v18 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+          if ( ExIsResourceAcquiredExclusiveLite(*v18) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
           {
             v27 = 1;
-            if ( v15 == gObjDummyLock )
+            if ( v16 == gObjDummyLock )
             {
-              v15 = 0LL;
+              v16 = 0LL;
             }
-            *(_QWORD *)&v25 = v15;
-            v18 = 0;
-            v19 = (tagObjLock **)&v25;
+            *(_QWORD *)&v25 = v16;
+            v19 = 0;
+            v20 = (tagObjLock **)&v25;
             do
             {
-              if ( *v19 )
+              if ( *v20 )
               {
-                tagObjLock::LockExclusive(*v19);
+                tagObjLock::LockExclusive(*v20);
               }
-              ++v18;
               ++v19;
+              ++v20;
             }
-            while ( !v18 );
+            while ( !v19 );
             v26 = 1;
           }
-          v21 = RealGetProp(v1[18], v16, 1LL);
+          v21 = RealGetProp(v1[18], v17, 1LL);
           if ( v27 && v26 )
           {
             if ( (_QWORD)v25 )
@@ -178,7 +176,6 @@ LABEL_17:
           if ( v21 && !*(_BYTE *)(v21 + 73) )
           {
             *(_BYTE *)(v21 + 73) = 1;
-            v20 = &CVisRgnTrackerProp::s_DirtyList;
             Flink = CVisRgnTrackerProp::s_DirtyList.Flink;
             v23 = (_LIST_ENTRY *)(v21 + 24);
             if ( CVisRgnTrackerProp::s_DirtyList.Flink->Blink != &CVisRgnTrackerProp::s_DirtyList )
@@ -192,7 +189,7 @@ LABEL_17:
           }
           for ( i = (struct tagWND *)v1[14]; i; i = (struct tagWND *)*((_QWORD *)i + 11) )
           {
-            MarkDirtyWorker(i, (__int64)v20);
+            MarkDirtyWorker(i);
           }
           if ( !v11 )
           {
@@ -205,7 +202,7 @@ LABEL_17:
               }
               if ( (*(_BYTE *)(v1[5] + 31) & 0x14) == 0x14 )
               {
-                MarkDirtyWorker((struct tagWND *)v1, (__int64)v20);
+                MarkDirtyWorker((struct tagWND *)v1);
               }
             }
           }

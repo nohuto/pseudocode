@@ -19,16 +19,15 @@ __int64 __fastcall NtUserfnGETWINDOWDATA(struct tagWND *a1, unsigned int a2, __i
   __int64 v15; // rdx
   char v16; // r14
   __int64 v17; // rax
-  int v18; // edx
+  __int64 v18; // rdx
   __int64 v19; // r8
   __int64 v20; // r9
-  int v21; // ecx
+  __int64 v21; // rcx
   __int64 UserSessionState; // rax
-  int v23; // edx
-  __int64 v24; // r8
-  __int64 v25; // rcx
-  __int64 v26; // rdi
-  __int64 v27; // rax
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // rdi
+  __int64 v26; // rax
 
   WindowData = 0LL;
   v12 = PtiCurrent();
@@ -58,7 +57,7 @@ __int64 __fastcall NtUserfnGETWINDOWDATA(struct tagWND *a1, unsigned int a2, __i
       v21 = *(unsigned __int16 *)(*((_QWORD *)a1 + 5) + 42LL);
       if ( (v21 & 0xFFFF2FFF) != 0 )
       {
-        UserSessionState = W32GetUserSessionState(v21, v18, v19);
+        UserSessionState = W32GetUserSessionState(v21, v18);
         WindowData = (*(__int64 (__fastcall **)(struct tagWND *, _QWORD, __int64, __int64, _BYTE *))(UserSessionState + 72368))(
                        a1,
                        a2,
@@ -67,22 +66,22 @@ __int64 __fastcall NtUserfnGETWINDOWDATA(struct tagWND *a1, unsigned int a2, __i
                        a5);
         if ( a4 == 2 )
         {
-          v25 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL);
-          if ( (*(_DWORD *)(v25 + 12) & 0x80u) != 0 )
+          v24 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 456LL);
+          if ( (*(_DWORD *)(v24 + 12) & 0x80u) != 0 )
           {
             if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 18LL) & 1) == 0 || a3 )
             {
-              v26 = a3 + 4;
+              v25 = a3 + 4;
             }
             else
             {
-              v26 = 17LL;
+              v25 = 17LL;
             }
-            v27 = W32GetUserSessionState(v25, v23, v24);
-            return ((*(__int64 (__fastcall **)(struct tagWND *, _QWORD, __int64, __int64, _BYTE *))(v27 + 72368))(
+            v26 = W32GetUserSessionState(v24, v23);
+            return ((*(__int64 (__fastcall **)(struct tagWND *, _QWORD, __int64, __int64, _BYTE *))(v26 + 72368))(
                       a1,
                       a2,
-                      v26,
+                      v25,
                       2LL,
                       a5) << 32) | WindowData;
           }

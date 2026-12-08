@@ -11,15 +11,13 @@
 
 bool __fastcall std::operator!=<unsigned short>(__int64 a1, __int64 a2)
 {
-  __int64 v2; // rax
-  __int64 v3; // rdx
-  __int64 v4; // r10
-  const wchar_t *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r10
-  const wchar_t *v8; // r8
+  __int64 v2; // r10
+  const wchar_t *v3; // rax
+  __int64 v4; // rdx
+  __int64 v5; // r10
+  const wchar_t *v6; // r8
 
-  v2 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
-  v5 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v4, v3, v2);
-  return !std::_Traits_equal<std::char_traits<unsigned short>>(v5, *(_QWORD *)(v7 + 16), v8, *(_QWORD *)(v6 + 16));
+  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
+  v3 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v2);
+  return !std::_Traits_equal<std::char_traits<unsigned short>>(v3, *(_QWORD *)(v5 + 16), v6, *(_QWORD *)(v4 + 16));
 }

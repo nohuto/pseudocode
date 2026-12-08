@@ -226,7 +226,7 @@ LABEL_32:
           ++*(_DWORD *)(v11 + 28);
           ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v11 + 24));
           v22 = v76;
-          StorpTelemetryNvmeIceKeySlotFull(v76, (int *)v11, v70);
+          StorpTelemetryNvmeIceKeySlotFull(v76, (int *)v11);
           v23 = *(_QWORD *)(*(_QWORD *)(a2 + 160) + 184LL);
           v24 = *(_QWORD *)(v23 + 24);
           if ( *(_BYTE *)(v22 + 3368) && (g_QosFlags & 1) == 0

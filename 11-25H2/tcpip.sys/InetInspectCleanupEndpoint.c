@@ -14,9 +14,9 @@
  *     WfpAleEndpointTeardownHandler
  */
 
-void __fastcall InetInspectCleanupEndpoint(__int64 a1, __int64 a2)
+void __fastcall InetInspectCleanupEndpoint(__int64 a1)
 {
-  QimInspectCleanupEndpoint(a1, a2);
+  QimInspectCleanupEndpoint(a1);
   WfpStreamEndpointCleanupBegin(a1);
   WfpAleEndpointTeardownHandler(a1);
 }

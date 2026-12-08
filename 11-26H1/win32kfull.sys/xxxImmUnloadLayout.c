@@ -10,41 +10,40 @@
  *     xxxSendTransformableMessageTimeout
  */
 
-void __fastcall xxxImmUnloadLayout(struct tagTHREADINFO *a1, int a2, __int64 a3)
+void __fastcall xxxImmUnloadLayout(struct tagTHREADINFO *a1, __int64 a2)
 {
-  bool v3; // zf
-  void **v5; // rdi
-  struct tagTHREADINFO *v6; // rax
-  int v7; // edx
-  int v8; // ecx
-  __int64 v9; // r8
+  bool v2; // zf
+  void **v4; // rdi
+  struct tagTHREADINFO *v5; // rax
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   __int64 UserSessionState; // rax
-  __int64 v11; // rdx
+  __int64 v9; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+50h] [rbp-18h] BYREF
-  __int64 v13; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v11; // [rsp+70h] [rbp+8h] BYREF
 
-  v3 = *((_QWORD *)a1 + 102) == 0LL;
-  v5 = (void **)a2;
-  v13 = 0LL;
-  if ( !v3
+  v2 = *((_QWORD *)a1 + 102) == 0LL;
+  v4 = (void **)(int)a2;
+  v11 = 0LL;
+  if ( !v2
     && *((_QWORD *)a1 + 59)
-    && (a2 != 1
-     || (**(_DWORD **)(W32GetUserSessionState((_DWORD)a1, 1, a3) + 21040) & 4) != 0
+    && ((_DWORD)a2 != 1
+     || (**(_DWORD **)(W32GetUserSessionState(a1, a2) + 21040) & 4) != 0
      || (*(_WORD *)(*((_QWORD *)a1 + 59) + 42LL) & 0xF000) == 0xE000) )
   {
-    v6 = PtiCurrent();
-    Win32HM_LockIntoThread<0>((__int64)v6, *((_QWORD *)a1 + 102), BugCheckParameter3);
-    UserSessionState = W32GetUserSessionState(v8, v7, v9);
+    v5 = PtiCurrent();
+    Win32HM_LockIntoThread<0>((__int64)v5, *((_QWORD *)a1 + 102), BugCheckParameter3);
+    UserSessionState = W32GetUserSessionState(v7, v6);
     xxxSendTransformableMessageTimeout(
       *((_SLIST_HEADER ***)a1 + 102),
       647LL,
       0x11uLL,
-      v5,
+      v4,
       8u,
       *(_DWORD *)(UserSessionState + 70480),
-      (unsigned __int64 *)&v13,
+      (unsigned __int64 *)&v11,
       1,
       0);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v11);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v9);
   }
 }

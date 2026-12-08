@@ -54,7 +54,7 @@ __int64 __fastcall xxxDwmProcessStartup(HANDLE Handle)
   if ( (int)IsUserEnableConsoleModeSupported() >= 0 )
   {
     LeaveEnterCrit::LeaveEnterCrit((LeaveEnterCrit *)&Object);
-    v5 = UserEnableConsoleMode(0LL);
+    v5 = UserEnableConsoleMode();
     v2 = v5 >= 0;
     v20 = v5 >= 0;
     LeaveEnterCrit::~LeaveEnterCrit((LeaveEnterCrit *)&Object);
@@ -124,7 +124,7 @@ LABEL_27:
     if ( !g_pepDwm && v2 )
     {
       LeaveEnterCrit::LeaveEnterCrit((LeaveEnterCrit *)&v20);
-      UserEnableConsoleMode(1LL);
+      UserEnableConsoleMode();
       LeaveEnterCrit::~LeaveEnterCrit((LeaveEnterCrit *)&v20);
     }
   }

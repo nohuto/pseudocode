@@ -22,8 +22,7 @@ __int64 __fastcall CCrossProcessBaseClientEndpoint<StaticControlData_V1,Volatile
     {
       CCrossProcessBaseEndpoint<StaticControlData_V1,VolatileControlData_V0,ControlData_V1>::GetCurrentPadding(
         a1 - 416,
-        &v6,
-        0LL);
+        &v6);
       *a2 = (int)((double)(int)(*(_DWORD *)(*(_QWORD *)(a1 - 328) + 188LL)
                               / (unsigned int)*(unsigned __int16 *)(*(_QWORD *)(a1 - 328) + 192LL))
                 * (double)(int)v6
@@ -38,8 +37,6 @@ __int64 __fastcall CCrossProcessBaseClientEndpoint<StaticControlData_V1,Volatile
     v2 = -2147467261;
   }
   AudCPTraceLoggingErrorHelper(
-    "CCrossProcessBaseClientEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetCurrentPadding",
-    1264LL,
-    v2);
+    "CCrossProcessBaseClientEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetCurrentPadding");
   return v2;
 }

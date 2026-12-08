@@ -24,9 +24,7 @@ bool __fastcall KeyboardHosting::InputAppPreloader::IsPreloadEnabledByIme(Keyboa
   __int64 *v11; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = (volatile __int32 *)((char *)this + 40);
-  if ( !(unsigned int)std::_Atomic_storage<enum KeyboardHosting::PreloadPreference,4>::load(
-                        (unsigned int *)this + 10,
-                        this) )
+  if ( !(unsigned int)std::_Atomic_storage<enum KeyboardHosting::PreloadPreference,4>::load((unsigned int *)this + 10) )
   {
     v11 = 0LL;
     v3 = *(__int64 **)(v2 + 16);

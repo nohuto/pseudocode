@@ -22,21 +22,20 @@
  *     WPP_RECORDER_AND_TRACE_SF_d
  */
 
-void __fastcall rimDoRimDevChange(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall rimDoRimDevChange(__int64 a1, __int64 a2, int a3)
 {
-  unsigned int v3; // esi
   unsigned int v6; // ebx
   int v7; // r9d
   WPP_TRACE_CONTROL_BLOCK *v8; // r10
   char v9; // dl
-  USHORT v10; // cx
+  char v10; // r8
+  USHORT v11; // cx
 
-  v3 = a3;
-  if ( (_DWORD)a3 == 1 )
+  if ( a3 == 1 )
   {
     goto LABEL_7;
   }
-  if ( (_DWORD)a3 == 2 )
+  if ( a3 == 2 )
   {
     *(_DWORD *)(a2 + 184) |= 0x40000000u;
     LOBYTE(v6) = 1;
@@ -50,16 +49,16 @@ void __fastcall rimDoRimDevChange(__int64 a1, __int64 a2, __int64 a3)
       {
         v9 = 0;
       }
-      LOBYTE(a3) = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      v10 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
       if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v10 = 14;
+        v11 = 14;
         goto LABEL_31;
       }
     }
     goto LABEL_8;
   }
-  if ( (_DWORD)a3 != 3 )
+  if ( a3 != 3 )
   {
     if ( (unsigned int)(a3 - 4) > 1 )
     {
@@ -86,19 +85,19 @@ LABEL_7:
         {
           v9 = 0;
         }
-        LOBYTE(a3) = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+        v10 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
         if ( v9 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
-          v10 = 15;
+          v11 = 15;
 LABEL_31:
           WPP_RECORDER_AND_TRACE_SF_d(
             v8->Logger,
             v9,
-            a3,
+            v10,
             gRimLog,
             4u,
             1u,
-            v10,
+            v11,
             (GUID *)&WPP_772c79a03a0531bfc5b802d15a9024f9_Traceguids,
             v7);
         }
@@ -106,12 +105,12 @@ LABEL_31:
     }
   }
 LABEL_8:
-  InputTraceLogging::RIM::RimDevice((const struct RIMDEV *)a2, v3, a3);
+  InputTraceLogging::RIM::RimDevice((const struct RIMDEV *)a2);
   if ( (_BYTE)v6 )
   {
-    rimDoRimDevChangeCallback(a1, a2, v3);
+    rimDoRimDevChangeCallback(a1, a2, a3);
   }
-  if ( v3 == 3 )
+  if ( a3 == 3 )
   {
     *(_DWORD *)(a2 + 184) &= ~0x40000000u;
   }

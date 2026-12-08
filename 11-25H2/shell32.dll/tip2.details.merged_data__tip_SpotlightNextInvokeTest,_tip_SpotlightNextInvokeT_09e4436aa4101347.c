@@ -9,16 +9,8 @@
 __int64 __fastcall tip2::details::merged_data<_tip_SpotlightNextInvokeTest,_tip_SpotlightNextInvokeTest>::merged_data<_tip_SpotlightNextInvokeTest,_tip_SpotlightNextInvokeTest>(
         __int64 a1)
 {
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  _OWORD v4[3]; // [rsp+50h] [rbp-30h] BYREF
-
-  *(_QWORD *)&v3 = 0xC000038AF80DLL;
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *((_QWORD *)&v3 + 1) = "SpotlightNextInvokeTest";
-  v4[0] = v3;
-  v4[2] = 0uLL;
-  v4[1] = 0x101uLL;
-  tip2::details::shared_data<0,0,1>::shared_data<0,0,1>(a1 + 8, a1, (__int64)v4);
+  tip2::details::shared_data<0,0,1>::shared_data<0,0,1>(a1 + 8, a1);
   *(_DWORD *)(a1 + 276) = 0;
   *(_BYTE *)(a1 + 272) = 0;
   *(_QWORD *)a1 = &tip2::details::merged_data<_tip_SpotlightNextInvokeTest,_tip_SpotlightNextInvokeTest>::`vftable';

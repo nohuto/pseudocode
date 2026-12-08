@@ -27,67 +27,62 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseFit::GetPoss
         struct IInspectable **a2)
 {
   HSTRING v3; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  volatile signed __int64 *v6; // rbx
-  int v7; // ebx
-  unsigned __int64 v8; // r9
-  __int64 v9; // rdx
-  int v10; // edi
-  SystemSettings::DataModel **v11; // r14
-  HSTRING *v12; // r8
+  volatile signed __int64 *v4; // rbx
+  int v5; // ebx
+  unsigned __int64 v6; // r9
+  __int64 v7; // rdx
+  int v8; // edi
+  SystemSettings::DataModel **v9; // r14
+  HSTRING *v10; // r8
   int ResourceStringById; // eax
-  HSTRING v14; // rbx
-  int v15; // esi
-  __int64 v16; // rdx
-  int v17; // eax
-  struct IInspectable *v19; // [rsp+20h] [rbp-E0h] BYREF
-  volatile signed __int64 *v20; // [rsp+28h] [rbp-D8h] BYREF
+  HSTRING v12; // rbx
+  int v13; // esi
+  __int64 v14; // rdx
+  int v15; // eax
+  struct IInspectable *v17; // [rsp+20h] [rbp-E0h] BYREF
+  volatile signed __int64 *v18; // [rsp+28h] [rbp-D8h] BYREF
   HSTRING string[2]; // [rsp+30h] [rbp-D0h] BYREF
-  volatile signed __int32 *v22[42]; // [rsp+40h] [rbp-C0h] BYREF
+  volatile signed __int32 *v20[42]; // [rsp+40h] [rbp-C0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1C8h] [rbp+C8h]
 
   wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (__int64)v22,
+    (__int64)v20,
     (__int64)"BackgroundChooseFitGetPossibleValues");
-  v22[0] = (volatile signed __int32 *)&PersonalizeSettingsTelemetry::BackgroundChooseFitGetPossibleValues::`vftable';
-  PersonalizeSettingsTelemetry::BackgroundChooseFitGetPossibleValues::StartActivity((PersonalizeSettingsTelemetry::BackgroundChooseFitGetPossibleValues *)v22);
+  v20[0] = (volatile signed __int32 *)&PersonalizeSettingsTelemetry::BackgroundChooseFitGetPossibleValues::`vftable';
+  PersonalizeSettingsTelemetry::BackgroundChooseFitGetPossibleValues::StartActivity((PersonalizeSettingsTelemetry::BackgroundChooseFitGetPossibleValues *)v20);
   *a2 = 0LL;
-  v20 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
-  v20 = 0LL;
+  v18 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
+  v18 = 0LL;
   v3 = (HSTRING)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
   string[0] = v3;
-  v6 = 0LL;
+  v4 = 0LL;
   if ( v3 )
   {
-    v6 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                      (__int64)v3,
-                                      v4,
-                                      v5);
+    v4 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v3);
     string[0] = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)string);
-  if ( v6 )
+  if ( v4 )
   {
-    v20 = v6;
-    v7 = 0;
+    v18 = v4;
+    v5 = 0;
   }
   else
   {
-    v7 = -2147024882;
+    v5 = -2147024882;
   }
-  if ( v7 >= 0 )
+  if ( v5 >= 0 )
   {
-    v10 = 0;
-    v11 = &off_18040F4E8;
-    while ( v10 < 6 )
+    v8 = 0;
+    v9 = &off_18040F4E8;
+    while ( v8 < 6 )
     {
-      v19 = 0LL;
+      v17 = 0LL;
       WindowsDeleteString(0LL);
       string[0] = 0LL;
-      ResourceStringById = SystemSettings::DataModel::GetResourceStringById(*v11, string, v12);
-      v7 = ResourceStringById;
+      ResourceStringById = SystemSettings::DataModel::GetResourceStringById(*v9, string, v10);
+      v5 = ResourceStringById;
       if ( ResourceStringById < 0 )
       {
         wil::details::in1diag3::Return_Hr(
@@ -96,72 +91,72 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseFit::GetPoss
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\background.cpp",
           (const char *)(unsigned int)ResourceStringById);
         WindowsDeleteString(string[0]);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
         goto LABEL_22;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
-      v14 = string[0];
-      v15 = SystemSettings::DataModel::PropValueHelper::CreateString(string[0], &v19);
-      if ( v15 < 0 )
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
+      v12 = string[0];
+      v13 = SystemSettings::DataModel::PropValueHelper::CreateString(string[0], &v17);
+      if ( v13 < 0 )
       {
-        v16 = 1235LL;
+        v14 = 1235LL;
         goto LABEL_16;
       }
-      v15 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-              (__int64)v20,
+      v13 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+              (__int64)v18,
               0,
-              (__int64)v19,
+              (__int64)v17,
               1);
-      if ( v15 < 0 )
+      if ( v13 < 0 )
       {
-        v16 = 1237LL;
+        v14 = 1237LL;
 LABEL_16:
         wil::details::in1diag3::Return_Hr(
           retaddr,
-          v16,
+          v14,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\background.cpp",
-          (const char *)(unsigned int)v15);
-        WindowsDeleteString(v14);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
-        v7 = v15;
+          (const char *)(unsigned int)v13);
+        WindowsDeleteString(v12);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
+        v5 = v13;
         goto LABEL_22;
       }
       PersonalizeSettingsTelemetry::BackgroundChooseFitGetPossibleValues::FitChoiceEvent<unsigned short const * &>(
-        (__int64)v22,
-        (const WCHAR **)&off_18040F4E8 + v10);
-      WindowsDeleteString(v14);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
-      ++v10;
-      ++v11;
+        (__int64)v20,
+        (const WCHAR **)&off_18040F4E8 + v8);
+      WindowsDeleteString(v12);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
+      ++v8;
+      ++v9;
     }
-    v17 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-            (__int64)v20,
+    v15 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
+            (__int64)v18,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
             a2);
-    v7 = v17;
-    if ( v17 >= 0 )
+    v5 = v15;
+    if ( v15 >= 0 )
     {
       wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
-        (__int64 *)v22,
+        (__int64 *)v20,
         0);
-      v7 = 0;
+      v5 = 0;
       goto LABEL_22;
     }
-    v8 = (unsigned int)v17;
-    v9 = 1241LL;
+    v6 = (unsigned int)v15;
+    v7 = 1241LL;
   }
   else
   {
-    v8 = (unsigned int)v7;
-    v9 = 1228LL;
+    v6 = (unsigned int)v5;
+    v7 = 1228LL;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v9,
+    v7,
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\background.cpp",
-    (const char *)v8);
+    (const char *)v6);
 LABEL_22:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
-  PersonalizeSettingsTelemetry::BackgroundChooseFitGetPossibleValues::~BackgroundChooseFitGetPossibleValues(v22);
-  return (unsigned int)v7;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
+  PersonalizeSettingsTelemetry::BackgroundChooseFitGetPossibleValues::~BackgroundChooseFitGetPossibleValues(v20);
+  return (unsigned int)v5;
 }

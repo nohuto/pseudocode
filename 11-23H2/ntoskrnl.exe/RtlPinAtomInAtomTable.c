@@ -13,38 +13,37 @@
 
 NTSTATUS RtlPinAtomInAtomTable(PVOID AtomTableHandle, RTL_ATOM Atom)
 {
-  __int64 v4; // r8
-  int v5; // eax
-  unsigned __int64 v6; // rax
-  _QWORD *v7; // rax
-  NTSTATUS v9; // [rsp+20h] [rbp-28h]
+  int v4; // eax
+  unsigned __int64 v5; // rax
+  _QWORD *v6; // rax
+  NTSTATUS v8; // [rsp+20h] [rbp-28h]
 
   if ( !RtlpLockAtomTable((__int64)AtomTableHandle) )
   {
     return STATUS_INVALID_PARAMETER;
   }
-  v5 = -1073741816;
-  v9 = STATUS_INVALID_HANDLE;
+  v4 = -1073741816;
+  v8 = STATUS_INVALID_HANDLE;
   if ( Atom < 0xC000u )
   {
     if ( Atom )
     {
-      v5 = 0;
+      v4 = 0;
     }
-    v9 = v5;
+    v8 = v4;
   }
   else
   {
-    v6 = RtlpAtomMapAtomToHandleEntry((__int64)AtomTableHandle, Atom & 0x3FFF, v4);
-    if ( v6 )
+    v5 = RtlpAtomMapAtomToHandleEntry((__int64)AtomTableHandle, Atom & 0x3FFF);
+    if ( v5 )
     {
-      if ( *(_WORD *)(v6 + 10) == Atom )
+      if ( *(_WORD *)(v5 + 10) == Atom )
       {
-        v7 = RtlpLookupLowBox((__int64)AtomTableHandle, v6, 0);
-        if ( v7 )
+        v6 = RtlpLookupLowBox((__int64)AtomTableHandle, v5, 0);
+        if ( v6 )
         {
-          v9 = 0;
-          *((_WORD *)v7 + 11) |= 1u;
+          v8 = 0;
+          *((_WORD *)v6 + 11) |= 1u;
         }
       }
     }
@@ -55,5 +54,5 @@ NTSTATUS RtlPinAtomInAtomTable(PVOID AtomTableHandle, RTL_ATOM Atom)
   }
   KeAbPostRelease((ULONG_PTR)AtomTableHandle + 8);
   KeLeaveCriticalRegion();
-  return v9;
+  return v8;
 }

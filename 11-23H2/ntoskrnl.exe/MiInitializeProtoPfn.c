@@ -68,7 +68,7 @@ LABEL_11:
   *a2 = v10;
   if ( v11 )
   {
-    MiWritePteShadow((__int64)a2, v10);
+    MiWritePteShadow((__int64)a2);
   }
   *(_WORD *)(v7 + 32) += v13;
   MiDecrementShareCount(v7);

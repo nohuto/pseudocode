@@ -26,16 +26,16 @@ __int64 __fastcall CDrawListEntryBuilder::InsertWorker(
   _QWORD *v11; // rcx
   char v12; // bl
   signed __int32 v13; // eax
-  _BYTE *v14; // r13
-  _BYTE *v15; // rbx
+  struct D2D_RECT_F *v14; // r13
+  struct D2D_RECT_F *v15; // rbx
   __int32 *v16; // r8
   char v17; // al
   struct D2D_RECT_F v18; // xmm0
   char v19; // [rsp+30h] [rbp-D0h]
   struct D2D_RECT_F v20; // [rsp+38h] [rbp-C8h] BYREF
   __int128 v21; // [rsp+48h] [rbp-B8h]
-  _BYTE *v22; // [rsp+60h] [rbp-A0h] BYREF
-  _BYTE *v23; // [rsp+68h] [rbp-98h]
+  struct D2D_RECT_F *v22; // [rsp+60h] [rbp-A0h] BYREF
+  struct D2D_RECT_F *v23; // [rsp+68h] [rbp-98h]
   __int64 *v24; // [rsp+70h] [rbp-90h]
   _BYTE v25[216]; // [rsp+78h] [rbp-88h] BYREF
   __int64 v26; // [rsp+150h] [rbp+50h] BYREF
@@ -58,8 +58,8 @@ __int64 __fastcall CDrawListEntryBuilder::InsertWorker(
       v12 = 1;
       if ( !CCpuClip::IsAxisAlignedRectangle(*((CShape ***)this + 2)) )
       {
-        v22 = v25;
-        v23 = v25;
+        v22 = (struct D2D_RECT_F *)v25;
+        v23 = (struct D2D_RECT_F *)v25;
         v24 = &v26;
         inserted = CDrawListEntryBuilder::PartitionPrimitive(
                      (__int64)this,
@@ -85,10 +85,10 @@ __int64 __fastcall CDrawListEntryBuilder::InsertWorker(
           v21 = 0LL;
           while ( v15 != v14 )
           {
-            if ( v15[20] )
+            if ( LOBYTE(v15[1].top) )
             {
-              v18 = *(struct D2D_RECT_F *)v15;
-              LODWORD(v21) = *((_DWORD *)v15 + 4) & *((_DWORD *)a2 + 4);
+              v18 = *v15;
+              LODWORD(v21) = LODWORD(v15[1].left) & *((_DWORD *)a2 + 4);
               v20 = v18;
               inserted = CDrawListEntryBuilder::InsertWARP(this, (const struct PrimitiveGeometryDesc *)&v20, a3, 1);
               if ( inserted < 0 )
@@ -103,14 +103,14 @@ __int64 __fastcall CDrawListEntryBuilder::InsertWorker(
               v17 = 1;
               v19 = 1;
             }
-            v15 += 24;
+            v15 = (struct D2D_RECT_F *)((char *)v15 + 24);
           }
           if ( !v17
             || (inserted = CDrawListEntryBuilder::InsertHW(
                              this,
                              a2,
                              (struct PrimitiveVertexAttributesDesc *)a3,
-                             (__int64)&v22,
+                             (LPVOID *)&v22,
                              1),
                 inserted >= 0) )
           {

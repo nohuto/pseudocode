@@ -173,7 +173,7 @@ LABEL_15:
     SessionId = PsGetSessionIdEx(Process);
     while ( 1 )
     {
-      v23 = MiCreateSection(&Object, a3, v29, a5, a6, v38, (__int64)v12, v20, a7, 0LL, a11, SessionId, &v32);
+      v23 = MiCreateSection(&Object, a3, v29, a5, a6, v38, (__int64)v12, v20, a7, 0LL, a11, SessionId, (__int64)&v32);
       if ( v23 != -1073741740 )
       {
         break;

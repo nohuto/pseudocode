@@ -49,15 +49,14 @@ __int64 __fastcall CSendToMenu::InvokeCommand(CSendToMenu *this, struct _CMINVOK
   void *ppv; // [rsp+50h] [rbp-B0h] BYREF
   void *v21; // [rsp+58h] [rbp-A8h] BYREF
   __int64 v22; // [rsp+60h] [rbp-A0h] BYREF
-  unsigned int v23; // [rsp+68h] [rbp-98h]
-  volatile signed __int32 *v24[42]; // [rsp+70h] [rbp-90h] BYREF
+  volatile signed __int32 *v23[42]; // [rsp+70h] [rbp-90h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+1E8h] [rbp+E8h]
 
   wil::ActivityBase<FileExplorerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<FileExplorerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)v24,
+    (struct wil::details::IFailureCallback *)v23,
     (__int64)"SendTo");
-  v24[0] = (volatile signed __int32 *)&FileExplorerTelemetry::SendTo::`vftable';
-  FileExplorerTelemetry::SendTo::StartActivity((FileExplorerTelemetry::SendTo *)v24);
+  v23[0] = (volatile signed __int32 *)&FileExplorerTelemetry::SendTo::`vftable';
+  FileExplorerTelemetry::SendTo::StartActivity((FileExplorerTelemetry::SendTo *)v23);
   v4 = (CSendToMenu *)((char *)this - 16);
   ItemData = CSendToMenu::_GetItemData(v4, (UINT)a2->lpVerb);
   if ( ItemData )
@@ -85,7 +84,7 @@ LABEL_6:
     {
       FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::DeferrableActivity<FileExplorerTelemetry::SendTo>(
         (__int64)&v22,
-        (__int64)v24);
+        (__int64)v23);
       v21 = 0LL;
       v17 = &v21;
       ppidl = 0LL;
@@ -130,12 +129,12 @@ LABEL_6:
         wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
           &v21,
           0LL);
-        FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>((__int64)&v22);
+        FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>(&v22);
         goto LABEL_6;
       }
       if ( v22 )
       {
-        wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(&v17, &v22, v23);
+        wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(&v17, &v22);
         FileExplorerTelemetryCommon::details::QueueDeferredTraceWork<_lambda_b2d34ea2af6b6ebec0d83e963ec319fb_>(
           (__int64 *)&v17,
           v14);
@@ -146,12 +145,12 @@ LABEL_6:
       wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
         &v21,
         0LL);
-      FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>((__int64)&v22);
+      FileExplorerTelemetryCommon::DeferrableActivity<FileExplorerTelemetry::SendTo>::~DeferrableActivity<FileExplorerTelemetry::SendTo>(&v22);
     }
     else
     {
       FileExplorerTelemetry::SendTo::SendToTarget(
-        (__int64)v24,
+        (__int64)v23,
         (__int64 *)ppv,
         ExtensionAndLookupExplorerCommandWithTable);
       v7 = CSendToMenu::_InvokeDropOnShellItem(
@@ -166,7 +165,7 @@ LABEL_6:
         v8 = 671LL;
         goto LABEL_5;
       }
-      wil::ActivityBase<FileExplorerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v24);
+      wil::ActivityBase<FileExplorerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v23);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
     v6 = 0;
@@ -179,6 +178,6 @@ LABEL_6:
     (__int64)"shell\\shell32\\unicpp\\sendto.cpp",
     (const char *)0x80004005LL);
 LABEL_21:
-  FileExplorerTelemetry::SendTo::~SendTo(v24);
+  FileExplorerTelemetry::SendTo::~SendTo(v23);
   return v6;
 }

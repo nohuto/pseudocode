@@ -29,9 +29,6 @@ __int64 __fastcall MiDecommitPagedPool(unsigned __int64 a1, __int64 a2, int a3)
     0LL,
     (__int64)&v5);
   v3 = *((_QWORD *)&v6 + 1);
-  MiUnmapReturnSystemCommit(
-    *((_QWORD *)qword_140E2EF88 + (unsigned __int16)word_140E374EE),
-    (__int64)&v5,
-    (unsigned __int16)word_140E374EE);
+  MiUnmapReturnSystemCommit(*((_QWORD *)qword_140E2EF88 + (unsigned __int16)word_140E374EE), (__int64)&v5);
   return v3;
 }

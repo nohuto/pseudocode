@@ -18,7 +18,7 @@ ULONG_PTR __fastcall CmpCreateTemporaryHive(__int64 a1, __int64 a2)
 
   v7[0] = 0LL;
   memset_0(v8, 0, sizeof(v8));
-  Hive = CmpCreateHive(v7, 0LL, 1LL, 0, 0LL, 0LL, 0LL, 17956864, a1, a2, 0LL, 0LL, (__int64)v8);
+  Hive = CmpCreateHive(v7, 0, 1u, 0, 0LL, 0LL, 0LL, 17956864, a1, a2, 0LL, 0LL, (__int64)v8);
   v5 = 0LL;
   if ( Hive >= 0 )
   {

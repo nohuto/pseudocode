@@ -8,14 +8,14 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall CoreWindowProp::RemoveComponent(struct tagWND *a1, struct tagWND *a2, __int64 a3, __int64 a4)
+__int64 __fastcall CoreWindowProp::RemoveComponent(struct tagWND *a1, struct tagWND *a2)
 {
-  unsigned int v4; // ebx
+  unsigned int v2; // ebx
 
-  v4 = CoreWindowProp::RemoveComponentInternal(a1, a2, a3, a4);
-  if ( v4 )
+  v2 = CoreWindowProp::RemoveComponentInternal(a1, a2);
+  if ( v2 )
   {
     UserSetLastError(1168);
   }
-  return v4;
+  return v2;
 }

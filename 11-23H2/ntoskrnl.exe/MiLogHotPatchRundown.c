@@ -64,116 +64,115 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
   __int64 v34; // r9
   __int64 v35; // r10
   _QWORD *ii; // rcx
-  __int64 v37; // r9
   __int64 *ProcessHotPatchContext; // r14
-  __int64 v39; // rsi
+  __int64 v38; // rsi
   __int64 *jj; // rsi
-  __int64 v41; // r12
-  int v42; // ecx
-  __int64 v43; // r8
-  __int64 v44; // rbx
-  int v45; // [rsp+28h] [rbp-E0h]
-  int v46; // [rsp+30h] [rbp-D8h]
-  int v47; // [rsp+48h] [rbp-C0h] BYREF
-  int v48; // [rsp+4Ch] [rbp-BCh] BYREF
-  int v49; // [rsp+50h] [rbp-B8h] BYREF
-  int v50; // [rsp+54h] [rbp-B4h] BYREF
-  int v51; // [rsp+58h] [rbp-B0h] BYREF
-  int v52; // [rsp+5Ch] [rbp-ACh] BYREF
-  int v53; // [rsp+60h] [rbp-A8h] BYREF
-  int v54; // [rsp+64h] [rbp-A4h] BYREF
-  int v55; // [rsp+68h] [rbp-A0h] BYREF
-  int v56; // [rsp+6Ch] [rbp-9Ch] BYREF
-  int v57; // [rsp+70h] [rbp-98h] BYREF
-  int v58; // [rsp+74h] [rbp-94h] BYREF
-  int v59; // [rsp+78h] [rbp-90h] BYREF
-  int v60; // [rsp+7Ch] [rbp-8Ch] BYREF
+  __int64 v40; // r12
+  int v41; // ecx
+  __int64 v42; // r8
+  __int64 v43; // rbx
+  int v44; // [rsp+28h] [rbp-E0h]
+  int v45; // [rsp+30h] [rbp-D8h]
+  int v46; // [rsp+48h] [rbp-C0h] BYREF
+  int v47; // [rsp+4Ch] [rbp-BCh] BYREF
+  int v48; // [rsp+50h] [rbp-B8h] BYREF
+  int v49; // [rsp+54h] [rbp-B4h] BYREF
+  int v50; // [rsp+58h] [rbp-B0h] BYREF
+  int v51; // [rsp+5Ch] [rbp-ACh] BYREF
+  int v52; // [rsp+60h] [rbp-A8h] BYREF
+  int v53; // [rsp+64h] [rbp-A4h] BYREF
+  int v54; // [rsp+68h] [rbp-A0h] BYREF
+  int v55; // [rsp+6Ch] [rbp-9Ch] BYREF
+  int v56; // [rsp+70h] [rbp-98h] BYREF
+  int v57; // [rsp+74h] [rbp-94h] BYREF
+  int v58; // [rsp+78h] [rbp-90h] BYREF
+  int v59; // [rsp+7Ch] [rbp-8Ch] BYREF
   unsigned int ProcessId; // [rsp+80h] [rbp-88h] BYREF
-  int v62; // [rsp+84h] [rbp-84h] BYREF
-  int v63; // [rsp+88h] [rbp-80h] BYREF
-  int v64; // [rsp+8Ch] [rbp-7Ch] BYREF
-  int v65; // [rsp+90h] [rbp-78h] BYREF
-  int v66; // [rsp+94h] [rbp-74h] BYREF
-  int v67; // [rsp+98h] [rbp-70h] BYREF
-  const CHAR *v68; // [rsp+A8h] [rbp-60h] BYREF
-  int v69; // [rsp+B0h] [rbp-58h] BYREF
-  _OWORD v70[3]; // [rsp+B8h] [rbp-50h] BYREF
-  struct _EVENT_DATA_DESCRIPTOR v71; // [rsp+E8h] [rbp-20h] BYREF
-  int *v72; // [rsp+108h] [rbp+0h]
-  __int64 v73; // [rsp+110h] [rbp+8h]
-  int *v74; // [rsp+118h] [rbp+10h]
-  __int64 v75; // [rsp+120h] [rbp+18h]
-  int *v76; // [rsp+128h] [rbp+20h]
-  __int64 v77; // [rsp+130h] [rbp+28h]
-  int *v78; // [rsp+138h] [rbp+30h]
-  __int64 v79; // [rsp+140h] [rbp+38h]
-  int *v80; // [rsp+148h] [rbp+40h]
-  __int64 v81; // [rsp+150h] [rbp+48h]
-  _DWORD *v82; // [rsp+158h] [rbp+50h]
-  __int64 v83; // [rsp+160h] [rbp+58h]
-  __int64 v84; // [rsp+168h] [rbp+60h]
-  _DWORD v85[2]; // [rsp+170h] [rbp+68h] BYREF
-  struct _EVENT_DATA_DESCRIPTOR v86; // [rsp+178h] [rbp+70h] BYREF
-  int *v87; // [rsp+198h] [rbp+90h]
-  __int64 v88; // [rsp+1A0h] [rbp+98h]
-  int *v89; // [rsp+1A8h] [rbp+A0h]
-  __int64 v90; // [rsp+1B0h] [rbp+A8h]
-  int *v91; // [rsp+1B8h] [rbp+B0h]
-  __int64 v92; // [rsp+1C0h] [rbp+B8h]
-  int *v93; // [rsp+1C8h] [rbp+C0h]
-  __int64 v94; // [rsp+1D0h] [rbp+C8h]
-  int *v95; // [rsp+1D8h] [rbp+D0h]
-  __int64 v96; // [rsp+1E0h] [rbp+D8h]
-  _DWORD *v97; // [rsp+1E8h] [rbp+E0h]
-  __int64 v98; // [rsp+1F0h] [rbp+E8h]
-  PVOID v99; // [rsp+1F8h] [rbp+F0h]
-  _DWORD v100[2]; // [rsp+200h] [rbp+F8h] BYREF
-  struct _EVENT_DATA_DESCRIPTOR v101; // [rsp+208h] [rbp+100h] BYREF
+  int v61; // [rsp+84h] [rbp-84h] BYREF
+  int v62; // [rsp+88h] [rbp-80h] BYREF
+  int v63; // [rsp+8Ch] [rbp-7Ch] BYREF
+  int v64; // [rsp+90h] [rbp-78h] BYREF
+  int v65; // [rsp+94h] [rbp-74h] BYREF
+  int v66; // [rsp+98h] [rbp-70h] BYREF
+  const CHAR *v67; // [rsp+A8h] [rbp-60h] BYREF
+  int v68; // [rsp+B0h] [rbp-58h] BYREF
+  _OWORD v69[3]; // [rsp+B8h] [rbp-50h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v70; // [rsp+E8h] [rbp-20h] BYREF
+  int *v71; // [rsp+108h] [rbp+0h]
+  __int64 v72; // [rsp+110h] [rbp+8h]
+  int *v73; // [rsp+118h] [rbp+10h]
+  __int64 v74; // [rsp+120h] [rbp+18h]
+  int *v75; // [rsp+128h] [rbp+20h]
+  __int64 v76; // [rsp+130h] [rbp+28h]
+  int *v77; // [rsp+138h] [rbp+30h]
+  __int64 v78; // [rsp+140h] [rbp+38h]
+  int *v79; // [rsp+148h] [rbp+40h]
+  __int64 v80; // [rsp+150h] [rbp+48h]
+  _DWORD *v81; // [rsp+158h] [rbp+50h]
+  __int64 v82; // [rsp+160h] [rbp+58h]
+  __int64 v83; // [rsp+168h] [rbp+60h]
+  _DWORD v84[2]; // [rsp+170h] [rbp+68h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v85; // [rsp+178h] [rbp+70h] BYREF
+  int *v86; // [rsp+198h] [rbp+90h]
+  __int64 v87; // [rsp+1A0h] [rbp+98h]
+  int *v88; // [rsp+1A8h] [rbp+A0h]
+  __int64 v89; // [rsp+1B0h] [rbp+A8h]
+  int *v90; // [rsp+1B8h] [rbp+B0h]
+  __int64 v91; // [rsp+1C0h] [rbp+B8h]
+  int *v92; // [rsp+1C8h] [rbp+C0h]
+  __int64 v93; // [rsp+1D0h] [rbp+C8h]
+  int *v94; // [rsp+1D8h] [rbp+D0h]
+  __int64 v95; // [rsp+1E0h] [rbp+D8h]
+  _DWORD *v96; // [rsp+1E8h] [rbp+E0h]
+  __int64 v97; // [rsp+1F0h] [rbp+E8h]
+  PVOID v98; // [rsp+1F8h] [rbp+F0h]
+  _DWORD v99[2]; // [rsp+200h] [rbp+F8h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v100; // [rsp+208h] [rbp+100h] BYREF
   unsigned int *p_ProcessId; // [rsp+228h] [rbp+120h]
-  __int64 v103; // [rsp+230h] [rbp+128h]
-  char v104[16]; // [rsp+238h] [rbp+130h] BYREF
-  int *v105; // [rsp+248h] [rbp+140h]
-  __int64 v106; // [rsp+250h] [rbp+148h]
-  int *v107; // [rsp+258h] [rbp+150h]
-  __int64 v108; // [rsp+260h] [rbp+158h]
-  int *v109; // [rsp+268h] [rbp+160h]
-  __int64 v110; // [rsp+270h] [rbp+168h]
-  int *v111; // [rsp+278h] [rbp+170h]
-  __int64 v112; // [rsp+280h] [rbp+178h]
-  int *v113; // [rsp+288h] [rbp+180h]
-  __int64 v114; // [rsp+290h] [rbp+188h]
-  _DWORD *v115; // [rsp+298h] [rbp+190h]
-  __int64 v116; // [rsp+2A0h] [rbp+198h]
-  __int64 v117; // [rsp+2A8h] [rbp+1A0h]
-  _DWORD v118[2]; // [rsp+2B0h] [rbp+1A8h] BYREF
-  int *v119; // [rsp+2B8h] [rbp+1B0h]
-  __int64 v120; // [rsp+2C0h] [rbp+1B8h]
-  struct _EVENT_DATA_DESCRIPTOR v121; // [rsp+2C8h] [rbp+1C0h] BYREF
-  int *v122; // [rsp+2E8h] [rbp+1E0h]
-  __int64 v123; // [rsp+2F0h] [rbp+1E8h]
-  int *v124; // [rsp+2F8h] [rbp+1F0h]
-  __int64 v125; // [rsp+300h] [rbp+1F8h]
-  _DWORD *v126; // [rsp+308h] [rbp+200h]
-  __int64 v127; // [rsp+310h] [rbp+208h]
-  __int64 v128; // [rsp+318h] [rbp+210h]
-  _DWORD v129[2]; // [rsp+320h] [rbp+218h] BYREF
-  unsigned __int64 v130; // [rsp+328h] [rbp+220h]
-  int v131; // [rsp+330h] [rbp+228h]
-  int v132; // [rsp+334h] [rbp+22Ch]
-  struct _EVENT_DATA_DESCRIPTOR v133; // [rsp+338h] [rbp+230h] BYREF
-  int *v134; // [rsp+358h] [rbp+250h]
-  __int64 v135; // [rsp+360h] [rbp+258h]
-  int *v136; // [rsp+368h] [rbp+260h]
-  __int64 v137; // [rsp+370h] [rbp+268h]
-  _DWORD *v138; // [rsp+378h] [rbp+270h]
-  __int64 v139; // [rsp+380h] [rbp+278h]
-  __int64 v140; // [rsp+388h] [rbp+280h]
-  _DWORD v141[2]; // [rsp+390h] [rbp+288h] BYREF
+  __int64 v102; // [rsp+230h] [rbp+128h]
+  char v103[16]; // [rsp+238h] [rbp+130h] BYREF
+  int *v104; // [rsp+248h] [rbp+140h]
+  __int64 v105; // [rsp+250h] [rbp+148h]
+  int *v106; // [rsp+258h] [rbp+150h]
+  __int64 v107; // [rsp+260h] [rbp+158h]
+  int *v108; // [rsp+268h] [rbp+160h]
+  __int64 v109; // [rsp+270h] [rbp+168h]
+  int *v110; // [rsp+278h] [rbp+170h]
+  __int64 v111; // [rsp+280h] [rbp+178h]
+  int *v112; // [rsp+288h] [rbp+180h]
+  __int64 v113; // [rsp+290h] [rbp+188h]
+  _DWORD *v114; // [rsp+298h] [rbp+190h]
+  __int64 v115; // [rsp+2A0h] [rbp+198h]
+  __int64 v116; // [rsp+2A8h] [rbp+1A0h]
+  _DWORD v117[2]; // [rsp+2B0h] [rbp+1A8h] BYREF
+  int *v118; // [rsp+2B8h] [rbp+1B0h]
+  __int64 v119; // [rsp+2C0h] [rbp+1B8h]
+  struct _EVENT_DATA_DESCRIPTOR v120; // [rsp+2C8h] [rbp+1C0h] BYREF
+  int *v121; // [rsp+2E8h] [rbp+1E0h]
+  __int64 v122; // [rsp+2F0h] [rbp+1E8h]
+  int *v123; // [rsp+2F8h] [rbp+1F0h]
+  __int64 v124; // [rsp+300h] [rbp+1F8h]
+  _DWORD *v125; // [rsp+308h] [rbp+200h]
+  __int64 v126; // [rsp+310h] [rbp+208h]
+  __int64 v127; // [rsp+318h] [rbp+210h]
+  _DWORD v128[2]; // [rsp+320h] [rbp+218h] BYREF
+  unsigned __int64 v129; // [rsp+328h] [rbp+220h]
+  int v130; // [rsp+330h] [rbp+228h]
+  int v131; // [rsp+334h] [rbp+22Ch]
+  struct _EVENT_DATA_DESCRIPTOR v132; // [rsp+338h] [rbp+230h] BYREF
+  int *v133; // [rsp+358h] [rbp+250h]
+  __int64 v134; // [rsp+360h] [rbp+258h]
+  int *v135; // [rsp+368h] [rbp+260h]
+  __int64 v136; // [rsp+370h] [rbp+268h]
+  _DWORD *v137; // [rsp+378h] [rbp+270h]
+  __int64 v138; // [rsp+380h] [rbp+278h]
+  __int64 v139; // [rsp+388h] [rbp+280h]
+  _DWORD v140[2]; // [rsp+390h] [rbp+288h] BYREF
   _UNKNOWN *retaddr; // [rsp+3D0h] [rbp+2C8h] BYREF
 
   result = (_EX_RUNDOWN_REF *)&retaddr;
-  memset(v70, 0, sizeof(v70));
-  v68 = 0LL;
+  memset(v69, 0, sizeof(v69));
+  v67 = 0LL;
   if ( *(_QWORD *)&qword_140C699A8 && dword_140C6993C )
   {
     CurrentThread = KeGetCurrentThread();
@@ -198,18 +197,18 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
     {
       if ( **(_DWORD **)&qword_140C699A8 > 5u && tlgKeywordOn(*(__int64 *)&qword_140C699A8, 32LL) )
       {
-        v47 = *(_DWORD *)(i + 24);
-        v135 = 4LL;
-        v134 = &v47;
-        v48 = *(_DWORD *)(i + 28);
-        v136 = &v48;
-        v138 = v141;
-        v140 = *(_QWORD *)(i + 40);
-        v141[0] = *(unsigned __int16 *)(i + 32);
-        v137 = 4LL;
-        v139 = 2LL;
-        v141[1] = 0;
-        tlgWriteEx_EtwWriteEx(v6, (unsigned __int8 *)&byte_140038DF3, v5, 1u, v45, v46, 6u, &v133);
+        v46 = *(_DWORD *)(i + 24);
+        v134 = 4LL;
+        v133 = &v46;
+        v47 = *(_DWORD *)(i + 28);
+        v135 = &v47;
+        v137 = v140;
+        v139 = *(_QWORD *)(i + 40);
+        v140[0] = *(unsigned __int16 *)(i + 32);
+        v136 = 4LL;
+        v138 = 2LL;
+        v140[1] = 0;
+        tlgWriteEx_EtwWriteEx(v6, (unsigned __int8 *)&byte_140038DF3, v5, 1u, v44, v45, 6u, &v132);
       }
       v7 = *(_QWORD ***)(i + 8);
       v8 = i;
@@ -254,22 +253,22 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
       {
         if ( **(_DWORD **)&qword_140C699A8 > 5u && tlgKeywordOn(*(__int64 *)&qword_140C699A8, 32LL) )
         {
-          v49 = *(_DWORD *)(j + 24);
-          v123 = 4LL;
-          v122 = &v49;
-          v50 = *(_DWORD *)(j + 28);
-          v124 = &v50;
-          v126 = v129;
-          v128 = *(_QWORD *)(j + 40);
-          v129[0] = *(unsigned __int16 *)(j + 32);
-          v130 = k + 40;
+          v48 = *(_DWORD *)(j + 24);
+          v122 = 4LL;
+          v121 = &v48;
+          v49 = *(_DWORD *)(j + 28);
+          v123 = &v49;
+          v125 = v128;
+          v127 = *(_QWORD *)(j + 40);
+          v128[0] = *(unsigned __int16 *)(j + 32);
+          v129 = k + 40;
           v16 = *(unsigned __int8 *)(k + 41);
-          v125 = 4LL;
-          v127 = 2LL;
-          v129[1] = 0;
-          v132 = 0;
-          v131 = 4 * v16 + 8;
-          tlgWriteEx_EtwWriteEx(v15, (unsigned __int8 *)&word_140038E46, v14, 1u, v45, v46, 7u, &v121);
+          v124 = 4LL;
+          v126 = 2LL;
+          v128[1] = 0;
+          v131 = 0;
+          v130 = 4 * v16 + 8;
+          tlgWriteEx_EtwWriteEx(v15, (unsigned __int8 *)&word_140038E46, v14, 1u, v44, v45, 7u, &v120);
         }
         v17 = *(_QWORD ***)(j + 8);
         v18 = j;
@@ -339,27 +338,27 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
     {
       if ( **(_DWORD **)&qword_140C699A8 > 5u && tlgKeywordOn(*(__int64 *)&qword_140C699A8, 32LL) )
       {
-        v51 = *(_DWORD *)(m + 24);
-        v73 = 4LL;
-        v72 = &v51;
-        v52 = *(_DWORD *)(m + 28);
-        v74 = &v52;
-        v53 = *(_DWORD *)(m + 32);
-        v76 = &v53;
-        v54 = *(_DWORD *)(m + 36);
-        v78 = &v54;
-        v55 = *(_DWORD *)(m + 40);
-        v80 = &v55;
-        v82 = v85;
-        v84 = *(_QWORD *)(m + 56);
-        v85[0] = *(unsigned __int16 *)(m + 48);
-        v75 = 4LL;
-        v77 = 4LL;
-        v79 = 4LL;
-        v81 = 4LL;
-        v83 = 2LL;
-        v85[1] = 0;
-        tlgWriteEx_EtwWriteEx(v27, (unsigned __int8 *)&byte_140038EA9, v26, 1u, v45, v46, 9u, &v71);
+        v50 = *(_DWORD *)(m + 24);
+        v72 = 4LL;
+        v71 = &v50;
+        v51 = *(_DWORD *)(m + 28);
+        v73 = &v51;
+        v52 = *(_DWORD *)(m + 32);
+        v75 = &v52;
+        v53 = *(_DWORD *)(m + 36);
+        v77 = &v53;
+        v54 = *(_DWORD *)(m + 40);
+        v79 = &v54;
+        v81 = v84;
+        v83 = *(_QWORD *)(m + 56);
+        v84[0] = *(unsigned __int16 *)(m + 48);
+        v74 = 4LL;
+        v76 = 4LL;
+        v78 = 4LL;
+        v80 = 4LL;
+        v82 = 2LL;
+        v84[1] = 0;
+        tlgWriteEx_EtwWriteEx(v27, (unsigned __int8 *)&byte_140038EA9, v26, 1u, v44, v45, 9u, &v70);
       }
       v28 = *(_QWORD ***)(m + 8);
       v29 = m;
@@ -389,93 +388,93 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
       LOBYTE(v32) = MiIsActiveSystemHotPatch((__int64)n);
       if ( v32 && **(_DWORD **)&qword_140C699A8 > 5u && tlgKeywordOn(*(__int64 *)&qword_140C699A8, 32LL) )
       {
-        v56 = *(_DWORD *)(v34 + 120);
-        v88 = 4LL;
-        v87 = &v56;
-        v57 = *(_DWORD *)(v34 + 156);
-        v89 = &v57;
-        v58 = *((_DWORD *)n + 30);
-        v91 = &v58;
-        v59 = *((_DWORD *)n + 39);
-        v93 = &v59;
-        v60 = *((_DWORD *)n + 78);
-        v95 = &v60;
-        v97 = v100;
-        v99 = n[10];
-        v100[0] = *((unsigned __int16 *)n + 36);
-        v90 = 4LL;
-        v92 = 4LL;
-        v94 = 4LL;
-        v96 = 4LL;
-        v98 = 2LL;
-        v100[1] = 0;
-        tlgWriteEx_EtwWriteEx(v35, (unsigned __int8 *)&byte_140038F3F, v33, 1u, v45, v46, 9u, &v86);
+        v55 = *(_DWORD *)(v34 + 120);
+        v87 = 4LL;
+        v86 = &v55;
+        v56 = *(_DWORD *)(v34 + 156);
+        v88 = &v56;
+        v57 = *((_DWORD *)n + 30);
+        v90 = &v57;
+        v58 = *((_DWORD *)n + 39);
+        v92 = &v58;
+        v59 = *((_DWORD *)n + 78);
+        v94 = &v59;
+        v96 = v99;
+        v98 = n[10];
+        v99[0] = *((unsigned __int16 *)n + 36);
+        v89 = 4LL;
+        v91 = 4LL;
+        v93 = 4LL;
+        v95 = 4LL;
+        v97 = 2LL;
+        v99[1] = 0;
+        tlgWriteEx_EtwWriteEx(v35, (unsigned __int8 *)&byte_140038F3F, v33, 1u, v44, v45, 9u, &v85);
       }
     }
     MmReleaseLoadLock((__int64)CurrentThread);
-    for ( ii = 0LL; ; ii = (_QWORD *)v44 )
+    for ( ii = 0LL; ; ii = (_QWORD *)v43 )
     {
       result = (_EX_RUNDOWN_REF *)PsGetNextProcess(ii);
-      v44 = (__int64)result;
+      v43 = (__int64)result;
       if ( !result )
       {
         break;
       }
       if ( ExAcquireRundownProtection_0(result + 139) )
       {
-        KiStackAttachProcess((_KPROCESS *)v44, 0, (__int64)v70);
-        ProcessHotPatchContext = MiGetProcessHotPatchContext(v44, 0);
+        KiStackAttachProcess((_KPROCESS *)v43, 0, (__int64)v69);
+        ProcessHotPatchContext = MiGetProcessHotPatchContext(v43, 0);
         if ( ProcessHotPatchContext )
         {
-          MiFillLogProcessInfo(v44 + 1664, &v69, &v68, v37);
+          MiFillLogProcessInfo(v43 + 1664, &v68, &v67);
           --CurrentThread->SpecialApcDisable;
-          v39 = KeAbPreAcquire((__int64)(ProcessHotPatchContext + 2), 0LL);
+          v38 = KeAbPreAcquire((__int64)(ProcessHotPatchContext + 2), 0LL);
           if ( _InterlockedCompareExchange64(ProcessHotPatchContext + 2, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx(
               ProcessHotPatchContext + 2,
               0,
-              (__int64 *)v39,
+              (__int64 *)v38,
               (__int64)(ProcessHotPatchContext + 2));
           }
-          if ( v39 )
+          if ( v38 )
           {
-            *(_BYTE *)(v39 + 18) = 1;
+            *(_BYTE *)(v38 + 18) = 1;
           }
           for ( jj = (__int64 *)*ProcessHotPatchContext; jj != ProcessHotPatchContext; jj = (__int64 *)*jj )
           {
-            v41 = *(_QWORD *)&qword_140C699A8;
+            v40 = *(_QWORD *)&qword_140C699A8;
             if ( **(_DWORD **)&qword_140C699A8 > 5u && tlgKeywordOn(*(__int64 *)&qword_140C699A8, 32LL) )
             {
-              ProcessId = (unsigned int)PsGetProcessId((PEPROCESS)v44);
-              v103 = 4LL;
+              ProcessId = (unsigned int)PsGetProcessId((PEPROCESS)v43);
+              v102 = 4LL;
               p_ProcessId = &ProcessId;
-              tlgCreate1Sz_char((__int64)v104, v68);
-              v42 = *((_DWORD *)jj + 8);
-              v105 = &v62;
-              v63 = *((_DWORD *)jj + 9);
-              v107 = &v63;
-              v64 = *((_DWORD *)jj + 14);
-              v109 = &v64;
-              v65 = *((_DWORD *)jj + 15);
-              v111 = &v65;
-              v66 = *((_DWORD *)jj + 16);
-              v113 = &v66;
-              v115 = v118;
-              v117 = jj[6];
-              v118[0] = *((unsigned __int16 *)jj + 20);
-              v67 = *((_DWORD *)jj + 4);
-              v119 = &v67;
-              v62 = v42;
-              v106 = 4LL;
-              v108 = 4LL;
-              v110 = 4LL;
-              v112 = 4LL;
-              v114 = 4LL;
-              v116 = 2LL;
-              v118[1] = v43;
-              v120 = 4LL;
-              tlgWriteEx_EtwWriteEx(v41, (unsigned __int8 *)&dword_140038FCC, v43, v43 + 1, v45, v46, 0xCu, &v101);
+              tlgCreate1Sz_char((__int64)v103, v67);
+              v41 = *((_DWORD *)jj + 8);
+              v104 = &v61;
+              v62 = *((_DWORD *)jj + 9);
+              v106 = &v62;
+              v63 = *((_DWORD *)jj + 14);
+              v108 = &v63;
+              v64 = *((_DWORD *)jj + 15);
+              v110 = &v64;
+              v65 = *((_DWORD *)jj + 16);
+              v112 = &v65;
+              v114 = v117;
+              v116 = jj[6];
+              v117[0] = *((unsigned __int16 *)jj + 20);
+              v66 = *((_DWORD *)jj + 4);
+              v118 = &v66;
+              v61 = v41;
+              v105 = 4LL;
+              v107 = 4LL;
+              v109 = 4LL;
+              v111 = 4LL;
+              v113 = 4LL;
+              v115 = 2LL;
+              v117[1] = v42;
+              v119 = 4LL;
+              tlgWriteEx_EtwWriteEx(v40, (unsigned __int8 *)&dword_140038FCC, v42, v42 + 1, v44, v45, 0xCu, &v100);
             }
           }
           if ( _InterlockedCompareExchange64(ProcessHotPatchContext + 2, 0LL, 17LL) != 17 )
@@ -490,8 +489,8 @@ _EX_RUNDOWN_REF *MiLogHotPatchRundown()
             KiCheckForKernelApcDelivery();
           }
         }
-        KiUnstackDetachProcess((__int64 *)v70, 0);
-        ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(v44 + 1112));
+        KiUnstackDetachProcess((__int64 *)v69, 0);
+        ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)(v43 + 1112));
       }
     }
   }

@@ -38,11 +38,7 @@ __int64 __fastcall VidSchReportDevice(__int64 a1, __int64 a2, __int64 a3)
       {
         if ( bTracingEnabled )
         {
-          v8 = 1 << VidSchiSchedulerNodeToDriverEngine(
-                      v6,
-                      *(_DWORD *)(v7 + 88),
-                      a3,
-                      *(_DWORD *)(*(_QWORD *)(v7 + 104) + 48LL) >> 4);
+          v8 = 1 << VidSchiSchedulerNodeToDriverEngine(v6, *(_DWORD *)(v7 + 88));
           v11 = VidSchiSchedulerNodeToDriverNode(v10, v9);
           if ( v13 )
           {
@@ -93,15 +89,7 @@ __int64 __fastcall VidSchReportDevice(__int64 a1, __int64 a2, __int64 a3)
   else
   {
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v3,
-      0x40000LL,
-      v4,
-      (__int64)L"NULL pointer in pVidSchDevice, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v3, 0x40000LL, v4);
     return 3221225485LL;
   }
 }

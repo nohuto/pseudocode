@@ -40,7 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     }
     else
     {
-      if ( InlineIsEqualGUID(v6, &GUID_61a26427_a66a_4772_8cb9_1aabdb6c618e, 0LL) )
+      if ( InlineIsEqualGUID(v6, &GUID_61a26427_a66a_4772_8cb9_1aabdb6c618e) )
       {
         *v9 = v4 + 8;
       }
@@ -52,8 +52,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
       {
         return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IBrowserSettings,IPickerInternal,IEnumerationBlockOptions>>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IPackageExecutionStateChangeNotification,IApplicationStateChangeHandler,ISortHintProvider,IApplicationHost,IPickerPrivate>>::CanCastTo(
                                v10 + 32,
-                               v8,
-                               (__int64)v9);
+                               v8);
       }
     }
   }

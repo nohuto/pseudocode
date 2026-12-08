@@ -12,9 +12,8 @@
 __int64 KiRestoreFeatureBits()
 {
   struct _KPRCB *CurrentPrcb; // rbx
-  __int64 v1; // rcx
+  unsigned __int64 v1; // rax
   unsigned __int64 v2; // rax
-  unsigned __int64 v3; // rax
   __int64 result; // rax
 
   CurrentPrcb = KeGetCurrentPrcb();
@@ -33,24 +32,23 @@ __int64 KiRestoreFeatureBits()
   KiSetVirtualMitigationControl((__int64)CurrentPrcb);
   if ( (KeFeatureBits2 & 0x8000) != 0 )
   {
-    v1 = 290LL;
     __writemsr(0x122u, CurrentPrcb->MsrIa32TsxCtrl);
   }
-  KeInitializeCatRegisters(v1);
+  KeInitializeCatRegisters();
   __writemsr(0x174u, 0LL);
   __writemsr(0x176u, 0LL);
   __writemsr(0x175u, 0LL);
-  KiApplyProcessorErrata((__int64)CurrentPrcb, 0LL);
+  KiApplyProcessorErrata(CurrentPrcb);
   if ( KiFlushPcid && !VslVsmEnabled )
   {
-    v2 = __readcr3();
-    __writecr3(v2 | 2);
+    v1 = __readcr3();
+    __writecr3(v1 | 2);
   }
   KiCheckMicrocode((__int64)CurrentPrcb);
   if ( KiUserCetAllowed )
   {
-    v3 = __readcr4();
-    __writecr4(v3 | 0x800000);
+    v2 = __readcr4();
+    __writecr4(v2 | 0x800000);
   }
   result = (unsigned int)KiHresetMask;
   if ( (_DWORD)KiHresetMask )

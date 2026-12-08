@@ -11,11 +11,7 @@
  *     <none>
  */
 
-bool __fastcall Scrollbar::NonClient::UserModeSupportsUserModeScrollBars(
-        Scrollbar::NonClient *this,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+bool __fastcall Scrollbar::NonClient::UserModeSupportsUserModeScrollBars(Scrollbar::NonClient *this, __int64 a2)
 {
-  return *(_DWORD *)(W32GetUserSessionState(this, a2, a3, a4) + 72440) > 0x5867u;
+  return *(_DWORD *)(W32GetUserSessionState(this, a2) + 72440) > 0x5867u;
 }

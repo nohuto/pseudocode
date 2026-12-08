@@ -195,8 +195,7 @@ void __fastcall CDefView::DoCuratedContextMenu(
       v20 = (__int64 *)((char *)this + 1592);
       v21 = *tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::test_id(
                (__int64)this + 1592,
-               &v52,
-               (char *)this + 1576);
+               &v52);
       v22 = (__int64 *)((char *)this + 1584);
       v23 = *tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::test_id(
                (__int64)this + 1584,
@@ -230,8 +229,7 @@ LABEL_26:
       v20 = (__int64 *)((char *)this + 1592);
       v30 = *tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::test_id(
                (__int64)this + 1592,
-               &v52,
-               (char *)this + 1576);
+               &v52);
       v22 = (__int64 *)((char *)this + 1584);
       v31 = tip2::tip_test<tip2::details::merged_data<_tip_ContextMenuCreationTest,_tip_ContextMenuCreationTest>>::test_id(
               (__int64)this + 1584,

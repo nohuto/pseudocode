@@ -7,54 +7,54 @@
  *     HasHidTable
  */
 
-__int64 __fastcall HasRawInputForegroundTarget(_QWORD *a1, int a2, __int64 a3)
+__int64 __fastcall HasRawInputForegroundTarget(_QWORD *a1, __int64 a2)
 {
-  unsigned int v3; // ebp
-  __int64 v5; // rdi
+  unsigned int v2; // ebp
+  __int64 v4; // rdi
+  __int64 v5; // rsi
   __int64 v6; // rsi
-  __int64 v7; // rsi
-  __int64 v8; // rcx
-  __int64 v9; // rax
+  __int64 v7; // rcx
+  __int64 v8; // rax
+  __int64 v10; // rcx
   __int64 v11; // rcx
-  __int64 v12; // rcx
-  __int64 v13; // rdx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
   __int64 v14; // rcx
-  __int64 v15; // rcx
 
-  v3 = 0;
+  v2 = 0;
   a1[2] = 0LL;
   *a1 = 0LL;
   a1[1] = 0LL;
-  v5 = *(_QWORD *)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 20056);
-  if ( v5 )
+  v4 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 20056);
+  if ( v4 )
   {
-    if ( (*(_DWORD *)(v5 + 556) & 0x2000000) != 0 )
+    if ( (*(_DWORD *)(v4 + 556) & 0x2000000) != 0 )
     {
-      v11 = *(_QWORD *)(v5 + 144);
-      if ( v11 )
+      v10 = *(_QWORD *)(v4 + 144);
+      if ( v10 )
       {
-        v12 = *(_QWORD *)(v11 + 16);
-        if ( v12 )
+        v11 = *(_QWORD *)(v10 + 16);
+        if ( v11 )
         {
-          if ( (*(_DWORD *)(v12 + 1360) & 0x1C0000) == 0x40000LL )
+          if ( (*(_DWORD *)(v11 + 1360) & 0x1C0000) == 0x40000LL )
           {
-            v13 = *(_QWORD *)(v12 + 1648);
-            if ( v13 )
+            v12 = *(_QWORD *)(v11 + 1648);
+            if ( v12 )
             {
-              v14 = *(_QWORD *)(v5 + 136);
-              if ( v14 )
+              v13 = *(_QWORD *)(v4 + 136);
+              if ( v13 )
               {
-                v15 = *(_QWORD *)(v14 + 16);
-                if ( v15 )
+                v14 = *(_QWORD *)(v13 + 16);
+                if ( v14 )
                 {
-                  if ( (*(_DWORD *)(v15 + 1360) & 0x200000) != 0 && v15 == *(_QWORD *)(v13 + 16) )
+                  if ( (*(_DWORD *)(v14 + 1360) & 0x200000) != 0 && v14 == *(_QWORD *)(v12 + 16) )
                   {
-                    a1[1] = v15;
-                    v3 = 1;
-                    a1[2] = v13;
+                    a1[1] = v14;
+                    v2 = 1;
+                    a1[2] = v12;
 LABEL_21:
-                    *a1 = v5;
-                    return v3;
+                    *a1 = v4;
+                    return v2;
                   }
                 }
               }
@@ -63,32 +63,32 @@ LABEL_21:
         }
       }
     }
-    v6 = *(_QWORD *)(v5 + 144);
-    if ( v6 )
+    v5 = *(_QWORD *)(v4 + 144);
+    if ( v5 )
     {
-      v7 = *(_QWORD *)(v6 + 16);
+      v6 = *(_QWORD *)(v5 + 16);
     }
     else
     {
-      v7 = *(_QWORD *)(v5 + 120);
+      v6 = *(_QWORD *)(v4 + 120);
     }
-    if ( (unsigned int)HasHidTable(v7) )
+    if ( (unsigned int)HasHidTable(v6) )
     {
-      v8 = *(_QWORD *)(*(_QWORD *)(v7 + 456) + 824LL);
-      if ( (*(_DWORD *)(v8 + 100) & 0x10) != 0 )
+      v7 = *(_QWORD *)(*(_QWORD *)(v6 + 456) + 824LL);
+      if ( (*(_DWORD *)(v7 + 100) & 0x10) != 0 )
       {
-        v9 = *(_QWORD *)(v8 + 72);
-        v3 = 1;
-        a1[1] = v7;
-        a1[2] = v9;
-        if ( !v9 )
+        v8 = *(_QWORD *)(v7 + 72);
+        v2 = 1;
+        a1[1] = v6;
+        a1[2] = v8;
+        if ( !v8 )
         {
-          a1[2] = *(_QWORD *)(v5 + 136);
+          a1[2] = *(_QWORD *)(v4 + 136);
           goto LABEL_21;
         }
-        *a1 = *(_QWORD *)(*(_QWORD *)(v9 + 16) + 464LL);
+        *a1 = *(_QWORD *)(*(_QWORD *)(v8 + 16) + 464LL);
       }
     }
   }
-  return v3;
+  return v2;
 }

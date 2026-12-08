@@ -30,7 +30,7 @@ __int64 __fastcall CSystemEffectWrapper::TrackAPOFailureUnhandled(CSystemEffectW
     v4 = (char *)this + 56;
     TrackSystemEffectBehavior(*((_QWORD *)this + 9), v2, -2147024322, 1u, (__int64)this + 56, a2);
     v6 = AudioDgTelemetryProvider::Provider(v5);
-    if ( *(_DWORD *)v6 > 2u && tlgKeywordOn((__int64)v6, 256LL, v6) )
+    if ( *(_DWORD *)v6 > 2u && tlgKeywordOn((__int64)v6, 256LL) )
     {
       v9 = (__int16 *)*((_QWORD *)this + 9);
       v10 = *((_DWORD *)this + 20);

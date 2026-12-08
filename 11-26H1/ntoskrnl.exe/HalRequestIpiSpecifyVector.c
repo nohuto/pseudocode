@@ -122,7 +122,7 @@ LABEL_2:
   if ( a1 == 1 )
   {
     RtlpCopyAffinityEx(&v29, v29.Size, &KeActiveProcessors);
-    KeRemoveProcessorAffinityEx(&v29.Count, Number, (unsigned int)KeNumberProcessors_0);
+    KeRemoveProcessorAffinityEx(&v29.Count, Number);
   }
   else if ( a1 == 2 )
   {

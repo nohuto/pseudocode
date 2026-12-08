@@ -18,7 +18,7 @@ int __fastcall MNDrawArrow(HDC a1, __int64 a2, int a3)
   HDC DCEx; // rbp
   int v9; // esi
   int v10; // r8d
-  int v11; // edi
+  LONG v11; // edi
   int v12; // r9d
   int v13; // r10d
   __int64 v14; // rax

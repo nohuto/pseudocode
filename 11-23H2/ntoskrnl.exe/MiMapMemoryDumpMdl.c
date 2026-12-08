@@ -64,7 +64,7 @@ char __fastcall MiMapMemoryDumpMdl(unsigned __int64 a1, __int64 a2, __int64 a3, 
       *v9 = 0LL;
       if ( HasShadow )
       {
-        MiWritePteShadow((__int64)v9, 0LL);
+        MiWritePteShadow((__int64)v9);
       }
     }
     ++v9;
@@ -135,7 +135,7 @@ LABEL_25:
     *v12 = ValidPte;
     if ( v21 )
     {
-      LOBYTE(CurrentThread) = MiWritePteShadow((__int64)v12, ValidPte);
+      LOBYTE(CurrentThread) = MiWritePteShadow((__int64)v12);
     }
     ++v12;
     --v16;

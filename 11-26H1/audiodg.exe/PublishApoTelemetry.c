@@ -761,7 +761,7 @@ LABEL_3:
     ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v54);
   }
   v38 = AudioDgTelemetryProvider::Provider(v16);
-  if ( *(_DWORD *)v38 > 4u && tlgKeywordOn((__int64)v38, 0x400000000000LL, v38) )
+  if ( *(_DWORD *)v38 > 4u && tlgKeywordOn((__int64)v38, 0x400000000000LL) )
   {
     *(_QWORD *)&v107.vt = v109;
     v107.lVal = (unsigned __int16)(WORD4(v109) - v109);

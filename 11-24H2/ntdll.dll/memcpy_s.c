@@ -43,6 +43,6 @@ errno_t __cdecl memcpy_s(
 LABEL_11:
     v8 = 22;
   }
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+  invalid_parameter();
   return v8;
 }

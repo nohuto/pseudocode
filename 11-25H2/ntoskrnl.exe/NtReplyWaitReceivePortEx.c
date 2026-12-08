@@ -105,6 +105,6 @@ LABEL_9:
       ObfDereferenceObject(v13);
     }
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v12;
 }

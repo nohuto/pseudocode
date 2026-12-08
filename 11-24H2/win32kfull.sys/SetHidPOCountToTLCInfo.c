@@ -36,7 +36,7 @@ void __fastcall SetHidPOCountToTLCInfo(__int64 a1, int a2, int a3)
       *((_DWORD *)v10 + 8) = a2;
       if ( v9 && !(a2 | *((_DWORD *)v10 + 5) | *((_DWORD *)v10 + 6) | *((_DWORD *)v10 + 9)) )
       {
-        FreeHidTLCInfo(v10, a2 | *((_DWORD *)v10 + 5) | (unsigned int)(*((_DWORD *)v10 + 6) | *((_DWORD *)v10 + 9)));
+        FreeHidTLCInfo(v10);
       }
     }
   }

@@ -19,8 +19,7 @@ __int64 __fastcall CVirtualDesktopManager::SuspendModificationsInternal(
   v6 = (char *)this - 8;
   v2 = Microsoft::WRL::Details::MakeAndInitialize<VirtualDesktopManagerSuspensionToken,IUnknown,CVirtualDesktopManager *>(
          (__int64 *)a2,
-         &v6,
-         (__int64)a2);
+         &v6);
   v3 = v2;
   if ( v2 < 0 )
   {

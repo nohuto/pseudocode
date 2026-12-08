@@ -1693,7 +1693,7 @@ LABEL_103:
       case 'E':
         if ( !Pool2 && !v15 )
         {
-          IsAppContainerOrIdentifyLevelContext = PopInitPlatformSettings((unsigned int)(v8 - 69));
+          IsAppContainerOrIdentifyLevelContext = PopInitPlatformSettings();
           byte_140C3DAB4 = PopPlatformAoAc;
           goto LABEL_21;
         }

@@ -22,11 +22,9 @@ void __fastcall DWM_ARRANGEMENT_DATA::SendShrinkWidthToDwm(
   __int64 v7; // rdi
   void *v8; // rax
   __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  char v12; // di
-  char v13; // si
-  int v14; // ebx
+  char v10; // di
+  char v11; // si
+  int v12; // ebx
   __int64 UserSessionState; // rax
 
   if ( *((_BYTE *)this + 4) )
@@ -37,24 +35,24 @@ void __fastcall DWM_ARRANGEMENT_DATA::SendShrinkWidthToDwm(
     v7 = **((_QWORD **)a2 + 2);
     v8 = (void *)UserReferenceDwmApiPort(this, a2, a3, a4);
     DwmAsyncSendShrinkMoveSizeWindow(v8, v7, v5, v6);
-    v12 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v10 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
        && WPP_GLOBAL_Control->Level >= 4u;
-    v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v12 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v14 = *(_DWORD *)this;
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v9, v10, v11);
+      v12 = *(_DWORD *)this;
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v9);
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
-        v12,
-        v13,
+        v10,
+        v11,
         *(void **)(UserSessionState + 70528),
         4u,
         1u,
         0x1Au,
         (GUID *)&WPP_f67fee0281d6354c1da31b005777d6e9_Traceguids,
-        v14);
+        v12);
     }
   }
 }

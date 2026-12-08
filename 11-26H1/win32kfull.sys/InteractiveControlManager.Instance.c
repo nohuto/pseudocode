@@ -36,22 +36,18 @@
  *     ??0InteractiveControlManager@@AEAA@XZ
  */
 
-struct InteractiveControlManager *__fastcall InteractiveControlManager::Instance(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+struct InteractiveControlManager *__fastcall InteractiveControlManager::Instance(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rbx
-  InteractiveControlManager *v5; // rax
+  InteractiveControlManager *v3; // rax
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( !*(_QWORD *)(UserSessionState + 18160) )
   {
-    v5 = (InteractiveControlManager *)Win32AllocPoolZInit(320LL, 1819440195LL);
-    if ( v5 )
+    v3 = (InteractiveControlManager *)Win32AllocPoolZInit(320LL, 1819440195LL);
+    if ( v3 )
     {
-      *(_QWORD *)(UserSessionState + 18160) = InteractiveControlManager::InteractiveControlManager(v5);
+      *(_QWORD *)(UserSessionState + 18160) = InteractiveControlManager::InteractiveControlManager(v3);
     }
   }
   return *(struct InteractiveControlManager **)(UserSessionState + 18160);

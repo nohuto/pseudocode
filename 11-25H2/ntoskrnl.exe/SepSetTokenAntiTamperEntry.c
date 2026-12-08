@@ -57,7 +57,7 @@ __int64 __fastcall SepSetTokenAntiTamperEntry(__int64 a1, unsigned int a2, unsig
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v11 = KeAbPreAcquire((__int64)&AntiTamperSessionMapLock, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)&AntiTamperSessionMapLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&AntiTamperSessionMapLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(
@@ -87,7 +87,7 @@ __int64 __fastcall SepSetTokenAntiTamperEntry(__int64 a1, unsigned int a2, unsig
       KeLeaveCriticalRegion();
       v13 = KeGetCurrentThread();
       --v13->KernelApcDisable;
-      v14 = KeAbPreAcquire((__int64)&AntiTamperSessionMapLock, 0LL, 0LL);
+      v14 = KeAbPreAcquire((__int64)&AntiTamperSessionMapLock, 0LL);
       v15 = _interlockedbittestandset64((volatile signed __int32 *)&AntiTamperSessionMapLock, 0LL);
       v16 = v14;
       if ( v15 )
@@ -119,7 +119,7 @@ __int64 __fastcall SepSetTokenAntiTamperEntry(__int64 a1, unsigned int a2, unsig
     v18 = (volatile signed __int32 *)BugCheckParameter2;
     v19 = BugCheckParameter2;
     --v17->KernelApcDisable;
-    v20 = KeAbPreAcquire(v19, 0LL, 0LL);
+    v20 = KeAbPreAcquire(v19, 0LL);
     v15 = _interlockedbittestandset64(v18, 0LL);
     v21 = (volatile signed __int64 *)BugCheckParameter2;
     v22 = v20;
@@ -149,7 +149,7 @@ __int64 __fastcall SepSetTokenAntiTamperEntry(__int64 a1, unsigned int a2, unsig
     v24 = (volatile signed __int32 *)BugCheckParameter2;
     v25 = BugCheckParameter2;
     --v23->KernelApcDisable;
-    v26 = KeAbPreAcquire(v25, 0LL, 0LL);
+    v26 = KeAbPreAcquire(v25, 0LL);
     v15 = _interlockedbittestandset64(v24, 0LL);
     v27 = (volatile signed __int64 *)BugCheckParameter2;
     v28 = v26;

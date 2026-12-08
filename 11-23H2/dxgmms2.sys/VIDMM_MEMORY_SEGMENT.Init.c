@@ -32,7 +32,7 @@ __int64 __fastcall VIDMM_MEMORY_SEGMENT::Init(VIDMM_MEMORY_SEGMENT *this, void (
   __int64 v19; // rcx
   __int64 v20; // r8
   int v21; // eax
-  __int64 v22; // rsi
+  unsigned int v22; // esi
   __int64 v23; // rcx
   __int64 v24; // r8
   int v25; // ecx
@@ -78,15 +78,7 @@ __int64 __fastcall VIDMM_MEMORY_SEGMENT::Init(VIDMM_MEMORY_SEGMENT *this, void (
   if ( *((_QWORD *)this + 8) > (unsigned __int64)(unsigned int)(qword_1C00765A8 - 0x800000) )
   {
     WdLogSingleEntry1(1LL, 278LL);
-    DxgkLogInternalTriageEvent(
-      v15,
-      0x40000LL,
-      v16,
-      (__int64)L"Driver dedicated too much system memory for video, system policy violated.\n",
-      278LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v15, 0x40000LL, v16);
     return 3221225473LL;
   }
   result = SysMmAllocateLogicalMemory(
@@ -116,15 +108,7 @@ LABEL_8:
       {
         _InterlockedIncrement(&dword_1C00768B4);
         WdLogSingleEntry1(6LL, 317LL);
-        DxgkLogInternalTriageEvent(
-          v19,
-          262145LL,
-          v20,
-          (__int64)L"Failed to allocate space for CpuHostAperture, NtStatus=0x%08X\n",
-          317LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v19, 262145LL, v20);
         return 3221225495LL;
       }
       v21 = VIDMM_CPU_HOST_APERTURE::Init(v18, this, *((_QWORD *)this + 4), *((_DWORD *)this + 10));
@@ -132,16 +116,8 @@ LABEL_8:
       if ( v21 < 0 )
       {
         WdLogSingleEntry1(1LL, v21);
-        DxgkLogInternalTriageEvent(
-          v23,
-          0x40000LL,
-          v24,
-          (__int64)L"Failed to initialize CPUHostAperture for segment. Status=0x%08X\n",
-          v22,
-          0LL,
-          0LL,
-          0LL);
-        return (unsigned int)v22;
+        DxgkLogInternalTriageEvent(v23, 0x40000LL, v24);
+        return v22;
       }
     }
     v12 = VIDMM_SEGMENT::Init((PHYSICAL_ADDRESS *)this, a2, 0LL);

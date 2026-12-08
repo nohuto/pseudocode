@@ -24,10 +24,10 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   __int64 v12; // r9
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_39e7e522_79cf_48ad_bba7_45bdcf645bee)
-      || InlineIsEqualGUID(v6, &GUID_952121da_d69f_45f9_b0f9_f23944321a6d, v7, v8 + 16) )
+      || InlineIsEqualGUID(v6, &GUID_952121da_d69f_45f9_b0f9_f23944321a6d) )
     {
       *v7 = v8;
       v9 = 0;

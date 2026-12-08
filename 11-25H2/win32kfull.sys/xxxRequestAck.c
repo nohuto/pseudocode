@@ -61,7 +61,7 @@ __int64 __fastcall xxxRequestAck(unsigned int *a1, __int64 *a2, struct tagDDECON
     v10 = *a2;
     v11 = *((_QWORD *)a3 + 7);
     v30 = 131;
-    DDEFlags = xxxClientGetDDEFlags(v10, 131LL);
+    DDEFlags = xxxClientGetDDEFlags(v10, 131);
     v13 = DDEFlags;
     v31 = DDEFlags;
     if ( (unsigned int)Feature_3758597435__private_IsEnabledDeviceUsageNoInline() )

@@ -16,11 +16,9 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::UI::Themes::im
   __int64 v4; // rbx
   unsigned __int64 BackgroundHostForType; // rax
   __int64 v6; // rbx
-  __int64 v7; // rdx
-  __int64 v8; // r8
   __int64 result; // rax
-  _QWORD *v10; // [rsp+30h] [rbp+8h] BYREF
-  int v11; // [rsp+38h] [rbp+10h] BYREF
+  _QWORD *v8; // [rsp+30h] [rbp+8h] BYREF
+  int v9; // [rsp+38h] [rbp+10h] BYREF
 
   v4 = (a1 - 24) & ((unsigned __int128)-(__int128)a1 >> 64);
   try
@@ -31,19 +29,16 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::UI::Themes::im
                               1);
     winrt::Windows::Internal::UI::Themes::implementation::ThemeCoordinator::GetBackgroundHostForId(
       v4,
-      (__int64 *)&v10,
+      (__int64 *)&v8,
       BackgroundHostForType);
-    v6 = v10[33];
-    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-      &v10,
-      v7,
-      v8);
+    v6 = v8[33];
+    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(&v8);
     *a3 = v6;
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v11);
+    return (unsigned int)*winrt::to_hresult(&v9);
   }
   return result;
 }

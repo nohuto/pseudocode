@@ -28,7 +28,7 @@ __int64 __fastcall MNAllocMenuItems(__int64 a1, unsigned __int8 a2)
   {
     return 0LL;
   }
-  v6 = (char *)DesktopAlloc(*(_QWORD *)(**(_QWORD **)a1 + 24LL), 112 * (v3 + *(_DWORD *)(**(_QWORD **)a1 + 60LL)), 7LL);
+  v6 = (char *)DesktopAlloc(*(_QWORD *)(**(_QWORD **)a1 + 24LL), 112 * (v3 + *(_DWORD *)(**(_QWORD **)a1 + 60LL)));
   if ( !v6 )
   {
     Win32FreePool(v5);

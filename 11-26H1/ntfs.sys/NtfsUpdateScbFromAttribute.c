@@ -477,7 +477,7 @@ LABEL_63:
   v39 = 0;
   if ( v38 && v38 < 0x1Fu )
   {
-    if ( (unsigned int)Feature_2119150904__private_IsEnabledDeviceUsageNoInline(v35, 0LL)
+    if ( (unsigned int)Feature_2119150904__private_IsEnabledDeviceUsageNoInline()
       && *(__int16 *)(a3 + 12) >= 0
       && *(_BYTE *)(a3 + 34) > 4u )
     {

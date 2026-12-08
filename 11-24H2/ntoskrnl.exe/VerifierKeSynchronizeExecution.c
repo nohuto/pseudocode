@@ -12,47 +12,45 @@
  *     ViTargetUpdateTreeAllowed
  */
 
-__int64 __fastcall VerifierKeSynchronizeExecution(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall VerifierKeSynchronizeExecution(__int64 a1)
 {
-  __int64 v5; // r8
-  int v6; // eax
-  unsigned int v7; // edx
-  unsigned __int64 v8; // r8
-  _QWORD *v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // rax
-  __int128 v13; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v14; // [rsp+30h] [rbp-18h]
-  void *retaddr; // [rsp+48h] [rbp+0h]
+  unsigned __int64 v2; // r8
+  int v3; // eax
+  unsigned int v4; // edx
+  unsigned __int64 v5; // r8
+  _QWORD *v6; // rax
+  __int64 v7; // rdx
+  __int64 v8; // rax
+  __int128 v10; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v11; // [rsp+30h] [rbp-18h]
 
   if ( (VfRuleClasses & 2) != 0 )
   {
     ++dword_140F04BEC;
-    v5 = (__int64)retaddr;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      v13 = 0LL;
-      v14 = 0LL;
-      if ( ViTargetUpdateTreeAllowed(a1, a2, retaddr) )
+      v10 = 0LL;
+      v11 = 0LL;
+      if ( ViTargetUpdateTreeAllowed() )
       {
-        LOBYTE(v6) = VfDriverIsKernelImageAddress(v5);
-        if ( !v6 )
+        LOBYTE(v3) = VfDriverIsKernelImageAddress(v2);
+        if ( !v3 )
         {
-          VfAvlInitializeLockContext((__int64)&v13, 1);
-          v9 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v13, v8, v7);
-          if ( v9 )
+          VfAvlInitializeLockContext((__int64)&v10, 1);
+          v6 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v10, v5, v4);
+          if ( v6 )
           {
-            v11 = v9[8];
-            if ( v11 )
+            v8 = v6[8];
+            if ( v8 )
             {
-              _InterlockedIncrement((volatile signed __int32 *)(v11 + 168));
+              _InterlockedIncrement((volatile signed __int32 *)(v8 + 168));
             }
           }
-          VfAvlCleanupLockContext((__int64)&v13, v10);
+          VfAvlCleanupLockContext((__int64)&v10, v7);
         }
       }
     }
-    ViKeIrqlLogAndTrimMemory(*(_BYTE *)(a1 + 93), a2, v5, a4);
+    ViKeIrqlLogAndTrimMemory(*(_BYTE *)(a1 + 93));
   }
   return guard_dispatch_icall_no_overrides(a1);
 }

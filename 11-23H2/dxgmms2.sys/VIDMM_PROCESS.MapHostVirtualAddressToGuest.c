@@ -72,30 +72,14 @@ __int64 __fastcall VIDMM_PROCESS::MapHostVirtualAddressToGuest(
     else
     {
       WdLogSingleEntry2(1LL, a3, 2320LL);
-      DxgkLogInternalTriageEvent(
-        v23,
-        0x40000LL,
-        v24,
-        (__int64)L"Failed to map VA space for paravirtualized allocation 0x%I64x",
-        a3,
-        2320LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v23, 0x40000LL, v24);
       CVirtualAddressAllocator::FreeVirtualAddressRange((CVirtualAddressAllocator *)CpuVisibleBufferAllocator, v21, v25);
     }
   }
   else
   {
     WdLogSingleEntry1(1LL, a3);
-    DxgkLogInternalTriageEvent(
-      v16,
-      0x40000LL,
-      v17,
-      (__int64)L"Failed to allocate physical address range paravirtualized allocation 0x%I64x",
-      a3,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v16, 0x40000LL, v17);
   }
   return (unsigned int)v15;
 }

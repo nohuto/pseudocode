@@ -29,7 +29,7 @@ void __fastcall MiLockLoaderEntry(__int64 a1, int a2)
   --CurrentThread->SpecialApcDisable;
   if ( !a2 )
   {
-    v8 = KeAbPreAcquire(v6, 0LL, 0LL);
+    v8 = KeAbPreAcquire(v6, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
     {
@@ -52,7 +52,7 @@ LABEL_8:
     }
     goto LABEL_8;
   }
-  v7 = KeAbPreAcquire(v6, 0LL, 0LL);
+  v7 = KeAbPreAcquire(v6, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)v3, 0, v7, (__int64)v3);

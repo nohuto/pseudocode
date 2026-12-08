@@ -7,31 +7,31 @@
  *     WPP_RECORDER_AND_TRACE_SF_
  */
 
-void __fastcall CRecalcProp::Delete(CRecalcProp *this, __int64 a2, __int64 a3)
+void __fastcall CRecalcProp::Delete(CRecalcProp *this)
 {
-  char v4; // bl
-  char v5; // di
+  char v2; // bl
+  char v3; // di
   __int64 UserSessionState; // rax
 
-  v4 = 1;
+  v2 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-    || (v5 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v3 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v5 = 0;
+    v3 = 0;
   }
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
     || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
   {
-    v4 = 0;
+    v2 = 0;
   }
-  if ( v5 || v4 )
+  if ( v3 || v2 )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)this, (_DWORD)WPP_GLOBAL_Control, a3);
+    UserSessionState = W32GetUserSessionState(this, WPP_GLOBAL_Control);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v5,
-      v4,
+      v3,
+      v2,
       *(void **)(UserSessionState + 70528),
       5u,
       7u,

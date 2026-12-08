@@ -8,8 +8,9 @@
  *     memset_0
  */
 
-__int64 __fastcall PointerDelegateGetClient(int a1, unsigned int a2, struct tagDELEGATEPOINTERMAP *a3)
+__int64 __fastcall PointerDelegateGetClient(__int64 a1, __int64 a2, struct tagDELEGATEPOINTERMAP *a3)
 {
+  unsigned int v4; // r14d
   unsigned __int16 v5; // si
   __int64 UserSessionState; // rax
   __int64 v7; // rbx
@@ -25,10 +26,11 @@ __int64 __fastcall PointerDelegateGetClient(int a1, unsigned int a2, struct tagD
   __int128 v17; // [rsp+80h] [rbp+7h]
   __int128 v18; // [rsp+90h] [rbp+17h]
 
+  v4 = a2;
   v5 = a1;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   LODWORD(v15) = 0;
-  CTouchProcessor::DelegateCapture(*(_QWORD *)(UserSessionState + 3248), (__int64)v16, v5, a2, v15);
+  CTouchProcessor::DelegateCapture(*(_QWORD *)(UserSessionState + 3248), (__int64)v16, v5, v4, v15);
   if ( HIDWORD(v17) != 2 )
   {
     return 0LL;
@@ -39,7 +41,7 @@ __int64 __fastcall PointerDelegateGetClient(int a1, unsigned int a2, struct tagD
     return 0LL;
   }
   *(_WORD *)a3 = v5;
-  *((_DWORD *)a3 + 1) = a2;
+  *((_DWORD *)a3 + 1) = v4;
   memset_0(v16, 0, 0x70uLL);
   v8 = v16[1];
   LODWORD(v16[0]) = 4;

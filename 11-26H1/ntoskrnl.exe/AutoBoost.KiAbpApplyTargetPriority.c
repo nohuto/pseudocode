@@ -142,7 +142,7 @@ _BOOL8 __fastcall AutoBoost::KiAbpApplyTargetPriority(ULONG_PTR a1, __int64 a2, 
     *(_DWORD *)(a1 + 856) |= 1 << v11;
     if ( *(char *)(a1 + 195) < v11 )
     {
-      KiSetPriorityThread(a1, v18, (unsigned __int64 *)(unsigned int)v11);
+      KiSetPriorityThread(a1, v18, v11);
       v6 = 0LL;
       v9 = 1;
     }

@@ -26,13 +26,12 @@ __int64 __fastcall MiCaptureHotPatchInfo(
   unsigned __int64 v10; // r14
   unsigned int v11; // ebx
   __int64 HotPatchInformation; // rax
-  __int64 v13; // rcx
-  const void *v14; // rbx
-  size_t v15; // rsi
+  const void *v13; // rbx
+  size_t v14; // rsi
   int CurrentProcessorColor; // eax
   unsigned int *PoolMm; // rax
   _DWORD *HotPatchBaseMachine; // rsi
-  unsigned int v20; // [rsp+20h] [rbp-48h]
+  unsigned int v19; // [rsp+20h] [rbp-48h]
 
   *a7 = 0LL;
   v9 = 0LL;
@@ -44,18 +43,18 @@ LABEL_2:
     goto LABEL_12;
   }
   HotPatchInformation = RtlFindHotPatchInformation(*(char **)a1, 0LL);
-  v14 = (const void *)HotPatchInformation;
+  v13 = (const void *)HotPatchInformation;
   if ( HotPatchInformation )
   {
-    v15 = *(unsigned int *)(HotPatchInformation + 4);
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v13);
-    PoolMm = (unsigned int *)ExAllocatePoolMm(64LL, v15, 1313427528LL, CurrentProcessorColor | 0x80000000);
+    v14 = *(unsigned int *)(HotPatchInformation + 4);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
+    PoolMm = (unsigned int *)ExAllocatePoolMm(64LL, v14, 1313427528LL, CurrentProcessorColor | 0x80000000);
     v9 = PoolMm;
     if ( PoolMm )
     {
-      memmove(PoolMm, v14, v15);
+      memmove(PoolMm, v13, v14);
       HotPatchBaseMachine = (_DWORD *)RtlFindHotPatchBaseMachine(v9, a5);
-      if ( RtlValidateHotPatchBase(v9, (__int64)HotPatchBaseMachine, a2, v10, v20, a5) )
+      if ( RtlValidateHotPatchBase(v9, (__int64)HotPatchBaseMachine, a2, v10, v19, a5) )
       {
         if ( HotPatchBaseMachine[3] == a3 && HotPatchBaseMachine[2] == a4 )
         {

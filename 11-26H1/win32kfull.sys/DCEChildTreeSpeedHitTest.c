@@ -30,14 +30,13 @@ struct tagWND *__fastcall DCEChildTreeSpeedHitTest(
   HWND v20; // r14
   int v21; // ebp
   BOOL v22; // esi
-  int v23; // edx
-  int v24; // ecx
-  __int64 v25; // r8
+  __int64 v23; // rdx
+  __int64 v24; // rcx
   __int64 UserSessionState; // rax
-  struct tagPOINT v27; // [rsp+70h] [rbp+8h] BYREF
-  struct _SUBPIXELS *v28; // [rsp+88h] [rbp+20h]
+  struct tagPOINT v26; // [rsp+70h] [rbp+8h] BYREF
+  struct _SUBPIXELS *v27; // [rsp+88h] [rbp+20h]
 
-  v28 = a4;
+  v27 = a4;
   v4 = *((_QWORD *)a1 + 14);
   v5 = a4;
   while ( 1 )
@@ -52,7 +51,7 @@ struct tagWND *__fastcall DCEChildTreeSpeedHitTest(
     }
     v9 = *(_QWORD *)(v4 + 40);
     v10 = *a3;
-    v27 = *a3;
+    v26 = *a3;
     if ( (*(_BYTE *)(v9 + 31) & 0x10) != 0
       && v10.x >= *(_DWORD *)(v9 + 88)
       && v10.x < *(_DWORD *)(v9 + 96)
@@ -71,30 +70,30 @@ struct tagWND *__fastcall DCEChildTreeSpeedHitTest(
                v20 = *(HWND *)v4,
                v21 = v19,
                v22 = *(_WORD *)(v4 + 256) >= 0x602u,
-               UserSessionState = W32GetUserSessionState(v24, v23, v25),
+               UserSessionState = W32GetUserSessionState(v24, v23),
                (unsigned int)GrePtInSprite(
                                *(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 40LL),
                                v20,
                                v10.x,
-                               v27.y,
+                               v26.y,
                                v22,
                                v21))) )
         {
-          v5 = v28;
+          v5 = v27;
           goto LABEL_12;
         }
       }
     }
-    v5 = v28;
+    v5 = v27;
 LABEL_25:
     v4 = *(_QWORD *)(v4 + 88);
   }
-  v27 = a2;
-  if ( !(unsigned int)DCEIsWindowHit((struct tagWND *)v4, &v27, v5) )
+  v26 = a2;
+  if ( !(unsigned int)DCEIsWindowHit((struct tagWND *)v4, &v26, v5) )
   {
     goto LABEL_25;
   }
-  *a3 = v27;
+  *a3 = v26;
 LABEL_12:
   if ( *(_QWORD *)(v4 + 112) )
   {

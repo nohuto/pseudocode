@@ -38,7 +38,7 @@ __int64 __fastcall MiDbgCopyMemory(_BYTE *a1, _BYTE *a2, unsigned int a3, unsign
   size_t Size; // [rsp+20h] [rbp-108h]
   int v20; // [rsp+30h] [rbp-F8h]
   __int64 v22; // [rsp+48h] [rbp-E0h] BYREF
-  ULONG_PTR v23; // [rsp+50h] [rbp-D8h] BYREF
+  unsigned __int64 v23; // [rsp+50h] [rbp-D8h] BYREF
   _BYTE *v24; // [rsp+58h] [rbp-D0h]
   _QWORD v25[2]; // [rsp+60h] [rbp-C8h] BYREF
   int v26; // [rsp+70h] [rbp-B8h]
@@ -180,7 +180,7 @@ LABEL_57:
     return 3221225714LL;
   }
   v11 = a5 | 0xC0000000;
-  if ( MmIsAddressValidEx((__int64)a1, 0LL) )
+  if ( MmIsAddressValidEx((__int64)a1) )
   {
     if ( (a5 & 0x41) != 0 && (MiFlags & 0x10000000) != 0 )
     {

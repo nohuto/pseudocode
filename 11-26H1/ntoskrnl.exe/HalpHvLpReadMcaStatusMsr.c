@@ -7,7 +7,7 @@
  *     HalpWheaGetBankFromMciStatusIndex
  */
 
-char __fastcall HalpHvLpReadMcaStatusMsr(__int64 a1, __int64 a2, _QWORD *a3, _QWORD *a4)
+char __fastcall HalpHvLpReadMcaStatusMsr(__int64 a1, unsigned int a2, _QWORD *a3, _QWORD *a4)
 {
   char v6; // si
   int BankFromMciStatusIndex; // eax
@@ -17,7 +17,7 @@ char __fastcall HalpHvLpReadMcaStatusMsr(__int64 a1, __int64 a2, _QWORD *a3, _QW
   void *v11; // rbx
 
   v6 = 0;
-  BankFromMciStatusIndex = HalpWheaGetBankFromMciStatusIndex((unsigned int)a2, a2, (__int64)a3);
+  BankFromMciStatusIndex = HalpWheaGetBankFromMciStatusIndex(a2);
   v10 = BankFromMciStatusIndex;
   if ( BankFromMciStatusIndex > -1 && BankFromMciStatusIndex < (unsigned int)HalpHvMcaBankCount )
   {

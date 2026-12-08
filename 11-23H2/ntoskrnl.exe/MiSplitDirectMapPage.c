@@ -167,7 +167,7 @@ LABEL_30:
     v23 |= v24;
   }
   *(_QWORD *)&v39 = v23;
-  MiWritePteShadow((__int64)&v39, v23);
+  MiWritePteShadow((__int64)&v39);
 LABEL_31:
   MiCopyPfnEntryEx(v9, &v38);
   *(_BYTE *)(v9 + 34) |= 0x10u;
@@ -213,9 +213,9 @@ LABEL_35:
   *v42 = updated;
   if ( v28 )
   {
-    MiWritePteShadow((__int64)v42, updated);
+    MiWritePteShadow((__int64)v42);
   }
-  MiUnmapPageInHyperSpaceWorker(v30, 0x11u, 0x80000000LL);
+  MiUnmapPageInHyperSpaceWorker(v30, 0x11u);
   _InterlockedAnd64((volatile signed __int64 *)(v9 + 24), 0x7FFFFFFFFFFFFFFFuLL);
   if ( *(_WORD *)(v4 + 32) == 1 )
   {

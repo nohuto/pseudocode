@@ -21,10 +21,8 @@ bool __fastcall CmpIsHiveAlreadyLoaded(__int64 a1, __int64 a2, char a3, __int64 
   _EX_RUNDOWN_REF *i; // rcx
   _EX_RUNDOWN_REF *NextActiveHive; // rax
   _EX_RUNDOWN_REF *v15; // rdi
-  __int64 v16; // rdx
-  __int64 v17; // r8
   __int64 Count; // rcx
-  __int64 v19; // rbx
+  __int64 v17; // rbx
 
   v5 = 0;
   if ( (a3 & 0x20) == 0 )
@@ -68,10 +66,10 @@ bool __fastcall CmpIsHiveAlreadyLoaded(__int64 a1, __int64 a2, char a3, __int64 
         {
           Count = v15[368].Count;
           *a4 = (__int64)v15;
-          v19 = CmpConstructName(Count, v16, v17);
-          *a5 = v19;
+          v17 = CmpConstructName(Count);
+          *a5 = v17;
           ExReleaseRundownProtection_0(v15 + 205);
-          return v19 != 0;
+          return v17 != 0;
         }
       }
     }

@@ -9,16 +9,8 @@
 __int64 __fastcall tip2::details::merged_data<_tip_IndexerUpToDateForFolderScope,_tip_IndexerUpToDateForFolderScope>::merged_data<_tip_IndexerUpToDateForFolderScope,_tip_IndexerUpToDateForFolderScope>(
         __int64 a1)
 {
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  _OWORD v4[3]; // [rsp+50h] [rbp-30h] BYREF
-
-  *(_QWORD *)&v3 = 0xC100029D2D93LL;
   *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
-  *((_QWORD *)&v3 + 1) = "IndexerUpToDateForFolderScope";
-  v4[0] = v3;
-  v4[2] = 0uLL;
-  v4[1] = 0x301uLL;
-  tip2::details::shared_data<0,0,1>::shared_data<0,0,1>(a1 + 8, a1, (__int64)v4);
+  tip2::details::shared_data<0,0,1>::shared_data<0,0,1>(a1 + 8, a1);
   *(_DWORD *)(a1 + 292) = 0;
   *(_DWORD *)(a1 + 296) = 0;
   *(_WORD *)(a1 + 300) = 1;

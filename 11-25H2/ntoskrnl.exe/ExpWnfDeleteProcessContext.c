@@ -43,7 +43,7 @@ void __fastcall ExpWnfDeleteProcessContext(char *P, int a2)
   void *v25; // rcx
 
   v2 = (unsigned __int64 *)(P + 80);
-  v5 = KeAbPreAcquire((__int64)(P + 80), 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)(P + 80), 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {
@@ -69,7 +69,7 @@ void __fastcall ExpWnfDeleteProcessContext(char *P, int a2)
     }
     KeAbPostRelease((ULONG_PTR)v2);
     ExpWnfDeleteSubscription(v9, *((PEPROCESS *)P + 1));
-    v10 = KeAbPreAcquire((__int64)v2, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)v2, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
     {
@@ -86,7 +86,7 @@ void __fastcall ExpWnfDeleteProcessContext(char *P, int a2)
   }
   KeAbPostRelease((ULONG_PTR)v2);
   v12 = (volatile signed __int64 *)(P + 56);
-  v13 = KeAbPreAcquire((__int64)(P + 56), 0LL, 0LL);
+  v13 = KeAbPreAcquire((__int64)(P + 56), 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)P + 14, 0LL) )
   {
@@ -113,7 +113,7 @@ void __fastcall ExpWnfDeleteProcessContext(char *P, int a2)
     KeAbPostRelease((ULONG_PTR)(P + 56));
     ExpWnfNotifyNameSubscribers((__int64)v22, 16, 0, 0);
     ExpWnfDeleteNameInstance(v22[6].Count, v22, 1);
-    v23 = KeAbPreAcquire((__int64)(P + 56), 0LL, 0LL);
+    v23 = KeAbPreAcquire((__int64)(P + 56), 0LL);
     v24 = v23;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
     {
@@ -131,7 +131,7 @@ void __fastcall ExpWnfDeleteProcessContext(char *P, int a2)
   KeAbPostRelease((ULONG_PTR)(P + 56));
   if ( a2 )
   {
-    v17 = KeAbPreAcquire((__int64)&ExpWnfProcessesListLock, 0LL, 0LL);
+    v17 = KeAbPreAcquire((__int64)&ExpWnfProcessesListLock, 0LL);
     v18 = _interlockedbittestandset64((volatile signed __int32 *)&ExpWnfProcessesListLock, 0LL);
     v19 = v17;
     if ( v18 )

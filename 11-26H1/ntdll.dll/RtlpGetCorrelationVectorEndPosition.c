@@ -7,30 +7,30 @@
  *     RtlpGetCorrelationVectorBufferLength
  */
 
-__int64 __fastcall RtlpGetCorrelationVectorEndPosition(_BYTE *a1, __int64 a2)
+__int64 __fastcall RtlpGetCorrelationVectorEndPosition(_BYTE *a1)
 {
   int CorrelationVectorBufferLength; // eax
-  __int64 v3; // rcx
-  __int64 v4; // r8
+  __int64 v2; // rcx
+  __int64 v3; // r8
 
-  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength(a1, a2, 0LL);
+  CorrelationVectorBufferLength = RtlpGetCorrelationVectorBufferLength(a1);
   if ( CorrelationVectorBufferLength <= 0 )
   {
     goto LABEL_6;
   }
   do
   {
-    if ( !*(_BYTE *)(v3 + v4 + 1) )
+    if ( !*(_BYTE *)(v2 + v3 + 1) )
     {
       break;
     }
-    v4 = (unsigned int)(v4 + 1);
+    v3 = (unsigned int)(v3 + 1);
   }
-  while ( (int)v4 < CorrelationVectorBufferLength );
-  if ( CorrelationVectorBufferLength <= (int)v4 )
+  while ( (int)v3 < CorrelationVectorBufferLength );
+  if ( CorrelationVectorBufferLength <= (int)v3 )
   {
 LABEL_6:
-    LODWORD(v4) = -1;
+    LODWORD(v3) = -1;
   }
-  return (unsigned int)v4;
+  return (unsigned int)v3;
 }

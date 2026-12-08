@@ -28,7 +28,7 @@ __int64 __fastcall xxxClientMonitorEnumProc(__int64 a1, __int64 a2, __int128 *a3
   v12 = *a3;
   v13 = a4;
   v14 = a5;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v8, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v8);
   EtwTraceBeginCallback(87LL);
   v5 = KeUserModeCallback(87LL, (__int64)v11, 48LL, (__int64)v10, (__int64)&v9);
   EtwTraceEndCallback(87LL);

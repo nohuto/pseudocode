@@ -10,65 +10,55 @@
  *     ZwPowerInformation
  */
 
-int __fastcall HaliAcpiMachineStateInit(_BYTE *a1, __int64 a2, __int64 a3, __int64 a4)
+int __fastcall HaliAcpiMachineStateInit(_BYTE *a1)
 {
-  bool v5; // di
-  int v6; // eax
-  _DWORD *v7; // rdx
-  __int64 (__fastcall *v8)(unsigned int, __int64 (__fastcall *)(__int64), __int64, ULONG, volatile signed __int32 *); // rax
-  __int64 v9; // rcx
-  __int64 v10; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  char v13; // cl
-  int v14; // eax
-  unsigned int v15; // eax
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  char v18; // cl
-  int v19; // eax
-  unsigned int v20; // eax
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // rcx
-  unsigned __int64 v24; // rcx
-  int v25; // ecx
-  int v26; // eax
-  unsigned int v27; // eax
-  int v28; // ecx
-  int v29; // eax
-  unsigned int v30; // eax
-  __int64 v31; // rdx
-  __int64 v32; // r8
+  bool v2; // di
+  int v3; // eax
+  _DWORD *v4; // rdx
+  __int64 (__fastcall *v5)(unsigned int, __int64 (__fastcall *)(__int64), __int64, ULONG, volatile signed __int32 *); // rax
+  __int64 v6; // rcx
+  __int64 v7; // rax
+  char v8; // cl
+  int v9; // eax
+  unsigned int v10; // eax
+  char v11; // cl
+  int v12; // eax
+  unsigned int v13; // eax
+  __int64 v14; // rcx
+  unsigned __int64 v15; // rcx
+  int v16; // ecx
+  int v17; // eax
+  unsigned int v18; // eax
+  int v19; // ecx
+  int v20; // eax
+  unsigned int v21; // eax
   __int128 InputBuffer; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v35; // [rsp+40h] [rbp-10h]
+  __int64 v24; // [rsp+40h] [rbp-10h]
 
-  v35 = 0LL;
-  v5 = 0;
+  v24 = 0LL;
+  v2 = 0;
   InputBuffer = 0LL;
   HalpWakeupState = 1;
-  v6 = HalpInterruptModel(a1, a2, a3, a4);
-  *v7 = v6;
+  v3 = HalpInterruptModel();
+  *v4 = v3;
   if ( a1[9] && !HalpDisableHibernate )
   {
-    v5 = HalpIsXboxNanovisorPresent() == 0;
+    v2 = HalpIsXboxNanovisorPresent() == 0;
   }
-  v8 = HaliAcpiSleep;
+  v5 = HaliAcpiSleep;
   if ( *a1 )
   {
-    v9 = a1[2] & 0xF;
+    v6 = a1[2] & 0xF;
     *((_QWORD *)&InputBuffer + 1) = HaliAcpiSleep;
-    v10 = a1[1] & 0xF;
+    v7 = a1[1] & 0xF;
     BYTE4(InputBuffer) = 1;
-    v35 = v10 | (16 * (v9 | 0x510));
+    v24 = v7 | (16 * (v6 | 0x510));
     ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
     if ( HalpHvSleepEnlightenedCpuManager )
     {
-      LOBYTE(v12) = a1[2];
-      LOBYTE(v11) = a1[1];
-      HalpHvSetSleepStateProperty(1LL, v11, v12);
+      HalpHvSetSleepStateProperty(1LL);
     }
-    v8 = HaliAcpiSleep;
+    v5 = HaliAcpiSleep;
   }
   if ( !HalpWakeVector )
   {
@@ -76,81 +66,77 @@ int __fastcall HaliAcpiMachineStateInit(_BYTE *a1, __int64 a2, __int64 a3, __int
   }
   if ( a1[3] )
   {
-    v13 = a1[4];
+    v8 = a1[4];
     *((_QWORD *)&InputBuffer + 1) = HaliAcpiSleep;
-    v14 = a1[5] & 0xF;
+    v9 = a1[5] & 0xF;
     LODWORD(InputBuffer) = 1;
     BYTE4(InputBuffer) = 1;
-    v15 = v13 & 0xF | (16 * (v14 | 0x520));
+    v10 = v8 & 0xF | (16 * (v9 | 0x520));
     if ( !HalpHvSleepEnlightenedCpuManager )
     {
-      v15 |= 0x12000u;
+      v10 |= 0x12000u;
     }
-    v35 = v15;
-    LODWORD(v8) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
+    v24 = v10;
+    LODWORD(v5) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
     if ( HalpHvSleepEnlightenedCpuManager )
     {
-      LOBYTE(v17) = a1[5];
-      LOBYTE(v16) = a1[4];
-      LODWORD(v8) = HalpHvSetSleepStateProperty(2LL, v16, v17);
+      LODWORD(v5) = HalpHvSetSleepStateProperty(2LL);
     }
   }
   if ( !a1[6] )
   {
     goto LABEL_22;
   }
-  v18 = a1[7];
+  v11 = a1[7];
   *((_QWORD *)&InputBuffer + 1) = HaliAcpiSleep;
-  v19 = a1[8] & 0xF;
+  v12 = a1[8] & 0xF;
   LODWORD(InputBuffer) = 2;
   BYTE4(InputBuffer) = 1;
-  v20 = v18 & 0xF | (16 * (v19 | 0x530));
+  v13 = v11 & 0xF | (16 * (v12 | 0x530));
   if ( !HalpHvSleepEnlightenedCpuManager )
   {
-    v20 |= 0x32000u;
+    v13 |= 0x32000u;
   }
-  v35 = v20;
-  LODWORD(v8) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
+  v24 = v13;
+  LODWORD(v5) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
   if ( HalpHvSleepEnlightenedCpuManager )
   {
-    LOBYTE(v22) = a1[8];
-    LOBYTE(v21) = a1[7];
-    LODWORD(v8) = HalpHvSetSleepStateProperty(3LL, v21, v22);
+    LODWORD(v5) = HalpHvSetSleepStateProperty(3LL);
   }
   if ( a1[6] )
   {
-    if ( !v5 )
+    if ( !v2 )
     {
       goto LABEL_26;
     }
-    v23 = a1[8] & 0xF | 0x3740LL;
+    v14 = a1[8] & 0xF | 0x3740LL;
     BYTE4(InputBuffer) = (unsigned __int8)dword_140FC1E90 >> 7;
-    v24 = a1[7] & 0xF | (unsigned __int64)(16 * v23);
+    v15 = a1[7] & 0xF | (unsigned __int64)(16 * v14);
     LODWORD(InputBuffer) = 6;
-    v35 = v24;
+    v24 = v15;
     *((_QWORD *)&InputBuffer + 1) = HaliAcpiSleep;
     ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
   }
   else
   {
 LABEL_22:
-    if ( !v5 )
+    if ( !v2 )
     {
       goto LABEL_26;
     }
   }
-  v25 = a1[10] & 0xF;
+  v16 = a1[10] & 0xF;
   BYTE4(InputBuffer) = (unsigned __int8)dword_140FC1E90 >> 7;
-  v26 = a1[11] & 0xF;
+  v17 = a1[11] & 0xF;
   LODWORD(InputBuffer) = 3;
   *((_QWORD *)&InputBuffer + 1) = HaliAcpiSleep;
-  v27 = v25 | (16 * (v26 | 0x540));
+  v18 = v16 | (16 * (v17 | 0x540));
   if ( !HalpHvSecureCpuResume )
   {
-    v27 |= 0x10000u;
+    v18 |= 0x10000u;
   }
-  v35 = v27;
-  LODWORD(v8) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
+  v24 = v18;
+  LODWORD(v5) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
 LABEL_26:
   if ( !a1[12] )
   {
@@ -164,32 +150,30 @@ LABEL_26:
   {
 LABEL_31:
     HalpShutdownContext = 0;
-    v35 = 0LL;
+    v24 = 0LL;
     *(_QWORD *)&InputBuffer = 4LL;
     *((_QWORD *)&InputBuffer + 1) = HalpLegacyShutdown;
-    LODWORD(v8) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
+    LODWORD(v5) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
     goto LABEL_32;
   }
-  v28 = a1[13] & 0xF;
-  v29 = a1[14] & 0xF;
+  v19 = a1[13] & 0xF;
+  v20 = a1[14] & 0xF;
   LODWORD(InputBuffer) = 4;
   BYTE4(InputBuffer) = 0;
-  v30 = v28 | (16 * (v29 | 0x850));
+  v21 = v19 | (16 * (v20 | 0x850));
   *((_QWORD *)&InputBuffer + 1) = HaliAcpiSleep;
-  v35 = v30;
-  HalpShutdownContext = v30;
-  LODWORD(v8) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
+  v24 = v21;
+  HalpShutdownContext = v21;
+  LODWORD(v5) = ZwPowerInformation(SystemPowerStateHandler, &InputBuffer, 0x18u, 0LL, 0);
   if ( !HalpHvSleepEnlightenedCpuManager )
   {
-    return (int)v8;
+    return (int)v5;
   }
-  LOBYTE(v32) = a1[14];
-  LOBYTE(v31) = a1[13];
-  LODWORD(v8) = HalpHvSetSleepStateProperty(5LL, v31, v32);
+  LODWORD(v5) = HalpHvSetSleepStateProperty(5LL);
 LABEL_32:
   if ( HalpHvSleepEnlightenedCpuManager )
   {
-    LODWORD(v8) = HalpHvSetSleepStateProperty(6LL, 0LL, 0LL);
+    LODWORD(v5) = HalpHvSetSleepStateProperty(6LL);
   }
-  return (int)v8;
+  return (int)v5;
 }

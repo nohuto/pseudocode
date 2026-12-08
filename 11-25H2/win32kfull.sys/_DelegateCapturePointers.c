@@ -67,7 +67,11 @@ __int64 __fastcall DelegateCapturePointers(unsigned int a1, __int64 a2)
         }
         v9 = *(struct tagWND **)(v5 + 84);
         v10 = *((_QWORD *)v9 + 2);
-        v13 = DeferNotifyDelegateCapture((struct _LIST_ENTRY *)(v10 + 1224), *(_WORD *)(v5 - 4), *(_DWORD *)v5, v9);
+        v13 = DeferNotifyDelegateCapture(
+                (struct _LIST_ENTRY *)(v10 + 1224),
+                *(unsigned __int16 *)(v5 - 4),
+                *(_DWORD *)v5,
+                v9);
         if ( v13 )
         {
           v22 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

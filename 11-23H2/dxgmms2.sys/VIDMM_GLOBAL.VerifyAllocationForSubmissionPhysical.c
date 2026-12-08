@@ -6,36 +6,25 @@
  *     DxgkLogInternalTriageEvent
  */
 
-__int64 __fastcall VIDMM_GLOBAL::VerifyAllocationForSubmissionPhysical(VIDMM_GLOBAL *this, __int64 **a2)
+__int64 __fastcall VIDMM_GLOBAL::VerifyAllocationForSubmissionPhysical(VIDMM_GLOBAL *this, struct VIDMM_ALLOC *a2)
 {
-  __int64 v3; // rcx
+  __int64 v2; // rcx
   __int64 v4; // rcx
   __int64 v5; // r8
-  const wchar_t *v6; // r9
 
-  v3 = **a2;
-  if ( (*(_DWORD *)(v3 + 68) & 0x200000) != 0 )
+  v2 = **(_QWORD **)a2;
+  if ( (*(_DWORD *)(v2 + 68) & 0x200000) != 0 )
   {
     WdLogSingleEntry1(2LL, (__int64)a2);
   }
   else
   {
-    if ( (unsigned __int16)(*(_WORD *)(*(_QWORD *)(v3 + 552) + 4LL) - 2) <= 1u )
+    if ( (unsigned __int16)(*(_WORD *)(*(_QWORD *)(v2 + 552) + 4LL) - 2) > 1u && (*((_BYTE *)a2 + 28) & 3) == 2 )
     {
-      WdLogSingleEntry1(1LL, (__int64)a2);
-      v6 = L"Failing preparation due to offered allocation (Alloc: 0x%p)";
+      return 0LL;
     }
-    else
-    {
-      if ( (*((_BYTE *)a2 + 28) & 3) == 2 )
-      {
-        return 0LL;
-      }
-      WdLogSingleEntry1(1LL, (__int64)a2);
-      v6 = L"Failing preparation since allocation has not been fully committed prior to being scheduled. Did user mode for"
-            "get to schedule a sync packet? (Alloc: 0x%p)";
-    }
-    DxgkLogInternalTriageEvent(v4, 0x40000LL, v5, (__int64)v6, (__int64)a2, 0LL, 0LL, 0LL);
+    WdLogSingleEntry1(1LL, (__int64)a2);
+    DxgkLogInternalTriageEvent(v4, 0x40000LL, v5);
   }
   return 3221225473LL;
 }

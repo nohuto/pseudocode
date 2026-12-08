@@ -25,38 +25,33 @@ BOOLEAN __stdcall CcZeroData(
   LONGLONG QuadPart; // rcx
   char v8; // r14
   __int64 v9; // rbx
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
   unsigned __int8 OldIrql; // di
-  PDEVICE_OBJECT RelatedDeviceObject; // rax
-  unsigned int SectorSize; // r12d
-  unsigned int v16; // edi
-  LONGLONG v17; // rax
-  NTSTATUS v18; // ebx
+  unsigned int v11; // edi
+  LONGLONG v12; // rax
+  NTSTATUS v13; // ebx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v22; // eax
-  bool v23; // zf
-  unsigned int v24; // r15d
-  unsigned __int64 v26; // [rsp+48h] [rbp-80h] BYREF
+  int v17; // eax
+  bool v18; // zf
+  unsigned int v19; // r15d
+  unsigned __int64 v21; // [rsp+48h] [rbp-80h] BYREF
   __int64 PartitionFromFileObject; // [rsp+50h] [rbp-78h]
-  NTSTATUS v28; // [rsp+58h] [rbp-70h]
-  int v29; // [rsp+5Ch] [rbp-6Ch]
+  NTSTATUS v23; // [rsp+58h] [rbp-70h]
+  int v24; // [rsp+5Ch] [rbp-6Ch]
   NTSTATUS Status[4]; // [rsp+60h] [rbp-68h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+70h] [rbp-58h] BYREF
-  BOOLEAN v32; // [rsp+D0h] [rbp+8h]
-  LONGLONG v33; // [rsp+D8h] [rbp+10h] BYREF
-  PLARGE_INTEGER v34; // [rsp+E0h] [rbp+18h]
-  BOOLEAN v35; // [rsp+E8h] [rbp+20h]
+  BOOLEAN v27; // [rsp+D0h] [rbp+8h]
+  LONGLONG v28; // [rsp+D8h] [rbp+10h] BYREF
+  PLARGE_INTEGER v29; // [rsp+E0h] [rbp+18h]
+  BOOLEAN v30; // [rsp+E8h] [rbp+20h]
 
-  v35 = Wait;
-  v34 = EndOffset;
+  v30 = Wait;
+  v29 = EndOffset;
   QuadPart = StartOffset->QuadPart;
-  v33 = StartOffset->QuadPart;
-  v26 = 0LL;
-  v32 = 0;
+  v28 = StartOffset->QuadPart;
+  v21 = 0LL;
+  v27 = 0;
   PartitionFromFileObject = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( (FileObject->Flags & 0x10) != 0 || (v8 = 0, !FileObject->PrivateCacheMap) )
@@ -70,7 +65,7 @@ BOOLEAN __stdcall CcZeroData(
   {
     __fastfail(0xEu);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v10, v11, v12);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -82,10 +77,10 @@ BOOLEAN __stdcall CcZeroData(
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v22 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v23 = (v22 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v22;
-      if ( v23 )
+      v17 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v18 = (v17 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v17;
+      if ( v18 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
@@ -97,64 +92,62 @@ BOOLEAN __stdcall CcZeroData(
     && (*(_QWORD *)(**(_QWORD **)(PartitionFromFileObject + 8) + 17216LL) >= 0x800uLL || v9 <= 0x2000)
     || Wait )
   {
-    RelatedDeviceObject = IoGetRelatedDeviceObject(FileObject);
-    SectorSize = RelatedDeviceObject->SectorSize;
-    if ( RelatedDeviceObject->SectorSize )
+    if ( IoGetRelatedDeviceObject(FileObject)->SectorSize )
     {
-      v16 = IoGetRelatedDeviceObject(FileObject)->SectorSize - 1;
+      v11 = IoGetRelatedDeviceObject(FileObject)->SectorSize - 1;
     }
     else
     {
-      v16 = 0;
+      v11 = 0;
     }
     if ( v8 )
     {
-      if ( (v16 & (unsigned int)v33) != 0 )
+      if ( (v11 & (unsigned int)v28) != 0 )
       {
         *(_OWORD *)Status = 0LL;
-        v33 += v16;
-        LODWORD(v33) = v33 & ~v16;
-        v24 = v33 - StartOffset->LowPart;
-        if ( !CcZeroDataInCache((__int64)FileObject, (__int64 *)StartOffset, v24, v35) )
+        v28 += v11;
+        LODWORD(v28) = v28 & ~v11;
+        v19 = v28 - StartOffset->LowPart;
+        if ( !CcZeroDataInCache((__int64)FileObject, (__int64 *)StartOffset, v19, v30) )
         {
           goto LABEL_44;
         }
-        CcFlushCachePriv(FileObject->SectionObjectPointer, (__int64)StartOffset, v24, 0LL, 0, (__int128 *)Status, 0LL);
+        CcFlushCachePriv(FileObject->SectionObjectPointer, (__int64)StartOffset, v19, 0LL, 0, (__int128 *)Status, 0LL);
         if ( Status[0] < 0 )
         {
           RtlRaiseStatus(Status[0]);
         }
       }
 LABEL_16:
-      if ( v33 < v34->QuadPart )
+      if ( v28 < v29->QuadPart )
       {
-        v17 = v16 + v34->QuadPart;
-        v26 = (~v16 | 0xFFFFFFFF00000000uLL) & v17;
-        CcZeroDataOnDisk(FileObject, &v33, &v26, SectorSize);
+        v12 = v11 + v29->QuadPart;
+        v21 = (~v11 | 0xFFFFFFFF00000000uLL) & v12;
+        CcZeroDataOnDisk(FileObject, &v28, &v21);
       }
-      v32 = 1;
+      v27 = 1;
       goto LABEL_44;
     }
     if ( *(_QWORD *)(**(_QWORD **)(PartitionFromFileObject + 8) + 17216LL) < 0x800uLL )
     {
-      if ( v9 > 0x2000 && (v16 & (unsigned int)v33) != 0 )
+      if ( v9 > 0x2000 && (v11 & (unsigned int)v28) != 0 )
       {
-        v29 = (v33 + (unsigned __int64)v16) >> 32;
-        v18 = (v33 + v16) & ~v16;
-        v28 = v18;
+        v24 = (v28 + (unsigned __int64)v11) >> 32;
+        v13 = (v28 + v11) & ~v11;
+        v23 = v13;
 LABEL_24:
-        LODWORD(v9) = v18 - v33;
+        LODWORD(v9) = v13 - v28;
         goto LABEL_13;
       }
       if ( v9 > 0x2000 )
       {
         LODWORD(v9) = 0;
 LABEL_13:
-        if ( (_DWORD)v9 && !CcZeroDataInCache((__int64)FileObject, &v33, v9, Wait) )
+        if ( (_DWORD)v9 && !CcZeroDataInCache((__int64)FileObject, &v28, v9, Wait) )
         {
           goto LABEL_44;
         }
-        v33 += (unsigned int)v9;
+        v28 += (unsigned int)v9;
         goto LABEL_16;
       }
     }
@@ -162,12 +155,12 @@ LABEL_13:
     {
       goto LABEL_13;
     }
-    Status[1] = (v33 + 0x200000 + (unsigned __int64)v16) >> 32;
-    v18 = (v33 + 0x200000 + v16) & ~v16;
-    Status[0] = v18;
+    Status[1] = (v28 + 0x200000 + (unsigned __int64)v11) >> 32;
+    v13 = (v28 + 0x200000 + v11) & ~v11;
+    Status[0] = v13;
     goto LABEL_24;
   }
 LABEL_44:
   CcDereferencePartition(PartitionFromFileObject);
-  return v32;
+  return v27;
 }

@@ -19,7 +19,7 @@ __int64 __fastcall RaidAdapterStopDeviceIrp(__int64 a1, _IRP *a2)
 {
   __int64 v4; // rcx
   int v5; // esi
-  __int64 v6; // r8
+  char v6; // r8
   bool v7; // zf
   __int64 v8; // rcx
   __int64 v9; // rcx

@@ -16,7 +16,7 @@ signed __int64 __fastcall CmpVolumeContextLockShared(__int64 a1)
   signed __int64 result; // rax
 
   v1 = (volatile signed __int64 *)(a1 + 56);
-  v2 = KeAbPreAcquire(a1 + 56, 0LL, 0LL);
+  v2 = KeAbPreAcquire(a1 + 56, 0LL);
   result = _InterlockedCompareExchange64(v1, 17LL, 0LL);
   if ( result )
   {

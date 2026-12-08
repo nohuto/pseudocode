@@ -16,9 +16,8 @@ char __fastcall bond::detail::ParserInheritance<wil::cloud_store_data<Windows::D
         int ***a3)
 {
   char v5; // r11
-  __int64 v6; // r8
-  int **v7; // rcx
-  int *v8; // rax
+  int **v6; // rcx
+  int *v7; // rax
 
   if ( !*((_BYTE *)a3 + 8) )
   {
@@ -40,21 +39,19 @@ char __fastcall bond::detail::ParserInheritance<wil::cloud_store_data<Windows::D
     {
       v5 = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<Windows::Data::DoNotDisturb::BoolWithMetadata>(
              a3,
-             40LL,
-             v6,
-             (__int64)(*a1 + 40));
+             40LL);
     }
   }
-  v7 = *a3;
-  v8 = **a3;
+  v6 = *a3;
+  v7 = **a3;
   if ( *((_BYTE *)a3 + 8) )
   {
-    ++*v8;
+    ++*v7;
   }
   else
   {
-    ++*v8;
-    bond::CompactBinaryWriter<bond::OutputCounter>::LengthEnd((__int64)v7, *v7);
+    ++*v7;
+    bond::CompactBinaryWriter<bond::OutputCounter>::LengthEnd((__int64)v6, *v6);
   }
   return v5;
 }

@@ -155,7 +155,7 @@ LABEL_25:
   }
   if ( v2 < 0 )
   {
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   return (unsigned int)v2;
 }

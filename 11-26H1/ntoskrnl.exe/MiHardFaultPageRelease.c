@@ -35,13 +35,13 @@ _QWORD *__fastcall MiHardFaultPageRelease(__int64 *a1, const __m128i *a2)
   __int64 *v10; // rsi
   unsigned __int64 PteShadow; // rax
   unsigned __int64 TransitionPteValid; // r10
-  __int64 v13; // rdx
+  unsigned __int64 v13; // rdx
   int v14; // ecx
   __int64 v15; // rdx
   __int64 v16; // rbp
   unsigned __int64 v17; // rax
   int v18; // eax
-  unsigned __int64 v19; // [rsp+40h] [rbp+8h] BYREF
+  unsigned __int64 v19; // [rsp+40h] [rbp+8h]
 
   v2 = *a1;
   v4 = (ULONG_PTR)a2;
@@ -140,14 +140,14 @@ LABEL_20:
       v14 = 0;
       if ( (unsigned __int64)v10 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v10 <= 0xFFFFF6FB7DBED7F8uLL )
       {
-        v18 = MiSanitizeShadowPxe(0LL, (__int64)&v19);
+        v18 = MiSanitizeShadowPxe();
         v13 = v19;
         v14 = v18;
       }
       *v10 = v13;
       if ( v14 )
       {
-        MiWritePteShadow((__int64)v10, v13);
+        MiWritePteShadow((__int64)v10);
       }
       result = (_QWORD *)a1[6];
       if ( result )

@@ -22,7 +22,7 @@ void __fastcall ViTargetFreeContiguousMemory(__int64 a1, __int64 a2)
   __int128 v7; // [rsp+20h] [rbp-18h] BYREF
 
   v7 = 0LL;
-  if ( ViTargetUpdateTreeAllowed(a1, a2, a1) )
+  if ( ViTargetUpdateTreeAllowed() )
   {
     VfAvlInitializeLockContext((__int64)&v7, 0);
     v5 = VfAvlLookupTreeNode(ViTargetDriversAvl, (__int64)&v7, v4, (unsigned int)(v3 + 1));

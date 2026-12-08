@@ -7,11 +7,11 @@
  */
 
 __int64 __fastcall EditionHandleRawInput(
-        int a1,
+        unsigned int a1,
         int a2,
         unsigned __int8 a3,
-        __int64 a4,
-        int a5,
+        char a4,
+        unsigned int a5,
         struct _KEYBOARD_INPUT_DATA *a6,
         __int16 a7,
         __int16 a8,
@@ -23,7 +23,7 @@ __int64 __fastcall EditionHandleRawInput(
   __int16 v13; // cx
   __int64 v14; // [rsp+20h] [rbp-30h] BYREF
   int v15; // [rsp+28h] [rbp-28h]
-  _DWORD v16[2]; // [rsp+30h] [rbp-20h] BYREF
+  unsigned int v16[2]; // [rsp+30h] [rbp-20h] BYREF
   __int16 v17; // [rsp+38h] [rbp-18h]
   __int16 v18; // [rsp+3Ah] [rbp-16h]
   int v19; // [rsp+3Ch] [rbp-14h]
@@ -35,7 +35,7 @@ __int64 __fastcall EditionHandleRawInput(
   v18 = 0;
   v16[0] = a1;
   v19 = a2;
-  v20 = (_BYTE)a4 == 0;
+  v20 = a4 == 0;
   v16[1] = a5;
   v17 = a3;
   v14 = 0LL;
@@ -59,6 +59,6 @@ __int64 __fastcall EditionHandleRawInput(
     v10 = (struct _KEYBOARD_INPUT_DATA *)&v14;
     WORD2(v14) = (a9 != 0) | v13;
   }
-  LOBYTE(v11) = (unsigned int)HandleRawInput(a10, v10, (__int64)v16, a4) == 1;
+  LOBYTE(v11) = (unsigned int)HandleRawInput(a10, v10, v16) == 1;
   return v11;
 }

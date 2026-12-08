@@ -61,7 +61,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow:
           a1 + 2);
         *((_BYTE *)v1 + 24) = 0;
         v1[4] = (__int64)(v1 + 3);
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)(v1 + 4)) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }

@@ -31,11 +31,11 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
   __int64 v11; // rax
   int v12; // ecx
   int *v13; // r12
-  __int64 v14; // r9
-  __int64 v15; // r8
-  unsigned int v16; // edx
-  int v17; // eax
-  RTL_SRWLOCK *v18; // rcx
+  unsigned int v14; // r9d
+  int v15; // edx
+  int v16; // eax
+  RTL_SRWLOCK *v17; // rcx
+  int v19; // [rsp+20h] [rbp-50h]
   HRESULT v20; // [rsp+30h] [rbp-40h] BYREF
   HSTRING string; // [rsp+38h] [rbp-38h] BYREF
   RTL_SRWLOCK *v22; // [rsp+40h] [rbp-30h] BYREF
@@ -89,20 +89,17 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
       v13 = v10;
       if ( v7 >= 0 )
       {
-        v14 = *(unsigned int *)(a1 + 100);
-        if ( *v9 + 1 > (unsigned int)v14 )
+        v14 = *(_DWORD *)(a1 + 100);
+        if ( *v9 + 1 > v14 )
         {
-          v15 = (unsigned int)v14 >> 1;
-          v16 = 1;
-          if ( (int)v14 + 1 <= (unsigned int)(v15 + v14) )
+          v15 = 1;
+          if ( v14 + 1 <= (v14 >> 1) + v14 )
           {
-            v16 = (unsigned int)v14 >> 1;
+            v15 = v14 >> 1;
           }
           v7 = Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>>::ResizeStorage(
                  a1,
-                 (unsigned int)v14 + v16,
-                 v15,
-                 v14);
+                 v14 + v15);
           v13 = (int *)(a1 + 96);
           v12 = v7;
         }
@@ -119,10 +116,10 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
               8LL * (*v10 - a2)) )
       {
         *(_QWORD *)(*(_QWORD *)(a1 + 112) + 8LL * a2) = string;
-        v17 = *(_DWORD *)(a1 + 96) + 1;
+        v16 = *(_DWORD *)(a1 + 96) + 1;
         string = 0LL;
         ++*(_DWORD *)(a1 + 144);
-        *v13 = v17;
+        *v13 = v16;
         goto LABEL_21;
       }
       v7 = -2147418113;
@@ -136,24 +133,25 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ 
 LABEL_21:
   if ( v22 )
   {
-    v18 = v22 + 1;
+    v17 = v22 + 1;
     if ( LODWORD(v22->Ptr) == 1 )
     {
-      LODWORD(v18->Ptr) += 0x10000000;
+      LODWORD(v17->Ptr) += 0x10000000;
     }
     else
     {
-      ReleaseSRWLockExclusive(v18);
+      ReleaseSRWLockExclusive(v17);
     }
   }
   if ( v7 >= 0 )
   {
+    v19 = a2;
     v7 = Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,1,1,0>::RaiseEvent(
            (__int64)&v23,
            a1 + 152,
            (a1 + 16) & -(__int64)(a1 != 0),
            1,
-           a2);
+           v19);
   }
 LABEL_27:
   WindowsDeleteString(string);

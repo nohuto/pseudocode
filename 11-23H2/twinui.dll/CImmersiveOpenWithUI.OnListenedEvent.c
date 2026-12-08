@@ -190,8 +190,7 @@ LABEL_5:
             {
               v20 = CSimpleHashTable_DirectUI::Element___CImmersiveOpenWithUI::ElementData___CDefaultHashPolicy_DirectUI::Element____CDefaultKeyCompare_DirectUI::Element____CDefaultResizePolicy_CDefaultRehashPolicy_::s_EnumAdaptor__lambda_ef65a3d10de68b24b046868853482669___(
                       (__int64)&v33,
-                      (__int64 *)(v17 + 8 + 24LL * v19),
-                      v17 + 8 * (3LL * v19 + 2));
+                      (__int64 *)(v17 + 8 + 24LL * v19));
               v17 = *((_QWORD *)this + 50);
               v18 = v20;
             }

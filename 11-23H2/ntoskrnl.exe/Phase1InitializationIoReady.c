@@ -46,8 +46,6 @@ char __fastcall Phase1InitializationIoReady(_RTL_RB_TREE *a1, char a2)
   int v6; // eax
   int inited; // eax
   __int64 v8; // rdx
-  __int64 v9; // rdx
-  __int64 v10; // rdx
   char result; // al
 
   RtlpInitializeNonVolatileFlush();
@@ -81,12 +79,12 @@ char __fastcall Phase1InitializationIoReady(_RTL_RB_TREE *a1, char a2)
   CcInitializeCacheManager(2);
   ObInitSystem(2);
   SaveNodeDistanceInformation();
-  if ( !PoInitSystem(3LL, (__int64)a1) )
+  if ( !PoInitSystem(3, (__int64)a1) )
   {
     KeBugCheck(0xA0u);
   }
   KeInitializeClock(2uLL, (__int64)a1);
-  KeInitSystem(3LL, v9);
+  KeInitSystem(3);
   ExInitTraceLogging();
   ExLogTimeZoneInformation();
   ExInitLicenseData();
@@ -124,7 +122,7 @@ LABEL_26:
     CarReportUnusualShutdown();
   }
   ExQueryBootEntropyInformation(0LL);
-  result = KeInitSystem(4LL, v10);
+  result = KeInitSystem(4);
   if ( !result )
   {
     KeBugCheckEx(0x32u, 0xFFFFFFFFC0000001uLL, 0LL, 2uLL, 0LL);

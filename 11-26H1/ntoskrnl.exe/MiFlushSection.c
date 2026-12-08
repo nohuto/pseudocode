@@ -198,7 +198,7 @@ __int64 MiFlushSection(__int64 a1, __int64 a2, __int64 *a3, __int64 a4, __int64 
           {
             break;
           }
-          MiIncrementSubsectionViewCount((__int64 *)v20, 512LL);
+          MiIncrementSubsectionViewCount((__int64 *)v20, 0);
           if ( v18 == 17 )
           {
             ExReleaseSpinLockExclusiveFromDpcLevel(v16);

@@ -100,7 +100,7 @@ LABEL_11:
     if ( tson::input_archive::search((tson::input_archive *)&v23) )
     {
       LOBYTE(v10) = 23;
-      tson::input_archive::consume_expected_marker(&v23, v10, 2147944029LL);
+      tson::input_archive::consume_expected_marker(&v23, v10);
       v18[0] = 0;
       tson::read_buffer::consume<unsigned char>((__int64)v23, v18);
       if ( v18[0] > 1u )
@@ -139,7 +139,7 @@ LABEL_18:
   v17 = (_BYTE *)*((_QWORD *)v23 + 1);
   if ( (unsigned __int64)v17 < *((_QWORD *)v23 + 2) && (LOBYTE(v16) = 8, *v17 == 8) )
   {
-    tson::input_archive::consume_expected_marker(&v23, v16, 2147944029LL);
+    tson::input_archive::consume_expected_marker(&v23, v16);
   }
   else
   {

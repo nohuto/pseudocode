@@ -110,7 +110,7 @@ __int64 __fastcall HalpIommuCreateDevice(void *a1, void *a2, __int64 *a3, __int3
   v52 = 0;
   v48 = 0;
   v53 = 0;
-  v8 = KeAbPreAcquire((__int64)&HalpIommuDeviceCreatedListPushLock, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&HalpIommuDeviceCreatedListPushLock, 0LL);
   v10 = _interlockedbittestandset64((volatile signed __int32 *)&HalpIommuDeviceCreatedListPushLock, 0LL);
   v11 = v8;
   if ( v10 )

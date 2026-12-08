@@ -53,7 +53,7 @@ __int64 __fastcall PfpDeprioritizeOldPagesInWs(__int64 a1, char a2)
     {
       updated = ObpReferenceObjectByHandleWithTag(
                   *((ULONG_PTR *)&Destination + 1),
-                  0x2000u,
+                  0x2000,
                   (__int64)PsProcessType,
                   a2,
                   'sWfP',

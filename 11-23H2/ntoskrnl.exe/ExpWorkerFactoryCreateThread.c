@@ -23,32 +23,26 @@ __int64 __fastcall ExpWorkerFactoryCreateThread(__int64 a1)
   struct _KTHREAD *CurrentThread; // rax
   unsigned int v5; // r14d
   unsigned int v6; // r15d
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  int v10; // r12d
+  int v7; // r12d
   unsigned __int64 OldIrql; // r14
-  NTSTATUS v12; // eax
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  unsigned __int64 v17; // r14
-  unsigned __int64 v18; // rbx
+  NTSTATUS v9; // eax
+  unsigned __int64 v11; // r14
+  unsigned __int64 v12; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v22; // eax
-  bool v23; // zf
-  unsigned __int8 v24; // al
-  struct _KPRCB *v25; // r9
-  _DWORD *v26; // r8
-  int v27; // eax
-  unsigned __int8 v28; // al
-  struct _KPRCB *v29; // r9
-  _DWORD *v30; // r8
-  int v31; // eax
-  int v32; // [rsp+30h] [rbp-29h]
-  __int64 v33[2]; // [rsp+60h] [rbp+7h] BYREF
+  int v16; // eax
+  bool v17; // zf
+  unsigned __int8 v18; // al
+  struct _KPRCB *v19; // r9
+  _DWORD *v20; // r8
+  int v21; // eax
+  unsigned __int8 v22; // al
+  struct _KPRCB *v23; // r9
+  _DWORD *v24; // r8
+  int v25; // eax
+  int v26; // [rsp+30h] [rbp-29h]
+  __int64 v27[2]; // [rsp+60h] [rbp+7h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+70h] [rbp+17h] BYREF
   HANDLE ThreadHandle; // [rsp+C0h] [rbp+67h] BYREF
 
@@ -58,7 +52,7 @@ __int64 __fastcall ExpWorkerFactoryCreateThread(__int64 a1)
   memset(&LockHandle, 0, sizeof(LockHandle));
   CurrentThread = KeGetCurrentThread();
   v5 = 128;
-  *(_OWORD *)v33 = 0LL;
+  *(_OWORD *)v27 = 0LL;
   --CurrentThread->KernelApcDisable;
   v6 = (v1 & 0x800 | 0x80u) >> 7;
   if ( ExAcquireRundownProtection_0((PEX_RUNDOWN_REF)(a1 + 104)) )
@@ -67,8 +61,8 @@ __int64 __fastcall ExpWorkerFactoryCreateThread(__int64 a1)
     if ( !*(_BYTE *)(*(_QWORD *)(a1 + 16) + 33LL) )
     {
       ++*(_DWORD *)(a1 + 392);
-      v10 = *(_DWORD *)(a1 + 408);
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
+      v7 = *(_DWORD *)(a1 + 408);
+      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -80,55 +74,55 @@ __int64 __fastcall ExpWorkerFactoryCreateThread(__int64 a1)
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v22 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-          v23 = (v22 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v22;
-          if ( v23 )
+          v16 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+          v17 = (v16 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v16;
+          if ( v17 )
           {
             KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
       __writecr8(OldIrql);
-      v12 = RtlpCreateUserThreadEx(
-              *(HANDLE *)(a1 + 40),
-              0LL,
-              v6,
-              0,
-              *(_QWORD *)(a1 + 56),
-              *(_QWORD *)(a1 + 64),
-              v32,
-              *(PUSER_THREAD_START_ROUTINE *)(a1 + 24),
-              *(PVOID *)(a1 + 32),
-              &ThreadHandle,
-              v33);
-      *(_DWORD *)(a1 + 416) = v12;
-      v5 = v12;
-      if ( v12 >= 0 )
+      v9 = RtlpCreateUserThreadEx(
+             *(HANDLE *)(a1 + 40),
+             0LL,
+             v6,
+             0,
+             *(_QWORD *)(a1 + 56),
+             *(_QWORD *)(a1 + 64),
+             v26,
+             *(PUSER_THREAD_START_ROUTINE *)(a1 + 24),
+             *(PVOID *)(a1 + 32),
+             &ThreadHandle,
+             v27);
+      *(_DWORD *)(a1 + 416) = v9;
+      v5 = v9;
+      if ( v9 >= 0 )
       {
-        if ( (v10 & 0x8000) == 0 )
+        if ( (v7 & 0x8000) == 0 )
         {
           KeAcquireInStackQueuedSpinLock(*(PKSPIN_LOCK *)(a1 + 16), &LockHandle);
           *(_DWORD *)(a1 + 408) |= 0x8000u;
-          KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v14, v15, v16);
-          v17 = LockHandle.OldIrql;
+          KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+          v11 = LockHandle.OldIrql;
           if ( (_DWORD)KiIrqlFlags )
           {
-            v24 = KeGetCurrentIrql();
-            if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v24 <= 0xFu && LockHandle.OldIrql <= 0xFu && v24 >= 2u )
+            v18 = KeGetCurrentIrql();
+            if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v18 <= 0xFu && LockHandle.OldIrql <= 0xFu && v18 >= 2u )
             {
-              v25 = KeGetCurrentPrcb();
-              v26 = v25->SchedulerAssist;
-              v27 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-              v23 = (v27 & v26[5]) == 0;
-              v26[5] &= v27;
-              if ( v23 )
+              v19 = KeGetCurrentPrcb();
+              v20 = v19->SchedulerAssist;
+              v21 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+              v17 = (v21 & v20[5]) == 0;
+              v20[5] &= v21;
+              if ( v17 )
               {
-                KiRemoveSystemWorkPriorityKick((__int64)v25);
+                KiRemoveSystemWorkPriorityKick((__int64)v19);
               }
             }
           }
-          __writecr8(v17);
+          __writecr8(v11);
         }
         if ( *(_DWORD *)(a1 + 412) )
         {
@@ -151,25 +145,25 @@ LABEL_11:
       KeAcquireInStackQueuedSpinLock(*(PKSPIN_LOCK *)(a1 + 16), &LockHandle);
       --*(_DWORD *)(a1 + 392);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v7, v8, v9);
-    v18 = LockHandle.OldIrql;
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    v12 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
-      v28 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v28 <= 0xFu && LockHandle.OldIrql <= 0xFu && v28 >= 2u )
+      v22 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v22 <= 0xFu && LockHandle.OldIrql <= 0xFu && v22 >= 2u )
       {
-        v29 = KeGetCurrentPrcb();
-        v30 = v29->SchedulerAssist;
-        v31 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v23 = (v31 & v30[5]) == 0;
-        v30[5] &= v31;
-        if ( v23 )
+        v23 = KeGetCurrentPrcb();
+        v24 = v23->SchedulerAssist;
+        v25 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v17 = (v25 & v24[5]) == 0;
+        v24[5] &= v25;
+        if ( v17 )
         {
-          KiRemoveSystemWorkPriorityKick((__int64)v29);
+          KiRemoveSystemWorkPriorityKick((__int64)v23);
         }
       }
     }
-    __writecr8(v18);
+    __writecr8(v12);
     goto LABEL_11;
   }
 LABEL_12:

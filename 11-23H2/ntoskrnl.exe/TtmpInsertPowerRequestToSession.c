@@ -144,7 +144,7 @@ LABEL_3:
     *(_DWORD *)(v10 + 276) = v16;
     if ( v26 )
     {
-      TtmpPowerRequestHashDeallocator(v26, 0LL);
+      TtmpPowerRequestHashDeallocator(v26);
       v16 = *(_DWORD *)(v10 + 276);
     }
     goto LABEL_27;

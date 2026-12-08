@@ -64,7 +64,7 @@ LABEL_13:
   v10 = (_DWORD *)(a2 + 8);
   v11 = *v5;
   *(_DWORD *)(a2 + 8) = 0;
-  TokenData = (const void *)GetTokenData(v11, a2, *(unsigned int *)(v6 + 12));
+  TokenData = (const void *)GetTokenData(v11);
   memmove(v10, TokenData, v13);
   TcglibEalLogCommand(*a1, "ParseSyncSessionData", *v10, 0, 0LL, 0LL);
   return v3;

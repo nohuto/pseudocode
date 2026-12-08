@@ -269,7 +269,7 @@ LABEL_55:
   }
   if ( v4 )
   {
-    MmReleaseDumpHibernateResources(v4, 0x13000uLL);
+    MmReleaseDumpHibernateResources(v4, 77824LL);
   }
   if ( v5 )
   {

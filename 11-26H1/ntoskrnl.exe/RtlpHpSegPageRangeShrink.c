@@ -134,8 +134,7 @@ __int64 __fastcall RtlpHpSegPageRangeShrink(__int64 a1, __int64 a2, int a3)
       v18 = RtlpHpSegPageRangeComputeLargePageCost(
               (_QWORD *)v6,
               (*(_QWORD *)v6 & v14) + ((unsigned int)((v14 - (*(_QWORD *)v6 & v14)) >> 5) << *(_BYTE *)(v6 + 8)),
-              *(unsigned __int8 *)(v14 + 31) << *(_BYTE *)(v6 + 8),
-              *(_QWORD *)v6 & v14);
+              *(unsigned __int8 *)(v14 + 31) << *(_BYTE *)(v6 + 8));
     }
     else
     {

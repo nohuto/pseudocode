@@ -17,7 +17,7 @@ struct _KTHREAD *PopAcquireAwaymodeLock()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v1 = KeAbPreAcquire((__int64)&PopAwaymodeLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&PopAwaymodeLock, 0LL);
   v2 = v1;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&PopAwaymodeLock, 0LL) )
   {

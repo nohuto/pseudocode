@@ -6,29 +6,26 @@
  *     <none>
  */
 
-__int64 __fastcall InitializeWinArrangeGlobal(int a1, int a2, __int64 a3)
+__int64 __fastcall InitializeWinArrangeGlobal(__int64 a1, __int64 a2)
 {
-  int v3; // edx
-  _OWORD *v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // rbx
-  int v7; // edx
-  int v8; // ecx
-  __int64 v9; // r8
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
+  __int64 v2; // rdx
+  _OWORD *v3; // rcx
+  __int64 v4; // rbx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
 
-  if ( !*(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 64568) )
+  if ( !*(_QWORD *)(W32GetUserSessionState(a1, a2) + 64568) )
   {
-    v6 = Win32AllocPoolZInit(32LL, 1769239637LL);
-    *(_QWORD *)(W32GetUserSessionState(v8, v7, v9) + 64568) = v6;
-    if ( *(_QWORD *)(W32GetUserSessionState(v11, v10, v12) + 64568) )
+    v4 = Win32AllocPoolZInit(32LL, 1769239637LL);
+    *(_QWORD *)(W32GetUserSessionState(v6, v5) + 64568) = v4;
+    if ( *(_QWORD *)(W32GetUserSessionState(v8, v7) + 64568) )
     {
-      v4 = *(_OWORD **)(W32GetUserSessionState((_DWORD)v4, v3, v5) + 64568);
-      *v4 = xmmword_14036B988;
-      v4[1] = xmmword_14036B998;
+      v3 = *(_OWORD **)(W32GetUserSessionState(v3, v2) + 64568);
+      *v3 = xmmword_14036B988;
+      v3[1] = xmmword_14036B998;
     }
   }
-  return *(_QWORD *)(W32GetUserSessionState((_DWORD)v4, v3, v5) + 64568) == 0LL ? 0xC0000017 : 0;
+  return *(_QWORD *)(W32GetUserSessionState(v3, v2) + 64568) == 0LL ? 0xC0000017 : 0;
 }

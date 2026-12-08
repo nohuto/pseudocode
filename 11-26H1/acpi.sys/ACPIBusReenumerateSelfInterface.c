@@ -20,7 +20,7 @@ __int64 __fastcall ACPIBusReenumerateSelfInterface(__int64 a1, __int64 a2)
   {
     return 3221225659LL;
   }
-  if ( !ACPIInitReferenceDeviceExtension(a1, a2, *(_QWORD *)(a2 + 24)) )
+  if ( !ACPIInitReferenceDeviceExtension(a1) )
   {
     return 3221225701LL;
   }

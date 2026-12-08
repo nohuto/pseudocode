@@ -16,7 +16,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::implementa
   bool v5; // al
   __int64 v6; // r10
 
-  if ( winrt::operator==(a2, &winrt::impl::guid_v<IInspectable>, a1) )
+  if ( winrt::operator==(a2, &winrt::impl::guid_v<IInspectable>) )
   {
     result = v2 - 8;
     if ( v2 == 16 )

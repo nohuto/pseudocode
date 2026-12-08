@@ -12,34 +12,30 @@
 
 __int64 __fastcall DomainSharedRecursive<>::DomainExclusiveRecursive<>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>(
         __int64 a1,
-        int a2,
-        __int64 a3)
+        __int64 a2)
 {
   __int64 UserSessionState; // rax
-  __int64 v5; // rdi
-  int v6; // edx
-  int v7; // ecx
-  __int64 v8; // r8
-  __int64 v9; // rbx
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
-  int v13; // edx
-  int v14; // ecx
-  __int64 v15; // r8
+  __int64 v4; // rdi
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rbx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  v5 = 0LL;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v4 = 0LL;
   *(_BYTE *)(a1 + 8) = 0;
   *(_QWORD *)a1 = UserSessionState + 43528;
   *(_OWORD *)(a1 + 16) = 0LL;
   *(_BYTE *)(a1 + 32) = 0;
-  v9 = W32GetUserSessionState(v7, v6, v8);
-  if ( v9 != W32GetUserSessionState(v11, v10, v12) - 24 )
+  v7 = W32GetUserSessionState(v6, v5);
+  if ( v7 != W32GetUserSessionState(v9, v8) - 24 )
   {
-    v5 = W32GetUserSessionState(v14, v13, v15) + 43648;
+    v4 = W32GetUserSessionState(v11, v10) + 43648;
   }
-  *(_QWORD *)(a1 + 16) = v5;
+  *(_QWORD *)(a1 + 16) = v4;
   DomainSharedRecursive<>::DomainExclusiveRecursive<>::ObjectLockRecursive<SGLOCKgHidCountersLock<tagObjLock>>::lock(a1);
   return a1;
 }

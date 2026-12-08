@@ -14,10 +14,7 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
   __int64 result; // rax
   __int64 v3; // rcx
 
-  result = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_digits(
-             a1,
-             16LL,
-             a2);
+  result = std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_digits(a1, 16, a2);
   if ( (_DWORD)result )
   {
     std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v3, 2u);

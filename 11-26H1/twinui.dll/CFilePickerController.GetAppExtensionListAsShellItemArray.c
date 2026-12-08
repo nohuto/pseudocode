@@ -77,7 +77,7 @@ LABEL_28:
   }
   v22 = 0LL;
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
-  v8 = CExtensionList::CreateInstance(this[36], 0LL, &GUID_d4a2dedc_093c_4f38_8499_10818ff121e2, (char **)&v22);
+  v8 = CExtensionList::CreateInstance(this[36], 0LL, &GUID_d4a2dedc_093c_4f38_8499_10818ff121e2, &v22);
   v6 = v8;
   if ( v8 >= 0 )
   {

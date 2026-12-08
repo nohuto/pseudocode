@@ -130,7 +130,7 @@ __int64 __fastcall MiInitializePartialVad(volatile signed __int64 *P, __int64 a2
       || !MiResidentPagesForSpan(
             (*((unsigned int *)P + 6) | ((unsigned __int64)*((unsigned __int8 *)P + 32) << 32)) << 12,
             ((*((unsigned int *)P + 7) | ((unsigned __int64)*((unsigned __int8 *)P + 33) << 32)) << 12) | 0xFFF,
-            0LL)
+            0)
       || (ProcessPartition = (void *)MiGetProcessPartition((__int64)KeGetCurrentThread()->ApcState.Process),
           (unsigned int)MiChargeResident(ProcessPartition, v22, 128LL)) )
     {

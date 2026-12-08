@@ -87,7 +87,7 @@ __int64 __fastcall MiChargeSegmentCommit(__int64 *a1, __int64 *a2, __int64 a3)
   }
   v13 = 0LL;
   v14 = v32;
-  SubsectionCrossPartitionReferences = MiGetSubsectionCrossPartitionReferences((_DWORD *)v3, (__int64)v11, 0LL);
+  SubsectionCrossPartitionReferences = MiGetSubsectionCrossPartitionReferences((_DWORD *)v3);
   while ( 1 )
   {
     v18 = v13 + 1;

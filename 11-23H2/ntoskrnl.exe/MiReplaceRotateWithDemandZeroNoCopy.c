@@ -85,7 +85,7 @@ LABEL_7:
       {
         IsProbeActive = MiIsProbeActive(v9, 1LL, 3);
       }
-      if ( (unsigned int)MiUnmapFrameBuffer((__int64 *)v9, v21, IsProbeActive, &v23) )
+      if ( (unsigned int)MiUnmapFrameBuffer((unsigned __int64 *)v9, v21, IsProbeActive, &v23) )
       {
         IsProbeActive = 1;
       }

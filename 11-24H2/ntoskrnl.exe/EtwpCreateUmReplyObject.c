@@ -64,7 +64,7 @@ __int64 __fastcall EtwpCreateUmReplyObject(ULONG_PTR BugCheckParameter2, __int64
       *((_QWORD *)v9 + 6) = v7;
       EtwpReferenceGuidEntry(BugCheckParameter2);
       *((_QWORD *)v9 + 4) = BugCheckParameter2;
-      v10 = KeAbPreAcquire((__int64)&EtwpReplyListLock, 0LL, 0LL);
+      v10 = KeAbPreAcquire((__int64)&EtwpReplyListLock, 0LL);
       v11 = _interlockedbittestandset64((volatile signed __int32 *)&EtwpReplyListLock, 0LL);
       v12 = v10;
       if ( v11 )

@@ -26,7 +26,7 @@ _QWORD *__fastcall AlpcpReferenceMessageByWaitingThreadPort(__int64 a1, __int64 
   __int64 *v13; // rsi
 
   v2 = (signed __int64 *)(a2 + 352);
-  v5 = KeAbPreAcquire(a2 + 352, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a2 + 352, 0LL);
   if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v2, 0, v5, (__int64)v2);
@@ -41,7 +41,7 @@ _QWORD *__fastcall AlpcpReferenceMessageByWaitingThreadPort(__int64 a1, __int64 
     goto LABEL_30;
   }
   v6 = (volatile signed __int64 *)(a2 + 136);
-  v7 = KeAbPreAcquire(a2 + 136, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a2 + 136, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 136), 0LL) )
   {
@@ -64,7 +64,7 @@ _QWORD *__fastcall AlpcpReferenceMessageByWaitingThreadPort(__int64 a1, __int64 
   KeAbPostRelease(a2 + 136);
   if ( !v9 )
   {
-    v10 = KeAbPreAcquire(a2 + 176, 0LL, 0LL);
+    v10 = KeAbPreAcquire(a2 + 176, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 176), 0LL) )
     {
@@ -83,7 +83,7 @@ _QWORD *__fastcall AlpcpReferenceMessageByWaitingThreadPort(__int64 a1, __int64 
     if ( !v9 )
     {
       v6 = (volatile signed __int64 *)(a2 + 200);
-      v12 = KeAbPreAcquire(a2 + 200, 0LL, 0LL);
+      v12 = KeAbPreAcquire(a2 + 200, 0LL);
       v13 = v12;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 200), 0LL) )
       {

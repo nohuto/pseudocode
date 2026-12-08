@@ -111,7 +111,7 @@ LABEL_19:
           *a3 = v23;
           if ( v22 )
           {
-            MiWritePteShadow((__int64)a3, v23);
+            MiWritePteShadow((__int64)a3);
           }
           v3 = a1;
           goto LABEL_5;

@@ -34,15 +34,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   _DWORD *v7; // rcx
   __int64 v8; // r8
   _DWORD *v9; // r11
-  __int64 v10; // rsi
   int CanCastTo; // ebx
-  _DWORD *v12; // r11
-  _DWORD *v13; // rcx
-  __int64 v14; // r8
-  _DWORD *v15; // r11
+  _DWORD *v11; // r11
+  _DWORD *v12; // rcx
+  __int64 v13; // r8
+  _DWORD *v14; // r11
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a1)
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     || InlineIsEqualGUID(v4, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     *a3 = v5;
@@ -53,7 +52,6 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   {
     goto LABEL_12;
   }
-  v10 = v8 + 8;
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                 v8 + 8,
                 v9,
@@ -62,23 +60,23 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   {
     goto LABEL_8;
   }
-  if ( InlineIsEqualGUID(v12, &GUID_00000038_0000_0000_c000_000000000046, v10 + 104) )
+  if ( InlineIsEqualGUID(v11, &GUID_00000038_0000_0000_c000_000000000046) )
   {
 LABEL_12:
     *a3 = v8;
     CanCastTo = 0;
     goto LABEL_10;
   }
-  if ( InlineIsEqualGUID(v13, &GUID_faacf24c_7de0_4ea3_9d2a_0dcc7475e219, v8 + 8) )
+  if ( InlineIsEqualGUID(v12, &GUID_faacf24c_7de0_4ea3_9d2a_0dcc7475e219) )
   {
-    *a3 = v14;
+    *a3 = v13;
     CanCastTo = 0;
   }
   else
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IPrivilegedOperationsConsumer,IApplicationFrameEventHandler,IImmersiveLayoutChanges,IImmersiveSessionIdleNotification,Windows::Shell::ModalExperienceHelpers::IDesktopModalExperiencePreparation,Windows::Shell::ModalExperienceHelpers::IDependentExperienceHandler,IHolographicViewTransitionNotification,IImmersiveShellHookNotification,Microsoft::WRL::FtmBase>::CanCastTo(
-                  v14 + 8,
-                  v15,
+                  v13 + 8,
+                  v14,
                   a3);
   }
 LABEL_8:

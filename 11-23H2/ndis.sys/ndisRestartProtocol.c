@@ -29,13 +29,10 @@ void __fastcall ndisRestartProtocol(
   Rtl::KString *value; // rdx
   __int64 v12; // r8
   int v13; // r15d
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  __int64 v17; // r8
+  __int64 v14; // r8
   int MessageGuid; // [rsp+20h] [rbp-48h]
-  char v19[8]; // [rsp+28h] [rbp-40h]
-  __int64 v20; // [rsp+78h] [rbp+10h]
+  char v16[8]; // [rsp+28h] [rbp-40h]
+  __int64 v17; // [rsp+78h] [rbp+10h]
 
   v3 = 0LL;
   RunningDriver = a2->BindDriver._p->_t.RunningDriver;
@@ -46,7 +43,7 @@ void __fastcall ndisRestartProtocol(
   if ( RunningDriver->MajorNdisVersion >= 6u )
   {
     m_numElements = a2->BindState.m_bindContext.m_numElements;
-    v20 = m_numElements;
+    v17 = m_numElements;
     while ( v3 != m_numElements )
     {
       if ( v3 >= a2->BindState.m_bindContext.m_numElements )
@@ -79,7 +76,7 @@ void __fastcall ndisRestartProtocol(
           a2->BindState.Miniport,
           v9);
       }
-      m_numElements = v20;
+      m_numElements = v17;
       ++v3;
     }
     p_m_lock = &a1->BindEngine.m_lock;
@@ -119,20 +116,20 @@ LABEL_14:
   }
   KeEnterCriticalRegion();
   ExAcquirePushLockExclusiveEx((PULONG_PTR)&a1->BindEngine.m_lock, 0);
-  Rtl::KArray<void *,1>::resize(&a2->BindState.m_bindContext.m_bufferSize, v14, v15, v16);
+  Rtl::KArray<void *,1>::resize(&a2->BindState.m_bindContext.m_bufferSize);
   a2->BindState.m_LastErrorCode = v13;
   if ( Ndis::BindState::SetBinding(&a2->BindState, BindingDisabled, Reason_LastBindAttemptFailed)
     && (unsigned __int8)byte_1C00F5443 >= 4u
     && *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    *(_DWORD *)v19 = v13;
+    *(_DWORD *)v16 = v13;
     WPP_RECORDER_SF_LZq(
       WPP_GLOBAL_Control->AutoLogContext,
       (__int64)a2->BindDriver._p->_t.Name.__ptr_.__value_,
-      v17,
+      v14,
       0x18u,
       (LPGUID)&WPP_a3a0dfe1e6d739a64d48f097d248e118_Traceguids,
-      *(_QWORD *)v19,
+      *(_QWORD *)v16,
       a2->BindDriver._p->_t.Name.__ptr_.__value_,
       a2->BindState.Miniport);
   }

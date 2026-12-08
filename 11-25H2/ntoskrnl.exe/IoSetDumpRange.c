@@ -103,7 +103,7 @@ LABEL_17:
   v23 = 1;
   while ( a3 )
   {
-    if ( MmIsAddressValidEx((__int64)v7, 0LL) )
+    if ( MmIsAddressValidEx((__int64)v7) )
     {
       v24 = MmGetPhysicalAddress(v7);
       v25 = IopAddPageToPageMap(

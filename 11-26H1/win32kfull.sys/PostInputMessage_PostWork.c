@@ -21,32 +21,30 @@ void __fastcall PostInputMessage_PostWork(
   unsigned int *v10; // rdi
   __int64 v11; // rdx
   __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
   __int64 UserSessionState; // rax
-  __int64 v16; // rcx
-  int v17; // eax
-  __int64 v18; // rax
-  __int64 v19; // rax
-  _SLIST_HEADER *v20; // rcx
-  char v21; // bp
-  _QWORD *v22; // rdi
-  __int64 v23; // rax
+  __int64 v14; // rcx
+  int v15; // eax
+  __int64 v16; // rax
+  __int64 v17; // rax
+  _SLIST_HEADER *v18; // rcx
+  char v19; // bp
+  _QWORD *v20; // rdi
+  __int64 v21; // rax
+  unsigned int v22; // ebx
+  unsigned int v23; // ebx
   unsigned int v24; // ebx
   unsigned int v25; // ebx
   unsigned int v26; // ebx
   unsigned int v27; // ebx
   unsigned int v28; // ebx
   unsigned int v29; // ebx
-  unsigned int v30; // ebx
-  unsigned int v31; // ebx
-  _KEVENT *v32; // rcx
-  __int64 v33; // rax
+  _KEVENT *v30; // rcx
+  __int64 v31; // rax
 
   v10 = (unsigned int *)((char *)a5 + 100);
   if ( IsPointerInputMessageWithState(a3) )
   {
-    UserSessionState = W32GetUserSessionState(v12, v11, v13, v14);
+    UserSessionState = W32GetUserSessionState(v12, v11);
     CTouchProcessor::MarkPointerMessageGenerated(
       *(_QWORD *)(UserSessionState + 3248),
       a3,
@@ -56,22 +54,22 @@ void __fastcall PostInputMessage_PostWork(
   }
   if ( (unsigned int)IsMiPMouseMessage(a3) )
   {
-    v16 = *((_QWORD *)a6 + 1);
-    if ( v16 )
+    v14 = *((_QWORD *)a6 + 1);
+    if ( v14 )
     {
-      if ( (unsigned int)IsGenuineMouseInput(v16) )
+      if ( (unsigned int)IsGenuineMouseInput(v14) )
       {
         *v10 |= 0x400u;
         if ( a2 )
         {
-          v17 = InputTransform::OnInput(a2, *((struct tagWND **)a5 + 19));
-          *v10 = (v17 << 12) ^ (*v10 ^ (v17 << 12)) & 0xFFFFEFFF;
+          v15 = InputTransform::OnInput(a2, *((struct tagWND **)a5 + 19));
+          *v10 = (v15 << 12) ^ (*v10 ^ (v15 << 12)) & 0xFFFFEFFF;
         }
       }
     }
   }
-  v18 = *((_QWORD *)a6 + 1);
-  if ( v18 && *(_DWORD *)(v18 + 4) == 2 )
+  v16 = *((_QWORD *)a6 + 1);
+  if ( v16 && *(_DWORD *)(v16 + 4) == 2 )
   {
     if ( a3 != 255 )
     {
@@ -82,40 +80,50 @@ void __fastcall PostInputMessage_PostWork(
   if ( a3 == 255 )
   {
 LABEL_11:
-    v19 = HMValidateHandleNoSecure(a4, 18);
-    v20 = *(_SLIST_HEADER **)(v19 + 16);
-    *(_DWORD *)(v19 + 48) &= ~1u;
-    ExpInterlockedPushEntrySList(v20 + 72, (PSLIST_ENTRY)(v19 + 32));
+    v17 = HMValidateHandleNoSecure(a4, 18);
+    v18 = *(_SLIST_HEADER **)(v17 + 16);
+    *(_DWORD *)(v17 + 48) &= ~1u;
+    ExpInterlockedPushEntrySList(v18 + 72, (PSLIST_ENTRY)(v17 + 32));
     return;
   }
   if ( tagQ::AreMultipleThreadsAttached(this) )
   {
-    v21 = 0;
-    if ( a2 && (v22 = (_QWORD *)*((_QWORD *)a2 + 2), a2 == (struct tagWND *)v22[205]) )
+    v19 = 0;
+    if ( a2 && (v20 = (_QWORD *)*((_QWORD *)a2 + 2), a2 == (struct tagWND *)v20[205]) )
     {
-      v21 = 1;
+      v19 = 1;
     }
     else
     {
-      v23 = *((_QWORD *)this + 18);
-      if ( !v23 )
+      v21 = *((_QWORD *)this + 18);
+      if ( !v21 )
       {
         return;
       }
-      v22 = *(_QWORD **)(v23 + 16);
-      if ( v23 != v22[205] )
+      v20 = *(_QWORD **)(v21 + 16);
+      if ( v21 != v20[205] )
       {
         return;
       }
     }
-    if ( v22 && !(unsigned int)IsAdaptiveQueueDetachExempted((__int64)v22) )
+    if ( v20 && !(unsigned int)IsAdaptiveQueueDetachExempted((__int64)v20) )
     {
-      v24 = a3 - 260;
+      v22 = a3 - 260;
+      if ( !v22 )
+      {
+        goto LABEL_37;
+      }
+      v23 = v22 - 253;
+      if ( !v23 )
+      {
+        goto LABEL_37;
+      }
+      v24 = v23 - 3;
       if ( !v24 )
       {
         goto LABEL_37;
       }
-      v25 = v24 - 253;
+      v25 = v24 - 3;
       if ( !v25 )
       {
         goto LABEL_37;
@@ -125,7 +133,7 @@ LABEL_11:
       {
         goto LABEL_37;
       }
-      v27 = v26 - 3;
+      v27 = v26 - 1;
       if ( !v27 )
       {
         goto LABEL_37;
@@ -135,39 +143,29 @@ LABEL_11:
       {
         goto LABEL_37;
       }
-      v29 = v28 - 1;
-      if ( !v29 )
+      v29 = v28 - 55;
+      if ( v29 )
       {
-        goto LABEL_37;
-      }
-      v30 = v29 - 3;
-      if ( !v30 )
-      {
-        goto LABEL_37;
-      }
-      v31 = v30 - 55;
-      if ( v31 )
-      {
-        if ( v31 != 1 )
+        if ( v29 != 1 )
         {
           return;
         }
         goto LABEL_37;
       }
-      if ( v21 )
+      if ( v19 )
       {
-        v32 = *(_KEVENT **)(*((_QWORD *)a2 + 2) + 1632LL);
+        v30 = *(_KEVENT **)(*((_QWORD *)a2 + 2) + 1632LL);
 LABEL_34:
-        KeSetEvent(v32, 1, 0);
+        KeSetEvent(v30, 1, 0);
         return;
       }
-      v33 = v22[88];
-      if ( v33 )
+      v31 = v20[88];
+      if ( v31 )
       {
-        if ( (*(_DWORD *)(v33 + 200) & 0x8000) != 0 )
+        if ( (*(_DWORD *)(v31 + 200) & 0x8000) != 0 )
         {
 LABEL_37:
-          v32 = (_KEVENT *)v22[204];
+          v30 = (_KEVENT *)v20[204];
           goto LABEL_34;
         }
       }

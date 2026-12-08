@@ -18,7 +18,7 @@ __int64 PopDeepSleepEvaluateCallback()
   KIRQL i; // al
   __int64 v1; // rcx
   KIRQL v2; // bl
-  _BOOL8 v3; // r9
+  BOOL v3; // r9d
   bool v4; // di
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
@@ -49,7 +49,7 @@ __int64 PopDeepSleepEvaluateCallback()
     }
     else
     {
-      PopDiagTraceIdleResiliencyStart(v1, v3 + 2, 0x1E / KeMaximumIncrement + 1, v3);
+      PopDiagTraceIdleResiliencyStart(v1, v3 + 2, 0x1E / KeMaximumIncrement + 1);
     }
     PopDeepSleepIsEngaged = v4;
     KxReleaseSpinLock((volatile signed __int64 *)&PopDeepSleepDisengageReasonLock);

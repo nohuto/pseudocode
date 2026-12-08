@@ -125,140 +125,134 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   PIMAGE_NT_HEADERS v16; // r14
   __int64 v17; // rcx
   _QWORD *v19; // rax
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  char v23; // al
-  int v24; // eax
+  int v20; // eax
+  char v21; // al
+  int v22; // eax
   int WowTebOffset; // ecx
-  int v26; // ecx
-  NTSTATUS v27; // eax
-  __int64 v28; // rcx
-  PRTL_USER_PROCESS_PARAMETERS v29; // r13
+  int inited; // ecx
+  NTSTATUS v25; // eax
+  __int64 v26; // rcx
+  PRTL_USER_PROCESS_PARAMETERS v27; // r13
   _DWORD *Config; // r15
-  int v31; // eax
+  int v29; // eax
+  char v30; // al
+  _QWORD *v31; // r8
   char v32; // al
-  _QWORD *v33; // r8
-  char v34; // al
-  unsigned int v35; // eax
-  int v36; // ecx
-  unsigned __int64 v37; // r14
-  HANDLE v38; // rax
-  void *v39; // r15
-  __int64 v40; // rcx
+  unsigned int v33; // eax
+  int v34; // ecx
+  unsigned __int64 v35; // r14
+  HANDLE v36; // rax
+  void *v37; // r15
+  __int64 v38; // rcx
   unsigned int DefaultThreadpoolCpuSetMaskCount; // edx
   int DefaultThreadpoolThreadMaximum; // r14d
-  NTSTATUS inited; // eax
-  __int64 v44; // r13
-  bool v45; // r12
+  __int64 v41; // r13
+  bool v42; // r12
   const WCHAR *NtSystemRoot; // rax
-  unsigned __int16 v47; // r14
+  unsigned __int16 v44; // r14
   wchar_t *Heap; // rax
-  __int64 v49; // rcx
-  SIZE_T v50; // r14
-  __int64 v51; // rdx
-  NTSTATUS v52; // eax
-  NTSTATUS v53; // eax
-  wchar_t *v54; // r12
-  __m128i v55; // xmm0
-  wchar_t *v56; // xmm0_8
-  wchar_t *v57; // r14
-  PWSTR v58; // rax
-  unsigned __int64 v59; // r14
-  __int64 v60; // rdx
-  SIZE_T v61; // r15
-  __int64 v62; // rdx
-  __int64 v63; // r8
-  unsigned __int64 v64; // rdx
-  _WORD *v65; // rax
-  _WORD *v66; // r9
-  __int16 v67; // dx
-  __int64 v68; // rax
-  void *v69; // rcx
-  _QWORD *v70; // rax
-  __int64 v71; // rcx
-  _QWORD *v72; // rcx
-  int v73; // eax
+  SIZE_T v46; // r14
+  __int64 v47; // rdx
+  NTSTATUS v48; // eax
+  NTSTATUS v49; // eax
+  wchar_t *v50; // r12
+  __m128i v51; // xmm0
+  wchar_t *v52; // xmm0_8
+  wchar_t *v53; // r14
+  PWSTR v54; // rax
+  unsigned __int64 v55; // r14
+  __int64 v56; // rdx
+  SIZE_T v57; // r15
+  __int64 v58; // rdx
+  __int64 v59; // r8
+  unsigned __int64 v60; // rdx
+  _WORD *v61; // rax
+  _WORD *v62; // r9
+  __int16 v63; // dx
+  __int64 v64; // rax
+  void *v65; // rcx
+  _QWORD *v66; // rax
+  __int64 v67; // rcx
+  _QWORD *v68; // rcx
+  int v69; // eax
   char *ModuleEntry; // rax
-  __int64 v75; // rcx
-  __int64 v76; // rdx
-  __int64 v77; // rcx
+  __int64 v71; // rcx
+  __int64 v72; // rdx
+  __int64 v73; // rcx
+  int v74; // eax
+  char v75; // dl
+  int v76; // eax
+  PIMAGE_NT_HEADERS v77; // r13
   int v78; // eax
-  char v79; // dl
-  int v80; // eax
-  PIMAGE_NT_HEADERS v81; // r13
-  int v82; // eax
-  char *v83; // rax
-  __int64 v84; // r14
-  __int64 v85; // r15
-  char v86; // r15
-  int v87; // eax
-  int v88; // eax
-  int v89; // eax
-  NTSTATUS v90; // eax
+  char *v79; // rax
+  __int64 v80; // r14
+  __int64 v81; // r15
+  char v82; // r15
+  int v83; // eax
+  int v84; // eax
+  int v85; // eax
+  NTSTATUS v86; // eax
   NTSTATUS ProcedureAddressForCaller; // eax
-  int v92; // eax
   int LoadedDll; // eax
-  PVOID v94; // rcx
-  NTSTATUS v95; // eax
-  __int64 v96; // rcx
+  PVOID v89; // rcx
+  NTSTATUS v90; // eax
+  unsigned int v91; // eax
+  NTSTATUS v92; // eax
+  int v93; // eax
+  __int64 v94; // r14
+  char v95; // al
+  __int64 v96; // rax
   unsigned int v97; // eax
-  NTSTATUS v98; // eax
-  int v99; // eax
-  __int64 v100; // r14
-  char v101; // al
-  __int64 v102; // rax
-  unsigned int v103; // eax
-  int v104; // ecx
+  int v98; // ecx
   int PatchImage; // eax
-  __int64 v106; // rcx
-  void (*v107)(void); // rax
+  __int64 v100; // rcx
+  void (*v101)(void); // rax
   PVOID CallerAddress; // [rsp+28h] [rbp-3A0h]
   PVOID CallerAddressa; // [rsp+28h] [rbp-3A0h]
   int *CallerAddressb; // [rsp+28h] [rbp-3A0h]
   PVOID CallerAddressc; // [rsp+28h] [rbp-3A0h]
-  __int64 v112; // [rsp+30h] [rbp-398h]
-  __int64 v113; // [rsp+30h] [rbp-398h]
-  __int64 v114; // [rsp+38h] [rbp-390h]
-  unsigned int v115; // [rsp+50h] [rbp-378h] BYREF
-  char v116; // [rsp+54h] [rbp-374h] BYREF
-  _BYTE v117[3]; // [rsp+55h] [rbp-373h] BYREF
-  int v118; // [rsp+58h] [rbp-370h]
+  __int64 v106; // [rsp+30h] [rbp-398h]
+  __int64 v107; // [rsp+30h] [rbp-398h]
+  __int64 v108; // [rsp+38h] [rbp-390h]
+  unsigned int v109; // [rsp+50h] [rbp-378h] BYREF
+  char v110; // [rsp+54h] [rbp-374h] BYREF
+  _BYTE v111[3]; // [rsp+55h] [rbp-373h] BYREF
+  int v112; // [rsp+58h] [rbp-370h]
   PVOID DllHandle; // [rsp+60h] [rbp-368h] BYREF
   _QWORD *ProcessInformation; // [rsp+68h] [rbp-360h] BYREF
-  _UNICODE_STRING v121; // [rsp+70h] [rbp-358h] BYREF
-  int v122; // [rsp+80h] [rbp-348h] BYREF
-  int v123; // [rsp+84h] [rbp-344h] BYREF
-  int v124; // [rsp+88h] [rbp-340h]
-  HANDLE v125; // [rsp+90h] [rbp-338h] BYREF
+  _UNICODE_STRING v115; // [rsp+70h] [rbp-358h] BYREF
+  int v116; // [rsp+80h] [rbp-348h] BYREF
+  int v117; // [rsp+84h] [rbp-344h] BYREF
+  int v118; // [rsp+88h] [rbp-340h]
+  HANDLE v119; // [rsp+90h] [rbp-338h] BYREF
   _UNICODE_STRING UnicodeString; // [rsp+A0h] [rbp-328h] BYREF
   _UNICODE_STRING Destination; // [rsp+B0h] [rbp-318h] BYREF
-  UNICODE_STRING v128; // [rsp+C0h] [rbp-308h] BYREF
+  UNICODE_STRING v122; // [rsp+C0h] [rbp-308h] BYREF
   HANDLE Handle; // [rsp+D0h] [rbp-2F8h] BYREF
   __m128i ImagePathName; // [rsp+E0h] [rbp-2E8h] BYREF
   ULONG ReturnedLength; // [rsp+F0h] [rbp-2D8h] BYREF
-  __int64 v132; // [rsp+F8h] [rbp-2D0h] BYREF
+  __int64 v126; // [rsp+F8h] [rbp-2D0h] BYREF
   PIMAGE_NT_HEADERS OutHeaders; // [rsp+100h] [rbp-2C8h] BYREF
-  struct _TEB *v134; // [rsp+108h] [rbp-2C0h]
-  __int64 v135; // [rsp+110h] [rbp-2B8h]
+  struct _TEB *v128; // [rsp+108h] [rbp-2C0h]
+  __int64 v129; // [rsp+110h] [rbp-2B8h]
   _UNICODE_STRING DestinationString; // [rsp+120h] [rbp-2A8h] BYREF
-  __m128i v137; // [rsp+130h] [rbp-298h] BYREF
-  __int64 v138; // [rsp+140h] [rbp-288h]
-  __int64 v139; // [rsp+148h] [rbp-280h]
-  __int64 v140; // [rsp+150h] [rbp-278h] BYREF
+  __m128i v131; // [rsp+130h] [rbp-298h] BYREF
+  __int64 v132; // [rsp+140h] [rbp-288h]
+  __int64 v133; // [rsp+148h] [rbp-280h]
+  __int64 v134; // [rsp+150h] [rbp-278h] BYREF
   HANDLE LinkHandle; // [rsp+158h] [rbp-270h] BYREF
-  int v142; // [rsp+160h] [rbp-268h] BYREF
-  const WCHAR *v143; // [rsp+168h] [rbp-260h]
+  int v136; // [rsp+160h] [rbp-268h] BYREF
+  const WCHAR *v137; // [rsp+168h] [rbp-260h]
   __int64 SystemInformation; // [rsp+170h] [rbp-258h] BYREF
-  _IMAGE_NT_HEADERS64 v145; // [rsp+178h] [rbp-250h] BYREF
+  _IMAGE_NT_HEADERS64 v139; // [rsp+178h] [rbp-250h] BYREF
   PCWSTR Path[15]; // [rsp+310h] [rbp-B8h] BYREF
-  char v147; // [rsp+38Ch] [rbp-3Ch]
+  char v141; // [rsp+38Ch] [rbp-3Ch]
   PVOID retaddr; // [rsp+3C8h] [rbp+0h]
 
   DllHandle = a2;
-  v135 = a1;
-  v142 = 1441812;
-  v143 = L"\\KnownDlls";
+  v129 = a1;
+  v136 = 1441812;
+  v137 = L"\\KnownDlls";
   v3 = (unsigned int)`RtlpGetCookieValue'::`2'::CookieValue;
   v4 = 0;
   if ( !`RtlpGetCookieValue'::`2'::CookieValue )
@@ -279,7 +273,7 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   v6 = 63;
   RtlpUnhandledExceptionFilter = __ROR8__(v3, v3 & 0x3F);
   v7 = NtCurrentTeb();
-  v134 = v7;
+  v128 = v7;
   ProcessEnvironmentBlock = (__int64)v7->ProcessEnvironmentBlock;
   PebLdr = 88;
   byte_180187444 = 1;
@@ -326,24 +320,24 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   {
     v14 = *(wchar_t **)(v13 + 104);
   }
-  v128.Buffer = v14;
-  v128.Length = *(_WORD *)(v13 + 96);
-  Length = v128.Length;
-  v128.MaximumLength = v128.Length + 2;
-  if ( v128.Length >= 8u && *v14 == 92 && v14[1] == 63 && v14[2] == 63 && v14[3] == 92 )
+  v122.Buffer = v14;
+  v122.Length = *(_WORD *)(v13 + 96);
+  Length = v122.Length;
+  v122.MaximumLength = v122.Length + 2;
+  if ( v122.Length >= 8u && *v14 == 92 && v14[1] == 63 && v14[2] == 63 && v14[3] == 92 )
   {
-    v128.Length -= 8;
-    v128.MaximumLength = Length - 6;
-    v128.Buffer = v14 + 4;
+    v122.Length -= 8;
+    v122.MaximumLength = Length - 6;
+    v122.Buffer = v14 + 4;
     *(_WORD *)(v13 + 96) -= 8;
     *(_WORD *)(v13 + 98) -= 8;
     *(_QWORD *)(v13 + 104) += 8LL;
   }
-  v124 = 1;
+  v118 = 1;
   UseCOR = 0;
   LOBYTE(v6) = 0;
-  v118 = v6;
-  v123 = 0;
+  v112 = v6;
+  v117 = 0;
   RtlImageNtHeaderEx(3u, *(PVOID *)(ProcessEnvironmentBlock + 16), 0LL, &OutHeaders);
   v16 = OutHeaders;
   LdrpAppHeaders = (__int64)OutHeaders;
@@ -370,16 +364,17 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   LdrpInitializeExceptionTable(a2);
   LdrpCaptureCriticalThunks();
   LdrProtectMrdata(1);
-  if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(v21, v20, v22) == 1 )
+  LOBYTE(v20) = LdrControlFlowGuardEnforcedWithExportSuppression();
+  if ( v20 == 1 )
   {
     LdrpSuppressedExportOverrideListPtr = (__int64)&LdrpSuppressedExportOverrideList;
   }
-  v23 = ((unsigned __int64)qword_18019C3B8 >> 4) & 3;
-  LdrpEnforceIntegrityContinuity = v23 == 1;
-  LdrpAuditIntegrityContinuity = ((v23 - 1) & 0xFD) == 0;
-  v24 = LdrpInitializeExecutionOptions(&v128.Length, ProcessEnvironmentBlock, (__int64)a2, &Handle, &v125, &v145);
-  v115 = v24;
-  if ( v24 < 0 )
+  v21 = ((unsigned __int64)qword_18019C3B8 >> 4) & 3;
+  LdrpEnforceIntegrityContinuity = v21 == 1;
+  LdrpAuditIntegrityContinuity = ((v21 - 1) & 0xFD) == 0;
+  v22 = LdrpInitializeExecutionOptions(&v122.Length, ProcessEnvironmentBlock, (__int64)a2, &Handle, &v119, &v139);
+  v109 = v22;
+  if ( v22 < 0 )
   {
     LODWORD(CallerAddress) = v7->ClientId.UniqueProcess;
     LdrpLogInternal(
@@ -389,8 +384,8 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
       0,
       "Initializing the execution options for the process %lx failed with status 0x%08lx\n",
       CallerAddress,
-      v24);
-    return v115;
+      v22);
+    return v109;
   }
   if ( (*(_BYTE *)(ProcessEnvironmentBlock + 188) & 2) != 0 )
   {
@@ -403,8 +398,8 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
     2,
     "Initializing process 0x%p\n",
     v7->ClientId.UniqueProcess);
-  v138 = 0LL;
-  WowTebOffset = v134->WowTebOffset;
+  v132 = 0LL;
+  WowTebOffset = v128->WowTebOffset;
   UseWOW64 = WowTebOffset > 0;
   if ( v16 )
   {
@@ -412,49 +407,49 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
     {
       UseCOR = 1;
       LOBYTE(v6) = 1;
-      v118 = v6;
+      v112 = v6;
       v4 = 1;
-      v26 = LdrpCorFixupImage(*(void **)(ProcessEnvironmentBlock + 16));
-      v115 = v26;
-      if ( v26 < 0 )
+      inited = LdrpCorFixupImage(*(void **)(ProcessEnvironmentBlock + 16));
+      v109 = inited;
+      if ( inited < 0 )
       {
-        return (unsigned int)v26;
+        return (unsigned int)inited;
       }
     }
   }
   if ( !UseWOW64 && !UseCOR )
   {
-    v27 = RtlpImageDirectoryEntryToDataEx(
+    v25 = RtlpImageDirectoryEntryToDataEx(
             *(_QWORD *)(ProcessEnvironmentBlock + 16),
             1,
             0xEu,
-            &v145.OptionalHeader.SizeOfInitializedData,
-            &v140);
-    v28 = v140;
-    if ( v27 < 0 )
+            &v139.OptionalHeader.SizeOfInitializedData,
+            &v134);
+    v26 = v134;
+    if ( v25 < 0 )
     {
-      v28 = 0LL;
+      v26 = 0LL;
     }
-    v140 = v28;
-    if ( v28 )
+    v134 = v26;
+    if ( v26 )
     {
       UseCOR = 1;
       v6 = (unsigned __int8)v6;
-      if ( (*(_BYTE *)(v28 + 16) & 1) != 0 )
+      if ( (*(_BYTE *)(v26 + 16) & 1) != 0 )
       {
         v6 = 1;
       }
-      v118 = v6;
+      v112 = v6;
     }
   }
   LdrpSystemDllBase = (__int64)DllHandle;
   if ( !UseWOW64 )
   {
-    v138 = *(_QWORD *)(ProcessEnvironmentBlock + 728);
+    v132 = *(_QWORD *)(ProcessEnvironmentBlock + 728);
   }
   RtlpTimeout = *(_QWORD *)(ProcessEnvironmentBlock + 192);
-  v29 = RtlNormalizeProcessParams(*(PRTL_USER_PROCESS_PARAMETERS *)(ProcessEnvironmentBlock + 32));
-  ImagePathName = (__m128i)v29->ImagePathName;
+  v27 = RtlNormalizeProcessParams(*(PRTL_USER_PROCESS_PARAMETERS *)(ProcessEnvironmentBlock + 32));
+  ImagePathName = (__m128i)v27->ImagePathName;
   if ( UseWOW64 || UseCOR && v4 )
   {
     Config = 0LL;
@@ -467,16 +462,16 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   {
     if ( *Config < 0x10u )
     {
-      v31 = *(_DWORD *)(ProcessEnvironmentBlock + 188);
+      v29 = *(_DWORD *)(ProcessEnvironmentBlock + 188);
     }
     else
     {
-      v31 = *(_DWORD *)(ProcessEnvironmentBlock + 188) & ~Config[3];
-      *(_DWORD *)(ProcessEnvironmentBlock + 188) = v31;
+      v29 = *(_DWORD *)(ProcessEnvironmentBlock + 188) & ~Config[3];
+      *(_DWORD *)(ProcessEnvironmentBlock + 188) = v29;
     }
     if ( *Config >= 0x14u )
     {
-      *(_DWORD *)(ProcessEnvironmentBlock + 188) = Config[4] | v31;
+      *(_DWORD *)(ProcessEnvironmentBlock + 188) = Config[4] | v29;
     }
     if ( *Config >= 0x18u && Config[5] )
     {
@@ -487,22 +482,22 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   {
     LdrpDebugFlags |= 1u;
   }
-  v32 = RtlpTimeoutDisable;
+  v30 = RtlpTimeoutDisable;
   if ( RtlpTimeout < -36000000000LL )
   {
-    v32 = 1;
+    v30 = 1;
   }
-  RtlpTimeoutDisable = v32;
+  RtlpTimeoutDisable = v30;
   RtlFailedCriticalDebugAllocations = 0;
   RtlInitializeSListHead(&RtlCriticalSectionDebugSList);
-  v33 = &RtlpStaticDebugInfo;
+  v31 = &RtlpStaticDebugInfo;
   do
   {
-    *v33 = v33 + 6;
-    v33 += 6;
+    *v31 = v31 + 6;
+    v31 += 6;
   }
-  while ( v33 <= qword_1801862E0 );
-  *v33 = 0LL;
+  while ( v31 <= qword_1801862E0 );
+  *v31 = 0LL;
   InterlockedPushListSList(&RtlCriticalSectionDebugSList, (signed __int64)&RtlpStaticDebugInfo, qword_180186310, 8);
   *(_QWORD *)(ProcessEnvironmentBlock + 120) = &TlsBitMap;
   *(_QWORD *)(ProcessEnvironmentBlock + 568) = &TlsExpansionBitMap;
@@ -523,34 +518,34 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
     RtlSetBits(*(PRTL_BITMAP *)(ProcessEnvironmentBlock + 120), 0, 0x13u);
   }
   RtlSetBits(*(PRTL_BITMAP *)(ProcessEnvironmentBlock + 120), 0x10u, 1u);
-  if ( (*(_DWORD *)(ProcessEnvironmentBlock + 188) & 0x1000) != 0 || (v34 = LdrpShouldCreateStackTraceDb) != 0 )
+  if ( (*(_DWORD *)(ProcessEnvironmentBlock + 188) & 0x1000) != 0 || (v32 = LdrpShouldCreateStackTraceDb) != 0 )
   {
-    v35 = 24;
-    v122 = 24;
+    v33 = 24;
+    v116 = 24;
     if ( LdrpIsSecureProcess )
     {
-      v36 = -1073741772;
+      v34 = -1073741772;
     }
     else
     {
-      LOBYTE(v112) = 0;
-      v36 = RtlQueryImageFileExecutionOptions(&v128, L"StackTraceDatabaseSizeInMb", 4, &v122, 4u, 0LL, v112);
-      v35 = v122;
+      LOBYTE(v106) = 0;
+      v34 = RtlQueryImageFileExecutionOptions(&v122, L"StackTraceDatabaseSizeInMb", 4, &v116, 4u, 0LL, v106);
+      v33 = v116;
     }
-    if ( v36 >= 0 && v35 >= 0x18 )
+    if ( v34 >= 0 && v33 >= 0x18 )
     {
-      if ( v35 <= 0x80 )
+      if ( v33 <= 0x80 )
       {
-        v37 = v35 << 20;
+        v35 = v33 << 20;
       }
       else
       {
-        v37 = 0x8000000LL;
+        v35 = 0x8000000LL;
       }
     }
     else
     {
-      v37 = 25165824LL;
+      v35 = 25165824LL;
     }
     LdrpLogInternal(
       (__int64)"minkernel\\ntdll\\ldrinit.c",
@@ -558,14 +553,14 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
       "LdrpInitializeProcess",
       2,
       "Stack trace database size is %Id Mb\n",
-      v37 >> 20);
-    *(_QWORD *)&v145.OptionalHeader.CheckSum = 0LL;
-    v145.OptionalHeader.SizeOfStackReserve = 0LL;
-    v145.OptionalHeader.SizeOfStackCommit = v37;
-    RtlControlStackTraceDataBase(0, 24, (__int64)&v145.OptionalHeader.CheckSum);
-    v34 = LdrpShouldCreateStackTraceDb;
+      v35 >> 20);
+    *(_QWORD *)&v139.OptionalHeader.CheckSum = 0LL;
+    v139.OptionalHeader.SizeOfStackReserve = 0LL;
+    v139.OptionalHeader.SizeOfStackCommit = v35;
+    RtlControlStackTraceDataBase(0, 24, (__int64)&v139.OptionalHeader.CheckSum);
+    v32 = LdrpShouldCreateStackTraceDb;
   }
-  if ( (*(_DWORD *)(ProcessEnvironmentBlock + 188) & 0x1000) != 0 || v34 )
+  if ( (*(_DWORD *)(ProcessEnvironmentBlock + 188) & 0x1000) != 0 || v32 )
   {
     RtlpForceCSDebugInfoCreation = 1;
   }
@@ -574,26 +569,26 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
     RtlpForceCSDebugInfoCreation = 1;
     RtlpForceCSToUseEvents = 1;
   }
-  v26 = RtlInitializeCriticalSectionEx(&FastPebLock, 0, 0);
-  v115 = v26;
-  if ( v26 < 0 )
+  inited = RtlInitializeCriticalSectionEx(&FastPebLock, 0, 0);
+  v109 = inited;
+  if ( inited < 0 )
   {
-    return (unsigned int)v26;
+    return (unsigned int)inited;
   }
   *(_QWORD *)(ProcessEnvironmentBlock + 56) = &FastPebLock;
-  v26 = RtlInitializeHeapManager(&v128.Length);
-  v115 = v26;
-  if ( v26 < 0 )
+  inited = RtlInitializeHeapManager(&v122.Length);
+  v109 = inited;
+  if ( inited < 0 )
   {
-    return (unsigned int)v26;
+    return (unsigned int)inited;
   }
   if ( (((unsigned __int64)qword_18019C3B0 >> 12) & 3) == 1 )
   {
     RtlSetHeapInformation(0LL, HeapEnableTerminationOnCorruption, 0LL, 0LL);
   }
-  v38 = LdrpInitializeProcessHeap((__int64)Config, (__int64)OutHeaders, (__int64)v29);
-  v39 = v38;
-  if ( !v38 )
+  v36 = LdrpInitializeProcessHeap((__int64)Config, (__int64)OutHeaders, (__int64)v27);
+  v37 = v36;
+  if ( !v36 )
   {
     LdrpLogInternal(
       (__int64)"minkernel\\ntdll\\ldrinit.c",
@@ -603,7 +598,7 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
       "Creating the process heap failed\n");
     return 3221225495LL;
   }
-  *(_QWORD *)(ProcessEnvironmentBlock + 48) = v38;
+  *(_QWORD *)(ProcessEnvironmentBlock + 48) = v36;
   RtlInitializeCriticalSection(&LdrpEnclaveListLock);
   qword_180187B88 = (__int64)&LdrpEnclaveList;
   LdrpEnclaveList = (__int64)&LdrpEnclaveList;
@@ -611,34 +606,34 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   {
     RtlInitializeExceptionLog();
   }
-  RtlpInitializeThreadActivationContextStack((__int64)v134);
-  LdrpHeap = v39;
+  RtlpInitializeThreadActivationContextStack((__int64)v128);
+  LdrpHeap = v37;
   if ( ((unsigned __int8)&EtwpFreeRegistrationList & 0xF) != 0 )
   {
     RtlRaiseStatus(STATUS_DATATYPE_MISALIGNMENT);
   }
   EtwpFreeRegistrationList = 0LL;
   PrivateLoggerNotificationEntry = 0LL;
-  v115 = NtQuerySystemInformation(SystemHypervisorSharedPageInformation, &SystemInformation, 8u, 0LL);
-  v40 = RtlpHypervisorSharedUserVa;
-  if ( (v115 & 0x80000000) == 0 )
+  v109 = NtQuerySystemInformation(SystemHypervisorSharedPageInformation, &SystemInformation, 8u, 0LL);
+  v38 = RtlpHypervisorSharedUserVa;
+  if ( (v109 & 0x80000000) == 0 )
   {
-    v40 = SystemInformation;
+    v38 = SystemInformation;
   }
-  RtlpHypervisorSharedUserVa = v40;
-  NtdllBaseTag = RtlCreateTagHeap(v39, 0, L"NTDLL!", L"!Process");
-  v26 = TpInitializePackage();
-  v115 = v26;
-  if ( v26 < 0 )
+  RtlpHypervisorSharedUserVa = v38;
+  NtdllBaseTag = RtlCreateTagHeap(v37, 0, L"NTDLL!", L"!Process");
+  inited = TpInitializePackage();
+  v109 = inited;
+  if ( inited < 0 )
   {
-    return (unsigned int)v26;
+    return (unsigned int)inited;
   }
-  DefaultThreadpoolCpuSetMaskCount = v29->DefaultThreadpoolCpuSetMaskCount;
+  DefaultThreadpoolCpuSetMaskCount = v27->DefaultThreadpoolCpuSetMaskCount;
   if ( DefaultThreadpoolCpuSetMaskCount )
   {
-    TpSetDefaultPoolCpuSets(v29->DefaultThreadpoolCpuSetMasks, DefaultThreadpoolCpuSetMaskCount);
+    TpSetDefaultPoolCpuSets(v27->DefaultThreadpoolCpuSetMasks, DefaultThreadpoolCpuSetMaskCount);
   }
-  DefaultThreadpoolThreadMaximum = v29->DefaultThreadpoolThreadMaximum;
+  DefaultThreadpoolThreadMaximum = v27->DefaultThreadpoolThreadMaximum;
   if ( DefaultThreadpoolThreadMaximum )
   {
     RtlAcquireSRWLockExclusive(&TppPoolpGlobalPoolLock);
@@ -655,27 +650,26 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
     TraceLoggingRegisterEx_EtwEventRegister_EtwEventSetInformation((char *)&dword_180181430);
   }
   inited = RtlpInitEnvironmentBlock();
-  v26 = inited;
-  v115 = inited;
+  v109 = inited;
   if ( inited < 0 )
   {
-    return (unsigned int)v26;
+    return (unsigned int)inited;
   }
-  v26 = RtlpInitParameterBlock((unsigned int)inited);
-  v115 = v26;
-  if ( v26 < 0 )
+  inited = RtlpInitParameterBlock();
+  v109 = inited;
+  if ( inited < 0 )
   {
-    return (unsigned int)v26;
+    return (unsigned int)inited;
   }
-  v44 = *(_QWORD *)(ProcessEnvironmentBlock + 32);
-  v139 = v44;
-  ImagePathName = *(__m128i *)(v44 + 96);
-  v128.Buffer = (wchar_t *)_mm_srli_si128(ImagePathName, 8).m128i_u64[0];
-  if ( Handle || v125 )
+  v41 = *(_QWORD *)(ProcessEnvironmentBlock + 32);
+  v133 = v41;
+  ImagePathName = *(__m128i *)(v41 + 96);
+  v122.Buffer = (wchar_t *)_mm_srli_si128(ImagePathName, 8).m128i_u64[0];
+  if ( Handle || v119 )
   {
-    v115 = RtlQueryApplicationKeyOption(v125, Handle, L"DebugProcessHeapOnly", 4, &v123, 4u, v112, 0LL);
-    v45 = 0;
-    if ( (v115 & 0x80000000) == 0 && dword_180181238 && v123 )
+    v109 = RtlQueryApplicationKeyOption(v119, Handle, L"DebugProcessHeapOnly", 4, &v117, 4u, v106, 0LL);
+    v42 = 0;
+    if ( (v109 & 0x80000000) == 0 && dword_180181238 && v117 )
     {
       dword_180181238 = 0;
       *RtlpDebugPageHeapTable &= ~0x400u;
@@ -683,84 +677,84 @@ __int64 __fastcall LdrpInitializeProcess(__int64 a1, void *a2)
   }
   else
   {
-    v45 = 0;
+    v42 = 0;
   }
   NtSystemRoot = RtlGetNtSystemRoot();
   RtlInitUnicodeStringEx(&DestinationString, NtSystemRoot);
-  v47 = DestinationString.Length + 40;
-  Heap = (wchar_t *)RtlAllocateHeap(v39, 0, (unsigned int)DestinationString.Length + 38 + 2LL);
+  v44 = DestinationString.Length + 40;
+  Heap = (wchar_t *)RtlAllocateHeap(v37, 0, (unsigned int)DestinationString.Length + 38 + 2LL);
   if ( !Heap )
   {
     return 3221225495LL;
   }
   Destination.Length = 0;
-  Destination.MaximumLength = v47;
+  Destination.MaximumLength = v44;
   Destination.Buffer = Heap;
   RtlAppendUnicodeStringToString(&Destination, &DestinationString);
   RtlAppendUnicodeStringToString(&Destination, &SlashSystem32SlashString);
   if ( (*(_BYTE *)(ProcessEnvironmentBlock + 3) & 2) == 0 )
   {
-    v50 = 48LL;
-    v145.OptionalHeader.AddressOfEntryPoint = 48;
-    v145.OptionalHeader.ImageBase = 0LL;
-    *(_DWORD *)&v145.OptionalHeader.MajorOperatingSystemVersion = 64;
-    *(_QWORD *)&v145.OptionalHeader.SectionAlignment = &v142;
-    *(_OWORD *)&v145.OptionalHeader.MajorSubsystemVersion = 0LL;
+    v46 = 48LL;
+    v139.OptionalHeader.AddressOfEntryPoint = 48;
+    v139.OptionalHeader.ImageBase = 0LL;
+    *(_DWORD *)&v139.OptionalHeader.MajorOperatingSystemVersion = 64;
+    *(_QWORD *)&v139.OptionalHeader.SectionAlignment = &v136;
+    *(_OWORD *)&v139.OptionalHeader.MajorSubsystemVersion = 0LL;
     LdrProtectMrdata(0);
-    v115 = ZwOpenDirectoryObject(
+    v109 = ZwOpenDirectoryObject(
              &LdrpKnownDllDirectoryHandle,
              3u,
-             (POBJECT_ATTRIBUTES)&v145.OptionalHeader.AddressOfEntryPoint);
+             (POBJECT_ATTRIBUTES)&v139.OptionalHeader.AddressOfEntryPoint);
     LdrProtectMrdata(1);
-    if ( (v115 & 0x80000000) != 0 )
+    if ( (v109 & 0x80000000) != 0 )
     {
-      LODWORD(v112) = v115;
-      CallerAddressb = &v142;
-      v51 = 5693LL;
+      LODWORD(v106) = v109;
+      CallerAddressb = &v136;
+      v47 = 5693LL;
 LABEL_116:
       LdrpLogInternal(
         (__int64)"minkernel\\ntdll\\ldrinit.c",
-        v51,
+        v47,
         "LdrpInitializeProcess",
         0,
         "Failed to open %wZ with status 0x%08lx\n",
         CallerAddressb,
-        v112);
-      return v115;
+        v106);
+      return v109;
     }
-    v145.OptionalHeader.AddressOfEntryPoint = 48;
-    v145.OptionalHeader.ImageBase = (unsigned __int64)LdrpKnownDllDirectoryHandle;
-    *(_DWORD *)&v145.OptionalHeader.MajorOperatingSystemVersion = 64;
-    *(_QWORD *)&v145.OptionalHeader.SectionAlignment = &unk_180133D90;
-    *(_OWORD *)&v145.OptionalHeader.MajorSubsystemVersion = 0LL;
-    v52 = ZwOpenSymbolicLinkObject(&LinkHandle, 1u, (POBJECT_ATTRIBUTES)&v145.OptionalHeader.AddressOfEntryPoint);
-    v115 = v52;
-    if ( v52 < 0 )
+    v139.OptionalHeader.AddressOfEntryPoint = 48;
+    v139.OptionalHeader.ImageBase = (unsigned __int64)LdrpKnownDllDirectoryHandle;
+    *(_DWORD *)&v139.OptionalHeader.MajorOperatingSystemVersion = 64;
+    *(_QWORD *)&v139.OptionalHeader.SectionAlignment = &unk_180133D90;
+    *(_OWORD *)&v139.OptionalHeader.MajorSubsystemVersion = 0LL;
+    v48 = ZwOpenSymbolicLinkObject(&LinkHandle, 1u, (POBJECT_ATTRIBUTES)&v139.OptionalHeader.AddressOfEntryPoint);
+    v109 = v48;
+    if ( v48 < 0 )
     {
-      LODWORD(v112) = v52;
+      LODWORD(v106) = v48;
       CallerAddressb = (int *)&unk_180133D90;
-      v51 = 5716LL;
+      v47 = 5716LL;
       goto LABEL_116;
     }
     while ( 1 )
     {
-      v54 = (wchar_t *)RtlAllocateHeap(v39, 0, v50);
-      if ( !v54 )
+      v50 = (wchar_t *)RtlAllocateHeap(v37, 0, v46);
+      if ( !v50 )
       {
         return 3221225495LL;
       }
       LdrpKnownDllPath.Length = 0;
-      LdrpKnownDllPath.MaximumLength = v50;
-      LdrpKnownDllPath.Buffer = v54;
-      v53 = NtQuerySymbolicLinkObject(LinkHandle, &LdrpKnownDllPath, &ReturnedLength);
-      v115 = v53;
-      if ( v53 >= 0 )
+      LdrpKnownDllPath.MaximumLength = v46;
+      LdrpKnownDllPath.Buffer = v50;
+      v49 = NtQuerySymbolicLinkObject(LinkHandle, &LdrpKnownDllPath, &ReturnedLength);
+      v109 = v49;
+      if ( v49 >= 0 )
       {
         break;
       }
-      if ( v53 != STATUS_BUFFER_TOO_SMALL )
+      if ( v49 != STATUS_BUFFER_TOO_SMALL )
       {
-        LODWORD(CallerAddressa) = v53;
+        LODWORD(CallerAddressa) = v49;
         LdrpLogInternal(
           (__int64)"minkernel\\ntdll\\ldrinit.c",
           5751LL,
@@ -768,13 +762,13 @@ LABEL_116:
           0,
           "Querying the known DLL directory link object failed with status 0x%08lx\n",
           CallerAddressa);
-        return v115;
+        return v109;
       }
-      RtlFreeHeap(v39, 0, v54);
-      v50 = ReturnedLength;
+      RtlFreeHeap(v37, 0, v50);
+      v46 = ReturnedLength;
     }
     NtClose(LinkHandle);
-    v45 = 0;
+    v42 = 0;
   }
   if ( UseWOW64 || LdrpIsSecureProcess )
   {
@@ -782,15 +776,15 @@ LABEL_116:
   }
   else
   {
-    v55 = *(__m128i *)(v44 + 56);
-    *(_QWORD *)&UnicodeString.Length = *(_QWORD *)(v44 + 56);
-    v56 = (wchar_t *)_mm_srli_si128(v55, 8).m128i_u64[0];
-    UnicodeString.Buffer = v56;
-    if ( !v56 || !UnicodeString.Length || !*v56 )
+    v51 = *(__m128i *)(v41 + 56);
+    *(_QWORD *)&UnicodeString.Length = *(_QWORD *)(v41 + 56);
+    v52 = (wchar_t *)_mm_srli_si128(v51, 8).m128i_u64[0];
+    UnicodeString.Buffer = v52;
+    if ( !v52 || !UnicodeString.Length || !*v52 )
     {
-      v57 = (wchar_t *)RtlAllocateHeap(v39, 0, 8uLL);
-      UnicodeString.Buffer = v57;
-      if ( !v57 )
+      v53 = (wchar_t *)RtlAllocateHeap(v37, 0, 8uLL);
+      UnicodeString.Buffer = v53;
+      if ( !v53 )
       {
         LdrpLogInternal(
           (__int64)"minkernel\\ntdll\\ldrinit.c",
@@ -800,37 +794,36 @@ LABEL_116:
           "Allocating a buffer to hold the current working directory failed\n");
         return 3221225495LL;
       }
-      v124 = 0;
-      v58 = RtlGetNtSystemRoot();
-      v49 = *(unsigned int *)v58;
-      *(_DWORD *)v57 = v49;
-      v57[2] = v58[2];
+      v118 = 0;
+      v54 = RtlGetNtSystemRoot();
+      *(_DWORD *)v53 = *(_DWORD *)v54;
+      v53[2] = v54[2];
       UnicodeString.Buffer[3] = 0;
       *(_DWORD *)&UnicodeString.Length = 524294;
     }
   }
-  LdrpInitializePolicy(v49);
-  v59 = Destination.Length;
+  LdrpInitializePolicy();
+  v55 = Destination.Length;
   if ( (*(_DWORD *)(*(_QWORD *)(ProcessEnvironmentBlock + 32) + 8LL) & 0x20000000) != 0 )
   {
-    v45 = LdrpIncludeAlternateForwarders();
-    v59 = 2 * v60 + 22;
-    if ( v45 )
+    v42 = LdrpIncludeAlternateForwarders();
+    v55 = 2 * v56 + 22;
+    if ( v42 )
     {
-      v59 = v60 + 2 * v60 + 52;
+      v55 = v56 + 2 * v56 + 52;
     }
   }
-  v61 = v59;
+  v57 = v55;
   if ( (LdrpPolicyBits & 1) == 0 )
   {
-    v61 = v59 + 2 * (DestinationString.Length + 9LL);
+    v57 = v55 + 2 * (DestinationString.Length + 9LL);
     if ( (*(_BYTE *)(ProcessEnvironmentBlock + 3) & 2) != 0 )
     {
-      *(_WORD *)(v44 + 80) = 0;
+      *(_WORD *)(v41 + 80) = 0;
     }
   }
-  v121.Buffer = (wchar_t *)RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, v61);
-  if ( !v121.Buffer )
+  v115.Buffer = (wchar_t *)RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, v57);
+  if ( !v115.Buffer )
   {
     LdrpLogInternal(
       (__int64)"minkernel\\ntdll\\ldrinit.c",
@@ -840,135 +833,135 @@ LABEL_116:
       "Failed to allocate the system dirs string!\n");
     return 3221225495LL;
   }
-  v121.Length = 0;
-  v121.MaximumLength = v61;
-  RtlAppendUnicodeStringToString(&v121, &Destination);
-  v62 = v121.Length;
-  v121.Buffer[((unsigned __int64)v121.Length >> 1) - 1] = 59;
-  RtlpSystem32Dirs = (__int128)v121;
-  LdrpSystem32 = v121;
-  LOWORD(v62) = v62 - 2;
-  LdrpSystem32.Length = v62;
+  v115.Length = 0;
+  v115.MaximumLength = v57;
+  RtlAppendUnicodeStringToString(&v115, &Destination);
+  v58 = v115.Length;
+  v115.Buffer[((unsigned __int64)v115.Length >> 1) - 1] = 59;
+  RtlpSystem32Dirs = (__int128)v115;
+  LdrpSystem32 = v115;
+  LOWORD(v58) = v58 - 2;
+  LdrpSystem32.Length = v58;
   if ( (*(_DWORD *)(*(_QWORD *)(ProcessEnvironmentBlock + 32) + 8LL) & 0x20000000) != 0 )
   {
-    if ( v45 )
+    if ( v42 )
     {
-      RtlAppendUnicodeStringToString(&v121, &Destination);
-      RtlAppendUnicodeToString(&v121, L"forwarders\\alt;");
+      RtlAppendUnicodeStringToString(&v115, &Destination);
+      RtlAppendUnicodeToString(&v115, L"forwarders\\alt;");
     }
-    RtlAppendUnicodeStringToString(&v121, &Destination);
-    RtlAppendUnicodeToString(&v121, L"forwarders;");
+    RtlAppendUnicodeStringToString(&v115, &Destination);
+    RtlAppendUnicodeToString(&v115, L"forwarders;");
   }
-  if ( v61 > v59 )
+  if ( v57 > v55 )
   {
-    RtlAppendUnicodeStringToString(&v121, &DestinationString);
-    RtlAppendUnicodeToString(&v121, L"\\system;");
-    RtlAppendUnicodeStringToString(&v121, &DestinationString);
-    RtlAppendUnicodeToString(&v121, L";");
-    RtlpSystemDirs = v121;
+    RtlAppendUnicodeStringToString(&v115, &DestinationString);
+    RtlAppendUnicodeToString(&v115, L"\\system;");
+    RtlAppendUnicodeStringToString(&v115, &DestinationString);
+    RtlAppendUnicodeToString(&v115, L";");
+    RtlpSystemDirs = v115;
   }
   if ( (unsigned int)(LdrpIllegalCWDDevices - 1) <= 0xFFFFFFFD )
   {
-    LdrpCheckAppDirType((int)&ImagePathName, v62);
+    LdrpCheckAppDirType((int)&ImagePathName, v58);
   }
-  v26 = LdrpInitializeNtdllDataTableEntry(DllHandle, &LdrpNtDllDataTableEntry, 0LL, 0LL, &Destination);
-  v115 = v26;
-  if ( v26 < 0 )
+  inited = LdrpInitializeNtdllDataTableEntry(DllHandle, &LdrpNtDllDataTableEntry, 0LL, 0LL, &Destination);
+  v109 = inited;
+  if ( inited < 0 )
   {
-    return (unsigned int)v26;
+    return (unsigned int)inited;
   }
-  v63 = 0LL;
-  v64 = ImagePathName.m128i_i64[1] + ImagePathName.m128i_u16[0];
-  v65 = (_WORD *)v64;
-  if ( v64 && v64 > ImagePathName.m128i_i64[1] )
+  v59 = 0LL;
+  v60 = ImagePathName.m128i_i64[1] + ImagePathName.m128i_u16[0];
+  v61 = (_WORD *)v60;
+  if ( v60 && v60 > ImagePathName.m128i_i64[1] )
   {
     while ( 1 )
     {
-      v66 = v65--;
-      if ( *v65 == 92 )
+      v62 = v61--;
+      if ( *v61 == 92 )
       {
         break;
       }
-      if ( (unsigned __int64)v65 <= ImagePathName.m128i_i64[1] )
+      if ( (unsigned __int64)v61 <= ImagePathName.m128i_i64[1] )
       {
         goto LABEL_158;
       }
     }
-    v63 = (__int64)v66;
+    v59 = (__int64)v62;
   }
 LABEL_158:
-  if ( v63 )
+  if ( v59 )
   {
-    v67 = v64 - v63;
-    v137.m128i_i16[0] = v67;
+    v63 = v60 - v59;
+    v131.m128i_i16[0] = v63;
     if ( ImagePathName.m128i_u16[1] - (unsigned __int64)ImagePathName.m128i_u16[0] >= 2 )
     {
-      v67 += 2;
+      v63 += 2;
     }
-    v137.m128i_i16[1] = v67;
-    v137.m128i_i64[1] = v63;
+    v131.m128i_i16[1] = v63;
+    v131.m128i_i64[1] = v59;
   }
   else
   {
-    v137 = ImagePathName;
+    v131 = ImagePathName;
   }
-  v68 = LdrpNtdllHotPatchContext;
+  v64 = LdrpNtdllHotPatchContext;
   if ( *(_WORD *)LdrpNtdllHotPatchContext )
   {
     LdrpLogEtwHotPatchStatus(
-      (unsigned __int16 *)&v137,
+      (unsigned __int16 *)&v131,
       LdrpNtDllDataTableEntry,
       (unsigned __int16 *)LdrpNtdllHotPatchContext,
       *(_DWORD *)(LdrpNtdllHotPatchContext + 544),
       0);
-    v68 = LdrpNtdllHotPatchContext;
+    v64 = LdrpNtdllHotPatchContext;
   }
-  if ( *(int *)(v68 + 544) < 0 )
+  if ( *(int *)(v64 + 544) < 0 )
   {
     __fastfail(0x45u);
   }
-  v132 = 0LL;
-  v69 = *(void **)(v68 + 536);
-  if ( v69 )
+  v126 = 0LL;
+  v65 = *(void **)(v64 + 536);
+  if ( v65 )
   {
-    v26 = LdrpInitializeNtdllDataTableEntry(v69, &v132, LdrpNtDllDataTableEntry, (const UNICODE_STRING *)v68, 0LL);
-    v115 = v26;
-    if ( v26 < 0 )
+    inited = LdrpInitializeNtdllDataTableEntry(v65, &v126, LdrpNtDllDataTableEntry, (const UNICODE_STRING *)v64, 0LL);
+    v109 = inited;
+    if ( inited < 0 )
     {
-      return (unsigned int)v26;
+      return (unsigned int)inited;
     }
   }
   RtlInitializeHistoryTable();
-  v70 = (_QWORD *)(LdrpNtDllDataTableEntry + 32);
-  v71 = qword_180187470;
+  v66 = (_QWORD *)(LdrpNtDllDataTableEntry + 32);
+  v67 = qword_180187470;
   if ( *(__int64 **)(qword_180187470 + 8) != &qword_180187470 )
   {
     goto LABEL_295;
   }
-  *v70 = qword_180187470;
-  v70[1] = &qword_180187470;
-  *(_QWORD *)(v71 + 8) = v70;
-  qword_180187470 = (__int64)v70;
-  if ( !v132 )
+  *v66 = qword_180187470;
+  v66[1] = &qword_180187470;
+  *(_QWORD *)(v67 + 8) = v66;
+  qword_180187470 = (__int64)v66;
+  if ( !v126 )
   {
     goto LABEL_173;
   }
-  v72 = (_QWORD *)(v132 + 32);
-  if ( (__int64 *)v70[1] != &qword_180187470 )
+  v68 = (_QWORD *)(v126 + 32);
+  if ( (__int64 *)v66[1] != &qword_180187470 )
   {
 LABEL_295:
     __fastfail(3u);
   }
-  *v72 = v70;
-  v72[1] = &qword_180187470;
-  v70[1] = v72;
-  qword_180187470 = (__int64)v72;
+  *v68 = v66;
+  v68[1] = &qword_180187470;
+  v66[1] = v68;
+  qword_180187470 = (__int64)v68;
 LABEL_173:
-  v73 = LdrpInitParallelLoadingSupport();
-  v115 = v73;
-  if ( v73 < 0 )
+  v69 = LdrpInitParallelLoadingSupport();
+  v109 = v69;
+  if ( v69 < 0 )
   {
-    LODWORD(CallerAddressa) = v73;
+    LODWORD(CallerAddressa) = v69;
     LdrpLogInternal(
       (__int64)"minkernel\\ntdll\\ldrinit.c",
       6126LL,
@@ -976,16 +969,16 @@ LABEL_173:
       0,
       "Failed to initialize Parallel loader, st = 0x%x\n",
       CallerAddressa);
-    return v115;
+    return v109;
   }
   LdrpDrainWorkQueue(0);
   LdrpInitializeDllPath(0LL, 0LL, Path);
-  memset_thunk_772440563353939046(&v145.OptionalHeader.DataDirectory[8], 0, 0xC8uLL);
-  v145.OptionalHeader.DataDirectory[10] = (_IMAGE_DATA_DIRECTORY)Path;
-  v145.OptionalHeader.DataDirectory[12].VirtualAddress = 512;
-  *(__m128i *)&v145.OptionalHeader.DataDirectory[8].VirtualAddress = ImagePathName;
-  v145.OptionalHeader.DataDirectory[13] = (_IMAGE_DATA_DIRECTORY)&v115;
-  ModuleEntry = LdrpAllocateModuleEntry((__int64)&v145.OptionalHeader.DataDirectory[8]);
+  memset_thunk_772440563353939046(&v139.OptionalHeader.DataDirectory[8], 0, 0xC8uLL);
+  v139.OptionalHeader.DataDirectory[10] = (_IMAGE_DATA_DIRECTORY)Path;
+  v139.OptionalHeader.DataDirectory[12].VirtualAddress = 512;
+  *(__m128i *)&v139.OptionalHeader.DataDirectory[8].VirtualAddress = ImagePathName;
+  v139.OptionalHeader.DataDirectory[13] = (_IMAGE_DATA_DIRECTORY)&v109;
+  ModuleEntry = LdrpAllocateModuleEntry((__int64)&v139.OptionalHeader.DataDirectory[8]);
   if ( !ModuleEntry )
   {
     LdrpLogInternal(
@@ -997,52 +990,52 @@ LABEL_173:
     return 3221225495LL;
   }
   LdrpImageEntry = (__int64)ModuleEntry;
-  v75 = 2LL;
+  v71 = 2LL;
   do
   {
-    v76 = LdrpImageEntry;
+    v72 = LdrpImageEntry;
     *(_DWORD *)(*(_QWORD *)(LdrpImageEntry + 152) + 24LL) = -1;
-    --v75;
+    --v71;
   }
-  while ( v75 );
-  *(_WORD *)(**(_QWORD **)(v76 + 152) - 52LL) = -1;
-  v77 = LdrpImageEntry;
+  while ( v71 );
+  *(_WORD *)(**(_QWORD **)(v72 + 152) - 52LL) = -1;
+  v73 = LdrpImageEntry;
   *(__m128i *)(LdrpImageEntry + 72) = ImagePathName;
-  v78 = *(_DWORD *)(v77 + 104) | 4;
-  *(_DWORD *)(v77 + 104) = v78;
+  v74 = *(_DWORD *)(v73 + 104) | 4;
+  *(_DWORD *)(v73 + 104) = v74;
   if ( (*(_BYTE *)(ProcessEnvironmentBlock + 3) & 0x10) != 0 )
   {
-    v78 |= 1u;
-    *(_DWORD *)(v77 + 104) = v78;
+    v74 |= 1u;
+    *(_DWORD *)(v73 + 104) = v74;
   }
-  v79 = v118;
+  v75 = v112;
   if ( UseCOR )
   {
-    v80 = v78 | 0x400000;
-    *(_DWORD *)(v77 + 104) = v80;
-    if ( v79 )
+    v76 = v74 | 0x400000;
+    *(_DWORD *)(v73 + 104) = v76;
+    if ( v75 )
     {
-      *(_DWORD *)(v77 + 104) = v80 | 0x1000000;
+      *(_DWORD *)(v73 + 104) = v76 | 0x1000000;
     }
   }
   if ( (*(_BYTE *)(ProcessEnvironmentBlock + 3) & 4) != 0 )
   {
-    *(_QWORD *)(v77 + 248) = 0LL;
+    *(_QWORD *)(v73 + 248) = 0LL;
   }
-  *(__m128i *)(v77 + 88) = v137;
-  v81 = OutHeaders;
-  if ( OutHeaders->OptionalHeader.ImageBase != *(_QWORD *)(ProcessEnvironmentBlock + 16) && !v79 && !UseWOW64 )
+  *(__m128i *)(v73 + 88) = v131;
+  v77 = OutHeaders;
+  if ( OutHeaders->OptionalHeader.ImageBase != *(_QWORD *)(ProcessEnvironmentBlock + 16) && !v75 && !UseWOW64 )
   {
-    v26 = LdrpProtectAndRelocateImage(*(char **)(ProcessEnvironmentBlock + 16));
-    v115 = v26;
-    if ( v26 < 0 )
+    inited = LdrpProtectAndRelocateImage(*(char **)(ProcessEnvironmentBlock + 16));
+    v109 = inited;
+    if ( inited < 0 )
     {
-      return (unsigned int)v26;
+      return (unsigned int)inited;
     }
-    v77 = LdrpImageEntry;
+    v73 = LdrpImageEntry;
   }
-  *(_QWORD *)(v77 + 48) = *(_QWORD *)(ProcessEnvironmentBlock + 16);
-  LdrpInsertDataTableEntry(v77);
+  *(_QWORD *)(v73 + 48) = *(_QWORD *)(ProcessEnvironmentBlock + 16);
+  LdrpInsertDataTableEntry(v73);
   LdrpLogInternal(
     (__int64)"minkernel\\ntdll\\ldrinit.c",
     6234LL,
@@ -1054,19 +1047,19 @@ LABEL_173:
     &UnicodeString,
     &LdrpAppPackagesPath);
   LdrpLogDllState(*(_QWORD *)(LdrpImageEntry + 48), (unsigned __int16 *)(LdrpImageEntry + 72), 5285);
-  LdrpInsertModuleToIndex(LdrpImageEntry, v81);
-  v26 = LdrpProcessMappedModule(LdrpImageEntry, 0, UseWOW64 == 0);
-  v115 = v26;
-  if ( v26 < 0 )
+  LdrpInsertModuleToIndex(LdrpImageEntry, v77);
+  inited = LdrpProcessMappedModule(LdrpImageEntry, 0, UseWOW64 == 0);
+  v109 = inited;
+  if ( inited < 0 )
   {
-    return (unsigned int)v26;
+    return (unsigned int)inited;
   }
   *(_DWORD *)(*(_QWORD *)(LdrpImageEntry + 152) + 56LL) = 9;
-  v82 = RtlpInitCurrentDir((__int64)&UnicodeString);
-  v115 = v82;
-  if ( v82 < 0 )
+  v78 = RtlpInitCurrentDir((__int64)&UnicodeString);
+  v109 = v78;
+  if ( v78 < 0 )
   {
-    LODWORD(v113) = v82;
+    LODWORD(v107) = v78;
     LdrpLogInternal(
       (__int64)"minkernel\\ntdll\\ldrinit.c",
       6271LL,
@@ -1074,17 +1067,17 @@ LABEL_173:
       0,
       "Initializing the current directory to \"%wZ\" failed with status 0x%08lx\n",
       &UnicodeString,
-      v113);
+      v107);
   }
-  if ( !v124 )
+  if ( !v118 )
   {
     RtlFreeUnicodeString(&UnicodeString);
   }
   if ( AvrfAppVerifierMode )
   {
-    v83 = LdrpAllocateModuleEntry(0LL);
-    v84 = (__int64)v83;
-    if ( !v83 )
+    v79 = LdrpAllocateModuleEntry(0LL);
+    v80 = (__int64)v79;
+    if ( !v79 )
     {
       LdrpLogInternal(
         (__int64)"minkernel\\ntdll\\ldrinit.c",
@@ -1094,54 +1087,54 @@ LABEL_173:
         "Allocating a data table entry for the application verifier DLL failed\n");
       return 3221225495LL;
     }
-    *(_DWORD *)(*((_QWORD *)v83 + 19) + 24LL) = -1;
-    *(_WORD *)(**((_QWORD **)v83 + 19) - 52LL) = -1;
-    v85 = *(_QWORD *)&v145.Signature;
-    *((_DWORD *)v83 + 26) |= *(_DWORD *)(*(_QWORD *)&v145.Signature + 104LL);
-    *((_QWORD *)v83 + 31) = *(_QWORD *)(v85 + 248);
-    *((_WORD *)v83 + 55) = 0;
-    *(_OWORD *)(v83 + 72) = *(_OWORD *)(v85 + 72);
-    *(_OWORD *)(v83 + 88) = *(_OWORD *)(v85 + 88);
-    *((_DWORD *)v83 + 32) = *(_DWORD *)(v85 + 128);
-    *((_DWORD *)v83 + 72) = *(_DWORD *)(v85 + 288);
-    *((_QWORD *)v83 + 6) = *(_QWORD *)(v85 + 48);
-    LdrpInsertDataTableEntry((__int64)v83);
-    LdrpLogDllState(*(_QWORD *)(v84 + 48), (unsigned __int16 *)(v84 + 72), 5285);
-    v26 = RtlImageNtHeaderEx(3u, *(PVOID *)(v84 + 48), 0LL, (PIMAGE_NT_HEADERS *)&v145.FileHeader.TimeDateStamp);
-    v115 = v26;
-    if ( v26 < 0 )
+    *(_DWORD *)(*((_QWORD *)v79 + 19) + 24LL) = -1;
+    *(_WORD *)(**((_QWORD **)v79 + 19) - 52LL) = -1;
+    v81 = *(_QWORD *)&v139.Signature;
+    *((_DWORD *)v79 + 26) |= *(_DWORD *)(*(_QWORD *)&v139.Signature + 104LL);
+    *((_QWORD *)v79 + 31) = *(_QWORD *)(v81 + 248);
+    *((_WORD *)v79 + 55) = 0;
+    *(_OWORD *)(v79 + 72) = *(_OWORD *)(v81 + 72);
+    *(_OWORD *)(v79 + 88) = *(_OWORD *)(v81 + 88);
+    *((_DWORD *)v79 + 32) = *(_DWORD *)(v81 + 128);
+    *((_DWORD *)v79 + 72) = *(_DWORD *)(v81 + 288);
+    *((_QWORD *)v79 + 6) = *(_QWORD *)(v81 + 48);
+    LdrpInsertDataTableEntry((__int64)v79);
+    LdrpLogDllState(*(_QWORD *)(v80 + 48), (unsigned __int16 *)(v80 + 72), 5285);
+    inited = RtlImageNtHeaderEx(3u, *(PVOID *)(v80 + 48), 0LL, (PIMAGE_NT_HEADERS *)&v139.FileHeader.TimeDateStamp);
+    v109 = inited;
+    if ( inited < 0 )
     {
-      return (unsigned int)v26;
+      return (unsigned int)inited;
     }
-    LdrpInsertModuleToIndex(v84, *(_DWORD **)&v145.FileHeader.TimeDateStamp);
-    v26 = LdrpProcessMappedModule(v84, 0, 1);
-    v115 = v26;
-    if ( v26 < 0 )
+    LdrpInsertModuleToIndex(v80, *(_DWORD **)&v139.FileHeader.TimeDateStamp);
+    inited = LdrpProcessMappedModule(v80, 0, 1);
+    v109 = inited;
+    if ( inited < 0 )
     {
-      return (unsigned int)v26;
+      return (unsigned int)inited;
     }
-    *(_QWORD *)(v84 + 56) = *(_QWORD *)(v85 + 56);
-    LdrpLogDllState(*(_QWORD *)(v84 + 48), (unsigned __int16 *)(v84 + 72), 5293);
-    *(_DWORD *)(*(_QWORD *)(v84 + 152) + 56LL) = 7;
+    *(_QWORD *)(v80 + 56) = *(_QWORD *)(v81 + 56);
+    LdrpLogDllState(*(_QWORD *)(v80 + 48), (unsigned __int16 *)(v80 + 72), 5293);
+    *(_DWORD *)(*(_QWORD *)(v80 + 152) + 56LL) = 7;
     if ( (*(_DWORD *)(ProcessEnvironmentBlock + 188) & 0x100) != 0 || (AvrfAppVerifierMode & 2) != 0 )
     {
-      v26 = AVrfInitializeVerifier(0, 0LL, 0LL, 1, DllHandle, 0LL);
-      v115 = v26;
-      if ( v26 >= 0 && (AvrfAppVerifierMode & 2) != 0 )
+      inited = AVrfInitializeVerifier(0, 0LL, 0LL, 1, DllHandle, 0LL);
+      v109 = inited;
+      if ( inited >= 0 && (AvrfAppVerifierMode & 2) != 0 )
       {
-        *(_DWORD *)(*(_QWORD *)(v84 + 152) + 56LL) = 9;
-        v26 = v115;
+        *(_DWORD *)(*(_QWORD *)(v80 + 152) + 56LL) = 9;
+        inited = v109;
       }
     }
     else
     {
-      v117[0] = 0;
-      v26 = LdrpInitializeGraphRecurse(*(_QWORD *)(v84 + 152), 0LL, v117);
-      v115 = v26;
+      v111[0] = 0;
+      inited = LdrpInitializeGraphRecurse(*(_QWORD *)(v80 + 152), 0LL, v111);
+      v109 = inited;
     }
-    if ( v26 < 0 )
+    if ( inited < 0 )
     {
-      return (unsigned int)v26;
+      return (unsigned int)inited;
     }
   }
   LdrpDropLastInProgressCount();
@@ -1157,14 +1150,14 @@ LABEL_173:
         LdrpLargePageDllKeyHandle = 0LL;
       }
     }
-    if ( v125 )
+    if ( v119 )
     {
-      NtClose(v125);
-      v125 = 0LL;
+      NtClose(v119);
+      v119 = 0LL;
     }
-    v26 = LdrpLoadWow64(&Destination);
-    v115 = v26;
-    if ( v26 >= 0 )
+    inited = LdrpLoadWow64(&Destination);
+    v109 = inited;
+    if ( inited >= 0 )
     {
       if ( *(_BYTE *)(ProcessEnvironmentBlock + 2) )
       {
@@ -1172,44 +1165,44 @@ LABEL_173:
       }
       LdrInitState = 3;
       _interlockedbittestandreset((volatile signed __int32 *)(ProcessEnvironmentBlock + 80), 1u);
-      g_LdrpWow64LdrpInitialize(v135);
+      g_LdrpWow64LdrpInitialize(v129);
       goto LABEL_290;
     }
-    return (unsigned int)v26;
+    return (unsigned int)inited;
   }
   ProcessInformation = 0LL;
   if ( UseCOR )
   {
-    v26 = LdrpCorInitialize((PVOID *)&ProcessInformation);
-    v115 = v26;
-    if ( v26 < 0 )
+    inited = LdrpCorInitialize((PVOID *)&ProcessInformation);
+    v109 = inited;
+    if ( inited < 0 )
     {
-      return (unsigned int)v26;
+      return (unsigned int)inited;
     }
-    v86 = v118;
-    if ( (_BYTE)v118 )
+    v82 = v112;
+    if ( (_BYTE)v112 )
     {
-      v26 = LdrpCorValidateImage(*(_QWORD *)(ProcessEnvironmentBlock + 16));
-      v115 = v26;
-      if ( v26 < 0 )
+      inited = LdrpCorValidateImage(*(_QWORD *)(ProcessEnvironmentBlock + 16));
+      v109 = inited;
+      if ( inited < 0 )
       {
-        return (unsigned int)v26;
+        return (unsigned int)inited;
       }
     }
-    if ( (v134->SameTebFlags & 0x400) != 0 )
+    if ( (v128->SameTebFlags & 0x400) != 0 )
     {
-      *(_QWORD *)(v135 + 128) = __ROR8__(LdrpCorExeMainRoutine, 64 - (SharedUserData.Cookie & 0x3F)) ^ SharedUserData.Cookie;
+      *(_QWORD *)(v129 + 128) = __ROR8__(LdrpCorExeMainRoutine, 64 - (SharedUserData.Cookie & 0x3F)) ^ SharedUserData.Cookie;
     }
   }
   else
   {
-    v86 = v118;
+    v82 = v112;
   }
-  v87 = LdrpInitializeTls();
-  v115 = v87;
-  if ( v87 < 0 )
+  v83 = LdrpInitializeTls();
+  v109 = v83;
+  if ( v83 < 0 )
   {
-    LODWORD(CallerAddressc) = v87;
+    LODWORD(CallerAddressc) = v83;
     LdrpLogInternal(
       (__int64)"minkernel\\ntdll\\ldrinit.c",
       6533LL,
@@ -1217,16 +1210,16 @@ LABEL_173:
       0,
       "Initializing TLS slots failed with status 0x%08lx\n",
       CallerAddressc);
-    return v115;
+    return v109;
   }
   if ( ProcessInformation )
   {
-    v116 = 0;
-    v88 = LdrpInitializeGraphRecurse(ProcessInformation[19], 0LL, &v116);
-    v115 = v88;
-    if ( v88 < 0 )
+    v110 = 0;
+    v84 = LdrpInitializeGraphRecurse(ProcessInformation[19], 0LL, &v110);
+    v109 = v84;
+    if ( v84 < 0 )
     {
-      LODWORD(CallerAddressc) = v88;
+      LODWORD(CallerAddressc) = v84;
       LdrpLogInternal(
         (__int64)"minkernel\\ntdll\\ldrinit.c",
         6552LL,
@@ -1234,14 +1227,14 @@ LABEL_173:
         0,
         "DllMain of MSCOREE (or its dependents) failed with status 0x%08lx\n",
         CallerAddressc);
-      return v115;
+      return v109;
     }
   }
-  v89 = LdrpInitializeImportRedirection();
-  v115 = v89;
-  if ( v89 < 0 )
+  v85 = LdrpInitializeImportRedirection();
+  v109 = v85;
+  if ( v85 < 0 )
   {
-    LODWORD(CallerAddressc) = v89;
+    LODWORD(CallerAddressc) = v85;
     LdrpLogInternal(
       (__int64)"minkernel\\ntdll\\ldrinit.c",
       6568LL,
@@ -1249,18 +1242,18 @@ LABEL_173:
       0,
       "Loading of import redirection module failed with status 0x%08x\n",
       CallerAddressc);
-    return v115;
+    return v109;
   }
   ProcessInformation = 0LL;
-  if ( (unsigned __int16)(v81->OptionalHeader.Subsystem - 2) <= 1u )
+  if ( (unsigned __int16)(v77->OptionalHeader.Subsystem - 2) <= 1u )
   {
-    v90 = LdrLoadDll((PCWSTR)0x4001, 0LL, &LdrpKernel32DllName, &DllHandle);
-    v115 = v90;
-    if ( v90 < 0 )
+    v86 = LdrLoadDll((PCWSTR)0x4001, 0LL, &LdrpKernel32DllName, &DllHandle);
+    v109 = v86;
+    if ( v86 < 0 )
     {
-      if ( v90 != STATUS_DLL_NOT_FOUND )
+      if ( v86 != STATUS_DLL_NOT_FOUND )
       {
-        LODWORD(v113) = v90;
+        LODWORD(v107) = v86;
         LdrpLogInternal(
           (__int64)"minkernel\\ntdll\\ldrinit.c",
           6726LL,
@@ -1268,14 +1261,14 @@ LABEL_173:
           0,
           "Loading Windows subsystem DLL \"%wZ\" failed with status 0x%08lx\n",
           &LdrpKernel32DllName,
-          v113);
-        return v115;
+          v107);
+        return v109;
       }
-      v95 = LdrLoadDll((PCWSTR)0x4001, 0LL, &LdrpKernelbaseDllName, &DllHandle);
-      v115 = v95;
-      if ( v95 < 0 )
+      v90 = LdrLoadDll((PCWSTR)0x4001, 0LL, &LdrpKernelbaseDllName, &DllHandle);
+      v109 = v90;
+      if ( v90 < 0 )
       {
-        LODWORD(v113) = v95;
+        LODWORD(v107) = v90;
         LdrpLogInternal(
           (__int64)"minkernel\\ntdll\\ldrinit.c",
           6699LL,
@@ -1283,14 +1276,14 @@ LABEL_173:
           0,
           "Loading Windows subsystem DLL \"%wZ\" failed with status 0x%08lx\n",
           &LdrpKernelbaseDllName,
-          v113);
-        return v115;
+          v107);
+        return v109;
       }
-      v97 = LdrpCodeAuthzInitialize(v96);
-      v115 = v97;
-      if ( (int)(v97 + 0x80000000) >= 0 && v97 != -1073741515 )
+      v91 = LdrpCodeAuthzInitialize();
+      v109 = v91;
+      if ( (int)(v91 + 0x80000000) >= 0 && v91 != -1073741515 )
       {
-        LODWORD(CallerAddressc) = v97;
+        LODWORD(CallerAddressc) = v91;
         LdrpLogInternal(
           (__int64)"minkernel\\ntdll\\ldrinit.c",
           6715LL,
@@ -1298,10 +1291,10 @@ LABEL_173:
           0,
           "LdrpCodeAuthzInitialize failed with status 0x%08lx\n",
           CallerAddressc);
-        return v115;
+        return v109;
       }
-      v115 = 0;
-      v94 = DllHandle;
+      v109 = 0;
+      v89 = DllHandle;
     }
     else
     {
@@ -1312,10 +1305,10 @@ LABEL_173:
                                     &Kernel32ThreadInitThunkFunction,
                                     0,
                                     retaddr);
-      v115 = ProcedureAddressForCaller;
+      v109 = ProcedureAddressForCaller;
       if ( ProcedureAddressForCaller < 0 )
       {
-        LODWORD(v114) = ProcedureAddressForCaller;
+        LODWORD(v108) = ProcedureAddressForCaller;
         LdrpLogInternal(
           (__int64)"minkernel\\ntdll\\ldrinit.c",
           6613LL,
@@ -1324,31 +1317,30 @@ LABEL_173:
           "Locating procedure \"%Z\" in Windows subsystem DLL \"%wZ\" failed with status 0x%08lx\n",
           &stru_180133DA0,
           &LdrpKernel32DllName,
-          v114);
-        return v115;
+          v108);
+        return v109;
       }
       LdrGetProcedureAddressForCaller(DllHandle, &stru_180133DC0, 0, (PVOID *)&ProcessInformation, 0, retaddr);
-      v92 = LdrpSnapKernelBaseExtensions();
-      v26 = v92;
-      v115 = v92;
-      if ( v92 < 0 )
+      inited = LdrpSnapKernelBaseExtensions();
+      v109 = inited;
+      if ( inited < 0 )
       {
-        return (unsigned int)v26;
+        return (unsigned int)inited;
       }
-      v26 = LdrpCodeAuthzInitialize((unsigned int)v92);
-      v115 = v26;
-      if ( v26 < 0 )
+      inited = LdrpCodeAuthzInitialize();
+      v109 = inited;
+      if ( inited < 0 )
       {
-        return (unsigned int)v26;
+        return (unsigned int)inited;
       }
       LoadedDll = LdrpFindLoadedDll(
                     &LdrpKernelbaseDllName.Length,
                     0LL,
-                    (volatile signed __int32 **)&v145.FileHeader.NumberOfSymbols);
-      v115 = LoadedDll;
+                    (volatile signed __int32 **)&v139.FileHeader.NumberOfSymbols);
+      v109 = LoadedDll;
       if ( LoadedDll < 0 )
       {
-        LODWORD(v113) = LoadedDll;
+        LODWORD(v107) = LoadedDll;
         LdrpLogInternal(
           (__int64)"minkernel\\ntdll\\ldrinit.c",
           6681LL,
@@ -1356,16 +1348,16 @@ LABEL_173:
           0,
           "Finding \"%wZ\" failed with status 0x%08lx\n",
           &LdrpKernelbaseDllName,
-          v113);
-        return v115;
+          v107);
+        return v109;
       }
-      v94 = *(PVOID *)(*(_QWORD *)&v145.FileHeader.NumberOfSymbols + 48LL);
+      v89 = *(PVOID *)(*(_QWORD *)&v139.FileHeader.NumberOfSymbols + 48LL);
     }
-    v98 = LdrGetProcedureAddressForCaller(v94, &stru_180133DE0, 0, (PVOID *)&v145.OptionalHeader, 0, retaddr);
-    v115 = v98;
-    if ( v98 < 0 )
+    v92 = LdrGetProcedureAddressForCaller(v89, &stru_180133DE0, 0, (PVOID *)&v139.OptionalHeader, 0, retaddr);
+    v109 = v92;
+    if ( v92 < 0 )
     {
-      LODWORD(CallerAddressc) = v98;
+      LODWORD(CallerAddressc) = v92;
       LdrpLogInternal(
         (__int64)"minkernel\\ntdll\\ldrinit.c",
         6744LL,
@@ -1373,13 +1365,13 @@ LABEL_173:
         0,
         "Finding KernelbasePostInit failed with status 0x%08lx\n",
         CallerAddressc);
-      return v115;
+      return v109;
     }
-    v99 = (*(__int64 (**)(void))&v145.OptionalHeader.Magic)();
-    v115 = v99;
-    if ( v99 < 0 )
+    v93 = (*(__int64 (**)(void))&v139.OptionalHeader.Magic)();
+    v109 = v93;
+    if ( v93 < 0 )
     {
-      LODWORD(CallerAddressc) = v99;
+      LODWORD(CallerAddressc) = v93;
       LdrpLogInternal(
         (__int64)"minkernel\\ntdll\\ldrinit.c",
         6752LL,
@@ -1387,59 +1379,59 @@ LABEL_173:
         0,
         "Calling KernelbasePostInit failed with status 0x%08lx\n",
         CallerAddressc);
-      return v115;
+      return v109;
     }
-    v115 = 0;
+    v109 = 0;
   }
   LdrpDrainWorkQueue(0);
   SbObtainTraceHandle(0LL);
-  v100 = v138;
-  if ( v138 && *(_DWORD *)(v138 + 528) )
+  v94 = v132;
+  if ( v132 && *(_DWORD *)(v132 + 528) )
   {
     *(_QWORD *)(ProcessEnvironmentBlock + 736) = 0LL;
-    LdrpInitShimEngine(v100);
+    LdrpInitShimEngine(v94);
   }
-  v101 = RtlpForceCSDebugInfoCreation;
+  v95 = RtlpForceCSDebugInfoCreation;
   if ( (NtCurrentPeb()->AppCompatFlags.LowPart & 0x400000) != 0 )
   {
-    v101 = 1;
+    v95 = 1;
   }
-  RtlpForceCSDebugInfoCreation = v101;
-  v102 = v139;
+  RtlpForceCSDebugInfoCreation = v95;
+  v96 = v133;
   if ( (NtCurrentPeb()->AppCompatFlags.LowPart & 0x10000000) != 0 )
   {
-    *(_DWORD *)(v139 + 1036) = 1;
+    *(_DWORD *)(v133 + 1036) = 1;
   }
-  LdrpEnableParallelLoading(*(_DWORD *)(v102 + 1036));
+  LdrpEnableParallelLoading(*(_DWORD *)(v96 + 1036));
   LdrInitState = 1;
   *(_DWORD *)(*(_QWORD *)(LdrpImageEntry + 152) + 56LL) = 2;
-  **(_DWORD **)&v145.OptionalHeader.DataDirectory[13] = 0;
-  if ( v86 )
+  **(_DWORD **)&v139.OptionalHeader.DataDirectory[13] = 0;
+  if ( v82 )
   {
-    v103 = LdrpCorProcessImports(LdrpImageEntry);
+    v97 = LdrpCorProcessImports(LdrpImageEntry);
 LABEL_267:
-    v115 = v103;
-    v104 = v103;
+    v109 = v97;
+    v98 = v97;
     goto LABEL_268;
   }
   LdrpThreadTokenSetMainThreadToken();
-  v145.OptionalHeader.DataDirectory[12].VirtualAddress |= 1u;
-  LdrpMapAndSnapDependency((__int64)&v145.OptionalHeader.DataDirectory[8]);
+  v139.OptionalHeader.DataDirectory[12].VirtualAddress |= 1u;
+  LdrpMapAndSnapDependency((__int64)&v139.OptionalHeader.DataDirectory[8]);
   LdrpDrainWorkQueue(1);
   if ( LdrpMainThreadToken )
   {
     LdrpThreadTokenUnsetMainThreadToken();
   }
-  v104 = v115;
-  if ( (v115 & 0x80000000) == 0 )
+  v98 = v109;
+  if ( (v109 & 0x80000000) == 0 )
   {
-    v103 = LdrpPrepareModuleForExecution(LdrpImageEntry, *(_QWORD *)&v145.OptionalHeader.DataDirectory[13]);
+    v97 = LdrpPrepareModuleForExecution(LdrpImageEntry, *(_QWORD *)&v139.OptionalHeader.DataDirectory[13]);
     goto LABEL_267;
   }
 LABEL_268:
-  if ( v104 < 0 )
+  if ( v98 < 0 )
   {
-    LODWORD(CallerAddressc) = v104;
+    LODWORD(CallerAddressc) = v98;
     LdrpLogInternal(
       (__int64)"minkernel\\ntdll\\ldrinit.c",
       6969LL,
@@ -1447,22 +1439,22 @@ LABEL_268:
       0,
       "Walking the import tables of the executable and its static imports failed with status 0x%08lx\n",
       CallerAddressc);
-    return v115;
+    return v109;
   }
   LdrInitState = 2;
-  v26 = LdrpInitializePatchData();
-  v115 = v26;
-  if ( v26 < 0 )
+  inited = LdrpInitializePatchData();
+  v109 = inited;
+  if ( inited < 0 )
   {
-    return (unsigned int)v26;
+    return (unsigned int)inited;
   }
   if ( LdrpIsHotPatchingEnabled )
   {
     PatchImage = LdrpLoadPatchImage(*(const void **)(LdrpImageEntry + 48));
-    v115 = PatchImage;
+    v109 = PatchImage;
     if ( PatchImage < 0 )
     {
-      LODWORD(v113) = PatchImage;
+      LODWORD(v107) = PatchImage;
       LdrpLogInternal(
         (__int64)"minkernel\\ntdll\\ldrinit.c",
         7001LL,
@@ -1470,8 +1462,8 @@ LABEL_268:
         0,
         "Loading Windows subsystem DLL \"%wZ\" failed with status 0x%08lx\n",
         LdrpImageEntry + 88,
-        v113);
-      return v115;
+        v107);
+      return v109;
     }
   }
   if ( *(_BYTE *)(ProcessEnvironmentBlock + 2) )
@@ -1481,38 +1473,38 @@ LABEL_268:
   LdrpDropLastInProgressCount();
   if ( Kernel32ThreadInitThunkFunction )
   {
-    v26 = ((__int64 (__fastcall *)(__int64, _QWORD, _QWORD))Kernel32ThreadInitThunkFunction)(1LL, 0LL, 0LL);
-    v115 = v26;
-    if ( v26 < 0 )
+    inited = ((__int64 (__fastcall *)(__int64, _QWORD, _QWORD))Kernel32ThreadInitThunkFunction)(1LL, 0LL, 0LL);
+    v109 = inited;
+    if ( inited < 0 )
     {
-      return (unsigned int)v26;
+      return (unsigned int)inited;
     }
-    v26 = LdrpInitializePerUserWindowsDirectory((__int64 (__fastcall *)(_BYTE *, __int64))ProcessInformation);
-    v115 = v26;
-    if ( v26 < 0 )
+    inited = LdrpInitializePerUserWindowsDirectory((__int64 (__fastcall *)(_BYTE *, __int64))ProcessInformation);
+    v109 = inited;
+    if ( inited < 0 )
     {
-      return (unsigned int)v26;
+      return (unsigned int)inited;
     }
   }
-  LdrpProcessInitContextRecord = v135;
+  LdrpProcessInitContextRecord = v129;
   LdrpDrainWorkQueue(0);
   LdrpAcquireLoaderLock();
-  v116 = 0;
-  v115 = LdrpInitializeGraphRecurse(
+  v110 = 0;
+  v109 = LdrpInitializeGraphRecurse(
            *(_QWORD *)(LdrpImageEntry + 152),
-           *(_QWORD *)&v145.OptionalHeader.DataDirectory[13],
-           &v116);
-  LdrpReleaseLoaderLock(v106, 9, v115);
-  LdrpFreeLoadContextOfNode(*(_QWORD **)(LdrpImageEntry + 152), *(_QWORD *)&v145.OptionalHeader.DataDirectory[13]);
+           *(_QWORD *)&v139.OptionalHeader.DataDirectory[13],
+           &v110);
+  LdrpReleaseLoaderLock(v100, 9, v109);
+  LdrpFreeLoadContextOfNode(*(_QWORD **)(LdrpImageEntry + 152), *(_QWORD *)&v139.OptionalHeader.DataDirectory[13]);
   LdrpDropLastInProgressCount();
   LdrpProcessInitContextRecord = 0LL;
-  if ( v147 )
+  if ( v141 )
   {
     RtlReleasePath(Path[0]);
   }
-  if ( (v115 & 0x80000000) != 0 )
+  if ( (v109 & 0x80000000) != 0 )
   {
-    LODWORD(CallerAddressc) = v115;
+    LODWORD(CallerAddressc) = v109;
     LdrpLogInternal(
       (__int64)"minkernel\\ntdll\\ldrinit.c",
       7132LL,
@@ -1520,44 +1512,44 @@ LABEL_268:
       0,
       "Running the init routines of the executable's static imports failed with status 0x%08lx\n",
       CallerAddressc);
-    return v115;
+    return v109;
   }
   LdrpInitializeSmtDelayedSleep();
   if ( *(_WORD *)(LdrpImageEntry + 110) )
   {
-    v145.OptionalHeader.SizeOfHeapCommit = 72LL;
-    v145.OptionalHeader.LoaderFlags = 1;
-    memset(v145.OptionalHeader.DataDirectory, 0, 56);
+    v139.OptionalHeader.SizeOfHeapCommit = 72LL;
+    v139.OptionalHeader.LoaderFlags = 1;
+    memset(v139.OptionalHeader.DataDirectory, 0, 56);
     RtlActivateActivationContextUnsafeFast(
-      (__int64)&v145.OptionalHeader.SizeOfHeapCommit,
+      (__int64)&v139.OptionalHeader.SizeOfHeapCommit,
       *(_QWORD *)(LdrpImageEntry + 136));
     LdrpCallTlsInitializers(1u, (__int64 *)LdrpImageEntry);
-    RtlDeactivateActivationContextUnsafeFast((__int64)&v145.OptionalHeader.SizeOfHeapCommit);
+    RtlDeactivateActivationContextUnsafeFast((__int64)&v139.OptionalHeader.SizeOfHeapCommit);
   }
   if ( g_ShimsEnabled
     && !((unsigned __int8 (__fastcall *)(UNICODE_STRING *, __int64))(__ROR8__(
                                                                        g_pfnSE_InstallAfterInit,
                                                                        64 - (SharedUserData.Cookie & 0x3F)) ^ SharedUserData.Cookie))(
-          &v128,
-          v100) )
+          &v122,
+          v94) )
   {
     g_ShimsEnabled = 0;
     LdrUnloadDll(g_pShimEngineModule);
     g_pShimEngineModule = 0LL;
   }
-  v107 = *(void (**)(void))(ProcessEnvironmentBlock + 560);
-  if ( v107 )
+  v101 = *(void (**)(void))(ProcessEnvironmentBlock + 560);
+  if ( v101 )
   {
-    v107();
+    v101();
   }
 LABEL_290:
   if ( Handle )
   {
     NtClose(Handle);
   }
-  if ( v125 )
+  if ( v119 )
   {
-    NtClose(v125);
+    NtClose(v119);
   }
   return 0LL;
 }

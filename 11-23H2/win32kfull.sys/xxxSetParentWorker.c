@@ -99,7 +99,7 @@ struct tagWND *__fastcall xxxSetParentWorker(struct tagWND *a1, struct tagWND *a
   __int64 v44; // rcx
   __int64 v45; // r8
   struct CRecalcProp *RecalcProperty; // rax
-  __int64 v48; // rdx
+  int v48; // edx
   bool v49; // cf
   __int64 v50; // rcx
   __int64 CurrentProcessWin32Process; // rax
@@ -263,7 +263,7 @@ LABEL_101:
       *((_DWORD *)a1 + 80) = v53 & 0xFFFFFBFF;
       PostShellHookMessagesEx(0x36u, *(_QWORD *)a1, 0LL);
     }
-    v48 = 3LL;
+    v48 = 3;
     goto LABEL_80;
   }
 LABEL_24:
@@ -324,7 +324,7 @@ LABEL_24:
         CRecalcProp::RemoveRecalcProperty(a1);
       }
     }
-    v48 = 4LL;
+    v48 = 4;
 LABEL_80:
     WindowMargins::CheckForChanges(a1, v48);
   }

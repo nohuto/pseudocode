@@ -33,7 +33,7 @@ int __fastcall FsRtlAcquireAutoExpandPushLockExclusive(__int64 a1)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire(a1, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1, 0LL);
   v4 = (char *)v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a1, 0LL) )
   {

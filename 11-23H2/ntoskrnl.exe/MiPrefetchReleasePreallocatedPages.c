@@ -8,9 +8,8 @@
  *     MiReturnCommit
  */
 
-void __fastcall MiPrefetchReleasePreallocatedPages(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall MiPrefetchReleasePreallocatedPages(__int64 a1, __int64 a2, __int64 a3, int a4)
 {
-  int v5; // ebp
   __int64 v6; // rcx
   unsigned __int64 v9; // rbx
   struct _KPRCB *CurrentPrcb; // r8
@@ -20,17 +19,16 @@ void __fastcall MiPrefetchReleasePreallocatedPages(__int64 a1, __int64 a2, __int
 
   *(_QWORD *)a1 = 0LL;
   *(_QWORD *)(a1 + 8) = 0LL;
-  v5 = a4;
   v6 = *(_QWORD *)(a2 + 88);
   if ( v6 )
   {
     MiFreePageChain(v6);
     *(_QWORD *)(a2 + 88) = 0LL;
   }
-  if ( v5 && *(_DWORD *)(a1 + 16) )
+  if ( a4 && *(_DWORD *)(a1 + 16) )
   {
     v9 = 512LL;
-    MiReturnCommit(a3, 0x200uLL, a3, a4);
+    MiReturnCommit(a3, 0x200uLL);
     if ( (_UNKNOWN *)a3 != &MiSystemPartition )
     {
       goto LABEL_15;

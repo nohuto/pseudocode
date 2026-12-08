@@ -560,7 +560,7 @@ LABEL_104:
     {
       if ( (*(_BYTE *)(*((_QWORD *)DeferredContext + 32) + 144LL) & 1) != 0 )
       {
-        started = ExecutePccCommand(v4[32], 0LL);
+        started = ExecutePccCommand(v4[32]);
         if ( started < 0 )
         {
           goto LABEL_104;

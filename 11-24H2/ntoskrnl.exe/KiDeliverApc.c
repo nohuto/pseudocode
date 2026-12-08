@@ -61,7 +61,7 @@ void __fastcall KiDeliverApc(char a1, struct _LIST_ENTRY *Flink, __int64 a3)
   struct _LIST_ENTRY *v20; // rcx
   struct _LIST_ENTRY *v21; // rax
   _LIST_ENTRY *v22; // r14
-  void (__noreturn *v23)(__int64, __int64, __int64, __int64, __int64); // r13
+  void (__noreturn *v23)(); // r13
   unsigned __int8 v24; // cl
   unsigned int v25; // esi
   unsigned __int8 UserApcPendingAll; // si
@@ -231,7 +231,7 @@ void __fastcall KiDeliverApc(char a1, struct _LIST_ENTRY *Flink, __int64 a3)
       __writecr8(0LL);
       if ( (char *)v44 == (char *)KiSchedulerApc )
       {
-        KiSchedulerApc((__int64)P, (__int64)v42, (__int64)Blink);
+        KiSchedulerApc((__int64)P);
       }
       else if ( (char *)v44 == (char *)EtwpTraceImageUnloadApc )
       {
@@ -397,7 +397,7 @@ LABEL_41:
       v34->Flink = v33;
       v3 = (__int64)&v27[-1];
       v33->Blink = v34;
-      v23 = (void (__noreturn *)(__int64, __int64, __int64, __int64, __int64))v29;
+      v23 = (void (__noreturn *)())v29;
       BYTE2(v28[5].Flink) = 0;
       v47 = v32;
       if ( v27 != (_LIST_ENTRY *)16 )
@@ -430,7 +430,8 @@ LABEL_65:
       {
         if ( v23 == KiSchedulerApcTerminate )
         {
-          KiSchedulerApcTerminate(v3, (__int64)&v44, (__int64)&P, (__int64)&v42, (__int64)&Blink);
+          BugCheckParameter4 = (ULONG_PTR)&Blink;
+          KiSchedulerApcTerminate();
         }
         BugCheckParameter4 = (ULONG_PTR)&Blink;
         if ( (char *)v23 == (char *)PspUserApcReserveKernelRoutine )

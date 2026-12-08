@@ -11,7 +11,7 @@
  *     RtlpInterlockedPushEntrySList
  */
 
-__int64 __fastcall ViFreeTrackedPool(ULONG_PTR BugCheckParameter2, __int64 BugCheckParameter3, char a3, int a4)
+__int64 __fastcall ViFreeTrackedPool(ULONG_PTR BugCheckParameter2, ULONG_PTR BugCheckParameter3, char a3, int a4)
 {
   ULONG_PTR v5; // rbp
   __int64 *v7; // rdi
@@ -19,11 +19,10 @@ __int64 __fastcall ViFreeTrackedPool(ULONG_PTR BugCheckParameter2, __int64 BugCh
   unsigned __int64 v9; // r15
   _SLIST_HEADER *v10; // r14
   _QWORD *v11; // rdi
-  __int64 v12; // rdx
-  unsigned int v13; // r13d
-  unsigned __int64 v14; // rbp
-  volatile signed __int32 *v15; // r8
-  volatile signed __int64 *v16; // rcx
+  unsigned int v12; // r13d
+  unsigned __int64 v13; // rbp
+  volatile signed __int32 *v14; // r8
+  volatile signed __int64 *v15; // rcx
   __int64 result; // rax
 
   v5 = BugCheckParameter3;
@@ -45,7 +44,7 @@ __int64 __fastcall ViFreeTrackedPool(ULONG_PTR BugCheckParameter2, __int64 BugCh
   v10 = *(_SLIST_HEADER **)(v9 + 8);
   if ( (VfRuleClasses & 1) != 0 )
   {
-    if ( (v8 & 3) != 0 || !MmIsAddressValidEx(*v7, BugCheckParameter3) )
+    if ( (v8 & 3) != 0 || !MmIsAddressValidEx(*v7) )
     {
       CarReportRuleViolationFromNt(0xC4u, 0x13AuLL, BugCheckParameter2, v8, (ULONG_PTR)v7, 0, 0LL);
     }
@@ -53,7 +52,7 @@ __int64 __fastcall ViFreeTrackedPool(ULONG_PTR BugCheckParameter2, __int64 BugCh
     {
       CarReportRuleViolationFromNt(0xC4u, 0x13BuLL, BugCheckParameter2, v9 + 16, (ULONG_PTR)v7, 0, 0LL);
     }
-    if ( ((unsigned __int8)v10 & 3) != 0 || !MmIsAddressValidEx((__int64)&v10[2].Region, v12) )
+    if ( ((unsigned __int8)v10 & 3) != 0 || !MmIsAddressValidEx((__int64)&v10[2].Region) )
     {
       CarReportRuleViolationFromNt(0xC4u, 0x13CuLL, BugCheckParameter2, (ULONG_PTR)v10, v9 + 8, 0, 0LL);
     }
@@ -84,20 +83,20 @@ __int64 __fastcall ViFreeTrackedPool(ULONG_PTR BugCheckParameter2, __int64 BugCh
   }
   *v11 |= 1uLL;
   RtlpInterlockedPushEntrySList(v10 + 5, (PSLIST_ENTRY)v8);
-  v13 = a3 & 1;
-  v14 = -(__int64)v5;
-  v15 = &dword_140F04C24;
-  v16 = &qword_140F04C38;
-  if ( !v13 )
+  v12 = a3 & 1;
+  v13 = -(__int64)v5;
+  v14 = &dword_140F04C24;
+  v15 = &qword_140F04C38;
+  if ( !v12 )
   {
-    v15 = &dword_140F04C28;
-    v16 = &qword_140F04C40;
+    v14 = &dword_140F04C28;
+    v15 = &qword_140F04C40;
   }
-  result = v13 ^ 1LL;
-  _InterlockedAdd64((volatile signed __int64 *)&v10[8].Alignment + result, v14);
+  result = v12 ^ 1LL;
+  _InterlockedAdd64((volatile signed __int64 *)&v10[8].Alignment + result, v13);
   _InterlockedDecrement((volatile signed __int32 *)&v10[7] + result);
-  _InterlockedAdd64(v16, v14);
-  _InterlockedDecrement(v15);
+  _InterlockedAdd64(v15, v13);
+  _InterlockedDecrement(v14);
   _InterlockedIncrement(&dword_140F04C10);
   return result;
 }

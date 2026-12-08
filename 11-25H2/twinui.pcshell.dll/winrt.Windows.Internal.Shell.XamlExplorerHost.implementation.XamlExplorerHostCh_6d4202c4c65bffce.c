@@ -10,7 +10,7 @@
 
 LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow_WASDK::s_WndProc(
         HWND hWnd,
-        __int64 uMsg,
+        UINT uMsg,
         WPARAM wParam,
         LPARAM lParam,
         UINT_PTR uIdSubclass,
@@ -29,7 +29,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
     return 0LL;
   }
   dwRefData = v7;
-  winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef(v7, uMsg, wParam, lParam);
+  winrt::impl::root_implements<GamingFallbackWindow,IInspectable>::AddRef(v7);
   if ( v9 == 33 && (*(_BYTE *)(v7 + 108) & 1) != 0 )
   {
     v11 = 3LL;

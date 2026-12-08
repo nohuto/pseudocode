@@ -80,7 +80,7 @@ __int64 __fastcall EmpProviderRegister(
   v8 = SiloContext;
   v10 = 0;
   v11 = 0;
-  v12 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL, 0LL);
+  v12 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL);
   v13 = _interlockedbittestandset64((volatile signed __int32 *)&EmpDatabaseLock, 0LL);
   v14 = v12;
   if ( v13 )

@@ -44,13 +44,13 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                 v5);
   if ( CanCastTo == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v8, &GUID_d46fa868_2e4e_4a72_a424_ffa395eadf33, (char *)this + 104) )
+    if ( InlineIsEqualGUID(v8, &GUID_d46fa868_2e4e_4a72_a424_ffa395eadf33) )
     {
       *a3 = v10;
       CanCastTo = 0;
       goto LABEL_9;
     }
-    if ( InlineIsEqualGUID(v9, &GUID_f8a6c78c_9f19_4417_aaf5_c9807f8aee4f, &v10[1]) )
+    if ( InlineIsEqualGUID(v9, &GUID_f8a6c78c_9f19_4417_aaf5_c9807f8aee4f) )
     {
       *a3 = v12;
     }

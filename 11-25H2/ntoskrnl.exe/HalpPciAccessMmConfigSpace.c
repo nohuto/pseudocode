@@ -21,12 +21,11 @@ char __fastcall HalpPciAccessMmConfigSpace(
   __int64 v10; // r10
   unsigned int i; // eax
   __int64 v12; // rbx
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  unsigned __int64 v15; // rbp
-  unsigned int v16; // eax
-  signed __int32 v28[8]; // [rsp+0h] [rbp-68h] BYREF
-  __int128 v29; // [rsp+20h] [rbp-48h]
+  __int64 v13; // rcx
+  unsigned __int64 v14; // rbp
+  unsigned int v15; // eax
+  signed __int32 v27[8]; // [rsp+0h] [rbp-68h] BYREF
+  __int128 v28; // [rsp+20h] [rbp-48h]
 
   v6 = a5;
   v8 = a6;
@@ -35,7 +34,7 @@ char __fastcall HalpPciAccessMmConfigSpace(
   {
     return 0;
   }
-  v29 = 0LL;
+  v28 = 0LL;
   if ( HalpPciAmdK8SpecialLocationHack != -1 )
   {
     if ( HalpPciAmdK8SpecialLocationHack != 1 )
@@ -51,15 +50,15 @@ LABEL_14:
   }
   _RAX = 0LL;
   __asm { cpuid }
-  *(_QWORD *)&v29 = __PAIR64__(_RBX, _RAX);
-  *((_QWORD *)&v29 + 1) = __PAIR64__(_RDX, _RCX);
+  *(_QWORD *)&v28 = __PAIR64__(_RBX, _RAX);
+  *((_QWORD *)&v28 + 1) = __PAIR64__(_RDX, _RCX);
   if ( (_DWORD)_RBX == 1752462657 && (_DWORD)_RDX == 1769238117 && (_DWORD)_RCX == 1145913699 )
   {
     _RAX = 1LL;
     __asm { cpuid }
-    LODWORD(v29) = _RAX;
-    *(_QWORD *)((char *)&v29 + 4) = __PAIR64__(_RCX, _RBX);
-    HIDWORD(v29) = _RDX;
+    LODWORD(v28) = _RAX;
+    *(_QWORD *)((char *)&v28 + 4) = __PAIR64__(_RCX, _RBX);
+    HIDWORD(v28) = _RDX;
     if ( (((unsigned int)_RAX >> 8) & 0xF) == 0xF && (_RAX & 0xFF00000) == 0 )
     {
       HalpPciAmdK8SpecialLocationHack = 1;
@@ -75,25 +74,24 @@ LABEL_4:
       && (unsigned __int8)v10 >= *(_BYTE *)(v12 + HalpPciMcfgTable + 54)
       && (unsigned __int8)v10 <= *(_BYTE *)(v12 + HalpPciMcfgTable + 55) )
     {
-      v13 = a3 >> 5;
-      v14 = *(_QWORD *)(v12 + HalpPciMcfgTable + 44) + ((v13 + 8 * ((a3 & 0x1F) + 32 * v10)) << 12);
-      if ( !v14 )
+      v13 = *(_QWORD *)(v12 + HalpPciMcfgTable + 44) + (((a3 >> 5) + 8 * ((a3 & 0x1F) + 32 * v10)) << 12);
+      if ( !v13 )
       {
         return 0;
       }
-      v15 = HalpPciMapMmConfigPhysicalAddress(v14, v13);
+      v14 = HalpPciMapMmConfigPhysicalAddress(v13);
       if ( a6 )
       {
         do
         {
-          v16 = guard_dispatch_icall_no_overrides(v15, a4, v6);
-          v6 += v16;
-          a4 += v16;
-          v8 -= v16;
+          v15 = guard_dispatch_icall_no_overrides(v14, a4, v6);
+          v6 += v15;
+          a4 += v15;
+          v8 -= v15;
         }
         while ( v8 );
       }
-      _InterlockedOr(v28, 0);
+      _InterlockedOr(v27, 0);
       return 1;
     }
   }

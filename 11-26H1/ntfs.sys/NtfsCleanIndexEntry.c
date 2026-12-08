@@ -105,7 +105,7 @@ char __fastcall NtfsCleanIndexEntry(
       }
       NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 1320760LL);
     }
-    if ( !NtfsIsZeroMemory(v17, (unsigned int)(v18 - (_DWORD)v17), (unsigned int)(v18 - (_DWORD)v17)) )
+    if ( !NtfsIsZeroMemory(v17, (unsigned int)(v18 - (_DWORD)v17)) )
     {
       memset(v20, 0, v19);
       *a9 = 1;
@@ -141,7 +141,7 @@ char __fastcall NtfsCleanIndexEntry(
     }
     NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 1320808LL);
   }
-  result = NtfsIsZeroMemory(v15, (unsigned int)(v21 - (_DWORD)v15), (unsigned int)(v21 - (_DWORD)v15));
+  result = NtfsIsZeroMemory(v15, (unsigned int)(v21 - (_DWORD)v15));
   if ( !result )
   {
     result = (unsigned __int8)memset(v24, 0, v23);

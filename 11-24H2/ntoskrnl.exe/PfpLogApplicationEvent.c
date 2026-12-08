@@ -13,112 +13,112 @@
  *     PsReferencePartitionSafe
  */
 
-__int64 __fastcall PfpLogApplicationEvent(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall PfpLogApplicationEvent(__int64 a1)
 {
-  __int64 v3; // rdi
-  char v5; // r8
-  __int64 v6; // r14
-  unsigned int v7; // ebx
-  __int64 v9; // rax
-  __int64 v10; // rcx
-  __int64 v11; // rcx
-  int v12; // eax
+  __int64 v1; // rdi
+  char v3; // r8
+  __int64 v4; // r14
+  unsigned int v5; // ebx
+  __int64 v7; // rax
+  __int64 v8; // rcx
+  __int64 v9; // rcx
+  int v10; // eax
   __int64 DirectoryFrameFromProcess; // rax
-  unsigned __int16 *v14; // rdx
-  __int64 v15; // r9
-  __int64 v16; // rdx
-  unsigned int v17; // ebx
+  unsigned __int16 *v12; // rdx
+  __int64 v13; // r9
+  __int64 v14; // rdx
+  unsigned int v15; // ebx
   unsigned int SessionId; // eax
-  int v19; // edx
-  int v20; // ebx
-  __int64 v21; // rcx
-  int v22; // eax
+  int v17; // edx
+  int v18; // ebx
+  __int64 v19; // rcx
+  int v20; // eax
   size_t Size; // [rsp+20h] [rbp-E0h]
-  int v24[2]; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v25; // [rsp+58h] [rbp-A8h]
-  PVOID v26; // [rsp+60h] [rbp-A0h]
-  int v27; // [rsp+68h] [rbp-98h]
-  int v28; // [rsp+6Ch] [rbp-94h]
-  __int64 v29; // [rsp+70h] [rbp-90h]
-  __int64 v30; // [rsp+78h] [rbp-88h]
-  __int64 v31; // [rsp+80h] [rbp-80h]
-  int v32; // [rsp+88h] [rbp-78h]
-  unsigned __int16 v33; // [rsp+8Ch] [rbp-74h]
-  _WORD v34[989]; // [rsp+8Eh] [rbp-72h] BYREF
-  __int64 v35; // [rsp+848h] [rbp+748h]
+  int v22[2]; // [rsp+50h] [rbp-B0h] BYREF
+  __int64 v23; // [rsp+58h] [rbp-A8h]
+  PVOID v24; // [rsp+60h] [rbp-A0h]
+  int v25; // [rsp+68h] [rbp-98h]
+  int v26; // [rsp+6Ch] [rbp-94h]
+  __int64 v27; // [rsp+70h] [rbp-90h]
+  __int64 v28; // [rsp+78h] [rbp-88h]
+  __int64 v29; // [rsp+80h] [rbp-80h]
+  int v30; // [rsp+88h] [rbp-78h]
+  unsigned __int16 v31; // [rsp+8Ch] [rbp-74h]
+  _WORD v32[989]; // [rsp+8Eh] [rbp-72h] BYREF
+  __int64 v33; // [rsp+848h] [rbp+748h]
 
-  v3 = *(_QWORD *)(a1 + 1880);
-  if ( PsReferencePartitionSafe(v3, a2, a3, a2) )
+  v1 = *(_QWORD *)(a1 + 1880);
+  if ( PsReferencePartitionSafe(v1) )
   {
-    v6 = *(_QWORD *)(v3 + 32);
-    if ( v3 && v6 && *(_DWORD *)(v6 + 600) < *(_DWORD *)(v6 + 604) )
+    v4 = *(_QWORD *)(v1 + 32);
+    if ( v1 && v4 && *(_DWORD *)(v4 + 600) < *(_DWORD *)(v4 + 604) )
     {
-      v9 = *(unsigned int *)(a1 + 464);
-      v10 = *(_QWORD *)(a1 + 504);
-      v35 = 0LL;
-      if ( v5 )
+      v7 = *(unsigned int *)(a1 + 464);
+      v8 = *(_QWORD *)(a1 + 504);
+      v33 = 0LL;
+      if ( v3 )
       {
-        v21 = *(_QWORD *)(a1 + 464) ^ v10;
-        v19 = 14;
-        *(_QWORD *)v24 = v9;
-        LODWORD(v26) = v9;
-        v22 = *(_DWORD *)(a1 + 900);
-        v25 = v21 & 0x1FFFFFFFFFFFFFFFLL;
-        v20 = 24;
-        HIDWORD(v26) = v22;
+        v19 = *(_QWORD *)(a1 + 464) ^ v8;
+        v17 = 14;
+        *(_QWORD *)v22 = v7;
+        LODWORD(v24) = v7;
+        v20 = *(_DWORD *)(a1 + 900);
+        v23 = v19 & 0x1FFFFFFFFFFFFFFFLL;
+        v18 = 24;
+        HIDWORD(v24) = v20;
       }
       else
       {
-        v31 = v9;
-        v28 = v9;
-        v24[1] = 0;
-        v32 = 0;
-        v11 = (*(_QWORD *)(a1 + 464) ^ v10) & 0x1FFFFFFFFFFFFFFFLL;
-        v34[0] = 0;
-        v12 = *(_DWORD *)(a1 + 900);
-        v29 = v11;
-        v27 = v12;
+        v29 = v7;
+        v26 = v7;
+        v22[1] = 0;
+        v30 = 0;
+        v9 = (*(_QWORD *)(a1 + 464) ^ v8) & 0x1FFFFFFFFFFFFFFFLL;
+        v32[0] = 0;
+        v10 = *(_DWORD *)(a1 + 900);
+        v27 = v9;
+        v25 = v10;
         DirectoryFrameFromProcess = MmGetDirectoryFrameFromProcess(a1);
-        v15 = *v14;
-        v16 = *((_QWORD *)v14 + 1);
-        v17 = v15;
-        v30 = DirectoryFrameFromProcess;
-        if ( (unsigned int)v15 > 0x7C0 )
+        v13 = *v12;
+        v14 = *((_QWORD *)v12 + 1);
+        v15 = v13;
+        v28 = DirectoryFrameFromProcess;
+        if ( (unsigned int)v13 > 0x7C0 )
         {
-          v17 = 1984;
+          v15 = 1984;
         }
-        v33 = v17 >> 1;
-        memmove(v34, (const void *)(v15 + v16 - v17), v17);
-        v34[v33] = 0;
-        v24[0] = PsGetSessionId(a1);
+        v31 = v15 >> 1;
+        memmove(v32, (const void *)(v13 + v14 - v15), v15);
+        v32[v31] = 0;
+        v22[0] = PsGetSessionId(a1);
         SessionId = PsGetSessionId(a1);
-        v19 = 1;
-        v20 = v17 + 64;
-        v26 = PsIdleProcess;
-        v25 = SessionId;
+        v17 = 1;
+        v18 = v15 + 64;
+        v24 = PsIdleProcess;
+        v23 = SessionId;
       }
-      LODWORD(Size) = v20;
-      v7 = PfLogEvent(
-             v6,
-             v19,
+      LODWORD(Size) = v18;
+      v5 = PfLogEvent(
+             v4,
+             v17,
              dword_140E6718C
            + (unsigned int)((((SharedUserData.TickCountMultiplier
                              * (unsigned __int64)SharedUserData.ReservedTickCountOverlay[1]) << 8)
                            + ((SharedUserData.TickCountMultiplier * (unsigned __int64)SharedUserData.TickCount.LowPart) >> 24)) >> 10),
-             v24,
+             v22,
              Size);
       goto LABEL_5;
     }
   }
   else
   {
-    v3 = 0LL;
+    v1 = 0LL;
   }
-  v7 = -1073741637;
-  if ( v3 )
+  v5 = -1073741637;
+  if ( v1 )
   {
 LABEL_5:
-    PsDereferencePartition(v3, 1951426128LL);
+    PsDereferencePartition(v1);
   }
-  return v7;
+  return v5;
 }

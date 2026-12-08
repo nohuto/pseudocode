@@ -27,7 +27,7 @@ _QWORD *__fastcall IppScheduleWolUpdateOnPowerSourceChangeForProtocol(__int64 a1
       break;
     }
     v7 = result[2];
-    IppScheduleWolUpdateOnPowerSourceChangeForInterface((__int64)result, a2, v7);
+    IppScheduleWolUpdateOnPowerSourceChangeForInterface((__int64)result, a2);
     IppDereferenceInterface(v6);
     v4 = &v7;
     a1 = v3;

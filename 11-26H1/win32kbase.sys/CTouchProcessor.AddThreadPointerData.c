@@ -45,21 +45,20 @@ _BOOL8 __fastcall CTouchProcessor::AddThreadPointerData(
   __int64 v21; // rcx
   int v22; // ecx
   __int64 ThreadPointerData; // rax
-  __int64 v24; // rdx
-  __int64 v25; // r8
-  __int64 v26; // rbx
-  __int64 v27; // rdx
-  unsigned int v28; // r8d
-  __int64 v29; // rcx
-  bool v30; // zf
-  __int64 v31; // rdx
-  __int64 v33; // rdx
-  int v34; // edx
-  __int64 v35; // rcx
-  _QWORD v37[4]; // [rsp+50h] [rbp-B0h] BYREF
-  char v38; // [rsp+70h] [rbp-90h]
-  PERESOURCE *v39; // [rsp+78h] [rbp-88h]
-  _QWORD v40[16]; // [rsp+80h] [rbp-80h] BYREF
+  __int64 v24; // r8
+  __int64 v25; // rbx
+  __int64 v26; // rdx
+  unsigned int v27; // r8d
+  __int64 v28; // rcx
+  bool v29; // zf
+  __int64 v30; // rdx
+  __int64 v32; // rdx
+  int v33; // edx
+  __int64 v34; // rcx
+  _QWORD v36[4]; // [rsp+50h] [rbp-B0h] BYREF
+  char v37; // [rsp+70h] [rbp-90h]
+  PERESOURCE *v38; // [rsp+78h] [rbp-88h]
+  _QWORD v39[16]; // [rsp+80h] [rbp-80h] BYREF
 
   v11 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -85,17 +84,17 @@ _BOOL8 __fastcall CTouchProcessor::AddThreadPointerData(
       0x6Cu,
       (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
   }
-  v38 = 0;
-  v39 = a1 + 4;
+  v37 = 0;
+  v38 = a1 + 4;
   v14 = a5;
   if ( a5 == -1LL )
   {
     v14 = 0LL;
   }
-  v37[0] = v14;
+  v36[0] = v14;
   ExEnterCriticalRegionAndAcquireResourceExclusive(a1[4]);
-  CRefUnRefPointerMsgId::ReferenceAndThreadLock((CRefUnRefPointerMsgId *)v37, v15, v16);
-  CInputDest::CInputDest((CInputDest *)v40, a7);
+  CRefUnRefPointerMsgId::ReferenceAndThreadLock((CRefUnRefPointerMsgId *)v36, v15, v16);
+  CInputDest::CInputDest((CInputDest *)v39, a7);
   if ( !a3 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 4736);
@@ -138,29 +137,29 @@ _BOOL8 __fastcall CTouchProcessor::AddThreadPointerData(
     }
   }
   ThreadPointerData = ApiSetEditionFindThreadPointerData(a2, a3);
-  v26 = ThreadPointerData;
+  v25 = ThreadPointerData;
   if ( !ThreadPointerData )
   {
-    v26 = ApiSetEditionAllocAndLinkThreadPointerData(a2, v24, v25, 0LL);
-    if ( !v26 )
+    v25 = ApiSetEditionAllocAndLinkThreadPointerData(a2);
+    if ( !v25 )
     {
 LABEL_31:
       if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-        || (LOBYTE(v27) = 1, WPP_GLOBAL_Control->Level < 5u) )
+        || (LOBYTE(v26) = 1, WPP_GLOBAL_Control->Level < 5u) )
       {
-        LOBYTE(v27) = 0;
+        LOBYTE(v26) = 0;
       }
       if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
         || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
       {
         LOBYTE(v11) = 0;
       }
-      if ( (_BYTE)v27 || v11 )
+      if ( (_BYTE)v26 || v11 )
       {
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v27,
+          v26,
           v11,
           WPP_GLOBAL_Control->AutoLogContext,
           5u,
@@ -168,112 +167,112 @@ LABEL_31:
           0x6Eu,
           (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
       }
-      v11 = v26 != 0;
-      v30 = HIDWORD(v40[11]) == 0;
+      v11 = v25 != 0;
+      v29 = HIDWORD(v39[11]) == 0;
       goto LABEL_39;
     }
 LABEL_27:
-    v28 = *(_DWORD *)(v26 + 48) & 0xFFFFFFF7;
-    *(_DWORD *)(v26 + 32) = a6;
-    *(_DWORD *)(v26 + 48) = v28;
-    v29 = 0LL;
-    *(_WORD *)(v26 + 16) = a3;
-    *(_DWORD *)(v26 + 20) = a4;
-    *(_QWORD *)(v26 + 24) = a5;
-    if ( (v40[0] & 4) != 0 )
+    v27 = *(_DWORD *)(v25 + 48) & 0xFFFFFFF7;
+    *(_DWORD *)(v25 + 32) = a6;
+    *(_DWORD *)(v25 + 48) = v27;
+    v28 = 0LL;
+    *(_WORD *)(v25 + 16) = a3;
+    *(_DWORD *)(v25 + 20) = a4;
+    *(_QWORD *)(v25 + 24) = a5;
+    if ( (v39[0] & 4) != 0 )
     {
-      if ( HIDWORD(v40[11]) == 1 || HIDWORD(v40[11]) == 2 )
+      if ( HIDWORD(v39[11]) == 1 || HIDWORD(v39[11]) == 2 )
       {
-        if ( v40[10] )
+        if ( v39[10] )
         {
-          v29 = *(_QWORD *)v40[10];
+          v28 = *(_QWORD *)v39[10];
         }
         else
         {
-          v29 = 0LL;
+          v28 = 0LL;
         }
       }
     }
-    else if ( (v40[0] & 2) != 0 )
+    else if ( (v39[0] & 2) != 0 )
     {
-      v29 = v40[3];
+      v28 = v39[3];
     }
-    *(_QWORD *)(v26 + 40) = v29;
-    *(_DWORD *)(v26 + 48) = a8 & 0xFFFFFFFD ^ (a8 ^ v28) & 0xFFFFFFFC;
+    *(_QWORD *)(v25 + 40) = v28;
+    *(_DWORD *)(v25 + 48) = a8 & 0xFFFFFFFD ^ (a8 ^ v27) & 0xFFFFFFFC;
     CTouchProcessor::ReferenceMsgData(a1, a5, 4);
     goto LABEL_31;
   }
-  v33 = *(_QWORD *)(ThreadPointerData + 24);
-  if ( v33 != a5 )
+  v32 = *(_QWORD *)(ThreadPointerData + 24);
+  if ( v32 != a5 )
   {
-    CTouchProcessor::UnreferenceMsgData(a1, v33, 4);
+    CTouchProcessor::UnreferenceMsgData(a1, v32, 4);
     goto LABEL_27;
   }
   if ( *(_DWORD *)(ThreadPointerData + 20) != a4 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 4794);
   }
-  v34 = *(_DWORD *)(v26 + 48);
-  if ( (v34 & 1) == 0 && a8 )
+  v33 = *(_DWORD *)(v25 + 48);
+  if ( (v33 & 1) == 0 && a8 )
   {
-    v34 |= 1u;
-    *(_DWORD *)(v26 + 48) = v34;
+    v33 |= 1u;
+    *(_DWORD *)(v25 + 48) = v33;
   }
-  *(_DWORD *)(v26 + 32) = a6;
-  v35 = 0LL;
-  if ( (v40[0] & 4) != 0 )
+  *(_DWORD *)(v25 + 32) = a6;
+  v34 = 0LL;
+  if ( (v39[0] & 4) != 0 )
   {
-    v25 = (unsigned int)(HIDWORD(v40[11]) - 1);
-    if ( HIDWORD(v40[11]) == 1 || HIDWORD(v40[11]) == 2 )
+    v24 = (unsigned int)(HIDWORD(v39[11]) - 1);
+    if ( HIDWORD(v39[11]) == 1 || HIDWORD(v39[11]) == 2 )
     {
-      if ( v40[10] )
+      if ( v39[10] )
       {
-        v35 = *(_QWORD *)v40[10];
+        v34 = *(_QWORD *)v39[10];
       }
       else
       {
-        v35 = 0LL;
+        v34 = 0LL;
       }
     }
   }
-  else if ( (v40[0] & 2) != 0 )
+  else if ( (v39[0] & 2) != 0 )
   {
-    v35 = v40[3];
+    v34 = v39[3];
   }
-  v27 = v34 & 0xFFFFFFF5;
-  *(_QWORD *)(v26 + 40) = v35;
-  *(_DWORD *)(v26 + 48) = v27;
+  v26 = v33 & 0xFFFFFFF5;
+  *(_QWORD *)(v25 + 40) = v34;
+  *(_DWORD *)(v25 + 48) = v26;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-    || (LOBYTE(v27) = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (LOBYTE(v26) = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    LOBYTE(v27) = 0;
+    LOBYTE(v26) = 0;
   }
   if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
-    || (LOBYTE(v25) = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+    || (LOBYTE(v24) = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
   {
-    LOBYTE(v25) = 0;
+    LOBYTE(v24) = 0;
   }
-  if ( (_BYTE)v27 || (_BYTE)v25 )
+  if ( (_BYTE)v26 || (_BYTE)v24 )
   {
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v27,
-      v25,
+      v26,
+      v24,
       WPP_GLOBAL_Control->AutoLogContext,
       5u,
       4u,
       0x6Du,
       (GUID *)&WPP_002489b91c75318a8815ad7799b6d157_Traceguids);
   }
-  v30 = HIDWORD(v40[11]) == 0;
+  v29 = HIDWORD(v39[11]) == 0;
 LABEL_39:
-  if ( !v30 )
+  if ( !v29 )
   {
-    HMAssignmentUnlock(&v40[10], v27, v25);
+    HMAssignmentUnlock(&v39[10], v26, v24);
   }
-  memset(v40, 0, 0x78uLL);
-  CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((CRefUnRefPointerMsgId *)v37, v31);
-  ExReleaseResourceAndLeaveCriticalRegion(*v39);
+  memset(v39, 0, 0x78uLL);
+  CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((CRefUnRefPointerMsgId *)v36, v30);
+  ExReleaseResourceAndLeaveCriticalRegion(*v38);
   return v11;
 }

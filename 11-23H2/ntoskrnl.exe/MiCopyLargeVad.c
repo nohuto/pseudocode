@@ -49,7 +49,7 @@ __int64 __fastcall MiCopyLargeVad(ULONG_PTR a1, __int64 a2, __int64 a3)
   v23 = 0LL;
   v22 = 0LL;
   memset(v27, 0, sizeof(v27));
-  MiLocateLockedVadEvent(a3, 16, a3, a1);
+  MiLocateLockedVadEvent(a3, 16);
   VadEvent = MiLocateVadEvent(a2, v5);
   if ( v7 )
   {

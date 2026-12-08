@@ -9,21 +9,21 @@
  *     DifObjTrkIsKvEnabledForPlugin
  */
 
-char __fastcall KiObjTrkTimerPend(__int64 a1)
+char KiObjTrkTimerPend()
 {
-  unsigned __int64 v1; // rdx
-  unsigned int v2; // r10d
-  char v3; // bl
+  unsigned __int64 v0; // rdx
+  unsigned int v1; // r10d
+  char v2; // bl
 
-  if ( !DifObjTrkIsKvEnabledForPlugin(0x31u, a1) )
+  if ( !DifObjTrkIsKvEnabledForPlugin(0x31u) )
   {
     return 0;
   }
-  v3 = 1;
-  if ( _InterlockedCompareExchange8((volatile signed __int8 *)(v1 + 59), 1, 0) )
+  v2 = 1;
+  if ( _InterlockedCompareExchange8((volatile signed __int8 *)(v0 + 59), 1, 0) )
   {
     return 0;
   }
-  DifObjTrkInsertItem(v2, v1, 0, 0LL);
-  return v3;
+  DifObjTrkInsertItem(v1, v0, 0);
+  return v2;
 }

@@ -10,7 +10,7 @@
  *     PnpReleaseDependencyRelationsLock
  */
 
-char __fastcall PnpCheckForActiveDependencies(__int64 a1, unsigned __int8 a2)
+char __fastcall PnpCheckForActiveDependencies(__int64 a1, unsigned int a2)
 {
   struct _KTHREAD *CurrentThread; // rax
   char v6; // bl

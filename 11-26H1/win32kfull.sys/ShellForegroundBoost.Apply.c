@@ -7,19 +7,19 @@
  *     ?DeBoost@CShellForegroundBoost@@QEAAXPEAUtagPROCESSINFO@@@Z
  */
 
-void __fastcall ShellForegroundBoost::Apply(struct _EPROCESS **this, struct tagPROCESSINFO *a2, __int64 a3)
+void __fastcall ShellForegroundBoost::Apply(struct _EPROCESS **this, struct tagPROCESSINFO *a2)
 {
   __int64 UserSessionState; // rax
-  __int64 v5; // rax
+  __int64 v4; // rax
 
   if ( (_BYTE)a2 )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)this, (_BYTE)a2, a3);
+    UserSessionState = W32GetUserSessionState(this, a2);
     CShellForegroundBoost::Boost(*(CShellForegroundBoost **)(UserSessionState + 20048), this);
   }
   else
   {
-    v5 = W32GetUserSessionState((_DWORD)this, 0, a3);
-    CShellForegroundBoost::DeBoost(*(CShellForegroundBoost **)(v5 + 20048), (struct tagPROCESSINFO *)this);
+    v4 = W32GetUserSessionState(this, a2);
+    CShellForegroundBoost::DeBoost(*(CShellForegroundBoost **)(v4 + 20048), (struct tagPROCESSINFO *)this);
   }
 }

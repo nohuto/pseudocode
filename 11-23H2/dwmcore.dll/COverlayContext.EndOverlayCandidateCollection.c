@@ -127,7 +127,7 @@ __int64 __fastcall COverlayContext::EndOverlayCandidateCollection(
       v52 = 0LL;
       CMILMatrix::Transform2DBoundsHelper<0>(v8, v20, (float *)&v52);
       v21 = (*(__int64 (__fastcall **)(struct COcclusionInfo *))(*(_QWORD *)OcclusionInfo + 16LL))(OcclusionInfo);
-      IsOccluded = COcclusionContext::IsOccluded((__int64)v5, (float *)&v52, v21, 0LL);
+      IsOccluded = COcclusionContext::IsOccluded((__int64)v5, (float *)&v52, v21);
       v24 = IsOccluded;
       if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
       {

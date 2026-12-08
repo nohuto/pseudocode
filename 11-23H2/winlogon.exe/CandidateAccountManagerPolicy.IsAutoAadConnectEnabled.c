@@ -19,41 +19,38 @@ __int64 CandidateAccountManagerPolicy::IsAutoAadConnectEnabled(void)
 {
   unsigned int v1; // ebx
   __int64 v2; // rcx
-  int v3; // edx
-  __int64 v4; // rdx
-  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
-  int v6; // [rsp+38h] [rbp+10h] BYREF
-  int v7; // [rsp+3Ch] [rbp+14h]
+  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
+  int v4; // [rsp+38h] [rbp+10h] BYREF
+  int v5; // [rsp+3Ch] [rbp+14h]
 
   if ( !IsPolicyManager_GetPolicyPresent() || !IsCloudDomainJoined() )
   {
     return 0LL;
   }
   v1 = 1;
-  v6 = 1;
-  v7 = 2;
-  v5 = 0LL;
+  v4 = 1;
+  v5 = 2;
+  v3 = 0LL;
   if ( (int)PolicyManager_GetPolicy(
               (__int64)L"Authentication",
               (__int64)L"EnableFastFirstSignIn",
-              (__int64)&v6,
-              (__int64)&v5) >= 0 )
+              (__int64)&v4,
+              (__int64)&v3) >= 0 )
   {
-    v2 = v5;
-    v3 = *(_DWORD *)(v5 + 16);
-    if ( !v3 || (v4 = (unsigned int)(v3 - 1), (_DWORD)v4) )
+    v2 = v3;
+    if ( *(_DWORD *)(v3 + 16) != 1 )
     {
       v1 = 0;
-      goto LABEL_11;
+      goto LABEL_10;
     }
-    CandidateAccountManagerPolicyTraceProvider::PolicyEnabled<unsigned short const (&)[15]>(v5, v4);
+    CandidateAccountManagerPolicyTraceProvider::PolicyEnabled<unsigned short const (&)[15]>(v3);
   }
   else
   {
     v1 = 0;
   }
-  v2 = v5;
-LABEL_11:
+  v2 = v3;
+LABEL_10:
   if ( v2 )
   {
     PolicyManager_FreeGetPolicyData();

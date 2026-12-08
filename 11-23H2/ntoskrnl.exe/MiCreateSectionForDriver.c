@@ -17,7 +17,7 @@ NTSTATUS __fastcall MiCreateSectionForDriver(UNICODE_STRING *a1, __int64 a2, int
   unsigned __int64 v6; // rsi
   NTSTATUS result; // eax
   unsigned int v9; // r14d
-  unsigned int SessionId; // eax
+  int SessionId; // eax
   NTSTATUS v11; // ebx
   int v12; // [rsp+40h] [rbp-39h]
   int v13; // [rsp+48h] [rbp-31h]
@@ -81,7 +81,7 @@ LABEL_8:
             a2,
             (__int64)&ObjectAttributes,
             (__int64)a4,
-            0x10u,
+            16,
             v9,
             ((unsigned int)a3 >> 27) & 8,
             v6,

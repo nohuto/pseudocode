@@ -33,13 +33,11 @@ __int64 __fastcall MiMapSystemImage(__int64 a1, unsigned __int64 a2, __int64 a3)
   unsigned __int64 v16; // rdi
   unsigned int SessionId; // eax
   __int64 v18; // rax
-  __int64 v19; // rax
-  __int64 v20; // rdx
-  __int64 v21; // rax
-  __int64 *v22; // [rsp+30h] [rbp-38h]
-  unsigned __int64 v23; // [rsp+38h] [rbp-30h] BYREF
+  __int64 v19; // rdx
+  __int64 *v20; // [rsp+30h] [rbp-38h]
+  unsigned __int64 v21; // [rsp+38h] [rbp-30h] BYREF
 
-  v23 = 0LL;
+  v21 = 0LL;
   v7 = MiSectionControlArea(a1);
   v8 = *(unsigned int *)(*(_QWORD *)v7 + 8LL);
   if ( (v9 & 1) == 0 )
@@ -54,7 +52,7 @@ __int64 __fastcall MiMapSystemImage(__int64 a1, unsigned __int64 a2, __int64 a3)
 LABEL_3:
     PteAddress = (__int64 *)MiGetPteAddress(a2);
     v14 = 0LL;
-    v22 = PteAddress;
+    v20 = PteAddress;
     if ( a3 )
     {
       v14 = a2 + ((unsigned __int64)*(unsigned int *)(*(_QWORD *)v7 + 8LL) << 12);
@@ -76,9 +74,9 @@ LABEL_23:
         }
         return (unsigned int)v15;
       }
-      PteAddress = v22;
+      PteAddress = v20;
     }
-    v15 = MiAddMappedPtes(PteAddress, v8, v7, &v23, v11, 1);
+    v15 = MiAddMappedPtes(PteAddress, v8, v7, &v21, v11, 1);
     if ( v15 >= 0 )
     {
       if ( v10 == 1 )
@@ -89,8 +87,8 @@ LABEL_23:
     }
     if ( v14 )
     {
-      v21 = MiGetPteAddress(v14);
-      MiUnmapPatchTable(v21);
+      MiGetPteAddress(v14);
+      MiUnmapPatchTable();
     }
     goto LABEL_23;
   }
@@ -105,9 +103,9 @@ LABEL_23:
   if ( (*(_DWORD *)(v7 + 56) & 0x8000000) == 0
     || (result = MiCreatePerSessionProtos((_QWORD *)v7, SessionId), (int)result >= 0) )
   {
-    v18 = MiGetPteAddress(v16 + a2 - 1);
-    v19 = MiGetPteAddress(a2, v18);
-    if ( (unsigned int)MiMakeZeroedPageTables(v19, v20, 1, 1) )
+    MiGetPteAddress(v16 + a2 - 1);
+    v18 = MiGetPteAddress(a2);
+    if ( (unsigned int)MiMakeZeroedPageTables(v18, v19, 1, 1) )
     {
       goto LABEL_3;
     }

@@ -13,42 +13,42 @@
 
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall CreateInstanceWithParams_CSortOrderCommand_enum_SORTORDERTYPE_enum_tagSORTDIRECTION_(
-        unsigned int *a1,
-        unsigned int *a2,
+        __int64 a1,
+        __int64 a2,
         __int64 a3,
         _QWORD *a4)
 {
-  CObjectWithSite *v8; // rax
-  __int64 v9; // rax
-  __int64 v10; // rbx
-  unsigned int v11; // edi
+  CObjectWithSite *v6; // rax
+  __int64 v7; // rax
+  __int64 v8; // rbx
+  unsigned int v9; // edi
 
   *a4 = 0LL;
-  v8 = (CObjectWithSite *)operator new(0x58uLL, (const struct std::nothrow_t *)&std::nothrow);
-  if ( v8 )
+  v6 = (CObjectWithSite *)operator new(0x58uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v6 )
   {
-    v9 = CSortOrderCommand::CSortOrderCommand(v8, *a1, *a2);
-    v10 = v9;
-    if ( v9 )
+    v7 = CSortOrderCommand::CSortOrderCommand(v6);
+    v8 = v7;
+    if ( v7 )
     {
-      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 8LL))(v7);
     }
   }
   else
   {
-    v10 = 0LL;
+    v8 = 0LL;
   }
-  if ( v10 )
+  if ( v8 )
   {
-    v11 = (**(__int64 (__fastcall ***)(__int64, __int64, _QWORD *))v10)(v10, a3, a4);
+    v9 = (**(__int64 (__fastcall ***)(__int64, __int64, _QWORD *))v8)(v8, a3, a4);
   }
   else
   {
-    v11 = -2147024882;
+    v9 = -2147024882;
   }
-  if ( v10 )
+  if ( v8 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
   }
-  return v11;
+  return v9;
 }

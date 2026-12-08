@@ -10,6 +10,6 @@ bond::SerializableExceptionBase *__fastcall bond::SerializableExceptionBase::Ser
         bond::SerializableExceptionBase *this,
         const struct bond::SerializableExceptionBase *a2)
 {
-  std::string::string(this, (__int64)a2);
+  std::string::string(this);
   return this;
 }

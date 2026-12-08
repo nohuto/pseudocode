@@ -20,12 +20,8 @@ unsigned __int64 MiUpdateUserMappings()
   unsigned __int64 result; // rax
   ULONG_PTR v3; // rbx
   int v4; // esi
-  __int64 v5; // rcx
-  int v6; // eax
-  __int64 v7; // rcx
-  int v8; // eax
-  unsigned __int64 QuasiPte; // [rsp+38h] [rbp+10h] BYREF
-  unsigned __int64 v10; // [rsp+40h] [rbp+18h] BYREF
+  unsigned __int64 QuasiPte; // [rsp+38h] [rbp+10h]
+  unsigned __int64 v6; // [rsp+40h] [rbp+18h]
 
   for ( i = (ULONG_PTR *)0xFFFFF6FB7DBED000LL; (unsigned __int64)i <= 0xFFFFF6FB7DBED7F8uLL; ++i )
   {
@@ -37,9 +33,8 @@ unsigned __int64 MiUpdateUserMappings()
       v4 = 0;
       if ( MiPteInShadowRange((unsigned __int64)i) )
       {
-        v6 = MiSanitizeShadowPxe(v5, (__int64)&QuasiPte);
         v3 = QuasiPte;
-        v4 = v6;
+        v4 = MiSanitizeShadowPxe();
       }
     }
     else
@@ -48,14 +43,13 @@ unsigned __int64 MiUpdateUserMappings()
       {
         goto LABEL_4;
       }
-      v10 = MiRevertQuasiPte(v1);
-      v3 = v10;
+      v6 = MiRevertQuasiPte(v1);
+      v3 = v6;
       v4 = 0;
       if ( MiPteInShadowRange((unsigned __int64)i) )
       {
-        v8 = MiSanitizeShadowPxe(v7, (__int64)&v10);
-        v3 = v10;
-        v4 = v8;
+        v3 = v6;
+        v4 = MiSanitizeShadowPxe();
       }
       if ( _bittest64(&MiFlags, 0x24u)
         && (v3 & 0x20) == 0
@@ -67,7 +61,7 @@ unsigned __int64 MiUpdateUserMappings()
     *i = v3;
     if ( v4 )
     {
-      MiWritePteShadow((__int64)i, v3);
+      MiWritePteShadow((__int64)i);
     }
 LABEL_4:
     result = 0xFFFFF6FB7DBED7F8uLL;

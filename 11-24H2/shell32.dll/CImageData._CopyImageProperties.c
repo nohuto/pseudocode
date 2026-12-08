@@ -22,12 +22,10 @@ void __fastcall CImageData::_CopyImageProperties(CImageData *this, struct Image 
   int PropertyIdList; // eax
   _DWORD *v10; // rdi
   unsigned int PropertyItemSize; // eax
-  unsigned int v12; // esi
-  HLOCAL v13; // rax
-  void *v14; // rbx
+  HLOCAL v12; // rbx
   int Width; // eax
-  int v16; // eax
-  unsigned __int64 v17; // [rsp+20h] [rbp-48h] BYREF
+  int v14; // eax
+  unsigned __int64 v15; // [rsp+20h] [rbp-48h] BYREF
   HLOCAL hMem; // [rsp+28h] [rbp-40h] BYREF
 
   LODWORD(hMem) = 0;
@@ -40,9 +38,9 @@ void __fastcall CImageData::_CopyImageProperties(CImageData *this, struct Image 
   if ( (_DWORD)hMem )
   {
     hMem = 0LL;
-    v17 = 0LL;
+    v15 = 0LL;
     v7 = v6;
-    if ( (int)ULongLongMult(v6, 4uLL, &v17) >= 0 && (int)CTLocalAllocPolicy::Alloc(v8, 64, v17, &hMem) >= 0 )
+    if ( (int)ULongLongMult(v6, 4uLL, &v15) >= 0 && (int)CTLocalAllocPolicy::Alloc(v8, 64, v15, &hMem) >= 0 )
     {
       PropertyIdList = GdipGetPropertyIdList(*((_QWORD *)a2 + 1), v6, (__int64)hMem);
       if ( PropertyIdList )
@@ -69,23 +67,21 @@ LABEL_25:
             goto LABEL_24;
         }
         PropertyItemSize = Gdiplus::Image::GetPropertyItemSize(a2, (unsigned int)*v10);
-        v12 = PropertyItemSize;
         if ( !PropertyItemSize )
         {
           goto LABEL_24;
         }
-        v13 = LocalAlloc(0x40u, PropertyItemSize);
-        v14 = v13;
-        if ( !v13 )
+        v12 = LocalAlloc(0x40u, PropertyItemSize);
+        if ( !v12 )
         {
           goto LABEL_24;
         }
-        if ( !(unsigned int)Gdiplus::Image::GetPropertyItem((__int64)a2, (unsigned int)*v10, v12, (__int64)v13) )
+        if ( !(unsigned int)Gdiplus::Image::GetPropertyItem((__int64)a2) )
         {
           break;
         }
 LABEL_23:
-        LocalFree(v14);
+        LocalFree(v12);
 LABEL_24:
         ++v10;
         if ( !--v7 )
@@ -105,12 +101,12 @@ LABEL_24:
         }
         Width = Gdiplus::Image::GetHeight(a3);
       }
-      _SetPropertyItemValue((struct Gdiplus::PropertyItem *)v14, Width);
+      _SetPropertyItemValue((struct Gdiplus::PropertyItem *)v12, Width);
 LABEL_21:
-      v16 = GdipSetPropertyItem(*((_QWORD *)a3 + 1), (__int64)v14);
-      if ( v16 )
+      v14 = GdipSetPropertyItem(*((_QWORD *)a3 + 1), (__int64)v12);
+      if ( v14 )
       {
-        *((_DWORD *)a3 + 4) = v16;
+        *((_DWORD *)a3 + 4) = v14;
       }
       goto LABEL_23;
     }

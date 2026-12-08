@@ -40,8 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<Windows::Internal:
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,IInspectable,Microsoft::WRL::FtmBase,IWeakReferenceSource,Windows::Internal::Shell::CustomShell::ICustomShellExperienceRepository>::CanCastTo(
                     (__int64)v4,
-                    v6,
-                    (__int64)a1);
+                    v6);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(Windows::Internal::Shell::CustomShell::CustomShellExperienceRepository *))(*(_QWORD *)*a1 + 8LL))(*a1);

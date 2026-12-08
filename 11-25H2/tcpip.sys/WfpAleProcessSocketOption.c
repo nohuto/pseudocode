@@ -34,35 +34,34 @@ __int64 __fastcall WfpAleProcessSocketOption(
   unsigned int v10; // ebx
   size_t v12; // r13
   __int64 v13; // rcx
-  __int64 v14; // r9
-  _DWORD *v15; // rdx
-  int v16; // r8d
-  unsigned int v18; // eax
+  _DWORD *v14; // rdx
+  int v15; // r8d
+  unsigned int v17; // eax
   __int64 Security; // rax
-  __int64 v20; // rcx
+  __int64 v19; // rcx
   unsigned int SecondaryAppMetaData; // eax
-  __int64 v22; // rax
-  KSPIN_LOCK v23; // rdx
-  size_t v24; // r8
-  __int64 v25; // rax
-  __int64 v27; // [rsp+20h] [rbp-E0h]
-  __int64 v28; // [rsp+30h] [rbp-D0h]
-  __int64 v29; // [rsp+40h] [rbp-C0h]
-  __int64 v30; // [rsp+50h] [rbp-B0h]
-  void *v31; // [rsp+60h] [rbp-A0h] BYREF
-  size_t v32; // [rsp+68h] [rbp-98h]
-  size_t v33; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v21; // rax
+  KSPIN_LOCK v22; // rdx
+  size_t v23; // r8
+  __int64 v24; // rax
+  __int64 v26; // [rsp+20h] [rbp-E0h]
+  __int64 v27; // [rsp+30h] [rbp-D0h]
+  __int64 v28; // [rsp+40h] [rbp-C0h]
+  __int64 v29; // [rsp+50h] [rbp-B0h]
+  void *v30; // [rsp+60h] [rbp-A0h] BYREF
+  size_t v31; // [rsp+68h] [rbp-98h]
+  size_t v32; // [rsp+70h] [rbp-90h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+78h] [rbp-88h] BYREF
   _BYTE Src[64]; // [rsp+90h] [rbp-70h] BYREF
-  _DWORD v36[40]; // [rsp+D0h] [rbp-30h] BYREF
+  _DWORD v35[40]; // [rsp+D0h] [rbp-30h] BYREF
 
-  v31 = a5;
+  v30 = a5;
   v10 = 0;
-  v32 = a6;
+  v31 = a6;
   v12 = 64LL;
   memset(Src, 0, sizeof(Src));
-  memset(v36, 0, 0x98uLL);
-  v15 = 0LL;
+  memset(v35, 0, 0x98uLL);
+  v14 = 0LL;
   switch ( a2 )
   {
     case -1744830264:
@@ -93,11 +92,11 @@ __int64 __fastcall WfpAleProcessSocketOption(
       }
       goto LABEL_12;
     case -1744830260:
-      LODWORD(v30) = 0;
       LODWORD(v29) = 0;
       LODWORD(v28) = 0;
       LODWORD(v27) = 0;
-      if ( (int)NsiGetAllParameters(4LL, 0LL, 0LL, 0LL, v27, 0LL, v28, 0LL, v29, 0LL, v30) >= 0
+      LODWORD(v26) = 0;
+      if ( (int)NsiGetAllParameters(4LL, 0LL, 0LL, 0LL, v26, 0LL, v27, 0LL, v28, 0LL, v29) >= 0
         && a4 == 4
         && !ExGetPreviousMode()
         && *(_DWORD *)(SpinLock + 40) == 6
@@ -109,46 +108,46 @@ __int64 __fastcall WfpAleProcessSocketOption(
       goto LABEL_30;
     case -1744830244:
       v13 = *(_QWORD *)(SpinLock + 448);
-      v33 = 0LL;
+      v32 = 0LL;
       if ( !v13 )
       {
         goto LABEL_39;
       }
-      v25 = AleCalculateRedirectRecordsBufferSize(v13, &v33);
-      v10 = v25;
-      if ( v25 )
+      v24 = AleCalculateRedirectRecordsBufferSize(v13, &v32);
+      v10 = v24;
+      if ( v24 )
       {
         return v10;
       }
-      if ( v32 >= v33 )
+      if ( v31 >= v32 )
       {
-        return (unsigned int)AleRedirectRecordsSerializeToBuffer(*(_QWORD *)(SpinLock + 448), v31, v32, a7);
+        return (unsigned int)AleRedirectRecordsSerializeToBuffer(*(_QWORD *)(SpinLock + 448), v30, v31, a7);
       }
-      *a7 = v33;
+      *a7 = v32;
       goto LABEL_42;
     case -1744830243:
-      v23 = *(_QWORD *)(SpinLock + 448);
-      if ( !v23 )
+      v22 = *(_QWORD *)(SpinLock + 448);
+      if ( !v22 )
       {
 LABEL_39:
-        v16 = -1073741275;
-        return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v16);
+        v15 = -1073741275;
+        return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v15);
       }
-      v24 = *(_QWORD *)(v23 + 488);
-      if ( v32 >= v24 )
+      v23 = *(_QWORD *)(v22 + 488);
+      if ( v31 >= v23 )
       {
-        memmove(v31, *(const void **)(v23 + 480), v24);
+        memmove(v30, *(const void **)(v22 + 480), v23);
         *a7 = *(_QWORD *)(*(_QWORD *)(SpinLock + 448) + 488LL);
         return v10;
       }
-      *a7 = v24;
+      *a7 = v23;
 LABEL_42:
-      v16 = -1073741789;
-      return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v16);
+      v15 = -1073741789;
+      return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v15);
     case -1744830242:
-      v31 = 0LL;
+      v30 = 0LL;
       memset(&LockHandle, 0, sizeof(LockHandle));
-      if ( (unsigned int)AleBfeEngineAccessCheck(SpinLock, 0LL, 0LL, v14) )
+      if ( (unsigned int)AleBfeEngineAccessCheck(SpinLock) )
       {
         goto LABEL_23;
       }
@@ -159,11 +158,11 @@ LABEL_42:
       }
       else
       {
-        v22 = AleRedirectRecordsDeserializeFromBuffer(a3, a4, &v31);
-        v10 = v22;
-        if ( !v22 )
+        v21 = AleRedirectRecordsDeserializeFromBuffer(a3, a4, &v30);
+        v10 = v21;
+        if ( !v21 )
         {
-          *(_QWORD *)(SpinLock + 448) = v31;
+          *(_QWORD *)(SpinLock + 448) = v30;
           _InterlockedOr((volatile signed __int32 *)(SpinLock + 52), 0x10000u);
           if ( (unsigned int)dword_140229510 > 4 && tlgKeywordOn((__int64)&dword_140229510, 4LL) )
           {
@@ -176,18 +175,18 @@ LABEL_29:
       return v10;
     case -1744830233:
       memset(&LockHandle, 0, sizeof(LockHandle));
-      if ( (int)WfpAleSecondaryAppMetaDataSoAccessCheck(SpinLock, 0LL, 0LL, v14) < 0 )
+      if ( (int)WfpAleSecondaryAppMetaDataSoAccessCheck(SpinLock) < 0 )
       {
 LABEL_23:
-        v16 = -1073741790;
-        return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v16);
+        v15 = -1073741790;
+        return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v15);
       }
       if ( a4 - 1 <= 0xFFFF )
       {
         AleAcquireEndpointLockEx((PKSPIN_LOCK)SpinLock, &LockHandle, (__int64)"WfpAleProcessSocketOption");
         if ( *(_QWORD *)(SpinLock + 712) )
         {
-          SecondaryAppMetaData = WfpReportSysErrorAsNtStatus(v20, "WfpAleProcessSocketOption", -1073741637);
+          SecondaryAppMetaData = WfpReportSysErrorAsNtStatus(v19, "WfpAleProcessSocketOption", -1073741637);
         }
         else
         {
@@ -198,19 +197,19 @@ LABEL_23:
         goto LABEL_29;
       }
 LABEL_30:
-      v16 = -1073741811;
-      return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v16);
+      v15 = -1073741811;
+      return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v15);
   }
   if ( a4 >= 0x90 )
   {
-    v18 = 152;
+    v17 = 152;
     if ( a4 < 0x98 )
     {
-      v18 = a4;
+      v17 = a4;
     }
-    memmove(v36, a3, v18);
-    v15 = v36;
-    if ( v36[0] == 2 )
+    memmove(v35, a3, v17);
+    v14 = v35;
+    if ( v35[0] == 2 )
     {
       goto LABEL_18;
     }
@@ -221,18 +220,18 @@ LABEL_30:
   }
   v12 = 24LL;
 LABEL_18:
-  if ( v32 < v12 )
+  if ( v31 < v12 )
   {
     *a7 = v12;
 LABEL_12:
-    v16 = -2147483643;
-    return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v16);
+    v15 = -2147483643;
+    return (unsigned int)WfpReportSysErrorAsNtStatus(v13, "WfpAleProcessSocketOption", v15);
   }
-  Security = WfpAlepQuerySecurity((KSPIN_LOCK *)SpinLock, (__int64)v15, (__int64)Src);
+  Security = WfpAlepQuerySecurity((KSPIN_LOCK *)SpinLock, (__int64)v14, (__int64)Src);
   v10 = Security;
   if ( !Security )
   {
-    memmove(v31, Src, v12);
+    memmove(v30, Src, v12);
     *a7 = v12;
   }
   return v10;

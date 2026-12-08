@@ -29,26 +29,24 @@ __int64 __fastcall PiCMEnumerateSubKeys(
   int v13; // esi
   int v14; // edx
   unsigned int v15; // ebx
-  unsigned int v16; // eax
-  __int64 v17; // rdx
   HANDLE KeyHandle; // [rsp+50h] [rbp-20h] BYREF
-  __int128 v20; // [rsp+58h] [rbp-18h] BYREF
-  int v21; // [rsp+68h] [rbp-8h]
+  __int128 v18; // [rsp+58h] [rbp-18h] BYREF
+  int v19; // [rsp+68h] [rbp-8h]
 
   v6 = a6;
   KeyHandle = 0LL;
   LODWORD(a6) = 0;
-  v21 = 0;
+  v19 = 0;
   *v6 = 0;
-  v20 = 0LL;
+  v18 = 0LL;
   v9 = 0;
   Pool2 = 0LL;
-  v11 = PiCMCaptureEnumerateInputData(a1, a2, (__int64)a3, (__int64)&v20);
+  v11 = PiCMCaptureEnumerateInputData(a1, a2, (__int64)a3, (__int64)&v18);
   if ( (v11 & 0x80000000) != 0 )
   {
     return v11;
   }
-  if ( DWORD1(v20) || !a3 || a4 < 0x14 || a4 - 20 < 2 )
+  if ( DWORD1(v18) || !a3 || a4 < 0x14 || a4 - 20 < 2 )
   {
     goto LABEL_26;
   }
@@ -58,10 +56,10 @@ __int64 __fastcall PiCMEnumerateSubKeys(
     LODWORD(v12) = -1073741670;
     goto LABEL_27;
   }
-  v13 = DWORD2(v20);
+  v13 = DWORD2(v18);
   v9 = (a4 - 20) >> 1;
   a5 = v9;
-  switch ( DWORD2(v20) )
+  switch ( DWORD2(v18) )
   {
     case 1:
       v14 = 5;
@@ -71,16 +69,15 @@ LABEL_14:
       {
         goto LABEL_27;
       }
-      v15 = HIDWORD(v20);
-      v16 = RegRtlEnumKey(KeyHandle, HIDWORD(v20), Pool2, &a5);
-      LODWORD(v12) = v16;
-      if ( v16 == -2147483622 )
+      v15 = HIDWORD(v18);
+      LODWORD(v12) = RegRtlEnumKey(KeyHandle, HIDWORD(v18), Pool2, &a5);
+      if ( (_DWORD)v12 == -2147483622 )
       {
         if ( v13 != 3 )
         {
           goto LABEL_21;
         }
-        if ( !(unsigned __int8)CmIsStateSeparationEnabled(v16, v17) )
+        if ( !CmIsStateSeparationEnabled() )
         {
           goto LABEL_21;
         }
@@ -105,7 +102,7 @@ LABEL_21:
       }
       if ( (int)v12 >= 0 )
       {
-        v11 = PiCMReturnBufferResultData(v12, 2 * a5, 0, Pool2, 2 * a5, v21, a3, a4, v6);
+        v11 = PiCMReturnBufferResultData(v12, 2 * a5, 0, Pool2, 2 * a5, v19, a3, a4, v6);
 LABEL_28:
         ExFreePoolWithTag(Pool2, '4pnP');
         return v11;
@@ -121,7 +118,7 @@ LABEL_28:
 LABEL_26:
   LODWORD(v12) = -1073741811;
 LABEL_27:
-  v11 = PiCMReturnBufferResultData(v12, 2 * v9, 0, 0LL, 0, v21, a3, a4, v6);
+  v11 = PiCMReturnBufferResultData(v12, 2 * v9, 0, 0LL, 0, v19, a3, a4, v6);
   if ( Pool2 )
   {
     goto LABEL_28;

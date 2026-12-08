@@ -32,7 +32,7 @@ bool __fastcall CursorApiRouter::GetCursorColorPixels(__int64 a1, const struct t
     v14 = 2097153LL;
     v15 = 0LL;
     v16 = 0LL;
-    UserSessionState = W32GetUserSessionState();
+    UserSessionState = W32GetUserSessionState(0xFFFFFFFFLL, a2);
     return (unsigned int)GreGetDIBitsInternal(
                            *(_QWORD *)(*(_QWORD *)(UserSessionState + 44480) + 64LL),
                            a1,

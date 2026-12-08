@@ -25,7 +25,7 @@ void __fastcall MiShadowTopLevelPxes(__int64 a1, unsigned __int64 a2, int a3)
   ULONG_PTR *v14; // r11
   int v15; // ecx
   int v16; // eax
-  ULONG_PTR v17; // [rsp+78h] [rbp+20h] BYREF
+  ULONG_PTR v17; // [rsp+78h] [rbp+20h]
 
   v4 = a2;
   if ( (((unsigned __int64)MiFlags >> 23) & 3) != 0 )
@@ -72,14 +72,14 @@ void __fastcall MiShadowTopLevelPxes(__int64 a1, unsigned __int64 a2, int a3)
                 v15 = 0;
                 if ( (unsigned __int64)v14 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v14 <= 0xFFFFF6FB7DBED7F8uLL )
                 {
-                  v16 = MiSanitizeShadowPxe(0LL, (__int64)&v17);
+                  v16 = MiSanitizeShadowPxe();
                   PteShadow = v17;
                   v15 = v16;
                 }
                 *v14 = PteShadow;
                 if ( v15 )
                 {
-                  MiWritePteShadow((__int64)v14, PteShadow);
+                  MiWritePteShadow((__int64)v14);
                 }
               }
             }

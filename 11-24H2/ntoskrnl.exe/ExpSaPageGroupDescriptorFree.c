@@ -27,7 +27,7 @@ void __fastcall ExpSaPageGroupDescriptorFree(unsigned int *P)
   void *v12; // rbx
 
   MaximumProcessorCount = KeQueryMaximumProcessorCountEx(0xFFFFu);
-  v3 = KeAbPreAcquire((__int64)&ExSaPageGroupDescriptorArrayLock, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&ExSaPageGroupDescriptorArrayLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&ExSaPageGroupDescriptorArrayLock, 0LL);
   v5 = v3;
   if ( v4 )

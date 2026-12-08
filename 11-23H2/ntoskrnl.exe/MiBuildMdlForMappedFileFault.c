@@ -30,7 +30,7 @@ __int64 __fastcall MiBuildMdlForMappedFileFault(
         unsigned int a7,
         __int64 a8,
         __int64 a9,
-        __int64 a10)
+        volatile signed __int32 **a10)
 {
   unsigned __int64 v10; // rdi
   unsigned int v11; // esi
@@ -106,7 +106,7 @@ __int64 __fastcall MiBuildMdlForMappedFileFault(
   __int64 v84; // [rsp+78h] [rbp-88h]
   __int64 v85; // [rsp+80h] [rbp-80h] BYREF
   int v86; // [rsp+88h] [rbp-78h]
-  __int64 v87; // [rsp+90h] [rbp-70h]
+  volatile signed __int32 **v87; // [rsp+90h] [rbp-70h]
   __int64 v88; // [rsp+98h] [rbp-68h]
   __int64 v89; // [rsp+A0h] [rbp-60h]
   __int64 v90; // [rsp+A8h] [rbp-58h]
@@ -523,7 +523,7 @@ LABEL_57:
             v63 |= 0x8000000000000000uLL;
           }
           *(_QWORD *)v40 = v63;
-          MiWritePteShadow(v40, v63);
+          MiWritePteShadow(v40);
           goto LABEL_55;
         }
         if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

@@ -11,32 +11,28 @@
  *     _lambda_49ba710cdad7805a04ef9893981131b8_::operator()
  */
 
-void __fastcall CursorApiRouter::DestroyGreTrailsTimerIfExists(CursorApiRouter *this, __int64 a2)
+void __fastcall CursorApiRouter::DestroyGreTrailsTimerIfExists(CursorApiRouter *this)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  unsigned int v6; // edi
-  char v7; // bl
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  __int64 v1; // rdx
+  __int64 v2; // rcx
+  unsigned int v3; // edi
+  char v4; // bl
+  __int64 v5; // rdx
+  __int64 v6; // rcx
 
-  v6 = 0;
-  if ( IS_USERCRIT_OWNED_EXCLUSIVE((__int64)this, a2) )
+  v3 = 0;
+  if ( IS_USERCRIT_OWNED_EXCLUSIVE() )
   {
-    lambda_49ba710cdad7805a04ef9893981131b8_::operator()(v3, v2, v4, v5);
+    lambda_49ba710cdad7805a04ef9893981131b8_::operator()(v2, v1);
   }
   else
   {
-    v7 = *((_BYTE *)PtiCurrent() + 1764);
+    v4 = *((_BYTE *)PtiCurrent() + 1764);
     UserSessionSwitchLeaveCrit();
     EnterCrit(1LL, 0LL);
-    lambda_49ba710cdad7805a04ef9893981131b8_::operator()(v9, v8, v10, v11);
+    lambda_49ba710cdad7805a04ef9893981131b8_::operator()(v6, v5);
     UserSessionSwitchLeaveCrit();
-    LOBYTE(v6) = v7 != 1;
-    EnterSharedCrit(0LL, v6);
+    LOBYTE(v3) = v4 != 1;
+    EnterSharedCrit(0LL, v3);
   }
 }

@@ -12,15 +12,12 @@
 
 __int64 __fastcall IoPerfReset(char a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v9; // eax
-  bool v10; // zf
+  int v6; // eax
+  bool v7; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -35,10 +32,9 @@ __int64 __fastcall IoPerfReset(char a1)
   }
   if ( !IopPerfStatus )
   {
-    LOBYTE(v3) = 1;
-    IopUpdateFunctionPointers(2, 0LL, v3, v4);
+    IopUpdateFunctionPointers(2, 0, 1);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v2, v3, v4);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -50,10 +46,10 @@ __int64 __fastcall IoPerfReset(char a1)
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v9 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v10 = (v9 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v9;
-      if ( v10 )
+      v6 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v7 = (v6 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v6;
+      if ( v7 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

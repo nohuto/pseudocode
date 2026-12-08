@@ -91,7 +91,7 @@ LABEL_16:
       v16 = *(_QWORD *)(v8 + 24);
       if ( v16 )
       {
-        IvtDeleteDevice(0LL, v16, 0LL);
+        IvtDeleteDevice(0LL, v16);
       }
       if ( *(_QWORD *)v8 )
       {

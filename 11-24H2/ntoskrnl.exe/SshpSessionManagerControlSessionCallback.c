@@ -17,7 +17,7 @@ __int64 SshpSessionManagerControlSessionCallback()
   __int64 v3; // r8
   __int64 *v4; // rbx
 
-  v0 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL, 0LL);
+  v0 = KeAbPreAcquire((__int64)&SshpSessionManagerLock, 0LL);
   v4 = v0;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&SshpSessionManagerLock, 0LL) )
   {

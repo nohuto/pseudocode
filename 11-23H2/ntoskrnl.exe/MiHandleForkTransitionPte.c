@@ -50,79 +50,75 @@ __int64 __fastcall MiHandleForkTransitionPte(
 {
   __int64 v12; // r14
   __int64 v15; // rbx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rsi
-  __int64 v19; // rax
+  __int64 v16; // rsi
+  __int64 v17; // r8
+  __int64 v18; // rax
+  int v19; // r9d
   volatile signed __int64 *v20; // rdi
   __int64 v21; // rdx
   __int64 v23; // rbp
-  __int64 v24; // r8
-  __int64 v25; // r9
-  unsigned __int64 v26; // rax
-  __int64 v27; // r8
-  __int64 v28; // r9
-  __int64 v29; // rdx
-  __int64 v30; // rdi
-  __int64 v31; // r12
-  __int64 v32; // r12
-  signed __int32 v33; // eax
-  unsigned int v34; // ebp
+  unsigned __int64 v24; // rax
+  __int64 v25; // rdx
+  unsigned __int64 v26; // rdi
+  __int64 v27; // r12
+  __int64 v28; // r12
+  signed __int32 v29; // eax
+  unsigned int v30; // ebp
   __int64 Page; // rax
-  unsigned __int8 v36; // bl
-  volatile signed __int64 *v37; // rsi
-  LONG *v38; // rdi
-  KIRQL v39; // al
-  __int64 v40; // rax
-  __int64 v41; // rdi
-  int v42; // r15d
-  int v43; // edx
-  __int64 v44; // r8
-  bool v45; // zf
-  __int64 v46; // rax
-  __int64 v47; // rcx
-  int v48; // eax
-  unsigned __int64 v49; // rax
-  __int64 v50; // rcx
-  __int64 v51; // rdi
-  unsigned __int64 v52; // rdi
-  int v53; // edx
-  int v54; // eax
-  unsigned __int64 v55; // rdx
-  int v56; // esi
-  bool v57; // zf
-  __int64 v58; // rbx
+  unsigned __int8 v32; // bl
+  volatile signed __int64 *v33; // rsi
+  LONG *v34; // rdi
+  KIRQL v35; // al
+  __int64 v36; // rax
+  __int64 v37; // rdi
+  int v38; // r15d
+  int v39; // edx
+  __int64 v40; // r8
+  bool v41; // zf
+  __int64 v42; // rax
+  __int64 v43; // rcx
+  int v44; // eax
+  unsigned __int64 v45; // rax
+  __int64 v46; // rcx
+  __int64 v47; // rdi
+  unsigned __int64 v48; // rdi
+  int v49; // edx
+  int v50; // eax
+  unsigned __int64 v51; // rdx
+  int v52; // esi
+  bool v53; // zf
+  __int64 v54; // rbx
   LONG *SharedVm; // rbx
-  char v60; // [rsp+30h] [rbp-88h]
-  __int64 v61; // [rsp+38h] [rbp-80h]
-  int v62; // [rsp+40h] [rbp-78h]
-  __int64 v63; // [rsp+48h] [rbp-70h] BYREF
-  volatile signed __int64 *v64; // [rsp+50h] [rbp-68h]
-  __int128 v65; // [rsp+58h] [rbp-60h] BYREF
-  __int64 v66; // [rsp+68h] [rbp-50h]
-  __int64 v67; // [rsp+70h] [rbp-48h]
-  int v69; // [rsp+C8h] [rbp+10h]
-  __int64 v70; // [rsp+C8h] [rbp+10h]
+  char v56; // [rsp+30h] [rbp-88h]
+  __int64 v57; // [rsp+38h] [rbp-80h]
+  int v58; // [rsp+40h] [rbp-78h]
+  __int64 v59; // [rsp+48h] [rbp-70h] BYREF
+  volatile signed __int64 *v60; // [rsp+50h] [rbp-68h]
+  __int128 v61; // [rsp+58h] [rbp-60h] BYREF
+  __int64 v62; // [rsp+68h] [rbp-50h]
+  __int64 v63; // [rsp+70h] [rbp-48h]
+  int v65; // [rsp+C8h] [rbp+10h]
+  __int64 v66; // [rsp+C8h] [rbp+10h]
 
   v12 = a5;
-  v63 = 0LL;
-  v65 = 0LL;
-  v15 = MiSwizzleInvalidPte((a5 << 16) | 0x400, a2, a1);
-  v18 = ZeroPte;
-  v66 = v15;
-  v19 = *(unsigned __int16 *)(v16 + 1838);
-  v67 = ZeroPte;
-  v60 = v17;
-  v69 = v17;
-  v20 = *(volatile signed __int64 **)(qword_140C67488 + 8 * v19);
-  v61 = (__int64)v20;
-  v64 = *(volatile signed __int64 **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(v21 + 1838));
-  if ( v64 != v20 )
+  v59 = 0LL;
+  v61 = 0LL;
+  v15 = MiSwizzleInvalidPte((a5 << 16) | 0x400);
+  v16 = ZeroPte;
+  v62 = v15;
+  v18 = *(unsigned __int16 *)(v17 + 1838);
+  v63 = ZeroPte;
+  v56 = v19;
+  v65 = v19;
+  v20 = *(volatile signed __int64 **)(qword_140C67488 + 8 * v18);
+  v57 = (__int64)v20;
+  v60 = *(volatile signed __int64 **)(qword_140C67488 + 8LL * *(unsigned __int16 *)(v21 + 1838));
+  if ( v60 != v20 )
   {
-    v60 = (a9 & 1) + 2;
-    if ( (unsigned int)MiGetCrossPartitionCloneCharges(v20, v60, v16, v17) )
+    v56 = (a9 & 1) + 2;
+    if ( (unsigned int)MiGetCrossPartitionCloneCharges(v20, v56) )
     {
-      v69 = 1;
+      v65 = 1;
       goto LABEL_6;
     }
     MiWriteUselessChildPte(a4);
@@ -136,44 +132,44 @@ LABEL_6:
     if ( !v23 )
     {
 LABEL_16:
-      v41 = v61;
+      v37 = v57;
 LABEL_17:
-      if ( v69 )
+      if ( v65 )
       {
-        MiReturnCrossPartitionCloneCharges(v41, v60, v24, v25);
+        MiReturnCrossPartitionCloneCharges(v37, v56);
       }
       return 0LL;
     }
-    v26 = MI_READ_PTE_LOCK_FREE((unsigned __int64)a3);
-    LODWORD(v29) = 0;
-    v30 = v26;
-    v31 = (v26 >> 5) & 0x1F;
+    v24 = MI_READ_PTE_LOCK_FREE((unsigned __int64)a3);
+    LODWORD(v25) = 0;
+    v26 = v24;
+    v27 = (v24 >> 5) & 0x1F;
     if ( !*(_WORD *)(v23 + 32)
-      && ((v26 >> 5) & 0x18) != 0x10
+      && ((v24 >> 5) & 0x18) != 0x10
       && !(unsigned int)MI_IS_SOFTWARE_PTE_SHADOW_STACK((_QWORD *)(v23 + 16)) )
     {
       break;
     }
-    v32 = a1 + 1664;
-    v62 = *(unsigned __int8 *)(v23 + 34) >> 6;
+    v28 = a1 + 1664;
+    v58 = *(unsigned __int8 *)(v23 + 34) >> 6;
     if ( *a8 != -1LL )
     {
-      v41 = v61;
-      if ( v69 != (_DWORD)v29 )
+      v37 = v57;
+      if ( v65 != (_DWORD)v25 )
       {
-        MiReturnCrossPartitionCloneCharges(v61, v60, v27, v28);
-        v69 = 0;
+        MiReturnCrossPartitionCloneCharges(v57, v56);
+        v65 = 0;
       }
-      v58 = 48 * *a8 - 0x220000000000LL;
-      MiLockNestedPageAtDpcInline(v58);
-      MiFinalizePageAttribute(v58, v62, 1);
-      _InterlockedAnd64((volatile signed __int64 *)(v58 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+      v54 = 48 * *a8 - 0x220000000000LL;
+      MiLockNestedPageAtDpcInline(v54);
+      MiFinalizePageAttribute(v54, v58, 1);
+      _InterlockedAnd64((volatile signed __int64 *)(v54 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       if ( (*(_BYTE *)(v23 + 34) & 0x20) != 0 && (MiFlushTbList(a7), (*(_BYTE *)(v23 + 34) & 8) != 0) )
       {
         _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-        MiUnlockWorkingSetExclusive(v32, a10);
+        MiUnlockWorkingSetExclusive(v28, a10);
         KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&MiShortTime);
-        SharedVm = (LONG *)MiGetSharedVm(v32);
+        SharedVm = (LONG *)MiGetSharedVm(v28);
         ExAcquireSpinLockExclusive(SharedVm);
         SharedVm[1] = 0;
       }
@@ -186,87 +182,87 @@ LABEL_17:
       goto LABEL_17;
     }
     _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-    MiInitializePageColorBase(v32, v29, (__int64)&v65);
-    v33 = _InterlockedExchangeAdd((volatile signed __int32 *)v65, 1u);
-    v34 = HIDWORD(v65) | v33 & DWORD2(v65);
-    Page = MiGetPage((__int64)v64, v34, 0);
+    MiInitializePageColorBase(v28, v25, (__int64)&v61);
+    v29 = _InterlockedExchangeAdd((volatile signed __int32 *)v61, 1u);
+    v30 = HIDWORD(v61) | v29 & DWORD2(v61);
+    Page = MiGetPage((__int64)v60, v30, 0);
     *a8 = Page;
     if ( Page == -1 )
     {
-      v36 = a10;
-      v37 = v64;
+      v32 = a10;
+      v33 = v60;
       do
       {
         MiFlushTbList(a7);
-        MiUnlockWorkingSetExclusive(v32, v36);
-        MiWaitForFreePage(v37);
-        v38 = (LONG *)MiGetSharedVm(v32);
-        v39 = ExAcquireSpinLockExclusive(v38);
-        v38[1] = 0;
-        v36 = v39;
-        MiMakeSystemAddressValid((ULONG_PTR)a3, 0LL, 0, v39, 1);
-        v40 = MiGetPage((__int64)v37, v34, 0);
-        *a8 = v40;
+        MiUnlockWorkingSetExclusive(v28, v32);
+        MiWaitForFreePage(v33);
+        v34 = (LONG *)MiGetSharedVm(v28);
+        v35 = ExAcquireSpinLockExclusive(v34);
+        v34[1] = 0;
+        v32 = v35;
+        MiMakeSystemAddressValid((ULONG_PTR)a3, 0LL, 0, v35, 1);
+        v36 = MiGetPage((__int64)v33, v30, 0);
+        *a8 = v36;
       }
-      while ( v40 == -1 );
-      v18 = v67;
+      while ( v36 == -1 );
+      v16 = v63;
       v12 = a5;
-      a10 = v36;
-      v15 = v66;
+      a10 = v32;
+      v15 = v62;
     }
     if ( (MI_READ_PTE_LOCK_FREE((unsigned __int64)a3) & 0x401) != 0 )
     {
       goto LABEL_16;
     }
   }
-  *(_QWORD *)v12 = v29;
-  v42 = v29;
+  *(_QWORD *)v12 = v25;
+  v38 = v25;
   if ( MiPteInShadowRange(v12) )
   {
     if ( MiPteHasShadow() )
     {
-      v42 = v43 + 1;
-      if ( HIBYTE(word_140C66DBC) == (_BYTE)v43 )
+      v38 = v39 + 1;
+      if ( HIBYTE(word_140C66DBC) == (_BYTE)v39 )
       {
-        v45 = ((unsigned __int8)v30 & (unsigned __int8)v42) == 0;
+        v41 = ((unsigned __int8)v26 & (unsigned __int8)v38) == 0;
 LABEL_26:
-        if ( !v45 )
+        if ( !v41 )
         {
-          v30 |= v44;
+          v26 |= v40;
         }
       }
     }
     else if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0 )
     {
-      v45 = (v30 & 1) == 0;
+      v41 = (v26 & 1) == 0;
       goto LABEL_26;
     }
   }
-  *(_QWORD *)v12 = v30;
-  if ( v42 )
+  *(_QWORD *)v12 = v26;
+  if ( v38 )
   {
-    MiWritePteShadow(v12, v30);
+    MiWritePteShadow(v12);
   }
   MI_MAKE_PROTECT_WRITE_COPY((__int64 *)v12);
-  v46 = 0LL;
+  v42 = 0LL;
   *(_QWORD *)(v12 + 16) = 0LL;
-  if ( v69 )
+  if ( v65 )
   {
-    v46 = 0x1000000000000000LL;
-    v47 = 1LL;
+    v42 = 0x1000000000000000LL;
+    v43 = 1LL;
     *(_QWORD *)(v12 + 16) = 0x1000000000000000LL;
   }
   else
   {
-    v47 = 0LL;
+    v43 = 0LL;
   }
-  *(_QWORD *)(v12 + 8) = v47;
+  *(_QWORD *)(v12 + 8) = v43;
   *(_QWORD *)(v12 + 24) = 2LL;
   if ( (a9 & 1) != 0 )
   {
-    *(_QWORD *)(v12 + 16) = v46 & 0xDF80000000000000uLL | 0x2000000000000001LL;
-    _InterlockedIncrement64((volatile signed __int64 *)(v61 + 17848));
-    if ( (v60 & 1) != 0 )
+    *(_QWORD *)(v12 + 16) = v42 & 0xDF80000000000000uLL | 0x2000000000000001LL;
+    _InterlockedIncrement64((volatile signed __int64 *)(v57 + 17848));
+    if ( (v56 & 1) != 0 )
     {
       ++*a11;
     }
@@ -275,21 +271,21 @@ LABEL_26:
       ++a11[1];
     }
   }
-  *(_QWORD *)(v12 + 16) = *(_QWORD *)(v12 + 16) & 0xF07FFFFFFFFFFFFFuLL | ((unsigned __int64)(unsigned int)v31 << 55);
+  *(_QWORD *)(v12 + 16) = *(_QWORD *)(v12 + 16) & 0xF07FFFFFFFFFFFFFuLL | ((unsigned __int64)(unsigned int)v27 << 55);
   if ( (*(_QWORD *)(v23 + 16) & 2) != 0 )
   {
-    v18 = *(_QWORD *)(v23 + 16);
+    v16 = *(_QWORD *)(v23 + 16);
     if ( (*(_BYTE *)(v23 + 34) & 7) == 3 )
     {
       MiUnlinkPageFromListEx(v23, 0);
-      v48 = 1;
+      v44 = 1;
     }
     else
     {
-      v48 = 0;
+      v44 = 0;
     }
     *(_QWORD *)(v23 + 16) &= ~2uLL;
-    if ( v48 )
+    if ( v44 )
     {
       MiInsertPageInList(v23, 8);
     }
@@ -297,67 +293,67 @@ LABEL_26:
   *(_QWORD *)(v23 + 8) = v12;
   *(_QWORD *)(v23 + 40) |= 0x8000000000000000uLL;
   MI_MAKE_PROTECT_WRITE_COPY((__int64 *)(v23 + 16));
-  v70 = *(_QWORD *)(v23 + 40) & 0xFFFFFFFFFFLL;
-  v63 = MI_READ_PTE_LOCK_FREE((((unsigned __int64)v12 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-  v49 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v63);
-  MiSetPfnPteFrame(v23, (v49 >> 12) & 0xFFFFFFFFFFLL);
-  MiTransferPageFileOwnership(v50, (__int64)a3);
-  v51 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v63) >> 12) & 0xFFFFFFFFFFLL)
+  v66 = *(_QWORD *)(v23 + 40) & 0xFFFFFFFFFFLL;
+  v59 = MI_READ_PTE_LOCK_FREE((((unsigned __int64)v12 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+  v45 = MI_READ_PTE_LOCK_FREE((unsigned __int64)&v59);
+  MiSetPfnPteFrame(v23, (v45 >> 12) & 0xFFFFFFFFFFLL);
+  MiTransferPageFileOwnership(v46, (__int64)a3);
+  v47 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v59) >> 12) & 0xFFFFFFFFFFLL)
       - 0x220000000000LL;
-  MiLockNestedPageAtDpcInline(v51);
-  *(_QWORD *)(v51 + 24) ^= (*(_QWORD *)(v51 + 24) ^ (*(_QWORD *)(v51 + 24) + 1LL)) & 0x3FFFFFFFFFFFFFFFLL;
-  _InterlockedAnd64((volatile signed __int64 *)(v51 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-  v52 = v15;
+  MiLockNestedPageAtDpcInline(v47);
+  *(_QWORD *)(v47 + 24) ^= (*(_QWORD *)(v47 + 24) ^ (*(_QWORD *)(v47 + 24) + 1LL)) & 0x3FFFFFFFFFFFFFFFLL;
+  _InterlockedAnd64((volatile signed __int64 *)(v47 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+  v48 = v15;
   if ( !MiPteInShadowRange((unsigned __int64)a3) )
   {
 LABEL_51:
-    v54 = 0;
+    v50 = 0;
     goto LABEL_52;
   }
   if ( !MiPteHasShadow() )
   {
     if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0 && (v15 & 1) != 0 )
     {
-      v52 = v15 | 0x8000000000000000uLL;
+      v48 = v15 | 0x8000000000000000uLL;
     }
     goto LABEL_51;
   }
-  v54 = v53 + 1;
-  if ( HIBYTE(word_140C66DBC) == (_BYTE)v53 && ((unsigned __int8)v15 & (unsigned __int8)v54) != 0 )
+  v50 = v49 + 1;
+  if ( HIBYTE(word_140C66DBC) == (_BYTE)v49 && ((unsigned __int8)v15 & (unsigned __int8)v50) != 0 )
   {
-    v52 = v15 | 0x8000000000000000uLL;
+    v48 = v15 | 0x8000000000000000uLL;
   }
 LABEL_52:
-  *a3 = v52;
-  if ( v54 )
+  *a3 = v48;
+  if ( v50 )
   {
-    MiWritePteShadow((__int64)a3, v52);
+    MiWritePteShadow((__int64)a3);
   }
   _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-  if ( v18 )
+  if ( v16 )
   {
-    v55 = v18 & 0xFFFFFFFFFFFFFFFBuLL;
-    if ( (v18 & 4) == 0 )
+    v51 = v16 & 0xFFFFFFFFFFFFFFFBuLL;
+    if ( (v16 & 4) == 0 )
     {
-      v55 = v18;
+      v51 = v16;
     }
-    MiReleasePageFileInfo(v61, v55, 1);
+    MiReleasePageFileInfo(v57, v51, 1);
   }
-  if ( (a9 & 1) != 0 && (_DWORD)v31 != 24 )
+  if ( (a9 & 1) != 0 && (_DWORD)v27 != 24 )
   {
     v15 |= 8uLL;
   }
-  v56 = 0;
+  v52 = 0;
   if ( MiPteInShadowRange((unsigned __int64)a4) )
   {
     if ( MiPteHasShadow() )
     {
-      v56 = 1;
+      v52 = 1;
       if ( !HIBYTE(word_140C66DBC) )
       {
-        v57 = (v15 & 1) == 0;
+        v53 = (v15 & 1) == 0;
 LABEL_67:
-        if ( !v57 )
+        if ( !v53 )
         {
           v15 |= 0x8000000000000000uLL;
         }
@@ -365,16 +361,16 @@ LABEL_67:
     }
     else if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0 )
     {
-      v57 = (v15 & 1) == 0;
+      v53 = (v15 & 1) == 0;
       goto LABEL_67;
     }
   }
   *a4 = v15;
-  if ( v56 )
+  if ( v52 )
   {
-    MiWritePteShadow((__int64)a4, v15);
+    MiWritePteShadow((__int64)a4);
   }
-  MiLockAndDecrementShareCount(48 * v70 - 0x220000000000LL, 0);
+  MiLockAndDecrementShareCount(48 * v66 - 0x220000000000LL, 0);
   _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 1272), 0xFFFFFFFFFFFFFFFFuLL);
   return 2LL;
 }

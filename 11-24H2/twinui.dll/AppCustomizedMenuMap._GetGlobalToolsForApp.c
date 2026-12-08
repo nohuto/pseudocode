@@ -34,13 +34,13 @@ __int64 __fastcall AppCustomizedMenuMap::_GetGlobalToolsForApp(__int64 a1, _QWOR
   const WCHAR *v8; // rcx
   __int64 **v9; // rdx
   int PerAppCustomActionFromSettingsData; // eax
-  __int64 v11; // rdx
-  unsigned int v12; // edi
-  unsigned int v14; // r15d
-  int v15; // r12d
-  __int64 v16; // rax
-  __int64 v17; // rcx
-  unsigned __int128 v18; // kr10_16
+  unsigned int v11; // edi
+  unsigned int v13; // r15d
+  int v14; // r12d
+  __int64 v15; // rax
+  __int64 v16; // rcx
+  unsigned __int128 v17; // kr10_16
+  __int64 v18; // rdx
   __int64 v19; // rdi
   unsigned __int128 v20; // kr20_16
   _WORD *v21; // rdx
@@ -82,13 +82,13 @@ __int64 __fastcall AppCustomizedMenuMap::_GetGlobalToolsForApp(__int64 a1, _QWOR
   v34[0] = 0;
   v38 = 0LL;
   v39 = 0LL;
-  v8 = (const WCHAR *)std::wstring::c_str(a2, a1 + 176);
+  v8 = (const WCHAR *)std::wstring::c_str(a2);
   PerAppCustomActionFromSettingsData = InputGlobalToolHandler::FindPerAppCustomActionFromSettingsData(
                                          v8,
                                          v9,
                                          v34,
                                          (__int64)&v38);
-  v12 = PerAppCustomActionFromSettingsData;
+  v11 = PerAppCustomActionFromSettingsData;
   if ( PerAppCustomActionFromSettingsData < 0 )
   {
     wil::details::in1diag3::Return_Hr(
@@ -105,22 +105,22 @@ __int64 __fastcall AppCustomizedMenuMap::_GetGlobalToolsForApp(__int64 a1, _QWOR
     }
 LABEL_4:
     std::wstring::_Tidy_deallocate((__int64)a2);
-    return v12;
+    return v11;
   }
   if ( v34[0] )
   {
+    v13 = 0;
     v14 = 0;
-    v15 = 0;
-    v18 = v38;
-    v16 = v18 >> 64;
-    v17 = v18;
+    v17 = v38;
+    v15 = v17 >> 64;
+    v16 = v17;
     v20 = v38;
-    v11 = v20 >> 64;
+    v18 = v20 >> 64;
     v19 = v20;
     v40 = *((_QWORD *)&v38 + 1);
-    while ( v19 != v11 )
+    while ( v19 != v18 )
     {
-      if ( v14 >= 0x10 )
+      if ( v13 >= 0x10 )
       {
         LODWORD(v33) = 16;
         wil::details::in1diag3::Log_HrMsg(
@@ -130,15 +130,15 @@ LABEL_4:
           (const char *)0x8000FFFFLL,
           (int)"Invalid tools count: maximum=%d, perAppCustomTools.count=%d",
           v33,
-          954437177 * ((v16 - v17) >> 4));
-        v16 = *((_QWORD *)&v38 + 1);
-        v17 = v38;
+          954437177 * ((v15 - v16) >> 4));
+        v15 = *((_QWORD *)&v38 + 1);
+        v16 = v38;
         break;
       }
       std::wstring::wstring((__int64)Src, v19 + 8);
       if ( !v43 )
       {
-        v28 = v15++ - 3770;
+        v28 = v14++ - 3770;
         if ( v44 )
         {
           v43 = 1LL;
@@ -159,7 +159,7 @@ LABEL_4:
             v28);
         }
       }
-      v45[0] = v14 + 256;
+      v45[0] = v13 + 256;
       v45[1] = 0;
       v30 = Src;
       if ( v44 > 7 )
@@ -168,7 +168,7 @@ LABEL_4:
       }
       std::wstring::wstring((__int64)v46, v30);
       std::wstring::wstring((__int64)v47, v19 + 40);
-      ++v14;
+      ++v13;
       InputDialMenuItem::InputDialMenuItem((InputDialMenuItem *)v48, (const struct InputDialToolInfo *)v45);
       std::wstring::assign(v49, L"Segoe MDL2 Assets", 0x11uLL);
       v31 = a4[1];
@@ -189,19 +189,19 @@ LABEL_4:
       InputDialToolInfo::~InputDialToolInfo((InputDialToolInfo *)v45);
       std::wstring::_Tidy_deallocate((__int64)Src);
       v19 += 144LL;
-      v16 = *((_QWORD *)&v38 + 1);
-      v17 = v38;
-      v11 = v40;
+      v15 = *((_QWORD *)&v38 + 1);
+      v16 = v38;
+      v18 = v40;
     }
     v5 = v37;
-    if ( v16 != v17 )
+    if ( v15 != v16 )
     {
       *v37 = 256;
     }
   }
-  v21 = std::wstring::c_str(a2, v11);
+  v21 = std::wstring::c_str(a2);
   GlobalToolsFromSettingsWithDefault = AppCustomizedMenuMap::_GetGlobalToolsFromSettingsWithDefault(a1, v21, v5, &v35);
-  v12 = GlobalToolsFromSettingsWithDefault;
+  v11 = GlobalToolsFromSettingsWithDefault;
   if ( GlobalToolsFromSettingsWithDefault < 0 )
   {
     v25 = 796LL;
@@ -212,7 +212,7 @@ LABEL_4:
                                          (char **)&v35,
                                          v23,
                                          v24);
-  v12 = GlobalToolsFromSettingsWithDefault;
+  v11 = GlobalToolsFromSettingsWithDefault;
   if ( GlobalToolsFromSettingsWithDefault < 0 )
   {
     v25 = 797LL;
@@ -222,7 +222,7 @@ LABEL_4:
                                          v32,
                                          (int **)&v35,
                                          a4);
-  v12 = GlobalToolsFromSettingsWithDefault;
+  v11 = GlobalToolsFromSettingsWithDefault;
   if ( GlobalToolsFromSettingsWithDefault < 0 )
   {
     v25 = 798LL;

@@ -57,7 +57,7 @@ void __fastcall SmHwAcceleratorMgrHotRemoveAccelerator(ULONG_PTR BugCheckParamet
   P = &P;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+  v6 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
   {
@@ -109,7 +109,7 @@ LABEL_8:
     {
       v15 = KeGetCurrentThread();
       --v15->KernelApcDisable;
-      v16 = KeAbPreAcquire((__int64)(v14 + 3), 0LL, 0LL);
+      v16 = KeAbPreAcquire((__int64)(v14 + 3), 0LL);
       v17 = v16;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v14 + 6, 0LL) )
       {

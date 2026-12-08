@@ -371,7 +371,7 @@ LABEL_34:
             v42 = ValidPte | 0x8000000000000000uLL;
           }
           *(_QWORD *)v8 = v42;
-          MiWritePteShadow(v8, v42);
+          MiWritePteShadow(v8);
 LABEL_35:
           ++v21;
           v8 += 8LL;

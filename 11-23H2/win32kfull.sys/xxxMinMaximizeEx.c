@@ -335,7 +335,7 @@ void __fastcall xxxMinMaximizeEx(__int64 a1, unsigned int a2, int a3, __int64 a4
   if ( (((unsigned __int8)*(_DWORD *)(gptiCurrent + 688LL) | *(_BYTE *)(**(_QWORD **)(gptiCurrent + 472LL) + 16LL)) & 0x40) != 0 )
   {
     v29 = a2;
-    if ( (unsigned int)xxxCallHook(1LL, *(_QWORD *)a1, (unsigned int *)a2, 5) )
+    if ( (unsigned int)xxxCallHook(1, *(_QWORD *)a1, (unsigned int *)a2, 5) )
     {
       goto LABEL_242;
     }
@@ -462,7 +462,7 @@ LABEL_50:
           v77 = *(_QWORD *)a1;
           if ( ((*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(**(_QWORD **)(gptiCurrent + 472LL) + 16LL)) & 0x800) != 0 )
           {
-            xxxCallHook(2LL, *(_QWORD *)a1, 0LL, 10);
+            xxxCallHook(2, *(_QWORD *)a1, 0LL, 10);
           }
           if ( *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL) + 192LL) )
           {
@@ -741,7 +741,7 @@ LABEL_193:
             v91 = *(_QWORD *)a1;
             if ( ((*(_DWORD *)(gptiCurrent + 688LL) | *(_DWORD *)(**(_QWORD **)(gptiCurrent + 472LL) + 16LL)) & 0x800) != 0 )
             {
-              xxxCallHook(1LL, *(_QWORD *)a1, 0LL, 10);
+              xxxCallHook(1, *(_QWORD *)a1, 0LL, 10);
             }
             if ( *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL) + 192LL) )
             {

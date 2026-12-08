@@ -20,7 +20,7 @@ LRESULT __fastcall NotificationDispatcher::WndProc(HWND a1, UINT a2, WPARAM a3, 
   __int64 *v9; // r15
   __int64 *j; // rdi
   __int64 v11; // rcx
-  __int64 (__fastcall *v12)(__int64, __int64); // rax
+  __int64 (__fastcall *v12)(__int64); // rax
   signed __int32 v13; // edx
   __int64 *v15; // rdi
   LONG_PTR v16; // [rsp+20h] [rbp-48h]
@@ -60,18 +60,18 @@ LRESULT __fastcall NotificationDispatcher::WndProc(HWND a1, UINT a2, WPARAM a3, 
     for ( j = v7; j != v9; ++j )
     {
       v11 = *j;
-      v12 = *(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)*j + 24LL);
+      v12 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)*j + 24LL);
       if ( v12 == CAsyncCallbackWithLambda__lambda_829df63d4f4da6954880c71339f9350f___::Invoke )
       {
-        CAsyncCallbackWithLambda__lambda_829df63d4f4da6954880c71339f9350f___::Invoke(v11, 0LL);
+        CAsyncCallbackWithLambda__lambda_829df63d4f4da6954880c71339f9350f___::Invoke(v11);
       }
       else if ( v12 == CAsyncCallbackWithLambda__lambda_a6d13e69f30641531d997813b368784e___::Invoke )
       {
-        CAsyncCallbackWithLambda__lambda_a6d13e69f30641531d997813b368784e___::Invoke(v11, 0LL);
+        CAsyncCallbackWithLambda__lambda_a6d13e69f30641531d997813b368784e___::Invoke(v11);
       }
       else
       {
-        v12(v11, 0LL);
+        ((void (__fastcall *)(__int64, _QWORD))v12)(v11, 0LL);
       }
     }
     *(_BYTE *)(v5 + 88) = 0;

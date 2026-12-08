@@ -20,7 +20,7 @@ __int64 __fastcall DirectComposition::CVisualTargetMarshaler::SetReferenceProper
 
   v5 = a4;
   if ( a3 == 52
-    && ((v8 = 0, !a4) || DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 180, 0LL)) )
+    && ((v8 = 0, !a4) || DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)a4 + 9), 180)) )
   {
     if ( v5 == *((struct DirectComposition::CResourceMarshaler **)this + 8)
       || (v8 = DirectComposition::CApplicationChannel::ReplaceResource<DirectComposition::CResourceMarshaler>(

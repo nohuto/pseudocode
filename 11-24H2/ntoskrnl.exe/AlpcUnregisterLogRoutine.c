@@ -21,7 +21,7 @@ __int64 AlpcUnregisterLogRoutine()
   __int64 (__fastcall ***v6)(); // rdx
 
   v0 = -1073741275;
-  v1 = KeAbPreAcquire((__int64)&AlpcpLogLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&AlpcpLogLock, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)&AlpcpLogLock, 0LL);
   v3 = v1;
   if ( v2 )

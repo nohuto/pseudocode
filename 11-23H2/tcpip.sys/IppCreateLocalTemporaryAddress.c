@@ -13,7 +13,7 @@
  *     IppRefreshAddressLifetimes
  */
 
-__int64 __fastcall IppCreateLocalTemporaryAddress(_QWORD *a1, __int64 *a2, _DWORD *a3, __int64 a4, __int64 a5)
+__int64 __fastcall IppCreateLocalTemporaryAddress(_QWORD *a1, __int64 a2, _DWORD *a3, __int64 a4, __int64 a5)
 {
   __int64 v8; // rbp
   unsigned __int64 v9; // rbx
@@ -28,7 +28,7 @@ __int64 __fastcall IppCreateLocalTemporaryAddress(_QWORD *a1, __int64 *a2, _DWOR
   unsigned __int32 v19; // r14d
   IN6_ADDR a; // [rsp+70h] [rbp-58h] BYREF
 
-  v8 = *(_QWORD *)(*a2 + 40);
+  v8 = *(_QWORD *)(*(_QWORD *)a2 + 40LL);
   a = 0LL;
   v9 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4;
   IppRefreshAddressLifetimes(v9, a3);
@@ -37,7 +37,7 @@ __int64 __fastcall IppCreateLocalTemporaryAddress(_QWORD *a1, __int64 *a2, _DWOR
   {
     return 3221226021LL;
   }
-  if ( (*(_DWORD *)(a2[6] + 36) & 0x80u) == 0 )
+  if ( (*(_DWORD *)(*(_QWORD *)(a2 + 48) + 36LL) & 0x80u) == 0 )
   {
     return 3221226021LL;
   }
@@ -46,26 +46,26 @@ __int64 __fastcall IppCreateLocalTemporaryAddress(_QWORD *a1, __int64 *a2, _DWOR
   {
     return 3221226021LL;
   }
-  v12 = *((_DWORD *)a2 + 145);
+  v12 = *(_DWORD *)(a2 + 580);
   if ( v12 && v10 != 2 && (int)v9 - v12 < *(_DWORD *)(v8 + 19792) - v11 )
   {
     goto LABEL_9;
   }
-  *((_DWORD *)a2 + 145) = v9;
-  v13 = (__int64)a2 + 572;
-  v14 = (char *)a2 + 572;
+  *(_DWORD *)(a2 + 580) = v9;
+  v13 = a2 + 572;
+  v14 = (_BYTE *)(a2 + 572);
   do
   {
     while ( 1 )
     {
       if ( *(_DWORD *)(v8 + 19784) == 3 )
       {
-        v19 = _byteswap_ulong(*((_DWORD *)a2 + 146));
+        v19 = _byteswap_ulong(*(_DWORD *)(a2 + 584));
         if ( !v19 )
         {
           SystemPrng(v13, 8LL);
         }
-        *((_DWORD *)a2 + 146) = _byteswap_ulong(v19 + 1);
+        *(_DWORD *)(a2 + 584) = _byteswap_ulong(v19 + 1);
       }
       else if ( !(unsigned __int8)SystemPrng(v13, 8LL) )
       {
@@ -73,11 +73,11 @@ __int64 __fastcall IppCreateLocalTemporaryAddress(_QWORD *a1, __int64 *a2, _DWOR
       }
       *v14 &= ~2u;
 LABEL_9:
-      v13 = (__int64)a2 + 572;
+      v13 = a2 + 572;
       *(_QWORD *)a.u.Byte = *a1;
-      *(_QWORD *)&a.u.Word[4] = *(__int64 *)((char *)a2 + 572);
-      v14 = (char *)a2 + 572;
-      AddressInAddressSetUnderLock = IppFindAddressInAddressSetUnderLock(a2, (__int64)&a, 1LL);
+      *(_QWORD *)&a.u.Word[4] = *(_QWORD *)(a2 + 572);
+      v14 = (_BYTE *)(a2 + 572);
+      AddressInAddressSetUnderLock = IppFindAddressInAddressSetUnderLock(a2, (__int64)&a, 1);
       if ( !AddressInAddressSetUnderLock )
       {
         break;

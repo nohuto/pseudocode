@@ -32,7 +32,7 @@ void __fastcall SystemSettings::Accessibility::BrailleDriverSettings::SetBraille
     v5 = qword_1803A2408;
   }
   v6 = (void **)qword_1803A2400;
-  v7 = std::_Conditionally_enabled_hash<std::wstring,1>::operator()(a2, a2);
+  v7 = std::_Conditionally_enabled_hash<std::wstring,1>::operator()(a2);
   std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Find_last<std::wstring>(
     (_QWORD *)(a1 + 32),
     &v11,

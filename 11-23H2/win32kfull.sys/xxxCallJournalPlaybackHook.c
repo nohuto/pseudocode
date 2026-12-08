@@ -65,7 +65,7 @@ __int64 __fastcall xxxCallJournalPlaybackHook(struct tagQMSG *a1)
   while ( 1 )
   {
     v35[3] = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
-    GlobalValid = PhkFirstGlobalValid(gptiCurrent, 1LL);
+    GlobalValid = PhkFirstGlobalValid(gptiCurrent, 1);
     v37[0] = *(_QWORD *)(gptiCurrent + 424LL);
     *(_QWORD *)(gptiCurrent + 424LL) = v37;
     v37[1] = GlobalValid;
@@ -73,7 +73,7 @@ __int64 __fastcall xxxCallJournalPlaybackHook(struct tagQMSG *a1)
     {
       HMLockObject(GlobalValid);
     }
-    v9 = xxxCallHook2((struct tagHOOK *)GlobalValid, 1LL, 0LL, (__int64)v35, &v39, 0);
+    v9 = xxxCallHook2((struct tagHOOK *)GlobalValid, 1, 0LL, (__int64)v35, &v39, 0);
     if ( v9 == -1 )
     {
 LABEL_41:
@@ -163,7 +163,7 @@ LABEL_41:
     {
       goto LABEL_41;
     }
-    xxxCallHook(2LL, 0LL, 0LL, 1);
+    xxxCallHook(2, 0LL, 0LL, 1);
     ThreadUnlock1(v21, v20, v22);
   }
   v28 = v35[2];

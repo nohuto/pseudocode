@@ -25,9 +25,8 @@ void __fastcall LockScreenWidgetPackageHelperBase::TryEnableVolumeForPackageInst
 {
   _WORD *v2; // rsi
   _QWORD *v3; // rdx
-  __int64 v4; // rcx
-  __int64 *v5; // rax
-  __int64 v6; // rdx
+  __int64 *v4; // rax
+  __int64 v5; // rdx
   _BYTE pExceptionObject[96]; // [rsp+28h] [rbp-60h] BYREF
 
   v2 = (_WORD *)(a1 + 8);
@@ -53,7 +52,7 @@ void __fastcall LockScreenWidgetPackageHelperBase::TryEnableVolumeForPackageInst
         a1 + 32,
         (__int64)v3,
         (_QWORD *)((a1 - 40) & -(__int64)(*(_BYTE *)(a1 - 19) != 0)));
-      if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v4) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         goto LABEL_7;
       }
@@ -74,14 +73,14 @@ LABEL_7:
                                (_DWORD *)(a1 + 72)) == 0;
       winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 64));
       winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)(a1 + 16));
-      v5 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend(
+      v4 = winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend(
              *(_QWORD *)(a1 + 96),
              (_QWORD *)(a1 + 88));
-      *(_QWORD *)(a1 + 80) = v5;
+      *(_QWORD *)(a1 + 80) = v4;
       *v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *,winrt::Windows::Management::Deployment::PackageVolume>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
-              v5,
-              v6) )
+              v4,
+              v5) )
       {
         goto LABEL_8;
       }

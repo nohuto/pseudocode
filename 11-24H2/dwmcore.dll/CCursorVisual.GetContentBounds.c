@@ -193,7 +193,7 @@ LABEL_23:
       }
       TMilRect<float,D2D_RECT_F,D3D_RECT_F,RectUniqueness::NotNeeded>::UnionUnsafe(a2, &v44.left);
       v52 = 0;
-      RootTransform = CVisual::GetRootTransform(this, (struct CMILMatrix *)v51, 1, 0LL);
+      RootTransform = CVisual::GetRootTransform(this, (struct CMILMatrix *)v51, 1, 0);
       FastRegion::CRegion::BeginIterator(&v55, (__int64)v45);
       while ( (unsigned __int64)v47 < v46 )
       {

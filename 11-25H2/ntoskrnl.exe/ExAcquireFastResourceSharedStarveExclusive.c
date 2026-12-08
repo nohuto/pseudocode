@@ -100,7 +100,7 @@ char __fastcall ExAcquireFastResourceSharedStarveExclusive(__int64 *BugCheckPara
     v18 = 0LL;
     if ( !*(_BYTE *)(a2 + 36) )
     {
-      v18 = (_KLOCK_ENTRY *)KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, (v6 & 8) == 0);
+      v18 = (_KLOCK_ENTRY *)KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
     }
     do
     {

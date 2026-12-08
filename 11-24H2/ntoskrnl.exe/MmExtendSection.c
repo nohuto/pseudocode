@@ -106,7 +106,7 @@ LABEL_19:
         {
           CurrentThread = KeGetCurrentThread();
           --CurrentThread->SpecialApcDisable;
-          v19 = KeAbPreAcquire((__int64)&qword_140E2CD90, 0LL, 0LL);
+          v19 = KeAbPreAcquire((__int64)&qword_140E2CD90, 0LL);
           v20 = v19;
           if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2CD90, 0LL) )
           {

@@ -58,7 +58,7 @@ __int64 __fastcall MiComputeVadCharges(__int64 a1, __int64 a2)
       result = MiResidentPagesForSpan(
                  (*(unsigned int *)(v2 + 24) | ((unsigned __int64)*(unsigned __int8 *)(v2 + 32) << 32)) << 12,
                  ((*(unsigned int *)(v2 + 28) | ((unsigned __int64)*(unsigned __int8 *)(v2 + 33) << 32)) << 12) | 0xFFF,
-                 0LL);
+                 0);
     }
     v9 = result;
 LABEL_8:

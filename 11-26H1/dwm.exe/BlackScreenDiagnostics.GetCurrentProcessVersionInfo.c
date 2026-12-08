@@ -26,31 +26,30 @@ int __fastcall BlackScreenDiagnostics::GetCurrentProcessVersionInfo(char *a1)
   __int64 v6; // rcx
   bool v8; // al
   const WCHAR *v9; // rcx
-  DWORD FileVersionInfoSizeW; // eax
-  DWORD v11; // eax
-  __int64 v12; // rcx
-  unsigned __int64 v13; // rdx
-  bool v14; // al
-  int v15; // r8d
-  void *v16; // r9
-  const WCHAR *v17; // rcx
+  DWORD v10; // eax
+  __int64 v11; // rcx
+  unsigned __int64 v12; // rdx
+  bool v13; // al
+  int v14; // r8d
+  void *v15; // r9
+  const WCHAR *v16; // rcx
   DWORD LastError; // eax
+  __int64 v18; // rcx
   __int64 v19; // rcx
-  __int64 v20; // rcx
-  unsigned int v21; // r8d
-  unsigned __int64 v22; // rax
-  int v23; // [rsp+20h] [rbp-E0h]
-  unsigned int v24; // [rsp+28h] [rbp-D8h]
-  int v25; // [rsp+30h] [rbp-D0h]
+  unsigned int v20; // r8d
+  unsigned __int64 v21; // rax
+  int v22; // [rsp+20h] [rbp-E0h]
+  unsigned int v23; // [rsp+28h] [rbp-D8h]
+  int v24; // [rsp+30h] [rbp-D0h]
   DWORD dwSize; // [rsp+40h] [rbp-C0h] BYREF
   unsigned int puLen; // [rsp+44h] [rbp-BCh] BYREF
   LPVOID lpBuffer; // [rsp+48h] [rbp-B8h] BYREF
   LPCVOID pBlock; // [rsp+50h] [rbp-B0h] BYREF
   LPCWSTR lptstrFilename[4]; // [rsp+68h] [rbp-98h] BYREF
-  unsigned __int16 v31[8]; // [rsp+88h] [rbp-78h] BYREF
-  __int128 v32; // [rsp+98h] [rbp-68h]
-  __int128 v33; // [rsp+A8h] [rbp-58h]
-  __int16 v34; // [rsp+B8h] [rbp-48h]
+  unsigned __int16 v30[8]; // [rsp+88h] [rbp-78h] BYREF
+  __int128 v31; // [rsp+98h] [rbp-68h]
+  __int128 v32; // [rsp+A8h] [rbp-58h]
+  __int16 v33; // [rsp+B8h] [rbp-48h]
   WCHAR ExeName[264]; // [rsp+C0h] [rbp-40h] BYREF
 
   v2 = std::_WChar_traits<unsigned short>::length((__int64)L"Unknown");
@@ -67,53 +66,50 @@ int __fastcall BlackScreenDiagnostics::GetCurrentProcessVersionInfo(char *a1)
     {
       v9 = lptstrFilename[0];
     }
-    FileVersionInfoSizeW = GetFileVersionInfoSizeW(v9, 0LL);
-    if ( FileVersionInfoSizeW )
+    if ( GetFileVersionInfoSizeW(v9, 0LL) )
     {
-      std::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>(
-        &pBlock,
-        FileVersionInfoSizeW);
-      std::vector<unsigned char>::_Construct_n<>((void **)&pBlock, v13);
-      v14 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)lptstrFilename);
-      v17 = (const WCHAR *)lptstrFilename;
-      if ( v14 )
+      std::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>(&pBlock);
+      std::vector<unsigned char>::_Construct_n<>((void **)&pBlock, v12);
+      v13 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)lptstrFilename);
+      v16 = (const WCHAR *)lptstrFilename;
+      if ( v13 )
       {
-        v17 = lptstrFilename[0];
+        v16 = lptstrFilename[0];
       }
-      if ( GetFileVersionInfoW(v17, 0, v15 - (_DWORD)v16, v16) )
+      if ( GetFileVersionInfoW(v16, 0, v14 - (_DWORD)v15, v15) )
       {
         lpBuffer = 0LL;
         puLen = 0;
         if ( VerQueryValueW(pBlock, L"\\", &lpBuffer, &puLen) )
         {
-          *(_OWORD *)v31 = 0LL;
-          v34 = 0;
+          *(_OWORD *)v30 = 0LL;
+          v33 = 0;
+          v31 = 0LL;
           v32 = 0LL;
-          v33 = 0LL;
-          v21 = *((_DWORD *)lpBuffer + 3);
-          v25 = (unsigned __int16)v21;
-          v24 = HIWORD(v21);
-          v23 = *((unsigned __int16 *)lpBuffer + 4);
-          StringCchPrintfW(v31, 0x19uLL, (size_t *)L"%hu.%hu.%hu.%hu", HIWORD(*((_DWORD *)lpBuffer + 2)), v23, v24, v25);
-          v22 = std::_WChar_traits<unsigned short>::length((__int64)v31);
-          std::wstring::_Assign<unsigned short>(a1, v31, v22);
+          v20 = *((_DWORD *)lpBuffer + 3);
+          v24 = (unsigned __int16)v20;
+          v23 = HIWORD(v20);
+          v22 = *((unsigned __int16 *)lpBuffer + 4);
+          StringCchPrintfW(v30, 0x19uLL, (size_t *)L"%hu.%hu.%hu.%hu", HIWORD(*((_DWORD *)lpBuffer + 2)), v22, v23, v24);
+          v21 = std::_WChar_traits<unsigned short>::length((__int64)v30);
+          std::wstring::_Assign<unsigned short>(a1, v30, v21);
         }
         else
         {
-          MicrosoftTelemetryAssertTriggeredArgs(v20, 0, 0);
+          MicrosoftTelemetryAssertTriggeredArgs(v19, 0, 0);
         }
       }
       else
       {
         LastError = GetLastError();
-        MicrosoftTelemetryAssertTriggeredArgs(v19, LastError, 0);
+        MicrosoftTelemetryAssertTriggeredArgs(v18, LastError, 0);
       }
       std::vector<unsigned char>::_Tidy((__int64)&pBlock);
     }
     else
     {
-      v11 = GetLastError();
-      MicrosoftTelemetryAssertTriggeredArgs(v12, v11, 0);
+      v10 = GetLastError();
+      MicrosoftTelemetryAssertTriggeredArgs(v11, v10, 0);
     }
     return std::wstring::_Tidy_deallocate((__int64)lptstrFilename);
   }

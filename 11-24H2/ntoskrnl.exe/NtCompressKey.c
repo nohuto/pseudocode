@@ -30,25 +30,22 @@ NTSTATUS NtCompressKey(HANDLE KeyHandle)
   __int64 v4; // r8
   int v5; // r14d
   int v6; // eax
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  _QWORD *v10; // rdi
-  __int64 v11; // r8
-  _QWORD *v12; // rbx
-  ULONG_PTR v13; // rsi
-  __int64 v14; // rcx
-  unsigned int v15; // eax
+  _QWORD *v7; // rdi
+  __int64 v8; // r8
+  _QWORD *v9; // rbx
+  ULONG_PTR v10; // rsi
+  __int64 v11; // rcx
+  unsigned int v12; // eax
   PVOID Object; // [rsp+30h] [rbp-19h] BYREF
-  __int128 v18; // [rsp+38h] [rbp-11h] BYREF
-  __int64 v19; // [rsp+48h] [rbp-1h]
+  __int128 v15; // [rsp+38h] [rbp-11h] BYREF
+  __int64 v16; // [rsp+48h] [rbp-1h]
   _KAPC_STATE ApcState; // [rsp+50h] [rbp+7h] BYREF
 
   Object = 0LL;
-  v19 = 0LL;
-  v18 = 0LL;
+  v16 = 0LL;
+  v15 = 0LL;
   memset(&ApcState, 0, sizeof(ApcState));
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v18);
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v15);
   v2 = CmCheckNoTxContext();
   if ( v2 >= 0 )
   {
@@ -57,56 +54,56 @@ NTSTATUS NtCompressKey(HANDLE KeyHandle)
     {
       v5 = (unsigned __int8)KeyHandle & 3;
       v6 = CmObReferenceObjectByHandle(KeyHandle, 0x20006u, v4, PreviousMode, &Object, 0LL);
-      v10 = Object;
+      v7 = Object;
       v2 = v6;
       if ( v6 >= 0 )
       {
-        if ( (unsigned __int8)CmpAcquireShutdownRundown(v8, v7, v9) )
+        if ( CmpAcquireShutdownRundown() )
         {
           while ( 1 )
           {
             CmpLockRegistryExclusive();
-            v2 = CmpPerformKeyBodyDeletionCheck((__int64)v10, 0LL);
+            v2 = CmpPerformKeyBodyDeletionCheck((__int64)v7, 0LL);
             if ( v2 < 0 )
             {
               break;
             }
-            v11 = v10[1];
-            v12 = *(_QWORD **)(v11 + 32);
-            if ( *(_DWORD *)(v11 + 40) != *(_DWORD *)(v12[8] + 36LL) )
+            v8 = v7[1];
+            v9 = *(_QWORD **)(v8 + 32);
+            if ( *(_DWORD *)(v8 + 40) != *(_DWORD *)(v9[8] + 36LL) )
             {
               v2 = STATUS_INVALID_PARAMETER;
               break;
             }
-            v13 = (ULONG_PTR)(v12 + 526);
-            if ( !CmpIsWriteQueueActive(v12 + 526) )
+            v10 = (ULONG_PTR)(v9 + 526);
+            if ( !CmpIsWriteQueueActive(v9 + 526) )
             {
-              v13 = (ULONG_PTR)(v12 + 524);
-              if ( !CmpIsWriteQueueActive(v12 + 524) )
+              v10 = (ULONG_PTR)(v9 + 524);
+              if ( !CmpIsWriteQueueActive(v9 + 524) )
               {
                 CmpAttachToRegistryProcess(&ApcState);
-                v14 = *(_QWORD *)(v10[1] + 32LL);
-                if ( v14 == CmpMasterHive || !*(_QWORD *)(v14 + 1544) || (*(_DWORD *)(v14 + 160) & 0x8003) != 0 )
+                v11 = *(_QWORD *)(v7[1] + 32LL);
+                if ( v11 == CmpMasterHive || !*(_QWORD *)(v11 + 1544) || (*(_DWORD *)(v11 + 160) & 0x8003) != 0 )
                 {
                   v2 = STATUS_INVALID_PARAMETER;
                 }
                 else
                 {
-                  v15 = 0;
+                  v12 = 0;
                   if ( v5 != 3 )
                   {
-                    v15 = v5;
+                    v12 = v5;
                   }
-                  *(_QWORD *)(*(_QWORD *)(v14 + 64) + 168LL) = v15;
-                  HvMarkBaseBlockDirty(v14);
+                  *(_QWORD *)(*(_QWORD *)(v11 + 64) + 168LL) = v12;
+                  HvMarkBaseBlockDirty(v11);
                   v2 = 0;
                 }
                 CmpDetachFromRegistryProcess((__int64)&ApcState);
                 break;
               }
             }
-            HvLockHiveFlusherExclusive((__int64)v12);
-            CmpWaitOnHiveWriteQueue((__int64)v12, v13);
+            HvLockHiveFlusherExclusive((__int64)v9);
+            CmpWaitOnHiveWriteQueue((__int64)v9, v10);
           }
           CmpUnlockRegistry();
           CmpReleaseShutdownRundown();
@@ -116,9 +113,9 @@ NTSTATUS NtCompressKey(HANDLE KeyHandle)
           v2 = STATUS_TOO_LATE;
         }
       }
-      if ( v10 )
+      if ( v7 )
       {
-        ObfDereferenceObject(v10);
+        ObfDereferenceObject(v7);
       }
     }
     else
@@ -126,6 +123,6 @@ NTSTATUS NtCompressKey(HANDLE KeyHandle)
       v2 = STATUS_PRIVILEGE_NOT_HELD;
     }
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v18);
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v15);
   return v2;
 }

@@ -36,7 +36,7 @@
  *     xxxLoadHmodIndex
  */
 
-__int64 __fastcall xxxCallHook2Core(__int64 a1, __int64 a2, __int64 a3, unsigned int *a4, unsigned int a5, char a6)
+__int64 __fastcall xxxCallHook2Core(__int64 a1, __int64 a2, __int64 a3, unsigned int *a4, char a5, char a6)
 {
   int v7; // ebx
   __int64 Valid; // r14
@@ -607,7 +607,7 @@ LABEL_141:
     }
     else
     {
-      v66 = BoostHook((__int64)v11, Valid, a5);
+      v66 = BoostHook((__int64)v11, Valid);
       if ( v66 )
       {
         v104 |= 1u;

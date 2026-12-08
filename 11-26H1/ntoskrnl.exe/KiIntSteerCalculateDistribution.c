@@ -21,42 +21,40 @@ __int64 __fastcall KiIntSteerCalculateDistribution(unsigned int *a1, __int64 *a2
   __int64 v14; // r15
   __int64 v15; // rax
   __int64 v16; // rdi
-  ULONG ActiveProcessorCount; // eax
-  __int64 v18; // r8
-  __int64 v19; // r9
-  unsigned int v20; // r10d
-  _QWORD **v21; // rbx
-  __int64 v22; // rdx
-  unsigned int i; // r14d
-  __int64 v24; // rcx
-  unsigned __int64 v25; // rcx
-  unsigned int LowestClassProcessorInMask; // eax
-  unsigned int v27; // ecx
-  __int64 v28; // rcx
-  _QWORD *v29; // rax
-  __int64 v31; // rdx
-  _QWORD *v32; // rcx
-  unsigned int v33; // ecx
-  _QWORD **v34; // rbx
-  _QWORD *v35; // rax
-  unsigned int v36; // ecx
-  char v37; // al
-  unsigned int v38; // edx
-  int v39; // ecx
-  _QWORD *v40; // [rsp+20h] [rbp-50h] BYREF
-  _QWORD ***v41; // [rsp+28h] [rbp-48h]
-  __int64 v42; // [rsp+30h] [rbp-40h]
-  __int64 v43; // [rsp+38h] [rbp-38h]
-  __int64 v44; // [rsp+40h] [rbp-30h]
-  __int64 v45; // [rsp+48h] [rbp-28h]
-  __int64 v46; // [rsp+50h] [rbp-20h]
-  __int64 v47; // [rsp+58h] [rbp-18h]
-  _QWORD v48[2]; // [rsp+60h] [rbp-10h] BYREF
+  ULONG ActiveProcessorCount; // r9d
+  unsigned int v18; // r10d
+  __int64 v19; // r8
+  _QWORD **v20; // rbx
+  unsigned int v21; // r14d
+  __int64 v22; // rcx
+  unsigned __int64 v23; // rcx
+  unsigned int LowestClassProcessorInMask; // edx
+  unsigned int v25; // ecx
+  __int64 v26; // rcx
+  _QWORD *v27; // rax
+  __int64 v29; // rdx
+  _QWORD *v30; // rcx
+  unsigned int v31; // ecx
+  _QWORD **v32; // rbx
+  _QWORD *v33; // rax
+  unsigned int v34; // ecx
+  char v35; // al
+  unsigned int v36; // edx
+  int v37; // ecx
+  _QWORD *v38; // [rsp+20h] [rbp-50h] BYREF
+  _QWORD ***v39; // [rsp+28h] [rbp-48h]
+  __int64 v40; // [rsp+30h] [rbp-40h]
+  __int64 v41; // [rsp+38h] [rbp-38h]
+  __int64 v42; // [rsp+40h] [rbp-30h]
+  __int64 v43; // [rsp+48h] [rbp-28h]
+  __int64 v44; // [rsp+50h] [rbp-20h]
+  __int64 v45; // [rsp+58h] [rbp-18h]
+  _QWORD v46[2]; // [rsp+60h] [rbp-10h] BYREF
 
   v4 = *a2 | *a3 | *a4;
   v6 = KiIntTrackRootList;
-  v41 = (_QWORD ***)&v40;
-  v40 = &v40;
+  v39 = (_QWORD ***)&v38;
+  v38 = &v38;
   if ( (__int64 *)KiIntTrackRootList != &KiIntTrackRootList )
   {
     do
@@ -65,35 +63,35 @@ __int64 __fastcall KiIntSteerCalculateDistribution(unsigned int *a1, __int64 *a2
       {
         if ( *(_QWORD *)(v6 + 192) )
         {
-          v32 = v41;
-          if ( *v41 != &v40 )
+          v30 = v39;
+          if ( *v39 != &v38 )
           {
 LABEL_38:
             __fastfail(3u);
           }
-          *(_QWORD *)(v6 + 216) = v41;
-          *(_QWORD *)(v6 + 208) = &v40;
-          *v32 = v6 + 208;
-          v41 = (_QWORD ***)(v6 + 208);
+          *(_QWORD *)(v6 + 216) = v39;
+          *(_QWORD *)(v6 + 208) = &v38;
+          *v30 = v6 + 208;
+          v39 = (_QWORD ***)(v6 + 208);
         }
         else
         {
-          v31 = *(_QWORD *)(v6 + 160);
-          if ( (v4 & v31) != v31 )
+          v29 = *(_QWORD *)(v6 + 160);
+          if ( (v4 & v29) != v29 )
           {
-            v33 = *((_DWORD *)KiGlobalState + (unsigned int)KiIntPartGetLowestClassProcessorInMask(v6 + 64));
+            v31 = *((_DWORD *)KiGlobalState + (unsigned int)KiIntPartGetLowestClassProcessorInMask(v6 + 64));
             *(_DWORD *)(v6 + 186) = 0;
             *(_WORD *)(v6 + 190) = 0;
-            *(_WORD *)(v6 + 184) = v33 >> 6;
-            v31 = 1LL << v33;
+            *(_WORD *)(v6 + 184) = v31 >> 6;
+            v29 = 1LL << v31;
           }
-          *(_QWORD *)(v6 + 176) = v31;
+          *(_QWORD *)(v6 + 176) = v29;
         }
       }
       v6 = *(_QWORD *)v6;
     }
     while ( (__int64 *)v6 != &KiIntTrackRootList );
-    if ( v40 != &v40 )
+    if ( v38 != &v38 )
     {
       v10 = *((_WORD *)a3 + 4);
       v11 = *((_WORD *)a2 + 4);
@@ -123,135 +121,130 @@ LABEL_38:
       {
         v16 = v15;
       }
-      v43 = v11;
-      v42 = v14;
-      v45 = v10;
-      v44 = v12;
-      v47 = v13;
-      v46 = v16;
+      v41 = v11;
+      v40 = v14;
+      v43 = v10;
+      v42 = v12;
+      v45 = v13;
+      v44 = v16;
       if ( !a1 )
       {
         a1 = (unsigned int *)KiIntSteerDistributionContext;
         memset_0((char *)KiIntSteerDistributionContext + 260, 0, 0x100uLL);
       }
       ActiveProcessorCount = KeQueryActiveProcessorCountEx(0);
-      v19 = ActiveProcessorCount;
       if ( ActiveProcessorCount )
       {
-        v20 = *a1;
-        v18 = 0LL;
+        v18 = *a1;
+        v19 = 0LL;
         do
         {
-          if ( v20 <= a1[v18 + 1] )
+          if ( v18 <= a1[v19 + 1] )
           {
-            v37 = *((_DWORD *)KiGlobalState + v18) & 0x3F;
-            v38 = *((_DWORD *)KiGlobalState + v18) & 0x3F;
-            v14 &= ~(1LL << v37);
-            v12 &= ~(1LL << v37);
-            v42 = v14;
-            _bittestandreset64(&v16, v38);
-            v44 = v12;
-            v46 = v16;
+            v35 = *((_DWORD *)KiGlobalState + v19) & 0x3F;
+            v36 = *((_DWORD *)KiGlobalState + v19) & 0x3F;
+            v14 &= ~(1LL << v35);
+            v12 &= ~(1LL << v35);
+            v40 = v14;
+            _bittestandreset64(&v16, v36);
+            v42 = v12;
+            v44 = v16;
           }
-          v18 = (unsigned int)(v18 + 1);
+          v19 = (unsigned int)(v19 + 1);
         }
-        while ( (unsigned int)v18 < (unsigned int)v19 );
+        while ( (unsigned int)v19 < ActiveProcessorCount );
       }
-      v21 = (_QWORD **)v40;
-      if ( v40 != &v40 )
+      v20 = (_QWORD **)v38;
+      if ( v38 != &v38 )
       {
         do
         {
-          v22 = 0xFFFFFFFFLL;
-          for ( i = 0; i < 3; ++i )
+          v21 = 0;
+          while ( 1 )
           {
-            v24 = *(&v42 + 2 * i);
-            if ( v24 )
+            v22 = *(&v40 + 2 * v21);
+            if ( v22 )
             {
-              v25 = (unsigned __int64)*(v21 - 18) & v24;
-              v48[1] = *((unsigned __int16 *)&v43 + 8 * i);
-              v48[0] = v25;
-              if ( v25 )
+              v23 = (unsigned __int64)*(v20 - 18) & v22;
+              v46[1] = *((unsigned __int16 *)&v41 + 8 * v21);
+              v46[0] = v23;
+              if ( v23 )
               {
-                LowestClassProcessorInMask = KiIntPartGetLowestClassProcessorInMask((__int64)v48, v22, v18, v19);
-                v22 = LowestClassProcessorInMask;
+                LowestClassProcessorInMask = KiIntPartGetLowestClassProcessorInMask((__int64)v46);
                 if ( LowestClassProcessorInMask != -1 )
                 {
-                  goto LABEL_23;
+                  break;
                 }
               }
-              else
-              {
-                v22 = 0xFFFFFFFFLL;
-              }
+            }
+            if ( ++v21 >= 3 )
+            {
+              goto LABEL_28;
             }
           }
-          if ( (_DWORD)v22 != -1 )
+          a1[LowestClassProcessorInMask + 65] += 10000
+                                               * (__int64)*(v20 - 2)
+                                               / (KiIntSteerPreviousPerfSnapDelta
+                                                * (unsigned __int64)*(unsigned int *)(KiProcessorBlock[LowestClassProcessorInMask]
+                                                                                    + 68));
+          if ( *a1 <= a1[LowestClassProcessorInMask + 1] + a1[LowestClassProcessorInMask + 65] )
           {
-LABEL_23:
-            v18 = (unsigned int)v22;
-            a1[(unsigned int)v22 + 65] += 10000
-                                        * (__int64)*(v21 - 2)
-                                        / (KiIntSteerPreviousPerfSnapDelta
-                                         * (unsigned __int64)*(unsigned int *)(KiProcessorBlock[(unsigned int)v22] + 68));
-            if ( *a1 <= a1[v18 + 1] + a1[v18 + 65] )
-            {
-              v39 = *((_DWORD *)KiGlobalState + (unsigned int)v22) & 0x3F;
-              v14 &= ~(1LL << (*((_BYTE *)KiGlobalState + 4 * (unsigned int)v22) & 0x3F));
-              v12 &= ~(1LL << (*((_BYTE *)KiGlobalState + 4 * (unsigned int)v22) & 0x3F));
-              v42 = v14;
-              v16 &= ~(1LL << v39);
-              v44 = v12;
-              v46 = v16;
-            }
-            v27 = *((_DWORD *)KiGlobalState + (unsigned int)v22);
-            *(_DWORD *)((char *)v21 - 22) = 0;
-            *((_WORD *)v21 - 9) = 0;
-            *((_WORD *)v21 - 12) = v27 >> 6;
-            *(v21 - 4) = (_QWORD *)(1LL << v27);
-            v28 = (__int64)*v21;
-            if ( (_QWORD **)(*v21)[1] != v21 )
-            {
-              goto LABEL_38;
-            }
-            v29 = v21[1];
-            if ( (_QWORD **)*v29 != v21 )
-            {
-              goto LABEL_38;
-            }
-            *v29 = v28;
-            *(_QWORD *)(v28 + 8) = v29;
+            v37 = *((_DWORD *)KiGlobalState + LowestClassProcessorInMask) & 0x3F;
+            v14 &= ~(1LL << (*((_BYTE *)KiGlobalState + 4 * LowestClassProcessorInMask) & 0x3F));
+            v12 &= ~(1LL << (*((_BYTE *)KiGlobalState + 4 * LowestClassProcessorInMask) & 0x3F));
+            v40 = v14;
+            v16 &= ~(1LL << v37);
+            v42 = v12;
+            v44 = v16;
           }
-          v21 = (_QWORD **)*v21;
+          v25 = *((_DWORD *)KiGlobalState + LowestClassProcessorInMask);
+          *(_DWORD *)((char *)v20 - 22) = 0;
+          *((_WORD *)v20 - 9) = 0;
+          *((_WORD *)v20 - 12) = v25 >> 6;
+          *(v20 - 4) = (_QWORD *)(1LL << v25);
+          v26 = (__int64)*v20;
+          if ( (_QWORD **)(*v20)[1] != v20 )
+          {
+            goto LABEL_38;
+          }
+          v27 = v20[1];
+          if ( (_QWORD **)*v27 != v20 )
+          {
+            goto LABEL_38;
+          }
+          *v27 = v26;
+          *(_QWORD *)(v26 + 8) = v27;
+LABEL_28:
+          v20 = (_QWORD **)*v20;
         }
-        while ( v21 != &v40 );
-        v21 = (_QWORD **)v40;
+        while ( v20 != &v38 );
+        v20 = (_QWORD **)v38;
       }
-      if ( v21 != &v40 )
+      if ( v20 != &v38 )
       {
-        KiIntSteerCalculateUniformDistribution(&v40, a4);
-        v34 = (_QWORD **)v40;
-        if ( v40 != &v40 )
+        KiIntSteerCalculateUniformDistribution(&v38, a4);
+        v32 = (_QWORD **)v38;
+        if ( v38 != &v38 )
         {
-          while ( v34 != &v40 )
+          while ( v32 != &v38 )
           {
-            if ( v34[1] != &v40 )
+            if ( v32[1] != &v38 )
             {
               goto LABEL_38;
             }
-            v35 = *v34;
-            if ( (_QWORD **)(*v34)[1] != v34 )
+            v33 = *v32;
+            if ( (_QWORD **)(*v32)[1] != v32 )
             {
               goto LABEL_38;
             }
-            v40 = *v34;
-            v35[1] = &v40;
-            v36 = *((_DWORD *)KiGlobalState + (unsigned int)KiIntPartGetLowestClassProcessorInMask((__int64)(v34 - 18)));
-            *(_DWORD *)((char *)v34 - 22) = 0;
-            *((_WORD *)v34 - 9) = 0;
-            *((_WORD *)v34 - 12) = v36 >> 6;
-            *(v34 - 4) = (_QWORD *)(1LL << v36);
-            v34 = (_QWORD **)v40;
+            v38 = *v32;
+            v33[1] = &v38;
+            v34 = *((_DWORD *)KiGlobalState + (unsigned int)KiIntPartGetLowestClassProcessorInMask((__int64)(v32 - 18)));
+            *(_DWORD *)((char *)v32 - 22) = 0;
+            *((_WORD *)v32 - 9) = 0;
+            *((_WORD *)v32 - 12) = v34 >> 6;
+            *(v32 - 4) = (_QWORD *)(1LL << v34);
+            v32 = (_QWORD **)v38;
           }
         }
       }

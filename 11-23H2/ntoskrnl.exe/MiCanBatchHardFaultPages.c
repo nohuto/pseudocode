@@ -27,29 +27,26 @@ __int64 __fastcall MiCanBatchHardFaultPages(_QWORD *a1, __int64 a2)
   __int16 v9; // r9
   unsigned __int64 v10; // rsi
   __int64 v11; // r10
-  __int64 SchedulerAssist; // r9
-  char v13; // r11
-  unsigned __int64 CachedCommit; // r8
-  unsigned __int64 v15; // rcx
-  __int64 v16; // rdi
-  unsigned __int64 v17; // rbx
-  struct _KPRCB *v18; // rdx
-  unsigned __int64 v19; // rcx
-  unsigned __int64 v20; // r9
-  unsigned __int64 v21; // rcx
+  char v12; // r11
+  unsigned __int64 v13; // rcx
+  __int64 v14; // rdi
+  unsigned __int64 v15; // rbx
+  struct _KPRCB *v16; // rdx
+  __int64 CachedCommit; // r8
+  __int64 v18; // rcx
+  unsigned __int64 v19; // r9
+  unsigned __int64 v20; // rcx
+  unsigned __int64 v21; // rdx
   unsigned __int64 v22; // rdx
-  unsigned __int64 v23; // rdx
-  struct _KPRCB *v24; // r8
+  struct _KPRCB *v23; // r8
   __int64 CachedResidentAvailable; // rdx
-  bool v26; // zf
-  signed __int32 v27; // eax
-  __int64 v29; // rdx
-  __int64 v30; // r8
-  __int64 v31; // r9
+  bool v25; // zf
+  signed __int32 v26; // eax
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
-  int v35; // eax
+  _DWORD *SchedulerAssist; // r9
+  int v32; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   v2 = *a1;
@@ -112,26 +109,25 @@ __int64 __fastcall MiCanBatchHardFaultPages(_QWORD *a1, __int64 a2)
       {
         return 1LL;
       }
-      CachedCommit = 0xFFFFF68000000000uLL;
-      v15 = *(_QWORD *)(a2 + 8) | 0x8000000000000000uLL;
-      if ( (v15 > 0xFFFFF6BFFFFFFF78uLL || v15 < 0xFFFFF68000000000uLL) && (v13 & 0x20) != 0 )
+      v13 = *(_QWORD *)(a2 + 8) | 0x8000000000000000uLL;
+      if ( (v13 > 0xFFFFF6BFFFFFFF78uLL || v13 < 0xFFFFF68000000000uLL) && (v12 & 0x20) != 0 )
       {
-        *(_BYTE *)(a2 + 35) = v13 & 0xDF;
+        *(_BYTE *)(a2 + 35) = v12 & 0xDF;
         return 1LL;
       }
-      v16 = *(_QWORD *)(qword_140C67488 + 8 * ((v10 >> 43) & 0x3FF));
+      v14 = *(_QWORD *)(qword_140C67488 + 8 * ((v10 >> 43) & 0x3FF));
       if ( (v10 & 0x8000000000000000uLL) != 0LL && (*(_DWORD *)(a2 + 16) & 0x400LL) != 0
         || (unsigned int)MiIsPfnCommitNotCharged(a2) )
       {
-        v17 = 1LL;
+        v15 = 1LL;
         memset(&LockHandle, 0, sizeof(LockHandle));
-        if ( !*(_QWORD *)(v16 + 16440) )
+        if ( !*(_QWORD *)(v14 + 16440) )
         {
           goto LABEL_70;
         }
-        KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v16 + 16424), &LockHandle);
-        v17 = MiRestockOverCommit(v16, 1uLL);
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v29, v30, v31);
+        KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v14 + 16424), &LockHandle);
+        v15 = MiRestockOverCommit(v14, 1uLL);
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
         OldIrql = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
@@ -142,51 +138,50 @@ __int64 __fastcall MiCanBatchHardFaultPages(_QWORD *a1, __int64 a2)
             && CurrentIrql >= 2u )
           {
             CurrentPrcb = KeGetCurrentPrcb();
-            SchedulerAssist = (__int64)CurrentPrcb->SchedulerAssist;
-            v35 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-            v26 = (v35 & *(_DWORD *)(SchedulerAssist + 20)) == 0;
-            CachedCommit = (unsigned int)v35 & *(_DWORD *)(SchedulerAssist + 20);
-            *(_DWORD *)(SchedulerAssist + 20) = CachedCommit;
-            if ( v26 )
+            SchedulerAssist = CurrentPrcb->SchedulerAssist;
+            v32 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+            v25 = (v32 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v32;
+            if ( v25 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
             }
           }
         }
         __writecr8(OldIrql);
-        if ( v17 )
+        if ( v15 )
         {
 LABEL_70:
-          if ( (_UNKNOWN *)v16 == &MiSystemPartition )
+          if ( (_UNKNOWN *)v14 == &MiSystemPartition )
           {
-            v18 = KeGetCurrentPrcb();
-            _m_prefetchw((const void *)&v18->CachedCommit);
-            CachedCommit = v18->CachedCommit;
-            if ( v17 + CachedCommit <= 0x100 )
+            v16 = KeGetCurrentPrcb();
+            _m_prefetchw((const void *)&v16->CachedCommit);
+            CachedCommit = v16->CachedCommit;
+            if ( v15 + CachedCommit <= 0x100 )
             {
               while ( 1 )
               {
-                v19 = _InterlockedCompareExchange(
-                        (volatile signed __int32 *)&v18->CachedCommit,
-                        v17 + CachedCommit,
+                v18 = _InterlockedCompareExchange(
+                        (volatile signed __int32 *)&v16->CachedCommit,
+                        v15 + CachedCommit,
                         CachedCommit);
-                if ( v19 == CachedCommit )
+                if ( v18 == CachedCommit )
                 {
                   break;
                 }
-                CachedCommit = v19;
-                if ( v19 + v17 > 0x100 )
+                CachedCommit = v18;
+                if ( v18 + v15 > 0x100 )
                 {
                   goto LABEL_28;
                 }
               }
-              v20 = 1LL;
+              v19 = 1LL;
 LABEL_31:
-              v24 = KeGetCurrentPrcb();
-              CachedResidentAvailable = (int)v24->CachedResidentAvailable;
+              v23 = KeGetCurrentPrcb();
+              CachedResidentAvailable = (int)v23->CachedResidentAvailable;
               if ( (_DWORD)CachedResidentAvailable == -1 )
               {
-                v20 = 1LL;
+                v19 = 1LL;
               }
               else
               {
@@ -194,48 +189,48 @@ LABEL_31:
                 {
                   do
                   {
-                    v27 = _InterlockedCompareExchange(
-                            (volatile signed __int32 *)&v24->CachedResidentAvailable,
+                    v26 = _InterlockedCompareExchange(
+                            (volatile signed __int32 *)&v23->CachedResidentAvailable,
                             CachedResidentAvailable + 1,
                             CachedResidentAvailable);
-                    v26 = (_DWORD)CachedResidentAvailable == v27;
-                    LODWORD(CachedResidentAvailable) = v27;
-                    if ( v26 )
+                    v25 = (_DWORD)CachedResidentAvailable == v26;
+                    LODWORD(CachedResidentAvailable) = v26;
+                    if ( v25 )
                     {
                       return 1LL;
                     }
                   }
-                  while ( v27 != -1 && (unsigned __int64)(v27 + 1LL) <= 0x100 );
+                  while ( v26 != -1 && (unsigned __int64)(v26 + 1LL) <= 0x100 );
                 }
                 if ( (int)CachedResidentAvailable > 192
                   && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
-                                                          (volatile signed __int32 *)&v24->CachedResidentAvailable,
+                                                          (volatile signed __int32 *)&v23->CachedResidentAvailable,
                                                           192,
                                                           CachedResidentAvailable) )
                 {
-                  v20 = (int)CachedResidentAvailable - 192 + 1LL;
+                  v19 = (int)CachedResidentAvailable - 192 + 1LL;
                 }
-                if ( !v20 )
+                if ( !v19 )
                 {
                   return 1LL;
                 }
               }
 LABEL_41:
-              _InterlockedExchangeAdd64((volatile signed __int64 *)(v16 + 17280), v20);
+              _InterlockedExchangeAdd64((volatile signed __int64 *)(v14 + 17280), v19);
               return 1LL;
             }
           }
 LABEL_28:
-          v21 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v16 + 17576), -(__int64)v17);
-          v22 = *(_QWORD *)(v16 + 16416);
-          if ( v21 >= v22 && v21 - v17 < v22 || (v23 = *(_QWORD *)(v16 + 16408), v21 >= v23) && v21 - v17 < v23 )
+          v20 = _InterlockedExchangeAdd64((volatile signed __int64 *)(v14 + 17576), -(__int64)v15);
+          v21 = *(_QWORD *)(v14 + 16416);
+          if ( v20 >= v21 && v20 - v15 < v21 || (v22 = *(_QWORD *)(v14 + 16408), v20 >= v22) && v20 - v15 < v22 )
           {
-            MiSyncCommitSignals(v16, 0LL, CachedCommit, SchedulerAssist);
+            MiSyncCommitSignals(v14, 0);
           }
         }
       }
-      v20 = 1LL;
-      if ( (_UNKNOWN *)v16 != &MiSystemPartition )
+      v19 = 1LL;
+      if ( (_UNKNOWN *)v14 != &MiSystemPartition )
       {
         goto LABEL_41;
       }

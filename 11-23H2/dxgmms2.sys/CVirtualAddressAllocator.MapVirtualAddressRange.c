@@ -123,15 +123,7 @@ __int64 __fastcall CVirtualAddressAllocator::MapVirtualAddressRange(
     if ( (v25 & 0x10) != 0 )
     {
       WdLogSingleEntry1(1LL, 1810LL);
-      DxgkLogInternalTriageEvent(
-        v26,
-        0x40000LL,
-        v27,
-        (__int64)L"Mapped VA range has inconsistent protection with VAD",
-        1810LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v26, 0x40000LL, v27);
 LABEL_15:
       DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v41);
       return 0LL;
@@ -209,15 +201,7 @@ LABEL_33:
     if ( !v35 )
     {
       WdLogSingleEntry1(1LL, 1854LL);
-      DxgkLogInternalTriageEvent(
-        v36,
-        0x40000LL,
-        v37,
-        (__int64)L"Failed to create a mapped VA range",
-        1854LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v36, 0x40000LL, v37);
       goto LABEL_33;
     }
     if ( v30 )

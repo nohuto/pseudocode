@@ -13,7 +13,7 @@ __int64 __fastcall VidSchSetContextQosOverride(__int64 a1, unsigned int ProcessD
 {
   __int64 result; // rax
   __int64 v7; // rdx
-  __int64 v8; // r9
+  int v8; // r9d
   __int64 v9; // r8
   int v10; // ecx
   int v11; // ecx
@@ -33,12 +33,12 @@ __int64 __fastcall VidSchSetContextQosOverride(__int64 a1, unsigned int ProcessD
   }
   else
   {
-    v8 = *(unsigned int *)(a1 + 136);
+    v8 = *(_DWORD *)(a1 + 136);
     v9 = 1LL;
     if ( (a3 & 1) != 0 )
     {
       *(_BYTE *)(a1 + 920) = 0;
-      ProcessDefaultQos = VidSchiGetProcessDefaultQos(*(_QWORD *)(v7 + 40), v7, 1LL, v8);
+      ProcessDefaultQos = VidSchiGetProcessDefaultQos(*(_QWORD *)(v7 + 40));
     }
     else
     {
@@ -49,7 +49,7 @@ __int64 __fastcall VidSchSetContextQosOverride(__int64 a1, unsigned int ProcessD
       }
     }
     *(_DWORD *)(a1 + 136) = ProcessDefaultQos;
-    if ( ProcessDefaultQos != (_DWORD)v8 )
+    if ( ProcessDefaultQos != v8 )
     {
       if ( ((unsigned __int8)v9 & (unsigned __int8)byte_140082201) != 0 )
       {

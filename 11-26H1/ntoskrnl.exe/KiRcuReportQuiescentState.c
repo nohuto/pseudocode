@@ -73,7 +73,7 @@ __int64 __fastcall KiRcuReportQuiescentState(unsigned __int64 *a1, __int64 a2, i
     {
       goto LABEL_8;
     }
-    v12 = KiSrcuCompareGraceSequence(a2, v4[4], v4[4]);
+    v12 = KiSrcuCompareGraceSequence(a2, v4[4]);
     if ( v12 < 0 )
     {
       goto LABEL_8;
@@ -128,7 +128,7 @@ LABEL_8:
     v7 = 0;
     v8 = a3;
   }
-  while ( (int)KiSrcuCompareGraceSequence(a2, qword_140F16420, qword_140F16420) > 0 )
+  while ( (int)KiSrcuCompareGraceSequence(a2, qword_140F16420) > 0 )
   {
     if ( v16 == _InterlockedCompareExchange64(&qword_140F16420, a2, v16) )
     {

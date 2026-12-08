@@ -12,12 +12,12 @@
  *     ?append@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV12@QEBG_K@Z
  */
 
-void **__fastcall std::wstring::append(__int64 a1, __int64 a2, __int64 a3)
+void **__fastcall std::wstring::append(__int64 a1, __int64 a2)
 {
-  const void *v3; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r9
+  const void *v2; // rax
+  __int64 v3; // rdx
+  __int64 v4; // r9
 
-  v3 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2, a2, a3, a1);
-  return std::wstring::append(v5, v3, *(_QWORD *)(v4 + 16));
+  v2 = (const void *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
+  return std::wstring::append(v4, v2, *(_QWORD *)(v3 + 16));
 }

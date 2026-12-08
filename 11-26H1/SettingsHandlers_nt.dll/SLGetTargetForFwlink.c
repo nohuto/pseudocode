@@ -46,30 +46,28 @@ __int64 __fastcall SLGetTargetForFwlink(const unsigned __int16 *a1, const WCHAR 
   unsigned __int16 *v27; // rdx
   const unsigned __int16 *v28; // rcx
   signed int LastError; // eax
-  __int64 v30; // r8
-  __int64 v31; // r9
-  __int64 v32; // rcx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  void *v36; // [rsp+50h] [rbp-19h] BYREF
-  void *v37; // [rsp+58h] [rbp-11h] BYREF
-  __int64 v38; // [rsp+60h] [rbp-9h] BYREF
-  const WCHAR *v39; // [rsp+68h] [rbp-1h] BYREF
-  const WCHAR *v40; // [rsp+70h] [rbp+7h] BYREF
-  unsigned int v42; // [rsp+D8h] [rbp+6Fh] BYREF
-  int v43; // [rsp+E0h] [rbp+77h] BYREF
-  signed int v44; // [rsp+E8h] [rbp+7Fh] BYREF
+  __int64 v30; // rcx
+  __int64 v31; // r8
+  __int64 v32; // r9
+  void *v34; // [rsp+50h] [rbp-19h] BYREF
+  void *v35; // [rsp+58h] [rbp-11h] BYREF
+  __int64 v36; // [rsp+60h] [rbp-9h] BYREF
+  const WCHAR *v37; // [rsp+68h] [rbp-1h] BYREF
+  const WCHAR *v38; // [rsp+70h] [rbp+7h] BYREF
+  unsigned int v40; // [rsp+D8h] [rbp+6Fh] BYREF
+  int v41; // [rsp+E0h] [rbp+77h] BYREF
+  signed int v42; // [rsp+E8h] [rbp+7Fh] BYREF
 
   v2 = 0LL;
-  v38 = 0LL;
-  v4 = 0LL;
   v36 = 0LL;
+  v4 = 0LL;
+  v34 = 0LL;
   v5 = a1;
-  v37 = 0LL;
+  v35 = 0LL;
   TickCount = GetTickCount();
-  v42 = 0;
+  v40 = 0;
   v8 = 0;
-  v43 = TickCount;
+  v41 = TickCount;
   if ( !a2 )
   {
     v9 = -2147024809;
@@ -78,7 +76,7 @@ LABEL_3:
     CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v9);
     goto LABEL_55;
   }
-  v11 = CWinHttpConnectionT<CEmptyType>::CreateInstance(v7, &v38);
+  v11 = CWinHttpConnectionT<CEmptyType>::CreateInstance(v7, &v36);
   v10 = v11;
   if ( v11 < 0 )
   {
@@ -86,8 +84,8 @@ LABEL_3:
     goto LABEL_3;
   }
   v12 = (unsigned __int16 *)v5;
-  v13 = v38;
-  v14 = CWinHttpConnectionT<CEmptyType>::OpenConnection(v38, v12);
+  v13 = v36;
+  v14 = CWinHttpConnectionT<CEmptyType>::OpenConnection(v36, v12);
   v10 = v14;
   if ( v14 < 0 )
   {
@@ -156,17 +154,17 @@ LABEL_53:
       }
     }
     while ( CWinHttpConnectionT<CEmptyType>::CWinHttpProxyInfo::GetProxyInfo(v20) );
-    SP<CWinHttpConnectionT<CEmptyType>::CResponseInfo,SP_COM<CWinHttpConnectionT<CEmptyType>::CResponseInfo>>::Reset(&v36);
+    SP<CWinHttpConnectionT<CEmptyType>::CResponseInfo,SP_COM<CWinHttpConnectionT<CEmptyType>::CResponseInfo>>::Reset(&v34);
     v24 = *(_QWORD *)(v13 + 40);
     if ( v24 )
     {
-      v36 = *(void **)(v13 + 40);
+      v34 = *(void **)(v13 + 40);
       _InterlockedIncrement((volatile signed __int32 *)v24);
     }
     else
     {
       v24 = 0LL;
-      v36 = 0LL;
+      v34 = 0LL;
     }
     CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(0);
     if ( !v24 )
@@ -178,12 +176,12 @@ LABEL_53:
     if ( v25 )
     {
       v26 = *(_DWORD *)(v25 - 4);
-      v42 = v26;
+      v40 = v26;
       CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(0);
     }
     else
     {
-      v26 = v42;
+      v26 = v40;
     }
     if ( !*(_DWORD *)(v24 + 32) || !v26 )
     {
@@ -200,10 +198,10 @@ LABEL_53:
     {
       goto LABEL_7;
     }
-    v36 = 0LL;
-    SP<CWinHttpConnectionT<CEmptyType>::CResponseInfo,SP_COM<CWinHttpConnectionT<CEmptyType>::CResponseInfo>>::Reset(&v37);
+    v34 = 0LL;
+    SP<CWinHttpConnectionT<CEmptyType>::CResponseInfo,SP_COM<CWinHttpConnectionT<CEmptyType>::CResponseInfo>>::Reset(&v35);
     ++v8;
-    v37 = (void *)v24;
+    v35 = (void *)v24;
     v4 = v24;
     if ( v8 > 0xF )
     {
@@ -234,32 +232,32 @@ LABEL_45:
 LABEL_54:
   v5 = a1;
 LABEL_55:
-  v31 = GetTickCount() - v43;
-  if ( (unsigned int)dword_180393BC0 > 5 && tlgKeywordOn((__int64)&dword_180393BC0, 0x400000000000LL, v30, v31) )
+  GetTickCount();
+  if ( (unsigned int)dword_180393BC0 > 5 && tlgKeywordOn((__int64)&dword_180393BC0, 0x400000000000LL) )
   {
-    v42 = v8;
-    v43 = v34;
-    v44 = v10;
+    v40 = v8;
+    v41 = v32;
+    v42 = v10;
     if ( a2 )
     {
       v2 = *a2;
     }
-    v39 = v2;
-    v40 = v5;
+    v37 = v2;
+    v38 = v5;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-      v32,
+      v30,
       byte_18035A318,
-      v33,
-      v34,
-      &v40,
-      &v39,
-      (__int64)&v44,
-      (__int64)&v43,
-      (__int64)&v42);
+      v31,
+      v32,
+      &v38,
+      &v37,
+      (__int64)&v42,
+      (__int64)&v41,
+      (__int64)&v40);
   }
   CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v10);
-  SP<CWinHttpConnectionT<CEmptyType>::CResponseInfo,SP_COM<CWinHttpConnectionT<CEmptyType>::CResponseInfo>>::Reset(&v37);
-  SP<CWinHttpConnectionT<CEmptyType>::CResponseInfo,SP_COM<CWinHttpConnectionT<CEmptyType>::CResponseInfo>>::Reset(&v36);
-  SP<CWinHttpConnectionT<CEmptyType>,SP_COM<CWinHttpConnectionT<CEmptyType>>>::Reset((void **)&v38);
+  SP<CWinHttpConnectionT<CEmptyType>::CResponseInfo,SP_COM<CWinHttpConnectionT<CEmptyType>::CResponseInfo>>::Reset(&v35);
+  SP<CWinHttpConnectionT<CEmptyType>::CResponseInfo,SP_COM<CWinHttpConnectionT<CEmptyType>::CResponseInfo>>::Reset(&v34);
+  SP<CWinHttpConnectionT<CEmptyType>,SP_COM<CWinHttpConnectionT<CEmptyType>>>::Reset((void **)&v36);
   return (unsigned int)v10;
 }

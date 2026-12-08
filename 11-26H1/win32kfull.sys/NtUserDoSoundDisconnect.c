@@ -6,7 +6,7 @@
  *     ?DisconnectPlaySound@CUserPlaySound@@SAJXZ
  */
 
-RPC_STATUS __fastcall NtUserDoSoundDisconnect(int a1, int a2, __int64 a3)
+RPC_STATUS __fastcall NtUserDoSoundDisconnect(__int64 a1, __int64 a2)
 {
-  return CUserPlaySound::DisconnectPlaySound(a1, a2, a3);
+  return CUserPlaySound::DisconnectPlaySound(a1, a2);
 }

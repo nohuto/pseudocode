@@ -25,19 +25,17 @@ __int64 __fastcall IppInitializeProtocolSettings(__int64 a1, __int64 a2, __int64
   __int64 v12; // rcx
   int updated; // ebx
   _KPROCESS *CurrentProcess; // rax
-  int v16; // eax
-  __int64 v17; // r8
-  int v18; // ecx
-  unsigned __int16 v19; // dx
-  __int64 v20; // [rsp+20h] [rbp-F8h]
-  __int64 v21; // [rsp+30h] [rbp-E8h]
-  __int64 v22; // [rsp+40h] [rbp-D8h]
-  __int64 v23; // [rsp+50h] [rbp-C8h]
-  int v24[4]; // [rsp+60h] [rbp-B8h] BYREF
-  _BYTE v25[144]; // [rsp+70h] [rbp-A8h] BYREF
+  int v16; // ecx
+  unsigned __int16 v17; // dx
+  __int64 v18; // [rsp+20h] [rbp-F8h]
+  __int64 v19; // [rsp+30h] [rbp-E8h]
+  __int64 v20; // [rsp+40h] [rbp-D8h]
+  __int64 v21; // [rsp+50h] [rbp-C8h]
+  int v22[4]; // [rsp+60h] [rbp-B8h] BYREF
+  _BYTE v23[144]; // [rsp+70h] [rbp-A8h] BYREF
 
   v4 = TcpipIsServerSKU;
-  v24[0] = 0;
+  v22[0] = 0;
   if ( TcpipIsServerSKU )
   {
     *(_DWORD *)(a1 + 19680) = 0x8000;
@@ -76,40 +74,39 @@ __int64 __fastcall IppInitializeProtocolSettings(__int64 a1, __int64 a2, __int64
   if ( IppRegQueryDwordValue(
          L"\\Registry\\Machine\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters",
          L"MaxLoopbackQueueLength",
-         v24) >= 0 )
+         v22) >= 0 )
   {
-    v18 = 15000;
-    if ( (unsigned int)(v24[0] - 100) <= 0xF41DC )
+    v16 = 15000;
+    if ( (unsigned int)(v22[0] - 100) <= 0xF41DC )
     {
-      v18 = v24[0];
+      v16 = v22[0];
     }
-    *(_DWORD *)(a1 + 19736) = v18;
+    *(_DWORD *)(a1 + 19736) = v16;
   }
-  memset(v25, 255, sizeof(v25));
-  LODWORD(v23) = 0;
-  LODWORD(v22) = 0;
-  LODWORD(v21) = 144;
+  memset(v23, 255, sizeof(v23));
+  LODWORD(v21) = 0;
   LODWORD(v20) = 0;
-  AllParameters = NsiGetAllParameters(0LL, *(_QWORD *)(a1 + 32), 6LL, 0LL, v20, (__int64)v25, v21, 0LL, v22, 0LL, v23);
+  LODWORD(v19) = 144;
+  LODWORD(v18) = 0;
+  AllParameters = NsiGetAllParameters(0LL, *(_QWORD *)(a1 + 32), 6LL, 0LL, v18, (__int64)v23, v19, 0LL, v20, 0LL, v21);
   if ( AllParameters >= 0 )
   {
-    v16 = IppValidateGlobalRwParameters((int *)a1, (__int64)v25);
-    AllParameters = v16;
-    if ( v16 < 0 )
+    AllParameters = IppValidateGlobalRwParameters((int *)a1, (__int64)v23);
+    if ( AllParameters < 0 )
     {
       v11 = WPP_GLOBAL_Control;
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         && WPP_GLOBAL_Control->Level >= 3u
         && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
       {
-        v19 = 39;
+        v17 = 39;
 LABEL_37:
-        WPP_SF_d(v11->Logger, v19, (__int64)&WPP_9e59481717c43fdfb8c92474b2d433e5_Traceguids, AllParameters);
+        WPP_SF_d(v11->Logger, v17, (__int64)&WPP_9e59481717c43fdfb8c92474b2d433e5_Traceguids, AllParameters);
       }
     }
     else
     {
-      IppUpdateGlobalRwParameters(a1, (__int64)v25, v17, (unsigned int)v16);
+      IppUpdateGlobalRwParameters(a1, (__int64)v23);
     }
   }
   else
@@ -119,7 +116,7 @@ LABEL_37:
       && WPP_GLOBAL_Control->Level >= 3u
       && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
     {
-      v19 = 40;
+      v17 = 40;
       goto LABEL_37;
     }
   }

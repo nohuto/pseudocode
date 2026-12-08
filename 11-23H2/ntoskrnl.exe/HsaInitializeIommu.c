@@ -15,7 +15,7 @@
  *     MmGetPhysicalAddress
  */
 
-__int64 __fastcall HsaInitializeIommu(__int64 a1, int a2, char a3)
+__int64 __fastcall HsaInitializeIommu(KSPIN_LOCK a1, int a2, char a3)
 {
   int v3; // esi
   int v4; // r12d
@@ -167,7 +167,7 @@ __int64 __fastcall HsaInitializeIommu(__int64 a1, int a2, char a3)
               v47 = 0LL;
               if ( v4 == 2 )
               {
-                BlockedDomain = HsaGetBlockedDomain(a1, (int *)&v46, &v47, 0x10000LL);
+                BlockedDomain = HsaGetBlockedDomain(a1, (int *)&v46, &v47);
                 v23 = v47;
                 v24 = BlockedDomain;
                 v26 = 2;

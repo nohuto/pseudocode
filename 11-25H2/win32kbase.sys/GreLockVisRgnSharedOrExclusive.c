@@ -15,61 +15,58 @@
 
 __int64 __fastcall GreLockVisRgnSharedOrExclusive(__int64 a1, __int64 a2, _DWORD *a3, __int64 a4)
 {
-  __int64 v5; // rdi
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  bool v9; // bl
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  _QWORD *v14; // rbx
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // rdx
-  __int64 v20; // r8
-  struct _BASEOBJECT *v22[5]; // [rsp+20h] [rbp-58h] BYREF
-  _QWORD v23[5]; // [rsp+48h] [rbp-30h] BYREF
-  __int64 v24; // [rsp+88h] [rbp+10h] BYREF
+  __int64 v5; // rdx
+  __int64 v6; // r8
+  __int64 v7; // r9
+  bool v8; // bl
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // r9
+  _QWORD *v13; // rbx
+  __int64 v14; // rdx
+  __int64 v15; // r8
+  __int64 v16; // rdx
+  __int64 v17; // r8
+  __int64 v18; // rdx
+  __int64 v19; // r8
+  struct _BASEOBJECT *v21[5]; // [rsp+20h] [rbp-58h] BYREF
+  _QWORD v22[5]; // [rsp+48h] [rbp-30h] BYREF
+  __int64 v23; // [rsp+88h] [rbp+10h] BYREF
 
-  v5 = a1;
   if ( a2 )
   {
-    DCOBJA::DCOBJA((DCOBJA *)v22, a2, (__int64)a3, a4);
-    if ( !v22[0] )
+    DCOBJA::DCOBJA((DCOBJA *)v21, a2, (__int64)a3, a4);
+    if ( !v21[0] )
     {
-      XDCOBJ::vAltUnlockNoNullSet(v22);
-      PopThreadGuardedObject(v23);
+      XDCOBJ::vAltUnlockNoNullSet(v21);
+      PopThreadGuardedObject(v22);
       return 0LL;
     }
-    v5 = *((_QWORD *)v22[0] + 6);
-    v24 = v5;
-    v9 = PDEVOBJ::bAllowShareAccess((PDEVOBJ *)&v24, v6, v7, v8)
-      && ((*((_DWORD *)v22[0] + 9) & 0x200) == 0
-       || (**((_BYTE **)v22[0] + 122) & 1) != 0
-       || (*((_DWORD *)v22[0] + 9) & 0x8000) != 0);
-    XDCOBJ::vAltUnlockNoNullSet(v22);
-    PopThreadGuardedObject(v23);
+    v23 = *((_QWORD *)v21[0] + 6);
+    v8 = PDEVOBJ::bAllowShareAccess((PDEVOBJ *)&v23, v5, v6, v7)
+      && ((*((_DWORD *)v21[0] + 9) & 0x200) == 0
+       || (**((_BYTE **)v21[0] + 122) & 1) != 0
+       || (*((_DWORD *)v21[0] + 9) & 0x8000) != 0);
+    XDCOBJ::vAltUnlockNoNullSet(v21);
+    PopThreadGuardedObject(v22);
   }
   else
   {
-    v24 = a1;
-    v9 = PDEVOBJ::bAllowShareAccess((PDEVOBJ *)&v24, 0LL, (__int64)a3, a4);
+    v23 = a1;
+    v8 = PDEVOBJ::bAllowShareAccess((PDEVOBJ *)&v23, 0LL, (__int64)a3, a4);
   }
-  *a3 = v9;
-  if ( v9 )
+  *a3 = v8;
+  if ( v8 )
   {
-    v14 = *(_QWORD **)(W32GetSessionState(v11, v10, v12, v13) + 88);
-    GreAcquireSemaphoreShared<1,>(v14, v15, v16);
-    GreAcquireSemaphoreShared<2,>(v14, v17, v18);
-    GreAcquireSemaphoreShared<3,>(v14, v19, v20);
+    v13 = *(_QWORD **)(W32GetSessionState(v10, v9, v11, v12) + 88);
+    GreAcquireSemaphoreShared<1,>(v13, v14, v15);
+    GreAcquireSemaphoreShared<2,>(v13, v16, v17);
+    GreAcquireSemaphoreShared<3,>(v13, v18, v19);
   }
   else
   {
-    GreLockVisRgn(v5);
+    GreLockVisRgn();
   }
   return 1LL;
 }

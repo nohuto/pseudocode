@@ -21,11 +21,8 @@ __int64 __fastcall CShellSnapComponent::ShutdownSnapFlyout(
   void *v6; // rdx
   unsigned int v7; // edi
   __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // rdx
-  __int64 v12; // r8
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  _QWORD *v14; // [rsp+30h] [rbp+8h] BYREF
+  _QWORD *v11; // [rsp+30h] [rbp+8h] BYREF
 
   if ( *((_BYTE *)this + 920) || *((_BYTE *)this + 921) )
   {
@@ -46,12 +43,9 @@ __int64 __fastcall CShellSnapComponent::ShutdownSnapFlyout(
     if ( v9 )
     {
       wil::details::SetEvent(*(wil::details **)(v9 + 80), v6);
-      v14 = 0LL;
-      winrt::com_ptr<SnapFlyoutHost>::operator=((_QWORD **)this + 114, &v14, v10);
-      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-        &v14,
-        v11,
-        v12);
+      v11 = 0LL;
+      winrt::com_ptr<SnapFlyoutHost>::operator=((_QWORD **)this + 114, &v11);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(&v11);
     }
     return 0LL;
   }

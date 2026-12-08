@@ -42,7 +42,7 @@ _QWORD *__fastcall MiDereferencePerSessionProtos(__int64 *a1, unsigned int a2)
   P = 0LL;
   v6 = (unsigned __int64 *)(v4 + 40);
   --CurrentThread->SpecialApcDisable;
-  v7 = KeAbPreAcquire((__int64)v6, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)v6, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
   {

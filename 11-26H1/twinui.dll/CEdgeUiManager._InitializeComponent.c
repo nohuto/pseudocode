@@ -21,7 +21,6 @@ __int64 __fastcall CEdgeUiManager::_InitializeComponent(CEdgeUiManager *this)
   __int64 *v4; // rsi
   __int64 v5; // rbx
   __int64 v6; // rax
-  __int64 v7; // r8
 
   v2 = CImmersiveShellComponent::RegisterServiceInformation(
          (CEdgeUiManager *)((char *)this + 24),
@@ -36,7 +35,7 @@ __int64 __fastcall CEdgeUiManager::_InitializeComponent(CEdgeUiManager *this)
     v6 = (__int64)operator new(216LL, (const struct std::nothrow_t *)&std::nothrow);
     if ( v6 )
     {
-      v6 = CEdgeUiInput::CEdgeUiInput(v6, (unsigned int)v3, v7);
+      v6 = CEdgeUiInput::CEdgeUiInput(v6, v3);
       v5 = v6;
     }
     if ( v6 )

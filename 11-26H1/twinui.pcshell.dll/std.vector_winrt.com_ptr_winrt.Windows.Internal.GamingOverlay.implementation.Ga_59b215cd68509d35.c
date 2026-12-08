@@ -8,16 +8,13 @@
  */
 
 void __fastcall std::vector<winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>>::_Reallocation_guard::~_Reallocation_guard(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
   if ( *(_QWORD *)(a1 + 8) )
   {
     std::_Destroy_range<std::allocator<winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp>>>(
       *(_QWORD ***)(a1 + 24),
-      *(_QWORD *)(a1 + 32),
-      a3);
+      *(_QWORD ***)(a1 + 32));
     std::_Deallocate<16>(*(void **)(a1 + 8), (struct std::nothrow_t *)(8LL * *(_QWORD *)(a1 + 16)));
   }
 }

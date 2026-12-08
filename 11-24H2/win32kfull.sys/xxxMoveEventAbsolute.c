@@ -136,7 +136,7 @@ __int64 __fastcall xxxMoveEventAbsolute(
           {
             LLHookDispatchUIPIState::SetInjector((__int64)v24 + 1616);
           }
-          v25 = xxxCallHook2WithTimeoutKind(Valid, 0, 512LL, v72, 1u, 0);
+          v25 = xxxCallHook2WithTimeoutKind(Valid, 0, 512LL, v72, 1, 0);
           v26 = v74[0];
           v27 = 0;
           v28 = v25 == 0;
@@ -151,7 +151,7 @@ __int64 __fastcall xxxMoveEventAbsolute(
         {
           v30 = *((_QWORD *)v24 + 201);
           *((_QWORD *)v24 + 201) = v72;
-          v31 = xxxCallHook2WithTimeoutKind(Valid, 0, 512LL, v72, 1u, 0);
+          v31 = xxxCallHook2WithTimeoutKind(Valid, 0, 512LL, v72, 1, 0);
           *((_QWORD *)v24 + 201) = v30;
           v27 = 0;
           v28 = v31 == 0;

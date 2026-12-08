@@ -57,8 +57,7 @@ LABEL_12:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IAudioResourceManager,IWeakReferenceSource,IAudioResourceControl>::CanCastTo(
                   (__int64)v2 + 8,
-                  v5,
-                  (__int64)&g_AudioResourceManager);
+                  v5);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(struct IAudioResourceManager *))(*(_QWORD *)g_AudioResourceManager + 8LL))(g_AudioResourceManager);

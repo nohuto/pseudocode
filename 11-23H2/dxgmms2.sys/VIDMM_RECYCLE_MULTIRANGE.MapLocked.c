@@ -103,15 +103,7 @@ LABEL_32:
     {
       _InterlockedIncrement((volatile signed __int32 *)&gVidMmLowResourceAccumulated);
       WdLogSingleEntry1(6LL, 4444LL);
-      DxgkLogInternalTriageEvent(
-        v11,
-        262145LL,
-        v12,
-        (__int64)L"Failed to allocate memory for Mdl.\n",
-        4444LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v11, 262145LL, v12);
       v23 = *(_MDL **)v10;
       if ( *(_QWORD *)v10 )
       {

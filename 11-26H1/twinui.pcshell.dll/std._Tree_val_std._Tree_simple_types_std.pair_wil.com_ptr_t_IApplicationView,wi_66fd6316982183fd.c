@@ -55,10 +55,7 @@ __int64 *__fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<wil::com_pt
   }
   else
   {
-    i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min(
-          (_QWORD *)a2[2],
-          a2,
-          v4);
+    i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min((_QWORD *)a2[2]);
   }
   if ( !*(_BYTE *)(*v6 + 25) )
   {

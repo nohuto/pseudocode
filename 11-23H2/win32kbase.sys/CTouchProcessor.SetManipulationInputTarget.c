@@ -102,36 +102,37 @@ __int64 __fastcall CTouchProcessor::SetManipulationInputTarget(
   int v52; // eax
   int v53; // ecx
   char v54; // dl
-  int v56; // [rsp+40h] [rbp-C0h]
-  int v57; // [rsp+48h] [rbp-B8h]
-  __int16 v58; // [rsp+48h] [rbp-B8h]
-  unsigned int v60; // [rsp+58h] [rbp-A8h]
-  const struct CPointerInputFrame *v61; // [rsp+60h] [rbp-A0h]
-  int v62; // [rsp+84h] [rbp-7Ch]
-  int v63; // [rsp+9Ch] [rbp-64h]
-  int v64; // [rsp+A0h] [rbp-60h]
-  __int16 *v65; // [rsp+B0h] [rbp-50h]
-  struct CInputPointerNode *v67; // [rsp+C0h] [rbp-40h]
-  struct CPointerQFrame *v68; // [rsp+D0h] [rbp-30h] BYREF
-  unsigned int *v69; // [rsp+D8h] [rbp-28h]
-  _OWORD v70[7]; // [rsp+E0h] [rbp-20h] BYREF
-  _OWORD v71[7]; // [rsp+150h] [rbp+50h] BYREF
-  __int64 *v72[14]; // [rsp+1C0h] [rbp+C0h] BYREF
-  char v73; // [rsp+230h] [rbp+130h]
-  _BYTE v74[48]; // [rsp+240h] [rbp+140h] BYREF
-  char v75[128]; // [rsp+270h] [rbp+170h] BYREF
-  __int128 v76; // [rsp+2F0h] [rbp+1F0h] BYREF
-  __int128 v77; // [rsp+300h] [rbp+200h]
-  __int128 v78; // [rsp+310h] [rbp+210h]
-  __int128 v79; // [rsp+320h] [rbp+220h]
-  __int128 v80; // [rsp+330h] [rbp+230h]
-  __int128 v81; // [rsp+340h] [rbp+240h]
-  __int128 v82; // [rsp+350h] [rbp+250h]
-  _DWORD v83[28]; // [rsp+370h] [rbp+270h] BYREF
-  _QWORD v84[16]; // [rsp+3E0h] [rbp+2E0h] BYREF
+  struct CInputPointerNode *v56; // [rsp+20h] [rbp-E0h]
+  int v57; // [rsp+40h] [rbp-C0h]
+  int v58; // [rsp+48h] [rbp-B8h]
+  __int16 v59; // [rsp+48h] [rbp-B8h]
+  unsigned int v61; // [rsp+58h] [rbp-A8h]
+  const struct CPointerInputFrame *v62; // [rsp+60h] [rbp-A0h]
+  int v63; // [rsp+84h] [rbp-7Ch]
+  int v64; // [rsp+9Ch] [rbp-64h]
+  int v65; // [rsp+A0h] [rbp-60h]
+  __int16 *v66; // [rsp+B0h] [rbp-50h]
+  struct CInputPointerNode *v68; // [rsp+C0h] [rbp-40h]
+  struct CPointerQFrame *v69; // [rsp+D0h] [rbp-30h] BYREF
+  unsigned int *v70; // [rsp+D8h] [rbp-28h]
+  _OWORD v71[7]; // [rsp+E0h] [rbp-20h] BYREF
+  _OWORD v72[7]; // [rsp+150h] [rbp+50h] BYREF
+  __int64 *v73[14]; // [rsp+1C0h] [rbp+C0h] BYREF
+  char v74; // [rsp+230h] [rbp+130h]
+  _BYTE v75[48]; // [rsp+240h] [rbp+140h] BYREF
+  char v76[128]; // [rsp+270h] [rbp+170h] BYREF
+  __int128 v77; // [rsp+2F0h] [rbp+1F0h] BYREF
+  __int128 v78; // [rsp+300h] [rbp+200h]
+  __int128 v79; // [rsp+310h] [rbp+210h]
+  __int128 v80; // [rsp+320h] [rbp+220h]
+  __int128 v81; // [rsp+330h] [rbp+230h]
+  __int128 v82; // [rsp+340h] [rbp+240h]
+  __int128 v83; // [rsp+350h] [rbp+250h]
+  _DWORD v84[28]; // [rsp+370h] [rbp+270h] BYREF
+  _QWORD v85[16]; // [rsp+3E0h] [rbp+2E0h] BYREF
 
   v8 = this;
-  v69 = a4;
+  v70 = a4;
   v9 = 0;
   v10 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -157,7 +158,7 @@ __int64 __fastcall CTouchProcessor::SetManipulationInputTarget(
       0x4Fu,
       (GUID *)&WPP_2c5ea56a6e6f31fa38ff36b2483c7d67_Traceguids);
   }
-  CInpLockGuardExclusive::CInpLockGuardExclusive((CInpLockGuardExclusive *)v74, (PERESOURCE *)v8 + 4, 0LL);
+  CInpLockGuardExclusive::CInpLockGuardExclusive((CInpLockGuardExclusive *)v75, (PERESOURCE *)v8 + 4, 0LL);
   v14 = CTouchProcessor::FindAndReferenceFrameById(v8, a2, 4);
   if ( !v14 )
   {
@@ -230,22 +231,22 @@ __int64 __fastcall CTouchProcessor::SetManipulationInputTarget(
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3214);
   }
-  v64 = -__CFSHR__(*(_DWORD *)(*((_QWORD *)v14 + 32) + 360LL), 4);
-  v63 = -__CFSHR__(*(_DWORD *)(*((_QWORD *)v14 + 32) + 360LL), 5);
-  memset(v72, 0, sizeof(v72));
-  v73 = 0;
-  memset(v83, 0, sizeof(v83));
-  v62 = 0;
-  if ( CSpatialProcessor::ResolveInputSinkToINPUTDEST(a5, v17, (struct tagINPUTDEST *)v83) )
+  v65 = -__CFSHR__(*(_DWORD *)(*((_QWORD *)v14 + 32) + 360LL), 4);
+  v64 = -__CFSHR__(*(_DWORD *)(*((_QWORD *)v14 + 32) + 360LL), 5);
+  memset(v73, 0, sizeof(v73));
+  v74 = 0;
+  memset(v84, 0, sizeof(v84));
+  v63 = 0;
+  if ( CSpatialProcessor::ResolveInputSinkToINPUTDEST(a5, v17, (struct tagINPUTDEST *)v84) )
   {
-    v62 = -(v83[4] & 1);
-    CInputDest::CInputDest((CInputDest *)v84, (const struct tagINPUTDEST *)v83);
-    CInputDest::operator=((__int64)v72, v84);
-    CInputDest::SetEmpty((CInputDest *)v84);
+    v63 = -(v84[4] & 1);
+    CInputDest::CInputDest((CInputDest *)v85, (const struct tagINPUTDEST *)v84);
+    CInputDest::operator=((__int64)v73, v85);
+    CInputDest::SetEmpty((CInputDest *)v85);
   }
-  v61 = CTouchProcessor::ReferencePreviousFrameByDeviceInt(v8, (const struct CPointerInputFrame *)v14);
-  v19 = CTouchProcessor::SetupQFrame(v18, (struct CPointerInputFrame *)v14, -1LL, v72, 0);
-  v68 = v19;
+  v62 = CTouchProcessor::ReferencePreviousFrameByDeviceInt(v8, (const struct CPointerInputFrame *)v14);
+  v19 = CTouchProcessor::SetupQFrame(v18, (struct CPointerInputFrame *)v14, -1LL, v73, 0);
+  v69 = v19;
   if ( v19 )
   {
     if ( *(_DWORD *)v19 != -1 )
@@ -262,8 +263,8 @@ __int64 __fastcall CTouchProcessor::SetManipulationInputTarget(
 LABEL_46:
   v21 = 0;
   v22 = 0;
-  v56 = 0;
-  v60 = 0;
+  v57 = 0;
+  v61 = 0;
   if ( !*((_DWORD *)v14 + 12) )
   {
     goto LABEL_129;
@@ -271,15 +272,15 @@ LABEL_46:
   do
   {
     v23 = *((_QWORD *)v14 + 30) + 480LL * v22;
-    CInputDest::CInputDest((CInputDest *)&v76, v72);
-    v57 = 0;
+    CInputDest::CInputDest((CInputDest *)&v77, v73);
+    v58 = 0;
     if ( (unsigned int)CPointerInfoNode::IsValid((CPointerInfoNode *)v23)
       && CPointerInfoNode::IsForManipulationThread(v24)
       && (*(_DWORD *)(v23 + 4) & 0x200) == 0
       && (v25 = 0, a3) )
     {
-      v65 = (__int16 *)(v23 + 172);
-      while ( v69[v25] != *(unsigned __int16 *)(v23 + 172) )
+      v66 = (__int16 *)(v23 + 172);
+      while ( v70[v25] != *(unsigned __int16 *)(v23 + 172) )
       {
         if ( ++v25 >= a3 )
         {
@@ -288,7 +289,7 @@ LABEL_46:
       }
       v31 = (__int16 *)(v23 + 172);
       NodeById = CTouchProcessor::FindNodeById(this, *(_WORD *)(v23 + 172), 0, 0);
-      v67 = NodeById;
+      v68 = NodeById;
       v33 = NodeById;
       if ( NodeById )
       {
@@ -296,12 +297,12 @@ LABEL_46:
         if ( *((int *)NodeById + 9) < 0 )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3287);
-          v33 = v67;
+          v33 = v68;
         }
         v34 = (int *)((char *)v33 + 296);
         if ( (*(_DWORD *)v23 & 4) != 0 && *v34 == 2 )
         {
-          if ( (_DWORD)v76 )
+          if ( (_DWORD)v77 )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3298);
           }
@@ -309,13 +310,13 @@ LABEL_46:
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3299);
           }
-          CInputDest::SetEmpty((CInputDest *)&v76);
+          CInputDest::SetEmpty((CInputDest *)&v77);
         }
         else
         {
-          if ( (*(_DWORD *)(v23 + 4) & 0x80u) != 0 || HIDWORD(v81) || (v65 = (__int16 *)(v23 + 172), a7) )
+          if ( (*(_DWORD *)(v23 + 4) & 0x80u) != 0 || HIDWORD(v82) || (v66 = (__int16 *)(v23 + 172), a7) )
           {
-            v31 = v65;
+            v31 = v66;
             v35 = 1;
           }
           else
@@ -325,13 +326,13 @@ LABEL_46:
           *((_DWORD *)v33 + 74) = v35;
         }
         v36 = *v34;
-        if ( HIDWORD(v81) )
+        if ( HIDWORD(v82) )
         {
           if ( v36 != 1 )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3320);
           }
-          if ( !CInputDest::IsCompositionInput((CInputDest *)&v76) )
+          if ( !CInputDest::IsCompositionInput((CInputDest *)&v77) )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3321);
           }
@@ -349,14 +350,15 @@ LABEL_46:
           }
           *(_DWORD *)(v23 + 4) |= 0x80u;
           v37 = *(_QWORD *)(v23 + 248);
-          v70[0] = v76;
-          v70[2] = v78;
-          v70[1] = v77;
-          v70[4] = v80;
-          v70[3] = v79;
-          v70[6] = v82;
-          v70[5] = v81;
-          v57 = ApiSetSetManipulationInputTargetTransform(v70, (__int64)a5, v37, v23 + 160, v62);
+          v71[0] = v77;
+          v71[2] = v79;
+          v71[1] = v78;
+          v71[4] = v81;
+          v71[3] = v80;
+          v71[6] = v83;
+          v71[5] = v82;
+          LODWORD(v56) = v63;
+          v58 = ApiSetSetManipulationInputTargetTransform(v71, (__int64)a5, v37, v23 + 160, (__int64)v56);
         }
         else if ( v36 == 2 )
         {
@@ -364,11 +366,11 @@ LABEL_46:
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3337);
           }
-          if ( (_DWORD)v76 )
+          if ( (_DWORD)v77 )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3338);
           }
-          CInputDest::operator=((__int64)&v76, v23 + 352);
+          CInputDest::operator=((__int64)&v77, v23 + 352);
           *(_DWORD *)v23 &= 0xFFFFFAFF;
           *(_DWORD *)(v23 + 144) = 0;
         }
@@ -376,30 +378,30 @@ LABEL_46:
       else
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3281);
-        CInputDest::SetEmpty((CInputDest *)&v76);
+        CInputDest::SetEmpty((CInputDest *)&v77);
       }
       InputTraceLogging::Pointer::HandleResultFromUserMode(
         (const struct CPointerInputFrame *)v14,
         (const struct tagPOINTEREVENTINT *)(v23 + 160),
         (__int64)a5,
         a7 != 0,
-        v67,
-        (const struct CInputDest *)&v76);
-      if ( (_DWORD)v76 )
+        v68,
+        (const struct CInputDest *)&v77);
+      if ( (_DWORD)v77 )
       {
-        Queue = CInputDest::GetQueue((__int64)&v76, 2);
-        v42 = (__int64 **)CInputDest::CInputDest((CInputDest *)v75, (__int64 **)&v76);
-        v44 = CTouchProcessor::SetupQFramePostMT(v43, (__int64)v14, (__int64 *)&v68, Queue, v42, v61 != 0LL);
+        Queue = CInputDest::GetQueue((__int64)&v77, 2);
+        v42 = (__int64 **)CInputDest::CInputDest((CInputDest *)v76, (__int64 **)&v77);
+        v44 = CTouchProcessor::SetupQFramePostMT(v43, (__int64)v14, (__int64 *)&v69, Queue, v42, v62 != 0LL);
         if ( !v44 )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3460);
         }
         *(_DWORD *)(v23 + 4) |= 0x200u;
-        v45 = v68;
-        v56 = 1;
-        if ( v68 )
+        v45 = v69;
+        v57 = 1;
+        if ( v69 )
         {
-          if ( *(_DWORD *)(v23 + 8) != *(_DWORD *)v68 )
+          if ( *(_DWORD *)(v23 + 8) != *(_DWORD *)v69 )
           {
             MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3473);
           }
@@ -411,33 +413,33 @@ LABEL_46:
           ++*(_DWORD *)(v44 + 136);
           --*((_DWORD *)v45 + 34);
         }
-        *(_QWORD *)(v23 + 192) = CInputDest::GetWindowHandle((CInputDest *)&v76);
-        CInputDest::operator=(v23 + 352, (__int64)&v76);
+        *(_QWORD *)(v23 + 192) = CInputDest::GetWindowHandle((CInputDest *)&v77);
+        CInputDest::operator=(v23 + 352, (__int64)&v77);
         if ( (unsigned int)CPointerInfoNode::IsPrimaryDown((CPointerInfoNode *)v23) && *(_DWORD *)(v23 + 24) )
         {
           *(_DWORD *)(v23 + 456) = *(_DWORD *)(v23 + 128);
         }
-        if ( v57 )
+        if ( v58 )
         {
           *(_DWORD *)(v23 + 180) |= 0x400000u;
         }
-        if ( HIDWORD(v81) )
+        if ( HIDWORD(v82) )
         {
-          v71[0] = v76;
-          v71[2] = v78;
-          v71[1] = v77;
-          v71[4] = v80;
-          v71[3] = v79;
-          v71[6] = v82;
-          v71[5] = v81;
-          if ( ApiSetEditionGetInputDelegate(v71) )
+          v72[0] = v77;
+          v72[2] = v79;
+          v72[1] = v78;
+          v72[4] = v81;
+          v72[3] = v80;
+          v72[6] = v83;
+          v72[5] = v82;
+          if ( ApiSetEditionGetInputDelegate(v72) )
           {
             *(_DWORD *)v23 |= 0x100000u;
           }
         }
         v46 = (struct CPointerInfoNode *)v23;
         v8 = this;
-        CTouchProcessor::ProcessQFrameNode(this, (struct CPointerQFrame *)v44, v61, v46);
+        CTouchProcessor::ProcessQFrameNode(this, (struct CPointerQFrame *)v44, v62, v46);
         if ( *(_DWORD *)v44 == -1 )
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3507);
@@ -446,16 +448,16 @@ LABEL_46:
       else
       {
         v38 = *v31;
-        v58 = v38;
-        if ( v61 )
+        v59 = v38;
+        if ( v62 )
         {
-          ValidNodeInFrame = CTouchProcessor::FindValidNodeInFrame(this, v61, v38, 0LL);
+          ValidNodeInFrame = CTouchProcessor::FindValidNodeInFrame(this, v62, v38, 0LL);
           if ( ValidNodeInFrame )
           {
             *(_QWORD *)(v23 + 192) = 0LL;
             CInputDest::SetEmpty((CInputDest *)(v23 + 352));
             *(_DWORD *)(v23 + 4) |= 0x200u;
-            CTouchProcessor::ProcessEnterLeave(this, v61, (struct CPointerInfoNode *)v23);
+            CTouchProcessor::ProcessEnterLeave(this, v62, (struct CPointerInfoNode *)v23);
             if ( (*(_DWORD *)ValidNodeInFrame & 0x80u) == 0 )
             {
               CTouchProcessor::ProcessAndUnreferencePreviousInput(
@@ -463,11 +465,11 @@ LABEL_46:
                 (const struct CPointerInfoNode *)v23,
                 *((_QWORD *)ValidNodeInFrame + 2),
                 (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24,
-                v64,
-                v63);
+                v65,
+                v64);
             }
           }
-          v38 = v58;
+          v38 = v59;
         }
         v40 = (*(_DWORD *)(v23 + 180) & 0x40000) == 0;
         v8 = this;
@@ -478,10 +480,10 @@ LABEL_46:
             v38,
             1,
             (const struct CPointerInputFrame *)v14,
-            v60,
+            v61,
             (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24);
         }
-        CTouchProcessor::FreePointerInfoNodeInt((__int64)this, (__int64)v14, v60);
+        CTouchProcessor::FreePointerInfoNodeInt((__int64)this, (__int64)v14, v61);
         CTouchProcessor::CheckFreeOnDeparture(this, v38);
       }
     }
@@ -490,14 +492,14 @@ LABEL_46:
 LABEL_54:
       v8 = this;
     }
-    CInputDest::SetEmpty((CInputDest *)&v76);
+    CInputDest::SetEmpty((CInputDest *)&v77);
     v26 = *((_DWORD *)v14 + 12);
-    v22 = v60 + 1;
-    v60 = v22;
+    v22 = v61 + 1;
+    v61 = v22;
   }
   while ( v22 < v26 );
-  v21 = v56;
-  if ( v56 )
+  v21 = v57;
+  if ( v57 )
   {
     v27 = 0;
     if ( v26 )
@@ -514,7 +516,7 @@ LABEL_54:
               CTouchProcessor::TryCoalesceQFrame(
                 v8,
                 (struct CPointerInputFrame *)v14,
-                v61,
+                v62,
                 (const struct CPointerQFrame *)v30);
               if ( (*(_DWORD *)(v30 + 140) & 0x10) == 0 )
               {
@@ -526,27 +528,27 @@ LABEL_54:
         ++v27;
       }
       while ( v27 < *((_DWORD *)v14 + 12) );
-      v21 = v56;
+      v21 = v57;
     }
   }
   else
   {
 LABEL_129:
-    if ( LODWORD(v72[0]) )
+    if ( LODWORD(v73[0]) )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 3511);
     }
   }
-  if ( v61 )
+  if ( v62 )
   {
-    CTouchProcessor::UnreferenceFrameInt(v8, (__int64)v61);
+    CTouchProcessor::UnreferenceFrameInt(v8, (__int64)v62);
   }
   if ( v21 )
   {
     MessagesCore = CTouchProcessor::GenerateMessagesCore(
                      (CTouchProcessor *)v8,
+                     v65,
                      v64,
-                     v63,
                      1,
                      (const struct CPointerInputFrame *)v14);
     for ( i = 0; i < *((_DWORD *)v14 + 12); ++i )
@@ -606,8 +608,8 @@ LABEL_129:
       (GUID *)&WPP_2c5ea56a6e6f31fa38ff36b2483c7d67_Traceguids);
   }
   v9 = MessagesCore;
-  CInputDest::SetEmpty((CInputDest *)v72);
+  CInputDest::SetEmpty((CInputDest *)v73);
 LABEL_155:
-  CInpLockGuardExclusive::~CInpLockGuardExclusive((CInpLockGuardExclusive *)v74);
+  CInpLockGuardExclusive::~CInpLockGuardExclusive((CInpLockGuardExclusive *)v75);
   return v9;
 }

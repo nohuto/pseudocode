@@ -35,33 +35,31 @@ __int64 __fastcall ndisQueueRequestWorkItem(struct _NDIS_MINIPORT_BLOCK *a1, str
   bool v17; // di
   UCHAR *NdisReserved; // rdi
   __int64 v19; // rdi
-  __int64 Oid; // r8
-  UCHAR *v21; // rdi
+  UCHAR *v20; // rdi
   unsigned int *p_RequestBuffer; // rdx
   UCHAR *j; // rax
-  UCHAR **v24; // rax
-  __int64 v26; // rcx
-  KIRQL v27; // dl
+  UCHAR **v23; // rax
+  __int64 v25; // rcx
+  KIRQL v26; // dl
   KSPIN_LOCK *p_Lock; // rcx
-  KIRQL v29; // al
+  KIRQL v28; // al
   NDIS_REFCOUNT_HANDLE__ *RefCountTracker; // rcx
   unsigned int ReferenceCount; // ecx
-  KIRQL v32; // r11
+  KIRQL v31; // r11
   _LIST_ENTRY *i; // rax
-  __int64 v34; // r8
   _LIST_ENTRY *p_OidRequestList; // r10
   UCHAR **Blink; // rax
   struct _NDIS_REFCOUNT_BLOCK *SystemArgument2; // rcx
-  KIRQL v38; // di
-  char v39; // cl
-  unsigned int v40; // eax
-  int v41; // eax
+  KIRQL v36; // di
+  char v37; // cl
+  unsigned int v38; // eax
+  int v39; // eax
   unsigned __int64 k; // rax
-  int v43; // ecx
+  int v41; // ecx
+  KIRQL v42; // [rsp+88h] [rbp+20h]
+  KIRQL v43; // [rsp+88h] [rbp+20h]
   KIRQL v44; // [rsp+88h] [rbp+20h]
   KIRQL v45; // [rsp+88h] [rbp+20h]
-  KIRQL v46; // [rsp+88h] [rbp+20h]
-  KIRQL v47; // [rsp+88h] [rbp+20h]
 
   v6 = -1073741823;
   v7 = 0LL;
@@ -86,13 +84,13 @@ __int64 __fastcall ndisQueueRequestWorkItem(struct _NDIS_MINIPORT_BLOCK *a1, str
       {
         SystemArgument2 = (struct _NDIS_REFCOUNT_BLOCK *)a1->WakeUpDpcTimer.Dpc.SystemArgument2;
         ++LOWORD(a1->WakeUpDpcTimer.Dpc.SystemArgument1);
-        v38 = v12;
+        v36 = v12;
         NdisReferenceWithTag(SystemArgument2, 0xCu);
-        KeReleaseSpinLock((PKSPIN_LOCK)&a1->WakeUpDpcTimer.Dpc.DeferredContext, v38);
+        KeReleaseSpinLock((PKSPIN_LOCK)&a1->WakeUpDpcTimer.Dpc.DeferredContext, v36);
         goto LABEL_24;
       }
       v13 = v12;
-      v44 = v12;
+      v42 = v12;
       v14 = 1;
       if ( !BYTE2(a1->WakeUpDpcTimer.Dpc.SystemArgument1) )
       {
@@ -107,7 +105,7 @@ __int64 __fastcall ndisQueueRequestWorkItem(struct _NDIS_MINIPORT_BLOCK *a1, str
           v16 = (struct _NDIS_REFCOUNT_BLOCK *)a1->WakeUpDpcTimer.Dpc.SystemArgument2;
           LOWORD(a1->WakeUpDpcTimer.Dpc.SystemArgument1) = SystemArgument1 + 1;
           NdisReferenceWithTag(v16, 0xCu);
-          v13 = v44;
+          v13 = v42;
           v14 = 0;
         }
       }
@@ -127,8 +125,8 @@ __int64 __fastcall ndisQueueRequestWorkItem(struct _NDIS_MINIPORT_BLOCK *a1, str
       goto LABEL_24;
     }
     v17 = 1;
-    v29 = KeAcquireSpinLockRaiseToDpc(&a1->Ref.SpinLock);
-    v46 = v29;
+    v28 = KeAcquireSpinLockRaiseToDpc(&a1->Ref.SpinLock);
+    v44 = v28;
     if ( !a1->Ref.Closing )
     {
       RefCountTracker = a1->RefCountTracker;
@@ -138,7 +136,7 @@ __int64 __fastcall ndisQueueRequestWorkItem(struct _NDIS_MINIPORT_BLOCK *a1, str
       }
       ReferenceCount = a1->Ref.ReferenceCount;
       a1->Ref.ReferenceCount = ReferenceCount + 1;
-      v29 = v46;
+      v28 = v44;
       if ( ReferenceCount != -1 )
       {
         goto LABEL_37;
@@ -157,9 +155,9 @@ LABEL_37:
         (LPGUID)&WPP_4bc082d991c03ff0ff9226de53e2d85a_Traceguids,
         a1,
         a1->Ref.ReferenceCount);
-      v29 = v46;
+      v28 = v44;
     }
-    KeReleaseSpinLock(&a1->Ref.SpinLock, v29);
+    KeReleaseSpinLock(&a1->Ref.SpinLock, v28);
     v11 = 0LL;
 LABEL_10:
     if ( v17 )
@@ -167,8 +165,8 @@ LABEL_10:
       NdisReserved = a2->NdisReserved;
       if ( v7 )
       {
-        v32 = KeAcquireSpinLockRaiseToDpc(&v7->Lock);
-        v47 = v32;
+        v31 = KeAcquireSpinLockRaiseToDpc(&v7->Lock);
+        v45 = v31;
         v7->MiniportThread = KeGetCurrentThread();
         *(_QWORD *)NdisReserved = 0LL;
         *(_QWORD *)&a2->NdisReserved[8] = 0LL;
@@ -185,13 +183,13 @@ LABEL_10:
           {
             if ( *(_QWORD *)&a2->NdisReserved[24] )
             {
-              TraceLoggingWriteOidRequestQueuedActivity<0,_NDIS_MINIPORT_BLOCK>((__int64)v7, (__int64)a2, v34);
+              TraceLoggingWriteOidRequestQueuedActivity<0,_NDIS_MINIPORT_BLOCK>((__int64)v7, (__int64)a2);
             }
             else
             {
-              TraceLoggingWriteOidRequestQueuedActivity<1,_NDIS_MINIPORT_BLOCK>((__int64)v7, (__int64)a2, v34);
+              TraceLoggingWriteOidRequestQueuedActivity<1,_NDIS_MINIPORT_BLOCK>((__int64)v7);
             }
-            v32 = v47;
+            v31 = v45;
             p_OidRequestList = &v7->OidRequestList;
           }
           Blink = (UCHAR **)p_OidRequestList->Blink;
@@ -209,9 +207,9 @@ LABEL_17:
 LABEL_49:
         v7->MiniportThread = 0LL;
         p_Lock = &v7->Lock;
-        v27 = v32;
+        v26 = v31;
 LABEL_23:
-        KeReleaseSpinLock(p_Lock, v27);
+        KeReleaseSpinLock(p_Lock, v26);
         if ( !v6 )
         {
 LABEL_24:
@@ -236,10 +234,10 @@ LABEL_24:
         goto LABEL_76;
       }
       v19 = *(_QWORD *)&v11->Reserved4.Length;
-      v45 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v19 + 96));
+      v43 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v19 + 96));
       *(_QWORD *)(v19 + 520) = KeGetCurrentThread();
       KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)&v11->FirstPendingPacket);
-      v21 = a2->NdisReserved;
+      v20 = a2->NdisReserved;
       v11->ReturnPacketsQueue = (_NDIS_PACKET *)KeGetCurrentThread();
       *(_QWORD *)a2->NdisReserved = 0LL;
       *(_QWORD *)&a2->NdisReserved[8] = 0LL;
@@ -248,16 +246,16 @@ LABEL_24:
 LABEL_22:
         v11->ReturnPacketsQueue = 0LL;
         KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)&v11->FirstPendingPacket);
-        v26 = *(_QWORD *)&v11->Reserved4.Length;
-        v27 = v45;
-        *(_QWORD *)(v26 + 520) = 0LL;
-        p_Lock = (KSPIN_LOCK *)(v26 + 96);
+        v25 = *(_QWORD *)&v11->Reserved4.Length;
+        v26 = v43;
+        *(_QWORD *)(v25 + 520) = 0LL;
+        p_Lock = (KSPIN_LOCK *)(v25 + 96);
         goto LABEL_23;
       }
       p_RequestBuffer = &v11->RequestBuffer;
       for ( j = *(UCHAR **)&v11->RequestBuffer; j != (UCHAR *)p_RequestBuffer; j = *(UCHAR **)j )
       {
-        if ( j == v21 )
+        if ( j == v20 )
         {
           goto LABEL_22;
         }
@@ -266,17 +264,16 @@ LABEL_22:
         && (qword_1401226D0 & 0x400) != 0
         && (qword_1401226D8 & 0x400) == qword_1401226D8 )
       {
-        v41 = *(_DWORD *)&a2->NdisReserved[16] & 0x30000000;
-        if ( v41 != 0x10000000 )
+        v39 = *(_DWORD *)&a2->NdisReserved[16] & 0x30000000;
+        if ( v39 != 0x10000000 )
         {
-          if ( !v41 )
+          if ( !v39 )
           {
-            Oid = a2->DATA.QUERY_INFORMATION.Oid;
             if ( (ndisAzOidTelemetryFilter & 1) != 0 && Ndis::BindEngine::s_NumBindOperationsInProgress )
             {
 LABEL_58:
-              v39 = 1;
-              v40 = *(_DWORD *)&a2->NdisReserved[16] & 0xCFFFFFFF | 0x20000000;
+              v37 = 1;
+              v38 = *(_DWORD *)&a2->NdisReserved[16] & 0xCFFFFFFF | 0x20000000;
             }
             else
             {
@@ -284,53 +281,53 @@ LABEL_58:
               {
                 for ( k = 0LL; k < 0x40; k += 4LL )
                 {
-                  v43 = *(_DWORD *)((char *)&ndisAzOidTelemetryList + k);
-                  if ( !v43 )
+                  v41 = *(_DWORD *)((char *)&ndisAzOidTelemetryList + k);
+                  if ( !v41 )
                   {
                     break;
                   }
-                  if ( v43 == (_DWORD)Oid )
+                  if ( v41 == a2->DATA.QUERY_INFORMATION.Oid )
                   {
                     goto LABEL_58;
                   }
                 }
               }
-              v39 = 0;
-              v40 = *(_DWORD *)&a2->NdisReserved[16] & 0xCFFFFFFF | 0x10000000;
+              v37 = 0;
+              v38 = *(_DWORD *)&a2->NdisReserved[16] & 0xCFFFFFFF | 0x10000000;
             }
-            *(_DWORD *)&a2->NdisReserved[16] = v40;
-            if ( !v39 )
+            *(_DWORD *)&a2->NdisReserved[16] = v38;
+            if ( !v37 )
             {
               goto LABEL_16;
             }
             goto LABEL_60;
           }
-          if ( v41 == 0x20000000 )
+          if ( v39 == 0x20000000 )
           {
 LABEL_60:
             if ( *(_QWORD *)&a2->NdisReserved[24] )
             {
-              TraceLoggingWriteOidRequestQueuedActivity<0,_NDIS_FILTER_BLOCK>((__int64)v11, (__int64)a2, Oid);
+              TraceLoggingWriteOidRequestQueuedActivity<0,_NDIS_FILTER_BLOCK>((__int64)v11, (__int64)a2);
             }
             else
             {
-              TraceLoggingWriteOidRequestQueuedActivity<1,_NDIS_FILTER_BLOCK>((__int64)v11, (__int64)a2, Oid);
+              TraceLoggingWriteOidRequestQueuedActivity<1,_NDIS_FILTER_BLOCK>();
             }
             p_RequestBuffer = &v11->RequestBuffer;
           }
         }
       }
 LABEL_16:
-      v24 = (UCHAR **)*((_QWORD *)p_RequestBuffer + 1);
+      v23 = (UCHAR **)*((_QWORD *)p_RequestBuffer + 1);
       v6 = 0;
-      if ( *v24 != (UCHAR *)p_RequestBuffer )
+      if ( *v23 != (UCHAR *)p_RequestBuffer )
       {
         goto LABEL_17;
       }
-      *(_QWORD *)v21 = p_RequestBuffer;
-      *(_QWORD *)&a2->NdisReserved[8] = v24;
-      *v24 = v21;
-      *((_QWORD *)p_RequestBuffer + 1) = v21;
+      *(_QWORD *)v20 = p_RequestBuffer;
+      *(_QWORD *)&a2->NdisReserved[8] = v23;
+      *v23 = v20;
+      *((_QWORD *)p_RequestBuffer + 1) = v20;
       goto LABEL_22;
     }
     if ( v17 )

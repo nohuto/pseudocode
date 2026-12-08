@@ -22,7 +22,7 @@ void __fastcall NtfsWatchForDeveloperModePresence(void *a1)
     if ( NtfsQueryValueKey(&SourceString, 0LL, 0LL, 0LL, 0LL) >= 0 )
     {
       NtfsSetupWatchForRegistryChanges(SourceString.Buffer, (__int64)NtfsUpdateDeveloperModeDynamicRegistrySettings, 0);
-      NtfsUpdateDeveloperModeDynamicRegistrySettings(0LL);
+      NtfsUpdateDeveloperModeDynamicRegistrySettings();
       return;
     }
     KeDelayExecutionThread(0, 0, &Interval);

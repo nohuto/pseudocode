@@ -37,7 +37,7 @@ __int64 __fastcall AlpcpAssociateIoCompletionPort(_QWORD *a1, void *a2, __int64 
     return 3221225485LL;
   }
   v6 = a1 + 44;
-  v7 = KeAbPreAcquire((__int64)(a1 + 44), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(a1 + 44), 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
   {
@@ -92,7 +92,7 @@ __int64 __fastcall AlpcpAssociateIoCompletionPort(_QWORD *a1, void *a2, __int64 
         a1[6] = CompletionPacketLookaside;
         if ( CompletionPacketLookaside )
         {
-          v15 = KeAbPreAcquire((__int64)(a1 + 17), 0LL, 0LL);
+          v15 = KeAbPreAcquire((__int64)(a1 + 17), 0LL);
           v16 = v15;
           if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 34, 0LL) )
           {

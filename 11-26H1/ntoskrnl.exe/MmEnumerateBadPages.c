@@ -84,7 +84,7 @@ __int64 __fastcall MmEnumerateBadPages(unsigned __int64 **a1, __int64 a2, __int6
     {
       if ( v21 + 1 >= v21
         && v21 + 1 <= 0x1FFFFFFFFFFFFFFFLL
-        && (CurrentProcessorColor = MmGetCurrentProcessorColor(0x1FFFFFFFFFFFFFFFLL),
+        && (CurrentProcessorColor = MmGetCurrentProcessorColor(),
             PoolMm = ExAllocatePoolMm(64LL, v13, 1631743309LL, CurrentProcessorColor | 0x80000000),
             (v4 = PoolMm) != 0LL) )
       {

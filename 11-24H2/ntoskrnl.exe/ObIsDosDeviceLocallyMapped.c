@@ -30,7 +30,7 @@ __int64 __fastcall ObIsDosDeviceLocallyMapped(int a1, bool *a2)
   v6 = CurrentServerSiloGlobals;
   v7 = (signed __int64 *)(CurrentServerSiloGlobals + 120);
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 120), 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)(CurrentServerSiloGlobals + 120), 0LL);
   if ( _InterlockedCompareExchange64(v7, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v7, 0, v8, (__int64)v7);

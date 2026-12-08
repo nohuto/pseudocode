@@ -69,7 +69,7 @@ LABEL_3:
   }
   if ( (unsigned __int64)(v7 - 0x220000000000LL) < 0xFFFFDE0000000000uLL
     || v7 - 0x220000000000LL >= (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-    || MiIsDecayPfn(v7 / 48, (__int64)((unsigned __int128)(v7 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+    || MiIsDecayPfn(v7 / 48) )
   {
 LABEL_34:
     v11 = 5;

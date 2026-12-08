@@ -139,7 +139,7 @@ __int64 __fastcall SymCryptEcpointMultiScalarMulWnafWithInterleaving(
         (unsigned int)v29 < a4;
         v29 = (unsigned int)(v29 + 1) )
   {
-    IsZero = SymCryptEcpointIsZero(a1, a3[v29], v28, i);
+    IsZero = SymCryptEcpointIsZero(a1);
     v32 = SymCryptIntIsEqualUint32(*(_QWORD *)(a2 + 8 * v29), 0) | IsZero;
     v38 &= v32;
     *((_DWORD *)&v51[-1] + v29) = v32;
@@ -160,12 +160,12 @@ __int64 __fastcall SymCryptEcpointMultiScalarMulWnafWithInterleaving(
       }
     }
   }
-  SymCryptEcpointSetZero(a1, (__int64)v23, v28, i);
+  SymCryptEcpointSetZero(a1);
   if ( !v38 )
   {
     while ( v11 > -1 )
     {
-      SymCryptEcpointDouble(a1, (__int64)v23, (__int64)v23, 0LL, v28, i);
+      SymCryptEcpointDouble(a1, (__int64)v23);
       for ( j = 0LL; (unsigned int)j < a4; j = (unsigned int)(j + 1) )
       {
         if ( !*((_DWORD *)&v51[-1] + j) )
@@ -176,7 +176,7 @@ __int64 __fastcall SymCryptEcpointMultiScalarMulWnafWithInterleaving(
             SymCryptEcpointCopy(a1, (_BYTE *)v51[(unsigned int)j * v40 + (*(_DWORD *)&v41[4 * v35] >> 1)], v45);
             if ( *(_DWORD *)(v44 + 4 * v35) == -1 )
             {
-              SymCryptEcpointNegate(a1, (__int64)v45, 0xFFFFFFFFLL, v28, i);
+              SymCryptEcpointNegate(a1);
             }
             SymCryptEcpointAdd(a1, (__int64)v23, (__int64)v45, (__int64)v23, 1, v28, i);
           }
@@ -190,14 +190,14 @@ __int64 __fastcall SymCryptEcpointMultiScalarMulWnafWithInterleaving(
     v36 = 0;
     do
     {
-      SymCryptEcpointDouble(a1, (__int64)v23, (__int64)v23, 0LL, v28, i);
+      SymCryptEcpointDouble(a1, (__int64)v23);
       ++v36;
     }
     while ( v36 < *(_DWORD *)(a1 + 64) );
   }
-  if ( (unsigned int)SymCryptEcpointIsZero(a1, (__int64)v23, v28, i) )
+  if ( (unsigned int)SymCryptEcpointIsZero(a1) )
   {
-    SymCryptEcpointSetZero(a1, (__int64)v23, v28, i);
+    SymCryptEcpointSetZero(a1);
   }
   SymCryptEcpointCopy(a1, v23, a6);
   return 0LL;

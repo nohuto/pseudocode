@@ -901,7 +901,7 @@ LABEL_229:
   {
     if ( (KiVelocityFlags & 0x20000000) != 0 )
     {
-      KeCheckAndApplyBamQosV1((__int64)v90, 0LL, v86);
+      KeCheckAndApplyBamQosV1((__int64)v90, 0LL);
     }
     else
     {

@@ -25,7 +25,7 @@
 
 void __fastcall KiSrcuFlushCompleted(__int64 a1)
 {
-  __int64 *v1; // r14
+  __int64 v1; // r14
   KIRQL CurrentIrql; // di
   KSPIN_LOCK *v4; // rcx
   __int64 v5; // r9
@@ -40,8 +40,8 @@ void __fastcall KiSrcuFlushCompleted(__int64 a1)
   volatile signed __int32 *v14; // [rsp+20h] [rbp-18h] BYREF
   volatile signed __int32 **v15; // [rsp+28h] [rbp-10h]
 
-  v1 = (__int64 *)(a1 + 64);
-  if ( (__int64 *)*v1 != v1 )
+  v1 = a1 + 64;
+  if ( *(_QWORD *)v1 != v1 )
   {
     CurrentIrql = ObGetCurrentIrql();
     if ( CurrentIrql > 2u )
@@ -62,7 +62,7 @@ LABEL_5:
       goto LABEL_5;
     }
     v5 = *(_QWORD *)(a1 + 48);
-    while ( (__int64 *)*v1 != v1 && (int)KiSrcuCompareGraceSequence(v5, *(_QWORD *)(*v1 + 16), *v1, v5) >= 0 )
+    while ( *(_QWORD *)v1 != v1 && (int)KiSrcuCompareGraceSequence(v5, *(_QWORD *)(*(_QWORD *)v1 + 16LL)) >= 0 )
     {
       v7 = *v6;
       if ( (*v6)[1] != (volatile signed __int32 *)v6

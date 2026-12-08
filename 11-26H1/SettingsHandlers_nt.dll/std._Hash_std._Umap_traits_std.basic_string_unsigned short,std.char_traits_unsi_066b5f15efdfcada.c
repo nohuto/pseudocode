@@ -38,10 +38,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,enum SystemSettings
   _QWORD *v24; // [rsp+28h] [rbp-20h]
   __int128 v25; // [rsp+30h] [rbp-18h] BYREF
 
-  v6 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(
-                                  a3,
-                                  a2,
-                                  2LL * *(_QWORD *)(a3 + 16));
+  v6 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
   appended = std::_Fnv1a_append_bytes(v7, v6, v8);
   std::_Hash<std::_Umap_traits<std::wstring,enum SystemSettings::Input::ClickForceValue,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,enum SystemSettings::Input::ClickForceValue>>,0>>::_Find_last<std::wstring>(
     a1,

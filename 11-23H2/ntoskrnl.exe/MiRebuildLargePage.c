@@ -44,40 +44,39 @@ unsigned __int64 __fastcall MiRebuildLargePage(
   _DWORD *SchedulerAssist; // r9
   __int64 v22; // rdx
   unsigned __int64 inserted; // rdi
-  __int64 v24; // r8
-  __int64 v25; // r9
-  unsigned __int8 v26; // al
+  unsigned __int8 v24; // al
   struct _KPRCB *CurrentPrcb; // r10
-  int v28; // eax
-  bool v29; // zf
-  struct _KPRCB *v30; // r8
+  _DWORD *v26; // r9
+  int v27; // eax
+  bool v28; // zf
+  struct _KPRCB *v29; // r8
   __int64 CachedResidentAvailable; // rdx
-  signed __int32 v32; // eax
-  unsigned int v33; // r14d
-  unsigned __int64 v34; // rdi
-  unsigned int v35; // esi
-  _QWORD *v36; // rbx
-  __int64 v37; // r8
-  __int64 v38; // rdx
-  __int64 *v39; // r9
-  _QWORD *v40; // rcx
-  __int64 v41; // rdx
+  signed __int32 v31; // eax
+  unsigned int v32; // r14d
+  unsigned __int64 v33; // rdi
+  unsigned int v34; // esi
+  _QWORD *v35; // rbx
+  __int64 v36; // r8
+  __int64 v37; // rdx
+  __int64 *v38; // r9
+  _QWORD *v39; // rcx
+  __int64 v40; // rdx
+  __int64 v41; // rax
   __int64 v42; // rax
-  __int64 v43; // rax
-  unsigned int v44; // r8d
-  int v45; // r8d
+  unsigned int v43; // r8d
+  int v44; // r8d
   __int64 RebuildCandidate; // [rsp+78h] [rbp-61h] BYREF
-  int v48; // [rsp+80h] [rbp-59h]
-  unsigned __int64 v49; // [rsp+88h] [rbp-51h]
-  unsigned int *v50; // [rsp+90h] [rbp-49h]
-  int v51; // [rsp+98h] [rbp-41h] BYREF
-  _QWORD *v52; // [rsp+A0h] [rbp-39h]
-  ULONG_PTR v53; // [rsp+A8h] [rbp-31h]
-  __int128 v54; // [rsp+B0h] [rbp-29h] BYREF
-  __int128 v55; // [rsp+C0h] [rbp-19h]
+  int v47; // [rsp+80h] [rbp-59h]
+  unsigned __int64 v48; // [rsp+88h] [rbp-51h]
+  unsigned int *v49; // [rsp+90h] [rbp-49h]
+  int v50; // [rsp+98h] [rbp-41h] BYREF
+  _QWORD *v51; // [rsp+A0h] [rbp-39h]
+  ULONG_PTR v52; // [rsp+A8h] [rbp-31h]
+  __int128 v53; // [rsp+B0h] [rbp-29h] BYREF
+  __int128 v54; // [rsp+C0h] [rbp-19h]
   struct _KTHREAD *CurrentThread; // [rsp+D0h] [rbp-9h]
-  unsigned __int8 *v57; // [rsp+D8h] [rbp-1h]
-  int v58; // [rsp+138h] [rbp+5Fh]
+  unsigned __int8 *v56; // [rsp+D8h] [rbp-1h]
+  int v57; // [rsp+138h] [rbp+5Fh]
 
   RebuildCandidate = 0LL;
   v5 = 0LL;
@@ -86,27 +85,27 @@ unsigned __int64 __fastcall MiRebuildLargePage(
   v9 = 0LL;
   v10 = a3;
   CurrentThread = KeGetCurrentThread();
+  v53 = 0LL;
+  v48 = 0LL;
   v54 = 0LL;
-  v49 = 0LL;
-  v55 = 0LL;
-  v48 = MmNumberOfChannels;
+  v47 = MmNumberOfChannels;
   v11 = MiReferencePageRuns((__int64)a1, 1u);
   v12 = qword_140C6F788;
   v13 = MiLargePageSizes[v10];
   v14 = (unsigned int *)v11;
   v15 = 0;
-  v50 = (unsigned int *)v11;
+  v49 = (unsigned int *)v11;
   v16 = a1[1].Alignment + 25408 * v8;
-  v52 = (_QWORD *)v16;
-  v53 = qword_140C6F788;
-  v58 = 0;
+  v51 = (_QWORD *)v16;
+  v52 = qword_140C6F788;
+  v57 = 0;
   if ( (unsigned int)v6 > 1 )
   {
     v9 = (unsigned __int8 *)(v16 + 23033);
     v15 = *(unsigned __int8 *)(v16 + 23033);
-    v58 = v15;
+    v57 = v15;
   }
-  v57 = &v9[v6];
+  v56 = &v9[v6];
   if ( v9 != &v9[v6] )
   {
     while ( 1 )
@@ -126,16 +125,16 @@ LABEL_63:
         ++v9;
         if ( (unsigned int)v6 <= 1 )
         {
-          v15 = v58;
+          v15 = v57;
         }
         else
         {
           v15 = *v9;
-          v58 = v15;
+          v57 = v15;
         }
-        v14 = v50;
-        v12 = v53;
-        if ( v9 == v57 )
+        v14 = v49;
+        v12 = v52;
+        if ( v9 == v56 )
         {
           goto LABEL_59;
         }
@@ -161,9 +160,9 @@ LABEL_63:
                   v13,
                   0,
                   v13,
-                  1u,
+                  1,
                   v8,
-                  v58,
+                  v57,
                   v18,
                   0,
                   0LL,
@@ -172,62 +171,62 @@ LABEL_63:
         break;
       }
 LABEL_45:
-      v33 = MmNumberOfChannels;
-      v34 = 0LL;
-      v35 = 0;
+      v32 = MmNumberOfChannels;
+      v33 = 0LL;
+      v34 = 0;
       if ( MmNumberOfChannels )
       {
-        v36 = v52;
+        v35 = v51;
         do
         {
-          v34 += MiNodeFreeZeroPages(v36, v35++, 0);
+          v33 += MiNodeFreeZeroPages(v35, v34++, 0);
         }
-        while ( v35 < v33 );
+        while ( v34 < v32 );
         LODWORD(v8) = a2;
       }
       if ( v13 > 0x10 )
       {
-        v37 = 0LL;
-        v38 = a3 + 1;
-        if ( (unsigned int)v38 <= 2 )
+        v36 = 0LL;
+        v37 = a3 + 1;
+        if ( (unsigned int)v37 <= 2 )
         {
-          v39 = &MiLargePageSizes[v38];
-          v40 = &v52[134 * (unsigned int)v38];
-          v41 = (unsigned int)(3 - v38);
+          v38 = &MiLargePageSizes[v37];
+          v39 = &v51[134 * (unsigned int)v37];
+          v40 = (unsigned int)(3 - v37);
           do
           {
-            v42 = *v40 + v40[1];
-            v40 += 134;
-            v43 = *v39++ * v42;
-            v37 += v43;
-            --v41;
+            v41 = *v39 + v39[1];
+            v39 += 134;
+            v42 = *v38++ * v41;
+            v36 += v42;
+            --v40;
           }
-          while ( v41 );
+          while ( v40 );
         }
-        v34 += v37;
+        v33 += v36;
       }
-      LODWORD(v6) = v48;
-      if ( v34 >= 0x1000 )
+      LODWORD(v6) = v47;
+      if ( v33 >= 0x1000 )
       {
-        v5 = v49;
+        v5 = v48;
       }
       else
       {
-        v44 = 0;
-        if ( v48 )
+        v43 = 0;
+        if ( v47 )
         {
           do
           {
-            v34 += MiGetNodeStandbyPageCount((__int64)a1, v8, v44);
-            v44 = v45 + 1;
+            v33 += MiGetNodeStandbyPageCount((__int64)a1, v8, v43);
+            v43 = v44 + 1;
           }
-          while ( v44 < (unsigned int)v6 );
+          while ( v43 < (unsigned int)v6 );
         }
-        v5 = v49;
-        if ( v34 < a4 - v49 + 0x8000 )
+        v5 = v48;
+        if ( v33 < a4 - v48 + 0x8000 )
         {
 LABEL_58:
-          v14 = v50;
+          v14 = v49;
           goto LABEL_59;
         }
       }
@@ -235,14 +234,14 @@ LABEL_58:
       {
         goto LABEL_63;
       }
-      v15 = v58;
+      v15 = v57;
       v12 = RebuildCandidate - 1;
-      v14 = v50;
-      v53 = RebuildCandidate - 1;
+      v14 = v49;
+      v52 = RebuildCandidate - 1;
     }
     if ( v13 >= 0x200 )
     {
-      MiUpdateLargePageBitMap((unsigned __int64)a1, RebuildCandidate, v13, 0, 1u);
+      MiUpdateLargePageBitMap((__int64)a1, RebuildCandidate, v13, 0, 1);
     }
     MiConvertSmallPageRangeToLarge(RebuildCandidate, a3);
     v19 = 48 * RebuildCandidate - 0x220000000000LL;
@@ -261,67 +260,66 @@ LABEL_58:
       }
       SchedulerAssist[5] |= v22;
     }
-    v51 = 0;
+    v50 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(v19 + 24), 0x3FuLL) )
     {
       do
       {
-        KeYieldProcessorEx(&v51);
+        KeYieldProcessorEx(&v50);
       }
       while ( *(__int64 *)(v19 + 24) < 0 );
     }
-    v55 = 0LL;
-    *(_QWORD *)&v54 = RebuildCandidate;
-    *((_QWORD *)&v54 + 1) = 1LL;
-    LOBYTE(v55) = 2;
-    inserted = MiInsertLargePageInNodeList((__int64)&v54);
+    v54 = 0LL;
+    *(_QWORD *)&v53 = RebuildCandidate;
+    *((_QWORD *)&v53 + 1) = 1LL;
+    LOBYTE(v54) = 2;
+    inserted = MiInsertLargePageInNodeList((__int64)&v53);
     if ( (_DWORD)KiIrqlFlags )
     {
-      v26 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v26 <= 0xFu && CurrentIrql <= 0xFu && v26 >= 2u )
+      v24 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v24 <= 0xFu && CurrentIrql <= 0xFu && v24 >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        v25 = (__int64)CurrentPrcb->SchedulerAssist;
-        v28 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-        v29 = (v28 & *(_DWORD *)(v25 + 20)) == 0;
-        v24 = (unsigned int)v28 & *(_DWORD *)(v25 + 20);
-        *(_DWORD *)(v25 + 20) = v24;
-        if ( v29 )
+        v26 = CurrentPrcb->SchedulerAssist;
+        v27 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+        v28 = (v27 & v26[5]) == 0;
+        v26[5] &= v27;
+        if ( v28 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
       }
     }
     __writecr8(CurrentIrql);
-    MiReturnCommit((__int64)a1, inserted, v24, v25);
+    MiReturnCommit((__int64)a1, inserted);
     if ( a1 == (_SLIST_HEADER *)MiSystemPartition )
     {
-      v30 = KeGetCurrentPrcb();
-      CachedResidentAvailable = (int)v30->CachedResidentAvailable;
+      v29 = KeGetCurrentPrcb();
+      CachedResidentAvailable = (int)v29->CachedResidentAvailable;
       if ( (_DWORD)CachedResidentAvailable != -1 )
       {
         if ( inserted + CachedResidentAvailable <= 0x100 && inserted < 0x80000 )
         {
           while ( 1 )
           {
-            v32 = _InterlockedCompareExchange(
-                    (volatile signed __int32 *)&v30->CachedResidentAvailable,
+            v31 = _InterlockedCompareExchange(
+                    (volatile signed __int32 *)&v29->CachedResidentAvailable,
                     inserted + CachedResidentAvailable,
                     CachedResidentAvailable);
-            v29 = (_DWORD)CachedResidentAvailable == v32;
-            LODWORD(CachedResidentAvailable) = v32;
-            if ( v29 )
+            v28 = (_DWORD)CachedResidentAvailable == v31;
+            LODWORD(CachedResidentAvailable) = v31;
+            if ( v28 )
             {
               break;
             }
-            if ( v32 == -1 || inserted + v32 > 0x100 )
+            if ( v31 == -1 || inserted + v31 > 0x100 )
             {
               goto LABEL_39;
             }
           }
 LABEL_44:
           v5 += v13;
-          v49 = v5;
+          v48 = v5;
           if ( v5 >= a4 )
           {
             goto LABEL_58;
@@ -331,7 +329,7 @@ LABEL_44:
 LABEL_39:
         if ( (int)CachedResidentAvailable > 192
           && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
-                                                  (volatile signed __int32 *)&v30->CachedResidentAvailable,
+                                                  (volatile signed __int32 *)&v29->CachedResidentAvailable,
                                                   192,
                                                   CachedResidentAvailable) )
         {

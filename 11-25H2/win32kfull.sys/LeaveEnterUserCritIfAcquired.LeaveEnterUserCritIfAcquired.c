@@ -114,20 +114,19 @@
  */
 
 LeaveEnterUserCritIfAcquired *__fastcall LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired(
-        LeaveEnterUserCritIfAcquired *this,
-        __int64 a2)
+        LeaveEnterUserCritIfAcquired *this)
 {
-  int v3; // eax
-  int v4; // edi
+  int v2; // eax
+  int v3; // edi
 
-  v3 = GET_USERCRIT_DISPOSITION(this, a2);
-  v4 = 0;
-  *(_DWORD *)this = v3;
+  v2 = GET_USERCRIT_DISPOSITION();
+  v3 = 0;
+  *(_DWORD *)this = v2;
   *((_DWORD *)this + 1) = 1;
-  if ( v3 )
+  if ( v2 )
   {
-    LOBYTE(v4) = *((_BYTE *)PtiCurrent() + 1796) != 1;
-    *((_DWORD *)this + 1) = v4;
+    LOBYTE(v3) = *((_BYTE *)PtiCurrent() + 1796) != 1;
+    *((_DWORD *)this + 1) = v3;
     UserSessionSwitchLeaveCrit();
   }
   return this;

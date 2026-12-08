@@ -82,7 +82,7 @@ __int64 __fastcall CPeopleBarJumpViewExperienceManager::OnViewUncloaking(
   {
     v8 = 14;
   }
-  v11 = CSingleViewShellExperience::ShowBorder((__int64)this + 8, v8, 1LL, 0LL, 0LL);
+  v11 = CSingleViewShellExperience::ShowBorder((__int64)this + 8, v8);
   if ( v11 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(

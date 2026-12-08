@@ -26,7 +26,7 @@
  *     MiWritePteShadow
  */
 
-__int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall MiCombineWithExisting(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)
 {
   unsigned __int64 v4; // r13
   __int64 v5; // r14
@@ -59,10 +59,10 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   __int64 v33; // rdx
   char v34; // r10
   __int64 v35; // r8
-  __int64 *v36; // [rsp+30h] [rbp-69h] BYREF
+  __int64 v36; // [rsp+30h] [rbp-69h] BYREF
   __int64 v37; // [rsp+38h] [rbp-61h] BYREF
   unsigned __int64 *v38; // [rsp+40h] [rbp-59h]
-  __int64 v39; // [rsp+48h] [rbp-51h]
+  _QWORD *v39; // [rsp+48h] [rbp-51h]
   __int64 v40; // [rsp+50h] [rbp-49h]
   unsigned __int64 v41; // [rsp+58h] [rbp-41h]
   unsigned __int64 v42; // [rsp+60h] [rbp-39h]
@@ -72,7 +72,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   __int64 v46[2]; // [rsp+90h] [rbp-9h] BYREF
 
   v4 = *(_QWORD *)(a2 + 16);
-  v5 = *(_QWORD *)(a1 + 112);
+  v5 = a1[14];
   v46[0] = a4;
   v43 = a2;
   v39 = a1;
@@ -83,7 +83,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   v7 = (unsigned __int64 *)(a3 + 32);
   v38 = (unsigned __int64 *)(a3 + 32);
   v8 = *v6;
-  v36 = *(__int64 **)a1;
+  v36 = *a1;
   v40 = MiLockProtoPoolPage(a3 + 32, 0LL);
   if ( !v40 )
   {
@@ -98,10 +98,10 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
   v42 = (v8 >> 12) & 0xFFFFFFFFFFLL;
   v10 = 48 * v42;
   v41 = 48 * v42 - 0x220000000000LL;
-  v11 = *(_QWORD *)(v39 + 96);
+  v11 = v39[12];
   MiMapSinglePage(v11, v42, -1073741808, 0);
   MiMapSinglePage(v11 + 4096, (__int64)(v9 + 0x220000000000LL) / 48, -1073741808, 0);
-  v12 = MiConfirmCombinePageContents(v39, (__int64)(v9 + 0x220000000000LL) / 48, *v36);
+  v12 = MiConfirmCombinePageContents((__int64)v39, (__int64)(v9 + 0x220000000000LL) / 48);
   *(_QWORD *)((((v11 & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL) = 0LL;
   *(_QWORD *)(((((v11 + 4096) & 0xFFFFFFFFFFFFLL) >> 9) & 0x7FFFFFFFFFFFF8LL) - 0x98000000000LL) = 0LL;
   if ( v12 )
@@ -111,7 +111,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
       || (*(_DWORD *)(v10 - 0x21FFFFFFFFE0LL) & 0x8000000) != 0
       && (v41 < 0xFFFFDE0000000000uLL
        || v41 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-       || MiIsDecayPfn(v10 / 48, (__int64)((unsigned __int128)(v10 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+       || MiIsDecayPfn(v10 / 48)
        || (v13 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v35) == 9) )
     {
       v14 = 5;
@@ -203,7 +203,7 @@ __int64 __fastcall MiCombineWithExisting(__int64 a1, __int64 a2, __int64 a3, __i
     v34 = _InterlockedExchange64(v6, v23);
     if ( (unsigned __int64)v6 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v6 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      MiWritePteShadow((__int64)v6, v23);
+      MiWritePteShadow((__int64)v6);
     }
     if ( (v34 & 0x20) == 0 )
     {
@@ -256,6 +256,6 @@ LABEL_27:
     v46[1] = 32LL;
     EtwTraceKernelEvent((__int64)v46, 1u, 0x28000001u, 634, 0x11501B04u);
   }
-  ++**(_QWORD **)(v39 + 104);
+  ++*(_QWORD *)v39[13];
   return 0LL;
 }

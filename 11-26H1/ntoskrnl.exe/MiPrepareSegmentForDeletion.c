@@ -17,21 +17,20 @@ __int64 *__fastcall MiPrepareSegmentForDeletion(__int64 a1)
   __int64 *v3; // rbx
   LONG *v4; // rsi
   KIRQL v5; // al
-  __int64 v6; // rdx
-  KIRQL v7; // r15
-  __int64 **v8; // r14
-  __int64 *v9; // rcx
-  __int64 *v10; // rdi
-  __int64 *v12; // rdx
-  __int64 v13; // [rsp+20h] [rbp-38h] BYREF
-  int v14; // [rsp+28h] [rbp-30h]
-  __int64 v15; // [rsp+2Ch] [rbp-2Ch]
-  int v16; // [rsp+34h] [rbp-24h]
-  __int16 v17; // [rsp+38h] [rbp-20h] BYREF
-  char v18; // [rsp+3Ah] [rbp-1Eh]
-  char v19; // [rsp+3Bh] [rbp-1Dh]
-  int v20; // [rsp+3Ch] [rbp-1Ch]
-  _QWORD v21[3]; // [rsp+40h] [rbp-18h] BYREF
+  KIRQL v6; // r15
+  __int64 **v7; // r14
+  __int64 *v8; // rcx
+  __int64 *v9; // rdi
+  __int64 *v11; // rdx
+  __int64 v12; // [rsp+20h] [rbp-38h] BYREF
+  int v13; // [rsp+28h] [rbp-30h]
+  __int64 v14; // [rsp+2Ch] [rbp-2Ch]
+  int v15; // [rsp+34h] [rbp-24h]
+  __int16 v16; // [rsp+38h] [rbp-20h] BYREF
+  char v17; // [rsp+3Ah] [rbp-1Eh]
+  char v18; // [rsp+3Bh] [rbp-1Dh]
+  int v19; // [rsp+3Ch] [rbp-1Ch]
+  _QWORD v20[3]; // [rsp+40h] [rbp-18h] BYREF
 
   v1 = *(_DWORD *)(a1 + 56);
   if ( (v1 & 0x80u) == 0 || (v1 & 0x20) != 0 )
@@ -44,25 +43,20 @@ __int64 *__fastcall MiPrepareSegmentForDeletion(__int64 a1)
   }
   v4 = (LONG *)(a1 + 72);
   v5 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 72));
-  v7 = v5;
-  v15 = 0LL;
-  v16 = 0;
-  v19 = 0;
-  while ( 1 )
+  v6 = v5;
+  v14 = 0LL;
+  v15 = 0;
+  v18 = 0;
+  while ( *(_DWORD *)(a1 + 76) )
   {
-    LOBYTE(v6) = v5;
-    if ( !*(_DWORD *)(a1 + 76) )
-    {
-      break;
-    }
-    v14 = 8;
-    v21[1] = v21;
-    v21[0] = v21;
-    v13 = *(_QWORD *)(a1 + 80);
-    *(_QWORD *)(a1 + 80) = &v13;
-    v17 = 263;
-    v18 = 6;
-    v20 = 0;
+    v13 = 8;
+    v20[1] = v20;
+    v20[0] = v20;
+    v12 = *(_QWORD *)(a1 + 80);
+    *(_QWORD *)(a1 + 80) = &v12;
+    v16 = 263;
+    v17 = 6;
+    v19 = 0;
     if ( v5 == 17 )
     {
       ExReleaseSpinLockExclusiveFromDpcLevel(v4);
@@ -71,44 +65,44 @@ __int64 *__fastcall MiPrepareSegmentForDeletion(__int64 a1)
     {
       ExReleaseSpinLockExclusive(v4, v5);
     }
-    KeWaitForGate(&v17, 18LL);
+    KeWaitForGate(&v16, 18LL);
     v5 = ExAcquireSpinLockExclusive(v4);
   }
-  v8 = (__int64 **)(a1 + 80);
-  MiRemoveUnusedSegment(a1, v6);
-  v9 = *v8;
-  v10 = 0LL;
-  if ( *v8 )
+  v7 = (__int64 **)(a1 + 80);
+  MiRemoveUnusedSegment(a1);
+  v8 = *v7;
+  v9 = 0LL;
+  if ( *v7 )
   {
     do
     {
-      v12 = (__int64 *)*v9;
-      if ( (v9[1] & 1) != 0 )
+      v11 = (__int64 *)*v8;
+      if ( (v8[1] & 1) != 0 )
       {
-        *v9 = (__int64)v10;
-        v10 = v9;
-        *v8 = v12;
+        *v8 = (__int64)v9;
+        v9 = v8;
+        *v7 = v11;
       }
       else
       {
-        v8 = (__int64 **)v9;
+        v7 = (__int64 **)v8;
       }
-      v9 = v12;
+      v8 = v11;
     }
-    while ( v12 );
+    while ( v11 );
   }
   while ( v3 )
   {
-    MiIncrementSubsectionViewCount(v3, 512LL);
+    MiIncrementSubsectionViewCount(v3, 0);
     v3 = (__int64 *)v3[2];
   }
-  if ( v7 == 17 )
+  if ( v6 == 17 )
   {
     ExReleaseSpinLockExclusiveFromDpcLevel(v4);
   }
   else
   {
-    ExReleaseSpinLockExclusive(v4, v7);
+    ExReleaseSpinLockExclusive(v4, v6);
   }
-  return v10;
+  return v9;
 }

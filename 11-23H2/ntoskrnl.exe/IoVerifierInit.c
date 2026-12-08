@@ -8,12 +8,11 @@
  *     IoVerifierCheckForSettingsChange
  */
 
-void __fastcall IoVerifierInit(char a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall IoVerifierInit(char a1)
 {
   if ( (MmVerifierData & 0x10) != 0 )
   {
-    LOBYTE(a2) = 1;
-    IopUpdateFunctionPointers(1, a2, 0LL, a4);
+    IopUpdateFunctionPointers(1, 1, 0);
     IoVerifierCheckForSettingsChange(a1);
   }
 }

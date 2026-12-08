@@ -39,7 +39,7 @@ __int64 IopLoadCrashdumpDriver()
     return 0LL;
   }
   RtlInitUnicodeString(&DestinationString, L"\\SystemRoot\\System32\\Drivers\\crashdmp.sys");
-  result = MmLoadSystemImageEx(&DestinationString, 0LL, 0LL, 0LL, 2u, &v14, &BaseOfImage);
+  result = MmLoadSystemImageEx(&DestinationString, 0LL, 0LL, 0LL, 2, &v14, &BaseOfImage);
   if ( (_DWORD)result == -1073741554 || (int)result >= 0 )
   {
     v1 = RtlImageNtHeader(BaseOfImage);

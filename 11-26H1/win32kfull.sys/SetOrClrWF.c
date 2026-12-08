@@ -110,28 +110,26 @@ __int64 __fastcall SetOrClrWF(int a1, struct tagWND *a2, unsigned __int16 a3, in
   unsigned __int64 v9; // rdx
   __int64 result; // rax
   char v11; // r8
-  __int64 v12; // r8
-  __int64 v13; // r9
-  unsigned int *v14; // rax
-  unsigned int v15; // r12d
-  __int64 v16; // rdx
-  unsigned int v17; // ecx
-  int v18; // ebx
-  int v19; // r15d
-  int v20; // esi
-  __int64 v21; // rbp
-  void *v22; // rdi
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  int v25; // [rsp+20h] [rbp-68h] BYREF
-  __int16 v26; // [rsp+24h] [rbp-64h]
-  __int128 v27; // [rsp+26h] [rbp-62h]
-  __int128 v28; // [rsp+36h] [rbp-52h]
-  __int16 v29; // [rsp+46h] [rbp-42h]
-  int v30; // [rsp+48h] [rbp-40h]
-  __int64 v31; // [rsp+4Ch] [rbp-3Ch]
-  int v32; // [rsp+54h] [rbp-34h]
-  unsigned int v33; // [rsp+58h] [rbp-30h]
+  unsigned int *v12; // rax
+  unsigned int v13; // r12d
+  __int64 v14; // rdx
+  unsigned int v15; // ecx
+  int v16; // ebx
+  int v17; // r15d
+  int v18; // esi
+  __int64 v19; // rbp
+  void *v20; // rdi
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  int v23; // [rsp+20h] [rbp-68h] BYREF
+  __int16 v24; // [rsp+24h] [rbp-64h]
+  __int128 v25; // [rsp+26h] [rbp-62h]
+  __int128 v26; // [rsp+36h] [rbp-52h]
+  __int16 v27; // [rsp+46h] [rbp-42h]
+  int v28; // [rsp+48h] [rbp-40h]
+  __int64 v29; // [rsp+4Ch] [rbp-3Ch]
+  int v30; // [rsp+54h] [rbp-34h]
+  unsigned int v31; // [rsp+58h] [rbp-30h]
 
   v5 = 0;
   v6 = 0;
@@ -159,16 +157,16 @@ __int64 __fastcall SetOrClrWF(int a1, struct tagWND *a2, unsigned __int16 a3, in
     result = IsWindowDesktopComposed((__int64)a2);
     if ( (_DWORD)result )
     {
-      v14 = (unsigned int *)*((_QWORD *)a2 + 5);
-      v15 = v14[7];
-      v16 = v14[6];
-      v17 = v14[58];
-      v18 = v6 ^ v14[6];
-      result = v7 ^ v17;
-      v19 = v5 ^ v15;
-      if ( v5 == v15 )
+      v12 = (unsigned int *)*((_QWORD *)a2 + 5);
+      v13 = v12[7];
+      v14 = v12[6];
+      v15 = v12[58];
+      v16 = v6 ^ v12[6];
+      result = v7 ^ v15;
+      v17 = v5 ^ v13;
+      if ( v5 == v13 )
       {
-        if ( v18 )
+        if ( v16 )
         {
           goto LABEL_18;
         }
@@ -177,50 +175,50 @@ __int64 __fastcall SetOrClrWF(int a1, struct tagWND *a2, unsigned __int16 a3, in
           return result;
         }
       }
-      if ( (v19 & 0xB9CF0000) != 0 )
+      if ( (v17 & 0xB9CF0000) != 0 )
       {
-        v20 = -16;
+        v18 = -16;
         goto LABEL_14;
       }
 LABEL_18:
-      if ( (v18 & 0x4E27A9) != 0 )
+      if ( (v16 & 0x4E27A9) != 0 )
       {
-        v20 = -20;
-        v15 = v16;
+        v18 = -20;
+        v13 = v14;
       }
       else
       {
         if ( (result & 0x372C0) == 0 )
         {
 LABEL_16:
-          if ( (v19 & 0x1C40000) != 0 || (v18 & 0x200A0381) != 0 )
+          if ( (v17 & 0x1C40000) != 0 || (v16 & 0x200A0381) != 0 )
           {
-            return (__int64)WindowMargins::CheckForChanges(a2, 1LL, v12, v13);
+            return (__int64)WindowMargins::CheckForChanges(a2, 1LL);
           }
           return result;
         }
-        v20 = -268435456;
-        v15 = v17;
+        v18 = -268435456;
+        v13 = v15;
       }
 LABEL_14:
-      DirtyVisRgnTrackers(a2, v16);
-      v21 = *(_QWORD *)a2;
-      v22 = (void *)ReferenceDwmApiPort();
-      result = W32GetSessionState(v24, v23);
+      DirtyVisRgnTrackers(a2, v14);
+      v19 = *(_QWORD *)a2;
+      v20 = (void *)ReferenceDwmApiPort();
+      result = W32GetSessionState(v22, v21);
       _InterlockedIncrement64((volatile signed __int64 *)(*(_QWORD *)(result + 96) + 4648LL));
-      if ( v22 )
+      if ( v20 )
       {
-        v29 = 0;
-        v25 = 3932180;
-        v30 = 1073741846;
-        v26 = 0x8000;
-        v31 = v21;
-        v27 = 0LL;
-        v32 = v20;
-        v28 = 0LL;
-        v33 = v15;
-        LpcRequestPort((__int64)v22, (__int64)&v25);
-        result = ObfDereferenceObject(v22);
+        v27 = 0;
+        v23 = 3932180;
+        v28 = 1073741846;
+        v24 = 0x8000;
+        v29 = v19;
+        v25 = 0LL;
+        v30 = v18;
+        v26 = 0LL;
+        v31 = v13;
+        LpcRequestPort((__int64)v20, (__int64)&v23);
+        result = ObfDereferenceObject(v20);
       }
       goto LABEL_16;
     }

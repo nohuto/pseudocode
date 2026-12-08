@@ -23,7 +23,7 @@ char __fastcall PipAddDependentsToRebuildPowerRelationsQueue(__int64 a1)
   v3 = (__int64 *)*DependentList;
   while ( v3 != v2 )
   {
-    LOBYTE(DependentList) = PiEnumerateDependentListEntry((__int64)v3, (__int64)&v5, 0LL);
+    LOBYTE(DependentList) = PiEnumerateDependentListEntry((__int64)v3, (__int64)&v5);
     v3 = (__int64 *)*v3;
     if ( v5 )
     {

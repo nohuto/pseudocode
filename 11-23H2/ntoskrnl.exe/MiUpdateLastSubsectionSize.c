@@ -21,7 +21,7 @@ __int64 __fastcall MiUpdateLastSubsectionSize(__int64 a1, _QWORD *a2, unsigned i
   __int64 SubsectionHoldingCrossPartitionReferences; // rax
   __int16 v11; // dx
   __int64 v12; // r10
-  __int64 v13; // r9
+  __int16 v13; // r9
   __int64 v14; // rax
   __int64 result; // rax
   unsigned __int8 CurrentIrql; // al
@@ -115,13 +115,13 @@ LABEL_6:
     _InterlockedExchange64(
       (volatile __int64 *)(*(_QWORD *)v3 + 24LL),
       _InterlockedCompareExchange64((volatile signed __int64 *)(*(_QWORD *)v3 + 24LL), -1LL, -1LL) + (v5 << 12));
-    v13 = *(unsigned __int16 *)(v12 + 12);
+    v13 = *(_WORD *)(v12 + 12);
     v14 = *(unsigned int *)(v12 + 8);
     *(_DWORD *)(v12 + 8) = v5 + v14;
     *(_WORD *)(v12 + 12) = v13 ^ (v13 ^ ((v5 + (v14 | ((unsigned __int64)(v13 & 0x3FF) << 32))) >> 32)) & 0x3FF;
     if ( v7 == 2 )
     {
-      MiReturnCrossPartitionSectionCharges(*(_QWORD *)(qword_140C67488 + 8LL * (v3[30] & 0x3FF)), 1, v5, v13);
+      MiReturnCrossPartitionSectionCharges(*(_QWORD *)(qword_140C67488 + 8LL * (v3[30] & 0x3FF)), 1, v5);
     }
   }
   return 0LL;

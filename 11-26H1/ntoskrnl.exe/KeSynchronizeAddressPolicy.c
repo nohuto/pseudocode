@@ -27,7 +27,7 @@ void *__fastcall KeSynchronizeAddressPolicy(__int64 a1)
   __int64 v11; // rcx
   __int64 v12; // [rsp+30h] [rbp-D0h] BYREF
   __int128 v13; // [rsp+38h] [rbp-C8h]
-  int (*v14)(__int64, __int64, __int64, __int64); // [rsp+48h] [rbp-B8h]
+  int (*v14)(); // [rsp+48h] [rbp-B8h]
   struct _KAFFINITY_EX v15; // [rsp+50h] [rbp-B0h] BYREF
 
   result = memset_0(&v15.8, 0, sizeof(v15.8));
@@ -59,7 +59,7 @@ void *__fastcall KeSynchronizeAddressPolicy(__int64 a1)
     {
       v10 = i++;
     }
-    KiSynchronizeAddressPolicyTarget(0LL, 0LL, 0LL, 0LL);
+    KiSynchronizeAddressPolicyTarget();
     if ( v8 )
     {
       v12 = 1LL;

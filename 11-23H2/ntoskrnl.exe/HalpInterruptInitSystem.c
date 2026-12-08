@@ -89,7 +89,7 @@ __int64 __fastcall HalpInterruptInitSystem(__int64 a1, __int64 a2, __int64 a3, _
   if ( (int)result >= 0 )
   {
 LABEL_17:
-    if ( (unsigned int)HalpInterruptModel(a1, a2, a3, a4) == 1 )
+    if ( (unsigned int)HalpInterruptModel() == 1 )
     {
       HalpInterruptEnableNmi();
     }

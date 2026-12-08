@@ -40,8 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CExecuteVerbOnProp
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,IInitializeCommand,CWRLExecuteCommandBase>::CanCastTo(
                     (__int64)v4,
-                    v5,
-                    (__int64)a1);
+                    v5);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(CExecuteVerbOnProperty *))(*(_QWORD *)*a1 + 8LL))(*a1);

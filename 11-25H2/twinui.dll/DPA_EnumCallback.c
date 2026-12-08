@@ -76,13 +76,13 @@ void __stdcall DPA_EnumCallback(HDPA hdpa, PFNDAENUMCALLBACK pfnCB, void *pData)
             if ( *(void **)v9 != pData )
             {
               *(_QWORD *)v9 = pData;
-              operator|=((_DWORD *)(v9 + 36), 2LL);
+              operator|=((_DWORD *)(v9 + 36));
               operator|=((_DWORD *)(v9 + 40), 8);
             }
             if ( !EqualRect((const RECT *)&mi[20], (const RECT *)(v9 + 64)) )
             {
               *(_OWORD *)(v9 + 64) = *(_OWORD *)&mi[20];
-              operator|=((_DWORD *)(v9 + 36), 2LL);
+              operator|=((_DWORD *)(v9 + 36));
               operator|=((_DWORD *)(v9 + 40), 16);
             }
             SystemParametersInfoW(0xA3u, 1u, (PVOID)(v9 + 48), 0);

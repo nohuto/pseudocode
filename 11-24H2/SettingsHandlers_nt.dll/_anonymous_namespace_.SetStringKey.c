@@ -13,7 +13,7 @@
  *     ?Return_Win32@in1diag3@details@wil@@YAJPEAXIPEBDK@Z
  */
 
-__int64 __fastcall anonymous_namespace_::SetStringKey(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall anonymous_namespace_::SetStringKey(__int64 a1, __int64 a2, _QWORD *a3)
 {
   _QWORD *v3; // rax
   LPCWSTR v4; // rdx
@@ -22,7 +22,7 @@ __int64 __fastcall anonymous_namespace_::SetStringKey(__int64 a1, __int64 a2, __
   unsigned __int32 v7; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
-  v3 = std::wstring::c_str((_QWORD *)a3, a2, a3, (unsigned int)(2 * *(_DWORD *)(a3 + 16)));
+  v3 = std::wstring::c_str(a3);
   v7 = SHRegSetUSValueW(v6, v4, 1u, v3, cbData, 2u);
   if ( v7 )
   {

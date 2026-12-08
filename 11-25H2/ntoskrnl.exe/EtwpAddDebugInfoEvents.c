@@ -54,7 +54,7 @@ _UNKNOWN **__fastcall EtwpAddDebugInfoEvents(__int64 a1, __int64 a2, int a3, __i
   if ( !v11 )
   {
     v13 = (unsigned __int64 *)(a1 + 688);
-    result = (_UNKNOWN **)KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+    result = (_UNKNOWN **)KeAbPreAcquire(a1 + 688, 0LL);
     v14 = result;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v13, 0LL) )
     {

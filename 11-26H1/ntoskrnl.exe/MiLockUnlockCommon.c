@@ -57,7 +57,7 @@ __int64 __fastcall MiLockUnlockCommon(
   }
   result = ObpReferenceObjectByHandleWithTag(
              BugCheckParameter1,
-             8u,
+             8,
              (__int64)PsProcessType,
              PreviousMode,
              'mVmM',

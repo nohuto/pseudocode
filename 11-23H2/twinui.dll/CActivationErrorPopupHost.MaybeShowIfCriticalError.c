@@ -68,7 +68,7 @@ __int64 __fastcall CActivationErrorPopupHost::MaybeShowIfCriticalError(
         v8 = -2147217662;
       }
     }
-    else if ( *((_DWORD *)a6 + 24) == 2 && !IsPCRefreshAvailable((__int64)a6) )
+    else if ( *((_DWORD *)a6 + 24) == 2 && !IsPCRefreshAvailable() )
     {
       v8 = -2147217661;
     }

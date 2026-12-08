@@ -12,8 +12,6 @@
 char __fastcall KiUpdateLocalReadyQueueStatisticsOnInsertion(__int64 a1, __int64 a2)
 {
   __int64 v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // rcx
   char result; // al
 
   if ( ++*(_DWORD *)(a1 + 34420) == 1 && !*(_QWORD *)(a1 + 33840) )
@@ -24,7 +22,7 @@ char __fastcall KiUpdateLocalReadyQueueStatisticsOnInsertion(__int64 a1, __int64
   *(_DWORD *)(a2 + 1784) = v4;
   *(_QWORD *)(a1 + 34424) += v4;
   KiUpdateSoftParkElectionStatisticsOnInsertion(*(_QWORD *)(a1 + 36424), a2);
-  result = KeIsForceParkingEnabled(v6, v5);
+  result = KeIsForceParkingEnabled();
   if ( result && (*(_BYTE *)(a1 + 35) & 0x20) != 0 )
   {
     result = KiIsThreadExemptFromForcePark(a2);

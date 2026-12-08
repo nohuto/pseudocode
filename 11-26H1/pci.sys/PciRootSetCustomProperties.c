@@ -71,7 +71,7 @@ __int64 __fastcall PciRootSetCustomProperties(__int64 a1)
   *((_OWORD *)v2 + 5) = v16;
   *((_OWORD *)v2 + 6) = v17;
   *((_QWORD *)v2 + 14) = v18;
-  PciRootAssembleCustomProperties(a1, (__int64)v22, 0LL);
+  PciRootAssembleCustomProperties(a1, (__int64)v22);
   Data = (int *)&v23;
   v20 = 19LL;
   do

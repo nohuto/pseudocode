@@ -106,7 +106,7 @@ LABEL_8:
   *a5 = 176;
   if ( v9 )
   {
-    PsDereferencePartition(*((_QWORD *)v10 + 23), 1867541837LL);
+    PsDereferencePartition(*((_QWORD *)v10 + 23));
   }
   return 0LL;
 }

@@ -18,11 +18,10 @@ void __fastcall KiControlProtectionFaultDispatchTrap(__int64 a1, __int64 a2, __i
   __int64 v5; // rbp
   int v6; // eax
   __int64 v7; // rdx
-  __int64 v8; // rdx
   struct _KTHREAD *CurrentThread; // rcx
-  struct _KTHREAD *v10; // rcx
+  struct _KTHREAD *v9; // rcx
   unsigned __int16 BpbUserSpecCtrl; // ax
-  unsigned __int8 v14; // cf
+  unsigned __int8 v13; // cf
 
   *(_BYTE *)(v5 - 85) = 1;
   if ( (KiTrapFeatures & 8) != 0
@@ -48,15 +47,15 @@ void __fastcall KiControlProtectionFaultDispatchTrap(__int64 a1, __int64 a2, __i
     if ( (*(_BYTE *)(v5 + 240) & 1) != 0 )
     {
       __readmsr(0x6A7u);
-      v8 = 3LL;
+      v7 = 3LL;
     }
     else
     {
-      v8 = 2LL;
+      v7 = 2LL;
     }
     ((void (__fastcall *)(__int64, __int64, _QWORD, __int64))KiFastFailDispatch)(
       3221226505LL,
-      v8,
+      v7,
       *(_QWORD *)(v5 + 232),
       57LL);
     goto LABEL_17;
@@ -112,16 +111,16 @@ LABEL_19:
     while ( (CurrentThread->Header.Reserved1 & 0x80u) != 0 && (unsigned int)KiSynchronizeUserIsolationDomainEntry() );
     if ( (KeGetPcr()->Prcb.PrcbPad12a[2] & 2) != 0 )
     {
-      KiUpdateStibpPairing(0LL, v7);
+      KiUpdateStibpPairing(0LL);
     }
     if ( (KeGetCurrentThread()->Header.LockNV & 0x8000000) != 0 )
     {
       ((void (*)(void))KiRestoreSetContextState)();
     }
-    v10 = KeGetCurrentThread();
-    if ( (v10->Header.Size & 1) != 0 )
+    v9 = KeGetCurrentThread();
+    if ( (v9->Header.Size & 1) != 0 )
     {
-      KiCopyCounters((__int64)v10);
+      KiCopyCounters((__int64)v9);
     }
     if ( *(_WORD *)(v5 + 128) )
     {
@@ -147,13 +146,13 @@ LABEL_19:
       __writegsword(0x926u, BpbUserSpecCtrl);
       __writemsr(0x48u, BpbUserSpecCtrl);
     }
-    v14 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
-    if ( v14 )
+    v13 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
+    if ( v13 )
     {
       __writemsr(0x49u, 1uLL);
     }
-    v14 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
-    if ( v14 )
+    v13 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
+    if ( v13 )
     {
       sub_140752C04();
       sub_140752AF6();

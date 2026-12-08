@@ -9,30 +9,25 @@
 
 _OWORD *__fastcall CoordMap::GetAllHollowRects<detail::vector_facade<D2D_RECT_F,detail::buffer_impl<D2D_RECT_F,1,1,detail::liberal_expansion_policy>>>(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  __int128 *v4; // rdi
-  __int128 *v5; // rbx
-  detail::liberal_expansion_policy *v6; // rcx
+  __int128 *v3; // rdi
+  __int128 *v4; // rbx
+  detail::liberal_expansion_policy *v5; // rcx
   _OWORD *result; // rax
-  __int128 v8; // xmm0
+  __int128 v7; // xmm0
 
-  detail::vector_facade<D2D_RECT_F,detail::buffer_impl<D2D_RECT_F,1,1,detail::liberal_expansion_policy>>::clear(
-    a2,
-    (__int64)a2,
-    a3,
-    (__int64)a2);
-  v4 = *(__int128 **)(a1 + 376);
-  v5 = *(__int128 **)(a1 + 368);
+  detail::vector_facade<D2D_RECT_F,detail::buffer_impl<D2D_RECT_F,1,1,detail::liberal_expansion_policy>>::clear(a2);
+  v3 = *(__int128 **)(a1 + 376);
+  v4 = *(__int128 **)(a1 + 368);
   result = (_OWORD *)detail::vector_facade<D2D_RECT_F,detail::buffer_impl<D2D_RECT_F,4,1,detail::liberal_expansion_policy>>::reserve_region(
-                       v6,
-                       (__int64)(*((_QWORD *)v6 + 1) - *(_QWORD *)v6) >> 4,
-                       v4 - v5);
-  while ( v5 != v4 )
+                       v5,
+                       (__int64)(*((_QWORD *)v5 + 1) - *(_QWORD *)v5) >> 4,
+                       v3 - v4);
+  while ( v4 != v3 )
   {
-    v8 = *v5++;
-    *result++ = v8;
+    v7 = *v4++;
+    *result++ = v7;
   }
   return result;
 }

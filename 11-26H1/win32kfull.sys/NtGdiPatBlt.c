@@ -21,7 +21,7 @@
  *     MicrosoftTelemetryAssertTriggeredNoArgsKM
  */
 
-__int64 __fastcall NtGdiPatBlt(Gre::Base *a1, int a2, unsigned int a3, int a4, LONG a5, int a6)
+__int64 __fastcall NtGdiPatBlt(Gre::Base *a1, int a2, int a3, int a4, LONG a5, int a6)
 {
   unsigned int locked; // edi
   __int64 v11; // r8
@@ -33,10 +33,10 @@ __int64 __fastcall NtGdiPatBlt(Gre::Base *a1, int a2, unsigned int a3, int a4, L
   int v17; // edx
   DC *v18; // rsi
   int v19; // r8d
-  signed int v20; // r9d
+  int v20; // r9d
   int v21; // eax
   int v22; // eax
-  signed int v23; // r10d
+  int v23; // r10d
   DC *v24; // rcx
   int v25; // eax
   DC *v26; // rcx
@@ -55,9 +55,9 @@ __int64 __fastcall NtGdiPatBlt(Gre::Base *a1, int a2, unsigned int a3, int a4, L
   _QWORD v40[8]; // [rsp+F0h] [rbp-10h] BYREF
   _BYTE v41[96]; // [rsp+130h] [rbp+30h] BYREF
   int v42; // [rsp+190h] [rbp+90h] BYREF
-  unsigned int v43; // [rsp+194h] [rbp+94h]
+  int v43; // [rsp+194h] [rbp+94h]
   int v44; // [rsp+198h] [rbp+98h]
-  signed int v45; // [rsp+19Ch] [rbp+9Ch]
+  int v45; // [rsp+19Ch] [rbp+9Ch]
 
   locked = 0;
   v34 = Gre::Base::Globals(a1);
@@ -134,7 +134,7 @@ __int64 __fastcall NtGdiPatBlt(Gre::Base *a1, int a2, unsigned int a3, int a4, L
         v44 = a2 + a4;
         v45 = a3 + a5;
         if ( (*(_BYTE *)(v39 + 32) & 0x43) == 0x43
-          || (v21 = bCvtPts1(v39, (__int64)&v42, 2LL, a3), v17 = v44, v20 = v43, v19 = v42, v21) )
+          || (v21 = bCvtPts1(v39, (__int64)&v42, 2LL), v17 = v44, v20 = v43, v19 = v42, v21) )
         {
           if ( (*(_DWORD *)(*((_QWORD *)v18 + 122) + 108LL) & 1) != 0 )
           {

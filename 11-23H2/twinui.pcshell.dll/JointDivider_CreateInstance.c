@@ -69,8 +69,7 @@ LABEL_10:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ITabletModeChrome>::CanCastTo(
                   (__int64)(v15 + 6),
-                  &GUID_2c36ae3a_298c_4659_b51a_0859453e8d8f,
-                  (__int64)a3);
+                  &GUID_2c36ae3a_298c_4659_b51a_0859453e8d8f);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);

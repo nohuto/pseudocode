@@ -24,8 +24,7 @@ __int64 __fastcall CTSimpleArray<Microsoft::Windows::FileExplorer::Banners::Bann
     || (v4 = CTSimpleArray<Microsoft::Windows::FileExplorer::Banners::BannerMetaData,4294967294,CTPolicyCoTaskMem<Microsoft::Windows::FileExplorer::Banners::BannerMetaData>,CSimpleArrayStandardCompareHelper<Microsoft::Windows::FileExplorer::Banners::BannerMetaData>,CSimpleArrayStandardMergeHelper<Microsoft::Windows::FileExplorer::Banners::BannerMetaData>>::_EnsureCapacity(
                a1,
                v5 + 1,
-               a3,
-               0LL),
+               a3),
         v4 >= 0) )
   {
     ++a1[1];

@@ -87,7 +87,7 @@ LABEL_7:
 LABEL_12:
   if ( (v15 & 0xC40000) != 0 || (v13 & 0x200A0381) != 0 )
   {
-    WindowMargins::CheckForChanges(a1, 1LL);
+    WindowMargins::CheckForChanges(a1, 1);
   }
 LABEL_15:
   if ( a1 == *(struct tagWND **)(*(_QWORD *)(gptiCurrent + 440LL) + 128LL)

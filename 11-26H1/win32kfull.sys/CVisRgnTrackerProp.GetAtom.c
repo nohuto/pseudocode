@@ -6,7 +6,7 @@
  *     <none>
  */
 
-__int64 __fastcall CVisRgnTrackerProp::GetAtom(CVisRgnTrackerProp *this, int a2, __int64 a3)
+__int64 __fastcall CVisRgnTrackerProp::GetAtom(CVisRgnTrackerProp *this, __int64 a2)
 {
-  return *(unsigned __int16 *)(W32GetUserSessionState((_DWORD)this, a2, a3) + 43432);
+  return *(unsigned __int16 *)(W32GetUserSessionState(this, a2) + 43432);
 }

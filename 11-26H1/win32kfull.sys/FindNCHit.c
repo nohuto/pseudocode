@@ -18,7 +18,7 @@ __int64 __fastcall FindNCHit(__int64 a1, int a2)
   __int64 v2; // r9
   int v4; // r13d
   unsigned int v5; // r15d
-  int WindowDpiLastNotify; // r15d
+  unsigned int WindowDpiLastNotify; // r15d
   int v7; // r14d
   _DWORD *v8; // rcx
   int y; // r8d
@@ -48,9 +48,9 @@ __int64 __fastcall FindNCHit(__int64 a1, int a2)
   int v34; // ebx
   int v35; // eax
   int v36; // r12d
-  __int64 v37; // rdx
-  __int64 v38; // r8
-  char *v39; // rax
+  int v37; // r8d
+  char *v38; // rax
+  char v39; // dl
   int v40; // esi
   int v41; // esi
   char v42; // cl
@@ -246,45 +246,45 @@ LABEL_26:
           v24 = 23;
         }
         v36 = DpiDependentMetric + v20;
-        v38 = (unsigned int)GetDpiDependentMetric(v24, WindowDpiLastNotify);
+        v37 = GetDpiDependentMetric(v24, WindowDpiLastNotify);
         if ( pt.y >= v36 && (*(_BYTE *)(*(_QWORD *)(v21 + 40) + 16LL) & 1) != 0 )
         {
           return 5LL;
         }
         if ( v7 >= left && v7 < v19 && pt.y < v36 )
         {
-          v39 = *(char **)(v21 + 40);
-          LOBYTE(v37) = v39[30];
-          if ( (v37 & 8) != 0 )
+          v38 = *(char **)(v21 + 40);
+          v39 = v38[30];
+          if ( (v39 & 8) != 0 )
           {
-            if ( v7 >= (int)v38 + left )
+            if ( v7 >= v37 + left )
             {
-              v40 = v19 - v38;
+              v40 = v19 - v37;
               if ( v7 >= v40 )
               {
                 return 20LL;
               }
-              if ( v39[24] >= 0 )
+              if ( v38[24] >= 0 )
               {
-                if ( (v37 & 3) != 0 )
+                if ( (v39 & 3) != 0 )
                 {
-                  v41 = v40 - v38;
+                  v41 = v40 - v37;
                   if ( v7 >= v41 )
                   {
                     return 9LL;
                   }
-                  if ( v7 >= v41 - (int)v38 )
+                  if ( v7 >= v41 - v37 )
                   {
                     return 8;
                   }
                 }
-                else if ( (v39[25] & 4) != 0 && v7 >= v40 - (int)v38 )
+                else if ( (v38[25] & 4) != 0 && v7 >= v40 - v37 )
                 {
                   return 21;
                 }
               }
             }
-            else if ( (unsigned int)HasCaptionIcon(v21, v37, v38, 8LL) )
+            else if ( (unsigned int)HasCaptionIcon(v21) )
             {
               return 3LL;
             }

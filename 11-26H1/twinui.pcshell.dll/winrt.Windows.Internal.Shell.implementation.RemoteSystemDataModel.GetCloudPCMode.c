@@ -19,19 +19,14 @@
 
 __int64 winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode(void)
 {
-  __int64 v0; // rdx
-  unsigned int v1; // ebx
-  __int64 v2; // r8
-  _QWORD *v4; // [rsp+30h] [rbp+8h] BYREF
+  unsigned int v0; // ebx
+  _QWORD *v2; // [rsp+30h] [rbp+8h] BYREF
 
-  v1 = *(_DWORD *)(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v4)
+  v0 = *(_DWORD *)(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v2)
                  + 44LL);
-  if ( v4 )
+  if ( v2 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v4,
-      v0,
-      v2);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v2);
   }
-  return v1;
+  return v0;
 }

@@ -19,128 +19,118 @@ float __fastcall CEndpointVolumeStateManager::GetEndpointVolumeOverridePolicyVol
   _RTL_CRITICAL_SECTION *v2; // r14
   __int64 v5; // rdi
   unsigned __int64 v6; // r8
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  bool v9; // al
-  __int64 v10; // r9
-  char *v11; // rbp
-  bool v12; // r11
-  __int64 v13; // rsi
-  __int64 v14; // rdx
+  bool v7; // al
+  __int64 v8; // r9
+  char *v9; // rbp
+  bool v10; // r11
+  __int64 v11; // rsi
+  __int64 v12; // rdx
   unsigned __int64 i; // rcx
-  __int64 v16; // rax
-  _QWORD *v17; // rcx
+  __int64 v14; // rax
+  _QWORD *v15; // rcx
+  __int64 v16; // r9
+  __int64 v17; // rdx
   __int64 v18; // r9
-  bool j; // al
-  __int64 v20; // rdx
-  __int64 v21; // r9
-  __int64 v22; // r10
-  char *v23; // r8
-  __int64 v24; // rdx
-  signed __int64 v25; // r8
-  __int64 v26; // r8
-  __int64 v27; // rbx
-  float v28; // xmm6_4
-  __int128 v30; // [rsp+20h] [rbp-88h] BYREF
-  __int64 v31; // [rsp+30h] [rbp-78h]
-  __int64 v32; // [rsp+38h] [rbp-70h]
-  _QWORD v33[4]; // [rsp+40h] [rbp-68h] BYREF
+  __int64 v19; // r10
+  char *v20; // r8
+  __int64 v21; // rdx
+  signed __int64 v22; // r8
+  __int64 v23; // rbx
+  float v24; // xmm6_4
+  __int128 v26; // [rsp+20h] [rbp-88h] BYREF
+  __int64 v27; // [rsp+30h] [rbp-78h]
+  __int64 v28; // [rsp+38h] [rbp-70h]
+  _QWORD v29[4]; // [rsp+40h] [rbp-68h] BYREF
 
   v2 = (_RTL_CRITICAL_SECTION *)((char *)this + 16);
   EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 16));
   v5 = 0LL;
-  v30 = 0LL;
-  v31 = 0LL;
+  v26 = 0LL;
+  v27 = 0LL;
   v6 = -1LL;
-  v32 = 0LL;
+  v28 = 0LL;
   do
   {
     ++v6;
   }
   while ( a2[v6] );
-  std::wstring::_Construct<1,unsigned short const *>(&v30, a2, v6);
-  v9 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v30, v7, v8, &v30);
-  v11 = (char *)v30;
-  v12 = v9;
-  if ( v9 )
+  std::wstring::_Construct<1,unsigned short const *>(&v26, a2, v6);
+  v7 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)&v26);
+  v9 = (char *)v26;
+  v10 = v7;
+  if ( v7 )
   {
-    v10 = v30;
+    v8 = v26;
   }
-  v13 = v31;
-  v14 = 0xCBF29CE484222325uLL;
-  for ( i = 0LL; i < 2 * v31; v14 = 0x100000001B3LL * (v16 ^ v14) )
+  v11 = v27;
+  v12 = 0xCBF29CE484222325uLL;
+  for ( i = 0LL; i < 2 * v27; v12 = 0x100000001B3LL * (v14 ^ v12) )
   {
-    v16 = *(unsigned __int8 *)(i + v10);
+    v14 = *(unsigned __int8 *)(i + v8);
     ++i;
   }
-  v17 = (_QWORD *)*((_QWORD *)this + 10);
-  v18 = v17[2 * (v14 & *((_QWORD *)this + 13)) + 1];
-  if ( v18 != *((_QWORD *)this + 8) )
+  v15 = (_QWORD *)*((_QWORD *)this + 10);
+  v16 = v15[2 * (v12 & *((_QWORD *)this + 13)) + 1];
+  if ( v16 != *((_QWORD *)this + 8) )
   {
-    for ( j = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v18 + 16, *(_QWORD *)(v18 + 32));
-          ;
-          j = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(
-                *(_QWORD *)(v21 + 8) + 16LL,
-                *(_QWORD *)(*(_QWORD *)(v21 + 8) + 32LL)) )
+    while ( 1 )
     {
-      if ( j )
+      if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v16 + 16) )
       {
-        v17 = (_QWORD *)*v17;
+        v15 = (_QWORD *)*v15;
       }
-      v23 = (char *)&v30;
-      if ( v12 )
+      v20 = (char *)&v26;
+      if ( v10 )
       {
-        v23 = v11;
+        v20 = v9;
       }
-      if ( v13 == v20 )
+      if ( v11 == v17 )
       {
         break;
       }
-LABEL_18:
-      if ( v21 == v22 )
+LABEL_17:
+      if ( v18 == v19 )
       {
-        goto LABEL_21;
+        goto LABEL_20;
       }
+      v16 = *(_QWORD *)(v18 + 8);
     }
-    v24 = v13;
-    v25 = v23 - (char *)v17;
-    while ( v24 )
+    v21 = v11;
+    v22 = v20 - (char *)v15;
+    while ( v21 )
     {
-      if ( *(_WORD *)((char *)v17 + v25) != *(_WORD *)v17 )
+      if ( *(_WORD *)((char *)v15 + v22) != *(_WORD *)v15 )
       {
-        goto LABEL_18;
+        goto LABEL_17;
       }
-      --v24;
-      v17 = (_QWORD *)((char *)v17 + 2);
+      --v21;
+      v15 = (_QWORD *)((char *)v15 + 2);
     }
-    v5 = v21;
+    v5 = v18;
   }
-LABEL_21:
-  if ( v12 )
+LABEL_20:
+  if ( v10 )
   {
-    std::wstring::_Deallocate_for_capacity((__int64)v17, v11, v32);
+    std::wstring::_Deallocate_for_capacity((__int64)v15, v9, v28);
   }
   if ( v5 )
   {
-    std::wstring::wstring(v33, a2);
-    v27 = std::unordered_map<std::wstring,std::unique_ptr<CEndpointVolumeState>>::at(
-            (_QWORD *)this + 7,
-            (__int64)v33,
-            v26);
-    std::wstring::~wstring((__int64)v33);
-    if ( *(_BYTE *)(*(_QWORD *)v27 + 8LL) )
+    std::wstring::wstring(v29, a2);
+    v23 = std::unordered_map<std::wstring,std::unique_ptr<CEndpointVolumeState>>::at((_QWORD *)this + 7, (__int64)v29);
+    std::wstring::~wstring((__int64)v29);
+    if ( *(_BYTE *)(*(_QWORD *)v23 + 8LL) )
     {
-      v28 = 0.0;
+      v24 = 0.0;
     }
     else
     {
-      v28 = *(float *)(*(_QWORD *)v27 + 4LL);
+      v24 = *(float *)(*(_QWORD *)v23 + 4LL);
     }
     if ( v2 )
     {
       LeaveCriticalSection(v2);
     }
-    return v28;
+    return v24;
   }
   else
   {

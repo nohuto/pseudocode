@@ -28,9 +28,9 @@ __int64 __fastcall CSecurityZoneChecker::_CheckSecurityZonesStepTwo(
   CSecurityZoneChecker *v16; // r11
   int pnButton; // [rsp+40h] [rbp-18h] BYREF
 
-  if ( Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(a4, a2, a3, a5) )
+  if ( Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(a4) )
   {
-    if ( !Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(v9, 0LL) )
+    if ( !Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_IsEmpty(v9) )
     {
       if ( (v13 & 4) == 0 )
       {

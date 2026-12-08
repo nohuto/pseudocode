@@ -70,7 +70,7 @@ void VfInitBootDriversLoaded()
     if ( (int)VfAvlInitializeTreeEx(
                 &ViTargetDriversAvl,
                 0LL,
-                72LL,
+                72,
                 (void (__cdecl *)(_RTL_AVL_TABLE *, PVOID))ViTargetDelayFreeAvlNode) < 0 )
     {
       _InterlockedExchange(&ViTargetAllocationFailures, 1);

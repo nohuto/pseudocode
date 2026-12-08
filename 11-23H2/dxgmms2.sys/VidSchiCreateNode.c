@@ -52,15 +52,7 @@ _QWORD *__fastcall VidSchiCreateNode(__int64 a1, unsigned int a2, unsigned int a
   if ( v8 < 0x2D00 )
   {
     WdLogSingleEntry0(1LL);
-    DxgkLogInternalTriageEvent(
-      v9,
-      0x40000LL,
-      v10,
-      (__int64)L"Multiply overflow in node structure size. returning NULL",
-      3010LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v9, 0x40000LL, v10);
     return 0LL;
   }
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, v8, '1aiV');

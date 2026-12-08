@@ -8,14 +8,13 @@
 
 CAnimationTriggerProxy *__fastcall CAnimationTriggerProxy::CAnimationTriggerProxy(
         CAnimationTriggerProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CAnimationTriggerProxy *v3; // rcx
+  CAnimationTriggerProxy *v2; // rcx
   CAnimationTriggerProxy *result; // rax
 
-  CResourceProxy::CResourceProxy(this, (__int64)a2, a3, 1LL);
-  result = v3;
-  *(_QWORD *)v3 = &CTransform3dGroupProxy::`vftable';
+  CResourceProxy::CResourceProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CTransform3dGroupProxy::`vftable';
   return result;
 }

@@ -392,10 +392,7 @@ LABEL_27:
             __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>((__int64)v55);
             v56 = ((__int64 (__fastcall *)(struct IUnknown *, __int64))(*v54)->lpVtbl[4].QueryInterface)(*v54, *v22);
             __abi_ThrowIfFailed(v56);
-            v57 = VirtualDesktopSwitcherController::Make(
-                    ((unsigned __int64)this + 8) & -(__int64)(this != 0LL),
-                    *v22,
-                    (__int64)this + 8);
+            v57 = VirtualDesktopSwitcherController::Make(((unsigned __int64)this + 8) & -(__int64)(this != 0LL), *v22);
             *(_QWORD *)&v81 = v57;
             __abi_winrt_ptr_assign((_QWORD *)this + 20, v57);
             __abi_winrt_ptrto_delegate_dtor<WindowsInternal::ComposableShell::Experiences::Switcher::ItemContextMenuInvokedHandler>(v57);

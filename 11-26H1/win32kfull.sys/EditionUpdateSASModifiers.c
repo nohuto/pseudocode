@@ -8,33 +8,27 @@
  *     IsRemoteConnection
  */
 
-void __fastcall EditionUpdateSASModifiers(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall EditionUpdateSASModifiers(__int64 a1, __int64 a2, __int16 a3, int a4)
 {
-  int v4; // esi
-  __int16 v5; // di
   char v6; // bp
   int v7; // ebx
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
+  __int64 v8; // rdx
+  __int64 v9; // rcx
   __int64 UserSessionState; // rax
-  struct tagTHREADINFO *v12; // rbx
-  int v13; // edx
-  int v14; // ecx
-  __int64 v15; // r8
+  struct tagTHREADINFO *v11; // rbx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
 
-  v4 = a4;
-  v5 = a3;
   v6 = a2;
   if ( !(_DWORD)a1
-    || IsRemoteConnection(a1, a2, a3, a4)
-    && (v12 = PtiCurrent(), v12 == *(struct tagTHREADINFO **)(W32GetUserSessionState(v14, v13, v15) + 19840)) )
+    || IsRemoteConnection(a1, a2)
+    && (v11 = PtiCurrent(), v11 == *(struct tagTHREADINFO **)(W32GetUserSessionState(v13, v12) + 19840)) )
   {
-    if ( (v5 & 0x200) == 0 )
+    if ( (a3 & 0x200) == 0 )
     {
       v7 = VKTOMODIFIERS(v6);
-      UserSessionState = W32GetUserSessionState(v9, v8, v10);
-      if ( v4 )
+      UserSessionState = W32GetUserSessionState(v9, v8);
+      if ( a4 )
       {
         *(_DWORD *)(UserSessionState + 15020) &= ~v7;
       }

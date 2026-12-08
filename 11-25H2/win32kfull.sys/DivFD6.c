@@ -79,7 +79,7 @@ __int64 __fastcall DivFD6(int a1, int a2)
       {
         v8 = v6;
       }
-      result = U64DivU32RoundUp((v5 >> 28) | (16 * v8), 16 * v5, v2, v5 >> 28);
+      result = U64DivU32RoundUp((v5 >> 28) | (16 * v8), 16 * v5, v2);
       if ( v3 )
       {
         return (unsigned int)-(int)result;

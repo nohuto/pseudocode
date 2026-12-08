@@ -32,9 +32,9 @@ __int64 __fastcall Ipv6GetAllRouterInformation(__int64 *a1)
   KSPIN_LOCK v17; // r8
   unsigned int v18; // ecx
   int v19; // eax
-  KSPIN_LOCK *v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // r10
+  __int64 v20; // r10
+  KSPIN_LOCK *v21; // r8
+  __int64 v22; // r9
   KSPIN_LOCK v23; // r13
   int v24; // eax
   unsigned int v25; // eax
@@ -132,27 +132,24 @@ __int64 __fastcall Ipv6GetAllRouterInformation(__int64 *a1)
       {
         *(_OWORD *)&v4[10 * (unsigned __int16)*v4 + 4] = *(_OWORD *)(v17 + 72);
         v18 = *(_DWORD *)(v17 + 16);
-        if ( v18 == -1 )
-        {
-          v19 = IppTicksToSeconds(0xFFFFFFFF);
-        }
-        else
+        if ( v18 != -1 )
         {
           v25 = v6 - *(_DWORD *)(v17 + 20);
           if ( v25 < v18 )
           {
-            v19 = IppTicksToSeconds(v18 - v25);
+            v18 -= v25;
           }
           else
           {
-            v19 = IppTicksToSeconds(0);
+            v18 = 0;
           }
         }
-        *(_DWORD *)(v22 + 4) = v19;
+        v19 = IppTicksToSeconds(v18);
+        *(_DWORD *)(v20 + 4) = v19;
         ++*v4;
-        v17 = *v20;
+        v17 = *v21;
       }
-      while ( v17 != v21 );
+      while ( v17 != v22 );
     }
     v23 = v14[43];
     if ( (KSPIN_LOCK *)v23 != v14 + 43 )

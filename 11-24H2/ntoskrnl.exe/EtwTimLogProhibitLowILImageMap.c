@@ -26,7 +26,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   const wchar_t *v11; // rcx
   int v12; // eax
   __int16 v13; // cx
-  unsigned int v14; // eax
+  int v14; // eax
   int v15; // eax
   int v16; // r9d
   __int16 v17; // r10
@@ -124,7 +124,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   v59 = v12;
   v60 = 0;
   v14 = EtwpTiFillProcessIdentity(v61, a2, &v32);
-  v15 = EtwpTiFillThreadIdentity((__int64)(&UserData + v14 + 4), (__int64)KeGetCurrentThread(), v14 + 4, v14);
+  v15 = EtwpTiFillThreadIdentity((__int64)(&UserData + (unsigned int)(v14 + 4)), (__int64)KeGetCurrentThread());
   v19 = v15 + v18;
   v20 = v15;
   if ( a3 && *a3 )
@@ -155,7 +155,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   {
     v25 = &MITIGATION_ENFORCE_PROHIBIT_LOWIL_IMAGE_MAP;
   }
-  if ( (unsigned int)Feature_ThreatintDeadlockFix__private_IsEnabledDeviceUsageNoInline(v23, v23) )
+  if ( (unsigned int)Feature_ThreatintDeadlockFix__private_IsEnabledDeviceUsageNoInline() )
   {
     EtwWriteEx(EtwSecurityMitigationsRegHandle, v25, 0LL, 1u, 0LL, 0LL, UserDataCount, &UserData);
   }

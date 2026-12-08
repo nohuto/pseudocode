@@ -8,7 +8,7 @@
  *     WPP_SF_q
  */
 
-__int64 __fastcall RaUnitUnresponsiveAttributeMgmt(__int64 a1, __int64 a2)
+__int64 __fastcall RaUnitUnresponsiveAttributeMgmt(__int64 a1, int a2)
 {
   unsigned int v2; // r8d
   _BYTE *v3; // rax
@@ -51,16 +51,16 @@ LABEL_21:
       }
     }
   }
-  if ( (_DWORD)a2 == 1 )
+  if ( a2 == 1 )
   {
-    return (unsigned int)RaUnitSetUnresponsiveAttribute(a1, a2, 3221225485LL);
+    return (unsigned int)RaUnitSetUnresponsiveAttribute(a1);
   }
   else
   {
-    if ( (_DWORD)a2 )
+    if ( a2 )
     {
       return v2;
     }
-    return (unsigned int)RaUnitClearUnresponsiveAttribute(a1, a2, 3221225485LL);
+    return (unsigned int)RaUnitClearUnresponsiveAttribute(a1);
   }
 }

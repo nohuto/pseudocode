@@ -10,9 +10,8 @@
  *     ValidateParentDepth
  */
 
-__int64 __fastcall ValidateNewParent(_QWORD *a1, _QWORD *a2, __int64 a3)
+__int64 __fastcall ValidateNewParent(_QWORD *a1, _QWORD *a2, int a3)
 {
-  int v3; // esi
   int v6; // ecx
   int v8; // eax
   _QWORD *i; // rax
@@ -20,14 +19,11 @@ __int64 __fastcall ValidateNewParent(_QWORD *a1, _QWORD *a2, __int64 a3)
   __int64 v11; // rcx
   __int64 v12; // rdx
 
-  v3 = a3;
-  if ( *(char *)(a1[5] + 19LL) < 0
-    || *(char *)(a2[5] + 19LL) < 0
-    || !(unsigned int)ValidateParentDepth(a1, (__int64)a2, a3) )
+  if ( *(char *)(a1[5] + 19LL) < 0 || *(char *)(a2[5] + 19LL) < 0 || !(unsigned int)ValidateParentDepth(a1, (__int64)a2) )
   {
     goto LABEL_2;
   }
-  if ( !v3 && !(unsigned int)ProtectedContentAccessCheck((__int64)a1) )
+  if ( !a3 && !(unsigned int)ProtectedContentAccessCheck((__int64)a1) )
   {
     v6 = 5;
     goto LABEL_3;

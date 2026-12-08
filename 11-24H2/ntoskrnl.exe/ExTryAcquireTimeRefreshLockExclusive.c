@@ -17,7 +17,7 @@ char ExTryAcquireTimeRefreshLockExclusive()
   CurrentThread = KeGetCurrentThread();
   v1 = 1;
   --CurrentThread->KernelApcDisable;
-  v2 = KeAbPreAcquire((__int64)&ExpTimeRefreshLock, 0LL, 1LL);
+  v2 = KeAbPreAcquire((__int64)&ExpTimeRefreshLock, 0LL);
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpTimeRefreshLock, 0LL) )
   {
     if ( v2 )

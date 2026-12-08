@@ -27,261 +27,227 @@ __int64 xxxRemoteDisconnect()
 {
   unsigned int v0; // edi
   struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v1; // r14
-  int v2; // edx
-  int v3; // ecx
-  __int64 v4; // r8
-  __int16 v5; // r13
-  __int64 v6; // rcx
-  __int64 v7; // r8
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int16 v4; // r13
+  __int64 v5; // rcx
   Gre::Base *RemoteContext; // r12
-  char v9; // bl
-  char v10; // si
-  __int64 v11; // rbx
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  int v16; // edx
-  int v17; // ecx
-  __int64 v18; // r8
-  int v19; // edx
-  int v20; // ecx
-  __int64 v21; // r8
-  int v22; // edx
-  int v23; // ecx
-  __int64 v24; // r8
-  int v25; // edx
-  int v26; // ecx
-  __int64 v27; // r8
-  __int64 v28; // rax
-  int v29; // edx
-  int v30; // ecx
-  __int64 v31; // r8
-  __int64 v32; // rax
-  int v33; // edx
-  int v34; // ecx
-  __int64 v35; // r8
-  int v36; // edx
-  int v37; // ecx
-  __int64 v38; // r8
-  __int64 v39; // rcx
-  int v40; // edx
-  int v41; // ecx
-  __int64 v42; // r8
-  int v43; // edx
-  int v44; // ecx
-  __int64 v45; // r8
-  int v46; // edx
-  __int64 v47; // rcx
-  __int64 v48; // r8
-  int v49; // edx
-  int v50; // ecx
-  int v51; // esi
-  __int64 v52; // r8
-  int v53; // edx
-  __int64 v54; // r8
-  int v56; // edx
-  int v57; // ecx
-  __int64 v58; // r8
-  int v59; // edx
-  int v60; // ecx
-  __int64 v61; // r8
-  unsigned __int8 v62; // r15
-  Gre::Base *v63; // rcx
-  int v64; // edx
-  int v65; // ecx
-  __int64 v66; // r8
-  unsigned __int16 v67; // bx
-  int v68; // edx
-  int v69; // ecx
-  __int64 v70; // r8
-  __int64 v71; // rax
-  int v72; // edx
-  int v73; // ecx
-  __int64 v74; // r8
-  int v75; // edx
-  int v76; // ecx
-  __int64 v77; // r8
-  int v78; // edx
-  int v79; // ecx
-  __int64 v80; // r8
-  int v81; // edx
-  int v82; // ecx
-  __int64 v83; // r8
-  int v84; // edx
-  int v85; // ecx
-  __int64 v86; // r8
-  __int64 v87; // rdx
-  __int64 v88; // rcx
-  __int64 v89; // r8
-  __int64 v90; // r9
-  int v91; // edx
-  int v92; // ecx
-  __int64 v93; // r8
-  int **v94; // rcx
-  int v95; // ebx
-  int v96; // edx
-  __int64 v97; // r8
-  int v98; // edx
-  int v99; // ecx
-  __int64 v100; // r8
-  int v101; // edx
-  int v102; // ecx
-  __int64 v103; // r8
+  char v7; // bl
+  char v8; // si
+  __int64 v9; // rbx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  __int64 v13; // r9
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rdx
+  __int64 v21; // rcx
+  __int64 v22; // rax
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // rax
+  __int64 v26; // rdx
+  __int64 v27; // rcx
+  __int64 v28; // rdx
+  __int64 v29; // rcx
+  __int64 v30; // rcx
+  __int64 v31; // rdx
+  __int64 v32; // rcx
+  __int64 v33; // rdx
+  __int64 v34; // rcx
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  __int64 v37; // rdx
+  __int64 v38; // rcx
+  int v39; // esi
+  __int64 v40; // rdx
+  __int64 v42; // rdx
+  __int64 v43; // rcx
+  __int64 v44; // rdx
+  __int64 v45; // rcx
+  unsigned __int8 v46; // r15
+  Gre::Base *v47; // rcx
+  __int64 v48; // rdx
+  __int64 v49; // rcx
+  unsigned __int16 v50; // bx
+  __int64 v51; // rdx
+  __int64 v52; // rcx
+  __int64 v53; // rax
+  __int64 v54; // rdx
+  __int64 v55; // rcx
+  __int64 v56; // rdx
+  __int64 v57; // rcx
+  __int64 v58; // rdx
+  __int64 v59; // rcx
+  __int64 v60; // rdx
+  __int64 v61; // rcx
+  __int64 v62; // rdx
+  __int64 v63; // rcx
+  __int64 v64; // rdx
+  __int64 v65; // rcx
+  __int64 v66; // rdx
+  __int64 v67; // rcx
+  int **v68; // rcx
+  int v69; // ebx
+  __int64 v70; // rdx
+  __int64 v71; // rdx
+  __int64 v72; // rcx
+  __int64 v73; // rdx
+  __int64 v74; // rcx
   __int64 UserSessionState; // rax
-  int v105; // edx
-  int v106; // ecx
-  __int64 v107; // r8
-  __int64 v108; // rax
-  __int64 v109; // rax
-  __int64 v110; // rdx
-  __int64 v111; // r8
-  __int64 v112; // r9
-  __int64 v113; // rax
-  __int64 v114; // rdx
-  __int64 v115; // r8
-  __int64 v116; // r9
-  _BYTE v117[4]; // [rsp+40h] [rbp-40h] BYREF
-  int v118; // [rsp+44h] [rbp-3Ch]
-  _BYTE v119[8]; // [rsp+48h] [rbp-38h] BYREF
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v120; // [rsp+50h] [rbp-30h] BYREF
+  __int64 v76; // rdx
+  __int64 v77; // rcx
+  __int64 v78; // rax
+  __int64 v79; // rax
+  __int64 v80; // rdx
+  __int64 v81; // rax
+  __int64 v82; // rdx
+  _BYTE v83[4]; // [rsp+40h] [rbp-40h] BYREF
+  int v84; // [rsp+44h] [rbp-3Ch]
+  _BYTE v85[8]; // [rsp+48h] [rbp-38h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v86; // [rsp+50h] [rbp-30h] BYREF
   LARGE_INTEGER Timeout; // [rsp+58h] [rbp-28h] BYREF
   GUID ActivityId; // [rsp+60h] [rbp-20h] BYREF
 
   v0 = 0;
-  v119[0] = 0;
+  v85[0] = 0;
   ActivityId = 0LL;
   EtwActivityIdControl(3u, &ActivityId);
-  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 21LL, 0LL, (__int64)&v120, (__int64)v119);
-  v1 = v120;
+  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 21LL, 0LL, (__int64)&v86, (__int64)v85);
+  v1 = v86;
   Timeout.QuadPart = 0LL;
-  v5 = *(_WORD *)(W32GetUserSessionState(v3, v2, v4) + 70120);
+  v4 = *(_WORD *)(W32GetUserSessionState(v3, v2) + 70120);
   RemoteContext = (Gre::Base *)GreGetRemoteContext();
-  v118 = 0;
+  v84 = 0;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-    || (v6 = WPP_GLOBAL_Control->Flags[0], (v6 & 4) == 0)
-    || (v9 = 1, WPP_GLOBAL_Control->Level < 4u) )
+    || (v5 = WPP_GLOBAL_Control->Flags[0], (v5 & 4) == 0)
+    || (v7 = 1, WPP_GLOBAL_Control->Level < 4u) )
   {
-    v9 = 0;
+    v7 = 0;
   }
-  v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v8 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(v6, (_DWORD)WPP_GLOBAL_Control, v7);
+    UserSessionState = W32GetUserSessionState(v5, WPP_GLOBAL_Control);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v9,
-      v10,
+      v7,
+      v8,
       *(void **)(UserSessionState + 70528),
       4u,
       3u,
       0xFu,
       &WPP_13d1fcac5d203d6162b3cead8c2d98be_Traceguids);
   }
-  v11 = *(_QWORD *)(W32GetUserGdiSessionState(v6) + 40);
-  if ( PsGetCurrentProcess(v13, v12, v14, v15) == v11 )
+  v9 = *(_QWORD *)(W32GetUserGdiSessionState(v5) + 40);
+  if ( PsGetCurrentProcess(v11, v10, v12, v13) == v9 )
   {
-    if ( *(_DWORD *)(W32GetUserSessionState(v17, v16, v18) + 70124) )
+    if ( *(_DWORD *)(W32GetUserSessionState(v15, v14) + 70124) )
     {
-      if ( *(_DWORD *)(W32GetUserSessionState(v20, v19, v21) + 19860) )
+      if ( *(_DWORD *)(W32GetUserSessionState(v17, v16) + 19860) )
       {
-        if ( *(_WORD *)(W32GetUserSessionState(v23, v22, v24) + 70120) && !(unsigned int)UserIsWddmConnectedSession() )
+        if ( *(_WORD *)(W32GetUserSessionState(v19, v18) + 70120) && !(unsigned int)UserIsWddmConnectedSession() )
         {
           GreDxgkPreSessionDisconnected(0LL);
           GreDxgkSessionDisconnected(0);
         }
-        v28 = W32GetUserSessionState(v26, v25, v27);
-        *(_DWORD *)(v28 + 70304) |= 0x10u;
-        v32 = W32GetUserSessionState(v30, v29, v31);
-        memset_0((void *)(v32 + 65248), 0, 0x40uLL);
-        if ( !*(_DWORD *)(W32GetUserSessionState(v34, v33, v35) + 70220) )
+        v22 = W32GetUserSessionState(v21, v20);
+        *(_DWORD *)(v22 + 70304) |= 0x10u;
+        v25 = W32GetUserSessionState(v24, v23);
+        memset_0((void *)(v25 + 65248), 0, 0x40uLL);
+        if ( !*(_DWORD *)(W32GetUserSessionState(v27, v26) + 70220) )
         {
-          if ( !*(_WORD *)(W32GetUserSessionState(v37, v36, v38) + 70120)
-            && !*(_DWORD *)(W32GetUserGdiSessionState(v39) + 28) )
+          if ( !*(_WORD *)(W32GetUserSessionState(v29, v28) + 70120)
+            && !*(_DWORD *)(W32GetUserGdiSessionState(v30) + 28) )
           {
-            v118 = 1;
-            PowerOnGdi((__int64)v1, 1, 4LL);
+            v84 = 1;
+            PowerOnGdi((__int64)v1, 1LL, 4u);
           }
           SetConsoleSwitchInProgress(1LL);
-          if ( !*(_QWORD *)(W32GetUserSessionState(v41, v40, v42) + 64112) )
+          if ( !*(_QWORD *)(W32GetUserSessionState(v32, v31) + 64112) )
           {
             Timeout.QuadPart = -3000000000LL;
-            LeaveEnterCrit::LeaveEnterCrit((LeaveEnterCrit *)v117);
-            v108 = W32GetUserSessionState(v106, v105, v107);
-            KeWaitForSingleObject(*(PVOID *)(v108 + 63936), WrUserRequest, 0, 0, &Timeout);
-            LeaveEnterCrit::~LeaveEnterCrit((LeaveEnterCrit *)v117);
+            LeaveEnterCrit::LeaveEnterCrit((LeaveEnterCrit *)v83);
+            v78 = W32GetUserSessionState(v77, v76);
+            KeWaitForSingleObject(*(PVOID *)(v78 + 63936), WrUserRequest, 0, 0, &Timeout);
+            LeaveEnterCrit::~LeaveEnterCrit((LeaveEnterCrit *)v83);
           }
-          if ( *(_QWORD *)(W32GetUserSessionState(v44, v43, v45) + 64112) )
+          if ( *(_QWORD *)(W32GetUserSessionState(v34, v33) + 64112) )
           {
-            v51 = xxxRemoteStopScreenUpdates(v47, v46, v48);
-            if ( v51 < 0 )
+            v39 = xxxRemoteStopScreenUpdates(v36, v35);
+            if ( v39 < 0 )
             {
               goto LABEL_15;
             }
-            if ( *(_DWORD *)(W32GetUserSessionState(v50, v49, v52) + 70272) )
+            if ( *(_DWORD *)(W32GetUserSessionState(v38, v37) + 70272) )
             {
-              v109 = W32GetUserSessionState(v57, v56, v58);
-              RemoteRedrawScreen((void **)(v109 + 20320), v110, v111, v112);
+              v79 = W32GetUserSessionState(v43, v42);
+              RemoteRedrawScreen((void **)(v79 + 20320), v80);
             }
             if ( !(unsigned int)UserIsWddmConnectedSession() )
             {
               GreDrvDisconnect(RemoteContext);
               goto LABEL_34;
             }
-            v62 = *(_WORD *)(W32GetUserSessionState(v60, v59, v61) + 70120) == 0;
-            LOBYTE(v63) = v62;
-            GreDxgkPreSessionDisconnected(v63);
-            v67 = *(_WORD *)(W32GetUserSessionState(v65, v64, v66) + 70120);
-            v71 = W32GetUserSessionState(v69, v68, v70);
-            v51 = xxxRemoteSetDisconnectDisplayMode(*(struct tagDESKTOP **)(v71 + 20312), v67, v1);
-            GreDxgkSessionDisconnected(v62);
-            if ( v51 >= 0 )
+            v46 = *(_WORD *)(W32GetUserSessionState(v45, v44) + 70120) == 0;
+            LOBYTE(v47) = v46;
+            GreDxgkPreSessionDisconnected(v47);
+            v50 = *(_WORD *)(W32GetUserSessionState(v49, v48) + 70120);
+            v53 = W32GetUserSessionState(v52, v51);
+            v39 = xxxRemoteSetDisconnectDisplayMode(*(struct tagDESKTOP **)(v53 + 20312), v50, v1);
+            GreDxgkSessionDisconnected(v46);
+            if ( v39 >= 0 )
             {
-              DrvCloseGraphicsDevices(v62);
+              DrvCloseGraphicsDevices(v46);
 LABEL_34:
-              *(_WORD *)(W32GetUserSessionState(v76, v75, v77) + 70416) = v5;
-              if ( !*(_WORD *)(W32GetUserSessionState(v79, v78, v80) + 70416) )
+              *(_WORD *)(W32GetUserSessionState(v57, v56) + 70416) = v4;
+              if ( !*(_WORD *)(W32GetUserSessionState(v59, v58) + 70416) )
               {
-                UnregisterDeviceClassNotifications(v82, v81, v83);
-                RemoveInputDevices(v102, v101, v103);
+                UnregisterDeviceClassNotifications(v61, v60);
+                RemoveInputDevices(v74, v73);
               }
               OPMDestroyAllProtectedOutputs();
               SetConnectedState(0LL, 0LL);
-              AutoRotationUpdateRegistry(v85, v84, v86);
+              AutoRotationUpdateRegistry(v63, v62);
               CitSessionConnectChange(0LL, 0LL);
-              if ( !v5 )
+              if ( !v4 )
               {
                 DrvSetGraphicsDevices((__int64)L"TSDDD");
               }
-              if ( IsRemoteConnection(v88, v87, v89, v90) )
+              if ( IsRemoteConnection(v65, v64) )
               {
-                v94 = *(int ***)(W32GetUserSessionState(v92, v91, v93) + 58104);
-                v95 = **v94;
-                *(_DWORD *)(W32GetUserSessionState((_DWORD)v94, v96, v97) + 70116) = v95;
-                W32GetUserSessionState(v99, v98, v100);
+                v68 = *(int ***)(W32GetUserSessionState(v67, v66) + 58104);
+                v69 = **v68;
+                *(_DWORD *)(W32GetUserSessionState(v68, v70) + 70116) = v69;
+                W32GetUserSessionState(v72, v71);
               }
               CleanupRemoteHandles((__int64)RemoteContext);
               goto LABEL_15;
             }
-            v113 = W32GetUserSessionState(v73, v72, v74);
-            RemoteRedrawScreen((void **)(v113 + 20320), v114, v115, v116);
+            v81 = W32GetUserSessionState(v55, v54);
+            RemoteRedrawScreen((void **)(v81 + 20320), v82);
           }
           else
           {
-            v51 = -1073741823;
+            v39 = -1073741823;
           }
 LABEL_15:
           SetConsoleSwitchInProgress(0LL);
-          if ( v51 < 0 && v118 == 1 )
+          if ( v39 < 0 && v84 == 1 )
           {
-            PowerOffGdi((__int64)v1, v53, v54);
+            PowerOffGdi((__int64)v1, v40);
           }
           DispBrokerAsyncSessionStateChanged((__int64)v1);
-          if ( v119[0] )
+          if ( v85[0] )
           {
-            DisplayScenarioContextDissociate((__int64)&v120);
+            DisplayScenarioContextDissociate((__int64)&v86);
           }
-          return (unsigned int)v51;
+          return (unsigned int)v39;
         }
         v0 = -1073741267;
       }
@@ -290,12 +256,12 @@ LABEL_15:
         v0 = -1073741823;
       }
     }
-    CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v119);
+    CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v85);
     return v0;
   }
-  if ( v119[0] )
+  if ( v85[0] )
   {
-    DisplayScenarioContextDissociate((__int64)&v120);
+    DisplayScenarioContextDissociate((__int64)&v86);
   }
   return 3221225506LL;
 }

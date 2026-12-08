@@ -33,7 +33,7 @@ volatile void *__fastcall fnHkINLPKBDLLHOOKSTRUCT(int a1, __int64 a2, __int128 *
   v15 = *((_QWORD *)a3 + 2);
   v12 = a4;
   v13 = a5;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(45LL);
   v5 = KeUserModeCallback(45LL, (__int64)v10, 56LL, (__int64)Source, (__int64)&v7);
   EtwTraceEndCallback(45LL);

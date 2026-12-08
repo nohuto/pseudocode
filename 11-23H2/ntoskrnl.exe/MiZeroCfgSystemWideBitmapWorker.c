@@ -218,7 +218,7 @@ LABEL_50:
         {
           KeZeroSinglePage(v45);
         }
-        MiUnmapPageInHyperSpaceWorker(v46, 0x11u, 0x80000000LL);
+        MiUnmapPageInHyperSpaceWorker(v46, 0x11u);
         v49 = MiCaptureDirtyBitToPfn(v23);
         _InterlockedAnd64((volatile signed __int64 *)(v23 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         if ( !v49 )
@@ -287,7 +287,7 @@ LABEL_46:
           *(_QWORD *)v16 = v41;
           if ( v42 )
           {
-            MiWritePteShadow(v16, v41);
+            MiWritePteShadow(v16);
             goto LABEL_29;
           }
         }
@@ -344,7 +344,7 @@ LABEL_55:
             v54 = (void *)v51;
           }
           memset(v54, 0, v53);
-          MiUnmapPageInHyperSpaceWorker(v52, 0x11u, 0x80000000LL);
+          MiUnmapPageInHyperSpaceWorker(v52, 0x11u);
           if ( dword_140C67F0C == 1 )
           {
             v60 = v26 & 0x1F;
@@ -461,7 +461,7 @@ LABEL_23:
         *(_QWORD *)v16 = v31;
         if ( v36 )
         {
-          MiWritePteShadow(v16, v31);
+          MiWritePteShadow(v16);
         }
         MiLockNestedPageAtDpcInline(v33);
         MiDecrementShareCount(v33);

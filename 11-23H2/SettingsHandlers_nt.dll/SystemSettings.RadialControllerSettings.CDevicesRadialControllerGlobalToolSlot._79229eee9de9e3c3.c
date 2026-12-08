@@ -20,35 +20,31 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::CDevicesRadialContr
   SystemSettings::RadialControllerSettings::RadialControllerSingleton *Instance; // rax
   int GlobalConfig; // eax
   unsigned int v9; // esi
-  __int64 v11; // r8
-  int v12; // edx
+  int v11; // edx
   int GlobalActionOnList; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  struct Windows::Data::Input::RadialControllerActions *v15; // [rsp+30h] [rbp+8h] BYREF
+  struct Windows::Data::Input::RadialControllerActions *v14; // [rsp+30h] [rbp+8h] BYREF
 
-  v15 = 0LL;
+  v14 = 0LL;
   v6 = a2;
   Instance = SystemSettings::RadialControllerSettings::RadialControllerSingleton::GetInstance();
   GlobalConfig = SystemSettings::RadialControllerSettings::RadialControllerSingleton::GetGlobalConfig(
                    Instance,
-                   (unsigned int ***)&v15);
+                   (unsigned int ***)&v14);
   v9 = GlobalConfig;
   if ( GlobalConfig >= 0 )
   {
-    v11 = *(_QWORD *)v15;
-    if ( (unsigned __int64)((__int64)(*((_QWORD *)v15 + 1) - *(_QWORD *)v15) >> 2) < 6
-      || (v12 = *(_DWORD *)(v11 + 4 * v6), v12 == -1)
+    if ( (unsigned __int64)((__int64)(*((_QWORD *)v14 + 1) - *(_QWORD *)v14) >> 2) < 6
+      || (v11 = *(_DWORD *)(*(_QWORD *)v14 + 4 * v6), v11 == -1)
       || (GlobalActionOnList = SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::FindGlobalActionOnList(
                                  a3,
-                                 v12,
                                  v11),
           *a4 = GlobalActionOnList,
           GlobalActionOnList == -1) )
     {
       *a4 = SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::FindGlobalActionOnList(
               a3,
-              -1,
-              v11);
+              -1);
     }
     return 0LL;
   }

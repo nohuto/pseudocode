@@ -26,7 +26,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   PVOID v12; // rdi
   __int16 v13; // ax
   int v14; // ecx
-  unsigned int v15; // eax
+  int v15; // eax
   int v16; // eax
   int v17; // r9d
   int v18; // edx
@@ -127,11 +127,7 @@ void __fastcall EtwTimLogProhibitLowILImageMap(int a1, __int64 a2, unsigned __in
   v27 = v13;
   v58 = 0;
   v15 = EtwpTiFillProcessIdentity(v59, v30, (unsigned __int64 *)&v31);
-  v16 = EtwpTiFillThreadIdentity(
-          (_QWORD *)&UserData + 2 * v15 + 8,
-          (__int64)KeGetCurrentThread(),
-          16LL * (v15 + 4),
-          v15);
+  v16 = EtwpTiFillThreadIdentity(&UserData.Ptr + 2 * (unsigned int)(v15 + 4), (__int64)KeGetCurrentThread());
   v18 = v16 + v17;
   v19 = v16 + v17 + 4;
   if ( a3 && *a3 )

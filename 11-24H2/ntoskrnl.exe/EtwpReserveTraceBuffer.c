@@ -339,7 +339,7 @@ LABEL_19:
                   }
                   else
                   {
-                    EtwpCompressionDpc(0LL, (unsigned int *)a1, 0LL, 0LL);
+                    EtwpCompressionDpc(0LL, (unsigned int *)a1);
                   }
                 }
               }

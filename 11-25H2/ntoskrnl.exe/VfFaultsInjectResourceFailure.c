@@ -33,7 +33,6 @@ __int64 __fastcall VfFaultsInjectResourceFailure(int a1)
 {
   ULONG v3; // edi
   unsigned int v4; // esi
-  __int64 v5; // rdx
 
   if ( !ViFaultsInitialized )
   {
@@ -68,6 +67,6 @@ __int64 __fastcall VfFaultsInjectResourceFailure(int a1)
   {
     ++dword_140FFFF98;
   }
-  ViFaultsInjectionNotification(a1 != 0 ? 3 : 1, v5);
+  ViFaultsInjectionNotification(a1 != 0 ? 3 : 1);
   return 1LL;
 }

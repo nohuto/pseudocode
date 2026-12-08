@@ -423,7 +423,7 @@ LABEL_28:
 LABEL_34:
   if ( v5 )
   {
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
   }
   v21 = v30;
   if ( (_BYTE)v30 != 15 )

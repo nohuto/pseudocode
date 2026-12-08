@@ -21,131 +21,126 @@ __int64 __fastcall SystemSettings::DataModel::CLunarCalendarLanguageSetting::Get
         struct IInspectable **a2)
 {
   struct IInspectable *v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // rbx
-  int v8; // ebx
-  unsigned __int64 v9; // r9
-  __int64 v10; // rdx
-  unsigned __int64 v11; // rdi
-  const unsigned __int16 **v12; // rsi
-  SystemSettings::DataModel::CLunarCalendarLanguageSetting *v13; // rcx
-  int v14; // eax
-  HSTRING v15; // rbx
-  int v16; // r14d
-  __int64 v17; // rdx
-  int v18; // eax
+  __int64 v5; // rbx
+  int v6; // ebx
+  unsigned __int64 v7; // r9
+  __int64 v8; // rdx
+  unsigned __int64 v9; // rdi
+  const unsigned __int16 **v10; // rsi
+  SystemSettings::DataModel::CLunarCalendarLanguageSetting *v11; // rcx
+  int v12; // eax
+  HSTRING v13; // rbx
+  int v14; // r14d
+  __int64 v15; // rdx
+  int v16; // eax
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+28h]
-  struct IInspectable *v21; // [rsp+58h] [rbp+38h] BYREF
-  __int64 v22; // [rsp+60h] [rbp+40h] BYREF
+  struct IInspectable *v19; // [rsp+58h] [rbp+38h] BYREF
+  __int64 v20; // [rsp+60h] [rbp+40h] BYREF
   HSTRING string; // [rsp+68h] [rbp+48h] BYREF
 
   *a2 = 0LL;
-  v22 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-  v22 = 0LL;
+  v20 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+  v20 = 0LL;
   v4 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-  v21 = v4;
-  v7 = 0LL;
+  v19 = v4;
+  v5 = 0LL;
   if ( v4 )
   {
-    v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-           (__int64)v4,
-           v5,
-           v6);
-    v21 = 0LL;
+    v5 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v4);
+    v19 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v21);
-  if ( v7 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v19);
+  if ( v5 )
   {
-    v22 = v7;
-    v8 = 0;
+    v20 = v5;
+    v6 = 0;
   }
   else
   {
-    v8 = -2147024882;
+    v6 = -2147024882;
   }
-  if ( v8 >= 0 )
+  if ( v6 >= 0 )
   {
-    v11 = 1LL;
-    v12 = (const unsigned __int16 **)((char *)this + 224);
-    while ( v11 < 4 )
+    v9 = 1LL;
+    v10 = (const unsigned __int16 **)((char *)this + 224);
+    while ( v9 < 4 )
     {
-      v21 = 0LL;
+      v19 = 0LL;
       WindowsDeleteString(0LL);
       string = 0LL;
-      v14 = SystemSettings::DataModel::CLunarCalendarLanguageSetting::_ConvertLunarCalendarLanguageTypeStringToResourceStringId(
-              v13,
-              *v12,
+      v12 = SystemSettings::DataModel::CLunarCalendarLanguageSetting::_ConvertLunarCalendarLanguageTypeStringToResourceStringId(
+              v11,
+              *v10,
               &string);
-      v8 = v14;
-      if ( v14 < 0 )
+      v6 = v12;
+      if ( v12 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           601LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\datetime\\datetime.cpp",
-          (const char *)(unsigned int)v14);
+          (const char *)(unsigned int)v12);
         WindowsDeleteString(string);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
         goto LABEL_22;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
-      v15 = string;
-      v16 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v21);
-      if ( v16 < 0 )
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+      v13 = string;
+      v14 = SystemSettings::DataModel::PropValueHelper::CreateString(string, &v19);
+      if ( v14 < 0 )
       {
-        v17 = 602LL;
+        v15 = 602LL;
         goto LABEL_16;
       }
-      v16 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-              v22,
+      v14 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+              v20,
               0,
-              (__int64)v21,
+              (__int64)v19,
               1);
-      if ( v16 < 0 )
+      if ( v14 < 0 )
       {
-        v17 = 603LL;
+        v15 = 603LL;
 LABEL_16:
         wil::details::in1diag3::Return_Hr(
           retaddr,
-          v17,
+          v15,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\datetime\\datetime.cpp",
-          (const char *)(unsigned int)v16);
-        WindowsDeleteString(v15);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
-        v8 = v16;
+          (const char *)(unsigned int)v14);
+        WindowsDeleteString(v13);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+        v6 = v14;
         goto LABEL_22;
       }
-      WindowsDeleteString(v15);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v21);
-      ++v11;
-      ++v12;
+      WindowsDeleteString(v13);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+      ++v9;
+      ++v10;
     }
-    v18 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-            v22,
+    v16 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
+            v20,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
             a2);
-    v8 = v18;
-    if ( v18 >= 0 )
+    v6 = v16;
+    if ( v16 >= 0 )
     {
-      v8 = 0;
+      v6 = 0;
       goto LABEL_22;
     }
-    v9 = (unsigned int)v18;
-    v10 = 606LL;
+    v7 = (unsigned int)v16;
+    v8 = 606LL;
   }
   else
   {
-    v9 = (unsigned int)v8;
-    v10 = 594LL;
+    v7 = (unsigned int)v6;
+    v8 = 594LL;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v10,
+    v8,
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\datetime\\datetime.cpp",
-    (const char *)v9);
+    (const char *)v7);
 LABEL_22:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v22);
-  return (unsigned int)v8;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+  return (unsigned int)v6;
 }

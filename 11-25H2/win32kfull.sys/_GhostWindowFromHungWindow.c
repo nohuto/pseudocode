@@ -28,48 +28,44 @@ struct tagWND *__fastcall _GhostWindowFromHungWindow(const struct tagWND *a1)
   __int64 v10; // rdx
   __int64 v11; // rdx
   __int64 v12; // rcx
-  __int64 v13; // rdx
+  __int64 v13; // rax
   __int64 v14; // rcx
-  __int64 v15; // rax
-  __int64 v16; // rcx
-  int v17; // edi
-  tagObjLock **v18; // rbx
-  __int64 v19; // rdx
-  __int64 v20; // rcx
+  int v15; // edi
+  tagObjLock **v16; // rbx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
   __int64 Prop; // rdi
-  __int64 v22; // rax
-  __int64 v23; // rbx
-  __int64 v24; // rcx
-  __int64 v25; // r14
+  __int64 v20; // rax
+  __int64 v21; // rbx
+  __int64 v22; // rcx
+  __int64 v23; // r14
+  __int64 v24; // rdx
+  __int64 v25; // rax
   __int64 v26; // rdx
-  __int64 v27; // rax
-  __int64 v28; // rdx
+  __int64 v27; // rcx
+  __int64 v28; // rax
   __int64 v29; // rcx
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // rax
-  __int64 v33; // rcx
-  int v34; // edi
-  tagObjLock **v35; // rbx
-  __int64 v37; // rsi
-  __int64 v38; // rdx
-  __int64 v39; // rcx
-  __int64 v40; // rdx
-  __int64 v41; // rcx
-  __int64 v42; // rbx
-  __int64 v43; // rdx
-  __int64 v44; // rcx
-  __int64 v45; // rbx
-  __int64 v46; // rcx
-  __int64 *v47; // r14
-  __int128 v48; // [rsp+30h] [rbp-19h] BYREF
-  char v49; // [rsp+40h] [rbp-9h]
-  char v50; // [rsp+48h] [rbp-1h]
-  __int64 v51; // [rsp+50h] [rbp+7h]
-  char v52; // [rsp+58h] [rbp+Fh]
-  __int128 v53; // [rsp+60h] [rbp+17h] BYREF
-  char v54; // [rsp+70h] [rbp+27h]
-  char v55; // [rsp+78h] [rbp+2Fh]
+  int v30; // edi
+  tagObjLock **v31; // rbx
+  __int64 v33; // rsi
+  __int64 v34; // rdx
+  __int64 v35; // rcx
+  __int64 v36; // rdx
+  __int64 v37; // rcx
+  __int64 v38; // rbx
+  __int64 v39; // rdx
+  __int64 v40; // rcx
+  __int64 v41; // rbx
+  __int64 v42; // rcx
+  __int64 *v43; // r14
+  __int128 v44; // [rsp+30h] [rbp-19h] BYREF
+  char v45; // [rsp+40h] [rbp-9h]
+  char v46; // [rsp+48h] [rbp-1h]
+  __int64 v47; // [rsp+50h] [rbp+7h]
+  char v48; // [rsp+58h] [rbp+Fh]
+  __int128 v49; // [rsp+60h] [rbp+17h] BYREF
+  char v50; // [rsp+70h] [rbp+27h]
+  char v51; // [rsp+78h] [rbp+2Fh]
 
   v2 = *(__int16 **)(*((_QWORD *)a1 + 17) + 8LL);
   v3 = *v2;
@@ -82,43 +78,43 @@ struct tagWND *__fastcall _GhostWindowFromHungWindow(const struct tagWND *a1)
   v7 = *((_QWORD *)a1 + 18);
   v8 = *(_QWORD *)(UserSessionState + 21056);
   v9 = *(unsigned __int16 *)(v8 + 900);
-  v49 = 0;
+  v45 = 0;
   W32GetUserSessionState(v8, v10);
-  v48 = 0LL;
-  v50 = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v12, v11) == 1 )
+  v44 = 0LL;
+  v46 = 0;
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
   {
-    v50 = 1;
-    v15 = W32GetUserSessionState(v14, v13);
-    v16 = 0LL;
-    if ( v7 != v15 + 43656 )
+    v46 = 1;
+    v13 = W32GetUserSessionState(v12, v11);
+    v14 = 0LL;
+    if ( v7 != v13 + 43656 )
     {
-      v16 = v7;
+      v14 = v7;
     }
-    *(_QWORD *)&v48 = v16;
-    v17 = 0;
-    v18 = (tagObjLock **)&v48;
+    *(_QWORD *)&v44 = v14;
+    v15 = 0;
+    v16 = (tagObjLock **)&v44;
     do
     {
-      if ( *v18 )
+      if ( *v16 )
       {
-        tagObjLock::LockExclusive(*v18);
+        tagObjLock::LockExclusive(*v16);
       }
-      ++v17;
-      ++v18;
+      ++v15;
+      ++v16;
     }
-    while ( !v17 );
-    v49 = 1;
+    while ( !v15 );
+    v45 = 1;
   }
   Prop = RealGetProp(*((_QWORD *)a1 + 18), v9, 1LL);
-  if ( v49 && v50 )
+  if ( v45 && v46 )
   {
-    v20 = v48;
-    if ( (_QWORD)v48 )
+    v18 = v44;
+    if ( (_QWORD)v44 )
     {
-      tagObjLock::UnLockExclusive((tagObjLock *)v48);
+      tagObjLock::UnLockExclusive((tagObjLock *)v44);
     }
-    v49 = 0;
+    v45 = 0;
   }
   if ( Prop )
   {
@@ -129,83 +125,83 @@ struct tagWND *__fastcall _GhostWindowFromHungWindow(const struct tagWND *a1)
   }
   else
   {
-    v22 = W32GetUserSessionState(v20, v19);
-    v23 = *((_QWORD *)a1 + 18);
-    v24 = *(_QWORD *)(v22 + 21056);
-    v25 = *(unsigned __int16 *)(v24 + 1378);
-    v27 = W32GetUserSessionState(v24, v26);
-    v52 = 0;
-    v54 = 0;
-    v51 = v27 + 43560;
-    v53 = 0LL;
-    v55 = 0;
-    if ( (unsigned int)GET_USERCRIT_DISPOSITION(v29, v28) == 1 )
+    v20 = W32GetUserSessionState(v18, v17);
+    v21 = *((_QWORD *)a1 + 18);
+    v22 = *(_QWORD *)(v20 + 21056);
+    v23 = *(unsigned __int16 *)(v22 + 1378);
+    v25 = W32GetUserSessionState(v22, v24);
+    v48 = 0;
+    v50 = 0;
+    v47 = v25 + 43560;
+    v49 = 0LL;
+    v51 = 0;
+    if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
     {
-      v55 = 1;
-      v32 = W32GetUserSessionState(v31, v30);
-      v33 = 0LL;
-      if ( v23 != v32 + 43656 )
+      v51 = 1;
+      v28 = W32GetUserSessionState(v27, v26);
+      v29 = 0LL;
+      if ( v21 != v28 + 43656 )
       {
-        v33 = v23;
+        v29 = v21;
       }
-      *(_QWORD *)&v53 = v33;
-      if ( !v54 )
+      *(_QWORD *)&v49 = v29;
+      if ( !v50 )
       {
-        v34 = 0;
-        v35 = (tagObjLock **)&v53;
+        v30 = 0;
+        v31 = (tagObjLock **)&v49;
         do
         {
-          if ( *v35 )
+          if ( *v31 )
           {
-            tagObjLock::LockExclusive(*v35);
+            tagObjLock::LockExclusive(*v31);
           }
-          ++v34;
-          ++v35;
+          ++v30;
+          ++v31;
         }
-        while ( !v34 );
-        v54 = 1;
+        while ( !v30 );
+        v50 = 1;
       }
     }
-    Prop = RealGetProp(*((_QWORD *)a1 + 18), v25, 1LL);
-    if ( v54 && v55 )
+    Prop = RealGetProp(*((_QWORD *)a1 + 18), v23, 1LL);
+    if ( v50 && v51 )
     {
-      v20 = v53;
-      if ( (_QWORD)v53 )
+      v18 = v49;
+      if ( (_QWORD)v49 )
       {
-        tagObjLock::UnLockExclusive((tagObjLock *)v53);
+        tagObjLock::UnLockExclusive((tagObjLock *)v49);
       }
-      v54 = 0;
+      v50 = 0;
     }
     if ( !Prop )
     {
       return 0LL;
     }
   }
-  v37 = 0LL;
-  PsGetCurrentThreadWin32Thread(v20, v19);
-  v41 = *(_QWORD *)(W32GetUserSessionState(v39, v38) + 21056);
-  if ( (unsigned __int64)(unsigned __int16)Prop < *(_QWORD *)(v41 + 8) )
+  v33 = 0LL;
+  PsGetCurrentThreadWin32Thread(v18, v17);
+  v37 = *(_QWORD *)(W32GetUserSessionState(v35, v34) + 21056);
+  if ( (unsigned __int64)(unsigned __int16)Prop < *(_QWORD *)(v37 + 8) )
   {
-    v42 = W32GetUserSessionState(v41, v40);
-    v45 = *(_DWORD *)(W32GetUserSessionState(v44, v43) + 21080) * (unsigned int)(unsigned __int16)Prop
-        + *(_QWORD *)(v42 + 21072);
-    v47 = (__int64 *)HMPkheFromPhe(v45);
+    v38 = W32GetUserSessionState(v37, v36);
+    v41 = *(_DWORD *)(W32GetUserSessionState(v40, v39) + 21080) * (unsigned int)(unsigned __int16)Prop
+        + *(_QWORD *)(v38 + 21072);
+    v43 = (__int64 *)HMPkheFromPhe(v41);
     LOWORD(Prop) = WORD1(Prop) & 0x7FFF;
-    if ( ((WORD1(Prop) & 0x7FFF) == *(_WORD *)(v45 + 26)
+    if ( ((WORD1(Prop) & 0x7FFF) == *(_WORD *)(v41 + 26)
        || (_WORD)Prop == 0x7FFF
-       || !(_WORD)Prop && PsGetCurrentProcessWow64Process(v46))
-      && (*(_BYTE *)(v45 + 25) & 1) == 0
-      && *(_BYTE *)(v45 + 24) == 1 )
+       || !(_WORD)Prop && PsGetCurrentProcessWow64Process(v42))
+      && (*(_BYTE *)(v41 + 25) & 1) == 0
+      && *(_BYTE *)(v41 + 24) == 1 )
     {
-      v37 = *v47;
+      v33 = *v43;
     }
   }
-  if ( v37 )
+  if ( v33 )
   {
-    if ( (unsigned int)IsWindowBeingDestroyed(v37) )
+    if ( (unsigned int)IsWindowBeingDestroyed(v33) )
     {
       return 0LL;
     }
   }
-  return (struct tagWND *)v37;
+  return (struct tagWND *)v33;
 }

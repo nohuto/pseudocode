@@ -20,7 +20,7 @@ __int64 __fastcall HalpAllocateGsivForSecondaryInterrupt(__int64 a1, __int64 a2,
   {
     return 3221225626LL;
   }
-  if ( v4 != 1 || (result = KeInitializeSecondaryInterruptServices(0LL), (int)result >= 0) )
+  if ( v4 != 1 || (result = KeInitializeSecondaryInterruptServices(), (int)result >= 0) )
   {
     *a3 = v4 + SecondaryGsivRangeStart - 1;
     return 0LL;

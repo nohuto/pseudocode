@@ -29,8 +29,8 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
   __int64 result; // rax
   const void **v13; // rdi
   _IO_RESOURCE_DESCRIPTOR *v14; // rdi
-  __int64 v15; // r9
-  unsigned int v16; // r15d
+  unsigned int v15; // r9d
+  int v16; // r15d
   unsigned int v17; // eax
   unsigned int v18; // ecx
   unsigned __int8 v19; // al
@@ -39,7 +39,7 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
   int v22; // eax
   int v23; // [rsp+40h] [rbp-58h]
   unsigned int v24; // [rsp+44h] [rbp-54h]
-  unsigned int v25; // [rsp+48h] [rbp-50h]
+  int v25; // [rsp+48h] [rbp-50h]
   _IO_RESOURCE_DESCRIPTOR *v26; // [rsp+50h] [rbp-48h] BYREF
   __int64 v27; // [rsp+A0h] [rbp+8h] BYREF
   __int64 v28; // [rsp+A8h] [rbp+10h]
@@ -113,7 +113,7 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
         *BugCheckParameter2,
         *(unsigned __int16 *)(BugCheckParameter2 + 1));
     }
-    v15 = *(unsigned int *)(BugCheckParameter2 + 10);
+    v15 = *(_DWORD *)(BugCheckParameter2 + 10);
     v16 = *(_DWORD *)(BugCheckParameter2 + 22);
     v23 = *(_DWORD *)(BugCheckParameter2 + 6) + 1;
     v17 = *(_DWORD *)(BugCheckParameter2 + 18);
@@ -124,8 +124,8 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
     v24 = v18;
     if ( v17 )
     {
-      ACPIInitIgnoreResourceMapDescriptor((unsigned int)v15, v18, v17, v15);
-      LODWORD(v15) = v27;
+      ACPIInitIgnoreResourceMapDescriptor(v15, v18, v17);
+      v15 = v27;
       v18 = v24;
     }
     v19 = BugCheckParameter2[4];
@@ -146,9 +146,9 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
         0xDu,
         0x10u,
         (LPGUID)&WPP_acc401d4e49f33dc1a5cdf16911e1587_Traceguids);
-      LODWORD(v15) = v27;
+      v15 = v27;
     }
-    if ( ((unsigned int)v15 & *(_DWORD *)(BugCheckParameter2 + 6)) != 0 )
+    if ( (v15 & *(_DWORD *)(BugCheckParameter2 + 6)) != 0 )
     {
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
@@ -158,7 +158,7 @@ __int64 __fastcall PnpiBiosAddressDoubleToIoDescriptor(
           0xDu,
           0x11u,
           (LPGUID)&WPP_acc401d4e49f33dc1a5cdf16911e1587_Traceguids);
-        LODWORD(v15) = v27;
+        v15 = v27;
       }
       v20 = 1;
     }

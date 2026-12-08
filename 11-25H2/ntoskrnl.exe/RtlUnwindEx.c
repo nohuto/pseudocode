@@ -47,174 +47,173 @@ void RtlUnwindEx(
   ULONG_PTR v13; // r15
   char *v14; // r12
   unsigned int v15; // r13d
-  __int64 v16; // r8
-  unsigned int *v17; // r9
-  NTSTATUS v18; // eax
+  unsigned int *v16; // r9
+  NTSTATUS v17; // eax
   unsigned int ContextFlags; // edx
-  BOOL *v20; // r8
-  ULONG_PTR v21; // r10
-  int v22; // r14d
-  unsigned __int64 v23; // rax
-  struct _EXCEPTION_RECORD *v24; // rcx
-  int v25; // eax
+  BOOL *v19; // r8
+  ULONG_PTR v20; // r10
+  int v21; // r14d
+  unsigned __int64 v22; // rax
+  struct _EXCEPTION_RECORD *v23; // rcx
+  int v24; // eax
+  int v25; // ecx
   int v26; // ecx
-  int v27; // ecx
-  _CONTEXT *v28; // rax
-  _CONTEXT *v29; // rsi
-  ULONG v30; // et0
-  ULONG *v31; // r14
-  char v32; // al
-  _UNWIND_HISTORY_TABLE *v33; // rcx
-  ULONG *v34; // rax
-  struct _EXCEPTION_RECORD *v35; // r12
+  _CONTEXT *v27; // rax
+  _CONTEXT *v28; // rsi
+  ULONG v29; // et0
+  ULONG *v30; // r14
+  char v31; // al
+  _UNWIND_HISTORY_TABLE *v32; // rcx
+  ULONG *v33; // rax
+  struct _EXCEPTION_RECORD *v34; // r12
   int ExceptionCode; // eax
-  _CONTEXT *v37; // r14
-  PRUNTIME_FUNCTION v38; // r9
-  DWORD64 v39; // r10
-  DWORD64 v40; // r11
-  ULONG v41; // r14d
+  _CONTEXT *v36; // r14
+  PRUNTIME_FUNCTION v37; // r9
+  DWORD64 v38; // r10
+  DWORD64 v39; // r11
+  ULONG v40; // r14d
+  unsigned __int64 v41; // rcx
   unsigned __int64 v42; // rcx
-  unsigned __int64 v43; // rcx
+  void *v43; // rsp
   void *v44; // rsp
-  void *v45; // rsp
-  char v46; // r11
-  int v47; // eax
-  int v48; // esi
+  char v45; // r11
+  int v46; // eax
+  int v47; // esi
+  unsigned __int64 v48; // rcx
   unsigned __int64 v49; // rcx
-  unsigned __int64 v50; // rcx
+  void *v50; // rsp
   void *v51; // rsp
-  void *v52; // rsp
-  __int64 v53; // [rsp+50h] [rbp-10h]
+  __int64 v52; // [rsp+50h] [rbp-10h]
   ULONG ContextLength; // [rsp+60h] [rbp+0h] BYREF
   ULONG_PTR BugCheckParameter1; // [rsp+68h] [rbp+8h] BYREF
-  _CONTEXT *v56; // [rsp+70h] [rbp+10h] BYREF
-  ULONG_PTR v57; // [rsp+78h] [rbp+18h] BYREF
-  char *v58; // [rsp+80h] [rbp+20h] BYREF
-  DWORD64 v59; // [rsp+88h] [rbp+28h] BYREF
+  _CONTEXT *v55; // [rsp+70h] [rbp+10h] BYREF
+  ULONG_PTR v56; // [rsp+78h] [rbp+18h] BYREF
+  char *v57; // [rsp+80h] [rbp+20h] BYREF
+  DWORD64 v58; // [rsp+88h] [rbp+28h] BYREF
   unsigned __int64 ImageBase; // [rsp+90h] [rbp+30h] BYREF
-  PEXCEPTION_ROUTINE v61; // [rsp+98h] [rbp+38h] BYREF
+  PEXCEPTION_ROUTINE v60; // [rsp+98h] [rbp+38h] BYREF
   PVOID HandlerData; // [rsp+A0h] [rbp+40h] BYREF
-  PUNWIND_HISTORY_TABLE v63; // [rsp+A8h] [rbp+48h]
+  PUNWIND_HISTORY_TABLE v62; // [rsp+A8h] [rbp+48h]
   struct _EXCEPTION_RECORD *ExceptionRecorda; // [rsp+B0h] [rbp+50h]
   PCONTEXT_EX ContextEx; // [rsp+B8h] [rbp+58h] BYREF
-  _CONTEXT *v66; // [rsp+C0h] [rbp+60h]
-  PCONTEXT v67; // [rsp+C8h] [rbp+68h]
-  PVOID v68; // [rsp+D0h] [rbp+70h]
-  PVOID v69; // [rsp+D8h] [rbp+78h]
-  DWORD64 v70; // [rsp+E0h] [rbp+80h] BYREF
-  unsigned __int64 v71; // [rsp+E8h] [rbp+88h]
-  _CONTEXT_EX *v72; // [rsp+F0h] [rbp+90h]
-  ULONG_PTR v73; // [rsp+F8h] [rbp+98h]
-  PVOID v74; // [rsp+100h] [rbp+A0h]
-  _CONTEXT *v75; // [rsp+108h] [rbp+A8h]
-  PEXCEPTION_ROUTINE v76; // [rsp+110h] [rbp+B0h]
-  PVOID v77; // [rsp+118h] [rbp+B8h]
-  _UNWIND_HISTORY_TABLE *v78; // [rsp+120h] [rbp+C0h]
-  int v79; // [rsp+128h] [rbp+C8h]
-  __int128 v80; // [rsp+130h] [rbp+D0h] BYREF
-  __int64 v81; // [rsp+140h] [rbp+E0h]
-  int v82; // [rsp+150h] [rbp+F0h] BYREF
-  __int64 v83; // [rsp+158h] [rbp+F8h]
+  _CONTEXT *v65; // [rsp+C0h] [rbp+60h]
+  PCONTEXT v66; // [rsp+C8h] [rbp+68h]
+  PVOID v67; // [rsp+D0h] [rbp+70h]
+  PVOID v68; // [rsp+D8h] [rbp+78h]
+  DWORD64 v69; // [rsp+E0h] [rbp+80h] BYREF
+  unsigned __int64 v70; // [rsp+E8h] [rbp+88h]
+  _CONTEXT_EX *v71; // [rsp+F0h] [rbp+90h]
+  ULONG_PTR v72; // [rsp+F8h] [rbp+98h]
+  PVOID v73; // [rsp+100h] [rbp+A0h]
+  _CONTEXT *v74; // [rsp+108h] [rbp+A8h]
+  PEXCEPTION_ROUTINE v75; // [rsp+110h] [rbp+B0h]
+  PVOID v76; // [rsp+118h] [rbp+B8h]
+  _UNWIND_HISTORY_TABLE *v77; // [rsp+120h] [rbp+C0h]
+  int v78; // [rsp+128h] [rbp+C8h]
+  __int128 v79; // [rsp+130h] [rbp+D0h] BYREF
+  __int64 v80; // [rsp+140h] [rbp+E0h]
+  int v81; // [rsp+150h] [rbp+F0h] BYREF
+  __int64 v82; // [rsp+158h] [rbp+F8h]
   unsigned __int64 Rip; // [rsp+160h] [rbp+100h]
-  int v85; // [rsp+168h] [rbp+108h]
+  int v84; // [rsp+168h] [rbp+108h]
 
   p_ContextLength = ContextRecord;
-  v69 = TargetIp;
+  v68 = TargetIp;
   ExceptionRecorda = ExceptionRecord;
-  v68 = ReturnValue;
-  v66 = ContextRecord;
-  v63 = HistoryTable;
-  memset_0(&v70, 0, 0x50uLL);
-  memset_0(&v82, 0, 0x98uLL);
+  v67 = ReturnValue;
+  v65 = ContextRecord;
+  v62 = HistoryTable;
+  memset_0(&v69, 0, 0x50uLL);
+  memset_0(&v81, 0, 0x98uLL);
   v9 = 0LL;
-  v61 = 0LL;
+  v60 = 0LL;
   v10 = 0;
   HandlerData = 0LL;
-  v57 = 0LL;
+  v56 = 0LL;
   ImageBase = 0LL;
   ContextLength = 0;
-  v58 = 0LL;
-  LODWORD(v56) = 0;
+  v57 = 0LL;
+  LODWORD(v55) = 0;
   CurrentStackPointer = KeGetCurrentStackPointer();
-  KeQueryCurrentStackInformationEx((unsigned __int64)CurrentStackPointer, &v56, &v58, &v57);
-  v12 = (_DWORD)v56 == 10;
-  if ( !RtlpGetStackLimits(&v58, &v57) )
+  KeQueryCurrentStackInformationEx((unsigned __int64)CurrentStackPointer, &v55, &v57, &v56);
+  v12 = (_DWORD)v55 == 10;
+  if ( !RtlpGetStackLimits(&v57, &v56) )
   {
 LABEL_2:
     RtlRaiseStatus(STATUS_BAD_STACK);
   }
-  v41 = 1048587;
+  v40 = 1048587;
   if ( (_BYTE)KiKernelCetEnabled )
   {
-    v41 = 1048715;
+    v40 = 1048715;
     if ( (ContextRecord->ContextFlags & 0x100080) != 0x100080 )
     {
       RtlGetExtendedContextLength(0x10008Bu, &ContextLength);
       v10 = ContextLength;
-      v42 = ContextLength + 15LL;
-      if ( v42 <= ContextLength )
+      v41 = ContextLength + 15LL;
+      if ( v41 <= ContextLength )
       {
-        v42 = 0xFFFFFFFFFFFFFF0LL;
+        v41 = 0xFFFFFFFFFFFFFF0LL;
       }
-      v43 = v42 & 0xFFFFFFFFFFFFFFF0uLL;
-      v44 = alloca(v43);
-      v45 = alloca(v43);
+      v42 = v41 & 0xFFFFFFFFFFFFFFF0uLL;
+      v43 = alloca(v42);
+      v44 = alloca(v42);
       p_ContextLength = (_CONTEXT *)&ContextLength;
-      v66 = (_CONTEXT *)&ContextLength;
+      v65 = (_CONTEXT *)&ContextLength;
       RtlInitializeExtendedContext((PCONTEXT)&ContextLength, 0x10008Bu, &ContextEx);
     }
   }
-  v59 = 0LL;
+  v58 = 0LL;
   ContextLength = 0;
-  if ( (int)RtlpValidateContextFlags2(v41, (int *)&ContextLength, &SharedUserData.XState.EnabledFeatures) >= 0 )
+  if ( (int)RtlpValidateContextFlags2(v40, (int *)&ContextLength, &SharedUserData.XState.EnabledFeatures) >= 0 )
   {
-    v46 = ContextLength;
-    v47 = 1264;
+    v45 = ContextLength;
+    v46 = 1264;
     if ( (ContextLength & 2) != 0 )
     {
       if ( (SharedUserData.XState.ControlFlags & 2) != 0 )
       {
-        RtlpRemoveArchDisallowedXStateFeatures(v41, &v59);
-        v9 = v59;
+        RtlpRemoveArchDisallowedXStateFeatures(v40, &v58);
+        v9 = v58;
       }
-      v47 = RtlpGetEntireXStateAreaLength2(v9, 0xFFFFF780000003D8uLL) + 800;
+      v46 = RtlpGetEntireXStateAreaLength2(v9, 0xFFFFF780000003D8uLL) + 800;
     }
-    v48 = v47 + 32;
-    if ( (v46 & 4) == 0 )
+    v47 = v46 + 32;
+    if ( (v45 & 4) == 0 )
     {
-      v48 = v47;
+      v47 = v46;
     }
-    v10 = v48 + 15;
+    v10 = v47 + 15;
   }
-  v49 = v10 + 15LL;
-  if ( v49 <= v10 )
+  v48 = v10 + 15LL;
+  if ( v48 <= v10 )
   {
-    v49 = 0xFFFFFFFFFFFFFF0LL;
+    v48 = 0xFFFFFFFFFFFFFF0LL;
   }
-  v50 = v49 & 0xFFFFFFFFFFFFFFF0uLL;
-  v51 = alloca(v50);
-  v52 = alloca(v50);
-  v67 = (PCONTEXT)&ContextLength;
-  RtlInitializeExtendedContext2((PCONTEXT)&ContextLength, v41, &ContextEx, 0LL);
-  v56 = (_CONTEXT *)&ContextLength;
-  v29 = p_ContextLength;
-  v31 = &ContextLength;
+  v49 = v48 & 0xFFFFFFFFFFFFFFF0uLL;
+  v50 = alloca(v49);
+  v51 = alloca(v49);
+  v66 = (PCONTEXT)&ContextLength;
+  RtlInitializeExtendedContext2((PCONTEXT)&ContextLength, v40, &ContextEx, 0LL);
+  v55 = (_CONTEXT *)&ContextLength;
+  v28 = p_ContextLength;
+  v30 = &ContextLength;
   RtlCaptureContext2(p_ContextLength);
-  v33 = v63;
-  if ( v63 )
+  v32 = v62;
+  if ( v62 )
   {
-    v63->Search = 1;
+    v62->Search = 1;
   }
   if ( !ExceptionRecord )
   {
-    v82 = -1073741785;
-    v83 = 0LL;
+    v81 = -1073741785;
+    v82 = 0LL;
     Rip = p_ContextLength->Rip;
-    ExceptionRecorda = (struct _EXCEPTION_RECORD *)&v82;
-    v85 = 0;
+    ExceptionRecorda = (struct _EXCEPTION_RECORD *)&v81;
+    v84 = 0;
   }
-  v13 = v57;
-  v14 = v58;
+  v13 = v56;
+  v14 = v57;
   v15 = 2;
   BugCheckParameter1 = 0LL;
   if ( !TargetFrame )
@@ -223,29 +222,29 @@ LABEL_2:
   }
   while ( 1 )
   {
-    v59 = v29->Rip;
-    ContextEx = (PCONTEXT_EX)RtlLookupFunctionEntry(v59, &ImageBase, v33);
-    RtlpCopyContext((__int64)v31, (__int64)v29, v16, ContextEx);
-    LODWORD(v53) = 0;
-    v81 = 0LL;
+    v58 = v28->Rip;
+    ContextEx = (PCONTEXT_EX)RtlLookupFunctionEntry(v58, &ImageBase, v32);
+    RtlpCopyContext((__int64)v30, (__int64)v28);
+    LODWORD(v52) = 0;
     v80 = 0LL;
-    v18 = RtlpxVirtualUnwind(
+    v79 = 0LL;
+    v17 = RtlpxVirtualUnwind(
             2,
             ImageBase,
-            v59,
-            v17,
-            (__int64)v31,
+            v58,
+            v16,
+            (__int64)v30,
             0LL,
             &HandlerData,
             (__int64 *)&BugCheckParameter1,
-            (__int64 *)&v61,
-            (__int64)&v80,
-            v53);
-    if ( v18 < 0 )
+            (__int64 *)&v60,
+            (__int64)&v79,
+            v52);
+    if ( v17 < 0 )
     {
-      RtlRaiseStatus(v18);
+      RtlRaiseStatus(v17);
     }
-    v21 = BugCheckParameter1;
+    v20 = BugCheckParameter1;
     if ( (BugCheckParameter1 & 7) != 0 || BugCheckParameter1 < (unsigned __int64)v14 || BugCheckParameter1 >= v13 )
     {
       if ( v12 != 1 )
@@ -253,144 +252,144 @@ LABEL_2:
         goto LABEL_2;
       }
       v12 = 2;
-      if ( !RtlpGetStackLimitsEx(BugCheckParameter1, &v58, &v57, (ULONG_PTR)v29, 0LL) )
+      if ( !RtlpGetStackLimitsEx(BugCheckParameter1, &v57, &v56, (ULONG_PTR)v28, 0LL) )
       {
         goto LABEL_2;
       }
-      v21 = BugCheckParameter1;
-      v13 = v57;
-      v14 = v58;
+      v20 = BugCheckParameter1;
+      v13 = v56;
+      v14 = v57;
     }
-    if ( TargetFrame && !v12 && (unsigned __int64)TargetFrame < v21 )
+    if ( TargetFrame && !v12 && (unsigned __int64)TargetFrame < v20 )
     {
       goto LABEL_2;
     }
-    if ( v61 )
+    if ( v60 )
     {
-      v22 = 0;
-      v74 = v69;
+      v21 = 0;
+      v73 = v68;
       while ( 1 )
       {
-        if ( TargetFrame == (PVOID)v21 )
+        if ( TargetFrame == (PVOID)v20 )
         {
           v15 |= 0x20u;
         }
-        v23 = (unsigned __int64)v68;
-        v24 = ExceptionRecorda;
+        v22 = (unsigned __int64)v67;
+        v23 = ExceptionRecorda;
         ExceptionRecorda->ExceptionFlags = v15;
-        v29->Rax = v23;
-        v70 = v59;
-        v71 = ImageBase;
-        v72 = ContextEx;
-        v76 = v61;
-        v77 = HandlerData;
-        v78 = v63;
-        v73 = BugCheckParameter1;
-        v75 = v29;
-        v79 = v22;
-        if ( (v29->ContextFlags & 0x100040) == 0x100040 )
+        v28->Rax = v22;
+        v69 = v58;
+        v70 = ImageBase;
+        v71 = ContextEx;
+        v75 = v60;
+        v76 = HandlerData;
+        v77 = v62;
+        v72 = BugCheckParameter1;
+        v74 = v28;
+        v78 = v21;
+        if ( (v28->ContextFlags & 0x100040) == 0x100040 )
         {
-          v26 = RtlpExecuteHandlerForUnwind((__int64)v24, BugCheckParameter1, (__int64)v29, (__int64)&v70);
+          v25 = RtlpExecuteHandlerForUnwind((__int64)v23, BugCheckParameter1, (__int64)v28, (__int64)&v69);
         }
         else
         {
-          v25 = RtlpExecuteHandlerForUnwind((__int64)v24, BugCheckParameter1, (__int64)v29, (__int64)&v70);
-          ContextFlags = v29->ContextFlags;
-          v26 = v25;
+          v24 = RtlpExecuteHandlerForUnwind((__int64)v23, BugCheckParameter1, (__int64)v28, (__int64)&v69);
+          ContextFlags = v28->ContextFlags;
+          v25 = v24;
           if ( (ContextFlags & 0x100040) == 0x100040 )
           {
             ContextFlags &= ~0x40u;
-            v29->ContextFlags = ContextFlags;
+            v28->ContextFlags = ContextFlags;
           }
         }
         v15 &= 0xFFFFFF9F;
-        v27 = v26 - 1;
-        if ( v27 )
+        v26 = v25 - 1;
+        if ( v26 )
         {
-          if ( v27 != 2 )
+          if ( v26 != 2 )
           {
             RtlRaiseStatus(STATUS_INVALID_DISPOSITION);
           }
-          v37 = v66;
-          v59 = v70;
-          ImageBase = v71;
-          ContextEx = v72;
-          RtlpCopyContext((__int64)v66, (__int64)v75);
-          v56 = v67;
-          v29 = v37;
-          RtlpCopyContext((__int64)v67, (__int64)v37);
-          v61 = RtlVirtualUnwind(2u, v39, v40, v38, v67, &HandlerData, &BugCheckParameter1, 0LL);
-          if ( v61 != v76 || (v21 = BugCheckParameter1, BugCheckParameter1 != v73) || HandlerData != v77 )
+          v36 = v65;
+          v58 = v69;
+          ImageBase = v70;
+          ContextEx = v71;
+          RtlpCopyContext((__int64)v65, (__int64)v74);
+          v55 = v66;
+          v28 = v36;
+          RtlpCopyContext((__int64)v66, (__int64)v36);
+          v60 = RtlVirtualUnwind(2u, v38, v39, v37, v66, &HandlerData, &BugCheckParameter1, 0LL);
+          if ( v60 != v75 || (v20 = BugCheckParameter1, BugCheckParameter1 != v72) || HandlerData != v76 )
           {
             __fastfail(0x27u);
           }
           v15 |= 0x40u;
-          v22 = v79;
-          v63 = v78;
+          v21 = v78;
+          v62 = v77;
           if ( (BugCheckParameter1 & 7) == 0 && BugCheckParameter1 < v13 && BugCheckParameter1 >= (unsigned __int64)v14
             || v12 != 1 )
           {
             goto LABEL_24;
           }
           v12 = 2;
-          RtlpGetStackLimitsEx(BugCheckParameter1, &v58, &v57, (ULONG_PTR)v29, 0LL);
-          v13 = v57;
-          v14 = v58;
+          RtlpGetStackLimitsEx(BugCheckParameter1, &v57, &v56, (ULONG_PTR)v28, 0LL);
+          v13 = v56;
+          v14 = v57;
         }
         else
         {
           if ( (PVOID)BugCheckParameter1 != TargetFrame )
           {
-            v28 = v29;
-            v29 = v56;
-            v56 = v28;
+            v27 = v28;
+            v28 = v55;
+            v55 = v27;
           }
-          v30 = _mm_getcsr();
-          ContextLength = v30;
-          v29->MxCsr = v30;
-          v29->FltSave.MxCsr = v30;
+          v29 = _mm_getcsr();
+          ContextLength = v29;
+          v28->MxCsr = v29;
+          v28->FltSave.MxCsr = v29;
         }
-        v21 = BugCheckParameter1;
+        v20 = BugCheckParameter1;
 LABEL_24:
         if ( (v15 & 0x40) == 0 )
         {
-          v31 = (ULONG *)v56;
+          v30 = (ULONG *)v55;
           goto LABEL_26;
         }
       }
     }
-    if ( (PVOID)v21 != TargetFrame )
+    if ( (PVOID)v20 != TargetFrame )
     {
-      v34 = (ULONG *)v29;
-      v29 = (_CONTEXT *)v31;
-      v31 = v34;
-      v56 = (_CONTEXT *)v34;
+      v33 = (ULONG *)v28;
+      v28 = (_CONTEXT *)v30;
+      v30 = v33;
+      v55 = (_CONTEXT *)v33;
     }
 LABEL_26:
-    v32 = 0;
+    v31 = 0;
     if ( v12 != 2 )
     {
-      v32 = v12;
+      v31 = v12;
     }
-    if ( (v21 & 7) != 0 || v21 >= v13 || v21 < (unsigned __int64)v14 )
+    if ( (v20 & 7) != 0 || v20 >= v13 || v20 < (unsigned __int64)v14 )
     {
       break;
     }
-    if ( (PVOID)v21 == TargetFrame )
+    if ( (PVOID)v20 == TargetFrame )
     {
       goto LABEL_36;
     }
-    v33 = v63;
-    v12 = v32;
+    v32 = v62;
+    v12 = v31;
   }
-  if ( (PVOID)v21 == TargetFrame )
+  if ( (PVOID)v20 == TargetFrame )
   {
 LABEL_36:
-    v35 = ExceptionRecorda;
-    v29->Rax = (unsigned __int64)v68;
-    ExceptionCode = v35->ExceptionCode;
-    if ( v35->ExceptionCode == -2147483607
-      || (v29->Rip = (unsigned __int64)v69, ExceptionCode = v35->ExceptionCode, v35->ExceptionCode == -2147483610) )
+    v34 = ExceptionRecorda;
+    v28->Rax = (unsigned __int64)v67;
+    ExceptionCode = v34->ExceptionCode;
+    if ( v34->ExceptionCode == -2147483607
+      || (v28->Rip = (unsigned __int64)v68, ExceptionCode = v34->ExceptionCode, v34->ExceptionCode == -2147483610) )
     {
       if ( ExceptionCode == -1073741785 )
       {
@@ -398,26 +397,26 @@ LABEL_36:
       }
       if ( ExceptionCode == -2147483610 && !(_BYTE)KiKernelCetEnabled )
       {
-        RtlGuardCheckLongJumpTarget(*(PVOID *)(v35->ExceptionInformation[0] + 80), ContextFlags, v20);
+        RtlGuardCheckLongJumpTarget(*(PVOID *)(v34->ExceptionInformation[0] + 80), ContextFlags, v19);
       }
     }
     else
     {
-      v35->ExceptionCode = -1073741785;
+      v34->ExceptionCode = -1073741785;
 LABEL_40:
       if ( !(_BYTE)KiKernelCetEnabled )
       {
-        RtlGuardCheckExceptionHandler(v29->Rip, ContextFlags);
+        RtlGuardCheckExceptionHandler(v28->Rip, ContextFlags);
       }
     }
-    RtlRestoreContext(v29, v35);
+    RtlRestoreContext(v28, v34);
   }
   else
   {
-    if ( v59 == v29->Rip )
+    if ( v58 == v28->Rip )
     {
       RtlRaiseStatus(STATUS_BAD_FUNCTION_TABLE);
     }
-    ZwRaiseException(ExceptionRecorda, v29, 0);
+    ZwRaiseException(ExceptionRecorda, v28, 0);
   }
 }

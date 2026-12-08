@@ -17,7 +17,6 @@ NTSTATUS RtlGenerate8dot3Name(
         PUNICODE_STRING Name8dot3)
 {
   NTSTATUS v4; // ebx
-  UNICODE_STRING *v5; // r13
   bool v8; // cl
   __int64 v9; // r8
   unsigned int v10; // r14d
@@ -69,10 +68,8 @@ NTSTATUS RtlGenerate8dot3Name(
 
   v4 = 0;
   v55 = Name8dot3;
-  v5 = (UNICODE_STRING *)Name;
   WideCharTable = 0LL;
-  LOBYTE(Name) = 0;
-  if ( !(unsigned __int8)RtlpIsUtf8Process(Name) )
+  if ( !RtlpIsUtf8Process() )
   {
     _InterlockedOr(v50, 0);
     v8 = CodePageTable.DBCSCodePage != 0;
@@ -86,20 +83,20 @@ NTSTATUS RtlGenerate8dot3Name(
   {
     v52 = 0;
     v10 = -1;
-    if ( !v5->Length || (v11 = 1, *v5->Buffer != 46) )
+    if ( !Name->Length || (v11 = 1, *Name->Buffer != 46) )
     {
       v11 = 0;
     }
-    for ( i = GetNextWchar(&v5->Length, &v52, v11, AllowExtendedCharacters);
+    for ( i = GetNextWchar(&Name->Length, &v52, v11, AllowExtendedCharacters);
           i;
-          i = GetNextWchar(&v5->Length, &v52, 0, AllowExtendedCharacters) )
+          i = GetNextWchar(&Name->Length, &v52, 0, AllowExtendedCharacters) )
     {
       if ( i == 46 )
       {
         v10 = v52;
       }
     }
-    v13 = v5->Length >> 1;
+    v13 = Name->Length >> 1;
     v52 = 0;
     Context->NameLength = 0;
     if ( v10 == v13 )
@@ -110,7 +107,7 @@ NTSTATUS RtlGenerate8dot3Name(
     v54 = v10;
     while ( 1 )
     {
-      NextWchar = GetNextWchar(&v5->Length, &v52, 1, AllowExtendedCharacters);
+      NextWchar = GetNextWchar(&Name->Length, &v52, 1, AllowExtendedCharacters);
       if ( !NextWchar || v52 >= v10 || Context->NameLength >= 6u )
       {
         break;
@@ -136,7 +133,7 @@ NTSTATUS RtlGenerate8dot3Name(
 LABEL_28:
     if ( NameLength <= 2 )
     {
-      v17 = RtlComputeLfnChecksum(&v5->Length);
+      v17 = RtlComputeLfnChecksum(&Name->Length);
       Context->Checksum = v17;
       v18 = v17;
       for ( j = 0; j < 4; ++j )
@@ -163,7 +160,7 @@ LABEL_28:
       v23 = 1;
       Context->ExtensionBuffer[0] = 46;
       Context->ExtensionLength = 1;
-      v24 = GetNextWchar(&v5->Length, &v54, 1, AllowExtendedCharacters);
+      v24 = GetNextWchar(&Name->Length, &v54, 1, AllowExtendedCharacters);
       if ( v24 )
       {
         while ( Context->ExtensionLength < 4 )
@@ -181,7 +178,7 @@ LABEL_28:
           {
 LABEL_81:
             Context->ExtensionBuffer[Context->ExtensionLength++] = v24;
-            v24 = GetNextWchar(&v5->Length, &v54, 1, AllowExtendedCharacters);
+            v24 = GetNextWchar(&Name->Length, &v54, 1, AllowExtendedCharacters);
             if ( v24 )
             {
               continue;
@@ -202,7 +199,7 @@ LABEL_45:
   Context->LastIndexValue = v26;
   if ( v26 > 4 && !Context->CheckSumInserted )
   {
-    v27 = RtlComputeLfnChecksum(&v5->Length);
+    v27 = RtlComputeLfnChecksum(&Name->Length);
     Context->Checksum = v27;
     v29 = v27;
     if ( 2 - v28 < (unsigned int)(6 - v28) )

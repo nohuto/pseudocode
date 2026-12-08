@@ -285,7 +285,7 @@ LABEL_53:
       goto LABEL_94;
     }
     v24 = (signed __int64 *)(*(_QWORD *)v67 + 48LL);
-    v25 = KeAbPreAcquire(*(_QWORD *)v67 + 48LL, 0LL, 0LL);
+    v25 = KeAbPreAcquire(*(_QWORD *)v67 + 48LL, 0LL);
     if ( _InterlockedCompareExchange64(v24, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v24, 0, v25, (__int64)v24);
@@ -439,7 +439,7 @@ LABEL_91:
       {
         v77 = v38 ^ 0x41C64E6DA3BC0074LL;
         v48 = v63 + 10;
-        v49 = KeAbPreAcquire((__int64)&v63[10], 0LL, 0LL);
+        v49 = KeAbPreAcquire((__int64)&v63[10], 0LL);
         if ( _InterlockedCompareExchange64((volatile signed __int64 *)v48, 17LL, 0LL) )
         {
           ExfAcquirePushLockSharedEx((signed __int64 *)v48, 0, v49, (__int64)v48);
@@ -536,7 +536,7 @@ LABEL_94:
   {
     ExFreePoolWithTag(P, ' fnW');
   }
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( v61 )
   {
     switch ( v61 )

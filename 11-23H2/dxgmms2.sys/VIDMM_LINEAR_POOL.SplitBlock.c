@@ -42,9 +42,7 @@ __int64 __fastcall VIDMM_LINEAR_POOL::SplitBlock(
   _QWORD *v32; // rax
   __int64 v33; // rcx
   __int64 v34; // r8
-  __int64 v35; // rcx
-  __int64 v36; // r8
-  _QWORD *v37; // rax
+  _QWORD *v35; // rax
 
   v9 = this;
   v10 = 0LL;
@@ -71,16 +69,7 @@ __int64 __fastcall VIDMM_LINEAR_POOL::SplitBlock(
     {
       _InterlockedIncrement(&dword_1C0076860);
       WdLogSingleEntry1(6LL, 1590LL);
-      DxgkLogInternalTriageEvent(
-        v33,
-        262145LL,
-        v34,
-        (__int64)L"Couldn't allocate memory for pool block.\n",
-        1590LL,
-        0LL,
-        0LL,
-        0LL);
-      return 3221225495LL;
+      goto LABEL_31;
     }
     memset(Block, 0, 0x40uLL);
     *((_BYTE *)v10 + 56) = 2;
@@ -115,10 +104,10 @@ __int64 __fastcall VIDMM_LINEAR_POOL::SplitBlock(
     *((_QWORD *)v11 + 1) = v14;
     if ( g_IsInternalReleaseOrDbg )
     {
-      v37 = (_QWORD *)WdLogNewEntry5_WdTrace(*(_QWORD *)&g_IsInternalReleaseOrDbg);
-      v37[3] = v11;
-      v37[4] = *(_QWORD *)v11;
-      v37[5] = *(_QWORD *)v11 + *((_QWORD *)v11 + 1);
+      v35 = (_QWORD *)WdLogNewEntry5_WdTrace(*(_QWORD *)&g_IsInternalReleaseOrDbg);
+      v35[3] = v11;
+      v35[4] = *(_QWORD *)v11;
+      v35[5] = *(_QWORD *)v11 + *((_QWORD *)v11 + 1);
     }
 LABEL_15:
     v16 = (char *)a2 + 24;
@@ -208,14 +197,7 @@ LABEL_28:
   }
   _InterlockedIncrement(&dword_1C0076860);
   WdLogSingleEntry1(6LL, 1630LL);
-  DxgkLogInternalTriageEvent(
-    v35,
-    262145LL,
-    v36,
-    (__int64)L"Couldn't allocate memory for pool block.\n",
-    1630LL,
-    0LL,
-    0LL,
-    0LL);
+LABEL_31:
+  DxgkLogInternalTriageEvent(v33, 262145LL, v34);
   return 3221225495LL;
 }

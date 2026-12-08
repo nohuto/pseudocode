@@ -110,7 +110,7 @@ signed __int64 __fastcall MiReturnPageTablePageCommitment(
   }
   v61 = v15;
   NextVad = v14;
-  MiVadPageTableChargeLevel(a6, v14, v15);
+  MiVadPageTableChargeLevel(a6);
   v16 = MiVadPureReserve(a6);
   v18 = a7;
   v19 = v16;
@@ -338,7 +338,7 @@ LABEL_20:
   while ( v26 < 27 );
   if ( v50 )
   {
-    MiUpdateChargedWsles(v31, -v50);
+    MiUpdateChargedWsles(v31);
   }
   result = v52;
   if ( v52 )

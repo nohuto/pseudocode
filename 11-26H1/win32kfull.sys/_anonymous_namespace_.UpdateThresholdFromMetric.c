@@ -7,7 +7,7 @@
  */
 
 char __fastcall anonymous_namespace_::UpdateThresholdFromMetric(
-        char a1,
+        __int64 a1,
         _BYTE *a2,
         _BYTE *a3,
         char a4,
@@ -18,7 +18,7 @@ char __fastcall anonymous_namespace_::UpdateThresholdFromMetric(
   __int64 v9; // rcx
 
   LOBYTE(UserSessionState) = a4;
-  if ( a1 )
+  if ( (_BYTE)a1 )
   {
     LOBYTE(UserSessionState) = (unsigned int)UpdateWinIniInt(0LL, 0xCu, a4, a5) != 0;
     *a2 = UserSessionState;
@@ -26,7 +26,7 @@ char __fastcall anonymous_namespace_::UpdateThresholdFromMetric(
   }
   if ( *a3 )
   {
-    UserSessionState = W32GetUserSessionState(a1, (_DWORD)a2, a3);
+    UserSessionState = W32GetUserSessionState(a1, a2);
     v9 = *(_QWORD *)(UserSessionState + 64568);
     *(_BYTE *)(v9 + 4LL * a6) = a5;
     *(_BYTE *)(v9 + 4LL * a6 + 1) = a5;

@@ -15,7 +15,6 @@ __int64 __fastcall _lambda_a0954c30a2483de78b0e4cd1ea84ebb1_::_lambda_a0954c30a2
   *(_OWORD *)a1 = *(_OWORD *)a2;
   wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
     (_QWORD *)(a1 + 16),
-    (__int64 *)(a2 + 16),
-    a1);
+    (__int64 *)(a2 + 16));
   return v2;
 }

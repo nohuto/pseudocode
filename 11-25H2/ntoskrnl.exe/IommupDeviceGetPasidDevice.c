@@ -25,7 +25,7 @@ char __fastcall IommupDeviceGetPasidDevice(__int64 a1, __int64 a2, char a3, __in
   v4 = (unsigned __int64 *)(a1 + 376);
   v7 = 0;
   *a4 = 0LL;
-  v9 = KeAbPreAcquire(a1 + 376, 0LL, 0LL);
+  v9 = KeAbPreAcquire(a1 + 376, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

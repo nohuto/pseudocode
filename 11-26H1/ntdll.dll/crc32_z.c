@@ -54,7 +54,7 @@ __int64 __fastcall crc32_z(unsigned int a1, __int64 a2, unsigned __int64 a3)
   {
     if ( x86_cpu_enable_avx512 && a3 >= 0x100 )
     {
-      v5 = ~(unsigned int)crc32_avx512_simd_(a2, a3 & 0xFFFFFFFFFFFFFFC0uLL, ~a1, a3 & 0xFFFFFFFFFFFFFFC0uLL);
+      v5 = ~(unsigned int)crc32_avx512_simd_(a2, a3 & 0xFFFFFFFFFFFFFFC0uLL, ~a1);
       v3 &= 0x3Fu;
       if ( !(_DWORD)v3 )
       {

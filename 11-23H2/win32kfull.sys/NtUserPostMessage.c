@@ -153,7 +153,7 @@ LABEL_36:
       }
     }
   }
-  v18 = _PostTransformableMessageExtended(v11, (unsigned int)v4, a3, (__int128 *)&a4->x, 0LL, 1);
+  v18 = _PostTransformableMessageExtended((struct tagWND *)v11, v4, a3, (__int128 *)&a4->x, 0LL, 1);
   v8 = (__int16 *)MmSystemRangeStart;
   if ( v18 >= (unsigned __int64)MmSystemRangeStart )
   {

@@ -47,7 +47,7 @@ __int64 __fastcall IPSecNlSendTunnelIcmpError(__int64 a1, __int64 a2, __int64 a3
       v18[18] = a3 + 12;
     }
     LODWORD(v18[17]) = scopeid_unspecified;
-    if ( (unsigned int)IPSecIsSaSiteToSiteTunnelMode(a2, 1LL) )
+    if ( (unsigned int)IPSecIsSaSiteToSiteTunnelMode(a2) )
     {
       LODWORD(v18[20]) = *(_DWORD *)(a2 + 368);
     }

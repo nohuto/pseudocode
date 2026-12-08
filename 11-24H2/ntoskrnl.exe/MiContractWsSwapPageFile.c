@@ -16,7 +16,7 @@ char __fastcall MiContractWsSwapPageFile(__int64 a1)
 {
   unsigned __int32 v1; // eax
   __int64 v2; // r11
-  __int64 v3; // r10
+  unsigned int v3; // eax
   __int64 v4; // r11
   unsigned int *v5; // rcx
   __int64 v6; // r11
@@ -24,8 +24,8 @@ char __fastcall MiContractWsSwapPageFile(__int64 a1)
   v1 = MiNumberWsSwapPagefiles(a1);
   if ( v1 )
   {
-    v3 = (unsigned int)MiWsSwapPageFileNumber(v2);
-    v5 = *(unsigned int **)(v4 + 8 * v3 + 18528);
+    v3 = MiWsSwapPageFileNumber(v2);
+    v5 = *(unsigned int **)(v4 + 8LL * v3 + 18528);
     v1 = v5[3];
     if ( v1 >= 0x10000 )
     {

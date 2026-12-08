@@ -39,36 +39,32 @@ __int64 __fastcall VIDMM_GLOBAL::CreateContextAllocation(
   struct DXGCONTEXT *v20; // r14
   unsigned __int8 v21; // r8
   int OneAllocation; // esi
-  __int64 v24; // rdi
-  __int64 v25; // rcx
-  __int64 v26; // r8
-  const wchar_t *v27; // r9
-  char v28; // dl
-  bool v29; // zf
-  int v30; // ecx
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // rcx
-  __int64 v34; // r8
+  __int64 v24; // rcx
+  __int64 v25; // r8
+  char v26; // dl
+  bool v27; // zf
+  int v28; // ecx
+  __int64 v29; // rcx
+  __int64 v30; // r8
   struct VIDMM_VAD **VirtualAddressAllocator; // rax
-  unsigned int v36; // r8d
-  __int64 v37; // r10
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  __int64 v40; // rcx
-  __int64 v41; // r8
-  struct VIDMM_ALLOC *v42; // [rsp+A0h] [rbp-80h] BYREF
-  struct _VIDMM_GLOBAL_ALLOC *v43; // [rsp+A8h] [rbp-78h] BYREF
-  _QWORD v44[18]; // [rsp+B0h] [rbp-70h] BYREF
-  unsigned int v45; // [rsp+160h] [rbp+40h]
-  void *v46; // [rsp+168h] [rbp+48h] BYREF
+  unsigned int v32; // r8d
+  __int64 v33; // r10
+  __int64 v34; // rcx
+  __int64 v35; // r8
+  __int64 v36; // rcx
+  __int64 v37; // r8
+  struct VIDMM_ALLOC *v38; // [rsp+A0h] [rbp-80h] BYREF
+  struct _VIDMM_GLOBAL_ALLOC *v39; // [rsp+A8h] [rbp-78h] BYREF
+  _QWORD v40[18]; // [rsp+B0h] [rbp-70h] BYREF
+  unsigned int v41; // [rsp+160h] [rbp+40h]
+  void *v42; // [rsp+168h] [rbp+48h] BYREF
 
-  v45 = a3;
+  v41 = a3;
   v14 = (struct DXGDEVICE *)a4;
-  v43 = 0LL;
+  v39 = 0LL;
   v15 = a3;
+  v38 = 0LL;
   v42 = 0LL;
-  v46 = 0LL;
   v18 = 0LL;
   if ( !a4 )
   {
@@ -80,15 +76,7 @@ __int64 __fastcall VIDMM_GLOBAL::CreateContextAllocation(
   {
 LABEL_32:
     WdLogSingleEntry1(1LL, 2228LL);
-    DxgkLogInternalTriageEvent(
-      v40,
-      0x40000LL,
-      v41,
-      (__int64)L"System device allocations are not supported yet.\n",
-      2228LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v36, 0x40000LL, v37);
     OneAllocation = -1073741811;
 LABEL_33:
     if ( v18 )
@@ -105,32 +93,27 @@ LABEL_33:
     {
       goto LABEL_5;
     }
-    v24 = 2242LL;
     WdLogSingleEntry1(1LL, 2242LL);
-    v27 = L"The caller specified a non-NULL context for a cross context allocation, return an error to catch logical error"
-           "s in caller's code.\n";
 LABEL_15:
-    DxgkLogInternalTriageEvent(v25, 0x40000LL, v26, (__int64)v27, v24, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v24, 0x40000LL, v25);
     OneAllocation = -1073741811;
     goto LABEL_16;
   }
   if ( !a5 )
   {
-    v24 = 2235LL;
     WdLogSingleEntry1(1LL, 2235LL);
-    v27 = L"System context allocations are not supported yet.\n";
     goto LABEL_15;
   }
-  v28 = -1;
-  v29 = !_BitScanForward((unsigned int *)&v30, *((_DWORD *)a5 + 99));
+  v26 = -1;
+  v27 = !_BitScanForward((unsigned int *)&v28, *((_DWORD *)a5 + 99));
   a4 = (struct VIDMM_DEVICE ****)a5;
   a12.0 = 0;
-  if ( !v29 )
+  if ( !v27 )
   {
-    v28 = v30;
+    v26 = v28;
   }
-  v15 = v28;
-  v45 = v28;
+  v15 = v26;
+  v41 = v26;
 LABEL_5:
   OneAllocation = VIDMM_GLOBAL::CreateOneAllocation(
                     (__int64)this,
@@ -152,117 +135,93 @@ LABEL_5:
                     (__int64)a4,
                     0LL,
                     0LL,
-                    (__int64 *)&v43);
+                    (__int64 *)&v39);
   if ( OneAllocation >= 0 )
   {
     *(_BYTE *)&a12.0 = 0;
-    OneAllocation = VIDMM_GLOBAL::OpenOneAllocation(this, v19, v43, 0LL, 0, 0LL, &v42, (unsigned __int8 *)&a12);
+    OneAllocation = VIDMM_GLOBAL::OpenOneAllocation(this, v19, v39, 0LL, 0, 0LL, &v38, (unsigned __int8 *)&a12);
     if ( OneAllocation >= 0 )
     {
       OneAllocation = VidSchInsertContextAllocation(
                         *(_QWORD *)(*((_QWORD *)this + 2) + 744LL),
                         (__int64)v14,
                         (__int64)v20,
-                        (__int64 *)v42,
-                        &v46);
+                        (__int64 *)v38,
+                        &v42);
       if ( OneAllocation < 0 )
       {
-        v18 = v46;
-        WdLogSingleEntry1(1LL, (__int64)v46);
-        DxgkLogInternalTriageEvent(
-          v31,
-          0x40000LL,
-          v32,
-          (__int64)L"Falied to insert context allocation 0x%I64x.\n",
-          (__int64)v18,
-          0LL,
-          0LL,
-          0LL);
+        v18 = v42;
+        WdLogSingleEntry1(1LL, (__int64)v42);
       }
-      else if ( (*(_BYTE *)&a2.0 & 2) == 0
-             || (VirtualAddressAllocator = (struct VIDMM_VAD **)VIDMM_PROCESS::GetVirtualAddressAllocator(
-                                                                  *(VIDMM_PROCESS **)(*(_QWORD *)v42 + 8LL),
-                                                                  *(_DWORD *)(*((_QWORD *)this + 3) + 240LL),
-                                                                  v45),
-                 CVirtualAddressAllocator::MapVirtualAddressRange(
-                   VirtualAddressAllocator,
-                   v37,
-                   0LL,
-                   1,
-                   *((_QWORD *)v43 + 2),
-                   0LL,
-                   0LL,
-                   0LL,
-                   *((_DWORD *)v43 + 8),
-                   (_D3DDDIGPUVIRTUALADDRESS_PROTECTION_TYPE)17LL,
-                   0LL,
-                   v36,
-                   0LL,
-                   0,
-                   0)) )
+      else
       {
-        memset(v44, 0, 0x58uLL);
-        v44[2] = v42;
-        LODWORD(v44[0]) = 209;
-        LODWORD(v44[4]) = a2;
+        if ( (*(_BYTE *)&a2.0 & 2) != 0 )
+        {
+          VirtualAddressAllocator = (struct VIDMM_VAD **)VIDMM_PROCESS::GetVirtualAddressAllocator(
+                                                           *(VIDMM_PROCESS **)(*(_QWORD *)v38 + 8LL),
+                                                           *(_DWORD *)(*((_QWORD *)this + 3) + 240LL),
+                                                           v41);
+          if ( !CVirtualAddressAllocator::MapVirtualAddressRange(
+                  VirtualAddressAllocator,
+                  v33,
+                  0LL,
+                  1,
+                  *((_QWORD *)v39 + 2),
+                  0LL,
+                  0LL,
+                  0LL,
+                  *((_DWORD *)v39 + 8),
+                  (_D3DDDIGPUVIRTUALADDRESS_PROTECTION_TYPE)17LL,
+                  0LL,
+                  v32,
+                  0LL,
+                  0,
+                  0) )
+          {
+            v18 = v42;
+            WdLogSingleEntry2(1LL, (__int64)v42, 2341LL);
+            DxgkLogInternalTriageEvent(v34, 0x40000LL, v35);
+            OneAllocation = -1073741801;
+            goto LABEL_33;
+          }
+        }
+        memset(v40, 0, 0x58uLL);
+        v40[2] = v38;
+        LODWORD(v40[0]) = 209;
+        LODWORD(v40[4]) = a2;
         OneAllocation = VIDMM_GLOBAL::QueueDeferredCommand(
                           this,
-                          (struct VIDMM_PAGING_QUEUE *)(*(_QWORD *)(*((_QWORD *)v42 + 1) + 80LL)
-                                                      + 176LL * (*((_DWORD *)v43 + 17) & 0x3F)),
-                          (struct _VIDMM_DEFERRED_COMMAND *)v44,
+                          (struct VIDMM_PAGING_QUEUE *)(*(_QWORD *)(*((_QWORD *)v38 + 1) + 80LL)
+                                                      + 176LL * (*((_DWORD *)v39 + 17) & 0x3F)),
+                          (struct _VIDMM_DEFERRED_COMMAND *)v40,
                           1,
                           0LL);
         if ( OneAllocation >= 0 )
         {
-          *a14 = (struct _VIDMM_CONTEXT_ALLOC *)v46;
+          *a14 = (struct _VIDMM_CONTEXT_ALLOC *)v42;
           return (unsigned int)OneAllocation;
         }
         if ( OneAllocation == -1071775232 )
         {
-          v18 = v46;
-          WdLogSingleEntry2(3LL, (__int64)v46, 2357LL);
+          v18 = v42;
+          WdLogSingleEntry2(3LL, (__int64)v42, 2357LL);
+          goto LABEL_33;
         }
-        else
-        {
-          v18 = v46;
-          WdLogSingleEntry2(1LL, (__int64)v46, 2361LL);
-          DxgkLogInternalTriageEvent(
-            v33,
-            0x40000LL,
-            v34,
-            (__int64)L"Failed to init context allocation 0x%I64x.\n",
-            (__int64)v18,
-            2361LL,
-            0LL,
-            0LL);
-        }
+        v18 = v42;
+        WdLogSingleEntry2(1LL, (__int64)v42, 2361LL);
       }
-      else
-      {
-        v18 = v46;
-        WdLogSingleEntry2(1LL, (__int64)v46, 2341LL);
-        DxgkLogInternalTriageEvent(
-          v38,
-          0x40000LL,
-          v39,
-          (__int64)L"Falied to map a virtual address range for the context allocation 0x%I64x.\n",
-          (__int64)v18,
-          2341LL,
-          0LL,
-          0LL);
-        OneAllocation = -1073741801;
-      }
+      DxgkLogInternalTriageEvent(v29, 0x40000LL, v30);
       goto LABEL_33;
     }
   }
 LABEL_16:
-  if ( v42 )
+  if ( v38 )
   {
-    VIDMM_GLOBAL::CloseOneAllocation(this, (_KEVENT *)v42, 0LL, 0, (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)1, 0LL);
+    VIDMM_GLOBAL::CloseOneAllocation(this, (_KEVENT *)v38, 0LL, 0, (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)1, 0LL);
   }
-  if ( v43 )
+  if ( v39 )
   {
-    VIDMM_GLOBAL::DestroyOneAllocation(this, (struct VIDMM_DEVICE *)v19, v43, 1);
+    VIDMM_GLOBAL::DestroyOneAllocation(this, (struct VIDMM_DEVICE *)v19, v39, 1);
   }
   *a14 = 0LL;
   return (unsigned int)OneAllocation;

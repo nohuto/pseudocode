@@ -42,9 +42,7 @@ LABEL_3:
   }
   if ( a1 < 0xFFFFDE0000000000uLL
     || a1 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-    || MiIsDecayPfn(
-         (__int64)(a1 + 0x220000000000LL) / 48,
-         (__int64)((unsigned __int128)((__int64)(a1 + 0x220000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+    || MiIsDecayPfn((__int64)(a1 + 0x220000000000LL) / 48) )
   {
 LABEL_30:
     v6 = 5;

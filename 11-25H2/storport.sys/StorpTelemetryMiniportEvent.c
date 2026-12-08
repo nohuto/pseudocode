@@ -34,7 +34,7 @@ void __fastcall StorpTelemetryMiniportEvent(__int64 a1, __int64 a2, int *a3, int
     }
     else
     {
-      StorpMeasuresMiniportEventAdapter(a1, (__int64)a3, (__int64)a3);
+      StorpMeasuresMiniportEventAdapter(a1, (__int64)a3);
     }
   }
   else if ( a2 )
@@ -43,6 +43,6 @@ void __fastcall StorpTelemetryMiniportEvent(__int64 a1, __int64 a2, int *a3, int
   }
   else
   {
-    StorpTelemetryMiniportEventAdapter(a1, (__int64)a3, (__int64)a3);
+    StorpTelemetryMiniportEventAdapter(a1, (__int64)a3);
   }
 }

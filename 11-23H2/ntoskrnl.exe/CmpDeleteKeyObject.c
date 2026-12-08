@@ -137,7 +137,7 @@ __int64 __fastcall CmpDeleteKeyObject(__int64 a1)
   --CurrentThread->KernelApcDisable;
   if ( CmpCallBackCount )
   {
-    if ( !(unsigned int)CmpIsRegistryLockAcquired() )
+    if ( !CmpIsRegistryLockAcquired() )
     {
       *(_QWORD *)&v75[0] = a1;
       CmpCallCallBacksEx(14, v75, 0LL, 1, 25, a1, (__int64)v65);
@@ -528,7 +528,7 @@ LABEL_125:
 LABEL_126:
     CmpFreePostBlock((PVOID)(v57 - 16));
   }
-  if ( CmpCallBackCount && !(unsigned int)CmpIsRegistryLockAcquired() && (_QWORD *)v65[0] != v65 )
+  if ( CmpCallBackCount && !CmpIsRegistryLockAcquired() && (_QWORD *)v65[0] != v65 )
   {
     v70 = v75;
     v73 = 0LL;

@@ -16,13 +16,7 @@
  *     MiRestrictRangeToNode
  */
 
-__int64 __fastcall MiAddPhysicalMemoryChunks(
-        ULONG *a1,
-        _QWORD *a2,
-        unsigned __int64 *a3,
-        unsigned __int64 a4,
-        int a5,
-        int a6)
+__int64 __fastcall MiAddPhysicalMemoryChunks(ULONG *a1, _QWORD *a2, unsigned __int64 *a3, ULONG_PTR a4, int a5, int a6)
 {
   int v6; // r14d
   int v7; // r10d
@@ -35,25 +29,25 @@ __int64 __fastcall MiAddPhysicalMemoryChunks(
   int v15; // r12d
   int v16; // r13d
   int v17; // r15d
-  unsigned __int64 v18; // rsi
+  ULONG_PTR v18; // rsi
   int v19; // eax
   int ClosestImplicitNode; // eax
   __int64 v21; // r11
   __int64 v22; // r10
   int v23; // r8d
   unsigned __int64 v24; // rcx
-  unsigned __int64 v25; // rcx
-  unsigned __int64 v26; // r9
+  ULONG_PTR v25; // rcx
+  ULONG_PTR v26; // r9
   unsigned __int64 v27; // rax
   ULONG_PTR v28; // r8
   __int64 v29; // r12
   __int64 i; // r13
   unsigned __int64 v31; // rcx
   unsigned __int64 v32; // rcx
-  unsigned __int64 v33; // r8
+  ULONG_PTR v33; // r8
   __int64 AvailablePagesExcludeSlists; // rax
   unsigned __int64 v35; // rax
-  unsigned __int64 v36; // rax
+  ULONG_PTR v36; // rax
   __int64 v37; // r8
   unsigned __int64 v38; // rdx
   int v39; // ecx
@@ -67,7 +61,7 @@ __int64 __fastcall MiAddPhysicalMemoryChunks(
   unsigned __int64 v47; // [rsp+50h] [rbp-41h]
   _QWORD v48[2]; // [rsp+58h] [rbp-39h] BYREF
   unsigned __int64 v49; // [rsp+68h] [rbp-29h]
-  unsigned __int64 v50; // [rsp+78h] [rbp-19h]
+  ULONG_PTR v50; // [rsp+78h] [rbp-19h]
   __int64 v51; // [rsp+80h] [rbp-11h]
   int v53; // [rsp+F0h] [rbp+5Fh]
 
@@ -265,7 +259,7 @@ LABEL_47:
           {
             if ( v17 == 2 )
             {
-              v32 = MiNodeAvailablePages(v51, 2LL, v18);
+              v32 = MiNodeAvailablePages(v51);
               if ( v32 >= 6 )
               {
                 goto LABEL_74;

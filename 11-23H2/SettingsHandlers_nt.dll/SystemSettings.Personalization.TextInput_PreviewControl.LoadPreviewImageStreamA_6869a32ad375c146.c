@@ -52,7 +52,7 @@ void __fastcall SystemSettings::Personalization::TextInput_PreviewControl::LoadP
         throw (winrt::hresult_canceled *)pExceptionObject;
       }
       *(_QWORD *)(a1 + 40) = a1 + 32;
-      if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(a1 + 40) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         goto LABEL_7;
       }
@@ -63,7 +63,7 @@ void __fastcall SystemSettings::Personalization::TextInput_PreviewControl::LoadP
       return;
     case 4:
 LABEL_7:
-      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(a1 + 40);
+      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
       *(_QWORD *)(a1 + 48) = *(_QWORD *)(a1 + 112);
       wil::com_ptr_t<IWeakReference,wil::err_failfast_policy>::try_query<IUnknown>(
         (struct IWeakReference **)(a1 + 24),

@@ -6,14 +6,13 @@
  *     <none>
  */
 
-__int64 __fastcall SGRDPgbFirstConnectionDone<int>::operator=(int a1, int *a2, __int64 a3)
+__int64 __fastcall SGRDPgbFirstConnectionDone<int>::operator=(__int64 a1, int *a2)
 {
-  int v3; // ebx
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
+  int v2; // ebx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
 
-  v3 = *a2;
-  *(_DWORD *)(W32GetUserSessionState(a1, (_DWORD)a2, a3) + 69968) = v3;
-  return W32GetUserSessionState(v5, v4, v6) + 69968;
+  v2 = *a2;
+  *(_DWORD *)(W32GetUserSessionState(a1, a2) + 69968) = v2;
+  return W32GetUserSessionState(v4, v3) + 69968;
 }

@@ -36,8 +36,7 @@ __int64 __fastcall CDuckingManager::ForEachDuckableSession(__int64 a1, __int64 a
     {
       std::forward_list<IAudioSessionInfo *>::_Assign_unchecked<std::_Flist_unchecked_const_iterator<std::_Flist_val<std::_Flist_simple_types<IAudioSessionInfo *>>,std::_Iterator_base0>,std::_Default_sentinel>(
         v14,
-        *(_QWORD **)(a1 + 64),
-        0LL);
+        *(_QWORD **)(a1 + 64));
     }
     if ( a1 != -24 )
     {

@@ -7,9 +7,9 @@
  *     MiReservePtes
  */
 
-unsigned __int64 __fastcall MiReservePageHash(unsigned int a1)
+__int64 __fastcall MiReservePageHash(unsigned int a1)
 {
-  unsigned __int64 result; // rax
+  __int64 result; // rax
 
   result = MiReservePtes(
              (__int64)&qword_140E369E8,
@@ -17,7 +17,7 @@ unsigned __int64 __fastcall MiReservePageHash(unsigned int a1)
            + (unsigned int)((a1 * (unsigned __int64)(unsigned int)dword_140E3630C) >> 12));
   if ( result )
   {
-    return (__int64)(result << 25) >> 16;
+    return result << 25 >> 16;
   }
   return result;
 }

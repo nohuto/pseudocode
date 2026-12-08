@@ -107,8 +107,7 @@ void __fastcall IppCreateForwardPath(
     KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
     IppPathSetStartOrContinueTimer(
       (_DWORD *)(a1 + 1216),
-      *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4,
-      1LL);
+      *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4);
   }
   else if ( unk_1C0222703 < 0 )
   {

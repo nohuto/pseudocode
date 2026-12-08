@@ -56,7 +56,7 @@ __int64 __fastcall EtwpGetTraceGroupInfo(__int64 a1, _DWORD *a2, _DWORD *a3, uns
   memset_0(a3, 0, *a4);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire((__int64)(BugCheckParameter2 + 83), 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)(BugCheckParameter2 + 83), 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2 + 166, 0LL) )
   {
@@ -186,7 +186,7 @@ __int64 __fastcall EtwpGetTraceGroupInfo(__int64 a1, _DWORD *a2, _DWORD *a3, uns
       v16 = KeGetCurrentThread();
       --v16->KernelApcDisable;
       v17 = (unsigned __int64 *)(v13[2] + 664LL);
-      v18 = KeAbPreAcquire((__int64)v17, 0LL, 0LL);
+      v18 = KeAbPreAcquire((__int64)v17, 0LL);
       v19 = v18;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v17, 0LL) )
       {
@@ -212,7 +212,7 @@ __int64 __fastcall EtwpGetTraceGroupInfo(__int64 a1, _DWORD *a2, _DWORD *a3, uns
         ExfReleasePushLock(v20);
       }
       KeAbPostRelease((ULONG_PTR)v20);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       ++v14;
     }
     v13 = (_QWORD *)*v13;
@@ -272,7 +272,7 @@ LABEL_55:
     v25 = BugCheckParameter2 + 83;
   }
   KeAbPostRelease((ULONG_PTR)v25);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   EtwpUnreferenceGuidEntry(BugCheckParameter2);
   *a4 = v12;
   return v24;

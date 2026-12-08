@@ -38,10 +38,10 @@ __int64 __fastcall AdtpBuildAccessReasonAuditString(
   int IsSDValidSelfRelative; // eax
   int v18; // eax
   int v19; // eax
-  __int64 v20; // rdx
-  unsigned int v21; // ebx
-  unsigned int v22; // r13d
-  __int64 v23; // r8
+  unsigned int v20; // ebx
+  unsigned int v21; // r13d
+  unsigned int v22; // r8d
+  unsigned __int8 v23; // al
   unsigned int v24; // r8d
   _WORD *v25; // r14
   int v26; // eax
@@ -184,17 +184,17 @@ LABEL_21:
     AdtpBuildContextFromSecurityDescriptor((void *)v51, (__int64)&v56);
   }
   v11 = 0LL;
+  v20 = 0;
   v21 = 0;
-  v22 = 0;
   while ( 2 )
   {
-    if ( v21 < 7 )
+    if ( v20 < 7 )
     {
-      v23 = *((unsigned int *)AdtpStandardAccessTypes + v21);
+      v22 = *((_DWORD *)AdtpStandardAccessTypes + v20);
       if ( v48 == 1 )
       {
-        v20 = (unsigned __int8)AdtpPermissionBitPosition(v23, v20, v23);
-        if ( *(_DWORD *)(a3 + 4 * v20 + 4) < (int)v11 )
+        v23 = AdtpPermissionBitPosition(v22);
+        if ( *(_DWORD *)(a3 + 4LL * v23 + 4) < (int)v11 )
         {
           v25 = &v61[16 * v13];
           v26 = AdtpBuildStagingReasonAuditStringInternal(
@@ -211,7 +211,7 @@ LABEL_21:
       }
       else
       {
-        v27 = *(_DWORD *)a3 & v23;
+        v27 = *(_DWORD *)a3 & v22;
         if ( v27 )
         {
           v25 = &v61[16 * v13];
@@ -236,12 +236,12 @@ LABEL_35:
           {
             goto LABEL_64;
           }
-          v22 += (unsigned __int16)*v25;
-          v50 = v22;
+          v21 += (unsigned __int16)*v25;
+          v50 = v21;
           ++v13;
         }
       }
-      ++v21;
+      ++v20;
       continue;
     }
     break;

@@ -30,29 +30,22 @@ __int64 __fastcall MiCachedPageFinish(__int64 a1, _QWORD *a2, unsigned __int64 a
   _QWORD *v21; // r14
   int v22; // ecx
   int v23; // eax
-  __int64 v24; // rdx
-  unsigned __int64 v25; // r8
-  __int64 v26; // r8
-  _QWORD *v27; // rax
+  unsigned __int64 v24; // r8
+  _QWORD *v25; // rax
   unsigned int i; // ecx
-  int v29; // eax
-  unsigned __int64 v30; // r8
-  char v31; // bp
-  unsigned __int64 v33; // rbx
-  __int64 v34; // r8
-  unsigned __int64 v35; // rcx
-  __int64 v36; // [rsp+20h] [rbp-48h]
-  __int64 v37; // [rsp+78h] [rbp+10h]
-  __int64 v39; // [rsp+88h] [rbp+20h]
+  int v27; // eax
+  unsigned __int64 v28; // r8
+  char v29; // bp
+  __int64 v31; // [rsp+78h] [rbp+10h]
+  __int64 v33; // [rsp+88h] [rbp+20h]
 
   v3 = 0LL;
   v4 = a3;
-  v39 = 0LL;
+  v33 = 0LL;
   if ( a3 )
   {
     v7 = 0LL;
-    v37 = 0LL;
-    v36 = 0LL;
+    v31 = 0LL;
     do
     {
       v8 = 48LL * *(_QWORD *)(a1 + 8 * v7 + 648);
@@ -132,68 +125,51 @@ LABEL_13:
             v23 |= 8u;
           }
         }
-        v24 = ((v8 / 48) & 0xFFFFFFFFFFLL) << 12;
-        v25 = v24 | MmProtectToPteMask[v23] & 0xFFF0000000000E7FuLL;
         if ( v20 < 0xFFFFF68000000000uLL || v20 > 0xFFFFF6FFFFFFFFFFuLL )
         {
-          v26 = v25 | 0x121;
+          v24 = (((v8 / 48) & 0xFFFFFFFFFFLL) << 12) | MmProtectToPteMask[v23] & 0xFFF0000000000E7FuLL | 0x121;
         }
         else
         {
-          v33 = v25 | 0x21;
           if ( v20 >= 0xFFFFF6FB40000000uLL && v20 <= 0xFFFFF6FB7FFFFFFFuLL )
           {
-            v33 = v25 | 0x8000000000000021uLL;
-            if ( v20 != 0xFFFFF6FB7DBEDF68uLL )
-            {
-              v33 = v24 & 0x7FFFFFFFFFFFFFDELL | MmProtectToPteMask[v23] & 0x7FF0000000000E5ELL | 0x21;
-            }
-            if ( (unsigned int)MiUserPdeOrAbove(v20, v24, v25, v15, v36) )
-            {
-              v33 |= 4uLL;
-            }
+            MiUserPdeOrAbove(v20);
           }
-          v34 = v33 | 4;
-          v35 = (__int64)((v20 << 25) - v36) >> 16;
-          if ( v35 >= 0x7FFFFFFF0000LL )
-          {
-            v34 = v33;
-          }
-          MiIsAddressGlobal(v35, v24, v34, v15, v36);
-          v7 = v37;
+          MiIsAddressGlobal((__int64)(v20 << 25) >> 16);
+          v7 = v31;
         }
-        v3 = v39;
-        *v21 = (((unsigned __int64)(unsigned __int8)word_140E2DD04 << 8) ^ (v26 ^ ((unsigned __int64)(unsigned __int8)word_140E2DD04 << 8)) & 0xFFFFFFFFFFFFFEFFuLL) & 0xF0FFFFFFFFFFFFFFuLL | 0xA00000000000000LL;
+        v3 = v33;
+        *v21 = (((unsigned __int64)(unsigned __int8)word_140E2DD04 << 8) ^ (v24 ^ ((unsigned __int64)(unsigned __int8)word_140E2DD04 << 8)) & 0xFFFFFFFFFFFFFEFFuLL) & 0xF0FFFFFFFFFFFFFFuLL | 0xA00000000000000LL;
         v4 = a3;
         *(_QWORD *)(v9 + 24) = *(_QWORD *)(v9 + 24) & 0xC000000000000000uLL | 1;
       }
-      v27 = (_QWORD *)(a1 + 136);
+      v25 = (_QWORD *)(a1 + 136);
       for ( i = 0; i < *(_DWORD *)(a1 + 60); ++i )
       {
-        if ( *v27 == v9 )
+        if ( *v25 == v9 )
         {
-          *v27 = 0LL;
-          v29 = --*(_DWORD *)(a1 + 56);
+          *v25 = 0LL;
+          v27 = --*(_DWORD *)(a1 + 56);
           _InterlockedAnd64((volatile signed __int64 *)(v9 + 24), 0x7FFFFFFFFFFFFFFFuLL);
-          if ( !v29 )
+          if ( !v27 )
           {
             *(_DWORD *)(a1 + 60) = 0;
           }
           break;
         }
-        ++v27;
+        ++v25;
       }
       if ( v13 )
       {
-        v30 = v19 >> 3;
-        v31 = v19 & 7;
-        *(_BYTE *)(a2[11] + v30) = *(_BYTE *)(v30 + a2[11]) | (1 << v31);
+        v28 = v19 >> 3;
+        v29 = v19 & 7;
+        *(_BYTE *)(a2[11] + v28) = *(_BYTE *)(v28 + a2[11]) | (1 << v29);
         ++a2[12];
-        *(_BYTE *)(a2[15] + v30) = *(_BYTE *)(v30 + a2[15]) | (1 << v31);
+        *(_BYTE *)(a2[15] + v28) = *(_BYTE *)(v28 + a2[15]) | (1 << v29);
         ++a2[16];
-        v39 = ++v3;
+        v33 = ++v3;
       }
-      v37 = ++v7;
+      v31 = ++v7;
     }
     while ( v7 < v4 );
   }

@@ -27,7 +27,7 @@ __int64 __fastcall MiSpecialPurposeMemoryChangePrepare(__int64 a1, _OWORD *a2, _
   v4 = (unsigned __int64 *)(a1 + 17672);
   *a3 = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire(a1 + 17672, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 17672, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

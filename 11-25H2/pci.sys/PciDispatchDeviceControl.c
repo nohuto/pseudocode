@@ -15,7 +15,7 @@ __int64 __fastcall PciDispatchDeviceControl(__int64 a1, _IRP *a2)
   v3 = *(_DWORD **)(a1 + 64);
   if ( v3 && *v3 == 1130980176 )
   {
-    return PciControl_DeviceControl(a1, a2, a1);
+    return PciControl_DeviceControl(a1, a2);
   }
   if ( v3[1] == 2 )
   {

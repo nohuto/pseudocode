@@ -35,20 +35,22 @@ __int64 __fastcall IvtIommuSendCommand(__int64 a1, unsigned __int64 a2, __int64 
   __int64 result; // rax
   _DWORD *SchedulerAssist; // r9
   __int64 v20; // rdx
-  __int64 v21; // rcx
-  unsigned __int8 v22; // al
+  _QWORD *v21; // rdx
+  __int64 v22; // r8
+  __int64 v23; // rcx
+  unsigned __int8 v24; // al
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v24; // r8
-  int v25; // eax
-  bool v26; // zf
-  signed __int32 v27[8]; // [rsp+0h] [rbp-78h] BYREF
+  _DWORD *v26; // r8
+  int v27; // eax
+  bool v28; // zf
+  signed __int32 v29[8]; // [rsp+0h] [rbp-78h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v29; // [rsp+80h] [rbp+8h]
-  int v30; // [rsp+90h] [rbp+18h]
+  __int64 v31; // [rsp+80h] [rbp+8h]
+  int v32; // [rsp+90h] [rbp+18h]
 
-  v30 = a3;
+  v32 = a3;
   v3 = *(_QWORD *)(a1 + 8);
-  v29 = v3;
+  v31 = v3;
   v6 = *(_QWORD *)(a1 + 128) >> ((*(_BYTE *)(a1 + 320) != 0) + 4);
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( (_DWORD)a3 == 1 )
@@ -73,7 +75,7 @@ __int64 __fastcall IvtIommuSendCommand(__int64 a1, unsigned __int64 a2, __int64 
       SchedulerAssist[5] |= v20;
     }
     KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 208), &LockHandle);
-    v3 = v29;
+    v3 = v31;
   }
   v8 = *(_QWORD *)(v3 + 136);
   if ( *(_BYTE *)(a1 + 320) )
@@ -106,7 +108,7 @@ __int64 __fastcall IvtIommuSendCommand(__int64 a1, unsigned __int64 a2, __int64 
     else
     {
       qword_140C62560(v11, a2, a3);
-      v3 = v29;
+      v3 = v31;
     }
   }
   v14 = *(_QWORD *)(a1 + 112);
@@ -127,16 +129,16 @@ __int64 __fastcall IvtIommuSendCommand(__int64 a1, unsigned __int64 a2, __int64 
   {
     if ( (*(_BYTE *)a2 & 0xF) == 9 )
     {
-      v15 = v16 + 2;
-      v17 -= (__int64)v16;
-      v21 = 2LL;
+      v21 = v16 + 2;
+      v22 = v17 - (_QWORD)v16;
+      v23 = 2LL;
       do
       {
-        *v15 = *(_QWORD *)((char *)v15 + v17);
-        ++v15;
-        --v21;
+        *v21 = *(_QWORD *)((char *)v21 + v22);
+        ++v21;
+        --v23;
       }
-      while ( v21 );
+      while ( v23 );
     }
     else
     {
@@ -152,21 +154,21 @@ __int64 __fastcall IvtIommuSendCommand(__int64 a1, unsigned __int64 a2, __int64 
     result = ((unsigned int)v8 ^ (16 * v10)) & 0x7FFF0;
   }
   *(_QWORD *)(v3 + 136) = result ^ v8;
-  _InterlockedOr(v27, 0);
-  if ( !v30 )
+  _InterlockedOr(v29, 0);
+  if ( !v32 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, (__int64)v15, v17, v3);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     if ( (_DWORD)KiIrqlFlags )
     {
-      v22 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v22 <= 0xFu && CurrentIrql <= 0xFu && v22 >= 2u )
+      v24 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v24 <= 0xFu && CurrentIrql <= 0xFu && v24 >= 2u )
       {
         CurrentPrcb = KeGetCurrentPrcb();
-        v24 = CurrentPrcb->SchedulerAssist;
-        v25 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-        v26 = (v25 & v24[5]) == 0;
-        v24[5] &= v25;
-        if ( v26 )
+        v26 = CurrentPrcb->SchedulerAssist;
+        v27 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+        v28 = (v27 & v26[5]) == 0;
+        v26[5] &= v27;
+        if ( v28 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

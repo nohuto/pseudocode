@@ -107,7 +107,7 @@ __int64 __fastcall sub_140C82754(__int64 *a1, ULONG_PTR a2, unsigned int a3)
   _QWORD *v91; // r9
   const char *v92; // rax
   int v93; // r11d
-  __int64 v94; // r8
+  unsigned __int64 v94; // r8
   unsigned int v95; // r10d
   __int64 v96; // rax
   __int64 v97; // r8
@@ -990,7 +990,7 @@ LABEL_152:
       v91 = (_QWORD *)((char *)v91 + 1);
       v94 = __ROL8__(v101 ^ v94, v93);
     }
-    for ( i = v94; ; v94 = (unsigned int)i ^ (unsigned int)v94 )
+    for ( i = v94; ; LODWORD(v94) = i ^ v94 )
     {
       i >>= 31;
       if ( !i )
@@ -998,9 +998,8 @@ LABEL_152:
         break;
       }
     }
-    LODWORD(v94) = v94 & 0x7FFFFFFF;
     ++v84;
-    v83[1] = v94;
+    v83[1] = v94 & 0x7FFFFFFF;
     ++v85;
     *(_DWORD *)(v76 + 2120) += v86;
     v83 += 12;
@@ -1014,7 +1013,7 @@ LABEL_152:
   if ( (*(_DWORD *)(v76 + 2520) & 0x8100000) == 0 && (*(_DWORD *)(v76 + 2524) & 0x8000) != 0 )
   {
     v103[8] |= 1u;
-    if ( (unsigned int)sub_140C879D0(v76, v104, v94, v91) )
+    if ( (unsigned int)sub_140C879D0(v76, v104) )
     {
       v103[8] |= 4u;
     }
@@ -1141,7 +1140,7 @@ LABEL_152:
     *((_DWORD *)v105 + 513) = v127;
     goto LABEL_220;
   }
-  v44 = sub_140C867A8(v105, v127, *((_DWORD *)v105 + 593), v120);
+  v44 = sub_140C867A8(v105, v127, *((_DWORD *)v105 + 593));
   if ( !v44 )
   {
     goto LABEL_253;
@@ -1567,7 +1566,7 @@ LABEL_278:
       }
       else
       {
-        v375 = sub_140C867A8((_DWORD *)v44, v227, *(_DWORD *)(v44 + 2372), v369);
+        v375 = sub_140C867A8((_DWORD *)v44, v227, *(_DWORD *)(v44 + 2372));
         v44 = v375;
         if ( !v375 )
         {

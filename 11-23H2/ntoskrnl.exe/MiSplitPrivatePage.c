@@ -288,7 +288,7 @@ LABEL_52:
       *(_QWORD *)v6 = v43;
       if ( v44 )
       {
-        MiWritePteShadow(v6, v43);
+        MiWritePteShadow(v6);
       }
       v17 = ProtoPteAddress;
 LABEL_7:
@@ -398,7 +398,7 @@ LABEL_19:
     *(_QWORD *)v6 = v26;
     if ( v25 )
     {
-      MiWritePteShadow(v6, v26);
+      MiWritePteShadow(v6);
     }
   }
 LABEL_21:

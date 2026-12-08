@@ -27,21 +27,19 @@ __int64 __fastcall SystemSettings::DataModel::CInBoxATRegListSetting::GetPossibl
   __int64 result; // rax
   __int64 *v8; // rsi
   struct IInspectable *v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // r8
+  __int64 v10; // rbx
+  int v11; // ebx
   __int64 v12; // rbx
-  int v13; // ebx
-  __int64 v14; // rbx
-  __int64 v15; // r15
-  const unsigned __int16 *v16; // rcx
+  __int64 v13; // r15
+  const unsigned __int16 *v14; // rcx
+  int v15; // eax
+  unsigned int v16; // edi
   int v17; // eax
   unsigned int v18; // edi
   int v19; // eax
-  unsigned int v20; // edi
-  int v21; // eax
-  unsigned int v22; // ebx
+  unsigned int v20; // ebx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  struct IInspectable *v24; // [rsp+48h] [rbp+10h] BYREF
+  struct IInspectable *v22; // [rsp+48h] [rbp+10h] BYREF
 
   *a2 = 0LL;
   try
@@ -63,84 +61,81 @@ __int64 __fastcall SystemSettings::DataModel::CInBoxATRegListSetting::GetPossibl
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 35);
       *v8 = 0LL;
       v9 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-      v24 = v9;
-      v12 = 0LL;
+      v22 = v9;
+      v10 = 0LL;
       if ( v9 )
       {
-        v12 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                (__int64)v9,
-                v10,
-                v11);
-        v24 = 0LL;
+        v10 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v9);
+        v22 = 0LL;
       }
-      Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v24);
-      if ( v12 )
+      Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v22);
+      if ( v10 )
       {
-        *v8 = v12;
-        v13 = 0;
+        *v8 = v10;
+        v11 = 0;
       }
       else
       {
-        v13 = -2147024882;
+        v11 = -2147024882;
       }
-      if ( v13 < 0 )
+      if ( v11 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           688LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\acccommon.cpp",
-          (const char *)(unsigned int)v13);
-        return (unsigned int)v13;
+          (const char *)(unsigned int)v11);
+        return (unsigned int)v11;
       }
-      v14 = *((_QWORD *)this + 32);
-      v15 = *((_QWORD *)this + 33);
-      while ( v14 != v15 )
+      v12 = *((_QWORD *)this + 32);
+      v13 = *((_QWORD *)this + 33);
+      while ( v12 != v13 )
       {
-        v24 = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-        v16 = (const unsigned __int16 *)v14;
-        if ( *(_QWORD *)(v14 + 24) >= 8uLL )
+        v22 = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+        v14 = (const unsigned __int16 *)v12;
+        if ( *(_QWORD *)(v12 + 24) >= 8uLL )
         {
-          v16 = *(const unsigned __int16 **)v14;
+          v14 = *(const unsigned __int16 **)v12;
         }
-        v17 = SystemSettings::DataModel::PropValueHelper::CreateString(v16, &v24);
-        v18 = v17;
-        if ( v17 < 0 )
+        v15 = SystemSettings::DataModel::PropValueHelper::CreateString(v14, &v22);
+        v16 = v15;
+        if ( v15 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             694LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\acccommon.cpp",
-            (const char *)(unsigned int)v17);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-          return v18;
+            (const char *)(unsigned int)v15);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+          return v16;
         }
-        v19 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+        v17 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
                 *v8,
                 0,
-                (__int64)v24,
+                (__int64)v22,
                 1);
-        v20 = v19;
-        if ( v19 < 0 )
+        v18 = v17;
+        if ( v17 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             695LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\acccommon.cpp",
-            (const char *)(unsigned int)v19);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-          return v20;
+            (const char *)(unsigned int)v17);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+          return v18;
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-        v14 += 40LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+        v12 += 40LL;
       }
     }
-    v21 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
+    v19 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
             *v8,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
             a2);
-    v22 = v21;
-    if ( v21 >= 0 )
+    v20 = v19;
+    if ( v19 >= 0 )
     {
       result = 0LL;
     }
@@ -150,8 +145,8 @@ __int64 __fastcall SystemSettings::DataModel::CInBoxATRegListSetting::GetPossibl
         retaddr,
         699LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\acccommon.cpp",
-        (const char *)(unsigned int)v21);
-      result = v22;
+        (const char *)(unsigned int)v19);
+      result = v20;
     }
   }
   catch ( ... )

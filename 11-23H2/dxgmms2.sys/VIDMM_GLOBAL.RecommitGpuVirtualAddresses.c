@@ -11,7 +11,7 @@
 __int64 __fastcall VIDMM_GLOBAL::RecommitGpuVirtualAddresses(VIDMM_GLOBAL *this, __int64 a2)
 {
   volatile signed __int32 *v3; // rbx
-  __int64 v5; // rdi
+  unsigned int v5; // edi
   _QWORD *v6; // r8
   CVirtualAddressAllocator ***v7; // rdx
   CVirtualAddressAllocator ***v8; // rcx
@@ -26,7 +26,7 @@ __int64 __fastcall VIDMM_GLOBAL::RecommitGpuVirtualAddresses(VIDMM_GLOBAL *this,
   p2 = &v14;
   v3 = (volatile signed __int32 *)((char *)this + 41072);
   v14 = (CVirtualAddressAllocator *)&v14;
-  LODWORD(v5) = 0;
+  v5 = 0;
   DXGPUSHLOCK::AcquireShared((PULONG_PTR)this + 5134);
   v6 = (_QWORD *)*((_QWORD *)this + 5140);
   if ( v6 != (_QWORD *)((char *)this + 41120) )
@@ -62,17 +62,9 @@ __int64 __fastcall VIDMM_GLOBAL::RecommitGpuVirtualAddresses(VIDMM_GLOBAL *this,
     if ( v10 < 0 )
     {
       WdLogSingleEntry2(1LL, a2, v10);
-      DxgkLogInternalTriageEvent(
-        v12,
-        0x40000LL,
-        v13,
-        (__int64)L"Failed to recommit virtual address ranges for the adapters: 0x%I64x. Status: 0x%I64x",
-        a2,
-        v5,
-        0LL,
-        0LL);
-      return (unsigned int)v5;
+      DxgkLogInternalTriageEvent(v12, 0x40000LL, v13);
+      return v5;
     }
   }
-  return (unsigned int)v5;
+  return v5;
 }

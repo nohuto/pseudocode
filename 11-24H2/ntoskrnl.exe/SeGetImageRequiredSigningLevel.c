@@ -9,7 +9,7 @@
  *     SeCompareSigningLevels
  */
 
-__int64 __fastcall SeGetImageRequiredSigningLevel(__int64 Object, __int64 a2, char a3, char a4, char *a5)
+__int64 __fastcall SeGetImageRequiredSigningLevel(__int64 Object, char a2, char a3, char a4, char *a5)
 {
   unsigned int v5; // ebp
   PVOID v6; // r15
@@ -43,7 +43,7 @@ __int64 __fastcall SeGetImageRequiredSigningLevel(__int64 Object, __int64 a2, ch
   Process = KeGetCurrentThread()->ApcState.Process;
   if ( !a3
     || (a2 & 0x10) != 0
-    || (LOBYTE(a2) = a3, LOBYTE(Object) = a4, (unsigned int)SeCompareSigningLevels(Object, a2))
+    || (LOBYTE(Object) = a4, (unsigned int)SeCompareSigningLevels(Object))
     || (Process[3].ActiveGroupsMask.Masks[1] & 0x70000) != 0
     || a3 != 6 )
   {

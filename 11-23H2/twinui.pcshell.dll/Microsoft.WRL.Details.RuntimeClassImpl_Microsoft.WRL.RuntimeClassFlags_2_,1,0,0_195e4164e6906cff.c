@@ -39,8 +39,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IAllUpViewService,IEdgeUiTouchInvocation,IAllUpViewInvoker>::CanCastTo(
                 v5 + 24,
-                v4,
-                (__int64)v3);
+                v4);
   if ( CanCastTo >= 0 )
   {
 LABEL_4:

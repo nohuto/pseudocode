@@ -45,7 +45,7 @@ NTSTATUS NtUserCheckProcessForClipboardAccess(ULONG ProcessId, PULONG GrantedAcc
     CLockProcessByPid::~CLockProcessByPid((CLockProcessByPid *)v19);
     for ( i = *(_QWORD *)(ProcessInfo + 344); i; i = *(_QWORD *)(i + 696) )
     {
-      LODWORD(v5) = InForegroundQueue((const struct tagPROCESSINFO **)i, 1);
+      LODWORD(v5) = InForegroundQueue((const struct tagPROCESSINFO **)i, 1u);
       if ( (_DWORD)v5 )
       {
         break;

@@ -27,14 +27,12 @@ void NdisMIdleNotificationConfirm(NDIS_HANDLE MiniportAdapterHandle, NDIS_DEVICE
   KIRQL v9; // al
   KIRQL v10; // al
   int v11; // ebp
-  unsigned int v12; // eax
-  unsigned int v13; // ebp
+  int v12; // ebp
+  __int64 v13; // rbx
   __int64 v14; // rbx
-  unsigned int v15; // eax
-  __int64 v16; // rbx
-  KIRQL v17; // al
-  KIRQL v18; // bl
-  char v19[8]; // [rsp+28h] [rbp-40h]
+  KIRQL v15; // al
+  KIRQL v16; // bl
+  char v17[8]; // [rsp+28h] [rbp-40h]
 
   v2 = *((_QWORD *)MiniportAdapterHandle + 556);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -75,61 +73,59 @@ void NdisMIdleNotificationConfirm(NDIS_HANDLE MiniportAdapterHandle, NDIS_DEVICE
     v12 = ndisRequestWaitWake(
             (struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle,
             (PREQUEST_POWER_COMPLETE)ndisIdleWaitWakeCallback);
-    v13 = v12;
     if ( v12 != 259 )
     {
-      v14 = *((_QWORD *)MiniportAdapterHandle + 556);
-      NdisTraceLoggingUnexpectedSelectiveSuspendError((struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle, 1LL, v12);
-      *(_WORD *)(v14 + 626) = *(_WORD *)(v14 + 624);
-      *(_WORD *)(v14 + 624) = 1;
+      v13 = *((_QWORD *)MiniportAdapterHandle + 556);
+      NdisTraceLoggingUnexpectedSelectiveSuspendError((struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle);
+      *(_WORD *)(v13 + 626) = *(_WORD *)(v13 + 624);
+      *(_WORD *)(v13 + 624) = 1;
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        *(_DWORD *)v19 = v13;
+        *(_DWORD *)v17 = v12;
         WPP_RECORDER_SF_dq(
           WPP_GLOBAL_Control->AutoLogContext,
           2u,
           0xFu,
           0x10u,
           (LPGUID)&WPP_ead5d620792839d6c769c6a7d1e21f76_Traceguids,
-          *(_QWORD *)v19,
+          *(_QWORD *)v17,
           MiniportAdapterHandle);
       }
     }
     *(_DWORD *)(v2 + 696) = IdlePowerState;
-    v15 = ndisRequestDeviceLowPower(
+    v11 = ndisRequestDeviceLowPower(
             (struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle,
             (POWER_STATE)IdlePowerState,
             (PREQUEST_POWER_COMPLETE)ndisPowerSuspendRequestComplete,
             MiniportAdapterHandle,
             NdisMEventDx_SSIdle);
-    v11 = v15;
-    if ( v15 == 259 )
+    if ( v11 == 259 )
     {
       ndisWaitForKernelObject((void *)(v2 + 176));
     }
     else
     {
-      v16 = *((_QWORD *)MiniportAdapterHandle + 556);
-      NdisTraceLoggingUnexpectedSelectiveSuspendError((struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle, 2LL, v15);
-      *(_WORD *)(v16 + 626) = *(_WORD *)(v16 + 624);
-      *(_WORD *)(v16 + 624) = 2;
+      v14 = *((_QWORD *)MiniportAdapterHandle + 556);
+      NdisTraceLoggingUnexpectedSelectiveSuspendError((struct _NDIS_MINIPORT_BLOCK *)MiniportAdapterHandle);
+      *(_WORD *)(v14 + 626) = *(_WORD *)(v14 + 624);
+      *(_WORD *)(v14 + 624) = 2;
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        *(_DWORD *)v19 = v11;
+        *(_DWORD *)v17 = v11;
         WPP_RECORDER_SF_dq(
           WPP_GLOBAL_Control->AutoLogContext,
           2u,
           0xFu,
           0x11u,
           (LPGUID)&WPP_ead5d620792839d6c769c6a7d1e21f76_Traceguids,
-          *(_QWORD *)v19,
+          *(_QWORD *)v17,
           MiniportAdapterHandle);
       }
-      v17 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v2);
+      v15 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v2);
       *(_DWORD *)(v2 + 504) &= ~8u;
-      v18 = v17;
+      v16 = v15;
       KeSetEvent((PRKEVENT)(v2 + 176), 0, 0);
-      KeReleaseSpinLock((PKSPIN_LOCK)v2, v18);
+      KeReleaseSpinLock((PKSPIN_LOCK)v2, v16);
     }
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {

@@ -42,7 +42,7 @@ __int64 __fastcall MiGetSpecialPurposeMemoryPartitionForCaching(__int64 a1, __in
   v8 = (signed __int64 *)(a1 + 17672);
   v6 = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v9 = KeAbPreAcquire(a1 + 17672, 0LL, 0LL);
+  v9 = KeAbPreAcquire(a1 + 17672, 0LL);
   if ( _InterlockedCompareExchange64(v8, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v8, 0, v9, (__int64)v8);

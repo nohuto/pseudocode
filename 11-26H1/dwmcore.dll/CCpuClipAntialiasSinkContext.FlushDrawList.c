@@ -63,7 +63,7 @@ __int64 __fastcall CCpuClipAntialiasSinkContext::FlushDrawList(
   float v36; // xmm2_4
   _DWORD *v37; // rax
   _DWORD *v38; // rax
-  _BYTE *v39; // r8
+  __int64 v39; // r8
   __int64 v40; // rdx
   CDrawingContext *v41; // r14
   CCpuClipAntialiasSinkContext *v42; // rbx
@@ -333,14 +333,15 @@ LABEL_45:
       v38[2] = v35;
       v29 = (float **)v62;
     }
-    v39 = v73;
+    v39 = (__int64)v73;
     v40 = *(_QWORD *)v72;
     if ( v73 == *(_BYTE **)v72
-      || (std::_List_val_std::_List_simple_types_CCpuClipAntialiasSinkContext::SinkRenderCommand___::_Sort__CCpuClipAntialiasSinkContext::ProcessRenderCommands_OverlapPass_::_18_::_lambda_2___(
+      || (LOBYTE(v39) = v60,
+          std::_List_val_std::_List_simple_types_CCpuClipAntialiasSinkContext::SinkRenderCommand___::_Sort__CCpuClipAntialiasSinkContext::ProcessRenderCommands_OverlapPass_::_18_::_lambda_2___(
             v29,
             v63,
-            v60),
-          v39 = v73,
+            v39),
+          v39 = (__int64)v73,
           v40 = *(_QWORD *)v72,
           v73 == *(_BYTE **)v72) )
     {
@@ -389,10 +390,10 @@ LABEL_45:
         }
         goto LABEL_54;
       }
-      v39 = v73;
+      v39 = (__int64)v73;
       v40 = *(_QWORD *)v72;
     }
-    v45 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)&v39[-v40] >> 2);
+    v45 = 0xAAAAAAAAAAAAAAABuLL * ((v39 - v40) >> 2);
     if ( v45 )
     {
       stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v68, v40, v45);

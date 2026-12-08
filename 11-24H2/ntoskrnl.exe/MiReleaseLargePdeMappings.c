@@ -23,7 +23,7 @@ __int64 __fastcall MiReleaseLargePdeMappings(__int64 a1, _QWORD *a2, BOOL a3)
   unsigned __int64 v5; // rdi
   __int64 v6; // rsi
   int v7; // r11d
-  unsigned int v8; // eax
+  int v8; // eax
   int v9; // r9d
   __int64 DemandZeroPte; // rbx
   __int64 v11; // r11
@@ -40,7 +40,7 @@ __int64 __fastcall MiReleaseLargePdeMappings(__int64 a1, _QWORD *a2, BOOL a3)
   signed __int32 v23[8]; // [rsp+0h] [rbp-198h] BYREF
   char v24; // [rsp+30h] [rbp-168h]
   BOOL MayNeedFlush; // [rsp+34h] [rbp-164h]
-  unsigned int v26; // [rsp+38h] [rbp-160h]
+  int v26; // [rsp+38h] [rbp-160h]
   unsigned __int64 v27; // [rsp+40h] [rbp-158h]
   __int64 v28; // [rsp+48h] [rbp-150h]
   unsigned __int64 v29; // [rsp+50h] [rbp-148h]

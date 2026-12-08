@@ -113,7 +113,7 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::ExpandLargePagePte(
   {
     _InterlockedIncrement(&dword_1C00768CC);
     WdLogSingleEntry1(6LL, 5522LL);
-    DxgkLogInternalTriageEvent(v27, 262145LL, v28, (__int64)L"Failed to create a page table", 5522LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v27, 262145LL, v28);
     return 3221225495LL;
   }
 }

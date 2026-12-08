@@ -12,127 +12,124 @@
  *     RemoveHmodDependency
  */
 
-void __fastcall DestroyEventHook(struct _HEAD *a1, int a2, __int64 a3)
+void __fastcall DestroyEventHook(struct _HEAD *a1, __int64 a2)
 {
-  int v4; // edi
+  int v3; // edi
   __int64 UserSessionState; // rax
-  int v6; // edx
-  int v7; // ecx
-  __int64 v8; // r8
-  __int64 v9; // rsi
-  _DWORD *v10; // r8
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rsi
   struct _HEAD **i; // rcx
-  struct _HEAD *v12; // rax
+  struct _HEAD *v9; // rax
+  __int64 v10; // rdx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   __int64 v13; // rdx
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
-  int v17; // edx
+  tagDomLock *v14; // rcx
+  _DWORD *v15; // r8
+  int v16; // r9d
+  unsigned int v17; // r10d
   int v18; // ecx
-  __int64 v19; // r8
-  int v20; // r9d
-  unsigned int v21; // r10d
-  int v22; // ecx
-  _BYTE v23[8]; // [rsp+20h] [rbp-40h] BYREF
-  tagDomLock *v24; // [rsp+28h] [rbp-38h] BYREF
-  char v25; // [rsp+30h] [rbp-30h]
-  char v26; // [rsp+50h] [rbp-10h]
+  _BYTE v19[8]; // [rsp+20h] [rbp-40h] BYREF
+  tagDomLock *v20; // [rsp+28h] [rbp-38h] BYREF
+  char v21; // [rsp+30h] [rbp-30h]
+  char v22; // [rsp+50h] [rbp-10h]
 
-  v4 = 0;
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
+  v3 = 0;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( ExIsResourceAcquiredExclusiveLite(*(PERESOURCE *)(UserSessionState + 43488)) != 1 )
   {
     __int2c();
   }
-  v9 = W32GetUserSessionState(v7, v6, v8);
-  IdentifyPrimaryDestroyTarget::IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)v23, a1);
+  v7 = W32GetUserSessionState(v6, v5);
+  IdentifyPrimaryDestroyTarget::IdentifyPrimaryDestroyTarget((IdentifyPrimaryDestroyTarget *)v19, a1);
   *((_DWORD *)a1 + 10) |= 1u;
-  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v24);
-  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)&v24);
+  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v20);
+  DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)&v20);
   if ( (unsigned int)HMMarkObjectDestroy((__int64)a1) )
   {
-    if ( v26 && v24 )
+    if ( v22 && v20 )
     {
-      if ( v25 )
+      if ( v21 )
       {
-        tagDomLock::UnLockExclusive(v24);
+        tagDomLock::UnLockExclusive(v20);
       }
       else
       {
-        tagDomLock::UnLockShared(v24);
+        tagDomLock::UnLockShared(v20);
       }
     }
-    for ( i = (struct _HEAD **)(v9 + 71864); ; i = (struct _HEAD **)((char *)v12 + 24) )
+    for ( i = (struct _HEAD **)(v7 + 71864); ; i = (struct _HEAD **)((char *)v9 + 24) )
     {
-      v12 = *i;
+      v9 = *i;
       if ( !*i )
       {
         break;
       }
-      if ( v12 == a1 )
+      if ( v9 == a1 )
       {
         *i = (struct _HEAD *)*((_QWORD *)a1 + 3);
         break;
       }
     }
-    v13 = *(_QWORD *)(v9 + 71864);
-    while ( v13 )
+    v10 = *(_QWORD *)(v7 + 71864);
+    while ( v10 )
     {
-      v10 = &unk_1403653F4;
-      v20 = 0;
-      v21 = 0;
+      v15 = &unk_1403653F4;
+      v16 = 0;
+      v17 = 0;
       do
       {
-        if ( *(v10 - 1) > *(_DWORD *)(v13 + 36) )
+        if ( *(v15 - 1) > *(_DWORD *)(v10 + 36) )
         {
           break;
         }
-        LODWORD(i) = ++v21;
-        if ( (unsigned int)(*((_DWORD *)&unk_1403653F0 + 2 * v21) - 1) >= *(_DWORD *)(v13 + 32) )
+        i = (struct _HEAD **)++v17;
+        if ( (unsigned int)(*((_DWORD *)&unk_1403653F0 + 2 * v17) - 1) >= *(_DWORD *)(v10 + 32) )
         {
-          v20 |= *v10;
+          v16 |= *v15;
         }
-        v10 += 2;
+        v15 += 2;
       }
-      while ( v21 < 0xF );
-      v13 = *(_QWORD *)(v13 + 24);
-      v4 |= v20;
+      while ( v17 < 0xF );
+      v10 = *(_QWORD *)(v10 + 24);
+      v3 |= v16;
     }
-    *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState((_DWORD)i, 0, v10) + 21040) + 1892LL) = v4;
-    v22 = *((_DWORD *)a1 + 18);
-    if ( v22 >= 0 )
+    *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(i, 0LL) + 21040) + 1892LL) = v3;
+    v18 = *((_DWORD *)a1 + 18);
+    if ( v18 >= 0 )
     {
-      RemoveHmodDependency(v22);
+      RemoveHmodDependency(v18);
     }
-    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v24);
-    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)&v24);
+    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v20);
+    DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)&v20);
     HMFreeObject((__int64)a1);
-    if ( v26 )
+    if ( v22 )
     {
-      v18 = (int)v24;
-      if ( v24 )
+      v14 = v20;
+      if ( v20 )
       {
-        if ( v25 )
+        if ( v21 )
         {
-          tagDomLock::UnLockExclusive(v24);
+          tagDomLock::UnLockExclusive(v20);
         }
         else
         {
-          tagDomLock::UnLockShared(v24);
+          tagDomLock::UnLockShared(v20);
         }
       }
     }
-    if ( v23[0] )
+    if ( v19[0] )
     {
-      *(_QWORD *)(W32GetUserSessionState(v18, v17, v19) + 20936) = 0LL;
+      *(_QWORD *)(W32GetUserSessionState(v14, v13) + 20936) = 0LL;
     }
   }
   else
   {
-    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)&v24);
-    if ( v23[0] )
+    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)&v20);
+    if ( v19[0] )
     {
-      *(_QWORD *)(W32GetUserSessionState(v15, v14, v16) + 20936) = 0LL;
+      *(_QWORD *)(W32GetUserSessionState(v12, v11) + 20936) = 0LL;
     }
   }
 }

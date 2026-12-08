@@ -20,20 +20,18 @@ __int64 __fastcall QimInspectCreateEndpoint(__int64 a1, __int64 a2, __int16 a3, 
   int EffectiveContainerId; // r9d
   __int64 v9; // rdi
   __int128 v10; // xmm0
-  __int64 v12; // rdx
-  __int64 *v13; // rsi
-  __int64 v14; // rsi
-  int v15; // eax
-  int v16; // ebp
+  __int64 *v12; // rsi
+  __int64 v13; // rsi
+  int v14; // eax
+  int v15; // ebp
   _QWORD *Pool2; // rax
-  __int64 v18; // rdx
   KIRQL NewIrql[8]; // [rsp+20h] [rbp-58h] BYREF
-  __int128 v20; // [rsp+28h] [rbp-50h] BYREF
-  int v21; // [rsp+38h] [rbp-40h]
+  __int128 v18; // [rsp+28h] [rbp-50h] BYREF
+  int v19; // [rsp+38h] [rbp-40h]
 
   v4 = a2 + 632;
-  v21 = 0;
-  v20 = 0LL;
+  v19 = 0;
+  v18 = 0LL;
   KeInitializeSpinLock((PKSPIN_LOCK)(a2 + 632));
   *(_DWORD *)(v4 + 8) = 0;
   if ( a4 == 6 )
@@ -44,7 +42,7 @@ __int64 __fastcall QimInspectCreateEndpoint(__int64 a1, __int64 a2, __int16 a3, 
   {
     *(_DWORD *)(v4 + 16) |= 2u;
   }
-  EffectiveContainerId = PsGetEffectiveContainerId(2LL, (__int64)KeGetCurrentThread(), (__int64)&v20);
+  EffectiveContainerId = PsGetEffectiveContainerId(2LL, (__int64)KeGetCurrentThread(), (__int64)&v18);
   if ( EffectiveContainerId < 0 )
   {
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -60,7 +58,7 @@ __int64 __fastcall QimInspectCreateEndpoint(__int64 a1, __int64 a2, __int16 a3, 
   }
   else
   {
-    *(_OWORD *)(v4 + 32) = v20;
+    *(_OWORD *)(v4 + 32) = v18;
   }
   if ( a3 == 2 )
   {
@@ -118,20 +116,20 @@ LABEL_21:
   }
   NewIrql[0] = 0;
   RtlAcquireReadLock((volatile signed __int32 *)(a1 + 632), NewIrql);
-  v13 = *(__int64 **)(a1 + 656);
-  if ( !v13 || (v14 = *v13) == 0 )
+  v12 = *(__int64 **)(a1 + 656);
+  if ( !v12 || (v13 = *v12) == 0 )
   {
     _InterlockedDecrement((volatile signed __int32 *)(v9 + 8));
     KeLowerIrql(NewIrql[0]);
     return 0LL;
   }
-  v15 = EQoSReferenceQoSFlow(v14, v12);
+  v14 = EQoSReferenceQoSFlow(v13);
   _InterlockedDecrement((volatile signed __int32 *)(v9 + 8));
-  v16 = v15;
+  v15 = v14;
   KeLowerIrql(NewIrql[0]);
-  if ( v16 < 0 )
+  if ( v15 < 0 )
   {
-    return (unsigned int)v16;
+    return (unsigned int)v15;
   }
   Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x18uLL, 'eSQE');
   if ( Pool2 )
@@ -139,9 +137,9 @@ LABEL_21:
     Pool2[1] = 0LL;
     Pool2[2] = 0LL;
     *(_QWORD *)(v4 + 24) = Pool2;
-    *Pool2 = v14;
+    *Pool2 = v13;
     goto LABEL_9;
   }
-  EQoSDereferenceQoSFlow(v14, v18);
+  EQoSDereferenceQoSFlow(v13);
   return 3221225495LL;
 }

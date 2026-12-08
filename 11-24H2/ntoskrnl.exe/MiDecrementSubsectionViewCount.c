@@ -19,7 +19,7 @@
  *     MiUpdateSubsectionCrossPartitionRefs
  */
 
-__int64 __fastcall MiDecrementSubsectionViewCount(__int64 *BugCheckParameter2, __int64 Blink_high)
+__int64 __fastcall MiDecrementSubsectionViewCount(__int64 *BugCheckParameter2, char a2)
 {
   __int64 v2; // r8
   ULONG_PTR v3; // r10
@@ -41,31 +41,25 @@ __int64 __fastcall MiDecrementSubsectionViewCount(__int64 *BugCheckParameter2, _
     KeBugCheckEx(0x1Au, 0x42001uLL, (ULONG_PTR)BugCheckParameter2, 0LL, 0LL);
   }
   v4 = 0LL;
-  if ( (Blink_high & 4) == 0
-    && (Blink_high & 8) != 0
+  if ( (a2 & 4) == 0
+    && (a2 & 8) != 0
     && (*(_BYTE *)(v2 + 62) & 0xC) == 0
     && (*(_QWORD *)(v2 + 64) || (*(_DWORD *)(v2 + 92) & 0x10000) == 0) )
   {
-    if ( (Blink_high & 0x10) != 0 )
+    if ( (a2 & 0x10) != 0 )
     {
       v7 = 0LL;
     }
-    else if ( (Blink_high & 0x80u) != 0LL )
-    {
-      v7 = &MiSystemPartition;
-    }
     else
     {
-      Blink_high = HIWORD(KeGetCurrentThread()->ApcState.Process[2].ProcessListEntry.Blink);
-      v7 = (ULONG *)*((_QWORD *)qword_140E30108 + Blink_high);
+      v7 = a2 < 0
+         ? &MiSystemPartition
+         : (ULONG *)*((_QWORD *)qword_140E30108
+                    + HIWORD(KeGetCurrentThread()->ApcState.Process[2].ProcessListEntry.Blink));
     }
     if ( v7 != *((ULONG **)qword_140E30108 + (*(_WORD *)(v2 + 60) & 0x3FF)) )
     {
-      SubsectionHoldingCrossPartitionReferences = MiGetSubsectionHoldingCrossPartitionReferences(
-                                                    (__int64)BugCheckParameter2,
-                                                    Blink_high,
-                                                    v2,
-                                                    0LL);
+      SubsectionHoldingCrossPartitionReferences = MiGetSubsectionHoldingCrossPartitionReferences((__int64)BugCheckParameter2);
       v9 = *(_DWORD *)(MiGetSubsectionHoldingCrossPartitionReferences(SubsectionHoldingCrossPartitionReferences) + 48) & 0x3FFFFFFF;
       if ( v9 != 0x3FFFFFFF )
       {

@@ -20,8 +20,7 @@ NTSTATUS __fastcall xxxSetCsrssThreadDesktop(_DWORD *Object, PVOID *a2)
   _DWORD *v7; // rax
   NTSTATUS result; // eax
   ULONG v9; // eax
-  __int64 v10; // rdx
-  _OWORD v11[3]; // [rsp+40h] [rbp-38h] BYREF
+  _OWORD v10[3]; // [rsp+40h] [rbp-38h] BYREF
 
   if ( (Object[12] & 8) != 0 )
   {
@@ -49,10 +48,10 @@ NTSTATUS __fastcall xxxSetCsrssThreadDesktop(_DWORD *Object, PVOID *a2)
       {
         if ( v7 )
         {
-          memset(v11, 0, sizeof(v11));
-          while ( (unsigned int)xxxInternalGetMessage(v11, 0LL, 0, 0, 3, 0) )
+          memset(v10, 0, sizeof(v10));
+          while ( (unsigned int)xxxInternalGetMessage(v10, 0LL, 0, 0, 3, 0) )
           {
-            xxxDispatchMessage((__int64)v11, v10);
+            xxxDispatchMessage((__int64)v10);
           }
         }
         v6 = xxxSetThreadDesktop(0LL, (__int64)Object);

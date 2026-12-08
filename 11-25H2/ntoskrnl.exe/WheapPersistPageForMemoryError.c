@@ -56,7 +56,7 @@ void __fastcall WheapPersistPageForMemoryError(__int64 a1)
               L"UncorrectedBadMemoryPage",
               (__int64)&WheapHardwareErrorGuid,
               (__int64)&v9,
-              8u,
+              8,
               7);
           }
         }

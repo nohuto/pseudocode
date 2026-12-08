@@ -96,14 +96,14 @@ __int64 __fastcall RaidAdapterScsiGetInquiryDataIoctl(__int64 a1, __int64 a2)
   __int64 v84; // r9
   __int64 v85; // r8
   char v86; // al
-  __int64 v87; // r8
-  unsigned int v88; // r11d
-  _BYTE *v89; // r10
-  __int64 v90; // r9
+  unsigned int v87; // r11d
+  _BYTE *v88; // r10
+  _BYTE *v89; // r9
   char InitiatorBusId; // al
-  _DWORD *v92; // r9
-  _DWORD *v93; // r10
-  int v94; // r11d
+  _DWORD *v91; // r9
+  _DWORD *v92; // r10
+  int v93; // r11d
+  char v94; // r8
   unsigned __int64 v95; // rcx
   __int64 v96; // rdx
   unsigned int *v97; // rcx
@@ -668,31 +668,30 @@ LABEL_118:
         }
       }
       KeReleaseInStackQueuedSpinLock(&LockHandle);
-      LOBYTE(v88) = 0;
+      LOBYTE(v87) = 0;
       if ( (_DWORD)v34 )
       {
-        v89 = Pool;
-        v90 = (__int64)(v33 + 8);
+        v88 = Pool;
+        v89 = v33 + 8;
         do
         {
-          LOBYTE(v87) = *v89;
-          *(_BYTE *)(v90 - 4) = *v89;
-          InitiatorBusId = RaidAdapterGetInitiatorBusId((_DWORD *)a1, v88, v87, v90);
-          *((_BYTE *)v92 - 3) = InitiatorBusId;
-          if ( (_BYTE)v87 )
+          *(v89 - 4) = *v88;
+          InitiatorBusId = RaidAdapterGetInitiatorBusId((_DWORD *)a1, v87);
+          *((_BYTE *)v91 - 3) = InitiatorBusId;
+          if ( v94 )
           {
-            *v92 = v93[2] - (_DWORD)v33;
-            *(_DWORD *)(*((_QWORD *)v93 + 1) + 48LL * (unsigned int)(*v93 - 1) + 8) = 0;
+            *v91 = v92[2] - (_DWORD)v33;
+            *(_DWORD *)(*((_QWORD *)v92 + 1) + 48LL * (unsigned int)(*v92 - 1) + 8) = 0;
           }
           else
           {
-            *v92 = 0;
+            *v91 = 0;
           }
-          v88 = v94 + 1;
-          v89 = v93 + 4;
-          v90 = (__int64)(v92 + 2);
+          v87 = v93 + 1;
+          v88 = v92 + 4;
+          v89 = v91 + 2;
         }
-        while ( v88 < (unsigned int)v34 );
+        while ( v87 < (unsigned int)v34 );
       }
       *v33 = v34;
       ExFreePoolWithTag(Pool, '21aR');

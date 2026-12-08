@@ -31,7 +31,7 @@ __int64 __fastcall ClientImmProcessKey(__int64 a1, __int64 a2, int a3, __int64 a
   v8 = a3;
   v10 = a4;
   v11 = a5;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(93LL);
   v5 = KeUserModeCallback(93LL, (__int64)v7, 40LL, (__int64)&Source, (__int64)&v15);
   EtwTraceEndCallback(93LL);

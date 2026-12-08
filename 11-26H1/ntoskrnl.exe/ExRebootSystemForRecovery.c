@@ -17,8 +17,8 @@ void ExRebootSystemForRecovery()
 {
   if ( PnpKsrCallbackObject )
   {
-    CmShutdownSystem(0LL);
-    CmShutdownSystem(1LL);
+    CmShutdownSystem();
+    CmShutdownSystem();
     ExNotifyWithProcessing((__int64)PnpKsrCallbackObject, 10LL, 0LL, 0LL);
     ExNotifyWithProcessing((__int64)PnpKsrCallbackObject, 15LL, 0LL, 0LL);
     ExNotifyWithProcessing((__int64)PnpKsrCallbackObject, 20LL, 0LL, 0LL);

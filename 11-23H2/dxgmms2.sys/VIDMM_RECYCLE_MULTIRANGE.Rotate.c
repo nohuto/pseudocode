@@ -143,15 +143,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Rotate(
       {
         _InterlockedIncrement(&dword_1C0076880);
         WdLogSingleEntry1(6LL, 3447LL);
-        DxgkLogInternalTriageEvent(
-          v22,
-          262145LL,
-          v23,
-          (__int64)L"Couldn't secure the virtual memory range for the allocation.\n",
-          3447LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v22, 262145LL, v23);
         return 3221225495LL;
       }
       v19 = VirtualAddress;

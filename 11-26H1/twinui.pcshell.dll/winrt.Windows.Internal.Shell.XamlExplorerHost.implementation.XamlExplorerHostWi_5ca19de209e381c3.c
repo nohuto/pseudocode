@@ -20,13 +20,11 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
   char v9; // r14
   LPARAM v10; // r15
   _QWORD *v11; // rax
-  __int64 v12; // rdx
+  __int64 v12; // r9
   __int64 v13; // r9
-  __int64 v14; // r9
-  __int64 v15; // r9
-  __int64 v16; // r8
-  const char *v17; // r9
-  __int64 v18[9]; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v14; // r8
+  const char *v15; // r9
+  __int64 v16[9]; // [rsp+30h] [rbp-48h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
 
   if ( a2 == 6 )
@@ -44,26 +42,20 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
     try
     {
       v11 = operator new(40LL);
-      winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>(
-        v11 + 2,
-        v12,
-        (__int64)(v11 + 2),
-        (__int64)v11);
+      winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>(v11 + 2);
       _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-      std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v13 + 8), 1LL);
-      *(_BYTE *)(v14 + 24) = v9;
-      *(_QWORD *)(v14 + 32) = v10;
-      *(_QWORD *)v14 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs>::`vftable';
-      v15 = -v14;
-      v18[0] = v16 & -(__int64)(v15 != 0);
+      std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v12 + 8), 1LL);
+      *(_BYTE *)(v13 + 24) = v9;
+      *(_QWORD *)(v13 + 32) = v10;
+      *(_QWORD *)v13 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs>::`vftable';
+      v16[0] = v14 & -(__int64)(v13 != 0);
       winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::operator()<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>(
         (RTL_SRWLOCK *)this + 9,
         (__int64)this,
-        v18,
-        v15);
-      if ( v18[0] )
+        v16);
+      if ( v16[0] )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v18);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v16);
       }
     }
     catch ( ... )
@@ -72,7 +64,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
                     retaddr,
                     (void *)0x5E,
                     (__int64)"pcshell\\twinui\\xamlexplorerhost\\lib\\XamlExplorerHostIslandWindow.cpp",
-                    v17);
+                    v15);
     }
     return DefWindowProcW(*((HWND *)this + 5), a2, a3, a4);
   }

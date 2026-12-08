@@ -26,7 +26,7 @@ LOGICAL NtUserSetForegroundWindow(HWND hwnd)
   if ( v3 )
   {
     Win32HM_LockIntoThread<0>(v2, v3, BugCheckParameter3);
-    v6 = (unsigned __int8)xxxSetForegroundWindowWithOptions(v7, 2LL, 0LL, 1LL);
+    v6 = (unsigned __int8)xxxSetForegroundWindowWithOptions(v7, 2LL, 0, 1);
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v8);
   }
   UserSessionSwitchLeaveCrit(v5, v4);

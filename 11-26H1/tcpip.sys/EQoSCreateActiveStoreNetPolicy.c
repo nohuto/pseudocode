@@ -36,8 +36,8 @@ __int64 __fastcall EQoSCreateActiveStoreNetPolicy(
   _QWORD *v16; // r14
   __int64 **v17; // rax
   PVOID v18; // rcx
-  __int64 v19; // rdx
-  __int64 *v20; // rax
+  _QWORD *v19; // rdx
+  PVOID *v20; // rax
   __int64 *v21; // [rsp+48h] [rbp-49h] BYREF
   __int64 v22; // [rsp+50h] [rbp-41h] BYREF
   __int64 v23; // [rsp+58h] [rbp-39h] BYREF
@@ -150,17 +150,17 @@ LABEL_30:
       }
       goto LABEL_32;
     }
-    v19 = *(_QWORD *)P;
+    v19 = *(_QWORD **)P;
     if ( *(PVOID *)(*(_QWORD *)P + 8LL) == P )
     {
-      v20 = (__int64 *)*((_QWORD *)P + 1);
-      if ( (PVOID)*v20 == P )
+      v20 = (PVOID *)*((_QWORD *)P + 1);
+      if ( *v20 == P )
       {
         *v20 = v19;
-        *(_QWORD *)(v19 + 8) = v20;
+        v19[1] = v20;
         if ( _InterlockedDecrement((volatile signed __int32 *)v18 + 8) == 1 )
         {
-          EQoSCleanupQoSProfile((void **)v18, v19);
+          EQoSCleanupQoSProfile((void **)v18);
         }
         goto LABEL_30;
       }

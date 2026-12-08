@@ -74,7 +74,7 @@ unsigned __int64 __fastcall MmFreeIndependentPages(unsigned __int64 a1, unsigned
        - 0x220000000000LL;
     v9 = 48 * ((*v4 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
     *v4 = CLFS_LSN_NULL_EXT;
-    IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v9, 0xFFFFFFFFFFLL);
+    IsPfnFromChargedSlabAllocation = MiIsPfnFromChargedSlabAllocation(v9);
     v12 = MiLockAndDecrementShareCount(v11, 3);
     if ( IsPfnFromChargedSlabAllocation )
     {

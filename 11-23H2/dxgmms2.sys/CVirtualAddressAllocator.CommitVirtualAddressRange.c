@@ -52,7 +52,7 @@ __int64 __fastcall CVirtualAddressAllocator::CommitVirtualAddressRange(
   __int64 v15; // rbx
   struct DXGPROCESS_RENDER_ADAPTER_INFO *RenderAdapterInfo; // rax
   int v17; // eax
-  __int64 v18; // r12
+  unsigned int v18; // r12d
   __int64 v19; // rcx
   __int64 v20; // r8
   unsigned __int64 v22; // rax
@@ -154,16 +154,8 @@ __int64 __fastcall CVirtualAddressAllocator::CommitVirtualAddressRange(
       if ( v17 < 0 )
       {
         WdLogSingleEntry1(1LL, v17);
-        DxgkLogInternalTriageEvent(
-          v19,
-          0x40000LL,
-          v20,
-          (__int64)L"SysMmMapLogicalAddressRange failed: 0x%I64x",
-          v18,
-          0LL,
-          0LL,
-          0LL);
-        return (unsigned int)v18;
+        DxgkLogInternalTriageEvent(v19, 0x40000LL, v20);
+        return v18;
       }
       *(_DWORD *)(a2 + 64) |= 0x800u;
       pHDRMetaData = v87.pHDRMetaData;
@@ -194,21 +186,13 @@ __int64 __fastcall CVirtualAddressAllocator::CommitVirtualAddressRange(
   if ( v22 + v23 <= v22 )
   {
     WdLogSingleEntry1(1LL, 3189LL);
-    DxgkLogInternalTriageEvent(v28, 0x40000LL, v29, (__int64)L"LastPageIndex <= FirstPageIndex", 3189LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v28, 0x40000LL, v29);
     return 3221225485LL;
   }
   if ( v27 > *(_QWORD *)(a1 + 16) >> 12 )
   {
     WdLogSingleEntry1(1LL, 3194LL);
-    DxgkLogInternalTriageEvent(
-      v30,
-      0x40000LL,
-      v31,
-      (__int64)L"LastPageIndex >= m_VirtualAddressSize",
-      3194LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v30, 0x40000LL, v31);
     return 3221225485LL;
   }
   v32 = -2;
@@ -253,15 +237,7 @@ __int64 __fastcall CVirtualAddressAllocator::CommitVirtualAddressRange(
       if ( VidPnSourceId < v38 || v40 < v39 )
       {
         WdLogSingleEntry1(1LL, VidPnSourceId);
-        DxgkLogInternalTriageEvent(
-          v43,
-          0x40000LL,
-          v44,
-          (__int64)L"The driver returned invalid number of entries from DdiGetRootPageTableSize: 0x%I64x",
-          *(unsigned int *)(v33 + 16),
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v43, 0x40000LL, v44);
         g_DxgMmsBugcheckExportIndex = 1;
         WdLogSingleEntry5(0LL, 270LL, 48LL, a1, 0LL, 0LL);
       }
@@ -270,15 +246,7 @@ __int64 __fastcall CVirtualAddressAllocator::CommitVirtualAddressRange(
       if ( !PageDirectory )
       {
         WdLogSingleEntry1(1LL, 3238LL);
-        DxgkLogInternalTriageEvent(
-          v46,
-          0x40000LL,
-          v47,
-          (__int64)L"Failed to create page directory",
-          3238LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v46, 0x40000LL, v47);
         *(_QWORD *)v33 = *(_QWORD *)&v87.OutputFlags.0;
         *(_DWORD *)(v33 + 16) = v84;
         *(_DWORD *)(v33 + 20) = v83;
@@ -309,15 +277,7 @@ __int64 __fastcall CVirtualAddressAllocator::CommitVirtualAddressRange(
         if ( v51 < 0 )
         {
           WdLogSingleEntry1(1LL, 3284LL);
-          DxgkLogInternalTriageEvent(
-            v52,
-            0x40000LL,
-            v53,
-            (__int64)L"RecommitGpuVirtualAddresses failed",
-            3284LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v52, 0x40000LL, v53);
           return (unsigned int)v51;
         }
       }

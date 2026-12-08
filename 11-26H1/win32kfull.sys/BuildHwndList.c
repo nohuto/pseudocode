@@ -34,90 +34,82 @@
  *     ?InternalRebuildHwndListForIMEClass@@YAPEAUtagBWL@@PEAU1@@Z
  */
 
-struct tagBWL *__fastcall BuildHwndList(struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+struct tagBWL *__fastcall BuildHwndList(struct tagWND *a1, __int64 a2, __int64 a3, int a4)
 {
   __int64 v4; // rdi
-  int v5; // esi
   char v7; // bp
   __int64 v9; // rdx
   __int64 v10; // rcx
   __int64 v11; // rbx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  struct tagBWL *v16; // rbx
-  _QWORD *v17; // rax
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  struct tagBWL *v14; // rbx
+  _QWORD *v15; // rax
   __int64 *CurrentThreadWin32Thread; // rax
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 *v22; // rax
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  __int64 v27; // rcx
-  __int64 v28; // rdx
-  __int64 v29; // r8
-  __int64 v30; // r9
-  __int64 v31; // rax
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 *v20; // rax
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rcx
+  __int64 v24; // rdx
+  __int64 v25; // rax
 
   v4 = 0LL;
-  v5 = a4;
   v7 = a2;
-  if ( (_DWORD)a4 == 1 && (v11 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 64560)) != 0 )
+  if ( a4 == 1 && (v11 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 64560)) != 0 )
   {
-    *(_QWORD *)(W32GetUserSessionState(v10, v9, v12, v13) + 64560) = 0LL;
+    *(_QWORD *)(W32GetUserSessionState(v10, v9) + 64560) = 0LL;
   }
   else
   {
-    v31 = Win32AllocPoolZInit(296LL, 1819767637LL);
-    v11 = v31;
-    if ( !v31 )
+    v25 = Win32AllocPoolZInit(296LL, 1819767637LL);
+    v11 = v25;
+    if ( !v25 )
     {
       return 0LL;
     }
-    *(_QWORD *)(v31 + 16) = v31 + 280;
+    *(_QWORD *)(v25 + 16) = v25 + 280;
   }
   *(_QWORD *)(v11 + 24) = a3;
   *(_QWORD *)(v11 + 8) = v11 + 32;
-  v16 = InternalBuildHwndList((struct tagBWL *)v11, a1, v7);
-  v17 = (_QWORD *)*((_QWORD *)v16 + 1);
-  if ( (unsigned __int64)v17 >= *((_QWORD *)v16 + 2) )
+  v14 = InternalBuildHwndList((struct tagBWL *)v11, a1, v7);
+  v15 = (_QWORD *)*((_QWORD *)v14 + 1);
+  if ( (unsigned __int64)v15 >= *((_QWORD *)v14 + 2) )
   {
-    Win32FreePool(v16);
+    Win32FreePool(v14);
     return 0LL;
   }
-  *v17 = 1LL;
+  *v15 = 1LL;
   if ( (v7 & 8) != 0 )
   {
-    v16 = InternalRebuildHwndListForIMEClass(v16);
+    v14 = InternalRebuildHwndListForIMEClass(v14);
   }
-  CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v15, v14);
+  CurrentThreadWin32Thread = (__int64 *)PsGetCurrentThreadWin32Thread(v13, v12);
   if ( CurrentThreadWin32Thread )
   {
-    v21 = *CurrentThreadWin32Thread;
+    v19 = *CurrentThreadWin32Thread;
   }
   else
   {
-    v21 = 0LL;
+    v19 = 0LL;
   }
-  *((_QWORD *)v16 + 3) = v21;
-  if ( v5 )
+  *((_QWORD *)v14 + 3) = v19;
+  if ( a4 )
   {
-    v22 = (__int64 *)PsGetCurrentThreadWin32Thread(v21, v20);
-    if ( v22 )
+    v20 = (__int64 *)PsGetCurrentThreadWin32Thread(v19, v18);
+    if ( v20 )
     {
-      v4 = *v22;
+      v4 = *v20;
     }
-    *((_QWORD *)v16 + 3) = v4;
-    v27 = *(_QWORD *)(W32GetUserSessionState(v24, v23, v25, v26) + 64368);
-    *(_QWORD *)v16 = v27;
-    *(_QWORD *)(W32GetUserSessionState(v27, v28, v29, v30) + 64368) = v16;
+    *((_QWORD *)v14 + 3) = v4;
+    v23 = *(_QWORD *)(W32GetUserSessionState(v22, v21) + 64368);
+    *(_QWORD *)v14 = v23;
+    *(_QWORD *)(W32GetUserSessionState(v23, v24) + 64368) = v14;
   }
   else
   {
-    *(_QWORD *)v16 = 3LL;
+    *(_QWORD *)v14 = 3LL;
   }
-  return v16;
+  return v14;
 }

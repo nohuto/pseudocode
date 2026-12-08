@@ -42,7 +42,7 @@ unsigned int *__fastcall MiMakeTransitionHeatBatch(__int64 a1, __int64 a2, unsig
   __int64 v27; // rdi
   __int64 v28; // rcx
   ULONG_PTR v29; // rdx
-  __int64 v31[7]; // [rsp+20h] [rbp-38h] BYREF
+  _QWORD v31[7]; // [rsp+20h] [rbp-38h] BYREF
   __int64 v32; // [rsp+78h] [rbp+20h] BYREF
 
   v31[0] = 0LL;
@@ -58,9 +58,8 @@ unsigned int *__fastcall MiMakeTransitionHeatBatch(__int64 a1, __int64 a2, unsig
       PrototypePteBoundaries = MiGetPrototypePteBoundaries(v6, v31);
       if ( PrototypePteBoundaries )
       {
-        v15 = v31[0];
         v12 = v6 & 0xFFFFFFFFFFFFF000uLL;
-        v18 = PrototypePteBoundaries + 8 * v31[0];
+        v18 = PrototypePteBoundaries + 8LL * v31[0];
         v16 = (v6 & 0xFFFFFFFFFFFFF000uLL) + 4088;
         if ( (v6 & 0xFFFFFFFFFFFFF000uLL) < PrototypePteBoundaries )
         {
@@ -71,7 +70,7 @@ unsigned int *__fastcall MiMakeTransitionHeatBatch(__int64 a1, __int64 a2, unsig
           v16 = v18 - 8;
         }
 LABEL_19:
-        TransitionPageHeatList = (unsigned int *)MiGetTransitionPageHeatList(v15);
+        TransitionPageHeatList = (unsigned int *)MiGetTransitionPageHeatList();
         v7 = TransitionPageHeatList;
         if ( TransitionPageHeatList )
         {
@@ -133,7 +132,7 @@ LABEL_19:
                 {
                   if ( v8 )
                   {
-                    MiTryLockLeafPage(v26, 3LL, (ULONG_PTR *)&v32);
+                    MiTryLockLeafPage(v26, 3, (ULONG_PTR *)&v32);
                     v27 = v32;
                   }
                   else

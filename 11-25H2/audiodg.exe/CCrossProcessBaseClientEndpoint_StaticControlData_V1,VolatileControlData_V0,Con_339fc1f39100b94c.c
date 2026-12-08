@@ -33,9 +33,7 @@ __int64 __fastcall CCrossProcessBaseClientEndpoint<StaticControlData_V1,Volatile
     v5 = -2147467261;
   }
   AudCPTraceLoggingErrorHelper(
-    "CCrossProcessBaseClientEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetBufferSize",
-    1212LL,
-    v5);
+    "CCrossProcessBaseClientEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetBufferSize");
 LABEL_7:
   CSAutoLock<1>::~CSAutoLock<1>(&v7);
   return v5;

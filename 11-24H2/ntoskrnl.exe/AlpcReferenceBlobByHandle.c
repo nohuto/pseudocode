@@ -36,7 +36,7 @@ ULONG_PTR __fastcall AlpcReferenceBlobByHandle(_QWORD *a1, int a2, _DWORD *a3)
   }
   v5 = a1 + 1;
   v6 = a2 - 16;
-  v7 = KeAbPreAcquire((__int64)(a1 + 1), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(a1 + 1), 0LL);
   if ( _InterlockedCompareExchange64(v5, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v5, 0, v7, (__int64)v5);

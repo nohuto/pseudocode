@@ -14,25 +14,24 @@ struct D2DQuaternion *__fastcall D3DXQuaternionRotationAxis(
         const struct D2DVector3 *a2,
         float a3)
 {
-  __int64 v3; // r8
-  float v5; // xmm7_4
-  float v6; // xmm0_4
-  float v7; // xmm2_4
+  float v4; // xmm7_4
+  float v5; // xmm0_4
+  float v6; // xmm2_4
   struct D2DQuaternion *result; // rax
-  float v9; // xmm1_4
-  float v10; // xmm7_4
-  float v11[4]; // [rsp+20h] [rbp-38h] BYREF
+  float v8; // xmm1_4
+  float v9; // xmm7_4
+  float v10[4]; // [rsp+20h] [rbp-38h] BYREF
 
-  D3DXVec3Normalize((struct D2DVector3 *)v11, a2, v3);
-  v5 = sinf_0(a3 * 0.5);
-  v6 = cosf_0(a3 * 0.5);
-  v7 = v5 * v11[1];
+  D3DXVec3Normalize((struct D2DVector3 *)v10, a2);
+  v4 = sinf_0(a3 * 0.5);
+  v5 = cosf_0(a3 * 0.5);
+  v6 = v4 * v10[1];
   result = a1;
-  v9 = v11[0] * v5;
-  v10 = v5 * v11[2];
-  *((float *)a1 + 3) = v6;
-  *(float *)a1 = v9;
-  *((float *)a1 + 2) = v10;
-  *((float *)a1 + 1) = v7;
+  v8 = v10[0] * v4;
+  v9 = v4 * v10[2];
+  *((float *)a1 + 3) = v5;
+  *(float *)a1 = v8;
+  *((float *)a1 + 2) = v9;
+  *((float *)a1 + 1) = v6;
   return result;
 }

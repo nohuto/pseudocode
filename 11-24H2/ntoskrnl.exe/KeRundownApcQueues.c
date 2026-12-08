@@ -26,7 +26,7 @@ _QWORD *__fastcall KeRundownApcQueues(__int64 a1)
   *(_DWORD *)(a1 + 116) &= ~0x4000u;
   KiAcquireReleaseThreadLock(a1);
   KeForceResumeThread(a1);
-  KeLeaveCriticalRegionThread(a1);
+  KeLeaveCriticalRegionThread();
   v2 = KiFlushQueueApc(a1, 1);
   v3 = v2;
   if ( v2 )

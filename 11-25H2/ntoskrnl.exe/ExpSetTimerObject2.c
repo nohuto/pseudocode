@@ -65,7 +65,7 @@ LABEL_20:
   }
   else
   {
-    KeCancelTimer2(BugCheckParameter2, 0LL);
+    KeCancelTimer2(BugCheckParameter2);
   }
   v7 = BugCheckParameter2 - 48;
   if ( ObpTraceFlags )

@@ -27,5 +27,5 @@ __int64 __fastcall AlpciDestroyDeferredMessageContext(__int64 a1)
     ObfDereferenceObject(v4);
     *(_QWORD *)(a1 + 8) = 0LL;
   }
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

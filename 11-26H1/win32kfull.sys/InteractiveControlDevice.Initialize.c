@@ -24,42 +24,39 @@
 __int64 __fastcall InteractiveControlDevice::Initialize(InteractiveControlDevice *this, char *Object)
 {
   __int64 v2; // r14
-  int v5; // edx
-  int v6; // ecx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
   int v7; // edi
-  __int64 v8; // r8
   __int64 UserSessionState; // rax
-  int v10; // edx
-  void *v11; // rax
-  __int64 v12; // rax
-  __int64 v13; // rdi
-  __int64 v14; // r14
-  int v15; // eax
-  __int64 v16; // r8
-  __int64 v17; // r9
+  int v9; // edx
+  void *v10; // rax
+  __int64 v11; // rax
+  __int64 v12; // rdi
+  __int64 v13; // r14
+  int v14; // eax
+  __int64 v15; // r8
+  __int64 v16; // r9
+  SimpleHapticsController *v17; // rcx
   SimpleHapticsController *v18; // rcx
-  SimpleHapticsController *v19; // rcx
-  __int64 v20; // rdx
-  __int64 v21; // rcx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  const struct _DEVPROPKEY *v25; // rdx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  SimpleHapticsController *v28; // rcx
-  int v29; // eax
-  __int64 v30; // r8
-  __int64 v31; // r9
-  InteractiveControlDevice *v32; // rcx
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  const struct _DEVPROPKEY *v22; // rdx
+  __int64 v23; // r8
+  __int64 v24; // r9
+  SimpleHapticsController *v25; // rcx
+  int v26; // eax
+  __int64 v27; // r8
+  __int64 v28; // r9
+  InteractiveControlDevice *v29; // rcx
   struct _WAVEFORM_INFO *SupportedWaveforms; // rcx
-  unsigned int v34; // r8d
+  unsigned int v31; // r8d
   unsigned int i; // edx
   unsigned int j; // eax
   unsigned int ObjectType; // [rsp+20h] [rbp-30h]
   unsigned int AccessMode; // [rsp+28h] [rbp-28h]
   HANDLE Handle; // [rsp+40h] [rbp-10h] BYREF
-  int v40; // [rsp+88h] [rbp+38h] BYREF
-  const char *v41; // [rsp+90h] [rbp+40h] BYREF
+  int v37; // [rsp+88h] [rbp+38h] BYREF
+  const char *v38; // [rsp+90h] [rbp+40h] BYREF
   size_t Size; // [rsp+98h] [rbp+48h] BYREF
 
   v2 = *((_QWORD *)Object + 49);
@@ -69,10 +66,10 @@ __int64 __fastcall InteractiveControlDevice::Initialize(InteractiveControlDevice
   if ( v7 >= 0 )
   {
     *(_QWORD *)this = Object;
-    UserSessionState = W32GetUserSessionState(v6, v5, v8);
-    v10 = *(_DWORD *)(UserSessionState + 18212);
-    *(_DWORD *)(UserSessionState + 18212) = v10 + 1;
-    *((_DWORD *)this + 2) = v10;
+    UserSessionState = W32GetUserSessionState(v6, v5);
+    v9 = *(_DWORD *)(UserSessionState + 18212);
+    *(_DWORD *)(UserSessionState + 18212) = v9 + 1;
+    *((_DWORD *)this + 2) = v9;
     v7 = ObOpenObjectByPointer(
            Object,
            0,
@@ -86,71 +83,71 @@ __int64 __fastcall InteractiveControlDevice::Initialize(InteractiveControlDevice
       v7 = RIMGetDevicePreparsedDataLockfree((__int64)Handle, 0LL, (__int64)&Size, 0LL);
       if ( v7 >= 0 )
       {
-        v11 = (void *)Win32AllocPoolZInit((unsigned int)Size, 1819440195LL);
-        *((_QWORD *)this + 32) = v11;
-        if ( !v11 )
+        v10 = (void *)Win32AllocPoolZInit((unsigned int)Size, 1819440195LL);
+        *((_QWORD *)this + 32) = v10;
+        if ( !v10 )
         {
 LABEL_5:
           v7 = -1073741670;
           goto LABEL_22;
         }
-        memset_0(v11, 0, (unsigned int)Size);
+        memset_0(v10, 0, (unsigned int)Size);
         v7 = RIMGetDevicePreparsedDataLockfree((__int64)Handle, *((_QWORD *)this + 32), (__int64)&Size, 0LL);
         if ( v7 >= 0 )
         {
-          v12 = Win32AllocPool(104LL, 1667787091LL);
-          v13 = v12;
-          if ( v12 )
+          v11 = Win32AllocPool(104LL, 1667787091LL);
+          v12 = v11;
+          if ( v11 )
           {
-            *(_QWORD *)(v12 + 16) = 0LL;
-            *(_QWORD *)(v12 + 24) = 0LL;
-            *(_QWORD *)(v12 + 32) = 0LL;
-            *(_QWORD *)(v12 + 56) = 0LL;
-            *(_QWORD *)(v12 + 64) = 0LL;
-            *(_WORD *)(v12 + 72) = 0;
-            *(_DWORD *)(v12 + 76) = 0;
-            *(_QWORD *)(v12 + 80) = 0LL;
-            *(_DWORD *)(v12 + 88) = 0;
-            *(_BYTE *)(v12 + 92) = 0;
-            *(_DWORD *)(v12 + 96) = W32GetCurrentWin32kSessionId();
-            *(_QWORD *)(v13 + 8) = 0LL;
+            *(_QWORD *)(v11 + 16) = 0LL;
+            *(_QWORD *)(v11 + 24) = 0LL;
+            *(_QWORD *)(v11 + 32) = 0LL;
+            *(_QWORD *)(v11 + 56) = 0LL;
+            *(_QWORD *)(v11 + 64) = 0LL;
+            *(_WORD *)(v11 + 72) = 0;
+            *(_DWORD *)(v11 + 76) = 0;
+            *(_QWORD *)(v11 + 80) = 0LL;
+            *(_DWORD *)(v11 + 88) = 0;
+            *(_BYTE *)(v11 + 92) = 0;
+            *(_DWORD *)(v11 + 96) = W32GetCurrentWin32kSessionId();
+            *(_QWORD *)(v12 + 8) = 0LL;
           }
           else
           {
-            v13 = 0LL;
+            v12 = 0LL;
           }
-          *((_QWORD *)this + 48) = v13;
-          if ( !v13 )
+          *((_QWORD *)this + 48) = v12;
+          if ( !v12 )
           {
             goto LABEL_5;
           }
-          v14 = v2 + 104;
-          RIMUnlockExclusive(v14);
-          v15 = SimpleHapticsController::Initialize(
+          v13 = v2 + 104;
+          RIMUnlockExclusive(v13);
+          v14 = SimpleHapticsController::Initialize(
                   *((SimpleHapticsController **)this + 48),
                   (struct _UNICODE_STRING *)(Object + 264));
-          if ( v15 < 0 )
+          if ( v14 < 0 )
           {
             if ( (unsigned int)dword_1403B0B68 > 4 )
             {
-              v40 = v15;
-              v41 = "SimpleHapticsController->Initialize failed with.";
+              v37 = v14;
+              v38 = "SimpleHapticsController->Initialize failed with.";
               _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
                 (__int64)&dword_1403B0B68,
                 byte_14037ED59,
+                v15,
                 v16,
-                v17,
-                &v41,
-                (__int64)&v40);
+                &v38,
+                (__int64)&v37);
             }
-            v18 = (SimpleHapticsController *)*((_QWORD *)this + 48);
-            if ( v18 )
+            v17 = (SimpleHapticsController *)*((_QWORD *)this + 48);
+            if ( v17 )
             {
-              SimpleHapticsController::DeInitialize(v18);
-              v19 = (SimpleHapticsController *)*((_QWORD *)this + 48);
-              if ( v19 )
+              SimpleHapticsController::DeInitialize(v17);
+              v18 = (SimpleHapticsController *)*((_QWORD *)this + 48);
+              if ( v18 )
               {
-                SimpleHapticsController::`scalar deleting destructor'(v19);
+                SimpleHapticsController::`scalar deleting destructor'(v18);
               }
               *((_QWORD *)this + 48) = 0LL;
             }
@@ -164,53 +161,53 @@ LABEL_5:
           {
             v7 = -1073741637;
 LABEL_21:
-            RIMLockExclusive(v14);
+            RIMLockExclusive(v13);
             goto LABEL_22;
           }
           if ( *((_QWORD *)this + 30) )
           {
             InteractiveControlDevice::CreateDeadzone(this);
           }
-          if ( *((_DWORD *)InteractiveControlManager::Instance(v21, v20, v22, v23) + 21) )
+          if ( *((_DWORD *)InteractiveControlManager::Instance(v20, v19) + 21) )
           {
-            LODWORD(v41) = 235930369;
-            LeaveEnterCrit::LeaveEnterCrit((LeaveEnterCrit *)&v40);
-            InteractiveControlDevice::SendDeviceIOControl(this, 0xB0191u, &v41, 4LL, 0LL, 0, 0LL);
-            LeaveEnterCrit::~LeaveEnterCrit((LeaveEnterCrit *)&v40);
+            LODWORD(v38) = 235930369;
+            LeaveEnterCrit::LeaveEnterCrit((LeaveEnterCrit *)&v37);
+            InteractiveControlDevice::SendDeviceIOControl(this, 0xB0191u, &v38, 4LL, 0LL, 0, 0LL);
+            LeaveEnterCrit::~LeaveEnterCrit((LeaveEnterCrit *)&v37);
           }
-          RIMLockExclusive(v14);
+          RIMLockExclusive(v13);
           if ( (*(_DWORD *)(*(_QWORD *)this + 240LL) & 0x2000) == 0 && *((_DWORD *)this + 18) == 1 )
           {
-            v28 = (SimpleHapticsController *)*((_QWORD *)this + 48);
-            if ( v28 )
+            v25 = (SimpleHapticsController *)*((_QWORD *)this + 48);
+            if ( v25 )
             {
-              v29 = SimpleHapticsController::SetDevicePropertyData(
-                      v28,
+              v26 = SimpleHapticsController::SetDevicePropertyData(
                       v25,
-                      v26,
-                      v27,
+                      v22,
+                      v23,
+                      v24,
                       ObjectType,
                       AccessMode,
                       (char *)this + 72);
-              if ( v29 < 0 && (unsigned int)dword_1403B0B68 > 2 )
+              if ( v26 < 0 && (unsigned int)dword_1403B0B68 > 2 )
               {
-                v40 = v29;
-                v41 = "Function failed.";
+                v37 = v26;
+                v38 = "Function failed.";
                 _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
                   (__int64)&dword_1403B0B68,
                   byte_14037EDF7,
-                  v30,
-                  v31,
-                  &v41,
-                  (__int64)&v40);
+                  v27,
+                  v28,
+                  &v38,
+                  (__int64)&v37);
               }
             }
           }
           InteractiveControlDevice::GetWaveformCount(this);
-          SupportedWaveforms = InteractiveControlDevice::GetSupportedWaveforms(v32);
-          if ( SupportedWaveforms && v34 )
+          SupportedWaveforms = InteractiveControlDevice::GetSupportedWaveforms(v29);
+          if ( SupportedWaveforms && v31 )
           {
-            for ( i = 0; i < v34; ++i )
+            for ( i = 0; i < v31; ++i )
             {
               if ( *((_WORD *)SupportedWaveforms + 4 * i + 1) == 4099 )
               {
@@ -218,7 +215,7 @@ LABEL_21:
                 break;
               }
             }
-            for ( j = 0; j < v34; ++j )
+            for ( j = 0; j < v31; ++j )
             {
               if ( *((_WORD *)SupportedWaveforms + 4 * j + 1) == 4100 )
               {

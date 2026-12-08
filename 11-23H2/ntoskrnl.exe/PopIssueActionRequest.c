@@ -61,26 +61,25 @@ __int64 __fastcall PopIssueActionRequest(char a1, POWER_ACTION a2, SYSTEM_POWER_
   char v17; // bl
   char IsEnabled; // al
   char v19; // bl
-  __int64 v20; // rdx
-  bool v21; // zf
-  ULONG v22; // ebx
-  int v23; // ecx
-  signed __int32 v24[8]; // [rsp+0h] [rbp-68h] BYREF
-  char v25; // [rsp+20h] [rbp-48h]
-  bool v26; // [rsp+21h] [rbp-47h]
-  ULONG v27; // [rsp+24h] [rbp-44h]
-  ULONG v28; // [rsp+28h] [rbp-40h] BYREF
+  bool v20; // zf
+  ULONG v21; // ebx
+  int v22; // ecx
+  signed __int32 v23[8]; // [rsp+0h] [rbp-68h] BYREF
+  char v24; // [rsp+20h] [rbp-48h]
+  bool v25; // [rsp+21h] [rbp-47h]
+  ULONG v26; // [rsp+24h] [rbp-44h]
+  ULONG v27; // [rsp+28h] [rbp-40h] BYREF
   int ActionEntryReason; // [rsp+30h] [rbp-38h]
-  int v30; // [rsp+34h] [rbp-34h]
-  __int128 v31; // [rsp+38h] [rbp-30h] BYREF
-  int v32; // [rsp+48h] [rbp-20h]
-  int v33; // [rsp+4Ch] [rbp-1Ch]
+  int v29; // [rsp+34h] [rbp-34h]
+  __int128 v30; // [rsp+38h] [rbp-30h] BYREF
+  int v31; // [rsp+48h] [rbp-20h]
+  int v32; // [rsp+4Ch] [rbp-1Ch]
 
-  v32 = 0;
+  v31 = 0;
   v5 = 0;
-  LOBYTE(v33) = 0;
-  v31 = 0LL;
-  v27 = 0;
+  LOBYTE(v32) = 0;
+  v30 = 0LL;
+  v26 = 0;
   PopAcquireAwaymodeLock();
   PopReadSystemAwayModePolicy();
   v9 = 1;
@@ -138,8 +137,8 @@ __int64 __fastcall PopIssueActionRequest(char a1, POWER_ACTION a2, SYSTEM_POWER_
     return 0LL;
   }
   PopSetPowerActionWatchdogState(1u);
-  v30 = PopPushPowerStateTransitionRecord(KeGetCurrentThread()->ApcState.Process, KeGetCurrentThread(), 0LL);
-  v26 = (unsigned int)(a2 - 4) <= 2;
+  v29 = PopPushPowerStateTransitionRecord(KeGetCurrentThread()->ApcState.Process, KeGetCurrentThread(), 0LL);
+  v25 = (unsigned int)(a2 - 4) <= 2;
   if ( PsWin32CalloutsEstablished && (unsigned int)(a2 - 4) > 2 )
   {
     v9 = 0;
@@ -156,11 +155,11 @@ __int64 __fastcall PopIssueActionRequest(char a1, POWER_ACTION a2, SYSTEM_POWER_
   {
     LOBYTE(PopAction) = PopAction & 0xFD;
   }
-  v25 = byte_140C3D1B0;
+  v24 = byte_140C3D1B0;
   PopReleasePolicyLock();
   PpmBeginHighPerfRequest();
   PopSleepStats = 0;
-  if ( !v26 )
+  if ( !v25 )
   {
     if ( !a1 )
     {
@@ -174,20 +173,20 @@ __int64 __fastcall PopIssueActionRequest(char a1, POWER_ACTION a2, SYSTEM_POWER_
   }
   if ( !v9 )
   {
-    LOBYTE(v31) = a1;
-    *(_QWORD *)((char *)&v31 + 4) = __PAIR64__(a3, a2);
-    HIDWORD(v31) = v12;
-    v33 = v11;
-    v32 = 1;
-    v14 = PopDispatchStateCallout(&v31, 0LL);
+    LOBYTE(v30) = a1;
+    *(_QWORD *)((char *)&v30 + 4) = __PAIR64__(a3, a2);
+    HIDWORD(v30) = v12;
+    v32 = v11;
+    v31 = 1;
+    v14 = PopDispatchStateCallout(&v30, 0LL);
     v13 = v14;
     if ( !a1 )
     {
-      if ( v14 >= 0 && !v25 )
+      if ( v14 >= 0 && !v24 )
       {
-        PopPrepareSleep(&v31);
+        PopPrepareSleep(&v30);
       }
-      v27 = PoBlockConsoleSwitch(&v31);
+      v26 = PoBlockConsoleSwitch(&v30);
     }
     if ( v13 >= 0 && !a1 )
     {
@@ -199,12 +198,12 @@ __int64 __fastcall PopIssueActionRequest(char a1, POWER_ACTION a2, SYSTEM_POWER_
       }
       PfPowerActionNotify(0, v16, a3);
       PopNoMoreInput = 1;
-      _InterlockedOr(v24, 0);
-      if ( !v25 )
+      _InterlockedOr(v23, 0);
+      if ( !v24 )
       {
         PopPowerAggregatorNotifySuspendResume(1u);
-        PopSuspendApps(&v31);
-        PopSuspendServices(&v31);
+        PopSuspendApps(&v30);
+        PopSuspendServices(&v30);
       }
       if ( (v12 & 8) != 0 )
       {
@@ -216,17 +215,17 @@ __int64 __fastcall PopIssueActionRequest(char a1, POWER_ACTION a2, SYSTEM_POWER_
       v17 = byte_140C3D1B0;
       PopReleasePolicyLock();
       PopNoMoreInput = 0;
-      _InterlockedOr(v24, 0);
+      _InterlockedOr(v23, 0);
       if ( !v17 )
       {
-        PopResumeServices(&v31);
+        PopResumeServices(&v30);
         PopPowerAggregatorNotifySuspendResume(0);
-        PopResumeApps(&v31);
+        PopResumeApps(&v30);
       }
       PfPowerActionNotify(7, 0, a3);
     }
-    v32 = 8;
-    PopDispatchStateCallout(&v31, 0LL);
+    v31 = 8;
+    PopDispatchStateCallout(&v30, 0LL);
     IsEnabled = TtmIsEnabled();
     if ( a1 )
     {
@@ -238,11 +237,11 @@ __int64 __fastcall PopIssueActionRequest(char a1, POWER_ACTION a2, SYSTEM_POWER_
       v19 = PopTtmIsSxCompleteNotificationPending;
       PopTtmIsSxTransitionInProgress = 0;
       PopReleasePolicyLock();
-      v21 = v19 == 0;
-      v22 = v27;
-      if ( !v21 )
+      v20 = v19 == 0;
+      v21 = v26;
+      if ( !v20 )
       {
-        TtmNotifyLowPowerStateExited(v27, v20);
+        TtmNotifyLowPowerStateExited(v26);
         PopAcquirePolicyLock();
         PopTtmIsSxCompleteNotificationPending = 0;
         PopReleasePolicyLock();
@@ -250,18 +249,18 @@ __int64 __fastcall PopIssueActionRequest(char a1, POWER_ACTION a2, SYSTEM_POWER_
     }
     else
     {
-      v22 = v27;
+      v21 = v26;
     }
-    v28 = v22;
-    v32 = 7;
-    PopDispatchStateCallout(&v31, (__int64)&v28);
+    v27 = v21;
+    v31 = 7;
+    PopDispatchStateCallout(&v30, (__int64)&v27);
     goto LABEL_61;
   }
   v13 = ZwSetSystemPowerState(a2, a3, v12);
   if ( !a1 )
   {
 LABEL_61:
-    if ( !v26 )
+    if ( !v25 )
     {
       if ( v13 >= 0 )
       {
@@ -277,7 +276,7 @@ LABEL_61:
       PopCheckpointSystemSleep(41);
       PopBootStatCheckpointAvailable = 1;
       RtlBootStatusDisableFlushing(0);
-      PopQueueWorkItem((__int64)&PopBsdFlushWorkItem, (WORK_QUEUE_TYPE)(v23 + 1));
+      PopQueueWorkItem((__int64)&PopBsdFlushWorkItem, (WORK_QUEUE_TYPE)(v22 + 1));
       PopDiagTracePowerTransitionEnd(v13);
       PopPotsLogPowerTransitionReliability(v13, a3, ActionEntryReason);
     }
@@ -286,7 +285,7 @@ LABEL_65:
   PpmEndHighPerfRequest(2);
   PopAcquirePolicyLock();
   PopSetPowerActionWatchdogState(0);
-  if ( v30 >= 0 )
+  if ( v29 >= 0 )
   {
     PoDelistPowerStateTransitionBlocker();
   }

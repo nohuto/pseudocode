@@ -9,7 +9,7 @@
  *     memset_0
  */
 
-_UNKNOWN **__fastcall EnsureDpiServerInfoForDpiOld(__int64 a1, unsigned __int16 a2)
+_UNKNOWN **__fastcall EnsureDpiServerInfoForDpiOld(__int64 a1, __int64 a2)
 {
   _UNKNOWN **result; // rax
   INT v4; // edi
@@ -32,10 +32,10 @@ _UNKNOWN **__fastcall EnsureDpiServerInfoForDpiOld(__int64 a1, unsigned __int16 
   _UNKNOWN *retaddr; // [rsp+C0h] [rbp+5Fh] BYREF
 
   result = &retaddr;
-  v4 = a2;
+  v4 = (unsigned __int16)a2;
   if ( !*(_DWORD *)a1 )
   {
-    v5 = *(_QWORD *)(W32GetUserSessionState() + 21040);
+    v5 = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040);
     if ( (unsigned int)GreTextInitialized(v7, v6) )
     {
       memset_0(v13, 0, 0x68uLL);

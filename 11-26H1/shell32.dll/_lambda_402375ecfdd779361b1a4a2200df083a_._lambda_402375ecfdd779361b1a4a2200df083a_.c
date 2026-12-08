@@ -8,11 +8,10 @@
 
 __int64 __fastcall _lambda_402375ecfdd779361b1a4a2200df083a_::_lambda_402375ecfdd779361b1a4a2200df083a_(
         _QWORD *a1,
-        __int64 *a2,
-        __int64 a3)
+        __int64 *a2)
 {
-  __int64 v3; // rcx
+  __int64 v2; // rcx
 
-  `FileExplorerTelemetry::NavPaneResult_'::`5'::NavPaneResultTraceContext::NavPaneResultTraceContext(a1, a2, a3);
-  return v3;
+  `FileExplorerTelemetry::NavPaneResult_'::`5'::NavPaneResultTraceContext::NavPaneResultTraceContext(a1, a2);
+  return v2;
 }

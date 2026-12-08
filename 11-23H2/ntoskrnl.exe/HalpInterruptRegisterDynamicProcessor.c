@@ -6,15 +6,15 @@
  *     HalpInterruptModel
  */
 
-__int64 __fastcall HalpInterruptRegisterDynamicProcessor(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 HalpInterruptRegisterDynamicProcessor()
 {
-  unsigned int v4; // r8d
-  int v5; // r11d
-  int v7; // r9d
-  unsigned int v8; // edx
+  unsigned int v0; // r8d
+  int v1; // r11d
+  int v3; // r9d
+  unsigned int v4; // edx
   ULONG_PTR i; // r8
 
-  if ( (unsigned int)HalpInterruptModel(a1, a2, (unsigned int)a1, a4) != 1 )
+  if ( (unsigned int)HalpInterruptModel() != 1 )
   {
     return 3221225473LL;
   }
@@ -24,19 +24,19 @@ __int64 __fastcall HalpInterruptRegisterDynamicProcessor(__int64 a1, __int64 a2,
   {
     return 3221225496LL;
   }
-  if ( HalpInterruptPackagesStarted > v4 )
+  if ( HalpInterruptPackagesStarted > v0 )
   {
     return 3221225473LL;
   }
-  if ( HalpInterruptPackagesStarted >= v4 )
+  if ( HalpInterruptPackagesStarted >= v0 )
   {
-    v7 = 0;
-    v8 = ~(KeGetCurrentPrcb()->LogicalProcessorsPerCore * KeGetCurrentPrcb()->CoresPerPhysicalProcessor - 1);
+    v3 = 0;
+    v4 = ~(KeGetCurrentPrcb()->LogicalProcessorsPerCore * KeGetCurrentPrcb()->CoresPerPhysicalProcessor - 1);
     if ( (_DWORD)HalpInterruptProcessorCount )
     {
-      for ( i = HalpInterruptProcessorState + 8; !*(_BYTE *)(i + 5) || (*(_DWORD *)i & v8) != (v5 & v8); i += 64LL )
+      for ( i = HalpInterruptProcessorState + 8; !*(_BYTE *)(i + 5) || (*(_DWORD *)i & v4) != (v1 & v4); i += 64LL )
       {
-        if ( ++v7 >= (unsigned int)HalpInterruptProcessorCount )
+        if ( ++v3 >= (unsigned int)HalpInterruptProcessorCount )
         {
           return 3221225473LL;
         }

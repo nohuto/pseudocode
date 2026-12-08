@@ -202,7 +202,7 @@ LABEL_34:
                 v5 = guard_dispatch_icall_no_overrides(0x40000000LL, v20, v31, 0LL, 0LL);
                 if ( v5 >= 0 )
                 {
-                  v18 = PrExtControlOperations(1, v17, 12LL);
+                  v18 = PrExtControlOperations(1, v17, 12);
                   v5 = v18;
                   if ( v18 != -1073741275 )
                   {

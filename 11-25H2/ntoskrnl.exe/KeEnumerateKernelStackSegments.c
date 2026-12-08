@@ -52,7 +52,7 @@ void __fastcall KeEnumerateKernelStackSegments(
     }
     if ( (char *)a2 == (char *)PspDeleteKernelStack )
     {
-      PspDeleteKernelStack(a1, (__int64 *)v14, a3);
+      PspDeleteKernelStack(a1, (__int64 *)v14);
     }
     else if ( a2 == MiOutPageSingleKernelStack )
     {

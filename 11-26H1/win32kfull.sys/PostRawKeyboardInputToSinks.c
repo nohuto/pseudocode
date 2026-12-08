@@ -10,7 +10,7 @@
  */
 
 void __fastcall PostRawKeyboardInputToSinks(
-        int a1,
+        __int64 a1,
         void *a2,
         struct _KEYBOARD_INPUT_DATA *a3,
         int a4,
@@ -19,79 +19,77 @@ void __fastcall PostRawKeyboardInputToSinks(
 {
   __int64 v8; // rbp
   __int64 v9; // r14
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 UserSessionState; // rax
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
-  __int64 *v17; // rdi
-  int v18; // edx
-  int v19; // ecx
-  __int64 v20; // r8
-  int v21; // edx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 *v15; // rdi
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // rdx
   __int64 i; // rsi
-  __int64 v23; // r8
-  int v24; // ecx
-  __int64 v25; // rax
-  __int64 v26; // rax
-  __int64 v27; // rcx
-  __int64 v28; // rax
-  __int64 v29; // rcx
-  int v30; // ebx
-  __int64 v31; // rax
-  __int64 v32; // rcx
-  __int64 v33; // r8
-  __int64 v34; // rcx
+  __int64 v20; // rcx
+  __int64 v21; // rax
+  __int64 v22; // rax
+  __int64 v23; // rcx
+  __int64 v24; // rax
+  __int64 v25; // rcx
+  int v26; // ebx
+  __int64 v27; // rax
+  __int64 v28; // rcx
+  __int64 v29; // r8
+  __int64 v30; // rcx
   __int64 HidData; // rax
-  __int64 v36; // rbx
-  InputTransform *v37; // rdx
-  __int64 v38; // [rsp+20h] [rbp-B8h]
-  __int64 v39; // [rsp+80h] [rbp-58h]
-  __int64 v40; // [rsp+90h] [rbp-48h] BYREF
-  int v41; // [rsp+98h] [rbp-40h]
+  __int64 v32; // rbx
+  InputTransform *v33; // rdx
+  __int64 v34; // [rsp+20h] [rbp-B8h]
+  __int64 v35; // [rsp+80h] [rbp-58h]
+  __int64 v36; // [rsp+90h] [rbp-48h] BYREF
+  int v37; // [rsp+98h] [rbp-40h]
+  int v38; // [rsp+E0h] [rbp+8h]
 
+  v38 = a1;
   v8 = 0LL;
   v9 = 0LL;
-  if ( *(_QWORD *)(W32GetUserSessionState(a1, (_DWORD)a2, a3) + 20056) )
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 20056) )
   {
-    UserSessionState = W32GetUserSessionState(v11, v10, v12);
+    UserSessionState = W32GetUserSessionState(v11, v10);
     v8 = *(_QWORD *)(PtiKbdFromQ(*(_QWORD *)(UserSessionState + 20056)) + 456);
-    v9 = *(_QWORD *)(W32GetUserSessionState(v15, v14, v16) + 20056);
+    v9 = *(_QWORD *)(W32GetUserSessionState(v14, v13) + 20056);
   }
-  v17 = *(__int64 **)(W32GetUserSessionState(v11, v10, v12) + 216);
-  for ( i = W32GetUserSessionState(v19, v18, v20) + 216; v17 != (__int64 *)i; v17 = (__int64 *)*v17 )
+  v15 = *(__int64 **)(W32GetUserSessionState(v11, v10) + 216);
+  for ( i = W32GetUserSessionState(v17, v16) + 216; v15 != (__int64 *)i; v15 = (__int64 *)*v15 )
   {
-    v24 = *((_DWORD *)v17 + 25);
-    if ( (v24 & 0x40) != 0 )
+    v20 = *((unsigned int *)v15 + 25);
+    if ( (v20 & 0x40) != 0 )
     {
-      v25 = v17[9];
-      if ( v25 )
+      v21 = v15[9];
+      if ( v21 )
       {
-        v26 = *(_QWORD *)(v25 + 40);
-        if ( *(char *)(v26 + 20) >= 0 && *(char *)(v26 + 19) >= 0 )
+        v22 = *(_QWORD *)(v21 + 40);
+        if ( *(char *)(v22 + 20) >= 0 && *(char *)(v22 + 19) >= 0 )
         {
-          v27 = *(_QWORD *)(W32GetUserSessionState(v24, v21, v23) + 20312);
-          v28 = v17[9];
-          if ( *(_QWORD *)(v28 + 24) == v27 )
+          v23 = *(_QWORD *)(W32GetUserSessionState(v20, v18) + 20312);
+          v24 = v15[9];
+          if ( *(_QWORD *)(v24 + 24) == v23 )
           {
             if ( !v8
               || (unsigned __int8)UIPrivilegeIsolation::CheckAccess(
-                                    (*(_QWORD *)(*(_QWORD *)(v28 + 16) + 456LL) + 304LL) & -(__int64)(*(_QWORD *)(*(_QWORD *)(v28 + 16) + 456LL) != 0LL),
+                                    (*(_QWORD *)(*(_QWORD *)(v24 + 16) + 456LL) + 304LL) & -(__int64)(*(_QWORD *)(*(_QWORD *)(v24 + 16) + 456LL) != 0LL),
                                     v9,
                                     0LL)
-              || (v29 = *(_QWORD *)(v17[9] + 16), *(int *)(*(_QWORD *)(v29 + 456) + 12LL) < 0) )
+              || (v25 = *(_QWORD *)(v15[9] + 16), *(int *)(*(_QWORD *)(v25 + 456) + 12LL) < 0) )
             {
-              if ( *(_QWORD *)(*(_QWORD *)(v17[9] + 16) + 456LL) != v8 && ((*((_DWORD *)v17 + 25) & 0x80u) == 0 || !a6) )
+              if ( *(_QWORD *)(*(_QWORD *)(v15[9] + 16) + 456LL) != v8 && ((*((_DWORD *)v15 + 25) & 0x80u) == 0 || !a6) )
               {
-                HidData = AllocateHidData(a2, 1LL, 16LL, 1LL, (__int64 *)v17[9]);
-                v36 = HidData;
+                HidData = AllocateHidData(a2, 1LL, 16LL, 1LL, (__int64 *)v15[9]);
+                v32 = HidData;
                 if ( !HidData )
                 {
                   return;
                 }
-                v37 = *(InputTransform **)(HidData + 24);
+                v33 = *(InputTransform **)(HidData + 24);
                 *(_WORD *)(HidData + 80) = a3->MakeCode;
                 *(_WORD *)(HidData + 82) = a3->Flags;
                 *(_WORD *)(HidData + 84) = a3->Reserved;
@@ -99,12 +97,12 @@ void __fastcall PostRawKeyboardInputToSinks(
                 *(_WORD *)(HidData + 86) = a5;
                 *(_DWORD *)(HidData + 92) = a3->ExtraInformation;
                 if ( !(unsigned int)PostInputMessage(
-                                      *(struct tagQ **)(*((_QWORD *)v37 + 2) + 464LL),
-                                      v37,
+                                      *(struct tagQ **)(*((_QWORD *)v33 + 2) + 464LL),
+                                      v33,
                                       0xFFu,
                                       1LL,
                                       *(_QWORD *)HidData,
-                                      a1,
+                                      v38,
                                       0LL,
                                       a3->ExtraInformation,
                                       0,
@@ -116,22 +114,22 @@ void __fastcall PostRawKeyboardInputToSinks(
                                       0LL,
                                       -1LL) )
                 {
-                  FreeHidData(v36);
+                  FreeHidData(v32);
                 }
               }
             }
             else
             {
-              v30 = *(_DWORD *)(v9 + 8);
-              v39 = *(_QWORD *)v9;
-              v31 = W32GetUserSessionState(v29, v21, v23);
-              v32 = v17[9];
-              v40 = v39;
-              v33 = *(_QWORD *)(v31 + 20056);
-              v34 = *(_QWORD *)(v32 + 16);
-              v41 = v30;
-              LODWORD(v38) = 5;
-              EtwTraceUIPIInputError(v34, 0LL, v33, (__int64)&v40, v38);
+              v26 = *(_DWORD *)(v9 + 8);
+              v35 = *(_QWORD *)v9;
+              v27 = W32GetUserSessionState(v25, v18);
+              v28 = v15[9];
+              v36 = v35;
+              v29 = *(_QWORD *)(v27 + 20056);
+              v30 = *(_QWORD *)(v28 + 16);
+              v37 = v26;
+              LODWORD(v34) = 5;
+              EtwTraceUIPIInputError(v30, 0LL, v29, (__int64)&v36, v34);
             }
           }
         }

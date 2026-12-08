@@ -8,21 +8,15 @@
  *     _anonymous_namespace_::TestFeature
  */
 
-char __fastcall WindowArrangement::DragOperationFromMaximizedAllowed(
-        WindowArrangement *this,
-        const struct tagWND *a2,
-        __int64 a3,
-        __int64 a4)
+char __fastcall WindowArrangement::DragOperationFromMaximizedAllowed(WindowArrangement *this, const struct tagWND *a2)
 {
-  const struct tagWND *v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  char v8; // bl
+  const struct tagWND *v3; // rdx
+  char v4; // bl
 
-  v8 = 0;
-  if ( anonymous_namespace_::TestFeature(2LL, (__int64)a2, a3, a4) )
+  v4 = 0;
+  if ( anonymous_namespace_::TestFeature(2LL, (__int64)a2) )
   {
-    return WindowArrangement::IsSupported(this, v5, v6, v7) != 0;
+    return WindowArrangement::IsSupported(this, v3) != 0;
   }
-  return v8;
+  return v4;
 }

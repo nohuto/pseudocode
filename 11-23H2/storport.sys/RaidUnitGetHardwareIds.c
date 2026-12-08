@@ -212,7 +212,7 @@ __int64 __fastcall RaidUnitGetHardwareIds(__int64 a1, wchar_t **a2)
         v16 = 0;
         v9 = ++ppszDestEnd;
         v18 = v23;
-        if ( v23 < 0 || (unsigned int)RaUnitIsSMRDisabled(a1, pcchRemaining - 1, 0LL) )
+        if ( v23 < 0 || (unsigned int)RaUnitIsSMRDisabled(a1) )
         {
           goto LABEL_14;
         }

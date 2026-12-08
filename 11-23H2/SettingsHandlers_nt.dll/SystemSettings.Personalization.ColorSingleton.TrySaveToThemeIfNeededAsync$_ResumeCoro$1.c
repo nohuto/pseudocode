@@ -35,7 +35,7 @@ void __fastcall SystemSettings::Personalization::ColorSingleton::TrySaveToThemeI
       *(_QWORD *)(a1 + 32) = v3;
       *(_QWORD *)(a1 + 40) = 0LL;
       *(_BYTE *)(a1 + 48) = 1;
-      if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(a1 + 24) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         goto LABEL_5;
       }

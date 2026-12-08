@@ -43,58 +43,57 @@ NTSTATUS NtEnumerateBootEntries(PVOID Buffer, PULONG BufferLength)
   __int64 v17; // rdx
   __int64 v18; // rax
   unsigned int v19; // r13d
-  __int64 v20; // r9
-  unsigned int v21; // eax
-  __int64 v22; // r8
-  size_t v23; // r9
-  unsigned int v24; // esi
-  unsigned int v25; // eax
-  char *v26; // rdx
-  unsigned int v27; // r13d
-  unsigned __int64 v28; // rax
-  int v29; // ecx
-  int *v30; // rsi
-  int v31; // eax
-  BOOL v32; // r8d
-  unsigned int v33; // edx
-  int v34; // eax
-  BOOL v35; // eax
-  BOOL v36; // r8d
-  unsigned int v37; // ecx
-  unsigned int v38; // eax
-  int v39; // edx
-  char *v40; // rcx
-  char *v41; // rax
-  _BYTE *v42; // rcx
-  __int64 v43; // rax
-  unsigned int v44; // ecx
-  unsigned int v45; // eax
+  unsigned int v20; // eax
+  __int64 v21; // r8
+  size_t v22; // r9
+  unsigned int v23; // esi
+  unsigned int v24; // eax
+  char *v25; // rdx
+  unsigned int v26; // r13d
+  unsigned __int64 v27; // rax
+  int v28; // ecx
+  int *v29; // rsi
+  int v30; // eax
+  BOOL v31; // r8d
+  unsigned int v32; // edx
+  int v33; // eax
+  BOOL v34; // eax
+  BOOL v35; // r8d
+  unsigned int v36; // ecx
+  unsigned int v37; // eax
+  int v38; // edx
+  _DWORD *v39; // rcx
+  char *v40; // rax
+  _BYTE *v41; // rcx
+  __int64 v42; // rax
+  unsigned int v43; // ecx
+  unsigned int v44; // eax
   unsigned int NumberOfBytes; // [rsp+30h] [rbp-D8h] BYREF
   KPROCESSOR_MODE NumberOfBytes_4; // [rsp+34h] [rbp-D4h]
-  int v48; // [rsp+38h] [rbp-D0h]
-  unsigned int v49; // [rsp+3Ch] [rbp-CCh]
-  BOOL v50; // [rsp+40h] [rbp-C8h]
-  unsigned int v51; // [rsp+44h] [rbp-C4h]
-  int v52; // [rsp+48h] [rbp-C0h]
-  int v53; // [rsp+4Ch] [rbp-BCh] BYREF
-  unsigned int v54; // [rsp+50h] [rbp-B8h]
-  unsigned int v55; // [rsp+58h] [rbp-B0h]
-  unsigned int v56; // [rsp+60h] [rbp-A8h]
-  int *v57; // [rsp+68h] [rbp-A0h]
-  void *v58; // [rsp+70h] [rbp-98h] BYREF
+  int v47; // [rsp+38h] [rbp-D0h]
+  unsigned int v48; // [rsp+3Ch] [rbp-CCh]
+  BOOL v49; // [rsp+40h] [rbp-C8h]
+  unsigned int v50; // [rsp+44h] [rbp-C4h]
+  int v51; // [rsp+48h] [rbp-C0h]
+  int v52; // [rsp+4Ch] [rbp-BCh] BYREF
+  unsigned int v53; // [rsp+50h] [rbp-B8h]
+  unsigned int v54; // [rsp+58h] [rbp-B0h]
+  unsigned int v55; // [rsp+60h] [rbp-A8h]
+  int *v56; // [rsp+68h] [rbp-A0h]
+  void *v57; // [rsp+70h] [rbp-98h] BYREF
   PVOID P; // [rsp+78h] [rbp-90h] BYREF
-  char *v60; // [rsp+80h] [rbp-88h]
+  _DWORD *v59; // [rsp+80h] [rbp-88h]
   void *Src; // [rsp+88h] [rbp-80h]
   size_t Size; // [rsp+90h] [rbp-78h]
-  void *v63; // [rsp+98h] [rbp-70h]
-  size_t v64; // [rsp+A0h] [rbp-68h]
-  void *v65; // [rsp+A8h] [rbp-60h]
-  unsigned __int64 v66; // [rsp+B0h] [rbp-58h]
+  void *v62; // [rsp+98h] [rbp-70h]
+  size_t v63; // [rsp+A0h] [rbp-68h]
+  void *v64; // [rsp+A8h] [rbp-60h]
+  unsigned __int64 v65; // [rsp+B0h] [rbp-58h]
   struct _KTHREAD *CurrentThread; // [rsp+C8h] [rbp-40h]
-  char v69; // [rsp+120h] [rbp+18h]
+  char v68; // [rsp+120h] [rbp+18h]
 
   v2 = BufferLength;
-  v58 = 0LL;
+  v57 = 0LL;
   P = 0LL;
   if ( dword_140EFF2D0 != 2 )
   {
@@ -120,7 +119,7 @@ NTSTATUS NtEnumerateBootEntries(PVOID Buffer, PULONG BufferLength)
     }
     *(_DWORD *)v6 = *(_DWORD *)v6;
     v5 = Buffer != 0LL ? *v2 : 0;
-    v51 = v5;
+    v50 = v5;
     if ( v5 )
     {
       ProbeForWrite(Buffer, v5, 4u);
@@ -134,17 +133,17 @@ NTSTATUS NtEnumerateBootEntries(PVOID Buffer, PULONG BufferLength)
   else
   {
     v5 = Buffer != 0LL ? *v2 : 0;
-    v51 = v5;
+    v50 = v5;
   }
   if ( !v5
-    || (result = ExLockUserBuffer((unsigned __int64)Buffer, v5, PreviousMode, IoWriteAccess, &v58, (struct _MDL **)&P),
+    || (result = ExLockUserBuffer((unsigned __int64)Buffer, v5, PreviousMode, IoWriteAccess, &v57, (struct _MDL **)&P),
         result >= 0) )
   {
-    v8 = (int *)v58;
-    v50 = v5 != 0;
+    v8 = (int *)v57;
+    v49 = v5 != 0;
     v9 = 0;
-    v48 = 0;
-    v57 = 0LL;
+    v47 = 0;
+    v56 = 0LL;
     v10 = KeGetCurrentThread();
     --v10->KernelApcDisable;
     ExAcquireFastMutexUnsafe(&ExpEnvironmentLock);
@@ -163,7 +162,7 @@ NTSTATUS NtEnumerateBootEntries(PVOID Buffer, PULONG BufferLength)
       {
         break;
       }
-      v45 = NumberOfBytes;
+      v44 = NumberOfBytes;
       if ( v13 >= NumberOfBytes )
       {
         break;
@@ -171,9 +170,9 @@ NTSTATUS NtEnumerateBootEntries(PVOID Buffer, PULONG BufferLength)
       if ( v12 )
       {
         ExFreePoolWithTag(v12, 0);
-        v45 = NumberOfBytes;
+        v44 = NumberOfBytes;
       }
-      Pool2 = (unsigned int *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v45, 'rvnE');
+      Pool2 = (unsigned int *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v44, 'rvnE');
       v12 = Pool2;
       if ( !Pool2 )
       {
@@ -194,11 +193,11 @@ NTSTATUS NtEnumerateBootEntries(PVOID Buffer, PULONG BufferLength)
     {
       v15 = v12;
       v16 = (unsigned __int64)v12 + 2 * NumberOfBytes;
-      v66 = v16;
+      v65 = v16;
       v17 = EfiBootVariablesGuid;
       while ( 1 )
       {
-        v53 = 0;
+        v52 = 0;
         v18 = *((_QWORD *)v15 + 2) - v17;
         if ( !v18 )
         {
@@ -206,139 +205,138 @@ NTSTATUS NtEnumerateBootEntries(PVOID Buffer, PULONG BufferLength)
         }
         if ( !v18 )
         {
-          if ( (unsigned int)ExpTranslateBootEntryNameToId((wint_t *)v15 + 16, &v53) )
+          if ( (unsigned int)ExpTranslateBootEntryNameToId((wint_t *)v15 + 16, &v52) )
           {
             v19 = v15[2];
             if ( v19 >= 8 )
             {
-              v60 = (char *)v15 + v15[1];
-              v20 = *((unsigned __int16 *)v60 + 2);
-              v63 = v60 + 6;
-              v21 = ExpSafeWcslen((_WORD *)v60 + 3, v16, v60, v20);
-              v24 = v21;
-              v49 = v21;
-              if ( v21 != -1 )
+              v59 = (unsigned int *)((char *)v15 + v15[1]);
+              v62 = (char *)v59 + 6;
+              v20 = ExpSafeWcslen((_WORD *)v59 + 3, v16);
+              v23 = v20;
+              v48 = v20;
+              if ( v20 != -1 )
               {
-                v24 = 2 * v21 + 2;
-                v49 = v24;
+                v23 = 2 * v20 + 2;
+                v48 = v23;
               }
-              v25 = v23 + v24 + 6;
-              if ( v24 != -1 && (unsigned int)v23 < v19 && v19 >= v25 )
+              v24 = v22 + v23 + 6;
+              if ( v23 != -1 && (unsigned int)v22 < v19 && v19 >= v24 )
               {
-                v69 = 1;
-                Size = v24;
-                v26 = (char *)(v22 + v24 + 6LL);
-                v65 = v26;
-                v64 = v23;
-                Src = &v26[v23];
-                v27 = v19 - v25;
-                v28 = ((unsigned __int64)v8 + 3) & 0xFFFFFFFFFFFFFFFCuLL;
-                if ( (int *)v28 != v8 )
+                v68 = 1;
+                Size = v23;
+                v25 = (char *)(v21 + v23 + 6LL);
+                v64 = v25;
+                v63 = v22;
+                Src = &v25[v22];
+                v26 = v19 - v24;
+                v27 = ((unsigned __int64)v8 + 3) & 0xFFFFFFFFFFFFFFFCuLL;
+                if ( (int *)v27 != v8 )
                 {
-                  v44 = v28 - (_DWORD)v8;
+                  v43 = v27 - (_DWORD)v8;
                   v8 = (int *)(((unsigned __int64)v8 + 3) & 0xFFFFFFFFFFFFFFFCuLL);
-                  if ( v5 >= v44 )
+                  if ( v5 >= v43 )
                   {
-                    v5 -= v44;
+                    v5 -= v43;
                   }
                   else
                   {
-                    v50 = 0;
+                    v49 = 0;
                     v5 = 0;
-                    v48 = -1073741789;
+                    v47 = -1073741789;
                   }
                 }
-                v29 = v23 + 12;
-                v52 = v23 + 12;
-                v30 = v8 + 1;
-                if ( v5 < (int)v23 + 12 )
+                v28 = v22 + 12;
+                v51 = v22 + 12;
+                v29 = v8 + 1;
+                if ( v5 < (int)v22 + 12 )
                 {
                   v5 = 0;
-                  v32 = 0;
-                  v48 = -1073741789;
+                  v31 = 0;
+                  v47 = -1073741789;
                 }
                 else
                 {
                   *v8 = 1;
-                  *v30 = v29;
+                  *v29 = v28;
                   v8[2] = 4;
-                  memmove(v8 + 3, v26, v23);
-                  v31 = ExpVerifyFilePath(v8, (unsigned __int64)v8 + (unsigned int)*v30);
-                  v32 = v50;
-                  if ( v31 < 0 )
+                  memmove(v8 + 3, v25, v22);
+                  v30 = ExpVerifyFilePath(v8, (unsigned __int64)v8 + (unsigned int)*v29);
+                  v31 = v49;
+                  if ( v30 < 0 )
                   {
-                    v69 = 0;
-                    v29 = 16;
-                    v52 = 16;
+                    v68 = 0;
+                    v28 = 16;
+                    v51 = 16;
                   }
                   else
                   {
-                    v29 = v52;
+                    v28 = v51;
                   }
                 }
-                v54 = (v27 + 31) & 0xFFFFFFFC;
-                v49 = (v49 + 3 + v54) & 0xFFFFFFFC;
-                v56 = v29 + v49;
-                v33 = v29 + v49 + 4;
-                v55 = v33;
-                v34 = v48;
-                if ( v5 < v33 )
+                v53 = (v26 + 31) & 0xFFFFFFFC;
+                v48 = (v48 + 3 + v53) & 0xFFFFFFFC;
+                v55 = v28 + v48;
+                v32 = v28 + v48 + 4;
+                v54 = v32;
+                v33 = v47;
+                if ( v5 < v32 )
                 {
-                  v34 = -1073741789;
+                  v33 = -1073741789;
                 }
-                v48 = v34;
-                v35 = 0;
-                if ( v5 >= v33 )
+                v47 = v33;
+                v34 = 0;
+                if ( v5 >= v32 )
                 {
-                  v35 = v32;
+                  v34 = v31;
                 }
-                v36 = v35;
-                v50 = v35;
-                v37 = v5;
-                v38 = v5 - v33;
+                v35 = v34;
+                v49 = v34;
+                v36 = v5;
+                v37 = v5 - v32;
                 v5 = 0;
-                if ( v37 >= v33 )
+                if ( v36 >= v32 )
                 {
-                  v5 = v38;
+                  v5 = v37;
                 }
-                if ( v36 )
+                if ( v35 )
                 {
-                  memset_0(v8, 0, v33);
-                  *v30 = 1;
-                  v8[2] = v56;
-                  v8[3] = v53;
+                  memset_0(v8, 0, v32);
+                  *v29 = 1;
+                  v8[2] = v55;
+                  v8[3] = v52;
                   v8[4] = 0;
-                  v39 = 0;
-                  v40 = v60;
-                  if ( (*(_DWORD *)v60 & 1) != 0 )
+                  v38 = 0;
+                  v39 = v59;
+                  if ( (*v59 & 1) != 0 )
                   {
                     v8[4] = 1;
-                    v39 = 1;
+                    v38 = 1;
                   }
-                  if ( (*(_DWORD *)v40 & 8) != 0 )
+                  if ( (*v39 & 8) != 0 )
                   {
-                    v8[4] = v39 | 0x10;
+                    v8[4] = v38 | 0x10;
                   }
-                  v8[5] = v54;
-                  v8[6] = v49;
-                  v8[7] = v27;
-                  memmove(v8 + 8, Src, v27);
-                  if ( v27 > 0x14
+                  v8[5] = v53;
+                  v8[6] = v48;
+                  v8[7] = v26;
+                  memmove(v8 + 8, Src, v26);
+                  if ( v26 > 0x14
                     && !strcmp((const char *)v8 + 32, "WINDOWS")
-                    && (int)ExpVerifyWindowsOsOptions((__int64)(v8 + 8), v27) >= 0 )
+                    && (int)ExpVerifyWindowsOsOptions((__int64)(v8 + 8), v26) >= 0 )
                   {
                     v8[4] |= 4u;
                   }
-                  memmove((char *)v30 + v54, v63, Size);
-                  v41 = (char *)v30 + v49;
-                  *(_DWORD *)v41 = 1;
-                  *((_DWORD *)v41 + 1) = v52;
-                  *((_DWORD *)v41 + 2) = 4;
-                  v42 = v41 + 12;
-                  if ( v69 )
+                  memmove((char *)v29 + v53, v62, Size);
+                  v40 = (char *)v29 + v48;
+                  *(_DWORD *)v40 = 1;
+                  *((_DWORD *)v40 + 1) = v51;
+                  *((_DWORD *)v40 + 2) = 4;
+                  v41 = v40 + 12;
+                  if ( v68 )
                   {
-                    memmove(v42, v65, v64);
-                    if ( (unsigned int)ExpIsDevicePathForRemovableMedia(v65) )
+                    memmove(v41, v64, v63);
+                    if ( (unsigned int)ExpIsDevicePathForRemovableMedia(v64) )
                     {
                       v8[4] |= 8u;
                     }
@@ -346,36 +344,36 @@ NTSTATUS NtEnumerateBootEntries(PVOID Buffer, PULONG BufferLength)
                   else
                   {
                     v8[4] |= 0x20u;
-                    *v42 = 127;
-                    *(_WORD *)(v41 + 13) = 1279;
-                    v41[15] = 0;
+                    *v41 = 127;
+                    *(_WORD *)(v40 + 13) = 1279;
+                    v40[15] = 0;
                   }
-                  if ( v57 )
+                  if ( v56 )
                   {
-                    *v57 = (_DWORD)v8 - (_DWORD)v57;
+                    *v56 = (_DWORD)v8 - (_DWORD)v56;
                   }
-                  v57 = v8;
-                  v33 = v55;
+                  v56 = v8;
+                  v32 = v54;
                 }
-                v8 = (int *)((char *)v8 + v33);
+                v8 = (int *)((char *)v8 + v32);
               }
             }
           }
           v17 = EfiBootVariablesGuid;
         }
-        v43 = *v15;
-        if ( !(_DWORD)v43 )
+        v42 = *v15;
+        if ( !(_DWORD)v42 )
         {
           break;
         }
-        v15 = (unsigned int *)((char *)v15 + v43);
-        v16 = v66;
+        v15 = (unsigned int *)((char *)v15 + v42);
+        v16 = v65;
       }
       v2 = BufferLength;
-      v9 = v48;
-      if ( v57 )
+      v9 = v47;
+      if ( v56 )
       {
-        *v57 = 0;
+        *v56 = 0;
       }
     }
     if ( v12 )
@@ -390,7 +388,7 @@ NTSTATUS NtEnumerateBootEntries(PVOID Buffer, PULONG BufferLength)
     {
       v14 = v9;
     }
-    *v2 = (_DWORD)v8 - (_DWORD)v58;
+    *v2 = (_DWORD)v8 - (_DWORD)v57;
     return v14;
   }
   return result;

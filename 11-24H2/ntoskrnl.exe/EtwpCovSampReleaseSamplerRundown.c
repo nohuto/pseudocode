@@ -28,7 +28,7 @@ __int64 __fastcall EtwpCovSampReleaseSamplerRundown(__int64 a1)
     {
       ExfReleaseRundownProtection(&stru_140EFF3C0);
     }
-    return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    return KeLeaveCriticalRegionThread();
   }
   return result;
 }

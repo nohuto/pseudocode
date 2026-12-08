@@ -83,8 +83,8 @@ char __fastcall KeFlushTb(int a1, int a2)
   _DWORD *v47; // r8
   int v48; // eax
   signed __int32 v50[8]; // [rsp+0h] [rbp-78h] BYREF
-  unsigned __int8 v51; // [rsp+90h] [rbp+18h] BYREF
-  __int64 v52; // [rsp+98h] [rbp+20h] BYREF
+  char v51; // [rsp+90h] [rbp+18h] BYREF
+  LONGLONG v52; // [rsp+98h] [rbp+20h] BYREF
 
   v3 = 0;
   v52 = 0LL;
@@ -97,7 +97,7 @@ char __fastcall KeFlushTb(int a1, int a2)
   {
 LABEL_40:
     v5 = 0;
-    KiPrepareFlushParameters(a1, (unsigned __int64 *)&v52, (char *)&v51);
+    KiPrepareFlushParameters(a1, (unsigned __int64 *)&v52, &v51);
     v23 = KiFlushAffinity(a2);
     LOBYTE(CurrentThread) = KiFlushAddressSpaceTb(v52, (__int64)v23, v51, v24);
     goto LABEL_16;
@@ -281,7 +281,7 @@ LABEL_57:
         }
       }
       KiIpiSendRequest((__int64)v9, 0, &v9->StaticAffinity.KeFlushTbAffinity.Count, 0LL, v7);
-      KiFlushCurrentTbWorker(0LL);
+      KiFlushCurrentTbWorker();
       while ( v9->PacketBarrier )
       {
         if ( (++v3 & HvlLongSpinCountMask) == 0
@@ -299,7 +299,7 @@ LABEL_57:
     else
     {
 LABEL_13:
-      KiFlushCurrentTbWorker(0LL);
+      KiFlushCurrentTbWorker();
     }
   }
   if ( (_DWORD)KiIrqlFlags )

@@ -44,7 +44,7 @@ void __fastcall PciDeviceStartWorker(__int64 a1, __int64 a2)
   ULONG_PTR v8; // rdi
   int v9; // eax
   __int64 v10; // rax
-  signed int started; // esi
+  int started; // esi
   __int64 v12; // rcx
   __int64 v13; // r8
   __int64 v14; // r9
@@ -349,7 +349,7 @@ LABEL_6:
         }
         started = -1073740954;
 LABEL_5:
-        PciCancelStateTransition(v8, 1, started);
+        PciCancelStateTransition(v8, 1);
         goto LABEL_6;
       }
       if ( (unsigned int)dword_1400442C0 > 5 && tlgKeywordOn() )

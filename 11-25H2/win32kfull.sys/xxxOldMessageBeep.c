@@ -16,7 +16,7 @@ __int64 __fastcall xxxOldMessageBeep(__int64 a1, __int64 a2)
   if ( (*(_DWORD *)(W32GetUserSessionState(a1, a2) + 54352) & 0x80000) != 0 )
   {
     UserSessionSwitchLeaveCrit();
-    v4 = xxxUserBeep(0x1B8u, 125, 1);
+    v4 = xxxUserBeep(440LL, 125LL, 1);
     EnterCrit(1LL, 0LL);
     return v4;
   }

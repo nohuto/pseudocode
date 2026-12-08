@@ -66,7 +66,7 @@ unsigned __int64 __fastcall EtwpReferenceLoggerSecurityDescriptor(__int64 a1)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v8 = KeAbPreAcquire((__int64)&EtwpSecurityLock, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)&EtwpSecurityLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&EtwpSecurityLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&EtwpSecurityLock, 0, v8, (__int64)&EtwpSecurityLock);

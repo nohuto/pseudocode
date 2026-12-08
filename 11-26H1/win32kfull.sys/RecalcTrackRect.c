@@ -30,26 +30,24 @@ void __fastcall RecalcTrackRect(struct tagSBTRACK *a1)
   char v14; // r12
   char v15; // r13
   __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // r9
   __int64 UserSessionState; // rax
-  __int64 v20; // [rsp+20h] [rbp-98h]
-  __int64 v21; // [rsp+28h] [rbp-90h]
-  __int64 v22; // [rsp+30h] [rbp-88h]
-  __int64 v23; // [rsp+38h] [rbp-80h]
-  __int128 v24; // [rsp+80h] [rbp-38h] BYREF
+  __int64 v18; // [rsp+20h] [rbp-98h]
+  __int64 v19; // [rsp+28h] [rbp-90h]
+  __int64 v20; // [rsp+30h] [rbp-88h]
+  __int64 v21; // [rsp+38h] [rbp-80h]
+  __int128 v22; // [rsp+80h] [rbp-38h] BYREF
 
   v1 = *(_DWORD *)a1;
   v3 = (int *)*((_QWORD *)a1 + 12);
   v4 = (const struct tagWND *)*((_QWORD *)a1 + 1);
-  v24 = 0LL;
+  v22 = 0LL;
   CalcSBStuff(v4, v3, (v1 >> 1) & 1);
-  v5 = &v24;
-  v6 = (__int128 *)((char *)&v24 + 4);
+  v5 = &v22;
+  v6 = (__int128 *)((char *)&v22 + 4);
   if ( (*(_DWORD *)a1 & 2) == 0 )
   {
-    v5 = (__int128 *)((char *)&v24 + 4);
-    v6 = &v24;
+    v5 = (__int128 *)((char *)&v22 + 4);
+    v6 = &v22;
   }
   v7 = (_DWORD *)*((_QWORD *)a1 + 12);
   *(_DWORD *)v5 = v7[6];
@@ -92,7 +90,7 @@ LABEL_14:
   v13 = *((_DWORD *)a1 + 14);
   if ( v13 != 4 )
   {
-    *((_OWORD *)a1 + 2) = v24;
+    *((_OWORD *)a1 + 2) = v22;
   }
   v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 0x100) != 0
@@ -101,15 +99,15 @@ LABEL_14:
   if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
     GetScrollRequestCodeString(v13, (*(_DWORD *)a1 >> 1) & 1);
-    UserSessionState = W32GetUserSessionState(*((_QWORD *)a1 + 1), v16, v17, v18);
+    UserSessionState = W32GetUserSessionState(*((_QWORD *)a1 + 1), v16);
     WPP_RECORDER_AND_TRACE_SF_qsdddddd(
       WPP_GLOBAL_Control->Logger,
       v14,
       v15,
       *(void **)(UserSessionState + 70528),
+      v18,
+      v19,
       v20,
-      v21,
-      v22,
-      v23);
+      v21);
   }
 }

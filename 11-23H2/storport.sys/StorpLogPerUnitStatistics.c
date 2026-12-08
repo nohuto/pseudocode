@@ -44,7 +44,7 @@ void __fastcall StorpLogPerUnitStatistics(__int64 a1, __int16 a2)
       v5 = WorkItem;
       if ( WorkItem )
       {
-        if ( (int)RaUnitAcquireRemoveLock(a1, (__int64)WorkItem, 0LL) < 0 )
+        if ( (int)RaUnitAcquireRemoveLock(a1, (__int64)WorkItem, 0) < 0 )
         {
           IoFreeWorkItem(v5);
         }
@@ -69,7 +69,7 @@ void __fastcall StorpLogPerUnitStatistics(__int64 a1, __int16 a2)
         v7 = v6;
         if ( v6 )
         {
-          if ( (int)RaUnitAcquireRemoveLock(a1, (__int64)v6, 0LL) < 0 )
+          if ( (int)RaUnitAcquireRemoveLock(a1, (__int64)v6, 0) < 0 )
           {
             IoFreeWorkItem(v7);
           }

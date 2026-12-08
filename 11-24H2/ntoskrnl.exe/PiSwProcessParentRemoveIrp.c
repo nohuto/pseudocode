@@ -17,23 +17,21 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
 {
   char *v1; // rbp
   __int64 v3; // rdx
-  __int64 v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // rbx
-  __int64 *v7; // rdi
-  struct _DEVICE_OBJECT *v8; // r14
+  __int64 v4; // rbx
+  __int64 *v5; // rdi
+  struct _DEVICE_OBJECT *v6; // r14
   __int64 *DeviceExtension; // r15
   char *DeviceNode; // rcx
-  __int64 v11; // rdx
-  __int64 *v12; // rax
-  char *v13; // r8
-  const wchar_t *v14; // rcx
+  __int64 v9; // rdx
+  __int64 *v10; // rax
+  char *v11; // r8
+  const wchar_t *v12; // rcx
   __int64 SwDevice; // rax
-  int v16; // r11d
-  const wchar_t *v17; // r10
-  const wchar_t *v18; // r8
-  const wchar_t *v19; // rcx
-  const wchar_t *v20; // r9
+  int v14; // r11d
+  const wchar_t *v15; // r10
+  const wchar_t *v16; // r8
+  const wchar_t *v17; // rcx
+  const wchar_t *v18; // r9
 
   v1 = 0LL;
   if ( a1 )
@@ -44,90 +42,88 @@ void __fastcall PiSwProcessParentRemoveIrp(__int64 a1)
   {
     v3 = 0LL;
   }
-  v4 = v3 + 40;
-  v5 = -v3;
-  v6 = v4 & -(__int64)(v5 != 0);
-  PiSwLock(a1, v5);
-  v7 = (__int64 *)PiSwGlobalPdoAssociationList;
-  while ( v7 != &PiSwGlobalPdoAssociationList )
+  v4 = (v3 + 40) & -(__int64)(v3 != 0);
+  PiSwLock();
+  v5 = (__int64 *)PiSwGlobalPdoAssociationList;
+  while ( v5 != &PiSwGlobalPdoAssociationList )
   {
-    v12 = v7;
-    v13 = v1;
-    v7 = (__int64 *)*v7;
-    if ( v12[2] == a1 )
+    v10 = v5;
+    v11 = v1;
+    v5 = (__int64 *)*v5;
+    if ( v10[2] == a1 )
     {
-      v8 = (struct _DEVICE_OBJECT *)v12[3];
-      DeviceExtension = (__int64 *)v8->DeviceExtension;
-      DeviceNode = (char *)v8->DeviceObjectExtension->DeviceNode;
-      v11 = *DeviceExtension;
+      v6 = (struct _DEVICE_OBJECT *)v10[3];
+      DeviceExtension = (__int64 *)v6->DeviceExtension;
+      DeviceNode = (char *)v6->DeviceObjectExtension->DeviceNode;
+      v9 = *DeviceExtension;
       v1 = DeviceNode + 40;
       if ( !DeviceNode )
       {
-        v1 = v13;
+        v1 = v11;
       }
       if ( (byte_140EF02C4 & 0x40) != 0 )
       {
-        if ( v11 )
+        if ( v9 )
         {
-          v16 = *(_DWORD *)(v11 + 4);
+          v14 = *(_DWORD *)(v9 + 4);
         }
         else
         {
-          LOBYTE(v16) = 0;
+          LOBYTE(v14) = 0;
         }
-        if ( v6 )
+        if ( v4 )
         {
-          v17 = *(const wchar_t **)(v6 + 8);
+          v15 = *(const wchar_t **)(v4 + 8);
+        }
+        else
+        {
+          v15 = &word_140B064D0;
+        }
+        if ( v1 )
+        {
+          v16 = (const wchar_t *)*((_QWORD *)v1 + 1);
+        }
+        else
+        {
+          v16 = &word_140B064D0;
+        }
+        if ( v9 )
+        {
+          v17 = *(const wchar_t **)(v9 + 16);
+          v18 = *(const wchar_t **)(v9 + 8);
         }
         else
         {
           v17 = &word_140B064D0;
-        }
-        if ( v1 )
-        {
-          v18 = (const wchar_t *)*((_QWORD *)v1 + 1);
-        }
-        else
-        {
           v18 = &word_140B064D0;
         }
-        if ( v11 )
-        {
-          v19 = *(const wchar_t **)(v11 + 16);
-          v20 = *(const wchar_t **)(v11 + 8);
-        }
-        else
-        {
-          v19 = &word_140B064D0;
-          v20 = &word_140B064D0;
-        }
         McTemplateK0zzzzdd_EtwWriteTransfer(
-          (__int64)v19,
-          v11,
-          (__int64)v18,
-          v20,
-          v19,
+          (__int64)v17,
+          v9,
+          (__int64)v16,
           v18,
           v17,
           v16,
+          v15,
+          v14,
           *((_DWORD *)DeviceExtension + 2));
       }
       if ( (DeviceExtension[1] & 0x20) == 0 )
       {
-        PiSwProcessRemove((__int64)v8, 0);
+        PiSwProcessRemove((__int64)v6, 0);
       }
-      PiSwDestroyDeviceObject(v8);
+      PiSwDestroyDeviceObject(v6);
     }
   }
-  if ( v6 )
+  if ( v4 )
   {
-    v14 = *(const wchar_t **)(v6 + 8);
-    if ( v14 )
+    v12 = *(const wchar_t **)(v4 + 8);
+    if ( v12 )
     {
-      SwDevice = PiSwFindSwDevice(v14);
+      SwDevice = PiSwFindSwDevice(v12);
       if ( !SwDevice || (*(_DWORD *)(SwDevice + 4) & 1) == 0 && !*(_DWORD *)(SwDevice + 180) )
       {
-        PiSwCloseDescendants(v6, 1);
+        PiSwCloseDescendants(v4, 1);
       }
     }
   }

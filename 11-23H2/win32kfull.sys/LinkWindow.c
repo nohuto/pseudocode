@@ -88,11 +88,11 @@ void __fastcall LinkWindow(struct tagWND *a1, struct tagWND *a2, __int64 *a3)
   __int64 *v64; // rbx
   __int64 *v65; // rdx
   char v66; // al
-  __int64 v67; // rdx
-  __int64 v68; // rcx
+  __int64 v67; // rcx
+  __int64 v68; // rax
   __int64 v69; // rax
-  __int64 v70; // rax
   CVisRgnTrackerProp *Prop; // rax
+  __int64 v71; // rdx
   void *v72; // r8
   __int128 *v73; // rbx
   __int64 v74; // r14
@@ -634,11 +634,11 @@ LABEL_134:
             {
 LABEL_159:
               EtwTraceDwmVisRgnDirty(*(_QWORD *)a1, *v64);
-              v68 = *((_QWORD *)a1 + 13);
-              if ( v68
-                && (v69 = *((_QWORD *)a1 + 3)) != 0
-                && (v70 = *(_QWORD *)(v69 + 8)) != 0
-                && v68 == *(_QWORD *)(v70 + 24) )
+              v67 = *((_QWORD *)a1 + 13);
+              if ( v67
+                && (v68 = *((_QWORD *)a1 + 3)) != 0
+                && (v69 = *(_QWORD *)(v68 + 8)) != 0
+                && v67 == *(_QWORD *)(v69 + 24) )
               {
                 v3 = 1;
               }
@@ -647,7 +647,7 @@ LABEL_159:
                 Prop = (CVisRgnTrackerProp *)GetProp((__int64)v64, CVisRgnTrackerProp::s_atom, 1u);
                 if ( Prop )
                 {
-                  CVisRgnTrackerProp::MarkDirty(Prop, v67, v72);
+                  CVisRgnTrackerProp::MarkDirty(Prop, v71, v72);
                 }
               }
               v73 = (__int128 *)*((_QWORD *)a1 + 18);
@@ -659,7 +659,7 @@ LABEL_159:
               v105 = *v73;
               LOBYTE(v109) = 0;
               v106 = v75;
-              v76 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v68, v67);
+              v76 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
               if ( ExIsResourceAcquiredExclusiveLite(*v76) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
               {
                 LOBYTE(v109) = 1;
@@ -701,7 +701,7 @@ LABEL_159:
               }
               for ( i = (struct tagWND *)*((_QWORD *)a1 + 14); i; i = (struct tagWND *)*((_QWORD *)i + 11) )
               {
-                MarkDirtyWorker(i, v79);
+                MarkDirtyWorker(i);
               }
               if ( !v3 )
               {
@@ -711,7 +711,7 @@ LABEL_159:
                   LOBYTE(v61) = v61 & 0x14;
                   if ( (_BYTE)v61 == 20 )
                   {
-                    MarkDirtyWorker(j, v79);
+                    MarkDirtyWorker(j);
                   }
                 }
               }

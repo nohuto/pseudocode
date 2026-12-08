@@ -9,7 +9,7 @@
  *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
  */
 
-__int64 __fastcall InputGlobalToolHandler::_ChangeBrightness(InputGlobalToolHandler *this, __int64 a2)
+__int64 __fastcall InputGlobalToolHandler::_ChangeBrightness(InputGlobalToolHandler *this, int a2)
 {
   unsigned __int8 **v2; // rcx
   int v3; // r8d
@@ -21,7 +21,7 @@ __int64 __fastcall InputGlobalToolHandler::_ChangeBrightness(InputGlobalToolHand
   int v10; // [rsp+20h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  if ( !(_DWORD)a2 )
+  if ( !a2 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
@@ -30,10 +30,7 @@ __int64 __fastcall InputGlobalToolHandler::_ChangeBrightness(InputGlobalToolHand
       (const char *)0x80070057LL,
       v10);
   }
-  if ( !std::shared_ptr<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>::operator bool(
-          (_QWORD *)this + 2,
-          a2,
-          (unsigned int)a2) )
+  if ( !std::shared_ptr<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>>::operator bool((_QWORD *)this + 2) )
   {
     return 0LL;
   }

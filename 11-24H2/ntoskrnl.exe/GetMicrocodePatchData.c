@@ -25,8 +25,7 @@ __int64 __fastcall GetMicrocodePatchData(__int64 a1, unsigned __int64 a2, __int6
   unsigned __int64 v19; // rax
   unsigned __int64 v20; // rbx
   unsigned int v21; // edx
-  __int64 v22; // r8
-  unsigned int v23; // r9d
+  unsigned int v22; // r9d
   size_t Size[4]; // [rsp+20h] [rbp-20h] BYREF
   void *Src; // [rsp+70h] [rbp+30h] BYREF
 
@@ -97,7 +96,7 @@ LABEL_17:
           goto LABEL_39;
         }
         v4 = Src;
-        result = IntelMicrocodeChecksumValidate(Src, Size[0], v22, *((unsigned int *)Src + 1));
+        result = IntelMicrocodeChecksumValidate(Src, Size[0]);
         if ( (int)result < 0 )
         {
           HIDWORD(qword_140EF7EE0) = 8;
@@ -106,9 +105,9 @@ LABEL_17:
       }
       else
       {
-        v23 = 0;
+        v22 = 0;
       }
-      v21 = v23;
+      v21 = v22;
       goto LABEL_28;
     }
     if ( v18 != 11 || !(unsigned int)Feature_Microcode_Client_CD__private_IsEnabledDeviceUsageNoInline() )

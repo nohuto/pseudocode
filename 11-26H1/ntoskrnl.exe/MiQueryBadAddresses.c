@@ -95,7 +95,7 @@ LABEL_54:
   }
   if ( v45 <= 0xAAAAAAAAAAAAAAALL )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(0xAAAAAAAAAAAAAAALL);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, v12, 1816291661LL, CurrentProcessorColor | 0x80000000);
     v7 = PoolMm;
     if ( PoolMm )

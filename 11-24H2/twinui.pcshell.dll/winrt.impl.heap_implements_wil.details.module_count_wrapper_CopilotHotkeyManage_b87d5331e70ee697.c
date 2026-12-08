@@ -9,10 +9,9 @@
 
 // Hidden C++ exception states: #wind=1
 CopilotHotkeyManager *__fastcall winrt::impl::heap_implements<wil::details::module_count_wrapper<CopilotHotkeyManager>>::heap_implements<wil::details::module_count_wrapper<CopilotHotkeyManager>>(
-        CopilotHotkeyManager *a1,
-        __int64 a2)
+        CopilotHotkeyManager *a1)
 {
-  CopilotHotkeyManager::CopilotHotkeyManager(a1, a2);
+  CopilotHotkeyManager::CopilotHotkeyManager(a1);
   *(_QWORD *)a1 = &wil::details::module_count_wrapper<CopilotHotkeyManager>::`vftable'{for `winrt::impl::producer_convert<CopilotHotkeyManager,IImmersiveWindowMessageNotification,void>'};
   *((_QWORD *)a1 + 1) = &CopilotHotkeyManager::`vftable'{for `winrt::impl::producer_convert<CopilotHotkeyManager,IApplicationViewChangeListener,void>'};
   *((_QWORD *)a1 + 2) = &winrt::impl::heap_implements<wil::details::module_count_wrapper<CopilotHotkeyManager>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IObjectWithSite,void>'};

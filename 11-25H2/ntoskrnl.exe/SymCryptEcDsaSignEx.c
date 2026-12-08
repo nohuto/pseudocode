@@ -83,7 +83,7 @@ __int64 __fastcall SymCryptEcDsaSignEx(
   _DWORD *v49; // [rsp+50h] [rbp-88h]
   int v50; // [rsp+58h] [rbp-80h]
   void *v51; // [rsp+58h] [rbp-80h]
-  unsigned int v52; // [rsp+60h] [rbp-78h]
+  int v52; // [rsp+60h] [rbp-78h]
   __int64 v53; // [rsp+68h] [rbp-70h]
   void *v54; // [rsp+68h] [rbp-70h]
   int v55; // [rsp+70h] [rbp-68h]
@@ -198,7 +198,7 @@ LABEL_30:
         v45 = a1;
         while ( 1 )
         {
-          Value = SymCryptModInv(*(_DWORD **)(v8 + 624), (__int64)v51, (__int64)v51, v52, (__int64)v28, v17);
+          Value = SymCryptModInv(*(_DWORD **)(v8 + 624), (__int64)v51);
           if ( Value )
           {
             break;
@@ -218,14 +218,14 @@ LABEL_30:
           {
             do
             {
-              SymCryptModAdd(*(_DWORD **)(v8 + 624), (__int64)v42, (__int64)v42, (__int64)v42, (__int64)v28, v17);
+              SymCryptModAdd(*(_DWORD **)(v8 + 624), (__int64)v42);
               ++Value;
             }
             while ( Value < *(_DWORD *)(v8 + 64) );
           }
-          SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v49, (__int64)v42, (__int64)v42, (__int64)v28, v17);
-          SymCryptModAdd(*(_DWORD **)(v8 + 624), (__int64)v54, (__int64)v42, (__int64)v42, (__int64)v28, v17);
-          SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v42, (__int64)v51, (__int64)v42, (__int64)v28, v17);
+          SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v49);
+          SymCryptModAdd(*(_DWORD **)(v8 + 624), (__int64)v54);
+          SymCryptModMul(*(_DWORD **)(v8 + 624), (__int64)v42);
           IsZero = SymCryptModElementIsZero(*(_QWORD *)(v8 + 624), v42);
           if ( !((unsigned int)SymCryptModElementIsZero(*(_QWORD *)(v8 + 624), v49) | IsZero) )
           {
@@ -252,7 +252,7 @@ LABEL_30:
             goto LABEL_30;
           }
 LABEL_21:
-          SymCryptEcpointSetRandom(v8, v57, (__int64)v56, (__int64)v28, v17);
+          SymCryptEcpointSetRandom(v8);
           SymCryptIntToModElement(v57, *(_QWORD *)(v8 + 624), v51, v28, v17);
         }
       }

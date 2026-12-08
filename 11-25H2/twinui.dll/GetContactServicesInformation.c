@@ -28,21 +28,18 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
   __int64 v5; // r8
   struct IPropertyStore *v6; // rsi
   void *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rax
-  struct IPropertyStoreVtbl *v12; // rax
-  const struct _GUID *v13; // rdx
+  __int64 v8; // rax
+  struct IPropertyStoreVtbl *v9; // rax
+  const struct _GUID *v10; // rdx
   int RowPropertyStoreFromRowsetLocate; // esi
-  bool v15; // di
-  unsigned int v16; // r14d
-  bool v18; // [rsp+38h] [rbp-19h] BYREF
-  struct IPropertyStore *v19; // [rsp+40h] [rbp-11h] BYREF
-  RTL_SRWLOCK *v20; // [rsp+48h] [rbp-9h] BYREF
+  bool v12; // di
+  unsigned int v13; // r14d
+  bool v15; // [rsp+38h] [rbp-19h] BYREF
+  struct IPropertyStore *v16; // [rsp+40h] [rbp-11h] BYREF
+  RTL_SRWLOCK *v17; // [rsp+48h] [rbp-9h] BYREF
   BSTR bstrString; // [rsp+50h] [rbp-1h] BYREF
-  unsigned __int16 *v22[3]; // [rsp+58h] [rbp+7h] BYREF
-  _EVENT_DATA_DESCRIPTOR v23; // [rsp+70h] [rbp+1Fh] BYREF
+  unsigned __int16 *v19[3]; // [rsp+58h] [rbp+7h] BYREF
+  _EVENT_DATA_DESCRIPTOR v20; // [rsp+70h] [rbp+1Fh] BYREF
   _EVENT_DATA_DESCRIPTOR string; // [rsp+80h] [rbp+2Fh] BYREF
 
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
@@ -56,7 +53,7 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
   }
   *a1 = 0LL;
   bstrString = 0LL;
-  memset(v22, 0, sizeof(v22));
+  memset(v19, 0, sizeof(v19));
   WindowsDeleteString(0LL);
   string.Ptr = 0LL;
   ContactsProviderAppDataLocalFileUri = GetContactsProviderAppDataLocalFileUri(&bstrString, (HSTRING *)&string);
@@ -69,7 +66,7 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
     goto LABEL_26;
   }
   ContactsProviderAppDataLocalFileUri = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                                          v22,
+                                          v19,
                                           L"SELECT System.Contact.ConnectedServiceName, System.ImageParsingName, System.Co"
                                            "ntact.ConnectedServiceDisplayName, System.Contact.ConnectedServiceSupportedAc"
                                            "tions       FROM SystemIndex       WHERE SCOPE = '%s'      AND System.Contact"
@@ -80,91 +77,87 @@ __int64 __fastcall GetContactServicesInformation(RTL_SRWLOCK **a1, __int64 a2, _
   {
     goto LABEL_26;
   }
-  v20 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileHashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,0>>::InternalRelease((__int64 *)&v20);
-  v20 = 0LL;
+  v17 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileHashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,0>>::InternalRelease((__int64 *)&v17);
+  v17 = 0LL;
   v6 = 0LL;
-  v19 = 0LL;
+  v16 = 0LL;
   v7 = operator new(192LL, (const struct std::nothrow_t *)&std::nothrow);
-  v23.Ptr = (ULONGLONG)v7;
+  v20.Ptr = (ULONGLONG)v7;
   if ( v7 )
   {
-    v11 = Windows::Foundation::Collections::Internal::HashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::HashMapOptions<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0,1,0>>::HashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::HashMapOptions<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0,1,0>>(
-            (__int64)v7,
-            v8,
-            v9,
-            v10);
+    v8 = Windows::Foundation::Collections::Internal::HashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::HashMapOptions<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0,1,0>>::HashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::HashMapOptions<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0,1,0>>((__int64)v7);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::HashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::HashMapOptions<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0,1,0>>>::Attach(
-      (__int64 *)&v19,
-      v11);
-    v23.Ptr = 0LL;
-    v6 = v19;
+      (__int64 *)&v16,
+      v8);
+    v20.Ptr = 0LL;
+    v6 = v16;
   }
-  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((void **)&v23);
+  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((void **)&v20);
   if ( !v6 )
   {
     goto LABEL_12;
   }
-  v12 = (struct IPropertyStoreVtbl *)operator new(4LL, (const struct std::nothrow_t *)&std::nothrow);
-  if ( !v12 )
+  v9 = (struct IPropertyStoreVtbl *)operator new(4LL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( !v9 )
   {
     v6[22].lpVtbl = 0LL;
 LABEL_12:
     ContactsProviderAppDataLocalFileUri = -2147024882;
     goto LABEL_13;
   }
-  LODWORD(v12->QueryInterface) = 1;
-  v6[22].lpVtbl = v12;
+  LODWORD(v9->QueryInterface) = 1;
+  v6[22].lpVtbl = v9;
   LOBYTE(v6[23].lpVtbl) = 1;
   ContactsProviderAppDataLocalFileUri = 0;
-  v19 = 0LL;
-  v20 = (RTL_SRWLOCK *)v6;
+  v16 = 0LL;
+  v17 = (RTL_SRWLOCK *)v6;
 LABEL_13:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
   if ( ContactsProviderAppDataLocalFileUri >= 0 )
   {
-    v23.Ptr = 0LL;
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v23);
-    RowPropertyStoreFromRowsetLocate = ExecuteQuery(v22[0], v13, (void **)&v23);
+    v20.Ptr = 0LL;
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v20);
+    RowPropertyStoreFromRowsetLocate = ExecuteQuery(v19[0], v10, (void **)&v20);
     if ( RowPropertyStoreFromRowsetLocate >= 0 )
     {
+      v12 = 1;
       v15 = 1;
-      v18 = 1;
-      v16 = 0;
-      while ( v15 )
+      v13 = 0;
+      while ( v12 )
       {
-        v19 = 0LL;
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
+        v16 = 0LL;
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
         RowPropertyStoreFromRowsetLocate = GetRowPropertyStoreFromRowsetLocate(
-                                             (struct IRowsetLocate *)v23.Ptr,
-                                             v16,
-                                             &v18,
-                                             &v19);
-        v15 = v18;
-        if ( RowPropertyStoreFromRowsetLocate >= 0 && v18 )
+                                             (struct IRowsetLocate *)v20.Ptr,
+                                             v13,
+                                             &v15,
+                                             &v16);
+        v12 = v15;
+        if ( RowPropertyStoreFromRowsetLocate >= 0 && v15 )
         {
-          RowPropertyStoreFromRowsetLocate = AddContactServiceInformationToMap((__int64 *)v19, (__int64)v20);
+          RowPropertyStoreFromRowsetLocate = AddContactServiceInformationToMap((__int64 *)v16, (__int64)v17);
         }
-        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
-        ++v16;
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
+        ++v13;
         if ( RowPropertyStoreFromRowsetLocate < 0 )
         {
           goto LABEL_23;
         }
       }
       RowPropertyStoreFromRowsetLocate = Windows::Foundation::Collections::Internal::HashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::HashMapOptions<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0,1,0>>::GetView(
-                                           v20,
+                                           v17,
                                            a1);
     }
 LABEL_23:
-    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v23);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v20);
     ContactsProviderAppDataLocalFileUri = 0;
     if ( RowPropertyStoreFromRowsetLocate != -2147215328 )
     {
       ContactsProviderAppDataLocalFileUri = RowPropertyStoreFromRowsetLocate;
     }
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileHashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,0>>::InternalRelease((__int64 *)&v20);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileHashMap<HSTRING__ *,IInspectable *,Windows::Foundation::Collections::Internal::DefaultHash<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,0>>::InternalRelease((__int64 *)&v17);
 LABEL_26:
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
   {
@@ -173,10 +166,10 @@ LABEL_26:
       &ContactsProvider_QueryContactServiceInformation_Stop,
       v5,
       1u,
-      &v23);
+      &v20);
   }
   WindowsDeleteString((HSTRING)string.Ptr);
-  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v22);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v19);
   SysFreeString(bstrString);
   return (unsigned int)ContactsProviderAppDataLocalFileUri;
 }

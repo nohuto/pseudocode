@@ -15,7 +15,7 @@ char __fastcall MD5Final_DUP(_DWORD *a1)
   unsigned int v4; // r8d
   unsigned int v5; // edi
   int *v6; // r9
-  __int64 v7; // r8
+  unsigned int v7; // r8d
   __int64 v8; // r10
   __int64 v9; // rax
   int v10; // edx
@@ -40,18 +40,18 @@ char __fastcall MD5Final_DUP(_DWORD *a1)
   MD5Update_DUP(a1, byte_180459F10, v4);
   v5 = 2;
   v6 = v16;
-  LODWORD(v7) = 2;
+  v7 = 2;
   v8 = 14LL;
   do
   {
-    v9 = (unsigned int)(v7 - 2);
-    v10 = (*((unsigned __int8 *)a1 + (unsigned int)(v7 - 1) + 24) | ((*((unsigned __int8 *)a1 + (unsigned int)v7 + 24) | (*((unsigned __int8 *)a1 + (unsigned int)(v7 + 1) + 24) << 8)) << 8)) << 8;
-    v7 = (unsigned int)(v7 + 4);
+    v9 = v7 - 2;
+    v10 = (*((unsigned __int8 *)a1 + v7 + 23) | ((*((unsigned __int8 *)a1 + v7 + 24) | (*((unsigned __int8 *)a1 + v7 + 25) << 8)) << 8)) << 8;
+    v7 += 4;
     *v6++ = *((unsigned __int8 *)a1 + v9 + 24) | v10;
     --v8;
   }
   while ( v8 );
-  MD5_Transform(a1 + 2, v16, v7, (__int64)v6);
+  MD5_Transform(a1 + 2, v16);
   v11 = (char *)a1 + 9;
   v12 = 4LL;
   do

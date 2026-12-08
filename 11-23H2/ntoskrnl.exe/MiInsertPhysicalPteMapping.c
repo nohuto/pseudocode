@@ -99,7 +99,7 @@ LABEL_10:
   *(_QWORD *)a1 = ValidPte;
   if ( v11 )
   {
-    MiWritePteShadow(a1, ValidPte);
+    MiWritePteShadow(a1);
   }
   UsedPtesHandle = MiGetUsedPtesHandle((__int64)(a1 << 25) >> 16);
   MiIncreaseUsedPtesCount(UsedPtesHandle, 1u);

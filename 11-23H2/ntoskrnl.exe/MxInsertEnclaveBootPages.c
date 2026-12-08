@@ -9,9 +9,8 @@
  *     MiSwizzleInvalidPte
  */
 
-__m128i *__fastcall MxInsertEnclaveBootPages(unsigned __int64 a1, unsigned __int64 a2, __int64 a3)
+__m128i *__fastcall MxInsertEnclaveBootPages(unsigned __int64 a1, unsigned __int64 a2, int a3)
 {
-  int v4; // r14d
   __int64 v6; // r9
   __m128i *v7; // rbx
   __m128i *result; // rax
@@ -38,13 +37,13 @@ __m128i *__fastcall MxInsertEnclaveBootPages(unsigned __int64 a1, unsigned __int
   __m128i v29; // [rsp+40h] [rbp-10h] BYREF
 
   v29.m128i_i64[0] = 0x400000LL;
-  v4 = a3;
+  v27 = 0LL;
   v28 = 0LL;
-  v28.m128i_i64[0] = MiSwizzleInvalidPte(128LL, a2, a3, 0x40000000000000LL, 0LL, 0LL, 0LL);
+  v28.m128i_i64[0] = MiSwizzleInvalidPte(128LL);
   v29.m128i_i64[1] = v6 & 0xFFFFFF0000000000uLL | 0x3FFFFFFFFELL;
   MiSetPageTablePfnBuddy((__int64)&v27, (__int64)KeGetCurrentThread()->ApcState.Process, 1);
   MiSetPfnIdentity((__int64)&v27, 1);
-  if ( v4 == 33 )
+  if ( a3 == 33 )
   {
     v27.m128i_i64[1] = -8LL;
     v28.m128i_i64[1] &= 0xC000000000000000uLL;
@@ -99,7 +98,7 @@ __m128i *__fastcall MxInsertEnclaveBootPages(unsigned __int64 a1, unsigned __int
     }
     _mm_sfence();
   }
-  if ( v4 == 33 )
+  if ( a3 == 33 )
   {
     v16 = a1 + a2 - 1;
     if ( a1 <= v16 )

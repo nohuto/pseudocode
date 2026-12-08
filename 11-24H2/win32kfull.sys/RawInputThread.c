@@ -129,71 +129,70 @@ void __fastcall RawInputThread(__int64 *a1)
   __int64 v85; // rax
   __int64 v86; // rcx
   __int64 v87; // rcx
-  __int64 v88; // rdx
-  __int64 v89; // rcx
-  __int64 v90; // rax
-  __int64 v91; // rcx
-  __int64 v92; // rax
-  __int64 v93; // rdx
+  __int64 v88; // rcx
+  __int64 v89; // rax
+  __int64 v90; // rcx
+  __int64 v91; // rax
+  __int64 v92; // rdx
+  __int64 v93; // rcx
   __int64 v94; // rcx
-  __int64 v95; // rcx
-  __int64 v96; // rax
-  __int64 v97; // rcx
-  __int64 v98; // rax
-  int v99; // eax
-  __int64 v100; // rcx
-  __int64 v101; // rdx
-  __int64 v102; // rcx
-  __int64 v103; // rdx
-  __int64 v104; // rcx
-  __int64 v105; // rax
-  int v106; // ebx
-  __int64 v107; // rcx
-  __int64 v108; // rdx
-  __int64 v109; // rcx
-  __int64 v110; // rax
-  __int64 v111; // rcx
-  InteractiveControlManager *v112; // rax
-  __int64 v113; // rdx
-  __int64 v114; // r8
-  IVContainerForegroundSync *v115; // rcx
-  __int64 v116; // rcx
-  __int64 v117; // rax
-  __int64 v118; // rcx
-  __int64 v119; // rbx
-  __int64 v120; // rdi
-  __int64 v121; // rax
+  __int64 v95; // rax
+  __int64 v96; // rcx
+  __int64 v97; // rax
+  int v98; // eax
+  __int64 v99; // rcx
+  __int64 v100; // rdx
+  __int64 v101; // rcx
+  __int64 v102; // rdx
+  __int64 v103; // rcx
+  __int64 v104; // rax
+  int v105; // ebx
+  __int64 v106; // rcx
+  __int64 v107; // rdx
+  __int64 v108; // rcx
+  __int64 v109; // rax
+  __int64 v110; // rcx
+  InteractiveControlManager *v111; // rax
+  __int64 v112; // rdx
+  __int64 v113; // r8
+  IVContainerForegroundSync *v114; // rcx
+  __int64 v115; // rcx
+  __int64 v116; // rax
+  __int64 v117; // rcx
+  __int64 v118; // rbx
+  __int64 v119; // rdi
+  __int64 v120; // rax
+  __int64 v121; // rcx
   __int64 v122; // rcx
-  __int64 v123; // rcx
-  __int64 v124; // rdx
+  __int64 v123; // rdx
+  __int64 v124; // rcx
   __int64 v125; // rcx
-  __int64 v126; // rcx
-  __int64 v127; // rdx
+  __int64 v126; // rdx
+  __int64 v127; // rcx
   __int64 v128; // rcx
   __int64 v129; // rcx
-  __int64 v130; // rcx
-  __int64 v131; // rax
+  __int64 v130; // rax
   PVOID *Object; // [rsp+28h] [rbp-89h]
   __int64 Alertable; // [rsp+30h] [rbp-81h]
   __int64 Alertablea; // [rsp+30h] [rbp-81h]
   PVOID RemoteContext; // [rsp+48h] [rbp-69h] BYREF
-  LegacyInputDispatcher *v136; // [rsp+50h] [rbp-61h] BYREF
+  LegacyInputDispatcher *v135; // [rsp+50h] [rbp-61h] BYREF
   HANDLE Handle; // [rsp+58h] [rbp-59h] BYREF
-  PVOID v138[2]; // [rsp+60h] [rbp-51h] BYREF
+  PVOID v137[2]; // [rsp+60h] [rbp-51h] BYREF
   UNICODE_STRING DestinationString; // [rsp+70h] [rbp-41h] BYREF
-  _QWORD v140[2]; // [rsp+88h] [rbp-29h] BYREF
-  __int64 v141; // [rsp+98h] [rbp-19h]
-  __int64 v142; // [rsp+A8h] [rbp-9h]
-  __int64 v143; // [rsp+B8h] [rbp+7h]
+  _QWORD v139[2]; // [rsp+88h] [rbp-29h] BYREF
+  __int64 v140; // [rsp+98h] [rbp-19h]
+  __int64 v141; // [rsp+A8h] [rbp-9h]
+  __int64 v142; // [rsp+B8h] [rbp+7h]
   PVOID Event; // [rsp+C8h] [rbp+17h] BYREF
 
   Handle = 0LL;
   DestinationString = 0LL;
-  *(_OWORD *)v138 = 0LL;
-  v136 = 0LL;
+  *(_OWORD *)v137 = 0LL;
+  v135 = 0LL;
   RemoteContext = (PVOID)GreGetRemoteContext();
   v2 = RemoteContext;
-  memset_0(v140, 0, 0x50uLL);
+  memset_0(v139, 0, 0x50uLL);
   v3 = IsCurrentSessionServiceSession();
   CurrentThread = KeGetCurrentThread();
   v5 = v3;
@@ -214,7 +213,7 @@ void __fastcall RawInputThread(__int64 *a1)
   {
     goto LABEL_89;
   }
-  v143 = *(_QWORD *)(UserSessionState + 19904);
+  v142 = *(_QWORD *)(UserSessionState + 19904);
   UserGdiSessionState = W32GetUserGdiSessionState(v16, v15);
   ProcessWin32Process = PsGetProcessWin32Process(*(_QWORD *)(UserGdiSessionState + 40));
   if ( ProcessWin32Process )
@@ -255,8 +254,8 @@ void __fastcall RawInputThread(__int64 *a1)
   }
   v36 = W32GetUserSessionState(v16);
   KeInitializeTimer(*(PKTIMER *)(v36 + 45088));
-  v141 = *(_QWORD *)(W32GetUserSessionState(v37) + 45088);
-  v38 = W32GetUserSessionState(v141);
+  v140 = *(_QWORD *)(W32GetUserSessionState(v37) + 45088);
+  v38 = W32GetUserSessionState(v140);
   if ( !*(_DWORD *)(W32GetUserSessionState(v39) + 56180)
     || (unsigned int)IsUtilitySession()
     || *(_DWORD *)(W32GetUserSessionState(v40) + 56188) )
@@ -269,7 +268,7 @@ void __fastcall RawInputThread(__int64 *a1)
     }
     KeInitializeTimerEx(v42, SynchronizationTimer);
   }
-  v142 = *(_QWORD *)(v38 + 56520);
+  v141 = *(_QWORD *)(v38 + 56520);
   if ( IsRemoteConnection(v41) )
   {
     v43 = 1;
@@ -315,7 +314,7 @@ void __fastcall RawInputThread(__int64 *a1)
     v50 = RemoteContext;
     v51 = 2;
     Event = RemoteContext;
-    v138[1] = RemoteContext;
+    v137[1] = RemoteContext;
   }
   if ( !v5 )
   {
@@ -330,21 +329,21 @@ void __fastcall RawInputThread(__int64 *a1)
     HYDRA_HINT(0x2000LL);
     v57 = W32GetUserSessionState(v56);
     v58 = (_KEVENT *)a1[1];
-    v140[0] = *(_QWORD *)(*(_QWORD *)(v57 + 19840) + 1704LL);
+    v139[0] = *(_QWORD *)(*(_QWORD *)(v57 + 19840) + 1704LL);
     KeSetEvent(v58, 1, 0);
-    v138[0] = *(PVOID *)(v7 + 56);
-    ObReferenceObjectByPointer(v138[0], 0x1F0003u, (POBJECT_TYPE)ExEventObjectType, 0);
+    v137[0] = *(PVOID *)(v7 + 56);
+    ObReferenceObjectByPointer(v137[0], 0x1F0003u, (POBJECT_TYPE)ExEventObjectType, 0);
     do
     {
-      v60 = KeWaitForMultipleObjects(v51, v138, WaitAny, WrUserRequest, 0, 0, 0LL, 0LL);
+      v60 = KeWaitForMultipleObjects(v51, v137, WaitAny, WrUserRequest, 0, 0, 0LL, 0LL);
     }
     while ( v60 == STATUS_WAIT_1 && (*(_DWORD *)(W32GetUserSessionState(v59) + 19884) & 2) == 0 );
-    ObfDereferenceObject(v138[0]);
+    ObfDereferenceObject(v137[0]);
     if ( v60 == STATUS_WAIT_1 && (*(_DWORD *)(W32GetUserSessionState(v61) + 19884) & 2) != 0 )
     {
-      KeSetEvent((PRKEVENT)v138[1], 1, 0);
+      KeSetEvent((PRKEVENT)v137[1], 1, 0);
       InitiateWin32kCleanup();
-      ObfDereferenceObject(v138[1]);
+      ObfDereferenceObject(v137[1]);
       v62 = Handle;
       if ( Handle )
       {
@@ -376,10 +375,10 @@ void __fastcall RawInputThread(__int64 *a1)
     KeSetEvent(*(PRKEVENT *)(v72 + 19896), 1, 0);
     if ( v5 )
     {
-      v90 = W32GetUserSessionState(v74);
-      CBaseInput::InitializeSensor(*(_QWORD *)(v90 + 17896));
-      v92 = W32GetUserSessionState(v91);
-      CBaseInput::InitializeSensor(*(_QWORD *)(v92 + 13944));
+      v89 = W32GetUserSessionState(v74);
+      CBaseInput::InitializeSensor(*(_QWORD *)(v89 + 17896));
+      v91 = W32GetUserSessionState(v90);
+      CBaseInput::InitializeSensor(*(_QWORD *)(v91 + 13944));
     }
     else
     {
@@ -414,35 +413,35 @@ void __fastcall RawInputThread(__int64 *a1)
       }
       EnterCrit(1LL, 0LL);
       InitTimerPowerSaving(v87);
-      ConfigureRITDelayableTimers(0LL, v88);
+      ConfigureRITDelayableTimers(0LL);
     }
-    *(_DWORD *)(W32GetUserSessionState(v89) + 19860) = 1;
+    *(_DWORD *)(W32GetUserSessionState(v88) + 19860) = 1;
     GreStartTimers();
-    UserSessionSwitchLeaveCrit(v94, v93);
-    LegacyInputDispatcher::Create((__int64)&v136);
+    UserSessionSwitchLeaveCrit(v93, v92);
+    LegacyInputDispatcher::Create((__int64)&v135);
     LODWORD(Object) = 5;
-    LegacyInputDispatcher::Initialize((__int64)v136, 0LL, 0LL, 64LL, (__int64)Object, (__int64)v140);
-    v96 = W32GetUserSessionState(v95);
-    CBaseInput::RegisterDispatcherObject(*(_QWORD *)(v96 + 13944), (__int64)v136);
-    v98 = W32GetUserSessionState(v97);
-    CBaseInput::RegisterDispatcherObject(*(_QWORD *)(v98 + 17896), (__int64)v136);
+    LegacyInputDispatcher::Initialize((__int64)v135, 0LL, 0LL, 64LL, (__int64)Object, (__int64)v139);
+    v95 = W32GetUserSessionState(v94);
+    CBaseInput::RegisterDispatcherObject(*(_QWORD *)(v95 + 13944), (__int64)v135);
+    v97 = W32GetUserSessionState(v96);
+    CBaseInput::RegisterDispatcherObject(*(_QWORD *)(v97 + 17896), (__int64)v135);
     while ( 1 )
     {
       while ( 1 )
       {
 LABEL_53:
-        v99 = LegacyInputDispatcher::WaitAndDispatch((__int64)v136);
-        if ( !v99 )
+        v98 = LegacyInputDispatcher::WaitAndDispatch((__int64)v135);
+        if ( !v98 )
         {
           EnterCrit(1LL, 0LL);
-          xxxRemoveQueueCompletion(v102, v101);
+          xxxRemoveQueueCompletion(v101, v100);
           goto LABEL_81;
         }
-        if ( v99 == 4 )
+        if ( v98 == 4 )
         {
           LODWORD(RemoteContext) = 0;
-          v105 = W32GetUserSessionState(v100);
-          KeClearEvent(*(PRKEVENT *)(v105 + 19872));
+          v104 = W32GetUserSessionState(v99);
+          KeClearEvent(*(PRKEVENT *)(v104 + 19872));
           while ( 1 )
           {
             while ( 1 )
@@ -451,23 +450,23 @@ LABEL_53:
               {
                 goto LABEL_53;
               }
-              v106 = (int)RemoteContext;
+              v105 = (int)RemoteContext;
               InputTraceLogging::Win32k::WakeRit((int)RemoteContext);
-              if ( v106 == 1 )
+              if ( v105 == 1 )
               {
                 EnterCrit(1LL, 0LL);
                 xxxProcessMouseEvent();
                 goto LABEL_68;
               }
-              if ( v106 == 2 )
+              if ( v105 == 2 )
               {
                 InitiateWin32kCleanup();
                 if ( Handle )
                 {
                   EnterCrit(1LL, 0LL);
-                  *(_QWORD *)(W32GetUserSessionState(v123) + 19872) = 0LL;
+                  *(_QWORD *)(W32GetUserSessionState(v122) + 19872) = 0LL;
                   ObfDereferenceObject(Event);
-                  UserSessionSwitchLeaveCrit(v125, v124);
+                  UserSessionSwitchLeaveCrit(v124, v123);
                   if ( Handle )
                   {
                     ZwClose(Handle);
@@ -475,85 +474,85 @@ LABEL_53:
                 }
                 EnterCrit(1LL, 0LL);
                 CleanupSensorExplicitly(1LL);
-                if ( !*(_DWORD *)(W32GetUserSessionState(v126) + 20272) )
+                if ( !*(_DWORD *)(W32GetUserSessionState(v125) + 20272) )
                 {
                   CleanupSensorExplicitly(2LL);
                 }
-                UserSessionSwitchLeaveCrit(v128, v127);
-                CRitTimerScanWakeSystem::CleanupRitTimerScanWakeEvent(v129);
-                if ( v136 )
+                UserSessionSwitchLeaveCrit(v127, v126);
+                CRitTimerScanWakeSystem::CleanupRitTimerScanWakeEvent(v128);
+                if ( v135 )
                 {
-                  LegacyInputDispatcher::`scalar deleting destructor'(v136);
+                  LegacyInputDispatcher::`scalar deleting destructor'(v135);
                 }
                 return;
               }
-              if ( v106 != 4 )
+              if ( v105 != 4 )
               {
                 break;
               }
-              v110 = W32GetUserSessionState(v107);
-              xxxClientEnableMMCSS((**(_DWORD **)(v110 + 21056) >> 12) & 1);
+              v109 = W32GetUserSessionState(v106);
+              xxxClientEnableMMCSS((**(_DWORD **)(v109 + 21056) >> 12) & 1);
             }
-            if ( v106 == 32 )
+            if ( v105 == 32 )
             {
               EnterCrit(1LL, 0LL);
               goto LABEL_68;
             }
-            if ( v106 == 64 )
+            if ( v105 == 64 )
             {
               break;
             }
-            if ( v106 == 256 )
+            if ( v105 == 256 )
             {
               EnterCrit(1LL, 0LL);
-              IVContainerForegroundSync::xxxIVSyncForeground(v115);
+              IVContainerForegroundSync::xxxIVSyncForeground(v114);
 LABEL_68:
-              UserSessionSwitchLeaveCrit(v109, v108);
+              UserSessionSwitchLeaveCrit(v108, v107);
             }
           }
           EnterCrit(1LL, 0LL);
           CheckPointerDeviceConfiguration();
-          v112 = InteractiveControlManager::Instance(v111);
-          InteractiveControlManager::UpdateExternalParameters(v112, v113, v114);
+          v111 = InteractiveControlManager::Instance(v110);
+          InteractiveControlManager::UpdateExternalParameters(v111, v112, v113);
           TraceLoggingMouseWheelRoutingValueAtStartup();
           goto LABEL_68;
         }
-        if ( v99 != 2 )
+        if ( v98 != 2 )
         {
           break;
         }
         EnterCrit(1LL, 0LL);
-        v117 = W32GetUserSessionState(v116);
+        v116 = W32GetUserSessionState(v115);
         if ( v43 )
         {
-          v118 = *(_QWORD *)(v117 + 44480);
-          v119 = v2[5];
-          v120 = *(_QWORD *)(v118 + 16);
-          v121 = W32GetUserSessionState(v118);
+          v117 = *(_QWORD *)(v116 + 44480);
+          v118 = v2[5];
+          v119 = *(_QWORD *)(v117 + 16);
+          v120 = W32GetUserSessionState(v117);
           LODWORD(Alertablea) = 0;
-          DrvEscapeRemoteDrivers(v120, *(unsigned __int16 *)(v121 + 56328), v119, 1LL, 0LL, Alertablea);
+          DrvEscapeRemoteDrivers(v119, *(unsigned __int16 *)(v120 + 56328), v118, 1LL, 0LL, Alertablea);
         }
-        else if ( *(_DWORD *)(v117 + 56340) )
+        else if ( *(_DWORD *)(v116 + 56340) )
         {
-          v104 = *(_QWORD *)(v117 + 56384);
-          if ( v104 )
+          v103 = *(_QWORD *)(v116 + 56384);
+          if ( v103 )
           {
-            HDXDrvEscape(v104, 1LL, 0LL, 0LL);
+            HDXDrvEscape(v103, 1LL, 0LL, 0LL);
           }
         }
 LABEL_81:
-        UserSessionSwitchLeaveCrit(v104, v103);
+        UserSessionSwitchLeaveCrit(v103, v102);
       }
-      if ( ((v99 - 1) & 0xFFFFFFFD) == 0 )
+      if ( ((v98 - 1) & 0xFFFFFFFD) == 0 )
       {
         EnterCrit(1LL, 0LL);
         if ( (unsigned int)Feature_Servicing_win32k_timers_threadlocking__private_IsEnabledDeviceUsageNoInline() )
         {
-          xxxTimersProc(v122);
+          xxxTimersProc(v121);
         }
         else
         {
-          xxxTimersProc_Old(v122);
+          xxxTimersProc_Old(v121);
         }
         goto LABEL_81;
       }
@@ -561,11 +560,11 @@ LABEL_81:
   }
 LABEL_89:
   CRitTimerScanWakeSystem::CleanupRitTimerScanWakeEvent(v16);
-  if ( v136 )
+  if ( v135 )
   {
-    LegacyInputDispatcher::`scalar deleting destructor'(v136);
+    LegacyInputDispatcher::`scalar deleting destructor'(v135);
   }
   KeSetEvent((PRKEVENT)a1[1], 1, 0);
-  v131 = W32GetUserSessionState(v130);
-  KeSetEvent(*(PRKEVENT *)(v131 + 19896), 1, 0);
+  v130 = W32GetUserSessionState(v129);
+  KeSetEvent(*(PRKEVENT *)(v130 + 19896), 1, 0);
 }

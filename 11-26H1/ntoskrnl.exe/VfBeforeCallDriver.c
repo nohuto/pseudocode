@@ -19,10 +19,9 @@ void __fastcall VfBeforeCallDriver(ULONG_PTR a1, ULONG_PTR BugCheckParameter2, _
   __int64 v7; // rax
   __int64 v8; // rax
   PSLIST_ENTRY v9; // rdx
-  __int64 v10; // rcx
-  PSLIST_ENTRY v11; // rax
+  PSLIST_ENTRY v10; // rax
   unsigned __int8 CurrentIrql; // al
-  __int64 v13; // rax
+  __int64 v12; // rax
 
   if ( a3 )
   {
@@ -42,7 +41,7 @@ void __fastcall VfBeforeCallDriver(ULONG_PTR a1, ULONG_PTR BugCheckParameter2, _
         if ( !*(_QWORD *)(v8 + 8) )
         {
           v9 = RtlpInterlockedPopEntrySList(&IovIrpTrackerHead);
-          if ( v9 || IovExpandIrpTracker(v10, 0LL) && (v9 = RtlpInterlockedPopEntrySList(&IovIrpTrackerHead)) != 0LL )
+          if ( v9 || IovExpandIrpTracker() && (v9 = RtlpInterlockedPopEntrySList(&IovIrpTrackerHead)) != 0LL )
           {
             *v9 = 0LL;
             _InterlockedIncrement(&IovIrpTrackerCount);
@@ -51,18 +50,18 @@ void __fastcall VfBeforeCallDriver(ULONG_PTR a1, ULONG_PTR BugCheckParameter2, _
           }
         }
       }
-      v11 = RtlpInterlockedPopEntrySList(&IovIrpStackTrackerHead);
-      if ( v11 || IovExpandIrpStackTracker() && (v11 = RtlpInterlockedPopEntrySList(&IovIrpStackTrackerHead)) != 0LL )
+      v10 = RtlpInterlockedPopEntrySList(&IovIrpStackTrackerHead);
+      if ( v10 || IovExpandIrpStackTracker() && (v10 = RtlpInterlockedPopEntrySList(&IovIrpStackTrackerHead)) != 0LL )
       {
-        *v11 = 0LL;
-        v11[1] = 0LL;
+        *v10 = 0LL;
+        v10[1] = 0LL;
         _InterlockedIncrement(&IovIrpStackTrackerCount);
       }
       else
       {
-        v11 = 0LL;
+        v10 = 0LL;
       }
-      *(_QWORD *)(a3 + 208) = v11;
+      *(_QWORD *)(a3 + 208) = v10;
       *(_QWORD *)(a3 + 48) = VfGetPristineDispatchRoutine(
                                *(struct _DRIVER_OBJECT **)(a1 + 8),
                                *(unsigned __int8 *)(*(_QWORD *)(BugCheckParameter2 + 184) - 72LL));
@@ -71,10 +70,10 @@ void __fastcall VfBeforeCallDriver(ULONG_PTR a1, ULONG_PTR BugCheckParameter2, _
       *(_DWORD *)(a3 + 188) = KeGetCurrentThread()->WaitBlock[3].SpareLong;
       if ( *(char *)(BugCheckParameter2 + 67) == *(char *)(BugCheckParameter2 + 66) + 1 )
       {
-        v13 = *(_QWORD *)(BugCheckParameter2 + 80);
-        if ( v13 )
+        v12 = *(_QWORD *)(BugCheckParameter2 + 80);
+        if ( v12 )
         {
-          if ( !*(_BYTE *)(BugCheckParameter2 + 64) && *(_DWORD *)(v13 + 4) )
+          if ( !*(_BYTE *)(BugCheckParameter2 + 64) && *(_DWORD *)(v12 + 4) )
           {
             *(_DWORD *)(a3 + 152) |= 2u;
           }

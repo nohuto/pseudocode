@@ -31,45 +31,40 @@ __int64 __fastcall xxxPaintMenuBar(__int64 a1, Gre::Base *a2, int a3, int a4, un
   int v16; // r14d
   __int64 v17; // rsi
   __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  __int64 v21; // rcx
-  __int64 v22; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rdx
+  __int64 v21; // rdx
+  struct tagMENU *v22; // rcx
   __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // r9
-  struct tagMENU *v26; // rcx
-  int v27; // edx
-  __int64 v28; // r8
+  struct tagMENU *v24; // rdx
+  _QWORD *v26; // r8
+  __int64 v27; // rdx
+  __int64 v28; // rsi
   struct tagMENU *v29; // rdx
-  _QWORD *v31; // r8
-  __int64 v32; // rdx
-  __int64 v33; // rsi
-  struct tagMENU *v34; // rdx
-  ULONG_PTR v35; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v36; // [rsp+38h] [rbp-38h]
+  ULONG_PTR v30; // [rsp+30h] [rbp-40h] BYREF
+  __int64 v31; // [rsp+38h] [rbp-38h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+40h] [rbp-30h] BYREF
-  __int64 *v38[2]; // [rsp+50h] [rbp-20h] BYREF
-  _QWORD *v39; // [rsp+60h] [rbp-10h]
+  __int64 *v33[2]; // [rsp+50h] [rbp-20h] BYREF
+  _QWORD *v34; // [rsp+60h] [rbp-10h]
 
-  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v38, (__int64)a2);
+  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v33, (__int64)a2);
   v10 = *(_QWORD *)(a1 + 168);
   v11 = 0;
-  v39 = 0LL;
-  SmartObjStackRefBase<tagMENU>::operator=((__int64 *)v38, v10);
-  v13 = (__int64)v39;
-  if ( !v39 )
+  v34 = 0LL;
+  SmartObjStackRefBase<tagMENU>::operator=((__int64 *)v33, v10);
+  v13 = (__int64)v34;
+  if ( !v34 )
   {
-    if ( !*v38[0] )
+    if ( !*v33[0] )
     {
       goto LABEL_17;
     }
-    v13 = *v38[0];
+    v13 = *v33[0];
   }
   v14 = PtiCurrent();
-  Win32HM_LockIntoThread<0>((__int64)v14, v13, &v35);
+  Win32HM_LockIntoThread<0>((__int64)v14, v13, &v30);
   *(_DWORD *)(*(_QWORD *)(v13 + 40) + 40LL) |= 0x200u;
-  v15 = *(_QWORD *)(*v38[0] + 40);
+  v15 = *(_QWORD *)(*v33[0] + 40);
   if ( (a6 & 1) != 0 )
   {
     *(_DWORD *)(v15 + 40) &= ~0x10u;
@@ -79,62 +74,60 @@ __int64 __fastcall xxxPaintMenuBar(__int64 a1, Gre::Base *a2, int a3, int a4, un
     *(_DWORD *)(v15 + 40) |= 0x10u;
   }
   v16 = *(_DWORD *)(*(_QWORD *)(a1 + 40) + 96LL) - *(_DWORD *)(*(_QWORD *)(a1 + 40) + 88LL) - a3 - a4;
-  v17 = *(_QWORD *)(*v38[0] + 80);
+  v17 = *(_QWORD *)(*v33[0] + 80);
   Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, v17);
-  if ( a1 != *(_QWORD *)(*v38[0] + 80) || !*(_DWORD *)(*v38[0] + 64) || (v21 = *v38[0], !*(_DWORD *)(*v38[0] + 68)) )
+  if ( a1 != *(_QWORD *)(*v33[0] + 80) || !*(_DWORD *)(*v33[0] + 64) || (v19 = *v33[0], !*(_DWORD *)(*v33[0] + 68)) )
   {
-    xxxMenuBarCompute(v38, a1, a5, a3, v16);
+    xxxMenuBarCompute(v33, a1, a5, a3, v16);
   }
-  if ( IsInsideUserApiHook(v21, v18, v19, v20)
-    && v17
-    && (unsigned int)xxxSendUAHInitMenuMessage(v17, (__int64)v38, (__int64)a2) )
+  if ( IsInsideUserApiHook(v19, v18) && v17 && (unsigned int)xxxSendUAHInitMenuMessage(v17, (__int64)v33, (__int64)a2) )
   {
-    v31 = v39;
-    if ( !v39 )
+    v26 = v34;
+    if ( !v34 )
     {
-      v31 = (_QWORD *)*v38[0];
+      v26 = (_QWORD *)*v33[0];
     }
-    xxxSendUAHMenuMessage(v17, 145LL, v31, (__int64)a2);
+    xxxSendUAHMenuMessage(v17, 145LL, v26, (__int64)a2);
   }
-  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v22);
-  v26 = (struct tagMENU *)v39;
-  if ( !v39 )
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v20);
+  v22 = (struct tagMENU *)v34;
+  if ( !v34 )
   {
-    v26 = (struct tagMENU *)*v38[0];
+    v22 = (struct tagMENU *)*v33[0];
   }
-  if ( (unsigned int)MNIsUAHMenu(v26, v23, v24, v25) )
+  if ( (unsigned int)MNIsUAHMenu(v22, v21) )
   {
-    v29 = (struct tagMENU *)v39;
-    if ( !v39 )
+    v24 = (struct tagMENU *)v34;
+    if ( !v34 )
     {
-      v29 = (struct tagMENU *)*v38[0];
+      v24 = (struct tagMENU *)*v33[0];
     }
-    xxxMenuDraw(a2, v29, 0LL);
+    xxxMenuDraw(a2, v24, 0LL);
   }
   else
   {
-    if ( *(_QWORD *)(*(_QWORD *)(*v38[0] + 40) + 24LL) )
+    if ( *(_QWORD *)(*(_QWORD *)(*v33[0] + 40) + 24LL) )
     {
-      v32 = *(_QWORD *)(*(_QWORD *)(*v38[0] + 40) + 24LL);
+      v27 = *(_QWORD *)(*(_QWORD *)(*v33[0] + 40) + 24LL);
     }
     else
     {
-      v32 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(*v38[0], v27, v28) + 21040) + 4936LL);
+      v27 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(*v33[0], v23) + 21040) + 4936LL);
     }
-    v33 = GreSelectBrush((__int64)a2, v32);
-    GrePatBlt(a2, a3, a5, *(_DWORD *)(*v38[0] + 64), *(_DWORD *)(*v38[0] + 68), 15728673);
-    v34 = (struct tagMENU *)v39;
-    if ( !v39 )
+    v28 = GreSelectBrush((__int64)a2, v27);
+    GrePatBlt(a2, a3, a5, *(_DWORD *)(*v33[0] + 64), *(_DWORD *)(*v33[0] + 68), 15728673);
+    v29 = (struct tagMENU *)v34;
+    if ( !v34 )
     {
-      v34 = (struct tagMENU *)*v38[0];
+      v29 = (struct tagMENU *)*v33[0];
     }
-    xxxMenuDraw(a2, v34, 0LL);
-    GreSelectBrush((__int64)a2, v33);
+    xxxMenuDraw(a2, v29, 0LL);
+    GreSelectBrush((__int64)a2, v28);
   }
-  v11 = *(_DWORD *)(*v38[0] + 68);
-  *(_DWORD *)(*(_QWORD *)(v36 + 40) + 40LL) &= ~0x200u;
-  Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(&v35);
+  v11 = *(_DWORD *)(*v33[0] + 68);
+  *(_DWORD *)(*(_QWORD *)(v31 + 40) + 40LL) &= ~0x200u;
+  Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(&v30);
 LABEL_17:
-  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v38, v12);
+  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>((__int64 *)v33, v12);
   return v11;
 }

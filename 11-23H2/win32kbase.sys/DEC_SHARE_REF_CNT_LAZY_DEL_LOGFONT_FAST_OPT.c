@@ -55,7 +55,7 @@ void __fastcall DEC_SHARE_REF_CNT_LAZY_DEL_LOGFONT_FAST_OPT(struct Gre::Base::SE
         HANDLELOCK::vUnlock((HANDLELOCK *)&v10);
         if ( (v9 & 2) != 0 )
         {
-          bDeleteFont((__int64)v2, 0LL);
+          bDeleteFont();
         }
       }
       HANDLELOCK::~HANDLELOCK((HANDLELOCK *)&v10);

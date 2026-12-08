@@ -43,7 +43,7 @@ __int64 __fastcall AlpcpDisconnectPort(char *Object, char a2)
   v2 = (ULONG_PTR **)*((_QWORD *)Object + 2);
   v18 = 0LL;
   AlpcpLockBlobExclusive((__int64)v2);
-  v5 = KeAbPreAcquire((__int64)(Object + 352), 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)(Object + 352), 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)Object + 88, 0LL) )
   {
@@ -127,7 +127,7 @@ LABEL_20:
         AlpcpLockForCachedReferenceBlob(v16);
         if ( v19 )
         {
-          v17 = KeAbPreAcquire(v19 + 352, 0LL, 0LL);
+          v17 = KeAbPreAcquire(v19 + 352, 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v19 + 352), 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)(v19 + 352), 0, v17, v19 + 352);

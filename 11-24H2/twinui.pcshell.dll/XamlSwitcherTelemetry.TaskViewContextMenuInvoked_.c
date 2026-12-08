@@ -15,28 +15,27 @@ void __fastcall XamlSwitcherTelemetry::TaskViewContextMenuInvoked_(
 {
   int v3; // ebx
   const struct _tlgProvider_t *v5; // rax
-  __int64 v6; // r8
-  __int64 v7; // rcx
-  __int64 v8; // r9
-  XamlSwitcherTelemetry *v9; // [rsp+40h] [rbp+8h] BYREF
-  int v10; // [rsp+58h] [rbp+20h] BYREF
+  __int64 v6; // rcx
+  __int64 v7; // r9
+  XamlSwitcherTelemetry *v8; // [rsp+40h] [rbp+8h] BYREF
+  int v9; // [rsp+58h] [rbp+20h] BYREF
 
-  v9 = this;
+  v8 = this;
   v3 = a3;
   v5 = XamlSwitcherLogging::Provider((__int64)this);
   if ( *(_DWORD *)v5 > 5u )
   {
-    if ( tlgKeywordOn((__int64)v5, 0x400000000000LL, v6, v5) )
+    if ( tlgKeywordOn((__int64)v5, 0x400000000000LL) )
     {
-      LODWORD(v9) = v3;
-      v10 = a2;
+      LODWORD(v8) = v3;
+      v9 = a2;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v7,
+        v6,
         byte_1808923DF,
         0LL,
-        v8,
-        (__int64)&v10,
-        (__int64)&v9);
+        v7,
+        (__int64)&v9,
+        (__int64)&v8);
     }
   }
 }

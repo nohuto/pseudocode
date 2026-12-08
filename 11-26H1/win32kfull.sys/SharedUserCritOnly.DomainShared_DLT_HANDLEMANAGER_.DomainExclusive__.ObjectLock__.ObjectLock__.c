@@ -12,37 +12,33 @@ __int64 __fastcall SharedUserCritOnly::DomainShared<DLT_HANDLEMANAGER>::DomainEx
   unsigned int DLT; // eax
   __int64 v3; // rdx
   __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
   __int64 UserSessionState; // rax
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  bool v10; // zf
-  int v11; // esi
-  __int64 v12; // rdi
+  bool v6; // zf
+  int v7; // esi
+  __int64 v8; // rdi
 
   DLT = DLT_HANDLEMANAGER::getDLT();
   *(_QWORD *)a1 = GetDomainLockRef(DLT);
   *(_BYTE *)(a1 + 8) = 0;
-  UserSessionState = W32GetUserSessionState(v4, v3, v5, v6);
+  UserSessionState = W32GetUserSessionState(v4, v3);
   *(_BYTE *)(a1 + 24) = 0;
   *(_QWORD *)(a1 + 16) = UserSessionState + 43528;
   *(_QWORD *)(a1 + 32) = 0LL;
   *(_BYTE *)(a1 + 40) = 0;
   *(_BYTE *)(a1 + 48) = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v9, v8) == 1 )
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
   {
-    v10 = *(_BYTE *)(a1 + 40) == 0;
+    v6 = *(_BYTE *)(a1 + 40) == 0;
     *(_BYTE *)(a1 + 48) = 1;
-    if ( v10 )
+    if ( v6 )
     {
-      v11 = 0;
-      v12 = a1;
+      v7 = 0;
+      v8 = a1;
       do
       {
-        if ( *(_QWORD *)v12 )
+        if ( *(_QWORD *)v8 )
         {
-          if ( *(_BYTE *)(v12 + 8) )
+          if ( *(_BYTE *)(v8 + 8) )
           {
             tagDomLock::LockExclusive();
           }
@@ -51,10 +47,10 @@ __int64 __fastcall SharedUserCritOnly::DomainShared<DLT_HANDLEMANAGER>::DomainEx
             tagDomLock::LockShared();
           }
         }
-        ++v11;
-        v12 += 16LL;
+        ++v7;
+        v8 += 16LL;
       }
-      while ( !v11 );
+      while ( !v7 );
       *(_BYTE *)(a1 + 40) = 1;
     }
   }

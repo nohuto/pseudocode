@@ -159,7 +159,7 @@ __int64 __fastcall GrepRestoreDCOBJ(struct XDCOBJ *a1, int a2, __int64 a3, __int
         (struct Gre::Base::SESSION_GLOBALS *)v4,
         *(struct _BASEOBJECT **)(*(_QWORD *)a1 + 96LL),
         0LL);
-      vRestoreRegion((__int64 *)a1, (unsigned int)(*(_DWORD *)(*(_QWORD *)a1 + 104LL) - 1));
+      vRestoreRegion((__int64 *)a1);
       v17 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v14, v13, v15, v16) + 24) + 816LL);
       if ( v17 )
       {

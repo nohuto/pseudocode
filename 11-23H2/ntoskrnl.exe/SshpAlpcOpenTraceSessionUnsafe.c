@@ -25,7 +25,7 @@ __int64 __fastcall SshpAlpcOpenTraceSessionUnsafe(__int64 a1)
   {
     if ( byte_140C385BC )
     {
-      KeCancelTimer2((__int64)&unk_140C385C0, 0LL);
+      KeCancelTimer2((__int64)&unk_140C385C0);
     }
     else
     {

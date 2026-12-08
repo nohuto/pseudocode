@@ -12,7 +12,7 @@
  *     EtwTraceKernelEvent
  */
 
-__int64 __fastcall EtwTraceJob(__int64 a1, unsigned int a2, __int64 a3, unsigned __int16 a4)
+__int64 __fastcall EtwTraceJob(__int64 a1, __int64 a2, __int64 a3, unsigned __int16 a4)
 {
   int v5; // eax
   __int64 v6; // rdx
@@ -29,7 +29,7 @@ __int64 __fastcall EtwTraceJob(__int64 a1, unsigned int a2, __int64 a3, unsigned
   v12 = 0LL;
   v13 = 0;
   v11 = 0LL;
-  EtwpCopyJobGuidSafe(&v11, a1, a2, a1);
+  EtwpCopyJobGuidSafe(&v11, a1);
   if ( v6 )
   {
     LODWORD(v12) = *(_DWORD *)(v6 + 1452);

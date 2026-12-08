@@ -10,35 +10,34 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::Details::ImplementsMarker<CMultitaskingViewHostBase<ISnapAssistViewHost>>,IWeakReferenceSource,IXamlSnapAssistViewHostInternal,ABI::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistHost,IXamlSnapAssistViewHostInternal,IImmersiveMonitorNotification,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
   BOOL IsEqualGUID; // eax
-  _DWORD *v4; // rcx
-  _QWORD *v5; // r8
-  __int64 v6; // r9
+  _DWORD *v3; // rcx
+  _QWORD *v4; // r8
+  __int64 v5; // r9
   unsigned int CanCastTo; // r10d
-  _DWORD *v8; // r11
-  _DWORD *v9; // rdx
-  __int64 v10; // r9
+  _DWORD *v7; // r11
+  _DWORD *v8; // rdx
+  __int64 v9; // r9
 
-  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_b63cb15a_d1aa_4a39_bc06_78e9843bf5c4, a3, a1);
+  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_b63cb15a_d1aa_4a39_bc06_78e9843bf5c4);
   CanCastTo = 0;
-  if ( IsEqualGUID || InlineIsEqualGUID(v4, &GUID_49484dfc_13ca_4d28_aa1b_981c61ed37c9) )
+  if ( IsEqualGUID || InlineIsEqualGUID(v3, &GUID_49484dfc_13ca_4d28_aa1b_981c61ed37c9) )
   {
-    *v5 = v6;
+    *v4 = v5;
   }
   else
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveMonitorNotification>::CanCastTo(
-                  v6 + 8,
-                  v8,
-                  v5);
+                  v5 + 8,
+                  v7,
+                  v4);
     if ( CanCastTo == -2147467262 )
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,IXamlSnapAssistViewHostInternal,ABI::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistHost,IXamlSnapAssistViewHostInternal,IImmersiveMonitorNotification,VirtualDesktopNotificationBase<IVirtualDesktopNotification>>::CanCastTo(
-                             v10 + 120,
-                             v9);
+                             v9 + 120,
+                             v8);
     }
   }
   return CanCastTo;

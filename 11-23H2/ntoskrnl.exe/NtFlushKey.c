@@ -34,130 +34,123 @@ NTSTATUS NtFlushKey(HANDLE KeyHandle)
   __int64 v1; // r12
   PVOID v3; // rdi
   char v4; // r15
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // rcx
-  __int64 v9; // r8
-  char v10; // r13
-  int v11; // ebx
+  __int64 v5; // rcx
+  __int64 v6; // r8
+  BOOLEAN v7; // r13
+  int v8; // ebx
   KPROCESSOR_MODE PreviousMode; // r14
-  __int64 v13; // rdx
-  __int64 v14; // r8
   struct _KTHREAD *CurrentThread; // rax
-  _QWORD *v16; // rdi
-  __int64 v17; // rcx
-  int v18; // eax
-  ULONG_PTR v19; // rcx
-  _EX_RUNDOWN_REF *v20; // r14
-  _QWORD *v22; // [rsp+48h] [rbp-79h] BYREF
-  __int64 v23; // [rsp+50h] [rbp-71h] BYREF
-  _QWORD v24[2]; // [rsp+58h] [rbp-69h] BYREF
-  __int128 v25; // [rsp+68h] [rbp-59h] BYREF
-  __int128 v26[2]; // [rsp+78h] [rbp-49h] BYREF
-  _OWORD v27[3]; // [rsp+98h] [rbp-29h] BYREF
-  _OWORD v28[2]; // [rsp+C8h] [rbp+7h] BYREF
+  _QWORD *v11; // rdi
+  int v12; // eax
+  ULONG_PTR v13; // rcx
+  _EX_RUNDOWN_REF *v14; // r14
+  _QWORD *v16; // [rsp+48h] [rbp-79h] BYREF
+  __int64 v17; // [rsp+50h] [rbp-71h] BYREF
+  _QWORD v18[2]; // [rsp+58h] [rbp-69h] BYREF
+  __int128 v19; // [rsp+68h] [rbp-59h] BYREF
+  __int128 v20[2]; // [rsp+78h] [rbp-49h] BYREF
+  _OWORD v21[3]; // [rsp+98h] [rbp-29h] BYREF
+  _OWORD v22[2]; // [rsp+C8h] [rbp+7h] BYREF
 
-  v23 = 0LL;
+  v17 = 0LL;
   v1 = 0LL;
-  v25 = 0LL;
-  memset(v26, 0, sizeof(v26));
-  memset(v27, 0, sizeof(v27));
-  memset(v28, 0, sizeof(v28));
+  v19 = 0LL;
+  memset(v20, 0, sizeof(v20));
+  memset(v21, 0, sizeof(v21));
+  memset(v22, 0, sizeof(v22));
   if ( CmpTraceRoutine )
   {
-    EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v28, 0x20000u);
+    EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v22, 0x20000u);
   }
   v3 = 0LL;
-  v24[1] = v24;
-  v22 = 0LL;
-  v24[0] = v24;
+  v18[1] = v18;
+  v16 = 0LL;
+  v18[0] = v18;
   v4 = 0;
-  CmpInitializeThreadInfo((__int64)&v25);
-  v10 = CmpAcquireShutdownRundown(v6, v5, v7);
-  if ( !v10 )
+  CmpInitializeThreadInfo((__int64)&v19);
+  v7 = CmpAcquireShutdownRundown();
+  if ( !v7 )
   {
-    v11 = -1073741431;
+    v8 = -1073741431;
     goto LABEL_29;
   }
   PreviousMode = KeGetCurrentThread()->PreviousMode;
-  v11 = CmObReferenceObjectByHandle(KeyHandle, 0, v9, PreviousMode, (PVOID *)&v22, &v23);
-  if ( v11 >= 0 )
+  v8 = CmObReferenceObjectByHandle(KeyHandle, 0, v6, PreviousMode, (PVOID *)&v16, &v17);
+  if ( v8 >= 0 )
   {
-    if ( CmpTraceRoutine && v22 )
+    if ( CmpTraceRoutine && v16 )
     {
-      v1 = v22[1];
+      v1 = v16[1];
     }
     CurrentThread = KeGetCurrentThread();
-    v16 = v22;
+    v11 = v16;
     --CurrentThread->KernelApcDisable;
-    v17 = *(_QWORD *)(v16[1] + 32LL);
-    if ( (*(_DWORD *)(v17 + 160) & 2) != 0 && PreviousMode && (~HIDWORD(v23) & 0x20006) != 0 )
+    if ( (*(_DWORD *)(*(_QWORD *)(v11[1] + 32LL) + 160LL) & 2) != 0 && PreviousMode && (~HIDWORD(v17) & 0x20006) != 0 )
     {
-      v11 = -1073741790;
+      v8 = -1073741790;
 LABEL_27:
       KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
       goto LABEL_28;
     }
-    if ( CmpCallBackCount && !(unsigned int)CmpIsRegistryLockAcquired(v17, v13, v14) )
+    if ( CmpCallBackCount && !CmpIsRegistryLockAcquired() )
     {
-      *(_QWORD *)&v26[0] = v16;
-      v18 = CmpCallCallBacksEx(30, v26, 0LL, 1, 31, (__int64)v16, (__int64)v24);
-      v11 = v18;
-      if ( v18 < 0 )
+      *(_QWORD *)&v20[0] = v11;
+      v12 = CmpCallCallBacksEx(30, v20, 0LL, 1, 31, (__int64)v11, (__int64)v18);
+      v8 = v12;
+      if ( v12 < 0 )
       {
-        if ( v18 == -1073740541 )
+        if ( v12 == -1073740541 )
         {
-          v11 = 0;
+          v8 = 0;
         }
         goto LABEL_27;
       }
       v4 = 1;
     }
     CmpLockRegistryFreezeAware(0);
-    CmpLockKcbShared(v16[1]);
-    v11 = CmpPerformKeyBodyDeletionCheck((__int64)v16, 0LL);
-    if ( v11 >= 0 )
+    CmpLockKcbShared(v11[1]);
+    v8 = CmpPerformKeyBodyDeletionCheck((__int64)v11, 0LL);
+    if ( v8 >= 0 )
     {
-      v19 = v16[1];
-      v20 = *(_EX_RUNDOWN_REF **)(v19 + 32);
-      if ( v20 == (_EX_RUNDOWN_REF *)CmpMasterHive )
+      v13 = v11[1];
+      v14 = *(_EX_RUNDOWN_REF **)(v13 + 32);
+      if ( v14 == (_EX_RUNDOWN_REF *)CmpMasterHive )
       {
-        CmpUnlockKcb(v19);
+        CmpUnlockKcb(v13);
         CmpUnlockRegistry();
-        CmpAttachToRegistryProcess((__int64)v27);
+        CmpAttachToRegistryProcess((__int64)v21);
         CmpDoFlushAll(0);
-        CmpDetachFromRegistryProcess((__int64 *)v27);
-        v11 = 0;
+        CmpDetachFromRegistryProcess((__int64 *)v21);
+        v8 = 0;
         goto LABEL_25;
       }
-      if ( ExAcquireRundownProtection_0(v20 + 205) )
+      if ( ExAcquireRundownProtection_0(v14 + 205) )
       {
-        CmpUnlockKcb(v16[1]);
+        CmpUnlockKcb(v11[1]);
         CmpUnlockRegistry();
-        CmpAttachToRegistryProcess((__int64)v27);
-        v11 = CmpFlushHive((ULONG_PTR)v20, 0);
-        if ( v11 < 0 )
+        CmpAttachToRegistryProcess((__int64)v21);
+        v8 = CmpFlushHive((ULONG_PTR)v14, 0);
+        if ( v8 < 0 )
         {
-          v11 = -1073741491;
+          v8 = -1073741491;
         }
-        CmpDetachFromRegistryProcess((__int64 *)v27);
-        ExReleaseRundownProtection_0(v20 + 205);
+        CmpDetachFromRegistryProcess((__int64 *)v21);
+        ExReleaseRundownProtection_0(v14 + 205);
         goto LABEL_25;
       }
-      v11 = -1073740763;
+      v8 = -1073740763;
     }
-    CmpUnlockKcb(v16[1]);
+    CmpUnlockKcb(v11[1]);
     CmpUnlockRegistry();
 LABEL_25:
     if ( v4 )
     {
-      v11 = CmPostCallbackNotificationEx(31, (__int64)v16, v11, (__int64)v26, 0LL, v24);
+      v8 = CmPostCallbackNotificationEx(31, (__int64)v11, v8, (__int64)v20, 0LL, v18);
     }
     goto LABEL_27;
   }
 LABEL_28:
-  v3 = v22;
+  v3 = v16;
 LABEL_29:
   if ( v3 )
   {
@@ -165,13 +158,13 @@ LABEL_29:
   }
   if ( CmpTraceRoutine )
   {
-    LOBYTE(v8) = 21;
-    CmpTraceRoutine(v8, v28, (unsigned int)v11, 0LL, v1, 0LL);
+    LOBYTE(v5) = 21;
+    CmpTraceRoutine(v5, v22, (unsigned int)v8, 0LL, v1, 0LL);
   }
-  if ( v10 )
+  if ( v7 )
   {
     CmpReleaseShutdownRundown();
   }
-  CmCleanupThreadInfo((__int64 *)&v25);
-  return v11;
+  CmCleanupThreadInfo((__int64 *)&v19);
+  return v8;
 }

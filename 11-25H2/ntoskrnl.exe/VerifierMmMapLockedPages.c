@@ -15,7 +15,7 @@ __int64 __fastcall VerifierMmMapLockedPages(__int64 a1, __int64 a2)
   v3 = guard_dispatch_icall_no_overrides(a1, a2, 1LL, 0LL, 1, 32 * (MmVerifierData & 0x2000000 | 1u));
   if ( v3 && (MmVerifierData & 0x1000) != 0 )
   {
-    ViTargetAddToCounter(retaddr, 200LL, 0xD0u, *(unsigned int *)(a1 + 40));
+    ViTargetAddToCounter(retaddr, 0xC8u, 0xD0u, *(unsigned int *)(a1 + 40));
   }
   return v3;
 }

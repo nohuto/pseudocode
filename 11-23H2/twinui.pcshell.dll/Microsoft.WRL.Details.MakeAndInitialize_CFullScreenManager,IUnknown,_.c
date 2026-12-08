@@ -50,7 +50,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CFullScreenManager
                   a1);
     if ( CanCastTo == -2147467262 )
     {
-      if ( InlineIsEqualGUID(v8, &GUID_f0093591_bfa3_471f_b9f0_f17f8a979c6d, (char *)v3 + 88) )
+      if ( InlineIsEqualGUID(v8, &GUID_f0093591_bfa3_471f_b9f0_f17f8a979c6d) )
       {
         *a1 = v9;
         CanCastTo = 0;

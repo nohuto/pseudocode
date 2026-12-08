@@ -25,7 +25,7 @@ void __fastcall IppSitePrefixSetTimeout(__int64 a1, int a2)
       do
       {
         v6 = (_QWORD *)*v5;
-        IppRefreshSitePrefixLifetimeHelper(a2, v2, (__int64)v5, 0xFFFFFFFFLL);
+        IppRefreshSitePrefixLifetimeHelper(a2, v2, (__int64)v5);
         v5 = v6;
       }
       while ( v6 != (_QWORD *)(v2 + 8) );

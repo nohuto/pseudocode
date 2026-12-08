@@ -11,55 +11,50 @@
  *     unsafe_cast_fnid_or_class_to_PIMEWND
  */
 
-void __fastcall xxxNotifyImeShowStatus(struct tagWND *a1, int a2, __int64 a3)
+void __fastcall xxxNotifyImeShowStatus(struct tagWND *a1, __int64 a2)
 {
-  int v4; // r12d
-  _DWORD *v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  int v8; // edx
-  __int64 v9; // r8
-  struct tagTHREADINFO *v10; // r15
-  PRKPROCESS **v11; // rdi
-  ULONG64 v12; // rcx
-  BOOL v13; // esi
-  _SLIST_HEADER **v14; // r14
-  struct tagIMEUI *v15; // [rsp+78h] [rbp+10h]
-  struct tagIMEUI *v16; // [rsp+78h] [rbp+10h]
+  int v3; // r12d
+  __int64 v4; // rdx
+  struct tagTHREADINFO *v5; // r15
+  PRKPROCESS **v6; // rdi
+  ULONG64 v7; // rcx
+  BOOL v8; // esi
+  _SLIST_HEADER **v9; // r14
+  struct tagIMEUI *v10; // [rsp+78h] [rbp+10h]
+  struct tagIMEUI *v11; // [rsp+78h] [rbp+10h]
 
-  v4 = 0;
-  v5 = *(_DWORD **)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 21040);
-  if ( (*v5 & 4) != 0 && *(char *)(*((_QWORD *)a1 + 5) + 20LL) >= 0 )
+  v3 = 0;
+  if ( (**(_DWORD **)(W32GetUserSessionState(a1, a2) + 21040) & 4) != 0 && *(char *)(*((_QWORD *)a1 + 5) + 20LL) >= 0 )
   {
-    v15 = (struct tagIMEUI *)unsafe_cast_fnid_or_class_to_PIMEWND(a1, (__int64)v5, v6, v7);
-    if ( v15 )
+    v10 = (struct tagIMEUI *)unsafe_cast_fnid_or_class_to_PIMEWND(a1);
+    if ( v10 )
     {
-      v10 = PtiCurrent();
-      v11 = (PRKPROCESS **)*((_QWORD *)a1 + 2);
-      if ( v11 != (PRKPROCESS **)v10 )
+      v5 = PtiCurrent();
+      v6 = (PRKPROCESS **)*((_QWORD *)a1 + 2);
+      if ( v6 != (PRKPROCESS **)v5 )
       {
-        KeAttachProcess(*v11[57]);
+        KeAttachProcess(*v6[57]);
       }
-      v16 = *(struct tagIMEUI **)v15;
-      v12 = MmUserProbeAddress;
-      if ( (unsigned __int64)v16 < MmUserProbeAddress )
+      v11 = *(struct tagIMEUI **)v10;
+      v7 = MmUserProbeAddress;
+      if ( (unsigned __int64)v11 < MmUserProbeAddress )
       {
-        v12 = (ULONG64)v16;
+        v7 = (ULONG64)v11;
       }
-      v13 = (*(_DWORD *)(v12 + 44) & 0x20) != 0 && *(_DWORD *)(W32GetUserSessionState(v12, v8, v9) + 15312);
-      v14 = (_SLIST_HEADER **)HMValidateHandleNoSecure(*((_QWORD *)v16 + 2), 1);
-      if ( v14 || (v14 = *(_SLIST_HEADER ***)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL) + 136LL)) != 0LL )
+      v8 = (*(_DWORD *)(v7 + 44) & 0x20) != 0 && *(_DWORD *)(W32GetUserSessionState(v7, v4) + 15312);
+      v9 = (_SLIST_HEADER **)HMValidateHandleNoSecure(*((_QWORD *)v11 + 2), 1);
+      if ( v9 || (v9 = *(_SLIST_HEADER ***)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL) + 136LL)) != 0LL )
       {
-        v4 = 1;
-        *((_DWORD *)v16 + 11) = v13 | *((_DWORD *)v16 + 11) & 0xFFFFFFFE;
+        v3 = 1;
+        *((_DWORD *)v11 + 11) = v8 | *((_DWORD *)v11 + 11) & 0xFFFFFFFE;
       }
-      if ( v11 != (PRKPROCESS **)v10 )
+      if ( v6 != (PRKPROCESS **)v5 )
       {
         KeDetachProcess();
       }
-      if ( v4 )
+      if ( v3 )
       {
-        xxxSendOpenStatusNotify((struct tagTHREADINFO *)v11, v16, v14, v13);
+        xxxSendOpenStatusNotify((struct tagTHREADINFO *)v6, v11, v9, v8);
       }
       if ( *(char *)(*((_QWORD *)a1 + 5) + 20LL) >= 0 )
       {

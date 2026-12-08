@@ -27,5 +27,5 @@ __int64 ExReleaseTimeRefreshLockExclusive()
     ExfTryToWakePushLock((volatile signed __int64 *)&ExpTimeRefreshLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpTimeRefreshLock);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

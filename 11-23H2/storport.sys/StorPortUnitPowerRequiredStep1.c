@@ -17,10 +17,11 @@ void __fastcall StorPortUnitPowerRequiredStep1(char *Context)
   unsigned __int64 v3; // rcx
   __int64 v4; // rcx
   int v5; // eax
-  int v6; // [rsp+20h] [rbp-38h]
-  char v7; // [rsp+28h] [rbp-30h]
-  char v8; // [rsp+30h] [rbp-28h]
-  char v9; // [rsp+38h] [rbp-20h]
+  __int64 v6; // rdx
+  int v7; // [rsp+20h] [rbp-38h]
+  char v8; // [rsp+28h] [rbp-30h]
+  char v9; // [rsp+30h] [rbp-28h]
+  char v10; // [rsp+38h] [rbp-20h]
 
   if ( RaidUnitCheckAndAcquirePoFx((__int64)Context) )
   {
@@ -45,19 +46,19 @@ void __fastcall StorPortUnitPowerRequiredStep1(char *Context)
     ++*((_DWORD *)Context + 528);
     if ( StorEtwLoggingEnabled && (byte_1C0093A02 & 0x10) != 0 )
     {
-      v9 = Context[98];
-      v8 = Context[97];
-      v7 = Context[96];
-      v6 = *(_DWORD *)(*v2 + 56);
+      v10 = Context[98];
+      v9 = Context[97];
+      v8 = Context[96];
+      v7 = *(_DWORD *)(*v2 + 56);
       McTemplateK0pquuutx_EtwWriteTransfer(
         *v2,
         &EventUnitPowerRequiredStart,
         (__int64)v2,
         **((_QWORD **)Context + 224),
-        v6,
         v7,
         v8,
-        v9);
+        v9,
+        v10);
     }
     RaidUnitReenablePendingTimer((__int64)Context, 0);
     *(_DWORD *)(*((_QWORD *)Context + 224) + 32LL) |= 8u;
@@ -75,7 +76,8 @@ void __fastcall StorPortUnitPowerRequiredStep1(char *Context)
     {
       if ( RaidIsUnitControlSupported((__int64)Context, 5) )
       {
-        RaidUnitSendPoFxPowerRequiredToMiniport((__int64)Context, 1u);
+        LOBYTE(v6) = 1;
+        RaidUnitSendPoFxPowerRequiredToMiniport((__int64)Context, v6);
       }
     }
     StorPortUnitPowerRequiredStep2((__int64)Context);

@@ -53,7 +53,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<ImmersiveShellStre
     v5 = -2147467262;
     if ( CanCastTo == -2147467262 )
     {
-      if ( !InlineIsEqualGUID(v10, &GUID_44a99782_39de_4d3d_9ef4_e8b221d82f15, (char *)v3 + 88) )
+      if ( !InlineIsEqualGUID(v10, &GUID_44a99782_39de_4d3d_9ef4_e8b221d82f15) )
       {
         goto LABEL_5;
       }

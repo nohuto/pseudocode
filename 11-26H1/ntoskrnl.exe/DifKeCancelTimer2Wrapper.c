@@ -58,7 +58,7 @@ char __fastcall DifKeCancelTimer2Wrapper(__int64 a1, __int64 a2)
       }
     }
   }
-  BYTE8(v14) = KeCancelTimer2(a1, a2);
+  BYTE8(v14) = KeCancelTimer2(a1);
   if ( v5 )
   {
     if ( !VfDifRunningWithoutReboot && (v9 = 0, (VfOptionFlags & 0x800) == 0)

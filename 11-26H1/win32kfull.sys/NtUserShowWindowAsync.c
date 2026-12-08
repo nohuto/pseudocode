@@ -37,7 +37,7 @@ BOOL NtUserShowWindowAsync(HWND WindowHandle, LONG CmdShow)
       }
       else
       {
-        v8 = _ShowWindowAsync(v9, 2u, (unsigned int)CmdShow, 0LL);
+        v8 = _ShowWindowAsync(v9, 2LL, CmdShow, 0LL);
       }
       Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v10);
     }

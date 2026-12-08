@@ -13,15 +13,13 @@ __int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *
 {
   __int64 result; // rax
   __int64 v6; // rdi
-  __int64 v7; // r8
-  float *v8; // rdx
-  float v9; // xmm3_4
-  float v10; // xmm2_4
-  float v11; // xmm0_4
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  float v14; // xmm0_4
-  __m128i v15; // xmm0
+  float *v7; // rdx
+  float v8; // xmm3_4
+  float v9; // xmm2_4
+  float v10; // xmm0_4
+  __int64 v11; // rdx
+  float v12; // xmm0_4
+  __m128i v13; // xmm0
 
   result = (__int64)GetTopLevelOrDpiBoundaryWindow(a1);
   v6 = result;
@@ -30,24 +28,24 @@ __int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *
     result = IsWindowDesktopComposed(result);
     if ( (_DWORD)result )
     {
-      v8 = *(float **)(v6 + 216);
-      if ( v8 )
+      v7 = *(float **)(v6 + 216);
+      if ( v7 )
       {
-        v9 = 1.0 / *v8;
-        v10 = 1.0 / v8[5];
+        v8 = 1.0 / *v7;
+        v9 = 1.0 / v7[5];
         if ( a3 )
         {
-          v11 = FixedPointSubPixel(*a3, (__int64)v8, v7);
-          *a2 = (int)(float)((float)((float)(v11 + (float)*a2) - *(float *)(v12 + 48)) * v9);
-          v14 = FixedPointSubPixel(a3[1], v12, v13) + (float)a2[1];
+          v10 = FixedPointSubPixel(*a3);
+          *a2 = (int)(float)((float)((float)(v10 + (float)*a2) - *(float *)(v11 + 48)) * v8);
+          v12 = FixedPointSubPixel(a3[1]) + (float)a2[1];
         }
         else
         {
-          v15 = _mm_cvtsi32_si128(a2[1]);
-          *a2 = (int)(float)((float)((float)*a2 - v8[12]) * v9);
-          LODWORD(v14) = _mm_cvtepi32_ps(v15).m128_u32[0];
+          v13 = _mm_cvtsi32_si128(a2[1]);
+          *a2 = (int)(float)((float)((float)*a2 - v7[12]) * v8);
+          LODWORD(v12) = _mm_cvtepi32_ps(v13).m128_u32[0];
         }
-        result = (unsigned int)(int)(float)((float)(v14 - v8[13]) * v10);
+        result = (unsigned int)(int)(float)((float)(v12 - v7[13]) * v9);
         a2[1] = result;
       }
     }

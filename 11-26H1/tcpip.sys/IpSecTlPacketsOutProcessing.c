@@ -37,7 +37,7 @@ __int64 __fastcall IpSecTlPacketsOutProcessing(
   __int64 v19; // rax
   __int64 v20; // rcx
   __int64 v21; // rax
-  unsigned int v22; // edi
+  int v22; // edi
   __int128 v24; // xmm0
   __int128 v25; // xmm1
   __int64 v26; // rcx
@@ -127,7 +127,7 @@ __int64 __fastcall IpSecTlPacketsOutProcessing(
       v31 = 0LL;
       IPSecGetIPsecIPAddrFromPointer(a3, v17, &v31);
       IPSecGetIPsecIPAddrFromPointer(**(unsigned int ***)(a2 + 16), v27, &v33);
-      IpsecReportPacketDropToPktMon(a7, v22, a4, 0, 0, &v33, &v31, 0, 0, 0, -536838134);
+      IpsecReportPacketDropToPktMon(a7, v22, a4, 0, 0, (__int64)&v33, (__int64)&v31, 0, 0, 0, -536838134);
     }
     SecurityContext = IpSecGetSecurityContext(a7);
     if ( SecurityContext && (v29 = *(_QWORD *)(SecurityContext + 88)) != 0 )

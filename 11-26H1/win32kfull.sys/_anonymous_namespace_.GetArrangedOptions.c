@@ -17,33 +17,59 @@ __int64 __fastcall anonymous_namespace_::GetArrangedOptions(
 {
   struct tagRECT v5; // xmm6
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  unsigned int v9; // edi
-  char v10; // bl
-  char v11; // si
+  unsigned int v7; // edi
+  char v8; // bl
+  char v9; // si
   __int64 UserSessionState; // rax
-  char v13; // bp
-  char v14; // si
-  __int64 v15; // rax
-  char v16; // bp
+  char v11; // bp
+  char v12; // si
+  __int64 v13; // rax
+  char v14; // bp
+  char v15; // si
+  __int64 v16; // rax
   char v17; // si
   __int64 v18; // rax
-  char v19; // si
-  __int64 v20; // rax
-  struct tagRECT v22; // [rsp+40h] [rbp-48h] BYREF
-  struct tagRECT v23; // [rsp+50h] [rbp-38h] BYREF
+  struct tagRECT v20; // [rsp+40h] [rbp-48h] BYREF
+  struct tagRECT v21; // [rsp+50h] [rbp-38h] BYREF
 
   v5 = *WindowMargins::ReduceRect(
-          (WindowMargins *)&v23,
+          (WindowMargins *)&v21,
           a2,
           a1,
           (const struct tagRECT *)*((unsigned __int16 *)this + 20));
-  v23 = v5;
-  CMonitorTopology::MonitorData::LogicalWorkArea(this, &v22, (const struct tagWND *)a2);
-  v9 = 0;
-  v10 = 1;
-  if ( _mm_cvtsi128_si32((__m128i)v5) == v22.left )
+  v21 = v5;
+  CMonitorTopology::MonitorData::LogicalWorkArea(this, &v20, (const struct tagWND *)a2);
+  v7 = 0;
+  v8 = 1;
+  if ( _mm_cvtsi128_si32((__m128i)v5) == v20.left )
+  {
+    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
+      || (v9 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    {
+      v9 = 0;
+    }
+    if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED
+      && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+    {
+      LOBYTE(v7) = 1;
+    }
+    if ( v9 || (_BYTE)v7 )
+    {
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v6);
+      WPP_RECORDER_AND_TRACE_SF_(
+        WPP_GLOBAL_Control->Logger,
+        v9,
+        v7,
+        *(void **)(UserSessionState + 70528),
+        5u,
+        4u,
+        0x19u,
+        (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
+    }
+    v7 = 2;
+  }
+  if ( v21.right == v20.right )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -51,109 +77,81 @@ __int64 __fastcall anonymous_namespace_::GetArrangedOptions(
     {
       v11 = 0;
     }
-    if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED
-      && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+    if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
+      || (v12 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
     {
-      LOBYTE(v9) = 1;
+      v12 = 0;
     }
-    if ( v11 || (_BYTE)v9 )
+    if ( v11 || v12 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v6, v7, v8);
+      v13 = W32GetUserSessionState(WPP_GLOBAL_Control, v6);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v11,
-        v9,
-        *(void **)(UserSessionState + 70528),
-        5u,
-        4u,
-        0x19u,
-        (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
-    }
-    v9 = 2;
-  }
-  if ( v23.right == v22.right )
-  {
-    if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-      || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-      || (v13 = 1, WPP_GLOBAL_Control->Level < 5u) )
-    {
-      v13 = 0;
-    }
-    if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-      || (v14 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
-    {
-      v14 = 0;
-    }
-    if ( v13 || v14 )
-    {
-      v15 = W32GetUserSessionState(WPP_GLOBAL_Control, v6, v7, v8);
-      WPP_RECORDER_AND_TRACE_SF_(
-        WPP_GLOBAL_Control->Logger,
-        v13,
-        v14,
-        *(void **)(v15 + 70528),
+        v12,
+        *(void **)(v13 + 70528),
         5u,
         4u,
         0x1Au,
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
     }
-    v9 |= 8u;
+    v7 |= 8u;
   }
-  if ( v23.top == v22.top )
+  if ( v21.top == v20.top )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-      || (v16 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v14 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v16 = 0;
+      v14 = 0;
     }
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-      || (v17 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+      || (v15 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
     {
-      v17 = 0;
+      v15 = 0;
     }
-    if ( v16 || v17 )
+    if ( v14 || v15 )
     {
-      v18 = W32GetUserSessionState(WPP_GLOBAL_Control, v6, v7, v8);
+      v16 = W32GetUserSessionState(WPP_GLOBAL_Control, v6);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v16,
-        v17,
-        *(void **)(v18 + 70528),
+        v14,
+        v15,
+        *(void **)(v16 + 70528),
         5u,
         4u,
         0x1Bu,
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
     }
-    v9 |= 4u;
+    v7 |= 4u;
   }
-  if ( v23.bottom == v22.bottom )
+  if ( v21.bottom == v20.bottom )
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
-      || (v19 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v17 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v19 = 0;
+      v17 = 0;
     }
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
       || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
     {
-      v10 = 0;
+      v8 = 0;
     }
-    if ( v19 || v10 )
+    if ( v17 || v8 )
     {
-      v20 = W32GetUserSessionState(WPP_GLOBAL_Control, v6, v7, v8);
+      v18 = W32GetUserSessionState(WPP_GLOBAL_Control, v6);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v19,
-        v10,
-        *(void **)(v20 + 70528),
+        v17,
+        v8,
+        *(void **)(v18 + 70528),
         5u,
         4u,
         0x1Cu,
         (GUID *)&WPP_6069569fd0293fce5ade3a23be04c063_Traceguids);
     }
-    v9 |= 0x10u;
+    v7 |= 0x10u;
   }
-  return v9;
+  return v7;
 }

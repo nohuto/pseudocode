@@ -9,36 +9,33 @@
 
 __int64 __fastcall winrt::impl::implements_delegate_winrt::Windows::Foundation::AsyncOperationProgressHandler_winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallResult_winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallProgress___lambda_4951771febc4dc983c3581d22c2a6e45___::QueryInterface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  _QWORD *v4; // r8
-  __int64 v5; // r9
+  _QWORD *v2; // rcx
+  _QWORD *v3; // r8
+  __int64 v4; // r9
+  _QWORD *v5; // rcx
   _QWORD *v6; // rcx
-  _QWORD *v7; // rcx
-  _QWORD *v8; // r8
-  __int64 v9; // r9
+  _QWORD *v7; // r8
+  __int64 v8; // r9
 
   if ( winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Foundation::AsyncOperationProgressHandler<winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallResult,winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallProgress>>,
-         a3,
-         a1)
-    || winrt::operator==(v3, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>)
-    || winrt::operator==(v6, &winrt::impl::guid_v<winrt::impl::IAgileObject>) )
+         winrt::impl::guid_v<winrt::Windows::Foundation::AsyncOperationProgressHandler<winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallResult,winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallProgress>>)
+    || winrt::operator==(v2, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>)
+    || winrt::operator==(v5, &winrt::impl::guid_v<winrt::impl::IAgileObject>) )
   {
-    *v4 = v5;
-    _InterlockedExchangeAdd((volatile signed __int32 *)(v5 + 24), 1u);
+    *v3 = v4;
+    _InterlockedExchangeAdd((volatile signed __int32 *)(v4 + 24), 1u);
     return 0LL;
   }
-  else if ( winrt::operator==(v7, &winrt::impl::guid_v<winrt::impl::IMarshal>) )
+  else if ( winrt::operator==(v6, &winrt::impl::guid_v<winrt::impl::IMarshal>) )
   {
-    return winrt::impl::make_marshaler(v9, v8);
+    return winrt::impl::make_marshaler(v8, v7);
   }
   else
   {
-    *v8 = 0LL;
+    *v7 = 0LL;
     return 2147500034LL;
   }
 }

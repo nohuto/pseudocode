@@ -39,68 +39,67 @@
 __int64 __fastcall MiAddRangeToCrashDump(__int64 a1, unsigned __int64 a2, __int64 a3, int a4)
 {
   _KPROCESS *Process; // rdi
-  unsigned int SystemRegionType; // eax
-  __int64 v11; // rdx
-  struct _LIST_ENTRY **v12; // rax
+  int SystemRegionType; // eax
+  struct _LIST_ENTRY **v11; // rax
   char *p_Blink; // rbx
-  int v14; // r8d
-  __int64 v15; // rdx
-  __int64 v16; // [rsp+20h] [rbp-99h] BYREF
-  int v17; // [rsp+28h] [rbp-91h]
-  unsigned int v18; // [rsp+2Ch] [rbp-8Dh]
-  _DWORD v19[2]; // [rsp+30h] [rbp-89h] BYREF
-  char v20; // [rsp+39h] [rbp-80h]
-  char *v21; // [rsp+50h] [rbp-69h]
-  unsigned __int64 v22; // [rsp+58h] [rbp-61h]
-  unsigned __int64 v23; // [rsp+60h] [rbp-59h]
-  __int64 (__fastcall *v24)(); // [rsp+D8h] [rbp+1Fh]
-  __int64 *v25; // [rsp+E8h] [rbp+2Fh]
+  int v13; // r8d
+  __int64 v14; // rdx
+  __int64 v15; // [rsp+20h] [rbp-99h] BYREF
+  int v16; // [rsp+28h] [rbp-91h]
+  unsigned int v17; // [rsp+2Ch] [rbp-8Dh]
+  _DWORD v18[2]; // [rsp+30h] [rbp-89h] BYREF
+  char v19; // [rsp+39h] [rbp-80h]
+  char *v20; // [rsp+50h] [rbp-69h]
+  unsigned __int64 v21; // [rsp+58h] [rbp-61h]
+  unsigned __int64 v22; // [rsp+60h] [rbp-59h]
+  __int64 (__fastcall *v23)(); // [rsp+D8h] [rbp+1Fh]
+  __int64 *v24; // [rsp+E8h] [rbp+2Fh]
 
-  memset_0(v19, 0, 0xC0uLL);
-  v18 = 0;
+  memset_0(v18, 0, 0xC0uLL);
+  v17 = 0;
   if ( !a3 )
   {
     return 0LL;
   }
-  v22 = a2;
-  v16 = a1;
-  v23 = a2 + a3 - 1;
-  v24 = MiFilterCrashDumpPte;
-  v17 = a4;
+  v21 = a2;
+  v15 = a1;
+  v22 = a2 + a3 - 1;
+  v23 = MiFilterCrashDumpPte;
+  v16 = a4;
   Process = KeGetCurrentThread()->ApcState.Process;
-  v25 = &v16;
+  v24 = &v15;
   if ( MiSystemInSingleProcessorMode() )
   {
-    v19[0] = 70400;
-    MiWalkPageTables((__int64)v19);
+    v18[0] = 70400;
+    MiWalkPageTables((__int64)v18);
   }
   else
   {
-    v19[0] = 7;
+    v18[0] = 7;
     SystemRegionType = MiGetSystemRegionType(a2);
-    v12 = MiSystemVaTypeToVm(SystemRegionType, v11, SystemRegionType);
+    v11 = MiSystemVaTypeToVm(SystemRegionType);
     p_Blink = (char *)&Process[2].ReadyListHead.Blink;
-    if ( v14 )
+    if ( v13 )
     {
-      p_Blink = (char *)v12;
+      p_Blink = (char *)v11;
     }
     if ( !p_Blink )
     {
       p_Blink = MiGetAnyMultiplexedVm(6);
     }
-    v21 = p_Blink;
+    v20 = p_Blink;
     if ( KeGetCurrentIrql() == 2 )
     {
-      v20 = 17;
+      v19 = 17;
       MiLockWorkingSetSharedAtDpc((__int64)p_Blink);
     }
     else
     {
-      v20 = MiLockWorkingSetShared((__int64)p_Blink);
+      v19 = MiLockWorkingSetShared((__int64)p_Blink);
     }
-    MiWalkPageTables((__int64)v19);
-    LOBYTE(v15) = v20;
-    MiUnlockWorkingSetShared(p_Blink, v15);
+    MiWalkPageTables((__int64)v18);
+    LOBYTE(v14) = v19;
+    MiUnlockWorkingSetShared(p_Blink, v14);
   }
-  return v18;
+  return v17;
 }

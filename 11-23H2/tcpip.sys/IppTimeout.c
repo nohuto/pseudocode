@@ -148,7 +148,7 @@ void __fastcall IppTimeout(_KDPC *Dpc, PVOID DeferredContext, __int64 SystemArgu
           RtlAcquireScalableWriteLockAtDpcLevel((__int64)(j + 180), &v64);
           IppPrunePathSetUnderLock((__int64)(j - 12), (__int64)(j + 180), 0x3E8u);
           *((_DWORD *)j + 260) = 0;
-          IppPathSetStartOrContinueTimer((_DWORD *)j + 180, v5, 0LL);
+          IppPathSetStartOrContinueTimer((_DWORD *)j + 180, v5);
           v44 = *((_QWORD *)v32 + 5);
           ++IppTimerProtocolTimersProcessed;
           ++*(_DWORD *)(v44 + 22800);
@@ -161,7 +161,7 @@ void __fastcall IppTimeout(_KDPC *Dpc, PVOID DeferredContext, __int64 SystemArgu
           RtlAcquireScalableWriteLockAtDpcLevel((__int64)(v32 + 304), &v65);
           IppPrunePathSetUnderLock((__int64)(j - 12), (__int64)(v32 + 304), 0x3E8u);
           *((_DWORD *)v32 + 384) = 0;
-          IppPathSetStartOrContinueTimer((_DWORD *)v32 + 304, v5, 0LL);
+          IppPathSetStartOrContinueTimer((_DWORD *)v32 + 304, v5);
           v45 = *((_QWORD *)v32 + 5);
           ++IppTimerProtocolTimersProcessed;
           ++*(_DWORD *)(v45 + 22800);
@@ -270,7 +270,7 @@ LABEL_137:
             }
             *((_DWORD *)v32 + 429) &= ~1u;
             *((_DWORD *)v32 + 426) = 0;
-            IppEphemeralLoopbackAddressSetStartOrContinueTimer((_DWORD *)v32 + 416, v5, 0LL);
+            IppEphemeralLoopbackAddressSetStartOrContinueTimer((_DWORD *)v32 + 416, v5);
             KeReleaseInStackQueuedSpinLockFromDpcLevel(&v61);
             ++*(_DWORD *)(*((_QWORD *)v32 + 5) + 22856LL);
             ++IppTimerProtocolTimersProcessed;
@@ -347,7 +347,7 @@ LABEL_138:
         RtlAcquireScalableWriteLockAtDpcLevel((__int64)(k + 180), &v69);
         IppPrunePathSetUnderLock((__int64)(k - 12), (__int64)(k + 180), 0x3E8u);
         *((_DWORD *)k + 260) = 0;
-        IppPathSetStartOrContinueTimer((_DWORD *)k + 180, v5, 0LL);
+        IppPathSetStartOrContinueTimer((_DWORD *)k + 180, v5);
         v51 = *((_QWORD *)v21 + 5);
         ++IppTimerProtocolTimersProcessed;
         ++*(_DWORD *)(v51 + 22800);
@@ -360,7 +360,7 @@ LABEL_138:
         RtlAcquireScalableWriteLockAtDpcLevel((__int64)(v21 + 304), &v70);
         IppPrunePathSetUnderLock((__int64)(k - 12), (__int64)(v21 + 304), 0x3E8u);
         *((_DWORD *)v21 + 384) = 0;
-        IppPathSetStartOrContinueTimer((_DWORD *)v21 + 304, v5, 0LL);
+        IppPathSetStartOrContinueTimer((_DWORD *)v21 + 304, v5);
         v52 = *((_QWORD *)v21 + 5);
         ++IppTimerProtocolTimersProcessed;
         ++*(_DWORD *)(v52 + 22800);
@@ -487,7 +487,7 @@ LABEL_138:
           }
           *((_DWORD *)v21 + 429) &= ~1u;
           *((_DWORD *)v21 + 426) = 0;
-          IppEphemeralLoopbackAddressSetStartOrContinueTimer((_DWORD *)v21 + 416, v5, 0LL);
+          IppEphemeralLoopbackAddressSetStartOrContinueTimer((_DWORD *)v21 + 416, v5);
           KeReleaseInStackQueuedSpinLockFromDpcLevel(&v62);
           ++*(_DWORD *)(*((_QWORD *)v21 + 5) + 22856LL);
           ++IppTimerProtocolTimersProcessed;

@@ -15,15 +15,14 @@ void __fastcall PpmParkEvaluateRestriction(__int64 a1)
 {
   bool v1; // di
   int v3; // eax
-  __int64 v4; // rcx
   int IsEnabledDeviceUsageNoInline; // eax
-  unsigned int *v6; // r8
+  unsigned int *v5; // r8
   char updated; // al
-  __int64 v8; // rax
-  unsigned __int64 v9; // rcx
-  unsigned __int16 v10; // cx
-  unsigned int v11; // edx
-  char v12; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v7; // rax
+  unsigned __int64 v8; // rcx
+  unsigned __int16 v9; // cx
+  unsigned int v10; // edx
+  char v11; // [rsp+40h] [rbp+8h] BYREF
 
   v1 = 0;
   if ( *(_BYTE *)(a1 + 1236) )
@@ -36,18 +35,18 @@ LABEL_9:
   {
     goto LABEL_3;
   }
-  if ( !(unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(a1) )
+  if ( !(unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
-    v8 = *(unsigned __int16 *)(a1 + 4);
-    if ( (unsigned __int16)v8 >= PpmPerfChangedCoreParkingMask.Count )
+    v7 = *(unsigned __int16 *)(a1 + 4);
+    if ( (unsigned __int16)v7 >= PpmPerfChangedCoreParkingMask.Count )
     {
-      v9 = 0LL;
+      v8 = 0LL;
     }
     else
     {
-      v9 = PpmPerfChangedCoreParkingMask.Bitmap[v8];
+      v8 = PpmPerfChangedCoreParkingMask.Bitmap[v7];
     }
-    if ( (v9 & *(_QWORD *)(a1 + 16)) == 0 )
+    if ( (v8 & *(_QWORD *)(a1 + 16)) == 0 )
     {
 LABEL_3:
       if ( !*(_BYTE *)(a1 + 1254) )
@@ -65,11 +64,11 @@ LABEL_3:
     goto LABEL_3;
   }
 LABEL_6:
-  PpmEventParkNodeRestriction(0LL, a1);
+  PpmEventParkNodeRestriction(0, a1);
   if ( v1 )
   {
-    IsEnabledDeviceUsageNoInline = Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(v4);
-    v6 = *(unsigned int **)(a1 + 1256);
+    IsEnabledDeviceUsageNoInline = Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline();
+    v5 = *(unsigned int **)(a1 + 1256);
     if ( IsEnabledDeviceUsageNoInline )
     {
       updated = KeUpdateProcessorRestrictionsEx(
@@ -81,10 +80,10 @@ LABEL_6:
     }
     else
     {
-      v10 = *(_WORD *)(a1 + 8);
-      v11 = *(unsigned __int16 *)(a1 + 1252);
-      v12 = *(_BYTE *)(a1 + 1238);
-      updated = KeUpdateProcessorRestrictions(v10, v11, v6, (__int64)&v12);
+      v9 = *(_WORD *)(a1 + 8);
+      v10 = *(unsigned __int16 *)(a1 + 1252);
+      v11 = *(_BYTE *)(a1 + 1238);
+      updated = KeUpdateProcessorRestrictions(v9, v10, v5, (__int64)&v11);
     }
     if ( updated )
     {

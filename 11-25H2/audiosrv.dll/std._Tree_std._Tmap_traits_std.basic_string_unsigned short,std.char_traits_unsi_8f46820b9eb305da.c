@@ -16,14 +16,13 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,wil::com_ptr_t<Blu
   __int64 *v4; // r10
   __int64 v5; // rcx
   __int64 v6; // r11
-  __int64 v7; // rax
-  __int64 v8; // r11
-  unsigned __int64 v9; // rbx
-  __int64 v10; // rax
-  unsigned __int16 *v11; // rdx
-  unsigned __int64 v12; // r8
-  int v13; // eax
-  __int64 *v14; // r11
+  __int64 v7; // r11
+  unsigned __int64 v8; // rbx
+  __int64 v9; // rax
+  unsigned __int16 *v10; // rdx
+  unsigned __int64 v11; // r8
+  int v12; // eax
+  __int64 *v13; // r11
 
   v4 = a2;
   v5 = *(_QWORD *)(qword_1801D54B0 + 8);
@@ -35,35 +34,35 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,wil::com_ptr_t<Blu
   while ( !*(_BYTE *)(v6 + 25) )
   {
     *v4 = v6;
-    v7 = std::wstring::c_str(a3);
-    v9 = *(_QWORD *)(v8 + 48);
-    v10 = std::wstring::c_str(v8 + 32, v7);
-    v12 = *(_QWORD *)(a3 + 16);
-    if ( v12 >= v9 )
+    std::wstring::c_str(a3);
+    v8 = *(_QWORD *)(v7 + 48);
+    v9 = std::wstring::c_str(v7 + 32);
+    v11 = *(_QWORD *)(a3 + 16);
+    if ( v11 >= v8 )
     {
-      v12 = v9;
+      v11 = v8;
     }
-    v13 = std::_WChar_traits<unsigned short>::compare(v10, v11, v12);
-    if ( v13 )
+    v12 = std::_WChar_traits<unsigned short>::compare(v9, v10, v11);
+    if ( v12 )
     {
-      if ( v13 >= 0 )
+      if ( v12 >= 0 )
       {
         goto LABEL_6;
       }
 LABEL_10:
       *((_DWORD *)v4 + 2) = 0;
-      v6 = v14[2];
+      v6 = v13[2];
     }
     else
     {
-      if ( v9 < *(_QWORD *)(a3 + 16) )
+      if ( v8 < *(_QWORD *)(a3 + 16) )
       {
         goto LABEL_10;
       }
 LABEL_6:
       *((_DWORD *)v4 + 2) = 1;
-      v4[2] = (__int64)v14;
-      v6 = *v14;
+      v4[2] = (__int64)v13;
+      v6 = *v13;
     }
   }
   return v4;

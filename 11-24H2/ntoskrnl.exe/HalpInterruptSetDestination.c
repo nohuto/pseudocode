@@ -16,7 +16,7 @@
 __int64 __fastcall HalpInterruptSetDestination(int *a1, __int64 a2, unsigned int *a3)
 {
   unsigned int *v3; // r9
-  __int64 v4; // r8
+  int v4; // r8d
   unsigned int v8; // edi
   unsigned int v10; // edi
   _DWORD *LinesForGsiRange; // rax
@@ -32,16 +32,15 @@ __int64 __fastcall HalpInterruptSetDestination(int *a1, __int64 a2, unsigned int
   __int64 v21; // [rsp+88h] [rbp+38h] BYREF
 
   v3 = a3;
-  v4 = (unsigned int)*a1;
+  v4 = *a1;
   v16[1] = 0;
-  if ( ((_DWORD)v4 == 3 || !(_DWORD)v4) && qword_140FC1FE8 )
+  if ( (v4 == 3 || !v4) && qword_140FC1FE8 )
   {
     return (unsigned int)HalpInterruptSetRemappedDestinationHv(v3, a1, a2);
   }
   else
   {
-    if ( (*(_DWORD *)(HalpInterruptController + 244) & 0x100) == 0
-      || (unsigned int)HalpInterruptModel(a1, a2, v4, v3) != 1 && !v15 )
+    if ( (*(_DWORD *)(HalpInterruptController + 244) & 0x100) == 0 || (unsigned int)HalpInterruptModel() != 1 && !v15 )
     {
       if ( v3 )
       {

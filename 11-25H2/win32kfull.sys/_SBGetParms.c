@@ -15,23 +15,20 @@ __int64 __fastcall SBGetParms(__int64 a1, __int64 a2, _DWORD *a3, _DWORD *a4)
   __int64 v9; // r9
   unsigned int v10; // r12d
   int v11; // eax
-  __int64 UserSessionState; // rax
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  void *v15; // r9
-  __int64 v17; // [rsp+20h] [rbp-B8h]
-  __int64 v18; // [rsp+28h] [rbp-B0h]
-  __int64 v19; // [rsp+30h] [rbp-A8h]
-  __int64 v20; // [rsp+38h] [rbp-A0h]
-  char v21; // [rsp+E0h] [rbp+8h]
-  int v22; // [rsp+E8h] [rbp+10h]
-  char v23; // [rsp+F8h] [rbp+20h]
+  void *v12; // r9
+  __int64 v14; // [rsp+20h] [rbp-B8h]
+  __int64 v15; // [rsp+28h] [rbp-B0h]
+  __int64 v16; // [rsp+30h] [rbp-A8h]
+  __int64 v17; // [rsp+38h] [rbp-A0h]
+  char v18; // [rsp+E0h] [rbp+8h]
+  int v19; // [rsp+E8h] [rbp+10h]
+  char v20; // [rsp+F8h] [rbp+20h]
 
-  v22 = a2;
+  v19 = a2;
   v4 = *(_QWORD *)(a1 + 16);
   v6 = a2;
   LOBYTE(a2) = 1;
-  v21 = 1;
+  v18 = 1;
   v8 = a4[1];
   v9 = *(_QWORD *)(v4 + 760);
   if ( (v8 & 1) != 0 )
@@ -65,14 +62,14 @@ __int64 __fastcall SBGetParms(__int64 a1, __int64 a2, _DWORD *a3, _DWORD *a4)
     || WPP_GLOBAL_Control->Level < 4u )
   {
     LOBYTE(a2) = 0;
-    v21 = 0;
+    v18 = 0;
   }
-  v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  v20 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( (_BYTE)a2 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
-    GetScrollbarTypeString(v22, v13, v14, *(_QWORD *)(UserSessionState + 56744));
-    WPP_RECORDER_AND_TRACE_SF_qsDdddddl(WPP_GLOBAL_Control->Logger, v21, v23, v15, v17, v18, v19, v20);
+    W32GetUserSessionState(WPP_GLOBAL_Control, a2);
+    GetScrollbarTypeString(v19);
+    WPP_RECORDER_AND_TRACE_SF_qsDdddddl(WPP_GLOBAL_Control->Logger, v18, v20, v12, v14, v15, v16, v17);
   }
   LOBYTE(v10) = (a4[1] & 0x17) != 0;
   return v10;

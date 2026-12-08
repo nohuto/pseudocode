@@ -46,59 +46,53 @@
  *     TraceLoggingRegisterEx_EtwRegister_EtwSetInformation
  */
 
-char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
+char __fastcall KeInitSystem(int a1)
 {
-  struct _KPRCB *v2; // r10
-  unsigned __int64 v3; // rdx
-  unsigned int v4; // eax
-  __int64 v5; // r10
-  __int64 v6; // rcx
-  __int64 v7; // r10
-  int v8; // eax
+  struct _KPRCB *v1; // r10
+  unsigned __int64 v2; // rdx
+  __int64 v3; // r10
+  __int64 v4; // r10
+  int v5; // eax
   ULONG ActiveProcessorCount; // r14d
-  int v10; // ecx
-  unsigned int v11; // eax
-  ULONG v12; // edi
-  __int64 *v13; // rsi
-  __int64 v14; // r15
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r8
-  unsigned __int64 v20; // rcx
-  int v21; // edx
-  __int64 v22; // rcx
-  __int64 v23; // r9
-  __int64 *v24; // rdx
-  int v25; // r8d
-  int v26; // eax
-  int v28; // r9d
-  __int64 v29; // rdx
-  __int64 v30; // rcx
+  int v7; // ecx
+  unsigned int v8; // eax
+  ULONG v9; // edi
+  __int64 *v10; // rsi
+  __int64 v11; // r15
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // r8
+  unsigned __int64 v15; // rcx
+  int v16; // edx
+  __int64 v17; // rcx
+  __int64 v18; // r9
+  __int64 *v19; // rdx
+  int v20; // r8d
+  int v21; // eax
+  int v23; // r9d
   _QWORD *Pool2; // rax
-  __int64 v32; // rcx
+  __int64 v25; // rcx
   unsigned __int8 CurrentIrql; // si
   _DWORD *SchedulerAssist; // r9
-  int v35; // eax
-  unsigned __int8 v36; // al
+  int v28; // eax
+  unsigned __int8 v29; // al
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v38; // r8
-  int v39; // eax
-  bool v40; // zf
-  int v41; // [rsp+38h] [rbp-19h] BYREF
-  __int64 v42; // [rsp+40h] [rbp-11h] BYREF
-  struct _EVENT_DATA_DESCRIPTOR v43; // [rsp+48h] [rbp-9h] BYREF
-  int *v44; // [rsp+68h] [rbp+17h]
-  __int64 v45; // [rsp+70h] [rbp+1Fh]
-  __int64 *v46; // [rsp+78h] [rbp+27h]
-  __int64 v47; // [rsp+80h] [rbp+2Fh]
+  _DWORD *v31; // r8
+  int v32; // eax
+  bool v33; // zf
+  int v34; // [rsp+38h] [rbp-19h] BYREF
+  __int64 v35; // [rsp+40h] [rbp-11h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v36; // [rsp+48h] [rbp-9h] BYREF
+  int *v37; // [rsp+68h] [rbp+17h]
+  __int64 v38; // [rsp+70h] [rbp+1Fh]
+  __int64 *v39; // [rsp+78h] [rbp+27h]
+  __int64 v40; // [rsp+80h] [rbp+2Fh]
 
-  if ( (_DWORD)a1 )
+  if ( a1 )
   {
-    if ( (_DWORD)a1 != 1 )
+    if ( a1 != 1 )
     {
-      if ( (_DWORD)a1 == 2 )
+      if ( a1 == 2 )
       {
         TraceLoggingRegisterEx_EtwRegister_EtwSetInformation(
           (char *)&dword_140C02F60,
@@ -109,23 +103,23 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
           && (unsigned int)dword_140C02F60 > 5
           && tlgKeywordOn((__int64)&dword_140C02F60, 0x400000000000LL) )
         {
-          v41 = v28;
-          v44 = &v41;
-          v46 = &v42;
-          v45 = 4LL;
-          v42 = 0x1000000LL;
-          v47 = 8LL;
+          v34 = v23;
+          v37 = &v34;
+          v39 = &v35;
+          v38 = 4LL;
+          v35 = 0x1000000LL;
+          v40 = 8LL;
           tlgWriteTransfer_EtwWriteTransfer(
             (__int64)&dword_140C02F60,
             (unsigned __int8 *)&dword_14003AA14,
             0LL,
             0LL,
             4u,
-            &v43);
+            &v36);
         }
         KiIntSteerInit(2);
       }
-      else if ( (_DWORD)a1 == 3 )
+      else if ( a1 == 3 )
       {
         KiInitializeReservedCpuSets();
       }
@@ -143,19 +137,19 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
           KiVelocityFlags |= 0x8000u;
         }
         KiInitializeNormalPriorityAntiStarvationPolicies();
-        if ( KiForceBugcheckForDpcWatchdog || !(unsigned __int8)HviIsAnyHypervisorPresent(v30, v29) )
+        if ( KiForceBugcheckForDpcWatchdog || !HviIsAnyHypervisorPresent() )
         {
           KeEnableWatchdogTimeout = 1;
         }
-        v42 = 0LL;
-        v41 = 0;
+        v35 = 0LL;
+        v34 = 0;
         if ( (HvlpFlags & 0x100000) != 0 )
         {
           Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x4A0uLL, 'HPeK');
           KiEpfHashTable = (__int64)Pool2;
           if ( Pool2 )
           {
-            v32 = 37LL;
+            v25 = 37LL;
             do
             {
               Pool2[1] = Pool2;
@@ -163,42 +157,42 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
               Pool2[2] = 0LL;
               *((_DWORD *)Pool2 + 6) = 0;
               Pool2 += 4;
-              --v32;
+              --v25;
             }
-            while ( v32 );
+            while ( v25 );
             LODWORD(KiEpfCompletionDpc) = 275;
             qword_140C417D8 = (__int64)KiEpfCompletionDpcRoutine;
             qword_140C417E0 = 0LL;
             qword_140C417F8 = 0LL;
             qword_140C417D0 = 0LL;
-            if ( (int)HvlSetupPhysicalFaultNotificationQueue(&v42, &v41) >= 0 )
+            if ( (int)HvlSetupPhysicalFaultNotificationQueue(&v35, &v34) >= 0 )
             {
-              KiEpfCompletionQueueSize = (unsigned int)(v41 - 16) >> 3;
-              KiEpfCompletionQueue = v42;
+              KiEpfCompletionQueueSize = (unsigned int)(v34 - 16) >> 3;
+              KiEpfCompletionQueue = v35;
               CurrentIrql = KeGetCurrentIrql();
               __writecr8(2uLL);
               if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
               {
                 SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
-                v35 = 4;
+                v28 = 4;
                 if ( CurrentIrql != 2 )
                 {
-                  v35 = (-1LL << (CurrentIrql + 1)) & 4;
+                  v28 = (-1LL << (CurrentIrql + 1)) & 4;
                 }
-                SchedulerAssist[5] |= v35;
+                SchedulerAssist[5] |= v28;
               }
               KiEpfDrainCompletionQueue();
               if ( (_DWORD)KiIrqlFlags )
               {
-                v36 = KeGetCurrentIrql();
-                if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v36 <= 0xFu && CurrentIrql <= 0xFu && v36 >= 2u )
+                v29 = KeGetCurrentIrql();
+                if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v29 <= 0xFu && CurrentIrql <= 0xFu && v29 >= 2u )
                 {
                   CurrentPrcb = KeGetCurrentPrcb();
-                  v38 = CurrentPrcb->SchedulerAssist;
-                  v39 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-                  v40 = (v39 & v38[5]) == 0;
-                  v38[5] &= v39;
-                  if ( v40 )
+                  v31 = CurrentPrcb->SchedulerAssist;
+                  v32 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+                  v33 = (v32 & v31[5]) == 0;
+                  v31[5] &= v32;
+                  if ( v33 )
                   {
                     KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
                   }
@@ -217,15 +211,11 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
     KiDpcWatchdogConfigurationLock = 0LL;
     KiClockKeepAliveCycle = (ActiveProcessorCount + (KeMaximumIncrement + 29999999) / KeMaximumIncrement - 1)
                           / ActiveProcessorCount;
-    if ( !KiForceBugcheckForDpcWatchdog
-      && (unsigned __int8)HviIsAnyHypervisorPresent(
-                            KeMaximumIncrement,
-                            (ActiveProcessorCount + (KeMaximumIncrement + 29999999) / KeMaximumIncrement - 1)
-                          % ActiveProcessorCount) )
+    if ( !KiForceBugcheckForDpcWatchdog && HviIsAnyHypervisorPresent() )
     {
       if ( !HvlHypervisorConnected || (HvlEnlightenments & 0x20) != 0 )
       {
-        v10 = 1;
+        v7 = 1;
         KeDpcWatchdogPeriodMs = 0;
         KeDpcTimeoutMs = 0;
         KeDpcSoftTimeoutMs = 0;
@@ -235,43 +225,43 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
       }
       else
       {
-        v10 = 0;
+        v7 = 0;
       }
-      KeRelaxTimingConstraints(v10);
+      KeRelaxTimingConstraints(v7);
     }
     KiInitDpcThresholds();
     if ( ViVerifierEnabled )
     {
-      v11 = KeVerifierDpcScalingFactor;
+      v8 = KeVerifierDpcScalingFactor;
       if ( !KeVerifierDpcScalingFactor )
       {
-        v11 = 1;
+        v8 = 1;
         KeVerifierDpcScalingFactor = 1;
       }
-      if ( v11 > 0x64 )
+      if ( v8 > 0x64 )
       {
         KeVerifierDpcScalingFactor = 100;
       }
       KiApplyDpcVerificationScaleSettings();
     }
-    v12 = 0;
+    v9 = 0;
     if ( ActiveProcessorCount )
     {
-      v13 = KiProcessorBlock;
+      v10 = KiProcessorBlock;
       while ( 1 )
       {
-        v14 = *v13;
-        KiInitializeProcessor(*v13);
+        v11 = *v10;
+        KiInitializeProcessor(*v10);
         if ( KeThreadDpcEnable )
         {
-          if ( (int)KiStartDpcThread(v14) < 0 )
+          if ( (int)KiStartDpcThread(v11) < 0 )
           {
             break;
           }
         }
-        ++v12;
-        ++v13;
-        if ( v12 >= ActiveProcessorCount )
+        ++v9;
+        ++v10;
+        if ( v9 >= ActiveProcessorCount )
         {
           goto LABEL_27;
         }
@@ -281,7 +271,7 @@ char __fastcall KeInitSystem(__int64 a1, __int64 MsrIa32TsxCtrl)
     {
 LABEL_27:
       if ( KiComputeNumaCosts()
-        && (int)KiComputeDispatchInterruptCost(v16, v15) >= 0
+        && (int)KiComputeDispatchInterruptCost() >= 0
         && (int)KiInitializeDpcRuntimeHistoryHashTables() >= 0 )
       {
         if ( (_BYTE)KiKernelCetEnabled )
@@ -291,50 +281,50 @@ LABEL_27:
         }
         SymCryptInitEnvWindowsKernelmodeWin8_1nLater(6619136);
         KiIntSteerInit(1);
-        KiInitSupervisorStateExtensionHost(v18, v17);
+        KiInitSupervisorStateExtensionHost(v13, v12);
         if ( KiInitMachineDependent() )
         {
-          v19 = *(unsigned int *)(KiProcessorBlock[0] + 68);
-          v20 = v19 * (unsigned __int64)KeMaximumIncrement / 0xA;
-          KiShortExecutionCycles = v20 / 0xF0;
-          KiCyclesPerClockQuantum = v20 / 3;
-          KiDirectQuantumTarget = v20 / 3;
-          v21 = KiLongDpcRuntimeThreshold;
+          v14 = *(unsigned int *)(KiProcessorBlock[0] + 68);
+          v15 = v14 * (unsigned __int64)KeMaximumIncrement / 0xA;
+          KiShortExecutionCycles = v15 / 0xF0;
+          KiCyclesPerClockQuantum = v15 / 3;
+          KiDirectQuantumTarget = v15 / 3;
+          v16 = KiLongDpcRuntimeThreshold;
           KiLockQuantumTarget = 3 * KiCyclesPerClockQuantum;
-          _BitScanReverse64(&v20, 6000000 * v19);
-          KiFavoredCoreCycleTimeBits = v20;
+          _BitScanReverse64(&v15, 6000000 * v14);
+          KiFavoredCoreCycleTimeBits = v15;
           if ( (unsigned int)KiLongDpcRuntimeThreshold < 0x32 )
           {
-            v21 = 50;
+            v16 = 50;
             KiLongDpcRuntimeThreshold = 50;
           }
           if ( (unsigned int)KiLongDpcQueueThreshold < 2 )
           {
             KiLongDpcQueueThreshold = 2;
           }
-          v22 = *(unsigned int *)(KiProcessorBlock[0] + 68);
-          KiLongDpcRuntimeThresholdCycles = v21 * *(_DWORD *)(KiProcessorBlock[0] + 68);
-          qword_140D1D368 = v22 * (unsigned int)dword_140D1D364;
+          v17 = *(unsigned int *)(KiProcessorBlock[0] + 68);
+          KiLongDpcRuntimeThresholdCycles = v16 * *(_DWORD *)(KiProcessorBlock[0] + 68);
+          qword_140D1D368 = v17 * (unsigned int)dword_140D1D364;
           qword_140D1D378 = *(unsigned int *)(KiProcessorBlock[0] + 68)
                           * (unsigned __int64)(unsigned int)dword_140D1D370;
           if ( KdpBootedNodebug )
           {
-            v23 = KiWaitNever;
-            v24 = (__int64 *)&KdDebuggerDataBlock;
+            v18 = KiWaitNever;
+            v19 = (__int64 *)&KdDebuggerDataBlock;
             KdpDataBlockEncoded = 1;
-            v25 = 116;
+            v20 = 116;
             do
             {
-              *v24 = v23 ^ __ROR8__((unsigned __int64)&KdpDataBlockEncoded ^ _byteswap_uint64(KiWaitAlways ^ *v24), v23);
-              ++v24;
-              --v25;
+              *v19 = v18 ^ __ROR8__((unsigned __int64)&KdpDataBlockEncoded ^ _byteswap_uint64(KiWaitAlways ^ *v19), v18);
+              ++v19;
+              --v20;
             }
-            while ( v25 );
+            while ( v20 );
           }
-          v26 = KeExpandKernelStackAndCalloutInternal((void (*)(void))KiVerifyScopesExecute, 0LL, 0xC000uLL, 2, 0LL);
-          if ( v26 < 0 )
+          v21 = KeExpandKernelStackAndCalloutInternal((void (*)(void))KiVerifyScopesExecute, 0LL, 0xC000uLL, 2, 0LL);
+          if ( v21 < 0 )
           {
-            KeBugCheckEx(0x32u, v26, 0x5356694BuLL, 0LL, 0LL);
+            KeBugCheckEx(0x32u, v21, 0x5356694BuLL, 0LL, 0LL);
           }
           KiInitializeIdealProcessorRebalancer();
           LODWORD(KiPristineTriageDumpSize) = 268288;
@@ -349,30 +339,20 @@ LABEL_27:
     }
     return 0;
   }
-  v2 = KeGetCurrentPrcb();
-  if ( (KeFeatureBits2 & 0x8000) != 0 )
+  v1 = KeGetCurrentPrcb();
+  if ( (KeFeatureBits2 & 0x8000) != 0 && KiDisableTsx && (v1->MsrIa32TsxCtrl & 3) != 3 )
   {
-    if ( KiDisableTsx )
-    {
-      MsrIa32TsxCtrl = v2->MsrIa32TsxCtrl;
-      if ( (MsrIa32TsxCtrl & 3) != 3 )
-      {
-        v3 = MsrIa32TsxCtrl | 3;
-        a1 = 290LL;
-        v2->MsrIa32TsxCtrl = v3;
-        v4 = v3;
-        MsrIa32TsxCtrl = HIDWORD(v3);
-        __writemsr(0x122u, __PAIR64__(MsrIa32TsxCtrl, v4));
-      }
-    }
+    v2 = v1->MsrIa32TsxCtrl | 3;
+    v1->MsrIa32TsxCtrl = v2;
+    __writemsr(0x122u, v2);
   }
-  KiTsxSupported = KiDetectTsx(a1, MsrIa32TsxCtrl);
-  KeInitializeSchedulerAssist(v5);
-  KeInitializeCatRegisters(v6);
-  v8 = KeInitializeTimerTable(v7);
-  if ( v8 < 0 )
+  KiTsxSupported = KiDetectTsx();
+  KeInitializeSchedulerAssist(v3);
+  KeInitializeCatRegisters();
+  v5 = KeInitializeTimerTable(v4);
+  if ( v5 < 0 )
   {
-    KeBugCheckEx(0x31u, v8, 1uLL, 0LL, 0LL);
+    KeBugCheckEx(0x31u, v5, 1uLL, 0LL, 0LL);
   }
   return 1;
 }

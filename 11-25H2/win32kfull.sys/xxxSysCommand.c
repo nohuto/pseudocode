@@ -68,7 +68,7 @@ void __fastcall xxxSysCommand(struct tagWND *a1, int a2, __int64 a3)
   int v28; // edx
   char v29; // al
   __int64 v30; // r8
-  __int64 v31; // rdx
+  int v31; // edx
   struct tagWND *v32; // rcx
   struct tagTHREADINFO **v33; // rax
   __int64 v34; // rbx
@@ -265,7 +265,7 @@ LABEL_88:
           case 0xF100u:
             v49 = AreUserModeMenusEnabled();
             v30 = v7;
-            v31 = 61696LL;
+            v31 = 61696;
             v32 = a1;
             if ( !v49 )
             {

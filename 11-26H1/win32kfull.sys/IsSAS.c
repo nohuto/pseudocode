@@ -10,41 +10,39 @@
  *     <none>
  */
 
-bool __fastcall IsSAS(unsigned __int8 a1, unsigned int *a2, __int64 a3)
+bool __fastcall IsSAS(__int64 a1, unsigned int *a2)
 {
-  unsigned int v3; // esi
-  int v4; // ebp
+  unsigned int v2; // esi
+  int v3; // ebp
   __int64 i; // rdi
-  int v7; // edx
-  char v8; // cl
-  __int64 v9; // r8
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   bool result; // al
-  int v11; // ebx
-  int v12; // edx
-  char v13; // cl
-  __int64 v14; // r8
-  unsigned int v15; // ecx
+  int v9; // ebx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  unsigned int v12; // ecx
 
-  v3 = 0;
-  v4 = a1;
+  v2 = 0;
+  v3 = (unsigned __int8)a1;
   for ( i = 0LL; ; i += 8LL )
   {
-    if ( v3 >= 2 || !*(_DWORD *)(W32GetUserSessionState(a1, (_DWORD)a2, a3) + i + 15028) )
+    if ( v2 >= 2 || !*(_DWORD *)(W32GetUserSessionState(a1, a2) + i + 15028) )
     {
       return 0;
     }
-    if ( v4 == *(_DWORD *)(W32GetUserSessionState(v8, v7, v9) + i + 15028) )
+    if ( v3 == *(_DWORD *)(W32GetUserSessionState(v7, v6) + i + 15028) )
     {
-      v11 = *(_DWORD *)(W32GetUserSessionState(a1, (_DWORD)a2, a3) + 15020);
-      if ( v11 == *(_DWORD *)(W32GetUserSessionState(v13, v12, v14) + i + 15024) )
+      v9 = *(_DWORD *)(W32GetUserSessionState(a1, a2) + 15020);
+      if ( v9 == *(_DWORD *)(W32GetUserSessionState(v11, v10) + i + 15024) )
       {
         break;
       }
     }
-    ++v3;
+    ++v2;
   }
-  v15 = *(_DWORD *)(W32GetUserSessionState(a1, (_DWORD)a2, a3) + 15020);
+  v12 = *(_DWORD *)(W32GetUserSessionState(a1, a2) + 15020);
   result = 1;
-  *a2 = v15;
+  *a2 = v12;
   return result;
 }

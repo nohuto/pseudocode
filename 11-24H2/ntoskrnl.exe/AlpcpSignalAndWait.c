@@ -252,7 +252,7 @@ LABEL_25:
     }
   }
 LABEL_26:
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   v26 = KeWaitForSingleObject(a2, a3, v6, v10, Timeout);
   v27 = KeGetCurrentThread();
   v28 = v26;

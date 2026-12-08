@@ -37,7 +37,7 @@ __int64 __fastcall SeQueryUserSidToken(__int64 a1, void *a2, unsigned int a3, un
     v9 = 0;
   }
   ExReleaseResourceLite(*(PERESOURCE *)(a1 + 48));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   result = v9;
   if ( a4 )
   {

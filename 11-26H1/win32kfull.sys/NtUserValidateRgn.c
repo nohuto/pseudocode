@@ -26,7 +26,7 @@ LOGICAL NtUserValidateRgn(HWND hwnd, HRGN hrgn)
   if ( v5 )
   {
     Win32HM_LockIntoThread<0>(v4, v5, BugCheckParameter3);
-    v8 = xxxRedrawWindow(v9, 0LL, (__int64)hrgn, 8LL);
+    v8 = xxxRedrawWindow(v9, 0LL, (__int64)hrgn, 8);
     Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v11);
   }
   UserSessionSwitchLeaveCrit(v7, v6);

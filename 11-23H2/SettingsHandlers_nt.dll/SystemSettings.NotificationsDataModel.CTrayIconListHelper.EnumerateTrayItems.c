@@ -12,63 +12,61 @@
 
 // Hidden C++ exception states: #wind=2
 __int64 __fastcall SystemSettings::NotificationsDataModel::CTrayIconListHelper::EnumerateTrayItems(
-        SystemSettings::NotificationsDataModel::CTrayIconListHelper *this,
-        __int64 a2,
-        __int64 a3)
+        SystemSettings::NotificationsDataModel::CTrayIconListHelper *this)
 {
   int TrayItems; // eax
-  unsigned int v5; // ebx
-  unsigned int v7; // edi
-  _QWORD *v8; // rsi
-  int v9; // eax
-  __int64 v10; // rbx
+  unsigned int v3; // ebx
+  unsigned int v5; // edi
+  _QWORD *v6; // rsi
+  int v7; // eax
+  __int64 v8; // rbx
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  _QWORD *v12; // [rsp+48h] [rbp+10h] BYREF
-  __int64 v13; // [rsp+50h] [rbp+18h] BYREF
-  __int64 *v14; // [rsp+58h] [rbp+20h] BYREF
+  _QWORD *v10; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v11; // [rsp+50h] [rbp+18h] BYREF
+  __int64 *v12; // [rsp+58h] [rbp+20h] BYREF
 
-  TrayItems = SystemSettings::NotificationsDataModel::CTraySettingsSingleton::GetTrayItems((__int64)this, &v12, a3);
-  v5 = TrayItems;
+  TrayItems = SystemSettings::NotificationsDataModel::CTraySettingsSingleton::GetTrayItems((__int64)this, &v10);
+  v3 = TrayItems;
   if ( TrayItems >= 0 )
   {
-    v7 = 0;
-    v8 = v12;
+    v5 = 0;
+    v6 = v10;
     while ( 1 )
     {
-      if ( (unsigned __int64)v7 >= v8[1] )
+      if ( (unsigned __int64)v5 >= v6[1] )
       {
         return 0LL;
       }
-      v12 = 0LL;
-      v9 = CTSimpleFixedArray<Microsoft::WRL::ComPtr<SystemSettings::NotificationsDataModel::CTrayAppInfo>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<SystemSettings::NotificationsDataModel::CTrayAppInfo>>>::GetAt(
-             v8,
-             v7,
-             (__int64 *)&v12);
-      v5 = v9;
-      if ( v9 < 0 )
+      v10 = 0LL;
+      v7 = CTSimpleFixedArray<Microsoft::WRL::ComPtr<SystemSettings::NotificationsDataModel::CTrayAppInfo>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<SystemSettings::NotificationsDataModel::CTrayAppInfo>>>::GetAt(
+             v6,
+             v5,
+             (__int64 *)&v10);
+      v3 = v7;
+      if ( v7 < 0 )
       {
         break;
       }
-      v10 = (__int64)v12;
-      v13 = (__int64)v12;
-      v14 = &v13;
+      v8 = (__int64)v10;
+      v11 = (__int64)v10;
+      v12 = &v11;
       SystemSettings::DataModel::CSingletonHelper<SystemSettings::NotificationsDataModel::CTrayAppInfo *>::_Notify<_lambda_83f83facc6e0463a9250c7dcddf5a864_>(
         (__int64)this,
-        &v14);
-      if ( v10 )
+        &v12);
+      if ( v8 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
       }
-      ++v7;
+      ++v5;
     }
     wil::details::in1diag3::Return_Hr(
       retaddr,
       467LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\notifications\\taskbar.cpp",
-      (const char *)(unsigned int)v9);
-    if ( v12 )
+      (const char *)(unsigned int)v7);
+    if ( v10 )
     {
-      (*(void (__fastcall **)(_QWORD *))(*v12 + 16LL))(v12);
+      (*(void (__fastcall **)(_QWORD *))(*v10 + 16LL))(v10);
     }
   }
   else
@@ -79,5 +77,5 @@ __int64 __fastcall SystemSettings::NotificationsDataModel::CTrayIconListHelper::
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\notifications\\taskbar.cpp",
       (const char *)(unsigned int)TrayItems);
   }
-  return v5;
+  return v3;
 }

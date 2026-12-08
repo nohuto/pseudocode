@@ -38,9 +38,8 @@ void __fastcall DragTrayShellHostHandler::Initialize(DragTrayShellHostHandler *t
   volatile signed __int32 **v10; // rax
   _QWORD *CorrelationVector; // rbx
   _QWORD *v12; // rbx
-  __int64 v13; // rdx
-  __int64 v14; // [rsp+30h] [rbp-50h] BYREF
-  _OWORD v15[2]; // [rsp+38h] [rbp-48h] BYREF
+  __int64 v13; // [rsp+30h] [rbp-50h] BYREF
+  _OWORD v14[2]; // [rsp+38h] [rbp-48h] BYREF
   _FILETIME SystemTimeAsFileTime; // [rsp+58h] [rbp-28h] BYREF
 
   if ( a2 )
@@ -55,9 +54,9 @@ void __fastcall DragTrayShellHostHandler::Initialize(DragTrayShellHostHandler *t
       *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::ensure_data((volatile signed __int32 **)this + 12)
       + 41) = 3;
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_DTS_Test>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DTS_Test>::GetImpl'::`2'::impl);
-      v14 = -2147483647LL;
+      v13 = -2147483647LL;
       wil::reg::reg_view_details::reg_view_t<wil::err_exception_policy>::try_get_value<unsigned int>(
-        (__int64)&v14,
+        (__int64)&v13,
         (__int64)&SystemTimeAsFileTime,
         (__int64)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CDP",
         L"DragTrayEnabled",
@@ -87,14 +86,14 @@ void __fastcall DragTrayShellHostHandler::Initialize(DragTrayShellHostHandler *t
       wil::com_ptr_t<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>,wil::err_returncode_policy>::reset((volatile signed __int32 **)this + 12);
     }
     v10 = tip2::tip_test<tip2::details::merged_data<_tip_DragTrayShellHostHandlerTest,_tip_DragTrayShellHostHandlerTest>>::ensure_data((volatile signed __int32 **)this + 12);
-    tip2::details::shared_data<0,0,0>::start((__int64)(*v10 + 2), v15);
+    tip2::details::shared_data<0,0,0>::start((__int64)(*v10 + 2), v14);
     if ( (!wil::details::FeatureImpl<__WilFeatureTraits_Feature_DTS_Test>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DTS_Test>::GetImpl'::`2'::impl)
        || *((_BYTE *)this + 89))
       && *((_WORD *)this + 10) == 1 )
     {
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_DTMFFABF_Test>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_DTMFFABF_Test>::GetImpl'::`2'::impl) )
       {
-        CorrelationVector = GenerateCorrelationVector(v15);
+        CorrelationVector = GenerateCorrelationVector(v14);
         if ( (_QWORD *)((char *)this + 104) != CorrelationVector )
         {
           std::string::_Tidy_deallocate((__int64)this + 104);
@@ -104,25 +103,23 @@ void __fastcall DragTrayShellHostHandler::Initialize(DragTrayShellHostHandler *t
           CorrelationVector[3] = 15LL;
           *(_BYTE *)CorrelationVector = 0;
         }
-        std::string::_Tidy_deallocate((__int64)v15);
+        std::string::_Tidy_deallocate((__int64)v14);
         SystemTimeAsFileTime = 0LL;
         WINRT_IMPL_GetSystemTimePreciseAsFileTime(&SystemTimeAsFileTime);
         *((_FILETIME *)this + 17) = SystemTimeAsFileTime;
       }
       v12 = operator new(0x280uLL);
-      v14 = (__int64)(v12 + 14);
+      v13 = (__int64)(v12 + 14);
       v12[77] = this;
       v12[78] = a2;
       v12[14] = DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1;
       *((_DWORD *)v12 + 30) = 65538;
       memset_0(v12, 0, 0x70uLL);
-      std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type::promise_type(
-        (__int64)v12,
-        v13);
+      std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type::promise_type((__int64)v12);
       SystemTimeAsFileTime = (_FILETIME)(v12 + 2);
       Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalAddRef((__int64 *)&SystemTimeAsFileTime);
-      *(_QWORD *)&v15[0] = 0LL;
-      winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)v15);
+      *(_QWORD *)&v14[0] = 0LL;
+      winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)v14);
       *((_BYTE *)v12 + 608) = 0;
       DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1((__int64)(v12 + 14));
       winrt::Windows::Foundation::IUnknown::operator=((__int64 *)this + 3, (__int64 *)&SystemTimeAsFileTime);

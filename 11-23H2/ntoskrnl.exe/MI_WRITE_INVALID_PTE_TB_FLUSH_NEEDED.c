@@ -70,7 +70,7 @@ LABEL_26:
     *a1 = a2;
     if ( v10 )
     {
-      MiWritePteShadow((__int64)a1, a2);
+      MiWritePteShadow((__int64)a1);
     }
     return 1LL;
   }

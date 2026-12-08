@@ -23,8 +23,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Udwm::Tr
   {
     winrt::vector_base<winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>,winrt::Udwm::Transitions::UserResizeVisual>::RemoveAt(
       v3,
-      a2,
-      40LL);
+      a2);
     result = 0LL;
   }
   catch ( ... )

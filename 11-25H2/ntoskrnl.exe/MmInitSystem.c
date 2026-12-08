@@ -14,33 +14,33 @@
  *     MiInitSystem
  */
 
-void __fastcall MmInitSystem(__int64 a1, _RTL_RB_TREE *a2, __int64 a3)
+void __fastcall MmInitSystem(int a1, _RTL_RB_TREE *a2)
 {
-  int v4; // r9d
-  unsigned __int8 v5; // r8
-  unsigned __int8 v6; // al
-  int v7; // ecx
-  signed __int64 v8; // rax
-  __int64 v9; // rtt
-  signed __int64 v10; // r8
+  int v3; // r9d
+  unsigned __int8 v4; // r8
+  unsigned __int8 v5; // al
+  int v6; // ecx
+  signed __int64 v7; // rax
+  __int64 v8; // rtt
+  signed __int64 v9; // r8
 
-  v4 = a1;
+  v3 = a1;
   if ( !dword_140E2DDB8 )
   {
-    v5 = KeSupportedPhysicalAddressBits(a1, (__int64)a2, a3, (unsigned int)a1);
-    if ( v5 > 0x34u )
+    v4 = KeSupportedPhysicalAddressBits();
+    if ( v4 > 0x34u )
     {
-      v5 = 52;
+      v4 = 52;
     }
-    dword_140E2DDB8 = v5;
-    v6 = v5 - 12;
-    if ( (unsigned __int8)(v5 - 12) > 0x26u )
+    dword_140E2DDB8 = v4;
+    v5 = v4 - 12;
+    if ( (unsigned __int8)(v4 - 12) > 0x26u )
     {
-      v6 = 38;
+      v5 = 38;
     }
-    dword_140E2DDBC = v6;
+    dword_140E2DDBC = v5;
   }
-  switch ( v4 )
+  switch ( v3 )
   {
     case -1:
       stru_140EF5060.SizeOfBitMap = 2048;
@@ -55,9 +55,9 @@ void __fastcall MmInitSystem(__int64 a1, _RTL_RB_TREE *a2, __int64 a3)
       return;
     case 0:
       MiInitNucleus(a2);
-      v7 = 0;
+      v6 = 0;
 LABEL_19:
-      MiInitSystem(v7, (__int64)a2);
+      MiInitSystem(v6, (__int64)a2);
       return;
     case 1:
       MiComputeNumaCosts();
@@ -67,18 +67,18 @@ LABEL_19:
       byte_140E37794 = 1;
       return;
     case 2:
-      v9 = MiFlags;
-      v8 = _InterlockedCompareExchange64(&MiFlags, MiFlags & 0xFFFFFFFFFFFFFFCFuLL | 0x20, MiFlags);
-      if ( v9 != v8 )
+      v8 = MiFlags;
+      v7 = _InterlockedCompareExchange64(&MiFlags, MiFlags & 0xFFFFFFFFFFFFFFCFuLL | 0x20, MiFlags);
+      if ( v8 != v7 )
       {
         do
         {
-          v10 = v8;
-          v8 = _InterlockedCompareExchange64(&MiFlags, v8 & 0xFFFFFFFFFFFFFFCFuLL | 0x20, v8);
+          v9 = v7;
+          v7 = _InterlockedCompareExchange64(&MiFlags, v7 & 0xFFFFFFFFFFFFFFCFuLL | 0x20, v7);
         }
-        while ( v8 != v10 );
+        while ( v7 != v9 );
       }
-      v7 = 2;
+      v6 = 2;
       goto LABEL_19;
   }
 }

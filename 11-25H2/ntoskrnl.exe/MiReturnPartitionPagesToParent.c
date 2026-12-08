@@ -47,7 +47,7 @@ __int64 __fastcall MiReturnPartitionPagesToParent(ULONG_PTR BugCheckParameter2)
   v17[1] = (unsigned __int16 *)BugCheckParameter2;
   MiLockDynamicMemoryExclusive(BugCheckParameter2, (__int64)CurrentThread);
   v4 = (unsigned __int64 *)(**(_QWORD **)(*(_QWORD *)(BugCheckParameter2 + 184) + 72LL) + 192LL);
-  v5 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)v4, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

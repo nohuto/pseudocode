@@ -51,7 +51,7 @@ __int64 __fastcall MmPrefetchForCacheManager(
     {
       --CurrentThread->SpecialApcDisable;
     }
-    if ( (int)MiPfPutPagesInTransition((__int64)P, 0LL, 1LL, -1, 0LL) >= 0 && *((PVOID *)P + 15) != (char *)P + 120 )
+    if ( (int)MiPfPutPagesInTransition((__int64)P, 0LL, 1, -1, 0LL) >= 0 && *((PVOID *)P + 15) != (char *)P + 120 )
     {
       if ( CcAccessLog )
       {

@@ -13,19 +13,19 @@
  *     IsPointerInputClientMessage
  */
 
-void __fastcall FreeQEntry(struct tagQMSG *a1)
+void __fastcall FreeQEntry(struct tagQMSG *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  unsigned int v3; // ecx
+  unsigned int v4; // ecx
 
   if ( (*((_DWORD *)a1 + 25) & 8) != 0 && !*((_DWORD *)a1 + 24) )
   {
-    v3 = *((_DWORD *)a1 + 6);
-    if ( v3 - 577 <= 3 || IsPointerInputClientMessage(v3) )
+    v4 = *((_DWORD *)a1 + 6);
+    if ( v4 - 577 <= 3 || IsPointerInputClientMessage(v4) )
     {
-      FreePointerMessageParams((__int64)a1);
+      FreePointerMessageParams((__int64)a1, a2);
     }
   }
-  UserSessionState = W32GetUserSessionState();
+  UserSessionState = W32GetUserSessionState(a1, a2);
   Win32FreeToPagedLookasideList(*(_QWORD *)(UserSessionState + 17928), (__int64)a1);
 }

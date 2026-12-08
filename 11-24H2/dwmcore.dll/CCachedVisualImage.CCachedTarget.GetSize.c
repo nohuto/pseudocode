@@ -26,7 +26,7 @@ struct D2D_SIZE_U __fastcall CCachedVisualImage::CCachedTarget::GetSize(
     return (struct D2D_SIZE_U)a2;
   }
   v5 = v3 + 4;
-  if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v3 + 4, 0LL) )
+  if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v3 + 4) )
   {
     v6 = *v5;
     v7 = *(struct D2D_SIZE_U (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)*v5 + 88LL);

@@ -38,12 +38,12 @@
  *     ?FindIAMThread@@YAPEAUtagIAM_THREAD@@QEBUtagTHREADINFO@@@Z
  */
 
-bool __fastcall IAMThreadAccessGranted(const struct tagTHREADINFO *a1, __int64 a2, __int64 a3, __int64 a4)
+bool __fastcall IAMThreadAccessGranted(const struct tagTHREADINFO *a1, __int64 a2)
 {
   struct tagIAM_THREAD *IAMThread; // rdx
   bool result; // al
 
-  IAMThread = FindIAMThread(a1, a2, a3, a4);
+  IAMThread = FindIAMThread(a1, a2);
   result = 0;
   if ( IAMThread )
   {

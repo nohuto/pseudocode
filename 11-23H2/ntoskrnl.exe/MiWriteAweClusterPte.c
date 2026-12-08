@@ -21,7 +21,7 @@ void __fastcall MiWriteAweClusterPte(__int64 a1, __int64 *a2, __int64 a3, int a4
       }
       else if ( (unsigned int)(a4 - 2) <= 1 )
       {
-        MiRewritePteWithLockBit(a1, (unsigned __int64)a2, a3);
+        MiRewritePteWithLockBit(a1, a2, a3);
       }
       else
       {

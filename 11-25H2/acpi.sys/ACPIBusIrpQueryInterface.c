@@ -35,21 +35,20 @@ __int64 __fastcall ACPIBusIrpQueryInterface(_NAMED_PIPE_CREATE_PARAMETERS *BugCh
   int v12; // eax
   __int64 v13; // rax
   _DEVICE_OBJECT *v14; // rcx
-  __int64 v16; // r8
-  unsigned int v17; // ebx
-  _QWORD *v18; // rdi
-  bool v19; // cc
-  unsigned int v20; // ebx
+  unsigned int v16; // ebx
+  _QWORD *v17; // rdi
+  bool v18; // cc
+  unsigned int v19; // ebx
   __int128 Src; // [rsp+20h] [rbp-60h] BYREF
-  char (*v22)(__int64); // [rsp+30h] [rbp-50h]
-  char (*v23)(__int64); // [rsp+38h] [rbp-48h]
-  __int64 (__fastcall *v24)(); // [rsp+40h] [rbp-40h]
-  __int64 (__fastcall *v25)(); // [rsp+48h] [rbp-38h]
-  __int64 (__fastcall *v26)(__int64, unsigned int *); // [rsp+50h] [rbp-30h]
-  __int64 (__fastcall *v27)(__int64, unsigned int *); // [rsp+58h] [rbp-28h]
-  __int64 (__fastcall *v28)(); // [rsp+60h] [rbp-20h]
-  __int64 (__fastcall *v29)(); // [rsp+68h] [rbp-18h]
-  __int64 (__fastcall *v30)(); // [rsp+70h] [rbp-10h]
+  char (*v21)(); // [rsp+30h] [rbp-50h]
+  char (*v22)(); // [rsp+38h] [rbp-48h]
+  __int64 (__fastcall *v23)(); // [rsp+40h] [rbp-40h]
+  __int64 (__fastcall *v24)(); // [rsp+48h] [rbp-38h]
+  __int64 (__fastcall *v25)(__int64, unsigned int *); // [rsp+50h] [rbp-30h]
+  __int64 (__fastcall *v26)(__int64, unsigned int *); // [rsp+58h] [rbp-28h]
+  __int64 (__fastcall *v27)(); // [rsp+60h] [rbp-20h]
+  __int64 (__fastcall *v28)(); // [rsp+68h] [rbp-18h]
+  __int64 (__fastcall *v29)(); // [rsp+70h] [rbp-10h]
 
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   Status = -1073741637;
@@ -66,16 +65,16 @@ __int64 __fastcall ACPIBusIrpQueryInterface(_NAMED_PIPE_CREATE_PARAMETERS *BugCh
       Size = CurrentStackLocation->Parameters.QueryInterface.Size;
     }
     QuadPart = (_QWORD *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
-    v23 = AcpiInterfaceDereference;
     v22 = AcpiInterfaceDereference;
+    v21 = AcpiInterfaceDereference;
     Src = ACPIInterfaceTable;
-    v24 = (__int64 (__fastcall *)())&ACPIVectorConnect;
-    v25 = (__int64 (__fastcall *)())ACPIVectorDisconnect;
-    v26 = ACPIVectorEnable;
-    v27 = ACPIVectorDisable;
-    v28 = ACPIVectorClear;
-    v29 = ACPIRegisterForDeviceNotifications;
-    v30 = ACPIUnregisterForDeviceNotifications;
+    v23 = (__int64 (__fastcall *)())&ACPIVectorConnect;
+    v24 = (__int64 (__fastcall *)())ACPIVectorDisconnect;
+    v25 = ACPIVectorEnable;
+    v26 = ACPIVectorDisable;
+    v27 = ACPIVectorClear;
+    v28 = ACPIRegisterForDeviceNotifications;
+    v29 = ACPIUnregisterForDeviceNotifications;
     memmove(QuadPart, &Src, Size);
     if ( Size > 0x10 )
     {
@@ -87,24 +86,24 @@ __int64 __fastcall ACPIBusIrpQueryInterface(_NAMED_PIPE_CREATE_PARAMETERS *BugCh
     if ( SecurityContext == &GUID_ACPI_INTERFACE_STANDARD2
       || RtlCompareMemory(SecurityContext, &GUID_ACPI_INTERFACE_STANDARD2, 0x10uLL) == 16 )
     {
-      v20 = 88;
+      v19 = 88;
       if ( CurrentStackLocation->Parameters.QueryInterface.Size <= 0x58u )
       {
-        v20 = CurrentStackLocation->Parameters.QueryInterface.Size;
+        v19 = CurrentStackLocation->Parameters.QueryInterface.Size;
       }
-      v18 = (_QWORD *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
-      v23 = AcpiInterfaceDereference;
+      v17 = (_QWORD *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
       v22 = AcpiInterfaceDereference;
+      v21 = AcpiInterfaceDereference;
       Src = ACPIInterfaceTable;
-      v24 = (__int64 (__fastcall *)())ACPIVectorConnect2;
-      v25 = (__int64 (__fastcall *)())&ACPIVectorDisconnect2;
-      v26 = (__int64 (__fastcall *)(__int64, unsigned int *))ACPIVectorEnable2;
-      v27 = (__int64 (__fastcall *)(__int64, unsigned int *))ACPIVectorDisable2;
-      v28 = ACPIVectorClear2;
-      v29 = ACPIRegisterForDeviceNotifications2;
-      v30 = ACPIUnregisterForDeviceNotifications2;
-      memmove(v18, &Src, v20);
-      v19 = v20 <= 0x10;
+      v23 = (__int64 (__fastcall *)())ACPIVectorConnect2;
+      v24 = (__int64 (__fastcall *)())&ACPIVectorDisconnect2;
+      v25 = (__int64 (__fastcall *)(__int64, unsigned int *))ACPIVectorEnable2;
+      v26 = (__int64 (__fastcall *)(__int64, unsigned int *))ACPIVectorDisable2;
+      v27 = ACPIVectorClear2;
+      v28 = ACPIRegisterForDeviceNotifications2;
+      v29 = ACPIUnregisterForDeviceNotifications2;
+      memmove(v17, &Src, v19);
+      v18 = v19 <= 0x10;
     }
     else
     {
@@ -217,13 +216,13 @@ LABEL_36:
           if ( SecurityContext == &GUID_DEVICE_RESET_INTERFACE_STANDARD
             || RtlCompareMemory(SecurityContext, &GUID_DEVICE_RESET_INTERFACE_STANDARD, 0x10uLL) == 16 )
           {
-            v12 = AcpiDeviceResetInterface((__int64)BugCheckParameter3, (__int64)Irp, 0LL, 0LL);
+            v12 = AcpiDeviceResetInterface((__int64)BugCheckParameter3, (__int64)Irp);
             goto LABEL_35;
           }
           if ( SecurityContext == &GUID_REENUMERATE_SELF_INTERFACE_STANDARD
             || RtlCompareMemory(SecurityContext, &GUID_REENUMERATE_SELF_INTERFACE_STANDARD, 0x10uLL) == 16 )
           {
-            v12 = ACPIBusReenumerateSelfInterface(v9, (__int64)CurrentStackLocation, v16);
+            v12 = ACPIBusReenumerateSelfInterface(v9, (__int64)CurrentStackLocation);
             goto LABEL_35;
           }
           if ( SecurityContext == &GUID_IOMMU_BUS_INTERFACE
@@ -248,26 +247,26 @@ LABEL_41:
         Status = Irp->IoStatus.Status;
         goto LABEL_42;
       }
-      v17 = 72;
+      v16 = 72;
       if ( CurrentStackLocation->Parameters.QueryInterface.Size <= 0x48u )
       {
-        v17 = CurrentStackLocation->Parameters.QueryInterface.Size;
+        v16 = CurrentStackLocation->Parameters.QueryInterface.Size;
       }
-      v18 = (_QWORD *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
+      v17 = (_QWORD *)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart;
+      v21 = AcpiInterfaceDereference;
       v22 = AcpiInterfaceDereference;
-      v23 = AcpiInterfaceDereference;
       Src = D3Interface;
-      v24 = AcpiSetD3ColdSupport;
-      v25 = AcpiGetIdleWakeInfo;
-      v26 = (__int64 (__fastcall *)(__int64, unsigned int *))AcpiGetD3ColdCapability;
-      v27 = (__int64 (__fastcall *)(__int64, unsigned int *))AcpiGetBusDriverD3ColdSupport;
-      v28 = AcpiGetLastTransitionStatus;
-      memmove(v18, &Src, v17);
-      v19 = v17 <= 0x10;
+      v23 = AcpiSetD3ColdSupport;
+      v24 = AcpiGetIdleWakeInfo;
+      v25 = (__int64 (__fastcall *)(__int64, unsigned int *))AcpiGetD3ColdCapability;
+      v26 = (__int64 (__fastcall *)(__int64, unsigned int *))AcpiGetBusDriverD3ColdSupport;
+      v27 = AcpiGetLastTransitionStatus;
+      memmove(v17, &Src, v16);
+      v18 = v16 <= 0x10;
     }
-    if ( !v19 )
+    if ( !v18 )
     {
-      v18[1] = v9;
+      v17[1] = v9;
     }
   }
   Status = 0;

@@ -25,19 +25,18 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::HandleDefaultDeviceChanges(C
   __int64 v6; // rbx
   int (__fastcall *v7)(__int64, __int64 *); // rdi
   __int64 v8; // rax
-  __int64 v9; // r8
-  _QWORD *v10; // rcx
-  unsigned __int16 v11; // dx
-  __int64 v13; // [rsp+60h] [rbp+30h] BYREF
-  __int64 v14; // [rsp+68h] [rbp+38h] BYREF
-  __int64 v15; // [rsp+70h] [rbp+40h] BYREF
-  __int64 v16; // [rsp+78h] [rbp+48h] BYREF
+  _QWORD *v9; // rcx
+  unsigned __int16 v10; // dx
+  __int64 v12; // [rsp+60h] [rbp+30h] BYREF
+  __int64 v13; // [rsp+68h] [rbp+38h] BYREF
+  __int64 v14; // [rsp+70h] [rbp+40h] BYREF
+  __int64 v15; // [rsp+78h] [rbp+48h] BYREF
 
   v2 = 0;
-  v16 = 0LL;
   v15 = 0LL;
   v14 = 0LL;
   v13 = 0LL;
+  v12 = 0LL;
   if ( *((_QWORD *)this + 9) )
   {
     goto LABEL_24;
@@ -46,21 +45,21 @@ __int64 __fastcall CMonitorManager::CaptureMonitor::HandleDefaultDeviceChanges(C
          *(_QWORD *)(*((_QWORD *)this + 25) + 64LL),
          1LL,
          0LL,
-         &v16) < 0 )
+         &v15) < 0 )
   {
     goto LABEL_21;
   }
-  v3 = v16;
-  v4 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v16 + 40LL);
+  v3 = v15;
+  v4 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v15 + 40LL);
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
-    (void **)&v14,
+    (void **)&v13,
     0LL);
-  if ( v4(v3, &v14) < 0 )
+  if ( v4(v3, &v13) < 0 )
   {
     goto LABEL_21;
   }
   v5 = std::wstring::c_str((__int64)this + 136);
-  if ( !(unsigned int)_o__wcsnicmp(v5, v14, *((_QWORD *)this + 19)) )
+  if ( !(unsigned int)_o__wcsnicmp(v5, v13, *((_QWORD *)this + 19)) )
   {
 LABEL_24:
     if ( *((_QWORD *)this + 13) )
@@ -71,28 +70,28 @@ LABEL_24:
            *(_QWORD *)(*((_QWORD *)this + 25) + 64LL),
            0LL,
            0LL,
-           &v15) < 0 )
+           &v14) < 0 )
     {
       goto LABEL_21;
     }
-    v6 = v15;
-    v7 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v15 + 40LL);
+    v6 = v14;
+    v7 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v14 + 40LL);
     wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
-      (void **)&v13,
+      (void **)&v12,
       0LL);
-    if ( v7(v6, &v13) < 0 )
+    if ( v7(v6, &v12) < 0 )
     {
       goto LABEL_21;
     }
     v8 = std::wstring::c_str((__int64)this + 168);
-    if ( !(unsigned int)_o__wcsnicmp(v8, v13, *((_QWORD *)this + 23)) )
+    if ( !(unsigned int)_o__wcsnicmp(v8, v12, *((_QWORD *)this + 23)) )
     {
       goto LABEL_21;
     }
   }
   CMonitor::Stop(*((CMonitor **)this + 26));
   CMonitorManager::CaptureMonitor::UninitializeSynchronously(this);
-  v2 = CMonitorManager::CaptureMonitor::Initialize((char *)this, 0LL, v9);
+  v2 = CMonitorManager::CaptureMonitor::Initialize((char *)this, 0LL);
   if ( v2 >= 0 )
   {
     if ( *((_BYTE *)this + 49) )
@@ -100,12 +99,12 @@ LABEL_24:
       v2 = CMonitor::Start(*((CMonitor **)this + 26));
       if ( v2 < 0 )
       {
-        v10 = WPP_GLOBAL_Control;
+        v9 = WPP_GLOBAL_Control;
         if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
           && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
           && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
         {
-          v11 = 65;
+          v10 = 65;
           goto LABEL_20;
         }
       }
@@ -113,20 +112,20 @@ LABEL_24:
   }
   else
   {
-    v10 = WPP_GLOBAL_Control;
+    v9 = WPP_GLOBAL_Control;
     if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
       && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
       && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
     {
-      v11 = 64;
+      v10 = 64;
 LABEL_20:
-      WPP_SF_d(v10[2], v11, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v2);
+      WPP_SF_d(v9[2], v10, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v2);
     }
   }
 LABEL_21:
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v12);
   wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v13);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v14);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v14);
   wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v15);
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v16);
   return (unsigned int)v2;
 }

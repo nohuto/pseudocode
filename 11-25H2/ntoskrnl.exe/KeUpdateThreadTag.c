@@ -189,7 +189,7 @@ __int64 __fastcall KeUpdateThreadTag(__int64 a1, int a2)
     {
       if ( (KiVelocityFlags & 0x20000000) != 0 )
       {
-        KeCheckAndApplyBamQosV1((__int64)CurrentPrcb, 0LL, a1);
+        KeCheckAndApplyBamQosV1((__int64)CurrentPrcb, 0LL);
       }
       else
       {

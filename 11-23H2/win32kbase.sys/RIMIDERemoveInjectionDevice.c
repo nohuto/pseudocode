@@ -97,7 +97,7 @@ void __fastcall RIMIDERemoveInjectionDevice(__int64 a1)
     }
     else
     {
-      rimDoRimDevChange(v3, (a1 + 72) & -(__int64)(a1 != 0), 3LL);
+      rimDoRimDevChange(v3, (a1 + 72) & -(__int64)(a1 != 0), 3);
       if ( *(_BYTE *)(v3 + 81) )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control

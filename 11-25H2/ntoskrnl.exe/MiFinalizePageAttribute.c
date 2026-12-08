@@ -20,20 +20,18 @@
  *     MiChangePageAttribute
  */
 
-void __fastcall MiFinalizePageAttribute(unsigned __int64 a1, int a2, __int64 a3)
+void __fastcall MiFinalizePageAttribute(unsigned __int64 a1, int a2, char a3)
 {
-  char v3; // di
   signed __int64 v5; // rdx
   signed __int64 v6; // r8
   signed __int64 v7; // rcx
 
-  v3 = a3;
   if ( (unsigned __int8)BYTE2(*(_DWORD *)(a1 + 32)) >> 6 != a2 )
   {
-    MiChangePageAttribute(a1, a2, a3);
+    MiChangePageAttribute(a1, a2);
   }
   v5 = *(_QWORD *)(a1 + 24);
-  if ( (v3 & 1) != 0 )
+  if ( (a3 & 1) != 0 )
   {
     *(_QWORD *)(a1 + 24) = v5 & 0xC7FFFFFFFFFFFFFFuLL;
   }

@@ -6,19 +6,21 @@
  *     <none>
  */
 
-__int64 __fastcall EditionUpdateModifiersForHotkey(int a1, int a2, __int64 a3)
+__int64 __fastcall EditionUpdateModifiersForHotkey(__int64 a1, __int64 a2)
 {
+  int v2; // ebx
   __int64 result; // rax
 
-  if ( a1 )
+  v2 = a2;
+  if ( (_DWORD)a1 )
   {
-    result = W32GetUserSessionState(a1, a2, a3);
-    *(_DWORD *)(result + 15016) &= ~a2;
+    result = W32GetUserSessionState(a1, a2);
+    *(_DWORD *)(result + 15016) &= ~v2;
   }
   else
   {
-    result = W32GetUserSessionState(0, a2, a3);
-    *(_DWORD *)(result + 15016) |= a2;
+    result = W32GetUserSessionState(a1, a2);
+    *(_DWORD *)(result + 15016) |= v2;
   }
   return result;
 }

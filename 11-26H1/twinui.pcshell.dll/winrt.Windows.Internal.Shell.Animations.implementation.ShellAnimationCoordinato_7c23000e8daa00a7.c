@@ -17,40 +17,35 @@ void __fastcall winrt::Windows::Internal::Shell::Animations::implementation::She
 {
   volatile signed __int64 *v2; // rdi
   __int64 *v3; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+38h] [rbp+10h] BYREF
-  _QWORD *v8; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v5; // [rsp+38h] [rbp+10h] BYREF
+  _QWORD *v6; // [rsp+40h] [rbp+18h] BYREF
 
-  v8 = 0LL;
+  v6 = 0LL;
   v2 = 0LL;
   if ( this )
   {
-    v8 = this;
+    v6 = this;
     winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef((__int64)this);
     v2 = (volatile signed __int64 *)this;
   }
   winrt::impl::as<winrt::Windows::Internal::Shell::Animations::ShellAnimationCoordinator,winrt::Windows::Internal::Shell::Animations::implementation::ShellAnimationCoordinator,0>(
-    &v6,
+    &v4,
     v2);
   v3 = winrt::Windows::Internal::Shell::Animations::implementation::EdgeAnimationRelationshipManager::Create(
-         &v7,
-         (const struct winrt::Windows::Internal::Shell::Animations::ShellAnimationCoordinator *)&v6);
+         &v5,
+         (const struct winrt::Windows::Internal::Shell::Animations::ShellAnimationCoordinator *)&v4);
   winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 3, v3);
-  if ( v7 )
+  if ( v5 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v7);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v5);
   }
-  if ( v6 )
+  if ( v4 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v6);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v4);
   }
   if ( v2 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v8,
-      v4,
-      v5);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v6);
   }
 }

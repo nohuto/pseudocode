@@ -33,7 +33,7 @@ void __fastcall ObRevokeHandles(__int64 a1)
     CurrentThread = KeGetCurrentThread();
     v3 = (signed __int64 *)(a1 + 16);
     --CurrentThread->KernelApcDisable;
-    v4 = KeAbPreAcquire(a1 + 16, 0LL, 0LL);
+    v4 = KeAbPreAcquire(a1 + 16, 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 16), 0LL) )
     {

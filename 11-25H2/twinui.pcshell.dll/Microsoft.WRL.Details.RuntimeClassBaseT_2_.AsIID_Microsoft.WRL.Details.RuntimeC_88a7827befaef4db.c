@@ -17,13 +17,12 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   const struct _GUID *v5; // r11
   int CanCastTo; // ebx
   _QWORD *v7; // r8
-  __int64 v8; // r10
-  _DWORD *v9; // r11
-  _DWORD *v10; // rcx
-  __int64 v11; // r9
-  _DWORD *v12; // rcx
+  _DWORD *v8; // r11
+  _DWORD *v9; // rcx
+  __int64 v10; // r9
+  _DWORD *v11; // rcx
+  __int64 v12; // r9
   __int64 v13; // r9
-  __int64 v14; // r9
 
   *a3 = 0LL;
   if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
@@ -33,19 +32,19 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     {
       goto LABEL_11;
     }
-    if ( InlineIsEqualGUID(v9, &GUID_84524597_b734_4d3f_8b25_f753513d08cf, v7, v8 + 32) )
+    if ( InlineIsEqualGUID(v8, &GUID_84524597_b734_4d3f_8b25_f753513d08cf) )
     {
-      *v7 = v11;
+      *v7 = v10;
       CanCastTo = 0;
       goto LABEL_12;
     }
-    if ( InlineIsEqualGUID(v10, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4, v7, v11 + 8) )
+    if ( InlineIsEqualGUID(v9, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4) )
     {
-      *v7 = v13;
+      *v7 = v12;
     }
     else
     {
-      if ( !InlineIsEqualGUID(v12, &GUID_55b142fa_6422_4dcb_af06_171e657c7bb2) )
+      if ( !InlineIsEqualGUID(v11, &GUID_55b142fa_6422_4dcb_af06_171e657c7bb2) )
       {
         CanCastTo = -2147467262;
 LABEL_11:
@@ -57,7 +56,7 @@ LABEL_12:
         (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v7 + 8LL))(*v7);
         return (unsigned int)CanCastTo;
       }
-      *v7 = v14 + 8;
+      *v7 = v13 + 8;
     }
     CanCastTo = 0;
     goto LABEL_11;

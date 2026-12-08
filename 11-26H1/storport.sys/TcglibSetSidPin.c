@@ -25,7 +25,7 @@ __int64 __fastcall TcglibSetSidPin(int **a1, volatile __int32 *a2, __int64 a3, i
   memset(v12, 0, sizeof(v12));
   if ( a4 )
   {
-    v7 = TcglibpCheckContext((__int64)a1, (__int64)a2, a3, a3);
+    v7 = TcglibpCheckContext((__int64)a1, (__int64)a2);
     if ( !v7 )
     {
       if ( _InterlockedCompareExchange((volatile signed __int32 *)(v8 + 28), 1, 0) == 1 )

@@ -22,7 +22,7 @@ struct tagQMSG *__fastcall xxxGetNextSysMsg(struct tagTHREADINFO *a1, struct tag
   __int64 v12; // rax
   int v13; // eax
   volatile signed __int32 *v14; // rcx
-  __int64 v15; // r8
+  int v15; // r8d
   __int64 v16; // rcx
   const struct tagQMSG **v17; // rax
   const struct tagQMSG *v18; // rdx
@@ -125,7 +125,7 @@ LABEL_13:
     v14 = (volatile signed __int32 *)*((_QWORD *)v11 + 13);
     if ( v14 && v14 != (volatile signed __int32 *)a1 && (_InterlockedCompareExchange(v14 + 130, 0, 0) & 0x10000) != 0 )
     {
-      LODWORD(v15) = 0;
+      v15 = 0;
       do
       {
         v16 = *((_QWORD *)v11 + 13);
@@ -175,15 +175,14 @@ LABEL_13:
         *(_QWORD *)v11 = 0LL;
         if ( (v21 & 0x2000) == 0 && (v21 & 0x4000) == 0 && (v21 & 0x10000) == 0 )
         {
-          v15 = (unsigned int)(v15 + 1);
-          v28 = v15;
+          v28 = ++v15;
           v22 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
              && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
              && WPP_GLOBAL_Control->Level >= 4u;
           v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
           if ( v22 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v18, v15, &WPP_GLOBAL_Control);
+            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v18);
             WPP_RECORDER_AND_TRACE_SF_qiqdd(
               WPP_GLOBAL_Control->Logger,
               v22,
@@ -194,7 +193,7 @@ LABEL_13:
               0x17u,
               (GUID *)&WPP_a7fdb2e0e3e6314e37760837931aa02b_Traceguids);
             v18 = v27;
-            LODWORD(v15) = v28;
+            v15 = v28;
             v8 = v30;
           }
         }

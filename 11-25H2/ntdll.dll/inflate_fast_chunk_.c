@@ -303,7 +303,7 @@ LABEL_66:
         }
       }
       v52 = v19 - v28;
-      v31 = (__m128i *)chunkunroll_relaxed(v4, &v51, &v52, (__int64)v4);
+      v31 = (__m128i *)chunkunroll_relaxed(v4, &v51, &v52);
       v32 = v52;
       v4 = v31;
       if ( v9 - (__int8 *)v31 < 48 )

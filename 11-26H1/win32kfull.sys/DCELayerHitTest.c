@@ -18,8 +18,6 @@ bool __fastcall DCELayerHitTest(struct tagWND *a1, struct tagPOINT a2)
   int v8; // esi
   BOOL v9; // edi
   __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
   __int64 UserSessionState; // rax
   LONG y; // [rsp+4Ch] [rbp+14h]
 
@@ -42,6 +40,6 @@ bool __fastcall DCELayerHitTest(struct tagWND *a1, struct tagPOINT a2)
   v7 = *(HWND *)a1;
   v8 = v5;
   v9 = (unsigned __int16)v6 >= 0x602u;
-  UserSessionState = W32GetUserSessionState(v6, v10, v11, v12);
+  UserSessionState = W32GetUserSessionState(v6, v10);
   return (unsigned int)GrePtInSprite(*(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 40LL), v7, a2.x, y, v9, v8) != 0;
 }

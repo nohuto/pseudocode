@@ -14,28 +14,26 @@
 __int64 __fastcall CShellExperienceDispatcher::Invoke(RTL_SRWLOCK *this)
 {
   _QWORD *v2; // rcx
-  __int64 v3; // r8
-  PendingQueuedEvent **v4; // rax
-  __int64 v5; // rcx
-  PendingQueuedEvent *v6; // r9
-  RTL_SRWLOCK *v8; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
-  __int64 v10; // [rsp+40h] [rbp+18h] BYREF
-  PendingQueuedEvent *v11; // [rsp+48h] [rbp+20h] BYREF
+  PendingQueuedEvent **v3; // rax
+  __int64 v4; // rcx
+  PendingQueuedEvent *v5; // r9
+  RTL_SRWLOCK *v7; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v9; // [rsp+40h] [rbp+18h] BYREF
+  PendingQueuedEvent *v10; // [rsp+48h] [rbp+20h] BYREF
 
-  wil::AcquireSRWLockExclusive(&v8, this + 14);
+  wil::AcquireSRWLockExclusive(&v7, this + 14);
   CShellExperienceDispatcher::_KillQueuedEventWatchdogTimer((CShellExperienceDispatcher *)&this[-24]);
   if ( this[9].Ptr != this[10].Ptr )
   {
     std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
       (__int64)&this[9],
-      &v9);
-    v4 = (PendingQueuedEvent **)std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+      &v8);
+    v3 = (PendingQueuedEvent **)std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
                                   v2,
-                                  &v10,
-                                  v3);
-    std::vector<PendingQueuedEvent>::erase(v5, &v11, *v4, v6);
+                                  &v9);
+    std::vector<PendingQueuedEvent>::erase(v4, &v10, *v3, v5);
   }
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v8);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v7);
   return 0LL;
 }

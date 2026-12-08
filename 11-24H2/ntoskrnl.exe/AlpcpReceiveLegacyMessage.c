@@ -113,7 +113,7 @@ __int64 __fastcall AlpcpReceiveLegacyMessage(__int64 *a1, unsigned __int64 a2, u
   {
     v23 = *(void ***)(v9 + 16);
     v24 = (signed __int64 *)(v23 - 2);
-    v25 = KeAbPreAcquire((__int64)(v23 - 2), 0LL, 0LL);
+    v25 = KeAbPreAcquire((__int64)(v23 - 2), 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)v23 - 2, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)v23 - 2, 0, v25, (__int64)(v23 - 2));

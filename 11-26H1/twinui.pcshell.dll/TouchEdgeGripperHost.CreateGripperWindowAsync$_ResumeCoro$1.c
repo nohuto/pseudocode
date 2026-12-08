@@ -48,9 +48,7 @@ void __fastcall TouchEdgeGripperHost::CreateGripperWindowAsync__ResumeCoro_1(__i
   __int64 v8; // rbx
   __int64 v9; // rcx
   char v10; // di
-  __int64 v11; // r8
-  __int64 v12; // rdx
-  __int64 v13; // r8
+  __int64 v11; // rdx
 
   try
   {
@@ -132,23 +130,19 @@ LABEL_22:
           *(_QWORD *)(a1 + 232) = *(_QWORD *)(v8 + 48);
           v3 = (__int64 *)(a1 + 16);
           *(_QWORD *)(a1 + 240) = winrt::impl::create_and_initialize_TouchEdgeGripperWindow_enum_TouchEdgeGestureType___IImmersiveMonitor___bool____lambda_c23e8e667a3c4ca3ee30dd3b90606dcd___(
-                                    (unsigned int *)(v8 + 28),
+                                    (int *)(v8 + 28),
                                     (struct IImmersiveMonitor **)(a1 + 232),
                                     (char *)(a1 + 288),
                                     (_QWORD *)(a1 + 224));
           winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>::operator=(
             (_QWORD **)(v8 + 56),
-            (_QWORD *)(a1 + 240),
-            v11);
+            (_QWORD *)(a1 + 240));
           if ( *(_QWORD *)(a1 + 240) )
           {
-            winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-              (_QWORD **)(a1 + 240),
-              v12,
-              v13);
+            winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)(a1 + 240));
           }
           *(_OWORD *)(v8 + 240) = *(_OWORD *)(*(_QWORD *)(v8 + 56) + 104LL);
-          TouchEdgeGripperHost::StartDismissTimer(v8, v12);
+          TouchEdgeGripperHost::StartDismissTimer(v8, v11);
           CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)(a1 + 208));
           wil::ActivityThreadWatcher::~ActivityThreadWatcher((wil::ActivityThreadWatcher *)(a1 + 128));
         }

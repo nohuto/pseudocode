@@ -14,7 +14,8 @@ void __fastcall StorPortAdapterPowerRequiredStep1(unsigned __int64 Context, __in
 {
   _QWORD **v3; // rdi
   _QWORD *v4; // rbx
-  int v5; // [rsp+20h] [rbp-28h]
+  __int64 v5; // rdx
+  int v6; // [rsp+20h] [rbp-28h]
 
   v3 = (_QWORD **)(Context + 4896);
   v4 = (_QWORD *)Context;
@@ -38,8 +39,8 @@ void __fastcall StorPortAdapterPowerRequiredStep1(unsigned __int64 Context, __in
   ++*((_DWORD *)v4 + 1310);
   if ( StorEtwLoggingEnabled && (byte_1C0093A02 & 0x10) != 0 )
   {
-    v5 = *((_DWORD *)v4 + 14);
-    McTemplateK0pqtx_EtwWriteTransfer(Context, &EventAdapterPowerRequiredStart, a3, **v3, v5);
+    v6 = *((_DWORD *)v4 + 14);
+    McTemplateK0pqtx_EtwWriteTransfer(Context, &EventAdapterPowerRequiredStart, a3, **v3, v6);
   }
   if ( *((_DWORD *)v4 + 226) > 1u )
   {
@@ -48,7 +49,8 @@ void __fastcall StorPortAdapterPowerRequiredStep1(unsigned __int64 Context, __in
   *((_DWORD *)*v3 + 5) |= 2u;
   if ( (unsigned int)RaidIsAdapterControlSupported((__int64)v4, 7) )
   {
-    RaidAdapterSendPoFxPowerRequiredToMiniport((__int64)v4, 1u);
+    LOBYTE(v5) = 1;
+    RaidAdapterSendPoFxPowerRequiredToMiniport((__int64)v4, v5);
   }
   StorPortAdapterPowerRequiredStep2(v4);
 }

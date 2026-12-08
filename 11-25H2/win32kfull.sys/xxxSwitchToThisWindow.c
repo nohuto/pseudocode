@@ -22,6 +22,7 @@ char __fastcall xxxSwitchToThisWindow(__int64 a1, __int64 a2)
   __int64 v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // rax
+  __int64 v10; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+40h] [rbp-18h] BYREF
 
   v2 = a2;
@@ -48,7 +49,7 @@ char __fastcall xxxSwitchToThisWindow(__int64 a1, __int64 a2)
     v9 = *(_QWORD *)(a1 + 40);
     if ( (*(_BYTE *)(v9 + 31) & 0x20) != 0 )
     {
-      LOBYTE(v9) = IsThreadHung(*(const struct tagTHREADINFO **)(a1 + 16));
+      LOBYTE(v9) = IsThreadHung(*(const struct tagTHREADINFO **)(a1 + 16), v10);
       if ( !(_BYTE)v9 )
       {
         LOBYTE(v9) = PostEventMessageEx(

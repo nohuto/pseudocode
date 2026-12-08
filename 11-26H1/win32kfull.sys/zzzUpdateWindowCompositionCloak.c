@@ -11,29 +11,27 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-__int64 __fastcall zzzUpdateWindowCompositionCloak(const struct tagWND *a1, int a2, __int64 a3, __int64 a4)
+__int64 __fastcall zzzUpdateWindowCompositionCloak(const struct tagWND *a1, int a2, int a3)
 {
-  int v4; // ebx
-  int v7; // edx
-  unsigned int v8; // ebx
+  int v6; // edx
+  unsigned int v7; // ebx
 
-  v4 = a3;
   if ( (unsigned int)(a3 - 1) > 1 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 304);
   }
-  v7 = (*(unsigned __int8 *)(*((_QWORD *)a1 + 5) + 233LL) >> 4) & 2 | 1;
+  v6 = (*(unsigned __int8 *)(*((_QWORD *)a1 + 5) + 233LL) >> 4) & 2 | 1;
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 233LL) & 0x40) == 0 )
   {
-    v7 = (*(unsigned __int8 *)(*((_QWORD *)a1 + 5) + 233LL) >> 4) & 2;
+    v6 = (*(unsigned __int8 *)(*((_QWORD *)a1 + 5) + 233LL) >> 4) & 2;
   }
   if ( a2 == 1 )
   {
-    v8 = v7 & ~v4;
+    v7 = v6 & ~a3;
   }
   else
   {
-    v8 = v7 | v4;
+    v7 = v6 | a3;
   }
-  return zzzSetWindowCompositionCloak(a1, v8, a3, a4);
+  return zzzSetWindowCompositionCloak(a1, v7);
 }

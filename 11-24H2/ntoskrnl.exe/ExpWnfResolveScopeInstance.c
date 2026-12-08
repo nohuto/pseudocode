@@ -200,7 +200,7 @@ LABEL_36:
   v23 = (signed __int64 *)(v22 + 8 * (3 * v5 + 4));
   v24 = (__int64 *)(v22 + 8 * (3 * v5 + 5));
   v42 = v24;
-  v25 = KeAbPreAcquire((__int64)v23, 0LL, 0LL);
+  v25 = KeAbPreAcquire((__int64)v23, 0LL);
   if ( _InterlockedCompareExchange64(v23, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v23, 0, v25, (__int64)v23);
@@ -237,7 +237,7 @@ LABEL_36:
     {
       goto LABEL_21;
     }
-    v27 = KeAbPreAcquire((__int64)v23, 0LL, 0LL);
+    v27 = KeAbPreAcquire((__int64)v23, 0LL);
     v28 = v27;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v23, 0LL) )
     {

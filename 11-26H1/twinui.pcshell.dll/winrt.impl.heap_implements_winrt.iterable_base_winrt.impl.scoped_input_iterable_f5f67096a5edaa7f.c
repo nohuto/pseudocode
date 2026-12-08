@@ -9,17 +9,10 @@
 
 void *__fastcall winrt::impl::heap_implements<winrt::iterable_base<winrt::impl::scoped_input_iterable<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,std::pair<winrt::hstring const,winrt::hstring> const *>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,winrt::impl::no_collection_version>::iterator>::`vector deleting destructor'(
         void *a1,
-        __int64 a2,
-        __int64 a3)
+        char a2)
 {
-  char v3; // bl
-
-  v3 = a2;
-  winrt::iterable_base<winrt::impl::scoped_input_iterable<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,std::pair<winrt::hstring const,winrt::hstring> const *>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,winrt::impl::no_collection_version>::iterator::~iterator(
-    (__int64)a1,
-    a2,
-    a3);
-  if ( (v3 & 1) != 0 )
+  winrt::iterable_base<winrt::impl::scoped_input_iterable<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,std::pair<winrt::hstring const,winrt::hstring> const *>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,winrt::impl::no_collection_version>::iterator::~iterator((__int64)a1);
+  if ( (a2 & 1) != 0 )
   {
     operator delete(a1, (const struct std::nothrow_t *)0x30);
   }

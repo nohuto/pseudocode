@@ -29,15 +29,10 @@ void __cdecl RtlGuardRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RE
   _DWORD *Config; // rax
   rsize_t v10; // r8
   unsigned __int64 v11; // rdi
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  _QWORD *v17; // rax
-  __int64 v18; // rdi
+  _QWORD *v12; // rax
+  __int64 v13; // rdi
   PVOID BaseOfImage[2]; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v20; // [rsp+40h] [rbp-28h]
+  __int64 v15; // [rsp+40h] [rbp-28h]
   int Key; // [rsp+78h] [rbp+10h] BYREF
 
   if ( !ExceptionRecord )
@@ -59,13 +54,13 @@ LABEL_23:
         v11 = ExceptionRecord->ExceptionInformation[0];
         if ( LdrControlFlowGuardEnforced() )
         {
-          if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(v13, v12, v14) )
+          if ( LdrControlFlowGuardEnforcedWithExportSuppression() )
           {
-            LdrpValidateUserCallTargetES(v11, v15, v16);
+            LdrpValidateUserCallTargetES(v11);
           }
           else
           {
-            LdrpValidateUserCallTarget(v11, v15, v16);
+            LdrpValidateUserCallTarget(v11);
           }
         }
       }
@@ -101,7 +96,7 @@ LABEL_7:
     {
       if ( (dword_1801F04EC & 1) == 0 )
       {
-        v20 = 0LL;
+        v15 = 0LL;
         *(_OWORD *)BaseOfImage = 0LL;
         if ( (unsigned __int64)v7 < *((_QWORD *)&xmmword_1801ED440 + 1)
           || (unsigned __int64)v7 >= *((_QWORD *)&xmmword_1801ED440 + 1)
@@ -144,20 +139,20 @@ LABEL_7:
             goto LABEL_36;
           }
           RtlAcquireSRWLockShared(&RtlpProtectedPoliciesSRWLock);
-          v17 = bsearch(
+          v12 = bsearch(
                   &unk_180185238,
                   RtlpProtectedPolicies,
                   (unsigned int)RtlpProtectedPoliciesActiveCount,
                   0x18uLL,
                   RtlpCompareProtectedPolicyEntry);
-          if ( !v17 )
+          if ( !v12 )
           {
             RtlReleaseSRWLockShared(&RtlpProtectedPoliciesSRWLock);
             goto LABEL_36;
           }
-          v18 = v17[2];
+          v13 = v12[2];
           RtlReleaseSRWLockShared(&RtlpProtectedPoliciesSRWLock);
-          if ( !v18 )
+          if ( !v13 )
           {
 LABEL_36:
             RtlFailFast2(0x26u, (__int64)v7);

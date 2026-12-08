@@ -26,7 +26,7 @@ void __fastcall EtwpCoverageFlushWorkItemCallback(__int64 a1)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire((__int64)&EtwpCoverageLock, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&EtwpCoverageLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&EtwpCoverageLock, 0LL);
   v5 = v3;
   if ( v4 )

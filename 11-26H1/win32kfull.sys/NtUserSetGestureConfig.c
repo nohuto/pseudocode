@@ -22,18 +22,16 @@ __int64 __fastcall NtUserSetGestureConfig(__int64 a1, __int64 a2, unsigned int a
   __int64 v10; // rcx
   struct tagWND *v11; // rsi
   __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  __int64 v15; // rax
-  struct tagGESTURECONFIG *v16; // rdi
+  __int64 v13; // rax
+  struct tagGESTURECONFIG *v14; // rdi
   __int64 CurrentProcessWow64Process; // rax
+  __int64 v16; // rdx
+  int v17; // ebx
   __int64 v18; // rdx
-  int v19; // ebx
-  __int64 v20; // rdx
-  bool v21; // zf
-  int v23; // ecx
-  _BYTE v24[8]; // [rsp+48h] [rbp-30h] BYREF
-  __int64 v25; // [rsp+50h] [rbp-28h]
+  bool v19; // zf
+  int v21; // ecx
+  _BYTE v22[8]; // [rsp+48h] [rbp-30h] BYREF
+  __int64 v23; // [rsp+50h] [rbp-28h]
   ULONG_PTR BugCheckParameter3[3]; // [rsp+58h] [rbp-20h] BYREF
 
   v5 = a3;
@@ -42,51 +40,51 @@ __int64 __fastcall NtUserSetGestureConfig(__int64 a1, __int64 a2, unsigned int a
   v11 = (struct tagWND *)v8;
   if ( !v8 )
   {
-    v19 = 0;
+    v17 = 0;
     goto LABEL_13;
   }
   Win32HMThreadLockAlways<tagHOOK>::Win32HMThreadLockAlways<tagHOOK>(BugCheckParameter3, v7, v8);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v24, v12, v13, v14);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v22, v12);
   if ( !a4 || a5 != 12 || (unsigned int)(v5 - 1) > 0xFF )
   {
-    v19 = 0;
+    v17 = 0;
     UserSetLastError(87);
-    v21 = v24[0] == 0;
+    v19 = v22[0] == 0;
 LABEL_10:
-    if ( !v21 )
+    if ( !v19 )
     {
-      --*(_DWORD *)(v25 + 28);
+      --*(_DWORD *)(v23 + 28);
     }
     goto LABEL_12;
   }
-  v15 = *((_QWORD *)v11 + 5);
-  if ( *(char *)(v15 + 20) >= 0
-    && *(char *)(v15 + 19) >= 0
+  v13 = *((_QWORD *)v11 + 5);
+  if ( *(char *)(v13 + 20) >= 0
+    && *(char *)(v13 + 19) >= 0
     && *(_QWORD *)(v7 + 456) == *(_QWORD *)(*((_QWORD *)v11 + 2) + 456LL) )
   {
-    v16 = (struct tagGESTURECONFIG *)Win32AllocPoolWithQuotaZInit((unsigned int)(12 * v5), 1667724117LL);
-    if ( v16 )
+    v14 = (struct tagGESTURECONFIG *)Win32AllocPoolWithQuotaZInit((unsigned int)(12 * v5), 1667724117LL);
+    if ( v14 )
     {
       CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
       ProbeForRead(a4, 12 * v5, CurrentProcessWow64Process != 0 ? 1 : 4);
-      memmove(v16, (const void *)a4, (unsigned int)(12 * v5));
-      v19 = SetGestureConfigSettings(v11, v18, v5, v16);
-      Win32FreePool(v16);
-      v21 = v24[0] == 0;
+      memmove(v14, (const void *)a4, (unsigned int)(12 * v5));
+      v17 = SetGestureConfigSettings(v11, v16, v5, v14);
+      Win32FreePool(v14);
+      v19 = v22[0] == 0;
       goto LABEL_10;
     }
-    v23 = 8;
+    v21 = 8;
   }
   else
   {
-    v23 = 1400;
+    v21 = 1400;
   }
-  v19 = 0;
-  UserSetLastError(v23);
-  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v24);
+  v17 = 0;
+  UserSetLastError(v21);
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v22);
 LABEL_12:
-  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v20);
+  Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v18);
 LABEL_13:
   UserSessionSwitchLeaveCrit(v10, v9);
-  return v19;
+  return v17;
 }

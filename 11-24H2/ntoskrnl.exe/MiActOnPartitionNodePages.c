@@ -592,7 +592,7 @@ LABEL_122:
     {
       v76 = v75;
     }
-    MiAddPhysicalMemoryChunks((ULONG *)*a4, &v87, (unsigned __int64 *)&v85, (unsigned __int64)a4[7], v76, v72);
+    MiAddPhysicalMemoryChunks((ULONG *)*a4, &v87, (unsigned __int64 *)&v85, (ULONG_PTR)a4[7], v76, v72);
     v71 = v85;
   }
   else

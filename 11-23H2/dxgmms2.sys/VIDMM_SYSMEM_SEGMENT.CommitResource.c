@@ -73,10 +73,13 @@ __int64 __fastcall VIDMM_SYSMEM_SEGMENT::CommitResource(VIDMM_SYSMEM_SEGMENT *th
   __int64 v57; // rcx
   __int64 v58; // r8
   signed __int32 v59[8]; // [rsp+0h] [rbp-88h] BYREF
-  __int64 v60; // [rsp+28h] [rbp-60h]
-  char v61; // [rsp+90h] [rbp+8h]
-  unsigned int v62; // [rsp+A0h] [rbp+18h]
-  __int64 v63; // [rsp+A8h] [rbp+20h]
+  __int64 v60; // [rsp+20h] [rbp-68h]
+  __int64 v61; // [rsp+28h] [rbp-60h]
+  __int64 v62; // [rsp+30h] [rbp-58h]
+  __int64 v63; // [rsp+38h] [rbp-50h]
+  char v64; // [rsp+90h] [rbp+8h]
+  unsigned int v65; // [rsp+A0h] [rbp+18h]
+  __int64 v66; // [rsp+A8h] [rbp+20h]
 
   if ( g_IsInternalReleaseOrDbg )
   {
@@ -130,14 +133,18 @@ __int64 __fastcall VIDMM_SYSMEM_SEGMENT::CommitResource(VIDMM_SYSMEM_SEGMENT *th
   else
   {
     v12 = 0;
-    v61 = 0;
+    v64 = 0;
     KeEnterCriticalRegion();
     if ( *((struct _KTHREAD **)a2 + 40) == KeGetCurrentThread() )
     {
       if ( *((int *)a2 + 82) <= 0 )
       {
         WdLogSingleEntry1(1LL, 491LL);
-        DxgkLogInternalTriageEvent(v44, 262146LL, v45, (__int64)L"m_OwnerAcquireCount > 0", 491LL, 0LL, 0LL, 0LL);
+        v63 = 0LL;
+        v62 = 0LL;
+        v61 = 0LL;
+        v60 = 491LL;
+        DxgkLogInternalTriageEvent(v44, 262146LL, v45);
       }
       ++*((_DWORD *)a2 + 82);
     }
@@ -159,19 +166,27 @@ __int64 __fastcall VIDMM_SYSMEM_SEGMENT::CommitResource(VIDMM_SYSMEM_SEGMENT *th
       if ( *((_QWORD *)a2 + 40) )
       {
         WdLogSingleEntry1(1LL, 515LL);
-        DxgkLogInternalTriageEvent(v46, 262146LL, v47, (__int64)L"NULL == m_OwningThread", 515LL, 0LL, 0LL, 0LL);
+        v63 = 0LL;
+        v62 = 0LL;
+        v61 = 0LL;
+        v60 = 515LL;
+        DxgkLogInternalTriageEvent(v46, 262146LL, v47);
       }
       if ( *((_DWORD *)a2 + 82) )
       {
         WdLogSingleEntry1(1LL, 516LL);
-        DxgkLogInternalTriageEvent(v48, 262146LL, v49, (__int64)L"0 == m_OwnerAcquireCount", 516LL, 0LL, 0LL, 0LL);
+        v63 = 0LL;
+        v62 = 0LL;
+        v61 = 0LL;
+        v60 = 516LL;
+        DxgkLogInternalTriageEvent(v48, 262146LL, v49);
       }
       *((_QWORD *)a2 + 40) = KeGetCurrentThread();
       *((_DWORD *)a2 + 82) = 1;
     }
     if ( (*((_DWORD *)a2 + 19) & 2) != 0 )
     {
-      v61 = 1;
+      v64 = 1;
     }
     else
     {
@@ -193,15 +208,11 @@ LABEL_81:
       if ( !v50 )
       {
         WdLogSingleEntry1(1LL, (__int64)a2);
-        DxgkLogInternalTriageEvent(
-          v51,
-          0x40000LL,
-          v52,
-          (__int64)L"Failed to get system address for history buffer. GlobalAlloc=%I64X",
-          (__int64)a2,
-          0LL,
-          0LL,
-          0LL);
+        v63 = 0LL;
+        v62 = 0LL;
+        v61 = 0LL;
+        v60 = (__int64)a2;
+        DxgkLogInternalTriageEvent(v51, 0x40000LL, v52);
         LODWORD(v15) = -1073741801;
         goto LABEL_79;
       }
@@ -216,15 +227,11 @@ LABEL_81:
       {
         _InterlockedIncrement(&dword_1C0076904);
         WdLogSingleEntry2(6LL, (__int64)a2, v53);
-        DxgkLogInternalTriageEvent(
-          v54,
-          262145LL,
-          v55,
-          (__int64)L"Failed to map allocation to the IOMMU. GlobalAlloc=0x%.16I64x, Status=0x%.8x",
-          (__int64)a2,
-          v15,
-          0LL,
-          0LL);
+        v63 = 0LL;
+        v62 = 0LL;
+        v61 = v15;
+        v60 = (__int64)a2;
+        DxgkLogInternalTriageEvent(v54, 262145LL, v55);
 LABEL_79:
         if ( v12 )
         {
@@ -237,8 +244,8 @@ LABEL_79:
     if ( (byte_1C0076A41 & 8) != 0 )
     {
       v56 = *((_QWORD *)this + 1);
-      LODWORD(v60) = *((_DWORD *)this + 4) + 1;
-      McTemplateK0ppq_EtwWriteTransfer(v17, &EventPagingOpSysmemCommit, v18, *(_QWORD *)(v56 + 24), a2, v60);
+      LODWORD(v61) = *((_DWORD *)this + 4) + 1;
+      McTemplateK0ppq_EtwWriteTransfer(v17, &EventPagingOpSysmemCommit, v18, *(_QWORD *)(v56 + 24), a2, v61);
     }
     v19 = *((_QWORD *)a2 + 25);
     *((_DWORD *)a2 + 19) &= ~8u;
@@ -280,8 +287,8 @@ LABEL_79:
       v27 = *(_QWORD *)(v26 + 8);
       if ( v27 )
       {
-        v63 = *((_QWORD *)a2 + 2);
-        v62 = *((_DWORD *)this + 5);
+        v66 = *((_QWORD *)a2 + 2);
+        v65 = *((_DWORD *)this + 5);
         v28 = *(unsigned int *)(*(_QWORD *)(*((_QWORD *)this + 1) + 24LL) + 240LL);
         if ( (*((_DWORD *)this + 20) & 0x1000) == 0 )
         {
@@ -294,7 +301,7 @@ LABEL_79:
         v31 = *(_QWORD *)(v29 + *(_QWORD *)(*(_QWORD *)(v26 + 8) + 16LL));
         if ( v31 )
         {
-          v32 = *(_QWORD *)(v31 + 16) + 184LL * v62;
+          v32 = *(_QWORD *)(v31 + 16) + 184LL * v65;
         }
         else
         {
@@ -304,7 +311,7 @@ LABEL_79:
         if ( !v22 || (v22 & 0x1F) == v5 )
         {
           ++*(_DWORD *)(v32 + 64);
-          *(_QWORD *)(v32 + 72) += v63;
+          *(_QWORD *)(v32 + 72) += v66;
         }
         else
         {
@@ -315,7 +322,7 @@ LABEL_79:
             if ( ((v22 >> v34) & 0x1F) == v5 )
             {
               v36 = 2LL * v35;
-              *(_QWORD *)(v33 + 8 * v36 + 16) += v63;
+              *(_QWORD *)(v33 + 8 * v36 + 16) += v66;
               ++*(_DWORD *)(v33 + 8 * v36 + 8);
               goto LABEL_47;
             }
@@ -323,7 +330,7 @@ LABEL_79:
             v34 += 6;
           }
           while ( v34 < 0x1E );
-          *(_QWORD *)(v32 + 152) += v63;
+          *(_QWORD *)(v32 + 152) += v66;
           ++*(_DWORD *)(v32 + 144);
         }
 LABEL_47:
@@ -343,7 +350,7 @@ LABEL_47:
           + 296LL * (*((_DWORD *)a2 + 17) & 0x3F);
       *(_QWORD *)(v39 + 240) += *((_QWORD *)a2 + 2);
     }
-    if ( v61 )
+    if ( v64 )
     {
       VIDMM_GLOBAL::ReturnPinnedBackingStore(*((VIDMM_GLOBAL **)this + 1), *((_QWORD *)a2 + 1));
       *((_DWORD *)a2 + 19) &= ~2u;
@@ -355,7 +362,11 @@ LABEL_47:
     if ( *((int *)a2 + 82) <= 0 )
     {
       WdLogSingleEntry1(1LL, 535LL);
-      DxgkLogInternalTriageEvent(v57, 262146LL, v58, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+      v63 = 0LL;
+      v62 = 0LL;
+      v61 = 0LL;
+      v60 = 535LL;
+      DxgkLogInternalTriageEvent(v57, 262146LL, v58);
     }
     v6 = (*((_DWORD *)a2 + 82))-- == 1;
     if ( v6 )

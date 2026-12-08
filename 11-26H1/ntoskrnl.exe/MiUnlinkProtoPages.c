@@ -49,10 +49,10 @@ __int64 __fastcall MiUnlinkProtoPages(_QWORD *a1)
   __int64 v19; // rbp
   int v20; // eax
   __int64 v21; // r10
-  __int64 v22; // r9
+  int v22; // r9d
   __int64 SlabAllocatorRepurposedStandbyList; // r8
-  __int64 v24; // rdx
-  unsigned __int64 v25; // r13
+  unsigned __int64 v24; // r13
+  int v25; // edx
   int v26; // ebx
   unsigned int v27; // r8d
   unsigned int v28; // r8d
@@ -339,17 +339,16 @@ LABEL_141:
       }
       v21 = *(_QWORD *)(v6 + 8);
       v22 = *(_BYTE *)(v14 + 34) & 7;
-      SlabAllocatorRepurposedStandbyList = *(_QWORD *)(v21 + 8 * v22 + 7520);
-      v24 = (unsigned __int128)((__int64)(v14 + 0x220000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64;
-      v25 = (__int64)(v14 + 0x220000000000LL) / 48;
-      if ( v25 < qword_140E34B70 || v25 >= qword_140E34B70 + 2048 )
+      SlabAllocatorRepurposedStandbyList = *(_QWORD *)(v21 + 8LL * (*(_BYTE *)(v14 + 34) & 7) + 7520);
+      v24 = (__int64)(v14 + 0x220000000000LL) / 48;
+      if ( v24 < qword_140E34B70 || v24 >= qword_140E34B70 + 2048 )
       {
         if ( byte_140E3C0E6 )
         {
-          v24 = *(unsigned __int8 *)(qword_140E3D480 + 2 * (v25 >> 9));
-          if ( (_BYTE)v24 )
+          v25 = *(unsigned __int8 *)(qword_140E3D480 + 2 * (v24 >> 9));
+          if ( (_BYTE)v25 )
           {
-            v26 = v24 - 1;
+            v26 = v25 - 1;
           }
           else
           {
@@ -450,7 +449,7 @@ LABEL_113:
         continue;
       }
       *(_DWORD *)(v6 + 4) |= 1u;
-      if ( (_DWORD)v22 == 2 )
+      if ( v22 == 2 )
       {
         v27 = *(_DWORD *)(v14 + 32);
         if ( (*(_QWORD *)(v14 + 40) & 0x20000000000000LL) != 0 )
@@ -463,7 +462,7 @@ LABEL_113:
         }
         if ( v14 < 0xFFFFDE0000000000uLL
           || v14 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-          || MiIsDecayPfn((__int64)(v14 + 0x220000000000LL) / 48, v24) )
+          || MiIsDecayPfn((__int64)(v14 + 0x220000000000LL) / 48) )
         {
 LABEL_217:
           v28 = 5;
@@ -494,11 +493,7 @@ LABEL_34:
         {
           if ( (*(_DWORD *)(v14 + 32) & 0x8000000) != 0 )
           {
-            SlabAllocatorRepurposedStandbyList = MiGetSlabAllocatorRepurposedStandbyList(
-                                                   v14,
-                                                   (unsigned int)v26,
-                                                   0LL,
-                                                   v22);
+            SlabAllocatorRepurposedStandbyList = MiGetSlabAllocatorRepurposedStandbyList(v14, v26, 0);
             *(_DWORD *)(v6 + 4) = *(_DWORD *)(v6 + 4) & 0xFFFFFFEB | 0x10;
           }
           else
@@ -507,7 +502,7 @@ LABEL_34:
           }
         }
       }
-      else if ( (_DWORD)v22 == 3 )
+      else if ( v22 == 3 )
       {
         if ( (*(_DWORD *)(v14 + 16) & 0x400LL) != 0 )
         {
@@ -570,7 +565,7 @@ LABEL_39:
       }
       v36 = 0;
       v37 = *(_QWORD *)(v6 + 48);
-      v38 = v25 >= qword_140E34B70 && v25 < qword_140E34B70 + 2048;
+      v38 = v24 >= qword_140E34B70 && v24 < qword_140E34B70 + 2048;
       v39 = *(int *)(v6 + 44);
       if ( (int)v39 < 9 && *(_DWORD *)(v37 + 28) == 2 && (*(_DWORD *)(v14 + 32) & 0x8000000) != 0 )
       {
@@ -626,11 +621,11 @@ LABEL_62:
             {
               goto LABEL_87;
             }
-            v49 = 48 * v25;
-            v50 = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(48 * v25 - 0x21FFFFFFFFD8LL) >> 43) & 0x3FFLL));
+            v49 = 48 * v24;
+            v50 = *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(48 * v24 - 0x21FFFFFFFFD8LL) >> 43) & 0x3FFLL));
             v51 = (unsigned int)MiPageToNode((__int64)(v14 + 0x220000000000LL) / 48);
-            v52 = *(_DWORD *)(48 * v25 - 0x21FFFFFFFFE0LL);
-            if ( (*(_QWORD *)(48 * v25 - 0x21FFFFFFFFD8LL) & 0x20000000000000LL) != 0 )
+            v52 = *(_DWORD *)(48 * v24 - 0x21FFFFFFFFE0LL);
+            if ( (*(_QWORD *)(48 * v24 - 0x21FFFFFFFFD8LL) & 0x20000000000000LL) != 0 )
             {
               goto LABEL_209;
             }
@@ -640,7 +635,7 @@ LABEL_62:
             }
             if ( (unsigned __int64)(v49 - 0x220000000000LL) < 0xFFFFDE0000000000uLL
               || v49 - 0x220000000000LL >= (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-              || MiIsDecayPfn(v49 / 48, (__int64)((unsigned __int128)(v49 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+              || MiIsDecayPfn(v49 / 48) )
             {
 LABEL_209:
               v53 = 5;

@@ -25,7 +25,7 @@ __int64 __fastcall TryDetachShellFrame(__int64 *a1, __int64 a2, int a3, int a4)
   __int64 v14; // r8
   __int64 v15; // rbp
   __int64 v16; // rcx
-  unsigned __int64 v17; // rcx
+  struct tagWND *v17; // rcx
   __int128 v18; // [rsp+20h] [rbp-38h] BYREF
   __int64 v19; // [rsp+30h] [rbp-28h]
   __int128 v20; // [rsp+38h] [rbp-20h] BYREF
@@ -77,10 +77,10 @@ __int64 __fastcall TryDetachShellFrame(__int64 *a1, __int64 a2, int a3, int a4)
                     tagQ::LockFocusWnd(v16, v15, 0LL);
                   }
                 }
-                v17 = a1[180];
+                v17 = (struct tagWND *)a1[180];
                 if ( v17 )
                 {
-                  PostMessage(v17, 840LL, 1uLL, 0LL);
+                  PostMessage(v17, 0x348u, 1uLL, 0LL);
                 }
               }
               return PopAndFreeW32ThreadLock((__int64)&v18);

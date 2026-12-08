@@ -11,7 +11,7 @@ __int64 __fastcall std::_Ref_count_obj2<WallpaperVisual>::_Ref_count_obj2<Wallpa
         __int64 a1,
         __int64 a2,
         _QWORD *a3,
-        unsigned int *a4,
+        __int64 a4,
         int *a5,
         int *a6,
         int *a7,
@@ -34,7 +34,7 @@ __int64 __fastcall std::_Ref_count_obj2<WallpaperVisual>::_Ref_count_obj2<Wallpa
   v10 = *a7;
   v11 = *a6;
   v12 = *a5;
-  v13 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v18, a3, a3, *a4);
+  v13 = std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>(v18, a3);
   WallpaperVisual::WallpaperVisual((__int64 *)(a1 + 16), v15, v13, v14, v12, v11, v10, v9, v16);
   return a1;
 }

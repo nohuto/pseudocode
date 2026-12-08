@@ -13,19 +13,15 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
         __int64 a1,
         int a2,
         unsigned int a3,
-        __int64 a4)
+        unsigned int a4)
 {
-  unsigned int v4; // ebp
   unsigned int v5; // ebx
   int v8; // ecx
   unsigned __int16 v9; // ax
   __int64 v10; // rcx
   int v11; // r8d
-  __int64 v12; // rdx
-  __int64 v13; // r8
 
   *(_DWORD *)(a1 + 116) = 0;
-  v4 = a4;
   v5 = a3;
   if ( a3 )
   {
@@ -65,16 +61,13 @@ LABEL_11:
       if ( (_DWORD)v10 != -1 )
       {
         v11 = *(_DWORD *)(a1 + 116);
-        v12 = (unsigned int)((0x7FFFFFFF - (int)v10) >> 31);
         if ( v11 > (0x7FFFFFFF - (int)v10) / a2 )
         {
-          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v10, v4);
+          std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v10, a4);
           JUMPOUT(0x18014FADELL);
         }
-        v13 = (unsigned int)(v10 + a2 * v11);
-        *(_DWORD *)(a1 + 116) = v13;
-        LODWORD(v12) = (0x7FFFFFFF - (int)v10) % a2;
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(a1, v12, v13, a4);
+        *(_DWORD *)(a1 + 116) = v10 + a2 * v11;
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(a1);
         if ( --v5 )
         {
           continue;

@@ -116,7 +116,7 @@ LABEL_11:
       v12 = (const void *)BugCheckParameter4[3];
       if ( ExpWorkQueueHealthMetricsEnabled(v29, *(_DWORD *)(a1 + 728)) )
       {
-        ExpWorkQueueUpdateHealthMetricsOnRemove(a1, (__int64)BugCheckParameter4, 0LL);
+        ExpWorkQueueUpdateHealthMetricsOnRemove(a1, (__int64)BugCheckParameter4);
       }
       if ( (DWORD2(PerfGlobalGroupMask[0]) & 0x8000000) != 0 )
       {

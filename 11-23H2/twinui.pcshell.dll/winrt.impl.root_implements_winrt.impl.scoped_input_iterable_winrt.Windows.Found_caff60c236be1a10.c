@@ -14,9 +14,8 @@ __int64 __fastcall winrt::impl::root_implements<winrt::impl::scoped_input_iterab
 {
   __int64 v6; // rax
   _QWORD *v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // rax
-  __int64 v11; // r9
+  __int64 v9; // rax
+  __int64 v10; // r9
 
   v6 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)a1 + 48LL))(a1);
   *a3 = v6;
@@ -26,17 +25,17 @@ __int64 __fastcall winrt::impl::root_implements<winrt::impl::scoped_input_iterab
   }
   if ( winrt::operator==(a2, &winrt::impl::guid_v<IInspectable>) )
   {
-    v10 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)a1 + 56LL))(a1);
+    v9 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)a1 + 56LL))(a1);
 LABEL_5:
-    *a3 = v10;
+    *a3 = v9;
 LABEL_2:
     _InterlockedExchangeAdd(a1 + 2, 1u);
     return 0LL;
   }
-  if ( winrt::operator==(v8, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>, v9, *(_QWORD *)a1) )
+  if ( winrt::operator==(v8, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>) )
   {
-    v10 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(v11 + 24))(a1);
+    v9 = (*(__int64 (__fastcall **)(volatile signed __int32 *))(v10 + 24))(a1);
     goto LABEL_5;
   }
-  return (*(__int64 (__fastcall **)(volatile signed __int32 *, _QWORD *, __int64 *))v11)(a1, a2, a3);
+  return (*(__int64 (__fastcall **)(volatile signed __int32 *, _QWORD *, __int64 *))v10)(a1, a2, a3);
 }

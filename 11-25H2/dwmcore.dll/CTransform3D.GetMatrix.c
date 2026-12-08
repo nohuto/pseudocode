@@ -22,58 +22,54 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-const struct CMILMatrix *__fastcall CTransform3D::GetMatrix(
-        CTransform3D *this,
-        const struct D2D_SIZE_F *a2,
-        __int64 a3,
-        __int64 a4)
+const struct CMILMatrix *__fastcall CTransform3D::GetMatrix(CTransform3D *this, const struct D2D_SIZE_F *a2)
 {
-  _DWORD *v4; // rsi
-  unsigned int *v5; // rdi
-  char v6; // r8
-  char *v7; // rbx
-  void (__fastcall *v8)(CComponentTransform3D *, const struct D2D_SIZE_F *, struct CMILMatrix *, __int64); // rax
-  struct CMILMatrix *v10; // r8
+  _DWORD *v2; // rsi
+  unsigned int *v3; // rdi
+  char v4; // r8
+  char *v5; // rbx
+  void (__fastcall *v6)(CComponentTransform3D *, const struct D2D_SIZE_F *, struct CMILMatrix *); // rax
+  struct CMILMatrix *v8; // r8
 
-  v4 = (_DWORD *)((char *)this + 40);
-  v5 = (unsigned int *)((char *)this + 40);
-  v6 = *((_BYTE *)this + 40) & 1;
+  v2 = (_DWORD *)((char *)this + 40);
+  v3 = (unsigned int *)((char *)this + 40);
+  v4 = *((_BYTE *)this + 40) & 1;
   if ( a2 )
   {
     if ( (*((_BYTE *)this + 40) & 1) == 0
       && *((_BYTE *)this + 156)
       && (*((float *)this + 37) != a2->width || *((float *)this + 38) != a2->height) )
     {
-      v6 = 1;
+      v4 = 1;
     }
-    v5 = (unsigned int *)((char *)this + 40);
+    v3 = (unsigned int *)((char *)this + 40);
     *(struct D2D_SIZE_F *)((char *)this + 148) = *a2;
   }
-  v7 = (char *)this + 80;
-  if ( v6 )
+  v5 = (char *)this + 80;
+  if ( v4 )
   {
-    v8 = *(void (__fastcall **)(CComponentTransform3D *, const struct D2D_SIZE_F *, struct CMILMatrix *, __int64))(*(_QWORD *)this + 200LL);
-    if ( v8 == CComponentTransform3D::GetRealization )
+    v6 = *(void (__fastcall **)(CComponentTransform3D *, const struct D2D_SIZE_F *, struct CMILMatrix *))(*(_QWORD *)this + 200LL);
+    if ( v6 == CComponentTransform3D::GetRealization )
     {
-      CComponentTransform3D::GetRealization(this, a2, (CTransform3D *)((char *)this + 80), a4);
+      CComponentTransform3D::GetRealization(this, a2, (CTransform3D *)((char *)this + 80));
     }
-    else if ( (char *)v8 == (char *)CMatrixTransform::GetRealization )
+    else if ( v6 == CMatrixTransform::GetRealization )
     {
       CMatrixTransform::GetRealization(this, a2, (CTransform3D *)((char *)this + 80));
     }
     else
     {
-      v10 = (CTransform3D *)((char *)this + 80);
-      if ( (char *)v8 == (char *)CMatrixTransform3D::GetRealization )
+      v8 = (CTransform3D *)((char *)this + 80);
+      if ( v6 == CMatrixTransform3D::GetRealization )
       {
-        CMatrixTransform3D::GetRealization(this, a2, v10);
+        CMatrixTransform3D::GetRealization(this, a2, v8);
       }
       else
       {
-        ((void (__fastcall *)(CTransform3D *, const struct D2D_SIZE_F *, struct CMILMatrix *))v8)(this, a2, v10);
+        v6(this, a2, v8);
       }
     }
-    *v5 = *v4 & 0xFFFFFFFE;
+    *v3 = *v2 & 0xFFFFFFFE;
   }
-  return (const struct CMILMatrix *)v7;
+  return (const struct CMILMatrix *)v5;
 }

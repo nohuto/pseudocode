@@ -12,110 +12,105 @@
  *     PostDeviceNotification
  */
 
-void __fastcall EditionDevicePnpNotification(struct DEVICEINFO **a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall EditionDevicePnpNotification(struct DEVICEINFO **a1, __int64 a2, __int64 a3)
 {
-  int v4; // eax
-  __int64 v6; // rdi
-  unsigned int v7; // ebp
-  __int64 v8; // rdx
-  struct DEVICEINFO *v9; // rbx
-  int v10; // ecx
+  int v3; // eax
+  __int64 v5; // rdi
+  unsigned int v6; // ebp
+  __int64 v7; // rdx
+  struct DEVICEINFO *v8; // rbx
+  int v9; // ecx
+  int v10; // eax
   int v11; // eax
   int v12; // eax
-  int v13; // eax
-  void *v14; // rcx
+  void *v13; // rcx
+  int v14; // eax
   int v15; // eax
-  int v16; // eax
 
-  v4 = *((_DWORD *)a1 + 5);
-  v6 = 0LL;
-  v7 = 0;
-  v8 = (unsigned int)(v4 - 2);
-  if ( v4 == 2 )
+  v3 = *((_DWORD *)a1 + 5);
+  v5 = 0LL;
+  v6 = 0;
+  v7 = (unsigned int)(v3 - 2);
+  if ( v3 == 2 )
   {
-    v6 = 1LL;
+    v5 = 1LL;
   }
-  else if ( v4 == 3 )
+  else if ( v3 == 3 )
   {
-    v6 = 2LL;
+    v5 = 2LL;
   }
-  v9 = *a1;
-  v10 = *((_DWORD *)*a1 + 12);
-  if ( v10 == 2 )
+  v8 = *a1;
+  v9 = *((_DWORD *)*a1 + 12);
+  if ( v9 == 2 )
   {
-    v7 = *((_DWORD *)a1 + 4);
-    v11 = v4 - 1;
-    if ( v11 )
+    v6 = *((_DWORD *)a1 + 4);
+    v10 = v3 - 1;
+    if ( v10 )
     {
-      v12 = v11 - 1;
-      if ( v12 )
+      v11 = v10 - 1;
+      if ( v11 )
       {
-        v13 = v12 - 1;
-        if ( v13 )
+        v12 = v11 - 1;
+        if ( v12 )
         {
-          if ( v13 == 1 )
+          if ( v12 == 1 )
           {
-            v16 = *((_DWORD *)v9 + 46);
-            if ( (v16 & 0x100) != 0 )
+            v15 = *((_DWORD *)v8 + 46);
+            if ( (v15 & 0x100) != 0 )
             {
               OnInteractiveControlDeviceRemoved(
-                (struct RawInputManagerDeviceObject *)(((unsigned __int64)v9 - 72) & -(__int64)(v9 != 0LL)),
-                v8,
-                a3,
-                a4);
+                (struct RawInputManagerDeviceObject *)(((unsigned __int64)v8 - 72) & -(__int64)(v8 != 0LL)),
+                v7);
             }
-            else if ( (v16 & 0x200) != 0 )
+            else if ( (v15 & 0x200) != 0 )
             {
               InkProcessorOnInkDeviceRemoved(
-                (struct RawInputManagerDeviceObject *)(((unsigned __int64)v9 - 72) & -(__int64)(v9 != 0LL)),
-                v8,
-                a3);
+                (struct RawInputManagerDeviceObject *)(((unsigned __int64)v8 - 72) & -(__int64)(v8 != 0LL)),
+                v7);
             }
           }
         }
-        else if ( (*((_DWORD *)v9 + 46) & 0x200) != 0 )
+        else if ( (*((_DWORD *)v8 + 46) & 0x200) != 0 )
         {
           InkProcessorOnInkDeviceClosed(
-            (struct RawInputManagerDeviceObject *)(((unsigned __int64)v9 - 72) & -(__int64)(v9 != 0LL)),
-            v8,
-            a3);
+            (struct RawInputManagerDeviceObject *)(((unsigned __int64)v8 - 72) & -(__int64)(v8 != 0LL)),
+            v7);
         }
       }
-      else if ( (*((_DWORD *)v9 + 46) & 0x200) != 0 )
+      else if ( (*((_DWORD *)v8 + 46) & 0x200) != 0 )
       {
         InkProcessorOnInkDeviceOpened(
-          (struct RawInputManagerDeviceObject *)(((unsigned __int64)v9 - 72) & -(__int64)(v9 != 0LL)),
-          v8,
-          a3);
+          (struct RawInputManagerDeviceObject *)(((unsigned __int64)v8 - 72) & -(__int64)(v8 != 0LL)),
+          v7);
       }
     }
-    else if ( v9 )
+    else if ( v8 )
     {
-      v15 = *((_DWORD *)v9 + 46);
-      if ( (v15 & 0x100) != 0 )
+      v14 = *((_DWORD *)v8 + 46);
+      if ( (v14 & 0x100) != 0 )
       {
-        OnInteractiveControlDeviceAttached((struct DEVICEINFO *)((char *)v9 - 72), v8, a3, a4);
+        OnInteractiveControlDeviceAttached((struct DEVICEINFO *)((char *)v8 - 72), v7);
       }
-      else if ( (v15 & 0x200) != 0 )
+      else if ( (v14 & 0x200) != 0 )
       {
-        InkProcessorOnInkDeviceAttached((struct DEVICEINFO *)((char *)v9 - 72), v8, a3);
+        InkProcessorOnInkDeviceAttached((struct DEVICEINFO *)((char *)v8 - 72), v7);
       }
     }
   }
-  else if ( !v10 && v4 == 4 )
+  else if ( !v9 && v3 == 4 )
   {
-    v14 = (void *)*((_QWORD *)v9 + 113);
-    if ( v14 )
+    v13 = (void *)*((_QWORD *)v8 + 113);
+    if ( v13 )
     {
-      Win32FreePool(v14);
-      *((_QWORD *)v9 + 113) = 0LL;
-      *((_WORD *)v9 + 449) = 0;
+      Win32FreePool(v13);
+      *((_QWORD *)v8 + 113) = 0LL;
+      *((_WORD *)v8 + 449) = 0;
     }
   }
-  if ( v6 )
+  if ( v5 )
   {
-    PostDeviceNotification(0LL, *a1, a3, v6, v7, 0);
-    if ( (*((_DWORD *)*a1 + 42) & 0x2000) != 0 && (unsigned __int64)(v6 - 1) <= 1 )
+    PostDeviceNotification(0LL, *a1, a3, v5, v6, 0);
+    if ( (*((_DWORD *)*a1 + 42) & 0x2000) != 0 && (unsigned __int64)(v5 - 1) <= 1 )
     {
       ZwUpdateWnfStateData(&WNF_PNPA_DEVNODES_CHANGED, 0LL, 0, 0LL, 0LL, 0, 0);
     }

@@ -44,34 +44,31 @@ void __fastcall MiInitializeSystemPageTable(__int64 a1, unsigned int a2, unsigne
   char v18; // al
   unsigned __int64 v19; // rbx
   int v20; // esi
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  __int64 v23; // r9
   unsigned __int64 OldIrql; // rbx
-  unsigned __int64 v25; // r8
-  unsigned __int64 v26; // rdi
-  _QWORD *v27; // rbx
-  __int64 v28; // rax
+  unsigned __int64 v22; // r8
+  unsigned __int64 v23; // rdi
+  _QWORD *v24; // rbx
+  __int64 v25; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r8
-  int v32; // edx
-  char v33; // cl
-  unsigned __int8 v34; // al
-  unsigned __int8 v35; // al
-  int v36; // edx
-  __int64 v37; // [rsp+20h] [rbp-58h]
+  int v29; // edx
+  char v30; // cl
+  unsigned __int8 v31; // al
+  unsigned __int8 v32; // al
+  int v33; // edx
+  __int64 v34; // [rsp+20h] [rbp-58h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+28h] [rbp-50h] BYREF
-  __int64 v40; // [rsp+90h] [rbp+18h] BYREF
-  _QWORD *v41; // [rsp+98h] [rbp+20h]
+  __int64 v37; // [rsp+90h] [rbp+18h] BYREF
+  _QWORD *v38; // [rsp+98h] [rbp+20h]
 
-  v41 = a4;
+  v38 = a4;
   a5 = *(_QWORD *)(a1 + 168);
-  v37 = a5 + 144;
+  v34 = a5 + 144;
   v8 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v40 = MI_READ_PTE_LOCK_FREE(a3);
-  v10 = v40;
+  v37 = MI_READ_PTE_LOCK_FREE(a3);
+  v10 = v37;
   v11 = a2 != 0 ? 6 : 4;
   v12 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(a4 + 0x44000000000LL) >> 4);
   if ( (MiFlags & 0x80u) != 0LL && (++dword_140C68020 & MmPageValidationFrequency) == 0 )
@@ -84,27 +81,27 @@ void __fastcall MiInitializeSystemPageTable(__int64 a1, unsigned int a2, unsigne
     {
       if ( KeGetCurrentPrcb()->MmInternal )
       {
-        v26 = MiMapPageInHyperSpaceWorker(v12, 0LL, 0x80000000);
-        KeCopyPage(v26, (__int64)(a3 << 25) >> 16);
+        v23 = MiMapPageInHyperSpaceWorker(v12, 0LL, 0x80000000);
+        KeCopyPage(v23, (__int64)(a3 << 25) >> 16);
         if ( (MiFlags & 0x2000000) == 0 && ((unsigned __int8)(1 << a2) & (unsigned __int8)byte_140C65B4F) != 0 )
         {
-          v27 = (_QWORD *)v26;
-          if ( v26 < v26 + 4096 )
+          v24 = (_QWORD *)v23;
+          if ( v23 < v23 + 4096 )
           {
             do
             {
-              v28 = MI_READ_PTE_LOCK_FREE((unsigned __int64)v27);
-              v40 = v28;
-              if ( (v28 & 1) != 0 && (v28 & 0x20) != 0 )
+              v25 = MI_READ_PTE_LOCK_FREE((unsigned __int64)v24);
+              v37 = v25;
+              if ( (v25 & 1) != 0 && (v25 & 0x20) != 0 )
               {
-                *v27 &= ~0x20uLL;
+                *v24 &= ~0x20uLL;
               }
-              ++v27;
+              ++v24;
             }
-            while ( (unsigned __int64)v27 < v26 + 4096 );
+            while ( (unsigned __int64)v24 < v23 + 4096 );
           }
         }
-        MiUnmapPageInHyperSpaceWorker(v26, 0x11u, 0x80000000LL);
+        MiUnmapPageInHyperSpaceWorker(v23, 0x11u);
         v11 = a2 != 0 ? 6 : 4;
       }
       else
@@ -117,17 +114,17 @@ void __fastcall MiInitializeSystemPageTable(__int64 a1, unsigned int a2, unsigne
   {
     if ( (v10 & 1) != 0 )
     {
-      if ( (PVOID)(((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v40) >> 12) & 0xFFFFFFFFFFLL) == qword_140C69818 )
+      if ( (PVOID)(((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v37) >> 12) & 0xFFFFFFFFFFLL) == qword_140C69818 )
       {
         goto LABEL_4;
       }
-      v25 = *(_QWORD *)((__int64)(a3 << 25) >> 16);
+      v22 = *(_QWORD *)((__int64)(a3 << 25) >> 16);
     }
     else
     {
-      v25 = *(_QWORD *)(a5 + 352);
+      v22 = *(_QWORD *)(a5 + 352);
     }
-    MiFillPhysicalPages(v12, v9, v25);
+    MiFillPhysicalPages(v12, v9, v22);
   }
 LABEL_4:
   LeafVa = MiGetLeafVa(a3);
@@ -141,8 +138,8 @@ LABEL_4:
   {
     v8 = 4;
   }
-  v14 = (__int64)v41;
-  *v41 = 0LL;
+  v14 = (__int64)v38;
+  *v38 = 0LL;
   ContainingPageTable = MiGetContainingPageTable(a3);
   v16 = v11 | 0x90000000;
   if ( a2 )
@@ -150,11 +147,11 @@ LABEL_4:
     v16 = v11 | 0x98000000;
   }
   ValidPte = MiMakeValidPte(a3, v12, v16);
-  v40 = ValidPte;
+  v37 = ValidPte;
   if ( (MiFlags & 0x2000000) == 0 && ((unsigned __int8)(1 << a2) & (unsigned __int8)byte_140C65B4F) != 0 )
   {
     ValidPte &= ~0x20uLL;
-    v40 = ValidPte;
+    v37 = ValidPte;
   }
   if ( a2 == 3 && (MiFlags & 0x30) != 0 )
   {
@@ -162,7 +159,7 @@ LABEL_4:
     {
       ContainingPageTable = v12;
       MiSetPageTablePfnBuddy(v14, KeGetCurrentThread()->ApcState.Process[1].Affinity.StaticBitmap[25], 0);
-      ValidPte = v40;
+      ValidPte = v37;
     }
     else if ( v8 < 4 )
     {
@@ -203,13 +200,13 @@ LABEL_4:
         {
           v19 = ValidPte | 0x8000000000000000uLL;
         }
-        ValidPte = v40;
+        ValidPte = v37;
       }
     }
     *(_QWORD *)a3 = v19;
     if ( v20 )
     {
-      MiWritePteShadow(a3, v19);
+      MiWritePteShadow(a3);
     }
     if ( a2 != 3 )
     {
@@ -220,7 +217,7 @@ LABEL_29:
     {
       MiReplicatePteChange(a3, ValidPte, 1);
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v21, v22, v23);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( !(_DWORD)KiIrqlFlags )
     {
@@ -233,8 +230,8 @@ LABEL_29:
     }
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = CurrentPrcb->SchedulerAssist;
-    v32 = SchedulerAssist[5];
-    v33 = LockHandle.OldIrql + 1;
+    v29 = SchedulerAssist[5];
+    v30 = LockHandle.OldIrql + 1;
     goto LABEL_82;
   }
   if ( (v18 & 0x20) != 0 && ((unsigned __int8)(1 << a2) & (unsigned __int8)byte_140C65B4F) != 0 )
@@ -244,33 +241,33 @@ LABEL_29:
   MiTransformValidPteInPlace((volatile signed __int64 *)a3, a3, ValidPte, a2);
   if ( a2 == 3 )
   {
-    MiInsertRecursiveTbFlushEntries(v37, 3, a3);
+    MiInsertRecursiveTbFlushEntries(v34, 3, a3);
     goto LABEL_29;
   }
 LABEL_22:
   if ( !a2 && *(_DWORD *)(a5 + 120) == 4 )
   {
-    v34 = MiLockPageInline(v14);
-    OldIrql = v34;
+    v31 = MiLockPageInline(v14);
+    OldIrql = v31;
     *(_WORD *)(v14 + 32) = 2;
     _InterlockedAnd64((volatile signed __int64 *)(v14 + 24), 0x7FFFFFFFFFFFFFFFuLL);
     if ( !(_DWORD)KiIrqlFlags )
     {
       goto LABEL_32;
     }
-    v35 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) == 0 || v35 > 0xFu || (unsigned __int8)OldIrql > 0xFu || v35 < 2u )
+    v32 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) == 0 || v32 > 0xFu || (unsigned __int8)OldIrql > 0xFu || v32 < 2u )
     {
       goto LABEL_32;
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    v33 = OldIrql + 1;
+    v30 = OldIrql + 1;
     SchedulerAssist = CurrentPrcb->SchedulerAssist;
-    v32 = SchedulerAssist[5];
+    v29 = SchedulerAssist[5];
 LABEL_82:
-    v36 = ~(unsigned __int16)(-1LL << v33) & v32;
-    SchedulerAssist[5] = v36;
-    if ( !v36 )
+    v33 = ~(unsigned __int16)(-1LL << v30) & v29;
+    SchedulerAssist[5] = v33;
+    if ( !v33 )
     {
       KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
     }

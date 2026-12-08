@@ -19,6 +19,7 @@ NTSTATUS EQoSpIncrementPolicyEpoch()
   {
     v0 = EQoSPolicyEpoch + 1;
   }
-  EQoSpNotifyPolicyChanged((unsigned int)_InterlockedExchange(&EQoSPolicyEpoch, v0));
+  _InterlockedExchange(&EQoSPolicyEpoch, v0);
+  EQoSpNotifyPolicyChanged();
   return EQoSpCheckMinBwPolicyMixtureConflict();
 }

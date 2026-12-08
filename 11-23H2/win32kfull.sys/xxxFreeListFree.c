@@ -31,7 +31,7 @@ void __fastcall xxxFreeListFree(struct tagFREELIST *a1)
       PushW32ThreadLock((__int64)v1, &v5, (__int64)FreeListFree);
       if ( !v2 )
       {
-        xxxClientFreeDDEHandle(*((_QWORD *)v1 + 1), *((unsigned int *)v1 + 4));
+        xxxClientFreeDDEHandle(*((_QWORD *)v1 + 1), *((_DWORD *)v1 + 4));
       }
       ThreadWin32Thread = W32GetThreadWin32Thread((__int64)KeGetCurrentThread());
       *(_QWORD *)(ThreadWin32Thread + 16) = v5;

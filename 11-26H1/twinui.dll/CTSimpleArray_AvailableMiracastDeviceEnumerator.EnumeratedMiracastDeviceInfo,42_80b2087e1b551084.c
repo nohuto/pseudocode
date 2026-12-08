@@ -26,8 +26,7 @@ __int64 __fastcall CTSimpleArray<AvailableMiracastDeviceEnumerator::EnumeratedMi
     || (v7 = CTSimpleArray<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo,4294967294,CTPolicyLocalMem<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo>,CSimpleArrayStandardCompareHelper<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo>,CSimpleArrayStandardMergeHelper<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo>>::_EnsureCapacity(
                a1,
                v6 + 1,
-               (unsigned __int64)a3,
-               0LL),
+               (unsigned __int64)a3),
         v7 >= 0) )
   {
     ++a1[1];

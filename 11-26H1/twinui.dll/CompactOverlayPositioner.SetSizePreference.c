@@ -36,8 +36,7 @@ __int64 __fastcall CompactOverlayPositioner::SetSizePreference(
   {
     v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
            v6,
-           &v15,
-           *(_QWORD *)&a3);
+           &v15);
     if ( v8 == *v7 )
     {
       break;

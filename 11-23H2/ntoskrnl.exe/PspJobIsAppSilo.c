@@ -6,12 +6,14 @@
  *     PsIsServerSilo
  */
 
-char __fastcall PspJobIsAppSilo(__int64 a1, __int64 a2)
+bool __fastcall PspJobIsAppSilo(__int64 a1)
 {
-  LOBYTE(a2) = 0;
+  char v1; // dl
+
+  v1 = 0;
   if ( (*(_DWORD *)(a1 + 1536) & 0x40000000) != 0 )
   {
-    LOBYTE(a2) = !PsIsServerSilo(a1, a2);
+    return !PsIsServerSilo(a1);
   }
-  return a2;
+  return v1;
 }

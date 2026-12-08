@@ -9,7 +9,7 @@
  *     HalpDmaReturnToScatterPool
  */
 
-void __fastcall HalpDmaReturnPageToOwner(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall HalpDmaReturnPageToOwner(__int64 a1, __int64 a2, unsigned __int64 a3)
 {
   unsigned __int64 v4; // rdx
   __int64 v5; // rdx
@@ -27,7 +27,7 @@ void __fastcall HalpDmaReturnPageToOwner(__int64 a1, __int64 a2, __int64 a3)
       {
         v4 = a3;
 LABEL_9:
-        HalpDmaReturnToScatterPool(a1, v4, 0LL, a3);
+        HalpDmaReturnToScatterPool(a1, v4, 0);
         return;
       }
       v7 = (v5 & 8) == 0;

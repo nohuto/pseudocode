@@ -59,66 +59,63 @@ __int64 __fastcall NvmeRegisterForRuntimePowerManagement(_DEVICE_OBJECT *a1, int
   KSPIN_LOCK *v44; // rcx
   _QWORD *v45; // rax
   __int64 v46; // rcx
-  __int64 v47; // r8
-  NTSTATUS v48; // r15d
-  __int64 v49; // r8
-  __int64 v50; // r9
-  int v51; // r10d
-  int v52; // r11d
-  __int64 v53; // rcx
-  __int64 v54; // rax
+  NTSTATUS v47; // r15d
+  __int64 v48; // r8
+  __int64 v49; // r9
+  int v50; // r10d
+  int v51; // r11d
+  __int64 v52; // rcx
+  __int64 v53; // rax
+  __int64 v54; // rcx
   __int64 v55; // rcx
-  __int64 v56; // rcx
+  __int64 v56; // r8
   __int64 v57; // r9
-  __int64 v58; // rcx
-  __int64 v59; // r8
-  __int64 v60; // r9
-  char v61; // [rsp+30h] [rbp-D0h] BYREF
-  char v62; // [rsp+31h] [rbp-CFh] BYREF
-  char v63; // [rsp+32h] [rbp-CEh] BYREF
-  unsigned int v64; // [rsp+34h] [rbp-CCh] BYREF
-  __int64 v65; // [rsp+38h] [rbp-C8h] BYREF
-  __int64 v66; // [rsp+40h] [rbp-C0h] BYREF
+  char v58; // [rsp+30h] [rbp-D0h] BYREF
+  char v59; // [rsp+31h] [rbp-CFh] BYREF
+  char v60; // [rsp+32h] [rbp-CEh] BYREF
+  unsigned int v61; // [rsp+34h] [rbp-CCh] BYREF
+  __int64 v62; // [rsp+38h] [rbp-C8h] BYREF
+  __int64 v63; // [rsp+40h] [rbp-C0h] BYREF
   PDEVICE_OBJECT Pdo; // [rsp+48h] [rbp-B8h] BYREF
   POHANDLE *Handle; // [rsp+50h] [rbp-B0h] BYREF
-  int *v69; // [rsp+58h] [rbp-A8h] BYREF
-  int v70; // [rsp+60h] [rbp-A0h] BYREF
-  _EVENT_DATA_DESCRIPTOR v71[2]; // [rsp+70h] [rbp-90h] BYREF
-  char *v72; // [rsp+90h] [rbp-70h]
-  __int64 v73; // [rsp+98h] [rbp-68h]
-  PDEVICE_OBJECT *v74; // [rsp+A0h] [rbp-60h]
-  __int64 v75; // [rsp+A8h] [rbp-58h]
-  __int64 *v76; // [rsp+B0h] [rbp-50h]
-  __int64 v77; // [rsp+B8h] [rbp-48h]
-  char *v78; // [rsp+C0h] [rbp-40h]
-  __int64 v79; // [rsp+C8h] [rbp-38h]
-  int **v80; // [rsp+D0h] [rbp-30h]
-  __int64 v81; // [rsp+D8h] [rbp-28h]
-  POHANDLE **v82; // [rsp+E0h] [rbp-20h]
-  __int64 v83; // [rsp+E8h] [rbp-18h]
+  int *v66; // [rsp+58h] [rbp-A8h] BYREF
+  int v67; // [rsp+60h] [rbp-A0h] BYREF
+  _EVENT_DATA_DESCRIPTOR v68[2]; // [rsp+70h] [rbp-90h] BYREF
+  char *v69; // [rsp+90h] [rbp-70h]
+  __int64 v70; // [rsp+98h] [rbp-68h]
+  PDEVICE_OBJECT *v71; // [rsp+A0h] [rbp-60h]
+  __int64 v72; // [rsp+A8h] [rbp-58h]
+  __int64 *v73; // [rsp+B0h] [rbp-50h]
+  __int64 v74; // [rsp+B8h] [rbp-48h]
+  char *v75; // [rsp+C0h] [rbp-40h]
+  __int64 v76; // [rsp+C8h] [rbp-38h]
+  int **v77; // [rsp+D0h] [rbp-30h]
+  __int64 v78; // [rsp+D8h] [rbp-28h]
+  POHANDLE **v79; // [rsp+E0h] [rbp-20h]
+  __int64 v80; // [rsp+E8h] [rbp-18h]
   POHANDLE **p_Handle; // [rsp+F0h] [rbp-10h]
-  __int64 v85; // [rsp+F8h] [rbp-8h]
-  int **v86; // [rsp+100h] [rbp+0h]
-  __int64 v87; // [rsp+108h] [rbp+8h]
-  unsigned int *v88; // [rsp+110h] [rbp+10h]
-  __int64 v89; // [rsp+118h] [rbp+18h]
-  __int64 *v90; // [rsp+120h] [rbp+20h]
-  __int64 v91; // [rsp+128h] [rbp+28h]
-  __int64 *v92; // [rsp+130h] [rbp+30h]
-  __int64 v93; // [rsp+138h] [rbp+38h]
+  __int64 v82; // [rsp+F8h] [rbp-8h]
+  int **v83; // [rsp+100h] [rbp+0h]
+  __int64 v84; // [rsp+108h] [rbp+8h]
+  unsigned int *v85; // [rsp+110h] [rbp+10h]
+  __int64 v86; // [rsp+118h] [rbp+18h]
+  __int64 *v87; // [rsp+120h] [rbp+20h]
+  __int64 v88; // [rsp+128h] [rbp+28h]
+  __int64 *v89; // [rsp+130h] [rbp+30h]
+  __int64 v90; // [rsp+138h] [rbp+38h]
   PDEVICE_OBJECT *p_Pdo; // [rsp+140h] [rbp+40h]
-  __int64 v95; // [rsp+148h] [rbp+48h]
+  __int64 v92; // [rsp+148h] [rbp+48h]
 
-  v65 = a3;
+  v62 = a3;
   IsDisableDfx = 0;
   Handle = a4;
   v5 = 0LL;
-  v69 = a2;
+  v66 = a2;
   v6 = 0LL;
   Pdo = a1;
   v7 = a2;
   v8 = 1;
-  v64 = 0;
+  v61 = 0;
   if ( RuntimePowerDisabled )
   {
     return 0LL;
@@ -128,7 +125,7 @@ __int64 __fastcall NvmeRegisterForRuntimePowerManagement(_DEVICE_OBJECT *a1, int
   {
     v6 = (char *)a1->DeviceExtension;
     v11 = DeviceExtension[2];
-    v66 = DeviceExtension[1];
+    v63 = DeviceExtension[1];
 LABEL_8:
     IsDisableDfx = NvmeControllerIsDisableDfx(v11);
     goto LABEL_9;
@@ -138,7 +135,7 @@ LABEL_8:
     return 3221225485LL;
   }
   v5 = (unsigned int *)a1->DeviceExtension;
-  v66 = DeviceExtension[4];
+  v63 = DeviceExtension[4];
   if ( (*(_DWORD *)(DeviceExtension[50] + 184LL) & 0x40000000) != 0 )
   {
     v11 = DeviceExtension[142];
@@ -161,7 +158,7 @@ LABEL_9:
         v20 = v16;
       }
       v21 = 0;
-      v64 = v20;
+      v61 = v20;
       if ( v19 )
       {
         do
@@ -187,7 +184,7 @@ LABEL_9:
   }
   *Pool = 3;
   Pool[24] = v12;
-  *((_QWORD *)Pool + 11) = v65;
+  *((_QWORD *)Pool + 11) = v62;
   if ( v5 )
   {
     RaidCheckAndReportDeviceD0OnlyToPoFx(v5, (__int64)v7, (__int64)Pool);
@@ -242,7 +239,7 @@ LABEL_28:
       *(_QWORD *)(v42 + 8 * v41) = *((_QWORD *)v39 + 1);
     }
     while ( v37 < v28[v31 + 33] );
-    v7 = v69;
+    v7 = v66;
     goto LABEL_31;
   }
 LABEL_32:
@@ -292,12 +289,12 @@ LABEL_32:
   }
   KeInitializeSpinLock(v44);
 LABEL_44:
-  v48 = PoFxRegisterDevice(Pdo, (PPO_FX_DEVICE)v28, Handle);
-  if ( v48 >= 0 )
+  v47 = PoFxRegisterDevice(Pdo, (PPO_FX_DEVICE)v28, Handle);
+  if ( v47 >= 0 )
   {
     if ( IsDisableDfx )
     {
-      RaidNotifyPoAboutDFxOptOut(v66, v7[3] & 0x40);
+      RaidNotifyPoAboutDFxOptOut(v63, v7[3] & 0x40);
     }
     if ( v6 )
     {
@@ -305,77 +302,68 @@ LABEL_44:
       {
         if ( tlgKeywordOn(v46, 0x400000000000LL) )
         {
-          v53 = *((_QWORD *)v6 + 2);
-          v54 = *(_QWORD *)(v53 + 128);
-          v73 = 16LL;
-          v72 = (char *)(v54 + 1032);
-          v74 = (PDEVICE_OBJECT *)(v6 + 160);
-          v75 = 16LL;
-          v55 = *(unsigned int *)(*(_QWORD *)(v53 + 128) + 56LL);
-          v76 = (__int64 *)&v70;
-          v62 = v6[100];
-          v78 = &v62;
-          v63 = v6[101];
-          v80 = (int **)&v63;
-          v61 = v6[102];
-          v82 = (POHANDLE **)&v61;
+          v52 = *((_QWORD *)v6 + 2);
+          v53 = *(_QWORD *)(v52 + 128);
+          v70 = 16LL;
+          v69 = (char *)(v53 + 1032);
+          v71 = (PDEVICE_OBJECT *)(v6 + 160);
+          v72 = 16LL;
+          v54 = *(unsigned int *)(*(_QWORD *)(v52 + 128) + 56LL);
+          v73 = (__int64 *)&v67;
+          v59 = v6[100];
+          v75 = &v59;
+          v60 = v6[101];
+          v77 = (int **)&v60;
+          v58 = v6[102];
+          v79 = (POHANDLE **)&v58;
           p_Handle = &Handle;
-          LODWORD(v69) = v7[2];
-          v86 = &v69;
-          v88 = &v64;
-          LODWORD(v65) = v7[3];
-          v90 = &v65;
-          v92 = &v66;
+          LODWORD(v66) = v7[2];
+          v83 = &v66;
+          v85 = &v61;
+          LODWORD(v62) = v7[3];
+          v87 = &v62;
+          v89 = &v63;
           p_Pdo = &Pdo;
-          v70 = v55;
-          v77 = 4LL;
-          v79 = 1LL;
-          v81 = 1LL;
-          v83 = 1LL;
-          LODWORD(Handle) = v50;
-          v85 = 4LL;
-          v87 = 4LL;
-          v89 = 4LL;
-          v91 = 4LL;
-          LODWORD(v66) = v52;
-          v93 = 4LL;
-          LODWORD(Pdo) = v51;
-          v95 = 4LL;
-          tlgWriteTransfer_EtwWriteTransfer(v55, byte_140167871, v49, v50, 0xEu, v71);
+          v67 = v54;
+          v74 = 4LL;
+          v76 = 1LL;
+          v78 = 1LL;
+          v80 = 1LL;
+          LODWORD(Handle) = v49;
+          v82 = 4LL;
+          v84 = 4LL;
+          v86 = 4LL;
+          v88 = 4LL;
+          LODWORD(v63) = v51;
+          v90 = 4LL;
+          LODWORD(Pdo) = v50;
+          v92 = 4LL;
+          tlgWriteTransfer_EtwWriteTransfer(v54, byte_140167871, v48, v49, 0xEu, v68);
         }
       }
     }
-    else if ( v5 )
+    else if ( v5 && (unsigned int)dword_140175178 > 5 && tlgKeywordOn((unsigned int)*v7, 0x400000000000LL) )
     {
-      v56 = (unsigned int)*v7;
-      v57 = 0LL;
-      if ( (unsigned int)v56 >= 2 )
-      {
-        v57 = (unsigned int)v7[4];
-      }
-      if ( (unsigned int)dword_140175178 > 5 && tlgKeywordOn(v56, 0x400000000000LL, v47, v57) )
-      {
-        v73 = 16LL;
-        v72 = (char *)(v5 + 258);
-        LODWORD(Pdo) = v58;
-        v74 = &Pdo;
-        LODWORD(v66) = v7[2];
-        v76 = &v66;
-        LODWORD(v65) = v64;
-        v78 = (char *)&v65;
-        LODWORD(v69) = v7[3];
-        v80 = &v69;
-        v82 = &Handle;
-        v75 = 4LL;
-        v77 = 4LL;
-        v79 = 4LL;
-        v81 = 4LL;
-        LODWORD(Handle) = v60;
-        v83 = 4LL;
-        tlgWriteTransfer_EtwWriteTransfer(v58, (unsigned __int8 *)dword_1401677EF, v59, v60, 8u, v71);
-      }
+      v70 = 16LL;
+      v69 = (char *)(v5 + 258);
+      LODWORD(Pdo) = v55;
+      v71 = &Pdo;
+      LODWORD(v63) = v7[2];
+      v73 = &v63;
+      LODWORD(v62) = v61;
+      v75 = (char *)&v62;
+      LODWORD(v66) = v7[3];
+      v77 = &v66;
+      v79 = &Handle;
+      v72 = 4LL;
+      v74 = 4LL;
+      v76 = 4LL;
+      v78 = 4LL;
+      LODWORD(Handle) = v57;
+      v80 = 4LL;
+      tlgWriteTransfer_EtwWriteTransfer(v55, (unsigned __int8 *)dword_1401677EF, v56, v57, 8u, v68);
     }
   }
   ExFreePoolWithTag(v28, 'OPaR');
-  return (unsigned int)v48;
+  return (unsigned int)v47;
 }

@@ -16,8 +16,7 @@ __int64 __fastcall winrt::implements<winrt::impl::key_value_pair<winrt::Windows:
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>,
-         a1);
+         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>);
   v4 = 0LL;
   if ( v2 )
   {

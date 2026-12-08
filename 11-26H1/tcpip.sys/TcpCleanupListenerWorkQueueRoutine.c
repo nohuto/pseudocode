@@ -50,7 +50,7 @@ void __fastcall TcpCleanupListenerWorkQueueRoutine(_QWORD *a1)
     v7 = (_DWORD *)*(v2 - 8);
     if ( v7 )
     {
-      InetInspectCleanupEndpoint(v7, v5);
+      InetInspectCleanupEndpoint(v7);
     }
     InetCleanupSs((__int64)(v4 + 16), *(v2 - 13));
     v8 = *(v2 - 11);

@@ -227,101 +227,98 @@ void __fastcall xxxFreeWindow(struct tagDESKTOP *a1, __int64 a2)
   _DWORD *v97; // rcx
   _DWORD *v98; // rax
   _DWORD *v99; // rcx
-  __int64 v100; // r8
-  __int64 v101; // r9
-  __int64 v102; // rax
-  __int64 **v103; // rdx
+  __int64 v100; // rax
   __int64 *QMsg; // rax
-  __int64 v105; // rcx
-  __int64 v106; // rdi
-  __int64 v107; // rcx
-  __int64 v108; // rdi
-  __int64 v109; // rcx
-  __int64 v110; // rax
-  __int64 v111; // rcx
-  EWNDOBJ *v112; // rdi
-  __int64 *v113; // r14
-  __int64 v114; // rdi
-  int v115; // eax
-  struct tagDESKTOP *v116; // rdx
-  __int64 v117; // rdx
-  __int64 v118; // rcx
-  __int64 v119; // rax
+  __int64 v102; // rcx
+  __int64 v103; // rdi
+  __int64 v104; // rcx
+  __int64 v105; // rdi
+  __int64 v106; // rcx
+  __int64 v107; // rax
+  __int64 v108; // rcx
+  EWNDOBJ *v109; // rdi
+  __int64 *v110; // r14
+  __int64 v111; // rdi
+  int v112; // eax
+  struct tagDESKTOP *v113; // rdx
+  __int64 v114; // rdx
+  __int64 v115; // rcx
+  __int64 v116; // rax
   char *Spb; // rax
-  EPOINTFIX *v121; // rax
-  char *v122; // rax
-  void *v123; // rax
-  struct tagWND *v124; // rcx
-  void *v125; // rax
-  __int64 v126; // rax
-  __int64 v127; // rcx
-  EPOINTFIX *v128; // rax
-  __int64 v129; // r8
-  int v130; // eax
-  bool v131; // zf
-  EPOINTFIX *v132; // rax
-  __int64 v133; // rax
-  EPOINTFIX *v134; // rax
-  __int64 v135; // rax
-  EPOINTFIX *v136; // rax
-  __int64 v137; // rax
-  EPOINTFIX *v138; // rax
-  __int64 v139; // rax
-  __int64 v140; // rcx
-  __int64 v141; // rdi
-  void *v142; // rax
-  __int64 v143; // rax
+  EPOINTFIX *v118; // rax
+  char *v119; // rax
+  void *v120; // rax
+  struct tagWND *v121; // rcx
+  void *v122; // rax
+  __int64 v123; // rax
+  __int64 v124; // rcx
+  EPOINTFIX *v125; // rax
+  __int64 v126; // r8
+  int v127; // eax
+  bool v128; // zf
+  EPOINTFIX *v129; // rax
+  __int64 v130; // rax
+  EPOINTFIX *v131; // rax
+  __int64 v132; // rax
+  EPOINTFIX *v133; // rax
+  __int64 v134; // rax
+  EPOINTFIX *v135; // rax
+  __int64 v136; // rax
+  __int64 v137; // rcx
+  __int64 v138; // rdi
+  void *v139; // rax
+  __int64 v140; // rax
   __int64 ProcessWindowStation; // rax
-  _QWORD *v145; // rdi
-  EPOINTFIX *v146; // rax
-  EPOINTFIX *v147; // rax
-  EPOINTFIX *v148; // rax
+  _QWORD *v142; // rdi
+  EPOINTFIX *v143; // rax
+  EPOINTFIX *v144; // rax
+  EPOINTFIX *v145; // rax
+  __int64 v146; // rdx
+  struct tagWND *v147; // rcx
+  __int64 v148; // r8
   __int64 v149; // rdx
-  struct tagWND *v150; // rcx
-  __int64 v151; // r8
-  __int64 v152; // rdx
-  __int64 v153; // r8
-  __int64 v154; // rax
-  __int64 v155; // rdi
-  __int64 v156; // rdx
-  __int64 *v157; // rax
-  _DWORD *v158; // rax
-  void *v159; // rcx
-  int v160; // edx
-  __int64 v161; // rcx
-  __int64 v162; // rcx
-  __int64 v163; // rdi
-  void *v164; // rax
-  EPOINTFIX *v165; // rax
+  __int64 v150; // r8
+  __int64 v151; // rax
+  __int64 v152; // rdi
+  __int64 v153; // rdx
+  __int64 *v154; // rax
+  _DWORD *v155; // rax
+  void *v156; // rcx
+  int v157; // edx
+  __int64 v158; // rcx
+  __int64 v159; // rcx
+  __int64 v160; // rdi
+  void *v161; // rax
+  EPOINTFIX *v162; // rax
+  __int64 v163; // rax
+  void *v164; // rcx
+  __int64 v165; // rcx
   __int64 v166; // rax
-  void *v167; // rcx
-  __int64 v168; // rcx
-  __int64 v169; // rax
-  __int64 v170; // rdx
+  __int64 v167; // rdx
   _QWORD *CurrentProcessWin32Process; // rax
   __int64 *ClassPtr; // rax
-  __int64 v173; // rcx
-  __int64 v174; // rax
-  __int64 v175; // [rsp+30h] [rbp-59h]
-  __int64 v176[2]; // [rsp+40h] [rbp-49h] BYREF
-  __int128 v177; // [rsp+50h] [rbp-39h] BYREF
-  __int64 v178; // [rsp+60h] [rbp-29h] BYREF
-  __int64 v179; // [rsp+70h] [rbp-19h] BYREF
-  __int128 v180; // [rsp+80h] [rbp-9h] BYREF
-  __int64 v181; // [rsp+90h] [rbp+7h]
-  __int128 v182; // [rsp+98h] [rbp+Fh] BYREF
-  __int64 v183; // [rsp+A8h] [rbp+1Fh]
-  struct tagSwitchWndInfo *v184; // [rsp+F0h] [rbp+67h] BYREF
-  __int64 v185; // [rsp+F8h] [rbp+6Fh] BYREF
+  __int64 v170; // rcx
+  __int64 v171; // rax
+  __int64 v172; // [rsp+30h] [rbp-59h]
+  __int64 v173[2]; // [rsp+40h] [rbp-49h] BYREF
+  __int128 v174; // [rsp+50h] [rbp-39h] BYREF
+  __int64 v175; // [rsp+60h] [rbp-29h] BYREF
+  __int64 v176; // [rsp+70h] [rbp-19h] BYREF
+  __int128 v177; // [rsp+80h] [rbp-9h] BYREF
+  __int64 v178; // [rsp+90h] [rbp+7h]
+  __int128 v179; // [rsp+98h] [rbp+Fh] BYREF
+  __int64 v180; // [rsp+A8h] [rbp+1Fh]
+  struct tagSwitchWndInfo *v181; // [rsp+F0h] [rbp+67h] BYREF
+  __int64 v182; // [rsp+F8h] [rbp+6Fh] BYREF
 
-  v185 = a2;
-  v182 = 0LL;
-  v183 = 0LL;
+  v182 = a2;
+  v179 = 0LL;
+  v180 = 0LL;
   v4 = PtiCurrent();
   v5 = 0;
   if ( *(char *)(*(_QWORD *)(v3 + 40) + 20LL) >= 0 && !(unsigned int)IsMotherDesktopWindow((__int64)a1) )
   {
-    LODWORD(v185) = 0x20000;
+    LODWORD(v182) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 4498);
   }
   if ( (unsigned int)Feature_Servicing_ImeRefcountingBugcheckHang__private_IsEnabledDeviceUsage() )
@@ -343,9 +340,7 @@ void __fastcall xxxFreeWindow(struct tagDESKTOP *a1, __int64 a2)
         v12 = (void *)ReferenceDwmApiPort(v11);
         DwmAsyncShellWindowChange(v12, 0LL, v10);
       }
-      if ( (unsigned int)tagKERNELDESKTOPINFO::RedirectedFieldfDeferredDesktopRotation<unsigned int>::operator unsigned int(
-                           *(_QWORD *)(*((_QWORD *)a1 + 3) + 8LL) + 250LL,
-                           *((_QWORD *)a1 + 3)) )
+      if ( (unsigned int)tagKERNELDESKTOPINFO::RedirectedFieldfDeferredDesktopRotation<unsigned int>::operator unsigned int(*(_QWORD *)(*((_QWORD *)a1 + 3) + 8LL) + 250LL) )
       {
         v5 = 1;
       }
@@ -451,38 +446,38 @@ LABEL_21:
     {
       if ( v35 <= 0x2AAu && !(unsigned int)operator&(*((_DWORD *)v4 + 124), 1) )
       {
-        LODWORD(v175) = v42;
-        SfnDWORD((__int64 *)a1, 112LL, 0LL, 0LL, 0LL, *(_QWORD *)(gpsi + 8LL * v43 - 4608), v175, 0LL);
+        LODWORD(v172) = v42;
+        SfnDWORD((__int64 *)a1, 112, 0LL, 0LL, 0LL, *(_QWORD *)(gpsi + 8LL * v43 - 4608), v172, 0LL);
       }
     }
     else
     {
       mpFnidPfn[((_BYTE)v35 + 6) & 0x1F](a1, 112LL, 0LL);
     }
-    LOWORD(v185) = 0x4000;
-    tagWND::RedirectedFieldfnid<unsigned short>::operator|=((__int64)a1 + 87, &v185);
+    LOWORD(v182) = 0x4000;
+    tagWND::RedirectedFieldfnid<unsigned short>::operator|=((__int64)a1 + 87, &v182);
   }
-  LOWORD(v185) = 0x8000;
-  tagWND::RedirectedFieldfnid<unsigned short>::operator|=((__int64)a1 + 87, &v185);
-  v185 = 0LL;
-  if ( tagWND::RedirectedFieldpExtraBytes::operator!=<unsigned __int64>((__int64)a1 + 315, &v185) )
+  LOWORD(v182) = 0x8000;
+  tagWND::RedirectedFieldfnid<unsigned short>::operator|=((__int64)a1 + 87, &v182);
+  v182 = 0LL;
+  if ( tagWND::RedirectedFieldpExtraBytes::operator!=<unsigned __int64>((__int64)a1 + 315, &v182) )
   {
-    v185 = -1LL;
-    if ( tagWND::RedirectedFieldpExtraBytes::operator!=<unsigned __int64>(v44, &v185) )
+    v182 = -1LL;
+    if ( tagWND::RedirectedFieldpExtraBytes::operator!=<unsigned __int64>(v44, &v182) )
     {
       if ( (*(_DWORD *)(*((_QWORD *)a1 + 5) + 232LL) & 0x10) != 0 )
       {
         v82 = tagWND::RedirectedFieldpExtraBytes::operator<unsigned __int64> unsigned __int64(v45);
         Win32HeapFree(v83, &v83[v82]);
-        LODWORD(v185) = 0;
-        tagWND::RedirectedFieldpExtraBytes::operator=<int>((__int64)a1 + 315, (int *)&v185);
+        LODWORD(v182) = 0;
+        tagWND::RedirectedFieldpExtraBytes::operator=<int>((__int64)a1 + 315, (int *)&v182);
       }
       else
       {
         v46 = tagWND::RedirectedFieldpExtraBytes::operator<unsigned __int64> unsigned __int64(v45);
-        LODWORD(v184) = 0;
+        LODWORD(v181) = 0;
         v47 = v46;
-        tagWND::RedirectedFieldpExtraBytes::operator=<int>(v48, (int *)&v184);
+        tagWND::RedirectedFieldpExtraBytes::operator=<int>(v48, (int *)&v181);
         if ( (*(_DWORD *)(PsGetCurrentProcess(v50, v49) + 1124) & 0x40000008) == 0
           && !(unsigned int)operator&(*((_DWORD *)v4 + 124), 1) )
         {
@@ -491,8 +486,8 @@ LABEL_21:
       }
     }
   }
-  LODWORD(v184) = 0;
-  tagWND::RedirectedFieldcbwndExtra<int>::operator=((__int64)a1 + 177, &v184);
+  LODWORD(v181) = 0;
+  tagWND::RedirectedFieldcbwndExtra<int>::operator=((__int64)a1 + 177, &v181);
   v51 = (struct tagDESKTOP *)((char *)a1 + 120);
   if ( SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)a1 + 120) )
   {
@@ -507,8 +502,8 @@ LABEL_21:
       SharedPointerBase<tagSBINFO>::operator unsigned __int64(v58 + 200);
       v59 = SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)a1 + 120);
       v60 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)(v59 + 200));
-      v177 = *(_OWORD *)LockPointer(&v178, (__int64)v60, v61);
-      HMAssignmentLock((__int64)&v177, 0LL);
+      v174 = *(_OWORD *)LockPointer(&v175, (__int64)v60, v61);
+      HMAssignmentLock((__int64)&v174, 0LL);
     }
   }
   if ( (*gpsi & 4) != 0 && a1 == *((struct tagDESKTOP **)v4 + 99) )
@@ -600,19 +595,19 @@ LABEL_21:
     xxxRemoveShadow(a1);
   }
   DestroyWindowSmIcon(a1);
-  v184 = 0LL;
-  tagWND::RedirectedFieldhIcon<HICON__ *>::operator=((__int64)a1 + 313, &v184);
+  v181 = 0LL;
+  tagWND::RedirectedFieldhIcon<HICON__ *>::operator=((__int64)a1 + 313, &v181);
   v84 = *((_QWORD *)a1 + 18);
   if ( v84 && *(_QWORD *)(v84 + 24) )
   {
-    v181 = 0LL;
-    v180 = 0LL;
+    v178 = 0LL;
+    v177 = 0LL;
     Prop = GetProp((__int64)a1, (unsigned __int16)atomDDETrack, 1u);
     if ( Prop )
     {
-      *(_QWORD *)&v180 = *((_QWORD *)v4 + 53);
-      *((_QWORD *)v4 + 53) = &v180;
-      *((_QWORD *)&v180 + 1) = Prop;
+      *(_QWORD *)&v177 = *((_QWORD *)v4 + 53);
+      *((_QWORD *)v4 + 53) = &v177;
+      *((_QWORD *)&v177 + 1) = Prop;
       HMLockObject(Prop);
       xxxDDETrackWindowDying(v86, Prop);
       ThreadUnlock1(v88, v87, v89);
@@ -634,7 +629,7 @@ LABEL_21:
   {
     PostIAMShellHookMessage(0x12u, *(_QWORD *)a1);
   }
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v185);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)&v182);
   HandleFullWindowDestruction((__int64)a1);
   if ( (tagWND::RedirectedFieldfnid<unsigned short>::operator unsigned short((__int64)a1 + 87) & 0x2FFF) == 0x2A0 )
   {
@@ -642,10 +637,10 @@ LABEL_21:
     v93 = v92;
     if ( v92 )
     {
-      v184 = *(struct tagSwitchWndInfo **)(v92 + 8);
-      if ( v184 )
+      v181 = *(struct tagSwitchWndInfo **)(v92 + 8);
+      if ( v181 )
       {
-        RemoveSwitchWindowInfo(&v184);
+        RemoveSwitchWindowInfo(&v181);
         *(_QWORD *)(v93 + 8) = 0LL;
       }
     }
@@ -690,15 +685,15 @@ LABEL_21:
     ClearSendMessages((__int64)a1);
   }
   CleanupWindowRedirection((__int64)a1);
-  v184 = 0LL;
-  if ( tagWND::RedirectedFieldhrgnUpdate<HRGN__ *>::operator!=((__int64)a1 + 176, &v184)
+  v181 = 0LL;
+  if ( tagWND::RedirectedFieldhrgnUpdate<HRGN__ *>::operator!=((__int64)a1 + 176, &v181)
     || (*(_BYTE *)(*((_QWORD *)a1 + 5) + 17LL) & 0x10) != 0 )
   {
     DecPaintCount((__int64)a1);
-    v102 = tagWND::RedirectedFieldhrgnUpdate<HRGN__ *>::operator HRGN__ *((__int64)a1 + 176);
-    DeleteMaybeSpecialRgn(v102);
-    v184 = 0LL;
-    tagWND::RedirectedFieldhrgnUpdate<HRGN__ *>::operator=((__int64)a1 + 176, &v184);
+    v100 = tagWND::RedirectedFieldhrgnUpdate<HRGN__ *>::operator HRGN__ *((__int64)a1 + 176);
+    DeleteMaybeSpecialRgn(v100);
+    v181 = 0LL;
+    tagWND::RedirectedFieldhrgnUpdate<HRGN__ *>::operator=((__int64)a1 + 176, &v181);
     ClrWF(a1, 0x110u);
   }
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 17LL) & 0xA) != 0 )
@@ -706,55 +701,54 @@ LABEL_21:
     ClrWF(a1, 0x108u);
     ClrWF(a1, 0x102u);
   }
-  v103 = (__int64 **)((char *)v4 + 816);
   if ( *((_QWORD *)v4 + 102) )
   {
-    QMsg = FindQMsg(v4, v103, a1, 0x12u, 0x12u, 1);
+    QMsg = FindQMsg(v4, (__int64 **)v4 + 102, a1, 0x12u, 0x12u, 1);
     if ( QMsg )
     {
       PostQuitMessage(*((_DWORD *)QMsg + 8));
     }
   }
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0xC0) == 0x40
-    && !SharedPointerBase<tagWND>::operator==((_QWORD *)a1 + 21, (__int64)v103, v100, v101) )
+    && !SharedPointerBase<tagWND>::operator==((_QWORD *)a1 + 21) )
   {
-    LODWORD(v184) = 0x20000;
+    LODWORD(v181) = 0x20000;
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 4938);
   }
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0xC0) != 0x40
     && HmgLockResultBase<META>::operator bool((_QWORD *)a1 + 21) )
   {
-    v106 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v105);
+    v103 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v102);
     if ( UnlockWndMenu(a1) )
     {
-      DestroyMenu(v106);
+      DestroyMenu(v103);
     }
   }
   if ( HmgLockResultBase<META>::operator bool((_QWORD *)a1 + 20) )
   {
-    v108 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v107);
-    if ( v108 == *(_QWORD *)(*((_QWORD *)a1 + 3) + 64LL) )
+    v105 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v104);
+    if ( v105 == *(_QWORD *)(*((_QWORD *)a1 + 3) + 64LL) )
     {
       UnlockWndMenuSys(a1);
     }
     else if ( UnlockWndMenuSys(a1) )
     {
-      DestroyMenu(v108);
+      DestroyMenu(v105);
     }
   }
-  v109 = *((_QWORD *)a1 + 3);
-  if ( v109 )
+  v106 = *((_QWORD *)a1 + 3);
+  if ( v106 )
   {
-    v110 = *(_QWORD *)(v109 + 56);
-    if ( v110 && a1 == *(struct tagDESKTOP **)(v110 + 80) )
+    v107 = *(_QWORD *)(v106 + 56);
+    if ( v107 && a1 == *(struct tagDESKTOP **)(v107 + 80) )
     {
-      v111 = *(_QWORD *)(v109 + 56);
+      v108 = *(_QWORD *)(v106 + 56);
 LABEL_146:
-      UnlockNotifyWindow((struct tagMENU *)v111);
+      UnlockNotifyWindow((struct tagMENU *)v108);
       goto LABEL_147;
     }
-    v111 = *(_QWORD *)(v109 + 64);
-    if ( v111 && a1 == *(struct tagDESKTOP **)(v111 + 80) )
+    v108 = *(_QWORD *)(v106 + 64);
+    if ( v108 && a1 == *(struct tagDESKTOP **)(v108 + 80) )
     {
       goto LABEL_146;
     }
@@ -762,11 +756,11 @@ LABEL_146:
 LABEL_147:
   if ( gcountPWO )
   {
-    v112 = (EWNDOBJ *)InternalRemoveProp((__int64)a1, (unsigned __int16)atomWndObj, 1u);
-    if ( v112 )
+    v109 = (EWNDOBJ *)InternalRemoveProp((__int64)a1, (unsigned __int16)atomWndObj, 1u);
+    if ( v109 )
     {
       GreLockVisRgn(*(_QWORD *)(gpDispInfo + 40LL));
-      GreDeleteWnd(v112);
+      GreDeleteWnd(v109);
       --gcountPWO;
       GreUnlockVisRgn(*(_QWORD *)(gpDispInfo + 40LL));
     }
@@ -775,81 +769,81 @@ LABEL_147:
   GreDeleteSpriteOverlapPresent(*(_QWORD **)(gpDispInfo + 40LL), *(HWND *)a1);
   GreUnlockSprite(*(_QWORD *)(gpDispInfo + 40LL));
   GreLockVisRgn(*(_QWORD *)(gpDispInfo + 40LL));
-  v113 = (__int64 *)(gpDispInfo + 24LL);
-  v114 = *(_QWORD *)(gpDispInfo + 24LL);
-  if ( v114 )
+  v110 = (__int64 *)(gpDispInfo + 24LL);
+  v111 = *(_QWORD *)(gpDispInfo + 24LL);
+  if ( v111 )
   {
     while ( 1 )
     {
-      v115 = *(_DWORD *)(v114 + 64);
-      if ( (v115 & 0x400800) != 0 )
+      v112 = *(_DWORD *)(v111 + 64);
+      if ( (v112 & 0x400800) != 0 )
       {
 LABEL_166:
-        v119 = *(_QWORD *)v114;
-        v113 = (__int64 *)v114;
+        v116 = *(_QWORD *)v111;
+        v110 = (__int64 *)v111;
         goto LABEL_167;
       }
-      v116 = *(struct tagDESKTOP **)(v114 + 16);
-      if ( v116 == a1 || *(struct tagDESKTOP **)(v114 + 24) == a1 || *(struct tagDESKTOP **)(v114 + 32) == a1 )
+      v113 = *(struct tagDESKTOP **)(v111 + 16);
+      if ( v113 == a1 || *(struct tagDESKTOP **)(v111 + 24) == a1 || *(struct tagDESKTOP **)(v111 + 32) == a1 )
       {
         break;
       }
 LABEL_165:
-      v119 = *v113;
-      if ( v114 == *v113 )
+      v116 = *v110;
+      if ( v111 == *v110 )
       {
         goto LABEL_166;
       }
 LABEL_167:
-      v114 = v119;
-      if ( !v119 )
+      v111 = v116;
+      if ( !v116 )
       {
         v51 = (struct tagDESKTOP *)((char *)a1 + 120);
         goto LABEL_169;
       }
     }
-    if ( (v115 & 2) == 0 )
+    if ( (v112 & 2) == 0 )
     {
-      if ( v114 == *(_QWORD *)(SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)v116 + 136) + 40)
-        || v114 != *(_QWORD *)(v117 + 248) )
+      if ( v111 == *(_QWORD *)(SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)v113 + 136) + 40)
+        || v111 != *(_QWORD *)(v114 + 248) )
       {
         if ( !gbIgnoreStressedOutStuff
-          && v114 == *(_QWORD *)(SharedPointerBase<tagSBINFO>::operator unsigned __int64(v118) + 40) )
+          && v111 == *(_QWORD *)(SharedPointerBase<tagSBINFO>::operator unsigned __int64(v115) + 40) )
         {
-          LODWORD(v184) = 0x20000;
+          LODWORD(v181) = 0x20000;
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 5041);
         }
-        if ( (*(_DWORD *)(v114 + 64) & 0xC0) != 0 )
+        if ( (*(_DWORD *)(v111 + 64) & 0xC0) != 0 )
         {
-          DeleteHrgnClip(v114);
+          DeleteHrgnClip(v111);
         }
 LABEL_164:
-        InvalidateDCE(v114);
+        InvalidateDCE(v111);
         goto LABEL_165;
       }
-      *(_QWORD *)(v117 + 248) = 0LL;
+      *(_QWORD *)(v114 + 248) = 0LL;
       goto LABEL_191;
     }
-    if ( (v115 & 0x1000) != 0 )
+    if ( (v112 & 0x1000) != 0 )
     {
-      if ( *(struct tagTHREADINFO **)(v114 + 72) != v4 )
+      if ( *(struct tagTHREADINFO **)(v111 + 72) != v4 )
       {
 LABEL_191:
-        DestroyCacheDC((__int64)v113, *(_QWORD *)(v114 + 8));
+        DestroyCacheDC((__int64)v110, *(_QWORD *)(v111 + 8));
         goto LABEL_165;
       }
-      v130 = ReleaseCacheDC(*(_QWORD *)(v114 + 8), 0LL);
-      if ( v130 == 1 )
+      v127 = ReleaseCacheDC(*(_QWORD *)(v111 + 8), 0LL);
+      if ( v127 == 1 )
       {
         goto LABEL_165;
       }
-      v131 = v130 == 2;
+      v128 = v127 == 2;
     }
     else
     {
-      v131 = (unsigned int)GreSetDCOwnerEx(*(_QWORD *)(v114 + 8), 2147483666LL, 0LL, 0LL) == 0;
+      v128 = (unsigned int)GreSetDCOwnerEx(*(_QWORD *)(v111 + 8), 2147483666LL, 0LL, 0LL) == 0;
     }
-    if ( !v131 )
+    if ( !v128 )
     {
       goto LABEL_164;
     }
@@ -861,14 +855,14 @@ LABEL_169:
   {
     Spb = (char *)FindSpb((__int64 *)a1);
     FreeSpb(Spb);
-    v121 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)&gspwndLockUpdate);
-    HMAssignmentUnlock((__int64)v121);
+    v118 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)&gspwndLockUpdate);
+    HMAssignmentUnlock((__int64)v118);
     gptiLockUpdate = 0LL;
   }
   if ( *(char *)(*((_QWORD *)a1 + 5) + 16LL) < 0 )
   {
-    v122 = (char *)FindSpb((__int64 *)a1);
-    FreeSpb(v122);
+    v119 = (char *)FindSpb((__int64 *)a1);
+    FreeSpb(v119);
   }
   if ( (tagWND::RedirectedFieldfnid<unsigned short>::operator unsigned short((__int64)a1 + 87) & 0x2FFF) != 0x29D )
   {
@@ -876,89 +870,89 @@ LABEL_169:
   }
   if ( SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)a1 + 152) )
   {
-    v123 = (void *)SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)a1 + 152);
-    Win32HeapFree(*(void **)(*((_QWORD *)a1 + 3) + 136LL), v123);
+    v120 = (void *)SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)a1 + 152);
+    Win32HeapFree(*(void **)(*((_QWORD *)a1 + 3) + 136LL), v120);
     tagWND::SharedPointerFieldpSBInfo<tagSBINFO>::operator=((_QWORD *)a1 + 19, 0LL);
   }
   if ( tagWND::HasState((__int64)a1, 0x10000) )
   {
-    NotifyOverlayWindow(v124, 0);
+    NotifyOverlayWindow(v121, 0);
   }
   if ( HmgLockResultBase<META>::operator bool((_QWORD *)a1 + 23) )
   {
-    v125 = (void *)SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)a1 + 184);
-    Win32HeapFree(*(void **)(*((_QWORD *)a1 + 3) + 136LL), v125);
+    v122 = (void *)SharedPointerBase<tagSBINFO>::operator unsigned __int64((__int64)a1 + 184);
+    Win32HeapFree(*(void **)(*((_QWORD *)a1 + 3) + 136LL), v122);
     tagWND::ProtectedLargeUnicodeStringWNDstrName::SharedPointerFieldBuffer<unsigned short>::operator=(
       (_QWORD *)a1 + 23,
       0LL);
-    LODWORD(v184) = 0;
+    LODWORD(v181) = 0;
     tagWND::ProtectedLargeUnicodeStringWNDstrName::RedirectedFieldLength<unsigned long>::operator=(
       (__int64)a1 + 192,
-      &v184);
+      &v181);
   }
   ResetWindowTransform((__int64)a1);
-  v126 = *((_QWORD *)a1 + 3);
-  if ( !v126
-    || a1 == (struct tagDESKTOP *)SharedPointerBase<tagSBINFO>::operator unsigned __int64(*(_QWORD *)(v126 + 8) + 24LL) )
+  v123 = *((_QWORD *)a1 + 3);
+  if ( !v123
+    || a1 == (struct tagDESKTOP *)SharedPointerBase<tagSBINFO>::operator unsigned __int64(*(_QWORD *)(v123 + 8) + 24LL) )
   {
-    v132 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 104));
-    v133 = UnlockPointer((__int64)v132);
-    HMAssignmentUnlock(v133);
+    v129 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 104));
+    v130 = UnlockPointer((__int64)v129);
+    HMAssignmentUnlock(v130);
   }
   else
   {
-    SharedPointerBase<tagSBINFO>::operator unsigned __int64(v127);
-    v128 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 104));
-    v177 = *(_OWORD *)LockPointer(&v179, (__int64)v128, v129);
-    HMAssignmentLock((__int64)&v177, 1LL);
+    SharedPointerBase<tagSBINFO>::operator unsigned __int64(v124);
+    v125 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 104));
+    v174 = *(_OWORD *)LockPointer(&v176, (__int64)v125, v126);
+    HMAssignmentLock((__int64)&v174, 1LL);
   }
-  v134 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 112));
-  v135 = UnlockPointer((__int64)v134);
-  HMAssignmentUnlock(v135);
-  v136 = EPOINTFIX::EPOINTFIX(v51);
-  v137 = UnlockPointer((__int64)v136);
-  HMAssignmentUnlock(v137);
-  v138 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 200));
-  v139 = UnlockPointer((__int64)v138);
-  HMAssignmentUnlock(v139);
+  v131 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 112));
+  v132 = UnlockPointer((__int64)v131);
+  HMAssignmentUnlock(v132);
+  v133 = EPOINTFIX::EPOINTFIX(v51);
+  v134 = UnlockPointer((__int64)v133);
+  HMAssignmentUnlock(v134);
+  v135 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 200));
+  v136 = UnlockPointer((__int64)v135);
+  HMAssignmentUnlock(v136);
   if ( (unsigned int)IsWindowDesktopComposed((__int64)a1) )
   {
-    v141 = *(_QWORD *)a1;
-    v142 = (void *)ReferenceDwmApiPort(v140);
-    DwmAsyncOwnerChange(v142, v141, 0LL);
+    v138 = *(_QWORD *)a1;
+    v139 = (void *)ReferenceDwmApiPort(v137);
+    DwmAsyncOwnerChange(v139, v138, 0LL);
   }
   DereferenceClass(*((struct tagPROCESSINFO **)v4 + 54), (__int64)a1);
   HMMarkObjectDestroy((__int64)a1);
-  v143 = _HMPheFromObject((__int64)a1);
-  *(_BYTE *)(v143 + 25) |= 2u;
+  v140 = _HMPheFromObject((__int64)a1);
+  *(_BYTE *)(v140 + 25) |= 2u;
   ProcessWindowStation = GetProcessWindowStation(0LL);
-  v145 = (_QWORD *)ProcessWindowStation;
+  v142 = (_QWORD *)ProcessWindowStation;
   if ( ProcessWindowStation )
   {
     if ( *(struct tagDESKTOP **)(ProcessWindowStation + 96) == a1 )
     {
-      v146 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)(ProcessWindowStation + 96));
-      HMAssignmentUnlock((__int64)v146);
-      v145[10] = 0LL;
+      v143 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)(ProcessWindowStation + 96));
+      HMAssignmentUnlock((__int64)v143);
+      v142[10] = 0LL;
     }
-    if ( (struct tagDESKTOP *)v145[14] == a1 )
+    if ( (struct tagDESKTOP *)v142[14] == a1 )
     {
-      v147 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)(v145 + 14));
-      HMAssignmentUnlock((__int64)v147);
+      v144 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)(v142 + 14));
+      HMAssignmentUnlock((__int64)v144);
     }
-    if ( (struct tagDESKTOP *)v145[13] == a1 )
+    if ( (struct tagDESKTOP *)v142[13] == a1 )
     {
-      v148 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)(v145 + 13));
-      HMAssignmentUnlock((__int64)v148);
+      v145 = EPOINTFIX::EPOINTFIX((EPOINTFIX *)(v142 + 13));
+      HMAssignmentUnlock((__int64)v145);
     }
   }
   if ( tagWND::HasState((__int64)a1, 0x800000) )
   {
-    _RemoveClipboardFormatListener(v150);
+    _RemoveClipboardFormatListener(v147);
   }
-  if ( ThreadUnlock1(v150, v149, v151) )
+  if ( ThreadUnlock1(v147, v146, v148) )
   {
-    FreeClientOnWindowDestruction((__int64)a1, v152, v153);
+    FreeClientOnWindowDestruction((__int64)a1, v149, v150);
     if ( (unsigned int)HMMarkObjectDestroy((__int64)a1) )
     {
       if ( *((_QWORD *)a1 + 18) )
@@ -967,91 +961,91 @@ LABEL_169:
         Win32FreePool(*((void **)a1 + 18));
         *((_QWORD *)a1 + 18) = 0LL;
       }
-      v154 = safe_cast_fnid_to_PMENUWND((__int64)a1);
-      v155 = v154;
-      if ( v154 )
+      v151 = safe_cast_fnid_to_PMENUWND((__int64)a1);
+      v152 = v151;
+      if ( v151 )
       {
-        v156 = *(_QWORD *)(v154 + 16);
-        if ( v156 )
+        v153 = *(_QWORD *)(v151 + 16);
+        if ( v153 )
         {
-          SmartObjStackRef<tagPOPUPMENU>::SmartObjStackRef<tagPOPUPMENU>(v176, v156);
-          if ( (*(_DWORD *)SmartObjStackRefBase<tagPOPUPMENU>::operator->((__int64)v176) & 0x20000000) != 0 )
+          SmartObjStackRef<tagPOPUPMENU>::SmartObjStackRef<tagPOPUPMENU>(v173, v153);
+          if ( (*(_DWORD *)SmartObjStackRefBase<tagPOPUPMENU>::operator->((__int64)v173) & 0x20000000) != 0 )
           {
-            v158 = (_DWORD *)SmartObjStackRefBase<tagPOPUPMENU>::operator->((__int64)v176);
-            *v158 &= ~0x40000000u;
+            v155 = (_DWORD *)SmartObjStackRefBase<tagPOPUPMENU>::operator->((__int64)v173);
+            *v155 &= ~0x40000000u;
           }
-          else if ( (void *const)SmartObjStackRefBase<tagPOPUPMENU>::operator->((__int64)v176) == gpopupMenu )
+          else if ( (void *const)SmartObjStackRefBase<tagPOPUPMENU>::operator->((__int64)v173) == gpopupMenu )
           {
             gdwPUDFlags &= ~0x800000u;
             ClearStackReferences<tagPOPUPMENU>((__int64)gpopupMenu);
           }
           else
           {
-            v157 = (__int64 *)SmartObjStackRefBase<tagPOPUPMENU>::operator->((__int64)v176);
-            FreeIsolatedTypeAndClearStackReferences<tagPOPUPMENU,NSInstrumentation::CTypeIsolation<24576,96>>(v157);
-            *(_QWORD *)(v155 + 16) = 0LL;
+            v154 = (__int64 *)SmartObjStackRefBase<tagPOPUPMENU>::operator->((__int64)v173);
+            FreeIsolatedTypeAndClearStackReferences<tagPOPUPMENU,NSInstrumentation::CTypeIsolation<24576,96>>(v154);
+            *(_QWORD *)(v152 + 16) = 0LL;
           }
-          SmartObjStackRef<tagPOPUPMENU>::~SmartObjStackRef<tagPOPUPMENU>(v176);
+          SmartObjStackRef<tagPOPUPMENU>::~SmartObjStackRef<tagPOPUPMENU>(v173);
         }
       }
-      v159 = (void *)*((_QWORD *)a1 + 35);
-      if ( v159 )
+      v156 = (void *)*((_QWORD *)a1 + 35);
+      if ( v156 )
       {
-        Win32FreePool(v159);
+        Win32FreePool(v156);
         *((_QWORD *)a1 + 35) = 0LL;
       }
-      LODWORD(v184) = 0;
-      tagWND::RedirectedFieldcbWndServerExtra<unsigned int>::operator=((__int64)a1 + 316, &v184);
+      LODWORD(v181) = 0;
+      tagWND::RedirectedFieldcbWndServerExtra<unsigned int>::operator=((__int64)a1 + 316, &v181);
       --*((_DWORD *)v4 + 228);
       if ( !(unsigned int)Feature_Servicing_ImeRefcountingBugcheckHang__private_IsEnabledDeviceUsage()
         && tagWND::HasState((__int64)a1, 0x10000000) )
       {
-        tagWND::RemoveState(v161, v160);
+        tagWND::RemoveState(v158, v157);
         --*((_DWORD *)v4 + 230);
       }
       if ( (unsigned int)IsWindowDesktopComposed((__int64)a1) )
       {
-        v163 = *(_QWORD *)a1;
-        v164 = (void *)ReferenceDwmApiPort(v162);
-        DwmAsyncChildDestroy(v164, v163);
+        v160 = *(_QWORD *)a1;
+        v161 = (void *)ReferenceDwmApiPort(v159);
+        DwmAsyncChildDestroy(v161, v160);
       }
-      v165 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 104));
-      v166 = UnlockPointer((__int64)v165);
-      HMAssignmentUnlock(v166);
-      PushW32ThreadLock(*((_QWORD *)a1 + 3), &v182, UserDereferenceObject);
-      v167 = (void *)*((_QWORD *)a1 + 3);
-      if ( v167 )
+      v162 = EPOINTFIX::EPOINTFIX((struct tagDESKTOP *)((char *)a1 + 104));
+      v163 = UnlockPointer((__int64)v162);
+      HMAssignmentUnlock(v163);
+      PushW32ThreadLock(*((_QWORD *)a1 + 3), &v179, UserDereferenceObject);
+      v164 = (void *)*((_QWORD *)a1 + 3);
+      if ( v164 )
       {
-        ObfReferenceObject(v167);
+        ObfReferenceObject(v164);
       }
       tagObjLock::LockUnInitializeThreadCreator((__int64)a1 + 56);
       HMFreeObject((__int64)a1);
-      PopAndFreeW32ThreadLock((__int64)&v182);
+      PopAndFreeW32ThreadLock((__int64)&v179);
     }
     else
     {
-      v184 = 0LL;
+      v181 = 0LL;
       tagWND::RedirectedFieldlpfnWndProc<__int64 (*)(tagWND *,unsigned int,unsigned __int64,__int64)>::operator=(
         (__int64)a1 + 212,
-        &v184);
-      v169 = *((_QWORD *)a1 + 3);
-      if ( v169 )
+        &v181);
+      v166 = *((_QWORD *)a1 + 3);
+      if ( v166 )
       {
-        v170 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v169 + 40) + 56LL) + 16LL) + 432LL);
+        v167 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v166 + 40) + 56LL) + 16LL) + 432LL);
       }
       else
       {
-        CurrentProcessWin32Process = (_QWORD *)PsGetCurrentProcessWin32Process(v168);
-        v170 = (__int64)CurrentProcessWin32Process;
+        CurrentProcessWin32Process = (_QWORD *)PsGetCurrentProcessWin32Process(v165);
+        v167 = (__int64)CurrentProcessWin32Process;
         if ( CurrentProcessWin32Process && !*CurrentProcessWin32Process )
         {
-          v170 = 0LL;
+          v167 = 0LL;
         }
       }
-      ClassPtr = GetClassPtr(*(_WORD *)(gpsi + 910LL), v170, hModuleWin);
+      ClassPtr = GetClassPtr(*(_WORD *)(gpsi + 910LL), v167, hModuleWin);
       tagWND::SharedMixedObjectPointerFieldpcls<tagCLS>::operator=((_QWORD *)a1 + 17, *ClassPtr);
-      v174 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v173);
-      ++*(_DWORD *)(v174 + 72);
+      v171 = SharedPointerBase<tagSBINFO>::operator unsigned __int64(v170);
+      ++*(_DWORD *)(v171 + 72);
       SetWF(a1, 0x204u);
       ClrWF(a1, 0x220u);
       ClrWF(a1, 0xFC0u);
@@ -1059,5 +1053,5 @@ LABEL_169:
       tagWND::SharedUserObjPointerFieldspmenu<tagMENU>::operator=((_QWORD *)a1 + 21);
     }
   }
-  AtomicExecutionCheck::~AtomicExecutionCheck((AtomicExecutionCheck *)&v185);
+  AtomicExecutionCheck::~AtomicExecutionCheck((AtomicExecutionCheck *)&v182);
 }

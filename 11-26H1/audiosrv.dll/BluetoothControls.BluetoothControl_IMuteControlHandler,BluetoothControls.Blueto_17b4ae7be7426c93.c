@@ -28,40 +28,36 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
   int v8; // eax
   int v9; // eax
   char IsEnabled; // al
-  __int64 v11; // r8
   struct IControlChangeNotify *p_OnNotify; // rdx
-  struct IControlChangeNotifyVtbl *AddRef; // r10
-  bool v14; // zf
-  HRESULT (__stdcall *QueryInterface)(IControlChangeNotify *, const IID *const, void **); // rax
-  __int64 (__fastcall *v16)(__int64, void ***, struct IControlChangeNotifyVtbl **); // r9
-  __int64 v17; // r10
+  __int64 (__fastcall *v12)(__int64, void ***, struct IControlChangeNotifyVtbl **); // r9
+  __int64 v13; // r10
+  int v14; // eax
+  __int64 (__fastcall *v15)(__int64, void ***, struct IControlChangeNotifyVtbl **); // r9
+  __int64 v16; // r10
+  int v17; // eax
   int v18; // eax
-  __int64 (__fastcall *v19)(__int64, void ***, struct IControlChangeNotifyVtbl **); // r9
-  __int64 v20; // r10
-  int v21; // eax
-  int v22; // eax
   struct IMuteControlHandler *RealControl; // rax
-  const char *v24; // r9
+  const char *v20; // r9
   __int64 result; // rax
-  int v26; // [rsp+20h] [rbp-A8h]
-  __int128 v27; // [rsp+28h] [rbp-A0h] BYREF
-  __int64 v28[2]; // [rsp+38h] [rbp-90h] BYREF
-  char v29; // [rsp+48h] [rbp-80h]
+  int v22; // [rsp+20h] [rbp-A8h]
+  __int128 v23; // [rsp+28h] [rbp-A0h] BYREF
+  __int64 v24[2]; // [rsp+38h] [rbp-90h] BYREF
+  char v25; // [rsp+48h] [rbp-80h]
   PROPVARIANT pvar; // [rsp+50h] [rbp-78h] BYREF
-  void **v31; // [rsp+68h] [rbp-60h] BYREF
-  struct IControlChangeNotifyVtbl *v32; // [rsp+70h] [rbp-58h]
-  __int128 v33; // [rsp+78h] [rbp-50h]
-  void ***v34; // [rsp+A0h] [rbp-28h]
+  void **v27; // [rsp+68h] [rbp-60h] BYREF
+  struct IControlChangeNotifyVtbl *v28; // [rsp+70h] [rbp-58h]
+  __int128 v29; // [rsp+78h] [rbp-50h]
+  void ***v30; // [rsp+A0h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
-  struct IControlChangeNotifyVtbl *v36; // [rsp+D0h] [rbp+8h] BYREF
-  __int64 v37; // [rsp+E8h] [rbp+20h] BYREF
+  struct IControlChangeNotifyVtbl *v32; // [rsp+D0h] [rbp+8h] BYREF
+  __int64 v33; // [rsp+E8h] [rbp+20h] BYREF
   va_list va; // [rsp+E8h] [rbp+20h]
   va_list va1; // [rsp+F0h] [rbp+28h] BYREF
 
   va_start(va1, a3);
   va_start(va, a3);
-  v37 = va_arg(va1, _QWORD);
-  v3 = v37;
+  v33 = va_arg(va1, _QWORD);
+  v3 = v33;
   LOBYTE(a1[3].Release) = 1;
   try
   {
@@ -70,8 +66,8 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
       (__int64 *)a2);
     memset(&pvar, 0, sizeof(pvar));
     lpVtbl = a2->lpVtbl;
-    v28[0] = 0LL;
-    v8 = ((__int64 (__fastcall *)(struct IMMDevice *, _QWORD, __int64 *))lpVtbl->OpenPropertyStore)(a2, 0LL, v28);
+    v24[0] = 0LL;
+    v8 = ((__int64 (__fastcall *)(struct IMMDevice *, _QWORD, __int64 *))lpVtbl->OpenPropertyStore)(a2, 0LL, v24);
     if ( v8 < 0 )
     {
       wil::details::in1diag3::_Throw_Hr(
@@ -79,10 +75,10 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
         225LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
         (const char *)(unsigned int)v8,
-        v26);
+        v22);
     }
-    v9 = (*(__int64 (__fastcall **)(__int64, void *, PROPVARIANT *))(*(_QWORD *)v28[0] + 40LL))(
-           v28[0],
+    v9 = (*(__int64 (__fastcall **)(__int64, void *, PROPVARIANT *))(*(_QWORD *)v24[0] + 40LL))(
+           v24[0],
            &PKEY_Endpoint_LinkedBluetoothEndpoint,
            &pvar);
     if ( v9 < 0 )
@@ -92,97 +88,94 @@ __int64 BluetoothControls::BluetoothControl<IMuteControlHandler,BluetoothControl
         226LL,
         (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
         (const char *)(unsigned int)v9,
-        v26);
+        v22);
     }
     if ( (int)BluetoothControls::TryGetResourceManager((unsigned __int16 *)&a1[1].Release, (__int64 *)&a1[4].AddRef) >= 0 )
     {
       IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_EnableNewHfpSwitchNotification>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_EnableNewHfpSwitchNotification>::GetImpl'::`2'::impl);
       p_OnNotify = (struct IControlChangeNotify *)&a1[4].OnNotify;
-      AddRef = (struct IControlChangeNotifyVtbl *)a1[4].AddRef;
-      LODWORD(v36) = 0;
-      v26 = (int)a1;
-      v14 = IsEnabled == 0;
-      QueryInterface = AddRef->QueryInterface;
-      if ( v14 )
+      LODWORD(v32) = 0;
+      v22 = (int)a1;
+      if ( IsEnabled )
       {
-        std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(&v27, p_OnNotify, v11, *((_QWORD *)QueryInterface + 3));
-        v31 = &std::_Func_impl_no_alloc<_lambda_d59dcad96ba54600a1284eacbd3c7034_,void,bool>::`vftable';
-        v32 = a1;
-        v33 = v27;
-        v27 = 0LL;
-        v34 = &v31;
-        v21 = v19(v20, &v31, &v36);
-        if ( v21 < 0 )
-        {
-          wil::details::in1diag3::_Throw_Hr(
-            retaddr,
-            251LL,
-            (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
-            (const char *)(unsigned int)v21,
-            (int)a1);
-        }
-      }
-      else
-      {
-        std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(&v27, p_OnNotify, v11, *((_QWORD *)QueryInterface + 5));
-        v31 = &std::_Func_impl_no_alloc<_lambda_eb7a3b5b11052349d6949419e1210a70_,void,>::`vftable';
-        v32 = a1;
-        v33 = v27;
-        v27 = 0LL;
-        v34 = &v31;
-        v18 = v16(v17, &v31, &v36);
-        if ( v18 < 0 )
+        std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(&v23, p_OnNotify);
+        v27 = &std::_Func_impl_no_alloc<_lambda_eb7a3b5b11052349d6949419e1210a70_,void,>::`vftable';
+        v28 = a1;
+        v29 = v23;
+        v23 = 0LL;
+        v30 = &v27;
+        v14 = v12(v13, &v27, &v32);
+        if ( v14 < 0 )
         {
           wil::details::in1diag3::_Throw_Hr(
             retaddr,
             239LL,
             (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
-            (const char *)(unsigned int)v18,
+            (const char *)(unsigned int)v14,
             (int)a1);
         }
       }
-      BYTE4(v36) = 1;
-      a1[4].Release = (ULONG (__stdcall *)(IControlChangeNotify *))v36;
+      else
+      {
+        std::shared_ptr<std::wstring>::shared_ptr<std::wstring>(&v23, p_OnNotify);
+        v27 = &std::_Func_impl_no_alloc<_lambda_d59dcad96ba54600a1284eacbd3c7034_,void,bool>::`vftable';
+        v28 = a1;
+        v29 = v23;
+        v23 = 0LL;
+        v30 = &v27;
+        v17 = v15(v16, &v27, &v32);
+        if ( v17 < 0 )
+        {
+          wil::details::in1diag3::_Throw_Hr(
+            retaddr,
+            251LL,
+            (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
+            (const char *)(unsigned int)v17,
+            (int)a1);
+        }
+      }
+      BYTE4(v32) = 1;
+      a1[4].Release = (ULONG (__stdcall *)(IControlChangeNotify *))v32;
     }
-    v28[1] = (__int64)a1;
-    v29 = 1;
+    v24[1] = (__int64)a1;
+    v25 = 1;
     if ( pvar.vt == 31 )
     {
-      v36 = a1;
+      v32 = a1;
       wil::com_ptr_t<IMMDevice,wil::err_returncode_policy>::reset((__int64 *)&a1[3].AddRef);
-      v22 = Microsoft::WRL::Details::MakeAndInitialize<BluetoothControls::BluetoothMute,BluetoothControls::BluetoothMute,unsigned short * &,BluetoothControls::BluetoothMute *,IControlChangeNotify * &>(
+      v18 = Microsoft::WRL::Details::MakeAndInitialize<BluetoothControls::BluetoothMute,BluetoothControls::BluetoothMute,unsigned short * &,BluetoothControls::BluetoothMute *,IControlChangeNotify * &>(
               (struct IControlChangeNotify **)&a1[3].AddRef,
               &pvar.bstrVal,
-              &v36,
+              &v32,
               (__int64 *)va);
-      if ( v22 < 0 )
+      if ( v18 < 0 )
       {
         wil::details::in1diag3::_Throw_Hr(
           retaddr,
           274LL,
           (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
-          (const char *)(unsigned int)v22,
-          v26);
+          (const char *)(unsigned int)v18,
+          v22);
       }
     }
-    LOBYTE(v27) = 1;
+    LOBYTE(v23) = 1;
     RealControl = BluetoothControls::BluetoothMute::MakeRealControl(a2, a3, (struct IPartsList **)a1);
     wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=(
       (__int64 *)&a1[3].OnNotify,
       (__int64)RealControl);
     wil::com_ptr_t<IMuteControlHandler,wil::err_exception_policy>::operator=((__int64 *)&a1[4], v3);
     PropVariantClear(&pvar);
-    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(v28);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(v24);
     result = 0LL;
   }
   catch ( ... )
   {
-    LODWORD(v36) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v32) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x126,
                      (unsigned int)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
-                     v24);
-    return (unsigned int)v36;
+                     v20);
+    return (unsigned int)v32;
   }
   return result;
 }

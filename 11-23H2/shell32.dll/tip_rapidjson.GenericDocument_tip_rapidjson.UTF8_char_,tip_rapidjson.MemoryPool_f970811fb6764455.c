@@ -10,46 +10,42 @@
 
 char __fastcall tip_rapidjson::GenericDocument<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>,tip_rapidjson::CrtAllocator>::Uint64(
         _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a2)
 {
-  _QWORD *v3; // rbx
-  __int64 v5; // rcx
-  __int16 v6; // ax
+  _QWORD *v2; // rbx
+  __int64 v4; // rcx
+  __int16 v5; // ax
   _BYTE pExceptionObject[40]; // [rsp+20h] [rbp-28h] BYREF
 
-  v3 = a1 + 4;
+  v2 = a1 + 4;
   if ( (unsigned __int64)(a1[7] + 16LL) > a1[8] )
   {
-    tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<tip_rapidjson::GenericValue<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>>>(
-      a1 + 4,
-      a2,
-      a3);
+    tip_rapidjson::internal::Stack<tip_rapidjson::CrtAllocator>::Expand<tip_rapidjson::GenericValue<tip_rapidjson::UTF8<char>,tip_rapidjson::MemoryPoolAllocator<tip_rapidjson::CrtAllocator>>>(a1 + 4);
   }
-  v5 = v3[3];
-  if ( (unsigned __int64)(v5 + 16) > v3[4] )
+  v4 = v2[3];
+  if ( (unsigned __int64)(v4 + 16) > v2[4] )
   {
     std::exception::exception((std::exception *)pExceptionObject, "rapidjson");
     throw (std::exception *)pExceptionObject;
   }
-  v3[3] = v5 + 16;
-  v6 = 278;
-  *(_OWORD *)v5 = 0LL;
-  *(_QWORD *)v5 = a2;
-  *(_WORD *)(v5 + 14) = 278;
+  v2[3] = v4 + 16;
+  v5 = 278;
+  *(_OWORD *)v4 = 0LL;
+  *(_QWORD *)v4 = a2;
+  *(_WORD *)(v4 + 14) = 278;
   if ( a2 >= 0 )
   {
-    v6 = 406;
-    *(_WORD *)(v5 + 14) = 406;
+    v5 = 406;
+    *(_WORD *)(v4 + 14) = 406;
   }
   if ( (a2 & 0xFFFFFFFF00000000uLL) == 0 )
   {
-    v6 |= 0x40u;
-    *(_WORD *)(v5 + 14) = v6;
+    v5 |= 0x40u;
+    *(_WORD *)(v4 + 14) = v5;
   }
   if ( (a2 & 0xFFFFFFFF80000000uLL) == 0 )
   {
-    *(_WORD *)(v5 + 14) = v6 | 0x20;
+    *(_WORD *)(v4 + 14) = v5 | 0x20;
   }
   return 1;
 }

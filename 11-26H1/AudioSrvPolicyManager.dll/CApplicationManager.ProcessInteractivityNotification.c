@@ -68,7 +68,7 @@ __int64 __fastcall CApplicationManager::ProcessInteractivityNotification(
   EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 32));
   v29 = v9;
   v10 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-  if ( *(_DWORD *)v10 > 4u && tlgKeywordOn((__int64)v10, 0x8000LL, v10) )
+  if ( *(_DWORD *)v10 > 4u && tlgKeywordOn((__int64)v10, 0x8000LL) )
   {
     v25 = a4 == 0;
     v26 = a3;

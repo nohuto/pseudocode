@@ -20,11 +20,11 @@ __int64 __fastcall NtUserfnOUTCBOXSTRING(
         int a7)
 {
   __int64 v10; // rax
-  __int64 v11; // r8
-  __int64 v12; // rbx
-  unsigned int v13; // edx
-  int v14; // ecx
-  int v15; // ecx
+  __int64 v11; // rbx
+  __int64 v12; // rdx
+  int v13; // ecx
+  unsigned int v14; // eax
+  __int64 v15; // rcx
   ULONG v16; // r8d
   SIZE_T v17; // rdx
   __int64 UserSessionState; // rax
@@ -38,31 +38,33 @@ __int64 __fastcall NtUserfnOUTCBOXSTRING(
     return -1LL;
   }
   v10 = NtUserfnGETDBCSTEXTLENGTHS(a1, 0x149u, a3, (__int64)a4, a5, a6, a7);
-  v12 = -1LL;
+  v11 = -1LL;
   if ( v10 != -1 )
   {
-    v13 = v10 + 1;
-    v14 = (a7 << 31) | DWORD1(v21) & 0x7FFFFFFF;
-    DWORD1(v21) = v14;
+    v12 = v10 + 1;
+    v13 = (a7 << 31) | DWORD1(v21) & 0x7FFFFFFF;
+    DWORD1(v21) = v13;
     if ( a7 )
     {
-      v15 = v13 & 0x7FFFFFFF | v14 & 0x80000000;
+      v15 = v12 & 0x7FFFFFFF | v13 & 0x80000000;
+      DWORD1(v21) = v15;
     }
     else
     {
-      v15 = v14 ^ (v14 ^ (2 * v13)) & 0x7FFFFFFF;
+      v14 = v13 ^ (v13 ^ (2 * v12)) & 0x7FFFFFFF;
+      v15 = v14;
+      DWORD1(v21) = v14;
     }
-    DWORD1(v21) = v15;
-    if ( (v15 & 0x7FFFFFFFu) < v13 )
+    if ( ((unsigned int)v15 & 0x7FFFFFFF) < (unsigned int)v12 )
     {
       UserSetLastError(0);
-      return v12;
+      return v11;
     }
     LODWORD(v21) = 0;
     *((_QWORD *)&v21 + 1) = a4;
     if ( (v15 & 0x7FFFFFFF) != 0 )
     {
-      v16 = (v15 >> 31) + 2;
+      v16 = ((int)v15 >> 31) + 2;
       v17 = v15 & 0x7FFFFFFF;
     }
     else
@@ -71,13 +73,13 @@ __int64 __fastcall NtUserfnOUTCBOXSTRING(
       {
         goto LABEL_13;
       }
-      v17 = ((__int64)v15 >> 63) + 2;
-      v16 = (v15 >> 31) + 2;
+      v17 = ((__int64)(int)v15 >> 63) + 2;
+      v16 = ((int)v15 >> 31) + 2;
     }
     ProbeForWrite(a4, v17, v16);
 LABEL_13:
-    UserSessionState = W32GetUserSessionState(v15, v13, v11);
-    v12 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, __int128 *, __int64))(UserSessionState
+    UserSessionState = W32GetUserSessionState(v15, v12);
+    v11 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, __int128 *, __int64))(UserSessionState
                                                                                    + 8LL * ((a6 + 6) & 0x1F)
                                                                                    + 72184))(
             a1,
@@ -91,5 +93,5 @@ LABEL_13:
       return a7 != 0 ? 8LL : 4LL;
     }
   }
-  return v12;
+  return v11;
 }

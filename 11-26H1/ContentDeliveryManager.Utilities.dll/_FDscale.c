@@ -46,7 +46,7 @@ __int16 __fastcall FDscale(unsigned __int16 *a1, int a2)
   v10 = v2;
   if ( !(unsigned __int8)(v4 >> 7) )
   {
-    v6 = FDnorm(a1, (__int64)v2);
+    v6 = FDnorm(a1);
     if ( v6 > 0 )
     {
       return 0;

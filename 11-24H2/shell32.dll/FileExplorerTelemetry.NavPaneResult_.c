@@ -35,109 +35,107 @@ void __fastcall FileExplorerTelemetry::NavPaneResult_(
         struct _ITEMIDLIST_RELATIVE *a8)
 {
   const unsigned __int16 *v11; // rdx
-  __int64 v12; // r8
-  int v13; // eax
-  __int64 *v14; // rax
-  void **v15; // rax
-  FileExplorerTelemetryDesktop *v16; // rcx
-  __int64 v17; // rcx
-  const struct _tlgProvider_t *v18; // rax
-  __int64 v19; // rbx
-  __int64 v20; // r8
-  __int64 v21; // r9
+  int v12; // eax
+  __int64 *v13; // rax
+  void **v14; // rax
+  FileExplorerTelemetryDesktop *v15; // rcx
+  __int64 v16; // rcx
+  const struct _tlgProvider_t *v17; // rax
+  __int64 v18; // rbx
+  __int64 v19; // r8
+  __int64 v20; // r9
   char PathDriveType; // [rsp+68h] [rbp-39h] BYREF
-  char v23; // [rsp+69h] [rbp-38h] BYREF
-  char v24; // [rsp+6Ah] [rbp-37h] BYREF
-  char v25; // [rsp+6Bh] [rbp-36h] BYREF
-  char v26; // [rsp+6Ch] [rbp-35h] BYREF
-  char v27; // [rsp+6Dh] [rbp-34h] BYREF
-  __int64 v28; // [rsp+70h] [rbp-31h] BYREF
-  void **v29; // [rsp+78h] [rbp-29h] BYREF
-  struct _ITEMIDLIST_RELATIVE *v30; // [rsp+80h] [rbp-21h] BYREF
-  char v31; // [rsp+88h] [rbp-19h]
-  void *v32; // [rsp+90h] [rbp-11h] BYREF
-  int v33; // [rsp+98h] [rbp-9h]
-  int v34; // [rsp+9Ch] [rbp-5h]
-  int v35; // [rsp+A0h] [rbp-1h]
-  int v36; // [rsp+A4h] [rbp+3h]
-  char v37; // [rsp+A8h] [rbp+7h]
-  int v38; // [rsp+ACh] [rbp+Bh]
-  __int64 v39; // [rsp+B0h] [rbp+Fh] BYREF
-  void *v40[4]; // [rsp+B8h] [rbp+17h] BYREF
+  char v22; // [rsp+69h] [rbp-38h] BYREF
+  char v23; // [rsp+6Ah] [rbp-37h] BYREF
+  char v24; // [rsp+6Bh] [rbp-36h] BYREF
+  char v25; // [rsp+6Ch] [rbp-35h] BYREF
+  char v26; // [rsp+6Dh] [rbp-34h] BYREF
+  __int64 v27; // [rsp+70h] [rbp-31h] BYREF
+  void **v28; // [rsp+78h] [rbp-29h] BYREF
+  struct _ITEMIDLIST_RELATIVE *v29; // [rsp+80h] [rbp-21h] BYREF
+  char v30; // [rsp+88h] [rbp-19h]
+  void *v31; // [rsp+90h] [rbp-11h] BYREF
+  int v32; // [rsp+98h] [rbp-9h]
+  int v33; // [rsp+9Ch] [rbp-5h]
+  int v34; // [rsp+A0h] [rbp-1h]
+  int v35; // [rsp+A4h] [rbp+3h]
+  char v36; // [rsp+A8h] [rbp+7h]
+  int v37; // [rsp+ACh] [rbp+Bh]
+  __int64 v38; // [rsp+B0h] [rbp+Fh] BYREF
+  void *v39[4]; // [rsp+B8h] [rbp+17h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E0h] [rbp+3Fh]
 
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61127915>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61127915>::GetImpl'::`2'::impl) )
   {
-    v32 = 0LL;
-    v33 = a2;
-    v34 = a3;
-    v35 = a4;
-    v36 = a5;
-    v37 = a6;
-    v38 = a7;
+    v31 = 0LL;
+    v32 = a2;
+    v33 = a3;
+    v34 = a4;
+    v35 = a5;
+    v36 = a6;
+    v37 = a7;
     if ( a8 )
     {
-      v29 = &v32;
-      v30 = 0LL;
-      v31 = 1;
-      v13 = SHILClone((const ITEMIDLIST *)a8, &v30);
-      if ( v13 < 0 )
+      v28 = &v31;
+      v29 = 0LL;
+      v30 = 1;
+      v12 = SHILClone((const ITEMIDLIST *)a8, &v29);
+      if ( v12 < 0 )
       {
         wil::details::in1diag3::_Log_Hr(
           retaddr,
           2070LL,
           (__int64)"onecoreuap\\internal\\shell\\inc\\private\\FileExplorerTelemetry.h",
-          (const char *)(unsigned int)v13);
+          (const char *)(unsigned int)v12);
       }
-      wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v29);
+      wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v28);
     }
-    v14 = (__int64 *)_lambda_b12a632c229a53a94c9a37ecd5a108ec_::_lambda_b12a632c229a53a94c9a37ecd5a108ec_(
-                       v40,
-                       (__int64 *)&v32,
-                       v12);
-    FileExplorerTelemetryCommon::TraceDeferred<_lambda_b12a632c229a53a94c9a37ecd5a108ec_>(v14);
-    _lambda_b12a632c229a53a94c9a37ecd5a108ec_::~_lambda_b12a632c229a53a94c9a37ecd5a108ec_(v40);
+    v13 = (__int64 *)_lambda_b12a632c229a53a94c9a37ecd5a108ec_::_lambda_b12a632c229a53a94c9a37ecd5a108ec_(
+                       v39,
+                       (__int64 *)&v31);
+    FileExplorerTelemetryCommon::TraceDeferred<_lambda_b12a632c229a53a94c9a37ecd5a108ec_>(v13);
+    _lambda_b12a632c229a53a94c9a37ecd5a108ec_::~_lambda_b12a632c229a53a94c9a37ecd5a108ec_(v39);
     wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
-      &v32,
+      &v31,
       0LL);
   }
   else
   {
-    PiiSafeShellitemParsingName::PiiSafeShellitemParsingName((PiiSafeShellitemParsingName *)&v29, v11);
-    LOBYTE(v30) = 0;
-    v15 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v29);
-    if ( (int)FileExplorerTelemetryDesktop::GetParsingName(v16, (const ITEMIDLIST *)a8, (unsigned __int16 **)v15) >= 0 )
+    PiiSafeShellitemParsingName::PiiSafeShellitemParsingName((PiiSafeShellitemParsingName *)&v28, v11);
+    LOBYTE(v29) = 0;
+    v14 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v28);
+    if ( (int)FileExplorerTelemetryDesktop::GetParsingName(v15, (const ITEMIDLIST *)a8, (unsigned __int16 **)v14) >= 0 )
     {
-      v18 = FileExplorerLogging::Provider(v17);
-      v19 = (__int64)v18;
-      if ( *(_DWORD *)v18 > 5u )
+      v17 = FileExplorerLogging::Provider(v16);
+      v18 = (__int64)v17;
+      if ( *(_DWORD *)v17 > 5u )
       {
-        if ( tlgKeywordOn((__int64)v18, 0x200000000000LL) )
+        if ( tlgKeywordOn((__int64)v17, 0x200000000000LL) )
         {
-          v39 = (__int64)PiiSafeShellitemParsingName::Get((PiiSafeShellitemParsingName *)&v29);
-          LODWORD(v28) = a7;
-          PathDriveType = PiiSafeShellitemParsingName::GetPathDriveType((char **)&v29);
-          v23 = a6;
-          v24 = a5;
-          v25 = a4;
-          v26 = a3;
-          v27 = a2;
+          v38 = (__int64)PiiSafeShellitemParsingName::Get((PiiSafeShellitemParsingName *)&v28);
+          LODWORD(v27) = a7;
+          PathDriveType = PiiSafeShellitemParsingName::GetPathDriveType((char **)&v28);
+          v22 = a6;
+          v23 = a5;
+          v24 = a4;
+          v25 = a3;
+          v26 = a2;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
-            v19,
+            v18,
             byte_1806BFD45,
+            v19,
             v20,
-            v21,
-            (__int64)&v27,
             (__int64)&v26,
             (__int64)&v25,
             (__int64)&v24,
             (__int64)&v23,
+            (__int64)&v22,
             (__int64)&PathDriveType,
-            (__int64)&v28,
-            (const WCHAR **)&v39);
+            (__int64)&v27,
+            (const WCHAR **)&v38);
         }
       }
     }
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v29);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v28);
   }
 }

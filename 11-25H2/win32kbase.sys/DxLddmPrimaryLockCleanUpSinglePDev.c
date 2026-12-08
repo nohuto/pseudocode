@@ -36,7 +36,7 @@ void __fastcall DxLddmPrimaryLockCleanUpSinglePDev(struct PDEVOBJ *a1)
   _QWORD *v20; // rax
   int v21; // ecx
 
-  GreLockVisRgn(*(_QWORD *)a1);
+  GreLockVisRgn();
   GreLockSprite(*(_QWORD *)a1, v2, v3, v4);
   GreAcquireSemaphore<8,PDEVOBJ>(*(_QWORD *)a1, v5, v6);
   v9 = (_QWORD **)(*(_QWORD *)a1 + 2616LL);
@@ -66,5 +66,5 @@ void __fastcall DxLddmPrimaryLockCleanUpSinglePDev(struct PDEVOBJ *a1)
     v7);
   SessionState = W32GetSessionState(v12, v11, v13, v14);
   GreReleaseSemaphoreExclusive<6,>(*(_ERESOURCE ***)(SessionState + 88), v16, v17);
-  GreUnlockVisRgn(*(_QWORD *)a1);
+  GreUnlockVisRgn();
 }

@@ -23,11 +23,10 @@ void __fastcall MmLogSystemShareablePfnInfo(int a1, int a2)
   unsigned __int64 v9; // r9
   unsigned __int64 v10; // rbx
   int i; // esi
-  __int64 v12; // rcx
-  char *v13; // r15
+  char *v12; // r15
   int CurrentProcessorColor; // eax
   int WorkingSetInfo; // eax
-  __int64 v16; // rcx
+  __int64 v15; // rcx
 
   PoolMm = 0LL;
   v5 = 0LL;
@@ -44,7 +43,7 @@ void __fastcall MmLogSystemShareablePfnInfo(int a1, int a2)
   }
   for ( i = 1; i <= 4; ++i )
   {
-    v13 = MiGetAnyMultiplexedVm(i);
+    v12 = MiGetAnyMultiplexedVm(i);
     if ( v5 >= v10 )
     {
       memset_0(PoolMm, 0, v6);
@@ -56,7 +55,7 @@ void __fastcall MmLogSystemShareablePfnInfo(int a1, int a2)
         ExFreePoolWithTag(PoolMm, 0);
       }
       v6 = (32 * v10) | 0x10;
-      CurrentProcessorColor = MmGetCurrentProcessorColor(v12);
+      CurrentProcessorColor = MmGetCurrentProcessorColor();
       PoolMm = ExAllocatePoolMm(64LL, v6, 1299674181LL, CurrentProcessorColor | 0x80000000);
       if ( !PoolMm )
       {
@@ -64,18 +63,18 @@ void __fastcall MmLogSystemShareablePfnInfo(int a1, int a2)
       }
       v5 = v10;
     }
-    WorkingSetInfo = MiGetWorkingSetInfoEx((__int64)v13, 0, PoolMm, v6);
-    v16 = PoolMm[1];
+    WorkingSetInfo = MiGetWorkingSetInfoEx((__int64)v12, 0, PoolMm, v6);
+    v15 = PoolMm[1];
     if ( WorkingSetInfo >= 0 )
     {
-      if ( v16 )
+      if ( v15 )
       {
         EtwLogPfnInfoRundown(0LL, a1, a2, PoolMm);
       }
     }
     else
     {
-      v10 = v16 + 64;
+      v10 = v15 + 64;
     }
   }
   ExFreePoolWithTag(PoolMm, 0);

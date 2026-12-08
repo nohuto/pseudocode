@@ -16,16 +16,13 @@ void __fastcall CcDeductDirtyPagesFromExternalCache(__int64 a1, unsigned __int64
   _QWORD *v4; // rbp
   __int64 v6; // rsi
   unsigned int v7; // r15d
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  unsigned __int64 v11; // rcx
+  unsigned __int64 v8; // rcx
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v16; // eax
-  bool v17; // zf
+  int v13; // eax
+  bool v14; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
 
   v2 = *(_QWORD *)(a1 + 56);
@@ -48,18 +45,18 @@ void __fastcall CcDeductDirtyPagesFromExternalCache(__int64 a1, unsigned __int64
       }
       v3 -= v7;
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v6 + 768), &LockHandle);
-      v11 = *(_QWORD *)(a1 + 8);
-      if ( v11 < v7 )
+      v8 = *(_QWORD *)(a1 + 8);
+      if ( v8 < v7 )
       {
         v7 = *(_QWORD *)(a1 + 8);
       }
-      *(_QWORD *)(a1 + 8) = v11 - v7;
+      *(_QWORD *)(a1 + 8) = v8 - v7;
       *(_QWORD *)(v6 + 1056) -= v7;
       if ( v2 )
       {
         *(_QWORD *)(v2 + 992) -= v7;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v8, v9, v10);
+      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -71,10 +68,10 @@ void __fastcall CcDeductDirtyPagesFromExternalCache(__int64 a1, unsigned __int64
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v16 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-          v17 = (v16 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v16;
-          if ( v17 )
+          v13 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+          v14 = (v13 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v13;
+          if ( v14 )
           {
             KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }

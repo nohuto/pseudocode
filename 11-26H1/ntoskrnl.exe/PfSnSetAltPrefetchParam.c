@@ -74,7 +74,7 @@ __int64 __fastcall PfSnSetAltPrefetchParam(ULONG_PTR BugCheckParameter1, volatil
   v9 = 0;
   v10 = ObpReferenceObjectByHandleWithTag(
           BugCheckParameter1,
-          0x200u,
+          512,
           (__int64)PsProcessType,
           a4,
           'sWfP',

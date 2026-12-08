@@ -319,56 +319,54 @@ __int64 InitUserScreen()
   __int64 v291; // rax
   __int64 v292; // rdx
   __int64 v293; // rcx
-  __int64 v294; // rax
-  __int64 v295; // rdi
-  __int64 v296; // rdx
-  __int64 v297; // rcx
-  __int64 v298; // rax
-  __int64 v299; // rdx
-  __int64 v300; // rcx
-  __int64 v301; // rax
-  __int64 v302; // rdx
-  __int64 v303; // r8
-  __int64 v304; // r9
-  __int64 v305; // rdx
-  __int64 v306; // rcx
+  __int64 v294; // rdi
+  __int64 v295; // rdx
+  __int64 v296; // rcx
+  __int64 v297; // rdx
+  __int64 v298; // rcx
+  __int64 v299; // rax
+  __int64 v300; // rdx
+  __int64 v301; // r8
+  __int64 v302; // r9
+  __int64 v303; // rdx
+  __int64 v304; // rcx
+  __int64 v305; // rcx
+  __int64 v306; // rdx
   __int64 v307; // rcx
   __int64 v308; // rdx
-  __int64 v309; // rcx
+  __int64 v309; // rdx
   __int64 v310; // rdx
-  __int64 v311; // rdx
-  __int64 v312; // rdx
-  __int64 v313; // rcx
-  __int64 v314; // r8
-  __int64 v315; // r9
-  int (*v316)(void); // rax
-  __int64 v317; // rdx
-  __int64 v318; // rcx
-  __int64 v319; // r8
-  __int64 v320; // r9
-  void (*v321)(void); // rax
-  __int64 v323; // [rsp+40h] [rbp-C8h]
-  __int64 v324; // [rsp+48h] [rbp-C0h]
-  __int64 v325; // [rsp+50h] [rbp-B8h]
-  __int64 v326; // [rsp+58h] [rbp-B0h]
-  __int64 v327; // [rsp+60h] [rbp-A8h]
-  __int64 v328; // [rsp+68h] [rbp-A0h]
-  __int64 v329; // [rsp+70h] [rbp-98h]
-  __int64 v330; // [rsp+78h] [rbp-90h]
-  __int64 v331; // [rsp+80h] [rbp-88h]
+  __int64 v311; // rcx
+  __int64 v312; // r8
+  __int64 v313; // r9
+  int (*v314)(void); // rax
+  __int64 v315; // rdx
+  __int64 v316; // rcx
+  __int64 v317; // r8
+  __int64 v318; // r9
+  void (*v319)(void); // rax
+  __int64 v321; // [rsp+40h] [rbp-C8h]
+  __int64 v322; // [rsp+48h] [rbp-C0h]
+  __int64 v323; // [rsp+50h] [rbp-B8h]
+  __int64 v324; // [rsp+58h] [rbp-B0h]
+  __int64 v325; // [rsp+60h] [rbp-A8h]
+  __int64 v326; // [rsp+68h] [rbp-A0h]
+  __int64 v327; // [rsp+70h] [rbp-98h]
+  __int64 v328; // [rsp+78h] [rbp-90h]
+  __int64 v329; // [rsp+80h] [rbp-88h]
   UNICODE_STRING *Source; // [rsp+88h] [rbp-80h]
-  __int128 v333; // [rsp+90h] [rbp-78h] BYREF
-  __int64 v334; // [rsp+A0h] [rbp-68h]
-  __int64 v335; // [rsp+B8h] [rbp-50h]
-  bool v336; // [rsp+110h] [rbp+8h]
-  __int64 v337; // [rsp+118h] [rbp+10h]
-  __int64 v338; // [rsp+120h] [rbp+18h]
-  __int64 v339; // [rsp+128h] [rbp+20h]
+  __int128 v331; // [rsp+90h] [rbp-78h] BYREF
+  __int64 v332; // [rsp+A0h] [rbp-68h]
+  __int64 v333; // [rsp+B8h] [rbp-50h]
+  bool v334; // [rsp+110h] [rbp+8h]
+  __int64 v335; // [rsp+118h] [rbp+10h]
+  __int64 v336; // [rsp+120h] [rbp+18h]
+  __int64 v337; // [rsp+128h] [rbp+20h]
 
-  v335 = 0LL;
   v333 = 0LL;
-  v334 = -1LL;
-  Source = CreateProfileUserName((__int64 *)&v333);
+  v331 = 0LL;
+  v332 = -1LL;
+  Source = CreateProfileUserName((__int64 *)&v331);
   v1 = WPP_GLOBAL_Control;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x2000) == 0
@@ -433,7 +431,7 @@ __int64 InitUserScreen()
   *(_QWORD *)(W32GetUserSessionState(v74, v73) + 44448) = v72;
   v78 = *(_QWORD *)(W32GetUserSessionState(v76, v75) + 44448) != 0LL;
   v26 = v65 != 0 && v78;
-  v336 = v65 != 0 && v78;
+  v334 = v65 != 0 && v78;
   if ( !v26 )
   {
     goto LABEL_30;
@@ -484,41 +482,41 @@ LABEL_9:
   }
   EmptyRgnPublic = CreateEmptyRgnPublic(v110, v109, v111, v112);
   *(_QWORD *)(W32GetUserSessionState(v115, v114) + 50872) = EmptyRgnPublic;
-  v326 = *(_QWORD *)(W32GetUserSessionState(v117, v116) + 50872);
+  v324 = *(_QWORD *)(W32GetUserSessionState(v117, v116) + 50872);
   v122 = CreateEmptyRgnPublic(v119, v118, v120, v121);
   *(_QWORD *)(W32GetUserSessionState(v124, v123) + 50880) = v122;
-  v337 = *(_QWORD *)(W32GetUserSessionState(v126, v125) + 50880);
+  v335 = *(_QWORD *)(W32GetUserSessionState(v126, v125) + 50880);
   v131 = CreateEmptyRgnPublic(v128, v127, v129, v130);
   *(_QWORD *)(W32GetUserSessionState(v133, v132) + 50888) = v131;
-  v327 = *(_QWORD *)(W32GetUserSessionState(v135, v134) + 50888);
+  v325 = *(_QWORD *)(W32GetUserSessionState(v135, v134) + 50888);
   v140 = CreateEmptyRgnPublic(v137, v136, v138, v139);
   *(_QWORD *)(W32GetUserSessionState(v142, v141) + 44280) = v140;
-  v338 = *(_QWORD *)(W32GetUserSessionState(v144, v143) + 44280);
-  v148 = CreateEmptyRgnPublic(v338, v145, v146, v147);
+  v336 = *(_QWORD *)(W32GetUserSessionState(v144, v143) + 44280);
+  v148 = CreateEmptyRgnPublic(v336, v145, v146, v147);
   *(_QWORD *)(W32GetUserSessionState(v150, v149) + 44288) = v148;
-  v328 = *(_QWORD *)(W32GetUserSessionState(v152, v151) + 44288);
+  v326 = *(_QWORD *)(W32GetUserSessionState(v152, v151) + 44288);
   v157 = CreateEmptyRgnPublic(v154, v153, v155, v156);
   *(_QWORD *)(W32GetUserSessionState(v159, v158) + 44272) = v157;
-  v339 = *(_QWORD *)(W32GetUserSessionState(v161, v160) + 44272);
-  v165 = CreateEmptyRgnPublic(v339, v162, v163, v164);
+  v337 = *(_QWORD *)(W32GetUserSessionState(v161, v160) + 44272);
+  v165 = CreateEmptyRgnPublic(v337, v162, v163, v164);
   *(_QWORD *)(W32GetUserSessionState(v167, v166) + 44296) = v165;
-  v329 = *(_QWORD *)(W32GetUserSessionState(v169, v168) + 44296);
+  v327 = *(_QWORD *)(W32GetUserSessionState(v169, v168) + 44296);
   v174 = CreateEmptyRgnPublic(v171, v170, v172, v173);
   *(_QWORD *)(W32GetUserSessionState(v176, v175) + 44304) = v174;
-  v323 = *(_QWORD *)(W32GetUserSessionState(v178, v177) + 44304);
-  v182 = CreateEmptyRgnPublic(v323, v179, v180, v181);
+  v321 = *(_QWORD *)(W32GetUserSessionState(v178, v177) + 44304);
+  v182 = CreateEmptyRgnPublic(v321, v179, v180, v181);
   *(_QWORD *)(W32GetUserSessionState(v184, v183) + 44312) = v182;
-  v330 = *(_QWORD *)(W32GetUserSessionState(v186, v185) + 44312);
+  v328 = *(_QWORD *)(W32GetUserSessionState(v186, v185) + 44312);
   v191 = CreateEmptyRgnPublic(v188, v187, v189, v190);
   *(_QWORD *)(W32GetUserSessionState(v193, v192) + 44320) = v191;
-  v324 = *(_QWORD *)(W32GetUserSessionState(v195, v194) + 44320);
-  v199 = CreateEmptyRgnPublic(v324, v196, v197, v198);
+  v322 = *(_QWORD *)(W32GetUserSessionState(v195, v194) + 44320);
+  v199 = CreateEmptyRgnPublic(v322, v196, v197, v198);
   *(_QWORD *)(W32GetUserSessionState(v201, v200) + 44328) = v199;
-  v331 = *(_QWORD *)(W32GetUserSessionState(v203, v202) + 44328);
+  v329 = *(_QWORD *)(W32GetUserSessionState(v203, v202) + 44328);
   v208 = CreateEmptyRgnPublic(v205, v204, v206, v207);
   *(_QWORD *)(W32GetUserSessionState(v210, v209) + 44336) = v208;
-  v325 = *(_QWORD *)(W32GetUserSessionState(v212, v211) + 44336);
-  v216 = CreateEmptyRgnPublic(v325, v213, v214, v215);
+  v323 = *(_QWORD *)(W32GetUserSessionState(v212, v211) + 44336);
+  v216 = CreateEmptyRgnPublic(v323, v213, v214, v215);
   *(_QWORD *)(W32GetUserSessionState(v218, v217) + 44344) = v216;
   v221 = *(_QWORD *)(W32GetUserSessionState(v220, v219) + 44344);
   v226 = CreateEmptyRgnPublic(v223, v222, v224, v225);
@@ -546,60 +544,60 @@ LABEL_9:
                                       && v241 != 0
                                       && v231 != 0
                                       && v221 != 0
-                                      && v325 != 0
-                                      && v331 != 0
-                                      && v324 != 0
-                                      && v330 != 0
                                       && v323 != 0
                                       && v329 != 0
-                                      && v339 != 0
+                                      && v322 != 0
                                       && v328 != 0
-                                      && v338 != 0
+                                      && v321 != 0
                                       && v327 != 0
                                       && v337 != 0
-                                      && v336
-                                      && v326 != 0);
+                                      && v326 != 0
+                                      && v336 != 0
+                                      && v325 != 0
+                                      && v335 != 0
+                                      && v334
+                                      && v324 != 0);
   v293 = (v281 != 0) & (v271 != 0 ? v292 : 0);
   v26 = *(_QWORD *)(v291 + 44256) != 0LL ? v293 : 0;
-  v294 = W32GetUserSessionState(v293, v292);
-  GreLockVisRgn(*(_QWORD *)(*(_QWORD *)(v294 + 44480) + 48LL));
-  v295 = 5LL;
+  W32GetUserSessionState(v293, v292);
+  GreLockVisRgn();
+  v294 = 5LL;
   do
   {
-    v297 = (unsigned int)-(CreateCacheDC(0LL, 0x802u, 0LL) != 0);
-    v26 &= v297;
-    --v295;
+    v296 = (unsigned int)-(CreateCacheDC(0LL, 0x802u, 0LL) != 0);
+    v26 &= v296;
+    --v294;
   }
-  while ( v295 );
-  v298 = W32GetUserSessionState(v297, v296);
-  GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v298 + 44480) + 48LL));
+  while ( v294 );
+  W32GetUserSessionState(v296, v295);
+  GreUnlockVisRgn();
   if ( v26 )
   {
-    v301 = W32GetUserSessionState(v300, v299);
-    GreMarkDCUnreadable(*(_QWORD *)(*(_QWORD *)(v301 + 44480) + 64LL), v302, v303, v304);
-    v307 = *(_QWORD *)(W32GetUserSessionState(v306, v305) + 21056);
-    *(_DWORD *)(v307 + 1984) = 0;
-    v309 = *(_QWORD *)(W32GetUserSessionState(v307, v308) + 21056);
-    *(_DWORD *)(v309 + 2164) = InitSafeBootMode;
-    *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v309, v310) + 21056) + 2188LL) = 0;
-    xxxODI_ColorInit(Source, v311);
-    v316 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v313, v312, v314, v315) + 48) + 3688LL);
-    if ( v316 )
+    v299 = W32GetUserSessionState(v298, v297);
+    GreMarkDCUnreadable(*(_QWORD *)(*(_QWORD *)(v299 + 44480) + 64LL), v300, v301, v302);
+    v305 = *(_QWORD *)(W32GetUserSessionState(v304, v303) + 21056);
+    *(_DWORD *)(v305 + 1984) = 0;
+    v307 = *(_QWORD *)(W32GetUserSessionState(v305, v306) + 21056);
+    *(_DWORD *)(v307 + 2164) = InitSafeBootMode;
+    *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v307, v308) + 21056) + 2188LL) = 0;
+    xxxODI_ColorInit(Source, v309);
+    v314 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v311, v310, v312, v313) + 48) + 3688LL);
+    if ( v314 )
     {
-      if ( v316() >= 0 )
+      if ( v314() >= 0 )
       {
-        v321 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v318, v317, v319, v320) + 48) + 3696LL);
-        if ( v321 )
+        v319 = *(void (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v316, v315, v317, v318) + 48) + 3696LL);
+        if ( v319 )
         {
-          v321();
+          v319();
         }
       }
     }
   }
 LABEL_30:
-  if ( v334 != -1 )
+  if ( v332 != -1 )
   {
-    PopAndFreeAlwaysW32ThreadLock(&v333);
+    PopAndFreeAlwaysW32ThreadLock(&v331);
   }
   return v26;
 }

@@ -18,63 +18,61 @@ __int64 __fastcall InteractiveControlSettings::_OpenDeviceKey(
   ACCESS_MASK v5; // edi
   __int64 v6; // rdx
   __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
   __int64 UserSessionState; // rax
-  size_t v11; // rdx
-  NTSTATUS v12; // ecx
-  ULONG v13; // r8d
-  const wchar_t *v14; // r10
-  __int64 v15; // r9
-  unsigned __int64 v16; // rdx
-  __int16 v17; // bx
-  WCHAR *v18; // r11
-  unsigned __int64 v19; // r8
+  size_t v9; // rdx
+  NTSTATUS v10; // ecx
+  ULONG v11; // r8d
+  const wchar_t *v12; // r10
+  __int64 v13; // r9
+  unsigned __int64 v14; // rdx
+  __int16 v15; // bx
+  WCHAR *v16; // r11
+  unsigned __int64 v17; // r8
   UNICODE_STRING SourceString; // [rsp+40h] [rbp-C0h] BYREF
   HANDLE KeyHandle; // [rsp+50h] [rbp-B0h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+58h] [rbp-A8h] BYREF
-  char v24; // [rsp+90h] [rbp-70h] BYREF
+  char v22; // [rsp+90h] [rbp-70h] BYREF
 
   *(&ObjectAttributes.Length + 1) = 0;
   v5 = a2;
   *(&ObjectAttributes.Attributes + 1) = 0;
   KeyHandle = 0LL;
   *(_DWORD *)(&SourceString.MaximumLength + 1) = 0;
-  if ( *(_QWORD *)(W32GetUserSessionState(this, a2, a3, a4) + 64648) )
+  if ( *(_QWORD *)(W32GetUserSessionState(this, a2) + 64648) )
   {
     *(_DWORD *)&SourceString.Length = 45875200;
-    SourceString.Buffer = (PWCH)&v24;
-    UserSessionState = W32GetUserSessionState(v7, v6, v8, v9);
-    v12 = RtlUnicodeStringCopy(
+    SourceString.Buffer = (PWCH)&v22;
+    UserSessionState = W32GetUserSessionState(v7, v6);
+    v10 = RtlUnicodeStringCopy(
             &SourceString,
             (const struct _UNICODE_STRING *)(*(_QWORD *)(UserSessionState + 64648) + 168LL));
-    if ( v12 >= 0 )
+    if ( v10 >= 0 )
     {
-      v12 = RtlUnicodeStringValidateWorker(&SourceString, v11, v13);
-      if ( v12 >= 0 )
+      v10 = RtlUnicodeStringValidateWorker(&SourceString, v9, v11);
+      if ( v10 >= 0 )
       {
-        v14 = L"\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows\\InteractiveControl";
-        v15 = 0x7FFFLL;
-        v12 = 0;
-        v16 = (unsigned __int64)SourceString.Length >> 1;
-        v17 = 0;
-        v18 = &SourceString.Buffer[v16];
-        v19 = ((unsigned __int64)SourceString.MaximumLength >> 1) - v16;
-        if ( v19 )
+        v12 = L"\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows\\InteractiveControl";
+        v13 = 0x7FFFLL;
+        v10 = 0;
+        v14 = (unsigned __int64)SourceString.Length >> 1;
+        v15 = 0;
+        v16 = &SourceString.Buffer[v14];
+        v17 = ((unsigned __int64)SourceString.MaximumLength >> 1) - v14;
+        if ( v17 )
         {
-          while ( v15 )
+          while ( v13 )
           {
-            if ( *v14 )
+            if ( *v12 )
             {
-              *v18++ = *v14++;
-              --v15;
-              ++v17;
-              if ( --v19 )
+              *v16++ = *v12++;
+              --v13;
+              ++v15;
+              if ( --v17 )
               {
                 continue;
               }
             }
-            if ( v19 || !v15 || !*v14 )
+            if ( v17 || !v13 || !*v12 )
             {
               break;
             }
@@ -84,20 +82,20 @@ __int64 __fastcall InteractiveControlSettings::_OpenDeviceKey(
         else
         {
 LABEL_15:
-          v12 = STATUS_BUFFER_OVERFLOW;
+          v10 = STATUS_BUFFER_OVERFLOW;
         }
-        SourceString.Length = 2 * (v17 + v16);
-        if ( v12 >= 0 )
+        SourceString.Length = 2 * (v15 + v14);
+        if ( v10 >= 0 )
         {
           ObjectAttributes.Length = 48;
           ObjectAttributes.ObjectName = &SourceString;
           ObjectAttributes.RootDirectory = 0LL;
           ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
           *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
-          v12 = ZwOpenKey(&KeyHandle, v5, &ObjectAttributes);
-          if ( v12 < 0 )
+          v10 = ZwOpenKey(&KeyHandle, v5, &ObjectAttributes);
+          if ( v10 < 0 )
           {
-            v12 = ZwCreateKey(&KeyHandle, v5, &ObjectAttributes, 0, 0LL, 0, 0LL);
+            v10 = ZwCreateKey(&KeyHandle, v5, &ObjectAttributes, 0, 0LL, 0, 0LL);
           }
           *a4 = KeyHandle;
         }
@@ -108,5 +106,5 @@ LABEL_15:
   {
     return (unsigned int)-1073741595;
   }
-  return (unsigned int)v12;
+  return (unsigned int)v10;
 }

@@ -14,29 +14,18 @@
 
 __int64 __fastcall MmDeleteTeb(_KPROCESS *a1, unsigned __int64 a2)
 {
-  bool v2; // zf
-  __int64 v4; // rbx
-  ULONG_PTR v5; // rax
-  __int64 v6; // rdx
-  int v8; // [rsp+20h] [rbp-48h] BYREF
+  ULONG_PTR v3; // rax
+  __int64 v4; // rdx
+  int v6; // [rsp+20h] [rbp-48h] BYREF
   _KAPC_STATE ApcState; // [rsp+28h] [rbp-40h] BYREF
 
-  v2 = a1[1].ReadyTime == 0;
   memset(&ApcState, 0, sizeof(ApcState));
-  v8 = 0;
-  if ( v2 )
-  {
-    v4 = 0x2000LL;
-  }
-  else
-  {
-    v4 = 0x4000LL;
-  }
+  v6 = 0;
   KeStackAttachProcess(a1, &ApcState);
-  v5 = MiObtainReferencedVadEx(a2, 0LL, &v8);
-  if ( v5 )
+  v3 = MiObtainReferencedVadEx(a2, 0LL, &v6);
+  if ( v3 )
   {
-    MiFreeToSubAllocatedRegion(v5, v6, a2, v4);
+    MiFreeToSubAllocatedRegion(v3, v4, a2);
   }
   return KiUnstackDetachProcess((__int64)&ApcState, 0);
 }

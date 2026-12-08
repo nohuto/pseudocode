@@ -11,11 +11,8 @@ volatile signed __int32 *__fastcall winrt::impl::scoped_input_iterable<winrt::Wi
         volatile signed __int32 *a1,
         char a2)
 {
-  volatile signed __int32 *v4; // rcx
-
-  v4 = a1 + 2;
-  _InterlockedDecrement(v4);
-  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>((__int64)v4);
+  _InterlockedDecrement(a1 + 2);
+  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   if ( (a2 & 1) != 0 )
   {
     operator delete((void *)a1, (const struct std::nothrow_t *)0x30);

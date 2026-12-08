@@ -83,7 +83,7 @@ char __fastcall IommuProcessPageRequestQueue(unsigned int a1)
   v31 = v3;
   BugCheckParameter2 = 0LL;
   v33 = 0;
-  v5 = KeAbPreAcquire(v4, 0LL, 0LL);
+  v5 = KeAbPreAcquire(v4, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)v4, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)v4, 0, v5, v4);

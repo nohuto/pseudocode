@@ -12,14 +12,12 @@
  *     ?NdisTraceLoggingUnexpectedAoAcError@@YAXPEAU_NDIS_MINIPORT_BLOCK@@GJ@Z
  */
 
-void __fastcall NdisUnexpectedAoAcError(struct _NDIS_MINIPORT_BLOCK *a1, __int64 a2, __int64 a3)
+void __fastcall NdisUnexpectedAoAcError(struct _NDIS_MINIPORT_BLOCK *a1, __int16 a2)
 {
   struct _NDIS_MINIPORT_AOAC *AoAc; // rbx
-  __int16 v4; // di
 
   AoAc = a1->AoAc;
-  v4 = a2;
-  NdisTraceLoggingUnexpectedAoAcError(a1, a2, a3);
+  NdisTraceLoggingUnexpectedAoAcError(a1);
   *((_WORD *)AoAc + 225) = *((_WORD *)AoAc + 224);
-  *((_WORD *)AoAc + 224) = v4;
+  *((_WORD *)AoAc + 224) = a2;
 }

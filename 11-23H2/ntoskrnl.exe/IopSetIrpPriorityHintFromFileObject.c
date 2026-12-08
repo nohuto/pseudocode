@@ -26,7 +26,7 @@ __int64 __fastcall IopSetIrpPriorityHintFromFileObject(__int64 a1, __int64 a2)
   }
   else
   {
-    BaseIoPriorityThread = PsGetBaseIoPriorityThread((__int64)KeGetCurrentThread(), v3, v2);
+    BaseIoPriorityThread = PsGetBaseIoPriorityThread((__int64)KeGetCurrentThread());
     if ( BaseIoPriorityThread < 2 && (struct _KTHREAD *)v5 == KeGetCurrentThread() && *(_DWORD *)(v5 + 1440) )
     {
       BaseIoPriorityThread = 2;

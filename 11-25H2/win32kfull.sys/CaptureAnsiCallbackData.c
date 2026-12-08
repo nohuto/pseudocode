@@ -59,7 +59,7 @@ __int64 __fastcall CaptureAnsiCallbackData(struct _CAPTUREBUF *a1, PCWCH Unicode
   }
   else
   {
-    UserSessionState = W32GetUserSessionState();
+    UserSessionState = W32GetUserSessionState(a1, UnicodeString);
     v12 = BytesInUnicodeString;
     if ( (**(_DWORD **)(UserSessionState + 21056) & 2) == 0 )
     {

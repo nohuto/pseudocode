@@ -16,21 +16,19 @@
 
 // Hidden C++ exception states: #wind=1 #try_helpers=1
 void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker::UnhookEventForAllWindowsAsync__ResumeCoro_1(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  __int64 v4; // r15
-  HINSTANCE__ *v5; // rdx
-  __int64 v6; // r10
-  const struct winrt::impl::slim_source_location *v7; // rax
-  _QWORD *v8; // rdi
+  __int64 v2; // r15
+  HINSTANCE__ *v3; // rdx
+  __int64 v4; // r10
+  const struct winrt::impl::slim_source_location *v5; // rax
+  _QWORD *v6; // rdi
   _QWORD *i; // rbx
-  HWINEVENTHOOK v10; // rcx
+  HWINEVENTHOOK v8; // rcx
   _BYTE pExceptionObject[80]; // [rsp+28h] [rbp-50h] BYREF
 
-  v4 = a1 + 8;
-  v5 = &_ImageBase;
+  v2 = a1 + 8;
+  v3 = &_ImageBase;
   switch ( *(_WORD *)(a1 + 8) )
   {
     case 0xFFFF:
@@ -42,16 +40,16 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker:
         *(_QWORD *)(a1 + 104),
         (__int64 *)(a1 + 16));
       *(_QWORD *)(a1 + 80) = a1 - 112;
-      *(_QWORD *)(a1 + 24) = v6 + 24;
+      *(_QWORD *)(a1 + 24) = v4 + 24;
       *(_DWORD *)(a1 + 32) = 0;
       *(_BYTE *)(a1 + 36) = 0;
       if ( *(_DWORD *)(a1 - 112 + 96) == 2 )
       {
-        v7 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 48);
-        winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)pExceptionObject, v7);
+        v5 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 48);
+        winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)pExceptionObject, v5);
         throw (winrt::hresult_canceled *)pExceptionObject;
       }
-      *(_WORD *)v4 = 4;
+      *(_WORD *)v2 = 4;
       if ( `winrt::resume_foreground'::`2'::awaitable::await_suspend(a1 + 24, a1) )
       {
         return;
@@ -59,27 +57,24 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker:
       goto LABEL_9;
     case 4:
 LABEL_9:
-      v8 = *(_QWORD **)(*(_QWORD *)(v4 + 96) + 48LL);
-      for ( i = (_QWORD *)*v8; i != v8; i = (_QWORD *)*i )
+      v6 = *(_QWORD **)(*(_QWORD *)(v2 + 96) + 48LL);
+      for ( i = (_QWORD *)*v6; i != v6; i = (_QWORD *)*i )
       {
-        v10 = (HWINEVENTHOOK)i[3];
-        if ( v10 )
+        v8 = (HWINEVENTHOOK)i[3];
+        if ( v8 )
         {
-          UnhookWinEvent(v10);
+          UnhookWinEvent(v8);
         }
       }
       if ( *(_QWORD *)(a1 + 16) )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref(
-          (__int64 *)(a1 + 16),
-          (__int64)v5,
-          a3);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref((__int64 *)(a1 + 16));
       }
       *(_QWORD *)(a1 + 40) = *(_QWORD *)(a1 + 80);
-      *(_WORD *)v4 = 0;
+      *(_WORD *)v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint,bool>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
               (__int64 *)(a1 + 40),
-              (__int64)v5) )
+              (__int64)v3) )
       {
         goto LABEL_17;
       }
@@ -87,10 +82,7 @@ LABEL_9:
     case 5:
       if ( *(_QWORD *)(a1 + 16) )
       {
-        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref(
-          (__int64 *)(a1 + 16),
-          (__int64)&_ImageBase,
-          a3);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::WindowsTracker>::unconditional_release_ref((__int64 *)(a1 + 16));
       }
 LABEL_17:
       *(_QWORD *)(a1 + 80) = a1 - 112;

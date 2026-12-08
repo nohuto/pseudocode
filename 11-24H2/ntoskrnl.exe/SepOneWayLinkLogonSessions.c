@@ -47,7 +47,7 @@ __int64 __fastcall SepOneWayLinkLogonSessions(__int64 a1, void *a2, KPROCESSOR_M
   v7 = 0LL;
   v8 = 0;
   v23 = 0LL;
-  if ( !(unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline(a1) )
+  if ( !(unsigned int)Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline() )
   {
     v9 = -1073741822;
 LABEL_32:

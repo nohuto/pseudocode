@@ -15,7 +15,7 @@
  *     xxxSendTransformableMessageTimeout
  */
 
-__int64 __fastcall xxxMouseActivate(struct tagTHREADINFO *a1, __int64 a2, const struct tagQMSG *a3, __int64 a4)
+__int64 __fastcall xxxMouseActivate(struct tagTHREADINFO *a1, __int64 a2, const struct tagQMSG *a3, unsigned int a4)
 {
   struct tagWND *v4; // r14
   int v6; // r13d
@@ -33,17 +33,14 @@ __int64 __fastcall xxxMouseActivate(struct tagTHREADINFO *a1, __int64 a2, const 
   ULONG_PTR v18; // rcx
   ULONG_PTR *v19; // rdx
   __int64 v20; // rcx
-  __int64 v22; // r8
-  int v23; // ecx
-  int v24; // eax
-  _QWORD *v25; // rax
+  int v22; // ecx
+  int v23; // eax
+  _QWORD *v24; // rax
   struct tagWND *CompositionInputWindowUIOwner; // rax
   __int64 TopLevelWindow; // rax
   ULONG_PTR BugCheckParameter3[10]; // [rsp+68h] [rbp-50h] BYREF
-  char v29; // [rsp+C0h] [rbp+8h]
-  unsigned int v30; // [rsp+D8h] [rbp+20h]
+  char v28; // [rsp+C0h] [rbp+8h]
 
-  v30 = a4;
   v4 = (struct tagWND *)a2;
   v6 = *((_DWORD *)a3 + 6);
   v7 = -__CFSHR__(*((_DWORD *)a3 + 25), 20);
@@ -57,17 +54,17 @@ __int64 __fastcall xxxMouseActivate(struct tagTHREADINFO *a1, __int64 a2, const 
   {
     if ( (unsigned int)(v6 - 513) <= 0xA )
     {
-      v23 = 1097;
-      if ( _bittest(&v23, v6 - 513) )
+      v22 = 1097;
+      if ( _bittest(&v22, v6 - 513) )
       {
-        CompositionInputWindowUIOwner = GetCompositionInputWindowUIOwner(v4, a2, v22, a4);
+        CompositionInputWindowUIOwner = GetCompositionInputWindowUIOwner(v4);
         if ( CompositionInputWindowUIOwner )
         {
           TopLevelWindow = GetTopLevelWindow((__int64)CompositionInputWindowUIOwner);
           PostEventMessageEx(
             *(struct tagTHREADINFO **)(TopLevelWindow + 16),
             *(struct tagQ **)(*(_QWORD *)(TopLevelWindow + 16) + 464LL),
-            6LL,
+            6u,
             0LL,
             0,
             0LL,
@@ -88,7 +85,7 @@ __int64 __fastcall xxxMouseActivate(struct tagTHREADINFO *a1, __int64 a2, const 
   }
   v11 = *((_QWORD *)v4 + 5);
   LOBYTE(a2) = *(_BYTE *)(v11 + 24) & 4;
-  v29 = a2;
+  v28 = a2;
   if ( v6 == 513 || v6 == 516 || v6 == 519 || v6 == 523 )
   {
     if ( (*(_BYTE *)(v11 + 31) & 0xC0) == 0x40 )
@@ -96,16 +93,16 @@ __int64 __fastcall xxxMouseActivate(struct tagTHREADINFO *a1, __int64 a2, const 
       do
       {
         v10 = (struct tagWND *)*((_QWORD *)v10 + 13);
-        v25 = (_QWORD *)((char *)v10 + 40);
+        v24 = (_QWORD *)((char *)v10 + 40);
         if ( !(_BYTE)a2 )
         {
           Win32HM_ExchangeThreadLock<1>((__int64)v10, (__int64)BugCheckParameter3);
           xxxSendTransformableMessageTimeout(v10, 0x210u, 0, 0, 0LL, 1, 0);
-          LOBYTE(a2) = v29;
-          v25 = (_QWORD *)((char *)v10 + 40);
+          LOBYTE(a2) = v28;
+          v24 = (_QWORD *)((char *)v10 + 40);
         }
       }
-      while ( (*(_BYTE *)(*v25 + 31LL) & 0xC0) == 0x40 );
+      while ( (*(_BYTE *)(*v24 + 31LL) & 0xC0) == 0x40 );
       active = 0;
     }
     if ( (_BYTE)a2 )
@@ -126,14 +123,14 @@ __int64 __fastcall xxxMouseActivate(struct tagTHREADINFO *a1, __int64 a2, const 
   LOBYTE(v12) = !v14;
   if ( !v7 )
   {
-    v13 = (struct tagWND *)*(unsigned int *)(W32GetUserSessionState(v13, a2, 0LL, a4) + 68148);
+    v13 = (struct tagWND *)*(unsigned int *)(W32GetUserSessionState(v13, a2) + 68148);
     if ( ((unsigned __int8)v13 & 1) != 0 )
     {
       a2 = 512LL;
       if ( v6 == 512 )
       {
-        LOWORD(v16) = v30;
-        active = xxxActiveWindowTracking(v4, 512LL, v30);
+        LOWORD(v16) = a4;
+        active = xxxActiveWindowTracking(v4, 512LL, a4);
         goto LABEL_23;
       }
     }
@@ -155,15 +152,15 @@ __int64 __fastcall xxxMouseActivate(struct tagTHREADINFO *a1, __int64 a2, const 
   if ( v10 == v15 )
   {
 LABEL_38:
-    v16 = v30;
+    v16 = a4;
     goto LABEL_39;
   }
   if ( v6 != 513 && v6 != 516 && v6 != 519 && v6 != 523 )
   {
-    LOWORD(v16) = v30;
+    LOWORD(v16) = a4;
     goto LABEL_23;
   }
-  v16 = v30;
+  v16 = a4;
   if ( v7 )
   {
     active = (v8 != 0) + 3;
@@ -186,12 +183,12 @@ LABEL_52:
       }
       active = 0;
 LABEL_39:
-      v13 = (struct tagWND *)*(unsigned int *)(W32GetUserSessionState(v13, a2, 0LL, a4) + 68148);
+      v13 = (struct tagWND *)*(unsigned int *)(W32GetUserSessionState(v13, a2) + 68148);
       if ( ((unsigned __int8)v13 & 1) != 0 )
       {
-        v24 = CheckOnTop(a1, v10, v6);
+        v23 = CheckOnTop(a1, v10, v6);
         a2 = 0LL;
-        if ( v24 )
+        if ( v23 )
         {
           if ( v16 == 1 )
           {
@@ -206,7 +203,7 @@ LABEL_39:
       }
       goto LABEL_23;
     }
-    active = xxxSendMessage(v4, 33LL, *(_QWORD *)v10, (unsigned __int16)v30 | ((unsigned __int16)v6 << 16));
+    active = xxxSendMessage(v4, 33LL, *(_QWORD *)v10, (unsigned __int16)a4 | ((unsigned __int16)v6 << 16));
   }
   if ( active <= 2 )
   {

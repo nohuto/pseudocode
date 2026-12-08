@@ -39,5 +39,5 @@ LONG __fastcall PpmCheckStart(int a1)
     PpmCheckDeadlineBoostActive = v4;
     PpmHeteroHgsCheckContainmentDecision();
   }
-  return PpmCheckRun(0LL, 0LL, 0LL, 0LL);
+  return PpmCheckRun();
 }

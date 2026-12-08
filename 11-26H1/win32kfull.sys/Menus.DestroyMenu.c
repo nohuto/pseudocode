@@ -8,18 +8,19 @@
  *     WPP_RECORDER_AND_TRACE_SF_q
  */
 
-bool __fastcall Menus::DestroyMenu(void *a1, char a2)
+bool __fastcall Menus::DestroyMenu(void *a1, __int64 a2)
 {
+  char v2; // bp
   char v4; // bl
   char v5; // si
   char v6; // di
   __int64 UserSessionState; // rax
   __int64 v8; // rax
-  char v9; // dl
-  __int64 v10; // r8
-  char v11; // di
-  __int64 v12; // rax
+  __int64 v9; // rdx
+  char v10; // di
+  __int64 v11; // rax
 
+  v2 = a2;
   v4 = 1;
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 0x2000) == 0
@@ -34,7 +35,7 @@ bool __fastcall Menus::DestroyMenu(void *a1, char a2)
   }
   if ( v5 || v6 )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, WPP_GLOBAL_Control);
+    UserSessionState = W32GetUserSessionState(a1, a2);
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,
       v5,
@@ -49,7 +50,7 @@ bool __fastcall Menus::DestroyMenu(void *a1, char a2)
   v8 = HMValidateHandleWithDescriptor((__int64)a1, 0x18u, 0x20u);
   if ( v8 )
   {
-    if ( a2 )
+    if ( v2 )
     {
       return Menus::DestroyMenuTree(v8);
     }
@@ -66,15 +67,15 @@ bool __fastcall Menus::DestroyMenu(void *a1, char a2)
     {
       v4 = 0;
     }
-    v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v12 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v9, v10);
+      v11 = W32GetUserSessionState(WPP_GLOBAL_Control, v9);
       WPP_RECORDER_AND_TRACE_SF_q(
         WPP_GLOBAL_Control->Logger,
         v4,
-        v11,
-        *(void **)(v12 + 70528),
+        v10,
+        *(void **)(v11 + 70528),
         3u,
         0xEu,
         0xEu,

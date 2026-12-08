@@ -40,7 +40,7 @@ void __fastcall Win32RawLockedItem<tagEVENT_PACKET_TARGETS,0>::~Win32RawLockedIt
     }
     else if ( (char *)v6 == (char *)FreeQEntry )
     {
-      FreeQEntry(v5);
+      FreeQEntry(v5, (__int64)FreeQEntry);
     }
     else if ( (char *)v6 == (char *)DereferenceKernelStack )
     {

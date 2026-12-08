@@ -22,7 +22,7 @@ void __fastcall CAccent::UpdateAccentBlurRect(CBaseObject **this, struct tagRECT
 
   v3 = 0LL;
   v7 = 0LL;
-  if ( !TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(a2, a2, a2) )
+  if ( !TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMILSurfaceRect_>::IsEmpty(a2) )
   {
     v7 = 0LL;
     v5 = ResourceHelper::CreateRectangleGeometry(v4, &v7);

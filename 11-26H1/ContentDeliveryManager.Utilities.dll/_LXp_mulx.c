@@ -42,7 +42,7 @@ long double *__fastcall LXp_mulx(long double *a1, int a2, double *a3, int a4, ch
           }
           memcpy_0(v9, Src, 8 * v7);
           LXp_mulh((long double *)v9, v7, a3[v11]);
-          LXp_addx(a1, v7, (__int64)v9, v7);
+          LXp_addx(a1, v7, (double *)v9, v7);
           ++v11;
         }
         while ( v11 < v10 );

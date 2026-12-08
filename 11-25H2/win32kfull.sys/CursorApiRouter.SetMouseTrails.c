@@ -17,10 +17,11 @@ void __fastcall CursorApiRouter::SetMouseTrails(CursorApiRouter *this, int a2)
   __int64 v4; // rdx
   __int64 v5; // rcx
   int v6; // ebx
-  CursorApiRouter *v7; // rcx
-  int v8; // edi
-  __int64 v9; // rdx
-  CursorApiRouter *v10; // rcx
+  __int64 v7; // rdx
+  CursorApiRouter *v8; // rcx
+  int v9; // edi
+  __int64 v10; // rdx
+  CursorApiRouter *v11; // rcx
 
   SetPointer(0LL);
   v6 = a2 - 1;
@@ -32,17 +33,17 @@ void __fastcall CursorApiRouter::SetMouseTrails(CursorApiRouter *this, int a2)
   SetPointer(1LL);
   if ( !(unsigned int)Feature_CursorTrailsAndMouseRestoreFix__private_IsEnabledDeviceUsageNoInline()
     || (W32AcquirePushLockExclusiveEx((PULONG_PTR)this + 6, 0),
-        v8 = *((_DWORD *)this + 10),
+        v9 = *((_DWORD *)this + 10),
         W32ReleasePushLockExclusiveEx((CursorApiRouter *)((char *)this + 48), 0),
-        v8 == 2) )
+        v9 == 2) )
   {
-    if ( CursorApiRouter::IsGreTrailsTimerNeeded(v7) )
+    if ( CursorApiRouter::IsGreTrailsTimerNeeded(v8, v7) )
     {
-      CursorApiRouter::EnsureGreTrailsTimer(v10, v9);
+      CursorApiRouter::EnsureGreTrailsTimer(v11, v10);
     }
     else
     {
-      CursorApiRouter::DestroyGreTrailsTimerIfExists(v10, v9);
+      CursorApiRouter::DestroyGreTrailsTimerIfExists(v11);
     }
   }
 }

@@ -29,7 +29,7 @@ __int64 __fastcall ExFetchLicenseData(void *a1, unsigned int a2, unsigned int *a
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v10 = KeAbPreAcquire(v6 + 46840, 0LL, 0LL);
+  v10 = KeAbPreAcquire(v6 + 46840, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 46840), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(v6 + 46840), 0, v10, v6 + 46840);

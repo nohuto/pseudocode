@@ -60,24 +60,18 @@ struct VIDMM_PROCESS_ADAPTER_INFO *__fastcall VIDMM_PROCESS::InitializeProcessAd
   __int64 v36; // r8
   __int64 v38; // rcx
   __int64 v39; // r8
-  __int64 v40; // rsi
-  __int64 v41; // rcx
-  __int64 v42; // r8
-  const wchar_t *v43; // r9
-  CVirtualAddressAllocator *v44; // rcx
-  __int64 v45; // rcx
-  __int64 v46; // r8
-  __int64 v47; // rcx
-  __int64 v48; // r8
-  __int64 v49; // rcx
-  __int64 v50; // r8
+  __int64 v40; // rdx
+  CVirtualAddressAllocator *v41; // rcx
+  __int64 v42; // rcx
+  __int64 v43; // r8
+  __int64 v44; // rcx
+  __int64 v45; // r8
   PPCW_DATA Data; // [rsp+20h] [rbp-88h]
-  __int64 Dataa; // [rsp+20h] [rbp-88h]
-  __int64 v53; // [rsp+28h] [rbp-80h]
-  __int64 v54; // [rsp+30h] [rbp-78h]
-  _PCW_DATA v55; // [rsp+50h] [rbp-58h] BYREF
+  __int64 v47; // [rsp+28h] [rbp-80h]
+  __int64 v48; // [rsp+30h] [rbp-78h]
+  _PCW_DATA v49; // [rsp+50h] [rbp-58h] BYREF
   UNICODE_STRING DestinationString; // [rsp+60h] [rbp-48h] BYREF
-  NTSTATUS v58; // [rsp+B8h] [rbp+10h]
+  NTSTATUS v52; // [rsp+B8h] [rbp+10h]
   wchar_t *pszDest; // [rsp+C0h] [rbp+18h]
 
   v2 = *((unsigned int *)a2 + 926);
@@ -87,15 +81,7 @@ struct VIDMM_PROCESS_ADAPTER_INFO *__fastcall VIDMM_PROCESS::InitializeProcessAd
   {
     _InterlockedAdd(&dword_1C007680C, 1u);
     WdLogSingleEntry1(6LL, 648LL);
-    DxgkLogInternalTriageEvent(
-      v49,
-      262145LL,
-      v50,
-      (__int64)L"Couldn't allocate memory for adapter info.",
-      648LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v44, 262145LL, v45);
     return 0LL;
   }
   *((_DWORD *)v7 + 3) = v2;
@@ -125,15 +111,9 @@ struct VIDMM_PROCESS_ADAPTER_INFO *__fastcall VIDMM_PROCESS::InitializeProcessAd
   {
     _InterlockedAdd(&dword_1C0076810, 1u);
     WdLogSingleEntry1(6LL, 661LL);
-    DxgkLogInternalTriageEvent(
-      v38,
-      262145LL,
-      v39,
-      (__int64)L"Couldn't allocate memory for commitment info.",
-      661LL,
-      0LL,
-      0LL,
-      0LL);
+    v40 = 262145LL;
+LABEL_43:
+    DxgkLogInternalTriageEvent(v38, v40, v39);
     goto LABEL_44;
   }
   if ( (*((_BYTE *)a2 + 40936) & 4) != 0 && ((_DWORD)this[12] & 2) == 0 )
@@ -155,20 +135,15 @@ struct VIDMM_PROCESS_ADAPTER_INFO *__fastcall VIDMM_PROCESS::InitializeProcessAd
       {
         goto LABEL_14;
       }
-      v40 = 682LL;
       WdLogSingleEntry1(1LL, 682LL);
-      v43 = L"Failed to initialize CVirtualAddressAllocator";
     }
     else
     {
-      v40 = 670LL;
       WdLogSingleEntry1(1LL, 670LL);
-      v43 = L"Failed to allocate CVirtualAddressAllocator";
     }
-    Dataa = v40;
-LABEL_43:
-    DxgkLogInternalTriageEvent(v41, 0x40000LL, v42, (__int64)v43, Dataa, 0LL, 0LL, 0LL);
-    goto LABEL_44;
+LABEL_42:
+    v40 = 0x40000LL;
+    goto LABEL_43;
   }
 LABEL_14:
   if ( (_DWORD)v2 )
@@ -220,10 +195,10 @@ LABEL_14:
   if ( v22 )
   {
 LABEL_44:
-    v44 = (CVirtualAddressAllocator *)*((_QWORD *)v8 + 63);
-    if ( v44 )
+    v41 = (CVirtualAddressAllocator *)*((_QWORD *)v8 + 63);
+    if ( v41 )
     {
-      CVirtualAddressAllocator::DestroyVaAllocator(v44, v12, v13);
+      CVirtualAddressAllocator::DestroyVaAllocator(v41, v12, v13);
     }
     VIDMM_PROCESS_ADAPTER_INFO::`scalar deleting destructor'(v8);
     return 0LL;
@@ -233,9 +208,7 @@ LABEL_44:
   if ( !pszDest )
   {
     WdLogSingleEntry0(1LL);
-    v43 = L"Failed to create name string for GpuPerformanceCounterSetProcessMemory";
-    Dataa = 710LL;
-    goto LABEL_43;
+    goto LABEL_42;
   }
   v24 = 0;
   if ( *((_DWORD *)a2 + 1754) )
@@ -256,45 +229,35 @@ LABEL_44:
       v29 = this;
       v23 = pszDest;
       DestinationString = 0LL;
-      LODWORD(v54) = v24;
-      LODWORD(v53) = *(_DWORD *)(v28 + 404);
+      LODWORD(v48) = v24;
+      LODWORD(v47) = *(_DWORD *)(v28 + 404);
       LODWORD(Data) = *(_DWORD *)(v28 + 408);
       v21 = 0LL;
-      v58 = RtlStringCbPrintfW(
+      v52 = RtlStringCbPrintfW(
               pszDest,
               0x208uLL,
               L"pid_%u_luid_0x%08X_0x%08X_phys_%u",
               *((unsigned int *)this + 2),
               Data,
-              v53,
-              v54);
-      if ( v58 < 0 )
+              v47,
+              v48);
+      if ( v52 < 0 )
       {
         break;
       }
       RtlInitUnicodeString(&DestinationString, pszDest);
-      v55.Data = (const void *)v26;
-      v55.Size = 296;
+      v49.Data = (const void *)v26;
+      v49.Size = 296;
       v30 = PcwCreateInstance(
               (PPCW_INSTANCE *)(v26 + 248),
               GpuPerformanceCounterSetProcessMemory,
               &DestinationString,
               1u,
-              &v55);
-      v58 = v30;
+              &v49);
+      v52 = v30;
       if ( v30 < 0 )
       {
-        WdLogSingleEntry0(1LL);
-        DxgkLogInternalTriageEvent(
-          v45,
-          0x40000LL,
-          v46,
-          (__int64)L"Failed to create GpuPerformanceCounterSetProcessMemory",
-          743LL,
-          0LL,
-          0LL,
-          0LL);
-        goto LABEL_54;
+        break;
       }
       if ( ++v24 >= *((_DWORD *)a2 + 1754) )
       {
@@ -303,17 +266,8 @@ LABEL_44:
       }
     }
     WdLogSingleEntry0(1LL);
-    DxgkLogInternalTriageEvent(
-      v47,
-      0x40000LL,
-      v48,
-      (__int64)L"Failed to create name string for GpuPerformanceCounterSetProcessMemory",
-      735LL,
-      0LL,
-      0LL,
-      0LL);
-LABEL_54:
-    v5 = v58;
+    DxgkLogInternalTriageEvent(v42, 0x40000LL, v43);
+    v5 = v52;
   }
   else
   {

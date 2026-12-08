@@ -24,7 +24,7 @@ __int64 __fastcall MiPrefetchControlArea(
         signed __int64 a2,
         unsigned __int64 a3,
         unsigned int a4,
-        unsigned int a5,
+        int a5,
         unsigned int a6)
 {
   struct _KTHREAD *CurrentThread; // rdi

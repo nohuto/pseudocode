@@ -18,7 +18,7 @@
  */
 
 // Hidden C++ exception states: #wind=2
-__int64 __fastcall QuietHoursService::SubscribeToMonitorEvents(__int64 **this, IUnknown *punk)
+__int64 __fastcall QuietHoursService::SubscribeToMonitorEvents(QuietHoursService *this, IUnknown *punk)
 {
   SmartCookie *v4; // rax
   SmartCookie *v5; // rdi
@@ -104,12 +104,12 @@ LABEL_14:
     goto LABEL_14;
   }
   std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::erase(
-    this + 50,
+    (_QWORD *)this + 50,
     &v19);
   v15 = v19;
   v16 = v5;
   v11 = std::_Tree_buy<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>::_Buynode<std::pair<unsigned long,std::unique_ptr<SmartCookie>>>(
-          this + 50,
+          (_QWORD *)this + 50,
           (__int64)&v15);
   std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::_Insert_nohint<std::pair<unsigned long const,std::unique_ptr<SmartCookie>> &,std::_Tree_node<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>,void *> *>(
     (__int64 *)this + 50,

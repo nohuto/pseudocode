@@ -148,7 +148,7 @@ void __fastcall Command_WdfEvtWatchdogTimerFunction(__int64 a1)
   v13 = v12;
   if ( *(_BYTE *)(v3 + 136) )
   {
-    XilCommand_SendQueryIsRingRunningRequest(v3 + 136, &v53, v48, 3LL);
+    XilCommand_SendQueryIsRingRunningRequest(v3 + 136, &v53, v48);
   }
   else
   {

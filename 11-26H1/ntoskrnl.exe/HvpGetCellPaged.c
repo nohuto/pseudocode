@@ -191,11 +191,10 @@ unsigned __int64 __fastcall HvpGetCellPaged(ULONG_PTR BugCheckParameter3, unsign
   __int64 CellMap; // rax
   __int64 v5; // r8
   __int64 v6; // rcx
-  __int64 v7; // r9
   unsigned __int64 BlockAddress; // rax
-  unsigned int v9; // r11d
+  unsigned int v8; // r11d
   unsigned __int64 result; // rax
-  int v11; // r10d
+  int v10; // r10d
 
   if ( a2 == -1 )
   {
@@ -206,8 +205,8 @@ unsigned __int64 __fastcall HvpGetCellPaged(ULONG_PTR BugCheckParameter3, unsign
     return 0LL;
   }
   CellMap = HvpGetCellMap(BugCheckParameter3, a2);
-  BlockAddress = HvpMapEntryGetBlockAddress(v6, CellMap, (_WORD *)(v5 + 4), v7);
-  result = BlockAddress + v9 + 4;
-  *a3 = v11;
+  BlockAddress = HvpMapEntryGetBlockAddress(v6, CellMap, (_WORD *)(v5 + 4));
+  result = BlockAddress + v8 + 4;
+  *a3 = v10;
   return result;
 }

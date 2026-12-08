@@ -11,55 +11,48 @@
  *     UnmapChildMmioSpace
  */
 
-void __fastcall VIDMM_PROCESS::UnmapHostAddressesFromGuest(
-        VIDMM_PROCESS *this,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4,
-        char a5)
+void __fastcall VIDMM_PROCESS::UnmapHostAddressesFromGuest(VIDMM_PROCESS *this, void *a2, __int64 a3)
 {
-  __int64 v5; // rbx
-  int v9; // eax
-  __int64 v10; // rax
-  VIDMM_PROCESS *v11; // rcx
+  __int64 v3; // rbx
+  int v5; // eax
+  __int64 v6; // rax
+  VIDMM_PROCESS *v7; // rcx
   CVirtualAddressAllocator *CpuVisibleBufferAllocator; // rsi
-  __int64 v13; // r9
-  __int64 v14; // r8
-  int v15; // ecx
-  __int64 v16; // rax
+  __int64 v9; // r8
+  int v10; // ecx
+  __int64 v11; // rax
 
-  v5 = *((_QWORD *)this + 4);
-  v9 = *(_DWORD *)(v5 + 424);
-  if ( (v9 & 0x100) != 0 )
+  v3 = *((_QWORD *)this + 4);
+  v5 = *(_DWORD *)(v3 + 424);
+  if ( (v5 & 0x100) != 0 )
   {
-    v5 = *(_QWORD *)(v5 + 608);
+    v3 = *(_QWORD *)(v3 + 608);
   }
-  else if ( (v9 & 0x80u) == 0 )
+  else if ( (v5 & 0x80u) == 0 )
   {
     return;
   }
-  if ( v5 )
+  if ( v3 )
   {
-    v10 = *(_QWORD *)(v5 + 64);
-    v11 = v10 ? *(VIDMM_PROCESS **)(v10 + 8) : 0LL;
-    CpuVisibleBufferAllocator = VIDMM_PROCESS::GetCpuVisibleBufferAllocator(v11);
+    v6 = *(_QWORD *)(v3 + 64);
+    v7 = v6 ? *(VIDMM_PROCESS **)(v6 + 8) : 0LL;
+    CpuVisibleBufferAllocator = VIDMM_PROCESS::GetCpuVisibleBufferAllocator(v7);
     if ( CpuVisibleBufferAllocator )
     {
-      LOBYTE(v13) = a5;
-      UnmapChildMmioSpace(v5, a4, a2, v13);
-      v15 = *(_DWORD *)(v5 + 424);
-      if ( (v15 & 0x100) != 0 )
+      UnmapChildMmioSpace();
+      v10 = *(_DWORD *)(v3 + 424);
+      if ( (v10 & 0x100) != 0 )
       {
-        v16 = *(_QWORD *)(v5 + 608);
+        v11 = *(_QWORD *)(v3 + 608);
       }
       else
       {
-        v16 = v5 & -(__int64)((v15 & 0x80u) != 0);
+        v11 = v3 & -(__int64)((v10 & 0x80u) != 0);
       }
       CVirtualAddressAllocator::FreeVirtualAddressRange(
         CpuVisibleBufferAllocator,
-        (_RTL_BALANCED_NODE *)(a3 - *(_QWORD *)(*(_QWORD *)(v16 + 608) + 256LL)),
-        v14);
+        (_RTL_BALANCED_NODE *)(a3 - *(_QWORD *)(*(_QWORD *)(v11 + 608) + 256LL)),
+        v9);
     }
   }
 }

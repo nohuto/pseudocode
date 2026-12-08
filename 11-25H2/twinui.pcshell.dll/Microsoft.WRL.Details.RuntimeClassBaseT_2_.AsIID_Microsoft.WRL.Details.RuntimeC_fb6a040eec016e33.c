@@ -33,7 +33,7 @@ LABEL_12:
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v8 + 8LL))(*v8);
       return v11;
     }
-    if ( InlineIsEqualGUID(v7, &GUID_000214e4_0000_0000_c000_000000000046, v8, a1 + 8) )
+    if ( InlineIsEqualGUID(v7, &GUID_000214e4_0000_0000_c000_000000000046) )
     {
       *v8 = v9;
       CanCastTo = 0;

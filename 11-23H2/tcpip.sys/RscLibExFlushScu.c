@@ -7,11 +7,11 @@
  *     RsclibFixupTCPChecksum
  */
 
-__int64 __fastcall RscLibExFlushScu(unsigned __int8 *a1, __int64 a2, _WORD *a3, _DWORD *a4)
+__int64 **__fastcall RscLibExFlushScu(unsigned __int8 *a1, __int64 a2, _WORD *a3, _DWORD *a4)
 {
-  __int64 v4; // rdi
-  __int64 v9; // r11
-  __int64 v10; // r8
+  __int64 **v4; // rdi
+  __int64 *v9; // r11
+  __int64 *v10; // r8
   __int64 v11; // r13
   unsigned __int16 *v12; // r9
   unsigned __int16 *v13; // r15
@@ -22,18 +22,19 @@ __int64 __fastcall RscLibExFlushScu(unsigned __int8 *a1, __int64 a2, _WORD *a3, 
   __int64 v18; // rax
   __int64 v19; // rcx
   __int16 v20; // r9
-  unsigned __int16 v21; // r9
-  unsigned __int16 v22; // ax
-  unsigned int v23; // edx
-  __int64 v24; // r9
-  int v25; // eax
-  int v26; // edx
-  __int64 v27; // rcx
-  int v28; // edx
-  __int64 v29; // rcx
-  __int16 v30; // ax
+  __int64 v21; // r8
+  unsigned __int16 v22; // r9
+  unsigned __int16 v23; // ax
+  unsigned int v24; // edx
+  __int64 v25; // r9
+  int v26; // eax
+  int v27; // edx
+  __int64 v28; // rcx
+  int v29; // edx
+  __int64 v30; // rcx
+  __int16 v31; // ax
 
-  v4 = *((_QWORD *)a1 + 3);
+  v4 = (__int64 **)*((_QWORD *)a1 + 3);
   if ( !v4 )
   {
     return 0LL;
@@ -44,113 +45,112 @@ __int64 __fastcall RscLibExFlushScu(unsigned __int8 *a1, __int64 a2, _WORD *a3, 
   }
   else
   {
-    v9 = *(_QWORD *)(v4 + 8);
-    v10 = *(_QWORD *)v4;
-    v11 = *(_QWORD *)(v9 + 8);
-    *(_QWORD *)v4 = 0LL;
-    v12 = (unsigned __int16 *)(v10 + 72);
-    *(_QWORD *)(v4 + 48) = v10;
-    v13 = (unsigned __int16 *)(v10 + 74);
+    v9 = v4[1];
+    v10 = *v4;
+    v11 = v9[1];
+    *v4 = 0LL;
+    v12 = (unsigned __int16 *)(v10 + 9);
+    v4[6] = v10;
+    v13 = (unsigned __int16 *)v10 + 37;
     *((_QWORD *)a1 + 3) = 0LL;
     v14 = (_QWORD *)v11;
-    *(_QWORD *)(v10 + 64) = a2;
-    *(_WORD *)(v10 + 72) = *(_WORD *)(v9 + 40) + a1[2] + *a1 + a1[1];
-    v15 = *(_WORD *)(v11 + 40) - *(_WORD *)(v9 + 24) - *(_WORD *)(v9 + 40);
-    *(_WORD *)(v10 + 74) = v15;
+    v10[8] = a2;
+    *((_WORD *)v10 + 36) = *((_WORD *)v9 + 20) + a1[2] + *a1 + a1[1];
+    v15 = *(_WORD *)(v11 + 40) - *((_WORD *)v9 + 12) - *((_WORD *)v9 + 20);
+    *((_WORD *)v10 + 37) = v15;
     *(_DWORD *)(v11 + 40) -= v15;
     do
     {
-      v16 = *(_QWORD *)(*(_QWORD *)(v10 + 8) + 8LL);
+      v16 = *(_QWORD *)(v10[1] + 8);
       *(_DWORD *)(v16 + 40) = *(_DWORD *)(v16 + 40) - *v13 - *v12;
       *(_DWORD *)(v16 + 44) += *v12;
       *(_QWORD *)(v16 + 24) += *v12;
       *v14 = v16;
       v14 = (_QWORD *)v16;
-      v10 = *(_QWORD *)v10;
+      v10 = (__int64 *)*v10;
     }
     while ( v10 );
-    *(_DWORD *)(v9 + 24) += *(_DWORD *)(v16 + 40) * (a1[42] - 1);
+    *((_DWORD *)v9 + 6) += *(_DWORD *)(v16 + 40) * (a1[42] - 1);
     v17 = *(_QWORD *)(v11 + 24);
-    v18 = *(unsigned int *)(v9 + 40);
+    v18 = *((unsigned int *)v9 + 10);
     v19 = *a1;
     v20 = *((_WORD *)a1 + 20);
     if ( a1[1] == 40 )
     {
-      v29 = v17 + v18 + v19;
-      *(_WORD *)(v29 + 4) = __ROR2__(v20, 8);
-      v24 = v29 + a1[1];
+      v30 = v17 + v18 + v19;
+      *(_WORD *)(v30 + 4) = __ROR2__(v20, 8);
+      v25 = v30 + a1[1];
     }
     else
     {
-      v10 = v19 + v17 + v18;
-      v21 = __ROR2__(v20 + 20, 8);
-      v22 = ~*(_WORD *)(v10 + 2);
-      *(_WORD *)(v10 + 2) = v21;
-      v23 = v21 + (unsigned __int16)~*(_WORD *)(v10 + 10) + v22;
-      *(_WORD *)(v10 + 10) = ~(v21
-                             + ~*(_WORD *)(v10 + 10)
-                             + v22
-                             + HIWORD(v23)
-                             + ((unsigned int)((unsigned __int16)(v21 + ~*(_WORD *)(v10 + 10) + v22) + HIWORD(v23)) >> 16));
-      v24 = v10 + a1[1];
+      v21 = v19 + v17 + v18;
+      v22 = __ROR2__(v20 + 20, 8);
+      v23 = ~*(_WORD *)(v21 + 2);
+      *(_WORD *)(v21 + 2) = v22;
+      v24 = v22 + (unsigned __int16)~*(_WORD *)(v21 + 10) + v23;
+      *(_WORD *)(v21 + 10) = ~(v22
+                             + ~*(_WORD *)(v21 + 10)
+                             + v23
+                             + HIWORD(v24)
+                             + ((unsigned int)((unsigned __int16)(v22 + ~*(_WORD *)(v21 + 10) + v23) + HIWORD(v24)) >> 16));
+      v25 = v21 + a1[1];
     }
     if ( a1[5] == 6 )
     {
-      *(_DWORD *)(v24 + 8) = *((_DWORD *)a1 + 13);
-      *(_WORD *)(v24 + 14) = *((_WORD *)a1 + 22);
+      *(_DWORD *)(v25 + 8) = *((_DWORD *)a1 + 13);
+      *(_WORD *)(v25 + 14) = *((_WORD *)a1 + 22);
       if ( a1[43] )
       {
-        *(_BYTE *)(v24 + 13) |= 8u;
+        *(_BYTE *)(v25 + 13) |= 8u;
       }
       if ( a1[2] > 0x14u )
       {
-        v27 = v24 + 20;
-        if ( *(_BYTE *)(v24 + 20) == 1 )
+        v28 = v25 + 20;
+        if ( *(_BYTE *)(v25 + 20) == 1 )
         {
-          v27 = v24 + 22;
+          v28 = v25 + 22;
         }
-        *(_DWORD *)(v27 + 2) = _byteswap_ulong(*(_DWORD *)(v4 + 68));
-        *(_DWORD *)(v27 + 6) = _byteswap_ulong(*(_DWORD *)(v4 + 72));
-        v10 = *(unsigned int *)(v4 + 64);
-        v28 = *(_DWORD *)(v4 + 68);
-        if ( *(_DWORD *)(v4 + 64) - v28 < 0 )
+        *(_DWORD *)(v28 + 2) = _byteswap_ulong(*((_DWORD *)v4 + 17));
+        *(_DWORD *)(v28 + 6) = _byteswap_ulong(*((_DWORD *)v4 + 18));
+        v29 = *((_DWORD *)v4 + 17);
+        if ( *((_DWORD *)v4 + 16) - v29 < 0 )
         {
-          *(_DWORD *)(v4 + 328) = v28 - v10;
+          *((_DWORD *)v4 + 82) = v29 - *((_DWORD *)v4 + 16);
         }
         else
         {
-          *(_DWORD *)(v4 + 328) = *(_DWORD *)(v4 + 64) - v28;
+          *((_DWORD *)v4 + 82) = *((_DWORD *)v4 + 16) - v29;
         }
       }
       else
       {
-        *(_QWORD *)(v4 + 328) = 0LL;
+        v4[41] = 0LL;
       }
-      v25 = *(_DWORD *)(v4 + 144);
-      if ( (v25 & 8) != 0 )
+      v26 = *((_DWORD *)v4 + 36);
+      if ( (v26 & 8) != 0 )
       {
-        *(_DWORD *)(v4 + 144) = v25 | 0x80;
-        *(_WORD *)(v24 + 16) = 0;
+        *((_DWORD *)v4 + 36) = v26 | 0x80;
+        *(_WORD *)(v25 + 16) = 0;
       }
       else
       {
-        RsclibFixupTCPChecksum(v24 - a1[1], (__int64)a1, v10, v24 - a1[1]);
+        RsclibFixupTCPChecksum(v25 - a1[1], (__int64)a1);
       }
-      *(_QWORD *)(v4 + 320) = 0LL;
-      *(_WORD *)(v4 + 320) = a1[42];
+      v4[40] = 0LL;
+      *((_WORD *)v4 + 160) = a1[42];
     }
     else
     {
-      v30 = *((_WORD *)a1 + 20);
-      *(_WORD *)(v24 + 6) = 0;
-      *(_WORD *)(v24 + 4) = __ROR2__(v30, 8);
-      *(_QWORD *)(v4 + 280) = 0LL;
-      *(_WORD *)(v4 + 280) = a1[42];
-      *(_WORD *)(v4 + 282) = *((_WORD *)a1 + 4) - *a1 - a1[1] - 8;
+      v31 = *((_WORD *)a1 + 20);
+      *(_WORD *)(v25 + 6) = 0;
+      *(_WORD *)(v25 + 4) = __ROR2__(v31, 8);
+      v4[35] = 0LL;
+      *((_WORD *)v4 + 140) = a1[42];
+      *((_WORD *)v4 + 141) = *((_WORD *)a1 + 4) - *a1 - a1[1] - 8;
     }
-    v26 = *((unsigned __int16 *)a1 + 20);
+    v27 = *((unsigned __int16 *)a1 + 20);
     *a3 = a1[42];
-    *a4 = v26 - a1[2];
+    *a4 = v27 - a1[2];
   }
   return v4;
 }

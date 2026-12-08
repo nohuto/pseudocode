@@ -38,7 +38,7 @@ void __fastcall VIDMM_LINEAR_POOL::MarkBlockForEviction(
   if ( *((_DWORD *)this + 4) >= (unsigned int)(*((_DWORD *)this + 4) + 1) )
   {
     WdLogSingleEntry1(1LL, 2196LL);
-    DxgkLogInternalTriageEvent(v15, 0x40000LL, v16, (__int64)L"Overflow incrementing counter.", 2196LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v15, 0x40000LL, v16);
   }
   ++*((_DWORD *)this + 4);
   v8 = (_QWORD *)((char *)a2 + 24);

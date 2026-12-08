@@ -98,7 +98,7 @@ LABEL_16:
   }
   if ( HIDWORD(v18) )
   {
-    v16 = QuietHoursService::SubscribeToMonitorEvents((__int64 **)(a1 - 104), (IUnknown *)a2);
+    v16 = QuietHoursService::SubscribeToMonitorEvents((QuietHoursService *)(a1 - 104), (IUnknown *)a2);
     v10 = v16;
     if ( v16 < 0 )
     {

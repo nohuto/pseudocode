@@ -92,15 +92,7 @@ __int64 __fastcall VIDMM_GLOBAL::SetupAllocationForCPUAccess(VIDMM_GLOBAL *this,
             }
             _InterlockedIncrement(&dword_1C0076894);
             WdLogSingleEntry1(6LL, v4);
-            DxgkLogInternalTriageEvent(
-              v15,
-              262145LL,
-              v16,
-              (__int64)L"Couldn't rotate the virtual address status 0x%08X",
-              v4,
-              0LL,
-              0LL,
-              0LL);
+            DxgkLogInternalTriageEvent(v15, 262145LL, v16);
           }
           else
           {
@@ -112,15 +104,7 @@ __int64 __fastcall VIDMM_GLOBAL::SetupAllocationForCPUAccess(VIDMM_GLOBAL *this,
         {
           _InterlockedIncrement(&dword_1C0076874);
           WdLogSingleEntry1(6LL, 20412LL);
-          DxgkLogInternalTriageEvent(
-            v17,
-            262145LL,
-            v18,
-            (__int64)L"Couldn't allocate MDL for the rotation",
-            20412LL,
-            0LL,
-            0LL,
-            0LL);
+          DxgkLogInternalTriageEvent(v17, 262145LL, v18);
           LODWORD(v4) = -1073741801;
         }
       }

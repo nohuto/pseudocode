@@ -130,7 +130,7 @@ __int64 __fastcall VIDMM_RECYCLE_MULTIRANGE::Lock(
           {
             v68 = 0;
           }
-          DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v66, 8000LL);
+          DXGETWPROFILER_BASE::PushProfilerEntry();
           v15 = VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW::LockRange(
                   (VIDMM_RECYCLE_HEAP_PHYSICAL_VIEW *)(*((_QWORD *)i + 9) + 88LL),
                   a2,

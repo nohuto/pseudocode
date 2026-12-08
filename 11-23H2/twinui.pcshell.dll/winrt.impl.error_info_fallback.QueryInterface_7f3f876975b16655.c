@@ -18,7 +18,7 @@ __int64 __fastcall winrt::impl::error_info_fallback::QueryInterface(
   _QWORD *v7; // rcx
   _QWORD *v8; // r8
 
-  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::impl::IRestrictedErrorInfo>, a3, this)
+  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::impl::IRestrictedErrorInfo>)
     || winrt::operator==(v3, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>)
     || winrt::operator==(v6, &winrt::impl::guid_v<winrt::impl::IAgileObject>) )
   {

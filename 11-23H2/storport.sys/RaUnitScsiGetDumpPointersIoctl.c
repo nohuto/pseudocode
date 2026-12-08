@@ -65,7 +65,7 @@ __int64 __fastcall RaUnitScsiGetDumpPointersIoctl(__int64 a1, _IRP *a2)
   __int64 v33; // rdx
   __int64 v34; // r8
   NTSTATUS FullDriverPath; // r13d
-  __int64 v36; // r8
+  unsigned int v36; // r8d
   _IRP *v37; // rsi
   __int64 v38; // rdi
   __int64 v39; // r13
@@ -523,8 +523,8 @@ LABEL_57:
   {
     WPP_SF_S(WPP_GLOBAL_Control->Logger, v33, v34, (__int64)(v5 + 8));
   }
-  v36 = *(unsigned int *)(v2 + 536);
-  if ( (_DWORD)v36 )
+  v36 = *(_DWORD *)(v2 + 536);
+  if ( v36 )
   {
     AdditionalCrashDumpArea = StorPortGetAdditionalCrashDumpArea((PHYSICAL_ADDRESS *)v2, (__int64)&v52->Process, v36);
   }
@@ -549,7 +549,7 @@ LABEL_65:
   v39 = (__int64)v56;
   if ( v56 )
   {
-    RaidXrbDeallocateResources(v38, 0, v36);
+    RaidXrbDeallocateResources(v38, 0);
     StorFreeContiguousIoResources(v2, v39);
   }
   if ( Srb )

@@ -25,7 +25,7 @@ __int64 __fastcall IopMarkPagesForProcessorData(__int64 a1, int a2)
   if ( (int)result >= 0 )
   {
     v5 = *(_QWORD *)(v3 + 8);
-    if ( !v5 || !MmIsAddressValidEx(v5, 0LL) )
+    if ( !v5 || !MmIsAddressValidEx(v5) )
     {
       goto LABEL_13;
     }

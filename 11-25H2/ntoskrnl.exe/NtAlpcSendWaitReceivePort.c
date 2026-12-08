@@ -68,7 +68,7 @@ NTSTATUS NtAlpcSendWaitReceivePort(
         goto LABEL_5;
       }
       v20 = (volatile signed __int32 *)((char *)Object + 352);
-      v21 = (char *)KeAbPreAcquire((__int64)Object + 352, 0LL, 0LL);
+      v21 = (char *)KeAbPreAcquire((__int64)Object + 352, 0LL);
       v19 = _interlockedbittestandset64(v20, 0LL);
       v24 = v21;
       if ( v19 )
@@ -163,6 +163,6 @@ LABEL_17:
     goto LABEL_17;
   }
 LABEL_2:
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v13;
 }

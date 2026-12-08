@@ -27,7 +27,7 @@ char *__fastcall PspLockThreadSecurityExclusive(__int64 a1, __int64 a2)
     --*(_WORD *)(a2 + 484);
   }
   v4 = (unsigned __int64 *)(a1 + 1424);
-  result = (char *)KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)v4, 0LL);
   v6 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

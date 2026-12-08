@@ -54,7 +54,7 @@ void __fastcall TcpEnterLossRecovery(PKSPIN_LOCK SpinLock, unsigned int a2, unsi
   TcpTcbChangeCongestionState((__int64)SpinLock, 1);
   if ( (SpinLock[99] & 7) == 6 )
   {
-    Bbr2SetCongestionState(SpinLock, 1LL);
+    Bbr2SetCongestionState(SpinLock, 1);
   }
   if ( (*((_BYTE *)SpinLock + 798) & 8) != 0 )
   {

@@ -90,36 +90,38 @@ __int64 xxxRemoteDisconnect()
   __int64 v64; // rcx
   __int64 v65; // rdx
   __int64 v66; // rcx
-  int **v67; // rcx
-  int v68; // ebx
-  __int64 v69; // rdx
-  __int64 v70; // rdx
-  __int64 v71; // rcx
+  __int64 v67; // rdx
+  __int64 v68; // rcx
+  int **v69; // rcx
+  int v70; // ebx
+  __int64 v71; // rdx
   __int64 v72; // rdx
   __int64 v73; // rcx
-  __int64 v74; // rax
-  __int64 v75; // rdx
-  __int64 UserSessionState; // rax
+  __int64 v74; // rdx
+  __int64 v75; // rcx
+  __int64 v76; // rax
   __int64 v77; // rdx
-  __int64 v78; // rcx
-  __int64 v79; // rax
-  __int64 v80; // rax
-  __int64 v81; // rdx
-  __int16 v82; // [rsp+40h] [rbp-40h]
-  _BYTE v83[8]; // [rsp+48h] [rbp-38h] BYREF
-  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v84; // [rsp+50h] [rbp-30h] BYREF
+  __int64 UserSessionState; // rax
+  __int64 v79; // rdx
+  __int64 v80; // rcx
+  __int64 v81; // rax
+  __int64 v82; // rax
+  __int64 v83; // rdx
+  __int16 v84; // [rsp+40h] [rbp-40h]
+  _BYTE v85[8]; // [rsp+48h] [rbp-38h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v86; // [rsp+50h] [rbp-30h] BYREF
   LARGE_INTEGER Timeout; // [rsp+58h] [rbp-28h] BYREF
   GUID ActivityId; // [rsp+60h] [rbp-20h] BYREF
 
   v0 = 0;
-  v83[0] = 0;
+  v85[0] = 0;
   ActivityId = 0LL;
   EtwActivityIdControl(3u, &ActivityId);
-  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 21LL, 0LL, (__int64)&v84, (__int64)v83);
-  v1 = v84;
+  DisplayScenarioContextEnsureAndAssociate((__int64)&ActivityId, 21LL, 0LL, (__int64)&v86, (__int64)v85);
+  v1 = v86;
   Timeout.QuadPart = 0LL;
   v4 = *(_WORD *)(W32GetUserSessionState(v3, v2) + 56328);
-  v82 = v4;
+  v84 = v4;
   RemoteContext = (Gre::Base *)GreGetRemoteContext();
   v7 = 0;
   v8 = WPP_GLOBAL_Control;
@@ -171,8 +173,8 @@ __int64 xxxRemoteDisconnect()
           {
             Timeout.QuadPart = -3000000000LL;
             UserSessionSwitchLeaveCrit(v35, v34);
-            v79 = W32GetUserSessionState(v78, v77);
-            KeWaitForSingleObject(*(PVOID *)(v79 + 50320), WrUserRequest, 0, 0, &Timeout);
+            v81 = W32GetUserSessionState(v80, v79);
+            KeWaitForSingleObject(*(PVOID *)(v81 + 50320), WrUserRequest, 0, 0, &Timeout);
             EnterCrit(1LL, 0LL);
           }
           if ( *(_QWORD *)(W32GetUserSessionState(v35, v34) + 50496) )
@@ -184,8 +186,8 @@ __int64 xxxRemoteDisconnect()
             }
             if ( *(_DWORD *)(W32GetUserSessionState(v39, v38) + 56480) )
             {
-              v80 = W32GetUserSessionState(v44, v43);
-              RemoteRedrawScreen((void **)(v80 + 20336), v81);
+              v82 = W32GetUserSessionState(v44, v43);
+              RemoteRedrawScreen((void **)(v82 + 20336), v83);
             }
             if ( !(unsigned int)UserIsWddmConnectedSession() )
             {
@@ -202,13 +204,13 @@ __int64 xxxRemoteDisconnect()
             if ( v40 >= 0 )
             {
               DrvCloseGraphicsDevices(v47);
-              v4 = v82;
+              v4 = v84;
 LABEL_34:
               *(_WORD *)(W32GetUserSessionState(v58, v57) + 56624) = v4;
               if ( !*(_WORD *)(W32GetUserSessionState(v60, v59) + 56624) )
               {
                 UnregisterDeviceClassNotifications(v62, v61);
-                RemoveInputDevices(v73, v72);
+                RemoveInputDevices(v75, v74);
               }
               OPMDestroyAllProtectedOutputs();
               SetConnectedState(0LL, 0LL);
@@ -218,18 +220,18 @@ LABEL_34:
               {
                 DrvSetGraphicsDevices((__int64)L"TSDDD");
               }
-              if ( IsRemoteConnection() )
+              if ( IsRemoteConnection(v66, v65) )
               {
-                v67 = *(int ***)(W32GetUserSessionState(v66, v65) + 44480);
-                v68 = **v67;
-                *(_DWORD *)(W32GetUserSessionState(v67, v69) + 56324) = v68;
-                W32GetUserSessionState(v71, v70);
+                v69 = *(int ***)(W32GetUserSessionState(v68, v67) + 44480);
+                v70 = **v69;
+                *(_DWORD *)(W32GetUserSessionState(v69, v71) + 56324) = v70;
+                W32GetUserSessionState(v73, v72);
               }
               CleanupRemoteHandles((__int64)RemoteContext);
               goto LABEL_15;
             }
-            v74 = W32GetUserSessionState(v56, v55);
-            RemoteRedrawScreen((void **)(v74 + 20336), v75);
+            v76 = W32GetUserSessionState(v56, v55);
+            RemoteRedrawScreen((void **)(v76 + 20336), v77);
           }
           else
           {
@@ -242,9 +244,9 @@ LABEL_15:
             PowerOffGdi((__int64)v1, v41);
           }
           DispBrokerAsyncSessionStateChanged((__int64)v1);
-          if ( v83[0] )
+          if ( v85[0] )
           {
-            DisplayScenarioContextDissociate((__int64)&v84);
+            DisplayScenarioContextDissociate((__int64)&v86);
           }
           return (unsigned int)v40;
         }
@@ -255,12 +257,12 @@ LABEL_15:
         v0 = -1073741823;
       }
     }
-    CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v83);
+    CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v85);
     return v0;
   }
-  if ( v83[0] )
+  if ( v85[0] )
   {
-    DisplayScenarioContextDissociate((__int64)&v84);
+    DisplayScenarioContextDissociate((__int64)&v86);
   }
   return 3221225506LL;
 }

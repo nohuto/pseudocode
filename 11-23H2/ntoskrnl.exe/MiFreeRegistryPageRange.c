@@ -10,7 +10,6 @@
 
 __int64 __fastcall MiFreeRegistryPageRange(__int64 a1, __int64 a2)
 {
-  __int64 v2; // rsi
   __int64 result; // rax
   __int64 v4; // r8
   __int64 v5; // rbx
@@ -19,8 +18,7 @@ __int64 __fastcall MiFreeRegistryPageRange(__int64 a1, __int64 a2)
   char v8; // al
   int v9; // [rsp+38h] [rbp+10h] BYREF
 
-  v2 = a2;
-  result = MiSwizzleInvalidPte(128LL, a2, a1);
+  result = MiSwizzleInvalidPte(128LL);
   v5 = result;
   if ( v6 )
   {
@@ -43,9 +41,9 @@ __int64 __fastcall MiFreeRegistryPageRange(__int64 a1, __int64 a2)
       result = 0x7FFFFFFFFFFFFFFFLL;
       _InterlockedAnd64((volatile signed __int64 *)v7, 0x7FFFFFFFFFFFFFFFuLL);
       v7 += 48LL;
-      --v2;
+      --a2;
     }
-    while ( v2 );
+    while ( a2 );
   }
   return result;
 }

@@ -9,26 +9,24 @@
  */
 
 __int64 __fastcall winrt::impl::root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::composable,winrt::composing,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>::subtract_final_reference(
-        __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a1)
 {
-  signed __int64 v3; // rax
-  volatile signed __int64 *v4; // rcx
-  unsigned int v6; // edx
-  signed __int64 v7; // rtt
+  signed __int64 v1; // rax
+  volatile signed __int64 *v2; // rcx
+  unsigned int v4; // edx
+  signed __int64 v5; // rtt
 
-  v3 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 32, 0LL, a3);
+  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 32, 0LL);
   do
   {
-    if ( v3 < 0 )
+    if ( v1 < 0 )
     {
-      return winrt::impl::weak_ref<1,1>::decrement_strong((volatile signed __int32 *)(2 * v3));
+      return winrt::impl::weak_ref<1,1>::decrement_strong((volatile signed __int32 *)(2 * v1));
     }
-    v6 = v3 - 1;
-    v7 = v3;
-    v3 = _InterlockedCompareExchange64(v4, v3 - 1, v3);
+    v4 = v1 - 1;
+    v5 = v1;
+    v1 = _InterlockedCompareExchange64(v2, v1 - 1, v1);
   }
-  while ( v7 != v3 );
-  return v6;
+  while ( v5 != v1 );
+  return v4;
 }

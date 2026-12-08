@@ -27,7 +27,7 @@ void __fastcall xxxCancelMouseMoveTracking(__int16 a1, HWND a2, int a3, __int16 
     v9 = *(_QWORD *)(v8 + 120);
     if ( v9 )
     {
-      FindTimer(0LL, v9, 4LL, 1LL, 0LL);
+      FindTimer(0LL, v9, 4u, 1, 0LL);
       *(_QWORD *)(v8 + 120) = 0LL;
     }
     if ( (a1 & 0x100) != 0 )
@@ -42,6 +42,6 @@ void __fastcall xxxCancelMouseMoveTracking(__int16 a1, HWND a2, int a3, __int16 
   }
   if ( (v10 & 0x40) != 0 )
   {
-    FindTimer((__int64)a2, 65530LL, 2LL, 1LL, 0LL);
+    FindTimer((__int64)a2, 65530LL, 2u, 1, 0LL);
   }
 }

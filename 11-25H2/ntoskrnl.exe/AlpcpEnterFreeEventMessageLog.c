@@ -18,7 +18,7 @@ __int64 __fastcall AlpcpEnterFreeEventMessageLog(__int64 a1)
   __int64 *v4; // rbx
   __int64 MessageLog; // rax
 
-  v2 = KeAbPreAcquire((__int64)&AlpcpMessageLogLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&AlpcpMessageLogLock, 0LL);
   v3 = _interlockedbittestandset64((volatile signed __int32 *)&AlpcpMessageLogLock, 0LL);
   v4 = v2;
   if ( v3 )

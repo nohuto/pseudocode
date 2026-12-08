@@ -174,15 +174,7 @@ LABEL_14:
       {
         v33 = -1073741811;
         WdLogSingleEntry1(1LL, -1073741811LL);
-        DxgkLogInternalTriageEvent(
-          v34,
-          0x40000LL,
-          v35,
-          (__int64)L"CPUNotification.Event is not sharable, returning 0x%I64x",
-          -1073741811LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v34, 0x40000LL, v35);
 LABEL_46:
         ExFreePoolWithTag((PVOID)v14, 0);
         return v33;
@@ -317,7 +309,7 @@ LABEL_15:
           else
           {
             WdLogSingleEntry1(1LL, 1053LL);
-            DxgkLogInternalTriageEvent(v43, 262146LL, v44, (__int64)L"FALSE", 1053LL, 0LL, 0LL, 0LL);
+            DxgkLogInternalTriageEvent(v43, 262146LL, v44);
           }
           return 0LL;
         }
@@ -360,15 +352,7 @@ LABEL_15:
     goto LABEL_15;
   }
   WdLogSingleEntry0(1LL);
-  DxgkLogInternalTriageEvent(
-    v41,
-    0x40000LL,
-    v42,
-    (__int64)L"Can't initialize semaphore to larger value than specified maximum",
-    10433LL,
-    0LL,
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v41, 0x40000LL, v42);
   ExFreePoolWithTag((PVOID)v14, 0);
   return -1073741811LL;
 }

@@ -15,7 +15,7 @@ void __fastcall RmpGameModeNotifyExtensionRecipientsPresent(struct _RM_GAME_MODE
     v4 = 0;
     *((_DWORD *)a1 + 20) = 0;
     RtlReleaseSRWLockExclusive((PRTL_SRWLOCK)a1 + 9);
-    if ( (unsigned __int8)IsNotifyGameModeExtensionRecipientsPresentPresent() )
+    if ( IsNotifyGameModeExtensionRecipientsPresentPresent() )
     {
       LOBYTE(v4) = a2 != 0;
       NotifyGameModeExtensionRecipientsPresent(v4);

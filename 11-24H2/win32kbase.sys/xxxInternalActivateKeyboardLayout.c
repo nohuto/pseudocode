@@ -133,13 +133,13 @@ __int64 __fastcall xxxInternalActivateKeyboardLayout(__int64 a1, __int64 a2, uns
       && (v22 = *(_QWORD *)(W32GetUserSessionState(v23, v22) + 20080), *(_QWORD *)(v22 + 464) == *((_QWORD *)v10 + 58))
       || IsKeyboardDelegationTarget(v10, v22) )
     {
-      xxxChangeForegroundKeyboardTable((struct tagKL *)v11, (struct tagKL *)a2, 2u);
+      xxxChangeForegroundKeyboardTable(v11, a2, 2LL);
       xxxWindowEvent(2147483649LL, 0LL, *(unsigned int *)(a2 + 40), 0LL, 0);
       ApiSetEditionNotifyShellLanguageHook((__int64)v10, *(_QWORD *)(a2 + 40), 1LL, v25);
     }
     else if ( !a1 )
     {
-      xxxChangeForegroundKeyboardTable((struct tagKL *)v11, (struct tagKL *)a2, 2u);
+      xxxChangeForegroundKeyboardTable(v11, a2, 2LL);
     }
     v26 = *((_QWORD *)v10 + 59);
     if ( v26 )

@@ -91,7 +91,7 @@ void __fastcall PopCheckAndHandleThermalConditions(__int64 a1)
   {
     v10 = 0LL;
   }
-  PopThermalWriteShutdownToRegistry((v9 + 128) & -(__int64)(v9 != 0), v10, -v9);
+  PopThermalWriteShutdownToRegistry((v9 + 128) & -(__int64)(v9 != 0), v10);
   if ( v8 )
   {
     ObfDereferenceObjectWithTag(v8, 'mToP');

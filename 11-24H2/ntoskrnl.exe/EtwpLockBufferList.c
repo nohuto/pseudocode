@@ -28,7 +28,7 @@ void __fastcall EtwpLockBufferList(__int64 a1, unsigned __int8 *a2)
   if ( *(_DWORD *)(a1 + 300) == 1 )
   {
     v7 = (unsigned __int64 *)(a1 + 696);
-    v8 = KeAbPreAcquire(a1 + 696, 0LL, 0LL);
+    v8 = KeAbPreAcquire(a1 + 696, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v7, 0LL) )
     {

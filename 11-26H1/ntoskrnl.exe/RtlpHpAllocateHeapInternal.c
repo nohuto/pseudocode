@@ -323,8 +323,7 @@ LABEL_43:
   if ( (int)RtlpHpLfhSubsegmentCommitBlock(
               a1 + 960,
               i & 0xFFFFFFFFFFFFF000uLL,
-              v57 * (unsigned __int16)v78 + HIWORD(v78),
-              (unsigned __int16)v78) >= 0 )
+              v57 * (unsigned __int16)v78 + HIWORD(v78)) >= 0 )
   {
     v59 = v57 * (unsigned __int16)v78 + HIWORD(v78);
 LABEL_52:

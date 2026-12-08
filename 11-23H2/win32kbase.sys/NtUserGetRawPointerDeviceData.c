@@ -13,14 +13,13 @@
  */
 
 __int64 __fastcall NtUserGetRawPointerDeviceData(
-        __int64 a1,
+        int a1,
         unsigned int a2,
         unsigned int a3,
         char *a4,
         volatile void *Address)
 {
   __int64 v6; // rbx
-  int v8; // r15d
   unsigned __int64 v9; // rdx
   int PointerRawDataInternal; // edi
   unsigned __int64 v11; // r12
@@ -42,11 +41,10 @@ __int64 __fastcall NtUserGetRawPointerDeviceData(
 
   v27 = a1;
   v6 = a3;
-  v8 = a1;
-  v26 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
+  v26 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   PointerRawDataInternal = 0;
-  if ( !v8
-    || HIWORD(v8)
+  if ( !a1
+    || HIWORD(a1)
     || !a2
     || !(_DWORD)v6
     || !a4

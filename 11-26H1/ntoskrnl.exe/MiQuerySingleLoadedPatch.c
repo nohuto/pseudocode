@@ -29,22 +29,21 @@ __int64 __fastcall MiQuerySingleLoadedPatch(
   __int64 v13; // r8
   int v14; // edi
   int v15; // ebx
-  __int64 v16; // rcx
   unsigned int ProcessImageHotPatchRecord; // ebx
   unsigned __int16 Length; // si
-  unsigned __int64 v19; // rdi
+  unsigned __int64 v18; // rdi
   unsigned int CurrentProcessorColor; // eax
-  int v21; // edx
+  int v20; // edx
   UNICODE_STRING *PoolMm; // rax
-  UNICODE_STRING *v23; // rbx
-  unsigned int v25; // [rsp+30h] [rbp-68h] BYREF
+  UNICODE_STRING *v22; // rbx
+  unsigned int v24; // [rsp+30h] [rbp-68h] BYREF
   UNICODE_STRING DestinationString; // [rsp+38h] [rbp-60h] BYREF
 
-  v25 = 0;
+  v24 = 0;
   Process = KeGetCurrentThread()->ApcState.Process;
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, 0LL);
-  v11 = MiObtainReferencedVadEx(a3, 0, (int *)&v25);
+  v11 = MiObtainReferencedVadEx(a3, 0, (int *)&v24);
   if ( v11 )
   {
     if ( (MiReadVadFlags(v11) & 0x1C) != 8 || (unsigned int)MiVadDeleted(v12) )
@@ -62,20 +61,20 @@ __int64 __fastcall MiQuerySingleLoadedPatch(
       if ( (int)(ProcessImageHotPatchRecord + 0x80000000) < 0 || ProcessImageHotPatchRecord == -1073741275 )
       {
         Length = DestinationString.Length;
-        v19 = DestinationString.Length + 48LL;
-        if ( a6 < v19 )
+        v18 = DestinationString.Length + 48LL;
+        if ( a6 < v18 )
         {
           *a1 = 0LL;
         }
         else
         {
-          CurrentProcessorColor = MmGetCurrentProcessorColor(v16);
+          CurrentProcessorColor = MmGetCurrentProcessorColor();
           PoolMm = (UNICODE_STRING *)ExAllocatePoolMm(
                                        256LL,
-                                       (unsigned int)v19,
+                                       (unsigned int)v18,
                                        1900571981LL,
-                                       v21 | CurrentProcessorColor);
-          v23 = PoolMm;
+                                       v20 | CurrentProcessorColor);
+          v22 = PoolMm;
           if ( !PoolMm )
           {
             ProcessImageHotPatchRecord = -1073741670;
@@ -91,18 +90,18 @@ __int64 __fastcall MiQuerySingleLoadedPatch(
             PoolMm[2].Length = Length;
             PoolMm[2].Buffer = &PoolMm[3].Length;
             RtlCopyUnicodeString(PoolMm + 2, &DestinationString);
-            v23[2].Buffer = (wchar_t *)((char *)v23[2].Buffer + a5 - (_QWORD)v23);
+            v22[2].Buffer = (wchar_t *)((char *)v22[2].Buffer + a5 - (_QWORD)v22);
           }
-          *a1 = v23;
+          *a1 = v22;
         }
-        *a2 = v19;
+        *a2 = v18;
         ProcessImageHotPatchRecord = 0;
       }
     }
   }
   else
   {
-    ProcessImageHotPatchRecord = v25;
+    ProcessImageHotPatchRecord = v24;
   }
 LABEL_11:
   if ( DestinationString.Buffer )

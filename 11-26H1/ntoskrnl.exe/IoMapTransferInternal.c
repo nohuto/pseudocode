@@ -36,26 +36,25 @@ __int64 __fastcall IoMapTransferInternal(
   __int64 v19; // r8
   __int64 v20; // r9
   unsigned int ContiguousPieceV2; // eax
-  __int64 v22; // rdx
-  unsigned int v23; // r8d
-  __int64 v24; // r12
-  _QWORD *v25; // r9
+  unsigned int v22; // r8d
+  __int64 v23; // r12
+  _QWORD *v24; // r9
   unsigned __int64 i; // rax
-  unsigned int v27; // r9d
-  __int64 v28; // r8
-  __int64 v29; // rcx
-  __int64 *v30; // r9
-  unsigned int v31; // r8d
-  __int64 v32; // r11
+  unsigned int v26; // r9d
+  __int64 v27; // r8
+  __int64 v28; // rcx
+  __int64 *v29; // r9
+  unsigned int v30; // r8d
+  __int64 v31; // r11
+  __int64 v32; // r9
   __int64 v33; // r9
-  __int64 v34; // r9
-  unsigned int v35; // r15d
-  __int64 v36; // r8
-  __int64 v37; // [rsp+28h] [rbp-90h]
-  __int64 v38; // [rsp+40h] [rbp-78h]
-  __int64 v39; // [rsp+48h] [rbp-70h]
+  unsigned int v34; // r15d
+  __int64 v35; // r8
+  __int64 v36; // [rsp+28h] [rbp-90h]
+  __int64 v37; // [rsp+40h] [rbp-78h]
+  __int64 v38; // [rsp+48h] [rbp-70h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-68h] BYREF
-  char v41; // [rsp+D0h] [rbp+18h]
+  char v40; // [rsp+D0h] [rbp+18h]
 
   if ( a3 )
   {
@@ -69,8 +68,8 @@ __int64 __fastcall IoMapTransferInternal(
     {
       return 0LL;
     }
-    v41 = *(_BYTE *)(a1 + 441);
-    v39 = a3[7];
+    v40 = *(_BYTE *)(a1 + 441);
+    v38 = a3[7];
     if ( *(_BYTE *)(a1 + 442) )
     {
       v12 = a6;
@@ -83,11 +82,11 @@ __int64 __fastcall IoMapTransferInternal(
         ContiguousPieceV2 = HalpDmaNextContiguousPieceV3(a1, a2, v19, v20, a6, v11);
       }
       *a5 = ContiguousPieceV2;
-      v23 = ContiguousPieceV2;
+      v22 = ContiguousPieceV2;
       v15 = a4;
-      v24 = a4 & 0xFFF;
-      v38 = ContiguousPieceV2;
-      v17 = v24 | (*(_QWORD *)(a2 + 8LL * (unsigned int)((unsigned __int64)(a4 - *(_QWORD *)(a2 + 32)) >> 12) + 48) << 12);
+      v23 = a4 & 0xFFF;
+      v37 = ContiguousPieceV2;
+      v17 = v23 | (*(_QWORD *)(a2 + 8LL * (unsigned int)((unsigned __int64)(a4 - *(_QWORD *)(a2 + 32)) >> 12) + 48) << 12);
       if ( *(_QWORD *)(a1 + 144) < (unsigned __int64)ContiguousPieceV2 + v17 - 1 )
       {
         goto LABEL_14;
@@ -97,37 +96,37 @@ __int64 __fastcall IoMapTransferInternal(
         if ( *(_BYTE *)(a1 + 445) )
         {
 LABEL_9:
-          if ( !v41 )
+          if ( !v40 )
           {
-            v35 = *a5;
+            v34 = *a5;
             if ( !v12 && *(_BYTE *)(a1 + 444) )
             {
-              HalpDmaZeroMapBuffers(v14, v39, v15 & 0xFFF, v35);
+              HalpDmaZeroMapBuffers(v14, v38, v15 & 0xFFF, v34);
             }
             KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(*(_QWORD *)(a1 + 160) + 128LL), &LockHandle);
-            LOBYTE(v36) = v12;
-            LODWORD(v37) = v35;
-            guard_dispatch_icall_no_overrides(*(_QWORD *)(a1 + 432), a2, v36, a4, v17, v37);
+            LOBYTE(v35) = v12;
+            LODWORD(v36) = v34;
+            guard_dispatch_icall_no_overrides(*(_QWORD *)(a1 + 432), a2, v35, a4, v17, v36);
             KeReleaseInStackQueuedSpinLock(&LockHandle);
           }
           return v17;
         }
-        v14 = (unsigned int)HalpDmaGetAdapterCacheAlignment(a1, v22, ContiguousPieceV2) - 1;
-        if ( (v14 & v17) != 0 || (v14 & v33) != 0 )
+        v14 = (unsigned int)HalpDmaGetAdapterCacheAlignment(a1) - 1;
+        if ( (v14 & v17) != 0 || (v14 & v32) != 0 )
         {
 LABEL_14:
-          v25 = (_QWORD *)a3[7];
-          v17 = v24 + *v25;
+          v24 = (_QWORD *)a3[7];
+          v17 = v23 + *v24;
           if ( a6 )
           {
-            HalpDmaSyncMapBuffers(a1, a2, a4, v25, v23, a6, 0, 0);
+            HalpDmaSyncMapBuffers(a1, a2, a4, v24, v22, a6, 0, 0);
           }
           else if ( !*(_BYTE *)(a1 + 445) )
           {
-            HalpDmaSyncMapBuffers(a1, a2, a4, v25, v23, 0, 1, 0);
+            HalpDmaSyncMapBuffers(a1, a2, a4, v24, v22, 0, 1, 0);
           }
           v14 = a3[7];
-          for ( i = (unsigned __int64)(v24 + v38 + 4095) >> 12; (_DWORD)i; LODWORD(i) = i - 1 )
+          for ( i = (unsigned __int64)(v23 + v37 + 4095) >> 12; (_DWORD)i; LODWORD(i) = i - 1 )
           {
             v14 = *(_QWORD *)(v14 + 8);
           }
@@ -139,7 +138,7 @@ LABEL_14:
       {
         goto LABEL_9;
       }
-      v27 = v23;
+      v26 = v22;
     }
     else
     {
@@ -152,7 +151,7 @@ LABEL_14:
             *(_QWORD *)(a1 + 144) < v17 + (unsigned __int64)ContiguousPiece - 1)
         || !a6
         && !*(_BYTE *)(a1 + 445)
-        && ((v14 = (unsigned int)HalpDmaGetAdapterCacheAlignment(a1) - 1, (v14 & v17) != 0) || (v34 & v14) != 0) )
+        && ((v14 = (unsigned int)HalpDmaGetAdapterCacheAlignment(a1) - 1, (v14 & v17) != 0) || (v33 & v14) != 0) )
       {
         v17 = v16 + *a3;
         if ( a6 )
@@ -165,45 +164,45 @@ LABEL_14:
         }
         goto LABEL_9;
       }
-      v27 = v11;
+      v26 = v11;
     }
-    HalpDmaFlushBuffer(v14, a2, a4, v27, v12, 0);
+    HalpDmaFlushBuffer(v14, a2, a4, v26, v12, 0);
     goto LABEL_9;
   }
-  v28 = a4 & 0xFFF;
-  v29 = (unsigned int)(4096 - v28);
-  v30 = (__int64 *)(a2 + 48 + 8 * ((unsigned __int64)(a4 - *(_QWORD *)(a2 + 32)) >> 12));
-  v17 = v28 | (*v30 << 12);
-  v31 = *a5;
-  if ( (unsigned int)v29 < *a5 )
+  v27 = a4 & 0xFFF;
+  v28 = (unsigned int)(4096 - v27);
+  v29 = (__int64 *)(a2 + 48 + 8 * ((unsigned __int64)(a4 - *(_QWORD *)(a2 + 32)) >> 12));
+  v17 = v27 | (*v29 << 12);
+  v30 = *a5;
+  if ( (unsigned int)v28 < *a5 )
   {
     while ( 1 )
     {
-      v32 = *v30++;
-      if ( v32 + 1 != *v30 )
+      v31 = *v29++;
+      if ( v31 + 1 != *v29 )
       {
         break;
       }
-      if ( ((v32 ^ *v30) & 0xFFFFFFFFFFF00000uLL) == 0 )
+      if ( ((v31 ^ *v29) & 0xFFFFFFFFFFF00000uLL) == 0 )
       {
-        v29 = (unsigned int)(v29 + 4096);
-        if ( (unsigned int)v29 < v31 )
+        v28 = (unsigned int)(v28 + 4096);
+        if ( (unsigned int)v28 < v30 )
         {
           continue;
         }
       }
-      if ( (unsigned int)v29 >= v31 )
+      if ( (unsigned int)v28 >= v30 )
       {
         goto LABEL_35;
       }
       break;
     }
-    *a5 = v29;
+    *a5 = v28;
   }
 LABEL_35:
   if ( !*(_BYTE *)(a1 + 445) )
   {
-    HalpDmaFlushBuffer(v29, a2, a4, *a5, a6, a7);
+    HalpDmaFlushBuffer(v28, a2, a4, *a5, a6, a7);
   }
   return v17;
 }

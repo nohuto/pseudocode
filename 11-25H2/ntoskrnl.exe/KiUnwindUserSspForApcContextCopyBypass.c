@@ -24,9 +24,7 @@ int __fastcall KiUnwindUserSspForApcContextCopyBypass(__int64 a1)
   void *v8; // rsp
   __int64 v9; // rcx
   _QWORD *ExtendedFeature; // rax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  _QWORD *v13; // rbx
+  _QWORD *v11; // rbx
   ULONG ContextFlags; // [rsp+30h] [rbp+0h] BYREF
   ULONG ContextLength; // [rsp+34h] [rbp+4h] BYREF
   PCONTEXT_EX ContextEx; // [rsp+38h] [rbp+8h] BYREF
@@ -61,14 +59,14 @@ int __fastcall KiUnwindUserSspForApcContextCopyBypass(__int64 a1)
         if ( result >= 0 )
         {
           ExtendedFeature = RtlLocateExtendedFeature(ContextEx, 0xBu, 0LL);
-          v13 = ExtendedFeature;
+          v11 = ExtendedFeature;
           if ( ExtendedFeature && (*(ULONG *)((char *)&ContextFlags + SLODWORD(STACK[0x510]) + 1232) & 0x800LL) != 0 )
           {
             ExtendedFeature[1] -= 8LL;
-            result = KiVerifyContextXStateCetUEnabled(ExtendedFeature, (void *)__readmsr(0x6A7u), v11, v12);
+            result = KiVerifyContextXStateCetUEnabled(ExtendedFeature, (void *)__readmsr(0x6A7u));
             if ( result >= 0 )
             {
-              __writemsr(0x6A7u, v13[1]);
+              __writemsr(0x6A7u, v11[1]);
               return 0;
             }
             return result;

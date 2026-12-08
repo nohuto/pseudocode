@@ -17,19 +17,18 @@ char __fastcall bond::detail::ParserInheritance<Windows::Data::Input::RadialCont
 {
   char v5; // r9
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r10
-  _DWORD *v9; // rax
-  int *v10; // r8
-  __int64 v11; // rdx
-  __int64 v12; // rax
-  unsigned int v13; // ecx
-  int v14; // edx
+  __int64 v7; // r10
+  _DWORD *v8; // rax
+  int *v9; // r8
+  __int64 v10; // rdx
+  __int64 v11; // rax
+  unsigned int v12; // ecx
+  int v13; // edx
+  unsigned int v14; // ecx
   unsigned int v15; // ecx
   unsigned int v16; // ecx
-  unsigned int v17; // ecx
+  int v17; // eax
   int v18; // eax
-  int v19; // eax
 
   bond::CompactBinaryWriter<bond::OutputCounter>::WriteStructBegin(
     (__int64)*a3,
@@ -58,53 +57,51 @@ char __fastcall bond::detail::ParserInheritance<Windows::Data::Input::RadialCont
       {
         v5 = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<Windows::Data::Input::RadialControllerActionTriggers>(
                (_DWORD ***)a3,
-               v6,
-               v7,
-               (__int64)(*a1 + 18));
+               v6);
       }
     }
   }
-  v8 = (__int64)*a3;
-  v9 = (_DWORD *)**a3;
+  v7 = (__int64)*a3;
+  v8 = (_DWORD *)**a3;
   if ( *((_BYTE *)a3 + 8) )
   {
-    ++*v9;
+    ++*v8;
   }
   else
   {
-    ++*v9;
-    v10 = *(int **)v8;
-    v11 = *(unsigned int *)(*(_QWORD *)(v8 + 288) + 4LL * (unsigned int)--*(_DWORD *)(v8 + 24));
-    v12 = *(_QWORD *)(v8 + 560);
-    v13 = *v10 - *(_DWORD *)(v12 + 4 * v11);
-    *(_DWORD *)(v12 + 4 * v11) = v13;
-    v14 = *v10;
-    v15 = v13 >> 7;
-    if ( v15 )
+    ++*v8;
+    v9 = *(int **)v7;
+    v10 = *(unsigned int *)(*(_QWORD *)(v7 + 288) + 4LL * (unsigned int)--*(_DWORD *)(v7 + 24));
+    v11 = *(_QWORD *)(v7 + 560);
+    v12 = *v9 - *(_DWORD *)(v11 + 4 * v10);
+    *(_DWORD *)(v11 + 4 * v10) = v12;
+    v13 = *v9;
+    v14 = v12 >> 7;
+    if ( v14 )
     {
-      v16 = v15 >> 7;
-      if ( v16 )
+      v15 = v14 >> 7;
+      if ( v15 )
       {
-        v17 = v16 >> 7;
-        if ( v17 )
+        v16 = v15 >> 7;
+        if ( v16 )
         {
-          v18 = 5 - (v17 < 0x80);
+          v17 = 5 - (v16 < 0x80);
         }
         else
         {
-          v18 = 3;
+          v17 = 3;
         }
-        v19 = v14 + v18;
+        v18 = v13 + v17;
       }
       else
       {
-        v19 = v14 + 2;
+        v18 = v13 + 2;
       }
-      *v10 = v19;
+      *v9 = v18;
     }
     else
     {
-      *v10 = v14 + 1;
+      *v9 = v13 + 1;
     }
   }
   return v5;

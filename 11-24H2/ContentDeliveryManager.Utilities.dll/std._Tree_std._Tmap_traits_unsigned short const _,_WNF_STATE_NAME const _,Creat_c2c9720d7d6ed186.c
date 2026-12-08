@@ -17,7 +17,6 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STA
         const WCHAR **a4,
         __int64 a5)
 {
-  __int64 v6; // rbx
   _QWORD *v9; // rcx
   __int64 v10; // r8
   __int64 *result; // rax
@@ -25,14 +24,12 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STA
   __int64 v13; // rdi
   __int64 v14; // rax
   __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // rcx
-  _QWORD *v18; // rdi
-  __int64 v19; // rax
-  int v20; // [rsp+20h] [rbp-38h]
-  _BYTE v21[40]; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v16; // rcx
+  _QWORD *v17; // rdi
+  __int64 v18; // rax
+  int v19; // [rsp+20h] [rbp-38h]
+  _BYTE v20[40]; // [rsp+30h] [rbp-28h] BYREF
 
-  v6 = a3;
   v9 = (_QWORD *)*a1;
   if ( a1[1] )
   {
@@ -40,13 +37,12 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STA
     {
       if ( CreativeFramework::Triggers::less::operator()((__int64)v9, *a4, *(const WCHAR **)(a3 + 32)) )
       {
-        LOBYTE(v10) = 1;
         std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
           a1,
           a2,
-          v10,
-          (_QWORD *)v6,
-          v20,
+          1,
+          (_QWORD *)a3,
+          v19,
           a5);
         return a2;
       }
@@ -59,9 +55,9 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STA
         std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
           a1,
           a2,
-          0LL,
+          0,
           *(_QWORD **)(*a1 + 16),
-          v20,
+          v19,
           a5);
         return a2;
       }
@@ -71,20 +67,20 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STA
     {
       goto LABEL_47;
     }
-    v13 = v6;
-    if ( *(_BYTE *)(v6 + 25) )
+    v13 = a3;
+    if ( *(_BYTE *)(a3 + 25) )
     {
-      v13 = *(_QWORD *)(v6 + 16);
+      v13 = *(_QWORD *)(a3 + 16);
     }
     else
     {
-      v12 = *(_QWORD *)v6;
-      if ( *(_BYTE *)(*(_QWORD *)v6 + 25LL) )
+      v12 = *(_QWORD *)a3;
+      if ( *(_BYTE *)(*(_QWORD *)a3 + 25LL) )
       {
-        v14 = *(_QWORD *)(v6 + 8);
+        v14 = *(_QWORD *)(a3 + 8);
         if ( !*(_BYTE *)(v14 + 25) )
         {
-          v12 = v6;
+          v12 = a3;
           do
           {
             v15 = v14;
@@ -115,20 +111,19 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STA
         std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
           a1,
           a2,
-          0LL,
+          0,
           (_QWORD *)v13,
-          v20,
+          v19,
           a5);
       }
       else
       {
-        LOBYTE(v16) = 1;
         std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
           a1,
           a2,
-          v16,
-          (_QWORD *)v6,
-          v20,
+          1,
+          (_QWORD *)a3,
+          v19,
           a5);
       }
       return a2;
@@ -136,68 +131,67 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STA
     else
     {
 LABEL_47:
-      if ( !CreativeFramework::Triggers::less::operator()(v12, *(const WCHAR **)(v6 + 32), *a4) )
+      if ( !CreativeFramework::Triggers::less::operator()(v12, *(const WCHAR **)(a3 + 32), *a4) )
       {
         goto LABEL_38;
       }
-      v18 = (_QWORD *)v6;
-      if ( !*(_BYTE *)(v6 + 25) )
+      v17 = (_QWORD *)a3;
+      if ( !*(_BYTE *)(a3 + 25) )
       {
-        v17 = *(_QWORD *)(v6 + 16);
-        if ( *(_BYTE *)(v17 + 25) )
+        v16 = *(_QWORD *)(a3 + 16);
+        if ( *(_BYTE *)(v16 + 25) )
         {
-          v18 = *(_QWORD **)(v6 + 8);
-          if ( !*((_BYTE *)v18 + 25) )
+          v17 = *(_QWORD **)(a3 + 8);
+          if ( !*((_BYTE *)v17 + 25) )
           {
-            v19 = v6;
+            v18 = a3;
             do
             {
-              v17 = (__int64)v18;
-              if ( v19 != v18[2] )
+              v16 = (__int64)v17;
+              if ( v18 != v17[2] )
               {
                 break;
               }
-              v18 = (_QWORD *)v18[1];
-              v19 = v17;
+              v17 = (_QWORD *)v17[1];
+              v18 = v16;
             }
-            while ( !*((_BYTE *)v18 + 25) );
+            while ( !*((_BYTE *)v17 + 25) );
           }
         }
         else
         {
-          v18 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min((_QWORD *)v17);
+          v17 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min((_QWORD *)v16);
         }
       }
-      if ( v18 != (_QWORD *)*a1 && !CreativeFramework::Triggers::less::operator()(v17, *a4, (const WCHAR *)v18[4]) )
+      if ( v17 != (_QWORD *)*a1 && !CreativeFramework::Triggers::less::operator()(v16, *a4, (const WCHAR *)v17[4]) )
       {
 LABEL_38:
         *a2 = *(_QWORD *)std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_nohint<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
                            (__int64)a1,
-                           (__int64)v21,
+                           (__int64)v20,
                            v10,
                            a4,
                            a5);
         return a2;
       }
-      if ( *(_BYTE *)(*(_QWORD *)(v6 + 16) + 25LL) )
+      if ( *(_BYTE *)(*(_QWORD *)(a3 + 16) + 25LL) )
       {
         std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
           a1,
           a2,
-          0LL,
-          (_QWORD *)v6,
-          v20,
+          0,
+          (_QWORD *)a3,
+          v19,
           a5);
       }
       else
       {
-        LOBYTE(v10) = 1;
         std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
           a1,
           a2,
-          v10,
-          v18,
-          v20,
+          1,
+          v17,
+          v19,
           a5);
       }
       return a2;
@@ -207,13 +201,12 @@ LABEL_38:
   {
     try
     {
-      LOBYTE(a3) = 1;
       std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
         a1,
         a2,
-        a3,
+        1,
         v9,
-        v20,
+        v19,
         a5);
       result = a2;
     }

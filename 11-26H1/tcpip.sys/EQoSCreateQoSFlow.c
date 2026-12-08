@@ -25,7 +25,7 @@ __int64 __fastcall EQoSCreateQoSFlow(_QWORD *a1, __int64 a2, __int64 a3, __int64
   v13 = 0LL;
   v14 = 0LL;
   memset(v15, 0, sizeof(v15));
-  if ( RoReferenceEx(&dword_140233020, a2, a1) )
+  if ( RoReferenceEx(&dword_140233020) )
   {
     v10 = *(_QWORD *)(qword_140233018 + 8);
     *(_QWORD *)&v14 = v9;

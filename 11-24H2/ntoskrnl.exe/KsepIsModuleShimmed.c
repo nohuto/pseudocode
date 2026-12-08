@@ -30,7 +30,7 @@ __int64 __fastcall KsepIsModuleShimmed(__int64 a1, __int64 a2, _QWORD *a3)
   CurrentThread = KeGetCurrentThread();
   *a3 = 0LL;
   --CurrentThread->KernelApcDisable;
-  v8 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL);
   v9 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E66D40, 0LL);
   v10 = v8;
   if ( v9 )

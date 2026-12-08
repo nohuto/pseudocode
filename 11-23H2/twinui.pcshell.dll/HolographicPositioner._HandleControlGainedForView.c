@@ -59,7 +59,7 @@ __int64 __fastcall HolographicPositioner::_HandleControlGainedForView(
     }
     wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v16);
   }
-  HolographicPositioner::_FindViewHostItem((__int64)this, &v19, (__int64)a2);
+  HolographicPositioner::_FindViewHostItem((__int64)this, &v19);
   if ( v19 )
   {
     goto LABEL_14;
@@ -84,7 +84,7 @@ LABEL_23:
     v9 = 1688LL;
     goto LABEL_23;
   }
-  ViewHostItem = (char *)HolographicPositioner::_FindViewHostItem((__int64)this, v16, (__int64)a2);
+  ViewHostItem = (char *)HolographicPositioner::_FindViewHostItem((__int64)this, v16);
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::Holographic::IViewHostItem>::operator=((__int64 *)&v19, ViewHostItem);
   v11 = (HolographicPositioner *)v16[0];
   if ( v16[0] )

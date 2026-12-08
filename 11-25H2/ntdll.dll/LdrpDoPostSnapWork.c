@@ -10,45 +10,43 @@
  *     ZwProtectVirtualMemory
  */
 
-int __fastcall LdrpDoPostSnapWork(__int64 a1, __int64 a2, __int64 a3)
+int __fastcall LdrpDoPostSnapWork(__int64 a1)
 {
-  __int64 v3; // rsi
-  PVOID *v4; // rdx
-  int v5; // ebx
+  __int64 v1; // rsi
+  int v2; // ebx
   int result; // eax
-  _QWORD *v8; // rax
-  int v9; // eax
-  int v10; // [rsp+30h] [rbp-18h]
+  _QWORD *v5; // rax
+  int v6; // eax
+  int v7; // [rsp+30h] [rbp-18h]
   ULONG OldProtection; // [rsp+50h] [rbp+8h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 56);
-  v4 = (PVOID *)(a1 + 112);
-  v5 = 0;
+  v1 = *(_QWORD *)(a1 + 56);
+  v2 = 0;
   OldProtection = 0;
   if ( !*(_QWORD *)(a1 + 112)
     || (result = ZwProtectVirtualMemory(
                    (HANDLE)0xFFFFFFFFFFFFFFFFLL,
-                   v4,
+                   (PVOID *)(a1 + 112),
                    (PSIZE_T)(a1 + 120),
                    *(_DWORD *)(a1 + 144),
                    &OldProtection),
-        v5 = result,
+        v2 = result,
         result >= 0) )
   {
-    v8 = *(_QWORD **)(a1 + 160);
-    if ( v8 && *v8 != *(_QWORD *)(a1 + 152) )
+    v5 = *(_QWORD **)(a1 + 160);
+    if ( v5 && *v5 != *(_QWORD *)(a1 + 152) )
     {
       __fastfail(0x13u);
     }
-    if ( *(_WORD *)(v3 + 110) || (result = LdrpHandleTlsData(v3), v5 = result, result >= 0) )
+    if ( *(_WORD *)(v1 + 110) || (result = LdrpHandleTlsData(v1), v2 = result, result >= 0) )
     {
-      if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(a1, v4, a3) )
+      if ( LdrControlFlowGuardEnforcedWithExportSuppression() )
       {
-        v9 = LdrpUnsuppressAddressTakenIat(*(char **)(v3 + 48), 0, 0);
-        v5 = v9;
-        if ( v9 < 0 )
+        v6 = LdrpUnsuppressAddressTakenIat(*(char **)(v1 + 48), 0, 0);
+        v2 = v6;
+        if ( v6 < 0 )
         {
-          v10 = v9;
+          v7 = v6;
           LdrpLogInternal(
             (__int64)"minkernel\\ldr\\ldrsnap.c",
             590LL,
@@ -56,11 +54,11 @@ int __fastcall LdrpDoPostSnapWork(__int64 a1, __int64 a2, __int64 a3)
             0,
             "LdrpDoPostSnapWork:Unable to unsuppress the export suppressed functions that are imported in the DLL based a"
             "t 0x%p.Status = 0x%x\n",
-            *(_QWORD *)(v3 + 48),
-            v10);
+            *(_QWORD *)(v1 + 48),
+            v7);
         }
       }
-      return v5;
+      return v2;
     }
   }
   return result;

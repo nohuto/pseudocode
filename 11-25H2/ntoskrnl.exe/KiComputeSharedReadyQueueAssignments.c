@@ -63,7 +63,7 @@ __int64 __fastcall KiComputeSharedReadyQueueAssignments(__int64 a1, unsigned int
       ++v13;
     }
     while ( v10 < 0x40 );
-    KiComputePartialSharedReadyQueueAssignments(v9, a2, (unsigned __int8 *)v22, (__int64)v13);
+    KiComputePartialSharedReadyQueueAssignments(v9, a2, (unsigned __int8 *)v22);
   }
   result = KiMergeSmallSharedReadyQueueAssignments(a1, a2, (unsigned __int8 *)v22);
   v19 = v22[1];

@@ -126,7 +126,13 @@ void __fastcall NtfsRepairQuotaIndex(_LIST_ENTRY *a1)
   switch ( v7 )
   {
     case 512:
-      v12 = NtfsIterateMft((__int64)a1, Flink, (__int64 *)(Flink + 4680), 0, NtfsClearPerFileQuota, 0LL);
+      v12 = NtfsIterateMft(
+              (__int64)a1,
+              Flink,
+              (__int64 *)(Flink + 4680),
+              0,
+              (__int64 (__fastcall *)(_LIST_ENTRY *, __int64, __int64))NtfsClearPerFileQuota,
+              0LL);
       if ( v12 == -1073741807 )
       {
         v12 = 0;

@@ -106,7 +106,7 @@ LABEL_9:
           {
             CurrentThread = KeGetCurrentThread();
             --CurrentThread->KernelApcDisable;
-            v11 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL);
+            v11 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL);
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx((signed __int64 *)&CmpContextListLock, 0, v11, (__int64)&CmpContextListLock);
@@ -144,7 +144,7 @@ LABEL_9:
               ExfReleasePushLock(&CmpContextListLock);
             }
             KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
-            KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            KeLeaveCriticalRegionThread();
           }
         }
       }
@@ -163,7 +163,7 @@ LABEL_22:
           {
             v23 = KeGetCurrentThread();
             --v23->KernelApcDisable;
-            v24 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL);
+            v24 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL);
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx((signed __int64 *)&CmpContextListLock, 0, v24, (__int64)&CmpContextListLock);
@@ -201,7 +201,7 @@ LABEL_22:
               ExfReleasePushLock(&CmpContextListLock);
             }
             KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
-            KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            KeLeaveCriticalRegionThread();
           }
         }
       }
@@ -219,7 +219,7 @@ LABEL_22:
           {
             v28 = KeGetCurrentThread();
             --v28->KernelApcDisable;
-            v29 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL);
+            v29 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL);
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx((signed __int64 *)&CmpContextListLock, 0, v29, (__int64)&CmpContextListLock);
@@ -257,7 +257,7 @@ LABEL_22:
               ExfReleasePushLock(&CmpContextListLock);
             }
             KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
-            KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            KeLeaveCriticalRegionThread();
           }
         }
       }
@@ -275,7 +275,7 @@ LABEL_22:
           {
             v33 = KeGetCurrentThread();
             --v33->KernelApcDisable;
-            v34 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL);
+            v34 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL);
             if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
             {
               ExfAcquirePushLockSharedEx((signed __int64 *)&CmpContextListLock, 0, v34, (__int64)&CmpContextListLock);
@@ -317,7 +317,7 @@ LABEL_161:
             }
 LABEL_98:
             KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
-            KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            KeLeaveCriticalRegionThread();
           }
         }
       }
@@ -353,7 +353,7 @@ LABEL_28:
           }
           v59 = KeGetCurrentThread();
           --v59->KernelApcDisable;
-          v60 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL);
+          v60 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)&CmpContextListLock, 0, v60, (__int64)&CmpContextListLock);
@@ -457,7 +457,7 @@ LABEL_28:
           }
           v54 = KeGetCurrentThread();
           --v54->KernelApcDisable;
-          v55 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL);
+          v55 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)&CmpContextListLock, 0, v55, (__int64)&CmpContextListLock);
@@ -509,7 +509,7 @@ LABEL_28:
           }
           v40 = KeGetCurrentThread();
           --v40->KernelApcDisable;
-          v41 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL);
+          v41 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)&CmpContextListLock, 0, v41, (__int64)&CmpContextListLock);
@@ -552,7 +552,7 @@ LABEL_28:
             ExfReleasePushLock(&CmpContextListLock);
           }
           KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
 LABEL_8:
           a2[2] = v6;
           return;
@@ -602,7 +602,7 @@ LABEL_8:
           }
           v70 = KeGetCurrentThread();
           --v70->KernelApcDisable;
-          v71 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL, 0LL);
+          v71 = KeAbPreAcquire((__int64)&CmpContextListLock, 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)&CmpContextListLock, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)&CmpContextListLock, 0, v71, (__int64)&CmpContextListLock);
@@ -645,7 +645,7 @@ LABEL_8:
             ExfReleasePushLock(&CmpContextListLock);
           }
           KeAbPostRelease((ULONG_PTR)&CmpContextListLock);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
 LABEL_69:
           a2[3] = v38;
           return;

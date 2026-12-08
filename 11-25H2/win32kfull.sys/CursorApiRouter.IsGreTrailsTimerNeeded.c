@@ -9,16 +9,16 @@
  *     IsRemoteConnection
  */
 
-char __fastcall CursorApiRouter::IsGreTrailsTimerNeeded(CursorApiRouter *this)
+char __fastcall CursorApiRouter::IsGreTrailsTimerNeeded(CursorApiRouter *this, __int64 a2)
 {
-  __int64 v1; // rdx
-  __int64 v2; // rcx
-  char v3; // bl
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  char v4; // bl
 
-  v3 = 0;
-  if ( !IsRemoteConnection() )
+  v4 = 0;
+  if ( !IsRemoteConnection((__int64)this, a2) )
   {
-    return *(_DWORD *)(W32GetUserSessionState(v2, v1) + 17320) != 0;
+    return *(_DWORD *)(W32GetUserSessionState(v3, v2) + 17320) != 0;
   }
-  return v3;
+  return v4;
 }

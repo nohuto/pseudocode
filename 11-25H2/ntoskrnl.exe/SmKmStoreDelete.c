@@ -50,7 +50,7 @@ __int64 __fastcall SmKmStoreDelete(__int64 a1, unsigned int a2, char a3)
   v9 = (unsigned __int64 *)(v6 + 16);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v11 = KeAbPreAcquire((__int64)v9, 0LL, 0LL);
+  v11 = KeAbPreAcquire((__int64)v9, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
   {
@@ -86,7 +86,7 @@ LABEL_9:
     *v8 = 0LL;
     v17 = KeGetCurrentThread();
     --v17->KernelApcDisable;
-    v18 = KeAbPreAcquire(a1 + 416, 0LL, 0LL);
+    v18 = KeAbPreAcquire(a1 + 416, 0LL);
     v19 = v18;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 416), 0LL) )
     {

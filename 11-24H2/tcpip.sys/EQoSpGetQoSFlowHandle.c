@@ -6,14 +6,14 @@
  *     EQoSReferenceQoSFlow
  */
 
-__int64 __fastcall EQoSpGetQoSFlowHandle(__int64 a1, __int64 a2)
+__int64 __fastcall EQoSpGetQoSFlowHandle(__int64 a1)
 {
-  __int64 v2; // rbx
+  __int64 v1; // rbx
 
-  v2 = *(_QWORD *)(a1 + 32);
-  if ( (unsigned __int64)(v2 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+  v1 = *(_QWORD *)(a1 + 32);
+  if ( (unsigned __int64)(v1 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
   {
-    EQoSReferenceQoSFlow(v2, a2);
+    EQoSReferenceQoSFlow(v1);
   }
-  return v2;
+  return v1;
 }

@@ -46,33 +46,30 @@ __int64 __fastcall MiLockStealSystemVm(ULONG_PTR a1, unsigned __int8 a2, unsigne
   _DWORD *v31; // r8
   int v32; // eax
   _KPROCESS *v33; // rcx
-  __int64 v34; // rdx
-  __int64 v35; // rcx
-  __int64 v36; // r8
-  __int64 SessionVm; // rax
-  unsigned __int8 v38; // al
-  struct _KPRCB *v39; // r10
-  _DWORD *v40; // r8
-  int v41; // eax
-  unsigned __int8 v42; // al
-  struct _KPRCB *v43; // r10
-  _DWORD *v44; // r8
-  int v45; // eax
-  unsigned __int8 v46; // al
-  struct _KPRCB *v47; // r10
-  _DWORD *v48; // r8
-  int v49; // eax
-  unsigned __int8 v50; // al
-  struct _KPRCB *v51; // r10
-  _DWORD *v52; // r8
-  int v53; // eax
-  __int64 v54; // [rsp+70h] [rbp+8h]
-  unsigned __int64 v55; // [rsp+80h] [rbp+18h] BYREF
+  unsigned __int64 SessionVm; // rax
+  unsigned __int8 v35; // al
+  struct _KPRCB *v36; // r10
+  _DWORD *v37; // r8
+  int v38; // eax
+  unsigned __int8 v39; // al
+  struct _KPRCB *v40; // r10
+  _DWORD *v41; // r8
+  int v42; // eax
+  unsigned __int8 v43; // al
+  struct _KPRCB *v44; // r10
+  _DWORD *v45; // r8
+  int v46; // eax
+  unsigned __int8 v47; // al
+  struct _KPRCB *v48; // r10
+  _DWORD *v49; // r8
+  int v50; // eax
+  __int64 v51; // [rsp+70h] [rbp+8h]
+  unsigned __int64 v52; // [rsp+80h] [rbp+18h] BYREF
 
-  v55 = a3;
+  v52 = a3;
   v6 = a2;
   v7 = *(_QWORD *)(qword_140C67488 + 8 * ((*(_QWORD *)(a1 + 40) >> 43) & 0x3FFLL));
-  v54 = v7;
+  v51 = v7;
   v8 = (__int64)(a3 << 25) >> 16;
   SystemRegionType = MiGetSystemRegionType(v8);
   v10 = 0;
@@ -155,7 +152,7 @@ __int64 __fastcall MiLockStealSystemVm(ULONG_PTR a1, unsigned __int8 a2, unsigne
       {
         if ( (int)MmAttachSession(v33, a4 + 72) >= 0 )
         {
-          SessionVm = MiGetSessionVm(v35, v34, v36);
+          SessionVm = MiGetSessionVm();
           *(_DWORD *)(a4 + 8) |= 0x80u;
           v13 = (char *)SessionVm;
           break;
@@ -168,17 +165,17 @@ __int64 __fastcall MiLockStealSystemVm(ULONG_PTR a1, unsigned __int8 a2, unsigne
       _InterlockedAnd64((volatile signed __int64 *)(a1 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       if ( (_DWORD)KiIrqlFlags )
       {
-        v38 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v38 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v38 >= 2u )
+        v35 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v35 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v35 >= 2u )
         {
-          v39 = KeGetCurrentPrcb();
-          v40 = v39->SchedulerAssist;
-          v41 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
-          v23 = (v41 & v40[5]) == 0;
-          v40[5] &= v41;
+          v36 = KeGetCurrentPrcb();
+          v37 = v36->SchedulerAssist;
+          v38 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
+          v23 = (v38 & v37[5]) == 0;
+          v37[5] &= v38;
           if ( v23 )
           {
-            KiRemoveSystemWorkPriorityKick(v39);
+            KiRemoveSystemWorkPriorityKick(v36);
           }
         }
       }
@@ -191,17 +188,17 @@ __int64 __fastcall MiLockStealSystemVm(ULONG_PTR a1, unsigned __int8 a2, unsigne
       _InterlockedAnd64((volatile signed __int64 *)(a1 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       if ( (_DWORD)KiIrqlFlags )
       {
-        v42 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v42 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v42 >= 2u )
+        v39 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v39 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v39 >= 2u )
         {
-          v43 = KeGetCurrentPrcb();
-          v44 = v43->SchedulerAssist;
-          v45 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
-          v23 = (v45 & v44[5]) == 0;
-          v44[5] &= v45;
+          v40 = KeGetCurrentPrcb();
+          v41 = v40->SchedulerAssist;
+          v42 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
+          v23 = (v42 & v41[5]) == 0;
+          v41[5] &= v42;
           if ( v23 )
           {
-            KiRemoveSystemWorkPriorityKick(v43);
+            KiRemoveSystemWorkPriorityKick(v40);
           }
         }
       }
@@ -215,17 +212,17 @@ __int64 __fastcall MiLockStealSystemVm(ULONG_PTR a1, unsigned __int8 a2, unsigne
         _InterlockedAnd64((volatile signed __int64 *)(a1 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         if ( (_DWORD)KiIrqlFlags )
         {
-          v50 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v50 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v50 >= 2u )
+          v47 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v47 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v47 >= 2u )
           {
-            v51 = KeGetCurrentPrcb();
-            v52 = v51->SchedulerAssist;
-            v53 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
-            v23 = (v53 & v52[5]) == 0;
-            v52[5] &= v53;
+            v48 = KeGetCurrentPrcb();
+            v49 = v48->SchedulerAssist;
+            v50 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
+            v23 = (v50 & v49[5]) == 0;
+            v49[5] &= v50;
             if ( v23 )
             {
-              KiRemoveSystemWorkPriorityKick(v51);
+              KiRemoveSystemWorkPriorityKick(v48);
             }
           }
         }
@@ -238,17 +235,17 @@ __int64 __fastcall MiLockStealSystemVm(ULONG_PTR a1, unsigned __int8 a2, unsigne
       _InterlockedAnd64((volatile signed __int64 *)(a1 + 24), 0x7FFFFFFFFFFFFFFFuLL);
       if ( (_DWORD)KiIrqlFlags )
       {
-        v46 = KeGetCurrentIrql();
-        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v46 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v46 >= 2u )
+        v43 = KeGetCurrentIrql();
+        if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v43 <= 0xFu && (unsigned __int8)v6 <= 0xFu && v43 >= 2u )
         {
-          v47 = KeGetCurrentPrcb();
-          v48 = v47->SchedulerAssist;
-          v49 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
-          v23 = (v49 & v48[5]) == 0;
-          v48[5] &= v49;
+          v44 = KeGetCurrentPrcb();
+          v45 = v44->SchedulerAssist;
+          v46 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v6 + 1));
+          v23 = (v46 & v45[5]) == 0;
+          v45[5] &= v46;
           if ( v23 )
           {
-            KiRemoveSystemWorkPriorityKick(v47);
+            KiRemoveSystemWorkPriorityKick(v44);
           }
         }
       }
@@ -267,9 +264,9 @@ __int64 __fastcall MiLockStealSystemVm(ULONG_PTR a1, unsigned __int8 a2, unsigne
     }
     else
     {
-      v55 = MI_READ_PTE_LOCK_FREE(v55);
-      if ( (v55 & 1) != 0
-        && (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v55) >> 12) & 0xFFFFFFFFFFLL) == v14 )
+      v52 = MI_READ_PTE_LOCK_FREE(v52);
+      if ( (v52 & 1) != 0
+        && (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v52) >> 12) & 0xFFFFFFFFFFLL) == v14 )
       {
 LABEL_12:
         v15 = *(_DWORD *)(a4 + 48);
@@ -285,7 +282,7 @@ LABEL_12:
                    0x36u) )
             {
               v16 = *(_QWORD *)(a1 + 40);
-              if ( *(_QWORD *)(qword_140C67488 + 8 * (((unsigned __int64)v16 >> 43) & 0x3FF)) == v54
+              if ( *(_QWORD *)(qword_140C67488 + 8 * (((unsigned __int64)v16 >> 43) & 0x3FF)) == v51
                 && v16 >= 0
                 && (v16 & 0x20000000000000LL) == 0
                 && !(unsigned int)MiCheckSlabPfnBitmap(a1, 1LL, 0) )

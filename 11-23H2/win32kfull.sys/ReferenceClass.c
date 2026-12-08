@@ -24,16 +24,15 @@ __int64 __fastcall ReferenceClass(__int64 a1, __int64 a2)
   __int64 v10; // r15
   __int64 v11; // r14
   PVOID v12; // rax
-  __int64 v13; // r8
-  __int16 v14; // r9
-  void **v15; // rdi
-  __int64 v16; // rcx
-  const void *v17; // rdx
-  unsigned __int64 v18; // rcx
+  __int16 v13; // r9
+  void **v14; // rdi
+  __int64 v15; // rcx
+  const void *v16; // rdx
+  unsigned __int64 v17; // rcx
+  __int64 v18; // rax
   __int64 v19; // rax
-  __int64 v20; // rax
-  __int128 v21; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v22; // [rsp+30h] [rbp-38h] BYREF
+  __int128 v20; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v21; // [rsp+30h] [rbp-38h] BYREF
 
   v2 = *(PVOID **)(a2 + 24);
   v5 = 0LL;
@@ -72,37 +71,37 @@ __int64 __fastcall ReferenceClass(__int64 a1, __int64 a2)
       v12 = ClassAllocString(v2, (int)v11 + 1);
       if ( v12 )
       {
-        v14 = 0;
-        v15 = i + 13;
+        v13 = 0;
+        v14 = i + 13;
         if ( v2 )
         {
-          tagCLS::SharedPointerFieldlpszAnsiClassName<char>::operator=(i + 13, (__int64)v12, v13, 0LL);
+          tagCLS::SharedPointerFieldlpszAnsiClassName<char>::operator=(i + 13, (__int64)v12);
         }
         else
         {
-          *v15 = v12;
+          *v14 = v12;
           *((_QWORD *)i[1] + 6) = 0LL;
         }
-        v16 = *(_QWORD *)(a1 + 96);
-        if ( (v16 & 0xFFFFFFFFFFFF0000uLL) == 0 )
+        v15 = *(_QWORD *)(a1 + 96);
+        if ( (v15 & 0xFFFFFFFFFFFF0000uLL) == 0 )
         {
           goto LABEL_33;
         }
-        v19 = -1LL;
+        v18 = -1LL;
         do
         {
-          ++v19;
+          ++v18;
         }
-        while ( *(_WORD *)(v16 + 2 * v19) != v14 );
-        v5 = 2 * v19 + 2;
-        v20 = Win32AllocPoolWithQuotaZInit(v5, 2020897621LL);
-        if ( (v20 & 0xFFFFFFFFFFFF0000uLL) == 0 )
+        while ( *(_WORD *)(v15 + 2 * v18) != v13 );
+        v5 = 2 * v18 + 2;
+        v19 = Win32AllocPoolWithQuotaZInit(v5, 2020897621LL);
+        if ( (v19 & 0xFFFFFFFFFFFF0000uLL) == 0 )
         {
-          v10 = v20;
+          v10 = v19;
         }
         *((_QWORD *)i[1] + 5) = v10;
-        i[12] = (PVOID)v20;
-        if ( v20 )
+        i[12] = (PVOID)v19;
+        if ( v19 )
         {
 LABEL_33:
           if ( InitLookAsideRef<tagCLS>((__int64)i) )
@@ -111,26 +110,26 @@ LABEL_33:
             LockObjectAssignment((__int64)(i + 4), (__int64)v2);
             *i = *(PVOID *)(a1 + 64);
             i[8] = 0LL;
-            v17 = *(const void **)(a1 + 104);
+            v16 = *(const void **)(a1 + 104);
             *(_QWORD *)(a1 + 64) = i;
-            memmove(*v15, v17, v11 + 1);
-            v18 = (unsigned __int64)i[12];
-            if ( (v18 & 0xFFFFFFFFFFFF0000uLL) != 0 )
+            memmove(*v14, v16, v11 + 1);
+            v17 = (unsigned __int64)i[12];
+            if ( (v17 & 0xFFFFFFFFFFFF0000uLL) != 0 )
             {
-              memmove((void *)v18, *(const void **)(a1 + 96), v5);
+              memmove((void *)v17, *(const void **)(a1 + 96), v5);
             }
             i[11] = 0LL;
             *((_QWORD *)i[1] + 7) = 0LL;
             i[14] = 0LL;
             i[10] = 0LL;
-            *(_QWORD *)&v21 = i + 10;
-            *((_QWORD *)&v21 + 1) = *(_QWORD *)(a1 + 80);
-            HMAssignmentLock((__int64)&v21, 0LL);
-            v21 = *(_OWORD *)LockPointer(&v22, (__int64)(i + 14), *(_QWORD **)(a1 + 112));
-            HMAssignmentLock((__int64)&v21, 0LL);
-            *((_QWORD *)&v21 + 1) = *(_QWORD *)(a1 + 88);
-            *(_QWORD *)&v21 = i + 11;
-            HMAssignmentLock((__int64)&v21, 0LL);
+            *(_QWORD *)&v20 = i + 10;
+            *((_QWORD *)&v20 + 1) = *(_QWORD *)(a1 + 80);
+            HMAssignmentLock((__int64)&v20, 0LL);
+            v20 = *(_OWORD *)LockPointer(&v21, (__int64)(i + 14), *(_QWORD **)(a1 + 112));
+            HMAssignmentLock((__int64)&v20, 0LL);
+            *((_QWORD *)&v20 + 1) = *(_QWORD *)(a1 + 88);
+            *(_QWORD *)&v20 = i + 11;
+            HMAssignmentLock((__int64)&v20, 0LL);
             i[6] = 0LL;
             *((_DWORD *)i + 18) = 0;
 LABEL_19:
@@ -141,7 +140,7 @@ LABEL_19:
           }
           Win32FreePool(i[12]);
         }
-        ClassFree(v2, (char *)*v15);
+        ClassFree(v2, (char *)*v14);
       }
       ClassFree(v2, i);
     }

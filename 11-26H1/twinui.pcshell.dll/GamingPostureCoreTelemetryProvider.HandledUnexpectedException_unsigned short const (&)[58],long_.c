@@ -14,32 +14,31 @@ char __fastcall GamingPostureCoreTelemetryProvider::HandledUnexpectedException<u
 {
   const struct _tlgProvider_t *v3; // rax
   __int64 v4; // r8
-  __int64 v5; // r8
-  __int64 v6; // r9
-  int v7; // ecx
-  __int64 v9; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v10; // [rsp+60h] [rbp+18h] BYREF
-  const WCHAR *v11; // [rsp+68h] [rbp+20h] BYREF
+  __int64 v5; // r9
+  int v6; // ecx
+  __int64 v8; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v9; // [rsp+60h] [rbp+18h] BYREF
+  const WCHAR *v10; // [rsp+68h] [rbp+20h] BYREF
 
-  v9 = a1;
+  v8 = a1;
   v3 = GamingPostureCoreTelemetryProvider::Provider(a1);
   if ( *(_DWORD *)v3 > 5u )
   {
-    LOBYTE(v3) = tlgKeywordOn((__int64)v3, 0x400000000000LL, v4, v3);
+    LOBYTE(v3) = tlgKeywordOn((__int64)v3, 0x400000000000LL);
     if ( (_BYTE)v3 )
     {
-      v7 = *a2;
-      v11 = L"GamingPostureController::perform_delayed_initialization()";
-      LODWORD(v9) = v7;
-      v10 = 0x1000000LL;
+      v6 = *a2;
+      v10 = L"GamingPostureController::perform_delayed_initialization()";
+      LODWORD(v8) = v6;
+      v9 = 0x1000000LL;
       LOBYTE(v3) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                     v6,
-                     byte_18083345B,
                      v5,
-                     v6,
-                     &v11,
-                     (__int64)&v9,
-                     (__int64)&v10);
+                     byte_18083345B,
+                     v4,
+                     v5,
+                     &v10,
+                     (__int64)&v8,
+                     (__int64)&v9);
     }
   }
   return (char)v3;

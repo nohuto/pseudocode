@@ -22,8 +22,7 @@ void __fastcall CRemoteAppRenderTarget::ReleaseSwapChain(CRemoteAppRenderTarget 
   {
     CDeviceResourceT<CMILCOMBaseT<ISwapChain,IDeviceResource,CMilObjectDeleter>>::RemoveResourceNotifier(
       v3,
-      ((unsigned __int64)this + 160) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64),
-      (__int64)this + 160);
+      ((unsigned __int64)this + 160) & ((unsigned __int128)-(__int128)(unsigned __int64)this >> 64));
     *((_QWORD *)this + 23) = 0LL;
     wil::com_ptr_t<CDDASwapChain,wil::err_returncode_policy>::reset(v1);
   }

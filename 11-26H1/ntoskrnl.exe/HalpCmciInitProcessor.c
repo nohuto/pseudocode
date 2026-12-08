@@ -15,24 +15,20 @@
  *     KiRaiseIrqlProcessIrqlFlags
  */
 
-void __fastcall HalpCmciInitProcessor(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall HalpCmciInitProcessor(__int64 a1, __int64 a2)
 {
-  char v5; // si
+  char v4; // si
   unsigned __int8 CurrentIrql; // bp
-  __int64 v7; // rdx
   __int64 McaPcrContext; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // rdi
+  __int64 v7; // rdi
 
-  v5 = 1;
-  if ( (unsigned __int8)HalpGetCpuVendor(a1, a2, a3) == 1 && !HalpIsCmciImplementedAMD() )
+  v4 = 1;
+  if ( HalpGetCpuVendor() == 1 && !HalpIsCmciImplementedAMD() )
   {
     HalpMcaPollForCmc = 1;
-    v5 = 0;
+    v4 = 0;
   }
   CurrentIrql = KeGetCurrentIrql();
-  v7 = 15LL;
   if ( CurrentIrql != 15 )
   {
     __writecr8(0xFuLL);
@@ -49,13 +45,12 @@ void __fastcall HalpCmciInitProcessor(__int64 a1, __int64 a2, __int64 a3)
     }
     HalpMcaPollForCmc = 1;
   }
-  v5 = 0;
+  v4 = 0;
 LABEL_8:
-  LOBYTE(v7) = v5;
-  HalpCmciSetProcessorConfig(a1, v7, a2);
+  HalpCmciSetProcessorConfig();
   McaPcrContext = HalpGetMcaPcrContext(a2);
-  v11 = McaPcrContext;
-  if ( McaPcrContext && v5 )
+  v7 = McaPcrContext;
+  if ( McaPcrContext && v4 )
   {
     *(_DWORD *)(McaPcrContext + 120) = 0;
     *(_BYTE *)(McaPcrContext + 128) = 0;
@@ -65,21 +60,21 @@ LABEL_8:
     KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), CurrentIrql);
   }
   __writecr8(CurrentIrql);
-  if ( v5 && HalpMcaWheaReady )
+  if ( v4 && HalpMcaWheaReady )
   {
     if ( KeGetCurrentIrql() > 2u )
     {
-      if ( v11 && *(_QWORD *)(v11 + 16) )
+      if ( v7 && *(_QWORD *)(v7 + 16) )
       {
-        if ( *(_QWORD *)(v11 + 24) )
+        if ( *(_QWORD *)(v7 + 24) )
         {
-          KiInsertQueueDpc(v11 + 48, 0LL, 0LL, 0LL, 0);
+          KiInsertQueueDpc(v7 + 48, 0LL, 0LL, 0LL, 0);
         }
       }
     }
     else
     {
-      HalpCmciPollProcessor(a2, v9, v10);
+      HalpCmciPollProcessor(a2);
     }
   }
 }

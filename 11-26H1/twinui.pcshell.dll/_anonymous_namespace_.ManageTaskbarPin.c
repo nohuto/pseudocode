@@ -23,61 +23,60 @@ __int64 __fastcall anonymous_namespace_::ManageTaskbarPin(__int64 a1, __int64 a2
   unsigned int v3; // ebx
   int v4; // ebx
   _QWORD *v5; // rax
-  __int64 v6; // rdx
-  volatile signed __int32 *v8[2]; // [rsp+30h] [rbp-D0h] BYREF
-  _OWORD v9[2]; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v10; // [rsp+60h] [rbp-A0h]
-  _QWORD v11[5]; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v12; // [rsp+98h] [rbp-68h] BYREF
-  __int64 v13; // [rsp+A0h] [rbp-60h] BYREF
-  volatile signed __int32 *v14; // [rsp+A8h] [rbp-58h] BYREF
-  int v15; // [rsp+B0h] [rbp-50h] BYREF
-  unsigned int v16; // [rsp+B8h] [rbp-48h] BYREF
-  _BYTE v17[64]; // [rsp+C0h] [rbp-40h] BYREF
+  volatile signed __int32 *v7[2]; // [rsp+30h] [rbp-D0h] BYREF
+  _OWORD v8[2]; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v9; // [rsp+60h] [rbp-A0h]
+  _QWORD v10[5]; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v11; // [rsp+98h] [rbp-68h] BYREF
+  __int64 v12; // [rsp+A0h] [rbp-60h] BYREF
+  volatile signed __int32 *v13; // [rsp+A8h] [rbp-58h] BYREF
+  int v14; // [rsp+B0h] [rbp-50h] BYREF
+  unsigned int v15; // [rsp+B8h] [rbp-48h] BYREF
+  _BYTE v16[64]; // [rsp+C0h] [rbp-40h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+118h] [rbp+18h]
 
-  v13 = a1;
-  v12 = a2;
-  v15 = a3;
+  v12 = a1;
+  v11 = a2;
+  v14 = a3;
   if ( a1 )
   {
-    v14 = 0LL;
+    v13 = 0LL;
     *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::operator->(
-                   &v14,
-                   (__int64 *)v8)
+                   &v13,
+                   (__int64 *)v7)
               + 272) = (a2 != 0) + 8;
-    tip2::test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>(v8);
+    tip2::test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>(v7);
     *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::operator->(
-                   &v14,
-                   (__int64 *)v8)
+                   &v13,
+                   (__int64 *)v7)
               + 1316) = 7;
-    tip2::test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>(v8);
-    v4 = v15;
+    tip2::test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>(v7);
+    v4 = v14;
     *(_DWORD *)(*tip2::tip_test<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::operator->(
-                   &v14,
-                   (__int64 *)v8)
+                   &v13,
+                   (__int64 *)v7)
               + 1324) = v4;
-    tip2::test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>(v8);
-    memset_0(v17, 0, sizeof(v17));
+    tip2::test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_data_control<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>(v7);
+    memset_0(v16, 0, sizeof(v16));
     tip2::tip_test<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::start_and_watch_errors(
-      &v14,
-      (struct wil::details::IFailureCallback *)v17);
-    v16 = 0;
+      &v13,
+      (struct wil::details::IFailureCallback *)v16);
+    v15 = 0;
     v5 = _lambda_712b0f2f9fa774d9b54f88f4633a7b7e_::_lambda_712b0f2f9fa774d9b54f88f4633a7b7e_(
-           v11,
-           (__int64)&v13,
+           v10,
            (__int64)&v12,
+           (__int64)&v11,
+           (__int64)&v14,
            (__int64)&v15,
-           (__int64)&v16,
-           (__int64)v17);
-    v9[0] = *(_OWORD *)v5;
-    v9[1] = *((_OWORD *)v5 + 1);
-    v10 = v5[4];
-    anonymous_namespace_::RunSynchronousInSTA__lambda_349089282b285e9dbfe8dc08554b934b___((__int64)v9, v6);
-    tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppActivationTest,KeyboardHostingTipTests::_tip_InputAppActivationTest>>::complete((__int64 *)&v14);
-    v3 = v16;
-    tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>((__int64)v17);
-    wil::com_ptr_t<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>,wil::err_returncode_policy>(&v14);
+           (__int64)v16);
+    v8[0] = *(_OWORD *)v5;
+    v8[1] = *((_OWORD *)v5 + 1);
+    v9 = v5[4];
+    anonymous_namespace_::RunSynchronousInSTA__lambda_349089282b285e9dbfe8dc08554b934b___((__int64)v8);
+    tip2::tip_test<tip2::details::merged_data<KeyboardHostingTipTests::_tip_InputAppActivationTest,KeyboardHostingTipTests::_tip_InputAppActivationTest>>::complete((__int64 *)&v13);
+    v3 = v15;
+    tip2::test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>::~test_watcher<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>>((__int64)v16);
+    wil::com_ptr_t<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<PinManagerTipTests::_tip_PinManagerPinTest,PinManagerTipTests::_tip_PinManagerPinTest>,wil::err_returncode_policy>(&v13);
   }
   else
   {

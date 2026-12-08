@@ -26,7 +26,7 @@ void __fastcall StorPortAdapterDirectedPowerDown(_DWORD *Context, __int64 a2, __
   *(_DWORD *)(*((_QWORD *)Context + 612) + 20LL) &= ~2u;
   if ( (unsigned int)RaidIsAdapterControlSupported((__int64)Context, 7) )
   {
-    RaidAdapterSendPoFxPowerRequiredToMiniport((__int64)Context, 0);
+    RaidAdapterSendPoFxPowerRequiredToMiniport((__int64)Context, 0LL);
   }
   StorPortAdapterDirectedPowerDownRequestD3((char *)Context);
 }

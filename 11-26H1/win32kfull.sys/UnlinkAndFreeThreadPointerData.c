@@ -7,24 +7,21 @@
  *     <none>
  */
 
-void __fastcall UnlinkAndFreeThreadPointerData(
-        struct tagTHREADINPUTPOINTERLIST *a1,
-        struct tagTHREADPOINTERDATA *a2,
-        __int64 a3)
+void __fastcall UnlinkAndFreeThreadPointerData(struct tagTHREADINPUTPOINTERLIST *a1, struct tagTHREADPOINTERDATA *a2)
 {
-  __int64 v5; // rdx
-  struct tagTHREADPOINTERDATA **v6; // rax
+  __int64 v4; // rdx
+  struct tagTHREADPOINTERDATA **v5; // rax
   __int64 UserSessionState; // rax
 
-  v5 = *(_QWORD *)a2;
-  if ( *(struct tagTHREADPOINTERDATA **)(v5 + 8) != a2
-    || (v6 = (struct tagTHREADPOINTERDATA **)*((_QWORD *)a2 + 1), *v6 != a2) )
+  v4 = *(_QWORD *)a2;
+  if ( *(struct tagTHREADPOINTERDATA **)(v4 + 8) != a2
+    || (v5 = (struct tagTHREADPOINTERDATA **)*((_QWORD *)a2 + 1), *v5 != a2) )
   {
     __fastfail(3u);
   }
-  *v6 = (struct tagTHREADPOINTERDATA *)v5;
-  *(_QWORD *)(v5 + 8) = v6;
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, v5, a3);
+  *v5 = (struct tagTHREADPOINTERDATA *)v4;
+  *(_QWORD *)(v4 + 8) = v5;
+  UserSessionState = W32GetUserSessionState(a1, v4);
   CTouchProcessor::UnreferenceMsgDataExternal(
     *(_QWORD *)(UserSessionState + 3248),
     *((_QWORD *)a2 + 3),

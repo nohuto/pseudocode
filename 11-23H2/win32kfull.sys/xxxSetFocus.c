@@ -99,7 +99,7 @@ struct tagWND *__fastcall xxxSetFocus(struct tagWND *a1, WPP_TRACE_CONTROL_BLOCK
           {
             v19 = *(unsigned int **)v16;
           }
-          if ( (unsigned int)xxxCallHook(9LL, *(_QWORD *)a1, v19, 5) )
+          if ( (unsigned int)xxxCallHook(9, *(_QWORD *)a1, v19, 5) )
           {
             v20 = 5;
 LABEL_27:
@@ -217,7 +217,7 @@ LABEL_55:
           if ( ((*v15 | LODWORD(a2->Next)) & 0x800) != 0 )
           {
             *(_QWORD *)(SGDGetUserSessionState(v26, a2, a3) + 13936) = v28;
-            xxxCallHook(8LL, 0LL, v28, 10);
+            xxxCallHook(8, 0LL, v28, 10);
           }
         }
       }
@@ -244,7 +244,7 @@ LABEL_71:
     {
       v7 = *v8;
     }
-    if ( !(unsigned int)xxxCallHook(9LL, 0LL, v7, 5) )
+    if ( !(unsigned int)xxxCallHook(9, 0LL, v7, 5) )
     {
 LABEL_6:
       v9 = *(unsigned int ***)(*(_QWORD *)v6 + 120LL);

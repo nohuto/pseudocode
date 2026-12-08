@@ -35,7 +35,7 @@ int __fastcall ViKeAcquireSpinLockCommon(ULONG_PTR a1, unsigned __int64 a2, _BYT
     {
       v11 = 0LL;
       v12 = 0LL;
-      if ( ViTargetUpdateTreeAllowed(a1) && !VfDriverIsKernelImageAddress(a2) )
+      if ( ViTargetUpdateTreeAllowed() && !VfDriverIsKernelImageAddress(a2) )
       {
         VfAvlInitializeLockContext((__int64)&v11, 1);
         v7 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v11, a2, 1LL);

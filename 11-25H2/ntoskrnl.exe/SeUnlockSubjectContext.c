@@ -26,10 +26,10 @@
 void __stdcall SeUnlockSubjectContext(PSECURITY_SUBJECT_CONTEXT SubjectContext)
 {
   ExReleaseResourceLite(*((PERESOURCE *)SubjectContext->PrimaryToken + 6));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( SubjectContext->ClientToken )
   {
     ExReleaseResourceLite(*((PERESOURCE *)SubjectContext->ClientToken + 6));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
 }

@@ -11,37 +11,36 @@
 __int64 __fastcall CItemIDFactory<APPINSTITEM,1346449985>::GetPropertyStorageFromIDList(
         unsigned __int16 *a1,
         __int64 a2,
-        _QWORD *a3,
-        __int64 a4)
+        _QWORD *a3)
 {
-  HRESULT v5; // ebx
+  HRESULT v4; // ebx
   unsigned __int16 *PropertyStorage; // rsi
   void *ppv; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v8; // [rsp+38h] [rbp+10h] BYREF
 
-  v9 = a2;
-  v5 = -2147024809;
+  v8 = a2;
+  v4 = -2147024809;
   if ( a1 )
   {
     if ( a3 )
     {
       *a3 = 0LL;
-      PropertyStorage = CItemIDFactory<APPINSTITEM,1346449985>::GetPropertyStorage(a1, (__int64)&v9, (__int64)a3, a4);
+      PropertyStorage = CItemIDFactory<APPINSTITEM,1346449985>::GetPropertyStorage(a1, (__int64)&v8);
       if ( PropertyStorage )
       {
-        v5 = PSCreateMemoryPropertyStore(&GUID_e318ad57_0aa0_450f_aca5_6fab7103d917, &ppv);
-        if ( v5 >= 0 )
+        v4 = PSCreateMemoryPropertyStore(&GUID_e318ad57_0aa0_450f_aca5_6fab7103d917, &ppv);
+        if ( v4 >= 0 )
         {
-          v5 = (*(__int64 (__fastcall **)(void *, unsigned __int16 *, _QWORD))(*(_QWORD *)ppv + 32LL))(
+          v4 = (*(__int64 (__fastcall **)(void *, unsigned __int16 *, _QWORD))(*(_QWORD *)ppv + 32LL))(
                  ppv,
                  PropertyStorage,
-                 (unsigned int)v9);
-          if ( v5 >= 0 )
+                 (unsigned int)v8);
+          if ( v4 >= 0 )
           {
-            v5 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)ppv + 24LL))(ppv, 1LL);
-            if ( v5 >= 0 )
+            v4 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)ppv + 24LL))(ppv, 1LL);
+            if ( v4 >= 0 )
             {
-              v5 = (**(__int64 (__fastcall ***)(void *, GUID *, _QWORD *))ppv)(
+              v4 = (**(__int64 (__fastcall ***)(void *, GUID *, _QWORD *))ppv)(
                      ppv,
                      &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
                      a3);
@@ -52,5 +51,5 @@ __int64 __fastcall CItemIDFactory<APPINSTITEM,1346449985>::GetPropertyStorageFro
       }
     }
   }
-  return (unsigned int)v5;
+  return (unsigned int)v4;
 }

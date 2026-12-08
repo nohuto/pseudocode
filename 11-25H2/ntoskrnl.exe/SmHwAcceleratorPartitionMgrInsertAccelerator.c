@@ -26,7 +26,7 @@ void __fastcall SmHwAcceleratorPartitionMgrInsertAccelerator(__int64 a1, __int64
   v4 = *(int *)(a2 + 60);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v8 = KeAbPreAcquire(a1 + 24, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 24, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

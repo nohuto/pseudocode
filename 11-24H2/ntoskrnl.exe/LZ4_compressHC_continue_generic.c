@@ -9,7 +9,7 @@
  *     LZ4HC_setExternalDict
  */
 
-__int64 __fastcall LZ4_compressHC_continue_generic(__int64 a1, __m128i *a2, __int8 *a3, int *a4, int a5, int a6)
+__int64 __fastcall LZ4_compressHC_continue_generic(__int64 a1, const __m128i *a2, __int8 *a3, int *a4, int a5, int a6)
 {
   __int64 v10; // rcx
   __int64 v11; // rdx
@@ -36,7 +36,7 @@ __int64 __fastcall LZ4_compressHC_continue_generic(__int64 a1, __m128i *a2, __in
     }
     LZ4_loadDictHC(a1, v11 - v12, v12);
   }
-  if ( a2 != *(__m128i **)(a1 + 0x40000) )
+  if ( a2 != *(const __m128i **)(a1 + 0x40000) )
   {
     LZ4HC_setExternalDict(a1, (__int64)a2);
   }

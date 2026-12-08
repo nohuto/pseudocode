@@ -31,7 +31,7 @@ __int64 __fastcall ExpSaAllocatorAllocate(ULONG_PTR BugCheckParameter2, unsigned
 
   v3 = 0;
   Memory = -1LL;
-  v6 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+  v6 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)BugCheckParameter2, 0, v6, BugCheckParameter2);
@@ -81,7 +81,7 @@ LABEL_13:
         ExfReleasePushLockShared(BugCheckParameter2);
       }
       KeAbPostRelease(BugCheckParameter2);
-      v15 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+      v15 = KeAbPreAcquire(BugCheckParameter2, 0LL);
       v16 = v15;
       if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
       {

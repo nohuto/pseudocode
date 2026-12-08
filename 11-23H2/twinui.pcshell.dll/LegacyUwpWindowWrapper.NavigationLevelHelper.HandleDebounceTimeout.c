@@ -14,7 +14,7 @@ void __fastcall LegacyUwpWindowWrapper::NavigationLevelHelper::HandleDebounceTim
         LegacyUwpWindowWrapper::NavigationLevelHelper *this,
         struct _TP_TIMER *a2)
 {
-  __int64 v4; // rdx
+  int v4; // edx
   _FILETIME *v5; // rdx
   _TP_TIMER *v6; // rcx
   unsigned int NavigationLevel; // eax
@@ -30,7 +30,7 @@ void __fastcall LegacyUwpWindowWrapper::NavigationLevelHelper::HandleDebounceTim
   v10[0] = _mm_load_si128((const __m128i *)&_xmm);
   v10[1] = _mm_load_si128((const __m128i *)&_xmm);
   v10[2] = _mm_load_si128((const __m128i *)&_xmm);
-  v4 = *((unsigned int *)v10 + 2 * *(unsigned int *)this + 1);
+  v4 = *((_DWORD *)v10 + 2 * *(unsigned int *)this + 1);
   if ( *((_DWORD *)this + 1) == 1 )
   {
     goto LABEL_6;
@@ -39,7 +39,7 @@ void __fastcall LegacyUwpWindowWrapper::NavigationLevelHelper::HandleDebounceTim
   {
     goto LABEL_8;
   }
-  if ( (int)v4 >= 1 )
+  if ( v4 >= 1 )
   {
 LABEL_6:
     *((_DWORD *)this + 1) = v4;
@@ -57,7 +57,7 @@ LABEL_6:
 LABEL_8:
   if ( *((_DWORD *)this - 72) )
   {
-    NavigationLevel = LegacyWindowWrapper::NavigationLevelHelper::GetNavigationLevel((unsigned int *)this, v4);
+    NavigationLevel = LegacyWindowWrapper::NavigationLevelHelper::GetNavigationLevel((unsigned int *)this);
     UwpWindowWrapperBase::NavigateInternal((__int64)this - 640, NavigationLevel);
   }
 LABEL_10:

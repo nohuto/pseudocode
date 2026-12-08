@@ -11,58 +11,58 @@
  *     MiReturnMdlCharges
  */
 
-void __fastcall MiReturnMdlExcess(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall MiReturnMdlExcess(__int64 a1)
 {
-  unsigned int *v4; // rsi
-  unsigned __int64 v6; // rdi
-  unsigned __int64 v7; // rbp
-  int v8; // eax
+  unsigned int *v1; // rsi
+  unsigned __int64 v3; // rdi
+  unsigned __int64 v4; // rbp
+  int v5; // eax
   _WORD *Pool; // rax
-  _WORD *v10; // rsi
+  _WORD *v7; // rsi
 
-  v4 = *(unsigned int **)(a1 + 64);
-  v6 = *(_QWORD *)(a1 + 48) * ((unsigned __int64)v4[10] >> 12);
-  v7 = *(_QWORD *)(a1 + 32) - v6;
+  v1 = *(unsigned int **)(a1 + 64);
+  v3 = *(_QWORD *)(a1 + 48) * ((unsigned __int64)v1[10] >> 12);
+  v4 = *(_QWORD *)(a1 + 32) - v3;
   if ( (*(_DWORD *)(a1 + 56) & 0x400) == 0 )
   {
-    MiReturnMdlCharges(*(_QWORD *)a1, v7, a3, a4);
+    MiReturnMdlCharges(*(_QWORD *)a1, v4);
   }
-  if ( !v6 )
+  if ( !v3 )
   {
     goto LABEL_4;
   }
-  v8 = *(_DWORD *)(a1 + 56);
-  if ( (v8 & 4) != 0 )
+  v5 = *(_DWORD *)(a1 + 56);
+  if ( (v5 & 4) != 0 )
   {
-    if ( (v8 & 0x40) == 0 )
+    if ( (v5 & 0x40) == 0 )
     {
       MiInitializeMdlBatchPages(a1);
     }
-    MiFreePagesFromMdl((ULONG_PTR)v4, 0);
+    MiFreePagesFromMdl((ULONG_PTR)v1, 0);
 LABEL_4:
     if ( (*(_DWORD *)(a1 + 84) & 1) == 0 )
     {
-      ExFreePoolWithTag(v4, 0);
+      ExFreePoolWithTag(v1, 0);
     }
     *(_QWORD *)(a1 + 64) = 0LL;
     return;
   }
-  if ( (*(_DWORD *)(a1 + 84) & 1) == 0 && *(_QWORD *)(a1 + 48) == 1LL && v7 > 0x800 )
+  if ( (*(_DWORD *)(a1 + 84) & 1) == 0 && *(_QWORD *)(a1 + 48) == 1LL && v4 > 0x800 )
   {
-    Pool = MiAllocatePool(64LL, 8 * v6 + 48, 0x69646D4Du);
-    v10 = Pool;
+    Pool = MiAllocatePool(64LL, 8 * v3 + 48, 0x69646D4Du);
+    v7 = Pool;
     if ( Pool )
     {
       *(_QWORD *)Pool = 0LL;
       Pool[5] = 0;
-      *((_DWORD *)Pool + 10) = (_DWORD)v6 << 12;
+      *((_DWORD *)Pool + 10) = (_DWORD)v3 << 12;
       *((_QWORD *)Pool + 4) = 0LL;
-      Pool[4] = 8 * (v6 + 6);
+      Pool[4] = 8 * (v3 + 6);
       *((_DWORD *)Pool + 11) = 0;
-      memmove(Pool + 24, (const void *)(*(_QWORD *)(a1 + 64) + 48LL), 8 * v6);
-      v10[5] = *(_WORD *)(*(_QWORD *)(a1 + 64) + 10LL);
+      memmove(Pool + 24, (const void *)(*(_QWORD *)(a1 + 64) + 48LL), 8 * v3);
+      v7[5] = *(_WORD *)(*(_QWORD *)(a1 + 64) + 10LL);
       ExFreePoolWithTag(*(PVOID *)(a1 + 64), 0);
-      *(_QWORD *)(a1 + 64) = v10;
+      *(_QWORD *)(a1 + 64) = v7;
     }
   }
 }

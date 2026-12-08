@@ -85,7 +85,7 @@ LABEL_13:
       *(_QWORD *)v6 = v7;
       if ( v8 )
       {
-        MiWritePteShadow(v6, v7);
+        MiWritePteShadow(v6);
       }
       KeFlushSingleTb(v6 << 25 >> 16, 0, 1);
       goto LABEL_4;

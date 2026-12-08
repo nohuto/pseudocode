@@ -76,7 +76,7 @@ __int64 __fastcall PspCreatePicoThread(__int64 a1, __int64 a2, __int64 *a3)
     goto LABEL_20;
   }
   v9 = 0;
-  inserted = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 2u, (__int64)PsProcessType, 0, 'rCsP', &Object, 0LL, 0LL);
+  inserted = ObpReferenceObjectByHandleWithTag(*(_QWORD *)a1, 2, (__int64)PsProcessType, 0, 'rCsP', &Object, 0LL, 0LL);
   if ( inserted < 0 )
   {
 LABEL_14:

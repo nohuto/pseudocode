@@ -20,23 +20,20 @@
 
 void __fastcall MiDrainCrossPartitionUsage(__int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
   unsigned __int64 OldIrql; // rsi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v9; // eax
-  bool v10; // zf
-  unsigned __int64 v11; // rsi
-  _QWORD *v12; // rcx
-  __int64 v13; // rdx
-  unsigned __int8 v14; // al
-  struct _KPRCB *v15; // r9
-  int v16; // eax
-  _DWORD *v17; // r8
-  _EX_RUNDOWN_REF_CACHE_AWARE *v18; // rcx
+  int v6; // eax
+  bool v7; // zf
+  unsigned __int64 v8; // rsi
+  _QWORD *v9; // rcx
+  __int64 v10; // rdx
+  unsigned __int8 v11; // al
+  struct _KPRCB *v12; // r9
+  int v13; // eax
+  _DWORD *v14; // r8
+  _EX_RUNDOWN_REF_CACHE_AWARE *v15; // rcx
   _KEVENT Object; // [rsp+30h] [rbp-30h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-18h] BYREF
 
@@ -50,7 +47,7 @@ void __fastcall MiDrainCrossPartitionUsage(__int64 a1)
   *(_DWORD *)(a1 + 4) |= 1u;
   *(_QWORD *)(a1 + 2416) = &Object;
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(a1 + 1408));
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v2, v3, v4);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -62,10 +59,10 @@ void __fastcall MiDrainCrossPartitionUsage(__int64 a1)
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v9 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v10 = (v9 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v9;
-      if ( v10 )
+      v6 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v7 = (v6 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v6;
+      if ( v7 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
@@ -77,14 +74,14 @@ void __fastcall MiDrainCrossPartitionUsage(__int64 a1)
   MiMakeUnusedSegmentDeleteOnClose(a1);
   CcExitPartition(*(_QWORD **)(a1 + 200), 0);
   KeWaitForSingleObject(&Object, Executive, 0, 0, 0LL);
-  v11 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 1408));
-  v12 = (_QWORD *)(a1 + 2344);
-  v13 = 7LL;
-  while ( !*v12 )
+  v8 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 1408));
+  v9 = (_QWORD *)(a1 + 2344);
+  v10 = 7LL;
+  while ( !*v9 )
   {
-    ++v13;
-    v12 += 4;
-    if ( v13 >= 9 )
+    ++v10;
+    v9 += 4;
+    if ( v10 >= 9 )
     {
       goto LABEL_13;
     }
@@ -95,29 +92,29 @@ LABEL_13:
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(a1 + 1408));
   if ( (_DWORD)KiIrqlFlags )
   {
-    v14 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v14 <= 0xFu && (unsigned __int8)v11 <= 0xFu && v14 >= 2u )
+    v11 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v11 <= 0xFu && (unsigned __int8)v8 <= 0xFu && v11 >= 2u )
     {
-      v15 = KeGetCurrentPrcb();
-      v16 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v11 + 1));
-      v17 = v15->SchedulerAssist;
-      v10 = (v16 & v17[5]) == 0;
-      v17[5] &= v16;
-      if ( v10 )
+      v12 = KeGetCurrentPrcb();
+      v13 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v8 + 1));
+      v14 = v12->SchedulerAssist;
+      v7 = (v13 & v14[5]) == 0;
+      v14[5] &= v13;
+      if ( v7 )
       {
-        KiRemoveSystemWorkPriorityKick((__int64)v15);
+        KiRemoveSystemWorkPriorityKick((__int64)v12);
       }
     }
   }
-  __writecr8(v11);
+  __writecr8(v8);
   KeWaitForSingleObject(&Object, Executive, 0, 0, 0LL);
   KeResetEvent(&Object);
   *(_QWORD *)(a1 + 2424) = &Object;
   MiDecrementCloneHeaderCount(a1);
   KeWaitForSingleObject(&Object, Executive, 0, 0, 0LL);
-  v18 = *(_EX_RUNDOWN_REF_CACHE_AWARE **)(a1 + 2432);
-  if ( v18 )
+  v15 = *(_EX_RUNDOWN_REF_CACHE_AWARE **)(a1 + 2432);
+  if ( v15 )
   {
-    ExWaitForRundownProtectionReleaseCacheAware(v18);
+    ExWaitForRundownProtectionReleaseCacheAware(v15);
   }
 }

@@ -30,7 +30,7 @@ void __fastcall SepDeReferenceSharedSidEntries(unsigned int **a1, unsigned int a
   v4 = a2;
   --CurrentThread->KernelApcDisable;
   v5 = (unsigned __int64 *)g_SepSidMapping;
-  v6 = KeAbPreAcquire(g_SepSidMapping, 0LL, 0LL);
+  v6 = KeAbPreAcquire(g_SepSidMapping, 0LL);
   v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v5, 0LL) )
   {

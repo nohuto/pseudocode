@@ -118,7 +118,7 @@ __int64 __fastcall CcPinFileData(
   __int64 *v72; // r8
   __int16 v73; // cx
   char v74; // al
-  unsigned int v75; // r8d
+  int v75; // r8d
   __int64 v76; // rdi
   __int16 v77; // cx
   struct _KTHREAD *v78; // r15
@@ -149,7 +149,7 @@ __int64 __fastcall CcPinFileData(
   __int64 v104; // [rsp+60h] [rbp-C8h] BYREF
   __int64 v105; // [rsp+68h] [rbp-C0h] BYREF
   __int64 v106; // [rsp+70h] [rbp-B8h]
-  unsigned int v107; // [rsp+78h] [rbp-B0h]
+  int v107; // [rsp+78h] [rbp-B0h]
   int v108; // [rsp+7Ch] [rbp-ACh]
   int v109; // [rsp+80h] [rbp-A8h]
   __int64 v110; // [rsp+88h] [rbp-A0h]
@@ -214,7 +214,7 @@ __int64 __fastcall CcPinFileData(
     *v13 = CcGetVirtualAddress(v11, *a2, &v102, &v103, ((unsigned int)v10 >> 6) & 1, 0);
   }
   v14 = (volatile signed __int32 *)(v11 + 288);
-  v16 = KeAbPreAcquire(v11 + 288, 0LL, 0LL);
+  v16 = KeAbPreAcquire(v11 + 288, 0LL);
   CurrentIrql = KeGetCurrentIrql();
   v123 = CurrentIrql;
   __writecr8(1uLL);
@@ -249,7 +249,7 @@ LABEL_8:
           v20 = 2;
           if ( v18 )
           {
-            v18 = KeAbPreAcquire(v11 + 288, (__int64)v18, 0LL);
+            v18 = KeAbPreAcquire(v11 + 288, (__int64)v18);
           }
           goto LABEL_8;
         }
@@ -407,7 +407,7 @@ LABEL_184:
           if ( (v38 & 1) == 0 )
           {
 LABEL_41:
-            ExpAcquireSharedStarveExclusive((__int64)v37, 1, (unsigned __int64)v37);
+            ExpAcquireSharedStarveExclusive((__int64)v37, 1);
             goto LABEL_42;
           }
           ExpFastResourceLegacyAcquireSharedStarveExclusive(v37, 1);
@@ -638,7 +638,7 @@ LABEL_103:
     *(_QWORD *)(v60 + 176) = v11;
     ++*(_DWORD *)(v60 + 64);
     ExInitializeResourceLite2((_QWORD *)(v60 + 72), -1);
-    v62 = KeAbPreAcquire(v11 + 104, 0LL, 0LL);
+    v62 = KeAbPreAcquire(v11 + 104, 0LL);
     v63 = v62;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v11 + 104), 0LL) )
     {
@@ -742,7 +742,7 @@ LABEL_103:
       else
       {
 LABEL_123:
-        v74 = ExpAcquireSharedStarveExclusive((__int64)v72, 0, (unsigned __int64)v72);
+        v74 = ExpAcquireSharedStarveExclusive((__int64)v72, 0);
       }
       LOBYTE(v125) = v74;
       if ( !v74 )

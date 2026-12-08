@@ -38,7 +38,7 @@ void __fastcall xxxSendActivateAppMessage(const struct tagAAS *a1)
   }
   v2 = BuildHwndList(
          *(ShellWindowManagement **)(*(_QWORD *)(*(_QWORD *)(gptiCurrent + 472LL) + 24LL) + 112LL),
-         (const struct tagWND *)2,
+         2,
          0LL,
          1);
   v3 = v2;

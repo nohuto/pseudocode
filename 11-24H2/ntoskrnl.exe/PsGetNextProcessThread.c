@@ -46,7 +46,7 @@ _QWORD *__fastcall PsGetNextProcessThread(__int64 a1, _QWORD *a2)
   --CurrentThread->KernelApcDisable;
   v7 = 0LL;
   v8 = 0;
-  v9 = KeAbPreAcquire(a1 + 456, 0LL, 0LL);
+  v9 = KeAbPreAcquire(a1 + 456, 0LL);
   if ( _InterlockedCompareExchange64(v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3, 0, v9, (__int64)v3);
@@ -78,7 +78,7 @@ _QWORD *__fastcall PsGetNextProcessThread(__int64 a1, _QWORD *a2)
     ExfReleasePushLockShared(v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   if ( a2 )
   {
     ObfDereferenceObjectWithTag(a2, 'nEsP');

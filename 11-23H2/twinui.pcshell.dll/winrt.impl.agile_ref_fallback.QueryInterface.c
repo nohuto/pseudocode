@@ -16,7 +16,7 @@ __int64 __fastcall winrt::impl::agile_ref_fallback::QueryInterface(
   __int64 v5; // r9
   _QWORD *v6; // rcx
 
-  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::impl::IAgileReference>, a3, this)
+  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::impl::IAgileReference>)
     || winrt::operator==(v3, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>)
     || winrt::operator==(v6, &winrt::impl::guid_v<winrt::impl::IAgileObject>) )
   {

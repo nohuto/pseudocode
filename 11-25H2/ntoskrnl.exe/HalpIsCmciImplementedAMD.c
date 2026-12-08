@@ -36,7 +36,7 @@ LABEL_2:
       v0 = *(_QWORD *)(v0 + 184);
       goto LABEL_2;
     }
-    MsrMisc = HalpWheaReadMsrMisc(v1, v3);
+    MsrMisc = HalpWheaReadMsrMisc(v1);
     if ( MsrMisc < 0 && (MsrMisc & 0x6000000000000000LL) == 0x4000000000000000LL )
     {
       return 1;

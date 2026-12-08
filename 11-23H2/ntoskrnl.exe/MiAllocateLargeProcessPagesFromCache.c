@@ -75,11 +75,11 @@ __int64 __fastcall MiAllocateLargeProcessPagesFromCache(
   int v54; // [rsp+20h] [rbp-108h]
   unsigned int v55; // [rsp+50h] [rbp-D8h]
   __int64 v56; // [rsp+60h] [rbp-C8h]
-  unsigned __int64 v57; // [rsp+68h] [rbp-C0h]
-  _QWORD v59[12]; // [rsp+80h] [rbp-A8h] BYREF
+  __int64 v57; // [rsp+68h] [rbp-C0h]
+  _QWORD v58[12]; // [rsp+80h] [rbp-A8h] BYREF
 
   v6 = a6;
-  memset(v59, 0, sizeof(v59));
+  memset(v58, 0, sizeof(v58));
   if ( !*(_QWORD *)a1 )
   {
     v13 = *(_DWORD *)(a1 + 20);
@@ -113,7 +113,7 @@ LABEL_10:
   v57 = v17;
   if ( !ProcessLargePageCacheAnchor )
   {
-    ProcessLargePageCacheAnchor = MiCreateProcessLargePageCacheAnchor(v17, (__int64)Process, 0LL, v15);
+    ProcessLargePageCacheAnchor = MiCreateProcessLargePageCacheAnchor(v17);
     if ( !ProcessLargePageCacheAnchor )
     {
       return 3221225626LL;
@@ -227,10 +227,10 @@ LABEL_10:
     v6 = a6;
     v17 = v57;
   }
-  MiInitializeLargePfnList(v59, a2 & 0xFFFFFFFFFFE00000uLL);
+  MiInitializeLargePfnList(v58);
   v54 = a4;
   v36 = 512LL;
-  if ( (int)MiCreateLargePfnList(a1, v37, 512, 512, v54, a5, 0LL, 16, (__int64)v59) < 0 )
+  if ( (int)MiCreateLargePfnList(a1, v37, 512, 512, v54, a5, 0LL, 16, (__int64)v58) < 0 )
   {
     return 3221225626LL;
   }
@@ -281,7 +281,7 @@ LABEL_55:
     v43 = v6 + 6;
     while ( 1 )
     {
-      v44 = (_QWORD *)(48 * MiPopLargePfnList((__int64)v59, 2u) - 0x220000000000LL);
+      v44 = (_QWORD *)(48 * MiPopLargePfnList((__int64)v58, 2u) - 0x220000000000LL);
       v45 = (_QWORD *)v6[7];
       if ( (_QWORD *)*v45 != v43 )
       {
@@ -304,8 +304,8 @@ LABEL_59:
   v46 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v56 + 288));
   if ( !v21[2] )
   {
-    v47 = (_QWORD *)v59[6];
-    for ( j = 0; (unsigned __int64)j < v59[8]; ++j )
+    v47 = (_QWORD *)v58[6];
+    for ( j = 0; (unsigned __int64)j < v58[8]; ++j )
     {
       v49 = v47 + 2;
       if ( v12 )
@@ -318,9 +318,9 @@ LABEL_59:
       }
       v47 = (_QWORD *)*v47;
     }
-    MiAppendTailList(v21, &v59[6]);
+    MiAppendTailList(v21, &v58[6]);
     v42 = 0LL;
-    v21[2] = (__int64 *)v59[8];
+    v21[2] = (__int64 *)v58[8];
   }
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v56 + 288));
   if ( (_DWORD)KiIrqlFlags )
@@ -342,7 +342,7 @@ LABEL_59:
   __writecr8(v46);
   if ( v42 )
   {
-    MiFreeLargeZeroPages(v57, (__int64)v59, v12);
+    MiFreeLargeZeroPages(v57, (__int64)v58, v12);
   }
   return 0LL;
 }

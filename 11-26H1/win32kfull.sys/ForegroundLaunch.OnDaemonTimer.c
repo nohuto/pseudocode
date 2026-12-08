@@ -6,10 +6,10 @@
  *     ?OnDaemonTimer@CForegroundLaunch@@QEAAXXZ
  */
 
-void __fastcall ForegroundLaunch::OnDaemonTimer(ForegroundLaunch *this, int a2, __int64 a3)
+void __fastcall ForegroundLaunch::OnDaemonTimer(ForegroundLaunch *this, __int64 a2)
 {
   __int64 UserSessionState; // rax
 
-  UserSessionState = W32GetUserSessionState((_DWORD)this, a2, a3);
+  UserSessionState = W32GetUserSessionState(this, a2);
   CForegroundLaunch::OnDaemonTimer(*(CForegroundLaunch **)(UserSessionState + 20040));
 }

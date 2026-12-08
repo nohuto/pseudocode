@@ -49,7 +49,7 @@ LABEL_8:
   if ( *v5 != v5 )
   {
     v6 = (unsigned __int64 *)(a1 + 224);
-    v7 = KeAbPreAcquire(a1 + 224, 0LL, 0LL);
+    v7 = KeAbPreAcquire(a1 + 224, 0LL);
     v8 = v7;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
     {

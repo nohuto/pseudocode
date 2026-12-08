@@ -66,7 +66,7 @@ __int64 __fastcall SetLPITEMInfoNoRedraw(
   {
     v11 = **a1;
   }
-  if ( (unsigned int)MNIsUAHMenu(v11, (__int64)a2, a3, (__int64)a4) )
+  if ( (unsigned int)MNIsUAHMenu(v11, (__int64)a2) )
   {
     *((_DWORD *)*a2 + 26) = -1;
   }

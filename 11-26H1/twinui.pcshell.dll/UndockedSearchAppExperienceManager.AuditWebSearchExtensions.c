@@ -75,54 +75,51 @@ void UndockedSearchAppExperienceManager::AuditWebSearchExtensions(void)
   const char *v26; // r9
   int v27; // r14d
   signed int v28; // eax
-  const unsigned __int16 *v29; // rax
-  const WCHAR *v30; // rax
-  __int64 *v31; // rdx
-  int v32; // eax
-  _QWORD *v33; // r15
-  _QWORD *v34; // rbx
-  __m128i v35; // xmm1
-  const wchar_t **v36; // rax
-  __int64 v37; // rdx
-  void *v38; // rax
-  __int64 v39; // rcx
-  __int64 v40; // rax
-  const WCHAR *v41; // rbx
+  const WCHAR *v29; // rax
+  __int64 *v30; // rdx
+  int v31; // eax
+  _QWORD *v32; // r15
+  _QWORD *v33; // rbx
+  __m128i v34; // xmm1
+  const wchar_t **v35; // rax
+  void *v36; // rax
+  __int64 v37; // rcx
+  _QWORD *v38; // rax
+  const WCHAR *v39; // rbx
+  const WCHAR *v40; // rdx
+  unsigned __int32 v41; // eax
   const WCHAR *v42; // rdx
   unsigned __int32 v43; // eax
-  const WCHAR *v44; // rdx
-  unsigned __int32 v45; // eax
-  __int64 v46; // rdx
-  unsigned __int32 v47; // eax
-  const char *v48; // r9
-  unsigned int v49[2]; // [rsp+20h] [rbp-1F8h] BYREF
-  int v50; // [rsp+28h] [rbp-1F0h] BYREF
-  volatile signed __int32 *v51; // [rsp+30h] [rbp-1E8h] BYREF
-  __int64 *v52; // [rsp+38h] [rbp-1E0h] BYREF
-  HKEY v53; // [rsp+40h] [rbp-1D8h] BYREF
-  HKEY v54; // [rsp+48h] [rbp-1D0h] BYREF
+  unsigned __int32 v44; // eax
+  const char *v45; // r9
+  unsigned int v46[2]; // [rsp+20h] [rbp-1F8h] BYREF
+  int v47; // [rsp+28h] [rbp-1F0h] BYREF
+  volatile signed __int32 *v48; // [rsp+30h] [rbp-1E8h] BYREF
+  __int64 *v49; // [rsp+38h] [rbp-1E0h] BYREF
+  HKEY v50; // [rsp+40h] [rbp-1D8h] BYREF
+  HKEY v51; // [rsp+48h] [rbp-1D0h] BYREF
   HKEY hKey; // [rsp+50h] [rbp-1C8h] BYREF
-  __int64 v56; // [rsp+58h] [rbp-1C0h] BYREF
-  void *v57[2]; // [rsp+60h] [rbp-1B8h] BYREF
-  __int64 *v58; // [rsp+70h] [rbp-1A8h] BYREF
-  int v59; // [rsp+78h] [rbp-1A0h]
-  _BYTE v60[16]; // [rsp+80h] [rbp-198h] BYREF
-  __int64 v61; // [rsp+90h] [rbp-188h] BYREF
-  __int128 v62; // [rsp+98h] [rbp-180h]
-  __int64 v63; // [rsp+A8h] [rbp-170h] BYREF
-  __int64 v64; // [rsp+B0h] [rbp-168h] BYREF
-  _BYTE v65[64]; // [rsp+C0h] [rbp-158h] BYREF
-  int v66[4]; // [rsp+100h] [rbp-118h] BYREF
-  __int64 v67; // [rsp+110h] [rbp-108h]
-  __int64 v68; // [rsp+118h] [rbp-100h]
-  __int64 v69; // [rsp+120h] [rbp-F8h]
-  __int64 v70; // [rsp+128h] [rbp-F0h]
-  int v71; // [rsp+130h] [rbp-E8h]
-  int v72; // [rsp+134h] [rbp-E4h]
-  __int64 v73; // [rsp+138h] [rbp-E0h]
-  wchar_t v74[32]; // [rsp+140h] [rbp-D8h] BYREF
-  _BYTE v75[64]; // [rsp+180h] [rbp-98h] BYREF
-  _BYTE v76[64]; // [rsp+1C0h] [rbp-58h] BYREF
+  __int64 v53; // [rsp+58h] [rbp-1C0h] BYREF
+  void *v54[2]; // [rsp+60h] [rbp-1B8h] BYREF
+  __int64 *v55; // [rsp+70h] [rbp-1A8h] BYREF
+  int v56; // [rsp+78h] [rbp-1A0h]
+  _BYTE v57[16]; // [rsp+80h] [rbp-198h] BYREF
+  __int64 v58; // [rsp+90h] [rbp-188h] BYREF
+  __int128 v59; // [rsp+98h] [rbp-180h]
+  __int64 v60; // [rsp+A8h] [rbp-170h] BYREF
+  __int64 v61; // [rsp+B0h] [rbp-168h] BYREF
+  _BYTE v62[64]; // [rsp+C0h] [rbp-158h] BYREF
+  int v63[4]; // [rsp+100h] [rbp-118h] BYREF
+  __int64 v64; // [rsp+110h] [rbp-108h]
+  __int64 v65; // [rsp+118h] [rbp-100h]
+  __int64 v66; // [rsp+120h] [rbp-F8h]
+  __int64 v67; // [rsp+128h] [rbp-F0h]
+  int v68; // [rsp+130h] [rbp-E8h]
+  int v69; // [rsp+134h] [rbp-E4h]
+  __int64 v70; // [rsp+138h] [rbp-E0h]
+  wchar_t v71[32]; // [rsp+140h] [rbp-D8h] BYREF
+  _BYTE v72[64]; // [rsp+180h] [rbp-98h] BYREF
+  _BYTE v73[64]; // [rsp+1C0h] [rbp-58h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+218h] [rbp+0h]
 
   try
@@ -137,227 +134,223 @@ void UndockedSearchAppExperienceManager::AuditWebSearchExtensions(void)
           5588LL,
           (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
           (const char *)(unsigned int)KeyAndSetSecurityDescriptorRecursively,
-          v49[0]);
+          v46[0]);
       }
     }
-    winrt::WindowsUdk::UI::Shell::WebSearchProvider::FindAll(&v56);
+    winrt::WindowsUdk::UI::Shell::WebSearchProvider::FindAll(&v53);
     wil::reg::open_unique_key(
       &hKey,
       v2,
       L"Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings\\WebSearchProviders");
     wil::reg::open_unique_key(
-      &v54,
+      &v51,
       v3,
       L"Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings\\WebSearchProviders\\InstalledDates");
     v4 = 0LL;
-    v53 = 0LL;
+    v50 = 0LL;
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_54865932>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_54865932>::GetImpl'::`2'::impl) )
     {
       v6 = wil::reg::open_unique_key(
-             (HKEY *)v49,
+             (HKEY *)v46,
              v5,
              L"Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings\\WebSearchProviders\\Index");
-      if ( &v53 != v6 )
+      if ( &v50 != v6 )
       {
         wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::reset(
-          &v53,
+          &v50,
           *v6);
         *v6 = 0LL;
-        v4 = v53;
+        v4 = v50;
       }
-      wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>((HKEY *)v49);
+      wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>((HKEY *)v46);
     }
-    std::set<std::wstring>::set<std::wstring>(v57);
-    *(_QWORD *)v49 = v66;
-    v69 = 0LL;
-    v72 = 0;
-    *(_OWORD *)v66 = 0LL;
+    std::set<std::wstring>::set<std::wstring>(v54);
+    *(_QWORD *)v46 = v63;
+    v66 = 0LL;
+    v69 = 0;
+    *(_OWORD *)v63 = 0LL;
+    v64 = 0LL;
+    v65 = 7LL;
+    LOWORD(v63[0]) = 0;
     v67 = 0LL;
-    v68 = 7LL;
-    LOWORD(v66[0]) = 0;
+    v68 = -1;
     v70 = 0LL;
-    v71 = -1;
-    v73 = 0LL;
     v9 = wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::iterator_t<wil::reg::value_iterator_data<std::wstring>>(
-           (__int64)v65,
+           (__int64)v62,
            (__int64)hKey,
            v7,
            v8);
-    wil::make_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>((__int64)v75, v9, (__int64)v66);
-    wil::reg::value_iterator_data<std::wstring>::value_iterator_data<std::wstring>((__int64)v74, (__int64)v75);
-    wil::reg::value_iterator_data<std::wstring>::value_iterator_data<std::wstring>((__int64)v66, (__int64)v76);
-    while ( wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator!=((__int64)v74, (__int64)v66) )
+    wil::make_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>((__int64)v72, v9, (__int64)v63);
+    wil::reg::value_iterator_data<std::wstring>::value_iterator_data<std::wstring>((__int64)v71, (__int64)v72);
+    wil::reg::value_iterator_data<std::wstring>::value_iterator_data<std::wstring>((__int64)v63, (__int64)v73);
+    while ( wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator!=((__int64)v71, (__int64)v63) )
     {
       v13 = (wchar_t *)wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator*(
-                         (__int64)v74,
+                         (__int64)v71,
                          v10,
                          v11,
                          v12);
       std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>::insert<0,0>(
-        (__int64 *)v57,
-        (__int64)v60,
+        (__int64 *)v54,
+        (__int64)v57,
         v13);
-      wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator+=(v74, v14, v15, v16);
+      wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator+=(v71, v14, v15, v16);
     }
-    std::wstring::_Tidy_deallocate((__int64)v66);
-    std::wstring::_Tidy_deallocate((__int64)v74);
-    wil::details::pointer_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>::~pointer_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>((__int64)v75);
-    *(_QWORD *)v49 = v66;
-    v69 = 0LL;
-    v72 = 0;
-    *(_OWORD *)v66 = 0LL;
+    std::wstring::_Tidy_deallocate((__int64)v63);
+    std::wstring::_Tidy_deallocate((__int64)v71);
+    wil::details::pointer_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>::~pointer_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>((__int64)v72);
+    *(_QWORD *)v46 = v63;
+    v66 = 0LL;
+    v69 = 0;
+    *(_OWORD *)v63 = 0LL;
+    v64 = 0LL;
+    v65 = 7LL;
+    LOWORD(v63[0]) = 0;
     v67 = 0LL;
-    v68 = 7LL;
-    LOWORD(v66[0]) = 0;
+    v68 = -1;
     v70 = 0LL;
-    v71 = -1;
-    v73 = 0LL;
     v19 = wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::iterator_t<wil::reg::value_iterator_data<std::wstring>>(
-            (__int64)v65,
-            (__int64)v54,
+            (__int64)v62,
+            (__int64)v51,
             v17,
             v18);
-    wil::make_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>((__int64)v75, v19, (__int64)v66);
-    wil::reg::value_iterator_data<std::wstring>::value_iterator_data<std::wstring>((__int64)v74, (__int64)v75);
-    wil::reg::value_iterator_data<std::wstring>::value_iterator_data<std::wstring>((__int64)v66, (__int64)v76);
-    while ( wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator!=((__int64)v74, (__int64)v66) )
+    wil::make_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>((__int64)v72, v19, (__int64)v63);
+    wil::reg::value_iterator_data<std::wstring>::value_iterator_data<std::wstring>((__int64)v71, (__int64)v72);
+    wil::reg::value_iterator_data<std::wstring>::value_iterator_data<std::wstring>((__int64)v63, (__int64)v73);
+    while ( wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator!=((__int64)v71, (__int64)v63) )
     {
       v23 = (wchar_t *)wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator*(
-                         (__int64)v74,
+                         (__int64)v71,
                          v20,
                          v21,
                          v22);
       std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>::insert<0,0>(
-        (__int64 *)v57,
-        (__int64)v60,
+        (__int64 *)v54,
+        (__int64)v57,
         v23);
-      wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator+=(v74, v24, v25, v26);
+      wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>::operator+=(v71, v24, v25, v26);
     }
-    std::wstring::_Tidy_deallocate((__int64)v66);
-    std::wstring::_Tidy_deallocate((__int64)v74);
-    wil::details::pointer_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>::~pointer_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>((__int64)v75);
-    v58 = &v56;
+    std::wstring::_Tidy_deallocate((__int64)v63);
+    std::wstring::_Tidy_deallocate((__int64)v71);
+    wil::details::pointer_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>::~pointer_range<wil::reg::iterator_t<wil::reg::value_iterator_data<std::wstring>>>((__int64)v72);
+    v55 = &v53;
     v27 = 0;
-    v59 = 0;
-    v50 = 0;
-    LODWORD(v61) = 0;
-    v62 = 0LL;
-    v28 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v56 + 56LL))(v56, &v50);
-    winrt::check_hresult((signed int *)&v51, v28, (unsigned int *)&v61);
-    while ( v27 != v50 )
+    v56 = 0;
+    v47 = 0;
+    LODWORD(v58) = 0;
+    v59 = 0LL;
+    v28 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v53 + 56LL))(v53, &v47);
+    winrt::check_hresult((signed int *)&v48, v28, (unsigned int *)&v58);
+    while ( v27 != v47 )
     {
       winrt::impl::fast_iterator<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::StateRepository::AppExtension>>::operator*(
-        (__int64)&v58,
-        (winrt *)&v52);
+        (__int64)&v55,
+        (winrt *)&v49);
       winrt::impl::consume_Windows_Foundation_Collections_IVector<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::UI::WindowId>,winrt::Windows::UI::WindowId>::GetView(
-        &v52,
-        &v51);
-      v29 = winrt::hstring::c_str((winrt::hstring *)&v51);
-      wil::reg::try_get_value<unsigned __int64>((__int64)v60, (__int64)v54, 0LL, (__int64)v29, *(__int64 *)v49);
-      if ( !v60[8] )
+        &v49,
+        &v48);
+      winrt::hstring::c_str((winrt::hstring *)&v48);
+      wil::reg::try_get_value<unsigned __int64>((__int64)v57, (__int64)v51);
+      if ( !v57[8] )
       {
         winrt::impl::consume_WindowsUdk_UI_Shell_IWebSearchProvider<winrt::WindowsUdk::UI::Shell::IWebSearchProvider>::InstalledDate(
-          (__int64 *)&v52,
-          &v63);
-        v30 = winrt::hstring::c_str((winrt::hstring *)&v51);
-        v32 = SearchSettings::SearchSettingsHelper::SetWebSearchProviderInstalledDate(v30, *v31);
-        if ( v32 < 0 )
+          (__int64 *)&v49,
+          &v60);
+        v29 = winrt::hstring::c_str((winrt::hstring *)&v48);
+        v31 = SearchSettings::SearchSettingsHelper::SetWebSearchProviderInstalledDate(v29, *v30);
+        if ( v31 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
             retaddr,
             5624LL,
             (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
-            (const char *)(unsigned int)v32);
+            (const char *)(unsigned int)v31);
         }
       }
-      v33 = v57[0];
-      v34 = *(_QWORD **)v57[0];
-      for ( *(_QWORD *)v49 = *(_QWORD *)v57[0]; v34 != v33; v34 = *(_QWORD **)v49 )
+      v32 = v54[0];
+      v33 = *(_QWORD **)v54[0];
+      for ( *(_QWORD *)v46 = *(_QWORD *)v54[0]; v33 != v32; v33 = *(_QWORD **)v46 )
       {
-        v35 = *(__m128i *)winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)&v51, &v64);
-        v36 = (const wchar_t **)std::wstring::operator std::basic_string_view<unsigned short>(v34 + 4, &v61);
+        v34 = *(__m128i *)winrt::hstring::operator std::basic_string_view<unsigned short>((__int64 *)&v48, &v61);
+        v35 = (const wchar_t **)std::wstring::operator std::basic_string_view<unsigned short>(v33 + 4, &v58);
         if ( std::_Traits_equal<std::char_traits<unsigned short>>(
-               *v36,
-               (size_t)v36[1],
-               (const wchar_t *)v35.m128i_i64[0],
-               _mm_srli_si128(v35, 8).m128i_i64[0]) )
+               *v35,
+               (size_t)v35[1],
+               (const wchar_t *)v34.m128i_i64[0],
+               _mm_srli_si128(v34, 8).m128i_i64[0]) )
         {
           break;
         }
-        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(
-          v49,
-          v37);
+        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(v46);
       }
-      if ( v34 != v57[0] )
+      if ( v33 != v54[0] )
       {
-        v38 = (void *)std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstring const,winrt::hstring>>>::_Extract(
-                        v57,
-                        (__int64)v34);
-        std::_Tree_node<std::wstring,void *>::_Freenode<std::allocator<std::_Tree_node<std::wstring,void *>>>(v39, v38);
+        v36 = (void *)std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstring const,winrt::hstring>>>::_Extract(
+                        v54,
+                        (__int64)v33);
+        std::_Tree_node<std::wstring,void *>::_Freenode<std::allocator<std::_Tree_node<std::wstring,void *>>>(v37, v36);
       }
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v51);
-      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v52);
-      v59 = ++v27;
+      winrt::handle_type<winrt::impl::hstring_traits>::close(&v48);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v49);
+      v56 = ++v27;
     }
-    v40 = *(_QWORD *)v57[0];
-    *(_QWORD *)v49 = *(_QWORD *)v57[0];
-    while ( !*(_BYTE *)(v40 + 25) )
+    v38 = *(_QWORD **)v54[0];
+    *(_QWORD *)v46 = *(_QWORD *)v54[0];
+    while ( !*((_BYTE *)v38 + 25) )
     {
-      v41 = (const WCHAR *)(v40 + 32);
-      v42 = (const WCHAR *)(v40 + 32);
-      if ( *(_QWORD *)(v40 + 56) > 7uLL )
+      v39 = (const WCHAR *)(v38 + 4);
+      v40 = (const WCHAR *)(v38 + 4);
+      if ( v38[7] > 7uLL )
       {
-        v42 = *(const WCHAR **)v41;
+        v40 = *(const WCHAR **)v39;
       }
-      v43 = RegDeleteValueW(hKey, v42);
-      if ( v43 )
+      v41 = RegDeleteValueW(hKey, v40);
+      if ( v41 )
       {
         wil::details::in1diag3::_Log_Win32(
           retaddr,
           5637LL,
           (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
-          (const char *)v43);
+          (const char *)v41);
       }
-      v44 = v41;
-      if ( *((_QWORD *)v41 + 3) > 7uLL )
+      v42 = v39;
+      if ( *((_QWORD *)v39 + 3) > 7uLL )
       {
-        v44 = *(const WCHAR **)v41;
+        v42 = *(const WCHAR **)v39;
       }
-      v45 = RegDeleteValueW(v54, v44);
-      if ( v45 )
+      v43 = RegDeleteValueW(v51, v42);
+      if ( v43 )
       {
         wil::details::in1diag3::_Log_Win32(
           retaddr,
           5638LL,
           (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
-          (const char *)v45);
+          (const char *)v43);
       }
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_54865932>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_54865932>::GetImpl'::`2'::impl) )
       {
-        if ( *((_QWORD *)v41 + 3) > 7uLL )
+        if ( *((_QWORD *)v39 + 3) > 7uLL )
         {
-          v41 = *(const WCHAR **)v41;
+          v39 = *(const WCHAR **)v39;
         }
-        v47 = RegDeleteValueW(v4, v41);
-        if ( v47 )
+        v44 = RegDeleteValueW(v4, v39);
+        if ( v44 )
         {
           wil::details::in1diag3::_Log_Win32(
             retaddr,
             5641LL,
             (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
-            (const char *)v47);
+            (const char *)v44);
         }
       }
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(
-        v49,
-        v46);
-      v40 = *(_QWORD *)v49;
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(v46);
+      v38 = *(_QWORD **)v46;
     }
-    std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>::~_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>(v57);
-    wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v53);
-    wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v54);
+    std::_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>::~_Tree<std::_Tset_traits<std::wstring,std::less<std::wstring>,std::allocator<std::wstring>,0>>(v54);
+    wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v50);
+    wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v51);
     wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v56);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v53);
   }
   catch ( ... )
   {
@@ -365,6 +358,6 @@ void UndockedSearchAppExperienceManager::AuditWebSearchExtensions(void)
       retaddr,
       (void *)0x160D,
       (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
-      v48);
+      v45);
   }
 }

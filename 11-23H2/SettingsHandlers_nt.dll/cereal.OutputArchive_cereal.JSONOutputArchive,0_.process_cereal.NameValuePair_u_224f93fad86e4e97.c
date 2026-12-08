@@ -27,9 +27,8 @@ char __fastcall cereal::OutputArchive<cereal::JSONOutputArchive,0>::process<cere
   __int64 v14; // rbx
   __int64 v15; // rbx
   __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // rbx
-  __int64 v19; // rcx
+  __int64 v17; // rbx
+  __int64 v18; // rcx
 
   v9 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 32) + 32LL) + 32LL);
   v10 = *(_QWORD *)(v9 + 32);
@@ -53,13 +52,12 @@ char __fastcall cereal::OutputArchive<cereal::JSONOutputArchive,0>::process<cere
   *(_QWORD *)(v16 + 408) = *(_QWORD *)a4;
   cereal::OutputArchive<cereal::JSONOutputArchive,0>::process<unsigned int &>(
     *(_QWORD *)(v16 + 32),
-    *(_DWORD **)(a4 + 8),
-    v17);
-  v18 = *(_QWORD *)(v15 + 32);
-  v19 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v18 + 32) + 32LL) + 32LL);
-  *(_QWORD *)(v19 + 408) = *(_QWORD *)a5;
-  cereal::OutputArchive<cereal::JSONOutputArchive,0>::operator()<std::wstring &>(v19, *(_QWORD **)(a5 + 8));
+    *(_DWORD **)(a4 + 8));
+  v17 = *(_QWORD *)(v15 + 32);
+  v18 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v17 + 32) + 32LL) + 32LL);
+  *(_QWORD *)(v18 + 408) = *(_QWORD *)a5;
+  cereal::OutputArchive<cereal::JSONOutputArchive,0>::operator()<std::wstring &>(v18, *(_QWORD **)(a5 + 8));
   return cereal::OutputArchive<cereal::JSONOutputArchive,0>::process<cereal::NameValuePair<std::string &>>(
-           *(_QWORD *)(v18 + 32),
+           *(_QWORD *)(v17 + 32),
            a6);
 }

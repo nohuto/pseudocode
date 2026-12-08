@@ -235,7 +235,7 @@ LABEL_16:
     v32 = *((_BYTE *)a1 + 8);
     v33 = KeGetCurrentThread();
     --v33->KernelApcDisable;
-    v34 = (char *)KeAbPreAcquire((__int64)&v30->SystemCallNumber, 0LL, 0LL);
+    v34 = (char *)KeAbPreAcquire((__int64)&v30->SystemCallNumber, 0LL);
     LOBYTE(Object) = 0;
     if ( _InterlockedExchange((volatile __int32 *)&v30->116, 1) )
     {

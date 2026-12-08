@@ -9,32 +9,31 @@
 
 __int64 __fastcall winrt::impl::implements_delegate_winrt::Windows::System::Threading::TimerElapsedHandler__lambda_663ef704f9ce02801a8eb52a4a423678___::QueryInterface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  _QWORD *v4; // r8
-  __int64 v5; // r9
+  _QWORD *v2; // rcx
+  _QWORD *v3; // r8
+  __int64 v4; // r9
+  _QWORD *v5; // rcx
   _QWORD *v6; // rcx
-  _QWORD *v7; // rcx
-  _QWORD *v8; // r8
-  __int64 v9; // r9
+  _QWORD *v7; // r8
+  __int64 v8; // r9
 
-  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::Windows::System::Threading::TimerElapsedHandler>, a3, a1)
-    || winrt::operator==(v3, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>)
-    || winrt::operator==(v6, &winrt::impl::guid_v<winrt::impl::IAgileObject>) )
+  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::Windows::System::Threading::TimerElapsedHandler>)
+    || winrt::operator==(v2, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>)
+    || winrt::operator==(v5, &winrt::impl::guid_v<winrt::impl::IAgileObject>) )
   {
-    *v4 = v5;
-    _InterlockedExchangeAdd((volatile signed __int32 *)(v5 + 32), 1u);
+    *v3 = v4;
+    _InterlockedExchangeAdd((volatile signed __int32 *)(v4 + 32), 1u);
     return 0LL;
   }
-  else if ( winrt::operator==(v7, &winrt::impl::guid_v<winrt::impl::IMarshal>) )
+  else if ( winrt::operator==(v6, &winrt::impl::guid_v<winrt::impl::IMarshal>) )
   {
-    return winrt::impl::make_marshaler(v9, v8);
+    return winrt::impl::make_marshaler(v8, v7);
   }
   else
   {
-    *v8 = 0LL;
+    *v7 = 0LL;
     return 2147500034LL;
   }
 }

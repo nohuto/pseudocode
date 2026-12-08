@@ -20,7 +20,6 @@ __int64 __fastcall MiKernelWriteToExecutableMemory(__int64 a1, __int64 a2, struc
   __int64 v10; // rbp
   HANDLE v11; // rcx
   unsigned int v12; // ebx
-  __int64 v13; // rdx
 
   ActiveProcessors = a3[2].ActiveProcessors;
   v7 = a1 + 56;
@@ -30,7 +29,7 @@ __int64 __fastcall MiKernelWriteToExecutableMemory(__int64 a1, __int64 a2, struc
   if ( NtWaitLowEventPair(v11) >= 0 )
   {
     MiRelockFaultState(v7, v10);
-    if ( v9 == ActiveProcessors[5].StaticBitmap[8] && ((*(_BYTE *)(a1 + 69) & 1) == 0 || MmIsAddressValidEx(v8, v13)) )
+    if ( v9 == ActiveProcessors[5].StaticBitmap[8] && ((*(_BYTE *)(a1 + 69) & 1) == 0 || MmIsAddressValidEx(v8)) )
     {
       return ((a2 ^ MI_READ_PTE_LOCK_FREE(v8)) & 0xFFFFFFFFFFFFFFDFuLL) != 0 ? 0xC0000434 : 0;
     }

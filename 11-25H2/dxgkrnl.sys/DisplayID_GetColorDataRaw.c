@@ -22,7 +22,7 @@ __int64 __fastcall DisplayID_GetColorDataRaw(
       return 3223126019LL;
     }
     v9 = 0LL;
-    if ( (int)DisplayID_GetBlock((__int64)a1, (unsigned __int8 *)0x21, &v9) < 0 )
+    if ( (int)DisplayID_GetBlock((__int64 *)a1, 33, &v9) < 0 )
     {
       return 3221226021LL;
     }

@@ -245,7 +245,7 @@ LABEL_32:
     *v16 = v22;
     if ( v24 )
     {
-      MiWritePteShadow((__int64)v16, v22);
+      MiWritePteShadow((__int64)v16);
       v12 = 0LL;
     }
     v45 += v13;

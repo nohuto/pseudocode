@@ -6,21 +6,21 @@
  *     IpmiHwContextInitialized
  */
 
-__int64 __fastcall WheaQuerySystemInformation(__int64 a1, __int64 a2, __int64 a3)
+__int64 WheaQuerySystemInformation()
 {
-  signed __int8 v3; // al
-  _OWORD *v4; // r9
-  unsigned int v5; // r10d
-  unsigned int v6; // r8d
+  signed __int8 v0; // al
+  _OWORD *v1; // r9
+  unsigned int v2; // r10d
+  unsigned int v3; // r8d
 
-  v3 = IpmiHwContextInitialized((__int64)&WheaIpmiContext, a2, a3, a1);
-  v6 = 0;
-  if ( v3 )
+  v0 = IpmiHwContextInitialized((__int64)&WheaIpmiContext);
+  v3 = 0;
+  if ( v0 )
   {
-    if ( v5 >= 0x20 )
+    if ( v2 >= 0x20 )
     {
-      *v4 = WheaIpmiContext;
-      v4[1] = *(_OWORD *)&stru_140EFA2D0.LowPart;
+      *v1 = WheaIpmiContext;
+      v1[1] = *(_OWORD *)&stru_140EFA2D0.LowPart;
     }
     else
     {
@@ -31,5 +31,5 @@ __int64 __fastcall WheaQuerySystemInformation(__int64 a1, __int64 a2, __int64 a3
   {
     return (unsigned int)-1073741823;
   }
-  return v6;
+  return v3;
 }

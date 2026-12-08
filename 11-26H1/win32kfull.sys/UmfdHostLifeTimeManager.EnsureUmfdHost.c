@@ -41,13 +41,15 @@ char __fastcall UmfdHostLifeTimeManager::EnsureUmfdHost(__int64 a1, __int64 a2)
   __int64 v20; // rbx
   bool v21; // zf
   __int64 v22; // rbx
-  __int64 v24; // rbx
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v26; // rbx
   LONG StateEvent; // esi
-  __int64 v26; // rdx
-  __int64 v27; // rcx
   __int64 v28; // rdx
   __int64 v29; // rcx
-  __int64 v30; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v30; // rdx
+  __int64 v31; // rcx
+  __int64 v32; // [rsp+40h] [rbp+8h] BYREF
 
   v4 = *(_QWORD *)(W32GetSessionState(a1, a2) + 96);
   if ( *(_BYTE *)(v4 + 24277) )
@@ -78,18 +80,18 @@ char __fastcall UmfdHostLifeTimeManager::EnsureUmfdHost(__int64 a1, __int64 a2)
       || (v18 = *(_QWORD *)(W32GetSessionState(v18, v16) + 96), !*(_BYTE *)(v18 + 24274))
       || !KeReadStateEvent(*(PRKEVENT *)(v17 + 24216)) )
     {
-      v24 = *(_QWORD *)(W32GetSessionState(v18, v16) + 96);
-      StateEvent = KeReadStateEvent(*(PRKEVENT *)(v24 + 24216));
-      if ( !UmfdHostLifeTimeManager::IsCurrentProcessUmfdHost(v27, v26)
+      v26 = *(_QWORD *)(W32GetSessionState(v18, v16) + 96);
+      StateEvent = KeReadStateEvent(*(PRKEVENT *)(v26 + 24216));
+      if ( !UmfdHostLifeTimeManager::IsCurrentProcessUmfdHost(v29, v28)
         && !UmfdHostLifeTimeManager::IsCurrentThreadAddInitialFontsThread(v18, v16) )
       {
         if ( !StateEvent && (unsigned int)UserIsUserCritSecIn()
-          || KeWaitForSingleObject(*(PVOID *)(v24 + 24208), Executive, 0, 0, 0LL) < 0
-          || !*(_BYTE *)(*(_QWORD *)(W32GetSessionState(v29, v28) + 96) + 24274LL) )
+          || KeWaitForSingleObject(*(PVOID *)(v26 + 24208), Executive, 0, 0, 0LL) < 0
+          || !*(_BYTE *)(*(_QWORD *)(W32GetSessionState(v31, v30) + 96) + 24274LL) )
         {
           return 0;
         }
-        KeWaitForSingleObject(*(PVOID *)(v24 + 24216), Executive, 0, 0, 0LL);
+        KeWaitForSingleObject(*(PVOID *)(v26 + 24216), Executive, 0, 0, 0LL);
       }
       goto LABEL_12;
     }
@@ -111,7 +113,7 @@ LABEL_12:
   v20 = *(_QWORD *)(W32GetSessionState(v18, v16) + 96);
   v21 = v20 == -24248;
   v22 = v20 + 24248;
-  v30 = v22;
+  v32 = v22;
   if ( !v21 )
   {
     GreAcquirePushLockExclusive(v22);
@@ -124,13 +126,13 @@ LABEL_12:
   GreAcquirePushLockShared(v4 + 24256);
   if ( !*(_BYTE *)(v4 + 24276) )
   {
-    if ( !*(_QWORD *)(W32GetUserSessionState() + 64672) )
+    if ( !*(_QWORD *)(W32GetUserSessionState(v24, v23) + 64672) )
     {
       goto LABEL_18;
     }
     *(_BYTE *)(v4 + 24276) = 1;
   }
-  v15 = UserPostWinLogonMessage(0x409u, 0LL);
+  v15 = UserPostWinLogonMessage(1033LL, 0LL);
 LABEL_18:
   if ( v4 != -24256 )
   {
@@ -163,6 +165,6 @@ LABEL_23:
         byte_14038073A);
     }
   }
-  Gre::PUSHLOCKEX::vUnlock((Gre::PUSHLOCKEX *)&v30, 0);
+  Gre::PUSHLOCKEX::vUnlock((Gre::PUSHLOCKEX *)&v32, 0);
   return 0;
 }

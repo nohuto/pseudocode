@@ -19,10 +19,8 @@ __int64 __fastcall NtUserSendEventMessage(__int64 a1, unsigned int a2, unsigned 
   int v12; // edi
   struct tagTHREADINFO **v13; // rsi
   __int64 v14; // rdx
-  __int64 v15; // r8
-  __int64 v16; // r9
-  int v17; // eax
-  __int64 v18; // rdx
+  int v15; // eax
+  __int64 v16; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+40h] [rbp-28h] BYREF
 
   v8 = (const struct tagTHREADINFO *)EnterCrit(0LL, 0LL);
@@ -36,16 +34,16 @@ __int64 __fastcall NtUserSendEventMessage(__int64 a1, unsigned int a2, unsigned 
     if ( (_DWORD)v10 != 669 && (_DWORD)v10 != 671 )
     {
       Win32HM_LockIntoThread<0>((__int64)v8, v9, BugCheckParameter3);
-      LOBYTE(v17) = IAMThreadAccessGranted(v8, v14, v15, v16);
-      if ( v17 )
+      LOBYTE(v15) = IAMThreadAccessGranted(v8, v14);
+      if ( v15 )
       {
-        v12 = PostEventMessageEx(v13[2], *((struct tagQ **)v13[2] + 58), 9LL, (struct tagWND *)v13, a2, a3, a4, 0LL);
+        v12 = PostEventMessageEx(v13[2], *((struct tagQ **)v13[2] + 58), 9u, (struct tagWND *)v13, a2, a3, a4, 0LL);
       }
       else
       {
         UserSetLastError(5);
       }
-      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v18);
+      Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v16);
     }
   }
   UserSessionSwitchLeaveCrit(v11, v10);

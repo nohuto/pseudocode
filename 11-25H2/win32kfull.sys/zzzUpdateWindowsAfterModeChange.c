@@ -59,26 +59,23 @@ void __fastcall zzzUpdateWindowsAfterModeChange(__int64 a1, __int64 a2)
   struct tagWND *v29; // rax
   BOOL v30; // ebp
   __int64 RedirectionBitmap; // rax
-  unsigned int v32; // eax
-  __int64 v33; // rdx
-  __int64 v34; // r8
-  int v35; // eax
-  int v36; // r9d
-  HSURF v37; // r14
-  int v38; // r13d
-  int v39; // esi
-  int v40; // ecx
-  __int64 v41; // rax
-  __int16 BitmapDpiScaleValue; // ax
-  _BYTE v43[8]; // [rsp+30h] [rbp-58h] BYREF
-  __int64 v44; // [rsp+38h] [rbp-50h]
-  int v45; // [rsp+90h] [rbp+8h]
-  int v46; // [rsp+98h] [rbp+10h]
-  __int64 *v47; // [rsp+A0h] [rbp+18h]
-  HSURF v48; // [rsp+A8h] [rbp+20h] BYREF
+  int v32; // eax
+  int v33; // r9d
+  HSURF v34; // r14
+  int v35; // r13d
+  int v36; // esi
+  int v37; // ecx
+  __int64 v38; // rax
+  __int16 v39; // bx
+  _BYTE v40[8]; // [rsp+30h] [rbp-58h] BYREF
+  __int64 v41; // [rsp+38h] [rbp-50h]
+  int v42; // [rsp+90h] [rbp+8h]
+  int v43; // [rsp+98h] [rbp+10h]
+  __int64 *v44; // [rsp+A0h] [rbp+18h]
+  HSURF v45; // [rsp+A8h] [rbp+20h] BYREF
 
-  v46 = a2;
-  v45 = a1;
+  v43 = a2;
+  v42 = a1;
   v2 = a2;
   v3 = a1;
   UserSessionState = W32GetUserSessionState(a1, a2);
@@ -92,12 +89,12 @@ void __fastcall zzzUpdateWindowsAfterModeChange(__int64 a1, __int64 a2)
   v20 = *(_QWORD *)(v10 + 21072);
   for ( i = *(__int64 **)(v17 + 21016); ; i += 5 )
   {
-    v47 = i;
+    v44 = i;
     if ( v20 > v14 )
     {
       break;
     }
-    v48 = 0LL;
+    v45 = 0LL;
     if ( *(_BYTE *)(v20 + 24) == 1 )
     {
       v22 = *i;
@@ -124,10 +121,10 @@ void __fastcall zzzUpdateWindowsAfterModeChange(__int64 a1, __int64 a2)
             FreeListFree(v27);
           }
           FreeHwndList(v25, v26);
-          v2 = v46;
+          v2 = v43;
         }
-        v3 = v45;
-        i = v47;
+        v3 = v42;
+        i = v44;
       }
       v19 = *(_QWORD *)(v22 + 40);
       if ( (*(_BYTE *)(v19 + 27) & 0x20) != 0 && (*(_BYTE *)(v19 + 26) & 0x20) == 0 )
@@ -135,7 +132,7 @@ void __fastcall zzzUpdateWindowsAfterModeChange(__int64 a1, __int64 a2)
         if ( !v3 && !(unsigned int)IsWindowDesktopComposed(v22) )
         {
 LABEL_25:
-          i = v47;
+          i = v44;
           goto LABEL_4;
         }
         *(_DWORD *)(v22 + 380) &= ~0x20000u;
@@ -145,40 +142,41 @@ LABEL_25:
         {
           v2 = 1;
         }
-        v46 = v2;
-        v32 = RecreateRedirectionBitmap((struct tagWND *)v22, 0, 0, v2, 0, (Gre::Base **)&v48);
-        LOBYTE(v35) = IsDesktopWindow(v22, v33, v34, v32);
-        v37 = v48;
-        v38 = v35;
-        v39 = v30;
-        if ( v48 )
+        v43 = v2;
+        RecreateRedirectionBitmap((struct tagWND *)v22, 0, 0, v2, 0, (Gre::Base **)&v45);
+        LOBYTE(v32) = IsDesktopWindow(v22);
+        v34 = v45;
+        v35 = v32;
+        v36 = v30;
+        if ( v45 )
         {
-          if ( v35
-            || v36 >= 0
+          if ( v32
+            || v33 >= 0
             || (*(_DWORD *)(*(_QWORD *)(v22 + 40) + 232LL) & 2) == 0
-            || !(unsigned int)RestoreOldRedirectionBitmap((void **)v22, (Gre::Base *)v48) )
+            || !(unsigned int)RestoreOldRedirectionBitmap((void **)v22, (Gre::Base *)v45) )
           {
-            v39 = v30;
+            v36 = v30;
             if ( PtiCurrent() )
             {
               if ( *((_QWORD *)PtiCurrent() + 62) )
               {
                 if ( (*(_DWORD *)(**(_QWORD **)(*((_QWORD *)PtiCurrent() + 62) + 8LL) + 64LL) & 1) != 0 )
                 {
-                  v40 = *(_DWORD *)(*(_QWORD *)(v22 + 40) + 288LL);
-                  if ( (v40 & 0xF) == 0 && (v40 & 0x40000000) != 0 )
+                  v37 = *(_DWORD *)(*(_QWORD *)(v22 + 40) + 288LL);
+                  if ( (v37 & 0xF) == 0 && (v37 & 0x40000000) != 0 )
                   {
-                    BitmapDpiScaleValue = GreGetBitmapDpiScaleValue((__int64)v37);
-                    v39 = v30 | (96 * BitmapDpiScaleValue != (unsigned __int16)GreGetScaledLogPixels(*(unsigned __int16 *)(*(_QWORD *)(v22 + 40) + 284LL)));
+                    v39 = 96 * GreGetBitmapDpiScaleValue((__int64)v34);
+                    v36 = v30 | (v39 != (__int16)GreGetScaledLogPixels(*(unsigned __int16 *)(*(_QWORD *)(v22 + 40)
+                                                                                           + 284LL)));
                   }
                 }
               }
             }
-            DeleteOrSetRedirectionBitmap(v22, (__int64)v37, 1);
+            DeleteOrSetRedirectionBitmap(v22, (__int64)v34, 1);
             goto LABEL_23;
           }
 LABEL_24:
-          if ( !v39 )
+          if ( !v36 )
           {
             goto LABEL_25;
           }
@@ -186,34 +184,34 @@ LABEL_24:
         else
         {
 LABEL_23:
-          if ( !v38 )
+          if ( !v35 )
           {
             goto LABEL_24;
           }
         }
-        v44 = 0LL;
-        v43[0] = 0;
-        AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v43);
+        v41 = 0LL;
+        v40[0] = 0;
+        AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v40);
         zzzLockDisplayAreaAndInvalidateDCCache((struct tagWND *)v22, 0LL, 0LL);
-        if ( v39 )
+        if ( v36 )
         {
           xxxInternalInvalidate((struct tagWND *)v22, (HRGN)1, 0x401u);
         }
-        i = v47;
-        if ( v43[0] )
+        i = v44;
+        if ( v40[0] )
         {
-          v43[0] = 0;
-          --*(_DWORD *)(v44 + 28);
-          v44 = 0LL;
+          v40[0] = 0;
+          --*(_DWORD *)(v41 + 28);
+          v41 = 0LL;
         }
       }
     }
 LABEL_4:
-    v3 = v45;
+    v3 = v42;
     v20 += 32LL;
-    v2 = v46;
+    v2 = v43;
   }
-  v41 = W32GetUserSessionState(v19, v18);
-  GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v41 + 44480) + 48LL));
+  v38 = W32GetUserSessionState(v19, v18);
+  GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v38 + 44480) + 48LL));
   zzzEndDeferWinEventNotify();
 }

@@ -35,7 +35,7 @@ __int64 __fastcall CResourceProxy::Create<CCursorVisualProxy>(struct IDwmChannel
     v14 = v8;
     if ( v8 )
     {
-      v8 = CCursorVisualProxy::CCursorVisualProxy(v8, a1, v12);
+      v8 = CCursorVisualProxy::CCursorVisualProxy(v8, a1);
     }
     v13 = v8;
     if ( v8 )

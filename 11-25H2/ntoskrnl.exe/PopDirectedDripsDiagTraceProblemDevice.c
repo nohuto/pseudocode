@@ -33,7 +33,7 @@ __int64 __fastcall PopDirectedDripsDiagTraceProblemDevice(__int64 a1, __int64 a2
 
   v10 = a1;
   v9 = a3;
-  v4 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&PopDirectedDripsDiagLock, 0LL);
   v5 = _interlockedbittestandset64((volatile signed __int32 *)&PopDirectedDripsDiagLock, 0LL);
   v6 = v4;
   if ( v5 )

@@ -9,40 +9,34 @@
  *     EtwTraceKernelEvent
  */
 
-__int64 __fastcall EtwTraceJobAssignProcess(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall EtwTraceJobAssignProcess(__int64 a1)
 {
-  __int64 v3; // r9
-  __int64 v4; // rdx
-  int v5; // r8d
-  int v6; // r9d
-  __int128 v8; // [rsp+30h] [rbp-40h] BYREF
-  __int64 v9; // [rsp+40h] [rbp-30h]
-  int v10; // [rsp+48h] [rbp-28h]
-  __int128 *v11; // [rsp+50h] [rbp-20h] BYREF
-  int v12; // [rsp+58h] [rbp-18h]
-  int v13; // [rsp+5Ch] [rbp-14h]
+  __int64 v1; // rdx
+  int v2; // r8d
+  int v3; // r9d
+  __int128 v5; // [rsp+30h] [rbp-40h] BYREF
+  __int64 v6; // [rsp+40h] [rbp-30h]
+  int v7; // [rsp+48h] [rbp-28h]
+  __int128 *v8; // [rsp+50h] [rbp-20h] BYREF
+  int v9; // [rsp+58h] [rbp-18h]
+  int v10; // [rsp+5Ch] [rbp-14h]
 
-  v3 = 0LL;
-  v9 = 0LL;
-  v10 = 0;
-  v8 = 0LL;
-  if ( a2 )
+  v6 = 0LL;
+  v7 = 0;
+  v5 = 0LL;
+  EtwpCopyJobGuidSafe(&v5, a1);
+  if ( v1 )
   {
-    v3 = *(unsigned int *)(a2 + 1088);
-  }
-  EtwpCopyJobGuidSafe(&v8, a1, a3, v3);
-  if ( v4 )
-  {
-    LODWORD(v9) = *(_DWORD *)(v4 + 1452);
+    LODWORD(v6) = *(_DWORD *)(v1 + 1452);
   }
   else
   {
-    LODWORD(v9) = 0;
+    LODWORD(v6) = 0;
   }
-  v13 = 0;
-  HIDWORD(v9) = v6;
-  v10 = v5;
-  v11 = &v8;
-  v12 = 28;
-  return EtwTraceKernelEvent((unsigned int)&v11, 1, 0x80000, 1827, 5249284);
+  v10 = 0;
+  HIDWORD(v6) = v3;
+  v7 = v2;
+  v8 = &v5;
+  v9 = 28;
+  return EtwTraceKernelEvent((unsigned int)&v8, 1, 0x80000, 1827, 5249284);
 }

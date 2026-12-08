@@ -33,7 +33,7 @@ void __fastcall MiAddExpansionNonPagedPool(__int64 a1, __int64 a2)
   v2 = a2;
   if ( a2 )
   {
-    DemandZeroPte = MiMakeDemandZeroPte(4, a1);
+    DemandZeroPte = MiMakeDemandZeroPte(4);
     v5 = 48 * v4 - 0x220000000000LL;
     v9 = 0LL;
     v6 = -1;

@@ -262,7 +262,7 @@ LABEL_33:
       RIMFixUpCompleteFrame(a1, a2, (__int64)v23, v24, 1);
       v23 += *(unsigned int *)v24;
       v9 = (unsigned int *)v24;
-      InputTraceLogging::RIM::DispatchFrame(a2, (__int64)v24, 1LL);
+      InputTraceLogging::RIM::DispatchFrame(a2, (__int64)v24);
       ObfDereferenceObject(*(PVOID *)(a2 + 32));
     }
     while ( v22 != v37 );

@@ -11,7 +11,7 @@
 // Hidden C++ exception states: #wind=1
 LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostChildWindow::s_WndProc(
         HWND hWnd,
-        __int64 uMsg,
+        UINT uMsg,
         WPARAM wParam,
         LPARAM lParam,
         UINT_PTR uIdSubclass,
@@ -30,11 +30,7 @@ LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementa
     return 0LL;
   }
   dwRefData = v7;
-  winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(
-    v7,
-    uMsg,
-    wParam,
-    lParam);
+  winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteDesktopProviderInfo,winrt::Windows::Internal::Shell::RemoteDesktopProviderInfo>::AddRef(v7);
   if ( v9 == 33 && (*(_BYTE *)(v7 + 92) & 1) != 0 )
   {
     v11 = 3LL;

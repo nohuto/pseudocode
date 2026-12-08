@@ -44,7 +44,7 @@ __int64 __fastcall CmFcManagerQueryFeatureConfigurationSectionInformation(
   memset_0(v23, 0, 0x60uLL);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v8 = KeAbPreAcquire((__int64)&stru_140EF7508, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&stru_140EF7508, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&stru_140EF7508, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&stru_140EF7508, 0, v8, (__int64)&stru_140EF7508);

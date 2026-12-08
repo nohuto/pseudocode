@@ -92,40 +92,37 @@ __int64 __fastcall MiCreatePagingFile(
   char v43; // al
   bool v44; // zf
   _QWORD *PageFileSpaceBitmaps; // rax
-  __int64 v46; // r9
-  __int64 v47; // r8
-  __int64 v48; // r9
-  int v49; // eax
+  int v46; // eax
   HANDLE FileHandle; // [rsp+70h] [rbp-108h] BYREF
-  __int64 v51; // [rsp+78h] [rbp-100h]
+  __int64 v48; // [rsp+78h] [rbp-100h]
   LARGE_INTEGER AllocationSize; // [rsp+80h] [rbp-F8h] BYREF
-  struct _KTHREAD *v53; // [rsp+88h] [rbp-F0h]
+  struct _KTHREAD *v50; // [rsp+88h] [rbp-F0h]
   void *Src[2]; // [rsp+90h] [rbp-E8h] BYREF
-  ACL *v55; // [rsp+A0h] [rbp-D8h]
-  PVOID v56; // [rsp+A8h] [rbp-D0h] BYREF
+  ACL *v52; // [rsp+A0h] [rbp-D8h]
+  PVOID v53; // [rsp+A8h] [rbp-D0h] BYREF
   PVOID P; // [rsp+B0h] [rbp-C8h]
   PVOID Object[2]; // [rsp+C0h] [rbp-B8h] BYREF
   struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+D0h] [rbp-A8h] BYREF
   unsigned __int64 FileInformation; // [rsp+E0h] [rbp-98h] BYREF
-  __int64 v61; // [rsp+E8h] [rbp-90h] BYREF
-  unsigned __int64 v62; // [rsp+F0h] [rbp-88h]
-  unsigned __int64 v63; // [rsp+F8h] [rbp-80h]
-  unsigned __int64 v64; // [rsp+100h] [rbp-78h]
+  __int64 v58; // [rsp+E8h] [rbp-90h] BYREF
+  unsigned __int64 v59; // [rsp+F0h] [rbp-88h]
+  unsigned __int64 v60; // [rsp+F8h] [rbp-80h]
+  unsigned __int64 v61; // [rsp+100h] [rbp-78h]
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+108h] [rbp-70h] BYREF
   _BYTE SecurityDescriptor[32]; // [rsp+138h] [rbp-40h] BYREF
-  __int64 v67; // [rsp+158h] [rbp-20h]
-  unsigned int v68; // [rsp+1A0h] [rbp+28h]
+  __int64 v64; // [rsp+158h] [rbp-20h]
+  unsigned int v65; // [rsp+1A0h] [rbp+28h]
 
   memset(&ObjectAttributes, 0, 44);
   IoStatusBlock = 0LL;
   *(_OWORD *)Src = 0LL;
   AllocationSize.QuadPart = 0LL;
   FileInformation = 0LL;
-  v61 = 0LL;
+  v58 = 0LL;
   LODWORD(Object[0]) = 0;
   memset(SecurityDescriptor, 0, sizeof(SecurityDescriptor));
-  v67 = 0LL;
-  v55 = 0LL;
+  v64 = 0LL;
+  v52 = 0LL;
   if ( (a5 & 0x7FFFFF) != 0 || a5 < 0 && (a5 & 0x42000000) != 0 || (a5 & 0xFF7FFFFF) != 0 && (a5 & 0x800000) != 0 )
   {
     return 3221225714LL;
@@ -152,9 +149,9 @@ __int64 __fastcall MiCreatePagingFile(
   {
     return 3221225712LL;
   }
-  v62 = *a3;
-  v11 = v62;
-  if ( v62 > 0xFFFFFFFE000LL || QuadPart > (__int64)v62 )
+  v59 = *a3;
+  v11 = v59;
+  if ( v59 > 0xFFFFFFFE000LL || QuadPart > (__int64)v59 )
   {
     return 3221225713LL;
   }
@@ -192,22 +189,22 @@ __int64 __fastcall MiCreatePagingFile(
     return MiCreateSpecialPurposeMemoryPageFile(
              (volatile signed __int64 *)a6,
              (unsigned __int64)AllocationSize.QuadPart >> 12,
-             v62 >> 12,
+             v59 >> 12,
              (UNICODE_STRING *)Src);
   }
-  v51 = 0LL;
+  v48 = 0LL;
   FileHandle = 0LL;
   Acl = RtlCreateSecurityDescriptor(SecurityDescriptor, 1u);
   if ( Acl < 0 )
   {
-    v19 = v55;
+    v19 = v52;
     goto LABEL_88;
   }
   v16 = RtlLengthSid(SeAliasAdminsSid);
   v17 = RtlLengthSid(SeLocalSystemSid) + 32 + v16;
   v18 = (ACL *)MiAllocatePool(256LL, v17, 0x6C636144u);
   v19 = v18;
-  v55 = v18;
+  v52 = v18;
   if ( !v18 )
   {
     Acl = -1073741670;
@@ -288,10 +285,10 @@ LABEL_88:
                   Acl = MiCheckPageFileMapping((__int64)v21);
                   if ( Acl >= 0 )
                   {
-                    Acl = IopQueryXxxInformation(v21, 4, 8u, 0, (struct _IRP *)&v61, Object, 0);
+                    Acl = IopQueryXxxInformation(v21, 4, 8u, 0, (struct _IRP *)&v58, Object, 0);
                     if ( Acl >= 0 )
                     {
-                      if ( (v61 & 0x400000000LL) != 0 )
+                      if ( (v58 & 0x400000000LL) != 0 )
                       {
                         Acl = -1073741468;
                       }
@@ -372,16 +369,16 @@ LABEL_88:
           0x112u);
   if ( Acl >= 0 )
   {
-    v56 = 0LL;
-    Acl = ObReferenceObjectByHandle(FileHandle, 3u, (POBJECT_TYPE)IoFileObjectType, 0, &v56, 0LL);
-    v21 = (struct _FILE_OBJECT *)v56;
+    v53 = 0LL;
+    Acl = ObReferenceObjectByHandle(FileHandle, 3u, (POBJECT_TYPE)IoFileObjectType, 0, &v53, 0LL);
+    v21 = (struct _FILE_OBJECT *)v53;
     if ( Acl < 0 )
     {
       goto LABEL_88;
     }
     v29 = 0LL;
     CurrentThread = KeGetCurrentThread();
-    v53 = CurrentThread;
+    v50 = CurrentThread;
     --CurrentThread->SpecialApcDisable;
     v31 = (unsigned __int64 *)(a6 + 1080);
     v32 = (__int64 *)KeAbPreAcquire(a6 + 1080, 0LL);
@@ -396,18 +393,18 @@ LABEL_88:
     }
     v34 = *(_DWORD *)(a6 + 17048);
     v35 = 0;
-    v68 = 0;
+    v65 = 0;
     if ( v34 )
     {
       while ( 1 )
       {
         v36 = *(_QWORD *)(a6 + 8LL * v35 + 17056);
         v37 = *(_WORD *)(v36 + 204);
-        if ( (v37 & 0x840) == 0 && *(_QWORD *)(*(_QWORD *)(v36 + 56) + 40LL) == *((_QWORD *)v56 + 5) )
+        if ( (v37 & 0x840) == 0 && *(_QWORD *)(*(_QWORD *)(v36 + 56) + 40LL) == *((_QWORD *)v53 + 5) )
         {
           break;
         }
-        v68 = ++v35;
+        v65 = ++v35;
         if ( v35 >= v34 )
         {
           goto LABEL_70;
@@ -426,10 +423,10 @@ LABEL_70:
       Acl = -1073741275;
       goto LABEL_78;
     }
-    v38 = v62 >> 12;
+    v38 = v59 >> 12;
     v39 = (unsigned __int64)AllocationSize.QuadPart >> 12;
-    v64 = (unsigned int)((unsigned __int64)AllocationSize.QuadPart >> 12);
-    if ( *(_QWORD *)(v29 + 16) > v64 )
+    v61 = (unsigned int)((unsigned __int64)AllocationSize.QuadPart >> 12);
+    if ( *(_QWORD *)(v29 + 16) > v61 )
     {
       Acl = -1073741584;
     }
@@ -445,8 +442,8 @@ LABEL_70:
         if ( v40 >= (unsigned int)v38 )
         {
 LABEL_74:
-          v41 = v64;
-          if ( v64 > *(_QWORD *)(v29 + 16) )
+          v41 = v61;
+          if ( v61 > *(_QWORD *)(v29 + 16) )
           {
             while ( v41 <= *(_QWORD *)v29 )
             {
@@ -455,13 +452,13 @@ LABEL_74:
                 goto LABEL_75;
               }
             }
-            MiIssuePageExtendRequest(a6, v41 - *(_QWORD *)v29, 1, v68);
-            v49 = Acl;
+            MiIssuePageExtendRequest(a6, v41 - *(_QWORD *)v29, 1, v65);
+            v46 = Acl;
             if ( *(_QWORD *)(v29 + 16) < v41 )
             {
-              v49 = -1073741670;
+              v46 = -1073741670;
             }
-            Acl = v49;
+            Acl = v46;
           }
 LABEL_75:
           if ( v20 >= 2 )
@@ -472,12 +469,12 @@ LABEL_75:
         }
         if ( (*(_BYTE *)(v29 + 204) & 0x10) == 0 )
         {
-          v51 = (unsigned int)v38 - v40;
-          if ( !(unsigned int)MiIncreaseCommitLimits(a6, 0LL, v51, 0, 0LL) )
+          v48 = (unsigned int)v38 - v40;
+          if ( !(unsigned int)MiIncreaseCommitLimits(a6, 0LL, v48, 0, 0LL) )
           {
             v42 = 0LL;
             Acl = -1073741583;
-            CurrentThread = v53;
+            CurrentThread = v50;
 LABEL_79:
             v43 = _InterlockedExchangeAdd64((volatile signed __int64 *)v31, 0xFFFFFFFFFFFFFFFFuLL);
             if ( (v43 & 2) != 0 && (v43 & 4) == 0 )
@@ -495,7 +492,7 @@ LABEL_79:
             {
               MiReduceCommitLimits((_QWORD *)a6, 0LL, v42);
             }
-            v19 = v55;
+            v19 = v52;
             v13 = P;
 LABEL_86:
             if ( v21 )
@@ -505,17 +502,17 @@ LABEL_86:
             goto LABEL_88;
           }
         }
-        v63 = 0LL;
-        if ( !*(_QWORD *)(v29 + 216) || (v63 = MiReservePageHash(v38)) != 0 )
+        v60 = 0LL;
+        if ( !*(_QWORD *)(v29 + 216) || (v60 = MiReservePageHash(v38)) != 0 )
         {
           PageFileSpaceBitmaps = MiCreatePageFileSpaceBitmaps(v38);
           if ( PageFileSpaceBitmaps )
           {
-            MiExtendPagingFileMaximum(v29, (__int64)PageFileSpaceBitmaps, v63);
+            MiExtendPagingFileMaximum(v29, (__int64)PageFileSpaceBitmaps, v60);
             if ( (unsigned __int64)(*(_QWORD *)(a6 + 17576) + 100LL) > *(_QWORD *)(a6 + 17816)
-              && (unsigned int)MiChargeCommit(a6, 0xC8uLL, 0LL, v46) )
+              && (unsigned int)MiChargeCommit(a6, 0xC8uLL, 0) )
             {
-              MiReturnCommit(a6, 0xC8uLL, v47, v48);
+              MiReturnCommit(a6, 0xC8uLL);
             }
             goto LABEL_74;
           }
@@ -524,9 +521,9 @@ LABEL_86:
       }
     }
 LABEL_77:
-    CurrentThread = v53;
+    CurrentThread = v50;
 LABEL_78:
-    v42 = v51;
+    v42 = v48;
     goto LABEL_79;
   }
   FileHandle = 0LL;

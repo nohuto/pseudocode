@@ -86,7 +86,7 @@ LABEL_11:
     *(_QWORD *)v0 = ValidPte;
     if ( v7 )
     {
-      MiWritePteShadow(v0, ValidPte);
+      MiWritePteShadow(v0);
     }
     if ( (int)KeCreateEnclaveMetadataPage(v0 << 25 >> 16) >= 0 )
     {

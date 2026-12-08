@@ -75,7 +75,7 @@ unsigned __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmFeAddComplete(
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->SpecialApcDisable;
-    result = (unsigned __int64)KeAbPreAcquire(a1 + 440, 0LL, 0LL);
+    result = (unsigned __int64)KeAbPreAcquire(a1 + 440, 0LL);
     v12 = result;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 440), 0LL) )
     {

@@ -53,7 +53,7 @@ __int64 __fastcall IopLiveDumpOpenVMMemoryPartition(__int64 a1)
     {
       v10[1] = 4LL;
       v10[0] = &Object;
-      IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_OPEN_VM_MEMORY_PARTITION_FAILURE, 1LL, (__int64)v10);
+      IopLiveDumpTrace();
     }
     if ( (unsigned int)dword_140E06D80 > 5 && tlgKeywordOn((__int64)&dword_140E06D80, 0x200000000000LL) )
     {

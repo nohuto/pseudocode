@@ -31,7 +31,7 @@ __int64 VfDriverEnableVerifierForAll()
   Lock = MmAcquireLoadLock();
   for ( i = *(PVOID **)PsLoadedModuleList; i != &PsLoadedModuleList; i = (PVOID *)*i )
   {
-    if ( !(unsigned int)VfUtilIsProtectedDriver((__int64)i) && RtlImageNtHeaderEx(1u, i[6], 0LL, &OutHeaders) >= 0 )
+    if ( !(unsigned int)VfUtilIsProtectedDriver() && RtlImageNtHeaderEx(1u, i[6], 0LL, &OutHeaders) >= 0 )
     {
       Entry = VfSuspectDriversAllocateEntryEx((__int64)i);
       v4 = Entry;

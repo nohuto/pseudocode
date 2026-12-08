@@ -14,6 +14,6 @@ __int64 __fastcall std::basic_string_char_std::char_traits_char__std::allocator_
 
   v2 = *(_QWORD *)(a2 + 88);
   *(_QWORD *)(a2 + 88) = v2;
-  *(_QWORD *)(a2 + 104) = std::_Allocate<char>(v2 + 1, 0LL);
+  *(_QWORD *)(a2 + 104) = std::_Allocate<char>(v2 + 1);
   return 0LL;
 }

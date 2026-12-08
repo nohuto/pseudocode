@@ -31,7 +31,7 @@ char __fastcall TxfRedoZeroUserRange(_LIST_ENTRY *a1, PRTL_AVL_TABLE *a2, __int6
   v14[0] = 0;
   if ( *(_DWORD *)(a3 + 64) < 0x78u )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   v8 = TxfOpenFileCheckId(
          a1,
@@ -74,7 +74,7 @@ char __fastcall TxfRedoZeroUserRange(_LIST_ENTRY *a1, PRTL_AVL_TABLE *a2, __int6
         v12 = v11.QuadPart + *(_QWORD *)(a3 + 112);
         if ( v11.QuadPart < 0 || v12 < 0 || v11.QuadPart > v12 )
         {
-          ((void (__fastcall __noreturn *)(_QWORD))TxfRaiseBoundsCheckFailure)((LARGE_INTEGER)v11.QuadPart);
+          TxfRaiseBoundsCheckFailure();
         }
         NtfsZeroRangeInStream((__int64)a1, v9[34], (__int64)v9, &v16, v12, 0);
         *(_QWORD *)(v9[64] + 96LL) = v9[5];

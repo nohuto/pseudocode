@@ -116,7 +116,7 @@ __int64 __fastcall CmFcManagerOverwriteFeatureConfigurationSection(
   CurrentThread = KeGetCurrentThread();
   v12 = &v42[v10];
   --CurrentThread->KernelApcDisable;
-  v13 = KeAbPreAcquire((__int64)&stru_140EF74F0, 0LL, 0LL);
+  v13 = KeAbPreAcquire((__int64)&stru_140EF74F0, 0LL);
   v14 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140EF74F0, 0LL);
   v15 = v13;
   if ( v14 )
@@ -197,7 +197,7 @@ LABEL_12:
     }
   }
   RtlpFcBufferManagerDereferenceBuffers(qword_140EF7568, v16);
-  v22 = KeAbPreAcquire((__int64)&stru_140EF74E8, 0LL, 0LL);
+  v22 = KeAbPreAcquire((__int64)&stru_140EF74E8, 0LL);
   v14 = _interlockedbittestandset64((volatile signed __int32 *)&stru_140EF74E8, 0LL);
   v23 = v22;
   if ( v14 )

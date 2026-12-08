@@ -7,48 +7,41 @@
  *     SkipWindowOnMonitor
  */
 
-bool __fastcall lambda_8e519a2256dcdf5e4b624ad02749eac7_::operator()(int a1, int a2, _OWORD *a3)
+bool __fastcall lambda_8e519a2256dcdf5e4b624ad02749eac7_::operator()(__int64 a1, __int64 a2, _OWORD *a3)
 {
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   __int64 UserSessionState; // rax
+  __int64 v7; // rdx
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  int v11; // edx
-  int v12; // ecx
-  __int64 v13; // r8
-  int v15; // edx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  int v18; // edx
-  __int64 v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // rax
-  int v22; // edx
-  int v23; // ecx
-  __int64 v24; // r8
-  __int128 v25; // [rsp+20h] [rbp-18h]
+  __int64 v9; // rcx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int128 v18; // [rsp+20h] [rbp-18h]
 
   *a3 = 0LL;
-  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 20064) )
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 20064) )
   {
-    UserSessionState = W32GetUserSessionState(v5, v4, v6);
-    if ( IsWindowActivateable(*(const struct tagWND **)(*(_QWORD *)(UserSessionState + 20064) + 152LL), v8, v9, v10) )
+    UserSessionState = W32GetUserSessionState(v5, v4);
+    if ( IsWindowActivateable(*(const struct tagWND **)(*(_QWORD *)(UserSessionState + 20064) + 152LL), v7) )
     {
-      v16 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v12, v11, v13) + 20064) + 152LL) + 40LL);
-      if ( (*(_BYTE *)(v16 + 20) & 0x20) == 0 )
+      v12 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v9, v8) + 20064) + 152LL) + 40LL);
+      if ( (*(_BYTE *)(v12 + 20) & 0x20) == 0 )
       {
-        v19 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v16, v15, v17) + 20064) + 152LL) + 40LL);
-        if ( (*(_BYTE *)(v19 + 31) & 0x20) == 0 )
+        v14 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v12, v11) + 20064) + 152LL) + 40LL);
+        if ( (*(_BYTE *)(v14 + 31) & 0x20) == 0 )
         {
-          v21 = W32GetUserSessionState(v19, v18, v20);
-          if ( !(unsigned int)SkipWindowOnMonitor(*(struct tagWND **)(*(_QWORD *)(v21 + 20064) + 152LL)) )
+          v15 = W32GetUserSessionState(v14, v13);
+          if ( !(unsigned int)SkipWindowOnMonitor(*(struct tagWND **)(*(_QWORD *)(v15 + 20064) + 152LL)) )
           {
-            *((_QWORD *)&v25 + 1) = 4LL;
-            *(_QWORD *)&v25 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v23, v22, v24) + 20064) + 152LL);
-            *a3 = v25;
+            *((_QWORD *)&v18 + 1) = 4LL;
+            *(_QWORD *)&v18 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v17, v16) + 20064) + 152LL);
+            *a3 = v18;
           }
         }
       }

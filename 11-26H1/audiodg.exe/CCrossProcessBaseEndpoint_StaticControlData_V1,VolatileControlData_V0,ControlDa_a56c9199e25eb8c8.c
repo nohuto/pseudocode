@@ -11,17 +11,15 @@ __int64 __fastcall CCrossProcessBaseEndpoint<StaticControlData_V1,VolatileContro
         __int64 a1,
         struct tWAVEFORMATEX **a2)
 {
-  unsigned int v2; // ebx
+  int v2; // ebx
 
   if ( !*(_DWORD *)(a1 + 56) )
   {
     v2 = -2005139437;
 LABEL_6:
     AudCPTraceLoggingErrorHelper(
-      "CCrossProcessBaseEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetFrameFormat",
-      0x1C1u,
-      v2);
-    return v2;
+      "CCrossProcessBaseEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetFrameFormat");
+    return (unsigned int)v2;
   }
   if ( !a2 )
   {
@@ -29,9 +27,9 @@ LABEL_6:
     goto LABEL_6;
   }
   v2 = CloneWaveFormat((const struct tWAVEFORMATEX *)(*(_QWORD *)(a1 + 96) + 180LL), a2);
-  if ( (v2 & 0x80000000) != 0 )
+  if ( v2 < 0 )
   {
     goto LABEL_6;
   }
-  return v2;
+  return (unsigned int)v2;
 }

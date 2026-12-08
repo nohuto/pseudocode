@@ -107,7 +107,7 @@ __int64 __fastcall MiRelocateImagePfn(
         else
         {
           --CurrentThread->SpecialApcDisable;
-          v23 = KeAbPreAcquire((__int64)(v11 + 3), 0LL, 0LL);
+          v23 = KeAbPreAcquire((__int64)(v11 + 3), 0LL);
           if ( _InterlockedCompareExchange64(v21, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx(v11 + 3, 0, v23, (__int64)(v11 + 3));

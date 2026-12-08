@@ -30,46 +30,45 @@
  *     WPP_RECORDER_AND_TRACE_SF_qs
  */
 
-unsigned __int64 __fastcall WindowMargins::CheckForChanges(struct tagWND *a1, __int64 a2)
+__int64 __fastcall WindowMargins::CheckForChanges(struct tagWND *a1, int a2)
 {
-  unsigned __int64 result; // rax
-  int v3; // r14d
+  __int64 result; // rax
   char v5; // r12
   __int64 v6; // rcx
-  char v7; // r8
-  __int64 v8; // rbp
-  __int64 v9; // rdi
-  char v10; // dl
-  char v11; // r8
-  unsigned __int64 v12; // rbx
-  __int64 v13; // rcx
-  int v14; // edx
-  unsigned __int16 v15; // ax
-  unsigned int v16; // r9d
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  WPP_TRACE_CONTROL_BLOCK *v20; // rcx
-  const char *v21; // rax
-  char v22; // r8
-  __int64 v23; // rbx
-  void *v24; // rax
-  __int64 v25; // rax
-  const char *v26; // rax
-  __int64 v27; // r10
-  char v28; // dl
-  char v29; // r8
-  GUID *v30; // r9
-  __int64 v31; // [rsp+20h] [rbp-B8h]
+  char v7; // dl
+  char v8; // r8
+  __int64 v9; // rbp
+  __int64 v10; // rdi
+  char v11; // dl
+  char v12; // r8
+  unsigned __int64 v13; // rbx
+  __int64 v14; // rcx
+  int v15; // edx
+  unsigned __int16 v16; // ax
+  unsigned int v17; // r9d
+  __int64 v18; // rdx
+  __int64 v19; // r8
+  __int64 v20; // r9
+  WPP_TRACE_CONTROL_BLOCK *v21; // rcx
+  const char *v22; // rax
+  char v23; // r8
+  __int64 v24; // rbx
+  void *v25; // rax
+  __int64 v26; // rax
+  const char *v27; // rax
+  __int64 v28; // r10
+  char v29; // dl
+  char v30; // r8
+  GUID *v31; // r9
+  __int64 v32; // [rsp+20h] [rbp-B8h]
   __int64 MessageFlags; // [rsp+28h] [rbp-B0h]
-  __int64 v33; // [rsp+30h] [rbp-A8h]
+  __int64 v34; // [rsp+30h] [rbp-A8h]
   LPGUID MessageGuid; // [rsp+38h] [rbp-A0h]
-  WPP_TRACE_CONTROL_BLOCK *v35; // [rsp+90h] [rbp-48h]
-  __int64 v36; // [rsp+F0h] [rbp+18h]
-  unsigned __int64 v37; // [rsp+F8h] [rbp+20h] BYREF
+  WPP_TRACE_CONTROL_BLOCK *v36; // [rsp+90h] [rbp-48h]
+  __int64 v37; // [rsp+F0h] [rbp+18h]
+  unsigned __int64 v38; // [rsp+F8h] [rbp+20h] BYREF
 
   result = (unsigned int)(a2 - 3);
-  v3 = a2;
   v5 = 1;
   if ( (unsigned int)result <= 1
     || (v6 = *((_QWORD *)a1 + 13)) != 0
@@ -79,133 +78,133 @@ unsigned __int64 __fastcall WindowMargins::CheckForChanges(struct tagWND *a1, __
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x14u)
-      || (LOBYTE(a2) = 1, WPP_GLOBAL_Control->Level < 5u) )
-    {
-      LOBYTE(a2) = 0;
-    }
-    if ( *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-      || (v7 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+      || (v7 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
       v7 = 0;
     }
-    if ( (_BYTE)a2 || v7 )
+    if ( *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
+      || (v8 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
     {
-      v26 = WindowMargins::ChangeReasonToString(v3);
-      WPP_RECORDER_AND_TRACE_SF_qs(*(_QWORD *)(v27 + 24), v28, v29, gFullLog, 5u, 0x15u, 0x16u, v30, *(_QWORD *)a1, v26);
+      v8 = 0;
     }
-    result = (unsigned __int64)WindowMargins::CWindowMarginProp::GetOrCreate(a1, a2);
-    v8 = result;
+    if ( v7 || v8 )
+    {
+      v27 = WindowMargins::ChangeReasonToString(a2);
+      WPP_RECORDER_AND_TRACE_SF_qs(*(_QWORD *)(v28 + 24), v29, v30, gFullLog, 5u, 0x15u, 0x16u, v31, *(_QWORD *)a1, v27);
+    }
+    result = (__int64)WindowMargins::CWindowMarginProp::GetOrCreate(a1);
+    v9 = result;
     if ( result )
     {
-      v36 = 0LL;
-      LOWORD(v9) = 0;
-      if ( v3 )
+      v37 = 0LL;
+      LOWORD(v10) = 0;
+      if ( a2 )
       {
-        v9 = *(_QWORD *)(result + 44);
-        v36 = v9;
+        v10 = *(_QWORD *)(result + 44);
+        v37 = v10;
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || !_bittest((const signed __int32 *)WPP_GLOBAL_Control->Flags, 0x14u)
-          || (v10 = 1, WPP_GLOBAL_Control->Level < 5u) )
-        {
-          v10 = 0;
-        }
-        if ( *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-          || (v11 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+          || (v11 = 1, WPP_GLOBAL_Control->Level < 5u) )
         {
           v11 = 0;
         }
-        if ( v10 || v11 )
+        if ( *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
+          || (v12 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+        {
+          v12 = 0;
+        }
+        if ( v11 || v12 )
         {
           WPP_RECORDER_AND_TRACE_SF_dddd(
             WPP_GLOBAL_Control->Logger,
-            v10,
             v11,
-            SWORD2(v9),
+            v12,
+            SWORD2(v10),
             5u,
             0x15u,
             0x17u,
             (LPGUID)&WPP_96908661ae193f2a313f40ac3be36134_Traceguids,
-            v9,
-            SBYTE4(v9),
-            SBYTE2(v9));
+            v10,
+            SBYTE4(v10),
+            SBYTE2(v10));
         }
       }
-      v12 = 0LL;
-      v37 = 0LL;
-      if ( v3 == 4 )
+      v13 = 0LL;
+      v38 = 0LL;
+      if ( a2 == 4 )
       {
-        CWindowProp::RemoveAndDeleteProp((CWindowProp *)v8);
+        CWindowProp::RemoveAndDeleteProp((CWindowProp *)v9);
       }
       else
       {
-        v13 = *((_QWORD *)a1 + 5);
-        v14 = *(_DWORD *)(v13 + 288) & 0xF;
-        if ( v14 == 3 )
+        v14 = *((_QWORD *)a1 + 5);
+        v15 = *(_DWORD *)(v14 + 288) & 0xF;
+        if ( v15 == 3 )
         {
-          v16 = (*(_DWORD *)(v13 + 288) >> 8) & 0x1FF;
+          v17 = (*(_DWORD *)(v14 + 288) >> 8) & 0x1FF;
         }
-        else if ( (*(_DWORD *)(v13 + 232) & 0x400) != 0 )
+        else if ( (*(_DWORD *)(v14 + 232) & 0x400) != 0 )
         {
-          v15 = *(_WORD *)(v13 + 286);
-          if ( !v15 )
+          v16 = *(_WORD *)(v14 + 286);
+          if ( !v16 )
           {
-            v15 = *(_WORD *)(v13 + 284);
+            v16 = *(_WORD *)(v14 + 284);
           }
-          v16 = v15;
+          v17 = v16;
         }
-        else if ( !v14
-               && (v25 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL)) != 0
-               && (*(_DWORD *)(**(_QWORD **)(v25 + 8) + 64LL) & 1) != 0 )
+        else if ( !v15
+               && (v26 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL)) != 0
+               && (*(_DWORD *)(**(_QWORD **)(v26 + 8) + 64LL) & 1) != 0 )
         {
-          v16 = 96;
+          v17 = 96;
         }
         else
         {
-          v16 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 432LL) + 284LL);
+          v17 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a1 + 2) + 432LL) + 284LL);
         }
-        v12 = *(_QWORD *)WindowMargins::CWindowMarginProp::CalculateWindowMargins(v8, (__int16 *)&v37, a1, v16, 1);
-        v37 = v12;
-        *(_QWORD *)(v8 + 44) = v12;
+        v13 = *(_QWORD *)WindowMargins::CWindowMarginProp::CalculateWindowMargins(v9, (__int16 *)&v38, a1, v17, 1);
+        v38 = v13;
+        *(_QWORD *)(v9 + 44) = v13;
       }
-      if ( (_WORD)v9 != (_WORD)v12
-        || *(_DWORD *)((char *)&v36 + 2) != *(_DWORD *)((char *)&v12 + 2)
-        || (result = HIWORD(v12), HIWORD(v36) != HIWORD(v12)) )
+      if ( (_WORD)v10 != (_WORD)v13
+        || *(_DWORD *)((char *)&v37 + 2) != *(_DWORD *)((char *)&v13 + 2)
+        || (result = HIWORD(v13), HIWORD(v37) != HIWORD(v13)) )
       {
-        v20 = WPP_GLOBAL_Control;
-        v35 = WPP_GLOBAL_Control;
+        v21 = WPP_GLOBAL_Control;
+        v36 = WPP_GLOBAL_Control;
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x100000) == 0
           || WPP_GLOBAL_Control->Level < 4u )
         {
           v5 = 0;
         }
-        LOBYTE(v18) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        LOBYTE(v19) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v5 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v21 = WindowMargins::ChangeReasonToString(v3);
+          v22 = WindowMargins::ChangeReasonToString(a2);
           WPP_RECORDER_AND_TRACE_SF_ddddqdddds(
-            v35->Logger,
+            v36->Logger,
             v5,
-            v22,
+            v23,
             gFullLog,
-            v31,
+            v32,
             MessageFlags,
-            v33,
+            v34,
             (__int64)MessageGuid,
-            v12,
-            SBYTE4(v12),
-            SBYTE2(v12),
-            SBYTE6(v12),
+            v13,
+            SBYTE4(v13),
+            SBYTE2(v13),
+            SBYTE6(v13),
             *(_QWORD *)a1,
-            v9,
-            SBYTE4(v36),
-            SBYTE2(v36),
-            SBYTE6(v36),
-            v21);
+            v10,
+            SBYTE4(v37),
+            SBYTE2(v37),
+            SBYTE6(v37),
+            v22);
         }
-        v23 = *(_QWORD *)a1;
-        v24 = (void *)UserReferenceDwmApiPort(v20, v17, v18, v19);
-        return DwmAsyncNotifyWindowFrameMarginsChange(v24, v23, (__int16 *)&v37);
+        v24 = *(_QWORD *)a1;
+        v25 = (void *)UserReferenceDwmApiPort(v21, v18, v19, v20);
+        return DwmAsyncNotifyWindowFrameMarginsChange(v25, v24, (__int16 *)&v38);
       }
     }
   }

@@ -164,7 +164,7 @@ __int64 __fastcall ObCloseHandleTableEntry(
       {
         ExfUnblockPushLock((volatile __int64 *)(a1 + 48), 0LL);
       }
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       if ( v11 )
       {
         KiUnstackDetachProcess((__int64)&v85, 0);
@@ -181,7 +181,7 @@ __int64 __fastcall ObCloseHandleTableEntry(
       KeBugCheckEx(0x93u, a4, 0LL, 0LL, 0LL);
     }
     ExUnlockHandleTableEntry(a1, a2);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( v77 )
     {
       KiUnstackDetachProcess((__int64)&v85, 0);
@@ -245,7 +245,7 @@ __int64 __fastcall ObCloseHandleTableEntry(
       Number = KeGetPcr()->Prcb.Number;
     }
     v18 = a1 + ((Number + 1LL) << 6);
-    v19 = KeAbPreAcquire(v18, 0LL, 0LL);
+    v19 = KeAbPreAcquire(v18, 0LL);
     v20 = v19;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v18, 0LL) )
     {
@@ -287,7 +287,7 @@ __int64 __fastcall ObCloseHandleTableEntry(
     LOWORD(v18) = v83;
   }
   v22 = (unsigned __int16)v18;
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( (v80 & 4) != 0 )
   {
     memset(&SubjectContext, 0, sizeof(SubjectContext));
@@ -307,7 +307,7 @@ __int64 __fastcall ObCloseHandleTableEntry(
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v41 = (char *)KeAbPreAcquire(HandlePointer + 16, 0LL, 0LL);
+    v41 = (char *)KeAbPreAcquire(HandlePointer + 16, 0LL);
     v42 = _interlockedbittestandset64((volatile signed __int32 *)(HandlePointer + 16), 0LL);
     v80 = (__int64)v41;
     if ( v42 )
@@ -382,7 +382,7 @@ LABEL_78:
       v45 = (volatile signed __int64 *)(HandlePointer + 16);
     }
     KeAbPostRelease((ULONG_PTR)v45);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   else
   {
@@ -449,7 +449,7 @@ LABEL_78:
       {
         v33 = KeGetCurrentThread();
         --v33->KernelApcDisable;
-        v34 = KeAbPreAcquire(HandlePointer + 16, 0LL, 0LL);
+        v34 = KeAbPreAcquire(HandlePointer + 16, 0LL);
         v35 = v34;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(HandlePointer + 16), 0LL) )
         {
@@ -481,7 +481,7 @@ LABEL_93:
           ExfReleasePushLock((_QWORD *)(HandlePointer + 16));
 LABEL_65:
           KeAbPostRelease(HandlePointer + 16);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
           goto LABEL_43;
         }
         if ( (*(_BYTE *)(HandlePointer + 27) & 0x10) != 0 || *(_QWORD *)(HandlePointer + 8) )
@@ -508,7 +508,7 @@ LABEL_65:
         Object[1] = 0LL;
         Object[0] = (PVOID)v36;
         --v56->KernelApcDisable;
-        v57 = KeAbPreAcquire(v36 + 296, 0LL, 1LL);
+        v57 = KeAbPreAcquire(v36 + 296, 0LL);
         if ( !_interlockedbittestandset64((volatile signed __int32 *)(v36 + 296), 0LL) )
         {
           break;
@@ -517,7 +517,7 @@ LABEL_65:
         {
           KeAbPostReleaseEx(v36 + 296, (ULONG_PTR)v57);
         }
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         PsReferenceSiloContext((PVOID)v36);
         _m_prefetchw((const void *)(HandlePointer + 16));
         v65 = *(_QWORD *)(HandlePointer + 16);
@@ -533,10 +533,10 @@ LABEL_65:
           ExfReleasePushLock((_QWORD *)(HandlePointer + 16));
         }
         KeAbPostRelease(HandlePointer + 16);
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         v68 = KeGetCurrentThread();
         --v68->KernelApcDisable;
-        v69 = (char *)KeAbPreAcquire(v36 + 296, 0LL, 0LL);
+        v69 = (char *)KeAbPreAcquire(v36 + 296, 0LL);
         v80 = (__int64)v69;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v36 + 296), 0LL) )
         {
@@ -549,7 +549,7 @@ LABEL_65:
         }
         v70 = KeGetCurrentThread();
         --v70->KernelApcDisable;
-        v71 = (char *)KeAbPreAcquire(HandlePointer + 16, 0LL, 0LL);
+        v71 = (char *)KeAbPreAcquire(HandlePointer + 16, 0LL);
         v42 = _interlockedbittestandset64((volatile signed __int32 *)(HandlePointer + 16), 0LL);
         v80 = (__int64)v71;
         if ( v42 )
@@ -581,7 +581,7 @@ LABEL_65:
           ExfReleasePushLock((_QWORD *)(HandlePointer + 16));
         }
         KeAbPostRelease(HandlePointer + 16);
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         HalPutDmaAdapter((PADAPTER_OBJECT)v36);
       }
       if ( v57 )
@@ -622,7 +622,7 @@ LABEL_135:
         ExfReleasePushLock((_QWORD *)(HandlePointer + 16));
       }
       KeAbPostRelease(HandlePointer + 16);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       if ( v59 )
       {
         v63 = (char *)v59[1];

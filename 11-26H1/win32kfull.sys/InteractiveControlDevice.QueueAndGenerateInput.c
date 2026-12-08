@@ -31,40 +31,36 @@ __int64 __fastcall InteractiveControlDevice::QueueAndGenerateInput(
   int v12; // eax
   __int64 v13; // r8
   __int64 v14; // r9
-  __int64 v15; // r9
-  unsigned int v16; // eax
-  __int64 v17; // r8
-  __int64 v18; // r9
-  unsigned int v19; // r12d
-  __int64 v20; // r9
-  struct InteractiveControlInput *v22; // [rsp+90h] [rbp+48h] BYREF
+  unsigned int v15; // eax
+  unsigned int v16; // r12d
+  struct InteractiveControlInput *v18; // [rsp+90h] [rbp+48h] BYREF
   struct tagWND *updated; // [rsp+98h] [rbp+50h] BYREF
-  int v24; // [rsp+A0h] [rbp+58h] BYREF
-  const char *v25; // [rsp+A8h] [rbp+60h] BYREF
+  int v20; // [rsp+A0h] [rbp+58h] BYREF
+  const char *v21; // [rsp+A8h] [rbp+60h] BYREF
 
   v4 = *((unsigned __int16 *)this + 40);
   v6 = (unsigned int)a3 % *((unsigned __int16 *)this + 40);
   v7 = 0LL;
   Messages = 0;
-  v22 = 0LL;
+  v18 = 0LL;
   if ( v6 )
   {
     Messages = -1073739509;
     if ( (unsigned int)dword_1403B0B68 > 2 )
     {
-      v24 = v4;
-      v25 = "InteractiveControlDevice::QueueAndGenerateInput -> Invalid report length.";
-      LODWORD(v22) = a3;
+      v20 = v4;
+      v21 = "InteractiveControlDevice::QueueAndGenerateInput -> Invalid report length.";
+      LODWORD(v18) = a3;
       LODWORD(updated) = -1073739509;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
         (__int64)this,
         byte_14037ED92,
         a3,
         a4,
-        &v25,
+        &v21,
         (__int64)&updated,
-        (__int64)&v22,
-        (__int64)&v24);
+        (__int64)&v18,
+        (__int64)&v20);
     }
   }
   else
@@ -91,29 +87,29 @@ __int64 __fastcall InteractiveControlDevice::QueueAndGenerateInput(
       {
         if ( (unsigned int)dword_1403B0B68 > 2 )
         {
-          v24 = v12;
-          v22 = (struct InteractiveControlInput *)"Function failed.";
+          v20 = v12;
+          v18 = (struct InteractiveControlInput *)"Function failed.";
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
             (__int64)&dword_1403B0B68,
             byte_14037ED21,
             v13,
             v14,
-            (const char **)&v22,
-            (__int64)&v24);
+            (const char **)&v18,
+            (__int64)&v20);
         }
         break;
       }
-      InteractiveControlDevice::GetPreviousInputReport(this, 0LL, (_LIST_ENTRY **)&v22);
-      v16 = InteractiveControlDevice::DetermineMessageCreationFlags(this, v22, v7, v15);
-      v19 = v16;
-      if ( v16 )
+      InteractiveControlDevice::GetPreviousInputReport(this, 0LL, (_LIST_ENTRY **)&v18);
+      v15 = InteractiveControlDevice::DetermineMessageCreationFlags(this, v18, v7);
+      v16 = v15;
+      if ( v15 )
       {
-        updated = InteractiveControlDevice::UpdateInputTarget(this, v16, v17, v18);
-        InteractiveControlDevice::PerformInputActions(this, v7, v19, v20);
+        updated = InteractiveControlDevice::UpdateInputTarget(this, v15);
+        InteractiveControlDevice::PerformInputActions(this, v7, v16);
         InteractiveControlDevice::QueueInput(this, 0LL, (_LIST_ENTRY *)v7);
         if ( !*((_DWORD *)this + 91) )
         {
-          Messages = InteractiveControlInput::GenerateMessages((__int64)v7, updated, *((_DWORD *)this + 16), v19);
+          Messages = InteractiveControlInput::GenerateMessages((__int64)v7, updated, *((_DWORD *)this + 16), v16);
         }
         v7 = 0LL;
       }

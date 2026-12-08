@@ -7,7 +7,7 @@
  */
 
 __int64 __fastcall EditionPostThreadInputEvent(
-        unsigned int a1,
+        ULONG a1,
         struct tagQ **a2,
         __int64 a3,
         unsigned int a4,

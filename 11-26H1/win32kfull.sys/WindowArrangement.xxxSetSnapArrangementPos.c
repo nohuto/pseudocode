@@ -41,83 +41,73 @@
  *     xxxInitSendValidateMinMaxInfoEx
  */
 
-char __fastcall WindowArrangement::xxxSetSnapArrangementPos(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4)
+char __fastcall WindowArrangement::xxxSetSnapArrangementPos(__int64 a1, __int64 a2, int a3, unsigned int a4)
 {
   __int64 v4; // r13
-  unsigned int v5; // ebx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  const struct tagWND *v11; // r14
-  struct tagTHREADINFO *v13; // rax
-  __int64 v14; // rdx
-  __int64 v15; // rax
-  __int64 v16; // r12
+  int v5; // ebx
+  const struct tagWND *v9; // r14
+  struct tagTHREADINFO *v11; // rax
+  __int64 v12; // rdx
+  __int64 v13; // rax
+  __int64 v14; // r12
   RECT *MonitorWorkRectForWindow; // rax
+  __int64 v16; // rdx
+  struct tagWND *v17; // rax
   __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // r9
-  struct tagWND *v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  __int64 v25; // rcx
-  struct tagWND *v26; // rbx
-  __int64 v27; // r14
-  struct tagTHREADINFO *v28; // rax
-  struct tagMONITOR *v29; // r8
-  __int64 v30; // r9
-  unsigned int v31; // ebx
-  __int64 v32; // r8
-  __int64 v33; // r9
-  struct tagWND *v34; // rdx
-  __int128 v35; // xmm0
-  const struct AdvancedWindowPos::WINDOWPOSANDSTATE *v36; // r8
-  __int64 v37; // rcx
-  struct tagWND *v38; // rbx
-  struct tagTHREADINFO *v39; // rax
-  struct tagMONITOR *v40; // r8
-  __int64 v41; // r9
-  __int64 v42; // rsi
-  struct tagWND *v43; // rdx
-  __int64 v44; // rdx
-  __int64 v45; // rdx
+  __int64 v19; // rcx
+  struct tagWND *v20; // rbx
+  __int64 v21; // r14
+  struct tagTHREADINFO *v22; // rax
+  struct tagMONITOR *v23; // r8
+  unsigned int v24; // ebx
+  struct tagWND *v25; // rdx
+  __int128 v26; // xmm0
+  const struct AdvancedWindowPos::WINDOWPOSANDSTATE *v27; // r8
+  __int64 v28; // rcx
+  struct tagWND *v29; // rbx
+  struct tagTHREADINFO *v30; // rax
+  struct tagMONITOR *v31; // r8
+  __int64 v32; // rsi
+  struct tagWND *v33; // rdx
+  __int64 v34; // rdx
+  __int64 v35; // rdx
   int FrameBoundsOverlapInfo; // [rsp+30h] [rbp-D0h]
   RECT rcSrc2; // [rsp+38h] [rbp-C8h] BYREF
   tagRECT rcDst; // [rsp+48h] [rbp-B8h] BYREF
-  ULONG_PTR v49[2]; // [rsp+58h] [rbp-A8h] BYREF
+  ULONG_PTR v39[2]; // [rsp+58h] [rbp-A8h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+68h] [rbp-98h] BYREF
-  __int64 v51; // [rsp+78h] [rbp-88h] BYREF
-  RECT v52; // [rsp+80h] [rbp-80h]
-  _BYTE v53[40]; // [rsp+90h] [rbp-70h] BYREF
-  __int128 v54; // [rsp+B8h] [rbp-48h] BYREF
-  __int128 v55; // [rsp+C8h] [rbp-38h] BYREF
-  __int64 v56; // [rsp+D8h] [rbp-28h] BYREF
-  __int64 v57; // [rsp+E0h] [rbp-20h] BYREF
-  int v58; // [rsp+E8h] [rbp-18h]
-  int v59; // [rsp+ECh] [rbp-14h]
-  __int128 v60; // [rsp+F0h] [rbp-10h]
-  int v61; // [rsp+100h] [rbp+0h]
+  __int64 v41; // [rsp+78h] [rbp-88h] BYREF
+  RECT v42; // [rsp+80h] [rbp-80h]
+  _BYTE v43[40]; // [rsp+90h] [rbp-70h] BYREF
+  __int128 v44; // [rsp+B8h] [rbp-48h] BYREF
+  __int128 v45; // [rsp+C8h] [rbp-38h] BYREF
+  __int64 v46; // [rsp+D8h] [rbp-28h] BYREF
+  __int64 v47; // [rsp+E0h] [rbp-20h] BYREF
+  int v48; // [rsp+E8h] [rbp-18h]
+  int v49; // [rsp+ECh] [rbp-14h]
+  __int128 v50; // [rsp+F0h] [rbp-10h]
+  int v51; // [rsp+100h] [rbp+0h]
 
   v4 = a4;
   v5 = 0;
-  v11 = *(const struct tagWND **)(*((_QWORD *)PtiCurrent() + 61) + 5480LL);
-  if ( !v11 )
+  v9 = *(const struct tagWND **)(*((_QWORD *)PtiCurrent() + 61) + 5480LL);
+  if ( !v9 )
   {
     return 0;
   }
-  CDwmWindowNotifyBatch::CDwmWindowNotifyBatch((CDwmWindowNotifyBatch *)v53, (struct tagWND *)a1, v9, v10);
-  v13 = PtiCurrent();
-  Win32HM_LockIntoThread<1>((__int64)v13, (__int64)v11, (__int64 *)BugCheckParameter3);
-  v49[1] = 0LL;
-  v49[0] = -1LL;
+  CDwmWindowNotifyBatch::CDwmWindowNotifyBatch((CDwmWindowNotifyBatch *)v43, (struct tagWND *)a1);
+  v11 = PtiCurrent();
+  Win32HM_LockIntoThread<1>((__int64)v11, (__int64)v9, (__int64 *)BugCheckParameter3);
+  v39[1] = 0LL;
+  v39[0] = -1LL;
   if ( !*((_QWORD *)PtiCurrent() + 88) )
   {
-    v15 = MonitorFromRect(a2, 0, 0x12u);
-    v16 = v15;
-    if ( v15 )
+    v13 = MonitorFromRect(a2, 0, 0x12u);
+    v14 = v13;
+    if ( v13 )
     {
-      Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)v49, v15);
-      MonitorWorkRectForWindow = (RECT *)GetMonitorWorkRectForWindow((__m128i *)&rcSrc2, v16, v11);
+      Win32HMThreadLockBase<tagMENU,1,1>::ManualLock<void>((__int64 *)v39, v13);
+      MonitorWorkRectForWindow = (RECT *)GetMonitorWorkRectForWindow((__m128i *)&rcSrc2, v14, v9);
       rcDst = 0LL;
       rcSrc2 = *MonitorWorkRectForWindow;
       if ( IntersectRect(&rcDst, (const RECT *)a2, &rcSrc2) )
@@ -128,16 +118,12 @@ char __fastcall WindowArrangement::xxxSetSnapArrangementPos(__int64 a1, __int64 
           if ( (unsigned int)ArrangementStyleFromOverlap(FrameBoundsOverlapInfo) )
           {
             if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 30LL) & 4) != 0
-              && !IsGhostWindowClass((const struct tagWND *)a1, v18, v19, v20)
+              && !IsGhostWindowClass((const struct tagWND *)a1, v16)
               && (unsigned int)EvaluateArrangeState(a1) != 4 )
             {
               if ( (*(_DWORD *)(a1 + 384) & 0x10) != 0 )
               {
-                WindowActions::xxxInterceptSetSnapArrangementPos(
-                  (struct tagWND *)a1,
-                  (__int128 *)a2,
-                  a3,
-                  (unsigned int)v4);
+                WindowActions::xxxInterceptSetSnapArrangementPos((struct tagWND *)a1, (__int128 *)a2, a3, v4);
               }
               else
               {
@@ -147,64 +133,64 @@ char __fastcall WindowArrangement::xxxSetSnapArrangementPos(__int64 a1, __int64 
                   GetRect((const struct tagWND *)a1, (__int64)&rcSrc2, 66);
                   CHECKPOINT::Restore((struct tagWND *)a1, &rcSrc2);
                 }
-                v21 = (struct tagWND *)MonitorFromRect(a2, 2u, 0x12u);
-                v25 = *(_QWORD *)(a1 + 40);
-                v26 = v21;
-                v27 = *(_QWORD *)v21;
-                if ( *(_QWORD *)(v25 + 256) != *(_QWORD *)v21 )
+                v17 = (struct tagWND *)MonitorFromRect(a2, 2u, 0x12u);
+                v19 = *(_QWORD *)(a1 + 40);
+                v20 = v17;
+                v21 = *(_QWORD *)v17;
+                if ( *(_QWORD *)(v19 + 256) != *(_QWORD *)v17 )
                 {
-                  v28 = PtiCurrent();
-                  Win32HM_LockIntoThread<1>((__int64)v28, (__int64)v26, (__int64 *)&rcSrc2.left);
-                  AdvancedWindowPos::xxxMigrateCheckpoint((AdvancedWindowPos *)a1, v26, v29, v30);
+                  v22 = PtiCurrent();
+                  Win32HM_LockIntoThread<1>((__int64)v22, (__int64)v20, (__int64 *)&rcSrc2.left);
+                  AdvancedWindowPos::xxxMigrateCheckpoint((AdvancedWindowPos *)a1, v20, v23);
                   Win32HMThreadLockBase<tagKL,1,0>::~Win32HMThreadLockBase<tagKL,1,0>(&rcSrc2);
                 }
-                v31 = (*(_DWORD *)(W32GetUserSessionState(v25, v22, v23, v24) + 68144) & 0x10000 | 0x4000u) >> 7;
+                v24 = (*(_DWORD *)(W32GetUserSessionState(v19, v18) + 68144) & 0x10000 | 0x4000u) >> 7;
                 if ( (a3 & 1) != 0 )
                 {
-                  v31 |= 0x20u;
+                  v24 |= 0x20u;
                 }
                 else if ( (a3 & 2) != 0 )
                 {
-                  v31 |= 1u;
+                  v24 |= 1u;
                 }
                 if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 31LL) & 0x21) != 0 )
                 {
-                  v31 |= 8u;
+                  v24 |= 8u;
                 }
                 else if ( IsArranged((const struct tagWND *)a1) )
                 {
                   *(_DWORD *)(a1 + 380) &= ~0x4000000u;
                 }
-                v51 = *(_QWORD *)a1;
+                v41 = *(_QWORD *)a1;
                 rcSrc2 = 0LL;
-                GetNormalRect((const struct tagWND *)a1, &rcSrc2, v32, v33);
-                v56 = 0LL;
-                v52 = rcSrc2;
-                v54 = 0LL;
-                v55 = 0LL;
-                xxxInitSendValidateMinMaxInfoEx((struct tagWND *)a1, (__int64)&v54, 0LL);
-                TransformShellProvidedRectangle(a1, (int *)&v56, (int *)&v55 + 2, v16, FrameBoundsOverlapInfo, a2);
+                GetNormalRect((const struct tagWND *)a1, &rcSrc2);
+                v46 = 0LL;
+                v42 = rcSrc2;
+                v44 = 0LL;
+                v45 = 0LL;
+                xxxInitSendValidateMinMaxInfoEx((struct tagWND *)a1, (__int64)&v44, 0LL);
+                TransformShellProvidedRectangle(a1, (int *)&v46, (int *)&v45 + 2, v14, FrameBoundsOverlapInfo, a2);
                 *(_DWORD *)(a1 + 380) |= 0x200000u;
                 *(_QWORD *)&rcDst.left = a1;
                 LOWORD(rcDst.right) = 1;
-                AdvancedWindowPos::MarkWindowAsArranged((AdvancedWindowPos *)a1, v34);
-                v35 = *(_OWORD *)a2;
-                v57 = 0LL;
-                v58 = 0;
-                v59 = v31 | 0x140;
-                v60 = v35;
-                v61 = v4;
-                AdvancedWindowPos::xxxApplyWindowPos((AdvancedWindowPos *)a1, (struct tagWND *)&v57, v36);
+                AdvancedWindowPos::MarkWindowAsArranged((AdvancedWindowPos *)a1, v25);
+                v26 = *(_OWORD *)a2;
+                v47 = 0LL;
+                v48 = 0;
+                v49 = v24 | 0x140;
+                v50 = v26;
+                v51 = v4;
+                AdvancedWindowPos::xxxApplyWindowPos((AdvancedWindowPos *)a1, (struct tagWND *)&v47, v27);
                 *(_DWORD *)(a1 + 380) |= 0x4000000u;
                 DwmNotifyMoveReason::~DwmNotifyMoveReason((DwmNotifyMoveReason *)&rcDst);
-                CSaveRestoreCheckPoint::~CSaveRestoreCheckPoint((CSaveRestoreCheckPoint *)&v51);
-                v37 = *(_QWORD *)(*(_QWORD *)(a1 + 40) + 256LL);
-                if ( v27 != v37 )
+                CSaveRestoreCheckPoint::~CSaveRestoreCheckPoint((CSaveRestoreCheckPoint *)&v41);
+                v28 = *(_QWORD *)(*(_QWORD *)(a1 + 40) + 256LL);
+                if ( v21 != v28 )
                 {
-                  v38 = (struct tagWND *)ValidateHmonitorNoRip(v37);
-                  v39 = PtiCurrent();
-                  Win32HM_LockIntoThread<1>((__int64)v39, (__int64)v38, (__int64 *)&rcSrc2.left);
-                  AdvancedWindowPos::xxxMigrateCheckpoint((AdvancedWindowPos *)a1, v38, v40, v41);
+                  v29 = (struct tagWND *)ValidateHmonitorNoRip(v28);
+                  v30 = PtiCurrent();
+                  Win32HM_LockIntoThread<1>((__int64)v30, (__int64)v29, (__int64 *)&rcSrc2.left);
+                  AdvancedWindowPos::xxxMigrateCheckpoint((AdvancedWindowPos *)a1, v29, v31);
                   Win32HMThreadLockBase<tagKL,1,0>::~Win32HMThreadLockBase<tagKL,1,0>(&rcSrc2);
                 }
                 if ( !IsArranged((const struct tagWND *)a1) )
@@ -217,11 +203,11 @@ char __fastcall WindowArrangement::xxxSetSnapArrangementPos(__int64 a1, __int64 
           }
         }
       }
-      Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(v49, v18);
+      Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(v39, v16);
     }
   }
-  v42 = Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v14);
-  if ( v42 )
+  v32 = Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v12);
+  if ( v32 )
   {
     if ( v5 )
     {
@@ -229,16 +215,16 @@ char __fastcall WindowArrangement::xxxSetSnapArrangementPos(__int64 a1, __int64 
     }
     if ( (a3 & 1) != 0 )
     {
-      LastWokenThread::Set(*(_QWORD *)(v42 + 16), 1LL, 0LL);
+      LastWokenThread::Set(*(_QWORD *)(v32 + 16), 1LL, 0LL);
     }
     if ( ShellWindowManagement::WindowSubjectToBehavior(a1, 16LL, 0, 1) )
     {
-      LOBYTE(v43) = 1;
-      NotifyShell::TrackedWindowPosChanged((NotifyShell *)a1, v43);
+      LOBYTE(v33) = 1;
+      NotifyShell::TrackedWindowPosChanged((NotifyShell *)a1, v33);
     }
   }
-  Win32HMThreadLockBase<tagMONITOR,1,1>::~Win32HMThreadLockBase<tagMONITOR,1,1>(v49);
-  Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v44);
-  CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v53, v45);
+  Win32HMThreadLockBase<tagMONITOR,1,1>::~Win32HMThreadLockBase<tagMONITOR,1,1>(v39);
+  Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v34);
+  CDwmNotifyBatch::~CDwmNotifyBatch((CDwmNotifyBatch *)v43, v35);
   return v5;
 }

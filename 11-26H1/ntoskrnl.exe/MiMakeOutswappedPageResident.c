@@ -119,7 +119,7 @@ unsigned __int64 __fastcall MiMakeOutswappedPageResident(__int64 a1, LONG *a2, _
     {
       break;
     }
-    v11 = MiLockTransitionLeafPageEx((ULONG_PTR)v7, v49, 0LL);
+    v11 = MiLockTransitionLeafPageEx((ULONG_PTR)v7, v49, 0);
     v12 = *v7;
     v13 = v11;
     if ( (*v7 & 0x800) == 0 )

@@ -38,13 +38,12 @@ __int64 __fastcall MiWalkPagesOnLists(__int64 a1, __int64 a2, int a3, __int64 a4
   LONG *v23; // r13
   unsigned __int64 v24; // rsi
   _QWORD *v25; // r15
-  __int64 v26; // rdx
-  __int64 v27; // r8
+  __int64 v26; // r8
+  unsigned __int64 v27; // rdi
   unsigned __int64 v28; // rdi
-  unsigned __int64 v29; // rdi
-  unsigned int v30; // ecx
-  LONG *v31; // [rsp+38h] [rbp-40h]
-  unsigned int v33; // [rsp+98h] [rbp+20h]
+  unsigned int v29; // ecx
+  LONG *v30; // [rsp+38h] [rbp-40h]
+  unsigned int v32; // [rsp+98h] [rbp+20h]
 
   v5 = a3;
   v6 = a2;
@@ -79,7 +78,7 @@ LABEL_37:
         v9 = v6 + v20;
 LABEL_38:
         v21 = v8;
-        v33 = v8;
+        v32 = v8;
         CurrentIrql = KeGetCurrentIrql();
         if ( CurrentIrql != 2 )
         {
@@ -91,7 +90,7 @@ LABEL_38:
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
         }
         v23 = (LONG *)(v9 + 32);
-        v31 = (LONG *)(v9 + 32);
+        v30 = (LONG *)(v9 + 32);
         ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v9 + 32));
         v24 = *(_QWORD *)v9;
         if ( v24 != 0x3FFFFFFFFFLL )
@@ -101,15 +100,15 @@ LABEL_38:
             v25 = (_QWORD *)(48 * v24 - 0x220000000000LL);
             if ( !MiIsPfnFileOnly((__int64)v25) )
             {
-              if ( v5 == 2 && MiIsDecayPfn(v24, v26) )
+              if ( v5 == 2 && MiIsDecayPfn(v24) )
               {
-                v28 = v25[2];
-                if ( qword_140E2DB00 && (v28 & 0x10) == 0 )
+                v27 = v25[2];
+                if ( qword_140E2DB00 && (v27 & 0x10) == 0 )
                 {
-                  v28 &= qword_140E2DB08;
+                  v27 &= qword_140E2DB08;
                 }
-                v29 = (v28 >> 12) & 0xFFFFFFFFFFLL;
-                if ( v29 == v24 )
+                v28 = (v27 >> 12) & 0xFFFFFFFFFFLL;
+                if ( v28 == v24 )
                 {
                   goto LABEL_48;
                 }
@@ -117,15 +116,15 @@ LABEL_38:
                 {
                   if ( a1 )
                   {
-                    MiMirrorAddPagesToBrownList(0, v29, 1uLL);
+                    MiMirrorAddPagesToBrownList(0, v28, 1uLL);
                   }
                   else
                   {
-                    MiUpdateLargePageCandidateValue(v6, v29, 3, 3, 0LL);
+                    MiUpdateLargePageCandidateValue(v6, v28, 3, 3, 0LL);
                   }
-                  v29 = *(_QWORD *)(48 * v29 - 0x220000000000LL) & 0xFFFFFFFFFFLL;
+                  v28 = *(_QWORD *)(48 * v28 - 0x220000000000LL) & 0xFFFFFFFFFFLL;
                 }
-                while ( v29 != v24 );
+                while ( v28 != v24 );
               }
               else if ( a1 )
               {
@@ -135,15 +134,15 @@ LABEL_38:
               {
                 MiUpdateLargePageCandidateValue(v6, v24, 3, 3, 0LL);
               }
-              v27 = 0x3FFFFFFFFFLL;
+              v26 = 0x3FFFFFFFFFLL;
             }
 LABEL_48:
             v24 = *v25 & 0xFFFFFFFFFFLL;
-            if ( v24 == v27 )
+            if ( v24 == v26 )
             {
               v8 = a5;
-              v23 = v31;
-              v21 = v33;
+              v23 = v30;
+              v21 = v32;
               break;
             }
           }
@@ -157,9 +156,9 @@ LABEL_48:
         __writecr8(CurrentIrql);
         if ( v5 == 2 )
         {
-          v30 = v8;
+          v29 = v8;
           v5 = (v8++ == 7) + 1;
-          if ( v30 == 7 )
+          if ( v29 == 7 )
           {
             v8 = 0;
           }

@@ -147,7 +147,7 @@ LABEL_28:
       *(_QWORD *)v1 = v13;
       if ( v14 )
       {
-        MiWritePteShadow(v1, v13);
+        MiWritePteShadow(v1);
       }
       MiUnlinkPageFromListEx(48 * v12 - 0x220000000000LL, 0);
       MiInsertPageInFreeOrZeroedList(v12, 2);

@@ -39,8 +39,7 @@ unsigned __int64 __fastcall B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_EN
     *(_QWORD *)(v4 + v5 + 8) = v9;
     result = B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_ENTRY,4096,NP_CONTEXT,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeFindLeafSiblingEx(
                a1,
-               a2,
-               (__int64)&v6[2 * (unsigned __int16)v8 + 2]);
+               a2);
     if ( result )
     {
       if ( result == -1LL )

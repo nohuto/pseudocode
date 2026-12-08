@@ -19,7 +19,7 @@ __int64 __fastcall std::filesystem::path::filename(__int64 a1, __int64 a2)
   char *v8; // r8
   _QWORD v10[4]; // [rsp+28h] [rbp-20h] BYREF
 
-  v3 = (std::filesystem *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1, a2, a1);
+  v3 = (std::filesystem *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
   v5 = (char *)v3 + 2 * *(_QWORD *)(v4 + 16);
   v6 = v5;
   if ( std::filesystem::_Find_relative_path(v3, v5, (const unsigned __int16 *)v4) != (const unsigned __int16 *)v5 )

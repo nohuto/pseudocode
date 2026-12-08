@@ -15,13 +15,11 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         void **a3)
 {
   unsigned int CanCastTo; // ecx
-  __int64 v4; // r8
-  _DWORD *v5; // r10
-  __int64 v6; // r11
+  _DWORD *v4; // r10
   BOOL IsEqualGUID; // eax
-  _QWORD *v8; // r8
-  __int64 v9; // r9
-  _DWORD *v10; // r10
+  _QWORD *v6; // r8
+  __int64 v7; // r9
+  _DWORD *v8; // r10
 
   if ( *(_DWORD *)a2 == -62389853
     && *(_DWORD *)(a2 + 4) == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
@@ -36,18 +34,17 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(a1 + 40), (const struct _GUID *)a2, a3);
     if ( CanCastTo == -2147467262 )
     {
-      IsEqualGUID = InlineIsEqualGUID(v5, &GUID_2122d367_9c2a_4d30_ba5e_105a9e2c3965, v4, v6 + 32);
+      IsEqualGUID = InlineIsEqualGUID(v4, &GUID_2122d367_9c2a_4d30_ba5e_105a9e2c3965);
       CanCastTo = 0;
       if ( IsEqualGUID )
       {
-        *v8 = v9;
+        *v6 = v7;
       }
       else
       {
         return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ITabletModeChrome>::CanCastTo(
-                               v9 + 8,
-                               v10,
-                               (__int64)v8);
+                               v7 + 8,
+                               v8);
       }
     }
   }

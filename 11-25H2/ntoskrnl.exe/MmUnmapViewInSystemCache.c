@@ -224,7 +224,7 @@ void __fastcall MmUnmapViewInSystemCache(ULONG_PTR BugCheckParameter3, ULONG_PTR
           v42 = _InterlockedExchange64(v6, CLFS_LSN_NULL_EXT);
           if ( MiPteInShadowRange((unsigned __int64)v6) )
           {
-            MiWritePteShadow((__int64)v6, CLFS_LSN_NULL_EXT);
+            MiWritePteShadow((__int64)v6);
           }
           if ( (v42 & 0x20) != 0 || !_bittest64(&MiFlags, 0x24u) || (unsigned __int64)v6 < 0xFFFFF6C000000000uLL )
           {

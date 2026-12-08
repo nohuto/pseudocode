@@ -204,7 +204,7 @@ char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
   CmpAttachToRegistryProcess((__int64)v42);
   CmpLockRegistryExclusive();
   CmpInitializePreloadedHives(BugCheckParameter3, 0);
-  Hive = CmpCreateHive(&CmpMasterHive, 0, 1LL, 0, 0LL, 0LL, 0LL, 0x20000, 0LL, 0LL, 0LL, (__int64)BugCheckParameter4);
+  Hive = CmpCreateHive(&CmpMasterHive, 0, 1u, 0, 0LL, 0LL, 0LL, 0x20000, 0LL, 0LL, 0LL, (__int64)BugCheckParameter4);
   if ( Hive < 0 )
   {
     KeBugCheckEx(0x67u, 1uLL, 2uLL, Hive, (ULONG_PTR)BugCheckParameter4);
@@ -311,7 +311,7 @@ char __fastcall CmInitSystem1(ULONG_PTR BugCheckParameter3)
     CmpUpdateStateSeparationHiveOptions();
   }
   memset(BugCheckParameter4, 0, sizeof(BugCheckParameter4));
-  v23 = CmpCreateHive((ULONG_PTR *)v39, 0, 1LL, 0, 0LL, 0LL, 0LL, 0x20000, 0LL, 0LL, 0LL, (__int64)BugCheckParameter4);
+  v23 = CmpCreateHive((ULONG_PTR *)v39, 0, 1u, 0, 0LL, 0LL, 0LL, 0x20000, 0LL, 0LL, 0LL, (__int64)BugCheckParameter4);
   v24 = v23;
   if ( v23 < 0 )
   {

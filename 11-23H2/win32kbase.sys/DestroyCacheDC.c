@@ -45,7 +45,7 @@ __int64 __fastcall DestroyCacheDC(char *a1, __int64 a2)
   v5 = 0;
   if ( !a1 )
   {
-    GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+    GreLockVisRgn();
     v5 = 1;
     v3 = (char *)gpDispInfo + 24;
     for ( i = (char *)*((_QWORD *)gpDispInfo + 3); i; i = *(char **)i )
@@ -62,7 +62,7 @@ LABEL_2:
   if ( !v3 )
   {
 LABEL_33:
-    GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+    GreUnlockVisRgn();
     return 0LL;
   }
   v6 = *(_QWORD *)v3;
@@ -141,7 +141,7 @@ LABEL_35:
 LABEL_19:
   if ( v5 )
   {
-    GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+    GreUnlockVisRgn();
   }
   return v4;
 }

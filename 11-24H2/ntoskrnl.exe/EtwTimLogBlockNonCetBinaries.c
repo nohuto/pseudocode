@@ -179,7 +179,7 @@ void __fastcall EtwTimLogBlockNonCetBinaries(int a1, __int64 a2, int a3, int a4,
   {
     v24 = &MITIGATION_ENFORCE_BLOCK_NON_CET_BINARIES;
   }
-  if ( (unsigned int)Feature_ThreatintDeadlockFix__private_IsEnabledDeviceUsageNoInline((__int64)&a6, (__int64)&v77) )
+  if ( (unsigned int)Feature_ThreatintDeadlockFix__private_IsEnabledDeviceUsageNoInline() )
   {
     EtwWriteEx(EtwSecurityMitigationsRegHandle, v24, 0LL, 1u, 0LL, 0LL, UserDataCount, &UserData);
   }

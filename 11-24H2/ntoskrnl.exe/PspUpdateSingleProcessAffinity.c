@@ -24,7 +24,7 @@ void __fastcall PspUpdateSingleProcessAffinity(__int64 a1, __int64 a2, struct _K
     v6 = (signed __int64 *)(a2 + 456);
     LODWORD(v9) = 0;
     v7 = 0;
-    v8 = KeAbPreAcquire(a2 + 456, 0LL, 0LL);
+    v8 = KeAbPreAcquire(a2 + 456, 0LL);
     if ( _InterlockedCompareExchange64(v6, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v6, 0, v8, (__int64)v6);

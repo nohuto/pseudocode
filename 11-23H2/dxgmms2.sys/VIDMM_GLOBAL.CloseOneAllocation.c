@@ -295,7 +295,7 @@ LABEL_55:
     if ( *(int *)(v10 + 328) <= 0 )
     {
       WdLogSingleEntry1(1LL, 491LL);
-      DxgkLogInternalTriageEvent(v33, 262146LL, v34, (__int64)L"m_OwnerAcquireCount > 0", 491LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v33, 262146LL, v34);
     }
     ++*(_DWORD *)(v10 + 328);
   }
@@ -317,12 +317,12 @@ LABEL_55:
     if ( *(_QWORD *)(v10 + 320) )
     {
       WdLogSingleEntry1(1LL, 515LL);
-      DxgkLogInternalTriageEvent(v38, 262146LL, v39, (__int64)L"NULL == m_OwningThread", 515LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v38, 262146LL, v39);
     }
     if ( *(_DWORD *)(v10 + 328) )
     {
       WdLogSingleEntry1(1LL, 516LL);
-      DxgkLogInternalTriageEvent(v40, 262146LL, v41, (__int64)L"0 == m_OwnerAcquireCount", 516LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v40, 262146LL, v41);
     }
     *(_QWORD *)(v10 + 320) = KeGetCurrentThread();
     *(_DWORD *)(v10 + 328) = 1;
@@ -421,7 +421,7 @@ LABEL_55:
   if ( *(int *)(v10 + 328) <= 0 )
   {
     WdLogSingleEntry1(1LL, 535LL);
-    DxgkLogInternalTriageEvent(v53, 262146LL, v54, (__int64)L"m_OwnerAcquireCount > 0", 535LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v53, 262146LL, v54);
   }
   v46 = (*(_DWORD *)(v10 + 328))-- == 1;
   if ( v46 )
@@ -489,15 +489,7 @@ LABEL_111:
     if ( p_Blink && p_Blink[1] == (_LIST_ENTRY *)KeGetCurrentThread() )
     {
       WdLogSingleEntry1(1LL, 1453LL);
-      DxgkLogInternalTriageEvent(
-        v64,
-        262146LL,
-        v65,
-        (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-        1453LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v64, 262146LL, v65);
     }
     KeEnterCriticalRegion();
     if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)p_Blink, 0) )

@@ -77,7 +77,7 @@ char __fastcall MiSignalLargePageRebuild(__int64 a1)
             --v13;
           }
           while ( v13 );
-          if ( v10 >> 3 >= v7 || !(unsigned int)MiWakeLargePageRebuild(a1, i, 1, (__int64)v12) )
+          if ( v10 >> 3 >= v7 || !(unsigned int)MiWakeLargePageRebuild(a1, i, 1) )
           {
 LABEL_16:
             *(_BYTE *)(v5 + 5186) = 8;

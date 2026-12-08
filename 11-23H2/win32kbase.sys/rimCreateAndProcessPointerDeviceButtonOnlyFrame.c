@@ -48,7 +48,7 @@ NTSTATUS __fastcall rimCreateAndProcessPointerDeviceButtonOnlyFrame(
     rimProcessPointerDeviceButtonContact((__int64)a1, a2, (__int64)a3, a4, v13[0]);
     rimProcessMissingPointerDeviceContacts((__int64)a1, (__int64)a2, 0);
     RIMAbArbitratePointerDeviceFrame(a1, (__int64)a2);
-    result = RIMCompletePointerDeviceFrame(a1, a2, 1u);
+    result = RIMCompletePointerDeviceFrame(a1, a2);
   }
   else
   {

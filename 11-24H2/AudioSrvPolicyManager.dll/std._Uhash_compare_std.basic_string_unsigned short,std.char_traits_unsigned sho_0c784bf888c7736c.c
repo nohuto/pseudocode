@@ -17,33 +17,32 @@
 
 __int64 __fastcall std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring>(
         __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a2)
 {
-  bool v3; // al
-  _QWORD *v4; // rdx
-  __int64 v5; // r9
-  unsigned __int64 v6; // r8
-  __int64 v7; // rcx
-  unsigned __int64 v8; // r9
-  __int64 v9; // rax
+  bool v2; // al
+  _QWORD *v3; // rdx
+  __int64 v4; // r9
+  unsigned __int64 v5; // r8
+  __int64 v6; // rcx
+  unsigned __int64 v7; // r9
+  __int64 v8; // rax
 
-  v3 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a2, a2, a3, *(_QWORD *)(a2 + 16));
-  v6 = 0LL;
-  if ( v3 )
+  v2 = std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a2);
+  v5 = 0LL;
+  if ( v2 )
   {
-    v4 = (_QWORD *)*v4;
+    v3 = (_QWORD *)*v3;
   }
-  v7 = 0xCBF29CE484222325uLL;
-  v8 = 2 * v5;
-  if ( v8 )
+  v6 = 0xCBF29CE484222325uLL;
+  v7 = 2 * v4;
+  if ( v7 )
   {
     do
     {
-      v9 = *((unsigned __int8 *)v4 + v6++);
-      v7 = 0x100000001B3LL * (v9 ^ v7);
+      v8 = *((unsigned __int8 *)v3 + v5++);
+      v6 = 0x100000001B3LL * (v8 ^ v6);
     }
-    while ( v6 < v8 );
+    while ( v5 < v7 );
   }
-  return v7;
+  return v6;
 }

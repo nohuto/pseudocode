@@ -219,7 +219,7 @@ LABEL_73:
       L"SystemSleepCheckpoint",
       (__int64)&SYSTEM_SLEEP_ETW_CHECKPOINT_GUID,
       (__int64)&v39,
-      1u,
+      1,
       1);
   }
   if ( (a1 & 0x1000) != 0 )
@@ -290,7 +290,7 @@ LABEL_77:
       L"SystemSleepCheckpoint",
       (__int64)&SYSTEM_SLEEP_ETW_CHECKPOINT_GUID,
       (__int64)&v39,
-      1u,
+      1,
       1);
   }
   HalpSaveStateSync = 0;

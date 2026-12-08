@@ -19,143 +19,141 @@
  *     KxTryToAcquireSpinLock
  */
 
-__int64 __fastcall KiSrcuReportQuiescent(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall KiSrcuReportQuiescent(__int64 a1, __int64 a2)
 {
-  __int64 v5; // r13
-  unsigned int v6; // r12d
-  __int64 *v7; // rdi
-  __int64 v8; // r15
-  int v9; // r14d
-  __int64 v10; // rbp
+  __int64 v3; // r13
+  unsigned int v4; // r12d
+  __int64 *v5; // rdi
+  __int64 v6; // r15
+  int v7; // r14d
+  __int64 v8; // rbp
   unsigned __int8 CurrentIrql; // bl
-  unsigned __int8 v12; // cl
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  int v15; // eax
-  __int64 v16; // r8
-  __int64 v17; // r9
-  unsigned __int64 v18; // r14
-  unsigned __int64 v19; // rax
-  __int64 v20; // rbp
-  __int64 v21; // rax
-  unsigned __int64 v22; // rcx
-  unsigned __int64 v23; // rdi
-  __int64 v24; // rsi
+  unsigned __int8 v10; // cl
+  __int64 v11; // rdx
+  int v12; // eax
+  __int64 v13; // r8
+  __int64 v14; // r9
+  unsigned __int64 v15; // r14
+  unsigned __int64 v16; // rax
+  __int64 v17; // rbp
+  __int64 v18; // rax
+  unsigned __int64 v19; // rcx
+  unsigned __int64 v20; // rdi
+  __int64 v21; // rsi
   __int64 i; // r15
-  signed __int64 v27; // r8
-  __int64 *v28; // [rsp+68h] [rbp+10h]
+  signed __int64 v24; // r8
+  __int64 *v25; // [rsp+68h] [rbp+10h]
 
-  v5 = *(_QWORD *)(a1 + 56);
-  v6 = 1;
-  v7 = *(__int64 **)(a1 + 40);
-  v8 = a2;
-  v9 = 1;
-  v10 = **(_QWORD **)(a1 + 48);
-  v28 = (__int64 *)(a1 + 32);
+  v3 = *(_QWORD *)(a1 + 56);
+  v4 = 1;
+  v5 = *(__int64 **)(a1 + 40);
+  v6 = a2;
+  v7 = 1;
+  v8 = **(_QWORD **)(a1 + 48);
+  v25 = (__int64 *)(a1 + 32);
   CurrentIrql = KeGetCurrentIrql();
   if ( CurrentIrql < 2u )
   {
-    v12 = KeGetCurrentIrql();
+    v10 = KeGetCurrentIrql();
     __writecr8(2uLL);
     if ( KiIrqlFlags )
     {
       LOBYTE(a2) = 2;
-      KiRaiseIrqlProcessIrqlFlags(v12, a2);
+      KiRaiseIrqlProcessIrqlFlags(v10, a2);
     }
   }
-  while ( v7 )
+  while ( v5 )
   {
-    if ( !KxTryToAcquireSpinLock((volatile signed __int32 *)v7 + 4) )
+    if ( !KxTryToAcquireSpinLock((volatile signed __int32 *)v5 + 4) )
     {
-      if ( v9 )
+      if ( v7 )
       {
-        KiSrcuNotifyGracePeriodStarted(v5, a1);
+        KiSrcuNotifyGracePeriodStarted(v3, a1);
       }
       else
       {
-        _BitScanForward64(&v22, **(_QWORD **)(a1 + 48));
-        v23 = *(_QWORD *)v7[1];
-        v24 = a1 - (v22 << 6);
-        for ( i = v8 - 1; v23; v23 >>= 1 )
+        _BitScanForward64(&v19, **(_QWORD **)(a1 + 48));
+        v20 = *(_QWORD *)v5[1];
+        v21 = a1 - (v19 << 6);
+        for ( i = v6 - 1; v20; v20 >>= 1 )
         {
-          if ( (v23 & 1) != 0 )
+          if ( (v20 & 1) != 0 )
           {
-            *(_QWORD *)(v24 + 32) = i;
-            KiSrcuNotifyGracePeriodStarted(v5, v24);
+            *(_QWORD *)(v21 + 32) = i;
+            KiSrcuNotifyGracePeriodStarted(v3, v21);
           }
-          v24 += 64LL;
+          v21 += 64LL;
         }
       }
       goto LABEL_28;
     }
-    v14 = v7[5];
-    if ( (v14 & v10) != 0 )
+    if ( (v5[5] & v8) != 0 )
     {
       goto LABEL_20;
     }
-    v15 = KiSrcuCompareGraceSequence(v8, v7[3], v14, v7[3]);
-    if ( v15 < 0 )
+    v12 = KiSrcuCompareGraceSequence(v6, v5[3]);
+    if ( v12 < 0 )
     {
       goto LABEL_20;
     }
-    if ( v16 )
+    if ( v13 )
     {
-      if ( v15 > 0 )
+      if ( v12 > 0 )
       {
-        v8 = v17;
-        v7[6] |= v10 | v16;
+        v6 = v14;
+        v5[6] |= v8 | v13;
       }
     }
     else
     {
-      v7[3] = v8;
+      v5[3] = v6;
     }
-    *v28 = v8;
-    v7[5] |= v10;
-    if ( v7[5] != *(_QWORD *)v7[1] )
+    *v25 = v6;
+    v5[5] |= v8;
+    if ( v5[5] != *(_QWORD *)v5[1] )
     {
 LABEL_20:
-      KxReleaseSpinLock(v7 + 2);
+      KxReleaseSpinLock(v5 + 2);
 LABEL_28:
       if ( CurrentIrql < 2u )
       {
         if ( KiIrqlFlags )
         {
-          LOBYTE(v13) = CurrentIrql;
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v13);
+          LOBYTE(v11) = CurrentIrql;
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v11);
         }
         __writecr8(CurrentIrql);
       }
       return 0LL;
     }
-    if ( v9 )
+    if ( v7 )
     {
-      v18 = v7[6];
-      if ( v18 )
+      v15 = v5[6];
+      if ( v15 )
       {
-        _BitScanForward64(&v19, **(_QWORD **)(a1 + 48));
-        v20 = a1 - ((unsigned __int64)(unsigned int)v19 << 6);
+        _BitScanForward64(&v16, **(_QWORD **)(a1 + 48));
+        v17 = a1 - ((unsigned __int64)(unsigned int)v16 << 6);
         do
         {
-          if ( (v18 & 1) != 0 )
+          if ( (v15 & 1) != 0 )
           {
-            *(_QWORD *)(v20 + 32) = v8;
-            KiSrcuNotifyGracePeriodStarted(v5, v20);
+            *(_QWORD *)(v17 + 32) = v6;
+            KiSrcuNotifyGracePeriodStarted(v3, v17);
           }
-          v20 += 64LL;
-          v18 >>= 1;
+          v17 += 64LL;
+          v15 >>= 1;
         }
-        while ( v18 );
+        while ( v15 );
       }
     }
-    v7[5] = 0LL;
-    v7[6] = 0LL;
-    KxReleaseSpinLock(v7 + 2);
-    v9 = 0;
-    v28 = v7 + 4;
-    v21 = v7[1];
-    v7 = (__int64 *)*v7;
-    v10 = *(_QWORD *)(v21 + 8);
+    v5[5] = 0LL;
+    v5[6] = 0LL;
+    KxReleaseSpinLock(v5 + 2);
+    v7 = 0;
+    v25 = v5 + 4;
+    v18 = v5[1];
+    v5 = (__int64 *)*v5;
+    v8 = *(_QWORD *)(v18 + 8);
   }
   if ( CurrentIrql < 2u )
   {
@@ -166,11 +164,11 @@ LABEL_28:
     }
     __writecr8(CurrentIrql);
   }
-  while ( (int)KiSrcuCompareGraceSequence(v8, *(_QWORD *)(v5 + 48), *(_QWORD *)(v5 + 48), a4) > 0 )
+  while ( (int)KiSrcuCompareGraceSequence(v6, *(_QWORD *)(v3 + 48)) > 0 )
   {
-    if ( v27 == _InterlockedCompareExchange64((volatile signed __int64 *)(v5 + 48), v8, v27) )
+    if ( v24 == _InterlockedCompareExchange64((volatile signed __int64 *)(v3 + 48), v6, v24) )
     {
-      return v6;
+      return v4;
     }
   }
   return 0;

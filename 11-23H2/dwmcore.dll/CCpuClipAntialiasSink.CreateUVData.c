@@ -196,7 +196,7 @@ _QWORD *__fastcall CCpuClipAntialiasSink::CreateUVData(
     v69.m128_f32[0] = (float)(v64.m128_f32[0] * *(float *)(v81 + v86)) + v67;
     v64.m128_f32[0] = (float)(v64.m128_f32[0] * *(float *)(v81 + v86 + 4)) + v68;
     v84 = _mm_unpacklo_ps(v69, v64).m128_u64[0];
-    lambda_b3835ef70f259f7b8f0c06129dcd6911_::operator()(&v103, (unsigned __int64 *)&v85, (unsigned int *)&v84, v86);
+    lambda_b3835ef70f259f7b8f0c06129dcd6911_::operator()(&v103, (unsigned __int64 *)&v85, (unsigned int *)&v84);
     lambda_2d1d0b9d59cfdef8f44c4926bb7a86e6_::operator()((__int64)&v90, (__int64 *)&Y, v24);
     v26 = v82;
     lambda_2d1d0b9d59cfdef8f44c4926bb7a86e6_::operator()((__int64)&v90, &v85, v82 + v24);
@@ -395,7 +395,7 @@ LABEL_55:
     v11.m128_f32[0] = (float)((float)(1.0 - v31.m128_f32[0]) * *(float *)((int)v73 + v86 + 4))
                     + (float)(v31.m128_f32[0] * *(float *)(v76 + v86 + 4));
     v89 = _mm_unpacklo_ps(v77, v11).m128_u64[0];
-    lambda_b3835ef70f259f7b8f0c06129dcd6911_::operator()(&v103, &v87, (unsigned int *)&v89, v86);
+    lambda_b3835ef70f259f7b8f0c06129dcd6911_::operator()(&v103, &v87, (unsigned int *)&v89);
     lambda_2d1d0b9d59cfdef8f44c4926bb7a86e6_::operator()((__int64)&v90, (__int64 *)&v88, v24 + (int)(v82 * v71));
     lambda_2d1d0b9d59cfdef8f44c4926bb7a86e6_::operator()((__int64)&v90, (__int64 *)&v87, v24 + (int)(v82 * (v70 + 3)));
   }

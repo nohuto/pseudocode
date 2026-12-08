@@ -23,7 +23,7 @@ __int64 __fastcall SepUpdateAgentIdDescriptor(ULONG_PTR BugCheckParameter2, cons
   result = SepAllocateAgentIdString(a2, (__int64)&v6);
   if ( (int)result >= 0 )
   {
-    v4 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v4 = KeAbPreAcquire(BugCheckParameter2, 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
     {

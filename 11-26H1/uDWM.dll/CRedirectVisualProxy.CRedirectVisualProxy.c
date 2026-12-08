@@ -8,10 +8,9 @@
 
 CRedirectVisualProxy *__fastcall CRedirectVisualProxy::CRedirectVisualProxy(
         CRedirectVisualProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CVisualProxy::CVisualProxy((unsigned int *)this, (__int64)a2, a3, 14LL);
+  CVisualProxy::CVisualProxy((unsigned int *)this);
   *(_QWORD *)this = &CVisualProxy::`vftable';
   return this;
 }

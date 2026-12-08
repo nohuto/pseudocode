@@ -23,43 +23,42 @@ void __fastcall SingleViewExperienceTelemetry::Show::Stop(SingleViewExperienceTe
   int *v11; // rdi
   __int64 v12; // rcx
   const struct _tlgProvider_t *v13; // rax
-  __int64 v14; // r8
-  __int64 v15; // r9
-  const WCHAR *v16; // rcx
-  __int64 v17; // r8
-  unsigned int v18; // [rsp+B0h] [rbp-80h] BYREF
-  int v19; // [rsp+B4h] [rbp-7Ch] BYREF
-  DWORD v20; // [rsp+B8h] [rbp-78h] BYREF
-  int v21; // [rsp+BCh] [rbp-74h] BYREF
-  int v22; // [rsp+C0h] [rbp-70h] BYREF
-  int v23; // [rsp+C4h] [rbp-6Ch] BYREF
-  int v24; // [rsp+C8h] [rbp-68h] BYREF
-  __int64 v25; // [rsp+D0h] [rbp-60h] BYREF
+  __int64 v14; // r9
+  const WCHAR *v15; // rcx
+  __int64 v16; // r8
+  unsigned int v17; // [rsp+B0h] [rbp-80h] BYREF
+  int v18; // [rsp+B4h] [rbp-7Ch] BYREF
+  DWORD v19; // [rsp+B8h] [rbp-78h] BYREF
+  int v20; // [rsp+BCh] [rbp-74h] BYREF
+  int v21; // [rsp+C0h] [rbp-70h] BYREF
+  int v22; // [rsp+C4h] [rbp-6Ch] BYREF
+  int v23; // [rsp+C8h] [rbp-68h] BYREF
+  __int64 v24; // [rsp+D0h] [rbp-60h] BYREF
   EVENT_DESCRIPTOR EventDescriptor; // [rsp+D8h] [rbp-58h] BYREF
-  const WCHAR *v27; // [rsp+E8h] [rbp-48h] BYREF
-  const wchar_t *v28; // [rsp+F0h] [rbp-40h] BYREF
-  const WCHAR *v29; // [rsp+F8h] [rbp-38h] BYREF
-  const wchar_t *v30; // [rsp+100h] [rbp-30h] BYREF
-  const wchar_t *v31; // [rsp+108h] [rbp-28h] BYREF
-  const WCHAR *v32; // [rsp+110h] [rbp-20h] BYREF
-  const wchar_t *v33; // [rsp+118h] [rbp-18h] BYREF
-  const wchar_t *v34; // [rsp+120h] [rbp-10h] BYREF
+  const WCHAR *v26; // [rsp+E8h] [rbp-48h] BYREF
+  const wchar_t *v27; // [rsp+F0h] [rbp-40h] BYREF
+  const WCHAR *v28; // [rsp+F8h] [rbp-38h] BYREF
+  const wchar_t *v29; // [rsp+100h] [rbp-30h] BYREF
+  const wchar_t *v30; // [rsp+108h] [rbp-28h] BYREF
+  const WCHAR *v31; // [rsp+110h] [rbp-20h] BYREF
+  const wchar_t *v32; // [rsp+118h] [rbp-18h] BYREF
+  const wchar_t *v33; // [rsp+120h] [rbp-10h] BYREF
   _EVENT_DATA_DESCRIPTOR UserData; // [rsp+130h] [rbp+0h] BYREF
-  void *v36; // [rsp+140h] [rbp+10h]
-  int v37; // [rsp+148h] [rbp+18h]
-  int v38; // [rsp+14Ch] [rbp+1Ch]
-  __int64 *v39; // [rsp+150h] [rbp+20h]
-  int v40; // [rsp+158h] [rbp+28h]
-  int v41; // [rsp+15Ch] [rbp+2Ch]
-  int *v42; // [rsp+160h] [rbp+30h]
-  int v43; // [rsp+168h] [rbp+38h]
-  int v44; // [rsp+16Ch] [rbp+3Ch]
-  DWORD *v45; // [rsp+170h] [rbp+40h]
-  int v46; // [rsp+178h] [rbp+48h]
-  int v47; // [rsp+17Ch] [rbp+4Ch]
-  int *v48; // [rsp+180h] [rbp+50h]
-  int v49; // [rsp+188h] [rbp+58h]
-  int v50; // [rsp+18Ch] [rbp+5Ch]
+  void *v35; // [rsp+140h] [rbp+10h]
+  int v36; // [rsp+148h] [rbp+18h]
+  int v37; // [rsp+14Ch] [rbp+1Ch]
+  __int64 *v38; // [rsp+150h] [rbp+20h]
+  int v39; // [rsp+158h] [rbp+28h]
+  int v40; // [rsp+15Ch] [rbp+2Ch]
+  int *v41; // [rsp+160h] [rbp+30h]
+  int v42; // [rsp+168h] [rbp+38h]
+  int v43; // [rsp+16Ch] [rbp+3Ch]
+  DWORD *v44; // [rsp+170h] [rbp+40h]
+  int v45; // [rsp+178h] [rbp+48h]
+  int v46; // [rsp+17Ch] [rbp+4Ch]
+  int *v47; // [rsp+180h] [rbp+50h]
+  int v48; // [rsp+188h] [rbp+58h]
+  int v49; // [rsp+18Ch] [rbp+5Ch]
 
   v2 = (int *)*((_QWORD *)this + 34);
   v5 = v2[18];
@@ -72,34 +71,34 @@ void __fastcall SingleViewExperienceTelemetry::Show::Stop(SingleViewExperienceTe
       && (*((_QWORD *)v7 + 2) & 0x200000000000LL) != 0
       && (*((_QWORD *)v7 + 3) & 0x200000000000LL) == *((_QWORD *)v7 + 3) )
     {
-      v21 = a2;
+      v20 = a2;
       CurrentThreadId = GetCurrentThreadId();
       v10 = *((_QWORD *)this + 34);
-      v50 = 0;
-      v47 = 0;
-      v44 = 0;
-      v41 = 0;
-      v20 = CurrentThreadId;
-      v19 = *(_DWORD *)(v10 + 72);
-      v25 = 0x1000000LL;
-      v48 = &v21;
-      v45 = &v20;
-      v42 = &v19;
-      v39 = &v25;
+      v49 = 0;
+      v46 = 0;
+      v43 = 0;
+      v40 = 0;
+      v19 = CurrentThreadId;
+      v18 = *(_DWORD *)(v10 + 72);
+      v24 = 0x1000000LL;
+      v47 = &v20;
+      v44 = &v19;
+      v41 = &v18;
+      v38 = &v24;
       *(_DWORD *)&EventDescriptor.Level = 517;
       UserData.Ptr = *((_QWORD *)v8 + 1);
-      v49 = 4;
-      v46 = 4;
-      v43 = 4;
-      v40 = 8;
+      v48 = 4;
+      v45 = 4;
+      v42 = 4;
+      v39 = 8;
       *(_DWORD *)&EventDescriptor.Id = 184549376;
       EventDescriptor.Keyword = 0x200000000000LL;
       UserData.Size = *(unsigned __int16 *)UserData.Ptr;
-      v36 = &unk_18088F47F;
+      v35 = &unk_18088F47F;
       UserData.Reserved = 2;
-      v37 = 74;
-      v38 = 1;
-      v18 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
+      v36 = 74;
+      v37 = 1;
+      v17 = (unsigned int)&TraceLoggingMetadataEnd - (unsigned int)&TraceLoggingMetadata;
       EventWriteTransfer(*((_QWORD *)v8 + 4), &EventDescriptor, (LPCGUID)(v10 + 8), 0LL, 6u, &UserData);
     }
   }
@@ -107,49 +106,49 @@ void __fastcall SingleViewExperienceTelemetry::Show::Stop(SingleViewExperienceTe
   {
     wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
     v13 = SingleViewExperienceLogging::Provider(v12);
-    if ( *(_DWORD *)v13 > 5u && tlgKeywordOn((__int64)v13, 0x200000000000LL, v14, v13) )
+    if ( *(_DWORD *)v13 > 5u && tlgKeywordOn((__int64)v13, 0x200000000000LL) )
     {
-      v16 = (const WCHAR *)*((_QWORD *)v11 + 15);
-      v17 = *((_QWORD *)this + 34);
-      v28 = (const wchar_t *)*((_QWORD *)v11 + 14);
-      v23 = v11[26];
-      v29 = (const WCHAR *)*((_QWORD *)v11 + 12);
-      v30 = (const wchar_t *)*((_QWORD *)v11 + 11);
-      v24 = v11[20];
-      v31 = (const wchar_t *)*((_QWORD *)v11 + 9);
-      v18 = v11[8];
-      v32 = (const WCHAR *)*((_QWORD *)v11 + 3);
-      v19 = *v11;
-      v33 = (const wchar_t *)*((_QWORD *)v11 + 16);
-      v20 = v11[16];
-      v34 = (const wchar_t *)*((_QWORD *)v11 + 7);
-      v21 = v11[2];
+      v15 = (const WCHAR *)*((_QWORD *)v11 + 15);
+      v16 = *((_QWORD *)this + 34);
+      v27 = (const wchar_t *)*((_QWORD *)v11 + 14);
+      v22 = v11[26];
+      v28 = (const WCHAR *)*((_QWORD *)v11 + 12);
+      v29 = (const wchar_t *)*((_QWORD *)v11 + 11);
+      v23 = v11[20];
+      v30 = (const wchar_t *)*((_QWORD *)v11 + 9);
+      v17 = v11[8];
+      v31 = (const WCHAR *)*((_QWORD *)v11 + 3);
+      v18 = *v11;
+      v32 = (const wchar_t *)*((_QWORD *)v11 + 16);
+      v19 = v11[16];
+      v33 = (const wchar_t *)*((_QWORD *)v11 + 7);
+      v20 = v11[2];
       *(_QWORD *)&EventDescriptor.Id = 0x1000000LL;
-      v25 = 0x1000000LL;
-      v27 = v16;
-      v22 = a2;
+      v24 = 0x1000000LL;
+      v26 = v15;
+      v21 = a2;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
-        v15,
+        v14,
         byte_18088F22B,
-        (const GUID *)(v17 + 8),
-        v15,
-        (__int64)&v25,
+        (const GUID *)(v16 + 8),
+        v14,
+        (__int64)&v24,
         (__int64)&EventDescriptor,
-        (__int64)&v21,
-        &v34,
         (__int64)&v20,
         &v33,
         (__int64)&v19,
         &v32,
         (__int64)&v18,
         &v31,
-        (__int64)&v24,
+        (__int64)&v17,
         &v30,
-        &v29,
         (__int64)&v23,
+        &v29,
         &v28,
+        (__int64)&v22,
         &v27,
-        (__int64)&v22);
+        &v26,
+        (__int64)&v21);
     }
   }
   wil::ActivityBase<TaskbarLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread((__int64)this);

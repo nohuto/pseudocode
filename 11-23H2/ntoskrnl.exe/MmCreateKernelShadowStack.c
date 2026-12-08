@@ -23,8 +23,8 @@
 __int64 __fastcall MmCreateKernelShadowStack(
         unsigned __int64 a1,
         int a2,
-        unsigned int a3,
-        __int64 a4,
+        char a3,
+        unsigned int a4,
         _QWORD *a5,
         _QWORD *a6)
 {
@@ -39,18 +39,18 @@ __int64 __fastcall MmCreateKernelShadowStack(
   PSLIST_ENTRY v16; // rbp
   unsigned __int64 v17; // rcx
   unsigned int v18; // ebx
-  __int64 v19; // r8
-  struct _KPRCB *CurrentPrcb; // r9
-  __int64 v21; // rax
-  ULONG_PTR v22; // rbp
-  __int64 v23; // rdx
+  __int64 v19; // rax
+  ULONG_PTR v20; // rbp
+  __int64 v21; // rdx
+  BOOL v22; // r14d
+  unsigned __int64 v23; // r8
   struct _KPRCB *v24; // r9
-  BOOL v25; // r14d
-  unsigned __int64 v26; // r8
-  __int64 v27; // rdx
-  bool v28; // zf
-  signed __int32 v29; // eax
-  int v30; // eax
+  __int64 v25; // rdx
+  bool v26; // zf
+  signed __int32 v27; // eax
+  int v28; // eax
+  unsigned __int64 v29; // r8
+  struct _KPRCB *CurrentPrcb; // r9
   __int64 CachedResidentAvailable; // rdx
   signed __int32 v32; // eax
   int BugCheckParameter4; // [rsp+20h] [rbp-58h]
@@ -75,12 +75,12 @@ __int64 __fastcall MmCreateKernelShadowStack(
   }
   if ( (a3 & 0x10) == 0
     || a2 != 2
-    || (v12 = KeGetCurrentPrcb(), v12->SchedulerSubNode->Affinity.Reserved[0] != (_DWORD)a4)
+    || (v12 = KeGetCurrentPrcb(), v12->SchedulerSubNode->Affinity.Reserved[0] != a4)
     || !v12->CachedShadowStack )
   {
     v13 = a6;
 LABEL_13:
-    v15 = v11[1].Alignment + 25408LL * (unsigned int)a4 + 32 * (v8 + 728);
+    v15 = v11[1].Alignment + 25408LL * a4 + 32 * (v8 + 728);
     if ( FirstEntrySList((PSLIST_HEADER)v15) )
     {
       v16 = RtlpInterlockedPopEntrySList((PSLIST_HEADER)v15);
@@ -98,7 +98,7 @@ LABEL_13:
     ++*(_DWORD *)(v15 + 20);
     v6 = v36;
 LABEL_21:
-    if ( !(unsigned int)MiChargeCommit((__int64)v11, 1uLL, (a3 >> 1) & 1, a4) )
+    if ( !(unsigned int)MiChargeCommit((__int64)v11, 1uLL, (a3 & 2) != 0) )
     {
       return (unsigned int)-1073741523;
     }
@@ -107,19 +107,19 @@ LABEL_21:
       v18 = -1073741670;
       goto LABEL_64;
     }
-    v21 = MiReservePtes((__int64)&unk_140C68520, 3u);
-    v22 = v21;
-    if ( !v21 )
+    v19 = MiReservePtes((__int64)&unk_140C68520, 3u);
+    v20 = v19;
+    if ( !v19 )
     {
       v18 = -1073741670;
       goto LABEL_51;
     }
-    if ( !(unsigned int)MiAllocateKernelStackPages((__int64)v11, v21 + 8, 1LL, a1, v6, a3, &v35) )
+    if ( !(unsigned int)MiAllocateKernelStackPages((__int64)v11, v19 + 8, 1LL, a1, v6, a3, &v35) )
     {
       v18 = -1073741670;
-      MiReleasePtes(&unk_140C68520, v22, 3LL);
+      MiReleasePtes(&unk_140C68520, v20, 3LL);
 LABEL_51:
-      v19 = 1LL;
+      v29 = 1LL;
       if ( v11 == (_SLIST_HEADER *)&MiSystemPartition )
       {
         CurrentPrcb = KeGetCurrentPrcb();
@@ -134,9 +134,9 @@ LABEL_51:
                       (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
                       CachedResidentAvailable + 1,
                       CachedResidentAvailable);
-              v28 = (_DWORD)CachedResidentAvailable == v32;
+              v26 = (_DWORD)CachedResidentAvailable == v32;
               LODWORD(CachedResidentAvailable) = v32;
-              if ( v28 )
+              if ( v26 )
               {
                 goto LABEL_64;
               }
@@ -149,82 +149,82 @@ LABEL_51:
                                                     192,
                                                     CachedResidentAvailable) )
           {
-            v19 = (int)CachedResidentAvailable - 192 + 1LL;
+            v29 = (int)CachedResidentAvailable - 192 + 1LL;
           }
         }
       }
-      if ( v19 )
+      if ( v29 )
       {
-        v19 = _InterlockedExchangeAdd64((volatile signed __int64 *)&v11[1080], v19);
+        _InterlockedExchangeAdd64((volatile signed __int64 *)&v11[1080], v29);
       }
 LABEL_64:
-      MiReturnCommit((__int64)v11, 1uLL, v19, (__int64)CurrentPrcb);
+      MiReturnCommit((__int64)v11, 1uLL);
       return v18;
     }
-    v25 = MiCheckSlabPfnBitmap(48 * v35 - 0x220000000000LL, 1LL, 1) != 0;
-    if ( !v25 )
+    v22 = MiCheckSlabPfnBitmap(48 * v35 - 0x220000000000LL, 1LL, 1) != 0;
+    if ( !v22 )
     {
 LABEL_41:
       _InterlockedExchangeAdd64((volatile signed __int64 *)&v11[1118], 1uLL);
       if ( (_BYTE)KiKernelCetEnabled )
       {
-        v30 = VslAllocateKernelShadowStack((__int64)(v22 << 25) >> 16, v23, v8, &v35, BugCheckParameter4, a6);
-        v18 = v30;
-        if ( v30 >= 0 )
+        v28 = VslAllocateKernelShadowStack((__int64)(v20 << 25) >> 16, v21, v8, &v35, BugCheckParameter4, a6);
+        v18 = v28;
+        if ( v28 >= 0 )
         {
           v18 = 0;
-          *a5 = (__int64)((v22 << 25) + 805306368) >> 16;
+          *a5 = (__int64)((v20 << 25) + 805306368) >> 16;
           return v18;
         }
-        if ( v30 == -1073741800 || v30 == -1073741811 || v30 == -1073741790 || v30 == -1073741757 )
+        if ( v28 == -1073741800 || v28 == -1073741811 || v28 == -1073741790 || v28 == -1073741757 )
         {
-          KeBugCheckEx(0x1Au, 0x3500uLL, v22, v8, v30);
+          KeBugCheckEx(0x1Au, 0x3500uLL, v20, v8, v28);
         }
       }
       else
       {
         v18 = -1073741637;
       }
-      MiDeleteKernelShadowStack(v22, v23, 0LL);
+      MiDeleteKernelShadowStack(v20, v21, 0LL);
       return v18;
     }
-    v26 = v25;
+    v23 = v22;
     if ( v11 == (_SLIST_HEADER *)&MiSystemPartition )
     {
       v24 = KeGetCurrentPrcb();
-      v27 = (int)v24->CachedResidentAvailable;
-      if ( (_DWORD)v27 != -1 )
+      v25 = (int)v24->CachedResidentAvailable;
+      if ( (_DWORD)v25 != -1 )
       {
-        if ( (unsigned __int64)v25 + v27 <= 0x100 )
+        if ( (unsigned __int64)v22 + v25 <= 0x100 )
         {
           do
           {
-            v29 = _InterlockedCompareExchange((volatile signed __int32 *)&v24->CachedResidentAvailable, v25 + v27, v27);
-            v28 = (_DWORD)v27 == v29;
-            LODWORD(v27) = v29;
-            if ( v28 )
+            v27 = _InterlockedCompareExchange((volatile signed __int32 *)&v24->CachedResidentAvailable, v22 + v25, v25);
+            v26 = (_DWORD)v25 == v27;
+            LODWORD(v25) = v27;
+            if ( v26 )
             {
               goto LABEL_40;
             }
           }
-          while ( v29 != -1 && (unsigned __int64)v25 + v29 <= 0x100 );
+          while ( v27 != -1 && (unsigned __int64)v22 + v27 <= 0x100 );
         }
-        if ( (int)v27 > 192
-          && (_DWORD)v27 == _InterlockedCompareExchange(
+        if ( (int)v25 > 192
+          && (_DWORD)v25 == _InterlockedCompareExchange(
                               (volatile signed __int32 *)&v24->CachedResidentAvailable,
                               192,
-                              v27) )
+                              v25) )
         {
-          v26 = (int)v27 - 192 + (unsigned __int64)v25;
+          v23 = (int)v25 - 192 + (unsigned __int64)v22;
         }
       }
     }
-    if ( v26 )
+    if ( v23 )
     {
-      v26 = _InterlockedExchangeAdd64((volatile signed __int64 *)&v11[1080], v26);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)&v11[1080], v23);
     }
 LABEL_40:
-    MiReturnCommit((__int64)v11, v25, v26, (__int64)v24);
+    MiReturnCommit((__int64)v11, v22);
     goto LABEL_41;
   }
   v13 = a6;

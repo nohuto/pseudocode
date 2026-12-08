@@ -54,7 +54,7 @@ __int64 __fastcall IopSetFileMemoryPartitionInformation(__int64 a1, __int128 *a2
       if ( v8 >= 0 )
       {
         ObfReferenceObjectWithTag(Object, 'oFoI');
-        PsDereferencePartition((__int64)v9, 1716547401LL);
+        PsDereferencePartition((__int64)v9);
         v10 = Pool2[2];
         *(_QWORD *)Pool2 = v9;
         Pool2[2] = v10 ^ ((unsigned __int8)v10 ^ *((_BYTE *)a2 + 8)) & 1;

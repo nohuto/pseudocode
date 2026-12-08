@@ -35,7 +35,7 @@ __int64 __fastcall CDragVisualAcc::Navigate(
       {
         v7 = (__int64 *)(*((_QWORD *)this + 25) + 8 * (v6 - 1));
 LABEL_8:
-        Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>::operator=((__int64 *)&v9, v7, (__int64)&v9);
+        Microsoft::WRL::ComPtr<IPlaceModeButtonAcc>::operator=((__int64 *)&v9, v7);
         v4 = (__int64)v9;
         if ( !v9 )
         {

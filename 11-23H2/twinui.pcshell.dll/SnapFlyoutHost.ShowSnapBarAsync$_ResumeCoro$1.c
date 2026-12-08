@@ -41,7 +41,7 @@ void __fastcall SnapFlyoutHost::ShowSnapBarAsync__ResumeCoro_1(__int64 a1)
         (_QWORD *)(a1 + 24));
       *(_BYTE *)(a1 + 32) = 0;
       *(_QWORD *)(a1 + 40) = a1 + 32;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 40) )
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
 LABEL_7:
         _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(a1 + 40);

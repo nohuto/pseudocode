@@ -32,9 +32,9 @@ __int64 __fastcall sub_14090885C(__int64 a1, _QWORD *a2)
     {
       LOBYTE(v9) = sub_1409090A0(v8, a1);
     }
-    else if ( (char (__fastcall *)(__int64, __int64, __int64))qword_140E3EBE0 == sub_1409090D0 )
+    else if ( (char (__fastcall *)(__int64, __int64))qword_140E3EBE0 == sub_1409090D0 )
     {
-      LOBYTE(v9) = sub_1409090D0((__int64)v8, a1, 8LL);
+      LOBYTE(v9) = sub_1409090D0((__int64)v8, a1);
     }
     else if ( (char (__fastcall *)(_QWORD *, __int64))qword_140E3EBE0 == sub_140909100 )
     {

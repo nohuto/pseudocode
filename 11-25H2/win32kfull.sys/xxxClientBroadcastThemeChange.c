@@ -21,7 +21,7 @@ volatile void *__fastcall xxxClientBroadcastThemeChange(__int64 a1, __int64 a2)
   v5 = 0;
   v7[0] = a1;
   v7[1] = a2;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(121LL);
   v2 = KeUserModeCallback(121LL, (__int64)v7, 16LL, (__int64)Source, (__int64)&v5);
   EtwTraceEndCallback(121LL);

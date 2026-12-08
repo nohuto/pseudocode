@@ -19,7 +19,7 @@ void PopDirectedDripsDiagRundownDevices()
   UNICODE_STRING *v0; // r12
   char *v1; // rbx
   __int64 v2; // rax
-  __int64 v3; // r9
+  unsigned int v3; // r9d
   unsigned int v4; // edx
   unsigned int v5; // r8d
   unsigned int v6; // r8d
@@ -48,7 +48,7 @@ void PopDirectedDripsDiagRundownDevices()
   __int64 v29; // rcx
   __int64 v30; // rax
   _BYTE v31[4]; // [rsp+38h] [rbp-D0h] BYREF
-  int v32; // [rsp+3Ch] [rbp-CCh] BYREF
+  unsigned int v32; // [rsp+3Ch] [rbp-CCh] BYREF
   int v33; // [rsp+40h] [rbp-C8h] BYREF
   int v34; // [rsp+44h] [rbp-C4h] BYREF
   int v35; // [rsp+48h] [rbp-C0h] BYREF
@@ -126,23 +126,23 @@ void PopDirectedDripsDiagRundownDevices()
       __fastfail(3u);
     }
     qword_140C38F10 = *(PVOID *)qword_140C38F10;
-    v3 = 0LL;
+    v3 = 0;
     *(_QWORD *)(v2 + 8) = &qword_140C38F10;
     v4 = 0;
     v32 = 0;
     v5 = *((_DWORD *)v1 + 39);
     if ( v5 )
     {
-      PopDirectedDripsDiagCreateBlockerEntryULong((__int64)v87, (__int64)L"DFX Transition Count", v5, 0LL);
-      v3 = (unsigned int)(v32 + 1);
+      PopDirectedDripsDiagCreateBlockerEntryULong((__int64)v87, (__int64)L"DFX Transition Count", v5);
+      v3 = v32 + 1;
       v32 = v3;
       v4 = v3;
     }
     v6 = *((_DWORD *)v1 + 40);
     if ( v6 )
     {
-      PopDirectedDripsDiagCreateBlockerEntryULong((__int64)&v87[7 * v4], (__int64)L"PS4 Transition Count", v6, v3);
-      LODWORD(v3) = v32 + 1;
+      PopDirectedDripsDiagCreateBlockerEntryULong((__int64)&v87[7 * v4], (__int64)L"PS4 Transition Count", v6);
+      v3 = v32 + 1;
       v32 = v3;
       v4 = v3;
     }
@@ -150,14 +150,14 @@ void PopDirectedDripsDiagRundownDevices()
     if ( *((_WORD *)v1 + 76) )
     {
       PopDirectedDripsDiagCreateBlockerEntryBoolean((__int64)&v87[7 * v4], (__int64)L"Problem Device");
-      LODWORD(v3) = v32 + 1;
+      v3 = v32 + 1;
       v32 = v3;
       v4 = v3;
     }
     if ( (*v7 & 0x10000) != 0 )
     {
       PopDirectedDripsDiagCreateBlockerEntryBoolean((__int64)&v87[7 * v4], (__int64)L"Initiated PS4 Transition");
-      LODWORD(v3) = ++v32;
+      v3 = ++v32;
     }
     if ( (*v7 & 0x40000) != 0 )
     {
@@ -300,10 +300,10 @@ void PopDirectedDripsDiagRundownDevices()
           EtwWrite(v13, &POP_ETW_EVENT_DIRECTED_DRIPS_DEVICE_STATS, 0LL, 0xEu, &PopDirectedDripsDiagEventData);
         }
       }
-      LODWORD(v3) = v32;
+      v3 = v32;
       v0 = &PopDirectedDripsDiagEmptyString;
     }
-    if ( PopDiagSleepStudyHandleRegistered && (_DWORD)v3 )
+    if ( PopDiagSleepStudyHandleRegistered && v3 )
     {
       v18 = 0;
       v19 = v87;
@@ -332,7 +332,7 @@ void PopDirectedDripsDiagRundownDevices()
         *(&PopDirectedDripsDiagEventData.Ptr + v28) = v26;
         *((_QWORD *)&PopDirectedDripsDiagEventData.Size + v28) = (unsigned int)(2 * *v21);
       }
-      while ( v18 < (unsigned int)v3 );
+      while ( v18 < v3 );
       *(_QWORD *)&PopDirectedDripsDiagEventData.Size = 1LL;
       PopDirectedDripsDiagEventData.Ptr = (ULONGLONG)v31;
       qword_140C39178 = 4LL;

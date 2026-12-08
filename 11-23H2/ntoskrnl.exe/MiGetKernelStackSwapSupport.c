@@ -65,7 +65,7 @@ __int64 __fastcall MiGetKernelStackSwapSupport(__int64 a1, __int64 a2)
   {
     return 3221225626LL;
   }
-  v11 = MiSwizzleInvalidPte(0LL, a1 + 64);
+  v11 = MiSwizzleInvalidPte(0LL);
   *v12 = ((unsigned __int64)(v2 & 0xF) << 12) | v11 & 0xFFFFFFFFFFFF0FFFuLL;
   *(_DWORD *)(a1 + 72) = MiFindFreePageFileSpace(v6, v12, 6 * v9, 33);
   return 0LL;

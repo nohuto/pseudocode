@@ -135,7 +135,7 @@ __int64 __fastcall MiDemoteValidLargePageOneLevel(unsigned __int64 a1)
   v56 = 3;
   v11 = MiPageToNode(v9);
   MiInitializeColorBase(a1, v11 + 1, (__int64)v57);
-  if ( (int)MiGetPageTablePages((__int64)v54, 1uLL, 2u, (__int64)&v52) < 0 )
+  if ( (int)MiGetPageTablePages((__int64)v54, 1uLL, 2, (__int64)&v52) < 0 )
   {
     return 0LL;
   }

@@ -26,7 +26,7 @@ void __fastcall StorPortAdapterIdleCondition(__int64 a1, ULONG a2, __int64 a3)
   RaidPauseAdapterQueue(a1);
   if ( (unsigned int)RaidIsAdapterControlSupported(a1, 8) )
   {
-    RaidAdapterSendPoFxActiveToMiniport(a1, a2, 0);
+    RaidAdapterSendPoFxActiveToMiniport(a1, a2, 0LL);
   }
   PoFxCompleteIdleCondition(**(POHANDLE **)(a1 + 4896), a2);
   if ( StorEtwLoggingEnabled )

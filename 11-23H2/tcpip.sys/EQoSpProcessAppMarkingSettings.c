@@ -31,7 +31,7 @@ __int64 EQoSpProcessAppMarkingSettings()
     {
       EQoSpPolicyAppMarkingSetting = -1;
 LABEL_7:
-      EQoSUpdateAppMarkingSetting(v1, v0);
+      EQoSUpdateAppMarkingSetting(v1);
       goto LABEL_8;
     }
     if ( v6 == 1 )

@@ -18,7 +18,7 @@
  *     SOCKADDR_SIZE
  */
 
-__int64 __fastcall RawSendMessages(__int64 a1, __int64 a2)
+__int64 __fastcall RawSendMessages(unsigned __int64 a1, __int64 a2)
 {
   int v2; // ebx
   __int64 v5; // r13

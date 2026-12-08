@@ -17,31 +17,23 @@ __int64 __fastcall BltValidInit(struct tagSMWP *a1)
   int v4; // r15d
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
   __int64 UserSessionState; // rbx
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rbx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // rbx
+  __int64 v11; // rdx
+  struct tagWND **v12; // r13
+  __int16 v13; // si
+  struct tagWND *v14; // rbx
   __int64 v15; // rdx
-  struct tagWND **v16; // r13
-  __int16 v17; // si
-  struct tagWND *v18; // rbx
+  __int64 v16; // rcx
+  int v17; // r14d
+  __int64 v18; // rsi
   __int64 v19; // rdx
   __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  int v23; // r14d
-  __int64 v24; // rsi
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // r8
-  __int64 v28; // r9
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // r8
+  __int64 v22; // rdx
+  __int64 v23; // rcx
+  __int64 v24; // r8
   HRGN EmptyRgn; // rax
 
   v1 = (__int64 *)*((_QWORD *)a1 + 5);
@@ -50,43 +42,43 @@ __int64 __fastcall BltValidInit(struct tagSMWP *a1)
   v4 = 0;
   while ( --v2 >= 0 )
   {
-    v23 = *((_DWORD *)v1 + 8);
+    v17 = *((_DWORD *)v1 + 8);
     v1[12] = 0LL;
-    v24 = *v1;
+    v18 = *v1;
     if ( *v1 )
     {
       PtiCurrent();
-      v6 = *(_QWORD *)(W32GetUserSessionState(v26, v25, v27, v28) + 21040);
-      if ( (unsigned __int64)(unsigned __int16)v24 < *(_QWORD *)(v6 + 8)
-        && ((UserSessionState = W32GetUserSessionState(v6, v5, v7, v8),
-             v14 = *(_DWORD *)(W32GetUserSessionState(v11, v10, v12, v13) + 21064) * (unsigned int)(unsigned __int16)v24
+      v6 = *(_QWORD *)(W32GetUserSessionState(v20, v19) + 21040);
+      if ( (unsigned __int64)(unsigned __int16)v18 < *(_QWORD *)(v6 + 8)
+        && ((UserSessionState = W32GetUserSessionState(v6, v5),
+             v10 = *(_DWORD *)(W32GetUserSessionState(v9, v8) + 21064) * (unsigned int)(unsigned __int16)v18
                  + *(_QWORD *)(UserSessionState + 21056),
-             v16 = (struct tagWND **)HMPkheFromPhe(v14),
-             v17 = WORD1(v24) & 0x7FFF,
-             (WORD1(v24) & 0x7FFF) == *(_WORD *)(v14 + 26))
-         || v17 == 0x7FFF
-         || !v17 && PsGetCurrentProcessWow64Process())
-        && (*(_BYTE *)(v14 + 25) & 1) == 0
-        && *(_BYTE *)(v14 + 24) == 1
-        && (v18 = *v16) != 0LL
-        && (unsigned int)IsStillWindowC((HWND)v1[1], v15) )
+             v12 = (struct tagWND **)HMPkheFromPhe(v10),
+             v13 = WORD1(v18) & 0x7FFF,
+             (WORD1(v18) & 0x7FFF) == *(_WORD *)(v10 + 26))
+         || v13 == 0x7FFF
+         || !v13 && PsGetCurrentProcessWow64Process())
+        && (*(_BYTE *)(v10 + 25) & 1) == 0
+        && *(_BYTE *)(v10 + 24) == 1
+        && (v14 = *v12) != 0LL
+        && (unsigned int)IsStillWindowC((HWND)v1[1], v11) )
       {
         ++v3;
-        if ( (v23 & 0x80000) != 0 || (v23 & 0x18E7) != 0x1807 )
+        if ( (v17 & 0x80000) != 0 || (v17 & 0x18E7) != 0x1807 )
         {
           v4 = 1;
         }
         if ( (v1[4] & 8) == 0 )
         {
-          v31 = *(_QWORD *)(W32GetUserSessionState(v20, v19, v21, v22) + 21040);
-          if ( !*(_DWORD *)(v31 + 2220) )
+          v23 = *(_QWORD *)(W32GetUserSessionState(v16, v15) + 21040);
+          if ( !*(_DWORD *)(v23 + 2220) )
           {
             PreventInterMonitorBlts((struct tagCVR *)v1);
           }
           *((_DWORD *)v1 + 22) = 0;
-          EmptyRgn = (HRGN)CreateEmptyRgn(v31, v30, v32);
+          EmptyRgn = (HRGN)CreateEmptyRgn(v23, v22, v24);
           v1[12] = (__int64)EmptyRgn;
-          if ( !EmptyRgn || !(unsigned int)SwpCalcVisRgn(v18, EmptyRgn) )
+          if ( !EmptyRgn || !(unsigned int)SwpCalcVisRgn(v14, EmptyRgn) )
           {
             *((_DWORD *)v1 + 22) = 2;
           }

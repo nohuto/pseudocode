@@ -56,7 +56,7 @@ __int64 __fastcall CLegacyRotationMgr::xxxAutoRotateScreen(CLegacyRotationMgr *t
     v14 = CLegacyRotationMgr::xxxRotateScreen(v13, v3, 1u, &v15);
     if ( v15 )
     {
-      TraceLoggingScreenOrientationChangeEvent(v3, 0LL, 0LL, 1001LL);
+      TraceLoggingScreenOrientationChangeEvent(v3, 0LL, 0LL);
     }
     else
     {
@@ -73,7 +73,7 @@ __int64 __fastcall CLegacyRotationMgr::xxxAutoRotateScreen(CLegacyRotationMgr *t
   }
   else
   {
-    TraceLoggingScreenOrientationChangeEvent(v3, 0LL, 0LL, 1002LL);
+    TraceLoggingScreenOrientationChangeEvent(v3, 0LL, 0LL);
     v14 = 0;
   }
   CLegacyRotationMgr::AutoRotationUpdateRegistry(this);

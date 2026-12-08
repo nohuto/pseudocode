@@ -203,7 +203,7 @@ LABEL_30:
 LABEL_3:
   if ( v11 )
   {
-    AlepFreeCloneAcceptRedirectLayerData(v11, 0LL);
+    AlepFreeCloneAcceptRedirectLayerData(v11);
     FeReleaseCalloutContextList(v39[10]);
   }
   return v10;

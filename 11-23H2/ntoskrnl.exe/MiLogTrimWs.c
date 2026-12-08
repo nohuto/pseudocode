@@ -68,11 +68,7 @@ char __fastcall MiLogTrimWs(__int64 a1, __int64 a2, __int64 a3, int a4, int a5)
   v20 = 0;
   if ( *(_QWORD *)&qword_140C699A8 )
   {
-    LOBYTE(v5) = MiFillLogProcessInfo(
-                   a1,
-                   &v20,
-                   &v21,
-                   *(_QWORD *)(qword_140C67488 + 8LL * *(unsigned __int16 *)(a1 + 174)));
+    LOBYTE(v5) = MiFillLogProcessInfo(a1, &v20, &v21);
     if ( *v9 > 5u )
     {
       LOBYTE(v5) = tlgKeywordOn((__int64)v9, 1LL);

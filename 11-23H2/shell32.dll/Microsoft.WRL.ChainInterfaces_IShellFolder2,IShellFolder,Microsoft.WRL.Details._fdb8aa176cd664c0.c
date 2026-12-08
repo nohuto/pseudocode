@@ -19,7 +19,7 @@ __int64 __fastcall Microsoft::WRL::ChainInterfaces<IShellFolder2,IShellFolder,Mi
 
   IsEqualGUID = InlineIsEqualGUID(a2, &GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1);
   v6 = 0;
-  if ( IsEqualGUID || InlineIsEqualGUID(v3, &GUID_000214e6_0000_0000_c000_000000000046, v4, 0LL) )
+  if ( IsEqualGUID || InlineIsEqualGUID(v3, &GUID_000214e6_0000_0000_c000_000000000046) )
   {
     *v4 = v5;
   }

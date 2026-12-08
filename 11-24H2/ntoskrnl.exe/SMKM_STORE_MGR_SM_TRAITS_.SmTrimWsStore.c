@@ -11,7 +11,7 @@ __int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmTrimWsStore(__int64 a1, _DWORD *
 {
   if ( (*a2 & 0x20000) != 0 )
   {
-    return SMKM_STORE<SM_TRAITS>::SmStTrimWsStore((__int64)a2, a3, a3, (__int64)a2);
+    return SMKM_STORE<SM_TRAITS>::SmStTrimWsStore((__int64)a2, a3);
   }
   else
   {

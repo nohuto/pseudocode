@@ -28,21 +28,20 @@ void __fastcall TcpCloseEndpointWorkQueueRoutine(_QWORD *a1)
   unsigned __int32 v10; // r8d
   volatile unsigned __int32 v11; // r10d
   __int64 v12; // rdi
-  __int64 v13; // rdx
-  int *v14; // rax
-  PKSPIN_LOCK v15; // rdi
-  int v16; // esi
+  int *v13; // rax
+  PKSPIN_LOCK v14; // rdi
+  int v15; // esi
   volatile signed __int32 *CompartmentUnderLock; // rsi
-  __int64 *v18; // rax
-  __int64 v19; // rdi
-  __int16 v20; // r14
-  __int64 v21; // rsi
-  signed __int32 v22; // r8d
-  __int64 v23; // [rsp+20h] [rbp-68h]
-  __int64 v24; // [rsp+28h] [rbp-60h]
-  KIRQL v25[4]; // [rsp+40h] [rbp-48h] BYREF
-  unsigned int v26; // [rsp+44h] [rbp-44h] BYREF
-  GUID v27; // [rsp+48h] [rbp-40h] BYREF
+  __int64 *v17; // rax
+  __int64 v18; // rdi
+  __int16 v19; // r14
+  __int64 v20; // rsi
+  signed __int32 v21; // r8d
+  __int64 v22; // [rsp+20h] [rbp-68h]
+  __int64 v23; // [rsp+28h] [rbp-60h]
+  KIRQL v24[4]; // [rsp+40h] [rbp-48h] BYREF
+  unsigned int v25; // [rsp+44h] [rbp-44h] BYREF
+  GUID v26; // [rsp+48h] [rbp-40h] BYREF
 
   do
   {
@@ -50,55 +49,55 @@ void __fastcall TcpCloseEndpointWorkQueueRoutine(_QWORD *a1)
     v3 = (_QWORD *)*a1;
     if ( (*(_DWORD *)(a1 - 16) & 3) == 1 )
     {
-      v14 = (int *)*(a1 - 7);
-      v15 = TcpCompartmentSet;
-      v25[0] = 0;
-      v26 = 0;
-      v16 = *v14;
-      if ( *v14 == 1 )
+      v13 = (int *)*(a1 - 7);
+      v14 = TcpCompartmentSet;
+      v24[0] = 0;
+      v25 = 0;
+      v15 = *v13;
+      if ( *v13 == 1 )
       {
         CompartmentUnderLock = (volatile signed __int32 *)TcpCompartmentSet[41];
       }
       else
       {
-        RtlAcquireScalableReadLock(TcpCompartmentSet, &v26, v25);
-        CompartmentUnderLock = InetGetCompartmentUnderLock((__int64)v15, v16, 0);
-        RtlReleaseScalableReadLock((__int64)v15, v26, v25[0]);
+        RtlAcquireScalableReadLock(TcpCompartmentSet, &v25, v24);
+        CompartmentUnderLock = InetGetCompartmentUnderLock((__int64)v14, v15, 0);
+        RtlReleaseScalableReadLock((__int64)v14, v25, v24[0]);
       }
-      v18 = (__int64 *)*((_QWORD *)CompartmentUnderLock + 4);
-      v19 = *(a1 - 6);
-      v20 = *((_WORD *)a1 - 15);
-      v25[0] = 0;
-      v21 = *v18;
+      v17 = (__int64 *)*((_QWORD *)CompartmentUnderLock + 4);
+      v18 = *(a1 - 6);
+      v19 = *((_WORD *)a1 - 15);
+      v24[0] = 0;
+      v20 = *v17;
       KeEnterCriticalRegion();
-      ExAcquireResourceSharedLite((PERESOURCE)v21, 1u);
-      InetReleasePortUnderLock((RTL_BITMAP *)v21, v20, a1 - 3, v19, v25);
-      ExReleaseResourceLite((PERESOURCE)v21);
+      ExAcquireResourceSharedLite((PERESOURCE)v20, 1u);
+      InetReleasePortUnderLock((RTL_BITMAP *)v20, v19, a1 - 3, v18, v24);
+      ExReleaseResourceLite((PERESOURCE)v20);
       KeLeaveCriticalRegion();
-      if ( v25[0] )
+      if ( v24[0] )
       {
         PtClientReleasePortRange(*(a1 - 2));
       }
       *(a1 - 2) = 0LL;
-      if ( v20 == -27631 && *(_DWORD *)(v21 + 104) == 17 )
+      if ( v19 == -27631 && *(_DWORD *)(v20 + 104) == 17 )
       {
         UdpOffloadEnableUroForIpsec();
       }
       if ( dword_14022C424 )
       {
-        v27 = 0LL;
+        v26 = 0LL;
         if ( (unk_140236826 & 0x10) != 0 )
         {
-          LODWORD(v24) = 0;
-          LOWORD(v23) = __ROR2__(*((_WORD *)a1 - 15), 8);
-          *(_QWORD *)&v27.Data1 = a1 - 18;
+          LODWORD(v23) = 0;
+          LOWORD(v22) = __ROR2__(*((_WORD *)a1 - 15), 8);
+          *(_QWORD *)&v26.Data1 = a1 - 18;
           McTemplateK0phqp_EtwWriteTransfer(
             MICROSOFT_TCPIP_PROVIDER_Context,
             &TCP_RELEASE_PORT,
-            &v27,
+            &v26,
             a1 - 18,
+            v22,
             v23,
-            v24,
             0LL);
         }
       }
@@ -122,9 +121,9 @@ void __fastcall TcpCloseEndpointWorkQueueRoutine(_QWORD *a1)
         v11 = 0;
         while ( v5[18 * (v10 % v9) + 3] )
         {
-          v22 = _InterlockedExchangeAdd(v5 + 1, 1u);
+          v21 = _InterlockedExchangeAdd(v5 + 1, 1u);
           v9 = *v5;
-          v10 = v22 + 1;
+          v10 = v21 + 1;
           if ( ++v11 >= *v5 )
           {
             goto LABEL_9;
@@ -151,7 +150,7 @@ LABEL_9:
       else
       {
         *v6 = 0LL;
-        TcpCleanupEndpointWorkQueueRoutine(v7, v13);
+        TcpCleanupEndpointWorkQueueRoutine(v7);
       }
     }
   }

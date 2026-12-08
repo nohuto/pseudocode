@@ -60,7 +60,7 @@ __int64 __fastcall IopMarkPagesForDpcData(__int64 a1)
         {
           return result;
         }
-        if ( v8[4] && MmIsAddressValidEx(v8[4], 0LL) )
+        if ( v8[4] && MmIsAddressValidEx(v8[4]) )
         {
           v10 = v8[4];
           v11 = 64LL;
@@ -77,7 +77,7 @@ LABEL_15:
         while ( 1 )
         {
           v8 = (_QWORD *)*v8;
-          if ( !v8 || !MmIsAddressValidEx((__int64)v8, 0LL) )
+          if ( !v8 || !MmIsAddressValidEx((__int64)v8) )
           {
             break;
           }
@@ -179,7 +179,7 @@ LABEL_15:
     v20 = 0;
     while ( v19 != &KiIntTrackRootList )
     {
-      if ( !MmIsAddressValidEx((__int64)v19, 0LL) )
+      if ( !MmIsAddressValidEx((__int64)v19) )
       {
         break;
       }
@@ -193,7 +193,7 @@ LABEL_15:
       {
         return result;
       }
-      for ( m = v19[2]; (__int64 *)m != v19 + 2 && MmIsAddressValidEx(m, 0LL); m = *(_QWORD *)m )
+      for ( m = v19[2]; (__int64 *)m != v19 + 2 && MmIsAddressValidEx(m); m = *(_QWORD *)m )
       {
         if ( *(_QWORD *)(*(_QWORD *)m + 8LL) != m || **(_QWORD **)(m + 8) != m )
         {
@@ -219,7 +219,7 @@ LABEL_15:
             return result;
           }
           v23 = *(_QWORD *)(*(_QWORD *)(m + 32) + 8 * n);
-          if ( v23 && MmIsAddressValidEx(v23, 0LL) )
+          if ( v23 && MmIsAddressValidEx(v23) )
           {
             v24 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(m + 32) + 8 * n) + 24LL);
             if ( v24 )

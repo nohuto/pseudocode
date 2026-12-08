@@ -6,10 +6,7 @@
  *     xxxCallNextHookEx
  */
 
-__int64 __fastcall NtUserfnHkINLPCBTACTIVATESTRUCT(
-        unsigned int a1,
-        unsigned __int64 a2,
-        struct tagCBTACTIVATESTRUCT *a3)
+__int64 __fastcall NtUserfnHkINLPCBTACTIVATESTRUCT(int a1, unsigned __int64 a2, struct tagCBTACTIVATESTRUCT *a3)
 {
   __int128 v4; // [rsp+28h] [rbp-20h] BYREF
 

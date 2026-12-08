@@ -34,7 +34,7 @@ __int64 __fastcall MiTradePage(__int64 a1, unsigned __int64 a2, _DWORD *a3)
   __int64 v8; // r12
   __m128i *v9; // rbx
   __int64 v10; // rcx
-  unsigned __int64 v11; // rdx
+  int v11; // edx
   unsigned __int8 CurrentIrql; // di
   unsigned int v13; // esi
   __int8 v14; // si
@@ -103,7 +103,7 @@ __int64 __fastcall MiTradePage(__int64 a1, unsigned __int64 a2, _DWORD *a3)
   while ( 1 )
   {
     v10 = -1LL;
-    v11 = 2LL;
+    v11 = 2;
     if ( *(_QWORD *)(a1 + 32) != -1LL )
     {
       v10 = *(_QWORD *)(a1 + 32);
@@ -111,11 +111,11 @@ __int64 __fastcall MiTradePage(__int64 a1, unsigned __int64 a2, _DWORD *a3)
     v37 = v10;
     if ( v7 > qword_140E2DB60 )
     {
-      if ( !MiIsDecayPfn(v7, 2LL) )
+      if ( !MiIsDecayPfn(v7) )
       {
         goto LABEL_39;
       }
-      v11 = 2LL;
+      v11 = 2;
     }
     CurrentIrql = KeGetCurrentIrql();
     if ( CurrentIrql != 2 )
@@ -129,7 +129,7 @@ __int64 __fastcall MiTradePage(__int64 a1, unsigned __int64 a2, _DWORD *a3)
       v7 = a2;
       v4 = 0;
     }
-    if ( (v9[2].m128i_i64[1] & 0x40000000000000LL) == 0 && !MiIsDecayPfn(v7, v11) )
+    if ( (v9[2].m128i_i64[1] & 0x40000000000000LL) == 0 && !MiIsDecayPfn(v7) )
     {
       if ( KiIrqlFlags )
       {
@@ -227,8 +227,7 @@ LABEL_47:
     {
       if ( v39 != 4259840 )
       {
-        v11 = (unsigned __int64)(v50 / 48) >> 9;
-        v18 = *(_BYTE *)(qword_140E3D480 + 2 * v11);
+        v18 = *(_BYTE *)(qword_140E3D480 + 2 * ((unsigned __int64)(v50 / 48) >> 9));
         if ( v18 )
         {
           if ( v18 != 10 )
@@ -315,7 +314,7 @@ LABEL_27:
       _InterlockedIncrement(&dword_140EF9688);
       goto LABEL_27;
     }
-    if ( v49 && MiIsPageOnBadList((__int64)v9, v11, v7) )
+    if ( v49 && MiIsPageOnBadList((__int64)v9) )
     {
       _InterlockedIncrement(&dword_140EF9680);
       goto LABEL_27;

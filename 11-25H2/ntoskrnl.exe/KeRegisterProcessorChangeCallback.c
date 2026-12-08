@@ -38,7 +38,7 @@ PVOID __stdcall KeRegisterProcessorChangeCallback(
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-39h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+50h] [rbp-29h] BYREF
   __int128 v23; // [rsp+80h] [rbp+7h] BYREF
-  int v24; // [rsp+90h] [rbp+17h] BYREF
+  int v24; // [rsp+90h] [rbp+17h]
 
   v19 = CallbackContext;
   *(_QWORD *)&ObjectAttributes.Length = 48LL;
@@ -76,7 +76,7 @@ PVOID __stdcall KeRegisterProcessorChangeCallback(
         *(_QWORD *)((char *)&v23 + 4) = v11;
         WORD6(v23) = *(unsigned __int8 *)(v13 + 208);
         BYTE14(v23) = *(_BYTE *)(v13 + 209);
-        HalGetProcessorIdByNtNumber(v11, (__int64)&v24);
+        HalGetProcessorIdByNtNumber(v11);
         LODWORD(v23) = 0;
         v17 = 0;
         guard_dispatch_icall_no_overrides((__int64)v19, &v23, &v17);
@@ -119,7 +119,7 @@ LABEL_14:
         DWORD1(v23) = v5;
         WORD6(v23) = *(unsigned __int8 *)(v16 + 208);
         BYTE14(v23) = *(_BYTE *)(v16 + 209);
-        HalGetProcessorIdByNtNumber(v5, (__int64)&v24);
+        HalGetProcessorIdByNtNumber(v5);
         guard_dispatch_icall_no_overrides(v15, &v23, &v17);
         ++v5;
         v10 += 2;

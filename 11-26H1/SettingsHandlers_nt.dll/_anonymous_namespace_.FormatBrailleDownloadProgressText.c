@@ -47,7 +47,7 @@ __int64 __fastcall anonymous_namespace_::FormatBrailleDownloadProgressText(__int
   StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
   std::wstring::wstring((__int64)v15, (__int64)StringRawBuffer);
   std::wstring::wstring((__int64)v16, (__int64)L"{0}");
-  v6 = std::wstring::find((__int64)v15, (__int64)v16, 0LL);
+  v6 = std::wstring::find((__int64)v15, (__int64)v16);
   if ( v6 == -1LL )
   {
     std::wstring::_Tidy_deallocate((__int64)v16);

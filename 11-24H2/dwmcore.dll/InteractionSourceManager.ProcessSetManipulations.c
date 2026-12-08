@@ -49,33 +49,30 @@ __int64 __fastcall InteractionSourceManager::ProcessSetManipulations(
   __int64 v23; // rcx
   __int64 v24; // rax
   __int64 v25; // rax
-  __int64 v26; // rdx
-  __int64 v27; // r8
-  __int64 v28; // r9
-  __int64 v29; // rdi
-  CChainingHelper *v30; // rcx
-  CChainingHelper *v31; // rax
-  __int64 v32; // rcx
-  CDxHandleBitmapRealization **v33; // rdx
-  CMILRefCountImpl *v34; // [rsp+20h] [rbp-40h] BYREF
-  CDxHandleBitmapRealization **v35; // [rsp+28h] [rbp-38h] BYREF
-  CResource *v36; // [rsp+30h] [rbp-30h]
-  char v37[16]; // [rsp+38h] [rbp-28h] BYREF
-  __int128 v38; // [rsp+48h] [rbp-18h] BYREF
-  _BYTE *v39; // [rsp+58h] [rbp-8h]
+  __int64 v26; // rdi
+  CChainingHelper *v27; // rcx
+  CChainingHelper *v28; // rax
+  __int64 v29; // rcx
+  CDxHandleBitmapRealization **v30; // rdx
+  CMILRefCountImpl *v31; // [rsp+20h] [rbp-40h] BYREF
+  CDxHandleBitmapRealization **v32; // [rsp+28h] [rbp-38h] BYREF
+  CResource *v33; // [rsp+30h] [rbp-30h]
+  char v34[16]; // [rsp+38h] [rbp-28h] BYREF
+  __int128 v35; // [rsp+48h] [rbp-18h] BYREF
+  _BYTE *v36; // [rsp+58h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+38h]
-  unsigned int v41; // [rsp+A0h] [rbp+40h]
+  unsigned int v38; // [rsp+A0h] [rbp+40h]
 
   v4 = 0LL;
-  v36 = *(CResource **)this;
-  v38 = 0LL;
+  v33 = *(CResource **)this;
+  v35 = 0LL;
   v5 = 0LL;
   v7 = a3;
-  v39 = 0LL;
+  v36 = 0LL;
   v8 = a2;
   for ( i = 0; ; ++i )
   {
-    v41 = i;
+    v38 = i;
     if ( i >= *((_DWORD *)v7 + 2) )
     {
       break;
@@ -100,14 +97,14 @@ __int64 __fastcall InteractionSourceManager::ProcessSetManipulations(
         44LL,
         (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\animations\\interactionsourcemanager.cpp",
         (const char *)0x88980403LL);
-      if ( (_QWORD)v38 )
+      if ( (_QWORD)v35 )
       {
-        std::_Deallocate<16,0>((_QWORD *)v38, (unsigned __int64)&v4[-v38] & 0xFFFFFFFFFFFFFFF8uLL);
+        std::_Deallocate<16,0>((_QWORD *)v35, (unsigned __int64)&v4[-v35] & 0xFFFFFFFFFFFFFFF8uLL);
       }
       return 2291663875LL;
     }
     v16 = *(_QWORD *)v14;
-    v34 = v14;
+    v31 = v14;
     v17 = *(__int64 (__fastcall **)(CMILRefCountImpl *))(v16 + 8);
     if ( v17 == CMILRefCountImpl::AddReference )
     {
@@ -117,21 +114,21 @@ __int64 __fastcall InteractionSourceManager::ProcessSetManipulations(
     {
       v17(v14);
     }
-    v35 = (CDxHandleBitmapRealization **)v14;
+    v32 = (CDxHandleBitmapRealization **)v14;
     if ( v5 == v4 )
     {
       std::vector<Microsoft::BamoImpl::BamoPrincipalImpl *>::_Emplace_reallocate<Microsoft::BamoImpl::BamoPrincipalImpl * const &>(
-        (const void **)&v38,
+        (const void **)&v35,
         v5,
-        &v35);
-      v4 = v39;
-      v5 = (_BYTE *)*((_QWORD *)&v38 + 1);
+        &v32);
+      v4 = v36;
+      v5 = (_BYTE *)*((_QWORD *)&v35 + 1);
     }
     else
     {
       *(_QWORD *)v5 = v14;
       v5 += 8;
-      *((_QWORD *)&v38 + 1) = v5;
+      *((_QWORD *)&v35 + 1) = v5;
     }
     if ( !InteractionSourceManager::IsManipulationInMap(this, v14) )
     {
@@ -146,13 +143,13 @@ LABEL_34:
           (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\animations\\interactionsourcemanager.cpp",
           (const char *)(unsigned int)v18);
         (*(void (__fastcall **)(CMILRefCountImpl *))(*(_QWORD *)v14 + 16LL))(v14);
-        if ( (_QWORD)v38 )
+        if ( (_QWORD)v35 )
         {
-          std::_Deallocate<16,0>((_QWORD *)v38, (unsigned __int64)&v4[-v38] & 0xFFFFFFFFFFFFFFF8uLL);
+          std::_Deallocate<16,0>((_QWORD *)v35, (unsigned __int64)&v4[-v35] & 0xFFFFFFFFFFFFFFF8uLL);
         }
         return (unsigned int)v18;
       }
-      v18 = CResource::RegisterNotifier(v36, v14);
+      v18 = CResource::RegisterNotifier(v33, v14);
       if ( v18 < 0 )
       {
         v22 = 90LL;
@@ -163,47 +160,47 @@ LABEL_34:
       {
         v19 = CChainingHelper::CChainingHelper(v19, v15);
       }
-      v35 = (CDxHandleBitmapRealization **)v19;
+      v32 = (CDxHandleBitmapRealization **)v19;
       std::_Hash<std::_Umap_traits<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>,std::unique_ptr<CChainingHelper>,std::_Uhash_compare<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>,std::hash<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>,std::equal_to<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>>,std::allocator<std::pair<wil::com_ptr_t<CManipulation,wil::err_returncode_policy> const,std::unique_ptr<CChainingHelper>>>,0>>::emplace<wil::com_ptr_t<CManipulation,wil::err_returncode_policy> &,std::unique_ptr<CChainingHelper>>(
         (float *)this + 2,
-        (__int64)v37,
-        (__int64 *)&v34,
-        (__int64 *)&v35);
-      if ( v35 )
+        (__int64)v34,
+        (__int64 *)&v31,
+        (__int64 *)&v32);
+      if ( v32 )
       {
-        std::default_delete<CChainingHelper>::operator()(v20, v35);
+        std::default_delete<CChainingHelper>::operator()(v20, v32);
       }
-      v14 = v34;
+      v14 = v31;
       goto LABEL_21;
     }
     if ( InteractionSourceManager::IsManipulationActive(this, v14) )
     {
       v24 = std::_Uhash_compare<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>,std::hash<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>,std::equal_to<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>>::operator()<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>(
               v23,
-              (__int64 *)&v34);
+              (__int64 *)&v31);
       v25 = std::_Hash<std::_Umap_traits<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>,std::unique_ptr<CChainingHelper>,std::_Uhash_compare<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>,std::hash<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>,std::equal_to<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>>,std::allocator<std::pair<wil::com_ptr_t<CManipulation,wil::err_returncode_policy> const,std::unique_ptr<CChainingHelper>>>,0>>::_Find<wil::com_ptr_t<CManipulation,wil::err_returncode_policy>>(
               (_QWORD *)this + 1,
-              (__int64 *)&v34,
+              (__int64 *)&v31,
               v24);
-      v29 = v25;
-      v30 = *(CChainingHelper **)(v25 + 24);
-      if ( *((struct CInteraction **)v30 + 5) != v15 )
+      v26 = v25;
+      v27 = *(CChainingHelper **)(v25 + 24);
+      if ( *((struct CInteraction **)v27 + 5) != v15 )
       {
-        CChainingHelper::ClearAllConfigurations(v30, v26, v27, v28);
-        v31 = (CChainingHelper *)operator new(0x30uLL);
-        if ( v31 )
+        CChainingHelper::ClearAllConfigurations(v27);
+        v28 = (CChainingHelper *)operator new(0x30uLL);
+        if ( v28 )
         {
-          v31 = CChainingHelper::CChainingHelper(v31, v15);
+          v28 = CChainingHelper::CChainingHelper(v28, v15);
         }
-        v33 = *(CDxHandleBitmapRealization ***)(v29 + 24);
-        *(_QWORD *)(v29 + 24) = v31;
-        if ( v33 )
+        v30 = *(CDxHandleBitmapRealization ***)(v26 + 24);
+        *(_QWORD *)(v26 + 24) = v28;
+        if ( v30 )
         {
-          std::default_delete<CChainingHelper>::operator()(v32, v33);
+          std::default_delete<CChainingHelper>::operator()(v29, v30);
         }
       }
 LABEL_21:
-      i = v41;
+      i = v38;
     }
     a4 = (const struct MarshaledManipulationInfo *)((char *)a4 + 8);
     if ( v14 )
@@ -213,14 +210,14 @@ LABEL_21:
     v8 = a2;
     v7 = a3;
   }
-  InteractionSourceManager::CleanupManipulationMap(this, (CMILRefCountImpl ***)&v38);
-  if ( !*((_DWORD *)v36 + 46) )
+  InteractionSourceManager::CleanupManipulationMap(this, (CMILRefCountImpl ***)&v35);
+  if ( !*((_DWORD *)v33 + 46) )
   {
     InteractionSourceManager::ReconfigureAllManipulations(this);
   }
-  if ( (_QWORD)v38 )
+  if ( (_QWORD)v35 )
   {
-    std::_Deallocate<16,0>((_QWORD *)v38, (unsigned __int64)&v39[-v38] & 0xFFFFFFFFFFFFFFF8uLL);
+    std::_Deallocate<16,0>((_QWORD *)v35, (unsigned __int64)&v36[-v35] & 0xFFFFFFFFFFFFFFF8uLL);
   }
   return 0LL;
 }

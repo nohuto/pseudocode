@@ -112,7 +112,7 @@ LABEL_21:
           v16 = *(_QWORD *)(*(_QWORD *)&VmpTraceLoggingProvider + 24LL);
           if ( (v16 & 4) == v16 )
           {
-            VmpLogColdHint(v16, v6, (__int64)BaseAddress, RegionSize[0]);
+            VmpLogColdHint(v16, v6);
             v14 = RegionSize[0];
           }
         }

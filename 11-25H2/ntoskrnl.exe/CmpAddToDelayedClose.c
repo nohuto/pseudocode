@@ -19,7 +19,7 @@ void __fastcall CmpAddToDelayedClose(ULONG_PTR BugCheckParameter2)
   __int64 v5; // rcx
   int v6; // eax
 
-  v2 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&CmpDelayedCloseTableLock, 0LL);
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(1uLL);
   if ( KiIrqlFlags )

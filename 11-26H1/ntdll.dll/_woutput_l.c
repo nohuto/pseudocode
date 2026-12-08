@@ -747,7 +747,7 @@ LABEL_141:
   else
   {
 LABEL_201:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
 }

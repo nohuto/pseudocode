@@ -9,11 +9,9 @@
  *     xxxRedrawTitle
  */
 
-__int64 __fastcall xxxSetClassIconEnum(struct tagWND *hWnd, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall xxxSetClassIconEnum(struct tagWND *hWnd, __int64 a2)
 {
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
+  __int64 v4; // rdx
 
   if ( *((_QWORD *)hWnd + 17) == a2 )
   {
@@ -23,11 +21,11 @@ __int64 __fastcall xxxSetClassIconEnum(struct tagWND *hWnd, __int64 a2, __int64 
     }
     if ( !*(_QWORD *)(*((_QWORD *)hWnd + 5) + 264LL) )
     {
-      xxxRedrawTitle((HWND)hWnd, 12LL, a3, a4);
+      xxxRedrawTitle((HWND)hWnd, 12LL);
     }
     if ( (unsigned int)IsToplevelWindowDesktopComposed((__int64)hWnd) )
     {
-      SendDwmIconChange(hWnd, v6, v7, v8);
+      SendDwmIconChange(hWnd, v4);
     }
   }
   return 1LL;

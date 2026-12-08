@@ -10,36 +10,35 @@
 
 __int64 __fastcall KiFreeProcessorNumber(unsigned __int16 *a1)
 {
-  __int64 v2; // r8
-  __int64 v3; // r9
-  __int64 v4; // rcx
-  __int64 *v5; // rdx
+  __int64 v2; // r9
+  __int64 v3; // rcx
+  __int64 *v4; // rdx
   __int64 result; // rax
-  __int64 v7; // rcx
-  unsigned __int16 v8; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v6; // rcx
+  unsigned __int16 v7; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+38h] [rbp+10h] BYREF
   PVOID P; // [rsp+40h] [rbp+18h] BYREF
 
-  v9 = 0LL;
-  v8 = 0;
+  v8 = 0LL;
+  v7 = 0;
   P = 0LL;
-  KiFindSubNodeForProcessorNumber((__int64)a1, &v8, &v9, &P);
-  v3 = v9;
-  v4 = *(_QWORD *)(v9 + 16) & ~(1LL << *((_BYTE *)a1 + 2));
-  *(_QWORD *)(v9 + 16) = v4;
-  if ( !v4 )
+  KiFindSubNodeForProcessorNumber((__int64)a1, &v7, &v8, &P);
+  v2 = v8;
+  v3 = *(_QWORD *)(v8 + 16) & ~(1LL << *((_BYTE *)a1 + 2));
+  *(_QWORD *)(v8 + 16) = v3;
+  if ( !v3 )
   {
-    *(_QWORD *)(KeNodeBlock[*(unsigned __int16 *)(v3 + 2)] + 8LL * *a1 + 32) = 0LL;
-    *(_QWORD *)(KiSubNodes + 8LL * v8) = 0LL;
+    *(_QWORD *)(KeNodeBlock[*(unsigned __int16 *)(v2 + 2)] + 8LL * *a1 + 32) = 0LL;
+    *(_QWORD *)(KiSubNodes + 8LL * v7) = 0LL;
     ExFreePoolWithTag(P, 0);
   }
-  v5 = &KiGroupBlock[4 * *a1];
+  v4 = &KiGroupBlock[4 * *a1];
   result = *((unsigned __int8 *)a1 + 2);
-  v7 = *v5 & ~(1LL << result);
-  *v5 = v7;
-  if ( !v7 )
+  v6 = *v4 & ~(1LL << result);
+  *v4 = v6;
+  if ( !v6 )
   {
-    return KiUncommitGroupSubNodeAssignments(*a1, (__int64)v5, v2, v3);
+    return KiUncommitGroupSubNodeAssignments(*a1);
   }
   return result;
 }

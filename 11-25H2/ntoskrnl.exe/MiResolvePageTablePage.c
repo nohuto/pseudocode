@@ -249,7 +249,7 @@ LABEL_168:
           }
           else
           {
-            DemandZeroPte = MiMakeDemandZeroPte(16, v17, v25, &MiState);
+            DemandZeroPte = MiMakeDemandZeroPte(16);
             v58 = v25 == DemandZeroPte;
           }
           if ( v58 || MiIsLazyStampedPte(v25) )

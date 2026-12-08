@@ -22,7 +22,7 @@ __int64 __fastcall MiTryLockVad(__int64 a1, __int64 a2)
   }
   v5 = (volatile signed __int32 *)(a2 + 40);
   v6 = 1;
-  v7 = KeAbPreAcquire(a2 + 40, 0LL, 1LL);
+  v7 = KeAbPreAcquire(a2 + 40, 0LL);
   if ( _interlockedbittestandset64(v5, 0LL) )
   {
     if ( v7 )

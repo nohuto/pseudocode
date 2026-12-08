@@ -116,7 +116,7 @@ _UNKNOWN **__fastcall PopFreeHiberContext(const UNICODE_STRING *a1)
       PopClearHiberFileSignature();
     }
     *(_BYTE *)(v2 + 24) = 0;
-    MmUnlockPreChargedPagedPool((unsigned __int64)qword_140F0C830, qword_140F0C838);
+    MmUnlockPreChargedPagedPool((unsigned __int64)qword_140F0C830);
     v11 = *(void **)(v2 + 320);
     if ( v11 )
     {

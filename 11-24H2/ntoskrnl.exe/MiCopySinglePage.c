@@ -33,7 +33,7 @@ __int64 __fastcall MiCopySinglePage(void *a1, ULONG_PTR a2, __int64 a3, size_t a
   {
     v10 = 17;
   }
-  if ( *(char *)(v9 + 35) < 0 || (unsigned int)MiIsPageSecured(v9, a2, a3) )
+  if ( *(char *)(v9 + 35) < 0 || (unsigned int)MiIsPageSecured(v9) )
   {
     if ( v10 != 17 )
     {

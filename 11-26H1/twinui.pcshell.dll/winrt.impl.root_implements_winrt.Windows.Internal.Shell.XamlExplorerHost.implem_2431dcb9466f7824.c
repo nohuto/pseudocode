@@ -14,6 +14,6 @@ void __fastcall winrt::impl::root_implements<winrt::Windows::Internal::Shell::Xa
         __int64 a1)
 {
   winrt::impl::root_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication,winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider,winrt::composing,winrt::Windows::UI::Xaml::IApplicationOverrides,winrt::Windows::UI::Xaml::IApplicationOverrides2>::subtract_final_reference(a1);
-  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 16);
+  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 8));
 }

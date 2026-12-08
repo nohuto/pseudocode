@@ -77,7 +77,7 @@ __int64 __fastcall ExpSnapShotHandleTables(
   *a5 = v7;
   *a3 = 0;
   --CurrentThread->KernelApcDisable;
-  v13 = KeAbPreAcquire((__int64)&HandleTableListLock, 0LL, 0LL);
+  v13 = KeAbPreAcquire((__int64)&HandleTableListLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&HandleTableListLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&HandleTableListLock, 0, v13, (__int64)&HandleTableListLock);

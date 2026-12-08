@@ -45,12 +45,11 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<COpenDefaultLocati
     }
     else
     {
-      if ( !InlineIsEqualGUID(v6, &GUID_314c36f1_9fe0_428a_80bf_d3c2d76d1be6, (char *)v4 + 8) )
+      if ( !InlineIsEqualGUID(v6, &GUID_314c36f1_9fe0_428a_80bf_d3c2d76d1be6) )
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLExecuteCommandBase>>::CanCastTo(
                       (__int64)v7 + 8,
-                      v8,
-                      (__int64)a1);
+                      v8);
         if ( CanCastTo < 0 )
         {
           goto LABEL_12;

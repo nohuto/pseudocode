@@ -26,7 +26,7 @@ __int64 __fastcall IopGetMaxValidMemorySize(__int64 a1, unsigned int a2)
   }
   do
   {
-    if ( !MmIsAddressValidEx(v4, 0LL) )
+    if ( !MmIsAddressValidEx(v4) )
     {
       break;
     }

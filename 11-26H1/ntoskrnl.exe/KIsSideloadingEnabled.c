@@ -12,20 +12,18 @@
 __int64 __fastcall KIsSideloadingEnabled(_BYTE *a1)
 {
   int v2; // ebx
-  __int64 v3; // rdx
-  __int64 v4; // rcx
-  unsigned int v5; // eax
-  UNICODE_STRING v7; // [rsp+20h] [rbp-30h] BYREF
-  UNICODE_STRING v8; // [rsp+30h] [rbp-20h] BYREF
+  unsigned int v3; // eax
+  UNICODE_STRING v5; // [rsp+20h] [rbp-30h] BYREF
+  UNICODE_STRING v6; // [rsp+30h] [rbp-20h] BYREF
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-10h] BYREF
-  unsigned int v10; // [rsp+60h] [rbp+10h] BYREF
+  unsigned int v8; // [rsp+60h] [rbp+10h] BYREF
 
   *a1 = 0;
-  *(_QWORD *)&v8.Length = 7733364LL;
-  *(_QWORD *)&v7.Length = 2621478LL;
-  v8.Buffer = (wchar_t *)L"\\Registry\\Machine\\SOFTWARE\\Policies\\Microsoft\\Windows\\Appx";
-  v7.Buffer = L"AllowAllTrustedApps";
-  v10 = 0xFFFF;
+  *(_QWORD *)&v6.Length = 7733364LL;
+  *(_QWORD *)&v5.Length = 2621478LL;
+  v6.Buffer = (wchar_t *)L"\\Registry\\Machine\\SOFTWARE\\Policies\\Microsoft\\Windows\\Appx";
+  v5.Buffer = L"AllowAllTrustedApps";
+  v8 = 0xFFFF;
   DestinationString = 0LL;
   v2 = KGetAppModelStateSeparatedRegKeyPath(
          L"AppxPolicies",
@@ -35,27 +33,27 @@ __int64 __fastcall KIsSideloadingEnabled(_BYTE *a1)
   {
     goto LABEL_9;
   }
-  v2 = KGetUnlockSetting(&DestinationString, &v7, &v10);
+  v2 = KGetUnlockSetting(&DestinationString, &v5, &v8);
   if ( v2 < 0 )
   {
     goto LABEL_9;
   }
-  if ( (unsigned __int8)CmIsStateSeparationEnabled(v4, v3) )
+  if ( CmIsStateSeparationEnabled() )
   {
-    v5 = v10;
-    if ( v10 != 0xFFFF )
+    v3 = v8;
+    if ( v8 != 0xFFFF )
     {
       goto LABEL_7;
     }
-    v2 = KGetUnlockSetting(&v8, &v7, &v10);
+    v2 = KGetUnlockSetting(&v6, &v5, &v8);
     if ( v2 < 0 )
     {
       goto LABEL_9;
     }
   }
-  v5 = v10;
+  v3 = v8;
 LABEL_7:
-  if ( v5 )
+  if ( v3 )
   {
     *a1 = 1;
   }

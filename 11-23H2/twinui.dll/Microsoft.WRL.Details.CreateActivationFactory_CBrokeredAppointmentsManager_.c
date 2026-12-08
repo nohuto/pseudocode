@@ -16,61 +16,59 @@
 __int64 __fastcall Microsoft::WRL::Details::CreateActivationFactory<CBrokeredAppointmentsManager>(
         _BYTE *a1,
         __int64 a2,
-        _DWORD *a3,
-        __int64 a4)
+        _DWORD *a3)
 {
-  CBrokeredAppointmentsManager *v8; // rax
-  volatile int *v9; // rdx
+  CBrokeredAppointmentsManager *v6; // rax
+  volatile int *v7; // rdx
   int CanCastTo; // edi
-  CBrokeredAppointmentsManager *v11; // rax
+  CBrokeredAppointmentsManager *v9; // rax
+  volatile int *v10; // rdx
+  __int64 v11; // rbx
   volatile int *v12; // rdx
-  __int64 v13; // rbx
-  volatile int *v14; // rdx
   __int64 result; // rax
-  __int64 v16; // [rsp+20h] [rbp-18h] BYREF
-  CBrokeredAppointmentsManager *v17; // [rsp+28h] [rbp-10h] BYREF
+  __int64 v14; // [rsp+20h] [rbp-18h] BYREF
+  CBrokeredAppointmentsManager *v15; // [rsp+28h] [rbp-10h] BYREF
 
-  v16 = 0LL;
-  v8 = (CBrokeredAppointmentsManager *)operator new(0x30uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v17 = v8;
-  if ( !v8 )
+  v14 = 0LL;
+  v6 = (CBrokeredAppointmentsManager *)operator new(0x30uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v15 = v6;
+  if ( !v6 )
   {
-    Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((__int64 *)&v17);
+    Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((__int64 *)&v15);
     CanCastTo = -2147024882;
 LABEL_7:
-    Microsoft::WRL::ComPtr<CBrokeredAppointmentsManager>::~ComPtr<CBrokeredAppointmentsManager>(&v16, v9);
+    Microsoft::WRL::ComPtr<CBrokeredAppointmentsManager>::~ComPtr<CBrokeredAppointmentsManager>(&v14, v7);
     return (unsigned int)CanCastTo;
   }
-  v11 = CBrokeredAppointmentsManager::CBrokeredAppointmentsManager(v8);
-  v13 = (__int64)v11;
-  if ( v11 )
+  v9 = CBrokeredAppointmentsManager::CBrokeredAppointmentsManager(v6);
+  v11 = (__int64)v9;
+  if ( v9 )
   {
     Microsoft::WRL::ActivationFactory<Windows::ApplicationModel::Background::IBackgroundExecutionManagerStatics,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::AddRef(
-      (__int64)v11,
-      v12);
-    v16 = v13;
+      (__int64)v9,
+      v10);
+    v14 = v11;
     Microsoft::WRL::ActivationFactory<Windows::ApplicationModel::Background::IAlarmApplicationManagerStatics,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(
-      v13,
-      v14);
+      v11,
+      v12);
   }
   else
   {
-    v16 = 0LL;
+    v14 = 0LL;
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Windows::ApplicationModel::Appointments::IAppointmentManagerStatics,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
-                v13,
-                a3,
-                a4);
+                v11,
+                a3);
   if ( CanCastTo < 0 )
   {
     goto LABEL_7;
   }
   if ( (*a1 & 4) == 0 )
   {
-    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v13 + 20), v9);
+    Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v11 + 20), v7);
   }
-  *(_DWORD *)(v13 + 40) = *(_DWORD *)a1;
+  *(_DWORD *)(v11 + 40) = *(_DWORD *)a1;
   result = 0LL;
-  *(_QWORD *)(v13 + 32) = a2;
+  *(_QWORD *)(v11 + 32) = a2;
   return result;
 }

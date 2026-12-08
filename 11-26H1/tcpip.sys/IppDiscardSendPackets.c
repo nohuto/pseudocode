@@ -22,29 +22,27 @@ void __fastcall IppDiscardSendPackets(
         int a8)
 {
   int PacketCount; // eax
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  unsigned __int64 v15; // rbx
-  int v16; // eax
-  __int64 v17; // r9
-  __int64 v18; // r10
+  unsigned __int64 v13; // rbx
+  int v14; // eax
+  __int64 v15; // r9
+  __int64 v16; // r10
 
   PacketCount = IppGetPacketCount(*(_QWORD *)(a2 + 8));
-  v15 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8;
-  *(_DWORD *)(v15 + *(_QWORD *)(a1 + 20264) + 168) += PacketCount;
+  v13 = (unsigned __int64)HIDWORD(KeGetPcr()[1].LockArray) << 8;
+  *(_DWORD *)(v13 + *(_QWORD *)(a1 + 20264) + 168) += PacketCount;
   if ( unk_140236826 < 0 || byte_140231D10 )
   {
-    v16 = IppGetPacketCount(*(_QWORD *)(a2 + 8), v13, v14, *(_QWORD *)(a2 + 224));
+    v14 = IppGetPacketCount(*(_QWORD *)(a2 + 8));
     IppLogPacketDiscard(
       *(_WORD *)(a1 + 28),
       *(unsigned __int16 *)(a2 + 104),
       *(unsigned int **)(a2 + 264),
       *(unsigned int **)(a2 + 248),
       a3,
-      v16,
+      v14,
       0,
-      v18,
-      *(_DWORD **)(v17 + 8),
+      v16,
+      *(_DWORD **)(v15 + 8),
       a7,
       a8);
   }

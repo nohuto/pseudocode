@@ -25,35 +25,31 @@ __int64 __fastcall ComposeWindow(struct tagWND *a1, char a2)
   __int64 v5; // rdx
   __int64 v6; // rcx
   __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // r8
-  int v10; // esi
-  int v12; // eax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // rax
-  __int64 v16; // rdi
-  int v17; // ebx
-  void *v18; // rax
-  _QWORD *v19; // rax
-  __int64 v20; // rdx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  _BYTE v23[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v24; // [rsp+28h] [rbp-10h]
-  struct SPRITE *v25; // [rsp+50h] [rbp+18h] BYREF
+  int v8; // esi
+  int v10; // eax
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rax
+  __int64 v14; // rdi
+  int v15; // ebx
+  void *v16; // rax
+  _QWORD *v17; // rax
+  __int64 v18; // rdx
+  _BYTE v19[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v20; // [rsp+28h] [rbp-10h]
+  struct SPRITE *v21; // [rsp+50h] [rbp+18h] BYREF
 
-  v25 = 0LL;
+  v21 = 0LL;
   if ( (a2 & 1) != 0 )
   {
     LOBYTE(v4) = IsDesktopWindow((__int64)a1);
-    if ( v4 && *((_QWORD *)a1 + 3) != *(_QWORD *)(W32GetUserSessionState(v6, v5, v7, v8) + 20312) )
+    if ( v4 && *((_QWORD *)a1 + 3) != *(_QWORD *)(W32GetUserSessionState(v6, v5) + 20312) )
     {
       return 0;
     }
-    v9 = *((_QWORD *)a1 + 5);
-    LOBYTE(v5) = *(_BYTE *)(v9 + 26) & 8;
-    if ( (((a2 & 8) == 0) & (unsigned __int8)~(*(_BYTE *)(v9 + 31) >> 4)) != 0 )
+    v7 = *((_QWORD *)a1 + 5);
+    LOBYTE(v5) = *(_BYTE *)(v7 + 26) & 8;
+    if ( (((a2 & 8) == 0) & (unsigned __int8)~(*(_BYTE *)(v7 + 31) >> 4)) != 0 )
     {
       return (_BYTE)v5 == 0 ? 0x3E0001u : 0;
     }
@@ -61,38 +57,38 @@ __int64 __fastcall ComposeWindow(struct tagWND *a1, char a2)
     {
       if ( (_BYTE)v5 )
       {
-        v19 = (_QWORD *)ValidateHmonitorNoRip(*(_QWORD *)(v9 + 256));
-        UpdateWindowSpriteMonitor((Gre::Base **)a1, v19);
+        v17 = (_QWORD *)ValidateHmonitorNoRip(*(_QWORD *)(v7 + 256));
+        UpdateWindowSpriteMonitor((Gre::Base **)a1, v17);
         if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 27LL) & 0x20) == 0 )
         {
-          AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v23, v20, v21, v22);
+          AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v19, v18);
           xxxInternalInvalidate(a1, (HRGN)1, 0x485u);
-          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v23);
+          AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v19);
         }
         return 0;
       }
-      AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v23, v5, v9, v8);
-      v12 = xxxSetLayeredWindow(a1, 0, &v25);
-      v10 = v12;
-      if ( v23[0] )
+      AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v19, v5);
+      v10 = xxxSetLayeredWindow(a1, 0, &v21);
+      v8 = v10;
+      if ( v19[0] )
       {
-        --*(_DWORD *)(v24 + 28);
+        --*(_DWORD *)(v20 + 28);
       }
-      if ( v12 >= 0 )
+      if ( v10 >= 0 )
       {
-        v10 = SetLayeredWindowAttributes(a1, 0, 0xFFu, 4 * (a2 & 4 | 1u));
-        if ( v10 < 0 )
+        v8 = SetLayeredWindowAttributes(a1, 0, 0xFFu, 4 * (a2 & 4 | 1u));
+        if ( v8 < 0 )
         {
           UnsetLayeredWindow(a1, 3);
         }
         else
         {
           *(_DWORD *)(*((_QWORD *)a1 + 5) + 232LL) |= 2u;
-          v15 = *((_QWORD *)a1 + 5);
-          v16 = *(_QWORD *)a1;
-          v17 = *(_DWORD *)(v15 + 232);
-          v18 = (void *)ReferenceDwmApiPort(v14, v13);
-          DwmAsyncChildStyleChange(v18, v16, -268435456, v17);
+          v13 = *((_QWORD *)a1 + 5);
+          v14 = *(_QWORD *)a1;
+          v15 = *(_DWORD *)(v13 + 232);
+          v16 = (void *)ReferenceDwmApiPort(v12, v11);
+          DwmAsyncChildStyleChange(v16, v14, -268435456, v15);
         }
       }
     }
@@ -101,13 +97,13 @@ __int64 __fastcall ComposeWindow(struct tagWND *a1, char a2)
   {
     if ( (*(_DWORD *)(*((_QWORD *)a1 + 5) + 232LL) & 2) != 0 )
     {
-      v10 = UnsetLayeredWindow(a1, (a2 & 0x10 | 8u) >> 3);
+      v8 = UnsetLayeredWindow(a1, (a2 & 0x10 | 8u) >> 3);
     }
     else
     {
-      v10 = 0;
+      v8 = 0;
     }
     *((_DWORD *)a1 + 95) &= ~0x8000u;
   }
-  return (unsigned int)v10;
+  return (unsigned int)v8;
 }

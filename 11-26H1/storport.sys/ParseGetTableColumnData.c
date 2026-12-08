@@ -31,19 +31,17 @@ __int64 __fastcall ParseGetTableColumnData(int **a1, __int64 a2, __int64 a3, __i
   const void *TokenData; // rax
   size_t v19; // r8
   void *v20; // rcx
-  __int64 v21; // rdx
-  __int64 v22; // r14
-  unsigned int v23; // eax
-  __int64 v24; // rdx
-  const void *v25; // rax
-  size_t v26; // r8
-  int v27; // ecx
-  __int64 v29; // [rsp+20h] [rbp-68h]
-  __int64 v30; // [rsp+28h] [rbp-60h]
-  int v31; // [rsp+30h] [rbp-58h]
-  __int64 v32; // [rsp+38h] [rbp-50h]
-  __int64 v33[9]; // [rsp+40h] [rbp-48h] BYREF
-  char v35; // [rsp+A0h] [rbp+18h]
+  __int64 v21; // r14
+  unsigned int v22; // eax
+  const void *v23; // rax
+  size_t v24; // r8
+  int v25; // ecx
+  __int64 v27; // [rsp+20h] [rbp-68h]
+  __int64 v28; // [rsp+28h] [rbp-60h]
+  int v29; // [rsp+30h] [rbp-58h]
+  __int64 v30; // [rsp+38h] [rbp-50h]
+  __int64 v31[9]; // [rsp+40h] [rbp-48h] BYREF
+  char v33; // [rsp+A0h] [rbp+18h]
 
   v5 = 0;
   v6 = a1;
@@ -62,7 +60,7 @@ __int64 __fastcall ParseGetTableColumnData(int **a1, __int64 a2, __int64 a3, __i
     goto LABEL_51;
   }
   v7 = *(_QWORD *)(a3 + 16);
-  v32 = v7;
+  v30 = v7;
   v8 = *(_DWORD *)(v7 + 8);
   if ( v8 != 5 )
   {
@@ -83,8 +81,8 @@ LABEL_51:
   }
   v10 = *(__int64 **)(v7 + 16);
   v11 = 0;
-  v31 = 0;
-  v35 = 0;
+  v29 = 0;
+  v33 = 0;
   for ( i = 0; ; ++i )
   {
     if ( v5 < 0 )
@@ -97,7 +95,7 @@ LABEL_51:
     }
     v13 = *((_DWORD *)v10 + 2);
     v14 = *(_QWORD *)(a4 + 8) + 32LL * i;
-    v33[0] = 0LL;
+    v31[0] = 0LL;
     if ( __PAIR64__(*((_DWORD *)v10 + 3), v13) != 0x200000006LL )
     {
       goto LABEL_40;
@@ -109,20 +107,20 @@ LABEL_51:
 LABEL_40:
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && WPP_GLOBAL_Control->Level >= 2u )
       {
-        LODWORD(v29) = *((_DWORD *)v10 + 3);
-        WPP_SF_DD(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_26031245b0af395f80dcd19d8421604d_Traceguids, v13, v29);
+        LODWORD(v27) = *((_DWORD *)v10 + 3);
+        WPP_SF_DD(WPP_GLOBAL_Control->Logger, 0xDu, (__int64)&WPP_26031245b0af395f80dcd19d8421604d_Traceguids, v13, v27);
       }
       v5 = -1073741435;
       TcglibEalLogError(*v6, "ErrInvalidColData", 3, *(_DWORD *)a4, *(unsigned int *)(a4 + 4), i);
 LABEL_44:
-      v27 = 0;
+      v25 = 0;
       goto LABEL_45;
     }
     if ( *(_DWORD *)(v14 + 12) )
     {
-      v35 = 1;
-      NamedToken = FindNamedToken(v14, v7, v33);
-      v15 = v33[0];
+      v33 = 1;
+      NamedToken = FindNamedToken(v14, v7, v31);
+      v15 = v31[0];
       v5 = NamedToken;
     }
     else
@@ -134,7 +132,7 @@ LABEL_44:
         {
           WPP_SF_(WPP_GLOBAL_Control->Logger, 0xFu, (__int64)&WPP_26031245b0af395f80dcd19d8421604d_Traceguids);
 LABEL_36:
-          v7 = v32;
+          v7 = v30;
         }
         v6 = a1;
         goto LABEL_38;
@@ -145,13 +143,13 @@ LABEL_36:
         if ( v17 > 8 )
         {
           memset_0(*(void **)v14, 0, *(unsigned int *)(v14 + 8));
-          TokenData = (const void *)GetTokenData(v15, v21, *(unsigned int *)(v15 + 12));
+          TokenData = (const void *)GetTokenData(v15);
           v20 = *(void **)v14;
         }
         else
         {
           *(_QWORD *)v14 = 0LL;
-          TokenData = (const void *)GetTokenData(v15, a2, *(unsigned int *)(v15 + 12));
+          TokenData = (const void *)GetTokenData(v15);
           v20 = (void *)v14;
         }
         memmove(v20, TokenData, v19);
@@ -162,15 +160,15 @@ LABEL_36:
       }
       if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && WPP_GLOBAL_Control->Level >= 2u )
       {
-        LODWORD(v30) = *(_DWORD *)(v15 + 12);
-        LODWORD(v29) = *(_DWORD *)(v14 + 8);
+        LODWORD(v28) = *(_DWORD *)(v15 + 12);
+        LODWORD(v27) = *(_DWORD *)(v14 + 8);
         WPP_SF_DDD(
           WPP_GLOBAL_Control->Logger,
           0xEu,
           (__int64)&WPP_26031245b0af395f80dcd19d8421604d_Traceguids,
           i,
-          v29,
-          v30);
+          v27,
+          v28);
       }
       TcglibEalLogError(*a1, "ErrInvalidColData", 4, *(_DWORD *)a4, *(unsigned int *)(a4 + 4), i);
       v15 = 0LL;
@@ -185,39 +183,39 @@ LABEL_26:
     {
       goto LABEL_36;
     }
-    v22 = *(_QWORD *)v15;
-    v23 = *(_DWORD *)(v14 + 24);
-    if ( v23 >= *(_DWORD *)(v22 + 12) )
+    v21 = *(_QWORD *)v15;
+    v22 = *(_DWORD *)(v14 + 24);
+    if ( v22 >= *(_DWORD *)(v21 + 12) )
     {
-      memset_0(*(void **)(v14 + 16), 0, v23);
-      v25 = (const void *)GetTokenData(v22, v24, *(unsigned int *)(v22 + 12));
-      memmove(*(void **)(v14 + 16), v25, v26);
-      ++v31;
-      *(_DWORD *)(v14 + 24) = *(_DWORD *)(v22 + 12);
-      *(_DWORD *)(v14 + 28) = *(_DWORD *)(v22 + 8);
+      memset_0(*(void **)(v14 + 16), 0, v22);
+      v23 = (const void *)GetTokenData(v21);
+      memmove(*(void **)(v14 + 16), v23, v24);
+      ++v29;
+      *(_DWORD *)(v14 + 24) = *(_DWORD *)(v21 + 12);
+      *(_DWORD *)(v14 + 28) = *(_DWORD *)(v21 + 8);
       goto LABEL_36;
     }
     v5 = -1073741789;
     if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control && WPP_GLOBAL_Control->Level >= 2u )
     {
-      LODWORD(v30) = *(_DWORD *)(v22 + 12);
-      LODWORD(v29) = *(_DWORD *)(v14 + 24);
+      LODWORD(v28) = *(_DWORD *)(v21 + 12);
+      LODWORD(v27) = *(_DWORD *)(v14 + 24);
       WPP_SF_DDD(
         WPP_GLOBAL_Control->Logger,
         0x10u,
         (__int64)&WPP_26031245b0af395f80dcd19d8421604d_Traceguids,
         i,
-        v29,
-        v30);
+        v27,
+        v28);
     }
     v6 = a1;
     TcglibEalLogError(*a1, "ErrInvalidColData", 5, *(_DWORD *)a4, *(unsigned int *)(a4 + 4), i);
-    v7 = v32;
+    v7 = v30;
 LABEL_38:
-    v11 = v35;
+    v11 = v33;
   }
-  v27 = v31;
+  v25 = v29;
 LABEL_45:
-  *(_DWORD *)(a4 + 16) = v27;
+  *(_DWORD *)(a4 + 16) = v25;
   return (unsigned int)v5;
 }

@@ -41,7 +41,7 @@ void __fastcall SystemSettings::Personalization::SaveCustomThemeHelper::Initiali
         (_QWORD *)Block + 2);
       Block[32] = 0;
       *((_QWORD *)Block + 5) = Block + 32;
-      if ( (unsigned __int8)winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(Block + 40) )
+      if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
       {
         goto LABEL_7;
       }
@@ -53,7 +53,7 @@ void __fastcall SystemSettings::Personalization::SaveCustomThemeHelper::Initiali
       return;
     case 4:
 LABEL_7:
-      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ((__int64)(Block + 40));
+      _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
       v4 = (IUnknown **)(Block + 56);
       *((_QWORD *)Block + 7) = 0LL;
       Instance = CoCreateInstance(

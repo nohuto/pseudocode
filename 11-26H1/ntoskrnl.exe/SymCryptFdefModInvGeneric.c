@@ -47,7 +47,7 @@ __int64 __fastcall SymCryptFdefModInvGeneric(__int64 a1, void *a2, void *a3, cha
   BOOL v23; // ebx
   int v24; // ebx
   unsigned int *v25; // rdx
-  __int64 v27; // rbp
+  unsigned int *v27; // rbp
   unsigned int v28; // eax
   _DWORD *v29; // rax
   __int64 v30; // rax
@@ -108,7 +108,7 @@ __int64 __fastcall SymCryptFdefModInvGeneric(__int64 a1, void *a2, void *a3, cha
     else
     {
       SymCryptFdefModElementSetValueUint32Generic(1u, (_DWORD *)a1, v13, v19, v20);
-      v27 = (__int64)v37;
+      v27 = v37;
       SymCryptFdefModElementSetValueUint32Generic(0, (_DWORD *)a1, v37, v19, v20);
       while ( 1 )
       {
@@ -151,13 +151,13 @@ __int64 __fastcall SymCryptFdefModInvGeneric(__int64 a1, void *a2, void *a3, cha
           v29 = v17;
           v17 = v16;
           v16 = v29;
-          v30 = v27;
-          v27 = (__int64)v13;
+          v30 = (__int64)v27;
+          v27 = v13;
           v13 = (unsigned int *)v30;
         }
-        SymCryptModSub((_DWORD *)a1, v30, v27, v30, v19, v20);
+        SymCryptModSub((_DWORD *)a1, v30);
       }
-      SymCryptModMul((_DWORD *)a1, (__int64)v13, (__int64)v34, v27, v19, v20);
+      SymCryptModMul((_DWORD *)a1, (__int64)v13);
       v25 = v13;
     }
     SymCryptModElementCopy(a1, v25, a3);

@@ -255,7 +255,7 @@ LABEL_56:
                   LOBYTE(v32) = v53;
                   MiUnlockWorkingSetShared(v45, v32);
                   --CurrentThread->SpecialApcDisable;
-                  v33 = KeAbPreAcquire((__int64)&qword_140E37650, 0LL, 0LL);
+                  v33 = KeAbPreAcquire((__int64)&qword_140E37650, 0LL);
                   v34 = v33;
                   if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E37650, 0LL) )
                   {

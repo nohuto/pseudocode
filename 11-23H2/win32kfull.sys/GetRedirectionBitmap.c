@@ -18,54 +18,54 @@
  *     __security_check_cookie
  */
 
-__int64 __fastcall GetRedirectionBitmap(__int64 a1, __int64 a2)
+__int64 __fastcall GetRedirectionBitmap(__int64 a1)
 {
-  __int64 v2; // rbx
-  __int64 v3; // rbp
-  PERESOURCE *v5; // rax
-  tagObjLock **v6; // rbx
-  int v7; // edi
+  __int64 v1; // rbx
+  __int64 v2; // rbp
+  PERESOURCE *v4; // rax
+  tagObjLock **v5; // rbx
+  int v6; // edi
   __int64 Prop; // rbx
-  __int128 v10; // [rsp+48h] [rbp-40h] BYREF
-  char v11; // [rsp+58h] [rbp-30h]
-  char v12; // [rsp+60h] [rbp-28h]
+  __int128 v9; // [rsp+48h] [rbp-40h] BYREF
+  char v10; // [rsp+58h] [rbp-30h]
+  char v11; // [rsp+60h] [rbp-28h]
 
-  v2 = *(_QWORD *)(a1 + 144);
-  v10 = 0LL;
+  v1 = *(_QWORD *)(a1 + 144);
+  v9 = 0LL;
+  v10 = 0;
+  v2 = (unsigned __int16)atomLayer;
   v11 = 0;
-  v3 = (unsigned __int16)atomLayer;
-  v12 = 0;
-  v5 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
-  if ( ExIsResourceAcquiredExclusiveLite(*v5) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
+  v4 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  if ( ExIsResourceAcquiredExclusiveLite(*v4) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
   {
-    v12 = 1;
-    if ( v2 == gObjDummyLock )
+    v11 = 1;
+    if ( v1 == gObjDummyLock )
     {
-      v2 = 0LL;
+      v1 = 0LL;
     }
-    *(_QWORD *)&v10 = v2;
-    v6 = (tagObjLock **)&v10;
-    v7 = 0;
+    *(_QWORD *)&v9 = v1;
+    v5 = (tagObjLock **)&v9;
+    v6 = 0;
     do
     {
-      if ( *v6 )
+      if ( *v5 )
       {
-        tagObjLock::LockExclusive(*v6);
+        tagObjLock::LockExclusive(*v5);
       }
-      ++v7;
       ++v6;
+      ++v5;
     }
-    while ( !v7 );
-    v11 = 1;
+    while ( !v6 );
+    v10 = 1;
   }
-  Prop = RealGetProp(*(_QWORD *)(a1 + 144), v3, 1LL);
-  if ( v12 && v11 )
+  Prop = RealGetProp(*(_QWORD *)(a1 + 144), v2, 1LL);
+  if ( v11 && v10 )
   {
-    if ( (_QWORD)v10 )
+    if ( (_QWORD)v9 )
     {
-      tagObjLock::UnLockExclusive((tagObjLock *)v10);
+      tagObjLock::UnLockExclusive((tagObjLock *)v9);
     }
-    v11 = 0;
+    v10 = 0;
   }
   if ( Prop )
   {

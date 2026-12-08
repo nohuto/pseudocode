@@ -19,32 +19,33 @@ unsigned __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,CRenderEnd
   unsigned __int64 v6; // rcx
   __int64 v7; // rbx
   _QWORD *v8; // rcx
-  __int64 v9; // r8
-  _QWORD *v10; // r11
-  _QWORD *v11; // rbx
-  __int64 v12; // r12
-  __int64 v13; // rax
-  __int64 v14; // r11
-  __int64 v15; // rbp
-  __int64 v16; // r14
-  __int64 *v17; // rdi
-  __int64 v18; // r11
+  _QWORD *v9; // r11
+  _QWORD *v10; // rbx
+  __int64 v11; // r12
+  __int64 v12; // rax
+  __int64 v13; // r11
+  __int64 v14; // rbp
+  __int64 v15; // r14
+  _QWORD *v16; // rdi
+  __int64 v17; // r11
+  __int64 v18; // r8
   _QWORD *v19; // rdx
   _QWORD *v20; // rax
-  __int64 *v21; // r15
-  _QWORD *v22; // rdx
-  _QWORD *v23; // rax
-  _QWORD *v24; // rdx
-  _QWORD *v25; // rax
-  __int64 *v27; // [rsp+58h] [rbp+10h] BYREF
+  _QWORD *v21; // r15
+  __int64 v22; // r8
+  _QWORD *v23; // rdx
+  _QWORD *v24; // rax
+  _QWORD *v25; // rdx
+  _QWORD *v26; // rax
+  __int64 *v28; // [rsp+58h] [rbp+10h] BYREF
 
-  LODWORD(v27) = 0;
+  LODWORD(v28) = 0;
   _BitScanReverse64(&v3, 0xFFFFFFFFFFFFFFFuLL);
   if ( a2 > 1LL << v3 )
   {
     std::_Xlength_error((__int64)"invalid hash bucket count");
   }
-  LODWORD(v27) = 0;
+  LODWORD(v28) = 0;
   v4 = a1[1];
   v5 = a1 + 3;
   _BitScanReverse64(&v6, (a2 - 1) | 1);
@@ -55,92 +56,86 @@ unsigned __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,CRenderEnd
     v4);
   a1[7] = v7;
   a1[6] = v7 - 1;
-  v10 = *(_QWORD **)a1[1];
-  v11 = v10;
-  while ( v10 != (_QWORD *)v4 )
+  v9 = *(_QWORD **)a1[1];
+  v10 = v9;
+  while ( v9 != (_QWORD *)v4 )
   {
-    v11 = (_QWORD *)*v11;
-    v12 = (__int64)(v10 + 2);
-    v13 = std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring>(
+    v10 = (_QWORD *)*v10;
+    v11 = (__int64)(v9 + 2);
+    v12 = std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring>(
             (__int64)v8,
-            (__int64)(v10 + 2),
-            v9);
-    v15 = *v5;
-    v16 = 2 * (a1[6] & v13);
-    if ( *(_QWORD *)(*v5 + 16 * (a1[6] & v13)) == v4 )
+            (__int64)(v9 + 2));
+    v14 = *v5;
+    v15 = 2 * (a1[6] & v12);
+    if ( *(_QWORD *)(*v5 + 16 * (a1[6] & v12)) == v4 )
     {
-      *(_QWORD *)(v15 + 16 * (a1[6] & v13)) = v14;
-      *(_QWORD *)(v15 + 8 * v16 + 8) = v14;
+      *(_QWORD *)(v14 + 16 * (a1[6] & v12)) = v13;
+      *(_QWORD *)(v14 + 8 * v15 + 8) = v13;
     }
     else
     {
-      v17 = *(__int64 **)(v15 + 16 * (a1[6] & v13) + 8);
+      v16 = *(_QWORD **)(v14 + 16 * (a1[6] & v12) + 8);
       if ( std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring,std::wstring>(
              (__int64)v8,
-             v12,
-             (__int64)(v17 + 2)) )
+             v11,
+             (__int64)(v16 + 2)) )
       {
-        v21 = v17;
-        while ( 1 )
+        v21 = v16;
+        while ( *(_QWORD **)(v14 + 8 * v15) != v21 )
         {
-          v9 = (__int64)v17;
-          if ( *(__int64 **)(v15 + 8 * v16) == v21 )
-          {
-            break;
-          }
-          v17 = (__int64 *)v17[1];
-          v21 = v17;
+          v16 = (_QWORD *)v16[1];
+          v21 = v16;
           if ( !std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>::operator()<std::wstring,std::wstring>(
                   (__int64)v8,
-                  v12,
-                  (__int64)(v17 + 2)) )
+                  v11,
+                  (__int64)(v16 + 2)) )
           {
-            v9 = *v17;
-            v22 = *(_QWORD **)(v18 + 8);
-            *v22 = v11;
-            v8 = (_QWORD *)v11[1];
-            *v8 = v9;
-            v23 = *(_QWORD **)(v9 + 8);
-            *v23 = v18;
-            *(_QWORD *)(v9 + 8) = v8;
-            v11[1] = v22;
-            *(_QWORD *)(v18 + 8) = v23;
+            v22 = *v16;
+            v23 = *(_QWORD **)(v17 + 8);
+            *v23 = v10;
+            v8 = (_QWORD *)v10[1];
+            *v8 = v22;
+            v24 = *(_QWORD **)(v22 + 8);
+            *v24 = v17;
+            *(_QWORD *)(v22 + 8) = v8;
+            v10[1] = v23;
+            *(_QWORD *)(v17 + 8) = v24;
             goto LABEL_16;
           }
         }
-        v24 = *(_QWORD **)(v18 + 8);
-        *v24 = v11;
-        v8 = (_QWORD *)v11[1];
-        *v8 = v17;
-        v25 = (_QWORD *)v17[1];
-        *v25 = v18;
-        v17[1] = (__int64)v8;
-        v11[1] = v24;
-        *(_QWORD *)(v18 + 8) = v25;
-        *(_QWORD *)(v15 + 8 * v16) = v18;
+        v25 = *(_QWORD **)(v17 + 8);
+        *v25 = v10;
+        v8 = (_QWORD *)v10[1];
+        *v8 = v16;
+        v26 = (_QWORD *)v16[1];
+        *v26 = v17;
+        v16[1] = v8;
+        v10[1] = v25;
+        *(_QWORD *)(v17 + 8) = v26;
+        *(_QWORD *)(v14 + 8 * v15) = v17;
       }
       else
       {
-        v9 = *v17;
-        if ( *v17 != v18 )
+        v18 = *v16;
+        if ( *v16 != v17 )
         {
-          v19 = *(_QWORD **)(v18 + 8);
-          *v19 = v11;
-          v8 = (_QWORD *)v11[1];
-          *v8 = v9;
-          v20 = *(_QWORD **)(v9 + 8);
-          *v20 = v18;
-          *(_QWORD *)(v9 + 8) = v8;
-          v11[1] = v19;
-          *(_QWORD *)(v18 + 8) = v20;
+          v19 = *(_QWORD **)(v17 + 8);
+          *v19 = v10;
+          v8 = (_QWORD *)v10[1];
+          *v8 = v18;
+          v20 = *(_QWORD **)(v18 + 8);
+          *v20 = v17;
+          *(_QWORD *)(v18 + 8) = v8;
+          v10[1] = v19;
+          *(_QWORD *)(v17 + 8) = v20;
         }
-        *(_QWORD *)(v15 + 8 * v16 + 8) = v18;
+        *(_QWORD *)(v14 + 8 * v15 + 8) = v17;
       }
 LABEL_16:
       v5 = a1 + 3;
     }
-    v10 = v11;
+    v9 = v10;
   }
-  v27 = 0LL;
-  return std::_Hash<std::_Umap_traits<std::wstring,CRenderEndpointDuckingManagerContext,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CRenderEndpointDuckingManagerContext>>,0>>::_Clear_guard::~_Clear_guard(&v27);
+  v28 = 0LL;
+  return std::_Hash<std::_Umap_traits<std::wstring,CRenderEndpointDuckingManagerContext,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CRenderEndpointDuckingManagerContext>>,0>>::_Clear_guard::~_Clear_guard(&v28);
 }

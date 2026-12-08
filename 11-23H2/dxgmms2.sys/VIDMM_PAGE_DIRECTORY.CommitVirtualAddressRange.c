@@ -285,15 +285,7 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::CommitVirtualAddressRange(
   if ( ((a7 | a5) & 0xFFF) != 0 )
   {
     WdLogSingleEntry1(1LL, 6402LL);
-    DxgkLogInternalTriageEvent(
-      v179,
-      0x40000LL,
-      v180,
-      (__int64)L"Invalid alignment of start virtual address",
-      6402LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v179, 0x40000LL, v180);
     return 3221225485LL;
   }
   v16 = a5 >> 12;
@@ -302,7 +294,7 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::CommitVirtualAddressRange(
   if ( v16 + a6 <= v16 )
   {
     WdLogSingleEntry1(1LL, 6419LL);
-    DxgkLogInternalTriageEvent(v17, 0x40000LL, v18, (__int64)L"LastPageIndex <= FirstPageIndex", 6419LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v17, 0x40000LL, v18);
     return 3221225485LL;
   }
   v19 = *(_DWORD *)this;
@@ -781,15 +773,7 @@ LABEL_129:
   if ( !*(_QWORD *)(*((_QWORD *)v12 + 6) + 8 * v82) )
   {
     WdLogSingleEntry1(1LL, 6764LL);
-    DxgkLogInternalTriageEvent(
-      v165,
-      0x40000LL,
-      v166,
-      (__int64)L"Failed to create page table or page directory",
-      6764LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v165, 0x40000LL, v166);
     v49 = -1073741801;
     goto LABEL_252;
   }
@@ -1195,15 +1179,8 @@ LABEL_186:
           {
             WdLogSingleEntry1(2LL, 4432LL);
             WdLogSingleEntry1(1LL, 7246LL);
-            DxgkLogInternalTriageEvent(
-              v133,
-              0x40000LL,
-              v134,
-              (__int64)L"UpdatePageTableInvalidate failed",
-              7246LL,
-              0LL,
-              0LL,
-              0LL);
+            v183 = 0;
+            DxgkLogInternalTriageEvent(v133, 0x40000LL, v134);
             v99 = v203;
             v95 = (__int64 *)((char *)v12 + 48);
             v49 = -1073741823;

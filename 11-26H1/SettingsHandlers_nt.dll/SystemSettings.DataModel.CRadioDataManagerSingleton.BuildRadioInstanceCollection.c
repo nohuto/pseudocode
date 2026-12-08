@@ -27,53 +27,48 @@ __int64 __fastcall SystemSettings::DataModel::CRadioDataManagerSingleton::BuildR
   __int64 v6; // rdi
   __int64 (__fastcall *v7)(__int64, __int64 *); // rbx
   void *v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  volatile int *v11; // rdi
-  unsigned int v12; // esi
-  __int64 v13; // rbx
-  __int64 (__fastcall *v14)(__int64, _QWORD, struct IUIRadioInstance **); // rdi
-  __int64 v15; // rcx
-  SystemSettings::DataModel::CRadioInstance *v16; // rdi
-  volatile int *v17; // rax
-  __int64 v19; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v20; // [rsp+28h] [rbp-18h] BYREF
-  SystemSettings::DataModel::CRadioInstance *v21[2]; // [rsp+30h] [rbp-10h] BYREF
-  void *v22; // [rsp+70h] [rbp+30h] BYREF
-  volatile int *v23; // [rsp+80h] [rbp+40h] BYREF
-  struct IUIRadioInstance *v24; // [rsp+88h] [rbp+48h] BYREF
+  volatile int *v9; // rdi
+  unsigned int v10; // esi
+  __int64 v11; // rbx
+  __int64 (__fastcall *v12)(__int64, _QWORD, struct IUIRadioInstance **); // rdi
+  __int64 v13; // rcx
+  SystemSettings::DataModel::CRadioInstance *v14; // rdi
+  volatile int *v15; // rax
+  __int64 v17; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v18; // [rsp+28h] [rbp-18h] BYREF
+  SystemSettings::DataModel::CRadioInstance *v19[2]; // [rsp+30h] [rbp-10h] BYREF
+  void *v20; // [rsp+70h] [rbp+30h] BYREF
+  volatile int *v21; // [rsp+80h] [rbp+40h] BYREF
+  struct IUIRadioInstance *v22; // [rsp+88h] [rbp+48h] BYREF
 
-  v22 = a1;
+  v20 = a1;
   *a3 = 0LL;
   InitResult = SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::RadioNotification>::GetInitResult((__int64)&SystemSettings::DataModel::g_RadioDataManagerSingleton);
   if ( InitResult >= 0 )
   {
-    v19 = 0LL;
+    v17 = 0LL;
     v6 = qword_1803AA7F8;
     v7 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)qword_1803AA7F8 + 32LL);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
-    InitResult = v7(v6, &v19);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+    InitResult = v7(v6, &v17);
     if ( InitResult >= 0 )
     {
-      v23 = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v23);
-      v23 = 0LL;
+      v21 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v21);
+      v21 = 0LL;
       InitResult = 0;
       v8 = operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-      v22 = v8;
-      v11 = 0LL;
+      v20 = v8;
+      v9 = 0LL;
       if ( v8 )
       {
-        v11 = (volatile int *)Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-                                (__int64)v8,
-                                v9,
-                                v10);
-        v22 = 0LL;
+        v9 = (volatile int *)Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v8);
+        v20 = 0LL;
       }
-      Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v22);
-      if ( v11 )
+      Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v20);
+      if ( v9 )
       {
-        v23 = v11;
+        v21 = v9;
       }
       else
       {
@@ -81,69 +76,69 @@ __int64 __fastcall SystemSettings::DataModel::CRadioDataManagerSingleton::BuildR
       }
       if ( InitResult >= 0 )
       {
-        LODWORD(v22) = 0;
-        InitResult = (*(__int64 (__fastcall **)(__int64, void **))(*(_QWORD *)v19 + 24LL))(v19, &v22);
+        LODWORD(v20) = 0;
+        InitResult = (*(__int64 (__fastcall **)(__int64, void **))(*(_QWORD *)v17 + 24LL))(v17, &v20);
         if ( InitResult >= 0 )
         {
-          v12 = 0;
-          while ( v12 < (unsigned int)v22 )
+          v10 = 0;
+          while ( v10 < (unsigned int)v20 )
           {
-            v24 = 0LL;
-            v13 = v19;
-            v14 = *(__int64 (__fastcall **)(__int64, _QWORD, struct IUIRadioInstance **))(*(_QWORD *)v19 + 32LL);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-            InitResult = v14(v13, v12, &v24);
+            v22 = 0LL;
+            v11 = v17;
+            v12 = *(__int64 (__fastcall **)(__int64, _QWORD, struct IUIRadioInstance **))(*(_QWORD *)v17 + 32LL);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+            InitResult = v12(v11, v10, &v22);
             if ( InitResult >= 0
-              && SystemSettings::DataModel::CRadioDataManagerSingleton::IsInstanceApplicable(v15, (__int64)v24, a2) )
+              && SystemSettings::DataModel::CRadioDataManagerSingleton::IsInstanceApplicable(v13, (__int64)v22, a2) )
             {
-              Microsoft::WRL::Details::Make<SystemSettings::DataModel::CRadioInstance,>(v21);
-              v16 = v21[0];
-              if ( v21[0] )
+              Microsoft::WRL::Details::Make<SystemSettings::DataModel::CRadioInstance,>(v19);
+              v14 = v19[0];
+              if ( v19[0] )
               {
-                InitResult = SystemSettings::DataModel::CRadioInstance::Initialize((HSTRING *)v21[0], v24);
+                InitResult = SystemSettings::DataModel::CRadioInstance::Initialize((HSTRING *)v19[0], v22);
                 if ( InitResult >= 0 )
                 {
-                  v20 = 0LL;
+                  v18 = 0LL;
                   InitResult = Microsoft::WRL::ComPtr<SystemSettings::Personalization::CSlideshowFolder>::As<SystemSettings::DataModel::ISettingItem>(
-                                 (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v21,
-                                 &v20);
+                                 (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v19,
+                                 &v18);
                   if ( InitResult >= 0 )
                   {
                     InitResult = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
-                                   (__int64)v23,
+                                   (__int64)v21,
                                    0,
-                                   v20,
+                                   v18,
                                    1);
                   }
-                  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+                  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
                 }
               }
               else
               {
                 InitResult = -2147024882;
               }
-              if ( v16 )
+              if ( v14 )
               {
-                v21[0] = 0LL;
-                (*(void (__fastcall **)(SystemSettings::DataModel::CRadioInstance *))(*(_QWORD *)v16 + 16LL))(v16);
+                v19[0] = 0LL;
+                (*(void (__fastcall **)(SystemSettings::DataModel::CRadioInstance *))(*(_QWORD *)v14 + 16LL))(v14);
               }
             }
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-            ++v12;
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+            ++v10;
             if ( InitResult < 0 )
             {
               goto LABEL_25;
             }
           }
-          v17 = v23;
-          v23 = 0LL;
-          *a3 = v17;
+          v15 = v21;
+          v21 = 0LL;
+          *a3 = v15;
         }
       }
 LABEL_25:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v23);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v21);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
   }
   return (unsigned int)InitResult;
 }

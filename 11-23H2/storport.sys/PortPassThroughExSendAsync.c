@@ -45,20 +45,19 @@ __int64 __fastcall PortPassThroughExSendAsync(
   _QWORD *v28; // rax
   __int64 v29; // rdx
   _IO_STACK_LOCATION *CurrentStackLocation; // rax
-  __int64 v31; // rdx
   int AccessMode; // [rsp+20h] [rbp-68h]
-  int v33; // [rsp+30h] [rbp-58h]
-  int v34[2]; // [rsp+50h] [rbp-38h] BYREF
+  int v32; // [rsp+30h] [rbp-58h]
+  int v33[2]; // [rsp+50h] [rbp-38h] BYREF
   PMDL MemoryDescriptorList; // [rsp+58h] [rbp-30h] BYREF
 
-  *(_QWORD *)v34 = 0LL;
+  *(_QWORD *)v33 = 0LL;
   v9 = 0LL;
   a7 = 0LL;
   v10 = 0LL;
   MemoryDescriptorList = 0LL;
   if ( !IsScsiPassThroughEx((__int64)a2) )
   {
-    return PortPassThroughSendAsync(a1, v13, v14, v15, a5, a6, v33, a8);
+    return PortPassThroughSendAsync(a1, v13, v14, v15, a5, a6, v32, a8);
   }
   v17 = PortPassThroughExBasicValidation(a2);
   if ( v17 >= 0 )
@@ -76,7 +75,7 @@ __int64 __fastcall PortPassThroughExSendAsync(
         v17 = PortPassThroughExValidate((__int64)a1, a2, a3, a5, a6, Pool2);
         if ( v17 >= 0 )
         {
-          PortPassThroughExGetDataBuffers((__int64)Pool2, (__int64)a2, a3, v34, &a7);
+          PortPassThroughExGetDataBuffers((__int64)Pool2, (__int64)a2, a3, v33, &a7);
           if ( a3 )
           {
             RequestorMode = a2->RequestorMode;
@@ -85,8 +84,8 @@ __int64 __fastcall PortPassThroughExSendAsync(
           {
             RequestorMode = 0;
           }
-          v21 = *(_QWORD *)v34;
-          if ( *(_QWORD *)v34 )
+          v21 = *(_QWORD *)v33;
+          if ( *(_QWORD *)v33 )
           {
             v22 = Pool2[8];
           }
@@ -95,9 +94,9 @@ __int64 __fastcall PortPassThroughExSendAsync(
             v22 = Pool2[9];
           }
           v23 = a7;
-          if ( *(_QWORD *)v34 )
+          if ( *(_QWORD *)v33 )
           {
-            v23 = *(void **)v34;
+            v23 = *(void **)v33;
           }
           v24 = PortPassThroughBuildIrpEx(
                   (__int64)a1,
@@ -175,8 +174,7 @@ __int64 __fastcall PortPassThroughExSendAsync(
       }
     }
   }
-  v31 = a8;
   a2->IoStatus.Status = v17;
-  StorASyncScsiPassThroughCompletion(a2, v31);
+  StorASyncScsiPassThroughCompletion(a2);
   return (unsigned int)v17;
 }

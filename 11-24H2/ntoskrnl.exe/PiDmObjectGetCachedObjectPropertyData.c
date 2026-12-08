@@ -107,7 +107,7 @@ LABEL_11:
     v19 = (volatile signed __int64 *)BugCheckParameter2;
     v20 = BugCheckParameter2;
     --CurrentThread->KernelApcDisable;
-    v21 = KeAbPreAcquire(v20, 0LL, 0LL);
+    v21 = KeAbPreAcquire(v20, 0LL);
     v22 = _InterlockedCompareExchange64(v19, 17LL, 0LL);
     v23 = (signed __int64 *)BugCheckParameter2;
     if ( v22 )
@@ -235,7 +235,7 @@ LABEL_22:
       v33 = BugCheckParameter2;
     }
     KeAbPostRelease(v33);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( v9 )
     {
       PiDmObjectRelease((char *)BugCheckParameter2);

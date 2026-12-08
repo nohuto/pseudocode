@@ -31,8 +31,8 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, __int64 a2, unsigned int a3)
   signed __int64 v14; // rdi
   unsigned __int64 v15; // rsi
   unsigned int v16; // ecx
-  __int64 *v18; // rdi
-  __int64 v19; // rbx
+  unsigned __int64 *v18; // rdi
+  unsigned __int64 v19; // rbx
   __int64 v20; // r9
   __int64 v21; // r11
   unsigned __int8 CurrentIrql; // si
@@ -79,7 +79,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, __int64 a2, unsigned int a3)
   }
   if ( a3 != 1 )
   {
-    v18 = (__int64 *)(a2 + 8);
+    v18 = (unsigned __int64 *)(a2 + 8);
     v19 = (unsigned __int64)a3 << 32;
     if ( qword_140C65C00 )
     {
@@ -101,7 +101,7 @@ __int64 __fastcall MiInsertCachedPte(__int64 a1, __int64 a2, unsigned int a3)
           v19 |= 0x8000000000000000uLL;
         }
         *v18 = v19;
-        MiWritePteShadow((__int64)v18, v19);
+        MiWritePteShadow((__int64)v18);
         goto LABEL_32;
       }
       if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
@@ -211,7 +211,7 @@ LABEL_12:
             v15 = v13 | 0x8000000000000000uLL;
           }
           *(_QWORD *)a2 = v15;
-          MiWritePteShadow(a2, v15);
+          MiWritePteShadow(a2);
           goto LABEL_23;
         }
         if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
@@ -308,7 +308,7 @@ LABEL_23:
       v26 |= 0x8000000000000000uLL;
     }
     *(_QWORD *)a2 = v26;
-    MiWritePteShadow(a2, v26);
+    MiWritePteShadow(a2);
   }
   else
   {

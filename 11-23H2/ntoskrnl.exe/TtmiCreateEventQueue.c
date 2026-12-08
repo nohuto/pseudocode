@@ -14,7 +14,7 @@
 __int64 __fastcall TtmiCreateEventQueue(__int64 a1, _QWORD *a2)
 {
   struct _KTHREAD *CurrentThread; // rax
-  unsigned __int8 PreviousMode; // r9
+  char PreviousMode; // r9
   int v6; // eax
   unsigned int v7; // ebx
   char *v8; // rbx

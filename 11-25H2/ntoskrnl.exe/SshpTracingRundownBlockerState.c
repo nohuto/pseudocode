@@ -18,7 +18,7 @@ __int64 SshpTracingRundownBlockerState()
   __int64 *v4; // rax
   __int64 *v5; // rdi
 
-  v0 = KeAbPreAcquire((__int64)&SshpLibraryListLock, 0LL, 0LL);
+  v0 = KeAbPreAcquire((__int64)&SshpLibraryListLock, 0LL);
   v1 = v0;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&SshpLibraryListLock, 0LL) )
   {
@@ -30,7 +30,7 @@ __int64 SshpTracingRundownBlockerState()
   }
   for ( i = (__int64 *)SshpLibraryList; i != &SshpLibraryList; i = (__int64 *)*i )
   {
-    v4 = KeAbPreAcquire((__int64)(i + 2), 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)(i + 2), 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64((volatile signed __int32 *)i + 4, 0LL) )
     {

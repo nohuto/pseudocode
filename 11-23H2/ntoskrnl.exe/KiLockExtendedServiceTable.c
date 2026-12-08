@@ -19,7 +19,7 @@ __int64 __fastcall KiLockExtendedServiceTable(ULONG_PTR BugCheckParameter1, ULON
   ULONG_PTR v4; // rbx
   char v5; // r12
   ULONG_PTR v6; // r13
-  __int64 CurrentProcess; // rax
+  _KPROCESS *CurrentProcess; // rax
   signed __int32 SessionId; // r8d
   unsigned __int128 v9; // rax
   unsigned int v10; // r9d
@@ -164,7 +164,7 @@ __int64 __fastcall KiLockExtendedServiceTable(ULONG_PTR BugCheckParameter1, ULON
   if ( a4 )
   {
     CurrentProcess = PsGetCurrentProcess();
-    SessionId = MmGetSessionIdEx(CurrentProcess);
+    SessionId = MmGetSessionIdEx((__int64)CurrentProcess);
     if ( dword_140C097A8 != SessionId )
     {
       *(_QWORD *)&v9 = (unsigned int)_InterlockedCompareExchange(&dword_140C097A8, SessionId, -1);

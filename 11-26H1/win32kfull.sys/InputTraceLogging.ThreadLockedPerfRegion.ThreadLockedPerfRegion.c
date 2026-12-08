@@ -25,27 +25,25 @@ const char ***__fastcall InputTraceLogging::ThreadLockedPerfRegion::ThreadLocked
 {
   __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
   __int64 UserSessionState; // rax
-  const char **v12; // rax
-  const GUID *v13; // r8
-  const GUID *v14; // r9
-  _QWORD *v15; // rbx
-  struct tagTHREADINFO *v16; // rax
-  const char *v17; // [rsp+40h] [rbp+8h] BYREF
+  const char **v10; // rax
+  const GUID *v11; // r8
+  const GUID *v12; // r9
+  _QWORD *v13; // rbx
+  struct tagTHREADINFO *v14; // rax
+  const char *v15; // [rsp+40h] [rbp+8h] BYREF
 
   *this = 0LL;
   if ( (unsigned int)dword_1403B0AC0 > 6 && (qword_1403B0AD0 & 1) != 0 && (qword_1403B0AD8 & 1) == qword_1403B0AD8 )
   {
     if ( PtiCurrent() )
     {
-      UserSessionState = W32GetUserSessionState(v8, v7, v9, v10);
-      v12 = (const char **)Win32AllocateFromPagedLookasideList(*(_QWORD *)(UserSessionState + 20512));
-      *this = v12;
-      if ( v12 )
+      UserSessionState = W32GetUserSessionState(v8, v7);
+      v10 = (const char **)Win32AllocateFromPagedLookasideList(*(_QWORD *)(UserSessionState + 20512));
+      *this = v10;
+      if ( v10 )
       {
-        *v12 = a2;
+        *v10 = a2;
         (*this)[5] = 0LL;
         if ( a3 && *(_QWORD *)a3 )
         {
@@ -55,22 +53,22 @@ const char ***__fastcall InputTraceLogging::ThreadLockedPerfRegion::ThreadLocked
         EtwActivityIdControl(3u, (LPGUID)(*this + 1));
         if ( (unsigned int)dword_1403B0AC0 > 6 && (qword_1403B0AD0 & 1) != 0 && (qword_1403B0AD8 & 1) == qword_1403B0AD8 )
         {
-          v13 = (const GUID *)(*this + 1);
-          v14 = (const GUID *)(*this)[5];
-          v17 = **this;
+          v11 = (const GUID *)(*this + 1);
+          v12 = (const GUID *)(*this)[5];
+          v15 = **this;
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>>(
             (__int64)&dword_1403B0AC0,
             byte_14037885F,
-            v13,
-            v14,
-            &v17);
+            v11,
+            v12,
+            &v15);
         }
-        v15 = *this + 6;
-        v16 = PtiCurrent();
-        *v15 = *((_QWORD *)v16 + 47);
-        *((_QWORD *)v16 + 47) = v15;
-        v15[2] = _lambda_d164783eb83be554e1610dcbf87b8416_::_lambda_invoker_cdecl_;
-        v15[1] = this;
+        v13 = *this + 6;
+        v14 = PtiCurrent();
+        *v13 = *((_QWORD *)v14 + 47);
+        *((_QWORD *)v14 + 47) = v13;
+        v13[2] = _lambda_d164783eb83be554e1610dcbf87b8416_::_lambda_invoker_cdecl_;
+        v13[1] = this;
       }
     }
   }

@@ -12,51 +12,50 @@
  *     ViTargetUpdateTreeAllowed
  */
 
-__int64 __fastcall VerifierKeAcquireQueuedSpinLock(__int64 a1, __int64 a2)
+__int64 __fastcall VerifierKeAcquireQueuedSpinLock(__int64 a1)
 {
-  char *v2; // rbx
-  unsigned __int64 v4; // r8
-  unsigned int v5; // edx
-  unsigned __int64 v6; // r8
-  __int64 v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // rax
+  char *v1; // rbx
+  unsigned __int64 v3; // r8
+  unsigned int v4; // edx
+  unsigned __int64 v5; // r8
+  __int64 v6; // rax
+  __int64 v7; // rdx
+  __int64 v8; // rax
   __int64 result; // rax
-  __int128 v11; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v12; // [rsp+30h] [rbp-18h]
-  void *retaddr; // [rsp+48h] [rbp+0h]
+  __int128 v10; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v11; // [rsp+30h] [rbp-18h]
 
-  v2 = 0LL;
+  v1 = 0LL;
   if ( (MmVerifierData & 1) != 0 )
   {
     ++dword_140F08F88;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
+      v10 = 0LL;
       v11 = 0LL;
-      v12 = 0LL;
-      if ( ViTargetUpdateTreeAllowed(a1, a2, retaddr) && !VfDriverIsKernelImageAddress(v4) )
+      if ( ViTargetUpdateTreeAllowed() && !VfDriverIsKernelImageAddress(v3) )
       {
-        VfAvlInitializeLockContext((__int64)&v11, 1);
-        v7 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v11, v6, v5);
-        if ( v7 )
+        VfAvlInitializeLockContext((__int64)&v10, 1);
+        v6 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v10, v5, v4);
+        if ( v6 )
         {
-          v9 = *(_QWORD *)(v7 + 64);
-          if ( v9 )
+          v8 = *(_QWORD *)(v6 + 64);
+          if ( v8 )
           {
-            _InterlockedIncrement((volatile signed __int32 *)(v9 + 164));
+            _InterlockedIncrement((volatile signed __int32 *)(v8 + 164));
           }
         }
-        VfAvlCleanupLockContext((__int64)&v11, v8);
+        VfAvlCleanupLockContext((__int64)&v10, v7);
       }
     }
-    v2 = ViKeIrqlLogAndTrimMemory(2);
+    v1 = ViKeIrqlLogAndTrimMemory(2);
   }
   result = guard_dispatch_icall_no_overrides(a1);
   if ( (MmVerifierData & 1) != 0 )
   {
-    if ( v2 )
+    if ( v1 )
     {
-      *((_WORD *)v2 + 5) = KeGetPcr()->Prcb.Number;
+      *((_WORD *)v1 + 5) = KeGetPcr()->Prcb.Number;
     }
   }
   return result;

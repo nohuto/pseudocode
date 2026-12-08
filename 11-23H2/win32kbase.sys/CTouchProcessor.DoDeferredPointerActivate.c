@@ -32,7 +32,7 @@ void __fastcall CTouchProcessor::DoDeferredPointerActivate(__int64 a1, __int64 a
   __int64 v11; // rsi
   __int64 v12; // r8
   __int128 v13; // xmm1
-  unsigned __int16 v14; // dx
+  __int64 v14; // rdx
   __int128 v15; // xmm0
   __int128 v16; // xmm1
   __int128 v17; // xmm0
@@ -83,7 +83,7 @@ void __fastcall CTouchProcessor::DoDeferredPointerActivate(__int64 a1, __int64 a
         *(void **)(v11 + 16));
       v12 = *(_QWORD *)(v11 + 16);
       v13 = *(_OWORD *)(a2 + 16);
-      v14 = *(_WORD *)(v11 + 144);
+      v14 = *(unsigned __int16 *)(v11 + 144);
       v22[0] = *(_OWORD *)a2;
       v15 = *(_OWORD *)(a2 + 32);
       v22[1] = v13;

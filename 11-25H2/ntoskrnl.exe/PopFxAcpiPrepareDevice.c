@@ -26,7 +26,7 @@ __int64 __fastcall PopFxAcpiPrepareDevice(const UNICODE_STRING *a1, ULONG_PTR a2
     CurrentThread = KeGetCurrentThread();
     v9 = 0LL;
     --CurrentThread->KernelApcDisable;
-    v10 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopFxPluginLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&PopFxPluginLock, 0, v10, (__int64)&PopFxPluginLock);

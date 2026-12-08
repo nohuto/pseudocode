@@ -13,20 +13,20 @@
 __int64 __fastcall PspSetProcessDefaultHardErrorMode(__int64 a1, __int64 a2, int a3)
 {
   unsigned __int64 *v3; // rsi
-  __int64 *v7; // rax
-  __int64 *v8; // rbp
+  __int64 *v6; // rax
+  __int64 *v7; // rbp
 
   v3 = (unsigned __int64 *)(a1 + 456);
   --*(_WORD *)(a2 + 484);
-  v7 = KeAbPreAcquire(a1 + 456, 0LL, 0LL);
-  v8 = v7;
+  v6 = KeAbPreAcquire(a1 + 456, 0LL);
+  v7 = v6;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
-    ExfAcquirePushLockExclusiveEx(v3, (char *)v7, (__int64)v3);
+    ExfAcquirePushLockExclusiveEx(v3, (char *)v6, (__int64)v3);
   }
-  if ( v8 )
+  if ( v7 )
   {
-    *((_BYTE *)v8 + 10) = 1;
+    *((_BYTE *)v7 + 10) = 1;
   }
   if ( *(_DWORD *)(a1 + 904) != a3 )
   {
@@ -45,5 +45,5 @@ __int64 __fastcall PspSetProcessDefaultHardErrorMode(__int64 a1, __int64 a2, int
     ExfTryToWakePushLock((volatile signed __int64 *)v3);
   }
   KeAbPostRelease((ULONG_PTR)v3);
-  return KeLeaveCriticalRegionThread(a2);
+  return KeLeaveCriticalRegionThread();
 }

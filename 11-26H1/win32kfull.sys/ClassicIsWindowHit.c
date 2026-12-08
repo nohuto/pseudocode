@@ -15,12 +15,11 @@ __int64 __fastcall ClassicIsWindowHit(struct tagWND *a1, struct tagPOINT a2)
   _BYTE *v6; // rcx
   unsigned __int8 v7; // dl
   int v9; // eax
-  int v10; // ecx
+  __int64 v10; // rcx
   HWND v11; // rbp
   int v12; // esi
   BOOL v13; // edi
-  int v14; // edx
-  __int64 v15; // r8
+  __int64 v14; // rdx
   __int64 UserSessionState; // rax
   LONG y; // [rsp+4Ch] [rbp+14h]
 
@@ -67,7 +66,7 @@ __int64 __fastcall ClassicIsWindowHit(struct tagWND *a1, struct tagPOINT a2)
          v11 = *(HWND *)a1,
          v12 = v9,
          v13 = (unsigned __int16)v10 >= 0x602u,
-         UserSessionState = W32GetUserSessionState(v10, v14, v15),
+         UserSessionState = W32GetUserSessionState(v10, v14),
          (unsigned int)GrePtInSprite(
                          *(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 40LL),
                          v11,

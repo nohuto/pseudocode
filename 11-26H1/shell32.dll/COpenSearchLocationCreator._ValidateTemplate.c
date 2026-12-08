@@ -50,8 +50,8 @@ __int64 __fastcall COpenSearchLocationCreator::_ValidateTemplate(__int64 **this,
         v3 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
                v8,
                (__int64)L"%s%s",
-               v5,
-               L"://");
+               (__int64)v5,
+               (__int64)L"://");
         if ( v3 >= 0 )
         {
           bstrString = 0LL;

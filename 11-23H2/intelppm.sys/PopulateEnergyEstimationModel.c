@@ -37,7 +37,7 @@ NTSTATUS __fastcall PopulateEnergyEstimationModel(unsigned __int8 a1, int *a2)
     else
     {
       LOBYTE(v4) = v3;
-      ProcLibTraceInvalidPowerCurve(v4, (unsigned __int8)v5 >> 1, a2 + 2, (unsigned __int8)v5 >> 1);
+      ProcLibTraceInvalidPowerCurve(v4, (unsigned __int8)v5 >> 1, a2 + 2);
     }
   }
   v8 = v3;

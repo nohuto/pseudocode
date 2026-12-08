@@ -59,7 +59,7 @@ void *__fastcall KeSynchronizeAddressPolicy(__int64 a1)
       }
       while ( v9 );
     }
-    KiSynchronizeAddressPolicyTarget(0LL, 0LL, 0LL, 0LL);
+    KiSynchronizeAddressPolicyTarget();
     if ( v7 )
     {
       KiIpiSendPacket(0, (char *)&v11, (__int64)KiSynchronizeAddressPolicyTarget, 1LL, 0LL, 0LL);

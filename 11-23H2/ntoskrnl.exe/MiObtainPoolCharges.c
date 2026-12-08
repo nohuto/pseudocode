@@ -16,7 +16,7 @@ __int64 __fastcall MiObtainPoolCharges(unsigned __int64 a1, int a2)
   {
     return 1LL;
   }
-  if ( (int)MiAcquireNonPagedResources(&MiSystemPartition, a1, 0LL, 2LL) >= 0 )
+  if ( (int)MiAcquireNonPagedResources(&MiSystemPartition, a1, 0LL, 2u) >= 0 )
   {
     v4 = &qword_140C69A58;
     if ( a2 )

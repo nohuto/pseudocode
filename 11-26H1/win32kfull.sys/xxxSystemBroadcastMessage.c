@@ -24,68 +24,66 @@ void __fastcall xxxSystemBroadcastMessage(
   struct tagTHREADINFO *v8; // rax
   struct tagTHREADINFO *v9; // rax
   __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // rdx
-  _QWORD *v14; // rbx
-  struct tagTHREADINFO *v15; // rax
-  unsigned int v16; // esi
-  _QWORD *v17; // rdi
-  struct tagWND *v18; // rcx
+  __int64 v11; // rdx
+  _QWORD *v12; // rbx
+  struct tagTHREADINFO *v13; // rax
+  unsigned int v14; // esi
+  _QWORD *v15; // rdi
+  struct tagWND *v16; // rcx
   _QWORD *i; // [rsp+48h] [rbp-41h]
-  _QWORD v20[2]; // [rsp+50h] [rbp-39h] BYREF
-  __int64 v21; // [rsp+60h] [rbp-29h]
-  _QWORD v22[2]; // [rsp+68h] [rbp-21h] BYREF
-  __int64 v23; // [rsp+78h] [rbp-11h]
+  _QWORD v18[2]; // [rsp+50h] [rbp-39h] BYREF
+  __int64 v19; // [rsp+60h] [rbp-29h]
+  _QWORD v20[2]; // [rsp+68h] [rbp-21h] BYREF
+  __int64 v21; // [rsp+78h] [rbp-11h]
 
   v7 = a4;
   v8 = PtiCurrent();
-  v22[0] = *((_QWORD *)v8 + 47);
-  *((_QWORD *)v8 + 47) = v22;
-  v23 = UserDereferenceObject;
-  v22[1] = 0LL;
-  v9 = PtiCurrent();
-  v20[0] = *((_QWORD *)v9 + 47);
-  *((_QWORD *)v9 + 47) = v20;
+  v20[0] = *((_QWORD *)v8 + 47);
+  *((_QWORD *)v8 + 47) = v20;
   v21 = UserDereferenceObject;
   v20[1] = 0LL;
-  v14 = *(_QWORD **)(W32GetUserSessionState(v20, v10, v11, v12) + 64648);
-  for ( i = v14; v14; i = v14 )
+  v9 = PtiCurrent();
+  v18[0] = *((_QWORD *)v9 + 47);
+  *((_QWORD *)v9 + 47) = v18;
+  v19 = UserDereferenceObject;
+  v18[1] = 0LL;
+  v12 = *(_QWORD **)(W32GetUserSessionState(v18, v10) + 64648);
+  for ( i = v12; v12; i = v12 )
   {
-    v15 = PtiCurrent();
-    if ( v7 || (v16 = 1, v14 == *(_QWORD **)(*((_QWORD *)v15 + 61) + 40LL)) )
+    v13 = PtiCurrent();
+    if ( v7 || (v14 = 1, v12 == *(_QWORD **)(*((_QWORD *)v13 + 61) + 40LL)) )
     {
-      v16 = v7;
+      v14 = v7;
     }
-    ObfReferenceObject(v14);
-    ExchangeW32ThreadLock((__int64)v14, (__int64)v22);
-    v17 = (_QWORD *)v14[2];
-    if ( v17 )
+    ObfReferenceObject(v12);
+    ExchangeW32ThreadLock((__int64)v12, (__int64)v20);
+    v15 = (_QWORD *)v12[2];
+    if ( v15 )
     {
       do
       {
-        ObfReferenceObject(v17);
-        ExchangeW32ThreadLock((__int64)v17, (__int64)v20);
-        v18 = *(struct tagWND **)(v17[1] + 24LL);
-        if ( v18 )
+        ObfReferenceObject(v15);
+        ExchangeW32ThreadLock((__int64)v15, (__int64)v18);
+        v16 = *(struct tagWND **)(v15[1] + 24LL);
+        if ( v16 )
         {
-          xxxBroadcastMessageEx(v18, a1, a2, v16, (__int64)a5, a6, a7);
+          xxxBroadcastMessageEx(v16, a1, a2, v14, (__int64)a5, a6, a7);
         }
-        v17 = (_QWORD *)v17[4];
+        v15 = (_QWORD *)v15[4];
       }
-      while ( v17 );
-      v14 = i;
+      while ( v15 );
+      v12 = i;
       v7 = a4;
     }
-    v14 = (_QWORD *)v14[1];
+    v12 = (_QWORD *)v12[1];
+  }
+  if ( v19 != -1 )
+  {
+    PopAndFreeW32ThreadLock((__int64)v18, v11);
+    v19 = -1LL;
   }
   if ( v21 != -1 )
   {
-    PopAndFreeW32ThreadLock((__int64)v20, v13);
-    v21 = -1LL;
-  }
-  if ( v23 != -1 )
-  {
-    PopAndFreeW32ThreadLock((__int64)v22, v13);
+    PopAndFreeW32ThreadLock((__int64)v20, v11);
   }
 }

@@ -21,7 +21,7 @@ void *__fastcall bond::OutputMemoryStream<std::allocator<char>>::Write(__int64 a
   __int64 v7; // rsi
   void *result; // rax
   __int64 v9; // rdx
-  __int64 v10; // r8
+  int v10; // r8d
   unsigned int v11; // edi
   char *v12; // rsi
   __int64 v13; // r9
@@ -50,13 +50,13 @@ void *__fastcall bond::OutputMemoryStream<std::allocator<char>>::Write(__int64 a
     v7 = a3;
   }
   result = memcpy_0((void *)(*(_QWORD *)(a1 + 48) + v6), a2, (unsigned int)v7);
-  v10 = (unsigned int)(v7 + *(_DWORD *)(a1 + 28));
+  v10 = v7 + *(_DWORD *)(a1 + 28);
   *(_DWORD *)(a1 + 28) = v10;
   if ( a3 != (_DWORD)v7 )
   {
     v11 = a3 - v7;
     v12 = &a2[v7];
-    if ( (_DWORD)v10 )
+    if ( v10 )
     {
       v13 = *(unsigned int *)(a1 + 32);
       v14 = *(_QWORD *)(a1 + 8);
@@ -69,7 +69,7 @@ void *__fastcall bond::OutputMemoryStream<std::allocator<char>>::Write(__int64 a
       }
       v29 = v14 + v13;
       v30 = v10;
-      std::vector<bond::blob>::push_back((__int64 *)(a1 + 56), (unsigned __int64)&v27, v10, v14 + v13);
+      std::vector<bond::blob>::push_back((__int64 *)(a1 + 56), (unsigned __int64)&v27);
       if ( v28 )
       {
         boost::detail::sp_counted_base::release(v28);

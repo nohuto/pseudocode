@@ -94,7 +94,7 @@ void __fastcall KiInitializeMutant(struct _KMUTANT *a1, char a2, unsigned __int8
     a1->MutantFlags = v8 | 2;
     if ( a2 )
     {
-      v14 = KeAbPreAcquire((__int64)a1, 0LL, 1LL);
+      v14 = KeAbPreAcquire((__int64)a1, 0LL);
       if ( v14 )
       {
         *((_BYTE *)v14 + 10) = 1;

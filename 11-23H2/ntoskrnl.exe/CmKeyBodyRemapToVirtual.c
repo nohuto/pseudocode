@@ -64,7 +64,7 @@ __int64 __fastcall CmKeyBodyRemapToVirtual(__int64 *a1, char a2, int a3, __int64
   v9 = *(_QWORD *)(v8 + 8);
   if ( *(_WORD *)(v9 + 66)
     || (*(_DWORD *)(v8 + 48) & 0x10) != 0
-    || !KCBNeedsVirtualImage(*(_QWORD *)(v8 + 8), a4, (__int64)a5)
+    || !KCBNeedsVirtualImage(*(_QWORD *)(v8 + 8))
     || (v11 = *(_DWORD *)(v9 + 184), (v11 & 0x800000) == 0)
     || (v11 & 0x20) != 0 )
   {

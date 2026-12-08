@@ -30,7 +30,7 @@ __int64 __fastcall IommuUnregisterInterfaceStateChangeCallback(__int64 a1, __int
   v2 = (unsigned __int64 *)(a2 + 416);
   v5 = 0LL;
   v6 = 0;
-  v7 = KeAbPreAcquire(a2 + 416, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a2 + 416, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {
@@ -43,7 +43,7 @@ __int64 __fastcall IommuUnregisterInterfaceStateChangeCallback(__int64 a1, __int
   v9 = *(_QWORD *)(a2 + 80);
   if ( v9 && *(_QWORD *)(v9 + 16) == a1 )
   {
-    v10 = KeAbPreAcquire((__int64)&IommuInterfaceStateChangeCallbackPushLock, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&IommuInterfaceStateChangeCallbackPushLock, 0LL);
     v11 = _interlockedbittestandset64((volatile signed __int32 *)&IommuInterfaceStateChangeCallbackPushLock, 0LL);
     v12 = v10;
     if ( v11 )

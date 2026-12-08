@@ -32,6 +32,6 @@ errno_t __cdecl memmove_s(
   {
     v5 = 22;
   }
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+  invalid_parameter();
   return v5;
 }

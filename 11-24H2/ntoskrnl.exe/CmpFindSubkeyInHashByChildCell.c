@@ -187,7 +187,7 @@ LABEL_22:
   v23 = (signed __int64 *)(*(_QWORD *)(v22 + 1648)
                          + 24
                          * ((unsigned int)(*(_DWORD *)(v22 + 1656) - 1) & ((101027 * (v17 ^ (v17 >> 9))) ^ ((unsigned __int64)(101027 * (v17 ^ (v17 >> 9))) >> 9))));
-  v24 = KeAbPreAcquire((__int64)v23, 0LL, 0LL);
+  v24 = KeAbPreAcquire((__int64)v23, 0LL);
   if ( _InterlockedCompareExchange64(v23, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v23, 0, v24, (__int64)v23);

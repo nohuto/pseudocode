@@ -6,16 +6,11 @@
  *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@VCWRLObjectWithSite@@UIEdgeUiInput@@UIEdgeUiInputHintHost@@UIDropTarget@@UIImmersiveRawInputMouseNotification@@UIImmersiveRawInputKeyboardNotification@@UIImmersiveRawInputTouchNotification@@UIImmersiveRawInputPenNotification@@UITouchEdgeGripperEventHandler@@@WRL@Microsoft@@QEAA@XZ
  */
 
-__int64 __fastcall CEdgeUiInput::CEdgeUiInput(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall CEdgeUiInput::CEdgeUiInput(__int64 a1, int a2)
 {
-  int v3; // ebx
   __int64 result; // rax
 
-  v3 = a2;
-  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>(
-    (CWRLObjectWithSite *)a1,
-    a2,
-    a3);
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLObjectWithSite,IEdgeUiInput,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>((CWRLObjectWithSite *)a1);
   *(_QWORD *)a1 = &CEdgeUiInput::`vftable';
   *(_QWORD *)(a1 + 24) = &CEdgeUiInput::`vftable'{for `IEdgeUiInput'};
   *(_QWORD *)(a1 + 32) = &CEdgeUiInput::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IEdgeUiInputHintHost,IDropTarget,IImmersiveRawInputMouseNotification,IImmersiveRawInputKeyboardNotification,IImmersiveRawInputTouchNotification,IImmersiveRawInputPenNotification,ITouchEdgeGripperEventHandler>'};
@@ -43,6 +38,6 @@ __int64 __fastcall CEdgeUiInput::CEdgeUiInput(__int64 a1, __int64 a2, __int64 a3
   *(_DWORD *)(a1 + 204) = 0x80000000;
   *(_DWORD *)(a1 + 200) = 0x80000000;
   result = a1;
-  *(_DWORD *)(a1 + 136) = v3;
+  *(_DWORD *)(a1 + 136) = a2;
   return result;
 }

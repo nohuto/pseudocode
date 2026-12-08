@@ -20,39 +20,34 @@ void __fastcall lambda_c4158f368c90993acd5619817087aedd_::operator()_winrt::Wind
         volatile signed __int32 *a3)
 {
   __int64 *v3; // r10
-  __int64 v4; // rdx
-  __int64 v5; // r8
   IUnknownVtbl *lpVtbl; // rbx
   ULONG (__cdecl *Release)(IUnknown *); // rsi
-  void (__fastcall *v8)(ULONG (__cdecl *)(IUnknown *), __int64 *, volatile signed __int32 **); // rdi
-  __int64 v9; // [rsp+20h] [rbp-18h] BYREF
-  std::_Ref_count_base *v10; // [rsp+28h] [rbp-10h]
-  struct IUnknown v11; // [rsp+48h] [rbp+10h] BYREF
-  volatile signed __int32 *v12; // [rsp+50h] [rbp+18h] BYREF
+  void (__fastcall *v6)(ULONG (__cdecl *)(IUnknown *), __int64 *, volatile signed __int32 **); // rdi
+  __int64 v7; // [rsp+20h] [rbp-18h] BYREF
+  std::_Ref_count_base *v8; // [rsp+28h] [rbp-10h]
+  struct IUnknown v9; // [rsp+48h] [rbp+10h] BYREF
+  volatile signed __int32 *v10; // [rsp+50h] [rbp+18h] BYREF
 
-  v12 = a3;
-  v11.lpVtbl = a2;
-  std::weak_ptr<NexusPolicyManager>::lock(a1 + 8, &v9);
-  winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(v3, &v11);
-  lpVtbl = v11.lpVtbl;
-  if ( v9 && v11.lpVtbl )
+  v10 = a3;
+  v9.lpVtbl = a2;
+  std::weak_ptr<NexusPolicyManager>::lock(a1 + 8, &v7);
+  winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(v3, &v9);
+  lpVtbl = v9.lpVtbl;
+  if ( v7 && v9.lpVtbl )
   {
-    winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenType(v9, 1);
+    winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenType(v7, 1);
     Release = lpVtbl[1].Release;
-    v8 = *(void (__fastcall **)(ULONG (__cdecl *)(IUnknown *), __int64 *, volatile signed __int32 **))(*(_QWORD *)Release + 32LL);
-    winrt::hstring::hstring((winrt::hstring *)&v12, &pvData);
-    v8(Release, &v9, &v12);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v12);
+    v6 = *(void (__fastcall **)(ULONG (__cdecl *)(IUnknown *), __int64 *, volatile signed __int32 **))(*(_QWORD *)Release + 32LL);
+    winrt::hstring::hstring((winrt::hstring *)&v10, &pvData);
+    v6(Release, &v7, &v10);
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v10);
   }
   if ( lpVtbl )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v11,
-      v4,
-      v5);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v9);
   }
-  if ( v10 )
+  if ( v8 )
   {
-    std::_Ref_count_base::_Decref(v10);
+    std::_Ref_count_base::_Decref(v8);
   }
 }

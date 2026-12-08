@@ -11,11 +11,11 @@
 
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IAppSwitcherNotificationService,IImmersiveApplicationNotification>::QueryInterface(
         __int64 a1,
-        int *a2,
+        unsigned int *a2,
         _QWORD *a3)
 {
   int v3; // ebx
-  int v6; // edx
+  unsigned int v6; // edx
   _DWORD *v7; // rcx
   __int64 v8; // r8
   __int64 v9; // r8
@@ -24,8 +24,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   v3 = 0;
   *a3 = 0LL;
   v6 = *a2;
-  if ( v6
-    || a2[1] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+  if ( __PAIR64__(a2[1], v6) != __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
     || a2[2] != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
     || a2[3] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
@@ -36,7 +35,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     {
       *a3 = a1;
     }
-    else if ( InlineIsEqualGUID(a2, &GUID_24677459_c19e_43f9_8ea8_984d017abafa, a1 + 24) )
+    else if ( InlineIsEqualGUID(a2, &GUID_24677459_c19e_43f9_8ea8_984d017abafa) )
     {
       *a3 = v8;
     }

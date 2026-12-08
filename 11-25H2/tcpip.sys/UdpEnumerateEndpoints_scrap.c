@@ -34,20 +34,19 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints_scrap(__int64 a1, __int64 a2, 
   char v18; // cl
   __int64 v19; // r9
   char v20; // dl
-  __int64 v21; // rdx
   __int64 QoSFlowHandle; // rdi
   int FlowTrafficClass; // ecx
-  __int64 v24; // rbx
-  __int64 *v25; // rcx
-  KIRQL v26[8]; // [rsp+38h] [rbp-61h] BYREF
+  __int64 v23; // rbx
+  __int64 *v24; // rcx
+  KIRQL v25[8]; // [rsp+38h] [rbp-61h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-59h] BYREF
-  __int64 v28[18]; // [rsp+58h] [rbp-41h] BYREF
+  __int64 v27[18]; // [rsp+58h] [rbp-41h] BYREF
 
-  v26[0] = 0;
+  v25[0] = 0;
   v7 = a4;
-  memset(v28, 0, 0x60uLL);
+  memset(v27, 0, 0x60uLL);
   PortPoolInCurrentCompartment = UdpGetPortPoolInCurrentCompartment();
-  result = InetBeginEnumeratePortPool(PortPoolInCurrentCompartment, 1, v28);
+  result = InetBeginEnumeratePortPool(PortPoolInCurrentCompartment, 1, v27);
   v10 = (__int64 *)result;
   if ( result )
   {
@@ -59,7 +58,7 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints_scrap(__int64 a1, __int64 a2, 
       {
         break;
       }
-      RtlAcquireReadLock(v12, v26);
+      RtlAcquireReadLock(v12, v25);
       v13 = *(v10 - 2);
       v14 = v10 - 10;
       if ( v13 )
@@ -128,14 +127,14 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints_scrap(__int64 a1, __int64 a2, 
           *(_DWORD *)(32LL * (unsigned int)*a5 + a3 + 28) = FlowTrafficClass;
           if ( QoSFlowHandle )
           {
-            InetInspectDereferenceQoSFlowHandle(QoSFlowHandle, v21);
+            InetInspectDereferenceQoSFlowHandle(QoSFlowHandle);
           }
         }
       }
-      RtlReleaseReadLock(v11, v26[0]);
+      RtlReleaseReadLock(v11, v25[0]);
       ++*a5;
       UdpDereferenceEndpoint(v11);
-      v10 = InetContinueEnumeratePortPool(PortPoolInCurrentCompartment, v28);
+      v10 = InetContinueEnumeratePortPool(PortPoolInCurrentCompartment, v27);
       if ( !v10 )
       {
         return v10 != 0LL ? 0x105 : 0;
@@ -143,13 +142,13 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints_scrap(__int64 a1, __int64 a2, 
       v7 = a4;
     }
     UdpDereferenceEndpoint((__int64)v12);
-    v24 = v28[4];
+    v23 = v27[4];
     memset(&LockHandle, 0, sizeof(LockHandle));
-    RtlAcquireWriteLock(v28[4], &LockHandle);
-    v25 = (__int64 *)v28[3];
-    *(_QWORD *)v28[3] = v28[0];
-    CheckAndFixEnumerationPlaceHolder(v25);
-    DereferenceAssignmentArray(v24);
+    RtlAcquireWriteLock(v27[4], &LockHandle);
+    v24 = (__int64 *)v27[3];
+    *(_QWORD *)v27[3] = v27[0];
+    CheckAndFixEnumerationPlaceHolder(v24);
+    DereferenceAssignmentArray(v23);
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     return v10 != 0LL ? 0x105 : 0;
   }

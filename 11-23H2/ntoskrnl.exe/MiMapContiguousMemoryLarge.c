@@ -125,7 +125,7 @@ unsigned __int64 __fastcall MiMapContiguousMemoryLarge(
   v16 = 1;
 LABEL_17:
   v17 = MiSearchNumaNodeTable(BugCheckParameter2);
-  PageTablesForLargeMap = MiGetPageTablesForLargeMap(a2, 9, 1LL, *((_DWORD *)v17 + 2) + 1);
+  PageTablesForLargeMap = MiGetPageTablesForLargeMap(a2, 9, 1, *((_DWORD *)v17 + 2) + 1);
   if ( PageTablesForLargeMap )
   {
     AnyMultiplexedVm = MiGetAnyMultiplexedVm(3);

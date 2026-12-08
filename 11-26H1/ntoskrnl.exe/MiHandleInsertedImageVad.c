@@ -268,7 +268,7 @@ LABEL_27:
   LOBYTE(v41) = *(_BYTE *)(v2 + 32);
   if ( (MiReadVadFlags(v2) & 2) == 0 || !MiLocateExclusiveSecure(v23) )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v23);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, 104LL, 1699966285LL, CurrentProcessorColor | 0x80000000);
     v15 = (__int64)PoolMm;
     if ( PoolMm )

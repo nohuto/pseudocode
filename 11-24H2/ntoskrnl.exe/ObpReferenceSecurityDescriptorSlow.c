@@ -38,7 +38,7 @@ unsigned __int64 __fastcall ObpReferenceSecurityDescriptorSlow(__int64 a1, int a
     CurrentThread = KeGetCurrentThread();
     v9 = (signed __int64 *)(a1 + 16);
     --CurrentThread->KernelApcDisable;
-    v10 = KeAbPreAcquire(a1 + 16, 0LL, 0LL);
+    v10 = KeAbPreAcquire(a1 + 16, 0LL);
     if ( _InterlockedCompareExchange64(v9, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v9, 0, v10, (__int64)v9);

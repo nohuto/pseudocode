@@ -48,7 +48,7 @@ __int64 __fastcall PostWinlogonMessage(int a1, struct _EX_RUNDOWN_REF *a2)
     CInputGlobals::UpdateGlobalTickCount(gpInputGlobals, 1);
     if ( (int)IsSetTimerCoalescingToleranceSupported() >= 0 )
     {
-      SetTimerCoalescingTolerance(3LL);
+      SetTimerCoalescingTolerance();
     }
   }
   return (unsigned int)v6;

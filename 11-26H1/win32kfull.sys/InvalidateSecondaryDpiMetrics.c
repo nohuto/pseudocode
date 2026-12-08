@@ -8,25 +8,25 @@
  *     ClearDpiMetrics
  */
 
-__int64 __fastcall InvalidateSecondaryDpiMetrics(struct HLFONT__ **a1, int a2, __int64 a3)
+_QWORD *__fastcall InvalidateSecondaryDpiMetrics(struct HLFONT__ **a1, __int64 a2)
 {
-  __int64 v3; // rbx
-  __int64 v4; // rdi
-  __int64 result; // rax
+  __int64 v2; // rbx
+  __int64 v3; // rdi
+  _QWORD *result; // rax
 
-  v3 = 160LL;
-  v4 = 16LL;
+  v2 = 160LL;
+  v3 = 16LL;
   do
   {
-    result = W32GetUserSessionState((_DWORD)a1, a2, a3);
-    a1 = (struct HLFONT__ **)(v3 + *(_QWORD *)(result + 21040) + 7656LL);
+    result = (_QWORD *)W32GetUserSessionState(a1, a2);
+    a1 = (struct HLFONT__ **)(v2 + result[2630] + 7656LL);
     if ( *(_DWORD *)a1 )
     {
-      result = (__int64)ClearDpiMetrics(a1);
+      result = ClearDpiMetrics(a1);
     }
-    v3 += 80LL;
-    --v4;
+    v2 += 80LL;
+    --v3;
   }
-  while ( v4 );
+  while ( v3 );
   return result;
 }

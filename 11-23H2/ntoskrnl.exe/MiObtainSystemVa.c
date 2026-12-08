@@ -12,12 +12,12 @@
  *     MiSystemVaToDynamicBitmap
  */
 
-unsigned __int64 __fastcall MiObtainSystemVa(unsigned int a1, __int64 a2, __int64 a3)
+unsigned __int64 __fastcall MiObtainSystemVa(__int64 a1, int a2)
 {
-  __int64 *v3; // rax
-  unsigned int v4; // edx
-  unsigned int v5; // r9d
+  __int64 *v2; // rax
+  int v3; // edx
+  unsigned int v4; // r9d
 
-  v3 = MiSystemVaToDynamicBitmap(a2, a2, a3, a1);
-  return MiObtainDynamicVa(v3, v5, v4);
+  v2 = MiSystemVaToDynamicBitmap(a2);
+  return MiObtainDynamicVa(v2, v4, v3);
 }

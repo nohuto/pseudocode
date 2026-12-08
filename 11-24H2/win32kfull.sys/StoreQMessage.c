@@ -41,17 +41,16 @@ __int64 __fastcall StoreQMessage(
   __int64 CurrentProcessWow64Process; // rax
   __int64 v22; // rcx
   LARGE_INTEGER *v23; // rcx
-  __int64 v24; // r8
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  ULONG v27; // eax
-  __int64 v28; // rax
-  char v29; // r8
-  char v30; // r15
-  char v31; // r12
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  ULONG v26; // eax
+  __int64 v27; // rax
+  char v28; // r8
+  char v29; // r15
+  char v30; // r12
   ULONG LowPart; // ebx
   LONG HighPart; // edi
-  ULONG v34; // esi
+  ULONG v33; // esi
   __int64 UserSessionState; // rax
 
   v16 = (LARGE_INTEGER *)a1;
@@ -106,58 +105,58 @@ __int64 __fastcall StoreQMessage(
     SetUnavailableInputSource((__int64)&v16[18]);
   }
   v16[22] = a13;
-  if ( (a10 & 2) != 0 || IsPointerPromotedMouseMessage(a3, &v16[18], v24) )
+  if ( (a10 & 2) != 0 || IsPointerPromotedMouseMessage(a3, &v16[18]) )
   {
     if ( (unsigned int)Feature_NTUSER_Compartment__private_IsEnabledDeviceUsageNoInline()
       && (unsigned __int8)UIPrivilegeIsolation::SourceSecurityIdentityStorage::IsValid((__int64)&v16[15].QuadPart + 4) )
     {
-      v27 = 0;
+      v26 = 0;
       v16[14].QuadPart = 0xFFFFFFFFLL;
     }
     else
     {
-      v28 = a14;
+      v27 = a14;
       if ( !a14 )
       {
-        v28 = *((_QWORD *)PtiCurrent(v26, v25) + 58) + 296LL;
+        v27 = *((_QWORD *)PtiCurrent(v25, v24) + 58) + 296LL;
       }
-      v16[14] = *(LARGE_INTEGER *)v28;
-      v27 = *(_DWORD *)(v28 + 8);
+      v16[14] = *(LARGE_INTEGER *)v27;
+      v26 = *(_DWORD *)(v27 + 8);
     }
     v16[12].HighPart |= 0x800u;
-    v16[15].LowPart = v27;
+    v16[15].LowPart = v26;
   }
   else
   {
     v16[12].HighPart &= ~0x800u;
   }
-  if ( IsPointerPromotedMouseMessage(a3, &v16[18], (unsigned int)v16[12].HighPart) )
+  if ( IsPointerPromotedMouseMessage(a3, &v16[18]) )
   {
     v16[9].QuadPart = LOBYTE(a9.LowPart) | 0xFF515700LL;
     v16[23].LowPart = v16[6].LowPart - ((int)a9.LowPart >> 8);
   }
-  if ( (v29 & 8) != 0 && a2 && (*((_DWORD *)a2 + 95) & 0x40000000) != 0 )
+  if ( (v28 & 8) != 0 && a2 && (*((_DWORD *)a2 + 95) & 0x40000000) != 0 )
   {
-    v30 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v29 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 0x20000) != 0
        && WPP_GLOBAL_Control->Level >= 4u;
-    v31 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v30 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v30 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v29 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
       LowPart = v16[7].LowPart;
       HighPart = v16[6].HighPart;
-      v34 = v16[3].LowPart;
+      v33 = v16[3].LowPart;
       UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_Ddd(
         WPP_GLOBAL_Control->Logger,
+        v29,
         v30,
-        v31,
         *(void **)(UserSessionState + 56744),
         4u,
         0x12u,
         0x1Du,
         (GUID *)&WPP_b07d329e883535d8fa939a571166f409_Traceguids,
-        v34,
+        v33,
         HighPart,
         LowPart);
     }

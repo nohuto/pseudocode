@@ -12,10 +12,11 @@
  *     ViTargetUpdateTreeAllowed
  */
 
-int __fastcall VerifierKeAcquireInStackQueuedSpinLockCommon(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+int __fastcall VerifierKeAcquireInStackQueuedSpinLockCommon(__int64 a1, __int64 a2, __int64 a3)
 {
-  char *v4; // rbx
-  unsigned __int64 v6; // r8
+  char *v3; // rbx
+  __int64 v5; // r8
+  unsigned __int64 v7; // r8
   int v8; // eax
   unsigned __int64 v9; // r8
   _QWORD *v10; // rax
@@ -25,8 +26,8 @@ int __fastcall VerifierKeAcquireInStackQueuedSpinLockCommon(__int64 a1, __int64 
   __int128 v14; // [rsp+20h] [rbp-28h] BYREF
   __int64 v15; // [rsp+30h] [rbp-18h]
 
-  v4 = 0LL;
-  v6 = a2;
+  v3 = 0LL;
+  v5 = a2;
   if ( (VfRuleClasses & 2) != 0 )
   {
     ++dword_140F045C8;
@@ -34,9 +35,9 @@ int __fastcall VerifierKeAcquireInStackQueuedSpinLockCommon(__int64 a1, __int64 
     {
       v14 = 0LL;
       v15 = 0LL;
-      if ( ViTargetUpdateTreeAllowed(a1, a2, a2) )
+      if ( ViTargetUpdateTreeAllowed() )
       {
-        LOBYTE(v8) = VfDriverIsKernelImageAddress(v6);
+        LOBYTE(v8) = VfDriverIsKernelImageAddress(v7);
         if ( !v8 )
         {
           VfAvlInitializeLockContext((__int64)&v14, 1);
@@ -53,15 +54,15 @@ int __fastcall VerifierKeAcquireInStackQueuedSpinLockCommon(__int64 a1, __int64 
         }
       }
     }
-    v4 = ViKeIrqlLogAndTrimMemory(2, a2, v6, a4);
+    v3 = ViKeIrqlLogAndTrimMemory(2);
   }
-  result = guard_dispatch_icall_no_overrides(a1, a3, v6);
+  result = guard_dispatch_icall_no_overrides(a1, a3, v5);
   if ( (VfRuleClasses & 2) != 0 )
   {
-    if ( v4 )
+    if ( v3 )
     {
       result = KeGetPcr()->Prcb.Number;
-      *((_WORD *)v4 + 5) = result;
+      *((_WORD *)v3 + 5) = result;
     }
   }
   return result;

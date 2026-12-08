@@ -39,7 +39,7 @@ __int64 __fastcall DrvDbAcquireDatabaseNodeBaseKey(__int64 *a1, __int64 a2, int 
   if ( (v11 & 4) != 0 )
   {
     ExReleaseResourceLite(*(PERESOURCE *)(a2 + 152));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     return 3221226599LL;
   }
   if ( (v11 & 2) != 0 )
@@ -86,7 +86,7 @@ LABEL_4:
     }
 LABEL_5:
     ExReleaseResourceLite(*(PERESOURCE *)(a2 + 152));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( RegistrarSecurityDescriptor )
     {
       ExFreePoolWithTag(RegistrarSecurityDescriptor, 0);
@@ -124,12 +124,12 @@ LABEL_5:
     }
 LABEL_32:
     ExReleaseResourceLite(*(PERESOURCE *)(a2 + 152));
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     return 3221225701LL;
   }
   DatabaseNode = PnpCtxRegOpenKey(*a1, *(char **)(a2 + 96), 0LL, 0, 0x2000000u, a4);
   ExReleaseResourceLite(*(PERESOURCE *)(a2 + 152));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
 LABEL_7:
   if ( DatabaseNode == -1073741275 || DatabaseNode == -1073741772 )
   {

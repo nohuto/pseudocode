@@ -35,7 +35,7 @@ __int64 __fastcall SmKmVirtualLockCtxLockMemory(signed __int64 *BugCheckParamete
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
     if ( _InterlockedCompareExchange64(BugCheckParameter2, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(BugCheckParameter2, 0, v6, (__int64)BugCheckParameter2);

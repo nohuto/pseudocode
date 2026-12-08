@@ -30,7 +30,7 @@ __int64 __fastcall fnHkINLPCBTACTIVATESTRUCT(int a1, __int64 a2, __int128 *a3, _
   v10 = *a3;
   v11 = a4;
   v12 = a5;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v13, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v13);
   EtwTraceBeginCallback(41LL);
   v5 = KeUserModeCallback(41LL, (__int64)v8, 48LL, (__int64)&v15, (__int64)&v14);
   EtwTraceEndCallback(41LL);

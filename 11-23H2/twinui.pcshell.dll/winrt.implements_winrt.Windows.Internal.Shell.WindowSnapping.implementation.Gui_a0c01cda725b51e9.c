@@ -16,8 +16,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::WindowSnap
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistCompletedArgs>,
-         a1);
+         winrt::impl::guid_v<winrt::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistCompletedArgs>);
   v4 = 0LL;
   if ( v2 )
   {

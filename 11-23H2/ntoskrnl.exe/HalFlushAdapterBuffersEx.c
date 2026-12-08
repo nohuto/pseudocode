@@ -24,7 +24,6 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
 {
   bool v7; // zf
   __int64 v8; // rbp
-  __int64 v9; // rbx
   struct _MDL *v11; // rsi
   struct _MDL *Next; // r14
   unsigned int v13; // esi
@@ -49,7 +48,6 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
 
   v7 = *(_DWORD *)(a1 + 520) == 3;
   v8 = a3;
-  v9 = a2;
   v31 = 0;
   Mdl = 0LL;
   v32 = 0LL;
@@ -78,16 +76,16 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
   {
     while ( 1 )
     {
-      if ( !v9 )
+      if ( !a2 )
       {
         return 3221225485LL;
       }
-      v14 = *(unsigned int *)(v9 + 40);
+      v14 = *(unsigned int *)(a2 + 40);
       if ( a4 < v14 )
       {
         break;
       }
-      v9 = *(_QWORD *)v9;
+      a2 = *(_QWORD *)a2;
       a4 -= v14;
     }
     if ( !*(_BYTE *)(a1 + 441) )
@@ -99,13 +97,13 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
       return 0LL;
     }
     v16 = a4;
-    v17 = v9;
+    v17 = a2;
     if ( v8 )
     {
       v18 = *(_DWORD *)(v8 + 16);
-      if ( *(_QWORD *)v9
-        || (v19 = *(_DWORD *)(v9 + 44),
-            AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1, a2),
+      if ( *(_QWORD *)a2
+        || (v19 = *(_DWORD *)(a2 + 44),
+            AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(a1),
             ((AdapterCacheAlignment - 1) & (unsigned int)v21) != 0)
         && v22 >= (v21 & 0xFFFFFFFFFFFFF000uLL) )
       {
@@ -120,7 +118,7 @@ __int64 __fastcall HalFlushAdapterBuffersEx(
         }
       }
     }
-    HalpDmaCheckMdlAccessibility(a1, (_QWORD *)v9, a4, v13, &v31, &Mdl);
+    HalpDmaCheckMdlAccessibility(a1, (__int64 *)a2, a4, v13, &v31, &Mdl);
     v23 = v31;
     v24 = a6;
     if ( v31 )

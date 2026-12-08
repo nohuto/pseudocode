@@ -40,7 +40,7 @@ void __fastcall MiCopyOnWriteCheckConditions(__int64 a1, int a2)
       {
         if ( v4 != CurrentThread )
         {
-          LOCK_ADDRESS_SPACE((__int64)CurrentThread, (__int64)CurrentThread->ApcState.Process, a1);
+          LOCK_ADDRESS_SPACE((__int64)CurrentThread, (__int64)CurrentThread->ApcState.Process);
           UNLOCK_ADDRESS_SPACE_UNORDERED((__int64)CurrentThread, Process);
         }
       }

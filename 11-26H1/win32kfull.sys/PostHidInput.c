@@ -16,16 +16,16 @@ __int64 __fastcall PostHidInput(struct DEVICEINFO *a1, void *Src, size_t Size, s
 {
   size_t v6; // rbx
   unsigned int v8; // ebp
-  unsigned int v9; // edi
-  char v10; // di
-  char v11; // bl
-  void *v12; // r9
-  char v13; // di
-  char v14; // bl
-  void *v15; // r9
+  __int64 v9; // rdx
+  unsigned int v10; // edi
+  char v11; // di
+  char v12; // bl
+  void *v13; // r9
+  char v14; // di
+  char v15; // bl
+  void *v16; // r9
   __int64 HidData; // rax
-  int v18; // edx
-  __int64 v19; // r8
+  __int64 v19; // rdx
   struct tagHIDDATA *v20; // rsi
   char v21; // di
   char v22; // bl
@@ -34,29 +34,29 @@ __int64 __fastcall PostHidInput(struct DEVICEINFO *a1, void *Src, size_t Size, s
   char v25; // di
   __int64 v26; // r8
   __int64 v27; // r9
-  int v28; // edx
-  __int64 v29; // r8
-  char v30; // bp
-  __int64 v31; // rbx
+  __int64 v28; // rdx
+  char v29; // bp
+  __int64 v30; // rbx
   __int64 UserSessionState; // rax
 
   v6 = (unsigned int)Size;
   v8 = *(unsigned __int16 *)(*((_QWORD *)a1 + 58) + 44LL);
-  v9 = (unsigned int)Size / v8;
-  if ( (unsigned int)Size % v8 )
+  v9 = (unsigned int)Size % v8;
+  v10 = (unsigned int)Size / v8;
+  if ( (_DWORD)v9 )
   {
-    v10 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v11 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 0x80000) != 0
        && WPP_GLOBAL_Control->Level >= 3u;
-    v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v12 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v11 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v12 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (unsigned int)Size % v8, Size) + 70528);
+      v13 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v9) + 70528);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v10,
         v11,
         v12,
+        v13,
         3u,
         0x14u,
         0xBu,
@@ -64,20 +64,20 @@ __int64 __fastcall PostHidInput(struct DEVICEINFO *a1, void *Src, size_t Size, s
     }
     return 0LL;
   }
-  if ( !v9 )
+  if ( !v10 )
   {
-    v13 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 0x80000) != 0
        && WPP_GLOBAL_Control->Level >= 3u;
-    v14 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v13 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v15 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, 0, Size) + 70528);
+      v16 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, (unsigned int)v9) + 70528);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v13,
         v14,
         v15,
+        v16,
         3u,
         0x14u,
         0xCu,
@@ -99,7 +99,7 @@ __int64 __fastcall PostHidInput(struct DEVICEINFO *a1, void *Src, size_t Size, s
     v22 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v21 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v23 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v18, v19) + 70528);
+      v23 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, v19) + 70528);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v21,
@@ -114,7 +114,7 @@ __int64 __fastcall PostHidInput(struct DEVICEINFO *a1, void *Src, size_t Size, s
   }
   v24 = *(InputTransform **)(HidData + 24);
   *(_DWORD *)(HidData + 80) = v8;
-  *(_DWORD *)(HidData + 84) = v9;
+  *(_DWORD *)(HidData + 84) = v10;
   memmove((void *)(HidData + 88), Src, v6);
   v25 = 1;
   LOBYTE(v26) = a5 == 1;
@@ -143,22 +143,22 @@ __int64 __fastcall PostHidInput(struct DEVICEINFO *a1, void *Src, size_t Size, s
     {
       v25 = 0;
     }
-    v30 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    v29 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v31 = *(_QWORD *)(*((_QWORD *)v24 + 2) + 464LL);
-      UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v28, v29);
+      v30 = *(_QWORD *)(*((_QWORD *)v24 + 2) + 464LL);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v28);
       WPP_RECORDER_AND_TRACE_SF_qq(
         WPP_GLOBAL_Control->Logger,
         v25,
-        v30,
+        v29,
         *(void **)(UserSessionState + 70528),
         3u,
         0x14u,
         0xEu,
         &WPP_389564daa73d3146025d1b498a3f5982_Traceguids,
         a5,
-        v31);
+        v30);
     }
     FreeHidData((__int64)v20);
     return 0LL;

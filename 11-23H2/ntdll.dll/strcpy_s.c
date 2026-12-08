@@ -38,13 +38,13 @@ errno_t __cdecl strcpy_s(char *Destination, rsize_t SizeInBytes, const char *Sou
       v4 = 22;
 LABEL_9:
       *Destination = 0;
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return v4;
     }
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22;
   }
 }

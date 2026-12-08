@@ -118,7 +118,7 @@ LABEL_8:
   }
   *((_DWORD *)a1 + 10) = v18;
   v23 = v18 + 104 + 8LL * v21;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v21);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = (char *)ExAllocatePoolMm(256LL, v23, 1699900749LL, CurrentProcessorColor | 0x80000000);
   v26 = PoolMm;
   if ( !PoolMm )

@@ -20,7 +20,7 @@ __int64 __fastcall NtfsUpdateShortNameCreationVolumeSetting(_LIST_ENTRY *a1, __i
   if ( v2 == 1 )
   {
     NtfsGetVolumeInformation(a1, a2, 0LL, &v8);
-    NtfsSetVcbShortNameCreationFlag(v5, a2, (v8 & 0x80) != 0, 0LL);
+    NtfsSetVcbShortNameCreationFlag(v5, a2, (v8 & 0x80) != 0);
     if ( v6 )
     {
       FsRtlDeleteTunnelCache((TUNNEL *)(a2 + 4720));

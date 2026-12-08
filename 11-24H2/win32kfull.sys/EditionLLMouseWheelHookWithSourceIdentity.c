@@ -65,7 +65,7 @@ __int64 __fastcall EditionLLMouseWheelHookWithSourceIdentity(__int64 a1, __int64
     {
       LLHookDispatchUIPIState::SetInjector((__int64)v9 + 1616, a3);
     }
-    if ( xxxCallHook2WithTimeoutKind(Valid, 0, v6, (unsigned int *)a1, 1u, 0) )
+    if ( xxxCallHook2WithTimeoutKind(Valid, 0, v6, (unsigned int *)a1, 1, 0) )
     {
       v18 = v28;
       *v28 = v29;

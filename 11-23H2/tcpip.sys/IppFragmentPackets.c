@@ -194,7 +194,7 @@ LABEL_13:
               v57 = *(_QWORD *)(v3 + 208);
               *(_BYTE *)(v3 + 176) = v43 | 0x84;
               *(_QWORD *)(v3 + 208) = LocalAddress;
-              IppCreateLoopbackSplitList(v3, 1, a1, (__int64)&v54);
+              IppCreateLoopbackSplitList(v3, 1, (int *)a1, (__int64)&v54);
               if ( (_QWORD)v54 )
               {
                 *v51 = v54;

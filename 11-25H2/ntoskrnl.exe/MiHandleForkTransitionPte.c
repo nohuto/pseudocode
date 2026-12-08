@@ -333,7 +333,7 @@ __int64 __fastcall MiHandleForkTransitionPte(__int64 *a1, __int64 *a2)
                 }
                 while ( *(__int64 *)(v35 + 24) < 0 );
               }
-              MiFinalizePageAttribute(v35, v54, 9LL);
+              MiFinalizePageAttribute(v35, v54, 9);
               _InterlockedAnd64((volatile signed __int64 *)(v35 + 24), 0x7FFFFFFFFFFFFFFFuLL);
               if ( (*(_BYTE *)(v14 + 34) & 0x20) == 0 )
               {

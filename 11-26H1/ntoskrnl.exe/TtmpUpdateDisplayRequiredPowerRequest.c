@@ -12,57 +12,53 @@
 
 void __fastcall TtmpUpdateDisplayRequiredPowerRequest(unsigned int *a1, unsigned int a2, char a3)
 {
-  char v6; // di
-  __int64 v7; // r8
-  int v8; // ecx
-  int v9; // edx
-  int v10; // r8d
+  __int64 v6; // r8
+  int v7; // ecx
+  int v8; // edx
+  int v9; // r8d
+  int v10; // eax
   int v11; // eax
-  int v12; // eax
-  __int64 v13; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v12; // [rsp+50h] [rbp+8h] BYREF
 
-  v13 = 0LL;
-  v6 = 0;
-  if ( TtmpFindPowerRequestEntryById((__int64)a1, a2, &v13) )
+  v12 = 0LL;
+  if ( TtmpFindPowerRequestEntryById((__int64)a1, a2, &v12) )
   {
-    v7 = v13;
+    v6 = v12;
     if ( a3 )
     {
-      v8 = *(_DWORD *)(v13 + 40);
-      if ( v8 == -1 )
+      v7 = *(_DWORD *)(v12 + 40);
+      if ( v7 == -1 )
       {
-        v9 = 1087;
-        v10 = -1073741675;
+        v8 = 1087;
+        v9 = -1073741675;
 LABEL_5:
-        TtmiLogError("TtmpUpdateDisplayRequiredPowerRequest", v9, v10, -1);
-        goto LABEL_13;
+        TtmiLogError("TtmpUpdateDisplayRequiredPowerRequest", v8, v9, -1);
+        goto LABEL_12;
       }
-      *(_DWORD *)(v13 + 40) = v8 + 1;
-      if ( !v8 )
+      *(_DWORD *)(v12 + 40) = v7 + 1;
+      if ( !v7 )
       {
-        TtmpWriteDisplayRequiredPowerRequestUpdatedEvent((__int64)a1, 0LL, v7);
+        TtmpWriteDisplayRequiredPowerRequestUpdatedEvent((__int64)a1, 0LL, v6);
       }
     }
     else
     {
-      v11 = *(_DWORD *)(v13 + 40);
-      if ( !v11 )
+      v10 = *(_DWORD *)(v12 + 40);
+      if ( !v10 )
       {
-        v9 = 1112;
-        v10 = -1073741811;
+        v8 = 1112;
+        v9 = -1073741811;
         goto LABEL_5;
       }
-      v12 = v11 - 1;
-      *(_DWORD *)(v13 + 40) = v12;
-      if ( !v12 )
+      v11 = v10 - 1;
+      *(_DWORD *)(v12 + 40) = v11;
+      if ( !v11 )
       {
-        TtmpWriteDisplayRequiredPowerRequestUpdatedEvent((__int64)a1, 0LL, v7);
+        TtmpWriteDisplayRequiredPowerRequestUpdatedEvent((__int64)a1, 0LL, v6);
         TtmpSetDisplayRequestEnded((__int64)a1, a2);
       }
     }
-    v6 = 1;
   }
-LABEL_13:
-  LOBYTE(v7) = v6;
-  TtmiLogSessionDisplayRequiredPowerRequestUpdated(*a1, a2, v7);
+LABEL_12:
+  TtmiLogSessionDisplayRequiredPowerRequestUpdated(*a1, a2);
 }

@@ -15,7 +15,7 @@ __int64 __fastcall winrt::implements<winrt::immersive_shell_component,IObjectWit
   _QWORD *v4; // [rsp+30h] [rbp+8h] BYREF
 
   v4 = a2;
-  if ( !winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>, a1 - 32) )
+  if ( !winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>) )
   {
     return winrt::impl::interface_list<IServiceProvider,IImmersiveShellComponent,winrt::Windows::Foundation::IInspectable>::find<winrt::immersive_shell_component,winrt::impl::iid_finder>(
              v2,

@@ -77,7 +77,7 @@ LABEL_22:
     v17((__int64)v15, v18, 0, v16, v19, v20);
     return;
   }
-  if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)a2 + 3, 0LL) )
+  if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)a2 + 3) )
   {
     return;
   }

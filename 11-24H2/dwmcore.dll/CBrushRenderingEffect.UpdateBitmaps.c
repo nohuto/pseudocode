@@ -108,7 +108,7 @@ __int64 __fastcall CBrushRenderingEffect::UpdateBitmaps(CBrushRenderingEffect *t
         : (CMILMatrix *)&CMILMatrix::Identity;
     if ( (char *)v10 == (char *)&CCompositionSurfaceBitmap::SetCompositionMode )
     {
-      if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v9 + 3, 0LL) )
+      if ( !wil::operator!=<CDesktopTree,wil::err_returncode_policy>(v9 + 3) )
       {
         goto LABEL_20;
       }
@@ -158,7 +158,7 @@ LABEL_20:
     if ( v25 == CCompositionSurfaceBitmap::GetCurrentRenderingRealization )
     {
       v26 = 0;
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v21 + 3, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v21 + 3) )
       {
         v27 = (_QWORD *)*((_QWORD *)v21 + 3);
         v28 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *__hidden))(*v27 + 48LL);

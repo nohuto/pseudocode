@@ -60,7 +60,7 @@ __int64 __fastcall KeSynchronizeSecurityDomain(_KPROCESS *a1)
   }
   if ( a1 == KeGetCurrentThread()->ApcState.Process )
   {
-    KiSynchronizeSecurityDomainTarget(0LL, 0LL, 0LL, 0LL);
+    KiSynchronizeSecurityDomainTarget();
   }
   if ( v6 )
   {

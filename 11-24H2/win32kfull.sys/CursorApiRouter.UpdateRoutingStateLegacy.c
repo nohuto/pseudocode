@@ -19,9 +19,6 @@ __int64 __fastcall CursorApiRouter::UpdateRoutingStateLegacy(__int64 a1)
   bool v6; // zf
   int v7; // eax
   int v8; // eax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
 
   v2 = 0;
   result = Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline();
@@ -37,7 +34,7 @@ __int64 __fastcall CursorApiRouter::UpdateRoutingStateLegacy(__int64 a1)
     if ( *(_DWORD *)(a1 + 12) != v8 )
     {
       *(_DWORD *)(a1 + 12) = v8;
-      InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode(v8 >= 1, v9, v10, v11);
+      InputTraceLogging::Cursor::Api::RequestCursorSynchronizationMode();
       return 1;
     }
     return v2;

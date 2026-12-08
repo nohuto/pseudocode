@@ -14,7 +14,7 @@
  *     memset
  */
 
-__int64 __fastcall HsaFreeRemappingTableEntry(_QWORD *a1, unsigned int a2, int a3)
+__int64 __fastcall HsaFreeRemappingTableEntry(KSPIN_LOCK *a1, unsigned int a2, int a3)
 {
   unsigned int v3; // ebx
   char v6; // r14
@@ -43,7 +43,7 @@ __int64 __fastcall HsaFreeRemappingTableEntry(_QWORD *a1, unsigned int a2, int a
   else
   {
     DeviceAperture = (_QWORD *)HsaGetDeviceAperture(a2);
-    if ( (_QWORD *)*DeviceAperture == a1 )
+    if ( (KSPIN_LOCK *)*DeviceAperture == a1 )
     {
       byte_140C5FCD8 = HalpAcquireHighLevelLock(&qword_140C5FCD0);
       v8 = *((_DWORD *)DeviceAperture + 12) == a3;

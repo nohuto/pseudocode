@@ -26,12 +26,11 @@
 
 __int64 __fastcall AMLIGetParent(__int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rbx
-  KIRQL v4; // dl
+  __int64 v2; // rbx
+  KIRQL v3; // dl
 
-  LOBYTE(v2) = ExAcquireSpinLockShared(&ACPINamespaceLock);
-  v3 = AMLIGetParentNoLock(a1, v2);
-  ExReleaseSpinLockShared(&ACPINamespaceLock, v4);
-  return v3;
+  ExAcquireSpinLockShared(&ACPINamespaceLock);
+  v2 = AMLIGetParentNoLock(a1);
+  ExReleaseSpinLockShared(&ACPINamespaceLock, v3);
+  return v2;
 }

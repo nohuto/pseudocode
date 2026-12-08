@@ -20,132 +20,131 @@ char __fastcall wil::ActivityBase<ImmersiveIconsLogging,1,0,5,0,_TlgReflectorTag
 {
   __int64 v4; // rcx
   const struct _tlgProvider_t *v5; // rax
-  __int64 v6; // r8
-  __int64 v7; // r9
-  const struct _tlgProvider_t *v8; // r9
-  _DWORD *v9; // rax
-  int v10; // edx
-  int v12; // [rsp+B0h] [rbp-80h] BYREF
-  int v13; // [rsp+B4h] [rbp-7Ch] BYREF
-  const CHAR *v14; // [rsp+B8h] [rbp-78h] BYREF
-  const WCHAR *v15; // [rsp+C0h] [rbp-70h] BYREF
-  const WCHAR *v16; // [rsp+C8h] [rbp-68h] BYREF
-  const CHAR *v17; // [rsp+D0h] [rbp-60h] BYREF
-  const CHAR *v18; // [rsp+D8h] [rbp-58h] BYREF
-  const WCHAR *v19; // [rsp+E0h] [rbp-50h] BYREF
-  const CHAR *v20; // [rsp+E8h] [rbp-48h] BYREF
-  const CHAR *v21; // [rsp+F0h] [rbp-40h] BYREF
-  __int64 v22; // [rsp+F8h] [rbp-38h] BYREF
-  const CHAR *v23; // [rsp+100h] [rbp-30h] BYREF
-  const CHAR *v24; // [rsp+108h] [rbp-28h] BYREF
-  __int64 v25[4]; // [rsp+110h] [rbp-20h] BYREF
-  RTL_SRWLOCK *v26; // [rsp+140h] [rbp+10h] BYREF
-  int v27; // [rsp+148h] [rbp+18h] BYREF
-  int v28; // [rsp+150h] [rbp+20h] BYREF
-  int v29; // [rsp+158h] [rbp+28h] BYREF
+  __int64 v6; // r9
+  const struct _tlgProvider_t *v7; // r9
+  _DWORD *v8; // rax
+  int v9; // edx
+  int v11; // [rsp+B0h] [rbp-80h] BYREF
+  int v12; // [rsp+B4h] [rbp-7Ch] BYREF
+  const CHAR *v13; // [rsp+B8h] [rbp-78h] BYREF
+  const WCHAR *v14; // [rsp+C0h] [rbp-70h] BYREF
+  const WCHAR *v15; // [rsp+C8h] [rbp-68h] BYREF
+  const CHAR *v16; // [rsp+D0h] [rbp-60h] BYREF
+  const CHAR *v17; // [rsp+D8h] [rbp-58h] BYREF
+  const WCHAR *v18; // [rsp+E0h] [rbp-50h] BYREF
+  const CHAR *v19; // [rsp+E8h] [rbp-48h] BYREF
+  const CHAR *v20; // [rsp+F0h] [rbp-40h] BYREF
+  __int64 v21; // [rsp+F8h] [rbp-38h] BYREF
+  const CHAR *v22; // [rsp+100h] [rbp-30h] BYREF
+  const CHAR *v23; // [rsp+108h] [rbp-28h] BYREF
+  __int64 v24[4]; // [rsp+110h] [rbp-20h] BYREF
+  RTL_SRWLOCK *v25; // [rsp+140h] [rbp+10h] BYREF
+  int v26; // [rsp+148h] [rbp+18h] BYREF
+  int v27; // [rsp+150h] [rbp+20h] BYREF
+  int v28; // [rsp+158h] [rbp+28h] BYREF
 
   if ( (a2[1] & 2) == 0 )
   {
     if ( (*(unsigned __int8 (__fastcall **)(_QWORD *, _QWORD))(*a1 + 16LL))(a1, (unsigned int)a2[4]) )
     {
-      v8 = ImmersiveIconsLogging::Provider(v4);
-      if ( *(_DWORD *)v8 > 2u )
+      v7 = ImmersiveIconsLogging::Provider(v4);
+      if ( *(_DWORD *)v7 > 2u )
       {
-        v22 = *((_QWORD *)a2 + 6);
-        LODWORD(v26) = a2[17];
-        v27 = a2[4];
-        v21 = (const CHAR *)*((_QWORD *)a2 + 15);
-        v20 = (const CHAR *)*((_QWORD *)a2 + 14);
-        v28 = a2[26];
-        v19 = (const WCHAR *)*((_QWORD *)a2 + 12);
-        v18 = (const CHAR *)*((_QWORD *)a2 + 11);
-        v29 = a2[20];
-        v17 = (const CHAR *)*((_QWORD *)a2 + 9);
-        v13 = a2[8];
-        v16 = (const WCHAR *)*((_QWORD *)a2 + 3);
-        v12 = *a2;
-        v23 = (const CHAR *)*((_QWORD *)a2 + 16);
-        LODWORD(v14) = a2[16];
-        v24 = (const CHAR *)*((_QWORD *)a2 + 7);
-        LODWORD(v15) = a2[2];
-        v25[0] = 0x1000000LL;
+        v21 = *((_QWORD *)a2 + 6);
+        LODWORD(v25) = a2[17];
+        v26 = a2[4];
+        v20 = (const CHAR *)*((_QWORD *)a2 + 15);
+        v19 = (const CHAR *)*((_QWORD *)a2 + 14);
+        v27 = a2[26];
+        v18 = (const WCHAR *)*((_QWORD *)a2 + 12);
+        v17 = (const CHAR *)*((_QWORD *)a2 + 11);
+        v28 = a2[20];
+        v16 = (const CHAR *)*((_QWORD *)a2 + 9);
+        v12 = a2[8];
+        v15 = (const WCHAR *)*((_QWORD *)a2 + 3);
+        v11 = *a2;
+        v22 = (const CHAR *)*((_QWORD *)a2 + 16);
+        LODWORD(v13) = a2[16];
+        v23 = (const CHAR *)*((_QWORD *)a2 + 7);
+        LODWORD(v14) = a2[2];
+        v24[0] = 0x1000000LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<char>>(
-          (__int64)v8,
+          (__int64)v7,
           byte_180487AF5,
           (const GUID *)(a1[34] + 8LL),
-          (__int64)v8,
-          (__int64)v25,
-          (__int64)&v15,
-          &v24,
+          (__int64)v7,
+          (__int64)v24,
           (__int64)&v14,
           &v23,
+          (__int64)&v13,
+          &v22,
+          (__int64)&v11,
+          &v15,
           (__int64)&v12,
           &v16,
-          (__int64)&v13,
-          &v17,
-          (__int64)&v29,
-          &v18,
-          &v19,
           (__int64)&v28,
-          &v20,
-          (const WCHAR **)&v21,
+          &v17,
+          &v18,
           (__int64)&v27,
+          &v19,
+          (const WCHAR **)&v20,
           (__int64)&v26,
-          (const CHAR **)&v22);
+          (__int64)&v25,
+          (const CHAR **)&v21);
       }
     }
     else
     {
       v5 = ImmersiveIconsLogging::Provider(v4);
-      if ( *(_DWORD *)v5 > 2u && tlgKeywordOn((__int64)v5, 0x200000000000LL, v6, v5) )
+      if ( *(_DWORD *)v5 > 2u && tlgKeywordOn((__int64)v5, 0x200000000000LL) )
       {
-        v15 = (const WCHAR *)*((_QWORD *)a2 + 15);
-        v14 = (const CHAR *)*((_QWORD *)a2 + 14);
-        LODWORD(v26) = a2[26];
-        v16 = (const WCHAR *)*((_QWORD *)a2 + 12);
-        v17 = (const CHAR *)*((_QWORD *)a2 + 11);
-        v27 = a2[20];
-        v18 = (const CHAR *)*((_QWORD *)a2 + 9);
-        v28 = a2[8];
-        v19 = (const WCHAR *)*((_QWORD *)a2 + 3);
-        v29 = *a2;
-        v20 = (const CHAR *)*((_QWORD *)a2 + 16);
-        v12 = a2[16];
-        v21 = (const CHAR *)*((_QWORD *)a2 + 7);
-        v13 = a2[2];
-        v22 = 0x1000000LL;
+        v14 = (const WCHAR *)*((_QWORD *)a2 + 15);
+        v13 = (const CHAR *)*((_QWORD *)a2 + 14);
+        LODWORD(v25) = a2[26];
+        v15 = (const WCHAR *)*((_QWORD *)a2 + 12);
+        v16 = (const CHAR *)*((_QWORD *)a2 + 11);
+        v26 = a2[20];
+        v17 = (const CHAR *)*((_QWORD *)a2 + 9);
+        v27 = a2[8];
+        v18 = (const WCHAR *)*((_QWORD *)a2 + 3);
+        v28 = *a2;
+        v19 = (const CHAR *)*((_QWORD *)a2 + 16);
+        v11 = a2[16];
+        v20 = (const CHAR *)*((_QWORD *)a2 + 7);
+        v12 = a2[2];
+        v21 = 0x1000000LL;
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>>(
-          v7,
+          v6,
           byte_180487C2D,
           (const GUID *)(a1[34] + 8LL),
-          v7,
-          (__int64)&v22,
-          (__int64)&v13,
-          &v21,
+          v6,
+          (__int64)&v21,
           (__int64)&v12,
           &v20,
-          (__int64)&v29,
+          (__int64)&v11,
           &v19,
           (__int64)&v28,
           &v18,
           (__int64)&v27,
           &v17,
-          &v16,
           (__int64)&v26,
-          &v14,
-          &v15);
+          &v16,
+          &v15,
+          (__int64)&v25,
+          &v13,
+          &v14);
       }
     }
   }
   wil::ActivityBase<DisplayLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
     (__int64)a1,
-    &v26);
-  v9 = (_DWORD *)a1[34];
-  v10 = a2[2];
-  if ( v10 != v9[22] && (v10 != v9[18] || (int)v9[18] >= 0) )
+    &v25);
+  v8 = (_DWORD *)a1[34];
+  v9 = a2[2];
+  if ( v9 != v8[22] && (v9 != v8[18] || (int)v8[18] >= 0) )
   {
-    wil::StoredFailureInfo::SetFailureInfo((wil::StoredFailureInfo *)(v9 + 20), (const struct wil::FailureInfo *)a2);
+    wil::StoredFailureInfo::SetFailureInfo((wil::StoredFailureInfo *)(v8 + 20), (const struct wil::FailureInfo *)a2);
   }
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v26);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v25);
   return 1;
 }

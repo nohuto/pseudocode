@@ -30,7 +30,7 @@ void __fastcall TxfUndoCreateBackupFile(_LIST_ENTRY *a1, LONGLONG a2, __int64 a3
   {
     if ( *(_DWORD *)(a3 + 64) < 0x68u )
     {
-      TxfRaiseBoundsCheckFailure(a5);
+      TxfRaiseBoundsCheckFailure();
     }
     v9 = *(_QWORD *)(a3 + 80);
     v17[1] = 0LL;

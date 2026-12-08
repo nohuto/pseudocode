@@ -20,7 +20,6 @@ struct KnobCollection *__fastcall KnobCollection::Create(
         unsigned __int8 (*a4)(void *, const struct KnobDescriptor *, unsigned __int64 *),
         int (*a5)(void *, const struct KnobDescriptor *, unsigned __int64))
 {
-  __int64 v5; // rsi
   __int64 v8; // rdx
   SIZE_T v9; // r8
   _CONFIG_KNOB_NAMESPACE_TYPE NamespaceType; // r9d
@@ -41,11 +40,7 @@ struct KnobCollection *__fastcall KnobCollection::Create(
   PVOID v26; // [rsp+78h] [rbp+48h] BYREF
 
   v26 = a4;
-  v5 = a3;
-  wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>(
-    &v26,
-    a2,
-    24 * (a3 + 3));
+  wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>(&v26);
   NamespaceType = a1->m_id.NamespaceType;
   if ( NamespaceType )
   {
@@ -105,12 +100,12 @@ struct KnobCollection *__fastcall KnobCollection::Create(
   {
     v21 = a5;
     v16[8] = a2;
-    v16[7] = v5;
+    v16[7] = a3;
     v16[3] = a1;
     v16[4] = 0LL;
     v16[5] = v21;
     v16[6] = 0LL;
-    if ( v5 )
+    if ( a3 )
     {
       v22 = v16 + 9;
       p_DefaultValue = &a2->DefaultValue;
@@ -122,9 +117,9 @@ struct KnobCollection *__fastcall KnobCollection::Create(
         p_DefaultValue += 6;
         *(v22 - 3) = v24;
         *((_DWORD *)v22 - 3) = 1;
-        --v5;
+        --a3;
       }
-      while ( v5 );
+      while ( a3 );
     }
     v26 = 0LL;
     wistd::unique_ptr<KnobCollection,KFreePool<KnobCollection>>::reset(&v26, 0LL);

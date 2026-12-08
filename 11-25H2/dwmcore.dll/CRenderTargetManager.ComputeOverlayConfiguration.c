@@ -75,8 +75,8 @@ __int64 __fastcall CRenderTargetManager::ComputeOverlayConfiguration(__int64 thi
     v9 = *(struct COverlayContext *(__fastcall **)(CDDisplayRenderTarget *, __int64, __int64, __int64))(*(_QWORD *)*v4 + 80LL);
     if ( (char *)v9 == (char *)CLegacyRenderTarget::CollectOverlayCandidates )
     {
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v8 + 5, 0LL)
-        && wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v8 + 3, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v8 + 5)
+        && wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v8 + 3) )
       {
         CDesktopTree::CalcOcclusionAndCollectOverlayCandidates(*((CDesktopTree **)v8 + 3), v10, v11, (__int64)a4);
         v12 = (CDDisplayRenderTarget *)((char *)v8 + 56);

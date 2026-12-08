@@ -11,191 +11,187 @@
  *     _tlgKeywordOn
  */
 
-void __fastcall WriteDxgDiagnosticsEvent_CODE_POINT_ADAPTERLUID(
-        struct _DXGK_DIAG_HEADER *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+void __fastcall WriteDxgDiagnosticsEvent_CODE_POINT_ADAPTERLUID(struct _DXGK_DIAG_HEADER *a1)
 {
-  __int64 v5; // rcx
-  __int64 v6; // r8
-  int v7; // r10d
-  __int64 v8; // r9
-  unsigned __int8 *v9; // rdx
-  int *v10; // rax
-  __int64 v11; // r8
-  int v12; // eax
-  unsigned __int8 *v13; // rdx
-  bool v14; // al
-  __int64 v15; // rcx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  int *v19; // [rsp+28h] [rbp-58h]
-  int v20; // [rsp+60h] [rbp-20h] BYREF
-  int v21; // [rsp+64h] [rbp-1Ch] BYREF
-  __int64 v22; // [rsp+68h] [rbp-18h] BYREF
-  struct _DXGK_DIAG_HEADER *v23; // [rsp+70h] [rbp-10h] BYREF
-  __int16 v24; // [rsp+78h] [rbp-8h]
-  int v25; // [rsp+A0h] [rbp+20h] BYREF
-  int v26; // [rsp+A8h] [rbp+28h] BYREF
-  int v27; // [rsp+B0h] [rbp+30h] BYREF
-  int v28; // [rsp+B8h] [rbp+38h] BYREF
+  __int64 v2; // rcx
+  __int64 v3; // r8
+  int v4; // r10d
+  __int64 v5; // r9
+  unsigned __int8 *v6; // rdx
+  int *v7; // rax
+  __int64 v8; // r8
+  int v9; // eax
+  unsigned __int8 *v10; // rdx
+  bool v11; // al
+  __int64 v12; // rcx
+  __int64 v13; // rcx
+  __int64 v14; // r8
+  __int64 v15; // r9
+  int *v16; // [rsp+28h] [rbp-58h]
+  int v17; // [rsp+60h] [rbp-20h] BYREF
+  int v18; // [rsp+64h] [rbp-1Ch] BYREF
+  __int64 v19; // [rsp+68h] [rbp-18h] BYREF
+  struct _DXGK_DIAG_HEADER *v20; // [rsp+70h] [rbp-10h] BYREF
+  __int16 v21; // [rsp+78h] [rbp-8h]
+  int v22; // [rsp+A0h] [rbp+20h] BYREF
+  int v23; // [rsp+A8h] [rbp+28h] BYREF
+  int v24; // [rsp+B0h] [rbp+30h] BYREF
+  int v25; // [rsp+B8h] [rbp+38h] BYREF
 
-  if ( !(unsigned int)IsCodePointTypeNoisy(*((_DWORD *)a1 + 12), a2, a3, a4) )
+  if ( !(unsigned int)IsCodePointTypeNoisy(*((_DWORD *)a1 + 12)) )
   {
     if ( (unsigned int)dword_14016A5F0 <= 4 )
     {
       goto LABEL_4;
     }
-    v5 = 0x200000000010LL;
+    v2 = 0x200000000010LL;
     if ( (qword_14016A600 & 0x200000000010LL) == 0 )
     {
       goto LABEL_4;
     }
-    v8 = qword_14016A608;
+    v5 = qword_14016A608;
     if ( (qword_14016A608 & 0x200000000010LL) != qword_14016A608 )
     {
       goto LABEL_5;
     }
-    v9 = (unsigned __int8 *)&unk_140146EAE;
-    v24 = *((_WORD *)a1 + 2);
-    v25 = *((_DWORD *)a1 + 15);
-    v26 = *((_DWORD *)a1 + 14);
-    v27 = *((_DWORD *)a1 + 13);
-    v21 = *((_DWORD *)a1 + 10);
-    v19 = &v21;
-    v10 = &v20;
-    v20 = 8;
+    v6 = (unsigned __int8 *)&unk_140146EAE;
+    v21 = *((_WORD *)a1 + 2);
+    v22 = *((_DWORD *)a1 + 15);
+    v23 = *((_DWORD *)a1 + 14);
+    v24 = *((_DWORD *)a1 + 13);
+    v18 = *((_DWORD *)a1 + 10);
+    v16 = &v18;
+    v7 = &v17;
+    v17 = 8;
     goto LABEL_12;
   }
   if ( (unsigned int)dword_14016A5F0 <= 4 || (qword_14016A600 & 0x10) == 0 )
   {
     goto LABEL_4;
   }
-  v8 = qword_14016A608;
+  v5 = qword_14016A608;
   if ( (qword_14016A608 & 0x10) == qword_14016A608 && tlgKeywordOn((__int64)&dword_14016A5F0, 16LL) )
   {
-    v9 = (unsigned __int8 *)&unk_140146FB9;
-    v24 = *((_WORD *)a1 + 2);
-    v25 = *((_DWORD *)a1 + 15);
-    v26 = *((_DWORD *)a1 + 14);
-    v27 = *((_DWORD *)a1 + 13);
-    v20 = *((_DWORD *)a1 + 10);
-    v19 = &v20;
-    v10 = &v21;
-    v21 = 8;
+    v6 = (unsigned __int8 *)&unk_140146FB9;
+    v21 = *((_WORD *)a1 + 2);
+    v22 = *((_DWORD *)a1 + 15);
+    v23 = *((_DWORD *)a1 + 14);
+    v24 = *((_DWORD *)a1 + 13);
+    v17 = *((_DWORD *)a1 + 10);
+    v16 = &v17;
+    v7 = &v18;
+    v18 = 8;
 LABEL_12:
-    v23 = a1;
-    v28 = v7;
+    v20 = a1;
+    v25 = v4;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperBinary>(
-      v5,
-      v9,
+      v2,
       v6,
-      v8,
-      (__int64)v10,
-      (__int64)v19,
-      (__int64)&v28,
-      (__int64)&v27,
-      (__int64)&v26,
+      v3,
+      v5,
+      (__int64)v7,
+      (__int64)v16,
       (__int64)&v25,
-      (__int64 *)&v23);
+      (__int64)&v24,
+      (__int64)&v23,
+      (__int64)&v22,
+      (__int64 *)&v20);
 LABEL_4:
-    v8 = qword_14016A608;
+    v5 = qword_14016A608;
   }
 LABEL_5:
   if ( (unsigned int)dword_14016A5F0 > 4 && (qword_14016A600 & 0x400000000010LL) != 0 )
   {
-    v11 = v8 & 0x400000000010LL;
-    if ( (v8 & 0x400000000010LL) == v8 )
+    v8 = v5 & 0x400000000010LL;
+    if ( (v5 & 0x400000000010LL) == v5 )
     {
-      v12 = *((_DWORD *)a1 + 12);
-      switch ( v12 )
+      v9 = *((_DWORD *)a1 + 12);
+      switch ( v9 )
       {
         case 'X':
-          if ( v11 == v8 )
+          if ( v8 == v5 )
           {
-            v13 = (unsigned __int8 *)&unk_140146F08;
+            v10 = (unsigned __int8 *)&unk_140146F08;
             goto LABEL_26;
           }
           break;
         case 'D':
-          v14 = (*((_DWORD *)a1 + 13) & 0x40000000) != 0;
-          v15 = *((_DWORD *)a1 + 13) >> 31;
-          if ( *((int *)a1 + 13) < 0 != v14 && v11 == v8 )
+          v11 = (*((_DWORD *)a1 + 13) & 0x40000000) != 0;
+          v12 = *((_DWORD *)a1 + 13) >> 31;
+          if ( *((int *)a1 + 13) < 0 != v11 && v8 == v5 )
           {
-            v26 = v14;
-            v27 = (unsigned __int8)v15;
-            v28 = *((_DWORD *)a1 + 15);
-            v21 = *((_DWORD *)a1 + 14);
-            LOBYTE(v25) = *((_BYTE *)a1 + 52);
-            v23 = (struct _DXGK_DIAG_HEADER *)*((_QWORD *)a1 + 8);
-            v20 = *((_DWORD *)a1 + 10);
-            LODWORD(v22) = 8;
+            v23 = v11;
+            v24 = (unsigned __int8)v12;
+            v25 = *((_DWORD *)a1 + 15);
+            v18 = *((_DWORD *)a1 + 14);
+            LOBYTE(v22) = *((_BYTE *)a1 + 52);
+            v20 = (struct _DXGK_DIAG_HEADER *)*((_QWORD *)a1 + 8);
+            v17 = *((_DWORD *)a1 + 10);
+            LODWORD(v19) = 8;
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-              v15,
+              v12,
               byte_140146CCE,
-              v11,
               v8,
-              (__int64)&v22,
+              v5,
+              (__int64)&v19,
+              (__int64)&v17,
               (__int64)&v20,
-              (__int64)&v23,
+              (__int64)&v22,
+              (__int64)&v18,
               (__int64)&v25,
-              (__int64)&v21,
-              (__int64)&v28,
-              (__int64)&v27,
-              (__int64)&v26);
+              (__int64)&v24,
+              (__int64)&v23);
           }
           break;
         case '`':
           if ( tlgKeywordOn((__int64)&dword_14016A5F0, 0x400000000010LL) )
           {
-            v13 = (unsigned __int8 *)&unk_140146DC0;
+            v10 = (unsigned __int8 *)&unk_140146DC0;
             goto LABEL_26;
           }
           break;
         case 'b':
           if ( *((int *)a1 + 14) < 0 && tlgKeywordOn((__int64)&dword_14016A5F0, 0x400000000010LL) )
           {
-            v26 = *((_DWORD *)a1 + 13);
-            v22 = *((_QWORD *)a1 + 8);
-            v27 = *((_DWORD *)a1 + 10);
-            v25 = v18;
-            v28 = 8;
+            v23 = *((_DWORD *)a1 + 13);
+            v19 = *((_QWORD *)a1 + 8);
+            v24 = *((_DWORD *)a1 + 10);
+            v22 = v15;
+            v25 = 8;
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-              v16,
+              v13,
               byte_140146E30,
-              v17,
-              v18,
-              (__int64)&v28,
-              (__int64)&v27,
-              (__int64)&v22,
-              (__int64)&v26,
-              (__int64)&v25);
+              v14,
+              v15,
+              (__int64)&v25,
+              (__int64)&v24,
+              (__int64)&v19,
+              (__int64)&v23,
+              (__int64)&v22);
           }
           break;
         default:
-          if ( v12 == 104 && tlgKeywordOn((__int64)&dword_14016A5F0, 0x400000000010LL) )
+          if ( v9 == 104 && tlgKeywordOn((__int64)&dword_14016A5F0, 0x400000000010LL) )
           {
-            v13 = (unsigned __int8 *)&unk_140146D5F;
+            v10 = (unsigned __int8 *)&unk_140146D5F;
 LABEL_26:
-            v25 = *((_DWORD *)a1 + 15);
-            v26 = *((_DWORD *)a1 + 14);
-            v27 = *((_DWORD *)a1 + 13);
-            v22 = *((_QWORD *)a1 + 8);
-            v28 = *((_DWORD *)a1 + 10);
-            v21 = 8;
+            v22 = *((_DWORD *)a1 + 15);
+            v23 = *((_DWORD *)a1 + 14);
+            v24 = *((_DWORD *)a1 + 13);
+            v19 = *((_QWORD *)a1 + 8);
+            v25 = *((_DWORD *)a1 + 10);
+            v18 = 8;
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-              v5,
-              v13,
-              v11,
+              v2,
+              v10,
               v8,
-              (__int64)&v21,
-              (__int64)&v28,
-              (__int64)&v22,
-              (__int64)&v27,
-              (__int64)&v26,
-              (__int64)&v25);
+              v5,
+              (__int64)&v18,
+              (__int64)&v25,
+              (__int64)&v19,
+              (__int64)&v24,
+              (__int64)&v23,
+              (__int64)&v22);
           }
           break;
       }

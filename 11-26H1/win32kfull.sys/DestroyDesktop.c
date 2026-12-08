@@ -19,29 +19,21 @@ __int64 __fastcall DestroyDesktop(struct tagDESKTOP *a1)
   __int64 v2; // rdi
   __int64 v4; // rdx
   __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // rax
-  void *v8; // rbx
-  __int64 v9; // r9
-  __int64 v10; // r8
-  _QWORD *v11; // rbx
-  void *v12; // rcx
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
+  __int64 v6; // rax
+  void *v7; // rbx
+  _QWORD *v8; // rbx
+  void *v9; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   struct tagDESKTOP **i; // rcx
-  struct tagDESKTOP *v18; // rax
-  __int64 v19; // rdx
-  __int64 v20; // rdi
-  int v21; // edx
-  __int64 v22; // r8
-  char v23; // di
-  char v24; // bp
+  struct tagDESKTOP *v13; // rax
+  __int64 v14; // rdi
+  __int64 v15; // rdx
+  char v16; // di
+  char v17; // bp
   const unsigned __int16 *DesktopName; // rbx
-  int v26; // edx
-  int v27; // ecx
-  __int64 v28; // r8
+  __int64 v19; // rdx
+  __int64 v20; // rcx
   __int64 UserSessionState; // rax
 
   v2 = *((_QWORD *)a1 + 5);
@@ -51,42 +43,42 @@ __int64 __fastcall DestroyDesktop(struct tagDESKTOP *a1)
   }
   if ( (unsigned int)Feature_Dwm_FreeDesktopOnDestroy__private_IsEnabledDeviceUsageNoInline() )
   {
-    v7 = *((_QWORD *)a1 + 1);
-    if ( v7 )
+    v6 = *((_QWORD *)a1 + 1);
+    if ( v6 )
     {
-      v5 = *(unsigned int *)(*(_QWORD *)v7 + 64LL);
+      v5 = *(unsigned int *)(*(_QWORD *)v6 + 64LL);
       if ( (v5 & 1) != 0 )
       {
-        v8 = (void *)ReferenceDwmApiPort(v5, v4);
-        if ( v8 )
+        v7 = (void *)ReferenceDwmApiPort(v5, v4);
+        if ( v7 )
         {
-          zzzDecomposeDesktop(a1, 0, v6, v9);
-          DwmNotifyChildrenAddRemove(a1, 0, v10);
-          DwmAsyncDesktopFree(v8, ***((_QWORD ***)a1 + 1));
+          zzzDecomposeDesktop(a1, 0);
+          DwmNotifyChildrenAddRemove(a1, 0);
+          DwmAsyncDesktopFree(v7, ***((_QWORD ***)a1 + 1));
         }
       }
     }
   }
-  v11 = (_QWORD *)*((_QWORD *)a1 + 675);
-  if ( v11 )
+  v8 = (_QWORD *)*((_QWORD *)a1 + 675);
+  if ( v8 )
   {
-    v12 = (void *)v11[1];
-    if ( v12 )
+    v9 = (void *)v8[1];
+    if ( v9 )
     {
-      Win32FreePool(v12);
-      v11[1] = 0LL;
+      Win32FreePool(v9);
+      v8[1] = 0LL;
     }
-    Win32FreePool(v11);
+    Win32FreePool(v8);
     *((_QWORD *)a1 + 675) = 0LL;
   }
-  if ( a1 == *(struct tagDESKTOP **)(W32GetUserSessionState(v5, v4, v6) + 17952) )
+  if ( a1 == *(struct tagDESKTOP **)(W32GetUserSessionState(v5, v4) + 17952) )
   {
-    UnpackAffectedThreadList(v14, v13, v15, v16);
+    UnpackAffectedThreadList(v11, v10);
   }
-  for ( i = (struct tagDESKTOP **)(v2 + 16); ; i = (struct tagDESKTOP **)((char *)v18 + 32) )
+  for ( i = (struct tagDESKTOP **)(v2 + 16); ; i = (struct tagDESKTOP **)((char *)v13 + 32) )
   {
-    v18 = *i;
-    if ( !*i || v18 == a1 )
+    v13 = *i;
+    if ( !*i || v13 == a1 )
     {
       break;
     }
@@ -94,25 +86,25 @@ __int64 __fastcall DestroyDesktop(struct tagDESKTOP *a1)
   if ( *i )
   {
     LockObjectAssignment((__int64)i, *((_QWORD *)a1 + 4));
-    DeferrableUnlockObjectAssignment<tagDESKTOP>((_QWORD *)a1 + 4, v19);
+    DeferrableUnlockObjectAssignment<tagDESKTOP>((_QWORD **)a1 + 4);
   }
-  v20 = *(_QWORD *)(v2 + 24);
-  LockObjectAssignment((__int64)a1 + 32, *(_QWORD *)(v20 + 48));
-  LockObjectAssignment(v20 + 48, (__int64)a1);
-  PostThreadMessage(*(struct tagTHREADINFO **)(v20 + 16), 0x31Cu, 2uLL, 0LL);
+  v14 = *(_QWORD *)(v2 + 24);
+  LockObjectAssignment((__int64)a1 + 32, *(_QWORD *)(v14 + 48));
+  LockObjectAssignment(v14 + 48, (__int64)a1);
+  PostThreadMessage(*(struct tagTHREADINFO **)(v14 + 16), 0x31Cu, 2uLL, 0LL);
   *((_DWORD *)a1 + 12) |= 8u;
-  v23 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v16 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 0x80u) != 0
      && WPP_GLOBAL_Control->Level >= 4u;
-  v24 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v23 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v16 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    DesktopName = GetDesktopName(a1, v21, v22);
-    UserSessionState = W32GetUserSessionState(v27, v26, v28);
+    DesktopName = GetDesktopName(a1, v15);
+    UserSessionState = W32GetUserSessionState(v20, v19);
     WPP_RECORDER_AND_TRACE_SF_qS(
       WPP_GLOBAL_Control->Logger,
-      v23,
-      v24,
+      v16,
+      v17,
       *(void **)(UserSessionState + 70528),
       4u,
       8u,

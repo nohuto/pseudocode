@@ -19,11 +19,10 @@ __int64 __fastcall MmInitializeHandBuiltProcess(unsigned __int64 a1)
   __int64 v3; // rbp
   __int64 *SharedVm; // r14
   __int64 result; // rax
-  __int64 v6; // rcx
   int CurrentProcessorColor; // eax
   _QWORD *PoolMm; // rax
-  __int64 v9; // rdi
-  _QWORD *v10; // rdx
+  __int64 v8; // rdi
+  _QWORD *v9; // rdx
 
   Process = KeGetCurrentThread()->ApcState.Process;
   *(_QWORD *)(a1 + 40) = Process->DirectoryTableBase;
@@ -39,22 +38,22 @@ __int64 __fastcall MmInitializeHandBuiltProcess(unsigned __int64 a1)
   result = MiAllocateProcessShadow(a1, 0);
   if ( (int)result >= 0 )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v6);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(72LL, 1664LL, 844130637LL, CurrentProcessorColor | 0x80000000);
-    v9 = (__int64)PoolMm;
+    v8 = (__int64)PoolMm;
     if ( PoolMm )
     {
       *SharedVm = (__int64)(PoolMm + 40);
       ExInitializeAutoExpandPushLock(PoolMm + 164, 1);
       *(_QWORD *)(a1 + 1368) = 0LL;
       *(_QWORD *)(a1 + 872) = *(_QWORD *)&Process[1].PrimaryGroup;
-      MiCopyWorkingSetFields(v3, (__int64)&Process[2].ReadyListHead.Blink, v9);
-      v10 = *(_QWORD **)(a1 + 1040);
-      v10[104] = 0LL;
-      v10[107] = 0LL;
-      v10[108] = 0LL;
-      v10[106] = v10 + 105;
-      v10[105] = v10 + 105;
+      MiCopyWorkingSetFields(v3, (__int64)&Process[2].ReadyListHead.Blink, v8);
+      v9 = *(_QWORD **)(a1 + 1040);
+      v9[104] = 0LL;
+      v9[107] = 0LL;
+      v9[108] = 0LL;
+      v9[106] = v9 + 105;
+      v9[105] = v9 + 105;
       *(_QWORD *)(a1 + 648) = Process[1].Padding[0];
       *(_DWORD *)(a1 + 1956) = 1;
       MiInsertNewProcess(a1);

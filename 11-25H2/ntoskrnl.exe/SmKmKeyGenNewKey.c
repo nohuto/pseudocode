@@ -73,7 +73,7 @@ __int64 __fastcall SmKmKeyGenNewKey(ULONG_PTR BugCheckParameter2, _WORD *Src, UL
 LABEL_9:
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v15 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v15 = KeAbPreAcquire(BugCheckParameter2, 0LL);
     v16 = v15;
     if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
     {

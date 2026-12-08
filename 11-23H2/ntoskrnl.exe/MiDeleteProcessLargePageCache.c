@@ -13,7 +13,7 @@
 void __fastcall MiDeleteProcessLargePageCache(__int64 a1)
 {
   _QWORD *v1; // rbx
-  unsigned __int64 v2; // rbp
+  __int64 v2; // rbp
   KIRQL v3; // al
   _QWORD *v4; // rdx
   unsigned __int64 v5; // rdi

@@ -22,35 +22,34 @@
 __int64 __fastcall COperationStatusTile::_UpdateStatusElements(COperationStatusTile *this, char a2)
 {
   int *v4; // rbx
-  __int64 v5; // r8
-  char v6; // dl
+  char v5; // dl
   int refreshed; // edi
-  int v8; // ebx
-  char v9; // bp
-  struct IShellItem *v11; // [rsp+20h] [rbp-28h] BYREF
+  int v7; // ebx
+  char v8; // bp
+  struct IShellItem *v10; // [rsp+20h] [rbp-28h] BYREF
 
   v4 = (int *)((char *)this + 192);
   CUIDisplayStateMachine::SetOnTimerEvent((COperationStatusTile *)((char *)this + 216));
   *v4 = 5;
   CUICommandStateMachine::_EvaluateEvent(v4, 0);
-  v6 = a2 && COperationStatusTile::_CheckIfTileShouldUpdate(this);
-  refreshed = COperationStatusTileCache::RefreshCache((COperationStatusTile *)((char *)this + 424), v6, v5);
+  v5 = a2 && COperationStatusTile::_CheckIfTileShouldUpdate(this);
+  refreshed = COperationStatusTileCache::RefreshCache((COperationStatusTile *)((char *)this + 424), v5);
   if ( refreshed >= 0 )
   {
-    v8 = *((_DWORD *)this + 126);
+    v7 = *((_DWORD *)this + 126);
     refreshed = COperationStatusTile::_UpdateHeaderFromCacheIfNeeded(this);
-    v9 = 0;
-    if ( (v8 & 2) != 0 )
+    v8 = 0;
+    if ( (v7 & 2) != 0 )
     {
-      v11 = 0LL;
-      refreshed = COperationStatusTileCache::GetCurrentItem((COperationStatusTile *)((char *)this + 424), &v11);
+      v10 = 0LL;
+      refreshed = COperationStatusTileCache::GetCurrentItem((COperationStatusTile *)((char *)this + 424), &v10);
       if ( refreshed >= 0 )
       {
-        COperationStatusTile::_UpdateCurrentItem(this, v11);
-        v9 = 1;
+        COperationStatusTile::_UpdateCurrentItem(this, v10);
+        v8 = 1;
       }
-      ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v11);
-      if ( v9 )
+      ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v10);
+      if ( v8 )
       {
         (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 45) + 40LL))(*((_QWORD *)this + 45));
       }

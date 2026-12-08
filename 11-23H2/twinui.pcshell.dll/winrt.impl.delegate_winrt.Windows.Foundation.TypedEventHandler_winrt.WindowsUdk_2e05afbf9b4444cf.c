@@ -13,27 +13,24 @@ __int64 __fastcall winrt::impl::delegate<winrt::Windows::Foundation::TypedEventH
         __int64 a3)
 {
   __int64 v3; // rcx
-  __int64 v4; // rdx
   __int64 result; // rax
-  int v6; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v7; // [rsp+40h] [rbp+18h] BYREF
+  int v5; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v6; // [rsp+40h] [rbp+18h] BYREF
 
-  v7 = a3;
+  v6 = a3;
   try
   {
     v3 = *(_QWORD *)(*(_QWORD *)(a1 + 8) + 136LL);
     if ( v3 )
     {
-      LOBYTE(v4) = (*(int (__fastcall **)(__int64))(*(_QWORD *)v3 + 32LL))(v3) >= 0;
-      winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-        &v7,
-        v4);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 32LL))(v3);
+      winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(&v6);
     }
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v6);
+    return (unsigned int)*winrt::to_hresult(&v5);
   }
   return result;
 }

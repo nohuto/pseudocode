@@ -28,45 +28,40 @@ __int64 __fastcall ModalWindowExperienceManager::OnPositionChanged(
   __int64 v5; // rbx
   ModalExperienceDialog *v6; // rdi
   _RTL_CRITICAL_SECTION *v7; // rsi
-  __int64 v8; // r8
-  _QWORD **v9; // rax
-  __int64 v10; // r8
-  _QWORD *v11; // rax
-  __int64 v12; // rax
-  __int64 v13; // r15
-  __int64 v14; // r14
-  __int64 v15; // r8
-  __int64 v17; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v18[4]; // [rsp+28h] [rbp-20h] BYREF
+  _QWORD **v8; // rax
+  _QWORD *v9; // rax
+  __int64 v10; // r15
+  __int64 v11; // r14
+  __int64 v12; // r8
+  __int64 v14; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v15[4]; // [rsp+28h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+40h]
-  __int64 v20; // [rsp+90h] [rbp+48h] BYREF
-  __int64 v21; // [rsp+98h] [rbp+50h] BYREF
-  __int64 v22; // [rsp+A0h] [rbp+58h] BYREF
-  _RTL_CRITICAL_SECTION *v23; // [rsp+A8h] [rbp+60h] BYREF
+  __int64 v17; // [rsp+90h] [rbp+48h] BYREF
+  __int64 v18; // [rsp+98h] [rbp+50h] BYREF
+  __int64 v19; // [rsp+A0h] [rbp+58h] BYREF
+  _RTL_CRITICAL_SECTION *v20; // [rsp+A8h] [rbp+60h] BYREF
 
-  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v18);
+  std::shared_ptr<ViewInfoAuto>::shared_ptr<ViewInfoAuto>(v15);
   v4 = 0;
   v5 = 0LL;
-  v21 = 0LL;
+  v18 = 0LL;
   v6 = 0LL;
-  v22 = 0LL;
+  v19 = 0LL;
   v7 = this + 5;
   EnterCriticalSection(this + 5);
-  v23 = this + 5;
-  v9 = (_QWORD **)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+  v20 = this + 5;
+  v8 = (_QWORD **)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
                     (__int64)&this[6].LockCount,
-                    &v17,
-                    v8);
+                    &v14);
   std::find_if_std::_List_iterator_std::_List_val_std::_List_simple_types_std::pair___int64_const__std::shared_ptr_ViewInfoAuto___________lambda_864298cd80e95d490f2720c0bb5c0bdd___(
-    &v20,
+    &v17,
     *(_QWORD **)this[6].OwningThread,
-    *v9,
+    *v8,
     (__int64)a2);
-  v11 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
-                    (__int64)&this[6].LockCount,
-                    &v17,
-                    v10);
-  if ( v20 == *v11 )
+  v9 = (_QWORD *)std::_Hash<std::_Umap_traits<unsigned long,EventRegistrationToken,std::_Uhash_compare<unsigned long,std::hash<unsigned long>,std::equal_to<unsigned long>>,std::allocator<std::pair<unsigned long const,EventRegistrationToken>>,0>>::end(
+                   (__int64)&this[6].LockCount,
+                   &v14);
+  if ( v17 == *v9 )
   {
     v4 = -2147023728;
     wil::details::in1diag3::Return_Hr(
@@ -79,30 +74,30 @@ __int64 __fastcall ModalWindowExperienceManager::OnPositionChanged(
       1170LL,
       (__int64)"shell\\twinui\\modalexperiencemanager\\lib\\modalwindowexperiencemanager.cpp",
       (const char *)0x80070490LL);
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v23);
-    Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease(&v22);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v20);
+    Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease(&v19);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
   }
   else
   {
-    v12 = std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v20);
-    std::shared_ptr<ViewInfoAuto>::operator=(v18, v12 + 8);
-    v13 = v18[0];
-    v14 = *(_QWORD *)(v18[0] + 8);
-    if ( v14 )
+    std::_List_iterator<std::_List_val<std::_List_simple_types<ViewSizeConstraintsPair>>>::operator->(&v17);
+    std::shared_ptr<ViewInfoAuto>::operator=(v15);
+    v10 = v15[0];
+    v11 = *(_QWORD *)(v15[0] + 8);
+    if ( v11 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v14 + 8LL))(*(_QWORD *)(v18[0] + 8));
-      v5 = v14;
-      v21 = v14;
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v11 + 8LL))(*(_QWORD *)(v15[0] + 8));
+      v5 = v11;
+      v18 = v11;
     }
-    if ( *(_QWORD *)(v13 + 56) )
+    if ( *(_QWORD *)(v10 + 56) )
     {
-      v20 = *(_QWORD *)(v13 + 56);
-      Microsoft::WRL::ComPtr<CActionExecutionBroker>::InternalAddRef(&v20);
-      v20 = 0LL;
-      v6 = (ModalExperienceDialog *)v15;
-      v22 = v15;
-      Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease(&v20);
+      v17 = *(_QWORD *)(v10 + 56);
+      Microsoft::WRL::ComPtr<CActionExecutionBroker>::InternalAddRef(&v17);
+      v17 = 0LL;
+      v6 = (ModalExperienceDialog *)v12;
+      v19 = v12;
+      Microsoft::WRL::ComPtr<ModalExperienceDialog>::InternalRelease(&v17);
     }
     if ( v7 )
     {
@@ -125,6 +120,6 @@ __int64 __fastcall ModalWindowExperienceManager::OnPositionChanged(
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
     }
   }
-  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v18);
+  std::_Ptr_base<Concurrency::details::_ExceptionHolder>::_Decref((__int64)v15);
   return v4;
 }

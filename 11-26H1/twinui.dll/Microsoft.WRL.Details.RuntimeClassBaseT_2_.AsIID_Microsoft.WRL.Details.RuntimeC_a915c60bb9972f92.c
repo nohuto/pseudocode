@@ -25,7 +25,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
   _DWORD *v12; // r10
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     if ( InlineIsEqualGUID(v3, &GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352) )
     {
@@ -34,8 +34,8 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     }
     else
     {
-      if ( InlineIsEqualGUID(v6, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa, v7, v8 + 40)
-        || InlineIsEqualGUID(v10, &GUID_23710692_92e0_4a33_a781_a81596a4cd7d, v7, v11 + 8) )
+      if ( InlineIsEqualGUID(v6, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa)
+        || InlineIsEqualGUID(v10, &GUID_23710692_92e0_4a33_a781_a81596a4cd7d) )
       {
         *v7 = v11;
         CanCastTo = 0;

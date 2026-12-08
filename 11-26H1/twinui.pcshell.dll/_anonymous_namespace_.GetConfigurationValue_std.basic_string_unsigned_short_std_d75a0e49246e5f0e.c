@@ -36,68 +36,60 @@ _QWORD *__fastcall anonymous_namespace_::GetConfigurationValue_std::basic_string
   const char *v11; // r9
   const WCHAR *v12; // rdx
   const char *v13; // r9
-  __int64 **v14; // r8
+  __int64 v14; // rax
   __int64 v15; // rax
-  __int64 **v16; // r8
-  __int64 v17; // rax
-  const WCHAR *v18; // rdx
-  char v20; // [rsp+20h] [rbp-238h]
-  char v21; // [rsp+20h] [rbp-238h]
-  const unsigned __int16 *v22; // [rsp+28h] [rbp-230h] BYREF
-  _QWORD *v23; // [rsp+30h] [rbp-228h]
-  _OWORD v24[2]; // [rsp+38h] [rbp-220h] BYREF
-  char v25; // [rsp+58h] [rbp-200h]
-  _BYTE v26[40]; // [rsp+68h] [rbp-1F0h] BYREF
-  __int64 **v27; // [rsp+90h] [rbp-1C8h]
-  __int128 v28; // [rsp+98h] [rbp-1C0h] BYREF
-  unsigned __int64 v29; // [rsp+B0h] [rbp-1A8h]
-  char v30; // [rsp+B8h] [rbp-1A0h]
-  __int64 *v31[3]; // [rsp+C0h] [rbp-198h] BYREF
-  unsigned __int64 v32; // [rsp+D8h] [rbp-180h]
-  volatile signed __int32 *v33[42]; // [rsp+E0h] [rbp-178h] BYREF
+  const WCHAR *v16; // rdx
+  char v18; // [rsp+20h] [rbp-238h]
+  char v19; // [rsp+20h] [rbp-238h]
+  const unsigned __int16 *v20; // [rsp+28h] [rbp-230h] BYREF
+  _QWORD *v21; // [rsp+30h] [rbp-228h]
+  _OWORD v22[2]; // [rsp+38h] [rbp-220h] BYREF
+  char v23; // [rsp+58h] [rbp-200h]
+  _BYTE v24[40]; // [rsp+68h] [rbp-1F0h] BYREF
+  __int64 **v25; // [rsp+90h] [rbp-1C8h]
+  __int128 v26; // [rsp+98h] [rbp-1C0h] BYREF
+  unsigned __int64 v27; // [rsp+B0h] [rbp-1A8h]
+  char v28; // [rsp+B8h] [rbp-1A0h]
+  __int64 *v29[4]; // [rsp+C0h] [rbp-198h] BYREF
+  volatile signed __int32 *v30[42]; // [rsp+E0h] [rbp-178h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+258h] [rbp+0h]
 
   v6 = a3;
   v7 = a1;
-  v23 = a1;
-  v22 = a2;
-  v27 = a3;
+  v21 = a1;
+  v20 = a2;
+  v25 = a3;
   if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_57721926>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_57721926>::GetImpl'::`2'::impl) )
   {
     GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::Start<unsigned short const * &>(
-      (GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity *)v33,
-      &v22);
-    v25 = 0;
-    v21 = 1;
-    std::wstring::wstring((__int64)v31, (__int64)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GamingConfiguration");
+      (GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity *)v30,
+      &v20);
+    v23 = 0;
+    v19 = 1;
+    std::wstring::wstring((__int64)v29, (__int64)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GamingConfiguration");
     if ( a4 )
     {
-      v14 = v31;
-      if ( v32 > 7 )
-      {
-        v14 = (__int64 **)v31[0];
-      }
       try
       {
-        v15 = wil::reg::try_get_value<std::wstring>((__int64)v26, HKEY_CURRENT_USER, (__int64)v14, (__int64)v22, 1);
-        if ( *(_BYTE *)(v15 + 32) )
+        v14 = wil::reg::try_get_value<std::wstring>((__int64)v24, HKEY_CURRENT_USER);
+        if ( *(_BYTE *)(v14 + 32) )
         {
-          if ( v25 )
+          if ( v23 )
           {
-            std::wstring::operator=(v24, v15);
+            std::wstring::operator=(v22, v14);
           }
           else
           {
-            std::wstring::wstring((__int64)v24, v15);
-            v25 = 1;
+            std::wstring::wstring((__int64)v22, v14);
+            v23 = 1;
           }
         }
-        else if ( v25 )
+        else if ( v23 )
         {
-          std::wstring::_Tidy_deallocate((__int64)v24);
-          v25 = 0;
+          std::wstring::_Tidy_deallocate((__int64)v22);
+          v23 = 0;
         }
-        std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v26);
+        std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v24);
       }
       catch ( ... )
       {
@@ -106,39 +98,34 @@ _QWORD *__fastcall anonymous_namespace_::GetConfigurationValue_std::basic_string
           (void *)0xB8,
           (__int64)"pcshell\\twinui\\gamingposture\\lib\\gamingpostureconfiguration.cpp",
           v13);
-        v7 = v23;
-        v6 = v27;
+        v7 = v21;
+        v6 = v25;
       }
     }
     try
     {
-      if ( !v25 && !a5 )
+      if ( !v23 && !a5 )
       {
-        v21 = 0;
-        v16 = v31;
-        if ( v32 > 7 )
+        v19 = 0;
+        v15 = wil::reg::try_get_value<std::wstring>((__int64)v24, HKEY_LOCAL_MACHINE);
+        if ( *(_BYTE *)(v15 + 32) )
         {
-          v16 = (__int64 **)v31[0];
-        }
-        v17 = wil::reg::try_get_value<std::wstring>((__int64)v26, HKEY_LOCAL_MACHINE, (__int64)v16, (__int64)v22);
-        if ( *(_BYTE *)(v17 + 32) )
-        {
-          if ( v25 )
+          if ( v23 )
           {
-            std::wstring::operator=(v24, v17);
+            std::wstring::operator=(v22, v15);
           }
           else
           {
-            std::wstring::wstring((__int64)v24, v17);
-            v25 = 1;
+            std::wstring::wstring((__int64)v22, v15);
+            v23 = 1;
           }
         }
-        else if ( v25 )
+        else if ( v23 )
         {
-          std::wstring::_Tidy_deallocate((__int64)v24);
-          v25 = 0;
+          std::wstring::_Tidy_deallocate((__int64)v22);
+          v23 = 0;
         }
-        std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v26);
+        std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v24);
       }
     }
     catch ( ... )
@@ -148,60 +135,56 @@ _QWORD *__fastcall anonymous_namespace_::GetConfigurationValue_std::basic_string
         (void *)0xC4,
         (__int64)"pcshell\\twinui\\gamingposture\\lib\\gamingpostureconfiguration.cpp",
         v13);
-      v7 = v23;
-      v6 = v27;
+      v7 = v21;
+      v6 = v25;
     }
-    std::optional<std::wstring>::value_or<std::wstring &>((__int64)v24, &v28, v6);
-    v18 = (const WCHAR *)&v28;
-    if ( v29 > 7 )
+    std::optional<std::wstring>::value_or<std::wstring &>((__int64)v22, &v26, v6);
+    v16 = (const WCHAR *)&v26;
+    if ( v27 > 7 )
     {
-      v18 = (const WCHAR *)v28;
+      v16 = (const WCHAR *)v26;
     }
     GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::Stop<unsigned short const *>(
-      (__int64)v33,
-      v18,
-      v21);
-    std::wstring::wstring(v7, (__int64 **)&v28);
-    std::wstring::_Tidy_deallocate((__int64)&v28);
-    std::wstring::_Tidy_deallocate((__int64)v31);
-    std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v24);
+      (__int64)v30,
+      v16,
+      v19);
+    std::wstring::wstring(v7, (__int64 **)&v26);
+    std::wstring::_Tidy_deallocate((__int64)&v26);
+    std::wstring::_Tidy_deallocate((__int64)v29);
+    std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v22);
   }
   else
   {
     GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::Start<unsigned short const * &>(
-      (GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity *)v33,
-      &v22);
-    v30 = 0;
+      (GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity *)v30,
+      &v20);
+    v28 = 0;
+    v18 = 1;
     if ( !a4 )
     {
-      goto LABEL_53;
+      goto LABEL_50;
     }
     try
     {
-      v8 = wil::reg::try_get_value<std::wstring>(
-             (__int64)v24,
-             HKEY_CURRENT_USER,
-             (__int64)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GamingConfiguration",
-             (__int64)v22,
-             1);
+      v8 = wil::reg::try_get_value<std::wstring>((__int64)v22, HKEY_CURRENT_USER);
       if ( *(_BYTE *)(v8 + 32) )
       {
-        if ( v30 )
+        if ( v28 )
         {
-          std::wstring::operator=(&v28, v8);
+          std::wstring::operator=(&v26, v8);
         }
         else
         {
-          std::wstring::wstring((__int64)&v28, v8);
-          v30 = 1;
+          std::wstring::wstring((__int64)&v26, v8);
+          v28 = 1;
         }
       }
-      else if ( v30 )
+      else if ( v28 )
       {
-        std::wstring::_Tidy_deallocate((__int64)&v28);
-        v30 = 0;
+        std::wstring::_Tidy_deallocate((__int64)&v26);
+        v28 = 0;
       }
-      std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v24);
+      std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v22);
     }
     catch ( ... )
     {
@@ -210,38 +193,34 @@ _QWORD *__fastcall anonymous_namespace_::GetConfigurationValue_std::basic_string
         (void *)0xE2,
         (__int64)"pcshell\\twinui\\gamingposture\\lib\\gamingpostureconfiguration.cpp",
         v9);
-      v7 = v23;
-      v6 = v27;
+      v7 = v21;
+      v6 = v25;
     }
-    if ( !v30 )
+    if ( !v28 )
     {
-LABEL_53:
+LABEL_50:
       try
       {
-        v20 = 0;
-        v10 = wil::reg::try_get_value<std::wstring>(
-                (__int64)v24,
-                HKEY_LOCAL_MACHINE,
-                (__int64)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GamingConfiguration",
-                (__int64)v22);
+        v18 = 0;
+        v10 = wil::reg::try_get_value<std::wstring>((__int64)v22, HKEY_LOCAL_MACHINE);
         if ( *(_BYTE *)(v10 + 32) )
         {
-          if ( v30 )
+          if ( v28 )
           {
-            std::wstring::operator=(&v28, v10);
+            std::wstring::operator=(&v26, v10);
           }
           else
           {
-            std::wstring::wstring((__int64)&v28, v10);
-            v30 = 1;
+            std::wstring::wstring((__int64)&v26, v10);
+            v28 = 1;
           }
         }
-        else if ( v30 )
+        else if ( v28 )
         {
-          std::wstring::_Tidy_deallocate((__int64)&v28);
-          v30 = 0;
+          std::wstring::_Tidy_deallocate((__int64)&v26);
+          v28 = 0;
         }
-        std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v24);
+        std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)v22);
       }
       catch ( ... )
       {
@@ -250,25 +229,25 @@ LABEL_53:
           (void *)0xED,
           (__int64)"pcshell\\twinui\\gamingposture\\lib\\gamingpostureconfiguration.cpp",
           v11);
-        v7 = v23;
-        v6 = v27;
+        v7 = v21;
+        v6 = v25;
       }
     }
-    std::optional<std::wstring>::value_or<std::wstring &>((__int64)&v28, v31, v6);
-    v12 = (const WCHAR *)v31;
-    if ( v32 > 7 )
+    std::optional<std::wstring>::value_or<std::wstring &>((__int64)&v26, v29, v6);
+    v12 = (const WCHAR *)v29;
+    if ( v29[3] > (__int64 *)7 )
     {
-      v12 = (const WCHAR *)v31[0];
+      v12 = (const WCHAR *)v29[0];
     }
     GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::Stop<unsigned short const *>(
-      (__int64)v33,
+      (__int64)v30,
       v12,
-      v20);
-    std::wstring::wstring(v7, v31);
-    std::wstring::_Tidy_deallocate((__int64)v31);
-    std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)&v28);
+      v18);
+    std::wstring::wstring(v7, v29);
+    std::wstring::_Tidy_deallocate((__int64)v29);
+    std::_Optional_destruct_base<std::wstring,0>::~_Optional_destruct_base<std::wstring,0>((__int64)&v26);
   }
-  GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::~GetConfigurationValueActivity(v33);
+  GamingPostureCoreTelemetryProvider::GetConfigurationValueActivity::~GetConfigurationValueActivity(v30);
   std::wstring::_Tidy_deallocate((__int64)v6);
   return v7;
 }

@@ -8,68 +8,64 @@
  *     <none>
  */
 
-__int64 __fastcall UnregisterDeviceClassNotifications(int a1, int a2, __int64 a3)
+__int64 __fastcall UnregisterDeviceClassNotifications(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
-  __int64 v7; // rax
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
-  __int64 v11; // rdi
-  void *v12; // rbx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // rax
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rdi
+  void *v9; // rbx
+  __int64 v10; // rax
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   __int64 v13; // rax
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
+  PVOID **v14; // rdi
+  PVOID *v15; // rbx
+  PVOID *v16; // rax
   __int64 v17; // rax
-  PVOID **v18; // rdi
-  PVOID *v19; // rbx
-  PVOID *v20; // rax
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rax
   __int64 v21; // rax
-  int v22; // edx
-  int v23; // ecx
-  __int64 v24; // r8
-  __int64 v25; // rax
-  __int64 v26; // rax
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(UserSessionState + 71296));
-  v7 = W32GetUserSessionState(v5, v4, v6);
-  v11 = v7;
-  v12 = *(void **)(v7 + 71248);
-  if ( v12 )
+  v5 = W32GetUserSessionState(v4, v3);
+  v8 = v5;
+  v9 = *(void **)(v5 + 71248);
+  if ( v9 )
   {
-    *(_QWORD *)(v7 + 71248) = 0LL;
-    v13 = W32GetUserSessionState(v9, v8, v10);
-    ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v13 + 71296));
-    IoUnregisterPlugPlayNotification(v12);
-    v17 = W32GetUserSessionState(v15, v14, v16);
-    ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(v17 + 71296));
+    *(_QWORD *)(v5 + 71248) = 0LL;
+    v10 = W32GetUserSessionState(v7, v6);
+    ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v10 + 71296));
+    IoUnregisterPlugPlayNotification(v9);
+    v13 = W32GetUserSessionState(v12, v11);
+    ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(v13 + 71296));
   }
-  v18 = (PVOID **)(v11 + 71256);
+  v14 = (PVOID **)(v8 + 71256);
   while ( 1 )
   {
-    v19 = *v18;
-    if ( (*v18)[1] != v18 || (v20 = (PVOID *)*v19, *((PVOID **)*v19 + 1) != v19) )
+    v15 = *v14;
+    if ( (*v14)[1] != v14 || (v16 = (PVOID *)*v15, *((PVOID **)*v15 + 1) != v15) )
     {
       __fastfail(3u);
     }
-    *v18 = v20;
-    v20[1] = v18;
-    if ( !v19 || v19 == (PVOID *)v18 )
+    *v14 = v16;
+    v16[1] = v14;
+    if ( !v15 || v15 == (PVOID *)v14 )
     {
       break;
     }
-    v21 = W32GetUserSessionState(v9, v8, v10);
-    ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v21 + 71296));
-    IoUnregisterPlugPlayNotification(v19[3]);
-    Win32FreePool(v19);
-    v25 = W32GetUserSessionState(v23, v22, v24);
-    ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(v25 + 71296));
+    v17 = W32GetUserSessionState(v7, v6);
+    ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v17 + 71296));
+    IoUnregisterPlugPlayNotification(v15[3]);
+    Win32FreePool(v15);
+    v20 = W32GetUserSessionState(v19, v18);
+    ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(v20 + 71296));
   }
-  v26 = W32GetUserSessionState(v9, v8, v10);
-  return ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v26 + 71296));
+  v21 = W32GetUserSessionState(v7, v6);
+  return ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v21 + 71296));
 }

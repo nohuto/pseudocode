@@ -14,30 +14,27 @@
  *     PsGetIoPriorityThread
  */
 
-_QWORD *__fastcall PspNotifyProcessEffectiveIoLimitChanged(__int64 a1, unsigned int a2, char a3)
+_QWORD *__fastcall PspNotifyProcessEffectiveIoLimitChanged(__int64 a1, __int64 a2, char a3)
 {
   signed __int64 *v3; // rbp
   struct _KTHREAD *CurrentThread; // r12
-  __int64 v8; // rdx
-  _DWORD *v9; // r8
   unsigned __int8 CurrentIrql; // si
-  _QWORD **v11; // rdi
+  _QWORD **v8; // rdi
   _QWORD *i; // rbx
-  __int64 v13; // r9
   int IoPriorityThread; // eax
-  int v15; // r9d
-  __int64 v16; // r10
+  int v11; // r9d
+  __int64 v12; // r10
   _QWORD *j; // rbx
-  __int64 v19; // r9
-  unsigned int v20; // eax
-  volatile signed __int64 *v21; // r10
-  unsigned int v22; // r9d
+  unsigned int v15; // eax
+  volatile signed __int64 *v16; // r10
+  unsigned int v17; // r9d
   _DWORD *SchedulerAssist; // r9
-  int v24; // eax
-  unsigned __int8 v25; // cl
+  __int64 v19; // rax
+  unsigned __int8 v20; // cl
   struct _KPRCB *CurrentPrcb; // r9
-  int v27; // eax
-  bool v28; // zf
+  _DWORD *v22; // r8
+  int v23; // eax
+  bool v24; // zf
 
   v3 = (signed __int64 *)(a1 + 2144);
   CurrentThread = KeGetCurrentThread();
@@ -48,44 +45,36 @@ _QWORD *__fastcall PspNotifyProcessEffectiveIoLimitChanged(__int64 a1, unsigned 
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
   {
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
-    v24 = 4;
+    LODWORD(v19) = 4;
     if ( CurrentIrql != 2 )
     {
-      v8 = -1LL << (CurrentIrql + 1);
-      v24 = v8 & 4;
+      v19 = (-1LL << (CurrentIrql + 1)) & 4;
     }
-    v9 = (_DWORD *)((unsigned int)v24 | SchedulerAssist[5]);
-    SchedulerAssist[5] = (_DWORD)v9;
+    SchedulerAssist[5] |= v19;
   }
-  v11 = (_QWORD **)(a1 + 1504);
-  for ( i = *v11; i != v11; i = (_QWORD *)*i )
+  v8 = (_QWORD **)(a1 + 1504);
+  for ( i = *v8; i != v8; i = (_QWORD *)*i )
   {
     if ( (*((unsigned __int8 *)i - 544) | *((unsigned __int8 *)i - 466)) != 0x3F )
     {
-      v13 = (*((_DWORD *)i + 10) >> 9) & 7;
-      if ( a2 < (unsigned int)v13 )
+      IoPriorityThread = PsGetIoPriorityThread((__int64)(i - 167));
+      if ( v11 != IoPriorityThread )
       {
-        v13 = a2;
-      }
-      IoPriorityThread = PsGetIoPriorityThread((__int64)(i - 167), v8, v9, v13);
-      if ( v15 != IoPriorityThread )
-      {
-        KeAbProcessBaseIoPriorityChange(v16, v15, IoPriorityThread);
+        KeAbProcessBaseIoPriorityChange(v12, v11, IoPriorityThread);
       }
     }
   }
   if ( (_DWORD)KiIrqlFlags )
   {
-    v25 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v25 <= 0xFu && CurrentIrql <= 0xFu && v25 >= 2u )
+    v20 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v20 <= 0xFu && CurrentIrql <= 0xFu && v20 >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v9 = CurrentPrcb->SchedulerAssist;
-      v27 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-      v28 = (v27 & v9[5]) == 0;
-      v8 = (unsigned int)v27 & v9[5];
-      v9[5] = v8;
-      if ( v28 )
+      v22 = CurrentPrcb->SchedulerAssist;
+      v23 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+      v24 = (v23 & v22[5]) == 0;
+      v22[5] &= v23;
+      if ( v24 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }
@@ -94,17 +83,12 @@ _QWORD *__fastcall PspNotifyProcessEffectiveIoLimitChanged(__int64 a1, unsigned 
   __writecr8(CurrentIrql);
   if ( a3 )
   {
-    for ( j = *v11; j != v11; j = (_QWORD *)*j )
+    for ( j = *v8; j != v8; j = (_QWORD *)*j )
     {
-      v19 = (*((_DWORD *)j + 10) >> 9) & 7;
-      if ( a2 < (unsigned int)v19 )
+      v15 = PsGetIoPriorityThread((__int64)(j - 167));
+      if ( v17 < v15 )
       {
-        v19 = a2;
-      }
-      v20 = PsGetIoPriorityThread((__int64)(j - 167), v8, v9, v19);
-      if ( v22 < v20 )
-      {
-        IoBoostThreadIoPriority(v21, v20, 0);
+        IoBoostThreadIoPriority(v16, v15, 0);
       }
     }
   }

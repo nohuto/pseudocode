@@ -22,15 +22,15 @@ __int64 __fastcall CExtensionList::CreateInstance(
         const unsigned __int16 *a1,
         const unsigned __int16 *a2,
         struct _GUID *a3,
-        char **a4)
+        void **a4)
 {
   volatile int *v8; // rdx
   __int64 v9; // r8
-  char *Ptr; // rbx
+  void *Ptr; // rbx
   int CanCastTo; // edi
   _DWORD *v12; // rcx
   _DWORD *v13; // rcx
-  char *v14; // r8
+  void *v14; // r8
   _EVENT_DATA_DESCRIPTOR v16; // [rsp+30h] [rbp-48h] BYREF
 
   if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
@@ -44,7 +44,7 @@ __int64 __fastcall CExtensionList::CreateInstance(
   }
   *a4 = 0LL;
   Microsoft::WRL::Details::Make<CExtensionList,>((__int64 *)&v16);
-  Ptr = (char *)v16.Ptr;
+  Ptr = (void *)v16.Ptr;
   if ( !v16.Ptr )
   {
     CanCastTo = -2147024882;
@@ -62,10 +62,10 @@ __int64 __fastcall CExtensionList::CreateInstance(
       }
       else
       {
-        if ( !InlineIsEqualGUID(v13, &GUID_582cf6d4_faf0_48a9_9bce_56211d58880a, Ptr + 8) )
+        if ( !InlineIsEqualGUID(v13, &GUID_582cf6d4_faf0_48a9_9bce_56211d58880a) )
         {
           CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectArray>::CanCastTo(
-                        (__int64)(v14 + 8),
+                        (__int64)v14 + 8,
                         a3,
                         a4);
           if ( CanCastTo < 0 )
@@ -78,11 +78,11 @@ __int64 __fastcall CExtensionList::CreateInstance(
       }
       CanCastTo = 0;
 LABEL_13:
-      (*(void (__fastcall **)(char *))(*(_QWORD *)*a4 + 8LL))(*a4);
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a4 + 8LL))(*a4);
       goto LABEL_15;
     }
     *a4 = Ptr;
-    (*(void (__fastcall **)(char *))(*(_QWORD *)Ptr + 8LL))(Ptr);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)Ptr + 8LL))(Ptr);
     CanCastTo = 0;
   }
 LABEL_15:

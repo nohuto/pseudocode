@@ -28,12 +28,12 @@ __int64 __fastcall MiQueryLoadedPatches(
   void *v9; // rdx
   AutoBoost *v10; // rbx
   __int64 UserSidHotPatchContext; // rax
-  unsigned __int64 v12; // rcx
-  __int128 *v13; // rax
+  __int128 *v12; // rax
   unsigned __int64 i; // rbx
-  __int64 v15; // rsi
-  unsigned __int64 v16; // rdx
-  unsigned int v17; // ebx
+  __int64 v14; // rsi
+  unsigned __int64 v15; // rdx
+  unsigned int v16; // ebx
+  unsigned __int64 v17; // rcx
   _QWORD *v18; // rax
   unsigned __int64 v19; // rax
   int v20; // r12d
@@ -75,74 +75,73 @@ __int64 __fastcall MiQueryLoadedPatches(
   if ( SourceSid )
   {
     UserSidHotPatchContext = MiFindUserSidHotPatchContext(SourceSid);
-    v12 = UserSidHotPatchContext + 24;
-    v13 = (__int128 *)((UserSidHotPatchContext + 24) & -(__int64)(UserSidHotPatchContext != 0));
-    if ( !v13 )
+    v12 = (__int128 *)((UserSidHotPatchContext + 24) & -(__int64)(UserSidHotPatchContext != 0));
+    if ( !v12 )
     {
       i = 0LL;
 LABEL_10:
-      v15 = 0LL;
-      v16 = 96LL;
+      v14 = 0LL;
+      v15 = 96LL;
       goto LABEL_11;
     }
   }
   else
   {
-    v13 = &xmmword_140E36900;
+    v12 = &xmmword_140E36900;
   }
-  for ( i = 0LL; ; i = (unsigned __int64)v13 )
+  for ( i = 0LL; ; i = (unsigned __int64)v12 )
   {
-    v13 = *(__int128 **)v13;
-    if ( !v13 )
+    v12 = *(__int128 **)v12;
+    if ( !v12 )
     {
       break;
     }
   }
-  v12 = i;
+  v17 = i;
   if ( !i )
   {
     goto LABEL_10;
   }
-  v16 = 96LL;
-  LODWORD(v15) = 0;
+  v15 = 96LL;
+  LODWORD(v14) = 0;
   do
   {
-    v15 = (unsigned int)(v15 + 1);
-    v16 += *(unsigned __int16 *)(v12 + 40) + 24LL;
-    v18 = *(_QWORD **)(v12 + 8);
+    v14 = (unsigned int)(v14 + 1);
+    v15 += *(unsigned __int16 *)(v17 + 40) + 24LL;
+    v18 = *(_QWORD **)(v17 + 8);
     if ( v18 )
     {
-      v12 = *(_QWORD *)(v12 + 8);
+      v17 = *(_QWORD *)(v17 + 8);
       if ( *v18 )
       {
         do
         {
-          v12 = *(_QWORD *)v12;
+          v17 = *(_QWORD *)v17;
         }
-        while ( *(_QWORD *)v12 );
+        while ( *(_QWORD *)v17 );
       }
     }
     else
     {
       do
       {
-        v19 = v12;
-        v12 = *(_QWORD *)(v12 + 16) & 0xFFFFFFFFFFFFFFFCuLL;
+        v19 = v17;
+        v17 = *(_QWORD *)(v17 + 16) & 0xFFFFFFFFFFFFFFFCuLL;
       }
-      while ( v12 && *(_QWORD *)v12 != v19 );
+      while ( v17 && *(_QWORD *)v17 != v19 );
     }
   }
-  while ( v12 );
+  while ( v17 );
 LABEL_11:
-  if ( a5 >= v16 )
+  if ( a5 >= v15 )
   {
-    v20 = v16;
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v12);
+    v20 = v15;
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = (__m128i *)ExAllocatePoolMm(256LL, v22, 1900571981LL, CurrentProcessorColor | 0x80000000);
     v24 = PoolMm;
     if ( !PoolMm )
     {
-      v17 = -1073741670;
+      v16 = -1073741670;
       goto LABEL_45;
     }
     PoolMm->m128i_i32[0] = 2;
@@ -150,12 +149,12 @@ LABEL_11:
     {
       RtlCopySid(0x44u, (char *)PoolMm->m128i_i64 + 4, SourceSid);
     }
-    if ( (_DWORD)v15 )
+    if ( (_DWORD)v14 )
     {
-      v25 = (unsigned int)v15;
+      v25 = (unsigned int)v14;
       v26 = (UNICODE_STRING *)&v24[6];
       v24[5].m128i_i64[0] = (__int64)v24[6].m128i_i64;
-      v27 = (__m128i *)&v24[v15 + 6];
+      v27 = (__m128i *)&v24[v14 + 6];
       v28 = (char *)v24 - (char *)a4;
       v24[5].m128i_i64[1] = (__int64)v27;
       v29 = (wchar_t *)&v24[6] + 12 * v25;
@@ -206,15 +205,15 @@ LABEL_11:
   }
   else
   {
-    if ( v16 > 0xFFFFFFFF )
+    if ( v15 > 0xFFFFFFFF )
     {
-      v17 = -1073741675;
+      v16 = -1073741675;
       goto LABEL_45;
     }
     *v7 = 0LL;
-    *a3 = v16;
+    *a3 = v15;
   }
-  v17 = 0;
+  v16 = 0;
 LABEL_45:
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E36918, 0LL, 17LL) != 17 )
   {
@@ -226,5 +225,5 @@ LABEL_45:
   {
     KiCheckForKernelApcDelivery();
   }
-  return v17;
+  return v16;
 }

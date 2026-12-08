@@ -13,6 +13,6 @@ void __fastcall winrt::impl::root_implements<winrt::Windows::Internal::Shell::Sn
         __int64 a1)
 {
   winrt::impl::root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::composable,winrt::composing,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>::subtract_final_reference(a1);
-  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 32);
+  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 8));
 }

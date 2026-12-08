@@ -11,7 +11,6 @@ __int64 __fastcall shell::TaskScheduler::CSimpleRunnableTaskParam__lambda_4aee4e
 {
   lambda_4aee4e3c3b6852573b2bc11bacb01f77_::operator()(
     (__int64 *)(a1 + 72),
-    (*(_QWORD *)(a1 + 424) + 8LL) & ((unsigned __int128)-(__int128)*(unsigned __int64 *)(a1 + 424) >> 64),
-    *(_QWORD *)(a1 + 424) + 8LL);
+    (*(_QWORD *)(a1 + 424) + 8LL) & ((unsigned __int128)-(__int128)*(unsigned __int64 *)(a1 + 424) >> 64));
   return 0LL;
 }

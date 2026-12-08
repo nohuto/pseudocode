@@ -16,14 +16,14 @@
 __int64 __fastcall MiMapArbitraryPage(_QWORD *a1, _QWORD *a2, char a3, int a4, int a5)
 {
   __int64 v5; // rsi
-  __int64 *v7; // r14
+  unsigned __int64 *v7; // r14
   unsigned __int64 v11; // rbp
   int v12; // eax
   unsigned int v13; // edi
   unsigned __int8 v14; // al
   int ProtectionPfnCompatible; // eax
   unsigned __int64 ValidPte; // rax
-  __int64 v17; // rbx
+  unsigned __int64 v17; // rbx
   int v18; // r15d
   unsigned __int8 v20; // al
   struct _KPRCB *v21; // r10
@@ -36,7 +36,7 @@ __int64 __fastcall MiMapArbitraryPage(_QWORD *a1, _QWORD *a2, char a3, int a4, i
   int v28; // eax
 
   v5 = a2[8];
-  v7 = (__int64 *)a2[9];
+  v7 = (unsigned __int64 *)a2[9];
   v11 = (unsigned __int8)MiLockPageInline(v5);
   v12 = MiCombineCandidate(a1, a3, (_OWORD *)v5);
   v13 = 0;
@@ -70,7 +70,7 @@ LABEL_8:
         *v7 = v17;
         if ( v18 )
         {
-          MiWritePteShadow((__int64)v7, v17);
+          MiWritePteShadow((__int64)v7);
         }
         _InterlockedAnd64((volatile signed __int64 *)(v5 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         if ( (_DWORD)KiIrqlFlags )

@@ -189,7 +189,7 @@ LABEL_43:
       }
       RtlStringCbCopyA(pszDest, 0x20uLL, v27);
 LABEL_51:
-      TcglibStopTransaction(v13, (volatile __int32 *)v42, (unsigned int)started);
+      TcglibStopTransaction(v13, (volatile __int32 *)v42, started);
       if ( started >= 0 )
       {
         TcglibCloseSession((volatile __int32 *)v13, (__int64)v42);

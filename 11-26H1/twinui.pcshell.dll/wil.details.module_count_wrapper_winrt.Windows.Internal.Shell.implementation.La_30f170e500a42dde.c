@@ -9,17 +9,10 @@
 
 _QWORD *__fastcall wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::LaunchRemoteDesktopUriHandler>::`vector deleting destructor'(
         _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+        char a2)
 {
-  char v3; // bl
-
-  v3 = a2;
-  wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::LaunchRemoteDesktopUriHandler>::~module_count_wrapper<winrt::Windows::Internal::Shell::implementation::LaunchRemoteDesktopUriHandler>(
-    a1,
-    a2,
-    a3);
-  if ( (v3 & 1) != 0 )
+  wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::LaunchRemoteDesktopUriHandler>::~module_count_wrapper<winrt::Windows::Internal::Shell::implementation::LaunchRemoteDesktopUriHandler>(a1);
+  if ( (a2 & 1) != 0 )
   {
     operator delete(a1, (const struct std::nothrow_t *)0x20);
   }

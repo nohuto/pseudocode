@@ -13,58 +13,57 @@
 
 NTSTATUS RtlEmptyAtomTable(PVOID AtomTableHandle, BOOLEAN IncludePinnedAtoms)
 {
-  __int64 v4; // r8
-  unsigned int v6; // ebp
+  unsigned int v5; // ebp
   __int64 *i; // r15
-  __int64 *v8; // rsi
-  __int64 v9; // rdx
-  _QWORD **v10; // r14
-  _QWORD *v11; // rcx
-  _QWORD *v12; // rax
-  __int64 v13; // rbx
+  __int64 *v7; // rsi
+  __int64 v8; // rdx
+  _QWORD **v9; // r14
+  _QWORD *v10; // rcx
+  _QWORD *v11; // rax
+  __int64 v12; // rbx
 
   if ( !RtlpLockAtomTable((__int64)AtomTableHandle) )
   {
     return STATUS_INVALID_PARAMETER;
   }
-  v6 = 0;
-  for ( i = (__int64 *)((char *)AtomTableHandle + 32); v6 < *((_DWORD *)AtomTableHandle + 7); ++v6 )
+  v5 = 0;
+  for ( i = (__int64 *)((char *)AtomTableHandle + 32); v5 < *((_DWORD *)AtomTableHandle + 7); ++v5 )
   {
-    v8 = i++;
+    v7 = i++;
     while ( 1 )
     {
-      v13 = *v8;
-      if ( !*v8 )
+      v12 = *v7;
+      if ( !*v7 )
       {
         break;
       }
-      if ( IncludePinnedAtoms || (*(_BYTE *)(v13 + 38) & 1) == 0 )
+      if ( IncludePinnedAtoms || (*(_BYTE *)(v12 + 38) & 1) == 0 )
       {
-        v9 = *v8;
-        *v8 = *(_QWORD *)v13;
-        *(_QWORD *)v13 = 0LL;
-        RtlpFreeHandleForAtom((__int64)AtomTableHandle, v9, v4);
-        v10 = (_QWORD **)(v13 + 16);
+        v8 = *v7;
+        *v7 = *(_QWORD *)v12;
+        *(_QWORD *)v12 = 0LL;
+        RtlpFreeHandleForAtom((__int64)AtomTableHandle, v8);
+        v9 = (_QWORD **)(v12 + 16);
         while ( 1 )
         {
-          v11 = *v10;
-          if ( *v10 == v10 )
+          v10 = *v9;
+          if ( *v9 == v9 )
           {
             break;
           }
-          if ( (_QWORD **)v11[1] != v10 || (v12 = (_QWORD *)*v11, *(_QWORD **)(*v11 + 8LL) != v11) )
+          if ( (_QWORD **)v10[1] != v9 || (v11 = (_QWORD *)*v10, *(_QWORD **)(*v10 + 8LL) != v10) )
           {
             __fastfail(3u);
           }
-          *v10 = v12;
-          v12[1] = v10;
-          RtlpFreeAtom((__int64)v11);
+          *v9 = v11;
+          v11[1] = v9;
+          RtlpFreeAtom((__int64)v10);
         }
-        RtlpFreeAtom(v13);
+        RtlpFreeAtom(v12);
       }
       else
       {
-        v8 = (__int64 *)*v8;
+        v7 = (__int64 *)*v7;
       }
     }
   }

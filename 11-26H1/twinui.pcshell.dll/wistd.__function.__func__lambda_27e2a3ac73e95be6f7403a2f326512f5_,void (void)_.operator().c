@@ -13,31 +13,23 @@
 void __fastcall wistd::__function::__func<_lambda_27e2a3ac73e95be6f7403a2f326512f5_,void (void)>::operator()(
         __int64 a1)
 {
-  __int64 v1; // rdx
-  __int64 v2; // r8
-  struct IUnknown v3; // [rsp+30h] [rbp+8h] BYREF
-  SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting *v4; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v1; // [rsp+30h] [rbp+8h] BYREF
+  SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting *v2; // [rsp+38h] [rbp+10h] BYREF
 
-  winrt::weak_ref<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::get((__int64 *)(a1 + 8), &v3);
-  if ( v3.lpVtbl )
+  winrt::weak_ref<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::get((__int64 *)(a1 + 8), &v1);
+  if ( v1.lpVtbl )
   {
     winrt::impl::as<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,0>(
-      (__int64 *)&v4,
-      (volatile signed __int64 *)v3.lpVtbl);
-    SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting::UpdateOrganizationSetting(v4);
-    if ( v4 )
+      (__int64 *)&v2,
+      (volatile signed __int64 *)v1.lpVtbl);
+    SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting::UpdateOrganizationSetting(v2);
+    if ( v2 )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        (_QWORD **)&v4,
-        v1,
-        v2);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref((_QWORD **)&v2);
     }
   }
-  if ( v3.lpVtbl )
+  if ( v1.lpVtbl )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v3,
-      v1,
-      v2);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v1);
   }
 }

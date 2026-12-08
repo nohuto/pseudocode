@@ -13,49 +13,40 @@
 char __fastcall IopLiveDumpTraceMarkRequiredDumpDataDuration(__int64 a1, __int64 a2)
 {
   int v3; // eax
-  _DWORD *v4; // rcx
-  bool v5; // zf
-  __int64 *v6; // rcx
-  __int64 v8; // [rsp+30h] [rbp-19h] BYREF
-  __int64 v9; // [rsp+38h] [rbp-11h] BYREF
-  _QWORD v10[2]; // [rsp+40h] [rbp-9h] BYREF
-  _BYTE v11[32]; // [rsp+50h] [rbp+7h] BYREF
-  __int64 *v12; // [rsp+70h] [rbp+27h]
-  __int64 v13; // [rsp+78h] [rbp+2Fh]
-  __int64 *v14; // [rsp+80h] [rbp+37h]
-  __int64 v15; // [rsp+88h] [rbp+3Fh]
-  __int64 v16; // [rsp+B8h] [rbp+6Fh] BYREF
+  __int64 v4; // rcx
+  __int64 v6; // [rsp+30h] [rbp-19h] BYREF
+  _QWORD v7[3]; // [rsp+38h] [rbp-11h] BYREF
+  _BYTE v8[32]; // [rsp+50h] [rbp+7h] BYREF
+  __int64 *v9; // [rsp+70h] [rbp+27h]
+  __int64 v10; // [rsp+78h] [rbp+2Fh]
+  _QWORD *v11; // [rsp+80h] [rbp+37h]
+  __int64 v12; // [rsp+88h] [rbp+3Fh]
+  __int64 v13; // [rsp+B8h] [rbp+6Fh] BYREF
 
-  v16 = a2;
+  v13 = a2;
   LOBYTE(v3) = IopLiveDumpIsTracingEnabled();
   if ( (_BYTE)v3 )
   {
-    if ( !v4[106] )
+    if ( !*(_DWORD *)(v4 + 424) )
     {
-      v3 = v4[80];
+      v3 = *(_DWORD *)(v4 + 320);
       if ( (v3 & 1) != 0 )
       {
-        v10[1] = 8LL;
-        v10[0] = &v16;
-        v5 = (v4[20] & 1) == 0;
-        v6 = LIVEDUMP_EVENT_SIZING_WORKFLOW_SYSTEM_QUIESCED_MARK_REQUIRED_DUMP_DATA;
-        if ( v5 )
-        {
-          v6 = LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_SYSTEM_QUIESCED_MARK_REQUIRED_DUMP_DATA;
-        }
-        LOBYTE(v3) = IopLiveDumpTrace((__int64)v6, 1LL, (__int64)v10);
+        v7[2] = 8LL;
+        v7[1] = &v13;
+        LOBYTE(v3) = IopLiveDumpTrace();
         if ( (unsigned int)dword_140E06D80 > 5 )
         {
           LOBYTE(v3) = tlgKeywordOn((__int64)&dword_140E06D80, 0x400000000000LL);
           if ( (_BYTE)v3 )
           {
-            v8 = 0x1000000LL;
-            v12 = &v8;
-            v9 = v16;
-            v13 = 8LL;
-            v14 = &v9;
-            v15 = 8LL;
-            LOBYTE(v3) = tlgWriteTransfer_EtwWriteTransfer(&dword_140E06D80, byte_140048B4D, a1 + 968, a1 + 952, 4, v11);
+            v6 = 0x1000000LL;
+            v9 = &v6;
+            v7[0] = v13;
+            v10 = 8LL;
+            v11 = v7;
+            v12 = 8LL;
+            LOBYTE(v3) = tlgWriteTransfer_EtwWriteTransfer(&dword_140E06D80, byte_140048B4D, a1 + 968, a1 + 952, 4, v8);
           }
         }
       }

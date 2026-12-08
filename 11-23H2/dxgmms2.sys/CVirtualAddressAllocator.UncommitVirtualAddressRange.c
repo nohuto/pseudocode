@@ -30,7 +30,7 @@ __int64 __fastcall CVirtualAddressAllocator::UncommitVirtualAddressRange(
   __int64 v9; // rdi
   struct DXGPROCESS_RENDER_ADAPTER_INFO *RenderAdapterInfo; // rax
   int v11; // eax
-  __int64 v12; // rbp
+  unsigned int v12; // ebp
   __int64 v13; // rcx
   __int64 v14; // r8
   __int64 result; // rax
@@ -76,16 +76,8 @@ __int64 __fastcall CVirtualAddressAllocator::UncommitVirtualAddressRange(
       if ( v11 < 0 )
       {
         WdLogSingleEntry1(1LL, v11);
-        DxgkLogInternalTriageEvent(
-          v13,
-          0x40000LL,
-          v14,
-          (__int64)L"SysMmUnmapLogicalAddressRange failed: 0x%I64x",
-          v12,
-          0LL,
-          0LL,
-          0LL);
-        return (unsigned int)v12;
+        DxgkLogInternalTriageEvent(v13, 0x40000LL, v14);
+        return v12;
       }
       *((_DWORD *)a2 + 16) &= ~0x800u;
     }
@@ -132,15 +124,7 @@ __int64 __fastcall CVirtualAddressAllocator::UncommitVirtualAddressRange(
     if ( v16 < 0 && *v17 && !a3 )
     {
       WdLogSingleEntry1(1LL, 3849LL);
-      DxgkLogInternalTriageEvent(
-        v23,
-        0x40000LL,
-        v24,
-        (__int64)L"UncommitVirtualAddressRange failed when it was not expected",
-        3849LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v23, 0x40000LL, v24);
     }
     if ( a4 )
     {

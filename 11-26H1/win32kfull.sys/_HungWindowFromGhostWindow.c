@@ -10,55 +10,53 @@
  *     HMValidateHandleNoSecure
  */
 
-struct tagWND *__fastcall _HungWindowFromGhostWindow(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+struct tagWND *__fastcall _HungWindowFromGhostWindow(const struct tagWND *a1)
 {
-  __int64 v5; // rcx
-  __int64 v6; // rbx
-  __int64 v7; // rdx
-  __int64 v9; // rcx
+  __int64 v2; // rcx
+  __int64 v3; // rbx
+  __int64 v4; // rdx
+  __int64 v6; // rcx
   __int64 GhostProp; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rax
-  __int64 v15; // rax
-  __int64 v16; // rcx
+  __int64 v8; // rdx
+  __int64 v9; // rax
+  __int64 v10; // rax
+  __int64 v11; // rcx
 
-  v5 = *((_QWORD *)a1 + 5);
-  v6 = 0LL;
-  v7 = *(unsigned __int16 *)(v5 + 42);
-  if ( (*(_WORD *)(v5 + 42) & 0x2FFF) == 0x2AA
-    && *(char *)(v5 + 19) >= 0
-    && *(char *)(v5 + 20) >= 0
-    && (v7 & 0x8000u) == 0LL )
+  v2 = *((_QWORD *)a1 + 5);
+  v3 = 0LL;
+  v4 = *(unsigned __int16 *)(v2 + 42);
+  if ( (*(_WORD *)(v2 + 42) & 0x2FFF) == 0x2AA
+    && *(char *)(v2 + 19) >= 0
+    && *(char *)(v2 + 20) >= 0
+    && (v4 & 0x8000u) == 0LL )
   {
-    v9 = *((_QWORD *)a1 + 2);
-    if ( !v9 || (_InterlockedCompareExchange((volatile signed __int32 *)(v9 + 520), 0, 0) & 1) == 0 )
+    v6 = *((_QWORD *)a1 + 2);
+    if ( !v6 || (_InterlockedCompareExchange((volatile signed __int32 *)(v6 + 520), 0, 0) & 1) == 0 )
     {
-      GhostProp = GetGhostProp(a1, v7, a3, a4);
-      if ( GhostProp || (GhostProp = GetFrostProp(a1, v11, v12, v13)) != 0 )
+      GhostProp = GetGhostProp(a1, v4);
+      if ( GhostProp || (GhostProp = GetFrostProp(a1, v8)) != 0 )
       {
-        v14 = HMValidateHandleNoSecure(GhostProp, 1);
-        v6 = v14;
-        if ( v14 )
+        v9 = HMValidateHandleNoSecure(GhostProp, 1);
+        v3 = v9;
+        if ( v9 )
         {
-          v15 = *(_QWORD *)(v14 + 40);
-          if ( *(char *)(v15 + 19) < 0 )
+          v10 = *(_QWORD *)(v9 + 40);
+          if ( *(char *)(v10 + 19) < 0 )
           {
             return 0LL;
           }
-          if ( *(char *)(v15 + 20) < 0 )
+          if ( *(char *)(v10 + 20) < 0 )
           {
             return 0LL;
           }
-          if ( *(__int16 *)(v15 + 42) < 0 )
+          if ( *(__int16 *)(v10 + 42) < 0 )
           {
             return 0LL;
           }
-          v16 = *(_QWORD *)(v6 + 16);
-          if ( v16 )
+          v11 = *(_QWORD *)(v3 + 16);
+          if ( v11 )
           {
-            if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v16 + 520), 0, 0) & 1) != 0 )
+            if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v11 + 520), 0, 0) & 1) != 0 )
             {
               return 0LL;
             }
@@ -67,5 +65,5 @@ struct tagWND *__fastcall _HungWindowFromGhostWindow(const struct tagWND *a1, __
       }
     }
   }
-  return (struct tagWND *)v6;
+  return (struct tagWND *)v3;
 }

@@ -62,7 +62,7 @@ char __fastcall ReadIndexBuffer(
   __int64 v29; // rdx
   _DWORD *v30; // rcx
   __int64 (__fastcall *v31)(int *, LONGLONG *, __int64); // rax
-  __int64 (__fastcall *v32)(__int64, __int64, __int64); // r9
+  __int64 (__fastcall *v32)(__int64, __int64); // r9
   __int64 v33; // rbx
   _DWORD *v34; // r8
   __int64 v35; // rax
@@ -86,7 +86,7 @@ char __fastcall ReadIndexBuffer(
   _QWORD *v53; // rax
   __int64 v54; // rax
   __int64 v55; // rdx
-  __int64 (__fastcall *v56)(int *, LONGLONG *, __int64, __int64 (__fastcall *)(__int64, __int64, __int64)); // rax
+  __int64 (__fastcall *v56)(int *, LONGLONG *, __int64, __int64 (__fastcall *)(__int64, __int64)); // rax
   __int64 v57; // r9
   __int64 v58; // rax
   __int64 v59; // rdx
@@ -102,7 +102,7 @@ char __fastcall ReadIndexBuffer(
   __int64 v69; // rax
   void *v70; // rax
   __int64 v71; // r8
-  __int64 (__fastcall *v72)(__int64, __int64, __int64); // rax
+  __int64 (__fastcall *v72)(__int64, __int64); // rax
   int v73; // eax
   __int64 v74; // rdx
   __int64 v75; // r9
@@ -407,11 +407,11 @@ LABEL_38:
       {
         if ( (char *)v31 == (char *)NtOfsCollateUlongs )
         {
-          v68 = NtOfsCollateUlongs((unsigned int *)v83, (unsigned int *)&v85, v29);
+          v68 = NtOfsCollateUlongs((unsigned int *)v83, (unsigned int *)&v85);
         }
         else if ( (char *)v31 == (char *)NtOfsCollateSecurityHash )
         {
-          v68 = NtOfsCollateSecurityHash((__int64)v83, (__int64)&v85, v29);
+          v68 = NtOfsCollateSecurityHash((__int64)v83, (__int64)&v85);
         }
         else
         {
@@ -497,7 +497,7 @@ LABEL_42:
         v83[0] = *(unsigned __int16 *)(v33 + 10);
         v86 = v24 + 16;
         LODWORD(v85) = *(unsigned __int16 *)(v24 + 10);
-        v56 = *(__int64 (__fastcall **)(int *, LONGLONG *, __int64, __int64 (__fastcall *)(__int64, __int64, __int64)))(a2 + 680);
+        v56 = *(__int64 (__fastcall **)(int *, LONGLONG *, __int64, __int64 (__fastcall *)(__int64, __int64)))(a2 + 680);
         if ( (char *)v56 == (char *)NtOfsCollateUlong )
         {
           if ( *v34 < *(_DWORD *)(v24 + 16) )
@@ -509,11 +509,11 @@ LABEL_42:
         {
           if ( (char *)v56 == (char *)NtOfsCollateSecurityHash )
           {
-            v67 = NtOfsCollateSecurityHash((__int64)v83, (__int64)&v85, v55);
+            v67 = NtOfsCollateSecurityHash((__int64)v83, (__int64)&v85);
           }
           else if ( (char *)v56 == (char *)NtOfsCollateUlongs )
           {
-            v67 = NtOfsCollateUlongs((unsigned int *)v83, (unsigned int *)&v85, v55);
+            v67 = NtOfsCollateUlongs((unsigned int *)v83, (unsigned int *)&v85);
           }
           else
           {
@@ -614,14 +614,14 @@ LABEL_124:
         v83[0] = *(unsigned __int16 *)(v24 + 10);
         v86 = v57 + 16;
         LODWORD(v85) = *(unsigned __int16 *)(v57 + 10);
-        v72 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(a2 + 680);
+        v72 = *(__int64 (__fastcall **)(__int64, __int64))(a2 + 680);
         if ( v72 == NtOfsCollateUlong )
         {
-          v73 = NtOfsCollateUlong((__int64)v83, (__int64)&v85, v71);
+          v73 = NtOfsCollateUlong((__int64)v83, (__int64)&v85);
         }
         else
         {
-          v73 = v72((__int64)v83, (__int64)&v85, v71);
+          v73 = ((__int64 (__fastcall *)(int *, LONGLONG *, __int64))v72)(v83, &v85, v71);
         }
         if ( v73 == 1 )
         {

@@ -23,22 +23,21 @@ __int64 __fastcall xxxInternalActivateKeyboardLayout(__int64 a1, __int64 a2, uns
   struct tagTHREADINFO *v8; // rbx
   __int64 *v9; // r14
   __int64 v10; // r15
-  __int64 i; // rsi
+  __int64 v11; // rsi
   __int64 v12; // rdx
-  int v13; // eax
-  bool v14; // zf
-  int v15; // ecx
+  bool v13; // zf
+  int v14; // ecx
+  __int64 i; // rsi
   __int64 v16; // rax
   __int64 v17; // rdx
   __int64 v18; // rdx
-  __int64 v20; // [rsp+20h] [rbp-88h]
-  __int64 v21; // [rsp+30h] [rbp-78h]
-  __int64 *v22; // [rsp+50h] [rbp-58h] BYREF
-  __int64 v23; // [rsp+58h] [rbp-50h]
-  _QWORD v24[4]; // [rsp+60h] [rbp-48h] BYREF
+  __int64 v20; // [rsp+30h] [rbp-78h]
+  __int64 *v21; // [rsp+50h] [rbp-58h] BYREF
+  __int64 v22; // [rsp+58h] [rbp-50h]
+  _QWORD v23[4]; // [rsp+60h] [rbp-48h] BYREF
 
   v6 = 0LL;
-  v24[2] = 0LL;
+  v23[2] = 0LL;
   v7 = a3 & 0x100;
   v8 = gptiCurrent;
   v9 = (__int64 *)((char *)gptiCurrent + 448);
@@ -51,57 +50,54 @@ __int64 __fastcall xxxInternalActivateKeyboardLayout(__int64 a1, __int64 a2, uns
   {
     v10 = 0LL;
   }
-  v21 = v6;
+  v20 = v6;
   if ( (a3 & 0x40000000) != 0 )
   {
     *(_DWORD *)(SGDGetUserSessionState(a1) + 13856) = (a3 >> 15) & 2;
   }
-  LODWORD(i) = 0;
   if ( v7 || a2 != *v9 )
   {
     *(_WORD *)(a2 + 74) = 0;
-    v24[0] = *((_QWORD *)v8 + 53);
-    *((_QWORD *)v8 + 53) = v24;
-    v24[1] = v10;
+    v23[0] = *((_QWORD *)v8 + 53);
+    *((_QWORD *)v8 + 53) = v23;
+    v23[1] = v10;
     if ( v10 )
     {
       _InterlockedIncrement((volatile signed __int32 *)(v10 + 8));
     }
     if ( (*((_DWORD *)v8 + 124) & 8) != 0 )
     {
-      v22 = v9;
-      v23 = a2;
-      HMAssignmentLock(&v22, 0);
+      v21 = v9;
+      v22 = a2;
+      HMAssignmentLock(&v21, 0);
       *(_WORD *)(*((_QWORD *)v8 + 61) + 152LL) = *(_WORD *)(a2 + 72);
     }
     else if ( v7 )
     {
-      i = *((_QWORD *)v8 + 54);
+      v11 = *((_QWORD *)v8 + 54);
       v12 = *(unsigned int *)gpsi;
       if ( (v12 & 4) != 0 )
       {
-        v13 = ApiSetEditionImmActivateThreadsLayout(*(_QWORD *)(i + 328), v12, a2);
-        LODWORD(i) = 0;
-        v14 = v13 == 0;
+        v13 = (unsigned int)ApiSetEditionImmActivateThreadsLayout(*(_QWORD *)(v11 + 328), v12, a2) == 0;
       }
       else
       {
-        v15 = 0;
-        for ( i = *(_QWORD *)(i + 328); i; i = *(_QWORD *)(i + 672) )
+        v14 = 0;
+        for ( i = *(_QWORD *)(v11 + 328); i; i = *(_QWORD *)(i + 672) )
         {
           if ( *(_QWORD *)(i + 448) != a2 && (*(_DWORD *)(i + 496) & 1) == 0 )
           {
-            v22 = (__int64 *)(i + 448);
-            v23 = a2;
-            HMAssignmentLock(&v22, 0);
+            v21 = (__int64 *)(i + 448);
+            v22 = a2;
+            HMAssignmentLock(&v21, 0);
             *(_WORD *)(*(_QWORD *)(i + 488) + 152LL) = *(_WORD *)(a2 + 72);
             *(_QWORD *)(*(_QWORD *)(i + 488) + 144LL) = *(_QWORD *)(a2 + 40);
-            v15 = 1;
+            v14 = 1;
           }
         }
-        v14 = v15 == 0;
+        v13 = v14 == 0;
       }
-      if ( v14 )
+      if ( v13 )
       {
         goto LABEL_46;
       }
@@ -114,9 +110,9 @@ __int64 __fastcall xxxInternalActivateKeyboardLayout(__int64 a1, __int64 a2, uns
       }
       else
       {
-        v22 = v9;
-        v23 = a2;
-        HMAssignmentLock(&v22, 0);
+        v21 = v9;
+        v22 = a2;
+        HMAssignmentLock(&v21, 0);
       }
       if ( (*((_DWORD *)v8 + 124) & 1) == 0 )
       {
@@ -128,8 +124,7 @@ __int64 __fastcall xxxInternalActivateKeyboardLayout(__int64 a1, __int64 a2, uns
       || IsKeyboardDelegationTarget((__int64)v8) )
     {
       xxxChangeForegroundKeyboardTable((struct tagKL *)v10, (struct tagKL *)a2, 2);
-      LODWORD(v20) = i;
-      xxxWindowEvent(2147483649LL, 0LL, *(unsigned int *)(a2 + 40), 0LL, v20);
+      xxxWindowEvent(2147483649LL);
       ApiSetEditionNotifyShellLanguageHook((__int64)v8, *(_QWORD *)(a2 + 40), 1u);
     }
     else if ( !a1 )
@@ -165,5 +160,5 @@ LABEL_40:
 LABEL_46:
     ThreadUnlock1();
   }
-  return v21;
+  return v20;
 }

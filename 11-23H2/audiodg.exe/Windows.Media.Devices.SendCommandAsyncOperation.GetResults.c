@@ -12,7 +12,7 @@ __int64 __fastcall Windows::Media::Devices::SendCommandAsyncOperation::GetResult
         Windows::Media::Devices::SendCommandAsyncOperation *this,
         struct Windows::Media::Devices::IModuleCommandResult **a2)
 {
-  __int64 v2; // r8
+  signed __int32 v2; // r8d
   unsigned int Status; // ebx
   struct Windows::Media::Devices::IModuleCommandResult *v6; // rcx
   signed __int32 v8; // [rsp+40h] [rbp+8h] BYREF
@@ -20,15 +20,14 @@ __int64 __fastcall Windows::Media::Devices::SendCommandAsyncOperation::GetResult
   int v10; // [rsp+50h] [rbp+18h] BYREF
 
   *a2 = 0LL;
-  v2 = *((unsigned int *)this + 18);
+  v2 = *((_DWORD *)this + 18);
   v8 = -2;
   _InterlockedCompareExchange(&v8, v2, -2);
   if ( v8 == 3 )
   {
     Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Media::Devices::ModuleCommandResult *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::ErrorCode(
       (__int64)this + 16,
-      &v9,
-      v2);
+      &v9);
     Status = v9;
     if ( v9 < 0 )
     {

@@ -45,8 +45,7 @@ CHMRefHwndByHandle *__fastcall CHMRefHwndByHandle::CHMRefHwndByHandle(
       if ( v11 != (PEPROCESS **)v10
         && *(_QWORD *)(*(_QWORD *)this + 24LL) != *((_QWORD *)v10 + 58)
         && (*((_DWORD *)v10 + 124) & 4) == 0
-        && ((int)IsGetDesktopViewSupported() < 0
-         || !GetDesktopView(*((_QWORD *)v10 + 54), *(_QWORD *)(*(_QWORD *)this + 24LL))) )
+        && ((int)IsGetDesktopViewSupported() < 0 || !GetDesktopView()) )
       {
         goto LABEL_30;
       }

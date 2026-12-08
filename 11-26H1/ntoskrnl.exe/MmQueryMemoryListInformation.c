@@ -64,7 +64,7 @@ __int64 __fastcall MmQueryMemoryListInformation(
       *a5 = 176;
       if ( v12[0] )
       {
-        PsDereferencePartition(v10[32], 1867541837LL);
+        PsDereferencePartition(v10[32]);
       }
       return 0LL;
     }

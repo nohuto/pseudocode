@@ -40,7 +40,7 @@ __int64 __fastcall sub_1409084A4(__int64 a1, __int64 a2, _QWORD *a3, int *a4)
     }
     else if ( (char *)v12 == (char *)sub_1409090D0 )
     {
-      LOBYTE(v14) = sub_1409090D0((__int64)v13, a2, 8LL);
+      LOBYTE(v14) = sub_1409090D0((__int64)v13, a2);
     }
     else if ( v12 == sub_140909100 )
     {

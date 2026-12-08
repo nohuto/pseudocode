@@ -1067,7 +1067,7 @@ LABEL_126:
       }
       if ( *(_QWORD *)(v133 + 1568) )
       {
-        EtwpInvokeEventCallback(v133, (__int64)&v177, (__int64)(v147 + 5), 0LL);
+        EtwpInvokeEventCallback(v133, (__int64)&v177, (__int64)(v147 + 5));
       }
       v20 = v128;
       v28 = BugCheckParameter3_4;

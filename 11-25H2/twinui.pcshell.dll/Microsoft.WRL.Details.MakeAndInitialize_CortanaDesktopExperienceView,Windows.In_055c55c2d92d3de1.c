@@ -18,38 +18,36 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CortanaDesktopExpe
         struct TwinUI::Cortana::ICortanaExperienceManagerNotification **a3)
 {
   void *v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  int v9; // edi
-  CortanaDesktopExperienceView *v10; // rbx
-  void *v12; // [rsp+40h] [rbp+8h] BYREF
-  CortanaDesktopExperienceView *v13; // [rsp+58h] [rbp+20h]
+  int v7; // edi
+  CortanaDesktopExperienceView *v8; // rbx
+  void *v10; // [rsp+40h] [rbp+8h] BYREF
+  CortanaDesktopExperienceView *v11; // [rsp+58h] [rbp+20h]
 
   *a1 = 0LL;
   v6 = operator new(288LL, (const struct std::nothrow_t *)&std::nothrow);
-  v12 = v6;
+  v10 = v6;
   if ( v6 )
   {
-    v10 = CortanaDesktopExperienceView::CortanaDesktopExperienceView((CortanaDesktopExperienceView *)v6, v7, v8);
-    v13 = v10;
-    v12 = 0LL;
-    v9 = CortanaDesktopExperienceView::RuntimeClassInitialize(v10, *a2, *a3);
-    if ( v9 >= 0 )
+    v8 = CortanaDesktopExperienceView::CortanaDesktopExperienceView((CortanaDesktopExperienceView *)v6);
+    v11 = v8;
+    v10 = 0LL;
+    v7 = CortanaDesktopExperienceView::RuntimeClassInitialize(v8, *a2, *a3);
+    if ( v7 >= 0 )
     {
-      v9 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IShellExperiencePositioner,TwinUI::Cortana::ICortanaDesktopNotifications,TwinUI::Cortana::ICortanaExperienceView,ILightDismissNotification,IImmersiveWindowMessageNotification,Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IInputHostLayoutChanges,IImmersiveSessionIdleNotification,TwinUI::Cortana::ICortanaWNFNotification>>(
-             (__int64)v10,
+      v7 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IShellExperiencePositioner,TwinUI::Cortana::ICortanaDesktopNotifications,TwinUI::Cortana::ICortanaExperienceView,ILightDismissNotification,IImmersiveWindowMessageNotification,Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IInputHostLayoutChanges,IImmersiveSessionIdleNotification,TwinUI::Cortana::ICortanaWNFNotification>>(
+             (__int64)v8,
              &GUID_c6ff146a_7f1d_492e_8981_e95cda605ef7,
              a1);
     }
-    if ( v10 )
+    if ( v8 )
     {
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IShellExperiencePositioner,TwinUI::Cortana::ICortanaDesktopNotifications,TwinUI::Cortana::ICortanaExperienceView,ILightDismissNotification,IImmersiveWindowMessageNotification,Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IInputHostLayoutChanges,IImmersiveSessionIdleNotification,TwinUI::Cortana::ICortanaWNFNotification>::Release((__int64)v10);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IShellExperiencePositioner,TwinUI::Cortana::ICortanaDesktopNotifications,TwinUI::Cortana::ICortanaExperienceView,ILightDismissNotification,IImmersiveWindowMessageNotification,Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,IInputHostLayoutChanges,IImmersiveSessionIdleNotification,TwinUI::Cortana::ICortanaWNFNotification>::Release((__int64)v8);
     }
   }
   else
   {
-    v9 = -2147024882;
+    v7 = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>::~MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>(&v12);
-  return (unsigned int)v9;
+  Microsoft::WRL::Details::MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>::~MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>(&v10);
+  return (unsigned int)v7;
 }

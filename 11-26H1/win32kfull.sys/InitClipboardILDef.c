@@ -10,16 +10,15 @@ void InitClipboardILDef()
 {
   _DWORD *v0; // rbx
   __int64 v1; // rdi
-  int v2; // edx
-  __int64 v3; // r8
-  NTSTATUS v4; // eax
-  unsigned int v5; // eax
-  ULONG v6; // r14d
+  __int64 v2; // rdx
+  NTSTATUS v3; // eax
+  unsigned int v4; // eax
+  ULONG v5; // r14d
   ULONG i; // r15d
-  unsigned __int64 v8; // r12
+  unsigned __int64 v7; // r12
   unsigned int j; // esi
-  char v10; // si
-  char v11; // r14
+  char v9; // si
+  char v10; // r14
   __int64 UserSessionState; // rax
   UNICODE_STRING DestinationString; // [rsp+40h] [rbp-40h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+50h] [rbp-30h] BYREF
@@ -43,37 +42,37 @@ void InitClipboardILDef()
   *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
   if ( ZwOpenKey(&KeyHandle, KEY_READ, &ObjectAttributes) >= 0 )
   {
-    v4 = ZwQueryKey(KeyHandle, KeyFullInformation, 0LL, 0, &Length);
-    if ( v4 == STATUS_BUFFER_OVERFLOW || v4 == STATUS_BUFFER_TOO_SMALL )
+    v3 = ZwQueryKey(KeyHandle, KeyFullInformation, 0LL, 0, &Length);
+    if ( v3 == STATUS_BUFFER_OVERFLOW || v3 == STATUS_BUFFER_TOO_SMALL )
     {
       v0 = (_DWORD *)Win32AllocPoolZInit(Length, 1650684757LL);
       if ( v0 )
       {
         if ( ZwQueryKey(KeyHandle, KeyFullInformation, v0, Length, &Length) >= 0 )
         {
-          v5 = v0[8];
-          if ( v5 )
+          v4 = v0[8];
+          if ( v4 )
           {
-            if ( v5 <= 5 )
+            if ( v4 <= 5 )
             {
-              v6 = v0[9] + 16;
+              v5 = v0[9] + 16;
               if ( v0[9] < 0xFFFFFFF0 )
               {
-                v1 = Win32AllocPoolZInit(v6, 1650684757LL);
+                v1 = Win32AllocPoolZInit(v5, 1650684757LL);
                 if ( v1 )
                 {
                   for ( i = 0; i < v0[8]; ++i )
                   {
-                    if ( ZwEnumerateValueKey(KeyHandle, i, KeyValueBasicInformation, (PVOID)v1, v6, &Length) < 0 )
+                    if ( ZwEnumerateValueKey(KeyHandle, i, KeyValueBasicInformation, (PVOID)v1, v5, &Length) < 0 )
                     {
                       goto LABEL_21;
                     }
                     if ( *(_DWORD *)(v1 + 4) == 1 )
                     {
-                      v8 = *(unsigned int *)(v1 + 8);
+                      v7 = *(unsigned int *)(v1 + 8);
                       for ( j = 0; j < 5; ++j )
                       {
-                        if ( !_wcsnicmp((const wchar_t *)*(&gaClipILDef + 4 * j), (const wchar_t *)(v1 + 12), v8 >> 1) )
+                        if ( !_wcsnicmp((const wchar_t *)*(&gaClipILDef + 4 * j), (const wchar_t *)(v1 + 12), v7 >> 1) )
                         {
                           *((_DWORD *)&gaClipILDef + 8 * j + 6) = 1;
                           break;
@@ -92,17 +91,17 @@ void InitClipboardILDef()
     }
   }
 LABEL_21:
-  v10 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
-     && WPP_GLOBAL_Control->Level >= 4u;
-  v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v9 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
+    && WPP_GLOBAL_Control->Level >= 4u;
+  v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v2, v3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v2);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
+      v9,
       v10,
-      v11,
       *(void **)(UserSessionState + 70528),
       4u,
       3u,

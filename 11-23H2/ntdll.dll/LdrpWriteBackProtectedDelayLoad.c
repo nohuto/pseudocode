@@ -19,10 +19,8 @@ void __fastcall LdrpWriteBackProtectedDelayLoad(__int64 a1, char *a2, __int64 a3
   char *v12; // rax
   __int64 v13; // rsi
   __int64 v14; // rdx
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  int v18; // eax
+  int v15; // eax
+  int v16; // eax
   ULONG_PTR RegionSize; // [rsp+80h] [rbp+8h] BYREF
   PVOID BaseAddress; // [rsp+88h] [rbp+10h] BYREF
   ULONG OldProtection; // [rsp+98h] [rbp+20h] BYREF
@@ -53,9 +51,10 @@ void __fastcall LdrpWriteBackProtectedDelayLoad(__int64 a1, char *a2, __int64 a3
       while ( v8 );
     }
     ZwProtectVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, &RegionSize, 2u, &OldProtection);
-    if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(v16, v15, v17) )
+    LOBYTE(v15) = LdrControlFlowGuardEnforcedWithExportSuppression();
+    if ( v15 )
     {
-      v18 = LdrpUnsuppressAddressTakenIat(
+      v16 = LdrpUnsuppressAddressTakenIat(
               *(char **)(a1 + 48),
               (int)a2 - *(_DWORD *)(a1 + 48),
               8 * a4 - *(_DWORD *)(a1 + 48) + (_DWORD)a2 - 8);
@@ -67,7 +66,7 @@ void __fastcall LdrpWriteBackProtectedDelayLoad(__int64 a1, char *a2, __int64 a3
         "LdrpWriteBackProtectedDelayLoad:Unable to unsuppress the export suppressed functions that is imported in the DLL"
         " based at 0x%p.Status = 0x%x\n",
         *(const void **)(a1 + 48),
-        v18);
+        v16);
     }
   }
   RtlReleaseSRWLockExclusive(v5);

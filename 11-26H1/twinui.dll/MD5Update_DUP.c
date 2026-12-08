@@ -15,7 +15,7 @@ char __fastcall MD5Update_DUP(unsigned int *a1, _BYTE *a2, unsigned int a3)
   __int64 v7; // rcx
   unsigned int v8; // r8d
   unsigned int v9; // eax
-  __int64 v10; // r8
+  unsigned int v10; // r8d
   int *v11; // r9
   __int64 v12; // r10
   __int64 v13; // rax
@@ -40,23 +40,21 @@ char __fastcall MD5Update_DUP(unsigned int *a1, _BYTE *a2, unsigned int a3)
     *((_BYTE *)a1 + v7 + 24) = *a2++;
     if ( ++v7 == 64 )
     {
-      LODWORD(v10) = 2;
+      v10 = 2;
       v11 = v16;
       v12 = 16LL;
       do
       {
-        v13 = (unsigned int)(v10 - 2);
-        v14 = (*((unsigned __int8 *)a1 + (unsigned int)(v10 - 1) + 24) | ((*((unsigned __int8 *)a1
-                                                                           + (unsigned int)v10
-                                                                           + 24) | (*((unsigned __int8 *)a1
-                                                                                    + (unsigned int)(v10 + 1)
-                                                                                    + 24) << 8)) << 8)) << 8;
-        v10 = (unsigned int)(v10 + 4);
+        v13 = v10 - 2;
+        v14 = (*((unsigned __int8 *)a1 + v10 + 23) | ((*((unsigned __int8 *)a1 + v10 + 24) | (*((unsigned __int8 *)a1
+                                                                                              + v10
+                                                                                              + 25) << 8)) << 8)) << 8;
+        v10 += 4;
         *v11++ = *((unsigned __int8 *)a1 + v13 + 24) | v14;
         --v12;
       }
       while ( v12 );
-      LOBYTE(v9) = MD5_Transform((int *)a1 + 2, v16, v10, (__int64)v11);
+      LOBYTE(v9) = MD5_Transform((int *)a1 + 2, v16);
       v7 = 0LL;
     }
   }

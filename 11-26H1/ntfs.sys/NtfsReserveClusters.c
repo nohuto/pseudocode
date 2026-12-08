@@ -491,8 +491,7 @@ LABEL_108:
             v27 += (unsigned int)GetPackedBitValue(
                                    *(_QWORD *)&PoolWithTag[2].SizeOfBitMap + 12LL,
                                    *(unsigned __int8 *)(v19 + 462),
-                                   v24,
-                                   v27)
+                                   v24)
                  - (1LL << v26);
             v91 = v27;
           }

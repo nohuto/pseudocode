@@ -28,35 +28,32 @@ __int64 (__fastcall ***__fastcall PaintBatch::ConvertWicBitmapToCompositionSurfa
   int v6; // eax
   int v7; // eax
   int v8; // eax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  int v12; // ecx
+  int v9; // ecx
   float QualityDownscaleFactor; // xmm1_4
-  __int64 **v14; // rcx
-  __int64 (__fastcall ***v15)(_QWORD, void *, _QWORD **); // rdi
-  __int64 v16; // rbx
-  int v17; // eax
-  int v18; // eax
-  volatile signed __int32 *v20; // rdi
-  int v21; // [rsp+20h] [rbp-69h]
-  int v22; // [rsp+40h] [rbp-49h] BYREF
-  __int64 v23; // [rsp+48h] [rbp-41h] BYREF
-  __int64 (__fastcall ***v24)(_QWORD, void *, _QWORD **); // [rsp+50h] [rbp-39h] BYREF
-  __int64 v25; // [rsp+60h] [rbp-29h] BYREF
-  __int64 v26; // [rsp+68h] [rbp-21h] BYREF
-  volatile signed __int32 *v27; // [rsp+70h] [rbp-19h] BYREF
-  __int64 v28; // [rsp+78h] [rbp-11h] BYREF
-  __int64 v29; // [rsp+80h] [rbp-9h] BYREF
-  int v30[2]; // [rsp+88h] [rbp-1h] BYREF
-  float v31[2]; // [rsp+90h] [rbp+7h] BYREF
-  _DWORD v32[2]; // [rsp+98h] [rbp+Fh] BYREF
-  float v33[4]; // [rsp+A0h] [rbp+17h] BYREF
+  __int64 **v11; // rcx
+  __int64 (__fastcall ***v12)(_QWORD, void *, _QWORD **); // rdi
+  __int64 v13; // rbx
+  int v14; // eax
+  int v15; // eax
+  volatile signed __int32 *v17; // rdi
+  int v18; // [rsp+20h] [rbp-69h]
+  int v19; // [rsp+40h] [rbp-49h] BYREF
+  __int64 v20; // [rsp+48h] [rbp-41h] BYREF
+  __int64 (__fastcall ***v21)(_QWORD, void *, _QWORD **); // [rsp+50h] [rbp-39h] BYREF
+  __int64 v22; // [rsp+60h] [rbp-29h] BYREF
+  __int64 v23; // [rsp+68h] [rbp-21h] BYREF
+  volatile signed __int32 *v24; // [rsp+70h] [rbp-19h] BYREF
+  __int64 v25; // [rsp+78h] [rbp-11h] BYREF
+  __int64 v26; // [rsp+80h] [rbp-9h] BYREF
+  int v27[2]; // [rsp+88h] [rbp-1h] BYREF
+  float v28[2]; // [rsp+90h] [rbp+7h] BYREF
+  _DWORD v29[2]; // [rsp+98h] [rbp+Fh] BYREF
+  float v30[4]; // [rsp+A0h] [rbp+17h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
 
-  v24 = a2;
-  v26 = 0LL;
-  v6 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)(a1 + 56) + 80LL))(*(_QWORD *)(a1 + 56), &v26);
+  v21 = a2;
+  v23 = 0LL;
+  v6 = (*(__int64 (__fastcall **)(_QWORD, __int64 *))(**(_QWORD **)(a1 + 56) + 80LL))(*(_QWORD *)(a1 + 56), &v23);
   if ( v6 < 0 )
   {
     wil::details::in1diag3::_Throw_Hr(
@@ -64,10 +61,10 @@ __int64 (__fastcall ***__fastcall PaintBatch::ConvertWicBitmapToCompositionSurfa
       574LL,
       (__int64)"shell\\shell32\\unicpp\\wallpaper2.cpp",
       (const char *)(unsigned int)v6,
-      v21);
+      v18);
   }
-  v7 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, _QWORD))(*(_QWORD *)v26 + 64LL))(
-         v26,
+  v7 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, _QWORD))(*(_QWORD *)v23 + 64LL))(
+         v23,
          *a3,
          &GUID_WICPixelFormat32bppPBGRA,
          0LL);
@@ -80,11 +77,11 @@ __int64 (__fastcall ***__fastcall PaintBatch::ConvertWicBitmapToCompositionSurfa
       (const char *)(unsigned int)v7,
       0);
   }
-  v28 = 0LL;
+  v25 = 0LL;
   v8 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, __int64 *))(**(_QWORD **)(*(_QWORD *)(a1 + 32) + 8LL) + 32LL))(
          *(_QWORD *)(*(_QWORD *)(a1 + 32) + 8LL),
          0LL,
-         &v28);
+         &v25);
   if ( v8 < 0 )
   {
     wil::details::in1diag3::_Throw_Hr(
@@ -94,106 +91,106 @@ __int64 (__fastcall ***__fastcall PaintBatch::ConvertWicBitmapToCompositionSurfa
       (const char *)(unsigned int)v8,
       0);
   }
-  v25 = 0LL;
-  v22 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, __int64 *))(*(_QWORD *)v28 + 40LL))(v28, v26, 0LL, &v25);
-  if ( anonymous_namespace_::IsExpectedDirectDeviceError(v22, v9, v10, v11) )
+  v22 = 0LL;
+  v19 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, __int64 *))(*(_QWORD *)v25 + 40LL))(v25, v23, 0LL, &v22);
+  if ( anonymous_namespace_::IsExpectedDirectDeviceError(v19) )
   {
-    DesktopWallpaperTelemetry::InvalidDeviceDetected<long const &>(&v22);
-    v20 = *tip2::tip_test<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>>::ensure_data((volatile signed __int32 **)(a1 + 48));
-    v27 = v20;
-    if ( v20 )
+    DesktopWallpaperTelemetry::InvalidDeviceDetected<long const &>(&v19);
+    v17 = *tip2::tip_test<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>>::ensure_data((volatile signed __int32 **)(a1 + 48));
+    v24 = v17;
+    if ( v17 )
     {
-      _InterlockedIncrement(v20 + 70);
+      _InterlockedIncrement(v17 + 70);
     }
-    tip2::details::shared_data<0,0,1>::begin_update((__int64)(v20 + 2));
-    *((_BYTE *)v20 + 276) = 0;
-    tip2::details::shared_data<0,0,0>::end_update((__int64)(v20 + 2));
-    wil::com_ptr_t<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>,wil::err_returncode_policy>::reset(&v27);
-    wil::com_ptr_t<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>,wil::err_returncode_policy>(&v27);
+    tip2::details::shared_data<0,0,1>::begin_update((__int64)(v17 + 2));
+    *((_BYTE *)v17 + 276) = 0;
+    tip2::details::shared_data<0,0,0>::end_update((__int64)(v17 + 2));
+    wil::com_ptr_t<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>,wil::err_returncode_policy>::reset(&v24);
+    wil::com_ptr_t<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_PaintWallpaperTest,_tip_PaintWallpaperTest>,wil::err_returncode_policy>(&v24);
     *a2 = 0LL;
   }
   else
   {
-    if ( v12 < 0 )
+    if ( v9 < 0 )
     {
       wil::details::in1diag3::_Throw_Hr(
         retaddr,
         594LL,
         (__int64)"shell\\shell32\\unicpp\\wallpaper2.cpp",
-        (const char *)(unsigned int)v12,
+        (const char *)(unsigned int)v9,
         0);
     }
-    (*(void (__fastcall **)(__int64, float *))(*(_QWORD *)v25 + 32LL))(v25, v31);
+    (*(void (__fastcall **)(__int64, float *))(*(_QWORD *)v22 + 32LL))(v22, v28);
     QualityDownscaleFactor = (float)(int)anonymous_namespace_::GetQualityDownscaleFactor();
-    *(float *)&v27 = v31[0] / QualityDownscaleFactor;
-    *((float *)&v27 + 1) = v31[1] / QualityDownscaleFactor;
-    (*(void (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)v25 + 48LL))(v25, v32);
-    v14 = (__int64 **)(*(_QWORD *)(a1 + 32) + 16LL);
-    v22 = v32[1];
-    LODWORD(v23) = v32[0];
+    *(float *)&v24 = v28[0] / QualityDownscaleFactor;
+    *((float *)&v24 + 1) = v28[1] / QualityDownscaleFactor;
+    (*(void (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)v22 + 48LL))(v22, v29);
+    v11 = (__int64 **)(*(_QWORD *)(a1 + 32) + 16LL);
+    v19 = v29[1];
+    LODWORD(v20) = v29[0];
     winrt::impl::consume_Windows_UI_Composition_ICompositionGraphicsDevice<winrt::Windows::UI::Composition::ICompositionGraphicsDevice>::CreateDrawingSurface(
-      v14,
-      &v24,
-      (__int64 *)&v27,
-      (unsigned int *)&v23,
-      (unsigned int *)&v22);
-    v15 = v24;
+      v11,
+      &v21,
+      (__int64 *)&v24,
+      (unsigned int *)&v20,
+      (unsigned int *)&v19);
+    v12 = v21;
     winrt::impl::as<Windows::UI::Composition::ICompositionDrawingSurfaceInterop,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
-      &v23,
-      v24);
-    v29 = 0LL;
-    *(_QWORD *)v30 = 0LL;
-    v16 = v23;
-    v17 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v23 + 24LL))(
-            v23,
+      &v20,
+      v21);
+    v26 = 0LL;
+    *(_QWORD *)v27 = 0LL;
+    v13 = v20;
+    v14 = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v20 + 24LL))(
+            v20,
             0LL,
             &GUID_e8f7fe7a_191c_466d_ad95_975678bda998,
-            &v29);
-    if ( v17 < 0 )
+            &v26);
+    if ( v14 < 0 )
     {
       wil::details::in1diag3::_Throw_Hr(
         retaddr,
         612LL,
         (__int64)"shell\\shell32\\unicpp\\wallpaper2.cpp",
-        (const char *)(unsigned int)v17,
-        (int)v30);
+        (const char *)(unsigned int)v14,
+        (int)v27);
     }
-    v33[0] = (float)v30[0];
-    v33[1] = (float)v30[1];
-    v33[2] = (float)v30[0] + *(float *)&v27;
-    v33[3] = (float)v30[1] + *((float *)&v27 + 1);
-    (*(void (__fastcall **)(__int64, __int64, float *))(*(_QWORD *)v29 + 208LL))(v29, v25, v33);
-    v18 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v16 + 32LL))(v16);
-    if ( v18 < 0 )
+    v30[0] = (float)v27[0];
+    v30[1] = (float)v27[1];
+    v30[2] = (float)v27[0] + *(float *)&v24;
+    v30[3] = (float)v27[1] + *((float *)&v24 + 1);
+    (*(void (__fastcall **)(__int64, __int64, float *))(*(_QWORD *)v26 + 208LL))(v26, v22, v30);
+    v15 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v13 + 32LL))(v13);
+    if ( v15 < 0 )
     {
       wil::details::in1diag3::_Throw_Hr(
         retaddr,
         615LL,
         (__int64)"shell\\shell32\\unicpp\\wallpaper2.cpp",
-        (const char *)(unsigned int)v18,
+        (const char *)(unsigned int)v15,
         1);
     }
-    *a2 = (__int64 (__fastcall **)(_QWORD, void *, _QWORD **))v15;
-    if ( v29 )
+    *a2 = (__int64 (__fastcall **)(_QWORD, void *, _QWORD **))v12;
+    if ( v26 )
     {
-      winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v29);
+      winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v26);
     }
-    if ( v16 )
+    if ( v13 )
     {
-      winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v23);
+      winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v20);
     }
+  }
+  if ( v22 )
+  {
+    winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v22);
   }
   if ( v25 )
   {
     winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v25);
   }
-  if ( v28 )
+  if ( v23 )
   {
-    winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v28);
-  }
-  if ( v26 )
-  {
-    winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v26);
+    winrt::com_ptr<IPropertyDescriptionList>::unconditional_release_ref(&v23);
   }
   return a2;
 }

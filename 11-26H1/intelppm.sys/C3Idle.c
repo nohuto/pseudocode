@@ -13,7 +13,7 @@ __int64 __fastcall C3Idle(unsigned __int8 *a1, int a2)
   unsigned __int16 v2; // bx
   unsigned int GenAddr; // eax
   unsigned int v5; // eax
-  __int64 v6; // rdi
+  unsigned __int64 v6; // rdi
   __int16 v8; // [rsp+5Ah] [rbp+12h]
 
   v8 = HIWORD(a2);

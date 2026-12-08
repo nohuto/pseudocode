@@ -48,7 +48,7 @@ __int64 __fastcall VIDMM_GLOBAL::PageInFaultedAllocation(
     {
       v6 = VIDMM_GLOBAL::PageInOneAllocation(
              (__int64)this,
-             a2,
+             (__int64)a2,
              (**(_DWORD **)(v9 + 552) & 0x20000) != 0 ? 5 : 0,
              a3,
              a4,

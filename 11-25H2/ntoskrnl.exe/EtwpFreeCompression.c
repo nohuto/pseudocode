@@ -23,7 +23,7 @@ void __fastcall EtwpFreeCompression(__int64 a1)
   KeRemoveQueueDpcEx((PRKDPC)(a1 + 1472), 0);
   if ( *(_DWORD *)(a1 + 1432) && (*(_DWORD *)(a1 + 12) & 0x400) != 0 )
   {
-    v4 = KeAbPreAcquire(a1 + 1408, 0LL, 0LL);
+    v4 = KeAbPreAcquire(a1 + 1408, 0LL);
     v5 = v4;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 1408), 0LL) )
     {

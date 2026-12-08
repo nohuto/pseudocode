@@ -14,30 +14,30 @@
  *     WPP_SF_d
  */
 
-NTSTATUS __fastcall RaWmiDispatchIrp(__int64 a1, _IRP *a2, __int64 a3)
+NTSTATUS __fastcall RaWmiDispatchIrp(__int64 a1, _IRP *a2)
 {
   _IO_STACK_LOCATION *CurrentStackLocation; // r14
-  unsigned __int64 v4; // rbx
-  __int64 v7; // r12
-  __int64 v8; // r15
-  int v9; // esi
-  int v10; // eax
+  unsigned __int64 v3; // rbx
+  __int64 v6; // r12
+  __int64 v7; // r15
+  int v8; // esi
+  int v9; // eax
   unsigned int MinorFunction; // r9d
-  int v12; // eax
-  unsigned int v13; // ebp
-  unsigned int v14; // r8d
-  bool v16; // zf
-  NTSTATUS v17; // ebx
-  _QWORD v18[2]; // [rsp+20h] [rbp-38h] BYREF
+  int v11; // eax
+  unsigned int v12; // ebp
+  unsigned int v13; // r8d
+  bool v15; // zf
+  NTSTATUS v16; // ebx
+  _QWORD v17[2]; // [rsp+20h] [rbp-38h] BYREF
   unsigned int LowPart; // [rsp+30h] [rbp-28h]
-  int v20; // [rsp+34h] [rbp-24h]
+  int v19; // [rsp+34h] [rbp-24h]
   _NAMED_PIPE_CREATE_PARAMETERS *Parameters; // [rsp+38h] [rbp-20h]
 
   CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v4 = 0LL;
-  v20 = 0;
+  v3 = 0LL;
+  v19 = 0;
+  v6 = 0LL;
   v7 = 0LL;
-  v8 = 0LL;
   if ( CurrentStackLocation->Parameters.WMI.ProviderId != a1 )
   {
     return RaidCompleteWmiIrp(a1, a2);
@@ -52,30 +52,29 @@ NTSTATUS __fastcall RaWmiDispatchIrp(__int64 a1, _IRP *a2, __int64 a3)
       (__int64)&WPP_ad50ae595d343b84980c7edcc7a41d05_Traceguids,
       CurrentStackLocation->MinorFunction);
   }
-  v9 = **(_DWORD **)(a1 + 64);
-  if ( v9 == 1094997074 )
+  v8 = **(_DWORD **)(a1 + 64);
+  if ( v8 == 1094997074 )
   {
-    v8 = *(_QWORD *)(a1 + 64);
-    v10 = RaidAcquireAdapterRemoveLock(v8);
+    v7 = *(_QWORD *)(a1 + 64);
+    v9 = RaidAcquireAdapterRemoveLock(v7);
   }
   else
   {
-    if ( v9 != 1431193940 )
+    if ( v8 != 1431193940 )
     {
       goto LABEL_8;
     }
-    LOBYTE(a3) = 1;
-    v7 = *(_QWORD *)(a1 + 64);
-    v10 = RaUnitAcquireRemoveLock(v7, (__int64)a2, a3);
+    v6 = *(_QWORD *)(a1 + 64);
+    v9 = RaUnitAcquireRemoveLock(v6, (__int64)a2, 1);
   }
-  if ( v10 < 0 )
+  if ( v9 < 0 )
   {
-    v14 = v10;
-    return RaidCompleteRequestEx(a2, 0, v14);
+    v13 = v9;
+    return RaidCompleteRequestEx(a2, 0, v13);
   }
 LABEL_8:
-  v18[0] = CurrentStackLocation->Parameters.Create.SecurityContext;
-  v18[1] = CurrentStackLocation->Parameters.QueryDirectory.FileName;
+  v17[0] = CurrentStackLocation->Parameters.Create.SecurityContext;
+  v17[1] = CurrentStackLocation->Parameters.QueryDirectory.FileName;
   Parameters = CurrentStackLocation->Parameters.CreatePipe.Parameters;
   LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
   MinorFunction = CurrentStackLocation->MinorFunction;
@@ -89,7 +88,7 @@ LABEL_8:
     {
       goto LABEL_38;
     }
-    v16 = MinorFunction == 4;
+    v15 = MinorFunction == 4;
   }
   else
   {
@@ -99,42 +98,42 @@ LABEL_8:
     }
     if ( MinorFunction == 8 )
     {
-      v12 = RaWmiIrpRegisterRequest(a1, (__int64)v18);
+      v11 = RaWmiIrpRegisterRequest(a1, (__int64)v17);
 LABEL_13:
-      a2->IoStatus.Status = v12;
+      a2->IoStatus.Status = v11;
+      v12 = v11;
+      if ( v11 >= 0 )
+      {
+        v3 = LowPart;
+      }
+      a2->IoStatus.Information = v3;
+      if ( v8 == 1094997074 )
+      {
+        RaidReleaseAdapterRemoveLock(v7);
+      }
+      else if ( v8 == 1431193940 )
+      {
+        RaUnitReleaseRemoveLock(v6);
+      }
       v13 = v12;
-      if ( v12 >= 0 )
-      {
-        v4 = LowPart;
-      }
-      a2->IoStatus.Information = v4;
-      if ( v9 == 1094997074 )
-      {
-        RaidReleaseAdapterRemoveLock(v8);
-      }
-      else if ( v9 == 1431193940 )
-      {
-        RaUnitReleaseRemoveLock(v7);
-      }
-      v14 = v13;
-      return RaidCompleteRequestEx(a2, 0, v14);
+      return RaidCompleteRequestEx(a2, 0, v13);
     }
-    v16 = MinorFunction == 9;
+    v15 = MinorFunction == 9;
   }
-  if ( v16 )
+  if ( v15 )
   {
 LABEL_38:
-    v12 = RaWmiIrpNormalRequest(a1, CurrentStackLocation->MinorFunction, (__int64)v18);
+    v11 = RaWmiIrpNormalRequest(a1, CurrentStackLocation->MinorFunction, (__int64)v17);
     goto LABEL_13;
   }
-  v17 = RaidCompleteWmiIrp(a1, a2);
-  if ( v9 == 1094997074 )
+  v16 = RaidCompleteWmiIrp(a1, a2);
+  if ( v8 == 1094997074 )
   {
-    RaidReleaseAdapterRemoveLock(v8);
+    RaidReleaseAdapterRemoveLock(v7);
   }
-  else if ( v9 == 1431193940 )
+  else if ( v8 == 1431193940 )
   {
-    RaUnitReleaseRemoveLock(v7);
+    RaUnitReleaseRemoveLock(v6);
   }
-  return v17;
+  return v16;
 }

@@ -28,27 +28,28 @@ __int64 __fastcall HalGetDmaTransferInfoInternal(
   int v18; // eax
   int v19; // r9d
   unsigned int v21; // eax
-  unsigned int v22; // edi
-  unsigned int v23; // r9d
-  char v24; // cl
-  __int64 v25; // rbx
-  __int64 *v26; // rsi
-  __int64 v27; // r10
-  unsigned int v28; // r11d
-  __int64 v29; // r8
-  __int64 v30; // r14
-  int v31; // ecx
-  int v32; // [rsp+24h] [rbp-44h]
-  int v33; // [rsp+28h] [rbp-40h]
-  __int64 *v34; // [rsp+78h] [rbp+10h]
-  unsigned int v35; // [rsp+88h] [rbp+20h]
-  char v36; // [rsp+90h] [rbp+28h]
+  unsigned int v22; // edx
+  unsigned int v23; // edi
+  unsigned int v24; // r9d
+  char v25; // cl
+  __int64 v26; // rbx
+  __int64 *v27; // rsi
+  __int64 v28; // r10
+  unsigned int v29; // r11d
+  __int64 v30; // r8
+  __int64 v31; // r14
+  int v32; // ecx
+  int v33; // [rsp+24h] [rbp-44h]
+  int v34; // [rsp+28h] [rbp-40h]
+  __int64 *v35; // [rsp+78h] [rbp+10h]
+  unsigned int v36; // [rsp+88h] [rbp+20h]
+  char v37; // [rsp+90h] [rbp+28h]
 
-  v34 = a2;
+  v35 = a2;
   v6 = a2;
   v8 = a6;
   v10 = *a6;
-  v33 = *a6;
+  v34 = *a6;
   if ( *a6 > 2u )
   {
     return 3221225659LL;
@@ -64,7 +65,7 @@ __int64 __fastcall HalGetDmaTransferInfoInternal(
       }
       v6 = (__int64 *)*v6;
       a3 -= v11;
-      v34 = v6;
+      v35 = v6;
       if ( !v6 )
       {
         return 3221225485LL;
@@ -92,61 +93,62 @@ __int64 __fastcall HalGetDmaTransferInfoInternal(
         {
           v21 = *((_DWORD *)v6 + 10) - a3;
         }
+        v22 = a3 + *((_DWORD *)v6 + 11);
         a4 -= v21;
-        v22 = v21;
-        v35 = a4;
-        v23 = ((_WORD)a3 + *((_WORD *)v6 + 22)) & 0xFFF;
-        v14 += (v21 + (unsigned __int64)(((_WORD)a3 + *((_WORD *)v6 + 22)) & 0xFFF) + 4095) >> 12;
-        v32 = v14;
+        v23 = v21;
+        v36 = a4;
+        v24 = v22 & 0xFFF;
+        v14 += (v21 + (unsigned __int64)(v22 & 0xFFF) + 4095) >> 12;
+        v33 = v14;
         if ( v21 )
         {
-          v24 = *(_BYTE *)(a1 + 442);
-          v25 = 0LL;
-          v36 = 0;
-          v26 = &v6[((unsigned __int64)(unsigned int)(a3 + *((_DWORD *)v6 + 11)) >> 12) + 6];
+          v25 = *(_BYTE *)(a1 + 442);
+          v26 = 0LL;
+          v37 = 0;
+          v27 = &v6[((unsigned __int64)v22 >> 12) + 6];
           do
           {
-            v27 = v23;
-            v28 = v22;
-            if ( 4096 - v23 <= v22 )
+            v28 = v24;
+            v29 = v23;
+            if ( 4096 - v24 <= v23 )
             {
-              v28 = 4096 - v23;
+              v29 = 4096 - v24;
             }
-            v13 += v24 == 0;
-            v29 = *v26 << 12;
-            v30 = v29 | v23;
-            if ( (HalpDmaCvmConfiguration || *(_QWORD *)(a1 + 144) < v30 + (unsigned __int64)v28 - 1)
+            v13 += v25 == 0;
+            v30 = *v27 << 12;
+            v31 = v30 | v24;
+            if ( (HalpDmaCvmConfiguration || *(_QWORD *)(a1 + 144) < v31 + (unsigned __int64)v29 - 1)
               && *(_DWORD *)(a1 + 520) != 3
               || !*(_BYTE *)(a1 + 445)
-              && ((v31 = HalpDmaGetAdapterCacheAlignment(a1) - 1, (v31 & (unsigned int)v30) != 0) || (v31 & v28) != 0) )
+              && ((v32 = HalpDmaGetAdapterCacheAlignment(a1) - 1, (v32 & (unsigned int)v31) != 0) || (v32 & v29) != 0) )
             {
               ++v15;
-              v36 = 1;
+              v37 = 1;
               v13 -= (*(_BYTE *)(a1 + 442) == 0) - 1;
             }
-            else if ( v23 || v29 != v25 + 1 || ((v29 ^ v25) & v16) != 0 || ((v29 ^ v25) & 0x100000000LL) != 0 || v36 )
+            else if ( v24 || v30 != v26 + 1 || ((v30 ^ v26) & v16) != 0 || ((v30 ^ v26) & 0x100000000LL) != 0 || v37 )
             {
               ++v15;
-              v36 = 0;
+              v37 = 0;
             }
-            v24 = *(_BYTE *)(a1 + 442);
-            ++v26;
-            v23 = 0;
-            v25 = v28 + (v29 | v27) - 1;
-            v22 -= v28;
+            v25 = *(_BYTE *)(a1 + 442);
+            ++v27;
+            v24 = 0;
+            v26 = v29 + (v30 | v28) - 1;
+            v23 -= v29;
           }
-          while ( v22 );
-          v6 = v34;
-          a4 = v35;
-          v14 = v32;
+          while ( v23 );
+          v6 = v35;
+          a4 = v36;
+          v14 = v33;
         }
         v6 = (__int64 *)*v6;
         LODWORD(a3) = 0;
-        v34 = v6;
+        v35 = v6;
       }
       while ( a4 );
       v8 = a6;
-      v10 = v33;
+      v10 = v34;
     }
     if ( *(_BYTE *)(a1 + 442) || v15 == 1 && !v13 )
     {

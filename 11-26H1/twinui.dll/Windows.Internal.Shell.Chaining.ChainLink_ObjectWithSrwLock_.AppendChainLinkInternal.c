@@ -23,28 +23,27 @@ __int64 __fastcall Windows::Internal::Shell::Chaining::ChainLink<ObjectWithSrwLo
   int v9; // eax
   unsigned int v10; // esi
   __int64 v12; // rdx
-  __int64 *v13; // rax
-  _QWORD *v14; // rcx
-  struct IUnknown ***v15; // rax
-  struct IUnknown **v16; // r8
-  struct IUnknown ***v17; // rax
-  __int64 v18; // r8
-  _QWORD v19[7]; // [rsp+30h] [rbp-38h] BYREF
+  _QWORD *v13; // rcx
+  struct IUnknown ***v14; // rax
+  struct IUnknown **v15; // r8
+  struct IUnknown ***v16; // rax
+  __int64 v17; // r8
+  _QWORD v18[7]; // [rsp+30h] [rbp-38h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
-  struct IUnknown **v21; // [rsp+70h] [rbp+8h] BYREF
-  struct IUnknown *v22; // [rsp+78h] [rbp+10h] BYREF
-  __int64 v23; // [rsp+88h] [rbp+20h] BYREF
+  struct IUnknown **v20; // [rsp+70h] [rbp+8h] BYREF
+  struct IUnknown *v21; // [rsp+78h] [rbp+10h] BYREF
+  __int64 v22; // [rsp+88h] [rbp+20h] BYREF
 
-  v22 = a2;
+  v21 = a2;
   v3 = (__int64 **)(a1 + 32);
   v5 = *(_QWORD *)(a1 + 32);
   v8 = (*(_QWORD *)(a1 + 40) - v5) >> 3;
   if ( v8 )
   {
-    LODWORD(v21) = 0;
+    LODWORD(v20) = 0;
     v9 = (*(__int64 (__fastcall **)(_QWORD, struct IUnknown ***))(**(_QWORD **)(v5 + 8 * v8 - 8) + 48LL))(
            *(_QWORD *)(v5 + 8 * v8 - 8),
-           &v21);
+           &v20);
     v10 = v9;
     if ( v9 < 0 )
     {
@@ -55,7 +54,7 @@ __int64 __fastcall Windows::Internal::Shell::Chaining::ChainLink<ObjectWithSrwLo
         (const char *)(unsigned int)v9);
       return v10;
     }
-    if ( !(_DWORD)v21 )
+    if ( !(_DWORD)v20 )
     {
       v12 = 288LL;
 LABEL_6:
@@ -67,37 +66,34 @@ LABEL_6:
       return 2147942485LL;
     }
   }
-  v13 = (__int64 *)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cend(
-                     (__int64)v3,
-                     &v23);
-  v15 = (struct IUnknown ***)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cbegin(
-                               v14,
-                               v19,
-                               *v13);
+  std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cend((__int64)v3, &v22);
+  v14 = (struct IUnknown ***)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cbegin(
+                               v13,
+                               v18);
   std::find_if<std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>>>,_lambda_e9e6afb30221d1a2a5eb32859c78cdbd_>(
-    &v21,
-    *v15,
-    v16,
+    &v20,
+    *v14,
+    v15,
     a2);
-  v17 = (struct IUnknown ***)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cend(
+  v16 = (struct IUnknown ***)std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::cend(
                                (__int64)v3,
-                               &v23);
-  if ( v21 != *v17 )
+                               &v22);
+  if ( v20 != *v16 )
   {
     v12 = 297LL;
     goto LABEL_6;
   }
   std::vector<Microsoft::WRL::ComPtr<Windows::Internal::Shell::Chaining::IChainLink>>::emplace_back<Windows::Internal::Shell::Chaining::IChainLink * &>(
     v3,
-    (__int64 *)&v22);
-  v18 = *(_QWORD *)(a1 + 56);
-  if ( v18 )
+    (__int64 *)&v21);
+  v17 = *(_QWORD *)(a1 + 56);
+  if ( v17 )
   {
     Windows::Internal::Shell::Chaining::ChainLink<ObjectWithSrwLock>::ChainLinkNotifier::AddNotification(
       a3,
       a1,
-      v18,
-      (__int64)v22,
+      v17,
+      (__int64)v21,
       2u);
   }
   ++*(_DWORD *)(a1 + 64);

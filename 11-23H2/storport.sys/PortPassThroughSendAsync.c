@@ -115,6 +115,6 @@ __int64 __fastcall PortPassThroughSendAsync(
     }
   }
   a2->IoStatus.Status = v12;
-  StorASyncScsiPassThroughCompletion(a2, a8);
+  StorASyncScsiPassThroughCompletion(a2);
   return (unsigned int)v12;
 }

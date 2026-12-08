@@ -412,7 +412,7 @@ LABEL_46:
               _InterlockedExchange64(a2, v35);
               if ( MiPteInShadowRange((unsigned __int64)a2) )
               {
-                MiWritePteShadow((__int64)a2, v35);
+                MiWritePteShadow((__int64)a2);
               }
               MiFlushSingleTbEntry(v31 & 0xFFFFFFFFFFFFF000uLL, v61, v58);
             }

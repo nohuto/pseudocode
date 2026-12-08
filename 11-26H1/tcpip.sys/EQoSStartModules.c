@@ -22,7 +22,6 @@
 __int64 __fastcall EQoSStartModules(__int64 a1, __int64 a2)
 {
   int v2; // ebx
-  __int64 v4; // rcx
 
   McGenEventRegister_EtwRegister(&EQOS_EVENT_PROVIDER, a2, EQOS_EVENT_PROVIDER_Context, EQOS_EVENT_PROVIDER_Context);
   v2 = EQoSInitializePolicyGlobals();
@@ -90,6 +89,6 @@ LABEL_30:
     goto LABEL_27;
   }
   EQoSInitializeProxy();
-  EQoSHiveLoadNotifyRegister(v4);
+  EQoSHiveLoadNotifyRegister();
   return 0LL;
 }

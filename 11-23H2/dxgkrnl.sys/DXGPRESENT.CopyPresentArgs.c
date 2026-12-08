@@ -170,7 +170,7 @@ LABEL_46:
     *((_QWORD *)this + 57) = 0LL;
     goto LABEL_46;
   }
-  v35 = (struct _D3DKMT_MOVE_RECT *)CCachedData<_D3DKMT_MOVE_RECT,4>::Get((__int64)this + 752, v20, v20);
+  v35 = (struct _D3DKMT_MOVE_RECT *)CCachedData<_D3DKMT_MOVE_RECT,4>::Get((__int64)this + 752, v20);
   v25 = CCachedData<tagRECT,16>::Get((__int64)this + 864, v16->DirtyRectCount);
   v26 = v25;
   v27 = v35;

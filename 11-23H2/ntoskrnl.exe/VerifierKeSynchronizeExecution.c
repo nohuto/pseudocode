@@ -8,7 +8,7 @@
  *     ViTargetIncrementCounter
  */
 
-__int64 __fastcall VerifierKeSynchronizeExecution(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall VerifierKeSynchronizeExecution(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 retaddr; // [rsp+28h] [rbp+0h]
 
@@ -17,9 +17,9 @@ __int64 __fastcall VerifierKeSynchronizeExecution(__int64 a1, __int64 a2, __int6
     ++dword_140C1392C;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(retaddr, 168LL);
+      ViTargetIncrementCounter(retaddr, 0xA8u);
     }
-    ViKeIrqlLogAndTrimMemory(*(_BYTE *)(a1 + 93), a2, a3, a4);
+    ViKeIrqlLogAndTrimMemory(*(_BYTE *)(a1 + 93));
   }
   return ((__int64 (__fastcall *)(__int64, __int64, __int64))pXdvKeSynchronizeExecution)(a1, a2, a3);
 }

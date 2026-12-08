@@ -57,10 +57,10 @@ void __fastcall VfDeadlockAcquireResource(LONG *a1, int a2, unsigned __int64 a3,
   unsigned __int16 v22; // ax
   int v23; // edx
   __int64 v24; // r15
-  __int64 *v25; // r9
-  __int64 *v26; // rdi
+  __int64 v25; // r9
+  _QWORD *v26; // rdi
   int v27; // eax
-  __int64 v28; // r9
+  _QWORD *v28; // r9
   _QWORD *v29; // r10
   int v30; // edx
   _QWORD *v31; // rdx
@@ -223,11 +223,11 @@ LABEL_78:
         }
         v23 = a4;
         v24 = v20 + 8;
-        v25 = *(__int64 **)(v20 + 8);
-        while ( v25 != (__int64 *)v24 )
+        v25 = *(_QWORD *)(v20 + 8);
+        while ( v25 != v24 )
         {
-          v26 = v25 - 3;
-          if ( ViDeadlockSimilarNode((__int64)a1, v23, (__int64)(v25 - 3), *v25) )
+          v26 = (_QWORD *)(v25 - 24);
+          if ( ViDeadlockSimilarNode((__int64)a1, v23, v25 - 24) )
           {
             ViDeadlockCheckDuplicatesAmongChildren(v20, (__int64)v26, (__int64 *)&Entry);
             goto LABEL_65;
@@ -237,22 +237,22 @@ LABEL_78:
           || v23
           || (v27 = ViDeadlockAnalyze((ULONG_PTR)a1, v20, v13, 0, v52), v17 = 0LL, v13 = 1, !v27) )
         {
-          v28 = (__int64)(v18 + 3);
+          v28 = v18 + 3;
 LABEL_59:
-          v26 = (__int64 *)v47;
+          v26 = v47;
           v47 = v17;
           v26[9] = 0LL;
-          v26[8] = (__int64)v17;
+          v26[8] = v17;
           v31 = v26 + 3;
-          v26[10] = (__int64)v17;
-          v26[18] = (__int64)v17;
+          v26[10] = v17;
+          v26[18] = v17;
           *v26 = v20;
-          v26[7] = (__int64)v18;
+          v26[7] = v18;
           v32 = *((_DWORD *)ViDeadlockGlobals + 8201);
-          v26[2] = (__int64)(v26 + 1);
-          v26[1] = (__int64)(v26 + 1);
-          v26[4] = (__int64)(v26 + 3);
-          v26[3] = (__int64)(v26 + 3);
+          v26[2] = v26 + 1;
+          v26[1] = v26 + 1;
+          v26[4] = v26 + 3;
+          v26[3] = v26 + 3;
           *((_DWORD *)v26 + 18) = 2 * (v13 & a4 | (4 * v32));
           if ( v46 == (_DWORD)v17 )
           {
@@ -267,9 +267,9 @@ LABEL_59:
             *(_QWORD *)v24 = v31;
             ViDeadlockUpdateChildrenCount((__int64 **)v20, v13);
           }
-          v34 = *(_QWORD *)v28;
+          v34 = *v28;
           v35 = v26 + 5;
-          if ( *(_QWORD *)(*(_QWORD *)v28 + 8LL) != v28 )
+          if ( *(_QWORD **)(*v28 + 8LL) != v28 )
           {
 LABEL_63:
             __fastfail(3u);
@@ -277,7 +277,7 @@ LABEL_63:
           *v35 = v34;
           v26[6] = v28;
           *(_QWORD *)(v34 + 8) = v35;
-          *(_QWORD *)v28 = v35;
+          *v28 = v35;
           *((_WORD *)v18 + 2) += v13;
           if ( (unsigned __int16)*((_DWORD *)v18 + 1) > 0xFFF0u )
           {
@@ -286,7 +286,7 @@ LABEL_63:
 LABEL_69:
           v36 = v49;
           *((_DWORD *)v26 + 18) |= v13;
-          v26[8] = (__int64)v9;
+          v26[8] = v9;
           if ( v36 - 5 <= v13 )
           {
             v9[1] = v26;
@@ -318,7 +318,7 @@ LABEL_69:
       }
       else
       {
-        v28 = (__int64)(v18 + 3);
+        v28 = v18 + 3;
         v29 = (_QWORD *)v18[3];
         if ( v29 == v18 + 3 )
         {
@@ -333,11 +333,11 @@ LABEL_58:
         {
           v26 = v29 - 5;
           v29 = (_QWORD *)*v29;
-          if ( (void *)*v26 == v17 && ViDeadlockSimilarNode((__int64)a1, v30, (__int64)v26, v28) )
+          if ( (void *)*v26 == v17 && ViDeadlockSimilarNode((__int64)a1, v30, (__int64)v26) )
           {
             break;
           }
-          if ( v29 == (_QWORD *)v28 )
+          if ( v29 == v28 )
           {
             goto LABEL_58;
           }

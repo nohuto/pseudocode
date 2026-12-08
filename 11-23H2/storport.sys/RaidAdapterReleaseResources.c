@@ -17,7 +17,7 @@
  *     WPP_SF_
  */
 
-void __fastcall RaidAdapterReleaseResources(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall RaidAdapterReleaseResources(__int64 a1, __int64 a2, char a3)
 {
   int v4; // edx
   _IO_WORKITEM *v5; // rcx

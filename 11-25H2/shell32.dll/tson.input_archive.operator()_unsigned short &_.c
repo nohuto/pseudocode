@@ -19,7 +19,7 @@ fc_tson::read_buffer **__fastcall tson::input_archive::operator()<unsigned short
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v4) = 14;
-    tson::input_archive::consume_expected_marker(a1, v4, 2147944029LL);
+    tson::input_archive::consume_expected_marker(a1, v4);
     tson::read_buffer::consume_n(*a1, a2, 2uLL);
   }
   else

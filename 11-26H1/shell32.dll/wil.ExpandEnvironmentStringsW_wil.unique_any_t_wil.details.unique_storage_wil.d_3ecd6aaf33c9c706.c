@@ -11,24 +11,22 @@
 // Hidden C++ exception states: #wind=1
 _QWORD *__fastcall wil::ExpandEnvironmentStringsW<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
         _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+        __int64 a2)
 {
-  int v4; // eax
+  int v3; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
 
   *a1 = 0LL;
-  v4 = wil::ExpandEnvironmentStringsW<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
+  v3 = wil::ExpandEnvironmentStringsW<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
          a2,
-         (__int64)a1,
-         a3);
-  if ( v4 < 0 )
+         (__int64)a1);
+  if ( v3 < 0 )
   {
     wil::details::in1diag3::_Throw_Hr(
       retaddr,
       589LL,
       (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\win32_helpers.h",
-      (const char *)(unsigned int)v4,
+      (const char *)(unsigned int)v3,
       1);
   }
   return a1;

@@ -28,5 +28,5 @@ __int64 CmpUnlockCallbackList()
     ExfReleasePushLock(&CmpCallbackListLock);
   }
   KeAbPostRelease((ULONG_PTR)&CmpCallbackListLock);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

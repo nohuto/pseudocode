@@ -30,7 +30,7 @@ NTSTATUS WheaUnconfigureErrorSource(WHEA_ERROR_SOURCE_TYPE SourceType)
   CurrentThread = KeGetCurrentThread();
   v3 = STATUS_UNSUCCESSFUL;
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire((__int64)&WheapConfigTableLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&WheapConfigTableLock, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&WheapConfigTableLock, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&WheapConfigTableLock, 0, v4, (__int64)&WheapConfigTableLock);
@@ -39,7 +39,7 @@ NTSTATUS WheaUnconfigureErrorSource(WHEA_ERROR_SOURCE_TYPE SourceType)
   {
     *((_BYTE *)v4 + 10) = 1;
   }
-  v5 = KeAbPreAcquire((__int64)v1, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)v1, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {

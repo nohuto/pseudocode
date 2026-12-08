@@ -25,28 +25,27 @@ PVOID __fastcall TcpCleanupSynTcb(__int64 a1)
   __int64 v2; // rcx
   __int64 *CompartmentContext; // rax
   __int16 v4; // ax
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  volatile signed __int32 *v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
+  __int64 v5; // rcx
+  volatile signed __int32 *v6; // rcx
+  __int64 v7; // r8
+  __int64 v8; // r9
   PVOID result; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-40h] BYREF
-  ULONG_PTR v12; // [rsp+58h] [rbp-28h] BYREF
-  int v13; // [rsp+60h] [rbp-20h]
-  int v14; // [rsp+64h] [rbp-1Ch]
-  GUID v15; // [rsp+68h] [rbp-18h] BYREF
+  ULONG_PTR v11; // [rsp+58h] [rbp-28h] BYREF
+  int v12; // [rsp+60h] [rbp-20h]
+  int v13; // [rsp+64h] [rbp-1Ch]
+  GUID v14; // [rsp+68h] [rbp-18h] BYREF
 
   if ( (*(_BYTE *)(a1 + 138) & 4) != 0 && ExAcquireRundownProtection(*(PEX_RUNDOWN_REF *)(a1 + 88)) == 1 )
   {
     v2 = *(_QWORD *)(a1 + 88);
-    v14 = 0;
-    v12 = *(_QWORD *)(a1 + 32);
-    v13 = *(_DWORD *)(a1 + 64);
+    v13 = 0;
+    v11 = *(_QWORD *)(a1 + 32);
+    v12 = *(_DWORD *)(a1 + 64);
     memset(&LockHandle, 0, sizeof(LockHandle));
-    (*(void (__fastcall **)(_QWORD, ULONG_PTR *))(*(_QWORD *)(v2 + 216) + 24LL))(*(_QWORD *)(v2 + 224), &v12);
+    (*(void (__fastcall **)(_QWORD, ULONG_PTR *))(*(_QWORD *)(v2 + 216) + 24LL))(*(_QWORD *)(v2 + 224), &v11);
     RtlAcquireWriteLock(*(_QWORD *)(a1 + 88) + 8LL, &LockHandle);
-    TcpListenerRemovePendingConnection(*(_QWORD *)(a1 + 88), v12, v13);
+    TcpListenerRemovePendingConnection(*(_QWORD *)(a1 + 88), v11, v12);
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     ExReleaseRundownProtection(*(PEX_RUNDOWN_REF *)(a1 + 88));
   }
@@ -57,31 +56,31 @@ PVOID __fastcall TcpCleanupSynTcb(__int64 a1)
   if ( dword_140229424 && (!TcpipTraceFiltersExist || (*(_BYTE *)(a1 + 139) & 4) != 0) && (unk_1402338A6 & 0x10) != 0 )
   {
     v4 = *(_WORD *)(a1 + 132);
-    *(_QWORD *)v15.Data4 = 0LL;
-    *(_QWORD *)&v15.Data1 = a1;
+    *(_QWORD *)v14.Data4 = 0LL;
+    *(_QWORD *)&v14.Data1 = a1;
     McTemplateK0phqp_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &TCP_RELEASE_PORT,
-      &v15,
+      &v14,
       a1,
       __ROR2__(v4, 8),
       1,
       0LL);
   }
   TcpDereferenceListener(*(_QWORD *)(a1 + 88));
-  v6 = *(_QWORD *)(a1 + 96);
+  v5 = *(_QWORD *)(a1 + 96);
+  if ( v5 )
+  {
+    InetInspectCleanupEndpoint(v5);
+  }
+  v6 = *(volatile signed __int32 **)(a1 + 104);
   if ( v6 )
   {
-    InetInspectCleanupEndpoint(v6, v5);
-  }
-  v7 = *(volatile signed __int32 **)(a1 + 104);
-  if ( v7 )
-  {
-    AleAcceptRedirectRecordDereference(v7);
+    AleAcceptRedirectRecordDereference(v6);
   }
   InetDereferenceLocalAddressAf(*(_QWORD *)(a1 + 72), *(_QWORD *)(a1 + 80));
   InetDereferenceAf(*(_QWORD *)(a1 + 72));
-  TcpipTraceActivityIDStop(a1, 5, v8, v9);
+  TcpipTraceActivityIDStop(a1, 5, v7, v8);
   PplFreeToLookasideList((__int64)SynTcbPool, (void *)a1);
   result = TcpipGlobalInterlockedPerProcCountersEx;
   _InterlockedIncrement64(

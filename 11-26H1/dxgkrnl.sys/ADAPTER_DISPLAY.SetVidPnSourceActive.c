@@ -36,7 +36,7 @@
 __int64 __fastcall ADAPTER_DISPLAY::SetVidPnSourceActive(
         PERESOURCE **this,
         unsigned int a2,
-        char a3,
+        unsigned __int8 a3,
         const struct _DXGK_DISPLAYMODE_INFO *a4,
         bool a5,
         unsigned __int8 a6)
@@ -52,42 +52,41 @@ __int64 __fastcall ADAPTER_DISPLAY::SetVidPnSourceActive(
   PERESOURCE *v17; // r12
   __int64 v18; // rdx
   __int64 v19; // r8
-  __int64 v21; // r8
-  __int64 v22; // rcx
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  unsigned int v26; // eax
+  __int64 v21; // rcx
+  __int64 v22; // rdx
+  __int64 v23; // rcx
+  __int64 v24; // r8
+  unsigned int v25; // eax
   int LinkInfoFromTarget; // eax
-  __int64 v28; // rdx
-  PERESOURCE *v29; // rcx
+  __int64 v27; // rdx
+  PERESOURCE *v28; // rcx
   DXGGLOBAL *Global; // rax
-  ULONG v31; // eax
-  _DWORD *v32; // r14
-  struct _DXGKARG_SETVIDPNSOURCEADDRESS *v33; // r14
-  int v34; // eax
-  __int64 v35; // r14
-  struct _KTHREAD **v36; // rcx
-  PDEVICE_OBJECT v37; // rcx
+  ULONG v30; // eax
+  _DWORD *v31; // r14
+  struct _DXGKARG_SETVIDPNSOURCEADDRESS *v32; // r14
+  int v33; // eax
+  __int64 v34; // r14
+  struct _KTHREAD **v35; // rcx
+  PDEVICE_OBJECT v36; // rcx
   struct DXGADAPTERALLOCATION *DisplayedPrimaryAllocation; // rax
-  struct DXGADAPTERALLOCATION *v39; // r12
-  int v40; // eax
-  __int64 v41; // r12
-  PERESOURCE *v42; // rcx
+  struct DXGADAPTERALLOCATION *v38; // r12
+  int v39; // eax
+  __int64 v40; // r12
+  PERESOURCE *v41; // rcx
+  union _LARGE_INTEGER *v42; // [rsp+20h] [rbp-A9h]
   union _LARGE_INTEGER *v43; // [rsp+20h] [rbp-A9h]
   union _LARGE_INTEGER *v44; // [rsp+20h] [rbp-A9h]
-  union _LARGE_INTEGER *v45; // [rsp+20h] [rbp-A9h]
-  unsigned int v46; // [rsp+60h] [rbp-69h]
-  struct _DXGKARG_SETVIDPNSOURCEADDRESS *v47; // [rsp+68h] [rbp-61h] BYREF
-  int v48; // [rsp+70h] [rbp-59h]
-  __int64 v49; // [rsp+78h] [rbp-51h]
-  __int64 v50; // [rsp+80h] [rbp-49h] BYREF
-  __int64 v51; // [rsp+88h] [rbp-41h]
-  __int64 v52; // [rsp+90h] [rbp-39h]
-  __int64 v53; // [rsp+98h] [rbp-31h] BYREF
-  __int64 v54; // [rsp+A0h] [rbp-29h]
-  __int128 v55; // [rsp+A8h] [rbp-21h]
-  struct _DXGK_MONITORLINKINFO v56; // [rsp+B8h] [rbp-11h] BYREF
+  unsigned int v45; // [rsp+60h] [rbp-69h]
+  struct _DXGKARG_SETVIDPNSOURCEADDRESS *v46; // [rsp+68h] [rbp-61h] BYREF
+  int v47; // [rsp+70h] [rbp-59h]
+  __int64 v48; // [rsp+78h] [rbp-51h]
+  __int64 v49; // [rsp+80h] [rbp-49h] BYREF
+  __int64 v50; // [rsp+88h] [rbp-41h]
+  __int64 v51; // [rsp+90h] [rbp-39h]
+  __int64 v52; // [rsp+98h] [rbp-31h] BYREF
+  __int64 v53; // [rsp+A0h] [rbp-29h]
+  __int128 v54; // [rsp+A8h] [rbp-21h]
+  struct _DXGK_MONITORLINKINFO v55; // [rsp+B8h] [rbp-11h] BYREF
 
   v9 = a2;
   if ( !DXGADAPTER::IsCoreResourceExclusiveOwner(this[2]) )
@@ -142,29 +141,29 @@ __int64 __fastcall ADAPTER_DISPLAY::SetVidPnSourceActive(
   }
   v11 = this[16];
   v12 = 4024 * v9;
-  v49 = v12;
+  v48 = v12;
   v13 = LOBYTE(v11[503 * v9 + 95]) == 0;
   *((_BYTE *)v11 + v12 + 760) = a3;
-  v14 = (unsigned __int8)a3 ^ 1;
-  LODWORD(v47) = v13;
-  v48 = v14;
+  v14 = a3 ^ 1;
+  LODWORD(v46) = v13;
+  v47 = v14;
   v15 = v13 != v14;
   if ( v13 != v14 )
   {
     Global = DXGGLOBAL::GetGlobal();
     DXGGLOBAL::NotifyMonitorStateChange(Global, a3);
-    v12 = v49;
+    v12 = v48;
   }
   v16 = (VIDSCH_EXPORT **)this[2][405];
   if ( v16 )
   {
-    *(_QWORD *)&v56.UsageHints.0 = 0LL;
-    v56.DitheringSupport.Value = 0;
+    *(_QWORD *)&v55.UsageHints.0 = 0LL;
+    v55.DitheringSupport.Value = 0;
     if ( a3 )
     {
-      v26 = *(_DWORD *)((char *)this[16] + v12 + 1072);
-      v46 = v26;
-      if ( v26 == -1 )
+      v25 = *(_DWORD *)((char *)this[16] + v12 + 1072);
+      v45 = v25;
+      if ( v25 == -1 )
       {
         WdLogSingleEntry0(1LL);
         WdLogGlobalForLineNumber = 540;
@@ -178,12 +177,12 @@ __int64 __fastcall ADAPTER_DISPLAY::SetVidPnSourceActive(
           0LL,
           0LL,
           0LL);
-        v26 = -1;
+        v25 = -1;
       }
-      LinkInfoFromTarget = MonitorGetLinkInfoFromTarget((__int64)this[2], v26, &v56);
+      LinkInfoFromTarget = MonitorGetLinkInfoFromTarget((__int64)this[2], v25, &v55);
       if ( LinkInfoFromTarget < 0 )
       {
-        WdLogSingleEntry3(3LL, LinkInfoFromTarget, v9, v46);
+        WdLogSingleEntry3(3LL, LinkInfoFromTarget, v9, v45);
         WdLogGlobalForLineNumber = 547;
       }
     }
@@ -193,26 +192,25 @@ __int64 __fastcall ADAPTER_DISPLAY::SetVidPnSourceActive(
       (unsigned int)v9,
       v12,
       v10,
-      &v56.Capabilities);
+      &v55.Capabilities);
     VIDSCH_EXPORT::VidSchCancelDeferredVidPnSourceVisibility(v16[92], v16[93], v9);
-    if ( (_DWORD)v47 != v48 )
+    if ( (_DWORD)v46 != v47 )
     {
-      LOBYTE(v21) = a3;
-      DXGADAPTER::UpdateVSyncStatsOnMonitorPowerChange((DXGADAPTER *)this[2], v9, v21);
+      DXGADAPTER::UpdateVSyncStatsOnMonitorPowerChange((DXGADAPTER *)this[2], v9, a3);
       if ( bTracingEnabled )
       {
-        v22 = (__int64)this[2];
+        v21 = (__int64)this[2];
+        v52 = 0LL;
         v53 = 0LL;
-        v54 = 0LL;
-        *(_QWORD *)&v55 = 0LL;
+        *(_QWORD *)&v54 = 0LL;
+        v49 = 0LL;
         v50 = 0LL;
         v51 = 0LL;
-        v52 = 0LL;
-        DXGADAPTER::GetVSyncTimeCounters(v22, v9, 1, (__int64)&v53);
-        DXGADAPTER::GetVSyncTimeCounters((__int64)this[2], v9, 2, (__int64)&v50);
+        DXGADAPTER::GetVSyncTimeCounters(v21, v9, 1, (__int64)&v52);
+        DXGADAPTER::GetVSyncTimeCounters((__int64)this[2], v9, 2, (__int64)&v49);
         if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x2000000000LL) != 0 )
         {
-          McTemplateK0qtxxxxxx_EtwWriteTransfer(v24, v23, v25, v9, a3, v53, v54, v55, v50, v51, v52);
+          McTemplateK0qtxxxxxx_EtwWriteTransfer(v23, v22, v24, v9, a3, v52, v53, v54, v49, v50, v51);
         }
       }
     }
@@ -222,17 +220,17 @@ __int64 __fastcall ADAPTER_DISPLAY::SetVidPnSourceActive(
     v17 = this[58];
     if ( v17 )
     {
-      v47 = (struct _DXGKARG_SETVIDPNSOURCEADDRESS *)(3040 * v9);
-      v36 = (struct _KTHREAD **)((char *)v17[1] + 3040 * v9);
+      v46 = (struct _DXGKARG_SETVIDPNSOURCEADDRESS *)(3040 * v9);
+      v35 = (struct _KTHREAD **)((char *)v17[1] + 3040 * v9);
       if ( a3 )
       {
-        BLTQUEUE::EnableVSync(v36);
+        BLTQUEUE::EnableVSync(v35);
       }
       else
       {
-        BLTQUEUE::DisableVSync(v36);
+        BLTQUEUE::DisableVSync(v35);
       }
-      _InterlockedExchange((volatile __int32 *)((char *)&v47->PrimaryData[21].SegmentAddress + (_QWORD)v17[1]), 0);
+      _InterlockedExchange((volatile __int32 *)((char *)&v46->PrimaryData[21].SegmentAddress + (_QWORD)v17[1]), 0);
     }
   }
   if ( a3 )
@@ -241,24 +239,24 @@ __int64 __fastcall ADAPTER_DISPLAY::SetVidPnSourceActive(
     {
       if ( (unsigned int)ADAPTER_DISPLAY::GetVidPnSourceOwnerType((ADAPTER_DISPLAY *)this, v9) )
       {
-        v29 = this[2];
+        v28 = this[2];
 LABEL_33:
-        v18 = v49;
-        if ( !*((_BYTE *)this[16] + v49 + 761) )
+        v18 = v48;
+        if ( !*((_BYTE *)this[16] + v48 + 761) )
         {
           v15 = 1;
         }
-        if ( v29[405] )
+        if ( v28[405] )
         {
           VIDSCH_EXPORT::VidSchRequestDeferredVidPnSourceVisibility(v16[92], v16[93], v9);
         }
         else
         {
-          v42 = this[58];
-          if ( v42 )
+          v41 = this[58];
+          if ( v41 )
           {
             v18 = 3040 * v9;
-            _InterlockedExchange((volatile __int32 *)&v42[1][10].ExclusiveWaiters + 760 * v9, 1);
+            _InterlockedExchange((volatile __int32 *)&v41[1][10].ExclusiveWaiters + 760 * v9, 1);
           }
         }
         goto LABEL_14;
@@ -267,15 +265,15 @@ LABEL_33:
       {
         goto LABEL_14;
       }
-      v31 = IoSizeofWorkItem();
-      v32 = operator new[](v31 + 12LL, 0x4B677844u, POOL_FLAG_NON_PAGED);
-      if ( v32 )
+      v30 = IoSizeofWorkItem();
+      v31 = operator new[](v30 + 12LL, 0x4B677844u, POOL_FLAG_NON_PAGED);
+      if ( v31 )
       {
-        *(_QWORD *)v32 = *(PERESOURCE *)((char *)this[2] + 412);
-        v37 = g_pDriverObject;
-        v32[2] = v9;
-        IoInitializeWorkItem(v37, (PIO_WORKITEM)(v32 + 3));
-        IoQueueWorkItemEx((PIO_WORKITEM)(v32 + 3), DxgkpDelayPresentCddPrimary, DelayedWorkQueue, v32);
+        *(_QWORD *)v31 = *(PERESOURCE *)((char *)this[2] + 412);
+        v36 = g_pDriverObject;
+        v31[2] = v9;
+        IoInitializeWorkItem(v36, (PIO_WORKITEM)(v31 + 3));
+        IoQueueWorkItemEx((PIO_WORKITEM)(v31 + 3), DxgkpDelayPresentCddPrimary, DelayedWorkQueue, v31);
         goto LABEL_14;
       }
       WdLogSingleEntry1(6LL, (__int64)this);
@@ -292,30 +290,30 @@ LABEL_33:
         0LL);
       return 3221225495LL;
     }
-    if ( *(_QWORD *)(v28 + 3240) )
+    if ( *(_QWORD *)(v27 + 3240) )
     {
       DisplayedPrimaryAllocation = ADAPTER_DISPLAY::GetDisplayedPrimaryAllocation((ADAPTER_DISPLAY *)this, v9);
-      v39 = DisplayedPrimaryAllocation;
+      v38 = DisplayedPrimaryAllocation;
       if ( !DisplayedPrimaryAllocation || (*((_DWORD *)DisplayedPrimaryAllocation + 1) & 0x10) != 0 )
       {
         WdLogSingleEntry3(2LL, (__int64)this[2], v9, -1071775482LL);
-        v44 = (union _LARGE_INTEGER *)this[2];
+        v43 = (union _LARGE_INTEGER *)this[2];
         WdLogGlobalForLineNumber = 719;
         DxgkLogInternalTriageEvent(
           0LL,
           0x40000LL,
           0xFFFFFFFFLL,
           L"Failed to set VidPn source 0x%I64x on adapter 0x%I64x to be active since there is no displayed primary, returning 0x%I64x.",
-          (__int64)v44,
+          (__int64)v43,
           v9,
           -1071775482LL,
           0LL,
           0LL);
         return 3223191814LL;
       }
-      CTemporaryAlloc<_DXGKARG_SETVIDPNSOURCEADDRESS,64>::CTemporaryAlloc<_DXGKARG_SETVIDPNSOURCEADDRESS,64>(&v47);
-      v33 = v47;
-      if ( !v47 )
+      CTemporaryAlloc<_DXGKARG_SETVIDPNSOURCEADDRESS,64>::CTemporaryAlloc<_DXGKARG_SETVIDPNSOURCEADDRESS,64>(&v46);
+      v32 = v46;
+      if ( !v46 )
       {
         WdLogSingleEntry0(6LL);
         WdLogGlobalForLineNumber = 682;
@@ -332,62 +330,62 @@ LABEL_33:
         DXGQUOTAALLOCATOR<256,1835156294>::operator delete(0LL);
         return 3221225495LL;
       }
-      memset(&v47->PrimarySegment, 0, 0x83CuLL);
-      v33->VidPnSourceId = v9;
-      v33->hAllocation = (HANDLE)*((_QWORD *)v39 + 2);
+      memset(&v46->PrimarySegment, 0, 0x83CuLL);
+      v32->VidPnSourceId = v9;
+      v32->hAllocation = (HANDLE)*((_QWORD *)v38 + 2);
       VIDMM_EXPORT::VidMmGetPinnedAllocationInfo(
         v16[95],
         v16[96],
-        *((struct VIDMM_MULTI_GLOBAL_ALLOC **)v39 + 1),
-        &v33->PrimarySegment,
-        &v33->PrimaryAddress,
+        *((struct VIDMM_MULTI_GLOBAL_ALLOC **)v38 + 1),
+        &v32->PrimarySegment,
+        &v32->PrimaryAddress,
         0LL);
-      v33->Flags.Value |= 1u;
-      v40 = VIDSCH_EXPORT::VidSchSetVidPnSourceAddress(v16[92], v16[93], v33);
-      v41 = v40;
-      if ( v40 < 0 )
+      v32->Flags.Value |= 1u;
+      v39 = VIDSCH_EXPORT::VidSchSetVidPnSourceAddress(v16[92], v16[93], v32);
+      v40 = v39;
+      if ( v39 < 0 )
       {
-        WdLogSingleEntry3(2LL, (__int64)this[2], v9, v40);
-        v45 = (union _LARGE_INTEGER *)this[2];
+        WdLogSingleEntry3(2LL, (__int64)this[2], v9, v39);
+        v44 = (union _LARGE_INTEGER *)this[2];
         WdLogGlobalForLineNumber = 709;
         DxgkLogInternalTriageEvent(
           0LL,
           0x40000LL,
           0xFFFFFFFFLL,
           L"Failed to set VidPn source address on VidPn source 0x%I64x on adapter 0x%I64x (Status = 0x%I64x).",
-          (__int64)v45,
+          (__int64)v44,
           v9,
-          v41,
+          v40,
           0LL,
           0LL);
-        DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v33);
-        return (unsigned int)v41;
+        DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v32);
+        return (unsigned int)v40;
       }
-      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v33);
+      DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v32);
     }
     if ( ((_DWORD)this[66] & 2) == 0
       && (!a5 || (unsigned int)ADAPTER_DISPLAY::GetVidPnSourceOwnerType((ADAPTER_DISPLAY *)this, v9) != 1)
-      || (v29 = this[2], *((_DWORD *)v29 + 105) == 1297040209) && *((int *)v29 + 779) <= 1300 )
+      || (v28 = this[2], *((_DWORD *)v28 + 105) == 1297040209) && *((int *)v28 + 779) <= 1300 )
     {
       LOBYTE(v19) = 1;
-      v34 = ADAPTER_DISPLAY::SetVidPnSourceVisibility((ADAPTER_DISPLAY *)this, v9, v19, 2048, a6);
-      v35 = v34;
-      if ( v34 < 0 )
+      v33 = ADAPTER_DISPLAY::SetVidPnSourceVisibility((ADAPTER_DISPLAY *)this, v9, v19, 2048, a6);
+      v34 = v33;
+      if ( v33 < 0 )
       {
-        WdLogSingleEntry3(2LL, (__int64)this[2], v9, v34);
-        v43 = (union _LARGE_INTEGER *)this[2];
+        WdLogSingleEntry3(2LL, (__int64)this[2], v9, v33);
+        v42 = (union _LARGE_INTEGER *)this[2];
         WdLogGlobalForLineNumber = 762;
         DxgkLogInternalTriageEvent(
           0LL,
           0x40000LL,
           0xFFFFFFFFLL,
           L"Failed to set VidPn source visibility on VidPn source 0x%I64x on adapter 0x%I64x (Status = 0x%I64x).",
-          (__int64)v43,
+          (__int64)v42,
           v9,
-          v35,
+          v34,
           0LL,
           0LL);
-        return (unsigned int)v35;
+        return (unsigned int)v34;
       }
       goto LABEL_14;
     }
@@ -397,10 +395,10 @@ LABEL_33:
 LABEL_14:
   if ( v15 )
   {
-    v53 = 1LL;
+    v52 = 1LL;
+    v53 = 0LL;
     v54 = 0LL;
-    v55 = 0LL;
-    if ( (int)DxgkStatusChangeNotify((int *)&v53, v18, v19) < 0 )
+    if ( (int)DxgkStatusChangeNotify((int *)&v52, v18, v19) < 0 )
     {
       WdLogSingleEntry0(1LL);
       WdLogGlobalForLineNumber = 812;

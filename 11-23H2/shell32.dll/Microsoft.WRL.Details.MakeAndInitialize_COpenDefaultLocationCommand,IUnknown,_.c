@@ -50,8 +50,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<COpenDefaultLocati
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IExecuteCommandHandlerCapability,CWRLExecuteCommandBase>::CanCastTo(
                   (__int64)v3 + 8,
-                  v5,
-                  (__int64)a1);
+                  v5);
     if ( CanCastTo < 0 )
     {
       goto LABEL_6;

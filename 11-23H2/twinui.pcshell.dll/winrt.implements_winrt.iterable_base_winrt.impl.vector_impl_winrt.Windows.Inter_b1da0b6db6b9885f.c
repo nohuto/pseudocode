@@ -16,8 +16,7 @@ __int64 __fastcall winrt::implements<winrt::iterable_base<winrt::impl::vector_im
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Internal::Shell::MeetAndChatFallbackProp>>,
-         a1);
+         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Internal::Shell::MeetAndChatFallbackProp>>);
   v4 = 0LL;
   if ( v2 )
   {

@@ -15,7 +15,6 @@ __int64 __fastcall CDWMDisplaySet::Init(CDWMDisplaySet *this, const struct CDWMD
   signed __int32 v3; // eax
   unsigned __int32 v4; // ebx
   signed __int32 v6; // eax
-  __int64 v7; // rdx
 
   *((_QWORD *)this + 1) = a2;
   if ( a2 )
@@ -34,7 +33,7 @@ __int64 __fastcall CDWMDisplaySet::Init(CDWMDisplaySet *this, const struct CDWMD
     }
     else
     {
-      CDWMDisplaySet::ComputeDisplayBounds(this, v7);
+      CDWMDisplaySet::ComputeDisplayBounds(this);
     }
   }
   else

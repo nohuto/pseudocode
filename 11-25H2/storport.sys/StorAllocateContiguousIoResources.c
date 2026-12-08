@@ -32,55 +32,53 @@ _QWORD *__fastcall StorAllocateContiguousIoResources(SIZE_T NumberOfBytes, __int
 {
   __int64 v3; // rdx
   __int64 v5; // r8
-  __int64 v6; // r9
-  SIZE_T v7; // rdi
-  PHYSICAL_ADDRESS v8; // rdx
-  PHYSICAL_ADDRESS v9; // r8
-  PHYSICAL_ADDRESS v10; // r9
-  __int64 v11; // r10
+  SIZE_T v6; // rdi
+  PHYSICAL_ADDRESS v7; // rdx
+  PHYSICAL_ADDRESS v8; // r8
+  PHYSICAL_ADDRESS v9; // r9
+  __int64 v10; // r10
   _QWORD *ContiguousNodeMemory; // rax
-  _QWORD *v13; // rcx
-  char *v14; // rax
-  __int64 v16[3]; // [rsp+50h] [rbp-18h] BYREF
-  __int64 v17; // [rsp+80h] [rbp+18h] BYREF
-  __int64 v18; // [rsp+88h] [rbp+20h] BYREF
+  _QWORD *v12; // rcx
+  char *v13; // rax
+  __int64 v15[3]; // [rsp+50h] [rbp-18h] BYREF
+  __int64 v16; // [rsp+80h] [rbp+18h] BYREF
+  __int64 v17; // [rsp+88h] [rbp+20h] BYREF
 
   v3 = a3[539];
   v5 = a3[540];
-  v17 = 0LL;
-  v6 = a3[538];
-  v7 = (unsigned int)NumberOfBytes;
-  v16[0] = v3;
-  v18 = v5;
-  if ( IsDmarEnabled((__int64)a3, v3, v5, v6) )
+  v16 = 0LL;
+  v6 = (unsigned int)NumberOfBytes;
+  v15[0] = v3;
+  v17 = v5;
+  if ( IsDmarEnabled((__int64)a3) )
   {
-    ContiguousNodeMemory = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *, __int64 *, _QWORD, _DWORD, _QWORD, unsigned int, __int64 *))(*(_QWORD *)(v11 + 8) + 272LL))(
-                                       v11,
-                                       v16,
-                                       &v18,
-                                       (unsigned int)v7,
+    ContiguousNodeMemory = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *, __int64 *, _QWORD, _DWORD, _QWORD, unsigned int, __int64 *))(*(_QWORD *)(v10 + 8) + 272LL))(
+                                       v10,
+                                       v15,
+                                       &v17,
+                                       (unsigned int)v6,
                                        0,
                                        0LL,
                                        0x80000000,
-                                       &v17);
+                                       &v16);
   }
   else
   {
-    ContiguousNodeMemory = MmAllocateContiguousNodeMemory(v7, v8, v9, v10, 4u, 0x80000000);
+    ContiguousNodeMemory = MmAllocateContiguousNodeMemory(v6, v7, v8, v9, 4u, 0x80000000);
   }
-  v13 = ContiguousNodeMemory;
+  v12 = ContiguousNodeMemory;
   if ( ContiguousNodeMemory )
   {
     ContiguousNodeMemory[105] = 0LL;
     if ( a3[702] )
     {
-      v14 = (char *)(ContiguousNodeMemory + 107);
-      v13[105] = v14;
-      *(_OWORD *)v14 = 0LL;
-      *((_QWORD *)v14 + 2) = 0LL;
+      v13 = (char *)(ContiguousNodeMemory + 107);
+      v12[105] = v13;
+      *(_OWORD *)v13 = 0LL;
+      *((_QWORD *)v13 + 2) = 0LL;
     }
-    v13[3] = v17;
-    *((_DWORD *)v13 + 4) = v7;
+    v12[3] = v16;
+    *((_DWORD *)v12 + 4) = v6;
   }
-  return v13;
+  return v12;
 }

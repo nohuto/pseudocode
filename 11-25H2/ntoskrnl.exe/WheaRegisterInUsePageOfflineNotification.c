@@ -35,7 +35,7 @@ NTSTATUS __stdcall WheaRegisterInUsePageOfflineNotification(PFN_IN_USE_PAGE_OFFL
   Pool2[2] = Callback;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v8 = KeAbPreAcquire((__int64)&WheapInUsePageOfflineNotifyLock, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&WheapInUsePageOfflineNotifyLock, 0LL);
   v9 = _interlockedbittestandset64((volatile signed __int32 *)&WheapInUsePageOfflineNotifyLock, 0LL);
   v10 = v8;
   if ( v9 )

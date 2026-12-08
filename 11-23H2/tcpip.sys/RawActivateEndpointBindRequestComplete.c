@@ -13,9 +13,7 @@ void __fastcall RawActivateEndpointBindRequestComplete(_QWORD *P, __int64 a2, __
   __int64 v3; // rbx
   unsigned int v5; // esi
   KSPIN_LOCK *v7; // rcx
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // rcx
+  __int64 v8; // rcx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   v3 = P[1];
@@ -54,10 +52,10 @@ void __fastcall RawActivateEndpointBindRequestComplete(_QWORD *P, __int64 a2, __
     *(_DWORD *)(v3 + 24) |= 4u;
     KeReleaseInStackQueuedSpinLock(&LockHandle);
   }
-  v10 = P[1];
-  if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v10 + 16), 0xFFFFFFFF) == 1 )
+  v8 = P[1];
+  if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v8 + 16), 0xFFFFFFFF) == 1 )
   {
-    RawCleanupEndpoint((char *)v10, v8, v9);
+    RawCleanupEndpoint((char *)v8);
   }
   if ( a3 != -1 )
   {

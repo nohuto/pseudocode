@@ -49,53 +49,52 @@ __int64 __fastcall Endpoint_Create(__int64 a1, __int64 a2, __int64 a3, __int64 a
   int v30; // ebx
   __int64 v31; // rax
   __int64 v32; // rax
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  _QWORD *v35; // rax
-  __int64 v36; // rdx
-  __int64 v37; // rcx
-  __int64 v38; // r8
-  __int64 v39; // r9
-  int v40; // eax
+  __int64 v33; // rcx
+  _QWORD *v34; // rax
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  __int64 v37; // r8
+  __int64 v38; // r9
+  int v39; // eax
+  __int64 v40; // rax
   __int64 v41; // rax
-  __int64 v42; // rax
-  _BYTE *v43; // rsi
-  __int64 v44; // rax
+  _BYTE *v42; // rsi
+  __int64 v43; // rax
   int ContextSize; // eax
-  unsigned int v46; // edx
-  __int64 v47; // rax
+  unsigned int v45; // edx
+  __int64 v46; // rax
   __int64 WdfQueue; // rax
+  __int64 v48; // rcx
   __int64 v49; // rcx
-  __int64 v50; // rcx
   int MessageGuid; // [rsp+20h] [rbp-B1h]
-  __int64 v53; // [rsp+28h] [rbp-A9h]
-  __int64 v54; // [rsp+30h] [rbp-A1h]
-  char v55[8]; // [rsp+38h] [rbp-99h]
-  char v56[8]; // [rsp+60h] [rbp-71h] BYREF
-  __int128 v57; // [rsp+68h] [rbp-69h] BYREF
-  __int128 v58; // [rsp+78h] [rbp-59h]
-  __int128 v59; // [rsp+88h] [rbp-49h]
-  void *v60; // [rsp+98h] [rbp-39h]
-  __int128 v61; // [rsp+A0h] [rbp-31h] BYREF
-  __int128 v62; // [rsp+B0h] [rbp-21h]
-  __int64 v63; // [rsp+C0h] [rbp-11h]
-  __int64 v64; // [rsp+C8h] [rbp-9h]
-  __int64 v65; // [rsp+130h] [rbp+5Fh] BYREF
+  __int64 v52; // [rsp+28h] [rbp-A9h]
+  __int64 v53; // [rsp+30h] [rbp-A1h]
+  char v54[8]; // [rsp+38h] [rbp-99h]
+  char v55[8]; // [rsp+60h] [rbp-71h] BYREF
+  __int128 v56; // [rsp+68h] [rbp-69h] BYREF
+  __int128 v57; // [rsp+78h] [rbp-59h]
+  __int128 v58; // [rsp+88h] [rbp-49h]
+  void *v59; // [rsp+98h] [rbp-39h]
+  __int128 v60; // [rsp+A0h] [rbp-31h] BYREF
+  __int128 v61; // [rsp+B0h] [rbp-21h]
+  __int64 v62; // [rsp+C0h] [rbp-11h]
+  __int64 v63; // [rsp+C8h] [rbp-9h]
+  __int64 v64; // [rsp+130h] [rbp+5Fh] BYREF
 
-  v65 = a3;
-  LODWORD(v60) = 0;
-  *(_QWORD *)v56 = 0LL;
-  LODWORD(v63) = 0;
+  v64 = a3;
+  LODWORD(v59) = 0;
+  *(_QWORD *)v55 = 0LL;
+  LODWORD(v62) = 0;
+  v56 = 0LL;
   v57 = 0LL;
   v58 = 0LL;
-  v59 = 0LL;
+  v60 = 0LL;
   v61 = 0LL;
-  v62 = 0LL;
   v9 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
          WdfDriverGlobals,
          a1,
          off_140070310);
-  v64 = *(_QWORD *)(v9 + 88);
+  v63 = *(_QWORD *)(v9 + 88);
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
   {
     v10 = *(_BYTE *)(a4 + 2) >> 7;
@@ -103,7 +102,7 @@ __int64 __fastcall Endpoint_Create(__int64 a1, __int64 a2, __int64 a3, __int64 a
             WdfDriverGlobals,
             a2,
             off_1400701A8);
-    *(_DWORD *)&v55[4] = HIDWORD(a4);
+    *(_DWORD *)&v54[4] = HIDWORD(a4);
     WPP_RECORDER_SF_ddqDdd(
       *(PVOID *)(v9 + 72),
       *(_WORD *)(a4 + 4) & 0x7FF,
@@ -113,29 +112,29 @@ __int64 __fastcall Endpoint_Create(__int64 a1, __int64 a2, __int64 a3, __int64 a
       *(_BYTE *)(v11 + 143),
       v10 | (2 * (*(_BYTE *)(a4 + 2) & 0x7F)));
   }
-  v57 = 0LL;
-  v60 = 0LL;
-  v58 = 0LL;
+  v56 = 0LL;
   v59 = 0LL;
+  v57 = 0LL;
+  v58 = 0LL;
   if ( WdfClientVersionHigherThanFramework )
   {
     if ( (unsigned int)WdfStructureCount <= 0x26 )
     {
-      LODWORD(v57) = -1;
+      LODWORD(v56) = -1;
     }
     else
     {
-      LODWORD(v57) = *(_DWORD *)(WdfStructures + 304);
+      LODWORD(v56) = *(_DWORD *)(WdfStructures + 304);
     }
   }
   else
   {
-    LODWORD(v57) = 56;
+    LODWORD(v56) = 56;
   }
-  v60 = off_140070068;
-  *((_QWORD *)&v58 + 1) = 0x100000001LL;
-  *((_QWORD *)&v57 + 1) = Endpoint_EvtEndpointCleanupCallback;
-  *(_QWORD *)&v58 = Endpoint_EvtDestroyCallback;
+  v59 = off_140070068;
+  *((_QWORD *)&v57 + 1) = 0x100000001LL;
+  *((_QWORD *)&v56 + 1) = Endpoint_EvtEndpointCleanupCallback;
+  *(_QWORD *)&v57 = Endpoint_EvtDestroyCallback;
   IsSecureDevice = Controller_IsSecureDevice(v9);
   v14 = v13;
   v15 = v13 + 1;
@@ -143,8 +142,8 @@ __int64 __fastcall Endpoint_Create(__int64 a1, __int64 a2, __int64 a3, __int64 a
   {
     v14 = v13 + 1;
   }
-  DWORD2(v58) = v14;
-  ClearStallContext = qword_140070D30(UcxDriverGlobals, a2, &v65, &v57, v56);
+  DWORD2(v57) = v14;
+  ClearStallContext = qword_140070D30(UcxDriverGlobals, a2, &v64, &v56, v55);
   if ( ClearStallContext >= 0 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -154,76 +153,76 @@ __int64 __fastcall Endpoint_Create(__int64 a1, __int64 a2, __int64 a3, __int64 a
               WdfDriverGlobals,
               a2,
               off_1400701A8);
-      LODWORD(v54) = v22 | (2 * (*(_BYTE *)(a4 + 2) & 0x7F));
-      LODWORD(v53) = *(unsigned __int8 *)(v23 + 143);
+      LODWORD(v53) = v22 | (2 * (*(_BYTE *)(a4 + 2) & 0x7F));
+      LODWORD(v52) = *(unsigned __int8 *)(v23 + 143);
       WPP_RECORDER_SF_ddq(
         *(PVOID *)(v9 + 72),
         4u,
         0xDu,
         0x11u,
         (LPGUID)&WPP_73a6940b8b30319d392689f20ef9bf7c_Traceguids,
+        v52,
         v53,
-        v54,
-        *(_QWORD *)v56);
+        *(_QWORD *)v55);
     }
     v24 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD, void *))(WdfFunctions_01033 + 1616))(
             WdfDriverGlobals,
-            *(_QWORD *)v56,
+            *(_QWORD *)v55,
             off_140070068);
     KeInitializeEvent((PRKEVENT)(v24 + 48), NotificationEvent, 0);
-    v63 = 0LL;
-    v61 = 0LL;
     v62 = 0LL;
+    v60 = 0LL;
+    v61 = 0LL;
     if ( WdfClientVersionHigherThanFramework )
     {
       if ( (unsigned int)WdfStructureCount <= 0x37 )
       {
-        LODWORD(v61) = -1;
+        LODWORD(v60) = -1;
       }
       else
       {
-        LODWORD(v61) = *(_DWORD *)(WdfStructures + 440);
+        LODWORD(v60) = *(_DWORD *)(WdfStructures + 440);
       }
     }
     else
     {
-      LODWORD(v61) = 40;
+      LODWORD(v60) = 40;
     }
-    LODWORD(v62) = 0;
-    *((_QWORD *)&v61 + 1) = Endpoint_WdfEvtStateMachineTimer;
-    BYTE4(v62) = 1;
-    DWORD2(v62) = 0;
-    v25 = v63;
+    LODWORD(v61) = 0;
+    *((_QWORD *)&v60 + 1) = Endpoint_WdfEvtStateMachineTimer;
+    BYTE4(v61) = 1;
+    DWORD2(v61) = 0;
+    v25 = v62;
     if ( (*(_DWORD *)(v9 + 744) & 0x40000) != 0 )
     {
       v25 = 1;
     }
-    LOBYTE(v63) = v25;
-    v60 = 0LL;
+    LOBYTE(v62) = v25;
+    v59 = 0LL;
+    v56 = 0LL;
     v57 = 0LL;
     v58 = 0LL;
-    v59 = 0LL;
     if ( WdfClientVersionHigherThanFramework )
     {
       if ( (unsigned int)WdfStructureCount <= 0x26 )
       {
-        LODWORD(v57) = -1;
+        LODWORD(v56) = -1;
       }
       else
       {
-        LODWORD(v57) = *(_DWORD *)(WdfStructures + 304);
+        LODWORD(v56) = *(_DWORD *)(WdfStructures + 304);
       }
     }
     else
     {
-      LODWORD(v57) = 56;
+      LODWORD(v56) = 56;
     }
-    *(_QWORD *)&v59 = *(_QWORD *)v56;
-    *((_QWORD *)&v58 + 1) = 0x100000001LL;
+    *(_QWORD *)&v58 = *(_QWORD *)v55;
+    *((_QWORD *)&v57 + 1) = 0x100000001LL;
     ClearStallContext = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int128 *, __int128 *, __int64))(WdfFunctions_01033 + 2544))(
                           WdfDriverGlobals,
-                          &v61,
-                          &v57,
+                          &v60,
+                          &v56,
                           v24 + 1328);
     if ( ClearStallContext >= 0 )
     {
@@ -241,16 +240,16 @@ __int64 __fastcall Endpoint_Create(__int64 a1, __int64 a2, __int64 a3, __int64 a
                   WdfDriverGlobals,
                   a2,
                   off_1400701A8);
-          LODWORD(v54) = v30 | (2 * (*(_BYTE *)(a4 + 2) & 0x7F));
-          LODWORD(v53) = *(unsigned __int8 *)(v31 + 143);
+          LODWORD(v53) = v30 | (2 * (*(_BYTE *)(a4 + 2) & 0x7F));
+          LODWORD(v52) = *(unsigned __int8 *)(v31 + 143);
           WPP_RECORDER_SF_DD(
             *(PVOID *)(v9 + 72),
             2u,
             0xDu,
             0x13u,
             (LPGUID)&WPP_73a6940b8b30319d392689f20ef9bf7c_Traceguids,
-            v53,
-            v54);
+            v52,
+            v53);
         }
         return (unsigned int)-1073741670;
       }
@@ -270,29 +269,29 @@ __int64 __fastcall Endpoint_Create(__int64 a1, __int64 a2, __int64 a3, __int64 a
               WdfDriverGlobals,
               a2,
               off_1400701A8);
-      v34 = a5;
+      v33 = a5;
       *(_QWORD *)(v24 + 16) = v32;
       *(_QWORD *)(v24 + 152) = 0LL;
       *(_QWORD *)(v24 + 296) = 0LL;
       *(_DWORD *)(v24 + 104) = *(_DWORD *)a4;
       *(_WORD *)(v24 + 108) = *(_WORD *)(a4 + 4);
       *(_BYTE *)(v24 + 110) = *(_BYTE *)(a4 + 6);
-      if ( v34 )
+      if ( v33 )
       {
-        *(_DWORD *)(v24 + 119) = *(_DWORD *)v34;
-        *(_WORD *)(v24 + 123) = *(_WORD *)(v34 + 4);
+        *(_DWORD *)(v24 + 119) = *(_DWORD *)v33;
+        *(_WORD *)(v24 + 123) = *(_WORD *)(v33 + 4);
       }
       if ( a6 )
       {
         *(_QWORD *)(v24 + 125) = *a6;
       }
-      if ( (unsigned int)Feature_EUSB2__private_IsEnabledDeviceUsageNoInline(v34, v33) )
+      if ( (unsigned int)Feature_EUSB2__private_IsEnabledDeviceUsageNoInline() )
       {
-        v35 = a7;
+        v34 = a7;
         if ( a7 )
         {
           *(_BYTE *)(v24 + 43) = 1;
-          *(_QWORD *)(v24 + 111) = *v35;
+          *(_QWORD *)(v24 + 111) = *v34;
         }
         else
         {
@@ -302,24 +301,24 @@ __int64 __fastcall Endpoint_Create(__int64 a1, __int64 a2, __int64 a3, __int64 a
       Endpoint_SetType(v24);
       if ( *(_DWORD *)(v24 + 136) == 1 || (unsigned int)(*(_DWORD *)(v24 + 136) - 2) < 2 )
       {
-        v40 = 2 * (*(_BYTE *)(v24 + 106) & 0xF);
+        v39 = 2 * (*(_BYTE *)(v24 + 106) & 0xF);
       }
       else
       {
-        v40 = (2 * (*(_BYTE *)(v24 + 106) & 0xF)) | 1;
+        v39 = (2 * (*(_BYTE *)(v24 + 106) & 0xF)) | 1;
       }
-      *(_DWORD *)(v24 + 160) = v40;
-      ClearStallContext = XilEndpoint_Create(v37, v36, v38, v39);
+      *(_DWORD *)(v24 + 160) = v39;
+      ClearStallContext = XilEndpoint_Create(v36, v35, v37, v38);
       if ( ClearStallContext >= 0 )
       {
-        v41 = *(_QWORD *)(v24 + 16);
+        v40 = *(_QWORD *)(v24 + 16);
         *(_QWORD *)(v24 + 288) = 0LL;
-        if ( *(_DWORD *)(v41 + 20) == 3 && (*(_BYTE *)(v24 + 107) & 3) == 2 && (*(_BYTE *)(v24 + 122) & 0x1F) != 0 )
+        if ( *(_DWORD *)(v40 + 20) == 3 && (*(_BYTE *)(v24 + 107) & 3) == 2 && (*(_BYTE *)(v24 + 122) & 0x1F) != 0 )
         {
-          v42 = *(_QWORD *)v24;
-          v43 = (_BYTE *)(v24 + 41);
+          v41 = *(_QWORD *)v24;
+          v42 = (_BYTE *)(v24 + 41);
           *(_BYTE *)(v24 + 41) = 1;
-          if ( (*(_DWORD *)(v42 + 736) & 0x200000) != 0 )
+          if ( (*(_DWORD *)(v41 + 736) & 0x200000) != 0 )
           {
             ClearStallContext = Endpoint_CreateClearStallContext(v24);
             if ( ClearStallContext < 0 )
@@ -328,57 +327,57 @@ __int64 __fastcall Endpoint_Create(__int64 a1, __int64 a2, __int64 a3, __int64 a
               {
                 return (unsigned int)ClearStallContext;
               }
-              v44 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
+              v43 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
                       WdfDriverGlobals,
                       a2,
                       off_1400701A8);
-              *(_DWORD *)v55 = ClearStallContext;
+              *(_DWORD *)v54 = ClearStallContext;
               v19 = 21;
-              LODWORD(v54) = *(_DWORD *)(v24 + 160);
-              LODWORD(v53) = *(unsigned __int8 *)(v44 + 143);
+              LODWORD(v53) = *(_DWORD *)(v24 + 160);
+              LODWORD(v52) = *(unsigned __int8 *)(v43 + 143);
               goto LABEL_32;
             }
-            ContextSize = XilRegister_GetContextSize(v64);
-            v46 = 2112;
+            ContextSize = XilRegister_GetContextSize(v63);
+            v45 = 2112;
             if ( ContextSize != 1 )
             {
-              v46 = 1056;
+              v45 = 1056;
             }
-            *(_QWORD *)(v24 + 288) = XilEndpoint_AcquireBuffer((_BYTE *)v24, v46, (void **)v24, 0x33747045u);
+            *(_QWORD *)(v24 + 288) = XilEndpoint_AcquireBuffer((_BYTE *)v24, v45, (void **)v24, 0x33747045u);
           }
         }
         else
         {
-          v43 = (_BYTE *)(v24 + 41);
+          v42 = (_BYTE *)(v24 + 41);
           *(_BYTE *)(v24 + 41) = 0;
         }
-        ClearStallContext = TR_Create(v9, v24, *(__int64 *)v56, *v43 != 0, (__int64 *)(v24 + 96));
+        ClearStallContext = TR_Create(v9, v24, *(__int64 *)v55, *v42 != 0, (__int64 *)(v24 + 96));
         if ( ClearStallContext >= 0 )
         {
           WdfQueue = TR_GetWdfQueue(*(_QWORD *)(v24 + 96));
-          ((void (__fastcall *)(__int64, _QWORD, __int64))qword_140070D58)(UcxDriverGlobals, *(_QWORD *)v56, WdfQueue);
+          ((void (__fastcall *)(__int64, _QWORD, __int64))qword_140070D58)(UcxDriverGlobals, *(_QWORD *)v55, WdfQueue);
           if ( *(_DWORD *)(v24 + 160) == 1 )
           {
             *(_QWORD *)(*(_QWORD *)(v24 + 16) + 184LL) = v24;
           }
-          v49 = *(_QWORD *)(v24 + 16);
-          *(_QWORD *)(v24 + 24) = *(_QWORD *)v56;
-          UsbDevice_AddEndpointToDeviceEndpointList(v49, *(__int64 *)v56, (_QWORD *)(v24 + 72));
-          Etw_EndpointCreate(v50, (_QWORD *)v24);
+          v48 = *(_QWORD *)(v24 + 16);
+          *(_QWORD *)(v24 + 24) = *(_QWORD *)v55;
+          UsbDevice_AddEndpointToDeviceEndpointList(v48, *(__int64 *)v55, (_QWORD *)(v24 + 72));
+          Etw_EndpointCreate(v49, (_QWORD *)v24);
           return (unsigned int)ClearStallContext;
         }
         if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
           return (unsigned int)ClearStallContext;
         }
-        v47 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
+        v46 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
                 WdfDriverGlobals,
                 a2,
                 off_1400701A8);
-        *(_DWORD *)v55 = ClearStallContext;
+        *(_DWORD *)v54 = ClearStallContext;
         v19 = 22;
-        LODWORD(v54) = *(_DWORD *)(v24 + 160);
-        LODWORD(v53) = *(unsigned __int8 *)(v47 + 143);
+        LODWORD(v53) = *(_DWORD *)(v24 + 160);
+        LODWORD(v52) = *(unsigned __int8 *)(v46 + 143);
 LABEL_32:
         v20 = 13;
         v21 = 2;
@@ -408,9 +407,9 @@ LABEL_32:
               off_1400701A8);
       v19 = 18;
     }
-    *(_DWORD *)v55 = ClearStallContext;
-    LODWORD(v54) = v26 | (2 * (*(_BYTE *)(a4 + 2) & 0x7F));
-    LODWORD(v53) = *(unsigned __int8 *)(v27 + 143);
+    *(_DWORD *)v54 = ClearStallContext;
+    LODWORD(v53) = v26 | (2 * (*(_BYTE *)(a4 + 2) & 0x7F));
+    LODWORD(v52) = *(unsigned __int8 *)(v27 + 143);
     goto LABEL_32;
   }
   if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
@@ -421,11 +420,11 @@ LABEL_32:
             a2,
             off_1400701A8);
     v19 = v15 + 14;
-    *(_DWORD *)v55 = ClearStallContext;
+    *(_DWORD *)v54 = ClearStallContext;
     v20 = v15 + 11;
     v21 = v15;
-    LODWORD(v54) = v17 | (2 * (*(_BYTE *)(a4 + 2) & 0x7F));
-    LODWORD(v53) = *(unsigned __int8 *)(v18 + 143);
+    LODWORD(v53) = v17 | (2 * (*(_BYTE *)(a4 + 2) & 0x7F));
+    LODWORD(v52) = *(unsigned __int8 *)(v18 + 143);
 LABEL_13:
     WPP_RECORDER_SF_ddd(
       *(PVOID *)(v9 + 72),
@@ -433,9 +432,9 @@ LABEL_13:
       v20,
       v19,
       (LPGUID)&WPP_73a6940b8b30319d392689f20ef9bf7c_Traceguids,
+      v52,
       v53,
-      v54,
-      *(_QWORD *)v55);
+      *(_QWORD *)v54);
   }
   return (unsigned int)ClearStallContext;
 }

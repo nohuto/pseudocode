@@ -46,7 +46,7 @@ LABEL_13:
   v10 = *(_DWORD *)(v9 + v8 + 4);
   if ( *(_DWORD *)(v9 + v8 + 12) == 1 )
   {
-    v10 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v10, (__int64)a3, v9);
+    v10 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v10);
   }
   ExpressionTypeByteSize = GetExpressionTypeByteSize(v10);
   v15 = ExpressionTypeByteSize;

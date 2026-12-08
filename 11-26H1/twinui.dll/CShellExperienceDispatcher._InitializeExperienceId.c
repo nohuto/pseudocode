@@ -22,20 +22,19 @@ __int64 __fastcall CShellExperienceDispatcher::_InitializeExperienceId(
 {
   CShellExperienceDispatcher *v4; // rcx
   int ExperienceIdForView; // ebx
-  __int64 *v6; // rax
-  _QWORD *v7; // rcx
-  _QWORD *v8; // rax
-  int (__fastcall ****v9)(_QWORD, GUID *, __int64 *); // r8
-  _QWORD *v10; // rax
-  __int64 v11; // rbx
-  char v12; // si
-  char v13; // r12
-  int v15; // eax
-  __int64 v16; // [rsp+38h] [rbp-18h] BYREF
-  _QWORD v17[2]; // [rsp+40h] [rbp-10h] BYREF
+  _QWORD *v6; // rcx
+  _QWORD *v7; // rax
+  int (__fastcall ****v8)(_QWORD, GUID *, __int64 *); // r8
+  _QWORD *v9; // rax
+  __int64 v10; // rbx
+  char v11; // si
+  char v12; // r12
+  int v14; // eax
+  __int64 v15; // [rsp+38h] [rbp-18h] BYREF
+  _QWORD v16[2]; // [rsp+40h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
   HSTRING string; // [rsp+90h] [rbp+40h] BYREF
-  __int64 v20; // [rsp+98h] [rbp+48h] BYREF
+  __int64 v19; // [rsp+98h] [rbp+48h] BYREF
 
   string = 0LL;
   WindowsDeleteString(0LL);
@@ -44,23 +43,22 @@ __int64 __fastcall CShellExperienceDispatcher::_InitializeExperienceId(
   if ( ExperienceIdForView >= 0 )
   {
     AcquireSRWLockExclusive(this + 38);
-    v6 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-           (__int64)&this[30],
-           &v16);
-    v8 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-           v7,
-           v17,
-           *v6);
+    std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+      (__int64)&this[30],
+      &v15);
+    v7 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+           v6,
+           v16);
     std::find_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ShellExperienceView>>>,ShellExperienceViewFindByView>(
-      &v20,
-      (int (__fastcall ****)(_QWORD, GUID *, __int64 *))*v8,
-      v9,
+      &v19,
+      (int (__fastcall ****)(_QWORD, GUID *, __int64 *))*v7,
+      v8,
       a2);
-    v10 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-            (__int64)&this[30],
-            v17);
-    v11 = v20;
-    if ( v20 == *v10 )
+    v9 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+           (__int64)&this[30],
+           v16);
+    v10 = v19;
+    if ( v19 == *v9 )
     {
       if ( this != (RTL_SRWLOCK *)-304LL )
       {
@@ -69,39 +67,39 @@ __int64 __fastcall CShellExperienceDispatcher::_InitializeExperienceId(
     }
     else
     {
-      if ( *(_QWORD *)(v20 + 8) )
+      if ( *(_QWORD *)(v19 + 8) )
       {
-        v12 = 0;
-        v13 = *(_BYTE *)(v20 + 16);
-        *(_BYTE *)(v20 + 16) = 0;
+        v11 = 0;
+        v12 = *(_BYTE *)(v19 + 16);
+        *(_BYTE *)(v19 + 16) = 0;
       }
       else
       {
+        v11 = 1;
         v12 = 1;
-        v13 = 1;
         WindowsDeleteString(0LL);
-        *(_QWORD *)(v11 + 8) = 0LL;
-        *(_QWORD *)(v11 + 8) = string;
+        *(_QWORD *)(v10 + 8) = 0LL;
+        *(_QWORD *)(v10 + 8) = string;
         string = 0LL;
       }
       if ( this != (RTL_SRWLOCK *)-304LL )
       {
         ReleaseSRWLockExclusive(this + 38);
       }
-      if ( v12 )
+      if ( v11 )
       {
-        v15 = CShellExperienceDispatcher::_NotifyListener((__int64)this, (__int64)a2, 0, 0LL, 0LL);
-        if ( v15 < 0 )
+        v14 = CShellExperienceDispatcher::_NotifyListener((__int64)this, (__int64)a2, 0, 0LL, 0LL);
+        if ( v14 < 0 )
         {
           wil::details::in1diag3::_Log_Hr(
             retaddr,
             1170LL,
             (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellex"
                      "periencedispatcher.cpp",
-            (const char *)(unsigned int)v15);
+            (const char *)(unsigned int)v14);
         }
       }
-      if ( v13 )
+      if ( v12 )
       {
         CShellExperienceDispatcher::_FlushQueuedEvents(this, a2);
       }

@@ -13,37 +13,34 @@
  *     RawInputManagerDeviceObjectReference
  */
 
-__int64 __fastcall CBaseInput::RIMDeviceCallback_Created(
-        CBaseInput *this,
-        struct RawInputManagerDeviceObject *a2,
-        __int64 a3)
+__int64 __fastcall CBaseInput::RIMDeviceCallback_Created(CBaseInput *this, struct RawInputManagerDeviceObject *a2)
 {
-  unsigned int v5; // edi
-  __int64 v6; // rax
-  __int64 v7; // rsi
-  __int64 v8; // rcx
-  const struct CONTAINER_ID *v9; // r8
-  int v11; // [rsp+38h] [rbp+10h] BYREF
+  unsigned int v4; // edi
+  __int64 v5; // rax
+  __int64 v6; // rsi
+  __int64 v7; // rcx
+  const struct CONTAINER_ID *v8; // r8
+  int v10; // [rsp+38h] [rbp+10h] BYREF
 
-  v5 = 0;
-  v6 = HMCreateHandleForObject((__int64)a2 + 72, 0x13u, a3);
-  v7 = v6;
-  if ( v6 )
+  v4 = 0;
+  v5 = HMCreateHandleForObject((__int64)a2 + 72, 0x13u);
+  v6 = v5;
+  if ( v5 )
   {
     if ( (*(unsigned __int8 (__fastcall **)(CBaseInput *, struct RawInputManagerDeviceObject *, __int64))(*(_QWORD *)this + 80LL))(
            this,
            a2,
-           v6) )
+           v5) )
     {
-      *(_QWORD *)(v7 + 56) = **((_QWORD **)this + 158);
-      **((_QWORD **)this + 158) = v7;
+      *(_QWORD *)(v6 + 56) = **((_QWORD **)this + 158);
+      **((_QWORD **)this + 158) = v6;
       RawInputManagerDeviceObjectReference(a2);
-      if ( isRootPartition(v8) && CIVChannel::ContainerConnected(*((_DWORD *)this + 324)) )
+      if ( isRootPartition(v7) && CIVChannel::ContainerConnected(*((_DWORD *)this + 324)) )
       {
         if ( KeGetCurrentThread() == *(struct _KTHREAD **)(*((_QWORD *)a2 + 51) + 40LL) )
         {
-          v11 = 0;
-          IVRootDeliver::PnP::SendRootPnpCreated(a2, (struct RawInputManagerDeviceObject *)&v11, v9);
+          v10 = 0;
+          IVRootDeliver::PnP::SendRootPnpCreated(a2, (struct RawInputManagerDeviceObject *)&v10, v8);
         }
         else
         {
@@ -54,9 +51,9 @@ __int64 __fastcall CBaseInput::RIMDeviceCallback_Created(
     }
     else
     {
-      HMMarkObjectDestroy((_DWORD *)v7);
-      HMRemoveHandleForObject((int *)v7);
+      HMMarkObjectDestroy((_DWORD *)v6);
+      HMRemoveHandleForObject((int *)v6);
     }
   }
-  return v5;
+  return v4;
 }

@@ -14,7 +14,7 @@
 __int64 __fastcall RemoteShadowStart(volatile void *a1, unsigned int a2)
 {
   SIZE_T v2; // rsi
-  int v3; // edx
+  __int64 v3; // rdx
   __int64 RemoteContext; // r14
   char v5; // bl
   unsigned int *v6; // rcx
@@ -27,32 +27,21 @@ __int64 __fastcall RemoteShadowStart(volatile void *a1, unsigned int a2)
   __int64 v13; // r9
   void *v15; // rax
   void *v16; // rdi
-  int v17; // edx
-  int v18; // ecx
-  __int64 v19; // r8
-  int v20; // edx
-  int v21; // ecx
-  __int64 v22; // r8
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  __int64 v19; // rdx
+  __int64 v20; // rcx
   Gre::Base *RemoteHDEV; // rax
-  __int64 v24; // rbx
-  __int64 v25; // rax
-  __int64 v26; // r8
-  __int64 v27; // r9
-  int v28; // ebx
-  int v29; // edx
-  int v30; // ecx
-  __int64 v31; // r8
-  __int64 v32; // rax
-  __int64 v33; // rdx
-  __int64 v34; // r8
-  __int64 v35; // r9
-  __int64 v36; // rdx
-  __int64 v37; // r8
-  __int64 v38; // r9
-  int v39; // edx
-  int v40; // ecx
-  __int64 v41; // r8
-  __int64 v42; // rax
+  __int64 v22; // rbx
+  __int64 v23; // rax
+  int v24; // ebx
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  __int64 v27; // rax
+  __int64 v28; // rdx
+  __int64 v29; // rdx
+  __int64 v30; // rcx
+  __int64 v31; // rax
 
   v2 = a2;
   RemoteContext = GreGetRemoteContext();
@@ -63,7 +52,7 @@ __int64 __fastcall RemoteShadowStart(volatile void *a1, unsigned int a2)
   v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
   if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState((unsigned int)&WPP_RECORDER_INITIALIZED, v3, WPP_GLOBAL_Control);
+    UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v3);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
       v5,
@@ -87,26 +76,26 @@ __int64 __fastcall RemoteShadowStart(volatile void *a1, unsigned int a2)
     ExRaiseStatus(STATUS_NO_MEMORY);
   }
   memmove(v15, (const void *)a1, v2);
-  if ( *(_DWORD *)(W32GetUserSessionState(v18, v17, v19) + 70132) )
+  if ( *(_DWORD *)(W32GetUserSessionState(v18, v17) + 70132) )
   {
-    RemoteHDEV = *(Gre::Base **)(W32GetUserSessionState(v21, v20, v22) + 70176);
+    RemoteHDEV = *(Gre::Base **)(W32GetUserSessionState(v20, v19) + 70176);
   }
   else
   {
-    v24 = *(_QWORD *)(RemoteContext + 40);
-    v25 = W32GetUserSessionState(v21, v20, v22);
-    RemoteHDEV = (Gre::Base *)GetRemoteHDEV(*(unsigned __int16 *)(v25 + 70120), v24, v26, v27);
+    v22 = *(_QWORD *)(RemoteContext + 40);
+    v23 = W32GetUserSessionState(v20, v19);
+    RemoteHDEV = (Gre::Base *)GetRemoteHDEV(*(unsigned __int16 *)(v23 + 70120), v22);
   }
-  v28 = bDrvShadowConnect(RemoteHDEV, (__int64)v16, v2);
+  v24 = bDrvShadowConnect(RemoteHDEV, (__int64)v16, v2);
   Win32FreePool(v16);
-  if ( !v28 )
+  if ( !v24 )
   {
     return 3221880856LL;
   }
-  v32 = W32GetUserSessionState(v30, v29, v31);
-  RemoteRedrawScreen((void **)(v32 + 20320), v33, v34, v35);
-  SetPointer(1LL, v36, v37, v38);
-  v42 = W32GetUserSessionState(v40, v39, v41);
-  *(_DWORD *)(*(_QWORD *)(v42 + 21040) + 2236LL) |= 2u;
+  v27 = W32GetUserSessionState(v26, v25);
+  RemoteRedrawScreen((void **)(v27 + 20320), v28);
+  SetPointer(1LL);
+  v31 = W32GetUserSessionState(v30, v29);
+  *(_DWORD *)(*(_QWORD *)(v31 + 21040) + 2236LL) |= 2u;
   return 0LL;
 }

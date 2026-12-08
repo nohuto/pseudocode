@@ -24,10 +24,9 @@ __int64 *__fastcall CbsSession::FeaturesOfCapability<CbsLanguageFeature,bool (Cb
   _QWORD v11[2]; // [rsp+60h] [rbp-1h] BYREF
   __int128 Buf1; // [rsp+70h] [rbp+Fh] BYREF
   __int128 v13; // [rsp+80h] [rbp+1Fh]
-  __int64 *v14; // [rsp+90h] [rbp+2Fh] BYREF
+  _QWORD *v14; // [rsp+90h] [rbp+2Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+57h]
 
-  v14 = a2;
   v10[1] = 0LL;
   v10[0] = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3);
   v10[2] = 0LL;

@@ -47,7 +47,7 @@ __int64 __fastcall MiUnlockImageSection(__int64 a1, volatile signed __int32 *a2,
   }
   if ( !CurrentIrql )
   {
-    return KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    return KeLeaveCriticalRegionThread();
   }
   return result;
 }

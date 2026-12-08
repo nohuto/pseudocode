@@ -89,52 +89,50 @@ NTSTATUS NtCreateUserProcess(
   __int64 v20; // r9
   KPROCESSOR_MODE v21; // r14
   unsigned __int8 v22; // bl
-  __int64 v23; // rdx
-  __int64 v24; // rcx
-  int v25; // eax
-  char v26; // r12
-  int v27; // eax
-  int v28; // ecx
+  __int64 v23; // rcx
+  int v24; // eax
+  char v25; // r12
+  int v26; // eax
+  int v27; // ecx
   char P1Home; // r15
-  int v30; // esi
-  int v31; // eax
-  int v32; // ecx
-  int v33; // esi
-  int v34; // eax
-  BOOLEAN v35; // r12
-  int v36; // eax
+  int v29; // esi
+  int v30; // eax
+  int v31; // ecx
+  int v32; // esi
+  int v33; // eax
+  BOOLEAN v34; // r12
+  int v35; // eax
   int P1Home_low; // ecx
-  __int64 v38; // rdx
-  unsigned __int8 v39; // bl
-  __int64 v40; // rdx
-  __int64 v41; // rcx
-  unsigned __int8 v42; // bl
-  ULONG v43; // esi
-  int v44; // ecx
-  unsigned __int64 v45; // rax
-  void *v46; // rsp
+  __int64 v37; // rdx
+  unsigned __int8 v38; // bl
+  __int64 v39; // rcx
+  unsigned __int8 v40; // bl
+  ULONG v41; // esi
+  int v42; // ecx
+  unsigned __int64 v43; // rax
+  void *v44; // rsp
   __int64 High_high; // rax
   unsigned __int64 Dr7; // r12
   __int64 High; // rax
   unsigned __int64 Dr0; // rsi
-  unsigned int v51; // eax
-  unsigned int v52; // eax
-  unsigned __int16 *v53; // rax
+  unsigned int v49; // eax
+  unsigned int v50; // eax
+  unsigned __int16 *v51; // rax
   int inserted; // ebx
   __int64 ProcessServerSilo; // rax
-  _OWORD *v56; // rax
-  unsigned __int64 v57; // rbx
-  KPROCESSOR_MODE v58; // dl
+  _OWORD *v54; // rax
+  unsigned __int64 v55; // rbx
+  KPROCESSOR_MODE v56; // dl
   _CONTEXT Context; // [rsp+80h] [rbp+0h] BYREF
-  ULONG v60; // [rsp+610h] [rbp+590h]
-  char v61; // [rsp+614h] [rbp+594h]
+  ULONG v58; // [rsp+610h] [rbp+590h]
+  char v59; // [rsp+614h] [rbp+594h]
   HANDLE Handle; // [rsp+618h] [rbp+598h]
-  __int64 v63[48]; // [rsp+620h] [rbp+5A0h] BYREF
-  int v64; // [rsp+7A0h] [rbp+720h]
-  HANDLE v65; // [rsp+7A8h] [rbp+728h]
-  __int128 v66; // [rsp+7B0h] [rbp+730h] BYREF
-  __int64 v67; // [rsp+7C0h] [rbp+740h]
-  char v68; // [rsp+7C8h] [rbp+748h]
+  __int64 v61[48]; // [rsp+620h] [rbp+5A0h] BYREF
+  int v62; // [rsp+7A0h] [rbp+720h]
+  HANDLE v63; // [rsp+7A8h] [rbp+728h]
+  __int128 v64; // [rsp+7B0h] [rbp+730h] BYREF
+  __int64 v65; // [rsp+7C0h] [rbp+740h]
+  char v66; // [rsp+7C8h] [rbp+748h]
 
   Context.Rbx = (unsigned __int64)ThreadHandle;
   Context.Rsp = (unsigned __int64)ProcessHandle;
@@ -152,10 +150,10 @@ NTSTATUS NtCreateUserProcess(
   memset_0(&Context.VectorRegister[17], 0, 0x190uLL);
   WORD2(Context.P1Home) = 0;
   *(_WORD *)((char *)&Context.P2Home + 1) = 0;
-  v66 = 0LL;
-  v67 = 0LL;
-  v68 = 0;
-  memset_0(v63, 0, 0x190uLL);
+  v64 = 0LL;
+  v65 = 0LL;
+  v66 = 0;
+  memset_0(v61, 0, 0x190uLL);
   Context.R11 = 0LL;
   *(_DWORD *)&Context.SegCs = 0;
   *(_QWORD *)&Context.SegGs = 0LL;
@@ -183,7 +181,7 @@ NTSTATUS NtCreateUserProcess(
   {
     return STATUS_INVALID_PARAMETER_MIX;
   }
-  v61 = PreviousMode;
+  v59 = PreviousMode;
   if ( PreviousMode )
   {
     Rsp = 0x7FFFFFFF0000LL;
@@ -213,7 +211,7 @@ NTSTATUS NtCreateUserProcess(
     {
       v18 = ProcessObjectAttributes->Attributes & 0x11FF2;
     }
-    v60 = v18;
+    v58 = v18;
   }
   memset_0(&Context.Xmm1, 0, 0x260uLL);
   if ( AttributeList )
@@ -305,10 +303,10 @@ LABEL_34:
       && (Context.Xmm2.Low & 0x10) == 0 )
     {
       LOBYTE(Context.Xmm2.Low) &= ~4u;
-      v39 = *(_BYTE *)(Process + 1530);
+      v38 = *(_BYTE *)(Process + 1530);
       BYTE5(Context.P1Home) = *(_BYTE *)(Context.Dr3 + 1529);
-      v26 = *(_BYTE *)(Context.Dr3 + 1528);
-      if ( (v14 & 0x40) != 0 && (v39 & 7) == 0 )
+      v25 = *(_BYTE *)(Context.Dr3 + 1528);
+      if ( (v14 & 0x40) != 0 && (v38 & 7) == 0 )
       {
         Info = -1073741790;
         goto LABEL_191;
@@ -318,7 +316,7 @@ LABEL_34:
                (__int64)&Context.FltSave.XmmRegisters[1],
                PreviousMode,
                v14,
-               (PS_PROTECTION)v39);
+               (PS_PROTECTION)v38);
       if ( Info < 0 )
       {
         goto LABEL_191;
@@ -355,28 +353,27 @@ LABEL_190:
   }
   if ( (v14 & 0x20000) != 0 )
   {
-    LOBYTE(v23) = 8;
-    LOBYTE(v24) = BYTE4(Context.P1Home);
-    v25 = SeCompareSigningLevels(v24, v23);
-    v26 = BYTE4(Context.P1Home);
-    if ( !v25 )
+    LOBYTE(v23) = BYTE4(Context.P1Home);
+    v24 = SeCompareSigningLevels(v23);
+    v25 = BYTE4(Context.P1Home);
+    if ( !v24 )
     {
-      v26 = 8;
+      v25 = 8;
     }
-    BYTE4(Context.P1Home) = v26;
+    BYTE4(Context.P1Home) = v25;
   }
   else
   {
-    v26 = BYTE4(Context.P1Home);
+    v25 = BYTE4(Context.P1Home);
   }
   LODWORD(Context.Rbp) = 48;
   Context.Rsi = 0LL;
-  v27 = 1600;
+  v26 = 1600;
   if ( PreviousMode != 1 )
   {
-    v27 = 576;
+    v26 = 576;
   }
-  LODWORD(Context.R8) = v27;
+  LODWORD(Context.R8) = v26;
   Context.Rdi = (unsigned __int64)(&Context.1 + 1);
   *(_OWORD *)&Context.R9 = 0LL;
   Info = 0;
@@ -441,9 +438,9 @@ LABEL_190:
   if ( Info < 0 )
   {
     Context.FltSave.XmmRegisters[12].Low = 0LL;
-    v28 = 1;
+    v27 = 1;
 LABEL_66:
-    PspUpdateCreateInfo(v28, (__int64)&Context.FltSave.XmmRegisters[1], 0LL);
+    PspUpdateCreateInfo(v27, (__int64)&Context.FltSave.XmmRegisters[1], 0LL);
     goto LABEL_191;
   }
   Context.Dr2 = 0LL;
@@ -458,45 +455,45 @@ LABEL_66:
   if ( Info >= 0 )
   {
     Context.Rdi = 0LL;
-    v30 = 4 * HIBYTE(Context.P1Home) + 1;
-    *(_DWORD *)&Context.SegGs = v30;
+    v29 = 4 * HIBYTE(Context.P1Home) + 1;
+    *(_DWORD *)&Context.SegGs = v29;
     if ( (unsigned int)Feature_TrustedLaunchHosts__private_IsEnabledDeviceUsageNoInline() )
     {
-      v31 = SeDuplicateTokenWithPredictedClaims(
+      v30 = SeDuplicateTokenWithPredictedClaims(
               (void *)Context.FltSave.XmmRegisters[11].Low,
               (void *)Context.FltSave.XmmRegisters[12].High,
               Context.VectorRegister[3].High,
               (_DWORD *)Context.VectorRegister[4].Low,
               SHIDWORD(Context.VectorRegister[3].High),
               (PVOID *)&Context.Dr1);
-      Info = v31;
-      if ( v31 < 0 )
+      Info = v30;
+      if ( v30 < 0 )
       {
         goto LABEL_191;
       }
       if ( Context.Dr1 )
       {
-        LOBYTE(v32) = 1;
-        LODWORD(Context.P1Home) = v32;
+        LOBYTE(v31) = 1;
+        LODWORD(Context.P1Home) = v31;
         LOBYTE(Context.P2Home) = 1;
       }
       else
       {
-        LOBYTE(v31) = 0;
-        LODWORD(Context.P1Home) = v31;
+        LOBYTE(v30) = 0;
+        LODWORD(Context.P1Home) = v30;
         LOBYTE(Context.P2Home) = 0;
         Context.Dr1 = Context.FltSave.XmmRegisters[11].Low;
       }
-      v33 = *(_DWORD *)&Context.SegGs;
-      LOBYTE(v34) = Context.SegGs;
+      v32 = *(_DWORD *)&Context.SegGs;
+      LOBYTE(v33) = Context.SegGs;
       if ( (Context.VectorRegister[3].High & 8) == 0 )
       {
         goto LABEL_89;
       }
-      v35 = PsDisableImpersonation(KeGetCurrentThread(), (PSE_IMPERSONATION_STATE)&Context.R14);
+      v34 = PsDisableImpersonation(KeGetCurrentThread(), (PSE_IMPERSONATION_STATE)&Context.R14);
       if ( !SeSinglePrivilegeCheck(SeTcbPrivilege, PreviousMode) )
       {
-        if ( v35 )
+        if ( v34 )
         {
           PsRestoreImpersonation(KeGetCurrentThread(), (PSE_IMPERSONATION_STATE)&Context.R14);
         }
@@ -504,24 +501,24 @@ LABEL_47:
         Info = -1073741727;
         goto LABEL_191;
       }
-      if ( v35 )
+      if ( v34 )
       {
         PsRestoreImpersonation(KeGetCurrentThread(), (PSE_IMPERSONATION_STATE)&Context.R14);
       }
-      v34 = v33 | 8;
-      v26 = BYTE4(Context.P1Home);
+      v33 = v32 | 8;
+      v25 = BYTE4(Context.P1Home);
     }
     else
     {
       if ( Context.VectorRegister[4].Low )
       {
-        v36 = SeDuplicateTokenAndAddOriginClaim(
+        v35 = SeDuplicateTokenAndAddOriginClaim(
                 Context.FltSave.XmmRegisters[11].Low,
                 (_DWORD *)Context.VectorRegister[4].Low,
                 SHIDWORD(Context.VectorRegister[3].High),
                 (PVOID *)&Context.Dr1);
         P1Home_low = LOBYTE(Context.P1Home);
-        if ( v36 >= 0 )
+        if ( v35 >= 0 )
         {
           P1Home_low = 1;
         }
@@ -532,29 +529,29 @@ LABEL_47:
       {
         LOBYTE(P1Home_low) = Context.P1Home;
       }
-      LOBYTE(v34) = v30;
-      *(_DWORD *)&Context.SegGs = v30;
+      LOBYTE(v33) = v29;
+      *(_DWORD *)&Context.SegGs = v29;
       if ( (_BYTE)P1Home_low )
       {
         goto LABEL_89;
       }
       Context.Dr1 = Context.FltSave.XmmRegisters[11].Low;
-      v34 = v30;
+      v33 = v29;
     }
-    *(_DWORD *)&Context.SegGs = v34;
+    *(_DWORD *)&Context.SegGs = v33;
 LABEL_89:
     Info = MmCreateSpecialImageSection(
              (__int64 *)&Context.FltSave.XmmRegisters[13],
              (__int64)&Context.Rbp,
              Context.Dr1,
-             v26,
+             v25,
              Context.FltSave.XmmRegisters[12].Low,
-             v34);
+             v33);
     if ( Info < 0 )
     {
 LABEL_110:
       Context.FltSave.XmmRegisters[13].Low = 0LL;
-      v28 = 2;
+      v27 = 2;
       goto LABEL_66;
     }
     while ( 1 )
@@ -573,14 +570,14 @@ LABEL_110:
         Context.FltSave.XmmRegisters[14].Low = 0LL;
         goto LABEL_191;
       }
-      v39 = BYTE6(Context.P1Home);
-      LOBYTE(v38) = BYTE6(Context.P1Home);
-      Info = PspGetProcessProtectionRequirementsFromImage(Context.Dr2, v38, (__int64)&Context.P2Home + 2);
+      v38 = BYTE6(Context.P1Home);
+      LOBYTE(v37) = BYTE6(Context.P1Home);
+      Info = PspGetProcessProtectionRequirementsFromImage(Context.Dr2, v37, (__int64)&Context.P2Home + 2);
       if ( Info < 0 )
       {
         goto LABEL_191;
       }
-      if ( BYTE2(Context.P2Home) == v39 )
+      if ( BYTE2(Context.P2Home) == v38 )
       {
         break;
       }
@@ -596,19 +593,18 @@ LABEL_110:
       {
         goto LABEL_191;
       }
-      v42 = BYTE5(Context.P1Home);
-      if ( BYTE5(Context.P1Home) == v26 )
+      v40 = BYTE5(Context.P1Home);
+      if ( BYTE5(Context.P1Home) == v25 )
       {
-        v39 = BYTE6(Context.P1Home);
+        v38 = BYTE6(Context.P1Home);
         break;
       }
-      if ( (v26 & 0x30) != 0 && (BYTE5(Context.P1Home) & 0x30) != (v26 & 0x30) )
+      if ( (v25 & 0x30) != 0 && (BYTE5(Context.P1Home) & 0x30) != (v25 & 0x30) )
       {
         goto LABEL_190;
       }
-      LOBYTE(v40) = v26;
-      LOBYTE(v41) = BYTE5(Context.P1Home);
-      if ( !(unsigned int)SeCompareSigningLevels(v41, v40) )
+      LOBYTE(v39) = BYTE5(Context.P1Home);
+      if ( !(unsigned int)SeCompareSigningLevels(v39) )
       {
         goto LABEL_190;
       }
@@ -616,12 +612,12 @@ LABEL_110:
       ObfDereferenceObject((PVOID)Context.FltSave.XmmRegisters[14].Low);
       Context.FltSave.XmmRegisters[13].Low = 0LL;
       Context.FltSave.XmmRegisters[14].Low = 0LL;
-      v26 = v42;
+      v25 = v40;
       Info = MmCreateSpecialImageSection(
                (__int64 *)&Context.FltSave.XmmRegisters[13],
                (__int64)&Context.Rbp,
                Context.Dr1,
-               v42,
+               v40,
                Context.FltSave.XmmRegisters[12].Low,
                Context.SegGs);
       if ( Info < 0 )
@@ -634,14 +630,14 @@ LABEL_110:
              (__int64)&Context.FltSave.XmmRegisters[1],
              PreviousMode,
              v14,
-             (PS_PROTECTION)v39);
+             (PS_PROTECTION)v38);
     if ( Info < 0 )
     {
       goto LABEL_191;
     }
     if ( (v14 & 0x40000) != 0
-      || (v39 & 7) != 1
-      && PspCheckForInvalidAccessByProtection(PreviousMode, *(PS_PROTECTION *)(Context.Dr0 + 1530), (PS_PROTECTION)v39) )
+      || (v38 & 7) != 1
+      && PspCheckForInvalidAccessByProtection(PreviousMode, *(PS_PROTECTION *)(Context.Dr0 + 1530), (PS_PROTECTION)v38) )
     {
       LOBYTE(Context.Xmm2.Low) |= 8u;
     }
@@ -652,15 +648,15 @@ LABEL_110:
       LOBYTE(Context.Xmm2.Low) &= ~4u;
       goto LABEL_191;
     }
-    Context.Dr7 = (unsigned __int64)&v66;
+    Context.Dr7 = (unsigned __int64)&v64;
     BYTE5(Context.P1Home) = BYTE1(Context.P2Home);
 LABEL_123:
     Info = PspAllocateProcess(
              Context.Dr3,
              PreviousMode,
              Context.Rdx,
-             v39,
-             v26,
+             v38,
+             v25,
              SBYTE5(Context.P1Home),
              (void *)Context.FltSave.XmmRegisters[14].Low,
              (void *)Context.FltSave.XmmRegisters[11].Low,
@@ -675,14 +671,14 @@ LABEL_123:
     {
       goto LABEL_191;
     }
-    v43 = Context.FltSave.XmmRegisters[14].Low != 0 ? 1048587 : 1048603;
-    v44 = *(_DWORD *)(Context.P3Home + 1876) & 0x4000;
-    Context.Rdx = v44 != 0 ? 0x800 : 0;
-    if ( v44 )
+    v41 = Context.FltSave.XmmRegisters[14].Low != 0 ? 1048587 : 1048603;
+    v42 = *(_DWORD *)(Context.P3Home + 1876) & 0x4000;
+    Context.Rdx = v42 != 0 ? 0x800 : 0;
+    if ( v42 )
     {
-      v43 |= 0x100040u;
+      v41 |= 0x100040u;
     }
-    RtlGetExtendedContextLength2(v43, (PULONG)&Context.SegCs, v44 != 0 ? 0x800 : 0);
+    RtlGetExtendedContextLength2(v41, (PULONG)&Context.SegCs, v42 != 0 ? 0x800 : 0);
     Context.Dr2 = 0LL;
     if ( HIBYTE(Context.P1Home) )
     {
@@ -690,15 +686,15 @@ LABEL_123:
     }
     else
     {
-      v45 = *(unsigned int *)&Context.SegCs + 15LL;
-      if ( v45 <= *(unsigned int *)&Context.SegCs )
+      v43 = *(unsigned int *)&Context.SegCs + 15LL;
+      if ( v43 <= *(unsigned int *)&Context.SegCs )
       {
-        v45 = 0xFFFFFFFFFFFFFF0LL;
+        v43 = 0xFFFFFFFFFFFFFF0LL;
       }
-      v46 = alloca(v45 & 0xFFFFFFFFFFFFFFF0uLL);
+      v44 = alloca(v43 & 0xFFFFFFFFFFFFFFF0uLL);
       Context.Dr2 = (unsigned __int64)&Context;
       memset_0(&Context, 0, *(unsigned int *)&Context.SegCs);
-      RtlInitializeExtendedContext2(&Context, v43, (PCONTEXT_EX *)&Context.R11, Context.Rdx);
+      RtlInitializeExtendedContext2(&Context, v41, (PCONTEXT_EX *)&Context.R11, Context.Rdx);
       if ( Context.FltSave.XmmRegisters[14].Low )
       {
         High_high = HIDWORD(Context.Xmm15.High);
@@ -763,7 +759,7 @@ LABEL_123:
              (int *)&Context.P4Home,
              &Context.Rax,
              (_BYTE *)Dr7,
-             (__int64)v63);
+             (__int64)v61);
     if ( Info < 0 )
     {
       PspUnlockProcessExclusive(Context.P3Home, Context.Dr6);
@@ -787,20 +783,20 @@ LABEL_192:
       Feature_ID51912085__private_IsEnabledPreCheck();
       if ( (Context.P6Home & 0x2000000) != 0 )
       {
-        v51 = Context.P6Home & 0xFDFFFFFF | ~*(_DWORD *)&RtlProtectedAccess2[12 * ((unsigned __int64)v39 >> 4) + 4] & 0x1FFFFF;
-        LODWORD(Context.P6Home) = v51;
+        v49 = Context.P6Home & 0xFDFFFFFF | ~*(_DWORD *)&RtlProtectedAccess2[12 * ((unsigned __int64)v38 >> 4) + 4] & 0x1FFFFF;
+        LODWORD(Context.P6Home) = v49;
         if ( !Context.FltSave.XmmRegisters[9].High || Dr0 == Context.FltSave.XmmRegisters[9].High )
         {
-          LODWORD(Context.P6Home) = v51 | 1;
+          LODWORD(Context.P6Home) = v49 | 1;
         }
       }
       if ( (Context.ContextFlags & 0x2000000) != 0 )
       {
-        v52 = Context.ContextFlags & 0xFDFFFFFF | ~*(_DWORD *)&RtlProtectedAccess2[12 * ((unsigned __int64)v39 >> 4) + 8] & 0x1FFFFF;
-        Context.ContextFlags = v52;
+        v50 = Context.ContextFlags & 0xFDFFFFFF | ~*(_DWORD *)&RtlProtectedAccess2[12 * ((unsigned __int64)v38 >> 4) + 8] & 0x1FFFFF;
+        Context.ContextFlags = v50;
         if ( !Context.FltSave.XmmRegisters[9].High || Dr0 == Context.FltSave.XmmRegisters[9].High )
         {
-          Context.ContextFlags = v52 | 1;
+          Context.ContextFlags = v50 | 1;
         }
       }
     }
@@ -825,11 +821,11 @@ LABEL_175:
     }
     if ( Context.FltSave.XmmRegisters[14].High )
     {
-      v53 = (unsigned __int16 *)(Context.FltSave.XmmRegisters[14].High + 112);
+      v51 = (unsigned __int16 *)(Context.FltSave.XmmRegisters[14].High + 112);
     }
     else
     {
-      v53 = 0LL;
+      v51 = 0LL;
     }
     inserted = PspInsertProcess(
                  (_QWORD *)Context.P3Home,
@@ -838,7 +834,7 @@ LABEL_175:
                  v14,
                  (HANDLE)Context.FltSave.XmmRegisters[10].Low,
                  Context.SegCs,
-                 v53,
+                 v51,
                  (struct _ACCESS_STATE *)&Context.VectorRegister[17]);
     Info = PspInsertThread(
              (char *)Context.Rax,
@@ -849,7 +845,7 @@ LABEL_175:
              (_BYTE *)Dr7,
              (__int64)&Context.FltSave.XmmRegisters[1],
              0LL,
-             (__int64)v63,
+             (__int64)v61,
              (_QWORD *)Context.Rbx,
              (_OWORD *)Context.FltSave.XmmRegisters[2].High);
     KiLeaveCriticalRegionUnsafe(Context.Dr6);
@@ -874,33 +870,33 @@ LABEL_175:
         }
         else
         {
-          v56 = (_OWORD *)Context.FltSave.XmmRegisters[3].High;
+          v54 = (_OWORD *)Context.FltSave.XmmRegisters[3].High;
           if ( Context.FltSave.XmmRegisters[3].High )
           {
             *(_OWORD *)Context.FltSave.XmmRegisters[3].High = *(_OWORD *)&Context.Xmm4.High;
-            v56[1] = *(_OWORD *)&Context.Xmm5.High;
-            v56[2] = *(_OWORD *)&Context.Xmm6.High;
-            v56[3] = *(_OWORD *)&Context.Xmm7.High;
+            v54[1] = *(_OWORD *)&Context.Xmm5.High;
+            v54[2] = *(_OWORD *)&Context.Xmm6.High;
+            v54[3] = *(_OWORD *)&Context.Xmm7.High;
           }
           *(_QWORD *)Context.Rsp = Handle;
-          v57 = Context.Dr0;
+          v55 = Context.Dr0;
           P1Home = Context.P1Home;
           Info = PspUpdateCreateInfo(6, (__int64)&Context.FltSave.XmmRegisters[1], Context.P3Home);
           if ( Info >= 0 )
           {
             goto LABEL_173;
           }
-          if ( (v60 & 0x200) != 0 || (v58 = 1, (*(_DWORD *)(v57 + 1532) & 0x1000) != 0) )
+          if ( (v58 & 0x200) != 0 || (v56 = 1, (*(_DWORD *)(v55 + 1532) & 0x1000) != 0) )
           {
-            v58 = 0;
+            v56 = 0;
           }
-          ObCloseHandle(Handle, v58);
+          ObCloseHandle(Handle, v56);
         }
-        if ( (v64 & 0x200) != 0 || (*(_DWORD *)(Context.Dr0 + 1532) & 0x1000) != 0 )
+        if ( (v62 & 0x200) != 0 || (*(_DWORD *)(Context.Dr0 + 1532) & 0x1000) != 0 )
         {
           v21 = 0;
         }
-        ObCloseHandle(v65, v21);
+        ObCloseHandle(v63, v21);
 LABEL_173:
         SeDeleteAccessState((__int64)&Context.VectorRegister[17]);
         if ( Info < 0 )

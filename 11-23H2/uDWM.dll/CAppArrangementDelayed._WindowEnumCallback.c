@@ -496,7 +496,7 @@ LABEL_91:
               2,
               v41,
               0LL,
-              0xFFFFFFFF,
+              -1,
               1,
               &v86);
       v8 = v42;
@@ -603,7 +603,7 @@ LABEL_111:
                     v62,
                     (struct tagRECT *)(a2 + 684),
                     0LL,
-                    0xFFFFFFFF,
+                    -1,
                     1,
                     &v81);
             v8 = v63;
@@ -661,7 +661,7 @@ LABEL_111:
                     v72,
                     v67,
                     0LL,
-                    0xFFFFFFFF,
+                    -1,
                     v69,
                     &v81);
             v8 = v73;

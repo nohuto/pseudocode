@@ -14,328 +14,328 @@
  *     NvmeNamespaceIsDeallocateSupported
  */
 
-__int64 __fastcall NvmeNamespaceDsmDeallocate(__int64 a1, __int64 a2)
+__int64 __fastcall NvmeNamespaceDsmDeallocate(__int64 a1)
 {
-  unsigned int v3; // r15d
-  __int64 v4; // rcx
-  _DWORD *v5; // r8
+  unsigned int v2; // r15d
+  __int64 v3; // rcx
+  _DWORD *v4; // r8
   PHYSICAL_ADDRESS *ExtendedCommand; // r10
-  __int128 *v8; // r13
-  unsigned int v9; // r9d
-  __int64 v10; // r14
-  unsigned int v11; // r14d
-  unsigned int v12; // ecx
-  __int64 v13; // r8
-  unsigned __int64 v14; // rdi
-  _QWORD *v15; // r10
-  __int64 v16; // r11
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  unsigned int v19; // edi
-  unsigned int v20; // r8d
-  unsigned __int64 v21; // rcx
-  unsigned __int64 v22; // r11
+  __int128 *v7; // r13
+  unsigned int v8; // r9d
+  __int64 v9; // r14
+  unsigned int v10; // r14d
+  unsigned int v11; // ecx
+  __int64 v12; // r8
+  unsigned __int64 v13; // rdi
+  _QWORD *v14; // r10
+  __int64 v15; // r11
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  unsigned int v18; // edi
+  unsigned int v19; // r8d
+  unsigned __int64 v20; // rcx
+  unsigned __int64 v21; // r11
   int DmaBuffer; // esi
+  unsigned int v23; // eax
   unsigned int v24; // eax
-  unsigned int v25; // eax
-  unsigned __int64 v26; // rax
-  unsigned __int64 v27; // r12
-  _SLIST_HEADER *v28; // rcx
-  char v29; // cl
-  char v30; // r9
-  unsigned int v31; // edx
-  unsigned __int16 v32; // r11
-  unsigned __int64 v33; // r15
-  unsigned __int64 v34; // r8
-  __int64 v35; // rax
-  __int64 v36; // r9
-  unsigned __int64 v37; // rcx
-  unsigned __int64 v38; // rdx
-  _DWORD *v39; // rcx
-  __int64 v40; // rax
-  unsigned __int64 v41; // rax
-  _IRP *v42; // r10
-  __int64 v43; // rax
-  __int64 v44; // r8
-  char v45; // [rsp+30h] [rbp-39h]
-  char v46; // [rsp+31h] [rbp-38h]
-  int v47; // [rsp+34h] [rbp-35h]
-  unsigned int v48; // [rsp+34h] [rbp-35h]
+  unsigned __int64 v25; // rax
+  unsigned __int64 v26; // r12
+  _SLIST_HEADER *v27; // rcx
+  char v28; // cl
+  char v29; // r9
+  unsigned int v30; // edx
+  unsigned __int16 v31; // r11
+  unsigned __int64 v32; // r15
+  unsigned __int64 v33; // r8
+  __int64 v34; // rax
+  __int64 v35; // r9
+  unsigned __int64 v36; // rcx
+  unsigned __int64 v37; // rdx
+  _DWORD *v38; // rcx
+  __int64 v39; // rax
+  unsigned __int64 v40; // rax
+  _IRP *v41; // r10
+  __int64 v42; // rax
+  __int64 v43; // r8
+  char v44; // [rsp+30h] [rbp-39h]
+  char v45; // [rsp+31h] [rbp-38h]
+  int v46; // [rsp+34h] [rbp-35h]
+  unsigned int v47; // [rsp+34h] [rbp-35h]
   unsigned int Size; // [rsp+38h] [rbp-31h]
   unsigned int Size_4; // [rsp+3Ch] [rbp-2Dh]
-  int v51; // [rsp+40h] [rbp-29h]
-  PHYSICAL_ADDRESS *v52; // [rsp+48h] [rbp-21h]
-  unsigned __int64 v53; // [rsp+50h] [rbp-19h]
-  __int128 v54; // [rsp+58h] [rbp-11h] BYREF
-  __int64 v55; // [rsp+68h] [rbp-1h]
-  void *v56; // [rsp+70h] [rbp+7h]
-  __int128 v57; // [rsp+78h] [rbp+Fh] BYREF
+  int v50; // [rsp+40h] [rbp-29h]
+  PHYSICAL_ADDRESS *v51; // [rsp+48h] [rbp-21h]
+  unsigned __int64 v52; // [rsp+50h] [rbp-19h]
+  __int128 v53; // [rsp+58h] [rbp-11h] BYREF
+  __int64 v54; // [rsp+68h] [rbp-1h]
+  void *v55; // [rsp+70h] [rbp+7h]
+  __int128 v56; // [rsp+78h] [rbp+Fh] BYREF
 
-  v57 = 0LL;
-  v3 = 0;
-  v47 = 1;
-  v54 = 0LL;
-  if ( !NvmeNamespaceIsDeallocateSupported(a1, a2, a2) )
+  v56 = 0LL;
+  v2 = 0;
+  v46 = 1;
+  v53 = 0LL;
+  if ( !NvmeNamespaceIsDeallocateSupported(a1) )
   {
     return 3221225659LL;
   }
-  if ( (v5[2] & 1) != 0 )
+  if ( (v4[2] & 1) != 0 )
   {
-    v8 = &v57;
-    v9 = 1;
-    v51 = 1;
-    *((_QWORD *)&v57 + 1) = *(_QWORD *)(v4 + 432) * *(unsigned int *)(v4 + 64);
+    v7 = &v56;
+    v8 = 1;
+    v50 = 1;
+    *((_QWORD *)&v56 + 1) = *(_QWORD *)(v3 + 432) * *(unsigned int *)(v3 + 64);
   }
   else
   {
-    v8 = (__int128 *)((char *)v5 + (unsigned int)v5[5]);
-    v9 = v5[6] >> 4;
-    v20 = 0;
-    v51 = v9;
-    while ( v20 < v9 )
+    v7 = (__int128 *)((char *)v4 + (unsigned int)v4[5]);
+    v8 = v4[6] >> 4;
+    v19 = 0;
+    v50 = v8;
+    while ( v19 < v8 )
     {
-      v21 = *(unsigned int *)(a1 + 64);
-      if ( *(_QWORD *)&v8[v20] % (__int64)v21
-        || (v22 = *((_QWORD *)&v8[v20] + 1), v22 % v21)
-        || !v22
-        || v22 + *(_QWORD *)&v8[v20] > *(_QWORD *)(a1 + 432) * v21 )
+      v20 = *(unsigned int *)(a1 + 64);
+      if ( *(_QWORD *)&v7[v19] % (__int64)v20
+        || (v21 = *((_QWORD *)&v7[v19] + 1), v21 % v20)
+        || !v21
+        || v21 + *(_QWORD *)&v7[v19] > *(_QWORD *)(a1 + 432) * v20 )
       {
         DmaBuffer = -1073741811;
         goto LABEL_76;
       }
-      ++v20;
+      ++v19;
     }
   }
-  v10 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 600LL);
-  if ( !v10 || (v11 = *(_DWORD *)(v10 + 4)) == 0 )
+  v9 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 600LL);
+  if ( !v9 || (v10 = *(_DWORD *)(v9 + 4)) == 0 )
   {
-    v11 = -1;
+    v10 = -1;
   }
   if ( (*(_BYTE *)(*(_QWORD *)(a1 + 176) + 24LL) & 0x10) != 0 )
   {
-    v12 = *(_DWORD *)(a1 + 84);
-    if ( v12 )
+    v11 = *(_DWORD *)(a1 + 84);
+    if ( v11 )
     {
-      if ( v11 >= v12 )
+      if ( v10 >= v11 )
       {
-        v11 -= v11 % v12;
+        v10 -= v10 % v11;
       }
     }
   }
-  v13 = 0LL;
-  if ( v9 )
+  v12 = 0LL;
+  if ( v8 )
   {
-    v14 = *(unsigned int *)(a1 + 64);
-    v15 = (_QWORD *)v8 + 1;
-    v16 = v9;
+    v13 = *(unsigned int *)(a1 + 64);
+    v14 = (_QWORD *)v7 + 1;
+    v15 = v8;
     do
     {
-      if ( *v15 / v14 )
+      if ( *v14 / v13 )
       {
-        v13 = (unsigned int)((*v15 / v14 - 1) / v11) + (_DWORD)v13 + 1;
+        v12 = (unsigned int)((*v14 / v13 - 1) / v10) + (_DWORD)v12 + 1;
       }
-      v15 += 2;
-      --v16;
+      v14 += 2;
+      --v15;
     }
-    while ( v16 );
+    while ( v15 );
   }
-  v17 = *(_QWORD *)(a1 + 16);
-  v18 = *(_QWORD *)(v17 + 600);
-  if ( v18 && *(_BYTE *)(v18 + 3) )
+  v16 = *(_QWORD *)(a1 + 16);
+  v17 = *(_QWORD *)(v16 + 600);
+  if ( v17 && *(_BYTE *)(v17 + 3) )
   {
-    v19 = *(unsigned __int8 *)(v18 + 3);
+    v18 = *(unsigned __int8 *)(v17 + 3);
   }
   else
   {
-    v24 = *(_DWORD *)(v17 + 620);
-    v19 = 256;
-    if ( v24 )
+    v23 = *(_DWORD *)(v16 + 620);
+    v18 = 256;
+    if ( v23 )
     {
-      v25 = v24 >> 4;
-      if ( v25 <= 0x100 )
+      v24 = v23 >> 4;
+      if ( v24 <= 0x100 )
       {
-        v19 = v25;
+        v18 = v24;
       }
     }
   }
-  if ( (unsigned int)v13 < v19 )
+  if ( (unsigned int)v12 < v18 )
   {
-    v19 = v13;
+    v18 = v12;
   }
-  if ( v18 && (v26 = *(_QWORD *)(v18 + 8)) != 0 )
+  if ( v17 && (v25 = *(_QWORD *)(v17 + 8)) != 0 )
   {
-    v27 = 0xFFFFFFFFLL;
-    if ( v26 < 0xFFFFFFFF )
+    v26 = 0xFFFFFFFFLL;
+    if ( v25 < 0xFFFFFFFF )
     {
-      v27 = *(_QWORD *)(v18 + 8);
+      v26 = *(_QWORD *)(v17 + 8);
     }
   }
   else
   {
-    v27 = (0x40000000u / *(_DWORD *)(a1 + 64)) << 6;
+    v26 = (0x40000000u / *(_DWORD *)(a1 + 64)) << 6;
   }
   while ( 1 )
   {
-    v3 = 16 * v19;
-    Size = 16 * v19;
-    DmaBuffer = NvmeAllocateDmaBuffer(*(_QWORD *)(a1 + 16), 16 * v19, v13, (void **)&v54, (_QWORD *)&v54 + 1, 0);
+    v2 = 16 * v18;
+    Size = 16 * v18;
+    DmaBuffer = NvmeAllocateDmaBuffer(*(_QWORD *)(a1 + 16), 16 * v18, v12, (void **)&v53, (_QWORD *)&v53 + 1, 0);
     if ( DmaBuffer >= 0 )
     {
       break;
     }
-    if ( !v47 )
+    if ( !v46 )
     {
       ExtendedCommand = 0LL;
       goto LABEL_76;
     }
-    v19 >>= 1;
-    --v47;
+    v18 >>= 1;
+    --v46;
   }
-  v28 = *(_SLIST_HEADER **)(a1 + 16);
-  v56 = (void *)v54;
-  ExtendedCommand = NvmeControllerGetExtendedCommand(v28);
-  v52 = ExtendedCommand;
+  v27 = *(_SLIST_HEADER **)(a1 + 16);
+  v55 = (void *)v53;
+  ExtendedCommand = NvmeControllerGetExtendedCommand(v27);
+  v51 = ExtendedCommand;
   if ( !ExtendedCommand )
   {
     DmaBuffer = -1073741670;
     goto LABEL_76;
   }
-  v29 = 0;
-  v48 = 0;
-  v30 = 1;
-  v55 = 0LL;
+  v28 = 0;
+  v47 = 0;
+  v29 = 1;
+  v54 = 0LL;
+  v30 = 0;
+  v52 = 0LL;
   v31 = 0;
-  v53 = 0LL;
-  v32 = 0;
+  v32 = 0LL;
   v33 = 0LL;
-  v34 = 0LL;
   while ( 1 )
   {
     do
     {
-      if ( v29 )
+      if ( v28 )
       {
-        v3 = 16 * v19;
+        v2 = 16 * v18;
         goto LABEL_76;
       }
-      v29 = 1;
-      if ( v30 )
+      v28 = 1;
+      if ( v29 )
       {
-        v35 = v31++;
-        v35 *= 2LL;
-        v48 = v31;
-        v36 = *((_QWORD *)v8 + v35);
-        v34 = *((_QWORD *)v8 + v35 + 1);
-        v55 = v36;
-        v53 = v34;
+        v34 = v30++;
+        v34 *= 2LL;
+        v47 = v30;
+        v35 = *((_QWORD *)v7 + v34);
+        v33 = *((_QWORD *)v7 + v34 + 1);
+        v54 = v35;
+        v52 = v33;
       }
       else
       {
-        v36 = v55;
+        v35 = v54;
       }
-      if ( v34 )
+      if ( v33 )
       {
         do
         {
-          if ( v32 >= v19 )
+          if ( v31 >= v18 )
           {
-            v31 = v48;
+            v30 = v47;
             goto LABEL_61;
           }
-          if ( v33 >= v27 )
+          if ( v32 >= v26 )
           {
             break;
           }
-          v37 = *(unsigned int *)(a1 + 64);
-          v38 = v11;
-          if ( v34 / v37 <= v11 )
+          v36 = *(unsigned int *)(a1 + 64);
+          v37 = v10;
+          if ( v33 / v36 <= v10 )
           {
-            v38 = v34 / v37;
+            v37 = v33 / v36;
           }
-          if ( v38 + v33 > v27 )
+          if ( v37 + v32 > v26 )
           {
-            v38 = v27 - v33;
+            v37 = v26 - v32;
           }
-          v39 = v56;
-          v33 += v38;
-          v40 = 2LL * v32;
-          *((_QWORD *)v56 + v40 + 1) = v36 / *(unsigned int *)(a1 + 64);
-          ExtendedCommand = v52;
-          v39[2 * v40 + 1] = v38;
-          v29 = 1;
-          ++v32;
-          v41 = v38 * *(unsigned int *)(a1 + 64);
-          v36 += v41;
-          v34 -= v41;
-          v55 = v36;
-          v53 = v34;
+          v38 = v55;
+          v32 += v37;
+          v39 = 2LL * v31;
+          *((_QWORD *)v55 + v39 + 1) = v35 / *(unsigned int *)(a1 + 64);
+          ExtendedCommand = v51;
+          v38[2 * v39 + 1] = v37;
+          v28 = 1;
+          ++v31;
+          v40 = v37 * *(unsigned int *)(a1 + 64);
+          v35 += v40;
+          v33 -= v40;
+          v54 = v35;
+          v52 = v33;
         }
-        while ( v34 );
-        v31 = v48;
-        if ( !v34 )
+        while ( v33 );
+        v30 = v47;
+        if ( !v33 )
         {
           goto LABEL_58;
         }
 LABEL_61:
-        v30 = 0;
-        v46 = 0;
+        v29 = 0;
+        v45 = 0;
       }
       else
       {
 LABEL_58:
-        v30 = 1;
-        v46 = 1;
-        if ( v31 == v51 )
+        v29 = 1;
+        v45 = 1;
+        if ( v30 == v50 )
         {
           goto LABEL_63;
         }
       }
-      v29 = 0;
+      v28 = 0;
 LABEL_63:
-      v45 = v29;
+      v44 = v28;
     }
-    while ( v32 != v19 && v33 != v27 && !v29 );
-    v3 = 16 * v19;
-    Size_4 = 16 * v32;
+    while ( v31 != v18 && v32 != v26 && !v28 );
+    v2 = 16 * v18;
+    Size_4 = 16 * v31;
     if ( Size_4 > Size )
     {
       DmaBuffer = -1073741789;
       goto LABEL_76;
     }
-    BuildNvmeDeallocateCommand(*(_DWORD *)(a1 + 56), v32, ExtendedCommand->QuadPart + 4096, (__int64 *)&v54 + 1);
-    *(_DWORD *)(*(_QWORD *)&v42->Type + 4256LL) &= ~1u;
-    *(_DWORD *)(*(_QWORD *)&v42->Type + 4256LL) |= 0x20u;
-    *(_DWORD *)(*(_QWORD *)&v42->Type + 4256LL) |= 2u;
-    *(_QWORD *)(*(_QWORD *)&v42->Type + 4184LL) = 0LL;
-    *(_QWORD *)(*(_QWORD *)&v42->Type + 4192LL) = NvmeControllerCommandCompletion;
-    *(_QWORD *)(*(_QWORD *)&v42->Type + 4200LL) = v42;
-    *(_OWORD *)(*(_QWORD *)&v42->Type + 4160LL) = v54;
-    *(_DWORD *)(*(_QWORD *)&v42->Type + 4248LL) = Size_4;
-    v43 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 1048LL);
-    if ( v43 && (*(_DWORD *)(v43 + 24) & 0x10000000) != 0 )
+    BuildNvmeDeallocateCommand(*(_DWORD *)(a1 + 56), v31, ExtendedCommand->QuadPart + 4096, (__int64 *)&v53 + 1);
+    *(_DWORD *)(*(_QWORD *)&v41->Type + 4256LL) &= ~1u;
+    *(_DWORD *)(*(_QWORD *)&v41->Type + 4256LL) |= 0x20u;
+    *(_DWORD *)(*(_QWORD *)&v41->Type + 4256LL) |= 2u;
+    *(_QWORD *)(*(_QWORD *)&v41->Type + 4184LL) = 0LL;
+    *(_QWORD *)(*(_QWORD *)&v41->Type + 4192LL) = NvmeControllerCommandCompletion;
+    *(_QWORD *)(*(_QWORD *)&v41->Type + 4200LL) = v41;
+    *(_OWORD *)(*(_QWORD *)&v41->Type + 4160LL) = v53;
+    *(_DWORD *)(*(_QWORD *)&v41->Type + 4248LL) = Size_4;
+    v42 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 1048LL);
+    if ( v42 && (*(_DWORD *)(v42 + 24) & 0x10000000) != 0 )
     {
-      *(_DWORD *)(*(_QWORD *)&v42->Type + 4256LL) |= 0x100u;
+      *(_DWORD *)(*(_QWORD *)&v41->Type + 4256LL) |= 0x100u;
     }
-    DmaBuffer = NvmeControllerProcessCommandSync(*(volatile signed __int32 **)(a1 + 16), v42, 0);
+    DmaBuffer = NvmeControllerProcessCommandSync(*(volatile signed __int32 **)(a1 + 16), v41, 0);
     if ( DmaBuffer < 0 )
     {
       break;
     }
-    v33 = 0LL;
-    memset_0(v56, 0, Size);
-    v34 = v53;
-    ExtendedCommand = v52;
-    v32 = 0;
+    v32 = 0LL;
+    memset_0(v55, 0, Size);
+    v33 = v52;
+    ExtendedCommand = v51;
+    v31 = 0;
+    v28 = v44;
+    v30 = v47;
     v29 = v45;
-    v31 = v48;
-    v30 = v46;
   }
-  ExtendedCommand = v52;
+  ExtendedCommand = v51;
 LABEL_76:
   NvmeControllerReclaimExtendedCommand(*(_SLIST_HEADER **)(a1 + 16), (__int64)ExtendedCommand);
-  if ( (_QWORD)v54 )
+  if ( (_QWORD)v53 )
   {
-    NvmeFreeDmaBuffer(*(_QWORD *)(a1 + 16), v3, v44, v54, *((__int64 *)&v54 + 1));
+    NvmeFreeDmaBuffer(*(_QWORD *)(a1 + 16), v2, v43, v53, *((__int64 *)&v53 + 1));
   }
   return (unsigned int)DmaBuffer;
 }

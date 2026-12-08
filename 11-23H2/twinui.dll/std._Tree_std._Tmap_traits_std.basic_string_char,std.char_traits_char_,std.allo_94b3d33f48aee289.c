@@ -17,7 +17,6 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data:
         __int64 a4,
         __int64 a5)
 {
-  __int64 v6; // rbx
   _QWORD *v9; // rdx
   unsigned __int64 v10; // rdi
   unsigned __int64 v11; // r12
@@ -55,14 +54,12 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data:
   char v43[16]; // [rsp+30h] [rbp-38h] BYREF
   size_t v44; // [rsp+70h] [rbp+8h]
 
-  v6 = a3;
   if ( !qword_18054D9D0 )
   {
-    LOBYTE(a3) = 1;
     std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>,void *> *>(
       a1,
       a2,
-      a3,
+      1,
       (_QWORD *)Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::_name_to_value_ChangeReason,
       v42,
       a5);
@@ -103,12 +100,11 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data:
     }
     if ( v14 < 0 )
     {
-      LOBYTE(v12) = 1;
       std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>,void *> *>(
         (__int64)v13,
         a2,
-        v12,
-        (_QWORD *)v6,
+        1,
+        (_QWORD *)a3,
         v42,
         a5);
       return a2;
@@ -154,7 +150,7 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data:
       std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>,void *> *>(
         (__int64)v13,
         a2,
-        0LL,
+        0,
         v15,
         v42,
         a5);
@@ -201,20 +197,20 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data:
   {
     goto LABEL_79;
   }
-  v26 = v6;
-  if ( *(_BYTE *)(v6 + 25) )
+  v26 = a3;
+  if ( *(_BYTE *)(a3 + 25) )
   {
-    v27 = *(_QWORD **)(v6 + 16);
+    v27 = *(_QWORD **)(a3 + 16);
   }
   else
   {
-    v27 = *(_QWORD **)v6;
-    if ( *(_BYTE *)(*(_QWORD *)v6 + 25LL) )
+    v27 = *(_QWORD **)a3;
+    if ( *(_BYTE *)(*(_QWORD *)a3 + 25LL) )
     {
-      v29 = *(_QWORD *)(v6 + 8);
+      v29 = *(_QWORD *)(a3 + 8);
       if ( !*(_BYTE *)(v29 + 25) )
       {
-        v30 = v6;
+        v30 = a3;
         do
         {
           if ( v30 != *(_QWORD *)v29 )
@@ -286,25 +282,24 @@ LABEL_70:
       std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>,void *> *>(
         (__int64)v13,
         a2,
-        0LL,
+        0,
         v27,
         v42,
         a5);
     }
     else
     {
-      LOBYTE(v33) = 1;
       std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>,void *> *>(
         (__int64)v13,
         a2,
-        v33,
-        (_QWORD *)v6,
+        1,
+        (_QWORD *)a3,
         v42,
         a5);
     }
     return a2;
   }
-  v20 = (_QWORD *)(v6 + 32);
+  v20 = (_QWORD *)(a3 + 32);
 LABEL_79:
   if ( *(_QWORD *)(a4 + 24) < 0x10uLL )
   {
@@ -338,16 +333,16 @@ LABEL_79:
   {
     goto LABEL_117;
   }
-  v37 = (_QWORD *)v6;
-  if ( !*(_BYTE *)(v6 + 25) )
+  v37 = (_QWORD *)a3;
+  if ( !*(_BYTE *)(a3 + 25) )
   {
-    v13 = *(_BYTE **)(v6 + 16);
+    v13 = *(_BYTE **)(a3 + 16);
     if ( v13[25] )
     {
-      v37 = *(_QWORD **)(v6 + 8);
+      v37 = *(_QWORD **)(a3 + 8);
       if ( !*((_BYTE *)v37 + 25) )
       {
-        v38 = (_BYTE *)v6;
+        v38 = (_BYTE *)a3;
         do
         {
           v13 = v37;
@@ -410,23 +405,22 @@ LABEL_117:
       return a2;
     }
   }
-  if ( *(_BYTE *)(*(_QWORD *)(v6 + 16) + 25LL) )
+  if ( *(_BYTE *)(*(_QWORD *)(a3 + 16) + 25LL) )
   {
     std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>,void *> *>(
       (__int64)v13,
       a2,
-      0LL,
-      (_QWORD *)v6,
+      0,
+      (_QWORD *)a3,
       v42,
       a5);
   }
   else
   {
-    LOBYTE(v12) = 1;
     std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>,void *> *>(
       (__int64)v13,
       a2,
-      v12,
+      1,
       v37,
       v42,
       a5);

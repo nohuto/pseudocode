@@ -13,21 +13,22 @@
  *     PerfInfoLogInterruptHv
  */
 
-__int64 __fastcall KiHvInterruptSubDispatch(__int64 a1, __int64 a2)
+__int64 __fastcall KiHvInterruptSubDispatch()
 {
-  __int64 v2; // rbp
+  __int64 v0; // rbp
   unsigned __int8 CurrentIrql; // al
-  __int64 CurrentPrcb; // rcx
-  unsigned __int64 v5; // rax
-  int v6; // r11d
-  _DWORD *v7; // r10
-  __int64 v8; // r8
-  unsigned __int64 v9; // rax
-  __int64 v10; // rdx
-  unsigned __int64 v11; // rdx
-  bool v12; // zf
+  struct _KPRCB *CurrentPrcb; // rcx
+  unsigned __int64 v3; // rax
+  unsigned int EntropyCount; // r11d
+  unsigned int *v5; // r10
+  __int64 CurrentThread; // r8
+  unsigned __int64 v7; // rax
+  __int64 v8; // rdx
+  unsigned __int64 v9; // rdx
+  int v10; // ecx
+  bool v11; // zf
   __int64 result; // rax
-  LARGE_INTEGER v14[5]; // [rsp+20h] [rbp-28h] BYREF
+  LARGE_INTEGER v13[5]; // [rsp+20h] [rbp-28h] BYREF
 
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -38,54 +39,53 @@ __int64 __fastcall KiHvInterruptSubDispatch(__int64 a1, __int64 a2)
     CurrentIrql = KeGetCurrentIrql();
     __writecr8(3uLL);
   }
-  *(_BYTE *)(v2 - 87) = CurrentIrql;
-  *(_DWORD *)(v2 - 96) = 0;
-  CurrentPrcb = (__int64)KeGetCurrentPrcb();
-  if ( ++*(_BYTE *)(CurrentPrcb + 32) == 1 )
+  *(_BYTE *)(v0 - 87) = CurrentIrql;
+  *(_DWORD *)(v0 - 96) = 0;
+  CurrentPrcb = KeGetCurrentPrcb();
+  if ( ++CurrentPrcb->NestingLevel == 1 )
   {
-    v5 = __rdtsc();
-    v6 = *(_DWORD *)(CurrentPrcb + 35296);
-    v7 = (_DWORD *)(CurrentPrcb + 4LL * ((unsigned __int16)(v6 & 0x7FF) >> 5) + 35300);
-    *v7 = v5 ^ __ROR4__(*v7, 5);
-    *(_DWORD *)(CurrentPrcb + 35296) = ++v6;
-    if ( (v6 & 0x3FF) == 0 )
+    v3 = __rdtsc();
+    EntropyCount = CurrentPrcb->EntropyTimingState.EntropyCount;
+    v5 = &CurrentPrcb->EntropyTimingState.Buffer[(unsigned __int16)(EntropyCount & 0x7FF) >> 5];
+    *v5 = v3 ^ __ROR4__(*v5, 5);
+    CurrentPrcb->EntropyTimingState.EntropyCount = ++EntropyCount;
+    if ( (EntropyCount & 0x3FF) == 0 )
     {
-      *(_DWORD *)(v2 - 96) = 1;
+      *(_DWORD *)(v0 - 96) = 1;
     }
-    v8 = *(_QWORD *)(CurrentPrcb + 8);
-    v9 = v5 - *(_QWORD *)(CurrentPrcb + 33152);
-    *(_QWORD *)(v8 + 72) += v9;
-    v10 = *(unsigned int *)(v8 + 80);
-    *(_QWORD *)(CurrentPrcb + 33152) += v9;
-    v11 = v9 + v10;
-    CurrentPrcb = (unsigned int)v11;
-    a2 = HIDWORD(v11);
-    if ( a2 )
+    CurrentThread = (__int64)CurrentPrcb->CurrentThread;
+    v7 = v3 - CurrentPrcb->StartCycles;
+    *(_QWORD *)(CurrentThread + 72) += v7;
+    v8 = *(unsigned int *)(CurrentThread + 80);
+    CurrentPrcb->StartCycles += v7;
+    v9 = v7 + v8;
+    v10 = v9;
+    if ( HIDWORD(v9) )
     {
-      CurrentPrcb = 0xFFFFFFFFLL;
+      v10 = -1;
     }
-    *(_DWORD *)(v8 + 80) = CurrentPrcb;
-    if ( (*(_BYTE *)(v8 + 2) & 0xBE) != 0 )
+    *(_DWORD *)(CurrentThread + 80) = v10;
+    if ( (*(_BYTE *)(CurrentThread + 2) & 0xBE) != 0 )
     {
-      KiEndThreadAccountingPeriod(KeGetCurrentPrcb(), v8, v9);
+      KiEndThreadAccountingPeriod(KeGetCurrentPrcb(), CurrentThread, v7);
     }
   }
   _enable();
-  if ( *(_DWORD *)(v2 - 96) )
+  if ( *(_DWORD *)(v0 - 96) )
   {
     KiEntropyQueueDpc((__int64)KeGetCurrentPrcb());
   }
-  v12 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
-  *(_BYTE *)(v2 + 243) = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) != 0;
-  if ( !v12 )
+  v11 = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) == 0;
+  *(_BYTE *)(v0 + 243) = (WORD2(PerfGlobalGroupMask[0]) & 0x4000) != 0;
+  if ( !v11 )
   {
-    EtwGetKernelTraceTimestamp(v14, 0x20004000u);
+    EtwGetKernelTraceTimestamp(v13, 0x20004000u);
   }
-  HvlSharedIsr(CurrentPrcb, a2);
-  result = HvlpInterruptCallback[*(unsigned int *)(v2 + 224)]();
-  if ( *(_BYTE *)(v2 + 243) )
+  HvlSharedIsr();
+  result = HvlpInterruptCallback[*(unsigned int *)(v0 + 224)]();
+  if ( *(_BYTE *)(v0 + 243) )
   {
-    result = PerfInfoLogInterruptHv((__int64)KiHvInterrupt, ((*(_DWORD *)(v2 + 224) + 48) << 8) + 1, (__int64)v14);
+    result = PerfInfoLogInterruptHv((__int64)KiHvInterrupt, ((*(_DWORD *)(v0 + 224) + 48) << 8) + 1, (__int64)v13);
   }
   _disable();
   return result;

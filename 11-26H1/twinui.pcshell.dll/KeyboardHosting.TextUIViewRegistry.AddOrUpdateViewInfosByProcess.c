@@ -120,7 +120,7 @@ LABEL_23:
         *((char **)v9 + 3),
         *((int **)v9 + 4),
         (__int64)(*((_QWORD *)v9 + 4) - *((_QWORD *)v9 + 3)) >> 2,
-        0LL);
+        0);
     }
     Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v25);
     v15 = TouchKeyboardExperienceTraceLogging::Provider();

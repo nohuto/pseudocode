@@ -10,42 +10,36 @@
 void __fastcall VIDMM_GLOBAL::EvictAllMemoryAllocationInList(VIDMM_GLOBAL *this, struct VIDMM_ALLOC *a2)
 {
   struct _LIST_ENTRY *v2; // rsi
-  LARGE_INTEGER PerformanceCounter; // rbx
-  __int64 v5; // rdi
-  LARGE_INTEGER v6; // rax
+  __int64 v4; // rdi
   __int64 BucketIdForAllocationSizePow2; // rdx
-  unsigned __int64 v8; // r8
-  unsigned int v9; // [rsp+40h] [rbp+8h] BYREF
-  unsigned __int64 v10; // [rsp+50h] [rbp+18h] BYREF
+  unsigned __int64 v6; // r8
+  unsigned int v7; // [rsp+40h] [rbp+8h] BYREF
+  unsigned __int64 v8; // [rsp+50h] [rbp+18h] BYREF
 
   v2 = (struct _LIST_ENTRY *)((char *)this + 3752);
   if ( v2->Flink != v2 )
   {
-    PerformanceCounter.QuadPart = 0LL;
-    v5 = 0LL;
-    v9 = 0;
-    v10 = 0LL;
+    v4 = 0LL;
+    v7 = 0;
+    v8 = 0LL;
     if ( a2 )
     {
-      v5 = *(_QWORD *)(*((_QWORD *)a2 + 1) + 16LL);
-      if ( v5 )
+      v4 = *(_QWORD *)(*((_QWORD *)a2 + 1) + 16LL);
+      if ( v4 )
       {
-        PerformanceCounter = KeQueryPerformanceCounter(0LL);
+        KeQueryPerformanceCounter(0LL);
       }
     }
-    VIDMM_GLOBAL::EvictAllAllocationInList(this, v2, &v9, &v10);
-    if ( v5 )
+    VIDMM_GLOBAL::EvictAllAllocationInList(this, v2, &v7, &v8);
+    if ( v4 )
     {
-      v6 = KeQueryPerformanceCounter(0LL);
-      BucketIdForAllocationSizePow2 = (unsigned int)GetBucketIdForAllocationSizePow2(
-                                                      *(unsigned int *)(**(_QWORD **)a2 + 16LL),
-                                                      **(_QWORD **)a2,
-                                                      v6.QuadPart - PerformanceCounter.QuadPart);
-      _InterlockedIncrement((volatile signed __int32 *)(v5 + 4 * BucketIdForAllocationSizePow2 + 1216));
-      _InterlockedExchangeAdd((volatile signed __int32 *)(v5 + 4 * BucketIdForAllocationSizePow2 + 1304), v9);
-      _InterlockedExchangeAdd64((volatile signed __int64 *)(v5 + 8 * BucketIdForAllocationSizePow2 + 1392), v10);
-      _InterlockedExchangeAdd64((volatile signed __int64 *)(v5 + 8 * BucketIdForAllocationSizePow2 + 1568), v8);
-      *(_BYTE *)(v5 + 1744) = 1;
+      KeQueryPerformanceCounter(0LL);
+      BucketIdForAllocationSizePow2 = (unsigned int)GetBucketIdForAllocationSizePow2(*(unsigned int *)(**(_QWORD **)a2 + 16LL));
+      _InterlockedIncrement((volatile signed __int32 *)(v4 + 4 * BucketIdForAllocationSizePow2 + 1216));
+      _InterlockedExchangeAdd((volatile signed __int32 *)(v4 + 4 * BucketIdForAllocationSizePow2 + 1304), v7);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)(v4 + 8 * BucketIdForAllocationSizePow2 + 1392), v8);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)(v4 + 8 * BucketIdForAllocationSizePow2 + 1568), v6);
+      *(_BYTE *)(v4 + 1744) = 1;
     }
   }
 }

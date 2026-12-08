@@ -44,10 +44,7 @@ _QWORD *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Cre
         }
         else
         {
-          i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min(
-                (_QWORD *)v9,
-                a2,
-                v5);
+          i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::wstring>>>::_Min((_QWORD *)v9);
         }
         v5 = i;
       }

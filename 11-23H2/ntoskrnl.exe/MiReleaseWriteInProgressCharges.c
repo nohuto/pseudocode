@@ -13,18 +13,18 @@
  *     MiReturnCommit
  */
 
-unsigned __int64 __fastcall MiReleaseWriteInProgressCharges(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
+unsigned __int64 __fastcall MiReleaseWriteInProgressCharges(__int64 a1, unsigned __int64 a2, int a3)
 {
-  unsigned __int64 v4; // rbx
+  unsigned __int64 v3; // rbx
   unsigned __int64 result; // rax
   struct _KPRCB *CurrentPrcb; // r10
   __int64 CachedResidentAvailable; // rdx
-  bool v9; // zf
+  bool v8; // zf
 
-  v4 = a2;
-  if ( (_DWORD)a3 )
+  v3 = a2;
+  if ( a3 )
   {
-    MiReturnCommit(a1, a2, a3, a4);
+    MiReturnCommit(a1, a2);
     result = (unsigned __int64)&MiSystemPartition;
     if ( (_UNKNOWN *)a1 == &MiSystemPartition )
     {
@@ -32,25 +32,25 @@ unsigned __int64 __fastcall MiReleaseWriteInProgressCharges(__int64 a1, unsigned
       CachedResidentAvailable = (int)CurrentPrcb->CachedResidentAvailable;
       if ( (_DWORD)CachedResidentAvailable != -1 )
       {
-        result = v4 + CachedResidentAvailable;
-        if ( v4 + CachedResidentAvailable <= 0x100 && v4 < 0x80000 )
+        result = v3 + CachedResidentAvailable;
+        if ( v3 + CachedResidentAvailable <= 0x100 && v3 < 0x80000 )
         {
           while ( 1 )
           {
             result = (unsigned int)_InterlockedCompareExchange(
                                      (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
-                                     CachedResidentAvailable + v4,
+                                     CachedResidentAvailable + v3,
                                      CachedResidentAvailable);
-            v9 = (_DWORD)CachedResidentAvailable == (_DWORD)result;
+            v8 = (_DWORD)CachedResidentAvailable == (_DWORD)result;
             CachedResidentAvailable = (int)result;
-            if ( v9 )
+            if ( v8 )
             {
               return result;
             }
             if ( (_DWORD)result != -1 )
             {
-              result = v4 + (int)result;
-              if ( v4 + CachedResidentAvailable <= 0x100 )
+              result = v3 + (int)result;
+              if ( v3 + CachedResidentAvailable <= 0x100 )
               {
                 continue;
               }
@@ -62,9 +62,9 @@ unsigned __int64 __fastcall MiReleaseWriteInProgressCharges(__int64 a1, unsigned
       }
     }
 LABEL_9:
-    if ( v4 )
+    if ( v3 )
     {
-      _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17280), v4);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17280), v3);
     }
     return result;
   }
@@ -79,8 +79,8 @@ LABEL_9:
   {
     goto LABEL_9;
   }
-  result = v4 + CachedResidentAvailable;
-  if ( v4 + CachedResidentAvailable > 0x100 || v4 >= 0x80000 )
+  result = v3 + CachedResidentAvailable;
+  if ( v3 + CachedResidentAvailable > 0x100 || v3 >= 0x80000 )
   {
 LABEL_8:
     if ( (int)CachedResidentAvailable > 192 )
@@ -92,7 +92,7 @@ LABEL_8:
       if ( (_DWORD)CachedResidentAvailable == (_DWORD)result )
       {
         result = (unsigned int)(CachedResidentAvailable - 192);
-        v4 += (int)result;
+        v3 += (int)result;
       }
     }
     goto LABEL_9;
@@ -101,18 +101,18 @@ LABEL_8:
   {
     result = (unsigned int)_InterlockedCompareExchange(
                              (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
-                             CachedResidentAvailable + v4,
+                             CachedResidentAvailable + v3,
                              CachedResidentAvailable);
-    v9 = (_DWORD)CachedResidentAvailable == (_DWORD)result;
+    v8 = (_DWORD)CachedResidentAvailable == (_DWORD)result;
     CachedResidentAvailable = (int)result;
-    if ( v9 )
+    if ( v8 )
     {
       return result;
     }
     if ( (_DWORD)result != -1 )
     {
-      result = v4 + (int)result;
-      if ( v4 + CachedResidentAvailable <= 0x100 )
+      result = v3 + (int)result;
+      if ( v3 + CachedResidentAvailable <= 0x100 )
       {
         continue;
       }

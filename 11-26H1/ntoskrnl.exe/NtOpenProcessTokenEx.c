@@ -31,7 +31,7 @@ NTSTATUS __stdcall NtOpenProcessTokenEx(
   Object = 0LL;
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ProcessHandle,
-             0x1000u,
+             4096,
              (__int64)PsProcessType,
              KeGetCurrentThread()->PreviousMode,
              'eSsP',

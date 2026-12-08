@@ -132,7 +132,7 @@ LABEL_25:
   else
   {
     --CurrentThread->SpecialApcDisable;
-    v18 = KeAbPreAcquire((__int64)&Address[2].Blink, 0LL, 0LL);
+    v18 = KeAbPreAcquire((__int64)&Address[2].Blink, 0LL);
     v19 = v18;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&Address[2].Blink, 0LL) )
     {

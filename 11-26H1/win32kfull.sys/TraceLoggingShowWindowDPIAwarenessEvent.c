@@ -8,24 +8,24 @@
  *     SetLastNtError
  */
 
-void __fastcall TraceLoggingShowWindowDPIAwarenessEvent(struct tagWND *const a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall TraceLoggingShowWindowDPIAwarenessEvent(struct tagWND *const a1, __int64 a2)
 {
-  int v5; // ebx
+  int v3; // ebx
   __int64 CurrentProcessWin32Process; // rax
   __int64 i; // rdx
-  __int64 v8; // rax
-  __int64 *v9; // rcx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  int v13; // [rsp+78h] [rbp+10h] BYREF
+  __int64 v6; // rax
+  __int64 *v7; // rcx
+  __int64 v8; // rcx
+  __int64 v9; // r8
+  __int64 v10; // r9
+  int v11; // [rsp+78h] [rbp+10h] BYREF
   const char *ProcessImageFileName; // [rsp+80h] [rbp+18h] BYREF
-  __int64 v15; // [rsp+88h] [rbp+20h] BYREF
+  __int64 v13; // [rsp+88h] [rbp+20h] BYREF
 
-  if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 21040) + 2236LL) & 0x20) == 0 )
+  if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 21040) + 2236LL) & 0x20) == 0 )
   {
-    v5 = ProcessDpiAwarenessFromKernelDpiAwarenessContext(*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL));
-    if ( (v5 & 0xF) == 2 )
+    v3 = ProcessDpiAwarenessFromKernelDpiAwarenessContext(*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL));
+    if ( (v3 & 0xF) == 2 )
     {
       CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
       if ( CurrentProcessWin32Process )
@@ -36,7 +36,7 @@ void __fastcall TraceLoggingShowWindowDPIAwarenessEvent(struct tagWND *const a1,
       {
         if ( (**(_DWORD **)(i + 512) & 0x20000000) != 0 )
         {
-          v5 = 128;
+          v3 = 128;
           break;
         }
       }
@@ -45,23 +45,23 @@ void __fastcall TraceLoggingShowWindowDPIAwarenessEvent(struct tagWND *const a1,
       && (qword_1403B0B08 & 0x400000000000LL) != 0
       && (qword_1403B0B10 & 0x400000000000LL) == qword_1403B0B10 )
     {
-      v13 = v5;
-      v8 = PsGetCurrentProcessWin32Process();
-      v9 = (__int64 *)v8;
-      if ( v8 )
+      v11 = v3;
+      v6 = PsGetCurrentProcessWin32Process();
+      v7 = (__int64 *)v6;
+      if ( v6 )
       {
-        v9 = (__int64 *)(((unsigned __int128)-(__int128)*(unsigned __int64 *)v8 >> 64) & v8);
+        v7 = (__int64 *)(((unsigned __int128)-(__int128)*(unsigned __int64 *)v6 >> 64) & v6);
       }
-      ProcessImageFileName = (const char *)PsGetProcessImageFileName(*v9);
-      v15 = 50331648LL;
+      ProcessImageFileName = (const char *)PsGetProcessImageFileName(*v7);
+      v13 = 50331648LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
-        v10,
+        v8,
         byte_14037D47B,
-        v11,
-        v12,
-        (__int64)&v15,
+        v9,
+        v10,
+        (__int64)&v13,
         &ProcessImageFileName,
-        (__int64)&v13);
+        (__int64)&v11);
     }
   }
 }

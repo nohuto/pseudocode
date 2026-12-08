@@ -50,7 +50,7 @@ __int64 __fastcall MmManagePartitionCharges(__int64 *a1, int *a2, __int64 a3, KP
   if ( a4 )
   {
     v13 = 40 * v10;
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v10);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, v13, 1632135501LL, CurrentProcessorColor | 0x80000000);
     v12 = PoolMm;
     if ( !PoolMm )

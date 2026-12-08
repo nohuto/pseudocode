@@ -18,14 +18,11 @@ void __fastcall MiShadowTopLevelPxes(__int64 a1, unsigned __int64 a2, int a3)
   __int64 v5; // r12
   unsigned __int64 KernelWaitTime; // r13
   __int64 v7; // rsi
-  __int64 *v8; // rdi
-  __int64 v9; // rbx
+  ULONG_PTR *v8; // rdi
+  ULONG_PTR v9; // rbx
   char v10; // al
   volatile __int64 *v11; // rcx
   int v12; // r15d
-  __int64 v13; // rcx
-  int v14; // eax
-  __int64 v15; // [rsp+88h] [rbp+20h] BYREF
 
   v4 = a2;
   if ( (MiFlags & 0x600000) != 0 )
@@ -41,7 +38,7 @@ void __fastcall MiShadowTopLevelPxes(__int64 a1, unsigned __int64 a2, int a3)
         {
           if ( _bittest64(qword_140E2F30C, (unsigned int)(v7 - 256)) )
           {
-            v8 = (__int64 *)(v5 + 8 * v7);
+            v8 = (ULONG_PTR *)(v5 + 8 * v7);
             v9 = MI_READ_PTE_LOCK_FREE(KernelWaitTime + 8 * v7);
             if ( v9 != MI_READ_PTE_LOCK_FREE((unsigned __int64)v8) )
             {
@@ -53,13 +50,10 @@ void __fastcall MiShadowTopLevelPxes(__int64 a1, unsigned __int64 a2, int a3)
               }
               else
               {
-                v15 = v9;
                 v12 = 0;
                 if ( MiPteInShadowRange((unsigned __int64)v11) )
                 {
-                  v14 = MiSanitizeShadowPxe(v13, (__int64)&v15);
-                  v9 = v15;
-                  v12 = v14;
+                  v12 = MiSanitizeShadowPxe();
                 }
                 if ( _bittest64(&MiFlags, 0x24u) && (v9 & 0x20) == 0 && (unsigned __int64)v8 >= 0xFFFFF6C000000000uLL )
                 {
@@ -68,7 +62,7 @@ void __fastcall MiShadowTopLevelPxes(__int64 a1, unsigned __int64 a2, int a3)
                 *v8 = v9;
                 if ( v12 )
                 {
-                  MiWritePteShadow(v5 + 8 * v7, v9);
+                  MiWritePteShadow(v5 + 8 * v7);
                 }
               }
             }

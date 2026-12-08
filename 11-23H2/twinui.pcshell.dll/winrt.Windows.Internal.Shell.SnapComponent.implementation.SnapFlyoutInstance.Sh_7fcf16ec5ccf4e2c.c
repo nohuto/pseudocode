@@ -79,7 +79,7 @@ void __fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::
                 (__int64)(a1 + 80),
                 (__int64)v9);
         *((_QWORD *)a1 + 7) = v11;
-        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v11) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -101,7 +101,7 @@ LABEL_6:
                 (__int64)(a1 + 136),
                 (__int64 *)a1 + 4);
         *((_QWORD *)a1 + 16) = v13;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v13) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_9;
         }

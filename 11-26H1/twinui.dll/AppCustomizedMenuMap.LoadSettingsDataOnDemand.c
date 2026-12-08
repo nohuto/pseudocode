@@ -53,9 +53,7 @@ __int64 __fastcall AppCustomizedMenuMap::LoadSettingsDataOnDemand(__int64 **this
   v13 = 268435463;
   v14 = -1LL;
   std::string::string(v15, MultiByteStr);
-  v4 = std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(
-         (__int64)v12,
-         (__int64)v3);
+  v4 = std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>((__int64)v12);
   wil::cloud_store::subscribe_internal<Windows::Data::Input::RadialControllerSettings>(
     (__int64)v9,
     (_lambda_aec159daf75c9a566e43618f77172940_ *)v8,

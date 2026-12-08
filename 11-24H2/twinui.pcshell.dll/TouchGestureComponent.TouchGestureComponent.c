@@ -19,33 +19,31 @@
  */
 
 // Hidden C++ exception states: #wind=13
-TouchGestureComponent *__fastcall TouchGestureComponent::TouchGestureComponent(TouchGestureComponent *this, __int64 a2)
+TouchGestureComponent *__fastcall TouchGestureComponent::TouchGestureComponent(TouchGestureComponent *this)
 {
-  __int128 **v3; // rbx
-  __int128 *v4; // rsi
-  __int128 *v5; // rcx
-  signed int v6; // eax
-  __int64 v7; // r9
-  __int128 *v8; // rbx
-  __int128 **v9; // rsi
-  __int64 (__fastcall ***v10)(_QWORD, __int64 *, __int128 **); // rcx
-  signed int v11; // eax
-  __int128 *v13; // [rsp+20h] [rbp-39h] BYREF
-  int v14; // [rsp+28h] [rbp-31h]
-  signed int v15; // [rsp+30h] [rbp-29h] BYREF
-  __int128 *v16; // [rsp+38h] [rbp-21h] BYREF
-  __int128 *v17; // [rsp+40h] [rbp-19h] BYREF
-  unsigned int v18; // [rsp+48h] [rbp-11h] BYREF
-  __int128 v19; // [rsp+50h] [rbp-9h]
-  TouchGestureComponent *v20; // [rsp+60h] [rbp+7h]
-  __int128 v21; // [rsp+68h] [rbp+Fh] BYREF
-  __int128 *v22; // [rsp+78h] [rbp+1Fh]
-  __int64 v23; // [rsp+80h] [rbp+27h]
+  __int128 **v2; // rbx
+  __int128 *v3; // rsi
+  __int128 *v4; // rcx
+  signed int v5; // eax
+  __int64 v6; // r9
+  __int128 *v7; // rbx
+  __int128 **v8; // rsi
+  __int64 (__fastcall ***v9)(_QWORD, __int64 *, __int128 **); // rcx
+  signed int v10; // eax
+  __int128 *v12; // [rsp+20h] [rbp-39h] BYREF
+  int v13; // [rsp+28h] [rbp-31h]
+  signed int v14; // [rsp+30h] [rbp-29h] BYREF
+  __int128 *v15; // [rsp+38h] [rbp-21h] BYREF
+  __int128 *v16; // [rsp+40h] [rbp-19h] BYREF
+  unsigned int v17; // [rsp+48h] [rbp-11h] BYREF
+  __int128 v18; // [rsp+50h] [rbp-9h]
+  TouchGestureComponent *v19; // [rsp+60h] [rbp+7h]
+  __int128 v20; // [rsp+68h] [rbp+Fh] BYREF
+  __int128 *v21; // [rsp+78h] [rbp+1Fh]
+  __int64 v22; // [rsp+80h] [rbp+27h]
 
-  v20 = this;
-  winrt::impl::producers_base<TouchGestureComponent,std::tuple<IGlobalRudeWindowNotifications,IInputHostLayoutChanges>>::producers_base<TouchGestureComponent,std::tuple<IGlobalRudeWindowNotifications,IInputHostLayoutChanges>>(
-    this,
-    a2);
+  v19 = this;
+  winrt::impl::producers_base<TouchGestureComponent,std::tuple<IGlobalRudeWindowNotifications,IInputHostLayoutChanges>>::producers_base<TouchGestureComponent,std::tuple<IGlobalRudeWindowNotifications,IInputHostLayoutChanges>>(this);
   winrt::immersive_shell_component::immersive_shell_component((TouchGestureComponent *)((char *)this + 16));
   *(_QWORD *)this = &TouchGestureComponent::`vftable'{for `winrt::impl::producer_convert<TouchGestureComponent,IGlobalRudeWindowNotifications,void>'};
   *((_QWORD *)this + 1) = &TouchGestureComponent::`vftable'{for `winrt::impl::producer_convert<TouchGestureComponent,IInputHostLayoutChanges,void>'};
@@ -54,7 +52,7 @@ TouchGestureComponent *__fastcall TouchGestureComponent::TouchGestureComponent(T
   *((_QWORD *)this + 4) = &TouchGestureComponent::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IImmersiveShellComponent,void>'};
   *((_QWORD *)this + 6) = &TouchGestureComponent::`vftable';
   *((_QWORD *)this + 13) = 0LL;
-  v3 = (__int128 **)((char *)this + 112);
+  v2 = (__int128 **)((char *)this + 112);
   *((_QWORD *)this + 14) = 0LL;
   *((_QWORD *)this + 15) = 0LL;
   *((_QWORD *)this + 16) = 0LL;
@@ -65,52 +63,52 @@ TouchGestureComponent *__fastcall TouchGestureComponent::TouchGestureComponent(T
   *((_QWORD *)this + 49) = 0LL;
   *((_DWORD *)this + 100) = 0;
   *((_BYTE *)this + 408) = 0;
-  v4 = (__int128 *)operator new(120LL);
-  v13 = v4;
-  memset_0(v4, 0, 0x78uLL);
-  TouchGestureSettings::TouchGestureSettings((TouchGestureSettings *)v4);
-  *(_QWORD *)v4 = &winrt::impl::heap_implements<TouchGestureSettings>::`vftable'{for `winrt::impl::producers_base<TouchGestureSettings,std::tuple<ITouchGestureSettings>>'};
-  *((_QWORD *)v4 + 1) = &TouchGestureSettings::`vftable'{for `winrt::impl::root_implements<TouchGestureSettings,ITouchGestureSettings>'};
-  v16 = v4;
-  if ( (__int128 **)((char *)this + 112) == &v16 )
+  v3 = (__int128 *)operator new(120LL);
+  v12 = v3;
+  memset_0(v3, 0, 0x78uLL);
+  TouchGestureSettings::TouchGestureSettings((TouchGestureSettings *)v3);
+  *(_QWORD *)v3 = &winrt::impl::heap_implements<TouchGestureSettings>::`vftable'{for `winrt::impl::producers_base<TouchGestureSettings,std::tuple<ITouchGestureSettings>>'};
+  *((_QWORD *)v3 + 1) = &TouchGestureSettings::`vftable'{for `winrt::impl::root_implements<TouchGestureSettings,ITouchGestureSettings>'};
+  v15 = v3;
+  if ( (__int128 **)((char *)this + 112) == &v15 )
   {
-    if ( v4 )
+    if ( v3 )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v15);
     }
   }
   else
   {
-    if ( *v3 )
+    if ( *v2 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)this + 14);
     }
-    *v3 = v4;
+    *v2 = v3;
   }
-  v21 = xmmword_180822E60;
-  v5 = *v3;
-  if ( *v3 )
+  v20 = xmmword_180822E60;
+  v4 = *v2;
+  if ( *v2 )
   {
-    v13 = 0LL;
-    v18 = 0;
-    v19 = 0LL;
-    v6 = (**(__int64 (__fastcall ***)(__int128 *, __int64 *, __int128 **))v5)(
-           v5,
+    v12 = 0LL;
+    v17 = 0;
+    v18 = 0LL;
+    v5 = (**(__int64 (__fastcall ***)(__int128 *, __int64 *, __int128 **))v4)(
+           v4,
            &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>,
-           &v13);
-    winrt::check_hresult(&v15, v6, &v18);
-    v22 = v13;
+           &v12);
+    winrt::check_hresult(&v14, v5, &v17);
+    v21 = v12;
   }
   else
   {
-    v22 = 0LL;
+    v21 = 0LL;
   }
-  v23 = 0LL;
-  v13 = &v21;
-  v14 = 1;
-  winrt::immersive_shell_component::register_service_information((__int64)this + 16, (__int64)&v13);
+  v22 = 0LL;
+  v12 = &v20;
+  v13 = 1;
+  winrt::immersive_shell_component::register_service_information((__int64)this + 16, (__int64)&v12);
   `eh vector destructor iterator'(
-    (char *)&v21,
+    (char *)&v20,
     32LL,
     1LL,
     (void (__fastcall *)(char *))winrt::immersive_shell_component::service_description::~service_description);
@@ -118,52 +116,52 @@ TouchGestureComponent *__fastcall TouchGestureComponent::TouchGestureComponent(T
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_InputDrivenEdgeAnimations>::GetImpl'::`2'::impl,
     1u,
     3u,
-    v7);
-  v8 = (__int128 *)operator new(448LL);
-  v13 = v8;
-  memset_0(v8, 0, 0x1C0uLL);
-  TouchEdgeGestureManager::TouchEdgeGestureManager((TouchEdgeGestureManager *)v8);
-  *(_QWORD *)v8 = &TouchEdgeGestureManager::`vftable'{for `winrt::impl::producer_convert<TouchEdgeGestureManager,ITouchEdgeGesture,void>'};
-  *((_QWORD *)v8 + 1) = &TouchEdgeGestureManager::`vftable'{for `winrt::impl::producer_convert<TouchEdgeGestureManager,IGameFocusEvents,void>'};
-  *((_QWORD *)v8 + 3) = &winrt::impl::heap_implements<TouchEdgeGestureManager>::`vftable';
-  v17 = v8;
-  v9 = (__int128 **)((char *)this + 120);
-  if ( (__int128 **)((char *)this + 120) == &v17 )
+    v6);
+  v7 = (__int128 *)operator new(448LL);
+  v12 = v7;
+  memset_0(v7, 0, 0x1C0uLL);
+  TouchEdgeGestureManager::TouchEdgeGestureManager((TouchEdgeGestureManager *)v7);
+  *(_QWORD *)v7 = &TouchEdgeGestureManager::`vftable'{for `winrt::impl::producer_convert<TouchEdgeGestureManager,ITouchEdgeGesture,void>'};
+  *((_QWORD *)v7 + 1) = &TouchEdgeGestureManager::`vftable'{for `winrt::impl::producer_convert<TouchEdgeGestureManager,IGameFocusEvents,void>'};
+  *((_QWORD *)v7 + 3) = &winrt::impl::heap_implements<TouchEdgeGestureManager>::`vftable';
+  v16 = v7;
+  v8 = (__int128 **)((char *)this + 120);
+  if ( (__int128 **)((char *)this + 120) == &v16 )
   {
-    if ( v8 )
+    if ( v7 )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v17);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v16);
     }
   }
   else
   {
-    if ( *v9 )
+    if ( *v8 )
     {
       winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)this + 15);
     }
-    *v9 = v8;
+    *v8 = v7;
   }
-  v21 = xmmword_180822E70;
-  v10 = (__int64 (__fastcall ***)(_QWORD, __int64 *, __int128 **))*((_QWORD *)this + 15);
-  if ( v10 )
+  v20 = xmmword_180822E70;
+  v9 = (__int64 (__fastcall ***)(_QWORD, __int64 *, __int128 **))*((_QWORD *)this + 15);
+  if ( v9 )
   {
-    v13 = 0LL;
-    v18 = 0;
-    v19 = 0LL;
-    v11 = (**v10)(v10, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>, &v13);
-    winrt::check_hresult(&v15, v11, &v18);
-    v22 = v13;
+    v12 = 0LL;
+    v17 = 0;
+    v18 = 0LL;
+    v10 = (**v9)(v9, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>, &v12);
+    winrt::check_hresult(&v14, v10, &v17);
+    v21 = v12;
   }
   else
   {
-    v22 = 0LL;
+    v21 = 0LL;
   }
-  v23 = 0LL;
-  v13 = &v21;
-  v14 = 1;
-  winrt::immersive_shell_component::register_service_information((__int64)this + 16, (__int64)&v13);
+  v22 = 0LL;
+  v12 = &v20;
+  v13 = 1;
+  winrt::immersive_shell_component::register_service_information((__int64)this + 16, (__int64)&v12);
   `eh vector destructor iterator'(
-    (char *)&v21,
+    (char *)&v20,
     32LL,
     1LL,
     (void (__fastcall *)(char *))winrt::immersive_shell_component::service_description::~service_description);

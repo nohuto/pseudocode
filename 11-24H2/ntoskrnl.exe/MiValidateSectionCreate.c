@@ -222,7 +222,7 @@ __int64 __fastcall MiValidateSectionCreate(ULONG_PTR a1, ULONG_PTR a2, unsigned 
         {
           break;
         }
-        KeCopyPage((__int64)v30 + 4096 * v31, (v31 << 12) + v53, 1LL);
+        KeCopyPage((__int64)v30 + 4096 * v31, (v31 << 12) + v53);
         v29 = (__int64)P;
         v31 = v48 + 1;
         v30 = v58;
@@ -372,7 +372,7 @@ LABEL_50:
 LABEL_51:
     if ( v14 >= 0 )
     {
-      MiWriteSegmentSignatureFlags(v33, *(_BYTE *)(v33 + 15) & 0x80 | 1u);
+      MiWriteSegmentSignatureFlags(v33, *(_BYTE *)(v33 + 15) & 0x80 | 1);
       if ( v46 )
       {
         MiStrongCodeImage(a2, 2u);
@@ -383,7 +383,7 @@ LABEL_51:
   if ( (MiFlags & 0x2000) != 0
     && (*(_DWORD *)(a2 + 92) & 0xC0000) != 0
     && *(_QWORD *)(v56 + 32)
-    && (result = MiCaptureSecureImageBaseAddress((_QWORD *)a2), (int)result < 0) )
+    && (result = MiCaptureSecureImageBaseAddress(a2), (int)result < 0) )
   {
     dword_140E2D878 = 118;
   }

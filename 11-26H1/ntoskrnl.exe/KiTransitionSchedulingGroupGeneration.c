@@ -53,34 +53,34 @@ __int64 __fastcall KiTransitionSchedulingGroupGeneration(
   unsigned __int64 v31; // rcx
   __int16 Blink; // dx
   unsigned int Blink_low; // ecx
-  __int64 v34; // rdx
+  int v34; // edx
   volatile signed __int32 *v35; // rax
+  unsigned int v36; // edx
   unsigned int Flink_low; // ebx
-  __int16 v37; // ax
-  _KSCHEDULING_GROUP *volatile v38; // rcx
-  char *v39; // rcx
-  unsigned __int8 v40; // al
-  struct _LIST_ENTRY *v41; // rax
-  struct _LIST_ENTRY *v42; // rcx
-  struct _LIST_ENTRY *v43; // rax
+  __int16 v38; // ax
+  _KSCHEDULING_GROUP *volatile v39; // rcx
+  char *v40; // rcx
+  unsigned __int8 v41; // al
+  struct _LIST_ENTRY *v42; // rax
+  struct _LIST_ENTRY *v43; // rcx
+  struct _LIST_ENTRY *v44; // rax
   _KPRIORITY_STATE *PriorityState; // rbx
   unsigned __int8 AllFields; // di
-  char v46; // cl
-  unsigned __int8 v47; // cl
+  char v47; // cl
+  unsigned __int8 v48; // cl
   __int64 Number; // rcx
-  unsigned int v49; // ecx
-  __int64 v50; // rdx
-  __int64 v51; // r10
-  unsigned __int64 v52; // r9
-  unsigned __int64 v53; // r12
-  signed __int64 v54; // rbx
-  __int128 v55; // rt0
-  unsigned __int8 v56; // tt
-  struct _LIST_ENTRY **v57; // rdx
-  __int64 v58; // rax
-  char *v59; // r12
-  __int64 v60; // r13
-  unsigned int v61; // r9d
+  unsigned int v50; // ecx
+  __int64 v51; // rdx
+  __int64 v52; // r10
+  unsigned __int64 v53; // r9
+  unsigned __int64 v54; // r12
+  signed __int64 v55; // rbx
+  __int128 v56; // rt0
+  unsigned __int8 v57; // tt
+  struct _LIST_ENTRY **v58; // rdx
+  __int64 v59; // rax
+  char *v60; // r12
+  __int64 v61; // r13
   __int64 v62; // r11
   __int64 v63; // rdx
   int v64; // r8d
@@ -285,30 +285,30 @@ __int64 __fastcall KiTransitionSchedulingGroupGeneration(
       }
       if ( ((__int64)Flink[2].Blink & 0x10) == 0 )
       {
-        v51 = *((_QWORD *)v29 + 6);
-        v52 = *((_QWORD *)v29 + 7);
-        v53 = v85;
-        *((_QWORD *)&v88 + 1) = v52;
-        *(_QWORD *)&v88 = v51;
+        v52 = *((_QWORD *)v29 + 6);
+        v53 = *((_QWORD *)v29 + 7);
+        v54 = v85;
+        *((_QWORD *)&v88 + 1) = v53;
+        *(_QWORD *)&v88 = v52;
         do
         {
-          if ( v52 >= v53 )
+          if ( v53 >= v54 )
           {
             break;
           }
-          v54 = *((_QWORD *)v29 + 5);
-          if ( v51 + v54 * (unsigned int)((v52 + v53 - 1) / v52) <= v54 )
+          v55 = *((_QWORD *)v29 + 5);
+          if ( v52 + v55 * (unsigned int)((v53 + v54 - 1) / v53) <= v55 )
           {
-            v54 = v51 + v54 * (unsigned int)((v52 + v53 - 1) / v52);
+            v55 = v52 + v55 * (unsigned int)((v53 + v54 - 1) / v53);
           }
-          *(_QWORD *)&v55 = v51;
-          *((_QWORD *)&v55 + 1) = v52;
-          v56 = _InterlockedCompareExchange128((volatile signed __int64 *)v29 + 6, v53, v54, (signed __int64 *)&v55);
-          v52 = *((_QWORD *)&v55 + 1);
-          v51 = v55;
-          v88 = v55;
+          *(_QWORD *)&v56 = v52;
+          *((_QWORD *)&v56 + 1) = v53;
+          v57 = _InterlockedCompareExchange128((volatile signed __int64 *)v29 + 6, v54, v55, (signed __int64 *)&v56);
+          v53 = *((_QWORD *)&v56 + 1);
+          v52 = v56;
+          v88 = v56;
         }
-        while ( !v56 );
+        while ( !v57 );
         v23 = v75;
         v24 = Flink;
       }
@@ -352,10 +352,10 @@ __int64 __fastcall KiTransitionSchedulingGroupGeneration(
       v35 = (volatile signed __int32 *)Flink[3].Blink;
       if ( v35 )
       {
-        v34 = (unsigned int)(v34 - Flink_high);
-        if ( (_DWORD)v34 )
+        v36 = v34 - Flink_high;
+        if ( v36 )
         {
-          _InterlockedAdd(v35, v34);
+          _InterlockedAdd(v35, v36);
           LOWORD(Blink_low) = Flink[2].Blink;
         }
       }
@@ -367,25 +367,24 @@ __int64 __fastcall KiTransitionSchedulingGroupGeneration(
         {
           do
           {
-            _BitScanReverse((unsigned int *)&v58, Flink_low);
-            Flink_low ^= 1 << v58;
-            v58 *= 16LL;
-            v80 = (char *)&Flink[4].Blink + v58;
-            v86 = (char *)Flink + v58;
-            v59 = *(char **)((char *)&Flink[4].Blink + v58);
+            _BitScanReverse((unsigned int *)&v59, Flink_low);
+            Flink_low ^= 1 << v59;
+            v59 *= 16LL;
+            v80 = (char *)&Flink[4].Blink + v59;
+            v86 = (char *)Flink + v59;
+            v60 = *(char **)((char *)&Flink[4].Blink + v59);
             do
             {
-              *((_DWORD *)v59 - 25) &= ~0x2000u;
-              v9 = (*((_DWORD *)v59 - 24) & 0x400000) == 0;
-              v60 = (__int64)(v59 - 216);
-              *((_QWORD *)v59 + 91) = 0LL;
+              *((_DWORD *)v60 - 25) &= ~0x2000u;
+              v9 = (*((_DWORD *)v60 - 24) & 0x400000) == 0;
+              v61 = (__int64)(v60 - 216);
+              *((_QWORD *)v60 + 91) = 0LL;
               if ( !v9 )
               {
-                _InterlockedAnd(*((volatile signed __int32 **)v59 + 94), 0xFFFBFFFF);
+                _InterlockedAnd(*((volatile signed __int32 **)v60 + 94), 0xFFFBFFFF);
               }
-              v59 = *(char **)v59;
-              if ( !KiIsThreadConstrainedBySchedulingGroup(v60, v34)
-                || KiCheckForMaxOverQuotaScb((__int64)&Flink[-6].Blink, &Flink[-6].Blink, v61) )
+              v60 = *(char **)v60;
+              if ( !KiIsThreadConstrainedBySchedulingGroup(v61) || KiCheckForMaxOverQuotaScb((__int64)&Flink[-6].Blink) )
               {
                 goto LABEL_111;
               }
@@ -412,14 +411,14 @@ __int64 __fastcall KiTransitionSchedulingGroupGeneration(
 LABEL_111:
                 v67 = 0;
               }
-              KiAddThreadToPrcbQueue((__int64)a1, v60, *(char *)(v62 - 21), 0, v67, (int *)&v77);
+              KiAddThreadToPrcbQueue((__int64)a1, v61, *(char *)(v62 - 21), 0, v67, (int *)&v77);
               if ( (WORD2(xmmword_140FC1C10) & 0x800) != 0 )
               {
-                EtwTraceReadyQueueInsertion(v60, a1->Number, v77, 0LL);
+                EtwTraceReadyQueueInsertion(v61, a1->Number, v77, 0LL);
               }
               v71 = v80;
             }
-            while ( v59 != v80 );
+            while ( v60 != v80 );
             v72 = v86;
             *((_QWORD *)v86 + 10) = v80;
             *((_QWORD *)v72 + 9) = v71;
@@ -438,57 +437,57 @@ LABEL_111:
           KiInsertNonMaxOverQuotaScb((struct _KSCB *)&Flink[-6].Blink, a1, 0);
         }
       }
-      v37 = (__int16)Flink[2].Blink;
-      if ( (v37 & 0x800) != 0
-        && (v37 & 2) == 0
+      v38 = (__int16)Flink[2].Blink;
+      if ( (v38 & 0x800) != 0
+        && (v38 & 2) == 0
         && !Flink[-4].Blink
         && !Flink[-3].Blink
-        && (v37 & 1) == 0
+        && (v38 & 1) == 0
         && !Flink[20].Blink )
       {
-        v38 = a1->CurrentThread->SchedulingGroup;
-        if ( !v38 )
-        {
-          goto LABEL_57;
-        }
-        v39 = (char *)v38 + a1->ScbOffset;
+        v39 = a1->CurrentThread->SchedulingGroup;
         if ( !v39 )
         {
           goto LABEL_57;
         }
-        if ( v39 != p_Blink )
+        v40 = (char *)v39 + a1->ScbOffset;
+        if ( !v40 )
         {
-          if ( (struct _LIST_ENTRY *)*((_QWORD *)v39 + 56) != Flink[22].Blink )
+          goto LABEL_57;
+        }
+        if ( v40 != p_Blink )
+        {
+          if ( (struct _LIST_ENTRY *)*((_QWORD *)v40 + 56) != Flink[22].Blink )
           {
             goto LABEL_57;
           }
-          v40 = BYTE2(Flink[2].Blink);
-          if ( (unsigned __int8)v39[130] <= v40 )
+          v41 = BYTE2(Flink[2].Blink);
+          if ( (unsigned __int8)v40[130] <= v41 )
           {
             goto LABEL_57;
           }
           do
           {
-            v39 = (char *)*((_QWORD *)v39 + 55);
+            v40 = (char *)*((_QWORD *)v40 + 55);
           }
-          while ( (unsigned __int8)v39[130] > v40 );
-          if ( v39 != p_Blink )
+          while ( (unsigned __int8)v40[130] > v41 );
+          if ( v40 != p_Blink )
           {
 LABEL_57:
-            v41 = Flink->Flink;
-            v42 = Flink;
-            if ( Flink->Flink->Blink != Flink || (Flink = Flink->Blink, Flink->Flink != v42) )
+            v42 = Flink->Flink;
+            v43 = Flink;
+            if ( Flink->Flink->Blink != Flink || (Flink = Flink->Blink, Flink->Flink != v43) )
             {
               __fastfail(3u);
             }
-            Flink->Flink = v41;
-            v41->Blink = Flink;
-            *v42 = 0LL;
+            Flink->Flink = v42;
+            v42->Blink = Flink;
+            *v43 = 0LL;
             LOWORD(v25[2].Blink) &= ~0x200u;
-            v43 = v25[22].Flink;
-            if ( v43 )
+            v44 = v25[22].Flink;
+            if ( v44 )
             {
-              --v43[26].Flink;
+              --v44[26].Flink;
             }
           }
         }
@@ -496,10 +495,10 @@ LABEL_57:
       if ( (WORD2(xmmword_140FC1C10) & 0x4000) != 0
         && (v78 != HIDWORD(v25[3].Flink) || (v23 != 0) != ((LOWORD(v25[2].Blink) >> 1) & 1)) )
       {
-        v57 = (struct _LIST_ENTRY **)v87;
+        v58 = (struct _LIST_ENTRY **)v87;
         LOWORD(v25[2].Blink) |= 0x100u;
-        v24[23].Flink = *v57;
-        *v57 = v24 + 23;
+        v24[23].Flink = *v58;
+        *v58 = v24 + 23;
       }
       Flink = Flink->Flink;
       result = (__int64)&a1->ActiveScbList;
@@ -521,18 +520,18 @@ LABEL_57:
     {
       result = KiQueryEffectivePriorityThread((__int64)NextThread, a1);
       NextThread = v79;
-      v46 = result ^ AllFields;
+      v47 = result ^ AllFields;
     }
     else
     {
-      v46 = NextThread->Priority ^ AllFields;
+      v47 = NextThread->Priority ^ AllFields;
     }
-    v47 = AllFields ^ v46 & 0x7F;
-    PriorityState->AllFields = v47;
+    v48 = AllFields ^ v47 & 0x7F;
+    PriorityState->AllFields = v48;
     if ( a1->SchedulerAssist )
     {
       SchedulerAssist = (volatile signed __int32 *)a1->SchedulerAssist;
-      v69 = v47 & 0x7F;
+      v69 = v48 & 0x7F;
       if ( NextThread == a1->IdleThread )
       {
         v69 = KiVpThreadSystemWorkPriority;
@@ -556,12 +555,12 @@ LABEL_57:
   {
     Number = a1->Number;
     a1->GroupSchedulingOverQuota = 0;
-    v49 = *((_DWORD *)KiGlobalState + Number);
+    v50 = *((_DWORD *)KiGlobalState + Number);
     result = KiGroupSchedulingOverQuotaMask[1];
-    v50 = v49 >> 6;
-    if ( KiGroupSchedulingOverQuotaMask[1] > (unsigned int)v50 )
+    v51 = v50 >> 6;
+    if ( KiGroupSchedulingOverQuotaMask[1] > (unsigned int)v51 )
     {
-      _InterlockedAnd64(&qword_140E0AEC8[v50], ~(1LL << v49));
+      _InterlockedAnd64(&qword_140E0AEC8[v51], ~(1LL << v50));
     }
   }
   return result;

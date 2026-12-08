@@ -15,42 +15,52 @@
 void __fastcall RemoveHmodDependency(int a1)
 {
   __int64 v1; // rdi
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   __int64 UserSessionState; // rax
-  __int64 v4; // rax
-  __int64 v5; // rax
-  tagDomLock *v6; // [rsp+20h] [rbp-48h] BYREF
-  char v7; // [rsp+28h] [rbp-40h]
-  char v8; // [rsp+48h] [rbp-20h]
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rax
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  tagDomLock *v16; // [rsp+20h] [rbp-48h] BYREF
+  char v17; // [rsp+28h] [rbp-40h]
+  char v18; // [rsp+48h] [rbp-20h]
 
   v1 = a1;
-  DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>::ObjectLock<>((__int64)&v6);
-  if ( (int)v1 < *(_DWORD *)(W32GetUserSessionState() + 42592) )
+  DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>::ObjectLock<>((__int64)&v16);
+  if ( (int)v1 < *(_DWORD *)(W32GetUserSessionState(v3, v2) + 42592) )
   {
-    UserSessionState = W32GetUserSessionState();
+    UserSessionState = W32GetUserSessionState(v5, v4);
     if ( (*(_DWORD *)(UserSessionState + 4 * v1 + 42788))-- == 1 )
     {
-      if ( *(_DWORD *)(W32GetUserSessionState() + 4 * v1 + 42660) )
+      if ( *(_DWORD *)(W32GetUserSessionState(v8, v7) + 4 * v1 + 42660) )
       {
-        v4 = W32GetUserSessionState();
-        ++*(_DWORD *)(v4 + 42516);
-        v5 = W32GetUserSessionState();
-        *(_DWORD *)(v5 + 42512) |= 1 << v1;
+        v12 = W32GetUserSessionState(v11, v10);
+        ++*(_DWORD *)(v12 + 42516);
+        v15 = W32GetUserSessionState(v14, v13);
+        *(_DWORD *)(v15 + 42512) |= 1 << v1;
       }
       else
       {
-        *(_WORD *)(W32GetUserSessionState() + 2 * v1 + 42596) = 0;
+        *(_WORD *)(W32GetUserSessionState(v11, v10) + 2 * v1 + 42596) = 0;
       }
     }
   }
-  if ( v8 && v6 )
+  if ( v18 && v16 )
   {
-    if ( v7 )
+    if ( v17 )
     {
-      tagDomLock::UnLockExclusive(v6);
+      tagDomLock::UnLockExclusive(v16);
     }
     else
     {
-      tagDomLock::UnLockShared(v6);
+      tagDomLock::UnLockShared(v16);
     }
   }
 }

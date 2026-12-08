@@ -20,7 +20,7 @@ BOOLEAN PfxInsertPrefix(PPREFIX_TABLE PrefixTable, PSTRING Prefix, PPREFIX_TABLE
   _RTL_SPLAY_LINKS *v14; // rbx
   PRTL_SPLAY_LINKS v15; // rax
 
-  v6 = ComputeNameLength((char)Prefix);
+  v6 = ComputeNameLength();
   PrefixTableEntry->NameLength = v6;
   p_Links = &PrefixTableEntry->Links;
   PrefixTableEntry->Prefix = Prefix;

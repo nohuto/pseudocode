@@ -30,8 +30,7 @@ __int64 __fastcall RtlpHpSegFreeRangeInsert(__int64 a1, __int64 a2, int a3)
       v5 = RtlpHpSegPageRangeComputeLargePageCost(
              (_QWORD *)a1,
              (*(_QWORD *)a1 & a2) + ((unsigned int)((a2 - (*(_QWORD *)a1 & a2)) >> 5) << *(_BYTE *)(a1 + 8)),
-             *(unsigned __int8 *)(a2 + 31) << *(_BYTE *)(a1 + 8),
-             *(_QWORD *)a1 & a2);
+             *(unsigned __int8 *)(a2 + 31) << *(_BYTE *)(a1 + 8));
     }
     else
     {

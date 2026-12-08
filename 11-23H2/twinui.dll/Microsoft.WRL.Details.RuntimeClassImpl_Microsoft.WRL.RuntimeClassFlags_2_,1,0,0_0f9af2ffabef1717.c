@@ -23,17 +23,16 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   _DWORD *v5; // r9
   BOOL IsEqualGUID; // eax
   _DWORD *v7; // rcx
-  __int64 v8; // r8
-  _DWORD *v9; // r9
-  __int64 v10; // r10
-  int v11; // r11d
-  __int64 v12; // r10
+  _DWORD *v8; // r9
+  __int64 v9; // r10
+  int v10; // r11d
+  __int64 v11; // r10
   int CanCastTo; // ebx
-  _DWORD *v14; // r9
+  _DWORD *v13; // r9
   struct IUnknown *AsSite; // rax
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     AsSite = CSourceViewSizePreference::GetAsSite(v4);
     *a3 = AsSite;
@@ -48,31 +47,31 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     goto LABEL_16;
   }
   IsEqualGUID = InlineIsEqualGUID(v5, &GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4);
-  v11 = -2147467262;
+  v10 = -2147467262;
   if ( IsEqualGUID )
   {
-    *a3 = v10;
+    *a3 = v9;
     CanCastTo = 0;
   }
   else
   {
     if ( InlineIsEqualGUID(v7, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa) )
     {
-      *a3 = v12;
+      *a3 = v11;
       CanCastTo = 0;
     }
     else
     {
-      CanCastTo = v11;
+      CanCastTo = v10;
     }
-    if ( CanCastTo == v11 )
+    if ( CanCastTo == v10 )
     {
-      CanCastTo = v11;
+      CanCastTo = v10;
     }
   }
-  if ( CanCastTo == v11 )
+  if ( CanCastTo == v10 )
   {
-    if ( InlineIsEqualGUID(v9, &GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0, v8 + 88) )
+    if ( InlineIsEqualGUID(v8, &GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0) )
     {
 LABEL_16:
       *a3 = v4;
@@ -81,7 +80,7 @@ LABEL_16:
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IEdgeUiDeviceManager,IEdgeUiDeviceManagerInternal>::CanCastTo(
                   v4 + 8,
-                  v14,
+                  v13,
                   a3);
   }
   if ( CanCastTo >= 0 )

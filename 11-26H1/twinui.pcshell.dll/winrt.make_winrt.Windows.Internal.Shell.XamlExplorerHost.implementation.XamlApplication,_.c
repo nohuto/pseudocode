@@ -12,15 +12,12 @@
 _QWORD *__fastcall winrt::make<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,>(
         _QWORD *a1)
 {
-  __int64 v2; // rdx
-  _QWORD *v4; // [rsp+40h] [rbp+8h]
+  _QWORD *v3; // [rsp+40h] [rbp+8h]
 
-  v4 = operator new(88LL);
-  memset_0(v4, 0, 0x58uLL);
-  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::XamlApplication(
-    (winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication *)v4,
-    v2);
-  *v4 = &winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::`vftable';
-  *a1 = v4 + 3;
+  v3 = operator new(88LL);
+  memset_0(v3, 0, 0x58uLL);
+  winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::XamlApplication((winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication *)v3);
+  *v3 = &winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::`vftable';
+  *a1 = v3 + 3;
   return a1;
 }

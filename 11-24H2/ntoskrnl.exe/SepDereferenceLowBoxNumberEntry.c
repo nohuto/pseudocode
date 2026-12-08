@@ -43,7 +43,7 @@ __int64 __fastcall SepDereferenceLowBoxNumberEntry(unsigned int a1, __int64 a2)
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v13 = KeAbPreAcquire((__int64)&LowboxSessionMapLock, 0LL, 0LL);
+    v13 = KeAbPreAcquire((__int64)&LowboxSessionMapLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&LowboxSessionMapLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&LowboxSessionMapLock, 0, v13, (__int64)&LowboxSessionMapLock);
@@ -68,7 +68,7 @@ __int64 __fastcall SepDereferenceLowBoxNumberEntry(unsigned int a1, __int64 a2)
   v6 = (volatile signed __int32 *)BugCheckParameter2;
   v7 = BugCheckParameter2;
   --v5->KernelApcDisable;
-  v8 = KeAbPreAcquire(v7, 0LL, 0LL);
+  v8 = KeAbPreAcquire(v7, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64(v6, 0LL) )
   {

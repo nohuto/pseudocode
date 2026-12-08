@@ -48,7 +48,7 @@ __int64 __fastcall MiIsRangeFullyCommitted(__int64 a1, unsigned __int64 a2, unsi
   v9 = ***(_QWORD ***)(a1 + 72);
   --CurrentThread->SpecialApcDisable;
   v10 = (signed __int64 *)(v9 + 40);
-  v11 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+  v11 = KeAbPreAcquire((__int64)v10, 0LL);
   if ( _InterlockedCompareExchange64(v10, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v10, 0, v11, (__int64)v10);

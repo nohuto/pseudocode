@@ -88,8 +88,7 @@ void __fastcall CApplicationManager::~CApplicationManager(CApplicationManager *t
       {
         v3 = CSimpleHashTable<unsigned short const *,Microsoft::WRL::ComPtr<CRefCountedObject<CCoSimpleArray<unsigned __int64,4294967294,CSimpleArrayStandardCompareHelper<unsigned __int64>>>>,CStringHashPolicy,CStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::s_EnumAdaptor<_lambda_43584e7377c77bc592a90ea9fe565013_>(
                (__int64)&v10,
-               (LPVOID *)(v4 + 8 + 24 * v5),
-               v4 + 8 * (3 * v5 + 2));
+               (LPVOID *)(v4 + 8 + 24 * v5));
         v4 = *((_QWORD *)this + 130);
       }
       v5 = (unsigned int)(v5 + 1);

@@ -14,26 +14,25 @@
  *     UserSetLastError
  */
 
-bool __fastcall xxxSetWindowShowState(struct tagWND *this, __int64 a2, struct tagRECT *a3, __int64 a4)
+bool __fastcall xxxSetWindowShowState(struct tagWND *this, __int64 a2, struct tagRECT *a3)
 {
-  unsigned int v5; // ebx
-  BOOL v7; // eax
-  struct tagWND *v8; // rdx
+  unsigned int v4; // ebx
+  BOOL v6; // eax
+  struct tagWND *v7; // rdx
   __int64 UserSessionState; // rax
-  __int64 v11; // r9
   CHECKPOINT *Prop; // rax
-  _BYTE v13[24]; // [rsp+20h] [rbp-18h] BYREF
+  _BYTE v11[24]; // [rsp+20h] [rbp-18h] BYREF
 
-  v5 = (unsigned __int8)a2;
-  v7 = (*(_BYTE *)(*((_QWORD *)this + 5) + 31LL) & 0x20) != 0 || IsArranged(this);
-  if ( ((_BYTE)v5 == 14 || (_BYTE)v5 == 16 || (_BYTE)v5 == 18) && !v7 )
+  v4 = (unsigned __int8)a2;
+  v6 = (*(_BYTE *)(*((_QWORD *)this + 5) + 31LL) & 0x20) != 0 || IsArranged(this);
+  if ( ((_BYTE)v4 == 14 || (_BYTE)v4 == 16 || (_BYTE)v4 == 18) && !v6 )
   {
     goto LABEL_9;
   }
   if ( a3 )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)this, a2, a3);
-    Prop = (CHECKPOINT *)GetProp((__int64)this, *(unsigned __int16 *)(UserSessionState + 42518), 1LL, v11);
+    UserSessionState = W32GetUserSessionState(this, a2);
+    Prop = (CHECKPOINT *)GetProp((__int64)this, *(unsigned __int16 *)(UserSessionState + 42518), 1u);
     if ( Prop )
     {
       CHECKPOINT::SetNormalRect(Prop, this, a3, 0);
@@ -44,14 +43,14 @@ bool __fastcall xxxSetWindowShowState(struct tagWND *this, __int64 a2, struct ta
       return 0;
     }
   }
-  if ( ((_BYTE)v5 == 13 || (_BYTE)v5 == 15 || (_BYTE)v5 == 17) && (*(_BYTE *)(*((_QWORD *)this + 5) + 31LL) & 1) != 0 )
+  if ( ((_BYTE)v4 == 13 || (_BYTE)v4 == 15 || (_BYTE)v4 == 17) && (*(_BYTE *)(*((_QWORD *)this + 5) + 31LL) & 1) != 0 )
   {
 LABEL_9:
-    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v13, a2, (__int64)a3, a4);
-    LOBYTE(v8) = 1;
-    NotifyShell::TrackedWindowPosChanged(this, v8);
-    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v13);
+    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v11, a2);
+    LOBYTE(v7) = 1;
+    NotifyShell::TrackedWindowPosChanged(this, v7);
+    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v11);
     return 1;
   }
-  return (unsigned int)_ShowWindowAsync(this, 1u, v5, a3 != 0LL ? 4 : 0) != 0;
+  return (unsigned int)_ShowWindowAsync(this, 1LL, v4, a3 != 0LL ? 4 : 0) != 0;
 }

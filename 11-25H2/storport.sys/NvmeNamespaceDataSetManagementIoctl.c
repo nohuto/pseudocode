@@ -134,7 +134,7 @@ __int64 __fastcall NvmeNamespaceDataSetManagementIoctl(__int64 a1, __int64 a2)
   v3 = *(_DWORD **)(a2 + 24);
   v5 = *(unsigned int *)(*(_QWORD *)(a2 + 184) + 16LL);
   v6 = 0;
-  if ( (unsigned int)Feature_FixTrimRequestParameterValidation__private_IsEnabledDeviceUsageNoInline(a1, a2) )
+  if ( (unsigned int)Feature_FixTrimRequestParameterValidation__private_IsEnabledDeviceUsageNoInline() )
   {
     if ( !v3
       || (unsigned int)v5 < 0x1C
@@ -645,7 +645,7 @@ LABEL_232:
       }
       else
       {
-        v55 = NvmeNamespaceDsmDeallocate(a1, (__int64)v3);
+        v55 = NvmeNamespaceDsmDeallocate(a1);
       }
     }
     else

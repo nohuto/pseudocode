@@ -13,7 +13,7 @@ __int64 __fastcall EtwpGetTraceGuidList(__int64 a1, __int64 a2, unsigned int a3,
   int GuidList; // r10d
   unsigned int v8; // r11d
   __int64 (**v9)[2]; // r9
-  __int64 v10; // r8
+  unsigned int i; // r8d
   int v11; // eax
   unsigned int v12; // r11d
   unsigned int v13; // ecx
@@ -35,8 +35,7 @@ LABEL_16:
   {
     v8 = v15;
     v9 = &EtwpUmglProviders;
-    LODWORD(v10) = 0;
-    do
+    for ( i = 0; i < 0xA; ++i )
     {
       if ( ++v8 > 0xFFFFFFF )
       {
@@ -48,13 +47,11 @@ LABEL_16:
       {
         *(_OWORD *)(a2 + 16LL * (v8 - 1)) = *(_OWORD *)*v9;
       }
-      v10 = (unsigned int)(v10 + 1);
       v9 += 2;
     }
-    while ( (unsigned int)v10 < 0xA );
     if ( a3 >= v8 )
     {
-      EtwpCopyMetaProviderGuids((_OWORD *)(a2 + 16LL * v8), a3 - v8, v10, (__int64)v9);
+      EtwpCopyMetaProviderGuids((_OWORD *)(a2 + 16LL * v8), a3 - v8);
     }
     v11 = EtwpMetaProviderCount();
     v13 = v11 + v12;

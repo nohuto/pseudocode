@@ -9,38 +9,36 @@
  *     PipIsProviderStarted
  */
 
-char __fastcall PipCheckForUnsatisfiedDependencies(__int64 a1, unsigned __int8 a2)
+char __fastcall PipCheckForUnsatisfiedDependencies(__int64 a1)
 {
-  __int64 v2; // rcx
+  __int64 v1; // rcx
   __int64 *ProviderList; // rdi
-  __int64 v5; // r11
-  __int64 *v6; // rbx
-  __int64 v8; // rcx
-  int v9; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v10; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v3; // r11
+  __int64 *v4; // rbx
+  __int64 v6; // rcx
+  __int64 v7; // [rsp+40h] [rbp+18h] BYREF
 
-  v2 = *(_QWORD *)(a1 + 32);
-  v9 = 0;
-  v10 = 0LL;
-  ProviderList = PiGetProviderList(v2);
-  v6 = (__int64 *)*ProviderList;
+  v1 = *(_QWORD *)(a1 + 32);
+  v7 = 0LL;
+  ProviderList = PiGetProviderList(v1);
+  v4 = (__int64 *)*ProviderList;
   if ( (__int64 *)*ProviderList != ProviderList )
   {
     while ( 1 )
     {
-      PiEnumerateProviderListEntry((__int64)v6, (__int64)&v10, (__int64)&v9);
-      v6 = (__int64 *)*v6;
-      v8 = v10 ? *(_QWORD *)(*(_QWORD *)(v10 + 312) + 40LL) : v5;
-      if ( !v10 || !v8 || (a2 & (unsigned __int8)v9 & 3) != 0 && !PipIsProviderStarted(v8) )
+      PiEnumerateProviderListEntry((__int64)v4, (__int64)&v7);
+      v4 = (__int64 *)*v4;
+      v6 = v7 ? *(_QWORD *)(*(_QWORD *)(v7 + 312) + 40LL) : v3;
+      if ( !v7 || !v6 )
       {
         break;
       }
-      if ( v6 == ProviderList )
+      if ( v4 == ProviderList )
       {
-        return v5;
+        return v3;
       }
     }
-    LOBYTE(v5) = 1;
+    LOBYTE(v3) = 1;
   }
-  return v5;
+  return v3;
 }

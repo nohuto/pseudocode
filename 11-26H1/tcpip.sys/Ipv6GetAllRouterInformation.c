@@ -31,8 +31,8 @@ __int64 __fastcall Ipv6GetAllRouterInformation(__int64 *a1)
   __int64 v17; // rdx
   unsigned int v18; // ecx
   int v19; // eax
-  __int64 *v20; // rdx
-  __int64 v21; // r8
+  __int64 v20; // r8
+  __int64 *v21; // rdx
   __int64 v22; // r9
   int v23; // eax
   unsigned int v24; // eax
@@ -129,25 +129,22 @@ __int64 __fastcall Ipv6GetAllRouterInformation(__int64 *a1)
       {
         *(_OWORD *)&v4[10 * *v4 + 4] = *(_OWORD *)(v17 + 72);
         v18 = *(_DWORD *)(v17 + 16);
-        if ( v18 == -1 )
-        {
-          v19 = IppTicksToSeconds(0xFFFFFFFF);
-        }
-        else
+        if ( v18 != -1 )
         {
           v24 = v16 - *(_DWORD *)(v17 + 20);
           if ( v24 < v18 )
           {
-            v19 = IppTicksToSeconds(v18 - v24);
+            v18 -= v24;
           }
           else
           {
-            v19 = IppTicksToSeconds(0);
+            v18 = 0;
           }
         }
-        *(_DWORD *)&v4[2 * v21 + 2] = v19;
+        v19 = IppTicksToSeconds(v18);
+        *(_DWORD *)&v4[2 * v20 + 2] = v19;
         ++*v4;
-        v17 = *v20;
+        v17 = *v21;
       }
       while ( v17 != v22 );
     }

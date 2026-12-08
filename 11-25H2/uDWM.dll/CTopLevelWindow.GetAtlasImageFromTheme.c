@@ -21,7 +21,7 @@ struct CBitmapSource *__fastcall CTopLevelWindow::GetAtlasImageFromTheme(void *a
   {
     return CTopLevelWindow::s_pbsTouchAtlas;
   }
-  Theme = CDesktopManager::GetTheme(2, a1);
+  Theme = CDesktopManager::GetTheme(2);
   v3 = 0LL;
   if ( v4 == Theme )
   {

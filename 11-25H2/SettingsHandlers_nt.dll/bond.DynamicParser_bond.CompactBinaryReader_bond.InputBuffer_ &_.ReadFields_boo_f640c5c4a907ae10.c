@@ -51,7 +51,7 @@ __int64 __fastcall bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuff
     LODWORD(v11) = *a4;
     bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::UnknownFieldOrTypeMismatch<1,bond::To<Windows::Data::Input::RadialControllerActionsCache,bond::BuiltInProtocols,bond::RequiredFieldValiadator<Windows::Data::Input::RadialControllerActionsCache>>>(
       a1,
-      0x1Eu,
+      30,
       (__int64)a3,
       v8,
       v11,

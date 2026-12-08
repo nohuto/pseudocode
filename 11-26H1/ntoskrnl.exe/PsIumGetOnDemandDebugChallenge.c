@@ -16,7 +16,7 @@ __int64 __fastcall PsIumGetOnDemandDebugChallenge(ULONG_PTR a1, volatile void *a
   Object[0] = 0LL;
   v7 = ObpReferenceObjectByHandleWithTag(
          a1,
-         0x1000u,
+         4096,
          (__int64)PsProcessType,
          KeGetCurrentThread()->PreviousMode,
          'yQsP',

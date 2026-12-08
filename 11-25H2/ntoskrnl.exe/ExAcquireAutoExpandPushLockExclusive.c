@@ -36,7 +36,7 @@ void __fastcall ExAcquireAutoExpandPushLockExclusive(ULONG_PTR BugCheckParameter
   }
   if ( (BugCheckParameter1 & 2) == 0 )
   {
-    v3 = (char *)KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v3 = (char *)KeAbPreAcquire(BugCheckParameter2, 0LL);
   }
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
   {

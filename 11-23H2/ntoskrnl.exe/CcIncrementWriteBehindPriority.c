@@ -19,16 +19,13 @@ __int64 __fastcall CcIncrementWriteBehindPriority(__int64 a1)
   __int64 v6; // rdi
   __int64 result; // rax
   __int64 v8; // r14
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  unsigned __int64 v12; // rcx
-  __int64 v13; // rdx
-  _QWORD *v14; // rax
-  unsigned __int64 *v15; // rdx
-  _QWORD *v16; // rax
-  __int64 *v17; // rcx
-  __int64 v18; // rcx
+  unsigned __int64 v9; // rcx
+  __int64 v10; // rdx
+  _QWORD *v11; // rax
+  unsigned __int64 *v12; // rdx
+  _QWORD *v13; // rax
+  __int64 *v14; // rcx
+  __int64 v15; // rcx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   v1 = *(_QWORD *)(a1 + 536);
@@ -53,47 +50,47 @@ __int64 __fastcall CcIncrementWriteBehindPriority(__int64 a1)
   if ( result && (result & 1) == 0 )
   {
     KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(v1 + 832), &LockHandle);
-    v12 = *(_QWORD *)(a1 + 504);
-    if ( !v12 )
+    v9 = *(_QWORD *)(a1 + 504);
+    if ( !v9 )
     {
-      return (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v9, v10, v11);
+      return (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     }
-    *(_QWORD *)(a1 + 504) = v12 | 1;
-    v13 = *(_QWORD *)v12;
-    v14 = *(_QWORD **)(v12 + 8);
-    if ( *(_QWORD *)(*(_QWORD *)v12 + 8LL) == v12 && *v14 == v12 )
+    *(_QWORD *)(a1 + 504) = v9 | 1;
+    v10 = *(_QWORD *)v9;
+    v11 = *(_QWORD **)(v9 + 8);
+    if ( *(_QWORD *)(*(_QWORD *)v9 + 8LL) == v9 && *v11 == v9 )
     {
-      *v14 = v13;
-      *(_QWORD *)(v13 + 8) = v14;
-      *(_QWORD *)(v12 + 8) = 0LL;
-      *(_QWORD *)v12 = 0LL;
-      v15 = *(unsigned __int64 **)(v6 + 80);
-      if ( *v15 == v6 + 72 )
+      *v11 = v10;
+      *(_QWORD *)(v10 + 8) = v11;
+      *(_QWORD *)(v9 + 8) = 0LL;
+      *(_QWORD *)v9 = 0LL;
+      v12 = *(unsigned __int64 **)(v6 + 80);
+      if ( *v12 == v6 + 72 )
       {
-        *(_QWORD *)v12 = v6 + 72;
-        *(_QWORD *)(v12 + 8) = v15;
-        *v15 = v12;
-        *(_QWORD *)(v6 + 80) = v12;
+        *(_QWORD *)v9 = v6 + 72;
+        *(_QWORD *)(v9 + 8) = v12;
+        *v12 = v9;
+        *(_QWORD *)(v6 + 80) = v9;
         if ( *(_BYTE *)(v6 + 196) )
         {
           goto LABEL_19;
         }
-        v16 = (_QWORD *)(v6 + 56);
-        v17 = *(__int64 **)(v6 + 56);
-        if ( v17 == (__int64 *)(v6 + 56) )
+        v13 = (_QWORD *)(v6 + 56);
+        v14 = *(__int64 **)(v6 + 56);
+        if ( v14 == (__int64 *)(v6 + 56) )
         {
           goto LABEL_19;
         }
         v2 = *(_QWORD **)(v6 + 56);
-        v18 = *v17;
-        if ( (_QWORD *)v2[1] == v16 && *(_QWORD **)(v18 + 8) == v2 )
+        v15 = *v14;
+        if ( (_QWORD *)v2[1] == v13 && *(_QWORD **)(v15 + 8) == v2 )
         {
-          *v16 = v18;
-          *(_QWORD *)(v18 + 8) = v16;
+          *v13 = v15;
+          *(_QWORD *)(v15 + 8) = v13;
           ++*(_DWORD *)(v6 + 48);
           CcReferencePartitionAndPrivateVolumeCacheMap(v1, v8);
 LABEL_19:
-          result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, (__int64)v15, v10, v11);
+          result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
           if ( v2 )
           {
             *v2 = 0LL;

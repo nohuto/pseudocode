@@ -8,11 +8,10 @@
 
 void __fastcall KiForceIdleParkUnparkDpcRoutine(
         struct _KDPC *Dpc,
-        __int64 DeferredContext,
-        __int64 SystemArgument1,
-        __int64 SystemArgument2)
+        PVOID DeferredContext,
+        PVOID SystemArgument1,
+        PVOID SystemArgument2)
 {
-  LOBYTE(DeferredContext) = SystemArgument1;
-  KiForceIdleParkUnparkProcessor(KeGetCurrentPrcb(), DeferredContext, SystemArgument1, SystemArgument2);
+  KiForceIdleParkUnparkProcessor(KeGetCurrentPrcb(), (char)SystemArgument1);
   _InterlockedDecrement(&KiForceIdlePendingDpcCount);
 }

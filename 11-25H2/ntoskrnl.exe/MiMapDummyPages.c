@@ -23,7 +23,7 @@ unsigned __int64 MiMapDummyPages()
   unsigned __int64 v1; // rdi
   char *AnyMultiplexedVm; // r12
   void **v3; // r15
-  unsigned __int64 ValidPte; // rbx
+  ULONG_PTR ValidPte; // rbx
   unsigned __int64 v5; // rax
   unsigned __int64 v6; // r13
   int v7; // r14d
@@ -32,7 +32,7 @@ unsigned __int64 MiMapDummyPages()
   __int64 v10; // rcx
   unsigned __int64 result; // rax
   char v12; // [rsp+60h] [rbp+8h] BYREF
-  unsigned __int64 v13; // [rsp+68h] [rbp+10h] BYREF
+  ULONG_PTR v13; // [rsp+68h] [rbp+10h]
 
   v0 = 2LL;
   v12 = 0;
@@ -52,7 +52,7 @@ unsigned __int64 MiMapDummyPages()
     v7 = 0;
     if ( MiPteInShadowRange(v1) )
     {
-      v9 = MiSanitizeShadowPxe(v8, (__int64)&v13);
+      v9 = MiSanitizeShadowPxe();
       ValidPte = v13;
       v7 = v9;
     }
@@ -70,7 +70,7 @@ unsigned __int64 MiMapDummyPages()
     *(_QWORD *)v1 = ValidPte;
     if ( v7 )
     {
-      MiWritePteShadow(v1, ValidPte);
+      MiWritePteShadow(v1);
     }
     MiIncreaseUsedPtes(v8, v6, 1u, 6);
     MiUnlockWorkingSetOptimal((__int64)AnyMultiplexedVm, v6, v12);

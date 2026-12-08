@@ -195,7 +195,7 @@ LABEL_53:
 LABEL_54:
     if ( (v52 & 0x200A0381) != 0 || (v54 & 0xC40000) != 0 )
     {
-      WindowMargins::CheckForChanges(v4, 1LL);
+      WindowMargins::CheckForChanges(v4, 1);
     }
     goto LABEL_30;
   }
@@ -255,7 +255,7 @@ LABEL_62:
 LABEL_63:
   if ( (v15 & 0x200A0381) != 0 || (v17 & 0xC40000) != 0 )
   {
-    WindowMargins::CheckForChanges(v4, 1LL);
+    WindowMargins::CheckForChanges(v4, 1);
   }
 LABEL_10:
   v18 = *((_QWORD *)v4 + 5);
@@ -313,7 +313,7 @@ LABEL_71:
 LABEL_72:
   if ( (v26 & 0x200A0381) != 0 || (v28 & 0xC40000) != 0 )
   {
-    WindowMargins::CheckForChanges(v4, 1LL);
+    WindowMargins::CheckForChanges(v4, 1);
   }
 LABEL_14:
   v29 = v4;
@@ -377,7 +377,7 @@ LABEL_75:
       }
       if ( (v38 & 0x200A0381) != 0 || (v40 & 0xC40000) != 0 )
       {
-        WindowMargins::CheckForChanges(v4, 1LL);
+        WindowMargins::CheckForChanges(v4, 1);
       }
       break;
     }

@@ -15,34 +15,31 @@ void __fastcall BroadcastDVRComponent::ProcessUpdateCapturingEnabledForProcess(
 {
   __int64 v6; // rdx
   HWND *v7; // rbx
-  __int64 v8; // rdx
-  HWND *v9; // [rsp+20h] [rbp-28h] BYREF
-  std::_Ref_count_base *v10; // [rsp+28h] [rbp-20h]
+  HWND *v8; // [rsp+20h] [rbp-28h] BYREF
+  std::_Ref_count_base *v9; // [rsp+28h] [rbp-20h]
   DWORD dwProcessId; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v12; // [rsp+68h] [rbp+20h] BYREF
+  __int64 v11; // [rsp+68h] [rbp+20h] BYREF
 
   v6 = **((_QWORD **)this + 33);
-  v12 = v6;
+  v11 = v6;
   while ( v6 != *((_QWORD *)this + 33) )
   {
     std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
-      &v9,
+      &v8,
       (_QWORD *)(v6 + 40));
-    v7 = v9;
+    v7 = v8;
     dwProcessId = 0;
-    GetWindowThreadProcessId(*v9, &dwProcessId);
+    GetWindowThreadProcessId(*v8, &dwProcessId);
     if ( a2 == dwProcessId )
     {
       *((_DWORD *)v7 + 14) &= ~0x80u;
       *((_DWORD *)v7 + 14) |= a3 != 0 ? 0x80 : 0;
     }
-    if ( v10 )
+    if ( v9 )
     {
-      std::_Ref_count_base::_Decref(v10);
+      std::_Ref_count_base::_Decref(v9);
     }
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-      &v12,
-      v8);
-    v6 = v12;
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v11);
+    v6 = v11;
   }
 }

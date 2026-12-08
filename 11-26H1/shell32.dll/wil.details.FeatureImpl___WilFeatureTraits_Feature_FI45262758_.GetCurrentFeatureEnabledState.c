@@ -17,7 +17,7 @@ _QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_FI452627
   int v6; // edx
   int v7; // r10d
   int v8; // ecx
-  __int64 v9; // rdx
+  int v9; // edx
   unsigned int v10; // ecx
   int v11; // edi
   char v12; // si
@@ -39,12 +39,12 @@ _QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_FI452627
     {
       v8 = 64;
     }
-    v9 = v7 | (unsigned int)v8;
+    v9 = v7 | v8;
   }
   else
   {
     v8 = 64;
-    v9 = ((FeatureEnabledState & 0x80) != 0 ? 1088 : 64) | ((FeatureEnabledState & 0x40) != 0 ? 0x800 : 0) | (unsigned int)v6;
+    v9 = ((FeatureEnabledState & 0x80) != 0 ? 1088 : 64) | ((FeatureEnabledState & 0x40) != 0 ? 0x800 : 0) | v6;
   }
   v10 = v7 | v8;
   *(_DWORD *)a2 = v9;
@@ -62,9 +62,7 @@ _QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_FI452627
       goto LABEL_13;
     }
   }
-  IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_47942714>::__private_IsEnabled(
-                (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_47942714>::GetImpl'::`2'::impl,
-                v9);
+  IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_47942714>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_47942714>::GetImpl'::`2'::impl);
   if ( v12 && !IsEnabled )
   {
     *(_DWORD *)a2 &= ~0x400u;

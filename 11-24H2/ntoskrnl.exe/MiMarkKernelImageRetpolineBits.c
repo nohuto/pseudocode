@@ -9,16 +9,14 @@
  *     MiMarkRetpolineBits
  */
 
-__int64 __fastcall MiMarkKernelImageRetpolineBits(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall MiMarkKernelImageRetpolineBits(__int64 a1, int a2)
 {
-  int v4; // edi
-  int v6; // edx
-  __int64 v7; // rcx
+  int v4; // edx
+  __int64 v5; // rcx
 
-  v4 = a2;
-  if ( (unsigned __int8)MiIsRetpolineEnabled(a1, a2, a3, a4) && (!v6 || (unsigned int)MiIsImageFullyRetpolined(v7)) )
+  if ( MiIsRetpolineEnabled() && (!v4 || (unsigned int)MiIsImageFullyRetpolined(v5)) )
   {
-    return MiMarkRetpolineBits(*(_QWORD *)(a1 + 48), *(unsigned int *)(a1 + 64), v4);
+    return MiMarkRetpolineBits(*(_QWORD *)(a1 + 48), *(unsigned int *)(a1 + 64), a2);
   }
   else
   {

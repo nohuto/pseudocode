@@ -9,15 +9,13 @@
 __int64 CursorApiRouter::Initialize(void)
 {
   __int64 v0; // rax
-  int v1; // edx
-  __int64 v2; // r8
-  __int64 v3; // rbx
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
+  __int64 v1; // rdx
+  __int64 v2; // rbx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
 
   v0 = Win32AllocPoolZInit(136LL, 1702130773LL);
-  v3 = v0;
+  v2 = v0;
   if ( v0 )
   {
     *(_QWORD *)v0 = 0LL;
@@ -39,8 +37,8 @@ __int64 CursorApiRouter::Initialize(void)
   }
   else
   {
-    v3 = 0LL;
+    v2 = 0LL;
   }
-  *(_QWORD *)(W32GetUserSessionState(0, v1, v2) + 37480) = v3;
-  return *(_QWORD *)(W32GetUserSessionState(v5, v4, v6) + 37480) == 0LL ? 0xC0000017 : 0;
+  *(_QWORD *)(W32GetUserSessionState(0LL, v1) + 37480) = v2;
+  return *(_QWORD *)(W32GetUserSessionState(v4, v3) + 37480) == 0LL ? 0xC0000017 : 0;
 }

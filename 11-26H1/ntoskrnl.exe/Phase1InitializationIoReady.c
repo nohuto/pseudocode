@@ -54,7 +54,6 @@ NTSTATUS __fastcall Phase1InitializationIoReady(_QWORD *a1, char a2)
   __int64 v12; // rdx
   __int64 v13; // r8
   struct _KLOCK_ENTRIES *v14; // r9
-  __int64 v15; // rdx
 
   RtlpInitializeNonVolatileFlush();
   Driver = IoCreateDriver(ExpInternalDriverObjectName, ExpInternalDriverObjectEntry);
@@ -143,7 +142,7 @@ LABEL_24:
     CarReportUnusualShutdown(ViVerifierEnabled == 0);
   }
   ExQueryBootEntropyInformation(0LL);
-  if ( !KeInitSystem(4, v15) )
+  if ( !KeInitSystem(4) )
   {
     KeBugCheckEx(0x32u, 0xFFFFFFFFC0000001uLL, 0LL, 2uLL, 0LL);
   }

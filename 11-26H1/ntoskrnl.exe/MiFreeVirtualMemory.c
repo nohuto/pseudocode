@@ -49,10 +49,10 @@ __int64 __fastcall MiFreeVirtualMemory(
   unsigned int v28; // ebx
   int v29; // ebp
   int v30; // edx
-  __int64 *v31; // r13
+  unsigned __int64 *v31; // r13
   int v32; // r15d
   int v34; // eax
-  __int64 v35; // rsi
+  unsigned __int64 v35; // rsi
   __int64 *v36; // r15
   unsigned __int64 v37; // rdi
   int v38; // ebx
@@ -189,7 +189,7 @@ LABEL_30:
   }
   if ( (v28 & 0x880000) != 0x880000 )
   {
-    v31 = (__int64 *)v48;
+    v31 = v48;
     goto LABEL_16;
   }
   if ( !v27 )
@@ -197,7 +197,7 @@ LABEL_30:
     v32 = -1073741664;
     goto LABEL_24;
   }
-  v31 = (__int64 *)v48;
+  v31 = v48;
   v39 = *v48 - *v47;
   v42 = MiDecommitEnclavePages(a1, a2, *v47, v39 + 1, a7);
   v32 = v42;
@@ -249,7 +249,7 @@ LABEL_36:
     v35 = *v31;
     v36 = (__int64 *)v47;
     v37 = *v47;
-    v38 = MiDecommitRegion(a2, *v47, *v31);
+    v38 = MiDecommitRegion(a2, *v47);
     v39 = v35 - v37;
     MiUnlockAndDereferenceVad(a2);
     if ( v38 )

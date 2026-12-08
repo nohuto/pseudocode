@@ -475,12 +475,12 @@ LABEL_54:
               AlpcpSignal((__int64)v84, 1u, 0, v35);
             }
 LABEL_56:
-            KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            KeLeaveCriticalRegionThread();
             v27 = Flags[1];
             goto LABEL_57;
           }
           BugCheckParameter2 = (ULONG_PTR)v73 + 352;
-          v61 = (char *)KeAbPreAcquire((__int64)v73 + 352, 0LL, 0LL);
+          v61 = (char *)KeAbPreAcquire((__int64)v73 + 352, 0LL);
           v81 = (PULONG)v61;
           v62 = (unsigned __int64 *)(v34 + 352);
           if ( _interlockedbittestandset64((volatile signed __int32 *)v34 + 88, 0LL) )

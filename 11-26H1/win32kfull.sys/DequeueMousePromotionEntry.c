@@ -6,56 +6,52 @@
  *     WPP_RECORDER_AND_TRACE_SF_HDdd
  */
 
-struct tagMOUSE_PROMOTION_ENTRY *__fastcall DequeueMousePromotionEntry(
-        struct tagMOUSE_PROMOTION_QUEUE *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+struct tagMOUSE_PROMOTION_ENTRY *__fastcall DequeueMousePromotionEntry(struct tagMOUSE_PROMOTION_QUEUE *a1)
 {
-  _QWORD *v4; // rdx
-  _QWORD *v5; // r15
-  char v7; // r14
-  char v8; // r12
+  _QWORD *v1; // rdx
+  _QWORD *v2; // r15
+  char v4; // r14
+  char v5; // r12
   __int64 UserSessionState; // rax
-  __int64 v10; // [rsp+20h] [rbp-58h]
-  __int64 v11; // [rsp+28h] [rbp-50h]
-  __int64 v12; // [rsp+38h] [rbp-40h]
+  __int64 v7; // [rsp+20h] [rbp-58h]
+  __int64 v8; // [rsp+28h] [rbp-50h]
+  __int64 v9; // [rsp+38h] [rbp-40h]
 
-  v4 = *(_QWORD **)a1;
-  v5 = 0LL;
+  v1 = *(_QWORD **)a1;
+  v2 = 0LL;
   if ( *(_QWORD *)a1 )
   {
-    v5 = *(_QWORD **)a1;
-    *(_QWORD *)a1 = *v4;
-    if ( *((_QWORD **)a1 + 1) == v4 )
+    v2 = *(_QWORD **)a1;
+    *(_QWORD *)a1 = *v1;
+    if ( *((_QWORD **)a1 + 1) == v1 )
     {
       *((_QWORD *)a1 + 1) = 0LL;
     }
-    v7 = 1;
+    v4 = 1;
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x200) == 0
-      || (v8 = 1, WPP_GLOBAL_Control->Level < 5u) )
+      || (v5 = 1, WPP_GLOBAL_Control->Level < 5u) )
     {
-      v8 = 0;
+      v5 = 0;
     }
     if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
       || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
     {
-      v7 = 0;
+      v4 = 0;
     }
-    if ( v8 || v7 )
+    if ( v5 || v4 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v4, 0LL, a4);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v1);
       WPP_RECORDER_AND_TRACE_SF_HDdd(
         WPP_GLOBAL_Control->Logger,
-        v8,
-        v7,
+        v5,
+        v4,
         *(void **)(UserSessionState + 70528),
-        v10,
-        v11,
+        v7,
+        v8,
         0xBu,
-        v12);
+        v9);
     }
   }
-  return (struct tagMOUSE_PROMOTION_ENTRY *)v5;
+  return (struct tagMOUSE_PROMOTION_ENTRY *)v2;
 }

@@ -182,7 +182,7 @@ __int64 __fastcall MiSetPagesModified(__int64 *a1, unsigned int a2)
     {
       --CurrentThread->SpecialApcDisable;
       v24 = (unsigned __int64 *)(v38 + 40);
-      v25 = KeAbPreAcquire(v38 + 40, 0LL, 0LL);
+      v25 = KeAbPreAcquire(v38 + 40, 0LL);
       v26 = v25;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v38 + 40), 0LL) )
       {

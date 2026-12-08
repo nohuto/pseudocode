@@ -11,9 +11,8 @@ unsigned __int64 MiSetSystemRegionTypes()
   unsigned int v0; // r8d
   __int64 *v1; // r9
   unsigned __int64 v2; // r11
-  unsigned __int64 v3; // rdx
-  char v4; // al
-  __int64 v5; // rdx
+  char v3; // al
+  __int64 v4; // rdx
   unsigned __int64 i; // r10
   unsigned __int64 result; // rax
 
@@ -22,14 +21,13 @@ unsigned __int64 MiSetSystemRegionTypes()
   v2 = (unsigned __int64)MiState;
   do
   {
-    v3 = *(v1 - 1);
-    if ( v0 != 5 || v3 )
+    if ( v0 != 5 || *(v1 - 1) )
     {
-      v4 = MiConvertAssignedRegionToVaType(v0, ((v3 >> 39) & 0x1FF) - 256);
+      v3 = MiConvertAssignedRegionToVaType(v0);
       for ( i = (unsigned __int64)*v1 >> 39; i; --i )
       {
-        *(_BYTE *)(v5 + v2 + 20312) = v4;
-        v5 = (unsigned int)(v5 + 1);
+        *(_BYTE *)(v4 + v2 + 20312) = v3;
+        v4 = (unsigned int)(v4 + 1);
       }
     }
     ++v0;

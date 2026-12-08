@@ -27,7 +27,7 @@ __int64 __fastcall PspSelectVsmEnclaveByNumber(__int64 a1, __int64 a2, __int64 *
   v4 = (signed __int64 *)(a1 + 1624);
   --CurrentThread->KernelApcDisable;
   v8 = 0LL;
-  v9 = KeAbPreAcquire(a1 + 1624, 0LL, 0LL);
+  v9 = KeAbPreAcquire(a1 + 1624, 0LL);
   if ( _InterlockedCompareExchange64(v4, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v4, 0, v9, (__int64)v4);

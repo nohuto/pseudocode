@@ -8,23 +8,19 @@
  *     GetMonitorRectForDpi
  */
 
-__m128i *__fastcall GetMonitorMaxArea(
-        __m128i *__return_ptr retstr,
-        const struct tagWND *a2,
-        struct tagMONITOR *a3,
-        __int64 a4)
+__m128i *__fastcall GetMonitorMaxArea(__m128i *__return_ptr retstr, const struct tagWND *a2, struct tagMONITOR *a3)
 {
-  const struct tagWND *v6; // rbx
-  struct tagWND *v7; // rax
+  const struct tagWND *v5; // rbx
+  struct tagWND *v6; // rax
   unsigned int WindowCompositedDpiContext; // eax
 
-  v6 = a2;
-  v7 = _HungWindowFromGhostWindow(a2, (__int64)a2, (__int64)a3, a4);
-  if ( v7 )
+  v5 = a2;
+  v6 = _HungWindowFromGhostWindow(a2);
+  if ( v6 )
   {
-    v6 = v7;
+    v5 = v6;
   }
-  WindowCompositedDpiContext = GetWindowCompositedDpiContext(v6);
+  WindowCompositedDpiContext = GetWindowCompositedDpiContext(v5);
   GetMonitorRectForDpi(retstr, (__int64)a3, (WindowCompositedDpiContext >> 8) & 0x1FF);
   return retstr;
 }

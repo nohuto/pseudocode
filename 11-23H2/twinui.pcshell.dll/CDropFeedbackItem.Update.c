@@ -13,6 +13,6 @@ __int64 __fastcall CDropFeedbackItem::Update(CDropFeedbackItem *this, struct IDC
   __int64 v3; // r8
   __int64 v4; // r9
 
-  AnimationType = CDropFeedbackItem::_GetAnimationType((__int64)this, (__int64)a2, (__int64)a2);
+  AnimationType = CDropFeedbackItem::_GetAnimationType((__int64)this);
   return CDropFeedbackItem::_Update(v4, AnimationType, v3);
 }

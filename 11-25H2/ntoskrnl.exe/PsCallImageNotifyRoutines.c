@@ -93,5 +93,5 @@ LABEL_14:
   {
     guard_dispatch_icall_no_overrides(v20);
   }
-  return KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  return KeLeaveCriticalRegionThread();
 }

@@ -20,7 +20,7 @@
  *     ViTargetUpdateTreeAllowed
  */
 
-void __fastcall ViTargetAddToCounter(__int64 a1, __int64 a2, unsigned int a3, unsigned __int64 a4)
+void __fastcall ViTargetAddToCounter(__int64 a1, unsigned int a2, unsigned int a3, unsigned __int64 a4)
 {
   __int64 v4; // rdi
   __int64 v6; // rsi
@@ -35,8 +35,8 @@ void __fastcall ViTargetAddToCounter(__int64 a1, __int64 a2, unsigned int a3, un
 
   v4 = a3;
   v14[0] = 0LL;
-  v6 = (unsigned int)a2;
-  if ( ViTargetUpdateTreeAllowed(a1, a2, a1) )
+  v6 = a2;
+  if ( ViTargetUpdateTreeAllowed() )
   {
     VfAvlInitializeLockContext((__int64)v14, 1);
     v9 = VfAvlLookupTreeNode(ViTargetDriversAvl, (__int64)v14, v7, v8);

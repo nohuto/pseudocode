@@ -79,7 +79,7 @@ LABEL_26:
     }
     else
     {
-      RunMethodCallBack((__int64 *)(qword_14008BF68 + 120), v11, (__int64)&xmmword_14008B750, 0LL);
+      RunMethodCallBack((__int64 *)(qword_14008BF68 + 120), v11, (__int64)&xmmword_14008B750);
       if ( v12 )
       {
         v3 = -4;

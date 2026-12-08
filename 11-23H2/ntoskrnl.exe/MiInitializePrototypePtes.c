@@ -33,7 +33,7 @@ __int64 __fastcall MiInitializePrototypePtes(ULONG_PTR BugCheckParameter1, __int
   LOBYTE(v10) = 2;
   if ( *(_QWORD *)(*(_QWORD *)a3 + 64LL) )
   {
-    result = MiMakeSubsectionPte((__int64)a3, 4096LL);
+    result = MiMakeSubsectionPte((__int64)a3);
     v11 = v10;
 LABEL_3:
     v12 = result;
@@ -41,7 +41,7 @@ LABEL_3:
   }
   if ( (*(_DWORD *)(*(_QWORD *)a3 + 56LL) & 0x1000) == 0 )
   {
-    result = MiMakeDemandZeroPte((a3[16] >> 1) & 0x1F, 4096LL);
+    result = MiMakeDemandZeroPte((a3[16] >> 1) & 0x1F);
     v11 = 1026LL;
     goto LABEL_3;
   }
@@ -60,7 +60,7 @@ LABEL_4:
     v13 = v12;
     if ( !v12 )
     {
-      v13 = MiMakeDemandZeroPte(4, v9, v11) & 0xFFFFFFFFFFFFFC1FuLL;
+      v13 = MiMakeDemandZeroPte(4) & 0xFFFFFFFFFFFFFC1FuLL;
     }
     MiEncodeProtoFill(BugCheckParameter1, v4, v13 | v11);
     result = v4 & 0xFFFFFFFFFFFFF000uLL;

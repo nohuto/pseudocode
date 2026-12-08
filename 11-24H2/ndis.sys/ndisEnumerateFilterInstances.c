@@ -35,7 +35,7 @@ char __fastcall ndisEnumerateFilterInstances(__int64 a1, __int64 a2)
   {
     return 1;
   }
-  if ( Rtl::KArray<unsigned char,1>::reserve((unsigned int *)a2, v3, (__int64)v6) )
+  if ( Rtl::KArray<unsigned char,1>::reserve((unsigned int *)a2, v3) )
   {
     v7 = *(unsigned int *)(a2 + 4);
     if ( v3 > v7 )

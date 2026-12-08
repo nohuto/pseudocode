@@ -49,7 +49,7 @@ __int64 __fastcall PointerMsgIdFromHookCall(struct tagTHREADINFO *a1, int a2, un
     }
     else
     {
-      ThreadPointerData = FindThreadPointerData((struct _LIST_ENTRY *)(v6 + 1208), v7, v5, v6);
+      ThreadPointerData = FindThreadPointerData((struct _LIST_ENTRY *)(v6 + 1208), v7);
     }
     if ( ThreadPointerData && (*((_DWORD *)ThreadPointerData + 12) & 8) == 0 )
     {

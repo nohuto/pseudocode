@@ -28,5 +28,5 @@ char __fastcall Rtl::KArray<void *,1>::grow(unsigned int *a1, unsigned __int64 a
   {
     v5 = v4;
   }
-  return Rtl::KArray<void *,1>::reserve(a1, v5, v2, (__int64)a1);
+  return Rtl::KArray<void *,1>::reserve(a1, v5);
 }

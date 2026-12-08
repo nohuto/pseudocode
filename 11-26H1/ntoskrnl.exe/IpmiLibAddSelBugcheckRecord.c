@@ -29,7 +29,7 @@ __int64 __fastcall IpmiLibAddSelBugcheckRecord(__int64 a1, __int64 a2, __int64 a
   v12 = KiBugCheckDriverOffset;
   v14 = 0;
   v15 = 0;
-  if ( !IpmiHwContextInitialized((__int64)&WheaIpmiContext, a2, a3) )
+  if ( !IpmiHwContextInitialized((__int64)&WheaIpmiContext) )
   {
     return 3221225473LL;
   }
@@ -68,7 +68,7 @@ __int64 __fastcall IpmiLibAddSelBugcheckRecord(__int64 a1, __int64 a2, __int64 a
     if ( v4 )
     {
       LOBYTE(v7) = -64;
-      result = IpmiLibpAddSelRawData(v8, v7, (__int64)&v12, 4LL);
+      result = IpmiLibpAddSelRawData(v8, v7, (__int64)&v12, 4u);
       if ( (int)result >= 0 )
       {
         LOBYTE(v10) = -62;

@@ -16,7 +16,7 @@ __int64 __fastcall winrt::impl::implements_delegate<winrt::Windows::Foundation::
   v2 = winrt::impl::implements_delegate_base::decrement_reference(a1 + 2);
   if ( !v2 && a1 )
   {
-    winrt::impl::module_lock_updater<1>::~module_lock_updater<1>((__int64)(a1 + 8));
+    winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
     operator delete((void *)a1, (const struct std::nothrow_t *)0x20);
   }
   return v2;

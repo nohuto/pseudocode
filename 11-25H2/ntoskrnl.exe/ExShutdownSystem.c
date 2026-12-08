@@ -53,7 +53,7 @@ void ExShutdownSystem()
       ObfDereferenceObjectWithTag(v4, 'eHxE');
       ServerSiloGlobals[106] = 0LL;
     }
-    v5 = KeAbPreAcquire((__int64)&ExpKeyManipLock, 0LL, 0LL);
+    v5 = KeAbPreAcquire((__int64)&ExpKeyManipLock, 0LL);
     v6 = _interlockedbittestandset64((volatile signed __int32 *)&ExpKeyManipLock, 0LL);
     v7 = v5;
     if ( v6 )

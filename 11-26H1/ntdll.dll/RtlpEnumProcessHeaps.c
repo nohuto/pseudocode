@@ -50,7 +50,7 @@ __int64 __fastcall RtlpEnumProcessHeaps(__int64 (__fastcall *a1)(__int64, _QWORD
   v9 = 2LL;
   while ( v8 )
   {
-    if ( RtlpHeapIsProtected(*(_QWORD *)(v8 + 16), 0LL, v9) )
+    if ( RtlpHeapIsProtected(*(_QWORD *)(v8 + 16)) )
     {
       v10 = v9;
     }

@@ -321,7 +321,7 @@ LABEL_51:
     *(_QWORD *)v35 = ValidPte;
     if ( v37 )
     {
-      MiWritePteShadow(v35, ValidPte);
+      MiWritePteShadow(v35);
     }
     v38 = (v28 >> 3) & 0x1FF;
     v39 = 8 * v38;

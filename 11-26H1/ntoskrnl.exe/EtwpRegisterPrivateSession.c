@@ -127,7 +127,7 @@ LABEL_27:
           *(_DWORD *)v39 = 48;
           *(_DWORD *)&v39[24] = 64;
           *(_OWORD *)&v39[32] = 0LL;
-          v32 = ObCreateObjectEx(0, EtwpSessionDemuxObjectType, v39, 1u, v34, 32, 0, 0, &Object, 0LL);
+          v32 = ObCreateObjectEx(0, EtwpSessionDemuxObjectType, v39, 1, v34, 32, 0, 0, &Object, 0LL);
           v7 = (_RTL_BALANCED_NODE *)Object;
           inserted = v32;
           if ( v32 )

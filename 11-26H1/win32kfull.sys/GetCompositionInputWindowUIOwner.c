@@ -17,21 +17,21 @@
  *     ??$GetProp@VCInputQueueProp@@@CWindowProp@@SAHPEBUtagWND@@PEAPEAVCInputQueueProp@@@Z
  */
 
-struct tagWND *__fastcall GetCompositionInputWindowUIOwner(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+struct tagWND *__fastcall GetCompositionInputWindowUIOwner(const struct tagWND *a1)
 {
-  __int64 v4; // rbx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v1; // rbx
+  __int64 v3; // [rsp+30h] [rbp+8h] BYREF
 
   if ( (*((_DWORD *)a1 + 95) & 0x40000000) == 0 )
   {
     return 0LL;
   }
-  v4 = 0LL;
-  v6 = 0LL;
-  CWindowProp::GetProp<CInputQueueProp>((__int64)a1, &v6, a3, a4);
-  if ( *(_DWORD *)(v6 + 32) )
+  v1 = 0LL;
+  v3 = 0LL;
+  CWindowProp::GetProp<CInputQueueProp>((__int64)a1, &v3);
+  if ( *(_DWORD *)(v3 + 32) )
   {
-    return *(struct tagWND **)(v6 + 40);
+    return *(struct tagWND **)(v3 + 40);
   }
-  return (struct tagWND *)v4;
+  return (struct tagWND *)v1;
 }

@@ -124,7 +124,7 @@ ULONG_PTR __fastcall RtlpHpLargeFree(__int64 a1, unsigned __int64 a2, char a3)
     v25 = *(_OWORD *)a1;
     v12 = (((v10 >> 12) + ((v10 >> 1) & 1)) << 12) - 1;
     v26 = (1LL << v11) - (((1LL << v11) - 1) & ((1LL << v11) + v12)) + v12;
-    RtlpHpFreeVA(&v27, &v26, 0x8000LL, &v25);
+    RtlpHpFreeVA(&v27, &v26, 0x8000, &v25);
     _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 96), -(*(_QWORD *)(v7 + 32) >> 12));
     _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 88), -(__int64)(v26 >> 12));
     v25 = *(_OWORD *)a1;

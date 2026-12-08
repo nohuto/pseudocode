@@ -52,7 +52,7 @@ __int64 __fastcall MiGetAllRegisteredPatches(__int64 a1, int a2, int a3, char **
   CurrentThread = KeGetCurrentThread();
   *((_QWORD *)&v26 + 1) = __PAIR64__(a3, a2);
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire((__int64)&qword_140E37710, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&qword_140E37710, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E37710, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E37710, 0, v8, (__int64)&qword_140E37710);

@@ -22,37 +22,36 @@ void (*__fastcall xxxGetEventProc(
   __int64 CurrentProcess; // rax
   unsigned int DLT; // eax
   tagDomLock *DomainLockRef; // rax
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  int v12; // esi
-  char *v13; // rbx
-  tagDomLock *v14; // rcx
-  int v15; // esi
-  char *v16; // rbx
-  tagDomLock *v17; // rcx
-  struct tagTHREADINFO *v18; // rax
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // rbx
-  int v23; // edi
-  char *v24; // rbx
-  tagDomLock *v25; // rcx
-  tagDomLock *v26; // [rsp+20h] [rbp-40h] BYREF
-  char v27; // [rsp+28h] [rbp-38h] BYREF
-  __int64 v28; // [rsp+30h] [rbp-30h]
-  char v29; // [rsp+38h] [rbp-28h]
-  __int64 v30; // [rsp+40h] [rbp-20h]
-  char v31; // [rsp+48h] [rbp-18h]
+  int v10; // ecx
+  int v11; // esi
+  char *v12; // rbx
+  tagDomLock *v13; // rcx
+  int v14; // esi
+  char *v15; // rbx
+  tagDomLock *v16; // rcx
+  struct tagTHREADINFO *v17; // rax
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rbx
+  int v22; // edi
+  char *v23; // rbx
+  tagDomLock *v24; // rcx
+  tagDomLock *v25; // [rsp+20h] [rbp-40h] BYREF
+  char v26; // [rsp+28h] [rbp-38h] BYREF
+  __int64 v27; // [rsp+30h] [rbp-30h]
+  char v28; // [rsp+38h] [rbp-28h]
+  __int64 v29; // [rsp+40h] [rbp-20h]
+  char v30; // [rsp+48h] [rbp-18h]
 
   if ( !tagDomLock::IsLockedExclusive((PERESOURCE *)gDomainWinEventLock) )
   {
     __int2c();
   }
-  DomainSharedBase<DLT_HANDLEMANAGER>::DomainExclusiveBase<>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v26);
-  if ( !v31 )
+  DomainSharedBase<DLT_HANDLEMANAGER>::DomainExclusiveBase<>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v25);
+  if ( !v30 )
   {
     v2 = 0;
-    v3 = &v27;
+    v3 = &v26;
     do
     {
       v4 = (tagDomLock *)*((_QWORD *)v3 - 1);
@@ -71,21 +70,21 @@ void (*__fastcall xxxGetEventProc(
       v3 += 16;
     }
     while ( !v2 );
-    v31 = 1;
+    v30 = 1;
   }
   if ( (*(_BYTE *)(_HMPheFromObject((__int64)a1) + 25) & 1) != 0 )
   {
     goto LABEL_57;
   }
-  if ( v31 && v26 )
+  if ( v30 && v25 )
   {
-    if ( v27 )
+    if ( v26 )
     {
       tagDomLock::UnLockExclusive();
     }
     else
     {
-      tagDomLock::UnLockShared(v26);
+      tagDomLock::UnLockShared(v25);
     }
   }
   PtiCurrentShared();
@@ -98,131 +97,131 @@ void (*__fastcall xxxGetEventProc(
     }
     DLT = DLT_WINEVENT::getDLT();
     DomainLockRef = (tagDomLock *)GetDomainLockRef(DLT);
-    v28 = gDomainDummyLock;
-    v26 = DomainLockRef;
-    v27 = 1;
-    v29 = 0;
-    v30 = 0LL;
+    v27 = gDomainDummyLock;
+    v25 = DomainLockRef;
+    v26 = 1;
+    v28 = 0;
+    v29 = 0LL;
     if ( DomainLockRef )
     {
       tagDomLock::UnLockExclusive(DomainLockRef);
     }
-    v11 = *((unsigned int *)a1 + 18);
-    v31 = 1;
-    if ( !xxxLoadHmodIndex(v11, v10) )
+    v10 = *((_DWORD *)a1 + 18);
+    v30 = 1;
+    if ( !xxxLoadHmodIndex(v10) )
     {
-      if ( v31 )
+      if ( v30 )
       {
-        v23 = 0;
-        v24 = &v27;
+        v22 = 0;
+        v23 = &v26;
         do
         {
-          v25 = (tagDomLock *)*((_QWORD *)v24 - 1);
-          if ( v25 )
+          v24 = (tagDomLock *)*((_QWORD *)v23 - 1);
+          if ( v24 )
           {
-            if ( *v24 )
+            if ( *v23 )
             {
-              tagDomLock::LockExclusive(v25);
+              tagDomLock::LockExclusive(v24);
             }
             else
             {
-              tagDomLock::LockShared(v25);
+              tagDomLock::LockShared(v24);
             }
           }
-          ++v23;
-          v24 += 16;
+          ++v22;
+          v23 += 16;
         }
-        while ( !v23 );
+        while ( !v22 );
       }
       return 0LL;
     }
-    if ( v31 )
+    if ( v30 )
     {
-      v12 = 0;
-      v13 = &v27;
+      v11 = 0;
+      v12 = &v26;
       do
       {
-        v14 = (tagDomLock *)*((_QWORD *)v13 - 1);
-        if ( v14 )
+        v13 = (tagDomLock *)*((_QWORD *)v12 - 1);
+        if ( v13 )
         {
-          if ( *v13 )
+          if ( *v12 )
           {
-            tagDomLock::LockExclusive(v14);
+            tagDomLock::LockExclusive(v13);
           }
           else
           {
-            tagDomLock::LockShared(v14);
+            tagDomLock::LockShared(v13);
           }
         }
-        ++v12;
-        v13 += 16;
+        ++v11;
+        v12 += 16;
       }
-      while ( !v12 );
+      while ( !v11 );
     }
   }
-  DomainSharedBase<DLT_HANDLEMANAGER>::DomainExclusiveBase<>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v26);
-  if ( !v31 )
+  DomainSharedBase<DLT_HANDLEMANAGER>::DomainExclusiveBase<>::ObjectLockBase<>::ObjectLockBase<>((__int64)&v25);
+  if ( !v30 )
   {
-    v15 = 0;
-    v16 = &v27;
+    v14 = 0;
+    v15 = &v26;
     do
     {
-      v17 = (tagDomLock *)*((_QWORD *)v16 - 1);
-      if ( v17 )
+      v16 = (tagDomLock *)*((_QWORD *)v15 - 1);
+      if ( v16 )
       {
-        if ( *v16 )
+        if ( *v15 )
         {
-          tagDomLock::LockExclusive(v17);
+          tagDomLock::LockExclusive(v16);
         }
         else
         {
-          tagDomLock::LockShared(v17);
+          tagDomLock::LockShared(v16);
         }
       }
-      ++v15;
-      v16 += 16;
+      ++v14;
+      v15 += 16;
     }
-    while ( !v15 );
-    v31 = 1;
+    while ( !v14 );
+    v30 = 1;
   }
   if ( (*(_BYTE *)(_HMPheFromObject((__int64)a1) + 25) & 1) != 0 )
   {
 LABEL_57:
-    if ( v31 && v26 )
+    if ( v30 && v25 )
     {
-      if ( v27 )
+      if ( v26 )
       {
         tagDomLock::UnLockExclusive();
       }
       else
       {
-        tagDomLock::UnLockShared(v26);
+        tagDomLock::UnLockShared(v25);
       }
     }
     return 0LL;
   }
-  if ( v31 && v26 )
+  if ( v30 && v25 )
   {
-    if ( v27 )
+    if ( v26 )
     {
       tagDomLock::UnLockExclusive();
     }
     else
     {
-      tagDomLock::UnLockShared(v26);
+      tagDomLock::UnLockShared(v25);
     }
   }
   if ( *((_DWORD *)a1 + 18) == -1 )
   {
     return (void (*)(HWINEVENTHOOK, unsigned int, HWND, int, int, unsigned int, unsigned int))*((_QWORD *)a1 + 8);
   }
-  v18 = PtiCurrentShared();
-  v19 = *((int *)a1 + 18);
-  v20 = *((_QWORD *)v18 + 54);
-  v21 = *((_QWORD *)a1 + 8) + *(_QWORD *)(v20 + 8 * v19 + 408);
-  if ( (_DWORD)v19 != -1 )
+  v17 = PtiCurrentShared();
+  v18 = *((int *)a1 + 18);
+  v19 = *((_QWORD *)v17 + 54);
+  v20 = *((_QWORD *)a1 + 8) + *(_QWORD *)(v19 + 8 * v18 + 408);
+  if ( (_DWORD)v18 != -1 )
   {
-    MakeExportSuppressedPfnValid(*((_QWORD *)a1 + 8) + *(_QWORD *)(v20 + 8 * v19 + 408));
+    MakeExportSuppressedPfnValid(*((_QWORD *)a1 + 8) + *(_QWORD *)(v19 + 8 * v18 + 408));
   }
-  return (void (*)(HWINEVENTHOOK, unsigned int, HWND, int, int, unsigned int, unsigned int))v21;
+  return (void (*)(HWINEVENTHOOK, unsigned int, HWND, int, int, unsigned int, unsigned int))v20;
 }

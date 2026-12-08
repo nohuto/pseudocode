@@ -64,7 +64,7 @@ __int64 __fastcall MiInitializeTransitionPfn(__int64 a1, __int64 *a2, __int64 a3
   v12 = MI_READ_PTE_LOCK_FREE((unsigned __int64)a2);
   v13 = (v12 >> 5) & 0x1F;
   v14 = MiProtectionToCacheAttribute((v12 >> 5) & 0x1F);
-  MiFinalizePageAttribute(v6, v14, 1LL);
+  MiFinalizePageAttribute(v6, v14, 1);
   *(_QWORD *)(v6 + 24) &= 0xC000000000000000uLL;
   if ( a3 == -1 )
   {

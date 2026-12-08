@@ -7,13 +7,10 @@
  */
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Windows::Foundation::Collections::IIterator<EventRegistrationToken>,IWeakReferenceSource>::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Windows::Foundation::Collections::IIterator<EventRegistrationToken>,IWeakReferenceSource>(
-        _QWORD *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        _QWORD *a1)
 {
-  __int64 v4; // rcx
+  __int64 v1; // rcx
 
-  Windows::Foundation::Collections::IIterator<EventRegistrationToken>::IIterator<EventRegistrationToken>(a1, a2, a3, a4);
-  return v4;
+  Windows::Foundation::Collections::IIterator<EventRegistrationToken>::IIterator<EventRegistrationToken>(a1);
+  return v1;
 }

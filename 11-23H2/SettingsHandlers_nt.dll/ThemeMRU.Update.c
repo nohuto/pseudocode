@@ -22,24 +22,23 @@ void __fastcall ThemeMRU::Update(ThemeMRU *this, __int64 a2)
   __int64 v8; // rdx
   const struct std::_Iterator_base12 *v9; // rax
   const struct std::_Iterator_base12 *v10; // rax
-  __int64 v11; // rax
-  const struct std::_Iterator_base12 *v12; // r8
-  const struct std::_Iterator_base12 *v13; // rax
-  const char *v14; // r9
-  __int128 v15; // [rsp+20h] [rbp-98h] BYREF
-  __int64 v16; // [rsp+30h] [rbp-88h]
-  _QWORD v17[3]; // [rsp+38h] [rbp-80h] BYREF
-  __int128 v18[2]; // [rsp+50h] [rbp-68h] BYREF
-  __int128 v19[2]; // [rsp+70h] [rbp-48h] BYREF
-  _BYTE v20[40]; // [rsp+90h] [rbp-28h] BYREF
+  const struct std::_Iterator_base12 *v11; // r8
+  const struct std::_Iterator_base12 *v12; // rax
+  const char *v13; // r9
+  __int128 v14; // [rsp+20h] [rbp-98h] BYREF
+  __int64 v15; // [rsp+30h] [rbp-88h]
+  _QWORD v16[3]; // [rsp+38h] [rbp-80h] BYREF
+  __int128 v17[2]; // [rsp+50h] [rbp-68h] BYREF
+  __int128 v18[2]; // [rsp+70h] [rbp-48h] BYREF
+  _BYTE v19[40]; // [rsp+90h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
 
   v4 = *((_QWORD *)this + 3);
   v5 = v4 + *((_QWORD *)this + 4);
   v6 = *(__int64 **)this;
   v7 = 0LL;
-  v17[1] = 0LL;
-  v17[0] = v6;
+  v16[1] = 0LL;
+  v16[0] = v6;
   if ( v6 )
   {
     v8 = *v6;
@@ -49,37 +48,34 @@ void __fastcall ThemeMRU::Update(ThemeMRU *this, __int64 a2)
   {
     v8 = 0LL;
   }
-  *(_QWORD *)&v18[0] = v8;
-  *((_QWORD *)&v18[0] + 1) = v5;
-  *(_QWORD *)&v19[0] = v7;
-  *((_QWORD *)&v19[0] + 1) = v4;
-  v17[2] = *((_QWORD *)std::_Find_unchecked<std::_Deque_unchecked_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>,std::wstring>(
-                         &v15,
-                         v19,
+  *(_QWORD *)&v17[0] = v8;
+  *((_QWORD *)&v17[0] + 1) = v5;
+  *(_QWORD *)&v18[0] = v7;
+  *((_QWORD *)&v18[0] + 1) = v4;
+  v16[2] = *((_QWORD *)std::_Find_unchecked<std::_Deque_unchecked_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>,std::wstring>(
+                         &v14,
                          v18,
+                         v17,
                          a2)
            + 1);
   std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>(
-    (std::_Iterator_base12 *)&v15,
-    (const struct std::_Iterator_base12 *)v17);
-  if ( v16 != *((_QWORD *)this + 3) + *((_QWORD *)this + 4) )
+    (std::_Iterator_base12 *)&v14,
+    (const struct std::_Iterator_base12 *)v16);
+  if ( v15 != *((_QWORD *)this + 3) + *((_QWORD *)this + 4) )
   {
     v9 = (const struct std::_Iterator_base12 *)std::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>(
-                                                 (std::_Iterator_base12 *)v17,
-                                                 (const struct std::_Iterator_base12 *)&v15);
+                                                 (std::_Iterator_base12 *)v16,
+                                                 (const struct std::_Iterator_base12 *)&v14);
     v10 = (const struct std::_Iterator_base12 *)std::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>(
-                                                  (std::_Iterator_base12 *)&v15,
-                                                  v9,
+                                                  (std::_Iterator_base12 *)&v14,
                                                   v9);
-    v11 = std::_Next_iter<std::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>>(
-            (std::_Iterator_base12 *)v19,
-            v10);
-    v13 = (const struct std::_Iterator_base12 *)std::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>(
-                                                  (std::_Iterator_base12 *)v18,
-                                                  v12,
-                                                  v12,
+    std::_Next_iter<std::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>>(
+      (std::_Iterator_base12 *)v18,
+      v10);
+    v12 = (const struct std::_Iterator_base12 *)std::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>::_Deque_const_iterator<std::_Deque_val<std::_Deque_simple_types<std::wstring>>>(
+                                                  (std::_Iterator_base12 *)v17,
                                                   v11);
-    std::deque<std::wstring>::erase(this, (std::_Iterator_base12 *)v20, v13);
+    std::deque<std::wstring>::erase((__int64 *)this, (std::_Iterator_base12 *)v19, v12);
   }
   try
   {
@@ -96,6 +92,6 @@ void __fastcall ThemeMRU::Update(ThemeMRU *this, __int64 a2)
       retaddr,
       (void *)0x3B,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\thememru.cpp",
-      v14);
+      v13);
   }
 }

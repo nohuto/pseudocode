@@ -24,7 +24,7 @@ __int64 __fastcall xxxSetConsoleCaretInfo(struct _CONSOLE_CARET_INFO *a1)
     *(_OWORD *)(v4 + 152) = *(_OWORD *)&a1->WindowHandle;
     *(_QWORD *)(v4 + 168) = *(_QWORD *)&a1->Rect.right;
     Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)v3);
-    xxxWindowEvent(0x800Bu, v3, 0xFFFFFFF8, 0, 4);
+    xxxWindowEvent(0x800Bu, v3, -8, 0, 4);
     Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v5);
     return 1LL;
   }

@@ -80,12 +80,12 @@ void __fastcall CRectanglesShape::Copy(CRectanglesShape **this, const struct CRe
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
         (__int64 *)&v43,
         v7[2]);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v43, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v43) )
       {
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)v43 + 16));
       }
       CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v7);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v43, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v43) )
       {
         LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v43 + 16));
       }

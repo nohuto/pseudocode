@@ -224,7 +224,7 @@ LABEL_23:
           if ( (int)(v33 - *((_DWORD *)v35 + 55)) > 0 && v37 < v32 )
           {
             LOBYTE(v58) = 1;
-            KiSetPriorityBoost(0LL, v46, (unsigned __int64 *)(unsigned int)v32, v52, v34);
+            KiSetPriorityBoost(0LL, v46, v32, v52, v34);
           }
           v38 = (_BYTE)v58 == 0;
           *((_QWORD *)v35 - 19) = 0LL;

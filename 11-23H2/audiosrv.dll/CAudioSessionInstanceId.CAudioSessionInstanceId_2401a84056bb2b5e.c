@@ -14,34 +14,19 @@ CAudioSessionInstanceId *__fastcall CAudioSessionInstanceId::CAudioSessionInstan
         CAudioSessionInstanceId *this,
         const struct CAudioSessionInstanceId *a2)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rdx
-  __int64 v6; // rdx
-  __int64 v7; // rdx
-
-  *(_QWORD *)this = ATL::CSimpleStringT<unsigned short,0>::CloneData(
-                      (volatile signed __int32 *)(*(_QWORD *)a2 - 24LL),
-                      (__int64)a2)
+  *(_QWORD *)this = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*(_QWORD *)a2 - 24LL))
                   + 6;
-  *((_QWORD *)this + 1) = ATL::CSimpleStringT<unsigned short,0>::CloneData(
-                            (volatile signed __int32 *)(*((_QWORD *)a2 + 1) - 24LL),
-                            v4)
+  *((_QWORD *)this + 1) = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*((_QWORD *)a2 + 1) - 24LL))
                         + 6;
-  *((_QWORD *)this + 2) = ATL::CSimpleStringT<unsigned short,0>::CloneData(
-                            (volatile signed __int32 *)(*((_QWORD *)a2 + 2) - 24LL),
-                            v5)
+  *((_QWORD *)this + 2) = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*((_QWORD *)a2 + 2) - 24LL))
                         + 6;
   *(_OWORD *)((char *)this + 24) = *(_OWORD *)((char *)a2 + 24);
-  *((_QWORD *)this + 5) = ATL::CSimpleStringT<unsigned short,0>::CloneData(
-                            (volatile signed __int32 *)(*((_QWORD *)a2 + 5) - 24LL),
-                            v6)
+  *((_QWORD *)this + 5) = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*((_QWORD *)a2 + 5) - 24LL))
                         + 6;
   *((_DWORD *)this + 12) = *((_DWORD *)a2 + 12);
   *((_QWORD *)this + 7) = *((_QWORD *)a2 + 7);
   *((_DWORD *)this + 16) = *((_DWORD *)a2 + 16);
-  *((_QWORD *)this + 9) = ATL::CSimpleStringT<unsigned short,0>::CloneData(
-                            (volatile signed __int32 *)(*((_QWORD *)a2 + 9) - 24LL),
-                            v7)
+  *((_QWORD *)this + 9) = ATL::CSimpleStringT<unsigned short,0>::CloneData((volatile signed __int32 *)(*((_QWORD *)a2 + 9) - 24LL))
                         + 6;
   return this;
 }

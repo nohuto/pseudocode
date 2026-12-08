@@ -24,7 +24,7 @@ __int64 __fastcall xxxCallHook2WithTimeoutKind(
         unsigned int a2,
         __int64 a3,
         unsigned int *a4,
-        unsigned int a5,
+        char a5,
         char a6)
 {
   __int64 v11; // rbx

@@ -7,22 +7,16 @@
  */
 
 void __fastcall BlackScreenDiagnostics::CWatsonErrorReporting::~CWatsonErrorReporting(
-        BlackScreenDiagnostics::CWatsonErrorReporting *this,
-        __int64 a2,
-        __int64 a3)
+        BlackScreenDiagnostics::CWatsonErrorReporting *this)
 {
-  void *v4; // rcx
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // rdx
-  __int64 v8; // r8
+  void *v2; // rcx
 
-  v4 = *(void **)this;
-  if ( v4 && *((_BYTE *)this + 8) )
+  v2 = *(void **)this;
+  if ( v2 && *((_BYTE *)this + 8) )
   {
-    WerReportCloseHandle(v4);
+    WerReportCloseHandle(v2);
   }
-  std::wstring::~wstring((__int64)this + 80, a2, a3);
-  std::wstring::~wstring((__int64)this + 48, v5, v6);
-  std::wstring::~wstring((__int64)this + 16, v7, v8);
+  std::wstring::~wstring((__int64)this + 80);
+  std::wstring::~wstring((__int64)this + 48);
+  std::wstring::~wstring((__int64)this + 16);
 }

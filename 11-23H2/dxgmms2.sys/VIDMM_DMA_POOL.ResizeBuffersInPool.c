@@ -25,15 +25,7 @@ __int64 __fastcall VIDMM_DMA_POOL::ResizeBuffersInPool(
   if ( a2 < (unsigned __int64)this[6] || a3 < *((_DWORD *)this + 17) || a4 < *((_DWORD *)this + 20) )
   {
     WdLogSingleEntry1(1LL, 1885LL);
-    DxgkLogInternalTriageEvent(
-      v14,
-      0x40000LL,
-      v15,
-      (__int64)L"Trying to resize DMA buffer to be smaller than starting size.\n",
-      1885LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v14, 0x40000LL, v15);
     return 3221225485LL;
   }
   else if ( (struct _VIDMM_DMA_BUFFER *)a2 == this[5] && a3 == *((_DWORD *)this + 16) && a4 == *((_DWORD *)this + 19) )

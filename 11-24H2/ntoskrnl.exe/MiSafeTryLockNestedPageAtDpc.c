@@ -6,21 +6,21 @@
  *     MiIsDecayPfn
  */
 
-__int64 __fastcall MiSafeTryLockNestedPageAtDpc(ULONG_PTR a1, __int64 a2)
+__int64 __fastcall MiSafeTryLockNestedPageAtDpc(ULONG_PTR a1)
 {
-  unsigned int v2; // r8d
-  __int64 v3; // rdx
+  unsigned int v1; // r8d
+  __int64 v2; // rdx
 
-  v2 = 0;
-  if ( a1 > qword_140E2DD60 && !MiIsDecayPfn(a1, a2, 0LL) )
+  v1 = 0;
+  if ( a1 > qword_140E2DD60 && !MiIsDecayPfn(a1) )
   {
     return 0LL;
   }
-  v3 = 48 * a1 - 0x220000000000LL;
-  if ( (*(_QWORD *)(v3 + 40) & 0x40000000000000LL) == 0 )
+  v2 = 48 * a1 - 0x220000000000LL;
+  if ( (*(_QWORD *)(v2 + 40) & 0x40000000000000LL) == 0 )
   {
     return 0LL;
   }
-  LOBYTE(v2) = !_interlockedbittestandset64((volatile signed __int32 *)(v3 + 24), 0x3FuLL);
-  return v2;
+  LOBYTE(v1) = !_interlockedbittestandset64((volatile signed __int32 *)(v2 + 24), 0x3FuLL);
+  return v1;
 }

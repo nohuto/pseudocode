@@ -28,7 +28,7 @@ __int64 __fastcall AlpcAddHandleTableEntry(__int64 a1, _QWORD *a2)
   __int64 v12; // rdi
   __int64 v13; // rdi
 
-  v4 = KeAbPreAcquire(a1 + 8, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a1 + 8, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 8), 0LL) )
   {

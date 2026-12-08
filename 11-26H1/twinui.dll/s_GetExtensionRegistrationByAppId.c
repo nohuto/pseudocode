@@ -16,7 +16,7 @@ __int64 __fastcall s_GetExtensionRegistrationByAppId(
 {
   const struct _tagpropertykey *v4; // rdx
   unsigned __int16 *v5; // rdx
-  int Instance; // esi
+  int v6; // esi
   void *v7; // rdi
   unsigned int i; // r14d
   int (__fastcall *v9)(void *, _QWORD, GUID *, struct IExtensionListItem **); // rbx
@@ -46,19 +46,15 @@ __int64 __fastcall s_GetExtensionRegistrationByAppId(
     Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v20);
     v5 = 0LL;
   }
-  Instance = CExtensionList::CreateInstance(
-               L"Windows.Search",
-               v5,
-               &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9,
-               (char **)&v20);
-  if ( Instance >= 0 )
+  v6 = CExtensionList::CreateInstance(L"Windows.Search", v5, &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9, &v20);
+  if ( v6 >= 0 )
   {
     v7 = v20;
     v18 = 0;
-    Instance = (*(__int64 (__fastcall **)(void *, unsigned int *))(*(_QWORD *)v20 + 24LL))(v20, &v18);
-    if ( Instance >= 0 )
+    v6 = (*(__int64 (__fastcall **)(void *, unsigned int *))(*(_QWORD *)v20 + 24LL))(v20, &v18);
+    if ( v6 >= 0 )
     {
-      Instance = -2147467259;
+      v6 = -2147467259;
       for ( i = 0; i < v18; ++i )
       {
         v19 = 0LL;
@@ -86,9 +82,9 @@ __int64 __fastcall s_GetExtensionRegistrationByAppId(
             while ( v13 );
             if ( !v14 )
             {
-              Instance = (*(__int64 (__fastcall **)(struct IExtensionListItem *, struct Windows::Foundation::IExtensionRegistration **))(*(_QWORD *)v19 + 24LL))(
-                           v19,
-                           a2);
+              v6 = (*(__int64 (__fastcall **)(struct IExtensionListItem *, struct Windows::Foundation::IExtensionRegistration **))(*(_QWORD *)v19 + 24LL))(
+                     v19,
+                     a2);
               CoTaskMemFree(v11);
               Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
               break;
@@ -102,5 +98,5 @@ __int64 __fastcall s_GetExtensionRegistrationByAppId(
   }
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v20);
   CoTaskMemFree(v16);
-  return (unsigned int)Instance;
+  return (unsigned int)v6;
 }

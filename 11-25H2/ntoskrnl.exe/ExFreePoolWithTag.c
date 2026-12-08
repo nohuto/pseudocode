@@ -3276,7 +3276,7 @@ void __stdcall ExFreePoolWithTag(PVOID P, ULONG Tag)
   _WORD *v169; // rbx
   ULONG_PTR v170; // rsi
   unsigned __int8 CurrentIrql; // cl
-  __int64 v172; // rdx
+  ULONG_PTR v172; // rdx
   unsigned __int64 v173; // r14
   _BYTE *v174; // rbx
   __int64 v175; // [rsp+38h] [rbp-69h]

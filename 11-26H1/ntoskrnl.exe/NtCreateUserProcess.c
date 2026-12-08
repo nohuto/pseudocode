@@ -261,7 +261,7 @@ NTSTATUS NtCreateUserProcess(
   {
     Info = ObpReferenceObjectByHandleWithTag(
              Context.FltSave.XmmRegisters[10].Low,
-             0x80u,
+             128,
              (__int64)PsProcessType,
              v13,
              'rCsP',

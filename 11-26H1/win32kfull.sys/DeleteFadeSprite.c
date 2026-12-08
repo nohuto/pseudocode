@@ -9,53 +9,49 @@
  *     UnsetLayeredWindow
  */
 
-struct tagWND *__fastcall DeleteFadeSprite(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+struct tagWND *__fastcall DeleteFadeSprite(__int64 a1, __int64 a2)
 {
-  struct tagWND *v4; // rdi
+  struct tagWND *v2; // rdi
   __int64 UserSessionState; // rsi
-  struct tagWND *v6; // rax
-  _QWORD *v7; // rbx
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  struct tagWND *v4; // rax
+  _QWORD *v5; // rbx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rax
+  _QWORD *v9; // rbx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 v12; // rax
-  _QWORD *v13; // rbx
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rax
   struct tagWND *result; // rax
 
-  v4 = 0LL;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+  v2 = 0LL;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( (*(_DWORD *)(UserSessionState + 44192) & 8) != 0 )
   {
-    v6 = (struct tagWND *)HMValidateHandleNoSecure(*(_QWORD *)(UserSessionState + 44144), 1);
-    v4 = v6;
-    if ( v6 && (*(_BYTE *)(*((_QWORD *)v6 + 5) + 26LL) & 8) != 0 )
+    v4 = (struct tagWND *)HMValidateHandleNoSecure(*(_QWORD *)(UserSessionState + 44144), 1);
+    v2 = v4;
+    if ( v4 && (*(_BYTE *)(*((_QWORD *)v4 + 5) + 26LL) & 8) != 0 )
     {
-      UnsetLayeredWindow(v6, 0);
+      UnsetLayeredWindow(v4, 0);
     }
   }
   else if ( (unsigned int)GreIsDynamicModeChangeLocked() )
   {
     GreLockVisRgnWithDmcLockAcquiredEx();
-    v7 = *(_QWORD **)(UserSessionState + 44144);
-    v12 = W32GetUserSessionState(v9, v8, v10, v11);
-    GreDeleteSprite(*(Gre::Base **)(*(_QWORD *)(v12 + 58104) + 40LL), 0LL, v7, 1);
+    v5 = *(_QWORD **)(UserSessionState + 44144);
+    v8 = W32GetUserSessionState(v7, v6);
+    GreDeleteSprite(*(Gre::Base **)(*(_QWORD *)(v8 + 58104) + 40LL), 0LL, v5, 1);
     GreUnlockVisRgnWithDmcLockAcquiredEx();
   }
   else
   {
     GreLockVisRgn();
-    v13 = *(_QWORD **)(UserSessionState + 44144);
-    v18 = W32GetUserSessionState(v15, v14, v16, v17);
-    GreDeleteSprite(*(Gre::Base **)(*(_QWORD *)(v18 + 58104) + 40LL), 0LL, v13, 1);
+    v9 = *(_QWORD **)(UserSessionState + 44144);
+    v12 = W32GetUserSessionState(v11, v10);
+    GreDeleteSprite(*(Gre::Base **)(*(_QWORD *)(v12 + 58104) + 40LL), 0LL, v9, 1);
     GreUnlockVisRgn();
   }
-  result = v4;
+  result = v2;
   *(_QWORD *)(UserSessionState + 44144) = 0LL;
   return result;
 }

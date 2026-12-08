@@ -87,7 +87,7 @@ LABEL_32:
     return STATUS_INVALID_PARAMETER;
   }
 LABEL_8:
-  IopIncrementDeviceObjectRefCount((ULONG_PTR)v8, 1, (__int64)DeviceObject, (__int64)StreamFileObject);
+  IopIncrementDeviceObjectRefCount((ULONG_PTR)v8, 1);
   v19[0] = 48;
   v20 = 0LL;
   v22 = 512;

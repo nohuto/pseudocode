@@ -39,41 +39,40 @@ __int64 __fastcall zzzComposeDesktop(struct tagDESKTOP *a1)
   __int64 v2; // rcx
   int v3; // eax
   __int64 v4; // rax
-  __int64 v5; // rdx
-  __int64 v6; // rbx
-  __int64 v7; // rdi
-  int v8; // edi
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // rax
-  unsigned int v12; // r15d
-  struct tagWND **v13; // rax
-  __int64 **v14; // rcx
-  __int64 v15; // rsi
-  __int64 *v16; // rax
-  void *v17; // rax
-  __int64 v19; // rsi
-  struct tagDESKTOP *v20; // rax
-  struct tagWND *v21; // rcx
-  __int64 v22; // rdx
-  void *v23; // r8
-  int v24; // eax
-  struct tagWND *v25; // rcx
-  ULONG v26; // eax
-  __int64 v27; // rbx
-  void *v28; // rax
-  CVisRgnTrackerProp *v29; // r13
+  __int64 v5; // rbx
+  __int64 v6; // rdi
+  int v7; // edi
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // rax
+  unsigned int v11; // r15d
+  struct tagWND **v12; // rax
+  __int64 **v13; // rcx
+  __int64 v14; // rsi
+  __int64 *v15; // rax
+  void *v16; // rax
+  __int64 v18; // rsi
+  struct tagDESKTOP *v19; // rax
+  struct tagWND *v20; // rcx
+  __int64 v21; // rdx
+  void *v22; // r8
+  int v23; // eax
+  struct tagWND *v24; // rcx
+  ULONG v25; // eax
+  __int64 v26; // rbx
+  void *v27; // rax
+  CVisRgnTrackerProp *v28; // r13
+  __int64 v29; // rcx
   __int64 v30; // rcx
-  __int64 v31; // rcx
-  __int64 v32; // r12
-  __int64 *v33; // rax
-  void *v34; // rax
-  struct tagWND *v35; // r9
-  _QWORD v36[3]; // [rsp+40h] [rbp-20h] BYREF
-  int v37; // [rsp+58h] [rbp-8h]
-  int v38; // [rsp+5Ch] [rbp-4h]
-  CVisRgnTrackerProp *v39; // [rsp+A0h] [rbp+40h] BYREF
-  CVisRgnTrackerProp *v40; // [rsp+A8h] [rbp+48h] BYREF
+  __int64 v31; // r12
+  __int64 *v32; // rax
+  void *v33; // rax
+  struct tagWND *v34; // r9
+  _QWORD v35[3]; // [rsp+40h] [rbp-20h] BYREF
+  int v36; // [rsp+58h] [rbp-8h]
+  int v37; // [rsp+5Ch] [rbp-4h]
+  CVisRgnTrackerProp *v38; // [rsp+A0h] [rbp+40h] BYREF
+  CVisRgnTrackerProp *v39; // [rsp+A8h] [rbp+48h] BYREF
 
   v2 = **((_QWORD **)a1 + 1);
   v3 = *(_DWORD *)(v2 + 64);
@@ -83,166 +82,166 @@ __int64 __fastcall zzzComposeDesktop(struct tagDESKTOP *a1)
   }
   *(_DWORD *)(v2 + 64) = v3 | 1;
   v4 = ReferenceDwmProcess();
-  v6 = 0LL;
-  v7 = v4;
+  v5 = 0LL;
+  v6 = v4;
   if ( v4 )
   {
-    v36[0] = 1LL;
-    v36[1] = v4;
-    v36[2] = a1;
-    v37 = 0;
-    v38 = 1;
-    if ( (int)MapDesktop((__int64)v36, v5) < 0 )
+    v35[0] = 1LL;
+    v35[1] = v4;
+    v35[2] = a1;
+    v36 = 0;
+    v37 = 1;
+    if ( (int)MapDesktop((__int64)v35) < 0 )
     {
-      v26 = RtlNtStatusToDosError(STATUS_ACCESS_DENIED);
-      UserSetLastError(v26);
+      v25 = RtlNtStatusToDosError(STATUS_ACCESS_DENIED);
+      UserSetLastError(v25);
       *(_DWORD *)(**((_QWORD **)a1 + 1) + 64LL) &= ~1u;
-      DereferenceDwmProcess(v7);
+      DereferenceDwmProcess(v6);
       return 3221225473LL;
     }
-    DereferenceDwmProcess(v7);
+    DereferenceDwmProcess(v6);
   }
-  v8 = DCompositionDwmInitialize();
-  v9 = **((_QWORD **)a1 + 1);
-  if ( v8 < 0 )
+  v7 = DCompositionDwmInitialize();
+  v8 = **((_QWORD **)a1 + 1);
+  if ( v7 < 0 )
   {
-    *(_DWORD *)(v9 + 64) &= ~1u;
+    *(_DWORD *)(v8 + 64) &= ~1u;
     return 3221225473LL;
   }
-  if ( !(unsigned int)GreTransferSpriteStateToDwmState(*(__int64 **)(gpDispInfo + 40LL), *(_QWORD *)v9) )
+  if ( !(unsigned int)GreTransferSpriteStateToDwmState(*(__int64 **)(gpDispInfo + 40LL), *(_QWORD *)v8) )
   {
-    v8 = -1073741823;
+    v7 = -1073741823;
     goto LABEL_11;
   }
-  v11 = *((_QWORD *)a1 + 1);
-  if ( !*(_QWORD *)(v11 + 24) )
+  v10 = *((_QWORD *)a1 + 1);
+  if ( !*(_QWORD *)(v10 + 24) )
   {
-    v27 = **(_QWORD **)v11;
-    v28 = (void *)ReferenceDwmApiPort(v10);
-    DwmAsyncShellWindowChange(v28, 0LL, v27);
+    v26 = **(_QWORD **)v10;
+    v27 = (void *)ReferenceDwmApiPort(v9);
+    DwmAsyncShellWindowChange(v27, 0LL, v26);
     return 0LL;
   }
-  v12 = 0;
-  while ( *(_BYTE *)(32LL * v12 + gSharedInfo[1] + 24) != 1 )
+  v11 = 0;
+  while ( *(_BYTE *)(32LL * v11 + gSharedInfo[1] + 24) != 1 )
   {
 LABEL_10:
-    if ( ++v12 > giheLast )
+    if ( ++v11 > giheLast )
     {
       goto LABEL_11;
     }
   }
-  v19 = *(_QWORD *)(gpKernelHandleTable + 24LL * v12);
-  if ( !(unsigned int)ShouldComposeWindow((struct tagWND *const)v19, a1) )
+  v18 = *(_QWORD *)(gpKernelHandleTable + 24LL * v11);
+  if ( !(unsigned int)ShouldComposeWindow((struct tagWND *const)v18, a1) )
   {
     goto LABEL_59;
   }
-  if ( (*(_BYTE *)(*(_QWORD *)(v19 + 40) + 31LL) & 1) != 0 )
+  if ( (*(_BYTE *)(*(_QWORD *)(v18 + 40) + 31LL) & 1) != 0 )
   {
     PostEventMessageEx(
-      *(struct tagTHREADINFO **)(v19 + 16),
-      *(struct tagQ **)(*(_QWORD *)(v19 + 16) + 440LL),
+      *(struct tagTHREADINFO **)(v18 + 16),
+      *(struct tagQ **)(*(_QWORD *)(v18 + 16) + 440LL),
       0x10u,
-      (struct tagWND *)v19,
+      (struct tagWND *)v18,
       0,
       0LL,
       0LL,
       0LL);
   }
-  LOBYTE(v24) = IsDesktopWindow(v19);
-  v8 = ComposeWindow(v25, v24 != 0 ? 5 : 1);
-  if ( v8 >= 0 )
+  LOBYTE(v23) = IsDesktopWindow(v18);
+  v7 = ComposeWindow(v24, v23 != 0 ? 5 : 1);
+  if ( v7 >= 0 )
   {
 LABEL_59:
-    if ( (unsigned int)IsWindowContentProtected(v19) )
+    if ( (unsigned int)IsWindowContentProtected(v18) )
     {
-      if ( (*(_BYTE *)(*(_QWORD *)(v19 + 40) + 27LL) & 0x20) == 0 )
+      if ( (*(_BYTE *)(*(_QWORD *)(v18 + 40) + 27LL) & 0x20) == 0 )
       {
-        ComposeWindowIfNeeded((struct tagWND *)v19, 1);
+        ComposeWindowIfNeeded((struct tagWND *)v18, 1);
       }
-      ChangeWindowTreeProtection((struct tagWND *)v19, 1);
+      ChangeWindowTreeProtection((struct tagWND *)v18, 1);
     }
-    v20 = *(struct tagDESKTOP **)(v19 + 24);
-    if ( v20 && v20 == a1 && !(unsigned int)IsWindowBeingDestroyed(v19) )
+    v19 = *(struct tagDESKTOP **)(v18 + 24);
+    if ( v19 && v19 == a1 && !(unsigned int)IsWindowBeingDestroyed(v18) )
     {
-      CHwndTargetProp::ReNotifyDwm(v21);
+      CHwndTargetProp::ReNotifyDwm(v20);
+      v38 = 0LL;
       v39 = 0LL;
-      v40 = 0LL;
-      if ( CWindowProp::GetProp<CHwndBitmapProp>(v19, (__int64 *)&v39) )
+      if ( CWindowProp::GetProp<CHwndBitmapProp>(v18, (__int64 *)&v38) )
       {
-        v29 = v39;
-        v30 = *((_QWORD *)v39 + 3);
-        if ( v30 )
+        v28 = v38;
+        v29 = *((_QWORD *)v38 + 3);
+        if ( v29 )
         {
-          if ( (int)CompositionObject::OpenDwmHandle(v30, (__int64)&v40) >= 0 )
+          if ( (int)CompositionObject::OpenDwmHandle(v29, (__int64)&v39) >= 0 )
           {
-            v32 = 0LL;
-            v39 = v40;
-            v33 = (__int64 *)*((_QWORD *)v29 + 2);
-            if ( v33 )
+            v31 = 0LL;
+            v38 = v39;
+            v32 = (__int64 *)*((_QWORD *)v28 + 2);
+            if ( v32 )
             {
-              v32 = *v33;
+              v31 = *v32;
             }
-            v34 = (void *)ReferenceDwmApiPort(v31);
-            DwmAsyncCreateDCompositionVisualBitmapForHwnd(v34, v32, (__int64)v39);
+            v33 = (void *)ReferenceDwmApiPort(v30);
+            DwmAsyncCreateDCompositionVisualBitmapForHwnd(v33, v31, (__int64)v38);
           }
         }
       }
       if ( !(unsigned int)UserIsRemoteAndNotDisconnectConnection()
         || (unsigned int)UserIsRemoteAndNotDisconnectConnection() )
       {
-        v39 = 0LL;
-        if ( CWindowProp::GetProp<CSwapChainProp>(v19, (__int64 *)&v39) )
+        v38 = 0LL;
+        if ( CWindowProp::GetProp<CSwapChainProp>(v18, (__int64 *)&v38) )
         {
-          CSwapChainProp::NotifyDwm(v39, (struct tagWND *const)v19);
+          CSwapChainProp::NotifyDwm(v38, (struct tagWND *const)v18);
         }
       }
-      v39 = 0LL;
-      if ( CWindowProp::GetProp<CVisRgnTrackerProp>(v19, (__int64 *)&v39) )
+      v38 = 0LL;
+      if ( CWindowProp::GetProp<CVisRgnTrackerProp>(v18, (__int64 *)&v38) )
       {
-        CVisRgnTrackerProp::FreeTrackedRegions(v39);
-        CVisRgnTrackerProp::MarkDirty(v39, v22, v23);
+        CVisRgnTrackerProp::FreeTrackedRegions(v38);
+        CVisRgnTrackerProp::MarkDirty(v38, v21, v22);
       }
     }
     goto LABEL_10;
   }
-  while ( v12 <= giheLast )
+  while ( v11 <= giheLast )
   {
-    if ( *(_BYTE *)(32LL * v12 + gSharedInfo[1] + 24) == 1
-      && IsWindowComposedOnDesktop(*(struct tagWND *const *)(gpKernelHandleTable + 24LL * v12), a1) )
+    if ( *(_BYTE *)(32LL * v11 + gSharedInfo[1] + 24) == 1
+      && IsWindowComposedOnDesktop(*(struct tagWND *const *)(gpKernelHandleTable + 24LL * v11), a1) )
     {
-      ComposeWindow(v35, 2);
+      ComposeWindow(v34, 2);
     }
-    --v12;
+    --v11;
   }
   GreRemoveDisplayDriverRealizations(*(_QWORD *)(gpDispInfo + 40LL));
   zzzEnableDwmPointerSupport(0, 0);
   GreTransferDwmStateToSpriteState(*(__int64 **)(gpDispInfo + 40LL), ***((_QWORD ***)a1 + 1), ghdcMem);
 LABEL_11:
-  v13 = (struct tagWND **)*((_QWORD *)a1 + 1);
-  if ( v8 < 0 )
+  v12 = (struct tagWND **)*((_QWORD *)a1 + 1);
+  if ( v7 < 0 )
   {
-    *((_DWORD *)*v13 + 16) &= ~1u;
+    *((_DWORD *)*v12 + 16) &= ~1u;
   }
   else
   {
-    ReorderChildrenSpriteList(v13[3], 0LL);
+    ReorderChildrenSpriteList(v12[3], 0LL);
     MagpComposeDesktop(gMagnContext, (__int64)a1);
     BroadcastCompositionChange(a1);
   }
   GreLockVisRgn(*(_QWORD *)(gpDispInfo + 40LL));
   GreUpdateSpriteVisRgn(*(_QWORD *)(gpDispInfo + 40LL), 0);
   GreUnlockVisRgn(*(_QWORD *)(gpDispInfo + 40LL));
-  if ( v8 >= 0 )
+  if ( v7 >= 0 )
   {
-    v14 = (__int64 **)*((_QWORD *)a1 + 1);
-    v15 = **v14;
-    v16 = v14[21];
-    if ( v16 )
+    v13 = (__int64 **)*((_QWORD *)a1 + 1);
+    v14 = **v13;
+    v15 = v13[21];
+    if ( v15 )
     {
-      v6 = *v16;
+      v5 = *v15;
     }
-    v17 = (void *)ReferenceDwmApiPort(v14);
-    DwmAsyncShellWindowChange(v17, v6, v15);
+    v16 = (void *)ReferenceDwmApiPort(v13);
+    DwmAsyncShellWindowChange(v16, v5, v14);
   }
-  return (unsigned int)v8;
+  return (unsigned int)v7;
 }

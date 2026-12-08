@@ -21,7 +21,7 @@ __int64 __fastcall CAudioProcessor::RemoveEndpointFromList(__int64 a1, _QWORD *a
     v3 = (_QWORD *)*v3;
     if ( *(_QWORD *)(v5 + 112) == a3 )
     {
-      ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAt(a2, v6, a3, (__int64)v3);
+      ATLRT::CAtlList<CConnectionNode *,CConnectionNodeTraits>::RemoveAt(a2, v6);
       (**(void (__fastcall ***)(__int64, __int64))v5)(v5, 1LL);
       return 0LL;
     }

@@ -13,29 +13,28 @@
 char __fastcall WinlogonProvider::ForceLogOffAadUserAsDpApiCredKeyDecryptionFailed<unsigned long &>(int *a1)
 {
   const struct _tlgProvider_t *v2; // rax
-  __int64 v3; // r8
-  __int64 v4; // r9
-  int v6; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v7; // [rsp+38h] [rbp-30h] BYREF
-  GUID v8; // [rsp+40h] [rbp-28h] BYREF
+  __int64 v3; // r9
+  int v5; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v6; // [rsp+38h] [rbp-30h] BYREF
+  GUID v7; // [rsp+40h] [rbp-28h] BYREF
 
-  v8 = 0LL;
-  WLGetTSActivityId(&v8);
+  v7 = 0LL;
+  WLGetTSActivityId(&v7);
   v2 = WinlogonProvider::Provider();
   if ( *(_DWORD *)v2 > 5u )
   {
-    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL, v3, v2);
+    LOBYTE(v2) = tlgKeywordOn((__int64)v2, 0x400000000000LL);
     if ( (_BYTE)v2 )
     {
-      v6 = *a1;
-      v7 = 0x2000000LL;
+      v5 = *a1;
+      v6 = 0x2000000LL;
       LOBYTE(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                     v4,
+                     v3,
                      byte_1400CCBA6,
-                     &v8,
-                     v4,
-                     (__int64)&v6,
-                     (__int64)&v7);
+                     &v7,
+                     v3,
+                     (__int64)&v5,
+                     (__int64)&v6);
     }
   }
   return (char)v2;

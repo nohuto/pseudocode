@@ -33,7 +33,7 @@ __int64 __fastcall KeEnumerateProcessorDpcs(int a1, __int64 a2, __int64 a3)
     KxAcquireSpinLock(v6);
     for ( i = (_QWORD *)*(v6 - 2); i; i = (_QWORD *)*i )
     {
-      DbgkpLkmdSnapDataEx(a3, (__int64)(i - 1), 64LL, 0LL, 0LL, 0LL);
+      DbgkpLkmdSnapDataEx(a3);
     }
     KxReleaseSpinLock((volatile signed __int64 *)v6);
     v6 += 6;

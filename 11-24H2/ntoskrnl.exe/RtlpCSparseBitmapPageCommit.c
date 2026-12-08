@@ -83,7 +83,7 @@ __int64 __fastcall RtlpCSparseBitmapPageCommit(__int64 a1, unsigned __int64 a2, 
     {
       v16 = KeGetCurrentThread();
       --v16->SpecialApcDisable;
-      v17 = KeAbPreAcquire((__int64)v10, 0LL, 0LL);
+      v17 = KeAbPreAcquire((__int64)v10, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 24), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 24), 0, v17, a1 + 24);

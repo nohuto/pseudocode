@@ -41,17 +41,15 @@ __int64 __fastcall AVrfInitializeVerifier(char a1, __int64 a2, void *a3, int a4,
   unsigned int NtGlobalFlag; // r10d
   int v21; // r14d
   int v22; // ecx
-  __int64 v23; // rdx
-  __int64 v24; // rcx
   ULONG Flags[2]; // [rsp+20h] [rbp-20h]
   PVOID BaseAddress; // [rsp+30h] [rbp-10h] BYREF
   PVOID ProcedureAddress; // [rsp+38h] [rbp-8h] BYREF
-  int v29; // [rsp+88h] [rbp+48h] BYREF
+  int v27; // [rsp+88h] [rbp+48h] BYREF
 
   v6 = NtCurrentPeb();
   BaseAddress = 0LL;
   ProcedureAddress = 0LL;
-  v29 = 0;
+  v27 = 0;
   if ( !a4 )
   {
     v19 = a6;
@@ -85,11 +83,11 @@ __int64 __fastcall AVrfInitializeVerifier(char a1, __int64 a2, void *a3, int a4,
     LOWORD(AVrfpVerifierDllsString[0]) = 0;
     if ( a3 )
     {
-      RtlQueryImageFileKeyOption(a3, (wchar_t *)L"VerifierFlags", 4, (ULONG *)&v29, 4u, 0LL);
-      LOBYTE(v22) = v29;
-      if ( v29 )
+      RtlQueryImageFileKeyOption(a3, (wchar_t *)L"VerifierFlags", 4, (ULONG *)&v27, 4u, 0LL);
+      LOBYTE(v22) = v27;
+      if ( v27 )
       {
-        AVrfpVerifierFlags = v29;
+        AVrfpVerifierFlags = v27;
 LABEL_46:
         if ( (v22 & 4) != 0 )
         {
@@ -102,7 +100,7 @@ LABEL_49:
         if ( Dll >= 0 )
         {
           *v19 = &AvrfpLoaderEntry;
-          Dll = AVrfpEnableVerifierOptions(v24, v23);
+          Dll = AVrfpEnableVerifierOptions();
           if ( Dll >= 0 )
           {
             LdrProtectMrdata(0);
@@ -135,8 +133,8 @@ LABEL_49:
   {
     if ( AvrfAppVerifierMode == 2 )
     {
-      LOBYTE(v29) = 0;
-      Dll = LdrpInitializeGraphRecurse((__int64)&unk_1801CA678, 0LL, &v29);
+      LOBYTE(v27) = 0;
+      Dll = LdrpInitializeGraphRecurse((__int64)&unk_1801CA678, 0LL, &v27);
       if ( Dll < 0 )
       {
         return (unsigned int)Dll;
@@ -204,8 +202,8 @@ LABEL_49:
       for ( j = (__int64 *)AVrfpVerifierProvidersList; j != &AVrfpVerifierProvidersList; j = (__int64 *)*j )
       {
         v16 = j[4];
-        LOBYTE(v29) = 0;
-        Dll = LdrpInitializeGraphRecurse(*(_QWORD *)(v16 + 152), 0LL, &v29);
+        LOBYTE(v27) = 0;
+        Dll = LdrpInitializeGraphRecurse(*(_QWORD *)(v16 + 152), 0LL, &v27);
         if ( Dll < 0 )
         {
           return (unsigned int)Dll;

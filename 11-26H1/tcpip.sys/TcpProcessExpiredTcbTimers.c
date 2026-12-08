@@ -42,13 +42,12 @@ void __fastcall TcpProcessExpiredTcbTimers(__int64 a1, unsigned int a2)
   PKSPIN_LOCK v23; // rbx
   ULONG v24; // eax
   __int64 v25; // rax
-  __int64 v26; // rdx
-  bool v27; // sf
-  ULONG v28; // eax
-  __int64 v29; // [rsp+20h] [rbp-29h]
-  __int64 v30; // [rsp+28h] [rbp-21h]
+  bool v26; // sf
+  ULONG v27; // eax
+  __int64 v28; // [rsp+20h] [rbp-29h]
+  __int64 v29; // [rsp+28h] [rbp-21h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-11h] BYREF
-  GUID v32; // [rsp+50h] [rbp+7h] BYREF
+  GUID v31; // [rsp+50h] [rbp+7h] BYREF
 
   v2 = *(PKSPIN_LOCK *)a1;
   v5 = *(KSPIN_LOCK **)a1;
@@ -106,19 +105,19 @@ void __fastcall TcpProcessExpiredTcbTimers(__int64 a1, unsigned int a2)
         {
           if ( dword_14022C424 && (!TcpipTraceFiltersExist || (v13[100].QuadPart & 0x8000000000LL) != 0) )
           {
-            v32 = 0LL;
+            v31 = 0LL;
             if ( (unk_140236822 & 8) != 0 )
             {
-              LODWORD(v30) = 0;
-              LODWORD(v29) = 5;
-              *(_QWORD *)&v32.Data1 = v12;
+              LODWORD(v29) = 0;
+              LODWORD(v28) = 5;
+              *(_QWORD *)&v31.Data1 = v12;
               McTemplateK0pqq_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
                 &TCP_TCB_EXPIRE_TIMER,
-                &v32,
+                &v31,
                 v12,
-                v29,
-                v30);
+                v28,
+                v29);
             }
           }
           v14[150].LowPart = 0;
@@ -129,19 +128,19 @@ void __fastcall TcpProcessExpiredTcbTimers(__int64 a1, unsigned int a2)
         {
           if ( dword_14022C424 && (!TcpipTraceFiltersExist || (v13[100].QuadPart & 0x8000000000LL) != 0) )
           {
-            v32 = 0LL;
+            v31 = 0LL;
             if ( (unk_140236822 & 8) != 0 )
             {
-              LODWORD(v30) = 0;
               LODWORD(v29) = 0;
-              *(_QWORD *)&v32.Data1 = v12;
+              LODWORD(v28) = 0;
+              *(_QWORD *)&v31.Data1 = v12;
               McTemplateK0pqq_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
                 &TCP_TCB_EXPIRE_TIMER,
-                &v32,
+                &v31,
                 v12,
-                v29,
-                v30);
+                v28,
+                v29);
             }
           }
           v14[147].HighPart = 0;
@@ -161,19 +160,19 @@ void __fastcall TcpProcessExpiredTcbTimers(__int64 a1, unsigned int a2)
         {
           if ( dword_14022C424 && (!TcpipTraceFiltersExist || (v13[100].QuadPart & 0x8000000000LL) != 0) )
           {
-            v32 = 0LL;
+            v31 = 0LL;
             if ( (unk_140236822 & 8) != 0 )
             {
-              LODWORD(v30) = 0;
-              LODWORD(v29) = 4;
-              *(_QWORD *)&v32.Data1 = v12;
+              LODWORD(v29) = 0;
+              LODWORD(v28) = 4;
+              *(_QWORD *)&v31.Data1 = v12;
               McTemplateK0pqq_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
                 &TCP_TCB_EXPIRE_TIMER,
-                &v32,
+                &v31,
                 v12,
-                v29,
-                v30);
+                v28,
+                v29);
             }
           }
           v14[149].HighPart = 0;
@@ -187,25 +186,25 @@ void __fastcall TcpProcessExpiredTcbTimers(__int64 a1, unsigned int a2)
         {
           if ( dword_14022C424 && (!TcpipTraceFiltersExist || (v13[100].QuadPart & 0x8000000000LL) != 0) )
           {
-            v32 = 0LL;
+            v31 = 0LL;
             if ( (unk_140236822 & 8) != 0 )
             {
-              LODWORD(v30) = 0;
-              LODWORD(v29) = 2;
-              *(_QWORD *)&v32.Data1 = v12;
+              LODWORD(v29) = 0;
+              LODWORD(v28) = 2;
+              *(_QWORD *)&v31.Data1 = v12;
               McTemplateK0pqq_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
                 &TCP_TCB_EXPIRE_TIMER,
-                &v32,
+                &v31,
                 v12,
-                v29,
-                v30);
+                v28,
+                v29);
             }
           }
           v14[148].HighPart = 0;
-          v27 = (signed int)(v13[93].LowPart - v13[66].LowPart) < 0;
+          v26 = (signed int)(v13[93].LowPart - v13[66].LowPart) < 0;
           BYTE4(v13[22].QuadPart) = 0;
-          if ( v27 )
+          if ( v26 )
           {
             v13[15].LowPart |= 0x1000u;
             TcpTcbDelay((__int64)v12, HIDWORD(KeGetPcr()[1].LockArray));
@@ -218,19 +217,19 @@ void __fastcall TcpProcessExpiredTcbTimers(__int64 a1, unsigned int a2)
         }
         if ( dword_14022C424 && (!TcpipTraceFiltersExist || (v13[100].QuadPart & 0x8000000000LL) != 0) )
         {
-          v32 = 0LL;
+          v31 = 0LL;
           if ( (unk_140236822 & 8) != 0 )
           {
-            LODWORD(v30) = 0;
-            LODWORD(v29) = 1;
-            *(_QWORD *)&v32.Data1 = v12;
+            LODWORD(v29) = 0;
+            LODWORD(v28) = 1;
+            *(_QWORD *)&v31.Data1 = v12;
             McTemplateK0pqq_EtwWriteTransfer(
               MICROSOFT_TCPIP_PROVIDER_Context,
               &TCP_TCB_EXPIRE_TIMER,
-              &v32,
+              &v31,
               v12,
-              v29,
-              v30);
+              v28,
+              v29);
           }
         }
         v14[148].LowPart = 0;
@@ -242,10 +241,10 @@ void __fastcall TcpProcessExpiredTcbTimers(__int64 a1, unsigned int a2)
             {
               TcpSwsTimeout((__int64)v12);
             }
-            v28 = v13[101].LowPart;
-            if ( (v28 & 0x20) != 0 )
+            v27 = v13[101].LowPart;
+            if ( (v27 & 0x20) != 0 )
             {
-              v13[101].LowPart = v28 & 0xFFFFFFDF;
+              v13[101].LowPart = v27 & 0xFFFFFFDF;
             }
             if ( (v13[15].HighPart & 0x10) != 0 && *(_BYTE *)(v13[117].QuadPart + 34) )
             {
@@ -257,19 +256,19 @@ LABEL_15:
             {
               if ( dword_14022C424 && (!TcpipTraceFiltersExist || (v13[100].QuadPart & 0x8000000000LL) != 0) )
               {
-                v32 = 0LL;
+                v31 = 0LL;
                 if ( (unk_140236822 & 8) != 0 )
                 {
-                  LODWORD(v30) = 0;
-                  LODWORD(v29) = 3;
-                  *(_QWORD *)&v32.Data1 = v12;
+                  LODWORD(v29) = 0;
+                  LODWORD(v28) = 3;
+                  *(_QWORD *)&v31.Data1 = v12;
                   McTemplateK0pqq_EtwWriteTransfer(
                     MICROSOFT_TCPIP_PROVIDER_Context,
                     &TCP_TCB_EXPIRE_TIMER,
-                    &v32,
+                    &v31,
                     v12,
-                    v29,
-                    v30);
+                    v28,
+                    v29);
                 }
               }
               v14[149].LowPart = 0;
@@ -310,7 +309,7 @@ LABEL_16:
         }
         KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
         KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)&v12->QuadPart);
-        TcpDereferenceTcb((__int64)v12, v26);
+        TcpDereferenceTcb((__int64)v12);
       }
     }
   }

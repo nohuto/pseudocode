@@ -10,13 +10,13 @@
 
 __int64 __fastcall CWindowNode::GetGeometryBounds(__int64 a1, CGeometry *a2, __int64 a3, int *a4)
 {
-  __int64 v6; // [rsp+20h] [rbp-18h] BYREF
-  char v7; // [rsp+28h] [rbp-10h]
+  __int64 v5; // [rsp+20h] [rbp-18h] BYREF
+  char v6; // [rsp+28h] [rbp-10h]
 
-  v6 = 0LL;
-  v7 = 0;
-  CGeometry::GetShapeData(a2, (const struct D2D_SIZE_F *)(a1 + 140), (struct CShapePtr *)&v6, a4);
-  CShapePtr::GetTightBounds(&v6, a3, 0LL);
-  CShapePtr::Release((CShapePtr *)&v6);
+  v5 = 0LL;
+  v6 = 0;
+  CGeometry::GetShapeData(a2, (const struct D2D_SIZE_F *)(a1 + 140), (struct CShapePtr *)&v5, a4);
+  CShapePtr::GetTightBounds(&v5);
+  CShapePtr::Release((CShapePtr *)&v5);
   return 0LL;
 }

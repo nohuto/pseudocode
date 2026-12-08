@@ -30,7 +30,7 @@
  *     MicrosoftTelemetryAssertTriggeredNoArgsKM
  */
 
-__int64 __fastcall GrePatBlt(Gre::Base *a1, int a2, unsigned int a3, int a4, LONG a5, int a6)
+__int64 __fastcall GrePatBlt(Gre::Base *a1, int a2, int a3, int a4, LONG a5, int a6)
 {
   unsigned int locked; // edi
   __int64 v11; // r8
@@ -41,10 +41,10 @@ __int64 __fastcall GrePatBlt(Gre::Base *a1, int a2, unsigned int a3, int a4, LON
   int v16; // edx
   DC *v17; // rsi
   int v18; // r8d
-  signed int v19; // r9d
+  int v19; // r9d
   int v20; // eax
   int v21; // eax
-  signed int v22; // r10d
+  int v22; // r10d
   DC *v23; // rcx
   int v24; // eax
   DC *v25; // rcx
@@ -63,9 +63,9 @@ __int64 __fastcall GrePatBlt(Gre::Base *a1, int a2, unsigned int a3, int a4, LON
   _QWORD v39[8]; // [rsp+F0h] [rbp-10h] BYREF
   _BYTE v40[96]; // [rsp+130h] [rbp+30h] BYREF
   int v41; // [rsp+190h] [rbp+90h] BYREF
-  unsigned int v42; // [rsp+194h] [rbp+94h]
+  int v42; // [rsp+194h] [rbp+94h]
   int v43; // [rsp+198h] [rbp+98h]
-  signed int v44; // [rsp+19Ch] [rbp+9Ch]
+  int v44; // [rsp+19Ch] [rbp+9Ch]
 
   v33 = Gre::Base::Globals(a1);
   locked = 0;
@@ -147,7 +147,7 @@ __int64 __fastcall GrePatBlt(Gre::Base *a1, int a2, unsigned int a3, int a4, LON
         v43 = a2 + a4;
         v44 = a3 + a5;
         if ( (*(_BYTE *)(v38 + 32) & 0x43) == 0x43
-          || (v20 = bCvtPts1(v38, (__int64)&v41, 2LL, a3), v16 = v43, v19 = v42, v18 = v41, v20) )
+          || (v20 = bCvtPts1(v38, (__int64)&v41, 2LL), v16 = v43, v19 = v42, v18 = v41, v20) )
         {
           if ( (*(_DWORD *)(*((_QWORD *)v17 + 122) + 108LL) & 1) != 0 )
           {

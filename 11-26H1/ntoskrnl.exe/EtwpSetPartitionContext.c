@@ -23,7 +23,7 @@ __int64 __fastcall EtwpSetPartitionContext(__int64 *a1, ULONG_PTR a2)
   }
   if ( ((a2 + 2) & 0xFFFFFFFFFFFFFFFDuLL) != 0 )
   {
-    v4 = PsReferencePartitionByHandle(a2, 2u, KeGetCurrentThread()->PreviousMode, 'owtE', &v7);
+    v4 = PsReferencePartitionByHandle(a2, 2, KeGetCurrentThread()->PreviousMode, 'owtE', &v7);
     if ( v4 >= 0 )
     {
       *a1 = v7;

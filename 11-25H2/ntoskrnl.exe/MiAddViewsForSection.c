@@ -116,7 +116,7 @@ __int64 __fastcall MiAddViewsForSection(int **BugCheckParameter2, unsigned __int
     v65 = 0;
     v55 = *(_QWORD *)v3;
     --CurrentThread->SpecialApcDisable;
-    v21 = KeAbPreAcquire(v55 + 40, 0LL, 0LL);
+    v21 = KeAbPreAcquire(v55 + 40, 0LL);
     v22 = v21;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v55 + 40), 0LL) )
     {
@@ -332,7 +332,7 @@ LABEL_125:
       if ( !v65 )
       {
         --CurrentThread->SpecialApcDisable;
-        v36 = (char *)KeAbPreAcquire(v55 + 40, 0LL, 0LL);
+        v36 = (char *)KeAbPreAcquire(v55 + 40, 0LL);
         v53 = v36;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v55 + 40), 0LL) )
         {
@@ -371,7 +371,7 @@ LABEL_20:
     if ( !v65 )
     {
       --CurrentThread->SpecialApcDisable;
-      v39 = (char *)KeAbPreAcquire(v55 + 40, 0LL, 0LL);
+      v39 = (char *)KeAbPreAcquire(v55 + 40, 0LL);
       v57 = v39;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v55 + 40), 0LL) )
       {

@@ -6,28 +6,26 @@
  *     ?IsDockTargetActive@WindowArrangement@@YA_NW4THRESHOLD_SELECTOR@@W4THRESHOLD_MARGIN_DIRECTION@@@Z
  */
 
-bool __fastcall IsDockTargetActive(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+bool __fastcall IsDockTargetActive(__int64 a1, __int64 a2)
 {
-  unsigned int v4; // ebx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rdx
-  char v8; // bl
+  unsigned int v2; // ebx
+  __int64 v3; // rdx
+  char v4; // bl
 
-  v4 = a2;
+  v2 = a2;
   if ( (*(_DWORD *)(a1 + 200) & 0x8000) == 0 )
   {
-    return WindowArrangement::IsDockTargetActive(6LL, a2, a3, a4);
+    return WindowArrangement::IsDockTargetActive(6LL, a2);
   }
-  if ( !WindowArrangement::IsDockTargetActive(0LL, a2, a3, a4) )
+  if ( !WindowArrangement::IsDockTargetActive(0LL, a2) )
   {
     return 0;
   }
-  v7 = v4;
-  v8 = 1;
-  if ( !WindowArrangement::IsDockTargetActive(1LL, v7, v5, v6) )
+  v3 = v2;
+  v4 = 1;
+  if ( !WindowArrangement::IsDockTargetActive(1LL, v3) )
   {
     return 0;
   }
-  return v8;
+  return v4;
 }

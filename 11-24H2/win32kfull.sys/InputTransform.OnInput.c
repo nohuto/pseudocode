@@ -25,126 +25,125 @@ __int64 __fastcall InputTransform::OnInput(InputTransform *this, struct tagWND *
   __int64 *v6; // rdi
   __int64 v7; // rax
   __int64 v8; // rcx
-  __int64 v9; // rdx
-  unsigned __int64 *v10; // r9
-  __int64 v11; // rdi
-  struct tagHID_PAGEONLY_REQUEST ***v12; // r14
-  struct tagHID_PAGEONLY_REQUEST ****v13; // rsi
-  char v14; // r9
-  struct tagTHREADINFO *v16; // rbx
-  __int64 v17; // rcx
+  unsigned __int64 *v9; // r9
+  __int64 v10; // rdi
+  struct tagHID_PAGEONLY_REQUEST ***v11; // r14
+  struct tagHID_PAGEONLY_REQUEST ****v12; // rsi
+  char v13; // r9
+  struct tagTHREADINFO *v15; // rbx
+  __int64 v16; // rcx
   struct tagHID_PAGEONLY_REQUEST ***i; // rcx
-  struct tagHID_PAGEONLY_REQUEST ***v19; // r13
-  WPP_TRACE_CONTROL_BLOCK *v20; // rcx
-  bool v21; // al
+  struct tagHID_PAGEONLY_REQUEST ***v18; // r13
+  WPP_TRACE_CONTROL_BLOCK *v19; // rcx
+  bool v20; // al
   __int64 UserSessionState; // rax
-  __int64 v23; // rax
-  __int64 *v24; // rcx
-  __int64 v25; // rdx
-  char v26; // bl
-  char v27; // si
-  __int64 v28; // rax
-  struct tagINPUT_TRANSFORM *v29; // [rsp+20h] [rbp-F8h]
-  __int64 v30; // [rsp+28h] [rbp-F0h]
-  __int64 v31; // [rsp+30h] [rbp-E8h]
-  __int64 v32; // [rsp+38h] [rbp-E0h]
-  __int128 v33; // [rsp+50h] [rbp-C8h]
-  __int128 v34; // [rsp+60h] [rbp-B8h]
-  __int128 v35; // [rsp+70h] [rbp-A8h]
-  __int128 v36; // [rsp+80h] [rbp-98h]
-  _OWORD v37[8]; // [rsp+90h] [rbp-88h] BYREF
-  struct tagWND *v39; // [rsp+128h] [rbp+10h] BYREF
-  __int64 v40; // [rsp+130h] [rbp+18h] BYREF
-  char v41; // [rsp+138h] [rbp+20h]
+  __int64 v22; // rax
+  __int64 *v23; // rcx
+  __int64 v24; // rdx
+  char v25; // bl
+  char v26; // si
+  __int64 v27; // rax
+  struct tagINPUT_TRANSFORM *v28; // [rsp+20h] [rbp-F8h]
+  __int64 v29; // [rsp+28h] [rbp-F0h]
+  __int64 v30; // [rsp+30h] [rbp-E8h]
+  __int64 v31; // [rsp+38h] [rbp-E0h]
+  __int128 v32; // [rsp+50h] [rbp-C8h]
+  __int128 v33; // [rsp+60h] [rbp-B8h]
+  __int128 v34; // [rsp+70h] [rbp-A8h]
+  __int128 v35; // [rsp+80h] [rbp-98h]
+  _OWORD v36[8]; // [rsp+90h] [rbp-88h] BYREF
+  struct tagWND *v38; // [rsp+128h] [rbp+10h] BYREF
+  __int64 v39; // [rsp+130h] [rbp+18h] BYREF
+  char v40; // [rsp+138h] [rbp+20h]
 
-  v39 = a2;
+  v38 = a2;
   v3 = this;
   if ( ((unsigned __int8)IsInputThread()
-     || (v16 = PtiCurrent(v5, v4), v16 == *(struct tagTHREADINFO **)(W32GetUserSessionState(v17) + 20000)))
+     || (v15 = PtiCurrent(v5, v4), v15 == *(struct tagTHREADINFO **)(W32GetUserSessionState(v16) + 20000)))
     && (v6 = (__int64 *)((char *)v3 + 272), (v7 = *((_QWORD *)v3 + 34)) != 0)
     && (v8 = *(_QWORD *)(v7 + 96)) != 0
-    && (v40 = 0LL, (int)CompositionInputObject::LockForRead(v8, (__int64)&v40) >= 0) )
+    && (v39 = 0LL, (int)CompositionInputObject::LockForRead(v8, (__int64)&v39) >= 0) )
   {
-    v33 = *(_OWORD *)(v40 + 88);
-    v34 = *(_OWORD *)(v40 + 104);
-    v35 = *(_OWORD *)(v40 + 120);
-    v36 = *(_OWORD *)(v40 + 136);
-    CInputSink::UnlockAndRelease(v40);
-    v37[0] = v33;
-    v37[1] = v34;
-    v37[2] = v35;
-    v37[3] = v36;
-    MagpRemoveTransformOutputMagFac((float *)v37, v9);
-    InputTransform::StoreTransform(v3, (struct tagWND *)v37, (const struct tagINPUT_TRANSFORM *)&v39, v10);
+    v32 = *(_OWORD *)(v39 + 88);
+    v33 = *(_OWORD *)(v39 + 104);
+    v34 = *(_OWORD *)(v39 + 120);
+    v35 = *(_OWORD *)(v39 + 136);
+    CInputSink::UnlockAndRelease(v39);
+    v36[0] = v32;
+    v36[1] = v33;
+    v36[2] = v34;
+    v36[3] = v35;
+    MagpRemoveTransformOutputMagFac((float *)v36);
+    InputTransform::StoreTransform(v3, (struct tagWND *)v36, (const struct tagINPUT_TRANSFORM *)&v38, v9);
   }
   else
   {
     v6 = (__int64 *)((char *)v3 + 272);
   }
-  v11 = *v6;
-  if ( v11 )
+  v10 = *v6;
+  if ( v10 )
   {
     KeEnterCriticalRegion();
-    ExAcquirePushLockExclusiveEx((PULONG_PTR)v11, 0);
-    v12 = (struct tagHID_PAGEONLY_REQUEST ***)(v11 + 8);
-    v13 = *(struct tagHID_PAGEONLY_REQUEST *****)(v11 + 8);
-    if ( v13 != (struct tagHID_PAGEONLY_REQUEST ****)(v11 + 8)
-      && v13 != *(struct tagHID_PAGEONLY_REQUEST *****)(v11 + 16) )
+    ExAcquirePushLockExclusiveEx((PULONG_PTR)v10, 0);
+    v11 = (struct tagHID_PAGEONLY_REQUEST ***)(v10 + 8);
+    v12 = *(struct tagHID_PAGEONLY_REQUEST *****)(v10 + 8);
+    if ( v12 != (struct tagHID_PAGEONLY_REQUEST ****)(v10 + 8)
+      && v12 != *(struct tagHID_PAGEONLY_REQUEST *****)(v10 + 16) )
     {
       if ( gqpcAgeLimit )
       {
-        for ( i = *v13; i != v12 && a2 - (struct tagWND *)v13[2] <= gqpcAgeLimit; i = (struct tagHID_PAGEONLY_REQUEST ***)*i )
+        for ( i = *v12; i != v11 && a2 - (struct tagWND *)v12[2] <= gqpcAgeLimit; i = (struct tagHID_PAGEONLY_REQUEST ***)*i )
         {
-          v13 = (struct tagHID_PAGEONLY_REQUEST ****)i;
+          v12 = (struct tagHID_PAGEONLY_REQUEST ****)i;
         }
-        v19 = *v13;
-        if ( *v13 != v12 )
+        v18 = *v12;
+        if ( *v12 != v11 )
         {
           do
           {
-            v20 = WPP_GLOBAL_Control;
-            v21 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+            v19 = WPP_GLOBAL_Control;
+            v20 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
                && (WPP_GLOBAL_Control->Flags[0] & 0x80000) != 0
                && WPP_GLOBAL_Control->Level >= 4u;
-            LOBYTE(v40) = v21;
-            v41 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-            if ( v21 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+            LOBYTE(v39) = v20;
+            v40 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+            if ( v20 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
             {
-              LOBYTE(v20) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-              UserSessionState = W32GetUserSessionState(v20);
+              LOBYTE(v19) = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+              UserSessionState = W32GetUserSessionState(v19);
               WPP_RECORDER_AND_TRACE_SF_i(
                 WPP_GLOBAL_Control->Logger,
+                v39,
                 v40,
-                v41,
                 *(void **)(UserSessionState + 56744),
-                (__int64)v29,
+                (__int64)v28,
+                v29,
                 v30,
-                v31,
-                v32);
+                v31);
             }
-            EtwTraceTransformAgeDecay(v11, (__int64)v19[2]);
-            FreeHidPageOnlyRequest(v19);
-            *(_DWORD *)(v11 + 88) |= 2u;
-            v19 = *v13;
+            EtwTraceTransformAgeDecay(v10, (__int64)v18[2]);
+            FreeHidPageOnlyRequest(v18);
+            *(_DWORD *)(v10 + 88) |= 2u;
+            v18 = *v12;
           }
-          while ( *v13 != v12 );
+          while ( *v12 != v11 );
           v3 = this;
         }
       }
       else
       {
-        v26 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        v25 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
            && (WPP_GLOBAL_Control->Flags[0] & 0x80000) != 0
            && WPP_GLOBAL_Control->Level >= 4u;
-        v27 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-        if ( v26 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v28 = W32GetUserSessionState(WPP_GLOBAL_Control);
+          v27 = W32GetUserSessionState(WPP_GLOBAL_Control);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
+            v25,
             v26,
-            v27,
-            *(void **)(v28 + 56744),
+            *(void **)(v27 + 56744),
             4u,
             0x14u,
             0xBu,
@@ -152,43 +151,43 @@ __int64 __fastcall InputTransform::OnInput(InputTransform *this, struct tagWND *
         }
       }
     }
-    if ( (*(_DWORD *)(v11 + 88) & 1) == 0 )
+    if ( (*(_DWORD *)(v10 + 88) & 1) == 0 )
     {
       goto LABEL_10;
     }
-    v23 = Win32AllocPoolZInit(88LL, 2020176725LL);
-    if ( v23 )
+    v22 = Win32AllocPoolZInit(88LL, 2020176725LL);
+    if ( v22 )
     {
-      *(_QWORD *)(v23 + 16) = a2;
-      v24 = (__int64 *)(v11 + 8);
-      *(_OWORD *)(v23 + 24) = *(_OWORD *)(v11 + 24);
-      *(_OWORD *)(v23 + 40) = *(_OWORD *)(v11 + 40);
-      *(_OWORD *)(v23 + 56) = *(_OWORD *)(v11 + 56);
-      *(_OWORD *)(v23 + 72) = *(_OWORD *)(v11 + 72);
-      v25 = *(_QWORD *)(v11 + 8);
-      if ( *(_QWORD *)(v25 + 8) != v11 + 8 )
+      *(_QWORD *)(v22 + 16) = a2;
+      v23 = (__int64 *)(v10 + 8);
+      *(_OWORD *)(v22 + 24) = *(_OWORD *)(v10 + 24);
+      *(_OWORD *)(v22 + 40) = *(_OWORD *)(v10 + 40);
+      *(_OWORD *)(v22 + 56) = *(_OWORD *)(v10 + 56);
+      *(_OWORD *)(v22 + 72) = *(_OWORD *)(v10 + 72);
+      v24 = *(_QWORD *)(v10 + 8);
+      if ( *(_QWORD *)(v24 + 8) != v10 + 8 )
       {
         __fastfail(3u);
       }
-      *(_QWORD *)v23 = v25;
-      *(_QWORD *)(v23 + 8) = v24;
-      *(_QWORD *)(v25 + 8) = v23;
-      *v24 = v23;
-      *(_DWORD *)(v11 + 88) &= ~1u;
+      *(_QWORD *)v22 = v24;
+      *(_QWORD *)(v22 + 8) = v23;
+      *(_QWORD *)(v24 + 8) = v22;
+      *v23 = v22;
+      *(_DWORD *)(v10 + 88) &= ~1u;
 LABEL_10:
       EtwTraceOnInputXformUpdate(*(_QWORD *)v3, (__int64)a2, 1LL);
       InputTraceLogging::InputSink::OnInput(
         (__int64)a2,
         *(HWND *)v3,
-        *(const struct CompositionInputObject **)(v11 + 96),
-        v14,
-        (const struct tagINPUT_TRANSFORM *)(v11 + 24));
-      ExReleasePushLockExclusiveEx((PULONG_PTR)v11, 0);
+        *(const struct CompositionInputObject **)(v10 + 96),
+        v13,
+        (const struct tagINPUT_TRANSFORM *)(v10 + 24));
+      ExReleasePushLockExclusiveEx((PULONG_PTR)v10, 0);
       KeLeaveCriticalRegion();
       return 1LL;
     }
     EtwTraceOnInputXformUpdate(*(_QWORD *)v3, (__int64)a2, 0LL);
-    W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)v11, 0);
+    W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)v10, 0);
   }
   else
   {

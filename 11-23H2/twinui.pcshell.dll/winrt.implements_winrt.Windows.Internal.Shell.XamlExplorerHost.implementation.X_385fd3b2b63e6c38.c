@@ -8,45 +8,40 @@
 
 __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlApplication,winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider,winrt::composing,winrt::Windows::UI::Xaml::IApplicationOverrides,winrt::Windows::UI::Xaml::IApplicationOverrides2>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v3; // rcx
-  __int64 v4; // r9
-  _QWORD *v5; // rcx
-  __int64 v6; // r8
-  _QWORD *v7; // r10
-  __int64 v8; // rax
-  __int64 v10; // rax
+  _QWORD *v2; // rcx
+  __int64 v3; // r9
+  _QWORD *v4; // rcx
+  __int64 v5; // r8
+  _QWORD *v6; // r10
+  __int64 v7; // rax
+  __int64 v9; // rax
 
-  if ( winrt::operator==(
-         a2,
-         winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplication>,
-         a3,
-         a1) )
+  if ( winrt::operator==(a2, winrt::impl::guid_v<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplication>) )
   {
-    v10 = v4 + 24;
-    return v10 & -(__int64)(v4 != 0);
+    v9 = v3 + 24;
+    return v9 & -(__int64)(v3 != 0);
   }
-  if ( winrt::operator==(v3, winrt::impl::guid_v<winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider>, 0LL) )
+  if ( winrt::operator==(v2, winrt::impl::guid_v<winrt::Windows::UI::Xaml::Markup::IXamlMetadataProvider>) )
   {
-    v10 = v4 + 32;
-    return v10 & -(__int64)(v4 != 0);
+    v9 = v3 + 32;
+    return v9 & -(__int64)(v3 != 0);
   }
-  if ( winrt::operator==(v5, winrt::impl::guid_v<winrt::Windows::UI::Xaml::IApplicationOverrides>) )
+  if ( winrt::operator==(v4, winrt::impl::guid_v<winrt::Windows::UI::Xaml::IApplicationOverrides>) )
   {
-    v10 = v4 + 40;
-    return v10 & -(__int64)(v4 != 0);
+    v9 = v3 + 40;
+    return v9 & -(__int64)(v3 != 0);
   }
-  v8 = *v7 - winrt::impl::guid_v<winrt::Windows::UI::Xaml::IApplicationOverrides2>;
-  if ( *v7 == winrt::impl::guid_v<winrt::Windows::UI::Xaml::IApplicationOverrides2> )
+  v7 = *v6 - winrt::impl::guid_v<winrt::Windows::UI::Xaml::IApplicationOverrides2>;
+  if ( *v6 == winrt::impl::guid_v<winrt::Windows::UI::Xaml::IApplicationOverrides2> )
   {
-    v8 = v7[1] + 0x7627E402CBFBB13ALL;
+    v7 = v6[1] + 0x7627E402CBFBB13ALL;
   }
-  if ( !v8 )
+  if ( !v7 )
   {
-    v10 = v4 + 48;
-    return v10 & -(__int64)(v4 != 0);
+    v9 = v3 + 48;
+    return v9 & -(__int64)(v3 != 0);
   }
-  return v6;
+  return v5;
 }

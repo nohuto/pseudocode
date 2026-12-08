@@ -20,7 +20,7 @@ _QWORD *__fastcall ExpFindCurrentThread(
 {
   __int64 v6; // r10
   _QWORD *result; // rax
-  unsigned __int64 v11; // r8
+  _QWORD *v11; // r8
   _QWORD *v12; // rbp
   unsigned __int64 v13; // rbx
   __int64 v14; // r9
@@ -66,7 +66,7 @@ _QWORD *__fastcall ExpFindCurrentThread(
   if ( v14 )
   {
     v15 = *(unsigned int *)(a1 + 64) + (unsigned __int64)*(unsigned int *)(a1 + 72);
-    v11 = v14 + 16LL * *(unsigned int *)(v14 + 8);
+    v11 = (_QWORD *)(v14 + 16LL * *(unsigned int *)(v14 + 8));
     result = (_QWORD *)(v14 + 16);
     if ( v13 < v15 )
     {
@@ -96,16 +96,16 @@ _QWORD *__fastcall ExpFindCurrentThread(
         }
         result += 2;
       }
-      while ( result != (_QWORD *)v11 );
+      while ( result != v11 );
     }
   }
   if ( !a4 )
   {
     return 0LL;
   }
-  if ( !v12 && ((unsigned __int64)result >= v11 || (v12 = result) == 0LL) )
+  if ( !v12 && (result >= v11 || (v12 = result) == 0LL) )
   {
-    ExpExpandResourceOwnerTable(a1, a3, v11, v14);
+    ExpExpandResourceOwnerTable(a1, a3);
     return 0LL;
   }
   v16 = v12;

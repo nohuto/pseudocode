@@ -17,31 +17,27 @@
 void __fastcall CForegroundLaunch::RequestLLP(__int64 a1, int a2)
 {
   __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  char v7; // bl
-  char v8; // si
+  char v5; // bl
+  char v6; // si
   __int64 UserSessionState; // rax
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rcx
+  __int64 v8; // rcx
 
   if ( a2 != 2 )
   {
     W32AcquirePushLockSharedEx((PULONG_PTR)a1, 0);
     if ( !*(_BYTE *)(a1 + 416) )
     {
-      v7 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      v5 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
         && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
         && WPP_GLOBAL_Control->Level >= 3u;
-      v8 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v6 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v5 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v4, v5, v6);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v4);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
-          v7,
-          v8,
+          v5,
+          v6,
           *(void **)(UserSessionState + 70528),
           3u,
           2u,
@@ -54,10 +50,10 @@ void __fastcall CForegroundLaunch::RequestLLP(__int64 a1, int a2)
     W32ReleasePushLockSharedEx((struct W32_PUSH_LOCK *)a1, 0);
   }
   W32AcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 448), 0);
-  if ( !(unsigned int)CForegroundLaunch::LLP_STATE::Arm((__int64 *)(a1 + 456), a2, v10, v11) )
+  if ( !(unsigned int)CForegroundLaunch::LLP_STATE::Arm((__int64 *)(a1 + 456), a2) )
   {
     W32GetCurrentWin32kSessionId();
-    ReportSessionLLPState(v12, 0);
+    ReportSessionLLPState(v8, 0);
   }
   W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)(a1 + 448), 0);
 }

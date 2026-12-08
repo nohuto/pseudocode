@@ -15,9 +15,8 @@
  *     WPP_RECORDER_AND_TRACE_SF_D
  */
 
-__int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, __int64 a3)
+__int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, int a3)
 {
-  int v3; // ebx
   unsigned int v5; // edi
   int v6; // ecx
   int v7; // ecx
@@ -43,22 +42,20 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
   PETHREAD v27; // r12
   int ProcessSessionId; // ebx
   __int64 ProcessWin32Process; // rax
-  int v30; // edx
-  __int64 v31; // r8
-  __int64 v32; // r14
-  char v33; // r13
-  int v34; // ebx
+  __int64 v30; // rdx
+  __int64 v31; // r14
+  char v32; // r13
+  int v33; // ebx
   __int64 UserSessionState; // rax
-  char v36; // r13
-  int v37; // ebx
+  char v35; // r13
+  int v36; // ebx
+  __int64 v37; // rax
   __int64 v38; // rax
-  __int64 v39; // rax
-  unsigned int v40; // eax
-  _BYTE v42[80]; // [rsp+50h] [rbp-79h] BYREF
-  _BYTE v43[128]; // [rsp+A0h] [rbp-29h] BYREF
+  unsigned int v39; // eax
+  _BYTE v41[80]; // [rsp+50h] [rbp-79h] BYREF
+  _BYTE v42[128]; // [rsp+A0h] [rbp-29h] BYREF
   PETHREAD Thread; // [rsp+148h] [rbp+7Fh] BYREF
 
-  v3 = a3;
   v5 = 0;
   if ( !a1 )
   {
@@ -67,27 +64,27 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
   v6 = a1 - 1;
   if ( !v6 )
   {
-    if ( (_DWORD)a3 != 8 )
+    if ( a3 != 8 )
     {
       return (unsigned int)-1073741811;
     }
-    return (unsigned int)xxxUserNotifyConsoleApplication(a2, (int)a2, a3);
+    return (unsigned int)xxxUserNotifyConsoleApplication(a2, (__int64)a2);
   }
   v7 = v6 - 1;
   if ( !v7 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 5527);
-    v40 = -1073741637;
-    if ( v3 != 24 )
+    v39 = -1073741637;
+    if ( a3 != 24 )
     {
       return (unsigned int)-1073741811;
     }
-    return v40;
+    return v39;
   }
   v8 = v7 - 1;
   if ( !v8 )
   {
-    if ( (_DWORD)a3 == 24 )
+    if ( a3 == 24 )
     {
       xxxSetConsoleCaretInfo((struct _CONSOLE_CARET_INFO *)a2);
       return v5;
@@ -97,12 +94,12 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
   v9 = v8 - 1;
   if ( !v9 )
   {
-    if ( (_DWORD)a3 == 16 )
+    if ( a3 == 16 )
     {
-      v39 = ValidateHwnd((__int64)*a2);
-      if ( v39 )
+      v38 = ValidateHwnd((__int64)*a2);
+      if ( v38 )
       {
-        *(_DWORD *)(*(_QWORD *)(v39 + 16) + 916LL) = a2[1].ProcessID;
+        *(_DWORD *)(*(_QWORD *)(v38 + 16) + 916LL) = a2[1].ProcessID;
         return v5;
       }
     }
@@ -111,7 +108,7 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
   v10 = v9 - 1;
   if ( !v10 )
   {
-    if ( (_DWORD)a3 == 16 )
+    if ( a3 == 16 )
     {
       v24 = (void *)*a2;
       v25 = 1;
@@ -127,7 +124,7 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
       if ( ProcessSessionId == (unsigned int)W32GetCurrentWin32kSessionId() )
       {
         ProcessWin32Process = PsGetProcessWin32Process((__int64)v27);
-        v32 = ProcessWin32Process;
+        v31 = ProcessWin32Process;
         if ( ProcessWin32Process && *(_QWORD *)ProcessWin32Process )
         {
           if ( a2[1].ProcessID )
@@ -138,23 +135,23 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
             {
               v25 = 0;
             }
-            v33 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+            v32 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
             if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
             {
-              v34 = *(_DWORD *)(ProcessWin32Process + 56);
-              UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v30, v31);
+              v33 = *(_DWORD *)(ProcessWin32Process + 56);
+              UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v30);
               WPP_RECORDER_AND_TRACE_SF_D(
                 WPP_GLOBAL_Control->Logger,
                 v25,
-                v33,
+                v32,
                 *(void **)(UserSessionState + 70528),
                 4u,
                 2u,
                 0x1Fu,
                 (GUID *)&WPP_a7fdb2e0e3e6314e37760837931aa02b_Traceguids,
-                v34);
+                v33);
             }
-            *(_DWORD *)(v32 + 12) |= 0x4080000u;
+            *(_DWORD *)(v31 + 12) |= 0x4080000u;
           }
           else
           {
@@ -164,23 +161,23 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
             {
               v25 = 0;
             }
-            v36 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+            v35 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
             if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
             {
-              v37 = *(_DWORD *)(ProcessWin32Process + 56);
-              v38 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v30, v31);
+              v36 = *(_DWORD *)(ProcessWin32Process + 56);
+              v37 = W32GetUserSessionState(WPP_GLOBAL_Control, v30);
               WPP_RECORDER_AND_TRACE_SF_D(
                 WPP_GLOBAL_Control->Logger,
                 v25,
-                v36,
-                *(void **)(v38 + 70528),
+                v35,
+                *(void **)(v37 + 70528),
                 4u,
                 2u,
                 0x20u,
                 (GUID *)&WPP_a7fdb2e0e3e6314e37760837931aa02b_Traceguids,
-                v37);
+                v36);
             }
-            *(_DWORD *)(v32 + 12) &= 0xFBF7FFFF;
+            *(_DWORD *)(v31 + 12) &= 0xFBF7FFFF;
           }
         }
         else
@@ -202,7 +199,7 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
     return (unsigned int)-1073741821;
   }
   v5 = -1073741811;
-  if ( (_DWORD)a3 == 16 )
+  if ( a3 == 16 )
   {
     v5 = -1073741790;
     v11 = ValidateHwnd((__int64)*a2);
@@ -220,9 +217,9 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
         }
         if ( *(_QWORD *)(*(_QWORD *)(v13 + 16) + 456LL) == v17 )
         {
-          CLockProcessByPid::CLockProcessByPid((__int64)v42, (int)a2[1].ProcessID, 0, v16, 1);
-          ProcessInfo = (PEPROCESS *)CLockProcessByPid::GetProcessInfo((CLockProcessByPid *)v42);
-          CLockProcessByPid::~CLockProcessByPid((CLockProcessByPid *)v42);
+          CLockProcessByPid::CLockProcessByPid((__int64)v41, (int)a2[1].ProcessID, 0, v16, 1);
+          ProcessInfo = (PEPROCESS *)CLockProcessByPid::GetProcessInfo((CLockProcessByPid *)v41);
+          CLockProcessByPid::~CLockProcessByPid((CLockProcessByPid *)v41);
           if ( ProcessInfo )
           {
             Flags = (void *)a2[1].Flags;
@@ -234,9 +231,9 @@ __int64 __fastcall xxxConsoleControl(int a1, struct _CONSOLE_PROCESS_INFO *a2, _
               {
                 if ( (*(_DWORD *)(v13 + 380) & 0x8000000) != 0 )
                 {
-                  CLockProcessByPid::CLockProcessByPid((__int64)v43, *(int *)(*(_QWORD *)(v13 + 40) + 332LL), 0, v21, 1);
-                  v22 = CLockProcessByPid::GetProcessInfo((CLockProcessByPid *)v43);
-                  CLockProcessByPid::~CLockProcessByPid((CLockProcessByPid *)v43);
+                  CLockProcessByPid::CLockProcessByPid((__int64)v42, *(int *)(*(_QWORD *)(v13 + 40) + 332LL), 0, v21, 1);
+                  v22 = CLockProcessByPid::GetProcessInfo((CLockProcessByPid *)v42);
+                  CLockProcessByPid::~CLockProcessByPid((CLockProcessByPid *)v42);
                   if ( v22 )
                   {
                     tagWND::DwsUnlinkProcess(v13, v22, 1LL);

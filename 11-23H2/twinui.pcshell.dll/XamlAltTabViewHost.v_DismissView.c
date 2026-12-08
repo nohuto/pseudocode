@@ -19,8 +19,7 @@ void __fastcall XamlAltTabViewHost::v_DismissView(XamlAltTabViewHost *this)
   __int64 *v2; // rdi
   __int64 v3; // rcx
   winrt::Windows::Foundation::IUnknown *v4; // rbx
-  __int64 v5; // rdx
-  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
 
   v2 = (__int64 *)((char *)this + 496);
   v3 = *((_QWORD *)this + 62);
@@ -32,22 +31,17 @@ void __fastcall XamlAltTabViewHost::v_DismissView(XamlAltTabViewHost *this)
   v4 = (XamlAltTabViewHost *)((char *)this + 168);
   if ( *(_QWORD *)v4 )
   {
-    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsVisible(
-      v4,
-      0LL);
-    v6 = 0LL;
+    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsVisible(v4);
+    v5 = 0LL;
     winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::XamlContent(
       v4,
-      &v6);
-    LOBYTE(v5) = 1;
-    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(
-      v4,
-      v5);
-    v6 = 0LL;
-    winrt::Windows::Foundation::IUnknown::operator=(v4, (winrt::Windows::Foundation::IUnknown *)&v6);
-    if ( v6 )
+      &v5);
+    winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::IsCloaked(v4);
+    v5 = 0LL;
+    winrt::Windows::Foundation::IUnknown::operator=(v4, (winrt::Windows::Foundation::IUnknown *)&v5);
+    if ( v5 )
     {
-      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v6);
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v5);
     }
   }
 }

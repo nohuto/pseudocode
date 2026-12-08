@@ -25,18 +25,15 @@ void __fastcall MiMarkBootGuardPage(unsigned __int64 a1)
   unsigned __int16 *v6; // rsi
   int v7; // r14d
   int v8; // ebx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v9; // [rsp+50h] [rbp+8h] BYREF
 
   if ( (*(_BYTE *)a1 & 1) == 0 )
   {
     return;
   }
   v2 = (__int64)(a1 << 25) >> 16;
-  v11 = MI_READ_PTE_LOCK_FREE(a1);
-  v3 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v11) >> 12) & 0xFFFFFFFFFFLL)
-     - 0x220000000000LL;
+  v9 = MI_READ_PTE_LOCK_FREE(a1);
+  v3 = 48 * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v9) >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
   v4 = 48 * (*(_QWORD *)(v3 + 40) & 0xFFFFFFFFFFLL) - 0x220000000000LL;
   v5 = ZeroPte;
   v6 = (unsigned __int16 *)MiPartitionIdToPointer((*(_QWORD *)(v3 + 40) >> 43) & 0x3FF);
@@ -64,7 +61,7 @@ LABEL_3:
   *(_QWORD *)a1 = v5;
   if ( v7 )
   {
-    MiWritePteShadow(a1, v5);
+    MiWritePteShadow(a1);
   }
   KeFlushSingleTb(v2, 0, 1);
   v8 = MiLockAndDecrementShareCount(v3, 1);
@@ -72,7 +69,7 @@ LABEL_3:
   MiReturnResident((__int64)v6, 1uLL);
   if ( v8 != 3 )
   {
-    MiReturnCommit((__int64)v6, 1uLL, v9, v10);
+    MiReturnCommit((__int64)v6, 1uLL);
   }
   if ( v6 == MiSystemPartition )
   {

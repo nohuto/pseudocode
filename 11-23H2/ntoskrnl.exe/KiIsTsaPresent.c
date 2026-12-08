@@ -25,7 +25,7 @@ __int64 __fastcall KiIsTsaPresent(_BYTE *a1)
     }
     if ( (v4 & KeFeatureBits2) != v4 )
     {
-      if ( (unsigned __int8)HviIsAnyHypervisorPresent() )
+      if ( HviIsAnyHypervisorPresent() )
       {
         return 1LL;
       }

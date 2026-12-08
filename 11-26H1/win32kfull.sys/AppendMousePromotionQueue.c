@@ -11,13 +11,10 @@
 void __fastcall AppendMousePromotionQueue(
         struct tagMOUSE_PROMOTION_QUEUE *a1,
         struct tagMOUSE_PROMOTION_ENTRY *a2,
-        struct tagMOUSE_PROMOTION_ENTRY *a3,
-        __int64 a4)
+        struct tagMOUSE_PROMOTION_ENTRY *a3)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // r8
-  __int64 v7; // r9
+  __int64 v3; // rdx
+  __int64 v4; // rcx
 
   if ( *(_QWORD *)a1 )
   {
@@ -28,8 +25,8 @@ void __fastcall AppendMousePromotionQueue(
     *(_QWORD *)a1 = a2;
   }
   *((_QWORD *)a1 + 1) = a3;
-  if ( IsPromotionQueue(a1, (__int64)a2, (__int64)a3, a4) )
+  if ( IsPromotionQueue(a1, (__int64)a2) )
   {
-    SaveLastEntryPromotionQueued(v5, v4, v6, v7);
+    SaveLastEntryPromotionQueued(v4, v3);
   }
 }

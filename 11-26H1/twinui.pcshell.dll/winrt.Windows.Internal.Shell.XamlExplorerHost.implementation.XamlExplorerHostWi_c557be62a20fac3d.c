@@ -20,37 +20,35 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
         winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow *this)
 {
   __int64 v2; // rbx
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  HWND v5; // rdi
-  __int64 v6; // [rsp+20h] [rbp-28h] BYREF
+  HWND v3; // rdi
+  __int64 v4; // [rsp+20h] [rbp-28h] BYREF
   HWND hWnd; // [rsp+28h] [rbp-20h] BYREF
-  __int64 (__fastcall ***v8)(_QWORD, void *, _QWORD **); // [rsp+30h] [rbp-18h] BYREF
+  __int64 (__fastcall ***v6)(_QWORD, void *, _QWORD **); // [rsp+30h] [rbp-18h] BYREF
 
   *(_QWORD *)this = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow>::`vftable'{for `winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>>'};
   *((_QWORD *)this + 3) = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow>::`vftable'{for `winrt::impl::root_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow,winrt::Windows::Foundation::IClosable,IXamlExplorerHostWindowLocal>'};
   winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow::FailFastIfNotOnCreationThread(this);
-  winrt::Windows::UI::Core::CoreWindow::GetForCurrentThread(&v8);
-  if ( v8 )
+  winrt::Windows::UI::Core::CoreWindow::GetForCurrentThread(&v6);
+  if ( v6 )
   {
-    winrt::impl::as<ICoreWindowInterop,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(&v6, v8);
+    winrt::impl::as<ICoreWindowInterop,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(&v4, v6);
     hWnd = 0LL;
-    v2 = v6;
-    if ( (*(int (__fastcall **)(__int64, HWND *))(*(_QWORD *)v6 + 24LL))(v6, &hWnd) >= 0 )
+    v2 = v4;
+    if ( (*(int (__fastcall **)(__int64, HWND *))(*(_QWORD *)v4 + 24LL))(v4, &hWnd) >= 0 )
     {
-      v5 = (HWND)*((_QWORD *)this + 5);
-      if ( v5 == GetParent(hWnd) )
+      v3 = (HWND)*((_QWORD *)this + 5);
+      if ( v3 == GetParent(hWnd) )
       {
         SetParent(hWnd, 0LL);
       }
     }
     if ( v2 )
     {
-      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v6);
+      winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v4);
     }
-    if ( v8 )
+    if ( v6 )
     {
-      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v8);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&v6);
     }
   }
   if ( *((_QWORD *)this + 12) )
@@ -63,8 +61,5 @@ void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementatio
   }
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow *)((char *)this + 48));
   wil::details::unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HWND__ *,int (*)(HWND__ *),&int DestroyWindow(HWND__ *),wistd::integral_constant<unsigned __int64,0>,HWND__ *,HWND__ *,0,std::nullptr_t>>((HWND *)this + 5);
-  winrt::impl::root_implements<winrt::impl::vector_impl<winrt::WindowsUdk::UI::MenuItem,std::vector<winrt::WindowsUdk::UI::MenuItem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IVector<winrt::WindowsUdk::UI::MenuItem>,winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>,winrt::Windows::Foundation::Collections::IIterable<winrt::WindowsUdk::UI::MenuItem>>::~root_implements<winrt::impl::vector_impl<winrt::WindowsUdk::UI::MenuItem,std::vector<winrt::WindowsUdk::UI::MenuItem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IVector<winrt::WindowsUdk::UI::MenuItem>,winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>,winrt::Windows::Foundation::Collections::IIterable<winrt::WindowsUdk::UI::MenuItem>>(
-    (__int64)this + 24,
-    v3,
-    v4);
+  winrt::impl::root_implements<winrt::impl::vector_impl<winrt::WindowsUdk::UI::MenuItem,std::vector<winrt::WindowsUdk::UI::MenuItem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IVector<winrt::WindowsUdk::UI::MenuItem>,winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>,winrt::Windows::Foundation::Collections::IIterable<winrt::WindowsUdk::UI::MenuItem>>::~root_implements<winrt::impl::vector_impl<winrt::WindowsUdk::UI::MenuItem,std::vector<winrt::WindowsUdk::UI::MenuItem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IVector<winrt::WindowsUdk::UI::MenuItem>,winrt::Windows::Foundation::Collections::IVectorView<winrt::WindowsUdk::UI::MenuItem>,winrt::Windows::Foundation::Collections::IIterable<winrt::WindowsUdk::UI::MenuItem>>((__int64)this + 24);
 }

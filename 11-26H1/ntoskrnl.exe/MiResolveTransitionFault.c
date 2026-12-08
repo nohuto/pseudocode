@@ -82,7 +82,7 @@ __int64 MiResolveTransitionFault(__int64 a1, unsigned __int64 a2, __int64 a3, __
   }
   else
   {
-    v10 = (__m128i *)MiLockTransitionLeafPageEx(a2, 0LL, 1LL);
+    v10 = (__m128i *)MiLockTransitionLeafPageEx(a2, 0LL, 1);
     if ( !v10 )
     {
       return 3221226548LL;

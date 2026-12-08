@@ -21,46 +21,39 @@ void __fastcall xxxDW_SendDestroyMessages(const struct tagWND *a1)
   __int64 v2; // rcx
   __int64 CurrentProcessWin32Process; // rax
   __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
+  __int64 v5; // rcx
+  __int64 v6; // rdx
   __int64 v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rdx
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v16; // rsi
-  __int64 v17; // rbx
-  struct tagTHREADINFO *v18; // rax
-  __int64 v19; // rdx
-  __int64 v20; // rdx
-  __int64 v21; // rdx
+  __int64 v10; // rsi
+  __int64 v11; // rbx
+  struct tagTHREADINFO *v12; // rax
+  __int64 v13; // rdx
+  __int64 v14; // rdx
+  __int64 v15; // rdx
   __int64 UserSessionState; // rax
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-28h] BYREF
-  ULONG_PTR v24[3]; // [rsp+30h] [rbp-18h] BYREF
+  ULONG_PTR v18[3]; // [rsp+30h] [rbp-18h] BYREF
 
   xxxMoveFocusAway(a1);
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v2);
   if ( CurrentProcessWin32Process )
   {
     v4 = -*(_QWORD *)CurrentProcessWin32Process;
-    v5 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-    CurrentProcessWin32Process &= v5;
+    CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
   }
-  v7 = *(_QWORD *)(CurrentProcessWin32Process + 672);
-  if ( v7 && a1 == *(const struct tagWND **)(v7 + 80) )
+  v5 = *(_QWORD *)(CurrentProcessWin32Process + 672);
+  if ( v5 && a1 == *(const struct tagWND **)(v5 + 80) )
   {
     xxxDisownClipboard(a1);
   }
-  else if ( *(_QWORD *)(W32GetUserSessionState(v7, v4, v5, v6) + 64648) )
+  else if ( *(_QWORD *)(W32GetUserSessionState(v5, v4) + 64648) )
   {
-    v13 = *(_QWORD *)(W32GetUserSessionState(v9, v8, v10, v11) + 64648);
-    if ( a1 == *(const struct tagWND **)(v13 + 80) )
+    v9 = *(_QWORD *)(W32GetUserSessionState(v7, v6) + 64648);
+    if ( a1 == *(const struct tagWND **)(v9 + 80) )
     {
-      UserSessionState = W32GetUserSessionState(v13, v12, v14, v15);
+      UserSessionState = W32GetUserSessionState(v9, v8);
       HMAssignmentUnlock(*(_QWORD *)(UserSessionState + 64648) + 80LL);
     }
   }
@@ -71,22 +64,22 @@ void __fastcall xxxDW_SendDestroyMessages(const struct tagWND *a1)
     *(_BYTE *)(*((_QWORD *)a1 + 5) + 232LL) &= ~0x20u;
   }
   xxxSendMessage(a1, 2LL, 0LL, 0LL);
-  v16 = *((_QWORD *)a1 + 14);
-  while ( v16 )
+  v10 = *((_QWORD *)a1 + 14);
+  while ( v10 )
   {
-    v17 = *(_QWORD *)(v16 + 88);
-    v18 = PtiCurrent();
-    Win32HM_LockIntoThread<1>((__int64)v18, v17, (__int64 *)BugCheckParameter3);
-    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v24, v16);
-    xxxDW_SendDestroyMessages(v16);
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v24, v19);
-    v16 = v17;
-    if ( !Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v20) )
+    v11 = *(_QWORD *)(v10 + 88);
+    v12 = PtiCurrent();
+    Win32HM_LockIntoThread<1>((__int64)v12, v11, (__int64 *)BugCheckParameter3);
+    Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(v18, v10);
+    xxxDW_SendDestroyMessages(v10);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(v18, v13);
+    v10 = v11;
+    if ( !Win32HMThreadLockBase<tagCURSOR,1,1>::ManualUnlock<void>(BugCheckParameter3, v14) )
     {
-      Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v21);
+      Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v15);
       break;
     }
-    Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v21);
+    Win32HMOptionalThreadLock<tagHOOK>::~Win32HMOptionalThreadLock<tagHOOK>(BugCheckParameter3, v15);
   }
   xxxMoveFocusAway(a1);
 }

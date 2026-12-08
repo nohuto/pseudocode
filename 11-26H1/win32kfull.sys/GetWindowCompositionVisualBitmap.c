@@ -17,9 +17,8 @@ __int64 __fastcall GetWindowCompositionVisualBitmap(__int64 a1, struct Compositi
   __int64 v7; // rcx
   struct tagWND *v8; // rdi
   int v9; // r8d
-  __int64 v10; // r8
   unsigned int WindowCompositionVisualBitmap; // ebx
-  __int64 v12; // rdx
+  __int64 v11; // rdx
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   v4 = EnterCrit(0LL, 0LL);
@@ -34,14 +33,14 @@ __int64 __fastcall GetWindowCompositionVisualBitmap(__int64 a1, struct Compositi
     Win32HM_LockIntoThread<0>(v4, v5, BugCheckParameter3);
     if ( *(_QWORD *)(v4 + 456) == *(_QWORD *)(*((_QWORD *)v8 + 2) + 456LL) )
     {
-      WindowCompositionVisualBitmap = _GetWindowCompositionVisualBitmap(v8, a2, v10);
+      WindowCompositionVisualBitmap = _GetWindowCompositionVisualBitmap(v8, a2);
     }
     else
     {
       WindowCompositionVisualBitmap = -1073741811;
       UserSetLastError(5);
     }
-    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v12);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v11);
   }
   UserSessionSwitchLeaveCrit(v7, v6);
   return WindowCompositionVisualBitmap;

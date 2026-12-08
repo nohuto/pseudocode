@@ -490,7 +490,7 @@ LABEL_22:
     KiUpdateTimer2Flags((volatile signed __int32 *)a1, v81 | 0x10, 0);
     if ( v8->DeferredReadyListHead.Next )
     {
-      KiProcessThreadWaitList(v8, 1u, 0, 2);
+      KiProcessThreadWaitList(v8, 1, 0, 2);
     }
     v29 = v78;
     if ( v78 )

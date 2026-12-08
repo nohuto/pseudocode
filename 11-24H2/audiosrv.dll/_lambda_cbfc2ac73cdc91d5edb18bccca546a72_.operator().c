@@ -13,35 +13,34 @@
 // Hidden C++ exception states: #wind=1
 void __fastcall lambda_cbfc2ac73cdc91d5edb18bccca546a72_::operator()(__int64 *a1)
 {
-  __int64 v2; // rdx
-  __int64 *v3; // rdi
-  __int64 *v4; // rbx
-  __int64 v5; // rax
-  void (__fastcall *v6)(__int64, __int64); // r8
-  __int64 v7; // r9
-  __int128 v8; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v9; // [rsp+30h] [rbp-18h]
+  __int64 *v2; // rdi
+  __int64 *v3; // rbx
+  __int64 v4; // rax
+  void (__fastcall *v5)(__int64, __int64); // r8
+  __int64 v6; // r9
+  __int128 v7; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v8; // [rsp+30h] [rbp-18h]
 
+  v7 = 0LL;
   v8 = 0LL;
-  v9 = 0LL;
-  DeviceGraphStore::GetAllStreamGroups((__int64)&v8);
-  v3 = (__int64 *)*((_QWORD *)&v8 + 1);
-  v4 = (__int64 *)v8;
-  if ( (_QWORD)v8 != *((_QWORD *)&v8 + 1) )
+  DeviceGraphStore::GetAllStreamGroups((__int64)&v7);
+  v2 = (__int64 *)*((_QWORD *)&v7 + 1);
+  v3 = (__int64 *)v7;
+  if ( (_QWORD)v7 != *((_QWORD *)&v7 + 1) )
   {
     do
     {
-      v5 = std::wstring::c_str(*a1, v2, *(_QWORD *)(*(_QWORD *)*v4 + 384LL));
-      v6(v7, v5);
-      ++v4;
+      v4 = std::wstring::c_str(*a1);
+      v5(v6, v4);
+      ++v3;
     }
-    while ( v4 != v3 );
-    v3 = (__int64 *)*((_QWORD *)&v8 + 1);
-    v4 = (__int64 *)v8;
+    while ( v3 != v2 );
+    v2 = (__int64 *)*((_QWORD *)&v7 + 1);
+    v3 = (__int64 *)v7;
   }
-  if ( v4 )
+  if ( v3 )
   {
-    std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(v4, v3);
-    std::_Deallocate<16,0>((char *)v8, (const struct std::nothrow_t *)((v9 - v8) & 0xFFFFFFFFFFFFFFF8uLL));
+    std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IStreamGroupProxy>>>(v3, v2);
+    std::_Deallocate<16,0>((char *)v7, (const struct std::nothrow_t *)((v8 - v7) & 0xFFFFFFFFFFFFFFF8uLL));
   }
 }

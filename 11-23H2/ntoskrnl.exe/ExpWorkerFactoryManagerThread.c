@@ -20,25 +20,20 @@ void __fastcall __noreturn ExpWorkerFactoryManagerThread(PVOID StartContext)
   PLIST_ENTRY v1; // rax
   PLIST_ENTRY v2; // rbx
   struct _LIST_ENTRY *Flink; // rdi
-  __int64 v4; // rdx
-  __int64 Flink_low; // r8
-  __int64 v6; // r9
+  unsigned int v4; // r8d
   unsigned int Blink; // eax
-  char v8; // di
+  char v6; // di
   unsigned __int64 OldIrql; // rsi
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  unsigned __int64 v13; // rdi
-  unsigned __int8 v14; // al
-  struct _KPRCB *v15; // r10
-  _DWORD *v16; // r9
-  int v17; // eax
-  bool v18; // zf
+  unsigned __int64 v8; // rdi
+  unsigned __int8 v9; // al
+  struct _KPRCB *v10; // r10
+  _DWORD *v11; // r9
+  int v12; // eax
+  bool v13; // zf
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v22; // eax
+  int v17; // eax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -64,23 +59,23 @@ void __fastcall __noreturn ExpWorkerFactoryManagerThread(PVOID StartContext)
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)Flink, &LockHandle);
       if ( !LODWORD(v2[25].Flink) )
       {
-        Flink_low = LODWORD(v2[24].Flink);
+        v4 = (unsigned int)v2[24].Flink;
         Blink = (unsigned int)v2[23].Blink;
-        if ( (unsigned int)Flink_low > Blink )
+        if ( v4 > Blink )
         {
-          KeTimeOutQueueWaiters((__int64)Flink->Blink, -(__int64)v2[7].Flink, Flink_low - Blink);
+          KeTimeOutQueueWaiters((__int64)Flink->Blink, -(__int64)v2[7].Flink, v4 - Blink);
         }
       }
       if ( BYTE1(Flink[2].Flink) )
       {
-        v8 = 1;
+        v6 = 1;
       }
       else
       {
-        v8 = 0;
+        v6 = 0;
         KeRegisterObjectNotification((__int64)&v2[26].Blink, (__int64)&ExpWorkerFactoryManagerQueue, (__int64)&v2[35]);
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v4, Flink_low, v6);
+      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -92,17 +87,17 @@ void __fastcall __noreturn ExpWorkerFactoryManagerThread(PVOID StartContext)
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v22 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-          v18 = (v22 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v22;
-          if ( v18 )
+          v17 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+          v13 = (v17 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v17;
+          if ( v13 )
           {
             KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
         }
       }
       __writecr8(OldIrql);
-      if ( v8 )
+      if ( v6 )
       {
         goto LABEL_15;
       }
@@ -114,29 +109,29 @@ void __fastcall __noreturn ExpWorkerFactoryManagerThread(PVOID StartContext)
       LODWORD(v2[25].Blink) &= ~0x400u;
       if ( ((__int64)v2[25].Blink & 0x200) != 0 && ExpTryEnterWorkerFactoryAwayMode(v2) )
       {
-        ExpWorkerFactoryCheckCreate((__int64 *)v2, (__int128 *)&LockHandle, 0LL, v12);
+        ExpWorkerFactoryCheckCreate((__int64 *)v2, &LockHandle, 0);
       }
       else
       {
-        KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v10, v11, v12);
-        v13 = LockHandle.OldIrql;
+        KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+        v8 = LockHandle.OldIrql;
         if ( (_DWORD)KiIrqlFlags )
         {
-          v14 = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v14 <= 0xFu && LockHandle.OldIrql <= 0xFu && v14 >= 2u )
+          v9 = KeGetCurrentIrql();
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v9 <= 0xFu && LockHandle.OldIrql <= 0xFu && v9 >= 2u )
           {
-            v15 = KeGetCurrentPrcb();
-            v16 = v15->SchedulerAssist;
-            v17 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-            v18 = (v17 & v16[5]) == 0;
-            v16[5] &= v17;
-            if ( v18 )
+            v10 = KeGetCurrentPrcb();
+            v11 = v10->SchedulerAssist;
+            v12 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+            v13 = (v12 & v11[5]) == 0;
+            v11[5] &= v12;
+            if ( v13 )
             {
-              KiRemoveSystemWorkPriorityKick((__int64)v15);
+              KiRemoveSystemWorkPriorityKick((__int64)v10);
             }
           }
         }
-        __writecr8(v13);
+        __writecr8(v8);
       }
 LABEL_15:
       ObfDereferenceObjectWithTag(v2, 'tlfD');

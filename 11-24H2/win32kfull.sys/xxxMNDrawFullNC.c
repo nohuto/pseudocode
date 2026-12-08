@@ -29,7 +29,7 @@ int __fastcall xxxMNDrawFullNC(HWND a1, Gre::Base *a2, HDC **a3)
   HDC v10; // rdx
   _DWORD *v11; // rdx
   LONG bottom; // r12d
-  unsigned int v13; // r12d
+  LONG v13; // r12d
   __int64 v14; // rcx
   __int64 v15; // rax
   __int64 v16; // rdx

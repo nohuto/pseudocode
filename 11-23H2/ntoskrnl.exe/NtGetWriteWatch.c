@@ -77,7 +77,7 @@ NTSTATUS NtGetWriteWatch(
   unsigned __int64 j; // rdi
   unsigned __int64 v45; // r14
   int v46; // r15d
-  struct _LIST_ENTRY *v47; // rcx
+  volatile __int64 v47; // rcx
   bool v48; // zf
   int v49; // esi
   _BYTE *v50; // rdi
@@ -431,17 +431,17 @@ LABEL_61:
       v46 = 0;
       while ( 1 )
       {
-        v47 = *(struct _LIST_ENTRY **)v45;
+        v47 = *(_QWORD *)v45;
         if ( v45 >= 0xFFFFF6FB7DBED000uLL
           && v45 <= 0xFFFFF6FB7DBED7F8uLL
           && (MiFlags & 0x600000) != 0
           && KeGetCurrentThread()->ApcState.Process->AddressPolicy != 1
-          && ((unsigned __int8)v47 & 1) != 0 )
+          && (v47 & 1) != 0 )
         {
-          if ( ((unsigned __int8)v47 & 0x20) != 0 )
+          if ( (v47 & 0x20) != 0 )
           {
-            v48 = ((unsigned __int8)v47 & 0x42) == 0;
-            if ( ((unsigned __int8)v47 & 0x42) != 0 )
+            v48 = (v47 & 0x42) == 0;
+            if ( (v47 & 0x42) != 0 )
             {
               goto LABEL_51;
             }
@@ -450,7 +450,7 @@ LABEL_61:
           if ( Flink )
           {
             v63 = *((_QWORD *)&Flink->Flink + ((v45 >> 3) & 0x1FF));
-            LOBYTE(Flink) = (unsigned __int8)v47 | 0x20;
+            LOBYTE(Flink) = v47 | 0x20;
             if ( (v63 & 0x20) == 0 )
             {
               Flink = *(struct _LIST_ENTRY **)v45;
@@ -463,16 +463,16 @@ LABEL_61:
           }
           v41 = v66;
         }
-        v48 = ((unsigned __int8)v47 & 0x42) == 0;
+        v48 = (v47 & 0x42) == 0;
 LABEL_51:
-        if ( !v48 && ((unsigned __int8)v47 & 1) != 0 )
+        if ( !v48 && (v47 & 1) != 0 )
         {
           v19 |= 2u;
           if ( (v68 & 1) == 0 )
           {
             goto LABEL_55;
           }
-          MiMakePteClean(v45, (__int64)&v87);
+          MiMakePteClean((volatile __int64 *)v45, (__int64)&v87);
           v41 = v66;
         }
         v45 += 8LL;
@@ -494,7 +494,7 @@ LABEL_55:
         v61 = MI_READ_PTE_LOCK_FREE(v45);
         if ( (v61 & 0x42) != 0 && (v61 & 1) != 0 )
         {
-          MiMakePteClean(v45, (__int64)&v87);
+          MiMakePteClean((volatile __int64 *)v45, (__int64)&v87);
         }
         v45 += 8LL;
         ++v60;

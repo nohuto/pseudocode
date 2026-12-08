@@ -45,7 +45,7 @@ BOOLEAN __fastcall SepIsParentOfChildAppContainer(unsigned int a1, int a2, int a
     {
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v10 = KeAbPreAcquire((__int64)&LowboxSessionMapLock, 0LL, 0LL);
+      v10 = KeAbPreAcquire((__int64)&LowboxSessionMapLock, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)&LowboxSessionMapLock, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)&LowboxSessionMapLock, 0, v10, (__int64)&LowboxSessionMapLock);
@@ -75,7 +75,7 @@ LABEL_19:
     v12 = (volatile signed __int32 *)BugCheckParameter2;
     v13 = BugCheckParameter2;
     --v11->KernelApcDisable;
-    v14 = KeAbPreAcquire(v13, 0LL, 0LL);
+    v14 = KeAbPreAcquire(v13, 0LL);
     v15 = _interlockedbittestandset64(v12, 0LL);
     v16 = BugCheckParameter2;
     v17 = v14;

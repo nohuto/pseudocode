@@ -141,7 +141,7 @@ void __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1)
     {
       if ( *v6 )
       {
-        EQoSDereferenceQoSFlow(*v6, (__int64)IpNlpCleanupSessionInfo);
+        EQoSDereferenceQoSFlow(*v6);
       }
       v52 = *(_DWORD *)(v5 + 648);
       if ( (v52 & 1) != 0 )
@@ -149,7 +149,7 @@ void __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1)
         v53 = v6[1];
         if ( v53 )
         {
-          EQoSDereferenceQoSProfile(v53, (__int64)v3);
+          EQoSDereferenceQoSProfile(v53);
         }
         v54 = v6[2];
         if ( !v54 )
@@ -166,7 +166,7 @@ void __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1)
         v55 = v6[1];
         if ( v55 )
         {
-          EQoSDereferenceQoSProfile(v55, (__int64)v3);
+          EQoSDereferenceQoSProfile(v55);
         }
         v54 = v6[2];
         if ( !v54 )
@@ -174,7 +174,7 @@ void __fastcall TcpCleanupTcbWorkQueueRoutine(_QWORD *a1)
           goto LABEL_126;
         }
       }
-      EQoSDereferenceQoSFlow(v54, (__int64)v3);
+      EQoSDereferenceQoSFlow(v54);
 LABEL_126:
       ExFreePoolWithTag(v6, 'eSQE');
       *(_QWORD *)(v5 + 656) = 0LL;

@@ -27,7 +27,7 @@ __int64 __fastcall HalpDmaNextContiguousPieceV3(
   unsigned int v12; // r9d
   __int64 v13; // r15
   unsigned int v14; // r10d
-  unsigned __int64 *v15; // rdi
+  __int64 *v15; // rdi
   unsigned int v16; // r8d
   unsigned int v17; // edx
   unsigned __int64 *v18; // rax
@@ -36,11 +36,11 @@ __int64 __fastcall HalpDmaNextContiguousPieceV3(
   _QWORD *v21; // r11
   unsigned __int64 v22; // r8
   bool v23; // cc
-  unsigned __int64 *v25; // r12
+  __int64 *v25; // r12
   unsigned __int64 v26; // rbx
-  unsigned __int64 v27; // rdi
+  __int64 v27; // rdi
   unsigned int v28; // esi
-  unsigned __int64 v29; // r15
+  __int64 v29; // r15
   int AdapterCacheAlignment; // eax
   unsigned __int64 v31; // r9
   int v32; // ecx
@@ -57,14 +57,14 @@ __int64 __fastcall HalpDmaNextContiguousPieceV3(
   v13 = (unsigned int)((unsigned __int64)(a4 - *(_QWORD *)(v6 + 32)) >> 12);
   v14 = 4096 - (a4 & 0xFFF);
   v36 = v13;
-  v15 = (unsigned __int64 *)(v6 + 48 + 8 * v13);
+  v15 = (__int64 *)(v6 + 48 + 8 * v13);
   if ( *v15 > v9 )
   {
     goto LABEL_5;
   }
   if ( v11 )
   {
-    if ( (((unsigned int)HalpDmaGetAdapterCacheAlignment(a1, v7, a3, a6) - 1) & (unsigned int)a4) != 0 )
+    if ( (((unsigned int)HalpDmaGetAdapterCacheAlignment(a1) - 1) & (unsigned int)a4) != 0 )
     {
 LABEL_5:
       v16 = 0;
@@ -81,7 +81,7 @@ LABEL_32:
       v16 = v12;
       if ( v11 )
       {
-        AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(v10, v7, v12);
+        AdapterCacheAlignment = HalpDmaGetAdapterCacheAlignment(v10);
         if ( ((AdapterCacheAlignment - 1) & v12) != 0 )
         {
           v16 &= 0xFFFFF000;
@@ -109,11 +109,12 @@ LABEL_32:
       {
         v28 = 4096;
       }
-      if ( ((v29 = v26 << 12, HalpDmaCvmConfiguration) || v7 < v29 + v28 - 1LL) && *(_DWORD *)(v10 + 520) != 3
+      if ( ((v29 = v26 << 12, HalpDmaCvmConfiguration) || v7 < v29 + (unsigned __int64)v28 - 1)
+        && *(_DWORD *)(v10 + 520) != 3
         || !*(_BYTE *)(v10 + 445)
         && !a5
         && ((v32 = HalpDmaGetAdapterCacheAlignment(v10) - 1, (v32 & (unsigned int)v29) != 0) || (v32 & v28) != 0)
-        || (v7 = -1048576LL, (v27 & 0xFFFFFFFFFFF00000uLL) != (v26 & 0xFFFFFFFFFFF00000uLL))
+        || (v27 & 0xFFFFFFFFFFF00000uLL) != (v26 & 0xFFFFFFFFFFF00000uLL)
         || v33 != 1 && (v27 & 0xFFFFFFFFFFFFFFF0uLL) != (v26 & 0xFFFFFFFFFFFFFFF0uLL)
         || (v16 += 4096, v16 >= v12) )
       {

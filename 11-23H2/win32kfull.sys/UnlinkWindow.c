@@ -205,7 +205,7 @@ LABEL_19:
         }
         for ( i = *(struct tagWND **)(a1 + 112); i; i = (struct tagWND *)*((_QWORD *)i + 11) )
         {
-          MarkDirtyWorker(i, v21);
+          MarkDirtyWorker(i);
         }
         if ( !v2 )
         {
@@ -213,7 +213,7 @@ LABEL_19:
           {
             if ( (*(_BYTE *)(*((_QWORD *)j + 5) + 31LL) & 0x14) == 0x14 )
             {
-              MarkDirtyWorker(j, v21);
+              MarkDirtyWorker(j);
             }
           }
         }

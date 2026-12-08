@@ -115,109 +115,109 @@ __int64 InitUserScreen()
   __int64 v87; // rdx
   __int64 v88; // rcx
   int updated; // eax
-  __int64 EmptyRgnPublic; // rbx
+  unsigned __int64 EmptyRgnPublic; // rbx
   __int64 v91; // rdx
   __int64 v92; // rcx
   __int64 v93; // rdx
   __int64 v94; // rcx
-  __int64 v95; // rbx
+  unsigned __int64 v95; // rbx
   __int64 v96; // rdx
   __int64 v97; // rcx
   __int64 v98; // rdx
   __int64 v99; // rcx
-  __int64 v100; // rbx
+  unsigned __int64 v100; // rbx
   __int64 v101; // rdx
   __int64 v102; // rcx
   __int64 v103; // rdx
   __int64 v104; // rcx
-  __int64 v105; // rbx
+  unsigned __int64 v105; // rbx
   __int64 v106; // rdx
   __int64 v107; // rcx
   __int64 v108; // rdx
   __int64 v109; // rcx
-  __int64 v110; // rbx
+  unsigned __int64 v110; // rbx
   __int64 v111; // rdx
   __int64 v112; // rcx
   __int64 v113; // rdx
   __int64 v114; // rcx
-  __int64 v115; // rbx
+  unsigned __int64 v115; // rbx
   __int64 v116; // rdx
   __int64 v117; // rcx
   __int64 v118; // rdx
   __int64 v119; // rcx
-  __int64 v120; // rbx
+  unsigned __int64 v120; // rbx
   __int64 v121; // rdx
   __int64 v122; // rcx
   __int64 v123; // rdx
   __int64 v124; // rcx
-  __int64 v125; // rbx
+  unsigned __int64 v125; // rbx
   __int64 v126; // rdx
   __int64 v127; // rcx
   __int64 v128; // rdx
   __int64 v129; // rcx
-  __int64 v130; // rbx
+  unsigned __int64 v130; // rbx
   __int64 v131; // rdx
   __int64 v132; // rcx
   __int64 v133; // rdx
   __int64 v134; // rcx
-  __int64 v135; // rbx
+  unsigned __int64 v135; // rbx
   __int64 v136; // rdx
   __int64 v137; // rcx
   __int64 v138; // rdx
   __int64 v139; // rcx
-  __int64 v140; // rbx
+  unsigned __int64 v140; // rbx
   __int64 v141; // rdx
   __int64 v142; // rcx
   __int64 v143; // rdx
   __int64 v144; // rcx
-  __int64 v145; // rbx
+  unsigned __int64 v145; // rbx
   __int64 v146; // rdx
   __int64 v147; // rcx
   __int64 v148; // rdx
   __int64 v149; // rcx
-  __int64 v150; // rbx
+  unsigned __int64 v150; // rbx
   __int64 v151; // rdx
   __int64 v152; // rcx
   __int64 v153; // rdx
   __int64 v154; // rcx
   __int64 v155; // r13
-  __int64 v156; // rbx
+  unsigned __int64 v156; // rbx
   __int64 v157; // rdx
   __int64 v158; // rcx
   __int64 v159; // rdx
   __int64 v160; // rcx
   __int64 v161; // r12
-  __int64 v162; // rbx
+  unsigned __int64 v162; // rbx
   __int64 v163; // rdx
   __int64 v164; // rcx
   __int64 v165; // rdx
   __int64 v166; // rcx
   __int64 v167; // r15
-  __int64 v168; // rbx
+  unsigned __int64 v168; // rbx
   __int64 v169; // rdx
   __int64 v170; // rcx
   __int64 v171; // rdx
   __int64 v172; // rcx
   __int64 v173; // r14
-  __int64 v174; // rbx
+  unsigned __int64 v174; // rbx
   __int64 v175; // rdx
   __int64 v176; // rcx
   __int64 v177; // rdx
   __int64 v178; // rcx
   __int64 v179; // rbp
-  __int64 v180; // rbx
+  unsigned __int64 v180; // rbx
   __int64 v181; // rdx
   __int64 v182; // rcx
   __int64 v183; // rdx
   __int64 v184; // rcx
   __int64 v185; // rsi
-  __int64 v186; // rbx
+  unsigned __int64 v186; // rbx
   __int64 v187; // rdx
   __int64 v188; // rcx
   __int64 v189; // rdx
   __int64 v190; // rcx
   __int64 v191; // rdi
-  __int64 v192; // rbx
+  unsigned __int64 v192; // rbx
   __int64 v193; // rdx
   __int64 v194; // rcx
   __int64 v195; // rdx

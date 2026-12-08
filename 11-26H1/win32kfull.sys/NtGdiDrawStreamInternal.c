@@ -163,10 +163,10 @@ __int64 __fastcall NtGdiDrawStreamInternal(
       GrepAcquireLockValidate<1>();
       v20 = *this;
       v21 = *((_QWORD *)*this + 62);
-      v22 = *((_DWORD *)*this + 10) & 1LL;
+      v22 = *((_DWORD *)*this + 10) & 1;
       LODWORD(v61) = *((_DWORD *)*this + 2 * v22 + 254) + v61;
       HIDWORD(v61) += *((_DWORD *)v20 + 2 * v22 + 255);
-      v23 = *((_DWORD *)v20 + 10) & 1LL;
+      v23 = *((_DWORD *)v20 + 10) & 1;
       v24 = *((int *)v20 + 2 * v23 + 254);
       if ( (unsigned __int64)(v24 + v70.m128i_i32[0] + 0x80000000LL) <= 0xFFFFFFFF
         && (unsigned __int64)(v24 + v70.m128i_i32[2] + 0x80000000LL) <= 0xFFFFFFFF )
@@ -182,7 +182,7 @@ __int64 __fastcall NtGdiDrawStreamInternal(
           *(__int64 *)((char *)v70.m128i_i64 + 4) = __PAIR64__(v29, v30);
           v31 = *((_DWORD *)v20 + 2 * v23 + 255) + v70.m128i_i32[3];
           v70.m128i_i32[3] = v31;
-          v32 = *((_DWORD *)v20 + 10) & 1LL;
+          v32 = *((_DWORD *)v20 + 10) & 1;
           v33 = *((int *)v20 + 2 * v32 + 254);
           if ( (unsigned __int64)(v33 + v69.left + 0x80000000LL) <= 0xFFFFFFFF
             && (unsigned __int64)(v33 + v69.right + 0x80000000LL) <= 0xFFFFFFFF )

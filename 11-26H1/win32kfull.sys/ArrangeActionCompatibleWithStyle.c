@@ -6,78 +6,78 @@
  *     ?IsGhostWindowClass@@YA_NPEBUtagWND@@@Z
  */
 
-__int64 __fastcall ArrangeActionCompatibleWithStyle(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall ArrangeActionCompatibleWithStyle(const struct tagWND *a1, __int64 a2)
 {
-  char *v4; // r8
-  unsigned int v6; // ebx
-  int v8; // edx
-  int v9; // edx
-  __int64 v10; // rdx
-  __int64 v11; // rdx
-  bool v12; // zf
-  __int64 v13; // rcx
+  char *v2; // r8
+  unsigned int v4; // ebx
+  int v6; // edx
+  int v7; // edx
+  __int64 v8; // rdx
+  __int64 v9; // rdx
+  bool v10; // zf
+  __int64 v11; // rcx
 
-  v4 = (char *)*((_QWORD *)a1 + 5);
-  v6 = 1;
-  if ( v4[24] < 0 )
+  v2 = (char *)*((_QWORD *)a1 + 5);
+  v4 = 1;
+  if ( v2[24] < 0 )
   {
     return 0LL;
   }
   if ( (_DWORD)a2 )
   {
-    v8 = a2 - 1;
-    if ( v8 )
+    v6 = a2 - 1;
+    if ( v6 )
     {
-      v9 = v8 - 1;
-      if ( !v9 )
+      v7 = v6 - 1;
+      if ( !v7 )
       {
-        if ( (v4[31] & 1) == 0 || (v4[30] & 4) != 0 )
+        if ( (v2[31] & 1) == 0 || (v2[30] & 4) != 0 )
         {
-          return v6;
+          return v4;
         }
         return 0;
       }
-      v10 = (unsigned int)(v9 - 1);
-      if ( (_DWORD)v10 )
+      v8 = (unsigned int)(v7 - 1);
+      if ( (_DWORD)v8 )
       {
-        v11 = (unsigned int)(v10 - 1);
-        if ( (unsigned int)v11 <= 1 )
+        v9 = (unsigned int)(v8 - 1);
+        if ( (unsigned int)v9 <= 1 )
         {
-          return !IsGhostWindowClass(a1, v11, (__int64)v4, a4);
+          return !IsGhostWindowClass(a1, v9);
         }
-        return v6;
+        return v4;
       }
-      if ( (v4[30] & 4) == 0 )
+      if ( (v2[30] & 4) == 0 )
       {
         return 0;
       }
-      v12 = !IsGhostWindowClass(a1, v10, (__int64)v4, a4);
+      v10 = !IsGhostWindowClass(a1, v8);
     }
     else
     {
-      if ( (v4[30] & 2) == 0 )
+      if ( (v2[30] & 2) == 0 )
       {
         return 0;
       }
-      v12 = (v4[31] & 0x20) == 0;
+      v10 = (v2[31] & 0x20) == 0;
     }
   }
   else
   {
-    if ( IsGhostWindowClass(a1, a2, (__int64)v4, a4) )
+    if ( IsGhostWindowClass(a1, a2) )
     {
       return 0;
     }
-    v13 = *((_QWORD *)a1 + 5);
-    if ( (*(_BYTE *)(v13 + 30) & 1) == 0 )
+    v11 = *((_QWORD *)a1 + 5);
+    if ( (*(_BYTE *)(v11 + 30) & 1) == 0 )
     {
       return 0;
     }
-    v12 = (*(_BYTE *)(v13 + 31) & 1) == 0;
+    v10 = (*(_BYTE *)(v11 + 31) & 1) == 0;
   }
-  if ( !v12 )
+  if ( !v10 )
   {
     return 0;
   }
-  return v6;
+  return v4;
 }

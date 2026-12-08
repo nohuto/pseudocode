@@ -20,21 +20,19 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less
   __int64 *v7; // r10
   _QWORD *v8; // r9
   __int64 v9; // rcx
-  _QWORD *v10; // r9
   __int64 *result; // rax
-  _QWORD *v12; // r9
-  unsigned __int64 v13; // rdi
-  bool v14; // cf
-  __int64 v15; // rax
-  __int64 v16; // rcx
-  __int64 v17; // rdx
-  _QWORD *v18; // r9
-  _QWORD *v19; // rax
-  __int64 v20; // rcx
-  __int64 v21; // rcx
-  _QWORD *v22; // rdx
-  int v23; // [rsp+20h] [rbp-28h]
-  _BYTE v24[24]; // [rsp+30h] [rbp-18h] BYREF
+  _QWORD *v11; // r9
+  unsigned __int64 v12; // rdi
+  bool v13; // cf
+  __int64 v14; // rax
+  __int64 v15; // rcx
+  __int64 v16; // rdx
+  _QWORD *v17; // rax
+  __int64 v18; // rcx
+  __int64 v19; // rcx
+  _QWORD *v20; // rdx
+  int v21; // [rsp+20h] [rbp-28h]
+  _BYTE v22[24]; // [rsp+30h] [rbp-18h] BYREF
 
   v5 = a4;
   v7 = a1;
@@ -45,14 +43,12 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less
     {
       if ( *v5 < *(_QWORD *)(a3 + 32) )
       {
-        v10 = (_QWORD *)a3;
-        LOBYTE(a3) = 1;
         std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_at<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
           a1,
           a2,
-          a3,
-          v10,
-          v23,
+          1,
+          (_QWORD *)a3,
+          v21,
           a5);
         return a2;
       }
@@ -60,126 +56,124 @@ __int64 *__fastcall std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less
     }
     if ( (_QWORD *)a3 == v8 )
     {
-      v12 = (_QWORD *)v8[2];
-      if ( v12[4] < *v5 )
+      v11 = (_QWORD *)v8[2];
+      if ( v11[4] < *v5 )
       {
         std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_at<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
           a1,
           a2,
-          0LL,
-          v12,
-          v23,
+          0,
+          v11,
+          v21,
           a5);
         return a2;
       }
       goto LABEL_39;
     }
-    v13 = *v5;
-    v14 = *(_QWORD *)(a3 + 32) < *v5;
+    v12 = *v5;
+    v13 = *(_QWORD *)(a3 + 32) < *v5;
     if ( *(_QWORD *)(a3 + 32) > *v5 )
     {
-      v15 = a3;
+      v14 = a3;
       if ( *(_BYTE *)(a3 + 25) )
       {
-        v15 = *(_QWORD *)(a3 + 16);
+        v14 = *(_QWORD *)(a3 + 16);
       }
       else if ( *(_BYTE *)(*(_QWORD *)a3 + 25LL) )
       {
-        v16 = *(_QWORD *)(a3 + 8);
-        if ( !*(_BYTE *)(v16 + 25) )
+        v15 = *(_QWORD *)(a3 + 8);
+        if ( !*(_BYTE *)(v15 + 25) )
         {
-          v17 = a3;
+          v16 = a3;
           do
           {
-            if ( v17 != *(_QWORD *)v16 )
+            if ( v16 != *(_QWORD *)v15 )
             {
               break;
             }
-            v15 = v16;
-            v16 = *(_QWORD *)(v16 + 8);
-            v17 = v15;
+            v14 = v15;
+            v15 = *(_QWORD *)(v15 + 8);
+            v16 = v14;
           }
-          while ( !*(_BYTE *)(v16 + 25) );
+          while ( !*(_BYTE *)(v15 + 25) );
         }
-        if ( !*(_BYTE *)(v15 + 25) )
+        if ( !*(_BYTE *)(v14 + 25) )
         {
-          v15 = v16;
+          v14 = v15;
         }
       }
       else
       {
-        v15 = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,bool>>>::_Max(*(_QWORD *)a3);
+        v14 = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,bool>>>::_Max(*(_QWORD *)a3);
       }
-      if ( *(_QWORD *)(v15 + 32) < v13 )
+      if ( *(_QWORD *)(v14 + 32) < v12 )
       {
-        if ( *(_BYTE *)(*(_QWORD *)(v15 + 16) + 25LL) )
+        if ( *(_BYTE *)(*(_QWORD *)(v14 + 16) + 25LL) )
         {
           std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_at<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
             v7,
             a2,
-            0LL,
-            (_QWORD *)v15,
-            v23,
+            0,
+            (_QWORD *)v14,
+            v21,
             a5);
         }
         else
         {
-          v18 = (_QWORD *)a3;
-          LOBYTE(a3) = 1;
           std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_at<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
             v7,
             a2,
-            a3,
-            v18,
-            v23,
+            1,
+            (_QWORD *)a3,
+            v21,
             a5);
         }
         return a2;
       }
-      v14 = *(_QWORD *)(a3 + 32) < v13;
+      v13 = *(_QWORD *)(a3 + 32) < v12;
     }
-    if ( !v14 )
+    if ( !v13 )
     {
       goto LABEL_39;
     }
-    v19 = (_QWORD *)a3;
+    v17 = (_QWORD *)a3;
     if ( *(_BYTE *)(a3 + 25) )
     {
       goto LABEL_34;
     }
-    v20 = *(_QWORD *)(a3 + 16);
-    if ( *(_BYTE *)(v20 + 25) )
+    v18 = *(_QWORD *)(a3 + 16);
+    if ( *(_BYTE *)(v18 + 25) )
     {
-      v19 = *(_QWORD **)(a3 + 8);
-      if ( !*((_BYTE *)v19 + 25) )
+      v17 = *(_QWORD **)(a3 + 8);
+      if ( !*((_BYTE *)v17 + 25) )
       {
-        v21 = a3;
+        v19 = a3;
         do
         {
-          v22 = v19;
-          if ( v21 != v19[2] )
+          v20 = v17;
+          if ( v19 != v17[2] )
           {
             break;
           }
-          v19 = (_QWORD *)v19[1];
-          v21 = (__int64)v22;
+          v17 = (_QWORD *)v17[1];
+          v19 = (__int64)v20;
         }
-        while ( !*((_BYTE *)v19 + 25) );
+        while ( !*((_BYTE *)v17 + 25) );
       }
     }
     else
     {
-      v19 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min((_QWORD *)v20);
+      v17 = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min((_QWORD *)v18);
     }
-    if ( v19 != v8 )
+    if ( v17 != v8 )
     {
 LABEL_34:
-      if ( v13 >= v19[4] )
+      if ( v12 >= v17[4] )
       {
 LABEL_39:
         *a2 = *(_QWORD *)std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_nohint<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
                            v7,
-                           (__int64)v24,
+                           (__int64)v22,
                            a3,
                            v5,
                            a5);
@@ -191,20 +185,19 @@ LABEL_39:
       std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_at<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
         v7,
         a2,
-        0LL,
+        0,
         (_QWORD *)a3,
-        v23,
+        v21,
         a5);
     }
     else
     {
-      LOBYTE(a3) = 1;
       std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_at<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
         v7,
         a2,
-        a3,
-        v19,
-        v23,
+        1,
+        v17,
+        v21,
         a5);
     }
     return a2;
@@ -213,13 +206,12 @@ LABEL_39:
   {
     try
     {
-      LOBYTE(a3) = 1;
       std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_at<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
         a1,
         a2,
-        a3,
+        1,
         v8,
-        v23,
+        v21,
         a5);
       result = a2;
     }

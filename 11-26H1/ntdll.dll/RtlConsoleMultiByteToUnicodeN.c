@@ -15,7 +15,7 @@ NTSTATUS RtlConsoleMultiByteToUnicodeN(
         ULONG BytesInMultiByteString,
         PULONG pdwSpecialChar)
 {
-  char IsUtf8Process; // al
+  bool IsUtf8Process; // al
   ULONG *v7; // r8
   const CHAR *v8; // r9
   WCHAR *v9; // r10
@@ -36,7 +36,7 @@ NTSTATUS RtlConsoleMultiByteToUnicodeN(
   signed __int32 v25[8]; // [rsp+0h] [rbp-68h] BYREF
 
   *pdwSpecialChar = 0;
-  IsUtf8Process = RtlpIsUtf8Process((_BYTE)UnicodeString);
+  IsUtf8Process = RtlpIsUtf8Process();
   v11 = BytesInMultiByteString;
   if ( IsUtf8Process )
   {

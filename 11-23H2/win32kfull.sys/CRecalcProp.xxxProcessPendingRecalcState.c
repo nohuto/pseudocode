@@ -30,12 +30,10 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcState(
   CMonitorTopology *v11; // r15
   char v12; // dl
   char IsWindowEligibleForRecalc; // r13
-  __int64 v14; // rdx
-  __int64 v15; // r8
-  CRecalcState *v16; // rcx
-  __int64 v17; // r9
-  char v18; // dl
-  const char *v19; // rax
+  CRecalcState *v14; // rcx
+  __int64 v15; // r9
+  char v16; // dl
+  const char *v17; // rax
 
   v8 = 1;
   if ( *((_DWORD *)this + 6) != 1 )
@@ -84,10 +82,10 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcState(
     }
     if ( v8 || *(int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v19 = "moved unexpectedly";
+      v17 = "moved unexpectedly";
       if ( !IsWindowEligibleForRecalc )
       {
-        v19 = "no longer eligible";
+        v17 = "no longer eligible";
       }
       WPP_RECORDER_AND_TRACE_SF_qs(
         WPP_GLOBAL_Control->Logger,
@@ -99,15 +97,15 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcState(
         0x4Du,
         (GUID *)&WPP_be08460427f83b68b58b8518e40b91a4_Traceguids,
         *(_QWORD *)a2,
-        v19);
+        v17);
     }
     *((_DWORD *)a4 + 1) = 2;
   }
-  else if ( IsNonImmersiveBand((__int64)a2, v14, v15, 0LL) )
+  else if ( IsNonImmersiveBand((__int64)a2) )
   {
     if ( a3 )
     {
-      if ( *((_BYTE *)a3 + 61) == (_BYTE)v17 )
+      if ( *((_BYTE *)a3 + 61) == (_BYTE)v15 )
       {
         CRecalcState::xxxRestore(a3, a2, a4);
       }
@@ -115,31 +113,31 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcState(
       {
         CRecalcState::xxxFullscreenRestore(a3, a2, *(const struct CMonitorTopology **)(v9 + 16), a4);
       }
-      v17 = 0LL;
+      v15 = 0LL;
     }
     if ( *((_DWORD *)a4 + 1) != 5 )
     {
-      if ( *(_QWORD *)(v9 + 72) == v17 )
+      if ( *(_QWORD *)(v9 + 72) == v15 )
       {
         *((_DWORD *)a4 + 1) = 2;
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 0x40) == 0
-          || (v18 = 1, WPP_GLOBAL_Control->Level < 5u) )
+          || (v16 = 1, WPP_GLOBAL_Control->Level < 5u) )
         {
-          v18 = v17;
+          v16 = v15;
         }
         if ( *(int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-          || WPP_GLOBAL_Control->AutoLogVerboseEnabled == (_WORD)v17 )
+          || WPP_GLOBAL_Control->AutoLogVerboseEnabled == (_WORD)v15 )
         {
-          v8 = v17;
+          v8 = v15;
         }
-        if ( v18 || v8 )
+        if ( v16 || v8 )
         {
           WPP_RECORDER_AND_TRACE_SF_q(
             WPP_GLOBAL_Control->Logger,
-            v18,
+            v16,
             v8,
-            v17,
+            v15,
             5u,
             7u,
             0x4Eu,
@@ -159,7 +157,7 @@ void __fastcall CRecalcProp::xxxProcessPendingRecalcState(
   }
   else
   {
-    CRecalcState::xxxImmersiveZBandDpiChange(v16, a2);
+    CRecalcState::xxxImmersiveZBandDpiChange(v14, a2);
     *((_DWORD *)a4 + 1) = 6;
   }
   CRecalcProp::SetStateAfterProcessing(this, v11);

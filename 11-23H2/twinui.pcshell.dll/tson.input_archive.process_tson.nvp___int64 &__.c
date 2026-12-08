@@ -22,7 +22,7 @@ char __fastcall tson::input_archive::process<tson::nvp<__int64 &>>(__int64 a1, _
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v5) = 19;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v5, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v5);
     return tson::read_buffer::consume_n(*(tson::read_buffer **)a1, v4, 8uLL);
   }
   else

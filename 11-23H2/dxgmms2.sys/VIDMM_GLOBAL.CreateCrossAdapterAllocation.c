@@ -45,15 +45,7 @@ __int64 __fastcall VIDMM_GLOBAL::CreateCrossAdapterAllocation(
       *a2 = 0LL;
       _InterlockedIncrement(&dword_1C00768EC);
       WdLogSingleEntry1(6LL, 2151LL);
-      DxgkLogInternalTriageEvent(
-        v15,
-        262145LL,
-        v16,
-        (__int64)L"Couldn't allocate VIDMM_CROSSADAPTER_ALLOC.",
-        2151LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v15, 262145LL, v16);
       v5 = -1073741801;
       if ( v6 )
       {
@@ -69,15 +61,7 @@ __int64 __fastcall VIDMM_GLOBAL::CreateCrossAdapterAllocation(
   else
   {
     WdLogSingleEntry2(1LL, (__int64)a3, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v9,
-      0x40000LL,
-      v10,
-      (__int64)L"Failed to secure ExistingMemory pointer:0x%I64x , returning 0x%I64x",
-      (__int64)a3,
-      -1073741811LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v9, 0x40000LL, v10);
     return 3221225485LL;
   }
 }

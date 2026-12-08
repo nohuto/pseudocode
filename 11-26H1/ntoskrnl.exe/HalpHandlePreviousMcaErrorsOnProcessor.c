@@ -18,10 +18,9 @@ void __fastcall HalpHandlePreviousMcaErrorsOnProcessor(__int64 a1, GUID *a2, __i
   char v5; // r14
   GUID *v6; // rdi
   GUID *Pool2; // rax
-  __int64 v8; // r8
-  int v9; // [rsp+68h] [rbp+20h] BYREF
+  int v8; // [rsp+68h] [rbp+20h] BYREF
 
-  v9 = 0;
+  v8 = 0;
   v5 = a1;
   if ( (int)HalpMcaReadErrorPresence(a1, a3) >= 0 )
   {
@@ -39,15 +38,15 @@ void __fastcall HalpHandlePreviousMcaErrorsOnProcessor(__int64 a1, GUID *a2, __i
       }
       HalpMceInitializeErrorPacketContents(Pool2);
     }
-    while ( (int)HalpMcaReadError(17, &v6[5], &v9, 0LL, a3) >= 0 )
+    while ( (int)HalpMcaReadError(17, &v6[5], &v8, 0LL, a3) >= 0 )
     {
       if ( v5 )
       {
-        *(_DWORD *)&v6[1].Data2 = v9;
+        *(_DWORD *)&v6[1].Data2 = v8;
         *(_DWORD *)&v6->Data4[4] = 1;
         HalpMcaReportError((PWHEA_ERROR_PACKET)v6, (__int64)&v6[5], a3);
       }
-      HalpMcaClearError((__int64)&v6[5], a3, v8);
+      HalpMcaClearError((__int64)&v6[5], a3);
     }
     if ( !a2 )
     {

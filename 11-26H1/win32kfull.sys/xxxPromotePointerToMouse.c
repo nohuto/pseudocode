@@ -15,16 +15,14 @@ __int64 __fastcall xxxPromotePointerToMouse(unsigned __int16 a1, unsigned int a2
 {
   struct tagTHREADINFO *v4; // rax
   __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  struct _LIST_ENTRY *v8; // rcx
+  struct _LIST_ENTRY *v6; // rcx
   struct tagTHREADPOINTERDATA *ThreadPointerData; // rax
-  __int64 v10; // rcx
-  __int64 v11; // rbx
+  __int64 v8; // rcx
+  __int64 v9; // rbx
   __int64 UserSessionState; // rax
 
   v4 = PtiCurrent();
-  v8 = (struct _LIST_ENTRY *)((char *)v4 + 1208);
+  v6 = (struct _LIST_ENTRY *)((char *)v4 + 1208);
   ThreadPointerData = (struct tagTHREADPOINTERDATA *)*((_QWORD *)v4 + 154);
   if ( ThreadPointerData )
   {
@@ -35,14 +33,14 @@ __int64 __fastcall xxxPromotePointerToMouse(unsigned __int16 a1, unsigned int a2
   }
   else
   {
-    ThreadPointerData = FindThreadPointerData(v8, a1, v6, v7);
+    ThreadPointerData = FindThreadPointerData(v6, a1);
   }
   if ( ThreadPointerData
-    && (v10 = *((unsigned int *)ThreadPointerData + 12), (v10 & 8) == 0)
-    && (v11 = *((_QWORD *)ThreadPointerData + 3)) != 0 )
+    && (v8 = *((unsigned int *)ThreadPointerData + 12), (v8 & 8) == 0)
+    && (v9 = *((_QWORD *)ThreadPointerData + 3)) != 0 )
   {
-    UserSessionState = W32GetUserSessionState(v10, v5, v6, v7);
-    return CTouchProcessor::PromotePointerDataToMouse(*(_QWORD *)(UserSessionState + 3248), v11, a2);
+    UserSessionState = W32GetUserSessionState(v8, v5);
+    return CTouchProcessor::PromotePointerDataToMouse(*(_QWORD *)(UserSessionState + 3248), v9, a2);
   }
   else
   {

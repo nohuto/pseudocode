@@ -75,7 +75,7 @@ __int64 __fastcall MiCreateFileOnlyImageFixupExtents(_DWORD *a1, __int64 a2)
   *PoolMm = v5;
   PoolMm[1] = (__int64)(PoolMm + 2);
   v34 = *(_QWORD *)(v3 + 64);
-  MaximumRelocationVpn = (unsigned int)MiGetMaximumRelocationVpn(a2, 1, v34);
+  MaximumRelocationVpn = (unsigned int)MiGetMaximumRelocationVpn(a2, 1);
   for ( i = a1 + 32; i; i = (_DWORD *)*((_QWORD *)i + 2) )
   {
     v11 = (unsigned int)i[11];

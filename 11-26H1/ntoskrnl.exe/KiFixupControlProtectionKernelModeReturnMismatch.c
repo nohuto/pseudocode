@@ -16,14 +16,12 @@ __int64 __fastcall KiFixupControlProtectionKernelModeReturnMismatch(
         char a5)
 {
   __int64 v8; // r14
-  bool v10; // al
-  __int64 v11; // rcx
-  unsigned int v12; // r15d
+  unsigned int v10; // r15d
   struct _KPRCB *CurrentPrcb; // rcx
   signed __int32 *SchedulerAssist; // r8
-  signed __int32 v20; // eax
-  signed __int32 v21; // ett
-  bool v23; // [rsp+50h] [rbp+8h]
+  signed __int32 v18; // eax
+  signed __int32 v19; // ett
+  bool v21; // [rsp+50h] [rbp+8h]
 
   _RBX = a4;
   _R13 = a3;
@@ -33,16 +31,14 @@ __int64 __fastcall KiFixupControlProtectionKernelModeReturnMismatch(
   {
     return 2147483653LL;
   }
-  v10 = KeDisableInterrupts();
-  LOBYTE(v11) = -a5;
-  v23 = v10;
-  v12 = 0;
+  v21 = KeDisableInterrupts();
+  v10 = 0;
   do
   {
-    KiDecrementKernelShadowStack(v11);
-    ++v12;
+    KiDecrementKernelShadowStack();
+    ++v10;
   }
-  while ( v12 < (unsigned __int64)(a5 != 0 ? 2 : 0) + 1 );
+  while ( v10 < (unsigned __int64)(a5 != 0 ? 2 : 0) + 1 );
   while ( (unsigned __int64)_RDI < a2 + 24 )
   {
     _RAX = *_RDI;
@@ -70,21 +66,21 @@ __int64 __fastcall KiFixupControlProtectionKernelModeReturnMismatch(
     __asm { wrssq   qword ptr [rbx], r13 }
   }
   __asm { wrssq   qword ptr [rsi], rbx }
-  if ( v23 )
+  if ( v21 )
   {
     CurrentPrcb = KeGetCurrentPrcb();
     SchedulerAssist = (signed __int32 *)CurrentPrcb->SchedulerAssist;
     if ( SchedulerAssist )
     {
       _m_prefetchw(SchedulerAssist);
-      v20 = *SchedulerAssist;
+      v18 = *SchedulerAssist;
       do
       {
-        v21 = v20;
-        v20 = _InterlockedCompareExchange(SchedulerAssist, v20 & 0xFFDFFFFF, v20);
+        v19 = v18;
+        v18 = _InterlockedCompareExchange(SchedulerAssist, v18 & 0xFFDFFFFF, v18);
       }
-      while ( v21 != v20 );
-      if ( (v20 & 0x200000) != 0 )
+      while ( v19 != v18 );
+      if ( (v18 & 0x200000) != 0 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

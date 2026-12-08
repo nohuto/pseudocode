@@ -10,19 +10,9 @@ __int64 __fastcall tip2::details::merged_data<SwitcherTip::_tip_VirtualDesktopSw
         __int64 a1)
 {
   __int64 result; // rax
-  __int128 v3; // [rsp+20h] [rbp-60h]
-  __int128 v4; // [rsp+30h] [rbp-50h]
-  _OWORD v5[3]; // [rsp+50h] [rbp-30h] BYREF
 
   *(_QWORD *)a1 = &Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::IBaseExperienceManager *,Windows::Internal::Shell::Experience::IVisibilityChangedEventArgs *>::`vftable';
-  *((_QWORD *)&v4 + 1) = 0LL;
-  *(_QWORD *)&v3 = 0xC10001DCA5A9LL;
-  *((_QWORD *)&v3 + 1) = "VirtualDesktopSwitcherShowReliabiltyTest";
-  LOWORD(v4) = 1;
-  v5[0] = v3;
-  v5[1] = v4;
-  v5[2] = 0uLL;
-  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, (__int64)v5);
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1);
   *(_WORD *)(a1 + 264) = 0;
   *(_QWORD *)a1 = &tip2::details::merged_data<SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest,SwitcherTip::_tip_VirtualDesktopSwitcherShowReliabiltyTest>::`vftable';
   *(_QWORD *)(a1 + 256) = a1 + 16;

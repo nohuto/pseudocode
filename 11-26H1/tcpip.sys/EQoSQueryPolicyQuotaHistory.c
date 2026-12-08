@@ -17,7 +17,6 @@ __int64 __fastcall EQoSQueryPolicyQuotaHistory(_QWORD *a1, __int64 a2, _QWORD *a
   _QWORD *v12; // rax
   __int64 v13; // r8
   unsigned int v14; // ebx
-  __int64 v15; // rdx
   KIRQL NewIrql; // [rsp+50h] [rbp+8h] BYREF
 
   NewIrql = 0;
@@ -47,7 +46,7 @@ __int64 __fastcall EQoSQueryPolicyQuotaHistory(_QWORD *a1, __int64 a2, _QWORD *a
     else
     {
       v14 = EQoSQueryQoSFlowQuotaHistory(v10, a3, a4, a5);
-      EQoSDereferenceQoSFlow(v10, v15);
+      EQoSDereferenceQoSFlow(v10);
     }
   }
   KeLowerIrql(NewIrql);

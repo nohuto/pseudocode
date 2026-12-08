@@ -9,19 +9,16 @@
  */
 
 // Hidden C++ exception states: #wind=1
-_QWORD *__fastcall std::_Func_impl_no_alloc<_lambda_052e919cc0e5399df76dff3972c0cac1_,unsigned char,>::_Copy(
-        __int64 a1)
+_QWORD *std::_Func_impl_no_alloc<_lambda_052e919cc0e5399df76dff3972c0cac1_,unsigned char,>::_Copy()
 {
-  _QWORD *v2; // rdi
-  void *v4; // [rsp+30h] [rbp+8h] BYREF
+  _QWORD *v0; // rdi
+  void *v2; // [rsp+30h] [rbp+8h] BYREF
 
-  v2 = operator new(72LL);
-  v4 = v2;
-  *v2 = &std::_Func_impl_no_alloc<_lambda_052e919cc0e5399df76dff3972c0cac1_,unsigned char,>::`vftable';
-  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(
-    (__int64)(v2 + 1),
-    a1 + 8);
-  v4 = 0LL;
-  `std::_Global_new<std::_Func_impl_no_alloc<_lambda_052e919cc0e5399df76dff3972c0cac1_,unsigned char,>,_lambda_052e919cc0e5399df76dff3972c0cac1_ const &>'::`2'::_Guard_type::~_Guard_type(&v4);
-  return v2;
+  v0 = operator new(72LL);
+  v2 = v0;
+  *v0 = &std::_Func_impl_no_alloc<_lambda_052e919cc0e5399df76dff3972c0cac1_,unsigned char,>::`vftable';
+  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>((__int64)(v0 + 1));
+  v2 = 0LL;
+  `std::_Global_new<std::_Func_impl_no_alloc<_lambda_052e919cc0e5399df76dff3972c0cac1_,unsigned char,>,_lambda_052e919cc0e5399df76dff3972c0cac1_ const &>'::`2'::_Guard_type::~_Guard_type(&v2);
+  return v0;
 }

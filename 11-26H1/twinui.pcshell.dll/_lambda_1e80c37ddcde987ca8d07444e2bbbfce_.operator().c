@@ -12,23 +12,21 @@
 // Hidden C++ exception states: #wind=2
 void __fastcall lambda_1e80c37ddcde987ca8d07444e2bbbfce_::operator()(__int64 a1, IUnknownVtbl *a2)
 {
-  __int64 v3; // rdx
-  __int64 v4; // r8
   IUnknownVtbl *lpVtbl; // rbx
   ULONG (__cdecl **p_AddRef)(IUnknown *); // rsi
-  char v7; // [rsp+20h] [rbp-28h] BYREF
-  struct IUnknown v8; // [rsp+58h] [rbp+10h] BYREF
+  char v5; // [rsp+20h] [rbp-28h] BYREF
+  struct IUnknown v6; // [rsp+58h] [rbp+10h] BYREF
 
-  v8.lpVtbl = a2;
-  winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)a1, &v8);
-  lpVtbl = v8.lpVtbl;
-  if ( v8.lpVtbl )
+  v6.lpVtbl = a2;
+  winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)a1, &v6);
+  lpVtbl = v6.lpVtbl;
+  if ( v6.lpVtbl )
   {
-    AcquireSRWLockExclusive((PSRWLOCK)&v8.lpVtbl[7].AddRef);
+    AcquireSRWLockExclusive((PSRWLOCK)&v6.lpVtbl[7].AddRef);
     p_AddRef = &lpVtbl[2].AddRef;
     if ( lpVtbl[2].AddRef )
     {
-      if ( p_AddRef != (ULONG (__cdecl **)(IUnknown *))&v7 )
+      if ( p_AddRef != (ULONG (__cdecl **)(IUnknown *))&v5 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)&lpVtbl[2].AddRef);
         *p_AddRef = 0LL;
@@ -42,9 +40,6 @@ void __fastcall lambda_1e80c37ddcde987ca8d07444e2bbbfce_::operator()(__int64 a1,
   }
   if ( lpVtbl )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v8,
-      v3,
-      v4);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v6);
   }
 }

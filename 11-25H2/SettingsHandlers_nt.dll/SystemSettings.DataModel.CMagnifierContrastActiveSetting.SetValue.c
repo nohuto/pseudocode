@@ -38,7 +38,7 @@ __int64 __fastcall SystemSettings::DataModel::CMagnifierContrastActiveSetting::S
       v11 = 0LL;
       if ( a2 )
       {
-        MagnifierContrastTheme = SystemSettings::DataModel::GetMagnifierContrastTheme(&v11, 0LL);
+        MagnifierContrastTheme = SystemSettings::DataModel::GetMagnifierContrastTheme(&v11);
         if ( MagnifierContrastTheme < 0 )
         {
           wil::details::in1diag3::Throw_Hr(

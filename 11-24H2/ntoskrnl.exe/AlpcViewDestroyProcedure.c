@@ -77,7 +77,7 @@ __int64 __fastcall AlpcViewDestroyProcedure(__int64 a1)
     AlpcpUnlockBlob(v3);
     v7 = (_QWORD *)(a1 - 48);
     v8 = (unsigned __int64 *)(*(_QWORD *)(a1 + 24) + 328LL);
-    v9 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)v8, 0LL);
     v10 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
     {
@@ -135,7 +135,7 @@ __int64 __fastcall AlpcViewDestroyProcedure(__int64 a1)
     }
     AlpcpDereferenceBlobEx(*(_QWORD *)(a1 + 16));
     p_DirectoryTableBase = &(*v13)[3].DirectoryTableBase;
-    v17 = KeAbPreAcquire((__int64)p_DirectoryTableBase, 0LL, 0LL);
+    v17 = KeAbPreAcquire((__int64)p_DirectoryTableBase, 0LL);
     v18 = v17;
     if ( _interlockedbittestandset64((volatile signed __int32 *)p_DirectoryTableBase, 0LL) )
     {

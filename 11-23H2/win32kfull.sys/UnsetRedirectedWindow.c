@@ -22,7 +22,6 @@ __int64 __fastcall UnsetRedirectedWindow(struct tagWND *a1, int a2)
 {
   unsigned int v3; // esi
   __int64 Prop; // rbp
-  __int64 v6; // rdx
   __int64 RedirectionBitmap; // rbx
 
   v3 = 1;
@@ -36,7 +35,7 @@ __int64 __fastcall UnsetRedirectedWindow(struct tagWND *a1, int a2)
   {
     SetOrClrWF(0, a1, 0xB20u, 1);
     DeleteOldRedirectionBitmap((__int64)a1);
-    RedirectionBitmap = GetRedirectionBitmap((__int64)a1, v6);
+    RedirectionBitmap = GetRedirectionBitmap((__int64)a1);
     UnredirectDCEs(a1);
     if ( RedirectionBitmap )
     {

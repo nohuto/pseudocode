@@ -85,9 +85,7 @@ char __fastcall CCrossProcessBaseEndpoint<StaticControlData_V1,VolatileControlDa
     {
       AudCPTraceLoggingErrorHelper(
         "CCrossProcessBaseEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::GetN"
-        "extTimestampMessage",
-        1481LL,
-        2147500037LL);
+        "extTimestampMessage");
     }
   }
   return v2;

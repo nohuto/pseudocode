@@ -14,9 +14,7 @@
 void ndisDoesSystemSupportSriov(void)
 {
   const wchar_t *v0; // rax
-  __int128 v1; // [rsp+30h] [rbp-28h] BYREF
 
-  v1 = 0LL;
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
     WPP_RECORDER_SF_(
@@ -28,8 +26,8 @@ void ndisDoesSystemSupportSriov(void)
   }
   if ( HviIsAnyHypervisorPresent() && HviIsHypervisorMicrosoftCompatible() )
   {
-    HviGetHardwareFeatures((__int64)&v1);
-    ndisSystemSupportsSriov = (v1 & 0x30) == 48;
+    HviGetHardwareFeatures();
+    ndisSystemSupportsSriov = 0;
   }
   if ( ndisSriovSupportTestOverride )
   {

@@ -16,7 +16,7 @@ __int64 __fastcall std::_Func_impl_no_alloc__lambda_c90e8a76b02d1fc01a85dd002f96
 
   *(_QWORD *)a2 = off_1801875F0;
   *(_DWORD *)(a2 + 8) = *(_DWORD *)(a1 + 8);
-  std::shared_ptr<std::wstring>::shared_ptr<std::wstring>((_QWORD *)(a2 + 16), (_QWORD *)(a1 + 16), a1);
+  std::shared_ptr<std::wstring>::shared_ptr<std::wstring>((_QWORD *)(a2 + 16), (_QWORD *)(a1 + 16));
   result = v3;
   *(_QWORD *)(v3 + 32) = *(_QWORD *)(v2 + 32);
   return result;

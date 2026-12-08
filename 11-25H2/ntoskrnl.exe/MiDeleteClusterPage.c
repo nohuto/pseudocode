@@ -154,7 +154,7 @@ LABEL_16:
     *(_QWORD *)(v15 + 16) = CLFS_LSN_NULL_EXT;
     if ( (unsigned __int8)BYTE2(*(_DWORD *)(v15 + 32)) >> 6 != v17 )
     {
-      MiChangePageAttribute(v15, v17, 1LL);
+      MiChangePageAttribute(v15, v17);
     }
     if ( (*(_BYTE *)(v15 + 35) & 0x10) != 0 )
     {

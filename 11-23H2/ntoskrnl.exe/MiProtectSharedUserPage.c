@@ -74,7 +74,7 @@ LABEL_9:
   *(_QWORD *)v3 = ValidPte;
   if ( v6 )
   {
-    MiWritePteShadow(v3, ValidPte);
+    MiWritePteShadow(v3);
   }
   MmWriteableSharedUserData = (__int64)(v3 << 25) >> 16;
   v8 = MiMakeProtectionPfnCompatible(1, 48 * v1 - 0x220000000000LL);
@@ -105,7 +105,7 @@ LABEL_18:
   MEMORY[0xFFFFF6FBC0000000] = v10;
   if ( v11 )
   {
-    MiWritePteShadow(0xFFFFF6FBC0000000uLL, v10);
+    MiWritePteShadow(0xFFFFF6FBC0000000uLL);
   }
   MiInsertTbFlushEntry((__int64)v13, 0xFFFFF78000000000uLL, 1LL, 0);
   if ( v9 >= 0 || (BYTE1(v9) & 1) != (_BYTE)word_140C66DBC )

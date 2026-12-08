@@ -63,7 +63,7 @@ __int64 __fastcall AlpcpCreateSection(char *Object, unsigned __int8 a2, char a3,
   {
     v17 = *(_QWORD *)(v11 + 8);
     *(_DWORD *)(v11 + 48) = *(_DWORD *)(v11 + 48) ^ (*(_DWORD *)(v11 + 48) ^ (2 * v6)) & 2 | 1;
-    v12 = MmCreateSection((_QWORD *)v11, 983071LL, 0LL, &v17, 4u, 0x8000000, 0LL, 0LL);
+    v12 = MmCreateSection((_QWORD *)v11, 983071LL, 0LL, &v17, 4, 0x8000000, 0LL, 0LL);
   }
   if ( v12 < 0 )
   {

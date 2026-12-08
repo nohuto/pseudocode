@@ -12,36 +12,27 @@
 char __fastcall IopLiveDumpTraceMmDuplicateMemoryFailure(__int64 a1, int a2)
 {
   char result; // al
-  __int64 v3; // rcx
-  bool v4; // zf
-  __int64 *v5; // rcx
-  BOOL v6; // [rsp+20h] [rbp-38h] BYREF
-  int *v7; // [rsp+28h] [rbp-30h] BYREF
-  int v8; // [rsp+30h] [rbp-28h]
-  int v9; // [rsp+34h] [rbp-24h]
-  BOOL *v10; // [rsp+38h] [rbp-20h]
-  int v11; // [rsp+40h] [rbp-18h]
-  int v12; // [rsp+44h] [rbp-14h]
-  int v13; // [rsp+68h] [rbp+10h] BYREF
+  BOOL v3; // [rsp+20h] [rbp-38h] BYREF
+  int *v4; // [rsp+28h] [rbp-30h]
+  int v5; // [rsp+30h] [rbp-28h]
+  int v6; // [rsp+34h] [rbp-24h]
+  BOOL *v7; // [rsp+38h] [rbp-20h]
+  int v8; // [rsp+40h] [rbp-18h]
+  int v9; // [rsp+44h] [rbp-14h]
+  int v10; // [rsp+68h] [rbp+10h] BYREF
 
-  v13 = a2;
-  v6 = a2 == 258;
+  v10 = a2;
+  v3 = a2 == 258;
   result = IopLiveDumpIsTracingEnabled();
   if ( result )
   {
+    v6 = 0;
     v9 = 0;
-    v12 = 0;
-    v7 = &v13;
+    v4 = &v10;
+    v5 = 4;
+    v7 = &v3;
     v8 = 4;
-    v10 = &v6;
-    v4 = (*(_DWORD *)(v3 + 80) & 1) == 0;
-    v11 = 4;
-    v5 = LIVEDUMP_EVENT_SIZING_WORKFLOW_MM_DUPLICATE_MEMORY_FAILURE;
-    if ( v4 )
-    {
-      v5 = LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_MM_DUPLICATE_MEMORY_FAILURE;
-    }
-    return IopLiveDumpTrace((__int64)v5, 2LL, (__int64)&v7);
+    return IopLiveDumpTrace();
   }
   return result;
 }

@@ -104,7 +104,7 @@ __int64 __fastcall InetAcquireWildcardPortUnderLock(
   ULONG HintIndex; // [rsp+78h] [rbp-88h] BYREF
   int v80; // [rsp+7Ch] [rbp-84h] BYREF
   char v81; // [rsp+80h] [rbp-80h]
-  unsigned __int16 v82; // [rsp+84h] [rbp-7Ch] BYREF
+  unsigned __int16 v82; // [rsp+84h] [rbp-7Ch]
   _WORD v83[2]; // [rsp+88h] [rbp-78h] BYREF
   unsigned __int16 v84; // [rsp+8Ch] [rbp-74h] BYREF
   int v85; // [rsp+90h] [rbp-70h] BYREF
@@ -486,7 +486,7 @@ LABEL_47:
         do
         {
           v82 = 0;
-          PortEndpointLocalAddress = QueryPortEndpointLocalAddress(v10, *v43, (__int64)&v82);
+          PortEndpointLocalAddress = QueryPortEndpointLocalAddress(v10, *v43);
           if ( PortEndpointLocalAddress != -1
             && a6 >= v82
             && (a6 > v82

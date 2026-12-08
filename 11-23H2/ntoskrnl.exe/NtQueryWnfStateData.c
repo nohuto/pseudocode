@@ -78,7 +78,7 @@ NTSTATUS NtQueryWnfStateData(
   v29 = 0;
   v40 = 0LL;
   p_Data1 = &TypeId->TypeId.Data1;
-  StateData = ExpCaptureWnfStateName((__int64 *)StateName, &v34, PreviousMode, TypeId);
+  StateData = ExpCaptureWnfStateName((__int64 *)StateName, &v34, PreviousMode);
   if ( StateData >= 0 )
   {
     if ( PreviousMode )

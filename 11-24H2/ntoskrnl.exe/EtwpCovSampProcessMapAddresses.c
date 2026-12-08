@@ -49,7 +49,7 @@ __int64 __fastcall EtwpCovSampProcessMapAddresses(
   *a7 = 0;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v13 = KeAbPreAcquire(a1 + 8, 0LL, 0LL);
+  v13 = KeAbPreAcquire(a1 + 8, 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
   {

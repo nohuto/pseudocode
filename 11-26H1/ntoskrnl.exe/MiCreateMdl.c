@@ -72,7 +72,7 @@ LABEL_14:
   }
   else
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, a3, 2021158221LL, CurrentProcessorColor | 0x80000000);
     v18 = PoolMm;
     if ( PoolMm )

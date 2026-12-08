@@ -37,62 +37,60 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::GetF
   unsigned int v5; // edi
   __int64 *v6; // r15
   void *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // rbx
+  __int64 v8; // rbx
   int SlideshowFolderAndAddToCollection; // esi
-  struct SystemSettings::Personalization::INDEX_PIDL_PAIR **v12; // r12
-  const wchar_t *v13; // rcx
+  struct SystemSettings::Personalization::INDEX_PIDL_PAIR **v10; // r12
+  const wchar_t *v11; // rcx
   HRESULT Slideshow; // eax
-  unsigned __int32 v15; // ebx
-  __int64 v16; // rdx
-  struct IShellItemArray *v18; // rbx
+  unsigned __int32 v13; // ebx
+  __int64 v14; // rdx
+  struct IShellItemArray *v16; // rbx
   HRESULT (__stdcall *GetItemAt)(IShellItemArray *, DWORD, IShellItem **); // rdi
-  int v20; // eax
-  ITEMIDLIST *v21; // rax
-  LPITEMIDLIST v22; // rcx
-  unsigned __int16 **v23; // r8
-  SystemSettings::DataModel *v24; // rcx
-  unsigned __int16 *v25; // rcx
-  IUnknown *v26; // rbx
+  int v18; // eax
+  ITEMIDLIST *v19; // rax
+  LPITEMIDLIST v20; // rcx
+  unsigned __int16 **v21; // r8
+  SystemSettings::DataModel *v22; // rcx
+  unsigned __int16 *v23; // rcx
+  IUnknown *v24; // rbx
   ULONG (__cdecl *AddRef)(IUnknown *); // rdi
-  int v28; // eax
-  ITEMIDLIST *v29; // rax
-  LPITEMIDLIST v30; // rcx
-  unsigned __int16 **v31; // r8
-  SystemSettings::DataModel *v32; // rcx
-  unsigned __int16 *v33; // rcx
-  const unsigned __int16 *v34; // r8
-  const unsigned __int16 *v35; // rdx
+  int v26; // eax
+  ITEMIDLIST *v27; // rax
+  LPITEMIDLIST v28; // rcx
+  unsigned __int16 **v29; // r8
+  SystemSettings::DataModel *v30; // rcx
+  unsigned __int16 *v31; // rcx
+  const unsigned __int16 *v32; // r8
+  const unsigned __int16 *v33; // rdx
   LSTATUS DWORD; // eax
-  int v37; // eax
-  bool v38; // zf
-  unsigned int v39; // ebx
-  unsigned __int64 v40; // rdi
-  __int64 v41; // rax
-  LPITEMIDLIST *v42; // rcx
-  __int64 v43; // rcx
+  int v35; // eax
+  bool v36; // zf
+  unsigned int v37; // ebx
+  unsigned __int64 v38; // rdi
+  __int64 v39; // rax
+  LPITEMIDLIST *v40; // rcx
+  __int64 v41; // rcx
   LPVOID pv; // [rsp+30h] [rbp-59h] BYREF
   LPITEMIDLIST ppidl; // [rsp+38h] [rbp-51h] BYREF
   IUnknown *punk; // [rsp+40h] [rbp-49h] BYREF
-  struct IShellItemArray *v47; // [rsp+48h] [rbp-41h] BYREF
+  struct IShellItemArray *v45; // [rsp+48h] [rbp-41h] BYREF
   LPVOID ppv; // [rsp+50h] [rbp-39h] BYREF
   LPITEMIDLIST pidl; // [rsp+58h] [rbp-31h] BYREF
-  struct SystemSettings::Personalization::INDEX_PIDL_PAIR **v50; // [rsp+60h] [rbp-29h] BYREF
-  unsigned __int64 v51; // [rsp+68h] [rbp-21h]
-  __int64 v52; // [rsp+70h] [rbp-19h]
-  __int64 v53; // [rsp+78h] [rbp-11h]
-  __int64 v54; // [rsp+80h] [rbp-9h]
-  __int64 v55; // [rsp+88h] [rbp-1h]
-  __int64 v56; // [rsp+90h] [rbp+7h]
-  __int64 v57; // [rsp+98h] [rbp+Fh]
+  struct SystemSettings::Personalization::INDEX_PIDL_PAIR **v48; // [rsp+60h] [rbp-29h] BYREF
+  unsigned __int64 v49; // [rsp+68h] [rbp-21h]
+  __int64 v50; // [rsp+70h] [rbp-19h]
+  __int64 v51; // [rsp+78h] [rbp-11h]
+  __int64 v52; // [rsp+80h] [rbp-9h]
+  __int64 v53; // [rsp+88h] [rbp-1h]
+  __int64 v54; // [rsp+90h] [rbp+7h]
+  __int64 v55; // [rsp+98h] [rbp+Fh]
   wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
-  void *v59; // [rsp+F0h] [rbp+67h] BYREF
-  struct SystemSettings::Personalization::ISlideshowSingleton *v60; // [rsp+F8h] [rbp+6Fh]
-  int v61; // [rsp+100h] [rbp+77h] BYREF
-  int v62; // [rsp+108h] [rbp+7Fh] BYREF
+  void *v57; // [rsp+F0h] [rbp+67h] BYREF
+  struct SystemSettings::Personalization::ISlideshowSingleton *v58; // [rsp+F8h] [rbp+6Fh]
+  int v59; // [rsp+100h] [rbp+77h] BYREF
+  int v60; // [rsp+108h] [rbp+7Fh] BYREF
 
-  v60 = a2;
+  v58 = a2;
   v5 = 0;
   *a3 = 0LL;
   v6 = (__int64 *)((char *)this + 528);
@@ -105,20 +103,17 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::GetF
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 66);
     *v6 = 0LL;
     v7 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-    v59 = v7;
-    v10 = 0LL;
+    v57 = v7;
+    v8 = 0LL;
     if ( v7 )
     {
-      v10 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-              (__int64)v7,
-              v8,
-              v9);
-      v59 = 0LL;
+      v8 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v7);
+      v57 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v59);
-    if ( v10 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v57);
+    if ( v8 )
     {
-      *v6 = v10;
+      *v6 = v8;
       SlideshowFolderAndAddToCollection = 0;
     }
     else
@@ -128,11 +123,11 @@ __int64 __fastcall SystemSettings::Personalization::CSlideshowFolderHelper::GetF
     if ( SlideshowFolderAndAddToCollection < 0 )
     {
 LABEL_72:
-      v43 = *a3;
+      v41 = *a3;
       *a3 = 0LL;
-      if ( v43 )
+      if ( v41 )
       {
-        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<HSTRING__ *>,Windows::Foundation::Collections::IIterable<HSTRING__ *>,Windows::Foundation::Collections::IObservableVector<HSTRING__ *>>,Microsoft::WRL::FtmBase>::Release(v43);
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<HSTRING__ *>,Windows::Foundation::Collections::IIterable<HSTRING__ *>,Windows::Foundation::Collections::IObservableVector<HSTRING__ *>>,Microsoft::WRL::FtmBase>::Release(v41);
       }
       *a3 = 0LL;
       return (unsigned int)SlideshowFolderAndAddToCollection;
@@ -140,93 +135,93 @@ LABEL_72:
   }
   if ( !*((_BYTE *)this + 524) )
   {
-    v12 = 0LL;
+    v10 = 0LL;
+    v48 = 0LL;
+    v49 = 0LL;
     v50 = 0LL;
     v51 = 0LL;
-    v52 = 0LL;
-    v53 = 0LL;
-    LOBYTE(v59) = 0;
-    v13 = (const wchar_t *)((char *)this + 696);
+    LOBYTE(v57) = 0;
+    v11 = (const wchar_t *)((char *)this + 696);
     if ( *((_QWORD *)this + 90) >= 8uLL )
     {
-      v13 = *(const wchar_t **)v13;
+      v11 = *(const wchar_t **)v11;
     }
-    if ( wcscmp_0(v13, L"Microsoft\\Windows\\BackgroundSlideshow") )
+    if ( wcscmp_0(v11, L"Microsoft\\Windows\\BackgroundSlideshow") )
     {
       goto LABEL_45;
     }
-    v47 = 0LL;
+    v45 = 0LL;
     ppv = 0LL;
     Slideshow = SystemSettings::Personalization::DesktopWallpaperHelper::Initialize(&ppv);
-    v15 = Slideshow;
+    v13 = Slideshow;
     if ( Slideshow < 0 )
     {
-      v16 = 393LL;
+      v14 = 393LL;
 LABEL_20:
       wil::details::in1diag3::Return_Hr(
         retaddr,
-        v16,
+        v14,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\slideshowcommon.cpp",
         (const char *)(unsigned int)Slideshow);
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v47);
-      return v15;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v45);
+      return v13;
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v47);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v45);
     Slideshow = SystemSettings::Personalization::DesktopWallpaperHelper::GetSlideshow(
                   (SystemSettings::Personalization::DesktopWallpaperHelper *)&ppv,
-                  &v47);
-    v15 = Slideshow;
+                  &v45);
+    v13 = Slideshow;
     if ( Slideshow < 0 )
     {
-      v16 = 394LL;
+      v14 = 394LL;
       goto LABEL_20;
     }
-    Slideshow = ((__int64 (__fastcall *)(struct IShellItemArray *, int *))v47->lpVtbl->GetCount)(v47, &v61);
-    v15 = Slideshow;
+    Slideshow = ((__int64 (__fastcall *)(struct IShellItemArray *, int *))v45->lpVtbl->GetCount)(v45, &v59);
+    v13 = Slideshow;
     if ( Slideshow < 0 )
     {
-      v16 = 397LL;
+      v14 = 397LL;
       goto LABEL_20;
     }
+    v52 = 0LL;
+    v53 = 0LL;
     v54 = 0LL;
     v55 = 0LL;
-    v56 = 0LL;
-    v57 = 0LL;
-    if ( v61 )
+    if ( v59 )
     {
       punk = 0LL;
-      v18 = v47;
-      GetItemAt = v47->lpVtbl->GetItemAt;
+      v16 = v45;
+      GetItemAt = v45->lpVtbl->GetItemAt;
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&punk);
-      v20 = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, IUnknown **))GetItemAt)(v18, 0LL, &punk);
+      v18 = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, IUnknown **))GetItemAt)(v16, 0LL, &punk);
       v5 = 0;
-      if ( v20 >= 0 )
+      if ( v18 >= 0 )
       {
-        if ( ((int (__fastcall *)(IUnknown *, __int64, int *))punk->lpVtbl[2].QueryInterface)(punk, 0x20000000LL, &v62) >= 0
-          && (v62 & 0x20000000) != 0 )
+        if ( ((int (__fastcall *)(IUnknown *, __int64, int *))punk->lpVtbl[2].QueryInterface)(punk, 0x20000000LL, &v60) >= 0
+          && (v60 & 0x20000000) != 0 )
         {
           if ( SHGetIDListFromObject(punk, &ppidl) >= 0 )
           {
-            v21 = (ITEMIDLIST *)operator new(16LL, (const struct std::nothrow_t *)&std::nothrow);
-            pidl = v21;
-            v22 = ppidl;
-            if ( v21 )
+            v19 = (ITEMIDLIST *)operator new(16LL, (const struct std::nothrow_t *)&std::nothrow);
+            pidl = v19;
+            v20 = ppidl;
+            if ( v19 )
             {
-              *(_DWORD *)&v21->mkid.cb = 1;
-              *(_QWORD *)v21[2].mkid.abID = v22;
-              LOBYTE(v59) = 1;
-              SystemSettings::Personalization::CSlideshowFolderHelper::AddFolder(this, ppidl, v60, 1, 0);
+              *(_DWORD *)&v19->mkid.cb = 1;
+              *(_QWORD *)v19[2].mkid.abID = v20;
+              LOBYTE(v57) = 1;
+              SystemSettings::Personalization::CSlideshowFolderHelper::AddFolder(this, ppidl, v58, 1, 0);
               pv = 0LL;
               CoTaskMemFree(0LL);
-              v24 = (SystemSettings::Personalization::CSlideshowFolderHelper *)((char *)this + 632);
+              v22 = (SystemSettings::Personalization::CSlideshowFolderHelper *)((char *)this + 632);
               if ( *((_QWORD *)this + 82) >= 8uLL )
               {
-                v24 = *(SystemSettings::DataModel **)v24;
+                v22 = *(SystemSettings::DataModel **)v22;
               }
-              if ( SystemSettings::DataModel::GetCurrentProcessDefaultSettingsIdentifier(v24, (char **)&pv, v23) >= 0 )
+              if ( SystemSettings::DataModel::GetCurrentProcessDefaultSettingsIdentifier(v22, (char **)&pv, v21) >= 0 )
               {
-                SetLastVisitedFolder(v25, (const unsigned __int16 *)pv, punk);
+                SetLastVisitedFolder(v23, (const unsigned __int16 *)pv, punk);
               }
               CoTaskMemFree(pv);
             }
@@ -239,32 +234,32 @@ LABEL_20:
         else
         {
           pv = 0LL;
-          v26 = punk;
+          v24 = punk;
           AddRef = punk->lpVtbl[1].AddRef;
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&pv);
-          v28 = ((__int64 (__fastcall *)(IUnknown *, LPVOID *))AddRef)(v26, &pv);
+          v26 = ((__int64 (__fastcall *)(IUnknown *, LPVOID *))AddRef)(v24, &pv);
           v5 = 0;
-          if ( v28 >= 0 && SHGetIDListFromObject((IUnknown *)pv, &pidl) >= 0 )
+          if ( v26 >= 0 && SHGetIDListFromObject((IUnknown *)pv, &pidl) >= 0 )
           {
-            v29 = (ITEMIDLIST *)operator new(16LL, (const struct std::nothrow_t *)&std::nothrow);
-            ppidl = v29;
-            v30 = pidl;
-            if ( v29 )
+            v27 = (ITEMIDLIST *)operator new(16LL, (const struct std::nothrow_t *)&std::nothrow);
+            ppidl = v27;
+            v28 = pidl;
+            if ( v27 )
             {
-              *(_DWORD *)&v29->mkid.cb = 1;
-              *(_QWORD *)v29[2].mkid.abID = v30;
-              LOBYTE(v59) = 1;
-              SystemSettings::Personalization::CSlideshowFolderHelper::AddFolder(this, pidl, v60, 1, 1);
+              *(_DWORD *)&v27->mkid.cb = 1;
+              *(_QWORD *)v27[2].mkid.abID = v28;
+              LOBYTE(v57) = 1;
+              SystemSettings::Personalization::CSlideshowFolderHelper::AddFolder(this, pidl, v58, 1, 1);
               ppidl = 0LL;
               CoTaskMemFree(0LL);
-              v32 = (SystemSettings::Personalization::CSlideshowFolderHelper *)((char *)this + 632);
+              v30 = (SystemSettings::Personalization::CSlideshowFolderHelper *)((char *)this + 632);
               if ( *((_QWORD *)this + 82) >= 8uLL )
               {
-                v32 = *(SystemSettings::DataModel **)v32;
+                v30 = *(SystemSettings::DataModel **)v30;
               }
-              if ( SystemSettings::DataModel::GetCurrentProcessDefaultSettingsIdentifier(v32, (char **)&ppidl, v31) >= 0 )
+              if ( SystemSettings::DataModel::GetCurrentProcessDefaultSettingsIdentifier(v30, (char **)&ppidl, v29) >= 0 )
               {
-                SetLastVisitedFolder(v33, &ppidl->mkid.cb, (IUnknown *)pv);
+                SetLastVisitedFolder(v31, &ppidl->mkid.cb, (IUnknown *)pv);
               }
               CoTaskMemFree(ppidl);
             }
@@ -279,56 +274,56 @@ LABEL_20:
       Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&punk);
     }
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v47);
-    if ( !(_BYTE)v59 )
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v45);
+    if ( !(_BYTE)v57 )
     {
 LABEL_45:
-      v34 = (const unsigned __int16 *)((char *)this + 568);
+      v32 = (const unsigned __int16 *)((char *)this + 568);
       if ( *((_QWORD *)this + 74) >= 8uLL )
       {
-        v34 = *(const unsigned __int16 **)v34;
+        v32 = *(const unsigned __int16 **)v32;
       }
-      v35 = (const unsigned __int16 *)((char *)this + 536);
+      v33 = (const unsigned __int16 *)((char *)this + 536);
       if ( *((_QWORD *)this + 70) >= 8uLL )
       {
-        v35 = *(const unsigned __int16 **)v35;
+        v33 = *(const unsigned __int16 **)v33;
       }
-      DWORD = SHRegGetDWORD(HKEY_CURRENT_USER, v35, v34, (unsigned int *)&v59);
+      DWORD = SHRegGetDWORD(HKEY_CURRENT_USER, v33, v32, (unsigned int *)&v57);
       SlideshowFolderAndAddToCollection = DWORD;
       if ( DWORD >= 0 )
       {
-        v37 = SystemSettings::Personalization::CSlideshowFolderHelper::_LoadSourceDirectoriesFromRegistry(
+        v35 = SystemSettings::Personalization::CSlideshowFolderHelper::_LoadSourceDirectoriesFromRegistry(
                 (__int64)this,
-                &v50);
+                &v48);
 LABEL_55:
-        v12 = v50;
-        SlideshowFolderAndAddToCollection = v37;
+        v10 = v48;
+        SlideshowFolderAndAddToCollection = v35;
         goto LABEL_56;
       }
-      v38 = (DWORD & 0x1FFF0000) == 458752;
+      v36 = (DWORD & 0x1FFF0000) == 458752;
       DWORD = (unsigned __int16)DWORD;
-      if ( !v38 )
+      if ( !v36 )
       {
         DWORD = SlideshowFolderAndAddToCollection;
       }
       if ( DWORD == 2 )
       {
-        v37 = SystemSettings::Personalization::CSlideshowFolderHelper::_CreateAndSaveDefaultSourceDirectoryPIDLs(
+        v35 = SystemSettings::Personalization::CSlideshowFolderHelper::_CreateAndSaveDefaultSourceDirectoryPIDLs(
                 this,
-                &v50);
+                &v48);
         goto LABEL_55;
       }
     }
 LABEL_56:
     if ( SlideshowFolderAndAddToCollection >= 0 )
     {
-      while ( v5 < v51 )
+      while ( v5 < v49 )
       {
         SlideshowFolderAndAddToCollection = SystemSettings::Personalization::CSlideshowFolderHelper::_CreateSlideshowFolderAndAddToCollection(
                                               this,
-                                              v12[v5],
-                                              v60);
-        v12[v5++] = 0LL;
+                                              v10[v5],
+                                              v58);
+        v10[v5++] = 0LL;
         if ( SlideshowFolderAndAddToCollection < 0 )
         {
           goto LABEL_61;
@@ -339,21 +334,21 @@ LABEL_56:
       SlideshowFolderAndAddToCollection = 0;
     }
 LABEL_61:
-    v39 = 0;
-    v40 = v51;
-    if ( v51 )
+    v37 = 0;
+    v38 = v49;
+    if ( v49 )
     {
-      v41 = 0LL;
+      v39 = 0LL;
       do
       {
-        v42 = (LPITEMIDLIST *)v12[v41];
-        if ( v42 )
+        v40 = (LPITEMIDLIST *)v10[v39];
+        if ( v40 )
         {
-          SystemSettings::Personalization::INDEX_PIDL_PAIR::`scalar deleting destructor'(v42);
+          SystemSettings::Personalization::INDEX_PIDL_PAIR::`scalar deleting destructor'(v40);
         }
-        v41 = ++v39;
+        v39 = ++v37;
       }
-      while ( v39 < v40 );
+      while ( v37 < v38 );
     }
     if ( SlideshowFolderAndAddToCollection < 0 )
     {
@@ -363,9 +358,9 @@ LABEL_61:
     {
       *((_BYTE *)this + 524) = 1;
     }
-    if ( v12 )
+    if ( v10 )
     {
-      CoTaskMemFree(v12);
+      CoTaskMemFree(v10);
     }
     if ( SlideshowFolderAndAddToCollection >= 0 )
     {

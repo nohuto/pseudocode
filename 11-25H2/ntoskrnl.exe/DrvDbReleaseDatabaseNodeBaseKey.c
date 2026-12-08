@@ -29,6 +29,6 @@ __int64 __fastcall DrvDbReleaseDatabaseNodeBaseKey(__int64 a1, __int64 a2, __int
     }
   }
   ExReleaseResourceLite(*(PERESOURCE *)(a2 + 152));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return (unsigned int)v8;
 }

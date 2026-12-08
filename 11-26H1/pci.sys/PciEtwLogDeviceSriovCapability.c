@@ -130,7 +130,7 @@ BOOLEAN __fastcall PciEtwLogDeviceSriovCapability(__int64 a1)
   switch ( v4 )
   {
     case 1147757392:
-      ExpressDetermineSlotNumber(v3, (_DWORD *)v24 + 1, a1, 1114202960LL);
+      ExpressDetermineSlotNumber(v3, (_DWORD *)v24 + 1);
       break;
     case 1114202960:
       v9 = *(_QWORD *)(a1 + 312);

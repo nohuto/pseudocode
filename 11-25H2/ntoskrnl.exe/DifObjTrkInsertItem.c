@@ -37,7 +37,7 @@ __int64 __fastcall DifObjTrkInsertItem(unsigned int a1, unsigned __int64 a2, uns
   {
     return 3221225659LL;
   }
-  result = DifIsValidTrackingObject(a1, a2, a3);
+  result = DifIsValidTrackingObject(a1, a2);
   if ( (int)result < 0 )
   {
     return result;

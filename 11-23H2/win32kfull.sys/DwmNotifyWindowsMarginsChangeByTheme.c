@@ -31,7 +31,7 @@ void DwmNotifyWindowsMarginsChangeByTheme(void)
       }
       if ( *((_QWORD *)v3 + 13) != v5 )
       {
-        WindowMargins::CheckForChanges(v3, 2LL);
+        WindowMargins::CheckForChanges(v3, 2);
       }
     }
     v0 += 32LL;

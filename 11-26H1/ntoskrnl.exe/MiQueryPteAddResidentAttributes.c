@@ -104,7 +104,7 @@ LABEL_4:
     if ( (*(_DWORD *)(v18 - 0x21FFFFFFFFE0LL) & 0x8000000) != 0
       && ((unsigned __int64)(v18 - 0x220000000000LL) < 0xFFFFDE0000000000uLL
        || v18 - 0x220000000000LL >= (unsigned __int64)(48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL)
-       || MiIsDecayPfn(v18 / 48, (__int64)((unsigned __int128)(v18 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+       || MiIsDecayPfn(v18 / 48)
        || (v19 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v31) == 9) )
     {
       v22 = 5;

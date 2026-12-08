@@ -36,47 +36,46 @@ __int64 __fastcall Normalization__NormalizeCharacter(__int64 a1, int a2, unsigne
   __int64 v18; // rdx
   unsigned __int8 v19; // r12
   char v20; // cl
-  __int64 v21; // r9
   int StartBasePair; // eax
   int CanCombinableCharactersCombine; // eax
-  char v24; // di
-  char v25; // r8
-  char v26; // di
-  char v27; // al
-  int v28; // r14d
-  unsigned __int16 v29; // di
-  unsigned __int16 v30; // si
-  unsigned int v31; // eax
-  unsigned __int8 v32; // r12
+  char v23; // di
+  char v24; // r8
+  char v25; // di
+  char v26; // al
+  int v27; // r14d
+  unsigned __int16 v28; // di
+  unsigned __int16 v29; // si
+  unsigned int v30; // eax
+  unsigned __int8 v31; // r12
+  int v32; // eax
   int v33; // eax
-  int v34; // eax
-  __int64 v35; // r9
-  __int64 v36; // rax
-  unsigned __int64 v37; // rdx
-  unsigned __int16 *v38; // rax
-  int v39; // ecx
+  __int64 v34; // r9
+  __int64 v35; // rax
+  unsigned __int64 v36; // rdx
+  unsigned __int16 *v37; // rax
+  int v38; // ecx
+  int v39; // eax
   int v40; // eax
-  int v41; // eax
-  char v42; // di
-  char v43; // r8
-  bool v44; // zf
+  char v41; // di
+  char v42; // r8
+  bool v43; // zf
   int StartBase; // eax
-  char v46; // dl
-  int v47; // eax
-  int v48; // r9d
-  __int64 v49; // r10
-  char v50; // r9
-  __int64 v51; // rax
-  unsigned __int16 *v52; // r8
-  int v53; // edx
-  __int64 v54; // r8
-  unsigned __int16 *v55; // r10
-  int v56; // edx
-  int v57; // eax
-  __int64 v58; // r10
+  char v45; // dl
+  int v46; // eax
+  int v47; // r9d
+  __int64 v48; // r10
+  char v49; // r9
+  __int64 v50; // rax
+  unsigned __int16 *v51; // r8
+  int v52; // edx
+  __int64 v53; // r8
+  unsigned __int16 *v54; // r10
+  int v55; // edx
+  int v56; // eax
+  __int64 v57; // r10
   int LastChar; // eax
+  int v59; // r9d
   int v60; // r9d
-  int v61; // r9d
 
   while ( 1 )
   {
@@ -102,18 +101,18 @@ LABEL_1:
         case 0xFDu:
           return Normalization__AppendDecomposedChar(a1, a2, a4);
         case 0xFEu:
-          v38 = *(unsigned __int16 **)(a4 + 16);
-          if ( v38 == *(unsigned __int16 **)(a4 + 8) )
+          v37 = *(unsigned __int16 **)(a4 + 16);
+          if ( v37 == *(unsigned __int16 **)(a4 + 8) )
           {
             return 3221227287LL;
           }
-          v39 = *v38;
-          *(_QWORD *)(a4 + 16) = v38 + 1;
-          if ( (unsigned __int16)(v39 + 9216) > 0x3FFu )
+          v38 = *v37;
+          *(_QWORD *)(a4 + 16) = v37 + 1;
+          if ( (unsigned __int16)(v38 + 9216) > 0x3FFu )
           {
             return 3221227287LL;
           }
-          a2 = v39 + ((a2 - 55287) << 10);
+          a2 = v38 + ((a2 - 55287) << 10);
           a3 = *(_BYTE *)(((__int64)a2 >> 7) + *(_QWORD *)(a1 + 32));
           goto LABEL_1;
       }
@@ -134,27 +133,27 @@ LABEL_1:
         }
         if ( *(_BYTE *)(a1 + 112) == 1 )
         {
-          v28 = v8 - 44032;
-          if ( !NormBuffer__AppendEx(a4, (unsigned __int16)(v28 / 588 + 4352), 0, 0) )
+          v27 = v8 - 44032;
+          if ( !NormBuffer__AppendEx(a4, (unsigned __int16)(v27 / 588 + 4352), 0, 0) )
           {
             return 3221225507LL;
           }
-          v29 = v28 % 588 / 28 + 4449;
-          if ( !NormBuffer__AppendEx(a4, v29, 0, 0) )
+          v28 = v27 % 588 / 28 + 4449;
+          if ( !NormBuffer__AppendEx(a4, v28, 0, 0) )
           {
             return 3221225507LL;
           }
-          v30 = (unsigned __int16)(v28 % 28) != 0 ? v28 % 28 + 4519 : 0;
-          if ( v30 )
+          v29 = (unsigned __int16)(v27 % 28) != 0 ? v27 % 28 + 4519 : 0;
+          if ( v29 )
           {
-            if ( !NormBuffer__AppendEx(a4, v30, 0, 0) )
+            if ( !NormBuffer__AppendEx(a4, v29, 0, 0) )
             {
               return 3221225507LL;
             }
-            v29 = (unsigned __int16)(v28 % 28) != 0 ? v28 % 28 + 4519 : 0;
+            v28 = (unsigned __int16)(v27 % 28) != 0 ? v27 % 28 + 4519 : 0;
           }
           *(_QWORD *)(a4 + 80) = *(_QWORD *)(a4 + 40);
-          *(_DWORD *)(a4 + 88) = v29;
+          *(_DWORD *)(a4 + 88) = v28;
 LABEL_15:
           *(_WORD *)(a4 + 92) = 0;
           return 0LL;
@@ -179,34 +178,34 @@ LABEL_15:
         *(_QWORD *)(a4 + 16) = v16;
         goto LABEL_27;
       }
-      v31 = a2 - 4352;
+      v30 = a2 - 4352;
       a2 = v8;
-      if ( v31 <= 0x12 )
+      if ( v30 <= 0x12 )
       {
-        v52 = *(unsigned __int16 **)(a4 + 16);
-        if ( v52 == *(unsigned __int16 **)(a4 + 8) )
+        v51 = *(unsigned __int16 **)(a4 + 16);
+        if ( v51 == *(unsigned __int16 **)(a4 + 8) )
         {
           goto LABEL_28;
         }
-        v53 = *v52;
-        *(_QWORD *)(a4 + 16) = v52 + 1;
-        a2 = ComposeHangulLV(v8, v53);
+        v52 = *v51;
+        *(_QWORD *)(a4 + 16) = v51 + 1;
+        a2 = ComposeHangulLV(v8, v52);
         if ( a2 )
         {
-          if ( v55 != *(unsigned __int16 **)(a4 + 8) )
+          if ( v54 != *(unsigned __int16 **)(a4 + 8) )
           {
-            v56 = *v55;
-            *(_QWORD *)(a4 + 16) = v55 + 1;
-            v57 = ComposeHangulLVT(a2, v56);
-            if ( v57 )
+            v55 = *v54;
+            *(_QWORD *)(a4 + 16) = v54 + 1;
+            v56 = ComposeHangulLVT(a2, v55);
+            if ( v56 )
             {
               goto LABEL_125;
             }
-            *(_QWORD *)(a4 + 16) = v58;
+            *(_QWORD *)(a4 + 16) = v57;
           }
           goto LABEL_28;
         }
-        *(_QWORD *)(a4 + 16) = v54;
+        *(_QWORD *)(a4 + 16) = v53;
 LABEL_27:
         a2 = v8;
         goto LABEL_28;
@@ -216,9 +215,9 @@ LABEL_27:
         if ( (unsigned int)NormBuffer__GetLastChar(a4) - 4352 <= 0x12 )
         {
           NormBuffer__RewindOutputCharacter(a4);
-          v57 = ComposeHangulLV(v61, v8);
+          v56 = ComposeHangulLV(v60, v8);
 LABEL_125:
-          a2 = v57;
+          a2 = v56;
         }
 LABEL_28:
         v17 = NormBuffer__Append(a4, a2);
@@ -230,7 +229,7 @@ LABEL_28:
         if ( IsHangulLV(LastChar) )
         {
           NormBuffer__RewindOutputCharacter(a4);
-          v57 = ComposeHangulLVT(v60, v8);
+          v56 = ComposeHangulLVT(v59, v8);
           goto LABEL_125;
         }
         goto LABEL_28;
@@ -282,13 +281,13 @@ LABEL_13:
       }
       return 3221227287LL;
     }
-    v47 = NormBuffer__GetLastChar(a4);
-    if ( !(unsigned int)Normalization__CanCombinableCharactersCombine(a1, v47, a2) )
+    v46 = NormBuffer__GetLastChar(a4);
+    if ( !(unsigned int)Normalization__CanCombinableCharactersCombine(a1, v46, a2) )
     {
       goto LABEL_44;
     }
     NormBuffer__RewindOutputCharacter(a4);
-    a2 = v48;
+    a2 = v47;
   }
   if ( (v9 & 0x80) != 0 )
   {
@@ -314,11 +313,11 @@ LABEL_13:
       if ( (unsigned int)Normalization__CanCombinableCharactersCombine(a1, *(_DWORD *)(a4 + 88), a2) )
       {
         NormBuffer__RewindOutputCharacter(a4);
-        a2 = v35;
-        v36 = *(_QWORD *)(a1 + 40);
-        v37 = (v35 & 0x7F) + ((unsigned __int64)*(unsigned __int8 *)((v35 >> 7) + *(_QWORD *)(a1 + 32)) << 7);
-        v10 = *(_BYTE *)(v37 + v36 - 128) & 0xC0;
-        v11 = *(_BYTE *)(v37 + v36 - 128) & 0x3F;
+        a2 = v34;
+        v35 = *(_QWORD *)(a1 + 40);
+        v36 = (v34 & 0x7F) + ((unsigned __int64)*(unsigned __int8 *)((v34 >> 7) + *(_QWORD *)(a1 + 32)) << 7);
+        v10 = *(_BYTE *)(v36 + v35 - 128) & 0xC0;
+        v11 = *(_BYTE *)(v36 + v35 - 128) & 0x3F;
       }
       goto LABEL_44;
     }
@@ -331,17 +330,17 @@ LABEL_13:
       if ( (unsigned int)Normalization__CanCombinableCharactersCombine(a1, *(_DWORD *)(a4 + 88), a2) )
       {
         NormBuffer__RewindOutputCharacter(a4);
-        v50 = *(_BYTE *)((v49 & 0x7F)
-                       + ((unsigned __int64)*(unsigned __int8 *)((v49 >> 7) + *(_QWORD *)(a1 + 32)) << 7)
+        v49 = *(_BYTE *)((v48 & 0x7F)
+                       + ((unsigned __int64)*(unsigned __int8 *)((v48 >> 7) + *(_QWORD *)(a1 + 32)) << 7)
                        + *(_QWORD *)(a1 + 40)
                        - 128);
-        if ( !NormBuffer__AppendEx(a4, v49, v50 & 0x3F, v50 & 0xC0) )
+        if ( !NormBuffer__AppendEx(a4, v48, v49 & 0x3F, v49 & 0xC0) )
         {
           return 3221225507LL;
         }
-        v51 = *(_QWORD *)(a4 + 64);
+        v50 = *(_QWORD *)(a4 + 64);
         *(_QWORD *)(a4 + 96) = 0LL;
-        *(_QWORD *)(a4 + 80) = v51 + 2;
+        *(_QWORD *)(a4 + 80) = v50 + 2;
         *(_DWORD *)(a4 + 88) = *(_DWORD *)(a4 + 56);
         *(_BYTE *)(a4 + 92) = *(_BYTE *)(a4 + 72);
         *(_BYTE *)(a4 + 93) = *(_BYTE *)(a4 + 73);
@@ -378,76 +377,76 @@ LABEL_53:
         if ( CanCombinableCharactersCombine )
         {
 LABEL_54:
-          v24 = *(_BYTE *)((CanCombinableCharactersCombine & 0x7F)
+          v23 = *(_BYTE *)((CanCombinableCharactersCombine & 0x7F)
                          + ((unsigned __int64)*(unsigned __int8 *)(((__int64)CanCombinableCharactersCombine >> 7)
                                                                  + *(_QWORD *)(a1 + 32)) << 7)
                          + *(_QWORD *)(a1 + 40)
                          - 128);
-          v25 = v24 & 0x3F;
-          v26 = v24 & 0xC0;
-          v27 = NormBuffer__ReplaceLastStartBasePair(a4, CanCombinableCharactersCombine, v25, v26);
+          v24 = v23 & 0x3F;
+          v25 = v23 & 0xC0;
+          v26 = NormBuffer__ReplaceLastStartBasePair(a4, CanCombinableCharactersCombine, v24, v25);
 LABEL_94:
-          if ( !v27 )
+          if ( !v26 )
           {
             return 3221225507LL;
           }
-          v44 = v26 == 64;
+          v43 = v25 == 64;
           goto LABEL_103;
         }
         goto LABEL_44;
       }
       StartBase = NormBuffer__LastStartBase(a4);
-      v41 = Normalization__CanCombinableCharactersCombine(a1, StartBase, a2);
-      if ( !v41 )
+      v40 = Normalization__CanCombinableCharactersCombine(a1, StartBase, a2);
+      if ( !v40 )
       {
         goto LABEL_44;
       }
 LABEL_93:
-      v42 = *(_BYTE *)((v41 & 0x7F)
-                     + ((unsigned __int64)*(unsigned __int8 *)(((__int64)v41 >> 7) + *(_QWORD *)(a1 + 32)) << 7)
+      v41 = *(_BYTE *)((v40 & 0x7F)
+                     + ((unsigned __int64)*(unsigned __int8 *)(((__int64)v40 >> 7) + *(_QWORD *)(a1 + 32)) << 7)
                      + *(_QWORD *)(a1 + 40)
                      - 128);
-      v43 = v42 & 0x3F;
-      v26 = v42 & 0xC0;
-      v27 = NormBuffer__ReplaceLastStartBase(a4, v41, v43, v26);
+      v42 = v41 & 0x3F;
+      v25 = v41 & 0xC0;
+      v26 = NormBuffer__ReplaceLastStartBase(a4, v40, v42, v25);
       goto LABEL_94;
     }
     LOBYTE(v18) = v11;
     if ( !NormBuffer__IsBlocked((_QWORD *)a4, v18) )
     {
-      v32 = *(_BYTE *)(a4 + 92);
-      if ( v32 )
+      v31 = *(_BYTE *)(a4 + 92);
+      if ( v31 )
       {
-        if ( v32 != 63 && *(_BYTE *)(a4 + 93) != 64 )
+        if ( v31 != 63 && *(_BYTE *)(a4 + 93) != 64 )
         {
           goto LABEL_72;
         }
       }
-      v33 = Normalization__CanCombinableCharactersCombine(a1, *(_DWORD *)(a4 + 88), a2);
-      if ( v33 )
+      v32 = Normalization__CanCombinableCharactersCombine(a1, *(_DWORD *)(a4 + 88), a2);
+      if ( v32 )
       {
-        v46 = *(_BYTE *)((v33 & 0x7F)
-                       + ((unsigned __int64)*(unsigned __int8 *)(((__int64)v33 >> 7) + *(_QWORD *)(a1 + 32)) << 7)
+        v45 = *(_BYTE *)((v32 & 0x7F)
+                       + ((unsigned __int64)*(unsigned __int8 *)(((__int64)v32 >> 7) + *(_QWORD *)(a1 + 32)) << 7)
                        + *(_QWORD *)(a1 + 40)
                        - 128);
-        *(_WORD *)(*(_QWORD *)(a4 + 80) - 2LL) = v33;
-        *(_DWORD *)(a4 + 88) = v33;
-        *(_BYTE *)(a4 + 93) = v46 & 0xC0;
-        v44 = (v46 & 0xC0) == 64;
-        *(_BYTE *)(a4 + 92) = v46 & 0x3F;
+        *(_WORD *)(*(_QWORD *)(a4 + 80) - 2LL) = v32;
+        *(_DWORD *)(a4 + 88) = v32;
+        *(_BYTE *)(a4 + 93) = v45 & 0xC0;
+        v43 = (v45 & 0xC0) == 64;
+        *(_BYTE *)(a4 + 92) = v45 & 0x3F;
 LABEL_103:
-        if ( v44 )
+        if ( v43 )
         {
           NormBuffer__RecheckStartCombinations(a4);
         }
         return 0LL;
       }
-      if ( v32 && v32 != 63 )
+      if ( v31 && v31 != 63 )
       {
 LABEL_72:
-        if ( v32 > v11 )
+        if ( v31 > v11 )
         {
-          if ( v32 == *(_BYTE *)(a1 + 116) )
+          if ( v31 == *(_BYTE *)(a1 + 116) )
           {
             if ( v11 >= *(_BYTE *)(a1 + 114) )
             {
@@ -458,20 +457,20 @@ LABEL_72:
               goto LABEL_35;
             }
           }
-          else if ( v32 == *(_BYTE *)(a1 + 118) && v11 == *(_BYTE *)(a1 + 117) )
+          else if ( v31 == *(_BYTE *)(a1 + 118) && v11 == *(_BYTE *)(a1 + 117) )
           {
 LABEL_76:
-            v34 = NormBuffer__LastStartBasePair(a4);
-            CanCombinableCharactersCombine = Normalization__CanCombinableCharactersCombine(a1, v34, v8);
+            v33 = NormBuffer__LastStartBasePair(a4);
+            CanCombinableCharactersCombine = Normalization__CanCombinableCharactersCombine(a1, v33, v8);
             if ( CanCombinableCharactersCombine )
             {
               goto LABEL_54;
             }
             goto LABEL_35;
           }
-          v40 = NormBuffer__LastStartBase(a4);
-          v41 = Normalization__CanCombinableCharactersCombine(a1, v40, a2);
-          if ( v41 )
+          v39 = NormBuffer__LastStartBase(a4);
+          v40 = Normalization__CanCombinableCharactersCombine(a1, v39, a2);
+          if ( v40 )
           {
             goto LABEL_93;
           }
@@ -479,8 +478,7 @@ LABEL_76:
       }
     }
 LABEL_35:
-    LOBYTE(v21) = v10;
-    v17 = NormBuffer__InsertAtBlockedLocation((_QWORD *)a4, a2, v11, v21);
+    v17 = NormBuffer__InsertAtBlockedLocation((_QWORD *)a4, a2, v11, v10);
     goto LABEL_29;
   }
   if ( NormBuffer__AppendEx(a4, a2, v9 & 0x3F, v9 & 0xC0) )

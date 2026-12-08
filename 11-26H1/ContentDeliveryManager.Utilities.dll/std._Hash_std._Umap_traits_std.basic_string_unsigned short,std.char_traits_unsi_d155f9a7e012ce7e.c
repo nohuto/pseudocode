@@ -19,29 +19,28 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Con
 {
   unsigned __int64 v8; // rsi
   __int64 *v9; // rdi
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rsi
+  __int64 v10; // rsi
   __int64 result; // rax
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // rdx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 *v14; // rdx
+  __int64 *v15; // rax
+  __int64 *v16; // rax
   __int64 *v17; // rax
-  __int64 *v18; // rax
-  __int64 *v19; // rax
-  __int64 v20; // rcx
-  __int64 v21; // rax
-  _QWORD v22[7]; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v18; // rcx
+  __int64 *v19; // rdx
+  __int64 v20; // rax
+  _QWORD v21[7]; // [rsp+20h] [rbp-38h] BYREF
 
   v8 = std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Hashval(
          (__int64)a1,
          a3);
   v9 = (__int64 *)*std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_End(
                      a1,
-                     v22,
+                     v21,
                      v8);
-  v12 = 2 * v8;
-  while ( v9 != (__int64 *)a1[2][v12] )
+  v10 = 2 * v8;
+  while ( v9 != (__int64 *)a1[2][v10] )
   {
     v9 = (__int64 *)v9[1];
     if ( !std::wstring::compare((const wchar_t *)a3, (const wchar_t *)v9 + 8) )
@@ -50,7 +49,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Con
       {
         std::list<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>::erase(
           a1,
-          v22,
+          v21,
           (__int64 *)a4);
         *(_QWORD *)a2 = v9;
         *(_BYTE *)(a2 + 8) = 0;
@@ -60,48 +59,44 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Con
       break;
     }
   }
-  v14 = *(_QWORD *)a4;
+  v12 = *(_QWORD *)a4;
   if ( v9 != *(__int64 **)a4 )
   {
-    **(_QWORD **)(a4 + 8) = v14;
-    **(_QWORD **)(v14 + 8) = v9;
+    **(_QWORD **)(a4 + 8) = v12;
+    **(_QWORD **)(v12 + 8) = v9;
     *(_QWORD *)v9[1] = a4;
-    v15 = v9[1];
-    v9[1] = *(_QWORD *)(v14 + 8);
-    *(_QWORD *)(v14 + 8) = *(_QWORD *)(a4 + 8);
-    *(_QWORD *)(a4 + 8) = v15;
+    v13 = v9[1];
+    v9[1] = *(_QWORD *)(v12 + 8);
+    *(_QWORD *)(v12 + 8) = *(_QWORD *)(a4 + 8);
+    *(_QWORD *)(a4 + 8) = v13;
   }
-  v16 = (__int64)a1[2];
-  v17 = *(__int64 **)(v16 + 8 * v12);
-  if ( v17 == *a1 )
+  v14 = a1[2];
+  v15 = (__int64 *)v14[v10];
+  if ( v15 == *a1 )
   {
-    *(_QWORD *)(v16 + 8 * v12) = a4;
-    v18 = a1[2];
-    v18[v12 + 1] = a4;
+    v14[v10] = a4;
+    v16 = a1[2];
+    v16[v10 + 1] = a4;
   }
-  else if ( v17 == v9 )
+  else if ( v15 == v9 )
   {
-    *(_QWORD *)(v16 + 8 * v12) = a4;
+    v14[v10] = a4;
   }
   else
   {
-    v19 = *(__int64 **)(v16 + 8 * v12 + 8);
-    v20 = *v19;
-    *(_QWORD *)(v16 + 8 * v12 + 8) = *v19;
-    if ( v20 != a4 )
+    v17 = (__int64 *)v14[v10 + 1];
+    v18 = *v17;
+    v14[v10 + 1] = *v17;
+    if ( v18 != a4 )
     {
-      v16 = (__int64)a1[2];
-      v21 = *(_QWORD *)(v16 + 8 * v12 + 8);
-      *(_QWORD *)(v16 + 8 * v12 + 8) = *(_QWORD *)(v21 + 8);
+      v19 = a1[2];
+      v20 = v19[v10 + 1];
+      v19[v10 + 1] = *(_QWORD *)(v20 + 8);
     }
   }
   try
   {
-    std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>,0>>::_Check_size(
-      (__int64)a1,
-      v16,
-      v10,
-      v11);
+    std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>,0>>::_Check_size((__int64)a1);
     *(_QWORD *)a2 = a4;
     *(_BYTE *)(a2 + 8) = 1;
     result = a2;
@@ -110,7 +105,7 @@ __int64 __fastcall std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<Con
   {
     std::_Hash<std::_Umap_traits<std::wstring,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::shared_ptr<ContentManagement::TargetedContent::Internal::SubscriptionManagerImpl::SubscriptionMapValue>>>,0>>::erase(
       a1,
-      v22,
+      v21,
       a4);
     throw;
   }

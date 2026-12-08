@@ -11,35 +11,35 @@
  *     VfAvlLookupTreeNode
  */
 
-__int64 __fastcall ViRemLockDeleteFirstTreeNode(__int64 a1, __int64 a2)
+__int64 ViRemLockDeleteFirstTreeNode()
 {
-  _SLIST_ENTRY *v2; // rbx
-  unsigned __int64 v3; // r8
-  __int64 v4; // r9
-  unsigned __int64 *v5; // rax
-  __int64 v6; // rdx
-  unsigned __int64 *v7; // rdi
-  __int128 v9; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v10; // [rsp+30h] [rbp-18h]
+  _SLIST_ENTRY *v0; // rbx
+  unsigned __int64 v1; // r8
+  __int64 v2; // r9
+  unsigned __int64 *v3; // rax
+  __int64 v4; // rdx
+  unsigned __int64 *v5; // rdi
+  __int128 v7; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v8; // [rsp+30h] [rbp-18h]
 
-  v10 = 0LL;
-  v2 = 0LL;
-  v9 = 0LL;
-  VfAvlInitializeLockContext((__int64)&v9, 0, a1, a2);
-  v5 = (unsigned __int64 *)VfAvlLookupTreeNode(&ViRemLockAvl, (__int64)&v9, v3, v4);
-  v7 = v5;
-  if ( v5 )
+  v8 = 0LL;
+  v0 = 0LL;
+  v7 = 0LL;
+  VfAvlInitializeLockContext((__int64)&v7, 0);
+  v3 = (unsigned __int64 *)VfAvlLookupTreeNode(&ViRemLockAvl, (__int64)&v7, v1, v2);
+  v5 = v3;
+  if ( v3 )
   {
-    v2 = (_SLIST_ENTRY *)VfAvlDeleteTreeNode((__int64)&ViRemLockAvl, (__int64)&v9, *v5, 0LL);
+    v0 = (_SLIST_ENTRY *)VfAvlDeleteTreeNode((__int64)&ViRemLockAvl, (__int64)&v7, *v3, 0LL);
   }
-  VfAvlCleanupLockContext((__int64)&v9, v6);
-  if ( !v7 )
+  VfAvlCleanupLockContext((__int64)&v7, v4);
+  if ( !v5 )
   {
     return 0LL;
   }
-  if ( v2 )
+  if ( v0 )
   {
-    VfAvlFreeNodeNoLock((__int64)&ViRemLockAvl, v2);
+    VfAvlFreeNodeNoLock((__int64)&ViRemLockAvl, v0);
   }
   return 1LL;
 }

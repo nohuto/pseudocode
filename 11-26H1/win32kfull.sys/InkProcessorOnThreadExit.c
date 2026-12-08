@@ -6,13 +6,13 @@
  *     ?OnThreadExit@InkProcessor@@QEAAXPEBUtagTHREADINFO@@@Z
  */
 
-void __fastcall InkProcessorOnThreadExit(struct tagTHREADINFO *a1, int a2, __int64 a3)
+void __fastcall InkProcessorOnThreadExit(struct tagTHREADINFO *a1, __int64 a2)
 {
-  unsigned __int64 *v4; // rcx
+  unsigned __int64 *v3; // rcx
 
-  v4 = *(unsigned __int64 **)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 3264);
-  if ( v4 )
+  v3 = *(unsigned __int64 **)(W32GetUserSessionState(a1, a2) + 3264);
+  if ( v3 )
   {
-    InkProcessor::OnThreadExit(v4, a1);
+    InkProcessor::OnThreadExit(v3, a1);
   }
 }

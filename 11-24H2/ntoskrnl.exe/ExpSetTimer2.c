@@ -103,7 +103,7 @@ NTSTATUS __fastcall ExpSetTimer2(HANDLE Handle, __int64 *a2, unsigned __int64 a3
       }
       else
       {
-        KeCancelTimer2((__int64)v12, 0LL);
+        KeCancelTimer2((__int64)v12);
       }
     }
     ObfDereferenceObjectWithTag(v12, 'tlfD');

@@ -60,7 +60,7 @@ __int64 __fastcall ExDestroyHandle(__int64 a1, __int64 a2, _QWORD *a3)
     Number = KeGetPcr()->Prcb.Number;
   }
   v10 = a1 + ((Number + 1LL) << 6);
-  v11 = KeAbPreAcquire(v10, 0LL, 0LL);
+  v11 = KeAbPreAcquire(v10, 0LL);
   v12 = v11;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v10, 0LL) )
   {

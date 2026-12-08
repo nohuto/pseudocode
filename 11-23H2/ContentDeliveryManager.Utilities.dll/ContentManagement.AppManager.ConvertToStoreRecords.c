@@ -19,209 +19,204 @@ __int64 __fastcall ContentManagement::AppManager::ConvertToStoreRecords(__int64 
 {
   int v5; // ebx
   void *v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // rdi
-  unsigned __int64 v10; // r9
-  __int64 v11; // rdx
-  int v12; // eax
+  __int64 v7; // rdi
+  unsigned __int64 v8; // r9
+  __int64 v9; // rdx
+  int v10; // eax
   unsigned int i; // esi
-  __int64 (__fastcall *v14)(__int64, _QWORD, __int64 *); // rbx
-  int v15; // eax
-  __int64 v16; // rbx
-  __int64 (__fastcall *v17)(__int64, HSTRING *); // rdi
-  int v18; // eax
-  __int64 v19; // rbx
-  __int64 (__fastcall *v20)(__int64, HSTRING *); // rdi
+  __int64 (__fastcall *v12)(__int64, _QWORD, __int64 *); // rbx
+  int v13; // eax
+  __int64 v14; // rbx
+  __int64 (__fastcall *v15)(__int64, HSTRING *); // rdi
+  int v16; // eax
+  __int64 v17; // rbx
+  __int64 (__fastcall *v18)(__int64, HSTRING *); // rdi
+  int v19; // eax
+  __int64 v20; // rbx
   int v21; // eax
-  __int64 v22; // rbx
-  int v23; // eax
-  __int64 v24; // rax
-  __int64 v25; // rdx
-  __int64 v26; // rdx
-  HSTRING v28; // [rsp+20h] [rbp-60h] BYREF
+  __int64 v22; // rax
+  __int64 v23; // rdx
+  __int64 v24; // rdx
+  HSTRING v26; // [rsp+20h] [rbp-60h] BYREF
   HSTRING string; // [rsp+28h] [rbp-58h] BYREF
-  __int64 v30; // [rsp+30h] [rbp-50h] BYREF
-  __int64 v31; // [rsp+38h] [rbp-48h] BYREF
-  __int64 *v32; // [rsp+40h] [rbp-40h] BYREF
-  unsigned int v33; // [rsp+48h] [rbp-38h] BYREF
+  __int64 v28; // [rsp+30h] [rbp-50h] BYREF
+  __int64 v29; // [rsp+38h] [rbp-48h] BYREF
+  __int64 *v30; // [rsp+40h] [rbp-40h] BYREF
+  unsigned int v31; // [rsp+48h] [rbp-38h] BYREF
   HSTRING_HEADER hstringHeader; // [rsp+50h] [rbp-30h] BYREF
-  __int64 v35; // [rsp+68h] [rbp-18h]
+  __int64 v33; // [rsp+68h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
 
   *a3 = 0LL;
-  v32 = 0LL;
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v32);
-  v32 = 0LL;
+  v30 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v30);
+  v30 = 0LL;
   v5 = 0;
-  v31 = 0LL;
+  v29 = 0LL;
   v6 = operator new(0x68uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v30 = (__int64)v6;
-  v9 = 0LL;
+  v28 = (__int64)v6;
+  v7 = 0LL;
   if ( v6 )
   {
-    v9 = Windows::Foundation::Collections::Internal::Vector<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>>::Vector<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>>(
-           (__int64)v6,
-           v7,
-           v8);
-    v31 = v9;
-    v30 = 0LL;
+    v7 = Windows::Foundation::Collections::Internal::Vector<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>>::Vector<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::InstallAppInfo *>>((__int64)v6);
+    v29 = v7;
+    v28 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>(&v30);
-  if ( v9 )
+  Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_c2fd7731c5ae0d37e65ea73be67c0f1b_>>(&v28);
+  if ( v7 )
   {
-    v31 = 0LL;
-    v32 = (__int64 *)v9;
+    v29 = 0LL;
+    v30 = (__int64 *)v7;
   }
   else
   {
     v5 = -2147024882;
   }
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v31);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v29);
   if ( v5 >= 0 )
   {
-    v12 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a2 + 56LL))(a2, &v33);
-    v5 = v12;
-    if ( v12 >= 0 )
+    v10 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a2 + 56LL))(a2, &v31);
+    v5 = v10;
+    if ( v10 >= 0 )
     {
-      for ( i = 0; i < v33; ++i )
+      for ( i = 0; i < v31; ++i )
       {
-        v30 = 0LL;
-        v14 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)a2 + 48LL);
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
-        v15 = v14(a2, i, &v30);
-        v5 = v15;
-        if ( v15 < 0 )
+        v28 = 0LL;
+        v12 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)a2 + 48LL);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v28);
+        v13 = v12(a2, i, &v28);
+        v5 = v13;
+        if ( v13 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             447LL,
             (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
-            (const char *)(unsigned int)v15);
+            (const char *)(unsigned int)v13);
           goto LABEL_32;
         }
-        v28 = 0LL;
-        v16 = v30;
-        v17 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v30 + 48LL);
+        v26 = 0LL;
+        v14 = v28;
+        v15 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v28 + 48LL);
         WindowsDeleteString(0LL);
-        v28 = 0LL;
-        v18 = v17(v16, &v28);
-        v5 = v18;
-        if ( v18 < 0 )
+        v26 = 0LL;
+        v16 = v15(v14, &v26);
+        v5 = v16;
+        if ( v16 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             449LL,
             (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
-            (const char *)(unsigned int)v18);
+            (const char *)(unsigned int)v16);
           goto LABEL_30;
         }
         string = 0LL;
-        v19 = v30;
-        v20 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v30 + 64LL);
+        v17 = v28;
+        v18 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v28 + 64LL);
         WindowsDeleteString(0LL);
         string = 0LL;
-        v21 = v20(v19, &string);
-        v5 = v21;
-        if ( v21 < 0 )
+        v19 = v18(v17, &string);
+        v5 = v19;
+        if ( v19 < 0 )
         {
           wil::details::in1diag3::Return_Hr(
             retaddr,
             451LL,
             (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
-            (const char *)(unsigned int)v21);
+            (const char *)(unsigned int)v19);
           goto LABEL_28;
         }
-        v31 = 0LL;
-        v35 = 0LL;
+        v29 = 0LL;
+        v33 = 0LL;
         Microsoft::WRL::Wrappers::HStringReference::CreateReference(
           &hstringHeader,
           L"Windows.ApplicationModel.Store.Preview.InstallControl.Internal.InstallAppInfo",
           0x4Eu,
           0x4Du);
-        v22 = v35;
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v31);
-        v23 = Windows::Foundation::ActivateInstance<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::IInstallAppInfo>(
-                v22,
-                &v31);
-        v5 = v23;
-        if ( v23 < 0 )
+        v20 = v33;
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v29);
+        v21 = Windows::Foundation::ActivateInstance<Windows::ApplicationModel::Store::Preview::InstallControl::Internal::IInstallAppInfo>(
+                v20,
+                &v29);
+        v5 = v21;
+        if ( v21 < 0 )
         {
-          v26 = 454LL;
+          v24 = 454LL;
 LABEL_26:
           wil::details::in1diag3::Return_Hr(
             retaddr,
-            v26,
+            v24,
             (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
-            (const char *)(unsigned int)v23);
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v31);
+            (const char *)(unsigned int)v21);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v29);
 LABEL_28:
           WindowsDeleteString(string);
           string = 0LL;
 LABEL_30:
-          WindowsDeleteString(v28);
-          v28 = 0LL;
+          WindowsDeleteString(v26);
+          v26 = 0LL;
 LABEL_32:
-          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v28);
           goto LABEL_36;
         }
-        v23 = (*(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v31 + 56LL))(v31, v28);
-        v5 = v23;
-        if ( v23 < 0 )
+        v21 = (*(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v29 + 56LL))(v29, v26);
+        v5 = v21;
+        if ( v21 < 0 )
         {
-          v26 = 455LL;
+          v24 = 455LL;
           goto LABEL_26;
         }
-        v23 = (*(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v31 + 104LL))(v31, string);
-        v5 = v23;
-        if ( v23 < 0 )
+        v21 = (*(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v29 + 104LL))(v29, string);
+        v5 = v21;
+        if ( v21 < 0 )
         {
-          v26 = 456LL;
+          v24 = 456LL;
           goto LABEL_26;
         }
-        v24 = *v32;
-        v25 = v31;
-        v31 = 0LL;
-        v23 = (*(__int64 (__fastcall **)(__int64 *, __int64))(v24 + 104))(v32, v25);
-        v5 = v23;
-        if ( v23 < 0 )
+        v22 = *v30;
+        v23 = v29;
+        v29 = 0LL;
+        v21 = (*(__int64 (__fastcall **)(__int64 *, __int64))(v22 + 104))(v30, v23);
+        v5 = v21;
+        if ( v21 < 0 )
         {
-          v26 = 458LL;
+          v24 = 458LL;
           goto LABEL_26;
         }
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v31);
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v29);
         WindowsDeleteString(string);
         string = 0LL;
-        WindowsDeleteString(v28);
-        v28 = 0LL;
-        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v30);
+        WindowsDeleteString(v26);
+        v26 = 0LL;
+        Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v28);
       }
-      v12 = (*(__int64 (__fastcall **)(__int64 *, _QWORD *))(*v32 + 64))(v32, a3);
-      v5 = v12;
-      if ( v12 >= 0 )
+      v10 = (*(__int64 (__fastcall **)(__int64 *, _QWORD *))(*v30 + 64))(v30, a3);
+      v5 = v10;
+      if ( v10 >= 0 )
       {
         v5 = 0;
         goto LABEL_36;
       }
-      v11 = 461LL;
+      v9 = 461LL;
     }
     else
     {
-      v11 = 443LL;
+      v9 = 443LL;
     }
-    v10 = (unsigned int)v12;
+    v8 = (unsigned int)v10;
   }
   else
   {
-    v10 = (unsigned int)v5;
-    v11 = 440LL;
+    v8 = (unsigned int)v5;
+    v9 = 440LL;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v11,
+    v9,
     (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\appmanager\\appmanager.cpp",
-    (const char *)v10);
+    (const char *)v8);
 LABEL_36:
-  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v32);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v30);
   return (unsigned int)v5;
 }

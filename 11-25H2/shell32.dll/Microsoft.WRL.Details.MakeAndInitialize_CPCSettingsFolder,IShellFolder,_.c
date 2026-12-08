@@ -13,28 +13,27 @@
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CPCSettingsFolder,IShellFolder,>(_QWORD *a1)
 {
   void *v2; // rax
-  __int64 v3; // rdx
-  unsigned int v4; // edi
-  CPCSettingsFolder *v5; // rbx
-  void *v7; // [rsp+30h] [rbp+8h] BYREF
+  unsigned int v3; // edi
+  CPCSettingsFolder *v4; // rbx
+  void *v6; // [rsp+30h] [rbp+8h] BYREF
 
   *a1 = 0LL;
   v2 = operator new(0x88uLL, (const struct std::nothrow_t *)&std::nothrow);
-  v7 = v2;
+  v6 = v2;
   if ( v2 )
   {
-    v5 = CPCSettingsFolder::CPCSettingsFolder((CPCSettingsFolder *)v2, v3);
-    v7 = 0LL;
-    v4 = (**(__int64 (__fastcall ***)(CPCSettingsFolder *, GUID *, _QWORD *))v5)(
-           v5,
+    v4 = CPCSettingsFolder::CPCSettingsFolder((CPCSettingsFolder *)v2);
+    v6 = 0LL;
+    v3 = (**(__int64 (__fastcall ***)(CPCSettingsFolder *, GUID *, _QWORD *))v4)(
+           v4,
            &GUID_000214e6_0000_0000_c000_000000000046,
            a1);
-    (*(void (__fastcall **)(CPCSettingsFolder *))(*(_QWORD *)v5 + 16LL))(v5);
+    (*(void (__fastcall **)(CPCSettingsFolder *))(*(_QWORD *)v4 + 16LL))(v4);
   }
   else
   {
-    v4 = -2147024882;
+    v3 = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>(&v7);
-  return v4;
+  Microsoft::WRL::Details::MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>::~MakeAllocator<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_969afccd5fbab79d1287c7e5d65201d3_>>(&v6);
+  return v3;
 }

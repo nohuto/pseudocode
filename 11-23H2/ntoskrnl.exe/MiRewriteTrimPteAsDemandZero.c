@@ -70,9 +70,9 @@ LABEL_8:
       *v12 = v6;
       if ( v11 )
       {
-        MiWritePteShadow((__int64)v12, v6);
+        MiWritePteShadow((__int64)v12);
       }
-      MiUnmapPageInHyperSpaceWorker((unsigned __int64)v12, 0x11u, 0x80000000LL);
+      MiUnmapPageInHyperSpaceWorker((unsigned __int64)v12, 0x11u);
       MiLockNestedPageAtDpcInline(v10);
       MiDecrementShareCount(v10);
       LOBYTE(CurrentThread) = -1;
@@ -135,7 +135,7 @@ LABEL_12:
   *(_QWORD *)v8 = v6;
   if ( v15 )
   {
-    LOBYTE(CurrentThread) = MiWritePteShadow(v8, v6);
+    LOBYTE(CurrentThread) = MiWritePteShadow(v8);
   }
   if ( (*(_BYTE *)(a1 + 184) & 7) == 0 )
   {

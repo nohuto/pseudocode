@@ -21,9 +21,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponen
   _BYTE v5[120]; // [rsp+28h] [rbp-90h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
 
-  wistd::function_void___cdecl_void__::function_void___cdecl_void____lambda_46f662423d615d458013e7e2defc47f3__void_(
-    (__int64)v5,
-    0LL);
+  wistd::function_void___cdecl_void__::function_void___cdecl_void____lambda_46f662423d615d458013e7e2defc47f3__void_((__int64)v5);
   try
   {
     v2 = (Concurrency::details::_RefCounter **)wil::make_wnf_subscription<wil::details::empty_wnf_state>(

@@ -715,8 +715,7 @@ LABEL_140:
             || (v97 = CTSimpleArray<_ITEMIDLIST __unaligned *,4294967294,CTPolicyCoTaskMem<_ITEMIDLIST __unaligned *>,CSimpleArrayStandardCompareHelper<_ITEMIDLIST __unaligned *>,CSimpleArrayStandardMergeHelper<_ITEMIDLIST __unaligned *>>::_EnsureCapacity(
                         (__int64)v6,
                         v96 + 1,
-                        v86,
-                        0LL),
+                        v86),
                 v95 = (const char *)(unsigned int)v97,
                 v97 >= 0) )
           {

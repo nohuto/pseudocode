@@ -39,7 +39,7 @@ __int64 __fastcall VerifierIoInitializeRemoveLockEx(
   {
     return guard_dispatch_icall_no_overrides(BugCheckParameter3);
   }
-  Surrogate = ViRemLockFindSurrogate(BugCheckParameter3);
+  Surrogate = ViRemLockFindSurrogate();
   if ( Surrogate )
   {
     if ( (VfRuleClasses & 0x10) != 0 )

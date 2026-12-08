@@ -164,7 +164,7 @@ __int64 __fastcall HsaInitializeIommu(__int64 a1, int a2, char a3)
               v43 = 0LL;
               if ( v4 == 2 )
               {
-                BlockedDomain = HsaGetBlockedDomain(a1, (int *)&v42, (unsigned __int64 *)&v43, 0x10000LL);
+                BlockedDomain = HsaGetBlockedDomain(a1, (int *)&v42, (unsigned __int64 *)&v43);
                 v22 = v43;
                 v23 = BlockedDomain;
                 v25 = 2;

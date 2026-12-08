@@ -15,7 +15,7 @@
 __int64 __fastcall ObpReferenceProcessObjectByHandle(
         unsigned __int64 a1,
         struct _KTHREAD *a2,
-        __int64 a3,
+        ULONG_PTR a3,
         char a4,
         int a5,
         struct _KTHREAD **a6,
@@ -23,12 +23,11 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
         _QWORD *a8)
 {
   struct _KTHREAD *CurrentThread; // rdi
-  ULONG_PTR v9; // rbp
   unsigned __int64 v11; // rbx
   __int64 *v12; // rax
   __int64 *v13; // rsi
   unsigned __int64 HandlePointer; // rax
-  __int64 v15; // r8
+  unsigned int v15; // r8d
   volatile signed __int64 *v16; // r15
   int v17; // r10d
   __int64 v18; // rcx
@@ -39,7 +38,6 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
   signed __int32 v24[14]; // [rsp+0h] [rbp-38h] BYREF
 
   CurrentThread = KeGetCurrentThread();
-  v9 = a3;
   v11 = a1;
   *a6 = 0LL;
   if ( (a1 & 0x80000000) == 0LL )
@@ -76,21 +74,21 @@ __int64 __fastcall ObpReferenceProcessObjectByHandle(
   }
   if ( !a4 )
   {
-    v9 = ObpKernelHandleTable;
+    a3 = ObpKernelHandleTable;
     v11 = a1 ^ 0xFFFFFFFF80000000uLL;
 LABEL_2:
     --CurrentThread->KernelApcDisable;
-    v12 = (__int64 *)ExMapHandleToPointer((unsigned int *)v9, v11, a3);
+    v12 = (__int64 *)ExMapHandleToPointer((unsigned int *)a3, v11);
     v13 = v12;
     if ( v12 )
     {
       HandlePointer = ExGetHandlePointer(v12);
-      v15 = *((unsigned int *)v13 + 2);
+      v15 = *((_DWORD *)v13 + 2);
       v16 = (volatile signed __int64 *)HandlePointer;
-      v17 = v13[1] & 0x1FFFFFF;
-      if ( *(_DWORD *)(v9 + 4)
-        && (HandleExtraInfo = (__int64 *)ExpGetHandleExtraInfo((unsigned int *)v9, v11, v15),
-            LODWORD(v15) = *((_DWORD *)v13 + 2),
+      v17 = v15 & 0x1FFFFFF;
+      if ( *(_DWORD *)(a3 + 4)
+        && (HandleExtraInfo = (__int64 *)ExpGetHandleExtraInfo((unsigned int *)a3, v11),
+            v15 = *((_DWORD *)v13 + 2),
             HandleExtraInfo) )
       {
         v18 = *HandleExtraInfo;
@@ -111,9 +109,9 @@ LABEL_2:
       ObpIncrPointerCount(v16);
       _InterlockedExchangeAdd64(v13, 1uLL);
       _InterlockedOr(v24, 0);
-      if ( *(_QWORD *)(v9 + 48) )
+      if ( *(_QWORD *)(a3 + 48) )
       {
-        ExfUnblockPushLock(v9 + 48, 0LL);
+        ExfUnblockPushLock(a3 + 48, 0LL);
       }
       KeLeaveCriticalRegionThread((__int64)CurrentThread);
       if ( ObpTraceFlags )

@@ -106,7 +106,7 @@ __int64 __fastcall IopLiveDumpEstimateMemoryPages(__int64 a1)
         {
           v24[1] = 4LL;
           v24[0] = &v18;
-          IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_QUERY_HVL_DUMP_SIZE_FAILURE, 1LL, (__int64)v24);
+          IopLiveDumpTrace();
         }
         if ( (unsigned int)dword_140E06EA0 > 5 && tlgKeywordOn((__int64)&dword_140E06EA0, 0x400000000000LL) )
         {
@@ -138,7 +138,7 @@ __int64 __fastcall IopLiveDumpEstimateMemoryPages(__int64 a1)
     }
   }
   *(_QWORD *)(a1 + 440) = IopLiveDumpGetMillisecondCounter(0) - v3;
-  IopLiveDumpTraceBufferEstimation(a1);
+  IopLiveDumpTraceBufferEstimation();
   memset_0(*(void **)(a1 + 552), 0, 4 * ((*(_QWORD *)(a1 + 544) >> 5) + ((*(_QWORD *)(a1 + 544) & 0x1F) != 0)));
   memset_0(*(void **)(a1 + 608), 0, 4 * ((*(_QWORD *)(a1 + 600) >> 5) + ((*(_QWORD *)(a1 + 600) & 0x1F) != 0)));
   memset_0(*(void **)(a1 + 664), 0, 4 * ((*(_QWORD *)(a1 + 656) >> 5) + ((*(_QWORD *)(a1 + 656) & 0x1F) != 0)));

@@ -6,26 +6,24 @@
  *     ?xxxHandleVolumeUpDownCombo@@YAXXZ
  */
 
-void __fastcall xxxHandleVolumeUpDownKey(char a1, char a2, __int64 a3)
+void __fastcall xxxHandleVolumeUpDownKey(__int64 a1, __int64 a2)
 {
-  char v3; // dl
-  char v4; // cl
-  __int64 v5; // r8
-  char v6; // dl
-  char v7; // cl
-  __int64 v8; // r8
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
 
-  if ( a1 != -82 )
+  if ( (_BYTE)a1 != 0xAE )
   {
-    if ( a1 != -81 )
+    if ( (_BYTE)a1 != 0xAF )
     {
       return;
     }
-    if ( !a2 )
+    if ( !(_BYTE)a2 )
     {
-      if ( !*(_DWORD *)(W32GetUserSessionState(a1, 0, a3) + 68136) )
+      if ( !*(_DWORD *)(W32GetUserSessionState(a1, a2) + 68136) )
       {
-        *(_DWORD *)(W32GetUserSessionState(v4, v3, v5) + 68140) = 1;
+        *(_DWORD *)(W32GetUserSessionState(v3, v2) + 68140) = 1;
         return;
       }
       xxxHandleVolumeUpDownCombo();
@@ -33,18 +31,18 @@ void __fastcall xxxHandleVolumeUpDownKey(char a1, char a2, __int64 a3)
     }
     goto LABEL_10;
   }
-  if ( a2 )
+  if ( (_BYTE)a2 )
   {
 LABEL_7:
-    *(_DWORD *)(W32GetUserSessionState(a1, a2, a3) + 68136) = 0;
+    *(_DWORD *)(W32GetUserSessionState(a1, a2) + 68136) = 0;
     return;
   }
-  if ( *(_DWORD *)(W32GetUserSessionState(a1, 0, a3) + 68140) )
+  if ( *(_DWORD *)(W32GetUserSessionState(a1, a2) + 68140) )
   {
     xxxHandleVolumeUpDownCombo();
 LABEL_10:
-    *(_DWORD *)(W32GetUserSessionState(a1, a2, a3) + 68140) = 0;
+    *(_DWORD *)(W32GetUserSessionState(a1, a2) + 68140) = 0;
     return;
   }
-  *(_DWORD *)(W32GetUserSessionState(v7, v6, v8) + 68136) = 1;
+  *(_DWORD *)(W32GetUserSessionState(v5, v4) + 68136) = 1;
 }

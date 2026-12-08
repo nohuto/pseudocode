@@ -38,22 +38,20 @@ __int64 __fastcall SystemSettings::DataModel::ScreenTintTintTypeSetting::GetName
   LSTATUS v17; // eax
   bool v18; // sf
   void *v19; // rax
-  __int64 v20; // rdx
-  __int64 v21; // r8
-  volatile signed __int64 *v22; // rbx
+  volatile signed __int64 *v20; // rbx
   unsigned int *i; // rbx
-  int v24; // edi
-  __int64 v25; // rdx
-  HKEY *v26; // rax
-  LSTATUS v27; // eax
-  bool v28; // sf
+  int v22; // edi
+  __int64 v23; // rdx
+  HKEY *v24; // rax
+  LSTATUS v25; // eax
+  bool v26; // sf
   int UInt32; // eax
-  __int64 v30; // rdx
-  int v31; // eax
-  BYTE v32[4]; // [rsp+30h] [rbp-30h] BYREF
-  HKEY v33; // [rsp+38h] [rbp-28h] BYREF
-  volatile signed __int64 *v34; // [rsp+40h] [rbp-20h] BYREF
-  struct IInspectable *v35; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v28; // rdx
+  int v29; // eax
+  BYTE v30[4]; // [rsp+30h] [rbp-30h] BYREF
+  HKEY v31; // [rsp+38h] [rbp-28h] BYREF
+  volatile signed __int64 *v32; // [rsp+40h] [rbp-20h] BYREF
+  struct IInspectable *v33; // [rsp+48h] [rbp-18h] BYREF
   HKEY hKey[2]; // [rsp+50h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
   void *Data; // [rsp+90h] [rbp+30h] BYREF
@@ -126,24 +124,21 @@ LABEL_10:
   }
   if ( SystemSettings::DataModel::IsHstringEqual(a2, L"PossibleValues", v15) )
   {
-    v34 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v34);
-    v34 = 0LL;
+    v32 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v32);
+    v32 = 0LL;
     v19 = operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
     Data = v19;
-    v22 = 0LL;
+    v20 = 0LL;
     if ( v19 )
     {
-      v22 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                         (__int64)v19,
-                                         v20,
-                                         v21);
+      v20 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v19);
       Data = 0LL;
     }
     Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&Data);
-    if ( v22 )
+    if ( v20 )
     {
-      v34 = v22;
+      v32 = v20;
       v12 = 0;
     }
     else
@@ -158,101 +153,101 @@ LABEL_10:
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\screentintsettingshandlers.cpp",
         (const char *)v12);
 LABEL_51:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v34);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v32);
       return v12;
     }
     for ( i = (unsigned int *)&unk_180378578; i != (unsigned int *)L"Intensity"; ++i )
     {
-      v35 = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
-      v24 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(*i, &v35);
-      if ( v24 < 0 )
+      v33 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
+      v22 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(*i, &v33);
+      if ( v22 < 0 )
       {
-        v25 = 241LL;
+        v23 = 241LL;
         goto LABEL_35;
       }
-      v24 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-              (__int64)v34,
+      v22 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+              (__int64)v32,
               0,
-              (__int64)v35,
+              (__int64)v33,
               1);
-      if ( v24 < 0 )
+      if ( v22 < 0 )
       {
-        v25 = 242LL;
+        v23 = 242LL;
 LABEL_35:
         wil::details::in1diag3::Return_Hr(
           retaddr,
-          v25,
+          v23,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\screentintsettingshandlers.cpp",
-          (const char *)(unsigned int)v24);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
-        v12 = v24;
+          (const char *)(unsigned int)v22);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
+        v12 = v22;
         goto LABEL_51;
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v35);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v33);
     }
-    v33 = 0LL;
-    v26 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&v33);
-    v27 = RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\ScreenTint", 0, 0x20019u, v26);
-    v28 = v27 < 0;
-    if ( v27 > 0 )
+    v31 = 0LL;
+    v24 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&v31);
+    v25 = RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\ScreenTint", 0, 0x20019u, v24);
+    v26 = v25 < 0;
+    if ( v25 > 0 )
     {
-      v28 = 1;
+      v26 = 1;
     }
-    if ( !v28 )
+    if ( !v26 )
     {
       cbData = 0;
       LODWORD(Data) = 4;
-      if ( !RegQueryValueExW(v33, L"CustomTintSelected", 0LL, 0LL, (LPBYTE)&cbData, (LPDWORD)&Data) )
+      if ( !RegQueryValueExW(v31, L"CustomTintSelected", 0LL, 0LL, (LPBYTE)&cbData, (LPDWORD)&Data) )
       {
         if ( cbData )
         {
-          *(_DWORD *)v32 = 10604530;
+          *(_DWORD *)v30 = 10604530;
           LODWORD(Data) = 4;
-          RegQueryValueExW(v33, L"CustomTintColor", 0LL, 0LL, v32, (LPDWORD)&Data);
+          RegQueryValueExW(v31, L"CustomTintColor", 0LL, 0LL, v30, (LPDWORD)&Data);
           hKey[0] = 0LL;
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)hKey);
           UInt32 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(
-                     *(unsigned int *)v32,
+                     *(unsigned int *)v30,
                      (struct IInspectable **)hKey);
           v12 = UInt32;
           if ( UInt32 < 0 )
           {
-            v30 = 262LL;
+            v28 = 262LL;
 LABEL_43:
             wil::details::in1diag3::Return_Hr(
               retaddr,
-              v30,
+              v28,
               (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\screentintsettingshandlers.cpp",
               (const char *)(unsigned int)UInt32);
             Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)hKey);
 LABEL_44:
-            wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v33);
+            wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v31);
             goto LABEL_51;
           }
           UInt32 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                     (__int64)v34,
+                     (__int64)v32,
                      0,
                      (__int64)hKey[0],
                      1);
           v12 = UInt32;
           if ( UInt32 < 0 )
           {
-            v30 = 263LL;
+            v28 = 263LL;
             goto LABEL_43;
           }
           Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)hKey);
         }
       }
     }
-    v31 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-            (__int64)v34,
+    v29 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
+            (__int64)v32,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
             a3);
-    v12 = v31;
-    if ( v31 >= 0 )
+    v12 = v29;
+    if ( v29 >= 0 )
     {
-      wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v33);
+      wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v31);
       v12 = 0;
       goto LABEL_51;
     }
@@ -260,7 +255,7 @@ LABEL_44:
       retaddr,
       267LL,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\screentintsettingshandlers.cpp",
-      (const char *)(unsigned int)v31);
+      (const char *)(unsigned int)v29);
     goto LABEL_44;
   }
   return SystemSettings::DataModel::CDataSettingBase<long (*)(SystemSettings::DataModel::SettingDBItem const *,SystemSettings::DataModel::ISettingItem * *)>::GetNamedValue(

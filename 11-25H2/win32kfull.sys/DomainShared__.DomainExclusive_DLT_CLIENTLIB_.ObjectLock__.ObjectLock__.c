@@ -13,26 +13,28 @@
 __int64 __fastcall DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>::ObjectLock<>(__int64 a1)
 {
   unsigned int DLT; // eax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 UserSessionState; // rax
-  __int64 v4; // rbx
-  int v5; // edi
+  __int64 v6; // rbx
+  int v7; // edi
   __int64 result; // rax
 
   DLT = DLT_CLIENTLIB::getDLT();
   *(_QWORD *)a1 = GetDomainLockRef(DLT);
   *(_BYTE *)(a1 + 8) = 1;
-  UserSessionState = W32GetUserSessionState();
+  UserSessionState = W32GetUserSessionState(v4, v3);
   *(_BYTE *)(a1 + 24) = 0;
-  v4 = a1;
+  v6 = a1;
   *(_QWORD *)(a1 + 16) = UserSessionState + 43560;
   *(_QWORD *)(a1 + 32) = 0LL;
-  v5 = 0;
+  v7 = 0;
   *(_BYTE *)(a1 + 40) = 0;
   do
   {
-    if ( *(_QWORD *)v4 )
+    if ( *(_QWORD *)v6 )
     {
-      if ( *(_BYTE *)(v4 + 8) )
+      if ( *(_BYTE *)(v6 + 8) )
       {
         tagDomLock::LockExclusive();
       }
@@ -41,10 +43,10 @@ __int64 __fastcall DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>:
         tagDomLock::LockShared();
       }
     }
-    ++v5;
-    v4 += 16LL;
+    ++v7;
+    v6 += 16LL;
   }
-  while ( !v5 );
+  while ( !v7 );
   result = a1;
   *(_BYTE *)(a1 + 40) = 1;
   return result;

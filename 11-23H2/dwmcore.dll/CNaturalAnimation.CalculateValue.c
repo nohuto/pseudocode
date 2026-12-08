@@ -29,8 +29,8 @@ void __fastcall CNaturalAnimation::CalculateValue(
   bool v4; // di
   _BYTE *v5; // rsi
   int v9; // eax
-  __int64 v10; // rdx
-  float *v11; // r8
+  char v10; // dl
+  __int64 v11; // r8
   float v12; // xmm0_4
   __int64 v13; // rcx
   __int64 v14; // rdx
@@ -84,12 +84,11 @@ LABEL_22:
       return;
     }
     if ( CScalarForceEvaluator::IsInMotion((CScalarForceEvaluator *)(*((_QWORD *)this + 55) + 16LL))
-      || CScalarForceEvaluator::IsInMotion((CScalarForceEvaluator *)(v11 + 21)) )
+      || CScalarForceEvaluator::IsInMotion((CScalarForceEvaluator *)(v11 + 84)) )
     {
-      LOBYTE(v10) = v10 | 4;
-      *v5 = v10;
+      *v5 = v10 | 4;
     }
-    if ( CNaturalAnimation::GenerateVector3Basis(this, v10, v11) )
+    if ( CNaturalAnimation::GenerateVector3Basis(this) )
     {
       CVector3ForceEvaluator::ChangeBasis(
         (CVector3ForceEvaluator *)(*((_QWORD *)this + 55) + 16LL),

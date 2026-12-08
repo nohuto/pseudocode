@@ -27,44 +27,36 @@ void __fastcall CursorApiRouter::MovePointerImpl(
         __int64 a7,
         __int64 a8)
 {
-  __int64 v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rdx
-  int v15; // ebx
-  __int64 v16; // rdx
-  _BYTE v17[8]; // [rsp+40h] [rbp-28h] BYREF
-  __int64 v18; // [rsp+48h] [rbp-20h] BYREF
-  int v19; // [rsp+50h] [rbp-18h]
+  int v12; // ebx
+  _BYTE v13[8]; // [rsp+40h] [rbp-28h] BYREF
+  __int64 v14; // [rsp+48h] [rbp-20h] BYREF
+  int v15; // [rsp+50h] [rbp-18h]
 
   if ( (unsigned int)Feature_DesktopDWMCursor__private_IsEnabledDeviceUsageNoInline() )
   {
-    v18 = 0LL;
-    v19 = 0;
+    v14 = 0LL;
+    v15 = 0;
     W32AcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 48), 0);
     *(_QWORD *)(a1 + 24) = a2;
     *(_DWORD *)(a1 + 32) = a3;
     *(_DWORD *)(a1 + 36) = a4;
-    CursorApiRouter::UpdateRoutingState(
-      (CursorApiRouter *)a1,
-      (struct CursorApiRouter::RoutingStateChange *)&v18,
-      v12,
-      v13);
+    CursorApiRouter::UpdateRoutingState((CursorApiRouter *)a1, (struct CursorApiRouter::RoutingStateChange *)&v14);
     W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)(a1 + 48), 0);
-    CursorApiRouter::ApplyRoutingStateChange(a1, (unsigned int *)&v18, 1);
-    v15 = HIDWORD(v18);
-    if ( HIDWORD(v18) == 1 )
+    CursorApiRouter::ApplyRoutingStateChange(a1, (unsigned int *)&v14, 1);
+    v12 = HIDWORD(v14);
+    if ( HIDWORD(v14) == 1 )
     {
       CursorApiRouter::DwmMovePointer(a1, a3, a4, a5, a6, a7, a8);
     }
-    else if ( HIDWORD(v18) == 2 )
+    else if ( HIDWORD(v14) == 2 )
     {
       GreMovePointer(a2, a3, a4, a5);
     }
-    if ( v15 != (_DWORD)v18 )
+    if ( v12 != (_DWORD)v14 )
     {
-      EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)v17, v14);
-      CursorApiRouter::ForceResendCursorState((CursorApiRouter *)a1, v16);
-      if ( v17[0] )
+      EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)v13);
+      CursorApiRouter::ForceResendCursorState((CursorApiRouter *)a1);
+      if ( v13[0] )
       {
         UserSessionSwitchLeaveCrit();
       }

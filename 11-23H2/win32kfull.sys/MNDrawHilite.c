@@ -26,7 +26,7 @@ __int64 __fastcall MNDrawHilite(__int64 a1, __int64 a2)
     {
       v5 = **(_QWORD **)a1;
     }
-    if ( (unsigned int)MNIsUAHMenu(v5, a2, 0LL) || !MNIsCachedBmpOnly(v6) )
+    if ( (unsigned int)MNIsUAHMenu(v5) || !MNIsCachedBmpOnly(v6) )
     {
       return 1;
     }

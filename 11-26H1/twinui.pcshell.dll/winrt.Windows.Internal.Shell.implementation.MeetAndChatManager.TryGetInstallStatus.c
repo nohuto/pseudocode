@@ -29,7 +29,7 @@ __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::MeetAndChat
   {
     LODWORD(v10) = winrt::impl::consume_Windows_Foundation_IAsyncInfo<winrt::Windows::Foundation::IAsyncOperation<bool>>::Status((__int64 (__fastcall ****)(_QWORD, __int64 *, __int64 *))(a1 + 264));
     v4 = winrt::impl::create_and_initialize<winrt::Windows::Internal::Shell::implementation::MeetAndChatInstallStatus,enum winrt::Windows::Foundation::AsyncStatus,winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallProgress &,winrt::Windows::Internal::Shell::MeetAndChat::MeetAndChatInstallResult &>(
-           (unsigned int *)&v10,
+           (__int64)&v10,
            a1 + 240,
            (_QWORD *)(a1 + 256));
     v5 = (__int64 **)&v9;

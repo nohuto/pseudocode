@@ -37,7 +37,7 @@ __int64 __fastcall MmManagePartitionNodeInformation(__int64 *a1, unsigned int *a
   v18 = 72 * v8;
   if ( a3 )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v8);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, v9, 1766746445LL, CurrentProcessorColor | 0x80000000);
     v6 = PoolMm;
     if ( !PoolMm )

@@ -475,7 +475,7 @@ LABEL_37:
         v66 = v65;
       }
       v115 = v66;
-      inserted = ObCreateObject(v103, SeTokenObjectType, (__int64)v119, 1u, 0, v64 + 1168, v64 + 1168 + v66, 0, &Object);
+      inserted = ObCreateObject(v103, SeTokenObjectType, (__int64)v119, 1, 0, v64 + 1168, v64 + 1168 + v66, 0, &Object);
       if ( inserted < 0 )
       {
         ExFreePoolWithTag(v57, 0);

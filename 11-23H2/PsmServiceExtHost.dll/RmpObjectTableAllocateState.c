@@ -30,7 +30,7 @@ __int64 __fastcall RmpObjectTableAllocateState(unsigned __int64 a1)
     {
       v2 = 4LL;
     }
-    v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v2, 0LL);
+    v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v2);
     v3 = 0;
     if ( v5 )
     {
@@ -95,7 +95,7 @@ __int64 __fastcall RmpObjectTableAllocateState(unsigned __int64 a1)
       *(_QWORD *)(a1 + 8) = v5;
       if ( v13 )
       {
-        CempHeapFreeForHashTable(v13, 0LL);
+        CempHeapFreeForHashTable(v13);
       }
     }
     else if ( *(_DWORD *)(a1 + 4) < 0x20u )

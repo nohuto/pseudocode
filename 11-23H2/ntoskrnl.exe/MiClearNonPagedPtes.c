@@ -121,7 +121,7 @@ LABEL_13:
       MiLogNonPagedPoolReleaseEvent((_QWORD *)v25[23]);
       v19 = v25[23];
     }
-    MiReturnPhysicalPoolPages(v19, 2u);
+    MiReturnPhysicalPoolPages(v19, 2);
   }
   if ( v25[24] )
   {

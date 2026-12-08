@@ -9,14 +9,14 @@
  *     <none>
  */
 
-char __fastcall ShouldVirtualizeIconCursorSize(struct tagCURSOR *a1, __int64 a2, __int64 a3, __int64 a4)
+char __fastcall ShouldVirtualizeIconCursorSize(struct tagCURSOR *a1, __int64 a2)
 {
-  char v4; // bl
+  char v2; // bl
 
-  v4 = 1;
+  v2 = 1;
   if ( *((_WORD *)a1 + 37) != 1 )
   {
-    return *((_WORD *)a1 + 36) == *(_WORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 42540);
+    return *((_WORD *)a1 + 36) == *(_WORD *)(W32GetUserSessionState(a1, a2) + 42540);
   }
-  return v4;
+  return v2;
 }

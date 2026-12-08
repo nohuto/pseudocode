@@ -71,7 +71,7 @@ void __fastcall SendCaptureStateNotificationsWorker(__int16 *a1)
   v2 = *((_QWORD *)a1 + 168);
   v33 = v2;
   v34 = 0LL;
-  v3 = KeAbPreAcquire((__int64)(a1 + 344), 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)(a1 + 344), 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 172, 0LL) )
   {
@@ -111,7 +111,7 @@ void __fastcall SendCaptureStateNotificationsWorker(__int16 *a1)
         CurrentThread = KeGetCurrentThread();
         v12 = GuidEntryByGuid + 83;
         --CurrentThread->KernelApcDisable;
-        v13 = KeAbPreAcquire((__int64)(GuidEntryByGuid + 83), 0LL, 0LL);
+        v13 = KeAbPreAcquire((__int64)(GuidEntryByGuid + 83), 0LL);
         v14 = v13;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v12, 0LL) )
         {
@@ -180,7 +180,7 @@ LABEL_31:
           if ( *((_DWORD *)a1 + 80) )
           {
             Parameters.NoWakeTolerance = -1LL;
-            v26 = KeAbPreAcquire((__int64)(a1 + 344), 0LL, 0LL);
+            v26 = KeAbPreAcquire((__int64)(a1 + 344), 0LL);
             v27 = v26;
             if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 172, 0LL) )
             {

@@ -103,7 +103,7 @@ LABEL_27:
     {
 LABEL_29:
       *Buffer = 0;
-      invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+      invalid_parameter();
       return 34;
     }
     *v8 = 0;
@@ -111,7 +111,7 @@ LABEL_29:
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 22;
   }
 }

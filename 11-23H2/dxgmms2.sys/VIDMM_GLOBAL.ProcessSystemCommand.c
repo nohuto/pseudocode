@@ -120,7 +120,7 @@ __int64 __fastcall VIDMM_GLOBAL::ProcessSystemCommand(
   __int64 v61; // rdx
   __int64 v62; // r8
   struct VIDMM_DEVICE *v63; // rdx
-  __int64 **v64; // rdx
+  __int64 v64; // rdx
   __int64 **v65; // rbx
   __int64 k; // rbx
   __int64 v67; // rcx
@@ -265,7 +265,7 @@ __int64 __fastcall VIDMM_GLOBAL::ProcessSystemCommand(
       VIDMM_GLOBAL::CleanupPrimaryAllocation((VIDMM_GLOBAL *)v8, *((struct _VIDMM_GLOBAL_ALLOC **)a2 + 5));
       goto LABEL_155;
     case 104:
-      v64 = (__int64 **)*((_QWORD *)a2 + 2);
+      v64 = *((_QWORD *)a2 + 2);
       v99 = 0;
       v101 = 0LL;
       inited = VIDMM_GLOBAL::PageInOneAllocation((__int64)this, v64, 4LL, 0, &v99, (__int64 ***)&v101, 0, -1LL);
@@ -380,15 +380,7 @@ LABEL_110:
       if ( inited < 0 )
       {
         WdLogSingleEntry1(1LL, 10581LL);
-        DxgkLogInternalTriageEvent(
-          v55,
-          0x40000LL,
-          v56,
-          (__int64)L"Failed to initialize paging process",
-          10581LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v55, 0x40000LL, v56);
       }
       goto LABEL_155;
     case 120:

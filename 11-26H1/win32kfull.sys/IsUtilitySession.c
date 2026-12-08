@@ -11,16 +11,15 @@
 
 __int64 IsUtilitySession(void)
 {
-  int v0; // edx
-  int v1; // ecx
-  __int64 v2; // r8
-  unsigned int v3; // ebx
+  __int64 v0; // rdx
+  __int64 v1; // rcx
+  unsigned int v2; // ebx
 
-  v3 = 0;
+  v2 = 0;
   if ( !(unsigned int)Feature_UtilitySession__private_IsEnabledDeviceUsageNoInline() )
   {
     return 0LL;
   }
-  LOBYTE(v3) = *(_DWORD *)(W32GetUserSessionState(v1, v0, v2) + 69984) != 0;
-  return v3;
+  LOBYTE(v2) = *(_DWORD *)(W32GetUserSessionState(v1, v0) + 69984) != 0;
+  return v2;
 }

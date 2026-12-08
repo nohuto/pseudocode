@@ -9,17 +9,17 @@
  *     IsPointerInputMessage
  */
 
-__int64 __fastcall IsPointerInputMessageWithState(int a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall IsPointerInputMessageWithState(int a1)
 {
-  BOOL v4; // eax
-  int v5; // ecx
-  unsigned int v6; // edx
+  BOOL v1; // eax
+  int v2; // ecx
+  unsigned int v3; // edx
 
-  v4 = IsPointerInputMessage(a1, a2, a3, a4);
-  v6 = 0;
-  if ( v4 )
+  v1 = IsPointerInputMessage(a1);
+  v3 = 0;
+  if ( v1 )
   {
-    return v5 != 595;
+    return v2 != 595;
   }
-  return v6;
+  return v3;
 }

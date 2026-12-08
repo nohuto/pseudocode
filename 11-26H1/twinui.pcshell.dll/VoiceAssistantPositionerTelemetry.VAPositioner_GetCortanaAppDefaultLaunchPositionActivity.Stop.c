@@ -21,40 +21,39 @@ void __fastcall VoiceAssistantPositionerTelemetry::VAPositioner_GetCortanaAppDef
   __int64 v8; // rdi
   __int64 v9; // rcx
   const struct _tlgProvider_t *v10; // rax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  LONG v13; // ecx
-  const GUID *v14; // r8
-  __int64 v15; // rcx
-  const struct _tlgProvider_t *v16; // rax
-  __int64 v17; // rdi
-  LONG v18; // ecx
+  __int64 v11; // r9
+  LONG v12; // ecx
+  const GUID *v13; // r8
+  __int64 v14; // rcx
+  const struct _tlgProvider_t *v15; // rax
+  __int64 v16; // rdi
+  LONG v17; // ecx
   DWORD CurrentThreadId; // eax
-  __int64 v20; // r8
-  __int64 v21; // r9
-  LONG v22; // [rsp+E0h] [rbp-80h] BYREF
-  LONG v23; // [rsp+E4h] [rbp-7Ch] BYREF
-  LONG v24; // [rsp+E8h] [rbp-78h] BYREF
-  LONG v25; // [rsp+ECh] [rbp-74h] BYREF
-  LONG v26; // [rsp+F0h] [rbp-70h] BYREF
-  LONG v27; // [rsp+F4h] [rbp-6Ch] BYREF
-  LONG v28; // [rsp+F8h] [rbp-68h] BYREF
-  LONG v29; // [rsp+FCh] [rbp-64h] BYREF
+  __int64 v19; // r8
+  __int64 v20; // r9
+  LONG v21; // [rsp+E0h] [rbp-80h] BYREF
+  LONG v22; // [rsp+E4h] [rbp-7Ch] BYREF
+  LONG v23; // [rsp+E8h] [rbp-78h] BYREF
+  LONG v24; // [rsp+ECh] [rbp-74h] BYREF
+  LONG v25; // [rsp+F0h] [rbp-70h] BYREF
+  LONG v26; // [rsp+F4h] [rbp-6Ch] BYREF
+  LONG v27; // [rsp+F8h] [rbp-68h] BYREF
+  LONG v28; // [rsp+FCh] [rbp-64h] BYREF
   LONG top; // [rsp+100h] [rbp-60h] BYREF
   LONG left; // [rsp+104h] [rbp-5Ch] BYREF
   LONG bottom; // [rsp+108h] [rbp-58h] BYREF
-  LONG v33; // [rsp+10Ch] [rbp-54h] BYREF
-  __int64 v34; // [rsp+110h] [rbp-50h] BYREF
-  const WCHAR *v35; // [rsp+118h] [rbp-48h] BYREF
-  const wchar_t *v36; // [rsp+120h] [rbp-40h] BYREF
-  const WCHAR *v37; // [rsp+128h] [rbp-38h] BYREF
-  const wchar_t *v38; // [rsp+130h] [rbp-30h] BYREF
-  const wchar_t *v39; // [rsp+138h] [rbp-28h] BYREF
-  const WCHAR *v40; // [rsp+140h] [rbp-20h] BYREF
-  const wchar_t *v41; // [rsp+148h] [rbp-18h] BYREF
-  const wchar_t *v42; // [rsp+150h] [rbp-10h] BYREF
-  __int64 v43; // [rsp+158h] [rbp-8h] BYREF
-  LONG v44; // [rsp+180h] [rbp+20h] BYREF
+  LONG v32; // [rsp+10Ch] [rbp-54h] BYREF
+  __int64 v33; // [rsp+110h] [rbp-50h] BYREF
+  const WCHAR *v34; // [rsp+118h] [rbp-48h] BYREF
+  const wchar_t *v35; // [rsp+120h] [rbp-40h] BYREF
+  const WCHAR *v36; // [rsp+128h] [rbp-38h] BYREF
+  const wchar_t *v37; // [rsp+130h] [rbp-30h] BYREF
+  const wchar_t *v38; // [rsp+138h] [rbp-28h] BYREF
+  const WCHAR *v39; // [rsp+140h] [rbp-20h] BYREF
+  const wchar_t *v40; // [rsp+148h] [rbp-18h] BYREF
+  const wchar_t *v41; // [rsp+150h] [rbp-10h] BYREF
+  __int64 v42; // [rsp+158h] [rbp-8h] BYREF
+  LONG v43; // [rsp+180h] [rbp+20h] BYREF
   LONG right; // [rsp+198h] [rbp+38h] BYREF
 
   v3 = *((_QWORD *)this + 34);
@@ -63,43 +62,41 @@ void __fastcall VoiceAssistantPositionerTelemetry::VAPositioner_GetCortanaAppDef
   {
     wil::ActivityBase<TaskFlowDataEngineTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
     v10 = WindowManagementLogging::Provider(v9);
-    if ( *(_DWORD *)v10 > 4u && tlgKeywordOn((__int64)v10, 0x400000000000LL, v11, v10) )
+    if ( *(_DWORD *)v10 > 4u && tlgKeywordOn((__int64)v10, 0x400000000000LL) )
     {
       right = a3->right;
       top = a3->top;
       left = a3->left;
       bottom = a2->bottom;
-      v33 = a2->right;
-      v22 = a2->top;
-      v23 = a2->left;
-      v13 = a3->bottom;
-      v14 = (const GUID *)(*((_QWORD *)this + 34) + 8LL);
-      v35 = *(const WCHAR **)(v8 + 120);
-      v36 = *(const wchar_t **)(v8 + 112);
-      v24 = *(_DWORD *)(v8 + 104);
-      v37 = *(const WCHAR **)(v8 + 96);
-      v38 = *(const wchar_t **)(v8 + 88);
-      v25 = *(_DWORD *)(v8 + 80);
-      v39 = *(const wchar_t **)(v8 + 72);
-      v26 = *(_DWORD *)(v8 + 32);
-      v40 = *(const WCHAR **)(v8 + 24);
-      v27 = *(_DWORD *)v8;
-      v41 = *(const wchar_t **)(v8 + 128);
-      v28 = *(_DWORD *)(v8 + 64);
-      v42 = *(const wchar_t **)(v8 + 56);
-      v29 = *(_DWORD *)(v8 + 8);
-      v44 = v13;
-      v43 = 0x1000000LL;
-      v34 = 50331648LL;
+      v32 = a2->right;
+      v21 = a2->top;
+      v22 = a2->left;
+      v12 = a3->bottom;
+      v13 = (const GUID *)(*((_QWORD *)this + 34) + 8LL);
+      v34 = *(const WCHAR **)(v8 + 120);
+      v35 = *(const wchar_t **)(v8 + 112);
+      v23 = *(_DWORD *)(v8 + 104);
+      v36 = *(const WCHAR **)(v8 + 96);
+      v37 = *(const wchar_t **)(v8 + 88);
+      v24 = *(_DWORD *)(v8 + 80);
+      v38 = *(const wchar_t **)(v8 + 72);
+      v25 = *(_DWORD *)(v8 + 32);
+      v39 = *(const WCHAR **)(v8 + 24);
+      v26 = *(_DWORD *)v8;
+      v40 = *(const wchar_t **)(v8 + 128);
+      v27 = *(_DWORD *)(v8 + 64);
+      v41 = *(const wchar_t **)(v8 + 56);
+      v28 = *(_DWORD *)(v8 + 8);
+      v43 = v12;
+      v42 = 0x1000000LL;
+      v33 = 50331648LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v12,
+        v11,
         byte_180866305,
-        v14,
-        v12,
-        (__int64)&v34,
-        (__int64)&v43,
-        (__int64)&v29,
-        &v42,
+        v13,
+        v11,
+        (__int64)&v33,
+        (__int64)&v42,
         (__int64)&v28,
         &v41,
         (__int64)&v27,
@@ -108,47 +105,50 @@ void __fastcall VoiceAssistantPositionerTelemetry::VAPositioner_GetCortanaAppDef
         &v39,
         (__int64)&v25,
         &v38,
-        &v37,
         (__int64)&v24,
+        &v37,
         &v36,
-        &v35,
         (__int64)&v23,
+        &v35,
+        &v34,
         (__int64)&v22,
-        (__int64)&v33,
+        (__int64)&v21,
+        (__int64)&v32,
         (__int64)&bottom,
         (__int64)&left,
         (__int64)&top,
         (__int64)&right,
-        (__int64)&v44);
+        (__int64)&v43);
     }
   }
   else
   {
     wil::ActivityBase<TaskFlowDataEngineTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
-    v16 = WindowManagementLogging::Provider(v15);
-    v17 = (__int64)v16;
-    if ( *(_DWORD *)v16 > 4u && tlgKeywordOn((__int64)v16, 0x400000000000LL) )
+    v15 = WindowManagementLogging::Provider(v14);
+    v16 = (__int64)v15;
+    if ( *(_DWORD *)v15 > 4u && tlgKeywordOn((__int64)v15, 0x400000000000LL) )
     {
-      v18 = a3->bottom;
+      v17 = a3->bottom;
       right = a3->right;
-      v29 = a3->top;
-      v28 = a3->left;
-      v27 = a2->bottom;
-      v26 = a2->right;
-      v25 = a2->top;
-      v24 = a2->left;
-      v44 = v18;
+      v28 = a3->top;
+      v27 = a3->left;
+      v26 = a2->bottom;
+      v25 = a2->right;
+      v24 = a2->top;
+      v23 = a2->left;
+      v43 = v17;
       CurrentThreadId = GetCurrentThreadId();
-      v20 = *((_QWORD *)this + 34);
-      v23 = CurrentThreadId;
-      v22 = *(_DWORD *)(v20 + 72);
-      v34 = 50331648LL;
+      v19 = *((_QWORD *)this + 34);
+      v22 = CurrentThreadId;
+      v21 = *(_DWORD *)(v19 + 72);
+      v33 = 50331648LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v17,
+        v16,
         byte_180866500,
-        (const GUID *)(v20 + 8),
-        v21,
-        (__int64)&v34,
+        (const GUID *)(v19 + 8),
+        v20,
+        (__int64)&v33,
+        (__int64)&v21,
         (__int64)&v22,
         (__int64)&v23,
         (__int64)&v24,
@@ -156,9 +156,8 @@ void __fastcall VoiceAssistantPositionerTelemetry::VAPositioner_GetCortanaAppDef
         (__int64)&v26,
         (__int64)&v27,
         (__int64)&v28,
-        (__int64)&v29,
         (__int64)&right,
-        (__int64)&v44);
+        (__int64)&v43);
     }
   }
   wil::ActivityBase<TaskbarLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread((__int64)this);

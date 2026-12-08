@@ -54,7 +54,7 @@ void __fastcall MiProtectNonPagedPool(volatile __int64 *a1, unsigned int a2, __i
       v15 = _InterlockedExchange64(a1, TransitionPte);
       if ( (unsigned __int64)a1 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)a1 <= 0xFFFFF6FB7DBED7F8uLL )
       {
-        MiWritePteShadow((__int64)a1, TransitionPte);
+        MiWritePteShadow((__int64)a1);
       }
       if ( (v15 & 0x200) != 0 )
       {

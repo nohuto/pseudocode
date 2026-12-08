@@ -45,14 +45,13 @@ char __fastcall GetActionTopology(
   char v30; // bl
   bool v31; // al
   struct CMonitorTopology *Current; // rax
-  int v33; // edx
-  __int64 v34; // r8
-  bool v35; // zf
-  int v36; // ebp
-  UINT v37; // esi
-  char v38; // di
-  __int64 v39; // rax
-  CMonitorTopology *v40; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v33; // rdx
+  bool v34; // zf
+  int v35; // ebp
+  UINT v36; // esi
+  char v37; // di
+  __int64 v38; // rax
+  CMonitorTopology *v39; // [rsp+70h] [rbp+8h] BYREF
 
   kinds = a1->kinds;
   v5 = 0LL;
@@ -69,7 +68,7 @@ char __fastcall GetActionTopology(
       v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
       if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v11 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3) + 70528);
+        v11 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 70528);
         WPP_RECORDER_AND_TRACE_SF_(
           WPP_GLOBAL_Control->Logger,
           v9,
@@ -86,7 +85,7 @@ char __fastcall GetActionTopology(
     {
       if ( (_DWORD)a1 )
       {
-        LastInterceptedTopology = DesktopRecalc::GetLastInterceptedTopology(a3, a2, (__int64)a3, (__int64)a4);
+        LastInterceptedTopology = DesktopRecalc::GetLastInterceptedTopology(a3, a2);
         v5 = LastInterceptedTopology;
         if ( !LastInterceptedTopology )
         {
@@ -96,7 +95,7 @@ char __fastcall GetActionTopology(
           v14 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
           if ( v13 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            v15 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3) + 70528);
+            v15 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 70528);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
               v13,
@@ -118,7 +117,7 @@ char __fastcall GetActionTopology(
           v18 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
           if ( v17 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3);
+            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
             WPP_RECORDER_AND_TRACE_SF_D(
               WPP_GLOBAL_Control->Logger,
               v17,
@@ -144,7 +143,7 @@ char __fastcall GetActionTopology(
         v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v20 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v22 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3) + 70528);
+          v22 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 70528);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v20,
@@ -165,7 +164,7 @@ char __fastcall GetActionTopology(
         v24 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v23 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v25 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3) + 70528);
+          v25 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 70528);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v23,
@@ -186,7 +185,7 @@ char __fastcall GetActionTopology(
         v27 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v26 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v28 = *(void **)(W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, (_DWORD)a2, a3) + 70528);
+          v28 = *(void **)(W32GetUserSessionState(WPP_GLOBAL_Control, a2) + 70528);
           WPP_RECORDER_AND_TRACE_SF_(
             WPP_GLOBAL_Control->Logger,
             v26,
@@ -205,15 +204,15 @@ char __fastcall GetActionTopology(
   v31 = (v8->kinds & 0x200) == 0 || !v7;
   if ( !v5 && v31 )
   {
-    Current = CTopologyManager::GetCurrent((__int64)a1, (__int64)a2, (__int64)a3, (__int64)a4);
-    v35 = (v8->kinds & 0x200) == 0;
+    Current = CTopologyManager::GetCurrent((__int64)a1, (__int64)a2);
+    v34 = (v8->kinds & 0x200) == 0;
     v5 = Current;
-    v40 = Current;
-    if ( !v35 && !v7 )
+    v39 = Current;
+    if ( !v34 && !v7 )
     {
-      v36 = *((_DWORD *)Current + 3);
-      v37 = v8->monitorTopologyId;
-      if ( v37 != v36 )
+      v35 = *((_DWORD *)Current + 3);
+      v36 = v8->monitorTopologyId;
+      if ( v36 != v35 )
       {
         if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           || (WPP_GLOBAL_Control->Flags[0] & 8) == 0
@@ -221,28 +220,28 @@ char __fastcall GetActionTopology(
         {
           v30 = 0;
         }
-        v38 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        v37 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
         if ( v30 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v39 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v33, v34);
+          v38 = W32GetUserSessionState(WPP_GLOBAL_Control, v33);
           WPP_RECORDER_AND_TRACE_SF_DD(
             WPP_GLOBAL_Control->Logger,
             v30,
-            v38,
-            *(void **)(v39 + 70528),
+            v37,
+            *(void **)(v38 + 70528),
             3u,
             4u,
             0x69u,
             (GUID *)&WPP_473e9ae1ddf83ea7c667c0d7270740cf_Traceguids,
-            v37,
-            v36);
+            v36,
+            v35);
         }
-        CCurrentMonitorTopologyPtr::~CCurrentMonitorTopologyPtr(&v40);
+        CCurrentMonitorTopologyPtr::~CCurrentMonitorTopologyPtr(&v39);
         return 0;
       }
     }
     _InterlockedAdd((volatile signed __int32 *)Current, 1u);
-    CCurrentMonitorTopologyPtr::~CCurrentMonitorTopologyPtr(&v40);
+    CCurrentMonitorTopologyPtr::~CCurrentMonitorTopologyPtr(&v39);
   }
   *a4 = v5;
   return 1;

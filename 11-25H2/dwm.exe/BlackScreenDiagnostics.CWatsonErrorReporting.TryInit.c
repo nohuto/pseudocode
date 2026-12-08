@@ -13,9 +13,7 @@
 bool __fastcall BlackScreenDiagnostics::CWatsonErrorReporting::TryInit(HREPORT *phReportHandle)
 {
   HREPORT v3; // r8
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  const WCHAR *v6; // rcx
+  const WCHAR *v4; // rcx
   _WER_REPORT_INFORMATION pReportInformation; // [rsp+20h] [rbp-8B8h] BYREF
 
   if ( !*phReportHandle )
@@ -35,14 +33,11 @@ bool __fastcall BlackScreenDiagnostics::CWatsonErrorReporting::TryInit(HREPORT *
       (__int64)(phReportHandle + 10),
       (__int64)pReportInformation.wzDescription,
       (unsigned __int64)phReportHandle[12]);
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(
-           (__int64)(phReportHandle + 2),
-           v4,
-           v5) )
+    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged((__int64)(phReportHandle + 2)) )
     {
-      v6 = *(const WCHAR **)v6;
+      v4 = *(const WCHAR **)v4;
     }
-    if ( WerReportCreate(v6, WerReportCritical, &pReportInformation, phReportHandle) < 0 )
+    if ( WerReportCreate(v4, WerReportCritical, &pReportInformation, phReportHandle) < 0 )
     {
       *phReportHandle = 0LL;
     }

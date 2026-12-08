@@ -23,7 +23,7 @@ ULONG PopPowerAggregatorNotifyCsStateExited()
   PopBlockSessionSwitch(1, &v4);
   if ( TtmIsEnabled() )
   {
-    TtmNotifyLowPowerStateExited(v4, 0LL);
+    TtmNotifyLowPowerStateExited(v4);
   }
   else
   {

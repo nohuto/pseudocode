@@ -15,56 +15,54 @@ BOOL NtUserRegisterCloakedNotification(HWND WindowHandle, BOOL Register)
   __int64 v4; // rax
   __int64 v5; // rdx
   __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  BOOL v9; // ebx
-  __int64 v10; // rdi
-  int v11; // ecx
-  __int16 v12; // ax
-  __int16 v13; // ax
-  BOOL v14; // r8d
-  _BYTE v16[24]; // [rsp+20h] [rbp-18h] BYREF
+  BOOL v7; // ebx
+  __int64 v8; // rdi
+  int v9; // ecx
+  __int16 v10; // ax
+  __int16 v11; // ax
+  BOOL v12; // r8d
+  _BYTE v14[24]; // [rsp+20h] [rbp-18h] BYREF
 
   EnterSharedCrit(0LL, 0LL);
   v4 = ValidateHwnd((__int64)WindowHandle);
-  v9 = 0;
-  v10 = v4;
+  v7 = 0;
+  v8 = v4;
   if ( v4 )
   {
-    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v16, v5, v7, v8);
-    if ( *(struct tagTHREADINFO **)(v10 + 16) != PtiCurrent() || !IsTopLevelWindow(v10) )
+    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v14, v5);
+    if ( *(struct tagTHREADINFO **)(v8 + 16) != PtiCurrent() || !IsTopLevelWindow(v8) )
     {
-      v11 = 5023;
+      v9 = 5023;
 LABEL_4:
-      UserSetLastError(v11);
-      AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v16);
+      UserSetLastError(v9);
+      AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v14);
       goto LABEL_14;
     }
-    v12 = *(_WORD *)(v10 + 376);
+    v10 = *(_WORD *)(v8 + 376);
     if ( Register )
     {
-      if ( v12 == -1 )
+      if ( v10 == -1 )
       {
-        v11 = 170;
+        v9 = 170;
         goto LABEL_4;
       }
-      v13 = v12 + 1;
+      v11 = v10 + 1;
     }
     else
     {
-      if ( !v12 )
+      if ( !v10 )
       {
 LABEL_13:
-        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v16);
-        v9 = v14;
+        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v14);
+        v7 = v12;
         goto LABEL_14;
       }
-      v13 = v12 - 1;
+      v11 = v10 - 1;
     }
-    *(_WORD *)(v10 + 376) = v13;
+    *(_WORD *)(v8 + 376) = v11;
     goto LABEL_13;
   }
 LABEL_14:
   UserSessionSwitchLeaveCrit(v6, v5);
-  return v9;
+  return v7;
 }

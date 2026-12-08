@@ -111,7 +111,7 @@ LABEL_21:
       v19 = (int)Handle;
       goto LABEL_22;
     }
-    if ( !(unsigned __int8)CmIsStateSeparationEnabled(0LL, (unsigned int)*v7) )
+    if ( !CmIsStateSeparationEnabled() )
     {
       goto LABEL_13;
     }

@@ -13,37 +13,31 @@ __int64 __fastcall winrt::impl::create_and_initialize<winrt::impl::vector_impl<w
         const struct std::nothrow_t *a2)
 {
   _QWORD *v3; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rdx
-  __int64 v8; // r10
-  __int64 v9; // rcx
-  __int64 v10; // rax
+  __int64 v4; // r9
+  __int64 v5; // rdx
+  __int64 v6; // r10
+  __int64 v7; // rcx
+  __int64 v8; // rax
 
   v3 = operator new[](0x48uLL, a2);
   if ( !v3 )
   {
     return 0LL;
   }
-  winrt::impl::producers_base<winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Windows::Foundation::Collections::IVectorView<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Windows::Foundation::Collections::IIterable<winrt::Udwm::Transitions::UserResizeVisual>>>::producers_base<winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Windows::Foundation::Collections::IVectorView<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Windows::Foundation::Collections::IIterable<winrt::Udwm::Transitions::UserResizeVisual>>>(
-    v3 + 2,
-    v4,
-    v5,
-    (__int64)v3);
+  winrt::impl::producers_base<winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Windows::Foundation::Collections::IVectorView<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Windows::Foundation::Collections::IIterable<winrt::Udwm::Transitions::UserResizeVisual>>>::producers_base<winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Windows::Foundation::Collections::IVectorView<winrt::Udwm::Transitions::UserResizeVisual>,winrt::Windows::Foundation::Collections::IIterable<winrt::Udwm::Transitions::UserResizeVisual>>>(v3 + 2);
   _InterlockedIncrement((volatile signed __int32 *)winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>((__int64)&`winrt::get_module_lock'::`2'::s_lock));
-  *(_QWORD *)(v6 + 8) = 1LL;
-  *(_DWORD *)(v6 + 40) = 0;
-  *(_QWORD *)v6 = &winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>::`vftable';
-  v7 = a1[2];
-  a1[2] = v8;
-  v9 = a1[1];
-  a1[1] = v8;
-  v10 = *a1;
-  *a1 = v8;
-  *(_QWORD *)(v6 + 48) = v10;
-  *(_QWORD *)(v6 + 56) = v9;
-  *(_QWORD *)(v6 + 64) = v7;
-  *(_QWORD *)v6 = &winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>::`vftable';
-  return v6;
+  *(_QWORD *)(v4 + 8) = 1LL;
+  *(_DWORD *)(v4 + 40) = 0;
+  *(_QWORD *)v4 = &winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>::`vftable';
+  v5 = a1[2];
+  a1[2] = v6;
+  v7 = a1[1];
+  a1[1] = v6;
+  v8 = *a1;
+  *a1 = v6;
+  *(_QWORD *)(v4 + 48) = v8;
+  *(_QWORD *)(v4 + 56) = v7;
+  *(_QWORD *)(v4 + 64) = v5;
+  *(_QWORD *)v4 = &winrt::impl::vector_impl<winrt::Udwm::Transitions::UserResizeVisual,std::vector<winrt::Udwm::Transitions::UserResizeVisual>,winrt::impl::single_threaded_collection_base>::`vftable';
+  return v4;
 }

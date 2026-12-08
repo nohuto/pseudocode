@@ -41,39 +41,36 @@ __int64 __fastcall MiRemovePhysicalMemory(unsigned __int64 a1, __int64 a2, int a
   struct _KTHREAD *CurrentThread; // rax
   unsigned __int64 v12; // r15
   char v13; // r8
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v18; // [rsp+30h] [rbp-A9h] BYREF
-  _BYTE v19[16]; // [rsp+40h] [rbp-99h] BYREF
-  unsigned __int64 v20; // [rsp+50h] [rbp-89h]
-  unsigned __int64 v21; // [rsp+58h] [rbp-81h]
-  __int64 v22; // [rsp+60h] [rbp-79h]
-  int v23; // [rsp+68h] [rbp-71h]
-  ULONG *v24; // [rsp+70h] [rbp-69h]
-  __int64 v25; // [rsp+A8h] [rbp-31h]
-  char v26; // [rsp+B0h] [rbp-29h] BYREF
+  __int64 v15; // [rsp+30h] [rbp-A9h] BYREF
+  _BYTE v16[16]; // [rsp+40h] [rbp-99h] BYREF
+  unsigned __int64 v17; // [rsp+50h] [rbp-89h]
+  unsigned __int64 v18; // [rsp+58h] [rbp-81h]
+  __int64 v19; // [rsp+60h] [rbp-79h]
+  int v20; // [rsp+68h] [rbp-71h]
+  ULONG *v21; // [rsp+70h] [rbp-69h]
+  __int64 v22; // [rsp+A8h] [rbp-31h]
+  char v23; // [rsp+B0h] [rbp-29h] BYREF
 
-  v18 = a2;
+  v15 = a2;
   v4 = a2;
-  memset_0(v19, 0, 0xB0uLL);
+  memset_0(v16, 0, 0xB0uLL);
   if ( (a3 & 0x40) != 0 )
   {
     v6 = &MiSystemPartition;
   }
   else
   {
-    v4 = v18;
+    v4 = v15;
     v6 = (ULONG *)*((_QWORD *)qword_140E30208 + ((*(_QWORD *)(48 * a1 - 0x21FFFFFFFFD8LL) >> 43) & 0x3FFLL));
   }
-  v25 = 0LL;
-  v21 = v4 + a1;
+  v22 = 0LL;
+  v18 = v4 + a1;
   v7 = 2LL;
-  v8 = &v26;
-  v23 = a3;
-  v20 = a1;
-  v22 = v4;
-  v24 = v6;
+  v8 = &v23;
+  v20 = a3;
+  v17 = a1;
+  v19 = v4;
+  v21 = v6;
   do
   {
     *((_QWORD *)v8 + 1) = v8;
@@ -82,54 +79,54 @@ __int64 __fastcall MiRemovePhysicalMemory(unsigned __int64 a1, __int64 a2, int a
     --v7;
   }
   while ( v7 );
-  MiAcquireAddMemoryLocks((__int64)v19);
+  MiAcquireAddMemoryLocks((__int64)v16);
   ++qword_140E2EE78;
   if ( (a3 & 2) != 0 )
   {
     v9 = 0;
     if ( (a3 & 0x40) != 0 )
     {
-      DanglingExtent = MiGetDanglingExtent(&v18);
+      DanglingExtent = MiGetDanglingExtent(&v15);
       a1 = DanglingExtent;
       if ( DanglingExtent == -1LL )
       {
         goto LABEL_27;
       }
-      v22 = v18;
-      v20 = DanglingExtent;
-      v21 = DanglingExtent + v18;
+      v19 = v15;
+      v17 = DanglingExtent;
+      v18 = DanglingExtent + v15;
       v6 = (ULONG *)*((_QWORD *)qword_140E30208 + ((*(_QWORD *)(48 * DanglingExtent - 0x21FFFFFFFFD8LL) >> 43) & 0x3FFLL));
       if ( v6 != &MiSystemPartition )
       {
         CurrentThread = KeGetCurrentThread();
         --CurrentThread->SpecialApcDisable;
-        MiReleaseAddMemoryLocks((__int64)v19);
-        v24 = v6;
-        MiAcquireAddMemoryLocks((__int64)v19);
+        MiReleaseAddMemoryLocks((__int64)v16);
+        v21 = v6;
+        MiAcquireAddMemoryLocks((__int64)v16);
         KeLeaveGuardedRegion();
       }
-      v4 = v18;
+      v4 = v15;
     }
     goto LABEL_22;
   }
-  if ( !(unsigned int)MiEntireRangeAlreadyExists(v20, v21) )
+  if ( !(unsigned int)MiEntireRangeAlreadyExists(v17, v18) )
   {
     v9 = -1073741800;
     goto LABEL_27;
   }
-  v9 = MiAcquireRemoveMemoryResources((__int64)v19);
+  v9 = MiAcquireRemoveMemoryResources((__int64)v16);
   if ( v9 >= 0 )
   {
-    MiReleaseAddMemoryLocks((__int64)v19);
+    MiReleaseAddMemoryLocks((__int64)v16);
     v9 = KeConfigureDynamicMemory(a1, v4 + a1 - 1, 32);
-    MiAcquireAddMemoryLocks((__int64)v19);
+    MiAcquireAddMemoryLocks((__int64)v16);
     if ( v9 >= 0 )
     {
-      v12 = v22;
-      if ( (v23 & 0x80000) == 0 )
+      v12 = v19;
+      if ( (v20 & 0x80000) == 0 )
       {
-        MiReduceCommitLimits((__int64)&MiSystemPartition, v22, v22);
-        if ( (v23 & 0x400000) != 0 )
+        MiReduceCommitLimits((__int64)&MiSystemPartition, v19, v19);
+        if ( (v20 & 0x400000) != 0 )
         {
           v13 = 16;
         }
@@ -139,13 +136,13 @@ __int64 __fastcall MiRemovePhysicalMemory(unsigned __int64 a1, __int64 a2, int a
         }
         MiReturnCommit((__int64)&MiSystemPartition, v12, v13);
       }
-      MiClearMirrorBitmaps(v20, v12);
-      MiPerformMemoryChange((__int64)v19);
+      MiClearMirrorBitmaps(v17, v12);
+      MiPerformMemoryChange((__int64)v16);
 LABEL_22:
-      MiUnmapPfns((__int64)v19);
+      MiUnmapPfns((__int64)v16);
       if ( (a3 & 2) == 0 )
       {
-        MiNotifyMemoryChange((__int64)v19);
+        MiNotifyMemoryChange((__int64)v16);
         if ( (a3 & 0x10000) != 0 )
         {
           MiPartitionDeleteMemoryNode((__int64)v6, a1, v4);
@@ -153,14 +150,14 @@ LABEL_22:
         }
         if ( (a3 & 0x100000) == 0 )
         {
-          MiFlushEntireTbDueToAttributeChange(v15, v14, v16);
-          MiFlushCacheRange((_QWORD *)a1, v4);
+          MiFlushEntireTbDueToAttributeChange();
+          MiFlushCacheRange(a1, v4);
         }
       }
     }
   }
 LABEL_27:
-  MiReturnAddMemoryResources((__int64)v19);
+  MiReturnAddMemoryResources((__int64)v16);
   if ( v9 >= 0 && (a3 & 0x10) == 0 && (a3 & 0x100002) == 0 )
   {
     IoUpdateDumpPhysicalRanges();

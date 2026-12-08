@@ -28,7 +28,7 @@ char __fastcall ObpAuditObjectAccess(__int64 a1, __int64 a2, __int64 *a3, _BYTE 
   {
     return 1;
   }
-  HandleExtraInfo = (int *)ExpGetHandleExtraInfo((unsigned int *)a1, a2, (__int64)a3);
+  HandleExtraInfo = (int *)ExpGetHandleExtraInfo((unsigned int *)a1, a2);
   if ( !HandleExtraInfo )
   {
     return 1;

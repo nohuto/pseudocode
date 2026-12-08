@@ -40,8 +40,7 @@ void __fastcall DataPersistence::CDataPersistence::~CDataPersistence(DataPersist
       {
         v3 = CSimpleHashTable<unsigned short const *,enum PERSISTED_APPLICATION_DATA_FLAGS,CStringHashPolicy,CStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::s_EnumAdaptor<_lambda_a26d87c5bec86ab17bade1aa63613316_>(
                (__int64)&v10,
-               (LPVOID *)(v4 + 8 + 24 * v5),
-               v4 + 8 * (3 * v5 + 2));
+               (LPVOID *)(v4 + 8 + 24 * v5));
         v4 = *((_QWORD *)v2 + 2);
       }
       v5 = (unsigned int)(v5 + 1);

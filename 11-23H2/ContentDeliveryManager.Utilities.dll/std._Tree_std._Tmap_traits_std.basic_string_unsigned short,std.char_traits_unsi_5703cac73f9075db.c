@@ -28,9 +28,8 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::l
   __int64 result; // rax
   __int64 i; // rax
   __int64 v17; // rcx
-  __int64 v18; // r8
-  int v19; // [rsp+20h] [rbp-28h]
-  __int64 v20; // [rsp+50h] [rbp+8h] BYREF
+  int v18; // [rsp+20h] [rbp-28h]
+  __int64 v19; // [rsp+50h] [rbp+8h] BYREF
 
   v8 = *a1;
   v9 = *(_QWORD *)(*a1 + 8);
@@ -57,13 +56,12 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::l
     {
       if ( v8 == *(_QWORD *)*a1 )
       {
-        LOBYTE(a3) = 1;
         *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_at<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
                            a1,
-                           &v20,
-                           a3,
+                           &v19,
+                           1,
                            (_QWORD *)v8,
-                           v19,
+                           v18,
                            a5);
         *(_BYTE *)(a2 + 8) = 1;
         return a2;
@@ -98,13 +96,12 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::l
     }
     else
     {
-      LOBYTE(v18) = v10;
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,std::wstring,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::wstring>>,0>>::_Insert_at<std::pair<std::wstring const,std::wstring> &,std::_Tree_node<std::pair<std::wstring const,std::wstring>,void *> *>(
                          a1,
-                         &v20,
-                         v18,
+                         &v19,
+                         v10,
                          (_QWORD *)v8,
-                         v19,
+                         v18,
                          a5);
       *(_BYTE *)(a2 + 8) = 1;
     }

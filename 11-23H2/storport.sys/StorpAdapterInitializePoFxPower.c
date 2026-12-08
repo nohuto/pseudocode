@@ -32,7 +32,7 @@ __int64 __fastcall StorpAdapterInitializePoFxPower(__int64 a1, __int64 a2, bool 
   _DWORD *Pool; // r14
   POHANDLE v18; // rax
   int v19; // eax
-  __int64 v20; // r8
+  unsigned __int8 v20; // r8
   int v21; // eax
   unsigned __int8 v22; // r8
   bool v23; // cl
@@ -123,9 +123,9 @@ __int64 __fastcall StorpAdapterInitializePoFxPower(__int64 a1, __int64 a2, bool 
     }
     *((_QWORD *)Pool + 1) = Pool + 36;
     memmove(Pool + 36, (const void *)a2, v16);
-    LOBYTE(v20) = *(_BYTE *)(v6 + 107);
-    if ( (((*(_BYTE *)(a2 + 12) & 4) != 0) & ((unsigned __int8)v20 >> 3)) != 0
-      && (v21 = RaidSetD3Cold(*(_DEVICE_OBJECT **)(v6 + 8), 1, v20), LOBYTE(v20) = *(_BYTE *)(v6 + 107), v21 >= 0) )
+    v20 = *(_BYTE *)(v6 + 107);
+    if ( (((*(_BYTE *)(a2 + 12) & 4) != 0) & (v20 >> 3)) != 0
+      && (v21 = RaidSetD3Cold(*(_DEVICE_OBJECT **)(v6 + 8), 1), v20 = *(_BYTE *)(v6 + 107), v21 >= 0) )
     {
       v22 = v20 | 0x10;
       *(_BYTE *)(v6 + 107) = v22;

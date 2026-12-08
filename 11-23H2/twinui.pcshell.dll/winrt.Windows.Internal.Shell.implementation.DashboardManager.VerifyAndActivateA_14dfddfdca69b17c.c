@@ -126,7 +126,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
           (__int64 *)a1 + 2);
         a1[24] = 0;
         *((_QWORD *)a1 + 4) = a1 + 24;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)(a1 + 32)) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -213,7 +213,7 @@ LABEL_6:
                       (__int64)(a1 + 432),
                       (__int64)v20);
               *((_QWORD *)a1 + 52) = v22;
-              if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v22) )
+              if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
               {
                 v23 = 6;
 LABEL_15:
@@ -245,7 +245,7 @@ LABEL_21:
                       (__int64)(a1 + 488),
                       (__int64)v31);
               *((_QWORD *)a1 + 59) = v22;
-              if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v22) )
+              if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
               {
                 v23 = 8;
                 goto LABEL_15;
@@ -299,7 +299,7 @@ LABEL_26:
                     (__int64)(a1 + 632),
                     (__int64)v25);
             *((_QWORD *)a1 + 77) = v22;
-            if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v22) )
+            if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
             {
               v23 = 10;
               goto LABEL_15;
@@ -321,7 +321,7 @@ LABEL_29:
                     (__int64)(a1 + 696),
                     (__int64)v37);
             *((_QWORD *)a1 + 83) = v22;
-            if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v22) )
+            if ( !winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
             {
               v23 = 12;
               goto LABEL_15;
@@ -336,7 +336,7 @@ LABEL_32:
                     (__int64)(a1 + 744),
                     (__int64)v39);
             *((_QWORD *)a1 + 91) = v41;
-            if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v41) )
+            if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
             {
               *((_WORD *)a1 + 4) = 14;
               winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<bool>>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,CopilotHotkeyManager *>::promise_type>(

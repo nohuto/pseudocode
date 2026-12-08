@@ -75,7 +75,7 @@ NTSTATUS RtlLookupAtomInAtomTable(PVOID AtomTableHandle, PCWSTR AtomName, PRTL_A
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v7 = KeAbPreAcquire((__int64)AtomTableHandle + 8, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)AtomTableHandle + 8, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)AtomTableHandle + 2, 0LL) )
   {
@@ -214,7 +214,7 @@ LABEL_12:
       {
 LABEL_67:
         v48 = KeGetCurrentThread();
-        KeLeaveCriticalRegionThread((__int64)v48);
+        KeLeaveCriticalRegionThread();
         HandlePointer = 0LL;
         v34 = 0LL;
         goto LABEL_29;
@@ -247,7 +247,7 @@ LABEL_67:
         ExfUnblockPushLock(v29, 0LL);
       }
       v47 = KeGetCurrentThread();
-      KeLeaveCriticalRegionThread((__int64)v47);
+      KeLeaveCriticalRegionThread();
       v34 = HandlePointer;
     }
   }
@@ -302,7 +302,7 @@ LABEL_29:
         ExfUnblockPushLock(v23, 0LL);
       }
       v50 = KeGetCurrentThread();
-      KeLeaveCriticalRegionThread((__int64)v50);
+      KeLeaveCriticalRegionThread();
       if ( v21 )
       {
         v32 = 0;
@@ -317,7 +317,7 @@ LABEL_29:
     {
 LABEL_58:
       v51 = KeGetCurrentThread();
-      KeLeaveCriticalRegionThread((__int64)v51);
+      KeLeaveCriticalRegionThread();
     }
     v32 = STATUS_INVALID_HANDLE;
   }
@@ -331,6 +331,6 @@ LABEL_75:
     ExfTryToWakePushLock((volatile signed __int64 *)AtomTableHandle + 1);
   }
   KeAbPostRelease((ULONG_PTR)AtomTableHandle + 8);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v32;
 }

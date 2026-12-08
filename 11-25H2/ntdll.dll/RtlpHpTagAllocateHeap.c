@@ -67,7 +67,7 @@ unsigned __int64 __fastcall RtlpHpTagAllocateHeap(unsigned __int16 *HeapHandle, 
   signed __int64 v46; // rcx
   signed __int64 v47; // rax
   unsigned int v48; // edx
-  __int64 v49; // r8
+  unsigned int v49; // r8d
   unsigned int v50; // ecx
   __int16 v51; // cx
   char *v52; // r8
@@ -578,8 +578,8 @@ LABEL_38:
           }
         }
         v48 = (unsigned __int16)v128;
-        v49 = (unsigned int)(_R11 + 4 * ((_DWORD)v40 - (v32 + 64)));
-        *(_BYTE *)((i & 0xFFFFFFFFFFFFF000uLL) + 0x24) = (unsigned int)v49 >> 5;
+        v49 = _R11 + 4 * ((_DWORD)v40 - (v32 + 64));
+        *(_BYTE *)((i & 0xFFFFFFFFFFFFF000uLL) + 0x24) = v49 >> 5;
         v140 = v49;
         v50 = HIWORD(v128) + v49 * (unsigned __int16)v128;
         v132 = v50;
@@ -677,13 +677,13 @@ LABEL_58:
         }
         else
         {
-          if ( (unsigned int)v49 <= *(unsigned __int16 *)((i & 0xFFFFFFFFFFFFF000uLL) + 0x30) )
+          if ( v49 <= *(unsigned __int16 *)((i & 0xFFFFFFFFFFFFF000uLL) + 0x30) )
           {
 LABEL_47:
             NTHeapInternal = v143 + v50;
             if ( (v15 & 2) != 0 )
             {
-              RtlHeapZero((_OWORD *)(v143 + v50), ((unsigned int)a2 + 15LL) & 0xFFFFFFFFFFFFFFF0uLL, v49, v41);
+              RtlHeapZero((_OWORD *)(v143 + v50), ((unsigned int)a2 + 15LL) & 0xFFFFFFFFFFFFFFF0uLL);
               v48 = (unsigned __int16)v128;
             }
             if ( (unsigned int)a2 < v48 )

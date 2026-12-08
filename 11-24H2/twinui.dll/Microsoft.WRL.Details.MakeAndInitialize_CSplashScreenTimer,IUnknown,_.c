@@ -64,7 +64,7 @@ LABEL_8:
       (*(void (__fastcall **)(volatile int *))(*(_QWORD *)v9 + 8LL))(v9);
       goto LABEL_11;
     }
-    if ( InlineIsEqualGUID(v8, &GUID_4012aa33_9a38_4a1d_99ab_e6b6d5873636, v6 + 2) )
+    if ( InlineIsEqualGUID(v8, &GUID_4012aa33_9a38_4a1d_99ab_e6b6d5873636) )
     {
       v9 = v10;
       goto LABEL_8;

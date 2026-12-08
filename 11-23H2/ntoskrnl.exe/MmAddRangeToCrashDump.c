@@ -44,49 +44,47 @@ __int64 __fastcall MmAddRangeToCrashDump(__int64 a1, unsigned __int64 a2, __int6
   BOOL IsWorkingSetTrimThread; // eax
   int v9; // ecx
   int v10; // eax
-  char *AnyMultiplexedVm; // rbx
+  __int64 AnyMultiplexedVm; // rbx
   int SystemRegionType; // eax
-  __int64 v13; // rcx
-  __int64 v14; // r8
-  char *v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // [rsp+20h] [rbp-99h] BYREF
-  __int64 v18; // [rsp+28h] [rbp-91h]
-  _QWORD v19[22]; // [rsp+30h] [rbp-89h] BYREF
+  int v13; // ecx
+  __int64 v14; // rdx
+  __int64 v15; // [rsp+20h] [rbp-99h] BYREF
+  __int64 v16; // [rsp+28h] [rbp-91h]
+  _QWORD v17[22]; // [rsp+30h] [rbp-89h] BYREF
 
-  memset(v19, 0, sizeof(v19));
-  v18 = 0LL;
+  memset(v17, 0, sizeof(v17));
+  v16 = 0LL;
   if ( !a3 )
   {
     return 0LL;
   }
-  v19[4] = a2;
-  v17 = a1;
-  v19[5] = a3 + a2 - 1;
-  v19[19] = MiFilterCrashDumpPte;
+  v17[4] = a2;
+  v15 = a1;
+  v17[5] = a3 + a2 - 1;
+  v17[19] = MiFilterCrashDumpPte;
   Process = KeGetCurrentThread()->ApcState.Process;
   if ( (HIDWORD(Process[2].Header.WaitListHead.Flink) & 0x1000) != 0 )
   {
     IsWorkingSetTrimThread = MiIsWorkingSetTrimThread();
-    v9 = HIDWORD(v18);
+    v9 = HIDWORD(v16);
     if ( !IsWorkingSetTrimThread )
     {
       v9 = 1;
     }
-    HIDWORD(v18) = v9;
+    HIDWORD(v16) = v9;
   }
-  v19[21] = &v17;
+  v17[21] = &v15;
   LOBYTE(v10) = MiSystemInSingleProcessorMode();
   if ( !v10 )
   {
-    LODWORD(v19[0]) = 7;
-    AnyMultiplexedVm = MiGetAnyMultiplexedVm(5);
+    LODWORD(v17[0]) = 7;
+    AnyMultiplexedVm = (__int64)MiGetAnyMultiplexedVm(5);
     SystemRegionType = MiGetSystemRegionType(a2);
     if ( SystemRegionType > 9 )
     {
       if ( SystemRegionType == 12 )
       {
-        v15 = MiGetAnyMultiplexedVm(1);
+        v13 = 1;
         goto LABEL_29;
       }
       if ( SystemRegionType != 13 )
@@ -95,7 +93,7 @@ __int64 __fastcall MmAddRangeToCrashDump(__int64 a1, unsigned __int64 a2, __int6
         {
           goto LABEL_30;
         }
-        v15 = MiGetAnyMultiplexedVm(4);
+        v13 = 4;
         goto LABEL_29;
       }
     }
@@ -105,11 +103,11 @@ __int64 __fastcall MmAddRangeToCrashDump(__int64 a1, unsigned __int64 a2, __int6
       {
         if ( SystemRegionType == 1 )
         {
-          if ( HIDWORD(v18) )
+          if ( HIDWORD(v16) )
           {
             return 3221225485LL;
           }
-          AnyMultiplexedVm = (char *)MiGetSessionVm(v13, (unsigned int)(SystemRegionType - 1), v14);
+          AnyMultiplexedVm = MiGetSessionVm();
           if ( !AnyMultiplexedVm )
           {
             return 3221225485LL;
@@ -120,33 +118,33 @@ __int64 __fastcall MmAddRangeToCrashDump(__int64 a1, unsigned __int64 a2, __int6
         {
           if ( SystemRegionType == 6 )
           {
-            v15 = MiGetAnyMultiplexedVm(2);
+            v13 = 2;
             goto LABEL_29;
           }
           if ( SystemRegionType == 8 )
           {
-            v15 = MiGetAnyMultiplexedVm(0);
+            v13 = 0;
 LABEL_29:
-            AnyMultiplexedVm = v15;
+            AnyMultiplexedVm = (__int64)MiGetAnyMultiplexedVm(v13);
           }
         }
       }
       else
       {
-        AnyMultiplexedVm = (char *)&Process[1].ActiveProcessors.StaticBitmap[26];
+        AnyMultiplexedVm = (__int64)&Process[1].ActiveProcessors.StaticBitmap[26];
       }
 LABEL_30:
-      v19[3] = AnyMultiplexedVm;
-      HIBYTE(v19[0]) = MiLockWorkingSetShared((__int64)AnyMultiplexedVm);
-      MiWalkPageTables(v19);
-      LOBYTE(v16) = HIBYTE(v19[0]);
-      MiUnlockWorkingSetShared(AnyMultiplexedVm, v16);
-      return (unsigned int)v18;
+      v17[3] = AnyMultiplexedVm;
+      HIBYTE(v17[0]) = MiLockWorkingSetShared(AnyMultiplexedVm);
+      MiWalkPageTables(v17);
+      LOBYTE(v14) = HIBYTE(v17[0]);
+      MiUnlockWorkingSetShared(AnyMultiplexedVm, v14);
+      return (unsigned int)v16;
     }
-    v15 = MiGetAnyMultiplexedVm(3);
+    v13 = 3;
     goto LABEL_29;
   }
-  LODWORD(v19[0]) = 67584;
-  MiWalkPageTables(v19);
-  return (unsigned int)v18;
+  LODWORD(v17[0]) = 67584;
+  MiWalkPageTables(v17);
+  return (unsigned int)v16;
 }

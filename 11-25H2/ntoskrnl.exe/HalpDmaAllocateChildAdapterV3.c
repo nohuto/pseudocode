@@ -246,7 +246,7 @@ LABEL_30:
           else
           {
             v36 = (unsigned __int64 *)(AdapterByDeviceId + 40);
-            v37 = KeAbPreAcquire((__int64)(AdapterByDeviceId + 40), 0LL, 0LL);
+            v37 = KeAbPreAcquire((__int64)(AdapterByDeviceId + 40), 0LL);
             v38 = v37;
             if ( _interlockedbittestandset64((volatile signed __int32 *)v36, 0LL) )
             {

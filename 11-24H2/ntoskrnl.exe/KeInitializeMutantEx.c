@@ -84,7 +84,7 @@ char __fastcall KeInitializeMutantEx(__int64 a1, char a2, char a3)
     *(_BYTE *)(a1 + 48) = (_BYTE)v6;
     if ( a2 )
     {
-      v6 = KeAbPreAcquire(a1, 0LL, 1LL);
+      v6 = KeAbPreAcquire(a1, 0LL);
       if ( v6 )
       {
         *((_BYTE *)v6 + 10) = 1;

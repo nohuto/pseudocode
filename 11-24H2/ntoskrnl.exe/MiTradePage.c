@@ -47,18 +47,18 @@ __int64 __fastcall MiTradePage(__int64 a1, ULONG_PTR a2, _DWORD *a3)
   unsigned __int8 v12; // r15
   unsigned int v13; // r10d
   unsigned int v14; // r8d
-  __int64 v15; // rdx
-  int v16; // ebx
-  __int64 v17; // rbx
+  int v15; // ebx
+  __int64 v16; // rbx
   __int64 active; // rax
-  int v19; // eax
-  signed __int64 v20; // rcx
-  unsigned __int64 v21; // r8
-  signed __int64 v22; // rdx
-  signed __int64 v23; // rcx
-  __int64 v24; // rcx
-  int v26; // eax
-  int v27; // r10d
+  int v18; // eax
+  signed __int64 v19; // rcx
+  unsigned __int64 v20; // r8
+  signed __int64 v21; // rdx
+  signed __int64 v22; // rcx
+  __int64 v23; // rcx
+  int v25; // eax
+  int v26; // r10d
+  __int64 v27; // rdx
   unsigned __int64 v28; // rdx
   unsigned __int64 v29; // rax
   __int64 v30; // r8
@@ -141,16 +141,14 @@ LABEL_4:
             v13 = 3;
             v14 = *(_BYTE *)(v10 + 34) & 7;
             PfnPageSizeIndex = 3;
-            v15 = 0LL;
-            v16 = 0;
+            v15 = 0;
             if ( (*(_QWORD *)(v10 + 40) & 0x10000000000LL) != 0 )
             {
               BaseResidentPage = MiGetBaseResidentPage(v10);
               v45 = BaseResidentPage;
               v52 = *(_BYTE *)(BaseResidentPage + 34) & 7;
               PfnPageSizeIndex = MiGetPfnPageSizeIndex(BaseResidentPage);
-              v16 = MI_PAGE_TO_FULL_COLOR(0xAAAAAAAAAAAAAAABuLL * ((BaseResidentPage + 0x220000000000LL) >> 4));
-              v15 = *(_QWORD *)(v45 + 16);
+              v15 = MI_PAGE_TO_FULL_COLOR(0xAAAAAAAAAAAAAAABuLL * ((BaseResidentPage + 0x220000000000LL) >> 4));
               if ( v45 != v10 )
               {
                 _InterlockedAnd64((volatile signed __int64 *)(v45 + 24), 0x7FFFFFFFFFFFFFFFuLL);
@@ -178,13 +176,13 @@ LABEL_4:
               ++dword_140EF5440;
               goto LABEL_28;
             }
-            if ( v27 == 3 )
+            if ( v26 == 3 )
             {
-              v16 = MI_PAGE_TO_FULL_COLOR(a2);
+              v15 = MI_PAGE_TO_FULL_COLOR(a2);
             }
-            if ( MiColorHasSlists(v16) )
+            if ( MiColorHasSlists(v15) )
             {
-              if ( !MiInvalidPteConforms(v15) )
+              if ( !MiInvalidPteConforms(v27) )
               {
                 goto LABEL_98;
               }
@@ -213,7 +211,7 @@ LABEL_98:
               MiUnlockPage(v10, v12);
               v30 = *(_QWORD *)(a1 + 16);
               ++dword_140EF5408;
-              MiDrainZeroLookasides(v41, v10, v30, v16);
+              MiDrainZeroLookasides(v41, v10, v30, v15);
               v6 = a2;
             }
             else
@@ -263,7 +261,7 @@ LABEL_98:
             ++dword_140EF5428;
             goto LABEL_28;
           }
-          if ( (v3 & 0x410000) != 0x410000 && (unsigned int)MiGetPfnSlabType(v10, v15) != 9 )
+          if ( (v3 & 0x410000) != 0x410000 && (unsigned int)MiGetPfnSlabType(v10) != 9 )
           {
             ++dword_140EF542C;
             goto LABEL_28;
@@ -358,10 +356,10 @@ LABEL_129:
           ++dword_140EF5470;
           goto LABEL_28;
         }
-        v26 = MiTradeTransitionPage(v10, v12, v8, v3, &v42);
-        if ( v26 != 2 )
+        v25 = MiTradeTransitionPage(v10, v12, v8, v3, &v42);
+        if ( v25 != 2 )
         {
-          if ( v26 != 3 )
+          if ( v25 != 3 )
           {
             goto LABEL_45;
           }
@@ -439,30 +437,30 @@ LABEL_39:
         if ( (v3 & 0x400000) == 0 )
         {
           _InterlockedOr(v39, 0);
-          v20 = *(_QWORD *)(v10 + 24);
-          v21 = (unsigned __int64)(unsigned int)KiTbFlushTimeStamp << 59;
-          v22 = _InterlockedCompareExchange64(
+          v19 = *(_QWORD *)(v10 + 24);
+          v20 = (unsigned __int64)(unsigned int)KiTbFlushTimeStamp << 59;
+          v21 = _InterlockedCompareExchange64(
                   (volatile signed __int64 *)(v10 + 24),
-                  v21 ^ (v20 ^ v21) & 0xC7FFFFFFFFFFFFFFuLL,
-                  v20);
-          if ( v20 != v22 )
+                  v20 ^ (v19 ^ v20) & 0xC7FFFFFFFFFFFFFFuLL,
+                  v19);
+          if ( v19 != v21 )
           {
             do
             {
-              v23 = v22;
-              v22 = _InterlockedCompareExchange64(
+              v22 = v21;
+              v21 = _InterlockedCompareExchange64(
                       (volatile signed __int64 *)(v10 + 24),
-                      v21 ^ (v21 ^ v22) & 0xC7FFFFFFFFFFFFFFuLL,
-                      v22);
+                      v20 ^ (v20 ^ v21) & 0xC7FFFFFFFFFFFFFFuLL,
+                      v21);
             }
-            while ( v23 != v22 );
+            while ( v22 != v21 );
           }
 LABEL_42:
-          v24 = *(_QWORD *)(a1 + 56);
-          if ( v24 )
+          v23 = *(_QWORD *)(a1 + 56);
+          if ( v23 )
           {
-            *(_QWORD *)(v24 + 8 * ((unsigned __int64)*(unsigned int *)(v24 + 40) >> 12) + 48) = a2;
-            *(_DWORD *)(v24 + 40) += 4096;
+            *(_QWORD *)(v23 + 8 * ((unsigned __int64)*(unsigned int *)(v23 + 40) >> 12) + 48) = a2;
+            *(_DWORD *)(v23 + 40) += 4096;
           }
           goto LABEL_44;
         }
@@ -480,7 +478,7 @@ LABEL_44:
       ++dword_140EF5424;
       v6 = a2;
     }
-    v17 = v41;
+    v16 = v41;
     active = MiActivePageClaimCandidate(v41, v10, 1, v3, 1, a3);
     if ( active )
     {
@@ -492,19 +490,19 @@ LABEL_44:
     {
       goto LABEL_142;
     }
-    v19 = *(__int64 *)(v10 + 40) < 0
+    v18 = *(__int64 *)(v10 + 40) < 0
         ? MiTrimSharedPage(v10, v12, v3)
         : MiStealPage(v10, v12, v3, *(_QWORD *)(a1 + 8), *(_DWORD *)(a1 + 28), &v42);
-    if ( v19 != 2 )
+    if ( v18 != 2 )
     {
       break;
     }
     v6 = a2;
   }
-  if ( v19 )
+  if ( v18 )
   {
     v9 = v42;
-    if ( *((_QWORD *)qword_140E30108 + ((*(_QWORD *)(v10 + 40) >> 43) & 0x3FFLL)) == v17 )
+    if ( *((_QWORD *)qword_140E30108 + ((*(_QWORD *)(v10 + 40) >> 43) & 0x3FFLL)) == v16 )
     {
       ++dword_140EF5418;
       goto LABEL_39;

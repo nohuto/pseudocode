@@ -19,13 +19,14 @@ _QWORD *__fastcall StartList::BuildConfigString(__int64 *a1, _QWORD **a2)
 
   ATL::CSimpleStringT<unsigned short,0>::SetString(a1, &LocaleName, 0);
   result = *a2;
-  for ( i = result;
-        i;
-        result = (_QWORD *)ATL::CSimpleStringT<unsigned short,0>::Append(a1, *Next, *((unsigned int *)*Next - 4)) )
+  for ( i = result; i; result = (_QWORD *)ATL::CSimpleStringT<unsigned short,0>::Append(
+                                            a1,
+                                            *Next,
+                                            *((_DWORD *)*Next - 4)) )
   {
     if ( *(_DWORD *)(*a1 - 16) )
     {
-      ATL::CSimpleStringT<unsigned short,0>::Append(a1, L",", 1LL);
+      ATL::CSimpleStringT<unsigned short,0>::Append(a1, L",", 1);
     }
     Next = (const void **)ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::GetNext(
                             v4,

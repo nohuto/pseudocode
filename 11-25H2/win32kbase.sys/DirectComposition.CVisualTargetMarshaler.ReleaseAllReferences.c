@@ -19,7 +19,5 @@ void __fastcall DirectComposition::CVisualTargetMarshaler::ReleaseAllReferences(
     DirectComposition::CApplicationChannel::ReleaseResourceAndOwnership(a2, v4);
     *((_QWORD *)this + 8) = 0LL;
   }
-  DirectComposition::CSharedResourceMarshaler<DirectComposition::CResourceMarshaler,1>::ReleaseAllReferences(
-    (__int64)this,
-    (__int64)a2);
+  DirectComposition::CSharedResourceMarshaler<DirectComposition::CResourceMarshaler,1>::ReleaseAllReferences((__int64)this);
 }

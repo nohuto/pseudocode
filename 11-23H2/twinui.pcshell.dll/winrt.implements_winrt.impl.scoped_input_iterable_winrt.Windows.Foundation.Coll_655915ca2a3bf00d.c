@@ -16,8 +16,7 @@ __int64 __fastcall winrt::implements<winrt::impl::scoped_input_iterable<winrt::W
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>>>,
-         a1);
+         winrt::impl::guid_v<winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>>>);
   v4 = 0LL;
   if ( v2 )
   {

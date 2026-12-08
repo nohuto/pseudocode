@@ -18,22 +18,23 @@
  *     SetLastNtError
  */
 
-__int64 __fastcall MapDesktop(__int64 a1, __int64 a2)
+__int64 __fastcall MapDesktop(__int64 a1)
 {
-  __int64 v2; // r13
-  NTSTATUS v3; // edi
-  char v5; // bl
+  __int64 v1; // r13
+  NTSTATUS v2; // edi
+  char v4; // bl
   _QWORD *ProcessWin32Process; // rax
-  __int64 v7; // r15
+  __int64 v6; // r15
   __int64 UserGdiSessionState; // rax
-  __int64 v9; // rcx
-  __int64 v10; // r12
+  __int64 v8; // rcx
+  __int64 v9; // r12
   unsigned int DLT; // eax
-  __int64 v12; // rdx
-  __int64 v13; // rcx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   __int64 UserSessionState; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rdx
   _QWORD *v18; // rsi
   __int64 v19; // rdx
   __int64 v20; // [rsp+40h] [rbp-51h]
@@ -52,43 +53,43 @@ __int64 __fastcall MapDesktop(__int64 a1, __int64 a2)
   char v33; // [rsp+A8h] [rbp+17h]
   char v34; // [rsp+B0h] [rbp+1Fh]
 
-  v2 = *(_QWORD *)(a1 + 32);
+  v1 = *(_QWORD *)(a1 + 32);
   v27 = 0LL;
-  v3 = 0;
+  v2 = 0;
   v23 = 0LL;
   v25 = 0LL;
   v24 = 0LL;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(a1, a2) )
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() )
   {
-    v5 = 0;
+    v4 = 0;
   }
   else
   {
-    v5 = 1;
+    v4 = 1;
     EnterCrit(1LL, 0LL);
   }
   if ( *(_DWORD *)(a1 + 16) != 3 )
   {
     ProcessWin32Process = (_QWORD *)PsGetProcessWin32Process(*(_QWORD *)(a1 + 24));
-    v7 = (__int64)ProcessWin32Process;
+    v6 = (__int64)ProcessWin32Process;
     if ( ProcessWin32Process && *ProcessWin32Process )
     {
       UserGdiSessionState = W32GetUserGdiSessionState();
-      v9 = *(_QWORD *)(a1 + 24);
-      if ( (v9 == *(_QWORD *)(UserGdiSessionState + 40)
-         || (unsigned int)IsProcessDwm(v9)
+      v8 = *(_QWORD *)(a1 + 24);
+      if ( (v8 == *(_QWORD *)(UserGdiSessionState + 40)
+         || (unsigned int)IsProcessDwm(v8)
          || (unsigned __int8)ObFindHandleForObject(
                                *(_QWORD *)(a1 + 24),
-                               v2,
+                               v1,
                                (__int64)ExDesktopObjectType,
                                0LL,
                                (__int64)&v25))
-        && (v10 = *(_QWORD *)(v2 + 128), (unsigned int)PsGetProcessSessionIdEx(*(_QWORD *)(a1 + 24)) == *(_DWORD *)v2) )
+        && (v9 = *(_QWORD *)(v1 + 128), (unsigned int)PsGetProcessSessionIdEx(*(_QWORD *)(a1 + 24)) == *(_DWORD *)v1) )
       {
         DLT = DLT_DESKTOP::getDLT();
         DomainLockRef = GetDomainLockRef(DLT);
         v29 = 1;
-        UserSessionState = W32GetUserSessionState(v13, v12);
+        UserSessionState = W32GetUserSessionState(v12, v11);
         v31 = 0;
         v30 = UserSessionState + 43560;
         v32 = 0LL;
@@ -99,9 +100,9 @@ __int64 __fastcall MapDesktop(__int64 a1, __int64 a2)
           v34 = 1;
           DomainSharedBase<>::DomainExclusiveBase<DLT_HANDLEMANAGER>::ObjectLockBase<>::vInitAndLock<>((__int64)&DomainLockRef);
         }
-        v26 = *(PERESOURCE *)(W32GetUserSessionState(v16, v15) + 43600);
-        LockRefactorStagingAssertOwned(&v26);
-        if ( GetDesktopView(v7, v2) )
+        v26 = *(PERESOURCE *)(W32GetUserSessionState(v15, v14) + 43600);
+        LockRefactorStagingAssertOwned(&v26, v16);
+        if ( GetDesktopView(v6, v1) )
         {
           SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)&DomainLockRef);
           goto LABEL_15;
@@ -114,45 +115,45 @@ __int64 __fastcall MapDesktop(__int64 a1, __int64 a2)
           LODWORD(v22) = 2;
           LODWORD(v21) = 0x400000;
           LODWORD(v20) = 2;
-          v3 = MmMapViewOfSection(v10, v19, (__int64)&v24, 0LL, 0LL, (__int64)&v23, (__int64)&v27, v20, v21, v22);
-          if ( v3 >= 0 )
+          v2 = MmMapViewOfSection(v9, v19, (__int64)&v24, 0LL, 0LL, (__int64)&v23, (__int64)&v27, v20, v21, v22);
+          if ( v2 >= 0 )
           {
-            v18[1] = v2;
+            v18[1] = v1;
             v18[2] = v24;
-            *v18 = *(_QWORD *)(v7 + 704);
-            *(_QWORD *)(v7 + 704) = v18;
+            *v18 = *(_QWORD *)(v6 + 704);
+            *(_QWORD *)(v6 + 704) = v18;
           }
           else
           {
             Win32FreePool(v18);
           }
           SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)&DomainLockRef);
-          if ( v3 >= 0 )
+          if ( v2 >= 0 )
           {
             goto LABEL_15;
           }
         }
         else
         {
-          v3 = STATUS_NO_MEMORY;
+          v2 = STATUS_NO_MEMORY;
           SharedUserCritOnly::DomainShared<>::DomainExclusive<DLT_HANDLEMANAGER>::ObjectLock<>::~ObjectLock<>((__int64)&DomainLockRef);
         }
       }
       else
       {
-        v3 = STATUS_ACCESS_DENIED;
+        v2 = STATUS_ACCESS_DENIED;
       }
     }
     else
     {
-      v3 = STATUS_INVALID_PARAMETER;
+      v2 = STATUS_INVALID_PARAMETER;
     }
-    SetLastNtError(v3);
+    SetLastNtError(v2);
   }
 LABEL_15:
-  if ( v5 )
+  if ( v4 )
   {
     UserSessionSwitchLeaveCrit();
   }
-  return (unsigned int)v3;
+  return (unsigned int)v2;
 }

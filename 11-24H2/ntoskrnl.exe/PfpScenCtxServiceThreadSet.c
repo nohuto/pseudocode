@@ -35,7 +35,7 @@ void __fastcall PfpScenCtxServiceThreadSet(unsigned __int64 *BugCheckParameter2,
   }
   v7 = KeGetCurrentThread();
   --v7->KernelApcDisable;
-  v8 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
   {

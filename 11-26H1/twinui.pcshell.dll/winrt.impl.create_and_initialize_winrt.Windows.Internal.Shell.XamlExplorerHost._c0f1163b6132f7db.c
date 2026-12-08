@@ -11,21 +11,18 @@
 _QWORD *winrt::impl::create_and_initialize<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication,>()
 {
   _OWORD *v0; // rax
-  __int64 v1; // rdx
-  __int64 v2; // r9
-  _QWORD *v3; // r9
+  __int64 v1; // r9
+  _QWORD *v2; // r9
 
   v0 = operator new(48LL);
   *v0 = 0LL;
   v0[1] = 0LL;
   v0[2] = 0LL;
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplicationStatics>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplicationStatics>>(
-    (_QWORD *)v0 + 2,
-    v1);
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplicationStatics>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication,std::tuple<winrt::Windows::Foundation::IActivationFactory,winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlApplicationStatics>>((_QWORD *)v0 + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v2 + 8), 1LL);
-  v3[4] = 0LL;
-  v3[5] = 0LL;
-  *v3 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication>::`vftable';
-  return v3;
+  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v1 + 8), 1LL);
+  v2[4] = 0LL;
+  v2[5] = 0LL;
+  *v2 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::factory_implementation::XamlApplication>::`vftable';
+  return v2;
 }

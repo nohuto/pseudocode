@@ -27,7 +27,7 @@ PSLIST_ENTRY __fastcall WdipSemReserveInstanceTableEntry(ULONGLONG a1, GUID *a2)
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v5 = 0LL;
-  v6 = KeAbPreAcquire((__int64)&qword_140F023B8, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)&qword_140F023B8, 0LL);
   v7 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F023B8, 0LL);
   v8 = v6;
   if ( v7 )

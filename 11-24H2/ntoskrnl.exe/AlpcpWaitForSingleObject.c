@@ -18,7 +18,7 @@ __int64 __fastcall AlpcpWaitForSingleObject(
   unsigned int v9; // ebx
   struct _KTHREAD *CurrentThread; // rax
 
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   v9 = KeWaitForSingleObject(Object, WaitReason, a3, a4, Timeout);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;

@@ -8,14 +8,13 @@
 
 CScaleTransformProxy *__fastcall CScaleTransformProxy::CScaleTransformProxy(
         CScaleTransformProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CScaleTransformProxy *v3; // rcx
+  CScaleTransformProxy *v2; // rcx
   CScaleTransformProxy *result; // rax
 
-  CResourceProxy::CResourceProxy(this, (__int64)a2, a3, 18LL);
-  result = v3;
-  *(_QWORD *)v3 = &CTransform3dGroupProxy::`vftable';
+  CResourceProxy::CResourceProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CTransform3dGroupProxy::`vftable';
   return result;
 }

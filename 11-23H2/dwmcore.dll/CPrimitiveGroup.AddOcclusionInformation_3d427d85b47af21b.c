@@ -18,7 +18,7 @@ __int64 __fastcall CPrimitiveGroup::AddOcclusionInformation(
   __int128 v5; // [rsp+30h] [rbp-28h] BYREF
 
   v5 = 0LL;
-  if ( CPrimitiveGroup::GetLargestOpaqueRect((__int64)this - 680, (__int64)&v5, (__int64)a3, (__int64)a2)
+  if ( CPrimitiveGroup::GetLargestOpaqueRect((__int64)this - 680, (__int64)&v5)
     && TMilRect<float,MilRectF,Mil3DRectF,RectUniqueness::NotNeeded>::IsWellOrdered((float *)&v5) )
   {
     COcclusionContext::CollectRectangleForOcclusion(v4, (__int64)&v5, 0, v4, 0LL);

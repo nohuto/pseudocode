@@ -9,41 +9,39 @@
 
 struct _KPRCB *__fastcall ExpGetInitialNodeAndSubQueueIndex(unsigned int a1, __int64 a2, volatile unsigned int *a3)
 {
-  _KSCHEDULER_SUBNODE *SchedulerSubNode; // r9
-  int v6; // ecx
-  unsigned __int16 v7; // r10
-  __int64 *v8; // r11
-  __int64 v9; // r8
+  int v5; // ecx
+  unsigned __int16 v6; // r10
+  __int64 *v7; // r11
+  __int64 v8; // r8
   volatile unsigned int WorkSubQueueIndex; // ecx
   struct _KPRCB *result; // rax
   bool IsNodeInitialized; // cf
-  __int64 v13; // rdx
-  __int64 v14; // r9
+  __int64 v12; // rdx
+  __int64 v13; // r9
 
-  SchedulerSubNode = KeGetCurrentPrcb()->SchedulerSubNode;
-  v6 = SchedulerSubNode->Affinity.Reserved[0];
-  if ( a1 >= (unsigned __int16)KeNumberNodes || a1 == v6 )
+  v5 = KeGetCurrentPrcb()->SchedulerSubNode->Affinity.Reserved[0];
+  if ( a1 >= (unsigned __int16)KeNumberNodes || a1 == v5 )
   {
-    IsNodeInitialized = KeIsNodeInitialized(v6, SchedulerSubNode->Affinity.Reserved[0], a3, KeNodeBlock);
+    IsNodeInitialized = KeIsNodeInitialized(v5);
     result = KeGetCurrentPrcb();
-    v9 = *(_QWORD *)(v14 + 8 * v13) & -(__int64)IsNodeInitialized;
+    v8 = *(_QWORD *)(v13 + 8 * v12) & -(__int64)IsNodeInitialized;
     WorkSubQueueIndex = result->WorkSubQueueIndex;
   }
   else
   {
     if ( KeIsNodeInitialized(a1) )
     {
-      v9 = KeNodeBlock[v7];
+      v8 = KeNodeBlock[v6];
     }
     else
     {
-      v9 = 0LL;
+      v8 = 0LL;
     }
-    WorkSubQueueIndex = *(_DWORD *)(v9 + 124);
-    result = (struct _KPRCB *)((WorkSubQueueIndex + 1) / *(_DWORD *)(v9 + 120));
-    *(_DWORD *)(v9 + 124) = (WorkSubQueueIndex + 1) % *(_DWORD *)(v9 + 120);
+    WorkSubQueueIndex = *(_DWORD *)(v8 + 124);
+    result = (struct _KPRCB *)((WorkSubQueueIndex + 1) / *(_DWORD *)(v8 + 120));
+    *(_DWORD *)(v8 + 124) = (WorkSubQueueIndex + 1) % *(_DWORD *)(v8 + 120);
   }
   *a3 = WorkSubQueueIndex;
-  *v8 = v9;
+  *v7 = v8;
   return result;
 }

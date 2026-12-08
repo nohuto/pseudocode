@@ -20,7 +20,7 @@ int __fastcall ILCompareHiddenLibraryEnum(const ITEMIDLIST *a1, const ITEMIDLIST
   {
     if ( v5 )
     {
-      return ILCompareHidden(a1, a2, -1091633142, (__int64)v5);
+      return ILCompareHidden(a1, a2, -1091633142);
     }
     else if ( *((_DWORD *)v4 + 2) || *((_DWORD *)v4 + 3) != -1 )
     {

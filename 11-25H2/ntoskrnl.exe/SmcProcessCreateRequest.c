@@ -83,7 +83,7 @@ __int64 __fastcall SmcProcessCreateRequest(unsigned __int64 a1, int a2, char a3)
     }
     else
     {
-      v7 = (void *)(SmpGetProcessPartition((__int64)KeGetCurrentThread()->ApcState.Process, 0LL, 128LL) + 2288);
+      v7 = (void *)(SmpGetProcessPartition((__int64)KeGetCurrentThread()->ApcState.Process) + 2288);
       v17 = v7;
       Prepare = SmcCacheCreatePrepare((__int64)v7);
       if ( Prepare >= 0 )

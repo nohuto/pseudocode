@@ -137,7 +137,7 @@ LABEL_27:
       v26 = KeGetCurrentThread();
       --v26->KernelApcDisable;
       v27 = (volatile __int32 *)SiloContext;
-      v29 = (char *)KeAbPreAcquire((__int64)SiloContext + 128, 0LL, 0LL);
+      v29 = (char *)KeAbPreAcquire((__int64)SiloContext + 128, 0LL);
       LOBYTE(v51[0]) = 0;
       if ( _InterlockedExchange(v27 + 29, 1) )
       {

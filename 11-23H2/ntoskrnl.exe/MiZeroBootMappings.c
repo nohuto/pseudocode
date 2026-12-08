@@ -23,6 +23,6 @@ void MiZeroBootMappings()
     --v2;
   }
   while ( v2 );
-  MxZeroBootMappings(v0, v1, 3, 0LL);
+  MxZeroBootMappings(v0, v1, 3);
   KeFlushCurrentTbOnly(1);
 }

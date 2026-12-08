@@ -23,29 +23,26 @@ __int64 *__fastcall SystemSettings::Personalization::PersonalizePreview::LoadPre
 {
   _QWORD *v7; // rax
   __int64 v8; // rdi
-  __int64 v9; // rdx
-  _QWORD v11[6]; // [rsp+20h] [rbp-68h] BYREF
+  _QWORD v10[6]; // [rsp+20h] [rbp-68h] BYREF
 
-  v11[2] = a2;
-  v11[3] = a3;
-  v11[0] = a4;
+  v10[2] = a2;
+  v10[3] = a3;
+  v10[0] = a4;
   v7 = operator new(912LL);
   v8 = (__int64)(v7 + 14);
-  v11[1] = v7 + 14;
+  v10[1] = v7 + 14;
   v7[107] = a1;
   std::wstring::wstring((__int64)(v7 + 108), a3);
-  *(_QWORD *)(v8 + 784) = v11[0];
+  *(_QWORD *)(v8 + 784) = v10[0];
   *(_QWORD *)v8 = SystemSettings::Personalization::PersonalizePreview::LoadPreviewImageStreamAsync__ResumeCoro_1;
   *(_DWORD *)(v8 + 8) = 65538;
   memset_0((void *)(v8 - 112), 0, 0x68uLL);
-  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::PersonalizePreview *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::PersonalizePreview *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(
-    v8 - 112,
-    v9);
+  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::PersonalizePreview *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::PersonalizePreview *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(v8 - 112);
   *(_QWORD *)(v8 - 112) = &std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::TextInput_PreviewControl *,std::wstring,Windows::Foundation::Size>::promise_type::`vftable';
   *a2 = v8 - 112 + 16;
   Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef(a2);
-  v11[0] = 0LL;
-  _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v11);
+  v10[0] = 0LL;
+  _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)v10);
   *(_BYTE *)(v8 + 736) = 0;
   SystemSettings::Personalization::PersonalizePreview::LoadPreviewImageStreamAsync__ResumeCoro_1(v8);
   std::wstring::_Tidy_deallocate(a3);

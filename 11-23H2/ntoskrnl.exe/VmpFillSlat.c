@@ -57,7 +57,7 @@ __int64 __fastcall VmpFillSlat(__int64 a1, ULONG a2, unsigned __int64 a3, __int6
     {
       if ( tlgKeywordOn(VmpTraceLoggingProvider, 1LL) )
       {
-        VmpLogLargeSlatFill(v13, *a4, *v9, a2);
+        VmpLogLargeSlatFill(v13, *a4, *v9);
       }
     }
     result = HvlMapGpaPages(*(_QWORD *)(a1 + 72), *a4, a2 | 0x80000000, 1uLL, (__int64)v9, a5);
@@ -68,7 +68,7 @@ __int64 __fastcall VmpFillSlat(__int64 a1, ULONG a2, unsigned __int64 a3, __int6
 LABEL_17:
     if ( VmpTraceLoggingProvider && *(_DWORD *)VmpTraceLoggingProvider && tlgKeywordOn(VmpTraceLoggingProvider, 1LL) )
     {
-      VmpLogSparseSlatFill(v15, (__int64)a4, a3, a2);
+      VmpLogSparseSlatFill(v15, (__int64)a4, a3);
     }
     return HvlMapSparseGpaPages(*(_QWORD *)(a1 + 72), a2, a3, (__int64)a4, a5);
   }

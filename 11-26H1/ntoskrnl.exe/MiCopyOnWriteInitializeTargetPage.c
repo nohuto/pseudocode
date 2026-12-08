@@ -29,7 +29,7 @@ __int64 __fastcall MiCopyOnWriteInitializeTargetPage(unsigned int *a1, unsigned 
   unsigned __int64 v8; // r14
   __int64 v9; // rcx
   ULONG_PTR ContainingPageTable; // rax
-  unsigned __int64 v11; // rdx
+  signed __int64 v11; // rdx
   ULONG_PTR v12; // r8
   signed __int64 v13; // rax
   signed __int64 v14; // rcx
@@ -77,12 +77,14 @@ __int64 __fastcall MiCopyOnWriteInitializeTargetPage(unsigned int *a1, unsigned 
     do
     {
       v14 = v13;
-      v11 = v12 ^ (v13 ^ v12) & 0xFFFFFF0000000000uLL;
-      v13 = _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 40), v11, v13);
+      v13 = _InterlockedCompareExchange64(
+              (volatile signed __int64 *)(v6 + 40),
+              v12 ^ (v13 ^ v12) & 0xFFFFFF0000000000uLL,
+              v13);
     }
     while ( v14 != v13 );
   }
-  a1[30] = MiGetEffectivePagePriorityThread((__int64)KeGetCurrentThread(), v11, v12);
+  a1[30] = MiGetEffectivePagePriorityThread((__int64)KeGetCurrentThread());
   if ( (DWORD1(PerfGlobalGroupMask) & 0x8000001) != 0 )
   {
     *a1 |= 4u;

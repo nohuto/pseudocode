@@ -12,5 +12,5 @@
 __int64 PiPnpRtlOperationListReleaseLock()
 {
   ExReleaseResourceLite(&PiPnpRtlActiveOperationsLock);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

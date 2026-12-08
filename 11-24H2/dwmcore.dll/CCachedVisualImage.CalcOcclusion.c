@@ -54,7 +54,7 @@ COcclusionContext *__fastcall CCachedVisualImage::CalcOcclusion(CBackdropVisualI
   v11 = (CBackdropVisualImage *)((char *)this + 208);
   if ( (char *)v10 == (char *)CDesktopTree::CalcOcclusion )
   {
-    v12 = CDesktopTree::CalcOcclusion((__int64)v8, (__int64)v14, (__int64)v11, v7);
+    v12 = CDesktopTree::CalcOcclusion((__int64)v8, (__int64)v14, (__int64)v11);
   }
   else if ( (char *)v10 == (char *)CVisualTree::CalcOcclusion )
   {

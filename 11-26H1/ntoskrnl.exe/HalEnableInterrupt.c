@@ -24,7 +24,7 @@ __int64 __fastcall HalEnableInterrupt(__int64 a1)
   __int64 v10; // [rsp+50h] [rbp-10h]
   int v11; // [rsp+70h] [rbp+10h] BYREF
   int v12; // [rsp+74h] [rbp+14h]
-  __int64 v13; // [rsp+78h] [rbp+18h] BYREF
+  unsigned __int64 v13; // [rsp+78h] [rbp+18h] BYREF
 
   v8[1] = 0;
   if ( *(_DWORD *)a1 != 1 )

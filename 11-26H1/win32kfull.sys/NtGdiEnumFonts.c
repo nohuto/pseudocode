@@ -22,18 +22,17 @@ __int64 __fastcall NtGdiEnumFonts(
   WCHAR *v10; // rdi
   unsigned int v11; // esi
   __int64 v12; // rax
-  int v13; // edx
-  int v14; // ecx
-  __int64 v15; // r8
-  unsigned int v17; // [rsp+40h] [rbp-A8h] BYREF
-  __int64 v18; // [rsp+48h] [rbp-A0h]
-  _QWORD v19[19]; // [rsp+50h] [rbp-98h] BYREF
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  unsigned int v16; // [rsp+40h] [rbp-A8h] BYREF
+  __int64 v17; // [rsp+48h] [rbp-A0h]
+  _QWORD v18[19]; // [rsp+50h] [rbp-98h] BYREF
 
   v9 = a1;
   v10 = 0LL;
-  v18 = 0LL;
+  v17 = 0LL;
   v11 = 1;
-  v17 = 0;
+  v16 = 0;
   if ( a5 )
   {
     if ( a4 - 1 > 0x1F )
@@ -42,7 +41,7 @@ __int64 __fastcall NtGdiEnumFonts(
     }
     v12 = AllocFreeTmpBuffer(2 * a4);
     v10 = (WCHAR *)v12;
-    v18 = v12;
+    v17 = v12;
     if ( v12 )
     {
       GreProbeAndReadFromUntrustedVa(v12, 2LL * a4, a5, 2LL * a4, 2LL);
@@ -55,32 +54,32 @@ __int64 __fastcall NtGdiEnumFonts(
   }
   if ( v11 )
   {
-    GreProbeAndReadFromUntrustedVa((__int64)&v17, 4LL, a7, 4LL, 1LL);
+    GreProbeAndReadFromUntrustedVa((__int64)&v16, 4LL, a7, 4LL, 1LL);
     a1 = a8;
     if ( a8 )
     {
-      GreProbeForWriteToUntrustedVa((__int64)a8, v17, 4LL);
+      GreProbeForWriteToUntrustedVa((__int64)a8, v16, 4LL);
     }
   }
   if ( v11 )
   {
     if ( (unsigned int)GrepGetCurrentProcessBehaviorRestriction(a1) == 1 && v9 == (HDC)-589410304LL )
     {
-      v9 = *(HDC *)(*(_QWORD *)(W32GetUserSessionState(v14, v13, v15) + 58104) + 56LL);
+      v9 = *(HDC *)(*(_QWORD *)(W32GetUserSessionState(v14, v13) + 58104) + 56LL);
     }
-    APIDCOBJ::APIDCOBJ((APIDCOBJ *)v19, (__int64)v9);
-    if ( v19[0] )
+    APIDCOBJ::APIDCOBJ((APIDCOBJ *)v18, (__int64)v9);
+    if ( v18[0] )
     {
-      v11 = GrepEnumFonts((struct XDCOBJ *)v19, a2, a3, v10, a6, &v17, a8);
+      v11 = GrepEnumFonts((struct XDCOBJ *)v18, a2, a3, v10, a6, &v16, a8);
     }
     else
     {
       EngSetLastError(6u);
       v11 = 0;
     }
-    LODWORD(a5) = v17;
+    LODWORD(a5) = v16;
     GreProbeAndWriteToUntrustedVa(a7, 4LL, (__int64)&a5, 4LL, 1LL);
-    APIDCOBJ::~APIDCOBJ((APIDCOBJ *)v19);
+    APIDCOBJ::~APIDCOBJ((APIDCOBJ *)v18);
   }
   if ( v10 )
   {

@@ -81,7 +81,7 @@ void __fastcall CConstraintModelResourceManager::ProcessRevokedResources(_RTL_CR
               CConstraintModelResourceManager::RevokeEndpointResourcesInGroup(
                 this,
                 (struct EndpointInfo *)(v4 + 304),
-                0LL);
+                0);
             }
           }
         }

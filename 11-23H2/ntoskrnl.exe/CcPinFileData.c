@@ -93,13 +93,13 @@ __int64 __fastcall CcPinFileData(
   char v54; // al
   unsigned int v55; // r15d
   _QWORD *v56; // rax
-  struct _KTHREAD *v57; // r8
-  __int64 v58; // r9
-  _ERESOURCE *v59; // rcx
-  __int16 v60; // dx
-  __int16 v61; // ax
+  _ERESOURCE *v57; // rcx
+  __int16 v58; // dx
+  __int16 v59; // ax
+  unsigned __int8 v60; // dl
+  struct _KTHREAD *v61; // r8
   unsigned __int8 v62; // dl
-  unsigned __int8 v63; // dl
+  struct _KTHREAD *v63; // r8
   char v64; // al
   int v65; // esi
   _QWORD *v66; // rax
@@ -112,13 +112,13 @@ __int64 __fastcall CcPinFileData(
   struct _KPRCB *v73; // r10
   _DWORD *v74; // r9
   int v75; // edx
-  struct _KTHREAD *v76; // r8
-  __int64 v77; // r9
-  _ERESOURCE *v78; // rcx
-  __int16 v79; // dx
-  __int16 v80; // ax
+  _ERESOURCE *v76; // rcx
+  __int16 v77; // dx
+  __int16 v78; // ax
+  unsigned __int8 v79; // dl
+  struct _KTHREAD *v80; // r8
   unsigned __int8 v81; // dl
-  unsigned __int8 v82; // dl
+  struct _KTHREAD *v82; // r8
   __int64 v83; // rdi
   __int16 v84; // cx
   struct _KTHREAD *v85; // r13
@@ -152,13 +152,13 @@ __int64 __fastcall CcPinFileData(
   struct _KPRCB *v113; // r10
   _DWORD *v114; // r9
   int v115; // edx
-  struct _KTHREAD *v116; // r8
-  __int64 v117; // r9
-  _ERESOURCE *v118; // rcx
-  __int16 v119; // dx
-  __int16 v120; // ax
+  _ERESOURCE *v116; // rcx
+  __int16 v117; // dx
+  __int16 v118; // ax
+  unsigned __int8 v119; // dl
+  struct _KTHREAD *v120; // r8
   unsigned __int8 v121; // dl
-  unsigned __int8 v122; // dl
+  struct _KTHREAD *v122; // r8
   __int64 v123; // rax
   __int64 v124; // rbx
   _KEVENT *v125; // rcx
@@ -421,34 +421,34 @@ LABEL_48:
         v137 = 0;
         if ( !v162 )
         {
-          v78 = (_ERESOURCE *)(v36 + 72);
+          v76 = (_ERESOURCE *)(v36 + 72);
           if ( (v42 & 2) != 0 )
           {
-            ExAcquireResourceExclusiveLite(v78, 1u);
+            ExAcquireResourceExclusiveLite(v76, 1u);
           }
           else
           {
-            v79 = *(_WORD *)(v36 + 98);
-            v80 = v79 & 0x41;
+            v77 = *(_WORD *)(v36 + 98);
+            v78 = v77 & 0x41;
             if ( FeatureFastResource2 )
             {
-              if ( v80 == 1 )
+              if ( v78 == 1 )
               {
                 KeBugCheckEx(0x1C6u, 0xFuLL, v36 + 72, 0LL, 0LL);
               }
-              if ( (v79 & 1) != 0 )
+              if ( (v77 & 1) != 0 )
               {
-                v81 = KeGetCurrentIrql();
-                v76 = KeGetCurrentThread();
-                if ( v81 > 1u )
+                v79 = KeGetCurrentIrql();
+                v80 = KeGetCurrentThread();
+                if ( v79 > 1u )
                 {
-                  KeBugCheckEx(0x1C6u, 0LL, v81, 1uLL, 0LL);
+                  KeBugCheckEx(0x1C6u, 0LL, v79, 1uLL, 0LL);
                 }
-                if ( (v76->ApcState.InProgressFlags & 2) != 0 )
+                if ( (v80->ApcState.InProgressFlags & 2) != 0 )
                 {
                   KeBugCheckEx(0x1C6u, 6uLL, 0LL, 0LL, 0LL);
                 }
-                if ( !v81 && (v76->MiscFlags & 0x400) == 0 && !v76->WaitBlock[3].SpareLong )
+                if ( !v79 && (v80->MiscFlags & 0x400) == 0 && !v80->WaitBlock[3].SpareLong )
                 {
                   KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
                 }
@@ -456,23 +456,23 @@ LABEL_48:
             }
             else
             {
-              if ( v80 == 1 )
+              if ( v78 == 1 )
               {
                 KeBugCheckEx(0x1C6u, 0xFuLL, v36 + 72, 0LL, 0LL);
               }
-              if ( (v79 & 1) != 0 )
+              if ( (v77 & 1) != 0 )
               {
-                v82 = KeGetCurrentIrql();
-                v76 = KeGetCurrentThread();
-                if ( v82 > 1u )
+                v81 = KeGetCurrentIrql();
+                v82 = KeGetCurrentThread();
+                if ( v81 > 1u )
                 {
-                  KeBugCheckEx(0x1C6u, 0LL, v82, 1uLL, 0LL);
+                  KeBugCheckEx(0x1C6u, 0LL, v81, 1uLL, 0LL);
                 }
-                if ( (v76->ApcState.InProgressFlags & 2) != 0 )
+                if ( (v82->ApcState.InProgressFlags & 2) != 0 )
                 {
                   KeBugCheckEx(0x1C6u, 6uLL, 0LL, 0LL, 0LL);
                 }
-                if ( !v82 && (v76->MiscFlags & 0x400) == 0 && !v76->WaitBlock[3].SpareLong )
+                if ( !v81 && (v82->MiscFlags & 0x400) == 0 && !v82->WaitBlock[3].SpareLong )
                 {
                   KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
                 }
@@ -480,11 +480,11 @@ LABEL_48:
             }
             if ( (*(_BYTE *)(v36 + 98) & 1) != 0 )
             {
-              ExpFastResourceLegacyAcquireSharedStarveExclusive(v78, 1);
+              ExpFastResourceLegacyAcquireSharedStarveExclusive(v76, 1);
             }
             else
             {
-              ExpAcquireSharedStarveExclusive((__int64)v78, 1, (__int64)v76, v77);
+              ExpAcquireSharedStarveExclusive((__int64)v76, 1);
             }
           }
         }
@@ -709,10 +709,10 @@ LABEL_48:
     v137 = 0;
     if ( !v162 )
     {
-      v118 = (_ERESOURCE *)(v36 + 72);
+      v116 = (_ERESOURCE *)(v36 + 72);
       if ( (v42 & 2) != 0 )
       {
-        ExAcquireResourceExclusiveLite(v118, 1u);
+        ExAcquireResourceExclusiveLite(v116, 1u);
         v41 = v36;
 LABEL_229:
         v44 = (__int64 *)a8;
@@ -721,27 +721,27 @@ LABEL_230:
         v67 = *(_QWORD *)(v36 + 184) + (unsigned int)(*(_DWORD *)v160 - *(_DWORD *)(v36 + 8));
         goto LABEL_231;
       }
-      v119 = *(_WORD *)(v36 + 98);
-      v120 = v119 & 0x41;
+      v117 = *(_WORD *)(v36 + 98);
+      v118 = v117 & 0x41;
       if ( FeatureFastResource2 )
       {
-        if ( v120 == 1 )
+        if ( v118 == 1 )
         {
           KeBugCheckEx(0x1C6u, 0xFuLL, v36 + 72, 0LL, 0LL);
         }
-        if ( (v119 & 1) != 0 )
+        if ( (v117 & 1) != 0 )
         {
-          v121 = KeGetCurrentIrql();
-          v116 = KeGetCurrentThread();
-          if ( v121 > 1u )
+          v119 = KeGetCurrentIrql();
+          v120 = KeGetCurrentThread();
+          if ( v119 > 1u )
           {
-            KeBugCheckEx(0x1C6u, 0LL, v121, 1uLL, 0LL);
+            KeBugCheckEx(0x1C6u, 0LL, v119, 1uLL, 0LL);
           }
-          if ( (v116->ApcState.InProgressFlags & 2) != 0 )
+          if ( (v120->ApcState.InProgressFlags & 2) != 0 )
           {
             KeBugCheckEx(0x1C6u, 6uLL, 0LL, 0LL, 0LL);
           }
-          if ( !v121 && (v116->MiscFlags & 0x400) == 0 && !v116->WaitBlock[3].SpareLong )
+          if ( !v119 && (v120->MiscFlags & 0x400) == 0 && !v120->WaitBlock[3].SpareLong )
           {
             KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
           }
@@ -749,23 +749,23 @@ LABEL_230:
       }
       else
       {
-        if ( v120 == 1 )
+        if ( v118 == 1 )
         {
           KeBugCheckEx(0x1C6u, 0xFuLL, v36 + 72, 0LL, 0LL);
         }
-        if ( (v119 & 1) != 0 )
+        if ( (v117 & 1) != 0 )
         {
-          v122 = KeGetCurrentIrql();
-          v116 = KeGetCurrentThread();
-          if ( v122 > 1u )
+          v121 = KeGetCurrentIrql();
+          v122 = KeGetCurrentThread();
+          if ( v121 > 1u )
           {
-            KeBugCheckEx(0x1C6u, 0LL, v122, 1uLL, 0LL);
+            KeBugCheckEx(0x1C6u, 0LL, v121, 1uLL, 0LL);
           }
-          if ( (v116->ApcState.InProgressFlags & 2) != 0 )
+          if ( (v122->ApcState.InProgressFlags & 2) != 0 )
           {
             KeBugCheckEx(0x1C6u, 6uLL, 0LL, 0LL, 0LL);
           }
-          if ( !v122 && (v116->MiscFlags & 0x400) == 0 && !v116->WaitBlock[3].SpareLong )
+          if ( !v121 && (v122->MiscFlags & 0x400) == 0 && !v122->WaitBlock[3].SpareLong )
           {
             KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
           }
@@ -773,11 +773,11 @@ LABEL_230:
       }
       if ( (*(_BYTE *)(v36 + 98) & 1) != 0 )
       {
-        ExpFastResourceLegacyAcquireSharedStarveExclusive(v118, 1);
+        ExpFastResourceLegacyAcquireSharedStarveExclusive(v116, 1);
         v41 = v36;
         goto LABEL_229;
       }
-      ExpAcquireSharedStarveExclusive((__int64)v118, 1, (__int64)v116, v117);
+      ExpAcquireSharedStarveExclusive((__int64)v116, 1);
     }
     v41 = v36;
     goto LABEL_229;
@@ -893,23 +893,52 @@ LABEL_231:
   {
     goto LABEL_97;
   }
-  v59 = (_ERESOURCE *)(v56 + 9);
+  v57 = (_ERESOURCE *)(v56 + 9);
   if ( (v42 & 2) == 0 )
   {
-    v60 = *((_WORD *)v56 + 49);
-    v61 = v60 & 0x41;
+    v58 = *((_WORD *)v56 + 49);
+    v59 = v58 & 0x41;
     if ( FeatureFastResource2 )
     {
-      if ( v61 == 1 )
+      if ( v59 == 1 )
       {
-        KeBugCheckEx(0x1C6u, 0xFuLL, (ULONG_PTR)v59, 0LL, 0LL);
+        KeBugCheckEx(0x1C6u, 0xFuLL, (ULONG_PTR)v57, 0LL, 0LL);
       }
-      if ( (v60 & 1) == 0 )
+      if ( (v58 & 1) == 0 )
+      {
+        goto LABEL_93;
+      }
+      v60 = KeGetCurrentIrql();
+      v61 = KeGetCurrentThread();
+      if ( v60 > 2u )
+      {
+        KeBugCheckEx(0x1C6u, 0LL, v60, 2uLL, 0LL);
+      }
+      if ( v60 >= 2u && (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) != 0 )
+      {
+        KeBugCheckEx(0x1C6u, 5uLL, 0LL, 0LL, 0LL);
+      }
+      if ( (v61->ApcState.InProgressFlags & 2) != 0 )
+      {
+        KeBugCheckEx(0x1C6u, 6uLL, 0LL, 0LL, 0LL);
+      }
+      if ( !v60 && (v61->MiscFlags & 0x400) == 0 && !v61->WaitBlock[3].SpareLong )
+      {
+        KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
+      }
+    }
+    else
+    {
+      if ( v59 == 1 )
+      {
+        KeBugCheckEx(0x1C6u, 0xFuLL, (ULONG_PTR)v57, 0LL, 0LL);
+      }
+      if ( (v58 & 1) == 0 )
       {
         goto LABEL_93;
       }
       v62 = KeGetCurrentIrql();
-      v57 = KeGetCurrentThread();
+      v63 = KeGetCurrentThread();
       if ( v62 > 2u )
       {
         KeBugCheckEx(0x1C6u, 0LL, v62, 2uLL, 0LL);
@@ -918,40 +947,11 @@ LABEL_231:
       {
         KeBugCheckEx(0x1C6u, 5uLL, 0LL, 0LL, 0LL);
       }
-      if ( (v57->ApcState.InProgressFlags & 2) != 0 )
+      if ( (v63->ApcState.InProgressFlags & 2) != 0 )
       {
         KeBugCheckEx(0x1C6u, 6uLL, 0LL, 0LL, 0LL);
       }
-      if ( !v62 && (v57->MiscFlags & 0x400) == 0 && !v57->WaitBlock[3].SpareLong )
-      {
-        KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
-      }
-    }
-    else
-    {
-      if ( v61 == 1 )
-      {
-        KeBugCheckEx(0x1C6u, 0xFuLL, (ULONG_PTR)v59, 0LL, 0LL);
-      }
-      if ( (v60 & 1) == 0 )
-      {
-        goto LABEL_93;
-      }
-      v63 = KeGetCurrentIrql();
-      v57 = KeGetCurrentThread();
-      if ( v63 > 2u )
-      {
-        KeBugCheckEx(0x1C6u, 0LL, v63, 2uLL, 0LL);
-      }
-      if ( v63 >= 2u && (KeGetPcr()->Prcb.DpcRequestSummary & 0x10001) != 0 )
-      {
-        KeBugCheckEx(0x1C6u, 5uLL, 0LL, 0LL, 0LL);
-      }
-      if ( (v57->ApcState.InProgressFlags & 2) != 0 )
-      {
-        KeBugCheckEx(0x1C6u, 6uLL, 0LL, 0LL, 0LL);
-      }
-      if ( !v63 && (v57->MiscFlags & 0x400) == 0 && !v57->WaitBlock[3].SpareLong )
+      if ( !v62 && (v63->MiscFlags & 0x400) == 0 && !v63->WaitBlock[3].SpareLong )
       {
         KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
       }
@@ -960,13 +960,13 @@ LABEL_231:
     v52 = v139;
     v55 = v142;
 LABEL_93:
-    if ( (v59->ReservedLowFlags & 1) != 0 )
+    if ( (v57->ReservedLowFlags & 1) != 0 )
     {
-      v64 = ExpFastResourceLegacyAcquireSharedStarveExclusive(v59, 0);
+      v64 = ExpFastResourceLegacyAcquireSharedStarveExclusive(v57, 0);
     }
     else
     {
-      v64 = ExpAcquireSharedStarveExclusive((__int64)v59, 0, (__int64)v57, v58);
+      v64 = ExpAcquireSharedStarveExclusive((__int64)v57, 0);
     }
     v161 = v64;
     if ( !v64 )
@@ -975,7 +975,7 @@ LABEL_93:
     }
     goto LABEL_97;
   }
-  if ( !ExAcquireResourceExclusiveLite(v59, 0) )
+  if ( !ExAcquireResourceExclusiveLite(v57, 0) )
   {
     KeBugCheckEx(0x34u, 0x20213uLL, v41, 0LL, 0LL);
   }

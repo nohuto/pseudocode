@@ -54,49 +54,49 @@ __int64 __fastcall CSpatialProperties::GetSpatialFormatForAudioFormat(
   const struct CSpatialAudioTech *TechnologyByID; // rsi
   char v28; // di
   int v29; // eax
-  __int64 v30; // r8
-  int v31; // ecx
-  int v32; // esi
+  int v30; // ecx
+  int v31; // esi
+  int v32; // r8d
   __int16 v33; // dx
   __int16 vt; // di
   int Hi32; // r11d
   __int16 v36; // r10
   __int16 v37; // r9
-  unsigned __int64 v38; // rax
-  int v39; // eax
-  BOOL v40; // edx
-  BOOL v41; // eax
-  __int64 v42; // r8
-  __int128 v43; // xmm0
-  GUID *v44; // rax
-  _DWORD *v46; // rcx
-  __int64 v47; // rcx
-  __int64 v48; // r8
-  __int64 v49; // r9
-  __int64 v50; // rcx
-  _DWORD *v51; // rcx
-  __int64 v52; // rcx
-  __int64 v53; // r8
-  __int64 v54; // r9
-  _DWORD *v55; // rcx
-  __int64 v56; // rcx
-  __int64 v57; // r8
-  __int64 v58; // r9
-  _DWORD *v59; // rcx
-  __int64 v60; // rcx
-  __int64 v61; // r8
-  __int64 v62; // r9
-  __int64 v63; // r8
-  __int64 v64; // r9
-  __int64 v65; // r10
-  GUID *v66; // rax
-  __int64 v67; // rax
+  int v38; // r8d
+  unsigned __int64 v39; // rax
+  int v40; // eax
+  BOOL v41; // edx
+  BOOL v42; // eax
+  __int64 v43; // r8
+  __int128 v44; // xmm0
+  GUID *v45; // rax
+  _DWORD *v47; // rcx
+  __int64 v48; // rcx
+  __int64 v49; // r8
+  __int64 v50; // r9
+  __int64 v51; // rcx
+  _DWORD *v52; // rcx
+  __int64 v53; // rcx
+  __int64 v54; // r8
+  __int64 v55; // r9
+  _DWORD *v56; // rcx
+  __int64 v57; // rcx
+  __int64 v58; // r8
+  __int64 v59; // r9
+  _DWORD *v60; // rcx
+  __int64 v61; // rcx
+  __int64 v62; // r8
+  __int64 v63; // r9
+  __int64 v64; // r8
+  __int64 v65; // r9
+  __int64 v66; // r10
+  GUID *v67; // rax
   __int64 v68; // rax
+  __int64 v69; // rax
   WORD nChannels; // cx
   WORD wBitsPerSample; // dx
-  BYTE *v71; // rcx
-  BYTE *v72; // rax
-  const wchar_t *v73; // r9
+  BYTE *v72; // rcx
+  BYTE *v73; // rax
   _DWORD *v74; // rcx
   __int64 v75; // rcx
   __int64 v76; // r8
@@ -214,15 +214,15 @@ LABEL_96:
     }
     if ( a3 )
     {
-      v46 = (_DWORD *)*((_QWORD *)this + 6);
-      if ( *v46 > 4u && tlgKeywordOn((__int64)v46, 16LL) )
+      v47 = (_DWORD *)*((_QWORD *)this + 6);
+      if ( *v47 > 4u && tlgKeywordOn((__int64)v47, 16LL) )
       {
         v99 = *(_QWORD *)&v93[1];
         _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
-          v47,
-          (unsigned __int8 *)dword_180196DAC,
           v48,
+          (unsigned __int8 *)dword_180196DAC,
           v49,
+          v50,
           (const WCHAR **)&v99);
       }
     }
@@ -344,21 +344,21 @@ LABEL_96:
           {
             if ( tlgKeywordOn(*((_QWORD *)this + 6), 16LL) )
             {
-              v50 = 834LL * v20;
-              v90 = (__int64)&v122[v50];
-              v96 = (__int64)&v122[v50 + 512];
-              LOWORD(v87) = *(_WORD *)&v122[v50 + 832];
-              LOWORD(v89) = *(_WORD *)&v122[v50 + 830];
-              LOWORD(v85) = *(_WORD *)&v122[v50 + 828];
-              *(_QWORD *)&v95[1] = &v122[v50 + 812];
-              LODWORD(v91) = *(_DWORD *)&v122[v50 + 808];
-              v93[0] = *(_DWORD *)&v122[v50 + 804];
-              LODWORD(v97) = *(_DWORD *)&v122[v50 + 800];
-              v81[0] = v122[v50 + 796];
-              v79 = v122[v50 + 792];
-              LOBYTE(v88) = v122[v50 + 788];
-              LOBYTE(v82[0]) = v122[v50 + 784];
-              v98 = (__int64)&v122[v50 + 768];
+              v51 = 834LL * v20;
+              v90 = (__int64)&v122[v51];
+              v96 = (__int64)&v122[v51 + 512];
+              LOWORD(v87) = *(_WORD *)&v122[v51 + 832];
+              LOWORD(v89) = *(_WORD *)&v122[v51 + 830];
+              LOWORD(v85) = *(_WORD *)&v122[v51 + 828];
+              *(_QWORD *)&v95[1] = &v122[v51 + 812];
+              LODWORD(v91) = *(_DWORD *)&v122[v51 + 808];
+              v93[0] = *(_DWORD *)&v122[v51 + 804];
+              LODWORD(v97) = *(_DWORD *)&v122[v51 + 800];
+              v81[0] = v122[v51 + 796];
+              v79 = v122[v51 + 792];
+              LOBYTE(v88) = v122[v51 + 788];
+              LOBYTE(v82[0]) = v122[v51 + 784];
+              v98 = (__int64)&v122[v51 + 768];
               v95[0] = v20;
               _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapperByVal<2>,_tlgWrapperByVal<2>,_tlgWrapperByVal<2>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>>(
                 v22,
@@ -392,15 +392,15 @@ LABEL_96:
       {
         if ( IsSpatialOnlyFormat((DWORD *)((char *)&a4[1].nSamplesPerSec + 2)) )
         {
-          v51 = (_DWORD *)*((_QWORD *)this + 6);
-          if ( *v51 > 2u && tlgKeywordOn((__int64)v51, 16LL) )
+          v52 = (_DWORD *)*((_QWORD *)this + 6);
+          if ( *v52 > 2u && tlgKeywordOn((__int64)v52, 16LL) )
           {
             v90 = *(_QWORD *)&v93[1];
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
-              v52,
-              (unsigned __int8 *)dword_180196CDE,
               v53,
+              (unsigned __int8 *)dword_180196CDE,
               v54,
+              v55,
               (const WCHAR **)&v90);
           }
           AsUInt32With = -2147024809;
@@ -412,16 +412,16 @@ LABEL_96:
       }
       if ( AsUInt32With < 0 || v13 > 9 )
       {
-        v55 = (_DWORD *)*((_QWORD *)this + 6);
-        if ( *v55 > 4u && tlgKeywordOn((__int64)v55, 16LL) )
+        v56 = (_DWORD *)*((_QWORD *)this + 6);
+        if ( *v56 > 4u && tlgKeywordOn((__int64)v56, 16LL) )
         {
           LODWORD(v91) = AsUInt32With;
           v90 = *(_QWORD *)&v93[1];
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
-            v56,
-            (unsigned __int8 *)dword_180196CA8,
             v57,
+            (unsigned __int8 *)dword_180196CA8,
             v58,
+            v59,
             (const WCHAR **)&v90,
             (__int64)&v91);
         }
@@ -478,22 +478,22 @@ LABEL_96:
               {
                 if ( v23 )
                 {
-                  v91 = (__int64)&v123[834 * v65];
-                  v66 = (GUID *)&v123[834 * v65 + 768];
+                  v91 = (__int64)&v123[834 * v66];
+                  v67 = (GUID *)&v123[834 * v66 + 768];
                 }
                 else
                 {
                   v91 = (__int64)L"<none>";
-                  v66 = &GUID_00000000_0000_0000_0000_000000000000;
+                  v67 = &GUID_00000000_0000_0000_0000_000000000000;
                 }
-                v90 = (__int64)v66;
+                v90 = (__int64)v67;
                 v96 = *(_QWORD *)&v93[1];
                 *(_QWORD *)&v95[1] = 2048LL;
                 _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByRef<16>,_tlgWrapSz<unsigned short>>(
-                  v64,
+                  v65,
                   (unsigned __int8 *)dword_180196846,
-                  v63,
                   v64,
+                  v65,
                   (__int64)&v95[1],
                   (const WCHAR **)&v96,
                   &v90,
@@ -544,62 +544,34 @@ LABEL_52:
                   TechnologyByID,
                   *(_QWORD *)&v93[1]);
           v88 = v29;
-          if ( !v28 )
-          {
-            v73 = L"Encoder not supported";
-LABEL_161:
-            v74 = (_DWORD *)*((_QWORD *)this + 6);
-            if ( *v74 > 4u && tlgKeywordOn((__int64)v74, 16LL, v30, v73) )
-            {
-              v93[0] = v78;
-              v90 = (__int64)&v123[v97];
-              v96 = (__int64)&v123[v97 + 768];
-              *(_QWORD *)&v95[1] = v77;
-              v98 = *(_QWORD *)&v93[1];
-              _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByRef<16>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
-                v75,
-                (unsigned __int8 *)dword_1801969AC,
-                v76,
-                v77,
-                (const WCHAR **)&v98,
-                (const WCHAR **)&v95[1],
-                &v96,
-                (const WCHAR **)&v90,
-                (__int64)v93);
-            }
-            v23 = v80;
-            v25 = v83;
-            goto LABEL_52;
-          }
-          if ( v29 < 0 )
+          if ( !v28 || v29 < 0 )
           {
             goto LABEL_157;
           }
-          v31 = 0;
+          v30 = 0;
           if ( a4->wFormatTag == 0xFFFE )
           {
-            v30 = 22LL;
             if ( a4->cbSize == 22 )
             {
               goto LABEL_58;
             }
-            v67 = *(_QWORD *)((char *)&a4[1].nSamplesPerSec + 2)
+            v68 = *(_QWORD *)((char *)&a4[1].nSamplesPerSec + 2)
                 - *(_QWORD *)&GUID_00000003_0000_0010_8000_00aa00389b71.Data1;
-            if ( !v67 )
+            if ( !v68 )
             {
-              v67 = *(_QWORD *)&a4[1].wBitsPerSample - *(_QWORD *)GUID_00000003_0000_0010_8000_00aa00389b71.Data4;
+              v68 = *(_QWORD *)&a4[1].wBitsPerSample - *(_QWORD *)GUID_00000003_0000_0010_8000_00aa00389b71.Data4;
             }
-            if ( !v67 )
+            if ( !v68 )
             {
               goto LABEL_58;
             }
-            v68 = *(_QWORD *)((char *)&a4[1].nSamplesPerSec + 2)
+            v69 = *(_QWORD *)((char *)&a4[1].nSamplesPerSec + 2)
                 - *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1;
-            if ( !v68 )
+            if ( !v69 )
             {
-              v68 = *(_QWORD *)&a4[1].wBitsPerSample - *(_QWORD *)GUID_00000001_0000_0010_8000_00aa00389b71.Data4;
+              v69 = *(_QWORD *)&a4[1].wBitsPerSample - *(_QWORD *)GUID_00000001_0000_0010_8000_00aa00389b71.Data4;
             }
-            if ( v68 )
+            if ( v69 )
             {
               v87 = *(unsigned __int16 *)v108;
             }
@@ -611,18 +583,17 @@ LABEL_58:
               *(_QWORD *)&v108[16] = *(_QWORD *)&a4[1].wBitsPerSample;
               v87 = 22;
               *(_WORD *)v108 = 22;
-              v31 = 1;
+              v30 = 1;
             }
-            if ( !v31 )
+            if ( !v30 )
             {
               goto LABEL_157;
             }
-            v32 = *(_DWORD *)&v108[4];
+            v31 = *(_DWORD *)&v108[4];
             LODWORD(v89) = (unsigned __int16)Buf1;
           }
           else
           {
-            v30 = 1LL;
             if ( a4->cbSize && ((a4->wFormatTag - 1) & 0xFFFD) != 0 )
             {
               goto LABEL_157;
@@ -645,128 +616,141 @@ LABEL_58:
             *(_WORD *)&v108[2] = wBitsPerSample;
             *(GUID *)&v108[8] = GUID_00000000_0000_0010_8000_00aa00389b71;
             *(_DWORD *)&v108[8] = a4->wFormatTag;
-            v32 = 4 - (nChannels != 1);
+            v31 = 4 - (nChannels != 1);
           }
-          v30 = 0LL;
+          v32 = 0;
           if ( (_WORD)v109 != 0xFFFE )
           {
-            v30 = 1LL;
-            if ( (!(_WORD)v110 || (((_WORD)v109 - 1) & 0xFFFD) == 0) && (unsigned __int16)(WORD1(v109) - 1) <= 1u )
+            if ( (!(_WORD)v110 || (((_WORD)v109 - 1) & 0xFFFD) == 0)
+              && (unsigned __int16)(WORD1(v109) - 1) <= 1u
+              && ((HIWORD(v109) - 8) & 0xFFE7) == 0 )
             {
-              v30 = HIWORD(v109);
-              if ( ((HIWORD(v109) - 8) & 0xFFE7) == 0 )
-              {
-                pvar = v109;
-                v36 = -2;
-                LOWORD(pvar) = -2;
-                vt = 22;
-                pvar_16.vt = 22;
-                pvar_16.wReserved1 = HIWORD(v109);
-                *(GUID *)&pvar_16.decVal.Lo32 = GUID_00000000_0000_0010_8000_00aa00389b71;
-                pvar_16.lVal = (unsigned __int16)v109;
-                Hi32 = 4 - (WORD1(v109) != 1);
-                v33 = 0;
+              pvar = v109;
+              v36 = -2;
+              LOWORD(pvar) = -2;
+              vt = 22;
+              pvar_16.vt = 22;
+              pvar_16.wReserved1 = HIWORD(v109);
+              *(GUID *)&pvar_16.decVal.Lo32 = GUID_00000000_0000_0010_8000_00aa00389b71;
+              pvar_16.lVal = (unsigned __int16)v109;
+              Hi32 = 4 - (WORD1(v109) != 1);
+              v33 = 0;
 LABEL_67:
-                if ( WORD1(Buf1) )
+              if ( WORD1(Buf1) )
+              {
+                v37 = WORD1(pvar);
+              }
+              else
+              {
+                v37 = 0;
+                WORD1(pvar) = 0;
+                DWORD2(pvar) = 0;
+                WORD6(pvar) = 0;
+              }
+              if ( DWORD1(Buf1) )
+              {
+                v38 = DWORD1(pvar);
+              }
+              else
+              {
+                v38 = 0;
+                *(_QWORD *)((char *)&pvar + 4) = 0LL;
+              }
+              if ( HIWORD(Buf1) )
+              {
+                v33 = HIWORD(pvar);
+              }
+              else
+              {
+                HIDWORD(pvar) = 0;
+              }
+              pvar_16.decVal.Hi32 = v31 != 0 ? Hi32 : 0;
+              if ( !(_WORD)v89 )
+              {
+                v36 = 0;
+                LOWORD(pvar) = 0;
+              }
+              if ( !v37 )
+              {
+                WORD1(Buf1) = 0;
+                DWORD2(Buf1) = 0;
+                WORD6(Buf1) = 0;
+              }
+              if ( !v38 )
+              {
+                *(_QWORD *)((char *)&Buf1 + 4) = 0LL;
+              }
+              if ( !v33 )
+              {
+                HIDWORD(Buf1) = 0;
+              }
+              *(_DWORD *)&v108[4] = (v31 != 0 ? Hi32 : 0) != 0 ? v31 : 0;
+              if ( !v36 )
+              {
+                LOWORD(Buf1) = 0;
+              }
+              v39 = *(_QWORD *)&v108[8] - pvar_16.hVal.QuadPart;
+              if ( *(_QWORD *)&v108[8] == pvar_16.hVal.QuadPart )
+              {
+                v39 = *(_QWORD *)&v108[16] - (unsigned __int64)pvar_16.bstrblobVal.pData;
+              }
+              if ( !v39 && vt == (_WORD)v87 )
+              {
+                v40 = memcmp_0(&Buf1, &pvar, 0x28uLL);
+                v41 = 0;
+                if ( !v40 )
                 {
-                  v37 = WORD1(pvar);
-                }
-                else
-                {
-                  v37 = 0;
-                  WORD1(pvar) = 0;
-                  DWORD2(pvar) = 0;
-                  WORD6(pvar) = 0;
-                }
-                if ( DWORD1(Buf1) )
-                {
-                  v30 = DWORD1(pvar);
-                }
-                else
-                {
-                  v30 = 0LL;
-                  *(_QWORD *)((char *)&pvar + 4) = 0LL;
-                }
-                if ( HIWORD(Buf1) )
-                {
-                  v33 = HIWORD(pvar);
-                }
-                else
-                {
-                  HIDWORD(pvar) = 0;
-                }
-                pvar_16.decVal.Hi32 = v32 != 0 ? Hi32 : 0;
-                if ( !(_WORD)v89 )
-                {
-                  v36 = 0;
-                  LOWORD(pvar) = 0;
-                }
-                if ( !v37 )
-                {
-                  WORD1(Buf1) = 0;
-                  DWORD2(Buf1) = 0;
-                  WORD6(Buf1) = 0;
-                }
-                if ( !(_DWORD)v30 )
-                {
-                  *(_QWORD *)((char *)&Buf1 + 4) = 0LL;
-                }
-                if ( !v33 )
-                {
-                  HIDWORD(Buf1) = 0;
-                }
-                *(_DWORD *)&v108[4] = (v32 != 0 ? Hi32 : 0) != 0 ? v32 : 0;
-                if ( !v36 )
-                {
-                  LOWORD(Buf1) = 0;
-                }
-                v38 = *(_QWORD *)&v108[8] - pvar_16.hVal.QuadPart;
-                if ( *(_QWORD *)&v108[8] == pvar_16.hVal.QuadPart )
-                {
-                  v38 = *(_QWORD *)&v108[16] - (unsigned __int64)pvar_16.bstrblobVal.pData;
-                }
-                if ( !v38 && vt == (_WORD)v87 )
-                {
-                  v39 = memcmp_0(&Buf1, &pvar, 0x28uLL);
-                  v40 = 0;
-                  if ( !v39 )
+                  v42 = v80;
+                  if ( v80 )
                   {
-                    v41 = v80;
-                    if ( v80 )
-                    {
-                      v40 = *((_BYTE *)this + 98) == 0;
-                    }
-                    *(_DWORD *)a5 = v40;
-                    *((_DWORD *)a5 + 15) = v41;
-                    v42 = v97;
-                    v43 = *(_OWORD *)&v123[v97 + 768];
-                    *(_OWORD *)((char *)a5 + 12) = v43;
-                    *(_OWORD *)((char *)a5 + 28) = v43;
-                    if ( BYTE2(v84) == 0xFF )
-                    {
-                      v44 = &GUID_00000000_0000_0000_0000_000000000000;
-                    }
-                    else
-                    {
-                      v44 = (GUID *)&v123[834 * BYTE2(v84) + 768];
-                    }
-                    *(GUID *)((char *)a5 + 44) = *v44;
-                    if ( v40 && (*((_BYTE *)a5 + 64) & 4) == 0 && *(_DWORD *)&v123[v42 + 792] )
-                    {
-                      *((_DWORD *)a5 + 17) = 1;
-                    }
-                    goto LABEL_93;
+                    v41 = *((_BYTE *)this + 98) == 0;
                   }
+                  *(_DWORD *)a5 = v41;
+                  *((_DWORD *)a5 + 15) = v42;
+                  v43 = v97;
+                  v44 = *(_OWORD *)&v123[v97 + 768];
+                  *(_OWORD *)((char *)a5 + 12) = v44;
+                  *(_OWORD *)((char *)a5 + 28) = v44;
+                  if ( BYTE2(v84) == 0xFF )
+                  {
+                    v45 = &GUID_00000000_0000_0000_0000_000000000000;
+                  }
+                  else
+                  {
+                    v45 = (GUID *)&v123[834 * BYTE2(v84) + 768];
+                  }
+                  *(GUID *)((char *)a5 + 44) = *v45;
+                  if ( v41 && (*((_BYTE *)a5 + 64) & 4) == 0 && *(_DWORD *)&v123[v43 + 792] )
+                  {
+                    *((_DWORD *)a5 + 17) = 1;
+                  }
+                  goto LABEL_93;
                 }
               }
             }
 LABEL_157:
-            v73 = L"Encoder Not licensed";
-            if ( v88 >= 0 )
+            v74 = (_DWORD *)*((_QWORD *)this + 6);
+            if ( *v74 > 4u && tlgKeywordOn((__int64)v74, 16LL) )
             {
-              v73 = L"Requires Format Change";
+              v93[0] = v78;
+              v90 = (__int64)&v123[v97];
+              v96 = (__int64)&v123[v97 + 768];
+              *(_QWORD *)&v95[1] = v77;
+              v98 = *(_QWORD *)&v93[1];
+              _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByRef<16>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
+                v75,
+                (unsigned __int8 *)dword_1801969AC,
+                v76,
+                v77,
+                (const WCHAR **)&v98,
+                (const WCHAR **)&v95[1],
+                &v96,
+                (const WCHAR **)&v90,
+                (__int64)v93);
             }
-            goto LABEL_161;
+            v23 = v80;
+            v25 = v83;
+            goto LABEL_52;
           }
           if ( (_WORD)v110 == 22 )
           {
@@ -774,24 +758,24 @@ LABEL_157:
           }
           else
           {
-            v71 = (BYTE *)(*((_QWORD *)&v110 + 1) - *(_QWORD *)&GUID_00000003_0000_0010_8000_00aa00389b71.Data1);
+            v72 = (BYTE *)(*((_QWORD *)&v110 + 1) - *(_QWORD *)&GUID_00000003_0000_0010_8000_00aa00389b71.Data1);
             if ( *((_QWORD *)&v110 + 1) == *(_QWORD *)&GUID_00000003_0000_0010_8000_00aa00389b71.Data1 )
             {
-              v71 = &v111[-*(_QWORD *)GUID_00000003_0000_0010_8000_00aa00389b71.Data4];
+              v72 = &v111[-*(_QWORD *)GUID_00000003_0000_0010_8000_00aa00389b71.Data4];
             }
             v33 = 0;
-            if ( v71 )
+            if ( v72 )
             {
-              v72 = (BYTE *)(*((_QWORD *)&v110 + 1) - *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1);
+              v73 = (BYTE *)(*((_QWORD *)&v110 + 1) - *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1);
               if ( *((_QWORD *)&v110 + 1) == *(_QWORD *)&GUID_00000001_0000_0010_8000_00aa00389b71.Data1 )
               {
-                v72 = &v111[-*(_QWORD *)GUID_00000001_0000_0010_8000_00aa00389b71.Data4];
+                v73 = &v111[-*(_QWORD *)GUID_00000001_0000_0010_8000_00aa00389b71.Data4];
               }
-              if ( v72 )
+              if ( v73 )
               {
                 vt = pvar_16.vt;
 LABEL_65:
-                if ( (_DWORD)v30 )
+                if ( v32 )
                 {
                   Hi32 = pvar_16.decVal.Hi32;
                   v36 = pvar;
@@ -806,19 +790,19 @@ LABEL_65:
           pvar_16.bstrblobVal.pData = v111;
           vt = 22;
           pvar_16.vt = 22;
-          v30 = 1LL;
+          v32 = 1;
           goto LABEL_65;
         }
-        v59 = (_DWORD *)*((_QWORD *)this + 6);
-        if ( *v59 > 4u && tlgKeywordOn((__int64)v59, 16LL) )
+        v60 = (_DWORD *)*((_QWORD *)this + 6);
+        if ( *v60 > 4u && tlgKeywordOn((__int64)v60, 16LL) )
         {
-          LODWORD(v91) = v62;
+          LODWORD(v91) = v63;
           v90 = *(_QWORD *)&v93[1];
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
-            v60,
-            (unsigned __int8 *)dword_1801968B5,
             v61,
+            (unsigned __int8 *)dword_1801968B5,
             v62,
+            v63,
             (const WCHAR **)&v90,
             (__int64)&v91);
         }

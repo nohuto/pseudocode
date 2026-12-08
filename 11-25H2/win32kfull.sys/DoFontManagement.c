@@ -42,25 +42,23 @@ __int64 __fastcall DoFontManagement(
   unsigned __int16 *v21; // rbx
   __int64 v22; // rax
   __int64 v23; // rcx
-  __int64 v24; // rdx
-  __int64 v26; // rdx
-  _QWORD *v27; // [rsp+40h] [rbp-1A8h] BYREF
-  void **v28; // [rsp+48h] [rbp-1A0h] BYREF
-  char v29; // [rsp+50h] [rbp-198h]
-  _QWORD v30[2]; // [rsp+58h] [rbp-190h] BYREF
-  void *v31; // [rsp+68h] [rbp-180h]
-  _BYTE v32[32]; // [rsp+70h] [rbp-178h] BYREF
-  int v33; // [rsp+90h] [rbp-158h]
-  _BYTE v34[32]; // [rsp+A0h] [rbp-148h] BYREF
-  __int64 v35; // [rsp+C0h] [rbp-128h]
-  _BYTE v36[96]; // [rsp+140h] [rbp-A8h] BYREF
+  _QWORD *v25; // [rsp+40h] [rbp-1A8h] BYREF
+  void **v26; // [rsp+48h] [rbp-1A0h] BYREF
+  char v27; // [rsp+50h] [rbp-198h]
+  _QWORD v28[2]; // [rsp+58h] [rbp-190h] BYREF
+  void *v29; // [rsp+68h] [rbp-180h]
+  _BYTE v30[32]; // [rsp+70h] [rbp-178h] BYREF
+  int v31; // [rsp+90h] [rbp-158h]
+  _BYTE v32[32]; // [rsp+A0h] [rbp-148h] BYREF
+  __int64 v33; // [rsp+C0h] [rbp-128h]
+  _BYTE v34[96]; // [rsp+140h] [rbp-A8h] BYREF
 
   v7 = a3;
   v10 = a6;
-  v31 = a6;
-  v30[0] = 0LL;
-  v27 = v30;
-  wil::scope_exit__NtGdiSetPUMPDOBJ_::_2_::_lambda_1___((__int64)&v28, &v27);
+  v29 = a6;
+  v28[0] = 0LL;
+  v25 = v28;
+  wil::scope_exit__NtGdiSetPUMPDOBJ_::_2_::_lambda_1___((__int64)&v26, &v25);
   v13 = *(__int64 (__fastcall **)(__int64, _QWORD *, __int64, _QWORD, unsigned __int16 *, unsigned int, void *))(v11 + 3056);
   if ( !v13 )
   {
@@ -77,31 +75,31 @@ __int64 __fastcall DoFontManagement(
       v14 = 0LL;
     }
     v15 = v13(v14, 0LL, 8LL, (unsigned int)v7, a4, 0, 0LL);
-    if ( !v29 )
+    if ( !v27 )
     {
       return v15;
     }
-    v16 = *v28;
+    v16 = *v26;
     goto LABEL_40;
   }
-  v27 = 0LL;
-  RFONTOBJ::vInit((RFONTOBJ *)&v27, a1, 0, 2u, v12);
-  v17 = v27;
-  if ( v27 )
+  v25 = 0LL;
+  RFONTOBJ::vInit((RFONTOBJ *)&v25, a1, 0, 2u, v12);
+  v17 = v25;
+  if ( v25 )
   {
-    v33 = 0;
+    v31 = 0;
     if ( a2 == 514 )
     {
       v18 = (unsigned __int64)(int)v7 >> 1;
       if ( (unsigned int)UDCOBJ::bUMPD(a1) )
       {
         if ( (unsigned int)v7 > 0x2710000
-          || (v20 = (unsigned __int16 *)PALLOCNOZ(v7, 1886221383LL), v21 = v20, (v30[1] = v20) == 0LL) )
+          || (v20 = (unsigned __int16 *)PALLOCNOZ(v7, 1886221383LL), v21 = v20, (v28[1] = v20) == 0LL) )
         {
 LABEL_12:
-          CAutoTGO::vUnguard((CAutoTGO *)v32);
-          RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v27);
-          v19 = v29 == 0;
+          CAutoTGO::vUnguard((CAutoTGO *)v30);
+          RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v25);
+          v19 = v27 == 0;
           goto LABEL_32;
         }
         memmove(v20, a4, v7);
@@ -119,7 +117,7 @@ LABEL_12:
       {
         v22 = PALLOCMEM(v7, 1835426887LL);
       }
-      v30[0] = v22;
+      v28[0] = v22;
       if ( !v22 )
       {
         if ( v21 != a4 )
@@ -128,19 +126,19 @@ LABEL_12:
         }
         goto LABEL_12;
       }
-      CAutoTGO::vGuard((CAutoTGO *)v32, v22, Win32FreePool);
+      CAutoTGO::vGuard((CAutoTGO *)v30, v22, Win32FreePool);
       if ( (int)v18 > 1 )
       {
-        RFONTOBJ::vXlatGlyphArray((RFONTOBJ *)&v27, v21 + 1, v18 - 1, (unsigned int *)(v30[0] + 4LL), 0, 0);
+        RFONTOBJ::vXlatGlyphArray((RFONTOBJ *)&v25, v21 + 1, v18 - 1, (unsigned int *)(v28[0] + 4LL), 0, 0);
       }
-      *(_DWORD *)v30[0] = *v21;
+      *(_DWORD *)v28[0] = *v21;
       if ( v21 != a4 )
       {
         Win32FreePool(v21);
       }
-      a4 = (unsigned __int16 *)v30[0];
-      v17 = v27;
-      v10 = v31;
+      a4 = (unsigned __int16 *)v28[0];
+      v17 = v25;
+      v10 = v29;
     }
     v23 = (*(_QWORD *)(*(_QWORD *)a1 + 496LL) + 24LL) & -(__int64)(*(_QWORD *)(*(_QWORD *)a1 + 496LL) != 0LL);
     if ( v23 )
@@ -149,29 +147,29 @@ LABEL_12:
     }
     else
     {
-      ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)v36);
+      ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)v34);
       SURFFAKEOBJ::SURFFAKEOBJ(
-        (SURFFAKEOBJ *)v34,
+        (SURFFAKEOBJ *)v32,
         *(HDEV *)(*(_QWORD *)a1 + 48LL),
         *(struct DHPDEV__ **)(*(_QWORD *)a1 + 24LL));
-      if ( !v35 )
+      if ( !v33 )
       {
-        SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v34, v24);
-        ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v36);
-        CAutoTGO::vUnguard((CAutoTGO *)v32);
+        SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v32);
+        ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v34);
+        CAutoTGO::vUnguard((CAutoTGO *)v30);
         goto LABEL_30;
       }
-      v15 = v13((v35 + 24) & -(__int64)(v35 != 0), v27, a2, (unsigned int)v7, a4, a5, v10);
-      SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v34, v26);
-      ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v36);
+      v15 = v13((v33 + 24) & -(__int64)(v33 != 0), v25, a2, (unsigned int)v7, a4, a5, v10);
+      SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v32);
+      ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v34);
     }
-    CAutoTGO::vUnguard((CAutoTGO *)v32);
-    RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v27);
-    if ( !v29 )
+    CAutoTGO::vUnguard((CAutoTGO *)v30);
+    RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v25);
+    if ( !v27 )
     {
       return v15;
     }
-    v16 = *v28;
+    v16 = *v26;
 LABEL_40:
     if ( v16 )
     {
@@ -180,13 +178,13 @@ LABEL_40:
     return v15;
   }
 LABEL_30:
-  RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v27);
+  RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v25);
 LABEL_31:
-  v19 = v29 == 0;
+  v19 = v27 == 0;
 LABEL_32:
-  if ( !v19 && *v28 )
+  if ( !v19 && *v26 )
   {
-    Win32FreePool(*v28);
+    Win32FreePool(*v26);
   }
   return 0LL;
 }

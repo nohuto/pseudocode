@@ -34,7 +34,7 @@ __int64 __fastcall fnHkINLPRECT(int a1, __int64 a2, __int128 *a3, __int64 a4, __
   v18 = *a3;
   v19 = a4;
   v20 = a5;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v12, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v12);
   EtwTraceBeginCallback(48LL);
   v6 = KeUserModeCallback(48LL, (__int64)v16, 48LL, (__int64)v14, (__int64)&v13);
   EtwTraceEndCallback(48LL);

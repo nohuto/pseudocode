@@ -148,7 +148,7 @@ __int64 __fastcall ObpIncrementHandleCountEx(
   CurrentThread = KeGetCurrentThread();
   v94 = v11;
   --CurrentThread->KernelApcDisable;
-  v13 = KeAbPreAcquire(v8 + 16, 0LL, 0LL);
+  v13 = KeAbPreAcquire(v8 + 16, 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 16), 0LL) )
   {
@@ -349,7 +349,7 @@ LABEL_43:
         ExfReleasePushLock((_QWORD *)(v8 + 16));
       }
       KeAbPostRelease(v8 + 16);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       return (unsigned int)v28;
     }
     if ( v76 )
@@ -424,7 +424,7 @@ LABEL_132:
     ExfReleasePushLock((_QWORD *)(v8 + 16));
   }
   KeAbPostRelease(v8 + 16);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   v56 = 0;
   v57 = v91;
   v58 = 0LL;
@@ -462,7 +462,7 @@ LABEL_132:
   }
   v61 = KeGetCurrentThread();
   --v61->KernelApcDisable;
-  v62 = KeAbPreAcquire(v8 + 16, 0LL, 0LL);
+  v62 = KeAbPreAcquire(v8 + 16, 0LL);
   v63 = v62;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 16), 0LL) )
   {
@@ -493,7 +493,7 @@ LABEL_132:
       ExfReleasePushLock((_QWORD *)(v8 + 16));
     }
     KeAbPostRelease(v8 + 16);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     ObpDeleteNameCheck(v8);
   }
   else
@@ -550,7 +550,7 @@ LABEL_29:
       ExfReleasePushLock((_QWORD *)(v8 + 16));
     }
     KeAbPostRelease(v8 + 16);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( !v91 && (*(_BYTE *)(v8 + 26) & 1) != 0 )
     {
       v40 = (__int64 *)(v8 - 32);
@@ -559,7 +559,7 @@ LABEL_29:
         v41 = KeGetCurrentThread();
         v42 = (signed __int64 *)(v10 + 184);
         --v41->SpecialApcDisable;
-        v43 = KeAbPreAcquire(v10 + 184, 0LL, 0LL);
+        v43 = KeAbPreAcquire(v10 + 184, 0LL);
         v44 = v43;
         if ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 184), 0LL) )
         {

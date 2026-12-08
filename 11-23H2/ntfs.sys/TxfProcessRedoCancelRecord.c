@@ -32,31 +32,30 @@ __int64 __fastcall TxfProcessRedoCancelRecord(
 {
   CLFS_LSN *v10; // rsi
   NTSTATUS v12; // eax
-  __int64 v13; // rcx
-  int v14; // edx
-  int v15; // ecx
-  unsigned __int64 v16; // rax
-  __int64 v17; // rdx
-  unsigned __int64 v18; // rax
-  __int64 v19; // rdx
-  int v20; // edx
+  int v13; // edx
+  int v14; // ecx
+  unsigned __int64 v15; // rax
+  __int64 v16; // rdx
+  unsigned __int64 v17; // rax
+  __int64 v18; // rdx
+  int v19; // edx
   int peRecordType; // [rsp+28h] [rbp-70h]
-  unsigned int v22; // [rsp+54h] [rbp-44h]
+  unsigned int v21; // [rsp+54h] [rbp-44h]
   PVOID pvCursorContext; // [rsp+58h] [rbp-40h] BYREF
   PVOID ppvReadBuffer; // [rsp+60h] [rbp-38h] BYREF
   CLFS_LSN plsnPrevious; // [rsp+68h] [rbp-30h] BYREF
   CLFS_LSN plsnUndoNext; // [rsp+70h] [rbp-28h] BYREF
-  CLS_RECORD_TYPE v27; // [rsp+B0h] [rbp+18h] BYREF
+  CLS_RECORD_TYPE v26; // [rsp+B0h] [rbp+18h] BYREF
 
   ppvReadBuffer = 0LL;
   pcbReadBuffer = 0;
-  v27 = 0;
+  v26 = 0;
   plsnPrevious.Internal = 0LL;
   plsnUndoNext.Internal = 0LL;
   pvCursorContext = 0LL;
   if ( *(_DWORD *)(a3 + 64) < 0x58u )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   v10 = (CLFS_LSN *)(a3 + 80);
   if ( TxfFindRecordInCancelList(a2, (const CLFS_LSN *)(a3 + 80)) )
@@ -72,11 +71,11 @@ __int64 __fastcall TxfProcessRedoCancelRecord(
           ClfsContextForward,
           &ppvReadBuffer,
           &pcbReadBuffer,
-          &v27,
+          &v26,
           &plsnUndoNext,
           &plsnPrevious,
           &pvCursorContext);
-  v22 = v12;
+  v21 = v12;
   *(_DWORD *)(a1 + 4) &= ~0x200u;
   *(_DWORD *)(a1 + 428) &= ~0x10u;
   if ( v12 >= 0 )
@@ -84,15 +83,15 @@ __int64 __fastcall TxfProcessRedoCancelRecord(
     _InterlockedIncrement((volatile signed __int32 *)(a2[26].Internal + 528));
     if ( !TxfValidateLogRecord((unsigned __int16 *)ppvReadBuffer, pcbReadBuffer) )
     {
-      TxfRaiseBoundsCheckFailure(v13);
+      TxfRaiseBoundsCheckFailure();
     }
-    v14 = *((_DWORD *)ppvReadBuffer + 1);
-    if ( v14 > 10 )
+    v13 = *((_DWORD *)ppvReadBuffer + 1);
+    if ( v13 > 10 )
     {
-      switch ( v14 )
+      switch ( v13 )
       {
         case 11:
-          v22 = TxfUndoAddTxfFileId(a1, (__int64)a2, (__int64)ppvReadBuffer, v10, a4, a6);
+          v21 = TxfUndoAddTxfFileId(a1, (__int64)a2, (__int64)ppvReadBuffer, v10, a4, a6);
           goto LABEL_53;
         case 14:
           TxfUndoCreateBackupFile((_LIST_ENTRY *)a1, (LONGLONG)a2, (__int64)ppvReadBuffer, 0, a6);
@@ -110,7 +109,7 @@ __int64 __fastcall TxfProcessRedoCancelRecord(
     }
     else
     {
-      switch ( v14 )
+      switch ( v13 )
       {
         case 10:
           TxfUndoModifySecurityFile((_LIST_ENTRY *)a1, (LONGLONG)a2, (__int64)ppvReadBuffer, v10, a4, 0);
@@ -143,27 +142,27 @@ LABEL_22:
           {
             NtfsStatusTraceAndDebugInternal(0LL, 0xC0000102, 0x31837Cu);
           }
-          v22 = -1073741566;
+          v21 = -1073741566;
           goto LABEL_53;
       }
     }
-    DbgPrintEx(0x82u, 0, "%s:%d -- TxF corruption detected, %s == 0x%x", "txftrans.c", 33777, "Status", v14);
-    v15 = *((_DWORD *)ppvReadBuffer + 1);
-    if ( v15 == -1073741801
-      || (v16 = (unsigned int)(v15 + 1073741697), (unsigned int)v16 <= 0x22)
-      && (v17 = 0x408000001LL, _bittest64(&v17, v16)) )
+    DbgPrintEx(0x82u, 0, "%s:%d -- TxF corruption detected, %s == 0x%x", "txftrans.c", 33777, "Status", v13);
+    v14 = *((_DWORD *)ppvReadBuffer + 1);
+    if ( v14 == -1073741801
+      || (v15 = (unsigned int)(v14 + 1073741697), (unsigned int)v15 <= 0x22)
+      && (v16 = 0x408000001LL, _bittest64(&v16, v15)) )
     {
       ++*((_DWORD *)TxfData + 3);
     }
-    else if ( v15 == -1072037845
-           || v15 == -1073741202
-           || v15 == -1073741435
-           || v15 == -1073741496
-           || (v18 = (unsigned int)(v15 + 1073741667), (unsigned int)v18 <= 0x23)
-           && (v19 = 0x800000041LL, _bittest64(&v19, v18))
-           || (unsigned int)(v15 + 1073741811) <= 0x15 && (v20 = 2097219, _bittest(&v20, v15 + 1073741811))
-           || v15 == -2147483626
-           || v15 == -1072037841 )
+    else if ( v14 == -1072037845
+           || v14 == -1073741202
+           || v14 == -1073741435
+           || v14 == -1073741496
+           || (v17 = (unsigned int)(v14 + 1073741667), (unsigned int)v17 <= 0x23)
+           && (v18 = 0x800000041LL, _bittest64(&v18, v17))
+           || (unsigned int)(v14 + 1073741811) <= 0x15 && (v19 = 2097219, _bittest(&v19, v14 + 1073741811))
+           || v14 == -2147483626
+           || v14 == -1072037841 )
     {
       ++*((_DWORD *)TxfData + 4);
     }
@@ -171,7 +170,7 @@ LABEL_22:
     {
       NtfsStatusTraceAndDebugInternal(0LL, 0xC0190030, 0x3183F2u);
     }
-    v22 = -1072103376;
+    v21 = -1072103376;
     goto LABEL_53;
   }
   TxfHardErrorFcn(a1, a2[26].Internal, v12, 0x318362u);
@@ -184,5 +183,5 @@ LABEL_53:
     *(_DWORD *)(a1 + 4) &= ~0x200u;
     _InterlockedDecrement((volatile signed __int32 *)(a2[26].Internal + 528));
   }
-  return v22;
+  return v21;
 }

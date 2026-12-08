@@ -194,7 +194,7 @@ LABEL_84:
     else if ( SecurityContext == &GUID_DEVICE_RESET_INTERFACE_STANDARD
            || RtlCompareMemory(SecurityContext, &GUID_DEVICE_RESET_INTERFACE_STANDARD, 0x10uLL) == 16 )
     {
-      v10 = AcpiDeviceResetInterface((__int64)BugCheckParameter3, (__int64)Irp, 0LL, 0LL);
+      v10 = AcpiDeviceResetInterface((__int64)BugCheckParameter3, (__int64)Irp);
     }
     else if ( SecurityContext == &GUID_REENUMERATE_SELF_INTERFACE_STANDARD
            || RtlCompareMemory(SecurityContext, &GUID_REENUMERATE_SELF_INTERFACE_STANDARD, 0x10uLL) == 16 )

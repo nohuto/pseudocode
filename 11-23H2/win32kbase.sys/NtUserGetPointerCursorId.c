@@ -9,9 +9,8 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall NtUserGetPointerCursorId(__int64 a1, _DWORD *a2)
+__int64 __fastcall NtUserGetPointerCursorId(int a1, _DWORD *a2)
 {
-  int v3; // edi
   __int64 v4; // rcx
   struct tagTHREADINFO *v5; // rsi
   __int64 v6; // rax
@@ -19,13 +18,12 @@ __int64 __fastcall NtUserGetPointerCursorId(__int64 a1, _DWORD *a2)
   int PointerCursorId; // edi
   unsigned int v10; // [rsp+50h] [rbp+8h] BYREF
 
-  v3 = a1;
   v10 = 0;
-  v5 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
-  if ( v3 && !HIWORD(v3) && a2 )
+  v5 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
+  if ( a1 && !HIWORD(a1) && a2 )
   {
     v6 = SGDGetUserSessionState(v4);
-    PointerCursorId = CTouchProcessor::GetPointerCursorId(*(CTouchProcessor **)(v6 + 3424), v5, v3, &v10);
+    PointerCursorId = CTouchProcessor::GetPointerCursorId(*(CTouchProcessor **)(v6 + 3424), v5, a1, &v10);
     if ( PointerCursorId )
     {
       v7 = MmUserProbeAddress;

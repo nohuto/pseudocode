@@ -52,7 +52,7 @@ void __fastcall KiAdjustReadyQueueScanOwnerOnParkingChange(__int64 a1, __int64 a
   else
   {
     v4 = 1;
-    if ( !(unsigned __int8)KeIsForceParkingEnabled(v5, a2) )
+    if ( !KeIsForceParkingEnabled() )
     {
       goto LABEL_5;
     }

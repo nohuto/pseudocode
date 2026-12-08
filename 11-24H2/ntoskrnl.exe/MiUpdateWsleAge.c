@@ -32,7 +32,7 @@ unsigned __int8 __fastcall MiUpdateWsleAge(__int64 a1, unsigned __int64 a2, unsi
     {
       MiWriteValidPteNewProtection(a2, v8 | 0x20);
     }
-    return MiSetVaAgeList(a1, v6, 1uLL, a3);
+    return MiSetVaAgeList(a1, v6, 1u, a3);
   }
   return result;
 }

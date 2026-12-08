@@ -56,7 +56,7 @@ __int64 __fastcall MiDecommitPages(
         int a5,
         _QWORD *a6)
 {
-  __int64 v9; // rdx
+  int v9; // edx
   __int64 v10; // r12
   __int64 v11; // rax
   unsigned __int64 v12; // rdx
@@ -199,7 +199,7 @@ __int64 __fastcall MiDecommitPages(
   v134 = a4;
   v126 = 0LL;
   memset(v148, 0, sizeof(v148));
-  v9 = *(unsigned int *)(a4 + 48);
+  v9 = *(_DWORD *)(a4 + 48);
   v145 = 256LL;
   v142 = 1;
   v143 = 0;
@@ -213,7 +213,7 @@ __int64 __fastcall MiDecommitPages(
   v112 = 1LL;
   v123 = 0;
   v124 = 0;
-  v11 = MiSwizzleInvalidPte(512LL, v9);
+  v11 = MiSwizzleInvalidPte(512LL);
   v14 = *(unsigned __int8 *)(a4 + 33);
   v15 = v11;
   v132 = v11;
@@ -516,7 +516,7 @@ LABEL_65:
         if ( MiPteInShadowRange(v25) && MiPteHasShadow() )
         {
           *(_QWORD *)v25 = v50;
-          MiWritePteShadow(v25, v50);
+          MiWritePteShadow(v25);
         }
         else
         {
@@ -630,7 +630,7 @@ LABEL_32:
     }
     if ( (v30 & 0x400) != 0 )
     {
-      if ( MI_PROTO_FORMAT_COMBINED(v30, 0xFFFFF6FB7DBED000uLL) )
+      if ( MI_PROTO_FORMAT_COMBINED(v30) )
       {
         v100 = MiDecrementCombinedPteEx(v119, v99, 0);
 LABEL_237:
@@ -662,7 +662,7 @@ LABEL_237:
             v105 = v16 | 0x8000000000000000uLL;
           }
           *(_QWORD *)v25 = v105;
-          MiWritePteShadow(v25, v105);
+          MiWritePteShadow(v25);
           goto LABEL_251;
         }
         if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
@@ -864,7 +864,7 @@ LABEL_57:
           v79 = v78 | 0x8000000000000000uLL;
         }
         *(_QWORD *)v25 = v79;
-        MiWritePteShadow(v25, v79);
+        MiWritePteShadow(v25);
       }
       else
       {

@@ -66,7 +66,7 @@ __int64 MiInitializeKernelStacks()
     v14 = 2 * v13;
     v15 = *((_QWORD *)&MiState + v14 + 5823);
     v16 = *((_QWORD *)&MiState + v14 + 5822);
-    if ( !(unsigned int)MiInitializeDynamicRegion(v4, v16, v15)
+    if ( !(unsigned int)MiInitializeDynamicRegion(v4)
       || !(unsigned int)MiInitializePteInfo((__int64)&unk_140E34E60 + 96 * v11, v4, 0LL, 5, v16, v15, 1u, v12) )
     {
       return 0LL;

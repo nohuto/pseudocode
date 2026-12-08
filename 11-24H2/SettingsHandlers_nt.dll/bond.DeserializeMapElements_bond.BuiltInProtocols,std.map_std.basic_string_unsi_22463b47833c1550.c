@@ -25,18 +25,17 @@ void __fastcall bond::DeserializeMapElements<bond::BuiltInProtocols,std::map<std
   __int64 v8; // rdi
   __int64 v9; // r15
   bond::InputBuffer *v10; // rsi
-  __int64 v11; // r9
-  _BYTE v12[4]; // [rsp+20h] [rbp-50h] BYREF
-  int v13; // [rsp+24h] [rbp-4Ch] BYREF
-  int v14; // [rsp+28h] [rbp-48h] BYREF
-  bond::InputBuffer *v15; // [rsp+30h] [rbp-40h] BYREF
-  char v16; // [rsp+38h] [rbp-38h]
-  _OWORD v17[2]; // [rsp+40h] [rbp-30h] BYREF
+  _BYTE v11[4]; // [rsp+20h] [rbp-50h] BYREF
+  int v12; // [rsp+24h] [rbp-4Ch] BYREF
+  int v13; // [rsp+28h] [rbp-48h] BYREF
+  bond::InputBuffer *v14; // [rsp+30h] [rbp-40h] BYREF
+  char v15; // [rsp+38h] [rbp-38h]
+  _OWORD v16[2]; // [rsp+40h] [rbp-30h] BYREF
 
   std::_Tree<std::_Tmap_traits<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>,0>>::clear(a1);
-  v17[0] = 0LL;
-  v17[1] = _mm_load_si128((const __m128i *)&_xmm);
-  LOWORD(v17[0]) = 0;
+  v16[0] = 0LL;
+  v16[1] = _mm_load_si128((const __m128i *)&_xmm);
+  LOWORD(v16[0]) = 0;
   if ( a4 )
   {
     v8 = *((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + (unsigned int)tls_index);
@@ -44,33 +43,33 @@ void __fastcall bond::DeserializeMapElements<bond::BuiltInProtocols,std::map<std
     {
       --a4;
       *(_BYTE *)(a2 + 8) = 0;
-      bond::CompactBinaryReader<bond::InputBuffer>::Read<std::wstring>(*(bond::InputBuffer **)a2, v17);
+      bond::CompactBinaryReader<bond::InputBuffer>::Read<std::wstring>(*(bond::InputBuffer **)a2, v16);
       v9 = bond::mapped_at<std::wstring,std::vector<Windows::Data::Input::RadialControllerTool>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>>(
              a1,
-             (__int64)v17);
+             (__int64)v16);
       *(_BYTE *)(a3 + 8) = 0;
-      v15 = *(bond::InputBuffer **)a3;
-      v10 = v15;
-      v16 = 0;
-      v14 = 10;
-      v13 = 0;
-      bond::detail::RecursionGuard::RecursionGuard((bond::detail::RecursionGuard *)v12);
-      bond::CompactBinaryReader<bond::InputBuffer>::ReadContainerBegin(v10, &v13, &v14);
-      if ( v14 == 10 )
+      v14 = *(bond::InputBuffer **)a3;
+      v10 = v14;
+      v15 = 0;
+      v13 = 10;
+      v12 = 0;
+      bond::detail::RecursionGuard::RecursionGuard((bond::detail::RecursionGuard *)v11);
+      bond::CompactBinaryReader<bond::InputBuffer>::ReadContainerBegin(v10, &v12, &v13);
+      if ( v13 == 10 )
       {
         bond::DeserializeElements<bond::BuiltInProtocols,std::vector<Windows::Data::Input::RadialControllerTool>,bond::value<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &,void>>(
           v9,
-          (__int64)&v15,
-          v13);
+          (__int64)&v14,
+          v12);
       }
       else
       {
-        bond::detail::SkipElements<bond::CompactBinaryReader<bond::InputBuffer>>(v14, v10, v13, v11);
+        bond::detail::SkipElements<bond::CompactBinaryReader<bond::InputBuffer>>(v13, v10, v12);
       }
       --*(_DWORD *)(v8 + 8);
-      bond::value_common<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &>::~value_common<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &>((__int64)&v15);
+      bond::value_common<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &>::~value_common<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &>((__int64)&v14);
     }
     while ( a4 );
   }
-  std::wstring::_Tidy_deallocate((void **)v17);
+  std::wstring::_Tidy_deallocate((void **)v16);
 }

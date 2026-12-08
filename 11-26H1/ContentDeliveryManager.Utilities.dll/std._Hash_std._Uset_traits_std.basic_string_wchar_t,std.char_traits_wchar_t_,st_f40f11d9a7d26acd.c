@@ -25,17 +25,14 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
   __int64 v12; // rdi
   __int64 v13; // rdx
   __int64 v14; // rcx
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18[7]; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v15[7]; // [rsp+20h] [rbp-38h] BYREF
 
   v6 = std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Hashval(
          (__int64)a1,
          a3);
   v8 = (__int64 *)*std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_End(
                      a1,
-                     v18,
+                     v15,
                      v6);
   while ( v8 != (__int64 *)a1[2][2 * v6] )
   {
@@ -62,7 +59,7 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
   *(_QWORD *)(v10 + 8) = v11;
   *(_QWORD *)v11[1] = v11;
   v12 = **a1;
-  v18[0] = v12;
+  v15[0] = v12;
   v13 = *(_QWORD *)v12;
   if ( v8 != *(__int64 **)v12 )
   {
@@ -81,18 +78,14 @@ __int64 __fastcall std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare
     v6);
   try
   {
-    std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Check_size(
-      (__int64)a1,
-      v15,
-      v16,
-      v17);
+    std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Check_size((__int64)a1);
   }
   catch ( ... )
   {
     std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::erase(
       (__int64)a1,
-      v18,
-      v18[0]);
+      v15,
+      v15[0]);
     throw;
   }
   *(_QWORD *)a2 = v12;

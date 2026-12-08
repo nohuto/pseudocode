@@ -27,8 +27,7 @@ __int64 __fastcall IommuUnmapIdentityRange(__int64 a1, __int64 a2)
     return HalpIommuDomainUnmapIdentityRange(
              v5,
              v4 + 48 + 8 * ((unsigned __int64)*(unsigned int *)(v4 + 44) >> 12),
-             (unsigned __int64)*(unsigned int *)(v4 + 40) >> 12,
-             v4 + 48);
+             (unsigned __int64)*(unsigned int *)(v4 + 40) >> 12);
   }
   return 3221225712LL;
 }

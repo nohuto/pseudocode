@@ -165,7 +165,7 @@ LABEL_33:
     }
     if ( (*(_QWORD *)v15 & 1) != 0 )
     {
-      v12 = MiLockVirtualMemoryVa((__int64)&v34, (_QWORD *)v15);
+      v12 = MiLockVirtualMemoryVa((__int64)&v34, v15);
       v21 = ++v44;
       if ( v12 == STATUS_WORKING_SET_QUOTA )
       {

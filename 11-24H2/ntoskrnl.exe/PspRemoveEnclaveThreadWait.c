@@ -22,7 +22,7 @@ __int64 __fastcall PspRemoveEnclaveThreadWait(__int64 a1, __int64 *a2, unsigned 
   CurrentThread = KeGetCurrentThread();
   v4 = (unsigned __int64 *)(a1 + 112);
   --CurrentThread->KernelApcDisable;
-  v7 = KeAbPreAcquire(a1 + 112, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 112, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

@@ -129,7 +129,7 @@ LABEL_33:
     v20 = PRESENTDODARG::SetPresentDodArg(
             (PRESENTDODARG *)&this[9],
             (struct DXGCONTEXT *)v8,
-            *(unsigned int *)(this[3].QuadPart + 256),
+            *(_DWORD *)(this[3].QuadPart + 256),
             (struct DXGALLOCATION *)v15,
             0,
             0,
@@ -193,7 +193,7 @@ LABEL_18:
         v20 = PRESENTDODARG::SetPresentDodArg(
                 (PRESENTDODARG *)&this[9],
                 (struct DXGCONTEXT *)v8,
-                *(unsigned int *)(this[3].QuadPart + 256),
+                *(_DWORD *)(this[3].QuadPart + 256),
                 (struct DXGALLOCATION *)*v10,
                 v34[8],
                 v34[10],

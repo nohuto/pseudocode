@@ -35,23 +35,20 @@ __int64 __fastcall TcpEnumerateConnections_scrap(
   __int64 v18; // rcx
   char FlowTrafficClass; // al
   char v20; // r8
-  __int64 v21; // rax
-  __int64 v22; // rdx
-  __int64 v23; // rdx
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v24; // rax
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v21; // rax
   __int64 p_Blink; // r14
-  KIRQL v26; // r8
-  __int64 v27; // rcx
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v28; // rax
-  KIRQL v29; // dl
+  KIRQL v23; // r8
+  __int64 v24; // rcx
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v25; // rax
+  KIRQL v26; // dl
   _LIST_ENTRY *Flink; // rcx
-  __int64 v31; // rax
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v32; // r14
-  _RTL_DYNAMIC_HASH_TABLE *v33; // rcx
+  __int64 v28; // rax
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v29; // r14
+  _RTL_DYNAMIC_HASH_TABLE *v30; // rcx
   KIRQL NewIrql; // [rsp+38h] [rbp-49h]
   KIRQL NewIrqla; // [rsp+38h] [rbp-49h]
   KIRQL NewIrqlb; // [rsp+38h] [rbp-49h]
-  unsigned __int16 v37; // [rsp+3Ah] [rbp-47h]
+  unsigned __int16 v34; // [rsp+3Ah] [rbp-47h]
   int ThreadObjectCompartmentId; // [rsp+3Ch] [rbp-45h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-41h] BYREF
   LARGE_INTEGER CurrentTime; // [rsp+58h] [rbp-29h] BYREF
@@ -69,7 +66,7 @@ __int64 __fastcall TcpEnumerateConnections_scrap(
   if ( result )
   {
     v11 = 0;
-    v37 = 0;
+    v34 = 0;
     if ( PartitionCount )
     {
       while ( 2 )
@@ -80,22 +77,22 @@ __int64 __fastcall TcpEnumerateConnections_scrap(
         RtlInitWeakEnumerationHashTable(*(PRTL_DYNAMIC_HASH_TABLE *)&v12[v13 + 8], &Enumerator);
         while ( 1 )
         {
-          v24 = RtlWeaklyEnumerateEntryHashTable(*(PRTL_DYNAMIC_HASH_TABLE *)&v12[v13 + 8], &Enumerator);
-          if ( !v24 )
+          v21 = RtlWeaklyEnumerateEntryHashTable(*(PRTL_DYNAMIC_HASH_TABLE *)&v12[v13 + 8], &Enumerator);
+          if ( !v21 )
           {
             break;
           }
           if ( *a6 == a5 )
           {
-            v33 = *(_RTL_DYNAMIC_HASH_TABLE **)&v12[v13 + 8];
+            v30 = *(_RTL_DYNAMIC_HASH_TABLE **)&v12[v13 + 8];
 LABEL_55:
-            RtlEndWeakEnumerationHashTable(v33, &Enumerator);
+            RtlEndWeakEnumerationHashTable(v30, &Enumerator);
             KeReleaseInStackQueuedSpinLock(&LockHandle);
             InetDereferenceAf(v10);
             return 261LL;
           }
-          v14 = (__int64)&v24[-2];
-          if ( _InterlockedIncrement64((volatile signed __int64 *)&v24[-2].Linkage.Blink) <= 1 )
+          v14 = (__int64)&v21[-2];
+          if ( _InterlockedIncrement64((volatile signed __int64 *)&v21[-2].Linkage.Blink) <= 1 )
           {
             __fastfail(0xEu);
           }
@@ -150,21 +147,20 @@ LABEL_55:
               {
                 v20 = 0;
               }
-              v21 = (unsigned int)*a6;
-              *(_BYTE *)(a4 + 24 * v21 + 20) = v20;
+              *(_BYTE *)(a4 + 24LL * (unsigned int)*a6 + 20) = v20;
               if ( v18 )
               {
-                InetInspectDereferenceQoSFlowHandle(v18, 3 * v21);
+                InetInspectDereferenceQoSFlowHandle(v18);
               }
             }
             KeReleaseSpinLock((PKSPIN_LOCK)v14, NewIrql);
-            TcpDereferenceTcb(v14, v22);
+            TcpDereferenceTcb(v14);
             ++*a6;
           }
           else
           {
             KeReleaseSpinLock((PKSPIN_LOCK)v14, v15);
-            TcpDereferenceTcb(v14, v23);
+            TcpDereferenceTcb(v14);
           }
           RtlAcquireWriteLock(*(_QWORD *)&v12[v13], &LockHandle);
         }
@@ -172,32 +168,32 @@ LABEL_55:
         RtlInitWeakEnumerationHashTable((PRTL_DYNAMIC_HASH_TABLE)(*(_QWORD *)&v12[v13 + 8] + 120LL), &Enumerator);
         while ( 1 )
         {
-          v28 = RtlWeaklyEnumerateEntryHashTable(
+          v25 = RtlWeaklyEnumerateEntryHashTable(
                   (PRTL_DYNAMIC_HASH_TABLE)(*(_QWORD *)&v12[v13 + 8] + 120LL),
                   &Enumerator);
-          if ( !v28 )
+          if ( !v25 )
           {
             break;
           }
           if ( *a6 == a5 )
           {
-            v33 = (_RTL_DYNAMIC_HASH_TABLE *)(*(_QWORD *)&v12[v13 + 8] + 120LL);
+            v30 = (_RTL_DYNAMIC_HASH_TABLE *)(*(_QWORD *)&v12[v13 + 8] + 120LL);
             goto LABEL_55;
           }
-          p_Blink = (__int64)&v28[-1].Linkage.Blink;
-          if ( _InterlockedIncrement64((volatile signed __int64 *)&v28[-1].Signature) <= 1 )
+          p_Blink = (__int64)&v25[-1].Linkage.Blink;
+          if ( _InterlockedIncrement64((volatile signed __int64 *)&v25[-1].Signature) <= 1 )
           {
             __fastfail(0xEu);
           }
           KeReleaseInStackQueuedSpinLock(&LockHandle);
-          v26 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)p_Blink);
-          NewIrqla = v26;
+          v23 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)p_Blink);
+          NewIrqla = v23;
           if ( (*(_BYTE *)(p_Blink + 138) & 1) != 0
-            && (v27 = *(_QWORD *)(p_Blink + 72), v27 == v10)
+            && (v24 = *(_QWORD *)(p_Blink + 72), v24 == v10)
             && **(_DWORD **)(*(_QWORD *)(p_Blink + 88) + 96LL) == ThreadObjectCompartmentId )
           {
             INETADDR_SETSOCKADDR(
-              *(_WORD *)(v27 + 24),
+              *(_WORD *)(v24 + 24),
               (PSOCKADDR)(a2 + 56LL * (unsigned int)*a6),
               **(const void ***)(*(_QWORD *)(p_Blink + 80) + 16LL),
               *(SCOPE_ID *)(*(_QWORD *)(*(_QWORD *)(p_Blink + 80) + 16LL) + 8LL),
@@ -233,7 +229,7 @@ LABEL_55:
           }
           else
           {
-            KeReleaseSpinLock((PKSPIN_LOCK)p_Blink, v26);
+            KeReleaseSpinLock((PKSPIN_LOCK)p_Blink, v23);
             TcpDereferenceSynTcb(p_Blink);
           }
           RtlAcquireWriteLock(*(_QWORD *)&v12[v13], &LockHandle);
@@ -242,10 +238,10 @@ LABEL_55:
         RtlInitWeakEnumerationHashTable((PRTL_DYNAMIC_HASH_TABLE)(*(_QWORD *)&v12[v13 + 8] + 40LL), &Enumerator);
         while ( 1 )
         {
-          v32 = RtlWeaklyEnumerateEntryHashTable(
+          v29 = RtlWeaklyEnumerateEntryHashTable(
                   (PRTL_DYNAMIC_HASH_TABLE)(*(_QWORD *)&v12[v13 + 8] + 40LL),
                   &Enumerator);
-          if ( !v32 )
+          if ( !v29 )
           {
             break;
           }
@@ -256,34 +252,34 @@ LABEL_55:
             v7 = 261;
             goto LABEL_58;
           }
-          if ( _InterlockedIncrement64((volatile signed __int64 *)&v32[2].Signature) <= 1 )
+          if ( _InterlockedIncrement64((volatile signed __int64 *)&v29[2].Signature) <= 1 )
           {
             __fastfail(0xEu);
           }
           KeReleaseInStackQueuedSpinLock(&LockHandle);
-          v29 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&v32[2].Linkage.Blink);
-          NewIrqlb = v29;
-          if ( BYTE1(v32[3].Linkage.Flink)
-            && (Flink = v32[2].Linkage.Flink, Flink == (_LIST_ENTRY *)v10)
-            && v32[5].Linkage.Blink->Flink == (_LIST_ENTRY *)ThreadObjectCompartmentId )
+          v26 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&v29[2].Linkage.Blink);
+          NewIrqlb = v26;
+          if ( BYTE1(v29[3].Linkage.Flink)
+            && (Flink = v29[2].Linkage.Flink, Flink == (_LIST_ENTRY *)v10)
+            && v29[5].Linkage.Blink->Flink == (_LIST_ENTRY *)ThreadObjectCompartmentId )
           {
             INETADDR_SETSOCKADDR(
               (ADDRESS_FAMILY)Flink[1].Blink,
               (PSOCKADDR)(a2 + 56LL * (unsigned int)*a6),
-              **(const void ***)(v32[3].Signature + 16),
-              *(SCOPE_ID *)(*(_QWORD *)(v32[3].Signature + 16) + 8LL),
-              HIWORD(v32[3].Linkage.Flink));
+              **(const void ***)(v29[3].Signature + 16),
+              *(SCOPE_ID *)(*(_QWORD *)(v29[3].Signature + 16) + 8LL),
+              HIWORD(v29[3].Linkage.Flink));
             INETADDR_SETSOCKADDR(
-              (ADDRESS_FAMILY)v32[2].Linkage.Flink[1].Blink,
+              (ADDRESS_FAMILY)v29[2].Linkage.Flink[1].Blink,
               (PSOCKADDR)(56LL * (unsigned int)*a6 + a2 + 28),
-              &v32[4],
-              *(SCOPE_ID *)((char *)&v32[4].Signature + 4),
-              (USHORT)v32[3].Linkage.Blink);
+              &v29[4],
+              *(SCOPE_ID *)((char *)&v29[4].Signature + 4),
+              (USHORT)v29[3].Linkage.Blink);
             if ( a3 )
             {
-              v31 = 32LL * (unsigned int)*a6;
-              *(_OWORD *)(v31 + a3) = 0LL;
-              *(_OWORD *)(v31 + a3 + 16) = 0LL;
+              v28 = 32LL * (unsigned int)*a6;
+              *(_OWORD *)(v28 + a3) = 0LL;
+              *(_OWORD *)(v28 + a3 + 16) = 0LL;
             }
             if ( a4 )
             {
@@ -291,24 +287,24 @@ LABEL_55:
               *(_BYTE *)(a4 + 24LL * (unsigned int)*a6 + 4) = 0;
               *(_DWORD *)(a4 + 24LL * (unsigned int)*a6 + 8) = 0;
               *(_DWORD *)(a4 + 24LL * (unsigned int)*a6 + 12) = 6;
-              *(_DWORD *)(a4 + 24LL * (unsigned int)*a6 + 16) = (signed __int64)(CurrentTime.QuadPart - v32[6].Signature)
+              *(_DWORD *)(a4 + 24LL * (unsigned int)*a6 + 16) = (signed __int64)(CurrentTime.QuadPart - v29[6].Signature)
                                                               / 10000;
             }
-            KeReleaseSpinLock((PKSPIN_LOCK)&v32[2].Linkage.Blink, NewIrqlb);
-            TcpDereferenceTimeWaitTcb((__int64)v32);
+            KeReleaseSpinLock((PKSPIN_LOCK)&v29[2].Linkage.Blink, NewIrqlb);
+            TcpDereferenceTimeWaitTcb((__int64)v29);
             ++*a6;
           }
           else
           {
-            KeReleaseSpinLock((PKSPIN_LOCK)&v32[2].Linkage.Blink, v29);
-            TcpDereferenceTimeWaitTcb((__int64)v32);
+            KeReleaseSpinLock((PKSPIN_LOCK)&v29[2].Linkage.Blink, v26);
+            TcpDereferenceTimeWaitTcb((__int64)v29);
           }
           RtlAcquireWriteLock(*(_QWORD *)&v12[v13], &LockHandle);
         }
         RtlEndWeakEnumerationHashTable((PRTL_DYNAMIC_HASH_TABLE)(*(_QWORD *)&v12[v13 + 8] + 40LL), &Enumerator);
         KeReleaseInStackQueuedSpinLock(&LockHandle);
-        v11 = ++v37;
-        if ( v37 < (unsigned __int16)PartitionCount )
+        v11 = ++v34;
+        if ( v34 < (unsigned __int16)PartitionCount )
         {
           continue;
         }

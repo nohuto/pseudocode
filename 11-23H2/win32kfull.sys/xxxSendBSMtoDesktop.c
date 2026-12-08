@@ -104,7 +104,7 @@ __int64 __fastcall xxxSendBSMtoDesktop(
   {
     a6 = 1;
   }
-  v51 = BuildHwndList(a1[14], (const struct tagWND *)2, 0LL, 1);
+  v51 = BuildHwndList(a1[14], 2, 0LL, 1);
   if ( !v51 )
   {
     return 0LL;

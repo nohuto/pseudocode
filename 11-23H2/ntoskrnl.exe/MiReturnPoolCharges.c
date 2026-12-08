@@ -12,48 +12,46 @@
  *     MiReturnSystemCharges
  */
 
-void __fastcall MiReturnPoolCharges(unsigned __int64 *a1, int a2, __int64 a3, __int64 a4)
+void __fastcall MiReturnPoolCharges(unsigned __int64 *a1, int a2, char a3)
 {
-  char v4; // bl
-  unsigned __int64 v7; // rdi
+  unsigned __int64 v6; // rdi
   struct _KPRCB *CurrentPrcb; // r9
-  unsigned __int64 v9; // r8
+  unsigned __int64 v8; // r8
   __int64 CachedResidentAvailable; // rdx
-  bool v11; // zf
-  signed __int32 v12; // eax
-  unsigned __int64 v13; // rax
+  bool v10; // zf
+  signed __int32 v11; // eax
+  unsigned __int64 v12; // rax
 
-  v4 = a3;
   if ( qword_140C6FA98 )
   {
-    v7 = a1[4] - a1[1];
-    MiReturnCommit((__int64)&MiSystemPartition, v7, a3, a4);
+    v6 = a1[4] - a1[1];
+    MiReturnCommit((__int64)&MiSystemPartition, v6);
     if ( a2 == 2 )
     {
-      MiReturnSystemCharges((__int64)&MiSystemPartition, v7, (v4 & 4) != 0 ? 15 : 5);
+      MiReturnSystemCharges((__int64)&MiSystemPartition, v6, (a3 & 4) != 0 ? 15 : 5);
       return;
     }
     CurrentPrcb = KeGetCurrentPrcb();
-    v9 = *a1;
+    v8 = *a1;
     CachedResidentAvailable = (int)CurrentPrcb->CachedResidentAvailable;
     if ( (_DWORD)CachedResidentAvailable != -1 )
     {
-      if ( v9 + CachedResidentAvailable <= 0x100 && v9 < 0x80000 )
+      if ( v8 + CachedResidentAvailable <= 0x100 && v8 < 0x80000 )
       {
         do
         {
-          v12 = _InterlockedCompareExchange(
+          v11 = _InterlockedCompareExchange(
                   (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
-                  CachedResidentAvailable + v9,
+                  CachedResidentAvailable + v8,
                   CachedResidentAvailable);
-          v11 = (_DWORD)CachedResidentAvailable == v12;
-          LODWORD(CachedResidentAvailable) = v12;
-          if ( v11 )
+          v10 = (_DWORD)CachedResidentAvailable == v11;
+          LODWORD(CachedResidentAvailable) = v11;
+          if ( v10 )
           {
             goto LABEL_7;
           }
         }
-        while ( v12 != -1 && v9 + v12 <= 0x100 );
+        while ( v11 != -1 && v8 + v11 <= 0x100 );
       }
       if ( (int)CachedResidentAvailable > 192
         && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
@@ -61,22 +59,22 @@ void __fastcall MiReturnPoolCharges(unsigned __int64 *a1, int a2, __int64 a3, __
                                                 192,
                                                 CachedResidentAvailable) )
       {
-        v9 += (int)CachedResidentAvailable - 192;
+        v8 += (int)CachedResidentAvailable - 192;
       }
     }
-    if ( v9 )
+    if ( v8 )
     {
-      _InterlockedExchangeAdd64(&qword_140C6F880, v9);
+      _InterlockedExchangeAdd64(&qword_140C6F880, v8);
     }
 LABEL_7:
-    v13 = -(__int64)a1[4];
+    v12 = -(__int64)a1[4];
     if ( a2 )
     {
-      _InterlockedExchangeAdd64(&qword_140C69A60, v13);
+      _InterlockedExchangeAdd64(&qword_140C69A60, v12);
     }
     else
     {
-      _InterlockedExchangeAdd64(&qword_140C69A58, v13);
+      _InterlockedExchangeAdd64(&qword_140C69A58, v12);
     }
   }
 }

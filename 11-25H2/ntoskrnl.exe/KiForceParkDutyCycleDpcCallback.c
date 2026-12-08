@@ -53,8 +53,8 @@ unsigned __int8 __fastcall KiForceParkDutyCycleDpcCallback(__int64 a1, __int64 a
     if ( v5 == 4 )
     {
       KiReleasePrcbLocksForIsolationUnit(&v15);
-      KeCancelTimer2(v4 + 64, 0LL);
-      result = KeCancelTimer2(v4 + 200, 0LL);
+      KeCancelTimer2(v4 + 64);
+      result = KeCancelTimer2(v4 + 200);
     }
     goto LABEL_20;
   }

@@ -28,7 +28,7 @@ __int64 __fastcall NtUserCreateEmptyCursorObject(int a1)
   {
     if ( !a1 || (CurrentProcess = PsGetCurrentProcess(v5, v4), v5 = gpepCSRSS, CurrentProcess != gpepCSRSS) )
     {
-      v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v5, v4);
+      v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
       if ( !ExIsResourceAcquiredSharedLite(*v10) )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);

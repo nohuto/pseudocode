@@ -25,7 +25,7 @@ void __fastcall IommupHvDetachPasidDeviceDomain(__int64 a1, int a2)
   {
     if ( *(_DWORD *)(v2 + 8) != 1 )
     {
-      v4 = KeAbPreAcquire(v2 + 104, 0LL, 0LL);
+      v4 = KeAbPreAcquire(v2 + 104, 0LL);
       v5 = v4;
       if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 104), 0LL) )
       {

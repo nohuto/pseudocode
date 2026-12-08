@@ -24,7 +24,7 @@
 __int64 __fastcall SymCryptEcpointMultiScalarMulWnafWithInterleaving(
         __int64 a1,
         __int64 a2,
-        __int64 *a3,
+        _BYTE **a3,
         unsigned int a4,
         int a5,
         _BYTE *a6,
@@ -32,7 +32,7 @@ __int64 __fastcall SymCryptEcpointMultiScalarMulWnafWithInterleaving(
         __int64 a8)
 {
   unsigned int v9; // ebp
-  __int64 *v10; // r12
+  _BYTE **v10; // r12
   __int64 v11; // r15
   unsigned int v14; // edi
   __int64 v15; // r14
@@ -108,7 +108,7 @@ __int64 __fastcall SymCryptEcpointMultiScalarMulWnafWithInterleaving(
   }
   if ( !*v10 )
   {
-    *v10 = *(_QWORD *)(a1 + 648);
+    *v10 = *(_BYTE **)(a1 + 648);
     v45 = 1;
   }
   if ( (a5 & 1) == 0 )
@@ -166,7 +166,7 @@ __int64 __fastcall SymCryptEcpointMultiScalarMulWnafWithInterleaving(
     v51 = &v64;
     do
     {
-      IsZero = SymCryptEcpointIsZero(a1, *v10, v31, v33);
+      IsZero = SymCryptEcpointIsZero(a1);
       v35 = IsZero | SymCryptIntIsEqualUint32(*(__int64 *)((char *)v10 + v60), 0);
       v53 &= v35;
       *(_DWORD *)v51 = v35;
@@ -180,7 +180,7 @@ __int64 __fastcall SymCryptEcpointMultiScalarMulWnafWithInterleaving(
           goto LABEL_23;
         }
         v37 = &v65[v48 * v49];
-        SymCryptEcpointCopy(a1, (_BYTE *)*v10, (_BYTE *)*v37);
+        SymCryptEcpointCopy(a1, *v10, (_BYTE *)*v37);
         SymCryptPrecomputation(a1, v49, v37, (__int64)v24, v31, v33);
       }
       v36 = v48;
@@ -191,12 +191,12 @@ LABEL_23:
     }
     while ( v36 + 1 < a4 );
   }
-  SymCryptEcpointSetZero(a1, (__int64)v24, v31, v33);
+  SymCryptEcpointSetZero(a1);
   if ( !v53 )
   {
     for ( i = v63; i > -1; --i )
     {
-      SymCryptEcpointDouble(a1, (__int64)v24, (__int64)v24, 0LL, v31, v33);
+      SymCryptEcpointDouble(a1, (__int64)v24);
       v39 = 0;
       if ( a4 )
       {
@@ -214,7 +214,7 @@ LABEL_23:
               SymCryptEcpointCopy(a1, (_BYTE *)v65[v39 * v49 + (*(_DWORD *)&v61[4 * v42] >> 1)], v58);
               if ( *(_DWORD *)&v30[4 * v52] == -1 )
               {
-                SymCryptEcpointNegate(a1, (__int64)v58, 0xFFFFFFFFLL, v31, v33);
+                SymCryptEcpointNegate(a1);
               }
               SymCryptEcpointAdd(a1, (__int64)v24, (__int64)v58, (__int64)v24, 1, v31, v33);
               v41 = v56;
@@ -234,14 +234,14 @@ LABEL_23:
     v43 = 0;
     do
     {
-      SymCryptEcpointDouble(a1, (__int64)v24, (__int64)v24, 0LL, v31, v33);
+      SymCryptEcpointDouble(a1, (__int64)v24);
       ++v43;
     }
     while ( v43 < *(_DWORD *)(a1 + 64) );
   }
-  if ( (unsigned int)SymCryptEcpointIsZero(a1, (__int64)v24, v31, v33) )
+  if ( (unsigned int)SymCryptEcpointIsZero(a1) )
   {
-    SymCryptEcpointSetZero(a1, (__int64)v24, v31, v33);
+    SymCryptEcpointSetZero(a1);
   }
   SymCryptEcpointCopy(a1, v24, a6);
   return v14;

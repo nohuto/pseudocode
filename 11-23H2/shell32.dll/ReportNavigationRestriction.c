@@ -144,7 +144,7 @@ __int64 __fastcall ReportNavigationRestriction(struct IShellItem *a1, HWND a2, _
   v5 = v13;
   if ( v13 >= 0 )
   {
-    TestHook_SimpleShellMessageBox(a2, v23[0], v22[0], 48LL);
+    TestHook_SimpleShellMessageBox(a2, v23[0], v22[0]);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v23);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
     Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v22);

@@ -45,12 +45,12 @@ __int64 __fastcall DpEvalAcpiMethod(
   if ( !a1 )
   {
     v17 = 2LL;
-    goto LABEL_27;
+    goto LABEL_28;
   }
   v10 = *(_QWORD *)(a1 + 64);
-  if ( !v10 || *(_QWORD *)(v10 + 16) != 0x274727044LL )
+  if ( !v10 || *(_DWORD *)(v10 + 16) != 1953656900 || *(_DWORD *)(v10 + 20) != 2 )
   {
-    goto LABEL_23;
+    goto LABEL_24;
   }
   if ( KeGetCurrentIrql() )
   {
@@ -60,24 +60,24 @@ __int64 __fastcall DpEvalAcpiMethod(
       WdLogSingleEntry3(0LL, 275LL, 21LL, -1073741811LL);
     }
     v17 = 2LL;
-    goto LABEL_28;
+    goto LABEL_29;
   }
   if ( !*(_BYTE *)(v10 + 1157) )
   {
     Status = -1073741637;
     v20 = -1073741637LL;
     v17 = 3LL;
-    goto LABEL_29;
+    goto LABEL_30;
   }
   if ( !a3 || !a4 || !OutputBuffer && OutputBufferLength )
   {
-LABEL_23:
+LABEL_24:
     v17 = 2LL;
-LABEL_27:
-    Status = -1073741811;
 LABEL_28:
-    v20 = -1073741811LL;
+    Status = -1073741811;
 LABEL_29:
+    v20 = -1073741811LL;
+LABEL_30:
     WdLogSingleEntry1(v17, v20);
     return (unsigned int)Status;
   }
@@ -90,7 +90,7 @@ LABEL_29:
       AcpiChildName = (const char *)DpiAcpiGetAcpiChildName(v10, a2);
       if ( !AcpiChildName )
       {
-        goto LABEL_49;
+        goto LABEL_50;
       }
       RtlInitAnsiString(&DestinationString, AcpiChildName);
       p_DestinationString = (const void **)&DestinationString;
@@ -99,11 +99,11 @@ LABEL_29:
     {
       if ( v12 != 2017818181 )
       {
-        goto LABEL_12;
+        goto LABEL_13;
       }
       if ( a2 != -1 )
       {
-        goto LABEL_23;
+        goto LABEL_24;
       }
       *a3 = 1130980673;
       p_DestinationString = 0LL;
@@ -112,7 +112,7 @@ LABEL_29:
   }
   v30 = 1;
   *a3 = 1130980673;
-LABEL_12:
+LABEL_13:
   if ( a2 == -1 )
   {
     v13 = *(_DEVICE_OBJECT **)(v10 + 24);
@@ -140,9 +140,9 @@ LABEL_12:
         if ( v23 )
         {
           v18 = v23;
-LABEL_45:
+LABEL_46:
           v19 = 2LL;
-          goto LABEL_25;
+          goto LABEL_26;
         }
         Status = IoStatusBlock.Status;
       }
@@ -150,7 +150,7 @@ LABEL_45:
       {
         if ( !OutputBufferLength || *OutputBuffer == 1114596673 && OutputBuffer[2] )
         {
-LABEL_19:
+LABEL_20:
           if ( AttachedDeviceReference )
           {
             ObfDereferenceObject(AttachedDeviceReference);
@@ -159,7 +159,7 @@ LABEL_19:
         }
         v18 = -1072431089LL;
         Status = -1072431089;
-        goto LABEL_45;
+        goto LABEL_46;
       }
       v18 = Status;
       v19 = 3LL;
@@ -170,9 +170,9 @@ LABEL_19:
       Status = -1073741670;
       v19 = 6LL;
     }
-LABEL_25:
+LABEL_26:
     WdLogSingleEntry1(v19, v18);
-    goto LABEL_19;
+    goto LABEL_20;
   }
   KeWaitForSingleObject((PVOID)(v10 + 3424), Executive, 0, 0, 0LL);
   ChildDescriptor = DpiFdoGetChildDescriptor(v10, a2);
@@ -192,11 +192,11 @@ LABEL_25:
   KeReleaseMutex((PRKMUTEX)(v10 + 3424), 0);
   if ( !v26 )
   {
-LABEL_49:
+LABEL_50:
     v20 = -1073741810LL;
     Status = -1073741810;
     v17 = 2LL;
-    goto LABEL_29;
+    goto LABEL_30;
   }
   return (unsigned int)Status;
 }

@@ -60,7 +60,7 @@ NTSTATUS __stdcall ExUuidCreate(UUID *Uuid)
       return Values;
     }
     --CurrentThread->KernelApcDisable;
-    v9 = KeAbPreAcquire((__int64)&ExpUuidLock, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)&ExpUuidLock, 0LL);
     v10 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpUuidLock, 0LL) )
     {
@@ -82,7 +82,7 @@ LABEL_19:
     ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
 LABEL_17:
     KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
   }
   Values = ExpUuidGetValues((__int64)&ExpUuidCachedValues);
   if ( !Values )
@@ -99,6 +99,6 @@ LABEL_17:
     ExfTryToWakePushLock((volatile signed __int64 *)&ExpUuidLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpUuidLock);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return Values;
 }

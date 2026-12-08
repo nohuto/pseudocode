@@ -49,9 +49,7 @@ _BOOL8 __fastcall MiStandbyPageContentsIntact(__int64 a1)
     || (*(_DWORD *)(v3 + 32) & 0x8000000) != 0
     && (v3 < 0xFFFFDE0000000000uLL
      || v3 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-     || MiIsDecayPfn(
-          (__int64)(v3 + 0x220000000000LL) / 48,
-          (__int64)((unsigned __int128)((__int64)(v3 + 0x220000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+     || MiIsDecayPfn((__int64)(v3 + 0x220000000000LL) / 48)
      || (v6 & 0x70000) != 0x60000 && (unsigned int)MiGetPfnSlabType(v3) == 9) )
   {
     v7 = 5;

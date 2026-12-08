@@ -18,10 +18,9 @@ NTSTATUS __fastcall RaidCreateUnit(__int64 a1, _QWORD *a2)
   NTSTATUS result; // eax
   char *DeviceExtension; // rbx
   void *v8; // rcx
-  __int64 v9; // r8
-  char v10; // al
+  char v9; // al
   int Resources; // edi
-  __int64 v12; // rax
+  __int64 v11; // rax
   PDEVICE_OBJECT DeviceObject; // [rsp+60h] [rbp+8h] BYREF
 
   DeviceObject = 0LL;
@@ -50,13 +49,13 @@ NTSTATUS __fastcall RaidCreateUnit(__int64 a1, _QWORD *a2)
     DeviceObject->Flags |= 0x1000u;
     *(_DWORD *)(*((_QWORD *)DeviceExtension + 1) + 152LL) = *(_DWORD *)(*(_QWORD *)(a1 + 8) + 152LL);
     *((_DWORD *)DeviceExtension + 12) = 0;
-    v10 = (*(_BYTE *)(a1 + 4828) + 3) & 0xFC;
+    v9 = (*(_BYTE *)(a1 + 4828) + 3) & 0xFC;
     if ( ((*(unsigned __int8 *)(a1 + 4828) + 3) & 0xFFFFFFFC) > 0xFF )
     {
-      v10 = -1;
+      v9 = -1;
     }
-    DeviceExtension[1780] = v10;
-    Resources = RaidUnitAllocateResources((__int64)DeviceExtension, 255LL, v9);
+    DeviceExtension[1780] = v9;
+    Resources = RaidUnitAllocateResources((__int64)DeviceExtension);
     if ( Resources < 0 )
     {
       IoDeleteDevice(DeviceObject);
@@ -70,12 +69,12 @@ NTSTATUS __fastcall RaidCreateUnit(__int64 a1, _QWORD *a2)
         *(unsigned int *)(*((_QWORD *)DeviceExtension + 3) + 552LL));
       DeviceExtension[693] = 1;
       RiDisableDeviceQueueFastPath((_EX_RUNDOWN_REF *)DeviceExtension + 82);
-      v12 = *((_QWORD *)DeviceExtension + 3);
+      v11 = *((_QWORD *)DeviceExtension + 3);
       DeviceExtension[449] &= ~0x80u;
       *((_QWORD *)DeviceExtension + 224) = 0LL;
       DeviceExtension[448] &= ~0x80u;
-      if ( *(_QWORD *)(v12 + 4896)
-        && (*(_BYTE *)(v12 + 108) & 8) == 0
+      if ( *(_QWORD *)(v11 + 4896)
+        && (*(_BYTE *)(v11 + 108) & 8) == 0
         && !_InterlockedCompareExchange((volatile signed __int32 *)DeviceExtension + 878, 1, 0) )
       {
         RaidAdapterPoFxActivateComponent(*((_QWORD *)DeviceExtension + 3), 0, 0);

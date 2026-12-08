@@ -119,7 +119,7 @@ __int64 __fastcall MiCopyFileOnlyGlobalSubsectionPage(
   }
   else
   {
-    v16 = MiTryLockLeafPage((__int64 *)v15, 0LL, &v31);
+    v16 = MiTryLockLeafPage((__int64 *)v15, 0, &v31);
   }
   v17 = v16;
   if ( v16 < 0 )
@@ -192,7 +192,7 @@ LABEL_35:
   *(_DWORD *)(a1 + 184) = 4096;
   MiObtainProtoReference(v23, 1);
   *(_QWORD *)(a1 + 160) = v23;
-  MiCopyPage(v21, v18, 0x44u);
+  MiCopyPage(v21, v18, 68);
   if ( v13 != -1 )
   {
     MiFlowThroughInsertNode(a1, (_QWORD *)(48 * v13 - 0x220000000000LL));

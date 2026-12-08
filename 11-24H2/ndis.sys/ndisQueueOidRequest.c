@@ -39,41 +39,39 @@ __int64 __fastcall ndisQueueOidRequest(
   struct _NDIS_REFCOUNT_BLOCK *v12; // rcx
   KIRQL v13; // bl
   KIRQL v14; // di
-  __int64 v15; // r8
-  unsigned int v16; // eax
-  unsigned int v17; // r15d
-  KIRQL v18; // di
-  KIRQL v19; // r15
+  unsigned int v15; // eax
+  unsigned int v16; // r15d
+  KIRQL v17; // di
+  KIRQL v18; // r15
   unsigned __int16 SystemArgument1; // cx
-  KIRQL v22; // si
-  unsigned __int16 v23; // ax
-  KIRQL v24; // si
+  KIRQL v21; // si
+  unsigned __int16 v22; // ax
+  KIRQL v23; // si
   unsigned __int16 PcwDatapathCycleMask; // cx
-  KIRQL v26; // si
-  unsigned __int16 v27; // ax
+  KIRQL v25; // si
+  unsigned __int16 v26; // ax
   struct _NDIS_REFCOUNT_BLOCK *SystemArgument2; // rcx
-  struct _NDIS_REFCOUNT_BLOCK *v29; // rcx
-  KIRQL v30; // r12
-  KIRQL v31; // di
-  unsigned __int16 v32; // cx
-  KIRQL v33; // al
-  struct _NDIS_REFCOUNT_BLOCK *v34; // rcx
-  KIRQL v35; // bl
-  __int64 v36; // r8
-  unsigned int v37; // eax
-  KIRQL v38; // al
-  KIRQL v39; // bl
-  unsigned int v40; // eax
-  int v41; // [rsp+44h] [rbp-BCh] BYREF
-  struct _NDIS_OID_REQUEST *v42; // [rsp+48h] [rbp-B8h]
-  _BYTE v43[248]; // [rsp+50h] [rbp-B0h] BYREF
+  struct _NDIS_REFCOUNT_BLOCK *v28; // rcx
+  KIRQL v29; // r12
+  KIRQL v30; // di
+  unsigned __int16 v31; // cx
+  KIRQL v32; // al
+  struct _NDIS_REFCOUNT_BLOCK *v33; // rcx
+  KIRQL v34; // bl
+  unsigned int v35; // eax
+  KIRQL v36; // al
+  KIRQL v37; // bl
+  unsigned int v38; // eax
+  int v39; // [rsp+44h] [rbp-BCh] BYREF
+  struct _NDIS_OID_REQUEST *v40; // [rsp+48h] [rbp-B8h]
+  _BYTE v41[248]; // [rsp+50h] [rbp-B0h] BYREF
 
-  v42 = a1;
+  v40 = a1;
   v6 = a1;
   v7 = 0LL;
-  memset(v43, 0, sizeof(v43));
+  memset(v41, 0, sizeof(v41));
   Oid = a1->DATA.QUERY_INFORMATION.Oid;
-  v41 = 0;
+  v39 = 0;
   if ( Oid == 65798 || Oid == 65799 || Oid == 65812 )
   {
     goto LABEL_6;
@@ -82,28 +80,28 @@ __int64 __fastcall ndisQueueOidRequest(
   {
     if ( a2->MajorNdisVersion < 6u )
     {
-      memset(&v43[112], 0, 136);
-      memset(v43, 0, 104);
-      *(_QWORD *)&v43[104] = &ndisIntReqNsi;
-      *(_DWORD *)&v43[88] = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)0LL, 8)) | 8;
-      EtwActivityIdControl(3u, (LPGUID)&v43[168]);
-      *(_DWORD *)v43 = 15466902;
-      *(_DWORD *)&v43[32] = 65799;
-      *(_QWORD *)&v43[4] = 2LL;
-      *(_QWORD *)&v43[40] = &v41;
-      *(_DWORD *)&v43[48] = 4;
-      ndisQuerySetMiniportEx(a2, 0LL, (struct _NDIS_OID_REQUEST *)v43, 0, 0LL, 0LL);
-      *(_QWORD *)&v43[104] = &ndisIntReqNsi;
-      memset(&v43[112], 0, 136);
-      memset(v43, 0, 104);
-      *(_DWORD *)&v43[88] = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)0LL, 8)) | 8;
-      EtwActivityIdControl(3u, (LPGUID)&v43[168]);
-      *(_DWORD *)v43 = 15466902;
-      *(_DWORD *)&v43[32] = 65812;
-      *(_QWORD *)&v43[4] = 2LL;
-      *(_QWORD *)&v43[40] = &v41;
-      *(_DWORD *)&v43[48] = 4;
-      ndisQuerySetMiniportEx(a2, 0LL, (struct _NDIS_OID_REQUEST *)v43, 0, 0LL, 0LL);
+      memset(&v41[112], 0, 136);
+      memset(v41, 0, 104);
+      *(_QWORD *)&v41[104] = &ndisIntReqNsi;
+      *(_DWORD *)&v41[88] = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)0LL, 8)) | 8;
+      EtwActivityIdControl(3u, (LPGUID)&v41[168]);
+      *(_DWORD *)v41 = 15466902;
+      *(_DWORD *)&v41[32] = 65799;
+      *(_QWORD *)&v41[4] = 2LL;
+      *(_QWORD *)&v41[40] = &v39;
+      *(_DWORD *)&v41[48] = 4;
+      ndisQuerySetMiniportEx(a2, 0LL, (struct _NDIS_OID_REQUEST *)v41, 0, 0LL, 0LL);
+      *(_QWORD *)&v41[104] = &ndisIntReqNsi;
+      memset(&v41[112], 0, 136);
+      memset(v41, 0, 104);
+      *(_DWORD *)&v41[88] = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)0LL, 8)) | 8;
+      EtwActivityIdControl(3u, (LPGUID)&v41[168]);
+      *(_DWORD *)v41 = 15466902;
+      *(_DWORD *)&v41[32] = 65812;
+      *(_QWORD *)&v41[4] = 2LL;
+      *(_QWORD *)&v41[40] = &v39;
+      *(_DWORD *)&v41[48] = 4;
+      ndisQuerySetMiniportEx(a2, 0LL, (struct _NDIS_OID_REQUEST *)v41, 0, 0LL, 0LL);
     }
   }
   else if ( (*(_DWORD *)&v6->NdisReserved[16] & 0x100000) != 0 )
@@ -123,7 +121,7 @@ LABEL_6:
     NextRequestHandle = a2;
     goto LABEL_9;
   }
-  v18 = KeAcquireSpinLockRaiseToDpc(&a2->Lock);
+  v17 = KeAcquireSpinLockRaiseToDpc(&a2->Lock);
   a2->MiniportThread = KeGetCurrentThread();
   if ( a3 )
   {
@@ -135,7 +133,7 @@ LABEL_6:
   }
   if ( a4 )
   {
-    v19 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&a4->WakeUpDpcTimer.Dpc.DeferredContext);
+    v18 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&a4->WakeUpDpcTimer.Dpc.DeferredContext);
     if ( !BYTE2(a4->WakeUpDpcTimer.Dpc.SystemArgument1) )
     {
       SystemArgument1 = (unsigned __int16)a4->WakeUpDpcTimer.Dpc.SystemArgument1;
@@ -143,7 +141,7 @@ LABEL_6:
       {
         LOWORD(a4->WakeUpDpcTimer.Dpc.SystemArgument1) = SystemArgument1 + 1;
         NdisReferenceWithTag((struct _NDIS_REFCOUNT_BLOCK *)a4->WakeUpDpcTimer.Dpc.SystemArgument2, 0x11u);
-        KeReleaseSpinLock((PKSPIN_LOCK)&a4->WakeUpDpcTimer.Dpc.DeferredContext, v19);
+        KeReleaseSpinLock((PKSPIN_LOCK)&a4->WakeUpDpcTimer.Dpc.DeferredContext, v18);
         if ( a4->BaseMiniport->WakeUpDpcTimer.Timer.TimerListEntry.Flink )
         {
           NextRequestHandle = a4;
@@ -161,14 +159,14 @@ LABEL_6:
       }
       ndisRefCountReferenceCountOverflow = 1;
     }
-    KeReleaseSpinLock((PKSPIN_LOCK)&a4->WakeUpDpcTimer.Dpc.DeferredContext, v19);
+    KeReleaseSpinLock((PKSPIN_LOCK)&a4->WakeUpDpcTimer.Dpc.DeferredContext, v18);
 LABEL_33:
-    v6 = v42;
+    v6 = v40;
   }
   if ( (unsigned int)Feature_NDPQualityFall26__private_IsEnabledDeviceUsageNoInline() && !NextRequestHandle )
   {
     a2->MiniportThread = 0LL;
-    KeReleaseSpinLock(&a2->Lock, v18);
+    KeReleaseSpinLock(&a2->Lock, v17);
     return 3221225473LL;
   }
   if ( NextRequestHandle->Header.Type == 5 )
@@ -180,21 +178,21 @@ LABEL_33:
       {
         break;
       }
-      v22 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext);
+      v21 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext);
       if ( !BYTE2(NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1) )
       {
-        v23 = (unsigned __int16)NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1;
-        if ( v23 < 0xFFEBu )
+        v22 = (unsigned __int16)NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1;
+        if ( v22 < 0xFFEBu )
         {
           SystemArgument2 = (struct _NDIS_REFCOUNT_BLOCK *)NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument2;
-          LOWORD(NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1) = v23 + 1;
+          LOWORD(NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1) = v22 + 1;
           NdisReferenceWithTag(SystemArgument2, 0xFu);
-          KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext, v22);
+          KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext, v21);
           goto LABEL_57;
         }
         ndisRefCountReferenceCountOverflow = 1;
       }
-      KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext, v22);
+      KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext, v21);
       NextRequestHandle = (struct _NDIS_MINIPORT_BLOCK *)NextRequestHandle->Unused2;
       v7 = 0LL;
 LABEL_53:
@@ -203,7 +201,7 @@ LABEL_53:
         goto LABEL_57;
       }
     }
-    v24 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&NextRequestHandle->ShortRef.ReferenceCount);
+    v23 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&NextRequestHandle->ShortRef.ReferenceCount);
     if ( !BYTE2(NextRequestHandle->Reserved29) )
     {
       PcwDatapathCycleMask = NextRequestHandle->PcwDatapathCycleMask;
@@ -211,29 +209,29 @@ LABEL_53:
       {
         LOWORD(NextRequestHandle->PcwDatapathCycleMask) = PcwDatapathCycleMask + 1;
         NdisReferenceWithTag(*(struct _NDIS_REFCOUNT_BLOCK **)&NextRequestHandle->LinkStateIndicationFlags, 3u);
-        KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->ShortRef.ReferenceCount, v24);
-        v26 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext);
+        KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->ShortRef.ReferenceCount, v23);
+        v25 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext);
         if ( !BYTE2(NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1) )
         {
-          v27 = (unsigned __int16)NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1;
-          if ( v27 < 0xFFEBu )
+          v26 = (unsigned __int16)NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1;
+          if ( v26 < 0xFFEBu )
           {
-            v29 = (struct _NDIS_REFCOUNT_BLOCK *)NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument2;
-            LOWORD(NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1) = v27 + 1;
-            NdisReferenceWithTag(v29, 0xFu);
-            KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext, v26);
+            v28 = (struct _NDIS_REFCOUNT_BLOCK *)NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument2;
+            LOWORD(NextRequestHandle->WakeUpDpcTimer.Dpc.SystemArgument1) = v26 + 1;
+            NdisReferenceWithTag(v28, 0xFu);
+            KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext, v25);
             ndisDereferenceFilter((_NDIS_FILTER_BLOCK *)NextRequestHandle, 3u);
             goto LABEL_57;
           }
           ndisRefCountReferenceCountOverflow = 1;
         }
-        KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext, v26);
+        KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->WakeUpDpcTimer.Dpc.DeferredContext, v25);
         ndisDereferenceFilter((_NDIS_FILTER_BLOCK *)NextRequestHandle, 3u);
         goto LABEL_52;
       }
       ndisRefCountReferenceCountOverflow = 1;
     }
-    KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->ShortRef.ReferenceCount, v24);
+    KeReleaseSpinLock((PKSPIN_LOCK)&NextRequestHandle->ShortRef.ReferenceCount, v23);
 LABEL_52:
     NextRequestHandle = (struct _NDIS_MINIPORT_BLOCK *)NextRequestHandle->Unused2;
     v7 = 0LL;
@@ -245,7 +243,7 @@ LABEL_52:
   }
 LABEL_57:
   a2->MiniportThread = 0LL;
-  KeReleaseSpinLock(&a2->Lock, v18);
+  KeReleaseSpinLock(&a2->Lock, v17);
   if ( !(unsigned int)Feature_NDPQualityFall26__private_IsEnabledDeviceUsageNoInline() || NextRequestHandle )
   {
 LABEL_9:
@@ -255,7 +253,7 @@ LABEL_9:
     }
     if ( KeGetCurrentIrql() || !PsIsSystemThread(KeGetCurrentThread()) )
     {
-      v17 = ndisQueueRequestWorkItem(NextRequestHandle, v6, NextRequestHandle->Header.Type);
+      v16 = ndisQueueRequestWorkItem(NextRequestHandle, v6, NextRequestHandle->Header.Type);
       goto LABEL_72;
     }
     if ( v7 )
@@ -272,49 +270,49 @@ LABEL_9:
         a2->MiniportThread = KeGetCurrentThread();
         KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)&v7->FirstPendingPacket);
         v7->ReturnPacketsQueue = (_NDIS_PACKET *)KeGetCurrentThread();
-        v16 = ndisFQueueOidRequest((struct _NDIS_FILTER_BLOCK *)v7, v6, v15);
+        v15 = ndisFQueueOidRequest((struct _NDIS_FILTER_BLOCK *)v7, v6);
         v7->ReturnPacketsQueue = 0LL;
-        v17 = v16;
+        v16 = v15;
         KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)&v7->FirstPendingPacket);
         a2->MiniportThread = 0LL;
         KeReleaseSpinLock(&a2->Lock, v14);
-        if ( !v17 )
+        if ( !v16 )
         {
           ndisFDoOidRequest(v7);
-          v17 = 259;
+          v16 = 259;
         }
         ndisDereferenceRef((PKSPIN_LOCK)&v7->WakeUpDpcTimer.Dpc.DeferredContext, 0xDu);
         goto LABEL_72;
       }
-      v30 = KeAcquireSpinLockRaiseToDpc(&a2->Lock);
+      v29 = KeAcquireSpinLockRaiseToDpc(&a2->Lock);
       a2->MiniportThread = KeGetCurrentThread();
-      v31 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&v7->ShortRef.ReferenceCount);
+      v30 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&v7->ShortRef.ReferenceCount);
       if ( !BYTE2(v7->Reserved29) )
       {
-        v32 = v7->PcwDatapathCycleMask;
-        if ( v32 < 0xFFEBu )
+        v31 = v7->PcwDatapathCycleMask;
+        if ( v31 < 0xFFEBu )
         {
-          LOWORD(v7->PcwDatapathCycleMask) = v32 + 1;
+          LOWORD(v7->PcwDatapathCycleMask) = v31 + 1;
           NdisReferenceWithTag(*(struct _NDIS_REFCOUNT_BLOCK **)&v7->LinkStateIndicationFlags, 3u);
-          KeReleaseSpinLock((PKSPIN_LOCK)&v7->ShortRef.ReferenceCount, v31);
-          v33 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&v7->WakeUpDpcTimer.Dpc.DeferredContext);
-          v34 = (struct _NDIS_REFCOUNT_BLOCK *)v7->WakeUpDpcTimer.Dpc.SystemArgument2;
+          KeReleaseSpinLock((PKSPIN_LOCK)&v7->ShortRef.ReferenceCount, v30);
+          v32 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&v7->WakeUpDpcTimer.Dpc.DeferredContext);
+          v33 = (struct _NDIS_REFCOUNT_BLOCK *)v7->WakeUpDpcTimer.Dpc.SystemArgument2;
           ++LOWORD(v7->WakeUpDpcTimer.Dpc.SystemArgument1);
-          v35 = v33;
-          NdisReferenceWithTag(v34, 0xDu);
-          KeReleaseSpinLock((PKSPIN_LOCK)&v7->WakeUpDpcTimer.Dpc.DeferredContext, v35);
+          v34 = v32;
+          NdisReferenceWithTag(v33, 0xDu);
+          KeReleaseSpinLock((PKSPIN_LOCK)&v7->WakeUpDpcTimer.Dpc.DeferredContext, v34);
           KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)&v7->FirstPendingPacket);
           v7->ReturnPacketsQueue = (_NDIS_PACKET *)KeGetCurrentThread();
-          v37 = ndisFQueueOidRequest((struct _NDIS_FILTER_BLOCK *)v7, v6, v36);
+          v35 = ndisFQueueOidRequest((struct _NDIS_FILTER_BLOCK *)v7, v6);
           v7->ReturnPacketsQueue = 0LL;
-          v17 = v37;
+          v16 = v35;
           KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)&v7->FirstPendingPacket);
           a2->MiniportThread = 0LL;
-          KeReleaseSpinLock(&a2->Lock, v30);
-          if ( !v17 )
+          KeReleaseSpinLock(&a2->Lock, v29);
+          if ( !v16 )
           {
             ndisFDoOidRequest(v7);
-            v17 = 259;
+            v16 = 259;
           }
           ndisDereferenceRef((PKSPIN_LOCK)&v7->WakeUpDpcTimer.Dpc.DeferredContext, 0xDu);
           ndisDereferenceFilter((_NDIS_FILTER_BLOCK *)v7, 3u);
@@ -322,43 +320,43 @@ LABEL_9:
         }
         ndisRefCountReferenceCountOverflow = 1;
       }
-      KeReleaseSpinLock((PKSPIN_LOCK)&v7->ShortRef.ReferenceCount, v31);
+      KeReleaseSpinLock((PKSPIN_LOCK)&v7->ShortRef.ReferenceCount, v30);
       a2->MiniportThread = 0LL;
-      KeReleaseSpinLock(&a2->Lock, v30);
-      v17 = -1073741823;
+      KeReleaseSpinLock(&a2->Lock, v29);
+      v16 = -1073741823;
 LABEL_74:
       ndisDereferenceRef((PKSPIN_LOCK)&v7->WakeUpDpcTimer.Dpc.DeferredContext, 0xFu);
-      return v17;
+      return v16;
     }
     if ( (unsigned __int8)ndisReferenceMiniport(a2, 0x48u) )
     {
-      v38 = KeAcquireSpinLockRaiseToDpc(&a2->Lock);
+      v36 = KeAcquireSpinLockRaiseToDpc(&a2->Lock);
       a2->MiniportThread = KeGetCurrentThread();
-      v39 = v38;
-      v40 = ndisMQueueOidRequest(a2, v6);
+      v37 = v36;
+      v38 = ndisMQueueOidRequest(a2, v6);
       a2->MiniportThread = 0LL;
-      v17 = v40;
-      KeReleaseSpinLock(&a2->Lock, v39);
-      if ( !v17 )
+      v16 = v38;
+      KeReleaseSpinLock(&a2->Lock, v37);
+      if ( !v16 )
       {
         ndisMDoOidRequest(a2);
-        v17 = 259;
+        v16 = 259;
       }
       ndisDereferenceMiniport(a2, 0x48u);
 LABEL_72:
-      if ( v17 == 259 )
+      if ( v16 == 259 )
       {
-        return v17;
+        return v16;
       }
       goto LABEL_73;
     }
     return 3221225473LL;
   }
-  v17 = -1073741823;
+  v16 = -1073741823;
 LABEL_73:
   if ( v7 )
   {
     goto LABEL_74;
   }
-  return v17;
+  return v16;
 }

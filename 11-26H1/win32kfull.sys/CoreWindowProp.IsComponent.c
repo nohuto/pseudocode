@@ -26,73 +26,67 @@
  *     ?GET_USERCRIT_DISPOSITION@@YA?AW4tagUserCritDisposition@@XZ
  */
 
-__int64 __fastcall CoreWindowProp::IsComponent(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall CoreWindowProp::IsComponent(const struct tagWND *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  __int64 v7; // rdi
-  __int64 v8; // rbp
+  __int64 v5; // rdi
+  __int64 v6; // rbp
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   __int64 v9; // rdx
   __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // rax
-  __int64 v20; // rcx
-  tagObjLock **v21; // rdi
-  int v22; // esi
+  __int64 v11; // rax
+  __int64 v12; // rcx
+  tagObjLock **v13; // rdi
+  int v14; // esi
   __int64 Prop; // rbx
-  __int128 v24; // [rsp+30h] [rbp-28h] BYREF
-  char v25; // [rsp+40h] [rbp-18h]
-  char v26; // [rsp+48h] [rbp-10h]
+  __int128 v16; // [rsp+30h] [rbp-28h] BYREF
+  char v17; // [rsp+40h] [rbp-18h]
+  char v18; // [rsp+48h] [rbp-10h]
 
   if ( !a1 || (*((_DWORD *)a1 + 95) & 0x1000) == 0 )
   {
     return 0LL;
   }
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  v7 = *((_QWORD *)a1 + 18);
-  v8 = *(unsigned __int16 *)(UserSessionState + 43426);
-  v25 = 0;
-  W32GetUserSessionState(v10, v9, v11, v12);
-  v24 = 0LL;
-  v26 = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v14, v13) == 1 )
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v5 = *((_QWORD *)a1 + 18);
+  v6 = *(unsigned __int16 *)(UserSessionState + 43426);
+  v17 = 0;
+  W32GetUserSessionState(v8, v7);
+  v16 = 0LL;
+  v18 = 0;
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
   {
-    v26 = 1;
-    v19 = W32GetUserSessionState(v16, v15, v17, v18);
-    v20 = 0LL;
-    if ( v7 != v19 + 43624 )
+    v18 = 1;
+    v11 = W32GetUserSessionState(v10, v9);
+    v12 = 0LL;
+    if ( v5 != v11 + 43624 )
     {
-      v20 = v7;
+      v12 = v5;
     }
-    *(_QWORD *)&v24 = v20;
-    v21 = (tagObjLock **)&v24;
-    v22 = 0;
+    *(_QWORD *)&v16 = v12;
+    v13 = (tagObjLock **)&v16;
+    v14 = 0;
     do
     {
-      if ( *v21 )
+      if ( *v13 )
       {
-        tagObjLock::LockExclusive(*v21);
+        tagObjLock::LockExclusive(*v13);
       }
-      ++v22;
-      ++v21;
+      ++v14;
+      ++v13;
     }
-    while ( !v22 );
-    v25 = 1;
+    while ( !v14 );
+    v17 = 1;
   }
-  Prop = RealGetProp(*((_QWORD *)a1 + 18), v8, 1LL);
-  if ( v25 && v26 )
+  Prop = RealGetProp(*((_QWORD *)a1 + 18), v6, 1LL);
+  if ( v17 && v18 )
   {
-    if ( (_QWORD)v24 )
+    if ( (_QWORD)v16 )
     {
-      tagObjLock::UnLockExclusive((tagObjLock *)v24);
+      tagObjLock::UnLockExclusive((tagObjLock *)v16);
     }
-    v25 = 0;
+    v17 = 0;
   }
   if ( Prop )
   {

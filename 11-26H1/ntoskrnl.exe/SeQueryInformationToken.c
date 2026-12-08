@@ -62,7 +62,6 @@
  *     SeQuerySessionIdToken
  */
 
-// local variable allocation has failed, the output may be wrong!
 NTSTATUS __stdcall SeQueryInformationToken(
         PACCESS_TOKEN Token,
         TOKEN_INFORMATION_CLASS TokenInformationClass,
@@ -591,8 +590,7 @@ LABEL_209:
         {
           if ( TokenInformationClass == TokenIsLessPrivilegedAppContainer )
           {
-            if ( (*((_DWORD *)Token + 50) & 0x4000) == 0
-              || (v104 = 1, SepCanTokenMatchAllPackageSid((__int64)Token, *(__int64 *)&TokenInformationClass)) )
+            if ( (*((_DWORD *)Token + 50) & 0x4000) == 0 || (v104 = 1, SepCanTokenMatchAllPackageSid((__int64)Token)) )
             {
               v104 = 0;
             }

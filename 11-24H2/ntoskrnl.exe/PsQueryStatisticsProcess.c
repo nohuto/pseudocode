@@ -41,7 +41,7 @@ __int64 __fastcall PsQueryStatisticsProcess(_QWORD *a1, _QWORD *a2)
   --CurrentThread->KernelApcDisable;
   v17 = 0LL;
   v18 = 0LL;
-  v5 = KeAbPreAcquire((__int64)(a1 + 188), 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)(a1 + 188), 0LL);
   if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v2, 0, v5, (__int64)v2);
@@ -97,7 +97,7 @@ __int64 __fastcall PsQueryStatisticsProcess(_QWORD *a1, _QWORD *a2)
     ExfReleasePushLockShared(v2);
   }
   KeAbPostRelease((ULONG_PTR)v2);
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   v13 = KeMaximumIncrement;
   *a2 = v6 * KeMaximumIncrement;
   a2[1] = v7 * (unsigned int)v13;

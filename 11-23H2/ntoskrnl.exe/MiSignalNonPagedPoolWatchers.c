@@ -13,26 +13,23 @@
 
 __int64 MiSignalNonPagedPoolWatchers()
 {
-  __int64 v0; // rdx
-  __int64 v1; // r8
-  __int64 v2; // r9
-  __int64 v3; // rdi
-  unsigned __int64 v4; // rbx
+  __int64 v0; // rdi
+  unsigned __int64 v1; // rbx
   unsigned __int8 OldIrql; // bl
   __int64 result; // rax
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r8
-  int v10; // eax
-  bool v11; // zf
+  int v7; // eax
+  bool v8; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock(&qword_140C6F300, &LockHandle);
   if ( qword_140C6B628 )
   {
-    v3 = MiState[0];
-    v4 = qword_140C65548;
+    v0 = MiState[0];
+    v1 = qword_140C65548;
     if ( qword_140C65548 >= (unsigned __int64)(MiState[0] - 5120) )
     {
       if ( qword_140C6B628->Header.SignalState )
@@ -44,7 +41,7 @@ __int64 MiSignalNonPagedPoolWatchers()
     {
       KeSetEvent(qword_140C6B628, 0, 0);
     }
-    if ( v4 >= v3 - 2048 )
+    if ( v1 >= v0 - 2048 )
     {
       if ( !qword_140C6B620->Header.SignalState )
       {
@@ -56,7 +53,7 @@ __int64 MiSignalNonPagedPoolWatchers()
       KeResetEvent(qword_140C6B620);
     }
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v0, v1, v2);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -68,10 +65,10 @@ __int64 MiSignalNonPagedPoolWatchers()
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v10 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v11 = (v10 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v10;
-      if ( v11 )
+      v7 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v8 = (v7 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v7;
+      if ( v8 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

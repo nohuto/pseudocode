@@ -38,7 +38,7 @@ __int64 __fastcall IsReusableAssignment(
   __int64 AccessMode; // [rsp+38h] [rbp-C8h]
   PNTSTATUS AccessStatus; // [rsp+48h] [rbp-B8h]
   _BYTE v26[4]; // [rsp+60h] [rbp-A0h] BYREF
-  __int16 v27; // [rsp+64h] [rbp-9Ch] BYREF
+  __int16 v27; // [rsp+64h] [rbp-9Ch]
   ACCESS_MASK GrantedAccess; // [rsp+68h] [rbp-98h] BYREF
   NTSTATUS v29; // [rsp+6Ch] [rbp-94h] BYREF
   unsigned int v30; // [rsp+70h] [rbp-90h]
@@ -74,7 +74,7 @@ __int64 __fastcall IsReusableAssignment(
       {
         v27 = 0;
         v29 = STATUS_MORE_PROCESSING_REQUIRED;
-        PortEndpointLocalAddress = QueryPortEndpointLocalAddress(a1, v13, (__int64)&v27);
+        PortEndpointLocalAddress = QueryPortEndpointLocalAddress(a1, v13);
         if ( PortEndpointLocalAddress == -1 )
         {
           goto LABEL_23;

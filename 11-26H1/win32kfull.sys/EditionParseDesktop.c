@@ -39,7 +39,7 @@ __int64 __fastcall EditionParseDesktop(
       return 3221225485LL;
     }
   }
-  v16 = IS_USERCRIT_OWNED_EXCLUSIVE(a1, a2);
+  v16 = IS_USERCRIT_OWNED_EXCLUSIVE();
   if ( !v16 )
   {
     EnterCrit(1LL, 0LL);

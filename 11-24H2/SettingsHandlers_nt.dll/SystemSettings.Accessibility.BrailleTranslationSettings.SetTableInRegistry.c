@@ -59,7 +59,7 @@ __int64 __fastcall SystemSettings::Accessibility::BrailleTranslationSettings::Se
         v10 = anonymous_namespace_::SetStringKey(
                 (__int64)L"Software\\Microsoft\\Narrator\\NoRoam",
                 *(_QWORD *)(a1 + 72),
-                v9 + 32);
+                (_QWORD *)(v9 + 32));
         v11 = v10;
         if ( v10 < 0 )
         {

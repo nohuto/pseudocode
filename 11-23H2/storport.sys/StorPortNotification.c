@@ -307,10 +307,7 @@ LABEL_48:
           if ( a1 == 4096 )
           {
             v44 = v87;
-            *v44 = (_PROCESSOR_NUMBER)(unsigned __int8)StorEnablePassiveInitialization(
-                                                         (__int64)v2,
-                                                         (__int64)v85,
-                                                         (__int64)v2);
+            *v44 = (_PROCESSOR_NUMBER)(unsigned __int8)StorEnablePassiveInitialization((__int64)v2, (__int64)v85);
           }
           else
           {

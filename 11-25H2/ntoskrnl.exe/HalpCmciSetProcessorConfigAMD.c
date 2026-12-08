@@ -56,7 +56,7 @@ char __fastcall HalpCmciSetProcessorConfigAMD(__int64 a1, char a2, __int64 a3)
     v12 = 1027;
     do
     {
-      MsrMisc = HalpWheaReadMsrMisc(a3, v9);
+      MsrMisc = HalpWheaReadMsrMisc(a3);
       v22 = MsrMisc;
       v13 = MsrMisc;
       if ( MsrMisc < 0 )

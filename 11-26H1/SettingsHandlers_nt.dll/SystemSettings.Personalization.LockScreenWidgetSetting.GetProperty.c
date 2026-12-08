@@ -141,27 +141,25 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Get
   const unsigned __int16 *v65; // rax
   const unsigned __int16 *v66; // r8
   IUnknownVtbl *v67; // rax
-  __int64 v68; // rdx
-  __int64 v69; // r8
-  struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *v70; // rbx
-  int v71; // ebx
-  signed int v72; // eax
+  struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *v68; // rbx
+  int v69; // ebx
+  signed int v70; // eax
+  int v71; // eax
+  int v72; // r15d
   int v73; // eax
-  int v74; // r15d
-  int v75; // eax
-  char v76; // cl
-  char v77; // r14
-  char v78; // al
-  struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *v79; // [rsp+30h] [rbp-69h] BYREF
-  struct SystemSettings::Personalization::LockScreenWidgetRemoveButton *v80; // [rsp+38h] [rbp-61h] BYREF
-  _BYTE v81[4]; // [rsp+40h] [rbp-59h] BYREF
+  char v74; // cl
+  char v75; // r14
+  char v76; // al
+  struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *v77; // [rsp+30h] [rbp-69h] BYREF
+  struct SystemSettings::Personalization::LockScreenWidgetRemoveButton *v78; // [rsp+38h] [rbp-61h] BYREF
+  _BYTE v79[4]; // [rsp+40h] [rbp-59h] BYREF
   int WidgetInstanceType; // [rsp+44h] [rbp-55h] BYREF
-  wil *v83; // [rsp+48h] [rbp-51h] BYREF
-  MenuItem v84; // [rsp+50h] [rbp-49h] BYREF
-  __int64 v85; // [rsp+70h] [rbp-29h] BYREF
-  __int128 v86; // [rsp+78h] [rbp-21h]
-  struct IUnknown v87; // [rsp+90h] [rbp-9h] BYREF
-  int v88; // [rsp+98h] [rbp-1h]
+  wil *v81; // [rsp+48h] [rbp-51h] BYREF
+  MenuItem v82; // [rsp+50h] [rbp-49h] BYREF
+  __int64 v83; // [rsp+70h] [rbp-29h] BYREF
+  __int128 v84; // [rsp+78h] [rbp-21h]
+  struct IUnknown v85; // [rsp+90h] [rbp-9h] BYREF
+  int v86; // [rsp+98h] [rbp-1h]
   wil::details::in1diag3 *retaddr; // [rsp+F8h] [rbp+5Fh]
 
   *a3 = 0LL;
@@ -199,7 +197,7 @@ LABEL_12:
       v16 = *((_BYTE *)this + 409);
       if ( v16 && *((_BYTE *)this + 410) )
       {
-        SystemSettings::Personalization::LockScreenWidgetSetting::NotifyWidgetCustomizationExit((__int64)this, v81);
+        SystemSettings::Personalization::LockScreenWidgetSetting::NotifyWidgetCustomizationExit((__int64)this, v79);
       }
       else
       {
@@ -208,102 +206,102 @@ LABEL_12:
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
           {
             WidgetInstanceType = SystemSettings::Personalization::LockScreenHelper::GetWidgetInstanceType((__int64)this);
-            v18 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId(v17, &v85);
-            v84.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v18);
+            v18 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId(v17, &v83);
+            v82.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v18);
             PersonalizeSettingsTelemetry::SettingsUserClickedWidgetContextMenu<unsigned short const *,unsigned short const (&)[10],enum SystemSettings::Personalization::WidgetInstanceType>(
-              (const WCHAR **)&v84,
+              (const WCHAR **)&v82,
               v19,
               &WidgetInstanceType);
           }
           else
           {
-            v20 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v85);
-            v84.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v20);
-            PersonalizeSettingsTelemetry::LockScreenUserClickedCustomizeWidget<unsigned short const *>((const WCHAR **)&v84);
+            v20 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v83);
+            v82.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v20);
+            PersonalizeSettingsTelemetry::LockScreenUserClickedCustomizeWidget<unsigned short const *>((const WCHAR **)&v82);
           }
-          std::wstring::_Tidy_deallocate((__int64)&v85);
-          v21 = tip2::start<tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>>((volatile signed __int32 **)&v84);
+          std::wstring::_Tidy_deallocate((__int64)&v83);
+          v21 = tip2::start<tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>>((volatile signed __int32 **)&v82);
           wil::com_ptr_t<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>,wil::err_returncode_policy>::operator=(
             (volatile signed __int32 **)this + 50,
             v21);
-          wil::com_ptr_t<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v84);
-          SystemSettings::Personalization::LockScreenWidgetSetting::NotifyContextMenuCustomize((__int64)this, v81);
+          wil::com_ptr_t<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v82);
+          SystemSettings::Personalization::LockScreenWidgetSetting::NotifyContextMenuCustomize((__int64)this, v79);
         }
         if ( (winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetInstance>::Size((__int64 *)this + 48) & 1) != 0 )
         {
-          v83 = 0LL;
+          v81 = 0LL;
           _create___event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_exception_policy_3__wil__QEAAXW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z(
-            &v83,
+            &v81,
             1);
           winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance_winrt::Windows::Foundation::IInspectable_::TypedEventHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance_winrt::Windows::Foundation::IInspectable___lambda_f6660622acc49e58feeb0268167a9bd7___(
-            &v79,
-            (__int64)&v83);
+            &v77,
+            (__int64)&v81);
           winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetInstance>::SizeChanged(
             (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 48,
-            (__int64 *)&v84,
+            (__int64 *)&v82,
             v22,
-            (__int64 *)&v79);
-          if ( v79 )
+            (__int64 *)&v77);
+          if ( v77 )
           {
-            winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v79);
+            winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v77);
           }
           v23 = *((_QWORD *)this + 48);
-          LODWORD(v85) = 0;
-          v86 = 0LL;
+          LODWORD(v83) = 0;
+          v84 = 0LL;
           v24 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v23 + 88LL))(v23, 2LL);
-          winrt::check_hresult(&WidgetInstanceType, v24, (unsigned int *)&v85);
-          wil::handle_wait(v83, (void *)0x2710);
-          __1__event_revoker_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BNA_AA_impl_winrt__QEAA_XZ((__int64 *)&v84);
+          winrt::check_hresult(&WidgetInstanceType, v24, (unsigned int *)&v83);
+          wil::handle_wait(v81, (void *)0x2710);
+          __1__event_revoker_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt___MP8type___abi_UIWidgetInstance_Widgets_Shell_UI_WindowsUdk_winrt__X_impl_6_EAAHUevent_token_6___E1___97896__BNA_AA_impl_winrt__QEAA_XZ((__int64 *)&v82);
           __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
-            &v83,
+            &v81,
             v25);
         }
-        v80 = (struct SystemSettings::Personalization::LockScreenWidgetRemoveButton *)0x4398000043960000LL;
+        v78 = (struct SystemSettings::Personalization::LockScreenWidgetRemoveButton *)0x4398000043960000LL;
         if ( (unsigned int)winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetInstance>::Size((__int64 *)this + 48) == 4 )
         {
-          HIDWORD(v80) = 1139212288;
+          HIDWORD(v78) = 1139212288;
         }
-        winrt::Windows::UI::ViewManagement::UISettings::UISettings(&v87);
-        v26 = (winrt::impl::consume_Windows_UI_ViewManagement_IUISettings2<winrt::Windows::UI::ViewManagement::UISettings>::TextScaleFactor(&v87)
+        winrt::Windows::UI::ViewManagement::UISettings::UISettings(&v85);
+        v26 = (winrt::impl::consume_Windows_UI_ViewManagement_IUISettings2<winrt::Windows::UI::ViewManagement::UISettings>::TextScaleFactor(&v85)
              - 1.0)
             * 0.5
             + 1.0;
         if ( v26 > 1.0 )
         {
-          v27 = *(float *)&v80 * v26;
-          *(float *)&v80 = v27;
-          *((float *)&v80 + 1) = *((float *)&v80 + 1) * v26;
+          v27 = *(float *)&v78 * v26;
+          *(float *)&v78 = v27;
+          *((float *)&v78 + 1) = *((float *)&v78 + 1) * v26;
         }
         v28 = winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetInstance>::Size((__int64 *)this + 48);
         *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::operator->(
                        (volatile signed __int32 **)this + 50,
-                       (volatile signed __int32 **)&v84)
+                       (volatile signed __int32 **)&v82)
         + 68) = v28;
-        tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>((volatile signed __int32 **)&v84);
-        v29 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v85);
+        tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>((volatile signed __int32 **)&v82);
+        v29 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v83);
         v30 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v29);
         v31 = tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::operator->(
                 (volatile signed __int32 **)this + 50,
-                (volatile signed __int32 **)&v84);
+                (volatile signed __int32 **)&v82);
         std::wstring::assign((__int64)(*v31 + 70), v30);
-        tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>((volatile signed __int32 **)&v84);
-        std::wstring::_Tidy_deallocate((__int64)&v85);
-        SystemSettings::Personalization::LockScreenWidgetSetting::NotifyCustomizationRequested((__int64)this, v81);
+        tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>((volatile signed __int32 **)&v82);
+        std::wstring::_Tidy_deallocate((__int64)&v83);
+        SystemSettings::Personalization::LockScreenWidgetSetting::NotifyCustomizationRequested((__int64)this, v79);
         if ( *((_QWORD *)this + 52) )
         {
           winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetRendererExtension<winrt::WindowsUdk::UI::Shell::Widgets::IWidgetRendererExtension>::CreateViewWithDimensions(
             (__int64 **)this + 52,
-            &v83,
+            &v81,
             (_QWORD *)this + 48,
-            (unsigned int *)&v80);
-          v32 = v83;
-          if ( v83 )
+            (unsigned int *)&v78);
+          v32 = v81;
+          if ( v81 )
           {
-            v84.lpVtbl = 0LL;
-            (**(void (__fastcall ***)(wil *, void *, MenuItem *))v83)(v83, &winrt::impl::guid_v<IInspectable>, &v84);
-            lpVtbl = (struct IInspectable *)v84.lpVtbl;
-            v79 = (struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *)v84.lpVtbl;
-            if ( *a3 != (struct IInspectable *)v84.lpVtbl )
+            v82.lpVtbl = 0LL;
+            (**(void (__fastcall ***)(wil *, void *, MenuItem *))v81)(v81, &winrt::impl::guid_v<IInspectable>, &v82);
+            lpVtbl = (struct IInspectable *)v82.lpVtbl;
+            v77 = (struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *)v82.lpVtbl;
+            if ( *a3 != (struct IInspectable *)v82.lpVtbl )
             {
               if ( *a3 )
               {
@@ -316,55 +314,55 @@ LABEL_12:
               }
             }
             *((_BYTE *)this + 409) = 1;
-            v34 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v85);
-            v84.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v34);
-            PersonalizeSettingsTelemetry::LockScreenWidgetCustomizeViewCreated<unsigned short const *>((const WCHAR **)&v84);
-            std::wstring::_Tidy_deallocate((__int64)&v85);
+            v34 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v83);
+            v82.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v34);
+            PersonalizeSettingsTelemetry::LockScreenWidgetCustomizeViewCreated<unsigned short const *>((const WCHAR **)&v82);
+            std::wstring::_Tidy_deallocate((__int64)&v83);
             if ( lpVtbl )
             {
-              winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v79);
+              winrt::com_ptr<SystemSettings::DataModel::ISettingItem>::unconditional_release_ref((__int64 *)&v77);
             }
           }
           else
           {
             *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::operator->(
                           (volatile signed __int32 **)this + 50,
-                          (volatile signed __int32 **)&v84)
+                          (volatile signed __int32 **)&v82)
             + 313) = 1;
-            tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>((volatile signed __int32 **)&v84);
+            tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>((volatile signed __int32 **)&v82);
             WidgetInstanceType = 2;
-            v35 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v85);
-            v84.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v35);
+            v35 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v83);
+            v82.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v35);
             PersonalizeSettingsTelemetry::LockScreenWidgetCustomizationContentRenderFailed<unsigned short const *,enum PersonalizationTelemetryTypes::RenderFailedReasons>(
-              (const WCHAR **)&v84,
+              (const WCHAR **)&v82,
               &WidgetInstanceType);
-            std::wstring::_Tidy_deallocate((__int64)&v85);
+            std::wstring::_Tidy_deallocate((__int64)&v83);
           }
           if ( v32 )
           {
-            winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v83);
+            winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v81);
           }
         }
         else
         {
           WidgetInstanceType = 1;
-          v36 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v85);
-          v84.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v36);
+          v36 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, &v83);
+          v82.lpVtbl = (struct MenuItemVtbl *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v36);
           PersonalizeSettingsTelemetry::LockScreenWidgetCustomizationContentRenderFailed<unsigned short const *,enum PersonalizationTelemetryTypes::RenderFailedReasons>(
-            (const WCHAR **)&v84,
+            (const WCHAR **)&v82,
             &WidgetInstanceType);
-          std::wstring::_Tidy_deallocate((__int64)&v85);
+          std::wstring::_Tidy_deallocate((__int64)&v83);
         }
-        v84.lpVtbl = 0LL;
+        v82.lpVtbl = 0LL;
         v37 = winrt::Windows::Foundation::operator==(
                 (void (__fastcall ****)(_QWORD, __int64 *, __int64 *))this + 52,
-                &v84);
+                &v82);
         *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::operator->(
                       (volatile signed __int32 **)this + 50,
-                      (volatile signed __int32 **)&v83)
+                      (volatile signed __int32 **)&v81)
         + 312) = v37;
-        tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>((volatile signed __int32 **)&v83);
-        _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v87);
+        tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetCustomizationTest,_tip_LockScreenSettingsWidgetCustomizationTest>>((volatile signed __int32 **)&v81);
+        _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v85);
       }
       return 0LL;
     }
@@ -384,11 +382,11 @@ LABEL_12:
     }
     if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802F2430, v39) )
     {
-      v80 = 0LL;
+      v78 = 0LL;
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_58146768>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_58146768>::GetImpl'::`2'::impl) )
       {
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v80);
-        v41 = SystemSettings::Personalization::LockScreenWidgetRemoveButton::CreateInstance(this, &v80);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78);
+        v41 = SystemSettings::Personalization::LockScreenWidgetRemoveButton::CreateInstance(this, &v78);
         String = v41;
         if ( v41 < 0 )
         {
@@ -398,10 +396,10 @@ LABEL_12:
       }
       else if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
       {
-        v87.lpVtbl = (IUnknownVtbl *)this;
-        v43 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(&v84, &v87);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v80);
-        v41 = SystemSettings::Personalization::LockScreenWidgetRemoveButton::CreateInstance((__int64)this, &v80, v43);
+        v85.lpVtbl = (IUnknownVtbl *)this;
+        v43 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(&v82, &v85);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78);
+        v41 = SystemSettings::Personalization::LockScreenWidgetRemoveButton::CreateInstance((__int64)this, &v78, v43);
         String = v41;
         if ( v41 < 0 )
         {
@@ -411,8 +409,8 @@ LABEL_12:
       }
       else
       {
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v80);
-        v41 = SystemSettings::Personalization::LockScreenWidgetRemoveButton::CreateInstance(this, &v80);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78);
+        v41 = SystemSettings::Personalization::LockScreenWidgetRemoveButton::CreateInstance(this, &v78);
         String = v41;
         if ( v41 < 0 )
         {
@@ -420,14 +418,14 @@ LABEL_12:
           goto LABEL_63;
         }
       }
-      v41 = (**(__int64 (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetRemoveButton *, GUID *, struct IInspectable **))v80)(
-              v80,
+      v41 = (**(__int64 (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetRemoveButton *, GUID *, struct IInspectable **))v78)(
+              v78,
               &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
               a3);
       String = v41;
       if ( v41 >= 0 )
       {
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v80);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78);
         return 0LL;
       }
       v42 = 2156LL;
@@ -437,14 +435,14 @@ LABEL_63:
         v42,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
         (const char *)(unsigned int)v41);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v80);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78);
       return (unsigned int)String;
     }
     if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180316B78, v40) )
     {
-      v79 = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v79);
-      v45 = SystemSettings::Personalization::LockScreenWidgetMoveUpButton::CreateInstance(this, &v79);
+      v77 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v77);
+      v45 = SystemSettings::Personalization::LockScreenWidgetMoveUpButton::CreateInstance(this, &v77);
       String = v45;
       if ( v45 < 0 )
       {
@@ -455,11 +453,11 @@ LABEL_83:
           v46,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
           (const char *)(unsigned int)v45);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v79);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v77);
         return (unsigned int)String;
       }
-      v45 = (**(__int64 (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *, GUID *, struct IInspectable **))v79)(
-              v79,
+      v45 = (**(__int64 (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *, GUID *, struct IInspectable **))v77)(
+              v77,
               &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
               a3);
       String = v45;
@@ -469,22 +467,22 @@ LABEL_83:
         goto LABEL_83;
       }
 LABEL_84:
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v79);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v77);
       return 0LL;
     }
     if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180316B98, v44) )
     {
-      v79 = 0LL;
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v79);
-      v45 = SystemSettings::Personalization::LockScreenWidgetMoveDownButton::CreateInstance(this, &v79);
+      v77 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v77);
+      v45 = SystemSettings::Personalization::LockScreenWidgetMoveDownButton::CreateInstance(this, &v77);
       String = v45;
       if ( v45 < 0 )
       {
         v46 = 2167LL;
         goto LABEL_83;
       }
-      v45 = (**(__int64 (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *, GUID *, struct IInspectable **))v79)(
-              v79,
+      v45 = (**(__int64 (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *, GUID *, struct IInspectable **))v77)(
+              v77,
               &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
               a3);
       String = v45;
@@ -498,19 +496,19 @@ LABEL_84:
     if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl)
       && SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180316B30, v47) )
     {
-      v79 = 0LL;
-      v87.lpVtbl = (IUnknownVtbl *)this;
-      v48 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(&v84, &v87);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v79);
-      v45 = SystemSettings::Personalization::LockScreenWidgetPinButton::CreateInstance((__int64)this, &v79, v48);
+      v77 = 0LL;
+      v85.lpVtbl = (IUnknownVtbl *)this;
+      v48 = wil::com_weak_query<SystemSettings::DataModel::CAutoplayEnabled *>(&v82, &v85);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v77);
+      v45 = SystemSettings::Personalization::LockScreenWidgetPinButton::CreateInstance((__int64)this, &v77, v48);
       String = v45;
       if ( v45 < 0 )
       {
         v46 = 2173LL;
         goto LABEL_83;
       }
-      v45 = (**(__int64 (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *, GUID *, struct IInspectable **))v79)(
-              v79,
+      v45 = (**(__int64 (__fastcall ***)(struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *, GUID *, struct IInspectable **))v77)(
+              v77,
               &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
               a3);
       String = v45;
@@ -523,14 +521,14 @@ LABEL_84:
     }
     if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180316B48, v47) )
     {
-      v79 = 0LL;
+      v77 = 0LL;
       v50 = (unsigned __int16 **)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 248);
       wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
-        (void **)&v79,
+        (void **)&v77,
         0LL);
       v51 = SystemSettings::DataModel::FormatResourceMessageArgAlloc(
               L"SystemSettings_Personalize_LockScreenWidget_AddedWidgetNotificationText",
-              (char **)&v79,
+              (char **)&v77,
               v50);
       String = v51;
       if ( v51 < 0 )
@@ -542,10 +540,10 @@ LABEL_90:
           v52,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
           (const char *)(unsigned int)v51);
-        wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v79);
+        wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v77);
         return (unsigned int)String;
       }
-      v51 = SystemSettings::DataModel::PropValueHelper::CreateString((const unsigned __int16 *)v79, a3);
+      v51 = SystemSettings::DataModel::PropValueHelper::CreateString((const unsigned __int16 *)v77, a3);
       String = v51;
       if ( v51 < 0 )
       {
@@ -553,7 +551,7 @@ LABEL_90:
         goto LABEL_90;
       }
 LABEL_91:
-      wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v79);
+      wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v77);
       return 0LL;
     }
     if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180316AE0, v49) )
@@ -642,24 +640,21 @@ LABEL_91:
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl)
         && SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180316A38, v66) )
       {
-        v79 = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((volatile int **)&v79);
-        v79 = 0LL;
+        v77 = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((volatile int **)&v77);
+        v77 = 0LL;
         v67 = (IUnknownVtbl *)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-        v87.lpVtbl = v67;
-        v70 = 0LL;
+        v85.lpVtbl = v67;
+        v68 = 0LL;
         if ( v67 )
         {
-          v70 = (struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *)Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>(
-                                                                                            (__int64)v67,
-                                                                                            v68,
-                                                                                            v69);
-          v87.lpVtbl = 0LL;
+          v68 = (struct SystemSettings::Personalization::LockScreenWidgetMoveDownButton *)Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>((__int64)v67);
+          v85.lpVtbl = 0LL;
         }
-        Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v87.lpVtbl);
-        if ( v70 )
+        Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v85.lpVtbl);
+        if ( v68 )
         {
-          v79 = v70;
+          v77 = v68;
           String = 0;
         }
         else
@@ -670,63 +665,63 @@ LABEL_91:
         {
           winrt::impl::consume_WindowsUdk_UI_Shell_Widgets_IWidgetInstance4<winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance>::MenuItems(
             (__int64 (__fastcall ****)(_QWORD, void *, _QWORD **))this + 48,
-            &v83);
-          v87.lpVtbl = (IUnknownVtbl *)&v83;
-          v71 = 0;
-          v88 = 0;
+            &v81);
+          v85.lpVtbl = (IUnknownVtbl *)&v81;
+          v69 = 0;
+          v86 = 0;
           WidgetInstanceType = 0;
-          LODWORD(v85) = 0;
-          v86 = 0LL;
-          v72 = (*(__int64 (__fastcall **)(wil *, int *))(*(_QWORD *)v83 + 56LL))(v83, &WidgetInstanceType);
-          winrt::check_hresult((signed int *)&v80, v72, (unsigned int *)&v85);
-          while ( v71 != WidgetInstanceType )
+          LODWORD(v83) = 0;
+          v84 = 0LL;
+          v70 = (*(__int64 (__fastcall **)(wil *, int *))(*(_QWORD *)v81 + 56LL))(v81, &WidgetInstanceType);
+          winrt::check_hresult((signed int *)&v78, v70, (unsigned int *)&v83);
+          while ( v69 != WidgetInstanceType )
           {
             winrt::impl::fast_iterator<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::ApplicationModel::Core::AppListEntry>>::operator*(
-              (__int64)&v87,
-              (winrt *)&v84);
-            v80 = 0LL;
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v80);
-            v73 = SystemSettings::Personalization::LockScreenWidgetDynamicMenuItem::CreateInstance(this, &v84, &v80);
-            v74 = v73;
-            if ( v73 < 0 )
+              (__int64)&v85,
+              (winrt *)&v82);
+            v78 = 0LL;
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78);
+            v71 = SystemSettings::Personalization::LockScreenWidgetDynamicMenuItem::CreateInstance(this, &v82, &v78);
+            v72 = v71;
+            if ( v71 < 0 )
             {
               wil::details::in1diag3::Return_Hr(
                 retaddr,
                 2271LL,
                 (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
-                (const char *)(unsigned int)v73);
-              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v80);
-              _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v84);
-              _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v83);
-              String = v74;
+                (const char *)(unsigned int)v71);
+              Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78);
+              _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v82);
+              _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v81);
+              String = v72;
               goto LABEL_152;
             }
             Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
-              (__int64)v79,
+              (__int64)v77,
               0,
-              (__int64)v80,
+              (__int64)v78,
               1);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v80);
-            _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v84);
-            v88 = ++v71;
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v78);
+            _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v82);
+            v86 = ++v69;
           }
-          v75 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IIterable<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IObservableVector<SystemSettings::DataModel::ISettingItem *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-                  (__int64)v79,
+          v73 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IIterable<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::IObservableVector<SystemSettings::DataModel::ISettingItem *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
+                  (__int64)v77,
                   &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                   a3);
-          String = v75;
-          if ( v75 >= 0 )
+          String = v73;
+          if ( v73 >= 0 )
           {
-            _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v83);
-            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((volatile int **)&v79);
+            _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v81);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((volatile int **)&v77);
             return 0LL;
           }
           wil::details::in1diag3::Return_Hr(
             retaddr,
             2275LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
-            (const char *)(unsigned int)v75);
-          _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v83);
+            (const char *)(unsigned int)v73);
+          _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v81);
         }
         else
         {
@@ -737,24 +732,24 @@ LABEL_91:
             (const char *)(unsigned int)String);
         }
 LABEL_152:
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((volatile int **)&v79);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((volatile int **)&v77);
         return (unsigned int)String;
       }
       if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180316A50, v66) )
       {
         if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_58146768>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_58146768>::GetImpl'::`2'::impl) )
         {
-          v76 = *((_BYTE *)SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance() + 237);
-          v77 = 1;
-          if ( *((_BYTE *)this + 414) || (v78 = 0, *((_BYTE *)this + 415)) )
+          v74 = *((_BYTE *)SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance() + 237);
+          v75 = 1;
+          if ( *((_BYTE *)this + 414) || (v76 = 0, *((_BYTE *)this + 415)) )
           {
-            v78 = 1;
+            v76 = 1;
           }
-          if ( !v76 || !v78 )
+          if ( !v74 || !v76 )
           {
-            v77 = 0;
+            v75 = 0;
           }
-          String = SystemSettings::DataModel::PropValueHelper::CreateBoolean(v77, a3);
+          String = SystemSettings::DataModel::PropValueHelper::CreateBoolean(v75, a3);
           if ( String >= 0 )
           {
             return 0LL;
@@ -795,14 +790,14 @@ LABEL_152:
         v13 = 2258LL;
         goto LABEL_12;
       }
-      v79 = 0LL;
+      v77 = 0LL;
       v64 = (unsigned __int16 **)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 248);
       wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
-        (void **)&v79,
+        (void **)&v77,
         0LL);
       v51 = SystemSettings::DataModel::FormatResourceMessageArgAlloc(
               L"SystemSettings_Personalize_LockScreenWidget_WidgetDisabledText",
-              (char **)&v79,
+              (char **)&v77,
               v64);
       String = v51;
       if ( v51 < 0 )
@@ -810,7 +805,7 @@ LABEL_152:
         v52 = 2253LL;
         goto LABEL_90;
       }
-      v51 = SystemSettings::DataModel::PropValueHelper::CreateString((const unsigned __int16 *)v79, a3);
+      v51 = SystemSettings::DataModel::PropValueHelper::CreateString((const unsigned __int16 *)v77, a3);
       String = v51;
       if ( v51 < 0 )
       {
@@ -819,16 +814,16 @@ LABEL_152:
       }
       goto LABEL_91;
     }
-    std::wstring::wstring(&v85, (__int64)this + 248);
+    std::wstring::wstring(&v83, (__int64)this + 248);
     if ( *((_BYTE *)this + 413) )
     {
-      v79 = 0LL;
+      v77 = 0LL;
       wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
-        (void **)&v79,
+        (void **)&v77,
         0LL);
       ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
                              L"SystemSettings_Personalize_LockScreenWidget_DisabledWidgetText",
-                             (char **)&v79,
+                             (char **)&v77,
                              v58);
       String = ResourceStringById;
       if ( ResourceStringById < 0 )
@@ -838,22 +833,22 @@ LABEL_152:
           2241LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
           (const char *)(unsigned int)ResourceStringById);
-        wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v79);
+        wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v77);
         goto LABEL_126;
       }
-      v60 = std::operator+<unsigned short>((char *)&v84, (__int64)&v85, (__int64)L", ");
-      v61 = std::operator+<unsigned short>((__int64)&v87, (__int64)v60, (__int64)v79);
-      std::wstring::operator=(&v85, v61);
-      std::wstring::_Tidy_deallocate((__int64)&v87);
-      std::wstring::_Tidy_deallocate((__int64)&v84);
-      wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v79);
+      v60 = std::operator+<unsigned short>((char *)&v82, (__int64)&v83, (__int64)L", ");
+      v61 = std::operator+<unsigned short>((__int64)&v85, (__int64)v60, (__int64)v77);
+      std::wstring::operator=(&v83, v61);
+      std::wstring::_Tidy_deallocate((__int64)&v85);
+      std::wstring::_Tidy_deallocate((__int64)&v82);
+      wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v77);
     }
-    v62 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v85);
+    v62 = (const unsigned __int16 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)&v83);
     v63 = SystemSettings::DataModel::PropValueHelper::CreateString(v62, a3);
     String = v63;
     if ( v63 >= 0 )
     {
-      std::wstring::_Tidy_deallocate((__int64)&v85);
+      std::wstring::_Tidy_deallocate((__int64)&v83);
       return 0LL;
     }
     wil::details::in1diag3::Return_Hr(
@@ -862,15 +857,15 @@ LABEL_152:
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
       (const char *)(unsigned int)v63);
 LABEL_126:
-    std::wstring::_Tidy_deallocate((__int64)&v85);
+    std::wstring::_Tidy_deallocate((__int64)&v83);
     return (unsigned int)String;
   }
-  v83 = (wil *)*((_QWORD *)this + 35);
-  v7 = v83;
-  Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef((__int64 *)&v83);
+  v81 = (wil *)*((_QWORD *)this + 35);
+  v7 = v81;
+  Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef((__int64 *)&v81);
   if ( v7 )
   {
-    v84.lpVtbl = (struct MenuItemVtbl *)v7;
+    v82.lpVtbl = (struct MenuItemVtbl *)v7;
     (*(void (__fastcall **)(wil *))(*(_QWORD *)v7 + 8LL))(v7);
     v8 = (**(__int64 (__fastcall ***)(wil *, GUID *, struct IInspectable **))v7)(
            v7,
@@ -884,12 +879,12 @@ LABEL_126:
         2034LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
         (const char *)(unsigned int)v8);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v84);
-      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v83);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v82);
+      _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v81);
       return (unsigned int)String;
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v84);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v82);
   }
-  _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v83);
+  _lambda_12ef4a55c56a96ec7ad58335194b061f_::~_lambda_12ef4a55c56a96ec7ad58335194b061f_((_lambda_12ef4a55c56a96ec7ad58335194b061f_ *)&v81);
   return 0LL;
 }

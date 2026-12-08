@@ -26,10 +26,8 @@ PVOID LdrResolveDelayLoadedAPI(
   char v10; // al
   int LoadedDllByHandle; // ecx
   char *v12; // rdi
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  int v16; // eax
+  int v13; // eax
+  int v14; // eax
   PVOID BaseAddress[2]; // [rsp+40h] [rbp-38h] BYREF
 
   v8 = 0;
@@ -79,13 +77,14 @@ PVOID LdrResolveDelayLoadedAPI(
                                       Flags);
           if ( ForwarderString )
           {
-            if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(v14, v13, v15) )
+            LOBYTE(v13) = LdrControlFlowGuardEnforcedWithExportSuppression();
+            if ( v13 )
             {
-              v16 = LdrpUnsuppressAddressTakenIat(
+              v14 = LdrpUnsuppressAddressTakenIat(
                       (char *)ParentModuleBase,
                       (int)ThunkAddress - (int)ParentModuleBase,
                       (int)ThunkAddress - (int)ParentModuleBase);
-              LOBYTE(v8) = v16 >= 0;
+              LOBYTE(v8) = v14 >= 0;
               if ( v8 != 1 )
               {
                 LdrpLogInternal(
@@ -96,7 +95,7 @@ PVOID LdrResolveDelayLoadedAPI(
                   "LdrResolveDelayLoadedAPI:Unable to unsuppress the export suppressed functions that are imported in the"
                   " DLL based at 0x%p.Status = 0x%x\n",
                   ParentModuleBase,
-                  v16);
+                  v14);
               }
             }
           }

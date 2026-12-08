@@ -28,15 +28,11 @@ __int64 __fastcall NtUserLockWindowUpdate(__int64 a1)
   __int64 v14; // rcx
   __int64 v15; // rcx
   struct tagWND *v16; // rdi
-  __int64 v17; // r8
-  __int64 v18; // r9
-  int v19; // edx
-  int v20; // ecx
-  __int64 v21; // r8
+  __int64 v17; // rdx
+  __int64 v18; // rcx
   __int64 UserSessionState; // rax
-  __int64 v23; // r9
-  _BYTE v24[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v25; // [rsp+28h] [rbp-10h]
+  _BYTE v20[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v21; // [rsp+28h] [rbp-10h]
 
   v2 = EnterCrit(0LL, 0LL);
   v3 = *(_QWORD *)(*(_QWORD *)(v2 + 456) + 1200LL);
@@ -76,16 +72,16 @@ LABEL_4:
     v16 = (struct tagWND *)ValidateHwndStrict(v15);
     if ( v16 )
     {
-      v24[0] = 0;
-      v25 = 0LL;
-      AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v24, v13, v17, v18);
-      UserSessionState = W32GetUserSessionState(v20, v19, v21);
+      v20[0] = 0;
+      v21 = 0LL;
+      AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v20, v13);
+      UserSessionState = W32GetUserSessionState(v18, v17);
       v5 = 1LL;
       ++*(_DWORD *)(UserSessionState + 71872);
       zzzLockDisplayAreaAndInvalidateDCCache(v16, 1LL, 0LL);
-      xxxInternalInvalidate(v16, (HRGN)1, 0x10485u, v23);
+      xxxInternalInvalidate(v16, (HRGN)1, 0x10485u);
       zzzEndDeferWinEventNotify();
-      AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v24);
+      AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v20);
     }
   }
   UserSessionSwitchLeaveCrit(v14, v13);

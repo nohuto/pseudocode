@@ -88,7 +88,7 @@ void __fastcall PopDirectedDripsNotify(int a1, char *a2)
         {
           return;
         }
-        v24 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL, 0LL);
+        v24 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL);
         v11 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F0EFE0, 0LL);
         v25 = v24;
         if ( v11 )
@@ -106,7 +106,7 @@ void __fastcall PopDirectedDripsNotify(int a1, char *a2)
       }
       else
       {
-        v26 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL, 0LL);
+        v26 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL);
         v11 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F0EFE0, 0LL);
         v27 = v26;
         if ( v11 )
@@ -157,7 +157,7 @@ void __fastcall PopDirectedDripsNotify(int a1, char *a2)
           {
 LABEL_10:
             v9 = v5 | 0x1000;
-            v10 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL, 0LL);
+            v10 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL);
             v11 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F0EFE0, 0LL);
             v12 = v10;
             if ( v11 )
@@ -204,7 +204,7 @@ LABEL_15:
         return;
       }
       v14 = *(_QWORD *)a2;
-      v15 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL, 0LL);
+      v15 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL);
       v11 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F0EFE0, 0LL);
       v16 = v15;
       if ( v11 )
@@ -227,7 +227,7 @@ LABEL_15:
     else
     {
       dword_140F0EFD0 = 0;
-      v17 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL, 0LL);
+      v17 = KeAbPreAcquire((__int64)&qword_140F0EFE0, 0LL);
       v11 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F0EFE0, 0LL);
       v18 = v17;
       if ( v11 )

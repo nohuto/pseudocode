@@ -14,35 +14,29 @@ __int64 __fastcall winrt::impl::produce<winrt::iterable_base<winrt::impl::map_im
 {
   __int64 v3; // r8
   __int64 v4; // r9
-  __int64 v5; // r9
-  unsigned __int64 *v6; // rax
-  unsigned __int64 v7; // rcx
+  unsigned __int64 *v5; // rax
+  unsigned __int64 v6; // rcx
   __int64 result; // rax
-  unsigned __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  unsigned __int64 v8; // [rsp+30h] [rbp+8h] BYREF
 
   *a2 = 0LL;
   winrt::impl::root_implements<winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem,std::map<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::Windows::Internal::Shell::RemoteSystem>>>::abi_guard::abi_guard(
-    &v9,
-    (a1 - 16) & ((unsigned __int128)-(__int128)a1 >> 64),
-    a1 - 16,
-    a1);
-  v5 = -v4;
+    &v8,
+    (a1 - 16) & ((unsigned __int128)-(__int128)a1 >> 64));
   try
   {
-    v6 = winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::hstring,std::map<winrt::hstring,winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,winrt::impl::collection_version>::iterator::Current(
-           (_QWORD *)(v3 & -(__int64)(v5 != 0)),
-           &v9,
-           v3,
-           v5);
-    v7 = *v6;
-    *v6 = 0LL;
-    *a2 = v7;
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
+    v5 = winrt::iterable_base<winrt::impl::map_impl<winrt::hstring,winrt::hstring,std::map<winrt::hstring,winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IKeyValuePair<winrt::hstring,winrt::hstring>,winrt::impl::collection_version>::iterator::Current(
+           (_QWORD *)(v3 & -(__int64)(v4 != 0)),
+           &v8);
+    v6 = *v5;
+    *v5 = 0LL;
+    *a2 = v6;
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v9);
+    return (unsigned int)*winrt::to_hresult(&v8);
   }
   return result;
 }

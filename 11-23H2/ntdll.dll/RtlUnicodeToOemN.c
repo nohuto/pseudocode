@@ -8,7 +8,6 @@
  *     RtlUnicodeToCustomCPN
  */
 
-// local variable allocation has failed, the output may be wrong!
 NTSTATUS RtlUnicodeToOemN(
         PCHAR OemString,
         ULONG MaxBytesInOemString,
@@ -21,10 +20,6 @@ NTSTATUS RtlUnicodeToOemN(
   PULONG v8; // r10
   ULONG v9; // r11d
 
-  CodePageData = RtlpGetCodePageData(
-                   0LL,
-                   *(__int64 *)&MaxBytesInOemString,
-                   (__int64)BytesInOemString,
-                   (__int64)UnicodeString);
+  CodePageData = RtlpGetCodePageData(0);
   return RtlUnicodeToCustomCPN(CodePageData, OemString, v9, v8, v7, BytesInUnicodeString);
 }

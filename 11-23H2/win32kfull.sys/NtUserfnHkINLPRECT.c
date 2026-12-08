@@ -7,7 +7,7 @@
  *     xxxCallNextHookEx
  */
 
-__int64 __fastcall NtUserfnHkINLPRECT(unsigned int a1, unsigned __int64 a2, struct tagRECT *a3)
+__int64 __fastcall NtUserfnHkINLPRECT(int a1, unsigned __int64 a2, struct tagRECT *a3)
 {
   __int128 v4; // [rsp+28h] [rbp-20h] BYREF
 

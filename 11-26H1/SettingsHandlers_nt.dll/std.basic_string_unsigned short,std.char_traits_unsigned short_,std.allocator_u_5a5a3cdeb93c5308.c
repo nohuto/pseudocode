@@ -14,6 +14,6 @@ __int64 __fastcall std::wstring::find_first_of(__int64 a1)
   __int64 v2; // rdx
   __int64 v3; // r8
 
-  v1 = (const __m128i *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1, *(_QWORD *)(a1 + 16));
+  v1 = (const __m128i *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
   return std::_Traits_find_ch<std::char_traits<unsigned short>>(v1, v2, v3, 59);
 }

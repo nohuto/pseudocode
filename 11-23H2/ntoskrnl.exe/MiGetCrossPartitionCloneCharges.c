@@ -11,22 +11,18 @@
  *     MiReturnCommit
  */
 
-__int64 __fastcall MiGetCrossPartitionCloneCharges(volatile signed __int64 *a1, char a2, __int64 a3, __int64 a4)
+__int64 __fastcall MiGetCrossPartitionCloneCharges(volatile signed __int64 *a1, char a2)
 {
-  unsigned __int64 v4; // rbx
-  int v7; // esi
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v10; // r8
-  __int64 v11; // r9
+  unsigned __int64 v2; // rbx
+  int v5; // esi
   struct _KPRCB *CurrentPrcb; // r8
   __int64 CachedResidentAvailable; // rdx
-  bool v14; // zf
-  signed __int32 v15; // eax
+  bool v8; // zf
+  signed __int32 v9; // eax
 
-  v4 = 1LL;
-  v7 = a2 & 1;
-  if ( (a2 & 1) != 0 && !(unsigned int)MiChargeCommit((__int64)a1, 1uLL, 0LL, a4) )
+  v2 = 1LL;
+  v5 = a2 & 1;
+  if ( (a2 & 1) != 0 && !(unsigned int)MiChargeCommit((__int64)a1, 1uLL, 0) )
   {
     return 0LL;
   }
@@ -34,17 +30,17 @@ __int64 __fastcall MiGetCrossPartitionCloneCharges(volatile signed __int64 *a1, 
   {
     if ( !(unsigned int)MiChargeResident((void *)a1, 1uLL, 0LL) )
     {
-      if ( v7 )
+      if ( v5 )
       {
-        MiReturnCommit((__int64)a1, 1uLL, v8, v9);
+        MiReturnCommit((__int64)a1, 1uLL);
       }
       return 0LL;
     }
     if ( (int)MiGetCrossPartitionCharges((__int64)a1, 6, 0, 1LL) < 0 )
     {
-      if ( v7 )
+      if ( v5 )
       {
-        MiReturnCommit((__int64)a1, 1uLL, v10, v11);
+        MiReturnCommit((__int64)a1, 1uLL);
       }
       if ( a1 != (volatile signed __int64 *)MiSystemPartition )
       {
@@ -60,18 +56,18 @@ __int64 __fastcall MiGetCrossPartitionCloneCharges(volatile signed __int64 *a1, 
       {
         do
         {
-          v15 = _InterlockedCompareExchange(
-                  (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
-                  CachedResidentAvailable + 1,
-                  CachedResidentAvailable);
-          v14 = (_DWORD)CachedResidentAvailable == v15;
-          LODWORD(CachedResidentAvailable) = v15;
-          if ( v14 )
+          v9 = _InterlockedCompareExchange(
+                 (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
+                 CachedResidentAvailable + 1,
+                 CachedResidentAvailable);
+          v8 = (_DWORD)CachedResidentAvailable == v9;
+          LODWORD(CachedResidentAvailable) = v9;
+          if ( v8 )
           {
             return 0LL;
           }
         }
-        while ( v15 != -1 && (unsigned __int64)(v15 + 1LL) <= 0x100 );
+        while ( v9 != -1 && (unsigned __int64)(v9 + 1LL) <= 0x100 );
       }
       if ( (int)CachedResidentAvailable > 192
         && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
@@ -79,12 +75,12 @@ __int64 __fastcall MiGetCrossPartitionCloneCharges(volatile signed __int64 *a1, 
                                                 192,
                                                 CachedResidentAvailable) )
       {
-        v4 = (int)CachedResidentAvailable - 192 + 1LL;
+        v2 = (int)CachedResidentAvailable - 192 + 1LL;
       }
-      if ( v4 )
+      if ( v2 )
       {
 LABEL_18:
-        _InterlockedExchangeAdd64(a1 + 2160, v4);
+        _InterlockedExchangeAdd64(a1 + 2160, v2);
       }
       return 0LL;
     }

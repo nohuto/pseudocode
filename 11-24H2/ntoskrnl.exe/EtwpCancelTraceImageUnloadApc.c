@@ -15,12 +15,10 @@ void __fastcall EtwpCancelTraceImageUnloadApc(PVOID P)
   __int64 v2; // rcx
   unsigned __int16 *v3; // rcx
   __int128 v4; // [rsp+50h] [rbp-18h] BYREF
-  __int64 v5; // [rsp+70h] [rbp+8h] BYREF
 
-  v5 = 0LL;
   v2 = *((_QWORD *)P + 11);
   v4 = 0LL;
-  if ( (int)FsRtlGetFileNameInformation(v2, 512LL, (__int64)&v4, (__int64)&v5) < 0 )
+  if ( (int)FsRtlGetFileNameInformation(v2) < 0 )
   {
     v3 = (unsigned __int16 *)(*((_QWORD *)P + 11) + 88LL);
   }
@@ -39,10 +37,6 @@ void __fastcall EtwpCancelTraceImageUnloadApc(PVOID P)
     *((_DWORD *)P + 33),
     *((_QWORD *)P + 17),
     0);
-  if ( v5 )
-  {
-    FsRtlReleaseFileNameInformation(v5);
-  }
   ObfDereferenceObjectWithTag(*((PVOID *)P + 11), 'tlfD');
   ObfDereferenceObjectWithTag(*((PVOID *)P + 12), 'tlfD');
   ExFreePoolWithTag(P, 0);

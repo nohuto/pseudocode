@@ -12,23 +12,22 @@ __int64 __fastcall NtUserSetSensorPresence(unsigned int a1)
   __int64 v2; // rdx
   __int64 v3; // rcx
   __int64 v4; // r8
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
+  __int64 v5; // rdx
+  __int64 v6; // rcx
   __int64 UserSessionState; // rax
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v12; // rbx
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // r8
-  __int64 v16; // r9
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v11; // rbx
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // r8
+  __int64 v15; // r9
 
   EnterCrit(0LL, 0LL);
   if ( (unsigned int)DispBrokerGetCurrentMode() != 3 )
   {
-    v12 = *(_QWORD *)(W32GetUserGdiSessionState(v3) + 40);
-    if ( PsGetCurrentProcess(v14, v13, v15, v16) == v12 )
+    v11 = *(_QWORD *)(W32GetUserGdiSessionState(v3) + 40);
+    if ( PsGetCurrentProcess(v13, v12, v14, v15) == v11 )
     {
       goto LABEL_3;
     }
@@ -41,11 +40,11 @@ LABEL_6:
     goto LABEL_6;
   }
 LABEL_3:
-  UserSessionState = W32GetUserSessionState(v6, v5, v7);
+  UserSessionState = W32GetUserSessionState(v6, v5);
   (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(UserSessionState + 67200) + 40LL))(
     *(_QWORD *)(UserSessionState + 67200),
     a1);
 LABEL_4:
-  UserSessionSwitchLeaveCrit(v10, v9);
+  UserSessionSwitchLeaveCrit(v9, v8);
   return 1LL;
 }

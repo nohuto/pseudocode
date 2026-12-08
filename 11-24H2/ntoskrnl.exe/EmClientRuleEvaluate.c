@@ -32,7 +32,7 @@ __int64 __fastcall EmClientRuleEvaluate(_QWORD *a1, __int64 a2, unsigned int a3,
     *a4 = 1;
     if ( EmpAcquirePagingReference() )
     {
-      v9 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL, 0LL);
+      v9 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL);
       v10 = _interlockedbittestandset64((volatile signed __int32 *)&EmpDatabaseLock, 0LL);
       v11 = v9;
       if ( v10 )

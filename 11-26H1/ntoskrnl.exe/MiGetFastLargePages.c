@@ -58,7 +58,7 @@ unsigned __int64 __fastcall MiGetFastLargePages(__int64 a1, __int64 a2)
   __int64 v33; // rdx
   __int64 v34; // rax
   int v35; // r13d
-  __int64 v36; // rdx
+  int v36; // edx
   __int64 j; // rcx
   __int64 v38; // rax
   __int64 k; // rcx
@@ -253,7 +253,7 @@ LABEL_41:
   v6 = v68;
 LABEL_42:
   v35 = 0;
-  v36 = (unsigned int)(2 * v70 + 2);
+  v36 = 2 * v70 + 2;
   v66 = 16 * v70;
   for ( j = 0LL; j != 2; ++j )
   {
@@ -359,7 +359,7 @@ LABEL_42:
           }
           else
           {
-            DemandZeroPte = MiMakeDemandZeroPte(4, v36, 1LL);
+            DemandZeroPte = MiMakeDemandZeroPte(4);
           }
           if ( (_DWORD)v61 )
           {

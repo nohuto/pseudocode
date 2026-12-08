@@ -36,7 +36,7 @@ __int64 __fastcall DbgkpWerInitializeDeferredLiveDump(__int64 a1)
     Object = 0LL;
     v5 = ObpReferenceObjectByHandleWithTag(
            (ULONG_PTR)TimerHandle,
-           0x1F0003u,
+           2031619,
            ExTimerObjectType,
            0,
            'WgbD',

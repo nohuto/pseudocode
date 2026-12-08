@@ -15,14 +15,14 @@ __int64 __fastcall WindowingEnvironmentConfig::GetMonitor(IUnknown **this, int a
 {
   HRESULT v6; // eax
   const char *v7; // r9
-  __int64 *v8; // r10
-  __int64 v9; // rdx
+  IUnknown *v8; // r10
+  IUnknownVtbl *lpVtbl; // rdx
   int v10; // eax
   __int64 result; // rax
   int v12; // [rsp+20h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
   void *ppvOut; // [rsp+40h] [rbp+8h] BYREF
-  __int64 v15; // [rsp+50h] [rbp+18h] BYREF
+  IUnknownVtbl *v15; // [rsp+50h] [rbp+18h] BYREF
   PSRWLOCK SRWLock; // [rsp+58h] [rbp+20h] BYREF
 
   *a3 = 0LL;
@@ -44,16 +44,16 @@ __int64 __fastcall WindowingEnvironmentConfig::GetMonitor(IUnknown **this, int a
         v12);
     }
     ((void (__fastcall *)(IUnknown *, PSRWLOCK *))this[6]->lpVtbl[2].AddRef)(this[6], &SRWLock);
-    v8 = (__int64 *)this[9];
-    v9 = *v8;
-    v15 = *v8;
-    while ( (__int64 *)v9 != v8 )
+    v8 = this[9];
+    lpVtbl = v8->lpVtbl;
+    v15 = v8->lpVtbl;
+    while ( lpVtbl != (IUnknownVtbl *)v8 )
     {
-      if ( *(_DWORD *)(v9 + 32) == a2 )
+      if ( LODWORD(lpVtbl[1].AddRef) == a2 )
       {
         v10 = (*(__int64 (__fastcall **)(void *, _QWORD, struct IImmersiveMonitor **))(*(_QWORD *)ppvOut + 56LL))(
                 ppvOut,
-                *(unsigned int *)(v9 + 36),
+                HIDWORD(lpVtbl[1].AddRef),
                 a3);
         if ( v10 < 0 )
         {
@@ -66,10 +66,8 @@ __int64 __fastcall WindowingEnvironmentConfig::GetMonitor(IUnknown **this, int a
         }
         break;
       }
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-        &v15,
-        v9);
-      v9 = v15;
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v15);
+      lpVtbl = v15;
     }
     if ( *a3 )
     {

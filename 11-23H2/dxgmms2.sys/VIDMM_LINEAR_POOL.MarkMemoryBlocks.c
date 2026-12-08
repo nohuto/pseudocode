@@ -17,7 +17,7 @@ __int64 __fastcall VIDMM_LINEAR_POOL::MarkMemoryBlocks(
   __int64 v5; // rdi
   union _LARGE_INTEGER v9; // rdx
   int v10; // eax
-  __int64 v11; // r14
+  unsigned int v11; // r14d
   _BYTE *v12; // rdx
   _QWORD *v13; // rax
   __int64 v14; // rcx
@@ -103,14 +103,6 @@ LABEL_14:
     goto LABEL_14;
   }
   WdLogSingleEntry4(1LL, v5, *(_QWORD *)(a4 + 16LL * v4), *(_QWORD *)(a4 + 16LL * v4 + 8), v10);
-  DxgkLogInternalTriageEvent(
-    v21,
-    0x40000LL,
-    v22,
-    (__int64)L"Failed to allocate pool block for State: 0x%I64x, Start: 0x%I64x, Size: 0x%I64x Status: 0x%I64x",
-    v5,
-    *(_QWORD *)(a4 + 16LL * v4),
-    *(_QWORD *)(a4 + 16LL * v4 + 8),
-    v11);
-  return (unsigned int)v11;
+  DxgkLogInternalTriageEvent(v21, 0x40000LL, v22);
+  return v11;
 }

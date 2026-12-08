@@ -24,9 +24,8 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STAT
   __int64 v12; // rbx
   __int64 result; // rax
   __int64 i; // rax
-  __int64 v15; // r8
-  int v16; // [rsp+20h] [rbp-28h]
-  __int64 v17; // [rsp+50h] [rbp+8h] BYREF
+  int v15; // [rsp+20h] [rbp-28h]
+  __int64 v16; // [rsp+50h] [rbp+8h] BYREF
 
   v7 = (__int64 *)a1;
   v8 = *(_QWORD *)a1;
@@ -53,13 +52,12 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STAT
     {
       if ( v8 == *(_QWORD *)*v7 )
       {
-        LOBYTE(a3) = 1;
         *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
                            v7,
-                           &v17,
-                           a3,
+                           &v16,
+                           1,
                            (_QWORD *)v8,
-                           v16,
+                           v15,
                            a5);
         *(_BYTE *)(a2 + 8) = 1;
         return a2;
@@ -90,13 +88,12 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STAT
     }
     if ( CreativeFramework::Triggers::less::operator()(a1, *(const WCHAR **)(v12 + 32), *a4) )
     {
-      LOBYTE(v15) = v10;
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<unsigned short const *,_WNF_STATE_NAME const *,CreativeFramework::Triggers::less,std::allocator<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>>,0>>::_Insert_at<std::pair<unsigned short const * const,_WNF_STATE_NAME const *> &,std::_Tree_node<std::pair<unsigned short const * const,_WNF_STATE_NAME const *>,void *> *>(
                          v7,
-                         &v17,
-                         v15,
+                         &v16,
+                         v10,
                          (_QWORD *)v8,
-                         v16,
+                         v15,
                          a5);
       *(_BYTE *)(a2 + 8) = 1;
     }

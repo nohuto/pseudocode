@@ -23,7 +23,7 @@ __int64 __fastcall tson::input_archive::operator()<tson::nvp<char &>>(__int64 a1
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v5) = 11;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v5, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)a1, v5);
     v6 = *(tson::read_buffer **)a1;
     v7 = *(char **)(*(_QWORD *)a1 + 8LL);
     if ( (unsigned __int64)v7 >= *(_QWORD *)(*(_QWORD *)a1 + 16LL) )

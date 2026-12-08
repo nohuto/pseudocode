@@ -46,27 +46,25 @@ char __fastcall MmCreateProcessAddressSpace(
   __int64 v15; // rdx
   char v17; // r13
   _DWORD *v18; // r10
-  __int64 v19; // rcx
-  __int64 v20; // r10
+  __int64 v19; // r10
   int CurrentProcessorColor; // eax
-  __int64 v22; // rcx
-  __int64 v23; // rdx
+  __int64 v21; // rdx
   __int64 TopLevelPage; // rax
-  int v25; // eax
-  PVOID v26; // rax
-  void *v27; // rcx
-  unsigned __int8 v28; // dl
-  unsigned __int64 v29[9]; // [rsp+30h] [rbp-48h] BYREF
+  int v23; // eax
+  PVOID v24; // rax
+  void *v25; // rcx
+  unsigned __int8 v26; // dl
+  unsigned __int64 v27[9]; // [rsp+30h] [rbp-48h] BYREF
   __int64 *SharedVm; // [rsp+80h] [rbp+8h]
-  volatile signed __int32 *v31; // [rsp+88h] [rbp+10h] BYREF
-  unsigned __int64 v32; // [rsp+90h] [rbp+18h] BYREF
+  volatile signed __int32 *v29; // [rsp+88h] [rbp+10h] BYREF
+  unsigned __int64 v30; // [rsp+90h] [rbp+18h] BYREF
 
-  v32 = a3;
+  v30 = a3;
   v6 = PspMinimumWorkingSet;
   v8 = a6;
   v9 = a3;
-  v29[0] = PspMinimumWorkingSet;
-  v31 = 0LL;
+  v27[0] = PspMinimumWorkingSet;
+  v29 = 0LL;
   if ( a1 )
   {
     v10 = **(__int16 ***)(a6 + 1880);
@@ -112,13 +110,13 @@ LABEL_5:
   *(_QWORD *)(v8 + 1712) = 0LL;
   if ( v9 != PsGetDefaultWsMaximum() )
   {
-    MiCheckWsLimits(v20, v29, &v32, a4, 1);
-    v9 = v32;
-    v6 = v29[0];
+    MiCheckWsLimits(v19, v27, &v30, a4, 1);
+    v9 = v30;
+    v6 = v27[0];
   }
   *(_QWORD *)(v8 + 1144) = v6;
   *(_QWORD *)(v8 + 1152) = v9;
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v19);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(72LL, 1664LL, 844130637LL, CurrentProcessorColor | 0x80000000);
   if ( !PoolMm )
   {
@@ -127,13 +125,13 @@ LABEL_5:
   v11 = v17 | 0x16;
   if ( (a4 & 1) != 0 )
   {
-    v25 = MmGetCurrentProcessorColor(v22);
-    v26 = ExAllocatePoolMm(64LL, 104LL, 1682467149LL, v25 | 0x80000000);
-    if ( !v26 )
+    v23 = MmGetCurrentProcessorColor();
+    v24 = ExAllocatePoolMm(64LL, 104LL, 1682467149LL, v23 | 0x80000000);
+    if ( !v24 )
     {
       goto LABEL_8;
     }
-    PoolMm[5] = v26;
+    PoolMm[5] = v24;
   }
   *SharedVm = (__int64)(PoolMm + 40);
   if ( (int)PsChargeProcessQuota(v8, v15, v6) < 0 )
@@ -149,10 +147,10 @@ LABEL_8:
     }
     if ( (v11 & 4) != 0 )
     {
-      v27 = (void *)PoolMm[5];
-      if ( v27 )
+      v25 = (void *)PoolMm[5];
+      if ( v25 )
       {
-        ExFreePoolWithTag(v27, 0);
+        ExFreePoolWithTag(v25, 0);
       }
       ExFreePoolWithTag(PoolMm, 0);
     }
@@ -166,10 +164,10 @@ LABEL_8:
     }
     if ( (v11 & 1) != 0 )
     {
-      v28 = *(_BYTE *)(v8 + 1774);
-      if ( v28 != 0xFF )
+      v26 = *(_BYTE *)(v8 + 1774);
+      if ( v26 != 0xFF )
       {
-        MiDereferenceSlabIdentity((__int64)v10, v28);
+        MiDereferenceSlabIdentity((__int64)v10, v26);
         *(_BYTE *)(v8 + 1774) = -1;
       }
     }
@@ -180,14 +178,14 @@ LABEL_8:
     v11 = v17 | 0x1E;
     goto LABEL_8;
   }
-  if ( !(unsigned int)PsReserveSessionMembership(&v31) )
+  if ( !(unsigned int)PsReserveSessionMembership(&v29) )
   {
     v11 = v17 | 0x5E;
     goto LABEL_8;
   }
-  v23 = a5;
+  v21 = a5;
   *(_QWORD *)(v8 + 984) = 25LL;
-  TopLevelPage = MiAllocateTopLevelPage(v8, v23);
+  TopLevelPage = MiAllocateTopLevelPage(v8, v21);
   MiCreateNewProcessTopLevelMappings(v8, TopLevelPage);
   *(_QWORD *)(v8 + 1040) = PoolMm;
   PoolMm[104] = 0LL;
@@ -195,6 +193,6 @@ LABEL_8:
   PoolMm[108] = 0LL;
   PoolMm[106] = PoolMm + 105;
   PoolMm[105] = PoolMm + 105;
-  PsJoinSession(v8, (__int64)v31);
+  PsJoinSession(v8, (__int64)v29);
   return 1;
 }

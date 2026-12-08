@@ -21,31 +21,29 @@ __int64 __fastcall UdpScheduleNotificationChannelSetupRequest(
   __int16 v9; // cx
   KSPIN_LOCK v10; // rax
   __int64 v11; // rdx
-  __int64 v12; // rdx
-  __int64 v13; // r8
   PLARGE_INTEGER Timeout; // [rsp+20h] [rbp-49h]
-  __int64 v16; // [rsp+28h] [rbp-41h]
-  int v17; // [rsp+28h] [rbp-41h]
-  __int64 v18; // [rsp+30h] [rbp-39h]
+  __int64 v14; // [rsp+28h] [rbp-41h]
+  int v15; // [rsp+28h] [rbp-41h]
+  __int64 v16; // [rsp+30h] [rbp-39h]
   unsigned int ProcessId; // [rsp+30h] [rbp-39h]
   _KEVENT Event; // [rsp+50h] [rbp-19h] BYREF
-  unsigned __int128 v21; // [rsp+68h] [rbp-1h] BYREF
-  GUID v22; // [rsp+78h] [rbp+Fh] BYREF
+  unsigned __int128 v19; // [rsp+68h] [rbp-1h] BYREF
+  GUID v20; // [rsp+78h] [rbp+Fh] BYREF
 
   memset(&Event, 0, sizeof(Event));
   if ( dword_1C021B774 && (unk_1C0222703 & 0x10) != 0 )
   {
     ProcessId = (unsigned int)PsGetProcessId((PEPROCESS)SpinLock[5]);
     v6 = SpinLock[22];
-    v17 = (*((_DWORD *)SpinLock + 5) >> 2) & 1;
-    v21 = (unsigned __int64)SpinLock;
+    v15 = (*((_DWORD *)SpinLock + 5) >> 2) & 1;
+    v19 = (unsigned __int64)SpinLock;
     McTemplateK0ppqqqqq_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &UDP_CREATE_NOTIFICATION_CHANNEL_REQUEST,
-      (const GUID *)&v21,
+      (const GUID *)&v19,
       SpinLock,
       v6,
-      v17,
+      v15,
       ProcessId,
       0,
       0,
@@ -80,10 +78,10 @@ __int64 __fastcall UdpScheduleNotificationChannelSetupRequest(
         {
           v11 = **(_QWORD **)(v10 + 16);
         }
-        *(_QWORD *)v22.Data4 = 0LL;
-        *(_QWORD *)&v22.Data1 = SpinLock;
-        HIDWORD(v18) = HIDWORD(v11);
-        McTemplateK0pqqbr1qh_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, v11, &v22, SpinLock);
+        *(_QWORD *)v20.Data4 = 0LL;
+        *(_QWORD *)&v20.Data1 = SpinLock;
+        HIDWORD(v16) = HIDWORD(v11);
+        McTemplateK0pqqbr1qh_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, v11, &v20, SpinLock);
       }
       NetioInsertWorkQueue((__int64)&UdpNotificationChannelEndpointWorkQueue, (__int64)Pool2);
       KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
@@ -102,7 +100,7 @@ __int64 __fastcall UdpScheduleNotificationChannelSetupRequest(
         else
         {
           SpinLock[25] = 0LL;
-          UdpCleanupEndpointWorkQueueRoutine(SpinLock + 25, v12, v13);
+          UdpCleanupEndpointWorkQueueRoutine(SpinLock + 25);
         }
       }
     }
@@ -113,18 +111,18 @@ __int64 __fastcall UdpScheduleNotificationChannelSetupRequest(
   }
   if ( dword_1C021B774 && (unk_1C0222703 & 0x10) != 0 )
   {
-    LODWORD(v18) = v8;
-    LODWORD(v16) = (unsigned int)PsGetProcessId((PEPROCESS)SpinLock[5]);
+    LODWORD(v16) = v8;
+    LODWORD(v14) = (unsigned int)PsGetProcessId((PEPROCESS)SpinLock[5]);
     Timeout = (PLARGE_INTEGER)SpinLock[22];
-    v21 = (unsigned __int64)SpinLock;
+    v19 = (unsigned __int64)SpinLock;
     McTemplateK0ppqqj_EtwWriteTransfer(
       MICROSOFT_TCPIP_PROVIDER_Context,
       &UDP_CREATE_NOTIFICATION_CHANNEL_REQUEST_PROCESSED,
-      (const GUID *)&v21,
+      (const GUID *)&v19,
       SpinLock,
       Timeout,
+      v14,
       v16,
-      v18,
       a2 + 16);
   }
   KeReleaseInStackQueuedSpinLock(a3);

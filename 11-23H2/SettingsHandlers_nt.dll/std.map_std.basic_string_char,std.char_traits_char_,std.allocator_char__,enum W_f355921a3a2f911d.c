@@ -18,14 +18,13 @@ __int64 *__fastcall std::map<std::string,enum Windows::Data::BlueLightReduction:
   unsigned __int64 size_of; // rax
   _QWORD *v7; // rax
   __int64 v8; // rax
-  __int64 v9; // rax
-  __int64 v10; // r8
-  __int64 v11; // rbx
-  __int64 *v12; // rcx
-  __int64 v13; // rdi
-  __int64 v14; // rbp
-  _BYTE v16[24]; // [rsp+20h] [rbp-48h] BYREF
-  _BYTE v17[24]; // [rsp+38h] [rbp-30h] BYREF
+  __int64 v9; // r8
+  __int64 v10; // rbx
+  __int64 *v11; // rcx
+  __int64 v12; // rdi
+  __int64 v13; // rbp
+  _BYTE v15[24]; // [rsp+20h] [rbp-48h] BYREF
+  _BYTE v16[24]; // [rsp+38h] [rbp-30h] BYREF
 
   v5 = 0LL;
   Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::_name_to_value_ChangeSource = 0LL;
@@ -37,27 +36,26 @@ __int64 *__fastcall std::map<std::string,enum Windows::Data::BlueLightReduction:
   v7[2] = v7;
   *((_WORD *)v7 + 12) = 257;
   Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::_name_to_value_ChangeSource = (__int64)v7;
+  std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
+    (std::_Iterator_base12 *)v15,
+    a3);
   v8 = std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
          (std::_Iterator_base12 *)v16,
-         a3);
-  v9 = std::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>::_Deque_iterator<std::_Deque_val<std::_Deque_simple_types<std::pair<std::string,enum Windows::Data::_bond_enumerators::LunarCalendarLanguageType::LunarCalendarLanguageType>>>>(
-         (std::_Iterator_base12 *)v17,
-         a2,
-         v8);
-  v11 = *(_QWORD *)(v9 + 16);
-  v12 = *(__int64 **)v9;
-  if ( *(_QWORD *)v9 )
+         a2);
+  v10 = *(_QWORD *)(v8 + 16);
+  v11 = *(__int64 **)v8;
+  if ( *(_QWORD *)v8 )
   {
-    v5 = *v12;
+    v5 = *v11;
   }
-  v13 = *(_QWORD *)(v10 + 16);
-  v14 = Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::_name_to_value_ChangeSource;
-  while ( v11 != v13 )
+  v12 = *(_QWORD *)(v9 + 16);
+  v13 = Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::_name_to_value_ChangeSource;
+  while ( v10 != v12 )
   {
     std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource>>,0>>::_Emplace_hint<std::pair<std::string,enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource> &>(
-      v12,
-      v14,
-      *(_QWORD *)(*(_QWORD *)(v5 + 8) + 8 * (v11++ & (*(_QWORD *)(v5 + 16) - 1LL))));
+      v11,
+      v13,
+      *(_QWORD *)(*(_QWORD *)(v5 + 8) + 8 * (v10++ & (*(_QWORD *)(v5 + 16) - 1LL))));
   }
   return &Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::_name_to_value_ChangeSource;
 }

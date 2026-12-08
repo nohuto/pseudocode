@@ -330,7 +330,7 @@ LABEL_108:
         }
         if ( (int)IsPowerOnGdiSupported() >= 0 )
         {
-          PowerOnGdi((__int64)v116, 1LL, 5LL);
+          PowerOnGdi();
         }
         *(_DWORD *)(SGDGetUserSessionState(v23) + 2960) = 0;
         _InterlockedOr(v105, 0);
@@ -475,7 +475,7 @@ LABEL_71:
     v102 = 0;
     if ( (int)IsPowerOnGdiSupported() >= 0 )
     {
-      PowerOnGdi((__int64)v116, 0LL, 2LL);
+      PowerOnGdi();
       v102 = 1;
     }
     v8 = *(unsigned int *)(SGDGetUserSessionState(v103) + 3152);
@@ -485,7 +485,7 @@ LABEL_71:
     }
     if ( v102 )
     {
-      ProcessDelayedSdc((__int64)v116);
+      ProcessDelayedSdc();
     }
   }
   else if ( v4 == 12 )

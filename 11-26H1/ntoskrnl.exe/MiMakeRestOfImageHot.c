@@ -18,7 +18,7 @@ __int64 __fastcall MiMakeRestOfImageHot(__int64 *a1)
   __int64 *v2; // rax
   unsigned int v3; // edi
   __int64 v4; // r14
-  __int64 v5; // rcx
+  unsigned int v5; // ecx
   int CurrentProcessorColor; // eax
   int *PoolMm; // rbx
   __int64 v8; // rax
@@ -40,11 +40,11 @@ __int64 __fastcall MiMakeRestOfImageHot(__int64 *a1)
   v15 = 0LL;
   v16 = 0LL;
   v4 = *v2;
-  v5 = *(unsigned int *)(*(_QWORD *)*v2 + 8LL);
-  if ( (unsigned int)v5 >= 0x1FF )
+  v5 = *(_DWORD *)(*(_QWORD *)*v2 + 8LL);
+  if ( v5 >= 0x1FF )
   {
 LABEL_4:
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v5);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = (int *)ExAllocatePoolMm(66LL, 8LL * v3 + 16, 1818782029LL, CurrentProcessorColor | 0x80000000);
     if ( PoolMm )
     {
@@ -52,7 +52,7 @@ LABEL_4:
     }
     goto LABEL_5;
   }
-  if ( (unsigned int)v5 > 0x10 )
+  if ( v5 > 0x10 )
   {
     v3 = *(_DWORD *)(*(_QWORD *)*v2 + 8LL);
     goto LABEL_4;

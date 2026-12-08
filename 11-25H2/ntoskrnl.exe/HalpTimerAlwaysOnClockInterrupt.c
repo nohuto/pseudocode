@@ -25,8 +25,7 @@ char __fastcall HalpTimerAlwaysOnClockInterrupt(__int64 a1)
   unsigned int Number; // eax
   char v7; // r8
   char v8; // r8
-  __int64 v9; // r9
-  _QWORD *v10; // rdi
+  _QWORD *v9; // rdi
   __int64 QuadPart; // rbx
   LARGE_INTEGER PerformanceCounter; // [rsp+30h] [rbp+8h] BYREF
 
@@ -52,7 +51,7 @@ char __fastcall HalpTimerAlwaysOnClockInterrupt(__int64 a1)
   if ( (KeGetCurrentPrcb()->PendingTickFlags & 2) != 0 )
   {
     HalpTimerSwitchToNormalClock(1);
-    KeClockInterruptNotify(v2, v3, 1u, v9);
+    KeClockInterruptNotify(v2, v3, 1u);
     if ( KeGetCurrentPrcb()->ClockOwner )
     {
       if ( *(_DWORD *)(HalpClockTimer + 60) - SharedUserData.InterruptTime.LowPart > 0x47868C00 )
@@ -85,10 +84,10 @@ char __fastcall HalpTimerAlwaysOnClockInterrupt(__int64 a1)
       if ( SLODWORD(KeGetCurrentPrcb()->HalReserved[3]) > 0 && (KeGetCurrentPrcb()->HalReserved[3] & 1) == 0 )
       {
         LODWORD(v1) = KeGetPcr()->Prcb.Number;
-        v10 = (_QWORD *)(HalpCounterSetInfo + 24 * v1);
-        if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart - v10[2] >= 0x4C4B40uLL )
+        v9 = (_QWORD *)(HalpCounterSetInfo + 24 * v1);
+        if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart - v9[2] >= 0x4C4B40uLL )
         {
-          if ( (_QWORD *)*v10 != v10 )
+          if ( (_QWORD *)*v9 != v9 )
           {
             guard_dispatch_icall_no_overrides(0LL, 0LL);
           }
@@ -97,7 +96,7 @@ char __fastcall HalpTimerAlwaysOnClockInterrupt(__int64 a1)
           HalpScanForProfilingCorruptionInternal(1, v1, QuadPart);
           HalpScanForProfilingCorruptionInternal(100, v1, QuadPart);
           HalpScanForProfilingCorruptionInternal(101, v1, QuadPart);
-          v10[2] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+          v9[2] = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
         }
       }
     }

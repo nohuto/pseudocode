@@ -18,8 +18,6 @@ void __fastcall xxxDestroyWindow_Phase3(struct tagWND *a1, struct tagTHREADINFO 
   __int64 *v7; // rdx
   struct tagTHREADINFO *v8; // rcx
   struct tagTHREADINFO *v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
 
   v3 = *((_QWORD *)a1 + 13);
   if ( v3 && !a3 )
@@ -28,7 +26,7 @@ void __fastcall xxxDestroyWindow_Phase3(struct tagWND *a1, struct tagTHREADINFO 
     if ( *(struct tagWND **)(v6 + 1648) == a1 )
     {
       HMAssignmentUnlock(v6 + 1648);
-      DisassociateShellFrameAppThreads2(v6, (__int64)a2, v10, v11);
+      DisassociateShellFrameAppThreads2(v6, (__int64)a2);
     }
     if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0xC0) == 0x40 && !IsTopLevelWindow((__int64)a1) )
     {

@@ -28,7 +28,7 @@
 __int64 __fastcall IpSecGetSessionInformation(
         __int64 a1,
         __int64 a2,
-        unsigned int a3,
+        int a3,
         char a4,
         int a5,
         __int64 a6,
@@ -65,7 +65,7 @@ __int64 __fastcall IpSecGetSessionInformation(
   _OWORD v36[4]; // [rsp+B0h] [rbp-50h] BYREF
   NET_BUFFER_LIST *v37; // [rsp+140h] [rbp+40h] BYREF
   __int64 v38; // [rsp+148h] [rbp+48h]
-  unsigned int v39; // [rsp+150h] [rbp+50h]
+  int v39; // [rsp+150h] [rbp+50h]
   int v40; // [rsp+158h] [rbp+58h] BYREF
 
   v39 = a3;
@@ -172,7 +172,7 @@ LABEL_6:
       v28 = 0LL;
       if ( (v26 & 8) == 0 || v19 )
       {
-        IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)SecurityContext, (__int64)&v28);
+        IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)SecurityContext);
       }
       else
       {
@@ -188,7 +188,7 @@ LABEL_6:
           v32 = 0LL;
           IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(SecurityContext + 8), &v34);
           IPSecGetDstIPsecIPAddrFromFilter(v27, &v32);
-          IpsecReportPacketDropToPktMon((__int64)v12, v25, v39, 0, 0, &v34, &v32, 0, 0, 0, -536838133);
+          IpsecReportPacketDropToPktMon((__int64)v12, v25, v39, 0, 0, (__int64)&v34, (__int64)&v32, 0, 0, 0, -536838133);
         }
       }
       IPSecFireDiagEvent(

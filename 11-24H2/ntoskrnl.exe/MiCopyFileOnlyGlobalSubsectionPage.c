@@ -119,7 +119,7 @@ __int64 __fastcall MiCopyFileOnlyGlobalSubsectionPage(
   }
   else
   {
-    v16 = MiTryLockLeafPage((__int64 *)v15, 0LL, &v31);
+    v16 = MiTryLockLeafPage((__int64 *)v15, 0, &v31);
   }
   v17 = v16;
   if ( v16 < 0 )

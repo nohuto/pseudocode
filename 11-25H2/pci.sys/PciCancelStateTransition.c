@@ -19,15 +19,15 @@
  *     WPP_RECORDER_SF_sqL
  */
 
-__int64 __fastcall PciCancelStateTransition(__int64 a1, int a2, unsigned int a3)
+__int64 __fastcall PciCancelStateTransition(__int64 a1, int a2)
 {
   RECORDER_LOG Default; // rdi
-  __int64 v7; // rdx
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  int v10; // eax
+  __int64 v5; // rdx
+  __int64 v6; // rdx
+  __int64 v7; // r8
+  int v8; // eax
   int MessageGuid; // [rsp+20h] [rbp-D8h]
-  char v13[128]; // [rsp+40h] [rbp-B8h] BYREF
+  char v11[128]; // [rsp+40h] [rbp-B8h] BYREF
 
   if ( a1 && *(_DWORD *)a1 == 1114202960 )
   {
@@ -39,15 +39,15 @@ __int64 __fastcall PciCancelStateTransition(__int64 a1, int a2, unsigned int a3)
   }
   if ( a2 != 5 )
   {
-    PciEtwLogPnpStateChange(a1, a2, 2, a3);
-    PciGetDeviceExtensionIdentifier(a1, v7, v13);
+    PciEtwLogPnpStateChange(a1, a2, 2);
+    PciGetDeviceExtensionIdentifier(a1, v5, v11);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing )
     {
-      WPP_RECORDER_SF_sqL(Default, v8, v9, 0xFu, MessageGuid, v13);
+      WPP_RECORDER_SF_sqL(Default, v6, v7, 0xFu, MessageGuid, v11);
     }
   }
-  v10 = *(_DWORD *)(a1 + 4);
-  if ( *(_DWORD *)(a1 + 8) == v10 )
+  v8 = *(_DWORD *)(a1 + 4);
+  if ( *(_DWORD *)(a1 + 8) == v8 )
   {
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing )
     {
@@ -57,7 +57,7 @@ __int64 __fastcall PciCancelStateTransition(__int64 a1, int a2, unsigned int a3)
   }
   else
   {
-    *(_DWORD *)(a1 + 8) = v10;
+    *(_DWORD *)(a1 + 8) = v8;
     return 0LL;
   }
 }

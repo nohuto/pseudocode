@@ -7,7 +7,7 @@
  *     ??1LeaveEnterUserCritIfAcquired@@QEAA@XZ
  */
 
-void __fastcall xxxClientMenuBarActivate(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall xxxClientMenuBarActivate(__int64 a1, int a2, __int64 a3)
 {
   __int64 v3; // [rsp+30h] [rbp-28h] BYREF
   int v4; // [rsp+38h] [rbp-20h]
@@ -23,7 +23,7 @@ void __fastcall xxxClientMenuBarActivate(__int64 a1, __int64 a2, __int64 a3)
   v6 = a3;
   v7 = 0LL;
   v8 = 0;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&v9, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&v9);
   EtwTraceBeginCallback(145LL);
   KeUserModeCallback(145LL, (__int64)&v3, 24LL, (__int64)&v7, (__int64)&v8);
   EtwTraceEndCallback(145LL);

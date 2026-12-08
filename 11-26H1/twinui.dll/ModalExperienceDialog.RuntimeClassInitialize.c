@@ -70,7 +70,7 @@ __int64 __fastcall ModalExperienceDialog::RuntimeClassInitialize(
     *((_QWORD *)this + 20) = v7;
     Microsoft::WRL::ComPtr<ModalWindowExperienceManager>::InternalRelease((__int64 *)&ppv);
   }
-  std::shared_ptr<ViewInfoAuto>::operator=((__int64 *)this + 21, a3);
+  std::shared_ptr<ViewInfoAuto>::operator=((__int64 *)this + 21);
   if ( !*(_BYTE *)(*((_QWORD *)this + 21) + 93LL) )
   {
     goto LABEL_15;

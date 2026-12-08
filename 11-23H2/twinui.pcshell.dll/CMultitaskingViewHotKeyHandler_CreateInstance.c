@@ -81,7 +81,7 @@ LABEL_5:
       (*((void (__fastcall **)(void **))*v11 + 1))(v11);
       goto LABEL_6;
     }
-    if ( InlineIsEqualGUID(v10, &GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0, a6 + 1) )
+    if ( InlineIsEqualGUID(v10, &GUID_f4b0e171_08a9_413c_b179_71d7602d8ef0) )
     {
       *v6 = v15;
       v11 = (void **)v15;

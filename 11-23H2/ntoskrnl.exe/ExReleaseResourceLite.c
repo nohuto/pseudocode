@@ -376,15 +376,14 @@ void __stdcall ExReleaseResourceLite(PERESOURCE Resource)
   unsigned __int8 CurrentIrql; // al
   struct _KTHREAD *CurrentThread; // rcx
   ULONG_PTR v9; // rsi
-  KSPIN_LOCK *p_SpinLock; // r9
-  unsigned __int8 v11; // r8
+  unsigned __int8 v10; // r8
   _DWORD *SchedulerAssist; // r11
-  __int64 v13; // rdx
-  _QWORD *v14; // rdx
-  struct _KTHREAD *v15; // r8
-  USHORT v16; // cx
-  _QWORD v17[2]; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v18; // [rsp+40h] [rbp-18h]
+  __int64 v12; // rdx
+  _QWORD *v13; // rdx
+  struct _KTHREAD *v14; // r8
+  USHORT v15; // cx
+  _QWORD v16[2]; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v17; // [rsp+40h] [rbp-18h]
 
   Flag = Resource->Flag;
   v4 = Resource->Flag & 0x41;
@@ -438,50 +437,49 @@ LABEL_9:
   }
 LABEL_17:
   v9 = (ULONG_PTR)KeGetCurrentThread();
-  p_SpinLock = &Resource->SpinLock;
-  v18 = 0LL;
-  v17[1] = &Resource->SpinLock;
-  v17[0] = 0LL;
-  v11 = KeGetCurrentIrql();
+  v17 = 0LL;
+  v16[1] = &Resource->SpinLock;
+  v16[0] = 0LL;
+  v10 = KeGetCurrentIrql();
   __writecr8(2uLL);
-  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v11 <= 0xFu )
+  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && v10 <= 0xFu )
   {
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
-    if ( v11 == 2 )
+    if ( v10 == 2 )
     {
-      LODWORD(v13) = 4;
+      LODWORD(v12) = 4;
     }
     else
     {
-      v13 = (-1LL << (v11 + 1)) & 4;
+      v12 = (-1LL << (v10 + 1)) & 4;
     }
-    SchedulerAssist[5] |= v13;
+    SchedulerAssist[5] |= v12;
   }
-  LOBYTE(v18) = v11;
+  LOBYTE(v17) = v10;
   if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)v17, (volatile __int64 *)&Resource->SpinLock);
+    KiAcquireQueuedSpinLockInstrumented((__int64)v16, (volatile __int64 *)&Resource->SpinLock);
   }
   else
   {
-    v14 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)p_SpinLock, (__int64)v17);
-    if ( v14 )
+    v13 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)&Resource->SpinLock, (__int64)v16);
+    if ( v13 )
     {
-      KxWaitForLockOwnerShip((__int64)v17, v14);
+      KxWaitForLockOwnerShip((__int64)v16, v13);
     }
   }
-  v15 = KeGetCurrentThread();
-  v16 = Resource->Flag;
-  if ( ((v16 & 1) != 0 || ExpResourceEnforceOwnerTransfer) && (v9 & 3) != 3 && (struct _KTHREAD *)v9 != v15 )
+  v14 = KeGetCurrentThread();
+  v15 = Resource->Flag;
+  if ( ((v15 & 1) != 0 || ExpResourceEnforceOwnerTransfer) && (v9 & 3) != 3 && (struct _KTHREAD *)v9 != v14 )
   {
-    KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)v15, v9, 0LL);
+    KeBugCheckEx(0x16Eu, (ULONG_PTR)Resource, (ULONG_PTR)v14, v9, 0LL);
   }
-  if ( (v16 & 0x80u) == 0 )
+  if ( (v15 & 0x80u) == 0 )
   {
-    ExpReleaseResourceSharedForThreadLite((ULONG_PTR)Resource, v9, (unsigned __int64)v17, (__int64)p_SpinLock);
+    ExpReleaseResourceSharedForThreadLite((ULONG_PTR)Resource, v9, (signed __int64)v16);
   }
   else
   {
-    ExpReleaseResourceExclusiveForThreadLite((ULONG_PTR)Resource, v9, (__int64)v17, (__int64)p_SpinLock);
+    ExpReleaseResourceExclusiveForThreadLite((ULONG_PTR)Resource, v9, (signed __int64)v16);
   }
 }

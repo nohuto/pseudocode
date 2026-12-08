@@ -49,7 +49,7 @@ __int64 __fastcall ExpSetTimerObject2(_QWORD *Object, __int64 *a2, __int64 a3, _
     }
     else
     {
-      KeCancelTimer2((__int64)Object, 0LL);
+      KeCancelTimer2((__int64)Object);
     }
   }
   ObfDereferenceObjectWithTag(Object, 'tlfD');

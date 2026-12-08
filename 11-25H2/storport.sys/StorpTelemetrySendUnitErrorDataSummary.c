@@ -17,7 +17,7 @@ __int64 __fastcall StorpTelemetrySendUnitErrorDataSummary(__int64 a1)
   unsigned __int8 v4; // dl
   char IsTelemetryErrorEntryEmpty; // al
   char v6; // dl
-  __int64 v7; // r8
+  __int16 v7; // r8
   __int16 v8; // r9
   unsigned __int8 v9; // r10
   __int64 v10; // r14
@@ -47,7 +47,7 @@ __int64 __fastcall StorpTelemetrySendUnitErrorDataSummary(__int64 a1)
       {
         break;
       }
-      LOWORD(v7) = v8 + v7;
+      v7 += v8;
       v4 = v8 + v6;
     }
     while ( v4 < v9 );
@@ -71,12 +71,12 @@ __int64 __fastcall StorpTelemetrySendUnitErrorDataSummary(__int64 a1)
     }
     if ( g_StorpTraceLoggingCriticalEventEnabled )
     {
-      StorpTelemetryLogUnitErrorDataCriticalData(a1, (__int64)&v15, v7);
+      StorpTelemetryLogUnitErrorDataCriticalData(a1, (__int64)&v15);
     }
     else
     {
 LABEL_18:
-      StorpTelemetryLogUnitErrorDataMeasures(a1, (__int64)&v15, v7);
+      StorpTelemetryLogUnitErrorDataMeasures(a1, (__int64)&v15);
     }
     if ( (byte_140176514 & 8) != 0 )
     {

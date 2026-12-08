@@ -10,7 +10,7 @@
 
 __int64 __fastcall MiReferenceCloneProto(__int64 a1, volatile signed __int64 *a2, __int64 a3, char a4, _QWORD *a5)
 {
-  unsigned int v6; // edi
+  int v6; // edi
 
   v6 = a4 & 1;
   MiLockCloneBlockAtDpc(a3);

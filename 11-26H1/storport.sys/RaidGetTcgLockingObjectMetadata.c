@@ -106,7 +106,7 @@ __int64 __fastcall RaidGetTcgLockingObjectMetadata(
     if ( TcgLockingObject >= 0 )
     {
       TcgLockingObject = TcglibGetBandMetadata(v12, (volatile __int32 *)v23, a2, v16, v8, (__int64)a4);
-      TcglibStopTransaction(v12, (volatile __int32 *)v23, (unsigned int)TcgLockingObject);
+      TcglibStopTransaction(v12, (volatile __int32 *)v23, TcgLockingObject);
       if ( TcgLockingObject >= 0 )
       {
 LABEL_26:

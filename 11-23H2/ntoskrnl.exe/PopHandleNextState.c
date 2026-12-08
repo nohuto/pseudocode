@@ -200,7 +200,7 @@ LABEL_44:
   v19 = v6 - 10;
   if ( !v19 )
   {
-    KeFlushCurrentTbImmediately(a1, a2);
+    KeFlushCurrentTbImmediately();
     __wbinvd();
     goto LABEL_76;
   }

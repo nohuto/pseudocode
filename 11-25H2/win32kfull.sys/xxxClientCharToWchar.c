@@ -8,7 +8,7 @@
  *     RtlCopyFromUser
  */
 
-__int64 __fastcall xxxClientCharToWchar(__int16 a1, __int64 a2)
+__int64 __fastcall xxxClientCharToWchar(__int16 a1, __int16 a2)
 {
   int v2; // ebx
   __int16 v4; // [rsp+50h] [rbp+8h] BYREF
@@ -21,7 +21,7 @@ __int64 __fastcall xxxClientCharToWchar(__int16 a1, __int64 a2)
   v6 = 0;
   v4 = a1;
   v5 = a2;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(82LL);
   v2 = KeUserModeCallback(82LL, (__int64)&v4, 4LL, (__int64)&Source, (__int64)&v6);
   EtwTraceEndCallback(82LL);

@@ -10,9 +10,8 @@
 __int64 __fastcall W32AttachToProcessAndExecute__lambda_a70196c1be52c1f14bc2c501e0d73881_(PRKPROCESS PROCESS)
 {
   int v2; // ebx
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   _KAPC_STATE ApcState; // [rsp+20h] [rbp-48h] BYREF
 
   v2 = PsAcquireProcessExitSynchronization();
@@ -20,7 +19,7 @@ __int64 __fastcall W32AttachToProcessAndExecute__lambda_a70196c1be52c1f14bc2c501
   {
     memset(&ApcState, 0, sizeof(ApcState));
     KeStackAttachProcess(PROCESS, &ApcState);
-    InputCoreProviderCallbackWorker(v4, v3, v5);
+    InputCoreProviderCallbackWorker(v4, v3);
     v2 = 0;
     KeUnstackDetachProcess(&ApcState);
     PsReleaseProcessExitSynchronization((__int64)PROCESS);

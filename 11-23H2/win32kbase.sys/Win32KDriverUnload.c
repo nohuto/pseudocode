@@ -133,7 +133,6 @@ void __fastcall Win32KDriverUnload(struct _DRIVER_OBJECT *a1)
     ObfDereferenceObject(gpepCSRSS);
     gpepCSRSS = 0LL;
   }
-  v9 = (char *)gpDispInfo;
   if ( gpDispInfo )
   {
     v9 = (char *)*((_QWORD *)gpDispInfo + 3);
@@ -149,7 +148,7 @@ void __fastcall Win32KDriverUnload(struct _DRIVER_OBJECT *a1)
       *((_QWORD *)gpDispInfo + 3) = 0LL;
     }
   }
-  InputUnInitialize((__int64)v9);
+  InputUnInitialize();
   Win32kNtUserCleanup();
   if ( qword_1C0285EA8 )
   {

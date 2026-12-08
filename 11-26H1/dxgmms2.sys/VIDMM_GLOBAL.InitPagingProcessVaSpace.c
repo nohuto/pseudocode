@@ -437,8 +437,7 @@ LABEL_46:
       VidSchSetHwQueueProgressFenceObject(
         *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)this + 2) + 744LL) + 344LL) + 8LL * v95),
         *((_QWORD *)this + v95 + 741),
-        0,
-        v95);
+        0);
       LODWORD(v14) = v95;
     }
   }

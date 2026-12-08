@@ -667,7 +667,7 @@ LABEL_52:
   if ( v28 )
   {
     v64 = *(_DWORD *)(v4 + 188);
-    PsDereferencePartition(*(_QWORD *)(v28 + 256), 1883860301LL);
+    PsDereferencePartition(*(_QWORD *)(v28 + 256));
     *(_DWORD *)(v4 + 188) = v64 & 0xFBFFFFFF;
   }
   MiFreeInPageSupportBlock((PSLIST_ENTRY)v4);

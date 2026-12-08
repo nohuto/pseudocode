@@ -59,8 +59,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<ViewEventArgsForSh
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Microsoft::WRL::Details::ImplementsMarker<ViewEventArgsBase>,IWeakReferenceSource,Windows::Internal::Shell::ViewManagerInterop::IViewEventArgsForShowAsStandalone,Windows::Internal::Shell::ViewManagerInterop::IWindowingEnironmentSettingsArgsForImplicitEvent>::CanCastTo(
                       (__int64)v15,
-                      v17,
-                      (__int64)a1);
+                      v17);
         if ( CanCastTo >= 0 )
         {
           (*(void (__fastcall **)(ViewEventArgsForShowAsStandalone *))(*(_QWORD *)*a1 + 8LL))(*a1);

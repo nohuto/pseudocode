@@ -92,7 +92,7 @@ LABEL_4:
     }
   }
 LABEL_19:
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   if ( v5 <= 0 && v5 >= -6 )
   {
     goto LABEL_21;

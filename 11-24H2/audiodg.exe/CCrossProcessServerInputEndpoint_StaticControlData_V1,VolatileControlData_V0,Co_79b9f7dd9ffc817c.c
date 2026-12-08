@@ -227,9 +227,7 @@ LABEL_36:
 LABEL_33:
     _InterlockedAnd((volatile signed __int32 *)(v30 + 164), 0xFFFFFFFE);
     AudCPTraceLoggingErrorHelper(
-      "CCrossProcessBaseEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::IsValidOffset",
-      1776LL,
-      2147500037LL);
+      "CCrossProcessBaseEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::IsValidOffset");
     LOBYTE(v26) = v48;
     goto LABEL_34;
   }

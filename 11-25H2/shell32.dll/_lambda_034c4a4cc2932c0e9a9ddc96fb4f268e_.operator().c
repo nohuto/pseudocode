@@ -30,88 +30,87 @@ void __fastcall _lambda_034c4a4cc2932c0e9a9ddc96fb4f268e_::operator()(
   __int64 v9; // rcx
   const struct _tlgProvider_t *v10; // rax
   __int64 v11; // r8
-  __int64 v12; // r8
-  __int64 v13; // r9
-  int v14; // [rsp+A0h] [rbp-80h] BYREF
-  int v15; // [rsp+A4h] [rbp-7Ch] BYREF
-  int v16; // [rsp+A8h] [rbp-78h] BYREF
-  int v17; // [rsp+ACh] [rbp-74h] BYREF
-  int v18; // [rsp+B0h] [rbp-70h] BYREF
-  int v19; // [rsp+B4h] [rbp-6Ch] BYREF
-  void *v20; // [rsp+B8h] [rbp-68h] BYREF
-  char v21; // [rsp+C0h] [rbp-60h]
-  __int64 v22; // [rsp+C8h] [rbp-58h] BYREF
-  __int64 v23; // [rsp+D0h] [rbp-50h] BYREF
-  __int64 v24; // [rsp+D8h] [rbp-48h] BYREF
-  __int64 v25; // [rsp+E0h] [rbp-40h] BYREF
-  __int64 v26; // [rsp+E8h] [rbp-38h] BYREF
-  __int64 v27; // [rsp+F0h] [rbp-30h] BYREF
-  __int64 v28; // [rsp+F8h] [rbp-28h] BYREF
-  __int64 v29; // [rsp+100h] [rbp-20h] BYREF
-  __int64 v30; // [rsp+108h] [rbp-18h] BYREF
-  __int64 v31; // [rsp+110h] [rbp-10h] BYREF
-  void *v32[8]; // [rsp+120h] [rbp+0h] BYREF
-  int v33; // [rsp+160h] [rbp+40h]
-  __int64 v34; // [rsp+168h] [rbp+48h]
-  unsigned __int8 v35; // [rsp+170h] [rbp+50h]
-  unsigned __int8 v36; // [rsp+171h] [rbp+51h]
-  int v37; // [rsp+174h] [rbp+54h]
+  __int64 v12; // r9
+  int v13; // [rsp+A0h] [rbp-80h] BYREF
+  int v14; // [rsp+A4h] [rbp-7Ch] BYREF
+  int v15; // [rsp+A8h] [rbp-78h] BYREF
+  int v16; // [rsp+ACh] [rbp-74h] BYREF
+  int v17; // [rsp+B0h] [rbp-70h] BYREF
+  int v18; // [rsp+B4h] [rbp-6Ch] BYREF
+  void *v19; // [rsp+B8h] [rbp-68h] BYREF
+  char v20; // [rsp+C0h] [rbp-60h]
+  __int64 v21; // [rsp+C8h] [rbp-58h] BYREF
+  __int64 v22; // [rsp+D0h] [rbp-50h] BYREF
+  __int64 v23; // [rsp+D8h] [rbp-48h] BYREF
+  __int64 v24; // [rsp+E0h] [rbp-40h] BYREF
+  __int64 v25; // [rsp+E8h] [rbp-38h] BYREF
+  __int64 v26; // [rsp+F0h] [rbp-30h] BYREF
+  __int64 v27; // [rsp+F8h] [rbp-28h] BYREF
+  __int64 v28; // [rsp+100h] [rbp-20h] BYREF
+  __int64 v29; // [rsp+108h] [rbp-18h] BYREF
+  __int64 v30; // [rsp+110h] [rbp-10h] BYREF
+  void *v31[8]; // [rsp+120h] [rbp+0h] BYREF
+  int v32; // [rsp+160h] [rbp+40h]
+  __int64 v33; // [rsp+168h] [rbp+48h]
+  unsigned __int8 v34; // [rsp+170h] [rbp+50h]
+  unsigned __int8 v35; // [rsp+171h] [rbp+51h]
+  int v36; // [rsp+174h] [rbp+54h]
 
-  PiiSafeShellitemParsingName::PiiSafeShellitemParsingName((PiiSafeShellitemParsingName *)&v20, 0LL, a3, a4);
+  PiiSafeShellitemParsingName::PiiSafeShellitemParsingName((PiiSafeShellitemParsingName *)&v19, 0LL, a3, a4);
   wil::details::static_lazy<FileExplorerTelemetry>::get(
     v5,
     (void (__cdecl *)())_lambda_a0871f4b3064dc2dd0e20915b0e7aa0d_::_lambda_invoker_cdecl_);
-  v21 = 0;
-  v6 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put(&v20);
+  v20 = 0;
+  v6 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put(&v19);
   if ( (int)FileExplorerTelemetryDesktop::GetParsingName(v7, *(const ITEMIDLIST **)a1, (unsigned __int16 **)v6) >= 0 )
   {
     PiiSafeShellitemParsingNameProperties::PiiSafeShellitemParsingNameProperties(
-      (PiiSafeShellitemParsingNameProperties *)v32,
-      (const unsigned __int16 **)&v20,
+      (PiiSafeShellitemParsingNameProperties *)v31,
+      (const unsigned __int16 **)&v19,
       *(const ITEMIDLIST **)a1,
       v8);
     v10 = FileExplorerLogging::Provider(v9);
-    if ( *(_DWORD *)v10 > 5u && tlgKeywordOn((__int64)v10, 0x400000000000LL, v11, v10) )
+    if ( *(_DWORD *)v10 > 5u && tlgKeywordOn((__int64)v10, 0x400000000000LL) )
     {
-      v22 = *(_QWORD *)(a1 + 32);
-      v14 = *(_DWORD *)(a1 + 40);
-      v15 = *(_DWORD *)(a1 + 24);
-      v23 = a1 + 8;
-      v16 = v36;
-      v17 = v35;
-      v18 = v33;
-      v24 = (__int64)v32[5];
-      v25 = (__int64)v32[4];
-      v26 = v34;
-      v27 = (__int64)v32[3];
-      v19 = v37;
-      v28 = (__int64)v32[2];
-      v29 = (__int64)v32[1];
-      v30 = (__int64)v32[0];
-      v31 = 0x1000000LL;
+      v21 = *(_QWORD *)(a1 + 32);
+      v13 = *(_DWORD *)(a1 + 40);
+      v14 = *(_DWORD *)(a1 + 24);
+      v22 = a1 + 8;
+      v15 = v35;
+      v16 = v34;
+      v17 = v32;
+      v23 = (__int64)v31[5];
+      v24 = (__int64)v31[4];
+      v25 = v33;
+      v26 = (__int64)v31[3];
+      v18 = v36;
+      v27 = (__int64)v31[2];
+      v28 = (__int64)v31[1];
+      v29 = (__int64)v31[0];
+      v30 = 0x1000000LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<char>>(
-        v13,
-        (unsigned __int8 *)dword_1806D6604,
         v12,
-        v13,
-        (__int64)&v31,
+        (unsigned __int8 *)dword_1806D6604,
+        v11,
+        v12,
         (__int64)&v30,
         (__int64)&v29,
-        (const WCHAR **)&v28,
-        (__int64)&v19,
+        (__int64)&v28,
         (const WCHAR **)&v27,
-        (__int64)&v26,
-        (const WCHAR **)&v25,
-        (const WCHAR **)&v24,
         (__int64)&v18,
+        (const WCHAR **)&v26,
+        (__int64)&v25,
+        (const WCHAR **)&v24,
+        (const WCHAR **)&v23,
         (__int64)&v17,
         (__int64)&v16,
-        &v23,
         (__int64)&v15,
+        &v22,
         (__int64)&v14,
-        (const char **)&v22);
+        (__int64)&v13,
+        (const char **)&v21);
     }
-    PiiSafeShellitemParsingNameProperties::~PiiSafeShellitemParsingNameProperties(v32);
+    PiiSafeShellitemParsingNameProperties::~PiiSafeShellitemParsingNameProperties(v31);
   }
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>(&v20);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>(&v19);
 }

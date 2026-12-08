@@ -81,15 +81,7 @@ __int64 __fastcall VIDMM_FENCE_STORAGE_PAGE::Init(VIDMM_FENCE_STORAGE_PAGE *this
     {
       _InterlockedAdd((volatile signed __int32 *)&gVidMmLowResourceAccumulated, 1u);
       WdLogSingleEntry1(6LL, 302LL);
-      DxgkLogInternalTriageEvent(
-        v12,
-        262145LL,
-        v13,
-        (__int64)L"Failed to allocate memory for Mdl.\n",
-        302LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v12, 262145LL, v13);
       Section = -1073741801;
       goto LABEL_14;
     }
@@ -117,15 +109,7 @@ LABEL_24:
             if ( *(_QWORD *)v25 )
             {
               WdLogSingleEntry1(1LL, 379LL);
-              DxgkLogInternalTriageEvent(
-                v26,
-                262146LL,
-                v27,
-                (__int64)L"NULL == _ProcessFenceStorage.GetVidMmProcess()",
-                379LL,
-                0LL,
-                0LL,
-                0LL);
+              DxgkLogInternalTriageEvent(v26, 262146LL, v27);
             }
             *(_BYTE *)(*((_QWORD *)this + 21) + 65LL) = 1;
             *((_BYTE *)this + 160) = 1;
@@ -163,15 +147,7 @@ LABEL_24:
           return 0LL;
         }
         WdLogSingleEntry1(1LL, 367LL);
-        DxgkLogInternalTriageEvent(
-          v23,
-          0x40000LL,
-          v24,
-          (__int64)L"Failed to allocate fence storage page for paravirtualization",
-          367LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v23, 0x40000LL, v24);
         goto LABEL_14;
       }
     }
@@ -180,20 +156,12 @@ LABEL_24:
       if ( *((_QWORD *)this + 19) )
       {
         WdLogSingleEntry1(1LL, 392LL);
-        DxgkLogInternalTriageEvent(
-          v14,
-          262146LL,
-          v15,
-          (__int64)L"NULL == _GuestPhysicalAddressContext",
-          392LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v14, 262146LL, v15);
       }
       if ( *((_QWORD *)this + 18) )
       {
         WdLogSingleEntry1(1LL, 393LL);
-        DxgkLogInternalTriageEvent(v16, 262146LL, v17, (__int64)L"NULL == _GuestPhysicalAddress", 393LL, 0LL, 0LL, 0LL);
+        DxgkLogInternalTriageEvent(v16, 262146LL, v17);
       }
       return 0LL;
     }

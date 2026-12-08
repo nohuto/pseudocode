@@ -127,25 +127,23 @@
 
 AtomicExecutionCheck *__fastcall AtomicExecutionCheck::AtomicExecutionCheck(AtomicExecutionCheck *this)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  PERESOURCE *v4; // rax
+  PERESOURCE *v2; // rax
   __int64 CurrentThreadWin32Thread; // rax
   AtomicExecutionCheck *result; // rax
-  int v7; // [rsp+40h] [rbp-18h]
+  int v5; // [rsp+40h] [rbp-18h]
 
   *(_BYTE *)this = 0;
   if ( !*(_QWORD *)(SGDGetUserSessionState() + 8)
-    || (v4 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v3, v2),
-        !ExIsResourceAcquiredSharedLite(*v4)) )
+    || (v2 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(),
+        !ExIsResourceAcquiredSharedLite(*v2)) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 226);
     if ( (gdwExtraInstrumentations & 1) != 0 )
     {
       KeBugCheckEx(0x164u, 0x2AuLL, 0LL, 0LL, 0LL);
     }
-    v7 = 0;
-    DbgkWerCaptureLiveKernelDump((__int64)L"NTUSER", 400LL, 42LL, 0LL, 0LL, 0LL, 0LL, 0LL, v7);
+    v5 = 0;
+    DbgkWerCaptureLiveKernelDump((__int64)L"NTUSER", 400LL, 42LL, 0LL, 0LL, 0LL, 0LL, 0LL, v5);
   }
   CurrentThreadWin32Thread = PsGetCurrentThreadWin32Thread();
   ++*(_DWORD *)(CurrentThreadWin32Thread + 48);

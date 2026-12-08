@@ -89,7 +89,7 @@ __int64 __fastcall ObSetSecurityDescriptorInfo(
   v8 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v12 = KeAbPreAcquire(a1 - 32, 0LL, 0LL);
+  v12 = KeAbPreAcquire(a1 - 32, 0LL);
   v13 = v12;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 - 32), 0LL) )
   {
@@ -137,7 +137,7 @@ LABEL_58:
   --v60->KernelApcDisable;
 LABEL_11:
   v22 = v21 + 1;
-  v23 = KeAbPreAcquire((__int64)v21, 0LL, 0LL);
+  v23 = KeAbPreAcquire((__int64)v21, 0LL);
   if ( _InterlockedCompareExchange64(v21, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v21, 0, v23, (__int64)v21);
@@ -163,7 +163,7 @@ LABEL_18:
       }
       KeAbPostRelease((ULONG_PTR)v21);
       v26 = v60;
-      KeLeaveCriticalRegionThread((__int64)v60);
+      KeLeaveCriticalRegionThread();
       if ( Size + 40 < Size
         || (Pool2 = (char *)ExAllocatePool2(POOL_FLAG_CACHE_ALIGNED|POOL_FLAG_PAGED, Size + 40, 'cSbO'),
             (P = Pool2) == 0LL) )
@@ -188,7 +188,7 @@ LABEL_18:
         ExfReleasePushLockShared(v21);
       }
       KeAbPostRelease((ULONG_PTR)v21);
-      KeLeaveCriticalRegionThread((__int64)v60);
+      KeLeaveCriticalRegionThread();
       v8 = (__int64)v25 + 32;
       goto LABEL_33;
     }
@@ -220,7 +220,7 @@ LABEL_25:
     ExfReleasePushLockShared(v21);
   }
   KeAbPostRelease((ULONG_PTR)v21);
-  KeLeaveCriticalRegionThread((__int64)v60);
+  KeLeaveCriticalRegionThread();
   v8 = v24 + 32;
   if ( P )
   {
@@ -352,7 +352,7 @@ LABEL_62:
     ExfReleasePushLock((_QWORD *)(a1 - 32));
   }
   KeAbPostRelease(a1 - 32);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   if ( v8 )
   {
     ObDereferenceSecurityDescriptor(v8, 0x10u);
@@ -379,7 +379,7 @@ LABEL_62:
     v51 = (unsigned __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v46 + 4));
     --v50->KernelApcDisable;
     v52 = (volatile signed __int64 *)(v51 + 1);
-    v53 = KeAbPreAcquire((__int64)v51, 0LL, 0LL);
+    v53 = KeAbPreAcquire((__int64)v51, 0LL);
     v54 = v53;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v51, 0LL) )
     {
@@ -397,7 +397,7 @@ LABEL_62:
         ExfTryToWakePushLock((volatile signed __int64 *)v51);
       }
       KeAbPostRelease((ULONG_PTR)v51);
-      KeLeaveCriticalRegionThread((__int64)v50);
+      KeLeaveCriticalRegionThread();
     }
     else
     {
@@ -415,7 +415,7 @@ LABEL_62:
         ExfTryToWakePushLock((volatile signed __int64 *)v51);
       }
       KeAbPostRelease((ULONG_PTR)v51);
-      KeLeaveCriticalRegionThread((__int64)v50);
+      KeLeaveCriticalRegionThread();
       ExFreePoolWithTag(v14 - 32, 'cSbO');
     }
   }

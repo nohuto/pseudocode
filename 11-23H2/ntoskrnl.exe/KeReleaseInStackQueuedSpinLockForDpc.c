@@ -14,20 +14,16 @@
 
 void __stdcall KeReleaseInStackQueuedSpinLockForDpc(PKLOCK_QUEUE_HANDLE LockHandle)
 {
-  __int64 v1; // r8
-  __int64 v2; // r9
-  __int64 DpcRequestSummary; // rdx
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v9; // eax
-  bool v10; // zf
+  int v6; // eax
+  bool v7; // zf
 
-  DpcRequestSummary = (unsigned int)KeGetCurrentPrcb()->DpcRequestSummary;
-  if ( (DpcRequestSummary & 0x10000) != 0 )
+  if ( (KeGetCurrentPrcb()->DpcRequestSummary & 0x10000) != 0 )
   {
-    KxReleaseQueuedSpinLock((signed __int64)LockHandle, DpcRequestSummary, v1, v2);
+    KxReleaseQueuedSpinLock((signed __int64)LockHandle);
     OldIrql = LockHandle->OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -39,10 +35,10 @@ void __stdcall KeReleaseInStackQueuedSpinLockForDpc(PKLOCK_QUEUE_HANDLE LockHand
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v9 = ~(unsigned __int16)(-1LL << ((unsigned __int8)OldIrql + 1));
-        v10 = (v9 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v9;
-        if ( v10 )
+        v6 = ~(unsigned __int16)(-1LL << ((unsigned __int8)OldIrql + 1));
+        v7 = (v6 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v6;
+        if ( v7 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
@@ -52,6 +48,6 @@ void __stdcall KeReleaseInStackQueuedSpinLockForDpc(PKLOCK_QUEUE_HANDLE LockHand
   }
   else
   {
-    KxReleaseQueuedSpinLock((signed __int64)LockHandle, DpcRequestSummary, v1, v2);
+    KxReleaseQueuedSpinLock((signed __int64)LockHandle);
   }
 }

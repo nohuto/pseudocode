@@ -46,7 +46,7 @@ __int64 KiRestoreFeatureBits()
   __writemsr(0x174u, 0LL);
   __writemsr(0x176u, 0LL);
   __writemsr(0x175u, 0LL);
-  KiApplyProcessorErrata(CurrentPrcb, 0LL);
+  KiApplyProcessorErrata(CurrentPrcb);
   if ( KiFlushPcid && !VslVsmEnabled )
   {
     v4 = __readcr3();

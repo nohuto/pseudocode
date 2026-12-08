@@ -38,7 +38,7 @@ char __fastcall DXG_HOST_VIRTUALGPU_VMBUS::VmBusReadDriverStoreFile(struct DXGAD
   PULONG_PTR PushLock; // [rsp+70h] [rbp-10h]
   int v22; // [rsp+78h] [rbp-8h]
   int CurrentFile; // [rsp+B0h] [rbp+30h] BYREF
-  PMDL MemoryDescriptorList; // [rsp+B8h] [rbp+38h] BYREF
+  PMDL MemoryDescriptorList; // [rsp+B8h] [rbp+38h]
 
   DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v20, (struct _KTHREAD **)(*((_QWORD *)a1 + 10) + 248LL), 0);
   DXGPUSHLOCK::AcquireShared(PushLock);
@@ -82,7 +82,7 @@ LABEL_16:
     goto LABEL_17;
   }
   v10 = (ULONG *)&v4[4];
-  CurrentFile = MapGpadl(*((_QWORD *)a1 + 12), v4[4].HighPart, v4[4].LowPart, (__int64)&MemoryDescriptorList);
+  CurrentFile = MapGpadl(*((_QWORD *)a1 + 12), v4[4].HighPart, v4[4].LowPart);
   v7 = v4 + 4;
   p_HighPart = (unsigned int *)&v4[4].HighPart;
   v9 = (__int64 *)((char *)a1 + 96);

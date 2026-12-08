@@ -32,15 +32,7 @@ __int64 __fastcall VIDMM_SEGMENT::CheckLowestAddress(
   else
   {
     WdLogSingleEntry1(1LL, 6374LL);
-    DxgkLogInternalTriageEvent(
-      v6,
-      0x40000LL,
-      v7,
-      (__int64)L"Did not find an allocation during VPR lowest address check.",
-      6374LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v6, 0x40000LL, v7);
     return 3221226021LL;
   }
 }

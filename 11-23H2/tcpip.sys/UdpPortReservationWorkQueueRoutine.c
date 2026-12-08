@@ -27,10 +27,8 @@ void __fastcall UdpPortReservationWorkQueueRoutine(_QWORD *P)
   PERESOURCE *v13; // rax
   __int64 v14; // rbp
   PERESOURCE *v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int16 v18; // [rsp+70h] [rbp+8h] BYREF
-  __int64 v19; // [rsp+78h] [rbp+10h] BYREF
+  __int16 v16; // [rsp+70h] [rbp+8h] BYREF
+  __int64 v17; // [rsp+78h] [rbp+10h] BYREF
 
   do
   {
@@ -47,19 +45,19 @@ void __fastcall UdpPortReservationWorkQueueRoutine(_QWORD *P)
         goto LABEL_10;
       }
       v7 = (__int16 *)*((_QWORD *)v3 + 5);
-      v19 = 0LL;
+      v17 = 0LL;
       v8 = v7[1];
-      v18 = *v7;
+      v16 = *v7;
       CompartmentContext = (PERESOURCE *)InetGetCompartmentContext(
                                            (KSPIN_LOCK *)UdpCompartmentSet,
                                            **(_DWORD **)(v6 + 72));
-      v10 = AcquirePortReservationWithFlags(*CompartmentContext, &v18, v8, v6, *(PEPROCESS *)(v6 + 40), &v19, 2);
+      v10 = AcquirePortReservationWithFlags(*CompartmentContext, &v16, v8, v6, *(PEPROCESS *)(v6 + 40), &v17, 2);
       if ( v10 >= 0 )
       {
         v11 = *((_QWORD *)v3 + 7);
         v4 = 16LL;
-        *(_WORD *)v11 = v18;
-        *(_QWORD *)(v11 + 8) = v19;
+        *(_WORD *)v11 = v16;
+        *(_QWORD *)(v11 + 8) = v17;
         *(_WORD *)(v11 + 2) = v8;
       }
     }
@@ -85,7 +83,7 @@ LABEL_10:
       v14 = **((_QWORD **)v3 + 5);
       if ( !v14
         || (v15 = (PERESOURCE *)InetGetCompartmentContext((KSPIN_LOCK *)UdpCompartmentSet, **(_DWORD **)(v6 + 72)),
-            v10 = InetVerifyAccessToPortReservation(*v15, v14, *(_QWORD *)(v6 + 40)),
+            v10 = InetVerifyAccessToPortReservation(*v15, v14),
             v10 >= 0) )
       {
         KeWaitForSingleObject((PVOID)(v6 + 320), Executive, 0, 0, 0LL);
@@ -112,7 +110,7 @@ LABEL_17:
       else
       {
         *(_QWORD *)(v6 + 200) = 0LL;
-        UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v6 + 200), v16, v17);
+        UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v6 + 200));
       }
     }
     ExFreePoolWithTag(v3, 'WEdU');

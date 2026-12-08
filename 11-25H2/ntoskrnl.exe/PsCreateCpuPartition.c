@@ -65,7 +65,7 @@ __int64 __fastcall PsCreateCpuPartition(__int64 a1, int a2, char a3, int a4, PVO
           }
           CurrentThread = KeGetCurrentThread();
           --CurrentThread->KernelApcDisable;
-          v15 = KeAbPreAcquire((__int64)&PspCpuPartitionListLock, 0LL, 0LL);
+          v15 = KeAbPreAcquire((__int64)&PspCpuPartitionListLock, 0LL);
           v16 = _interlockedbittestandset64((volatile signed __int32 *)&PspCpuPartitionListLock, 0LL);
           v17 = v15;
           if ( v16 )

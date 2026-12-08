@@ -31,7 +31,7 @@ int __fastcall VidSchiSerializeSchedulingLog(__int64 a1, __int64 a2, __int64 a3,
   int v25; // [rsp+B0h] [rbp+8h]
 
   v6 = *(_QWORD *)(a1 + 24);
-  v25 = VidSchiSchedulerNodeToDriverEngine(v6, *(unsigned __int16 *)(a1 + 4), a3, a3);
+  v25 = VidSchiSchedulerNodeToDriverEngine(v6, *(unsigned __int16 *)(a1 + 4));
   v24 = VidSchiSchedulerNodeToDriverNode(v9, v8);
   CpuVa = VIDMM_SCH_LOG::GetCpuVa(v10);
   v16 = 0;

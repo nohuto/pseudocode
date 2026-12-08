@@ -719,7 +719,7 @@ LABEL_182:
       v49 = v48 - 72;
     }
     *(_DWORD *)(inited + 8) = v49 & 0xFFFFFFF8;
-    FileName = EtwpAllocateTraceBufferPool((_DWORD *)inited);
+    FileName = EtwpAllocateTraceBufferPool((unsigned int *)inited);
     if ( FileName < 0 )
     {
       goto LABEL_239;

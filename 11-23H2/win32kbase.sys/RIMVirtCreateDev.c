@@ -590,11 +590,11 @@ LABEL_87:
   v46 = Object + 1056;
   if ( !*((_QWORD *)Object + 104) || *v46 || !v21 )
   {
-    rimDoRimDevChange((__int64)Object, (__int64)Dev, 1LL);
+    rimDoRimDevChange((__int64)Object, (__int64)Dev, 1);
   }
   if ( !*((_QWORD *)Object + 104) && !*v46 && v21 )
   {
-    rimDoRimDevChange((__int64)Object, (__int64)Dev, 2LL);
+    rimDoRimDevChange((__int64)Object, (__int64)Dev, 2);
   }
   *a6 = Dev;
   return 0LL;

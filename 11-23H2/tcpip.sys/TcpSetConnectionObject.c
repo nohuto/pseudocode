@@ -36,36 +36,30 @@ __int64 __fastcall TcpSetConnectionObject(int a1, __int64 a2)
   __int64 v6; // rdi
   int ThreadObjectCompartmentId; // eax
   void *v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  void *v11; // r15
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // rsi
+  void *v9; // r15
+  __int64 v10; // rsi
+  _LIST_ENTRY **v11; // rax
+  __int64 v12; // r15
+  __int64 v14; // rcx
   _LIST_ENTRY **v15; // rax
-  __int64 v16; // r15
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v20; // rcx
-  _LIST_ENTRY **v21; // rax
-  KSPIN_LOCK *v22; // r15
-  PRTL_DYNAMIC_HASH_TABLE_ENTRY v23; // rax
-  __int64 v24; // r14
-  __int64 v25; // [rsp+50h] [rbp-20h] BYREF
-  __int64 v26; // [rsp+58h] [rbp-18h] BYREF
-  int v27[2]; // [rsp+60h] [rbp-10h] BYREF
-  void *v28; // [rsp+68h] [rbp-8h]
+  KSPIN_LOCK *v16; // r15
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v17; // rax
+  __int64 v18; // r14
+  __int64 v19; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v20; // [rsp+58h] [rbp-18h] BYREF
+  int v21[2]; // [rsp+60h] [rbp-10h] BYREF
+  void *v22; // [rsp+68h] [rbp-8h]
   KIRQL NewIrql; // [rsp+B8h] [rbp+48h] BYREF
-  __int16 v31; // [rsp+C0h] [rbp+50h] BYREF
-  __int64 v32; // [rsp+C8h] [rbp+58h] BYREF
+  __int16 v25; // [rsp+C0h] [rbp+50h] BYREF
+  __int64 v26; // [rsp+C8h] [rbp+58h] BYREF
 
   v2 = 0;
-  v31 = 0;
+  v25 = 0;
   NewIrql = 0;
-  v32 = 0LL;
-  *(_QWORD *)v27 = 0LL;
   v26 = 0LL;
-  v25 = 0LL;
+  *(_QWORD *)v21 = 0LL;
+  v20 = 0LL;
+  v19 = 0LL;
   if ( *(_DWORD *)(a2 + 48) != 2 )
   {
     return 3221225485LL;
@@ -85,13 +79,13 @@ __int64 __fastcall TcpSetConnectionObject(int a1, __int64 a2)
   {
     ThreadObjectCompartmentId = NdisGetThreadObjectCompartmentId((__int64)KeGetCurrentThread());
     v8 = (void *)InetFindAndReferenceCompartmentAf(v6, ThreadObjectCompartmentId);
-    v28 = v8;
-    v11 = v8;
+    v22 = v8;
+    v9 = v8;
     if ( !v8 )
     {
       v2 = -1073741564;
 LABEL_18:
-      InetDereferenceAf(v6, v9, v10);
+      InetDereferenceAf(v6);
       return v2;
     }
     if ( (int)InetResolveSockAddrToLocalAddressAndAf(
@@ -100,52 +94,52 @@ LABEL_18:
                 (int *)v8,
                 0,
                 (SOCKADDR_IN6 *)v4,
-                &v31,
+                &v25,
                 &NewIrql,
-                (__int64 *)v27,
-                &v32) >= 0 )
+                (__int64 *)v21,
+                &v26) >= 0 )
     {
-      if ( v32 )
+      if ( v26 )
       {
-        v14 = *(_QWORD *)v27;
+        v10 = *(_QWORD *)v21;
         if ( (int)InetResolveSockAddrToRemoteAddressAndAf(
                     (__int64)&TcpInetTransport,
-                    (__int64)v11,
-                    v31,
-                    *(__int64 *)v27,
+                    (__int64)v9,
+                    v25,
+                    *(__int64 *)v21,
                     NewIrql,
                     (SOCKADDR *)(v4 + 28),
-                    &v25,
-                    &v26) >= 0 )
+                    &v19,
+                    &v20) >= 0 )
         {
           NewIrql = KfRaiseIrql(2u);
-          v15 = TcpFindAndReferenceTcbHelper(v25, v32, *(_WORD *)(v4 + 2), (_LIST_ENTRY **)v26, *(_WORD *)(v4 + 30));
-          v16 = (__int64)v15;
-          if ( v15 )
+          v11 = TcpFindAndReferenceTcbHelper(v19, v26, *(_WORD *)(v4 + 2), (_LIST_ENTRY **)v20, *(_WORD *)(v4 + 30));
+          v12 = (__int64)v11;
+          if ( v11 )
           {
-            KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)v15);
-            if ( (*(_DWORD *)(v16 + 116) & 4) != 0 )
+            KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)v11);
+            if ( (*(_DWORD *)(v12 + 116) & 4) != 0 )
             {
-              v2 = TcpSetTcbConnectionObject((PKSPIN_LOCK)v16, a1, (int **)(a2 + 32));
+              v2 = TcpSetTcbConnectionObject((PKSPIN_LOCK)v12, a1, (int **)(a2 + 32));
             }
             else
             {
               v2 = -1073741275;
             }
-            KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v16);
-            TcpDereferenceTcb(v16);
+            KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v12);
+            TcpDereferenceTcb(v12);
           }
           else
           {
-            v21 = TcpFindAndReferenceSynTcb(v25, v32, *(_WORD *)(v4 + 2), (_LIST_ENTRY **)v26, *(_WORD *)(v4 + 30));
-            v22 = (KSPIN_LOCK *)v21;
-            if ( v21 )
+            v15 = TcpFindAndReferenceSynTcb(v19, v26, *(_WORD *)(v4 + 2), (_LIST_ENTRY **)v20, *(_WORD *)(v4 + 30));
+            v16 = (KSPIN_LOCK *)v15;
+            if ( v15 )
             {
-              if ( (*((_BYTE *)v21 + 138) & 1) != 0 )
+              if ( (*((_BYTE *)v15 + 138) & 1) != 0 )
               {
                 if ( a1 == 16 )
                 {
-                  TcpCloseSynTcb((__int64)v21, 1, 2u);
+                  TcpCloseSynTcb((__int64)v15, 1, 2u);
                 }
                 else
                 {
@@ -156,17 +150,17 @@ LABEL_18:
               {
                 v2 = -1073741275;
               }
-              KeReleaseSpinLockFromDpcLevel(v22);
-              TcpDereferenceSynTcb((volatile signed __int32 *)v22);
+              KeReleaseSpinLockFromDpcLevel(v16);
+              TcpDereferenceSynTcb((volatile signed __int32 *)v16);
             }
             else
             {
-              v23 = TcpFindAndReferenceTimeWaitTcb(v25, v32, *(_WORD *)(v4 + 2), (_QWORD *)v26, *(_WORD *)(v4 + 30));
-              v24 = (__int64)v23;
-              if ( v23 )
+              v17 = TcpFindAndReferenceTimeWaitTcb(v19, v26, *(_WORD *)(v4 + 2), (_QWORD *)v20, *(_WORD *)(v4 + 30));
+              v18 = (__int64)v17;
+              if ( v17 )
               {
-                KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)&v23[2].Linkage.Blink);
-                TcpDereferenceTimeWaitTcb(v24);
+                KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)&v17[2].Linkage.Blink);
+                TcpDereferenceTimeWaitTcb(v18);
                 v2 = -1073741637;
               }
               else
@@ -176,35 +170,35 @@ LABEL_18:
             }
           }
           KeLowerIrql(NewIrql);
-          InetDereferenceLocalAddressAf(v14, v32);
-          if ( v25 != v14 )
+          InetDereferenceLocalAddressAf(v10, v26);
+          if ( v19 != v10 )
           {
-            InetDereferenceAf(v25, v17, v18);
+            InetDereferenceAf(v19);
           }
-          if ( v14 != v6 )
+          if ( v10 != v6 )
           {
-            InetDereferenceAf(v14, v17, v18);
+            InetDereferenceAf(v10);
           }
-          InetDereferenceCompartmentAf(v6, v28);
+          InetDereferenceCompartmentAf(v6, v22);
           goto LABEL_18;
         }
-        InetDereferenceLocalAddressAf(v14, v32);
-        if ( v14 == v6 )
+        InetDereferenceLocalAddressAf(v10, v26);
+        if ( v10 == v6 )
         {
           goto LABEL_25;
         }
-        v20 = v14;
+        v14 = v10;
         goto LABEL_26;
       }
-      v20 = *(_QWORD *)v27;
-      if ( *(_QWORD *)v27 != v6 )
+      v14 = *(_QWORD *)v21;
+      if ( *(_QWORD *)v21 != v6 )
       {
 LABEL_26:
-        InetDereferenceAf(v20, v12, v13);
+        InetDereferenceAf(v14);
       }
     }
 LABEL_25:
-    InetDereferenceCompartmentAf(v6, v11);
+    InetDereferenceCompartmentAf(v6, v9);
     v2 = -1073741305;
     goto LABEL_18;
   }

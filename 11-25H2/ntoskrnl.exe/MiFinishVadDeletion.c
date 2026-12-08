@@ -118,7 +118,7 @@ void __fastcall MiFinishVadDeletion(ULONG_PTR BugCheckParameter2, __int64 a2, un
       v19 = v22;
     }
     while ( v22 );
-    KeLeaveCriticalRegionThread((__int64)CurrentThread);
+    KeLeaveCriticalRegionThread();
   }
   if ( v9 )
   {

@@ -28,6 +28,6 @@ char __fastcall VolatileControlData_V0::IsValidFlags(VolatileControlData_V0 *thi
   }
   _InterlockedAnd(&v4, 0xFFFFFFFE);
   v2 = 0;
-  AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags", 1742LL, 2147500037LL);
+  AudCPTraceLoggingErrorHelper("VolatileControlData_V0::IsValidFlags");
   return v2;
 }

@@ -32,7 +32,7 @@ __int64 VfDriverEnableVerifierForAll()
   ExAcquireResourceSharedLite(&PsLoadedModuleResource, 1u);
   for ( i = *(PVOID **)PsLoadedModuleList; i != &PsLoadedModuleList; i = (PVOID *)*i )
   {
-    if ( !(unsigned int)VfUtilIsProtectedDriver((__int64)i) )
+    if ( !(unsigned int)VfUtilIsProtectedDriver() )
     {
       v2 = i[6];
       if ( MmIsSessionAddress((__int64)v2) || RtlImageNtHeaderEx(1u, v2, 0LL, &OutHeaders) >= 0 )

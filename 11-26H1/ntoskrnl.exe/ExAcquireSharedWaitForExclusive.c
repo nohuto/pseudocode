@@ -22,7 +22,7 @@
 
 BOOLEAN __stdcall ExAcquireSharedWaitForExclusive(PERESOURCE Resource, BOOLEAN Wait)
 {
-  struct _KTHREAD *CurrentThread; // r14
+  LegacyAutoBoost *CurrentThread; // r14
   int v5; // r15d
   unsigned int v6; // eax
   unsigned __int64 v7; // rax
@@ -50,14 +50,14 @@ BOOLEAN __stdcall ExAcquireSharedWaitForExclusive(PERESOURCE Resource, BOOLEAN W
   {
     KeBugCheckEx(0x1C6u, 0xEuLL, (ULONG_PTR)Resource, 0LL, 0LL);
   }
-  CurrentThread = KeGetCurrentThread();
+  CurrentThread = (LegacyAutoBoost *)KeGetCurrentThread();
   v5 = DWORD1(PerfGlobalGroupMask[0]) & 0x20000;
   __incgsdword(0x917Cu);
   KeAcquireInStackQueuedSpinLock(&Resource->SpinLock, &LockHandle);
   while ( Resource->ActiveEntries )
   {
     if ( (Resource->ReservedLowFlags & 0x80u) != 0
-      && (struct _KTHREAD *)Resource->OwnerEntry.OwnerThread == CurrentThread )
+      && (LegacyAutoBoost *)Resource->OwnerEntry.OwnerThread == CurrentThread )
     {
       v11 = Resource->OwnerEntry.TableSize & 7 | ((Resource->OwnerEntry.TableSize & 0xFFFFFFF8) + 8);
       Resource->OwnerEntry.TableSize = v11;
@@ -115,7 +115,7 @@ LABEL_26:
           KeReleaseInStackQueuedSpinLock(&LockHandle);
         }
         ThreadResourceHint = ExpGetThreadResourceHint((__int64)CurrentThread);
-        ExpBoostIoAfterAcquire((__int64)Resource, (__int64)CurrentThread, ThreadResourceHint);
+        ExpBoostIoAfterAcquire((__int64)Resource, CurrentThread, ThreadResourceHint);
         __incgsdword(0x9184u);
         __incgsdword(0x9124u);
         if ( !v5 )

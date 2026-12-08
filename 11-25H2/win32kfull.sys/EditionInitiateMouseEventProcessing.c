@@ -28,7 +28,7 @@ __int64 __fastcall EditionInitiateMouseEventProcessing(__int64 a1, __int64 a2)
   }
   if ( v3 )
   {
-    return xxxUserBeep(0x1B8u, 125, v2 == 0);
+    return xxxUserBeep(440LL, 125LL, v2 == 0);
   }
   return result;
 }

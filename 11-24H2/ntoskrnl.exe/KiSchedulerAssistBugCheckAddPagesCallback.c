@@ -38,7 +38,7 @@ void __fastcall KiSchedulerAssistBugCheckAddPagesCallback(
     {
       v7 = PsActiveProcessHead;
     }
-    while ( (__int64 *)v7 != &PsActiveProcessHead && MmIsAddressValidEx(v7 - 472, 0LL) )
+    while ( (__int64 *)v7 != &PsActiveProcessHead && MmIsAddressValidEx(v7 - 472) )
     {
       if ( (*(_DWORD *)(v7 + 1060) & 0x800000) != 0 )
       {
@@ -54,13 +54,13 @@ void __fastcall KiSchedulerAssistBugCheckAddPagesCallback(
         while ( v8 != (_QWORD *)(v7 + 408) )
         {
           v9 = v8 - 175;
-          if ( !MmIsAddressValidEx((__int64)(v8 - 175), 0LL) )
+          if ( !MmIsAddressValidEx((__int64)(v8 - 175)) )
           {
             return;
           }
           v10 = v9[121];
           v8 = (_QWORD *)*v8;
-          if ( v10 && MmIsAddressValidEx(v10, 0LL) )
+          if ( v10 && MmIsAddressValidEx(v10) )
           {
             v11 = (__int64 *)*ReasonSpecificData;
             ReasonSpecificData[2] = v9[121];

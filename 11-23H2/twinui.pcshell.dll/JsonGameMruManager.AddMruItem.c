@@ -28,20 +28,18 @@ void __fastcall JsonGameMruManager::AddMruItem(__int64 a1, __int64 **a2)
   __int64 *v12; // r15
   std::_Ref_count_base *v13; // rcx
   char v14; // dl
-  __int64 v15; // r8
-  __int64 v16; // r9
-  char v17; // dl
-  const char *v18; // r9
-  std::_Ref_count_base *v19; // rcx
+  char v15; // dl
+  const char *v16; // r9
+  std::_Ref_count_base *v17; // rcx
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
-  __int64 *v21; // [rsp+60h] [rbp+8h]
+  __int64 *v19; // [rsp+60h] [rbp+8h]
 
   v2 = a2;
   AcquireSRWLockExclusive((PSRWLOCK)(a1 + 48));
   v4 = *(__int64 **)(a1 + 56);
   v5 = v4 + 2;
 LABEL_2:
-  v21 = v5;
+  v19 = v5;
   while ( 1 )
   {
     v6 = *(__int64 **)(a1 + 64);
@@ -94,11 +92,11 @@ LABEL_16:
     {
       do
       {
-        std::shared_ptr<KBViewInfo>::operator=((__int64 *)((char *)v12 + (char *)v4 - (char *)v21), v12);
+        std::shared_ptr<KBViewInfo>::operator=((__int64 *)((char *)v12 + (char *)v4 - (char *)v19), v12);
         v12 += 2;
       }
       while ( v12 != v6 );
-      v5 = v21;
+      v5 = v19;
     }
     v13 = *(std::_Ref_count_base **)(*(_QWORD *)(a1 + 64) - 8LL);
     if ( v13 )
@@ -123,9 +121,9 @@ LABEL_16:
         v2);
       *(_QWORD *)(a1 + 64) += 16LL;
     }
-    JsonGameMruManager::SortNewestToOldest(a1, v14, v15, v16);
+    JsonGameMruManager::SortNewestToOldest(a1, v14);
     JsonGameMruManager::TrimItemsToMaxSize((unsigned __int8 *)a1);
-    JsonGameMruManager::SerializeToJsonFile(a1, v17);
+    JsonGameMruManager::SerializeToJsonFile(a1, v15);
     if ( a1 != -48 )
     {
       ReleaseSRWLockExclusive((PSRWLOCK)(a1 + 48));
@@ -137,12 +135,12 @@ LABEL_16:
       retaddr,
       (void *)0x92,
       (unsigned int)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
-      v18);
+      v16);
     v2 = a2;
   }
-  v19 = (std::_Ref_count_base *)v2[1];
-  if ( v19 )
+  v17 = (std::_Ref_count_base *)v2[1];
+  if ( v17 )
   {
-    std::_Ref_count_base::_Decref(v19);
+    std::_Ref_count_base::_Decref(v17);
   }
 }

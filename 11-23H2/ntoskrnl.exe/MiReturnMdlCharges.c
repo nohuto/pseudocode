@@ -6,16 +6,16 @@
  *     MiReturnCommit
  */
 
-void __fastcall MiReturnMdlCharges(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
+void __fastcall MiReturnMdlCharges(__int64 a1, unsigned __int64 a2)
 {
-  unsigned __int64 v6; // r8
+  unsigned __int64 v4; // r8
   struct _KPRCB *CurrentPrcb; // r9
   __int64 CachedResidentAvailable; // rdx
-  bool v9; // zf
-  signed __int32 v10; // eax
+  bool v7; // zf
+  signed __int32 v8; // eax
 
-  MiReturnCommit(a1, a2, a3, a4);
-  v6 = a2;
+  MiReturnCommit(a1, a2);
+  v4 = a2;
   if ( (_UNKNOWN *)a1 == &MiSystemPartition )
   {
     CurrentPrcb = KeGetCurrentPrcb();
@@ -26,18 +26,18 @@ void __fastcall MiReturnMdlCharges(__int64 a1, unsigned __int64 a2, __int64 a3, 
       {
         do
         {
-          v10 = _InterlockedCompareExchange(
-                  (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
-                  CachedResidentAvailable + a2,
-                  CachedResidentAvailable);
-          v9 = (_DWORD)CachedResidentAvailable == v10;
-          LODWORD(CachedResidentAvailable) = v10;
-          if ( v9 )
+          v8 = _InterlockedCompareExchange(
+                 (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
+                 CachedResidentAvailable + a2,
+                 CachedResidentAvailable);
+          v7 = (_DWORD)CachedResidentAvailable == v8;
+          LODWORD(CachedResidentAvailable) = v8;
+          if ( v7 )
           {
             goto LABEL_14;
           }
         }
-        while ( v10 != -1 && a2 + v10 <= 0x100 );
+        while ( v8 != -1 && a2 + v8 <= 0x100 );
       }
       if ( (int)CachedResidentAvailable > 192
         && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
@@ -45,13 +45,13 @@ void __fastcall MiReturnMdlCharges(__int64 a1, unsigned __int64 a2, __int64 a3, 
                                                 192,
                                                 CachedResidentAvailable) )
       {
-        v6 = a2 + (int)CachedResidentAvailable - 192;
+        v4 = a2 + (int)CachedResidentAvailable - 192;
       }
     }
   }
-  if ( v6 )
+  if ( v4 )
   {
-    _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17280), v6);
+    _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 17280), v4);
   }
   if ( (_UNKNOWN *)a1 == &MiSystemPartition )
   {

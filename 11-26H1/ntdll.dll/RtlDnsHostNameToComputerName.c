@@ -21,11 +21,11 @@ NTSTATUS RtlDnsHostNameToComputerName(
   UNICODE_STRING v5; // xmm0
   unsigned int v6; // edx
   wchar_t *Buffer; // r15
-  __int64 Length; // rcx
+  unsigned __int16 Length; // cx
   unsigned int v9; // r14d
   unsigned int v10; // edx
-  __int64 v11; // r8
-  __int64 v12; // r9
+  unsigned int v11; // r8d
+  unsigned int v12; // r9d
   unsigned int v13; // edi
   unsigned int v14; // r12d
   unsigned int v15; // r13d
@@ -33,7 +33,7 @@ NTSTATUS RtlDnsHostNameToComputerName(
   _BYTE *WideCharTable; // rsi
   unsigned __int16 *MultiByteTable; // rdi
   __int64 v19; // rbx
-  __int64 v20; // r11
+  unsigned __int16 v20; // ax
   NTSTATUS result; // eax
   int v22; // eax
   NTSTATUS v23; // ecx
@@ -44,52 +44,52 @@ NTSTATUS RtlDnsHostNameToComputerName(
   unsigned __int16 v28; // ax
   __int64 v29; // rdx
   __int64 v30; // rax
-  unsigned __int16 v31; // ax
-  __int16 v32; // dx
-  unsigned int v33; // eax
-  signed __int32 v34[8]; // [rsp+0h] [rbp-80h] BYREF
-  BOOLEAN v35; // [rsp+30h] [rbp-50h]
-  __int64 v36; // [rsp+38h] [rbp-48h] BYREF
+  int v31; // edx
+  unsigned __int16 v32; // ax
+  __int16 v33; // dx
+  unsigned int v34; // eax
+  signed __int32 v35[8]; // [rsp+0h] [rbp-80h] BYREF
+  BOOLEAN v36; // [rsp+30h] [rbp-50h]
+  __int64 v37; // [rsp+38h] [rbp-48h] BYREF
   PUNICODE_STRING DestinationString; // [rsp+40h] [rbp-40h]
   _STRING SourceString; // [rsp+48h] [rbp-38h] BYREF
-  UNICODE_STRING v39; // [rsp+58h] [rbp-28h] BYREF
+  UNICODE_STRING v40; // [rsp+58h] [rbp-28h] BYREF
   CHAR UTF8StringDestination[16]; // [rsp+68h] [rbp-18h] BYREF
 
   DestinationString = ComputerNameString;
   v3 = AllocateComputerNameString;
   v4 = ComputerNameString;
-  v35 = AllocateComputerNameString;
+  v36 = AllocateComputerNameString;
   SourceString = 0LL;
-  LODWORD(v36) = 0;
+  LODWORD(v37) = 0;
   v5 = *DnsHostNameString;
   v6 = 0;
-  v39 = v5;
+  v40 = v5;
   Buffer = v5.Buffer;
   Length = v5.Length;
   while ( v6 < v5.Length >> 1 )
   {
     if ( v5.Buffer[v6] == 46 )
     {
-      Length = (unsigned __int16)v6;
-      LOWORD(Length) = 2 * v6;
-      v39.Length = 2 * v6;
+      Length = 2 * v6;
+      v40.Length = 2 * v6;
       break;
     }
     ++v6;
   }
-  if ( (unsigned __int16)Length < 2u )
+  if ( Length < 2u )
   {
     return STATUS_INVALID_COMPUTER_NAME;
   }
-  v9 = (unsigned __int16)Length >> 1;
-  if ( (unsigned __int8)RtlpIsUtf8Process(Length, (unsigned __int16)Length, 0LL, 2LL) )
+  v9 = Length >> 1;
+  if ( RtlpIsUtf8Process() )
   {
-    result = UpcaseUnicodeToUTF8NHelper(UTF8StringDestination, 0xFu, &v36, (__int64)v5.Buffer, v9);
-    v16 = v36;
+    result = UpcaseUnicodeToUTF8NHelper(UTF8StringDestination, 0xFu, &v37, (__int64)v5.Buffer, v9);
+    v16 = v37;
   }
   else
   {
-    _InterlockedOr(v34, v11);
+    _InterlockedOr(v35, v11);
     v13 = v12 + 13;
     if ( CodePageTable.DBCSCodePage == (_WORD)v11 )
     {
@@ -100,7 +100,7 @@ NTSTATUS RtlDnsHostNameToComputerName(
         v14 = v9;
       }
       v16 = v14;
-      v36 = v14;
+      v37 = v14;
       if ( v14 )
       {
         WideCharTable = CodePageTable.WideCharTable;
@@ -108,15 +108,13 @@ NTSTATUS RtlDnsHostNameToComputerName(
         do
         {
           v19 = v15;
-          v20 = (unsigned __int16)NLS_UPCASE(
-                                    qword_1801C3038,
-                                    MultiByteTable[(unsigned __int8)WideCharTable[v5.Buffer[v15++]]]);
+          v20 = NLS_UPCASE(qword_1801C3038, MultiByteTable[(unsigned __int8)WideCharTable[v5.Buffer[v15++]]]);
           UTF8StringDestination[v19] = WideCharTable[v20];
         }
         while ( v15 < v14 );
-        v16 = v36;
+        v16 = v37;
         v13 = 15;
-        v3 = v35;
+        v3 = v36;
       }
     }
     else
@@ -124,7 +122,7 @@ NTSTATUS RtlDnsHostNameToComputerName(
       v24 = GlobalRtlNlsState.MultiByteTable;
       v25 = UTF8StringDestination;
       v26 = GlobalRtlNlsState.WideCharTable;
-      if ( v10 >= (unsigned int)v12 )
+      if ( v10 >= v12 )
       {
         DBCSOffsets = GlobalRtlNlsState.DBCSOffsets;
         do
@@ -138,32 +136,32 @@ NTSTATUS RtlDnsHostNameToComputerName(
           v30 = HIBYTE(v28);
           if ( *(_WORD *)(qword_1801C3020 + 2 * v30) == (_WORD)v11 )
           {
-            v31 = NLS_UPCASE(qword_1801C3038, v24[v29]);
+            v31 = v24[v29];
           }
           else
           {
-            v31 = NLS_UPCASE(qword_1801C3038, DBCSOffsets[v29 + *(unsigned __int16 *)(qword_1801C3020 + 2 * v30)]);
+            v31 = DBCSOffsets[v29 + *(unsigned __int16 *)(qword_1801C3020 + 2 * v30)];
           }
-          v11 = 0LL;
-          v32 = v26[v31];
-          v12 = 2LL;
-          if ( HIBYTE(v32) )
+          v32 = NLS_UPCASE(qword_1801C3038, v31);
+          LOWORD(v11) = 0;
+          v33 = v26[v32];
+          if ( HIBYTE(v33) )
           {
-            v33 = v13--;
-            if ( v33 < 2 )
+            v34 = v13--;
+            if ( v34 < 2 )
             {
               break;
             }
-            *v25++ = HIBYTE(v32);
+            *v25++ = HIBYTE(v33);
           }
-          *v25 = v32;
+          *v25 = v33;
           --v13;
           ++Buffer;
           ++v25;
           --v9;
         }
         while ( v9 );
-        v3 = v35;
+        v3 = v36;
       }
       v16 = (_WORD)v25 - (unsigned __int16)UTF8StringDestination;
     }
@@ -175,7 +173,7 @@ NTSTATUS RtlDnsHostNameToComputerName(
     SourceString.Length = v16;
     SourceString.Buffer = UTF8StringDestination;
     SourceString.MaximumLength = 16;
-    if ( RtlpDidUnicodeToOemWork((__int64)&SourceString, (__int64)&v39, v11, v12) )
+    if ( RtlpDidUnicodeToOemWork((__int64)&SourceString, (__int64)&v40) )
     {
       v22 = RtlOemStringToUnicodeString(v4, &SourceString, v3);
       v23 = 0;

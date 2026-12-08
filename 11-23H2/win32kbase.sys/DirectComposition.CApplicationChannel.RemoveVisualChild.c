@@ -19,13 +19,12 @@ __int64 __fastcall DirectComposition::CApplicationChannel::RemoveVisualChild(
   struct DirectComposition::CResourceMarshaler *v8; // rax
   __int64 v9; // rax
   int v10; // eax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  int v13; // eax
+  unsigned int v11; // r9d
+  int v12; // eax
   unsigned __int8 IsDerivedResourceType; // al
-  char v16; // [rsp+58h] [rbp+20h] BYREF
+  char v15; // [rsp+58h] [rbp+20h] BYREF
 
-  v16 = 0;
+  v15 = 0;
   v5 = 0LL;
   v6 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(this, a2);
   if ( v6 )
@@ -43,30 +42,28 @@ __int64 __fastcall DirectComposition::CApplicationChannel::RemoveVisualChild(
                 v7,
                 this,
                 v5,
-                &v16);
+                &v15);
       }
       else
       {
         v10 = (*(__int64 (__fastcall **)(__int64, DirectComposition::CApplicationChannel *, char *))(v9 + 312))(
                 v7,
                 this,
-                &v16);
+                &v15);
       }
-      v12 = (unsigned int)v10;
+      v11 = v10;
       if ( v10 >= 0 )
       {
-        if ( v16 )
+        if ( v15 )
         {
-          v13 = *(_DWORD *)(v7 + 16);
-          if ( (v13 & 2) == 0 )
+          v12 = *(_DWORD *)(v7 + 16);
+          if ( (v12 & 2) == 0 )
           {
-            if ( (v13 & 1) != 0 )
+            if ( (v12 & 1) != 0 )
             {
               IsDerivedResourceType = DirectComposition::CResourceMarshaler::IsDerivedResourceType(
                                         *(_DWORD *)(v7 + 36),
-                                        170,
-                                        v11,
-                                        v12);
+                                        170);
               *(_QWORD *)(v7 + 8) = *((_QWORD *)this + IsDerivedResourceType + 52);
               *((_QWORD *)this + IsDerivedResourceType + 52) = v7;
             }
@@ -78,12 +75,12 @@ __int64 __fastcall DirectComposition::CApplicationChannel::RemoveVisualChild(
     }
     else
     {
-      LODWORD(v12) = -1073741811;
+      return (unsigned int)-1073741811;
     }
   }
   else
   {
-    LODWORD(v12) = -1073741790;
+    return (unsigned int)-1073741790;
   }
-  return (unsigned int)v12;
+  return v11;
 }

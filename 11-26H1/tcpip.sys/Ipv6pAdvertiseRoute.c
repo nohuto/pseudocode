@@ -20,11 +20,11 @@ char __fastcall Ipv6pAdvertiseRoute(
 {
   __int64 v11; // r15
   unsigned __int8 v12; // r10
-  __int64 v13; // r8
-  _BYTE *v14; // rdx
+  _BYTE *v13; // rdx
+  char v14; // r11
   char v15; // r11
-  char v16; // r11
-  char v17; // r9
+  char v16; // r9
+  char v17; // r8
   unsigned __int32 v18; // eax
   unsigned __int32 v19; // eax
   __int64 v20; // rax
@@ -44,7 +44,6 @@ char __fastcall Ipv6pAdvertiseRoute(
   v11 = Ipv6AddressScope(Address);
   IppRefreshRouteLifetimes(a5);
   v12 = a7;
-  v13 = 128LL;
   if ( a7 > 0x80u )
   {
     v12 = 0x80;
@@ -103,51 +102,51 @@ char __fastcall Ipv6pAdvertiseRoute(
   }
   else if ( *a2 >= 0x20u )
   {
-    v14 = *a1;
+    v13 = *a1;
     *a2 -= 32;
-    v14[3] = 0;
-    *(_WORD *)v14 = 1027;
-    v14[2] = v12;
-    v15 = *(_BYTE *)(a5 + 28) & 0xF0;
-    *a1 = v14 + 32;
-    v16 = 8 * v15;
-    v14[3] = v16;
+    v13[3] = 0;
+    *(_WORD *)v13 = 1027;
+    v13[2] = v12;
+    v14 = *(_BYTE *)(a5 + 28) & 0xF0;
+    *a1 = v13 + 32;
+    v15 = 8 * v14;
+    v13[3] = v15;
     if ( (*(_BYTE *)(a5 + 28) & 8) != 0 && v12 + *(unsigned __int8 *)(*(_QWORD *)(a3 + 48) + 3LL) == 128 )
     {
-      v17 = 64;
-      LOBYTE(v13) = 80;
+      v16 = 64;
+      v17 = 80;
     }
     else
     {
-      v17 = 0;
-      v13 = 16LL;
+      v16 = 0;
+      v17 = 16;
     }
-    v14[3] = v16 | v17;
+    v13[3] = v15 | v16;
     if ( (*(_BYTE *)(a5 + 29) & 1) != 0 )
     {
       v18 = 9250560;
     }
     else
     {
-      v18 = _byteswap_ulong(IppTicksToSeconds(*(_DWORD *)(a5 + 112), v14, v13));
+      v18 = _byteswap_ulong(IppTicksToSeconds(*(_DWORD *)(a5 + 112)));
     }
-    *((_DWORD *)v14 + 1) = v18;
+    *((_DWORD *)v13 + 1) = v18;
     if ( (*(_BYTE *)(a5 + 29) & 2) != 0 )
     {
       v19 = -2143680256;
     }
     else
     {
-      v19 = _byteswap_ulong(IppTicksToSeconds(*(_DWORD *)(a5 + 116), v14, v13));
+      v19 = _byteswap_ulong(IppTicksToSeconds(*(_DWORD *)(a5 + 116)));
     }
-    *((_DWORD *)v14 + 2) = v19;
-    *((_DWORD *)v14 + 3) = 0;
+    *((_DWORD *)v13 + 2) = v19;
+    *((_DWORD *)v13 + 3) = 0;
     if ( *(_BYTE *)(a5 + 72) )
     {
-      v14[3] = v16 | v13;
-      v14[15] = *(_BYTE *)(a5 + 72);
+      v13[3] = v15 | v17;
+      v13[15] = *(_BYTE *)(a5 + 72);
     }
-    *((_OWORD *)v14 + 1) = *(_OWORD *)Address;
+    *((_OWORD *)v13 + 1) = *(_OWORD *)Address;
   }
   return 0;
 }

@@ -92,7 +92,7 @@ BOOLEAN __fastcall PciEtwLogDeviceDpcEvent(__int64 a1, __int64 a2, __int64 a3)
         v7 = a1;
         if ( v11 )
         {
-          ExpressDetermineSlotNumber(v11, (_DWORD *)v24 + 1, a1, 1114202960LL);
+          ExpressDetermineSlotNumber(v11, (_DWORD *)v24 + 1);
         }
         break;
       case 0x42696350:

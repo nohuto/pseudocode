@@ -33,11 +33,11 @@ __int64 __fastcall zzzSetDesktop(struct tagTHREADINFO *a1, __int64 a2, void *a3)
   struct tagTHREADINFO **v18; // rdx
   struct tagTHREADINFO **v19; // rcx
   _QWORD *v20; // rdx
-  _QWORD *v21; // rdx
-  _QWORD *v22; // rax
-  __int64 v23; // rcx
+  _QWORD *v21; // rax
+  __int64 v22; // rcx
   char *Heap; // rax
-  char *v25; // r13
+  char *v24; // r13
+  _QWORD *v25; // rdx
   __int64 v26; // r10
   _QWORD *v27; // r9
   __int64 *v28; // r8
@@ -152,23 +152,23 @@ LABEL_34:
   if ( a2 )
   {
     *((_QWORD *)a1 + 59) = *(_QWORD *)(a2 + 8);
-    v21 = (_QWORD *)((char *)a1 + 752);
-    v22 = (_QWORD *)(a2 + 176);
-    v23 = *(_QWORD *)(a2 + 176);
-    if ( *(_QWORD *)(v23 + 8) != a2 + 176 )
+    v20 = (_QWORD *)((char *)a1 + 752);
+    v21 = (_QWORD *)(a2 + 176);
+    v22 = *(_QWORD *)(a2 + 176);
+    if ( *(_QWORD *)(v22 + 8) != a2 + 176 )
     {
       goto LABEL_34;
     }
-    *v21 = v23;
-    *((_QWORD *)a1 + 95) = v22;
-    *(_QWORD *)(v23 + 8) = v21;
-    *v22 = v21;
+    *v20 = v22;
+    *((_QWORD *)a1 + 95) = v21;
+    *(_QWORD *)(v22 + 8) = v20;
+    *v21 = v20;
     Heap = (char *)RtlAllocateHeap(*(PVOID *)(a2 + 136), 0, 0x30uLL);
     *((_QWORD *)a1 + 57) = Heap;
-    v25 = (char *)a1 + 1064;
+    v24 = (char *)a1 + 1064;
     if ( !Heap )
     {
-      *((_QWORD *)a1 + 57) = v25;
+      *((_QWORD *)a1 + 57) = v24;
       Heap = (char *)a1 + 1064;
     }
   }
@@ -177,7 +177,7 @@ LABEL_34:
     *((_QWORD *)a1 + 59) = gpkdiStatic;
     Heap = (char *)a1 + 1064;
     *((_QWORD *)a1 + 57) = (char *)a1 + 1064;
-    v25 = (char *)a1 + 1064;
+    v24 = (char *)a1 + 1064;
   }
   if ( v17 )
   {
@@ -187,7 +187,7 @@ LABEL_34:
       *((_OWORD *)Heap + 1) = *((_OWORD *)v17 + 1);
       *((_OWORD *)Heap + 2) = *((_OWORD *)v17 + 2);
     }
-    if ( v17 != v25 )
+    if ( v17 != v24 )
     {
       RtlFreeHeap(v14[17], 0, v17);
     }
@@ -202,28 +202,28 @@ LABEL_34:
   {
     goto LABEL_50;
   }
-  v20 = *(_QWORD **)(*((_QWORD *)a1 + 54) + 704LL);
-  if ( !v20 )
+  v25 = *(_QWORD **)(*((_QWORD *)a1 + 54) + 704LL);
+  if ( !v25 )
   {
     goto LABEL_50;
   }
   do
   {
-    if ( v20[1] == a2 )
+    if ( v25[1] == a2 )
     {
       break;
     }
-    v20 = (_QWORD *)*v20;
+    v25 = (_QWORD *)*v25;
   }
-  while ( v20 );
-  if ( v20 )
+  while ( v25 );
+  if ( v25 )
   {
-    v26 = *(_QWORD *)(a2 + 16) - v20[2];
+    v26 = *(_QWORD *)(a2 + 16) - v25[2];
     v27 = (_QWORD *)((char *)a1 + 480);
     *((_QWORD *)a1 + 60) = v26;
     v28 = (__int64 *)((char *)a1 + 488);
     *(_QWORD *)(*((_QWORD *)a1 + 61) + 32LL) = **((_QWORD **)a1 + 59) - v26;
-    *(_QWORD *)(*((_QWORD *)a1 + 61) + 40LL) = v20[2];
+    *(_QWORD *)(*((_QWORD *)a1 + 61) + 40LL) = v25[2];
   }
   else
   {
@@ -243,20 +243,19 @@ LABEL_50:
   }
   v31 = (char *)*((_QWORD *)a1 + 57);
   v32 = *v28;
-  if ( v31 == v25 )
+  if ( v31 == v24 )
   {
     *(_QWORD *)(v32 + 96) = 0LL;
   }
   else
   {
-    v31 -= *v27;
-    *(_QWORD *)(v32 + 96) = v31;
+    *(_QWORD *)(v32 + 96) = &v31[-*v27];
   }
   if ( *((_QWORD *)a1 + 55) && (*((_DWORD *)a1 + 124) & 0x80u) == 0 && *v13 )
   {
     if ( !gbInDestroyHandleTableObjects )
     {
-      v33 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v31, v20);
+      v33 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
       if ( ExIsResourceAcquiredExclusiveLite(*v33) != 1 )
       {
         if ( !IS_USERCRIT_OWNED_AT_ALL() )
@@ -280,7 +279,7 @@ LABEL_65:
     {
       if ( (*(_DWORD *)(Valid + 64) & 0x80u) != 0 )
       {
-        Valid = PhkNextValid(Valid, (__int64)v20);
+        Valid = PhkNextValid(Valid);
       }
       if ( Valid )
       {
@@ -289,7 +288,7 @@ LABEL_65:
     }
     if ( !gbInDestroyHandleTableObjects )
     {
-      v36 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(Valid, v20);
+      v36 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
       if ( ExIsResourceAcquiredExclusiveLite(*v36) != 1 )
       {
         if ( !IS_USERCRIT_OWNED_AT_ALL() )
@@ -313,7 +312,7 @@ LABEL_77:
     {
       if ( (*(_DWORD *)(Valid + 64) & 0x80u) != 0 )
       {
-        Valid = PhkNextValid(Valid, (__int64)v20);
+        Valid = PhkNextValid(Valid);
       }
       if ( Valid )
       {

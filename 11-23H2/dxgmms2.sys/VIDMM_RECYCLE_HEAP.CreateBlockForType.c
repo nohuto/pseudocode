@@ -36,30 +36,14 @@ struct VIDMM_RECYCLE_BLOCK *__fastcall VIDMM_RECYCLE_HEAP::CreateBlockForType(
     }
     _InterlockedIncrement(&dword_1C0076804);
     WdLogSingleEntry1(6LL, 9444LL);
-    DxgkLogInternalTriageEvent(
-      v10,
-      262145LL,
-      v11,
-      (__int64)L"Couldn't assign virtual address space for for a new process heap block\n",
-      9444LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v10, 262145LL, v11);
     VIDMM_RECYCLE_BLOCK::`scalar deleting destructor'(v8);
   }
   else
   {
     _InterlockedIncrement(&dword_1C0076804);
     WdLogSingleEntry1(6LL, 9426LL);
-    DxgkLogInternalTriageEvent(
-      v12,
-      262145LL,
-      v13,
-      (__int64)L"Couldn't allocate a tracking structure for a new process heap block\n",
-      9426LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v12, 262145LL, v13);
   }
   return 0LL;
 }

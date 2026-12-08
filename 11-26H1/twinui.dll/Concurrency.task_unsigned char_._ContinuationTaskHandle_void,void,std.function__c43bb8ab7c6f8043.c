@@ -32,12 +32,8 @@ __int64 __fastcall Concurrency::task<unsigned char>::_ContinuationTaskHandle<voi
 
   v2 = *(Concurrency::details::_Task_impl_base **)(a1 + 40);
   v3 = *(_BYTE *)(*(_QWORD *)(a1 + 56) + 368LL);
-  v12 = std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(
-          (__int64)v15,
-          a1 + 72);
-  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(
-    (__int64)v16,
-    v12);
+  v12 = std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>((__int64)v15);
+  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>((__int64)v16);
   v4 = (char *)std::_Global_new<std::_Func_impl_no_alloc<_lambda_a07167602b08f8bc750b691724e5e902_,unsigned char,unsigned char>,_lambda_a07167602b08f8bc750b691724e5e902_>((__int64)v16);
   v14 = v4;
   std::_Func_class<unsigned char,unsigned char>::~_Func_class<unsigned char,unsigned char>((__int64)v16, v5);

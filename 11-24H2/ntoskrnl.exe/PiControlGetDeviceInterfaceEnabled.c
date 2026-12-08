@@ -193,10 +193,10 @@ LABEL_52:
     {
       _InterlockedIncrement((volatile signed __int32 *)(v26 + 8));
       ExReleaseResourceLite(&PiDmDeviceInterfaceManager);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       v27 = KeGetCurrentThread();
       --v27->KernelApcDisable;
-      v28 = KeAbPreAcquire(v26, 0LL, 0LL);
+      v28 = KeAbPreAcquire(v26, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)v26, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)v26, 0, v28, v26);
@@ -219,14 +219,14 @@ LABEL_52:
         ExfReleasePushLock((_QWORD *)v26);
       }
       KeAbPostRelease(v26);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       PiDmObjectRelease((char *)v26);
     }
     else
     {
 LABEL_50:
       ExReleaseResourceLite(&PiDmDeviceInterfaceManager);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       v9 = -1073741772;
     }
     if ( v12 && (_WORD)v4 && v8 && v8 != v12 )

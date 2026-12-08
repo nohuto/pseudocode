@@ -24,7 +24,7 @@ int __fastcall FindNCHitEx(struct tagWND *a1, int a2, struct tagPOINT a3)
   {
     if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 16LL) & 2) != 0 )
     {
-      return (unsigned __int16)HitTestScrollBar(a1, 1u, a3) | 0x10000;
+      return (unsigned __int16)HitTestScrollBar(a1, 1, a3) | 0x10000;
     }
     return a2;
   }

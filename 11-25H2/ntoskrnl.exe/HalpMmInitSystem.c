@@ -9,25 +9,25 @@
  *     HalpMmReservePageTablePages
  */
 
-__int64 __fastcall HalpMmInitSystem(int a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall HalpMmInitSystem(int a1, __int64 a2, __int64 a3)
 {
   int inited; // ebx
+  int v4; // ecx
   int v5; // ecx
-  __int64 v6; // rcx
-  __int64 v7; // rax
-  __int64 v8; // rcx
-  __int64 v9; // rax
+  __int64 v6; // rax
+  __int64 v7; // rcx
+  __int64 v8; // rax
 
   inited = 0;
   if ( a1 )
   {
-    v5 = a1 - 12;
-    if ( v5 )
+    v4 = a1 - 12;
+    if ( v4 )
     {
-      v6 = (unsigned int)(v5 - 4);
-      if ( (_DWORD)v6 )
+      v5 = v4 - 4;
+      if ( v5 )
       {
-        if ( (_DWORD)v6 == 1 )
+        if ( v5 == 1 )
         {
           inited = HalpInitMemoryCachingRequirementsTable(a3);
           if ( inited >= 0 )
@@ -38,7 +38,7 @@ __int64 __fastcall HalpMmInitSystem(int a1, __int64 a2, __int64 a3, __int64 a4)
       }
       else
       {
-        HalpMmReservePageTablePages(v6, a2, a3, a4);
+        HalpMmReservePageTablePages();
         HalpMmLoaderBlock = 0LL;
         HalpMmLeftoverMemory = 0LL;
         HalpMmLeftoverMemorySize = 0;
@@ -51,18 +51,18 @@ __int64 __fastcall HalpMmInitSystem(int a1, __int64 a2, __int64 a3, __int64 a4)
   }
   else
   {
-    v7 = *(_QWORD *)(a3 + 240);
+    v6 = *(_QWORD *)(a3 + 240);
     HalpMmLeftoverMemory = 0LL;
     HalpMmLeftoverMemorySize = 0;
     HalpMmLoaderBlock = a3;
-    v8 = *(_QWORD *)(v7 + 2960);
-    v9 = *(_QWORD *)(v7 + 2968);
-    HalpHeapStart = v8;
-    HalpHeapEnd = v8 + v9;
-    HalpOriginalHeapEnd = v8 + v9 - 1;
+    v7 = *(_QWORD *)(v6 + 2960);
+    v8 = *(_QWORD *)(v6 + 2968);
+    HalpHeapStart = v7;
+    HalpHeapEnd = v7 + v8;
+    HalpOriginalHeapEnd = v7 + v8 - 1;
     qword_140E00978 = (__int64)HalpAllocateEarlyPages;
     qword_140E00980 = (__int64)HalpMapEarlyPages;
-    HalpOriginalHeapStart = v8;
+    HalpOriginalHeapStart = v7;
     HalpMmAllocCtxInit();
   }
   return (unsigned int)inited;

@@ -59,12 +59,12 @@
 __int64 __fastcall GreAlphaBlend(
         __int64 a1,
         int a2,
-        unsigned int a3,
+        int a3,
         int a4,
         int a5,
         __int64 a6,
         int a7,
-        unsigned int a8,
+        int a8,
         int a9,
         int a10,
         int a11)
@@ -76,7 +76,7 @@ __int64 __fastcall GreAlphaBlend(
   float v18; // xmm4_4
   __int64 *v19; // rsi
   int left; // edi
-  signed int top; // r9d
+  int top; // r9d
   LONG bottom; // r8d
   LONG right; // edx
   int v25; // eax
@@ -501,7 +501,7 @@ LABEL_91:
           prclSrc.right = a7 + a9;
           prclSrc.bottom = a10 + a8;
           if ( (*(_BYTE *)(v316 + 32) & 0x43) == 0x43
-            || (v25 = bCvtPts1(v316, (__int64)&prclSrc, 2LL, a8),
+            || (v25 = bCvtPts1(v316, (__int64)&prclSrc, 2LL),
                 bottom = prclSrc.bottom,
                 right = prclSrc.right,
                 top = prclSrc.top,

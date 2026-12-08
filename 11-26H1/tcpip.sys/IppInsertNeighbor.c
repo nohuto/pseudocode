@@ -24,10 +24,9 @@ void __fastcall IppInsertNeighbor(__int64 a1, __int64 a2)
   __int64 v9; // r9
   __int64 v10; // rdx
   unsigned __int64 v11; // rsi
-  __int64 v12; // r8
-  char v13; // cl
-  __int64 v14; // [rsp+20h] [rbp-68h]
-  __int64 v15; // [rsp+28h] [rbp-60h]
+  char v12; // cl
+  __int64 v13; // [rsp+20h] [rbp-68h]
+  __int64 v14; // [rsp+28h] [rbp-60h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-58h] BYREF
 
   v2 = *(_QWORD *)(a1 + 8);
@@ -63,12 +62,12 @@ void __fastcall IppInsertNeighbor(__int64 a1, __int64 a2)
   }
   IppNeighborSetStartOrContinueTimer((_QWORD *)(v2 + 312), v11);
   KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
-  v13 = *(_BYTE *)(a1 + 81);
-  *(_BYTE *)(a1 + 81) = v13 | 8;
-  if ( (v13 & 1) == 0 && !(IppDereferenceNeighborRaw(a1, 1LL, v12) >> 1) )
+  v12 = *(_BYTE *)(a1 + 81);
+  *(_BYTE *)(a1 + 81) = v12 | 8;
+  if ( (v12 & 1) == 0 && !(IppDereferenceNeighborRaw(a1, 1LL) >> 1) )
   {
     _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(a1 + 8) + 316LL));
     _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 344LL) + 88LL));
   }
-  IppNotifyNeighborChange(a1, 1, 0LL, 0, v14, v15, (__int64)LockHandle.LockQueue.Next);
+  IppNotifyNeighborChange(a1, 1, 0LL, 0, v13, v14, (__int64)LockHandle.LockQueue.Next);
 }

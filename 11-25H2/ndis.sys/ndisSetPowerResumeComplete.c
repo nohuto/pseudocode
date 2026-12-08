@@ -46,7 +46,7 @@ __int64 __fastcall ndisSetPowerResumeComplete(
   }
   else
   {
-    NdisUnexpectedSsError(a3, 7LL, (unsigned int)Status);
+    NdisUnexpectedSsError(a3, 7);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       LODWORD(v9) = Status;

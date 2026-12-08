@@ -13,37 +13,36 @@
 void __fastcall DWM_ARRANGEMENT_DATA::SetShrinkWidth(
         DWM_ARRANGEMENT_DATA *this,
         __int64 a2,
-        const struct MOVESIZEDATA *a3,
-        __int64 a4)
+        const struct MOVESIZEDATA *a3)
 {
-  int v4; // ebx
-  char v5; // si
-  char v6; // di
+  int v3; // ebx
+  char v4; // si
+  char v5; // di
   __int64 UserSessionState; // rax
 
-  v4 = (*((_DWORD *)a3 + 50) & 0x20) != 0 ? a2 : 0;
-  if ( *(_DWORD *)this != v4 )
+  v3 = (*((_DWORD *)a3 + 50) & 0x20) != 0 ? a2 : 0;
+  if ( *(_DWORD *)this != v3 )
   {
-    *(_DWORD *)this = v4;
+    *(_DWORD *)this = v3;
     *((_BYTE *)this + 4) = 1;
-    v5 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v4 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       && (WPP_GLOBAL_Control->Flags[0] & 1) != 0
       && WPP_GLOBAL_Control->Level >= 5u;
-    v6 = *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED
+    v5 = *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED
       && WPP_GLOBAL_Control->AutoLogVerboseEnabled;
-    if ( v5 || v6 )
+    if ( v4 || v5 )
     {
-      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
+        v4,
         v5,
-        v6,
         *(void **)(UserSessionState + 70528),
         5u,
         1u,
         0x19u,
         (GUID *)&WPP_f67fee0281d6354c1da31b005777d6e9_Traceguids,
-        v4);
+        v3);
     }
   }
 }

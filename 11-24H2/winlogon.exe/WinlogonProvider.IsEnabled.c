@@ -19,7 +19,7 @@ char __fastcall WinlogonProvider::IsEnabled()
   v2 = (_DWORD *)*((_QWORD *)v0 + 1);
   if ( v2 && *v2 )
   {
-    return tlgKeywordOn((__int64)v2, 0LL, 0LL);
+    return tlgKeywordOn((__int64)v2, 0LL);
   }
   return v1;
 }

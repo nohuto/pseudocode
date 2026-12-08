@@ -12,13 +12,12 @@ PVOID __fastcall TcpTcbControlReceive(__int64 a1, unsigned __int64 a2, __int64 a
 {
   __int16 v3; // ax
   bool v7; // zf
-  __int64 v8; // rdx
+  __int64 v9; // rdi
   __int64 v10; // rdi
-  __int64 v11; // rdi
-  _WORD *v12; // rcx
+  _WORD *v11; // rcx
   _WORD *Pool2; // rax
-  _DWORD *v14; // rax
-  __int64 v15; // rcx
+  _DWORD *v13; // rax
+  __int64 v14; // rcx
   __int64 i; // rdx
 
   v3 = *(_WORD *)(a1 + 24);
@@ -41,42 +40,42 @@ PVOID __fastcall TcpTcbControlReceive(__int64 a1, unsigned __int64 a2, __int64 a
 LABEL_7:
   if ( *(int *)(a2 + 112) < 4 && (*(_DWORD *)(a2 + 120) & 1) != 0 )
   {
-    v10 = *(_QWORD *)(a2 + 680);
-    if ( v10 )
+    v9 = *(_QWORD *)(a2 + 680);
+    if ( v9 )
     {
-      v11 = *(_QWORD *)(v10 + 64);
-      if ( v11 )
+      v10 = *(_QWORD *)(v9 + 64);
+      if ( v10 )
       {
-        KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)v11);
-        if ( (*(_DWORD *)(v11 + 16) & 0x40) != 0 )
+        KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)v10);
+        if ( (*(_DWORD *)(v10 + 16) & 0x40) != 0 )
         {
-          v12 = *(_WORD **)(v11 + 296);
-          if ( v12
+          v11 = *(_WORD **)(v10 + 296);
+          if ( v11
             || (Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x24uLL, 'ITcT'),
-                *(_QWORD *)(v11 + 296) = Pool2,
-                (v12 = Pool2) != 0LL) )
+                *(_QWORD *)(v10 + 296) = Pool2,
+                (v11 = Pool2) != 0LL) )
           {
-            *v12 = *(_WORD *)(a1 + 24);
-            v14 = *(_DWORD **)(a3 + 168);
-            v15 = *(_QWORD *)(v11 + 296);
+            *v11 = *(_WORD *)(a1 + 24);
+            v13 = *(_DWORD **)(a3 + 168);
+            v14 = *(_QWORD *)(v10 + 296);
             if ( *(_WORD *)(a1 + 24) == 2 )
             {
-              *(_DWORD *)(v15 + 4) = *v14;
-              *(_DWORD *)(*(_QWORD *)(v11 + 296) + 28LL) = 1;
+              *(_DWORD *)(v14 + 4) = *v13;
+              *(_DWORD *)(*(_QWORD *)(v10 + 296) + 28LL) = 1;
             }
             else
             {
-              *(_OWORD *)(v15 + 8) = *(_OWORD *)v14;
-              *(_DWORD *)(*(_QWORD *)(v11 + 296) + 28LL) = 58;
+              *(_OWORD *)(v14 + 8) = *(_OWORD *)v13;
+              *(_DWORD *)(*(_QWORD *)(v10 + 296) + 28LL) = 58;
             }
             for ( i = 0LL; i != 2; ++i )
             {
-              *(_BYTE *)(i + *(_QWORD *)(v11 + 296) + 32) = *(_BYTE *)(a3 + i + 160);
+              *(_BYTE *)(i + *(_QWORD *)(v10 + 296) + 32) = *(_BYTE *)(a3 + i + 160);
             }
           }
         }
-        KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v11);
-        if ( (*(_DWORD *)(v11 + 16) & 0x40) != 0 )
+        KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v10);
+        if ( (*(_DWORD *)(v10 + 16) & 0x40) != 0 )
         {
           *(_DWORD *)(a2 + 120) |= 0x200u;
           TcpAbortTcbDelivery((_DWORD *)a2, -1073741251);
@@ -85,5 +84,5 @@ LABEL_7:
     }
   }
   KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)a2);
-  return TcpDereferenceTcb(a2, v8);
+  return TcpDereferenceTcb(a2);
 }

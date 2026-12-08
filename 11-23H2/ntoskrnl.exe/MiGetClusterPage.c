@@ -52,7 +52,7 @@ __int64 __fastcall MiGetClusterPage(
   unsigned __int64 v31; // rax
   unsigned __int64 v32; // rdi
   ULONG_PTR v33; // r15
-  unsigned int v34; // eax
+  int v34; // eax
   unsigned __int64 v35; // r8
   bool v36; // zf
   __int64 v37; // [rsp+40h] [rbp-C0h] BYREF

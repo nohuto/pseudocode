@@ -64,7 +64,7 @@ _BOOL8 __fastcall MiRemoveVad(unsigned __int64 a1, int a2, ULONG_PTR a3)
   v22 = 2;
   --*(_QWORD *)(Process + 1384);
   --CurrentThread->SpecialApcDisable;
-  v10 = KeAbPreAcquire(Process + 608, 0LL, 0LL);
+  v10 = KeAbPreAcquire(Process + 608, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(Process + 608), 0LL) )
   {

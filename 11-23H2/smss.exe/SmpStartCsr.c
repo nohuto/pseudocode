@@ -193,7 +193,7 @@ LABEL_42:
   {
     v25 = *(_DWORD *)(a1 + 48);
     v24 = 6;
-    SmpStopCsr((__int64)v23, 0LL, 0LL);
+    SmpStopCsr((__int64)v23);
     return (unsigned int)InitialCommandBuffer;
   }
   *(PVOID *)(a1 + 312) = BaseAddress[1];

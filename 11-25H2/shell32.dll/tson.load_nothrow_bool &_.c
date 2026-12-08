@@ -24,7 +24,7 @@ char __fastcall tson::load_nothrow<bool &>(__int64 a1, __int64 a2)
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v5) = 10;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v5, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a1, v5);
     v7 = *(fc_tson::read_buffer **)a1;
     v6 = *(char **)(*(_QWORD *)a1 + 8LL);
     if ( (unsigned __int64)v6 >= *(_QWORD *)(*(_QWORD *)a1 + 16LL) )

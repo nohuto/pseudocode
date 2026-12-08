@@ -17,7 +17,7 @@ void __fastcall wil::TraceLoggingProvider::OnErrorReported(
   {
     if ( *((_DWORD *)this + 5) == 1 )
     {
-      wil::TraceLoggingProvider::ReportTelemetryFailure(this, a3, (__int64)a3);
+      wil::TraceLoggingProvider::ReportTelemetryFailure(this, a3);
     }
     else if ( *((_DWORD *)this + 5) == 2 )
     {

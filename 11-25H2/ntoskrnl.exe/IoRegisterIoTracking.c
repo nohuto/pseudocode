@@ -35,7 +35,7 @@ __int64 __fastcall IoRegisterIoTracking(__int64 a1, _QWORD *a2)
   Pool2[2] = *(_QWORD *)(a1 + 8);
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire((__int64)&IopPerfIoTrackingLock, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&IopPerfIoTrackingLock, 0LL);
   v9 = _interlockedbittestandset64((volatile signed __int32 *)&IopPerfIoTrackingLock, 0LL);
   v10 = v8;
   if ( v9 )

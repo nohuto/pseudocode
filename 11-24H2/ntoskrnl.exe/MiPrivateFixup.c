@@ -238,7 +238,7 @@ LABEL_62:
     if ( !v36 )
     {
       --CurrentThread->SpecialApcDisable;
-      v49 = KeAbPreAcquire((__int64)&qword_140E2D798, 0LL, 0LL);
+      v49 = KeAbPreAcquire((__int64)&qword_140E2D798, 0LL);
       v50 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2D798, 0LL);
       v51 = v49;
       if ( v50 )

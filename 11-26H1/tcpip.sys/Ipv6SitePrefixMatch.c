@@ -32,8 +32,7 @@ __int64 __fastcall Ipv6SitePrefixMatch(__int64 a1, _BYTE *a2)
     if ( IppRefreshSitePrefixLifetimeHelper(
            *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4,
            (__int64)v3,
-           v7,
-           0xFFFFFFFFLL)
+           v7)
       && HasPrefix(a2, (_BYTE *)(v7 + 38), *(unsigned __int8 *)(v7 + 36))
       && !*(_DWORD *)(v7 + 56) )
     {

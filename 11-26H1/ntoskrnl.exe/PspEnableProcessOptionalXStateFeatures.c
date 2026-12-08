@@ -205,7 +205,7 @@ LABEL_38:
     PspUnlockProcessThreadListShared(v4, (__int64)CurrentThread);
     if ( v30 != -1 )
     {
-      KeEnableOptionalXStateFeaturesApc((__int64)&v42[32 * (unsigned __int64)v30], 0LL, 0LL, 0LL, 0LL);
+      KeEnableOptionalXStateFeaturesApc((__int64)&v42[32 * (unsigned __int64)v30]);
     }
     KeFlushProcessWriteBuffers(0);
     KeCopyXfdMaskToPeb((__int64 *)v4);

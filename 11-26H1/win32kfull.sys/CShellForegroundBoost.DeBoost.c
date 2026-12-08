@@ -16,11 +16,10 @@ void __fastcall CShellForegroundBoost::DeBoost(CShellForegroundBoost *this, stru
   __int64 v4; // rdx
   __int64 v5; // r8
   __int64 v6; // r9
-  ULONG v7; // ecx
+  __int64 v7; // rcx
   struct tagPROCESSINFO *ProcessInfo; // rbp
-  __int64 v9; // r8
-  char v10; // si
-  char v11; // r14
+  char v9; // si
+  char v10; // r14
   __int64 UserSessionState; // rax
 
   if ( !(unsigned int)IsShellProcess((__int64)a2) )
@@ -37,18 +36,18 @@ void __fastcall CShellForegroundBoost::DeBoost(CShellForegroundBoost *this, stru
   {
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (v7 = WPP_GLOBAL_Control->Flags[0], (v7 & 2) == 0)
-      || (v10 = 1, WPP_GLOBAL_Control->Level < 4u) )
+      || (v9 = 1, WPP_GLOBAL_Control->Level < 4u) )
     {
-      v10 = 0;
+      v9 = 0;
     }
-    v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v9 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState(v7, (_DWORD)WPP_GLOBAL_Control, v9);
+      UserSessionState = W32GetUserSessionState(v7, WPP_GLOBAL_Control);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
+        v9,
         v10,
-        v11,
         *(void **)(UserSessionState + 70528),
         4u,
         2u,

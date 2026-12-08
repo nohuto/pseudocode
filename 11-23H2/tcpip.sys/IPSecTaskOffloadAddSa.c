@@ -24,7 +24,7 @@ __int64 __fastcall IPSecTaskOffloadAddSa(__int64 a1, __int64 a2, __int64 a3, __i
 
   v5 = 0LL;
   *a5 = 0LL;
-  RefedProviderContext = IPSecGetRefedProviderContext(a1);
+  RefedProviderContext = IPSecGetRefedProviderContext();
   if ( !RefedProviderContext )
   {
     v5 = WfpReportAppErrorAsNtStatus(v8, "IPSecTaskOffloadAddSa", -1073741823);

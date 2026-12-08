@@ -120,7 +120,7 @@ void __fastcall InputTraceLogging::RIM::CopyPointerFromContainer(
 
   if ( a1 )
   {
-    if ( (unsigned int)RIMIsTouchPointerDevice(*((_QWORD *)a1 + 60), a2, a2) )
+    if ( (unsigned int)RIMIsTouchPointerDevice(*((_QWORD *)a1 + 60)) )
     {
       if ( (unsigned int)dword_1402ABEE8 > 4 && tlgKeywordOn((__int64)&dword_1402ABEE8, 256LL) )
       {

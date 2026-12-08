@@ -35,7 +35,7 @@ void __fastcall PfpScenCtxScenarioSet(ULONG_PTR BugCheckParameter2, int a2, int 
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v9 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+  v9 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
   {

@@ -31,7 +31,7 @@ __int64 __fastcall MiMakeLargePageTable(__int64 a1, volatile signed __int64 *a2,
   __int64 v13; // rax
   unsigned __int64 ContainingPageTable; // r13
   __int64 v15; // rsi
-  unsigned __int64 ValidPte; // rbx
+  ULONG_PTR ValidPte; // rbx
   int v17; // esi
   bool v18; // zf
   __int64 result; // rax
@@ -134,7 +134,7 @@ LABEL_27:
           *a2 = ValidPte;
           if ( v17 )
           {
-            MiWritePteShadow((__int64)a2, ValidPte);
+            MiWritePteShadow((__int64)a2);
           }
           goto LABEL_31;
         }

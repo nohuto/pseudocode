@@ -88,7 +88,7 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::ExpandLargePagePteWithFix(
       LODWORD(v31[9]) = v24 & 0x1F;
       BYTE4(v31[9]) = v23;
       BYTE5(v31[9]) = *((_BYTE *)v34 + 77);
-      VidMmGlobalAllocFromOwner = GetVidMmGlobalAllocFromOwner(v31[7], v20, 0LL);
+      VidMmGlobalAllocFromOwner = GetVidMmGlobalAllocFromOwner(v31[7], v20);
       v28 = v27 + v22;
       if ( VidMmGlobalAllocFromOwner )
       {

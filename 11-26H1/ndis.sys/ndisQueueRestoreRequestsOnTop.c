@@ -30,14 +30,13 @@ __int64 __fastcall ndisQueueRestoreRequestsOnTop(
   int v14; // ebx
   __int64 p_PnPRef; // rbp
   char v16; // al
-  __int64 v17; // r8
   _LIST_ENTRY *Flink; // rax
-  _LIST_ENTRY *v19; // rcx
+  _LIST_ENTRY *v18; // rcx
   _LIST_ENTRY **p_Blink; // rdi
-  _LIST_ENTRY *v21; // rax
-  _LIST_ENTRY *v22; // rcx
-  _LIST_ENTRY **v23; // rbx
-  _DWORD v25[4]; // [rsp+40h] [rbp-38h] BYREF
+  _LIST_ENTRY *v20; // rax
+  _LIST_ENTRY *v21; // rcx
+  _LIST_ENTRY **v22; // rbx
+  _DWORD v24[4]; // [rsp+40h] [rbp-38h] BYREF
 
   v4 = a1;
   v6 = a3;
@@ -74,8 +73,8 @@ __int64 __fastcall ndisQueueRestoreRequestsOnTop(
     {
       while ( 1 )
       {
-        v25[0] = 0;
-        v8 = ndisReferenceRefEx(&RequestHandle->PnPRef.SpinLock, 0xFu, (enum _NDIS_REFERENCE_STATUS *)v25);
+        v24[0] = 0;
+        v8 = ndisReferenceRefEx(&RequestHandle->PnPRef.SpinLock, 0xFu, (enum _NDIS_REFERENCE_STATUS *)v24);
         if ( v8 )
         {
           break;
@@ -91,8 +90,8 @@ __int64 __fastcall ndisQueueRestoreRequestsOnTop(
       {
         while ( 1 )
         {
-          v25[0] = 0;
-          v8 = ndisReferenceRefEx(&RequestHandle->PnPRef.SpinLock, 0xFu, (enum _NDIS_REFERENCE_STATUS *)v25);
+          v24[0] = 0;
+          v8 = ndisReferenceRefEx(&RequestHandle->PnPRef.SpinLock, 0xFu, (enum _NDIS_REFERENCE_STATUS *)v24);
           if ( !v8 )
           {
             break;
@@ -129,9 +128,9 @@ LABEL_16:
     {
       goto LABEL_44;
     }
-    v25[0] = 0;
+    v24[0] = 0;
     p_PnPRef = (__int64)&v7->PnPRef;
-    v16 = ndisReferenceRefEx(&v7->PnPRef.SpinLock, 0xCu, (enum _NDIS_REFERENCE_STATUS *)v25);
+    v16 = ndisReferenceRefEx(&v7->PnPRef.SpinLock, 0xCu, (enum _NDIS_REFERENCE_STATUS *)v24);
   }
   else
   {
@@ -155,15 +154,15 @@ LABEL_16:
         {
           goto LABEL_40;
         }
-        v19 = Flink->Flink;
+        v18 = Flink->Flink;
         if ( Flink->Flink->Blink != Flink )
         {
           goto LABEL_40;
         }
-        a2->Flink = v19;
+        a2->Flink = v18;
         p_Blink = &Flink[-5].Blink;
-        v19->Blink = a2;
-        if ( (unsigned int)ndisFQueueOidRequest(v7, (struct _NDIS_OID_REQUEST *)&Flink[-5].Blink, v17) )
+        v18->Blink = a2;
+        if ( (unsigned int)ndisFQueueOidRequest(v7, (struct _NDIS_OID_REQUEST *)&Flink[-5].Blink) )
         {
           ExFreePoolWithTag(p_Blink, 0);
         }
@@ -176,24 +175,24 @@ LABEL_16:
       Pool2[1].Parameter = RequestHandle;
       while ( 1 )
       {
-        v21 = a2->Flink;
+        v20 = a2->Flink;
         if ( a2->Flink == a2 )
         {
           break;
         }
-        if ( v21->Blink != a2 || (v22 = v21->Flink, v21->Flink->Blink != v21) )
+        if ( v20->Blink != a2 || (v21 = v20->Flink, v20->Flink->Blink != v20) )
         {
 LABEL_40:
           __fastfail(3u);
         }
-        a2->Flink = v22;
-        v23 = &v21[-5].Blink;
-        v22->Blink = a2;
+        a2->Flink = v21;
+        v22 = &v20[-5].Blink;
+        v21->Blink = a2;
         if ( (unsigned int)ndisMQueueOidRequest(
                              (struct _NDIS_MINIPORT_BLOCK *)RequestHandle,
-                             (struct _NDIS_OID_REQUEST *)&v21[-5].Blink) )
+                             (struct _NDIS_OID_REQUEST *)&v20[-5].Blink) )
         {
-          ExFreePoolWithTag(v23, 0);
+          ExFreePoolWithTag(v22, 0);
         }
       }
     }

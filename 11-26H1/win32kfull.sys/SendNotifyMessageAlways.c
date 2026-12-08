@@ -26,7 +26,7 @@ bool __fastcall SendNotifyMessageAlways(struct tagWND *a1, __int64 a2, __int64 a
   __int64 v9; // [rsp+58h] [rbp-10h]
 
   v6 = a2;
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v8, a2, a3, a4);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v8, a2);
   result = (unsigned int)xxxSendMessageCallback(a1, v6, 0LL, 1, 0, a5 & 1, (a5 >> 1) & 1) != 0;
   if ( v8[0] )
   {

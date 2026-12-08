@@ -21,53 +21,51 @@ __int64 __fastcall CWindowProp::GetProp<CVisRgnTrackerProp>(__int64 a1, __int64 
   unsigned int v9; // ebx
   __int64 v10; // rdx
   __int64 v11; // rcx
-  __int64 v12; // rdx
+  __int64 v12; // rax
   __int64 v13; // rcx
-  __int64 v14; // rax
-  __int64 v15; // rcx
-  int v16; // esi
-  tagObjLock **v17; // rdi
+  int v14; // esi
+  tagObjLock **v15; // rdi
   __int64 Prop; // rdi
-  __int128 v20; // [rsp+30h] [rbp-30h] BYREF
-  char v21; // [rsp+40h] [rbp-20h]
-  char v22; // [rsp+48h] [rbp-18h]
+  __int128 v18; // [rsp+30h] [rbp-30h] BYREF
+  char v19; // [rsp+40h] [rbp-20h]
+  char v20; // [rsp+48h] [rbp-18h]
 
   UserSessionState = W32GetUserSessionState(a1, a2);
   v5 = *(_QWORD *)(a1 + 144);
   v6 = *(unsigned __int16 *)(UserSessionState + 43460);
   v9 = 0;
   W32GetUserSessionState(v8, v7);
-  v20 = 0LL;
-  v21 = 0;
-  v22 = 0;
-  if ( (unsigned int)GET_USERCRIT_DISPOSITION(v11, v10) == 1 )
+  v18 = 0LL;
+  v19 = 0;
+  v20 = 0;
+  if ( (unsigned int)GET_USERCRIT_DISPOSITION() == 1 )
   {
-    v22 = 1;
-    v14 = W32GetUserSessionState(v13, v12);
-    v15 = 0LL;
-    if ( v5 != v14 + 43656 )
+    v20 = 1;
+    v12 = W32GetUserSessionState(v11, v10);
+    v13 = 0LL;
+    if ( v5 != v12 + 43656 )
     {
-      v15 = v5;
+      v13 = v5;
     }
-    *(_QWORD *)&v20 = v15;
-    v16 = 0;
-    v17 = (tagObjLock **)&v20;
+    *(_QWORD *)&v18 = v13;
+    v14 = 0;
+    v15 = (tagObjLock **)&v18;
     do
     {
-      if ( *v17 )
+      if ( *v15 )
       {
-        tagObjLock::LockExclusive(*v17);
+        tagObjLock::LockExclusive(*v15);
       }
-      ++v16;
-      ++v17;
+      ++v14;
+      ++v15;
     }
-    while ( !v16 );
-    v21 = 1;
+    while ( !v14 );
+    v19 = 1;
   }
   Prop = RealGetProp(*(_QWORD *)(a1 + 144), v6, 1LL);
-  if ( v21 && v22 && (_QWORD)v20 )
+  if ( v19 && v20 && (_QWORD)v18 )
   {
-    tagObjLock::UnLockExclusive((tagObjLock *)v20);
+    tagObjLock::UnLockExclusive((tagObjLock *)v18);
   }
   *a2 = Prop;
   LOBYTE(v9) = Prop != 0;

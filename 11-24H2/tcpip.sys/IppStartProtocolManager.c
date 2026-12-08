@@ -128,6 +128,6 @@ LABEL_21:
 LABEL_16:
   IppStopProtocolManager();
   IppWaitProtocolManager();
-  IppCleanupProtocolManager(0LL);
+  IppCleanupProtocolManager();
   return (unsigned int)started;
 }

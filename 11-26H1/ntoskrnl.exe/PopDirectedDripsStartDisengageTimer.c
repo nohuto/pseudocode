@@ -22,7 +22,7 @@ void __fastcall PopDirectedDripsStartDisengageTimer(int a1)
   v4[0] = 0LL;
   v4[1] = -1LL;
   v2 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)&PopDirectedDripsState[v1 + 60]);
-  if ( !KeCancelTimer2((__int64)&PopDirectedDripsState[v1 + 64], 0LL) )
+  if ( !KeCancelTimer2((__int64)&PopDirectedDripsState[v1 + 64]) )
   {
     v3 = PopDirectedDripsState[v1 + 63];
     PopDirectedDripsState[v1 + 63] = v3 + 1;

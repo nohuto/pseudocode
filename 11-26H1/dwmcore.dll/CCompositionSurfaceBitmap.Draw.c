@@ -48,7 +48,7 @@ __int64 __fastcall CCompositionSurfaceBitmap::Draw(
   __int64 v18; // rdx
   __int64 v19; // rcx
   char v20; // r15
-  __int64 v21; // rdx
+  char v21; // dl
   int v22; // eax
   unsigned int v23; // ebx
   CDrawingContext *v24; // rbx
@@ -114,14 +114,14 @@ __int64 __fastcall CCompositionSurfaceBitmap::Draw(
   }
   v39 = 0LL;
   v20 = 0;
-  LOBYTE(v21) = CDrawingContext::DrawAsOverlay(
-                  a2,
-                  (struct IBitmapResource *)(((unsigned __int64)this + 72) & -(__int64)(this != 0LL)),
-                  &v39);
-  if ( !(_BYTE)v21 || TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IsEmpty(&v39, v21) )
+  v21 = CDrawingContext::DrawAsOverlay(
+          a2,
+          (struct IBitmapResource *)(((unsigned __int64)this + 72) & -(__int64)(this != 0LL)),
+          &v39);
+  if ( !v21 || TMilRect<int,tagRECT,Mil3DRectL,RectUniqueness::_CMilRectL_>::IsEmpty(&v39) )
   {
     v24 = a2;
-    if ( (_BYTE)v21 )
+    if ( v21 )
     {
       *(_QWORD *)&v39.left = a2;
       goto LABEL_22;

@@ -103,7 +103,7 @@ LABEL_13:
     *(_QWORD *)v17 = ValidPte;
     if ( v20 )
     {
-      MiWritePteShadow(v17, ValidPte);
+      MiWritePteShadow(v17);
     }
     v22 = (*(_DWORD *)(a2 + 72) & 1) << 8;
     if ( !Process[1].Affinity.StaticBitmap[30]

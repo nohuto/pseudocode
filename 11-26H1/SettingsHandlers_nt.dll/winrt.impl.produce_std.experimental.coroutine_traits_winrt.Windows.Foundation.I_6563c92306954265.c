@@ -7,19 +7,18 @@
  */
 
 __int64 __fastcall winrt::impl::produce<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::PersonalizePreview *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncInfo>::get_Status(
-        __int64 a1,
-        __int64 a2)
+        __int64 a1)
 {
-  __int64 v3; // rcx
-  int v4; // eax
-  _DWORD *v5; // r8
+  __int64 v2; // rcx
+  int v3; // eax
+  _DWORD *v4; // r8
 
-  v3 = a1 + 72;
+  v2 = a1 + 72;
   if ( !a1 )
   {
-    v3 = 96LL;
+    v2 = 96LL;
   }
-  v4 = std::_Atomic_storage<unsigned int,4>::load((unsigned int *)v3, 2LL, a2);
-  *v5 = v4;
+  v3 = std::_Atomic_storage<unsigned int,4>::load((unsigned int *)v2, 2LL);
+  *v4 = v3;
   return 0LL;
 }

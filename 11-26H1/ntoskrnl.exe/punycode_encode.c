@@ -33,7 +33,7 @@ __int64 __fastcall punycode_encode(wchar_t *Str1, int a2, wchar_t *a3, int *a4, 
   __int64 v23; // r12
   wchar_t *v24; // rdx
   wchar_t *v25; // rcx
-  __int64 v26; // rdx
+  int v26; // edx
   int v27; // r15d
   int v28; // r11d
   int v29; // r10d
@@ -65,7 +65,7 @@ __int64 __fastcall punycode_encode(wchar_t *Str1, int a2, wchar_t *a3, int *a4, 
   wchar_t *v56; // [rsp+58h] [rbp-70h]
   wchar_t *v57; // [rsp+60h] [rbp-68h]
   wchar_t *v58; // [rsp+68h] [rbp-60h]
-  unsigned int v60; // [rsp+D8h] [rbp+10h]
+  int v60; // [rsp+D8h] [rbp+10h]
   NTSTRSAFE_PWSTR ppszDestEnd; // [rsp+E0h] [rbp+18h] BYREF
   _DWORD *v62; // [rsp+E8h] [rbp+20h]
 
@@ -101,7 +101,7 @@ LABEL_90:
       }
       goto LABEL_93;
     }
-    LabelEnd = FindLabelEnd(v10, (unsigned __int64)v12, v8, (__int64)j);
+    LabelEnd = FindLabelEnd(v10, (unsigned __int64)v12, v8);
     v9 = LabelEnd;
     if ( LabelEnd == v10 )
     {
@@ -180,7 +180,7 @@ LABEL_86:
         ppszDestEnd = j;
       }
       v53 = v20;
-      v26 = 0LL;
+      v26 = 0;
       v60 = 0;
       v27 = 128;
       v28 = 0;
@@ -193,7 +193,7 @@ LABEL_86:
         {
           do
           {
-            UTF32 = GetUTF32(v30, v26, (__int64)i, (__int64)v30);
+            UTF32 = GetUTF32(v30);
             if ( UTF32 >= v27 && UTF32 < v29 )
             {
               v29 = UTF32;
@@ -212,7 +212,7 @@ LABEL_86:
         v35 = (v29 - v27) * (v20 - v26 + 1) + v28;
         while ( v34 < v9 )
         {
-          v36 = GetUTF32(v34, v26, (__int64)i, (unsigned int)(v35 + 1));
+          v36 = GetUTF32(v34);
           v54 = v36;
           if ( v36 >= v29 )
           {

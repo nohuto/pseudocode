@@ -82,10 +82,7 @@ LABEL_11:
     }
     return (unsigned int)v10;
   }
-  v13 = lambda_f70d2725bced49cabf3d4166f9e23569_::_lambda_f70d2725bced49cabf3d4166f9e23569_(
-          &v17,
-          (__int64)v16,
-          *(_QWORD *)(*(_QWORD *)g_pEndpointCharacteristicsCache + 48LL));
+  v13 = lambda_f70d2725bced49cabf3d4166f9e23569_::_lambda_f70d2725bced49cabf3d4166f9e23569_(&v17, (__int64)v16);
   std::function_long___cdecl_CEndpointCharacteristics____::function_long___cdecl_CEndpointCharacteristics______lambda_6ce6f5b5c48dd15f085b9d66d99ef51d__0_(
     v20,
     v13);

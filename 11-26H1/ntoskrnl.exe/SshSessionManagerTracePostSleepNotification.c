@@ -47,11 +47,11 @@ __int64 __fastcall SshSessionManagerTracePostSleepNotification(
   LODWORD(a7) = *(unsigned __int16 *)a7 >> 1;
   if ( a1 )
   {
-    SshpSessionManagerInterruptTimeToSystemTime(a1, (__int64)&v23);
+    SshpSessionManagerInterruptTimeToSystemTime(a1);
   }
   if ( v11 )
   {
-    SshpSessionManagerInterruptTimeToSystemTime(v11, (__int64)&v24);
+    SshpSessionManagerInterruptTimeToSystemTime(v11);
   }
   v13[1] = 8LL;
   v13[0] = &v23;

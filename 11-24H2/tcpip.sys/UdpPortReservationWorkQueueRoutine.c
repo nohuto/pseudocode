@@ -81,7 +81,7 @@ LABEL_10:
       v14 = **((_QWORD **)v3 + 5);
       if ( !v14
         || (v15 = (PERESOURCE *)InetGetCompartmentContext(UdpCompartmentSet, **(_DWORD **)(v6 + 80)),
-            v10 = InetVerifyAccessToPortReservation(*v15, v14, *(_QWORD *)(v6 + 48)),
+            v10 = InetVerifyAccessToPortReservation(*v15, v14),
             v10 >= 0) )
       {
         KeWaitForSingleObject((PVOID)(v6 + 328), Executive, 0, 0, 0LL);

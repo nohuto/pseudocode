@@ -37,8 +37,7 @@ __int64 __fastcall CreationThreadDispatcher::RunAsync__lambda_6016a4952a1cba8173
   Microsoft::WRL::ComPtr<ScreenManager>::InternalAddRef((__int64 *)&v13, v6);
   v7 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_00240b7ecf0f21591ff2c0aa4694bf15_____lambda_00240b7ecf0f21591ff2c0aa4694bf15___(
          &v14,
-         &v12,
-         -a3);
+         &v12);
   v8 = (__int64)*v7;
   *v7 = 0LL;
   v9 = v14;

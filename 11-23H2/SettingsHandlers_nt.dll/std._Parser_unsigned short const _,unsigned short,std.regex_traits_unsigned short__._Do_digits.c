@@ -10,25 +10,23 @@
 
 __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_digits(
         __int64 a1,
-        __int64 a2,
-        __int64 a3)
+        int a2,
+        unsigned int a3)
 {
   unsigned int v3; // ebx
-  int v4; // esi
   int v6; // ecx
   unsigned __int16 v7; // ax
   int v8; // ecx
 
   *(_DWORD *)(a1 + 116) = 0;
   v3 = a3;
-  v4 = a2;
-  if ( (_DWORD)a3 )
+  if ( a3 )
   {
     while ( 1 )
     {
       v6 = *(unsigned __int16 *)(a1 + 120);
       v7 = v6 - 48;
-      if ( v4 == 8 )
+      if ( a2 == 8 )
       {
         if ( v7 > 7u )
         {
@@ -37,7 +35,7 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
       }
       else if ( v7 > 9u )
       {
-        if ( v4 != 16 )
+        if ( a2 != 16 )
         {
           return v3;
         }
@@ -59,11 +57,8 @@ __int64 __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex
 LABEL_11:
       if ( v8 != -1 )
       {
-        *(_DWORD *)(a1 + 116) = v8 + *(_DWORD *)(a1 + 116) * v4;
-        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-          (unsigned __int16 **)a1,
-          a2,
-          a3);
+        *(_DWORD *)(a1 + 116) = v8 + *(_DWORD *)(a1 + 116) * a2;
+        std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
         if ( --v3 )
         {
           continue;

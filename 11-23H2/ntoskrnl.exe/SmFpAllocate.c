@@ -52,7 +52,7 @@ LABEL_14:
                            *((_QWORD *)SpinLock + 4),
                            (unsigned __int64)*((unsigned __int16 *)SpinLock + 51) << 12,
                            1,
-                           0LL) )
+                           0) )
       {
         return -8LL;
       }

@@ -108,7 +108,7 @@ LABEL_9:
   }
   else
   {
-    v19 = IsHungWindow((const struct tagTHREADINFO **)v4);
+    v19 = IsHungWindow((const struct tagTHREADINFO **)v4, v5);
     ThreadProcessId = v19;
     if ( v19 )
     {

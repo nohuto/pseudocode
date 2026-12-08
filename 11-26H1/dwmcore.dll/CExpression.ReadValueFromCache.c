@@ -14,7 +14,7 @@ char __fastcall CExpression::ReadValueFromCache(
         const struct ExpressionReferenceInfoWithCache *a2,
         int **a3)
 {
-  __int64 v6; // r9
+  unsigned int v6; // r9d
   unsigned int ExpressionTypeByteSize; // eax
   const char *v8; // r9
   unsigned int v9; // ecx
@@ -23,10 +23,10 @@ char __fastcall CExpression::ReadValueFromCache(
   {
     return 0;
   }
-  v6 = *((unsigned int *)a2 + 1);
+  v6 = *((_DWORD *)a2 + 1);
   if ( *((_DWORD *)a2 + 3) == 1 )
   {
-    LODWORD(v6) = CExpression::AdjustPropertyTypeWithMask((__int64)this, v6, (__int64)a3, v6);
+    v6 = CExpression::AdjustPropertyTypeWithMask((__int64)this, v6);
   }
   ExpressionTypeByteSize = GetExpressionTypeByteSize(v6);
   v9 = *((_DWORD *)this + 79);

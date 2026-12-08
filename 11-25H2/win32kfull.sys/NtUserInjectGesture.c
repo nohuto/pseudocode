@@ -116,7 +116,7 @@ LABEL_16:
               v14 = PostMessageCheckIL(v13, 0x119u, *(unsigned int *)(v23 + 40), v22);
               if ( !v14 )
               {
-                FreeGestureInfo(v22, 1LL);
+                FreeGestureInfo(v22);
               }
               goto LABEL_24;
             }

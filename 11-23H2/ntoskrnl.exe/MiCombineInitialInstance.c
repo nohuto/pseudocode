@@ -278,7 +278,7 @@ LABEL_8:
       }
       if ( (*(_QWORD *)(v5 + 24) & 0x3FFFFFFFFFFFFFFFLL) != 1
         || *(_WORD *)(v5 + 32) != 1
-        || !(unsigned int)MiChargeCrossPartitionSharedPage(v55, v53, v64, 0LL) )
+        || !(unsigned int)MiChargeCrossPartitionSharedPage(v55, v53, v64, 0) )
       {
         v23 = -1073741800;
       }
@@ -286,7 +286,7 @@ LABEL_8:
     else
     {
       v38 = v64;
-      if ( !(unsigned int)MiChargeCrossPartitionSharedPage(v55, v53, v64, 0LL) )
+      if ( !(unsigned int)MiChargeCrossPartitionSharedPage(v55, v53, v64, 0) )
       {
         v23 = -1073741800;
         goto LABEL_74;
@@ -356,7 +356,7 @@ LABEL_63:
         *v50 = v40;
         if ( v41 )
         {
-          MiWritePteShadow(v42, v40);
+          MiWritePteShadow(v42);
         }
         v43 = MiSwizzleInvalidPte((v42 << 16) | 0x400);
         MiWriteRepurposedTransitionPte(v5, v43 | 0x800);
@@ -405,7 +405,7 @@ LABEL_37:
           *v50 = v30;
           if ( v31 )
           {
-            MiWritePteShadow((__int64)v32, v30);
+            MiWritePteShadow((__int64)v32);
           }
           *(_QWORD *)(v5 + 24) |= 0x4000000000000000uLL;
           *(_BYTE *)(v5 + 34) = *v69 | 7;

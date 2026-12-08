@@ -35,7 +35,7 @@ __int64 __fastcall PfpPrefetchSharedConflictNotifyStart(ULONG_PTR *a1, __int64 a
   {
     a1 = &PfGlobals;
   }
-  v6 = KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+  v6 = KeAbPreAcquire((__int64)a1, 0LL);
   v5 = v6;
   if ( v6 )
   {

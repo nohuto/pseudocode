@@ -267,7 +267,7 @@ __int64 Amd64InitializeProfiling()
     do
     {
       __writemsr(*((_DWORD *)&Amd64EventSelectRegisters + v1), 0LL);
-      result = Amd64FreeCounter(v1++, 0LL);
+      result = Amd64FreeCounter(v1++);
     }
     while ( v1 < Amd64NumberCoreCounters );
   }

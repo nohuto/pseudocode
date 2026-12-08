@@ -11,31 +11,27 @@
 
 void __fastcall FlTeredoNotifyChangeAtPassive(PDEVICE_OBJECT DeviceObject, char *Context)
 {
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  __int128 v5; // xmm0
-  int v6; // eax
-  __int64 v7; // xmm1_8
-  _OWORD v8[4]; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v3; // r8
+  __int128 v4; // xmm0
+  int v5; // eax
+  __int64 v6; // xmm1_8
+  _OWORD v7[4]; // [rsp+20h] [rbp-48h] BYREF
 
-  memset(v8, 0, sizeof(v8));
-  if ( RoReferenceEx(
-         (volatile signed __int32 *)(*(_QWORD *)Context + 232LL),
-         v3,
-         *(_QWORD *)(*(_QWORD *)Context + 224LL)) )
+  memset(v7, 0, sizeof(v7));
+  if ( RoReferenceEx((volatile signed __int32 *)(*(_QWORD *)Context + 232LL)) )
   {
-    if ( *(_BYTE *)(v4 + 49) )
+    if ( *(_BYTE *)(v3 + 49) )
     {
-      v5 = *(_OWORD *)(Context + 24);
-      *(_QWORD *)&v8[0] = *(_QWORD *)v4;
-      v6 = *((_DWORD *)Context + 4);
-      v7 = *((_QWORD *)Context + 5);
-      WORD4(v8[0]) = 1;
-      DWORD2(v8[3]) = 1;
-      HIDWORD(v8[0]) = v6;
-      v8[2] = v5;
-      *(_QWORD *)&v8[3] = v7;
-      (*(void (__fastcall **)(_OWORD *))(*(_QWORD *)(v4 + 8) + 8LL))(v8);
+      v4 = *(_OWORD *)(Context + 24);
+      *(_QWORD *)&v7[0] = *(_QWORD *)v3;
+      v5 = *((_DWORD *)Context + 4);
+      v6 = *((_QWORD *)Context + 5);
+      WORD4(v7[0]) = 1;
+      DWORD2(v7[3]) = 1;
+      HIDWORD(v7[0]) = v5;
+      v7[2] = v4;
+      *(_QWORD *)&v7[3] = v6;
+      (*(void (__fastcall **)(_OWORD *))(*(_QWORD *)(v3 + 8) + 8LL))(v7);
     }
     RoDereferenceEx((volatile signed __int32 *)(*(_QWORD *)Context + 232LL));
   }

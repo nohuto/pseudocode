@@ -24,7 +24,7 @@ __int64 __fastcall winrt::impl::produce<winrt::WindowsUdk::UI::Shell::implementa
     (a1 - 16) & -(__int64)(a1 != 0));
   try
   {
-    Deferral = winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs::GetDeferral(v3, &v7, v3);
+    Deferral = winrt::WindowsUdk::UI::Shell::implementation::SearchAppActivatedEventArgs::GetDeferral(v3, &v7);
     v5 = *Deferral;
     *Deferral = 0LL;
     *a2 = v5;

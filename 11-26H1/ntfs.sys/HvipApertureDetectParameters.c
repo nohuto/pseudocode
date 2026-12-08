@@ -22,7 +22,7 @@ char HvipApertureDetectParameters()
   {
     v5 = 0;
   }
-  result = HviIsKernelApertureAvailable(_RCX, _RDX);
+  result = HviIsKernelApertureAvailable();
   if ( result )
   {
     v8 = v7;

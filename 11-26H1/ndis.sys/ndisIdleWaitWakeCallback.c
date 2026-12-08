@@ -20,37 +20,35 @@ void __fastcall ndisIdleWaitWakeCallback(
         PIO_STATUS_BLOCK IoStatus)
 {
   __int64 v6; // rbx
-  __int64 Status; // r8
-  KIRQL v8; // si
-  __int64 v9; // rdx
-  __int64 v10; // rcx
+  KIRQL v7; // si
+  __int64 v8; // rdx
+  __int64 v9; // rcx
   LPGUID MessageGuid; // [rsp+20h] [rbp-28h]
-  int v12; // [rsp+28h] [rbp-20h]
+  int Status; // [rsp+28h] [rbp-20h]
 
   v6 = *((_QWORD *)Context + 556);
-  Status = (unsigned int)IoStatus->Status;
-  if ( (int)Status < 0 )
+  if ( IoStatus->Status < 0 )
   {
-    if ( (_DWORD)Status != -1073741536 )
+    if ( IoStatus->Status != -1073741536 )
     {
-      NdisUnexpectedSsError((struct _NDIS_MINIPORT_BLOCK *)Context, 6LL, Status);
+      NdisUnexpectedSsError((struct _NDIS_MINIPORT_BLOCK *)Context, 6);
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v12 = IoStatus->Status;
+        Status = IoStatus->Status;
         WPP_RECORDER_SF_dq(
           WPP_GLOBAL_Control->AutoLogContext,
           2u,
           0xFu,
           0x19u,
           (LPGUID)&WPP_63e371e5a248373aa5c809d99c379eef_Traceguids,
-          v12,
+          Status,
           Context);
       }
     }
   }
   else
   {
-    v8 = KeAcquireSpinLockRaiseToDpc(*((PKSPIN_LOCK *)Context + 556));
+    v7 = KeAcquireSpinLockRaiseToDpc(*((PKSPIN_LOCK *)Context + 556));
     if ( (*(_DWORD *)(v6 + 504) & 0xC4) == 4 )
     {
       *(_DWORD *)(v6 + 504) |= 0x40u;
@@ -59,7 +57,7 @@ void __fastcall ndisIdleWaitWakeCallback(
       {
         LODWORD(MessageGuid) = *((_DWORD *)Context + 1014);
         McTemplateK0jqx_EtwWriteTransfer(
-          v10,
+          v9,
           &DeviceWaitWakeComplete,
           (const GUID *)(Context + 4008),
           (__int64)(Context + 4008),
@@ -70,7 +68,7 @@ void __fastcall ndisIdleWaitWakeCallback(
       {
         WPP_RECORDER_SF_qZ(
           WPP_GLOBAL_Control->AutoLogContext,
-          v9,
+          v8,
           9u,
           0x18u,
           (LPGUID)&WPP_63e371e5a248373aa5c809d99c379eef_Traceguids,
@@ -79,7 +77,7 @@ void __fastcall ndisIdleWaitWakeCallback(
       }
       ndisScheduleWorkItemInternal((struct _NDIS_WORK_ITEM *)(v6 + 376));
     }
-    KeReleaseSpinLock((PKSPIN_LOCK)v6, v8);
+    KeReleaseSpinLock((PKSPIN_LOCK)v6, v7);
   }
   ndisCompleteWaitWake((struct _NDIS_MINIPORT_BLOCK *)Context);
 }

@@ -14,7 +14,7 @@
 struct tagRECT *__fastcall CalculateContentRect(struct tagRECT *__return_ptr retstr, const struct tagWND *a2, int *a3)
 {
   __int64 v3; // r9
-  __int64 v5; // rcx
+  int v5; // ecx
   int v6; // r14d
   int v7; // r13d
   int v8; // ebx
@@ -83,7 +83,7 @@ struct tagRECT *__fastcall CalculateContentRect(struct tagRECT *__return_ptr ret
   v5 = *(_DWORD *)(v3 + 288) & 0xF;
   v6 = 0;
   v7 = 0;
-  if ( (_DWORD)v5 == 3 )
+  if ( v5 == 3 )
   {
     v8 = (*(_DWORD *)(v3 + 288) >> 8) & 0x1FF;
   }
@@ -96,21 +96,20 @@ struct tagRECT *__fastcall CalculateContentRect(struct tagRECT *__return_ptr ret
     }
     v8 = v9;
   }
-  else if ( !(_DWORD)v5
+  else if ( !v5
          && (v10 = *(_QWORD *)(*((_QWORD *)a2 + 2) + 464LL)) != 0
-         && (v5 = **(_QWORD **)(v10 + 8), (*(_DWORD *)(v5 + 64) & 1) != 0) )
+         && (*(_DWORD *)(**(_QWORD **)(v10 + 8) + 64LL) & 1) != 0 )
   {
     v8 = 96;
   }
   else
   {
-    v5 = *(_QWORD *)(*((_QWORD *)a2 + 2) + 432LL);
-    v8 = *(unsigned __int16 *)(v5 + 284);
+    v8 = *(unsigned __int16 *)(*(_QWORD *)(*((_QWORD *)a2 + 2) + 432LL) + 284LL);
   }
   v11 = *(_DWORD *)(v3 + 28);
   v12 = *(_DWORD *)(v3 + 24);
   v66 = v11;
-  v13 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v5, a2);
+  v13 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
   v14 = 2;
   v63 = 2;
   if ( !ExIsResourceAcquiredSharedLite(*v13) )

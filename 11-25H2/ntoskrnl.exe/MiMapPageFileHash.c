@@ -129,8 +129,7 @@ void __fastcall MiMapPageFileHash(__int64 a1, __int64 a2, __int64 a3, int a4, un
                          DWORD2(v45) ^ (unsigned int)(unsigned __int8)(BYTE8(v45) ^ (v25
                                                                                    % *(&MiState
                                                                                      + ((*((_QWORD *)&v45 + 1) >> 16) & 3LL)
-                                                                                     + 1120))),
-                         *((__int64 *)&v45 + 1));
+                                                                                     + 1120))));
         v27 = FileHashPage;
         if ( FileHashPage == -1 )
         {

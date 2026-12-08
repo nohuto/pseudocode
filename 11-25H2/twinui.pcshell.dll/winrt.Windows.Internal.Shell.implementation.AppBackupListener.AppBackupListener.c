@@ -16,19 +16,14 @@
 
 // Hidden C++ exception states: #wind=21
 winrt::Windows::Internal::Shell::implementation::AppBackupListener *__fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListener::AppBackupListener(
-        winrt::Windows::Internal::Shell::implementation::AppBackupListener *this,
-        __int64 a2,
-        __int64 a3)
+        winrt::Windows::Internal::Shell::implementation::AppBackupListener *this)
 {
-  _QWORD *v4; // rax
-  __int64 *v5; // rax
-  GUID v7; // [rsp+20h] [rbp-28h] BYREF
-  __int64 (__fastcall **v8)(__int64, __int64 *, __int64 *); // [rsp+58h] [rbp+10h] BYREF
+  _QWORD *v2; // rax
+  __int64 *v3; // rax
+  GUID v5; // [rsp+20h] [rbp-28h] BYREF
+  __int64 (__fastcall **v6)(__int64, __int64 *, __int64 *); // [rsp+58h] [rbp+10h] BYREF
 
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::AppBackupListener,std::tuple<winrt::Windows::Internal::Shell::AppBackupListener>>::producers_base<winrt::Windows::Internal::Shell::implementation::AppBackupListener,std::tuple<winrt::Windows::Internal::Shell::AppBackupListener>>(
-    (_QWORD *)this + 11,
-    a2,
-    a3);
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::AppBackupListener,std::tuple<winrt::Windows::Internal::Shell::AppBackupListener>>::producers_base<winrt::Windows::Internal::Shell::implementation::AppBackupListener,std::tuple<winrt::Windows::Internal::Shell::AppBackupListener>>((_QWORD *)this + 11);
   winrt::immersive_shell_component::immersive_shell_component(this);
   *(_QWORD *)this = &winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::AppBackupListener>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IObjectWithSite,void>'};
   *((_QWORD *)this + 1) = &winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::DashboardTaskbarButtonSettingsManager>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IServiceProvider,void>'};
@@ -57,14 +52,14 @@ winrt::Windows::Internal::Shell::implementation::AppBackupListener *__fastcall w
   *((_QWORD *)this + 30) = 0LL;
   *((_QWORD *)this + 31) = 0LL;
   *((_QWORD *)this + 32) = 0LL;
-  v8 = (__int64 (__fastcall **)(__int64, __int64 *, __int64 *))((char *)this + 264);
+  v6 = (__int64 (__fastcall **)(__int64, __int64 *, __int64 *))((char *)this + 264);
   *((_DWORD *)this + 66) = 0;
   *((_QWORD *)this + 34) = 0LL;
   *((_QWORD *)this + 35) = 0LL;
-  v4 = std::_Allocate<16,std::_Default_allocate_traits,0>(112LL);
-  *v4 = v4;
-  v4[1] = v4;
-  *((_QWORD *)this + 34) = v4;
+  v2 = std::_Allocate<16,std::_Default_allocate_traits,0>(112LL);
+  *v2 = v2;
+  v2[1] = v2;
+  *((_QWORD *)this + 34) = v2;
   *((_QWORD *)this + 36) = 0LL;
   *((_QWORD *)this + 37) = 0LL;
   *((_QWORD *)this + 38) = 0LL;
@@ -81,11 +76,11 @@ winrt::Windows::Internal::Shell::implementation::AppBackupListener *__fastcall w
   *((_QWORD *)this + 44) = 0LL;
   _Mtx_init_in_situ((winrt::Windows::Internal::Shell::implementation::AppBackupListener *)((char *)this + 328), 2);
   *((_QWORD *)this + 45) = 0LL;
-  v8 = (__int64 (__fastcall **)(__int64, __int64 *, __int64 *))((char *)this + 368);
-  LODWORD(v8) = 0;
+  v6 = (__int64 (__fastcall **)(__int64, __int64 *, __int64 *))((char *)this + 368);
+  LODWORD(v6) = 0;
   std::_Hash<std::_Umap_traits<std::wstring,__int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,__int64>>,0>>::_Hash<std::_Umap_traits<std::wstring,__int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,__int64>>,0>>(
     (__int64)this + 368,
-    &v8);
+    &v6);
   *((_OWORD *)this + 27) = 0LL;
   *((_QWORD *)this + 56) = 0LL;
   *((_QWORD *)this + 57) = 7LL;
@@ -94,10 +89,10 @@ winrt::Windows::Internal::Shell::implementation::AppBackupListener *__fastcall w
   *((_QWORD *)this + 60) = 0LL;
   *((_QWORD *)this + 61) = 7LL;
   *((_WORD *)this + 232) = 0;
-  v5 = (__int64 *)winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v8);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 12, v5);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
-  v7 = GUID_2eea1178_e9d9_45a1_8d5c_aff70a8187f8;
-  winrt::immersive_shell_component::register_service_information<_GUID const>((__int64)this, (__int128 *)&v7);
+  v3 = (__int64 *)winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v6);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 12, v3);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
+  v5 = GUID_2eea1178_e9d9_45a1_8d5c_aff70a8187f8;
+  winrt::immersive_shell_component::register_service_information<_GUID const>((__int64)this, (__int128 *)&v5);
   return this;
 }

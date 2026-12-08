@@ -41,7 +41,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<MultitaskingViewVi
     }
     else
     {
-      if ( !InlineIsEqualGUID(v6, &GUID_6e7da126_f47e_4b81_b43f_e466cf325f58, (char *)v3 + 8) )
+      if ( !InlineIsEqualGUID(v6, &GUID_6e7da126_f47e_4b81_b43f_e466cf325f58) )
       {
         CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v9 + 8), v10, a1);
         if ( CanCastTo == -2147467262 )

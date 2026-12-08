@@ -18,7 +18,7 @@ __int64 __fastcall MiPfReferenceDataSubsection(__int64 *a1, __int64 a2)
   _QWORD *v9; // rax
   __int64 v10; // rax
 
-  result = MiAddViewsForSection((LONG **)a2, *(unsigned int *)(a2 + 44), 2u);
+  result = MiAddViewsForSection((LONG **)a2, *(unsigned int *)(a2 + 44), 2);
   v5 = result;
   if ( (int)result >= 0 )
   {

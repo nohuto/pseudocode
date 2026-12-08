@@ -11,27 +11,22 @@
 
 _QWORD *__fastcall winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper::TopLevelWindow3DWrapper(
         winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper *this,
-        struct CTopLevelWindow3D *a2,
-        __int64 a3)
+        struct CTopLevelWindow3D *a2)
 {
-  __int64 v3; // r9
-  _QWORD *v4; // r9
-  CBaseObject *v5; // r10
+  __int64 v2; // r9
+  _QWORD *v3; // r9
+  CBaseObject *v4; // r10
 
-  winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,std::tuple<winrt::Udwm::Transitions::TopLevelWindow3DWrapper,ITransitionAnimationVisualNative>>::producers_base<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,std::tuple<winrt::Udwm::Transitions::TopLevelWindow3DWrapper,ITransitionAnimationVisualNative>>(
-    (__int64)this,
-    (__int64)a2,
-    a3,
-    (__int64)this);
+  winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,std::tuple<winrt::Udwm::Transitions::TopLevelWindow3DWrapper,ITransitionAnimationVisualNative>>::producers_base<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,std::tuple<winrt::Udwm::Transitions::TopLevelWindow3DWrapper,ITransitionAnimationVisualNative>>((__int64)this);
   _InterlockedIncrement((volatile signed __int32 *)winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>((__int64)&`winrt::get_module_lock'::`2'::s_lock));
-  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v3 + 24));
-  v4[2] = &winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper::`vftable'{for `winrt::impl::root_implements<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,winrt::Udwm::Transitions::TopLevelWindow3DWrapper,ITransitionAnimationVisualNative>'};
-  *v4 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>::`vftable'{for `winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,std::tuple<winrt::Udwm::Transitions::TopLevelWindow3DWrapper,ITransitionAnimationVisualNative>>'};
-  v4[4] = v5;
-  if ( v5 )
+  std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)(v2 + 24));
+  v3[2] = &winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper::`vftable'{for `winrt::impl::root_implements<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,winrt::Udwm::Transitions::TopLevelWindow3DWrapper,ITransitionAnimationVisualNative>'};
+  *v3 = &winrt::impl::heap_implements<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>::`vftable'{for `winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,std::tuple<winrt::Udwm::Transitions::TopLevelWindow3DWrapper,ITransitionAnimationVisualNative>>'};
+  v3[4] = v4;
+  if ( v4 )
   {
-    CBaseObject::AddRef(v5);
+    CBaseObject::AddRef(v4);
   }
-  v4[5] = 0LL;
-  return v4;
+  v3[5] = 0LL;
+  return v3;
 }

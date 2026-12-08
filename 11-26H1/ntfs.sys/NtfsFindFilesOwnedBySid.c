@@ -278,7 +278,8 @@ LABEL_53:
                     *(unsigned __int16 *)(v9 + 104),
                     *(_DWORD *)(v9 + 4),
                     CallersUserId,
-                    (_DWORD)v33);
+                    (_DWORD)v33,
+                    0);
                 }
                 v15 = -1073741790;
                 if ( NtfsStatusDebugFlags )

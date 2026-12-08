@@ -22,7 +22,7 @@ void __fastcall UserDisableImeForThread(struct tagTHREADINFO *a1, char a2)
     }
     else
     {
-      PostEventMessageEx(a1, *((struct tagQ **)a1 + 58), 8LL, 0LL, 0, *v2, 0LL, 0LL);
+      PostEventMessageEx(a1, *((struct tagQ **)a1 + 58), 8u, 0LL, 0, *v2, 0LL, 0LL);
     }
   }
 }

@@ -23,48 +23,45 @@ __int64 __fastcall CreationThreadDispatcher::RunAsync<_lambda_8f2a2ffc4d06e565a8
   __int64 v6; // r10
   volatile int *v7; // rdx
   int v8; // r8d
-  __int64 v9; // r8
-  unsigned int v10; // esi
-  volatile signed __int32 **v11; // rax
-  __int64 v12; // rbx
-  volatile signed __int32 *v13; // rcx
-  unsigned int v14; // esi
-  volatile int *v16[3]; // [rsp+30h] [rbp-20h] BYREF
-  __int64 v17; // [rsp+48h] [rbp-8h] BYREF
-  volatile signed __int32 *v18; // [rsp+70h] [rbp+20h] BYREF
-  volatile int *v19; // [rsp+78h] [rbp+28h] BYREF
+  unsigned int v9; // esi
+  volatile signed __int32 **v10; // rax
+  __int64 v11; // rbx
+  volatile signed __int32 *v12; // rcx
+  unsigned int v13; // esi
+  volatile int *v15[3]; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v16; // [rsp+48h] [rbp-8h] BYREF
+  volatile signed __int32 *v17; // [rsp+70h] [rbp+20h] BYREF
+  volatile int *v18; // [rsp+78h] [rbp+28h] BYREF
 
-  v19 = a1;
-  Microsoft::WRL::ComPtr<ScreenManager>::InternalAddRef((__int64 *)&v19, a2);
-  LODWORD(v16[0]) = *(_DWORD *)v4;
+  v18 = a1;
+  Microsoft::WRL::ComPtr<ScreenManager>::InternalAddRef((__int64 *)&v18, a2);
+  LODWORD(v15[0]) = *(_DWORD *)v4;
   v5 = v4 + 8;
-  v16[1] = *(volatile int **)(v4 + 8);
-  v16[2] = *(volatile int **)(v4 + 16);
+  v15[1] = *(volatile int **)(v4 + 8);
+  v15[2] = *(volatile int **)(v4 + 16);
   *(_QWORD *)(v4 + 8) = 0LL;
   *(_QWORD *)(v4 + 16) = 0LL;
-  v17 = v6;
-  Microsoft::WRL::ComPtr<ScreenManager>::InternalAddRef(&v17, v7);
-  v9 = (unsigned int)-v8;
-  v10 = v8 != 0 ? 2 : 0;
-  v11 = Microsoft::WRL::Details::Make<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_28273f6668f79f5db2d6a9fae521721a_>,_lambda_28273f6668f79f5db2d6a9fae521721a_>(
-          &v18,
-          (__int64)v16,
-          v9);
-  v12 = (__int64)*v11;
-  *v11 = 0LL;
-  v13 = v18;
-  if ( v18 )
+  v16 = v6;
+  Microsoft::WRL::ComPtr<ScreenManager>::InternalAddRef(&v16, v7);
+  v9 = v8 != 0 ? 2 : 0;
+  v10 = Microsoft::WRL::Details::Make<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_28273f6668f79f5db2d6a9fae521721a_>,_lambda_28273f6668f79f5db2d6a9fae521721a_>(
+          &v17,
+          (__int64)v15);
+  v11 = (__int64)*v10;
+  *v10 = 0LL;
+  v12 = v17;
+  if ( v17 )
   {
-    v18 = 0LL;
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v13);
+    v17 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v12);
   }
-  v14 = SHTaskPoolQueueTask(3LL, v10, a3, 0LL, v12, 0LL);
-  if ( v12 )
+  v13 = SHTaskPoolQueueTask(3LL, v9, a3, 0LL, v11, 0LL);
+  if ( v11 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
   }
-  _lambda_28273f6668f79f5db2d6a9fae521721a_::~_lambda_28273f6668f79f5db2d6a9fae521721a_(v16);
-  Microsoft::WRL::ComPtr<CreationThreadDispatcher>::InternalRelease(&v19);
+  _lambda_28273f6668f79f5db2d6a9fae521721a_::~_lambda_28273f6668f79f5db2d6a9fae521721a_(v15);
+  Microsoft::WRL::ComPtr<CreationThreadDispatcher>::InternalRelease(&v18);
   std::shared_ptr<UwpAppEngagementPackageInfo>::~shared_ptr<UwpAppEngagementPackageInfo>(v5);
-  return v14;
+  return v13;
 }

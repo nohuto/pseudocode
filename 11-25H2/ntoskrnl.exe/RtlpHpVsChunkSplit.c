@@ -101,39 +101,37 @@ __int64 __fastcall RtlpHpVsChunkSplit(
   unsigned __int64 v86; // rax
   unsigned int v87; // r9d
   unsigned int v88; // r8d
-  unsigned int v89; // edx
-  __int64 v90; // r9
-  unsigned __int64 v91; // rsi
-  unsigned __int64 v92; // rdx
-  unsigned __int64 v93; // rdx
-  __int64 v94; // r10
-  unsigned __int64 v95; // rax
-  __int64 v96; // r8
-  __int64 v97; // r15
-  __int64 *v98; // rcx
-  int v99; // eax
-  char *v100; // r12
-  int v101; // r15d
-  char v102; // r8
-  __int64 v103; // rcx
-  unsigned int v104; // edx
-  unsigned __int64 v105; // r8
-  unsigned int v106; // [rsp+34h] [rbp-64h]
-  __int64 v107; // [rsp+38h] [rbp-60h]
-  unsigned int v108; // [rsp+40h] [rbp-58h]
-  __int128 v109; // [rsp+48h] [rbp-50h] BYREF
-  __int64 v110; // [rsp+58h] [rbp-40h]
-  int v111; // [rsp+A0h] [rbp+8h]
-  unsigned int v112; // [rsp+A0h] [rbp+8h]
-  __int64 v113; // [rsp+A0h] [rbp+8h]
-  _DWORD *v114; // [rsp+A0h] [rbp+8h]
-  char *v115; // [rsp+A0h] [rbp+8h]
-  unsigned int v116; // [rsp+A0h] [rbp+8h]
-  unsigned int v118; // [rsp+B0h] [rbp+18h]
+  unsigned __int64 v89; // rsi
+  unsigned __int64 v90; // rdx
+  unsigned __int64 v91; // rdx
+  __int64 v92; // r10
+  unsigned __int64 v93; // rax
+  __int64 v94; // r8
+  __int64 v95; // r15
+  __int64 *v96; // rcx
+  int v97; // eax
+  char *v98; // r12
+  int v99; // r15d
+  char v100; // r8
+  __int64 v101; // rcx
+  unsigned int v102; // edx
+  unsigned __int64 v103; // r8
+  unsigned int v104; // [rsp+34h] [rbp-64h]
+  __int64 v105; // [rsp+38h] [rbp-60h]
+  unsigned int v106; // [rsp+40h] [rbp-58h]
+  __int128 v107; // [rsp+48h] [rbp-50h] BYREF
+  __int64 v108; // [rsp+58h] [rbp-40h]
+  int v109; // [rsp+A0h] [rbp+8h]
+  unsigned int v110; // [rsp+A0h] [rbp+8h]
+  __int64 v111; // [rsp+A0h] [rbp+8h]
+  _DWORD *v112; // [rsp+A0h] [rbp+8h]
+  char *v113; // [rsp+A0h] [rbp+8h]
+  unsigned int v114; // [rsp+A0h] [rbp+8h]
+  unsigned int v116; // [rsp+B0h] [rbp+18h]
   unsigned int i; // [rsp+B0h] [rbp+18h]
-  unsigned int v120; // [rsp+B0h] [rbp+18h]
-  unsigned int v121; // [rsp+C0h] [rbp+28h]
-  unsigned int v122; // [rsp+C0h] [rbp+28h]
+  unsigned int v118; // [rsp+B0h] [rbp+18h]
+  unsigned int v119; // [rsp+C0h] [rbp+28h]
+  unsigned int v120; // [rsp+C0h] [rbp+28h]
 
   v7 = WORD1(RtlpHpHeapGlobals) ^ WORD1(a4) ^ *(unsigned __int16 *)(a4 + 2);
   v10 = a4;
@@ -185,87 +183,87 @@ __int64 __fastcall RtlpHpVsChunkSplit(
     v23 = v19;
   }
   LODWORD(v24) = v22;
-  v106 = v22;
+  v104 = v22;
   *(_BYTE *)(a4 + 6) = BYTE6(a4) ^ BYTE6(RtlpHpHeapGlobals) ^ 1;
-  v118 = v23;
-  v111 = (unsigned __int8)(RtlpHpHeapGlobals ^ (v13 >> 12) ^ v10);
-  *(_DWORD *)(a4 + 8) = v111;
+  v116 = v23;
+  v109 = (unsigned __int8)(RtlpHpHeapGlobals ^ (v13 >> 12) ^ v10);
+  *(_DWORD *)(a4 + 8) = v109;
   v25 = 16 * v22 + 32;
   if ( !v23 )
   {
     v25 = 16 * v22;
   }
-  v121 = v22;
+  v119 = v22;
   v26 = 0xFFFFFFFFFFFFFFFFuLL >> (63 - (unsigned __int8)((unsigned __int64)(v25 + v13 - 1) >> 12));
   v27 = v23;
   v28 = (*(_QWORD *)(a3 + 16) ^ (-1LL << (v13 >> 12)) & v26) & (-1LL << (v13 >> 12)) & v26;
   if ( v28 )
   {
-    *(_DWORD *)(a4 + 8) = v111 | 0x200;
+    *(_DWORD *)(a4 + 8) = v109 | 0x200;
     if ( (*(_BYTE *)(a1 + 5) & 1) == 0 )
     {
       RtlpHpReleaseQueuedLockExclusive(*(unsigned __int8 *)(a1 + 3), a6);
     }
-    v115 = (char *)(a1 + 5);
-    _BitScanForward64(&v93, v28);
-    v108 = __popcnt(v28);
-    v110 = 0LL;
-    v94 = a3 + (unsigned int)((_DWORD)v93 << 12);
-    _BitScanReverse64(&v95, v28);
-    LODWORD(v95) = v95 - v93;
-    v107 = v94;
-    v109 = 0LL;
-    v96 = (unsigned int)(((_DWORD)v95 + 1) << 12);
-    v122 = ((_DWORD)v95 + 1) << 12;
-    v97 = ((1LL << ((unsigned __int8)v95 + 1)) - 1) << v93;
+    v113 = (char *)(a1 + 5);
+    _BitScanForward64(&v91, v28);
+    v106 = __popcnt(v28);
+    v108 = 0LL;
+    v92 = a3 + (unsigned int)((_DWORD)v91 << 12);
+    _BitScanReverse64(&v93, v28);
+    LODWORD(v93) = v93 - v91;
+    v105 = v92;
+    v107 = 0LL;
+    v94 = (unsigned int)(((_DWORD)v93 + 1) << 12);
+    v120 = ((_DWORD)v93 + 1) << 12;
+    v95 = ((1LL << ((unsigned __int8)v93 + 1)) - 1) << v91;
     if ( (*(_BYTE *)(a1 + 5) & 1) == 0 )
     {
-      RtlpHpAcquireQueuedLockExclusive((int *)(a3 + 24), *(unsigned __int8 *)(a1 + 3), (__int64)&v109);
-      v94 = v107;
-      v96 = v122;
+      RtlpHpAcquireQueuedLockExclusive((int *)(a3 + 24), *(unsigned __int8 *)(a1 + 3), (__int64)&v107);
+      v92 = v105;
+      v94 = v120;
     }
-    v98 = (__int64 *)(*(_QWORD *)(a1 + 8) ^ a1);
+    v96 = (__int64 *)(*(_QWORD *)(a1 + 8) ^ a1);
     if ( (__int64 (__fastcall *)(__int64 *, __int64, unsigned int, _DWORD *))(a1 ^ RtlpHpHeapGlobals ^ *(_QWORD *)(a1 + 32)) == RtlpHpSegLfhVsCommit )
     {
-      v99 = RtlpHpSegLfhVsCommit(v98, v94, v96, 0LL);
+      v97 = RtlpHpSegLfhVsCommit(v96, v92, v94, 0LL);
     }
     else
     {
-      v99 = guard_dispatch_icall_no_overrides((__int64)v98, v94, v96, 0LL);
+      v97 = guard_dispatch_icall_no_overrides((__int64)v96, v92, v94, 0LL);
     }
-    v100 = (char *)(a1 + 5);
+    v98 = (char *)(a1 + 5);
+    if ( v97 < 0 )
+    {
+      v99 = v97;
+    }
+    else
+    {
+      *(_QWORD *)(a3 + 16) |= v95;
+      _InterlockedAdd64((volatile signed __int64 *)(a1 + 80), v106);
+      v99 = 0;
+      v98 = (char *)(a1 + 5);
+    }
+    v100 = *v113;
+    if ( (*v113 & 1) == 0 )
+    {
+      RtlpHpReleaseQueuedLockExclusive(*(unsigned __int8 *)(a1 + 3), (__int64)&v107);
+      v100 = *v98;
+    }
+    LODWORD(v24) = v104;
+    v114 = v116;
+    v119 = v104;
     if ( v99 < 0 )
     {
-      v101 = v99;
-    }
-    else
-    {
-      *(_QWORD *)(a3 + 16) |= v97;
-      _InterlockedAdd64((volatile signed __int64 *)(a1 + 80), v108);
-      v101 = 0;
-      v100 = (char *)(a1 + 5);
-    }
-    v102 = *v115;
-    if ( (*v115 & 1) == 0 )
-    {
-      RtlpHpReleaseQueuedLockExclusive(*(unsigned __int8 *)(a1 + 3), (__int64)&v109);
-      v102 = *v100;
-    }
-    LODWORD(v24) = v106;
-    v116 = v118;
-    v121 = v106;
-    if ( v101 < 0 )
-    {
-      v121 = 0;
-      v116 = v106 + v118;
+      v119 = 0;
+      v114 = v104 + v116;
       LODWORD(v24) = 0;
     }
-    if ( (v102 & 1) == 0 )
+    if ( (v100 & 1) == 0 )
     {
       RtlpHpAcquireQueuedLockExclusive((int *)(a2 + 8), *(unsigned __int8 *)(a1 + 3), a6);
     }
     *(_DWORD *)(a4 + 8) &= ~0x200u;
-    v27 = v116;
+    v27 = v114;
   }
   *(_WORD *)(a4 + 2) = WORD1(RtlpHpHeapGlobals) ^ v24 ^ HIWORD(v10);
   if ( !v27 )
@@ -290,7 +288,7 @@ __int64 __fastcall RtlpHpVsChunkSplit(
     v33 = (unsigned __int16)((RtlpHpHeapGlobals ^ *(_QWORD *)v30 ^ v30) >> 32);
     v34 = ((unsigned int)RtlpHpHeapGlobals ^ *(_DWORD *)v30 ^ (unsigned int)v30) >> 16;
     v35 = v34;
-    v112 = v34;
+    v110 = v34;
     *(_BYTE *)(v30 + 6) = BYTE6(RtlpHpHeapGlobals) ^ BYTE6(v30);
     if ( v33 )
     {
@@ -326,15 +324,15 @@ __int64 __fastcall RtlpHpVsChunkSplit(
         v32 = a3 + 48;
         v30 = v36;
         v35 += WORD1(v37);
-        v34 = v112;
+        v34 = v110;
       }
     }
     v43 = *(_WORD *)(a3 + 32);
     v44 = v30 + 16LL * v35;
     if ( v44 < v32 + 16LL * v43 )
     {
-      v113 = RtlpHpHeapGlobals ^ *(_QWORD *)v44 ^ v44;
-      if ( (v113 & 0xFF000000000000LL) == 0 )
+      v111 = RtlpHpHeapGlobals ^ *(_QWORD *)v44 ^ v44;
+      if ( (v111 & 0xFF000000000000LL) == 0 )
       {
         RtlRbRemoveNode((PRTL_RB_TREE)(a2 + 16), (PRTL_BALANCED_NODE)(v44 + 8));
         v45 = *(__int16 *)(a1 + 6);
@@ -359,34 +357,34 @@ __int64 __fastcall RtlpHpVsChunkSplit(
         }
         v32 = a3 + 48;
         v43 = *(_WORD *)(a3 + 32);
-        v35 += WORD1(v113);
+        v35 += WORD1(v111);
       }
     }
     if ( (*(_BYTE *)(a1 + 4) & 1) != 0 )
     {
       v50 = v30 + 16LL * v35;
-      v114 = (_DWORD *)v50;
+      v112 = (_DWORD *)v50;
       if ( v50 < v32 + 16LL * v43 )
       {
         v51 = RtlpHpHeapGlobals ^ *(_QWORD *)v50 ^ v50;
         if ( (v51 & 0xFF000000000000LL) == 0 )
         {
           RtlRbRemoveNode((PRTL_RB_TREE)(a2 + 16), (PRTL_BALANCED_NODE)(v50 + 8));
-          v52 = ((_DWORD)v114 - a3 + 4127) & 0xFFFFF000;
+          v52 = ((_DWORD)v112 - a3 + 4127) & 0xFFFFF000;
           v53 = *(__int16 *)(a1 + 6);
-          v55 = (((_DWORD)v114 + 16 * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v114 ^ *v114) >> 16)) - a3) & 0xFFFFF000)
+          v55 = (((_DWORD)v112 + 16 * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v112 ^ *v112) >> 16)) - a3) & 0xFFFFF000)
               - v52;
-          if ( v52 >= (((_DWORD)v114
-                      + 16 * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v114 ^ *v114) >> 16))
+          if ( v52 >= (((_DWORD)v112
+                      + 16 * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v112 ^ *v112) >> 16))
                       - (_DWORD)a3) & 0xFFFFF000) )
           {
             v55 = 0;
           }
-          v54 = 16 * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v114 ^ *v114) >> 16));
+          v54 = 16 * (WORD1(RtlpHpHeapGlobals) ^ (((unsigned int)v112 ^ *v112) >> 16));
           v56 = ((unsigned __int64)(v54 + 4095) >> 12)
-              + (unsigned __int16)(RtlpHpHeapGlobals ^ (unsigned __int16)v114 ^ *v114)
+              + (unsigned __int16)(RtlpHpHeapGlobals ^ (unsigned __int16)v112 ^ *v112)
               - (v55 >> 12)
-              - ((v54 + (unsigned __int64)((unsigned __int16)v114 & 0xFFF) + 4095) >> 12);
+              - ((v54 + (unsigned __int64)((unsigned __int16)v112 & 0xFFF) + 4095) >> 12);
           if ( (_WORD)v53 )
           {
             _InterlockedAdd64((volatile signed __int64 *)(v53 + a1 + 32), v56);
@@ -401,17 +399,17 @@ __int64 __fastcall RtlpHpVsChunkSplit(
     }
     if ( v34 != v35 )
     {
-      v92 = v30 + 16LL * v35;
+      v90 = v30 + 16LL * v35;
       *(_WORD *)(v30 + 2) = WORD1(RtlpHpHeapGlobals) ^ v35 ^ WORD1(v30);
-      if ( v92 < a3 + 48 + 16LL * *(unsigned __int16 *)(a3 + 32) )
+      if ( v90 < a3 + 48 + 16LL * *(unsigned __int16 *)(a3 + 32) )
       {
-        *(_WORD *)(v92 + 4) = WORD2(RtlpHpHeapGlobals) ^ WORD2(v92) ^ v35;
+        *(_WORD *)(v90 + 4) = WORD2(RtlpHpHeapGlobals) ^ WORD2(v90) ^ v35;
       }
     }
     if ( v35 == *(unsigned __int16 *)(a3 + 32) )
     {
       RtlpHpVsSubsegmentCleanup(a1, a3);
-      return v121;
+      return v119;
     }
     if ( v35 <= i )
     {
@@ -423,20 +421,18 @@ __int64 __fastcall RtlpHpVsChunkSplit(
     {
       break;
     }
-    v89 = v88 - v87;
-    v90 = v87 >> 12;
-    v91 = *(_QWORD *)(a3 + 16) & (-1LL << v90) & (0xFFFFFFFFFFFFFFFFuLL >> (63
-                                                                          - (unsigned __int8)((unsigned __int64)(v88 - 1) >> 12)));
-    if ( v89 < 0x1000 )
+    v89 = *(_QWORD *)(a3 + 16) & (-1LL << (v87 >> 12)) & (0xFFFFFFFFFFFFFFFFuLL >> (63
+                                                                                  - (unsigned __int8)((unsigned __int64)(v88 - 1) >> 12)));
+    if ( v88 - v87 < 0x1000 )
     {
       break;
     }
-    if ( !v91 )
+    if ( !v89 )
     {
       break;
     }
-    v120 = __popcnt(v91);
-    if ( !(unsigned int)RtlpHpVsCommitLimitCheck(a1, a3, v120, v90) )
+    v118 = __popcnt(v89);
+    if ( !(unsigned int)RtlpHpVsCommitLimitCheck(a1, a3, v118) )
     {
       break;
     }
@@ -446,7 +442,7 @@ __int64 __fastcall RtlpHpVsChunkSplit(
     {
       RtlpHpReleaseQueuedLockExclusive(*(unsigned __int8 *)(a1 + 3), a6);
     }
-    RtlpHpVsSubsegmentCommitPages(a1, a3, v91, v120, 0);
+    RtlpHpVsSubsegmentCommitPages(a1, a3, v89, v118, 0);
     if ( (*(_BYTE *)(a1 + 5) & 1) == 0 )
     {
       RtlpHpAcquireQueuedLockExclusive((int *)(a2 + 8), *(unsigned __int8 *)(a1 + 3), a6);
@@ -461,18 +457,18 @@ __int64 __fastcall RtlpHpVsChunkSplit(
                                                     * (unsigned __int64)(WORD1(RtlpHpHeapGlobals) ^ WORD1(v30) ^ *(unsigned __int16 *)(v30 + 2)) )
   {
     v57 = ((v30 + 4111) & 0xFFFFFFFFFFFFF000uLL) - 32;
-    v103 = (__int64)(v57 - v30) >> 4;
-    v104 = (WORD1(RtlpHpHeapGlobals) ^ WORD1(v30) ^ *(unsigned __int16 *)(v30 + 2)) - v103;
-    *(_WORD *)(v30 + 2) = WORD1(RtlpHpHeapGlobals) ^ v103 ^ WORD1(v30);
+    v101 = (__int64)(v57 - v30) >> 4;
+    v102 = (WORD1(RtlpHpHeapGlobals) ^ WORD1(v30) ^ *(unsigned __int16 *)(v30 + 2)) - v101;
+    *(_WORD *)(v30 + 2) = WORD1(RtlpHpHeapGlobals) ^ v101 ^ WORD1(v30);
     *(_OWORD *)v57 = 0LL;
     *(_OWORD *)(v57 + 16) = 0LL;
-    *(_WORD *)(v57 + 2) = v104;
-    v105 = v57 + 16LL * v104;
-    *(_WORD *)(v57 + 4) = v103;
+    *(_WORD *)(v57 + 2) = v102;
+    v103 = v57 + 16LL * v102;
+    *(_WORD *)(v57 + 4) = v101;
     *(_QWORD *)v57 ^= RtlpHpHeapGlobals ^ v57;
-    if ( v105 < a3 + 16 * (*(unsigned __int16 *)(a3 + 32) + 3LL) )
+    if ( v103 < a3 + 16 * (*(unsigned __int16 *)(a3 + 32) + 3LL) )
     {
-      *(_WORD *)(v105 + 4) = WORD2(RtlpHpHeapGlobals) ^ WORD2(v105) ^ v104;
+      *(_WORD *)(v103 + 4) = WORD2(RtlpHpHeapGlobals) ^ WORD2(v103) ^ v102;
     }
   }
   else
@@ -662,5 +658,5 @@ LABEL_127:
   v85 = 0;
 LABEL_74:
   RtlRbInsertNodeEx(v68 + 1, (PRTL_BALANCED_NODE)Root, v85, (PRTL_BALANCED_NODE)(v30 + 8));
-  return v121;
+  return v119;
 }

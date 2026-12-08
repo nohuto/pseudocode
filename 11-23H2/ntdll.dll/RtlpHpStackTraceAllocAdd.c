@@ -59,7 +59,7 @@ __int64 __fastcall RtlpHpStackTraceAllocAdd(__int64 a1, __int64 a2, __int64 a3)
     v12 = 4LL;
   }
   v13 = 0;
-  v14 = RtlpHpStackDbAllocRoutine(8LL * (unsigned int)v12, 0LL);
+  v14 = RtlpHpStackDbAllocRoutine(8LL * (unsigned int)v12);
   if ( v14 )
   {
     if ( (((_DWORD)v12 - 1) & (unsigned int)v12) != 0 )
@@ -124,7 +124,7 @@ __int64 __fastcall RtlpHpStackTraceAllocAdd(__int64 a1, __int64 a2, __int64 a3)
     *(_DWORD *)(a1 + 20) = v11;
     if ( v21 )
     {
-      RtlpHpStackDbFreeRoutine(v21, 0LL);
+      RtlpHpStackDbFreeRoutine(v21);
       v11 = *(_DWORD *)(a1 + 20);
     }
     goto LABEL_25;

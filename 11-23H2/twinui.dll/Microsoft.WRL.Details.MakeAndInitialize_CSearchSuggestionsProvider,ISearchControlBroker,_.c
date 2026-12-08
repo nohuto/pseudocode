@@ -61,8 +61,7 @@ LABEL_5:
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,IInspectable,IServiceProvider,IWeakReferenceSource,ISearchControlBroker,ISearchControlBrokerLocal,ISearchTypeAheadEventsSink,Windows::Foundation::IClosable>::CanCastTo(
                   v5,
-                  v10,
-                  (__int64)a1);
+                  v10);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)*a1 + 8LL))(*a1);

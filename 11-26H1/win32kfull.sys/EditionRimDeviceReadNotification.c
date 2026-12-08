@@ -9,33 +9,29 @@
  *     FindRimDevBackedDeviceInfo
  */
 
-__int64 __fastcall EditionRimDeviceReadNotification(CHAR *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall EditionRimDeviceReadNotification(CHAR *a1, __int64 a2, unsigned int a3, __int64 a4)
 {
-  unsigned int v6; // edi
   __int64 result; // rax
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rcx
-  struct RawInputManagerDeviceObject *v12; // rbx
-  InteractiveControlManager *v13; // rax
-  struct InkProcessor *v14; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v9; // rcx
+  struct RawInputManagerDeviceObject *v10; // rbx
+  InteractiveControlManager *v11; // rax
+  struct InkProcessor *v12; // [rsp+20h] [rbp-18h] BYREF
 
-  v6 = a3;
-  result = FindRimDevBackedDeviceInfo(a4, 0, a3);
-  if ( result || (result = FindRimDevBackedDeviceInfo(a4, 1u, v9)) != 0 )
+  result = FindRimDevBackedDeviceInfo(a4, 0LL);
+  if ( result || (result = FindRimDevBackedDeviceInfo(a4, 1LL)) != 0 )
   {
-    v11 = *(unsigned int *)(result + 184);
-    if ( (v11 & 0x100) != 0 )
+    v9 = *(unsigned int *)(result + 184);
+    if ( (v9 & 0x100) != 0 )
     {
-      v12 = *(struct RawInputManagerDeviceObject **)(result + 32);
-      v13 = InteractiveControlManager::Instance(v11, v8, v9, v10);
-      return InteractiveControlManager::OnInputReport(v13, v12, a1, v6);
+      v10 = *(struct RawInputManagerDeviceObject **)(result + 32);
+      v11 = InteractiveControlManager::Instance(v9, v8);
+      return InteractiveControlManager::OnInputReport(v11, v10, a1, a3);
     }
-    else if ( (v11 & 0x200) != 0 )
+    else if ( (v9 & 0x200) != 0 )
     {
-      v14 = 0LL;
-      return GetInkProcessor(&v14, v8, v9);
+      v12 = 0LL;
+      return GetInkProcessor(&v12, v8);
     }
   }
   return result;

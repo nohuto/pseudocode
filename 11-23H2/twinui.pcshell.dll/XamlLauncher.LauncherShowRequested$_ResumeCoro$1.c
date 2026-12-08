@@ -59,12 +59,11 @@ void __fastcall XamlLauncher::LauncherShowRequested__ResumeCoro_1(char *a1)
   __int64 v18; // r12
   __int64 v19; // rax
   int started; // eax
-  __int64 v21; // rdx
-  int v22; // [rsp+20h] [rbp-B8h]
+  int v21; // [rsp+20h] [rbp-B8h]
   HWND hWndFrom; // [rsp+30h] [rbp-A8h]
   HWND hWndFroma; // [rsp+30h] [rbp-A8h]
-  __int64 v26; // [rsp+50h] [rbp-88h]
-  void (__fastcall *v27)(__int64, __int64, __int64, HWND); // [rsp+58h] [rbp-80h]
+  __int64 v25; // [rsp+50h] [rbp-88h]
+  void (__fastcall *v26)(__int64, __int64, __int64, HWND); // [rsp+58h] [rbp-80h]
   wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+0h]
 
   try
@@ -87,7 +86,7 @@ void __fastcall XamlLauncher::LauncherShowRequested__ResumeCoro_1(char *a1)
                (__int64)(a1 + 40),
                (__int64 *)(v2 + 496));
         *((_QWORD *)a1 + 4) = v4;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v4) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -108,7 +107,7 @@ LABEL_6:
             1881LL,
             (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
             (const char *)0x80070490LL,
-            v22);
+            v21);
         }
         XamlLauncher::RepairWNFStalenessIfNecessary(*(XamlLauncher **)(a1 + 193));
         v6 = (__int64 *)(*((_QWORD *)a1 + 22) + 192LL);
@@ -169,16 +168,16 @@ LABEL_6:
           v18 = *(_QWORD *)(v5 + 184);
           if ( v18 )
           {
-            v27 = *(void (__fastcall **)(__int64, __int64, __int64, HWND))(*(_QWORD *)v18 + 152LL);
+            v26 = *(void (__fastcall **)(__int64, __int64, __int64, HWND))(*(_QWORD *)v18 + 152LL);
             hWndFroma = (HWND)*((_QWORD *)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::AnimationData(
                                             (_QWORD *)a1 + 15,
                                             (_OWORD *)a1 + 8)
                               + 1);
-            v26 = *(_QWORD *)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::AnimationData(
+            v25 = *(_QWORD *)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::AnimationData(
                                (_QWORD *)a1 + 15,
                                (_OWORD *)a1 + 9);
             v19 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::EdgeGestureOffset((__int64 *)a1 + 15);
-            v27(v18, v19, v26, hWndFroma);
+            v26(v18, v19, v25, hWndFroma);
           }
         }
         else if ( v10 == 16 )
@@ -194,12 +193,9 @@ LABEL_6:
             1923LL,
             (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
             (const char *)(unsigned int)started,
-            v22);
+            v21);
         }
-        LOBYTE(v21) = 1;
-        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          v6,
-          v21);
+        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(v6);
         winrt::impl::consume_Windows_Foundation_IDeferral<winrt::Windows::Foundation::IDeferral>::Complete((_QWORD *)a1 + 2);
         winrt::com_ptr<XamlLauncher>::release_ref((volatile signed __int32 **)a1 + 3);
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 16));

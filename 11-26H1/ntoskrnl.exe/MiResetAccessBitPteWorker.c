@@ -40,9 +40,7 @@ _DWORD *__fastcall MiResetAccessBitPteWorker(
      && ((*(_DWORD *)(a4 + 32) & 0x8000000) == 0
       || a4 >= 0xFFFFDE0000000000uLL
       && a4 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-      && !MiIsDecayPfn(
-            (__int64)(a4 + 0x220000000000LL) / 48,
-            (__int64)((unsigned __int128)((__int64)(a4 + 0x220000000000LL) * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+      && !MiIsDecayPfn((__int64)(a4 + 0x220000000000LL) / 48)
       && ((v18 & 0x70000) == 0x60000 || (unsigned int)MiGetPfnSlabType(a4) != 9))
       ? (v19 = HIBYTE(v18) & 7)
       : (v19 = 5),

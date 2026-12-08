@@ -15,7 +15,7 @@ __int64 __fastcall MmCreateSectionEx(
         _QWORD *a1,
         __int64 a2,
         __int64 a3,
-        unsigned int a4,
+        int a4,
         unsigned int a5,
         unsigned __int64 a6,
         __int64 a7,
@@ -31,9 +31,9 @@ __int64 __fastcall MmCreateSectionEx(
   unsigned __int8 v16; // bp
   void *v17; // r14
   char v18; // bl
-  unsigned int SessionId; // eax
+  int SessionId; // eax
   char v20; // dl
-  unsigned int v21; // ebx
+  unsigned int Section; // ebx
   __int128 v22; // [rsp+70h] [rbp-58h] BYREF
   int v23; // [rsp+80h] [rbp-48h]
   char v24; // [rsp+84h] [rbp-44h]
@@ -69,12 +69,25 @@ __int64 __fastcall MmCreateSectionEx(
     {
       v20 = v18;
     }
-    v21 = MiCreateSection(a1, a2, a3, a4, a5, v20, (__int64)v17, v16, a6, a7, PreviousMode, SessionId, &v22);
+    Section = MiCreateSection(
+                a1,
+                a2,
+                a3,
+                a4,
+                a5,
+                v20,
+                (__int64)v17,
+                v16,
+                a6,
+                a7,
+                PreviousMode,
+                SessionId,
+                (__int64)&v22);
     if ( v17 )
     {
       ObfDereferenceObject(v17);
     }
-    return v21;
+    return Section;
   }
   return result;
 }

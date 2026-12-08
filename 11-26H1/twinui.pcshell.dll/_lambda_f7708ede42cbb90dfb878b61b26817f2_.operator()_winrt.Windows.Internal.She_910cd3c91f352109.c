@@ -17,46 +17,41 @@ void __fastcall lambda_f7708ede42cbb90dfb878b61b26817f2_::operator()_winrt::Wind
         IUnknownVtbl *a2,
         __int64 *a3)
 {
-  __int64 v4; // rdx
-  __int64 v5; // r8
   IUnknownVtbl *lpVtbl; // rbx
   char Results; // al
   HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rsi
-  bool v9; // zf
-  __int64 v10; // rax
-  void (__fastcall *v11)(HRESULT (__cdecl *)(IUnknown *, const IID *const, void **), _QWORD *); // rdi
-  _QWORD *v12; // rax
-  volatile signed __int32 *v13; // [rsp+40h] [rbp+8h] BYREF
-  struct IUnknown v14; // [rsp+48h] [rbp+10h] BYREF
+  bool v7; // zf
+  __int64 v8; // rax
+  void (__fastcall *v9)(HRESULT (__cdecl *)(IUnknown *, const IID *const, void **), _QWORD *); // rdi
+  _QWORD *v10; // rax
+  volatile signed __int32 *v11; // [rsp+40h] [rbp+8h] BYREF
+  struct IUnknown v12; // [rsp+48h] [rbp+10h] BYREF
 
-  v14.lpVtbl = a2;
-  winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(a1, &v14);
-  lpVtbl = v14.lpVtbl;
-  if ( v14.lpVtbl )
+  v12.lpVtbl = a2;
+  winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(a1, &v12);
+  lpVtbl = v12.lpVtbl;
+  if ( v12.lpVtbl )
   {
     Results = winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<bool>,bool>::GetResults(a3);
     QueryInterface = lpVtbl[1].QueryInterface;
-    v9 = Results == 0;
-    v10 = *(_QWORD *)QueryInterface;
-    if ( v9 )
+    v7 = Results == 0;
+    v8 = *(_QWORD *)QueryInterface;
+    if ( v7 )
     {
-      v11 = *(void (__fastcall **)(HRESULT (__cdecl *)(IUnknown *, const IID *const, void **), _QWORD *))(v10 + 40);
+      v9 = *(void (__fastcall **)(HRESULT (__cdecl *)(IUnknown *, const IID *const, void **), _QWORD *))(v8 + 40);
     }
     else
     {
-      v11 = *(void (__fastcall **)(HRESULT (__cdecl *)(IUnknown *, const IID *const, void **), _QWORD *))(v10 + 32);
+      v9 = *(void (__fastcall **)(HRESULT (__cdecl *)(IUnknown *, const IID *const, void **), _QWORD *))(v8 + 32);
     }
-    v12 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+    v10 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
             (__int64 **)a3,
-            &v13);
-    v11(QueryInterface, v12);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
+            &v11);
+    v9(QueryInterface, v10);
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v11);
   }
   if ( lpVtbl )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v14,
-      v4,
-      v5);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v12);
   }
 }

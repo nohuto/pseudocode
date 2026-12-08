@@ -240,7 +240,7 @@ NTSTATUS __stdcall EtwWriteEx(
         PEVENT_DATA_DESCRIPTOR UserData)
 {
   char v10; // r14
-  __int64 v12; // r9
+  NTSTATUS v12; // r9d
   __int64 v13; // rax
   void *v14; // rdi
   unsigned __int8 v15; // r10
@@ -263,7 +263,7 @@ NTSTATUS __stdcall EtwWriteEx(
 
   v29 = 0LL;
   v10 = Filter;
-  v12 = 0LL;
+  v12 = 0;
   v31 = 0LL;
   v32 = 0LL;
   if ( !RegHandle )
@@ -277,56 +277,52 @@ NTSTATUS __stdcall EtwWriteEx(
     v14 = 0LL;
   }
   if ( *(_BYTE *)(RegHandle + 100)
-    && EtwpLevelKeywordEnabled(
-         *(_QWORD *)(RegHandle + 32) + 96LL,
-         EventDescriptor->Level,
-         EventDescriptor->Keyword,
-         0LL) )
+    && EtwpLevelKeywordEnabled(*(_QWORD *)(RegHandle + 32) + 96LL, EventDescriptor->Level, EventDescriptor->Keyword) )
   {
-    v12 = (unsigned int)EtwpEventWriteFull(
-                          v16,
-                          v15,
-                          v10,
-                          Flags,
-                          (__int16 *)EventDescriptor,
-                          0,
-                          0,
-                          (GUID *)ActivityId,
-                          RelatedActivityId,
-                          UserDataCount,
-                          (char *)UserData,
-                          0LL,
-                          (__int64)&v31,
-                          0LL,
-                          *(_WORD *)(RegHandle + 98),
-                          v14,
-                          &v29);
+    v12 = EtwpEventWriteFull(
+            v16,
+            v15,
+            v10,
+            Flags,
+            (__int16 *)EventDescriptor,
+            0,
+            0,
+            (GUID *)ActivityId,
+            RelatedActivityId,
+            UserDataCount,
+            (char *)UserData,
+            0LL,
+            (__int64)&v31,
+            0LL,
+            *(_WORD *)(RegHandle + 98),
+            v14,
+            &v29);
   }
   if ( *(_BYTE *)(RegHandle + 101) )
   {
     Keyword = EventDescriptor->Keyword;
     Level = EventDescriptor->Level;
     v30 = *(_QWORD *)(RegHandle + 40);
-    if ( EtwpLevelKeywordEnabled(v30 + 96, Level, Keyword, v12) )
+    if ( EtwpLevelKeywordEnabled(v30 + 96, Level, Keyword) )
     {
-      v12 = (unsigned int)EtwpEventWriteFull(
-                            *(_QWORD **)(RegHandle + 32),
-                            v21,
-                            v10,
-                            Flags,
-                            (__int16 *)EventDescriptor,
-                            0,
-                            0,
-                            (GUID *)ActivityId,
-                            RelatedActivityId,
-                            UserDataCount,
-                            v22,
-                            0LL,
-                            (__int64)&v31,
-                            v30,
-                            *(_WORD *)(RegHandle + 98),
-                            v14,
-                            &v29);
+      v12 = EtwpEventWriteFull(
+              *(_QWORD **)(RegHandle + 32),
+              v21,
+              v10,
+              Flags,
+              (__int16 *)EventDescriptor,
+              0,
+              0,
+              (GUID *)ActivityId,
+              RelatedActivityId,
+              UserDataCount,
+              v22,
+              0LL,
+              (__int64)&v31,
+              v30,
+              *(_WORD *)(RegHandle + 98),
+              v14,
+              &v29);
     }
   }
   v17 = *(_QWORD *)(RegHandle + 32);
@@ -338,26 +334,26 @@ NTSTATUS __stdcall EtwWriteEx(
     if ( v23 )
     {
       v26 = (char *)UserData;
-      if ( EtwpLevelKeywordEnabled(*(_QWORD *)(v17 + 400) + 96LL, EventDescriptor->Level, EventDescriptor->Keyword, v12) )
+      if ( EtwpLevelKeywordEnabled(*(_QWORD *)(v17 + 400) + 96LL, EventDescriptor->Level, EventDescriptor->Keyword) )
       {
-        v12 = (unsigned int)EtwpEventWriteFull(
-                              v25,
-                              v24,
-                              0,
-                              Flags,
-                              (__int16 *)EventDescriptor,
-                              0,
-                              0,
-                              (GUID *)ActivityId,
-                              RelatedActivityId,
-                              UserDataCount,
-                              (char *)UserData,
-                              0LL,
-                              (__int64)&v31,
-                              0LL,
-                              *(_WORD *)(RegHandle + 98),
-                              v14,
-                              &v29);
+        v12 = EtwpEventWriteFull(
+                v25,
+                v24,
+                0,
+                Flags,
+                (__int16 *)EventDescriptor,
+                0,
+                0,
+                (GUID *)ActivityId,
+                RelatedActivityId,
+                UserDataCount,
+                (char *)UserData,
+                0LL,
+                (__int64)&v31,
+                0LL,
+                *(_WORD *)(RegHandle + 98),
+                v14,
+                &v29);
       }
     }
     else
@@ -369,27 +365,26 @@ NTSTATUS __stdcall EtwWriteEx(
       if ( EtwpLevelKeywordEnabled(
              *(_QWORD *)(*(_QWORD *)(RegHandle + 40) + 400LL) + 96LL,
              EventDescriptor->Level,
-             EventDescriptor->Keyword,
-             v12) )
+             EventDescriptor->Keyword) )
       {
-        LODWORD(v12) = EtwpEventWriteFull(
-                         *(_QWORD **)(*(_QWORD *)(RegHandle + 32) + 400LL),
-                         v27,
-                         0,
-                         Flags,
-                         (__int16 *)EventDescriptor,
-                         0,
-                         0,
-                         (GUID *)ActivityId,
-                         RelatedActivityId,
-                         UserDataCount,
-                         v26,
-                         0LL,
-                         (__int64)&v31,
-                         v28,
-                         *(_WORD *)(RegHandle + 98),
-                         v14,
-                         &v29);
+        return EtwpEventWriteFull(
+                 *(_QWORD **)(*(_QWORD *)(RegHandle + 32) + 400LL),
+                 v27,
+                 0,
+                 Flags,
+                 (__int16 *)EventDescriptor,
+                 0,
+                 0,
+                 (GUID *)ActivityId,
+                 RelatedActivityId,
+                 UserDataCount,
+                 v26,
+                 0LL,
+                 (__int64)&v31,
+                 v28,
+                 *(_WORD *)(RegHandle + 98),
+                 v14,
+                 &v29);
       }
     }
   }

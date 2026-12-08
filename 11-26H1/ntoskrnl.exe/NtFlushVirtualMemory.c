@@ -70,7 +70,7 @@ NTSTATUS NtFlushVirtualMemory(HANDLE ProcessHandle, PVOID *BaseAddress, PSIZE_T 
 LABEL_5:
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)ProcessHandle,
-             8u,
+             8,
              (__int64)PsProcessType,
              PreviousMode,
              'lFmM',

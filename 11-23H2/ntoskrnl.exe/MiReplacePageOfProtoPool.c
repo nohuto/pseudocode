@@ -26,11 +26,11 @@ __int64 __fastcall MiReplacePageOfProtoPool(unsigned __int64 a1, __int64 a2, __i
   __int64 result; // rax
   __int64 v9; // r13
   __int64 v10; // r15
-  __int64 *v11; // rsi
+  unsigned __int64 *v11; // rsi
   int ProtectionPfnCompatible; // eax
   int v13; // edi
-  __int64 v14; // rdx
-  unsigned __int64 v15; // r8
+  unsigned __int64 v14; // rdx
+  __int64 v15; // r8
   bool v16; // zf
   unsigned int v17; // r14d
   int v18; // edi
@@ -110,14 +110,13 @@ __int64 __fastcall MiReplacePageOfProtoPool(unsigned __int64 a1, __int64 a2, __i
     v9 = 48 * a3 - 0x220000000000LL;
     UltraMapping = MiGetUltraMapping((unsigned __int64 *)(a4 + 96), 3u, 1LL, 0);
     v10 = UltraMapping;
-    v11 = (__int64 *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-    v70 = v11;
+    v11 = (unsigned __int64 *)(((UltraMapping >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+    v70 = (__int64 *)v11;
     ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(4, v9);
     ValidPte = MiMakeValidPte((unsigned __int64)v11, a3, ProtectionPfnCompatible | 0xA0000000);
     v13 = 0;
     v68 = MiPteInShadowRange((unsigned __int64)v11);
     v14 = ValidPte;
-    v15 = 0x8000000000000000uLL;
     if ( !v68 )
     {
       goto LABEL_10;
@@ -147,9 +146,9 @@ LABEL_10:
     *v11 = v14;
     if ( v13 )
     {
-      MiWritePteShadow((__int64)v11, v14);
+      MiWritePteShadow((__int64)v11);
     }
-    KeCopyPage(v10, v6, v15);
+    KeCopyPage(v10, v6);
     v17 = 0;
     v18 = (((unsigned __int8)&v78[57] - 57) & 4) != 0LL ? 0x20 : 0;
     v69 = v18;
@@ -367,7 +366,7 @@ LABEL_81:
         *v45 = v50;
         if ( v51 )
         {
-          MiWritePteShadow((__int64)v45, v50);
+          MiWritePteShadow((__int64)v45);
         }
         v53 = 0;
         v54 = v75;

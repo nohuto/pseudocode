@@ -8,20 +8,21 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall _HandleDelegatedInput(struct tagTHREADINFO *a1, unsigned int a2, __int64 a3)
+__int64 __fastcall _HandleDelegatedInput(struct tagTHREADINFO *a1, __int64 a2, __int64 a3)
 {
   char *v3; // rdi
+  unsigned int v4; // ebp
   struct tagTHREADINFO *v5; // rsi
   struct tagQMSG *i; // rbx
   __int64 UserSessionState; // rax
   PERESOURCE *TouchProcessorLock; // rax
-  __int64 v9; // r9
   struct tagQMSG *j; // rax
-  _QWORD v12[4]; // [rsp+20h] [rbp-38h] BYREF
-  char v13; // [rsp+40h] [rbp-18h]
-  PERESOURCE *v14; // [rsp+48h] [rbp-10h]
+  _QWORD v11[4]; // [rsp+20h] [rbp-38h] BYREF
+  char v12; // [rsp+40h] [rbp-18h]
+  PERESOURCE *v13; // [rsp+48h] [rbp-10h]
 
   v3 = (char *)a1 + 464;
+  v4 = a2;
   v5 = a1;
   if ( a3 )
   {
@@ -33,8 +34,8 @@ LABEL_20:
         UserSetLastError(87);
         return 0LL;
       }
-      LODWORD(a1) = *(_DWORD *)a3 ^ *((_DWORD *)i + 4);
-      if ( !(_DWORD)a1
+      a1 = (struct tagTHREADINFO *)(unsigned int)(*(_DWORD *)a3 ^ *((_DWORD *)i + 4));
+      if ( *(_DWORD *)a3 == *((_DWORD *)i + 4)
         && *((_DWORD *)i + 6) == *(_DWORD *)(a3 + 8)
         && *((_QWORD *)i + 4) == *(_QWORD *)(a3 + 16)
         && *((_QWORD *)i + 8) == *(_QWORD *)(a3 + 24)
@@ -58,18 +59,18 @@ LABEL_20:
   {
     i = 0LL;
   }
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   TouchProcessorLock = (PERESOURCE *)CTouchProcessor::GetTouchProcessorLock(*(_QWORD *)(UserSessionState + 3248));
-  v12[0] = 0LL;
-  v13 = 0;
-  v14 = TouchProcessorLock;
+  v11[0] = 0LL;
+  v12 = 0;
+  v13 = TouchProcessorLock;
   ExEnterCriticalRegionAndAcquireResourceExclusive(*TouchProcessorLock);
-  CRefUnRefPointerMsgId::ReferenceAndThreadLock((__int64)v12);
-  for ( j = *(struct tagQMSG **)(*(_QWORD *)v3 + 40LL); j != i; j = _HandleDelegatedInputWorker(v5, a2, j, v9) )
+  CRefUnRefPointerMsgId::ReferenceAndThreadLock((__int64)v11);
+  for ( j = *(struct tagQMSG **)(*(_QWORD *)v3 + 40LL); j != i; j = _HandleDelegatedInputWorker(v5, v4, j) )
   {
     ;
   }
-  CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((__int64)v12);
-  ExReleaseResourceAndLeaveCriticalRegion(*v14);
+  CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((__int64)v11);
+  ExReleaseResourceAndLeaveCriticalRegion(*v13);
   return 1LL;
 }

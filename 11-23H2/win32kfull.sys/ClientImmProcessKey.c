@@ -31,7 +31,7 @@ __int64 __fastcall ClientImmProcessKey(__int64 a1, __int64 a2, int a3, __int64 a
   v9 = a3;
   v11 = a4;
   v12 = a5;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&a5, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&a5);
   EtwTraceBeginCallback(93LL);
   v5 = KeUserModeCallback(93LL, (__int64)v8, 40LL, (__int64)&v14, (__int64)&v16);
   EtwTraceEndCallback(93LL);

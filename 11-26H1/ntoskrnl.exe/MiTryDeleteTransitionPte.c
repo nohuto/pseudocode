@@ -47,7 +47,7 @@ __int64 __fastcall MiTryDeleteTransitionPte(ULONG_PTR BugCheckParameter2)
   {
     return 1LL;
   }
-  v3 = MiLockTransitionLeafPageEx(BugCheckParameter2, 0LL, 0LL);
+  v3 = MiLockTransitionLeafPageEx(BugCheckParameter2, 0LL, 0);
   if ( !v3 )
   {
     return 1LL;

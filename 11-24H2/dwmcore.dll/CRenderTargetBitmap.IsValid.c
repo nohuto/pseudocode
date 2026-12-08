@@ -37,7 +37,7 @@ __int64 __fastcall CRenderTargetBitmap::IsValid(CRenderTargetBitmap *this)
   }
   if ( (char *)v2 == (char *)CD2DBitmap::IsValid )
   {
-    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v1 + 13, 0LL) )
+    if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>((_QWORD *)v1 + 13) )
     {
       v4 = *(struct CD3DDevice *(__fastcall **)(CD2DResource *__hidden))(*(_QWORD *)v1 + 40LL);
       if ( v4 == CD2DResource::GetDevice )

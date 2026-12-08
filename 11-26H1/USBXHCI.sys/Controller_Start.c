@@ -29,21 +29,19 @@ __int64 __fastcall Controller_Start(__int64 a1)
   char v8; // bl
   _EX_TIMER *Timer; // rbp
   __int64 v10; // rcx
-  int v11; // r9d
-  __int64 v12; // rcx
-  __int64 v13; // r8
+  __int64 v11; // rcx
   bool ExtendedTBCTRBStatusEnable; // al
-  int v15; // r9d
-  int v16; // r13d
-  __int64 v17; // r8
+  int v13; // r9d
+  int v14; // r13d
+  __int64 v15; // r8
   unsigned int i; // r14d
-  int v19; // r14d
+  int v17; // r14d
   unsigned int j; // r14d
-  USHORT v21; // r9
-  UCHAR v22; // dl
-  __int64 v23; // rcx
-  unsigned int *v24; // rbx
-  int v25; // eax
+  USHORT v19; // r9
+  UCHAR v20; // dl
+  __int64 v21; // rcx
+  unsigned int *v22; // rbx
+  int v23; // eax
   int Timeout; // [rsp+20h] [rbp-78h]
   _KEVENT CallbackContext[4]; // [rsp+30h] [rbp-68h] BYREF
 
@@ -80,14 +78,14 @@ __int64 __fastcall Controller_Start(__int64 a1)
     XilRegister_ReadUlong(*(_QWORD *)(a1 + 88), v5);
     *(_BYTE *)(a1 + 1173) = Register_GetExtendedTBCEnable(*(_QWORD *)(a1 + 88));
     *(_BYTE *)(a1 + 1174) = Register_GetExtendedTBCTRBStatusSupported(v10);
-    ExtendedTBCTRBStatusEnable = Register_GetExtendedTBCTRBStatusEnable(v12, v11 != 0 ? 0x2000 : 0, v13);
-    v16 = v15 | (ExtendedTBCTRBStatusEnable ? 0x8000 : 0);
+    ExtendedTBCTRBStatusEnable = Register_GetExtendedTBCTRBStatusEnable(v11);
+    v14 = v13 | (ExtendedTBCTRBStatusEnable ? 0x8000 : 0);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_(*(PVOID *)(a1 + 72), 4u, 4u, 0x96u, (LPGUID)&WPP_718a992ea4b836d485a9fdb068624f6e_Traceguids);
     }
     KeQueryUnbiasedInterruptTime();
-    XilRegister_WriteUlong(*(_QWORD *)(a1 + 88), v5, v16);
+    XilRegister_WriteUlong(*(_QWORD *)(a1 + 88), v5, v14);
     for ( i = 0; i < 0x32; ++i )
     {
       KeStallExecutionProcessor(0x64u);
@@ -124,10 +122,10 @@ __int64 __fastcall Controller_Start(__int64 a1)
       KeQueryUnbiasedInterruptTime();
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v21 = 151;
-        v22 = 2;
+        v19 = 151;
+        v20 = 2;
 LABEL_40:
-        WPP_RECORDER_SF_I(*(PVOID *)(a1 + 72), v22, v17, v21, Timeout);
+        WPP_RECORDER_SF_I(*(PVOID *)(a1 + 72), v20, v15, v19, Timeout);
       }
     }
     else
@@ -135,31 +133,31 @@ LABEL_40:
 LABEL_16:
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
       {
-        v21 = 152;
-        v22 = 4;
+        v19 = 152;
+        v20 = 4;
         goto LABEL_40;
       }
     }
     DynamicLock_Acquire(*(_QWORD *)(a1 + 1240));
     ++*(_DWORD *)(a1 + 1248);
-    v19 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD))(WdfFunctions_01033 + 112))(
+    v17 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD))(WdfFunctions_01033 + 112))(
             WdfDriverGlobals,
             *(_QWORD *)(a1 + 1256));
-    if ( v19 )
+    if ( v17 )
     {
       (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD, __int64 (__fastcall *)(), __int64))(WdfFunctions_01033 + 1144))(
         WdfDriverGlobals,
         **(_QWORD **)(*(_QWORD *)(a1 + 128) + 40LL),
         Interrupter_ClearBusEdgeInformationRoutineWithIsrSync,
         a1 + 1232);
-      v23 = *(_QWORD *)(a1 + 88);
-      v24 = *(unsigned int **)(v23 + 32);
-      v25 = XilRegister_ReadUlong(v23, v24);
-      XilRegister_WriteUlong(*(_QWORD *)(a1 + 88), v24, v25 | 0x400);
+      v21 = *(_QWORD *)(a1 + 88);
+      v22 = *(unsigned int **)(v21 + 32);
+      v23 = XilRegister_ReadUlong(v21, v22);
+      XilRegister_WriteUlong(*(_QWORD *)(a1 + 88), v22, v23 | 0x400);
       *(_BYTE *)(a1 + 1232) = 1;
     }
     DynamicLock_Release(*(_QWORD *)(a1 + 1240));
-    if ( v19 )
+    if ( v17 )
     {
       Controller_DetectFrameMicroframeBoundary(a1);
     }

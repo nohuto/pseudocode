@@ -32,7 +32,7 @@ void __fastcall ExpWnfDeleteScopeById(__int64 a1, const void *a2, unsigned int a
   {
     v7 = v6 + 24 * v5;
     v8 = (unsigned __int64 *)(v6 + 8 * (3 * v5 + 4));
-    v9 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)v8, 0LL);
     v10 = v9;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
     {

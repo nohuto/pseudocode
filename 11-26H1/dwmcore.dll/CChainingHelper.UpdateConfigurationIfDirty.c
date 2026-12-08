@@ -61,7 +61,7 @@ void __fastcall CChainingHelper::UpdateConfigurationIfDirty(CChainingHelper *thi
       v10 = v2;
       CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_10_::_lambda_3___(
         (__int64)this,
-        (__int64 *)&v10);
+        (__int64)&v10);
     }
     *((_BYTE *)v2 + 36) &= ~1u;
     v1 = *((_BYTE *)v2 + 36);
@@ -71,7 +71,7 @@ void __fastcall CChainingHelper::UpdateConfigurationIfDirty(CChainingHelper *thi
     v8 = v2;
     CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_13_::_lambda_4___(
       (__int64)this,
-      (__int64 *)&v8);
+      (__int64)&v8);
     *((_BYTE *)v2 + 36) &= ~2u;
   }
 }

@@ -457,7 +457,7 @@ LABEL_12:
                     if ( (a4 & 0x40000) != 0 )
                     {
                       v18 = -1073741701;
-                      MiLogCreateImageFileMapFailure(v35, (__int64)v38, *(unsigned int *)(v27 + 64), DWORD1(v88));
+                      MiLogCreateImageFileMapFailure(v35, (__int64)v38);
                       if ( qword_140F05138 )
                       {
                         guard_dispatch_icall_no_overrides((__int64)v38, *(unsigned int *)(a7 + 64), DWORD1(v88));
@@ -497,9 +497,7 @@ LABEL_29:
                           }
                           v42 = HIWORD(v89);
                           if ( !v71
-                            && (IoIsDeviceEjectable(
-                                  (__int64)FileObject->DeviceObject,
-                                  (__int64)FileObject->DeviceObject)
+                            && (IoIsDeviceEjectable((__int64)FileObject->DeviceObject)
                              || (v42 & 0x400) != 0
                              && ((unsigned __int8)*(_DWORD *)(v43 + 52) & (unsigned __int8)v44) != 0
                              || (v42 & 0x800) != 0 && (*(_DWORD *)(v43 + 52) & 0x10) != 0) )
@@ -552,7 +550,7 @@ LABEL_41:
                                 *(_QWORD *)&v92 = FileObject->FsContext;
                                 WORD6(v92) = v42;
                                 DWORD2(v92) = DeviceObject->Characteristics;
-                                IsDeviceEjectable = IoIsDeviceEjectable((__int64)DeviceObject, a7);
+                                IsDeviceEjectable = IoIsDeviceEjectable((__int64)DeviceObject);
                                 v97 = 0;
                                 v96 = 16;
                                 HIWORD(v92) = (a4 >> 19) & 1 | (2 * ((2 * ((a4 >> 6) & 1)) | IsDeviceEjectable));

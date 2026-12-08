@@ -13,11 +13,12 @@
 
 __int64 __fastcall MiUpdateSpecialPurposeMemoryCacheEligibility(__int64 a1, unsigned int a2)
 {
-  struct _KTHREAD *SpecialPurposeMemoryTypeByPartition; // rax
+  _QWORD *SpecialPurposeMemoryTypeByPartition; // rax
   __int64 v4; // rsi
+  unsigned int v5; // edi
+  volatile signed __int64 *v6; // rbx
   struct _KTHREAD *CurrentThread; // rdx
-  unsigned int v6; // edi
-  volatile signed __int64 *v7; // rbx
+  bool v8; // zf
   __int128 v10; // [rsp+20h] [rbp-20h] BYREF
   __int64 v11; // [rsp+30h] [rbp-10h]
   __int64 v12; // [rsp+70h] [rbp+30h] BYREF
@@ -27,17 +28,16 @@ __int64 __fastcall MiUpdateSpecialPurposeMemoryCacheEligibility(__int64 a1, unsi
   BugCheckParameter2 = 0LL;
   v12 = 0LL;
   v10 = 0LL;
-  SpecialPurposeMemoryTypeByPartition = (struct _KTHREAD *)MiFindSpecialPurposeMemoryTypeByPartition(
-                                                             a1,
-                                                             &v12,
-                                                             (unsigned __int64 **)&BugCheckParameter2);
+  SpecialPurposeMemoryTypeByPartition = MiFindSpecialPurposeMemoryTypeByPartition(
+                                          a1,
+                                          &v12,
+                                          (unsigned __int64 **)&BugCheckParameter2);
   v4 = v12;
-  CurrentThread = SpecialPurposeMemoryTypeByPartition;
   if ( SpecialPurposeMemoryTypeByPartition )
   {
-    if ( (a2 == 0) == (SpecialPurposeMemoryTypeByPartition->CycleTime == 0) )
+    if ( (a2 == 0) == (SpecialPurposeMemoryTypeByPartition[9] == 0LL) )
     {
-      v6 = 255;
+      v5 = 255;
     }
     else
     {
@@ -45,34 +45,31 @@ __int64 __fastcall MiUpdateSpecialPurposeMemoryCacheEligibility(__int64 a1, unsi
       v11 = a2;
       *((_QWORD *)&v10 + 1) = v12;
       KeGenericCallDpcEx((__int64)MiSpecialPurposeMemoryCacheUpdateDpc, (__int64)&v10);
-      v6 = 0;
+      v5 = 0;
     }
   }
   else
   {
-    v6 = -1073740640;
+    v5 = -1073740640;
   }
-  v7 = (volatile signed __int64 *)BugCheckParameter2;
+  v6 = (volatile signed __int64 *)BugCheckParameter2;
   if ( BugCheckParameter2 )
   {
     if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
     {
-      ExfTryToWakePushLock(v7);
+      ExfTryToWakePushLock(v6);
     }
-    KeAbPostRelease((ULONG_PTR)v7);
+    KeAbPostRelease((ULONG_PTR)v6);
     CurrentThread = KeGetCurrentThread();
-    if ( CurrentThread->SpecialApcDisable++ == -1 )
+    v8 = CurrentThread->SpecialApcDisable++ == -1;
+    if ( v8 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
     {
-      CurrentThread = (struct _KTHREAD *)((char *)CurrentThread + 152);
-      if ( *(struct _KTHREAD **)&CurrentThread->Header.Lock != CurrentThread )
-      {
-        KiCheckForKernelApcDelivery();
-      }
+      KiCheckForKernelApcDelivery();
     }
   }
   if ( v4 )
   {
-    PsDereferencePartition(*(_QWORD *)(v4 + 256), CurrentThread);
+    PsDereferencePartition(*(_QWORD *)(v4 + 256));
   }
-  return v6;
+  return v5;
 }

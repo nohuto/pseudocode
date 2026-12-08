@@ -24,20 +24,19 @@ char __fastcall MiMakeFaultPfnActive(__int64 *a1, __int64 a2)
   unsigned __int64 v6; // rax
   __int64 v7; // rax
   unsigned __int64 *v8; // rsi
-  ULONG_PTR v9; // rdi
-  ULONG_PTR v10; // rbx
-  int v11; // ebp
-  __int64 v12; // rcx
-  __int64 v13; // r10
-  ULONG_PTR *v14; // rbx
-  unsigned __int64 TransitionPteValid; // [rsp+50h] [rbp+8h] BYREF
+  ULONG_PTR v9; // rbx
+  int v10; // ebp
+  __int64 v11; // r10
+  ULONG_PTR *v12; // rbx
+  int v14; // [rsp+50h] [rbp+8h]
+  ULONG_PTR TransitionPteValid; // [rsp+50h] [rbp+8h]
 
   v2 = *a1;
   MiAddLockedPageCharge(a2, 3);
   *(_QWORD *)(a2 + 24) = (*(_QWORD *)(a2 + 24) + 1LL) ^ (*(_QWORD *)(a2 + 24) ^ (*(_QWORD *)(a2 + 24) + 1LL)) & 0xC000000000000000uLL;
-  LODWORD(TransitionPteValid) = *(_DWORD *)(a2 + 32);
-  BYTE2(TransitionPteValid) = BYTE2(TransitionPteValid) & 0xF8 | 6;
-  *(_DWORD *)(a2 + 32) = TransitionPteValid;
+  v14 = *(_DWORD *)(a2 + 32);
+  BYTE2(v14) = BYTE2(v14) & 0xF8 | 6;
+  *(_DWORD *)(a2 + 32) = v14;
   MiRemoveLockedPageChargeAndDecRef(a2);
   if ( (*(_DWORD *)(a2 + 16) & 0x400LL) == 0 )
   {
@@ -61,42 +60,41 @@ char __fastcall MiMakeFaultPfnActive(__int64 *a1, __int64 a2)
     }
     TransitionPteValid = MiMakeTransitionPteValid((unsigned __int64)v8);
     v9 = TransitionPteValid;
-    v10 = TransitionPteValid;
-    v11 = 0;
+    v10 = 0;
     LODWORD(v7) = MiPteInShadowRange((unsigned __int64)v8);
     if ( (_DWORD)v7 )
     {
-      LODWORD(v7) = MiSanitizeShadowPxe(v12, (__int64)&TransitionPteValid);
-      v10 = TransitionPteValid;
-      v11 = v7;
+      LODWORD(v7) = MiSanitizeShadowPxe();
+      v9 = TransitionPteValid;
+      v10 = v7;
     }
-    v13 = 0x1000000000LL;
-    if ( (MiFlags & 0x1000000000LL) != 0 && (v10 & 0x20) == 0 )
+    v11 = 0x1000000000LL;
+    if ( (MiFlags & 0x1000000000LL) != 0 && (v9 & 0x20) == 0 )
     {
       LOBYTE(v7) = 0;
       if ( (unsigned __int64)v8 >= 0xFFFFF6C000000000uLL )
       {
-        LOBYTE(v7) = MiCheckLinearProtectedPteAccessedBit((ULONG_PTR)v8, v10, 128);
-        v13 = 0x1000000000LL;
+        LOBYTE(v7) = MiCheckLinearProtectedPteAccessedBit((ULONG_PTR)v8, v9, 128);
+        v11 = 0x1000000000LL;
       }
     }
-    *v8 = v10;
-    if ( v11 )
+    *v8 = v9;
+    if ( v10 )
     {
-      LOBYTE(v7) = MiWritePteShadow((__int64)v8, v10);
+      LOBYTE(v7) = MiWritePteShadow((__int64)v8);
     }
-    v14 = (ULONG_PTR *)a1[6];
-    if ( v14 )
+    v12 = (ULONG_PTR *)a1[6];
+    if ( v12 )
     {
-      if ( (v13 & MiFlags) != 0 && (v9 & 0x20) == 0 )
+      if ( (v11 & MiFlags) != 0 && (TransitionPteValid & 0x20) == 0 )
       {
         LOBYTE(v7) = 0;
-        if ( (unsigned __int64)v14 >= 0xFFFFF6C000000000uLL )
+        if ( (unsigned __int64)v12 >= 0xFFFFF6C000000000uLL )
         {
-          LOBYTE(v7) = MiCheckLinearProtectedPteAccessedBit(a1[6], v9, 128);
+          LOBYTE(v7) = MiCheckLinearProtectedPteAccessedBit(a1[6], TransitionPteValid, 128);
         }
       }
-      *v14 = v9;
+      *v12 = TransitionPteValid;
     }
   }
   return v7;

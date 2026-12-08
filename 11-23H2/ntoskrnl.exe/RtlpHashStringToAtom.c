@@ -15,14 +15,13 @@
 __int64 __fastcall RtlpHashStringToAtom(
         __int64 a1,
         unsigned __int64 a2,
-        __int64 a3,
+        char a3,
         __int64 *a4,
         _DWORD *a5,
         _QWORD *a6,
         unsigned __int64 *a7)
 {
   __int64 i; // rsi
-  char v9; // r12
   unsigned __int16 *v12; // rbx
   unsigned int v13; // r9d
   unsigned __int16 v14; // dx
@@ -35,7 +34,6 @@ __int64 __fastcall RtlpHashStringToAtom(
   unsigned __int16 v22; // dx
 
   i = 0LL;
-  v9 = a3;
   if ( (a2 & 0xFFFFFFFFFFFF0000uLL) != 0 )
   {
     v12 = (unsigned __int16 *)a2;
@@ -100,7 +98,7 @@ __int64 __fastcall RtlpHashStringToAtom(
     v18 = 0LL;
     if ( (unsigned __int16)a2 >= 0xC000u )
     {
-      v18 = RtlpAtomMapAtomToHandleEntry(a1, a2 & 0x3FFF, a3);
+      v18 = RtlpAtomMapAtomToHandleEntry(a1, a2 & 0x3FFF);
     }
     if ( a4 )
     {
@@ -117,7 +115,7 @@ LABEL_19:
     *a7 = v18;
     return 0LL;
   }
-  LowBox = RtlpLookupOrCreateLowBox(a1, v18, v9);
+  LowBox = RtlpLookupOrCreateLowBox(a1, v18, a3);
   if ( LowBox )
   {
     *a6 = LowBox;

@@ -9,7 +9,7 @@
 
 void __fastcall IRTimeoutCallback(
         PTP_CALLBACK_INSTANCE Instance,
-        __int64 Context,
+        PVOID Context,
         PTP_WAIT Wait,
         TP_WAIT_RESULT WaitResult)
 {
@@ -30,5 +30,5 @@ void __fastcall IRTimeoutCallback(
   }
   v5 = xmmword_1400E4850;
   v6 = qword_1400E4860;
-  TopCallout(&v5, Context);
+  TopCallout(&v5);
 }

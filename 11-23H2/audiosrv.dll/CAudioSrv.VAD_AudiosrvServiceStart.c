@@ -175,7 +175,7 @@ LABEL_12:
   {
     wil::details::in1diag3::_FailFast_NullAlloc(retaddr, 2079LL, v9, v10);
   }
-  wil::com_ptr_t<IEndpointResourceManagerProvider,wil::err_returncode_policy>::reset((__int64)retaddr);
+  wil::com_ptr_t<IEndpointResourceManagerProvider,wil::err_returncode_policy>::reset();
   LastError = InitializeCustomEndpointResourceManagerProvider(&g_CustomEndpointResourceManagerProvider);
   if ( LastError < 0 )
   {

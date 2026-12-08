@@ -136,7 +136,7 @@ __int64 __fastcall PspSetQuotaLimits(ULONG_PTR BugCheckParameter1, volatile void
   }
   result = ObpReferenceObjectByHandleWithTag(
              BugCheckParameter1,
-             0x100u,
+             256,
              (__int64)PsProcessType,
              a4,
              'yQsP',

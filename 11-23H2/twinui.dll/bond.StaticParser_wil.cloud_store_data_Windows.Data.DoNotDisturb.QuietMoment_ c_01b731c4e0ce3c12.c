@@ -19,9 +19,7 @@ char __fastcall bond::StaticParser<wil::cloud_store_data<Windows::Data::DoNotDis
   __int64 v6; // rdx
   int ***v7; // r10
   __int64 *v8; // r11
-  __int64 v9; // r8
-  _DWORD ***v10; // r10
-  _QWORD *v11; // r11
+  _DWORD ***v9; // r10
 
   result = bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<__int64>(
              a3,
@@ -44,10 +42,8 @@ char __fastcall bond::StaticParser<wil::cloud_store_data<Windows::Data::DoNotDis
       if ( !result )
       {
         return bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>::Field<Windows::Data::DoNotDisturb::BoolWithMetadata>(
-                 v10,
-                 80LL,
                  v9,
-                 *v11 + 60LL);
+                 80LL);
       }
     }
   }

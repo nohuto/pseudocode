@@ -11,40 +11,40 @@
  *     <none>
  */
 
-__int64 __fastcall WakeRIT(unsigned int a1, int a2, __int64 a3)
+__int64 __fastcall WakeRIT(__int64 a1, __int64 a2)
 {
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
+  unsigned int v2; // ebx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 UserSessionState; // rdx
-  __int64 v8; // r8
-  signed __int32 v9; // eax
-  int v10; // ecx
-  signed __int32 v11; // ett
-  __int64 v12; // rax
+  signed __int32 v6; // eax
+  __int64 v7; // rcx
+  signed __int32 v8; // ett
+  __int64 v9; // rax
 
-  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 19872) )
+  v2 = a1;
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 19872) )
   {
-    UserSessionState = W32GetUserSessionState(v5, v4, v6);
+    UserSessionState = W32GetUserSessionState(v4, v3);
     _m_prefetchw((const void *)(UserSessionState + 19884));
-    v9 = *(_DWORD *)(UserSessionState + 19884);
+    v6 = *(_DWORD *)(UserSessionState + 19884);
     do
     {
-      v10 = a1 | v9;
-      v11 = v9;
-      v9 = _InterlockedCompareExchange((volatile signed __int32 *)(UserSessionState + 19884), a1 | v9, v9);
+      v7 = v2 | v6;
+      v8 = v6;
+      v6 = _InterlockedCompareExchange((volatile signed __int32 *)(UserSessionState + 19884), v7, v6);
     }
-    while ( v11 != v9 );
-    if ( (v9 & a1) == 0 )
+    while ( v8 != v6 );
+    if ( (v6 & v2) == 0 )
     {
-      v12 = W32GetUserSessionState(v10, UserSessionState, v8);
-      KeSetEvent(*(PRKEVENT *)(v12 + 19872), 1, 0);
+      v9 = W32GetUserSessionState(v7, UserSessionState);
+      KeSetEvent(*(PRKEVENT *)(v9 + 19872), 1, 0);
     }
     return 1LL;
   }
   else
   {
-    _InterlockedOr((volatile signed __int32 *)(W32GetUserSessionState(v5, v4, v6) + 19880), a1);
+    _InterlockedOr((volatile signed __int32 *)(W32GetUserSessionState(v4, v3) + 19880), v2);
     return 0LL;
   }
 }

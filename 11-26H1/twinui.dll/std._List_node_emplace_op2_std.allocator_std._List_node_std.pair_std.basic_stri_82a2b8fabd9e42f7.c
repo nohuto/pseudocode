@@ -21,7 +21,7 @@ _QWORD *__fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<st
   v5 = operator new(56LL);
   a1[1] = v5;
   v6 = (char *)(v5 + 2);
-  std::wstring::wstring(v5 + 2, a3);
+  std::wstring::wstring(v5 + 2);
   *((_QWORD *)v6 + 4) = *(_QWORD *)(a3 + 32);
   return a1;
 }

@@ -33,17 +33,16 @@ __int64 __fastcall MiInitializeSharedUserData(__int64 a1)
   ULONG_PTR v14; // rcx
   ULONG_PTR *v15; // rax
   _QWORD *v16; // rbx
-  __int64 v17; // rdx
-  unsigned __int8 v18; // dl
-  __int64 v19; // rdi
-  __int64 v20; // rbx
-  int v21; // edx
-  _QWORD v23[7]; // [rsp+20h] [rbp-38h]
+  unsigned __int8 v17; // dl
+  __int64 v18; // rdi
+  __int64 v19; // rbx
+  int v20; // edx
+  _QWORD v22[7]; // [rsp+20h] [rbp-38h]
 
   v1 = 1LL;
-  v23[0] = 0xFFFFF78000000000uLL;
+  v22[0] = 0xFFFFF78000000000uLL;
   SharedPageVa = (unsigned __int64)HvlGetSharedPageVa(a1);
-  v23[1] = SharedPageVa;
+  v22[1] = SharedPageVa;
   if ( SharedPageVa )
   {
     v3 = *(_QWORD *)(((SharedPageVa >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
@@ -71,7 +70,7 @@ __int64 __fastcall MiInitializeSharedUserData(__int64 a1)
   }
   for ( i = 0LL; i < v1; ++i )
   {
-    v10 = (_QWORD *)(((v23[i] >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+    v10 = (_QWORD *)(((v22[i] >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
     v11 = (*v10 >> 12) & 0xFFFFFFFFFFLL;
     ValidPte = MiMakeValidPte((unsigned __int64)v10, v11, 536870913);
     v13 = ValidPte;
@@ -90,23 +89,23 @@ __int64 __fastcall MiInitializeSharedUserData(__int64 a1)
     *v15 = v13;
     qword_140E2DCE8[i] = (__int64)v15;
     v16 = (_QWORD *)(48 * v11 - 0x220000000000LL);
-    LOBYTE(v17) = MiLockPageInline((__int64)v16);
-    v16[2] = MiMakeDemandZeroPte(4, v17);
+    MiLockPageInline((__int64)v16);
+    v16[2] = MiMakeDemandZeroPte(4);
     v16[5] |= 0x8000000000000000uLL;
     v16[1] = &Pool[8 * i];
-    MiUnlockPage((__int64)v16, v18);
+    MiUnlockPage((__int64)v16, v17);
   }
-  v19 = v1 << 12;
-  if ( (int)KasanTrackAddress(0xFFFFF78000000000uLL, v19, 0) < 0 )
+  v18 = v1 << 12;
+  if ( (int)KasanTrackAddress(0xFFFFF78000000000uLL, v18, 0) < 0 )
   {
     return 0LL;
   }
   if ( byte_140FCFC68 )
   {
-    v20 = KasaniShadow + 0xEF000000000LL;
+    v19 = KasaniShadow + 0xEF000000000LL;
     memset_0((void *)(KasaniShadow + 0xEF000000000LL), 0, 0x150uLL);
-    LOBYTE(v21) = -123;
-    memset_0((void *)(v20 + 336), v21, (unsigned __int64)(v19 - 2688) >> 3);
+    LOBYTE(v20) = -123;
+    memset_0((void *)(v19 + 336), v20, (unsigned __int64)(v18 - 2688) >> 3);
   }
   return 1LL;
 }

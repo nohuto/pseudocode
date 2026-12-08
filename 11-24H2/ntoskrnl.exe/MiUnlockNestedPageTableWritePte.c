@@ -27,11 +27,6 @@ void __fastcall MiUnlockNestedPageTableWritePte(__int64 a1, unsigned __int64 a2,
   int v10; // ebp
   bool v11; // zf
   int v12; // esi
-  __int64 v13; // rcx
-  int v14; // eax
-  __int64 v15; // rcx
-  ULONG_PTR v16; // [rsp+50h] [rbp+8h] BYREF
-  ULONG_PTR v17; // [rsp+58h] [rbp+10h] BYREF
 
   v6 = (volatile __int64 *)a2;
   v8 = 0LL;
@@ -76,14 +71,11 @@ void __fastcall MiUnlockNestedPageTableWritePte(__int64 a1, unsigned __int64 a2,
     {
       goto LABEL_12;
     }
-    v16 = a3;
     v12 = 0;
     if ( !MiPteInShadowRange((unsigned __int64)v6) )
     {
-      goto LABEL_45;
+      goto LABEL_44;
     }
-    v14 = MiSanitizeShadowPxe(v13, (__int64)&v16);
-    a3 = v16;
   }
   else
   {
@@ -103,7 +95,7 @@ void __fastcall MiUnlockNestedPageTableWritePte(__int64 a1, unsigned __int64 a2,
       _InterlockedExchange64(v6, a3);
       if ( MiPteInShadowRange((unsigned __int64)v6) )
       {
-        MiWritePteShadow((__int64)v6, a3);
+        MiWritePteShadow((__int64)v6);
       }
       v6 = 0LL;
       goto LABEL_12;
@@ -113,23 +105,20 @@ void __fastcall MiUnlockNestedPageTableWritePte(__int64 a1, unsigned __int64 a2,
       MiWriteValidPteNewProtection((ULONG_PTR)v6, a3);
       goto LABEL_12;
     }
-    v17 = a3;
     v12 = 0;
     if ( !MiPteInShadowRange((unsigned __int64)v6) )
     {
-      goto LABEL_45;
+      goto LABEL_44;
     }
-    v14 = MiSanitizeShadowPxe(v15, (__int64)&v17);
-    a3 = v17;
   }
-  v12 = v14;
-LABEL_45:
+  v12 = MiSanitizeShadowPxe();
+LABEL_44:
   v11 = v12 == 0;
   *v6 = a3;
 LABEL_19:
   if ( !v11 )
   {
-    MiWritePteShadow((__int64)v6, a3);
+    MiWritePteShadow((__int64)v6);
   }
 LABEL_12:
   if ( v10 )

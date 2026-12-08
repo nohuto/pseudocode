@@ -8,28 +8,28 @@
  *     RtlpIsUtf8Process
  */
 
-_CPTABLEINFO *__fastcall RtlpGetCodePageData(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+_CPTABLEINFO *__fastcall RtlpGetCodePageData(unsigned int a1)
 {
-  _CPTABLEINFO *v5; // rdx
-  signed __int32 v6[10]; // [rsp+0h] [rbp-28h] BYREF
+  _CPTABLEINFO *v2; // rdx
+  signed __int32 v3[10]; // [rsp+0h] [rbp-28h] BYREF
 
-  if ( (unsigned int)a1 <= 1 && (unsigned __int8)RtlpIsUtf8Process(a1, a2, a3, a4) )
+  if ( a1 <= 1 && RtlpIsUtf8Process() )
   {
     return &Utf8TableInfo;
   }
-  _InterlockedOr(v6, 0);
-  if ( !(_DWORD)a1 || (_DWORD)a1 == GlobalRtlNlsState.CodePage )
+  _InterlockedOr(v3, 0);
+  if ( !a1 || a1 == GlobalRtlNlsState.CodePage )
   {
     return &GlobalRtlNlsState;
   }
-  if ( (_DWORD)a1 == 1 )
+  if ( a1 == 1 )
   {
     return &CodePageTable;
   }
-  v5 = &CodePageTable;
-  if ( (_DWORD)a1 != CodePageTable.CodePage )
+  v2 = &CodePageTable;
+  if ( a1 != CodePageTable.CodePage )
   {
     return &Utf8TableInfo;
   }
-  return v5;
+  return v2;
 }

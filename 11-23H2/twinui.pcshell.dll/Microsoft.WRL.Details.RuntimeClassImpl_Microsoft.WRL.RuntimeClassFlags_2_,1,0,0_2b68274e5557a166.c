@@ -43,7 +43,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                 v5);
   if ( CanCastTo == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v8, &GUID_cec651ad_cb9c_486a_a421_2461291e9789, a1 + 88) )
+    if ( InlineIsEqualGUID(v8, &GUID_cec651ad_cb9c_486a_a421_2461291e9789) )
     {
       *a3 = v9;
       CanCastTo = 0;
@@ -51,8 +51,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
     }
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IApplicationViewChangeListener,IImmersiveSettingsCacheNotification,IImmersiveRawInputKeyboardNotification>::CanCastTo(
                   v9 + 8,
-                  v10,
-                  (__int64)a3);
+                  v10);
   }
   if ( CanCastTo >= 0 )
   {

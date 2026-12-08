@@ -20,7 +20,7 @@ __int64 __fastcall SetMagnificationInputTransform(__int64 a1)
   int v4; // edx
   int v5; // edx
   __int64 v6; // rax
-  __int64 v8; // rdx
+  unsigned int v8; // edx
   __int64 v9; // rax
   bool v10; // zf
   __int64 v11; // rax
@@ -67,7 +67,7 @@ __int64 __fastcall SetMagnificationInputTransform(__int64 a1)
         _InterlockedExchange64(&gpMagInputLock, 0LL);
         return 0LL;
       }
-      v8 = 804LL;
+      v8 = 804;
       v21 = v24;
       *(__m128i *)v20 = v23;
       v22 = v25;
@@ -94,11 +94,11 @@ __int64 __fastcall SetMagnificationInputTransform(__int64 a1)
         {
           AcquireMagInputLock();
           Win32FreePool(*(void **)(v3 + 224));
-          v8 = 805LL;
+          v8 = 805;
           *(_QWORD *)(v3 + 224) = 0LL;
 LABEL_24:
           _InterlockedExchange64(&gpMagInputLock, 0LL);
-          PostMessage(0xFFFFFFFFFFFFFFFFuLL, v8, 0LL, 0LL);
+          PostMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, v8, 0LL, 0LL);
           return 1LL;
         }
         goto LABEL_21;

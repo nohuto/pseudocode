@@ -43,65 +43,72 @@ unsigned __int8 __fastcall KiCommitRescheduleContextEntry(
   char v12; // r14
   BOOL v13; // r12d
   bool v14; // r13
-  int v15; // r11d
+  char v15; // r11
   int v16; // r10d
   unsigned __int8 *PriorityState; // rax
   unsigned __int8 v18; // r13
   char v19; // al
   unsigned __int8 v20; // cl
   _KPRIORITY_STATE *v21; // r8
-  unsigned __int8 v22; // cl
-  __int64 v23; // rdx
+  char v22; // cl
+  char v23; // dl
   unsigned int CurrentRunTime; // ecx
   char v25; // al
   _BYTE *v26; // rcx
   char v27; // r8
   __int64 v28; // rdx
-  char v29; // al
-  unsigned __int8 v30; // cl
-  unsigned __int8 v31; // cl
-  unsigned int Next; // ecx
-  char v33; // al
-  unsigned __int8 result; // al
-  char v35; // al
+  _KTHREAD *v29; // r9
   char Priority; // al
-  __int64 v37; // rcx
+  unsigned __int8 v31; // cl
+  _KPRIORITY_STATE *v32; // r8
+  char v33; // cl
+  char v34; // dl
+  unsigned int ExpectedRunTime; // ecx
+  char v36; // al
+  unsigned __int8 result; // al
   char v38; // al
+  char v39; // al
+  __int64 v40; // rcx
+  __int64 *v41; // r9
+  char v42; // al
   _KTHREAD *SmtIsolationThread; // r13
-  char v40; // al
+  char v44; // al
+  unsigned __int8 v45; // r9
   volatile signed __int32 *SchedulerAssist; // rcx
-  unsigned __int8 v42; // cl
-  char v43; // al
-  unsigned int v44; // ecx
-  char v45; // al
-  _BYTE *v46; // rcx
-  volatile signed __int32 *v47; // r8
-  int v48; // ecx
-  int v49; // edx
-  volatile signed __int32 *v50; // r8
-  int v51; // ecx
-  int v52; // edx
-  unsigned __int8 *v53; // rbx
-  char v54; // al
-  unsigned __int8 v55; // r9
-  volatile signed __int32 *v56; // rcx
-  _KPRIORITY_STATE *v57; // r9
-  char v58; // cl
+  _KPRIORITY_STATE *v47; // r8
+  char v48; // cl
+  char v49; // dl
+  unsigned int v50; // ecx
+  char v51; // al
+  _BYTE *v52; // rcx
+  volatile signed __int32 *v53; // r8
+  int v54; // ecx
+  int v55; // edx
+  volatile signed __int32 *v56; // r8
+  int v57; // ecx
+  int v58; // edx
+  unsigned __int8 *v59; // rbx
+  char v60; // al
+  unsigned __int8 v61; // r9
+  volatile signed __int32 *v62; // rcx
+  _KPRIORITY_STATE *v63; // r9
+  char v64; // cl
   unsigned __int8 HardwareFeedbackClass; // al
-  unsigned int v60; // edx
-  char v61; // r8
-  char v62; // al
+  unsigned int v66; // edx
+  char v67; // r8
+  char v68; // al
   char EffectivePriorityThread; // al
-  __int64 v64; // r9
-  __int64 v65; // r9
-  __int64 v66; // [rsp+20h] [rbp-48h]
-  int v67; // [rsp+28h] [rbp-40h]
-  __int64 v68; // [rsp+30h] [rbp-38h]
-  unsigned __int8 *v69; // [rsp+30h] [rbp-38h]
-  unsigned __int8 *v70; // [rsp+38h] [rbp-30h]
-  unsigned __int8 *v71; // [rsp+70h] [rbp+8h]
-  struct _SINGLE_LIST_ENTRY *v72; // [rsp+70h] [rbp+8h]
-  unsigned __int8 v73; // [rsp+70h] [rbp+8h]
+  int v70; // r9d
+  int v71; // r9d
+  char v72; // [rsp+20h] [rbp-48h]
+  int v73; // [rsp+24h] [rbp-44h]
+  int v74; // [rsp+28h] [rbp-40h]
+  __int64 v75; // [rsp+30h] [rbp-38h]
+  unsigned __int8 *v76; // [rsp+30h] [rbp-38h]
+  unsigned __int8 *v77; // [rsp+38h] [rbp-30h]
+  unsigned __int8 *v78; // [rsp+70h] [rbp+8h]
+  _KTHREAD *v79; // [rsp+70h] [rbp+8h]
+  unsigned __int8 v80; // [rsp+70h] [rbp+8h]
 
   NewThread = a1->NewThread;
   if ( NewThread == (_KTHREAD *)-1LL )
@@ -110,7 +117,7 @@ unsigned __int8 __fastcall KiCommitRescheduleContextEntry(
   }
   CompareThread = a1->CompareThread;
   Prcb = a1->Prcb;
-  v68 = (__int64)CompareThread;
+  v75 = (__int64)CompareThread;
   if ( NewThread != (_KTHREAD *)-2LL )
   {
     NextThread = (__int64)Prcb->NextThread;
@@ -118,15 +125,15 @@ unsigned __int8 __fastcall KiCommitRescheduleContextEntry(
     {
       v12 = 0;
       v13 = 0;
-      v67 = 0;
+      v74 = 0;
       if ( KiIsPrcbThread(NextThread) )
       {
-        if ( (_KTHREAD *)v37 == Prcb->IdleThread )
+        if ( (_KTHREAD *)v40 == Prcb->IdleThread )
         {
           v13 = 1;
-          LODWORD(v66) = 0;
+          v72 = 0;
           v14 = 0;
-          LOBYTE(v15) = 0;
+          v15 = 0;
 LABEL_9:
           if ( v13 != !(Prcb->IdleState & 1) )
           {
@@ -136,60 +143,56 @@ LABEL_9:
           {
             v16 = 2 * (*((_BYTE *)&a1->0 + 1) & 1);
             PriorityState = (unsigned __int8 *)Prcb->PriorityState;
-            HIDWORD(v66) = v16;
+            v73 = v16;
             if ( NewThread == Prcb->SmtIsolationThread )
             {
               SmtIsolationThread = Prcb->SmtIsolationThread;
-              v73 = *PriorityState;
-              v70 = (unsigned __int8 *)Prcb->PriorityState;
+              v80 = *PriorityState;
+              v77 = (unsigned __int8 *)Prcb->PriorityState;
               if ( (CompareThread->Header.Size & 4) != 0 )
               {
-                EffectivePriorityThread = KiQueryEffectivePriorityThread(v68, Prcb);
-                v16 = HIDWORD(v66);
-                LOBYTE(v15) = v66;
-                v40 = v73 ^ (EffectivePriorityThread ^ v73) & 0x7F;
-                CompareThread = (_KTHREAD *)v68;
+                EffectivePriorityThread = KiQueryEffectivePriorityThread(v75, Prcb);
+                v16 = v73;
+                v15 = v72;
+                v44 = v80 ^ (EffectivePriorityThread ^ v80) & 0x7F;
+                CompareThread = (_KTHREAD *)v75;
               }
               else
               {
-                v40 = *PriorityState ^ (CompareThread->Priority ^ *PriorityState) & 0x7F;
+                v44 = *PriorityState ^ (CompareThread->Priority ^ *PriorityState) & 0x7F;
               }
-              a4 = (struct _SINGLE_LIST_ENTRY *)(*((_DWORD *)&CompareThread->0 + 1) >> 1);
-              LOBYTE(a4) = v40 & 0x7F | ((_BYTE)a4 << 7);
-              *v70 = (unsigned __int8)a4;
+              v45 = v44 & 0x7F | ((unsigned __int8)(*((_DWORD *)&CompareThread->0 + 1) >> 1) << 7);
+              *v77 = v45;
               SchedulerAssist = (volatile signed __int32 *)Prcb->SchedulerAssist;
               if ( SchedulerAssist )
               {
-                v65 = (unsigned __int8)a4 & 0x7F;
+                v71 = v45 & 0x7F;
                 if ( CompareThread == Prcb->IdleThread )
                 {
-                  v65 = (unsigned int)KiVpThreadSystemWorkPriority;
+                  v71 = KiVpThreadSystemWorkPriority;
                 }
-                KiSetSchedulerAssistPriority(SchedulerAssist, v65, 0, v65);
-                CompareThread = (_KTHREAD *)v68;
+                KiSetSchedulerAssistPriority(SchedulerAssist, v71, 0);
+                CompareThread = (_KTHREAD *)v75;
               }
-              v21 = Prcb->PriorityState;
-              v42 = v21[64].AllFields ^ (CompareThread->BamQosLevel ^ v21[64].AllFields) & 7;
-              v43 = 8 * CompareThread->HardwareFeedbackClass;
-              v23 = v42;
-              LOBYTE(v23) = v42 ^ (v43 ^ v42) & 0x38;
-              v44 = *(_DWORD *)(v68 + 80);
-              if ( v44 <= *(_DWORD *)(v68 + 84) )
+              v47 = Prcb->PriorityState;
+              v48 = v47[64].AllFields ^ (CompareThread->BamQosLevel ^ v47[64].AllFields) & 7;
+              v49 = v48 ^ ((8 * CompareThread->HardwareFeedbackClass) ^ v48) & 0x38;
+              v50 = *(_DWORD *)(v75 + 80);
+              if ( v50 <= *(_DWORD *)(v75 + 84) )
               {
-                v44 = *(_DWORD *)(v68 + 84);
+                v50 = *(_DWORD *)(v75 + 84);
               }
-              v45 = 64;
-              if ( v44 < KiDynamicHeteroCpuPolicyExpectedCycles )
+              v51 = 64;
+              if ( v50 < KiDynamicHeteroCpuPolicyExpectedCycles )
               {
-                v45 = 0;
+                v51 = 0;
               }
-              LOBYTE(v23) = v23 & 0xBF;
-              v21[64].AllFields = v23 | v45;
+              v47[64].AllFields = v49 & 0xBF | v51;
               Prcb->NextThread = SmtIsolationThread;
-              v46 = Prcb->SchedulerAssist;
-              if ( v46 )
+              v52 = Prcb->SchedulerAssist;
+              if ( v52 )
               {
-                v46[16] = SmtIsolationThread == Prcb->IdleThread;
+                v52[16] = SmtIsolationThread == Prcb->IdleThread;
               }
               if ( SmtIsolationThread->WaitBlockFill6[68] == 1 || v16 )
               {
@@ -201,45 +204,44 @@ LABEL_9:
             else
             {
               v18 = *PriorityState;
-              v71 = (unsigned __int8 *)Prcb->PriorityState;
+              v78 = (unsigned __int8 *)Prcb->PriorityState;
               if ( (NewThread->Header.Size & 4) != 0 )
               {
-                v38 = KiQueryEffectivePriorityThread((__int64)NewThread, Prcb);
-                v16 = HIDWORD(v66);
-                LOBYTE(v15) = v66;
-                v19 = v38 ^ v18;
+                v42 = KiQueryEffectivePriorityThread((__int64)NewThread, Prcb);
+                v16 = v73;
+                v15 = v72;
+                v19 = v42 ^ v18;
               }
               else
               {
                 v19 = NewThread->Priority ^ v18;
               }
               v20 = (v18 ^ v19 & 0x7F) & 0x7F | ((unsigned __int8)(*((_DWORD *)&NewThread->0 + 1) >> 1) << 7);
-              *v71 = v20;
+              *v78 = v20;
               if ( Prcb->SchedulerAssist )
               {
-                v47 = (volatile signed __int32 *)Prcb->SchedulerAssist;
-                v48 = v20 & 0x7F;
+                v53 = (volatile signed __int32 *)Prcb->SchedulerAssist;
+                v54 = v20 & 0x7F;
                 if ( NewThread == Prcb->IdleThread )
                 {
-                  v48 = KiVpThreadSystemWorkPriority;
+                  v54 = KiVpThreadSystemWorkPriority;
                 }
-                v49 = (unsigned __int8)BYTE1(*v47);
-                if ( v48 != v49 )
+                v55 = (unsigned __int8)BYTE1(*v53);
+                if ( v54 != v55 )
                 {
-                  if ( v48 <= v49 )
+                  if ( v54 <= v55 )
                   {
-                    _InterlockedAdd(v47, -256 * (v49 - v48));
+                    _InterlockedAdd(v53, -256 * (v55 - v54));
                   }
                   else
                   {
-                    _InterlockedAdd(v47, (v48 - v49) << 8);
+                    _InterlockedAdd(v53, (v54 - v55) << 8);
                   }
                 }
               }
               v21 = Prcb->PriorityState;
               v22 = v21[64].AllFields ^ (NewThread->BamQosLevel ^ v21[64].AllFields) & 7;
-              v23 = v22;
-              LOBYTE(v23) = v22 ^ ((8 * NewThread->HardwareFeedbackClass) ^ v22) & 0x38;
+              v23 = v22 ^ ((8 * NewThread->HardwareFeedbackClass) ^ v22) & 0x38;
               CurrentRunTime = NewThread->CurrentRunTime;
               if ( CurrentRunTime <= NewThread->ExpectedRunTime )
               {
@@ -250,8 +252,7 @@ LABEL_9:
               {
                 v25 = 0;
               }
-              LOBYTE(v23) = v23 & 0xBF;
-              v21[64].AllFields = v23 | v25;
+              v21[64].AllFields = v23 & 0xBF | v25;
               Prcb->NextThread = NewThread;
               v26 = Prcb->SchedulerAssist;
               if ( v26 )
@@ -286,57 +287,55 @@ LABEL_9:
           else
           {
             Prcb->NextThread = 0LL;
-            a4 = (struct _SINGLE_LIST_ENTRY *)a1->CompareThread;
-            v72 = a4;
-            v69 = (unsigned __int8 *)Prcb->PriorityState;
-            if ( (BYTE2(a4->Next) & 4) != 0 )
+            v29 = a1->CompareThread;
+            v79 = v29;
+            v76 = (unsigned __int8 *)Prcb->PriorityState;
+            if ( (v29->Header.Size & 4) != 0 )
             {
-              v29 = KiQueryEffectivePriorityThread((__int64)a4, Prcb);
-              a4 = v72;
+              Priority = KiQueryEffectivePriorityThread((__int64)v29, Prcb);
+              v29 = v79;
             }
             else
             {
-              v29 = BYTE3(a4[24].Next);
+              Priority = v29->Priority;
             }
-            v30 = v29 & 0x7F | ((unsigned __int8)(LODWORD(a4[15].Next) >> 1) << 7);
-            *v69 = v30;
+            v31 = Priority & 0x7F | ((unsigned __int8)(*((_DWORD *)&v29->0 + 1) >> 1) << 7);
+            *v76 = v31;
             if ( Prcb->SchedulerAssist )
             {
-              v50 = (volatile signed __int32 *)Prcb->SchedulerAssist;
-              v51 = v30 & 0x7F;
-              if ( a4 == (struct _SINGLE_LIST_ENTRY *)Prcb->IdleThread )
+              v56 = (volatile signed __int32 *)Prcb->SchedulerAssist;
+              v57 = v31 & 0x7F;
+              if ( v29 == Prcb->IdleThread )
               {
-                v51 = KiVpThreadSystemWorkPriority;
+                v57 = KiVpThreadSystemWorkPriority;
               }
-              v52 = (unsigned __int8)BYTE1(*v50);
-              if ( v51 != v52 )
+              v58 = (unsigned __int8)BYTE1(*v56);
+              if ( v57 != v58 )
               {
-                if ( v51 <= v52 )
+                if ( v57 <= v58 )
                 {
-                  _InterlockedAdd(v50, -256 * (v52 - v51));
+                  _InterlockedAdd(v56, -256 * (v58 - v57));
                 }
                 else
                 {
-                  _InterlockedAdd(v50, (v51 - v52) << 8);
+                  _InterlockedAdd(v56, (v57 - v58) << 8);
                 }
               }
             }
-            v21 = Prcb->PriorityState;
-            v31 = v21[64].AllFields ^ (BYTE4(a4[64].Next) ^ v21[64].AllFields) & 7;
-            v23 = v31;
-            LOBYTE(v23) = v31 ^ ((8 * BYTE5(a4[64].Next)) ^ v31) & 0x38;
-            Next = (unsigned int)a4[10].Next;
-            if ( Next <= HIDWORD(a4[10].Next) )
+            v32 = Prcb->PriorityState;
+            v33 = v32[64].AllFields ^ (v29->BamQosLevel ^ v32[64].AllFields) & 7;
+            v34 = v33 ^ ((8 * v29->HardwareFeedbackClass) ^ v33) & 0x38;
+            ExpectedRunTime = v29->CurrentRunTime;
+            if ( ExpectedRunTime <= v29->ExpectedRunTime )
             {
-              Next = HIDWORD(a4[10].Next);
+              ExpectedRunTime = v29->ExpectedRunTime;
             }
-            v33 = 64;
-            if ( Next < KiDynamicHeteroCpuPolicyExpectedCycles )
+            v36 = 64;
+            if ( ExpectedRunTime < KiDynamicHeteroCpuPolicyExpectedCycles )
             {
-              v33 = 0;
+              v36 = 0;
             }
-            LOBYTE(v23) = v23 & 0xBF;
-            v21[64].AllFields = v23 | v33;
+            v32[64].AllFields = v34 & 0xBF | v36;
             if ( a1->CompareThread == Prcb->IdleThread )
             {
               if ( a2 != Prcb || (a3 & 1) == 0 )
@@ -351,27 +350,27 @@ LABEL_9:
               if ( !v13 )
               {
 LABEL_39:
-                KiUpdateThreadQosGroupingSummaries((__int64)Prcb, v23, v21, a4, v66);
+                KiUpdateThreadQosGroupingSummaries((__int64)Prcb);
                 KiUpdateStandbyStealSummaryForStandbyChange((__int64)Prcb);
-                if ( !v67 || a2 == Prcb )
+                if ( !v74 || a2 == Prcb )
                 {
                   result = 0;
                 }
                 else
                 {
-                  v35 = 8;
+                  v38 = 8;
                   if ( !v13 )
                   {
-                    v35 = 16;
+                    v38 = 16;
                   }
-                  a1->___u6[0] |= v35;
+                  a1->___u6[0] |= v38;
                   result = 1;
                 }
                 if ( NewThread != Prcb->IdleThread && a2 != Prcb && a2->SchedulerAssist )
                 {
-                  Priority = NewThread->Priority;
+                  v39 = NewThread->Priority;
                   a1->___u6[0] |= 4u;
-                  a1->KickPriority = Priority;
+                  a1->KickPriority = v39;
                   result = 1;
                 }
                 if ( (a3 & 2) != 0 )
@@ -397,12 +396,12 @@ LABEL_39:
       {
         if ( (a1->___u5[0] & 2) == 0 )
         {
-          *(_BYTE *)(v37 + 565) = 1;
+          *(_BYTE *)(v40 + 565) = 1;
         }
         if ( (a1->___u5[0] & 1) == 0 )
         {
-          KiInsertDeferredReadyList((__int64 *)a4, v37);
-          CompareThread = (_KTHREAD *)v68;
+          KiInsertDeferredReadyList(v41, v40);
+          CompareThread = (_KTHREAD *)v75;
         }
       }
       v14 = 1;
@@ -418,52 +417,52 @@ LABEL_39:
         CurrentThread->Preempted = 1;
       }
       v12 = 0;
-      v67 = 1;
+      v74 = 1;
       v13 = CurrentThread == Prcb->IdleThread;
       v14 = CurrentThread != Prcb->IdleThread;
       v15 = v14;
     }
-    LODWORD(v66) = v15;
+    v72 = v15;
     goto LABEL_9;
   }
-  v53 = (unsigned __int8 *)Prcb->PriorityState;
+  v59 = (unsigned __int8 *)Prcb->PriorityState;
   if ( (CompareThread->Header.Size & 4) != 0 )
   {
-    v54 = KiQueryEffectivePriorityThread((__int64)CompareThread, Prcb);
-    CompareThread = (_KTHREAD *)v68;
+    v60 = KiQueryEffectivePriorityThread((__int64)CompareThread, Prcb);
+    CompareThread = (_KTHREAD *)v75;
   }
   else
   {
-    v54 = CompareThread->Priority;
+    v60 = CompareThread->Priority;
   }
-  v55 = v54 & 0x7F | ((unsigned __int8)(*((_DWORD *)&CompareThread->0 + 1) >> 1) << 7);
-  *v53 = v55;
-  v56 = (volatile signed __int32 *)Prcb->SchedulerAssist;
-  if ( v56 )
+  v61 = v60 & 0x7F | ((unsigned __int8)(*((_DWORD *)&CompareThread->0 + 1) >> 1) << 7);
+  *v59 = v61;
+  v62 = (volatile signed __int32 *)Prcb->SchedulerAssist;
+  if ( v62 )
   {
-    v64 = v55 & 0x7F;
+    v70 = v61 & 0x7F;
     if ( CompareThread == Prcb->IdleThread )
     {
-      v64 = (unsigned int)KiVpThreadSystemWorkPriority;
+      v70 = KiVpThreadSystemWorkPriority;
     }
-    KiSetSchedulerAssistPriority(v56, v64, 0, v64);
-    CompareThread = (_KTHREAD *)v68;
+    KiSetSchedulerAssistPriority(v62, v70, 0);
+    CompareThread = (_KTHREAD *)v75;
   }
-  v57 = Prcb->PriorityState;
-  v58 = v57[64].AllFields ^ (CompareThread->BamQosLevel ^ v57[64].AllFields) & 7;
+  v63 = Prcb->PriorityState;
+  v64 = v63[64].AllFields ^ (CompareThread->BamQosLevel ^ v63[64].AllFields) & 7;
   HardwareFeedbackClass = CompareThread->HardwareFeedbackClass;
-  v60 = CompareThread->CurrentRunTime;
-  v61 = v58 ^ ((8 * HardwareFeedbackClass) ^ v58) & 0x38;
-  if ( v60 <= *(_DWORD *)(v68 + 84) )
+  v66 = CompareThread->CurrentRunTime;
+  v67 = v64 ^ ((8 * HardwareFeedbackClass) ^ v64) & 0x38;
+  if ( v66 <= *(_DWORD *)(v75 + 84) )
   {
-    v60 = *(_DWORD *)(v68 + 84);
+    v66 = *(_DWORD *)(v75 + 84);
   }
-  v62 = 64;
-  if ( v60 < KiDynamicHeteroCpuPolicyExpectedCycles )
+  v68 = 64;
+  if ( v66 < KiDynamicHeteroCpuPolicyExpectedCycles )
   {
-    v62 = 0;
+    v68 = 0;
   }
-  v57[64].AllFields = v61 & 0xBF | v62;
+  v63[64].AllFields = v67 & 0xBF | v68;
   KiUpdateThreadQosGroupingSummaries((__int64)Prcb);
   KiUpdateStandbyStealSummaryForStandbyChange((__int64)Prcb);
   return 0;

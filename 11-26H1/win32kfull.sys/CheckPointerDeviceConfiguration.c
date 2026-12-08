@@ -11,61 +11,56 @@
 void CheckPointerDeviceConfiguration()
 {
   int v0; // ebx
-  int v1; // edx
-  int v2; // ecx
-  __int64 v3; // r8
-  int v4; // ebx
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
+  __int64 v1; // rdx
+  __int64 v2; // rcx
+  int v3; // ebx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   __int64 UserSessionState; // rax
   unsigned __int64 *Lock; // rbx
-  int v13; // edx
-  int v14; // ecx
-  __int64 v15; // r8
-  __int64 v16; // rax
-  int v17; // edx
-  int v18; // ecx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rax
+  __int64 v13; // rdx
+  __int64 v14; // rcx
   __int64 i; // rdi
-  __int64 v20; // r8
-  _DWORD *v21; // rsi
-  __int64 v22; // rcx
-  __int64 v23; // rbp
-  UNICODE_STRING v24; // [rsp+20h] [rbp-18h] BYREF
-  int v25; // [rsp+40h] [rbp+8h] BYREF
+  _DWORD *v16; // rsi
+  __int64 v17; // rcx
+  __int64 v18; // rbp
+  UNICODE_STRING v19; // [rsp+20h] [rbp-18h] BYREF
+  int v20; // [rsp+40h] [rbp+8h] BYREF
 
   v0 = *(_DWORD *)UPDWORDPointer(8224LL);
-  *(_DWORD *)(W32GetUserSessionState(v2, v1, v3) + 324) = v0;
-  v25 = 1;
+  *(_DWORD *)(W32GetUserSessionState(v2, v1) + 324) = v0;
+  v20 = 1;
   _GetPrecisionTouchPadConfiguration(0LL);
-  AccessPTPEnabledStatus(0LL, 1LL, (__int64)&v25);
-  v4 = v25;
-  *(_DWORD *)(W32GetUserSessionState(v6, v5, v7) + 320) = v4;
+  AccessPTPEnabledStatus(0LL, 1LL, (__int64)&v20);
+  v3 = v20;
+  *(_DWORD *)(W32GetUserSessionState(v5, v4) + 320) = v3;
   CPTPProcessor::EnvironmentChanged();
-  UserSessionState = W32GetUserSessionState(v9, v8, v10);
+  UserSessionState = W32GetUserSessionState(v7, v6);
   Lock = (unsigned __int64 *)CBaseInput::TmpGetLock(*(_QWORD *)(UserSessionState + 17880));
   W32AcquirePushLockSharedEx(Lock, 0);
-  v16 = W32GetUserSessionState(v14, v13, v15);
-  for ( i = CBaseInput::TmpGetDeviceList(*(_QWORD *)(v16 + 17880)); i; i = *(_QWORD *)(i + 56) )
+  v12 = W32GetUserSessionState(v11, v10);
+  for ( i = CBaseInput::TmpGetDeviceList(*(_QWORD *)(v12 + 17880)); i; i = *(_QWORD *)(i + 56) )
   {
     if ( *(_DWORD *)(i + 48) == 3 && (*(_DWORD *)(i + 168) & 0x1000) != 0 && !(unsigned int)IsPrecisionTouchPadEnabled() )
     {
       RIMRevokeConfigurationChange(i, 87LL);
-      v21 = (_DWORD *)(i + 184);
+      v16 = (_DWORD *)(i + 184);
     }
     else
     {
-      v21 = (_DWORD *)(i + 184);
+      v16 = (_DWORD *)(i + 184);
       if ( (*(_DWORD *)(i + 184) & 0x80u) != 0 )
       {
-        v22 = *(_QWORD *)(i + 480);
-        if ( *(_QWORD *)(v22 + 408) )
+        v17 = *(_QWORD *)(i + 480);
+        if ( *(_QWORD *)(v17 + 408) )
         {
-          v24 = *(UNICODE_STRING *)(i + 192);
-          ReadTiltCalibrationData(v22, &v24, v20);
+          v19 = *(UNICODE_STRING *)(i + 192);
+          ReadTiltCalibrationData(v17, &v19);
         }
         else
         {
@@ -73,16 +68,16 @@ void CheckPointerDeviceConfiguration()
         }
       }
     }
-    if ( (*v21 & 0x80u) != 0 && *(_DWORD *)(*(_QWORD *)(i + 480) + 24LL) == 7 )
+    if ( (*v16 & 0x80u) != 0 && *(_DWORD *)(*(_QWORD *)(i + 480) + 24LL) == 7 )
     {
-      v23 = W32GetUserSessionState(v18, v17, v20);
-      if ( (*v21 & 0x400) != 0 )
+      v18 = W32GetUserSessionState(v14, v13);
+      if ( (*v16 & 0x400) != 0 )
       {
         RIMConfigureDeviceFeedback(i);
       }
-      if ( (*v21 & 0x800) != 0 )
+      if ( (*v16 & 0x800) != 0 )
       {
-        RIMConfigureTouchpadClickForceSensitivity(i, *(unsigned int *)(v23 + 17832));
+        RIMConfigureTouchpadClickForceSensitivity(i, *(unsigned int *)(v18 + 17832));
       }
     }
   }

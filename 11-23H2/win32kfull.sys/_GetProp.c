@@ -130,7 +130,7 @@ __int64 __fastcall GetProp(__int64 a1, __int64 a2, unsigned int a3)
   ApcState.ApcListHead[0] = *v3;
   v18 = 0;
   ApcState.ApcListHead[1].Flink = Flink;
-  v8 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
+  v8 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
   if ( ExIsResourceAcquiredExclusiveLite(*v8) != 1 && IS_USERCRIT_OWNED_AT_ALL() )
   {
     v18 = 1;

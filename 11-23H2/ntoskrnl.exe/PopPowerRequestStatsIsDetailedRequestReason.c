@@ -13,7 +13,7 @@ char __fastcall PopPowerRequestStatsIsDetailedRequestReason(__int64 a1)
   int v2; // ecx
   unsigned int v3; // edi
   const char **v4; // rsi
-  const char *v5; // rbp
+  const char *p_ActiveProcessors; // rbp
   const char *v6; // rdx
   size_t v7; // r8
 
@@ -27,7 +27,7 @@ char __fastcall PopPowerRequestStatsIsDetailedRequestReason(__int64 a1)
       {
         v3 = 0;
         v4 = (const char **)PopPowerRequestStatsVerboseProcessList;
-        v5 = (const char *)(PsGetCurrentProcess() + 1448);
+        p_ActiveProcessors = (const char *)&PsGetCurrentProcess()[1].ActiveProcessors;
         while ( 1 )
         {
           v6 = *v4;
@@ -37,7 +37,7 @@ char __fastcall PopPowerRequestStatsIsDetailedRequestReason(__int64 a1)
             ++v7;
           }
           while ( v6[v7] );
-          if ( !strncmp(v5, v6, v7) )
+          if ( !strncmp(p_ActiveProcessors, v6, v7) )
           {
             break;
           }

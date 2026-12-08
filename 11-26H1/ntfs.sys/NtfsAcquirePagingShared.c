@@ -38,11 +38,10 @@ char __fastcall NtfsAcquirePagingShared(__int64 a1, __int64 a2, BOOLEAN a3, char
   _ERESOURCE *v13; // rcx
   int v14; // ebp
   _DWORD *v15; // rcx
-  __int64 v16; // r8
-  _DWORD *v17; // rcx
-  signed __int32 v18; // r8d
-  int v19; // eax
-  _ERESOURCE *v20; // rcx
+  _DWORD *v16; // rcx
+  signed __int32 v17; // r8d
+  int v18; // eax
+  _ERESOURCE *v19; // rcx
 
   v7 = 0;
   v8 = 0;
@@ -80,13 +79,13 @@ char __fastcall NtfsAcquirePagingShared(__int64 a1, __int64 a2, BOOLEAN a3, char
             {
               if ( (*(_DWORD *)(a1 + 12) & 0x80000010) != 0 )
               {
-                v17 = *(_DWORD **)(a1 + 208);
+                v16 = *(_DWORD **)(a1 + 208);
               }
               else
               {
-                v17 = 0LL;
+                v16 = 0LL;
               }
-              NtfsReleasePagingRefCount(v17, *(_QWORD *)(v9 + 104), v16);
+              NtfsReleasePagingRefCount(v16, *(_QWORD *)(v9 + 104));
               v8 = 0;
             }
             else
@@ -136,22 +135,22 @@ char __fastcall NtfsAcquirePagingShared(__int64 a1, __int64 a2, BOOLEAN a3, char
     }
     do
     {
-      v18 = v10;
-      v19 = _InterlockedCompareExchange(
+      v17 = v10;
+      v18 = _InterlockedCompareExchange(
               (volatile signed __int32 *)(*(_QWORD *)(v9 + 104) + 384LL),
               v10 + 0x80000000,
               v10);
-      v10 = v19;
+      v10 = v18;
     }
-    while ( v19 != v18 && v19 >= 0 );
-    v20 = *(_ERESOURCE **)(v9 + 112);
-    if ( v19 < 0 )
+    while ( v18 != v17 && v18 >= 0 );
+    v19 = *(_ERESOURCE **)(v9 + 112);
+    if ( v18 < 0 )
     {
-      ExReleaseResourceLite(v20);
+      ExReleaseResourceLite(v19);
     }
     else
     {
-      ExSetResourceOwnerPointer(v20, (PVOID)((unsigned __int64)v20 | 3));
+      ExSetResourceOwnerPointer(v19, (PVOID)((unsigned __int64)v19 | 3));
     }
   }
   if ( _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v9 + 104) + 384LL)) == 0x80000000

@@ -214,7 +214,7 @@ LABEL_24:
       && (*(_QWORD *)(v13 + 8) | 0x8000000000000000uLL) >= 0xFFFFF68000000000uLL
       && (*(_BYTE *)(v13 + 35) & 0x20) != 0 )
     {
-      MiStoreDiscardPoisonedPage(*(_QWORD *)(a1 + 16), 48 * v4 - 0x220000000000LL, v21, 0x8000000000000000uLL);
+      MiStoreDiscardPoisonedPage(*(_QWORD *)(a1 + 16), 48 * v4 - 0x220000000000LL, v21);
       LOBYTE(v11) = v21[0];
     }
     if ( (_BYTE)v11 != 17 )

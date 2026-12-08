@@ -29,27 +29,19 @@ __int64 __fastcall IopConnectInterruptFullySpecified(
   __int128 v16; // xmm0
   char v17; // di
   __int64 result; // rax
-  char v19; // al
-  int v20; // ecx
-  int v21; // eax
-  __int64 v22; // [rsp+48h] [rbp-91h]
-  int v23; // [rsp+60h] [rbp-79h] BYREF
-  int v24; // [rsp+64h] [rbp-75h] BYREF
-  __int64 v25; // [rsp+68h] [rbp-71h] BYREF
-  _DWORD v26[4]; // [rsp+70h] [rbp-69h] BYREF
-  unsigned __int8 v27; // [rsp+80h] [rbp-59h]
-  int v28; // [rsp+84h] [rbp-55h]
-  int v29; // [rsp+88h] [rbp-51h]
-  __int128 v30; // [rsp+90h] [rbp-49h] BYREF
-  _BYTE v31[16]; // [rsp+A0h] [rbp-39h] BYREF
-  int v32; // [rsp+B0h] [rbp-29h]
-  char v33; // [rsp+B4h] [rbp-25h]
+  __int64 v19; // [rsp+48h] [rbp-91h]
+  __int64 v20; // [rsp+68h] [rbp-71h] BYREF
+  _DWORD v21[4]; // [rsp+70h] [rbp-69h] BYREF
+  unsigned __int8 v22; // [rsp+80h] [rbp-59h]
+  int v23; // [rsp+84h] [rbp-55h]
+  int v24; // [rsp+88h] [rbp-51h]
+  __int128 v25; // [rsp+90h] [rbp-49h]
+  int v26; // [rsp+B0h] [rbp-29h]
+  char v27; // [rsp+B4h] [rbp-25h]
 
-  v26[1] = 0;
-  memset_0(v26, 0, 0x5CuLL);
-  v23 = 0;
-  v25 = 0LL;
-  v24 = 0;
+  v21[1] = 0;
+  memset_0(v21, 0, 0x5CuLL);
+  v20 = 0LL;
   if ( !a3 || !KeVerifyGroupAffinity((__int64)a11, 0) )
   {
     return 3221225485LL;
@@ -66,37 +58,28 @@ __int64 __fastcall IopConnectInterruptFullySpecified(
   }
 LABEL_6:
   v16 = *a11;
-  v26[2] = 0;
-  v27 = a7;
+  v21[2] = 0;
+  v22 = a7;
   v17 = 1;
-  v29 = a9;
-  v26[0] = 1;
-  v26[3] = a6;
-  v30 = v16;
-  result = HalGetVectorInput(a6, (__int64)&v30, (__int64)&v23, (__int64)&v24, (__int64)v31);
+  v24 = a9;
+  v21[0] = 1;
+  v21[3] = a6;
+  v25 = v16;
+  result = HalGetVectorInput(a6);
   if ( (int)result >= 0 )
   {
-    v19 = guard_dispatch_icall_no_overrides(0LL);
-    v20 = v24;
-    if ( v19 || (unsigned int)(v24 - 3) > 1 )
+    guard_dispatch_icall_no_overrides(0LL);
+    *a1 = 0LL;
+    v26 = 0;
+    if ( (v27 & 1) == 0 )
     {
-      v21 = v23;
-      *a1 = 0LL;
-      v32 = v21;
-      if ( (v33 & 1) == 0 )
-      {
-        v17 = a10;
-      }
-      v28 = v20;
-      result = IopConnectInterrupt(&v25, a2, a3, 0LL, a4, 0, a5, v15, v17, v22, (__int64)v26);
-      if ( (int)result >= 0 )
-      {
-        *a1 = v25 + 112;
-      }
+      v17 = a10;
     }
-    else
+    v23 = 0;
+    result = IopConnectInterrupt(&v20, a2, a3, 0LL, a4, 0, a5, v15, v17, v19, (__int64)v21);
+    if ( (int)result >= 0 )
     {
-      return 3221225659LL;
+      *a1 = v20 + 112;
     }
   }
   return result;

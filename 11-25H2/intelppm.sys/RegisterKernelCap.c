@@ -27,7 +27,7 @@ __int64 __fastcall RegisterKernelCap(__int64 a1)
   v3 = *(_QWORD *)(a1 + 1192);
   if ( v3 )
   {
-    v2 = PepTranslateLimitReason(*(_DWORD *)(v3 + 56), *(unsigned int *)(v3 + 68));
+    v2 = PepTranslateLimitReason(*(_DWORD *)(v3 + 56));
   }
   else if ( *(_QWORD *)(v1 + 240) || *(_QWORD *)(v1 + 248) )
   {

@@ -26,7 +26,7 @@ __int64 __fastcall CDefView::OnSettingsChanged(CDefView *this, unsigned int a2)
   enum FOLDERFLAGS FolderFlags; // eax
   __int64 v7; // r8
   int *v8; // r9
-  __int64 v9; // r8
+  int v9; // r8d
   int v10; // edx
   int (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // rcx
   __int64 v13; // [rsp+20h] [rbp-38h] BYREF
@@ -58,7 +58,7 @@ __int64 __fastcall CDefView::OnSettingsChanged(CDefView *this, unsigned int a2)
       {
         v10 = v9;
       }
-      CDefView::_OnColumnsChanged((__int64)v5, v10, v9);
+      CDefView::_OnColumnsChanged((__int64)v5, v10);
     }
     if ( (v2 & 4) != 0 && (unsigned int)IViewSettings_IsCustomOrder(*((struct IViewSettings **)this + 125)) )
     {

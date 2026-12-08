@@ -11,7 +11,7 @@
 
 bool HviIsHypervisorVendorMicrosoft()
 {
-  if ( !(unsigned __int8)HviIsAnyHypervisorPresent() )
+  if ( !HviIsAnyHypervisorPresent() )
   {
     return 0;
   }

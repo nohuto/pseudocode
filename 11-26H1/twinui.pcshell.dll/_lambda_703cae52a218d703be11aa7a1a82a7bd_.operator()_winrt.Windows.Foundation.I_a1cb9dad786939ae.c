@@ -18,38 +18,33 @@ void __fastcall _lambda_703cae52a218d703be11aa7a1a82a7bd_::operator()<winrt::Win
   _QWORD *v5; // rbx
   void (__fastcall *v6)(__int64, __int64 *, void **); // rbx
   void **v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // [rsp+40h] [rbp+8h] BYREF
-  _QWORD *v11; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v8; // [rsp+40h] [rbp+8h] BYREF
+  _QWORD *v9; // [rsp+50h] [rbp+18h] BYREF
 
   v4 = *a1;
   if ( *a1 )
   {
-    v10 = 0LL;
+    v8 = 0LL;
     v6 = *(void (__fastcall **)(__int64, __int64 *, void **))(*(_QWORD *)v4 + 24LL);
-    v7 = winrt::put_abi((winrt *)&v10, a2);
+    v7 = winrt::put_abi((winrt *)&v8, a2);
     v6(v4, &winrt::impl::guid_v<winrt::Windows::Internal::Shell::INetworkConnectionUtils>, v7);
     v5 = 0LL;
-    if ( v10 )
+    if ( v8 )
     {
-      v5 = (_QWORD *)(v10 - 16);
-      v10 = 0LL;
+      v5 = (_QWORD *)(v8 - 16);
+      v8 = 0LL;
     }
-    v11 = v5;
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
+    v9 = v5;
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v8);
   }
   else
   {
-    v11 = 0LL;
+    v9 = 0LL;
     v5 = 0LL;
   }
   if ( v5 )
   {
     ((void (__fastcall *)(char *, struct IUnknown *))a1[1])((char *)v5 + *((int *)a1 + 4), a2);
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v11,
-      v8,
-      v9);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v9);
   }
 }

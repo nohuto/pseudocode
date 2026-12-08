@@ -93,14 +93,14 @@ __int64 __fastcall xxxEnumDisplayMonitors(
     }
     goto LABEL_3;
   }
-  GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+  GreLockVisRgn();
   v18 = LookupDC((__int64)a1, 1);
   v25 = v18;
   v8 = (__int64)v18;
   if ( !v18 )
   {
 LABEL_61:
-    GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+    GreUnlockVisRgn();
     return v5;
   }
   v19 = (v18[8] & 0x4000) == 0;
@@ -186,7 +186,7 @@ LABEL_3:
     _InterlockedAdd((volatile signed __int32 *)i + 2, 1u);
     if ( a1 )
     {
-      GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+      GreUnlockVisRgn();
     }
     if ( a5 )
     {
@@ -234,7 +234,7 @@ LABEL_17:
     }
     if ( a1 )
     {
-      GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+      GreLockVisRgn();
       v25 = LookupDC((__int64)a1, 1);
       v8 = (__int64)v25;
       if ( !v25 || v25[2] != v28 )
@@ -249,7 +249,7 @@ LABEL_17:
   }
   if ( a1 )
   {
-    GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+    GreUnlockVisRgn();
   }
   return v11;
 }

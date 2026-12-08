@@ -38,17 +38,15 @@ __int64 __fastcall MmAllocateIndependentPagesEx(unsigned __int64 a1, int a2, __i
   __int64 v15; // r8
   __int64 i; // rdx
   __int64 SlabPage; // rax
-  __int64 v18; // rdx
-  __int64 v19; // r8
   __int64 Page; // r9
-  int v21; // [rsp+30h] [rbp-68h]
-  __int64 v22; // [rsp+38h] [rbp-60h]
-  __int64 v23; // [rsp+40h] [rbp-58h]
-  _OWORD v24[5]; // [rsp+48h] [rbp-50h] BYREF
-  BOOL v25; // [rsp+A0h] [rbp+8h]
+  int v19; // [rsp+30h] [rbp-68h]
+  __int64 v20; // [rsp+38h] [rbp-60h]
+  __int64 v21; // [rsp+40h] [rbp-58h]
+  _OWORD v22[5]; // [rsp+48h] [rbp-50h] BYREF
+  BOOL v23; // [rsp+A0h] [rbp+8h]
 
   v5 = ((a1 & 0xFFF) != 0) + (a1 >> 12);
-  v24[0] = 0LL;
+  v22[0] = 0LL;
   v9 = MiReservePtes((__int64)&qword_140E369E8, v5);
   if ( !v9 )
   {
@@ -59,18 +57,18 @@ __int64 __fastcall MmAllocateIndependentPagesEx(unsigned __int64 a1, int a2, __i
     MiReleasePtes((__int64)&qword_140E369E8, v9, v5);
     return 0LL;
   }
-  v25 = a3 && (dword_140E38084 & 8) != 0 && ((MiFlags & 0x400000000LL) == 0 || (MiFlags & 0x800000000LL) != 0);
-  v23 = (__int64)(v9 << 25) >> 16;
+  v23 = a3 && (dword_140E38084 & 8) != 0 && ((MiFlags & 0x400000000LL) == 0 || (MiFlags & 0x800000000LL) != 0);
+  v21 = (__int64)(v9 << 25) >> 16;
   ValidPte = MiMakeValidPte(v9, 0LL, -1610612732);
-  v21 = a2 + 1;
-  MiInitializePageColorBase(0LL, 3, a2 + 1, (__int64)v24);
+  v19 = a2 + 1;
+  MiInitializePageColorBase(0LL, 3, a2 + 1, (__int64)v22);
   v12 = 0LL;
-  v22 = 0LL;
+  v20 = 0LL;
   do
   {
     v13 = 0;
-    NextPageColor = MiGetNextPageColor((__int64)v24);
-    if ( v25 )
+    NextPageColor = MiGetNextPageColor((__int64)v22);
+    if ( v23 )
     {
       if ( a3 != -1 )
       {
@@ -97,7 +95,7 @@ LABEL_19:
                      (__int64)&MiSystemPartition,
                      1,
                      NextPageColor,
-                     v21 != 0 ? 4 : 6,
+                     v19 != 0 ? 4 : 6,
                      (__int64 *)0xFFFFFFFFFFFFFFFFLL,
                      0);
         if ( SlabPage != -1 )
@@ -112,7 +110,7 @@ LABEL_19:
       }
       MiWaitForFreePage((__int64)&MiSystemPartition, 0);
     }
-    if ( (unsigned int)MiIsPfnFromChargedSlabAllocation(48 * SlabPage - 0x220000000000LL, v18, v19, SlabPage) )
+    if ( (unsigned int)MiIsPfnFromChargedSlabAllocation(48 * SlabPage - 0x220000000000LL) )
     {
       ++v12;
     }
@@ -121,7 +119,7 @@ LABEL_25:
     MiInitializePfn(48 * Page - 0x220000000000LL, v9, 4, 4);
     *(_QWORD *)v9 = ValidPte;
     v9 += 8LL;
-    ++v22;
+    ++v20;
     --v5;
   }
   while ( v5 );
@@ -129,5 +127,5 @@ LABEL_25:
   {
     MiReturnExcessPoolCharges(v12, 1);
   }
-  return v23;
+  return v21;
 }

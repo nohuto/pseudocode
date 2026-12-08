@@ -8,19 +8,19 @@
  *     SeSetImageBaseAddress
  */
 
-__int64 __fastcall MiCaptureSecureImageBaseAddress(_QWORD *a1)
+__int64 __fastcall MiCaptureSecureImageBaseAddress(__int64 a1)
 {
-  unsigned __int64 v2; // rbx
-  __int64 v3; // rbp
-  __int64 v4; // rbx
+  unsigned __int64 v1; // rbx
+  __int64 v2; // rbp
+  __int64 v3; // rbx
   struct _KTHREAD *CurrentThread; // rdi
 
-  v2 = a1[12] & 0xFFFFFFFFFFFFFFF8uLL;
-  v3 = *(_QWORD *)(v2 + 32);
-  v4 = *(_QWORD *)(v2 + 40);
+  v1 = *(_QWORD *)(a1 + 96) & 0xFFFFFFFFFFFFFFF8uLL;
+  v2 = *(_QWORD *)(v1 + 32);
+  v3 = *(_QWORD *)(v1 + 40);
   CurrentThread = KeGetCurrentThread();
-  MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v3);
-  LODWORD(v4) = SeSetImageBaseAddress(v4 & 0xFFFFFFFFFFFFFFF8uLL, *(_QWORD *)(*a1 + 32LL));
-  MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v3);
-  return (unsigned int)v4;
+  MI_LOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v2);
+  LODWORD(v3) = SeSetImageBaseAddress(v3 & 0xFFFFFFFFFFFFFFF8uLL);
+  MI_UNLOCK_RELOCATIONS_EXCLUSIVE((__int64)CurrentThread, v2);
+  return (unsigned int)v3;
 }

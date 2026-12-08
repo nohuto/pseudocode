@@ -13,9 +13,7 @@ __int64 __fastcall InetNlNotifyAttachProvider(void *a1, KSPIN_LOCK a2, __int64 a
   __int16 v7; // ax
   KSPIN_LOCK *Pool2; // rax
   KSPIN_LOCK *v9; // rbx
-  __int64 v10; // rdx
   int Af; // edi
-  __int64 v12; // r8
 
   v3 = *(_QWORD *)(a3 + 32);
   if ( !v3 )
@@ -40,7 +38,7 @@ __int64 __fastcall InetNlNotifyAttachProvider(void *a1, KSPIN_LOCK a2, __int64 a
   }
   else
   {
-    InetDereferenceAf((__int64)v9, v10, v12);
+    InetDereferenceAf((__int64)v9);
   }
   return (unsigned int)Af;
 }

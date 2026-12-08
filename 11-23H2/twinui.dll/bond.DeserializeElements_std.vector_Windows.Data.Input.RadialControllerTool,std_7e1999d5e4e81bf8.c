@@ -17,14 +17,13 @@ __int64 __fastcall bond::DeserializeElements<std::vector<Windows::Data::Input::R
   __int64 v5; // rdi
   __int64 v6; // rbx
   __int64 result; // rax
-  __int64 v8; // r8
-  __int64 v9; // rcx
-  __int64 v10; // rax
-  __int16 v11; // [rsp+20h] [rbp-48h] BYREF
-  __int64 v12; // [rsp+28h] [rbp-40h]
-  _OWORD v13[2]; // [rsp+30h] [rbp-38h] BYREF
-  __int64 v14; // [rsp+50h] [rbp-18h]
-  __int16 v15; // [rsp+58h] [rbp-10h]
+  __int64 v8; // rcx
+  __int64 v9; // rax
+  __int16 v10; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v11; // [rsp+28h] [rbp-40h]
+  _OWORD v12[2]; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v13; // [rsp+50h] [rbp-18h]
+  __int16 v14; // [rsp+58h] [rbp-10h]
 
   bond::resize_list<std::vector<Windows::Data::Input::RadialControllerTool>>(a1, a3);
   v5 = *a1;
@@ -32,24 +31,22 @@ __int64 __fastcall bond::DeserializeElements<std::vector<Windows::Data::Input::R
   while ( 1 )
   {
     result = v5;
-    v8 = v5;
     if ( v5 == v6 )
     {
       break;
     }
-    v9 = v5;
+    v8 = v5;
     v5 += 144LL;
     *((_BYTE *)a2 + 8) = 0;
-    v10 = *a2;
-    memset(v13, 0, sizeof(v13));
-    v14 = v10;
-    v15 = 1;
-    v12 = v9;
+    v9 = *a2;
+    memset(v12, 0, sizeof(v12));
+    v13 = v9;
+    v14 = 1;
+    v11 = v8;
     bond::bonded<Windows::Data::Input::RadialControllerTool,bond::CompactBinaryReader<bond::InputBuffer> &>::_Apply<bond::To<Windows::Data::Input::RadialControllerTool,bond::RequiredFieldValiadator<Windows::Data::Input::RadialControllerTool>>>(
-      (__int64)v13,
-      &v11,
-      v8);
-    bond::bonded<wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>,bond::CompactBinaryReader<bond::InputBuffer> &>::~bonded<wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>,bond::CompactBinaryReader<bond::InputBuffer> &>((__int64)v13);
+      (__int64)v12,
+      &v10);
+    bond::bonded<wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>,bond::CompactBinaryReader<bond::InputBuffer> &>::~bonded<wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>,bond::CompactBinaryReader<bond::InputBuffer> &>((__int64)v12);
   }
   return result;
 }

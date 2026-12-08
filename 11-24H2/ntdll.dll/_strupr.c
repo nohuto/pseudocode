@@ -27,7 +27,7 @@ char *__cdecl strupr(char *String)
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0LL;
   }
 }

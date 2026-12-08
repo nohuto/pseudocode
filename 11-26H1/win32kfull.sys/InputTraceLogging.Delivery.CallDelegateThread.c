@@ -24,7 +24,7 @@ void __fastcall InputTraceLogging::Delivery::CallDelegateThread(const struct tag
   int v11; // [rsp+80h] [rbp+20h] BYREF
   __int64 v12; // [rsp+88h] [rbp+28h] BYREF
 
-  if ( IsPointerInputMessage(*((_DWORD *)a1 + 6), *((unsigned int *)a1 + 6), a1) )
+  if ( IsPointerInputMessage(*((_DWORD *)a1 + 6)) )
   {
     if ( (unsigned int)dword_1403B0AC0 > 4
       && (qword_1403B0AD0 & 0x10) != 0

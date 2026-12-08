@@ -15,7 +15,7 @@ void __fastcall CTouchProcessor::GenerateEnterMessages(
         CTouchProcessor *this,
         const struct CPointerInputFrame *a2,
         unsigned int a3,
-        __int64 a4,
+        unsigned __int64 a4,
         unsigned int a5,
         int a6,
         int a7)

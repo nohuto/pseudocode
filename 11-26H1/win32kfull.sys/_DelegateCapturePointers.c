@@ -11,140 +11,142 @@
  *     WPP_RECORDER_AND_TRACE_SF_LHL
  */
 
-__int64 __fastcall DelegateCapturePointers(unsigned int a1, __int64 a2, __int64 a3)
+__int64 __fastcall DelegateCapturePointers(unsigned int a1, __int64 a2)
 {
-  unsigned int v3; // r15d
-  unsigned int *v6; // rsi
-  char v7; // bp
-  char v8; // r14
+  unsigned int v2; // r15d
+  __int64 v5; // rsi
+  char v6; // bp
+  char v7; // r14
   __int64 UserSessionState; // rax
-  struct tagWND *v10; // r9
-  __int64 v11; // rbp
-  int v12; // edx
-  int v13; // ecx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  int v16; // r14d
-  int v17; // ecx
-  char v18; // bl
-  char v19; // di
+  struct tagWND *v9; // r9
+  __int64 v10; // rbp
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  unsigned int v13; // r14d
+  WPP_TRACE_CONTROL_BLOCK *v14; // rcx
+  char v15; // bl
+  char v16; // di
+  __int64 v17; // rax
+  unsigned __int16 v18; // bx
+  unsigned int v19; // edi
   __int64 v20; // rax
-  unsigned __int16 v21; // bx
-  unsigned int v22; // edi
-  __int64 v23; // rax
-  char v25; // bl
-  char v26; // di
+  char v22; // bl
+  char v23; // di
+  __int64 v24; // rax
+  char v25; // bp
+  char v26; // r14
   __int64 v27; // rax
-  char v28; // bp
-  char v29; // r14
-  __int64 v30; // rax
-  __int64 v31; // [rsp+20h] [rbp-68h]
-  __int64 v32; // [rsp+28h] [rbp-60h]
-  __int64 v33; // [rsp+38h] [rbp-50h]
+  __int64 v28; // [rsp+20h] [rbp-68h]
+  __int64 v29; // [rsp+28h] [rbp-60h]
+  __int64 v30; // [rsp+38h] [rbp-50h]
 
-  v3 = 0;
+  v2 = 0;
   if ( a1 )
   {
-    v6 = (unsigned int *)(a2 + 4);
+    v5 = a2 + 4;
     do
     {
-      if ( v6[29] )
+      if ( *(_DWORD *)(v5 + 116) )
       {
-        v7 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        v6 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
           && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
           && WPP_GLOBAL_Control->Level >= 4u;
-        v8 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-        if ( v7 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        v7 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+          UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
           WPP_RECORDER_AND_TRACE_SF_LHL(
             WPP_GLOBAL_Control->Logger,
+            v6,
             v7,
-            v8,
             *(void **)(UserSessionState + 70528),
-            v31,
-            v32,
+            v28,
+            v29,
             0x20u,
-            v33);
+            v30);
         }
-        v10 = *(struct tagWND **)(v6 + 21);
-        v11 = *((_QWORD *)v10 + 2);
-        v16 = DeferNotifyDelegateCapture((struct _LIST_ENTRY *)(v11 + 1208), *((unsigned __int16 *)v6 - 2), *v6, v10);
-        if ( v16 )
+        v9 = *(struct tagWND **)(v5 + 84);
+        v10 = *((_QWORD *)v9 + 2);
+        v13 = DeferNotifyDelegateCapture(
+                (struct _LIST_ENTRY *)(v10 + 1208),
+                *(unsigned __int16 *)(v5 - 4),
+                *(_DWORD *)v5,
+                v9);
+        if ( v13 )
         {
-          v25 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          v22 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
              && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
              && WPP_GLOBAL_Control->Level >= 4u;
-          v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-          if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+          if ( v22 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            v27 = W32GetUserSessionState(v13, (_DWORD)WPP_GLOBAL_Control, v14);
+            v24 = W32GetUserSessionState(v12, WPP_GLOBAL_Control);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
-              v25,
-              v26,
-              *(void **)(v27 + 70528),
+              v22,
+              v23,
+              *(void **)(v24 + 70528),
               4u,
               0xAu,
               0x21u,
               (GUID *)&WPP_7bfc4e43842f3add1a762872749ac236_Traceguids);
           }
-          SetWakeBit(v11, 4096LL, v14, v15);
+          SetWakeBit(v10, 4096LL);
         }
         else
         {
-          v17 = (int)WPP_GLOBAL_Control;
-          v18 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          v14 = WPP_GLOBAL_Control;
+          v15 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
              && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
              && WPP_GLOBAL_Control->Level >= 4u;
-          v19 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-          if ( v18 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          v16 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+          if ( v15 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            v20 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v12, v14);
+            v17 = W32GetUserSessionState(WPP_GLOBAL_Control, v11);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
-              v18,
-              v19,
-              *(void **)(v20 + 70528),
+              v15,
+              v16,
+              *(void **)(v17 + 70528),
               4u,
               0xAu,
               0x22u,
               (GUID *)&WPP_7bfc4e43842f3add1a762872749ac236_Traceguids);
           }
-          v21 = *((_WORD *)v6 - 2);
-          v22 = *v6;
-          v23 = W32GetUserSessionState(v17, v12, v14);
-          CTouchProcessor::SetPointerInfoNodeFlagFromEdition(*(_QWORD *)(v23 + 3248), v22, v21, 0x200000LL);
+          v18 = *(_WORD *)(v5 - 4);
+          v19 = *(_DWORD *)v5;
+          v20 = W32GetUserSessionState(v14, v11);
+          CTouchProcessor::SetPointerInfoNodeFlagFromEdition(*(_QWORD *)(v20 + 3248), v19, v18, 0x200000LL);
         }
         DelegateDiscardMessages(
-          *(struct tagQ **)(v11 + 464),
-          v16,
-          (struct tagDELEGATEPOINTERMAP *)(a2 + ((unsigned __int64)v3 << 7)));
+          *(struct tagQ **)(v10 + 464),
+          v13,
+          (struct tagDELEGATEPOINTERMAP *)(a2 + ((unsigned __int64)v2 << 7)));
       }
       else
       {
-        v28 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        v25 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
            && (WPP_GLOBAL_Control->Flags[0] & 0x200) != 0
            && WPP_GLOBAL_Control->Level >= 4u;
-        v29 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-        if ( v28 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        v26 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v25 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
         {
-          v30 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+          v27 = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
           WPP_RECORDER_AND_TRACE_SF_LHL(
             WPP_GLOBAL_Control->Logger,
+            v25,
+            v26,
+            *(void **)(v27 + 70528),
             v28,
             v29,
-            *(void **)(v30 + 70528),
-            v31,
-            v32,
             0x1Fu,
-            v33);
+            v30);
         }
       }
-      ++v3;
-      v6 += 32;
+      ++v2;
+      v5 += 128LL;
     }
-    while ( v3 < a1 );
+    while ( v2 < a1 );
   }
   return 1LL;
 }

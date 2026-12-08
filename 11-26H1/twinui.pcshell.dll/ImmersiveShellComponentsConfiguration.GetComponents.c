@@ -18,32 +18,27 @@ _QWORD *__fastcall ImmersiveShellComponentsConfiguration::GetComponents(_QWORD *
 {
   HKEY *v6; // rax
   const WCHAR *v7; // rdx
-  __int64 v8; // r8
-  const WCHAR *v9; // rbx
+  const WCHAR *v8; // rbx
   HKEY *phkResult; // rax
   HKEY hKey; // [rsp+30h] [rbp-69h] BYREF
-  HKEY v13; // [rsp+38h] [rbp-61h] BYREF
-  int v14; // [rsp+40h] [rbp-59h]
-  _QWORD v15[2]; // [rsp+48h] [rbp-51h] BYREF
-  _QWORD v16[4]; // [rsp+58h] [rbp-41h] BYREF
-  __int128 v17; // [rsp+78h] [rbp-21h] BYREF
-  LPCWSTR v18[4]; // [rsp+88h] [rbp-11h] BYREF
+  HKEY v12; // [rsp+38h] [rbp-61h] BYREF
+  int v13; // [rsp+40h] [rbp-59h]
+  _QWORD v14[2]; // [rsp+48h] [rbp-51h] BYREF
+  _QWORD v15[4]; // [rsp+58h] [rbp-41h] BYREF
+  __int128 v16; // [rsp+78h] [rbp-21h] BYREF
+  LPCWSTR v17[4]; // [rsp+88h] [rbp-11h] BYREF
   LPCWSTR lpSubKey[4]; // [rsp+A8h] [rbp+Fh] BYREF
 
-  v16[3] = a1;
-  v15[0] = a3;
+  v15[3] = a1;
+  v14[0] = a3;
   hKey = a4;
   *a1 = 0LL;
   a1[1] = 0LL;
   a1[2] = 0LL;
-  v14 = 1;
-  wil::str_concat<std::wstring,unsigned short const * &,unsigned short const (&)[16],unsigned short const * &>(
-    (__int64)lpSubKey,
-    (__int64)v15,
-    a3,
-    (__int64)&hKey);
-  v13 = 0LL;
-  v6 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&v13);
+  v13 = 1;
+  wil::str_concat<std::wstring,unsigned short const * &,unsigned short const (&)[16],unsigned short const * &>((__int64)lpSubKey);
+  v12 = 0LL;
+  v6 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&v12);
   v7 = (const WCHAR *)lpSubKey;
   if ( lpSubKey[3] > (LPCWSTR)7 )
   {
@@ -51,33 +46,29 @@ _QWORD *__fastcall ImmersiveShellComponentsConfiguration::GetComponents(_QWORD *
   }
   if ( !RegOpenKeyW(a2, v7, v6) )
   {
-    v17 = 0LL;
-    v16[0] = &v17;
-    v16[1] = &v13;
-    v16[2] = a1;
-    ForEachValueName<_lambda_10825b8ae890a1dc19d83ed8e1513741_>(v13, (__int64)v16);
-    wil::str_concat<std::wstring,unsigned short const * &,unsigned short const (&)[21],unsigned short const * &>(
-      (__int64)v18,
-      (__int64)v15,
-      v8,
-      (__int64)&hKey);
-    v15[0] = &v17;
-    v15[1] = a1;
-    v9 = (const WCHAR *)v18;
-    if ( v18[3] > (LPCWSTR)7 )
+    v16 = 0LL;
+    v15[0] = &v16;
+    v15[1] = &v12;
+    v15[2] = a1;
+    ForEachValueName<_lambda_10825b8ae890a1dc19d83ed8e1513741_>(v12, (__int64)v15);
+    wil::str_concat<std::wstring,unsigned short const * &,unsigned short const (&)[21],unsigned short const * &>((__int64)v17);
+    v14[0] = &v16;
+    v14[1] = a1;
+    v8 = (const WCHAR *)v17;
+    if ( v17[3] > (LPCWSTR)7 )
     {
-      v9 = v18[0];
+      v8 = v17[0];
     }
     hKey = 0LL;
     phkResult = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
-    if ( !RegOpenKeyExW(a2, v9, 0, 0x20019u, phkResult) )
+    if ( !RegOpenKeyExW(a2, v8, 0, 0x20019u, phkResult) )
     {
-      ForEachKey<_lambda_57cfb88a9168c5b81c3cd8194129e25c_>(hKey, (__int64)v15);
+      ForEachKey<_lambda_57cfb88a9168c5b81c3cd8194129e25c_>(hKey, (__int64)v14);
     }
     wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
-    std::wstring::_Tidy_deallocate((__int64)v18);
+    std::wstring::_Tidy_deallocate((__int64)v17);
   }
-  wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v13);
+  wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v12);
   std::wstring::_Tidy_deallocate((__int64)lpSubKey);
   return a1;
 }

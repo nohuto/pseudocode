@@ -19,7 +19,7 @@
 
 void __fastcall CTouchProcessor::GenerateRoutedAwayMessages(
         struct _KTHREAD **a1,
-        __int64 a2,
+        unsigned __int64 a2,
         CInputDest *a3,
         unsigned int a4,
         int a5,

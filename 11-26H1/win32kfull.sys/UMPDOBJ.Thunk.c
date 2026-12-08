@@ -167,7 +167,7 @@ __int64 __fastcall UMPDOBJ::Thunk(UMPDOBJ *this, _DWORD *a2, unsigned int a3, vo
       v10 = 0LL;
     }
   }
-  result = ClientPrinterThunk(a2, (unsigned int)v6, a4, Size);
+  result = ClientPrinterThunk(a2, v6, a4, Size);
   if ( v10 )
   {
     *(_BYTE *)(v10 + 80) = 1;

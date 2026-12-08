@@ -42,8 +42,8 @@ __int64 __fastcall KiProcessExpiredTimerList(__int64 a1, _DWORD *a2, __int64 a3,
   ULONG_PTR v22; // rdx
   __int64 v23; // rcx
   _QWORD *v24; // rbx
-  void (*v25)(__int64, __int64, __int64, __int64); // rax
-  __int64 v26; // r9
+  void (*v25)(__int64, __int64, __int64); // rax
+  unsigned __int64 v26; // r9
   __int64 v27; // r8
   char *v28; // rdx
   __int64 v29; // rcx
@@ -204,7 +204,7 @@ LABEL_31:
           v24[3] = SharedUserData.TickCountQuad;
           v24[4] = 0LL;
           *(_DWORD *)(a1 + 34396) = 0;
-          v25 = (void (*)(__int64, __int64, __int64, __int64))BugCheckParameter2;
+          v25 = (void (*)(__int64, __int64, __int64))BugCheckParameter2;
           *(_BYTE *)(a1 + 14522) = 1;
           v26 = (unsigned int)v36[3];
           v27 = *v12;
@@ -219,7 +219,7 @@ LABEL_31:
           }
           else if ( v25 == PopPepIdleTimeoutDpcRoutine )
           {
-            PopPepIdleTimeoutDpcRoutine(v14, (__int64)v28, v27, v26);
+            PopPepIdleTimeoutDpcRoutine(v14, (__int64)v28, v27);
           }
           else
           {

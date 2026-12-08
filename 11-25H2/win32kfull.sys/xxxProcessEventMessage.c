@@ -263,7 +263,7 @@ struct tagTHREADINFO *__fastcall xxxProcessEventMessage(ULONG_PTR a1, __int64 a2
     {
       if ( v6 == 24 )
       {
-        xxxClientUpdateDpi(*(_DWORD *)(a2 + 32), (__int64)v5);
+        xxxClientUpdateDpi(*(_DWORD *)(a2 + 32));
         goto LABEL_14;
       }
       v48 = v6 - 17;

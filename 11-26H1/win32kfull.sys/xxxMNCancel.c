@@ -36,7 +36,7 @@ _QWORD *__fastcall xxxMNCancel(__int64 a1, unsigned int a2, unsigned int a3, __i
   __int64 v8; // rax
   struct tagWND *v9; // rdi
   __int64 v10; // rdx
-  unsigned int v11; // ebx
+  int v11; // ebx
   __int64 **v12; // rax
   __int64 v13; // rdx
   __int64 v14; // r8
@@ -68,7 +68,7 @@ _QWORD *__fastcall xxxMNCancel(__int64 a1, unsigned int a2, unsigned int a3, __i
       xxxMNReleaseCapture(a1);
       if ( (v17 & 8) != 0 )
       {
-        xxxWindowEvent(7u, *(__int64 **)(*(_QWORD *)v18[0] + 16LL), 0xFFFFFFFC, 0, 0);
+        xxxWindowEvent(7u, *(__int64 **)(*(_QWORD *)v18[0] + 16LL), -4, 0, 0);
         if ( *(_QWORD *)(*(_QWORD *)v18[0] + 16LL) )
         {
           xxxDestroyWindow(*(struct tagWND **)(*(_QWORD *)v18[0] + 16LL));

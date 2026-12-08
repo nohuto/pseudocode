@@ -27,7 +27,7 @@ __int64 __fastcall VerifierMmAllocatePagesForMdl(__int64 a1, __int64 a2, __int64
   {
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetAddToCounter(retaddr, 232LL, 0xF0u, *(unsigned int *)(v9 + 40));
+      ViTargetAddToCounter(retaddr, 0xE8u, 0xF0u, *(unsigned int *)(v9 + 40));
     }
   }
   return v10;

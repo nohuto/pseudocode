@@ -24,7 +24,7 @@ void __fastcall EtwTimLogProhibitNonMicrosoftBinaries(int a1, __int64 a2, char a
   void *v13; // rsi
   __int16 v14; // ax
   int v15; // ecx
-  unsigned int v16; // eax
+  int v16; // eax
   int v17; // eax
   unsigned __int16 *v18; // r12
   int v19; // r9d
@@ -135,11 +135,7 @@ void __fastcall EtwTimLogProhibitNonMicrosoftBinaries(int a1, __int64 a2, char a
   LOWORD(v33) = v14;
   v67 = 0;
   v16 = EtwpTiFillProcessIdentity(v68, a2, &v36);
-  v17 = EtwpTiFillThreadIdentity(
-          (_QWORD *)&UserData + 2 * v16 + 8,
-          (__int64)KeGetCurrentThread(),
-          16LL * (v16 + 4),
-          v16);
+  v17 = EtwpTiFillThreadIdentity(&UserData.Ptr + 2 * (unsigned int)(v16 + 4), (__int64)KeGetCurrentThread());
   v18 = a5;
   v20 = v17 + v19;
   v21 = 2LL * (unsigned int)(v17 + v19 + 4);

@@ -9,9 +9,8 @@
 void GetBiosNumLockStatus(void)
 {
   _INTERFACE_TYPE v0; // ebx
-  int v1; // edx
-  int v2; // ecx
-  __int64 v3; // r8
+  __int64 v1; // rdx
+  __int64 v2; // rcx
   __int64 UserSessionState; // rax
   int Context; // [rsp+50h] [rbp+8h] BYREF
   _CONFIGURATION_TYPE PeripheralType; // [rsp+58h] [rbp+10h] BYREF
@@ -36,7 +35,7 @@ void GetBiosNumLockStatus(void)
       &Context);
     if ( BYTE2(Context) )
     {
-      UserSessionState = W32GetUserSessionState(v2, v1, v3);
+      UserSessionState = W32GetUserSessionState(v2, v1);
       *(_WORD *)(UserSessionState + 13874) = Context;
       return;
     }

@@ -9,23 +9,17 @@
 
 __int64 *__fastcall winrt::make<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs,bool const &,bool const &>(
         __int64 *a1,
-        _BYTE *a2,
-        _BYTE *a3)
+        _BYTE *a2)
 {
-  __int64 v6; // r8
-  __int64 v7; // rdx
-  __int64 v8; // r9
-  __int64 v9; // rax
-  void *v11; // [rsp+40h] [rbp+8h]
+  __int64 v4; // rdx
+  __int64 v5; // rax
+  void *v7; // [rsp+40h] [rbp+8h]
 
-  v11 = operator new(32LL);
-  LOBYTE(v6) = *a3;
-  LOBYTE(v7) = *a2;
-  v9 = winrt::impl::heap_implements<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs>::heap_implements<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs>(
-         (__int64)v11,
-         v7,
-         v6,
-         v8);
-  *a1 = (v9 + 16) & -(__int64)(v9 != 0);
+  v7 = operator new(32LL);
+  LOBYTE(v4) = *a2;
+  v5 = winrt::impl::heap_implements<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs>::heap_implements<winrt::Windows::Internal::UI::Themes::implementation::SharedDesktopBackgroundVisualFinishedArgs>(
+         (__int64)v7,
+         v4);
+  *a1 = (v5 + 16) & -(__int64)(v5 != 0);
   return a1;
 }

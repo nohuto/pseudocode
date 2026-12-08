@@ -27,7 +27,7 @@ bool __fastcall COcclusionContext::GetLargestOccluder(__int64 a1, struct MilRect
     COcclusionContext::PageInPixelsRectToDeviceRect(a1, a2, (float *)&v11);
   }
   v12 = 0LL;
-  LargestOccluder = CArrayBasedCoverageSet::GetLargestOccluder(a1 + 448, (__int64)&v11, a4, (__int64)&v12);
+  LargestOccluder = CArrayBasedCoverageSet::GetLargestOccluder(a1 + 448, (__int64)&v11, a4);
   if ( LargestOccluder )
   {
     if ( a3 || !*v5 )

@@ -79,7 +79,7 @@ __int64 __fastcall CmKtmNotification(
   UnicodeString = 0LL;
   v27 = 1;
   memset(v36, 0, sizeof(v36));
-  CmpInitializeThreadInfo((__int64)&v34, RMContext, TransactionContext);
+  CmpInitializeThreadInfo((__int64)&v34);
   if ( !CmpIsCmRm(RMContext) )
   {
     v12 = -1073741811;

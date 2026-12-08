@@ -327,7 +327,7 @@ LABEL_52:
         v73 = v22[5];
         PfLogEvent(v28, 29, SharedUserData.TickCount.LowPart, v71, 0x28u);
       }
-      PsDereferencePartition(Blink, 1951426128LL);
+      PsDereferencePartition(Blink);
       v20 = v78;
       v21 = 2 * v19;
       goto LABEL_23;

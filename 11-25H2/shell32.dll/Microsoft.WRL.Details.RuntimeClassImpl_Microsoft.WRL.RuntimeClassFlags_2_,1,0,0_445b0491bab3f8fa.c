@@ -24,8 +24,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
   int CanCastTo; // edi
   _QWORD *v8; // r8
   void (*v9)(void); // rax
-  __int64 v11; // rbp
-  __int64 v12; // r9
+  __int64 v11; // r9
 
   v4 = 0;
   *a3 = 0LL;
@@ -55,16 +54,14 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                   a3);
     if ( CanCastTo < 0 )
     {
-      v11 = v6 + 8;
       CanCastTo = Microsoft::WRL::ChainInterfaces<IPersistFolder2,IPersistFolder,IPersist,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
                     v6 + 8,
-                    v5,
-                    (__int64)v8);
+                    v5);
       if ( CanCastTo < 0 )
       {
-        if ( InlineIsEqualGUID(a2, &GUID_3409e930_5a39_11d1_83fa_00a0c90dc849, v8, v11 + 8) )
+        if ( InlineIsEqualGUID(a2, &GUID_3409e930_5a39_11d1_83fa_00a0c90dc849) )
         {
-          *v8 = v12;
+          *v8 = v11;
           CanCastTo = 0;
         }
         else

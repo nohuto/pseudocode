@@ -59,8 +59,7 @@ LABEL_15:
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                   a1 + 32,
                   a2,
-                  a3,
-                  a2);
+                  a3);
     if ( CanCastTo == -2147467262 )
     {
       if ( InlineIsEqualGUID(v6, &GUID_848eaf0a_4435_4d6f_bcdf_8f42ffb38400) )

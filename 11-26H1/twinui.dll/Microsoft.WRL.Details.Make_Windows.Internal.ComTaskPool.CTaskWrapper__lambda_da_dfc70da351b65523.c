@@ -25,7 +25,7 @@ volatile signed __int32 **__fastcall Microsoft::WRL::Details::Make_Windows::Inte
   if ( v4 )
   {
     Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v4);
-    std::function<void (void)>::function<void (void)>((__int64)(v5 + 4), a2);
+    std::function<void (void)>::function<void (void)>((__int64)(v5 + 4));
     *((_QWORD *)v5 + 10) = *(_QWORD *)(a2 + 64);
     *(_QWORD *)v5 = off_180409B38;
     if ( *a1 )

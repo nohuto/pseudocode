@@ -8,8 +8,7 @@
 
 __int64 __fastcall winrt::implements<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper,winrt::Udwm::Transitions::TopLevelWindow3DWrapper,ITransitionAnimationVisualNative>::find_interface(
         __int64 a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  return winrt::impl::find_iid<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>(a1 - 16, a2, a3);
+  return winrt::impl::find_iid<winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>(a1 - 16, a2);
 }

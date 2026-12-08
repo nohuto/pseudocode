@@ -17,13 +17,8 @@ void __fastcall Ipv4pSendNeighborSolicitation(
         __int64 a7)
 {
   const IN_ADDR *v7; // rcx
-  __int64 v8; // rcx
-  __int64 v9; // r9
-  void (__fastcall *v10)(__int64 *, __int64, __int64, __int64, __int64, __int64, __int64, __int64); // rax
-  __int64 v11; // [rsp+20h] [rbp-28h] BYREF
-  const IN_ADDR *v12; // [rsp+28h] [rbp-20h]
-  __int64 v13; // [rsp+30h] [rbp-18h]
-  __int64 v14; // [rsp+38h] [rbp-10h]
+  void (__fastcall *v8)(__int64 *); // rax
+  __int64 v9[5]; // [rsp+20h] [rbp-28h] BYREF
 
   if ( a5 )
   {
@@ -33,19 +28,17 @@ void __fastcall Ipv4pSendNeighborSolicitation(
   {
     v7 = &in4addr_any;
   }
-  v11 = *(_QWORD *)(a3 + 32);
-  v12 = v7;
-  v8 = a4 + 172;
-  v13 = a7;
-  v9 = -a4;
-  v14 = v8 & -(__int64)(v9 != 0);
-  v10 = *(void (__fastcall **)(__int64 *, __int64, __int64, __int64, __int64, __int64, __int64, __int64))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a3 + 8) + 120LL) + 24LL) + 80LL);
-  if ( v10 == Fl48SendNeighborSolicitation )
+  v9[0] = *(_QWORD *)(a3 + 32);
+  v9[1] = (__int64)v7;
+  v9[2] = a7;
+  v9[3] = (a4 + 172) & -(__int64)(a4 != 0);
+  v8 = *(void (__fastcall **)(__int64 *))(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a3 + 8) + 120LL) + 24LL) + 80LL);
+  if ( v8 == Fl48SendNeighborSolicitation )
   {
-    Fl48SendNeighborSolicitation(&v11, a2, a3, v9, v11, (__int64)v12, v13, v14);
+    Fl48SendNeighborSolicitation(v9);
   }
   else
   {
-    ((void (__fastcall *)(__int64 *))v10)(&v11);
+    v8(v9);
   }
 }

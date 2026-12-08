@@ -44,7 +44,7 @@ __int64 __fastcall MiSetVadDeleted(__int64 a1)
   Process = CurrentThread->ApcState.Process;
   --CurrentThread->SpecialApcDisable;
   Masks = (ULONG_PTR)Process[1].ActiveGroupsMask.Masks;
-  v5 = KeAbPreAcquire(Masks, 0LL, 0LL);
+  v5 = KeAbPreAcquire(Masks, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)Masks, 0LL) )
   {

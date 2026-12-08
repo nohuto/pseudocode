@@ -25,12 +25,12 @@ __int64 __fastcall KiPerformWaitDeferredWork(
   char v13; // cl
   unsigned int v14; // edx
   int IsEnabledNoReportingNoInline; // eax
-  unsigned int v16; // ecx
-  __int64 v17; // r8
+  int v16; // ecx
+  int v17; // r8d
   unsigned int v18; // r9d
   char v19; // al
   int v20; // edx
-  unsigned int v21; // eax
+  signed int v21; // eax
   unsigned int v22; // edx
   int v23; // ecx
 
@@ -83,21 +83,21 @@ __int64 __fastcall KiPerformWaitDeferredWork(
         {
           v19 = 0;
           v20 = v16 + (*(_WORD *)(BugCheckParameter1 + 518) & 0xF);
-          if ( v20 <= (int)v16 )
+          if ( v20 <= v16 )
           {
-            v20 = v16;
+            v20 = *(char *)(BugCheckParameter1 + 563);
           }
           if ( *(char *)(BugCheckParameter1 + 870) > 0 )
           {
             v19 = *(_BYTE *)(BugCheckParameter1 + 870);
           }
-          v17 = (unsigned int)(v20 + v19);
-          if ( (int)v17 >= 16 )
+          v17 = v20 + v19;
+          if ( v17 >= 16 )
           {
-            v17 = 15LL;
+            v17 = 15;
           }
           v18 = *(unsigned __int16 *)(BugCheckParameter1 + 518);
-          if ( (unsigned __int8)(v18 >> 4) > (int)v17 )
+          if ( (unsigned __int8)(v18 >> 4) > v17 )
           {
             v17 = (unsigned __int8)(v18 >> 4);
           }
@@ -113,23 +113,23 @@ __int64 __fastcall KiPerformWaitDeferredWork(
         if ( (char)v16 < 16 )
         {
           v23 = v16 + (*(_WORD *)(BugCheckParameter1 + 518) & 0xF);
-          if ( __OFSUB__(v23, (_DWORD)v17) || v23 == (_DWORD)v17 )
+          if ( __OFSUB__(v23, v17) || v23 == v17 )
           {
-            v23 = v17;
+            v23 = *(char *)(BugCheckParameter1 + 563);
           }
-          v17 = (unsigned int)(*(char *)(BugCheckParameter1 + 870) + (_DWORD)v17);
-          if ( (int)v17 <= v23 )
+          v17 += *(char *)(BugCheckParameter1 + 870);
+          if ( v17 <= v23 )
           {
-            v17 = (unsigned int)v23;
+            v17 = v23;
           }
           v22 = *(unsigned __int16 *)(BugCheckParameter1 + 518);
-          if ( (unsigned __int8)(v22 >> 4) > (int)v17 )
+          if ( (unsigned __int8)(v22 >> 4) > v17 )
           {
             v17 = (unsigned __int8)(v22 >> 4);
           }
-          if ( (int)v17 >= 16 && (*(_DWORD *)(BugCheckParameter1 + 120) & 0x400000) == 0 )
+          if ( v17 >= 16 && (*(_DWORD *)(BugCheckParameter1 + 120) & 0x400000) == 0 )
           {
-            v17 = 15LL;
+            v17 = 15;
           }
         }
         v21 = *(_DWORD *)(BugCheckParameter1 + 856);
@@ -138,15 +138,15 @@ __int64 __fastcall KiPerformWaitDeferredWork(
           goto LABEL_29;
         }
       }
-      _BitScanReverse(&v21, v21);
-      if ( (int)v17 < (int)v21 )
+      _BitScanReverse((unsigned int *)&v21, v21);
+      if ( v17 < v21 )
       {
         v17 = v21;
       }
 LABEL_29:
-      if ( (int)v17 < *(char *)(BugCheckParameter1 + 195) )
+      if ( v17 < *(char *)(BugCheckParameter1 + 195) )
       {
-        KiSetPriorityThread(BugCheckParameter1, a4, (unsigned __int64 *)v17);
+        KiSetPriorityThread(BugCheckParameter1, a4, v17);
       }
     }
   }

@@ -7,52 +7,52 @@
  *     RtlpCreateNewDirectoryReference
  */
 
-__int64 __fastcall RtlpInitCurrentDir(unsigned __int16 *a1, __int64 a2, __int64 a3)
+__int64 __fastcall RtlpInitCurrentDir(unsigned __int16 *a1)
 {
   _RTL_USER_PROCESS_PARAMETERS *ProcessParameters; // rbx
-  int v4; // eax
-  const void **v5; // r9
+  int v2; // eax
+  const void **v3; // r9
   __int64 result; // rax
-  _QWORD *v7; // rcx
+  _QWORD *v5; // rcx
+  int v6; // eax
+  int v7; // eax
   int v8; // eax
   int v9; // eax
-  int v10; // eax
-  int v11; // eax
-  _QWORD *v12; // [rsp+38h] [rbp+10h] BYREF
+  _QWORD *v10; // [rsp+38h] [rbp+10h] BYREF
 
-  v12 = 0LL;
+  v10 = 0LL;
   ProcessParameters = NtCurrentPeb()->ProcessParameters;
-  v4 = RtlDetermineDosPathNameType_Ustr(a1, a2, a3, a1) - 1;
-  if ( v4 )
+  v2 = RtlDetermineDosPathNameType_Ustr(a1) - 1;
+  if ( v2 )
   {
-    v8 = v4 - 1;
-    if ( v8 )
+    v6 = v2 - 1;
+    if ( v6 )
     {
+      v7 = v6 - 1;
+      if ( !v7 )
+      {
+        return 3221225485LL;
+      }
+      v8 = v7 - 1;
+      if ( !v8 )
+      {
+        return 3221225485LL;
+      }
       v9 = v8 - 1;
-      if ( !v9 )
-      {
-        return 3221225485LL;
-      }
-      v10 = v9 - 1;
-      if ( !v10 )
-      {
-        return 3221225485LL;
-      }
-      v11 = v10 - 1;
-      if ( !v11 || (unsigned int)(v11 - 1) >= 2 )
+      if ( !v9 || (unsigned int)(v9 - 1) >= 2 )
       {
         return 3221225485LL;
       }
     }
   }
-  result = RtlpCreateNewDirectoryReference(v5, ProcessParameters->CurrentDirectory.DosPath.MaximumLength, &v12);
+  result = RtlpCreateNewDirectoryReference(v3, ProcessParameters->CurrentDirectory.DosPath.MaximumLength, &v10);
   if ( (int)result >= 0 )
   {
-    v7 = v12;
-    RtlpCurDirRef = v12;
-    ProcessParameters->CurrentDirectory.Handle = (void *)v12[1];
-    ProcessParameters->CurrentDirectory.DosPath.Buffer = (wchar_t *)v7[4];
-    ProcessParameters->CurrentDirectory.DosPath.Length = *((_WORD *)v7 + 12);
+    v5 = v10;
+    RtlpCurDirRef = v10;
+    ProcessParameters->CurrentDirectory.Handle = (void *)v10[1];
+    ProcessParameters->CurrentDirectory.DosPath.Buffer = (wchar_t *)v5[4];
+    ProcessParameters->CurrentDirectory.DosPath.Length = *((_WORD *)v5 + 12);
     return 0LL;
   }
   return result;

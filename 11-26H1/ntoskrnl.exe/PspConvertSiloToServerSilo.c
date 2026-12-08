@@ -44,7 +44,7 @@ __int64 __fastcall PspConvertSiloToServerSilo(PEJOB Job, char a2, ULONG_PTR a3, 
   if ( a3
     && (SiloRootDirectoryPath = ObpReferenceObjectByHandleWithTag(
                                   a3,
-                                  2u,
+                                  2,
                                   (__int64)ExEventObjectType,
                                   a2,
                                   'eDiS',

@@ -88,59 +88,58 @@ __int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerDataModel::L
   __int64 v32; // r8
   const char *v33; // r9
   int v34; // r12d
-  __int64 v35; // r8
+  int v35; // r8d
   PVOID v36; // rdx
-  int v37; // eax
-  PVOID v38; // rdx
-  _QWORD *v39; // rcx
+  PVOID v37; // rdx
+  _QWORD *v38; // rcx
+  const WCHAR *v39; // rax
   const WCHAR *v40; // rax
-  const WCHAR *v41; // rax
-  LSTATUS v42; // eax
-  int v43; // edx
-  unsigned int v44; // ebx
-  LPVOID v45; // rcx
-  int v46; // [rsp+30h] [rbp-D0h] BYREF
-  char v47[8]; // [rsp+38h] [rbp-C8h] BYREF
-  const WCHAR *v48; // [rsp+40h] [rbp-C0h] BYREF
-  DWORD v49; // [rsp+48h] [rbp-B8h]
+  LSTATUS v41; // eax
+  int v42; // edx
+  unsigned int v43; // ebx
+  LPVOID v44; // rcx
+  int v45; // [rsp+30h] [rbp-D0h] BYREF
+  char v46[8]; // [rsp+38h] [rbp-C8h] BYREF
+  const WCHAR *v47; // [rsp+40h] [rbp-C0h] BYREF
+  DWORD v48; // [rsp+48h] [rbp-B8h]
   int Value; // [rsp+4Ch] [rbp-B4h]
-  HKEY v51; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v52; // [rsp+58h] [rbp-A8h]
-  __int64 v53; // [rsp+60h] [rbp-A0h]
-  RTL_SRWLOCK *v54; // [rsp+68h] [rbp-98h] BYREF
-  LPVOID v55[3]; // [rsp+70h] [rbp-90h] BYREF
-  WCHAR *v56; // [rsp+88h] [rbp-78h] BYREF
+  HKEY v50; // [rsp+50h] [rbp-B0h] BYREF
+  __int64 v51; // [rsp+58h] [rbp-A8h]
+  __int64 v52; // [rsp+60h] [rbp-A0h]
+  RTL_SRWLOCK *v53; // [rsp+68h] [rbp-98h] BYREF
+  LPVOID v54[3]; // [rsp+70h] [rbp-90h] BYREF
+  WCHAR *v55; // [rsp+88h] [rbp-78h] BYREF
   HKEY hKey; // [rsp+90h] [rbp-70h] BYREF
   LPVOID ppv; // [rsp+98h] [rbp-68h] BYREF
-  HKEY v59; // [rsp+A0h] [rbp-60h] BYREF
+  HKEY v58; // [rsp+A0h] [rbp-60h] BYREF
   LPVOID pv; // [rsp+A8h] [rbp-58h] BYREF
-  int v61; // [rsp+B0h] [rbp-50h] BYREF
-  __int64 v62; // [rsp+B4h] [rbp-4Ch]
-  __int64 v63; // [rsp+C0h] [rbp-40h]
-  void **v64; // [rsp+D0h] [rbp-30h] BYREF
-  char v65[272]; // [rsp+D8h] [rbp-28h] BYREF
-  volatile signed __int32 *v66; // [rsp+1E8h] [rbp+E8h] BYREF
-  char v67[48]; // [rsp+1F0h] [rbp+F0h] BYREF
+  int v60; // [rsp+B0h] [rbp-50h] BYREF
+  __int64 v61; // [rsp+B4h] [rbp-4Ch]
+  __int64 v62; // [rsp+C0h] [rbp-40h]
+  void **v63; // [rsp+D0h] [rbp-30h] BYREF
+  char v64[272]; // [rsp+D8h] [rbp-28h] BYREF
+  volatile signed __int32 *v65; // [rsp+1E8h] [rbp+E8h] BYREF
+  char v66[48]; // [rsp+1F0h] [rbp+F0h] BYREF
   WCHAR Name[264]; // [rsp+220h] [rbp+120h] BYREF
-  WCHAR v69[264]; // [rsp+430h] [rbp+330h] BYREF
+  WCHAR v68[264]; // [rsp+430h] [rbp+330h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+698h] [rbp+598h]
 
   v2 = this + 11;
   AcquireSRWLockExclusive(this + 11);
-  v54 = v2;
+  v53 = v2;
   Value = SHGlobalCounterGetValue(GLOBALCOUNTER_BANNERS_DATAMODEL_CACHE_MACHINEWIDE);
   if ( Value == LODWORD(this[10].Ptr) )
   {
     v3 = 0;
 LABEL_22:
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v54);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v53);
     return v3;
   }
   wil::ActivityBase<BannerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<BannerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)&v64,
+    (struct wil::details::IFailureCallback *)&v63,
     (__int64)"DataModelLoad");
-  v64 = &BannerTelemetry::DataModelLoad::`vftable';
-  BannerTelemetry::DataModelLoad::StartActivity((BannerTelemetry::DataModelLoad *)&v64);
+  v63 = &BannerTelemetry::DataModelLoad::`vftable';
+  BannerTelemetry::DataModelLoad::StartActivity((BannerTelemetry::DataModelLoad *)&v63);
   hKey = 0LL;
   phkResult = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
   v5 = RegOpenKeyExW(
@@ -157,13 +156,13 @@ LABEL_22:
            (__int64)"shell\\shell32\\banners\\datamodel.cpp",
            (const char *)v5);
     wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
-    BannerTelemetry::DataModelLoad::~DataModelLoad((volatile signed __int32 **)&v64);
+    BannerTelemetry::DataModelLoad::~DataModelLoad((volatile signed __int32 **)&v63);
     goto LABEL_22;
   }
-  v61 = 0;
-  v62 = 31LL;
+  v60 = 0;
+  v61 = 31LL;
   v7 = 0LL;
-  v63 = 0LL;
+  v62 = 0LL;
   Ptr = (char *)this[2].Ptr;
   if ( Ptr )
   {
@@ -177,31 +176,31 @@ LABEL_22:
       v12 = *(_QWORD *)(v11 + 32);
       if ( IsActive )
       {
+        v50 = 0LL;
         v51 = 0LL;
         v52 = 0LL;
-        v53 = 0LL;
         if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                    (LPVOID *)&v51,
+                    (LPVOID *)&v50,
                     (wchar_t *)L"%s_%s",
                     *(_QWORD *)(v11 + 8),
                     v12) < 0
-          || (v56 = (WCHAR *)*((_QWORD *)v9->Ptr + (_QWORD)Ptr - 1),
-              v59 = v51,
+          || (v55 = (WCHAR *)*((_QWORD *)v9->Ptr + (_QWORD)Ptr - 1),
+              v58 = v50,
               (int)CStringHashTable<Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare>::AddItem(
-                     (__int64)&v61,
-                     (LPCWSTR *)&v59,
-                     &v56) < 0) )
+                     (__int64)&v60,
+                     (LPCWSTR *)&v58,
+                     &v55) < 0) )
         {
           Microsoft::Windows::FileExplorer::Banners::BannerData::SetPendingDeletion(*((Microsoft::Windows::FileExplorer::Banners::BannerData **)v9->Ptr
                                                                                     + (_QWORD)Ptr
                                                                                     - 1));
         }
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v51);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v50);
       }
       else
       {
-        v56 = *(WCHAR **)(v11 + 32);
-        BannerTelemetry::BannerRemoved<unsigned short const *>((const WCHAR **)&v56);
+        v55 = *(WCHAR **)(v11 + 32);
+        BannerTelemetry::BannerRemoved<unsigned short const *>((const WCHAR **)&v55);
         CTSimpleArray<wistd::unique_ptr<Microsoft::Windows::FileExplorer::Banners::BannerData,wistd::default_delete<Microsoft::Windows::FileExplorer::Banners::BannerData>>,4294967294,CTPolicyCoTaskMem<wistd::unique_ptr<Microsoft::Windows::FileExplorer::Banners::BannerData,wistd::default_delete<Microsoft::Windows::FileExplorer::Banners::BannerData>>>,CSimpleArrayStandardCompareHelper<wistd::unique_ptr<Microsoft::Windows::FileExplorer::Banners::BannerData,wistd::default_delete<Microsoft::Windows::FileExplorer::Banners::BannerData>>>,CSimpleArrayStandardMergeHelper<wistd::unique_ptr<Microsoft::Windows::FileExplorer::Banners::BannerData,wistd::default_delete<Microsoft::Windows::FileExplorer::Banners::BannerData>>>>::RemoveAt(
           &this[1].Ptr,
           (unsigned __int64)(Ptr - 1));
@@ -209,7 +208,7 @@ LABEL_22:
       --Ptr;
     }
     while ( Ptr );
-    v7 = v63;
+    v7 = v62;
   }
   v13 = Microsoft::Windows::FileExplorer::Banners::BannerSettings::Initialize(v6);
   if ( (int)(v13 + 0x80000000) < 0 || (v14 = 1, v13 == -2147024894) )
@@ -236,9 +235,9 @@ LABEL_22:
       (__int64)"shell\\shell32\\banners\\datamodel.cpp",
       (const char *)(unsigned int)v15);
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
-    CStringHashTable<Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare>::~CStringHashTable<Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare>((__int64)&v61);
+    CStringHashTable<Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare>::~CStringHashTable<Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare>((__int64)&v60);
     wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
-    BannerTelemetry::DataModelLoad::~DataModelLoad((volatile signed __int32 **)&v64);
+    BannerTelemetry::DataModelLoad::~DataModelLoad((volatile signed __int32 **)&v63);
     v3 = v16;
     goto LABEL_22;
   }
@@ -247,11 +246,11 @@ LABEL_22:
   if ( !v18 )
   {
     v19 = 0;
-    v49 = 0;
+    v48 = 0;
     do
     {
-      v59 = 0LL;
-      v20 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&v59);
+      v58 = 0LL;
+      v20 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&v58);
       v21 = RegOpenKeyExW(hKey, Name, 0, 0x20019u, v20);
       if ( v21 )
       {
@@ -259,9 +258,9 @@ LABEL_22:
         {
           v21 = (unsigned __int16)v21 | 0x80070000;
         }
-        LODWORD(v48) = v21;
-        v46 = 2;
-        BannerTelemetry::LoadSchemaFailed<enum BannerTelemetry::LoadSchemaFailureType,long>(&v46, (int *)&v48);
+        LODWORD(v47) = v21;
+        v45 = 2;
+        BannerTelemetry::LoadSchemaFailed<enum BannerTelemetry::LoadSchemaFailureType,long>(&v45, (int *)&v47);
       }
       else
       {
@@ -272,12 +271,12 @@ LABEL_22:
           &pv,
           0LL);
         v23(v22, Name, 0LL, &pv);
-        memset_0(v69, 0, 0x208uLL);
+        memset_0(v68, 0, 0x208uLL);
         v24 = 0;
         for ( i = 0; ; i = v24 )
         {
-          v42 = RegEnumKeyW(v59, i, v69, 0x104u);
-          if ( v42 )
+          v41 = RegEnumKeyW(v58, i, v68, 0x104u);
+          if ( v41 )
           {
             break;
           }
@@ -292,105 +291,102 @@ LABEL_22:
           {
             v27 = 0LL;
           }
-          v56 = (WCHAR *)v27;
+          v55 = (WCHAR *)v27;
           if ( v27 )
           {
-            v46 = Microsoft::Windows::FileExplorer::Banners::BannerData::Initialize(
+            v45 = Microsoft::Windows::FileExplorer::Banners::BannerData::Initialize(
                     (void **)v27,
                     Name,
                     (unsigned __int16 *)pv,
-                    v69);
-            if ( v46 < 0 )
+                    v68);
+            if ( v45 < 0 )
             {
-              BannerTelemetry::BannerInitFailed<long const &>(&v46);
+              BannerTelemetry::BannerInitFailed<long const &>(&v45);
             }
             else
             {
-              memset(v55, 0, sizeof(v55));
+              memset(v54, 0, sizeof(v54));
               v28 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
-                      v55,
+                      v54,
                       (wchar_t *)L"%s_%s",
                       *((_QWORD *)v27 + 1),
                       *((_QWORD *)v27 + 4));
-              v29 = (const WCHAR *)v55[0];
+              v29 = (const WCHAR *)v54[0];
               if ( v28 < 0
-                || (v48 = (const WCHAR *)v55[0], !v7)
+                || (v47 = (const WCHAR *)v54[0], !v7)
                 || *(_DWORD *)CSimpleHashTable<unsigned short const *,Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::s_LookupEntry(
                                 v7,
-                                v62,
-                                &v48) != 1
-                || (v48 = v29,
+                                v61,
+                                &v47) != 1
+                || (v47 = v29,
                     v30 = CStringHashTable<Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare>::DeleteItem(
-                            (__int64)&v61,
-                            &v48),
-                    v7 = v63,
+                            (__int64)&v60,
+                            &v47),
+                    v7 = v62,
                     v30 < 0) )
               {
-                v48 = 0LL;
-                v31 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v48);
+                v47 = 0LL;
+                v31 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&v47);
                 Microsoft::Windows::FileExplorer::Banners::BannerData::GetFolderScope(
                   (char **)v27,
                   (unsigned __int16 **)v31,
                   v32,
                   v33);
                 v34 = *(_DWORD *)v27;
-                v35 = 0LL;
+                v35 = 0;
                 v36 = this[2].Ptr;
                 if ( v36 != this[4].Ptr
-                  || (v37 = CTSimpleArray<_ITEMIDLIST_ABSOLUTE *,4294967294,CTPolicyCoTaskMem<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardCompareHelper<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardMergeHelper<_ITEMIDLIST_ABSOLUTE *>>::_EnsureCapacity(
+                  || (v35 = CTSimpleArray<_ITEMIDLIST_ABSOLUTE *,4294967294,CTPolicyCoTaskMem<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardCompareHelper<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardMergeHelper<_ITEMIDLIST_ABSOLUTE *>>::_EnsureCapacity(
                               (__int64)&this[1],
-                              (unsigned __int64)v36 + 1,
-                              0LL),
-                      v35 = (unsigned int)v37,
-                      v37 >= 0) )
+                              (unsigned __int64)v36 + 1),
+                      v35 >= 0) )
                 {
-                  v38 = this[2].Ptr;
-                  this[2].Ptr = (char *)v38 + 1;
-                  v39 = (char *)this[1].Ptr + 8 * (_QWORD)v38;
-                  if ( v39 )
+                  v37 = this[2].Ptr;
+                  this[2].Ptr = (char *)v37 + 1;
+                  v38 = (char *)this[1].Ptr + 8 * (_QWORD)v37;
+                  if ( v38 )
                   {
                     wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
-                      v39,
-                      (__int64 *)&v56,
-                      v35);
-                    v27 = (Microsoft::Windows::FileExplorer::Banners::BannerData *)v56;
+                      v38,
+                      (__int64 *)&v55);
+                    v27 = (Microsoft::Windows::FileExplorer::Banners::BannerData *)v55;
                   }
                 }
-                v46 = v35;
-                if ( (int)v35 < 0 )
+                v45 = v35;
+                if ( v35 < 0 )
                 {
-                  BannerTelemetry::BannerAddFailed<long const &>(&v46);
+                  BannerTelemetry::BannerAddFailed<long const &>(&v45);
                 }
                 else
                 {
-                  v46 = v34;
-                  v40 = &pszStart;
-                  if ( v48 )
+                  v45 = v34;
+                  v39 = &pszStart;
+                  if ( v47 )
                   {
-                    v40 = v48;
+                    v39 = v47;
                   }
-                  v56 = (WCHAR *)v40;
-                  v41 = &pszStart;
+                  v55 = (WCHAR *)v39;
+                  v40 = &pszStart;
                   if ( v29 )
                   {
-                    v41 = v29;
+                    v40 = v29;
                   }
-                  v51 = (HKEY)v41;
+                  v50 = (HKEY)v40;
                   BannerTelemetry::BannerAdded<unsigned short const *,unsigned short const *,unsigned int>(
-                    (__int64 *)&v51,
-                    (__int64 *)&v56,
-                    &v46);
+                    (__int64 *)&v50,
+                    (__int64 *)&v55,
+                    &v45);
                 }
-                wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v48);
+                wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&v47);
               }
-              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(v55);
+              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(v54);
             }
           }
           else
           {
-            v46 = -2147024882;
-            LODWORD(v48) = 4;
-            BannerTelemetry::LoadSchemaFailed<enum BannerTelemetry::LoadSchemaFailureType,long>((int *)&v48, &v46);
+            v45 = -2147024882;
+            LODWORD(v47) = 4;
+            BannerTelemetry::LoadSchemaFailed<enum BannerTelemetry::LoadSchemaFailureType,long>((int *)&v47, &v45);
           }
           if ( v27 )
           {
@@ -399,70 +395,70 @@ LABEL_22:
           }
           ++v24;
         }
-        VerifyRegApiCallResult(v42, 3);
+        VerifyRegApiCallResult(v41, 3);
         if ( pv )
         {
           CoTaskMemFree(pv);
         }
-        v19 = v49;
+        v19 = v48;
       }
-      if ( v59 )
+      if ( v58 )
       {
-        RegCloseKey(v59);
+        RegCloseKey(v58);
       }
-      v49 = ++v19;
+      v48 = ++v19;
       v18 = RegEnumKeyW(hKey, v19, Name, 0x104u);
     }
     while ( !v18 );
     v2 = this + 11;
   }
   VerifyRegApiCallResult(v18, 1);
-  if ( v61 )
+  if ( v60 )
   {
-    v47[0] = 0;
+    v46[0] = 0;
     if ( v7 )
     {
-      v43 = 1;
-      v44 = 0;
+      v42 = 1;
+      v43 = 0;
       do
       {
-        if ( v44 >= (unsigned int)v62 )
+        if ( v43 >= (unsigned int)v61 )
         {
           break;
         }
-        if ( *(_DWORD *)(v7 + 24LL * v44) == 1 )
+        if ( *(_DWORD *)(v7 + 24LL * v43) == 1 )
         {
-          v43 = CSimpleHashTable_unsigned_short_const___Microsoft::Windows::FileExplorer::Banners::BannerData___CCaseInsensitiveStringHashPolicy_CCaseInsensitiveStringCompare_CDefaultResizePolicy_CDefaultRehashPolicy_::s_EnumAdaptor__lambda_8266abdaba3d794dd5bf8f1671642e36___(
-                  (__int64)v47,
-                  v7 + 8 * (3LL * v44 + 1),
-                  (Microsoft::Windows::FileExplorer::Banners::BannerData **)(v7 + 8 * (3LL * v44 + 2)));
+          v42 = CSimpleHashTable_unsigned_short_const___Microsoft::Windows::FileExplorer::Banners::BannerData___CCaseInsensitiveStringHashPolicy_CCaseInsensitiveStringCompare_CDefaultResizePolicy_CDefaultRehashPolicy_::s_EnumAdaptor__lambda_8266abdaba3d794dd5bf8f1671642e36___(
+                  (__int64)v46,
+                  v7 + 8 * (3LL * v43 + 1),
+                  (Microsoft::Windows::FileExplorer::Banners::BannerData **)(v7 + 8 * (3LL * v43 + 2)));
         }
-        ++v44;
+        ++v43;
       }
-      while ( v43 );
+      while ( v42 );
     }
-    v51 = (HKEY)CloseBannerForExplorerWindow;
-    v52 = 0LL;
-    EnumShellBrowsers((__int64 (__fastcall *)(LONGLONG, __int64))RunWindowCallback, (__int64)&v51);
+    v50 = (HKEY)CloseBannerForExplorerWindow;
+    v51 = 0LL;
+    EnumShellBrowsers((__int64 (__fastcall *)(LONGLONG, __int64))RunWindowCallback, (__int64)&v50);
   }
   LODWORD(this[10].Ptr) = Value;
-  v45 = ppv;
+  v44 = ppv;
   if ( ppv )
   {
     ppv = 0LL;
-    (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v45 + 16LL))(v45);
+    (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v44 + 16LL))(v44);
   }
-  CStringHashTable<Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare>::RemoveAll((__int64)&v61);
-  CSimpleHashTable<unsigned short const *,NewMenuEntry *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::RemoveAll((__int64)&v61);
+  CStringHashTable<Microsoft::Windows::FileExplorer::Banners::BannerData *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare>::RemoveAll((__int64)&v60);
+  CSimpleHashTable<unsigned short const *,NewMenuEntry *,CCaseInsensitiveStringHashPolicy,CCaseInsensitiveStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::RemoveAll((__int64)&v60);
   if ( hKey )
   {
     RegCloseKey(hKey);
   }
-  v64 = &BannerTelemetry::DataModelLoad::`vftable';
-  wil::ActivityBase<BannerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Destroy((volatile signed __int32 **)&v64);
-  wil::details::ThreadFailureCallbackHolder::~ThreadFailureCallbackHolder((wil::details::ThreadFailureCallbackHolder *)v67);
-  wil::details::shared_object<wil::ActivityBase<BannerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<BannerLogging,_TlgReflectorTag_Param0IsProviderType>>::reset(&v66);
-  wil::ActivityBase<BannerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<BannerLogging,_TlgReflectorTag_Param0IsProviderType>::~ActivityData<BannerLogging,_TlgReflectorTag_Param0IsProviderType>((__int64)v65);
+  v63 = &BannerTelemetry::DataModelLoad::`vftable';
+  wil::ActivityBase<BannerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Destroy((volatile signed __int32 **)&v63);
+  wil::details::ThreadFailureCallbackHolder::~ThreadFailureCallbackHolder((wil::details::ThreadFailureCallbackHolder *)v66);
+  wil::details::shared_object<wil::ActivityBase<BannerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<BannerLogging,_TlgReflectorTag_Param0IsProviderType>>::reset(&v65);
+  wil::ActivityBase<BannerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<BannerLogging,_TlgReflectorTag_Param0IsProviderType>::~ActivityData<BannerLogging,_TlgReflectorTag_Param0IsProviderType>((__int64)v64);
   if ( v2 )
   {
     ReleaseSRWLockExclusive(v2);

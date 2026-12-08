@@ -46,62 +46,60 @@ __int64 *__fastcall anonymous_namespace_::ListCompatibleDrivers(
   _QWORD *VersionText; // rax
   __int64 v13; // rax
   __int64 v14; // rax
-  __int64 v15; // r8
-  HSTRING *v16; // r8
+  HSTRING *v15; // r8
   int ResourceStringById; // eax
   PCWSTR StringRawBuffer; // rax
-  unsigned __int64 v19; // rax
-  __int64 v20; // rdx
-  char *v21; // rcx
-  _QWORD *v22; // rax
-  __int64 v23; // rbx
-  char *v24; // rax
-  __int64 v25; // rax
+  unsigned __int64 v18; // rax
+  __int64 v19; // rdx
+  char *v20; // rcx
+  _QWORD *v21; // rax
+  __int64 v22; // rbx
+  char *v23; // rax
+  __int64 v24; // rax
   _BYTE *j; // rcx
-  _QWORD *v27; // rax
-  char *v28; // rax
+  _QWORD *v26; // rax
+  char *v27; // rax
+  __int64 v28; // rax
   __int64 v29; // rax
-  __int64 v30; // rax
-  signed int v31; // eax
-  unsigned __int64 v32; // r9
-  __int64 v33; // rbx
+  signed int v30; // eax
+  unsigned __int64 v31; // r9
+  __int64 v32; // rbx
   int DriverInfoData; // [rsp+20h] [rbp-E0h]
   int DriverInfoDataa; // [rsp+20h] [rbp-E0h]
   HSTRING string; // [rsp+38h] [rbp-C8h] BYREF
-  __int64 v38; // [rsp+40h] [rbp-C0h] BYREF
-  _QWORD *v39; // [rsp+48h] [rbp-B8h]
-  __int64 v40; // [rsp+50h] [rbp-B0h]
-  __int64 v41; // [rsp+58h] [rbp-A8h] BYREF
-  __int128 v42; // [rsp+60h] [rbp-A0h]
-  __int64 v43; // [rsp+70h] [rbp-90h]
-  __int64 v44; // [rsp+78h] [rbp-88h]
-  __int64 *v45; // [rsp+80h] [rbp-80h]
-  __int64 v46; // [rsp+88h] [rbp-78h] BYREF
-  __int64 v47; // [rsp+90h] [rbp-70h] BYREF
-  _BYTE v48[16]; // [rsp+98h] [rbp-68h] BYREF
-  _BYTE v49[16]; // [rsp+A8h] [rbp-58h] BYREF
-  _BYTE v50[24]; // [rsp+B8h] [rbp-48h] BYREF
-  struct _SP_DRVINFO_DATA_V2_W v51; // [rsp+D0h] [rbp-30h] BYREF
+  __int64 v37; // [rsp+40h] [rbp-C0h] BYREF
+  _QWORD *v38; // [rsp+48h] [rbp-B8h]
+  __int64 v39; // [rsp+50h] [rbp-B0h]
+  __int64 v40; // [rsp+58h] [rbp-A8h] BYREF
+  __int128 v41; // [rsp+60h] [rbp-A0h]
+  __int64 v42; // [rsp+70h] [rbp-90h]
+  __int64 v43; // [rsp+78h] [rbp-88h]
+  __int64 *v44; // [rsp+80h] [rbp-80h]
+  __int64 v45; // [rsp+88h] [rbp-78h] BYREF
+  __int64 v46; // [rsp+90h] [rbp-70h] BYREF
+  _BYTE v47[16]; // [rsp+98h] [rbp-68h] BYREF
+  _BYTE v48[16]; // [rsp+A8h] [rbp-58h] BYREF
+  _BYTE v49[24]; // [rsp+B8h] [rbp-48h] BYREF
+  struct _SP_DRVINFO_DATA_V2_W v50; // [rsp+D0h] [rbp-30h] BYREF
   _OWORD Src[2]; // [rsp+6F0h] [rbp+5F0h] BYREF
-  _QWORD v53[4]; // [rsp+710h] [rbp+610h] BYREF
-  bool v54; // [rsp+730h] [rbp+630h]
-  int v55; // [rsp+731h] [rbp+631h]
-  __int16 v56; // [rsp+735h] [rbp+635h]
-  char v57; // [rsp+737h] [rbp+637h]
-  _OWORD v58[2]; // [rsp+738h] [rbp+638h] BYREF
+  _QWORD v52[4]; // [rsp+710h] [rbp+610h] BYREF
+  bool v53; // [rsp+730h] [rbp+630h]
+  int v54; // [rsp+731h] [rbp+631h]
+  __int16 v55; // [rsp+735h] [rbp+635h]
+  char v56; // [rsp+737h] [rbp+637h]
+  _OWORD v57[2]; // [rsp+738h] [rbp+638h] BYREF
   struct _SP_DEVINFO_DATA DeviceInfoData; // [rsp+758h] [rbp+658h] BYREF
-  _BYTE v60[32]; // [rsp+778h] [rbp+678h] BYREF
-  _BYTE v61[32]; // [rsp+798h] [rbp+698h] BYREF
-  _BYTE v62[16]; // [rsp+7B8h] [rbp+6B8h] BYREF
-  __int64 v63; // [rsp+7C8h] [rbp+6C8h]
-  _BYTE v64[32]; // [rsp+7D8h] [rbp+6D8h] BYREF
-  char v65[32]; // [rsp+7F8h] [rbp+6F8h] BYREF
-  _BYTE v66[32]; // [rsp+818h] [rbp+718h] BYREF
-  _BYTE v67[40]; // [rsp+838h] [rbp+738h] BYREF
+  _BYTE v59[32]; // [rsp+778h] [rbp+678h] BYREF
+  _BYTE v60[32]; // [rsp+798h] [rbp+698h] BYREF
+  _BYTE v61[16]; // [rsp+7B8h] [rbp+6B8h] BYREF
+  _BYTE v62[32]; // [rsp+7D8h] [rbp+6D8h] BYREF
+  char v63[32]; // [rsp+7F8h] [rbp+6F8h] BYREF
+  _BYTE v64[32]; // [rsp+818h] [rbp+718h] BYREF
+  _BYTE v65[40]; // [rsp+838h] [rbp+738h] BYREF
   _SP_DRVINFO_DETAIL_DATA_W DriverInfoDetailData; // [rsp+860h] [rbp+760h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+ED8h] [rbp+DD8h]
 
-  v45 = a1;
+  v44 = a1;
   *a1 = 0LL;
   a1[1] = 0LL;
   a1[2] = 0LL;
@@ -126,36 +124,36 @@ __int64 *__fastcall anonymous_namespace_::ListCompatibleDrivers(
       (const char *)v9,
       DriverInfoData);
   }
-  v40 = 0LL;
+  v39 = 0LL;
   v10 = std::_Allocate<16,std::_Default_allocate_traits>(56LL);
   *v10 = v10;
   v10[1] = v10;
-  v39 = v10;
+  v38 = v10;
+  v40 = 0LL;
   v41 = 0LL;
-  v42 = 0LL;
-  v43 = 7LL;
-  v44 = 8LL;
-  LODWORD(v38) = 1065353216;
+  v42 = 7LL;
+  v43 = 8LL;
+  LODWORD(v37) = 1065353216;
   std::_Hash_vec<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<SystemSettings::DataModel::CSingletonHelper<SInputMethodNotification &>::CCallback *>>,std::_Iterator_base0>>>::_Assign_grow(
-    (__int64)&v41,
+    (__int64)&v40,
     0x10uLL,
     (unsigned __int64)v10);
   for ( i = 0; i < 0x3E8; ++i )
   {
-    v51.cbSize = 1568;
-    memset_0(&v51.DriverType, 0, 0x61CuLL);
-    if ( !SetupDiEnumDriverInfoW(*a2, &DeviceInfoData, 2u, i, &v51) )
+    v50.cbSize = 1568;
+    memset_0(&v50.DriverType, 0, 0x61CuLL);
+    if ( !SetupDiEnumDriverInfoW(*a2, &DeviceInfoData, 2u, i, &v50) )
     {
       break;
     }
-    std::wstring::wstring((__int64)Src, (__int64)v51.Description);
-    VersionText = anonymous_namespace_::GetVersionText(v58, v51.DriverVersion);
-    v13 = std::operator+<unsigned short>((__int64)v60, (__int64)L" (", (__int64)VersionText);
-    v14 = std::operator+<unsigned short>((__int64)v61, v13, (__int64)L")");
-    std::wstring::append((__int64)Src, v14, v15);
-    std::wstring::_Tidy_deallocate((__int64)v61);
+    std::wstring::wstring((__int64)Src, (__int64)v50.Description);
+    VersionText = anonymous_namespace_::GetVersionText(v57, v50.DriverVersion);
+    v13 = std::operator+<unsigned short>((__int64)v59, (__int64)L" (", (__int64)VersionText);
+    v14 = std::operator+<unsigned short>((__int64)v60, v13, (__int64)L")");
+    std::wstring::append((__int64)Src, v14);
     std::wstring::_Tidy_deallocate((__int64)v60);
-    std::wstring::_Tidy_deallocate((__int64)v58);
+    std::wstring::_Tidy_deallocate((__int64)v59);
+    std::wstring::_Tidy_deallocate((__int64)v57);
     if ( anonymous_namespace_::IsDriverSupportedByNarrator((__int64)Src) )
     {
       WindowsDeleteString(0LL);
@@ -163,7 +161,7 @@ __int64 *__fastcall anonymous_namespace_::ListCompatibleDrivers(
       ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
                              L"SystemSettings_Accessibility_Braille_Driver_NarratorPreDescription",
                              &string,
-                             v16);
+                             v15);
       if ( ResourceStringById < 0 )
       {
         wil::details::in1diag3::Throw_Hr(
@@ -174,109 +172,109 @@ __int64 *__fastcall anonymous_namespace_::ListCompatibleDrivers(
           DriverInfoDataa);
       }
       StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-      v19 = std::_WChar_traits<wchar_t>::length((__int64)StringRawBuffer);
-      std::wstring::insert((void **)Src, v20, v21, v19);
+      v18 = std::_WChar_traits<wchar_t>::length((__int64)StringRawBuffer);
+      std::wstring::insert((void **)Src, v19, v20, v18);
       WindowsDeleteString(string);
     }
-    v22 = std::_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>::find(
-            &v38,
-            &v46,
+    v21 = std::_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>::find(
+            &v37,
+            &v45,
             (__int64)Src);
-    if ( (_QWORD *)*v22 == v39 )
+    if ( (_QWORD *)*v21 == v38 )
     {
       *(_QWORD *)(*(_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,unsigned __int64>>,0>>::_Try_emplace<std::wstring const &,>(
-                               (float *)&v38,
-                               (__int64)v48,
+                               (float *)&v37,
+                               (__int64)v47,
                                (__int64)Src)
                 + 48LL) = 1LL;
     }
     else
     {
-      v23 = *(_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,unsigned __int64>>,0>>::_Try_emplace<std::wstring const &,>(
-                         (float *)&v38,
-                         (__int64)v49,
+      v22 = *(_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,unsigned __int64>>,0>>::_Try_emplace<std::wstring const &,>(
+                         (float *)&v37,
+                         (__int64)v48,
                          (__int64)Src);
-      std::_Integral_to_string<unsigned short,unsigned __int64>((__int64)v60, ++*(_QWORD *)(v23 + 48));
+      std::_Integral_to_string<unsigned short,unsigned __int64>((__int64)v59, ++*(_QWORD *)(v22 + 48));
       v7 |= 2u;
-      v24 = std::operator+<unsigned short>(v65, (__int64)Src, (__int64)L" (");
-      v25 = std::operator+<unsigned short>((__int64)v64, (__int64)v24, (__int64)v60);
-      std::operator+<unsigned short>((__int64)v58, v25, (__int64)L")");
-      std::wstring::_Tidy_deallocate((__int64)v64);
-      std::wstring::_Tidy_deallocate((__int64)v65);
-      for ( j = v60; ; j = v61 )
+      v23 = std::operator+<unsigned short>(v63, (__int64)Src, (__int64)L" (");
+      v24 = std::operator+<unsigned short>((__int64)v62, (__int64)v23, (__int64)v59);
+      std::operator+<unsigned short>((__int64)v57, v24, (__int64)L")");
+      std::wstring::_Tidy_deallocate((__int64)v62);
+      std::wstring::_Tidy_deallocate((__int64)v63);
+      for ( j = v59; ; j = v60 )
       {
         std::wstring::_Tidy_deallocate((__int64)j);
-        v27 = std::_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>::find(
-                &v38,
-                &v47,
-                (__int64)v58);
-        if ( (_QWORD *)*v27 == v39 )
+        v26 = std::_Hash<std::_Umap_traits<std::wstring,CbsLanguageFeature,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,CbsLanguageFeature>>,0>>::find(
+                &v37,
+                &v46,
+                (__int64)v57);
+        if ( (_QWORD *)*v26 == v38 )
         {
           break;
         }
-        std::_Integral_to_string<unsigned short,unsigned __int64>((__int64)v61, ++*(_QWORD *)(v23 + 48));
+        std::_Integral_to_string<unsigned short,unsigned __int64>((__int64)v60, ++*(_QWORD *)(v22 + 48));
         v7 |= 8u;
-        v28 = std::operator+<unsigned short>((char *)v53, (__int64)Src, (__int64)L" (");
-        v29 = std::operator+<unsigned short>((__int64)v67, (__int64)v28, (__int64)v61);
-        v30 = std::operator+<unsigned short>((__int64)v66, v29, (__int64)L")");
-        std::wstring::operator=(v58, v30);
-        std::wstring::_Tidy_deallocate((__int64)v66);
-        std::wstring::_Tidy_deallocate((__int64)v67);
-        std::wstring::_Tidy_deallocate((__int64)v53);
+        v27 = std::operator+<unsigned short>((char *)v52, (__int64)Src, (__int64)L" (");
+        v28 = std::operator+<unsigned short>((__int64)v65, (__int64)v27, (__int64)v60);
+        v29 = std::operator+<unsigned short>((__int64)v64, v28, (__int64)L")");
+        std::wstring::operator=(v57, v29);
+        std::wstring::_Tidy_deallocate((__int64)v64);
+        std::wstring::_Tidy_deallocate((__int64)v65);
+        std::wstring::_Tidy_deallocate((__int64)v52);
       }
       *(_QWORD *)(*(_QWORD *)std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,unsigned __int64>>,0>>::_Try_emplace<std::wstring const &,>(
-                               (float *)&v38,
-                               (__int64)v50,
-                               (__int64)v58)
+                               (float *)&v37,
+                               (__int64)v49,
+                               (__int64)v57)
                 + 48LL) = 1LL;
-      std::wstring::operator=(Src, (__int64)v58);
-      std::wstring::_Tidy_deallocate((__int64)v58);
+      std::wstring::operator=(Src, (__int64)v57);
+      std::wstring::_Tidy_deallocate((__int64)v57);
     }
     DriverInfoDetailData.cbSize = 1584;
     memset_0(&DriverInfoDetailData.InfDate, 0, 0x62CuLL);
-    if ( SetupDiGetDriverInfoDetailW(*a2, &DeviceInfoData, &v51, &DriverInfoDetailData, 0x630u, 0LL)
-      || (v31 = GetLastError(), v32 = (unsigned int)v31, v31 == 122) )
+    if ( SetupDiGetDriverInfoDetailW(*a2, &DeviceInfoData, &v50, &DriverInfoDetailData, 0x630u, 0LL)
+      || (v30 = GetLastError(), v31 = (unsigned int)v30, v30 == 122) )
     {
-      std::wstring::wstring((__int64)v62, (__int64)DriverInfoDetailData.InfFileName);
-      v33 = std::wstring::find((__int64)v62, a4, v63 - *(_QWORD *)(a4 + 16));
-      std::wstring::wstring(v53, (__int64)Src);
-      v54 = v33 != -1;
+      std::wstring::wstring((__int64)v61, (__int64)DriverInfoDetailData.InfFileName);
+      v32 = std::wstring::find((__int64)v61, a4);
+      std::wstring::wstring(v52, (__int64)Src);
+      v53 = v32 != -1;
+      v54 = 0;
       v55 = 0;
       v56 = 0;
-      v57 = 0;
       std::vector__anonymous_namespace_::DriverInfo_std::allocator__anonymous_namespace_::DriverInfo___::push_back(
         a1,
-        (__int64)v53);
-      std::wstring::_Tidy_deallocate((__int64)v53);
-      std::wstring::_Tidy_deallocate((__int64)v62);
+        (__int64)v52);
+      std::wstring::_Tidy_deallocate((__int64)v52);
+      std::wstring::_Tidy_deallocate((__int64)v61);
     }
     else
     {
-      if ( (v31 & 0xE0000000) == 0xE0000000 )
+      if ( (v30 & 0xE0000000) == 0xE0000000 )
       {
-        v32 = (unsigned __int16)v31 | 0x800F0000;
+        v31 = (unsigned __int16)v30 | 0x800F0000;
       }
-      else if ( v31 > 0 )
+      else if ( v30 > 0 )
       {
-        v32 = (unsigned __int16)v31 | 0x80070000;
+        v31 = (unsigned __int16)v30 | 0x80070000;
       }
       wil::details::in1diag3::Log_Hr(
         retaddr,
         388LL,
         (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
-        (const char *)v32);
-      std::wstring::wstring(v53, (__int64)Src);
+        (const char *)v31);
+      std::wstring::wstring(v52, (__int64)Src);
+      v53 = 0;
       v54 = 0;
       v55 = 0;
       v56 = 0;
-      v57 = 0;
       std::vector__anonymous_namespace_::DriverInfo_std::allocator__anonymous_namespace_::DriverInfo___::push_back(
         a1,
-        (__int64)v53);
-      std::wstring::_Tidy_deallocate((__int64)v53);
+        (__int64)v52);
+      std::wstring::_Tidy_deallocate((__int64)v52);
     }
     std::wstring::_Tidy_deallocate((__int64)Src);
   }
-  std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,unsigned __int64>>,0>>::~_Hash<std::_Umap_traits<std::wstring,unsigned __int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,unsigned __int64>>,0>>((__int64)&v38);
+  std::_Hash<std::_Umap_traits<std::wstring,unsigned __int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,unsigned __int64>>,0>>::~_Hash<std::_Umap_traits<std::wstring,unsigned __int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,unsigned __int64>>,0>>((__int64)&v37);
   return a1;
 }

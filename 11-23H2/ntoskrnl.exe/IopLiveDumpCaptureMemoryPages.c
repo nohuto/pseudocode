@@ -80,7 +80,7 @@ __int64 __fastcall IopLiveDumpCaptureMemoryPages(__int64 a1)
       VslFinalizeLiveDumpInSk((_QWORD *)(a1 + 192), (_QWORD *)(a1 + 200), a1 + 144);
     }
     *(_QWORD *)(a1 + 480) = IopLiveDumpGetMillisecondCounter(0) - v3;
-    IopLiveDumpTraceCaptureMemoryPages(a1);
+    IopLiveDumpTraceCaptureMemoryPages();
   }
   SaveSupervisorState = 0;
   if ( (unsigned int)dword_140C03870 > 5 && tlgKeywordOn((__int64)&dword_140C03870, 0x400000000000LL) )

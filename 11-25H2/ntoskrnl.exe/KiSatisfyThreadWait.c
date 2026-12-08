@@ -53,7 +53,7 @@ __int64 __fastcall KiSatisfyThreadWait(
   if ( v9 )
   {
     *(_QWORD *)(BugCheckParameter1 + 976) = 0LL;
-    v23 = KeAbPreAcquire(v9, 0LL, 1LL);
+    v23 = KeAbPreAcquire(v9, 0LL);
     if ( v23 )
     {
       *((_BYTE *)v23 + 10) = 1;

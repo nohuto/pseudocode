@@ -68,7 +68,7 @@ char __fastcall IopLiveDumpUncorralProcessors(__int64 a1, char a2)
   }
   IopLiveDumpUnLockPages();
   *(_DWORD *)(a1 + 8) &= ~1u;
-  IopLiveDumpTraceSystemQuiesceEnd(v4);
+  IopLiveDumpTraceSystemQuiesceEnd();
   v11 = *(_DWORD *)(v4 + 80);
   if ( (v11 & 0x80u) != 0 )
   {

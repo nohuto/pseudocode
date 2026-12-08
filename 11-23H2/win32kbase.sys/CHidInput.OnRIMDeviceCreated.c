@@ -22,7 +22,7 @@ char __fastcall CHidInput::OnRIMDeviceCreated(
   v4 = 1;
   if ( (*((_DWORD *)a2 + 68) & 0x80u) != 0 )
   {
-    v6 = HMCreateHandleForObject(*((_QWORD *)a2 + 68), 0x16u, (__int64)a2);
+    v6 = HMCreateHandleForObject(*((_QWORD *)a2 + 68), 0x16u);
     if ( v6 )
     {
       if ( *((_DWORD *)a3 + 2) != 1 )

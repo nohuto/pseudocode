@@ -40,6 +40,10 @@ __int64 __fastcall VIDMM_MEMORY_SEGMENT::CommitResource(VIDMM_MEMORY_SEGMENT *th
   struct _VIDMM_GLOBAL_ALLOC *i; // r9
   __int64 v24; // rcx
   signed __int32 v26[8]; // [rsp+0h] [rbp-78h] BYREF
+  unsigned __int64 v27; // [rsp+20h] [rbp-58h]
+  __int64 v28; // [rsp+28h] [rbp-50h]
+  __int64 v29; // [rsp+30h] [rbp-48h]
+  __int64 v30; // [rsp+38h] [rbp-40h]
 
   if ( g_IsInternalReleaseOrDbg )
   {
@@ -57,15 +61,11 @@ __int64 __fastcall VIDMM_MEMORY_SEGMENT::CommitResource(VIDMM_MEMORY_SEGMENT *th
       if ( v7 < 0 )
       {
         WdLogSingleEntry1(1LL, 1192LL);
-        DxgkLogInternalTriageEvent(
-          v8,
-          0x40000LL,
-          v9,
-          (__int64)L"Failed to map CPUHostAperture pages.\n",
-          1192LL,
-          0LL,
-          0LL,
-          0LL);
+        v30 = 0LL;
+        v29 = 0LL;
+        v28 = 0LL;
+        v27 = 1192LL;
+        DxgkLogInternalTriageEvent(v8, 0x40000LL, v9);
 LABEL_28:
         if ( *((_QWORD *)a2 + 61) )
         {
@@ -108,15 +108,11 @@ LABEL_28:
     if ( !v10 )
     {
       WdLogSingleEntry1(1LL, 1249LL);
-      DxgkLogInternalTriageEvent(
-        v13,
-        0x40000LL,
-        v14,
-        (__int64)L"Failed to create MDL for rotation to frame buffer.\n",
-        1249LL,
-        0LL,
-        0LL,
-        0LL);
+      v30 = 0LL;
+      v29 = 0LL;
+      v28 = 0LL;
+      v27 = 1249LL;
+      DxgkLogInternalTriageEvent(v13, 0x40000LL, v14);
       v7 = -1073741801;
       goto LABEL_28;
     }

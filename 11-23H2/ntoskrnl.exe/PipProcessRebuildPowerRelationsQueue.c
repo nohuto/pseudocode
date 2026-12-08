@@ -90,7 +90,7 @@ LABEL_10:
       }
       while ( 1 )
       {
-        PiEnumerateProviderListEntry((__int64)v6, (__int64)&v11, 0LL);
+        PiEnumerateProviderListEntry((__int64)v6, (__int64)&v11);
         if ( !PipIsDeviceReadyForPowerRelations(v11) )
         {
           break;

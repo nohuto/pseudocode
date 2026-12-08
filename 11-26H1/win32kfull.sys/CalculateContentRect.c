@@ -14,7 +14,7 @@
 struct tagRECT *__fastcall CalculateContentRect(struct tagRECT *__return_ptr retstr, const struct tagWND *a2, int *a3)
 {
   __int64 v3; // r9
-  int WindowDpiLastNotify; // edi
+  unsigned int WindowDpiLastNotify; // edi
   int v6; // esi
   int v7; // r13d
   __int64 v8; // rdx
@@ -22,7 +22,7 @@ struct tagRECT *__fastcall CalculateContentRect(struct tagRECT *__return_ptr ret
   int v10; // r15d
   __int16 v11; // ax
   int v12; // esi
-  int AppCompatFlags2; // r14d
+  unsigned int AppCompatFlags2; // r14d
   int v14; // esi
   int SystemMetricsForDpi; // ebp
   int v16; // ecx

@@ -59,24 +59,23 @@ __int64 __fastcall CmSetKeyFlags(_QWORD *a1, int a2, int a3)
   __int64 v21; // rcx
   _QWORD *UnitOfWork; // rax
   __int64 v23; // rbx
-  __int64 v24; // r8
-  char *v25; // [rsp+38h] [rbp-49h] BYREF
-  __int64 v26; // [rsp+40h] [rbp-41h] BYREF
-  int v27; // [rsp+48h] [rbp-39h] BYREF
-  __int128 v28; // [rsp+50h] [rbp-31h] BYREF
-  __int128 v29; // [rsp+60h] [rbp-21h] BYREF
+  char *v24; // [rsp+38h] [rbp-49h] BYREF
+  __int64 v25; // [rsp+40h] [rbp-41h] BYREF
+  int v26; // [rsp+48h] [rbp-39h] BYREF
+  __int128 v27; // [rsp+50h] [rbp-31h] BYREF
+  __int128 v28; // [rsp+60h] [rbp-21h] BYREF
   PPRIVILEGE_SET Privileges[2]; // [rsp+70h] [rbp-11h]
   _KAPC_STATE ApcState; // [rsp+80h] [rbp-1h] BYREF
 
-  v26 = 0LL;
-  v29 = 0LL;
-  WORD1(v29) = -1;
   v25 = 0LL;
+  v28 = 0LL;
+  WORD1(v28) = -1;
+  v24 = 0LL;
   memset(&ApcState, 0, sizeof(ApcState));
   *(_OWORD *)Privileges = 0LL;
-  HvpGetCellContextInitialize((__int64)&v26);
-  v27 = 0;
-  v28 = 0LL;
+  HvpGetCellContextInitialize((__int64)&v25);
+  v26 = 0;
+  v27 = 0LL;
   CmpAttachToRegistryProcess(&ApcState);
   if ( a2 == 1 && (a3 & 0xFFFFFFF0) != 0 )
   {
@@ -88,8 +87,8 @@ __int64 __fastcall CmSetKeyFlags(_QWORD *a1, int a2, int a3)
     {
       CmpLockRegistry();
       v6 = a1[1];
-      CmpStartKcbStackForTopLayerKcb((__int64)&v29, v6);
-      CmpLockKcbStackTopExclusiveRestShared((__int64)&v29);
+      CmpStartKcbStackForTopLayerKcb((__int64)&v28, v6);
+      CmpLockKcbStackTopExclusiveRestShared((__int64)&v28);
       v7 = CmpPerformKeyBodyDeletionCheck((__int64)a1, 0LL);
       if ( v7 < 0 )
       {
@@ -97,7 +96,7 @@ __int64 __fastcall CmSetKeyFlags(_QWORD *a1, int a2, int a3)
       }
       if ( a1[7] || a1[8] )
       {
-        v7 = CmpTransSearchAddTransFromKeyBody((__int64)a1, &v25);
+        v7 = CmpTransSearchAddTransFromKeyBody((__int64)a1, &v24);
         if ( v7 < 0 )
         {
           goto LABEL_6;
@@ -107,8 +106,8 @@ __int64 __fastcall CmSetKeyFlags(_QWORD *a1, int a2, int a3)
           v7 = -1072103423;
           goto LABEL_6;
         }
-        v9 = v25;
-        v7 = CmpPerformKeyBodyDeletionCheck((__int64)a1, (__int64)v25);
+        v9 = v24;
+        v7 = CmpPerformKeyBodyDeletionCheck((__int64)a1, (__int64)v24);
         if ( v7 < 0 )
         {
           goto LABEL_6;
@@ -116,7 +115,7 @@ __int64 __fastcall CmSetKeyFlags(_QWORD *a1, int a2, int a3)
       }
       else
       {
-        v9 = v25;
+        v9 = v24;
       }
       if ( (unsigned int)CmpGetEffectiveKcbSemantics(v6, (__int64)a1) == 1 )
       {
@@ -127,7 +126,7 @@ __int64 __fastcall CmSetKeyFlags(_QWORD *a1, int a2, int a3)
       {
         v9 = v11;
       }
-      v25 = v9;
+      v24 = v9;
       if ( v9 )
       {
         UnitOfWork = CmpAllocateUnitOfWork();
@@ -143,7 +142,7 @@ __int64 __fastcall CmSetKeyFlags(_QWORD *a1, int a2, int a3)
             {
               *(_DWORD *)(v23 + 68) = 7;
               *(_DWORD *)(v23 + 88) = a3;
-              v7 = CmAddLogForAction(v23, 1u, v24);
+              v7 = CmAddLogForAction(v23, 1u);
               if ( v7 >= 0 )
               {
                 v7 = 0;
@@ -161,26 +160,26 @@ __int64 __fastcall CmSetKeyFlags(_QWORD *a1, int a2, int a3)
         }
         v7 = -1073741670;
 LABEL_6:
-        CmpUnlockKcbStack((__int64)&v29);
+        CmpUnlockKcbStack((__int64)&v28);
 LABEL_7:
         CmpUnlockRegistry();
         goto LABEL_8;
       }
-      v12 = CmpTryAcquireKcbIXLocks(v6, 0, v10, (unsigned int *)&v28);
+      v12 = CmpTryAcquireKcbIXLocks(v6, 0, v10, (unsigned int *)&v27);
       v7 = v12;
       if ( v12 == -1073741267 )
       {
-        CmpLogTransactionAbortedWithChildName(v6, 0LL, 3, v13, v28);
-        CmpUnlockKcbStack((__int64)&v29);
+        CmpLogTransactionAbortedWithChildName(v6, 0LL, 3, v13, v27);
+        CmpUnlockKcbStack((__int64)&v28);
         CmpUnlockRegistry();
-        v7 = CmpAbortRollbackPacket((__int64)&v28, 0LL);
+        v7 = CmpAbortRollbackPacket((__int64)&v27, 0LL);
         if ( v7 < 0 )
         {
           goto LABEL_8;
         }
-        CmpRetryBackOff(&v27);
-        CmpCleanupRollbackPacket((__int64)&v28);
-        v28 = 0LL;
+        CmpRetryBackOff(&v26);
+        CmpCleanupRollbackPacket((__int64)&v27);
+        v27 = 0LL;
       }
       else
       {
@@ -194,7 +193,7 @@ LABEL_7:
           v7 = HvpMarkCellDirty(*(_QWORD *)(v6 + 32), *(unsigned int *)(v6 + 40), 0, 0);
           if ( v7 >= 0 )
           {
-            KeyNodeForKcb = CmpGetKeyNodeForKcb(v6, (unsigned int *)&v26, 1);
+            KeyNodeForKcb = CmpGetKeyNodeForKcb(v6, (unsigned int *)&v25, 1);
             v15 = KeyNodeForKcb;
             v16 = a2 - 1;
             if ( v16 )
@@ -265,26 +264,26 @@ LABEL_52:
             v21 = *(_QWORD *)(v6 + 32);
             if ( (*(_BYTE *)(v21 + 140) & 1) != 0 )
             {
-              HvpReleaseCellFlat(v21, (__int64)&v26);
+              HvpReleaseCellFlat(v21, (__int64)&v25);
             }
             else
             {
-              HvpReleaseCellPaged(v21, (unsigned int *)&v26);
+              HvpReleaseCellPaged(v21, (unsigned int *)&v25);
             }
           }
           HvUnlockHiveFlusherShared(*(_QWORD *)(v6 + 32));
           goto LABEL_6;
         }
-        CmpUnlockKcbStack((__int64)&v29);
-        v7 = CmpPromoteKey((__int64)&v29, 0, 0);
+        CmpUnlockKcbStack((__int64)&v28);
+        v7 = CmpPromoteKey((__int64)&v28, 0, 0);
         if ( v7 < 0 )
         {
           goto LABEL_7;
         }
         CmpUnlockRegistry();
-        CmpCleanupKcbStack((__int64)&v29);
-        v29 = 0LL;
-        WORD1(v29) = -1;
+        CmpCleanupKcbStack((__int64)&v28);
+        v28 = 0LL;
+        WORD1(v28) = -1;
         *(_OWORD *)Privileges = 0LL;
       }
     }
@@ -296,6 +295,6 @@ LABEL_8:
   {
     CmSiFreeMemory(Privileges[1]);
   }
-  CmpCleanupRollbackPacket((__int64)&v28);
+  CmpCleanupRollbackPacket((__int64)&v27);
   return (unsigned int)v7;
 }

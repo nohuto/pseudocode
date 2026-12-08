@@ -96,7 +96,7 @@ LABEL_31:
       *v16 = v17;
       if ( v18 )
       {
-        MiWritePteShadow((__int64)v16, v17);
+        MiWritePteShadow((__int64)v16);
       }
       ++v14;
       ValidPte ^= (ValidPte ^ (ValidPte + 4096)) & 0xFFFFFFFFFF000LL;
@@ -137,7 +137,7 @@ LABEL_37:
       *v11 = v10;
       if ( v12 )
       {
-        MiWritePteShadow((__int64)v11, v10);
+        MiWritePteShadow((__int64)v11);
       }
       v9 = ++v5;
     }

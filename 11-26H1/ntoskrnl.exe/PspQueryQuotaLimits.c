@@ -51,7 +51,7 @@ __int64 __fastcall PspQueryQuotaLimits(
   }
   result = ObpReferenceObjectByHandleWithTag(
              BugCheckParameter1,
-             0x1000u,
+             4096,
              (__int64)PsProcessType,
              a6,
              'yQsP',

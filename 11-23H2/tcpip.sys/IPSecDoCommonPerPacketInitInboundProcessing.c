@@ -50,26 +50,22 @@ __int64 __fastcall IPSecDoCommonPerPacketInitInboundProcessing(
   __int64 v21; // rcx
   int v23; // eax
   __int64 *v24; // r8
-  int v26; // [rsp+34h] [rbp-55h] BYREF
-  unsigned int v27; // [rsp+38h] [rbp-51h]
-  __int64 v28; // [rsp+40h] [rbp-49h] BYREF
-  __int64 v29; // [rsp+50h] [rbp-39h]
-  __int64 v30; // [rsp+58h] [rbp-31h]
+  __int64 v27; // [rsp+40h] [rbp-49h] BYREF
+  __int64 v28; // [rsp+50h] [rbp-39h]
+  __int64 v29; // [rsp+58h] [rbp-31h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+60h] [rbp-29h] BYREF
-  GUID v32; // [rsp+78h] [rbp-11h] BYREF
+  GUID v31; // [rsp+78h] [rbp-11h] BYREF
 
   v9 = 0LL;
-  v30 = a6;
+  v29 = a6;
   v12 = 1;
   v13 = a2;
-  v29 = a7;
+  v28 = a7;
   *a9 = 0LL;
   v14 = *a8;
-  v27 = a3;
-  v28 = 0LL;
-  v26 = 3;
+  v27 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v32 = 0LL;
+  v31 = 0LL;
   if ( v14 )
   {
     if ( (*(_DWORD *)v14 & 8) == 0 )
@@ -123,7 +119,7 @@ LABEL_8:
   v19 = (_DWORD *)*a8;
   if ( *a8 )
   {
-    v9 = (_QWORD *)v28;
+    v9 = (_QWORD *)v27;
     if ( (*v19 & 0x20000000) == 0 )
     {
       *v19 |= 4u;
@@ -131,14 +127,14 @@ LABEL_8:
   }
   else
   {
-    InboundPacketContext = IPSecCreateInboundPacketContext((_DWORD)(*a9)[63] & 0x100, (void **)&v28);
-    v9 = (_QWORD *)v28;
+    InboundPacketContext = IPSecCreateInboundPacketContext((_DWORD)(*a9)[63] & 0x100, (void **)&v27);
+    v9 = (_QWORD *)v27;
     v17 = InboundPacketContext;
     if ( InboundPacketContext )
     {
       goto LABEL_34;
     }
-    v17 = IpSecSetSecurityContext(a1, v28);
+    v17 = IpSecSetSecurityContext(a1, v27);
     if ( v17 )
     {
       goto LABEL_34;
@@ -161,8 +157,8 @@ LABEL_8:
   }
   v12 = 0;
   IPSecInitCurrentTransformInboundPacketContext((__int64)*a9, *a8);
-  WfpGetNetBufferListCorrelationGuid(a1, &v32);
-  if ( !(unsigned int)IPSecDoLifeTimeRelatedPacketProcessing((__int64)*a9, &v32, 0LL) )
+  WfpGetNetBufferListCorrelationGuid(a1, &v31);
+  if ( !(unsigned int)IPSecDoLifeTimeRelatedPacketProcessing((__int64)*a9, &v31, 0LL) )
   {
     v17 = WfpReportAppErrorAsNtStatus(v21, "IPSecDoCommonPerPacketInitInboundProcessing", -1070202878);
     goto LABEL_34;
@@ -178,7 +174,7 @@ LABEL_34:
     goto LABEL_35;
   }
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)*a9 + 62, &LockHandle);
-  v17 = IPSecCheckReplayWindowSa(v27, (__int64)*a9, (__int64)&v26);
+  v17 = IPSecCheckReplayWindowSa(a3, (__int64)*a9);
   v23 = *((_DWORD *)*a9 + 127);
   if ( (v23 & 8) != 0 )
   {
@@ -187,17 +183,17 @@ LABEL_34:
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( !v17 )
   {
-    v24 = (__int64 *)v29;
-    *(_DWORD *)(*a8 + 288) = v27;
+    v24 = (__int64 *)v28;
+    *(_DWORD *)(*a8 + 288) = a3;
     v17 = IPSecOffloadReceiveSetupIndication(a1, (__int64)*a9, v24);
     if ( !v17 )
     {
-      IPSecGetFilterFromIPsecIPAddr(a5, v30, *a8 + 336);
+      IPSecGetFilterFromIPsecIPAddr(a5, v29, *a8 + 336);
       return v17;
     }
     goto LABEL_34;
   }
-  IPSecSignalReplayCheckFailure(v26, a5, a2);
+  IPSecSignalReplayCheckFailure(3, a5, a2);
 LABEL_35:
   if ( *a9 && v12 )
   {

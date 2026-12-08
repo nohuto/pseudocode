@@ -138,7 +138,7 @@ LABEL_25:
     {
       v9 = ObpReferenceObjectByHandleWithTag(
              BugCheckParameter1,
-             0x1000u,
+             4096,
              (__int64)PsProcessType,
              PreviousMode,
              'AssP',

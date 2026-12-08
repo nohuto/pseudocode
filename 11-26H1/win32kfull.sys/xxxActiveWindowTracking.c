@@ -12,62 +12,56 @@
  *     xxxSendMessage
  */
 
-__int64 __fastcall xxxActiveWindowTracking(struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall xxxActiveWindowTracking(struct tagWND *a1, __int64 a2, unsigned __int16 a3)
 {
-  unsigned int v4; // ebx
-  unsigned __int16 v6; // bp
-  unsigned __int16 v7; // r14
-  __int64 v8; // rcx
-  int v9; // eax
-  __int64 v11; // r8
-  __int64 v12; // r9
+  unsigned int v3; // ebx
+  unsigned __int16 v6; // r14
+  __int64 v7; // rcx
+  int v8; // eax
   struct tagWND *ActiveTrackPwnd; // rax
-  struct tagWND *v14; // rdi
-  int v15; // esi
-  __int64 v16; // r8
-  __int64 v17; // r9
+  struct tagWND *v11; // rdi
+  int v12; // esi
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   BugCheckParameter3[0] = -1LL;
-  v4 = 0;
+  v3 = 0;
   BugCheckParameter3[1] = 0LL;
-  v6 = a3;
-  v7 = a2;
-  v8 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL);
-  v9 = *(_DWORD *)(v8 + 556);
-  if ( (v9 & 0x200000) != 0 )
+  v6 = a2;
+  v7 = *(_QWORD *)(*((_QWORD *)a1 + 2) + 464LL);
+  v8 = *(_DWORD *)(v7 + 556);
+  if ( (v8 & 0x200000) != 0 )
   {
-    *(_DWORD *)(v8 + 556) = v9 & 0xFFDFFFFF;
-    if ( !(unsigned int)IsForegroundLocked(v8, a2, a3, a4) )
+    *(_DWORD *)(v7 + 556) = v8 & 0xFFDFFFFF;
+    if ( !(unsigned int)IsForegroundLocked(v7, a2) )
     {
-      ActiveTrackPwnd = GetActiveTrackPwnd(a1, a2, v11, v12);
-      v14 = ActiveTrackPwnd;
+      ActiveTrackPwnd = GetActiveTrackPwnd(a1, a2);
+      v11 = ActiveTrackPwnd;
       if ( ActiveTrackPwnd )
       {
         if ( a1 != ActiveTrackPwnd )
         {
           Win32HMThreadLockBase<tagWND,0,1>::ManualLock<void>(BugCheckParameter3, (__int64)ActiveTrackPwnd);
         }
-        v15 = xxxSendMessage(v14, 33LL, *(_QWORD *)v14, v6 | (v7 << 16));
-        if ( v15 == 1 || v15 == 2 )
+        v12 = xxxSendMessage(v11, 33LL, *(_QWORD *)v11, a3 | (v6 << 16));
+        if ( v12 == 1 || v12 == 2 )
         {
-          v4 = 1;
-          if ( xxxTrackingActivateWindow(v14, a2, v16, v17) )
+          v3 = 1;
+          if ( xxxTrackingActivateWindow(v11, a2) )
           {
-            if ( v15 == 2 )
+            if ( v12 == 2 )
             {
-              v15 = 1;
+              v12 = 1;
             }
-            v4 = v15;
+            v3 = v12;
           }
         }
-        else if ( v15 == 4 )
+        else if ( v12 == 4 )
         {
-          v4 = 1;
+          v3 = 1;
         }
       }
     }
   }
   Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, a2);
-  return v4;
+  return v3;
 }

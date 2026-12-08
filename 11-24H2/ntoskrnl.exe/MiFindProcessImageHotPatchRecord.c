@@ -47,7 +47,7 @@ __int64 __fastcall MiFindProcessImageHotPatchRecord(__int64 a1, int a2, int a3, 
   if ( !a4 )
   {
     --CurrentThread->SpecialApcDisable;
-    v11 = KeAbPreAcquire((__int64)&qword_140E37610, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)&qword_140E37610, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E37610, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E37610, 0, v11, (__int64)&qword_140E37610);

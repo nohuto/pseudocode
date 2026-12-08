@@ -16,7 +16,7 @@ __int64 __fastcall winrt::impl::interface_list<IServiceProvider,IImmersiveShellC
   __int64 v5; // r8
   _QWORD **v6; // r9
 
-  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IServiceProvider>, a1) )
+  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IServiceProvider>) )
   {
     return (v3 + 24) & -(__int64)(v3 != 0);
   }

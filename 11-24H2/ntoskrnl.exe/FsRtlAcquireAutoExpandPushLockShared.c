@@ -23,7 +23,7 @@ __int64 __fastcall FsRtlAcquireAutoExpandPushLockShared(__int64 a1)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire(a1, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1, 0LL);
   v4 = *(unsigned int *)(a1 + 8);
   v5 = v3;
   if ( (v4 & 1) != 0 )

@@ -7,44 +7,43 @@
  *     xxxRemoteStopScreenUpdates
  */
 
-__int64 __fastcall xxxRemoteShadowStop(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall xxxRemoteShadowStop(__int64 a1, __int64 a2)
 {
-  WPP_TRACE_CONTROL_BLOCK *v3; // rcx
-  char v4; // bl
-  char v5; // di
+  WPP_TRACE_CONTROL_BLOCK *v2; // rcx
+  char v3; // bl
+  char v4; // di
   __int64 UserSessionState; // rax
-  __int64 v7; // rbx
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  int v12; // edx
-  __int64 v13; // rcx
-  __int64 v14; // r8
+  __int64 v6; // rbx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // r8
+  __int64 v10; // r9
+  __int64 v11; // rdx
+  __int64 v12; // rcx
 
-  v3 = WPP_GLOBAL_Control;
-  v4 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v2 = WPP_GLOBAL_Control;
+  v3 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     && (WPP_GLOBAL_Control->Flags[0] & 4) != 0
     && WPP_GLOBAL_Control->Level >= 4u;
-  v5 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-  if ( v4 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  v4 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+  if ( v3 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
   {
-    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
+      v3,
       v4,
-      v5,
       *(void **)(UserSessionState + 70528),
       4u,
       3u,
       0x17u,
       &WPP_13d1fcac5d203d6162b3cead8c2d98be_Traceguids);
   }
-  v7 = *(_QWORD *)(W32GetUserGdiSessionState(v3) + 40);
-  if ( PsGetCurrentProcess(v9, v8, v10, v11) != v7 )
+  v6 = *(_QWORD *)(W32GetUserGdiSessionState(v2) + 40);
+  if ( PsGetCurrentProcess(v8, v7, v9, v10) != v6 )
   {
     return 3221225506LL;
   }
-  xxxRemoteStopScreenUpdates(v13, v12, v14);
+  xxxRemoteStopScreenUpdates(v12, v11);
   return 0LL;
 }

@@ -40,7 +40,7 @@ __int64 __fastcall xxxRealizePalette(Gre::Base *a1)
       if ( v6 )
       {
         Win32HMThreadLockBase<tagWND,0,0>::Win32HMThreadLockBase<tagWND,0,0>(BugCheckParameter3, v6);
-        xxxBroadcastPaletteChanged(v7, 0LL);
+        xxxBroadcastPaletteChanged(v7);
         for ( i = *(_QWORD *)(W32GetUserSessionState(v9, v8) + 51032); i; i = *(_QWORD *)(i + 8) )
         {
           for ( j = *(_QWORD *)(i + 16); j; j = *(_QWORD *)(j + 32) )

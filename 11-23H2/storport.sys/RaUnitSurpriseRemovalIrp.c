@@ -29,7 +29,7 @@ __int64 __fastcall RaUnitSurpriseRemovalIrp(__int64 a1, _IRP *a2)
   char v11; // dl
   __int64 v12; // rcx
   __int64 v13; // [rsp+80h] [rbp+17h] BYREF
-  __int128 v14; // [rsp+88h] [rbp+1Fh] BYREF
+  __int128 v14; // [rsp+88h] [rbp+1Fh]
 
   v2 = *(_DWORD *)(a1 + 48);
   v3 = (__int64 *)(a1 + 24);
@@ -61,7 +61,7 @@ __int64 __fastcall RaUnitSurpriseRemovalIrp(__int64 a1, _IRP *a2)
     WORD4(v14) = *(_WORD *)(a1 + 96);
     BYTE10(v14) = *(_BYTE *)(a1 + 98);
     DWORD1(v14) = 4;
-    RaCallMiniportUnitControl(v12 + 336, 10LL, (__int64)&v14);
+    RaCallMiniportUnitControl(v12 + 336);
   }
   if ( (byte_1C0093A05 & 0x10) != 0 )
   {

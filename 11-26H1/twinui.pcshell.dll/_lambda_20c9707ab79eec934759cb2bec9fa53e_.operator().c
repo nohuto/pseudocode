@@ -19,7 +19,7 @@ __int64 __fastcall lambda_20c9707ab79eec934759cb2bec9fa53e_::operator()(UwpWindo
   HWND *v4; // rax
   DWORD WindowThreadProcessId; // eax
   __int64 *v6; // rbx
-  _DWORD *v7; // rax
+  int *v7; // rax
   UwpWindowWrapperBase *v8; // rax
   __int16 v9; // cx
   int v10; // eax
@@ -51,9 +51,7 @@ __int64 __fastcall lambda_20c9707ab79eec934759cb2bec9fa53e_::operator()(UwpWindo
       }
       v16 = WindowThreadProcessId;
       v6 = (__int64 *)a1[1];
-      v7 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, char *))(*((_QWORD *)*a1 + 2) + 288LL))(
-                       (__int64)*a1 + 16,
-                       &v17);
+      v7 = (int *)(*(__int64 (__fastcall **)(__int64, char *))(*((_QWORD *)*a1 + 2) + 288LL))((__int64)*a1 + 16, &v17);
       ViewManagerInteropTraceLogging::FrameWindowChanged<unsigned int,HWND__ * &,unsigned long const &,unsigned long &>(
         v7,
         v6,

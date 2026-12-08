@@ -29,7 +29,7 @@ __int64 __fastcall HalpMcaReadErrorUncorrectedAMD(unsigned __int64 *a1, _BYTE *a
     }
     else
     {
-      return HalpWheaWriteMsrStatus(a1[2], *((unsigned int *)a1 + 3));
+      return HalpWheaWriteMsrStatus();
     }
   }
   return result;

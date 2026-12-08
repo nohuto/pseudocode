@@ -110,10 +110,7 @@ PSLIST_ENTRY MiCreateDecayPfn()
         ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140C68240);
         if ( v11 != -1LL )
         {
-          v15 = MiSwizzleInvalidPte(
-                  ((v11 & 0xFFFFFFFFFFLL) << 12) | 0x880,
-                  v11 & 0xFFFFFFFFFFLL,
-                  48 * v11 - 0x220000000000LL);
+          v15 = MiSwizzleInvalidPte(((v11 & 0xFFFFFFFFFFLL) << 12) | 0x880);
           *(_QWORD *)(v16 + 16) = v15;
           *(_QWORD *)(v16 + 40) = v17 | *(_QWORD *)(v16 + 40) & 0xFFFFFF0000000000uLL;
           MiUnlinkPageFromListEx(v16, 0);

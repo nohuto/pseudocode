@@ -761,5 +761,5 @@
 
 void KeLeaveCriticalRegion(void)
 {
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
 }

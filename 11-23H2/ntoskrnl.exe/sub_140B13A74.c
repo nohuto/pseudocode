@@ -8,15 +8,15 @@
  *     KiAccessPage
  */
 
-int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
+int __fastcall sub_140B13A74(__int64 a1, const char *a2, unsigned int a3)
 {
   unsigned int v4; // r15d
-  __int64 *v5; // r14
+  unsigned __int8 *v5; // r14
   const char *v6; // rax
   unsigned __int64 v7; // rcx
   int v8; // r8d
   unsigned __int64 v9; // rbx
-  __int64 (*v10)(void); // rdi
+  char *v10; // rdi
   char v11; // al
   unsigned __int8 CurrentIrql; // r12
   volatile signed __int32 *v13; // rbp
@@ -39,7 +39,7 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
   unsigned __int64 v30; // rcx
   bool v31; // zf
   unsigned int v32; // r15d
-  __int64 (*v33)(void); // rdi
+  char *v33; // rdi
   unsigned __int64 v34; // r13
   char v35; // al
   unsigned __int8 v36; // r12
@@ -73,9 +73,9 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
   v60 = (__int64)a2;
   v4 = a3;
   *(_DWORD *)(a1 + 2088) += a3;
-  v5 = a2;
-  v6 = (const char *)a2;
-  v7 = (unsigned __int64)a2 + a3;
+  v5 = (unsigned __int8 *)a2;
+  v6 = a2;
+  v7 = (unsigned __int64)&a2[a3];
   if ( (unsigned __int64)a2 < v7 )
   {
     do
@@ -92,19 +92,14 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
   v57 = v4 >> 7;
   if ( v4 >> 7 )
   {
-    v10 = (__int64 (*)(void))((char *)a2 - 6);
+    v10 = (char *)(a2 - 6);
     do
     {
       v62 = 128;
       do
       {
-        v11 = *((_BYTE *)v10 + 5);
-        if ( *(_BYTE *)v10 == 76
-          && *((_BYTE *)v10 + 1) == 0x87
-          && !*((_BYTE *)v10 + 2)
-          && *((_BYTE *)v10 + 3) == 0x98
-          && *((_BYTE *)v10 + 4) == 0xC3
-          && (v11 == -112 || v11 == -15) )
+        v11 = v10[5];
+        if ( *v10 == 76 && v10[1] == -121 && !v10[2] && v10[3] == -104 && v10[4] == -61 && (v11 == -112 || v11 == -15) )
         {
           CurrentIrql = -1;
           v13 = 0LL;
@@ -128,7 +123,7 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
               __writecr8(CurrentIrql);
             }
           }
-          v19 = KiAccessPage(v10, (__int64)v5, *v5);
+          v19 = KiAccessPage((__int64 (*)(void))v10, (__int64)v5);
           if ( v13 )
           {
             _InterlockedAnd(v13, ~(1 << ((*(_DWORD *)(a1 + 2448) >> 10) & 0x1F)));
@@ -140,14 +135,9 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
         {
           v19 = 0LL;
         }
-        v20 = *((_BYTE *)v10 + 5);
+        v20 = v10[5];
         v21 = __ROL8__(v9 ^ v19, v8);
-        if ( *(_BYTE *)v10 == 76
-          && *((_BYTE *)v10 + 1) == 0x87
-          && !*((_BYTE *)v10 + 2)
-          && *((_BYTE *)v10 + 3) == 0x98
-          && *((_BYTE *)v10 + 4) == 0xC3
-          && (v20 == -112 || v20 == -15) )
+        if ( *v10 == 76 && v10[1] == -121 && !v10[2] && v10[3] == -104 && v10[4] == -61 && (v20 == -112 || v20 == -15) )
         {
           v22 = -1;
           v23 = 0LL;
@@ -171,7 +161,7 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
               __writecr8(v22);
             }
           }
-          v29 = KiAccessPage(v10, (__int64)(v5 + 1), v5[1]);
+          v29 = KiAccessPage((__int64 (*)(void))v10, (__int64)(v5 + 8));
           if ( v23 )
           {
             _InterlockedAnd(v23, ~(1 << ((*(_DWORD *)(a1 + 2448) >> 10) & 0x1F)));
@@ -184,11 +174,11 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
           v29 = 0LL;
         }
         v9 = __ROL8__(v21 ^ v29, v8);
-        v5 += 2;
+        v5 += 16;
         v62 -= 16;
       }
       while ( v62 >= 8 );
-      v30 = __ROL8__(v58 ^ ((unsigned __int64)v5 - v60), 17) ^ v58 ^ ((unsigned __int64)v5 - v60);
+      v30 = __ROL8__(v58 ^ (unsigned __int64)&v5[-v60], 17) ^ v58 ^ (unsigned __int64)&v5[-v60];
       v8 = ((unsigned __int8)(((v30 * (unsigned __int128)0x7010008004002001uLL) >> 64) ^ v30) ^ (unsigned __int8)v8) & 0x3F;
       if ( !v8 )
       {
@@ -199,22 +189,17 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
     }
     while ( !v31 );
     LOBYTE(v4) = v61;
-    a2 = (__int64 *)v60;
+    a2 = (const char *)v60;
   }
   v32 = v4 & 0x7F;
   if ( v32 >= 8 )
   {
-    v33 = (__int64 (*)(void))((char *)a2 - 6);
+    v33 = (char *)(a2 - 6);
     v34 = (unsigned __int64)v32 >> 3;
     do
     {
-      v35 = *((_BYTE *)v33 + 5);
-      if ( *(_BYTE *)v33 == 76
-        && *((_BYTE *)v33 + 1) == 0x87
-        && !*((_BYTE *)v33 + 2)
-        && *((_BYTE *)v33 + 3) == 0x98
-        && *((_BYTE *)v33 + 4) == 0xC3
-        && (v35 == -112 || v35 == -15) )
+      v35 = v33[5];
+      if ( *v33 == 76 && v33[1] == -121 && !v33[2] && v33[3] == -104 && v33[4] == -61 && (v35 == -112 || v35 == -15) )
       {
         v36 = -1;
         v37 = 0LL;
@@ -238,7 +223,7 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
             __writecr8(v36);
           }
         }
-        v43 = KiAccessPage(v33, (__int64)v5, *v5);
+        v43 = KiAccessPage((__int64 (*)(void))v33, (__int64)v5);
         if ( v37 )
         {
           _InterlockedAnd(v37, ~(1 << ((*(_DWORD *)(a1 + 2448) >> 10) & 0x1F)));
@@ -250,7 +235,7 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
         v43 = 0LL;
       }
       v9 = __ROL8__(v43 ^ v9, v59);
-      ++v5;
+      v5 += 8;
       v32 -= 8;
       --v34;
     }
@@ -297,7 +282,7 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
           __writecr8(v50);
         }
       }
-      v53 = KiAccessPage((__int64 (*)(void))(v44 - 6), (__int64)v5, *v5);
+      v53 = KiAccessPage((__int64 (*)(void))(v44 - 6), (__int64)v5);
       if ( v46 )
       {
         _InterlockedAnd(v46, ~(1 << ((*(_DWORD *)(a1 + 2448) >> 10) & 0x1F)));
@@ -309,12 +294,11 @@ int __fastcall sub_140B13A74(__int64 a1, __int64 *a2, unsigned int a3)
       v53 = 0LL;
     }
     v60 = v53;
-    v5 = &v60;
+    v5 = (unsigned __int8 *)&v60;
   }
   for ( ; v32; --v32 )
   {
-    v54 = *(unsigned __int8 *)v5;
-    v5 = (__int64 *)((char *)v5 + 1);
+    v54 = *v5++;
     v9 = __ROL8__(v54 ^ v9, v59);
   }
   for ( i = v9; ; i ^= v9 )

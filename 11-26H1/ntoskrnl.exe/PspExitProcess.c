@@ -18,8 +18,6 @@ void __fastcall PspExitProcess(char a1, __int64 a2)
 {
   struct _KTHREAD *CurrentThread; // rsi
   void *v5; // rcx
-  __int64 v6; // rdx
-  __int64 v7; // r8
 
   _InterlockedOr((volatile signed __int32 *)(a2 + 500), 4u);
   CurrentThread = KeGetCurrentThread();
@@ -55,7 +53,7 @@ LABEL_3:
       ExCleanTimerResolutionRequest();
     }
     DbgkFlushErrorPort(a2);
-    PfProcessExitNotification(a2, v6, v7);
+    PfProcessExitNotification(a2);
     PspProcessUnbindVirtualizedTimers(a2);
   }
 }

@@ -10,6 +10,6 @@
 
 _BOOL8 PnpWaitForDevicesToStart()
 {
-  IopInvalidateBusRelationsWorker(0LL);
+  IopInvalidateBusRelationsWorker();
   return PnpWaitForEmptyDeviceActionQueue() >= 0;
 }

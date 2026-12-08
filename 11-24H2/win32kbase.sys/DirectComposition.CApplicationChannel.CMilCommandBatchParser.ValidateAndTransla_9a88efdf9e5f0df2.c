@@ -21,37 +21,33 @@ __int64 __fastcall DirectComposition::CApplicationChannel::CMilCommandBatchParse
   unsigned int v10; // eax
   int v11; // edx
   struct DirectComposition::CResourceMarshaler *v12; // rax
-  char IsDerivedResourceType; // al
-  __int64 v14; // r8
+  int v13; // edx
+  unsigned int v14; // eax
   unsigned int v15; // eax
-  unsigned int v16; // eax
-  int v17; // edx
-  struct DirectComposition::CResourceMarshaler *v18; // rax
-  __int64 v19; // r8
-  int v20; // edx
-  struct DirectComposition::CResourceMarshaler *v21; // rax
-  char v22; // al
-  __int64 v23; // r8
-  int v24; // edx
-  struct DirectComposition::CResourceMarshaler *v25; // rax
+  int v16; // edx
+  struct DirectComposition::CResourceMarshaler *v17; // rax
+  __int64 v18; // r8
+  int v19; // edx
+  struct DirectComposition::CResourceMarshaler *v20; // rax
+  int v21; // edx
+  __int64 v22; // r8
+  int v23; // edx
+  __int64 v24; // r8
+  bool v26; // zf
   bool v27; // zf
-  bool v28; // zf
-  int v29; // edx
-  struct DirectComposition::CResourceMarshaler *v30; // rax
-  unsigned int v31; // eax
-  unsigned int v32; // eax
-  int v33; // edx
-  struct DirectComposition::CResourceMarshaler *v34; // rax
-  __int64 v35; // r8
-  int v36; // edx
-  struct DirectComposition::CResourceMarshaler *v37; // rax
-  int v38; // edx
-  struct DirectComposition::CResourceMarshaler *v39; // rax
-  unsigned int v40; // [rsp+48h] [rbp+10h] BYREF
+  int v28; // edx
+  unsigned int v29; // eax
+  unsigned int v30; // eax
+  int v31; // edx
+  struct DirectComposition::CResourceMarshaler *v32; // rax
+  __int64 v33; // r8
+  int v34; // edx
+  int v35; // edx
+  unsigned int v36; // [rsp+48h] [rbp+10h] BYREF
 
   v3 = *a2;
   v4 = 0;
-  v40 = 0;
+  v36 = 0;
   if ( v3 <= 0x1B7 )
   {
     if ( v3 == 439 )
@@ -60,66 +56,63 @@ __int64 __fastcall DirectComposition::CApplicationChannel::CMilCommandBatchParse
       {
         return (unsigned int)-1073741811;
       }
-      v24 = a2[1];
-      if ( v24 )
+      v23 = a2[1];
+      if ( v23 )
       {
-        v25 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v24);
-        if ( !v25 )
+        v12 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v23);
+        if ( !v12 )
         {
           return (unsigned int)-1073741811;
         }
-        IsDerivedResourceType = DirectComposition::CResourceMarshaler::IsDerivedResourceType(
-                                  *((_DWORD *)v25 + 9),
-                                  93,
-                                  v25);
+        v13 = 93;
         goto LABEL_28;
       }
       return v4;
     }
-    v15 = v3 - 434;
-    if ( v15 )
+    v14 = v3 - 434;
+    if ( v14 )
     {
-      v16 = v15 - 1;
-      if ( !v16 )
+      v15 = v14 - 1;
+      if ( !v15 )
       {
         if ( a3 != 16 )
         {
           return (unsigned int)-1073741811;
         }
-        v17 = a2[1];
-        if ( v17 )
+        v16 = a2[1];
+        if ( v16 )
         {
-          v18 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v17);
-          if ( v18 && DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v18 + 9), 93, v18) )
+          v17 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v16);
+          if ( v17 && DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v17 + 9), 93) )
           {
-            a2[1] = *(_DWORD *)(v19 + 32);
+            a2[1] = *(_DWORD *)(v18 + 32);
           }
           else
           {
             v4 = -1073741811;
           }
         }
-        v20 = a2[2];
-        if ( !v20 )
+        v19 = a2[2];
+        if ( !v19 )
         {
           return v4;
         }
-        v21 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v20);
-        if ( !v21 )
+        v20 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v19);
+        if ( !v20 )
         {
           return (unsigned int)-1073741811;
         }
-        v22 = DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v21 + 9), 65, v21);
+        v21 = 65;
 LABEL_22:
-        if ( !v22 )
+        if ( !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v20 + 9), v21) )
         {
           return (unsigned int)-1073741811;
         }
-        a2[2] = *(_DWORD *)(v23 + 32);
+        a2[2] = *(_DWORD *)(v22 + 32);
         return v4;
       }
-      v31 = v16 - 1;
-      if ( !v31 )
+      v29 = v15 - 1;
+      if ( !v29 )
       {
         if ( a3 == 32 )
         {
@@ -128,104 +121,104 @@ LABEL_22:
             a2 + 1,
             65,
             1,
-            &v40);
+            &v36);
           DirectComposition::CApplicationChannel::CMilCommandBatchParser::TranslateMilCommandBatchHandle(
             this,
             a2 + 2,
             25,
             1,
-            &v40);
+            &v36);
           DirectComposition::CApplicationChannel::CMilCommandBatchParser::TranslateMilCommandBatchHandle(
             this,
             a2 + 3,
             25,
             1,
-            &v40);
+            &v36);
           DirectComposition::CApplicationChannel::CMilCommandBatchParser::TranslateMilCommandBatchHandle(
             this,
             a2 + 4,
             60,
             1,
-            &v40);
+            &v36);
           DirectComposition::CApplicationChannel::CMilCommandBatchParser::TranslateMilCommandBatchHandle(
             this,
             a2 + 5,
             60,
             1,
-            &v40);
+            &v36);
           DirectComposition::CApplicationChannel::CMilCommandBatchParser::TranslateMilCommandBatchHandle(
             this,
             a2 + 6,
             60,
             1,
-            &v40);
-          return v40;
+            &v36);
+          return v36;
         }
         return (unsigned int)-1073741811;
       }
-      v32 = v31 - 1;
-      if ( v32 )
+      v30 = v29 - 1;
+      if ( v30 )
       {
-        if ( a3 != 16 || v32 != 1 )
+        if ( a3 != 16 || v30 != 1 )
         {
           return (unsigned int)-1073741811;
         }
-        v33 = a2[1];
-        if ( v33 )
+        v31 = a2[1];
+        if ( v31 )
         {
-          v34 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v33);
-          if ( v34 && DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v34 + 9), 66, v34) )
+          v32 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v31);
+          if ( v32 && DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v32 + 9), 66) )
           {
-            a2[1] = *(_DWORD *)(v35 + 32);
+            a2[1] = *(_DWORD *)(v33 + 32);
           }
           else
           {
             v4 = -1073741811;
           }
         }
-        v36 = a2[2];
-        if ( !v36 )
+        v34 = a2[2];
+        if ( !v34 )
         {
           return v4;
         }
-        v37 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v36);
-        if ( !v37 )
+        v20 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v34);
+        if ( !v20 )
         {
           return (unsigned int)-1073741811;
         }
-        v22 = DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v37 + 9), 83, v37);
+        v21 = 83;
         goto LABEL_22;
       }
-      v27 = a3 == 28;
+      v26 = a3 == 28;
     }
     else
     {
-      v27 = a3 == 16;
+      v26 = a3 == 16;
     }
 LABEL_32:
-    if ( !v27 )
+    if ( !v26 )
     {
       return (unsigned int)-1073741811;
     }
-    v29 = a2[1];
-    if ( !v29 )
+    v28 = a2[1];
+    if ( !v28 )
     {
       return v4;
     }
-    v30 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v29);
-    if ( !v30 )
+    v12 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v28);
+    if ( !v12 )
     {
       return (unsigned int)-1073741811;
     }
-    IsDerivedResourceType = DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v30 + 9), 83, v30);
+    v13 = 83;
     goto LABEL_28;
   }
   v7 = v3 - 440;
   if ( !v7 )
   {
-    v28 = a3 == 40;
+    v27 = a3 == 40;
 LABEL_35:
-    if ( v28 )
+    if ( v27 )
     {
       return v4;
     }
@@ -234,7 +227,7 @@ LABEL_35:
   v8 = v7 - 1;
   if ( !v8 )
   {
-    v27 = a3 == 40;
+    v26 = a3 == 40;
     goto LABEL_32;
   }
   v9 = v8 - 1;
@@ -244,23 +237,23 @@ LABEL_35:
     {
       return (unsigned int)-1073741811;
     }
-    v38 = a2[1];
-    if ( !v38 )
+    v35 = a2[1];
+    if ( !v35 )
     {
       return v4;
     }
-    v39 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v38);
-    if ( !v39 )
+    v12 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(*this, v35);
+    if ( !v12 )
     {
       return (unsigned int)-1073741811;
     }
-    IsDerivedResourceType = DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v39 + 9), 180, v39);
+    v13 = 180;
     goto LABEL_28;
   }
   v10 = v9 - 1;
   if ( !v10 )
   {
-    v28 = a3 == 8;
+    v27 = a3 == 8;
     goto LABEL_35;
   }
   if ( a3 != 12 || v10 != 1 )
@@ -275,11 +268,11 @@ LABEL_35:
     {
       return (unsigned int)-1073741811;
     }
-    IsDerivedResourceType = DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v12 + 9), 170, v12);
+    v13 = 170;
 LABEL_28:
-    if ( IsDerivedResourceType )
+    if ( DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v12 + 9), v13) )
     {
-      a2[1] = *(_DWORD *)(v14 + 32);
+      a2[1] = *(_DWORD *)(v24 + 32);
       return v4;
     }
     return (unsigned int)-1073741811;

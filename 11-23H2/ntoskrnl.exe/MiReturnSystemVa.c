@@ -28,14 +28,14 @@ unsigned __int64 __fastcall MiReturnSystemVa(unsigned __int64 a1, unsigned __int
   unsigned __int64 v10; // rdi
   __int64 v11; // rdi
   __int64 v12; // rbx
-  __int64 v13; // r8
   char *AnyMultiplexedVm; // rax
-  int v15; // r8d
-  int v16; // r9d
-  char v17; // r10
+  int v14; // r8d
+  int v15; // r9d
+  char v16; // r10
+  int v17; // edx
   int v18; // edx
   int v19; // edx
-  int v20; // edx
+  int v20; // ecx
   _QWORD v21[24]; // [rsp+40h] [rbp-F8h] BYREF
 
   memset(v21, 0, 0xB8uLL);
@@ -46,57 +46,56 @@ unsigned __int64 __fastcall MiReturnSystemVa(unsigned __int64 a1, unsigned __int
   {
     v11 = (__int64)(v10 << 25) >> 16;
     v12 = (__int64)(v8 << 25) >> 16;
-    if ( (unsigned __int64)a4 > 2 )
-    {
-      v13 = 3LL;
-    }
-    else
+    if ( (unsigned __int64)a4 <= 2 )
     {
       v21[3] = 0LL;
-      v13 = (unsigned int)a4;
       a4 = v21;
       LODWORD(v21[1]) = 20;
     }
-    AnyMultiplexedVm = MiGetAnyMultiplexedVm(5, 0xFFFFF68000000000uLL, v13, 3LL);
+    AnyMultiplexedVm = MiGetAnyMultiplexedVm(5);
     if ( a3 == 1 )
     {
       return MiMakeSystemRangeAvailable(v12, v11 - v12, a3);
     }
-    v17 = 1;
+    v16 = 1;
     switch ( a3 )
     {
       case 6:
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(2);
-        break;
+        v20 = 2;
+        goto LABEL_14;
       case 8:
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(0);
-        break;
+        v20 = 0;
+        goto LABEL_14;
       case 9:
-LABEL_13:
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(v16);
-        break;
-      default:
-        v18 = a3 - 9 - v16;
-        if ( v18 )
-        {
-          v19 = v18 - 1;
-          if ( v19 )
-          {
-            v20 = v19 - 1;
-            if ( !v20 || v20 == 2 )
-            {
-              AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
-            }
-            break;
-          }
-          goto LABEL_13;
-        }
-        AnyMultiplexedVm = MiGetAnyMultiplexedVm(1);
-        break;
+        goto LABEL_13;
     }
+    v17 = a3 - 9 - v15;
+    if ( !v17 )
+    {
+      v20 = 1;
+      goto LABEL_14;
+    }
+    v18 = v17 - 1;
+    if ( !v18 )
+    {
+LABEL_13:
+      v20 = v15;
+    }
+    else
+    {
+      v19 = v18 - 1;
+      if ( v19 && v19 != 2 )
+      {
+        goto LABEL_15;
+      }
+      v20 = 4;
+    }
+LABEL_14:
+    AnyMultiplexedVm = MiGetAnyMultiplexedVm(v20);
+LABEL_15:
     if ( AnyMultiplexedVm )
     {
-      MiDeleteSystemPageTables((__int64)AnyMultiplexedVm, a3, v12, v11 - 1, v17, (__int64)a4, v15);
+      MiDeleteSystemPageTables((__int64)AnyMultiplexedVm, a3, v12, v11 - 1, v16, (__int64)a4, v14);
     }
     return MiMakeSystemRangeAvailable(v12, v11 - v12, a3);
   }

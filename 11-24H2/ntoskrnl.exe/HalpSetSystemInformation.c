@@ -23,7 +23,7 @@ __int64 __fastcall HalpSetSystemInformation(int a1, unsigned int a2, __int64 *a3
   {
     if ( a2 == 8 )
     {
-      return HalpSetProfileSourceInterval(*(unsigned int *)a3, (__int64)a3 + 4);
+      return HalpSetProfileSourceInterval(*(unsigned int *)a3);
     }
     return 3221225476LL;
   }

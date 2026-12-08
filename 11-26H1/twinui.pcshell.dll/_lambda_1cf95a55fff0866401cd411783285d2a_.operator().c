@@ -34,129 +34,125 @@ void __fastcall lambda_1cf95a55fff0866401cd411783285d2a_::operator()(
         volatile signed __int32 *a2,
         __int64 **a3)
 {
-  volatile signed __int32 *v4; // rdx
-  __int64 v5; // r8
   IUnknownVtbl *lpVtbl; // rbx
-  __int64 *v7; // rax
-  ULONG (__cdecl *v8)(IUnknown *); // rdi
-  volatile signed __int32 **v9; // rsi
-  __int64 v10; // rax
-  RTL_SRWLOCK *v11; // rsi
-  __int64 *v12; // rdi
-  unsigned int *v13; // rax
+  __int64 *v5; // rax
+  volatile signed __int32 *v6; // rdx
+  ULONG (__cdecl *v7)(IUnknown *); // rdi
+  volatile signed __int32 **v8; // rsi
+  __int64 v9; // rax
+  RTL_SRWLOCK *v10; // rsi
+  __int64 *v11; // rdi
+  unsigned int *v12; // rax
+  int v13; // edi
   int v14; // edi
-  int v15; // edi
   bool IsTransitionScreenShown; // di
-  struct IUnknown v17; // [rsp+20h] [rbp-60h] BYREF
-  __int64 v18; // [rsp+28h] [rbp-58h] BYREF
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v19; // [rsp+30h] [rbp-50h] BYREF
-  std::_Ref_count_base *v20; // [rsp+38h] [rbp-48h]
-  void **v21; // [rsp+40h] [rbp-40h] BYREF
-  char v22[48]; // [rsp+48h] [rbp-38h] BYREF
-  __int64 v23; // [rsp+78h] [rbp-8h] BYREF
-  ULONG (__cdecl *v24)(IUnknown *); // [rsp+B0h] [rbp+30h] BYREF
-  volatile signed __int32 *v25; // [rsp+B8h] [rbp+38h] BYREF
-  __int64 *v26; // [rsp+C8h] [rbp+48h] BYREF
+  struct IUnknown v16; // [rsp+20h] [rbp-60h] BYREF
+  __int64 v17; // [rsp+28h] [rbp-58h] BYREF
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v18; // [rsp+30h] [rbp-50h] BYREF
+  std::_Ref_count_base *v19; // [rsp+38h] [rbp-48h]
+  void **v20; // [rsp+40h] [rbp-40h] BYREF
+  char v21[48]; // [rsp+48h] [rbp-38h] BYREF
+  __int64 v22; // [rsp+78h] [rbp-8h] BYREF
+  ULONG (__cdecl *v23)(IUnknown *); // [rsp+B0h] [rbp+30h] BYREF
+  volatile signed __int32 *v24; // [rsp+B8h] [rbp+38h] BYREF
+  __int64 *v25; // [rsp+C8h] [rbp+48h] BYREF
 
-  v25 = a2;
-  winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(a1, &v17);
-  lpVtbl = v17.lpVtbl;
-  if ( v17.lpVtbl )
+  v24 = a2;
+  winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(a1, &v16);
+  lpVtbl = v16.lpVtbl;
+  if ( v16.lpVtbl )
   {
-    v7 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+    v5 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
            a3,
-           &v25);
+           &v24);
     std::_Hash<std::_Umap_traits<winrt::hstring,winrt::com_ptr<IVirtualDesktop>,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,winrt::com_ptr<IVirtualDesktop>>>,0>>::find(
       &lpVtbl[3].QueryInterface,
-      &v24,
-      v7);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v25);
-    v8 = v24;
-    if ( v24 != lpVtbl[3].AddRef )
+      &v23,
+      v5);
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v24);
+    v7 = v23;
+    if ( v23 != lpVtbl[3].AddRef )
     {
-      v25 = 0LL;
+      v24 = 0LL;
       tip2::tip_test<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::open_helper(
-        &v25,
-        v4);
-      v9 = tip2::tip_test<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::ensure_data(&v25);
-      v21 = &tip2::test_watcher<tip2::details::merged_data<_tip_SetPhysicalDeviceAccessRegKeyTipTest,_tip_SetPhysicalDeviceAccessRegKeyTipTest>>::`vftable';
+        &v24,
+        v6);
+      v8 = tip2::tip_test<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::ensure_data(&v24);
+      v20 = &tip2::test_watcher<tip2::details::merged_data<_tip_SetPhysicalDeviceAccessRegKeyTipTest,_tip_SetPhysicalDeviceAccessRegKeyTipTest>>::`vftable';
       wil::details::ThreadFailureCallbackHolder::ThreadFailureCallbackHolder(
-        (wil::details::ThreadFailureCallbackHolder *)v22,
-        (struct wil::details::IFailureCallback *)&v21,
+        (wil::details::ThreadFailureCallbackHolder *)v21,
+        (struct wil::details::IFailureCallback *)&v20,
         0LL,
         1);
-      v10 = (__int64)*v9;
-      v23 = v10;
-      if ( v10 )
+      v9 = (__int64)*v8;
+      v22 = v9;
+      if ( v9 )
       {
-        _InterlockedIncrement((volatile signed __int32 *)(v10 + 280));
+        _InterlockedIncrement((volatile signed __int32 *)(v9 + 280));
       }
-      wil::com_ptr_t<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>,wil::err_returncode_policy>(&v25);
+      wil::com_ptr_t<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>,wil::err_returncode_policy>(&v24);
       std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
-        &v19,
-        (_QWORD *)v8 + 3);
-      v11 = (RTL_SRWLOCK *)v19;
-      if ( !winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::IsTransitionScreenShown((RTL_SRWLOCK *)v19)
-        || (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::State(v11) )
+        &v18,
+        (_QWORD *)v7 + 3);
+      v10 = (RTL_SRWLOCK *)v18;
+      if ( !winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::IsTransitionScreenShown((RTL_SRWLOCK *)v18)
+        || (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::State(v10) )
       {
-        v15 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::State(v11);
+        v14 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::State(v10);
         tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(
-          (__int64 *)&v25,
-          &v23);
-        *((_DWORD *)v25 + 69) = v15;
+          (__int64 *)&v24,
+          &v22);
+        *((_DWORD *)v24 + 69) = v14;
       }
       else
       {
         winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreen(
-          (__int64)v11,
-          (__int64 *)&v26);
-        if ( v26 )
+          (__int64)v10,
+          (__int64 *)&v25);
+        if ( v25 )
         {
-          v12 = winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(
+          v11 = winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(
                   (__int64 *)a3,
-                  &v18);
-          LODWORD(v25) = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenType(v11);
-          v13 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenId(
-                  (__int64)v11,
-                  &v24);
+                  &v17);
+          LODWORD(v24) = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenType(v10);
+          v12 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenId(
+                  (__int64)v10,
+                  &v23);
           winrt::impl::consume_Windows_Internal_Shell_CloudDesktop_TransitionScreen_ITransitionScreen<winrt::Windows::Internal::Shell::CloudDesktop::TransitionScreen::ITransitionScreen>::Update(
-            &v26,
-            v13,
-            (unsigned int *)&v25,
-            v12);
+            &v25,
+            v12,
+            (unsigned int *)&v24,
+            v11);
           tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(
-            (__int64 *)&v25,
-            &v23);
-          *((_BYTE *)v25 + 275) = 1;
-          tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(&v25);
+            (__int64 *)&v24,
+            &v22);
+          *((_BYTE *)v24 + 275) = 1;
+          tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(&v24);
         }
-        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v26);
-        v14 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::State(v11);
+        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v25);
+        v13 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::State(v10);
         tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(
-          (__int64 *)&v25,
-          &v23);
-        *((_DWORD *)v25 + 69) = v14;
+          (__int64 *)&v24,
+          &v22);
+        *((_DWORD *)v24 + 69) = v13;
       }
-      tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(&v25);
-      IsTransitionScreenShown = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::IsTransitionScreenShown(v11);
+      tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(&v24);
+      IsTransitionScreenShown = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::IsTransitionScreenShown(v10);
       tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(
-        (__int64 *)&v25,
-        &v23);
-      *((_BYTE *)v25 + 274) = IsTransitionScreenShown;
-      tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(&v25);
-      if ( v20 )
+        (__int64 *)&v24,
+        &v22);
+      *((_BYTE *)v24 + 274) = IsTransitionScreenShown;
+      tip2::test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_data_control<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>(&v24);
+      if ( v19 )
       {
-        std::_Ref_count_base::_Decref(v20);
+        std::_Ref_count_base::_Decref(v19);
       }
-      tip2::details::shared_data<1,0,0>::complete_without_lock(v23 + 8);
-      tip2::test_watcher<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_watcher<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>((__int64)&v21);
+      tip2::details::shared_data<1,0,0>::complete_without_lock(v22 + 8);
+      tip2::test_watcher<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>::~test_watcher<tip2::details::merged_data<_tip_UpdateTransitionScreenTimeOutInfoTipTest,_tip_UpdateTransitionScreenTimeOutInfoTipTest>>((__int64)&v20);
     }
   }
   if ( lpVtbl )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v17,
-      (__int64)v4,
-      v5);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v16);
   }
 }

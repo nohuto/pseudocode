@@ -35,7 +35,7 @@ __int64 __fastcall MiInitializeSystemImageRegion(__int64 a1)
 
   v1 = qword_140E38D40;
   v3 = qword_140E38D38;
-  if ( !(unsigned int)MiInitializeDynamicRegion(11, qword_140E38D38, qword_140E38D40) )
+  if ( !(unsigned int)MiInitializeDynamicRegion(11) )
   {
     return 0LL;
   }
@@ -59,7 +59,7 @@ __int64 __fastcall MiInitializeSystemImageRegion(__int64 a1)
   {
     if ( (*v8 & 0x800LL) == 0 )
     {
-      if ( !(unsigned int)MiSplitBitmapPages(4u, v7, 8LL, 0LL) )
+      if ( !(unsigned int)MiSplitBitmapPages(4u, v7, 8LL) )
       {
         return 0LL;
       }

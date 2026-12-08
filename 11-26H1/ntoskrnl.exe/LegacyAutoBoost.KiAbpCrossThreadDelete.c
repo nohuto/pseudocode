@@ -223,12 +223,12 @@ LABEL_37:
         v28 = (unsigned __int8)v33;
         if ( ((v28 ^ (unsigned __int8)_InterlockedExchange64(v27, (__int64)v33)) & 4) != 0 )
         {
-          KeWakeAddressAll((unsigned __int64)v27, KiProcessorBlock);
+          KeWakeAddressAll((unsigned __int64)v27);
         }
       }
       else if ( (__int128 *)_InterlockedCompareExchange64(v33, 0LL, (signed __int64)&v32 + 8) != (__int128 *)((char *)&v32 + 8) )
       {
-        v26 = KxWaitForLockChainValid((__int64 *)&v32 + 1, KiProcessorBlock);
+        v26 = KxWaitForLockChainValid((__int64 *)&v32 + 1);
         goto LABEL_37;
       }
     }

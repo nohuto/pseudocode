@@ -10,48 +10,47 @@
 
 BOOLEAN __fastcall FsLibRangeTrackAddEntry(__int64 a1, __int64 a2, __int64 a3)
 {
-  __int64 v3; // r14
-  __int64 v6; // rsi
-  unsigned __int64 v7; // rdi
-  unsigned int v8; // r15d
-  __int64 v9; // rbp
-  __int64 v10; // rdx
-  ULONG v12; // [rsp+50h] [rbp+8h] BYREF
+  char v5; // dl
+  __int64 v7; // rsi
+  unsigned __int64 v8; // rdi
+  unsigned int v9; // r15d
+  __int64 v10; // rbp
+  __int64 v11; // rdx
+  ULONG v13; // [rsp+50h] [rbp+8h] BYREF
 
-  v3 = a2;
-  LOBYTE(a2) = 0;
-  if ( v3 + a3 > *(_QWORD *)(a1 + 40) )
+  v5 = 0;
+  if ( a2 + a3 > *(_QWORD *)(a1 + 40) )
   {
-    FsLibRangeTrackPromoteChunkSize(a1, a2);
-    LOBYTE(a2) = 1;
+    FsLibRangeTrackPromoteChunkSize(a1);
+    v5 = 1;
   }
-  v6 = v3 >> *(_BYTE *)(a1 + 16);
-  v7 = ((a3 + v3 + *(_QWORD *)(a1 + 24)) >> *(_BYTE *)(a1 + 16)) - v6;
-  if ( !(_BYTE)a2 )
+  v7 = a2 >> *(_BYTE *)(a1 + 16);
+  v8 = ((a3 + a2 + *(_QWORD *)(a1 + 24)) >> *(_BYTE *)(a1 + 16)) - v7;
+  if ( !v5 )
   {
-    v8 = 0;
-    v9 = 0LL;
-    v12 = 0;
+    v9 = 0;
+    v10 = 0LL;
+    v13 = 0;
     if ( *(_DWORD *)a1 )
     {
       do
       {
-        v10 = *(_QWORD *)(*(_QWORD *)(a1 + 48) + 24 * v9 + 16);
-        if ( v10 )
+        v11 = *(_QWORD *)(*(_QWORD *)(a1 + 48) + 24 * v10 + 16);
+        if ( v11 )
         {
-          FsLibRangeTrackNumberOfRunsInRange(a1, v10, &v12);
-          v8 += v12;
+          FsLibRangeTrackNumberOfRunsInRange(a1, v11, &v13);
+          v9 += v13;
         }
-        v9 = (unsigned int)(v9 + 1);
+        v10 = (unsigned int)(v10 + 1);
       }
-      while ( (unsigned int)v9 < *(_DWORD *)a1 );
-      if ( v8 > 0x4000 )
+      while ( (unsigned int)v10 < *(_DWORD *)a1 );
+      if ( v9 > 0x4000 )
       {
-        FsLibRangeTrackPromoteChunkSize(a1, v10);
-        v6 = v3 >> *(_BYTE *)(a1 + 16);
-        v7 = ((a3 + v3 + *(_QWORD *)(a1 + 24)) >> *(_BYTE *)(a1 + 16)) - v6;
+        FsLibRangeTrackPromoteChunkSize(a1);
+        v7 = a2 >> *(_BYTE *)(a1 + 16);
+        v8 = ((a3 + a2 + *(_QWORD *)(a1 + 24)) >> *(_BYTE *)(a1 + 16)) - v7;
       }
     }
   }
-  return FsLibRangeTrackAddEntryByChunk(a1, v6, v7);
+  return FsLibRangeTrackAddEntryByChunk(a1, v7, v8);
 }

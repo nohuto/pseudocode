@@ -12,7 +12,7 @@
  *     RssQueueUpdateAdapterUnderLock
  */
 
-__int64 __fastcall RssResetInitialStateHelper(int a1, __int64 a2)
+__int64 __fastcall RssResetInitialStateHelper(int a1, unsigned int a2)
 {
   __int64 *v2; // r9
   unsigned int v3; // r11d
@@ -37,47 +37,45 @@ __int64 __fastcall RssResetInitialStateHelper(int a1, __int64 a2)
   __int64 v22; // rdi
   _DWORD *v23; // rbx
   unsigned __int16 v24; // bp
-  unsigned __int64 v25; // rdx
-  unsigned int v26; // r8d
+  unsigned int v25; // r8d
   int i; // r10d
-  __int64 v28; // rcx
-  __int64 v29; // r8
-  unsigned int v30; // eax
-  unsigned int v31; // r8d
-  int v32; // r10d
-  unsigned int v33; // r12d
-  __int64 v34; // rbp
-  _BYTE *v35; // rcx
-  unsigned int v36; // r15d
-  unsigned __int64 v37; // rbx
-  __int64 v38; // rdx
-  unsigned int v39; // eax
-  __int64 v40; // rax
-  int v41; // ecx
-  unsigned int v42; // r9d
-  unsigned int v43; // ebx
-  __int64 *v44; // r14
-  __int64 v45; // rbx
-  unsigned int v46; // ebp
-  unsigned int v47; // r12d
-  unsigned int v48; // r15d
-  KSPIN_LOCK *v49; // rdi
-  unsigned int v50; // r14d
-  __int64 v51; // rcx
-  unsigned int v52; // r12d
-  _BYTE *v53; // rcx
-  unsigned __int64 v54; // rdi
-  __int64 v55; // rax
-  int v56; // ecx
-  unsigned int v57; // r9d
-  bool v58; // zf
-  int v60; // [rsp+40h] [rbp-68h]
-  unsigned int v61; // [rsp+40h] [rbp-68h]
-  unsigned int v62; // [rsp+44h] [rbp-64h]
-  unsigned int v63; // [rsp+48h] [rbp-60h]
-  unsigned int v65; // [rsp+50h] [rbp-58h]
-  __int64 *v66; // [rsp+58h] [rbp-50h]
-  GUID v67; // [rsp+60h] [rbp-48h] BYREF
+  __int64 v27; // rcx
+  unsigned int v28; // eax
+  unsigned int v29; // r8d
+  int v30; // r10d
+  unsigned int v31; // r12d
+  __int64 v32; // rbp
+  _BYTE *v33; // rcx
+  unsigned int v34; // r15d
+  unsigned __int64 v35; // rbx
+  __int64 v36; // rdx
+  unsigned int v37; // eax
+  __int64 v38; // rax
+  int v39; // ecx
+  unsigned int v40; // r9d
+  unsigned int v41; // ebx
+  __int64 *v42; // r14
+  __int64 v43; // rbx
+  unsigned int v44; // ebp
+  unsigned int v45; // r12d
+  unsigned int v46; // r15d
+  KSPIN_LOCK *v47; // rdi
+  unsigned int v48; // r14d
+  __int64 v49; // rcx
+  unsigned int v50; // r12d
+  _BYTE *v51; // rcx
+  unsigned __int64 v52; // rdi
+  __int64 v53; // rax
+  int v54; // ecx
+  unsigned int v55; // r9d
+  bool v56; // zf
+  int v58; // [rsp+40h] [rbp-68h]
+  unsigned int v59; // [rsp+40h] [rbp-68h]
+  unsigned int v60; // [rsp+44h] [rbp-64h]
+  unsigned int v61; // [rsp+48h] [rbp-60h]
+  unsigned int v63; // [rsp+50h] [rbp-58h]
+  __int64 *v64; // [rsp+58h] [rbp-50h]
+  GUID v65; // [rsp+60h] [rbp-48h] BYREF
 
   v2 = (__int64 *)RssAdapterList;
   v3 = 0;
@@ -90,21 +88,21 @@ __int64 __fastcall RssResetInitialStateHelper(int a1, __int64 a2)
     v2 = (__int64 *)*v2;
     if ( *((_DWORD *)v7 + 28) == v4 && ((*((_DWORD *)v7 + 33) - 2) & 0xFFFFFFFD) != 0 )
     {
-      v8 = RssMaximumInitialProcessors(v7, a2, v5 + 1, v2);
+      v8 = RssMaximumInitialProcessors(v7);
       v6 = v8 + v9;
     }
   }
   v10 = v3;
-  if ( v6 <= (unsigned int)a2 )
+  if ( v6 <= a2 )
   {
     v10 = RssMaxProcessorCount;
   }
-  v63 = v10;
-  v11 = (unsigned int)a2 < v6 ? a2 : 0;
-  v60 = v11;
+  v61 = v10;
+  v11 = a2 < v6 ? a2 : 0;
+  v58 = v11;
   if ( v11 > v5 )
   {
-    v60 = (unsigned int)a2 < v6 ? a2 : 0;
+    v58 = a2 < v6 ? a2 : 0;
     do
     {
       v12 = (__int64 *)RssAdapterList;
@@ -132,37 +130,38 @@ __int64 __fastcall RssResetInitialStateHelper(int a1, __int64 a2)
           }
         }
         while ( v12 != &RssAdapterList );
-        v60 = v11;
+        v58 = v11;
       }
       v10 = v13;
     }
     while ( v11 > v5 );
-    v63 = v13;
+    v61 = v13;
     v3 = 0;
   }
   v20 = (__int64 *)RssAdapterList;
   v21 = v3;
-  v62 = v3;
+  v60 = v3;
   if ( (__int64 *)RssAdapterList != &RssAdapterList )
   {
     do
     {
       v22 = (__int64)v20;
-      v65 = v11;
+      v63 = v11;
       v20 = (__int64 *)*v20;
       if ( *(_DWORD *)(v22 + 112) == v4 && *(_DWORD *)(v22 + 132) == 3 )
       {
         v23 = qword_1C0223DE0;
         v24 = v3;
         memset(qword_1C0223DE0, 0, 4LL * (unsigned __int16)word_1C0223740);
-        v26 = 0;
-        for ( i = 1; v26 < *(_DWORD *)(v22 + 32); v26 += i )
+        v25 = 0;
+        for ( i = 1; v25 < *(_DWORD *)(v22 + 32); v25 += i )
         {
-          v25 = (unsigned __int64)*(unsigned int *)(*(_QWORD *)(v22 + 24) + 4LL * v26) << 6;
-          v28 = *(unsigned __int16 *)((char *)RssProcessorBlocks + v25 + 36);
-          if ( v23[v28] != i )
+          v27 = *((unsigned __int16 *)RssProcessorBlocks
+                + 32 * (unsigned __int64)*(unsigned int *)(*(_QWORD *)(v22 + 24) + 4LL * v25)
+                + 18);
+          if ( v23[v27] != i )
           {
-            v23[v28] = i;
+            v23[v27] = i;
             v24 += i;
             if ( v24 == (unsigned int)RssMaximumInitialProcessors((_DWORD *)v22) )
             {
@@ -170,218 +169,213 @@ __int64 __fastcall RssResetInitialStateHelper(int a1, __int64 a2)
             }
           }
         }
-        v29 = v10 + 1;
-        if ( !v11 )
+        v28 = RssMaximumInitialProcessors((_DWORD *)v22);
+        if ( v29 > v28 )
         {
-          v29 = v10;
+          v29 = RssMaximumInitialProcessors((_DWORD *)v22);
         }
-        v30 = RssMaximumInitialProcessors((_DWORD *)v22, v25, v29);
-        if ( v31 > v30 )
-        {
-          v31 = RssMaximumInitialProcessors((_DWORD *)v22);
-        }
-        v33 = v31 % v24;
-        v61 = v32 + v31 / v24;
+        v31 = v29 % v24;
+        v59 = v30 + v29 / v24;
         KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(v22 + 16));
-        v34 = 0LL;
+        v32 = 0LL;
         if ( *(_DWORD *)(v22 + 32) )
         {
           while ( 1 )
           {
-            v35 = RssProcessorBlocks;
-            v36 = *(_DWORD *)(*(_QWORD *)(v22 + 24) + 4 * v34);
-            v37 = (unsigned __int64)v36 << 6;
-            if ( *((_BYTE *)RssProcessorBlocks + v37 + 39) != byte_1C0223E20 )
+            v33 = RssProcessorBlocks;
+            v34 = *(_DWORD *)(*(_QWORD *)(v22 + 24) + 4 * v32);
+            v35 = (unsigned __int64)v34 << 6;
+            if ( *((_BYTE *)RssProcessorBlocks + v35 + 39) != byte_1C0223E20 )
             {
-              v38 = *(unsigned __int16 *)((char *)RssProcessorBlocks + v37 + 36);
-              v39 = *((_DWORD *)qword_1C0223DE0 + v38);
-              if ( v39 )
+              v36 = *(unsigned __int16 *)((char *)RssProcessorBlocks + v35 + 36);
+              v37 = *((_DWORD *)qword_1C0223DE0 + v36);
+              if ( v37 )
               {
-                if ( v39 <= v61 )
+                if ( v37 <= v59 )
                 {
-                  if ( v39 != v61 )
+                  if ( v37 != v59 )
                   {
-                    goto LABEL_39;
+                    goto LABEL_37;
                   }
-                  if ( v33 )
+                  if ( v31 )
                   {
                     break;
                   }
                 }
               }
             }
-LABEL_48:
-            v34 = (unsigned int)(v34 + 1);
-            if ( (unsigned int)v34 >= *(_DWORD *)(v22 + 32) )
+LABEL_46:
+            v32 = (unsigned int)(v32 + 1);
+            if ( (unsigned int)v32 >= *(_DWORD *)(v22 + 32) )
             {
-              v10 = v63;
-              v21 = v62;
-              goto LABEL_50;
+              v10 = v61;
+              v21 = v60;
+              goto LABEL_48;
             }
           }
-          --v33;
-LABEL_39:
-          *((_DWORD *)qword_1C0223DE0 + v38) = v39 + 1;
-          v40 = *(_QWORD *)&v35[v37 + 24];
-          if ( v40 != v22 )
+          --v31;
+LABEL_37:
+          *((_DWORD *)qword_1C0223DE0 + v36) = v37 + 1;
+          v38 = *(_QWORD *)&v33[v35 + 24];
+          if ( v38 != v22 )
           {
-            if ( v40 )
+            if ( v38 )
             {
-              v41 = *(_DWORD *)(v40 + 104);
+              v39 = *(_DWORD *)(v38 + 104);
             }
             else
             {
-              LOBYTE(v41) = 0;
+              LOBYTE(v39) = 0;
             }
             if ( dword_1C021B774 == 1 )
             {
-              v67 = 0LL;
+              v65 = 0LL;
               if ( (unk_1C0222707 & 4) != 0 )
               {
-                v42 = *(_DWORD *)(v22 + 104);
-                *(_QWORD *)&v67.Data1 = (char *)&RssStartedModules + 1;
-                *(_QWORD *)v67.Data4 = v42;
+                v40 = *(_DWORD *)(v22 + 104);
+                *(_QWORD *)&v65.Data1 = (char *)&RssStartedModules + 1;
+                *(_QWORD *)v65.Data4 = v40;
                 McTemplateK0qqqq_EtwWriteTransfer(
                   MICROSOFT_TCPIP_PROVIDER_Context,
                   &RSS_PROCESSOR_ASSIGNMENT,
-                  &v67,
-                  v42,
-                  v36,
-                  v41,
+                  &v65,
+                  v40,
+                  v34,
+                  v39,
                   0);
               }
             }
-            RssNotifyPrimaryAdapterChange(v36, *(_DWORD *)(v22 + 104));
-            v35 = RssProcessorBlocks;
-            *(_QWORD *)((char *)RssProcessorBlocks + v37) = 0LL;
-            *(_QWORD *)&v35[v37 + 8] = 0LL;
-            v35[v37 + 38] = 0;
-            v35[v37 + 40] = 0;
-            *(_QWORD *)&v35[v37 + 24] = v22;
+            RssNotifyPrimaryAdapterChange(v34, *(_DWORD *)(v22 + 104));
+            v33 = RssProcessorBlocks;
+            *(_QWORD *)((char *)RssProcessorBlocks + v35) = 0LL;
+            *(_QWORD *)&v33[v35 + 8] = 0LL;
+            v33[v35 + 38] = 0;
+            v33[v35 + 40] = 0;
+            *(_QWORD *)&v33[v35 + 24] = v22;
           }
-          v35[v37 + 39] = byte_1C0223E20;
-          RtlSetBit((PRTL_BITMAP)(v22 + 40), v36);
+          v33[v35 + 39] = byte_1C0223E20;
+          RtlSetBit((PRTL_BITMAP)(v22 + 40), v34);
           ++*(_DWORD *)(v22 + 56);
-          goto LABEL_48;
+          goto LABEL_46;
         }
-LABEL_50:
-        v43 = *(_DWORD *)(v22 + 56);
+LABEL_48:
+        v41 = *(_DWORD *)(v22 + 56);
         RssInitializeIndirectionTable(v22);
         *(_DWORD *)(v22 + 124) |= 4u;
         RssQueueUpdateAdapterUnderLock(v22);
         v21 += *(_DWORD *)(v22 + 56);
-        v62 = v21;
+        v60 = v21;
         KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)(v22 + 16));
         v4 = a1;
         --v11;
-        if ( v43 <= v10 )
+        if ( v41 <= v10 )
         {
-          v11 = v65;
+          v11 = v63;
         }
         v3 = 0;
       }
     }
     while ( v20 != &RssAdapterList );
-    v60 = v11;
+    v58 = v11;
   }
-  v44 = (__int64 *)RssAdapterList;
-  while ( v44 != &RssAdapterList )
+  v42 = (__int64 *)RssAdapterList;
+  while ( v42 != &RssAdapterList )
   {
-    v45 = (__int64)v44;
-    v46 = v3;
-    v44 = (__int64 *)*v44;
-    v66 = v44;
-    if ( *(_DWORD *)(v45 + 112) == v4 && (unsigned int)(*(_DWORD *)(v45 + 132) - 2) > 2 )
+    v43 = (__int64)v42;
+    v44 = v3;
+    v42 = (__int64 *)*v42;
+    v64 = v42;
+    if ( *(_DWORD *)(v43 + 112) == v4 && (unsigned int)(*(_DWORD *)(v43 + 132) - 2) > 2 )
     {
-      v47 = v10 + 1;
-      v48 = v10;
+      v45 = v10 + 1;
+      v46 = v10;
       if ( v11 )
       {
-        v48 = v10 + 1;
+        v46 = v10 + 1;
       }
-      if ( v48 > (unsigned int)RssMaximumInitialProcessors((_DWORD *)v45) )
+      if ( v46 > (unsigned int)RssMaximumInitialProcessors((_DWORD *)v43) )
       {
-        v48 = RssMaximumInitialProcessors((_DWORD *)v45);
+        v46 = RssMaximumInitialProcessors((_DWORD *)v43);
       }
-      v49 = (KSPIN_LOCK *)(v45 + 16);
-      KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(v45 + 16));
-      if ( *(_DWORD *)(v45 + 32) )
+      v47 = (KSPIN_LOCK *)(v43 + 16);
+      KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(v43 + 16));
+      if ( *(_DWORD *)(v43 + 32) )
       {
-        v50 = v46;
+        v48 = v44;
         do
         {
-          if ( v46 >= v48 )
+          if ( v44 >= v46 )
           {
             break;
           }
-          v51 = v50++;
-          v52 = *(_DWORD *)(*(_QWORD *)(v45 + 24) + 4 * v51);
-          v53 = RssProcessorBlocks;
-          v54 = (unsigned __int64)v52 << 6;
-          if ( *((_BYTE *)RssProcessorBlocks + v54 + 39) != byte_1C0223E20 )
+          v49 = v48++;
+          v50 = *(_DWORD *)(*(_QWORD *)(v43 + 24) + 4 * v49);
+          v51 = RssProcessorBlocks;
+          v52 = (unsigned __int64)v50 << 6;
+          if ( *((_BYTE *)RssProcessorBlocks + v52 + 39) != byte_1C0223E20 )
           {
-            v55 = *(_QWORD *)((char *)RssProcessorBlocks + v54 + 24);
-            if ( v55 != v45 )
+            v53 = *(_QWORD *)((char *)RssProcessorBlocks + v52 + 24);
+            if ( v53 != v43 )
             {
-              if ( v55 )
+              if ( v53 )
               {
-                v56 = *(_DWORD *)(v55 + 104);
+                v54 = *(_DWORD *)(v53 + 104);
               }
               else
               {
-                LOBYTE(v56) = 0;
+                LOBYTE(v54) = 0;
               }
               if ( dword_1C021B774 == 1 )
               {
-                v67 = 0LL;
+                v65 = 0LL;
                 if ( (unk_1C0222707 & 4) != 0 )
                 {
-                  v57 = *(_DWORD *)(v45 + 104);
-                  *(_QWORD *)&v67.Data1 = (char *)&RssStartedModules + 1;
-                  *(_QWORD *)v67.Data4 = v57;
+                  v55 = *(_DWORD *)(v43 + 104);
+                  *(_QWORD *)&v65.Data1 = (char *)&RssStartedModules + 1;
+                  *(_QWORD *)v65.Data4 = v55;
                   McTemplateK0qqqq_EtwWriteTransfer(
                     MICROSOFT_TCPIP_PROVIDER_Context,
                     &RSS_PROCESSOR_ASSIGNMENT,
-                    &v67,
-                    v57,
-                    v52,
-                    v56,
+                    &v65,
+                    v55,
+                    v50,
+                    v54,
                     0);
                 }
               }
-              RssNotifyPrimaryAdapterChange(v52, *(_DWORD *)(v45 + 104));
-              v53 = RssProcessorBlocks;
-              *(_QWORD *)((char *)RssProcessorBlocks + v54) = 0LL;
-              *(_QWORD *)&v53[v54 + 8] = 0LL;
-              v53[v54 + 38] = 0;
-              v53[v54 + 40] = 0;
-              *(_QWORD *)&v53[v54 + 24] = v45;
+              RssNotifyPrimaryAdapterChange(v50, *(_DWORD *)(v43 + 104));
+              v51 = RssProcessorBlocks;
+              *(_QWORD *)((char *)RssProcessorBlocks + v52) = 0LL;
+              *(_QWORD *)&v51[v52 + 8] = 0LL;
+              v51[v52 + 38] = 0;
+              v51[v52 + 40] = 0;
+              *(_QWORD *)&v51[v52 + 24] = v43;
             }
-            v53[v54 + 39] = byte_1C0223E20;
-            RtlSetBit((PRTL_BITMAP)(v45 + 40), v52);
-            ++*(_DWORD *)(v45 + 56);
-            ++v46;
-            *(_DWORD *)(v45 + 144) = v52;
+            v51[v52 + 39] = byte_1C0223E20;
+            RtlSetBit((PRTL_BITMAP)(v43 + 40), v50);
+            ++*(_DWORD *)(v43 + 56);
+            ++v44;
+            *(_DWORD *)(v43 + 144) = v50;
           }
         }
-        while ( v50 < *(_DWORD *)(v45 + 32) );
-        v10 = v63;
-        v49 = (KSPIN_LOCK *)(v45 + 16);
-        v11 = v60;
-        v44 = v66;
-        v47 = v63 + 1;
+        while ( v48 < *(_DWORD *)(v43 + 32) );
+        v10 = v61;
+        v47 = (KSPIN_LOCK *)(v43 + 16);
+        v11 = v58;
+        v42 = v64;
+        v45 = v61 + 1;
       }
-      RssInitializeIndirectionTable(v45);
-      *(_DWORD *)(v45 + 124) |= 4u;
-      RssQueueUpdateAdapterUnderLock(v45);
-      KeReleaseSpinLockFromDpcLevel(v49);
-      v21 = v46 + v62;
-      v58 = v46 == v47;
-      v62 += v46;
+      RssInitializeIndirectionTable(v43);
+      *(_DWORD *)(v43 + 124) |= 4u;
+      RssQueueUpdateAdapterUnderLock(v43);
+      KeReleaseSpinLockFromDpcLevel(v47);
+      v21 = v44 + v60;
+      v56 = v44 == v45;
+      v60 += v44;
       v4 = a1;
-      if ( v58 )
+      if ( v56 )
       {
-        v60 = --v11;
+        v58 = --v11;
       }
       v3 = 0;
     }

@@ -31,13 +31,14 @@ __int64 __fastcall PrepareGammaRampData(unsigned int *a1, _QWORD *a2, _DWORD *a3
   __int64 v26; // rcx
   _DWORD *v27; // rax
   HDC v28; // rdx
-  _DWORD *v29; // rsi
-  __int64 v30; // rdx
-  __int64 v31; // rcx
-  __int64 v32; // rax
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  __int64 v35; // rax
+  __int64 v29; // rcx
+  _DWORD *v30; // rsi
+  __int64 v31; // rdx
+  __int64 v32; // rcx
+  __int64 v33; // rax
+  __int64 v34; // rdx
+  __int64 v35; // rcx
+  __int64 v36; // rax
   _QWORD *i; // r9
   __int64 DisplayDC; // rax
 
@@ -80,22 +81,22 @@ __int64 __fastcall PrepareGammaRampData(unsigned int *a1, _QWORD *a2, _DWORD *a3
     return 3221225621LL;
   }
   v27 = (_DWORD *)Win32AllocPoolZInit(v26, 1835231559LL);
-  v29 = v27;
+  v30 = v27;
   if ( !v27 )
   {
     _ReleaseDC(v9, v28);
-    v32 = W32GetUserSessionState(v31, v30);
-    GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v32 + 44480) + 48LL));
+    v33 = W32GetUserSessionState(v32, v31);
+    GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v33 + 44480) + 48LL));
     return 3221225495LL;
   }
   *v27 = v6;
-  if ( !IsRemoteConnection() )
+  if ( !IsRemoteConnection(v29, (__int64)v28) )
   {
-    v34 = *(_QWORD *)(W32GetUserSessionState(v34, v33) + 44480);
-    for ( i = *(_QWORD **)(v34 + 112); i; i = (_QWORD *)i[7] )
+    v35 = *(_QWORD *)(W32GetUserSessionState(v35, v34) + 44480);
+    for ( i = *(_QWORD **)(v35 + 112); i; i = (_QWORD *)i[7] )
     {
-      v34 = *(unsigned int *)(i[5] + 24LL);
-      if ( (v34 & 1) != 0 )
+      v35 = *(unsigned int *)(i[5] + 24LL);
+      if ( (v35 & 1) != 0 )
       {
         DisplayDC = GreCreateDisplayDC(i[10], 0LL, 2LL);
         if ( DisplayDC )
@@ -107,8 +108,8 @@ __int64 __fastcall PrepareGammaRampData(unsigned int *a1, _QWORD *a2, _DWORD *a3
     }
   }
   *a3 = 0;
-  *a2 = v29;
-  v35 = W32GetUserSessionState(v34, v33);
-  GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v35 + 44480) + 48LL));
+  *a2 = v30;
+  v36 = W32GetUserSessionState(v35, v34);
+  GreUnlockVisRgn(*(_QWORD *)(*(_QWORD *)(v36 + 44480) + 48LL));
   return 0LL;
 }

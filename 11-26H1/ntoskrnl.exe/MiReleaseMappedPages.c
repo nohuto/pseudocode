@@ -10,31 +10,31 @@
  *     MiWriteCompletePfn
  */
 
-void __fastcall MiReleaseMappedPages(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall MiReleaseMappedPages(__int64 a1, __int64 a2)
 {
-  unsigned int v4; // eax
-  __int64 v5; // rbp
-  __int64 v6; // r12
-  _QWORD *v7; // r15
-  unsigned __int64 v8; // rdi
-  unsigned __int64 v9; // r14
-  ULONG_PTR v10; // rbx
+  unsigned int v2; // eax
+  __int64 v3; // rbp
+  __int64 v4; // r12
+  _QWORD *v5; // r15
+  unsigned __int64 v6; // rdi
+  unsigned __int64 v7; // r14
+  ULONG_PTR v8; // rbx
   unsigned __int8 CurrentIrql; // si
-  unsigned int v13; // [rsp+58h] [rbp+10h] BYREF
+  unsigned int v11; // [rsp+58h] [rbp+10h] BYREF
 
-  v4 = *(_DWORD *)(a2 + 40);
-  v5 = a2;
-  v6 = a1;
-  if ( v4 >= 0x1000 )
+  v2 = *(_DWORD *)(a2 + 40);
+  v3 = a2;
+  v4 = a1;
+  if ( v2 >= 0x1000 )
   {
-    v7 = (_QWORD *)(a2 + 48);
-    v8 = (unsigned __int64)v4 >> 12;
-    if ( v8 )
+    v5 = (_QWORD *)(a2 + 48);
+    v6 = (unsigned __int64)v2 >> 12;
+    if ( v6 )
     {
-      v9 = (unsigned __int64)v4 >> 12;
+      v7 = (unsigned __int64)v2 >> 12;
       do
       {
-        v10 = 48LL * *v7 - 0x220000000000LL;
+        v8 = 48LL * *v5 - 0x220000000000LL;
         CurrentIrql = KeGetCurrentIrql();
         if ( CurrentIrql != 2 )
         {
@@ -45,17 +45,17 @@ void __fastcall MiReleaseMappedPages(__int64 a1, __int64 a2, __int64 a3, __int64
           LOBYTE(a2) = 2;
           KiRaiseIrqlProcessIrqlFlags(CurrentIrql, a2);
         }
-        v13 = 0;
-        while ( _interlockedbittestandset64((volatile signed __int32 *)(v10 + 24), 0x3FuLL) )
+        v11 = 0;
+        while ( _interlockedbittestandset64((volatile signed __int32 *)(v8 + 24), 0x3FuLL) )
         {
           do
           {
-            KeYieldProcessorEx(&v13);
+            KeYieldProcessorEx(&v11);
           }
-          while ( *(__int64 *)(v10 + 24) < 0 );
+          while ( *(__int64 *)(v8 + 24) < 0 );
         }
-        MiWriteCompletePfn(v10, 129, 0LL, a4);
-        _InterlockedAnd64((volatile signed __int64 *)(v10 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+        MiWriteCompletePfn(v8, 129);
+        _InterlockedAnd64((volatile signed __int64 *)(v8 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         if ( CurrentIrql < 2u )
         {
           if ( KiIrqlFlags )
@@ -64,13 +64,13 @@ void __fastcall MiReleaseMappedPages(__int64 a1, __int64 a2, __int64 a3, __int64
           }
           __writecr8(CurrentIrql);
         }
-        ++v7;
-        --v9;
+        ++v5;
+        --v7;
       }
-      while ( v9 );
-      v6 = a1;
+      while ( v7 );
+      v4 = a1;
     }
-    *(_DWORD *)(v5 + 40) = 0;
-    MiReleaseWriteInProgressCharges(v6, v8, 1);
+    *(_DWORD *)(v3 + 40) = 0;
+    MiReleaseWriteInProgressCharges(v4, v6, 1);
   }
 }

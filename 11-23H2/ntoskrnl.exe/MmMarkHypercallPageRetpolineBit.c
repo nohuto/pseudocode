@@ -20,7 +20,7 @@ __int64 MmMarkHypercallPageRetpolineBit()
     return 0LL;
   }
   Lock = MmAcquireLoadLock();
-  v3 = MiMarkRetpolineBits((__int64)v0, 4096LL, 1LL);
+  v3 = MiMarkRetpolineBits((__int64)v0);
   MmReleaseLoadLock((__int64)Lock);
   return v3;
 }

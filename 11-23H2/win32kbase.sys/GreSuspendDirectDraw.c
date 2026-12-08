@@ -88,7 +88,7 @@ void __fastcall GreSuspendDirectDraw(struct PDEV *a1, char a2)
       v18 = v6;
       if ( v8 == 1 && (unsigned int)PDEVOBJ::bLddmDriver((PDEVOBJ *)&v18) )
       {
-        GreLockVisRgn(v7);
+        GreLockVisRgn();
         GreLockDisplayDevice(v7);
         v19 = 0;
         DxgkWin32kInterface = DxDdGetDxgkWin32kInterface(v9);
@@ -106,7 +106,7 @@ void __fastcall GreSuspendDirectDraw(struct PDEV *a1, char a2)
         }
         *(_DWORD *)(v7 + 2592) = 0;
         GreUnlockDisplayDevice(v7);
-        GreUnlockVisRgn(v7);
+        GreUnlockVisRgn();
       }
     }
     DYNAMICMODECHANGESHARELOCK::~DYNAMICMODECHANGESHARELOCK((DYNAMICMODECHANGESHARELOCK *)&v18);

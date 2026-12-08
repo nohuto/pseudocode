@@ -260,7 +260,7 @@ LABEL_23:
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
       v34 = (signed __int64 *)(v30 + 16);
-      v35 = KeAbPreAcquire(v30 + 16, 0LL, 0LL);
+      v35 = KeAbPreAcquire(v30 + 16, 0LL);
       if ( _InterlockedCompareExchange64(v34, 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx(v34, 0, v35, (__int64)v34);
@@ -290,7 +290,7 @@ LABEL_23:
           v42 = (ULONG_PTR)(v36 + 2);
         }
         KeAbPostRelease(v42);
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         v43 = (char *)v70;
         v44 = *(unsigned __int16 *)(BugCheckParameter2 + 8) + 2;
         while ( 1 )
@@ -300,7 +300,7 @@ LABEL_23:
           v46 = KeGetCurrentThread();
           --v46->KernelApcDisable;
           BugCheckParameter2 = (ULONG_PTR)(v43 - 32);
-          v47 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+          v47 = KeAbPreAcquire(BugCheckParameter2, 0LL);
           v62 = v47;
           v48 = (volatile signed __int64 *)BugCheckParameter2;
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 17LL, 0LL) )
@@ -334,7 +334,7 @@ LABEL_23:
             v51 = BugCheckParameter2;
           }
           KeAbPostRelease(v51);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
           ObfDereferenceObject(v45);
         }
         LODWORD(v62) = v44;
@@ -348,7 +348,7 @@ LABEL_23:
           v48 = (volatile signed __int64 *)BugCheckParameter2;
         }
         KeAbPostRelease((ULONG_PTR)v48);
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         if ( v70 )
         {
           ObfDereferenceObject(v70);
@@ -362,7 +362,7 @@ LABEL_23:
           ExfReleasePushLockShared(v36 + 2);
         }
         KeAbPostRelease((ULONG_PTR)(v36 + 2));
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         v38 = 0;
       }
       v73.m256i_i32[5] = v38;

@@ -25,7 +25,7 @@ __int64 __fastcall CAudioPumpDspResourceManager::CAudioPumpDspResourceTokenConte
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, this) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v3 = v4;
     v9 = *v4;
@@ -34,8 +34,7 @@ __int64 __fastcall CAudioPumpDspResourceManager::CAudioPumpDspResourceTokenConte
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,IAudioPumpDspResourceToken,IDeviceGraphBufferFactory,IDspAudioProcessingObjectFactory,IDspAudioEndpointFactory,IDspCrossProcessAudioEndpointFactory,IDspAudioProcessorFactory,IDspAudioPumpFactory>::CanCastTo(
                   (__int64)v4,
-                  v5,
-                  (__int64)v3);
+                  v5);
     v8 = CanCastTo;
     if ( CanCastTo < 0 )
     {

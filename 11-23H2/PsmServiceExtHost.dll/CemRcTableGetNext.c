@@ -18,42 +18,42 @@
 unsigned __int64 __fastcall CemRcTableGetNext(_QWORD *a1)
 {
   _RTL_SRWLOCK *v2; // rsi
-  _QWORD *v3; // rdx
-  _QWORD *v4; // rcx
-  _QWORD *v5; // rax
+  _QWORD *v3; // rcx
+  _QWORD *v4; // rax
   __int64 i; // rcx
+  _QWORD *v6; // rdx
   unsigned __int64 FirstActiveObject; // rbx
 
   v2 = (_RTL_SRWLOCK *)(a1[4] & 0xFFFFFFFFFFFFFFFCuLL);
   RtlAcquireSRWLockShared(v2 + 2);
-  v4 = (_QWORD *)a1[1];
-  v5 = a1;
-  if ( v4 )
+  v3 = (_QWORD *)a1[1];
+  v4 = a1;
+  if ( v3 )
   {
-    v3 = (_QWORD *)*v4;
-    if ( *v4 )
+    v6 = (_QWORD *)*v3;
+    if ( *v3 )
     {
       do
       {
-        v4 = v3;
-        v3 = (_QWORD *)*v3;
+        v3 = v6;
+        v6 = (_QWORD *)*v6;
       }
-      while ( v3 );
+      while ( v6 );
     }
   }
   else
   {
-    for ( i = a1[2]; ; i = v4[2] )
+    for ( i = a1[2]; ; i = v3[2] )
     {
-      v4 = (_QWORD *)(i & 0xFFFFFFFFFFFFFFFCuLL);
-      if ( !v4 || (_QWORD *)*v4 == v5 )
+      v3 = (_QWORD *)(i & 0xFFFFFFFFFFFFFFFCuLL);
+      if ( !v3 || (_QWORD *)*v3 == v4 )
       {
         break;
       }
-      v5 = v4;
+      v4 = v3;
     }
   }
-  FirstActiveObject = CempRcTableGetFirstActiveObject((unsigned __int64)v4, (__int64)v3);
+  FirstActiveObject = CempRcTableGetFirstActiveObject((unsigned __int64)v3);
   RtlReleaseSRWLockShared(v2 + 2);
   CemRcObjectDereference(a1);
   return FirstActiveObject;

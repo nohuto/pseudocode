@@ -89,7 +89,7 @@ char *__fastcall MiMapSystemImageWithLargePage(__int64 a1, unsigned int a2, cons
               v9,
               v10,
               v9,
-              1u,
+              1,
               0x80000000,
               0x80000000,
               0x100000,
@@ -104,7 +104,7 @@ char *__fastcall MiMapSystemImageWithLargePage(__int64 a1, unsigned int a2, cons
     MiFreeContiguousPages(v8 + v33, v9 - v8);
   }
   v12 = MiPageToNode(v33);
-  PageTablesForLargeMap = MiGetPageTablesForLargeMap(v8, 12, 1LL, v12 + 1);
+  PageTablesForLargeMap = MiGetPageTablesForLargeMap(v8, 12, 1, v12 + 1);
   v14 = (char *)PageTablesForLargeMap;
   if ( !PageTablesForLargeMap )
   {

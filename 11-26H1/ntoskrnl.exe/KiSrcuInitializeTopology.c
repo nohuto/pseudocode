@@ -29,14 +29,13 @@ __int64 KiSrcuInitializeTopology()
   unsigned int v14; // eax
   unsigned int v15; // r10d
   __int64 v16; // r9
-  __int64 v17; // r8
-  signed __int32 v18[8]; // [rsp+0h] [rbp-40h] BYREF
-  unsigned __int16 *v19[2]; // [rsp+20h] [rbp-20h] BYREF
-  __int16 v20; // [rsp+30h] [rbp-10h]
-  int v21; // [rsp+32h] [rbp-Eh]
-  __int16 v22; // [rsp+36h] [rbp-Ah]
+  signed __int32 v17[8]; // [rsp+0h] [rbp-40h] BYREF
+  unsigned __int16 *v18[2]; // [rsp+20h] [rbp-20h] BYREF
+  __int16 v19; // [rsp+30h] [rbp-10h]
+  int v20; // [rsp+32h] [rbp-Eh]
+  __int16 v21; // [rsp+36h] [rbp-Ah]
   KIRQL NewIrql; // [rsp+80h] [rbp+40h]
-  int v24; // [rsp+88h] [rbp+48h] BYREF
+  int v23; // [rsp+88h] [rbp+48h] BYREF
 
   v0 = (unsigned int)KeMaximumProcessors;
   if ( (unsigned int)KeMaximumProcessors <= 0x40 )
@@ -110,7 +109,7 @@ __int64 KiSrcuInitializeTopology()
       while ( v9 < v1 );
     }
     v15 = (unsigned __int8)byte_140F16161[v2];
-    v24 = 0;
+    v23 = 0;
     if ( (_DWORD)v0 )
     {
       v16 = 0LL;
@@ -120,18 +119,18 @@ __int64 KiSrcuInitializeTopology()
         v16 = (unsigned int)(v16 + 1);
       }
       while ( (unsigned int)v16 < (unsigned int)v0 );
-      v24 = v16;
+      v23 = v16;
     }
-    v21 = 0;
-    v22 = 0;
     v20 = 0;
-    v19[1] = (unsigned __int16 *)KeActiveProcessors.Bitmap[0];
-    v19[0] = (unsigned __int16 *)&KeActiveProcessors;
-    while ( !(unsigned int)KeEnumerateNextProcessor(&v24, v19) )
+    v21 = 0;
+    v19 = 0;
+    v18[1] = (unsigned __int16 *)KeActiveProcessors.Bitmap[0];
+    v18[0] = (unsigned __int16 *)&KeActiveProcessors;
+    while ( !(unsigned int)KeEnumerateNextProcessor(&v23, v18) )
     {
-      KiSrcuProcessorAddToTopologyTree(KiProcessorBlock[v24], 1, v17);
+      KiSrcuProcessorAddToTopologyTree(KiProcessorBlock[v23], 1);
     }
-    _InterlockedOr(v18, 0);
+    _InterlockedOr(v17, 0);
     v6 = NewIrql;
     byte_140F16160 = 1;
   }

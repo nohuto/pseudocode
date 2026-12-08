@@ -16,8 +16,7 @@ __int64 __fastcall winrt::implements<winrt::iterable_base<winrt::impl::vector_im
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::uncloaked_iids<winrt::impl::interface_list<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Uri>>>::value,
-         a1);
+         winrt::impl::uncloaked_iids<winrt::impl::interface_list<winrt::Windows::Foundation::Collections::IIterator<winrt::Windows::Foundation::Uri>>>::value);
   v4 = 0LL;
   if ( v2 )
   {

@@ -12,35 +12,34 @@
 void __fastcall CRotateTransform3D::GetRealization(
         CRotateTransform3D *this,
         const struct D2D_SIZE_F *a2,
-        struct CMILMatrix *a3,
-        __int64 a4)
+        struct CMILMatrix *a3)
 {
-  int v5; // xmm1_4
-  float v7; // xmm2_4
-  int v8; // xmm0_4
-  float v9; // xmm0_4
-  float v10; // xmm6_4
-  float v11; // xmm7_4
-  CMILMatrix *v12; // rcx
-  _DWORD v13[4]; // [rsp+20h] [rbp-48h] BYREF
+  int v4; // xmm1_4
+  float v6; // xmm2_4
+  int v7; // xmm0_4
+  float v8; // xmm0_4
+  float v9; // xmm6_4
+  float v10; // xmm7_4
+  CMILMatrix *v11; // rcx
+  _DWORD v12[4]; // [rsp+20h] [rbp-48h] BYREF
 
-  v5 = *((_DWORD *)this + 42);
-  v7 = *((float *)this + 40) * 0.017453292;
-  v13[0] = *((_DWORD *)this + 41);
-  v8 = *((_DWORD *)this + 43);
-  v13[1] = v5;
-  v13[2] = v8;
-  CMILMatrix::SetRotation(a3, (const struct Windows::Foundation::Numerics::float3 *)v13, v7, a4);
-  v9 = CRotateTransform3DGeneratedT<CRotateTransform3D,CTransform3D>::CenterX((__int64)this);
-  v10 = *((float *)this + 45);
-  v11 = *((float *)this + 46);
-  if ( v9 != 0.0 || v10 != 0.0 || v11 != 0.0 )
+  v4 = *((_DWORD *)this + 42);
+  v6 = *((float *)this + 40) * 0.017453292;
+  v12[0] = *((_DWORD *)this + 41);
+  v7 = *((_DWORD *)this + 43);
+  v12[1] = v4;
+  v12[2] = v7;
+  CMILMatrix::SetRotation(a3, (const struct Windows::Foundation::Numerics::float3 *)v12, v6);
+  v8 = CRotateTransform3DGeneratedT<CRotateTransform3D,CTransform3D>::CenterX((__int64)this);
+  v9 = *((float *)this + 45);
+  v10 = *((float *)this + 46);
+  if ( v8 != 0.0 || v9 != 0.0 || v10 != 0.0 )
   {
     CMILMatrix::PrependTranslate(
       a3,
+      COERCE_FLOAT(LODWORD(v8) ^ _xmm),
       COERCE_FLOAT(LODWORD(v9) ^ _xmm),
-      COERCE_FLOAT(LODWORD(v10) ^ _xmm),
-      COERCE_FLOAT(LODWORD(v11) ^ _xmm));
-    CMILMatrix::Translate(v12, v9, v10, v11);
+      COERCE_FLOAT(LODWORD(v10) ^ _xmm));
+    CMILMatrix::Translate(v11, v8, v9, v10);
   }
 }

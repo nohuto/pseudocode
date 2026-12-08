@@ -15,12 +15,11 @@ void __fastcall Concurrency::task<void>::_CreateImpl(__int64 a1, __int64 a2, _QW
   __int64 v5; // r10
   __int64 *v6; // r11
   std::_Ref_count_base *v7; // rcx
-  _QWORD v8[2]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v9; // [rsp+30h] [rbp-18h]
+  _QWORD v8[5]; // [rsp+20h] [rbp-28h] BYREF
 
   std::shared_ptr<UnderlayInstance>::shared_ptr<UnderlayInstance>(v8, a3);
-  v9 = *(_QWORD *)(v4 + 16);
-  Concurrency::task<unsigned char>::_CreateImpl(v6, v5, v8, v9);
+  v8[2] = *(_QWORD *)(v4 + 16);
+  Concurrency::task<unsigned char>::_CreateImpl(v6, v5, v8);
   v7 = (std::_Ref_count_base *)a3[1];
   if ( v7 )
   {

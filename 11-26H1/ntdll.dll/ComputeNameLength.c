@@ -7,77 +7,77 @@
  *     RtlpIsUtf8Process
  */
 
-__int64 __fastcall ComputeNameLength(char a1)
+__int64 ComputeNameLength()
 {
-  unsigned __int16 *v1; // rcx
-  __int64 v2; // r10
-  bool v3; // al
-  unsigned int v4; // r8d
-  unsigned int v5; // r9d
-  __int64 v6; // r11
-  unsigned int v7; // edx
-  __int64 v8; // rcx
-  int v9; // eax
+  unsigned __int16 *v0; // rcx
+  __int64 v1; // r10
+  bool v2; // al
+  unsigned int v3; // r8d
+  unsigned int v4; // r9d
+  __int64 v5; // r11
+  unsigned int v6; // edx
+  __int64 v7; // rcx
+  int v8; // eax
+  unsigned int v9; // eax
   unsigned int v10; // eax
-  unsigned int v11; // eax
-  unsigned int v12; // edx
-  signed __int32 v14[10]; // [rsp+0h] [rbp-28h] BYREF
+  unsigned int v11; // edx
+  signed __int32 v13[10]; // [rsp+0h] [rbp-28h] BYREF
 
-  if ( (unsigned __int8)RtlpIsUtf8Process(a1) )
+  if ( RtlpIsUtf8Process() )
   {
-    v3 = 0;
-    v2 = 0LL;
+    v2 = 0;
+    v1 = 0LL;
   }
   else
   {
-    _InterlockedOr(v14, 0);
-    v2 = qword_1801C3020;
-    v3 = GlobalRtlNlsState.DBCSCodePage != 0;
+    _InterlockedOr(v13, 0);
+    v1 = qword_1801C3020;
+    v2 = GlobalRtlNlsState.DBCSCodePage != 0;
   }
-  v4 = 1;
-  v5 = *v1 - 1;
-  if ( v3 )
+  v3 = 1;
+  v4 = *v0 - 1;
+  if ( v2 )
   {
-    if ( *v1 != 1 )
+    if ( *v0 != 1 )
     {
-      v6 = *((_QWORD *)v1 + 1);
-      v7 = 0;
+      v5 = *((_QWORD *)v0 + 1);
+      v6 = 0;
       do
       {
-        v8 = *(unsigned __int8 *)(v6 + v7);
-        if ( *(_WORD *)(v2 + 2 * v8) )
+        v7 = *(unsigned __int8 *)(v5 + v6);
+        if ( *(_WORD *)(v1 + 2 * v7) )
         {
-          v9 = 2;
+          v8 = 2;
         }
         else
         {
-          v10 = v4 + 1;
-          if ( (_BYTE)v8 != 92 )
+          v9 = v3 + 1;
+          if ( (_BYTE)v7 != 92 )
           {
-            v10 = v4;
+            v9 = v3;
           }
-          v4 = v10;
-          v9 = 1;
+          v3 = v9;
+          v8 = 1;
         }
-        v7 += v9;
+        v6 += v8;
       }
-      while ( v7 < v5 );
+      while ( v6 < v4 );
     }
   }
-  else if ( *v1 != 1 )
+  else if ( *v0 != 1 )
   {
-    v11 = 0;
+    v10 = 0;
     do
     {
-      v12 = v4 + 1;
-      if ( *(_BYTE *)(*((_QWORD *)v1 + 1) + v11) != 92 )
+      v11 = v3 + 1;
+      if ( *(_BYTE *)(*((_QWORD *)v0 + 1) + v10) != 92 )
       {
-        v12 = v4;
+        v11 = v3;
       }
-      ++v11;
-      v4 = v12;
+      ++v10;
+      v3 = v11;
     }
-    while ( v11 < v5 );
+    while ( v10 < v4 );
   }
-  return v4;
+  return v3;
 }

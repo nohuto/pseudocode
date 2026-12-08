@@ -48,7 +48,7 @@ __int64 __fastcall ntoskrnl_20(_QWORD *a1, __int64 a2, char a3, char a4)
     v15 = 0;
     goto LABEL_30;
   }
-  v9 = KeAbPreAcquire((__int64)(a1 + 5878), 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)(a1 + 5878), 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)a1 + 11756, 0LL) )
   {

@@ -27,42 +27,41 @@ NTSTATUS __stdcall CmCallbackGetKeyObjectID(
   __int64 v6; // r9
   __int64 *v7; // r10
   __int64 v8; // rsi
-  __int64 v9; // r8
-  int v10; // edi
-  __int16 v11; // bx
+  int v9; // edi
+  __int16 v10; // bx
   struct _PRIVILEGE_SET *Pool; // r15
-  __int16 v13; // di
+  __int16 v12; // di
   __int16 i; // r14
-  PVOID v15; // rcx
-  unsigned __int64 v16; // r14
-  void *v17; // rcx
-  int v18; // r12d
-  int v19; // esi
-  char *v20; // rcx
-  NTSTATUS v21; // ebx
-  int v23; // eax
-  signed __int64 v24; // rax
-  __int64 v25; // rax
-  void *v26; // rcx
-  void *v27; // [rsp+28h] [rbp-59h] BYREF
+  PVOID v14; // rcx
+  unsigned __int64 v15; // r14
+  void *v16; // rcx
+  int v17; // r12d
+  int v18; // esi
+  char *v19; // rcx
+  NTSTATUS v20; // ebx
+  int v22; // eax
+  signed __int64 v23; // rax
+  __int64 v24; // rax
+  void *v25; // rcx
+  void *v26; // [rsp+28h] [rbp-59h] BYREF
   PVOID Entry[2]; // [rsp+30h] [rbp-51h]
-  __int128 v29; // [rsp+40h] [rbp-41h]
-  __int128 v30; // [rsp+50h] [rbp-31h] BYREF
-  __int64 v31; // [rsp+60h] [rbp-21h]
+  __int128 v28; // [rsp+40h] [rbp-41h]
+  __int128 v29; // [rsp+50h] [rbp-31h] BYREF
+  __int64 v30; // [rsp+60h] [rbp-21h]
   _KAPC_STATE ApcState; // [rsp+68h] [rbp-19h] BYREF
 
-  v31 = 0LL;
   v30 = 0LL;
+  v29 = 0LL;
   memset(&ApcState, 0, sizeof(ApcState));
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v30);
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v29);
   *(_OWORD *)Entry = 0LL;
   WORD1(Entry[0]) = -1;
-  v29 = 0LL;
+  v28 = 0LL;
   if ( !Object || *(_DWORD *)Object != 1803104306 || !v6 )
   {
 LABEL_34:
-    Pool = (struct _PRIVILEGE_SET *)*((_QWORD *)&v29 + 1);
-    v21 = STATUS_INVALID_PARAMETER;
+    Pool = (struct _PRIVILEGE_SET *)*((_QWORD *)&v28 + 1);
+    v20 = STATUS_INVALID_PARAMETER;
     goto LABEL_30;
   }
   v8 = *((_QWORD *)Object + 1);
@@ -76,144 +75,144 @@ LABEL_34:
     {
       CmpAttachToRegistryProcess(&ApcState);
       CmpLockRegistry();
-      v10 = *(__int16 *)(v8 + 66);
-      v11 = 0;
+      v9 = *(__int16 *)(v8 + 66);
+      v10 = 0;
       Pool = 0LL;
-      if ( v10 >= 2 )
+      if ( v9 >= 2 )
       {
-        Pool = (struct _PRIVILEGE_SET *)CmpAllocatePool(POOL_FLAG_PAGED, 8LL * (unsigned int)(v10 - 1), 0x35364D43u);
+        Pool = (struct _PRIVILEGE_SET *)CmpAllocatePool(POOL_FLAG_PAGED, 8LL * (unsigned int)(v9 - 1), 0x35364D43u);
         if ( !Pool )
         {
-          Pool = (struct _PRIVILEGE_SET *)*((_QWORD *)&v29 + 1);
-          v21 = STATUS_INSUFFICIENT_RESOURCES;
+          Pool = (struct _PRIVILEGE_SET *)*((_QWORD *)&v28 + 1);
+          v20 = STATUS_INSUFFICIENT_RESOURCES;
 LABEL_29:
           CmpUnlockRegistry();
           CmpDetachFromRegistryProcess((__int64)&ApcState);
           goto LABEL_30;
         }
       }
-      LOWORD(Entry[0]) = v10;
-      *((_QWORD *)&v29 + 1) = Pool;
-      v13 = *(_WORD *)(v8 + 66);
-      WORD1(Entry[0]) = v13;
-      if ( v13 )
+      LOWORD(Entry[0]) = v9;
+      *((_QWORD *)&v28 + 1) = Pool;
+      v12 = *(_WORD *)(v8 + 66);
+      WORD1(Entry[0]) = v12;
+      if ( v12 )
       {
-        v25 = *(_QWORD *)(v8 + 192);
-        if ( v25 )
+        v24 = *(_QWORD *)(v8 + 192);
+        if ( v24 )
         {
           do
           {
-            v26 = *(void **)(v25 + 16);
-            if ( v13 >= 2 )
+            v25 = *(void **)(v24 + 16);
+            if ( v12 >= 2 )
             {
-              *((_QWORD *)Pool + v13 - 2) = v26;
+              *((_QWORD *)Pool + v12 - 2) = v25;
             }
             else
             {
-              Entry[v13 + 1] = v26;
-              Pool = (struct _PRIVILEGE_SET *)*((_QWORD *)&v29 + 1);
+              Entry[v12 + 1] = v25;
+              Pool = (struct _PRIVILEGE_SET *)*((_QWORD *)&v28 + 1);
             }
-            v25 = *(_QWORD *)(v25 + 24);
-            --v13;
+            v24 = *(_QWORD *)(v24 + 24);
+            --v12;
           }
-          while ( v25 );
-          v13 = WORD1(Entry[0]);
+          while ( v24 );
+          v12 = WORD1(Entry[0]);
         }
       }
       else
       {
         Entry[1] = (PVOID)v8;
       }
-      for ( i = 0; i <= v13; ++i )
+      for ( i = 0; i <= v12; ++i )
       {
         if ( i >= 2 )
         {
-          v15 = (PVOID)*((_QWORD *)Pool + i - 2);
+          v14 = (PVOID)*((_QWORD *)Pool + i - 2);
         }
         else
         {
-          v15 = Entry[i + 1];
+          v14 = Entry[i + 1];
         }
-        CmpLockKcbShared((__int64)v15);
+        CmpLockKcbShared((__int64)v14);
       }
       if ( !*(_QWORD *)(v8 + 80) )
       {
-        v19 = -1073741670;
+        v18 = -1073741670;
 LABEL_24:
-        if ( v13 >= 0 )
+        if ( v12 >= 0 )
         {
           do
           {
-            if ( v11 >= 2 )
+            if ( v10 >= 2 )
             {
-              v20 = (char *)*((_QWORD *)Pool + v11 - 2);
+              v19 = (char *)*((_QWORD *)Pool + v10 - 2);
             }
             else
             {
-              v20 = (char *)Entry[v11 + 1];
+              v19 = (char *)Entry[v10 + 1];
             }
-            CmpUnlockKcb(v20);
-            ++v11;
+            CmpUnlockKcb(v19);
+            ++v10;
           }
-          while ( v11 <= v13 );
+          while ( v10 <= v12 );
         }
-        v21 = v19;
+        v20 = v18;
         goto LABEL_29;
       }
-      v16 = *(_QWORD *)(v8 + 296);
-      v17 = 0LL;
-      v27 = 0LL;
-      if ( (v16 & 1) != 0 )
+      v15 = *(_QWORD *)(v8 + 296);
+      v16 = 0LL;
+      v26 = 0LL;
+      if ( (v15 & 1) != 0 )
       {
-        v16 &= ~1uLL;
+        v15 &= ~1uLL;
       }
-      if ( !v16 )
+      if ( !v15 )
       {
-        v16 = 0LL;
-        v23 = CmpConstructNameWithStatus(v8, &v27, v9);
-        v17 = v27;
-        v18 = v23;
-        if ( v23 < 0 )
+        v15 = 0LL;
+        v22 = CmpConstructNameWithStatus(v8, &v26);
+        v16 = v26;
+        v17 = v22;
+        if ( v22 < 0 )
         {
           goto LABEL_20;
         }
-        v24 = _InterlockedCompareExchange64((volatile signed __int64 *)(v8 + 296), (signed __int64)v27, 0LL);
-        v16 = *(_QWORD *)(v8 + 296);
-        if ( !v24 )
+        v23 = _InterlockedCompareExchange64((volatile signed __int64 *)(v8 + 296), (signed __int64)v26, 0LL);
+        v15 = *(_QWORD *)(v8 + 296);
+        if ( !v23 )
         {
-          v17 = 0LL;
+          v16 = 0LL;
         }
-        if ( (v16 & 1) != 0 )
+        if ( (v15 & 1) != 0 )
         {
-          v16 &= ~1uLL;
+          v15 &= ~1uLL;
         }
       }
-      v18 = 0;
+      v17 = 0;
 LABEL_20:
-      if ( v17 )
+      if ( v16 )
       {
-        CmpFreeTransientPoolWithTag(v17, 0x624E4D43u);
+        CmpFreeTransientPoolWithTag(v16, 0x624E4D43u);
       }
-      if ( v18 < 0 )
+      if ( v17 < 0 )
       {
-        v19 = -1073741670;
+        v18 = -1073741670;
       }
       else
       {
-        *ObjectName = (PCUNICODE_STRING)v16;
-        v19 = 0;
+        *ObjectName = (PCUNICODE_STRING)v15;
+        v18 = 0;
       }
       goto LABEL_24;
     }
     goto LABEL_34;
   }
-  Pool = (struct _PRIVILEGE_SET *)*((_QWORD *)&v29 + 1);
-  v21 = 0;
+  Pool = (struct _PRIVILEGE_SET *)*((_QWORD *)&v28 + 1);
+  v20 = 0;
 LABEL_30:
   if ( Pool )
   {
     CmSiFreeMemory(Pool);
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v30);
-  return v21;
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v29);
+  return v20;
 }

@@ -18,7 +18,7 @@ void __fastcall LoadUserSettings(struct TSSession *a1, HKEY a2)
   DWORD pcbData; // [rsp+60h] [rbp+18h] BYREF
 
   v4 = AudioSrvPolicyManagerTelemetryProvider::Provider();
-  if ( *(_DWORD *)v4 > 4u && tlgKeywordOn((__int64)v4, 0x20000LL, v4) )
+  if ( *(_DWORD *)v4 > 4u && tlgKeywordOn((__int64)v4, 0x20000LL) )
   {
     pvData = *(_DWORD *)a1;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(

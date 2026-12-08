@@ -136,7 +136,7 @@ void __fastcall TxfTransSetAttrSizes(
   P = 0LL;
   if ( *(_DWORD *)(a3 + 64) < 0xB0u )
   {
-    TxfRaiseBoundsCheckFailure(a1);
+    TxfRaiseBoundsCheckFailure();
   }
   if ( a7 )
   {

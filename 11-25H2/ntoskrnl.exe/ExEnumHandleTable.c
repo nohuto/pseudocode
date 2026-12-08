@@ -99,6 +99,6 @@ LABEL_8:
     }
     break;
   }
-  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  KeLeaveCriticalRegionThread();
   return v7;
 }

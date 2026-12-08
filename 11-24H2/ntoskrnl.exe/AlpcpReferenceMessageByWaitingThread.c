@@ -28,7 +28,7 @@ __int64 __fastcall AlpcpReferenceMessageByWaitingThread(__int64 a1, _QWORD *a2)
   v4 = 0LL;
   v5 = 0LL;
   v6 = -1073741275;
-  v7 = KeAbPreAcquire((__int64)&AlpcpPortListLock, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&AlpcpPortListLock, 0LL);
   v8 = _interlockedbittestandset64((volatile signed __int32 *)&AlpcpPortListLock, 0LL);
   v9 = v7;
   if ( v8 )
@@ -59,7 +59,7 @@ __int64 __fastcall AlpcpReferenceMessageByWaitingThread(__int64 a1, _QWORD *a2)
         v6 = 0;
         goto LABEL_18;
       }
-      v11 = KeAbPreAcquire((__int64)&AlpcpPortListLock, 0LL, 0LL);
+      v11 = KeAbPreAcquire((__int64)&AlpcpPortListLock, 0LL);
       v12 = v11;
       if ( _interlockedbittestandset64((volatile signed __int32 *)&AlpcpPortListLock, 0LL) )
       {

@@ -15,34 +15,29 @@ void __fastcall _lambda_b98f950e7777631331b22888bc58ec5e_::operator()<winrt::Win
         __int64 *a2,
         __int64 *a3)
 {
-  __int64 v6; // rdx
-  __int64 v7; // r8
   IUnknownVtbl *lpVtbl; // rbx
-  char *v9; // rdi
-  void (__fastcall *v10)(char *, __int64 *, __int64 *); // rsi
-  struct IUnknown v11[5]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v12; // [rsp+50h] [rbp+8h] BYREF
-  __int64 v13; // [rsp+68h] [rbp+20h] BYREF
+  char *v7; // rdi
+  void (__fastcall *v8)(char *, __int64 *, __int64 *); // rsi
+  struct IUnknown v9[5]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v10; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v11; // [rsp+68h] [rbp+20h] BYREF
 
   winrt::weak_ref<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>::get(
     (__int64 *)a1,
-    v11);
-  lpVtbl = v11[0].lpVtbl;
-  if ( v11[0].lpVtbl )
+    v9);
+  lpVtbl = v9[0].lpVtbl;
+  if ( v9[0].lpVtbl )
   {
-    v9 = (char *)v11[0].lpVtbl + *(int *)(a1 + 16);
-    v10 = *(void (__fastcall **)(char *, __int64 *, __int64 *))(a1 + 8);
-    v12 = *a3;
-    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v12);
-    v13 = *a2;
-    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v13);
-    v10(v9, &v13, &v12);
+    v7 = (char *)v9[0].lpVtbl + *(int *)(a1 + 16);
+    v8 = *(void (__fastcall **)(char *, __int64 *, __int64 *))(a1 + 8);
+    v10 = *a3;
+    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v10);
+    v11 = *a2;
+    Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(&v11);
+    v8(v7, &v11, &v10);
   }
   if ( lpVtbl )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      v11,
-      v6,
-      v7);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(v9);
   }
 }

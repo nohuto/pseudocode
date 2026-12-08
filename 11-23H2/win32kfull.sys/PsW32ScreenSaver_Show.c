@@ -18,7 +18,7 @@ void __fastcall PsW32ScreenSaver_Show(__int64 a1, __int64 a2, __int64 a3)
     {
       StartScreenSaver(1LL, a2, a3);
     }
-    PostMessage(*(_QWORD *)(gpqForeground + 128LL), 274LL, 0xF140uLL, (__int128 *)((*gpsi >> 9) & 1));
+    PostMessage(*(struct tagWND **)(gpqForeground + 128LL), 0x112u, 0xF140uLL, (__int128 *)((*gpsi >> 9) & 1));
   }
   else
   {

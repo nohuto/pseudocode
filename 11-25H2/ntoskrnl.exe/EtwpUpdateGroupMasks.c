@@ -34,5 +34,5 @@ __int64 __fastcall EtwpUpdateGroupMasks(__int64 a1, _DWORD *a2)
     --v3;
   }
   while ( v3 );
-  return EtwpUpdateSelectedGroupMasks(a1, v5, a2, (__int64)v2);
+  return EtwpUpdateSelectedGroupMasks(a1, v5, a2);
 }

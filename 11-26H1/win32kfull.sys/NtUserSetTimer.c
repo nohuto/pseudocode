@@ -11,53 +11,51 @@
 ULONG_PTR NtUserSetTimer(HWND WindowHandle, ULONG_PTR IDEvent, ULONG Elapse, TIMERPROC TimerFunc, ULONG ToleranceDelay)
 {
   __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  ULONG_PTR v12; // rbx
-  __int64 v13; // rdx
-  __int64 v14; // rcx
-  __int64 v15; // rdi
-  ULONG v16; // esi
-  ULONG v17; // ebp
+  ULONG_PTR v10; // rbx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rdi
+  ULONG v14; // esi
+  ULONG v15; // ebp
   _QWORD *CurrentProcessWin32Process; // rax
-  _BYTE v20[8]; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v21; // [rsp+38h] [rbp-20h]
+  _BYTE v18[8]; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v19; // [rsp+38h] [rbp-20h]
 
   EnterCrit(0LL, 0LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v20, v9, v10, v11);
-  v12 = 0LL;
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v18, v9);
+  v10 = 0LL;
   if ( WindowHandle )
   {
-    v15 = ValidateHwnd((__int64)WindowHandle);
-    if ( !v15 )
+    v13 = ValidateHwnd((__int64)WindowHandle);
+    if ( !v13 )
     {
       goto LABEL_17;
     }
   }
   else
   {
-    v15 = 0LL;
+    v13 = 0LL;
   }
-  v16 = 10;
+  v14 = 10;
   if ( Elapse >= 0xA )
   {
-    v16 = Elapse;
+    v14 = Elapse;
   }
-  v17 = ToleranceDelay;
-  if ( v16 > 0x7FFFFFFF )
+  v15 = ToleranceDelay;
+  if ( v14 > 0x7FFFFFFF )
   {
-    v16 = 0x7FFFFFFF;
+    v14 = 0x7FFFFFFF;
   }
   if ( ToleranceDelay == 2147483637 )
   {
-    v17 = 0x7FFFFFFF - v16;
+    v15 = 0x7FFFFFFF - v14;
   }
-  else if ( ToleranceDelay != -1 && (v16 + ToleranceDelay < v16 || v16 + ToleranceDelay > 0x7FFFFFFF) )
+  else if ( ToleranceDelay != -1 && (v14 + ToleranceDelay < v14 || v14 + ToleranceDelay > 0x7FFFFFFF) )
   {
     UserSetLastError(87);
     goto LABEL_17;
   }
-  if ( !v15 )
+  if ( !v13 )
   {
     goto LABEL_16;
   }
@@ -66,20 +64,20 @@ ULONG_PTR NtUserSetTimer(HWND WindowHandle, ULONG_PTR IDEvent, ULONG Elapse, TIM
   {
     CurrentProcessWin32Process = 0LL;
   }
-  if ( CurrentProcessWin32Process != *(_QWORD **)(*(_QWORD *)(v15 + 16) + 456LL) )
+  if ( CurrentProcessWin32Process != *(_QWORD **)(*(_QWORD *)(v13 + 16) + 456LL) )
   {
     UserSetLastError(5);
   }
   else
   {
 LABEL_16:
-    v12 = InternalSetTimer(v15, IDEvent, v16, (__int64)TimerFunc, v17, 0);
+    v10 = InternalSetTimer(v13, IDEvent, v14, (__int64)TimerFunc, v15, 0);
   }
 LABEL_17:
-  if ( v20[0] )
+  if ( v18[0] )
   {
-    --*(_DWORD *)(v21 + 28);
+    --*(_DWORD *)(v19 + 28);
   }
-  UserSessionSwitchLeaveCrit(v14, v13);
-  return v12;
+  UserSessionSwitchLeaveCrit(v12, v11);
+  return v10;
 }

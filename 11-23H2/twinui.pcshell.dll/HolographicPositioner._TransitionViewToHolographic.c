@@ -29,7 +29,7 @@ __int64 __fastcall HolographicPositioner::_TransitionViewToHolographic(
   __int64 v13; // [rsp+58h] [rbp+20h] BYREF
 
   v11 = (void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a2;
-  HolographicPositioner::_FindViewHostItem((__int64)this, &v12, (__int64)a2);
+  HolographicPositioner::_FindViewHostItem((__int64)this, &v12);
   if ( v12 && *((_QWORD *)this + 28) )
   {
     LogEventWithViewHostItemData__(

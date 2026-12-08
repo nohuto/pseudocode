@@ -43,7 +43,7 @@ _QWORD *MiDeleteAllHardwareEnclaves()
   CurrentThread = KeGetCurrentThread();
   ExWaitForRundownProtectionRelease(&stru_140E37678);
   --CurrentThread->SpecialApcDisable;
-  v1 = KeAbPreAcquire((__int64)&qword_140E37670, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&qword_140E37670, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E37670, 0LL);
   v3 = v1;
   if ( v2 )
@@ -88,7 +88,7 @@ _QWORD *MiDeleteAllHardwareEnclaves()
     KiUnstackDetachProcess((__int64)v14, 0);
     ObfDereferenceObjectWithTag(v5, 'mVmM');
     --CurrentThread->SpecialApcDisable;
-    v10 = KeAbPreAcquire((__int64)&qword_140E37670, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&qword_140E37670, 0LL);
     v2 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E37670, 0LL);
     v11 = v10;
     if ( v2 )

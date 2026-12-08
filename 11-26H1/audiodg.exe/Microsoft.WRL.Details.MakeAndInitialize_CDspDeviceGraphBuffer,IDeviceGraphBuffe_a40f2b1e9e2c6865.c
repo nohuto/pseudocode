@@ -63,8 +63,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CDspDeviceGraphBuf
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,IInspectable,CDspObjectBase,IWeakReferenceSource,IDeviceGraphBuffer>::CanCastTo(
                       (__int64)v14,
-                      v17,
-                      (__int64)a1);
+                      v17);
         if ( CanCastTo >= 0 )
         {
           (*(void (__fastcall **)(CDspDeviceGraphBuffer *))(*(_QWORD *)*a1 + 8LL))(*a1);

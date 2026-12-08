@@ -83,7 +83,7 @@ LABEL_9:
     ValidPte |= 0x8000000000000000uLL;
   }
   *v10 = ValidPte;
-  MiWritePteShadow((__int64)v10, ValidPte);
+  MiWritePteShadow((__int64)v10);
 LABEL_10:
   if ( a3 != -1 )
   {
@@ -120,7 +120,7 @@ LABEL_15:
       v14 |= 0x8000000000000000uLL;
     }
     v10[1] = v14;
-    MiWritePteShadow((__int64)(v10 + 1), v14);
+    MiWritePteShadow((__int64)(v10 + 1));
   }
   return v10;
 }

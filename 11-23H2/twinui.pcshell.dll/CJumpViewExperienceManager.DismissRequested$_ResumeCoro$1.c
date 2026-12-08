@@ -28,14 +28,13 @@ void __fastcall CJumpViewExperienceManager::DismissRequested__ResumeCoro_1(__int
   __int64 v5; // r8
   int *v6; // r9
   int v7; // eax
-  __int64 v8; // rdx
-  int v9; // [rsp+20h] [rbp-28h]
+  int v8; // [rsp+20h] [rbp-28h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
   try
   {
-    LOWORD(v9) = *(_WORD *)(a1 + 8);
-    switch ( (__int16)v9 )
+    LOWORD(v8) = *(_WORD *)(a1 + 8);
+    switch ( (__int16)v8 )
     {
       case -1:
       case 3:
@@ -49,7 +48,7 @@ void __fastcall CJumpViewExperienceManager::DismissRequested__ResumeCoro_1(__int
                a1 + 32,
                (__int64 *)(v1 + 896));
         *(_QWORD *)(a1 + 24) = v3;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v3) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -71,12 +70,9 @@ LABEL_6:
             290LL,
             (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\jumpviewexperiencemanager.cpp",
             (const char *)(unsigned int)v7,
-            v9);
+            v8);
         }
-        LOBYTE(v8) = 1;
-        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (_QWORD *)(a1 + 66),
-          v8);
+        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result((_QWORD *)(a1 + 66));
         winrt::com_ptr<CJumpViewExperienceManager>::release_ref((__int64 *)(a1 + 16));
         std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::implementation::AppBackupListener *,winrt::WindowsUdk::UI::StartScreen::Tile,winrt::WindowsUdk::UI::StartScreen::TileChangedEventArgs>::promise_type::final_suspend(
           a1,

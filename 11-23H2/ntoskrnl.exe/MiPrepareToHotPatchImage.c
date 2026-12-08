@@ -169,7 +169,7 @@ __int64 __fastcall MiPrepareToHotPatchImage(__int64 a1, unsigned int *a2, _BYTE 
       {
         return (unsigned int)-1073741671;
       }
-      v9 = MiCommitHotPatchTable(*(_QWORD *)a1, *(_QWORD *)(a1 + 24) + (v22 << 12), v20 - v22, v22 << 12);
+      v9 = MiCommitHotPatchTable(*(_QWORD *)a1, *(_QWORD *)(a1 + 24) + (v22 << 12), v20 - v22);
       if ( v9 < 0 )
       {
         return (unsigned int)v9;

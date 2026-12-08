@@ -53,7 +53,7 @@ __int64 __fastcall WmipSecurityMethod(
         {
           KeBugCheckEx(0x29u, 1uLL, 0xFFFFFFFFC000000DuLL, 0LL, 0LL);
         }
-        return ObAssignObjectSecurityDescriptor((__int64)Object, a4, (__int64)a8, (__int64)a6);
+        return ObAssignObjectSecurityDescriptor((__int64)Object, a4);
       }
       else
       {

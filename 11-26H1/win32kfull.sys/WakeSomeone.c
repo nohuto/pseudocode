@@ -23,10 +23,9 @@
  *     SetWakeBit
  */
 
-void __fastcall WakeSomeone(struct tagQ *a1, struct tagTHREADINFO *a2, __int64 a3, struct tagQMSG *a4)
+void __fastcall WakeSomeone(struct tagQ *a1, struct tagTHREADINFO *a2, unsigned int a3, struct tagQMSG *a4)
 {
   __int64 v5; // rdx
-  int v7; // r15d
   struct tagQ *v8; // r13
   unsigned int v9; // esi
   int v10; // r14d
@@ -42,49 +41,43 @@ void __fastcall WakeSomeone(struct tagQ *a1, struct tagTHREADINFO *a2, __int64 a
   struct tagTHREADINFO *v20; // rdi
 
   v5 = 0LL;
-  v7 = a3;
   v8 = a1;
   v9 = 0;
   v10 = 0;
   v11 = 1;
-  if ( (unsigned int)a3 > 0x208 )
+  if ( a3 > 0x208 )
   {
-    if ( (unsigned int)a3 > 0x245 )
+    if ( a3 > 0x245 )
     {
-      if ( (_DWORD)a3 != 582
-        && (_DWORD)a3 != 583
-        && (_DWORD)a3 != 585
-        && (_DWORD)a3 != 586
-        && (_DWORD)a3 != 593
-        && (unsigned int)(a3 - 594) >= 2 )
+      if ( a3 != 582 && a3 != 583 && a3 != 585 && a3 != 586 && a3 != 593 && a3 - 594 >= 2 )
       {
         goto LABEL_62;
       }
     }
-    else if ( (_DWORD)a3 != 581 )
+    else if ( a3 != 581 )
     {
-      if ( (_DWORD)a3 != 521 )
+      if ( a3 != 521 )
       {
-        if ( (_DWORD)a3 == 522 )
+        if ( a3 == 522 )
         {
           goto LABEL_53;
         }
-        if ( (_DWORD)a3 != 523 )
+        if ( a3 != 523 )
         {
-          if ( (_DWORD)a3 == 524 )
+          if ( a3 == 524 )
           {
             goto LABEL_63;
           }
-          if ( (_DWORD)a3 != 525 )
+          if ( a3 != 525 )
           {
-            if ( (_DWORD)a3 != 526 )
+            if ( a3 != 526 )
             {
-              if ( (_DWORD)a3 == 568 )
+              if ( a3 == 568 )
               {
                 v10 = 4096;
                 goto LABEL_73;
               }
-              if ( (_DWORD)a3 != 576 )
+              if ( a3 != 576 )
               {
                 goto LABEL_62;
               }
@@ -118,41 +111,41 @@ LABEL_32:
     v10 = 4096;
     goto LABEL_69;
   }
-  if ( (_DWORD)a3 == 520 )
+  if ( a3 == 520 )
   {
     goto LABEL_63;
   }
-  if ( (unsigned int)a3 <= 0x11B )
+  if ( a3 <= 0x11B )
   {
-    if ( (_DWORD)a3 != 283 )
+    if ( a3 != 283 )
     {
-      if ( (_DWORD)a3 != 254 && (_DWORD)a3 != 255 )
+      if ( a3 != 254 && a3 != 255 )
       {
-        if ( (_DWORD)a3 != 256 )
+        if ( a3 != 256 )
         {
-          if ( (_DWORD)a3 == 257 )
+          if ( a3 == 257 )
           {
             goto LABEL_21;
           }
-          if ( (_DWORD)a3 == 258 )
+          if ( a3 == 258 )
           {
 LABEL_20:
-            UserSessionState = W32GetUserSessionState(a1, v5, a3, a4);
+            UserSessionState = W32GetUserSessionState(a1, v5);
             CForegroundLaunch::CancelForegroundActivate(*(CForegroundLaunch **)(UserSessionState + 20040));
             goto LABEL_21;
           }
-          if ( (_DWORD)a3 != 260 )
+          if ( a3 != 260 )
           {
-            if ( (_DWORD)a3 != 261 )
+            if ( a3 != 261 )
             {
-              if ( (_DWORD)a3 != 262 )
+              if ( a3 != 262 )
               {
 LABEL_62:
-                v15 = W32GetUserSessionState(a1, v5, a3, a4);
+                v15 = W32GetUserSessionState(a1, v5);
                 CForegroundLaunch::CancelForegroundActivate(*(CForegroundLaunch **)(v15 + 20040));
 LABEL_63:
                 v16 = *((_QWORD *)v8 + 16);
-                if ( v16 && (unsigned int)(v7 - 512) <= 0xE )
+                if ( v16 && a3 - 512 <= 0xE )
                 {
                   a2 = *(struct tagTHREADINFO **)(v16 + 16);
                 }
@@ -169,7 +162,7 @@ LABEL_21:
             v13 = (struct tagTHREADINFO *)PtiKbdFromQ((__int64)v8);
 LABEL_22:
             a2 = v13;
-            if ( ((v7 - 522) & 0xFFFFFFFB) == 0 )
+            if ( ((a3 - 522) & 0xFFFFFFFB) == 0 )
             {
               v11 = 4;
               if ( (unsigned int)ShouldAddPointerWakeFlag(v13, a4) )
@@ -197,7 +190,7 @@ LABEL_22:
         goto LABEL_20;
       }
 LABEL_73:
-      if ( v7 == 255 )
+      if ( a3 == 255 )
       {
         v18 = HMValidateHandleNoSecure(*((_QWORD *)a4 + 5), 18);
       }
@@ -234,21 +227,21 @@ LABEL_69:
     }
     goto LABEL_73;
   }
-  if ( (_DWORD)a3 != 512 )
+  if ( a3 != 512 )
   {
-    if ( (_DWORD)a3 != 513 )
+    if ( a3 != 513 )
     {
-      if ( (_DWORD)a3 == 514 )
+      if ( a3 == 514 )
       {
         goto LABEL_63;
       }
-      if ( (_DWORD)a3 != 515 && (_DWORD)a3 != 516 )
+      if ( a3 != 515 && a3 != 516 )
       {
-        if ( (_DWORD)a3 == 517 )
+        if ( a3 == 517 )
         {
           goto LABEL_63;
         }
-        if ( (unsigned int)(a3 - 518) > 1 )
+        if ( a3 - 518 > 1 )
         {
           goto LABEL_62;
         }
@@ -278,14 +271,14 @@ LABEL_82:
     }
     if ( v11 )
     {
-      SetWakeBit((__int64)a2, v11, a3, (__int64)a4);
+      SetWakeBit((__int64)a2, v11);
     }
     *((_QWORD *)a2 + 170) |= 0x80000000uLL;
     EtwTraceProcessWindowInfo((__int64)a2);
     if ( a4 )
     {
       v20 = a2;
-      if ( v7 == 255 )
+      if ( a3 == 255 )
       {
         v20 = *(struct tagTHREADINFO **)(HMValidateHandleNoSecure(*((_QWORD *)a4 + 5), 18) + 16);
         if ( v20 != a2 )

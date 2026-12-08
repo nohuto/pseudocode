@@ -16,9 +16,6 @@ void __fastcall Control_EP_StartMapping(__int64 a1)
   __int64 v4; // rcx
   bool v5; // zf
   KSPIN_LOCK *v6; // rcx
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
 
   v2 = 0;
   if ( KeGetCurrentIrql() != 2 )
@@ -44,7 +41,7 @@ void __fastcall Control_EP_StartMapping(__int64 a1)
     {
       *(_DWORD *)(a1 + 108) = 3;
       KeReleaseSpinLock(v6, v3);
-      Control_MapTransfer(a1, v7, v8, v9);
+      Control_MapTransfer(a1);
     }
   }
   else

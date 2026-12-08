@@ -53,7 +53,7 @@ __int64 __fastcall CRenderingTechnique::CreateSurfaceDrawListBrushForIntermediat
     v9 = 1;
   }
   v10 = *((_BYTE *)a3 + 104);
-  v11 = CThreadLocalObjectCache<CSurfaceDrawListBrush,CSurfaceDrawListBrush>::Alloc((__int64)this, v7);
+  v11 = CThreadLocalObjectCache<CSurfaceDrawListBrush,CSurfaceDrawListBrush>::Alloc();
   if ( v11
     && (v26 = v10,
         v27 = v8,

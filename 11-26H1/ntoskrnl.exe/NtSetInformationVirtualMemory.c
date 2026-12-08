@@ -41,7 +41,7 @@ NTSTATUS NtSetInformationVirtualMemory(
 {
   char v9; // r8
   unsigned int ULongFromUser; // ebx
-  __int64 v11; // rcx
+  ULONG v11; // ecx
   struct _KTHREAD *CurrentThread; // rdx
   ULONG_PTR Process; // rax
   int v14; // esi
@@ -190,7 +190,7 @@ LABEL_10:
   }
   if ( VmInformationClass == 2 )
   {
-    if ( (_DWORD)v11 && ((unsigned __int8)VmInformation & 3) != 0 )
+    if ( v11 && ((unsigned __int8)VmInformation & 3) != 0 )
     {
       goto LABEL_10;
     }
@@ -217,7 +217,7 @@ LABEL_10:
   }
   else if ( VmInformationClass == 8 )
   {
-    if ( (_DWORD)v11 && ((unsigned __int8)VmInformation & 3) != 0 )
+    if ( v11 && ((unsigned __int8)VmInformation & 3) != 0 )
     {
       goto LABEL_10;
     }
@@ -256,7 +256,7 @@ LABEL_10:
   {
     result = ObpReferenceObjectByHandleWithTag(
                (ULONG_PTR)ProcessHandle,
-               8u,
+               8,
                (__int64)PsProcessType,
                PreviousMode,
                'fPmM',
@@ -274,7 +274,7 @@ LABEL_10:
   P = v60;
   if ( NumberOfEntries > 0x10 )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v11);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = (unsigned __int64 *)ExAllocatePoolMm(
                                    64LL,
                                    16 * NumberOfEntries,
@@ -300,7 +300,7 @@ LABEL_10:
   }
   if ( LODWORD(Address[0]) > 0x10 )
   {
-    v35 = MmGetCurrentProcessorColor(v11);
+    v35 = MmGetCurrentProcessorColor();
     P = ExAllocatePoolMm(64LL, v36, 1917676877LL, v35 | 0x80000000);
     if ( !P )
     {
@@ -312,7 +312,7 @@ LABEL_10:
   if ( !Source[1]
     || (v27 = ObpReferenceObjectByHandleWithTag(
                 (ULONG_PTR)Source[1],
-                1u,
+                1,
                 (__int64)MmSectionObjectType,
                 v39,
                 'fPmM',

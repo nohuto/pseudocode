@@ -17,8 +17,7 @@ void __fastcall Windows::Internal::AsyncOperation<Windows::Foundation::IAsyncOpe
 {
   bool v4; // cl
   int v5; // eax
-  __int64 v6; // r8
-  signed __int32 v7; // edx
+  signed __int32 v6; // edx
 
   if ( (_DWORD)a2 == 2 )
   {
@@ -63,15 +62,14 @@ void __fastcall Windows::Internal::AsyncOperation<Windows::Foundation::IAsyncOpe
       {
         return;
       }
-      v7 = *(_DWORD *)(a1 + 276);
+      v6 = *(_DWORD *)(a1 + 276);
     }
     else
     {
-      v7 = v5;
+      v6 = v5;
     }
     Windows::Internal::AsyncOperation<Windows::Foundation::IAsyncOperation<Windows::Foundation::Collections::IVectorView<Windows::Storage::Pickers::UpdateFilesResult *> *>,Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Foundation::Collections::IVectorView<Windows::Storage::Pickers::UpdateFilesResult *> *>,CUpdateFilesAsyncVectorViewResult,Windows::Internal::ComTaskPoolHandler,Windows::Internal::INilDelegate,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::_AfterExecute(
       (volatile signed __int32 *)a1,
-      v7,
       v6);
   }
 }

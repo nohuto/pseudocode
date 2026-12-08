@@ -32,32 +32,31 @@ __int64 __fastcall MiObtainSectionForDriver(
   PVOID *i; // r8
   __int64 v13; // rcx
   PVOID v14; // rbp
-  __int64 v15; // rcx
-  __int64 v16; // rax
-  UNICODE_STRING v17; // xmm0
+  __int64 v15; // rax
+  UNICODE_STRING v16; // xmm0
   struct _LIST_ENTRY *Blink; // r15
   struct _LIST_ENTRY **p_Blink; // r13
-  struct _LIST_ENTRY *v20; // rbp
+  struct _LIST_ENTRY *v19; // rbp
   __int64 Flink; // rcx
   __int64 BaseLoaderPortion; // rax
-  __int64 v24; // r8
-  int v25; // [rsp+20h] [rbp-58h]
-  int v26; // [rsp+24h] [rbp-54h]
+  __int64 v23; // r8
+  int v24; // [rsp+20h] [rbp-58h]
+  int v25; // [rsp+24h] [rbp-54h]
   PVOID Object[10]; // [rsp+28h] [rbp-50h] BYREF
   PCUNICODE_STRING String1; // [rsp+80h] [rbp+8h]
-  signed __int32 v31; // [rsp+98h] [rbp+20h] BYREF
+  signed __int32 v30; // [rsp+98h] [rbp+20h] BYREF
 
-  v31 = a4;
+  v30 = a4;
   String1 = a1;
   v5 = 0;
   Object[0] = 0LL;
   v6 = 0LL;
   SectionForDriver = 0;
   TempLoaderEntry = 0LL;
-  v25 = a4 & 0x40000000;
+  v24 = a4 & 0x40000000;
   v9 = 0LL;
   *a5 = 0LL;
-  v26 = a4 & 8;
+  v25 = a4 & 8;
   while ( 1 )
   {
     while ( v5 < 2 )
@@ -78,12 +77,12 @@ __int64 __fastcall MiObtainSectionForDriver(
         while ( 1 )
         {
           v6 = (__int64)Blink;
-          v20 = Blink;
+          v19 = Blink;
           if ( RtlEqualUnicodeString(a1, (PCUNICODE_STRING)&Blink[4].Blink, 1u) )
           {
             break;
           }
-          if ( !v25 || !v9 || (Flink = (__int64)Blink[7].Flink) == 0 || v9 != MiSectionControlArea(Flink) )
+          if ( !v24 || !v9 || (Flink = (__int64)Blink[7].Flink) == 0 || v9 != MiSectionControlArea(Flink) )
           {
             Blink = Blink->Flink;
             a1 = String1;
@@ -100,14 +99,14 @@ __int64 __fastcall MiObtainSectionForDriver(
           break;
         }
         BaseLoaderPortion = MiGetBaseLoaderPortion(v6);
-        if ( !_bittest(&v31, 0x1Eu) && (*(_DWORD *)(BaseLoaderPortion + 184) & 0x80u) != 0 )
+        if ( !_bittest(&v30, 0x1Eu) && (*(_DWORD *)(BaseLoaderPortion + 184) & 0x80u) != 0 )
         {
           SectionForDriver = -1073740608;
-          v6 = v24;
+          v6 = v23;
         }
-        else if ( v26 != (_DWORD)v24 && v20[8].Blink != (struct _LIST_ENTRY *)1 )
+        else if ( v25 != (_DWORD)v23 && v19[8].Blink != (struct _LIST_ENTRY *)1 )
         {
-          ++WORD2(v20[6].Blink);
+          ++WORD2(v19[6].Blink);
         }
 LABEL_37:
         if ( TempLoaderEntry )
@@ -128,7 +127,7 @@ LABEL_26:
     if ( TempLoaderEntry )
     {
       v10 = MiGetBaseLoaderPortion((__int64)TempLoaderEntry);
-      MiUpdateDriverLoadInProgress(v11, 0LL, 0LL, 0);
+      MiUpdateDriverLoadInProgress(v11, 0LL, 0, 0);
       if ( *(_QWORD *)((*(_QWORD *)(v9 + 96) & 0xFFFFFFFFFFFFFFF8uLL) + 32)
         && (*(_DWORD *)(v9 + 56) & 0x8000) != 0
         && (*(_DWORD *)(v9 + 56) & 0x20) != 0
@@ -153,35 +152,30 @@ LABEL_35:
       return (unsigned int)SectionForDriver;
     }
     MmReleaseLoadLock(0LL);
-    SectionForDriver = MiCreateSectionForDriver(a2, a3, v31, Object);
+    SectionForDriver = MiCreateSectionForDriver(a2, a3, v30, Object);
     if ( SectionForDriver < 0 )
     {
       goto LABEL_41;
     }
     v14 = Object[0];
     v9 = MiSectionControlArea((__int64)Object[0]);
-    v15 = *(_QWORD *)v9;
-    v16 = *(_QWORD *)(*(_QWORD *)v9 + 56LL);
-    if ( *(__int16 *)(v16 + 46) < 0 )
+    v15 = *(_QWORD *)(*(_QWORD *)v9 + 56LL);
+    if ( *(__int16 *)(v15 + 46) < 0 && *(_DWORD *)(v15 + 32) == 1 )
     {
-      v15 = 1LL;
-      if ( *(_DWORD *)(v16 + 32) == 1 )
-      {
-        ObDereferenceObjectDeferDeleteWithTag(v14, 'cSmM');
-        SectionForDriver = -1073741800;
+      ObDereferenceObjectDeferDeleteWithTag(v14, 'cSmM');
+      SectionForDriver = -1073741800;
 LABEL_41:
-        MmAcquireLoadLock();
-        return (unsigned int)SectionForDriver;
-      }
+      MmAcquireLoadLock();
+      return (unsigned int)SectionForDriver;
     }
-    TempLoaderEntry = MiAllocateTempLoaderEntry(v15);
+    TempLoaderEntry = MiAllocateTempLoaderEntry();
     if ( !TempLoaderEntry )
     {
       break;
     }
-    v17 = *String1;
+    v16 = *String1;
     *((_QWORD *)TempLoaderEntry + 14) = v14;
-    *(UNICODE_STRING *)(TempLoaderEntry + 18) = v17;
+    *(UNICODE_STRING *)(TempLoaderEntry + 18) = v16;
     MmAcquireLoadLock();
     a1 = String1;
   }

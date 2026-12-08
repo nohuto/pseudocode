@@ -65,14 +65,14 @@ __int64 __fastcall MiTradeActivePage(const __m128i *a1, unsigned __int64 a2, uns
     v24 = v13;
     if ( (unsigned __int64)v9 >= v10 && (unsigned __int64)v9 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v22 = MiSanitizeShadowPxe(0LL, (__int64)&v24);
+      v22 = MiSanitizeShadowPxe();
       v13 = v24;
       v12 = v22;
     }
     *v9 = v13;
     if ( v12 )
     {
-      MiWritePteShadow(((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, v13);
+      MiWritePteShadow(((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
     }
     v14 = 1;
     v15 = a4;
@@ -133,14 +133,14 @@ LABEL_8:
     v20 = 0;
     if ( (unsigned __int64)v9 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v9 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v23 = MiSanitizeShadowPxe(0LL, (__int64)&v24);
+      v23 = MiSanitizeShadowPxe();
       v19 = v24;
       v20 = v23;
     }
     *v9 = v19;
     if ( v20 )
     {
-      MiWritePteShadow(((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, v19);
+      MiWritePteShadow(((a3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
     }
     MiFlushSingleTbEntry(a3, a4, 64);
   }

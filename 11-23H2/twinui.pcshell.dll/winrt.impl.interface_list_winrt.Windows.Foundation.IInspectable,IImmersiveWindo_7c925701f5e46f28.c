@@ -16,7 +16,7 @@ __int64 __fastcall winrt::impl::interface_list<winrt::Windows::Foundation::IInsp
   __int64 v6; // r8
   __int64 v7; // r8
 
-  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IInspectable>, a1) )
+  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IInspectable>) )
   {
     return (v3 + 40) & -(__int64)(v3 != 0);
   }

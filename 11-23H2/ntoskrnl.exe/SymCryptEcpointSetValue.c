@@ -23,7 +23,7 @@ __int64 __fastcall SymCryptEcpointSetValue(
         int a4,
         __int64 a5,
         _BYTE *a6,
-        unsigned int a7,
+        int a7,
         _DWORD *a8,
         __int64 a9)
 {

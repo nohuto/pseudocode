@@ -9,35 +9,26 @@
  *     _guard_dispatch_icall$thunk$10345483385596137414
  */
 
-__int64 __fastcall CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_10_::_lambda_3___(
-        __int64 a1,
-        __int64 *a2)
+__int64 CChainingHelper::RunForAllAxes__CChainingHelper::UpdateConfigurationIfDirty_::_10_::_lambda_3___()
 {
-  int v2; // ebx
-  __int64 v4; // rdi
-  __int64 v5; // r9
+  int v0; // ebx
+  __int64 v1; // rdi
   unsigned int TemporaryConfigurationAxis; // eax
-  __int64 v7; // r10
+  __int64 v3; // r10
   __int64 result; // rax
 
-  v2 = 0;
-  v4 = 0LL;
+  v0 = 0;
+  v1 = 0LL;
   do
   {
-    v5 = *a2;
-    LOBYTE(v5) = (*(_BYTE *)(v4 + *a2) & 2) != 0;
-    TemporaryConfigurationAxis = anonymous_namespace_::GetTemporaryConfigurationAxis(
-                                   v2,
-                                   (__int64)a2,
-                                   *(unsigned int *)(v4 + *a2 + 4),
-                                   v5);
-    result = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)(v7 + 72) + 200LL))(
-               v7 + 72,
+    TemporaryConfigurationAxis = anonymous_namespace_::GetTemporaryConfigurationAxis(v0);
+    result = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)(v3 + 72) + 200LL))(
+               v3 + 72,
                TemporaryConfigurationAxis,
                0LL);
-    ++v2;
-    v4 += 12LL;
+    ++v0;
+    v1 += 12LL;
   }
-  while ( v2 < 3 );
+  while ( v0 < 3 );
   return result;
 }

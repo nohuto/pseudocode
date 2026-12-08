@@ -21,7 +21,7 @@ void __fastcall ObpFreeWorkItemBlock(_SLIST_ENTRY *P)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v3 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&ObpStackTraceLock, 0LL);
   v5 = v3;
   if ( v4 )

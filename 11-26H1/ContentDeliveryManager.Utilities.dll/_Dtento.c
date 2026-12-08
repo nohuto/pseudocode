@@ -30,7 +30,7 @@ double __fastcall Dtento(double *a1, int a2, _DWORD *a3)
   }
   else
   {
-    Xp_setw((__int64)v7, 3, (__int64)a3);
+    Xp_setw((__int64)v7, 3, 10.0);
   }
   while ( 1 )
   {

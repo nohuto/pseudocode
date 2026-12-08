@@ -25,7 +25,7 @@ __int64 __fastcall wil::com_ptr_t<CDCompVirtualDesktopThumbnail,wil::err_returnc
   {
     return 0LL;
   }
-  if ( InlineIsEqualGUID(&GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &GUID_00000000_0000_0000_c000_000000000046, a2) )
+  if ( InlineIsEqualGUID(&GUID_47267895_a4f8_4012_9e98_087c619e7cfc, &GUID_00000000_0000_0000_c000_000000000046) )
   {
     *v4 = v5;
     (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);

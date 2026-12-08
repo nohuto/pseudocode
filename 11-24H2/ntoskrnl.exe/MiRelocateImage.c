@@ -467,7 +467,7 @@ LABEL_72:
           }
           if ( (MiFlags & 0x2000) == 0
             || (*(_DWORD *)(v16 + 92) & 0xC0000) == 0
-            || (Config = SeSetImageBaseAddress(*(_QWORD *)(v58 + 40) & 0xFFFFFFFFFFFFFFF8uLL, v71), Config >= 0) )
+            || (Config = SeSetImageBaseAddress(*(_QWORD *)(v58 + 40) & 0xFFFFFFFFFFFFFFF8uLL), Config >= 0) )
           {
             if ( a4 )
             {

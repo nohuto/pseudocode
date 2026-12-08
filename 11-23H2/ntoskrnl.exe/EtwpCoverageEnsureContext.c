@@ -151,7 +151,7 @@ LABEL_43:
   }
   v11 = 4 * EtwpCoverageEntryCount;
   v25 = 4LL * (unsigned int)EtwpCoverageEntryCount;
-  v10 = MmCreateSection(v3 + 1, 983071LL, 0LL, &v25, 4u, 0x8000000, 0LL, 0LL);
+  v10 = MmCreateSection(v3 + 1, 983071LL, 0LL, &v25, 4, 0x8000000, 0LL, 0LL);
   if ( v10 < 0 )
   {
     goto LABEL_43;

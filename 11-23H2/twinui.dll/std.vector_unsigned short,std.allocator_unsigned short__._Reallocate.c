@@ -13,7 +13,7 @@ char *__fastcall std::vector<unsigned short>::_Reallocate(__int64 a1, unsigned _
   __int64 v5; // rdi
   char *result; // rax
 
-  v4 = (char *)std::_Allocate<unsigned short>(a2, 0LL);
+  v4 = (char *)std::_Allocate<unsigned short>(a2);
   memmove_0(v4, *(const void **)a1, 2 * ((__int64)(*(_QWORD *)(a1 + 8) - *(_QWORD *)a1) >> 1));
   v5 = (__int64)(*(_QWORD *)(a1 + 8) - *(_QWORD *)a1) >> 1;
   if ( *(_QWORD *)a1 )

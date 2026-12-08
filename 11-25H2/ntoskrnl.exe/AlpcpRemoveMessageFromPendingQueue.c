@@ -20,7 +20,7 @@ __int64 __fastcall AlpcpRemoveMessageFromPendingQueue(__int64 a1)
   __int64 result; // rax
 
   v1 = *(_QWORD *)(a1 + 16);
-  v3 = KeAbPreAcquire(v1 + 176, 0LL, 0LL);
+  v3 = KeAbPreAcquire(v1 + 176, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v1 + 176), 0LL) )
   {

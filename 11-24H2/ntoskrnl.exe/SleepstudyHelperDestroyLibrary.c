@@ -34,7 +34,7 @@ __int64 __fastcall SleepstudyHelperDestroyLibrary(ULONG *a1)
   v1 = 0;
   if ( a1 )
   {
-    v3 = KeAbPreAcquire((__int64)&SshpLibraryListLock, 0LL, 0LL);
+    v3 = KeAbPreAcquire((__int64)&SshpLibraryListLock, 0LL);
     v4 = _interlockedbittestandset64((volatile signed __int32 *)&SshpLibraryListLock, 0LL);
     v5 = v3;
     if ( v4 )
@@ -75,7 +75,7 @@ LABEL_25:
       *(_QWORD *)(v10 + 8) = v8;
       SshpCacheRemoveBlocker((__int64)a1, v9[14]);
       v11 = &SshpBlockerCollections + 6 * *((int *)v9 + 10);
-      v12 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+      v12 = KeAbPreAcquire((__int64)v11, 0LL);
       v13 = v12;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
       {

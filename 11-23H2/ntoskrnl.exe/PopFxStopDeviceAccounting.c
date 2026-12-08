@@ -50,13 +50,12 @@ void PopFxStopDeviceAccounting()
   char v26; // [rsp+38h] [rbp-D0h]
   unsigned __int16 *v27; // [rsp+40h] [rbp-C8h]
   _QWORD DestinationString[3]; // [rsp+48h] [rbp-C0h] BYREF
-  _OWORD v29[6]; // [rsp+68h] [rbp-A0h] BYREF
-  _OWORD v30[2]; // [rsp+C8h] [rbp-40h] BYREF
-  __int64 v31; // [rsp+E8h] [rbp-20h]
-  _OWORD v32[2]; // [rsp+F0h] [rbp-18h] BYREF
-  __int64 v33; // [rsp+110h] [rbp+8h]
+  _OWORD v29[8]; // [rsp+68h] [rbp-A0h] BYREF
+  __int64 v30; // [rsp+E8h] [rbp-20h]
+  _OWORD v31[2]; // [rsp+F0h] [rbp-18h] BYREF
+  __int64 v32; // [rsp+110h] [rbp+8h]
 
-  memset(v29, 0, sizeof(v29));
+  memset(v29, 0, 0x60uLL);
   v0 = 0;
   *(_OWORD *)&DestinationString[1] = 0LL;
   if ( PopFxAccountingGroup )
@@ -185,13 +184,13 @@ void PopFxStopDeviceAccounting()
     v17 = KeAcquireSpinLockRaiseToDpc(&PopFxGlobalDeviceAccountingLock);
     v18 = qword_140C3EE10;
     v19 = qword_140C3EE18;
-    v32[0] = xmmword_140C3EE20;
+    v31[0] = xmmword_140C3EE20;
     v20 = v17;
-    v32[1] = xmmword_140C3EE30;
-    v33 = qword_140C3EE40;
-    v30[0] = xmmword_140C3EE48;
-    v30[1] = xmmword_140C3EE58;
-    v31 = qword_140C3EE68;
+    v31[1] = xmmword_140C3EE30;
+    v32 = qword_140C3EE40;
+    v29[6] = xmmword_140C3EE48;
+    v29[7] = xmmword_140C3EE58;
+    v30 = qword_140C3EE68;
     KxReleaseSpinLock((volatile signed __int64 *)&PopFxGlobalDeviceAccountingLock);
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -210,6 +209,6 @@ void PopFxStopDeviceAccounting()
       }
     }
     __writecr8(v20);
-    PopDiagTraceFxGlobalDeviceAccounting(v18, v19, (__int64)v32, (__int64)v30);
+    PopDiagTraceFxGlobalDeviceAccounting(v18, v19, (__int64)v31);
   }
 }

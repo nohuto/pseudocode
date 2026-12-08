@@ -159,7 +159,7 @@ char *__fastcall MiComputeCacheAttributeSpeeds(_QWORD *a1)
         }
         else
         {
-          HardwareDescriptor = MiAllocateHardwareDescriptor(a1, 0LL, (__int64)v18, (__int64)v21);
+          HardwareDescriptor = MiAllocateHardwareDescriptor(a1);
         }
         v25 = HardwareDescriptor;
         v26 = (unsigned __int64 *)v66;

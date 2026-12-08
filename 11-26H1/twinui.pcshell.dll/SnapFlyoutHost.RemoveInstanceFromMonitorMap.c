@@ -16,39 +16,34 @@ void __fastcall SnapFlyoutHost::RemoveInstanceFromMonitorMap(__int64 a1, __int64
 {
   __int64 v5; // rbx
   int v6; // edi
-  __int64 v7; // rdx
-  __int64 v8; // rax
-  __int64 v9; // rcx
-  __int64 v10; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v7; // rax
+  __int64 v8; // rcx
+  __int64 v9; // [rsp+40h] [rbp+18h] BYREF
 
-  v10 = a3;
+  v9 = a3;
   if ( (unsigned int)winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::SnapControlType(a2) == 2 )
   {
     v5 = **(_QWORD **)(a1 + 144);
 LABEL_3:
-    v10 = v5;
+    v9 = v5;
     while ( v5 != *(_QWORD *)(a1 + 144) )
     {
       v6 = winrt::impl::consume_Windows_Internal_Shell_WindowManagementEvents_IArrangedWindowResizeStartedEventArgs<winrt::Windows::Internal::Shell::WindowManagementEvents::IArrangedWindowResizeStartedEventArgs>::ProgressRequest((__int64 *)(v5 + 40));
       if ( v6 == (unsigned int)winrt::impl::consume_Windows_Internal_Shell_WindowManagementEvents_IArrangedWindowResizeStartedEventArgs<winrt::Windows::Internal::Shell::WindowManagementEvents::IArrangedWindowResizeStartedEventArgs>::ProgressRequest(a2) )
       {
-        v10 = v5;
-        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(
-          &v10,
-          v7);
-        v8 = std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstring const,winrt::hstring>>>::_Extract(
+        v9 = v5;
+        std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(&v9);
+        v7 = std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstring const,winrt::hstring>>>::_Extract(
                (_QWORD *)(a1 + 144),
                v5);
         std::_Tree_node<std::pair<HMONITOR__ * const,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance>,void *>::_Freenode<std::allocator<std::_Tree_node<std::pair<HMONITOR__ * const,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance>,void *>>>(
-          v9,
-          v8);
-        v5 = v10;
+          v8,
+          v7);
+        v5 = v9;
         goto LABEL_3;
       }
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(
-        &v10,
-        v7);
-      v5 = v10;
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(&v9);
+      v5 = v9;
     }
   }
 }

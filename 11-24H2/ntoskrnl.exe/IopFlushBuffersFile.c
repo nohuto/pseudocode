@@ -101,7 +101,7 @@ LABEL_5:
         v15 = (Flags & 4) != 0;
         v16 = KeGetCurrentThread();
         --v16->KernelApcDisable;
-        v17 = (char *)KeAbPreAcquire((__int64)&v9->Lock, 0LL, 0LL);
+        v17 = (char *)KeAbPreAcquire((__int64)&v9->Lock, 0LL);
         LOBYTE(v32[0]) = 0;
         if ( _InterlockedExchange((volatile __int32 *)&v9->Busy, 1) )
         {

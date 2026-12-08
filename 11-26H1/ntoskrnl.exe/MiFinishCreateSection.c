@@ -30,7 +30,7 @@ __int64 __fastcall MiFinishCreateSection(__int64 a1)
   int v16; // edx
   int v17; // ecx
   int inserted; // edi
-  unsigned int v19; // eax
+  int v19; // eax
   __int64 v20; // rcx
   __int64 v21; // rcx
   int v22; // [rsp+20h] [rbp-48h]
@@ -79,7 +79,7 @@ __int64 __fastcall MiFinishCreateSection(__int64 a1)
         ObfDereferenceObjectWithTag(*(PVOID *)(a1 + 56), 'CSmM');
         PerSessionProtos = -1073741788;
 LABEL_21:
-        MiDereferenceFailedControlArea((unsigned int *)a1);
+        MiDereferenceFailedControlArea((int *)a1);
         return (unsigned int)PerSessionProtos;
       }
     }

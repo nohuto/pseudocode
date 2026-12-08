@@ -71,7 +71,7 @@ void __fastcall xxxMetricsRecalc(char a1, int a2, int a3, int a4, int a5, int a6
   v9 = gptiCurrent;
   v10 = BuildHwndList(
           *(ShellWindowManagement **)(*(_QWORD *)(*(_QWORD *)(gptiCurrent + 472LL) + 24LL) + 112LL),
-          (const struct tagWND *)3,
+          3,
           0LL,
           1);
   v46 = v10;

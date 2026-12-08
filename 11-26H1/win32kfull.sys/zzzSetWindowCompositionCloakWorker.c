@@ -12,89 +12,82 @@
  *     NextOwnedWindow
  */
 
-__int64 __fastcall zzzSetWindowCompositionCloakWorker(const struct tagWND *a1, unsigned int a2, __int64 a3, __int64 a4)
+__int64 __fastcall zzzSetWindowCompositionCloakWorker(const struct tagWND *a1, unsigned int a2)
 {
-  int v5; // ebp
-  __int64 v7; // rdx
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // r8
-  __int64 v13; // r9
+  int v3; // ebp
+  __int64 v5; // rdx
   struct tagWND *NextComponentWindow; // rbx
-  __int64 v15; // r8
-  struct tagWND *v16; // rdx
+  __int64 v8; // r8
+  struct tagWND *v9; // rdx
   _QWORD *i; // rcx
   const struct tagWND *j; // rbx
-  const struct tagWND *v19; // rcx
-  const struct tagWND *v20; // rax
+  const struct tagWND *v12; // rcx
+  const struct tagWND *v13; // rax
   bool k; // zf
-  const struct tagWND *v22; // rcx
-  const struct tagWND *v23; // rax
+  const struct tagWND *v15; // rcx
+  const struct tagWND *v16; // rax
   bool m; // zf
-  __int64 v25; // r8
-  __int64 v26; // r9
   _QWORD *OwnedWindow; // rax
-  _QWORD *v28; // rsi
+  _QWORD *v19; // rsi
 
-  v5 = 0;
-  v7 = (*(unsigned __int8 *)(*((_QWORD *)a1 + 5) + 233LL) >> 4) & 2 | 1u;
+  v3 = 0;
+  v5 = (*(unsigned __int8 *)(*((_QWORD *)a1 + 5) + 233LL) >> 4) & 2 | 1u;
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 233LL) & 0x40) == 0 )
   {
-    v7 = (*(unsigned __int8 *)(*((_QWORD *)a1 + 5) + 233LL) >> 4) & 2;
+    v5 = (*(unsigned __int8 *)(*((_QWORD *)a1 + 5) + 233LL) >> 4) & 2;
   }
-  if ( a2 != (_DWORD)v7 )
+  if ( a2 != (_DWORD)v5 )
   {
-    zzzUpdateWindowCloak((__int64)a1, v7, a2, a4);
-    if ( !(unsigned int)CoreWindowProp::IsHost(a1, v9, v10, v11) )
+    zzzUpdateWindowCloak((__int64)a1, v5, a2);
+    if ( !(unsigned int)CoreWindowProp::IsHost(a1) )
     {
       goto LABEL_9;
     }
-    NextComponentWindow = CoreWindowProp::GetNextComponentWindow(a1, 0LL, v12, v13);
+    NextComponentWindow = CoreWindowProp::GetNextComponentWindow(a1, 0LL);
     if ( !NextComponentWindow )
     {
       goto LABEL_9;
     }
     do
     {
-      v15 = *((_QWORD *)NextComponentWindow + 13);
-      v16 = NextComponentWindow;
-      for ( i = 0LL; ; i = v28 )
+      v8 = *((_QWORD *)NextComponentWindow + 13);
+      v9 = NextComponentWindow;
+      for ( i = 0LL; ; i = v19 )
       {
-        OwnedWindow = NextOwnedWindow(i, v16, v15);
-        v28 = OwnedWindow;
+        OwnedWindow = NextOwnedWindow(i, v9, v8);
+        v19 = OwnedWindow;
         if ( !OwnedWindow )
         {
           break;
         }
-        v5 = zzzSetWindowCompositionCloakWorker(OwnedWindow, a2);
-        if ( v5 < 0 )
+        v3 = zzzSetWindowCompositionCloakWorker(OwnedWindow, a2);
+        if ( v3 < 0 )
         {
           break;
         }
-        v15 = *((_QWORD *)a1 + 13);
-        v16 = a1;
+        v8 = *((_QWORD *)a1 + 13);
+        v9 = a1;
       }
-      NextComponentWindow = CoreWindowProp::GetNextComponentWindow(a1, NextComponentWindow, v25, v26);
+      NextComponentWindow = CoreWindowProp::GetNextComponentWindow(a1, NextComponentWindow);
     }
     while ( NextComponentWindow );
-    if ( v5 >= 0 )
+    if ( v3 >= 0 )
     {
 LABEL_9:
       for ( j = *(const struct tagWND **)(*((_QWORD *)a1 + 13) + 112LL); j; j = (const struct tagWND *)*((_QWORD *)j + 11) )
       {
-        v19 = (const struct tagWND *)*((_QWORD *)j + 15);
-        v20 = j;
-        for ( k = j == v19; !k; k = v19 == *((const struct tagWND **)j + 13) )
+        v12 = (const struct tagWND *)*((_QWORD *)j + 15);
+        v13 = j;
+        for ( k = j == v12; !k; k = v12 == *((const struct tagWND **)j + 13) )
         {
-          v20 = v19;
-          if ( !v19 )
+          v13 = v12;
+          if ( !v12 )
           {
             break;
           }
-          v19 = (const struct tagWND *)*((_QWORD *)v19 + 13);
+          v12 = (const struct tagWND *)*((_QWORD *)v12 + 13);
         }
-        if ( a1 == v20 )
+        if ( a1 == v13 )
         {
           break;
         }
@@ -102,8 +95,8 @@ LABEL_9:
 LABEL_15:
       if ( j )
       {
-        v5 = zzzSetWindowCompositionCloakWorker(j, a2);
-        if ( v5 >= 0 )
+        v3 = zzzSetWindowCompositionCloakWorker(j, a2);
+        if ( v3 >= 0 )
         {
           while ( 1 )
           {
@@ -112,18 +105,18 @@ LABEL_15:
             {
               break;
             }
-            v22 = (const struct tagWND *)*((_QWORD *)j + 15);
-            v23 = j;
-            for ( m = j == v22; !m; m = v22 == *((const struct tagWND **)j + 13) )
+            v15 = (const struct tagWND *)*((_QWORD *)j + 15);
+            v16 = j;
+            for ( m = j == v15; !m; m = v15 == *((const struct tagWND **)j + 13) )
             {
-              v23 = v22;
-              if ( !v22 )
+              v16 = v15;
+              if ( !v15 )
               {
                 break;
               }
-              v22 = (const struct tagWND *)*((_QWORD *)v22 + 13);
+              v15 = (const struct tagWND *)*((_QWORD *)v15 + 13);
             }
-            if ( a1 == v23 )
+            if ( a1 == v16 )
             {
               goto LABEL_15;
             }
@@ -132,5 +125,5 @@ LABEL_15:
       }
     }
   }
-  return (unsigned int)v5;
+  return (unsigned int)v3;
 }

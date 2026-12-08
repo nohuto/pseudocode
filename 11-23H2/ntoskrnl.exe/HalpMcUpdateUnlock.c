@@ -16,7 +16,7 @@ __int64 HalpMcUpdateUnlock()
   v0 = 0;
   if ( HalpMcUpdateData && HalpMcUpdateDataCharged )
   {
-    MmUnlockPreChargedPagedPool((unsigned __int64)HalpMcUpdateData, (unsigned int)HalpMcUpdateDataSize);
+    MmUnlockPreChargedPagedPool((unsigned __int64)HalpMcUpdateData);
   }
   if ( HalpMcUpdateUnlockFunc )
   {

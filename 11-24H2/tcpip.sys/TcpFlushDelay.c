@@ -38,25 +38,24 @@ __int64 __fastcall TcpFlushDelay(unsigned int a1, __int64 a2)
   __int64 v12; // rdx
   int v13; // ecx
   bool v14; // r15
-  __int64 v15; // rdx
-  __int64 v16; // rax
-  _QWORD *v17; // rcx
-  __int64 v18; // rcx
-  char *v19; // r13
-  unsigned __int64 v20; // r9
-  __int64 v21; // r9
-  __int64 v22; // r8
-  unsigned __int64 v23; // rcx
-  int v25; // r12d
+  __int64 v15; // rax
+  _QWORD *v16; // rcx
+  __int64 v17; // rcx
+  char *v18; // r13
+  unsigned __int64 v19; // r9
+  __int64 v20; // r9
+  __int64 v21; // r8
+  unsigned __int64 v22; // rcx
+  int v24; // r12d
   char *PartitionFromKey; // rax
-  __int64 v27; // rdx
-  __int64 v28; // rbx
-  _QWORD *v29; // rsi
-  __int64 v30; // r8
-  bool v31; // zf
-  __int64 v32; // [rsp+20h] [rbp-78h]
-  __int64 v33; // [rsp+28h] [rbp-70h]
-  _QWORD *v34; // [rsp+38h] [rbp-60h]
+  __int64 v26; // rdx
+  __int64 v27; // rbx
+  _QWORD *v28; // rsi
+  __int64 v29; // r8
+  bool v30; // zf
+  __int64 v31; // [rsp+20h] [rbp-78h]
+  __int64 v32; // [rsp+28h] [rbp-70h]
+  _QWORD *v33; // [rsp+38h] [rbp-60h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-58h] BYREF
 
   v2 = qword_14022D718;
@@ -79,7 +78,7 @@ __int64 __fastcall TcpFlushDelay(unsigned int a1, __int64 a2)
   {
     v8 = (_QWORD *)*v7;
     v9 = (__int64)(v7 - 88);
-    v34 = (_QWORD *)*v7;
+    v33 = (_QWORD *)*v7;
     KeAcquireSpinLockAtDpcLevel(v7 - 88);
     v10 = *(_DWORD *)(v9 + 124);
     v11 = *(_DWORD *)(v9 + 120) & 0xFFBFFFFF;
@@ -88,14 +87,14 @@ __int64 __fastcall TcpFlushDelay(unsigned int a1, __int64 a2)
     {
       if ( (v11 & 0x10000) != 0 )
       {
-        v21 = *(_QWORD *)(v9 + 32);
-        v22 = *(_QWORD *)(v9 + 920);
-        if ( v21 )
+        v20 = *(_QWORD *)(v9 + 32);
+        v21 = *(_QWORD *)(v9 + 920);
+        if ( v20 )
         {
-          if ( v22 )
+          if ( v21 )
           {
-            v23 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4;
-            if ( *(_DWORD *)(v21 + 32) == (_DWORD)v23 && *(_DWORD *)(v22 + 32) == (_DWORD)v23 )
+            v22 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4;
+            if ( *(_DWORD *)(v20 + 32) == (_DWORD)v22 && *(_DWORD *)(v21 + 32) == (_DWORD)v22 )
             {
               *(_DWORD *)(v9 + 120) &= ~0x10000u;
             }
@@ -105,16 +104,16 @@ __int64 __fastcall TcpFlushDelay(unsigned int a1, __int64 a2)
       v12 = *(unsigned __int16 *)(v9 + 804);
       if ( (v12 & 0x4000) != 0 )
       {
-        v25 = *(_DWORD *)(v9 + 444);
+        v24 = *(_DWORD *)(v9 + 444);
         PartitionFromKey = TcpGetPartitionFromKey(*(_QWORD *)(v9 + 64));
-        RngGetBufferRngPool((__int64)(PartitionFromKey + 80), v27, (char *)(v9 + 444));
+        RngGetBufferRngPool((__int64)(PartitionFromKey + 80), v26, (char *)(v9 + 444));
         if ( dword_140229424 && (!TcpipTraceFiltersExist || *(char *)(v9 + 804) < 0) )
         {
           LockHandle.LockQueue = 0LL;
           if ( unk_1402339C2 < 0 )
           {
-            LODWORD(v33) = *(_DWORD *)(v9 + 444);
-            LODWORD(v32) = v25;
+            LODWORD(v32) = *(_DWORD *)(v9 + 444);
+            LODWORD(v31) = v24;
             LockHandle.LockQueue.Lock = 0LL;
             LockHandle.LockQueue.Next = (_KSPIN_LOCK_QUEUE *)v9;
             McTemplateK0pqq_EtwWriteTransfer(
@@ -122,8 +121,8 @@ __int64 __fastcall TcpFlushDelay(unsigned int a1, __int64 a2)
               &TCP_FLOW_LABEL_REFRESH,
               (const GUID *)&LockHandle,
               v9,
-              v32,
-              v33);
+              v31,
+              v32);
           }
         }
         v12 = 49151LL;
@@ -143,20 +142,20 @@ __int64 __fastcall TcpFlushDelay(unsigned int a1, __int64 a2)
         }
         if ( (TcpStartedModules & 0x100) != 0 )
         {
-          v19 = (char *)TimerTable + 240 * v6;
-          if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart != *((_QWORD *)v19 + 3) )
+          v18 = (char *)TimerTable + 240 * v6;
+          if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart != *((_QWORD *)v18 + 3) )
           {
-            *((_QWORD *)v19 + 2) = TcpConvertPerformanceCounterToMicroseconds((__int64)TimerTable + 240 * v6);
-            *((_QWORD *)v19 + 3) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+            *((_QWORD *)v18 + 2) = TcpConvertPerformanceCounterToMicroseconds((__int64)TimerTable + 240 * v6);
+            *((_QWORD *)v18 + 3) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
           }
-          v20 = *((_QWORD *)v19 + 2);
-          v8 = v34;
+          v19 = *((_QWORD *)v18 + 2);
+          v8 = v33;
         }
         else
         {
-          v20 = TcpConvertPerformanceCounterToMicroseconds(0LL);
+          v19 = TcpConvertPerformanceCounterToMicroseconds(0LL);
         }
-        TcpTcbSend((PKSPIN_LOCK)v9, 2u, v5, v20 / 0x3E8);
+        TcpTcbSend((PKSPIN_LOCK)v9, 2u, v5, v19 / 0x3E8);
       }
       else if ( (v13 & 0x1000) != 0 )
       {
@@ -185,44 +184,44 @@ LABEL_34:
     }
     KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v9);
 LABEL_13:
-    TcpDereferenceTcb(v9, v15);
+    TcpDereferenceTcb(v9);
     v7 = v8;
   }
   while ( v8 );
   v2 = qword_14022D718;
 LABEL_15:
-  v16 = v5 << 6;
-  v17 = (_QWORD *)v2[8 * v5 + 3];
-  *(_QWORD *)((char *)v2 + v16 + 24) = 0LL;
-  *(_QWORD *)((char *)v2 + v16 + 32) = 0LL;
-  if ( v17 )
+  v15 = v5 << 6;
+  v16 = (_QWORD *)v2[8 * v5 + 3];
+  *(_QWORD *)((char *)v2 + v15 + 24) = 0LL;
+  *(_QWORD *)((char *)v2 + v15 + 32) = 0LL;
+  if ( v16 )
   {
     do
     {
-      v28 = (__int64)(v17 - 9);
+      v27 = (__int64)(v16 - 9);
       memset(&LockHandle, 0, sizeof(LockHandle));
-      v29 = (_QWORD *)*v17;
-      RtlAcquireWriteLockAtDpcLevel(*(v17 - 9), &LockHandle);
-      v31 = *(_BYTE *)(v28 + 165) == 0;
-      *(_BYTE *)(v28 + 164) = 0;
-      if ( !v31 )
+      v28 = (_QWORD *)*v16;
+      RtlAcquireWriteLockAtDpcLevel(*(v16 - 9), &LockHandle);
+      v30 = *(_BYTE *)(v27 + 165) == 0;
+      *(_BYTE *)(v27 + 164) = 0;
+      if ( !v30 )
       {
-        TcpCheckSynRcvdLimit(v28, v3, v30);
+        TcpCheckSynRcvdLimit(v27, v3, v29);
       }
       KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
-      v17 = v29;
+      v16 = v28;
     }
-    while ( v29 );
+    while ( v28 );
     v2 = qword_14022D718;
   }
   result = v5 << 6;
-  v18 = v2[8 * v5 + 5];
-  if ( v18 )
+  v17 = v2[8 * v5 + 5];
+  if ( v17 )
   {
     LOBYTE(a2) = 1;
     *(_QWORD *)((char *)v2 + result + 40) = 0LL;
     *(_QWORD *)((char *)v2 + result + 48) = 0LL;
-    return NetioDereferenceNetBufferListChain(v18, a2);
+    return NetioDereferenceNetBufferListChain(v17, a2);
   }
   return result;
 }

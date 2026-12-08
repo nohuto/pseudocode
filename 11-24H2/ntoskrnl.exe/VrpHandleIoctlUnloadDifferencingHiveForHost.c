@@ -61,7 +61,7 @@ __int64 __fastcall VrpHandleIoctlUnloadDifferencingHiveForHost(__int64 a1, unsig
     String1.Buffer = (wchar_t *)(a1 + 6);
     String1.MaximumLength = *(_WORD *)(a1 + 4);
     String1.Length = String1.MaximumLength;
-    v9 = KeAbPreAcquire((__int64)&VrpHostLoadedHivesLock, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)&VrpHostLoadedHivesLock, 0LL);
     v10 = _interlockedbittestandset64((volatile signed __int32 *)&VrpHostLoadedHivesLock, 0LL);
     v11 = v9;
     if ( v10 )
@@ -105,7 +105,7 @@ __int64 __fastcall VrpHandleIoctlUnloadDifferencingHiveForHost(__int64 a1, unsig
       v6 = v15;
       if ( v15 < 0 )
       {
-        v16 = KeAbPreAcquire((__int64)&VrpHostLoadedHivesLock, 0LL, 0LL);
+        v16 = KeAbPreAcquire((__int64)&VrpHostLoadedHivesLock, 0LL);
         v10 = _interlockedbittestandset64((volatile signed __int32 *)&VrpHostLoadedHivesLock, 0LL);
         v17 = v16;
         if ( v10 )

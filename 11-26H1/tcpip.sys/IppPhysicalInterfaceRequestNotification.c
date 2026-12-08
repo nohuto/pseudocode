@@ -12,8 +12,8 @@
 
 __int64 __fastcall IppPhysicalInterfaceRequestNotification(__int64 a1, __int64 a2)
 {
-  __int64 v4; // rdx
   char *Pool2; // rax
+  __int64 v5; // rdx
   __int64 v6; // r8
   _OWORD *v7; // rcx
   _OWORD *v8; // rax
@@ -24,9 +24,9 @@ __int64 __fastcall IppPhysicalInterfaceRequestNotification(__int64 a1, __int64 a
     return 3221225473LL;
   }
   if ( !*(_BYTE *)(*(_QWORD *)(a2 + 19528) + 51LL)
-    || (Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x138uLL, 'gnpI'), (v4 = (__int64)Pool2) == 0) )
+    || (Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x138uLL, 'gnpI'), (v5 = (__int64)Pool2) == 0) )
   {
-    IppDereferenceNsiClientContext(a2, v4);
+    IppDereferenceNsiClientContext(a2);
     return 3221225473LL;
   }
   v6 = 2LL;
@@ -51,7 +51,7 @@ __int64 __fastcall IppPhysicalInterfaceRequestNotification(__int64 a1, __int64 a
   while ( v6 );
   *v7 = *v8;
   *((_QWORD *)v7 + 2) = *((_QWORD *)v8 + 2);
-  *(_OWORD *)(v4 + 296) = *(_OWORD *)(a1 + 360);
-  NetioInsertWorkQueue(a2 + 22664, v4);
+  *(_OWORD *)(v5 + 296) = *(_OWORD *)(a1 + 360);
+  NetioInsertWorkQueue(a2 + 22664, v5);
   return 0LL;
 }

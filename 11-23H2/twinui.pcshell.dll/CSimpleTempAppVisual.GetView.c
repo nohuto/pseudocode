@@ -14,7 +14,7 @@ __int64 __fastcall CSimpleTempAppVisual::GetView(CSimpleTempAppVisual *this, con
   v3 = (_QWORD *)((char *)this + 24);
   if ( *v3 )
   {
-    return Microsoft::WRL::ComPtr<IObjectCollection>::CopyTo(v3, (__int64)a2, (__int64)a3);
+    return Microsoft::WRL::ComPtr<IObjectCollection>::CopyTo(v3);
   }
   else
   {

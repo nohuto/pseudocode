@@ -17,7 +17,7 @@ HRESULT __fastcall SystemSettings::Personalization::TextInput_CustomTheme_Backgr
   UINT32 v6; // edx
   HSTRING *v7; // r9
 
-  v2 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 256, a2, (char *)this + 256, a2);
+  v2 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)this + 256);
   v4 = -1LL;
   do
   {

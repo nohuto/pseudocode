@@ -13,36 +13,33 @@
 
 __int64 __fastcall PopPowerRequestUnrevokeRequests(int a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  int v5; // ebx
+  int v2; // ebx
   __int64 result; // rax
   unsigned __int64 OldIrql; // rbx
-  int v8; // eax
-  PVOID *v9; // rbx
+  int v5; // eax
+  PVOID *v6; // rbx
   unsigned __int8 CurrentIrql; // cl
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  bool v13; // zf
+  bool v10; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock(&PopPowerRequestSpinLock, &LockHandle);
-  v5 = PopPowerRequestGlobalOverrideMask & a1;
-  if ( v5 )
+  v2 = PopPowerRequestGlobalOverrideMask & a1;
+  if ( v2 )
   {
-    v8 = ~v5 & PopPowerRequestGlobalOverrideMask;
-    v9 = (PVOID *)PopPowerRequestObjectList;
-    PopPowerRequestGlobalOverrideMask = v8;
-    while ( v9 != &PopPowerRequestObjectList )
+    v5 = ~v2 & PopPowerRequestGlobalOverrideMask;
+    v6 = (PVOID *)PopPowerRequestObjectList;
+    PopPowerRequestGlobalOverrideMask = v5;
+    while ( v6 != &PopPowerRequestObjectList )
     {
-      PopPowerRequestEvaluatePendingRequestStatus(v9, 0LL);
-      v9 = (PVOID *)*v9;
+      PopPowerRequestEvaluatePendingRequestStatus(v6, 0LL);
+      v6 = (PVOID *)*v6;
     }
     PopQueueWorkItem((__int64)&PopPowerRequestUpdateWorkItem, CriticalWorkQueue);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v2, v3, v4);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   result = (unsigned int)KiIrqlFlags;
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
@@ -56,9 +53,9 @@ __int64 __fastcall PopPowerRequestUnrevokeRequests(int a1)
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
       result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v13 = ((unsigned int)result & SchedulerAssist[5]) == 0;
+      v10 = ((unsigned int)result & SchedulerAssist[5]) == 0;
       SchedulerAssist[5] &= result;
-      if ( v13 )
+      if ( v10 )
       {
         result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

@@ -147,7 +147,7 @@ LABEL_9:
   }
   if ( (unsigned __int64)v5 < 0xFFFFDE0000000000uLL
     || (unsigned __int64)v5 >= 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-    || MiIsDecayPfn(v2 / 48, (__int64)((unsigned __int128)(v2 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3) )
+    || MiIsDecayPfn(v2 / 48) )
   {
 LABEL_79:
     v14 = v13;
@@ -167,7 +167,7 @@ LABEL_10:
     if ( (*(_DWORD *)(v11 - 0x21FFFFFFFFE0LL) & 0x8000000) == 0
       || (v34 = v11 - 0x220000000000LL, (unsigned __int64)(v11 - 0x220000000000LL) >= 0xFFFFDE0000000000uLL)
       && v34 < 48 * qword_140E2DB60 - 0x21FFFFFFFFD0LL
-      && !MiIsDecayPfn(v11 / 48, (__int64)((unsigned __int128)(v11 * (__int128)0x2AAAAAAAAAAAAAABLL) >> 64) >> 3)
+      && !MiIsDecayPfn(v11 / 48)
       && ((v15 & 0x70000) == 0x60000 || (unsigned int)MiGetPfnSlabType(v34) != 9) )
     {
       v13 = HIBYTE(v15) & 7;

@@ -35,13 +35,13 @@ __int64 __fastcall MiSwapHardFaultPage(__int64 *a1, const __m128i *a2, __int64 a
   v10 = 0;
   if ( (unsigned __int64)v8 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v8 <= v9 )
   {
-    v10 = MiSanitizeShadowPxe(v9, (__int64)&v12);
+    v10 = MiSanitizeShadowPxe();
     updated = v12;
   }
   *v8 = updated;
   if ( v10 )
   {
-    MiWritePteShadow((__int64)v8, updated);
+    MiWritePteShadow((__int64)v8);
   }
   LODWORD(v12) = 0;
   while ( _interlockedbittestandset64((volatile signed __int32 *)(a3 + 24), 0x3FuLL) )

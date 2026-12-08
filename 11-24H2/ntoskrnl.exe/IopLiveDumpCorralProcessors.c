@@ -24,40 +24,39 @@ char __fastcall IopLiveDumpCorralProcessors(__int64 a1)
   _GROUP_AFFINITY *v6; // rdx
   unsigned int v7; // ecx
   int v8; // edx
-  __int64 *v9; // rcx
-  _DWORD *v10; // r15
+  _DWORD *v9; // r15
   unsigned __int8 CurrentIrql; // si
-  __int64 v12; // r9
-  volatile signed __int32 v13; // r15d
-  __int64 v14; // r9
-  int v15; // eax
-  __int64 v17; // [rsp+30h] [rbp-48h] BYREF
-  __int64 v18; // [rsp+38h] [rbp-40h] BYREF
-  volatile signed __int32 *v19; // [rsp+40h] [rbp-38h]
+  __int64 v11; // r9
+  volatile signed __int32 v12; // r15d
+  __int64 v13; // r9
+  int v14; // eax
+  __int64 v16; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v17; // [rsp+38h] [rbp-40h] BYREF
+  volatile signed __int32 *v18; // [rsp+40h] [rbp-38h]
   _GROUP_AFFINITY Affinity; // [rsp+48h] [rbp-30h] BYREF
-  unsigned __int16 *v21[2]; // [rsp+58h] [rbp-20h] BYREF
-  __int16 v22; // [rsp+68h] [rbp-10h]
-  int v23; // [rsp+6Ah] [rbp-Eh]
-  __int16 v24; // [rsp+6Eh] [rbp-Ah]
-  int v25; // [rsp+C0h] [rbp+48h] BYREF
-  int v26; // [rsp+C8h] [rbp+50h] BYREF
+  unsigned __int16 *v20[2]; // [rsp+58h] [rbp-20h] BYREF
+  __int16 v21; // [rsp+68h] [rbp-10h]
+  int v22; // [rsp+6Ah] [rbp-Eh]
+  __int16 v23; // [rsp+6Eh] [rbp-Ah]
+  int v24; // [rsp+C0h] [rbp+48h] BYREF
+  int v25; // [rsp+C8h] [rbp+50h] BYREF
   __int64 MillisecondCounter; // [rsp+D0h] [rbp+58h]
-  __int64 v28; // [rsp+D8h] [rbp+60h] BYREF
+  __int64 v27; // [rsp+D8h] [rbp+60h] BYREF
 
   v1 = *(_QWORD *)a1;
   v2 = (_DWORD *)(a1 + 112);
   v3 = 0LL;
   v4 = (volatile signed __int32 *)(a1 + 16);
   *(_DWORD *)(a1 + 8) = 0;
+  v22 = 0;
   v23 = 0;
-  v24 = 0;
   Affinity = 0LL;
+  v24 = 0;
   v25 = 0;
-  v26 = 0;
   v6 = (_GROUP_AFFINITY *)(a1 + 96);
-  v18 = 0LL;
   v17 = 0LL;
-  v28 = 0LL;
+  v16 = 0LL;
+  v27 = 0LL;
   *(_DWORD *)(a1 + 12) = 0;
   *(_DWORD *)(a1 + 16) = 0;
   *(_DWORD *)(a1 + 20) = 0;
@@ -75,23 +74,18 @@ char __fastcall IopLiveDumpCorralProcessors(__int64 a1)
   *(_DWORD *)(a1 + 12) = 1;
   if ( IopLiveDumpIsTracingEnabled() )
   {
-    v9 = LIVEDUMP_EVENT_SIZING_WORKFLOW_SYSTEM_QUIESCE_START;
-    if ( (*(_DWORD *)(v1 + 80) & 1) == 0 )
-    {
-      v9 = LIVEDUMP_EVENT_CAPTURE_PAGES_WORKFLOW_SYSTEM_QUIESCE_START;
-    }
-    IopLiveDumpTraceNoArgs((__int64)v9);
-    v10 = (_DWORD *)(a1 + 112);
+    IopLiveDumpTraceNoArgs();
+    v9 = (_DWORD *)(a1 + 112);
   }
   else
   {
-    v10 = v2;
+    v9 = v2;
   }
-  v19 = (volatile signed __int32 *)(a1 + 16);
+  v18 = (volatile signed __int32 *)(a1 + 16);
   if ( (*(_DWORD *)(v1 + 80) & 0x80u) != 0 )
   {
-    v4 = v19;
-    v2 = v10;
+    v4 = v18;
+    v2 = v9;
     MillisecondCounter = IopLiveDumpGetMillisecondCounter(0);
   }
   CurrentIrql = KeGetCurrentIrql();
@@ -108,27 +102,27 @@ char __fastcall IopLiveDumpCorralProcessors(__int64 a1)
   *(_QWORD *)(a1 + 80) = 0LL;
   *(_QWORD *)(a1 + 40) = 0LL;
   *(_BYTE *)(a1 + 25) = 2;
-  v21[1] = (unsigned __int16 *)KeActiveProcessors.Bitmap[0];
-  v21[0] = (unsigned __int16 *)&KeActiveProcessors;
-  v22 = 0;
-  while ( !(unsigned int)KeEnumerateNextProcessor(&v25, v21) )
+  v20[1] = (unsigned __int16 *)KeActiveProcessors.Bitmap[0];
+  v20[0] = (unsigned __int16 *)&KeActiveProcessors;
+  v21 = 0;
+  while ( !(unsigned int)KeEnumerateNextProcessor(&v24, v20) )
   {
-    if ( v25 == *v2 )
+    if ( v24 == *v2 )
     {
       _InterlockedIncrement(v4);
     }
     else
     {
-      v13 = *v4;
+      v12 = *v4;
       if ( !*(_QWORD *)(a1 + 80) )
       {
-        *(_WORD *)(a1 + 26) = v25 + 2048;
+        *(_WORD *)(a1 + 26) = v24 + 2048;
       }
       KeInsertQueueDpc((PRKDPC)(a1 + 24), 0LL, 0LL);
-      v26 = 0;
-      while ( v13 == *v4 )
+      v25 = 0;
+      while ( v12 == *v4 )
       {
-        KeYieldProcessorEx(&v26);
+        KeYieldProcessorEx(&v25);
       }
     }
   }
@@ -139,16 +133,16 @@ char __fastcall IopLiveDumpCorralProcessors(__int64 a1)
   }
   if ( (*(_DWORD *)(v1 + 80) & 0x100) == 0 )
   {
-    IopLiveDumpInitiateCorralStateChange(a1, 2, &v18, v12);
+    IopLiveDumpInitiateCorralStateChange(a1, 2, &v17, v11);
   }
   PoAllProcIntrDisabled = 1;
-  IopLiveDumpInitiateCorralStateChange(a1, 7, &v17, v12);
-  IopLiveDumpInitiateCorralStateChange(a1, 3, &v28, v14);
+  IopLiveDumpInitiateCorralStateChange(a1, 7, &v16, v11);
+  IopLiveDumpInitiateCorralStateChange(a1, 3, &v27, v13);
   *(_DWORD *)(a1 + 8) |= 1u;
-  v15 = *(_DWORD *)(v1 + 80);
-  if ( (v15 & 0x80u) != 0 )
+  v14 = *(_DWORD *)(v1 + 80);
+  if ( (v14 & 0x80u) != 0 )
   {
-    LOBYTE(v15) = IopLiveDumpTraceCorralProcessorsDuration(*(_QWORD *)a1, v3, v18, v17, v28);
+    LOBYTE(v14) = IopLiveDumpTraceCorralProcessorsDuration(*(_QWORD *)a1, v3, v17, v16, v27);
   }
-  return v15;
+  return v14;
 }

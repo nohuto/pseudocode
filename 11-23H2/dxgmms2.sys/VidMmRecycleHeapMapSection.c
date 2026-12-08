@@ -27,9 +27,9 @@ __int64 __fastcall VidMmRecycleHeapMapSection(
   int v11; // edi
   __int64 CurrentProcess; // rbx
   const struct DXGK_VIRTUAL_MEMORY_INTERFACE *VirtualMemoryInterface; // rax
-  __int64 v15; // r14
+  int v15; // r14d
   char *v16; // rdx
-  __int64 v18; // rsi
+  unsigned __int8 v18; // si
   __int64 v19; // rcx
   __int64 v20; // r8
   NTSTATUS v21; // eax
@@ -51,25 +51,25 @@ __int64 __fastcall VidMmRecycleHeapMapSection(
   }
   if ( (VIDMM_GLOBAL::_Config & 0x200) != 0 )
   {
-    LODWORD(v15) = -1073741823;
+    v15 = -1073741823;
   }
   else
   {
     CurrentProcess = PsGetCurrentProcess(Section, a2, a3);
     VirtualMemoryInterface = DxgkGetVirtualMemoryInterface();
-    LODWORD(v15) = (*((__int64 (__fastcall **)(PVOID, __int64, PVOID *, _QWORD, __int64, __int64 *, __int64 *, int, _DWORD, int))VirtualMemoryInterface
-                    + 3))(
-                     Section,
-                     CurrentProcess,
-                     &MappedBase,
-                     0LL,
-                     a3,
-                     &v25,
-                     &v27,
-                     2,
-                     0,
-                     v11);
-    if ( (int)v15 >= 0 )
+    v15 = (*((__int64 (__fastcall **)(PVOID, __int64, PVOID *, _QWORD, __int64, __int64 *, __int64 *, int, _DWORD, int))VirtualMemoryInterface
+           + 3))(
+            Section,
+            CurrentProcess,
+            &MappedBase,
+            0LL,
+            a3,
+            &v25,
+            &v27,
+            2,
+            0,
+            v11);
+    if ( v15 >= 0 )
     {
       v16 = (char *)MappedBase;
       *a6 = MappedBase;
@@ -79,17 +79,9 @@ __int64 __fastcall VidMmRecycleHeapMapSection(
   }
   _InterlockedIncrement(&dword_1C00768A4);
   v18 = a7;
-  WdLogSingleEntry2(6LL, a7, (int)v15);
-  DxgkLogInternalTriageEvent(
-    v19,
-    262145LL,
-    v20,
-    (__int64)L"Failed to map the allocation view to the user space. UserModeOnly: 0x%I64x Status: 0x%I64x",
-    v18,
-    (int)v15,
-    0LL,
-    0LL);
-  if ( !(_BYTE)v18 )
+  WdLogSingleEntry2(6LL, a7, v15);
+  DxgkLogInternalTriageEvent(v19, 262145LL, v20);
+  if ( !v18 )
   {
     ViewSize = 0LL;
     v21 = MmMapViewInSystemSpace(Section, &MappedBase, (PSIZE_T)&ViewSize);
@@ -98,15 +90,7 @@ __int64 __fastcall VidMmRecycleHeapMapSection(
     {
       _InterlockedIncrement(&dword_1C00768A4);
       WdLogSingleEntry1(6LL, v21);
-      DxgkLogInternalTriageEvent(
-        v23,
-        262145LL,
-        v24,
-        (__int64)L"Failed to map the allocation view to the system space. Status: 0x%I64x",
-        v15,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v23, 262145LL, v24);
     }
     else
     {

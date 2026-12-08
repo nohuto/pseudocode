@@ -49,8 +49,8 @@ void *__fastcall SymCryptShortWeierstrassAdd(
                    *(_QWORD *)(a1 + 616),
                    (__int64)a3[2].m128i_i64 + (unsigned int)(2 * *(_DWORD *)(a1 + 36)));
   IsEqual = SymCryptShortWeierstrassIsEqual(a1, (__int64)a2, (__int64)a3, 1u, v16, v15);
-  SymCryptShortWeierstrassAddDiffNonZero(a1, (__int64)a2, (__int64)a3, (__int64)v14, v16, v15);
-  SymCryptEcpointDouble(a1, (__int64)a2, (__int64)v17, 0LL, v16, v15);
+  SymCryptShortWeierstrassAddDiffNonZero(a1, (__int64)a2, (__int64)a3, (__int64)v14, v16);
+  SymCryptEcpointDouble(a1, (__int64)a2);
   SymCryptEcpointMaskedCopy(a1, v17, v14, IsEqual);
   SymCryptEcpointMaskedCopy(a1, a2, v14, v13);
   SymCryptEcpointMaskedCopy(a1, a3, v14, IsZero);

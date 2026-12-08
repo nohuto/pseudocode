@@ -16,17 +16,15 @@
 // Hidden C++ exception states: #wind=1
 _BYTE *__fastcall SnapFlyoutHost::HideAsync(__int64 a1, _BYTE *a2, char a3)
 {
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  _QWORD *v9; // [rsp+40h] [rbp+8h]
+  _QWORD *v7; // [rsp+40h] [rbp+8h]
 
-  v9 = operator new(160LL);
-  v9[17] = a1;
-  *((_BYTE *)v9 + 144) = a3;
-  *v9 = SnapFlyoutHost::HideAsync__ResumeCoro_1;
-  *((_DWORD *)v9 + 2) = 65538;
+  v7 = operator new(160LL);
+  v7[17] = a1;
+  *((_BYTE *)v7 + 144) = a3;
+  *v7 = SnapFlyoutHost::HideAsync__ResumeCoro_1;
+  *((_DWORD *)v7 + 2) = 65538;
   *a2 = 0;
-  *((_BYTE *)v9 + 128) = 0;
-  SnapFlyoutHost::HideAsync__ResumeCoro_1((char *)v9, v6, v7);
+  *((_BYTE *)v7 + 128) = 0;
+  SnapFlyoutHost::HideAsync__ResumeCoro_1((char *)v7);
   return a2;
 }

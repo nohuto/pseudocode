@@ -14,7 +14,7 @@ __int64 __fastcall winrt::implements__anonymous_namespace_::ShellExecuteSite_ISe
   __int64 v3; // r8
   __int64 v4; // r8
 
-  if ( !winrt::operator==(a2, &winrt::impl::guid_v<IServiceProvider>, a1 - 16) )
+  if ( !winrt::operator==(a2, &winrt::impl::guid_v<IServiceProvider>) )
   {
     if ( winrt::operator==(v2, winrt::impl::guid_v<ICreatingProcess>) )
     {

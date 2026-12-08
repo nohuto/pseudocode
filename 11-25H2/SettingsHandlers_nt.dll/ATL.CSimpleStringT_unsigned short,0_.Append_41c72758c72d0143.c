@@ -21,7 +21,7 @@ __int64 __fastcall ATL::CSimpleStringT<unsigned short,0>::Append(__int64 *a1, co
   const void *v4; // rsi
   unsigned __int64 v6; // rbx
   unsigned __int64 v7; // r14
-  unsigned int v8; // ebp
+  signed int v8; // ebp
   __int64 v9; // rax
 
   v3 = a3;

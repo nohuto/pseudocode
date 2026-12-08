@@ -18,23 +18,17 @@
 // Hidden C++ exception states: #wind=5
 winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager *__fastcall winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager::DesktopSnapLayoutManager(
         winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager *this,
-        const struct winrt::Windows::Foundation::Rect *a2,
-        __int64 a3)
+        const struct winrt::Windows::Foundation::Rect *a2)
 {
-  _OWORD *v4; // r9
-  int v5; // r8d
+  _OWORD *v3; // r9
+  int v4; // r8d
+  __int64 *v5; // rax
   __int64 *v6; // rax
-  __int64 *v7; // rax
-  __int64 v9[2]; // [rsp+20h] [rbp-30h] BYREF
-  GUID v10; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v8[2]; // [rsp+20h] [rbp-30h] BYREF
+  GUID v9; // [rsp+30h] [rbp-20h] BYREF
 
-  v9[1] = (__int64)this;
-  winrt::impl::producers_base<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,std::tuple<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>>::producers_base<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,std::tuple<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>>(
-    (_QWORD *)this + 5,
-    (__int64)a2,
-    a3,
-    (__int64)a2,
-    v9[0]);
+  v8[1] = (__int64)this;
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,std::tuple<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>>::producers_base<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,std::tuple<winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>>((_QWORD *)this + 5);
   *((_QWORD *)this + 1) = 0LL;
   winrt::impl::root_implements_composable_inner<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,1>::root_implements_composable_inner<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,1>((_QWORD *)this + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
@@ -42,26 +36,26 @@ winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayou
   *(_QWORD *)this = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager>::`vftable';
   *((_QWORD *)this + 7) = 0LL;
   *((_QWORD *)this + 8) = 0LL;
-  *(_OWORD *)((char *)this + 72) = *v4;
+  *(_OWORD *)((char *)this + 72) = *v3;
   *((_QWORD *)this + 11) = 0LL;
   *((_QWORD *)this + 12) = 0LL;
   *((_QWORD *)this + 13) = 0LL;
   *((_QWORD *)this + 14) = 0LL;
-  *((_DWORD *)this + 30) = v5;
-  v10 = CLSID_ImmersiveShell;
-  v6 = winrt::create_instance<IServiceProvider>(v9, (__int64)&v10);
-  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 7, v6);
-  if ( v9[0] )
+  *((_DWORD *)this + 30) = v4;
+  v9 = CLSID_ImmersiveShell;
+  v5 = winrt::create_instance<IServiceProvider>(v8, (__int64)&v9);
+  winrt::com_ptr<IMultitaskingViewVisibilityNotification>::operator=((__int64 *)this + 7, v5);
+  if ( v8[0] )
   {
-    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v9);
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(v8);
   }
-  v9[0] = *((_QWORD *)this + 7);
-  v7 = winrt::capture<winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,winrt::guid const &>(
-         &v10,
+  v8[0] = *((_QWORD *)this + 7);
+  v6 = winrt::capture<winrt::Windows::Internal::Shell::SnapComponent::ImmersiveShellThreadDispatcher,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,winrt::guid const &>(
+         &v9,
          (__int64 (__fastcall *)(__int64, __int64, __int128 *, __int64 *))IUnknown_QueryService,
-         v9,
+         v8,
          (__int64)&winrt::impl::guid_v<winrt::Windows::Internal::Shell::SnapComponent::IImmersiveShellThreadDispatcher>);
-  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, v7);
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v10);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 11, v6);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
   return this;
 }

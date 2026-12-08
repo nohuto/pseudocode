@@ -54,7 +54,7 @@ __int64 __fastcall CSlide::_SlideWindowHorizontally(
   v31 = 0LL;
   v32 = a3;
   v11 = (*(__int64 (__fastcall **)(CSlide *, _QWORD))(v8 + 112))(this, *((unsigned int *)a2 + 170));
-  v12 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v11, 0LL, 0LL, 0xFFFFFFFF, 1, &v31);
+  v12 = CStoryboard::_CreateAndAddAnimationComponentControlReuse(this, a2, 1, v11, 0LL, 0LL, -1, 1, &v31);
   v13 = v12;
   if ( v12 < 0 )
   {

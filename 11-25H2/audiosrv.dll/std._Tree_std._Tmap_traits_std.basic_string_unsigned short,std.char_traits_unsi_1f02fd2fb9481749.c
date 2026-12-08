@@ -20,32 +20,31 @@ char __fastcall std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_SELE
 {
   char v3; // r10
   __int64 v5; // rax
-  __int64 v6; // rax
-  unsigned __int16 *v7; // rdx
-  unsigned __int64 v8; // r11
-  __int64 v9; // r8
-  int v10; // eax
-  unsigned __int64 v11; // r11
+  unsigned __int16 *v6; // rdx
+  unsigned __int64 v7; // r11
+  __int64 v8; // r8
+  int v9; // eax
+  unsigned __int64 v10; // r11
 
   v3 = 0;
   if ( !*(_BYTE *)(a2 + 25) )
   {
-    v5 = std::wstring::c_str(a2 + 32);
-    v6 = std::wstring::c_str(a3, v5);
-    v9 = v8;
-    if ( v8 >= *(_QWORD *)(a3 + 16) )
+    std::wstring::c_str(a2 + 32);
+    v5 = std::wstring::c_str(a3);
+    v8 = v7;
+    if ( v7 >= *(_QWORD *)(a3 + 16) )
     {
-      v9 = *(_QWORD *)(a3 + 16);
+      v8 = *(_QWORD *)(a3 + 16);
     }
-    v10 = std::_WChar_traits<unsigned short>::compare(v6, v7, v9);
-    if ( v10 )
+    v9 = std::_WChar_traits<unsigned short>::compare(v5, v6, v8);
+    if ( v9 )
     {
-      if ( v10 >= 0 )
+      if ( v9 >= 0 )
       {
         return 1;
       }
     }
-    else if ( *(_QWORD *)(a3 + 16) >= v11 )
+    else if ( *(_QWORD *)(a3 + 16) >= v10 )
     {
       return 1;
     }

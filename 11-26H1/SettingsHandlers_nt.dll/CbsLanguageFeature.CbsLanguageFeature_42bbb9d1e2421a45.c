@@ -37,54 +37,52 @@ CbsLanguageFeature *__fastcall CbsLanguageFeature::CbsLanguageFeature(
   __int64 v8; // rcx
   __int64 v9; // r8
   __int64 v10; // rax
-  __int64 v11; // r8
-  wchar_t **v12; // rdi
+  wchar_t **v11; // rdi
   wchar_t **i; // rbx
-  char *v14; // rcx
+  char *v13; // rcx
   _BYTE pExceptionObject[40]; // [rsp+28h] [rbp-D8h] BYREF
-  CbsLanguageFeature *v17; // [rsp+50h] [rbp-B0h]
-  __int64 v18; // [rsp+60h] [rbp-A0h] BYREF
-  char v19; // [rsp+68h] [rbp-98h]
-  __int128 v20; // [rsp+70h] [rbp-90h]
-  __int128 v21; // [rsp+80h] [rbp-80h]
-  __int64 v22; // [rsp+90h] [rbp-70h]
-  char v23; // [rsp+98h] [rbp-68h]
-  __int128 v24; // [rsp+A0h] [rbp-60h]
-  char v25; // [rsp+B0h] [rbp-50h]
-  __int64 v26; // [rsp+B8h] [rbp-48h]
-  __int64 v27; // [rsp+C0h] [rbp-40h]
-  char v28; // [rsp+C8h] [rbp-38h]
-  _BYTE v29[32]; // [rsp+D0h] [rbp-30h] BYREF
-  _BYTE v30[32]; // [rsp+F0h] [rbp-10h] BYREF
-  _BYTE v31[16]; // [rsp+110h] [rbp+10h] BYREF
-  __int64 v32; // [rsp+120h] [rbp+20h]
-  struct std::_Node_base *v33[5]; // [rsp+130h] [rbp+30h] BYREF
+  CbsLanguageFeature *v16; // [rsp+50h] [rbp-B0h]
+  __int64 v17; // [rsp+60h] [rbp-A0h] BYREF
+  char v18; // [rsp+68h] [rbp-98h]
+  __int128 v19; // [rsp+70h] [rbp-90h]
+  __int128 v20; // [rsp+80h] [rbp-80h]
+  __int64 v21; // [rsp+90h] [rbp-70h]
+  char v22; // [rsp+98h] [rbp-68h]
+  __int128 v23; // [rsp+A0h] [rbp-60h]
+  char v24; // [rsp+B0h] [rbp-50h]
+  __int64 v25; // [rsp+B8h] [rbp-48h]
+  __int64 v26; // [rsp+C0h] [rbp-40h]
+  char v27; // [rsp+C8h] [rbp-38h]
+  _BYTE v28[32]; // [rsp+D0h] [rbp-30h] BYREF
+  _BYTE v29[32]; // [rsp+F0h] [rbp-10h] BYREF
+  _BYTE v30[16]; // [rsp+110h] [rbp+10h] BYREF
+  __int64 v31; // [rsp+120h] [rbp+20h]
+  struct std::_Node_base *v32[5]; // [rsp+130h] [rbp+30h] BYREF
 
-  v17 = this;
+  v16 = this;
   v4 = 0;
   CbsFeature::CbsFeature(this, a2);
   std::wstring::wstring((_QWORD *)this + 19);
-  GetCapabilityNameLanguagePair((__int64)v30, (__int64 *)a2);
-  std::basic_regex<unsigned short,std::regex_traits<unsigned short>>::basic_regex<unsigned short,std::regex_traits<unsigned short>>(v33);
-  v18 = 0LL;
-  v19 = 0;
+  GetCapabilityNameLanguagePair((__int64)v29, (__int64 *)a2);
+  std::basic_regex<unsigned short,std::regex_traits<unsigned short>>::basic_regex<unsigned short,std::regex_traits<unsigned short>>(v32);
+  v17 = 0LL;
+  v18 = 0;
+  v19 = 0LL;
   v20 = 0LL;
   v21 = 0LL;
-  v22 = 0LL;
-  v23 = 0;
-  v24 = 0LL;
-  v25 = 0;
+  v22 = 0;
+  v23 = 0LL;
+  v24 = 0;
+  v25 = 0LL;
   v26 = 0LL;
-  v27 = 0LL;
-  v28 = 0;
+  v27 = 0;
   v6 = 1;
   if ( std::regex_match<std::char_traits<unsigned short>,std::allocator<unsigned short>,std::allocator<std::sub_match<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>>,unsigned short,std::regex_traits<unsigned short>>(
-         (__int64)v30,
-         (__int64)&v18,
-         (__int64)v33) )
+         (__int64)v29,
+         (__int64)&v17) )
   {
     v5 = std::match_results<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::str(
-           (__int64)&v18,
+           (__int64)&v17,
            (__int64)pExceptionObject,
            1uLL);
     v4 = 1;
@@ -105,30 +103,30 @@ CbsLanguageFeature *__fastcall CbsLanguageFeature::CbsLanguageFeature(
     throw (std::invalid_argument *)pExceptionObject;
   }
   std::match_results<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::str(
-    (__int64)&v18,
-    (__int64)v29,
+    (__int64)&v17,
+    (__int64)v28,
     2uLL);
   if ( *(_BYTE *)(std::match_results<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::operator[](
-                    (__int64)&v18,
+                    (__int64)&v17,
                     4uLL)
                 + 16) )
   {
     v10 = std::match_results<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::str(
-            (__int64)&v18,
+            (__int64)&v17,
             (__int64)pExceptionObject,
             (unsigned int)(v7 - 1));
-    std::wstring::append((__int64)v29, v10, v11);
+    std::wstring::append((__int64)v28, v10);
     std::wstring::_Tidy_deallocate((__int64)pExceptionObject);
   }
-  v12 = std::end<Details::PayloadInfo const,11>(v8, v7, v9);
-  for ( i = &off_1802C33F0; i != v12; i += 2 )
+  v11 = std::end<Details::PayloadInfo const,11>(v8, v7, v9);
+  for ( i = &off_1802C33F0; i != v11; i += 2 )
   {
-    if ( std::wstring::_Equal((__int64)v29, (__int64)*i) )
+    if ( std::wstring::_Equal((__int64)v28, (__int64)*i) )
     {
       break;
     }
   }
-  if ( i == v12 )
+  if ( i == v11 )
   {
     std::overflow_error::overflow_error(
       (std::overflow_error *)pExceptionObject,
@@ -136,23 +134,23 @@ CbsLanguageFeature *__fastcall CbsLanguageFeature::CbsLanguageFeature(
     throw (std::invalid_argument *)pExceptionObject;
   }
   *((_DWORD *)this + 46) = *((_DWORD *)i + 2);
-  v14 = (char *)this + 152;
-  if ( v32 )
+  v13 = (char *)this + 152;
+  if ( v31 )
   {
-    std::wstring::operator=((__int64)v14, (__int64)v31);
+    std::wstring::operator=((__int64)v13, (__int64)v30);
   }
   else
   {
-    std::wstring::assign((__int64)v14, (__int64)L"zxx");
+    std::wstring::assign((__int64)v13, (__int64)L"zxx");
   }
-  std::wstring::_Tidy_deallocate((__int64)v29);
-  if ( (_QWORD)v20 )
+  std::wstring::_Tidy_deallocate((__int64)v28);
+  if ( (_QWORD)v19 )
   {
-    std::_Deallocate<16>((void *)v20, 8 * ((__int64)(v21 - v20) >> 3));
-    v20 = 0LL;
-    *(_QWORD *)&v21 = 0LL;
+    std::_Deallocate<16>((void *)v19, 8 * ((__int64)(v20 - v19) >> 3));
+    v19 = 0LL;
+    *(_QWORD *)&v20 = 0LL;
   }
-  std::basic_regex<unsigned short,std::regex_traits<unsigned short>>::~basic_regex<unsigned short,std::regex_traits<unsigned short>>(v33);
-  std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>((__int64)v30);
+  std::basic_regex<unsigned short,std::regex_traits<unsigned short>>::~basic_regex<unsigned short,std::regex_traits<unsigned short>>(v32);
+  std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>((__int64)v29);
   return this;
 }

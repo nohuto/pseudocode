@@ -133,11 +133,11 @@ __int64 __fastcall DpiFdoStartAdapter(
   _BYTE *v46; // rbx
   int v47; // eax
   struct _LUID *v48; // rdx
-  __int64 v49; // rdx
-  __int64 v50; // rcx
-  unsigned int v51; // eax
-  PVOID v52; // rax
-  int v53; // eax
+  unsigned int v49; // eax
+  PVOID v50; // rax
+  int v51; // eax
+  char v52; // cl
+  char v53; // dl
   char v54; // dl
   _BYTE *v55; // rcx
   char v56; // cl
@@ -741,12 +741,12 @@ LABEL_86:
                               v48,
                               0LL,
                               (unsigned __int64 *)(v9 + 5896));
-    v51 = *(_DWORD *)(v9 + 2708);
-    if ( v51 )
+    v49 = *(_DWORD *)(v9 + 2708);
+    if ( v49 )
     {
-      v52 = ExAllocatePool2(POOL_FLAG_PAGED, 4LL * v51, 'trpD');
-      v142 = v52;
-      if ( !v52 )
+      v50 = ExAllocatePool2(POOL_FLAG_PAGED, 4LL * v49, 'trpD');
+      v142 = v50;
+      if ( !v50 )
       {
         LODWORD(v21) = -1073741670;
         WdLogSingleEntry1(6LL, -1073741670LL);
@@ -754,11 +754,11 @@ LABEL_86:
         v10 = 16;
         goto LABEL_240;
       }
-      v53 = DxgkAcquireGdiViewIds(*(_BYTE *)(v9 + 2847), *(_QWORD *)(v9 + 5896), (_DWORD *)(v9 + 2708), (__int64)v52);
-      LODWORD(v21) = v53;
-      if ( v53 < 0 )
+      v51 = DxgkAcquireGdiViewIds(*(_BYTE *)(v9 + 2847), *(_QWORD *)(v9 + 5896), (_DWORD *)(v9 + 2708), (__int64)v50);
+      LODWORD(v21) = v51;
+      if ( v51 < 0 )
       {
-        WdLogSingleEntry1(2LL, v53);
+        WdLogSingleEntry1(2LL, v51);
         WdLogGlobalForLineNumber = 15784;
         v10 = 17;
         ExFreePoolWithTag(v142, 0);
@@ -766,23 +766,23 @@ LABEL_86:
         goto LABEL_240;
       }
     }
-    LOBYTE(v50) = *(_BYTE *)(v9 + 4041) ^ (*(_BYTE *)(v9 + 4041) ^ (2 * *(_BYTE *)(v9 + 4041))) & 8;
-    *(_BYTE *)(v9 + 4041) = v50;
-    if ( (v50 & 4) != 0 && (!*(_QWORD *)(v12 + 1128) || !*(_QWORD *)(v12 + 1136)) )
+    v52 = *(_BYTE *)(v9 + 4041) ^ (*(_BYTE *)(v9 + 4041) ^ (2 * *(_BYTE *)(v9 + 4041))) & 8;
+    *(_BYTE *)(v9 + 4041) = v52;
+    if ( (v52 & 4) != 0 && (!*(_QWORD *)(v12 + 1128) || !*(_QWORD *)(v12 + 1136)) )
     {
       WdLogSingleEntry1(2LL, (unsigned int)v21);
       *(_BYTE *)(v9 + 4041) &= ~8u;
-      LOBYTE(v50) = *(_BYTE *)(v9 + 4041);
+      v52 = *(_BYTE *)(v9 + 4041);
       WdLogGlobalForLineNumber = 15806;
     }
-    LOBYTE(v49) = v50;
-    if ( (*v46 & 1) != 0 && *(int *)(v9 + 4048) >= 0x2000 && !*(_BYTE *)(v9 + 1158) && (v50 & 8) == 0 )
+    v53 = v52;
+    if ( (*v46 & 1) != 0 && *(int *)(v9 + 4048) >= 0x2000 && !*(_BYTE *)(v9 + 1158) && (v52 & 8) == 0 )
     {
-      Feature_LegacyHPDFiltering__private_IsEnabledPreCheck(v50, v49);
-      LOBYTE(v49) = *(_BYTE *)(v9 + 4041) | 0x10;
-      *(_BYTE *)(v9 + 4041) = v49;
+      Feature_LegacyHPDFiltering__private_IsEnabledPreCheck();
+      v53 = *(_BYTE *)(v9 + 4041) | 0x10;
+      *(_BYTE *)(v9 + 4041) = v53;
     }
-    if ( (v49 & 8) == 0 && !*(_QWORD *)(v12 + 208) )
+    if ( (v53 & 8) == 0 && !*(_QWORD *)(v12 + 208) )
     {
       LODWORD(v21) = -1073741735;
       WdLogSingleEntry1(2LL, -1073741735LL);
@@ -790,7 +790,7 @@ LABEL_86:
       v10 = 18;
       goto LABEL_240;
     }
-    if ( *(_BYTE *)(v9 + 2721) && (v49 & 0x20) == 0 )
+    if ( *(_BYTE *)(v9 + 2721) && (v53 & 0x20) == 0 )
     {
       LODWORD(v21) = -1073741735;
       WdLogSingleEntry1(2LL, -1073741735LL);
@@ -809,14 +809,14 @@ LABEL_86:
     if ( qword_14016CEB0 )
     {
       v55 = (_BYTE *)(v9 + 2716);
-      if ( *(_BYTE *)(v9 + 2716) && (v49 & 1) != 0 && !(_BYTE)word_14016CE9C )
+      if ( *(_BYTE *)(v9 + 2716) && (v53 & 1) != 0 && !(_BYTE)word_14016CE9C )
       {
         qword_14016CEB0 = (__int64)a1;
       }
     }
     else
     {
-      if ( (v49 & 1) != 0
+      if ( (v53 & 1) != 0
         || DpiHybridInternalPanelOverride()
         && (*v46 & 0x20) != 0
         && DpiFdoIsPostDevice((__int64)a1)

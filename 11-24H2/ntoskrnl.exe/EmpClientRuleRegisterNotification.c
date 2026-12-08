@@ -40,7 +40,7 @@ __int64 __fastcall EmpClientRuleRegisterNotification(PVOID SiloContext, __int64 
 
   v4 = a3;
   v8 = 0;
-  v9 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL, 0LL);
+  v9 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL);
   v10 = v9;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&EmpDatabaseLock, 0LL) )
   {

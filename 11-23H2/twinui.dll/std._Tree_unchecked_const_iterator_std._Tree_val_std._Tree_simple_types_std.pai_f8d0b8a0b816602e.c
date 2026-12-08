@@ -32,10 +32,7 @@ _QWORD *__fastcall std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree
     }
     else
     {
-      i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min(
-            (_QWORD *)v3,
-            v1,
-            v2);
+      i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>>>::_Min((_QWORD *)v3);
     }
     *v2 = i;
   }

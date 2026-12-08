@@ -27,30 +27,29 @@ __int64 __fastcall SfnINSIZECLIPBRD(__int64 *a1, int a2, __int64 a3, __int128 *a
   __int64 v13; // r14
   __int64 CurrentProcessWin32Process; // rax
   __int64 v15; // rcx
-  __int64 v16; // rdx
-  __int64 v17; // rax
-  __int128 v18; // xmm6
-  __int64 v19; // xmm7_8
+  __int64 v16; // rax
+  __int128 v17; // xmm6
+  __int64 v18; // xmm7_8
+  __int64 v19; // rcx
   __int64 v20; // rcx
-  __int64 v21; // rcx
-  int v22; // edi
-  __int64 v23; // rdx
-  __int64 v24; // rax
-  int v26; // [rsp+30h] [rbp-E8h] BYREF
+  int v21; // edi
+  __int64 v22; // rdx
+  __int64 v23; // rax
+  int v25; // [rsp+30h] [rbp-E8h] BYREF
   _QWORD Destination[5]; // [rsp+38h] [rbp-E0h] BYREF
   volatile void *Source; // [rsp+60h] [rbp-B8h] BYREF
   ULONG_PTR BugCheckParameter3[4]; // [rsp+68h] [rbp-B0h] BYREF
-  __int64 v30; // [rsp+88h] [rbp-90h] BYREF
-  int v31; // [rsp+90h] [rbp-88h]
-  int v32; // [rsp+94h] [rbp-84h]
-  __int64 v33; // [rsp+98h] [rbp-80h]
-  __int128 v34; // [rsp+A0h] [rbp-78h]
-  __int64 v35; // [rsp+B0h] [rbp-68h]
-  __int64 v36; // [rsp+B8h] [rbp-60h]
+  __int64 v29; // [rsp+88h] [rbp-90h] BYREF
+  int v30; // [rsp+90h] [rbp-88h]
+  int v31; // [rsp+94h] [rbp-84h]
+  __int64 v32; // [rsp+98h] [rbp-80h]
+  __int128 v33; // [rsp+A0h] [rbp-78h]
+  __int64 v34; // [rsp+B0h] [rbp-68h]
+  __int64 v35; // [rsp+B8h] [rbp-60h]
 
   v10 = 0LL;
   Source = 0LL;
-  v26 = 0;
+  v25 = 0;
   v11 = PtiCurrent();
   v12 = v11;
   if ( a1 )
@@ -61,8 +60,8 @@ __int64 __fastcall SfnINSIZECLIPBRD(__int64 *a1, int a2, __int64 a3, __int128 *a
   {
     v13 = 0LL;
   }
-  v32 = 0;
-  v34 = 0LL;
+  v31 = 0;
+  v33 = 0LL;
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
   v15 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
@@ -71,42 +70,42 @@ __int64 __fastcall SfnINSIZECLIPBRD(__int64 *a1, int a2, __int64 a3, __int128 *a
   }
   if ( RtlAreAllAccessesGranted(*(_DWORD *)(v15 + 688), 4u) )
   {
-    v30 = v13;
-    v31 = a2;
-    v33 = a3;
-    v34 = *a4;
-    v35 = a5;
-    v36 = a6;
+    v29 = v13;
+    v30 = a2;
+    v32 = a3;
+    v33 = *a4;
+    v34 = a5;
+    v35 = a6;
     Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)a1);
-    v17 = *((_QWORD *)v12 + 64);
-    v18 = *(_OWORD *)(v17 + 64);
-    v19 = *(_QWORD *)(v17 + 80);
-    *(_QWORD *)(v17 + 72) = v13;
-    v20 = 0LL;
+    v16 = *((_QWORD *)v12 + 64);
+    v17 = *(_OWORD *)(v16 + 64);
+    v18 = *(_QWORD *)(v16 + 80);
+    *(_QWORD *)(v16 + 72) = v13;
+    v19 = 0LL;
     if ( a1 )
     {
-      v20 = *a1;
+      v19 = *a1;
     }
-    *(_QWORD *)(*((_QWORD *)v12 + 64) + 64LL) = v20;
+    *(_QWORD *)(*((_QWORD *)v12 + 64) + 64LL) = v19;
     if ( a1 )
     {
-      v21 = *(_QWORD *)(a1[5] + 224);
+      v20 = *(_QWORD *)(a1[5] + 224);
     }
     else
     {
-      v21 = 0LL;
+      v20 = 0LL;
     }
-    *(_QWORD *)(*((_QWORD *)v12 + 64) + 80LL) = v21;
-    LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)Destination, v16);
+    *(_QWORD *)(*((_QWORD *)v12 + 64) + 80LL) = v20;
+    LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)Destination);
     EtwTraceBeginCallback(24LL);
-    v22 = KeUserModeCallback(24LL, (__int64)&v30, 56LL, (__int64)&Source, (__int64)&v26);
+    v21 = KeUserModeCallback(24LL, (__int64)&v29, 56LL, (__int64)&Source, (__int64)&v25);
     EtwTraceEndCallback(24LL);
     LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)Destination);
-    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v23);
-    v24 = *((_QWORD *)v12 + 64);
-    *(_OWORD *)(v24 + 64) = v18;
-    *(_QWORD *)(v24 + 80) = v19;
-    if ( v22 < 0 || v26 != 24 )
+    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v22);
+    v23 = *((_QWORD *)v12 + 64);
+    *(_OWORD *)(v23 + 64) = v17;
+    *(_QWORD *)(v23 + 80) = v18;
+    if ( v21 < 0 || v25 != 24 )
     {
       return 0LL;
     }

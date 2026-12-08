@@ -99,7 +99,7 @@ LABEL_8:
   {
     KeBugCheckEx(0x34u, 0x59EuLL, 0xFFFFFFFFC0000420uLL, 0LL, 0LL);
   }
-  v14 = KeAbPreAcquire(a1 + 104, 0LL, 0LL);
+  v14 = KeAbPreAcquire(a1 + 104, 0LL);
   if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 104), 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 104), 0, v14, a1 + 104);

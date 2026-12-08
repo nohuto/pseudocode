@@ -105,7 +105,7 @@ __int64 lambda_69c3cfbf5adefb8ee9fb65f6135da2ca_::operator()()
           g_GlobalUserPresent = 1;
           v9 = AudioSrvPolicyManagerTelemetryProvider::Provider();
           v10 = (__int64)v9;
-          if ( *(_DWORD *)v9 > 4u && tlgKeywordOn((__int64)v9, 0x20000LL, v9) )
+          if ( *(_DWORD *)v9 > 4u && tlgKeywordOn((__int64)v9, 0x20000LL) )
           {
             v18 = *((_DWORD *)v19 + 6 * i);
             _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(

@@ -14,99 +14,91 @@
 
 __int64 __fastcall GetHmodTableIndex(__int64 a1)
 {
-  int v2; // edx
-  int v3; // ecx
-  __int64 v4; // r8
+  __int64 v2; // rdx
+  __int64 v3; // rcx
   __int64 UserSessionState; // rax
-  int v6; // edx
-  int v7; // ecx
-  unsigned __int16 v8; // si
-  __int64 v9; // r8
-  signed int v10; // edi
-  int v11; // edx
-  int v12; // ecx
-  __int64 v13; // r8
-  __int64 v14; // rbx
-  __int64 v15; // r14
-  int v16; // edx
-  int v17; // ecx
-  __int64 v18; // r8
-  __int64 v19; // rax
-  int v21; // edx
-  int v22; // ecx
-  __int64 v23; // r8
-  int v24; // edx
-  int v25; // ecx
-  __int64 v26; // r8
-  int v27; // edx
-  int v28; // ecx
-  __int64 v29; // r8
-  int v30; // edx
-  int v31; // ecx
-  __int64 v32; // r8
-  __int64 v33; // rax
-  _BYTE v34[48]; // [rsp+30h] [rbp-58h] BYREF
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  unsigned __int16 v7; // si
+  signed int v8; // edi
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rbx
+  __int64 v12; // r14
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // rax
+  _BYTE v26[48]; // [rsp+30h] [rbp-58h] BYREF
 
-  DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>::ObjectLock<>((__int64)v34);
-  UserSessionState = W32GetUserSessionState(v3, v2, v4);
-  v8 = UserAddAtomToAtomTableEx(*(_QWORD *)(UserSessionState + 42568), a1, 0LL, 2LL);
-  if ( v8 )
+  DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>::ObjectLock<>((__int64)v26);
+  UserSessionState = W32GetUserSessionState(v3, v2);
+  v7 = UserAddAtomToAtomTableEx(*(_QWORD *)(UserSessionState + 42568), a1, 0LL, 2LL);
+  if ( v7 )
   {
-    v10 = 0;
-    v14 = 42580LL;
-    if ( *(int *)(W32GetUserSessionState(v7, v6, v9) + 42576) > 0 )
+    v8 = 0;
+    v11 = 42580LL;
+    if ( *(int *)(W32GetUserSessionState(v6, v5) + 42576) > 0 )
     {
-      v15 = 42580LL;
+      v12 = 42580LL;
       do
       {
-        if ( *(_WORD *)(W32GetUserSessionState(v12, v11, v13) + v15) == v8 )
+        if ( *(_WORD *)(W32GetUserSessionState(v10, v9) + v12) == v7 )
         {
           break;
         }
-        ++v10;
-        v15 += 2LL;
+        ++v8;
+        v12 += 2LL;
       }
-      while ( v10 < *(_DWORD *)(W32GetUserSessionState(v12, v11, v13) + 42576) );
+      while ( v8 < *(_DWORD *)(W32GetUserSessionState(v10, v9) + 42576) );
     }
-    if ( v10 != *(_DWORD *)(W32GetUserSessionState(v12, v11, v13) + 42576) )
+    if ( v8 != *(_DWORD *)(W32GetUserSessionState(v10, v9) + 42576) )
     {
-      v19 = W32GetUserSessionState(v17, v16, v18);
-      UserDeleteAtomFromAtomTable(*(_QWORD *)(v19 + 42568), v8);
+      v15 = W32GetUserSessionState(v14, v13);
+      UserDeleteAtomFromAtomTable(*(_QWORD *)(v15 + 42568), v7);
 LABEL_8:
-      DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v34);
-      return (unsigned int)v10;
+      DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v26);
+      return (unsigned int)v8;
     }
-    v10 = 0;
-    if ( *(int *)(W32GetUserSessionState(v17, v16, v18) + 42576) > 0 )
+    v8 = 0;
+    if ( *(int *)(W32GetUserSessionState(v14, v13) + 42576) > 0 )
     {
       do
       {
-        if ( !*(_WORD *)(W32GetUserSessionState(v22, v21, v23) + v14) )
+        if ( !*(_WORD *)(W32GetUserSessionState(v18, v17) + v11) )
         {
           break;
         }
-        ++v10;
-        v14 += 2LL;
+        ++v8;
+        v11 += 2LL;
       }
-      while ( v10 < *(_DWORD *)(W32GetUserSessionState(v22, v21, v23) + 42576) );
+      while ( v8 < *(_DWORD *)(W32GetUserSessionState(v18, v17) + 42576) );
     }
-    if ( v10 != *(_DWORD *)(W32GetUserSessionState(v22, v21, v23) + 42576) )
+    if ( v8 != *(_DWORD *)(W32GetUserSessionState(v18, v17) + 42576) )
     {
 LABEL_13:
-      *(_WORD *)(W32GetUserSessionState(v25, v24, v26) + 2LL * v10 + 42580) = v8;
-      *(_DWORD *)(W32GetUserSessionState(v28, v27, v29) + 4LL * v10 + 42644) = 0;
-      *(_DWORD *)(W32GetUserSessionState(v31, v30, v32) + 4LL * v10 + 42772) = 0;
+      *(_WORD *)(W32GetUserSessionState(v20, v19) + 2LL * v8 + 42580) = v7;
+      *(_DWORD *)(W32GetUserSessionState(v22, v21) + 4LL * v8 + 42644) = 0;
+      *(_DWORD *)(W32GetUserSessionState(v24, v23) + 4LL * v8 + 42772) = 0;
       goto LABEL_8;
     }
-    v33 = W32GetUserSessionState(v25, v24, v26);
-    if ( v10 != 32 )
+    v25 = W32GetUserSessionState(v20, v19);
+    if ( v8 != 32 )
     {
-      ++*(_DWORD *)(v33 + 42576);
+      ++*(_DWORD *)(v25 + 42576);
       goto LABEL_13;
     }
-    UserDeleteAtomFromAtomTable(*(_QWORD *)(v33 + 42568), v8);
+    UserDeleteAtomFromAtomTable(*(_QWORD *)(v25 + 42568), v7);
     UserSetLastError(8);
   }
-  DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v34);
+  DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v26);
   return 0xFFFFFFFFLL;
 }

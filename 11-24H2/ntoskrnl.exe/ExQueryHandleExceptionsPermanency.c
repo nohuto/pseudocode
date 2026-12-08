@@ -23,7 +23,7 @@ __int64 __fastcall ExQueryHandleExceptionsPermanency(__int64 a1, _BYTE *a2, _BYT
   CurrentThread = KeGetCurrentThread();
   v4 = (unsigned __int64 *)(a1 + 56);
   --CurrentThread->KernelApcDisable;
-  v8 = KeAbPreAcquire(a1 + 56, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 56, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {
@@ -54,5 +54,5 @@ __int64 __fastcall ExQueryHandleExceptionsPermanency(__int64 a1, _BYTE *a2, _BYT
     ExfTryToWakePushLock((volatile signed __int64 *)v4);
   }
   KeAbPostRelease((ULONG_PTR)v4);
-  return KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  return KeLeaveCriticalRegionThread();
 }

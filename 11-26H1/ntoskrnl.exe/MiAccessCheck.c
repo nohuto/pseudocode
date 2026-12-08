@@ -99,7 +99,7 @@ LABEL_6:
   }
   else
   {
-    v13 = MiLockTransitionLeafPageEx(BugCheckParameter2, 0LL, 0LL);
+    v13 = MiLockTransitionLeafPageEx(BugCheckParameter2, 0LL, 0);
     PteShadow = *(_QWORD *)BugCheckParameter2;
     v14 = v13;
     if ( BugCheckParameter2 >= 0xFFFFF6FB7DBED000uLL && BugCheckParameter2 <= 0xFFFFF6FB7DBED7F8uLL )

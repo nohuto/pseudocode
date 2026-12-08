@@ -36,7 +36,7 @@ __int64 __fastcall PopDirectedDripsIdleResiliencyCallback(int a1, char a2)
   if ( (HandleAttributes & 1) != 0 )
   {
     PopDeepSleepSetDisengageReason(8);
-    v6 = KeAbPreAcquire((__int64)&qword_140F0EF80, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&qword_140F0EF80, 0LL);
     v8 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F0EF80, 0LL);
     v9 = v6;
     if ( v8 )

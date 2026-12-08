@@ -48,21 +48,19 @@ __int64 __fastcall HalpDmaAllocateLocalContiguousPool(__int64 a1, unsigned int a
   _QWORD *v28; // r12
   unsigned __int64 v29; // r13
   _QWORD *v30; // rax
-  __int64 v31; // r8
-  __int64 v32; // r9
-  _QWORD *v33; // rdx
-  _QWORD *v34; // rbx
-  unsigned __int64 v35; // rbx
+  _QWORD *v31; // rdx
+  _QWORD *v32; // rbx
+  unsigned __int64 v33; // rbx
   PVOID BaseAddress; // [rsp+30h] [rbp-18h] BYREF
-  PHYSICAL_ADDRESS v37; // [rsp+38h] [rbp-10h]
-  int v38; // [rsp+90h] [rbp+48h]
-  unsigned int v39; // [rsp+90h] [rbp+48h]
+  PHYSICAL_ADDRESS v35; // [rsp+38h] [rbp-10h]
+  int v36; // [rsp+90h] [rbp+48h]
+  unsigned int v37; // [rsp+90h] [rbp+48h]
   ULONG NumberToClear; // [rsp+98h] [rbp+50h] BYREF
   PMDL MemoryDescriptorList; // [rsp+A0h] [rbp+58h] BYREF
-  PHYSICAL_ADDRESS v42; // [rsp+A8h] [rbp+60h] BYREF
+  PHYSICAL_ADDRESS v40; // [rsp+A8h] [rbp+60h] BYREF
 
   BaseAddress = 0LL;
-  v42.QuadPart = 0LL;
+  v40.QuadPart = 0LL;
   v2 = a2;
   MemoryDescriptorList = 0LL;
   v3 = (a2 + 31) & 0xFFFFFFE0;
@@ -78,7 +76,7 @@ __int64 __fastcall HalpDmaAllocateLocalContiguousPool(__int64 a1, unsigned int a
   *(_QWORD *)(a1 + 24) = v6;
   v8 = 1;
 LABEL_4:
-  v9 = HalpDmaAllocateContiguousMemory(a1, v2, &BaseAddress, &v42, &MemoryDescriptorList);
+  v9 = HalpDmaAllocateContiguousMemory(a1, v2, &BaseAddress, &v40, &MemoryDescriptorList);
   v11 = v9;
   NumberToClear = v9;
   if ( !v9 )
@@ -86,11 +84,11 @@ LABEL_4:
     goto LABEL_18;
   }
   v12 = *(_BYTE *)(a1 + 153) == 0;
-  v37 = v42;
+  v35 = v40;
   if ( v12 )
   {
-    v10 = (unsigned __int64)v42.QuadPart >> 16;
-    v13 = ((((unsigned __int64)v9 << 12) + v42.QuadPart - 1) >> 16) - ((unsigned __int64)v42.QuadPart >> 16);
+    v10 = (unsigned __int64)v40.QuadPart >> 16;
+    v13 = ((((unsigned __int64)v9 << 12) + v40.QuadPart - 1) >> 16) - ((unsigned __int64)v40.QuadPart >> 16);
   }
   else
   {
@@ -130,7 +128,7 @@ LABEL_18:
     v29 = v25;
     while ( 1 )
     {
-      v39 = v26;
+      v37 = v26;
       if ( v26 >= (unsigned int)v11 )
       {
         RtlClearBits(*(PRTL_BITMAP *)(a1 + 24), 0, v11);
@@ -144,25 +142,25 @@ LABEL_18:
         {
           if ( v28 )
           {
-            v33 = *(_QWORD **)(a1 + 48);
-            if ( v33 )
+            v31 = *(_QWORD **)(a1 + 48);
+            if ( v31 )
             {
               do
               {
-                v34 = (_QWORD *)*v33;
-                HalpMmAllocCtxFree(v24, (__int64)v33);
-                v33 = v34;
+                v32 = (_QWORD *)*v31;
+                HalpMmAllocCtxFree(v24, (__int64)v31);
+                v31 = v32;
               }
-              while ( v34 );
+              while ( v32 );
             }
           }
           if ( (_DWORD)v11 )
           {
             do
             {
-              v35 = *(_QWORD *)(v29 + 8);
-              HalpDmaReturnPageToSource(a1, v29, v31, v32);
-              v29 = v35;
+              v33 = *(_QWORD *)(v29 + 8);
+              HalpDmaReturnPageToSource(a1, v29);
+              v29 = v33;
               --v11;
             }
             while ( v11 );
@@ -193,10 +191,10 @@ LABEL_19:
       v27 = v25;
       *(_QWORD *)(v25 + 48) &= 0xFFFFFFFFFFFFFFF3uLL;
       v25 = *(_QWORD *)(v25 + 8);
-      v26 = v39 + 1;
+      v26 = v37 + 1;
     }
   }
-  v38 = v13 + v11;
+  v36 = v13 + v11;
   v18 = (void *)HalpMmAllocCtxAlloc(v15, 72LL * (unsigned int)(v13 + v11));
   v20 = v18;
   if ( !v18 )
@@ -208,8 +206,8 @@ LABEL_12:
   *(_QWORD *)v17 = 0LL;
   *(_DWORD *)(v17 + 12) = 0;
   memset(v18, 0, 72 * v11);
-  QuadPart = v37.QuadPart;
-  *(_DWORD *)(v17 + 8) = v38;
+  QuadPart = v35.QuadPart;
+  *(_DWORD *)(v17 + 8) = v36;
   *(_QWORD *)(v17 + 16) = v20;
   *(_DWORD *)(a1 + 72) = 0;
   *(_QWORD *)(a1 + 48) = v17;

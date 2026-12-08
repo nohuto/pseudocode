@@ -10,12 +10,12 @@
 __int64 __fastcall DirectComposition::CParticleEmitterVisualMarshaler::SetReferenceProperty(
         DirectComposition::CParticleEmitterVisualMarshaler *this,
         struct DirectComposition::CApplicationChannel *a2,
-        __int64 a3,
+        int a3,
         struct DirectComposition::CResourceMarshaler *a4,
         bool *a5)
 {
   *a5 = 0;
-  switch ( (_DWORD)a3 )
+  switch ( a3 )
   {
     case '4':
       return DirectComposition::CResourceMarshaler::SetReferencePropertyHelper(

@@ -35,13 +35,12 @@ __int64 MiInitializeNonPagedPool()
   __int64 v14; // rdx
   __int64 v15; // rax
   __int64 v16; // r8
-  __int64 v17; // r8
-  unsigned __int64 v18; // rbx
-  int v19; // eax
-  __int64 v20; // rdx
-  __int64 v21; // rdi
-  unsigned __int64 v22; // rsi
-  __int64 v23; // rbx
+  unsigned __int64 v17; // rbx
+  int v18; // eax
+  __int64 v19; // rdx
+  __int64 v20; // rdi
+  unsigned __int64 v21; // rsi
+  __int64 v22; // rbx
 
   AnyMultiplexedVm = MiGetAnyMultiplexedVm(6);
   if ( (int)MiInitializeSystemWorkingSetList((__int64)&MiSystemPartition, (__int64)AnyMultiplexedVm, 7, 0LL) < 0 )
@@ -87,33 +86,28 @@ __int64 MiInitializeNonPagedPool()
       return 0LL;
     }
   }
-  v17 = qword_140E38E10;
-  if ( (unsigned __int64)qword_140E38E10 > 0x100000000000LL )
-  {
-    v17 = 0x100000000000LL;
-  }
-  if ( !(unsigned int)MiInitializeDynamicRegion(14, qword_140E38E08, v17) )
+  if ( !(unsigned int)MiInitializeDynamicRegion(14) )
   {
     return 0LL;
   }
-  v18 = MmPfnDatabase + (MxPfnAllocation << 12);
-  v19 = MI_IS_PHYSICAL_ADDRESS(v18 - 1);
-  if ( v19 )
+  v17 = MmPfnDatabase + (MxPfnAllocation << 12);
+  v18 = MI_IS_PHYSICAL_ADDRESS(v17 - 1);
+  if ( v18 )
   {
-    LODWORD(v20) = 2;
+    LODWORD(v19) = 2;
     do
     {
-      v20 = (unsigned int)(v20 - 1);
-      --v19;
+      v19 = (unsigned int)(v19 - 1);
+      --v18;
     }
-    while ( v19 );
-    v21 = MiPageSizes[v20] << 12;
-    v22 = v18 & (v21 - 1);
-    if ( v22 )
+    while ( v18 );
+    v20 = MiPageSizes[v19] << 12;
+    v21 = v17 & (v20 - 1);
+    if ( v21 )
     {
-      v23 = MiVaToPfnEx(v18);
-      MiConvertActiveLargePageToSmall(48 * (v23 - (v22 >> 12)) - 0x220000000000LL, 0);
-      MiAddExpansionNonPagedPool(v23, (v21 - v22) >> 12);
+      v22 = MiVaToPfnEx(v17);
+      MiConvertActiveLargePageToSmall(48 * (v22 - (v21 >> 12)) - 0x220000000000LL, 0);
+      MiAddExpansionNonPagedPool(v22, (v20 - v21) >> 12);
     }
   }
   MiInitializeNonPagedPoolThresholds(0);

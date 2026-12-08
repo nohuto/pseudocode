@@ -35,7 +35,7 @@ void __fastcall COperationStatusTile::_CompleteSwitchToInterrupt(
   {
     if ( *((_BYTE *)a2 + 17) )
     {
-      COperationStatusTile::_SetDefaultKeyFocus(this, 0LL);
+      COperationStatusTile::_SetDefaultKeyFocus(this, 0);
     }
   }
   else
@@ -58,7 +58,7 @@ void __fastcall COperationStatusTile::_CompleteSwitchToInterrupt(
       CopyTileAnimationUtils::ShowAnimationElement(0LL, v7, v15);
       if ( KeyWithin )
       {
-        COperationStatusTile::_SetDefaultKeyFocus(this, 0LL);
+        COperationStatusTile::_SetDefaultKeyFocus(this, 0);
       }
     }
     DirectUI::Element::EndDefer(*((_QWORD *)this + 19), v16);

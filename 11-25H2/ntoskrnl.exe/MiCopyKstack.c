@@ -20,7 +20,7 @@ __int64 __fastcall MiCopyKstack(__int64 a1, __int64 a2, __int64 a3, int a4)
 
   v6 = 0xAAAAAAAAAAAAAAABuLL * ((a1 + 0x220000000000LL) >> 4);
   v7 = *(_QWORD *)(a2 + 8) | 0x8000000000000000uLL;
-  KeCopyPage(a3 << 25 >> 16, (__int64)(v7 << 25) >> 16, 1LL);
+  KeCopyPage(a3 << 25 >> 16, (__int64)(v7 << 25) >> 16);
   v8 = *(_QWORD *)v7;
   if ( a4 )
   {

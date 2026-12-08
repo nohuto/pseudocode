@@ -7,32 +7,29 @@
  */
 
 __int64 __fastcall winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>(
-        __int64 a1,
-        __int64 a2)
+        __int64 a1)
 {
-  __int64 v2; // r10
-  __int64 *v3; // r9
-  __int64 v4; // r8
-  __int64 v5; // rcx
-  __int64 v6; // rax
+  __int64 v1; // r10
+  __int64 *v2; // r9
+  __int64 v3; // r8
+  __int64 v4; // rcx
+  __int64 v5; // rax
   __int64 result; // rax
 
-  winrt::impl::producers_base<winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Internal::Shell::RegistrationData>>>::producers_base<winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Internal::Shell::RegistrationData>>>(
-    (_QWORD *)(a1 + 16),
-    a2);
+  winrt::impl::producers_base<winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Internal::Shell::RegistrationData>>>::producers_base<winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>,std::tuple<winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Internal::Shell::RegistrationData>,winrt::Windows::Foundation::Collections::IIterable<winrt::Windows::Internal::Shell::RegistrationData>>>((_QWORD *)(a1 + 16));
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
-  *(_QWORD *)(v2 + 8) = 1LL;
-  *(_DWORD *)(v2 + 40) = 0;
-  *(_QWORD *)v2 = &winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>::`vftable';
-  v4 = v3[2];
-  v3[2] = 0LL;
-  v5 = v3[1];
-  v3[1] = 0LL;
-  v6 = *v3;
-  *v3 = 0LL;
-  *(_QWORD *)(v2 + 48) = v6;
-  result = v2;
-  *(_QWORD *)(v2 + 56) = v5;
-  *(_QWORD *)(v2 + 64) = v4;
+  *(_QWORD *)(v1 + 8) = 1LL;
+  *(_DWORD *)(v1 + 40) = 0;
+  *(_QWORD *)v1 = &winrt::impl::vector_impl<winrt::Windows::Internal::Shell::RegistrationData,std::vector<winrt::Windows::Internal::Shell::RegistrationData>,winrt::impl::single_threaded_collection_base>::`vftable';
+  v3 = v2[2];
+  v2[2] = 0LL;
+  v4 = v2[1];
+  v2[1] = 0LL;
+  v5 = *v2;
+  *v2 = 0LL;
+  *(_QWORD *)(v1 + 48) = v5;
+  result = v1;
+  *(_QWORD *)(v1 + 56) = v4;
+  *(_QWORD *)(v1 + 64) = v3;
   return result;
 }

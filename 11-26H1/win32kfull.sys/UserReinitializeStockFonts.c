@@ -13,71 +13,63 @@
 
 void __fastcall UserReinitializeStockFonts()
 {
-  int v0; // edx
-  int v1; // ecx
-  __int64 v2; // r8
-  __int64 v3; // rsi
+  __int64 v0; // rdx
+  __int64 v1; // rcx
+  __int64 v2; // rsi
   __int64 SystemFont; // rbx
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   __int64 UserSessionState; // rax
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  __int64 v12; // rax
-  int v13; // edx
-  int v14; // ecx
-  __int64 v15; // r8
-  __int64 v16; // rsi
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // rax
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rsi
+  __int64 v13; // rbx
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rax
   __int64 v17; // rbx
-  int v18; // edx
-  int v19; // ecx
-  __int64 v20; // r8
-  __int64 v21; // rax
-  __int64 v22; // rbx
-  int v23; // edx
-  int v24; // ecx
-  __int64 v25; // r8
-  __int64 v26; // rax
-  int v27; // edx
-  int v28; // ecx
-  __int64 v29; // r8
-  __int64 v30; // rax
-  int v31; // edx
-  struct HLFONT__ **v32; // rcx
-  __int64 v33; // r8
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rax
+  __int64 v21; // rdx
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  __int64 v24; // rdx
+  struct HLFONT__ **v25; // rcx
 
   GreReinitializeStockFonts();
-  v3 = *(_QWORD *)(W32GetUserSessionState(v1, v0, v2) + 21040);
+  v2 = *(_QWORD *)(W32GetUserSessionState(v1, v0) + 21040);
   SystemFont = GreGetSystemFont(0LL);
-  *(_QWORD *)(v3 + 5224) = SystemFont;
-  UserSessionState = W32GetUserSessionState(v6, v5, v7);
+  *(_QWORD *)(v2 + 5224) = SystemFont;
+  UserSessionState = W32GetUserSessionState(v5, v4);
   GreSelectFont(*(Gre::Base **)(*(_QWORD *)(UserSessionState + 58104) + 64LL), SystemFont);
-  v12 = W32GetUserSessionState(v10, v9, v11);
-  *(_DWORD *)(v3 + 5232) = GetCharDimensions(
-                             *(_QWORD *)(*(_QWORD *)(v12 + 58104) + 64LL),
-                             v3 + 5240,
-                             (_DWORD *)(v3 + 5236));
-  v16 = *(_QWORD *)(W32GetUserSessionState(v14, v13, v15) + 21040);
-  v17 = GreGetSystemFont(1LL);
-  *(_QWORD *)(v16 + 5120) = v17;
-  v21 = W32GetUserSessionState(v19, v18, v20);
-  GreSelectFont(*(Gre::Base **)(*(_QWORD *)(v21 + 58104) + 64LL), v17);
-  v22 = *(_QWORD *)(v16 + 5120);
-  v26 = W32GetUserSessionState(v24, v23, v25);
-  GreSelectFont(*(Gre::Base **)(*(_QWORD *)(v26 + 58104) + 72LL), v22);
-  v30 = W32GetUserSessionState(v28, v27, v29);
-  *(_DWORD *)(v16 + 5128) = GetCharDimensions(
-                              *(_QWORD *)(*(_QWORD *)(v30 + 58104) + 64LL),
-                              v16 + 5136,
-                              (_DWORD *)(v16 + 5132));
+  v9 = W32GetUserSessionState(v8, v7);
+  *(_DWORD *)(v2 + 5232) = GetCharDimensions(
+                             *(_QWORD *)(*(_QWORD *)(v9 + 58104) + 64LL),
+                             v2 + 5240,
+                             (_DWORD *)(v2 + 5236));
+  v12 = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 21040);
+  v13 = GreGetSystemFont(1LL);
+  *(_QWORD *)(v12 + 5120) = v13;
+  v16 = W32GetUserSessionState(v15, v14);
+  GreSelectFont(*(Gre::Base **)(*(_QWORD *)(v16 + 58104) + 64LL), v13);
+  v17 = *(_QWORD *)(v12 + 5120);
+  v20 = W32GetUserSessionState(v19, v18);
+  GreSelectFont(*(Gre::Base **)(*(_QWORD *)(v20 + 58104) + 72LL), v17);
+  v23 = W32GetUserSessionState(v22, v21);
+  *(_DWORD *)(v12 + 5128) = GetCharDimensions(
+                              *(_QWORD *)(*(_QWORD *)(v23 + 58104) + 64LL),
+                              v12 + 5136,
+                              (_DWORD *)(v12 + 5132));
   if ( (unsigned int)Feature_DpiMetricsInUserMode__private_IsEnabledDeviceUsageNoInline() )
   {
-    InvalidateSecondaryDpiServerInfos(v32, v31, v33);
+    InvalidateSecondaryDpiServerInfos(v25, v24);
   }
   else
   {
-    UpdateDpiMetricsCacheDPISERVERINFO((__int64)v32, v31, v33);
+    UpdateDpiMetricsCacheDPISERVERINFO((__int64)v25, v24);
   }
 }

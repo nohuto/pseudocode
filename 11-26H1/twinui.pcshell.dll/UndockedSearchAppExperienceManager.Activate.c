@@ -80,7 +80,7 @@ void __fastcall UndockedSearchAppExperienceManager::Activate(
   {
     v8 = winrt::hstring::c_str((winrt::hstring *)&v24);
     std::wstring::wstring((__int64)&v26, (__int64)v8);
-    *((_BYTE *)this + 931) = std::wstring::find((__int64)&v26, (__int64)L"CortanaUIFullTrustApp", 0LL) != -1;
+    *((_BYTE *)this + 931) = std::wstring::find((__int64)&v26, (__int64)L"CortanaUIFullTrustApp") != -1;
     if ( tip2::tip_test<tip2::details::merged_data<_tip_SearchHomeRenderTest,_tip_SearchHomeRenderTest>>::operator bool((__int64 *)this + 105) )
     {
       v9 = *((_BYTE *)this + 931);

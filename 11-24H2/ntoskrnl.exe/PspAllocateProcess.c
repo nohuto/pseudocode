@@ -750,7 +750,7 @@ LABEL_92:
           }
           *(_QWORD *)(v17 + 200) = 0LL;
         }
-        SectionInformation = PspSelectMachineForProcess(BugCheckParameter1, v17, (unsigned __int16 *)&v145);
+        SectionInformation = PspSelectMachineForProcess(BugCheckParameter1, v17, (__int16 *)&v145);
         if ( SectionInformation < 0 )
         {
           v44 = 4;

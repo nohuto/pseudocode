@@ -34,7 +34,7 @@ NTSTATUS RtlConsoleMultiByteToUnicodeN(
   signed __int32 v23[8]; // [rsp+0h] [rbp-48h] BYREF
 
   *pdwSpecialChar = 0;
-  if ( (unsigned __int8)RtlpIsUtf8Process(UnicodeString) )
+  if ( RtlpIsUtf8Process() )
   {
     while ( v9 < BytesInMultiByteString )
     {

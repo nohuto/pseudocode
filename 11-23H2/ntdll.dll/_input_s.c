@@ -96,7 +96,7 @@ __int64 __fastcall input_s(FILE *Stream, unsigned __int8 *a2, __int64 a3)
   v7 = 0;
   if ( !a2 || !Stream )
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0xFFFFFFFFLL;
   }
   v8 = *a2;
@@ -745,7 +745,7 @@ LABEL_201:
         }
         if ( v7 == 1 )
         {
-          invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+          invalid_parameter();
           return (unsigned int)v57;
         }
         return result;

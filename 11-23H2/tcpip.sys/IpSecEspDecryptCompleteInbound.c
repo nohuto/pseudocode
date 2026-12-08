@@ -32,17 +32,14 @@ __int64 __fastcall IpSecEspDecryptCompleteInbound(__int64 a1, unsigned __int8 *a
   unsigned int *v16; // rcx
   int v17; // eax
   unsigned int v18; // ebx
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // [rsp+60h] [rbp-78h] BYREF
-  __int128 v23; // [rsp+68h] [rbp-70h] BYREF
-  int v24; // [rsp+78h] [rbp-60h]
-  __int128 v25; // [rsp+80h] [rbp-58h] BYREF
-  int v26; // [rsp+90h] [rbp-48h]
+  __int64 v19; // [rsp+60h] [rbp-78h] BYREF
+  __int128 v20; // [rsp+68h] [rbp-70h] BYREF
+  int v21; // [rsp+78h] [rbp-60h]
+  __int128 v22; // [rsp+80h] [rbp-58h] BYREF
+  int v23; // [rsp+90h] [rbp-48h]
 
   v4 = a3;
-  LODWORD(v22) = 0;
+  LODWORD(v19) = 0;
   SecurityContext = IpSecGetSecurityContext(a1);
   v9 = *(_QWORD *)(SecurityContext + 8);
   CurrentSecurityInfo = IPSecGetCurrentSecurityInfo(v9, *(_DWORD *)(SecurityContext + 24));
@@ -55,7 +52,7 @@ LABEL_5:
             0,
             *(_DWORD *)SecurityContext & 0x200,
             (PUCHAR)(SecurityContext + 304),
-            &v22);
+            &v19);
     if ( (unsigned int)WfpErrorToNtStatus(v13) != -1073700862
       || (_InterlockedIncrement(&dword_1C021E584),
           _InterlockedIncrement(&dword_1C021E5A8),
@@ -63,7 +60,7 @@ LABEL_5:
     {
       if ( !v13 )
       {
-        if ( (_DWORD)v22 )
+        if ( (_DWORD)v19 )
         {
           *(_DWORD *)(SecurityContext + 292) = 1;
         }
@@ -100,18 +97,18 @@ LABEL_5:
   {
     if ( (dword_1C021E6F8 & 2) != 0 )
     {
-      v26 = 0;
-      v24 = 0;
-      v25 = 0LL;
-      v23 = 0LL;
-      IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(SecurityContext + 336), &v25);
-      IPSecGetDstIPsecIPAddrFromFilter(v16, &v23);
+      v23 = 0;
+      v21 = 0;
+      v22 = 0LL;
+      v20 = 0LL;
+      IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(SecurityContext + 336), &v22);
+      IPSecGetDstIPsecIPAddrFromFilter(v16, &v20);
       v17 = WfpErrorToNtStatus(v13);
-      IpsecReportPacketDropToPktMon(a1, v17, 50, a4, 1, &v25, &v23, 0, 0, 0, -536838139);
+      IpsecReportPacketDropToPktMon(a1, v17, 50, a4, 1, &v22, &v20, 0, 0, 0, -536838139);
     }
   }
   v18 = WfpErrorToNtStatus(v13);
   IPSecFireDiagEvent((int *)(SecurityContext + 336), 0LL, 0LL, 1, *(_DWORD *)(CurrentSecurityInfo + 4), v18, a1);
-  IPSecEspSignalPacketDropInbound(v20, v19, v21);
+  IPSecEspSignalPacketDropInbound();
   return v18;
 }

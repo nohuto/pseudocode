@@ -202,12 +202,12 @@ LABEL_33:
         v21 = (volatile __int64 *)(v19 + 8);
         if ( ((v20 ^ (unsigned __int8)_InterlockedExchange64(v21, (__int64)v30)) & 4) != 0 )
         {
-          KeWakeAddressAll((unsigned __int64)v21, 2LL, 1LL, KiProcessorBlock);
+          KeWakeAddressAll((unsigned __int64)v21);
         }
       }
       else if ( (__int128 *)_InterlockedCompareExchange64(v30, 0LL, (signed __int64)&v29 + 8) != (__int128 *)((char *)&v29 + 8) )
       {
-        v19 = KxWaitForLockChainValid((__int64 *)&v29 + 1, 2LL, 1LL, KiProcessorBlock);
+        v19 = KxWaitForLockChainValid((__int64 *)&v29 + 1);
         goto LABEL_33;
       }
     }

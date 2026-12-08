@@ -28,33 +28,30 @@ __int64 __fastcall TcpCreateListener(__int64 a1, __int64 a2)
   char v6; // bp
   __int64 v7; // r15
   PRTL_DYNAMIC_HASH_TABLE *Pool2; // rax
-  __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // rdi
-  ADDRESS_FAMILY **v13; // r12
+  __int64 v10; // rdi
+  ADDRESS_FAMILY **v11; // r12
   _KPROCESS *ClientProcess; // rdi
   unsigned int ProcessId; // ebx
-  __int64 v16; // rdx
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  void *v20; // rax
-  __int64 v21; // rdx
-  int v22; // r8d
-  void *v23; // rcx
-  void *v24; // rbx
-  _WORD *v25; // rax
-  UCHAR v26; // al
-  const void *v27; // rdx
-  void *v28; // rcx
-  __int64 v29; // rax
-  int v30; // [rsp+20h] [rbp-98h]
-  GUID v31; // [rsp+60h] [rbp-58h] BYREF
+  __int64 v14; // rdx
+  __int64 v15; // r8
+  __int64 v16; // r9
+  void *v17; // rax
+  __int64 v18; // rdx
+  int v19; // r8d
+  void *v20; // rcx
+  void *v21; // rbx
+  _WORD *v22; // rax
+  UCHAR v23; // al
+  const void *v24; // rdx
+  void *v25; // rcx
+  __int64 v26; // rax
+  int v27; // [rsp+20h] [rbp-98h]
+  GUID v28; // [rsp+60h] [rbp-58h] BYREF
 
   v2 = *(_DWORD *)(a2 + 16);
   if ( v2 >= 0 )
   {
-    v13 = (ADDRESS_FAMILY **)(a2 + 64);
+    v11 = (ADDRESS_FAMILY **)(a2 + 64);
     v5 = 0LL;
     v6 = 0;
     v7 = InetFindAndReferenceAf((__int64)&TcpInetTransport, **(_WORD **)(a2 + 64));
@@ -67,23 +64,23 @@ __int64 __fastcall TcpCreateListener(__int64 a1, __int64 a2)
       }
       if ( dword_1C021B774 && (unk_1C0222704 & 0x40) != 0 )
       {
-        *(_QWORD *)&v31.Data1 = *(_QWORD *)(a2 + 32);
-        *(_QWORD *)v31.Data4 = 0LL;
+        *(_QWORD *)&v28.Data1 = *(_QWORD *)(a2 + 32);
+        *(_QWORD *)v28.Data4 = 0LL;
         ProcessId = (unsigned int)PsGetProcessId(ClientProcess);
         PsGetProcessStartKey(ClientProcess);
-        v30 = SOCKADDR_SIZE(**v13);
+        v27 = SOCKADDR_SIZE(**v11);
         McTemplateK0pqbr1qqqqx_EtwWriteTransfer(
           MICROSOFT_TCPIP_PROVIDER_Context,
           &TCP_LISTENER_ACTIVATION_FAILED_AF_V1,
-          &v31,
+          &v28,
           0LL,
-          v30,
-          v13,
+          v27,
+          v11,
           0,
           ProcessId,
           0,
           0,
-          v16);
+          v14);
       }
       return 3221266451LL;
     }
@@ -100,10 +97,10 @@ __int64 __fastcall TcpCreateListener(__int64 a1, __int64 a2)
     CarAcquireCacheAwareReference(*(_QWORD *)(v7 + 16), 1);
   }
   Pool2 = (PRTL_DYNAMIC_HASH_TABLE *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x148uLL, 'LpcT');
-  v12 = (__int64)Pool2;
+  v10 = (__int64)Pool2;
   if ( !Pool2 )
   {
-    InetDereferenceAf(v7, v10, v11);
+    InetDereferenceAf(v7);
     if ( v5 )
     {
       if ( !v6 )
@@ -115,124 +112,124 @@ __int64 __fastcall TcpCreateListener(__int64 a1, __int64 a2)
   }
   if ( !RtlCreateHashTable(Pool2 + 28, 6u, 0) )
   {
-    InetDereferenceAf(v7, v17, v18);
+    InetDereferenceAf(v7);
     if ( v5 && !v6 )
     {
       TcpCloseEndpoint((PKSPIN_LOCK)v5, 0LL);
     }
-    ExFreePoolWithTag((PVOID)v12, 0);
+    ExFreePoolWithTag((PVOID)v10, 0);
     return 3221225495LL;
   }
-  TcpipTraceActivityIDStart(v12, 3, v18, v19);
-  KeInitializeSpinLock((PKSPIN_LOCK)(v12 + 8));
-  *(_DWORD *)(v12 + 16) = 0;
-  ExInitializeRundownProtection((PEX_RUNDOWN_REF)v12);
-  *(_DWORD *)(v12 + 24) = 1;
-  *(_QWORD *)(v12 + 40) = v7;
-  *(_QWORD *)(v12 + 104) = v7;
-  *(_QWORD *)(v12 + 32) = a1;
+  TcpipTraceActivityIDStart(v10, 3, v15, v16);
+  KeInitializeSpinLock((PKSPIN_LOCK)(v10 + 8));
+  *(_DWORD *)(v10 + 16) = 0;
+  ExInitializeRundownProtection((PEX_RUNDOWN_REF)v10);
+  *(_DWORD *)(v10 + 24) = 1;
+  *(_QWORD *)(v10 + 40) = v7;
+  *(_QWORD *)(v10 + 104) = v7;
+  *(_QWORD *)(v10 + 32) = a1;
   _InterlockedIncrement((volatile signed __int32 *)(a1 + 16));
-  *(_QWORD *)(v12 + 208) = *(_QWORD *)(a2 + 88);
-  *(_QWORD *)(v12 + 216) = *(_QWORD *)(a2 + 72);
+  *(_QWORD *)(v10 + 208) = *(_QWORD *)(a2 + 88);
+  *(_QWORD *)(v10 + 216) = *(_QWORD *)(a2 + 72);
   if ( !v5 )
   {
-    v20 = *(void **)(a2 + 40);
-    if ( !v20 )
+    v17 = *(void **)(a2 + 40);
+    if ( !v17 )
     {
-      v20 = (void *)InetGetClientProcess();
+      v17 = (void *)InetGetClientProcess();
     }
-    *(_QWORD *)(v12 + 48) = v20;
-    ObfReferenceObject(v20);
-    *(_QWORD *)(v12 + 72) = InetGetProcessTag(*(_QWORD *)(a2 + 40), *(_KTHREAD **)(a2 + 48));
-    KeQuerySystemTimePrecise((PLARGE_INTEGER)(v12 + 64));
-    TcpInitializeOptions((_BYTE *)v7, v12 + 232);
-    InetInitializeSs(v12 + 272, 0LL, 0LL);
+    *(_QWORD *)(v10 + 48) = v17;
+    ObfReferenceObject(v17);
+    *(_QWORD *)(v10 + 72) = InetGetProcessTag(*(_QWORD *)(a2 + 40), *(_KTHREAD **)(a2 + 48));
+    KeQuerySystemTimePrecise((PLARGE_INTEGER)(v10 + 64));
+    TcpInitializeOptions((_BYTE *)v7, v10 + 232);
+    InetInitializeSs(v10 + 272, 0LL, 0LL);
     if ( !Microsoft_Windows_Networking_CorrelationEnabled )
     {
       goto LABEL_30;
     }
-    v21 = *(_QWORD *)(a2 + 32);
-    if ( !v21 )
+    v18 = *(_QWORD *)(a2 + 32);
+    if ( !v18 )
     {
       goto LABEL_30;
     }
-    v22 = 7;
+    v19 = 7;
     goto LABEL_29;
   }
-  v23 = *(void **)(v5 + 32);
-  *(_QWORD *)(v12 + 48) = v23;
-  ObfReferenceObject(v23);
-  *(_QWORD *)(v12 + 72) = *(_QWORD *)(v5 + 64);
-  *(_QWORD *)(v12 + 64) = *(_QWORD *)(v5 + 56);
-  *(_OWORD *)(v12 + 232) = *(_OWORD *)(v5 + 160);
-  *(_OWORD *)(v12 + 248) = *(_OWORD *)(v5 + 176);
-  *(_QWORD *)(v12 + 264) = *(_QWORD *)(v5 + 192);
-  InetInitializeSs(v12 + 272, *(_QWORD *)(v5 + 24), v5 + 200);
+  v20 = *(void **)(v5 + 32);
+  *(_QWORD *)(v10 + 48) = v20;
+  ObfReferenceObject(v20);
+  *(_QWORD *)(v10 + 72) = *(_QWORD *)(v5 + 64);
+  *(_QWORD *)(v10 + 64) = *(_QWORD *)(v5 + 56);
+  *(_OWORD *)(v10 + 232) = *(_OWORD *)(v5 + 160);
+  *(_OWORD *)(v10 + 248) = *(_OWORD *)(v5 + 176);
+  *(_QWORD *)(v10 + 264) = *(_QWORD *)(v5 + 192);
+  InetInitializeSs(v10 + 272, *(_QWORD *)(v5 + 24), v5 + 200);
   if ( Microsoft_Windows_Networking_CorrelationEnabled )
   {
-    v22 = 8;
-    v21 = v5;
+    v19 = 8;
+    v18 = v5;
 LABEL_29:
-    TcpipEtwTransferActivity(v12, v21, v22);
+    TcpipEtwTransferActivity(v10, v18, v19);
   }
 LABEL_30:
   if ( (*(_DWORD *)(a2 + 16) & 2) != 0 )
   {
-    *(_BYTE *)(v12 + 270) |= 0x80u;
+    *(_BYTE *)(v10 + 270) |= 0x80u;
   }
   if ( v5 && (*(_DWORD *)(v5 + 12) & 1) != 0 )
   {
-    v24 = 0LL;
+    v21 = 0LL;
   }
   else
   {
-    v25 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x1CuLL, 'SLcT');
-    v24 = v25;
-    if ( !v25 )
+    v22 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x1CuLL, 'SLcT');
+    v21 = v22;
+    if ( !v22 )
     {
       if ( v5 && !v6 )
       {
         TcpCloseEndpoint((PKSPIN_LOCK)v5, 0LL);
       }
-      TcpCloseListener(v12, 0LL);
+      TcpCloseListener(v10, 0LL);
       return 3221225495LL;
     }
-    *v25 = **(_WORD **)(a2 + 64);
-    v26 = SOCKADDR_SIZE(**(_WORD **)(a2 + 64));
-    memmove(v24, v27, v26);
+    *v22 = **(_WORD **)(a2 + 64);
+    v23 = SOCKADDR_SIZE(**(_WORD **)(a2 + 64));
+    memmove(v21, v24, v23);
   }
-  *(_QWORD *)(v12 + 152) = *(_QWORD *)a2;
-  *(_QWORD *)(v12 + 160) = *(_QWORD *)(a2 + 8);
-  *(_BYTE *)(v12 + 176) = v6;
-  *(_QWORD *)(v12 + 168) = v5;
+  *(_QWORD *)(v10 + 152) = *(_QWORD *)a2;
+  *(_QWORD *)(v10 + 160) = *(_QWORD *)(a2 + 8);
+  *(_BYTE *)(v10 + 176) = v6;
+  *(_QWORD *)(v10 + 168) = v5;
   if ( v5 )
   {
     _InterlockedIncrement((volatile signed __int32 *)(v5 + 8));
   }
-  v28 = *(void **)(a2 + 48);
-  *(_QWORD *)(v12 + 184) = v28;
-  if ( v28 )
+  v25 = *(void **)(a2 + 48);
+  *(_QWORD *)(v10 + 184) = v25;
+  if ( v25 )
   {
-    ObfReferenceObject(v28);
+    ObfReferenceObject(v25);
   }
-  *(_QWORD *)(v12 + 200) = v24;
+  *(_QWORD *)(v10 + 200) = v21;
   if ( v5 )
   {
-    v29 = *(_QWORD *)(v5 + 48);
+    v26 = *(_QWORD *)(v5 + 48);
   }
   else
   {
-    v29 = *(_QWORD *)(a2 + 56);
+    v26 = *(_QWORD *)(a2 + 56);
   }
-  *(_QWORD *)(v12 + 56) = v29;
+  *(_QWORD *)(v10 + 56) = v26;
   if ( KeGetCurrentIrql() )
   {
-    NetioInsertWorkQueue((__int64)&TcpCreateListenerWorkQueue, v12 + 144);
+    NetioInsertWorkQueue((__int64)&TcpCreateListenerWorkQueue, v10 + 144);
   }
   else
   {
-    *(_QWORD *)(v12 + 144) = 0LL;
-    TcpCreateListenerWorkQueueRoutine((_QWORD *)(v12 + 144));
+    *(_QWORD *)(v10 + 144) = 0LL;
+    TcpCreateListenerWorkQueueRoutine((_QWORD *)(v10 + 144));
   }
   return 259LL;
 }

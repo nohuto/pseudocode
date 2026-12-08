@@ -19,7 +19,7 @@ __int64 __fastcall MiFillFileOnlyProtoAsBad(__int64 a1, unsigned __int64 *a2)
 
   v3 = 16 * (*(_DWORD *)(a1 + 32) & 0x3E | 0x40LL);
   v8 = 17;
-  v4 = MiSwizzleInvalidPte(v3 | (((a1 - qword_140E37F50) << 9) + 4096) & 0x3FFFFFFFFFF000LL, 0x3FFFFFFFFFF000LL);
+  v4 = MiSwizzleInvalidPte(v3 | (((a1 - qword_140E37F50) << 9) + 4096) & 0x3FFFFFFFFFF000LL);
   v5 = MiLockProtoPoolPageForce((ULONG_PTR)a2, &v8);
   v6 = MiLockLeafPage(a2, 0);
   if ( v6 )

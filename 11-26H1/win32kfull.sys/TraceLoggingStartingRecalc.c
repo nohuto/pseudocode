@@ -12,8 +12,8 @@
 void __fastcall TraceLoggingStartingRecalc(
         __int64 a1,
         __int64 a2,
-        __int64 a3,
-        __int64 a4,
+        int a3,
+        int a4,
         unsigned int a5,
         unsigned int a6,
         unsigned int a7,
@@ -24,8 +24,6 @@ void __fastcall TraceLoggingStartingRecalc(
         int a12)
 {
   const struct _GUID *v12; // rbx
-  int v13; // esi
-  int v14; // r14d
   unsigned int v15; // edi
   int v16; // r15d
   __int64 v17; // rcx
@@ -52,8 +50,6 @@ void __fastcall TraceLoggingStartingRecalc(
   __int128 v38; // [rsp+108h] [rbp-30h] BYREF
 
   v12 = (const struct _GUID *)&v38;
-  v13 = a4;
-  v14 = a3;
   if ( a10 )
   {
     v12 = a10;
@@ -61,8 +57,8 @@ void __fastcall TraceLoggingStartingRecalc(
   v15 = a2;
   v16 = a1;
   v38 = 0LL;
-  *(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 64544) = (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
-                                                               * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64;
+  *(_QWORD *)(W32GetUserSessionState(a1, a2) + 64544) = (((unsigned __int64)SharedUserData.TickCountMultiplier << 32)
+                                                       * (unsigned __int128)(SharedUserData.TickCountQuad << 8)) >> 64;
   if ( (unsigned int)dword_1403B0AF8 > 5 )
   {
     if ( tlgKeywordOn((__int64)&dword_1403B0AF8, 0x400000000000LL) )
@@ -78,9 +74,9 @@ void __fastcall TraceLoggingStartingRecalc(
       v30 = (v15 >> 4) & 1;
       v36 = v12;
       v31 = (v15 >> 3) & 1;
-      v28 = v13;
+      v28 = a4;
       v32 = (v15 >> 2) & 1;
-      v29 = v14;
+      v29 = a3;
       v33 = (v15 >> 1) & 1;
       v34 = v15 & 1;
       v35 = v16;

@@ -16,30 +16,29 @@ char __fastcall EnterpriseChrome::EnterpriseChromeTelemetry::EnterpriseChromeEDP
 {
   int v3; // ebx
   const struct _tlgProvider_t *v5; // rax
-  __int64 v6; // r8
-  __int64 v7; // rcx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  __int64 v11; // [rsp+40h] [rbp+8h] BYREF
-  int v12; // [rsp+58h] [rbp+20h] BYREF
+  __int64 v6; // rcx
+  __int64 v7; // r8
+  __int64 v8; // r9
+  __int64 v10; // [rsp+40h] [rbp+8h] BYREF
+  int v11; // [rsp+58h] [rbp+20h] BYREF
 
-  v11 = a1;
+  v10 = a1;
   v3 = a3;
   v5 = WindowManagementLogging::Provider();
   if ( *(_DWORD *)v5 > 5u )
   {
-    LOBYTE(v5) = tlgKeywordOn((__int64)v5, 0x400000000000LL, v6, v5);
+    LOBYTE(v5) = tlgKeywordOn((__int64)v5, 0x400000000000LL);
     if ( (_BYTE)v5 )
     {
-      LODWORD(v11) = v3;
-      v12 = a2;
+      LODWORD(v10) = v3;
+      v11 = a2;
       LOBYTE(v5) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-                     v7,
+                     v6,
                      byte_180466D02,
+                     v7,
                      v8,
-                     v9,
-                     (__int64)&v12,
-                     (__int64)&v11);
+                     (__int64)&v11,
+                     (__int64)&v10);
     }
   }
   return (char)v5;

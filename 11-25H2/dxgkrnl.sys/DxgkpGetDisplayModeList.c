@@ -477,7 +477,7 @@ LABEL_75:
               {
                 break;
               }
-              if ( operator==(&a5->pModeList[j].Width, *v8, 0LL) )
+              if ( operator==(&a5->pModeList[j].Width, *v8) )
               {
                 *v8 = 0LL;
                 v56 = 1;

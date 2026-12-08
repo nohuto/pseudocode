@@ -95,21 +95,17 @@ __int64 __fastcall xxxDefWindowProc(HWND a1, unsigned int a2, HWND a3, unsigned 
 {
   __int64 v8; // rdx
   __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  unsigned __int64 v12; // rbp
+  unsigned __int64 v10; // rbp
+  __int64 v11; // rcx
   __int64 v13; // rcx
+  __int64 v14; // rdx
   __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rdx
+  __int64 (__fastcall *v16)(int, int, int, int, __int64, __int64); // rbx
+  __int64 v17; // rcx
+  __int64 v18; // rax
   __int64 v19; // rcx
   __int64 (__fastcall *v20)(int, int, int, int, __int64, __int64); // rbx
   __int64 v21; // rcx
-  __int64 v22; // rax
-  __int64 v23; // rcx
-  __int64 (__fastcall *v24)(int, int, int, int, __int64, __int64); // rbx
-  __int64 v25; // rcx
 
   if ( !IsPseudoPwnd((__int64)a1)
     && *((struct tagTHREADINFO **)a1 + 2) != PtiCurrent()
@@ -121,61 +117,61 @@ __int64 __fastcall xxxDefWindowProc(HWND a1, unsigned int a2, HWND a3, unsigned 
   {
     return 0LL;
   }
-  v12 = 0LL;
+  v10 = 0LL;
   if ( a2 != 60 )
   {
-    v12 = a4;
+    v10 = a4;
   }
-  if ( !IsInsideUserApiHook(v9, v8, v10, v11) )
+  if ( !IsInsideUserApiHook(v9, v8) )
   {
-    return xxxRealDefWindowProc(a1, a2, a3, v12);
+    return xxxRealDefWindowProc(a1, a2, a3, v10);
   }
-  v13 = *((_QWORD *)a1 + 5);
-  if ( *(char *)(v13 + 19) < 0 && (a2 != 130 || (*(_BYTE *)(v13 + 18) & 4) == 0 || *(__int16 *)(v13 + 42) < 0) )
+  v11 = *((_QWORD *)a1 + 5);
+  if ( *(char *)(v11 + 19) < 0 && (a2 != 130 || (*(_BYTE *)(v11 + 18) & 4) == 0 || *(__int16 *)(v11 + 42) < 0) )
   {
-    return xxxRealDefWindowProc(a1, a2, a3, v12);
+    return xxxRealDefWindowProc(a1, a2, a3, v10);
   }
   if ( (_InterlockedCompareExchange((volatile signed __int32 *)PtiCurrent() + 130, 0, 0) & 1) != 0
     || !(unsigned int)xxxLoadUserApiHook() )
   {
-    return xxxRealDefWindowProc(a1, a2, a3, v12);
+    return xxxRealDefWindowProc(a1, a2, a3, v10);
   }
-  v18 = a2 & 0x1FFFF;
+  v14 = a2 & 0x1FFFF;
   if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 18LL) & 8) != 0 )
   {
-    if ( (unsigned int)v18 < 0x400 )
+    if ( (unsigned int)v14 < 0x400 )
     {
-      v23 = (unsigned __int8)MessageTable[(unsigned __int16)a2];
-      v24 = gapfnScSendMessage[v23];
-      v25 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v23, v18, v16, v17) + 21040) + 552LL);
-      return ((__int64 (__fastcall *)(HWND, _QWORD, HWND, unsigned __int64, _QWORD, __int64, int, _QWORD))v24)(
+      v19 = (unsigned __int8)MessageTable[(unsigned __int16)a2];
+      v20 = gapfnScSendMessage[v19];
+      v21 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v19, v14) + 21040) + 552LL);
+      return ((__int64 (__fastcall *)(HWND, _QWORD, HWND, unsigned __int64, _QWORD, __int64, int, _QWORD))v20)(
                a1,
                a2,
                a3,
-               v12,
+               v10,
                0LL,
-               v25,
+               v21,
                1,
                0LL);
     }
-    v22 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v15, v18, v16, v17) + 21040) + 552LL);
-    return SfnDWORD((__int64 *)a1, a2, (__int64)a3, v12, 0LL, v22);
+    v18 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v13, v14) + 21040) + 552LL);
+    return SfnDWORD((__int64 *)a1, a2, (__int64)a3, v10, 0LL, v18);
   }
-  if ( (unsigned int)v18 >= 0x400 )
+  if ( (unsigned int)v14 >= 0x400 )
   {
-    v22 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v15, v18, v16, v17) + 21040) + 744LL);
-    return SfnDWORD((__int64 *)a1, a2, (__int64)a3, v12, 0LL, v22);
+    v18 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v13, v14) + 21040) + 744LL);
+    return SfnDWORD((__int64 *)a1, a2, (__int64)a3, v10, 0LL, v18);
   }
-  v19 = (unsigned __int8)MessageTable[(unsigned __int16)a2];
-  v20 = gapfnScSendMessage[v19];
-  v21 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v19, v18, v16, v17) + 21040) + 744LL);
-  return ((__int64 (__fastcall *)(HWND, _QWORD, HWND, unsigned __int64, _QWORD, __int64, _DWORD, _QWORD))v20)(
+  v15 = (unsigned __int8)MessageTable[(unsigned __int16)a2];
+  v16 = gapfnScSendMessage[v15];
+  v17 = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v15, v14) + 21040) + 744LL);
+  return ((__int64 (__fastcall *)(HWND, _QWORD, HWND, unsigned __int64, _QWORD, __int64, _DWORD, _QWORD))v16)(
            a1,
            a2,
            a3,
-           v12,
+           v10,
            0LL,
-           v21,
+           v17,
            0,
            0LL);
 }

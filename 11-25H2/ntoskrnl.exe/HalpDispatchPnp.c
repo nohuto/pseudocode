@@ -135,7 +135,7 @@ LABEL_11:
     v17 = v16 - 1;
     if ( !v17 )
     {
-      DeviceRelations = HalpQueryResources((__int64)SiloContext, &Irp->IoStatus.Information, (__int64)v2, 192LL);
+      DeviceRelations = HalpQueryResources((__int64)SiloContext, &Irp->IoStatus.Information);
       goto LABEL_5;
     }
     v18 = v17 - 1;
@@ -161,11 +161,7 @@ LABEL_11:
     {
       if ( v2[8] == 129 )
       {
-        DeviceRelations = HalpQueryAcpiResourceRequirements(
-                            &Irp->IoStatus.Information,
-                            (__int64)CurrentStackLocation,
-                            (__int64)v2,
-                            192LL);
+        DeviceRelations = HalpQueryAcpiResourceRequirements(&Irp->IoStatus.Information);
         goto LABEL_5;
       }
       if ( v2[8] != 130 && v2[8] != 131 )

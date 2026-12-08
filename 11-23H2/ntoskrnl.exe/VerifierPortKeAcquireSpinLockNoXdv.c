@@ -9,12 +9,12 @@
  *     ViTargetIncrementCounter
  */
 
-KIRQL __fastcall VerifierPortKeAcquireSpinLockNoXdv(PKSPIN_LOCK SpinLock, KIRQL *a2, __int64 a3, __int64 a4)
+KIRQL __fastcall VerifierPortKeAcquireSpinLockNoXdv(PKSPIN_LOCK SpinLock, KIRQL *a2, __int64 a3)
 {
-  char *v4; // rbx
+  char *v3; // rbx
   KIRQL result; // al
 
-  v4 = 0LL;
+  v3 = 0LL;
   if ( (VfRuleClasses & 0x800) != 0 )
   {
     VfMiscCheckKernelAddress((ULONG_PTR)SpinLock, 8uLL);
@@ -24,17 +24,17 @@ KIRQL __fastcall VerifierPortKeAcquireSpinLockNoXdv(PKSPIN_LOCK SpinLock, KIRQL 
     ++dword_140C13928;
     if ( (MmVerifierData & 0x1000) != 0 )
     {
-      ViTargetIncrementCounter(a3, 164LL);
+      ViTargetIncrementCounter(a3, 0xA4u);
     }
-    v4 = ViKeIrqlLogAndTrimMemory(2, (__int64)a2, a3, a4);
+    v3 = ViKeIrqlLogAndTrimMemory(2);
   }
   result = KeAcquireSpinLockRaiseToDpc(SpinLock);
   *a2 = result;
   if ( (VfRuleClasses & 2) != 0 )
   {
-    if ( v4 )
+    if ( v3 )
     {
-      *((_WORD *)v4 + 5) = KeGetPcr()->Prcb.Number;
+      *((_WORD *)v3 + 5) = KeGetPcr()->Prcb.Number;
     }
   }
   return result;

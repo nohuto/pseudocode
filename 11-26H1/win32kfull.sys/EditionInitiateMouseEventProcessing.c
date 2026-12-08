@@ -7,15 +7,16 @@
  *     WakeRIT
  */
 
-__int64 __fastcall EditionInitiateMouseEventProcessing(int a1, int a2, __int64 a3)
+__int64 __fastcall EditionInitiateMouseEventProcessing(__int64 a1, __int64 a2)
 {
+  int v2; // esi
+  int v3; // edi
   __int64 result; // rax
-  __int64 v6; // r8
-  __int64 v7; // r9
-  int v8; // edx
-  __int64 v9; // r8
+  __int64 v5; // rdx
 
-  if ( *(_DWORD *)(W32GetUserSessionState(a1, a2, a3) + 19936) )
+  v2 = a2;
+  v3 = a1;
+  if ( *(_DWORD *)(W32GetUserSessionState(a1, a2) + 19936) )
   {
     EtwTraceWakeMIT(1LL);
     result = WakeMIT(1LL);
@@ -23,12 +24,11 @@ __int64 __fastcall EditionInitiateMouseEventProcessing(int a1, int a2, __int64 a
   else
   {
     EtwTraceWakeRIT(1LL);
-    result = WakeRIT(1u, v8, v9);
+    result = WakeRIT(1LL, v5);
   }
-  if ( a1 )
+  if ( v3 )
   {
-    LOBYTE(v6) = a2 == 0;
-    return xxxUserBeep(440LL, 125LL, v6, v7);
+    return xxxUserBeep(440LL, 125LL, v2 == 0);
   }
   return result;
 }

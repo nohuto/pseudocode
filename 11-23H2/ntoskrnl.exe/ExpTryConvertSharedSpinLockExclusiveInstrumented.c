@@ -9,34 +9,30 @@
  *     PerfLogSpinLockRelease
  */
 
-__int64 __fastcall ExpTryConvertSharedSpinLockExclusiveInstrumented(
-        volatile signed __int32 *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+__int64 __fastcall ExpTryConvertSharedSpinLockExclusiveInstrumented(volatile signed __int32 *a1, __int64 a2)
 {
-  int v4; // r15d
+  int v2; // r15d
   struct _KPRCB *CurrentPrcb; // rbx
-  char v8; // si
-  unsigned __int64 v9; // rax
+  char v6; // si
+  unsigned __int64 v7; // rax
   int InterruptCount; // r14d
-  int v11; // ebp
-  __int64 v12; // rax
-  int v14; // [rsp+70h] [rbp+18h] BYREF
+  int v9; // ebp
+  __int64 v10; // rax
+  int v12; // [rsp+70h] [rbp+18h] BYREF
 
-  v14 = 0;
-  v4 = 0;
+  v12 = 0;
+  v2 = 0;
   CurrentPrcb = KeGetCurrentPrcb();
   if ( (BYTE6(PerfGlobalGroupMask) & 1) != 0 )
   {
-    v8 = 1;
-    v9 = __rdtsc();
+    v6 = 1;
+    v7 = __rdtsc();
     InterruptCount = CurrentPrcb->InterruptCount;
-    v4 = v9;
+    v2 = v7;
   }
   else
   {
-    v8 = 0;
+    v6 = 0;
     InterruptCount = 0;
   }
   if ( _interlockedbittestandset(a1, 0x1Fu) )
@@ -50,16 +46,16 @@ __int64 __fastcall ExpTryConvertSharedSpinLockExclusiveInstrumented(
     {
       _InterlockedOr(a1, 0x40000000u);
     }
-    KeYieldProcessorEx(&v14);
+    KeYieldProcessorEx(&v12);
   }
-  v11 = v14;
-  CurrentPrcb->SynchCounters.SpinLockSpinCount += v14;
+  v9 = v12;
+  CurrentPrcb->SynchCounters.SpinLockSpinCount += v12;
   ++CurrentPrcb->SynchCounters.SpinLockContentionCount;
-  if ( v8 )
+  if ( v6 )
   {
-    PerfLogSpinLockRelease((__int64)a1, a2, __rdtsc(), a4);
-    v12 = __rdtsc();
-    PerfLogSpinLockAcquire((__int64)a1, v12, v12 - v4, v11, InterruptCount, 4);
+    PerfLogSpinLockRelease((__int64)a1, a2, __rdtsc());
+    v10 = __rdtsc();
+    PerfLogSpinLockAcquire((__int64)a1, v10, v10 - v2, v9, InterruptCount, 4);
   }
   return 1LL;
 }

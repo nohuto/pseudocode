@@ -23,27 +23,26 @@ __int64 __fastcall std::map<unsigned long,Microsoft::WRL::ComPtr<IApplicationFra
   __int64 v8; // r8
   _QWORD *v9; // rax
   __int64 v10; // rbx
-  __int64 v11; // r8
-  _QWORD *v12; // r10
-  _QWORD *v13; // rax
-  __int64 v14; // rax
-  __int64 v15; // r9
-  __int64 v16; // rax
-  __int64 *v17; // rdx
-  __int64 v18; // rcx
-  _QWORD v19[2]; // [rsp+30h] [rbp-38h] BYREF
-  _QWORD *v20; // [rsp+40h] [rbp-28h] BYREF
-  int v21; // [rsp+48h] [rbp-20h]
-  __int64 v22; // [rsp+50h] [rbp-18h]
-  _DWORD *v23; // [rsp+88h] [rbp+20h] BYREF
+  _QWORD *v11; // r10
+  _QWORD *v12; // rax
+  __int64 v13; // rax
+  __int64 v14; // r9
+  __int64 v15; // rax
+  __int64 *v16; // rdx
+  __int64 v17; // rcx
+  _QWORD v18[2]; // [rsp+30h] [rbp-38h] BYREF
+  _QWORD *v19; // [rsp+40h] [rbp-28h] BYREF
+  int v20; // [rsp+48h] [rbp-20h]
+  __int64 v21; // [rsp+50h] [rbp-18h]
+  _DWORD *v22; // [rsp+88h] [rbp+20h] BYREF
 
   std::_Tree<std::_Tmap_traits<unsigned long,Microsoft::WRL::ComPtr<IApplicationFrame>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IApplicationFrame>>>,0>>::_Find_lower_bound<unsigned long>(
     a1,
-    (__int64)&v20,
+    (__int64)&v19,
     a3);
-  if ( !*(_BYTE *)(v22 + 25) && *v6 >= *(_DWORD *)(v22 + 32) )
+  if ( !*(_BYTE *)(v21 + 25) && *v6 >= *(_DWORD *)(v21 + 32) )
   {
-    *(_QWORD *)a2 = v22;
+    *(_QWORD *)a2 = v21;
     *(_BYTE *)(a2 + 8) = 0;
     return a2;
   }
@@ -52,101 +51,97 @@ __int64 __fastcall std::map<unsigned long,Microsoft::WRL::ComPtr<IApplicationFra
     std::_Throw_tree_length_error();
   }
   v8 = *a1;
-  v23 = v6;
+  v22 = v6;
   v9 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IApplicationFrame>>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IApplicationFrame>>,void *>>>(
-         v19,
+         v18,
          (__int64)a1,
          v8,
          v5,
-         &v23);
+         &v22);
   v10 = v9[1];
   v9[1] = 0LL;
-  std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IApplicationFrame>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IApplicationFrame>>,void *>>>((__int64)v19);
-  v12 = (_QWORD *)*a1;
-  v13 = v20;
+  std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IApplicationFrame>>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IApplicationFrame>>,void *>>>((__int64)v18);
+  v11 = (_QWORD *)*a1;
+  v12 = v19;
   ++a1[1];
-  *(_QWORD *)(v10 + 8) = v13;
-  if ( v13 == v12 )
+  *(_QWORD *)(v10 + 8) = v12;
+  if ( v12 == v11 )
   {
-    *v12 = v10;
-    v12[1] = v10;
-    v12[2] = v10;
+    *v11 = v10;
+    v11[1] = v10;
+    v11[2] = v10;
     *(_BYTE *)(v10 + 24) = 1;
     goto LABEL_8;
   }
-  if ( v21 )
+  if ( v20 )
   {
-    *v13 = v10;
-    if ( v13 == (_QWORD *)*v12 )
+    *v12 = v10;
+    if ( v12 == (_QWORD *)*v11 )
     {
-      *v12 = v10;
+      *v11 = v10;
     }
   }
   else
   {
-    v13[2] = v10;
-    if ( v13 == (_QWORD *)v12[2] )
+    v12[2] = v10;
+    if ( v12 == (_QWORD *)v11[2] )
     {
-      v12[2] = v10;
+      v11[2] = v10;
     }
   }
-  v14 = *(_QWORD *)(v10 + 8);
-  v15 = v10;
-  while ( !*(_BYTE *)(v14 + 24) )
+  v13 = *(_QWORD *)(v10 + 8);
+  v14 = v10;
+  while ( !*(_BYTE *)(v13 + 24) )
   {
-    v16 = *(_QWORD *)(v15 + 8);
-    v17 = *(__int64 **)(v16 + 8);
-    v18 = *v17;
-    if ( v16 == *v17 )
+    v15 = *(_QWORD *)(v14 + 8);
+    v16 = *(__int64 **)(v15 + 8);
+    v17 = *v16;
+    if ( v15 == *v16 )
     {
-      v18 = v17[2];
-      if ( !*(_BYTE *)(v18 + 24) )
+      v17 = v16[2];
+      if ( !*(_BYTE *)(v17 + 24) )
       {
         goto LABEL_28;
       }
-      if ( v15 == *(_QWORD *)(v16 + 16) )
+      if ( v14 == *(_QWORD *)(v15 + 16) )
       {
         std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IObjectCollection>>>>::_Lrotate(
           (__int64)a1,
-          *(_QWORD *)(v15 + 8),
-          v11,
-          *(_QWORD *)(v15 + 8));
+          *(_QWORD *)(v14 + 8));
       }
-      *(_BYTE *)(*(_QWORD *)(v15 + 8) + 24LL) = 1;
-      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v15 + 8) + 8LL) + 24LL) = 0;
+      *(_BYTE *)(*(_QWORD *)(v14 + 8) + 24LL) = 1;
+      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v14 + 8) + 8LL) + 24LL) = 0;
       std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,std::wstring>>>::_Rrotate(
         (__int64)a1,
-        *(_QWORD **)(*(_QWORD *)(v15 + 8) + 8LL));
+        *(_QWORD **)(*(_QWORD *)(v14 + 8) + 8LL));
     }
     else
     {
-      if ( !*(_BYTE *)(v18 + 24) )
+      if ( !*(_BYTE *)(v17 + 24) )
       {
 LABEL_28:
-        *(_BYTE *)(v16 + 24) = 1;
-        *(_BYTE *)(v18 + 24) = 1;
-        *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v15 + 8) + 8LL) + 24LL) = 0;
-        v15 = *(_QWORD *)(*(_QWORD *)(v15 + 8) + 8LL);
+        *(_BYTE *)(v15 + 24) = 1;
+        *(_BYTE *)(v17 + 24) = 1;
+        *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v14 + 8) + 8LL) + 24LL) = 0;
+        v14 = *(_QWORD *)(*(_QWORD *)(v14 + 8) + 8LL);
         goto LABEL_25;
       }
-      if ( v15 == *(_QWORD *)v16 )
+      if ( v14 == *(_QWORD *)v15 )
       {
         std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,std::wstring>>>::_Rrotate(
           (__int64)a1,
-          *(_QWORD **)(v15 + 8),
-          v11,
-          *(_QWORD *)(v15 + 8));
+          *(_QWORD **)(v14 + 8));
       }
-      *(_BYTE *)(*(_QWORD *)(v15 + 8) + 24LL) = 1;
-      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v15 + 8) + 8LL) + 24LL) = 0;
+      *(_BYTE *)(*(_QWORD *)(v14 + 8) + 24LL) = 1;
+      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v14 + 8) + 8LL) + 24LL) = 0;
       std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IObjectCollection>>>>::_Lrotate(
         (__int64)a1,
-        *(_QWORD *)(*(_QWORD *)(v15 + 8) + 8LL));
+        *(_QWORD *)(*(_QWORD *)(v14 + 8) + 8LL));
     }
 LABEL_25:
-    v14 = *(_QWORD *)(v15 + 8);
+    v13 = *(_QWORD *)(v14 + 8);
   }
-  *(_BYTE *)(v12[1] + 24LL) = 1;
+  *(_BYTE *)(v11[1] + 24LL) = 1;
 LABEL_8:
   *(_QWORD *)a2 = v10;
   *(_BYTE *)(a2 + 8) = 1;

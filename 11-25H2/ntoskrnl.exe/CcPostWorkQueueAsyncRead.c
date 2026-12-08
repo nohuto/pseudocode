@@ -72,7 +72,7 @@ char __fastcall CcPostWorkQueueAsyncRead(_SLIST_ENTRY *P, __int64 a2)
   if ( LODWORD(P[8].Next) == 5 )
   {
     v9 = 0;
-    v10 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)v8, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
     {
@@ -142,7 +142,7 @@ LABEL_24:
   {
     goto LABEL_14;
   }
-  v28 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+  v28 = KeAbPreAcquire((__int64)v8, 0LL);
   v29 = v28;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
   {
@@ -203,7 +203,7 @@ LABEL_14:
     *(_QWORD *)(PoolWithTagFromNode + 16) = CcCompleteAsyncReadWorker;
     *(_QWORD *)(PoolWithTagFromNode + 24) = PoolWithTagFromNode;
     *(_QWORD *)PoolWithTagFromNode = 0LL;
-    v23 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+    v23 = KeAbPreAcquire((__int64)v8, 0LL);
     v24 = v23;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
     {

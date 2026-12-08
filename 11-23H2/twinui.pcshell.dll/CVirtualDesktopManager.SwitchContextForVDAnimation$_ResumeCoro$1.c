@@ -44,7 +44,7 @@ void __fastcall CVirtualDesktopManager::SwitchContextForVDAnimation__ResumeCoro_
              a1 + 32,
              (__int64 *)(v3 + 256));
       *(_QWORD *)(a1 + 80) = v4;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v4) )
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_5;
       }

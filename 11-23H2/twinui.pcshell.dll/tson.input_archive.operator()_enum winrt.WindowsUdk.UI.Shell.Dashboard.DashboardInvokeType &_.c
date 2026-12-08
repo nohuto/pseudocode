@@ -21,7 +21,7 @@ tson::read_buffer **__fastcall tson::input_archive::operator()<enum winrt::Windo
   if ( tson::input_archive::search((tson::input_archive *)a1) )
   {
     LOBYTE(v5) = 18;
-    tson::input_archive::consume_expected_marker(a1, v5, 2147944029LL);
+    tson::input_archive::consume_expected_marker(a1, v5);
     tson::read_buffer::consume_n(*a1, &v7, 4uLL);
     v2 = v7;
   }

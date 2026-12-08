@@ -13,112 +13,108 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall MagpSetInputTransformList(unsigned int *a1)
+__int64 __fastcall MagpSetInputTransformList(int *a1)
 {
   struct tagTHREADINFO *v3; // rax
   __int64 v4; // rcx
-  __int64 v5; // r9
-  struct tagTHREADINFO *v6; // rbp
-  __int64 v7; // rbx
-  struct tagTHREADINFO *v8; // rax
-  __int64 v9; // r8
-  unsigned int v10; // ebx
-  __int64 v11; // rdx
-  __int64 v12; // r9
-  int v13; // edx
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  int v18; // edi
-  __int64 v19; // r14
+  struct tagTHREADINFO *v5; // rbp
+  __int64 v6; // rbx
+  struct tagTHREADINFO *v7; // rax
+  unsigned int v8; // ebx
+  __int64 v9; // rdx
+  __int64 v10; // r9
+  int v11; // edx
+  unsigned int v12; // r8d
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  int v15; // edi
+  __int64 v16; // r14
   int i; // r15d
-  __int64 v21; // r8
-  struct _MAGNIFICATION_INPUT_TRANSFORM *v22; // rcx
-  __int128 v23; // xmm1
-  struct tagTHREADINFO *v24; // rax
-  unsigned int v25; // edx
+  __int64 v18; // r8
+  struct _MAGNIFICATION_INPUT_TRANSFORM *v19; // rcx
+  __int128 v20; // xmm1
+  struct tagTHREADINFO *v21; // rax
+  unsigned int v22; // edx
 
   if ( !(unsigned int)Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline() )
   {
     return 3221225474LL;
   }
   v3 = PtiCurrent();
-  v6 = v3;
+  v5 = v3;
   if ( !a1 )
   {
     return 3221225485LL;
   }
-  v7 = *((_QWORD *)v3 + 61);
-  if ( !v7 )
+  v6 = *((_QWORD *)v3 + 61);
+  if ( !v6 )
   {
     return 3221225485LL;
   }
-  if ( !*(_QWORD *)(v7 + 224) )
+  if ( !*(_QWORD *)(v6 + 224) )
   {
-    v8 = *(struct tagTHREADINFO **)(v7 + 1800);
-    if ( !v8 || v8 == v6 )
+    v7 = *(struct tagTHREADINFO **)(v6 + 1800);
+    if ( !v7 || v7 == v5 )
     {
-      v9 = *a1;
-      if ( (unsigned int)v9 > 0x40 )
+      if ( (unsigned int)*a1 > 0x40 )
       {
-        v10 = -1073741306;
+        v8 = -1073741306;
 LABEL_22:
         UserSetLastError(87);
-        return v10;
+        return v8;
       }
-      v11 = 0LL;
-      if ( (_DWORD)v9 )
+      v9 = 0LL;
+      if ( *a1 )
       {
-        while ( !IsRectEmptyInl((const struct tagRECT *)&a1[10 * v11 + 4])
-             && !IsRectEmptyInl((const struct tagRECT *)&a1[2 * v12 + 8]) )
+        while ( !IsRectEmptyInl((const struct tagRECT *)&a1[10 * v9 + 4])
+             && !IsRectEmptyInl((const struct tagRECT *)&a1[2 * v10 + 8]) )
         {
-          v11 = (unsigned int)(v13 + 1);
-          if ( (unsigned int)v11 >= (unsigned int)v9 )
+          v9 = (unsigned int)(v11 + 1);
+          if ( (unsigned int)v9 >= v12 )
           {
             goto LABEL_14;
           }
         }
-        v10 = -1073741811;
+        v8 = -1073741811;
         goto LABEL_22;
       }
 LABEL_14:
-      AcquireMagInputLock(v4, v11, v9, v5);
-      v18 = *a1;
-      v19 = 0LL;
-      for ( i = *(_DWORD *)(v7 + 1808); (unsigned int)v19 < *a1; v19 = (unsigned int)(v19 + 1) )
+      AcquireMagInputLock(v4, v9);
+      v15 = *a1;
+      v16 = 0LL;
+      for ( i = *(_DWORD *)(v6 + 1808); (unsigned int)v16 < *a1; v16 = (unsigned int)(v16 + 1) )
       {
-        v21 = 56LL * (unsigned int)v19;
-        v22 = (struct _MAGNIFICATION_INPUT_TRANSFORM *)(v21 + v7 + 1824);
-        *(_QWORD *)(v21 + v7 + 1816) = *(_QWORD *)&a1[10 * v19 + 2];
-        *(_OWORD *)v22 = *(_OWORD *)&a1[10 * v19 + 4];
-        v23 = *(_OWORD *)&a1[10 * v19 + 8];
-        *(_QWORD *)(v21 + v7 + 1856) = v6;
-        *(_OWORD *)(v21 + v7 + 1840) = v23;
-        ComputeMagnificationFactor(v22);
-        v18 = *a1;
+        v18 = 56LL * (unsigned int)v16;
+        v19 = (struct _MAGNIFICATION_INPUT_TRANSFORM *)(v18 + v6 + 1824);
+        *(_QWORD *)(v18 + v6 + 1816) = *(_QWORD *)&a1[10 * v16 + 2];
+        *(_OWORD *)v19 = *(_OWORD *)&a1[10 * v16 + 4];
+        v20 = *(_OWORD *)&a1[10 * v16 + 8];
+        *(_QWORD *)(v18 + v6 + 1856) = v5;
+        *(_OWORD *)(v18 + v6 + 1840) = v20;
+        ComputeMagnificationFactor(v19);
+        v15 = *a1;
       }
-      v24 = 0LL;
-      *(_DWORD *)(v7 + 1808) = v18;
-      if ( v18 )
+      v21 = 0LL;
+      *(_DWORD *)(v6 + 1808) = v15;
+      if ( v15 )
       {
-        v24 = v6;
+        v21 = v5;
       }
-      *(_QWORD *)(v7 + 1800) = v24;
-      ReleaseMagInputLock(v15, v14, v16, v17);
+      *(_QWORD *)(v6 + 1800) = v21;
+      ReleaseMagInputLock(v14, v13);
       if ( i )
       {
-        if ( !v18 )
+        if ( !v15 )
         {
-          v25 = 805;
+          v22 = 805;
           goto LABEL_25;
         }
       }
-      else if ( v18 )
+      else if ( v15 )
       {
-        v25 = 804;
+        v22 = 804;
 LABEL_25:
-        PostMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, v25, 0LL, 0LL);
+        PostMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, v22, 0LL, 0LL);
       }
       return 0LL;
     }

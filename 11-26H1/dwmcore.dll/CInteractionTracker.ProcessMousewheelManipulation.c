@@ -37,14 +37,12 @@ void __fastcall CInteractionTracker::ProcessMousewheelManipulation(CKeyframeAnim
   double v19; // xmm0_8
   float v20; // xmm7_4
   float v21; // xmm3_4
-  __int64 v22; // r8
-  __int64 v23; // r9
-  CKeyframeAnimation *v24; // [rsp+38h] [rbp-29h] BYREF
-  int v25; // [rsp+40h] [rbp-21h]
-  __int64 v26; // [rsp+48h] [rbp-19h] BYREF
-  int v27; // [rsp+50h] [rbp-11h]
-  char v28[96]; // [rsp+58h] [rbp-9h] BYREF
-  __int64 v29; // [rsp+C8h] [rbp+67h] BYREF
+  CKeyframeAnimation *v22; // [rsp+38h] [rbp-29h] BYREF
+  int v23; // [rsp+40h] [rbp-21h]
+  __int64 v24; // [rsp+48h] [rbp-19h] BYREF
+  int v25; // [rsp+50h] [rbp-11h]
+  char v26[96]; // [rsp+58h] [rbp-9h] BYREF
+  __int64 v27; // [rsp+C8h] [rbp+67h] BYREF
 
   v2 = (*((double (__fastcall **)(CKeyframeAnimation **, _QWORD))*this + 70))(this, 0LL);
   v3 = *(float *)&v2;
@@ -55,13 +53,13 @@ void __fastcall CInteractionTracker::ProcessMousewheelManipulation(CKeyframeAnim
   v8 = *(float *)&v6;
   if ( COERCE_FLOAT(LODWORD(v3) & v7) >= 0.0000011920929 || COERCE_FLOAT(LODWORD(v5) & v7) >= 0.0000011920929 )
   {
-    v26 = 0LL;
-    v27 = 0;
+    v24 = 0LL;
+    v25 = 0;
     if ( CInteractionTracker::HasRunningDefaultPositionAnimation((CInteractionTracker *)this) )
     {
       LastKeyframeValueForPosition = CScrollPositionKeyframeAnimation::GetLastKeyframeValueForPosition(
                                        this[69],
-                                       (__int64)v28);
+                                       (__int64)v26);
       v10 = *(CKeyframeAnimation **)LastKeyframeValueForPosition;
       v11 = *(_DWORD *)(LastKeyframeValueForPosition + 8);
     }
@@ -70,23 +68,23 @@ void __fastcall CInteractionTracker::ProcessMousewheelManipulation(CKeyframeAnim
       v10 = this[23];
       v11 = *((_DWORD *)this + 48);
     }
-    v25 = v11;
-    v24 = v10;
+    v23 = v11;
+    v22 = v10;
     if ( COERCE_FLOAT(LODWORD(v3) & v7) >= 0.0000011920929 )
     {
       v12 = (float (__fastcall *)(CKeyframeAnimation **, _QWORD))*((_QWORD *)*this + 73);
-      *(float *)&v26 = *(float *)&v24 + v3;
-      LODWORD(v24) = v12(this, 0LL);
+      *(float *)&v24 = *(float *)&v22 + v3;
+      LODWORD(v22) = v12(this, 0LL);
     }
     if ( COERCE_FLOAT(LODWORD(v5) & _xmm) >= 0.0000011920929 )
     {
       v13 = (float (__fastcall *)(CKeyframeAnimation **, __int64))*((_QWORD *)*this + 73);
-      *((float *)&v26 + 1) = *((float *)&v24 + 1) + v5;
-      HIDWORD(v24) = v13(this, 1LL);
+      *((float *)&v24 + 1) = *((float *)&v22 + 1) + v5;
+      HIDWORD(v22) = v13(this, 1LL);
     }
     v14 = this[23];
-    v25 = 0;
-    v15 = v14 - v24;
+    v23 = 0;
+    v15 = v14 - v22;
     if ( !v15 )
     {
       v15 = *((unsigned int *)this + 48) - (unsigned __int64)(unsigned int)_mm_cvtsi128_si32((__m128i)0LL);
@@ -95,8 +93,8 @@ void __fastcall CInteractionTracker::ProcessMousewheelManipulation(CKeyframeAnim
     {
       v17 = CInteractionTracker::CalculatePositionAnimationDuration(
               (CInteractionTracker *)this,
-              (const struct D2DVector3 *)&v26);
-      CInteractionTracker::ScrollToPosition((CInteractionTracker *)this, (const struct D2DVector3 *)&v24, v17);
+              (const struct D2DVector3 *)&v24);
+      CInteractionTracker::ScrollToPosition((CInteractionTracker *)this, (const struct D2DVector3 *)&v22, v17);
     }
   }
   else if ( COERCE_FLOAT(COERCE_UNSIGNED_INT(*(float *)&v6 - 1.0) & v7) >= 0.0000011920929 )
@@ -115,13 +113,9 @@ void __fastcall CInteractionTracker::ProcessMousewheelManipulation(CKeyframeAnim
     if ( *((float *)this + 60) != *(float *)&v19 )
     {
       v21 = CInteractionTracker::CalculateScaleAnimationDuration((CInteractionTracker *)this, v18);
-      InteractionSourceManager::GetActiveManipulationCenterpoint(
-        (InteractionSourceManager *)(this + 37),
-        (__int64)&v26,
-        v22,
-        v23);
-      v29 = v26;
-      CInteractionTracker::AnimateToScale((CInteractionTracker *)this, v20, (const struct D2DVector2 *)&v29, v21);
+      InteractionSourceManager::GetActiveManipulationCenterpoint((InteractionSourceManager *)(this + 37), (__int64)&v24);
+      v27 = v24;
+      CInteractionTracker::AnimateToScale((CInteractionTracker *)this, v20, (const struct D2DVector2 *)&v27, v21);
     }
   }
 }

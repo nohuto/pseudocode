@@ -26,7 +26,7 @@ volatile void *__fastcall xxxClientAllocWindowClassExtraBytes(SIZE_T Length, __i
   Source = 0LL;
   v8 = 0;
   v9 = Length;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Address, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Address);
   EtwTraceBeginCallback(123LL);
   v3 = KeUserModeCallback(123LL, (__int64)&v9, 4LL, (__int64)&Source, (__int64)&v8);
   EtwTraceEndCallback(123LL);

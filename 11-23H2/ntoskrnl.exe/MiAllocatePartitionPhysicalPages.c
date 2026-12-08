@@ -38,8 +38,8 @@ __int64 __fastcall MiAllocatePartitionPhysicalPages(
 {
   unsigned __int16 *v6; // r13
   int v9; // ecx
-  unsigned int v10; // eax
-  __int64 v11; // r9
+  int v10; // eax
+  int v11; // r9d
   unsigned __int64 v12; // r8
   int v13; // r14d
   int v15; // r15d
@@ -75,7 +75,7 @@ __int64 __fastcall MiAllocatePartitionPhysicalPages(
   int v45; // eax
   unsigned int v46; // [rsp+58h] [rbp-79h] BYREF
   int v47; // [rsp+5Ch] [rbp-75h]
-  unsigned int v48; // [rsp+60h] [rbp-71h]
+  int v48; // [rsp+60h] [rbp-71h]
   unsigned __int64 v49; // [rsp+68h] [rbp-69h]
   int v50; // [rsp+70h] [rbp-61h] BYREF
   int v51; // [rsp+74h] [rbp-5Dh]
@@ -110,8 +110,7 @@ __int64 __fastcall MiAllocatePartitionPhysicalPages(
     }
     v10 = v9;
   }
-  v11 = v10;
-  LODWORD(v11) = v10 | 0x8000;
+  v11 = v10 | 0x8000;
   v51 = a5 & 4;
   v49 = 0LL;
   v12 = 0LL;
@@ -123,7 +122,7 @@ __int64 __fastcall MiAllocatePartitionPhysicalPages(
   v48 = v11;
   if ( (a5 & 0x200) == 0 )
   {
-    if ( (int)MiAcquireNonPagedResources(v6, a3, 0LL, 0LL) < 0 )
+    if ( (int)MiAcquireNonPagedResources(v6, a3, 0LL, 0) < 0 )
     {
       return 3221225626LL;
     }
@@ -192,9 +191,9 @@ __int64 __fastcall MiAllocatePartitionPhysicalPages(
     else
     {
       v26 = (a5 & 0x580) == 0;
-      for ( i = MiFindLargeNodePage((unsigned __int64)v6, v16, (int *)&v46, v26, v11, 1, 1);
+      for ( i = MiFindLargeNodePage((__int64)v6, v16, (int *)&v46, v26, v11, 1, 1);
             ;
-            i = MiFindLargeNodePage((unsigned __int64)v6, *v17, (int *)&v46, v26, v48, 1, 1) )
+            i = MiFindLargeNodePage((__int64)v6, *v17, (int *)&v46, v26, v48, 1, 1) )
       {
         v61 = i;
         if ( i )
@@ -291,7 +290,7 @@ LABEL_84:
       MiFreePartitionTree((__int16 *)v6, (unsigned __int64 *)&v52, 1, 1);
       return (unsigned int)updated;
     }
-    MiReleaseNonPagedResources((__int64)v6, v18 - v34, v12, v11);
+    MiReleaseNonPagedResources((__int64)v6, v18 - v34);
     if ( (a5 & 0xA2) != 0 || v34 )
     {
 LABEL_81:

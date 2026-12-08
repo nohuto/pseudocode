@@ -9,11 +9,11 @@
  *     ?ClearKMDpiMetricsCacheNodeDPIMETRICS@@YAXPEAUtagDpiKMMetricsCacheNode@@@Z
  */
 
-void __fastcall InvalidateKMDpiMetricsCacheDPIMETRICS(int a1, int a2, __int64 a3)
+void __fastcall InvalidateKMDpiMetricsCacheDPIMETRICS(__int64 a1, __int64 a2)
 {
   __int64 i; // rbx
 
-  for ( i = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 67392); i; i = *(_QWORD *)(i + 8) )
+  for ( i = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 67392); i; i = *(_QWORD *)(i + 8) )
   {
     ClearKMDpiMetricsCacheNodeDPIMETRICS((struct HLFONT__ **)i);
   }

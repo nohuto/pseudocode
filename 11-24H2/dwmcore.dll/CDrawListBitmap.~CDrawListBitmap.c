@@ -101,12 +101,12 @@ void __fastcall CDrawListBitmap::~CDrawListBitmap(CDrawListBitmap *this)
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
         (__int64 *)&v5,
         *(_QWORD *)(v3 + 16));
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v5, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v5) )
       {
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)v5 + 16));
       }
       CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease(v3);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v5, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v5) )
       {
         LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v5 + 16));
       }

@@ -32,7 +32,7 @@ __int64 __fastcall TtmiCreateEventQueue(__int64 a1, _QWORD *a2)
   *a2 = 0LL;
   LOBYTE(CurrentThread) = CurrentThread->PreviousMode;
   v13 = 0LL;
-  v5 = ObCreateObjectEx(0, TtmpQueueObjectType, v11, (unsigned __int8)CurrentThread, v10, 176, 0, 0, &v13, 0LL);
+  v5 = ObCreateObjectEx(0, TtmpQueueObjectType, v11, (char)CurrentThread, v10, 176, 0, 0, &v13, 0LL);
   v6 = v5;
   if ( v5 >= 0 )
   {

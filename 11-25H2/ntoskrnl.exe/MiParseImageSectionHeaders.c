@@ -31,55 +31,53 @@ __int64 __fastcall MiParseImageSectionHeaders(int a1, __int64 *a2, __int64 a3, i
   unsigned int v28; // ecx
   __int64 v29; // rax
   char v30; // r15
-  __int64 SubsectionPte; // rax
-  __int64 v32; // rdx
   __int64 DemandZeroPte; // rax
-  int v34; // edx
-  __int64 v35; // r8
-  char v36; // cl
-  unsigned int v37; // edx
-  unsigned int v38; // r15d
-  _QWORD *v39; // r12
-  unsigned int *v41; // rcx
-  unsigned int v42; // edx
-  unsigned int v43; // r8d
-  char v44; // [rsp+20h] [rbp-68h]
-  unsigned int v45; // [rsp+24h] [rbp-64h]
-  unsigned int v46; // [rsp+28h] [rbp-60h]
-  unsigned int v47; // [rsp+2Ch] [rbp-5Ch]
-  __int64 v48; // [rsp+30h] [rbp-58h]
-  __int64 v49; // [rsp+38h] [rbp-50h]
-  __int64 v50; // [rsp+40h] [rbp-48h]
-  char v52; // [rsp+98h] [rbp+10h]
-  unsigned int v53; // [rsp+B8h] [rbp+30h]
+  int v32; // edx
+  __int64 v33; // r8
+  char v34; // cl
+  unsigned int v35; // edx
+  unsigned int v36; // r15d
+  _QWORD *v37; // r12
+  unsigned int *v39; // rcx
+  unsigned int v40; // edx
+  unsigned int v41; // r8d
+  char v42; // [rsp+20h] [rbp-68h]
+  unsigned int v43; // [rsp+24h] [rbp-64h]
+  unsigned int v44; // [rsp+28h] [rbp-60h]
+  unsigned int v45; // [rsp+2Ch] [rbp-5Ch]
+  __int64 v46; // [rsp+30h] [rbp-58h]
+  __int64 v47; // [rsp+38h] [rbp-50h]
+  __int64 v48; // [rsp+40h] [rbp-48h]
+  char v50; // [rsp+98h] [rbp+10h]
+  unsigned int v51; // [rsp+B8h] [rbp+30h]
 
   v6 = *a2;
   v7 = a2 + 16;
   v8 = a1;
-  v48 = a2[17] + 8LL * *((unsigned int *)a2 + 43);
+  v46 = a2[17] + 8LL * *((unsigned int *)a2 + 43);
   *(_BYTE *)(*a2 + 14) = *(_BYTE *)(*a2 + 14) & 0xE0 | 7;
   if ( (a1 & 0x100000) != 0 )
   {
-    v41 = (unsigned int *)(a3 + 16);
+    v39 = (unsigned int *)(a3 + 16);
     while ( a4 )
     {
-      v42 = *(v41 - 2);
-      if ( !v42 )
+      v40 = *(v39 - 2);
+      if ( !v40 )
       {
-        v42 = *v41;
+        v40 = *v39;
       }
-      v43 = v41[1];
-      if ( v43 + *v41 < v43 )
+      v41 = v39[1];
+      if ( v41 + *v39 < v41 )
       {
         dword_140E2D978 = 16;
         return 3221225595LL;
       }
-      if ( v43 != *(v41 - 1) || v42 > *v41 )
+      if ( v41 != *(v39 - 1) || v40 > *v39 )
       {
         dword_140E2D978 = 17;
         return 3221225595LL;
       }
-      v41 += 10;
+      v39 += 10;
       --a4;
     }
     a2[15] = *(unsigned int *)(v6 + 8);
@@ -92,9 +90,9 @@ __int64 __fastcall MiParseImageSectionHeaders(int a1, __int64 *a2, __int64 a3, i
     v14 = *(_QWORD *)(v6 + 32) + (unsigned int)(*((_DWORD *)a2 + 43) << 12);
     v15 = *(_DWORD *)(a5 + 12);
     v16 = *(_DWORD *)(*(_QWORD *)(v6 + 56) + 56LL) + 1;
-    v49 = v14;
-    v47 = v15;
-    v50 = *(_QWORD *)(v6 + 56);
+    v47 = v14;
+    v45 = v15;
+    v48 = *(_QWORD *)(v6 + 56);
     while ( a4 )
     {
       v17 = *(v11 - 3);
@@ -146,7 +144,7 @@ __int64 __fastcall MiParseImageSectionHeaders(int a1, __int64 *a2, __int64 a3, i
       a6 -= v21;
       v22 = *v11 >> 9;
       *(_DWORD *)(v19 + 36) = v22;
-      v53 = a6;
+      v51 = a6;
       v23 = -*(_DWORD *)(v12 + 8) & (*(_DWORD *)(v12 + 8) + *(v11 - 1) + *v11 - 1);
       if ( v23 < *v11 )
       {
@@ -156,7 +154,7 @@ __int64 __fastcall MiParseImageSectionHeaders(int a1, __int64 *a2, __int64 a3, i
       v24 = v23;
       v25 = (v23 & 0x1FF) << 20;
       *(_DWORD *)(v19 + 40) = (v24 >> 9) - v22;
-      *(_QWORD *)(v19 + 8) = v48;
+      *(_QWORD *)(v19 + 8) = v46;
       v26 = v11[4];
       v27 = ((unsigned int)v26 >> 29) & 1 | 2;
       if ( (v26 & 0x40000000) == 0 )
@@ -176,64 +174,64 @@ __int64 __fastcall MiParseImageSectionHeaders(int a1, __int64 *a2, __int64 a3, i
       v30 = *((_BYTE *)MiImageProtectionArray + v29);
       if ( (v30 & 2) != 0 )
       {
-        *(_BYTE *)(v50 + 50) = 1;
+        *(_BYTE *)(v48 + 50) = 1;
       }
       *(_DWORD *)(v19 + 32) = v25 | (2 * (v30 & 0x1F));
-      SubsectionPte = MiMakeSubsectionPte(v19);
-      DemandZeroPte = MiMakeDemandZeroPte(v30, v32, SubsectionPte);
+      MiMakeSubsectionPte(v19);
+      DemandZeroPte = MiMakeDemandZeroPte(v30);
       if ( !*v11 )
       {
-        v35 = DemandZeroPte;
+        v33 = DemandZeroPte;
       }
       v16 = *v11 + *(v11 - 1);
-      v36 = 0;
-      v52 = 0;
-      v44 = 0;
+      v34 = 0;
+      v50 = 0;
+      v42 = 0;
       if ( (v30 & 4) != 0 )
       {
         if ( (v30 & 5) == 5 )
         {
-          v44 = 1;
+          v42 = 1;
         }
         else
         {
-          v36 = 1;
-          v52 = 1;
-          *((_DWORD *)v7 + 8) = v34 | 0x20000;
+          v34 = 1;
+          v50 = 1;
+          *((_DWORD *)v7 + 8) = v32 | 0x20000;
           *((_DWORD *)a2 + 14) |= 0x20000u;
         }
       }
-      v37 = 0;
-      v38 = 0;
-      v46 = *(v11 - 1);
-      v45 = 0;
+      v35 = 0;
+      v36 = 0;
+      v44 = *(v11 - 1);
+      v43 = 0;
       if ( *((_DWORD *)v7 + 11) )
       {
-        v39 = (_QWORD *)v48;
+        v37 = (_QWORD *)v46;
         do
         {
-          if ( v38 >= v17 )
+          if ( v36 >= v17 )
           {
-            *v39 = CLFS_LSN_NULL_EXT;
-            v36 = v52;
+            *v37 = CLFS_LSN_NULL_EXT;
+            v34 = v50;
             *((_DWORD *)v7 + 13) ^= (*((_DWORD *)v7 + 13) ^ (*((_DWORD *)v7 + 13) + 1)) & 0x3FFFFFFF;
-            v37 = v45;
+            v35 = v43;
           }
           else
           {
-            if ( v36 )
+            if ( v34 )
             {
               ++*(_QWORD *)(v6 + 16);
             }
-            if ( v44 )
+            if ( v42 )
             {
               ++*(_QWORD *)(v6 + 48);
             }
-            if ( v38 >= v46 )
+            if ( v36 >= v44 )
             {
-              *v39 = DemandZeroPte;
-              v36 = v52;
-              if ( !((unsigned __int8)v52 | (unsigned __int8)v44) )
+              *v37 = DemandZeroPte;
+              v34 = v50;
+              if ( !((unsigned __int8)v50 | (unsigned __int8)v42) )
               {
                 ++*(_QWORD *)(v6 + 16);
               }
@@ -241,27 +239,27 @@ __int64 __fastcall MiParseImageSectionHeaders(int a1, __int64 *a2, __int64 a3, i
             else
             {
               ++a2[15];
-              *v39 = v35;
+              *v37 = v33;
             }
           }
-          v49 += 4096LL;
+          v47 += 4096LL;
+          ++v35;
+          v36 += 4096;
+          v43 = v35;
           ++v37;
-          v38 += 4096;
-          v45 = v37;
-          ++v39;
         }
-        while ( v37 < *((_DWORD *)v7 + 11) );
+        while ( v35 < *((_DWORD *)v7 + 11) );
         v8 = a1;
-        v48 = (__int64)v39;
-        a6 = v53;
+        v46 = (__int64)v37;
+        a6 = v51;
       }
-      v14 = v49;
+      v14 = v47;
       v11 += 10;
       v12 = a5;
       --a4;
-      v15 = v47;
+      v15 = v45;
     }
-    if ( v16 > *(_DWORD *)(v50 + 56) )
+    if ( v16 > *(_DWORD *)(v48 + 56) )
     {
       dword_140E2D978 = 24;
     }

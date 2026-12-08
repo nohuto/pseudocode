@@ -138,7 +138,7 @@ NTSTATUS __stdcall NtDuplicateToken(
               HandleInformation.HandleAttributes = DesiredAccess & (HandleInformation.GrantedAccess | 0x2001F);
             }
             ExReleaseResourceLite(*((PERESOURCE *)PrimaryToken + 6));
-            KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            KeLeaveCriticalRegionThread();
           }
           else
           {

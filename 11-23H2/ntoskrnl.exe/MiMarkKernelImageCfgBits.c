@@ -35,7 +35,7 @@ __int64 __fastcall MiMarkKernelImageCfgBits(unsigned __int64 a1, __int64 a2)
   if ( a2 )
   {
     MiAcquireKernelCfgLock();
-    KernelCfgBitmapPageTables = MiAllocateKernelCfgBitmapPageTables(*(_QWORD *)(a1 + 48), *(_DWORD *)(a1 + 64), 1LL);
+    KernelCfgBitmapPageTables = MiAllocateKernelCfgBitmapPageTables(*(_QWORD *)(a1 + 48), *(_DWORD *)(a1 + 64), 1);
     MiReleaseKernelCfgLock();
     if ( KernelCfgBitmapPageTables >= 0 )
     {

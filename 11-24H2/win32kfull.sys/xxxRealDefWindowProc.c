@@ -473,7 +473,7 @@ LABEL_383:
           {
             *((_QWORD *)PtiCurrent(v167, v166) + 151) = 0LL;
           }
-          FreeTouchInputInfo(a4, 1LL);
+          FreeTouchInputInfo(a4);
           goto LABEL_447;
         }
         if ( v6 != 577 && v6 - 578 > 1 )
@@ -1602,7 +1602,7 @@ LABEL_196:
   v43 = v42 - 3;
   if ( !v43 )
   {
-    TitleBarInfo = DWP_SetHotKey(a1, (unsigned int)a3);
+    TitleBarInfo = DWP_SetHotKey(a1, a3);
     goto LABEL_437;
   }
   v44 = v43 - 1;

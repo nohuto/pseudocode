@@ -20,14 +20,13 @@ __int64 __fastcall MiCaptureRetpolineImportInfo(__int64 a1, __int64 a2)
   __int64 v7; // rcx
   unsigned __int64 v8; // r14
   __int64 result; // rax
-  __int64 v10; // rcx
   int CurrentProcessorColor; // eax
-  unsigned int v12; // [rsp+50h] [rbp+8h] BYREF
+  unsigned int v11; // [rsp+50h] [rbp+8h] BYREF
 
   CurrentThread = KeGetCurrentThread();
   PoolMm = 0LL;
   v5 = *(_QWORD *)(a2 + 96) & 0xFFFFFFFFFFFFFFF8uLL;
-  v12 = 0;
+  v11 = 0;
   v6 = *(_QWORD *)(v5 + 32);
   v8 = (unsigned __int64)MiIsTargetFullyRetpolined & -(__int64)MiIsRetpolineEnabled();
   result = RtlCaptureRetpolineImportRvas(
@@ -36,7 +35,7 @@ __int64 __fastcall MiCaptureRetpolineImportInfo(__int64 a1, __int64 a2)
              *(unsigned int *)(a1 + 64),
              v8,
              0LL,
-             (int *)&v12);
+             (int *)&v11);
   if ( (int)result >= 0 )
   {
     goto LABEL_6;
@@ -45,8 +44,8 @@ __int64 __fastcall MiCaptureRetpolineImportInfo(__int64 a1, __int64 a2)
   {
     return result;
   }
-  CurrentProcessorColor = MmGetCurrentProcessorColor(v10);
-  PoolMm = ExAllocatePoolMm(256LL, v12, 1767009613LL, CurrentProcessorColor | 0x80000000);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
+  PoolMm = ExAllocatePoolMm(256LL, v11, 1767009613LL, CurrentProcessorColor | 0x80000000);
   if ( !PoolMm )
   {
     return 3221225495LL;
@@ -57,7 +56,7 @@ __int64 __fastcall MiCaptureRetpolineImportInfo(__int64 a1, __int64 a2)
              *(unsigned int *)(a1 + 64),
              v8,
              (__int64)PoolMm,
-             (int *)&v12);
+             (int *)&v11);
   if ( (int)result >= 0 )
   {
 LABEL_6:

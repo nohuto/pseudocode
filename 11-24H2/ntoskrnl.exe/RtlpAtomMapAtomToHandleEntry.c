@@ -58,13 +58,13 @@ unsigned __int64 __fastcall RtlpAtomMapAtomToHandleEntry(__int64 a1, int a2)
     {
       ExfUnblockPushLock(v11, 0LL);
     }
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     return v10;
   }
   else
   {
 LABEL_10:
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     return 0LL;
   }
 }

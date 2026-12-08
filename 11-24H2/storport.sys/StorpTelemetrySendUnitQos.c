@@ -55,7 +55,7 @@ __int64 __fastcall StorpTelemetrySendUnitQos(__int64 a1)
         g_StorpTraceLoggingCriticalEventEnabled = -1;
       }
     }
-    StorpTelemetryLogUnitQosDataMeasures(a1, (__int64)&v9, 255LL);
+    StorpTelemetryLogUnitQosDataMeasures(a1, (__int64)&v9);
     if ( (byte_140176524 & 4) != 0 )
     {
       v7 = *(_QWORD *)(a1 + 24);

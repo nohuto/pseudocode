@@ -10,7 +10,7 @@
 void __fastcall KiDetectAmdNonArchSsbdSupport(__int64 a1, __int64 *a2)
 {
   __int64 v2; // r8
-  __int64 v13; // rax
+  __int64 v15; // rax
 
   v2 = *a2;
   if ( (*a2 & 0x80u) == 0LL )
@@ -33,18 +33,18 @@ void __fastcall KiDetectAmdNonArchSsbdSupport(__int64 a1, __int64 *a2)
       *a2 = v2 | 0x80;
       return;
     }
-    if ( !(unsigned __int8)HviIsAnyHypervisorPresent(_RCX, _RDX) )
+    if ( !HviIsAnyHypervisorPresent() )
     {
       switch ( *(_BYTE *)(a1 + 64) )
       {
         case 0x15:
-          v13 = 0x40000000000000LL;
+          v15 = 0x40000000000000LL;
           break;
         case 0x16:
-          v13 = 0x200000000LL;
+          v15 = 0x200000000LL;
           break;
         case 0x17:
-          v13 = 1024LL;
+          v15 = 1024LL;
           break;
         default:
           return;
@@ -52,8 +52,8 @@ void __fastcall KiDetectAmdNonArchSsbdSupport(__int64 a1, __int64 *a2)
       *a2 |= 0x80uLL;
       *((_DWORD *)a2 + 2) = -1073672160;
       KiSsbdMsr = -1073672160;
-      a2[2] = v13;
-      KiSsbdBit = v13;
+      a2[2] = v15;
+      KiSsbdBit = v15;
     }
   }
 }

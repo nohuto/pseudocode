@@ -107,7 +107,7 @@ __int64 __fastcall UdpSendMessagesOnPath(
   __int64 v77; // rdx
   char v78; // r9
   int v79; // r10d
-  __int64 (*v80)(__int64, ...); // rax
+  __int64 (__fastcall *v80)(__int64); // rax
   int PathInformation; // eax
   char v82; // al
   char v83; // cl
@@ -632,7 +632,7 @@ LABEL_16:
   v137 = 0LL;
   *(_QWORD *)&LockHandle.OldIrql = v139;
   LockHandle.LockQueue.Lock = (PKSPIN_LOCK)v135[0];
-  v80 = *(__int64 (**)(__int64, ...))(*(_QWORD *)(a4 + 48) + 80LL);
+  v80 = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(a4 + 48) + 80LL);
   if ( v80 == IpNlpQueryPathInformation )
   {
     PathInformation = IpNlpQueryPathInformation((__int64)&LockHandle);

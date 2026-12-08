@@ -14,7 +14,7 @@
 __int64 __fastcall SmmIommuSwitchToPassthrough(struct _IOMMU_DMA_DOMAIN **a1)
 {
   int v2; // edi
-  __int64 v3; // rsi
+  struct _IOMMU_DMA_DOMAIN *v3; // rsi
 
   if ( (dword_14016D784 & 2) != 0 )
   {
@@ -34,11 +34,11 @@ LABEL_4:
     ((void (__fastcall *)(struct _IOMMU_DMA_DOMAIN **))a1[41])(a1);
   }
   SmmClearPageManager((__int64)(a1 + 16));
-  v3 = (__int64)a1[14];
+  v3 = a1[14];
   SmmAssignDomain((__int64)a1, qword_14016D778, 1);
   if ( v3 )
   {
-    SmmIommuDeleteDomain(v3);
+    SmmIommuDeleteDomain();
   }
   return (unsigned int)v2;
 }

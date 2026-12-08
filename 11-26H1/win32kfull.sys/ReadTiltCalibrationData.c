@@ -11,93 +11,93 @@
  *     memset_0
  */
 
-__int64 __fastcall ReadTiltCalibrationData(__int64 a1, UNICODE_STRING *a2, __int64 a3)
+__int64 __fastcall ReadTiltCalibrationData(__int64 a1, UNICODE_STRING *a2)
 {
-  __int64 v3; // rbx
-  int v4; // r13d
+  __int64 v2; // rbx
+  int v3; // r13d
   __int64 UserSessionState; // rax
   int TiltKeyName; // edi
-  int v9; // ecx
+  int v8; // ecx
   __int64 i; // rax
-  _DWORD *v11; // r14
-  __int64 v12; // rsi
-  __int64 v13; // r15
-  unsigned __int8 **v14; // r12
-  unsigned int *v15; // r8
-  UNICODE_STRING v16; // [rsp+20h] [rbp-E0h] BYREF
+  _DWORD *v10; // r14
+  __int64 v11; // rsi
+  __int64 v12; // r15
+  unsigned __int8 **v13; // r12
+  unsigned int *v14; // r8
+  UNICODE_STRING v15; // [rsp+20h] [rbp-E0h] BYREF
   PCWSTR SourceString; // [rsp+30h] [rbp-D0h] BYREF
-  UNICODE_STRING v18; // [rsp+38h] [rbp-C8h] BYREF
+  UNICODE_STRING v17; // [rsp+38h] [rbp-C8h] BYREF
   UNICODE_STRING DestinationString; // [rsp+50h] [rbp-B0h] BYREF
-  unsigned __int8 **v20[4]; // [rsp+60h] [rbp-A0h]
-  unsigned int *v21[4]; // [rsp+80h] [rbp-80h]
-  _DWORD v22[4]; // [rsp+A0h] [rbp-60h] BYREF
-  struct _UNICODE_STRING v23; // [rsp+B0h] [rbp-50h] BYREF
-  struct _UNICODE_STRING v24; // [rsp+C0h] [rbp-40h] BYREF
-  char v25; // [rsp+D0h] [rbp-30h] BYREF
-  _BYTE v26[1408]; // [rsp+390h] [rbp+290h] BYREF
+  unsigned __int8 **v19[4]; // [rsp+60h] [rbp-A0h]
+  unsigned int *v20[4]; // [rsp+80h] [rbp-80h]
+  _DWORD v21[4]; // [rsp+A0h] [rbp-60h] BYREF
+  struct _UNICODE_STRING v22; // [rsp+B0h] [rbp-50h] BYREF
+  struct _UNICODE_STRING v23; // [rsp+C0h] [rbp-40h] BYREF
+  char v24; // [rsp+D0h] [rbp-30h] BYREF
+  _BYTE v25[1408]; // [rsp+390h] [rbp+290h] BYREF
 
-  v3 = *(_QWORD *)(a1 + 408);
-  v4 = *(_DWORD *)(a1 + 224);
+  v2 = *(_QWORD *)(a1 + 408);
+  v3 = *(_DWORD *)(a1 + 224);
   SourceString = 0LL;
-  *(_DWORD *)(&v18.MaximumLength + 1) = 0;
+  *(_DWORD *)(&v17.MaximumLength + 1) = 0;
   DestinationString = 0LL;
-  if ( !v3 )
+  if ( !v2 )
   {
     return 3221225628LL;
   }
-  *(_DWORD *)&v18.Length = 45875200;
-  v18.Buffer = (PWCH)&v25;
-  UserSessionState = W32GetUserSessionState(a1, (_DWORD)a2, a3);
+  *(_DWORD *)&v17.Length = 45875200;
+  v17.Buffer = (PWCH)&v24;
+  UserSessionState = W32GetUserSessionState(a1, a2);
   TiltKeyName = RtlUnicodeStringCopy(
-                  &v18,
+                  &v17,
                   (const struct _UNICODE_STRING *)(*(_QWORD *)(UserSessionState + 64648) + 168LL));
   if ( TiltKeyName >= 0 )
   {
-    v9 = 1;
-    v21[0] = (unsigned int *)(v3 + 24);
-    v21[1] = (unsigned int *)(v3 + 40);
-    v21[2] = (unsigned int *)(v3 + 56);
-    v21[3] = (unsigned int *)(v3 + 72);
-    v20[0] = (unsigned __int8 **)(v3 + 16);
-    v20[1] = (unsigned __int8 **)(v3 + 32);
-    v20[2] = (unsigned __int8 **)(v3 + 48);
-    v20[3] = (unsigned __int8 **)(v3 + 64);
+    v8 = 1;
+    v20[0] = (unsigned int *)(v2 + 24);
+    v20[1] = (unsigned int *)(v2 + 40);
+    v20[2] = (unsigned int *)(v2 + 56);
+    v20[3] = (unsigned int *)(v2 + 72);
+    v19[0] = (unsigned __int8 **)(v2 + 16);
+    v19[1] = (unsigned __int8 **)(v2 + 32);
+    v19[2] = (unsigned __int8 **)(v2 + 48);
+    v19[3] = (unsigned __int8 **)(v2 + 64);
     for ( i = 0LL; i < 4; ++i )
     {
-      v22[i] = v9++;
+      v21[i] = v8++;
     }
-    v16 = *a2;
-    TiltKeyName = GetTiltKeyName(&v16, (unsigned __int16 **)&SourceString);
+    v15 = *a2;
+    TiltKeyName = GetTiltKeyName(&v15, (unsigned __int16 **)&SourceString);
     if ( TiltKeyName >= 0 )
     {
       RtlInitUnicodeString(&DestinationString, SourceString);
-      v11 = v22;
-      v12 = 0LL;
-      v13 = 4LL;
+      v10 = v21;
+      v11 = 0LL;
+      v12 = 4LL;
       do
       {
-        *(_QWORD *)&v16.Length = 91750400LL;
-        memset_0(v26, 0, 0x578uLL);
-        v16.Buffer = (PWCH)v26;
-        RtlCopyUnicodeString(&v16, &v18);
-        TiltKeyName = RtlUnicodeStringCatString(&v16, off_140360E60[v12]);
+        *(_QWORD *)&v15.Length = 91750400LL;
+        memset_0(v25, 0, 0x578uLL);
+        v15.Buffer = (PWCH)v25;
+        RtlCopyUnicodeString(&v15, &v17);
+        TiltKeyName = RtlUnicodeStringCatString(&v15, off_140360E60[v11]);
         if ( TiltKeyName >= 0 )
         {
-          v14 = v20[v12];
-          v15 = v21[v12];
-          v23 = v16;
-          v24 = DestinationString;
-          TiltKeyName = ReadCalibrationDataImp(&v24, &v23, v15, v14);
-          if ( TiltKeyName >= 0 && v4 == *v11 )
+          v13 = v19[v11];
+          v14 = v20[v11];
+          v22 = v15;
+          v23 = DestinationString;
+          TiltKeyName = ReadCalibrationDataImp(&v23, &v22, v14, v13);
+          if ( TiltKeyName >= 0 && v3 == *v10 )
           {
-            *(_QWORD *)(v3 + 80) = *v14;
+            *(_QWORD *)(v2 + 80) = *v13;
           }
         }
-        ++v12;
         ++v11;
-        --v13;
+        ++v10;
+        --v12;
       }
-      while ( v13 );
+      while ( v12 );
       Win32FreePool((void *)SourceString);
     }
   }

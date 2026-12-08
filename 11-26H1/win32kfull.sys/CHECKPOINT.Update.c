@@ -18,10 +18,9 @@ void __fastcall CHECKPOINT::Update(CHECKPOINT *this, const struct tagWND *a2, co
   _DWORD *v8; // r8
   int v9; // eax
   struct tagMONITOR *v10; // rax
-  __int64 v11; // r9
   __m128i *MonitorMaxArea; // rax
-  __m128i v13; // xmm0
-  struct tagRECT v14; // [rsp+20h] [rbp-18h] BYREF
+  __m128i v12; // xmm0
+  struct tagRECT v13; // [rsp+20h] [rbp-18h] BYREF
 
   v6 = *(_BYTE *)(*((_QWORD *)a2 + 5) + 31LL);
   if ( (v6 & 0x20) != 0 )
@@ -44,10 +43,10 @@ void __fastcall CHECKPOINT::Update(CHECKPOINT *this, const struct tagWND *a2, co
       else
       {
         v10 = (struct tagMONITOR *)MonitorFromRect((__int64)a3, 1u, 0);
-        MonitorMaxArea = GetMonitorMaxArea((__m128i *)&v14, a2, v10, v11);
-        v13 = *MonitorMaxArea;
+        MonitorMaxArea = GetMonitorMaxArea((__m128i *)&v13, a2, v10);
+        v12 = *MonitorMaxArea;
         *((_DWORD *)this + 2) = a3->left - *(_OWORD *)MonitorMaxArea;
-        v9 = a3->top - v13.m128i_i32[1];
+        v9 = a3->top - v12.m128i_i32[1];
       }
     }
     else

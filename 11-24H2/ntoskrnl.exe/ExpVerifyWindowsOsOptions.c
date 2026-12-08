@@ -18,7 +18,7 @@ __int64 __fastcall ExpVerifyWindowsOsOptions(__int64 a1, unsigned int a2)
   __int64 v8; // rcx
   _DWORD *v9; // rcx
 
-  v5 = (unsigned int)ExpSafeWcslen((_WORD *)(a1 + 20), a1 + a2, a1, a2);
+  v5 = (unsigned int)ExpSafeWcslen((_WORD *)(a1 + 20), a1 + a2);
   v6 = v3[3];
   if ( v6 < 0x14 )
   {

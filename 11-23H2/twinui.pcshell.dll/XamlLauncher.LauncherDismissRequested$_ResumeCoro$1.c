@@ -58,15 +58,13 @@ void __fastcall XamlLauncher::LauncherDismissRequested__ResumeCoro_1(char *a1)
   winrt::Windows::Foundation::IUnknown *v19; // rcx
   __int64 *v20; // rax
   __int64 *v21; // rax
-  __int64 v22; // rdx
-  int v23; // eax
-  __int64 v24; // rdx
-  int v25; // [rsp+20h] [rbp-128h]
-  __int64 *v26; // [rsp+38h] [rbp-110h]
-  __int64 (__fastcall *v27)(__int64, __int64, __int64, __int64); // [rsp+38h] [rbp-110h]
-  __int64 v29; // [rsp+48h] [rbp-100h]
-  __int64 v30; // [rsp+50h] [rbp-F8h]
-  __int64 v31; // [rsp+58h] [rbp-F0h]
+  int v22; // eax
+  int v23; // [rsp+20h] [rbp-128h]
+  __int64 *v24; // [rsp+38h] [rbp-110h]
+  __int64 (__fastcall *v25)(__int64, __int64, __int64, __int64); // [rsp+38h] [rbp-110h]
+  __int64 v27; // [rsp+48h] [rbp-100h]
+  __int64 v28; // [rsp+50h] [rbp-F8h]
+  __int64 v29; // [rsp+58h] [rbp-F0h]
   wil::details::in1diag3 *retaddr; // [rsp+148h] [rbp+0h]
 
   try
@@ -91,7 +89,7 @@ void __fastcall XamlLauncher::LauncherDismissRequested__ResumeCoro_1(char *a1)
                (__int64)(a1 + 40),
                (__int64 *)(v2 + 496));
         *((_QWORD *)a1 + 4) = v4;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v4) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }
@@ -112,7 +110,7 @@ LABEL_6:
             1938LL,
             (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
             (const char *)0x80070490LL,
-            v25);
+            v23);
         }
         XamlLauncher::RepairWNFStalenessIfNecessary(*(XamlLauncher **)(a1 + 225));
         wil::details::FeatureImpl<__WilFeatureTraits_Feature_35409324>::ReportUsage(
@@ -122,9 +120,9 @@ LABEL_6:
           v7);
         *((_QWORD *)a1 + 8) = 0LL;
         *((_DWORD *)a1 + 47) = 8;
-        v26 = (__int64 *)(*((_QWORD *)a1 + 26) + 224LL);
+        v24 = (__int64 *)(*((_QWORD *)a1 + 26) + 224LL);
         v8 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Options(
-               v26,
+               v24,
                (_QWORD *)a1 + 9);
         *((_DWORD *)a1 + 47) = 24;
         v9 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewOptions2<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions>::AnimationProperties(
@@ -138,8 +136,8 @@ LABEL_6:
         winrt::Windows::Foundation::IUnknown::release_ref((winrt::Windows::Foundation::IUnknown *)(a1 + 64));
         if ( v10 )
         {
-          v31 = *(_QWORD *)(v5 + 184);
-          v27 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64))(*(_QWORD *)v31 + 160LL);
+          v29 = *(_QWORD *)(v5 + 184);
+          v25 = *(__int64 (__fastcall **)(__int64, __int64, __int64, __int64))(*(_QWORD *)v29 + 160LL);
           *((_QWORD *)a1 + 26) = a1 + 9;
           v11 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Options(
                   (__int64 *)(a1 + 233),
@@ -147,7 +145,7 @@ LABEL_6:
           v12 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewOptions2<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions>::AnimationProperties(
                   v11,
                   (_QWORD *)a1 + 12);
-          v29 = *((_QWORD *)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::AnimationData(
+          v27 = *((_QWORD *)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::AnimationData(
                               v12,
                               a1 + 104)
                 + 1);
@@ -158,7 +156,7 @@ LABEL_6:
           v14 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewOptions2<winrt::WindowsUdk::UI::Shell::DismissShellViewOptions>::AnimationProperties(
                   v13,
                   (_QWORD *)a1 + 16);
-          v30 = *(_QWORD *)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::AnimationData(
+          v28 = *(_QWORD *)winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::AnimationData(
                              v14,
                              a1 + 136);
           v15 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Options(
@@ -168,7 +166,7 @@ LABEL_6:
                   v15,
                   (_QWORD *)a1 + 20);
           v17 = winrt::impl::consume_WindowsUdk_UI_Shell_IShellViewAnimationProperties<winrt::WindowsUdk::UI::Shell::IShellViewAnimationProperties>::EdgeGestureOffset(v16);
-          v18 = v27(v31, v17, v30, v29);
+          v18 = v25(v29, v17, v28, v27);
           if ( v18 < 0 )
           {
             wil::details::in1diag3::Throw_Hr(
@@ -176,7 +174,7 @@ LABEL_6:
               1985LL,
               (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
               (const char *)(unsigned int)v18,
-              v25);
+              v23);
           }
           winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollection::~IVirtualDesktopCollection((winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktopCollection *)(a1 + 160));
           winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 152));
@@ -188,30 +186,27 @@ LABEL_6:
         else
         {
           v20 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Options(
-                  v26,
+                  v24,
                   (_QWORD *)a1 + 21);
           v21 = winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewOptions<winrt::WindowsUdk::UI::Shell::IDismissShellViewOptions>::Context(
                   v20,
                   (_QWORD *)a1 + 22);
-          v22 = (unsigned int)anonymous_namespace_::ContextToLauncherDismissMethod(v21);
-          v23 = XamlLauncher::Dismiss(v5 + 24, v22);
-          if ( v23 < 0 )
+          anonymous_namespace_::ContextToLauncherDismissMethod(v21);
+          v22 = XamlLauncher::Dismiss(v5 + 24);
+          if ( v22 < 0 )
           {
             wil::details::in1diag3::Throw_Hr(
               retaddr,
               1989LL,
               (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncher.cpp",
-              (const char *)(unsigned int)v23,
-              v25);
+              (const char *)(unsigned int)v22,
+              v23);
           }
           winrt::hstring::~hstring((volatile signed __int32 **)a1 + 22);
           v19 = (winrt::Windows::Foundation::IUnknown *)(a1 + 168);
         }
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>(v19);
-        LOBYTE(v24) = 1;
-        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-          (_QWORD *)(*((_QWORD *)a1 + 24) + 224LL),
-          v24);
+        winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result((_QWORD *)(*((_QWORD *)a1 + 24) + 224LL));
         winrt::impl::consume_Windows_Foundation_IDeferral<winrt::Windows::Foundation::IDeferral>::Complete((_QWORD *)a1 + 2);
         winrt::com_ptr<XamlLauncher>::release_ref((volatile signed __int32 **)a1 + 3);
         winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 16));

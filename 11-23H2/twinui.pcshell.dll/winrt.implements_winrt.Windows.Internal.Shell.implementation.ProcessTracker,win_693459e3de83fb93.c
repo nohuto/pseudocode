@@ -16,8 +16,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::implementa
 
   v2 = winrt::operator==(
          a2,
-         winrt::impl::uncloaked_iids<winrt::impl::interface_list<winrt::Windows::Internal::Shell::ProcessTracker>>::value,
-         a1);
+         winrt::impl::uncloaked_iids<winrt::impl::interface_list<winrt::Windows::Internal::Shell::ProcessTracker>>::value);
   v4 = 0LL;
   if ( v2 )
   {

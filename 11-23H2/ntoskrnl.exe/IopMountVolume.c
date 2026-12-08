@@ -62,56 +62,51 @@ __int64 __fastcall IopMountVolume(ULONG_PTR BugCheckParameter1, UCHAR a2, char a
   IRP *IrpWithExtension; // rax
   IRP *v31; // rbx
   struct _IO_STACK_LOCATION *CurrentStackLocation; // rcx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  NTSTATUS v35; // eax
-  __int64 v36; // r9
-  __int64 v37; // r8
-  __int64 v38; // r9
-  ULONG_PTR v39; // rax
-  struct _DEVICE_OBJECT *v40; // rbx
-  _KEVENT *v41; // rdi
-  __int64 v42; // r12
-  char v43; // al
-  __int64 v44; // rdx
-  char v45; // [rsp+40h] [rbp-C0h]
+  NTSTATUS v33; // eax
+  ULONG_PTR v34; // rax
+  struct _DEVICE_OBJECT *v35; // rbx
+  _KEVENT *v36; // rdi
+  __int64 v37; // r12
+  char v38; // al
+  __int64 v39; // rdx
+  char v40; // [rsp+40h] [rbp-C0h]
   BOOLEAN IsThisAnNtAsSystem; // [rsp+43h] [rbp-BDh]
-  char v49; // [rsp+44h] [rbp-BCh]
-  char v50; // [rsp+45h] [rbp-BBh]
-  int v52; // [rsp+48h] [rbp-B8h]
+  char v44; // [rsp+44h] [rbp-BCh]
+  char v45; // [rsp+45h] [rbp-BBh]
+  int v47; // [rsp+48h] [rbp-B8h]
   UNICODE_STRING DosName; // [rsp+50h] [rbp-B0h] BYREF
-  int v54; // [rsp+60h] [rbp-A0h]
+  int v49; // [rsp+60h] [rbp-A0h]
   ULONG_PTR BugCheckParameter2; // [rsp+68h] [rbp-98h]
-  struct _KTHREAD *v56; // [rsp+70h] [rbp-90h]
+  struct _KTHREAD *v51; // [rsp+70h] [rbp-90h]
   const GUID *ActivityIdThread; // [rsp+78h] [rbp-88h]
-  __int128 v58; // [rsp+80h] [rbp-80h] BYREF
-  __int128 v59; // [rsp+90h] [rbp-70h] BYREF
-  ULONG_PTR *v60; // [rsp+A0h] [rbp-60h]
-  __int64 *v61; // [rsp+A8h] [rbp-58h]
+  __int128 v53; // [rsp+80h] [rbp-80h] BYREF
+  __int128 v54; // [rsp+90h] [rbp-70h] BYREF
+  ULONG_PTR *v55; // [rsp+A0h] [rbp-60h]
+  __int64 *v56; // [rsp+A8h] [rbp-58h]
   _KEVENT Event; // [rsp+B0h] [rbp-50h] BYREF
   GUID Guid; // [rsp+C8h] [rbp-38h] BYREF
-  _OWORD v64[2]; // [rsp+D8h] [rbp-28h] BYREF
-  __int64 v65; // [rsp+F8h] [rbp-8h]
-  int v66; // [rsp+100h] [rbp+0h]
+  _OWORD v59[2]; // [rsp+D8h] [rbp-28h] BYREF
+  __int64 v60; // [rsp+F8h] [rbp-8h]
+  int v61; // [rsp+100h] [rbp+0h]
 
-  v60 = a5;
+  v55 = a5;
   v5 = 0LL;
   v6 = 0;
-  v49 = 0;
+  v44 = 0;
   ActivityIdThread = 0LL;
   memset(&Event, 0, sizeof(Event));
-  v45 = 0;
-  v58 = 0LL;
-  v59 = 0LL;
+  v40 = 0;
+  v53 = 0LL;
+  v54 = 0LL;
   Guid = 0LL;
   DosName = 0LL;
   IsThisAnNtAsSystem = MmIsThisAnNtAsSystem();
   v10 = IsThisAnNtAsSystem;
-  v65 = 0LL;
-  v66 = 0;
-  memset(v64, 0, sizeof(v64));
+  v60 = 0LL;
+  v61 = 0;
+  memset(v59, 0, sizeof(v59));
   CurrentThread = KeGetCurrentThread();
-  v56 = CurrentThread;
+  v51 = CurrentThread;
   if ( !ExAcquireRundownProtection_0(&IopFilesystemDatabaseShutdownRundown) )
   {
     return 3221225865LL;
@@ -147,7 +142,7 @@ LABEL_11:
             DosName.Length >> 1,
             (__int64)DosName.Buffer);
         }
-        v49 = 1;
+        v44 = 1;
       }
       KeInitializeEvent(&Event, NotificationEvent, 0);
       *(_DWORD *)(BugCheckParameter1 + 48) &= ~2u;
@@ -177,7 +172,7 @@ LABEL_11:
         v20 = &IopTapeFileSystemQueueHead;
       }
       v21 = *(_WORD *)(*(_QWORD *)(BugCheckParameter1 + 56) + 4LL) & 0x10;
-      v52 = v21;
+      v47 = v21;
       if ( v19 != (__int64 **)v20 )
       {
         v22 = a2;
@@ -190,8 +185,8 @@ LABEL_11:
           }
           v24 = *v19;
           v25 = *v19 == v20;
-          v61 = *v19;
-          v50 = v25;
+          v56 = *v19;
+          v45 = v25;
           if ( !v22 && v24 == v20 && v19 != (__int64 **)*v20 )
           {
             goto LABEL_79;
@@ -230,31 +225,31 @@ LABEL_62:
         IrpWithExtension->Flags = 66;
         IrpWithExtension->RequestorMode = 0;
         IrpWithExtension->UserEvent = &Event;
-        IrpWithExtension->UserIosb = (PIO_STATUS_BLOCK)&v58;
-        IrpWithExtension->Tail.Overlay.Thread = v56;
+        IrpWithExtension->UserIosb = (PIO_STATUS_BLOCK)&v53;
+        IrpWithExtension->Tail.Overlay.Thread = v51;
         CurrentStackLocation[-1].Flags = a2;
         *(_WORD *)&CurrentStackLocation[-1].MajorFunction = 269;
         CurrentStackLocation[-1].Parameters.WMI.ProviderId = *(_QWORD *)(BugCheckParameter1 + 56);
         CurrentStackLocation[-1].Parameters.QueryDirectory.FileName = v17;
         if ( !v25 )
         {
-          IrpWithExtension->AssociatedIrp.MasterIrp = (struct _IRP *)v64;
+          IrpWithExtension->AssociatedIrp.MasterIrp = (struct _IRP *)v59;
           CurrentStackLocation[-1].Parameters.Read.ByteOffset.LowPart = 44;
         }
-        v54 = IopFsRegistrationOps;
+        v49 = IopFsRegistrationOps;
         ObfReferenceObject(v26);
-        IopIncrementDeviceObjectRefCount(BugCheckParameter2, 1, v33, v34);
+        IopIncrementDeviceObjectRefCount(BugCheckParameter2, 1);
         _InterlockedIncrement(&IopMountsInProgress);
         ExReleaseResourceLite(&IopDatabaseResource);
-        v35 = IofCallDriver(v26, v31);
-        if ( v35 == STATUS_PENDING )
+        v33 = IofCallDriver(v26, v31);
+        if ( v33 == STATUS_PENDING )
         {
           KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
         }
         else
         {
-          *((_QWORD *)&v58 + 1) = 0LL;
-          LODWORD(v58) = v35;
+          *((_QWORD *)&v53 + 1) = 0LL;
+          LODWORD(v53) = v33;
         }
         ExAcquireResourceSharedLite(&IopDatabaseResource, 1u);
         _InterlockedAdd(&IopMountsInProgress, 0xFFFFFFFF);
@@ -263,24 +258,24 @@ LABEL_62:
           KeSetEvent(&IopMountCompletionEvent, 0, 0);
         }
         ObfDereferenceObject(v26);
-        IopDecrementDeviceObjectRef(BugCheckParameter2, 0, 0, v36);
-        v14 = v58;
-        if ( (int)v58 >= 0 )
+        IopDecrementDeviceObjectRef(BugCheckParameter2, 0, 0);
+        v14 = v53;
+        if ( (int)v53 >= 0 )
         {
-          v39 = IopMountInitializeVpb(BugCheckParameter1, (__int64)v17, v52, v50);
-          v6 = v45;
-          *v60 = v39;
+          v34 = IopMountInitializeVpb(BugCheckParameter1, (__int64)v17, v47, v45);
+          v6 = v40;
+          *v55 = v34;
 LABEL_61:
-          v21 = v52;
+          v21 = v47;
           v22 = a2;
           goto LABEL_62;
         }
-        if ( ((unsigned int)(v58 + 1073741662) <= 1
-           || (_DWORD)v58 == -1073741643
-           || (unsigned int)(v58 + 1073741805) <= 1
-           || (_DWORD)v58 == -2147483626
-           || (_DWORD)v58 == -1073741806)
-          && *((_QWORD *)&v58 + 1) == 1LL )
+        if ( ((unsigned int)(v53 + 1073741662) <= 1
+           || (_DWORD)v53 == -1073741643
+           || (unsigned int)(v53 + 1073741805) <= 1
+           || (_DWORD)v53 == -2147483626
+           || (_DWORD)v53 == -1073741806)
+          && *((_QWORD *)&v53 + 1) == 1LL )
         {
 LABEL_63:
           if ( v14 >= 0 )
@@ -289,30 +284,30 @@ LABEL_63:
           }
           goto LABEL_79;
         }
-        if ( v54 == IopFsRegistrationOps )
+        if ( v49 == IopFsRegistrationOps )
         {
-          if ( (_DWORD)v58 == -1073741412 )
+          if ( (_DWORD)v53 == -1073741412 )
           {
-            v40 = (struct _DEVICE_OBJECT *)BugCheckParameter2;
-            IopIncrementDeviceObjectRefCount(BugCheckParameter2, 1, v37, v38);
+            v35 = (struct _DEVICE_OBJECT *)BugCheckParameter2;
+            IopIncrementDeviceObjectRefCount(BugCheckParameter2, 1);
             ExReleaseResourceLite(&IopDatabaseResource);
-            v41 = (_KEVENT *)(BugCheckParameter1 + 280);
+            v36 = (_KEVENT *)(BugCheckParameter1 + 280);
             if ( a3 )
             {
-              v6 = v45;
+              v6 = v40;
             }
             else
             {
               KeSetEvent((PRKEVENT)(BugCheckParameter1 + 280), 0, 0);
               v6 = 0;
-              v45 = 0;
+              v40 = 0;
             }
-            v42 = (__int64)v56;
-            KeLeaveCriticalRegionThread((__int64)v56);
-            IopLoadFileSystemDriver(v40);
+            v37 = (__int64)v51;
+            KeLeaveCriticalRegionThread((__int64)v51);
+            IopLoadFileSystemDriver(v35);
             if ( !a3 )
             {
-              v14 = IopWaitForLockAlertable((PVOID)(BugCheckParameter1 + 280), *(_BYTE *)(v42 + 562), a4);
+              v14 = IopWaitForLockAlertable((PVOID)(BugCheckParameter1 + 280), *(_BYTE *)(v37 + 562), a4);
               if ( v14 < 0 )
               {
                 ObfDereferenceObject(v17);
@@ -320,51 +315,51 @@ LABEL_63:
                 goto LABEL_82;
               }
               v6 = 1;
-              v45 = 1;
+              v40 = 1;
             }
-            --*(_WORD *)(v42 + 484);
+            --*(_WORD *)(v37 + 484);
             ExAcquireResourceSharedLite(&IopDatabaseResource, 1u);
-            v43 = IopQueryVpbFlagsSafe(BugCheckParameter1);
-            if ( (v43 & 8) != 0 )
+            v38 = IopQueryVpbFlagsSafe(BugCheckParameter1);
+            if ( (v38 & 8) != 0 )
             {
               v14 = -1073741632;
               goto LABEL_79;
             }
-            if ( (v43 & 1) != 0 )
+            if ( (v38 & 1) != 0 )
             {
               ObfDereferenceObject(v17);
               v14 = 0;
               goto LABEL_81;
             }
-            v19 = (__int64 **)&v59;
-            *(_QWORD *)&v59 = *v20;
+            v19 = (__int64 **)&v54;
+            *(_QWORD *)&v54 = *v20;
             v14 = -1073741489;
             goto LABEL_61;
           }
         }
         else
         {
-          v19 = (__int64 **)&v59;
-          *(_QWORD *)&v59 = *v20;
+          v19 = (__int64 **)&v54;
+          *(_QWORD *)&v54 = *v20;
           v14 = -1073741489;
         }
-        v45 = v23;
+        v40 = v23;
         if ( v14 != -1073741489 )
         {
-          v45 = v23;
+          v40 = v23;
           if ( FsRtlIsTotalDeviceFailure(v14) )
           {
-            v45 = v23;
+            v40 = v23;
             if ( !a2 )
             {
               goto LABEL_63;
             }
-            v45 = v23;
-            if ( v61 == v20 )
+            v40 = v23;
+            if ( v56 == v20 )
             {
               goto LABEL_63;
             }
-            v45 = v23;
+            v40 = v23;
             v19 = *(__int64 ***)(v20[1] + 8);
           }
         }
@@ -376,18 +371,18 @@ LABEL_79:
     }
 LABEL_81:
     ExReleaseResourceLite(&IopDatabaseResource);
-    v42 = (__int64)v56;
-    v41 = (_KEVENT *)(BugCheckParameter1 + 280);
+    v37 = (__int64)v51;
+    v36 = (_KEVENT *)(BugCheckParameter1 + 280);
 LABEL_82:
-    if ( v45 )
+    if ( v40 )
     {
-      KeSetEvent(v41, 0, 0);
+      KeSetEvent(v36, 0, 0);
       KeLeaveCriticalRegion();
     }
-    KeLeaveCriticalRegionThread(v42);
+    KeLeaveCriticalRegionThread(v37);
     if ( IsThisAnNtAsSystem )
     {
-      if ( v49 && MmIsThisAnNtAsSystem() )
+      if ( v44 && MmIsThisAnNtAsSystem() )
       {
         if ( v14 < 0 )
         {
@@ -395,7 +390,7 @@ LABEL_82:
           {
             McTemplateK0jhzr1d_EtwWriteTransfer(
               DosName.Length >> 1,
-              v44,
+              v39,
               ActivityIdThread,
               (__int64)&Guid,
               DosName.Length >> 1,
@@ -432,7 +427,7 @@ LABEL_82:
   {
     v10 = IsThisAnNtAsSystem;
     v6 = 1;
-    v45 = 1;
+    v40 = 1;
     goto LABEL_11;
   }
   KeLeaveCriticalRegion();

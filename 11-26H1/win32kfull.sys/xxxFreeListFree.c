@@ -30,7 +30,7 @@ void __fastcall xxxFreeListFree(struct tagFREELIST *a1)
       v5[1] = v1;
       if ( !v2 )
       {
-        xxxClientFreeDDEHandle(*((_QWORD *)v1 + 1), *((unsigned int *)v1 + 4));
+        xxxClientFreeDDEHandle(*((_QWORD *)v1 + 1), *((_DWORD *)v1 + 4));
       }
       v4 = v1;
       v1 = *(struct tagFREELIST **)v1;

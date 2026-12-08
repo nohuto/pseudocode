@@ -261,7 +261,7 @@ LABEL_47:
   *v7 = v34;
   if ( v35 )
   {
-    MiWritePteShadow((__int64)v7, v34);
+    MiWritePteShadow((__int64)v7);
   }
   MiInitializePfnForOtherProcess(v13, 0xFFFFF6FB7DBEDF68uLL, v13, 2560);
   v37 = (_QWORD *)(v33 + 16);
@@ -475,7 +475,7 @@ LABEL_108:
   *v7 = v64;
   if ( v65 )
   {
-    MiWritePteShadow((__int64)v7, v64);
+    MiWritePteShadow((__int64)v7);
   }
   return ValidPte;
 }

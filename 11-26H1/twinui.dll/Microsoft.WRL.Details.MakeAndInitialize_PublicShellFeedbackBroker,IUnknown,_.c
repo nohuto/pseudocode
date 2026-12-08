@@ -53,19 +53,19 @@ LABEL_17:
       (*(void (__fastcall **)(PublicShellFeedbackBroker *))(*(_QWORD *)*a1 + 8LL))(*a1);
       goto LABEL_19;
     }
-    if ( InlineIsEqualGUID(v6, &GUID_d53039d4_2ec3_4918_a448_a74bb29b0e99, (char *)v4 + 8) )
+    if ( InlineIsEqualGUID(v6, &GUID_d53039d4_2ec3_4918_a448_a74bb29b0e99) )
     {
       *a1 = v8;
       goto LABEL_6;
     }
-    if ( InlineIsEqualGUID(v7, &GUID_64aba976_05de_4454_a28f_23d25adb8f1e, (char *)v8 + 8)
+    if ( InlineIsEqualGUID(v7, &GUID_64aba976_05de_4454_a28f_23d25adb8f1e)
       || InlineIsEqualGUID(v10, &GUID_01a9a116_5e4d_42f3_bdc6_35511c93362a) )
     {
       *a1 = v11;
     }
     else
     {
-      if ( !InlineIsEqualGUID(v12, &GUID_b196b286_bab4_101a_b69c_00aa00341d07, (char *)v11 + 8) )
+      if ( !InlineIsEqualGUID(v12, &GUID_b196b286_bab4_101a_b69c_00aa00341d07) )
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<FtmBaseEnableIfAgile<1>>>::CanCastTo(
                       (__int64)v13 + 8,

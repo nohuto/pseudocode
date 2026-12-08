@@ -30,7 +30,7 @@ __int64 __fastcall MiDemoteSlabEntriesDpc(__int64 a1, __int64 *a2, volatile sign
   __int64 v19; // rax
   __int64 v20; // rax
   _QWORD *v21; // rax
-  unsigned __int64 i; // [rsp+20h] [rbp-60h]
+  __int64 i; // [rsp+20h] [rbp-60h]
   unsigned __int64 v23; // [rsp+28h] [rbp-58h]
   __int64 v24; // [rsp+30h] [rbp-50h]
   __int64 *v25; // [rsp+38h] [rbp-48h]

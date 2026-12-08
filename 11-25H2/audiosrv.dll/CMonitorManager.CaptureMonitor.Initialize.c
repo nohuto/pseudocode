@@ -23,254 +23,251 @@
 // Hidden C++ exception states: #wind=7
 __int64 __fastcall CMonitorManager::CaptureMonitor::Initialize(
         char *pv,
-        struct Windows::Internal::CapabilityAccess::Management::ICapabilityUsageSession *a2,
-        __int64 a3)
+        struct Windows::Internal::CapabilityAccess::Management::ICapabilityUsageSession *a2)
 {
-  struct Windows::Internal::CapabilityAccess::Management::ICapabilityUsageSession *v3; // r12
-  char *v4; // rsi
-  __int64 v5; // rax
-  int v6; // ebx
+  struct Windows::Internal::CapabilityAccess::Management::ICapabilityUsageSession *v2; // r12
+  char *v3; // rsi
+  __int64 v4; // rax
+  int v5; // ebx
+  int v6; // eax
   __int64 v7; // rax
-  int v8; // eax
-  __int64 v9; // rax
-  __int64 (__fastcall *v10)(__int64, __int64, struct IMMDevice **); // r9
-  __int64 v11; // r10
-  struct IMMDevice *v12; // rbx
+  __int64 (__fastcall *v8)(__int64, __int64, struct IMMDevice **); // r9
+  __int64 v9; // r10
+  struct IMMDevice *v10; // rbx
   HRESULT (__stdcall *GetId)(IMMDevice *, LPWSTR *); // rdi
-  unsigned __int64 v14; // r15
-  unsigned __int64 v15; // r8
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  __int64 v18; // rax
-  int v19; // eax
-  __int64 v20; // rax
-  __int64 (__fastcall *v21)(__int64, __int64, struct IMMDevice **); // r9
-  __int64 v22; // r10
-  struct IMMDevice *v23; // rbx
-  HRESULT (__stdcall *v24)(IMMDevice *, LPWSTR *); // rdi
-  CMonitor **v25; // rax
-  CMonitor *v26; // rdx
-  __int64 v27; // rcx
-  CMonitor *v28; // rcx
-  _UNKNOWN **v29; // rcx
-  _QWORD *v30; // rdi
-  _QWORD *v31; // rdi
-  HANDLE *v32; // rbx
+  unsigned __int64 v12; // r15
+  unsigned __int64 v13; // r8
+  int v14; // eax
+  __int64 v15; // rax
+  __int64 (__fastcall *v16)(__int64, __int64, struct IMMDevice **); // r9
+  __int64 v17; // r10
+  struct IMMDevice *v18; // rbx
+  HRESULT (__stdcall *v19)(IMMDevice *, LPWSTR *); // rdi
+  CMonitor **v20; // rax
+  CMonitor *v21; // rdx
+  __int64 v22; // rcx
+  CMonitor *v23; // rcx
+  _UNKNOWN **v24; // rcx
+  _QWORD *v25; // rdi
+  _QWORD *v26; // rdi
+  HANDLE *v27; // rbx
   _TP_WAIT *ThreadpoolWait; // rax
-  __int64 v35; // rdx
-  __int64 v36; // r8
-  ATL::CAtlException *v37; // rbx
-  char *v38; // [rsp+20h] [rbp-B8h]
-  struct IMMDevice *v39; // [rsp+30h] [rbp-A8h] BYREF
-  struct IMMDevice *v40; // [rsp+38h] [rbp-A0h] BYREF
-  _WORD *v41; // [rsp+40h] [rbp-98h] BYREF
-  _WORD *v42; // [rsp+48h] [rbp-90h] BYREF
-  HANDLE *v43; // [rsp+50h] [rbp-88h] BYREF
-  CMonitor *v44; // [rsp+58h] [rbp-80h] BYREF
-  char *v45; // [rsp+60h] [rbp-78h]
-  __int64 v46; // [rsp+68h] [rbp-70h] BYREF
-  char v47; // [rsp+70h] [rbp-68h] BYREF
-  ATL::CAtlException *v48; // [rsp+78h] [rbp-60h] BYREF
+  __int64 v30; // rdx
+  __int64 v31; // r8
+  ATL::CAtlException *v32; // rbx
+  char *v33; // [rsp+20h] [rbp-B8h]
+  struct IMMDevice *v34; // [rsp+30h] [rbp-A8h] BYREF
+  struct IMMDevice *v35; // [rsp+38h] [rbp-A0h] BYREF
+  _WORD *v36; // [rsp+40h] [rbp-98h] BYREF
+  _WORD *v37; // [rsp+48h] [rbp-90h] BYREF
+  HANDLE *v38; // [rsp+50h] [rbp-88h] BYREF
+  CMonitor *v39; // [rsp+58h] [rbp-80h] BYREF
+  char *v40; // [rsp+60h] [rbp-78h]
+  __int64 v41; // [rsp+68h] [rbp-70h] BYREF
+  char v42; // [rsp+70h] [rbp-68h] BYREF
+  ATL::CAtlException *v43; // [rsp+78h] [rbp-60h] BYREF
   PROPVARIANT pvar; // [rsp+80h] [rbp-58h] BYREF
-  bool v52; // [rsp+F0h] [rbp+18h] BYREF
-  int v53; // [rsp+F8h] [rbp+20h] BYREF
+  bool v47; // [rsp+F0h] [rbp+18h] BYREF
+  int v48; // [rsp+F8h] [rbp+20h] BYREF
 
-  v3 = a2;
-  v4 = pv;
-  v45 = pv;
-  v40 = 0LL;
-  v39 = 0LL;
-  v42 = 0LL;
+  v2 = a2;
+  v3 = pv;
+  v40 = pv;
+  v35 = 0LL;
+  v34 = 0LL;
+  v37 = 0LL;
+  v36 = 0LL;
   v41 = 0LL;
-  v46 = 0LL;
   memset(&pvar, 0, sizeof(pvar));
-  v5 = *((_QWORD *)pv + 26);
-  if ( v5 && *(_DWORD *)(v5 + 72) != 6 )
+  v4 = *((_QWORD *)pv + 26);
+  if ( v4 && *(_DWORD *)(v4 + 72) != 6 )
   {
-    v6 = -2147023649;
+    v5 = -2147023649;
     goto LABEL_42;
   }
-  v7 = **(_QWORD **)(*((_QWORD *)pv + 25) + 64LL);
   if ( *((_QWORD *)pv + 9) )
   {
-    v9 = std::wstring::c_str((__int64)(pv + 56), a2, a3, *(_QWORD *)(v7 + 40));
-    v8 = v10(v11, v9, &v40);
+    v7 = std::wstring::c_str((__int64)(pv + 56));
+    v6 = v8(v9, v7, &v35);
   }
   else
   {
-    v8 = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, struct IMMDevice **))(v7 + 32))(
+    v6 = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, struct IMMDevice **))(**(_QWORD **)(*((_QWORD *)pv + 25)
+                                                                                               + 64LL)
+                                                                                 + 32LL))(
            *(_QWORD *)(*((_QWORD *)pv + 25) + 64LL),
            1LL,
            0LL,
-           &v40);
+           &v35);
   }
-  v6 = v8;
-  if ( v8 < 0 )
-  {
-    goto LABEL_35;
-  }
-  v12 = v40;
-  GetId = v40->lpVtbl->GetId;
-  wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
-    (void **)&v42,
-    0LL);
-  v6 = ((__int64 (__fastcall *)(struct IMMDevice *, _WORD **))GetId)(v12, &v42);
+  v5 = v6;
   if ( v6 < 0 )
   {
     goto LABEL_35;
   }
-  v14 = -1LL;
-  v15 = -1LL;
+  v10 = v35;
+  GetId = v35->lpVtbl->GetId;
+  wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
+    (void **)&v37,
+    0LL);
+  v5 = ((__int64 (__fastcall *)(struct IMMDevice *, _WORD **))GetId)(v10, &v37);
+  if ( v5 < 0 )
+  {
+    goto LABEL_35;
+  }
+  v12 = -1LL;
+  v13 = -1LL;
   do
   {
-    ++v15;
+    ++v13;
   }
-  while ( v42[v15] );
-  std::wstring::assign((__int64)(v4 + 136), v42, v15);
-  v18 = **(_QWORD **)(*((_QWORD *)v4 + 25) + 64LL);
-  if ( *((_QWORD *)v4 + 13) )
+  while ( v37[v13] );
+  std::wstring::assign((__int64)(v3 + 136), v37, v13);
+  if ( *((_QWORD *)v3 + 13) )
   {
-    v20 = std::wstring::c_str((__int64)(v4 + 88), v16, v17, *(_QWORD *)(v18 + 40));
-    v19 = v21(v22, v20, &v39);
+    v15 = std::wstring::c_str((__int64)(v3 + 88));
+    v14 = v16(v17, v15, &v34);
   }
   else
   {
-    v19 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, struct IMMDevice **))(v18 + 32))(
-            *(_QWORD *)(*((_QWORD *)v4 + 25) + 64LL),
+    v14 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, struct IMMDevice **))(**(_QWORD **)(*((_QWORD *)v3 + 25)
+                                                                                               + 64LL)
+                                                                                 + 32LL))(
+            *(_QWORD *)(*((_QWORD *)v3 + 25) + 64LL),
             0LL,
             0LL,
-            &v39);
+            &v34);
   }
-  v6 = v19;
-  if ( v19 < 0 )
+  v5 = v14;
+  if ( v14 < 0 )
   {
     goto LABEL_35;
   }
-  v23 = v39;
-  v24 = v39->lpVtbl->GetId;
+  v18 = v34;
+  v19 = v34->lpVtbl->GetId;
   wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
-    (void **)&v41,
+    (void **)&v36,
     0LL);
-  v6 = ((__int64 (__fastcall *)(struct IMMDevice *, _WORD **))v24)(v23, &v41);
-  if ( v6 < 0 )
+  v5 = ((__int64 (__fastcall *)(struct IMMDevice *, _WORD **))v19)(v18, &v36);
+  if ( v5 < 0 )
   {
     goto LABEL_35;
   }
   do
   {
-    ++v14;
+    ++v12;
   }
-  while ( v41[v14] );
-  std::wstring::assign((__int64)(v4 + 168), v41, v14);
-  LOBYTE(v53) = v4[49] == 0;
-  v43 = (HANDLE *)(v4 + 120);
-  v25 = Microsoft::WRL::Details::Make<CMonitor,StreamConnectionSettings *,bool>(
-          &v44,
-          (struct StreamConnectionSettings **)&v43,
-          (char *)&v53);
-  v26 = 0LL;
-  if ( &v47 != (char *)v25 )
+  while ( v36[v12] );
+  std::wstring::assign((__int64)(v3 + 168), v36, v12);
+  LOBYTE(v48) = v3[49] == 0;
+  v38 = (HANDLE *)(v3 + 120);
+  v20 = Microsoft::WRL::Details::Make<CMonitor,StreamConnectionSettings *,bool>(
+          &v39,
+          (struct StreamConnectionSettings **)&v38,
+          (char *)&v48);
+  v21 = 0LL;
+  if ( &v42 != (char *)v20 )
   {
-    v26 = *v25;
-    *v25 = 0LL;
+    v21 = *v20;
+    *v20 = 0LL;
   }
-  v27 = *((_QWORD *)v4 + 26);
-  *((_QWORD *)v4 + 26) = v26;
-  if ( v27 )
+  v22 = *((_QWORD *)v3 + 26);
+  *((_QWORD *)v3 + 26) = v21;
+  if ( v22 )
   {
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v27 + 16LL))(v27);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);
   }
-  v28 = v44;
-  if ( v44 )
+  v23 = v39;
+  if ( v39 )
   {
-    v44 = 0LL;
-    (*(void (__fastcall **)(CMonitor *))(*(_QWORD *)v28 + 16LL))(v28);
+    v39 = 0LL;
+    (*(void (__fastcall **)(CMonitor *))(*(_QWORD *)v23 + 16LL))(v23);
   }
-  if ( !*((_QWORD *)v4 + 26) )
+  if ( !*((_QWORD *)v3 + 26) )
   {
-    v6 = -2147024882;
-    v29 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v5 = -2147024882;
+    v24 = (_UNKNOWN **)WPP_GLOBAL_Control;
     if ( WPP_GLOBAL_Control == (_UNKNOWN *)&WPP_GLOBAL_Control )
     {
 LABEL_40:
-      if ( v4[48] )
+      if ( v3[48] )
       {
-        (*(void (__fastcall **)(_QWORD, char *))(**((_QWORD **)v4 + 5) + 32LL))(*((_QWORD *)v4 + 5), v4);
-        v4[48] = 0;
+        (*(void (__fastcall **)(_QWORD, char *))(**((_QWORD **)v3 + 5) + 32LL))(*((_QWORD *)v3 + 5), v3);
+        v3[48] = 0;
       }
       goto LABEL_42;
     }
     if ( (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) == 0 || *((_BYTE *)WPP_GLOBAL_Control + 25) < 2u )
     {
 LABEL_36:
-      if ( v29 != &WPP_GLOBAL_Control && (*((_DWORD *)v29 + 7) & 0x800000) != 0 && *((_BYTE *)v29 + 25) >= 2u )
+      if ( v24 != &WPP_GLOBAL_Control && (*((_DWORD *)v24 + 7) & 0x800000) != 0 && *((_BYTE *)v24 + 25) >= 2u )
       {
-        WPP_SF_d((__int64)v29[2], 0x5Au, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v6);
+        WPP_SF_d((__int64)v24[2], 0x5Au, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids, v5);
       }
       goto LABEL_40;
     }
     WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x56u, (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids);
 LABEL_35:
-    v29 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v24 = (_UNKNOWN **)WPP_GLOBAL_Control;
     goto LABEL_36;
   }
-  v38 = v4 + 40;
-  v6 = ((__int64 (__fastcall *)(struct IMMDevice *, GUID *, __int64))v39->lpVtbl->Activate)(
-         v39,
+  v33 = v3 + 40;
+  v5 = ((__int64 (__fastcall *)(struct IMMDevice *, GUID *, __int64))v34->lpVtbl->Activate)(
+         v34,
          &GUID_5cdf2c82_841e_4546_9722_0cf74078229a,
          1LL);
-  if ( v6 < 0 )
+  if ( v5 < 0 )
   {
     goto LABEL_35;
   }
-  v30 = v4 + 40;
-  v6 = (*(__int64 (__fastcall **)(_QWORD, char *))(*(_QWORD *)*v30 + 24LL))(*v30, v4);
-  if ( v6 < 0 )
+  v25 = v3 + 40;
+  v5 = (*(__int64 (__fastcall **)(_QWORD, char *))(*(_QWORD *)*v25 + 24LL))(*v25, v3);
+  if ( v5 < 0 )
   {
     goto LABEL_35;
   }
-  v4[48] = 1;
+  v3[48] = 1;
   try
   {
-    v32 = (HANDLE *)(v4 + 32);
-    v43 = (HANDLE *)(v4 + 32);
-    *((_QWORD *)v4 + 4) = CreateEventW(0LL, 0, 0, 0LL);
-    v31 = v4 + 32;
+    v27 = (HANDLE *)(v3 + 32);
+    v38 = (HANDLE *)(v3 + 32);
+    *((_QWORD *)v3 + 4) = CreateEventW(0LL, 0, 0, 0LL);
+    v26 = v3 + 32;
   }
-  catch ( ATL::CAtlException *v48 )
+  catch ( ATL::CAtlException *v43 )
   {
-    v37 = v48;
-    if ( *(_DWORD *)v48 == -1073741571 )
+    v32 = v43;
+    if ( *(_DWORD *)v43 == -1073741571 )
     {
       _o__resetstkoflw();
     }
-    v53 = *(_DWORD *)v37;
-    v6 = v53;
-    v4 = pv;
-    if ( v53 < 0 )
+    v48 = *(_DWORD *)v32;
+    v5 = v48;
+    v3 = pv;
+    if ( v48 < 0 )
     {
       goto LABEL_35;
     }
-    v31 = v45 + 32;
-    v3 = a2;
-    v32 = v43;
+    v26 = v40 + 32;
+    v2 = a2;
+    v27 = v38;
   }
-  ThreadpoolWait = CreateThreadpoolWait(CMonitorManager::OnCaptureMonitorTerminated, v4, 0LL);
-  *((_QWORD *)v4 + 2) = ThreadpoolWait;
+  ThreadpoolWait = CreateThreadpoolWait(CMonitorManager::OnCaptureMonitorTerminated, v3, 0LL);
+  *((_QWORD *)v3 + 2) = ThreadpoolWait;
   if ( !ThreadpoolWait )
   {
-    v6 = -2147024882;
+    v5 = -2147024882;
     goto LABEL_35;
   }
-  SetThreadpoolWait(ThreadpoolWait, *v32, 0LL);
-  *(_QWORD *)(*((_QWORD *)v4 + 26) + 192LL) = *v31;
-  if ( v3 )
+  SetThreadpoolWait(ThreadpoolWait, *v27, 0LL);
+  *(_QWORD *)(*((_QWORD *)v3 + 26) + 192LL) = *v26;
+  if ( v2 )
   {
     wil::com_ptr_t<IAudioProcess,wil::err_returncode_policy>::operator=(
-      (__int64 *)(*((_QWORD *)v4 + 26) + 184LL),
-      (__int64)v3);
+      (__int64 *)(*((_QWORD *)v3 + 26) + 184LL),
+      (__int64)v2);
   }
-  v52 = 0;
+  v47 = 0;
   if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
     && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
     && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
@@ -279,24 +276,24 @@ LABEL_35:
       *((_QWORD *)WPP_GLOBAL_Control + 2),
       0x57u,
       (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-      v4,
-      *((_QWORD *)v4 + 26));
+      v3,
+      *((_QWORD *)v3 + 26));
   }
-  v6 = CMonitor::Initialize(*((CMonitor **)v4 + 26), v40, v39, &v52);
-  if ( v6 < 0 )
+  v5 = CMonitor::Initialize(*((CMonitor **)v3 + 26), v35, v34, &v47);
+  if ( v5 < 0 )
   {
-    v29 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    v24 = (_UNKNOWN **)WPP_GLOBAL_Control;
     if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
       && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x800000) != 0
       && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
     {
-      LODWORD(v38) = v52;
-      WPP_SF_dD(*((_QWORD *)WPP_GLOBAL_Control + 2), v35, v36, v6, v38);
-      v29 = (_UNKNOWN **)WPP_GLOBAL_Control;
+      LODWORD(v33) = v47;
+      WPP_SF_dD(*((_QWORD *)WPP_GLOBAL_Control + 2), v30, v31, v5, v33);
+      v24 = (_UNKNOWN **)WPP_GLOBAL_Control;
     }
-    if ( !v52 )
+    if ( !v47 )
     {
-      v6 = 1;
+      v5 = 1;
       goto LABEL_42;
     }
     goto LABEL_36;
@@ -309,18 +306,18 @@ LABEL_35:
       *((_QWORD *)WPP_GLOBAL_Control + 2),
       0x59u,
       (__int64)&WPP_2686b636a530381dd1b5bdfbdd777686_Traceguids,
-      v4,
-      v4,
-      *((_QWORD *)v4 + 26));
+      v3,
+      v3,
+      *((_QWORD *)v3 + 26));
   }
-  *(_QWORD *)(*((_QWORD *)v4 + 25) + 304LL) = 0LL;
-  *((_DWORD *)v4 + 6) = 0;
+  *(_QWORD *)(*((_QWORD *)v3 + 25) + 304LL) = 0LL;
+  *((_DWORD *)v3 + 6) = 0;
 LABEL_42:
   PropVariantClear(&pvar);
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v46);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v41);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v42);
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v39);
-  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v40);
-  return (unsigned int)v6;
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v41);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v36);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v37);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v34);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v35);
+  return (unsigned int)v5;
 }

@@ -35,8 +35,7 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                   a1,
                   a2,
-                  a3,
-                  a2);
+                  a3);
     if ( CanCastTo == -2147467262 )
     {
       if ( InlineIsEqualGUID(v6, &GUID_ea5fa9d3_11e8_42c8_97c0_fd7a2055a26c) )

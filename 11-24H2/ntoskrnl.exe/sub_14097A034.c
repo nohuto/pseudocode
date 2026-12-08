@@ -75,7 +75,7 @@ void sub_14097A034()
   CurrentThread = KeGetCurrentThread();
   v4 = (volatile signed __int64 *)(v0 + 46840);
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire(v0 + 46840, 0LL, 0LL);
+  v5 = KeAbPreAcquire(v0 + 46840, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(v0 + 46840), 0LL) )
   {
@@ -104,7 +104,7 @@ void sub_14097A034()
   KeLeaveCriticalRegion();
   v7 = KeGetCurrentThread();
   --v7->KernelApcDisable;
-  v8 = KeAbPreAcquire(v0 + 46840, 0LL, 0LL);
+  v8 = KeAbPreAcquire(v0 + 46840, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {
@@ -125,7 +125,7 @@ void sub_14097A034()
   {
     v10 = KeGetCurrentThread();
     --v10->KernelApcDisable;
-    v11 = KeAbPreAcquire(v0 + 46840, 0LL, 0LL);
+    v11 = KeAbPreAcquire(v0 + 46840, 0LL);
     v12 = v11;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
     {
@@ -174,7 +174,7 @@ void sub_14097A034()
     while ( v16 );
     v18 = KeGetCurrentThread();
     --v18->KernelApcDisable;
-    v19 = KeAbPreAcquire(v0 + 46840, 0LL, 0LL);
+    v19 = KeAbPreAcquire(v0 + 46840, 0LL);
     v20 = v19;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v0 + 46840), 0LL) )
     {
@@ -193,7 +193,7 @@ void sub_14097A034()
     KeLeaveCriticalRegion();
     v21 = KeGetCurrentThread();
     --v21->KernelApcDisable;
-    v22 = KeAbPreAcquire(v0 + 46840, 0LL, 0LL);
+    v22 = KeAbPreAcquire(v0 + 46840, 0LL);
     v23 = v22;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v0 + 46840), 0LL) )
     {

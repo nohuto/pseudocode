@@ -67,7 +67,7 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmPageRemove(__int64 a1, __int64 a2)
   unsigned int v39; // [rsp+D8h] [rbp+60h]
 
   *(_OWORD *)v35 = 0LL;
-  v34 = (REGHANDLE *)SmEtwEnabled(0, a2, a2);
+  v34 = (REGHANDLE *)SmEtwEnabled(0);
   v3 = a1 + 24;
   v5 = *(_DWORD *)(a1 + 56) & 1;
   v6 = 0;

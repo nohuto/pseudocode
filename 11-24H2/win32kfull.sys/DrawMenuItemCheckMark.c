@@ -44,7 +44,7 @@ __int64 __fastcall DrawMenuItemCheckMark(Gre::Base *a1, struct tagITEM *a2)
   __int64 v27; // rcx
   __int64 v28; // r10
   int v30; // [rsp+60h] [rbp-C8h]
-  unsigned int v31; // [rsp+64h] [rbp-C4h]
+  int v31; // [rsp+64h] [rbp-C4h]
   int v32; // [rsp+68h] [rbp-C0h]
   int v33; // [rsp+6Ch] [rbp-BCh]
   _BYTE v34[46]; // [rsp+70h] [rbp-B8h] BYREF

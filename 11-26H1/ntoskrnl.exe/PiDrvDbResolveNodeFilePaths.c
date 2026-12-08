@@ -20,17 +20,16 @@ __int64 __fastcall PiDrvDbResolveNodeFilePaths(__int64 a1, __int64 a2)
   char v4; // di
   int v5; // ebx
   int v6; // eax
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  unsigned int v9; // ecx
+  int v7; // ecx
+  unsigned int v8; // ecx
   int NodeSystemRoot; // eax
-  const UNICODE_STRING *v11; // r9
+  const UNICODE_STRING *v10; // r9
   UNICODE_STRING DestinationString; // [rsp+30h] [rbp-10h] BYREF
-  const UNICODE_STRING *v14; // [rsp+60h] [rbp+20h] BYREF
+  const UNICODE_STRING *v13; // [rsp+60h] [rbp+20h] BYREF
   HANDLE Handle; // [rsp+70h] [rbp+30h] BYREF
 
   Handle = 0LL;
-  v14 = 0LL;
+  v13 = 0LL;
   DestinationString = 0LL;
   RtlInitUnicodeString(&DestinationString, 0LL);
   v4 = 1;
@@ -42,12 +41,12 @@ __int64 __fastcall PiDrvDbResolveNodeFilePaths(__int64 a1, __int64 a2)
   }
   if ( v6 >= 0 )
   {
-    v8 = *(unsigned int *)(a1 + 64);
-    if ( (v8 & 1) == 0 && (unsigned __int8)CmIsStateSeparationEnabled(v8, v7) )
+    v7 = *(_DWORD *)(a1 + 64);
+    if ( (v7 & 1) == 0 && CmIsStateSeparationEnabled() )
     {
       v4 = 3;
     }
-    if ( (v8 & 8) == 0 )
+    if ( (v7 & 8) == 0 )
     {
       if ( !RtlCreateUnicodeString(&DestinationString, L"\\SystemRoot") )
       {
@@ -56,24 +55,24 @@ LABEL_10:
         goto LABEL_18;
       }
 LABEL_15:
-      NodeSystemRoot = PiDrvDbGetNodeSystemRoot(a1, &v14);
-      v11 = v14;
+      NodeSystemRoot = PiDrvDbGetNodeSystemRoot(a1, &v13);
+      v10 = v13;
       if ( NodeSystemRoot < 0 )
       {
-        v11 = 0LL;
+        v10 = 0LL;
       }
-      v5 = PiDrvDbResolveFilePathKeyValues(a2, v4, &DestinationString, v11);
+      v5 = PiDrvDbResolveFilePathKeyValues(a2, v4, &DestinationString, v10);
       goto LABEL_18;
     }
-    v9 = *(unsigned __int16 *)(a1 + 18) + 38;
-    if ( v9 > 0xFFFE )
+    v8 = *(unsigned __int16 *)(a1 + 18) + 38;
+    if ( v8 > 0xFFFE )
     {
       v5 = -2147483643;
       goto LABEL_18;
     }
     DestinationString.MaximumLength = *(_WORD *)(a1 + 18) + 38;
     DestinationString.Length = 0;
-    DestinationString.Buffer = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v9, 'grtS');
+    DestinationString.Buffer = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v8, 'grtS');
     if ( !DestinationString.Buffer )
     {
       goto LABEL_10;

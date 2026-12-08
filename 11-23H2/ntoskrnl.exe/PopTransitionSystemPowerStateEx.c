@@ -1064,7 +1064,7 @@ LABEL_226:
   PopTransitionCheckpoint(8, 2);
   if ( KeGetCurrentThread()->ApcState.Process == PsInitialSystemProcess )
   {
-    PopGracefulShutdown(0LL);
+    PopGracefulShutdown();
   }
   PopShutdownWorkItem.Parameter = 0LL;
   PopShutdownWorkItem.List.Flink = 0LL;

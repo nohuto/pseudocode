@@ -40,7 +40,7 @@ void __fastcall CRoundedRectangleShape::CalcEdgesAndControlPoints(CRoundedRectan
   float v29; // xmm0_4
   _DWORD v30[4]; // [rsp+20h] [rbp-58h] BYREF
 
-  CRoundedRectangleGeometryData::GetBaseRect(*((_QWORD *)this + 2) + 16LL, (__int64)v30, a2, this);
+  CRoundedRectangleGeometryData::GetBaseRect(*((_QWORD *)this + 2) + 16LL, (__int64)v30);
   v4 = *(float *)v30;
   v5 = *(float *)&v30[1];
   v6 = *(float *)&v30[2];

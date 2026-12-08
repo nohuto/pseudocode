@@ -123,7 +123,7 @@ LABEL_2:
   }
   else
   {
-    v11 = MiSwizzleInvalidPte(128LL, 2LL);
+    v11 = MiSwizzleInvalidPte(128LL);
   }
   result = *(unsigned int *)(a1 + 148);
   if ( (result & 4) != 0 )

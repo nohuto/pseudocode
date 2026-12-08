@@ -9,14 +9,11 @@
  *     ?AddRef@?$root_implements@URemoteDesktopProviderInfo@implementation@Shell@Internal@Windows@winrt@@U13456@@impl@winrt@@QEAAIXZ
  */
 
-void __fastcall winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref(__int64 *a1, __int64 a2, __int64 a3)
+void __fastcall winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref(__int64 *a1, __int64 a2)
 {
   if ( *a1 != a2 )
   {
-    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-      (_QWORD **)a1,
-      a2,
-      a3);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)a1);
     *a1 = a2;
     if ( a2 )
     {

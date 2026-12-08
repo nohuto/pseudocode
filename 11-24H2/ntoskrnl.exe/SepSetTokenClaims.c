@@ -44,7 +44,7 @@ __int64 __fastcall SepSetTokenClaims(__int64 a1, __int64 a2, __int64 a3, unsigne
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
       v11 = (unsigned __int64 *)(*(_QWORD *)(a1 + 216) + 112LL);
-      v12 = KeAbPreAcquire((__int64)v11, 0LL, 0LL);
+      v12 = KeAbPreAcquire((__int64)v11, 0LL);
       v13 = v12;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v11, 0LL) )
       {

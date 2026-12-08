@@ -39,133 +39,108 @@ __int64 __fastcall winrt::Windows::Internal::UI::Themes::implementation::ThemeCo
   _QWORD *v7; // r10
   int v8; // r11d
   __int64 v9; // rax
-  __int64 v10; // rdx
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // rdi
-  __int64 v18; // rax
-  __int64 v19; // r8
-  __int64 v20; // rax
-  __int64 v21; // r8
-  __int64 v22; // rbx
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  char v26[8]; // [rsp+20h] [rbp-E0h] BYREF
-  int v27; // [rsp+28h] [rbp-D8h] BYREF
-  __int64 v28; // [rsp+30h] [rbp-D0h] BYREF
-  RTL_SRWLOCK *v29; // [rsp+38h] [rbp-C8h] BYREF
-  _QWORD *v30[2]; // [rsp+40h] [rbp-C0h] BYREF
-  __int64 v31; // [rsp+50h] [rbp-B0h]
-  RTL_SRWLOCK *v32; // [rsp+58h] [rbp-A8h] BYREF
-  volatile signed __int32 *v33[42]; // [rsp+60h] [rbp-A0h] BYREF
+  HWND v10; // rdx
+  __int64 v11; // rdi
+  __int64 v12; // rax
+  __int64 v13; // rax
+  __int64 v14; // rbx
+  char v16[8]; // [rsp+20h] [rbp-E0h] BYREF
+  int v17; // [rsp+28h] [rbp-D8h] BYREF
+  __int64 v18; // [rsp+30h] [rbp-D0h] BYREF
+  RTL_SRWLOCK *v19; // [rsp+38h] [rbp-C8h] BYREF
+  _QWORD *v20[2]; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v21; // [rsp+50h] [rbp-B0h]
+  RTL_SRWLOCK *v22; // [rsp+58h] [rbp-A8h] BYREF
+  volatile signed __int32 *v23[42]; // [rsp+60h] [rbp-A0h] BYREF
 
-  v27 = a2;
-  v28 = 0xFFFFFFFFLL;
+  v17 = a2;
+  v18 = 0xFFFFFFFFLL;
   v6 = 0LL;
-  v29 = 0LL;
+  v19 = 0LL;
   wil::ActivityBase<ThemeCoordinatorProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<ThemeCoordinatorProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)v33,
+    (struct wil::details::IFailureCallback *)v23,
     (__int64)"GetBackgroundHostForType");
-  v33[0] = (volatile signed __int32 *)&ThemeCoordinatorProvider::GetBackgroundHostForType::`vftable';
+  v23[0] = (volatile signed __int32 *)&ThemeCoordinatorProvider::GetBackgroundHostForType::`vftable';
   ThemeCoordinatorProvider::GetBackgroundHostForType::StartActivity(
-    (ThemeCoordinatorProvider::GetBackgroundHostForType *)v33,
+    (ThemeCoordinatorProvider::GetBackgroundHostForType *)v23,
     a2);
-  wil::AcquireSRWLockExclusive(&v32, (RTL_SRWLOCK *)(a1 + 208));
-  if ( !v27
+  wil::AcquireSRWLockExclusive(&v22, (RTL_SRWLOCK *)(a1 + 208));
+  if ( !v17
     || (std::_Tree<std::_Tmap_traits<enum winrt::Windows::Internal::UI::Themes::BackgroundIdentifier,unsigned __int64,std::less<enum winrt::Windows::Internal::UI::Themes::BackgroundIdentifier>,std::allocator<std::pair<enum winrt::Windows::Internal::UI::Themes::BackgroundIdentifier const,unsigned __int64>>,0>>::_Find_lower_bound<enum winrt::Windows::Internal::UI::Themes::BackgroundIdentifier>(
           (__int64 *)(a1 + 224),
-          v30,
-          &v27),
-        *(_BYTE *)(v31 + 25))
-    || v8 < *(_DWORD *)(v31 + 32)
-    || v31 == *v7 )
+          v20,
+          &v17),
+        *(_BYTE *)(v21 + 25))
+    || v8 < *(_DWORD *)(v21 + 32)
+    || v21 == *v7 )
   {
-    v9 = v28;
+    v9 = v18;
   }
   else
   {
-    v9 = *(_QWORD *)(v31 + 40);
-    v28 = v9;
+    v9 = *(_QWORD *)(v21 + 40);
+    v18 = v9;
   }
   if ( v9 == 0xFFFFFFFFLL )
   {
-    v26[0] = 0;
-    ThemeCoordinatorProvider::GetBackgroundHostForType::CacheHit<bool>((__int64)v33, v26);
+    v16[0] = 0;
+    ThemeCoordinatorProvider::GetBackgroundHostForType::CacheHit<bool>((__int64)v23, v16);
     if ( a3 )
     {
-      ThemeCoordinatorProvider::GetBackgroundHostForType::CreateNew((ThemeCoordinatorProvider::GetBackgroundHostForType *)v33);
-      v28 = *(unsigned int *)(a1 + 216);
-      *(_DWORD *)(a1 + 216) = v28 + 1;
+      ThemeCoordinatorProvider::GetBackgroundHostForType::CreateNew((ThemeCoordinatorProvider::GetBackgroundHostForType *)v23);
+      v18 = *(unsigned int *)(a1 + 216);
+      *(_DWORD *)(a1 + 216) = v18 + 1;
       v6 = (RTL_SRWLOCK *)operator new(360LL);
-      v30[0] = &v6->Ptr;
+      v20[0] = &v6->Ptr;
       SharedDesktopBackgroundVisualHost::SharedDesktopBackgroundVisualHost((SharedDesktopBackgroundVisualHost *)v6, v10);
       v6->Ptr = &SharedDesktopBackgroundVisualHost::`vftable';
-      v30[0] = 0LL;
-      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-        v30,
-        v11,
-        v12);
-      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-        (_QWORD **)&v29,
-        v13,
-        v14);
-      v30[0] = 0LL;
-      v29 = v6;
-      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-        v30,
-        v15,
-        v16);
-      if ( v27 )
+      v20[0] = 0LL;
+      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(v20);
+      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)&v19);
+      v20[0] = 0LL;
+      v19 = v6;
+      winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(v20);
+      if ( v17 )
       {
-        v17 = v28;
+        v11 = v18;
         *(_QWORD *)(*(_QWORD *)std::map<enum winrt::Windows::Internal::UI::Themes::BackgroundIdentifier,unsigned __int64>::_Try_emplace<enum winrt::Windows::Internal::UI::Themes::BackgroundIdentifier const &,>(
                                  (__int64 *)(a1 + 224),
-                                 (__int64)v30,
-                                 &v27)
-                  + 40LL) = v17;
+                                 (__int64)v20,
+                                 &v17)
+                  + 40LL) = v11;
       }
-      v18 = std::map<unsigned __int64,winrt::com_ptr<SharedDesktopBackgroundVisualHost>>::_Try_emplace<unsigned __int64 const &,>(
+      v12 = std::map<unsigned __int64,winrt::com_ptr<SharedDesktopBackgroundVisualHost>>::_Try_emplace<unsigned __int64 const &,>(
               (__int64 *)(a1 + 240),
-              (__int64)v30,
-              &v28);
-      winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref((__int64 *)(*(_QWORD *)v18 + 40LL), (__int64)v6, v19);
-      if ( v27 == 1 )
+              (__int64)v20,
+              &v18);
+      winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref((__int64 *)(*(_QWORD *)v12 + 40LL), (__int64)v6);
+      if ( v17 == 1 )
       {
-        GetPrimaryMonitorSize((__int64)v30);
-        SharedDesktopBackgroundVisualHost::Size(v6, (const struct winrt::Windows::Foundation::Size *)v30);
+        GetPrimaryMonitorSize((__int64)v20);
+        SharedDesktopBackgroundVisualHost::Size(v6, (const struct winrt::Windows::Foundation::Size *)v20);
       }
     }
   }
   else
   {
-    v26[0] = 1;
-    ThemeCoordinatorProvider::GetBackgroundHostForType::CacheHit<bool>((__int64)v33, v26);
-    v20 = std::map<unsigned __int64,winrt::com_ptr<SharedDesktopBackgroundVisualHost>>::_Try_emplace<unsigned __int64 const &,>(
+    v16[0] = 1;
+    ThemeCoordinatorProvider::GetBackgroundHostForType::CacheHit<bool>((__int64)v23, v16);
+    v13 = std::map<unsigned __int64,winrt::com_ptr<SharedDesktopBackgroundVisualHost>>::_Try_emplace<unsigned __int64 const &,>(
             (__int64 *)(a1 + 240),
-            (__int64)v30,
-            &v28);
-    winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref(
-      (__int64 *)&v29,
-      *(_QWORD *)(*(_QWORD *)v20 + 40LL),
-      v21);
-    v6 = v29;
+            (__int64)v20,
+            &v18);
+    winrt::com_ptr<SharedDesktopBackgroundVisualHost>::copy_ref((__int64 *)&v19, *(_QWORD *)(*(_QWORD *)v13 + 40LL));
+    v6 = v19;
   }
-  v26[0] = 1;
-  ThemeCoordinatorProvider::GetBackgroundHostForType::IsDefaultAeroEnabled<bool>((__int64)v33, v26);
-  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v32);
+  v16[0] = 1;
+  ThemeCoordinatorProvider::GetBackgroundHostForType::IsDefaultAeroEnabled<bool>((__int64)v23, v16);
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v22);
   if ( v6 )
   {
     SharedDesktopBackgroundVisualHost::EnsureInitializedAsync((SharedDesktopBackgroundVisualHost *)v6);
   }
-  v22 = v28;
-  ThemeCoordinatorProvider::GetBackgroundHostForType::~GetBackgroundHostForType(v33);
-  winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-    (_QWORD **)&v29,
-    v23,
-    v24);
-  return v22;
+  v14 = v18;
+  ThemeCoordinatorProvider::GetBackgroundHostForType::~GetBackgroundHostForType(v23);
+  winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)&v19);
+  return v14;
 }

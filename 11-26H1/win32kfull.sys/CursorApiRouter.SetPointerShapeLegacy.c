@@ -24,7 +24,7 @@
 void __fastcall CursorApiRouter::SetPointerShapeLegacy(
         CursorApiRouter *this,
         struct _CURSINFO *a2,
-        unsigned int a3,
+        int a3,
         unsigned int a4,
         unsigned int a5)
 {
@@ -35,30 +35,21 @@ void __fastcall CursorApiRouter::SetPointerShapeLegacy(
   int updated; // eax
   int v14; // r12d
   int v15; // edi
-  __int64 v16; // rdx
-  CursorApiRouter *v17; // rcx
-  __int64 v18; // rdx
-  CursorApiRouter *v19; // rcx
-  __int64 v20; // r8
-  __int64 v21; // r9
-  __int64 v22; // rdx
-  CursorApiRouter *v23; // rcx
-  __int64 v24; // r8
-  __int64 v25; // r9
+  CursorApiRouter *v16; // rcx
+  __int64 v17; // rdx
+  CursorApiRouter *v18; // rcx
+  __int64 v19; // rdx
+  CursorApiRouter *v20; // rcx
+  __int64 v21; // rdx
+  unsigned __int8 v22; // di
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  bool v25; // bl
   __int64 v26; // rdx
-  unsigned __int8 v27; // di
-  __int64 v28; // rdx
-  __int64 v29; // rcx
-  __int64 v30; // r8
-  __int64 v31; // r9
-  bool v32; // bl
-  __int64 v33; // rdx
-  __int64 v34; // rcx
-  __int64 v35; // r8
-  __int64 v36; // r9
+  __int64 v27; // rcx
   __int64 UserSessionState; // rax
 
-  InputTraceLogging::Cursor::Api::SetPointerShape((__int64)a2, a3, a4);
+  InputTraceLogging::Cursor::Api::SetPointerShape(a2, a3, a4);
   W32AcquirePushLockExclusiveEx((PULONG_PTR)this + 6, 0);
   *(_DWORD *)this = a3;
   *((_BYTE *)this + 17) = a2 == 0LL;
@@ -85,27 +76,27 @@ void __fastcall CursorApiRouter::SetPointerShapeLegacy(
   v15 = updated;
   W32ReleasePushLockExclusiveEx((CursorApiRouter *)((char *)this + 48), 0);
   CursorApiRouter::HandleRoutingStateActionLegacy((__int64)this, v15);
-  v17 = (CursorApiRouter *)(unsigned int)(v14 - 1);
+  v16 = (CursorApiRouter *)(unsigned int)(v14 - 1);
   if ( v14 == 1 )
   {
     if ( v12 == 2 )
     {
-      CursorApiRouter::DestroyGreTrailsTimerIfExists(v17, v16);
+      CursorApiRouter::DestroyGreTrailsTimerIfExists(v16);
       GreSetPointer(0LL, *(_DWORD *)this, 0, 0);
       CursorApiRouter::DwmMovePointer((__int64)this, *((_DWORD *)this + 8), *((_DWORD *)this + 9), 1, 1, 0, 0LL);
     }
     CursorApiRouter::DwmSetPointer(this, a2);
-    CursorApiRouter::UpdateDwmCursorDesktopVisibility(this, v26);
+    CursorApiRouter::UpdateDwmCursorDesktopVisibility(this, v21);
   }
   else if ( v14 == 2 )
   {
     if ( v12 == 1 )
     {
       *((_BYTE *)this + 18) = 0;
-      CursorApiRouter::SetDWMCursorDesktopVisibility(v17, 0LL);
-      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v19, v18, v20, v21) )
+      CursorApiRouter::SetDWMCursorDesktopVisibility(v16, 0LL);
+      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v18, v17) )
       {
-        CursorApiRouter::EnsureGreTrailsTimer(v23, v22, v24, v25);
+        CursorApiRouter::EnsureGreTrailsTimer(v20, v19);
       }
       GreMovePointer(*((_QWORD *)this + 3), *((unsigned int *)this + 8), *((_DWORD *)this + 9), 1);
     }
@@ -113,15 +104,15 @@ void __fastcall CursorApiRouter::SetPointerShapeLegacy(
   }
   if ( v14 != v12 )
   {
-    v27 = IsInputProcessingActivated();
-    v32 = IsRemoteConnection(v29, v28, v30, v31);
-    UserSessionState = W32GetUserSessionState(v34, v33, v35, v36);
+    v22 = IsInputProcessingActivated();
+    v25 = IsRemoteConnection(v24, v23);
+    UserSessionState = W32GetUserSessionState(v27, v26);
     InputTraceLogging::Cursor::Api::ChangeCursorApiMode(
       1,
       v12,
       v14,
       *(_DWORD *)(UserSessionState + 20264) != 0,
-      v32,
-      v27);
+      v25,
+      v22);
   }
 }

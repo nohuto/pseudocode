@@ -40,12 +40,12 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenWidgetDynamicMenuI
   _QWORD v20[4]; // [rsp+78h] [rbp-40h] BYREF
 
   v6 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInstanceId((__int64)a2, v19);
-  v14 = (volatile signed __int32 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v6, v6);
+  v14 = (volatile signed __int32 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v6);
   v15 = *(_QWORD *)(v7 + 16);
   winrt::hstring::operator=((volatile signed __int32 **)this + 31, (__int64)&v14);
   std::wstring::_Tidy_deallocate((__int64)v19);
   v8 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)a2, v19);
-  v14 = (volatile signed __int32 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v8, v8);
+  v14 = (volatile signed __int32 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v8);
   v15 = *(_QWORD *)(v9 + 16);
   winrt::hstring::operator=((volatile signed __int32 **)this + 32, (__int64)&v14);
   std::wstring::_Tidy_deallocate((__int64)v19);

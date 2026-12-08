@@ -32,26 +32,25 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::InitP
   const char *v9; // r9
   unsigned int v10; // esi
   __int64 result; // rax
-  __int128 *v12; // r8
+  __int64 v12; // rdx
   __int64 v13; // rdx
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  WCHAR **v16; // rdi
-  WCHAR **v17; // r14
-  unsigned __int16 **v18; // r8
+  __int64 v14; // rcx
+  WCHAR **v15; // rdi
+  WCHAR **v16; // r14
+  unsigned __int16 **v17; // r8
   int ResourceStringById; // eax
-  __int64 v20; // rcx
-  unsigned int v21; // esi
-  _QWORD *v22; // rdx
-  __int64 v23; // r9
-  unsigned __int16 v24[4]; // [rsp+20h] [rbp-58h] BYREF
-  __int64 v25; // [rsp+28h] [rbp-50h]
-  __int64 v26; // [rsp+30h] [rbp-48h]
-  __int128 v27; // [rsp+38h] [rbp-40h] BYREF
-  __int64 v28; // [rsp+48h] [rbp-30h]
+  __int64 v19; // rcx
+  unsigned int v20; // esi
+  _QWORD *v21; // rdx
+  __int64 v22; // r9
+  unsigned __int16 v23[4]; // [rsp+20h] [rbp-58h] BYREF
+  __int64 v24; // [rsp+28h] [rbp-50h]
+  __int64 v25; // [rsp+30h] [rbp-48h]
+  __int128 v26; // [rsp+38h] [rbp-40h] BYREF
+  __int64 v27; // [rsp+48h] [rbp-30h]
   wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
-  __int64 v30; // [rsp+80h] [rbp+8h] BYREF
-  void *v31; // [rsp+88h] [rbp+10h] BYREF
+  __int64 v29; // [rsp+80h] [rbp+8h] BYREF
+  void *v30; // [rsp+88h] [rbp+10h] BYREF
 
   try
   {
@@ -59,85 +58,83 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::InitP
     v2 = *((_QWORD *)this + 11);
     v3 = *(void **)(v2 + 40);
     v4 = *(unsigned int *)(v2 + 48);
+    v26 = 0LL;
     v27 = 0LL;
-    v28 = 0LL;
-    v31 = v3;
-    v30 = (__int64)v3 + 16 * (unsigned int)v4;
+    v30 = v3;
+    v29 = (__int64)v3 + 16 * (unsigned int)v4;
     std::vector<SystemSettings::Input::TouchpadResourceMappingEntry>::_Construct_n<SystemSettings::Input::TouchpadResourceMappingEntry const *,SystemSettings::Input::TouchpadResourceMappingEntry const *>(
-      &v27,
+      &v26,
       v4,
-      &v31,
-      &v30);
+      &v30,
+      &v29);
     v5 = (char *)this + 240;
-    if ( (__int128 *)((char *)this + 240) != &v27 )
+    if ( (__int128 *)((char *)this + 240) != &v26 )
     {
       std::vector<std::_Tgt_state_t<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Grp_t,std::allocator<std::_Tgt_state_t<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Grp_t>>::_Tidy((__int64)this + 240);
-      *(_OWORD *)v5 = v27;
-      *((_QWORD *)this + 32) = v28;
+      *(_OWORD *)v5 = v26;
+      *((_QWORD *)this + 32) = v27;
+      v26 = 0LL;
       v27 = 0LL;
-      v28 = 0LL;
     }
-    std::vector<std::_Tgt_state_t<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Grp_t,std::allocator<std::_Tgt_state_t<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Grp_t>>::_Tidy((__int64)&v27);
+    std::vector<std::_Tgt_state_t<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Grp_t,std::allocator<std::_Tgt_state_t<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Grp_t>>::_Tidy((__int64)&v26);
   }
   catch ( ... )
   {
-    LODWORD(v30) = wil::details::in1diag3::Return_CaughtException(
+    LODWORD(v29) = wil::details::in1diag3::Return_CaughtException(
                      retaddr,
                      (void *)0x35,
                      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpadgesturehandlers.cpp",
                      v7);
-    return (unsigned int)v30;
+    return (unsigned int)v29;
   }
-  LOBYTE(v30) = 0;
+  LOBYTE(v29) = 0;
   ShouldAddCustomEntry = SystemSettings::Input::CInputTouchPadSingleton::GetShouldAddCustomEntry(
                            v6,
                            *(_DWORD *)(v2 + 24),
-                           (char *)&v30);
+                           (char *)&v29);
   v10 = ShouldAddCustomEntry;
   if ( ShouldAddCustomEntry >= 0 )
   {
     try
     {
-      if ( (_BYTE)v30 )
+      if ( (_BYTE)v29 )
       {
-        v12 = (__int128 *)(v2 + 56);
-        v13 = *((_QWORD *)v5 + 1);
-        if ( v13 == *((_QWORD *)v5 + 2) )
+        v12 = *((_QWORD *)v5 + 1);
+        if ( v12 == *((_QWORD *)v5 + 2) )
         {
           std::vector<SystemSettings::Input::TouchpadResourceMappingEntry>::_Emplace_reallocate<SystemSettings::Input::TouchpadResourceMappingEntry const &>(
             (void **)v5,
-            v13,
-            v12);
+            v12,
+            (__int128 *)(v2 + 56));
         }
         else
         {
           std::vector<SystemSettings::Input::TouchpadResourceMappingEntry>::_Emplace_back_with_unused_capacity<SystemSettings::Input::TouchpadResourceMappingEntry const &>(
             (__int64)v5,
-            (_OWORD *)(v2 + 56),
-            (__int64)v12);
+            (_OWORD *)(v2 + 56));
         }
       }
-      v14 = *((_QWORD *)this + 34);
-      v15 = *((_QWORD *)this + 33);
-      if ( v15 != v14 )
+      v13 = *((_QWORD *)this + 34);
+      v14 = *((_QWORD *)this + 33);
+      if ( v14 != v13 )
       {
         std::_Destroy_range<std::allocator<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>>(
-          v15,
-          v14);
+          v14,
+          v13);
         *((_QWORD *)this + 34) = *((_QWORD *)this + 33);
       }
-      v16 = (WCHAR **)*((_QWORD *)this + 30);
-      v17 = (WCHAR **)*((_QWORD *)this + 31);
-      while ( v16 != v17 )
+      v15 = (WCHAR **)*((_QWORD *)this + 30);
+      v16 = (WCHAR **)*((_QWORD *)this + 31);
+      while ( v15 != v16 )
       {
-        *(_QWORD *)v24 = 0LL;
+        *(_QWORD *)v23 = 0LL;
+        v24 = 0LL;
         v25 = 0LL;
-        v26 = 0LL;
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v23);
+        v24 = -1LL;
         v25 = -1LL;
-        v26 = -1LL;
-        ResourceStringById = SystemSettings::DataModel::GetResourceStringById(*v16, (char **)v24, v18);
-        v21 = ResourceStringById;
+        ResourceStringById = SystemSettings::DataModel::GetResourceStringById(*v15, (char **)v23, v17);
+        v20 = ResourceStringById;
         if ( ResourceStringById < 0 )
         {
           wil::details::in1diag3::Return_Hr(
@@ -145,40 +142,40 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::InitP
             71LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpadgesturehandlers.cpp",
             (const char *)(unsigned int)ResourceStringById);
-          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
-          result = v21;
+          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v23);
+          result = v20;
           goto LABEL_33;
         }
-        v22 = (_QWORD *)*((_QWORD *)this + 34);
-        if ( v22 == *((_QWORD **)this + 35) )
+        v21 = (_QWORD *)*((_QWORD *)this + 34);
+        if ( v21 == *((_QWORD **)this + 35) )
         {
           std::vector<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>::_Emplace_reallocate<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>(
             (__int64 *)this + 33,
-            (__int64)v22,
-            (__int64 *)v24);
+            (__int64)v21,
+            (__int64 *)v23);
         }
         else
         {
           std::_Default_allocator_traits<std::allocator<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>>::construct<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>,Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>(
-            v20,
-            v22,
-            (__int64 *)v24);
-          *(_QWORD *)(v23 + 8) += 24LL;
+            v19,
+            v21,
+            (__int64 *)v23);
+          *(_QWORD *)(v22 + 8) += 24LL;
         }
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
-        v16 += 2;
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v23);
+        v15 += 2;
       }
       *((_BYTE *)this + 296) = 1;
       result = 0LL;
     }
     catch ( ... )
     {
-      LODWORD(v30) = wil::details::in1diag3::Return_CaughtException(
+      LODWORD(v29) = wil::details::in1diag3::Return_CaughtException(
                        retaddr,
                        (void *)0x4B,
                        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpadgesturehandlers.cpp",
                        v9);
-      result = (unsigned int)v30;
+      result = (unsigned int)v29;
     }
 LABEL_33:
     ;

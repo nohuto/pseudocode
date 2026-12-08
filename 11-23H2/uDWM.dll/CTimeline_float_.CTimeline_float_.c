@@ -23,7 +23,7 @@ _QWORD *__fastcall CTimeline<float>::CTimeline<float>(
   v9[0] = *(_OWORD *)a5;
   v10 = *(_QWORD *)(a5 + 32);
   v9[1] = v6;
-  CTimelineBase::CTimelineBase(a1, a2, a3, a4, (int *)v9, a6, *(__int64 *)&v9[0]);
+  CTimelineBase::CTimelineBase(a1, a2, a3, a4, (int *)v9, a6);
   *v7 = &CTimeline<float>::`vftable';
   return v7;
 }

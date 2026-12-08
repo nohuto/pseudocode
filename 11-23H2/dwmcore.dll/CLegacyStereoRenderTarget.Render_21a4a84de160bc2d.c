@@ -32,7 +32,7 @@ __int64 __fastcall CLegacyStereoRenderTarget::Render(
   __int64 v19; // rcx
   signed __int32 v20; // eax
   __int64 v21; // rcx
-  __int64 v23; // [rsp+30h] [rbp-38h] BYREF
+  _QWORD v23[2]; // [rsp+30h] [rbp-38h] BYREF
 
   *a4 = 0;
   v7 = 0;
@@ -77,14 +77,14 @@ __int64 __fastcall CLegacyStereoRenderTarget::Render(
             }
             else
             {
+              v23[0] = 0LL;
+              v23[1] = 0LL;
               v18 = CLegacyRenderTarget::RenderDirtyRegion(
                       (__int64)this - 18768,
                       a2,
                       v9,
                       IntersectingRectCount,
-                      &v23,
-                      0LL,
-                      0LL,
+                      v23,
                       0LL);
               v7 = v18;
               if ( v18 < 0 )

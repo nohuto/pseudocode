@@ -15,37 +15,35 @@ __int64 __fastcall NtUserGetPhysicalDeviceRect(__int64 a1, volatile void *a2)
 {
   int v4; // edi
   __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
-  int v8; // ecx
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  _BYTE v12[40]; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v13; // [rsp+60h] [rbp+8h] BYREF
-  volatile void *v14; // [rsp+68h] [rbp+10h] BYREF
-  __int64 v15; // [rsp+70h] [rbp+18h] BYREF
+  int v6; // ecx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  _BYTE v10[40]; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v11; // [rsp+60h] [rbp+8h] BYREF
+  volatile void *v12; // [rsp+68h] [rbp+10h] BYREF
+  __int64 v13; // [rsp+70h] [rbp+18h] BYREF
 
-  v14 = a2;
+  v12 = a2;
   v4 = 0;
-  v13 = 0LL;
-  EnterLeaveCritShared::EnterLeaveCritShared(&v15, 1LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v12, v5, v6, v7);
+  v11 = 0LL;
+  EnterLeaveCritShared::EnterLeaveCritShared(&v13, 1LL);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v10, v5);
   if ( !a1 || !a2 )
   {
-    v8 = 87;
+    v6 = 87;
     goto LABEL_7;
   }
-  if ( !(unsigned int)ResolveMouseOrPointerDevice(a1, (__int64)&v13, 0LL) )
+  if ( !(unsigned int)ResolveMouseOrPointerDevice(a1, (__int64)&v11, 0LL) )
   {
-    v8 = 6;
+    v6 = 6;
 LABEL_7:
-    UserSetLastError(v8);
+    UserSetLastError(v6);
     goto LABEL_8;
   }
-  UserModePointer<tagRECT>::Write<tagRECT>(&v14, (volatile void *)(v13 + 140));
+  UserModePointer<tagRECT>::Write<tagRECT>(&v12, (volatile void *)(v11 + 140));
   v4 = 1;
 LABEL_8:
-  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v12);
-  UserSessionSwitchLeaveCrit(v10, v9);
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v10);
+  UserSessionSwitchLeaveCrit(v8, v7);
   return v4;
 }

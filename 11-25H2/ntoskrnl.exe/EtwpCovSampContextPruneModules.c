@@ -84,7 +84,7 @@ unsigned __int64 __fastcall EtwpCovSampContextPruneModules(__int64 a1)
       CurrentThread = KeGetCurrentThread();
       v8 = (volatile signed __int64 *)(a1 + 1176);
       --CurrentThread->KernelApcDisable;
-      v9 = KeAbPreAcquire(a1 + 1176, 0LL, 0LL);
+      v9 = KeAbPreAcquire(a1 + 1176, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 1176), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(a1 + 1176), 0, v9, a1 + 1176);
@@ -153,7 +153,7 @@ LABEL_19:
       v16 = 0LL;
       v17 = KeGetCurrentThread();
       --v17->KernelApcDisable;
-      v18 = KeAbPreAcquire(a1 + 1176, 0LL, 0LL);
+      v18 = KeAbPreAcquire(a1 + 1176, 0LL);
       v19 = v18;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v8, 0LL) )
       {

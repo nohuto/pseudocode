@@ -7,10 +7,10 @@
  *     <none>
  */
 
-_BOOL8 __fastcall IsSysShadow(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+_BOOL8 __fastcall IsSysShadow(__int64 a1, __int64 a2)
 {
-  __int64 v4; // rbx
+  __int64 v2; // rbx
 
-  v4 = *(_QWORD *)(a1 + 136);
-  return **(_WORD **)(v4 + 8) == *(_WORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 42510);
+  v2 = *(_QWORD *)(a1 + 136);
+  return **(_WORD **)(v2 + 8) == *(_WORD *)(W32GetUserSessionState(a1, a2) + 42510);
 }

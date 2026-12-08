@@ -28,7 +28,7 @@ __int64 __fastcall xxxClientDoScrollMenu(__int64 a1, __int64 a2, int a3, __int64
   v6[1] = a2;
   v7 = a3;
   v9 = a4;
-  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination, a2);
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)&Destination);
   EtwTraceBeginCallback(134LL);
   v4 = KeUserModeCallback(134LL, (__int64)v6, 32LL, (__int64)&Source, (__int64)&v12);
   EtwTraceEndCallback(134LL);

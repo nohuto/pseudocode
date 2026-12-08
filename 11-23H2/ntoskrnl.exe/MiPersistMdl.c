@@ -46,7 +46,7 @@ void __fastcall MiPersistMdl(PMDL MemoryDescriptorList)
   BOOL v19; // edi
   unsigned __int64 ValidPte; // rax
   int v21; // r8d
-  __int64 v22; // rdx
+  unsigned __int64 v22; // rdx
   __int64 v23; // rdx
   int v24; // r8d
   __int64 v25; // rdx
@@ -172,7 +172,7 @@ LABEL_34:
       *v6 = v22;
       if ( v21 )
       {
-        MiWritePteShadow((__int64)v6, v22);
+        MiWritePteShadow((__int64)v6);
       }
       if ( !byte_140C65BA8 )
       {
@@ -211,7 +211,7 @@ LABEL_47:
       *v6 = v23;
       if ( v24 )
       {
-        MiWritePteShadow((__int64)v6, v23);
+        MiWritePteShadow((__int64)v6);
       }
       MiInsertTbFlushEntry((__int64)v29, v9, 1LL, 0);
       MiFlushTbList(v29);

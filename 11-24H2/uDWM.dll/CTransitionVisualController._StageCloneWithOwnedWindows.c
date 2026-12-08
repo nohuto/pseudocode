@@ -26,223 +26,221 @@ __int64 __fastcall CTransitionVisualController::_StageCloneWithOwnedWindows(
 {
   unsigned int v5; // r15d
   struct CWindowData *WindowData; // rax
-  __int64 v9; // r9
-  CBaseObject *v10; // rsi
-  bool v11; // zf
-  tagRECT *v12; // rdi
-  unsigned int v13; // ebx
-  DWORD v14; // r9d
-  __int64 v15; // r9
+  CBaseObject *v9; // rsi
+  bool v10; // zf
+  tagRECT *v11; // rdi
+  unsigned int v12; // ebx
+  DWORD v13; // r9d
+  __int64 v14; // r9
   int inserted; // eax
-  tagRECT v17; // xmm1
+  tagRECT v16; // xmm1
   int bottom; // r11d
-  int v19; // ecx
-  int v20; // r8d
+  int v18; // ecx
+  int v19; // r8d
+  int v20; // eax
   int v21; // eax
-  int v22; // eax
-  int v23; // edx
-  int v24; // eax
-  LONG v25; // ecx
+  int v22; // edx
+  int v23; // eax
+  LONG v24; // ecx
   int left; // r8d
-  LONG v27; // eax
-  int v28; // r9d
-  int v29; // eax
-  int v30; // ecx
-  int v31; // r8d
-  LONG v32; // eax
-  int v33; // eax
-  LONG v34; // ecx
-  int v35; // edx
+  LONG v26; // eax
+  int v27; // r9d
+  int v28; // eax
+  int v29; // ecx
+  int v30; // r8d
+  LONG v31; // eax
+  int v32; // eax
+  LONG v33; // ecx
+  int v34; // edx
+  int v35; // eax
   int v36; // eax
-  int v37; // eax
-  signed __int32 v38; // eax
-  unsigned int v40; // [rsp+20h] [rbp-58h]
-  bool v41; // [rsp+30h] [rbp-48h] BYREF
-  CContainerVisual *v42; // [rsp+38h] [rbp-40h] BYREF
-  struct CVisual *v43; // [rsp+40h] [rbp-38h] BYREF
+  signed __int32 v37; // eax
+  unsigned int v39; // [rsp+20h] [rbp-58h]
+  bool v40; // [rsp+30h] [rbp-48h] BYREF
+  CContainerVisual *v41; // [rsp+38h] [rbp-40h] BYREF
+  struct CVisual *v42; // [rsp+40h] [rbp-38h] BYREF
   tagRECT rc; // [rsp+48h] [rbp-30h] BYREF
-  CContainerVisual **v45; // [rsp+58h] [rbp-20h]
-  bool *v46; // [rsp+60h] [rbp-18h]
-  int v47; // [rsp+C8h] [rbp+50h] BYREF
+  CContainerVisual **v44; // [rsp+58h] [rbp-20h]
+  bool *v45; // [rsp+60h] [rbp-18h]
+  int v46; // [rsp+C8h] [rbp+50h] BYREF
 
-  v47 = a4;
+  v46 = a4;
   v5 = *(_DWORD *)(a1 + 48);
-  v42 = a3;
+  v41 = a3;
   WindowData = CTopLevelWindow::GetWindowData(a2);
-  v10 = 0LL;
-  v41 = 1;
-  v11 = *(_QWORD *)(a1 + 96) == -1LL;
-  v12 = (tagRECT *)WindowData;
-  v43 = 0LL;
-  if ( !v11 )
+  v9 = 0LL;
+  v40 = 1;
+  v10 = *(_QWORD *)(a1 + 96) == -1LL;
+  v11 = (tagRECT *)WindowData;
+  v42 = 0LL;
+  if ( !v10 )
   {
     *(_QWORD *)&rc.right = a1;
-    *(_QWORD *)&rc.left = &v47;
-    v45 = &v42;
-    v46 = &v41;
+    *(_QWORD *)&rc.left = &v46;
+    v44 = &v41;
+    v45 = &v40;
     CTransitionVisualController::ForEachOwnedWindow__lambda_d312cc5a8d717c33b98f354ae26b71f9___(
       (__int64)WindowData,
       (__int64)&rc,
-      1,
-      v9);
+      1);
     inserted = CTransitionVisualController::_StageClone(
                  (CTransitionVisualController *)a1,
                  (struct tagPOINT *)a2,
-                 v42,
-                 v15,
+                 v41,
+                 v14,
                  1,
-                 &v41);
-    v13 = inserted;
+                 &v40);
+    v12 = inserted;
     if ( inserted < 0 )
     {
-      v40 = 242;
+      v39 = 242;
     }
     else
     {
-      if ( !*((_DWORD *)v42 + 44) )
+      if ( !*((_DWORD *)v41 + 44) )
       {
-        v13 = -2003304447;
-        v40 = 247;
+        v12 = -2003304447;
+        v39 = 247;
         goto LABEL_3;
       }
       if ( a5 != 1 )
       {
         goto LABEL_53;
       }
-      v11 = (v12[46].right & 0x1000000) == 0;
-      v17 = v12[3];
-      rc = v17;
-      if ( !v11 )
+      v10 = (v11[46].right & 0x1000000) == 0;
+      v16 = v11[3];
+      rc = v16;
+      if ( !v10 )
       {
-        bottom = v12[46].bottom;
-        v19 = 0;
-        v20 = _mm_cvtsi128_si32((__m128i)v17);
-        v21 = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)v17, 8)) - v20;
-        if ( v21 >= 0 )
+        bottom = v11[46].bottom;
+        v18 = 0;
+        v19 = _mm_cvtsi128_si32((__m128i)v16);
+        v20 = _mm_cvtsi128_si32(_mm_srli_si128((__m128i)v16, 8)) - v19;
+        if ( v20 >= 0 )
         {
-          v19 = v21;
+          v18 = v20;
         }
-        v22 = 0;
-        v23 = v12[47].top - bottom;
-        if ( v23 >= 0 )
+        v21 = 0;
+        v22 = v11[47].top - bottom;
+        if ( v22 >= 0 )
         {
-          v22 = v12[47].top - bottom;
+          v21 = v11[47].top - bottom;
         }
-        if ( v22 > v19 )
+        if ( v21 > v18 )
         {
-          v24 = 0;
-          if ( v23 >= 0 )
+          v23 = 0;
+          if ( v22 >= 0 )
           {
-            v24 = v12[47].top - bottom;
+            v23 = v11[47].top - bottom;
           }
-          rc.right = v20 + v24;
+          rc.right = v19 + v23;
         }
-        v25 = 0;
-        left = v12[47].left;
+        v24 = 0;
+        left = v11[47].left;
         if ( rc.bottom - rc.top >= 0 )
         {
-          v25 = rc.bottom - rc.top;
+          v24 = rc.bottom - rc.top;
         }
-        v27 = 0;
-        v28 = v12[47].right - left;
-        if ( v28 >= 0 )
+        v26 = 0;
+        v27 = v11[47].right - left;
+        if ( v27 >= 0 )
         {
-          v27 = v12[47].right - left;
+          v26 = v11[47].right - left;
         }
-        if ( v27 > v25 )
+        if ( v26 > v24 )
         {
-          v29 = 0;
-          if ( v28 >= 0 )
+          v28 = 0;
+          if ( v27 >= 0 )
           {
-            v29 = v12[47].right - left;
+            v28 = v11[47].right - left;
           }
-          rc.bottom = rc.top + v29;
+          rc.bottom = rc.top + v28;
         }
         OffsetRect(&rc, bottom, left);
       }
-      if ( (v12[46].right & 0x800000) != 0 )
+      if ( (v11[46].right & 0x800000) != 0 )
       {
-        v30 = 0;
-        v31 = v12[49].top - v12[48].bottom;
-        if ( v31 >= 0 )
+        v29 = 0;
+        v30 = v11[49].top - v11[48].bottom;
+        if ( v30 >= 0 )
         {
-          v30 = v12[49].top - v12[48].bottom;
+          v29 = v11[49].top - v11[48].bottom;
         }
-        v32 = 0;
+        v31 = 0;
         if ( rc.right - rc.left >= 0 )
         {
-          v32 = rc.right - rc.left;
+          v31 = rc.right - rc.left;
         }
-        if ( v30 > v32 )
+        if ( v29 > v31 )
         {
-          v33 = 0;
-          if ( v31 >= 0 )
+          v32 = 0;
+          if ( v30 >= 0 )
           {
-            v33 = v12[49].top - v12[48].bottom;
+            v32 = v11[49].top - v11[48].bottom;
           }
-          rc.right = rc.left + v33;
+          rc.right = rc.left + v32;
         }
-        v34 = 0;
-        v35 = v12[49].right - v12[49].left;
+        v33 = 0;
+        v34 = v11[49].right - v11[49].left;
         if ( rc.bottom - rc.top >= 0 )
         {
-          v34 = rc.bottom - rc.top;
+          v33 = rc.bottom - rc.top;
         }
-        v36 = 0;
-        if ( v35 >= 0 )
+        v35 = 0;
+        if ( v34 >= 0 )
         {
-          v36 = v12[49].right - v12[49].left;
+          v35 = v11[49].right - v11[49].left;
         }
-        if ( v36 > v34 )
+        if ( v35 > v33 )
         {
-          v37 = 0;
-          if ( v35 >= 0 )
+          v36 = 0;
+          if ( v34 >= 0 )
           {
-            v37 = v12[49].right - v12[49].left;
+            v36 = v11[49].right - v11[49].left;
           }
-          rc.bottom = rc.top + v37;
+          rc.bottom = rc.top + v36;
         }
       }
-      v38 = CTransitionVisualController::CreateBackground(&rc, &v43);
-      v13 = v38;
-      if ( v38 < 0 )
+      v37 = CTransitionVisualController::CreateBackground(&rc, &v42);
+      v12 = v37;
+      if ( v37 < 0 )
       {
         MilInstrumentationCheckHR_MaybeFailFast(
           20,
           &CTransitionVisualController::MILINSTRUMENTATIONHRESULTLIST,
           2LL,
-          v38,
+          v37,
           0x118u,
           0LL);
-        v10 = v43;
+        v9 = v42;
         goto LABEL_50;
       }
-      v10 = v43;
-      inserted = CContainerVisual::InsertChildAfter(v42, (CMILRefCountBase ***)v43, 0LL);
-      v13 = inserted;
+      v9 = v42;
+      inserted = CContainerVisual::InsertChildAfter(v41, (CMILRefCountBase ***)v42, 0LL);
+      v12 = inserted;
       if ( inserted >= 0 )
       {
         goto LABEL_53;
       }
-      v40 = 281;
+      v39 = 281;
     }
-    v14 = inserted;
+    v13 = inserted;
     goto LABEL_49;
   }
-  v13 = -2147467259;
-  v40 = 221;
+  v12 = -2147467259;
+  v39 = 221;
 LABEL_3:
-  v14 = v13;
+  v13 = v12;
 LABEL_49:
   MilInstrumentationCheckHR_MaybeFailFast(
     20,
     &CTransitionVisualController::MILINSTRUMENTATIONHRESULTLIST,
     2LL,
-    v14,
-    v40,
+    v13,
+    v39,
     0LL);
 LABEL_50:
-  CContainerVisual::RemoveAllChildren(v42);
+  CContainerVisual::RemoveAllChildren(v41);
   while ( *(_DWORD *)(a1 + 48) > v5 )
   {
     CTransitionVisualController::_MoveWindowOffscreen(
@@ -251,9 +249,9 @@ LABEL_50:
     DynArray<CFlickTextFeedback,0>::RemoveAt((__int64 *)(a1 + 24), *(_DWORD *)(a1 + 48) - 1);
   }
 LABEL_53:
-  if ( v10 )
+  if ( v9 )
   {
-    CBaseObject::Release(v10);
+    CBaseObject::Release(v9);
   }
-  return v13;
+  return v12;
 }

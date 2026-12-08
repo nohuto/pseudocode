@@ -12,7 +12,7 @@
  */
 
 void __fastcall HsaFlushTbInternal(
-        _QWORD *a1,
+        KSPIN_LOCK *a1,
         int a2,
         unsigned __int16 a3,
         char a4,
@@ -21,8 +21,8 @@ void __fastcall HsaFlushTbInternal(
         unsigned int a7,
         __int64 a8)
 {
-  _QWORD *v9; // r9
-  __int64 v10; // rax
+  KSPIN_LOCK *v9; // r9
+  KSPIN_LOCK v10; // rax
   __int64 v11; // rbx
   __int64 v12; // rdi
   char v13; // r14
@@ -49,12 +49,12 @@ void __fastcall HsaFlushTbInternal(
   __int64 v34; // [rsp+68h] [rbp-39h]
   __int64 v35; // [rsp+70h] [rbp-31h] BYREF
   _QWORD *v36; // [rsp+78h] [rbp-29h] BYREF
-  unsigned __int64 v37; // [rsp+80h] [rbp-21h] BYREF
+  KSPIN_LOCK v37; // [rsp+80h] [rbp-21h] BYREF
   __int64 v38; // [rsp+88h] [rbp-19h]
-  unsigned __int64 v39; // [rsp+90h] [rbp-11h] BYREF
+  KSPIN_LOCK v39; // [rsp+90h] [rbp-11h] BYREF
   __int64 v40; // [rsp+98h] [rbp-9h]
   unsigned __int64 v41; // [rsp+A0h] [rbp-1h]
-  _QWORD v42[2]; // [rsp+A8h] [rbp+7h] BYREF
+  KSPIN_LOCK v42[2]; // [rsp+A8h] [rbp+7h] BYREF
 
   RunRef = 0LL;
   v32 = 0LL;

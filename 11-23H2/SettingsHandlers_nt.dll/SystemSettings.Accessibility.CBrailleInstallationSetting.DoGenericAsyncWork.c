@@ -43,9 +43,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleInstallationSetting::DoGe
     SystemSettings::Accessibility::CBrailleLogicSingleton::GetInstaller(v2, &v4);
     if ( !SystemSettings::Accessibility::BrailleInstaller::IsInstalled() )
     {
-      std::function_void___cdecl_enum_SystemSettings::Accessibility::BrailleInstallationStatus_long__::function_void___cdecl_enum_SystemSettings::Accessibility::BrailleInstallationStatus_long____lambda_fa6d23399bc7b39fe7e52a3b9b8ffaf6__0_(
-        v6,
-        0LL);
+      std::function_void___cdecl_enum_SystemSettings::Accessibility::BrailleInstallationStatus_long__::function_void___cdecl_enum_SystemSettings::Accessibility::BrailleInstallationStatus_long____lambda_fa6d23399bc7b39fe7e52a3b9b8ffaf6__0_(v6);
       SystemSettings::Accessibility::BrailleInstaller::Install(v4, (__int64)v6);
       std::_Func_class<void,winrt::Windows::ApplicationModel::Store::Preview::InstallControl::AppInstallItem const &>::_Tidy(
         (__int64)v6,

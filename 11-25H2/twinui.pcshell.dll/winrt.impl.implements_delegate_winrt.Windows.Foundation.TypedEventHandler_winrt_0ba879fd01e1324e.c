@@ -10,6 +10,6 @@
 void __fastcall winrt::impl::implements_delegate_winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoChangedEventArgs___lambda_7a926544bc9b11ff6d04633238c9e44e___::_implements_delegate_winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection_winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoChangedEventArgs___lambda_7a926544bc9b11ff6d04633238c9e44e___(
         __int64 a1)
 {
-  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 40);
+  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   lambda_7a926544bc9b11ff6d04633238c9e44e_::__lambda_7a926544bc9b11ff6d04633238c9e44e_(a1 + 16);
 }

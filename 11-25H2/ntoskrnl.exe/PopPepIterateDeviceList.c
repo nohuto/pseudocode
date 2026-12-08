@@ -25,7 +25,7 @@ char __fastcall PopPepIterateDeviceList(__int64 a1, __int64 a2, __int64 a3, __in
   {
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v11 = KeAbPreAcquire((__int64)&PopPepDeviceListLock, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)&PopPepDeviceListLock, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&PopPepDeviceListLock, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&PopPepDeviceListLock, 0, v11, (__int64)&PopPepDeviceListLock);

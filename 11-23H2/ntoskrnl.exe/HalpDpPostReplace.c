@@ -43,7 +43,7 @@ void __fastcall HalpDpPostReplace(__int64 a1, __int64 a2, __int64 a3)
   {
     if ( (HalpPlatformFlags & 4) != 0 )
     {
-      HalpSetClockAfterSleep(a1, a2, a3, a1);
+      HalpSetClockAfterSleep(a1, a2, a3);
     }
     LOBYTE(a1) = 1;
     (*(void (__fastcall **)(__int64, __int64, __int64, __int64))(PmAcpiDispatchTable + 8))(a1, a2, a3, v3);

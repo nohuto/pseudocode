@@ -15,7 +15,7 @@ void __fastcall DX_MD5Final(struct MD5_CTX *a1)
   unsigned int v4; // r8d
   unsigned int v5; // edi
   int *v6; // r9
-  __int64 v7; // r8
+  unsigned int v7; // r8d
   __int64 v8; // r10
   __int64 v9; // rax
   int v10; // edx
@@ -39,18 +39,18 @@ void __fastcall DX_MD5Final(struct MD5_CTX *a1)
   DX_MD5Update(a1, &byte_14016B3F0, v4);
   v5 = 2;
   v6 = v15;
-  LODWORD(v7) = 2;
+  v7 = 2;
   v8 = 14LL;
   do
   {
-    v9 = (unsigned int)(v7 - 2);
-    v10 = (*((unsigned __int8 *)a1 + (unsigned int)(v7 - 1) + 24) | ((*((unsigned __int8 *)a1 + (unsigned int)v7 + 24) | (*((unsigned __int8 *)a1 + (unsigned int)(v7 + 1) + 24) << 8)) << 8)) << 8;
-    v7 = (unsigned int)(v7 + 4);
+    v9 = v7 - 2;
+    v10 = (*((unsigned __int8 *)a1 + v7 + 23) | ((*((unsigned __int8 *)a1 + v7 + 24) | (*((unsigned __int8 *)a1 + v7 + 25) << 8)) << 8)) << 8;
+    v7 += 4;
     *v6++ = *((unsigned __int8 *)a1 + v9 + 24) | v10;
     --v8;
   }
   while ( v8 );
-  TransformMD5((int *)a1 + 2, v15, v7, (__int64)v6);
+  TransformMD5((int *)a1 + 2, v15);
   v11 = (char *)a1 + 9;
   v12 = 4LL;
   do

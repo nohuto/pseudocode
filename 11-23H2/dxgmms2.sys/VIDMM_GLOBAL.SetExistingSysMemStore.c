@@ -25,15 +25,7 @@ __int64 __fastcall VIDMM_GLOBAL::SetExistingSysMemStore(VIDMM_GLOBAL *this, stru
     if ( v5[150] )
     {
       WdLogSingleEntry1(1LL, 2526LL);
-      DxgkLogInternalTriageEvent(
-        v10,
-        0x40000LL,
-        v11,
-        (__int64)L"Invalid call to SetExistingSysMemStore",
-        2526LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v10, 0x40000LL, v11);
       v9 = -1073741811;
     }
     else
@@ -46,15 +38,7 @@ __int64 __fastcall VIDMM_GLOBAL::SetExistingSysMemStore(VIDMM_GLOBAL *this, stru
   else
   {
     WdLogSingleEntry1(1LL, (__int64)a2);
-    DxgkLogInternalTriageEvent(
-      v6,
-      0x40000LL,
-      v7,
-      (__int64)L"Invalid allocation type for the operation. 0x%p",
-      (__int64)a2,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v6, 0x40000LL, v7);
     return 3221225485LL;
   }
 }

@@ -17,7 +17,6 @@ __int64 NtUserRemoteStopScreenUpdates()
   __int64 v6; // rdx
   __int64 v7; // rcx
   unsigned int v8; // ebx
-  __int64 v9; // r8
 
   EnterCrit(0LL, 0LL);
   v1 = *(_QWORD *)(W32GetUserGdiSessionState(v0) + 40);
@@ -29,7 +28,7 @@ __int64 NtUserRemoteStopScreenUpdates()
     }
     else
     {
-      v8 = xxxRemoteStopScreenUpdates(v7, v6, v9);
+      v8 = xxxRemoteStopScreenUpdates(v7, v6);
     }
   }
   else

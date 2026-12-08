@@ -49,20 +49,13 @@ NTSTATUS __fastcall Phase1InitializationIoReady(_RTL_RB_TREE *a1, char a2)
   int v6; // eax
   int inited; // eax
   __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 *v12; // r8
-  __int64 v13; // r9
-  __int64 v14; // rdx
-  _QWORD *v15; // rdi
-  KSPIN_LOCK *v16; // r14
-  KIRQL v17; // al
-  _QWORD *v18; // rbx
-  KIRQL v19; // bp
-  void *v20; // rcx
-  KIRQL v21; // al
-  __int64 v22; // rdx
+  _QWORD *v9; // rdi
+  KSPIN_LOCK *v10; // r14
+  KIRQL v11; // al
+  _QWORD *v12; // rbx
+  KIRQL v13; // bp
+  void *v14; // rcx
+  KIRQL v15; // al
 
   RtlpInitializeNonVolatileFlush();
   v4 = ExInitializeNls();
@@ -83,7 +76,7 @@ NTSTATUS __fastcall Phase1InitializationIoReady(_RTL_RB_TREE *a1, char a2)
     KeBugCheckEx(0x32u, inited, 8uLL, 1uLL, 0LL);
   }
   TmInitSystemPhase2();
-  InbvSetProgressBarSubset(0LL, 100LL);
+  InbvSetProgressBarSubset(0LL);
   if ( InitSafeBootMode )
   {
     InitSafeBoot(a2);
@@ -97,16 +90,16 @@ NTSTATUS __fastcall Phase1InitializationIoReady(_RTL_RB_TREE *a1, char a2)
   dword_140E28988 = 3;
   TraceLoggingRegisterEx_EtwRegister_EtwSetInformation((__int64)&unk_140E09110, (__int64)VmpTracingEnabledCallback, 0LL);
   *(_QWORD *)&VmpTraceLoggingProvider = &unk_140E09110;
-  MmInitSystem(2LL, a1, v9);
+  MmInitSystem(2, a1);
   CcInitializeCacheManager(2);
   ObInitSystem(2);
-  SaveNodeDistanceInformation(v11, v10, v12, v13);
+  SaveNodeDistanceInformation();
   if ( !PoInitSystem(3, (__int64)a1) )
   {
     KeBugCheck(0xA0u);
   }
   KeInitializeClock(2uLL, (__int64)a1);
-  KeInitSystem(3LL, v14);
+  KeInitSystem(3);
   TraceLoggingRegisterEx_EtwRegister_EtwSetInformation((__int64)&dword_140E09398, 0LL, 0LL);
   if ( byte_140FCFC68 )
   {
@@ -134,53 +127,53 @@ LABEL_47:
   LODWORD(InitializationPhase) = InitializationPhase + 1;
   if ( ExCbPhase1InitComplete )
   {
-    v15 = (_QWORD *)(ExCbPhase1InitComplete + 16);
-    if ( (_QWORD *)*v15 != v15 )
+    v9 = (_QWORD *)(ExCbPhase1InitComplete + 16);
+    if ( (_QWORD *)*v9 != v9 )
     {
-      v16 = (KSPIN_LOCK *)(ExCbPhase1InitComplete + 8);
-      v17 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(ExCbPhase1InitComplete + 8));
-      v18 = (_QWORD *)*v15;
-      v19 = v17;
-      if ( v17 == 2 )
+      v10 = (KSPIN_LOCK *)(ExCbPhase1InitComplete + 8);
+      v11 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(ExCbPhase1InitComplete + 8));
+      v12 = (_QWORD *)*v9;
+      v13 = v11;
+      if ( v11 == 2 )
       {
-        while ( v18 != v15 )
+        while ( v12 != v9 )
         {
-          guard_dispatch_icall_no_overrides(v18[4]);
-          v18 = (_QWORD *)*v18;
+          guard_dispatch_icall_no_overrides(v12[4]);
+          v12 = (_QWORD *)*v12;
         }
       }
       else
       {
-        while ( v18 != v15 )
+        while ( v12 != v9 )
         {
-          if ( !*((_BYTE *)v18 + 44) )
+          if ( !*((_BYTE *)v12 + 44) )
           {
-            ++*((_DWORD *)v18 + 10);
-            KeReleaseSpinLock(v16, v19);
-            v20 = (void *)v18[4];
-            if ( (void (__fastcall *)(PVOID, PVOID, PVOID))v18[3] == PopUmpoMessageCallback )
+            ++*((_DWORD *)v12 + 10);
+            KeReleaseSpinLock(v10, v13);
+            v14 = (void *)v12[4];
+            if ( (void (__fastcall *)(PVOID, PVOID, PVOID))v12[3] == PopUmpoMessageCallback )
             {
-              PopUmpoMessageCallback(v20, 0LL, 0LL);
+              PopUmpoMessageCallback(v14, 0LL, 0LL);
             }
             else
             {
-              guard_dispatch_icall_no_overrides(v20);
+              guard_dispatch_icall_no_overrides(v14);
             }
-            v21 = KeAcquireSpinLockRaiseToDpc(v16);
-            --*((_DWORD *)v18 + 10);
-            v19 = v21;
-            if ( *((_BYTE *)v18 + 44) )
+            v15 = KeAcquireSpinLockRaiseToDpc(v10);
+            --*((_DWORD *)v12 + 10);
+            v13 = v15;
+            if ( *((_BYTE *)v12 + 44) )
             {
-              if ( !*((_DWORD *)v18 + 10) )
+              if ( !*((_DWORD *)v12 + 10) )
               {
                 KeSetEvent(&ExpCallbackEvent, 0, 0);
               }
             }
           }
-          v18 = (_QWORD *)*v18;
+          v12 = (_QWORD *)*v12;
         }
       }
-      KeReleaseSpinLock(v16, v19);
+      KeReleaseSpinLock(v10, v13);
     }
   }
   if ( ViVerifierEnabled )
@@ -197,7 +190,7 @@ LABEL_47:
     CarReportUnusualShutdown(ViVerifierEnabled == 0);
   }
   ExQueryBootEntropyInformation(0LL);
-  if ( !KeInitSystem(4LL, v22) )
+  if ( !KeInitSystem(4) )
   {
     KeBugCheckEx(0x32u, 0xFFFFFFFFC0000001uLL, 0LL, 2uLL, 0LL);
   }

@@ -27,8 +27,6 @@ char __fastcall CCrossProcessBaseEndpoint<StaticControlData_V1,VolatileControlDa
   }
   _InterlockedAnd((volatile signed __int32 *)(*(_QWORD *)(a1 + 88) + 164LL), 0xFFFFFFFE);
   AudCPTraceLoggingErrorHelper(
-    "CCrossProcessBaseEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::IsValidOffset",
-    1776LL,
-    2147500037LL);
+    "CCrossProcessBaseEndpoint<struct StaticControlData_V1,struct VolatileControlData_V0,struct ControlData_V1>::IsValidOffset");
   return v2;
 }

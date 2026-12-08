@@ -26,15 +26,14 @@ __int64 __fastcall ForwardTouchMessage(
   __int64 CurrentProcessWow64Process; // rax
   __int64 v15; // rdx
   HTOUCHINPUT ValidTouchInputInfo; // rax
-  int v17; // edx
-  int v18; // ecx
-  __int64 v19; // r8
-  HTOUCHINPUT v20; // rsi
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  HTOUCHINPUT v19; // rsi
   __int64 UserSessionState; // rax
-  int v22; // ebx
-  unsigned int v23; // edi
+  int v21; // ebx
+  unsigned int v22; // edi
+  int v23; // ebx
   int v24; // ebx
-  int v25; // ebx
 
   if ( (unsigned __int64)(a2 - 1) > 0xFFFFFFFFFFFFFFFDuLL || !Address || a4 - 1 > 0xFFFFFFFE )
   {
@@ -44,20 +43,20 @@ __int64 __fastcall ForwardTouchMessage(
   CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
   ProbeForRead(Address, 48LL * (unsigned int)a4, CurrentProcessWow64Process != 0 ? 1 : 4);
   ValidTouchInputInfo = CreateValidTouchInputInfo(a1, v15, a4, Address);
-  v20 = ValidTouchInputInfo;
+  v19 = ValidTouchInputInfo;
   if ( !ValidTouchInputInfo )
   {
     return 0LL;
   }
   if ( a6 )
   {
-    v23 = PostMessageCheckIL(a2, a3, a4, (__int64)ValidTouchInputInfo);
-    v22 = a8;
+    v22 = PostMessageCheckIL(a2, a3, a4, (__int64)ValidTouchInputInfo);
+    v21 = a8;
   }
   else
   {
-    UserSessionState = W32GetUserSessionState(v18, v17, v19);
-    v22 = a8;
+    UserSessionState = W32GetUserSessionState(v18, v17);
+    v21 = a8;
     *a9 = (*(__int64 (__fastcall **)(__int64, _QWORD, unsigned __int64, HTOUCHINPUT, __int64))(UserSessionState
                                                                                              + 8LL
                                                                                              * (((_BYTE)a8 + 6) & 0x1F)
@@ -65,13 +64,13 @@ __int64 __fastcall ForwardTouchMessage(
             a2,
             a3,
             a4,
-            v20,
+            v19,
             a7);
-    v23 = 1;
+    v22 = 1;
   }
-  if ( !v23 || (v24 = v22 - 683) == 0 || (v25 = v24 - 1) == 0 || v25 == 8 )
+  if ( !v22 || (v23 = v21 - 683) == 0 || (v24 = v23 - 1) == 0 || v24 == 8 )
   {
-    FreeTouchInputInfo((int)v20, 1LL);
+    FreeTouchInputInfo((int)v19);
   }
-  return v23;
+  return v22;
 }

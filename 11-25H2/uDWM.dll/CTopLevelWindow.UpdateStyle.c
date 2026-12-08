@@ -18,7 +18,7 @@ char __fastcall CTopLevelWindow::UpdateStyle(CTopLevelWindow *this)
   float v8; // xmm1_4
 
   v2 = 0;
-  CurrentStyle = CTopLevelWindow::GetCurrentStyle(*((_QWORD *)this + 89), 0LL);
+  CurrentStyle = CTopLevelWindow::GetCurrentStyle(*((_QWORD *)this + 89));
   if ( CurrentStyle != *((_DWORD *)this + 146) )
   {
     *((_DWORD *)this + 146) = CurrentStyle;

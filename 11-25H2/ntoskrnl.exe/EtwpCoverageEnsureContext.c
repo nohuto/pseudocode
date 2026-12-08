@@ -188,7 +188,7 @@ LABEL_45:
   *(_DWORD *)(v17 + 16) = 4 * *(_DWORD *)(v17 + 4) + 52;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v19 = KeAbPreAcquire((__int64)&EtwpCoverageLock, 0LL, 0LL);
+  v19 = KeAbPreAcquire((__int64)&EtwpCoverageLock, 0LL);
   v20 = _interlockedbittestandset64((volatile signed __int32 *)&EtwpCoverageLock, 0LL);
   v21 = v19;
   if ( v20 )

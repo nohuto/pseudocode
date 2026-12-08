@@ -31,7 +31,7 @@ __int64 __fastcall AlpcpLocateSectionView(__int64 a1, signed __int64 *a2, __int6
   *(_OWORD *)BugCheckParameter2 = 0LL;
   do
   {
-    v9 = KeAbPreAcquire((__int64)v8, 0LL, 0LL);
+    v9 = KeAbPreAcquire((__int64)v8, 0LL);
     if ( _InterlockedCompareExchange64(v8, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v8, 0, v9, (__int64)v8);
@@ -41,7 +41,7 @@ __int64 __fastcall AlpcpLocateSectionView(__int64 a1, signed __int64 *a2, __int6
       *((_BYTE *)v9 + 10) = 1;
     }
     v10 = 0;
-    v11 = KeAbPreAcquire((__int64)v6, 0LL, 0LL);
+    v11 = KeAbPreAcquire((__int64)v6, 0LL);
     if ( _InterlockedCompareExchange64(v6, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(v6, 0, v11, (__int64)v6);

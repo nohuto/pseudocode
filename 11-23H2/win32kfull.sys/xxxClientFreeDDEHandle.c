@@ -13,7 +13,7 @@
  *     ??1LeaveEnterCritProperDisposition@@QEAA@XZ
  */
 
-__int64 __fastcall xxxClientFreeDDEHandle(__int64 a1, __int64 a2)
+__int64 __fastcall xxxClientFreeDDEHandle(__int64 a1, int a2)
 {
   int v2; // ebx
   __int64 *v3; // rcx
@@ -31,7 +31,7 @@ __int64 __fastcall xxxClientFreeDDEHandle(__int64 a1, __int64 a2)
   v7 = 0;
   v5 = a1;
   v6 = a2;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v9, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v9);
   EtwTraceBeginCallback(67LL);
   v2 = KeUserModeCallback(67LL, (__int64)&v5, 16LL, (__int64)&v10, (__int64)&v8);
   EtwTraceEndCallback(67LL);

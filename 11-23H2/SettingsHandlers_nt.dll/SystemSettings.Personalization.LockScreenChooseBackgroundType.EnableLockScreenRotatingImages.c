@@ -47,21 +47,20 @@ __int64 __fastcall SystemSettings::Personalization::LockScreenChooseBackgroundTy
   const unsigned __int16 *v18; // rdx
   const unsigned __int16 *v19; // rdx
   const struct _tlgProvider_t *v20; // rax
-  __int64 v21; // r8
-  __int64 v22; // rcx
-  __int64 v23; // r9
-  bool v25; // [rsp+30h] [rbp-168h] BYREF
-  _DWORD v26[3]; // [rsp+34h] [rbp-164h] BYREF
-  volatile signed __int32 *v27[40]; // [rsp+40h] [rbp-158h] BYREF
+  __int64 v21; // rcx
+  __int64 v22; // r9
+  bool v24; // [rsp+30h] [rbp-168h] BYREF
+  _DWORD v25[3]; // [rsp+34h] [rbp-164h] BYREF
+  volatile signed __int32 *v26[40]; // [rsp+40h] [rbp-158h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+198h] [rbp+0h]
 
   v2 = a2;
   wil::ActivityBase<CreativeFramework::Logging::ShellPlacementLogging,0,0,5,33554432,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<CreativeFramework::Logging::ShellPlacementLogging,0,0,5,33554432,_TlgReflectorTag_Param0IsProviderType>(
-    (struct wil::details::IFailureCallback *)v27,
+    (struct wil::details::IFailureCallback *)v26,
     (__int64)"LockScreenSettingsSetSpotlightActivity");
-  v27[0] = (volatile signed __int32 *)&CreativeFramework::Logging::ShellPlacementTelemetry::LockScreenSettingsSetSpotlightActivity::`vftable';
+  v26[0] = (volatile signed __int32 *)&CreativeFramework::Logging::ShellPlacementTelemetry::LockScreenSettingsSetSpotlightActivity::`vftable';
   CreativeFramework::Logging::ShellPlacementTelemetry::LockScreenSettingsSetSpotlightActivity::StartActivity(
-    (CreativeFramework::Logging::ShellPlacementTelemetry::LockScreenSettingsSetSpotlightActivity *)v27,
+    (CreativeFramework::Logging::ShellPlacementTelemetry::LockScreenSettingsSetSpotlightActivity *)v26,
     v2);
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_WindowsSpotlightV3>::ReportUsage(
     (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_WindowsSpotlightV3>::GetImpl'::`2'::impl,
@@ -107,14 +106,14 @@ LABEL_9:
   }
   else
   {
-    LockScreenEnabled = CreativeFramework::LockScreenCreativeConfigHelpers::GetLockScreenEnabled(v11, 0LL, &v25, v12);
+    LockScreenEnabled = CreativeFramework::LockScreenCreativeConfigHelpers::GetLockScreenEnabled(v11, 0LL, &v24, v12);
     v13 = LockScreenEnabled;
     if ( LockScreenEnabled < 0 )
     {
       v14 = 375LL;
       goto LABEL_9;
     }
-    if ( v25 )
+    if ( v24 )
     {
       SystemSettings::Personalization::SetSpotlightSessionContextParameters(L"1", v18);
       CreativeFramework::TargetedContent::ConfigurationHelper::NotifySubscriptionForUpdates(
@@ -129,21 +128,21 @@ LABEL_9:
     }
   }
   v20 = SettingsHandlersLogging::Provider(v17);
-  if ( *(_DWORD *)v20 > 5u && tlgKeywordOn((__int64)v20, 0x200000000000LL, v21, v20) )
+  if ( *(_DWORD *)v20 > 5u && tlgKeywordOn((__int64)v20, 0x200000000000LL) )
   {
-    v26[0] = v2;
+    v25[0] = v2;
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(
-      v22,
+      v21,
       byte_180331E07,
       0LL,
-      v23,
-      (__int64)v26);
+      v22,
+      (__int64)v25);
   }
   wil::ActivityBase<CreativeFramework::Logging::ShellPlacementLogging,0,0,5,33554432,_TlgReflectorTag_Param0IsProviderType>::Stop(
-    (__int64 *)v27,
+    (__int64 *)v26,
     0);
   v13 = 0;
 LABEL_17:
-  CreativeFramework::Logging::ShellPlacementTelemetry::LockScreenSettingsSetSpotlightActivity::~LockScreenSettingsSetSpotlightActivity(v27);
+  CreativeFramework::Logging::ShellPlacementTelemetry::LockScreenSettingsSetSpotlightActivity::~LockScreenSettingsSetSpotlightActivity(v26);
   return v13;
 }

@@ -20,46 +20,38 @@ __int64 __fastcall lambda_2963e69eee30b127a29e593e76581bd4_::operator()_winrt::W
         __int64 *a3)
 {
   int v5; // eax
-  __int64 v6; // rdx
-  signed int v8; // eax
-  __int64 v9; // rcx
-  unsigned int v10; // eax
+  signed int v7; // eax
+  __int64 v8; // rcx
+  unsigned int v9; // eax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  struct IInspectable *v12; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v13; // [rsp+38h] [rbp+10h] BYREF
+  struct IInspectable *v11; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v12; // [rsp+38h] [rbp+10h] BYREF
 
-  v13 = a2;
-  v12 = 0LL;
-  v5 = Microsoft::WRL::WeakRef::As<IInspectable>((Microsoft::WRL::WeakRef *)(a1 + 8), &v12);
-  if ( v5 < 0 )
+  v12 = a2;
+  v11 = 0LL;
+  v5 = Microsoft::WRL::WeakRef::As<IInspectable>((Microsoft::WRL::WeakRef *)(a1 + 8), &v11);
+  if ( v5 >= 0 )
+  {
+    if ( v11 )
+    {
+      LODWORD(v12) = 0;
+      v7 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)*a3 + 48LL))(*a3, &v12);
+      if ( v7 < 0 )
+      {
+        winrt::throw_hresult(v7);
+      }
+      v9 = TouchKeyboardExperienceManager::ShellViewToCoreKeyboardViewType(v8, v12);
+      KeyboardHosting::TabTipAdapter::OnShellViewCoordinatorHideRequested(*(_QWORD *)(*(_QWORD *)a1 + 584LL), v9, a3);
+    }
+  }
+  else
   {
     wil::details::in1diag3::_Log_Hr(
       retaddr,
       3355LL,
       (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\touchkeyboardexperiencemanager.cpp",
       (const char *)(unsigned int)v5);
-LABEL_3:
-    v6 = 0LL;
-    goto LABEL_4;
   }
-  if ( !v12 )
-  {
-    goto LABEL_3;
-  }
-  LODWORD(v13) = 0;
-  v8 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)*a3 + 48LL))(*a3, &v13);
-  if ( v8 < 0 )
-  {
-    winrt::throw_hresult(v8);
-  }
-  v10 = TouchKeyboardExperienceManager::ShellViewToCoreKeyboardViewType(v9, v13);
-  LOBYTE(v6) = KeyboardHosting::TabTipAdapter::OnShellViewCoordinatorHideRequested(
-                 *(_QWORD *)(*(_QWORD *)a1 + 584LL),
-                 v10,
-                 a3);
-LABEL_4:
-  winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(
-    a3,
-    v6);
-  return Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v12);
+  winrt::impl::consume_WindowsUdk_UI_Shell_IDismissShellViewRequestedEventArgs<winrt::WindowsUdk::UI::Shell::IDismissShellViewRequestedEventArgs>::Result(a3);
+  return Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)&v11);
 }

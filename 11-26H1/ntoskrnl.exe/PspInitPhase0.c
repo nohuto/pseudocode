@@ -64,7 +64,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
   int v34; // [rsp+88h] [rbp-78h]
   int v35; // [rsp+8Ch] [rbp-74h]
   __int64 (__fastcall *v36)(); // [rsp+98h] [rbp-68h]
-  void (__fastcall *v37)(__int64, __int64, __int64, __int64); // [rsp+A0h] [rbp-60h]
+  void (__fastcall *v37)(__int64, __int64); // [rsp+A0h] [rbp-60h]
   void (__fastcall *v38)(__int64); // [rsp+A8h] [rbp-58h]
   int v39; // [rsp+D8h] [rbp-28h]
   __int128 v40; // [rsp+E0h] [rbp-20h] BYREF
@@ -202,7 +202,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
     BYTE2(v28) &= 0x7Bu;
     v38 = PspJobDelete;
     v29 = 2048LL;
-    v37 = (void (__fastcall *)(__int64, __int64, __int64, __int64))&PspJobClose;
+    v37 = (void (__fastcall *)(__int64, __int64))&PspJobClose;
     v34 = 0;
     v35 = 1848;
     v31 = 2031679;
@@ -217,7 +217,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
       LODWORD(v29) = 32;
       v36 = (__int64 (__fastcall *)())PspProcessOpen;
       v34 = 4096;
-      v37 = (void (__fastcall *)(__int64, __int64, __int64, __int64))&PspProcessClose;
+      v37 = (void (__fastcall *)(__int64, __int64))&PspProcessClose;
       v35 = 2112;
       v31 = 0x1FFFFF;
       v32 = 1052672;
@@ -286,7 +286,7 @@ char __fastcall PspInitPhase0(PVOID StartContext)
                 HIDWORD(v29) = 402;
                 v31 = 2031616;
                 v30 = PspActivityReferenceMapping;
-                v37 = (void (__fastcall *)(__int64, __int64, __int64, __int64))PspCloseActivityReference;
+                v37 = (void (__fastcall *)(__int64, __int64))PspCloseActivityReference;
                 BYTE2(v28) = 4;
                 if ( (int)ObCreateObjectType(&DestinationString, &v28, 0LL, &PspActivityReferenceObjectType) >= 0 )
                 {

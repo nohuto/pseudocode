@@ -30,7 +30,7 @@ void __fastcall SnapInteraction::SendTelemetryAsync__ResumeCoro_1(__int64 a1)
     case 2:
       *(_BYTE *)(a1 + 16) = 0;
       *(_QWORD *)(a1 + 24) = a1 + 16;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 24) )
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_4;
       }

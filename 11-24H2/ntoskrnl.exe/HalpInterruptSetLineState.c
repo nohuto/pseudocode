@@ -39,7 +39,7 @@ __int64 __fastcall HalpInterruptSetLineState(
   signed int v15; // ebx
   unsigned int v16; // esi
   _DWORD *LinesForGsiRange; // rax
-  ULONG_PTR *i; // rax
+  ULONG_PTR *v18; // rax
   int v19; // ecx
   __int64 v20; // rsi
   ULONG_PTR *v21; // rax
@@ -118,7 +118,7 @@ __int64 __fastcall HalpInterruptSetLineState(
   HalpReleaseHighLevelLock((volatile signed __int64 *)&HalpInterruptOverridesLock, v11);
   if ( v10 || *(_DWORD *)(HalpInterruptController + 240) != 2 )
   {
-    goto LABEL_47;
+    goto LABEL_46;
   }
   v14 = v54;
   v15 = HIDWORD(v54);
@@ -137,21 +137,22 @@ __int64 __fastcall HalpInterruptSetLineState(
       v54 = __PAIR64__(v15, v14);
     }
   }
-  for ( i = HalpInterruptLookupController(v14); ; i = HalpInterruptLookupController(v54) )
+  while ( 1 )
   {
-    v20 = (__int64)i;
-    if ( !i )
+    v18 = HalpInterruptLookupController(v14);
+    v20 = (__int64)v18;
+    if ( !v18 )
     {
       break;
     }
-    if ( (i[31] & 2) != 0 )
+    if ( (v18[31] & 2) != 0 )
     {
-      KeBugCheckEx(0x5Cu, 0x200uLL, HalpInterruptLastProblem, (ULONG_PTR)i, 0x7931847uLL);
+      KeBugCheckEx(0x5Cu, 0x200uLL, HalpInterruptLastProblem, (ULONG_PTR)v18, 0x7931847uLL);
     }
     v21 = HalpInterruptLookupController(v19);
     if ( !v21 )
     {
-LABEL_39:
+LABEL_38:
       HalpInterruptSetProblemEx(v20, 18, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x8C0u);
       return (unsigned int)-1073741275;
     }
@@ -161,7 +162,7 @@ LABEL_39:
     {
       if ( v23 == v22 )
       {
-        goto LABEL_39;
+        goto LABEL_38;
       }
       v24 = v23;
       v23 = (ULONG_PTR *)*v23;
@@ -171,7 +172,7 @@ LABEL_39:
     v26 = v15 - v25;
     if ( !v24 )
     {
-      goto LABEL_39;
+      goto LABEL_38;
     }
     v27 = v24[6];
     v28 = 2LL * v26;
@@ -199,13 +200,13 @@ LABEL_39:
       if ( v41 < 0 )
       {
         HalpInterruptSetProblemEx(v20, 22, v41, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0x91Au);
-        goto LABEL_50;
+        goto LABEL_49;
       }
       v38 = (_DWORD *)(v31 + 16);
-      BestRouting = HalpInterruptFindBestRouting((int *)&v54, *(_QWORD *)a7, v31 + 16);
+      BestRouting = HalpInterruptFindBestRouting((int *)&v54, *(_QWORD *)a7);
       if ( BestRouting < 0 )
       {
-        goto LABEL_50;
+        goto LABEL_49;
       }
       v42 = v55;
       *(_BYTE *)(v31 + 4) = a8;
@@ -240,7 +241,7 @@ LABEL_39:
       v36 = v52;
       v35 = v51;
       v34 = v50;
-LABEL_50:
+LABEL_49:
       v47 = v24[5];
       *(_OWORD *)(v47 + v30) = v34;
       *(_OWORD *)(v47 + v30 + 16) = v35;
@@ -256,7 +257,8 @@ LABEL_50:
     v46 = *(_QWORD *)v38;
     v9 = a8;
     v54 = v46;
-LABEL_47:
+LABEL_46:
+    v14 = v54;
     v15 = HIDWORD(v54);
   }
   HalpInterruptLastProblemController = 0LL;

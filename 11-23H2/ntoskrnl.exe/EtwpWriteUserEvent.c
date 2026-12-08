@@ -1075,7 +1075,7 @@ LABEL_235:
       v25 = a8;
       if ( *(_QWORD *)(v20 + 1312) )
       {
-        EtwpInvokeEventCallback(v20, (__int64)&v172, v149 + 40, (unsigned __int8)KeGetCurrentThread()->PreviousMode);
+        EtwpInvokeEventCallback(v20, (__int64)&v172, v149 + 40);
         v23 = (char *)v132;
         v24 = v150;
         goto LABEL_16;

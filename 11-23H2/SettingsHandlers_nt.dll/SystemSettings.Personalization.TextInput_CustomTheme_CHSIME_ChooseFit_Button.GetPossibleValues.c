@@ -22,98 +22,93 @@ __int64 __fastcall SystemSettings::Personalization::TextInput_CustomTheme_CHSIME
         struct IInspectable **a2)
 {
   HSTRING v3; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // rbx
-  int v7; // ebx
-  unsigned __int64 v8; // r9
-  __int64 v9; // rdx
-  WCHAR **v10; // rbx
-  HSTRING *v11; // r8
+  __int64 v4; // rbx
+  int v5; // ebx
+  unsigned __int64 v6; // r9
+  __int64 v7; // rdx
+  WCHAR **v8; // rbx
+  HSTRING *v9; // r8
   const unsigned __int16 *StringRawBuffer; // rax
-  int v13; // eax
+  int v11; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+18h]
-  __int64 v16; // [rsp+48h] [rbp+28h] BYREF
+  __int64 v14; // [rsp+48h] [rbp+28h] BYREF
   HSTRING string; // [rsp+50h] [rbp+30h] BYREF
-  struct IInspectable *v18; // [rsp+58h] [rbp+38h] BYREF
+  struct IInspectable *v16; // [rsp+58h] [rbp+38h] BYREF
 
   *a2 = 0LL;
-  v16 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v16);
-  v16 = 0LL;
+  v14 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v14);
+  v14 = 0LL;
   v3 = (HSTRING)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
   string = v3;
-  v6 = 0LL;
+  v4 = 0LL;
   if ( v3 )
   {
-    v6 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-           (__int64)v3,
-           v4,
-           v5);
+    v4 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v3);
     string = 0LL;
   }
   Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&string);
-  if ( v6 )
+  if ( v4 )
   {
-    v16 = v6;
-    v7 = 0;
+    v14 = v4;
+    v5 = 0;
   }
   else
   {
-    v7 = -2147024882;
+    v5 = -2147024882;
   }
-  if ( v7 >= 0 )
+  if ( v5 >= 0 )
   {
-    v10 = off_1802B0728;
+    v8 = off_1802B0728;
     do
     {
-      v18 = 0LL;
+      v16 = 0LL;
       string = 0LL;
       wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>::reset(
         &string,
         0LL);
-      if ( (int)SystemSettings::DataModel::GetResourceStringById(*v10, &string, v11) >= 0 )
+      if ( (int)SystemSettings::DataModel::GetResourceStringById(*v8, &string, v9) >= 0 )
       {
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
         StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-        if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(StringRawBuffer, &v18) >= 0 )
+        if ( (int)SystemSettings::DataModel::PropValueHelper::CreateString(StringRawBuffer, &v16) >= 0 )
         {
           Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-            v16,
+            v14,
             0,
-            (__int64)v18,
+            (__int64)v16,
             1);
         }
       }
       Windows::Internal::String::~String(&string);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
-      v10 += 3;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+      v8 += 3;
     }
-    while ( (__int64)v10 < (__int64)off_1802B0770 );
-    v13 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-            v16,
+    while ( (__int64)v8 < (__int64)off_1802B0770 );
+    v11 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
+            v14,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
             a2);
-    v7 = v13;
-    if ( v13 >= 0 )
+    v5 = v11;
+    if ( v11 >= 0 )
     {
-      v7 = 0;
+      v5 = 0;
       goto LABEL_17;
     }
-    v8 = (unsigned int)v13;
-    v9 = 1274LL;
+    v6 = (unsigned int)v11;
+    v7 = 1274LL;
   }
   else
   {
-    v8 = (unsigned int)v7;
-    v9 = 1255LL;
+    v6 = (unsigned int)v5;
+    v7 = 1255LL;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v9,
+    v7,
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboardcustomtheme.cpp",
-    (const char *)v8);
+    (const char *)v6);
 LABEL_17:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v16);
-  return (unsigned int)v7;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v14);
+  return (unsigned int)v5;
 }

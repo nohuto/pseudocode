@@ -91,6 +91,6 @@ __int64 __fastcall KeInitializeTimerTable(__int64 a1)
     --v3;
   }
   while ( v3 );
-  KiInitializeForceIdle(a1, 0LL);
+  KiInitializeForceIdle(a1);
   return 0LL;
 }

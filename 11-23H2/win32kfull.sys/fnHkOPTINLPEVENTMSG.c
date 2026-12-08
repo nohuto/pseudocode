@@ -12,85 +12,84 @@
 
 __int64 __fastcall fnHkOPTINLPEVENTMSG(int a1, __int64 a2, __int128 *a3, __int64 a4, __int64 a5)
 {
-  __int64 v9; // rdx
-  __int64 v10; // rax
-  bool v11; // zf
-  int v12; // eax
-  int v13; // ebx
-  __int64 *v14; // rcx
-  __int64 v15; // rbx
-  __int64 v16; // rcx
-  ULONG64 v17; // rcx
-  __int64 v18; // xmm0_8
-  int v20; // [rsp+50h] [rbp-68h] BYREF
-  __int64 v21; // [rsp+58h] [rbp-60h]
-  BOOL v22; // [rsp+60h] [rbp-58h]
-  __int64 v23; // [rsp+68h] [rbp-50h]
-  __int64 v24; // [rsp+70h] [rbp-48h]
-  __int128 v25; // [rsp+78h] [rbp-40h]
-  __int64 v26; // [rsp+88h] [rbp-30h]
-  int v27; // [rsp+90h] [rbp-28h]
-  char v28; // [rsp+C0h] [rbp+8h] BYREF
-  int v29; // [rsp+C8h] [rbp+10h] BYREF
-  unsigned __int64 v30; // [rsp+D0h] [rbp+18h] BYREF
+  __int64 v9; // rax
+  bool v10; // zf
+  int v11; // eax
+  int v12; // ebx
+  __int64 *v13; // rcx
+  __int64 v14; // rbx
+  __int64 v15; // rcx
+  ULONG64 v16; // rcx
+  __int64 v17; // xmm0_8
+  int v19; // [rsp+50h] [rbp-68h] BYREF
+  __int64 v20; // [rsp+58h] [rbp-60h]
+  BOOL v21; // [rsp+60h] [rbp-58h]
+  __int64 v22; // [rsp+68h] [rbp-50h]
+  __int64 v23; // [rsp+70h] [rbp-48h]
+  __int128 v24; // [rsp+78h] [rbp-40h]
+  __int64 v25; // [rsp+88h] [rbp-30h]
+  int v26; // [rsp+90h] [rbp-28h]
+  char v27; // [rsp+C0h] [rbp+8h] BYREF
+  int v28; // [rsp+C8h] [rbp+10h] BYREF
+  unsigned __int64 v29; // [rsp+D0h] [rbp+18h] BYREF
 
-  v30 = 0LL;
-  v29 = 0;
-  memset_0(&v20, 0, 0x48uLL);
-  v20 = a1;
-  v21 = a2;
-  v22 = a3 != 0LL;
+  v29 = 0LL;
+  v28 = 0;
+  memset_0(&v19, 0, 0x48uLL);
+  v19 = a1;
+  v20 = a2;
+  v21 = a3 != 0LL;
   if ( a3 )
   {
-    v25 = *a3;
-    v26 = *((_QWORD *)a3 + 2);
+    v24 = *a3;
+    v25 = *((_QWORD *)a3 + 2);
   }
-  v23 = a4;
-  v24 = a5;
-  v27 = 0;
+  v22 = a4;
+  v23 = a5;
+  v26 = 0;
   if ( a2 )
   {
-    v10 = HMValidateHandle(a2, 5u);
-    if ( v10 )
+    v9 = HMValidateHandle(a2, 5u);
+    if ( v9 )
     {
-      v11 = (*(_BYTE *)(v10 + 64) & 4) == 0;
-      v12 = v27;
-      if ( !v11 )
+      v10 = (*(_BYTE *)(v9 + 64) & 4) == 0;
+      v11 = v26;
+      if ( !v10 )
       {
-        v12 = 1;
+        v11 = 1;
       }
-      v27 = v12;
+      v26 = v11;
     }
   }
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v28, v9);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v27);
   EtwTraceBeginCallback(49LL);
-  v13 = KeUserModeCallback(49LL, (__int64)&v20, 72LL, (__int64)&v30, (__int64)&v29);
+  v12 = KeUserModeCallback(49LL, (__int64)&v19, 72LL, (__int64)&v29, (__int64)&v28);
   EtwTraceEndCallback(49LL);
-  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v28);
-  if ( v13 >= 0 && v29 == 24 )
+  LeaveEnterCritProperDisposition::~LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)&v27);
+  if ( v12 >= 0 && v28 == 24 )
   {
-    v14 = (__int64 *)v30;
-    if ( v30 + 8 < v30 || v30 + 8 > MmUserProbeAddress )
+    v13 = (__int64 *)v29;
+    if ( v29 + 8 < v29 || v29 + 8 > MmUserProbeAddress )
     {
-      v14 = (__int64 *)MmUserProbeAddress;
+      v13 = (__int64 *)MmUserProbeAddress;
     }
-    v15 = *v14;
+    v14 = *v13;
     if ( !a3 )
     {
-      return v15;
+      return v14;
     }
-    v16 = *((_QWORD *)PtiCurrentShared() + 65);
-    if ( !v16 || (*(_DWORD *)(v16 + 84) & 1) == 0 || *(__int128 **)(v16 + 96) != a3 )
+    v15 = *((_QWORD *)PtiCurrentShared() + 65);
+    if ( !v15 || (*(_DWORD *)(v15 + 84) & 1) == 0 || *(__int128 **)(v15 + 96) != a3 )
     {
-      v17 = *(_QWORD *)(v30 + 16);
-      if ( v17 + 24 < v17 || v17 + 24 > MmUserProbeAddress )
+      v16 = *(_QWORD *)(v29 + 16);
+      if ( v16 + 24 < v16 || v16 + 24 > MmUserProbeAddress )
       {
-        v17 = MmUserProbeAddress;
+        v16 = MmUserProbeAddress;
       }
-      v18 = *(_QWORD *)(v17 + 16);
-      *a3 = *(_OWORD *)v17;
-      *((_QWORD *)a3 + 2) = v18;
-      return v15;
+      v17 = *(_QWORD *)(v16 + 16);
+      *a3 = *(_OWORD *)v16;
+      *((_QWORD *)a3 + 2) = v17;
+      return v14;
     }
   }
   return -1LL;

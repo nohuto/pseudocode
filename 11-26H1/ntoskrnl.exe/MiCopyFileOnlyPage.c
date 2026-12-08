@@ -108,7 +108,7 @@ __int64 MiCopyFileOnlyPage(__int64 a1, __int64 a2, ...)
     v9 = (v8 >> 9) & 0x7FFFFFFFF8LL;
     if ( v9 == (((unsigned __int64)v27 >> 9) & 0x7FFFFFFFF8LL) )
     {
-      v10 = MiTryLockLeafPage((__int64 *)v8, 0, &v21);
+      v10 = MiTryLockLeafPage((__int64 *)v8, 0LL, &v21);
     }
     else
     {

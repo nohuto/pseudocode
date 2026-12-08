@@ -22,10 +22,7 @@ __int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::hstring,
     v3 = 40LL;
   }
   v6 = (a1 - 32) & -(__int64)(a1 != 0) & -(__int64)(v3 != 0);
-  v4 = winrt::impl::create_and_initialize<winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator,winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base> *>(
-         (__int64)&v6,
-         40LL,
-         a1 - 32);
+  v4 = winrt::impl::create_and_initialize<winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator,winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base> *>((__int64)&v6);
   v6 = 0LL;
   *a2 = (unsigned __int64)(v4 + 2) & -(__int64)(v4 != 0LL);
   winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v6);

@@ -22,24 +22,22 @@ void __fastcall QimUpdateUDPEndpointOnPolicyChange(__int64 a1, __int16 a2, __int
   __int64 v13; // rax
   int v14; // eax
   __int64 v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // rdx
-  __int64 v18; // [rsp+28h] [rbp-71h] BYREF
-  __int128 v19; // [rsp+30h] [rbp-69h] BYREF
-  __int128 v20; // [rsp+40h] [rbp-59h]
+  __int64 v16; // [rsp+28h] [rbp-71h] BYREF
+  __int128 v17; // [rsp+30h] [rbp-69h] BYREF
+  __int128 v18; // [rsp+40h] [rbp-59h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-49h] BYREF
-  _QWORD v22[10]; // [rsp+68h] [rbp-31h] BYREF
-  __int64 v23; // [rsp+E8h] [rbp+4Fh] BYREF
-  __int64 v24; // [rsp+100h] [rbp+67h] BYREF
+  _QWORD v20[10]; // [rsp+68h] [rbp-31h] BYREF
+  __int64 v21; // [rsp+E8h] [rbp+4Fh] BYREF
+  __int64 v22; // [rsp+100h] [rbp+67h] BYREF
 
-  v18 = 0LL;
-  v23 = 0LL;
-  memset(v22, 0, 0x48uLL);
-  v24 = 0LL;
+  v16 = 0LL;
+  v21 = 0LL;
+  memset(v20, 0, 0x48uLL);
+  v22 = 0LL;
   v9 = 0LL;
   v10 = 0LL;
-  v19 = 0LL;
-  v20 = 0LL;
+  v17 = 0LL;
+  v18 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 632), &LockHandle);
   while ( *(_DWORD *)(a1 + 640) )
@@ -51,21 +49,21 @@ void __fastcall QimUpdateUDPEndpointOnPolicyChange(__int64 a1, __int16 a2, __int
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     return;
   }
-  QimCaptureSecurityInfoFromAleEndpoint(a1, &v18, &v23, &v24);
-  QimInitializePolicyMatchingRequest((__int64)v22, a3, v24);
+  QimCaptureSecurityInfoFromAleEndpoint(a1, &v16, &v21, &v22);
+  QimInitializePolicyMatchingRequest((__int64)v20, a3, v22);
   v11 = *(_DWORD *)(a1 + 648);
-  LOWORD(v22[0]) = 71;
+  LOWORD(v20[0]) = 71;
   if ( (v11 & 0x40) == 0 )
   {
-    WORD2(v22[2]) = a2;
-    LOWORD(v22[0]) = 199;
+    WORD2(v20[2]) = a2;
+    LOWORD(v20[0]) = 199;
   }
-  HIWORD(v22[2]) = a6;
-  v22[6] = v23;
-  v22[7] = v18;
-  HIDWORD(v22[3]) = 17;
-  EQoSPolicyUDPPartialMatch((__int64)v22, 1, (__int64)&v19);
-  if ( (v19 & 3) == 0 )
+  HIWORD(v20[2]) = a6;
+  v20[6] = v21;
+  v20[7] = v16;
+  HIDWORD(v20[3]) = 17;
+  EQoSPolicyUDPPartialMatch((__int64)v20, 1, (__int64)&v17);
+  if ( (v17 & 3) == 0 )
   {
     _InterlockedOr((volatile signed __int32 *)(a1 + 648), 0x10u);
     v12 = *(_DWORD *)(a1 + 648);
@@ -85,7 +83,7 @@ LABEL_10:
     }
     goto LABEL_22;
   }
-  if ( (v19 & 2) == 0 )
+  if ( (v17 & 2) == 0 )
   {
     v14 = *(_DWORD *)(a1 + 648);
     if ( (v14 & 8) != 0 )
@@ -103,10 +101,10 @@ LABEL_10:
       _InterlockedAnd((volatile signed __int32 *)(a1 + 648), 0xFFFFFFEF);
     }
     _InterlockedOr((volatile signed __int32 *)(a1 + 648), 8u);
-    if ( !QimAttachEQoSProfileToQimContext(a1 + 632, *((__int64 *)&v19 + 1), v20) )
+    if ( !QimAttachEQoSProfileToQimContext(a1 + 632, *((__int64 *)&v17 + 1), v18) )
     {
-      v9 = *((_QWORD *)&v19 + 1);
-      v10 = v20;
+      v9 = *((_QWORD *)&v17 + 1);
+      v10 = v18;
       _InterlockedAnd((volatile signed __int32 *)(a1 + 648), 0xFFFFFFF7);
       _InterlockedOr((volatile signed __int32 *)(a1 + 648), 0x10u);
     }
@@ -120,14 +118,14 @@ LABEL_10:
   }
   _InterlockedAnd((volatile signed __int32 *)(a1 + 648), 0xFFFFFFEF);
 LABEL_22:
-  *(_DWORD *)(a1 + 652) = DWORD2(v20);
+  *(_DWORD *)(a1 + 652) = DWORD2(v18);
   KeReleaseInStackQueuedSpinLock(&LockHandle);
   if ( v9 )
   {
-    EQoSDereferenceQoSProfile(v9, v16);
+    EQoSDereferenceQoSProfile(v9);
     if ( v10 )
     {
-      EQoSDereferenceQoSFlow(v10, v17);
+      EQoSDereferenceQoSFlow(v10);
     }
   }
 }

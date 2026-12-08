@@ -80,7 +80,7 @@ __int64 __fastcall CmRegisterMachineHiveLoadedNotification(
       HIDWORD(v10[1].List.Blink) = 1;
       v10[1].WorkerRoutine = (void (__fastcall *)(void *))CmpMachineHiveLoadedWorkItem;
       v10[1].Parameter = v9;
-      v14 = KeAbPreAcquire((__int64)v13, 0LL, 0LL);
+      v14 = KeAbPreAcquire((__int64)v13, 0LL);
       v15 = v14;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v13, 0LL) )
       {
@@ -97,7 +97,7 @@ __int64 __fastcall CmRegisterMachineHiveLoadedNotification(
       else
       {
         v16 = (unsigned __int64 *)&CmpMachineHiveList[v12 + 18];
-        v17 = KeAbPreAcquire((__int64)v16, 0LL, 0LL);
+        v17 = KeAbPreAcquire((__int64)v16, 0LL);
         v18 = v17;
         if ( _interlockedbittestandset64((volatile signed __int32 *)v16, 0LL) )
         {

@@ -32,7 +32,7 @@ _OWORD *__fastcall XamlSnapAssistViewHost::GetScreenCoordinatesForItem(
   _OWORD *v17; // [rsp+40h] [rbp-58h]
   __int64 v18; // [rsp+48h] [rbp-50h]
   tagPOINT Points; // [rsp+50h] [rbp-48h] BYREF
-  unsigned int v20; // [rsp+58h] [rbp-40h]
+  int v20; // [rsp+58h] [rbp-40h]
   int v21; // [rsp+5Ch] [rbp-3Ch]
   wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
 
@@ -65,13 +65,11 @@ _OWORD *__fastcall XamlSnapAssistViewHost::GetScreenCoordinatesForItem(
     Points.y = (int)v13;
     v20 = (int)(float)(v12 + v14);
     v21 = (int)(float)(v13 + v15);
-    v9 = (HWND)winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::Window(
-                 (__int64 *)(a1 + 160),
-                 v20);
+    v9 = (HWND)winrt::impl::consume_Windows_Internal_Shell_XamlExplorerHost_IXamlExplorerHostWindow<winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow>::Window((__int64 *)(a1 + 160));
     MapWindowPoints(v9, 0LL, &Points, 2u);
     *(float *)&v16 = (float)Points.x;
     *((float *)&v16 + 1) = (float)Points.y;
-    *((float *)&v16 + 2) = (float)(int)(v20 - Points.x);
+    *((float *)&v16 + 2) = (float)(v20 - Points.x);
     *((float *)&v16 + 3) = (float)(v21 - Points.y);
     *v4 = v16;
     if ( v7 )

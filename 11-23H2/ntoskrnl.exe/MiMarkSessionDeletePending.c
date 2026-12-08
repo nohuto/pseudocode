@@ -11,19 +11,16 @@
 
 __int64 __fastcall MiMarkSessionDeletePending(__int64 a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // r8
-  __int64 v4; // r9
   __int64 result; // rax
-  unsigned __int64 v6; // rbx
+  unsigned __int64 v3; // rbx
   unsigned __int64 OldIrql; // rdi
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r8
-  int v11; // eax
-  bool v12; // zf
-  struct _KPRCB *v13; // r10
-  _DWORD *v14; // r8
+  int v8; // eax
+  bool v9; // zf
+  struct _KPRCB *v10; // r10
+  _DWORD *v11; // r8
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -36,7 +33,7 @@ __int64 __fastcall MiMarkSessionDeletePending(__int64 a1)
     *(_QWORD *)(a1 + 88) = a1 + 88;
     *(_WORD *)(a1 + 80) = 263;
     *(_BYTE *)(a1 + 82) = 6;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v2, v3, v4);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -48,10 +45,10 @@ __int64 __fastcall MiMarkSessionDeletePending(__int64 a1)
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v11 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v12 = (v11 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v11;
-        if ( v12 )
+        v8 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v9 = (v8 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v8;
+        if ( v9 )
         {
           KiRemoveSystemWorkPriorityKick(CurrentPrcb);
         }
@@ -62,8 +59,8 @@ __int64 __fastcall MiMarkSessionDeletePending(__int64 a1)
   }
   else
   {
-    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v2, v3, v4);
-    v6 = LockHandle.OldIrql;
+    result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+    v3 = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
       result = KeGetCurrentIrql();
@@ -72,18 +69,18 @@ __int64 __fastcall MiMarkSessionDeletePending(__int64 a1)
         && LockHandle.OldIrql <= 0xFu
         && (unsigned __int8)result >= 2u )
       {
-        v13 = KeGetCurrentPrcb();
-        v14 = v13->SchedulerAssist;
+        v10 = KeGetCurrentPrcb();
+        v11 = v10->SchedulerAssist;
         result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v12 = ((unsigned int)result & v14[5]) == 0;
-        v14[5] &= result;
-        if ( v12 )
+        v9 = ((unsigned int)result & v11[5]) == 0;
+        v11[5] &= result;
+        if ( v9 )
         {
-          result = KiRemoveSystemWorkPriorityKick(v13);
+          result = KiRemoveSystemWorkPriorityKick(v10);
         }
       }
     }
-    __writecr8(v6);
+    __writecr8(v3);
   }
   return result;
 }

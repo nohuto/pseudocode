@@ -73,7 +73,7 @@ __int64 __fastcall AdtpBuildStagingReasonAuditStringInternal(
   *(_QWORD *)&Source.Length = 1966080LL;
   wcscpy(pszFormat, L"# %d");
   *(_QWORD *)&v34.Length = 131074LL;
-  v9 = (unsigned __int8)AdtpPermissionBitPosition(a5, a2, a5);
+  v9 = (unsigned __int8)AdtpPermissionBitPosition(a5);
   v15 = AdtpBuildAccessesString(v13, v10, v11, v14, (PUNICODE_STRING)Src, v12, (__int64)v12, v12, &v32);
   if ( v15 < 0 )
   {

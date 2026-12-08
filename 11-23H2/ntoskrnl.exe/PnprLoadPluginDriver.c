@@ -31,7 +31,7 @@ __int64 __fastcall PnprLoadPluginDriver(ULONG_PTR *a1, __int64 a2)
   PluginDriverImagePath = PnprGetPluginDriverImagePath(&DestinationString);
   if ( PluginDriverImagePath >= 0 )
   {
-    PluginDriverImagePath = MmLoadSystemImage(&DestinationString, 0LL, 0LL, 2u, &BugCheckParameter2, &v13);
+    PluginDriverImagePath = MmLoadSystemImage(&DestinationString, 0LL, 0LL, 2, &BugCheckParameter2, &v13);
     if ( PluginDriverImagePath >= 0 )
     {
       memset((void *)(a2 + 8), 0, 0x58uLL);

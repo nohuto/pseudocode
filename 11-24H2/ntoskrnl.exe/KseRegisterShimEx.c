@@ -54,7 +54,7 @@ __int64 __fastcall KseRegisterShimEx(__int64 a1, __int64 a2, int a3, __int64 a4)
       {
         CurrentThread = KeGetCurrentThread();
         --CurrentThread->KernelApcDisable;
-        v12 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL, 0LL);
+        v12 = KeAbPreAcquire((__int64)&qword_140E66D40, 0LL);
         v14 = v12;
         if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E66D40, 0LL) )
         {

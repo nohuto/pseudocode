@@ -75,13 +75,13 @@ void __fastcall LibraryQueryFolder::RunIndexerHealthTipTest__ResumeCoro_1(char *
         {
           v1[64] = 0;
           *((_QWORD *)v1 + 9) = v1 + 64;
-          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready((__int64)(v1 + 72)) )
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
           {
             v4 = 6;
             goto LABEL_8;
           }
 LABEL_13:
-          _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ((__int64)(v1 + 72));
+          _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
           *((_QWORD *)v1 + 11) = 60LL;
           v7 = (char *)std::experimental::coroutine_traits<winrt::fire_and_forget,_GUID>::promise_type::await_transform<std::chrono::duration<__int64,std::ratio<1,1>>>(
                          v6,
@@ -161,7 +161,7 @@ LABEL_16:
           }
           v1[36] = 0;
           *((_QWORD *)v1 + 5) = v1 + 36;
-          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready((__int64)(v1 + 40)) )
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
           {
             v4 = 4;
 LABEL_8:
@@ -172,7 +172,7 @@ LABEL_8:
             return;
           }
 LABEL_12:
-          _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ((__int64)(v1 + 40));
+          _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
           v5 = tip::tip_test<_tip_IndexerUpToDateForFolderScope>::tip_test<_tip_IndexerUpToDateForFolderScope>(
                  (_QWORD *)v1 + 6,
                  (_QWORD *)v1 + 2);

@@ -49,7 +49,7 @@ LABEL_5:
       (*(void (__fastcall **)(CImmersiveShellBuilder *))(*(_QWORD *)v6 + 8LL))(v6);
       goto LABEL_6;
     }
-    if ( InlineIsEqualGUID(v5, &GUID_2eb59b15_1487_40ce_916e_ef65330dd224, (char *)v3 + 8) )
+    if ( InlineIsEqualGUID(v5, &GUID_2eb59b15_1487_40ce_916e_ef65330dd224) )
     {
       v6 = v7;
       goto LABEL_5;

@@ -139,7 +139,7 @@ LABEL_12:
         }
       }
       v17 = HMValidateHandleNoSecure((int)TouchExtensibility::hDeviceUser, 19);
-      InputTraceLogging::RIM::InjectInput(v17, 0LL, 1LL);
+      InputTraceLogging::RIM::InjectInput(v17, 0LL);
       v19 = SGDGetUserSessionState(v18);
       CTouchProcessor::ProcessInjectedInput(
         *(PERESOURCE **)(v19 + 3424),

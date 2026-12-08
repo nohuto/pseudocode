@@ -25,154 +25,152 @@ __int64 __fastcall GrepGetStringBitmapW(
   int v8; // r8d
   unsigned int v9; // r14d
   __int64 v10; // rcx
-  int v11; // r8d
-  __int64 v12; // rcx
-  unsigned int v13; // r12d
-  unsigned __int64 v14; // rsi
-  __int64 v15; // rcx
-  unsigned int v16; // edi
-  unsigned int v17; // ebx
+  unsigned int v11; // r12d
+  unsigned __int64 v12; // rsi
+  unsigned int v13; // edi
+  unsigned int v14; // ebx
   int IsEnabledDeviceUsageNoInline; // eax
-  size_t v19; // r8
+  size_t v16; // r8
   LONG x; // eax
-  bool v21; // zf
-  int v22; // esi
-  _DWORD *v23; // rbx
-  int v24; // r8d
-  int v25; // ecx
-  __int64 v27; // [rsp+40h] [rbp-C0h] BYREF
-  struct _POINTL v28; // [rsp+48h] [rbp-B8h] BYREF
-  _DWORD *v29; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v30; // [rsp+58h] [rbp-A8h] BYREF
-  __int64 v31; // [rsp+60h] [rbp-A0h] BYREF
-  _DWORD v32[8]; // [rsp+70h] [rbp-90h] BYREF
-  __int64 v33; // [rsp+90h] [rbp-70h]
-  _QWORD *v34; // [rsp+A8h] [rbp-58h]
-  __int64 v35; // [rsp+B0h] [rbp-50h]
-  int *v36; // [rsp+140h] [rbp+40h]
-  int v37; // [rsp+158h] [rbp+58h]
+  bool v18; // zf
+  int v19; // esi
+  _DWORD *v20; // rbx
+  int v21; // r8d
+  int v22; // ecx
+  __int64 v24; // [rsp+40h] [rbp-C0h] BYREF
+  struct _POINTL v25; // [rsp+48h] [rbp-B8h] BYREF
+  _DWORD *v26; // [rsp+50h] [rbp-B0h] BYREF
+  __int64 v27; // [rsp+58h] [rbp-A8h] BYREF
+  __int64 v28; // [rsp+60h] [rbp-A0h] BYREF
+  _DWORD v29[8]; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v30; // [rsp+90h] [rbp-70h]
+  _QWORD *v31; // [rsp+A8h] [rbp-58h]
+  __int64 v32; // [rsp+B0h] [rbp-50h]
+  int *v33; // [rsp+140h] [rbp+40h]
+  int v34; // [rsp+158h] [rbp+58h]
 
-  DC::QuickInitXform(*(_QWORD *)a1, (__int64)&v30, 516LL);
-  if ( (*(_BYTE *)(v30 + 32) & 0x43) == 0x43 )
+  DC::QuickInitXform(*(_QWORD *)a1, (__int64)&v27, 516LL);
+  if ( (*(_BYTE *)(v27 + 32) & 0x43) == 0x43 )
   {
-    v27 = 0LL;
-    RFONTOBJ::vInit((RFONTOBJ *)&v27, a1, 0, 2u);
-    if ( v27 )
+    v24 = 0LL;
+    RFONTOBJ::vInit((RFONTOBJ *)&v24, a1, 0, 2u);
+    if ( v24 )
     {
-      if ( (*(_DWORD *)(v27 + 88) & 2) == 0 )
+      if ( (*(_DWORD *)(v24 + 88) & 2) == 0 )
       {
-        v8 = *(_DWORD *)(v27 + 388);
+        v8 = *(_DWORD *)(v24 + 388);
         if ( !(v8 | *(_DWORD *)(*(_QWORD *)a1 + 1756LL)) )
         {
-          v37 = 0;
-          ESTROBJ::vInitSimple((ESTROBJ *)v32, a2, v8, a1, (struct RFONTOBJ *)&v27);
-          if ( (v37 & 4) != 0 )
+          v34 = 0;
+          ESTROBJ::vInitSimple((ESTROBJ *)v29, a2, v8, a1, (struct RFONTOBJ *)&v24);
+          if ( (v34 & 4) != 0 )
           {
-            v9 = v32[6] - v32[4];
-            v10 = *(_QWORD *)(v35 + 24LL * (unsigned int)(v32[0] - 1) + 8);
-            v11 = *(_DWORD *)(v10 + 12) - *(_DWORD *)(v10 + 20);
-            v12 = (unsigned int)(*(int *)(*(_QWORD *)(v35 + 8) + 16LL) >> 4);
-            v28.x = v12 + (v11 >> 4) - v32[3] + v32[5];
-            v13 = (unsigned int)(v28.x + 7) >> 3;
-            LODWORD(v14) = 0;
-            if ( !(unsigned int)Feature_1892917563__private_IsEnabledDeviceUsageNoInline(v12) )
+            v9 = v29[6] - v29[4];
+            v10 = *(_QWORD *)(v32 + 24LL * (unsigned int)(v29[0] - 1) + 8);
+            v25.x = (*(int *)(*(_QWORD *)(v32 + 8) + 16LL) >> 4)
+                  + ((*(_DWORD *)(v10 + 12) - *(_DWORD *)(v10 + 20)) >> 4)
+                  - v29[3]
+                  + v29[5];
+            v11 = (unsigned int)(v25.x + 7) >> 3;
+            LODWORD(v12) = 0;
+            if ( !(unsigned int)Feature_1892917563__private_IsEnabledDeviceUsageNoInline() )
             {
-              v17 = v9 * v13;
-              v16 = v9 * v13 + 8;
+              v14 = v9 * v11;
+              v13 = v9 * v11 + 8;
 LABEL_11:
-              if ( a5 >= v16 )
+              if ( a5 >= v13 )
               {
-                IsEnabledDeviceUsageNoInline = Feature_1892917563__private_IsEnabledDeviceUsageNoInline(v15);
-                v19 = (unsigned int)v14;
+                IsEnabledDeviceUsageNoInline = Feature_1892917563__private_IsEnabledDeviceUsageNoInline();
+                v16 = (unsigned int)v12;
                 if ( !IsEnabledDeviceUsageNoInline )
                 {
-                  v19 = v17;
+                  v16 = v14;
                 }
-                memset_0((char *)a4 + 8, 0, v19);
-                x = v28.x;
+                memset_0((char *)a4 + 8, 0, v16);
+                x = v25.x;
                 *((_DWORD *)a4 + 1) = v9;
-                v21 = (v37 & 0x1400) == 0;
-                v22 = 0;
+                v18 = (v34 & 0x1400) == 0;
+                v19 = 0;
                 *(_DWORD *)a4 = x;
-                v23 = 0LL;
-                v28 = 0LL;
-                if ( !v21 )
+                v20 = 0LL;
+                v25 = 0LL;
+                if ( !v18 )
                 {
-                  v22 = *v36;
-                  if ( *v36 )
+                  v19 = *v33;
+                  if ( *v33 )
                   {
-                    if ( *v36 == 1 )
+                    if ( *v33 == 1 )
                     {
-                      v23 = *(_DWORD **)(v27 + 728);
+                      v20 = *(_DWORD **)(v24 + 728);
                     }
-                    else if ( *v36 == 2 )
+                    else if ( *v33 == 2 )
                     {
-                      v23 = *(_DWORD **)(v27 + 736);
+                      v20 = *(_DWORD **)(v24 + 736);
                     }
                     else
                     {
-                      v23 = *v36 == 3
-                          ? *(_DWORD **)(v27 + 744)
-                          : *(_DWORD **)(*(_QWORD *)(v27 + 752) + 8LL * (unsigned int)(v22 - 4));
+                      v20 = *v33 == 3
+                          ? *(_DWORD **)(v24 + 744)
+                          : *(_DWORD **)(*(_QWORD *)(v24 + 752) + 8LL * (unsigned int)(v19 - 4));
                     }
-                    if ( v23 )
+                    if ( v20 )
                     {
-                      v24 = *(_DWORD *)(v27 + 308);
-                      v25 = v23[78];
-                      if ( v24 < v23[77] - v25 )
+                      v21 = *(_DWORD *)(v24 + 308);
+                      v22 = v20[78];
+                      if ( v21 < v20[77] - v22 )
                       {
-                        v25 = v23[77] - v24;
+                        v22 = v20[77] - v21;
                       }
-                      v28.y = v25 >> 4;
-                      if ( v25 >> 4 )
+                      v25.y = v22 >> 4;
+                      if ( v22 >> 4 )
                       {
-                        v33 = 0LL;
+                        v30 = 0LL;
                       }
-                      v31 = 0LL;
-                      RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v31);
+                      v28 = 0LL;
+                      RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v28);
                     }
                   }
                 }
-                ESTROBJ::vFontSet((ESTROBJ *)v32, v22);
-                v29 = v23;
-                if ( v23 )
+                ESTROBJ::vFontSet((ESTROBJ *)v29, v19);
+                v26 = v20;
+                if ( v20 )
                 {
-                  if ( (v23[22] & 2) != 0 )
+                  if ( (v20[22] & 2) != 0 )
                   {
-                    v29 = 0LL;
-                    RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v29);
-                    v16 = 0;
+                    v26 = 0LL;
+                    RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v26);
+                    v13 = 0;
                     goto LABEL_35;
                   }
-                  v34 = &v29;
+                  v31 = &v26;
                 }
-                ESTROBJ::ptlBaseLineAdjustSet((ESTROBJ *)v32, &v28);
-                vStringBitmapTextOut((__int64)v32, (unsigned int *)a4, v13);
-                v29 = 0LL;
-                RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v29);
+                ESTROBJ::ptlBaseLineAdjustSet((ESTROBJ *)v29, &v25);
+                vStringBitmapTextOut((__int64)v29, (unsigned int *)a4, v11);
+                v26 = 0LL;
+                RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v26);
               }
 LABEL_35:
-              ESTROBJ::~ESTROBJ((ESTROBJ *)v32);
-              RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v27);
-              return v16;
+              ESTROBJ::~ESTROBJ((ESTROBJ *)v29);
+              RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v24);
+              return v13;
             }
-            v14 = v9 * (unsigned __int64)v13;
-            if ( v14 <= 0xFFFFFFFF )
+            v12 = v9 * (unsigned __int64)v11;
+            if ( v12 <= 0xFFFFFFFF )
             {
-              v16 = v14 + 8;
-              if ( (int)v14 + 8 >= (unsigned int)v14 )
+              v13 = v12 + 8;
+              if ( (int)v12 + 8 >= (unsigned int)v12 )
               {
-                v17 = v9 * v13;
+                v14 = v9 * v11;
                 goto LABEL_11;
               }
             }
           }
-          v16 = 0;
+          v13 = 0;
           goto LABEL_35;
         }
       }
     }
-    RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v27);
+    RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v24);
   }
   return 0LL;
 }

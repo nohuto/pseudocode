@@ -33,49 +33,41 @@ void zzzEndDeferWinEventNotify(void)
   unsigned int DLT; // eax
   __int64 v1; // rdx
   __int64 v2; // rcx
-  __int64 v3; // r8
-  __int64 v4; // r9
-  char *v5; // rbx
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  int v9; // edi
-  __int64 v10; // rcx
+  char *v3; // rbx
+  __int64 v4; // rdx
+  int v5; // edi
+  __int64 v6; // rcx
   __int64 UserSessionState; // rax
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v11; // rax
   __int64 v12; // rdx
   __int64 v13; // rcx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  __int64 v17; // rax
-  __int64 v18; // rdx
-  __int64 v19; // rcx
   _QWORD *CurrentThreadWin32Thread; // rax
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // r9
+  __int64 v15; // rdx
+  __int64 v16; // rcx
   tagDomLock *DomainLockRef; // [rsp+20h] [rbp-38h]
-  char v26; // [rsp+28h] [rbp-30h] BYREF
-  __int64 v27; // [rsp+30h] [rbp-28h]
-  char v28; // [rsp+38h] [rbp-20h]
-  __int64 v29; // [rsp+40h] [rbp-18h]
-  char v30; // [rsp+48h] [rbp-10h]
+  char v18; // [rsp+28h] [rbp-30h] BYREF
+  __int64 v19; // [rsp+30h] [rbp-28h]
+  char v20; // [rsp+38h] [rbp-20h]
+  __int64 v21; // [rsp+40h] [rbp-18h]
+  char v22; // [rsp+48h] [rbp-10h]
 
   DLT = DLT_WINEVENT::getDLT();
   DomainLockRef = (tagDomLock *)GetDomainLockRef(DLT);
-  v26 = 1;
-  v28 = 0;
-  v5 = &v26;
-  v27 = W32GetUserSessionState(v2, v1, v3, v4) + 43528;
-  v29 = 0LL;
-  v9 = 0;
-  v30 = 0;
+  v18 = 1;
+  v20 = 0;
+  v3 = &v18;
+  v19 = W32GetUserSessionState(v2, v1) + 43528;
+  v21 = 0LL;
+  v5 = 0;
+  v22 = 0;
   do
   {
-    v10 = *((_QWORD *)v5 - 1);
-    if ( v10 )
+    v6 = *((_QWORD *)v3 - 1);
+    if ( v6 )
     {
-      if ( *v5 )
+      if ( *v3 )
       {
         tagDomLock::LockExclusive();
       }
@@ -84,30 +76,30 @@ void zzzEndDeferWinEventNotify(void)
         tagDomLock::LockShared();
       }
     }
-    ++v9;
-    v5 += 16;
+    ++v5;
+    v3 += 16;
   }
-  while ( !v9 );
-  v30 = 1;
-  UserSessionState = W32GetUserSessionState(v10, v6, v7, v8);
+  while ( !v5 );
+  v22 = 1;
+  UserSessionState = W32GetUserSessionState(v6, v4);
   if ( (*(_DWORD *)(UserSessionState + 71872))-- == 1 )
   {
-    v17 = W32GetUserSessionState(v13, v12, v14, v15);
-    if ( *(_QWORD *)(v17 + 71880) != v17 + 71880 )
+    v11 = W32GetUserSessionState(v9, v8);
+    if ( *(_QWORD *)(v11 + 71880) != v11 + 71880 )
     {
-      CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v19, v18);
+      CurrentThreadWin32Thread = (_QWORD *)PsGetCurrentThreadWin32Thread(v13, v12);
       if ( CurrentThreadWin32Thread )
       {
         if ( *CurrentThreadWin32Thread )
         {
-          xxxFlushDeferredWindowEvents(v22, v21, v23, v24);
+          xxxFlushDeferredWindowEvents(v16, v15);
         }
       }
     }
   }
-  if ( v30 && DomainLockRef )
+  if ( v22 && DomainLockRef )
   {
-    if ( v26 )
+    if ( v18 )
     {
       tagDomLock::UnLockExclusive(DomainLockRef);
     }

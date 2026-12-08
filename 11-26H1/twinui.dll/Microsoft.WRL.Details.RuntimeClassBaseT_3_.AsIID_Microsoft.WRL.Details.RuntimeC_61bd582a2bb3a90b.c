@@ -22,14 +22,13 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
   __int64 v8; // r9
   _DWORD *v9; // r10
   int CanCastTo; // ebx
-  __int64 v11; // r9
-  _DWORD *v12; // r10
-  _DWORD *v13; // rcx
-  __int64 v14; // r9
-  _DWORD *v15; // r10
+  _DWORD *v11; // r10
+  _DWORD *v12; // rcx
+  __int64 v13; // r9
+  _DWORD *v14; // r10
 
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1)
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
     && !InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
   {
     if ( InlineIsEqualGUID(v6, &GUID_00000036_0000_0000_c000_000000000046) )
@@ -45,17 +44,17 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsof
                     v7);
       if ( CanCastTo == -2147467262 )
       {
-        if ( InlineIsEqualGUID(v12, &GUID_00000038_0000_0000_c000_000000000046, v7, v11 + 168)
-          || InlineIsEqualGUID(v13, &GUID_cdb5efb3_5788_509d_9be1_71ccb8a3362a, v7, v14 + 8) )
+        if ( InlineIsEqualGUID(v11, &GUID_00000038_0000_0000_c000_000000000046)
+          || InlineIsEqualGUID(v12, &GUID_cdb5efb3_5788_509d_9be1_71ccb8a3362a) )
         {
-          *v7 = v14;
+          *v7 = v13;
           CanCastTo = 0;
         }
         else
         {
           CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Windows::Internal::IAsyncOperationLocal,Microsoft::WRL::CloakedIid<Windows::Internal::IAsyncDeferral>,Microsoft::WRL::CloakedIid<Windows::Internal::IComPoolTask>,Microsoft::WRL::CloakedIid<Windows::Internal::IAsyncFireCompletion>>::CanCastTo(
-                        v14 + 8,
-                        v15);
+                        v13 + 8,
+                        v14);
         }
       }
       if ( CanCastTo < 0 )

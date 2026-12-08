@@ -7,36 +7,36 @@
  *     StorpTelemetryLogUnitQosDataMeasures
  */
 
-__int64 __fastcall StorpTelemetrySendUnitQos(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall StorpTelemetrySendUnitQos(__int64 a1)
 {
-  __int64 v3; // rax
-  int v5; // edi
-  unsigned __int64 v6; // rdx
-  bool v7; // zf
-  __int64 v8; // r9
+  __int64 v1; // rax
+  int v3; // edi
+  unsigned __int64 v4; // rdx
+  bool v5; // zf
+  __int64 v6; // r9
   __int64 result; // rax
-  __int64 v10; // [rsp+B0h] [rbp-18h] BYREF
-  unsigned __int64 v11; // [rsp+B8h] [rbp-10h]
+  __int64 v8; // [rsp+B0h] [rbp-18h] BYREF
+  unsigned __int64 v9; // [rsp+B8h] [rbp-10h]
 
-  v3 = *(_QWORD *)(a1 + 24);
-  v10 = 0LL;
-  if ( v3 )
+  v1 = *(_QWORD *)(a1 + 24);
+  v8 = 0LL;
+  if ( v1 )
   {
-    v5 = *(_DWORD *)(v3 + 5412);
-    LODWORD(v10) = v5;
+    v3 = *(_DWORD *)(v1 + 5412);
+    LODWORD(v8) = v3;
   }
   else
   {
-    LOBYTE(v5) = v10;
+    LOBYTE(v3) = v8;
   }
-  v6 = *(_QWORD *)(a1 + 3408) / 0x989680uLL;
-  if ( v6 > 0xFF )
+  v4 = *(_QWORD *)(a1 + 3408) / 0x989680uLL;
+  if ( v4 > 0xFF )
   {
-    v6 = 255LL;
+    v4 = 255LL;
   }
-  v7 = *(_QWORD *)(a1 + 2248) == 0LL;
-  v11 = v6;
-  if ( !v7 || *(_QWORD *)(a1 + 2256) || *(_DWORD *)(a1 + 2264) || (*(_BYTE *)(a1 + 506) & 2) != 0 )
+  v5 = *(_QWORD *)(a1 + 2248) == 0LL;
+  v9 = v4;
+  if ( !v5 || *(_QWORD *)(a1 + 2256) || *(_DWORD *)(a1 + 2264) || (*(_BYTE *)(a1 + 506) & 2) != 0 )
   {
     if ( (g_StorpTraceLoggingCriticalEventEnabledSetByRegistry != 1 || g_StorpTraceLoggingCriticalEventEnabled)
       && g_StorpTraceLoggingCriticalEventsLogged < (unsigned int)g_StorpTraceLoggingCriticalEventMaximum )
@@ -54,17 +54,17 @@ __int64 __fastcall StorpTelemetrySendUnitQos(__int64 a1, __int64 a2, __int64 a3)
         g_StorpTraceLoggingCriticalEventEnabled = -1;
       }
     }
-    StorpTelemetryLogUnitQosDataMeasures(a1, (__int64)&v10, a3);
+    StorpTelemetryLogUnitQosDataMeasures(a1, (__int64)&v8);
     if ( (byte_1401784B4 & 4) != 0 )
     {
-      v8 = *(_QWORD *)(a1 + 24);
+      v6 = *(_QWORD *)(a1 + 24);
       McTemplateK0zqjuuujsssxxuxxqqq_EtwWriteTransfer(
         a1 + 242,
         a1 + 177,
         a1 + 168,
-        *(const wchar_t **)(v8 + 4784),
-        *(_DWORD *)(v8 + 56),
-        v8 + 5128,
+        *(const wchar_t **)(v6 + 4784),
+        *(_DWORD *)(v6 + 56),
+        v6 + 5128,
         *(_BYTE *)(a1 + 104),
         *(_BYTE *)(a1 + 105),
         *(_BYTE *)(a1 + 106),
@@ -74,12 +74,12 @@ __int64 __fastcall StorpTelemetrySendUnitQos(__int64 a1, __int64 a2, __int64 a3)
         (const char *)(a1 + 242),
         *(_QWORD *)(a1 + 2232),
         *(_QWORD *)(a1 + 2240),
-        v11,
+        v9,
         *(_QWORD *)(a1 + 2256),
         *(_QWORD *)(a1 + 2248),
         *(_DWORD *)(a1 + 2264),
         *(_DWORD *)(a1 + 2268),
-        v5);
+        v3);
     }
   }
   *(_QWORD *)(a1 + 2232) = 0LL;

@@ -229,7 +229,7 @@ void __fastcall ExFreeHeapPool(ULONG_PTR BugCheckParameter1)
   _WORD *v183; // rbx
   ULONG_PTR v184; // rsi
   unsigned __int8 CurrentIrql; // cl
-  __int64 v186; // rdx
+  ULONG_PTR v186; // rdx
   unsigned __int64 v187; // r14
   _BYTE *v188; // rbx
   char v189[8]; // [rsp+30h] [rbp-79h] BYREF

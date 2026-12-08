@@ -21,24 +21,22 @@ __int64 __fastcall NtUserGetQueueStatus(unsigned __int16 a1)
   int v11; // esi
   struct tagWND *v12; // rcx
   unsigned int DLT; // eax
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
+  __int64 v14; // rdx
+  __int64 v15; // rcx
   __int64 UserSessionState; // rax
-  int v18; // edx
-  int v19; // ecx
-  __int64 v20; // r8
-  __int64 v21; // rax
-  __int64 v22; // rdx
-  int v23; // esi
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  __int64 v19; // rax
+  __int64 v20; // rdx
+  int v21; // esi
   PVOID *p_ApcContext; // rdi
-  tagObjLock **v25; // rdi
-  int v26; // ecx
+  tagObjLock **v23; // rdi
+  int v24; // ecx
   PVOID KeyContext; // rcx
-  unsigned int v28; // ebx
+  unsigned int v26; // ebx
   _FILE_IO_COMPLETION_INFORMATION IoCompletionInformation; // [rsp+48h] [rbp-9h] BYREF
-  __int128 v31; // [rsp+68h] [rbp+17h] BYREF
-  char v32; // [rsp+78h] [rbp+27h]
+  __int128 v29; // [rsp+68h] [rbp+17h] BYREF
+  char v30; // [rsp+78h] [rbp+27h]
   ULONG NumEntriesRemoved; // [rsp+B8h] [rbp+67h] BYREF
   LARGE_INTEGER Timeout; // [rsp+C0h] [rbp+6Fh] BYREF
 
@@ -107,21 +105,21 @@ __int64 __fastcall NtUserGetQueueStatus(unsigned __int16 a1)
   DLT = DLT_THREADINFO::getDLT();
   IoCompletionInformation.KeyContext = (PVOID)GetDomainLockRef(DLT);
   LOBYTE(IoCompletionInformation.ApcContext) = 0;
-  UserSessionState = W32GetUserSessionState(v15, v14, v16);
+  UserSessionState = W32GetUserSessionState(v15, v14);
   LOBYTE(IoCompletionInformation.IoStatusBlock.Information) = 0;
-  v32 = 0;
+  v30 = 0;
   IoCompletionInformation.IoStatusBlock.Pointer = (PVOID)(UserSessionState + 43528);
-  v31 = 0LL;
-  v21 = W32GetUserSessionState(v19, v18, v20);
-  v22 = 0LL;
-  if ( v7 != v21 + 43200 )
+  v29 = 0LL;
+  v19 = W32GetUserSessionState(v18, v17);
+  v20 = 0LL;
+  if ( v7 != v19 + 43200 )
   {
-    v22 = v7 + 424;
+    v20 = v7 + 424;
   }
-  *(_QWORD *)&v31 = v22;
-  if ( !v32 )
+  *(_QWORD *)&v29 = v20;
+  if ( !v30 )
   {
-    v23 = 0;
+    v21 = 0;
     p_ApcContext = &IoCompletionInformation.ApcContext;
     do
     {
@@ -136,32 +134,32 @@ __int64 __fastcall NtUserGetQueueStatus(unsigned __int16 a1)
           tagDomLock::LockShared();
         }
       }
-      ++v23;
+      ++v21;
       p_ApcContext += 2;
     }
-    while ( !v23 );
-    v25 = (tagObjLock **)&v31;
+    while ( !v21 );
+    v23 = (tagObjLock **)&v29;
     do
     {
-      if ( *v25 )
+      if ( *v23 )
       {
-        tagObjLock::LockExclusive(*v25);
+        tagObjLock::LockExclusive(*v23);
       }
       ++v6;
-      ++v25;
+      ++v23;
     }
     while ( !v6 );
-    v32 = 1;
+    v30 = 1;
   }
-  v26 = *(_DWORD *)(*(_QWORD *)(v7 + 480) + 4LL);
+  v24 = *(_DWORD *)(*(_QWORD *)(v7 + 480) + 4LL);
   _InterlockedAnd((volatile signed __int32 *)(*(_QWORD *)(v7 + 480) + 4LL), ~(a1 & 0x5DFF));
-  KeyContext = (PVOID)(a1 & (unsigned __int16)v26 & 0x5DFF);
-  v28 = (unsigned int)KeyContext | ((a1 & (unsigned __int16)*(_DWORD *)(*(_QWORD *)(v7 + 480) + 8LL) & 0x5DFF) << 16);
-  if ( v32 )
+  KeyContext = (PVOID)(a1 & (unsigned __int16)v24 & 0x5DFF);
+  v26 = (unsigned int)KeyContext | ((a1 & (unsigned __int16)*(_DWORD *)(*(_QWORD *)(v7 + 480) + 8LL) & 0x5DFF) << 16);
+  if ( v30 )
   {
-    if ( (_QWORD)v31 )
+    if ( (_QWORD)v29 )
     {
-      tagObjLock::UnLockExclusive((tagObjLock *)v31);
+      tagObjLock::UnLockExclusive((tagObjLock *)v29);
     }
     KeyContext = IoCompletionInformation.KeyContext;
     if ( IoCompletionInformation.KeyContext )
@@ -176,6 +174,6 @@ __int64 __fastcall NtUserGetQueueStatus(unsigned __int16 a1)
       }
     }
   }
-  UserSessionSwitchLeaveCrit(KeyContext, v22);
-  return v28;
+  UserSessionSwitchLeaveCrit(KeyContext, v20);
+  return v26;
 }

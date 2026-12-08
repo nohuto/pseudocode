@@ -51,7 +51,7 @@ NTSTATUS NtSetTimerResolution(ULONG DesiredTime, BOOLEAN SetResolution, PULONG A
   v8 = 0;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v10 = KeAbPreAcquire((__int64)&ExpTimeRefreshLock, 0LL, 0LL);
+  v10 = KeAbPreAcquire((__int64)&ExpTimeRefreshLock, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpTimeRefreshLock, 0LL) )
   {
@@ -136,7 +136,7 @@ NTSTATUS NtSetTimerResolution(ULONG DesiredTime, BOOLEAN SetResolution, PULONG A
     ExfTryToWakePushLock((volatile signed __int64 *)&ExpTimeRefreshLock);
   }
   KeAbPostRelease((ULONG_PTR)&ExpTimeRefreshLock);
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   Trees = 0LL;
   v16 = 0LL;
   if ( v23 )

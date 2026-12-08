@@ -39,5 +39,5 @@ __int64 __fastcall MiReleaseLoadLock(__int64 a1, int a2)
   {
     KiCheckForKernelApcDelivery(v4, v3, v5, v6);
   }
-  return KeLeaveCriticalRegionThread(a1);
+  return KeLeaveCriticalRegionThread();
 }

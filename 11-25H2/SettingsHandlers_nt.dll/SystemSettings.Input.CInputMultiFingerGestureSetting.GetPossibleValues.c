@@ -20,20 +20,18 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::GetPo
   int inited; // eax
   unsigned int v5; // ebx
   void *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  volatile signed __int64 *v10; // rbx
-  int v11; // edi
-  unsigned __int64 v12; // r9
-  __int64 v13; // rdx
-  __int64 v14; // rdi
-  __int64 v15; // r8
+  volatile signed __int64 *v8; // rbx
+  int v9; // edi
+  unsigned __int64 v10; // r9
+  __int64 v11; // rdx
+  __int64 v12; // rdi
+  __int64 v13; // r8
   int appended; // eax
-  int v17; // ebx
-  int v18; // eax
+  int v15; // ebx
+  int v16; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  volatile signed __int64 *v20; // [rsp+40h] [rbp+8h] BYREF
-  void *v21; // [rsp+48h] [rbp+10h] BYREF
+  volatile signed __int64 *v18; // [rsp+40h] [rbp+8h] BYREF
+  void *v19; // [rsp+48h] [rbp+10h] BYREF
 
   *a2 = 0LL;
   if ( !*((_BYTE *)this + 296) )
@@ -50,43 +48,40 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::GetPo
       return v5;
     }
   }
-  v20 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
-  v20 = 0LL;
+  v18 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
+  v18 = 0LL;
   v7 = operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-  v21 = v7;
-  v10 = 0LL;
+  v19 = v7;
+  v8 = 0LL;
   if ( v7 )
   {
-    v10 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                       (__int64)v7,
-                                       v8,
-                                       v9);
-    v21 = 0LL;
+    v8 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v7);
+    v19 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v21);
-  if ( v10 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v19);
+  if ( v8 )
   {
-    v20 = v10;
-    v11 = 0;
+    v18 = v8;
+    v9 = 0;
   }
   else
   {
-    v11 = -2147024882;
-    v10 = v20;
+    v9 = -2147024882;
+    v8 = v18;
   }
-  if ( v11 >= 0 )
+  if ( v9 >= 0 )
   {
-    v14 = 0LL;
+    v12 = 0LL;
     while ( 1 )
     {
-      v15 = *((_QWORD *)this + 33);
-      if ( (unsigned int)v14 >= 0xAAAAAAAAAAAAAAABuLL * ((*((_QWORD *)this + 34) - v15) >> 3) )
+      v13 = *((_QWORD *)this + 33);
+      if ( (unsigned int)v12 >= 0xAAAAAAAAAAAAAAABuLL * ((*((_QWORD *)this + 34) - v13) >> 3) )
       {
         break;
       }
-      appended = SystemSettings::DataModel::AppendStringToVector(*(const WCHAR **)(v15 + 24 * v14), (__int64)v10);
-      v17 = appended;
+      appended = SystemSettings::DataModel::AppendStringToVector(*(const WCHAR **)(v13 + 24 * v12), (__int64)v8);
+      v15 = appended;
       if ( appended < 0 )
       {
         wil::details::in1diag3::Return_Hr(
@@ -94,36 +89,36 @@ __int64 __fastcall SystemSettings::Input::CInputMultiFingerGestureSetting::GetPo
           93LL,
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpadgesturehandlers.cpp",
           (const char *)(unsigned int)appended);
-        v11 = v17;
+        v9 = v15;
         goto LABEL_20;
       }
-      v14 = (unsigned int)(v14 + 1);
-      v10 = v20;
+      v12 = (unsigned int)(v12 + 1);
+      v8 = v18;
     }
-    v18 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-            (__int64)v10,
+    v16 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
+            (__int64)v8,
             &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
             a2);
-    v11 = v18;
-    if ( v18 >= 0 )
+    v9 = v16;
+    if ( v16 >= 0 )
     {
-      v11 = 0;
+      v9 = 0;
       goto LABEL_20;
     }
-    v12 = (unsigned int)v18;
-    v13 = 96LL;
+    v10 = (unsigned int)v16;
+    v11 = 96LL;
   }
   else
   {
-    v12 = (unsigned int)v11;
-    v13 = 90LL;
+    v10 = (unsigned int)v9;
+    v11 = 90LL;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v13,
+    v11,
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpadgesturehandlers.cpp",
-    (const char *)v12);
+    (const char *)v10);
 LABEL_20:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
-  return (unsigned int)v11;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
+  return (unsigned int)v9;
 }

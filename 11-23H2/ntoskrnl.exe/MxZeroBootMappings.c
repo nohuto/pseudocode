@@ -57,7 +57,7 @@ LABEL_12:
       *(_QWORD *)v5 = v8;
       if ( v9 )
       {
-        MiWritePteShadow(v5, v8);
+        MiWritePteShadow(v5);
       }
       goto LABEL_4;
     }

@@ -96,7 +96,7 @@ LONG __fastcall MiReleaseCommitForResetPages(__int64 a1)
   MiUnlockWorkingSetExclusive(a1 + 1024, v12);
   if ( *(_QWORD *)&qword_140E369A0 && **(_DWORD **)&qword_140E369A0 && tlgKeywordOn(*(__int64 *)&qword_140E369A0, 4LL) )
   {
-    MiLogResetPagesCommitRelease(v16, a1, v9);
+    MiLogResetPagesCommitRelease(v16, a1);
   }
   KeForceDetachProcess(0LL, 0);
   return KeSetEvent(v14, 0, 0);

@@ -186,7 +186,7 @@ LABEL_23:
   LODWORD(v57) = 16;
   *(_QWORD *)((char *)&v58 + 4) = *((_QWORD *)v17 + 13);
   HIDWORD(v58) = 2048;
-  inited = ObpAllocateObject(&v57, 0LL, (__int64)v17, (__int128 *)&DestinationString, 224, &v51, 0LL);
+  inited = ObpAllocateObject(&v57, 0, (__int64)v17, (__int128 *)&DestinationString, 224, &v51, 0LL);
   if ( inited < 0 )
   {
     ObpReleaseLookupContext((__int64)&v52);

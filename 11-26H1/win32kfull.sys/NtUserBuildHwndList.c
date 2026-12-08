@@ -28,56 +28,50 @@ NTSTATUS NtUserBuildHwndList(
 {
   struct tagBWL *v11; // r15
   __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  int v15; // edx
-  int v16; // ecx
-  __int64 v17; // r8
-  __int64 v18; // rdx
-  _DWORD *v19; // rcx
-  unsigned int v20; // r14d
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rdx
+  _DWORD *v16; // rcx
+  unsigned int v17; // r14d
   struct tagWND *ThreadDesktopWindow; // rax
-  __int64 v22; // rax
-  __int64 v23; // rbx
-  __int64 v24; // rax
-  PVOID v25; // rcx
-  __int64 v26; // r8
-  __int64 v27; // r9
-  NTSTATUS v28; // edi
-  struct tagBWL *v30; // rax
-  ULONG v31; // r14d
-  PULONG v32; // rbx
-  __int64 v33; // r8
-  __int64 v34; // r9
-  int v35; // ecx
-  __int64 v36; // rdx
-  __int64 v37[2]; // [rsp+38h] [rbp-80h] BYREF
-  ULONG v38; // [rsp+48h] [rbp-70h]
-  char v39; // [rsp+4Ch] [rbp-6Ch]
-  _BYTE v40[8]; // [rsp+50h] [rbp-68h] BYREF
-  __int64 v41; // [rsp+58h] [rbp-60h]
-  _QWORD v42[2]; // [rsp+60h] [rbp-58h] BYREF
-  int v43; // [rsp+70h] [rbp-48h]
-  int v44; // [rsp+74h] [rbp-44h]
+  __int64 v19; // rax
+  __int64 v20; // rbx
+  __int64 v21; // rax
+  PVOID v22; // rcx
+  __int64 v23; // r8
+  __int64 v24; // r9
+  NTSTATUS v25; // edi
+  struct tagBWL *v27; // rax
+  ULONG v28; // r14d
+  PULONG v29; // rbx
+  int v30; // ecx
+  __int64 v31[2]; // [rsp+38h] [rbp-80h] BYREF
+  ULONG v32; // [rsp+48h] [rbp-70h]
+  char v33; // [rsp+4Ch] [rbp-6Ch]
+  _BYTE v34[8]; // [rsp+50h] [rbp-68h] BYREF
+  __int64 v35; // [rsp+58h] [rbp-60h]
+  _QWORD v36[2]; // [rsp+60h] [rbp-58h] BYREF
+  int v37; // [rsp+70h] [rbp-48h]
+  int v38; // [rsp+74h] [rbp-44h]
   __int64 CurrentProcess; // [rsp+78h] [rbp-40h]
-  PVOID v46; // [rsp+80h] [rbp-38h]
-  __int64 v47; // [rsp+88h] [rbp-30h]
+  PVOID v40; // [rsp+80h] [rbp-38h]
+  __int64 v41; // [rsp+88h] [rbp-30h]
   PVOID Object; // [rsp+C8h] [rbp+10h] BYREF
-  BOOL v49; // [rsp+D0h] [rbp+18h]
+  BOOL v43; // [rsp+D0h] [rbp+18h]
 
-  v49 = IncludeChildren;
+  v43 = IncludeChildren;
   Object = 0LL;
   v11 = 0LL;
-  v42[0] = 0LL;
-  v42[1] = 0LL;
-  v44 = 0;
-  EnterLeaveCritShared::EnterLeaveCritShared(v37, 1LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v40, v12, v13, v14);
-  v19 = *(_DWORD **)(W32GetUserSessionState(v16, v15, v17) + 21040);
-  v20 = 2 * (*v19 & 4 | 1);
-  if ( ExcludeImmersive && !(unsigned int)CallerCanSeeImmersiveWindows((__int64)v19) )
+  v36[0] = 0LL;
+  v36[1] = 0LL;
+  v38 = 0;
+  EnterLeaveCritShared::EnterLeaveCritShared(v31, 1LL);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v34, v12);
+  v16 = *(_DWORD **)(W32GetUserSessionState(v14, v13) + 21040);
+  v17 = 2 * (*v16 & 4 | 1);
+  if ( ExcludeImmersive && !(unsigned int)CallerCanSeeImmersiveWindows((__int64)v16) )
   {
-    v20 |= 0x10u;
+    v17 |= 0x10u;
   }
   if ( ParentWindowHandle )
   {
@@ -93,60 +87,60 @@ NTSTATUS NtUserBuildHwndList(
   }
   if ( ThreadId )
   {
-    v22 = PtiFromThreadId(ThreadId);
-    v23 = v22;
-    if ( !v22 )
+    v19 = PtiFromThreadId(ThreadId);
+    v20 = v19;
+    if ( !v19 )
     {
       goto LABEL_39;
     }
-    v24 = *(_QWORD *)(v22 + 488);
-    if ( !v24 )
+    v21 = *(_QWORD *)(v19 + 488);
+    if ( !v21 )
     {
       goto LABEL_39;
     }
-    ThreadDesktopWindow = *(struct tagWND **)(*(_QWORD *)(*(_QWORD *)(v24 + 8) + 24LL) + 112LL);
+    ThreadDesktopWindow = *(struct tagWND **)(*(_QWORD *)(*(_QWORD *)(v21 + 8) + 24LL) + 112LL);
   }
   else
   {
-    v23 = 0LL;
+    v20 = 0LL;
   }
   if ( DesktopHandle )
   {
-    LOBYTE(v18) = 1;
-    if ( (int)ValidateHdesk((__int64)DesktopHandle, v18, 1LL, (__int64)&Object) < 0 )
+    LOBYTE(v15) = 1;
+    if ( (int)ValidateHdesk((__int64)DesktopHandle, v15, 1LL, (__int64)&Object) < 0 )
     {
 LABEL_10:
-      v28 = STATUS_INVALID_HANDLE;
+      v25 = STATUS_INVALID_HANDLE;
       goto LABEL_11;
     }
-    v47 = 0LL;
-    v46 = Object;
-    v43 = 1;
-    CurrentProcess = PsGetCurrentProcess(v25, v18, v26, v27);
-    v28 = MapDesktop((__int64)v42, v36);
-    if ( v28 < 0 )
+    v41 = 0LL;
+    v40 = Object;
+    v37 = 1;
+    CurrentProcess = PsGetCurrentProcess(v22, v15, v23, v24);
+    v25 = MapDesktop((__int64)v36);
+    if ( v25 < 0 )
     {
-      v35 = 6;
+      v30 = 6;
       goto LABEL_30;
     }
     ThreadDesktopWindow = *(struct tagWND **)(*(_QWORD *)(*((_QWORD *)Object + 1) + 24LL) + 112LL);
   }
   if ( ThreadDesktopWindow )
   {
-    if ( !v49 )
+    if ( !v43 )
     {
       goto LABEL_17;
     }
-    v20 |= 1u;
+    v17 |= 1u;
     goto LABEL_28;
   }
   if ( !Object )
   {
-    ThreadDesktopWindow = (struct tagWND *)GetThreadDesktopWindow(v23, v18);
+    ThreadDesktopWindow = (struct tagWND *)GetThreadDesktopWindow(v20, v15);
     if ( !ThreadDesktopWindow )
     {
 LABEL_39:
-      v28 = STATUS_INVALID_HANDLE;
+      v25 = STATUS_INVALID_HANDLE;
       UserSetLastError(87);
       goto LABEL_11;
     }
@@ -154,50 +148,50 @@ LABEL_28:
     ThreadDesktopWindow = (struct tagWND *)*((_QWORD *)ThreadDesktopWindow + 14);
   }
 LABEL_17:
-  v30 = BuildHwndList(ThreadDesktopWindow, v20, v23, 0LL);
-  v11 = v30;
-  v37[0] = (__int64)v30;
-  if ( v30 )
+  v27 = BuildHwndList(ThreadDesktopWindow, v17, v20, 0);
+  v11 = v27;
+  v31[0] = (__int64)v27;
+  if ( v27 )
   {
-    v31 = ((*((_QWORD *)v30 + 1) - (_QWORD)v30 - 32LL) >> 3) + 1;
+    v28 = ((*((_QWORD *)v27 + 1) - (_QWORD)v27 - 32LL) >> 3) + 1;
     ProbeForWrite(HwndListInformation, 8LL * HwndListInformationLength, 4u);
-    v32 = ReturnLength;
+    v29 = ReturnLength;
     ProbeForWrite(ReturnLength, 4uLL, 1u);
-    if ( v31 > HwndListInformationLength )
+    if ( v28 > HwndListInformationLength )
     {
-      v28 = STATUS_BUFFER_TOO_SMALL;
+      v25 = STATUS_BUFFER_TOO_SMALL;
     }
     else
     {
-      RtlCopyToUser(HwndListInformation, (char *)v11 + 32, 8LL * v31);
-      v28 = 0;
+      RtlCopyToUser(HwndListInformation, (char *)v11 + 32, 8LL * v28);
+      v25 = 0;
     }
-    v37[1] = (__int64)v32;
-    v39 = 0;
-    RtlWriteULongToUser(v32, v31);
-    v38 = v31;
-    v39 = 1;
+    v31[1] = (__int64)v29;
+    v33 = 0;
+    RtlWriteULongToUser(v29, v28);
+    v32 = v28;
+    v33 = 1;
     goto LABEL_22;
   }
-  v28 = STATUS_INVALID_HANDLE;
-  v35 = 8;
+  v25 = STATUS_INVALID_HANDLE;
+  v30 = 8;
 LABEL_30:
-  UserSetLastError(v35);
+  UserSetLastError(v30);
 LABEL_22:
   if ( v11 )
   {
-    FreeHwndList(v11, v18, v33, v34);
+    FreeHwndList(v11, v15);
   }
-  v25 = Object;
+  v22 = Object;
   if ( Object )
   {
     ObfDereferenceObject(Object);
   }
 LABEL_11:
-  if ( v40[0] )
+  if ( v34[0] )
   {
-    --*(_DWORD *)(v41 + 28);
+    --*(_DWORD *)(v35 + 28);
   }
-  UserSessionSwitchLeaveCrit(v25, v18);
-  return v28;
+  UserSessionSwitchLeaveCrit(v22, v15);
+  return v25;
 }

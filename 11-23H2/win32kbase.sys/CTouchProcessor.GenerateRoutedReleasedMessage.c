@@ -25,7 +25,7 @@ void __fastcall CTouchProcessor::GenerateRoutedReleasedMessage(
   char v12; // dl
   char v13; // r8
   __int64 v14; // rdi
-  __int64 v15; // rsi
+  unsigned __int64 v15; // rsi
   CInputDest *v16; // rax
   char v17; // dl
   char v18; // dl

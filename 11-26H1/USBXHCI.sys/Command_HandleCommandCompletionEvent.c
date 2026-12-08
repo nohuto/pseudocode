@@ -87,11 +87,7 @@ char __fastcall Command_HandleCommandCompletionEvent(__int64 a1, __int64 a2)
       {
         break;
       }
-      v12 = XilCommand_GetCommandRingBufferLogicalAddress(
-              a1,
-              (__int64)v10,
-              (__int64)&WPP_07dbab66191e3ae246eda25bdcd833c6_Traceguids)
-          + 16LL * *((unsigned int *)v9 + 5);
+      v12 = XilCommand_GetCommandRingBufferLogicalAddress(a1) + 16LL * *((unsigned int *)v9 + 5);
       if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)v10 )
       {
         if ( WPP_GLOBAL_Control->AutoLogVerboseEnabled )

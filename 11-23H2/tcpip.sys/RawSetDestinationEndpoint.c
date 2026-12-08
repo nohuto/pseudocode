@@ -19,15 +19,13 @@ __int64 __fastcall RawSetDestinationEndpoint(__int64 a1, __int64 a2, __int64 a3,
   __int64 v11; // rdi
   volatile signed __int32 *v12; // rsi
   __int64 v13; // rdx
-  __int64 v14; // rdx
-  __int64 v15; // r8
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+60h] [rbp-20h] BYREF
-  __int64 v18; // [rsp+C0h] [rbp+40h] BYREF
-  __int64 v19; // [rsp+D0h] [rbp+50h] BYREF
+  __int64 v16; // [rsp+C0h] [rbp+40h] BYREF
+  __int64 v17; // [rsp+D0h] [rbp+50h] BYREF
 
   v5 = 0;
-  v19 = 0LL;
-  v18 = 0LL;
+  v17 = 0LL;
+  v16 = 0LL;
   memset(&LockHandle, 0, sizeof(LockHandle));
   v6 = 0;
   KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)a3, &LockHandle);
@@ -72,8 +70,8 @@ LABEL_16:
            0LL,
            (__int64 *)(a3 + 168),
            *(_QWORD *)(a3 + 56),
-           &v18,
-           &v19);
+           &v16,
+           &v17);
     if ( v6 < 0 )
     {
       if ( v11 )
@@ -83,23 +81,23 @@ LABEL_16:
       goto LABEL_19;
     }
     v5 = a5;
-    v10 = v18;
+    v10 = v16;
   }
   else
   {
     v10 = *(_QWORD *)(a3 + 120);
-    v18 = v10;
+    v16 = v10;
     v11 = 0LL;
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     v12 = (volatile signed __int32 *)(a3 + 16);
   }
-  RawContinueSetDestinationEndpoint(a3, v19, v10, v11, v5);
+  RawContinueSetDestinationEndpoint(a3, v17, v10, v11, v5);
   if ( a4 )
   {
 LABEL_19:
     if ( _InterlockedExchangeAdd(v12, 0xFFFFFFFF) == 1 )
     {
-      RawCleanupEndpoint((char *)a3, v14, v15);
+      RawCleanupEndpoint((char *)a3);
     }
   }
   return (unsigned int)v6;

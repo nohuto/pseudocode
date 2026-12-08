@@ -16,7 +16,7 @@ char *CmpLockCallbackListExclusive()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  result = (char *)KeAbPreAcquire((__int64)&CmpCallbackListLock, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)&CmpCallbackListLock, 0LL);
   v2 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&CmpCallbackListLock, 0LL) )
   {

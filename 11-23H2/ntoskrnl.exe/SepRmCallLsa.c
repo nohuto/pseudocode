@@ -42,26 +42,24 @@ NTSTATUS __fastcall SepRmCallLsa(__int64 a1)
   int v15; // eax
   NTSTATUS v16; // ebx
   _KEVENT *v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  _QWORD *v20; // rdx
-  __int64 *v21; // rcx
-  _KEVENT *v22; // rcx
-  __int64 v23; // rax
+  _QWORD *v18; // rdx
+  __int64 *v19; // rcx
+  _KEVENT *v20; // rcx
+  __int64 v21; // rax
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v28; // eax
-  bool v29; // zf
-  char v30[8]; // [rsp+20h] [rbp-60h] BYREF
+  int v26; // eax
+  bool v27; // zf
+  char v28[8]; // [rsp+20h] [rbp-60h] BYREF
   HANDLE Handle; // [rsp+28h] [rbp-58h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-50h] BYREF
-  _OWORD v33[3]; // [rsp+48h] [rbp-38h] BYREF
+  _OWORD v31[3]; // [rsp+48h] [rbp-38h] BYREF
 
   Handle = 0LL;
   v1 = SepRmAuditingEnabled;
-  memset(v33, 0, sizeof(v33));
+  memset(v31, 0, sizeof(v31));
   v3 = 1;
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( !AdtpRegisteredWithEtw )
@@ -80,7 +78,7 @@ NTSTATUS __fastcall SepRmCallLsa(__int64 a1)
   }
   if ( v1 )
   {
-    KiStackAttachProcess((_KPROCESS *)SepRmLsaCallProcess, 0, (__int64)v33);
+    KiStackAttachProcess((_KPROCESS *)SepRmLsaCallProcess, 0, (__int64)v31);
   }
   do
   {
@@ -123,28 +121,28 @@ LABEL_55:
         continue;
       }
       KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 136), &LockHandle);
-      v20 = (_QWORD *)(a1 + 16);
-      v21 = *(__int64 **)(a1 + 16);
-      if ( v21 == (__int64 *)(a1 + 16) )
+      v18 = (_QWORD *)(a1 + 16);
+      v19 = *(__int64 **)(a1 + 16);
+      if ( v19 == (__int64 *)(a1 + 16) )
       {
-        v22 = *(_KEVENT **)(a1 + 200);
-        if ( v22 )
+        v20 = *(_KEVENT **)(a1 + 200);
+        if ( v20 )
         {
-          KeSetEvent(v22, 0, 0);
+          KeSetEvent(v20, 0, 0);
         }
       }
-      else if ( *((_DWORD *)v21 + 13) == *(_DWORD *)(a1 + 184) + 1 )
+      else if ( *((_DWORD *)v19 + 13) == *(_DWORD *)(a1 + 184) + 1 )
       {
         v4 = *(_QWORD *)(a1 + 16);
-        v23 = *v21;
-        if ( (_QWORD *)v21[1] != v20 || *(__int64 **)(v23 + 8) != v21 )
+        v21 = *v19;
+        if ( (_QWORD *)v19[1] != v18 || *(__int64 **)(v21 + 8) != v19 )
         {
           goto LABEL_52;
         }
-        *v20 = v23;
-        *(_QWORD *)(v23 + 8) = v20;
+        *v18 = v21;
+        *(_QWORD *)(v21 + 8) = v18;
       }
-      KxReleaseQueuedSpinLock((signed __int64)&LockHandle, (__int64)v20, v18, v19);
+      KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
       OldIrql = LockHandle.OldIrql;
       if ( (_DWORD)KiIrqlFlags )
       {
@@ -156,10 +154,10 @@ LABEL_55:
         {
           CurrentPrcb = KeGetCurrentPrcb();
           SchedulerAssist = CurrentPrcb->SchedulerAssist;
-          v28 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-          v29 = (v28 & SchedulerAssist[5]) == 0;
-          SchedulerAssist[5] &= v28;
-          if ( v29 )
+          v26 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+          v27 = (v26 & SchedulerAssist[5]) == 0;
+          SchedulerAssist[5] &= v26;
+          if ( v27 )
           {
             KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
           }
@@ -182,16 +180,16 @@ LABEL_55:
     {
       v11 = KeGetCurrentThread();
       v12 = *(struct _LIST_ENTRY **)(v4 + 56);
-      v30[0] = 0;
+      v28[0] = 0;
       Blink = v11[1].WaitBlock[3].WaitListEntry.Blink;
       v11[1].WaitBlock[3].WaitListEntry.Blink = v12;
-      v14 = AdtpWriteToEtw(*(_QWORD *)(v4 + 24), v30);
+      v14 = AdtpWriteToEtw(*(_QWORD *)(v4 + 24), v28);
       KeGetCurrentThread()[1].WaitBlock[3].WaitListEntry.Blink = Blink;
       if ( v14 < 0 )
       {
         SepAdtLastAuditFailStatus = v14;
         _InterlockedIncrement(&SepAdtAuditFailureCount);
-        if ( !v30[0] )
+        if ( !v28[0] )
         {
           SepAuditFailed(v14);
         }
@@ -216,7 +214,7 @@ LABEL_55:
   while ( v3 );
   if ( v1 )
   {
-    KiUnstackDetachProcess((__int64 *)v33, 0);
+    KiUnstackDetachProcess((__int64 *)v31, 0);
   }
   return 0;
 }

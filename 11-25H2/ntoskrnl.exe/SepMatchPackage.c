@@ -33,7 +33,7 @@ int __fastcall SepMatchPackage(
     if ( v13 == 1 )
     {
       v14 = a4 & a2;
-      if ( !SepCanTokenMatchAllPackageSid(a1, a1) )
+      if ( !SepCanTokenMatchAllPackageSid(a1) )
       {
         *a8 |= v14;
         result = (int)a9;

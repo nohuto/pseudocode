@@ -19,7 +19,7 @@ __int64 __fastcall CBackstackManager::ApplicationChanged(__int64 a1, __int64 *a2
   int (__fastcall ***v9)(_QWORD, GUID *, __int64 *); // rdi
   int (__fastcall *v10)(_QWORD, GUID *, __int64 *); // rbx
   struct _FILETIME *v11; // r8
-  __int64 (__fastcall *v12)(__int64, __int64 *, int, __int64); // rax
+  __int64 (__fastcall *v12)(__int64, __int64 *, int); // rax
   unsigned int v13; // esi
   unsigned int v14; // esi
   unsigned int v15; // esi
@@ -45,14 +45,14 @@ __int64 __fastcall CBackstackManager::ApplicationChanged(__int64 a1, __int64 *a2
   Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v24);
   if ( v10(v9, &GUID_2ccdcaf2_ca4f_45b0_940b_d5b78a628060, &v24) >= 0 )
   {
-    v12 = *(__int64 (__fastcall **)(__int64, __int64 *, int, __int64))(*(_QWORD *)v24 + 24LL);
+    v12 = *(__int64 (__fastcall **)(__int64, __int64 *, int))(*(_QWORD *)v24 + 24LL);
     if ( v12 == CSwitcherNotificationService::ApplicationChanged )
     {
-      CSwitcherNotificationService::ApplicationChanged(v24, a2, a3, a4);
+      CSwitcherNotificationService::ApplicationChanged(v24, a2, a3);
     }
     else
     {
-      v12(v24, a2, a3, a4);
+      ((void (__fastcall *)(__int64, __int64 *, _QWORD, __int64))v12)(v24, a2, a3, a4);
     }
   }
   v13 = a3 - 1;

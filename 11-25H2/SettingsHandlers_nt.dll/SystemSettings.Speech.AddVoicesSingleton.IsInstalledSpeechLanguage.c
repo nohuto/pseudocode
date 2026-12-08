@@ -15,39 +15,25 @@ char __fastcall SystemSettings::Speech::AddVoicesSingleton::IsInstalledSpeechLan
   __int64 v3; // rbx
   __int64 v4; // rbp
   char v5; // si
-  void *v6; // r8
-  void **v7; // rdx
-  _QWORD *v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  void *v12[2]; // [rsp+28h] [rbp-30h] BYREF
-  unsigned __int64 v13; // [rsp+38h] [rbp-20h]
-  unsigned __int64 v14; // [rsp+40h] [rbp-18h]
+  _QWORD *v6; // rax
+  __int64 v7; // rdx
+  __int64 v8; // r8
+  void *v10[2]; // [rsp+28h] [rbp-30h] BYREF
 
   v4 = *((_QWORD *)&xmmword_18042E610 + 1);
   v3 = xmmword_18042E610;
   v5 = 0;
   while ( v3 != v4 )
   {
-    std::wstring::wstring((__int64)v12, v3);
-    v6 = (void *)v13;
-    if ( (unsigned __int64)a2[2] < v13 )
+    std::wstring::wstring((__int64)v10, v3);
+    v6 = std::wstring::c_str(a2);
+    if ( !(unsigned int)_o__wcsnicmp((__int64)v6, v7, v8) )
     {
-      v6 = a2[2];
-    }
-    v7 = v12;
-    if ( v14 > 7 )
-    {
-      v7 = (void **)v12[0];
-    }
-    v8 = std::wstring::c_str(a2, v7, v6);
-    if ( !(unsigned int)_o__wcsnicmp((__int64)v8, v9, v10) )
-    {
-      std::wstring::_Tidy_deallocate(v12);
+      std::wstring::_Tidy_deallocate(v10);
       v5 = 1;
       break;
     }
-    std::wstring::_Tidy_deallocate(v12);
+    std::wstring::_Tidy_deallocate(v10);
     v3 += 32LL;
   }
   std::wstring::_Tidy_deallocate(a2);

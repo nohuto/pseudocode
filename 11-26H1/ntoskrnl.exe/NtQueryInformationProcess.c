@@ -505,7 +505,7 @@ LABEL_24:
   {
     result = ObpReferenceObjectByHandleWithTag(
                (ULONG_PTR)v8,
-               0x1000u,
+               4096,
                (__int64)PsProcessType,
                PreviousMode,
                'yQsP',
@@ -567,7 +567,7 @@ LABEL_24:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -614,7 +614,7 @@ LABEL_24:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -680,7 +680,7 @@ LABEL_24:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x400u,
+                     1024,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -713,7 +713,7 @@ LABEL_24:
         case ProcessLdtInformation:
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x410u,
+                     1040,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -733,7 +733,7 @@ LABEL_24:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -781,7 +781,7 @@ LABEL_24:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -822,7 +822,7 @@ LABEL_24:
           }
           FullProcessImageName = ObpReferenceObjectByHandleWithTag(
                                    (ULONG_PTR)v8,
-                                   0x400u,
+                                   1024,
                                    (__int64)PsProcessType,
                                    PreviousMode,
                                    'yQsP',
@@ -861,7 +861,7 @@ LABEL_24:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -922,7 +922,7 @@ LABEL_24:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -993,7 +993,7 @@ LABEL_24:
           }
           FullProcessImageName = ObpReferenceObjectByHandleWithTag(
                                    (ULONG_PTR)v8,
-                                   0x1000u,
+                                   4096,
                                    (__int64)PsProcessType,
                                    PreviousMode,
                                    'yQsP',
@@ -1059,7 +1059,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x400u,
+                     1024,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1093,7 +1093,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1131,7 +1131,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1196,7 +1196,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1234,7 +1234,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x400u,
+                     1024,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1281,7 +1281,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x400u,
+                     1024,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1327,7 +1327,7 @@ LABEL_647:
           v216 = (PVOID)(v6 + 16);
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x400u,
+                     1024,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1482,7 +1482,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1541,7 +1541,7 @@ LABEL_647:
           {
             result = ObpReferenceObjectByHandleWithTag(
                        (ULONG_PTR)v8,
-                       0x400u,
+                       1024,
                        (__int64)PsProcessType,
                        PreviousMode,
                        'yQsP',
@@ -1653,7 +1653,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1727,7 +1727,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1778,7 +1778,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1837,7 +1837,7 @@ LABEL_647:
         case ProcessImageFileNameWin32:
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1949,7 +1949,7 @@ LABEL_647:
           v247[2] = v117;
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x400u,
+                     1024,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -1962,7 +1962,7 @@ LABEL_647:
           }
           v43 = ObpReferenceObjectByHandleWithTag(
                   v117,
-                  0x100020u,
+                  1048608,
                   (__int64)IoFileObjectType,
                   PreviousMode,
                   'yQsP',
@@ -2010,7 +2010,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -2058,7 +2058,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -2101,7 +2101,7 @@ LABEL_647:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -2158,7 +2158,7 @@ LABEL_343:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -2204,7 +2204,7 @@ LABEL_447:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      1,
                      'yQsP',
@@ -2373,7 +2373,7 @@ LABEL_456:
           {
             result = ObpReferenceObjectByHandleWithTag(
                        (ULONG_PTR)v8,
-                       0x1000u,
+                       4096,
                        (__int64)PsProcessType,
                        PreviousMode,
                        'yQsP',
@@ -2765,7 +2765,7 @@ LABEL_211:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x400u,
+                     1024,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -2807,7 +2807,7 @@ LABEL_211:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x400u,
+                     1024,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -2858,7 +2858,7 @@ LABEL_211:
           {
             v125 = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x440u,
+                     1088,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -2911,7 +2911,7 @@ LABEL_211:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x400u,
+                     1024,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -2937,7 +2937,7 @@ LABEL_211:
         case ProcessCommandLineInformation:
           FullProcessImageName = ObpReferenceObjectByHandleWithTag(
                                    (ULONG_PTR)v8,
-                                   0x1000u,
+                                   4096,
                                    (__int64)PsProcessType,
                                    PreviousMode,
                                    'yQsP',
@@ -2955,7 +2955,7 @@ LABEL_211:
           v229[0] = 0;
           v43 = ObpReferenceObjectByHandleWithTag(
                   (ULONG_PTR)v8,
-                  0x1000u,
+                  4096,
                   (__int64)PsProcessType,
                   PreviousMode,
                   'yQsP',
@@ -3005,7 +3005,7 @@ LABEL_211:
         case ProcessTelemetryIdInformation:
           FullProcessImageName = ObpReferenceObjectByHandleWithTag(
                                    (ULONG_PTR)v8,
-                                   0x1000u,
+                                   4096,
                                    (__int64)PsProcessType,
                                    PreviousMode,
                                    'yQsP',
@@ -3054,7 +3054,7 @@ LABEL_298:
               {
                 v43 = ObpReferenceObjectByHandleWithTag(
                         (ULONG_PTR)v8,
-                        0x1000u,
+                        4096,
                         (__int64)PsProcessType,
                         PreviousMode,
                         'yQsP',
@@ -3102,7 +3102,7 @@ LABEL_298:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3149,7 +3149,7 @@ LABEL_298:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3213,7 +3213,7 @@ LABEL_298:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3250,7 +3250,7 @@ LABEL_298:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3318,7 +3318,7 @@ LABEL_89:
           {
             result = ObpReferenceObjectByHandleWithTag(
                        (ULONG_PTR)v8,
-                       0x400u,
+                       1024,
                        (__int64)PsProcessType,
                        PreviousMode,
                        'yQsP',
@@ -3383,7 +3383,7 @@ LABEL_437:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3425,7 +3425,7 @@ LABEL_411:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3474,7 +3474,7 @@ LABEL_1011:
           memset_0(v295, 0, 0x1B8uLL);
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3522,7 +3522,7 @@ LABEL_1011:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3600,7 +3600,7 @@ LABEL_1011:
           {
             result = ObpReferenceObjectByHandleWithTag(
                        (ULONG_PTR)v8,
-                       0x400u,
+                       1024,
                        (__int64)PsProcessType,
                        PreviousMode,
                        'yQsP',
@@ -3661,7 +3661,7 @@ LABEL_1011:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      0,
                      'yQsP',
@@ -3692,7 +3692,7 @@ LABEL_1011:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3737,7 +3737,7 @@ LABEL_1011:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x418u,
+                     1048,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3765,7 +3765,7 @@ LABEL_823:
         case ProcessSubsystemProcess|ProcessEnableAlignmentFaultFixup:
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3793,7 +3793,7 @@ LABEL_823:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3841,7 +3841,7 @@ LABEL_533:
           v235 = 0LL;
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -3967,7 +3967,7 @@ LABEL_533:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -4007,7 +4007,7 @@ LABEL_533:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -4153,7 +4153,7 @@ LABEL_34:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -4200,7 +4200,7 @@ LABEL_950:
           }
           result = ObpReferenceObjectByHandleWithTag(
                      (ULONG_PTR)v8,
-                     0x1000u,
+                     4096,
                      (__int64)PsProcessType,
                      PreviousMode,
                      'yQsP',
@@ -4305,7 +4305,7 @@ LABEL_950:
     }
     result = ObpReferenceObjectByHandleWithTag(
                (ULONG_PTR)v8,
-               0x1000u,
+               4096,
                (__int64)PsProcessType,
                PreviousMode,
                'yQsP',
@@ -4377,7 +4377,7 @@ LABEL_950:
   v206[0] = v20;
   result = ObpReferenceObjectByHandleWithTag(
              (ULONG_PTR)v8,
-             0x1000u,
+             4096,
              (__int64)PsProcessType,
              PreviousMode,
              'yQsP',

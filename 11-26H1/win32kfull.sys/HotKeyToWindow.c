@@ -7,19 +7,19 @@
  *     <none>
  */
 
-__int64 __fastcall HotKeyToWindow(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall HotKeyToWindow(__int64 a1, __int64 a2)
 {
-  int v4; // ebx
+  int v2; // ebx
   __int64 i; // rdx
 
-  v4 = a1;
-  for ( i = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 13944); ; i = *(_QWORD *)(i + 16) )
+  v2 = a1;
+  for ( i = *(_QWORD *)(W32GetUserSessionState(a1, a2) + 13944); ; i = *(_QWORD *)(i + 16) )
   {
     if ( !i )
     {
       return 0LL;
     }
-    if ( *(_DWORD *)(i + 8) == v4 )
+    if ( *(_DWORD *)(i + 8) == v2 )
     {
       break;
     }

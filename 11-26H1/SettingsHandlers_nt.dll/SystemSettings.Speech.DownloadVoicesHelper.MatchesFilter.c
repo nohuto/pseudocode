@@ -14,42 +14,40 @@
 __int64 __fastcall SystemSettings::Speech::DownloadVoicesHelper::MatchesFilter(__int64 a1, __int64 a2)
 {
   int AlternateNames; // eax
-  __int64 v4; // rdx
-  unsigned int v5; // ebx
-  __int64 v6; // rbx
-  __int64 v7; // rdi
-  __int64 v8; // rax
-  __int64 v9; // rax
-  __int64 v10; // rdx
-  unsigned __int64 v11; // r8
-  int v13[4]; // [rsp+20h] [rbp-28h] BYREF
-  __int64 v14; // [rsp+30h] [rbp-18h]
+  unsigned int v4; // ebx
+  __int64 v5; // rbx
+  __int64 v6; // rdi
+  __int64 v7; // rax
+  __int64 v8; // rdx
+  unsigned __int64 v9; // r8
+  int v11[4]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v12; // [rsp+30h] [rbp-18h]
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
 
-  *(_OWORD *)v13 = 0LL;
-  v14 = 0LL;
-  AlternateNames = SystemSettings::Speech::DownloadVoicesHelper::GetAlternateNames(a2, (__int64 *)v13);
-  v5 = AlternateNames;
+  *(_OWORD *)v11 = 0LL;
+  v12 = 0LL;
+  AlternateNames = SystemSettings::Speech::DownloadVoicesHelper::GetAlternateNames(a2, (__int64 *)v11);
+  v4 = AlternateNames;
   if ( AlternateNames >= 0 )
   {
-    v6 = *(_QWORD *)v13;
-    v7 = *(_QWORD *)&v13[2];
-    while ( v6 != v7 )
+    v5 = *(_QWORD *)v11;
+    v6 = *(_QWORD *)&v11[2];
+    while ( v5 != v6 )
     {
-      v8 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v6, v4, *(_QWORD *)(a1 + 16));
-      v9 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1, v8);
-      if ( v11 >= *(_QWORD *)(v6 + 16) )
+      std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v5);
+      v7 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a1);
+      if ( v9 >= *(_QWORD *)(v5 + 16) )
       {
-        v11 = *(_QWORD *)(v6 + 16);
+        v9 = *(_QWORD *)(v5 + 16);
       }
-      if ( !(unsigned int)_o__wcsnicmp(v9, v10, v11) )
+      if ( !(unsigned int)_o__wcsnicmp(v7, v8, v9) )
       {
-        v5 = 0;
+        v4 = 0;
         goto LABEL_11;
       }
-      v6 += 32LL;
+      v5 += 32LL;
     }
-    v5 = -2147467259;
+    v4 = -2147467259;
   }
   else
   {
@@ -60,6 +58,6 @@ __int64 __fastcall SystemSettings::Speech::DownloadVoicesHelper::MatchesFilter(_
       (const char *)(unsigned int)AlternateNames);
   }
 LABEL_11:
-  std::vector<std::wstring>::_Tidy((__int64)v13);
-  return v5;
+  std::vector<std::wstring>::_Tidy((__int64)v11);
+  return v4;
 }

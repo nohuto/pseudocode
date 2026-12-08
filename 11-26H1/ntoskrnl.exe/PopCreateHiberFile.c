@@ -174,7 +174,7 @@ __int64 __fastcall PopCreateHiberFile(__int64 a1)
     {
       Status = ObpReferenceObjectByHandleWithTag(
                  (ULONG_PTR)FileHandle,
-                 3u,
+                 3,
                  (__int64)IoFileObjectType,
                  0,
                  'bHoP',

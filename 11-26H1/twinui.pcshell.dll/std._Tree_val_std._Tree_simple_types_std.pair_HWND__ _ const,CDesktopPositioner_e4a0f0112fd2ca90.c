@@ -38,9 +38,7 @@ __int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * con
   __int64 v18; // [rsp+38h] [rbp+10h] BYREF
 
   v18 = a2;
-  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-    &v18,
-    a2);
+  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v18);
   v4 = *(_QWORD *)(v3 + 16);
   if ( !*(_BYTE *)(*(_QWORD *)v3 + 25LL) )
   {

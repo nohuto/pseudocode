@@ -15,7 +15,7 @@ __int64 __fastcall xxxSetWindowWord(struct tagWND *a1, int a2, unsigned __int16 
   unsigned __int64 v4; // r15
   char v6; // bl
   __int64 v7; // r8
-  __int64 v8; // rdx
+  unsigned __int64 v8; // rdx
   int v9; // ecx
   unsigned __int64 v10; // rcx
   __int64 CurrentProcessWin32Process; // rax
@@ -33,25 +33,23 @@ __int64 __fastcall xxxSetWindowWord(struct tagWND *a1, int a2, unsigned __int16 
   __int64 v23; // rax
   __int64 v24; // rcx
   __int64 v25; // rax
-  int v26; // ecx
+  __int64 v26; // rcx
   __int64 v27; // rsi
-  int v28; // ecx
-  int v29; // edx
-  __int64 v30; // r8
-  __int64 v31; // rdx
-  bool v32; // sf
-  int v33; // ecx
+  __int64 v28; // rcx
+  __int64 v29; // rdx
+  __int64 v30; // rdx
+  bool v31; // sf
+  int v32; // ecx
   unsigned __int16 ULongFromUser; // di
-  unsigned __int64 v35; // rdx
-  __int64 v36; // rcx
-  unsigned int v37; // edi
-  int *v38; // rsi
-  __int64 UserSessionState; // rax
-  __int64 v40; // rcx
-  unsigned __int64 v41; // r8
-  unsigned __int16 *v42; // rax
-  __int64 v43; // rcx
-  __int64 v44; // [rsp+28h] [rbp-40h]
+  unsigned __int64 v34; // rdx
+  __int64 v35; // rcx
+  unsigned int v36; // edi
+  int *v37; // rsi
+  __int64 v38; // rcx
+  unsigned __int64 v39; // r8
+  unsigned __int16 *v40; // rax
+  __int64 v41; // rcx
+  __int64 v42; // [rsp+28h] [rbp-40h]
 
   v3 = a3;
   v4 = a2;
@@ -61,7 +59,7 @@ __int64 __fastcall xxxSetWindowWord(struct tagWND *a1, int a2, unsigned __int16 
     goto LABEL_70;
   }
   v7 = *((_QWORD *)a1 + 5);
-  LODWORD(v8) = v4;
+  v8 = v4;
   if ( (*(_BYTE *)(v7 + 18) & 1) != 0 )
   {
     if ( v4 >= 8 && (v4 & 0x80000000) != 0LL || v4 > 0x16 && (int)v4 < 30 )
@@ -110,67 +108,65 @@ LABEL_19:
         KeAttachProcess(**(PRKPROCESS **)(*((_QWORD *)a1 + 2) + 456LL));
         v6 = 1;
 LABEL_52:
-        v32 = (v4 & 0x80000000) != 0LL;
+        v31 = (v4 & 0x80000000) != 0LL;
 LABEL_53:
-        if ( !v32 )
+        if ( !v31 )
         {
-          v35 = (unsigned int)(*(_DWORD *)(*((_QWORD *)a1 + 5) + 200LL) + *(_DWORD *)(*((_QWORD *)a1 + 5) + 248LL));
-          if ( (unsigned __int64)(unsigned int)v4 + 2 <= v35 )
+          v34 = (unsigned int)(*(_DWORD *)(*((_QWORD *)a1 + 5) + 200LL) + *(_DWORD *)(*((_QWORD *)a1 + 5) + 248LL));
+          if ( (unsigned __int64)(unsigned int)v4 + 2 <= v34 )
           {
-            v36 = *(_QWORD *)(*((_QWORD *)a1 + 17) + 8LL);
-            if ( _bittest16((const signed __int16 *)(v36 + 6), 8u) )
+            v35 = *(_QWORD *)(*((_QWORD *)a1 + 17) + 8LL);
+            if ( _bittest16((const signed __int16 *)(v35 + 6), 8u) )
             {
-              v37 = 0;
-              v38 = gDefaultServerClasses;
+              v36 = 0;
+              v37 = gDefaultServerClasses;
               while ( 1 )
               {
-                UserSessionState = W32GetUserSessionState(v36, v35, v7);
-                v7 = ((unsigned int)*v38 >> 3) & 0x1F;
-                v35 = *(_QWORD *)(UserSessionState + 21040);
-                v36 = *(_QWORD *)(*((_QWORD *)a1 + 17) + 8LL);
-                if ( *(_WORD *)v36 == *(_WORD *)(v35 + 2 * v7 + 868) )
+                v34 = *(_QWORD *)(W32GetUserSessionState(v35, v34) + 21040);
+                v35 = *(_QWORD *)(*((_QWORD *)a1 + 17) + 8LL);
+                if ( *(_WORD *)v35 == *(_WORD *)(v34 + 2LL * (((unsigned int)*v37 >> 3) & 0x1F) + 868) )
                 {
                   break;
                 }
-                ++v37;
-                v38 += 12;
-                if ( v37 >= 5 )
+                ++v36;
+                v37 += 12;
+                if ( v36 >= 5 )
                 {
                   goto LABEL_64;
                 }
               }
-              if ( (int)v4 < gDefaultServerClasses[12 * v37 + 6] )
+              if ( (int)v4 < gDefaultServerClasses[12 * v36 + 6] )
               {
-                if ( (*v38 & 0xF8) == 0xB0 )
+                if ( (*v37 & 0xF8) == 0xB0 )
                 {
                   MicrosoftTelemetryAssertTriggeredArgsKM("IXPTellMeIf", 0x20000, 370);
                 }
-                v33 = 5;
+                v32 = 5;
                 goto LABEL_43;
               }
             }
 LABEL_64:
-            v40 = *((_QWORD *)a1 + 5);
-            v41 = *(unsigned int *)(v40 + 248);
-            if ( v4 + 2 <= v41 )
+            v38 = *((_QWORD *)a1 + 5);
+            v39 = *(unsigned int *)(v38 + 248);
+            if ( v4 + 2 <= v39 )
             {
-              v43 = *((_QWORD *)a1 + 35);
-              ULongFromUser = *(_WORD *)(v43 + v4);
-              *(_WORD *)(v43 + v4) = v3;
+              v41 = *((_QWORD *)a1 + 35);
+              ULongFromUser = *(_WORD *)(v41 + v4);
+              *(_WORD *)(v41 + v4) = v3;
             }
             else
             {
-              v42 = (unsigned __int16 *)(*(_QWORD *)(v40 + 296) + (int)v4 - (int)v41);
-              ULongFromUser = *v42;
-              *v42 = v3;
+              v40 = (unsigned __int16 *)(*(_QWORD *)(v38 + 296) + (int)v4 - (int)v39);
+              ULongFromUser = *v40;
+              *v40 = v3;
             }
             goto LABEL_67;
           }
         }
 LABEL_42:
-        v33 = 1413;
+        v32 = 1413;
 LABEL_43:
-        UserSetLastError(v33);
+        UserSetLastError(v32);
         if ( v6 )
         {
           KeDetachProcess();
@@ -240,21 +236,21 @@ LABEL_70:
   {
     goto LABEL_42;
   }
-  v27 = *(_QWORD *)(W32GetUserSessionState(v26, v8, v7) + 21040);
+  v27 = *(_QWORD *)(W32GetUserSessionState(v26, v8) + 21040);
   v28 = *(unsigned __int16 *)(*((_QWORD *)a1 + 5) + 42LL);
-  if ( (int)v4 >= *(unsigned __int16 *)(v27 + 2LL * ((v28 & 0xFFFF2FFF) - 666) + 328)
-                - *(unsigned __int16 *)(W32GetUserSessionState(v28, v29, v30) + 72444) )
+  if ( (int)v4 >= *(unsigned __int16 *)(v27 + 2LL * (((unsigned int)v28 & 0xFFFF2FFF) - 666) + 328)
+                - *(unsigned __int16 *)(W32GetUserSessionState(v28, v29) + 72444) )
   {
     goto LABEL_52;
   }
-  v31 = *((_QWORD *)a1 + 5);
-  if ( (*(_WORD *)(v31 + 42) & 0x2FFF) != 0x2A1 )
+  v30 = *((_QWORD *)a1 + 5);
+  if ( (*(_WORD *)(v30 + 42) & 0x2FFF) != 0x2A1 )
   {
-    if ( (*(_WORD *)(v31 + 42) & 0x2FFF) != 0x2A7 )
+    if ( (*(_WORD *)(v30 + 42) & 0x2FFF) != 0x2A7 )
     {
       goto LABEL_42;
     }
-    v32 = (v4 & 0x80000000) != 0LL;
+    v31 = (v4 & 0x80000000) != 0LL;
     if ( (_DWORD)v4 )
     {
       goto LABEL_42;
@@ -265,11 +261,11 @@ LABEL_70:
   {
     goto LABEL_42;
   }
-  v44 = **(_QWORD **)(v31 + 296);
-  if ( v44 && v44 != -1 )
+  v42 = **(_QWORD **)(v30 + 296);
+  if ( v42 && v42 != -1 )
   {
-    ULongFromUser = RtlReadULongFromUser((unsigned int *)(v44 + 8));
-    *(_DWORD *)(v44 + 8) = v3;
+    ULongFromUser = RtlReadULongFromUser((unsigned int *)(v42 + 8));
+    *(_DWORD *)(v42 + 8) = v3;
 LABEL_67:
     if ( v6 )
     {

@@ -399,7 +399,7 @@ LABEL_115:
       CurrentThread = KeGetCurrentThread();
       v38 = GuidEntryByGuid + 83;
       --CurrentThread->KernelApcDisable;
-      v39 = KeAbPreAcquire((__int64)(GuidEntryByGuid + 83), 0LL, 0LL);
+      v39 = KeAbPreAcquire((__int64)(GuidEntryByGuid + 83), 0LL);
       v40 = v39;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v38, 0LL) )
       {

@@ -20,26 +20,23 @@ NTSTATUS NtCreateRegistryTransaction(
         POBJECT_ATTRIBUTES ObjAttributes,
         ULONG CreateOptions)
 {
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  char v11; // r15
+  BOOLEAN v8; // r15
   char PreviousMode; // si
   NTSTATUS inserted; // edi
-  _OWORD *v14; // rcx
-  int v16; // [rsp+20h] [rbp-A8h]
+  _OWORD *v11; // rcx
+  int v13; // [rsp+20h] [rbp-A8h]
   HANDLE Handle; // [rsp+60h] [rbp-68h] BYREF
   PVOID Object; // [rsp+68h] [rbp-60h] BYREF
-  __int128 v19; // [rsp+70h] [rbp-58h] BYREF
-  __int64 v20; // [rsp+80h] [rbp-48h]
+  __int128 v16; // [rsp+70h] [rbp-58h] BYREF
+  __int64 v17; // [rsp+80h] [rbp-48h]
 
-  v19 = 0LL;
-  v20 = 0LL;
+  v16 = 0LL;
+  v17 = 0LL;
   Object = 0LL;
   Handle = 0LL;
-  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v19);
-  v11 = CmpAcquireShutdownRundown(v9, v8, v10);
-  if ( v11 )
+  CmpInitializeThreadInfo((_KAFFINITY_EX *)&v16);
+  v8 = CmpAcquireShutdownRundown();
+  if ( v8 )
   {
     if ( CreateOptions )
     {
@@ -61,7 +58,7 @@ NTSTATUS NtCreateRegistryTransaction(
                    CmRegistryTransactionType,
                    ObjAttributes,
                    PreviousMode,
-                   v16,
+                   v13,
                    32,
                    0,
                    0,
@@ -69,14 +66,14 @@ NTSTATUS NtCreateRegistryTransaction(
                    0LL);
       if ( inserted >= 0 )
       {
-        v14 = Object;
+        v11 = Object;
         *(_OWORD *)Object = 0LL;
-        v14[1] = 0LL;
-        *(_QWORD *)v14 = 0LL;
-        *((_QWORD *)v14 + 2) = 0LL;
-        *((_QWORD *)v14 + 3) = 0LL;
-        *((_QWORD *)v14 + 1) = 0LL;
-        inserted = ObInsertObjectEx(v14, 0LL, DesiredAccess, 0, 0, 0LL, (__int64 *)&Handle);
+        v11[1] = 0LL;
+        *(_QWORD *)v11 = 0LL;
+        *((_QWORD *)v11 + 2) = 0LL;
+        *((_QWORD *)v11 + 3) = 0LL;
+        *((_QWORD *)v11 + 1) = 0LL;
+        inserted = ObInsertObjectEx(v11, 0LL, DesiredAccess, 0, 0, 0LL, (__int64 *)&Handle);
         Object = 0LL;
         if ( inserted >= 0 )
         {
@@ -106,10 +103,10 @@ NTSTATUS NtCreateRegistryTransaction(
   {
     ObfDereferenceObject(Object);
   }
-  if ( v11 )
+  if ( v8 )
   {
     CmpReleaseShutdownRundown();
   }
-  CmCleanupThreadInfo((_KAFFINITY_EX **)&v19);
+  CmCleanupThreadInfo((_KAFFINITY_EX **)&v16);
   return inserted;
 }

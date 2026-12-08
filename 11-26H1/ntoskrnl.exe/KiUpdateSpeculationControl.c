@@ -410,7 +410,7 @@ LABEL_26:
     __writemsr(0x49u, 1uLL);
     if ( (v1 & 8) == 0 )
     {
-      KiFlushCurrentRsb(73LL, 0LL);
+      KiFlushCurrentRsb();
     }
     v6 = v55;
     CurrentPrcb->BpbState.AllFlags &= 0xFFDBu;
@@ -502,7 +502,7 @@ LABEL_97:
     _InterlockedOr16(&CurrentPrcb->PairRegister, 2u);
     goto LABEL_35;
   }
-  updated = KiUpdateStibpPairing(a1, v6);
+  updated = KiUpdateStibpPairing((_KPROCESS *)a1);
   v38 = CurrentPrcb->BpbRetpolineExitSpecCtrl;
   v39 = v15 & 0xFFFC;
   CurrentPrcb->BpbTrappedRetpolineExitSpecCtrl ^= ((unsigned __int8)v38 ^ (unsigned __int8)CurrentPrcb->BpbTrappedRetpolineExitSpecCtrl) & 3;

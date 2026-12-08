@@ -17,7 +17,7 @@ __int64 __fastcall winrt::impl::root_implements_std::experimental::coroutine_tra
   signed __int64 v4; // rtt
   unsigned __int32 v6; // ebx
 
-  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 8, 0LL, a1 + 8);
+  v1 = std::_Atomic_storage<unsigned __int64,8>::load(a1 + 8, 0LL);
   while ( v1 >= 0 )
   {
     v3 = v1 - 1;

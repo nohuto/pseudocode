@@ -25,7 +25,7 @@ unsigned __int64 __fastcall KiTraceCpuPartitionRundown(char a1)
   v4 = v3;
   if ( a1 )
   {
-    result = ExSaAllocate(v3, 0, 1967352139LL);
+    result = ExSaAllocate(v3, 0);
     v6 = result;
     if ( result == -1LL )
     {

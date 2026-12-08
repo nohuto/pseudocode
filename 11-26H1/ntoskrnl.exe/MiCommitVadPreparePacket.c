@@ -62,7 +62,7 @@ __int64 __fastcall MiCommitVadPreparePacket(__int64 a1, __int64 a2, __int64 a3, 
   *(_QWORD *)(v14 + 32) = PteAddress;
   v18 = MiGetPteAddress(v13);
   *(_QWORD *)(v19 + 16) = v18;
-  v21 = MiGetPteAddress(v20 + ((a3 - 1) | 0xFFF), v18);
+  v21 = MiGetPteAddress(v20 + ((a3 - 1) | 0xFFF));
   v22[3] = v21;
   v22[25] = ((v21 - v23) >> 3) + 1;
   *v22 = (char *)Process + 1024;

@@ -562,8 +562,7 @@ LABEL_162:
            this,
            *(const struct CVisual **)a3,
            *(const struct CShape **)(a3 + 8),
-           (const struct CMILMatrix *)v11,
-           (enum D2D1_ANTIALIAS_MODE)(*((_DWORD *)this + 84) != 0));
+           (const struct CMILMatrix *)v11);
   v5 = v103;
   if ( v103 < 0 )
   {

@@ -58,7 +58,7 @@ int __cdecl vsnwprintf_l(
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return -1;
   }
 }

@@ -42,7 +42,7 @@ unsigned __int64 __fastcall AleReleseDeactivateNotifyContext(volatile signed __i
         ExFreePoolWithTag(v4, 0);
       }
     }
-    InetInspectDereferenceEndpoint(*((_QWORD *)v2 + 2), *((unsigned int *)v2 + 6));
+    InetInspectDereferenceEndpoint(*((_QWORD *)v2 + 2), *((_DWORD *)v2 + 6));
     return WfpPoolFree((void **)&v6);
   }
   return result;

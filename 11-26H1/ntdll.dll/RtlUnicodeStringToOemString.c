@@ -18,20 +18,19 @@ NTSTATUS __stdcall RtlUnicodeStringToOemString(
   ULONG v5; // edx
   PVOID *p_Buffer; // rdi
   NTSTATUS result; // eax
-  char v8; // cl
   ULONG BytesInUnicodeString; // edx
   WCHAR *UnicodeString; // r8
-  ULONG v11; // r10d
-  CHAR *v12; // r11
-  _CPTABLEINFO *v13; // rcx
-  int v14; // ebx
-  unsigned __int16 v15; // dx
-  signed __int32 v16[8]; // [rsp+0h] [rbp-68h] BYREF
-  NTSTATUS v17; // [rsp+30h] [rbp-38h]
+  ULONG v10; // r10d
+  CHAR *v11; // r11
+  _CPTABLEINFO *v12; // rcx
+  int v13; // ebx
+  unsigned __int16 v14; // dx
+  signed __int32 v15[8]; // [rsp+0h] [rbp-68h] BYREF
+  NTSTATUS v16; // [rsp+30h] [rbp-38h]
   ULONG BytesInCustomCPString; // [rsp+78h] [rbp+10h] BYREF
-  BOOLEAN v19; // [rsp+80h] [rbp+18h]
+  BOOLEAN v18; // [rsp+80h] [rbp+18h]
 
-  v19 = AllocateDestinationString;
+  v18 = AllocateDestinationString;
   BytesInCustomCPString = 0;
   RtlUnicodeToMultiByteSize(&BytesInCustomCPString, SourceString->Buffer, SourceString->Length);
   v5 = BytesInCustomCPString + 1;
@@ -46,29 +45,29 @@ NTSTATUS __stdcall RtlUnicodeStringToOemString(
              v5,
              &DestinationString->Buffer,
              &DestinationString->MaximumLength);
-  v17 = result;
+  v16 = result;
   if ( result >= 0 )
   {
-    if ( (unsigned __int8)RtlpIsUtf8Process(v8) )
+    if ( RtlpIsUtf8Process() )
     {
-      v13 = (_CPTABLEINFO *)&Utf8TableInfo;
+      v12 = (_CPTABLEINFO *)&Utf8TableInfo;
     }
     else
     {
-      _InterlockedOr(v16, 0);
-      v13 = &GlobalRtlNlsState;
+      _InterlockedOr(v15, 0);
+      v12 = &GlobalRtlNlsState;
     }
-    v14 = RtlUnicodeToCustomCPN(v13, v12, v11, &BytesInCustomCPString, UnicodeString, BytesInUnicodeString);
-    v17 = v14;
-    if ( v14 >= 0 )
+    v13 = RtlUnicodeToCustomCPN(v12, v11, v10, &BytesInCustomCPString, UnicodeString, BytesInUnicodeString);
+    v16 = v13;
+    if ( v13 >= 0 )
     {
-      v15 = BytesInCustomCPString;
+      v14 = BytesInCustomCPString;
       *((_BYTE *)*p_Buffer + BytesInCustomCPString) = 0;
-      DestinationString->Length = v15;
-      v14 = 0;
-      v17 = 0;
+      DestinationString->Length = v14;
+      v13 = 0;
+      v16 = 0;
     }
-    if ( v14 < 0 )
+    if ( v13 < 0 )
     {
       if ( AllocateDestinationString )
       {
@@ -77,7 +76,7 @@ NTSTATUS __stdcall RtlUnicodeStringToOemString(
         DestinationString->MaximumLength = 0;
       }
     }
-    return v14;
+    return v13;
   }
   return result;
 }

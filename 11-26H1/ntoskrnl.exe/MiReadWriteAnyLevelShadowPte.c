@@ -25,25 +25,23 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
   ULONG_PTR v14; // r15
   unsigned __int64 v15; // rax
   int v17; // ecx
-  int v18; // eax
-  __int64 v19; // [rsp+30h] [rbp-38h] BYREF
   ULONG_PTR BugCheckParameter2; // [rsp+38h] [rbp-30h]
-  __int128 v21; // [rsp+40h] [rbp-28h]
-  __int64 v22; // [rsp+50h] [rbp-18h]
-  unsigned __int8 v23; // [rsp+B8h] [rbp+50h] BYREF
+  __int128 v19; // [rsp+40h] [rbp-28h]
+  __int64 v20; // [rsp+50h] [rbp-18h]
+  unsigned __int8 v21; // [rsp+B8h] [rbp+50h] BYREF
 
-  v22 = 0LL;
+  v20 = 0LL;
   BugCheckParameter2 = 0LL;
   v7 = a2;
   Process = KeGetCurrentThread()->ApcState.Process;
-  v21 = 0LL;
+  v19 = 0LL;
   for ( i = Process[2].KernelWaitTime; v7 < 4; ++v7 )
   {
     *(&BugCheckParameter2 + v7) = a1;
     a1 = ((a1 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL;
   }
   v10 = 17;
-  v23 = 17;
+  v21 = 17;
   v11 = (__int64 *)i;
   BugCheckParameter4 = 0LL;
   while ( 1 )
@@ -60,8 +58,8 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
       {
         MiUnmapPageInHyperSpaceWorker(i, v10, 0x80000000);
       }
-      v15 = MiMapPageInHyperSpaceWorker((BugCheckParameter4 >> 12) & 0xFFFFFFFFFFLL, &v23, 0x80000000);
-      v10 = v23;
+      v15 = MiMapPageInHyperSpaceWorker((BugCheckParameter4 >> 12) & 0xFFFFFFFFFFLL, &v21, 0x80000000);
+      v10 = v21;
       i = v15;
       v11 = (__int64 *)(v15 + 8LL * (((unsigned int)v14 >> 3) & 0x1FF));
     }
@@ -88,17 +86,14 @@ ULONG_PTR __fastcall MiReadWriteAnyLevelShadowPte(unsigned __int64 a1, int a2, i
     a4 |= 0x100uLL;
   }
   v17 = 0;
-  v19 = a4;
   if ( (unsigned __int64)v11 >= 0xFFFFF6FB7DBED000uLL && (unsigned __int64)v11 <= 0xFFFFF6FB7DBED7F8uLL )
   {
-    v18 = MiSanitizeShadowPxe(0LL, (__int64)&v19);
-    a4 = v19;
-    v17 = v18;
+    v17 = MiSanitizeShadowPxe();
   }
   *v11 = a4;
   if ( v17 )
   {
-    MiWritePteShadow((__int64)v11, a4);
+    MiWritePteShadow((__int64)v11);
   }
 LABEL_14:
   if ( v10 != 17 )

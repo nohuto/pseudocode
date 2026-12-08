@@ -9,57 +9,57 @@
  *     HalpInterruptSetProblemEx
  */
 
-__int64 __fastcall HalpInterruptFindBestRouting(int *a1, __int64 a2, __int64 a3)
+__int64 __fastcall HalpInterruptFindBestRouting(int *a1, __int64 a2)
 {
-  ULONG_PTR *v3; // rax
-  __int64 v4; // r9
-  _DWORD *v5; // r10
-  unsigned int v6; // ecx
-  __int64 v7; // rbx
-  ULONG_PTR *v8; // rdx
-  int v9; // r11d
-  ULONG_PTR v10; // r8
+  ULONG_PTR *v2; // rax
+  __int64 v3; // r9
+  _DWORD *v4; // r10
+  unsigned int v5; // ecx
+  __int64 v6; // rbx
+  ULONG_PTR *v7; // rdx
+  int v8; // r11d
+  ULONG_PTR v9; // r8
   ULONG_PTR i; // rax
-  int v13; // [rsp+4Ch] [rbp+14h]
+  int v12; // [rsp+4Ch] [rbp+14h]
 
-  v13 = HIDWORD(a2);
-  v3 = HalpInterruptLookupController(*a1, a2, a3, a2);
-  v6 = 0;
-  v7 = (__int64)v3;
-  if ( v3 )
+  v12 = HIDWORD(a2);
+  v2 = HalpInterruptLookupController(*a1);
+  v5 = 0;
+  v6 = (__int64)v2;
+  if ( v2 )
   {
-    v8 = v3 + 35;
-    v9 = 0;
-    v10 = v3[35];
-    for ( i = v10; (ULONG_PTR *)i != v8; i = *(_QWORD *)i )
+    v7 = v2 + 35;
+    v8 = 0;
+    v9 = v2[35];
+    for ( i = v9; (ULONG_PTR *)i != v7; i = *(_QWORD *)i )
     {
-      ++v9;
-      if ( *(_DWORD *)(i + 16) == (_DWORD)v4 && *(_DWORD *)(i + 20) <= v13 && *(_DWORD *)(i + 24) > v13 )
+      ++v8;
+      if ( *(_DWORD *)(i + 16) == (_DWORD)v3 && *(_DWORD *)(i + 20) <= v12 && *(_DWORD *)(i + 24) > v12 )
       {
         break;
       }
     }
-    if ( (ULONG_PTR *)i == v8 )
+    if ( (ULONG_PTR *)i == v7 )
     {
-      if ( v9 == 1 )
+      if ( v8 == 1 )
       {
-        *v5 = *(_DWORD *)(v10 + 16);
-        v5[1] = *(_DWORD *)(v10 + 20);
+        *v4 = *(_DWORD *)(v9 + 16);
+        v4[1] = *(_DWORD *)(v9 + 20);
       }
       else
       {
-        HalpInterruptSetProblemEx(v7, 23, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0xDF4u);
+        HalpInterruptSetProblemEx(v6, 23, 0, (__int64)"minkernel\\hals\\lib\\interrupts\\common\\connect.c", 0xDF4u);
         return (unsigned int)-1073741823;
       }
     }
     else
     {
-      *(_QWORD *)v5 = v4;
+      *(_QWORD *)v4 = v3;
     }
   }
   else
   {
     return (unsigned int)-1073741811;
   }
-  return v6;
+  return v5;
 }

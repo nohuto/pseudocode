@@ -19,16 +19,16 @@ __int64 __fastcall MNPositionSysMenu(__int64 a1, _QWORD *a2)
   int v6; // esi
   unsigned int v7; // eax
   int v8; // edx
-  int v9; // eax
+  unsigned int v9; // eax
   __int64 v10; // rax
   int v11; // eax
   __int64 v12; // rdx
   int v13; // ebp
   int v14; // ecx
-  int v15; // eax
+  unsigned int v15; // eax
   __int64 v16; // rax
   int v17; // ecx
-  int WindowDpiLastNotify; // eax
+  unsigned int WindowDpiLastNotify; // eax
   __int64 v19; // rax
   int DpiDependentMetric; // eax
   __int64 v21; // rdx

@@ -27,41 +27,40 @@ __int64 __fastcall KeyboardHosting::TextUIController::SetHostedPos(
   LONG v11; // eax
   LONG v12; // eax
   int v13; // eax
-  __int64 v14; // rdx
-  __int128 v16; // [rsp+20h] [rbp-10h] BYREF
+  __int128 v15; // [rsp+20h] [rbp-10h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
-  struct IApplicationFrame *v18; // [rsp+50h] [rbp+20h] BYREF
-  LONG v19; // [rsp+60h] [rbp+30h] BYREF
-  LONG v20; // [rsp+64h] [rbp+34h]
+  struct IApplicationFrame *v17; // [rsp+50h] [rbp+20h] BYREF
+  LONG v18; // [rsp+60h] [rbp+30h] BYREF
+  LONG v19; // [rsp+64h] [rbp+34h]
 
   v5 = a3;
-  v18 = 0LL;
+  v17 = 0LL;
   if ( !a3 )
   {
     v7 = *(_QWORD *)a2;
-    v18 = 0LL;
-    v8 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, struct IApplicationFrame **))(v7 + 32))(a2, &v18);
+    v17 = 0LL;
+    v8 = (*(__int64 (__fastcall **)(struct IApplicationFrameWrapper *, struct IApplicationFrame **))(v7 + 32))(a2, &v17);
     v9 = v8;
     if ( v8 < 0 )
     {
       v10 = 861LL;
       goto LABEL_13;
     }
-    v5 = v18;
+    v5 = v17;
   }
   v11 = a4->left - a4->right;
   if ( v11 < 0 )
   {
     v11 = a4->right - a4->left;
   }
-  v19 = v11;
+  v18 = v11;
   v12 = a4->top - a4->bottom;
   if ( v12 < 0 )
   {
     v12 = a4->bottom - a4->top;
   }
-  v20 = v12;
-  v13 = (*(__int64 (__fastcall **)(struct IApplicationFrame *, LONG *, _QWORD))(*(_QWORD *)v5 + 184LL))(v5, &v19, 0LL);
+  v19 = v12;
+  v13 = (*(__int64 (__fastcall **)(struct IApplicationFrame *, LONG *, _QWORD))(*(_QWORD *)v5 + 184LL))(v5, &v18, 0LL);
   if ( v13 < 0 )
   {
     wil::details::in1diag3::_Log_Hr(
@@ -76,11 +75,11 @@ __int64 __fastcall KeyboardHosting::TextUIController::SetHostedPos(
   v9 = v8;
   if ( v8 >= 0 )
   {
-    *(float *)&v16 = (float)a4->left;
-    *((float *)&v16 + 1) = (float)a4->top;
-    *((float *)&v16 + 2) = (float)(a4->right - a4->left);
-    *((float *)&v16 + 3) = (float)(a4->bottom - a4->top);
-    TouchKeyboardExperienceTelemetryLogger::HostedPosSet<Windows::Foundation::Rect>(&v16, v14);
+    *(float *)&v15 = (float)a4->left;
+    *((float *)&v15 + 1) = (float)a4->top;
+    *((float *)&v15 + 2) = (float)(a4->right - a4->left);
+    *((float *)&v15 + 3) = (float)(a4->bottom - a4->top);
+    TouchKeyboardExperienceTelemetryLogger::HostedPosSet<Windows::Foundation::Rect>(&v15);
     v9 = 0;
     goto LABEL_15;
   }
@@ -92,6 +91,6 @@ LABEL_13:
     (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\textuicontroller.cpp",
     (const char *)(unsigned int)v8);
 LABEL_15:
-  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v18);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v17);
   return v9;
 }

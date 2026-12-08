@@ -25,101 +25,94 @@ void __fastcall MiRemoveViewsFromSectionWithPfn(__int64 *BugCheckParameter2, uns
   ULONG_PTR v4; // rbx
   LONG *v7; // r15
   KIRQL v8; // al
-  __int64 v9; // rdx
-  __int64 v10; // r9
-  unsigned __int64 v11; // rdi
-  unsigned __int64 v12; // r14
-  __int64 v13; // r12
-  ULONG_PTR v14; // r8
-  __int64 v15; // r11
-  ULONG *v16; // rax
-  __int64 v17; // rax
-  unsigned __int64 v18; // rax
-  __int64 v19; // rdx
+  __int64 v9; // r9
+  unsigned __int64 v10; // rdi
+  unsigned __int64 v11; // r14
+  __int64 v12; // r12
+  ULONG_PTR v13; // r8
+  __int64 v14; // r11
+  ULONG *v15; // rax
+  __int64 v16; // rax
+  unsigned __int64 v17; // rax
+  __int64 v18; // rdx
   __int64 SubsectionHoldingCrossPartitionReferences; // rax
-  __int64 v21; // rdx
+  int v20; // r10d
+  __int64 *v21; // rcx
   int v22; // r10d
-  __int64 *v23; // rcx
-  int v24; // r10d
-  BOOL v25; // [rsp+70h] [rbp+18h]
+  BOOL v23; // [rsp+70h] [rbp+18h]
 
   v3 = *BugCheckParameter2;
   v4 = (ULONG_PTR)BugCheckParameter2;
   v7 = (LONG *)(*BugCheckParameter2 + 72);
-  v25 = *(_QWORD *)(*BugCheckParameter2 + 64) != 0LL;
+  v23 = *(_QWORD *)(*BugCheckParameter2 + 64) != 0LL;
   v8 = ExAcquireSpinLockExclusive(v7);
-  v10 = *(_QWORD *)v4;
-  v11 = 0LL;
-  v12 = v8;
-  v13 = *(_QWORD *)(*(_QWORD *)v4 + 64LL);
+  v9 = *(_QWORD *)v4;
+  v10 = 0LL;
+  v11 = v8;
+  v12 = *(_QWORD *)(*(_QWORD *)v4 + 64LL);
   while ( 1 )
   {
-    v14 = v4;
-    if ( *(_QWORD *)(v10 + 64)
-      && (*(_DWORD *)(v10 + 56) & 0x20) == 0
+    v13 = v4;
+    if ( *(_QWORD *)(v9 + 64)
+      && (*(_DWORD *)(v9 + 56) & 0x20) == 0
       && (*(_DWORD *)(v4 + 32) & 0x10000) == 0
       && !*(_QWORD *)(v4 + 80) )
     {
       KeBugCheckEx(0x1Au, 0x42001uLL, v4, 0LL, 0LL);
     }
-    v15 = 0LL;
-    if ( (a3 & 0xC) == 8 && !(unsigned int)MiControlAreaExemptFromCrossPartitionCharges(v10, v9, v4, v10) )
+    v14 = 0LL;
+    if ( (a3 & 0xC) == 8 && !(unsigned int)MiControlAreaExemptFromCrossPartitionCharges(v9) )
     {
-      v9 = *((_QWORD *)qword_140E30208 + (*(_WORD *)(v10 + 60) & 0x3FF));
       if ( (a3 & 0x10) != 0 )
       {
-        v16 = 0LL;
+        v15 = 0LL;
       }
       else
       {
-        v16 = a3 < 0
+        v15 = a3 < 0
             ? &MiSystemPartition
             : (ULONG *)*((_QWORD *)qword_140E30208
                        + HIWORD(KeGetCurrentThread()->ApcState.Process[2].ProcessListEntry.Blink));
       }
-      if ( v16 != (ULONG *)v9 )
+      if ( v15 != *((ULONG **)qword_140E30208 + (*(_WORD *)(v9 + 60) & 0x3FF)) )
       {
         SubsectionHoldingCrossPartitionReferences = MiGetSubsectionHoldingCrossPartitionReferences(v4);
-        v22 = *(_DWORD *)(MiGetSubsectionHoldingCrossPartitionReferences(
-                            SubsectionHoldingCrossPartitionReferences,
-                            v21,
-                            SubsectionHoldingCrossPartitionReferences)
-                        + 48) & 0x3FFFFFFF;
-        if ( v22 != 0x3FFFFFFF )
+        v20 = *(_DWORD *)(MiGetSubsectionHoldingCrossPartitionReferences(SubsectionHoldingCrossPartitionReferences) + 48) & 0x3FFFFFFF;
+        if ( v20 != 0x3FFFFFFF )
         {
-          MiUpdateSubsectionCrossPartitionRefs((_DWORD *)v14, v22 - 1);
-          if ( v24 == 1 )
+          MiUpdateSubsectionCrossPartitionRefs((_DWORD *)v13, v20 - 1);
+          if ( v22 == 1 )
           {
-            v15 = MiComputeCrossPartitionSectionCharges(v23);
+            v14 = MiComputeCrossPartitionSectionCharges(v21);
           }
         }
       }
     }
-    if ( *(_QWORD *)(v10 + 64) && (*(_DWORD *)(v10 + 56) & 0x20) == 0 && (*(_DWORD *)(v14 + 32) & 0x10000) == 0 )
+    if ( *(_QWORD *)(v9 + 64) && (*(_DWORD *)(v9 + 56) & 0x20) == 0 && (*(_DWORD *)(v13 + 32) & 0x10000) == 0 )
     {
-      v17 = *(_QWORD *)(v14 + 80);
-      if ( !v17 )
+      v16 = *(_QWORD *)(v13 + 80);
+      if ( !v16 )
       {
-        KeBugCheckEx(0x1Au, 0x42001uLL, v14, 0LL, 0LL);
+        KeBugCheckEx(0x1Au, 0x42001uLL, v13, 0LL, 0LL);
       }
-      *(_QWORD *)(v14 + 80) = v17 - 1;
+      *(_QWORD *)(v13 + 80) = v16 - 1;
     }
-    v11 += v15;
-    if ( v13 && !*(_QWORD *)(v4 + 80) && (*(_DWORD *)(v4 + 32) & 0x10000) == 0 )
+    v10 += v14;
+    if ( v12 && !*(_QWORD *)(v4 + 80) && (*(_DWORD *)(v4 + 32) & 0x10000) == 0 )
     {
-      v11 += MiInsertUnusedSubsection((_DWORD *)v4);
+      v10 += MiInsertUnusedSubsection((_DWORD *)v4);
     }
     if ( a2 )
     {
-      v18 = *(unsigned int *)(v4 + 44);
-      if ( a2 <= v18 )
+      v17 = *(unsigned int *)(v4 + 44);
+      if ( a2 <= v17 )
       {
         break;
       }
-      a2 -= v18;
+      a2 -= v17;
     }
     v4 = *(_QWORD *)(v4 + 16);
-    if ( !v13 )
+    if ( !v12 )
     {
       a3 &= ~8u;
     }
@@ -127,20 +120,20 @@ void __fastcall MiRemoveViewsFromSectionWithPfn(__int64 *BugCheckParameter2, uns
     {
       break;
     }
-    v10 = *(_QWORD *)v4;
+    v9 = *(_QWORD *)v4;
   }
   ExReleaseSpinLockExclusiveFromDpcLevel(v7);
-  if ( (_BYTE)v12 != 17 )
+  if ( (_BYTE)v11 != 17 )
   {
     if ( KiIrqlFlags )
     {
-      LOBYTE(v19) = v12;
-      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v19);
+      LOBYTE(v18) = v11;
+      KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v18);
     }
-    __writecr8(v12);
+    __writecr8(v11);
   }
-  if ( v11 )
+  if ( v10 )
   {
-    MiReturnCrossPartitionSectionCharges(*((_QWORD *)qword_140E30208 + (*(_WORD *)(v3 + 60) & 0x3FF)), v25, v11);
+    MiReturnCrossPartitionSectionCharges(*((_QWORD *)qword_140E30208 + (*(_WORD *)(v3 + 60) & 0x3FF)), v23, v10);
   }
 }

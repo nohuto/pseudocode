@@ -313,7 +313,7 @@ LABEL_23:
             goto LABEL_27;
           }
         }
-        if ( !_bittest64((const signed __int64 *)(v25 + 40), 0x35u) && MiBetterDriverPageNeeded(v42, v43, v13) )
+        if ( !_bittest64((const signed __int64 *)(v25 + 40), 0x35u) && MiBetterDriverPageNeeded(v42, v43) )
         {
           _InterlockedAnd64((volatile signed __int64 *)(v25 + 24), 0x7FFFFFFFFFFFFFFFuLL);
           v31 = 48 * v13 - 0x220000000000LL;

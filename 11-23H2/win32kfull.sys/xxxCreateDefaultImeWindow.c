@@ -35,26 +35,25 @@ struct tagWND *__fastcall xxxCreateDefaultImeWindow(struct tagWND *a1, __int16 a
   ULONG64 v20; // r8
   ULONG64 *v21; // rax
   ULONG64 v22; // rdx
-  __int64 v24; // rdx
-  __int64 *v25; // [rsp+90h] [rbp-A8h]
-  __int128 v26; // [rsp+A8h] [rbp-90h] BYREF
-  __int128 v27; // [rsp+B8h] [rbp-80h] BYREF
-  __int64 v28; // [rsp+C8h] [rbp-70h]
-  __int128 v29; // [rsp+D8h] [rbp-60h] BYREF
-  __int64 v30; // [rsp+E8h] [rbp-50h]
-  __int64 v31[4]; // [rsp+F0h] [rbp-48h] BYREF
-  ULONG64 v32; // [rsp+158h] [rbp+20h]
+  __int64 *v24; // [rsp+90h] [rbp-A8h]
+  __int128 v25; // [rsp+A8h] [rbp-90h] BYREF
+  __int128 v26; // [rsp+B8h] [rbp-80h] BYREF
+  __int64 v27; // [rsp+C8h] [rbp-70h]
+  __int128 v28; // [rsp+D8h] [rbp-60h] BYREF
+  __int64 v29; // [rsp+E8h] [rbp-50h]
+  __int64 v30[4]; // [rsp+F0h] [rbp-48h] BYREF
+  ULONG64 v31; // [rsp+158h] [rbp+20h]
 
+  v25 = 0LL;
   v26 = 0LL;
   v27 = 0LL;
   v28 = 0LL;
   v29 = 0LL;
-  v30 = 0LL;
   v6 = PtiCurrentShared();
   v7 = v6;
   if ( !*((_QWORD *)v6 + 100) && PsGetThreadProcessId(*(PETHREAD *)v6) == (HANDLE)gpidLogon )
   {
-    CreateInputContext(0LL, v24);
+    CreateInputContext(0LL);
   }
   if ( !*((_QWORD *)v7 + 100) )
   {
@@ -82,7 +81,7 @@ struct tagWND *__fastcall xxxCreateDefaultImeWindow(struct tagWND *a1, __int16 a
   {
     return 0LL;
   }
-  v12 = DesktopAlloc((__int64)v10, 0x18u, 9LL);
+  v12 = DesktopAlloc((__int64)v10, 0x18u);
   v13 = v12;
   if ( !v12 )
   {
@@ -90,13 +89,13 @@ struct tagWND *__fastcall xxxCreateDefaultImeWindow(struct tagWND *a1, __int16 a
   }
   *v12 = xmmword_1C031CD10;
   *((_QWORD *)v12 + 2) = 0x45004D0049LL;
-  RtlInitLargeUnicodeString((__int64)&v26, (__int64)v12);
-  PushW32ThreadLock((__int64)v10, &v27, UserDereferenceObject);
+  RtlInitLargeUnicodeString((__int64)&v25, (__int64)v12);
+  PushW32ThreadLock((__int64)v10, &v26, UserDereferenceObject);
   if ( v10 )
   {
     ObfReferenceObject(v10);
   }
-  ThreadLock((__int64)a1, (__int64)&v29);
+  ThreadLock((__int64)a1, (__int64)&v28);
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v14);
   if ( !CurrentProcessWin32Process
     || (-(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process) == 0 )
@@ -113,27 +112,27 @@ struct tagWND *__fastcall xxxCreateDefaultImeWindow(struct tagWND *a1, __int16 a
 LABEL_15:
     v8 = 0;
   }
-  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v31, 0);
+  SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(v30, 0);
   Window = (__int64 *)xxxCreateWindowEx(
                         0,
                         *(unsigned __int16 *)(gpsi + 898LL),
                         *(unsigned __int16 *)(gpsi + 898LL),
-                        (unsigned int)&v26,
+                        (unsigned int)&v25,
                         -2013265920,
                         0,
                         0,
                         0,
                         0,
                         (__int64)a1,
-                        (__int64)v31,
+                        (__int64)v30,
                         a3,
                         0LL,
                         0,
                         1024,
                         v8,
                         0LL);
-  v25 = Window;
-  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v31);
+  v24 = Window;
+  SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(v30);
   if ( Window )
   {
     v21 = (ULONG64 *)unsafe_cast_fnid_or_class_to_PIMEWND(Window);
@@ -145,7 +144,7 @@ LABEL_15:
     {
       v22 = 0LL;
     }
-    v32 = v22;
+    v31 = v22;
     if ( v22 )
     {
       if ( (v22 & 3) != 0 )
@@ -159,24 +158,24 @@ LABEL_15:
       }
       *(_BYTE *)v22 = *(_BYTE *)v22;
       *(_BYTE *)(v22 + 55) = *(_BYTE *)(v22 + 55);
-      v20 = v32;
-      v18 = *(_DWORD *)(v32 + 44) | 8u;
-      *(_DWORD *)(v32 + 44) = v18;
+      v20 = v31;
+      v18 = *(_DWORD *)(v31 + 44) | 8u;
+      *(_DWORD *)(v31 + 44) = v18;
       LOBYTE(v19) = *(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0xC0;
       if ( (_BYTE)v19 == 64 && *(struct tagTHREADINFO **)(*((_QWORD *)a1 + 13) + 16LL) != v7 )
       {
         v18 = (unsigned int)v18 | 0x10;
-        *(_DWORD *)(v32 + 44) = v18;
+        *(_DWORD *)(v31 + 44) = v18;
       }
     }
     else
     {
       xxxDestroyWindow(Window);
-      v25 = 0LL;
+      v24 = 0LL;
     }
   }
   ThreadUnlock1(v19, v18, v20);
   RtlFreeHeap(*v11, 0, v13);
-  PopAndFreeW32ThreadLock((__int64)&v27);
-  return (struct tagWND *)v25;
+  PopAndFreeW32ThreadLock((__int64)&v26);
+  return (struct tagWND *)v24;
 }

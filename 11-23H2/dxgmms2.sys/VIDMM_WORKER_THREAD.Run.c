@@ -676,15 +676,7 @@ LABEL_22:
       if ( v31 != -44512 && *(struct _KTHREAD **)(v31 + 44520) == KeGetCurrentThread() )
       {
         WdLogSingleEntry1(1LL, 1453LL);
-        DxgkLogInternalTriageEvent(
-          v239,
-          262146LL,
-          v240,
-          (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-          1453LL,
-          0LL,
-          0LL,
-          0LL);
+        DxgkLogInternalTriageEvent(v239, 262146LL, v240);
       }
       v32 = PushLock;
       KeEnterCriticalRegion();
@@ -1185,15 +1177,7 @@ LABEL_77:
           if ( v64 != (int *)-360LL && *((struct _KTHREAD **)v64 + 46) == KeGetCurrentThread() )
           {
             WdLogSingleEntry1(1LL, 1453LL);
-            DxgkLogInternalTriageEvent(
-              v246,
-              262146LL,
-              v247,
-              (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-              1453LL,
-              0LL,
-              0LL,
-              0LL);
+            DxgkLogInternalTriageEvent(v246, 262146LL, v247);
           }
           KeEnterCriticalRegion();
           if ( !ExTryAcquirePushLockSharedEx((PULONG_PTR)v64 + 45, 0) )
@@ -2077,15 +2061,7 @@ LABEL_149:
     {
       WdLogSingleEntry1(1LL, 1453LL);
       v3 = 0LL;
-      DxgkLogInternalTriageEvent(
-        v263,
-        262146LL,
-        v264,
-        (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-        1453LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v263, 262146LL, v264);
     }
     else
     {
@@ -2150,7 +2126,7 @@ LABEL_224:
           {
             McTemplateK0q_EtwWriteTransfer(v10, &EventVidMmProfilerEnter, v25, 14001);
           }
-          DXGETWPROFILER_BASE::PushProfilerEntry((__int64)&v303, 14001LL);
+          DXGETWPROFILER_BASE::PushProfilerEntry();
           v265 = 0;
           if ( *((_DWORD *)v153 + 1754) )
           {

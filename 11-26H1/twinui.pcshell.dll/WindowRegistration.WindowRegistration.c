@@ -18,7 +18,7 @@
 // Hidden C++ exception states: #wind=4
 WindowRegistration *__fastcall WindowRegistration::WindowRegistration(
         WindowRegistration *this,
-        __int64 a2,
+        HWND a2,
         const struct CorrelationVector *a3)
 {
   __int64 v4; // r8
@@ -31,11 +31,7 @@ WindowRegistration *__fastcall WindowRegistration::WindowRegistration(
   wil::details::in1diag3 *retaddr; // [rsp+198h] [rbp+0h]
 
   v10 = this;
-  winrt::impl::producers_base<WindowRegistration,std::tuple<winrt::Windows::Foundation::IClosable>>::producers_base<WindowRegistration,std::tuple<winrt::Windows::Foundation::IClosable>>(
-    (_QWORD *)this + 2,
-    a2,
-    a2,
-    (__int64)a3);
+  winrt::impl::producers_base<WindowRegistration,std::tuple<winrt::Windows::Foundation::IClosable>>::producers_base<WindowRegistration,std::tuple<winrt::Windows::Foundation::IClosable>>((_QWORD *)this + 2);
   _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
   std::atomic<unsigned __int64>::atomic<unsigned __int64>((_QWORD *)this + 1, 1LL);
   *(_QWORD *)this = &WindowRegistration::`vftable';

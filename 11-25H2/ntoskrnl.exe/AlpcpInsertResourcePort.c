@@ -23,7 +23,7 @@ __int64 __fastcall AlpcpInsertResourcePort(__int64 a1, __int64 a2)
 
   v2 = (unsigned __int64 *)(a1 + 328);
   v4 = (_QWORD *)(a2 - 48);
-  v5 = KeAbPreAcquire(a1 + 328, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a1 + 328, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

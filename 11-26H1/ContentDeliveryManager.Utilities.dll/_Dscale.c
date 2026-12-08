@@ -10,11 +10,10 @@
  *     _Dnorm
  */
 
-__int16 __fastcall Dscale(unsigned __int16 *a1, __int64 a2)
+__int16 __fastcall Dscale(unsigned __int16 *a1, int a2)
 {
   unsigned __int16 *v2; // r14
   unsigned __int16 v4; // ax
-  int v5; // esi
   __int16 v6; // cx
   unsigned __int16 *v9; // r8
   double Double; // xmm0_8
@@ -40,7 +39,6 @@ __int16 __fastcall Dscale(unsigned __int16 *a1, __int64 a2)
 
   v2 = a1 + 3;
   v4 = a1[3];
-  v5 = a2;
   v6 = (v4 >> 4) & 0x7FF;
   if ( v6 == 2047 )
   {
@@ -56,22 +54,22 @@ __int16 __fastcall Dscale(unsigned __int16 *a1, __int64 a2)
   v9 = v2;
   if ( !v6 )
   {
-    v6 = Dnorm(a1, a2, (__int64)v2);
+    v6 = Dnorm(a1);
     if ( v6 > 0 )
     {
       return 0;
     }
     v9 = a1 + 3;
   }
-  if ( v5 <= 0 || 2047 - v6 > v5 )
+  if ( a2 <= 0 || 2047 - v6 > a2 )
   {
     v11 = *v2;
-    if ( -v6 < v5 )
+    if ( -v6 < a2 )
     {
-      *v2 = v11 & 0x800F | (16 * (v6 + v5));
+      *v2 = v11 & 0x800F | (16 * (v6 + a2));
       return -1;
     }
-    v12 = v6 + v5 - 1;
+    v12 = v6 + a2 - 1;
     v13 = v11 & 0x8000;
     v14 = *v2 & 0xF | 0x10;
     *v2 = v14;

@@ -34,7 +34,7 @@ __int64 __fastcall MiExpandSharedZeroCluster(__int64 a1)
   unsigned int v18; // r15d
   __int64 *v19; // rbx
   int v20; // ecx
-  __int64 v21; // rax
+  unsigned __int64 v21; // rcx
   __int64 v22; // r14
   __int64 v24; // [rsp+20h] [rbp-89h]
   unsigned __int64 v25; // [rsp+28h] [rbp-81h]
@@ -166,14 +166,14 @@ __int64 __fastcall MiExpandSharedZeroCluster(__int64 a1)
     v20 = *(_DWORD *)(a1 + 32);
     if ( v20 == 256 )
     {
-      v21 = MiSwizzleInvalidPte((v10 << 16) | 0x400);
+      v21 = (v10 << 16) | 0x400;
     }
     else
     {
-      v21 = MiSwizzleInvalidPte(32 * (v20 & 0x1F | 0xFFFFFFFFF8000020uLL));
+      v21 = 32 * (v20 & 0x1F | 0xFFFFFFFFF8000020uLL);
     }
-    v31 = v21;
-    v22 = v21;
+    v31 = MiSwizzleInvalidPte(v21);
+    v22 = v31;
     if ( !MI_READ_PTE_LOCK_FREE((unsigned __int64)v19) )
     {
       *v19 = v22;

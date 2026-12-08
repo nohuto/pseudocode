@@ -15,81 +15,79 @@
  *     MiReleaseNonPagedResources
  */
 
-__int64 __fastcall MiAllocateFastAwePages(__int64 a1, __int64 a2, int a3, unsigned int a4, unsigned __int64 a5)
+__int64 __fastcall MiAllocateFastAwePages(__int64 a1, __int64 a2, __int64 a3, unsigned int a4, unsigned __int64 a5)
 {
-  unsigned int v9; // edi
+  unsigned int v8; // edi
   __int64 AwePageSize; // r12
-  unsigned __int64 v11; // rsi
-  __int64 v12; // rcx
+  unsigned __int64 v10; // rsi
+  __int64 v11; // rcx
   unsigned __int16 *AweInfoPartition; // rbp
-  int v15; // ecx
-  int v16; // eax
-  int v17; // r14d
-  char v18; // r9
-  int v19; // edx
-  char v20; // r8
+  int v14; // ecx
+  int v15; // eax
+  int v16; // r14d
+  char v17; // r9
+  int v18; // edx
+  char v19; // r8
   int LargePfnList; // ebx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  _QWORD v24[2]; // [rsp+50h] [rbp-C8h] BYREF
-  int v25; // [rsp+60h] [rbp-B8h]
-  int v26; // [rsp+64h] [rbp-B4h]
-  _QWORD v27[12]; // [rsp+70h] [rbp-A8h] BYREF
+  _QWORD v21[2]; // [rsp+50h] [rbp-C8h] BYREF
+  BOOL v22; // [rsp+60h] [rbp-B8h]
+  int v23; // [rsp+64h] [rbp-B4h]
+  _QWORD v24[12]; // [rsp+70h] [rbp-A8h] BYREF
 
-  memset(v27, 0, sizeof(v27));
-  v9 = 0;
+  memset(v24, 0, sizeof(v24));
+  v8 = 0;
   AwePageSize = MiGetAwePageSize(a2);
-  v11 = AwePageSize * ((unsigned __int64)*(unsigned int *)(a1 + 40) >> 12);
-  AweInfoPartition = (unsigned __int16 *)MiGetAweInfoPartition(v12);
-  if ( (int)MiAcquireNonPagedResources(AweInfoPartition, v11, 0LL, 2LL) < 0 )
+  v10 = AwePageSize * ((unsigned __int64)*(unsigned int *)(a1 + 40) >> 12);
+  AweInfoPartition = (unsigned __int16 *)MiGetAweInfoPartition(v11);
+  if ( (int)MiAcquireNonPagedResources(AweInfoPartition, v10, 0LL, 2u) < 0 )
   {
     return 3221225773LL;
   }
-  v15 = *(_DWORD *)(a2 + 80);
-  v24[0] = 0LL;
-  v24[1] = AwePageSize;
-  if ( v15 )
+  v14 = *(_DWORD *)(a2 + 80);
+  v21[0] = 0LL;
+  v21[1] = AwePageSize;
+  if ( v14 )
   {
-    v16 = 4;
-    if ( v15 == 2 )
+    v15 = 4;
+    if ( v14 == 2 )
     {
-      v16 = 28;
+      v15 = 28;
     }
-    v26 = v16;
+    v23 = v15;
   }
   else
   {
-    v26 = 12;
+    v23 = 12;
   }
-  v17 = *(_DWORD *)(a2 + 8) & 4;
-  v25 = v17 != 0;
-  MiInitializeLargePfnList(v27, (unsigned int)(a3 + 1), (-v25 & 4u) + 6);
+  v16 = *(_DWORD *)(a2 + 8) & 4;
+  v22 = v16 != 0;
+  MiInitializeLargePfnList(v24);
   LargePfnList = MiCreateLargePfnList(
-                   (__int64)v24,
+                   (__int64)v21,
                    0LL,
-                   v11,
+                   v10,
                    AwePageSize,
-                   v19,
-                   v18 & (unsigned __int8)(a4 >> 1),
+                   v18,
+                   v17 & (unsigned __int8)(a4 >> 1),
                    0LL,
-                   v20,
-                   v27);
+                   v19,
+                   v24);
   if ( LargePfnList < 0 )
   {
     goto LABEL_9;
   }
-  LargePfnList = MiFillUserPhysicalMdl(a1, (__int64)v27, a5);
+  LargePfnList = MiFillUserPhysicalMdl(a1, (__int64)v24, a5);
   if ( LargePfnList < 0 )
   {
-    LOBYTE(v9) = v17 != 0;
-    MiFreeLargeZeroPages((unsigned __int64)AweInfoPartition, (__int64)v27, v9);
+    LOBYTE(v8) = v16 != 0;
+    MiFreeLargeZeroPages((__int64)AweInfoPartition, (__int64)v24, v8);
 LABEL_9:
-    MiReleaseNonPagedResources((__int64)AweInfoPartition, v11, v22, v23);
+    MiReleaseNonPagedResources((__int64)AweInfoPartition, v10);
     return (unsigned int)LargePfnList;
   }
   if ( AweInfoPartition == MiSystemPartition )
   {
-    _InterlockedExchangeAdd64(&qword_140C69A70, v11);
+    _InterlockedExchangeAdd64(&qword_140C69A70, v10);
   }
   return 0LL;
 }

@@ -40,7 +40,7 @@ __int64 __fastcall IommupHvAttachPasidDevice(__int64 a1)
   {
     if ( *(_BYTE *)(a1 + 273) && !IommupHvPasidSpaceCreated )
     {
-      v3 = KeAbPreAcquire((__int64)&IommupHvGlobalPushLock, 0LL, 0LL);
+      v3 = KeAbPreAcquire((__int64)&IommupHvGlobalPushLock, 0LL);
       v4 = _interlockedbittestandset64((volatile signed __int32 *)&IommupHvGlobalPushLock, 0LL);
       v5 = v3;
       if ( v4 )
@@ -64,7 +64,7 @@ __int64 __fastcall IommupHvAttachPasidDevice(__int64 a1)
   }
   else if ( !IommupHvPasidSpaceCreated )
   {
-    v6 = KeAbPreAcquire((__int64)&IommupHvGlobalPushLock, 0LL, 0LL);
+    v6 = KeAbPreAcquire((__int64)&IommupHvGlobalPushLock, 0LL);
     v4 = _interlockedbittestandset64((volatile signed __int32 *)&IommupHvGlobalPushLock, 0LL);
     v7 = v6;
     if ( v4 )
@@ -98,7 +98,7 @@ LABEL_20:
   {
     goto LABEL_46;
   }
-  v8 = KeAbPreAcquire((__int64)&IommupHvGlobalPushLock, 0LL, 0LL);
+  v8 = KeAbPreAcquire((__int64)&IommupHvGlobalPushLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&IommupHvGlobalPushLock, 0LL);
   v9 = v8;
   if ( v4 )

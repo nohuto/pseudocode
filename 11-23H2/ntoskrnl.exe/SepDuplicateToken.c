@@ -56,7 +56,7 @@ __int64 __fastcall SepDuplicateToken(
         char a3,
         int a4,
         unsigned int a5,
-        unsigned __int8 a6,
+        char a6,
         char a7,
         __int64 *a8)
 {

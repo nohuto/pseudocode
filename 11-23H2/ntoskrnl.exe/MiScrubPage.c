@@ -63,7 +63,7 @@ LABEL_8:
   *v9 = ValidPte;
   if ( v12 )
   {
-    MiWritePteShadow((__int64)v9, ValidPte);
+    MiWritePteShadow((__int64)v9);
   }
 LABEL_12:
   if ( (a4 & 1) != 0 )
@@ -106,7 +106,7 @@ LABEL_23:
     *v9 = v15;
     if ( v16 )
     {
-      MiWritePteShadow((__int64)v9, v15);
+      MiWritePteShadow((__int64)v9);
     }
   }
   ++a1[23];

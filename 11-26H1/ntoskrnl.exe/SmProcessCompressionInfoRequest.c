@@ -104,7 +104,7 @@ __int64 __fastcall SmProcessCompressionInfoRequest(char *Destination, size_t Len
   }
   if ( *((_QWORD *)&v30 + 1) )
   {
-    v21 = PsReferencePartitionByHandle(*((ULONG_PTR *)&v30 + 1), 1u, a4, 'RQmS', &v27);
+    v21 = PsReferencePartitionByHandle(*((ULONG_PTR *)&v30 + 1), 1, a4, 'RQmS', &v27);
     if ( v21 < 0 )
     {
       goto LABEL_29;

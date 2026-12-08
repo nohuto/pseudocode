@@ -37,7 +37,7 @@ __int64 __fastcall PciCancelStateTransition(__int64 a1, int a2, int a3)
   }
   if ( a2 != 5 )
   {
-    PciEtwLogStateChange(a1, a2, 3, a3);
+    PciEtwLogStateChange((int *)a1, a2, 3, a3);
     PciGetDeviceExtensionIdentifier(a1, v7, v11);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )
     {

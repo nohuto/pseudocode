@@ -35,61 +35,59 @@ void ***__fastcall MmAllocateSecureKernelPages(
   void ***result; // rax
   __int64 v11; // rbp
   struct _MDL *Pool; // rax
-  __int64 v13; // r8
-  __int64 v14; // r9
   PMDL PartitionNodePagesForMdl; // r15
-  PMDL v16; // r13
-  __int64 v17; // r12
-  __int64 *v18; // r14
-  __int64 v19; // rax
+  PMDL v14; // r13
+  __int64 v15; // r12
+  __int64 *v16; // r14
+  __int64 v17; // rax
   __int64 SlabPage; // rax
-  unsigned int v21; // eax
-  __int64 v22; // r13
-  unsigned __int8 v23; // al
-  __int64 v24; // rcx
+  unsigned int v19; // eax
+  __int64 v20; // r13
+  unsigned __int8 v21; // al
+  __int64 v22; // rcx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v28; // eax
-  bool v29; // zf
-  __int64 v30; // rdx
-  __int64 v31; // r14
-  unsigned __int64 v32; // r14
-  unsigned __int64 v33; // rax
-  struct _KPRCB *v34; // r8
+  int v26; // eax
+  bool v27; // zf
+  __int64 v28; // rdx
+  __int64 v29; // r14
+  unsigned __int64 v30; // r14
+  unsigned __int64 v31; // rax
+  struct _KPRCB *v32; // r8
   __int64 CachedResidentAvailable; // rdx
-  signed __int32 v36; // eax
-  struct _KPRCB *v37; // r8
-  __int64 v38; // rdx
-  signed __int32 v39; // eax
-  char v40[4]; // [rsp+40h] [rbp-88h] BYREF
-  int v41; // [rsp+44h] [rbp-84h]
-  unsigned int v42; // [rsp+48h] [rbp-80h]
-  _QWORD *v43; // [rsp+50h] [rbp-78h] BYREF
-  unsigned __int64 v44; // [rsp+58h] [rbp-70h]
-  unsigned __int64 v45; // [rsp+60h] [rbp-68h]
-  __int128 v46; // [rsp+68h] [rbp-60h] BYREF
-  unsigned __int8 v50; // [rsp+E8h] [rbp+20h]
+  signed __int32 v34; // eax
+  struct _KPRCB *v35; // r8
+  __int64 v36; // rdx
+  signed __int32 v37; // eax
+  char v38[4]; // [rsp+40h] [rbp-88h] BYREF
+  int v39; // [rsp+44h] [rbp-84h]
+  unsigned int v40; // [rsp+48h] [rbp-80h]
+  _QWORD *v41; // [rsp+50h] [rbp-78h] BYREF
+  unsigned __int64 v42; // [rsp+58h] [rbp-70h]
+  unsigned __int64 v43; // [rsp+60h] [rbp-68h]
+  __int128 v44; // [rsp+68h] [rbp-60h] BYREF
+  unsigned __int8 v48; // [rsp+E8h] [rbp+20h]
 
-  v43 = 0LL;
+  v41 = 0LL;
   v5 = a2;
   PartitionObject = BugCheckParameter2;
-  v40[0] = 0;
+  v38[0] = 0;
+  v42 = 0LL;
   v44 = 0LL;
-  v46 = 0LL;
   v7 = 0LL;
   *a5 = 0;
-  MiInitializePageColorBase(0LL, 0, (__int64)&v46);
-  v8 = _InterlockedExchangeAdd((volatile signed __int32 *)v46, 1u);
-  v9 = DWORD2(v46) & v8 | HIDWORD(v46);
-  v42 = v9;
-  result = MiPartitionObjectToPartition(PartitionObject, 0, v40);
+  MiInitializePageColorBase(0LL, 0, (__int64)&v44);
+  v8 = _InterlockedExchangeAdd((volatile signed __int32 *)v44, 1u);
+  v9 = DWORD2(v44) & v8 | HIDWORD(v44);
+  v40 = v9;
+  result = MiPartitionObjectToPartition(PartitionObject, 0, v38);
   v11 = (__int64)result;
   if ( !result )
   {
     return result;
   }
-  if ( (*((_DWORD *)result + 1) & 8) == 0 || (int)MiAcquireNonPagedResources(result, v5, 0LL, 2LL) < 0 )
+  if ( (*((_DWORD *)result + 1) & 8) == 0 || (int)MiAcquireNonPagedResources(result, v5, 0LL, 2u) < 0 )
   {
     goto LABEL_47;
   }
@@ -100,107 +98,107 @@ void ***__fastcall MmAllocateSecureKernelPages(
   {
     goto LABEL_31;
   }
-  v16 = Pool + 1;
-  v41 = 64;
-  v17 = 8 * v5;
-  v18 = (__int64 *)&Pool[1];
-  v45 = (unsigned __int64)&Pool[1] + v17;
-  if ( (unsigned __int64)&Pool[1] < v45 )
+  v14 = Pool + 1;
+  v39 = 64;
+  v15 = 8 * v5;
+  v16 = (__int64 *)&Pool[1];
+  v43 = (unsigned __int64)&Pool[1] + v15;
+  if ( (unsigned __int64)&Pool[1] < v43 )
   {
-    v19 = a3;
+    v17 = a3;
     do
     {
-      SlabPage = MiGetSlabPage(v11, *((_DWORD *)MmSlabTypeToMiSlabType + v19), v42, 10, (__int64 *)&v43, 0);
-      *v18 = SlabPage;
+      SlabPage = MiGetSlabPage(v11, *((_DWORD *)MmSlabTypeToMiSlabType + v17), v40, 10, (__int64 *)&v41, 0);
+      *v16 = SlabPage;
       if ( SlabPage == -1 )
       {
-        if ( !v43 )
+        if ( !v41 )
         {
           break;
         }
-        v21 = v41;
-        while ( !(unsigned int)MiReplenishSlabAllocator(v43, v17 >> 3, v21) )
+        v19 = v39;
+        while ( !(unsigned int)MiReplenishSlabAllocator(v41, v15 >> 3, v19) )
         {
-          if ( v18 != (__int64 *)&PartitionNodePagesForMdl[1] )
+          if ( v16 != (__int64 *)&PartitionNodePagesForMdl[1] )
           {
             goto LABEL_27;
           }
-          if ( (v41 & 0x40) == 0 )
+          if ( (v39 & 0x40) == 0 )
           {
             break;
           }
-          v21 = v41 & 0xFFFFFFBF;
-          v41 &= ~0x40u;
+          v19 = v39 & 0xFFFFFFBF;
+          v39 &= ~0x40u;
         }
-        --v18;
-        v17 += 8LL;
+        --v16;
+        v15 += 8LL;
       }
       else
       {
-        v22 = 48 * SlabPage - 0x220000000000LL;
-        v23 = MiLockPageInline(v22);
-        v24 = *(_QWORD *)(v22 + 40);
-        v50 = v23;
-        *(_QWORD *)v22 = 0LL;
-        *(_QWORD *)(v22 + 40) = v24 & 0xFFFFFF0000000000uLL | 0x3FFFFFFFFELL;
-        *(_QWORD *)(v22 + 16) = ZeroPte;
-        MiInitializeMdlPfn(v22, 512);
-        _InterlockedAnd64((volatile signed __int64 *)(v22 + 24), 0x7FFFFFFFFFFFFFFFuLL);
+        v20 = 48 * SlabPage - 0x220000000000LL;
+        v21 = MiLockPageInline(v20);
+        v22 = *(_QWORD *)(v20 + 40);
+        v48 = v21;
+        *(_QWORD *)v20 = 0LL;
+        *(_QWORD *)(v20 + 40) = v22 & 0xFFFFFF0000000000uLL | 0x3FFFFFFFFELL;
+        *(_QWORD *)(v20 + 16) = ZeroPte;
+        MiInitializeMdlPfn(v20, 512);
+        _InterlockedAnd64((volatile signed __int64 *)(v20 + 24), 0x7FFFFFFFFFFFFFFFuLL);
         if ( (_DWORD)KiIrqlFlags )
         {
           CurrentIrql = KeGetCurrentIrql();
-          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v50 <= 0xFu && CurrentIrql >= 2u )
+          if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v48 <= 0xFu && CurrentIrql >= 2u )
           {
             CurrentPrcb = KeGetCurrentPrcb();
             SchedulerAssist = CurrentPrcb->SchedulerAssist;
-            v28 = ~(unsigned __int16)(-1LL << (v50 + 1));
-            v29 = (v28 & SchedulerAssist[5]) == 0;
-            SchedulerAssist[5] &= v28;
-            if ( v29 )
+            v26 = ~(unsigned __int16)(-1LL << (v48 + 1));
+            v27 = (v26 & SchedulerAssist[5]) == 0;
+            SchedulerAssist[5] &= v26;
+            if ( v27 )
             {
               KiRemoveSystemWorkPriorityKick(CurrentPrcb);
             }
           }
         }
-        __writecr8(v50);
-        if ( (unsigned int)MiCheckSlabPfnBitmap(v22, 1LL, 1) )
+        __writecr8(v48);
+        if ( (unsigned int)MiCheckSlabPfnBitmap(v20, 1LL, 1) )
         {
-          v30 = 7LL;
+          v28 = 7LL;
         }
         else
         {
           --v7;
-          v30 = 3LL;
-          ++v44;
+          v28 = 3LL;
+          ++v42;
         }
-        *(_QWORD *)(v22 + 16) = MiUpdatePageFileHighInPte(*(_QWORD *)(v22 + 16), v30);
+        *(_QWORD *)(v20 + 16) = MiUpdatePageFileHighInPte(*(_QWORD *)(v20 + 16), v28);
       }
-      v19 = a3;
-      ++v18;
-      v17 -= 8LL;
+      v17 = a3;
+      ++v16;
+      v15 -= 8LL;
     }
-    while ( (unsigned __int64)v18 < v45 );
+    while ( (unsigned __int64)v16 < v43 );
 LABEL_27:
-    v16 = PartitionNodePagesForMdl + 1;
+    v14 = PartitionNodePagesForMdl + 1;
   }
-  v31 = ((char *)v18 - (char *)v16) >> 3;
-  if ( !v31 )
+  v29 = ((char *)v16 - (char *)v14) >> 3;
+  if ( !v29 )
   {
     v5 = a2;
-    v9 = v42;
+    v9 = v40;
     PartitionObject = BugCheckParameter2;
 LABEL_31:
     if ( !v7 )
     {
       goto LABEL_45;
     }
-    MiReturnCommit(v11, v7, v13, v14);
+    MiReturnCommit(v11, v7);
     if ( (unsigned __int16 *)v11 != MiSystemPartition )
     {
       goto LABEL_43;
     }
-    v34 = KeGetCurrentPrcb();
-    CachedResidentAvailable = (int)v34->CachedResidentAvailable;
+    v32 = KeGetCurrentPrcb();
+    CachedResidentAvailable = (int)v32->CachedResidentAvailable;
     if ( (_DWORD)CachedResidentAvailable == -1 )
     {
       goto LABEL_43;
@@ -209,22 +207,22 @@ LABEL_31:
     {
       do
       {
-        v36 = _InterlockedCompareExchange(
-                (volatile signed __int32 *)&v34->CachedResidentAvailable,
+        v34 = _InterlockedCompareExchange(
+                (volatile signed __int32 *)&v32->CachedResidentAvailable,
                 v7 + CachedResidentAvailable,
                 CachedResidentAvailable);
-        v29 = (_DWORD)CachedResidentAvailable == v36;
-        LODWORD(CachedResidentAvailable) = v36;
-        if ( v29 )
+        v27 = (_DWORD)CachedResidentAvailable == v34;
+        LODWORD(CachedResidentAvailable) = v34;
+        if ( v27 )
         {
           goto LABEL_44;
         }
       }
-      while ( v36 != -1 && v7 + v36 <= 0x100 );
+      while ( v34 != -1 && v7 + v34 <= 0x100 );
     }
     if ( (int)CachedResidentAvailable > 192
       && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(
-                                              (volatile signed __int32 *)&v34->CachedResidentAvailable,
+                                              (volatile signed __int32 *)&v32->CachedResidentAvailable,
                                               192,
                                               CachedResidentAvailable) )
     {
@@ -254,47 +252,47 @@ LABEL_47:
                                  PartitionObject);
     goto LABEL_48;
   }
-  v32 = v31 << 12;
+  v30 = v29 << 12;
   PartitionNodePagesForMdl->Next = 0LL;
   PartitionNodePagesForMdl->StartVa = 0LL;
-  PartitionNodePagesForMdl->Size = 8 * ((v32 >> 12) + 6);
+  PartitionNodePagesForMdl->Size = 8 * ((v30 >> 12) + 6);
   PartitionNodePagesForMdl->MdlFlags = 2;
-  v33 = v44;
-  *(_QWORD *)&PartitionNodePagesForMdl->ByteCount = (unsigned int)v32;
-  _InterlockedExchangeAdd64((volatile signed __int64 *)(v11 + 17880), v33);
+  v31 = v42;
+  *(_QWORD *)&PartitionNodePagesForMdl->ByteCount = (unsigned int)v30;
+  _InterlockedExchangeAdd64((volatile signed __int64 *)(v11 + 17880), v31);
   *a5 = 1;
 LABEL_48:
   if ( v7 )
   {
-    MiReturnCommit(v11, v7, v13, v14);
+    MiReturnCommit(v11, v7);
     if ( (unsigned __int16 *)v11 != MiSystemPartition )
     {
       goto LABEL_60;
     }
-    v37 = KeGetCurrentPrcb();
-    v38 = (int)v37->CachedResidentAvailable;
-    if ( (_DWORD)v38 == -1 )
+    v35 = KeGetCurrentPrcb();
+    v36 = (int)v35->CachedResidentAvailable;
+    if ( (_DWORD)v36 == -1 )
     {
       goto LABEL_60;
     }
-    if ( v7 + v38 <= 0x100 && v7 < 0x80000 )
+    if ( v7 + v36 <= 0x100 && v7 < 0x80000 )
     {
       do
       {
-        v39 = _InterlockedCompareExchange((volatile signed __int32 *)&v37->CachedResidentAvailable, v7 + v38, v38);
-        v29 = (_DWORD)v38 == v39;
-        LODWORD(v38) = v39;
-        if ( v29 )
+        v37 = _InterlockedCompareExchange((volatile signed __int32 *)&v35->CachedResidentAvailable, v7 + v36, v36);
+        v27 = (_DWORD)v36 == v37;
+        LODWORD(v36) = v37;
+        if ( v27 )
         {
           goto LABEL_61;
         }
       }
-      while ( v39 != -1 && v7 + v39 <= 0x100 );
+      while ( v37 != -1 && v7 + v37 <= 0x100 );
     }
-    if ( (int)v38 > 192
-      && (_DWORD)v38 == _InterlockedCompareExchange((volatile signed __int32 *)&v37->CachedResidentAvailable, 192, v38) )
+    if ( (int)v36 > 192
+      && (_DWORD)v36 == _InterlockedCompareExchange((volatile signed __int32 *)&v35->CachedResidentAvailable, 192, v36) )
     {
-      v7 += (int)v38 - 192;
+      v7 += (int)v36 - 192;
     }
     if ( v7 )
     {
@@ -303,7 +301,7 @@ LABEL_60:
     }
   }
 LABEL_61:
-  if ( v40[0] )
+  if ( v38[0] )
   {
     PsDereferencePartition(*(_QWORD *)(v11 + 200));
   }

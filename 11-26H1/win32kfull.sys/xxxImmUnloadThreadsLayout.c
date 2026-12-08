@@ -16,132 +16,131 @@
 
 void __fastcall xxxImmUnloadThreadsLayout(ULONG_PTR *a1, int a2, struct tagTLBLOCK *a3, unsigned int a4)
 {
-  __int64 v8; // r8
-  int v9; // ebp
-  int v10; // edi
-  ULONG_PTR *v11; // rbx
-  ULONG_PTR v12; // rcx
-  int v13; // eax
-  __int64 v14; // r13
-  int v15; // ebp
-  int v16; // r12d
-  bool v17; // r15
-  struct tagTLBLOCK **v18; // rdi
-  int v19; // esi
-  __int64 v20; // rbx
-  struct tagTHREADINFO **v21; // rsi
-  struct tagTHREADINFO **v22; // rbx
-  ULONG_PTR v23; // r14
-  struct tagTLBLOCK *v24; // [rsp+30h] [rbp-268h] BYREF
-  _OWORD v25[32]; // [rsp+38h] [rbp-260h] BYREF
+  int v8; // ebp
+  int v9; // edi
+  ULONG_PTR *v10; // rbx
+  ULONG_PTR v11; // rcx
+  int v12; // eax
+  __int64 v13; // r13
+  unsigned int v14; // ebp
+  int v15; // r12d
+  bool v16; // r15
+  struct tagTLBLOCK **v17; // rdi
+  int v18; // esi
+  __int64 v19; // rbx
+  struct tagTHREADINFO **v20; // rsi
+  struct tagTHREADINFO **v21; // rbx
+  ULONG_PTR v22; // r14
+  struct tagTLBLOCK *v23; // [rsp+30h] [rbp-268h] BYREF
+  _OWORD v24[32]; // [rsp+38h] [rbp-260h] BYREF
 
   `vector constructor iterator'(
-    (char *)v25,
+    (char *)v24,
     32LL,
     16LL,
     (void (__fastcall *)(char *))tagTLBLOCK::_unnamed_type_list_::_unnamed_type_list_);
   PtiCurrent();
-  v24 = a3;
+  v23 = a3;
+  v8 = 0;
   v9 = 0;
-  v10 = 0;
   if ( a2 > 0 )
   {
-    v11 = a1;
+    v10 = a1;
     do
     {
-      if ( v10 >= 16 )
+      if ( v9 >= 16 )
       {
         break;
       }
-      v12 = *v11;
-      if ( (_InterlockedCompareExchange((volatile signed __int32 *)(*v11 + 520), 0, 0) & 1) == 0
-        && *(_QWORD *)(*v11 + 816)
-        && *(_QWORD *)(*v11 + 472)
+      v11 = *v10;
+      if ( (_InterlockedCompareExchange((volatile signed __int32 *)(*v10 + 520), 0, 0) & 1) == 0
+        && *(_QWORD *)(*v10 + 816)
+        && *(_QWORD *)(*v10 + 472)
         && (a4 != 1
-         || (**(_DWORD **)(W32GetUserSessionState(v12, 0, v8) + 21040) & 4) != 0
-         || (*(_WORD *)(*(_QWORD *)(*v11 + 472) + 42LL) & 0xF000) == 0xE000) )
+         || (**(_DWORD **)(W32GetUserSessionState(v11, 0LL) + 21040) & 4) != 0
+         || (*(_WORD *)(*(_QWORD *)(*v10 + 472) + 42LL) & 0xF000) == 0xE000) )
       {
-        Win32RawLockedW32Thread::ManualLock(&v25[2 * v10++], *v11);
+        Win32RawLockedW32Thread::ManualLock(&v24[2 * v9++], *v10);
       }
-      ++v9;
-      ++v11;
+      ++v8;
+      ++v10;
     }
-    while ( v9 < a2 );
+    while ( v8 < a2 );
   }
-  v13 = v9 + 1;
-  if ( v10 != 16 )
+  v12 = v8 + 1;
+  if ( v9 != 16 )
+  {
+    v12 = v8;
+  }
+  if ( v12 >= a2 )
   {
     v13 = v9;
-  }
-  if ( v13 >= a2 )
-  {
-    v14 = v10;
-    v15 = 1;
-    v16 = v10 - 1;
-    v17 = a4 != 2;
+    v14 = 1;
+    v15 = v9 - 1;
+    v16 = a4 != 2;
     if ( a4 != 2 )
     {
-      v15 = a4;
+      v14 = a4;
     }
     while ( 1 )
     {
-      v18 = &v24;
-      v19 = v16;
-      v20 = v14 - 1;
-      if ( v16 >= 0 )
+      v17 = &v23;
+      v18 = v15;
+      v19 = v13 - 1;
+      if ( v15 >= 0 )
       {
 LABEL_30:
-        if ( v17 )
+        if ( v16 )
         {
-          v22 = &v18[4 * v20 + 2];
-          v23 = (ULONG_PTR)&v18[4 * (unsigned int)v19 + 1];
-          do
-          {
-            if ( (_InterlockedCompareExchange((volatile signed __int32 *)*v22 + 130, 0, 0) & 1) == 0 )
-            {
-              xxxImmUnloadLayout(*v22, v15, v8);
-            }
-            Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(v23, 0LL);
-            v23 -= 32LL;
-            v22 -= 4;
-            --v19;
-          }
-          while ( v19 >= 0 );
-        }
-        else if ( v20 >= 0 )
-        {
-          v21 = &v18[4 * v20 + 2];
+          v21 = &v17[4 * v19 + 2];
+          v22 = (ULONG_PTR)&v17[4 * (unsigned int)v18 + 1];
           do
           {
             if ( (_InterlockedCompareExchange((volatile signed __int32 *)*v21 + 130, 0, 0) & 1) == 0 )
             {
-              xxxImmUnloadLayout(*v21, v15, v8);
+              xxxImmUnloadLayout(*v21, v14);
             }
+            Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(v22, 0LL);
+            v22 -= 32LL;
             v21 -= 4;
-            --v20;
+            --v18;
           }
-          while ( v20 >= 0 );
+          while ( v18 >= 0 );
+        }
+        else if ( v19 >= 0 )
+        {
+          v20 = &v17[4 * v19 + 2];
+          do
+          {
+            if ( (_InterlockedCompareExchange((volatile signed __int32 *)*v20 + 130, 0, 0) & 1) == 0 )
+            {
+              xxxImmUnloadLayout(*v20, v14);
+            }
+            v20 -= 4;
+            --v19;
+          }
+          while ( v19 >= 0 );
         }
       }
-      v18 = (struct tagTLBLOCK **)*v18;
-      v19 = 15;
-      v20 = 15LL;
-      if ( v18 )
+      v17 = (struct tagTLBLOCK **)*v17;
+      v18 = 15;
+      v19 = 15LL;
+      if ( v17 )
       {
         goto LABEL_30;
       }
-      if ( v17 )
+      if ( v16 )
       {
         goto LABEL_17;
       }
-      v17 = 1;
-      v15 = 2;
+      v16 = 1;
+      v14 = 2;
     }
   }
-  xxxImmUnloadThreadsLayout((struct tagTHREADINFO **)&a1[v13], a2 - v13, (struct tagTLBLOCK *)&v24, a4);
+  xxxImmUnloadThreadsLayout((struct tagTHREADINFO **)&a1[v12], a2 - v12, (struct tagTLBLOCK *)&v23, a4);
 LABEL_17:
   `vector destructor iterator'(
-    (char *)v25,
+    (char *)v24,
     32LL,
     16LL,
     (void (__fastcall *)(char *))tagTLBLOCK::_unnamed_type_list_::~_unnamed_type_list_);

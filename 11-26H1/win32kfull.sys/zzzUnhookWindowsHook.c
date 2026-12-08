@@ -18,49 +18,42 @@
 __int64 __fastcall zzzUnhookWindowsHook(unsigned int a1, __int64 (*a2)(void))
 {
   struct tagTHREADINFO *v4; // rbp
-  __int64 v5; // r8
-  __int64 v6; // r9
   __int64 Valid; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  unsigned int v11; // ebx
-  __int64 v12; // rdi
-  __int64 (*v13)(void); // rax
-  int v14; // edx
-  __int64 v15; // r8
+  __int64 v6; // rdx
+  unsigned int v7; // ebx
+  __int64 v8; // rdi
+  __int64 (*v9)(void); // rax
+  __int64 v10; // rdx
+  char v11; // di
+  char v12; // si
+  __int64 v13; // rax
+  __int64 v15; // rdx
   char v16; // di
   char v17; // si
   __int64 v18; // rax
-  int v20; // edx
-  __int64 v21; // r8
-  char v22; // di
-  char v23; // si
-  __int64 v24; // rax
-  int v25; // edx
-  __int64 v26; // r8
-  char v27; // di
-  char v28; // bp
+  __int64 v19; // rdx
+  char v20; // di
+  char v21; // bp
   __int64 UserSessionState; // rax
-  _BYTE v30[48]; // [rsp+50h] [rbp-58h] BYREF
+  _BYTE v23[48]; // [rsp+50h] [rbp-58h] BYREF
 
   if ( a1 + 1 > 0xF )
   {
     UserSetLastError(1426);
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
-      || (v27 = 1, WPP_GLOBAL_Control->Level < 3u) )
+      || (v20 = 1, WPP_GLOBAL_Control->Level < 3u) )
     {
-      v27 = 0;
+      v20 = 0;
     }
-    v28 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v27 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v21 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v20 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v25, v26);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v19);
       WPP_RECORDER_AND_TRACE_SF_D(
         WPP_GLOBAL_Control->Logger,
-        v27,
-        v28,
+        v20,
+        v21,
         *(void **)(UserSessionState + 70528),
         3u,
         5u,
@@ -71,83 +64,83 @@ __int64 __fastcall zzzUnhookWindowsHook(unsigned int a1, __int64 (*a2)(void))
   }
   else
   {
-    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::ObjectLock<>((__int64)v30);
+    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::ObjectLock<>((__int64)v23);
     v4 = PtiCurrent();
-    Valid = PhkFirstValid((__int64)v4, a1, v5, v6);
-    v11 = 0;
+    Valid = PhkFirstValid((__int64)v4, a1);
+    v7 = 0;
     while ( 1 )
     {
-      v12 = Valid;
+      v8 = Valid;
       if ( !Valid )
       {
         break;
       }
       if ( *(_DWORD *)(Valid + 68) == -1 )
       {
-        v13 = *(__int64 (**)(void))(Valid + 56);
+        v9 = *(__int64 (**)(void))(Valid + 56);
       }
       else
       {
-        v13 = (__int64 (*)(void))(*(_QWORD *)(Valid + 56)
-                                + *(_QWORD *)(*((_QWORD *)PtiCurrent() + 57) + 8LL * *(int *)(Valid + 68) + 416));
+        v9 = (__int64 (*)(void))(*(_QWORD *)(Valid + 56)
+                               + *(_QWORD *)(*((_QWORD *)PtiCurrent() + 57) + 8LL * *(int *)(Valid + 68) + 416));
       }
-      if ( v13 == a2 )
+      if ( v9 == a2 )
       {
-        if ( *(struct tagTHREADINFO **)(v12 + 16) == v4 )
+        if ( *(struct tagTHREADINFO **)(v8 + 16) == v4 )
         {
-          v11 = zzzUnhookWindowsHookEx((PETHREAD **)v12);
+          v7 = zzzUnhookWindowsHookEx((PETHREAD **)v8);
         }
         else
         {
           UserSetLastError(5);
           if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
             || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
-            || (v16 = 1, WPP_GLOBAL_Control->Level < 3u) )
+            || (v11 = 1, WPP_GLOBAL_Control->Level < 3u) )
           {
-            v16 = 0;
+            v11 = 0;
           }
-          v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-          if ( v16 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          v12 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+          if ( v11 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            v18 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v14, v15);
+            v13 = W32GetUserSessionState(WPP_GLOBAL_Control, v10);
             WPP_RECORDER_AND_TRACE_SF_(
               WPP_GLOBAL_Control->Logger,
-              v16,
-              v17,
-              *(void **)(v18 + 70528),
+              v11,
+              v12,
+              *(void **)(v13 + 70528),
               3u,
               5u,
               0x16u,
               (GUID *)&WPP_82b4b7680f3939ff4202ec739637d87f_Traceguids);
           }
         }
-        DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v30);
-        return v11;
+        DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v23);
+        return v7;
       }
-      Valid = PhkNextValid(v12, v8, v9, v10);
+      Valid = PhkNextValid(v8, v6);
     }
     UserSetLastError(1431);
     if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
       || (WPP_GLOBAL_Control->Flags[0] & 0x10) == 0
-      || (v22 = 1, WPP_GLOBAL_Control->Level < 3u) )
+      || (v16 = 1, WPP_GLOBAL_Control->Level < 3u) )
     {
-      v22 = 0;
+      v16 = 0;
     }
-    v23 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v22 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v17 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v16 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v24 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v20, v21);
+      v18 = W32GetUserSessionState(WPP_GLOBAL_Control, v15);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
-        v22,
-        v23,
-        *(void **)(v24 + 70528),
+        v16,
+        v17,
+        *(void **)(v18 + 70528),
         3u,
         5u,
         0x17u,
         (GUID *)&WPP_82b4b7680f3939ff4202ec739637d87f_Traceguids);
     }
-    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v30);
+    DomainShared<>::DomainExclusive<DLT_HOOK>::ObjectLock<>::~ObjectLock<>((__int64)v23);
   }
   return 0LL;
 }

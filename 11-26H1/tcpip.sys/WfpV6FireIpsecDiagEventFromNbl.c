@@ -25,7 +25,7 @@ void __fastcall WfpV6FireIpsecDiagEventFromNbl(int a1, __int64 a2, int a3)
     v6 = 0;
     v7 = 0;
     DataBuffer = (unsigned __int8 *)NdisGetDataBuffer(v5, 0x2Cu, Storage, 1u, 0);
-    if ( ArePortsPresent(DataBuffer[6], DataBuffer[6]) && __ROR2__(*(_WORD *)(v10 + 4), 8) == 40 )
+    if ( ArePortsPresent(DataBuffer[6]) && __ROR2__(*(_WORD *)(v10 + 4), 8) == 40 )
     {
       v6 = __ROR2__(*(_WORD *)(v10 + 40), 8);
       v7 = __ROR2__(*(_WORD *)(v10 + 42), 8);

@@ -12,7 +12,7 @@
  *     PciEtwGetPnpStateName
  */
 
-void __fastcall PciEtwLogStateChange(__int64 a1, int a2, int a3, int a4)
+void __fastcall PciEtwLogStateChange(int *a1, int a2, int a3, int a4)
 {
   char v5; // si
   const EVENT_DESCRIPTOR *v7; // rdi
@@ -24,7 +24,7 @@ void __fastcall PciEtwLogStateChange(__int64 a1, int a2, int a3, int a4)
   int v13; // r9d
   __int64 v14; // r10
   const wchar_t *v15; // rax
-  __int64 v16; // r8
+  int *v16; // r8
   __int64 v17; // rcx
   __int64 v18; // r8
   __int64 v19; // rcx
@@ -32,7 +32,7 @@ void __fastcall PciEtwLogStateChange(__int64 a1, int a2, int a3, int a4)
   __int64 v21; // rcx
   __int64 v22; // r8
   __int64 v23; // rax
-  __int64 v24; // rcx
+  int *v24; // rcx
   int v25; // eax
   __int64 v26; // rcx
   bool v27; // zf
@@ -125,9 +125,9 @@ void __fastcall PciEtwLogStateChange(__int64 a1, int a2, int a3, int a4)
   }
   if ( !PciEarlyRestoreInProgress && PciDiagHandle && EtwEventEnabled(PciDiagHandle, v7) )
   {
-    PnpStateName = PciEtwGetPnpStateName(*(_DWORD *)(a1 + 4), &v31);
+    PnpStateName = PciEtwGetPnpStateName(a1[1], &v31);
     v9 = PciEtwGetPnpStateName(a2, v32);
-    v10 = *(_DWORD *)a1;
+    v10 = *a1;
     v11 = v9;
     v12 = 1382638416;
     *(_QWORD *)&v35 = &PciEtwTypeNameUnknown;
@@ -149,11 +149,11 @@ LABEL_23:
         DWORD1(v33) = 0;
         if ( v10 == 1147757392 )
         {
-          v17 = *(_QWORD *)(a1 + 216);
+          v17 = *((_QWORD *)a1 + 27);
           v16 = a1;
           if ( v17 )
           {
-            ExpressDetermineSlotNumber(v17, (_DWORD *)&v33 + 1, a1, 1114202960LL);
+            ExpressDetermineSlotNumber(v17, (_DWORD *)&v33 + 1);
           }
           goto LABEL_43;
         }
@@ -161,10 +161,10 @@ LABEL_23:
         {
           if ( v10 == 1382638416 )
           {
-            v22 = *(_QWORD *)(a1 + 48);
+            v22 = *((_QWORD *)a1 + 6);
             if ( v22 )
             {
-              v16 = *(_QWORD *)(v22 + 64);
+              v16 = *(int **)(v22 + 64);
             }
             else
             {
@@ -177,23 +177,23 @@ LABEL_43:
           BYTE10(v33) = 0;
           if ( v16 )
           {
-            LODWORD(v33) = (unsigned __int16)(*(_DWORD *)(v16 + 32) >> 8);
-            BYTE8(v33) = *(_BYTE *)(v16 + 32);
-            BYTE9(v33) = *(_BYTE *)(v16 + 36) & 0x1F;
-            BYTE10(v33) = (*(_DWORD *)(v16 + 36) >> 5) & 7;
+            LODWORD(v33) = (unsigned __int16)((unsigned int)v16[8] >> 8);
+            BYTE8(v33) = *((_BYTE *)v16 + 32);
+            BYTE9(v33) = v16[9] & 0x1F;
+            BYTE10(v33) = ((unsigned int)v16[9] >> 5) & 7;
             if ( BYTE11(v33) == 0xFF )
             {
-              v23 = *(_QWORD *)(v16 + 144);
+              v23 = *((_QWORD *)v16 + 18);
               if ( v23 )
               {
                 BYTE11(v33) = *(_BYTE *)(v23 + 324);
               }
             }
           }
-          else if ( *(_DWORD *)a1 == v13 && !*(_QWORD *)(a1 + 176) )
+          else if ( *a1 == v13 && !*((_QWORD *)a1 + 22) )
           {
-            LODWORD(v33) = (unsigned __int16)(*(_DWORD *)(a1 + 324) >> 8);
-            BYTE8(v33) = *(_BYTE *)(a1 + 324);
+            LODWORD(v33) = (unsigned __int16)((unsigned int)a1[81] >> 8);
+            BYTE8(v33) = *((_BYTE *)a1 + 324);
           }
           *(_QWORD *)&UserData.Size = 4LL;
           UserData.Ptr = (unsigned __int64)&v33;
@@ -204,7 +204,7 @@ LABEL_43:
           v42 = (char *)&v33 + 10;
           v44 = (char *)&v33 + 11;
           v46 = (char *)&v33 + 4;
-          v25 = *(_DWORD *)a1;
+          v25 = *a1;
           v41 = v14;
           v43 = v14;
           v45 = v14;
@@ -218,9 +218,9 @@ LABEL_60:
             *(_DWORD *)((char *)&v34 + 2) = 0;
             if ( v24 )
             {
-              HIDWORD(v33) = *(_DWORD *)(v24 + 40);
-              LOBYTE(v34) = *(_BYTE *)(v24 + 44);
-              *(_DWORD *)((char *)&v34 + 2) = *(_DWORD *)(v24 + 48);
+              HIDWORD(v33) = v24[10];
+              LOBYTE(v34) = *((_BYTE *)v24 + 44);
+              *(_DWORD *)((char *)&v34 + 2) = v24[12];
             }
             v49 = 2LL;
             v48 = (char *)&v33 + 12;
@@ -242,7 +242,7 @@ LABEL_60:
             v63 = QpcTimeStamp;
             v66 = 8LL;
             v65 = &QpcTimeStamp[1];
-            v28 = *(_BYTE *)(a1 + 4);
+            v28 = *((_BYTE *)a1 + 4);
             v67 = &v28;
             v68 = 1LL;
             v70 = 2 * v31;
@@ -264,14 +264,14 @@ LABEL_60:
           }
           if ( v25 == v13 )
           {
-            v26 = *(_QWORD *)(a1 + 312);
+            v26 = *((_QWORD *)a1 + 39);
             if ( !v26 )
             {
 LABEL_58:
               v24 = 0LL;
               goto LABEL_60;
             }
-            v27 = *(_QWORD *)(a1 + 176) == 0LL;
+            v27 = *((_QWORD *)a1 + 22) == 0LL;
           }
           else
           {
@@ -279,37 +279,37 @@ LABEL_58:
             {
               goto LABEL_60;
             }
-            v26 = *(_QWORD *)(a1 + 48);
+            v26 = *((_QWORD *)a1 + 6);
             v27 = v26 == 0;
           }
           if ( !v27 )
           {
-            v24 = *(_QWORD *)(v26 + 64);
+            v24 = *(int **)(v26 + 64);
             goto LABEL_60;
           }
           goto LABEL_58;
         }
-        v18 = *(_QWORD *)(a1 + 312);
+        v18 = *((_QWORD *)a1 + 39);
         if ( v18 )
         {
-          if ( *(_QWORD *)(a1 + 176) )
+          if ( *((_QWORD *)a1 + 22) )
           {
-            v16 = *(_QWORD *)(v18 + 64);
-            v19 = *(_QWORD *)(a1 + 176);
+            v16 = *(int **)(v18 + 64);
+            v19 = *((_QWORD *)a1 + 22);
             goto LABEL_34;
           }
           v16 = 0LL;
         }
         else
         {
-          v19 = *(_QWORD *)(a1 + 176);
+          v19 = *((_QWORD *)a1 + 22);
           v16 = 0LL;
           if ( v19 )
           {
 LABEL_34:
             if ( v16 )
             {
-              v20 = *(_QWORD *)(v16 + 144);
+              v20 = *((_QWORD *)v16 + 18);
               if ( v20 )
               {
                 BYTE11(v33) = *(_BYTE *)(v20 + 324);
@@ -323,10 +323,10 @@ LABEL_34:
             goto LABEL_43;
           }
         }
-        BYTE11(v33) = *(_BYTE *)(a1 + 324);
+        BYTE11(v33) = *((_BYTE *)a1 + 324);
         goto LABEL_43;
       case 1114202960:
-        if ( *(_QWORD *)(a1 + 176) )
+        if ( *((_QWORD *)a1 + 22) )
         {
           DWORD2(v34) = 3;
           v15 = L"FDO";

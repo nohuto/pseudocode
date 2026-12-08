@@ -9,7 +9,6 @@
 
 __int64 __fastcall MiAddNonSecuredPagesToDump(__int64 a1, __int64 a2, __int64 a3)
 {
-  __int64 v3; // rbp
   __int64 v4; // rsi
   __int64 v6; // r11
   unsigned int v7; // ebx
@@ -18,15 +17,14 @@ __int64 __fastcall MiAddNonSecuredPagesToDump(__int64 a1, __int64 a2, __int64 a3
   __int64 v10; // r11
   __int64 result; // rax
 
-  v3 = a3;
   v4 = a2;
   v6 = 0LL;
   v7 = 0;
   v8 = 48 * a2 - 0x220000000000LL;
   v9 = a2 + 1;
-  while ( v3 )
+  while ( a3 )
   {
-    if ( (unsigned int)MiIsPageSecured(v8, a2, a3) )
+    if ( (unsigned int)MiIsPageSecured(v8) )
     {
       if ( v10 )
       {
@@ -46,7 +44,7 @@ __int64 __fastcall MiAddNonSecuredPagesToDump(__int64 a1, __int64 a2, __int64 a3
     }
     v8 += 48LL;
     ++v9;
-    --v3;
+    --a3;
   }
   if ( v6 )
   {

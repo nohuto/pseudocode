@@ -8,16 +8,15 @@
  *     WheaSelLogCheckPointNoLock
  */
 
-__int64 __fastcall IopWheaSelLogCheckPoint(unsigned __int32 a1, unsigned int a2, __int64 a3)
+__int64 __fastcall IopWheaSelLogCheckPoint(unsigned __int32 a1, unsigned int a2)
 {
-  int v4; // ebx
-  __int64 v5; // r8
+  int v3; // ebx
   _WHEA_EVENT_LOG_ENTRY Entry; // [rsp+20h] [rbp-38h] BYREF
-  unsigned int v8; // [rsp+40h] [rbp-18h]
+  unsigned int v6; // [rsp+40h] [rbp-18h]
 
   if ( WheapHighIrqlLogSelHandler )
   {
-    v4 = 0;
+    v3 = 0;
     Entry.Header.Signature = 1733060695;
     Entry.Header.Version = 1;
     *(_QWORD *)&Entry.Header.Length = 36LL;
@@ -25,16 +24,16 @@ __int64 __fastcall IopWheaSelLogCheckPoint(unsigned __int32 a1, unsigned int a2,
     Entry.Header.OwnerTag = a1;
     Entry.Header.Flags.AsULONG = 24;
     Entry.Header.PayloadLength = 4;
-    v8 = a2;
+    v6 = a2;
     WheaLogInternalEvent(&Entry);
   }
   else
   {
-    v4 = WheaSelLogCheckPointNoLock(81LL, a1, a3);
-    if ( v4 >= 0 )
+    v3 = WheaSelLogCheckPointNoLock(0x51u, a1);
+    if ( v3 >= 0 )
     {
-      return (unsigned int)WheaSelLogCheckPointNoLock(82LL, a2, v5);
+      return (unsigned int)WheaSelLogCheckPointNoLock(0x52u, a2);
     }
   }
-  return (unsigned int)v4;
+  return (unsigned int)v3;
 }

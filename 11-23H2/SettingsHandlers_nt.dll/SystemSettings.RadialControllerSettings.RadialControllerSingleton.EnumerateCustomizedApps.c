@@ -18,29 +18,28 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSin
         __int64 a1,
         __int64 a2)
 {
-  __int64 v4; // r9
-  __int128 *v5; // r15
-  __int128 *v6; // rdi
-  __int128 *v7; // rcx
-  __int128 *v8; // rsi
-  __int128 *v9; // rdx
+  __int128 *v4; // r15
+  __int128 *v5; // rdi
+  __int128 *v6; // rcx
+  __int128 *v7; // rsi
+  __int128 *v8; // rdx
+  __int128 *v9; // rax
   __int128 *v10; // rax
-  __int128 *v11; // rax
-  __int128 *v12; // rbx
-  const char *v13; // r9
+  __int128 *v11; // rbx
+  const char *v12; // r9
   __int64 result; // rax
-  __int128 *v15; // [rsp+40h] [rbp-68h] BYREF
-  __int128 *v16; // [rsp+48h] [rbp-60h]
-  int v17; // [rsp+58h] [rbp-50h] BYREF
-  __int128 *v18; // [rsp+60h] [rbp-48h]
-  __int128 *v19; // [rsp+68h] [rbp-40h]
-  __int64 v20; // [rsp+70h] [rbp-38h]
-  __int128 *v21; // [rsp+78h] [rbp-30h]
-  __int64 v22; // [rsp+80h] [rbp-28h]
-  char v23; // [rsp+88h] [rbp-20h]
-  int v24; // [rsp+8Ch] [rbp-1Ch]
+  __int128 *v14; // [rsp+40h] [rbp-68h] BYREF
+  __int128 *v15; // [rsp+48h] [rbp-60h]
+  int v16; // [rsp+58h] [rbp-50h] BYREF
+  __int128 *v17; // [rsp+60h] [rbp-48h]
+  __int128 *v18; // [rsp+68h] [rbp-40h]
+  __int64 v19; // [rsp+70h] [rbp-38h]
+  __int128 *v20; // [rsp+78h] [rbp-30h]
+  __int64 v21; // [rsp+80h] [rbp-28h]
+  char v22; // [rsp+88h] [rbp-20h]
+  int v23; // [rsp+8Ch] [rbp-1Ch]
   wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
-  char v26; // [rsp+B0h] [rbp+8h]
+  char v25; // [rsp+B0h] [rbp+8h]
 
   InputDial::InputDialTraceProvider::Info(
     "shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
@@ -51,76 +50,75 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSin
   try
   {
     std::vector<std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>>::vector<std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>>(
-      (_QWORD **)&v15,
+      (_QWORD **)&v14,
       **(_QWORD **)(a1 + 336),
       *(_QWORD *)(a1 + 336));
-    LOBYTE(v4) = v26;
     std::_Sort_unchecked_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache_____lambda_2f47a8503fc3fc182d2a5372fd29eb35___(
+      v14,
       v15,
-      v16,
-      ((char *)v16 - (char *)v15) >> 7,
-      v4);
-    v12 = v15;
-    v5 = v16;
-    while ( v12 != v5 )
+      ((char *)v15 - (char *)v14) >> 7,
+      v25);
+    v11 = v14;
+    v4 = v15;
+    while ( v11 != v4 )
     {
-      v6 = v12 + 4;
-      v7 = v12 + 4;
-      if ( *((_QWORD *)v12 + 11) >= 8uLL )
+      v5 = v11 + 4;
+      v6 = v11 + 4;
+      if ( *((_QWORD *)v11 + 11) >= 8uLL )
       {
-        v7 = *(__int128 **)v6;
+        v6 = *(__int128 **)v5;
       }
-      v8 = v12 + 2;
-      v9 = v12 + 2;
-      if ( *((_QWORD *)v12 + 7) >= 8uLL )
+      v7 = v11 + 2;
+      v8 = v11 + 2;
+      if ( *((_QWORD *)v11 + 7) >= 8uLL )
       {
-        v9 = *(__int128 **)v8;
+        v8 = *(__int128 **)v7;
       }
-      v10 = v12;
-      if ( *((_QWORD *)v12 + 3) >= 8uLL )
+      v9 = v11;
+      if ( *((_QWORD *)v11 + 3) >= 8uLL )
       {
-        v10 = *(__int128 **)v12;
+        v9 = *(__int128 **)v11;
       }
       InputDial::InputDialTraceProvider::Info(
         "shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
         "na",
         396,
         "EnumerateCustomizedApps: appId=%ws, friendlyName=%ws, imagePath=%ws",
-        v10,
         v9,
-        v7);
-      v20 = 0LL;
-      v22 = 0LL;
+        v8,
+        v6);
+      v19 = 0LL;
+      v21 = 0LL;
+      v22 = 0;
       v23 = 0;
-      v24 = 0;
-      v17 = 1;
-      v11 = v12;
-      if ( *((_QWORD *)v12 + 3) >= 8uLL )
+      v16 = 1;
+      v10 = v11;
+      if ( *((_QWORD *)v11 + 3) >= 8uLL )
       {
-        v11 = *(__int128 **)v12;
+        v10 = *(__int128 **)v11;
       }
-      v18 = v11;
-      if ( *((_QWORD *)v12 + 7) >= 8uLL )
+      v17 = v10;
+      if ( *((_QWORD *)v11 + 7) >= 8uLL )
       {
-        v8 = *(__int128 **)v8;
+        v7 = *(__int128 **)v7;
       }
-      v19 = v8;
-      if ( *((_QWORD *)v12 + 11) >= 8uLL )
+      v18 = v7;
+      if ( *((_QWORD *)v11 + 11) >= 8uLL )
       {
-        v6 = *(__int128 **)v6;
+        v5 = *(__int128 **)v5;
       }
-      v21 = v6;
-      (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 8LL))(a2, &v17);
+      v20 = v5;
+      (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 8LL))(a2, &v16);
       if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_SettingsRejuv_Wheels_37282754>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_SettingsRejuv_Wheels_37282754>::GetImpl'::`2'::impl) )
       {
         SystemSettings::DataModel::CSingletonHelper<SystemSettings::RadialControllerSettings::RadialControllerNotificationItem &>::Notify(
           a1,
           (__int64)L"RadialControllerCustomizedAppsCollection",
-          (__int64)&v17);
+          (__int64)&v16);
       }
-      v12 += 8;
+      v11 += 8;
     }
-    std::vector<std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>>::_Tidy((__int64)&v15);
+    std::vector<std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>>::_Tidy((__int64)&v14);
     result = 0LL;
   }
   catch ( ... )
@@ -129,7 +127,7 @@ __int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSin
                            retaddr,
                            (void *)0x19E,
                            (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
-                           v13);
+                           v12);
   }
   return result;
 }

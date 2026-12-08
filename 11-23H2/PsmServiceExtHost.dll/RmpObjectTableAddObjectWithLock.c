@@ -33,7 +33,7 @@ void __fastcall RmpObjectTableAddObjectWithLock(unsigned __int64 a1, struct _RM_
     {
       v3 = 4LL;
     }
-    v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v3, 0LL);
+    v5 = (char *)CempHeapAllocateForHashTable(8LL * (unsigned int)v3);
     if ( v5 )
     {
       if ( (((_DWORD)v3 - 1) & (unsigned int)v3) != 0 )
@@ -97,7 +97,7 @@ void __fastcall RmpObjectTableAddObjectWithLock(unsigned __int64 a1, struct _RM_
       *(_QWORD *)(a1 + 8) = v5;
       if ( v16 )
       {
-        CempHeapFreeForHashTable(v16, 0LL);
+        CempHeapFreeForHashTable(v16);
       }
     }
   }

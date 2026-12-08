@@ -610,7 +610,7 @@ LABEL_167:
       if ( LowPart == 606820 )
       {
         NtfsTelemetryFeatureUsage(606820, a1);
-        return NtfsOffloadRead(a1, (__int64)Irp);
+        return NtfsOffloadRead(a1, Irp);
       }
       goto LABEL_148;
     }

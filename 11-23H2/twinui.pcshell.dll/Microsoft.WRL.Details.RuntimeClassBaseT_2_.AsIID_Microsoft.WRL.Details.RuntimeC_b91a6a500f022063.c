@@ -40,15 +40,15 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsof
                 v4);
   if ( CanCastTo == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v8, &GUID_4318ccd5_092f_4ad4_9bc2_6962f0b2d986, v7, a1 + 104)
+    if ( InlineIsEqualGUID(v8, &GUID_4318ccd5_092f_4ad4_9bc2_6962f0b2d986)
       || InlineIsEqualGUID(v9, &GUID_28c6e9e1_7ae2_4fd8_9f8f_a33610f81130) )
     {
       *v7 = v10;
     }
     else
     {
-      if ( !InlineIsEqualGUID(v11, &GUID_ee010e17_919a_4068_868b_675acf787303, v7, v10 + 8)
-        && !InlineIsEqualGUID(v12, &GUID_940c223d_5bdc_49db_968c_e4f3ef9b9270, v7, v13 + 8) )
+      if ( !InlineIsEqualGUID(v11, &GUID_ee010e17_919a_4068_868b_675acf787303)
+        && !InlineIsEqualGUID(v12, &GUID_940c223d_5bdc_49db_968c_e4f3ef9b9270) )
       {
         CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IPositionerApplicationClosePolicy,IApplicationViewChangeListener,IInternalFullScreenHandler,IWindowManagementShowMoveSizeEvents,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>::CanCastTo(
                       v13 + 8,

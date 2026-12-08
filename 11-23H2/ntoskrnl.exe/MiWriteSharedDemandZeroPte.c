@@ -53,7 +53,7 @@ LABEL_8:
   *(_QWORD *)a3 = v8;
   if ( v9 )
   {
-    MiWritePteShadow(a3, v8);
+    MiWritePteShadow(a3);
   }
 LABEL_12:
   if ( (*(_QWORD *)(a3 + 16) & 0x2000000000000000LL) != 0 )
@@ -105,7 +105,7 @@ LABEL_23:
   *a4 = v13;
   if ( v14 )
   {
-    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)a4, v13);
+    LOBYTE(CurrentThread) = MiWritePteShadow((__int64)a4);
   }
   return (char)CurrentThread;
 }

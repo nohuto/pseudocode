@@ -10,63 +10,58 @@
  *     zzzStartSonar
  */
 
-__int64 __fastcall EditionHandleSonarKeyEvent(__int64 a1, char a2, __int64 a3)
+__int64 __fastcall EditionHandleSonarKeyEvent(__int64 a1, __int64 a2)
 {
   __int64 result; // rax
-  char v5; // dl
-  int v6; // ecx
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  void *v11; // rax
-  char v12; // dl
-  int v13; // ecx
-  __int64 v14; // r8
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  __int64 v17; // r8
-  int v18; // edx
-  int v19; // ecx
-  __int64 v20; // r8
-  void *v21; // rax
-  char v22; // dl
-  int v23; // ecx
-  __int64 v24; // r8
-  char v25; // dl
-  int v26; // ecx
-  __int64 v27; // r8
+  char v3; // bl
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  void *v8; // rax
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  void *v15; // rax
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // rdx
+  __int64 v19; // rcx
 
   result = *(unsigned __int16 *)(a1 + 2);
+  v3 = a2;
   if ( (result & 0x4000) == 0 )
   {
     if ( (result & 0x8000u) != 0LL )
     {
-      if ( a2 == *(_BYTE *)(W32GetUserSessionState(a1, a2, a3) + 15342)
-        && a2 == *(_BYTE *)(W32GetUserSessionState(v16, (_BYTE)v15, v17) + 15343)
-        && _bittest((const signed __int32 *)(W32GetUserSessionState(v16, (_BYTE)v15, v17) + 68148), 0xEu) )
+      if ( (_BYTE)a2 == *(_BYTE *)(W32GetUserSessionState(a1, a2) + 15342)
+        && v3 == *(_BYTE *)(W32GetUserSessionState(v12, v11) + 15343)
+        && _bittest((const signed __int32 *)(W32GetUserSessionState(v12, v11) + 68148), 0xEu) )
       {
         if ( (unsigned int)Feature_FindMyMouse_Prototype__private_IsEnabledDeviceUsageNoInline() )
         {
-          v16 = *(unsigned int *)UPDWORDPointer(8248LL);
-          if ( (v16 & 1) == 0 )
+          v12 = *(unsigned int *)UPDWORDPointer(8248LL);
+          if ( (v12 & 1) == 0 )
           {
-            v21 = (void *)ReferenceDwmApiPort(v16, v15);
-            DwmAsyncToggleFindMyMouse(v21, 0, 1);
+            v15 = (void *)ReferenceDwmApiPort(v12, v11);
+            DwmAsyncToggleFindMyMouse(v15, 0, 1);
           }
         }
         else
         {
-          zzzStartSonar(v19, v18, v20);
+          zzzStartSonar(v14, v13);
         }
       }
-      result = W32GetUserSessionState(v16, (_BYTE)v15, v17);
+      result = W32GetUserSessionState(v12, v11);
       if ( _bittest((const signed __int32 *)(result + 68148), 0xEu) )
       {
-        result = W32GetUserSessionState(v23, v22, v24);
+        result = W32GetUserSessionState(v17, v16);
         if ( *(_BYTE *)(result + 15343) )
         {
-          result = W32GetUserSessionState(v26, v25, v27);
+          result = W32GetUserSessionState(v19, v18);
           *(_BYTE *)(result + 15343) = 0;
         }
       }
@@ -75,27 +70,27 @@ __int64 __fastcall EditionHandleSonarKeyEvent(__int64 a1, char a2, __int64 a3)
     {
       if ( (unsigned int)Feature_FindMyMouse_Prototype__private_IsEnabledDeviceUsageNoInline() )
       {
-        if ( a2 == 27 )
+        if ( v3 == 27 )
         {
-          v6 = *(_DWORD *)UPDWORDPointer(8248LL);
-          if ( (v6 & 2) != 0 )
+          v5 = *(unsigned int *)UPDWORDPointer(8248LL);
+          if ( (v5 & 2) != 0 )
           {
             TryDismissFindMyMousePersistent();
           }
         }
       }
-      if ( _bittest((const signed __int32 *)(W32GetUserSessionState(v6, v5, v7) + 68148), 0xEu) )
+      if ( _bittest((const signed __int32 *)(W32GetUserSessionState(v5, v4) + 68148), 0xEu) )
       {
-        LODWORD(v8) = *(_DWORD *)(W32GetUserSessionState(v9, (_BYTE)v8, v10) + 44192);
-        if ( (v8 & 0x80u) != 0LL )
+        v6 = *(unsigned int *)(W32GetUserSessionState(v7, v6) + 44192);
+        if ( (v6 & 0x80u) != 0LL )
         {
           if ( (unsigned int)Feature_FindMyMouse_Prototype__private_IsEnabledDeviceUsageNoInline() )
           {
-            v9 = *(unsigned int *)UPDWORDPointer(8248LL);
-            if ( (v9 & 1) == 0 )
+            v7 = *(unsigned int *)UPDWORDPointer(8248LL);
+            if ( (v7 & 1) == 0 )
             {
-              v11 = (void *)ReferenceDwmApiPort(v9, v8);
-              DwmAsyncToggleFindMyMouse(v11, 1, 0);
+              v8 = (void *)ReferenceDwmApiPort(v7, v6);
+              DwmAsyncToggleFindMyMouse(v8, 1, 0);
             }
           }
           else
@@ -104,11 +99,11 @@ __int64 __fastcall EditionHandleSonarKeyEvent(__int64 a1, char a2, __int64 a3)
           }
         }
       }
-      result = W32GetUserSessionState(v9, (_BYTE)v8, v10);
-      if ( *(_BYTE *)(result + 15343) != a2 )
+      result = W32GetUserSessionState(v7, v6);
+      if ( *(_BYTE *)(result + 15343) != v3 )
       {
-        result = W32GetUserSessionState(v13, v12, v14);
-        *(_BYTE *)(result + 15343) = a2;
+        result = W32GetUserSessionState(v10, v9);
+        *(_BYTE *)(result + 15343) = v3;
       }
     }
   }

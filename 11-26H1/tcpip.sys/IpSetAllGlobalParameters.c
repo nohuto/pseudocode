@@ -7,37 +7,37 @@
  *     IppValidateSetAllGlobalParameters
  */
 
-__int64 __fastcall IpSetAllGlobalParameters(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall IpSetAllGlobalParameters(__int64 a1)
 {
+  int v1; // edx
+  __int64 v2; // rbx
+  int v3; // edx
   int v4; // edx
-  __int64 v5; // rbx
-  int v6; // edx
-  __int64 v7; // rdx
   __int64 result; // rax
 
-  v4 = *(_DWORD *)(a1 + 52);
-  v5 = a1;
-  if ( !v4 )
+  v1 = *(_DWORD *)(a1 + 52);
+  v2 = a1;
+  if ( !v1 )
   {
     result = IppValidateSetAllGlobalParameters(a1);
     if ( (int)result < 0 )
     {
       return result;
     }
-    a1 = v5;
-    return IppCommitSetAllGlobalParameters(a1, v7, a3, a4);
+    a1 = v2;
+    return IppCommitSetAllGlobalParameters(a1);
   }
-  v6 = v4 - 1;
-  if ( !v6 )
+  v3 = v1 - 1;
+  if ( !v3 )
   {
     return IppValidateSetAllGlobalParameters(a1);
   }
-  v7 = (unsigned int)(v6 - 1);
-  if ( !(_DWORD)v7 )
+  v4 = v3 - 1;
+  if ( !v4 )
   {
-    return IppCommitSetAllGlobalParameters(a1, v7, a3, a4);
+    return IppCommitSetAllGlobalParameters(a1);
   }
-  if ( (_DWORD)v7 != 1 )
+  if ( v4 != 1 )
   {
     return 3221225485LL;
   }

@@ -27,27 +27,25 @@ __int64 __fastcall SystemSettings::Personalization::CLockScreenBackground::GetHi
 {
   int v4; // ebx
   struct IInspectable *v5; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  volatile int *v8; // rdi
-  unsigned int v9; // eax
-  unsigned int v10; // ecx
-  unsigned int v11; // r14d
-  __int64 v12; // rdi
-  __int64 (__fastcall *v13)(__int64, _QWORD, struct IShellItem **, _QWORD, _QWORD); // rbx
+  volatile int *v6; // rdi
+  unsigned int v7; // eax
+  unsigned int v8; // ecx
+  unsigned int v9; // r14d
+  __int64 v10; // rdi
+  __int64 (__fastcall *v11)(__int64, _QWORD, struct IShellItem **, _QWORD, _QWORD); // rbx
   int ItemPath; // eax
-  struct IShellItem *v15; // rcx
-  _RTL_CRITICAL_SECTION *v17; // [rsp+30h] [rbp-20h] BYREF
-  unsigned __int16 *v18; // [rsp+38h] [rbp-18h] BYREF
-  __int64 v19; // [rsp+40h] [rbp-10h]
-  __int64 v20; // [rsp+48h] [rbp-8h]
+  struct IShellItem *v13; // rcx
+  _RTL_CRITICAL_SECTION *v15; // [rsp+30h] [rbp-20h] BYREF
+  unsigned __int16 *v16; // [rsp+38h] [rbp-18h] BYREF
+  __int64 v17; // [rsp+40h] [rbp-10h]
+  __int64 v18; // [rsp+48h] [rbp-8h]
   wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+38h]
-  unsigned int v22; // [rsp+90h] [rbp+40h] BYREF
-  volatile int *v23; // [rsp+98h] [rbp+48h] BYREF
-  struct IInspectable *v24; // [rsp+A0h] [rbp+50h] BYREF
-  struct IShellItem *v25; // [rsp+A8h] [rbp+58h] BYREF
+  unsigned int v20; // [rsp+90h] [rbp+40h] BYREF
+  volatile int *v21; // [rsp+98h] [rbp+48h] BYREF
+  struct IInspectable *v22; // [rsp+A0h] [rbp+50h] BYREF
+  struct IShellItem *v23; // [rsp+A8h] [rbp+58h] BYREF
 
-  wil::EnterCriticalSection(&v17, (_RTL_CRITICAL_SECTION *)((char *)this + 312));
+  wil::EnterCriticalSection(&v15, (_RTL_CRITICAL_SECTION *)((char *)this + 312));
   *a2 = 0LL;
   if ( *((_QWORD *)this + 36) )
   {
@@ -57,78 +55,75 @@ __int64 __fastcall SystemSettings::Personalization::CLockScreenBackground::GetHi
   {
     v4 = SystemSettings::Personalization::CLockScreenBackground::_InitializeLockScreenInterfaces(this);
   }
-  v23 = 0LL;
+  v21 = 0LL;
   if ( v4 >= 0 )
   {
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v23);
-    v23 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v21);
+    v21 = 0LL;
     v4 = 0;
     v5 = (struct IInspectable *)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-    v24 = v5;
-    v8 = 0LL;
+    v22 = v5;
+    v6 = 0LL;
     if ( v5 )
     {
-      v8 = (volatile int *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                             (__int64)v5,
-                             v6,
-                             v7);
-      v24 = 0LL;
+      v6 = (volatile int *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v5);
+      v22 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v24);
-    if ( v8 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v22);
+    if ( v6 )
     {
-      v23 = v8;
+      v21 = v6;
     }
     else
     {
       v4 = -2147024882;
     }
   }
-  v22 = 0;
+  v20 = 0;
   if ( v4 >= 0 )
   {
     v4 = (*(__int64 (__fastcall **)(_QWORD, unsigned int *))(**((_QWORD **)this + 37) + 24LL))(
            *((_QWORD *)this + 37),
-           &v22);
+           &v20);
   }
-  v9 = (*(__int64 (__fastcall **)(SystemSettings::Personalization::CLockScreenBackground *))(*(_QWORD *)this + 272LL))(this);
-  v10 = v22;
-  if ( v22 > v9 )
+  v7 = (*(__int64 (__fastcall **)(SystemSettings::Personalization::CLockScreenBackground *))(*(_QWORD *)this + 272LL))(this);
+  v8 = v20;
+  if ( v20 > v7 )
   {
-    v10 = (*(__int64 (__fastcall **)(SystemSettings::Personalization::CLockScreenBackground *))(*(_QWORD *)this + 272LL))(this);
-    v22 = v10;
+    v8 = (*(__int64 (__fastcall **)(SystemSettings::Personalization::CLockScreenBackground *))(*(_QWORD *)this + 272LL))(this);
+    v20 = v8;
   }
-  if ( v4 >= 0 && v10 )
+  if ( v4 >= 0 && v8 )
   {
-    v11 = 0;
+    v9 = 0;
     do
     {
-      v25 = 0LL;
-      v12 = *((_QWORD *)this + 37);
-      v13 = *(__int64 (__fastcall **)(__int64, _QWORD, struct IShellItem **, _QWORD, _QWORD))(*(_QWORD *)v12 + 32LL);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
-      ItemPath = v13(v12, v11, &v25, 0LL, 0LL);
+      v23 = 0LL;
+      v10 = *((_QWORD *)this + 37);
+      v11 = *(__int64 (__fastcall **)(__int64, _QWORD, struct IShellItem **, _QWORD, _QWORD))(*(_QWORD *)v10 + 32LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
+      ItemPath = v11(v10, v9, &v23, 0LL, 0LL);
+      v16 = 0LL;
+      v17 = 0LL;
       v18 = 0LL;
-      v19 = 0LL;
-      v20 = 0LL;
       if ( ItemPath >= 0 )
       {
-        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v18);
-        v19 = -1LL;
-        v20 = -1LL;
-        ItemPath = GetItemPath(v15, v25, &v18);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
+        v17 = -1LL;
+        v18 = -1LL;
+        ItemPath = GetItemPath(v13, v23, &v16);
       }
-      v24 = 0LL;
+      v22 = 0LL;
       if ( ItemPath >= 0 )
       {
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-        ItemPath = SystemSettings::DataModel::PropValueHelper::CreateString(v18, &v24);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+        ItemPath = SystemSettings::DataModel::PropValueHelper::CreateString(v16, &v22);
         if ( ItemPath >= 0 )
         {
           ItemPath = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                       (__int64)v23,
+                       (__int64)v21,
                        0,
-                       (__int64)v24,
+                       (__int64)v22,
                        1);
         }
       }
@@ -140,18 +135,18 @@ __int64 __fastcall SystemSettings::Personalization::CLockScreenBackground::GetHi
           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenhistory.cpp",
           (const char *)(unsigned int)ItemPath);
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v24);
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v18);
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
-      ++v11;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v23);
+      ++v9;
     }
-    while ( v11 < v22 );
+    while ( v9 < v20 );
     v4 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-           (__int64)v23,
+           (__int64)v21,
            &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
            a2);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v23);
-  wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>(&v17);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v21);
+  wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>(&v15);
   return (unsigned int)v4;
 }

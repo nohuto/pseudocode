@@ -7,50 +7,45 @@
  *     UserSetLastError
  */
 
-__int64 __fastcall UnregisterUserApiHook(int a1, int a2, __int64 a3)
+__int64 __fastcall UnregisterUserApiHook(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rbx
-  __int64 v4; // rcx
+  __int64 v3; // rcx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  __int64 v8; // r8
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
-  __int64 v13; // rax
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
-  int v17; // edx
-  int v18; // ecx
-  __int64 v19; // r8
-  __int64 v20; // rax
-  int v21; // edx
-  int v22; // ecx
-  __int64 v23; // r8
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // rax
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  __int64 v16; // rdx
+  __int64 v17; // rcx
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v4);
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v3);
   if ( CurrentProcessWin32Process )
   {
-    v7 = -*(_QWORD *)CurrentProcessWin32Process;
-    v6 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-    CurrentProcessWin32Process &= v6;
+    v6 = -*(_QWORD *)CurrentProcessWin32Process;
+    v5 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
+    CurrentProcessWin32Process &= v5;
   }
   if ( CurrentProcessWin32Process == *(_QWORD *)(UserSessionState + 65336) )
   {
     *(_QWORD *)(UserSessionState + 65336) = 0LL;
-    if ( *(int *)(W32GetUserSessionState(v7, v6, v8) + 65344) >= 0 )
+    if ( *(int *)(W32GetUserSessionState(v6, v5) + 65344) >= 0 )
     {
-      v13 = W32GetUserSessionState(v11, v10, v12);
-      RemoveHmodDependency(*(_DWORD *)(v13 + 65344));
-      *(_DWORD *)(W32GetUserSessionState(v15, v14, v16) + 65344) = -1;
-      v20 = W32GetUserSessionState(v18, v17, v19);
-      RemoveHmodDependency(*(_DWORD *)(v20 + 65868));
-      *(_DWORD *)(W32GetUserSessionState(v22, v21, v23) + 65868) = -1;
+      v10 = W32GetUserSessionState(v9, v8);
+      RemoveHmodDependency(*(_DWORD *)(v10 + 65344));
+      *(_DWORD *)(W32GetUserSessionState(v12, v11) + 65344) = -1;
+      v15 = W32GetUserSessionState(v14, v13);
+      RemoveHmodDependency(*(_DWORD *)(v15 + 65868));
+      *(_DWORD *)(W32GetUserSessionState(v17, v16) + 65868) = -1;
     }
-    _InterlockedAnd(*(volatile signed __int32 **)(W32GetUserSessionState(v11, v10, v12) + 21040), 0xFFFFFFEF);
+    _InterlockedAnd(*(volatile signed __int32 **)(W32GetUserSessionState(v9, v8) + 21040), 0xFFFFFFEF);
     return 1LL;
   }
   else

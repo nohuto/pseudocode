@@ -25,7 +25,7 @@ __int64 __fastcall CDesktopPositioner::OnApplicationViewChanged(__int64 a1, stru
   struct IApplicationView **v9; // r14
   struct IApplicationView *v10; // rdx
   __int64 v11; // rcx
-  __int64 v12; // rsi
+  struct IApplicationView *v12; // rsi
   __int64 *v13; // rax
   __int64 *v14; // rax
   __int64 v15; // rcx
@@ -33,7 +33,7 @@ __int64 __fastcall CDesktopPositioner::OnApplicationViewChanged(__int64 a1, stru
   _QWORD *v17; // rbp
   _QWORD *v18; // rdi
   __int64 v19; // r9
-  __int64 v20; // rdx
+  _QWORD *v20; // rdx
   __int64 v21; // r8
   __int64 *v22; // rax
   __int64 v23; // rax
@@ -83,12 +83,12 @@ __int64 __fastcall CDesktopPositioner::OnApplicationViewChanged(__int64 a1, stru
     v10 = *v9;
     v11 = *((_QWORD *)*v9 + 1);
     v31 = 0;
-    v12 = (__int64)v10;
+    v12 = v10;
     while ( !*(_BYTE *)(v11 + 25) )
     {
       if ( *(_QWORD *)(v11 + 32) >= (unsigned __int64)a2 )
       {
-        v12 = v11;
+        v12 = (struct IApplicationView *)v11;
       }
       v13 = (__int64 *)(v11 + 16);
       if ( *(_QWORD *)(v11 + 32) >= (unsigned __int64)a2 )
@@ -97,19 +97,19 @@ __int64 __fastcall CDesktopPositioner::OnApplicationViewChanged(__int64 a1, stru
       }
       v11 = *v13;
     }
-    if ( *(_BYTE *)(v12 + 25) || (unsigned __int64)a2 < *(_QWORD *)(v12 + 32) )
+    if ( *((_BYTE *)v12 + 25) || (unsigned __int64)a2 < *((_QWORD *)v12 + 4) )
     {
-      v12 = (__int64)v10;
+      v12 = v10;
     }
     if ( a2 )
     {
       (*(void (__fastcall **)(struct IApplicationView *))(*(_QWORD *)a2 + 16LL))(a2);
     }
-    if ( (struct IApplicationView *)v12 != *v9 )
+    if ( v12 != *v9 )
     {
       v14 = std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,Microsoft::WRL::ComPtr<IOcclusionBasedApplicationViewPosition>>>>::_Extract(
               v9,
-              v12);
+              (__int64 *)v12);
       std::_Tree_node<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,Microsoft::WRL::ComPtr<IOcclusionBasedApplicationViewPosition>>,void *>::_Freenode<std::allocator<std::_Tree_node<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,Microsoft::WRL::ComPtr<IOcclusionBasedApplicationViewPosition>>,void *>>>(
         v15,
         v14);
@@ -123,7 +123,7 @@ __int64 __fastcall CDesktopPositioner::OnApplicationViewChanged(__int64 a1, stru
       v18 = (_QWORD *)*v17;
       v19 = *(_QWORD *)(*v17 + 8LL);
       v31 = 0;
-      v20 = (__int64)v18;
+      v20 = v18;
       v21 = v19;
       if ( !*(_BYTE *)(v19 + 25) )
       {
@@ -131,7 +131,7 @@ __int64 __fastcall CDesktopPositioner::OnApplicationViewChanged(__int64 a1, stru
         {
           if ( *(_QWORD *)(v21 + 32) >= WindowForView )
           {
-            v20 = v21;
+            v20 = (_QWORD *)v21;
           }
           v22 = (__int64 *)(v21 + 16);
           if ( *(_QWORD *)(v21 + 32) >= WindowForView )
@@ -142,7 +142,7 @@ __int64 __fastcall CDesktopPositioner::OnApplicationViewChanged(__int64 a1, stru
         }
         while ( !*(_BYTE *)(*v22 + 25) );
       }
-      if ( (_QWORD *)v20 != v18 && !*(_BYTE *)(v20 + 25) && WindowForView >= *(_QWORD *)(v20 + 32) )
+      if ( v20 != v18 && !*((_BYTE *)v20 + 25) && WindowForView >= v20[4] )
       {
         v23 = v19;
         v24 = v18;
@@ -194,9 +194,7 @@ __int64 __fastcall CDesktopPositioner::OnApplicationViewChanged(__int64 a1, stru
         {
           while ( v24 != i )
           {
-            std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-              &v30,
-              v20);
+            std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v30);
             v29 = (void *)std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,CDesktopPositioner::WindowCloakInfo>>>::_Extract(
                             v17,
                             v28);

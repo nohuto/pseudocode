@@ -17,7 +17,7 @@ char __fastcall KiIsAddressRangeValid(__int64 a1, __int64 a2)
   v2 = a1 & 0xFFFFFFFFFFFFF000uLL;
   for ( i = ((unsigned __int64)(a1 & 0xFFF) + a2 + 4095) >> 12; i; --i )
   {
-    if ( v2 < 0x10000 || !MmIsAddressValidEx(v2, 0LL) )
+    if ( v2 < 0x10000 || !MmIsAddressValidEx(v2) )
     {
       return 0;
     }

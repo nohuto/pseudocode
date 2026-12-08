@@ -34,13 +34,11 @@ void __fastcall MiReleaseDriverPtes(unsigned __int64 a1, __int64 a2)
   unsigned int v14; // r15d
   ULONG v15; // ebp
   unsigned __int64 v16; // rcx
-  __int64 v17; // rdx
-  unsigned int v18; // ebp
-  unsigned __int64 v19; // rdi
+  unsigned __int64 v17; // rdi
   __int64 PdeAddress; // rax
-  __int64 v21; // r9
-  ULONG v22; // r8d
-  int v23; // esi
+  __int64 v19; // r9
+  ULONG v20; // r8d
+  int v21; // esi
   unsigned __int64 NumberToClear; // [rsp+60h] [rbp+8h]
   ULONG NumberToCleara; // [rsp+60h] [rbp+8h]
 
@@ -104,19 +102,18 @@ LABEL_15:
         {
           if ( RtlAreBitsClear((PRTL_BITMAP)i + 1, v13, v15) )
           {
-            v18 = 16 * v15;
-            v19 = (v13 << 16) + v11;
-            MiGetPteAddress(*((_QWORD *)i + 1), v17, v18 >> 9);
-            PdeAddress = MiGetPdeAddress(v19);
-            RtlClearBits((PRTL_BITMAP)(i + 40), (PdeAddress - v21) >> 3, v22);
-            MiDecommitSystemPageTables(v19, v19 + (v18 << 12), 11LL);
+            v17 = (v13 << 16) + v11;
+            MiGetPteAddress(*((_QWORD *)i + 1));
+            PdeAddress = MiGetPdeAddress(v17);
+            RtlClearBits((PRTL_BITMAP)(i + 40), (PdeAddress - v19) >> 3, v20);
+            MiDecommitSystemPageTables(v17, v17 + (v15 << 16), 11LL);
           }
         }
       }
       goto LABEL_15;
     }
   }
-  v23 = *((_DWORD *)i + 4);
+  v21 = *((_DWORD *)i + 4);
   if ( v6 )
   {
     *v6 = *(_QWORD *)i;
@@ -126,6 +123,6 @@ LABEL_15:
     qword_140E2D9E0 = *(PVOID *)i;
   }
   MiUnlockDriverMappings((__int64)CurrentThread);
-  MiReturnSystemVa(v11, v11 + (unsigned int)(v23 << 16), 11LL);
+  MiReturnSystemVa(v11, v11 + (unsigned int)(v21 << 16), 11LL);
   ExFreePoolWithTag(i, 0);
 }

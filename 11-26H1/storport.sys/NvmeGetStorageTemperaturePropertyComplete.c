@@ -52,7 +52,7 @@ void __fastcall NvmeGetStorageTemperaturePropertyComplete(__int64 a1, _IRP *a2, 
   unsigned __int16 *v34; // r9
   unsigned __int16 v35; // bx
   char *v36; // r8
-  __int16 v37; // dx
+  unsigned __int8 v37; // al
   __int64 v38; // r9
   __int64 v39; // r8
   char *Pool; // rax
@@ -396,7 +396,7 @@ LABEL_109:
       do
       {
         *((_WORD *)v36 - 1) = v35;
-        v37 = (unsigned __int8)TemperatureFromKelvinToCelsius(*v34);
+        v37 = TemperatureFromKelvinToCelsius(*v34);
         v34 = (unsigned __int16 *)(v38 + 2);
         ++v35;
         *(_WORD *)v39 = v37;

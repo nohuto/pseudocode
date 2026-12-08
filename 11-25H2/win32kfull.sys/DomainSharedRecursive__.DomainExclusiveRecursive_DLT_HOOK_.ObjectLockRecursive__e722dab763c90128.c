@@ -11,12 +11,14 @@ __int64 __fastcall DomainSharedRecursive<>::DomainExclusiveRecursive<DLT_HOOK>::
         __int64 a1)
 {
   unsigned int DLT; // eax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   __int64 UserSessionState; // rax
 
   DLT = DLT_HOOK::getDLT();
   *(_QWORD *)a1 = GetDomainLockRef(DLT);
   *(_BYTE *)(a1 + 8) = 1;
-  UserSessionState = W32GetUserSessionState();
+  UserSessionState = W32GetUserSessionState(v4, v3);
   *(_BYTE *)(a1 + 24) = 0;
   *(_QWORD *)(a1 + 16) = UserSessionState + 43560;
   *(_QWORD *)(a1 + 32) = 0LL;

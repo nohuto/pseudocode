@@ -11,29 +11,23 @@
  */
 
 char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Wrapped_disjunction(
-        _DWORD *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+        _DWORD *a1)
 {
-  int *v4; // rdi
-  int v5; // eax
-  int v7; // edi
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rcx
-  unsigned __int8 v12; // dl
+  int *v1; // rdi
+  int v2; // eax
+  int v4; // edi
+  __int64 v5; // rcx
+  unsigned __int8 v6; // dl
 
   ++a1[7];
-  v4 = a1 + 31;
-  v5 = a1[32];
-  if ( (v5 & 0x8000000) == 0 && *v4 == 41 )
+  v1 = a1 + 31;
+  v2 = a1[32];
+  if ( (v2 & 0x8000000) == 0 && *v1 == 41 )
   {
     std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error((__int64)a1, 5u);
     JUMPOUT(0x180150D23LL);
   }
-  if ( (v5 & 0x20) == 0 || *v4 != 63 )
+  if ( (v2 & 0x20) == 0 || *v1 != 63 )
   {
     if ( (a1[28] & 0x200) == 0 )
     {
@@ -46,26 +40,26 @@ LABEL_14:
     --a1[7];
     return 1;
   }
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((__int64)a1, a2, a3, a4);
-  v7 = *v4;
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((__int64)a1, v8, v9, v10);
-  switch ( v7 )
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((__int64)a1);
+  v4 = *v1;
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((__int64)a1);
+  switch ( v4 )
   {
     case ':':
       goto LABEL_12;
     case '!':
-      v12 = 1;
+      v6 = 1;
       break;
     case '=':
-      v12 = 0;
+      v6 = 0;
       break;
     default:
-      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v11, 0xEu);
+      std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Error(v5, 0xEu);
       __debugbreak();
   }
   std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Do_assert_group(
     (__int64)a1,
-    v12);
+    v6);
   --a1[7];
   return 0;
 }

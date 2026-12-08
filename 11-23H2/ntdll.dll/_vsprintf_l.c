@@ -36,7 +36,7 @@ int __cdecl vsprintf_l(char *const Buffer, const char *const Format, const _loca
   }
   else
   {
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return -1;
   }
 }

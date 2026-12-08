@@ -160,14 +160,14 @@ __int64 __fastcall VrpHandleIoctlInitializeJobForVreg(
         v9[1].Length = 0;
         v9[1].MaximumLength = CmRegistryRootName.Length;
         RtlUnicodeStringCopy(v9 + 1, &CmRegistryRootName);
-        JobSilo = CmInitSiloNamespace((__int64)v11);
+        JobSilo = CmInitSiloNamespace();
         if ( JobSilo >= 0 )
         {
           JobSilo = PsInsertSiloContext(v11, VrpSiloContextSlot, v8);
           if ( JobSilo >= 0 )
           {
             v24 = 1;
-            RootKeyObjectForSilo = (void *)CmGetRootKeyObjectForSilo((__int64)v11);
+            RootKeyObjectForSilo = (void *)CmGetRootKeyObjectForSilo();
             JobSilo = CmSetCallbackObjectContext(RootKeyObjectForSilo, &VrpCallbackCookie, v9, 0LL);
             if ( JobSilo >= 0 )
             {

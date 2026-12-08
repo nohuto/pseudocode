@@ -8,16 +8,14 @@
  *     HviIsAnyHypervisorPresent
  */
 
-__int64 __fastcall HviGetHypervisorInterface(_DWORD *a1)
+char __fastcall HviGetHypervisorInterface(_DWORD *a1)
 {
-  __int64 result; // rax
-
-  result = HviIsAnyHypervisorPresent();
-  if ( (_BYTE)result )
+  LOBYTE(_RAX) = HviIsAnyHypervisorPresent();
+  if ( (_BYTE)_RAX )
   {
     _RAX = 1073741825LL;
     __asm { cpuid }
-    *a1 = result;
+    *a1 = _RAX;
     a1[1] = _RBX;
     a1[2] = _RCX;
     a1[3] = _RDX;
@@ -27,5 +25,5 @@ __int64 __fastcall HviGetHypervisorInterface(_DWORD *a1)
     *(_QWORD *)a1 = 0LL;
     *((_QWORD *)a1 + 1) = 0LL;
   }
-  return result;
+  return _RAX;
 }

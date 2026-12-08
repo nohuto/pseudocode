@@ -112,7 +112,7 @@ LABEL_7:
   v13 = a1 << 25 >> 16;
   v31 = v12;
   v42 = a4;
-  AnyMultiplexedVm = (unsigned __int16 *)MiSystemVaTypeToVm(a4, 0x3FFFFFFFFFLL);
+  AnyMultiplexedVm = (unsigned __int16 *)MiSystemVaTypeToVm(a4);
   if ( !AnyMultiplexedVm )
   {
     AnyMultiplexedVm = (unsigned __int16 *)MiGetAnyMultiplexedVm(6);

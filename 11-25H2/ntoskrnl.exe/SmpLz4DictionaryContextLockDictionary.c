@@ -34,7 +34,7 @@ __int64 __fastcall SmpLz4DictionaryContextLockDictionary(__int64 a1)
   v2 = (unsigned __int64 *)(a1 + 16);
   --CurrentThread->KernelApcDisable;
   v4 = 0LL;
-  v5 = KeAbPreAcquire(a1 + 16, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a1 + 16, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v2, 0LL) )
   {

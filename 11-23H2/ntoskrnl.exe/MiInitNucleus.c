@@ -230,7 +230,7 @@ LABEL_11:
   *v9 = v10;
   if ( v11 )
   {
-    MiWritePteShadow((__int64)v9, v10);
+    MiWritePteShadow((__int64)v9);
   }
   if ( !(unsigned int)MiProtectSharedUserPage() )
   {

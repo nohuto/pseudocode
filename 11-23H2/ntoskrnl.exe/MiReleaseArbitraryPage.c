@@ -58,7 +58,7 @@ LABEL_2:
   *v4 = v6;
   if ( v5 )
   {
-    MiWritePteShadow((__int64)v4, v6);
+    MiWritePteShadow((__int64)v4);
   }
   *(_QWORD *)(a1 + 56) = 0LL;
   _InterlockedAnd64((volatile signed __int64 *)(v1 + 24), 0x7FFFFFFFFFFFFFFFuLL);

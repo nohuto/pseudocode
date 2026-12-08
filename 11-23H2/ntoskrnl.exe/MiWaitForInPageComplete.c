@@ -281,7 +281,7 @@ __int64 __fastcall MiWaitForInPageComplete(__int64 a1, ULONG_PTR a2, int *a3)
         {
           v27 = (void *)(v26 + MiMapPageInHyperSpaceWorker(*(_QWORD *)(v3 + v25), &v56, 0x80000000));
           memset(v27, 0, 4096 - v26);
-          MiUnmapPageInHyperSpaceWorker((unsigned __int64)v27, v56, 0x80000000LL);
+          MiUnmapPageInHyperSpaceWorker((unsigned __int64)v27, v56);
         }
         if ( v25 + v3 + 8 <= v52 )
         {

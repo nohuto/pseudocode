@@ -29,15 +29,7 @@ __int64 __fastcall VIDMM_APERTURE_SEGMENT::InitializeGuardPages(PHYSICAL_ADDRESS
   {
     _InterlockedIncrement(&dword_1C0076844);
     WdLogSingleEntry1(6LL, 228LL);
-    DxgkLogInternalTriageEvent(
-      v9,
-      262145LL,
-      v10,
-      (__int64)L"Couldn't allocate memory for aperture guard page.",
-      228LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v9, 262145LL, v10);
     return 3221225495LL;
   }
   VirtualMemoryInterface = DxgkGetVirtualMemoryInterface();
@@ -47,7 +39,7 @@ __int64 __fastcall VIDMM_APERTURE_SEGMENT::InitializeGuardPages(PHYSICAL_ADDRESS
   {
     _InterlockedIncrement(&dword_1C0076844);
     WdLogSingleEntry1(6LL, 245LL);
-    DxgkLogInternalTriageEvent(v11, 262145LL, v12, (__int64)L"Couldn't map aperture guard page.", 245LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v11, 262145LL, v12);
     VIDMM_APERTURE_SEGMENT::FreeGuardPages((VIDMM_APERTURE_SEGMENT *)this);
     return 3221225495LL;
   }

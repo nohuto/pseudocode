@@ -50,45 +50,42 @@ void __fastcall CTouchProcessor::DeterminePointerTargetWindow(
   __int64 v19; // rbx
   unsigned __int64 v20; // r14
   unsigned __int64 v21; // r12
-  struct CInputDest *v22; // rdx
-  struct tagTHREADINFO *v23; // rbx
-  int v24; // r14d
-  _OWORD *v25; // rax
-  __int128 v26; // xmm1
-  __int128 v27; // xmm0
-  __int128 v28; // xmm1
-  __int128 v29; // xmm0
-  __int128 v30; // xmm1
-  __int128 v31; // xmm0
-  CPointerInfoNode *v32; // rcx
+  struct tagTHREADINFO *v22; // rbx
+  int v23; // r14d
+  _OWORD *v24; // rax
+  __int128 v25; // xmm1
+  __int128 v26; // xmm0
+  __int128 v27; // xmm1
+  __int128 v28; // xmm0
+  __int128 v29; // xmm1
+  __int128 v30; // xmm0
+  CPointerInfoNode *v31; // rcx
+  struct tagPOINT *v32; // [rsp+20h] [rbp-E0h]
   __int64 v33; // [rsp+28h] [rbp-D8h]
   __int64 v34; // [rsp+38h] [rbp-C8h]
-  int v35; // [rsp+48h] [rbp-B8h]
-  char *v36; // [rsp+50h] [rbp-B0h]
-  __int64 v37; // [rsp+58h] [rbp-A8h]
-  int v38; // [rsp+74h] [rbp-8Ch] BYREF
-  int v39; // [rsp+78h] [rbp-88h]
-  unsigned __int16 v40; // [rsp+7Ch] [rbp-84h]
-  struct tagPOINT v41; // [rsp+80h] [rbp-80h] BYREF
-  struct CInputDest *v42; // [rsp+88h] [rbp-78h] BYREF
-  struct tagTHREADINFO *v43; // [rsp+90h] [rbp-70h]
-  struct tagQ *v44; // [rsp+98h] [rbp-68h]
-  int *v45; // [rsp+A0h] [rbp-60h]
-  _OWORD v46[7]; // [rsp+B0h] [rbp-50h] BYREF
-  _BYTE v47[40]; // [rsp+120h] [rbp+20h] BYREF
-  CInpLockGuard *v48; // [rsp+148h] [rbp+48h]
-  _BYTE v49[64]; // [rsp+150h] [rbp+50h] BYREF
-  _OWORD v50[7]; // [rsp+190h] [rbp+90h] BYREF
-  _QWORD v51[16]; // [rsp+200h] [rbp+100h] BYREF
+  int v35; // [rsp+74h] [rbp-8Ch] BYREF
+  int v36; // [rsp+78h] [rbp-88h]
+  unsigned __int16 v37; // [rsp+7Ch] [rbp-84h]
+  struct tagPOINT v38; // [rsp+80h] [rbp-80h] BYREF
+  struct CInputDest *v39; // [rsp+88h] [rbp-78h] BYREF
+  struct tagTHREADINFO *v40; // [rsp+90h] [rbp-70h]
+  struct tagQ *v41; // [rsp+98h] [rbp-68h]
+  int *v42; // [rsp+A0h] [rbp-60h]
+  _OWORD v43[7]; // [rsp+B0h] [rbp-50h] BYREF
+  _BYTE v44[40]; // [rsp+120h] [rbp+20h] BYREF
+  CInpLockGuard *v45; // [rsp+148h] [rbp+48h]
+  _BYTE v46[64]; // [rsp+150h] [rbp+50h] BYREF
+  _OWORD v47[7]; // [rsp+190h] [rbp+90h] BYREF
+  _QWORD v48[16]; // [rsp+200h] [rbp+100h] BYREF
 
   v8 = *((unsigned __int16 *)a3 + 86);
-  v41 = 0LL;
+  v38 = 0LL;
   v11 = a4;
-  v38 = 0;
-  v44 = a4;
-  v43 = a2;
-  v45 = a6;
-  v40 = v8;
+  v35 = 0;
+  v41 = a4;
+  v40 = a2;
+  v42 = a6;
+  v37 = v8;
   if ( !(unsigned int)CPointerInfoNode::IsValid(a3) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12104);
@@ -99,101 +96,82 @@ void __fastcall CTouchProcessor::DeterminePointerTargetWindow(
   }
   CInputDest::SetEmpty(a8);
   v13 = *((_QWORD *)a3 + 2);
-  v42 = 0LL;
-  v14 = CTouchProcessor::RecheckPointerCapture(this, v13, a5, &v42, &v38);
+  v39 = 0LL;
+  v14 = CTouchProcessor::RecheckPointerCapture(this, v13, a5, &v39, &v35);
   if ( v14 )
   {
-    CInputDest::operator=((__int64)a8, (__int64)v42);
+    CInputDest::operator=((__int64)a8, (__int64)v39);
   }
   else if ( !(unsigned int)CPointerInfoNode::IsHover(a3) && (*((_DWORD *)a3 + 45) & 0x10000) == 0 )
   {
     return;
   }
-  CTouchProcessor::GetPointerOffset((struct _KTHREAD **)this, *((_WORD *)a3 + 86), &v41);
+  CTouchProcessor::GetPointerOffset((struct _KTHREAD **)this, *((_WORD *)a3 + 86), &v38);
   if ( !v14 )
   {
     v16 = CTouchProcessor::PointerFlagsToMessage(v15, *((_DWORD *)a3 + 45));
     v17 = *((unsigned __int16 *)a3 + 90);
     v18 = *((unsigned __int16 *)a3 + 100);
     v19 = *((_QWORD *)a3 + 25);
-    v39 = v16;
+    v36 = v16;
     v20 = v8 | ((unsigned __int64)(v17 & 0xFFFFE1F7) << 16);
     v21 = v18 | ((unsigned __int64)*((unsigned __int16 *)a3 + 102) << 16);
     if ( *(_DWORD *)a8 )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12163);
     }
-    v22 = (struct CPointerInfoNode *)((char *)a3 + 352);
-    if ( (*((_DWORD *)a3 + 1) & 0x80u) != 0 )
-    {
-      CThreadLockInputDest::CThreadLockInputDest((CThreadLockInputDest *)v49, v22);
-      CInpUnlockGuardExclusive::CInpUnlockGuardExclusive(
-        (CInpUnlockGuardExclusive *)v47,
-        (CTouchProcessor *)((char *)this + 32),
-        *((void **)a3 + 2));
-      v37 = *((_QWORD *)a3 + 2);
-      v36 = (char *)a3 + 160;
-      v35 = 9;
-    }
-    else
-    {
-      CThreadLockInputDest::CThreadLockInputDest((CThreadLockInputDest *)v49, v22);
-      CInpUnlockGuardExclusive::CInpUnlockGuardExclusive(
-        (CInpUnlockGuardExclusive *)v47,
-        (CTouchProcessor *)((char *)this + 32),
-        *((void **)a3 + 2));
-      v37 = *((_QWORD *)a3 + 2);
-      v36 = (char *)a3 + 160;
-      v35 = 1;
-    }
+    CThreadLockInputDest::CThreadLockInputDest(
+      (CThreadLockInputDest *)v46,
+      (struct CPointerInfoNode *)((char *)a3 + 352));
+    CInpUnlockGuardExclusive::CInpUnlockGuardExclusive(
+      (CInpUnlockGuardExclusive *)v44,
+      (CTouchProcessor *)((char *)this + 32),
+      *((void **)a3 + 2));
     v34 = v19;
-    v23 = v43;
+    v22 = v40;
     v33 = v20;
-    v24 = v39;
-    v25 = ApiSetEditionPointerWindowHitTest(
-            v50,
-            (__int64)v43,
+    v23 = v36;
+    LODWORD(v32) = v36;
+    v24 = ApiSetEditionPointerWindowHitTest(
+            v47,
+            (__int64)v40,
             (__int64)a3 + 352,
-            -__CFSHR__(*((_DWORD *)a3 + 1), 8),
-            v39,
+            (unsigned int)-__CFSHR__(*((_DWORD *)a3 + 1), 8),
+            (__int64)v32,
             v33,
             v21,
             v34,
-            (__int64)&v38,
-            v35,
-            (__int64)v36,
-            v37,
-            (__int64)&v41);
-    v26 = v25[1];
-    v46[0] = *v25;
-    v27 = v25[2];
-    v46[1] = v26;
-    v28 = v25[3];
-    v46[2] = v27;
-    v29 = v25[4];
-    v46[3] = v28;
-    v30 = v25[5];
-    v46[4] = v29;
-    v31 = v25[6];
-    v46[5] = v30;
-    v46[6] = v31;
-    CInputDest::CInputDest((CInputDest *)v51, (const struct tagINPUTDEST *)v46);
-    CInputDest::operator=((__int64)a8, v51);
-    CInputDest::SetEmpty((CInputDest *)v51);
-    CInpLockGuard::LockExclusive((PERESOURCE *)v48);
-    CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((CRefUnRefPointerMsgId *)v47);
-    CThreadLockInputDest::~CThreadLockInputDest((CThreadLockInputDest *)v49);
+            (__int64)&v35);
+    v25 = v24[1];
+    v43[0] = *v24;
+    v26 = v24[2];
+    v43[1] = v25;
+    v27 = v24[3];
+    v43[2] = v26;
+    v28 = v24[4];
+    v43[3] = v27;
+    v29 = v24[5];
+    v43[4] = v28;
+    v30 = v24[6];
+    v43[5] = v29;
+    v43[6] = v30;
+    CInputDest::CInputDest((CInputDest *)v48, (const struct tagINPUTDEST *)v43);
+    CInputDest::operator=((__int64)a8, v48);
+    CInputDest::SetEmpty((CInputDest *)v48);
+    CInpLockGuard::LockExclusive((PERESOURCE *)v45);
+    CRefUnRefPointerMsgId::ThreadUnlockAndUnReference((CRefUnRefPointerMsgId *)v44);
+    CThreadLockInputDest::~CThreadLockInputDest((CThreadLockInputDest *)v46);
     InputTraceLogging::Pointer::SecondaryHitTest(
       (struct CPointerInfoNode *)((char *)a3 + 168),
       *((_QWORD *)a3 + 2),
-      v24,
+      v23,
       a8,
-      &v41);
+      &v38);
     if ( *(_DWORD *)a8 )
     {
-      if ( !gbIgnoreStressedOutStuff && v38 == -1 )
+      if ( !gbIgnoreStressedOutStuff && v35 == -1 )
       {
-        v39 = 0x20000;
+        v36 = 0x20000;
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12205);
       }
       if ( CInputDest::TestWindowFlag(a8, 1152) || CInputDest::TestWindowFlag(a8, 896) )
@@ -202,22 +180,22 @@ void __fastcall CTouchProcessor::DeterminePointerTargetWindow(
       }
       if ( *(_DWORD *)a8 )
       {
-        CTouchProcessor::SetPointerOffset((struct _KTHREAD **)this, v40, &v41);
+        CTouchProcessor::SetPointerOffset((struct _KTHREAD **)this, v37, &v38);
       }
     }
     if ( !(unsigned int)CPointerInfoNode::IsValid(a3)
-      || (unsigned int)CPointerInfoNode::IsTargetSetForRetrieval(v32, v23) )
+      || (unsigned int)CPointerInfoNode::IsTargetSetForRetrieval(v31, v22) )
     {
       CInputDest::SetEmpty(a8);
       return;
     }
-    if ( (unsigned int)CTouchProcessor::RecheckPointerCapture(this, *((_QWORD *)a3 + 2), a5, &v42, &v38) )
+    if ( (unsigned int)CTouchProcessor::RecheckPointerCapture(this, *((_QWORD *)a3 + 2), a5, &v39, &v35) )
     {
-      CInputDest::operator=((__int64)a8, (__int64)v42);
+      CInputDest::operator=((__int64)a8, (__int64)v39);
     }
-    v11 = v44;
+    v11 = v41;
   }
-  if ( !(unsigned int)ApiSetValidatePointerOffset(*((_QWORD *)a3 + 25), (__int64)a3 + 160, *(_QWORD *)&v41, (__int64)a7) )
+  if ( !(unsigned int)ApiSetValidatePointerOffset(*((_QWORD *)a3 + 25), (__int64)a3 + 160, *(_QWORD *)&v38, (__int64)a7) )
   {
     *a7 = 0LL;
   }
@@ -229,7 +207,7 @@ void __fastcall CTouchProcessor::DeterminePointerTargetWindow(
     }
     if ( *(_DWORD *)a8 )
     {
-      *v45 = v38;
+      *v42 = v35;
     }
   }
 }

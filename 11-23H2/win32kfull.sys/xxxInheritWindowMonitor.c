@@ -56,10 +56,10 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *this, __int64 *a2, int
   __int64 v18; // rbx
   struct tagBWL *v19; // rdi
   __int64 v20; // rax
-  struct tagBWL *v21; // rcx
-  __int64 v22; // rax
-  struct tagWND *v23; // rdx
-  __int64 v24; // rax
+  __int64 v21; // rax
+  __int64 v22; // rcx
+  __int64 v23; // rax
+  struct tagWND *v24; // rdx
   _QWORD *v25; // rax
   PERESOURCE *v26; // rax
   __int64 v27; // rbx
@@ -225,29 +225,28 @@ __int64 __fastcall xxxInheritWindowMonitor(struct tagWND *this, __int64 *a2, int
     *(_QWORD *)(v20 + 16) = v20 + 280;
   }
   *((_QWORD *)v19 + 3) = 0LL;
-  v21 = (struct tagBWL *)((char *)v19 + 32);
   *((_QWORD *)v19 + 1) = (char *)v19 + 32;
   *((_QWORD *)v19 + 4) = *(_QWORD *)this;
   *((_QWORD *)v19 + 1) = (char *)v19 + 40;
   if ( (struct tagBWL *)((char *)v19 + 40) == *((struct tagBWL **)v19 + 2) )
   {
-    v22 = UserReAllocPool((__int64)v19, 48LL, 112LL, 1819767637LL);
-    v21 = (struct tagBWL *)v22;
-    if ( !v22 )
+    v21 = UserReAllocPool((__int64)v19, 48LL, 112LL, 1819767637LL);
+    v22 = v21;
+    if ( !v21 )
     {
       v85 = v19;
       goto LABEL_37;
     }
-    v24 = v22 + 40;
-    v85 = v21;
-    *((_QWORD *)v21 + 1) = v24;
-    v19 = v21;
-    *((_QWORD *)v21 + 2) = v24 + 64;
+    v23 = v21 + 40;
+    v85 = (struct tagBWL *)v22;
+    *(_QWORD *)(v22 + 8) = v23;
+    v19 = (struct tagBWL *)v22;
+    *(_QWORD *)(v22 + 16) = v23 + 64;
   }
-  v23 = (struct tagWND *)*((_QWORD *)this + 14);
-  if ( v23 )
+  v24 = (struct tagWND *)*((_QWORD *)this + 14);
+  if ( v24 )
   {
-    v19 = InternalBuildHwndList(v19, v23, 3);
+    v19 = InternalBuildHwndList(v19, v24, 3);
     v85 = v19;
   }
 LABEL_37:
@@ -257,7 +256,7 @@ LABEL_37:
     goto LABEL_135;
   }
   *v25 = 1LL;
-  v26 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v21, v23);
+  v26 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
   if ( !ExIsResourceAcquiredSharedLite(*v26) )
   {
     LODWORD(v82) = 0x20000;
@@ -510,7 +509,7 @@ LABEL_114:
     {
       PostShellHookMessagesEx(0x10u, *(_QWORD *)this, 0LL);
       PostIAMShellHookMessageEx(*(_QWORD *)(gptiCurrent + 464LL), 0x14u, *(_QWORD *)this);
-      xxxCallHook(16LL, *(_QWORD *)this, 0LL, 10);
+      xxxCallHook(16, *(_QWORD *)this, 0LL, 10);
     }
   }
   if ( v19 )

@@ -89,7 +89,7 @@ LABEL_7:
     {
       PostShellHookMessagesEx(0x10u, *(_QWORD *)this, 0LL);
       PostIAMShellHookMessage(0x14u, *(_QWORD *)this);
-      xxxCallHook(16LL, *(_QWORD *)this, 0LL, 10);
+      xxxCallHook(16, *(_QWORD *)this, 0LL, 10);
     }
   }
   if ( a3 )

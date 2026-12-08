@@ -9,73 +9,70 @@
 
 int __fastcall anonymous_namespace_::DeferPointerCursorOperation(__int64 a1, __int64 a2)
 {
-  int v4; // edx
+  __int64 v4; // rdx
   __int64 v5; // rcx
   __int64 v6; // rdi
-  __int64 v7; // r8
-  __int64 v8; // rbx
+  __int64 v7; // rbx
   __int64 UserSessionState; // rax
-  __int64 v10; // rdi
-  int v11; // eax
-  int v12; // edx
-  __int64 v13; // rcx
-  signed __int64 v14; // rdi
-  __int64 v15; // r8
-  __int64 v16; // rax
-  unsigned __int64 v17; // rcx
-  unsigned __int64 v18; // rbx
-  __int64 v19; // r8
-  _OWORD v21[5]; // [rsp+28h] [rbp-E0h] BYREF
-  __int128 v22; // [rsp+78h] [rbp-90h]
-  __int128 v23; // [rsp+88h] [rbp-80h]
-  _OWORD v24[7]; // [rsp+A8h] [rbp-60h] BYREF
+  __int64 v9; // rdi
+  int v10; // eax
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  signed __int64 v13; // rdi
+  __int64 v14; // rax
+  unsigned __int64 v15; // rcx
+  unsigned __int64 v16; // rbx
+  _OWORD v18[5]; // [rsp+28h] [rbp-E0h] BYREF
+  __int128 v19; // [rsp+78h] [rbp-90h]
+  __int128 v20; // [rsp+88h] [rbp-80h]
+  _OWORD v21[7]; // [rsp+A8h] [rbp-60h] BYREF
 
   v6 = ValidateHwnd(*(_QWORD *)(a1 + 24));
   if ( v6 )
   {
-    memset_0(v21, 0, 0x70uLL);
-    LODWORD(v21[0]) = 4;
-    *(_QWORD *)&v22 = v6;
-    v24[1] = v21[1];
-    HIDWORD(v22) = 2;
-    v24[0] = v21[0];
-    v24[3] = v21[3];
-    v24[2] = v21[2];
-    v24[5] = v22;
-    v24[4] = v21[4];
-    v24[6] = v23;
-    CInputDest::CInputDest((CInputDest *)v21, (const struct tagINPUTDEST *)v24);
-    UpdateGlobalCursorOwner((__int64)v21, a1 + 32);
-    CInputDest::~CInputDest((__int64)v21);
+    memset_0(v18, 0, 0x70uLL);
+    LODWORD(v18[0]) = 4;
+    *(_QWORD *)&v19 = v6;
+    v21[1] = v18[1];
+    HIDWORD(v19) = 2;
+    v21[0] = v18[0];
+    v21[3] = v18[3];
+    v21[2] = v18[2];
+    v21[5] = v19;
+    v21[4] = v18[4];
+    v21[6] = v20;
+    CInputDest::CInputDest((CInputDest *)v18, (const struct tagINPUTDEST *)v21);
+    UpdateGlobalCursorOwner((__int64)v18, a1 + 32);
+    CInputDest::~CInputDest((__int64)v18);
   }
-  v8 = 0LL;
+  v7 = 0LL;
   while ( 1 )
   {
-    UserSessionState = W32GetUserSessionState(v5, v4, v7);
+    UserSessionState = W32GetUserSessionState(v5, v4);
     v5 = *(_QWORD *)(UserSessionState + 37488);
-    v10 = _InterlockedExchange64((volatile __int64 *)(v5 + 8 * v8 + 48), 0LL);
-    if ( v10 )
+    v9 = _InterlockedExchange64((volatile __int64 *)(v5 + 8 * v7 + 48), 0LL);
+    if ( v9 )
     {
       break;
     }
-    v8 = (unsigned int)(v8 + 1);
-    if ( (unsigned int)v8 >= 3 )
+    v7 = (unsigned int)(v7 + 1);
+    if ( (unsigned int)v7 >= 3 )
     {
       return UserSessionState;
     }
   }
-  v11 = *(_DWORD *)(a2 + 8);
-  *(_QWORD *)v10 = *(_QWORD *)a2;
-  *(_DWORD *)(v10 + 8) = v11;
-  v14 = _InterlockedExchange64(*(volatile __int64 **)(W32GetUserSessionState(v5, v4, v7) + 37488), v10);
-  if ( v14 )
+  v10 = *(_DWORD *)(a2 + 8);
+  *(_QWORD *)v9 = *(_QWORD *)a2;
+  *(_DWORD *)(v9 + 8) = v10;
+  v13 = _InterlockedExchange64(*(volatile __int64 **)(W32GetUserSessionState(v5, v4) + 37488), v9);
+  if ( v13 )
   {
-    v17 = v14 - *(_QWORD *)(W32GetUserSessionState(v13, v12, v15) + 37488) - 8;
-    v18 = v17 / 0xC;
-    v13 = *(_QWORD *)(W32GetUserSessionState(v17, (v17 * (unsigned __int128)0xAAAAAAAAAAAAAAABuLL) >> 64, v19) + 37488);
-    _InterlockedCompareExchange64((volatile signed __int64 *)(v13 + 8 * v18 + 48), v14, 0LL);
+    v15 = v13 - *(_QWORD *)(W32GetUserSessionState(v12, v11) + 37488) - 8;
+    v16 = v15 / 0xC;
+    v12 = *(_QWORD *)(W32GetUserSessionState(v15, (v15 * (unsigned __int128)0xAAAAAAAAAAAAAAABuLL) >> 64) + 37488);
+    _InterlockedCompareExchange64((volatile signed __int64 *)(v12 + 8 * v16 + 48), v13, 0LL);
   }
-  v16 = W32GetUserSessionState(v13, v12, v15);
-  LODWORD(UserSessionState) = KeSetEvent(*(PRKEVENT *)(*(_QWORD *)(v16 + 37488) + 72LL), 1, 0);
+  v14 = W32GetUserSessionState(v12, v11);
+  LODWORD(UserSessionState) = KeSetEvent(*(PRKEVENT *)(*(_QWORD *)(v14 + 37488) + 72LL), 1, 0);
   return UserSessionState;
 }

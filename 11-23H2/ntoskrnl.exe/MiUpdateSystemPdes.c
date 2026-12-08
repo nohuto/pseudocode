@@ -57,7 +57,7 @@ LABEL_9:
   *v6 = v3;
   if ( v5 )
   {
-    MiWritePteShadow((__int64)v6, v3);
+    MiWritePteShadow((__int64)v6);
   }
-  return MiUnmapPageInHyperSpaceWorker(v4, v9, 0x80000000LL);
+  return MiUnmapPageInHyperSpaceWorker(v4, v9);
 }

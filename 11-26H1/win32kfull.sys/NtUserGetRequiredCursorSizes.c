@@ -15,9 +15,8 @@ __int64 __fastcall NtUserGetRequiredCursorSizes(__int64 a1, volatile void *a2)
   __int64 v7; // rdi
   int v8; // ebx
   __int64 CurrentProcessWow64Process; // rax
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 UserSessionState; // rax
 
   EnterCrit(0LL, 0LL);
@@ -28,7 +27,7 @@ __int64 __fastcall NtUserGetRequiredCursorSizes(__int64 a1, volatile void *a2)
   {
     CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
     ProbeForWrite(a2, 0x28uLL, CurrentProcessWow64Process != 0 ? 1 : 4);
-    UserSessionState = W32GetUserSessionState(v11, v10, v12);
+    UserSessionState = W32GetUserSessionState(v11, v10);
     CCursorSizes::HandleRequestCursorSizesRequest(
       *(CCursorSizes **)(UserSessionState + 37520),
       (volatile struct tagCURSORSIZEINFO *)a2);

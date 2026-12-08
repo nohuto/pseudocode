@@ -31,15 +31,14 @@ __int64 __fastcall MiInitializeImageVad(__int64 a1)
   int v13; // eax
   __int64 result; // rax
   int v15; // eax
-  __int64 v16; // r8
   int inserted; // eax
-  int v18; // eax
-  int v19; // ecx
+  int v17; // eax
+  int v18; // ecx
   unsigned int SessionId; // eax
-  __int64 v21; // rax
-  unsigned int v22; // edi
-  __int64 v23; // rbx
-  __int64 v24; // rax
+  __int64 v20; // rax
+  unsigned int v21; // edi
+  __int64 v22; // rbx
+  __int64 v23; // rax
 
   v1 = *(unsigned int **)(a1 + 32);
   v3 = *(_QWORD *)(a1 + 8);
@@ -52,11 +51,11 @@ __int64 __fastcall MiInitializeImageVad(__int64 a1)
   }
   else
   {
-    v18 = *(_DWORD *)(a1 + 56);
+    v17 = *(_DWORD *)(a1 + 56);
     v7 = 1073741827;
-    if ( (v18 & 2) != 0 && !*(_DWORD *)(a1 + 48) )
+    if ( (v17 & 2) != 0 && !*(_DWORD *)(a1 + 48) )
     {
-      *(_DWORD *)(a1 + 56) = v18 | 0x10;
+      *(_DWORD *)(a1 + 56) = v17 | 0x10;
     }
   }
   MiUpdateVadStartVpn(v4, v5 >> 12);
@@ -67,9 +66,9 @@ __int64 __fastcall MiInitializeImageVad(__int64 a1)
   v12 = **(_QWORD **)(a1 + 24) >> 12;
   while ( v12 >= v11 )
   {
-    v21 = v10[11];
+    v20 = v10[11];
     v10 = (unsigned int *)*((_QWORD *)v10 + 2);
-    v12 -= v21;
+    v12 -= v20;
     v11 = v10[11];
   }
   *(_QWORD *)(v4 + 80) = v10;
@@ -83,16 +82,16 @@ __int64 __fastcall MiInitializeImageVad(__int64 a1)
       *(_DWORD *)(a1 + 48) |= 1u;
     }
     result = MiCreateFixupVad(v6, v4, 0LL, *(_DWORD *)(a1 + 48), (*(_DWORD *)(v6 + 1532) >> 13) & 1);
-    v19 = *(_DWORD *)(a1 + 56);
+    v18 = *(_DWORD *)(a1 + 56);
     if ( (int)result >= 0 )
     {
-      *(_DWORD *)(a1 + 56) = v19 | 8;
-      if ( v7 == 1073741827 && (v19 & 2) != 0 )
+      *(_DWORD *)(a1 + 56) = v18 | 8;
+      if ( v7 == 1073741827 && (v18 & 2) != 0 )
       {
         v7 = 1073741878;
       }
     }
-    else if ( (v19 & 0x10) == 0 )
+    else if ( (v18 & 0x10) == 0 )
     {
       return result;
     }
@@ -113,11 +112,11 @@ __int64 __fastcall MiInitializeImageVad(__int64 a1)
   }
   if ( (*(_DWORD *)(a1 + 60) & 0x10) != 0 )
   {
-    v22 = *(_DWORD *)(v4 + 52);
-    v23 = *(unsigned __int8 *)(v4 + 34);
-    v24 = MiUpdatePrivateDemandZeroView(v6, v4, 0) + ((v23 << 32) | v22);
-    *(_DWORD *)(v4 + 52) = v24;
-    *(_BYTE *)(v4 + 34) = BYTE4(v24);
+    v21 = *(_DWORD *)(v4 + 52);
+    v22 = *(unsigned __int8 *)(v4 + 34);
+    v23 = MiUpdatePrivateDemandZeroView(v6, v4, 0) + ((v22 << 32) | v21);
+    *(_DWORD *)(v4 + 52) = v23;
+    *(_BYTE *)(v4 + 34) = BYTE4(v23);
     *(_QWORD *)(a1 + 152) = KeGetCurrentThread();
     MiInsertVadEvent(v4, a1 + 128, 0);
     *(_DWORD *)(a1 + 56) |= 0x80u;
@@ -133,8 +132,7 @@ __int64 __fastcall MiInitializeImageVad(__int64 a1)
     }
     if ( v15 == 2 )
     {
-      LOBYTE(v16) = 17;
-      result = MiReferenceActiveSubsection((__int64)(v1 + 32), 4LL, v16);
+      result = MiReferenceActiveSubsection((__int64)(v1 + 32), 4, 0x11u);
       if ( (int)result < 0 )
       {
         return result;

@@ -19,8 +19,7 @@ __int64 __fastcall VoiceAssistantPositioner::InitializePrivilegedOperations(
   v3 = InitializePrivilegedOperationsHelper<Microsoft::WRL::ComPtr<IPrivilegedForegroundOperations>,>(
          a2,
          a3,
-         (__int64 *)this + 25,
-         (__int64)a2);
+         (__int64 *)this + 25);
   v4 = v3;
   if ( v3 >= 0 )
   {

@@ -113,7 +113,7 @@ LABEL_14:
   {
     v9 = -1LL;
   }
-  PermanentObject = PspReferenceCpuPartitionByHandle(v9, 2u, PreviousMode, 0x50707350u, &v21);
+  PermanentObject = PspReferenceCpuPartitionByHandle(v9, 2, PreviousMode, 0x50707350u, &v21);
   if ( PermanentObject >= 0 )
   {
     PermanentObject = PsCreateCpuPartition(ObjectAttributes, DesiredAccess, PreviousMode, v18, 0, v21, &Object, &v20);

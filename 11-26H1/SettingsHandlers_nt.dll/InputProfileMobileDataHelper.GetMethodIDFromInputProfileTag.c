@@ -62,7 +62,7 @@ __int64 __fastcall InputProfileMobileDataHelper::GetMethodIDFromInputProfileTag(
         JUMPOUT(0x180275F26LL);
       }
       v20 = v8;
-      v9 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v19, v8);
+      v9 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr((__int64)v19);
       *(_WORD *)(v9 + 2 * v10) = 0;
       v17 = 0LL;
       v18 = 0LL;

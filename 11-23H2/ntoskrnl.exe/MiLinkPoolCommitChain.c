@@ -31,18 +31,15 @@ char __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
   __int64 v10; // rbx
   __int64 *v11; // rsi
   __int64 v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // rax
-  __int64 v16; // r9
-  ULONG_PTR v17; // r9
-  _QWORD *v18; // r14
-  unsigned __int64 v19; // r14
+  __int64 v13; // r9
+  ULONG_PTR v14; // r9
+  _QWORD *v15; // r14
+  unsigned __int64 v16; // r14
   unsigned __int64 ValidPte; // rbx
   unsigned __int64 ContainingPageTable; // rax
   struct _LIST_ENTRY *Flink; // rdx
-  __int64 v23; // rax
-  __int64 v24; // rdx
+  __int64 v20; // rax
+  __int64 v21; // rdx
 
   v2 = a2;
   v3 = (a2 & 0xFFFFFFFFFFFFF000uLL) + 4088;
@@ -53,18 +50,18 @@ char __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
   if ( (*(_BYTE *)(a1 + 78) & 4) != 0 )
   {
     v11 = (__int64 *)(((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
-    v12 = MI_READ_PTE_LOCK_FREE((unsigned __int64)v11);
-    v15 = MiSwizzleInvalidPte(768LL, v13, v14, v12);
-    if ( v16 != v15 && MiIsPoolPteInUse(v16) )
+    MI_READ_PTE_LOCK_FREE((unsigned __int64)v11);
+    v12 = MiSwizzleInvalidPte(768LL);
+    if ( v13 != v12 && MiIsPoolPteInUse(v13) )
     {
-      KeBugCheckEx(0x1Au, 0x5304uLL, (__int64)(v2 << 25) >> 16, v17, 0LL);
+      KeBugCheckEx(0x1Au, 0x5304uLL, (__int64)(v2 << 25) >> 16, v14, 0LL);
     }
-    v18 = *(_QWORD **)(a1 + 16);
+    v15 = *(_QWORD **)(a1 + 16);
     *(_QWORD *)(a1 + 24) += 512LL;
-    *(_QWORD *)(a1 + 16) = *v18;
-    v19 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v18 + 0x44000000000LL) >> 4);
-    MiUpdateLargePageBitMap((unsigned __int64)MiSystemPartition, v19, 0x200uLL, 1u, 1u);
-    ValidPte = MiMakeValidPte(0LL, v19, (*(unsigned __int16 *)(a1 + 78) >> 3) & 0x1F | 0xA4000000);
+    *(_QWORD *)(a1 + 16) = *v15;
+    v16 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(v15 + 0x44000000000LL) >> 4);
+    MiUpdateLargePageBitMap((__int64)MiSystemPartition, v16, 0x200uLL, 1, 1);
+    ValidPte = MiMakeValidPte(0LL, v16, (*(unsigned __int16 *)(a1 + 78) >> 3) & 0x1F | 0xA4000000);
     if ( (unsigned __int64)v11 < 0xFFFFF6FB7DBED000uLL || (unsigned __int64)v11 > 0xFFFFF6FB7DBEDFFFuLL )
     {
       if ( MiPteInShadowRange((unsigned __int64)v11) )
@@ -76,7 +73,7 @@ char __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
             ValidPte |= 0x8000000000000000uLL;
           }
           *v11 = ValidPte;
-          MiWritePteShadow((__int64)v11, ValidPte);
+          MiWritePteShadow((__int64)v11);
           goto LABEL_28;
         }
         if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0
@@ -94,7 +91,7 @@ char __fastcall MiLinkPoolCommitChain(__int64 a1, ULONG_PTR a2)
 LABEL_28:
     ContainingPageTable = MiGetContainingPageTable((unsigned __int64)v11);
     MiLockAndIncrementShareCount(ContainingPageTable);
-    LOBYTE(CurrentThread) = MiInitializeLargeNonPagedPoolLeafFrames(v2, v19);
+    LOBYTE(CurrentThread) = MiInitializeLargeNonPagedPoolLeafFrames(v2, v16);
     return (char)CurrentThread;
   }
   MiFlushTbAsNeeded(a2, ((__int64)(v3 - a2) >> 3) + 1, *(_DWORD *)(a1 + 44), 1);
@@ -112,16 +109,16 @@ LABEL_28:
       Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
       if ( Flink )
       {
-        v23 = *((_QWORD *)&Flink->Flink + ((v2 >> 3) & 0x1FF));
-        v24 = v7 | 0x20;
-        if ( (v23 & 0x20) == 0 )
+        v20 = *((_QWORD *)&Flink->Flink + ((v2 >> 3) & 0x1FF));
+        v21 = v7 | 0x20;
+        if ( (v20 & 0x20) == 0 )
         {
-          v24 = *(_QWORD *)v2;
+          v21 = *(_QWORD *)v2;
         }
-        v7 = v24;
-        if ( (v23 & 0x42) != 0 )
+        v7 = v21;
+        if ( (v20 & 0x42) != 0 )
         {
-          v7 = v24 | 0x42;
+          v7 = v21 | 0x42;
         }
       }
     }
@@ -169,7 +166,7 @@ LABEL_28:
           v10 |= 0x8000000000000000uLL;
         }
         *(_QWORD *)v2 = v10;
-        LOBYTE(CurrentThread) = MiWritePteShadow(v2, v10);
+        LOBYTE(CurrentThread) = MiWritePteShadow(v2);
         goto LABEL_17;
       }
       CurrentThread = KeGetCurrentThread();

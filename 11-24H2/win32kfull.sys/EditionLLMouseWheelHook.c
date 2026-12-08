@@ -46,7 +46,7 @@ __int64 __fastcall EditionLLMouseWheelHook(__int64 a1, __int64 a2, const struct 
   InputTraceLogging::ThreadLockedPerfRegion::ThreadLockedPerfRegion(v19, (const size_t *)"LowLevelMouseWheelHook", 0LL);
   v14 = *((_QWORD *)v9 + 201);
   *((_QWORD *)v9 + 201) = a1;
-  v15 = xxxCallHook2(Valid, 0, v6, (unsigned int *)a1, 1u);
+  v15 = xxxCallHook2(Valid, 0, v6, (unsigned int *)a1, 1);
   *((_QWORD *)v9 + 201) = v14;
   if ( !v15 )
   {

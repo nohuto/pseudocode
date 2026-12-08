@@ -46,13 +46,13 @@ __int64 __fastcall IopSetFileMemoryPartitionInformation(__int64 a1, __int64 a2, 
     Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x10uLL, 'fPoI');
     if ( Pool2 )
     {
-      v7 = PsReferencePartitionByHandle(*(_QWORD *)a2, 2u, 0, 'fPoI', &Object);
+      v7 = PsReferencePartitionByHandle(*(_QWORD *)a2, 2, 0, 'fPoI', &Object);
       v8 = Object;
       v5 = v7;
       if ( v7 >= 0 )
       {
         ObfReferenceObjectWithTag(Object, 'oFoI');
-        PsDereferencePartition((__int64)v8, 1716547401LL);
+        PsDereferencePartition((__int64)v8);
         v9 = Pool2[2];
         *(_QWORD *)Pool2 = v8;
         Pool2[2] = v9 ^ ((unsigned __int8)v9 ^ *(_BYTE *)(a2 + 8)) & 1;

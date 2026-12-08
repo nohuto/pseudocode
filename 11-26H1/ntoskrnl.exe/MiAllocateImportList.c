@@ -18,7 +18,7 @@ _QWORD *__fastcall MiAllocateImportList(unsigned __int64 a1)
   {
     return 0LL;
   }
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   result = ExAllocatePoolMm(256LL, (unsigned int)(8 * a1 + 8), 1413770573LL, CurrentProcessorColor | 0x80000000);
   if ( result )
   {

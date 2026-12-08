@@ -20,19 +20,18 @@ __int64 *__fastcall SnapFlyoutHost::GetVisibleSnapBar(__int64 a1, __int64 *a2)
 {
   __int64 v4; // rax
   __int64 *v5; // rbx
-  __int64 v6; // rdx
-  __int64 v7; // rcx
-  signed int v8; // eax
-  __int64 v10; // [rsp+28h] [rbp-28h] BYREF
-  unsigned int v11; // [rsp+30h] [rbp-20h] BYREF
-  __int128 v12; // [rsp+38h] [rbp-18h]
-  char v13; // [rsp+70h] [rbp+20h] BYREF
-  signed int v14; // [rsp+80h] [rbp+30h] BYREF
-  RTL_SRWLOCK *v15; // [rsp+88h] [rbp+38h] BYREF
+  __int64 v6; // rcx
+  signed int v7; // eax
+  __int64 v9; // [rsp+28h] [rbp-28h] BYREF
+  unsigned int v10; // [rsp+30h] [rbp-20h] BYREF
+  __int128 v11; // [rsp+38h] [rbp-18h]
+  char v12; // [rsp+70h] [rbp+20h] BYREF
+  signed int v13; // [rsp+80h] [rbp+30h] BYREF
+  RTL_SRWLOCK *v14; // [rsp+88h] [rbp+38h] BYREF
 
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v15, (RTL_SRWLOCK *)(a1 + 176));
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v14, (RTL_SRWLOCK *)(a1 + 176));
   v4 = **(_QWORD **)(a1 + 144);
-  v10 = v4;
+  v9 = v4;
   while ( !*(_BYTE *)(v4 + 25) )
   {
     v5 = (__int64 *)(v4 + 40);
@@ -40,13 +39,13 @@ __int64 *__fastcall SnapFlyoutHost::GetVisibleSnapBar(__int64 a1, __int64 *a2)
     {
       if ( winrt::impl::consume_Windows_Internal_Shell_SnapComponent_ISnapFlyoutInstance<winrt::Windows::Internal::Shell::SnapComponent::ISnapFlyoutInstance>::IsVisible(v5) )
       {
-        v13 = 0;
-        v7 = *v5;
-        v11 = 0;
-        v12 = 0LL;
-        v8 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v7 + 96LL))(v7, &v13);
-        winrt::check_hresult(&v14, v8, &v11);
-        if ( !v13 )
+        v12 = 0;
+        v6 = *v5;
+        v10 = 0;
+        v11 = 0LL;
+        v7 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v6 + 96LL))(v6, &v12);
+        winrt::check_hresult(&v13, v7, &v10);
+        if ( !v12 )
         {
 LABEL_6:
           *a2 = *v5;
@@ -59,13 +58,11 @@ LABEL_6:
     {
       goto LABEL_6;
     }
-    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(
-      &v10,
-      v6);
-    v4 = v10;
+    std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(&v9);
+    v4 = v9;
   }
   *a2 = 0LL;
 LABEL_10:
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v15);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v14);
   return a2;
 }

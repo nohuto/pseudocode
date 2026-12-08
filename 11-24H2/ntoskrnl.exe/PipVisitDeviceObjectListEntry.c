@@ -21,11 +21,10 @@ __int64 __fastcall PipVisitDeviceObjectListEntry(_DWORD *a1, int *a2, int *a3)
   __int64 *v13; // rdi
   int v14; // eax
   __int64 v16[5]; // [rsp+20h] [rbp-28h] BYREF
-  char v17; // [rsp+50h] [rbp+8h] BYREF
-  int *v18; // [rsp+68h] [rbp+20h] BYREF
+  int *v17; // [rsp+68h] [rbp+20h] BYREF
 
   v16[0] = 0LL;
-  v18 = 0LL;
+  v17 = 0LL;
   v5 = a1[4];
   if ( (v5 & 2) == 0 )
   {
@@ -42,7 +41,7 @@ __int64 __fastcall PipVisitDeviceObjectListEntry(_DWORD *a1, int *a2, int *a3)
     {
       v9 = &a2[4 * i + 4 + 2 * i];
       v10 = *(_QWORD **)v9;
-      v18 = v9;
+      v17 = v9;
       if ( v10 )
       {
         v10 = *(_QWORD **)(v10[39] + 40LL);
@@ -63,11 +62,11 @@ __int64 __fastcall PipVisitDeviceObjectListEntry(_DWORD *a1, int *a2, int *a3)
     v13 = (__int64 *)*v12;
     while ( v13 != v12 )
     {
-      PiEnumerateDependentListEntry((__int64)v13, (__int64)v16, (__int64)&v17);
+      PiEnumerateDependentListEntry((__int64)v13, (__int64)v16);
       v13 = (__int64 *)*v13;
-      if ( v16[0] && PipIsDeviceInDeviceObjectList(a2, v16[0], &v18) )
+      if ( v16[0] && PipIsDeviceInDeviceObjectList(a2, v16[0], &v17) )
       {
-        PipVisitDeviceObjectListEntry(v18, a2, a3);
+        PipVisitDeviceObjectListEntry(v17, a2, a3);
       }
     }
     v14 = *a3;

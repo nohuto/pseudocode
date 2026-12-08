@@ -43,29 +43,28 @@ NTSTATUS NtUserBuildHwndList(
   __int64 v27; // rax
   __int64 v28; // r8
   __int64 v29; // r9
-  __int64 v30; // rdx
-  int v31; // [rsp+20h] [rbp-98h]
-  _BYTE v32[8]; // [rsp+40h] [rbp-78h] BYREF
-  __int64 v33; // [rsp+48h] [rbp-70h]
-  _QWORD v34[2]; // [rsp+50h] [rbp-68h] BYREF
-  int v35; // [rsp+60h] [rbp-58h]
-  int v36; // [rsp+64h] [rbp-54h]
+  int v30; // [rsp+20h] [rbp-98h]
+  _BYTE v31[8]; // [rsp+40h] [rbp-78h] BYREF
+  __int64 v32; // [rsp+48h] [rbp-70h]
+  _QWORD v33[2]; // [rsp+50h] [rbp-68h] BYREF
+  int v34; // [rsp+60h] [rbp-58h]
+  int v35; // [rsp+64h] [rbp-54h]
   __int64 CurrentProcess; // [rsp+68h] [rbp-50h]
-  PVOID v38; // [rsp+70h] [rbp-48h]
-  int v39; // [rsp+78h] [rbp-40h]
-  int v40; // [rsp+7Ch] [rbp-3Ch]
-  __int64 v41[7]; // [rsp+80h] [rbp-38h] BYREF
+  PVOID v37; // [rsp+70h] [rbp-48h]
+  int v38; // [rsp+78h] [rbp-40h]
+  int v39; // [rsp+7Ch] [rbp-3Ch]
+  __int64 v40[7]; // [rsp+80h] [rbp-38h] BYREF
   PVOID Object; // [rsp+C8h] [rbp+10h] BYREF
-  BOOL v43; // [rsp+D0h] [rbp+18h]
+  BOOL v42; // [rsp+D0h] [rbp+18h]
 
-  v43 = IncludeChildren;
+  v42 = IncludeChildren;
   Object = 0LL;
   v11 = 0LL;
-  v34[0] = 0LL;
-  v34[1] = 0LL;
-  v36 = 0;
-  EnterLeaveCritShared::EnterLeaveCritShared(v41, 1LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v32);
+  v33[0] = 0LL;
+  v33[1] = 0LL;
+  v35 = 0;
+  EnterLeaveCritShared::EnterLeaveCritShared(v40, 1LL);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v31);
   v15 = *(_DWORD **)(W32GetUserSessionState(v13, v12) + 21056);
   v16 = 2 * (*v15 & 4 | 1);
   if ( ExcludeImmersive && !(unsigned int)CallerCanSeeImmersiveWindows((__int64)v15) )
@@ -114,12 +113,12 @@ LABEL_22:
     v20 = STATUS_INVALID_HANDLE;
     goto LABEL_18;
   }
+  v38 = 0;
   v39 = 0;
-  v40 = 0;
-  v38 = Object;
-  v35 = 1;
+  v37 = Object;
+  v34 = 1;
   CurrentProcess = PsGetCurrentProcess(v22, v14, v28, v29);
-  v20 = MapDesktop((__int64)v34, v30);
+  v20 = MapDesktop((__int64)v33);
   if ( v20 < 0 )
   {
     v21 = 6;
@@ -143,7 +142,7 @@ LABEL_34:
     UserSetLastError(87);
     goto LABEL_18;
   }
-  if ( v43 )
+  if ( v42 )
   {
     v16 |= 1u;
 LABEL_10:
@@ -165,15 +164,15 @@ LABEL_11:
     *v25 = *v25;
     if ( v24 > HwndListInformationLength )
     {
-      v31 = -1073741789;
+      v30 = -1073741789;
     }
     else
     {
       RtlCopyVolatileMemory(HwndListInformation, (char *)v11 + 32, 8LL * v24);
-      v31 = 0;
+      v30 = 0;
     }
     *ReturnLength = v24;
-    v20 = v31;
+    v20 = v30;
     goto LABEL_14;
   }
   v20 = STATUS_INVALID_HANDLE;
@@ -191,9 +190,9 @@ LABEL_14:
     ObfDereferenceObject(Object);
   }
 LABEL_18:
-  if ( v32[0] )
+  if ( v31[0] )
   {
-    --*(_DWORD *)(v33 + 28);
+    --*(_DWORD *)(v32 + 28);
   }
   UserSessionSwitchLeaveCrit(v22, v14);
   return v20;

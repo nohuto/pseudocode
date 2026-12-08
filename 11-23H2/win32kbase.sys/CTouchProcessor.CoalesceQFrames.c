@@ -228,7 +228,7 @@ LABEL_35:
         {
           MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 15514);
         }
-        InputTraceLogging::Delivery::CoalesceMessage(*(const struct tagQMSG **)(v24 + 8), *(_QWORD *)(v24 + 136));
+        InputTraceLogging::Delivery::CoalesceMessage(*(const struct tagQMSG **)(v24 + 8));
         *(_QWORD *)(*(_QWORD *)(v24 + 8) + 136LL) = *(_QWORD *)(v24 + 136);
         v25 = v29;
         if ( *((_QWORD *)v29 + 11) == v24 )

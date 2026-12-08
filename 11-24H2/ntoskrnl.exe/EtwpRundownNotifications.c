@@ -38,7 +38,7 @@ void __fastcall EtwpRundownNotifications(__int64 a1, __int64 a2)
     P[0] = P;
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v6 = KeAbPreAcquire(v2 + 16, 0LL, 0LL);
+    v6 = KeAbPreAcquire(v2 + 16, 0LL);
     v7 = v6;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(v2 + 16), 0LL) )
     {
@@ -80,7 +80,7 @@ LABEL_12:
       ExfReleasePushLock((_QWORD *)(v2 + 16));
     }
     KeAbPostRelease(v2 + 16);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     while ( 1 )
     {
       v15 = (volatile signed __int32 **)P[0];

@@ -31,22 +31,21 @@ void __fastcall CursorApiRouter::MovePointerImplLegacy(
         __int64 a8)
 {
   unsigned int v12; // ebp
-  unsigned int updated; // eax
+  int updated; // eax
   unsigned int v14; // r14d
-  unsigned int v15; // edi
-  __int64 v16; // r8
-  __int64 v17; // r9
-  __int64 v18; // rdx
+  int v15; // edi
+  __int64 v16; // rdx
+  CursorApiRouter *v17; // rcx
+  CursorApiRouter *v18; // rcx
   CursorApiRouter *v19; // rcx
-  CursorApiRouter *v20; // rcx
+  unsigned __int8 v20; // di
   __int64 v21; // rdx
-  CursorApiRouter *v22; // rcx
-  unsigned __int8 v23; // di
-  bool v24; // bl
-  __int64 v25; // rdx
-  __int64 v26; // rcx
-  __int64 v27; // r9
-  char v28; // [rsp+80h] [rbp+18h] BYREF
+  __int64 v22; // rcx
+  bool v23; // bl
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  __int64 v26; // r9
+  char v27; // [rsp+80h] [rbp+18h] BYREF
 
   W32AcquirePushLockExclusiveEx((PULONG_PTR)(a1 + 48), 0);
   v12 = *(_DWORD *)(a1 + 40);
@@ -57,15 +56,15 @@ void __fastcall CursorApiRouter::MovePointerImplLegacy(
   v14 = *(_DWORD *)(a1 + 40);
   v15 = updated;
   W32ReleasePushLockExclusiveEx((struct W32_PUSH_LOCK *)(a1 + 48), 0);
-  CursorApiRouter::HandleRoutingStateActionLegacy(a1, v15, v16, v17);
+  CursorApiRouter::HandleRoutingStateActionLegacy(a1, v15);
   if ( v14 == 1 )
   {
     if ( v12 == 2 )
     {
-      EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v28, v18);
-      CursorApiRouter::DestroyGreTrailsTimerIfExists(v22, v21);
+      EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v27);
+      CursorApiRouter::DestroyGreTrailsTimerIfExists(v19);
       GreSetPointer(0LL, *(_DWORD *)a1, 0, 0);
-      if ( v28 )
+      if ( v27 )
       {
         UserSessionSwitchLeaveCrit();
       }
@@ -76,13 +75,13 @@ void __fastcall CursorApiRouter::MovePointerImplLegacy(
   {
     if ( v12 == 1 )
     {
-      EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v28, v18);
+      EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v27);
       CursorApiRouter::HideCursorOnDesktop((CursorApiRouter *)a1);
-      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v19) )
+      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v17, v16) )
       {
-        CursorApiRouter::EnsureGreTrailsTimer(v20);
+        CursorApiRouter::EnsureGreTrailsTimer(v18);
       }
-      if ( v28 )
+      if ( v27 )
       {
         UserSessionSwitchLeaveCrit();
       }
@@ -91,15 +90,15 @@ void __fastcall CursorApiRouter::MovePointerImplLegacy(
   }
   if ( v14 != v12 )
   {
-    EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v28, v18);
+    EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v27);
     CursorApiRouter::ForceResendCursorState((CursorApiRouter *)a1);
-    if ( v28 )
+    if ( v27 )
     {
       UserSessionSwitchLeaveCrit();
     }
-    v23 = IsInputProcessingActivated();
-    v24 = IsRemoteConnection();
-    LOBYTE(v27) = *(_DWORD *)(W32GetUserSessionState(v26, v25) + 20272) != 0;
-    InputTraceLogging::Cursor::Api::ChangeCursorApiMode(0, v12, v14, v27, v24, v23);
+    v20 = IsInputProcessingActivated();
+    v23 = IsRemoteConnection(v22, v21);
+    LOBYTE(v26) = *(_DWORD *)(W32GetUserSessionState(v25, v24) + 20272) != 0;
+    InputTraceLogging::Cursor::Api::ChangeCursorApiMode(0, v12, v14, v26, v23, v20);
   }
 }

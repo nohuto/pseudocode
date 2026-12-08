@@ -16,7 +16,7 @@
 __int64 __fastcall PRESENTDODARG::SetPresentDodArg(
         PRESENTDODARG *this,
         struct DXGCONTEXT *a2,
-        __int64 right,
+        unsigned int a3,
         struct DXGALLOCATION *a4,
         unsigned int a5,
         char a6,
@@ -50,29 +50,30 @@ __int64 __fastcall PRESENTDODARG::SetPresentDodArg(
   const RECT *pDirtyRects; // r14
   const struct tagRECT *v36; // rdi
   int left; // r9d
+  int right; // r8d
   int top; // r10d
   int bottom; // r11d
-  int v40; // edx
-  unsigned int v41; // edx
-  void *v42; // rax
+  int v41; // edx
+  unsigned int v42; // edx
+  void *v43; // rax
   unsigned int MoveRectCount; // edx
-  void *v44; // rax
-  __int64 v45; // rcx
+  void *v45; // rax
   __int64 v46; // rcx
-  __int64 v47; // rdx
+  __int64 v47; // rcx
+  __int64 v48; // rdx
   UINT Height; // eax
-  void *v49; // rax
-  struct _D3DKMT_UNLOCK v50; // [rsp+58h] [rbp-69h] BYREF
-  struct _DXGKARG_DESCRIBEALLOCATION v51; // [rsp+68h] [rbp-59h] BYREF
-  struct _D3DKMT_LOCK v52; // [rsp+98h] [rbp-29h] BYREF
-  int v53; // [rsp+100h] [rbp+3Fh] BYREF
-  struct DXGALLOCATION *v54; // [rsp+110h] [rbp+4Fh]
+  void *v50; // rax
+  struct _D3DKMT_UNLOCK v51; // [rsp+58h] [rbp-69h] BYREF
+  struct _DXGKARG_DESCRIBEALLOCATION v52; // [rsp+68h] [rbp-59h] BYREF
+  struct _D3DKMT_LOCK v53; // [rsp+98h] [rbp-29h] BYREF
+  int v54; // [rsp+100h] [rbp+3Fh] BYREF
+  struct DXGALLOCATION *v55; // [rsp+110h] [rbp+4Fh]
 
-  v54 = a4;
+  v55 = a4;
   v30 = *((_BYTE *)a2 + 442) == 0;
   v10 = a8;
-  v12 = (unsigned int)right;
-  memset(&v51, 0, sizeof(v51));
+  v12 = a3;
+  memset(&v52, 0, sizeof(v52));
   p_Flags = &a8->Flags;
   if ( v30 )
   {
@@ -85,20 +86,20 @@ __int64 __fastcall PRESENTDODARG::SetPresentDodArg(
       hSource = a8->hDestination;
     }
     v16 = *((_QWORD *)a2 + 2);
-    memset(&v52, 0, sizeof(v52));
-    v53 = hSource;
-    v52.hAllocation = hSource;
-    v52.Flags.Value = _mm_cvtsi128_si32((__m128i)0LL) | 9;
+    memset(&v53, 0, sizeof(v53));
+    v54 = hSource;
+    v53.hAllocation = hSource;
+    v53.Flags.Value = _mm_cvtsi128_si32((__m128i)0LL) | 9;
     if ( DXGADAPTER::IsDxgmms2(*(DXGADAPTER **)(*(_QWORD *)(v16 + 16) + 16LL)) )
     {
-      v52.Flags.Value = v17 | 4;
+      v53.Flags.Value = v17 | 4;
     }
-    v19 = DXGDEVICE::Lock(v18, &v52, a10);
+    v19 = DXGDEVICE::Lock(v18, &v53, a10);
     v20 = v19;
     if ( v19 < 0 )
     {
-      v21 = v54;
-      WdLogSingleEntry5(2LL, v19, (__int64)a2, *(_QWORD *)(*((_QWORD *)a2 + 2) + 40LL), v52.hAllocation, (__int64)v54);
+      v21 = v55;
+      WdLogSingleEntry5(2LL, v19, (__int64)a2, *(_QWORD *)(*((_QWORD *)a2 + 2) + 40LL), v53.hAllocation, (__int64)v55);
       DxgkLogInternalTriageEvent(
         0LL,
         0x40000LL,
@@ -107,20 +108,20 @@ __int64 __fastcall PRESENTDODARG::SetPresentDodArg(
         v20,
         (__int64)a2,
         *(_QWORD *)(*((_QWORD *)a2 + 2) + 40LL),
-        v52.hAllocation,
+        v53.hAllocation,
         (__int64)v21);
       return (unsigned int)v20;
     }
-    v50.hDevice = 0;
-    *((_QWORD *)this + 1) = v52.pData;
+    v51.hDevice = 0;
+    *((_QWORD *)this + 1) = v53.pData;
     v23 = (DXGDEVICE *)*((_QWORD *)a2 + 2);
-    v50.phAllocations = (const D3DKMT_HANDLE *)&v53;
-    v50.NumAllocations = 1;
-    DXGDEVICE::Unlock(v23, &v50, 0);
-    v24 = v54;
+    v51.phAllocations = (const D3DKMT_HANDLE *)&v54;
+    v51.NumAllocations = 1;
+    DXGDEVICE::Unlock(v23, &v51, 0);
+    v24 = v55;
     v25 = *((_QWORD *)a2 + 2);
-    v51.hAllocation = *(HANDLE *)(*((_QWORD *)v54 + 6) + 16LL);
-    v27 = ADAPTER_RENDER::DdiDescribeAllocation(*(ADAPTER_RENDER **)(v25 + 16), &v51, v26);
+    v52.hAllocation = *(HANDLE *)(*((_QWORD *)v55 + 6) + 16LL);
+    v27 = ADAPTER_RENDER::DdiDescribeAllocation(*(ADAPTER_RENDER **)(v25 + 16), &v52, v26);
     if ( v27 < 0 )
     {
       v28 = v27;
@@ -137,7 +138,7 @@ __int64 __fastcall PRESENTDODARG::SetPresentDodArg(
         v12);
       return -1073741811LL;
     }
-    Format = v51.Format;
+    Format = v52.Format;
     *(_DWORD *)this = v12;
     if ( (int)Format > 32 )
     {
@@ -162,7 +163,7 @@ LABEL_24:
                 0xFFFFFFFFLL,
                 L"DOD Present : 0x%I64x is returned for invalid primary format 0x%I64x",
                 -1073741811LL,
-                v51.Format,
+                v52.Format,
                 0LL,
                 0LL,
                 0LL);
@@ -208,8 +209,8 @@ LABEL_31:
   *((_DWORD *)this + 6) = a6 & 1;
   pPresentRegions = v10->pPresentRegions;
   pDirtyRects = 0LL;
-  v53 = p_Flags->Value & 4;
-  if ( v53 )
+  v54 = p_Flags->Value & 4;
+  if ( v54 )
   {
     if ( !pPresentRegions )
     {
@@ -231,24 +232,24 @@ LABEL_37:
     goto LABEL_52;
   }
   left = v36->left;
-  right = (unsigned int)v36->right;
-  if ( v36->left < (int)right )
+  right = v36->right;
+  if ( v36->left < right )
   {
     top = v36->top;
     bottom = v36->bottom;
-    if ( top < bottom && (int)right <= (int)v51.Width && bottom <= (int)v51.Height && left >= 0 && top >= 0 )
+    if ( top < bottom && right <= (int)v52.Width && bottom <= (int)v52.Height && left >= 0 && top >= 0 )
     {
-      v40 = 0;
+      v41 = 0;
       if ( !DirtyRectCount )
       {
         goto LABEL_52;
       }
-      while ( left < pDirtyRects[v40].left
-           || (int)right > pDirtyRects[v40].right
-           || top < pDirtyRects[v40].top
-           || bottom > pDirtyRects[v40].bottom )
+      while ( left < pDirtyRects[v41].left
+           || right > pDirtyRects[v41].right
+           || top < pDirtyRects[v41].top
+           || bottom > pDirtyRects[v41].bottom )
       {
-        if ( ++v40 >= DirtyRectCount )
+        if ( ++v41 >= DirtyRectCount )
         {
           goto LABEL_52;
         }
@@ -257,21 +258,21 @@ LABEL_37:
   }
   v36 = 0LL;
 LABEL_52:
-  v41 = DirtyRectCount + 1;
+  v42 = DirtyRectCount + 1;
   if ( !v36 )
   {
-    v41 = DirtyRectCount;
+    v42 = DirtyRectCount;
   }
-  if ( v53 )
+  if ( v54 )
   {
-    if ( pPresentRegions && (v41 || pPresentRegions->MoveRectCount) )
+    if ( pPresentRegions && (v42 || pPresentRegions->MoveRectCount) )
     {
-      *((_DWORD *)this + 10) = v41;
-      if ( v41 )
+      *((_DWORD *)this + 10) = v42;
+      if ( v42 )
       {
-        v42 = CCachedData<tagRECT,16>::Get((__int64)this + 176, v41);
-        *((_QWORD *)this + 6) = v42;
-        if ( !v42 )
+        v43 = CCachedData<tagRECT,16>::Get((__int64)this + 176, v42);
+        *((_QWORD *)this + 6) = v43;
+        if ( !v43 )
         {
 LABEL_60:
           WdLogSingleEntry2(2LL, (__int64)this, *((unsigned int *)this + 10));
@@ -289,7 +290,7 @@ LABEL_60:
         }
         if ( pPresentRegions->DirtyRectCount )
         {
-          memmove(v42, pDirtyRects, 16LL * pPresentRegions->DirtyRectCount);
+          memmove(v43, pDirtyRects, 16LL * pPresentRegions->DirtyRectCount);
         }
         if ( v36 )
         {
@@ -304,12 +305,12 @@ LABEL_60:
       *((_DWORD *)this + 7) = MoveRectCount;
       if ( MoveRectCount )
       {
-        v44 = CCachedData<_D3DKMT_MOVE_RECT,4>::Get((__int64)this + 64, MoveRectCount, right);
-        v45 = *((unsigned int *)this + 7);
-        *((_QWORD *)this + 4) = v44;
-        if ( !v44 )
+        v45 = CCachedData<_D3DKMT_MOVE_RECT,4>::Get((__int64)this + 64, MoveRectCount);
+        v46 = *((unsigned int *)this + 7);
+        *((_QWORD *)this + 4) = v45;
+        if ( !v45 )
         {
-          WdLogSingleEntry2(2LL, (__int64)this, (unsigned int)v45);
+          WdLogSingleEntry2(2LL, (__int64)this, (unsigned int)v46);
           DxgkLogInternalTriageEvent(
             0LL,
             0x40000LL,
@@ -322,7 +323,7 @@ LABEL_60:
             0LL);
           return 3221225495LL;
         }
-        memmove(v44, pPresentRegions->pMoveRects, 24 * v45);
+        memmove(v45, pPresentRegions->pMoveRects, 24 * v46);
         return 0LL;
       }
     }
@@ -331,17 +332,17 @@ LABEL_60:
       *((_DWORD *)this + 10) = 1;
       *((_QWORD *)this + 6) = (char *)this + 176;
       *((_QWORD *)this + 22) = 0LL;
-      v46 = *((_QWORD *)this + 6);
+      v47 = *((_QWORD *)this + 6);
       if ( *((_BYTE *)a2 + 442) )
       {
-        v47 = *((_QWORD *)v54 + 6);
-        *(_DWORD *)(v46 + 8) = *(_DWORD *)(v47 + 72);
-        Height = *(_DWORD *)(v47 + 76);
+        v48 = *((_QWORD *)v55 + 6);
+        *(_DWORD *)(v47 + 8) = *(_DWORD *)(v48 + 72);
+        Height = *(_DWORD *)(v48 + 76);
       }
       else
       {
-        *(_DWORD *)(v46 + 8) = v51.Width;
-        Height = v51.Height;
+        *(_DWORD *)(v47 + 8) = v52.Width;
+        Height = v52.Height;
       }
       *(_DWORD *)(*((_QWORD *)this + 6) + 12LL) = Height;
       *((_DWORD *)this + 7) = 0;
@@ -351,14 +352,14 @@ LABEL_60:
   }
   *((_DWORD *)this + 7) = 0;
   *((_QWORD *)this + 4) = 0LL;
-  *((_DWORD *)this + 10) = v41;
-  v49 = CCachedData<tagRECT,16>::Get((__int64)this + 176, v41);
-  *((_QWORD *)this + 6) = v49;
-  if ( !v49 )
+  *((_DWORD *)this + 10) = v42;
+  v50 = CCachedData<tagRECT,16>::Get((__int64)this + 176, v42);
+  *((_QWORD *)this + 6) = v50;
+  if ( !v50 )
   {
     goto LABEL_60;
   }
-  memmove(v49, v32->pDstSubRects, 16LL * v32->SubRectCnt);
+  memmove(v50, v32->pDstSubRects, 16LL * v32->SubRectCnt);
   if ( v36 )
   {
     *(struct tagRECT *)(*((_QWORD *)this + 6) + 16LL * v32->SubRectCnt) = *v36;

@@ -31,12 +31,10 @@ void __fastcall ObpDecrementHandleCount(_KPROCESS *BugCheckParameter1, __int64 a
   _EJOB *v8; // r14
   struct _KTHREAD *CurrentThread; // rax
   _EJOB *ProcessServerSilo; // rax
-  unsigned int v11; // [rsp+30h] [rbp-78h] BYREF
-  _OWORD v12[3]; // [rsp+38h] [rbp-70h] BYREF
+  _OWORD v11[3]; // [rsp+38h] [rbp-70h] BYREF
 
-  v11 = 0;
   v4 = (unsigned __int8)ObHeaderCookie ^ *(unsigned __int8 *)(a2 + 24) ^ (unsigned __int64)BYTE1(a2);
-  memset(v12, 0, sizeof(v12));
+  memset(v11, 0, sizeof(v11));
   v5 = ObTypeIndexTable[v4];
   if ( (*(_BYTE *)(v5 + 66) & 0x10) != 0 || (*(_BYTE *)(a2 + 27) & 8) != 0 )
   {
@@ -51,7 +49,7 @@ void __fastcall ObpDecrementHandleCount(_KPROCESS *BugCheckParameter1, __int64 a
     }
     if ( (*(_BYTE *)(v5 + 66) & 0x10) != 0 )
     {
-      ObpReleaseHandleInfo(a2, (__int64)BugCheckParameter1, (__int64)&v11);
+      ObpReleaseHandleInfo(a2, (__int64)BugCheckParameter1);
     }
     ExReleasePushLockEx((_QWORD *)(a2 + 16), 0LL);
     KeLeaveCriticalRegion();
@@ -69,16 +67,16 @@ void __fastcall ObpDecrementHandleCount(_KPROCESS *BugCheckParameter1, __int64 a
       v7 = 1;
       ProcessServerSilo = (_EJOB *)PsGetProcessServerSilo((__int64)BugCheckParameter1);
       v8 = PsAttachSiloToCurrentThread(ProcessServerSilo);
-      KiStackAttachProcess(BugCheckParameter1, 0, (__int64)v12);
+      KiStackAttachProcess(BugCheckParameter1, 0, (__int64)v11);
     }
     (*(void (__fastcall **)(_KPROCESS *, __int64, _QWORD, signed __int64))(v5 + 128))(
       BugCheckParameter1,
       a2 + 48,
-      v11,
+      0LL,
       v6);
     if ( v7 )
     {
-      KiUnstackDetachProcess((__int64 *)v12, 0);
+      KiUnstackDetachProcess((__int64 *)v11, 0);
       PsDetachSiloFromCurrentThread(v8);
     }
   }

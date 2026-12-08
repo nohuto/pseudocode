@@ -119,7 +119,7 @@ void SaveNodeDistanceInformation()
   if ( v3 != 1 )
   {
 LABEL_6:
-    NumaCosts = KeQueryNumaCosts((__int64)KeNodeBlock);
+    NumaCosts = KeQueryNumaCosts();
     if ( !NumaCosts )
     {
 LABEL_97:

@@ -156,7 +156,7 @@ __int64 __fastcall MiDeleteSubsectionLargePages(__int64 *a1, _QWORD *a2, __int64
     v7 = a1;
   }
   v18 = 8LL * *((unsigned int *)v7 + 11);
-  MmUnlockPreChargedPagedPool(v7[1], v18);
+  MmUnlockPreChargedPagedPool(v7[1]);
   MmReturnChargesToLockPagedPool(v7[1], v18);
   v19 = *v7;
   if ( v5 )

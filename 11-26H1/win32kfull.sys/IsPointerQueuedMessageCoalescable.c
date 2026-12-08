@@ -16,13 +16,12 @@ __int64 __fastcall IsPointerQueuedMessageCoalescable(
 {
   __int64 v8; // rbx
   int v9; // ecx
-  int v10; // edx
-  int v11; // ecx
-  __int64 v12; // r8
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   __int64 UserSessionState; // rax
   int FrameIdFromPointerMsgId; // eax
-  int v16; // eax
-  bool v17; // zf
+  int v15; // eax
+  bool v16; // zf
 
   if ( a2 )
   {
@@ -37,22 +36,22 @@ __int64 __fastcall IsPointerQueuedMessageCoalescable(
     v9 = *(_DWORD *)(v8 + 24);
     if ( v9 == 512 )
     {
-      v16 = *(_DWORD *)(v8 + 144);
-      switch ( v16 )
+      v15 = *(_DWORD *)(v8 + 144);
+      switch ( v15 )
       {
         case 4:
-          v17 = a6 == 2;
+          v16 = a6 == 2;
 LABEL_14:
-          if ( v17 )
+          if ( v16 )
           {
             goto LABEL_16;
           }
           break;
         case 8:
-          v17 = a6 == 3;
+          v16 = a6 == 3;
           goto LABEL_14;
         case 16:
-          v17 = a6 == 5;
+          v16 = a6 == 5;
           goto LABEL_14;
       }
       if ( *(_DWORD *)(v8 + 148) == 4 )
@@ -68,7 +67,7 @@ LABEL_14:
     {
       return 1LL;
     }
-    UserSessionState = W32GetUserSessionState(v11, v10, v12);
+    UserSessionState = W32GetUserSessionState(v11, v10);
     FrameIdFromPointerMsgId = CTouchProcessor::GetFrameIdFromPointerMsgId(
                                 *(_QWORD *)(UserSessionState + 3248),
                                 *(_QWORD *)(v8 + 40));

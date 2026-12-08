@@ -39,7 +39,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<JumpViewExperience
     }
     else
     {
-      if ( !InlineIsEqualGUID(v5, &GUID_6114579d_0b09_4fb0_8b9d_a7e30b3fcde8, (char *)v3 + 8) )
+      if ( !InlineIsEqualGUID(v5, &GUID_6114579d_0b09_4fb0_8b9d_a7e30b3fcde8) )
       {
         CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v9 + 8), v10, a1);
         if ( CanCastTo == -2147467262 )

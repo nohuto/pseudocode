@@ -18,12 +18,10 @@ void __fastcall CForegroundLaunch::_ApplyBoost(__int64 a1, __int64 a2, unsigned 
   __int64 IOWinsta; // rax
   __int64 v8; // rax
   __int64 v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  char v12; // si
-  int v13; // ebx
+  char v10; // si
+  int v11; // ebx
   __int64 UserSessionState; // rax
-  _QWORD v15[2]; // [rsp+50h] [rbp-18h] BYREF
+  _QWORD v13[2]; // [rsp+50h] [rbp-18h] BYREF
 
   v6 = 1;
   ForegroundBoost::SetForegroundPriority(a2, a3, 1LL);
@@ -36,9 +34,9 @@ void __fastcall CForegroundLaunch::_ApplyBoost(__int64 a1, __int64 a2, unsigned 
       {
         if ( (*(_DWORD *)(IOWinsta + 228) & 1) != 0 )
         {
-          v15[0] = *(_QWORD *)a2;
-          v15[1] = 5LL;
-          PsSetProcessesWindowState(1LL, (__int64)v15);
+          v13[0] = *(_QWORD *)a2;
+          v13[1] = 5LL;
+          PsSetProcessesWindowState(1LL, (__int64)v13);
         }
       }
     }
@@ -55,21 +53,21 @@ void __fastcall CForegroundLaunch::_ApplyBoost(__int64 a1, __int64 a2, unsigned 
           {
             v6 = 0;
           }
-          v12 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+          v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
           if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
           {
-            v13 = *(_DWORD *)(a2 + 56);
-            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v9, v10, v11);
+            v11 = *(_DWORD *)(a2 + 56);
+            UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v9);
             WPP_RECORDER_AND_TRACE_SF_D(
               WPP_GLOBAL_Control->Logger,
               v6,
-              v12,
+              v10,
               *(void **)(UserSessionState + 70528),
               4u,
               2u,
               0x48u,
               (GUID *)&WPP_fccffa71cbfc365b9671b9aae1bdebb6_Traceguids,
-              v13);
+              v11);
           }
           CForegroundLaunch::RequestLLP(a1, 2);
         }

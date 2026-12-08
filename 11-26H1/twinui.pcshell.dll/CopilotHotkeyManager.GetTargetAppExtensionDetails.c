@@ -462,7 +462,7 @@ volatile signed __int32 *__fastcall CopilotHotkeyManager::GetTargetAppExtensionD
             v59[0]);
         }
         std::wstring::operator=((char *)&v85, a3->m128i_i8, v47);
-        v48 = std::wstring::find((__int64)&v85, (__int64)L"!", 0LL);
+        v48 = std::wstring::find((__int64)&v85, (__int64)L"!");
         v83 = 0LL;
         v84 = 0LL;
         std::_String_val<std::_Simple_types<unsigned short>>::_Check_offset((__int64)&v85, 0LL);

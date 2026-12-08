@@ -41,39 +41,35 @@ __int64 __fastcall VIDMM_PROCESS_HEAP::AllocateBlock(
   NTSTATUS inserted; // eax
   __int64 v24; // rcx
   __int64 v25; // r8
-  NTSTATUS v26; // eax
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  const wchar_t *v29; // r9
-  VIDMM_LINEAR_POOL *v30; // rax
-  VIDMM_LINEAR_POOL *v31; // rax
-  int v32; // eax
-  _DWORD *v33; // rax
-  __int64 v34; // rcx
-  __int64 v35; // r8
-  _DWORD *v36; // rbx
-  __int64 v37; // rbx
-  __int64 v38; // rcx
-  __int64 v39; // r8
-  const wchar_t *v40; // r9
-  int v41; // eax
-  int v42; // r15d
-  _QWORD *v43; // rcx
-  __int64 v44; // rax
-  PVOID v45; // r9
+  __int64 v26; // rdx
+  NTSTATUS v27; // eax
+  VIDMM_LINEAR_POOL *v28; // rax
+  VIDMM_LINEAR_POOL *v29; // rax
+  int v30; // eax
+  _DWORD *v31; // rax
+  __int64 v32; // rcx
+  __int64 v33; // r8
+  _DWORD *v34; // rbx
+  __int64 v35; // rbx
+  __int64 v36; // rcx
+  __int64 v37; // r8
+  int v38; // eax
+  int v39; // r15d
+  _QWORD *v40; // rcx
+  __int64 v41; // rax
+  PVOID v42; // r9
   __int64 BlockListHead; // rax
-  _QWORD *v47; // r8
-  __int64 v48; // rcx
-  const struct DXGK_VIRTUAL_MEMORY_INTERFACE *v49; // rax
-  PVOID *NewObject; // [rsp+20h] [rbp-50h]
+  _QWORD *v44; // r8
+  __int64 v45; // rcx
+  const struct DXGK_VIRTUAL_MEMORY_INTERFACE *v46; // rax
+  __int64 NewObject; // [rsp+20h] [rbp-50h]
   PHANDLE Handle; // [rsp+28h] [rbp-48h]
-  PHANDLE Handlea; // [rsp+28h] [rbp-48h]
-  __int64 v54; // [rsp+30h] [rbp-40h]
-  __int64 v55; // [rsp+38h] [rbp-38h]
+  __int64 v50; // [rsp+30h] [rbp-40h]
+  __int64 v51; // [rsp+38h] [rbp-38h]
   PVOID Object; // [rsp+50h] [rbp-20h] BYREF
   SIZE_T Size; // [rsp+58h] [rbp-18h] BYREF
-  HANDLE v58; // [rsp+60h] [rbp-10h] BYREF
-  SIZE_T v59; // [rsp+68h] [rbp-8h] BYREF
+  HANDLE v54; // [rsp+60h] [rbp-10h] BYREF
+  SIZE_T v55; // [rsp+68h] [rbp-8h] BYREF
   PVOID Address; // [rsp+B8h] [rbp+48h] BYREF
 
   v7 = a2 + a3;
@@ -83,7 +79,7 @@ __int64 __fastcall VIDMM_PROCESS_HEAP::AllocateBlock(
   *a5 = 0LL;
   v9 = 0;
   v10 = 0LL;
-  v58 = 0LL;
+  v54 = 0LL;
   v11 = 0LL;
   if ( v7 <= (unsigned int)dword_1C00763EC )
   {
@@ -150,15 +146,11 @@ LABEL_22:
             Address = 0LL;
             _InterlockedIncrement(&dword_1C00767F8);
             WdLogSingleEntry1(6LL, v16);
-            DxgkLogInternalTriageEvent(
-              v18,
-              262145LL,
-              v19,
-              (__int64)L"Couldn't allocate virtual memory range for the block. Status 0x%08X.\n",
-              v17,
-              0LL,
-              0LL,
-              0LL);
+            v51 = 0LL;
+            v50 = 0LL;
+            Handle = 0LL;
+            NewObject = v17;
+            DxgkLogInternalTriageEvent(v18, 262145LL, v19);
 LABEL_63:
             if ( v11 )
             {
@@ -166,8 +158,16 @@ LABEL_63:
             }
             if ( Address )
             {
-              v49 = DxgkGetVirtualMemoryInterface();
-              (*((void (__fastcall **)(__int64, PVOID *, SIZE_T *, __int64))v49 + 2))(-1LL, &Address, &Size, 0x8000LL);
+              v46 = DxgkGetVirtualMemoryInterface();
+              (*((void (__fastcall **)(__int64, PVOID *, SIZE_T *, __int64, __int64, PHANDLE, __int64, __int64))v46 + 2))(
+                -1LL,
+                &Address,
+                &Size,
+                0x8000LL,
+                NewObject,
+                Handle,
+                v50,
+                v51);
               Address = 0LL;
             }
 LABEL_73:
@@ -195,32 +195,20 @@ LABEL_73:
   }
   v20 = 1208221696;
 LABEL_24:
-  v59 = v12;
+  v55 = v12;
   LODWORD(Handle) = v20;
   LODWORD(NewObject) = 4;
-  LODWORD(v17) = MmCreateSection(
-                   (__int64)&Object,
-                   0LL,
-                   0LL,
-                   (__int64)&v59,
-                   (__int64)NewObject,
-                   (__int64)Handle,
-                   -1LL,
-                   0LL);
+  LODWORD(v17) = MmCreateSection((__int64)&Object, 0LL, 0LL, (__int64)&v55, NewObject, (__int64)Handle, -1LL, 0LL);
   if ( (int)v17 < 0 )
   {
     Object = 0LL;
     _InterlockedIncrement(&dword_1C00768A8);
     WdLogSingleEntry1(6LL, 1953LL);
-    DxgkLogInternalTriageEvent(
-      v21,
-      262145LL,
-      v22,
-      (__int64)L"Couldn't allocate a backing section for a large allocation",
-      1953LL,
-      0LL,
-      0LL,
-      0LL);
+    v51 = 0LL;
+    v50 = 0LL;
+    Handle = 0LL;
+    NewObject = 1953LL;
+    DxgkLogInternalTriageEvent(v21, 262145LL, v22);
 LABEL_59:
     if ( a4 != 3 && a4 != 4 )
     {
@@ -235,148 +223,150 @@ LABEL_59:
     }
     if ( Object )
     {
-      if ( v58 )
+      if ( v54 )
       {
-        ObCloseHandle(v58, ((unsigned __int64)v58 & 0xFFFFFFFF80000000uLL) == 0);
+        ObCloseHandle(v54, ((unsigned __int64)v54 & 0xFFFFFFFF80000000uLL) == 0);
       }
       ObfDereferenceObject(Object);
     }
     goto LABEL_73;
   }
   ObfReferenceObject(Object);
-  inserted = ObInsertObject(Object, 0LL, 0, 0, 0LL, &v58);
+  inserted = ObInsertObject(Object, 0LL, 0, 0, 0LL, &v54);
   v17 = inserted;
   if ( inserted < 0 )
   {
     WdLogSingleEntry2(1LL, (__int64)Object, inserted);
-    DxgkLogInternalTriageEvent(
-      v24,
-      0x40000LL,
-      v25,
-      (__int64)L"Unable to insert section object 0x%I64p into handle table, Status = 0x%I64p",
-      (__int64)Object,
-      v17,
-      0LL,
-      0LL);
+    v51 = 0LL;
+    v26 = 0x40000LL;
+    v50 = 0LL;
+    Handle = (PHANDLE)v17;
+    NewObject = (__int64)Object;
+LABEL_28:
+    DxgkLogInternalTriageEvent(v24, v26, v25);
     goto LABEL_59;
   }
   if ( (unsigned int)(a4 - 5) <= 1 )
   {
-    v26 = MmMapViewInSystemSpace(Object, &Address, &Size);
-    v17 = v26;
-    if ( v26 < 0 )
+    v27 = MmMapViewInSystemSpace(Object, &Address, &Size);
+    v17 = v27;
+    if ( v27 < 0 )
     {
       _InterlockedIncrement(&dword_1C00768A4);
-      WdLogSingleEntry1(6LL, v26);
-      v29 = L"Failed VA mapping. Status = 0x%I64x\n";
+      WdLogSingleEntry1(6LL, v27);
 LABEL_32:
-      DxgkLogInternalTriageEvent(v27, 262145LL, v28, (__int64)v29, v17, 0LL, 0LL, 0LL);
-      goto LABEL_59;
+      v26 = 262145LL;
+      v51 = 0LL;
+      v50 = 0LL;
+      Handle = 0LL;
+      NewObject = v17;
+      goto LABEL_28;
     }
   }
 LABEL_33:
-  v30 = (VIDMM_LINEAR_POOL *)operator new(0x140uLL, 0x37316956u, POOL_FLAG_NON_PAGED);
-  if ( !v30 || (v31 = VIDMM_LINEAR_POOL::VIDMM_LINEAR_POOL(v30), (v10 = v31) == 0LL) )
+  v28 = (VIDMM_LINEAR_POOL *)operator new(0x140uLL, 0x37316956u, POOL_FLAG_NON_PAGED);
+  if ( !v28 || (v29 = VIDMM_LINEAR_POOL::VIDMM_LINEAR_POOL(v28), (v10 = v29) == 0LL) )
   {
     _InterlockedIncrement(&dword_1C00767FC);
-    v37 = 2069LL;
+    v35 = 2069LL;
     WdLogSingleEntry1(6LL, 2069LL);
-    v40 = L"Couldn't allocate memory for VIDMM_LINEAR_POOL structure.\n";
     goto LABEL_57;
   }
-  v32 = VIDMM_LINEAR_POOL::Init(v31, Size, 0, 0LL, 0LL);
-  v17 = v32;
-  if ( v32 < 0 )
+  v30 = VIDMM_LINEAR_POOL::Init(v29, Size, 0, 0LL, 0LL);
+  v17 = v30;
+  if ( v30 < 0 )
   {
     _InterlockedIncrement(&dword_1C0076800);
-    WdLogSingleEntry1(6LL, v32);
-    v29 = L"Couldn't initialized pool for process heap block, Status = 0x%08X.\n";
+    WdLogSingleEntry1(6LL, v30);
     goto LABEL_32;
   }
-  v33 = operator new(0x68uLL, 0x31316956u, POOL_FLAG_PAGED);
-  v36 = v33;
-  if ( !v33 )
+  v31 = operator new(0x68uLL, 0x31316956u, POOL_FLAG_PAGED);
+  v34 = v31;
+  if ( !v31 )
   {
     _InterlockedIncrement(&dword_1C0076804);
-    v37 = 2091LL;
+    v35 = 2091LL;
     WdLogSingleEntry1(6LL, 2091LL);
-    v40 = L"Couldn't allocate memory for VIDMM_PROCESS_HEAP_BLOCK() structure.\n";
 LABEL_57:
-    DxgkLogInternalTriageEvent(v38, 262145LL, v39, (__int64)v40, v37, 0LL, 0LL, 0LL);
+    v51 = 0LL;
+    v50 = 0LL;
+    Handle = 0LL;
+    NewObject = v35;
+    DxgkLogInternalTriageEvent(v36, 262145LL, v37);
 LABEL_58:
     LODWORD(v17) = -1073741801;
     goto LABEL_59;
   }
-  *(_QWORD *)v33 = a1;
-  v33[6] = 0;
-  *((_QWORD *)v33 + 4) = Address;
-  *((_QWORD *)v33 + 5) = Size;
-  v41 = 2;
-  v42 = (v9 >> 23) & 1;
-  v36[12] = v8;
-  *((_QWORD *)v36 + 9) = v10;
-  *((_QWORD *)v36 + 7) = v11;
+  *(_QWORD *)v31 = a1;
+  v31[6] = 0;
+  *((_QWORD *)v31 + 4) = Address;
+  *((_QWORD *)v31 + 5) = Size;
+  v38 = 2;
+  v39 = (v9 >> 23) & 1;
+  v34[12] = v8;
+  *((_QWORD *)v34 + 9) = v10;
+  *((_QWORD *)v34 + 7) = v11;
   if ( a4 != 2 )
   {
-    v41 = 0;
+    v38 = 0;
   }
-  v36[20] = a4;
-  v36[16] = v41 | v42;
-  *((_QWORD *)v36 + 11) = Object;
-  *((_QWORD *)v36 + 12) = v58;
+  v34[20] = a4;
+  v34[16] = v38 | v39;
+  *((_QWORD *)v34 + 11) = Object;
+  *((_QWORD *)v34 + 12) = v54;
   if ( g_IsInternalReleaseOrDbg )
   {
-    *(_QWORD *)(WdLogNewEntry5_WdTrace(v34) + 24) = v36;
+    *(_QWORD *)(WdLogNewEntry5_WdTrace(v32) + 24) = v34;
   }
-  *(_QWORD *)(*(_QWORD *)(a1 + 8) + 144LL) += *((_QWORD *)v36 + 5);
+  *(_QWORD *)(*(_QWORD *)(a1 + 8) + 144LL) += *((_QWORD *)v34 + 5);
   ++*(_DWORD *)(*(_QWORD *)(a1 + 8) + 152LL);
-  v43 = *(_QWORD **)(a1 + 8);
-  v44 = *((_QWORD *)v36 + 5);
+  v40 = *(_QWORD **)(a1 + 8);
+  v41 = *((_QWORD *)v34 + 5);
   if ( a4 == 1 )
   {
-    v43[21] += v44;
+    v40[21] += v41;
   }
   else if ( a4 == 2 )
   {
-    v43[23] += v44;
+    v40[23] += v41;
   }
   else
   {
-    v43[25] += v44;
+    v40[25] += v41;
   }
   if ( bTracingEnabled )
   {
-    v45 = Address;
+    v42 = Address;
     if ( (unsigned int)(a4 - 3) <= 3 )
     {
-      v45 = Object;
+      v42 = Object;
     }
     if ( (byte_1C0076A42 & 2) != 0 )
     {
-      LODWORD(v55) = 1;
-      LODWORD(v54) = *(_DWORD *)(*(_QWORD *)(a1 + 8) + 8LL);
-      LODWORD(Handlea) = a4;
+      LODWORD(v51) = 1;
+      LODWORD(v50) = *(_DWORD *)(*(_QWORD *)(a1 + 8) + 8LL);
+      LODWORD(Handle) = a4;
       McTemplateK0pxqqt_EtwWriteTransfer(
-        (unsigned int)v54,
+        (unsigned int)v50,
         &EventCreateProcessAllocation,
-        v35,
-        v45,
+        v33,
+        v42,
         Size,
-        Handlea,
-        v54,
-        v55);
+        Handle,
+        v50,
+        v51);
     }
   }
-  BlockListHead = VIDMM_PROCESS_HEAP::GetBlockListHead(a1, a4, (__int64)(v36 + 2));
-  v48 = *(_QWORD *)BlockListHead;
+  BlockListHead = VIDMM_PROCESS_HEAP::GetBlockListHead(a1, a4);
+  v45 = *(_QWORD *)BlockListHead;
   if ( *(_QWORD *)(*(_QWORD *)BlockListHead + 8LL) != BlockListHead )
   {
     __fastfail(3u);
   }
-  v47[1] = BlockListHead;
-  *v47 = v48;
-  *(_QWORD *)(v48 + 8) = v47;
-  *(_QWORD *)BlockListHead = v47;
-  *a5 = v36;
+  v44[1] = BlockListHead;
+  *v44 = v45;
+  *(_QWORD *)(v45 + 8) = v44;
+  *(_QWORD *)BlockListHead = v44;
+  *a5 = v34;
   return (unsigned int)v17;
 }

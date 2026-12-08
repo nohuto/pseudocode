@@ -20,38 +20,36 @@ __int64 __fastcall NtUserGetDesktopID(int a1, volatile void *a2)
   __int64 v9; // r9
   __int64 v10; // rdx
   __int64 v11; // rcx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  int v14; // edi
-  int v15; // edi
+  int v12; // edi
+  int v13; // edi
   __int64 Source; // [rsp+60h] [rbp+18h] BYREF
-  __int64 v18; // [rsp+68h] [rbp+20h] BYREF
+  __int64 v16; // [rsp+68h] [rbp+20h] BYREF
 
   v4 = 0;
   Source = 0LL;
   v5 = 0LL;
-  EnterLeaveCritShared::EnterLeaveCritShared(&v18, 1LL);
+  EnterLeaveCritShared::EnterLeaveCritShared(&v16, 1LL);
   if ( (unsigned int)IsCurrentProcessDwm(v7, v6, v8, v9) )
   {
-    v14 = a1 - 1;
-    if ( v14 )
+    v12 = a1 - 1;
+    if ( v12 )
     {
-      v15 = v14 - 1;
-      if ( v15 )
+      v13 = v12 - 1;
+      if ( v13 )
       {
-        if ( v15 == 2 )
+        if ( v13 == 2 )
         {
-          v5 = *(_QWORD *)(W32GetUserSessionState(v11, v10, v12, v13) + 64104);
+          v5 = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 64104);
         }
       }
       else
       {
-        v5 = *(_QWORD *)(W32GetUserSessionState(v11, v10, v12, v13) + 63968);
+        v5 = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 63968);
       }
     }
     else
     {
-      v5 = *(_QWORD *)(W32GetUserSessionState(v11, v10, v12, v13) + 20312);
+      v5 = *(_QWORD *)(W32GetUserSessionState(v11, v10) + 20312);
     }
     if ( v5 )
     {

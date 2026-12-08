@@ -23,15 +23,7 @@ void __fastcall VIDMM_WORKER_THREAD::Flush(VIDMM_WORKER_THREAD *this)
   else
   {
     WdLogSingleEntry1(1LL, *((int *)this + 6));
-    DxgkLogInternalTriageEvent(
-      v2,
-      0x40000LL,
-      v3,
-      (__int64)L"Worker thread must be in the running state in order to flush. _CurrentStatus=%d.",
-      *((int *)this + 6),
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v2, 0x40000LL, v3);
   }
   *((_QWORD *)this + 5) = 0LL;
   ExReleasePushLockExclusiveEx((PULONG_PTR)this + 4, 0);

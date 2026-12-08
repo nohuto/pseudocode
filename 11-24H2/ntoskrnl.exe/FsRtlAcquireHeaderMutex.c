@@ -24,7 +24,7 @@ volatile signed __int32 *__fastcall FsRtlAcquireHeaderMutex(__int64 a1, volatile
   volatile signed __int32 *result; // rax
 
   v2 = *(_QWORD *)(*(_QWORD *)(a1 + 24) + 48LL);
-  v4 = KeAbPreAcquire(v2, 0LL, 0LL);
+  v4 = KeAbPreAcquire(v2, 0LL);
   CurrentIrql = KeGetCurrentIrql();
   v6 = 1;
   __writecr8(1uLL);
@@ -63,7 +63,7 @@ volatile signed __int32 *__fastcall FsRtlAcquireHeaderMutex(__int64 a1, volatile
       v6 = 3;
       if ( v7 )
       {
-        v7 = KeAbPreAcquire(v2, (__int64)v7, 0LL);
+        v7 = KeAbPreAcquire(v2, (__int64)v7);
       }
     }
   }

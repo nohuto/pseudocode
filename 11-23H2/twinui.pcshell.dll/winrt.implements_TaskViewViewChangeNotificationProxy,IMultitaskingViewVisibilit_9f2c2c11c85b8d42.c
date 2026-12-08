@@ -13,6 +13,6 @@ __int64 __fastcall winrt::implements<TaskViewViewChangeNotificationProxy,IMultit
   bool v2; // al
   __int64 v3; // r8
 
-  v2 = winrt::operator==(a2, winrt::impl::guid_v<IMultitaskingViewVisibilityNotification>, a1);
+  v2 = winrt::operator==(a2, winrt::impl::guid_v<IMultitaskingViewVisibilityNotification>);
   return (v3 - 8) & -(__int64)v2;
 }

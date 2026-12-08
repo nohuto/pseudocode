@@ -57,7 +57,7 @@ signed __int64 __fastcall PopAcquireRwLockShared(volatile signed __int64 *a1)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire((__int64)a1, 0LL, 0LL);
+  v3 = KeAbPreAcquire((__int64)a1, 0LL);
   result = _InterlockedCompareExchange64(a1, 17LL, 0LL);
   if ( result )
   {

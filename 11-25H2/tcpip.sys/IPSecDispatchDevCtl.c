@@ -38,7 +38,7 @@ __int64 __fastcall IPSecDispatchDevCtl(__int64 a1, _IRP *a2)
   unsigned int v16; // r8d
   unsigned int v17; // r8d
   unsigned int v18; // r8d
-  __int64 v19; // r8
+  unsigned int v19; // r8d
   unsigned int v20; // r8d
   unsigned int v21; // r8d
   unsigned int v22; // r8d
@@ -46,7 +46,7 @@ __int64 __fastcall IPSecDispatchDevCtl(__int64 a1, _IRP *a2)
   unsigned int v24; // [rsp+50h] [rbp+18h] BYREF
 
   v24 = 0;
-  if ( IPSecCheckDriverUnloadingAndIncrementOperationCount(0LL) )
+  if ( IPSecCheckDriverUnloadingAndIncrementOperationCount() )
   {
     goto LABEL_2;
   }
@@ -69,12 +69,12 @@ __int64 __fastcall IPSecDispatchDevCtl(__int64 a1, _IRP *a2)
         if ( v18 )
         {
           v19 = v18 - 4;
-          if ( !(_DWORD)v19 )
+          if ( !v19 )
           {
-            updated = IPSecNotifyStatusHndlr(v4, (__int64)v12, v19);
+            updated = IPSecNotifyStatusHndlr(v4, (__int64)v12);
             goto LABEL_3;
           }
-          if ( (_DWORD)v19 != 12 )
+          if ( v19 != 12 )
           {
             goto LABEL_2;
           }

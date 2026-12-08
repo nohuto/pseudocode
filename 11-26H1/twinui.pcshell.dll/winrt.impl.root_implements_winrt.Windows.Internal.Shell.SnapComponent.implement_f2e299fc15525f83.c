@@ -12,17 +12,12 @@
  */
 
 __int64 __fastcall winrt::impl::root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::composable,winrt::composing,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>::NonDelegatingRelease(
-        _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+        _QWORD *a1)
 {
-  unsigned int v4; // edi
+  unsigned int v2; // edi
 
-  v4 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::composable,winrt::composing,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>::subtract_final_reference(
-         (__int64)a1,
-         a2,
-         a3);
-  if ( !v4 )
+  v2 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::SnapComponent::DesktopSnapLayoutManager,winrt::composable,winrt::composing,winrt::Windows::Internal::Shell::PlatformExtensions::SnapLayoutManagerExtension>::subtract_final_reference((__int64)a1);
+  if ( !v2 )
   {
     std::_Atomic_storage<unsigned __int64,8>::store(a1 + 4);
     if ( a1 )
@@ -30,5 +25,5 @@ __int64 __fastcall winrt::impl::root_implements<winrt::Windows::Internal::Shell:
       (*(void (__fastcall **)(_QWORD *, __int64))(*a1 + 8LL))(a1, 1LL);
     }
   }
-  return v4;
+  return v2;
 }

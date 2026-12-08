@@ -8,8 +8,9 @@
  *     IsRemoteConnection
  */
 
-void __fastcall EditionUpdateSASModifiers(int a1, char a2, __int16 a3, int a4)
+void __fastcall EditionUpdateSASModifiers(__int64 a1, __int64 a2, __int16 a3, int a4)
 {
+  char v6; // bp
   int v7; // ebx
   __int64 v8; // rdx
   __int64 v9; // rcx
@@ -18,13 +19,14 @@ void __fastcall EditionUpdateSASModifiers(int a1, char a2, __int16 a3, int a4)
   __int64 v12; // rdx
   __int64 v13; // rcx
 
-  if ( !a1
-    || IsRemoteConnection()
+  v6 = a2;
+  if ( !(_DWORD)a1
+    || IsRemoteConnection(a1, a2)
     && (v11 = PtiCurrent(), v11 == *(struct tagTHREADINFO **)(W32GetUserSessionState(v13, v12) + 19840)) )
   {
     if ( (a3 & 0x200) == 0 )
     {
-      v7 = VKTOMODIFIERS(a2);
+      v7 = VKTOMODIFIERS(v6);
       UserSessionState = W32GetUserSessionState(v9, v8);
       if ( a4 )
       {

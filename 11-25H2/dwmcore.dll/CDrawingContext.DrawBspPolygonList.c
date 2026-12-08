@@ -112,7 +112,7 @@ LABEL_19:
         v20 = (__m128 *)CMatrixStack::GetTopByReference((CDrawingContext *)((char *)this + 288));
         CMILMatrix::Multiply(v30, v20);
         v33 = 0;
-        CVisual::GetRootTransform(v12, (struct CMILMatrix *)v32, 0, 0LL);
+        CVisual::GetRootTransform(v12, (struct CMILMatrix *)v32, 0, 0);
         CMILMatrix::Multiply(v32, v30);
         v29 = 0LL;
         CSubVisualTree::Create(v12, &v29);

@@ -44,7 +44,7 @@ char __fastcall IopLiveDumpCallRemovePagesCallbacks(_DWORD *a1)
   __int128 v26; // [rsp+A8h] [rbp-80h] BYREF
   __int128 v27; // [rsp+B8h] [rbp-70h]
   __int128 v28; // [rsp+C8h] [rbp-60h]
-  const CHAR *v29; // [rsp+D8h] [rbp-50h] BYREF
+  const CHAR *v29; // [rsp+D8h] [rbp-50h]
   unsigned int v30; // [rsp+E0h] [rbp-48h]
   int v31; // [rsp+E4h] [rbp-44h]
 
@@ -65,7 +65,7 @@ char __fastcall IopLiveDumpCallRemovePagesCallbacks(_DWORD *a1)
   IsTracingEnabled = IopLiveDumpIsTracingEnabled();
   if ( IsTracingEnabled )
   {
-    IopLiveDumpTraceNoArgs((__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_REMOVEPAGES_CALLBACKS_START);
+    IopLiveDumpTraceNoArgs();
   }
   v5 = KeBugCheckAddRemovePagesCallbackListHead;
   v6 = &KeBugCheckAddRemovePagesCallbackListHead;
@@ -100,7 +100,7 @@ char __fastcall IopLiveDumpCallRemovePagesCallbacks(_DWORD *a1)
         v29 = v3;
         v30 = v2;
         v31 = 0;
-        IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_REMOVEPAGES_CALLBACK_START, 1LL, (__int64)&v29);
+        IopLiveDumpTrace();
         v7 = v5;
       }
       *(_QWORD *)&v20 = 0LL;
@@ -142,7 +142,7 @@ char __fastcall IopLiveDumpCallRemovePagesCallbacks(_DWORD *a1)
             if ( v14 < 0 )
             {
               v16 = 0;
-              IopLiveDumpTraceRemovePagesCallbackFailure((__int64)v3, v2, v14);
+              IopLiveDumpTraceRemovePagesCallbackFailure((__int64)v3, v2, (unsigned int)v14);
             }
             v9 = v16;
           }
@@ -155,7 +155,7 @@ char __fastcall IopLiveDumpCallRemovePagesCallbacks(_DWORD *a1)
         v29 = v3;
         v30 = v2;
         v31 = 0;
-        IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_REMOVEPAGES_CALLBACK_END, 1LL, (__int64)&v29);
+        IopLiveDumpTrace();
       }
       v1 = v19;
     }
@@ -168,7 +168,7 @@ char __fastcall IopLiveDumpCallRemovePagesCallbacks(_DWORD *a1)
   }
   if ( IsTracingEnabled )
   {
-    LOBYTE(v6) = IopLiveDumpTraceNoArgs((__int64)LIVEDUMP_EVENT_SIZING_WORKFLOW_REMOVEPAGES_CALLBACKS_END);
+    LOBYTE(v6) = IopLiveDumpTraceNoArgs();
   }
   return (char)v6;
 }

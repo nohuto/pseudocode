@@ -77,7 +77,7 @@ LABEL_11:
     }
     goto LABEL_14;
   }
-  if ( (int)MiAcquireNonPagedResources(MiSystemPartition, v6, 0LL, 0LL) >= 0 )
+  if ( (int)MiAcquireNonPagedResources(MiSystemPartition, v6, 0LL, 0) >= 0 )
   {
     qword_140C69A68 += v6;
     goto LABEL_11;

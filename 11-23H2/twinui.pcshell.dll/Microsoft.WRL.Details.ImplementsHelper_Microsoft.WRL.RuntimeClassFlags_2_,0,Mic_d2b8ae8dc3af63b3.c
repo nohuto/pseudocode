@@ -32,7 +32,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   {
     IsEqualGUID = InlineIsEqualGUID(a2, &GUID_7b2bc499_f4b4_47d9_8d1b_ae0588f9d474);
     v3 = 0;
-    if ( IsEqualGUID || InlineIsEqualGUID(v5, &GUID_bf49be29_71c8_427e_a671_fec22c61e5f1, 0LL) )
+    if ( IsEqualGUID || InlineIsEqualGUID(v5, &GUID_bf49be29_71c8_427e_a671_fec22c61e5f1) )
     {
       *v6 = v7;
     }
@@ -40,8 +40,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IApplicationViewChangeListener,IDragVisualHost,Microsoft::WRL::ChainInterfaces<IShellTargetingBackContractNotification,IShellTargetingContractNotification,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>::CanCastTo(
                              v7 + 8,
-                             v8,
-                             (__int64)v6);
+                             v8);
     }
   }
   return v3;

@@ -71,7 +71,7 @@ NTSTATUS __fastcall RtlpFcUpdateFeatureConfiguration(
           {
             break;
           }
-          v15 = RtlpFcCompareFeatureToUpdate(&a1[4 * v14 + 1], (_DWORD *)a3 + 8 * v11, (__int64)v12, 16 * v14);
+          v15 = RtlpFcCompareFeatureToUpdate(&a1[4 * v14 + 1], (_DWORD *)a3 + 8 * v11);
           if ( v15 )
           {
             if ( v15 != 1 )

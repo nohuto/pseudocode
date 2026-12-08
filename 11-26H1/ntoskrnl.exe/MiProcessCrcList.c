@@ -51,38 +51,37 @@ void __fastcall MiProcessCrcList(__int64 a1, _QWORD *a2, size_t a3, int a4)
   unsigned __int64 v32; // rax
   PVOID v33; // r12
   unsigned __int64 v34; // rsi
-  __int64 v35; // rcx
-  _QWORD *v36; // rdi
-  int v37; // edx
+  _QWORD *v35; // rdi
+  int v36; // edx
   int CurrentProcessorColor; // eax
   _QWORD *PoolMm; // rax
-  bool v40; // r8
-  _QWORD *v41; // rdx
-  _QWORD *v42; // rax
-  __int64 v43; // r15
-  _QWORD *v44; // rax
-  size_t v45; // r15
-  __int64 v46; // rdi
-  __int64 v47; // rbp
-  __int64 v48; // rdx
+  bool v39; // r8
+  _QWORD *v40; // rdx
+  _QWORD *v41; // rax
+  __int64 v42; // r15
+  _QWORD *v43; // rax
+  size_t v44; // r15
+  __int64 v45; // rdi
+  __int64 v46; // rbp
+  __int64 v47; // rdx
   _QWORD *k; // rdi
-  _QWORD *v50; // rax
+  _QWORD *v49; // rax
   size_t m; // rbp
   size_t n; // rdx
-  _QWORD *v53; // r8
-  void *v54; // rcx
-  __int64 v55; // rdx
+  _QWORD *v52; // r8
+  void *v53; // rcx
+  __int64 v54; // rdx
   PVOID P; // [rsp+30h] [rbp-A8h] BYREF
-  _QWORD *v57; // [rsp+38h] [rbp-A0h]
+  _QWORD *v56; // [rsp+38h] [rbp-A0h]
   size_t NumOfElements; // [rsp+40h] [rbp-98h]
-  __int64 v59; // [rsp+48h] [rbp-90h]
-  _QWORD *v60; // [rsp+50h] [rbp-88h]
-  __int64 v61; // [rsp+58h] [rbp-80h]
-  __int64 v62; // [rsp+60h] [rbp-78h]
-  struct _KTHREAD *v63; // [rsp+68h] [rbp-70h]
+  __int64 v58; // [rsp+48h] [rbp-90h]
+  _QWORD *v59; // [rsp+50h] [rbp-88h]
+  __int64 v60; // [rsp+58h] [rbp-80h]
+  __int64 v61; // [rsp+60h] [rbp-78h]
+  struct _KTHREAD *v62; // [rsp+68h] [rbp-70h]
   PVOID Object[2]; // [rsp+70h] [rbp-68h] BYREF
-  __int128 v65; // [rsp+80h] [rbp-58h]
-  int v68; // [rsp+F0h] [rbp+18h]
+  __int128 v64; // [rsp+80h] [rbp-58h]
+  int v67; // [rsp+F0h] [rbp+18h]
 
   if ( !a3 )
   {
@@ -92,27 +91,27 @@ void __fastcall MiProcessCrcList(__int64 a1, _QWORD *a2, size_t a3, int a4)
   v6 = *(_QWORD *)a1;
   v7 = a4;
   v8 = *(_QWORD *)(a1 + 8);
-  v68 = *(_DWORD *)(a1 + 140);
+  v67 = *(_DWORD *)(a1 + 140);
   *(_OWORD *)Object = 0LL;
-  v61 = v8;
-  v65 = 0LL;
-  v59 = v6;
+  v60 = v8;
+  v64 = 0LL;
+  v58 = v6;
   P = 0LL;
   qsort(a2, a3, 0x28uLL, MiCombinePageSortByHash);
   CurrentThread = KeGetCurrentThread();
   v10 = 0LL;
-  v63 = CurrentThread;
+  v62 = CurrentThread;
   NumOfElements = 0LL;
   v11 = 0LL;
-  v57 = &v5[5 * a3 - 5];
-  if ( v5 > v57 )
+  v56 = &v5[5 * a3 - 5];
+  if ( v5 > v56 )
   {
     goto LABEL_17;
   }
   v12 = v5;
-  v60 = v5;
-  v13 = v61;
-  v62 = 0LL;
+  v59 = v5;
+  v13 = v60;
+  v61 = 0LL;
   do
   {
     if ( v13 && *(_DWORD *)(v13 + 4) || (*(_DWORD *)(&CurrentThread[1].SwapListEntry + 1) & 1) != 0 )
@@ -135,12 +134,12 @@ void __fastcall MiProcessCrcList(__int64 a1, _QWORD *a2, size_t a3, int a4)
     v22 = v12[1];
     if ( v12 != v5 && v22 == v19 )
     {
-      v18 = v57;
+      v18 = v56;
 LABEL_32:
       v31 = 1;
       if ( (v14[2].m128i_i32[0] & 0xC00000) == 0xC00000 )
       {
-        v6 = v59;
+        v6 = v58;
         v12[1] = v10;
         goto LABEL_15;
       }
@@ -148,7 +147,7 @@ LABEL_32:
     }
     if ( !MiLocateCombineBlock(v6, v22, v17, 0, v10) )
     {
-      v18 = v57;
+      v18 = v56;
       v10 = 0LL;
       v11 = NumOfElements;
       v12[1] = 0LL;
@@ -156,27 +155,26 @@ LABEL_32:
     }
     v31 = 2;
 LABEL_35:
-    v32 = MiCapturePfnVm(a1, v14, v68, v12[1], (__int64)Object);
+    v32 = MiCapturePfnVm(a1, v14, v67, v12[1], (__int64)Object);
     v33 = Object[0];
     v34 = v32;
-    if ( !v32 || Object[1] != (PVOID)v21 || (_DWORD)v65 != v17 )
+    if ( !v32 || Object[1] != (PVOID)v21 || (_DWORD)v64 != v17 )
     {
       goto LABEL_96;
     }
-    v35 = *((unsigned int *)v12 + 8);
-    v36 = P;
-    v37 = v35 ^ ((unsigned __int8)v16 ^ (unsigned __int8)*((_DWORD *)v12 + 8)) & 0x1F;
-    v12[3] = *((_QWORD *)&v65 + 1);
-    *((_DWORD *)v12 + 8) = v37 & 0xFFFFFFDF;
-    while ( v36 )
+    v35 = P;
+    v36 = *((_DWORD *)v12 + 8) ^ ((unsigned __int8)v16 ^ (unsigned __int8)*((_DWORD *)v12 + 8)) & 0x1F;
+    v12[3] = *((_QWORD *)&v64 + 1);
+    *((_DWORD *)v12 + 8) = v36 & 0xFFFFFFDF;
+    while ( v35 )
     {
-      if ( v32 < v36[4] )
+      if ( v32 < v35[4] )
       {
-        v36 = (_QWORD *)*v36;
+        v35 = (_QWORD *)*v35;
       }
       else
       {
-        if ( v32 <= v36[4] )
+        if ( v32 <= v35[4] )
         {
           if ( v33 )
           {
@@ -184,12 +182,12 @@ LABEL_35:
           }
           goto LABEL_53;
         }
-        v36 = (_QWORD *)v36[1];
+        v35 = (_QWORD *)v35[1];
       }
     }
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v35);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, 56LL, 1834379597LL, CurrentProcessorColor | 0x80000000);
-    v36 = PoolMm;
+    v35 = PoolMm;
     if ( !PoolMm )
     {
 LABEL_96:
@@ -203,39 +201,39 @@ LABEL_96:
       goto LABEL_56;
     }
     PoolMm[4] = v34;
-    v40 = 0;
+    v39 = 0;
     PoolMm[5] = v33;
-    v41 = P;
+    v40 = P;
     if ( !P )
     {
       goto LABEL_52;
     }
-    while ( v34 < (unsigned __int64)(v41 + 4) )
+    while ( v34 < (unsigned __int64)(v40 + 4) )
     {
-      v42 = (_QWORD *)*v41;
-      if ( !*v41 )
+      v41 = (_QWORD *)*v40;
+      if ( !*v40 )
       {
         goto LABEL_52;
       }
 LABEL_49:
-      v41 = v42;
+      v40 = v41;
     }
-    v42 = (_QWORD *)v41[1];
-    if ( v42 )
+    v41 = (_QWORD *)v40[1];
+    if ( v41 )
     {
       goto LABEL_49;
     }
-    v40 = 1;
+    v39 = 1;
 LABEL_52:
-    RtlAvlInsertNodeEx((__int64 *)&P, (unsigned __int64)v41, v40, v36);
+    RtlAvlInsertNodeEx((__int64 *)&P, (unsigned __int64)v40, v39, v35);
 LABEL_53:
     v11 = NumOfElements + 1;
-    v43 = (__int64)((v21 << 25) - v62) >> 16;
-    *v60 = v36[6];
-    ++v36[3];
-    v36[6] = v12;
+    v42 = (__int64)((v21 << 25) - v61) >> 16;
+    *v59 = v35[6];
+    ++v35[3];
+    v35[6] = v12;
     NumOfElements = v11;
-    v12[2] = v43;
+    v12[2] = v42;
     if ( v31 == 2 )
     {
       *((_DWORD *)v12 + 8) |= 0x20u;
@@ -243,12 +241,12 @@ LABEL_53:
     v10 = 0LL;
 LABEL_56:
     v5 = a2;
-    v18 = v57;
-    v6 = v59;
+    v18 = v56;
+    v6 = v58;
 LABEL_15:
     v12 += 5;
-    CurrentThread = v63;
-    v60 = v12;
+    CurrentThread = v62;
+    v59 = v12;
   }
   while ( v12 <= v18 );
   v7 = a4;
@@ -256,7 +254,7 @@ LABEL_17:
   v23 = v10;
   if ( v11 )
   {
-    v24 = MmGetCurrentProcessorColor(CurrentThread);
+    v24 = MmGetCurrentProcessorColor();
     v23 = ExAllocatePoolMm(256LL, 8 * v25, 1834379597LL, v24 | 0x80000000);
     if ( v23 )
     {
@@ -297,57 +295,57 @@ LABEL_17:
         }
         else
         {
-          v44 = j;
+          v43 = j;
           for ( j = (_QWORD *)(j[2] & 0xFFFFFFFFFFFFFFFCuLL); j; j = (_QWORD *)(j[2] & 0xFFFFFFFFFFFFFFFCuLL) )
           {
-            if ( (_QWORD *)*j == v44 )
+            if ( (_QWORD *)*j == v43 )
             {
               break;
             }
-            v44 = j;
+            v43 = j;
           }
         }
       }
-      v45 = NumOfElements;
+      v44 = NumOfElements;
       qsort(v23, NumOfElements, 8uLL, (int (__cdecl *)(const void *, const void *))MiCombineActiveCrcSortByHash);
-      if ( v45 )
+      if ( v44 )
       {
-        v46 = 0LL;
+        v45 = 0LL;
         while ( 1 )
         {
-          v47 = v23[v46];
-          if ( (*(_DWORD *)(v47 + 32) & 0x20) == 0 )
+          v46 = v23[v45];
+          if ( (*(_DWORD *)(v46 + 32) & 0x20) == 0 )
           {
             break;
           }
-          if ( !MiLocateCombineBlock(v6, *(_QWORD *)(v47 + 8), *(_DWORD *)(v47 + 32) & 0x1F, 0, (_QWORD *)(v47 + 24)) )
+          if ( !MiLocateCombineBlock(v6, *(_QWORD *)(v46 + 8), *(_DWORD *)(v46 + 32) & 0x1F, 0, (_QWORD *)(v46 + 24)) )
           {
             goto LABEL_94;
           }
 LABEL_68:
-          if ( ++v46 >= v45 )
+          if ( ++v45 >= v44 )
           {
             goto LABEL_69;
           }
         }
-        if ( v46 )
+        if ( v45 )
         {
-          v48 = v23[v46 - 1];
-          if ( *(_QWORD *)(v48 + 16) != -1LL && !(unsigned int)MiCompareActiveCrcEntries(v23[v46], v48) )
+          v47 = v23[v45 - 1];
+          if ( *(_QWORD *)(v47 + 16) != -1LL && !(unsigned int)MiCompareActiveCrcEntries(v23[v45], v47) )
           {
             goto LABEL_68;
           }
         }
-        if ( v46 != v45 - 1 )
+        if ( v45 != v44 - 1 )
         {
-          v55 = v23[v46 + 1];
-          if ( *(_QWORD *)(v55 + 16) != -1LL && !(unsigned int)MiCompareActiveCrcEntries(v47, v55) )
+          v54 = v23[v45 + 1];
+          if ( *(_QWORD *)(v54 + 16) != -1LL && !(unsigned int)MiCompareActiveCrcEntries(v46, v54) )
           {
             goto LABEL_68;
           }
         }
 LABEL_94:
-        *(_QWORD *)(v47 + 16) = -1LL;
+        *(_QWORD *)(v46 + 16) = -1LL;
         goto LABEL_68;
       }
     }
@@ -358,31 +356,31 @@ LABEL_69:
     RtlAvlRemoveNode((__int64 *)&P, (__int64)k);
     if ( v23 )
     {
-      v50 = (_QWORD *)k[6];
-      for ( m = 0LL; v50; v50 = (_QWORD *)*v50 )
+      v49 = (_QWORD *)k[6];
+      for ( m = 0LL; v49; v49 = (_QWORD *)*v49 )
       {
-        if ( v50[2] == -1LL )
+        if ( v49[2] == -1LL )
         {
           --k[3];
         }
         else
         {
-          v23[m++] = v50;
+          v23[m++] = v49;
         }
       }
       qsort(v23, m, 8uLL, (int (__cdecl *)(const void *, const void *))MiCombineActiveCrcSortByVa);
       k[6] = 0LL;
       for ( n = 0LL; n < m; ++n )
       {
-        v53 = (_QWORD *)v23[n];
-        if ( n && v53[2] == *(_QWORD *)(v23[n - 1] + 16LL) )
+        v52 = (_QWORD *)v23[n];
+        if ( n && v52[2] == *(_QWORD *)(v23[n - 1] + 16LL) )
         {
           --k[3];
         }
         else
         {
-          *v53 = k[6];
-          k[6] = v53;
+          *v52 = k[6];
+          k[6] = v52;
         }
       }
       if ( k[3] )
@@ -391,10 +389,10 @@ LABEL_69:
         MiSharePages(a1, (__int64)k, v7);
       }
     }
-    v54 = (void *)k[5];
-    if ( v54 )
+    v53 = (void *)k[5];
+    if ( v53 )
     {
-      ObfDereferenceObjectWithTag(v54, 'bCmM');
+      ObfDereferenceObjectWithTag(v53, 'bCmM');
     }
     ExFreePoolWithTag(k, 0);
   }

@@ -15,25 +15,25 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-char __fastcall IsThreadHung(const struct tagTHREADINFO *a1)
+char __fastcall IsThreadHung(const struct tagTHREADINFO *a1, __int64 a2)
 {
-  char v2; // bl
-  unsigned int v3; // esi
-  __int64 v4; // rdx
+  char v3; // bl
+  unsigned int v4; // esi
+  __int64 v5; // rdx
 
-  v2 = 0;
-  v3 = *(_DWORD *)(W32GetUserSessionState() + 56696);
-  if ( !v3 )
+  v3 = 0;
+  v4 = *(_DWORD *)(W32GetUserSessionState(a1, a2) + 56696);
+  if ( !v4 )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 273);
   }
-  v4 = *((_QWORD *)a1 + 61);
-  if ( (unsigned int)((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24) - *(_DWORD *)(v4 + 20) > v3
-    && (*(_DWORD *)(v4 + 16) & 0x1C07) == 0
+  v5 = *((_QWORD *)a1 + 61);
+  if ( (unsigned int)((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24) - *(_DWORD *)(v5 + 20) > v4
+    && (*(_DWORD *)(v5 + 16) & 0x1C07) == 0
     && !(unsigned int)PsGetThreadFreezeCount(*(_QWORD *)a1)
     && (*(_DWORD *)(*((_QWORD *)a1 + 58) + 12LL) & 0x40) == 0 )
   {
     return 1;
   }
-  return v2;
+  return v3;
 }

@@ -11,7 +11,7 @@ char *RtlpSetupEnvironmentHashTable()
   char *result; // rax
   char *v1; // rdi
 
-  result = (char *)RtlpAllocateEnvironmentHashTable(0x100uLL, 0LL);
+  result = (char *)RtlpAllocateEnvironmentHashTable(0x100uLL);
   v1 = result;
   if ( result )
   {

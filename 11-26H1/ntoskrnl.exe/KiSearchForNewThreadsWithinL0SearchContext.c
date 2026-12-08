@@ -18,7 +18,7 @@ __int64 __fastcall KiSearchForNewThreadsWithinL0SearchContext(__int64 a1, unsign
 {
   __int64 v2; // rsi
   unsigned __int64 *v4; // r14
-  unsigned __int64 v5; // r12
+  __int64 v5; // r12
   __int64 v8; // rbx
   unsigned __int64 v9; // rcx
   unsigned __int64 v10; // rdx

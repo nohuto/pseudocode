@@ -146,7 +146,7 @@ __int64 __fastcall MiInsertPageFileInList(__int64 a1, __int64 a2, __int64 a3, st
     {
       return result;
     }
-    ObpReferenceObjectByHandleWithTag((ULONG_PTR)Handle, 0x1FFFFFu, (__int64)PsThreadType, 0, 'fPmM', Object, 0LL, 0LL);
+    ObpReferenceObjectByHandleWithTag((ULONG_PTR)Handle, 0x1FFFFF, (__int64)PsThreadType, 0, 'fPmM', Object, 0LL, 0LL);
     KeWaitForSingleObject(&Event[0].Header.WaitListHead, WrKernel, 0, 0, 0LL);
     --CurrentThread->SpecialApcDisable;
     v17 = (AutoBoost *)KeAbPreAcquire(v9 + 1200, 0LL, 0LL, v16);

@@ -104,7 +104,7 @@ __int64 __fastcall SleepstudyHelperBuildBlocker(__int64 *a1, PKSPIN_LOCK *a2)
     v8 = *(_DWORD *)(*a1 + 24);
     v9 = (unsigned __int64 *)(*a1 + 16);
     Tag = v8;
-    v10 = KeAbPreAcquire((__int64)v9, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)v9, 0LL);
     v11 = v10;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v9, 0LL) )
     {
@@ -217,7 +217,7 @@ __int64 __fastcall SleepstudyHelperBuildBlocker(__int64 *a1, PKSPIN_LOCK *a2)
             *v18 = v4;
             *(_QWORD *)(v17 + 8) = v4;
             SSHSupportReleasePushLockExclusive((volatile signed __int64 *)v9);
-            v19 = KeAbPreAcquire((__int64)v6, 0LL, 0LL);
+            v19 = KeAbPreAcquire((__int64)v6, 0LL);
             v20 = v19;
             if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
             {

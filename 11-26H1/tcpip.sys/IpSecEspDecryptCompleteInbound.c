@@ -39,7 +39,7 @@ __int64 __fastcall IpSecEspDecryptCompleteInbound(__int64 a1, __int64 a2, unsign
   unsigned int v24; // ebx
   __int64 v25; // rax
   unsigned int *v26; // rcx
-  unsigned int v27; // eax
+  int v27; // eax
   __int128 v28; // [rsp+60h] [rbp-78h] BYREF
   int v29; // [rsp+70h] [rbp-68h]
   __int128 v30; // [rsp+78h] [rbp-60h] BYREF
@@ -139,7 +139,7 @@ LABEL_22:
       IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)(SecurityContext + 336), &v30);
       IPSecGetDstIPsecIPAddrFromFilter(v26, &v28);
       v27 = WfpErrorToNtStatus(v15);
-      IpsecReportPacketDropToPktMon(a1, v27, 50LL, a4, 1, &v30, &v28, 0, 0, 0, -536838139);
+      IpsecReportPacketDropToPktMon(a1, v27, 50, a4, 1, (__int64)&v30, (__int64)&v28, 0, 0, 0, -536838139);
     }
   }
   v24 = WfpErrorToNtStatus(v15);

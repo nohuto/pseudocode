@@ -18,7 +18,7 @@ __int64 __fastcall W32AttachToProcessAndExecute__lambda_735e0558695e6dec8da91e76
 
   if ( (PRKPROCESS)PsGetCurrentProcess(PROCESS, a2, a3, a4) == PROCESS )
   {
-    return GetWndSBParmsCrossProcess(*(const struct tagWND **)a2, *(_DWORD *)(a2 + 8), *(_DWORD **)(a2 + 16));
+    return GetWndSBParmsCrossProcess(*(const struct tagWND **)a2, *(_DWORD *)(a2 + 8), *(unsigned int **)(a2 + 16));
   }
   WndSBParmsCrossProcess = PsAcquireProcessExitSynchronization(PROCESS);
   if ( WndSBParmsCrossProcess >= 0 )
@@ -28,7 +28,7 @@ __int64 __fastcall W32AttachToProcessAndExecute__lambda_735e0558695e6dec8da91e76
     WndSBParmsCrossProcess = GetWndSBParmsCrossProcess(
                                *(const struct tagWND **)a2,
                                *(_DWORD *)(a2 + 8),
-                               *(_DWORD **)(a2 + 16));
+                               *(unsigned int **)(a2 + 16));
     KeUnstackDetachProcess(&ApcState);
     PsReleaseProcessExitSynchronization((__int64)PROCESS);
   }

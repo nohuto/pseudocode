@@ -9,54 +9,51 @@
 
 __int64 __fastcall RtlUnicodeStringCopy(_WORD *a1, unsigned __int16 *a2)
 {
-  int v4; // eax
-  __int64 v5; // rdx
-  unsigned int v6; // r8d
-  int v7; // eax
-  unsigned __int64 v8; // r9
-  _WORD *v9; // rdx
-  unsigned __int64 v10; // rcx
-  unsigned __int64 v11; // r10
-  __int16 v12; // r11
-  __int64 v13; // rbx
-  unsigned __int64 v15; // [rsp+50h] [rbp+18h] BYREF
-  __int64 v16; // [rsp+58h] [rbp+20h] BYREF
+  int v4; // r8d
+  int v5; // eax
+  unsigned __int64 v6; // r9
+  _WORD *v7; // rdx
+  unsigned __int64 v8; // rcx
+  unsigned __int64 v9; // r10
+  __int16 v10; // r11
+  __int64 v11; // rbx
+  unsigned __int64 v13; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v14; // [rsp+58h] [rbp+20h] BYREF
 
-  v4 = RtlUnicodeStringValidateDestWorker((__int64)a1, &v16, &v15, 0LL);
-  v6 = v4;
+  v4 = RtlUnicodeStringValidateDestWorker((__int64)a1, &v14, &v13, 0LL);
   if ( v4 >= 0 )
   {
-    v7 = RtlUnicodeStringValidateWorker((__int64)a2, v5, (unsigned int)v4);
-    v6 = v7;
-    if ( v7 >= 0 && a2 )
+    v5 = RtlUnicodeStringValidateWorker((__int64)a2);
+    v4 = v5;
+    if ( v5 >= 0 && a2 )
     {
-      v9 = (_WORD *)*((_QWORD *)a2 + 1);
-      v10 = (unsigned __int64)*a2 >> 1;
+      v7 = (_WORD *)*((_QWORD *)a2 + 1);
+      v8 = (unsigned __int64)*a2 >> 1;
     }
     else
     {
-      v10 = v8;
-      v9 = (_WORD *)v8;
-      if ( v7 < 0 )
+      v8 = v6;
+      v7 = (_WORD *)v6;
+      if ( v5 < 0 )
       {
 LABEL_13:
-        *a1 = 2 * v8;
-        return v6;
+        *a1 = 2 * v6;
+        return (unsigned int)v4;
       }
     }
-    v11 = v15;
-    v6 = v8;
-    v12 = v8;
-    if ( v15 )
+    v9 = v13;
+    v4 = v6;
+    v10 = v6;
+    if ( v13 )
     {
-      v13 = v16 - (_QWORD)v9;
-      while ( v10 )
+      v11 = v14 - (_QWORD)v7;
+      while ( v8 )
       {
-        --v10;
-        *(_WORD *)((char *)v9 + v13) = *v9;
-        ++v12;
-        ++v9;
-        if ( !--v11 )
+        --v8;
+        *(_WORD *)((char *)v7 + v11) = *v7;
+        ++v10;
+        ++v7;
+        if ( !--v9 )
         {
           goto LABEL_10;
         }
@@ -65,13 +62,13 @@ LABEL_13:
     else
     {
 LABEL_10:
-      if ( v10 )
+      if ( v8 )
       {
-        v6 = -2147483643;
+        v4 = -2147483643;
       }
     }
-    LOWORD(v8) = v12;
+    LOWORD(v6) = v10;
     goto LABEL_13;
   }
-  return v6;
+  return (unsigned int)v4;
 }

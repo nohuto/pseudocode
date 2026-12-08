@@ -19,10 +19,10 @@ NTSTATUS NtCreateTimer2(
         ULONG Attributes,
         ACCESS_MASK DesiredAccess)
 {
-  __int64 v7; // rdx
-  int *v8; // r10
-  __int64 v9; // r11
+  int *v7; // r10
+  __int64 v8; // r11
   char PreviousMode; // si
+  __int64 v10; // rdx
   __int64 v11; // rcx
   NTSTATUS inserted; // ecx
   _QWORD *v13; // rbx
@@ -38,11 +38,11 @@ NTSTATUS NtCreateTimer2(
   {
     return STATUS_INVALID_PARAMETER_4;
   }
-  if ( v9 )
+  if ( v8 )
   {
     return STATUS_INVALID_PARAMETER_3;
   }
-  if ( v8 && (Attributes & 2) == 0 )
+  if ( v7 && (Attributes & 2) == 0 )
   {
     return STATUS_INVALID_PARAMETER_2;
   }
@@ -50,28 +50,27 @@ NTSTATUS NtCreateTimer2(
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   if ( PreviousMode )
   {
-    v7 = 0x7FFFFFFF0000LL;
+    v10 = 0x7FFFFFFF0000LL;
     v11 = 0x7FFFFFFF0000LL;
     if ( (unsigned __int64)TimerHandle < 0x7FFFFFFF0000LL )
     {
       v11 = (__int64)TimerHandle;
     }
     *(_QWORD *)v11 = *(_QWORD *)v11;
-    if ( v8 )
+    if ( v7 )
     {
-      if ( (unsigned __int64)v8 < 0x7FFFFFFF0000LL )
+      if ( (unsigned __int64)v7 < 0x7FFFFFFF0000LL )
       {
-        v7 = (__int64)v8;
+        v10 = (__int64)v7;
       }
-      RtlCopyVolatileMemory(&Destination, (const volatile void *)v7, 4uLL);
+      RtlCopyVolatileMemory(&Destination, (const volatile void *)v10, 4uLL);
     }
   }
-  else if ( v8 )
+  else if ( v7 )
   {
-    Destination = *v8;
+    Destination = *v7;
   }
-  if ( (Attributes & 2) == 0
-    || (LOBYTE(v7) = PreviousMode, result = ExpCheckIRTimerAccess(Destination, v7), result >= 0) )
+  if ( (Attributes & 2) == 0 || (result = ExpCheckIRTimerAccess(Destination), result >= 0) )
   {
     inserted = ObCreateObjectEx(PreviousMode, ExpIRTimerObjectType, 0LL, PreviousMode, v15, 168, 0, 0, &Object, 0LL);
     if ( inserted >= 0 )

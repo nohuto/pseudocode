@@ -75,7 +75,7 @@ char __fastcall ExAcquireFastResourceExclusive(ULONG_PTR BugCheckParameter2, __i
   {
     KeBugCheckEx(0x1C6u, 7uLL, 0LL, 0LL, 0LL);
   }
-  v13 = (_KLOCK_ENTRY *)KeAbPreAcquire(BugCheckParameter2, 0LL, v6 == 0);
+  v13 = (_KLOCK_ENTRY *)KeAbPreAcquire(BugCheckParameter2, 0LL);
   v14 = _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 1LL, 0LL);
   v15 = (_QWORD *)(BugCheckParameter2 + 64);
   if ( !v14 )

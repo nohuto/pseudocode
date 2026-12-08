@@ -422,7 +422,7 @@ LABEL_52:
     v43 = KeGetCurrentThread();
     --v43->KernelApcDisable;
     ExAcquirePushLockExclusiveEx((PULONG_PTR)v10 + 2, 0);
-    v27 = ObpChargeQuotaForObject((__int64)v10, KeGetCurrentThread()->ApcState.Process, 0LL);
+    v27 = ObpChargeQuotaForObject((__int64)v10, KeGetCurrentThread()->ApcState.Process);
     ExReleasePushLockEx((_QWORD *)v10 + 2, 0LL);
     KeLeaveCriticalRegion();
     if ( v27 >= 0 )

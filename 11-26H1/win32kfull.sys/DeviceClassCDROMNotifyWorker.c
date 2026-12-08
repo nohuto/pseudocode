@@ -15,18 +15,15 @@ __int64 __fastcall DeviceClassCDROMNotifyWorker(struct _DEVICE_INTERFACE_CHANGE_
   __int64 v4; // rax
   _QWORD *Context; // rbx
   unsigned int Length; // edx
-  int v7; // edx
-  int v8; // ecx
-  __int64 v9; // r8
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   __int64 UserSessionState; // rax
-  int v11; // edx
-  int v12; // ecx
-  __int64 v13; // r8
-  __int64 v14; // rax
-  int v15; // ecx
-  __int64 v16; // r8
-  __int64 v17; // rdx
-  __int64 v18; // rax
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // rax
+  __int64 v13; // rcx
+  __int64 v14; // rdx
+  __int64 v15; // rax
   PFILE_OBJECT FileObject; // [rsp+50h] [rbp+8h] BYREF
   PDEVICE_OBJECT DeviceObject; // [rsp+58h] [rbp+10h] BYREF
 
@@ -62,20 +59,20 @@ __int64 __fastcall DeviceClassCDROMNotifyWorker(struct _DEVICE_INTERFACE_CHANGE_
       }
       else
       {
-        UserSessionState = W32GetUserSessionState(v8, v7, v9);
+        UserSessionState = W32GetUserSessionState(v8, v7);
         ExEnterCriticalRegionAndAcquireFastMutexUnsafe(*(_QWORD *)(UserSessionState + 71296));
-        v14 = W32GetUserSessionState(v12, v11, v13) + 71256;
-        v17 = *(_QWORD *)v14;
-        if ( *(_QWORD *)(*(_QWORD *)v14 + 8LL) != v14 )
+        v12 = W32GetUserSessionState(v11, v10) + 71256;
+        v14 = *(_QWORD *)v12;
+        if ( *(_QWORD *)(*(_QWORD *)v12 + 8LL) != v12 )
         {
           __fastfail(3u);
         }
-        *Context = v17;
-        Context[1] = v14;
-        *(_QWORD *)(v17 + 8) = Context;
-        *(_QWORD *)v14 = Context;
-        v18 = W32GetUserSessionState(v15, v17, v16);
-        ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v18 + 71296));
+        *Context = v14;
+        Context[1] = v12;
+        *(_QWORD *)(v14 + 8) = Context;
+        *(_QWORD *)v12 = Context;
+        v15 = W32GetUserSessionState(v13, v14);
+        ExReleaseFastMutexUnsafeAndLeaveCriticalRegion(*(_QWORD *)(v15 + 71296));
       }
     }
     ObfDereferenceObject(FileObject);

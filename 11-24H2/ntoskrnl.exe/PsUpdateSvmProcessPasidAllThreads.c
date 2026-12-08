@@ -133,7 +133,7 @@ LABEL_32:
   PspUnlockProcessThreadListShared(v2, v19);
   if ( v9 != -1 )
   {
-    ExSvmUpdateThreadPasidMsrApc((__int64)&v21[26 * v9], 0LL, 0LL, 0LL, 0LL);
+    ExSvmUpdateThreadPasidMsrApc((__int64)&v21[26 * v9]);
   }
   KeFlushProcessWriteBuffers(0);
 LABEL_33:

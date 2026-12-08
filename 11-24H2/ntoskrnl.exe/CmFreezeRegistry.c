@@ -19,35 +19,33 @@
  *     KiSetTimerEx
  */
 
-__int64 __fastcall CmFreezeRegistry(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall CmFreezeRegistry(int a1)
 {
-  int v3; // esi
-  int v4; // edi
+  int v2; // edi
   _EX_RUNDOWN_REF *i; // rcx
   __int64 *NextActiveHive; // rax
-  __int64 v7; // rbx
-  int v8; // eax
+  __int64 v5; // rbx
+  int v6; // eax
   struct _KTHREAD *CurrentThread; // rax
   _EX_RUNDOWN_REF *j; // rcx
-  __int64 *v11; // rax
-  _EX_RUNDOWN_REF *v12; // rbx
+  __int64 *v9; // rax
+  _EX_RUNDOWN_REF *v10; // rbx
 
-  v3 = a1;
-  v4 = 0;
-  if ( (unsigned __int8)CmpAcquireShutdownRundown(a1, a2, a3) )
+  v2 = 0;
+  if ( CmpAcquireShutdownRundown() )
   {
     CmpLockRegistryExclusive();
     if ( CmpFreezeThawState )
     {
-      v4 = -1073741431;
+      v2 = -1073741431;
       CmpUnlockRegistry();
     }
     else
     {
-      for ( i = 0LL; ; i = (_EX_RUNDOWN_REF *)v7 )
+      for ( i = 0LL; ; i = (_EX_RUNDOWN_REF *)v5 )
       {
         NextActiveHive = CmpGetNextActiveHive(i);
-        v7 = (__int64)NextActiveHive;
+        v5 = (__int64)NextActiveHive;
         if ( !NextActiveHive )
         {
           break;
@@ -64,38 +62,38 @@ __int64 __fastcall CmFreezeRegistry(__int64 a1, __int64 a2, __int64 a3)
           if ( (NextActiveHive[514] & 0x300) != 0x100 && !*((_DWORD *)NextActiveHive + 26) )
           {
             HvLockHiveWriter((__int64)NextActiveHive);
-            HvMarkBaseBlockDirty(v7);
-            HvUnlockHiveWriter(v7);
+            HvMarkBaseBlockDirty(v5);
+            HvUnlockHiveWriter(v5);
           }
         }
       }
-      v8 = CmFreezeThawTimeoutInSeconds;
+      v6 = CmFreezeThawTimeoutInSeconds;
       CmpFreezeThawState = 1;
-      if ( v3 )
+      if ( a1 )
       {
-        v8 = v3;
+        v6 = a1;
       }
-      KiSetTimerEx((__int64)&CmpFreezeThawTimer, -10000000LL * v8, 0, 0, (__int64)&CmpFreezeThawDpc);
+      KiSetTimerEx((__int64)&CmpFreezeThawTimer, -10000000LL * v6, 0, 0, (__int64)&CmpFreezeThawDpc);
       CmpDisableLazyFlush(2u);
       CmpUnlockRegistry();
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      for ( j = 0LL; ; j = v12 )
+      for ( j = 0LL; ; j = v10 )
       {
-        v11 = CmpGetNextActiveHive(j);
-        v12 = (_EX_RUNDOWN_REF *)v11;
-        if ( !v11 )
+        v9 = CmpGetNextActiveHive(j);
+        v10 = (_EX_RUNDOWN_REF *)v9;
+        if ( !v9 )
         {
           break;
         }
-        if ( (v11[20] & 3) == 0 )
+        if ( (v9[20] & 3) == 0 )
         {
-          v4 = CmpFlushHive((ULONG_PTR)v11, 13);
-          if ( v4 < 0 )
+          v2 = CmpFlushHive((ULONG_PTR)v9, 13);
+          if ( v2 < 0 )
           {
-            ExReleaseRundownProtection_0(v12 + 205);
+            ExReleaseRundownProtection_0(v10 + 205);
             CmThawRegistry();
-            v4 = -1073741491;
+            v2 = -1073741491;
             break;
           }
         }
@@ -108,5 +106,5 @@ __int64 __fastcall CmFreezeRegistry(__int64 a1, __int64 a2, __int64 a3)
   {
     return (unsigned int)-1073741431;
   }
-  return (unsigned int)v4;
+  return (unsigned int)v2;
 }

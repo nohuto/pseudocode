@@ -24,11 +24,10 @@ __int64 __fastcall SystemSettings::ContinuumSetting::ConsentMode::SetValue(
   const WCHAR *StringRawBuffer; // rax
   __int64 v10; // rcx
   const struct _tlgProvider_t *v11; // rax
-  __int64 v12; // r8
-  __int64 v13; // r9
+  __int64 v12; // r9
   HSTRING string[5]; // [rsp+30h] [rbp-28h] BYREF
-  unsigned int v16; // [rsp+70h] [rbp+18h] BYREF
-  int v17; // [rsp+78h] [rbp+20h] BYREF
+  unsigned int v15; // [rsp+70h] [rbp+18h] BYREF
+  int v16; // [rsp+78h] [rbp+20h] BYREF
 
   inited = SystemSettings::ContinuumSetting::ConsentMode::InitPossibleValues(this);
   if ( inited >= 0 )
@@ -65,17 +64,17 @@ LABEL_8:
       if ( inited >= 0 )
       {
         v11 = SettingsHandlersLogging::Provider(v10);
-        if ( *(_DWORD *)v11 > 5u && tlgKeywordOn((__int64)v11, 0x400000000000LL, v12, v11) )
+        if ( *(_DWORD *)v11 > 5u && tlgKeywordOn((__int64)v11, 0x400000000000LL) )
         {
-          v16 = v6;
-          v17 = *((_DWORD *)this + 73);
+          v15 = v6;
+          v16 = *((_DWORD *)this + 73);
           _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-            v13,
+            v12,
             byte_1803CB361,
             0LL,
-            v13,
-            (__int64)&v17,
-            (__int64)&v16);
+            v12,
+            (__int64)&v16,
+            (__int64)&v15);
         }
         *((_DWORD *)this + 73) = v6;
       }

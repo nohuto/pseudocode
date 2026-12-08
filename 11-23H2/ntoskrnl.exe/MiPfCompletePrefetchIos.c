@@ -11,7 +11,7 @@
  *     MiPfCompleteInPageSupport
  */
 
-__int64 __fastcall MiPfCompletePrefetchIos(char **a1, __int64 *a2, unsigned __int64 a3)
+__int64 __fastcall MiPfCompletePrefetchIos(char **a1, __int64 *a2, char *a3)
 {
   unsigned int v3; // edi
   char *v6; // rcx

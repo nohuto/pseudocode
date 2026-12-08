@@ -165,7 +165,7 @@ LABEL_35:
           {
             NtfsAcquireExclusiveVcb(a1, v9, 0);
           }
-          NtfsUpdateDeleteNotificationVolumeSetting(a1, v9, 0LL);
+          NtfsUpdateDeleteNotificationVolumeSetting(a1, v9);
           ExAcquireFastMutexUnsafe((PFAST_MUTEX)(v9 + 6256));
           *(_DWORD *)(v9 + 6436) &= ~v30;
           ExReleaseFastMutexUnsafe((PFAST_MUTEX)(v9 + 6256));

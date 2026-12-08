@@ -11,56 +11,44 @@
  *     _GetTopLevelWindow
  */
 
-__int64 __fastcall CoreWindowProp::CompositeAppHasForeground(
-        const struct tagWND *a1,
-        __int64 a2,
-        __int64 a3,
-        __int64 a4)
+__int64 __fastcall CoreWindowProp::CompositeAppHasForeground(const struct tagWND *a1, __int64 a2)
 {
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  unsigned int v9; // ebx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  unsigned int v5; // ebx
   const struct tagWND *TopLevelWindow; // rdi
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  __int64 v14; // r9
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   __int64 UserSessionState; // rax
-  __int64 v16; // rax
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  const struct tagWND *v20; // rsi
+  __int64 v10; // rax
+  __int64 v11; // rdx
+  const struct tagWND *v12; // rsi
   struct tagWND *CompositeAppFrameWindowOrSelf; // rdi
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  struct tagWND *v25; // rax
+  __int64 v14; // rdx
+  struct tagWND *v15; // rax
 
-  v9 = 0;
-  if ( !*(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 20056) )
+  v5 = 0;
+  if ( !*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20056) )
   {
     return 0LL;
   }
-  if ( !*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v6, v5, v7, v8) + 20056) + 144LL) )
+  if ( !*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(v4, v3) + 20056) + 144LL) )
   {
     return 0LL;
   }
   TopLevelWindow = (const struct tagWND *)GetTopLevelWindow((__int64)a1);
-  UserSessionState = W32GetUserSessionState(v12, v11, v13, v14);
-  v16 = GetTopLevelWindow(*(_QWORD *)(*(_QWORD *)(UserSessionState + 20056) + 144LL));
-  v20 = (const struct tagWND *)v16;
-  if ( !TopLevelWindow || !v16 )
+  UserSessionState = W32GetUserSessionState(v8, v7);
+  v10 = GetTopLevelWindow(*(_QWORD *)(*(_QWORD *)(UserSessionState + 20056) + 144LL));
+  v12 = (const struct tagWND *)v10;
+  if ( !TopLevelWindow || !v10 )
   {
     return 0LL;
   }
-  CompositeAppFrameWindowOrSelf = CoreWindowProp::GetCompositeAppFrameWindowOrSelf(TopLevelWindow, v17, v18, v19);
-  v25 = CoreWindowProp::GetCompositeAppFrameWindowOrSelf(v20, v22, v23, v24);
-  if ( CompositeAppFrameWindowOrSelf == v25 || *((struct tagWND **)CompositeAppFrameWindowOrSelf + 25) == v25 )
+  CompositeAppFrameWindowOrSelf = CoreWindowProp::GetCompositeAppFrameWindowOrSelf(TopLevelWindow, v11);
+  v15 = CoreWindowProp::GetCompositeAppFrameWindowOrSelf(v12, v14);
+  if ( CompositeAppFrameWindowOrSelf == v15 || *((struct tagWND **)CompositeAppFrameWindowOrSelf + 25) == v15 )
   {
     return 1;
   }
-  return v9;
+  return v5;
 }

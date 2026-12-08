@@ -83,7 +83,7 @@ __int64 *__fastcall xxxSetClassIcon(struct tagWND *hWnd, __int64 **a2, __int64 *
           *(ShellWindowManagement **)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(gptiCurrent + 464LL) + 8LL) + 24LL) + 112LL),
           (__int64 (__fastcall *)(__int64, __int64))xxxSetClassIconEnum,
           **a2,
-          2u);
+          2);
         ThreadUnlock1(v13, v12, v14);
       }
     }

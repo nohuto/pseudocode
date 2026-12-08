@@ -26,15 +26,7 @@ __int64 __fastcall LockParavirtualizedAllocationOnHost(__int64 **a1, void **a2)
   if ( v4 && (*(_DWORD *)(v4 + 80) & 0x1001) == 0 )
   {
     WdLogSingleEntry1(1LL, **a1);
-    DxgkLogInternalTriageEvent(
-      v5,
-      0x40000LL,
-      v6,
-      (__int64)L"Paravirtualized CPU visible allocation must be in a system memory segment: 0x%I64x",
-      v3,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v5, 0x40000LL, v6);
     return 3221225473LL;
   }
   if ( *(_QWORD *)(v3 + 576) )
@@ -63,6 +55,6 @@ LABEL_7:
     v10 = -1073741823;
   }
   WdLogSingleEntry1(1LL, v10);
-  DxgkLogInternalTriageEvent(v11, 0x40000LL, v12, (__int64)L"Failed to map HPA to GPA: 0x%I64x", v10, 0LL, 0LL, 0LL);
+  DxgkLogInternalTriageEvent(v11, 0x40000LL, v12);
   return (unsigned int)v10;
 }

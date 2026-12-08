@@ -28,7 +28,7 @@ __int64 __fastcall GetNextWchar(unsigned __int16 *a1, unsigned int *a2, char a3,
     }
     if ( v6 >= 0x7Fu )
     {
-      if ( !a4 || !RtlIsValidOemCharacter((__int64)&v13, (__int64)a2, a3) )
+      if ( !a4 || !RtlIsValidOemCharacter((__int64)&v13) )
       {
         goto LABEL_9;
       }

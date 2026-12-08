@@ -41,7 +41,7 @@ __int64 __fastcall EmClientQueryRuleState(_QWORD *a1, _DWORD *a2)
     *a2 = 1;
     if ( EmpAcquirePagingReference() )
     {
-      v5 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL, 0LL);
+      v5 = KeAbPreAcquire((__int64)&EmpDatabaseLock, 0LL);
       v6 = _interlockedbittestandset64((volatile signed __int32 *)&EmpDatabaseLock, 0LL);
       v7 = v5;
       if ( v6 )

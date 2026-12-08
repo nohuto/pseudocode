@@ -10,44 +10,43 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Microsoft::WRL::Implements<Microsoft::WRL::FtmBase,IInspectable>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
         __int64 a1,
-        struct _GUID *a2,
-        __int64 a3)
+        struct _GUID *a2)
 {
-  void **v4; // r8
-  __int64 v5; // r9
+  void **v3; // r8
+  __int64 v4; // r9
   __int64 result; // rax
-  __int64 v7; // rdi
-  unsigned int v8; // r9d
-  bool v9; // zf
-  _QWORD *v10; // r8
+  __int64 v6; // rdi
+  unsigned int v7; // r9d
+  bool v8; // zf
+  _QWORD *v9; // r8
 
-  if ( InlineIsEqualGUID(a2, &GUID_00000035_0000_0000_c000_000000000046, a3, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000035_0000_0000_c000_000000000046) )
   {
-    *v4 = (void *)v5;
+    *v3 = (void *)v4;
     return 0LL;
   }
   else
   {
-    v7 = v5 + 8;
-    result = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v5 + 8), a2, v4);
-    v8 = -2147467262;
-    v9 = (_DWORD)result == -2147467262;
+    v6 = v4 + 8;
+    result = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v4 + 8), a2, v3);
+    v7 = -2147467262;
+    v8 = (_DWORD)result == -2147467262;
     if ( (_DWORD)result == -2147467262 )
     {
       if ( InlineIsEqualGUID(a2, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
       {
-        *v10 = v7 + 32;
+        *v9 = v6 + 32;
         result = 0LL;
       }
       else
       {
-        result = v8;
+        result = v7;
       }
-      v9 = (_DWORD)result == v8;
+      v8 = (_DWORD)result == v7;
     }
-    if ( v9 )
+    if ( v8 )
     {
-      return v8;
+      return v7;
     }
   }
   return result;

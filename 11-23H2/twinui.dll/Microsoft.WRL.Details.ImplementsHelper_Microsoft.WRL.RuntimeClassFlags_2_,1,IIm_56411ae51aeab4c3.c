@@ -31,26 +31,26 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   unsigned int v19; // r11d
   __int64 result; // rax
 
-  if ( InlineIsEqualGUID(a2, &GUID_8ec4fc3a_ddb1_4e84_a7fc_210ec0ffee84, a1)
-    || InlineIsEqualGUID(v2, &GUID_6a5e657d_223a_4875_838b_c311ed73523b, v3 + 8)
-    || InlineIsEqualGUID(v5, &GUID_fe917f8f_4e14_41a5_83ba_a9f9de203a07, v3 + 8)
-    || InlineIsEqualGUID(v6, &GUID_0797989b_6eb2_4c73_a6f2_a4f865b6849f, v3 + 8)
+  if ( InlineIsEqualGUID(a2, &GUID_8ec4fc3a_ddb1_4e84_a7fc_210ec0ffee84)
+    || InlineIsEqualGUID(v2, &GUID_6a5e657d_223a_4875_838b_c311ed73523b)
+    || InlineIsEqualGUID(v5, &GUID_fe917f8f_4e14_41a5_83ba_a9f9de203a07)
+    || InlineIsEqualGUID(v6, &GUID_0797989b_6eb2_4c73_a6f2_a4f865b6849f)
     || (v3 += 8LL, *v8 == 1337586361)
     && v8[1] == *(_DWORD *)&GUID_4fb9f2b9_bdd6_47b9_9ebe_703eacdc1c8e.Data2
     && v8[2] == *(_DWORD *)GUID_4fb9f2b9_bdd6_47b9_9ebe_703eacdc1c8e.Data4
     && v8[3] == *(_DWORD *)&GUID_4fb9f2b9_bdd6_47b9_9ebe_703eacdc1c8e.Data4[4]
-    || InlineIsEqualGUID(v7, &GUID_6e6c3c52_5a5e_4b4b_a0f8_7fe12621a93e, v3 + 8) )
+    || InlineIsEqualGUID(v7, &GUID_6e6c3c52_5a5e_4b4b_a0f8_7fe12621a93e) )
   {
     *v4 = v3;
     return 0LL;
   }
   else
   {
-    IsEqualGUID = InlineIsEqualGUID(v9, &GUID_b7755914_4278_46b6_afe2_5e137a99ae65, v3 + 8);
+    IsEqualGUID = InlineIsEqualGUID(v9, &GUID_b7755914_4278_46b6_afe2_5e137a99ae65);
     v14 = -2147467262;
     if ( IsEqualGUID
-      || InlineIsEqualGUID(v11, &GUID_bd9269d0_df79_47e0_8cd2_78762eb6d1bb, v12 + 8)
-      || InlineIsEqualGUID(v15, &GUID_5f1e8c4d_6dfb_4366_adf4_ec250db00c2d, v12 + 8) )
+      || InlineIsEqualGUID(v11, &GUID_bd9269d0_df79_47e0_8cd2_78762eb6d1bb)
+      || InlineIsEqualGUID(v15, &GUID_5f1e8c4d_6dfb_4366_adf4_ec250db00c2d) )
     {
       result = 0LL;
       *v13 = v12;

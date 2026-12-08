@@ -16,9 +16,7 @@ __int64 __fastcall Concurrency::_Init_func_transformer<void>::_Perform(__int64 a
   __int64 v5; // rdx
   _BYTE v7[64]; // [rsp+30h] [rbp-58h] BYREF
 
-  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(
-    (__int64)v7,
-    a2);
+  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>((__int64)v7);
   std::function<unsigned char (void)>::function<unsigned char (void)>(a1, (__int64)v7);
   std::_Func_class<void,>::~_Func_class<void,>((__int64)v7, v4);
   std::_Func_class<void,>::~_Func_class<void,>(a2, v5);

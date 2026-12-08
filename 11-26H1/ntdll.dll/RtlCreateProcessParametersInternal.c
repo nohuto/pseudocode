@@ -35,36 +35,36 @@ __int64 __fastcall RtlCreateProcessParametersInternal(
   __int64 v14; // r8
   __int64 v15; // r9
   unsigned __int64 v16; // r15
-  __int64 v17; // rdx
-  __int64 v18; // r8
-  unsigned __int16 *v19; // rdx
-  unsigned __int16 *v20; // r8
-  unsigned __int16 *v21; // r9
-  __int64 v22; // r10
-  __int64 v23; // r11
-  __int64 v24; // r11
-  unsigned __int16 *v25; // rax
-  unsigned __int16 *v26; // rbx
-  unsigned __int16 *v27; // rcx
-  unsigned __int16 *v28; // r14
-  unsigned __int16 *v29; // rdi
-  __int64 v30; // r9
-  __int64 v31; // rcx
-  __int64 v32; // r8
-  __int64 v33; // rax
-  __int64 v34; // rdx
-  unsigned __int64 v35; // rax
-  unsigned __int64 v36; // rcx
-  unsigned __int64 v37; // r14
+  unsigned __int16 *v17; // rdx
+  unsigned __int16 *v18; // r8
+  unsigned __int16 *v19; // r9
+  __int64 v20; // r10
+  __int64 v21; // r11
+  __int64 v22; // r11
+  unsigned __int16 *v23; // rax
+  unsigned __int16 *v24; // rbx
+  unsigned __int16 *v25; // rcx
+  unsigned __int16 *v26; // r14
+  unsigned __int16 *v27; // rdi
+  __int64 v28; // r9
+  __int64 v29; // rcx
+  __int64 v30; // r8
+  __int64 v31; // rax
+  __int64 v32; // rdx
+  unsigned __int64 v33; // rax
+  unsigned __int64 v34; // rcx
+  unsigned __int64 v35; // r14
   size_t BlockSize; // rdi
   size_t i; // rsi
   _RTL_USER_PROCESS_PARAMETERS *Heap_0; // rax
-  PRTL_USER_PROCESS_PARAMETERS v41; // rbx
-  char *v42; // rdi
-  __int64 v43; // rsi
-  int v44; // eax
-  unsigned int v45; // r9d
-  size_t v47; // r8
+  PRTL_USER_PROCESS_PARAMETERS v39; // rbx
+  char *v40; // rdi
+  __int64 v41; // rsi
+  int v42; // eax
+  unsigned int v43; // r9d
+  size_t v45; // r8
+  unsigned __int16 v46; // dx
+  __int16 v47; // r8
   unsigned __int16 *v48; // r9
   char v49; // [rsp+20h] [rbp-40h]
   unsigned __int64 v50; // [rsp+28h] [rbp-38h] BYREF
@@ -81,16 +81,14 @@ __int64 __fastcall RtlCreateProcessParametersInternal(
   }
   v49 = 0;
   v16 = 0LL;
-  v17 = 2LL;
-  v18 = 92LL;
   if ( v15 )
   {
-    if ( (int)ValidateStringParameter((__int64)a4) < 0 || *v48 < (unsigned __int16)v17 )
+    if ( (int)ValidateStringParameter((__int64)a4) < 0 || *v48 < v46 )
     {
       return 3221225485LL;
     }
     v16 = (unsigned __int64)*v48 >> 1;
-    if ( *(_WORD *)(*((_QWORD *)v48 + 1) + 2 * v16 - 2) != (_WORD)v18 )
+    if ( *(_WORD *)(*((_QWORD *)v48 + 1) + 2 * v16 - 2) != v47 )
     {
       if ( v16 > 0x103 )
       {
@@ -99,7 +97,7 @@ __int64 __fastcall RtlCreateProcessParametersInternal(
       v49 = 1;
     }
   }
-  if ( (int)ValidateOptionalString((__int64)a5, v17, v18) < 0
+  if ( (int)ValidateOptionalString((__int64)a5) < 0
     || (int)ValidateOptionalString((__int64)a7) < 0
     || (int)ValidateOptionalString(a8) < 0
     || (int)ValidateOptionalString(a9) < 0
@@ -108,67 +106,67 @@ __int64 __fastcall RtlCreateProcessParametersInternal(
   {
     return 3221225485LL;
   }
-  v24 = *(_QWORD *)(v23 + 32);
-  v25 = a2;
-  v51 = v24;
+  v22 = *(_QWORD *)(v21 + 32);
+  v23 = a2;
+  v51 = v22;
   if ( a5 )
   {
-    v25 = a5;
+    v23 = a5;
   }
-  v52 = v25;
+  v52 = v23;
+  v24 = (unsigned __int16 *)&RtlpNullString;
+  v25 = (unsigned __int16 *)&RtlpNullString;
   v26 = (unsigned __int16 *)&RtlpNullString;
-  v27 = (unsigned __int16 *)&RtlpNullString;
-  v28 = (unsigned __int16 *)&RtlpNullString;
   if ( a7 )
   {
-    v27 = a7;
+    v25 = a7;
   }
-  v53 = v27;
-  v29 = (unsigned __int16 *)&RtlpNullString;
-  if ( v21 )
-  {
-    v29 = v21;
-  }
-  v30 = *v25;
-  v31 = v27[1];
-  if ( v20 )
-  {
-    v28 = v20;
-  }
-  v32 = *a2;
-  v33 = v29[1];
+  v53 = v25;
+  v27 = (unsigned __int16 *)&RtlpNullString;
   if ( v19 )
   {
-    v26 = v19;
+    v27 = v19;
   }
-  v54 = v29;
-  v34 = v28[1];
-  v55 = v28;
-  v56 = v26;
-  v35 = ((v30 + 9) & 0xFFFFFFFFFFFFFFF8uLL)
-      + ((v32 + 9) & 0xFFFFFFFFFFFFFFF8uLL)
-      + ((v34 + 7) & 0xFFFFFFFFFFFFFFF8uLL)
-      + ((v31 + 7) & 0xFFFFFFFFFFFFFFF8uLL)
-      + ((v33 + 7) & 0xFFFFFFFFFFFFFFF8uLL);
-  if ( *v26 )
+  v28 = *v23;
+  v29 = v25[1];
+  if ( v18 )
   {
-    v36 = v35 + ((v26[1] + 7LL) & 0xFFFFFFFFFFFFFFF8uLL);
+    v26 = v18;
+  }
+  v30 = *a2;
+  v31 = v27[1];
+  if ( v17 )
+  {
+    v24 = v17;
+  }
+  v54 = v27;
+  v32 = v26[1];
+  v55 = v26;
+  v56 = v24;
+  v33 = ((v28 + 9) & 0xFFFFFFFFFFFFFFF8uLL)
+      + ((v30 + 9) & 0xFFFFFFFFFFFFFFF8uLL)
+      + ((v32 + 7) & 0xFFFFFFFFFFFFFFF8uLL)
+      + ((v29 + 7) & 0xFFFFFFFFFFFFFFF8uLL)
+      + ((v31 + 7) & 0xFFFFFFFFFFFFFFF8uLL);
+  if ( *v24 )
+  {
+    v34 = v33 + ((v24[1] + 7LL) & 0xFFFFFFFFFFFFFFF8uLL);
   }
   else
   {
-    v36 = v35;
+    v34 = v33;
   }
-  if ( v22 )
+  if ( v20 )
   {
-    v37 = v36 + ((*(unsigned __int16 *)(v22 + 2) + 7LL) & 0xFFFFFFFFFFFFFFF8uLL) + 1624;
+    v35 = v34 + ((*(unsigned __int16 *)(v20 + 2) + 7LL) & 0xFFFFFFFFFFFFFFF8uLL) + 1624;
   }
   else
   {
-    v37 = v36 + 1624;
+    v35 = v34 + 1624;
   }
   if ( a11 )
   {
-    v37 += (a11[1] + 7LL) & 0xFFFFFFFFFFFFFFF8uLL;
+    v35 += (a11[1] + 7LL) & 0xFFFFFFFFFFFFFFF8uLL;
   }
   if ( Src )
   {
@@ -176,24 +174,24 @@ __int64 __fastcall RtlCreateProcessParametersInternal(
   }
   else
   {
-    BlockSize = *(_QWORD *)(v24 + 1008);
+    BlockSize = *(_QWORD *)(v22 + 1008);
   }
   for ( i = (BlockSize + 7) & 0xFFFFFFFFFFFFFFF8uLL; ; i = v50 )
   {
-    if ( i < BlockSize || i + v37 < v37 )
+    if ( i < BlockSize || i + v35 < v35 )
     {
       return 3221225621LL;
     }
-    Heap_0 = (_RTL_USER_PROCESS_PARAMETERS *)RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, 0, i + v37);
-    v41 = Heap_0;
+    Heap_0 = (_RTL_USER_PROCESS_PARAMETERS *)RtlAllocateHeap_0(NtCurrentPeb()->ProcessHeap, 0, i + v35);
+    v39 = Heap_0;
     if ( !Heap_0 )
     {
       return 3221225626LL;
     }
     if ( Src )
     {
-      memmove((char *)Heap_0 + v37, Src, BlockSize);
-      v42 = (char *)v41 + v37;
+      memmove((char *)Heap_0 + v35, Src, BlockSize);
+      v40 = (char *)v39 + v35;
       goto LABEL_35;
     }
     RtlEnterCriticalSection(&FastPebLock);
@@ -204,68 +202,68 @@ __int64 __fastcall RtlCreateProcessParametersInternal(
       break;
     }
     RtlLeaveCriticalSection(&FastPebLock);
-    RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v41);
+    RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v39);
   }
-  v47 = BlockSize;
-  v42 = (char *)v41 + v37;
-  memmove((char *)v41 + v37, *(const void **)(v51 + 128), v47);
+  v45 = BlockSize;
+  v40 = (char *)v39 + v35;
+  memmove((char *)v39 + v35, *(const void **)(v51 + 128), v45);
   RtlLeaveCriticalSection(&FastPebLock);
   i = v50;
 LABEL_35:
-  memset_thunk_772440563353939046(v41, 0, 0x450uLL);
-  v41->EnvironmentSize = i;
-  v43 = v51;
-  v41->MaximumLength = v37;
-  v41->Length = v37;
-  v41->Environment = v42;
-  v50 = (unsigned __int64)&v41[1];
-  v41->Flags = 1;
-  v41->ConsoleFlags = *(_DWORD *)(v43 + 24) & 1;
+  memset_thunk_772440563353939046(v39, 0, 0x450uLL);
+  v39->EnvironmentSize = i;
+  v41 = v51;
+  v39->MaximumLength = v35;
+  v39->Length = v35;
+  v39->Environment = v40;
+  v50 = (unsigned __int64)&v39[1];
+  v39->Flags = 1;
+  v39->ConsoleFlags = *(_DWORD *)(v41 + 24) & 1;
   if ( a4 )
   {
-    RtlpCopyProcString((void **)&v50, (__int64)&v41->CurrentDirectory, a4, 0x208u);
+    RtlpCopyProcString((void **)&v50, (__int64)&v39->CurrentDirectory, a4, 0x208u);
     if ( v49 )
     {
-      v41->CurrentDirectory.DosPath.Buffer[v16] = 92;
-      v41->CurrentDirectory.DosPath.Length += 2;
+      v39->CurrentDirectory.DosPath.Buffer[v16] = 92;
+      v39->CurrentDirectory.DosPath.Length += 2;
     }
   }
   else
   {
     RtlEnterCriticalSection(&FastPebLock);
-    RtlpCopyProcString((void **)&v50, (__int64)&v41->CurrentDirectory, (unsigned __int16 *)(v43 + 56), 0x208u);
+    RtlpCopyProcString((void **)&v50, (__int64)&v39->CurrentDirectory, (unsigned __int16 *)(v41 + 56), 0x208u);
     RtlLeaveCriticalSection(&FastPebLock);
   }
   if ( a3 )
   {
-    RtlpCopyProcString((void **)&v50, (__int64)&v41->DllPath, a3, a3[1]);
+    RtlpCopyProcString((void **)&v50, (__int64)&v39->DllPath, a3, a3[1]);
   }
   if ( a11 )
   {
-    RtlpCopyProcString((void **)&v50, (__int64)&v41->RedirectionDllName, a11, a11[1]);
+    RtlpCopyProcString((void **)&v50, (__int64)&v39->RedirectionDllName, a11, a11[1]);
   }
-  RtlpCopyProcString((void **)&v50, (__int64)&v41->ImagePathName, a2, *a2 + 2);
-  v44 = *v52;
-  if ( (_WORD)v44 == v52[1] )
+  RtlpCopyProcString((void **)&v50, (__int64)&v39->ImagePathName, a2, *a2 + 2);
+  v42 = *v52;
+  if ( (_WORD)v42 == v52[1] )
   {
-    v45 = v52[1];
+    v43 = v52[1];
   }
   else
   {
-    v45 = v44 + 2;
+    v43 = v42 + 2;
   }
-  RtlpCopyProcString((void **)&v50, (__int64)&v41->CommandLine, v52, v45);
-  RtlpCopyProcString((void **)&v50, (__int64)&v41->WindowTitle, v53, v53[1]);
-  RtlpCopyProcString((void **)&v50, (__int64)&v41->DesktopInfo, v54, v54[1]);
-  RtlpCopyProcString((void **)&v50, (__int64)&v41->ShellInfo, v55, v55[1]);
+  RtlpCopyProcString((void **)&v50, (__int64)&v39->CommandLine, v52, v43);
+  RtlpCopyProcString((void **)&v50, (__int64)&v39->WindowTitle, v53, v53[1]);
+  RtlpCopyProcString((void **)&v50, (__int64)&v39->DesktopInfo, v54, v54[1]);
+  RtlpCopyProcString((void **)&v50, (__int64)&v39->ShellInfo, v55, v55[1]);
   if ( *v56 )
   {
-    RtlpCopyProcString((void **)&v50, (__int64)&v41->RuntimeData, v56, v56[1]);
+    RtlpCopyProcString((void **)&v50, (__int64)&v39->RuntimeData, v56, v56[1]);
   }
   if ( (a12 & 1) == 0 )
   {
-    v41 = RtlDeNormalizeProcessParams(v41);
+    v39 = RtlDeNormalizeProcessParams(v39);
   }
-  *a1 = v41;
+  *a1 = v39;
   return 0LL;
 }

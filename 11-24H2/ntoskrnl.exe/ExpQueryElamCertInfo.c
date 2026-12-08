@@ -85,7 +85,7 @@ __int64 __fastcall ExpQueryElamCertInfo(void *a1)
                    2u);
             if ( v3 >= 0 )
             {
-              v3 = SeValidateFileAsImageType(0LL, (__int64)BaseAddress, v5.QuadPart);
+              v3 = SeValidateFileAsImageType(0LL);
               if ( v3 >= 0 )
               {
                 Pool2 = ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_PAGED, v5.QuadPart, 'MALE');
@@ -94,7 +94,7 @@ __int64 __fastcall ExpQueryElamCertInfo(void *a1)
                 if ( Pool2 )
                 {
                   memmove(Pool2, BaseAddress, v5.QuadPart);
-                  v3 = SeValidateFileAsImageType(0LL, (__int64)v2, v5.QuadPart);
+                  v3 = SeValidateFileAsImageType(0LL);
                   if ( v3 >= 0 )
                   {
                     v3 = SeRegisterElamCertResources(v2, v7, 1);

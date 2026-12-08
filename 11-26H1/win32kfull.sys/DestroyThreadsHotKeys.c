@@ -17,7 +17,7 @@ void DestroyThreadsHotKeys()
   v1 = v0;
   if ( *((_DWORD *)v0 + 236) )
   {
-    HKRemoveMatchingHotkeys((__int64)v0, 0LL, 0LL, 0LL);
+    HKRemoveMatchingHotkeys((__int64)v0, 0LL, 0, 0);
     if ( *((_DWORD *)v1 + 236) )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 873);

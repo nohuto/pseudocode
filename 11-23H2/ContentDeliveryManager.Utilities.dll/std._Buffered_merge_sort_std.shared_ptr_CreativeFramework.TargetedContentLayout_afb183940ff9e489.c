@@ -16,7 +16,6 @@ void __fastcall std::_Buffered_merge_sort<std::shared_ptr<CreativeFramework::Tar
         char a5)
 {
   __int64 v5; // r14
-  __int64 v7; // rbp
   __int64 *v9; // r15
   unsigned __int64 v10; // rsi
   __int64 *v11; // rdi
@@ -24,7 +23,6 @@ void __fastcall std::_Buffered_merge_sort<std::shared_ptr<CreativeFramework::Tar
   __int64 v13; // [rsp+50h] [rbp-38h]
 
   v5 = 32LL;
-  v7 = a3;
   v9 = a1;
   if ( a3 >= 32 )
   {
@@ -32,22 +30,18 @@ void __fastcall std::_Buffered_merge_sort<std::shared_ptr<CreativeFramework::Tar
     do
     {
       v11 = a1 + 64;
-      LOBYTE(a3) = a5;
       std::_Insertion_sort1<std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item> *,CreativeFramework::TargetedContentLayoutHelpers::less_than_rank,std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item>>(
         a1,
-        a1 + 64,
-        a3);
+        a1 + 64);
       a1 = v11;
       --v10;
     }
     while ( v10 );
   }
-  LOBYTE(a3) = a5;
   std::_Insertion_sort1<std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item> *,CreativeFramework::TargetedContentLayoutHelpers::less_than_rank,std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item>>(
     a1,
-    a2,
-    a3);
-  while ( v5 < v7 )
+    a2);
+  while ( v5 < a3 )
   {
     *(_QWORD *)(*(_QWORD *)(a4 + 32) + 8LL) = **(_QWORD **)(a4 + 32);
     v13 = *(_QWORD *)(a4 + 32);
@@ -57,7 +51,7 @@ void __fastcall std::_Buffered_merge_sort<std::shared_ptr<CreativeFramework::Tar
       a2,
       (__int64 *)v12,
       v5,
-      v7,
+      a3,
       a5,
       0LL);
     std::_Chunked_merge<std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item> *,std::shared_ptr<CreativeFramework::TargetedContentLayoutHelpers::Item> *,__int64,CreativeFramework::TargetedContentLayoutHelpers::less_than_rank>(
@@ -65,7 +59,7 @@ void __fastcall std::_Buffered_merge_sort<std::shared_ptr<CreativeFramework::Tar
       *(__int64 **)(*(_QWORD *)(a4 + 32) + 8LL),
       v9,
       2 * v5,
-      v7,
+      a3,
       a5);
     v5 *= 4LL;
   }

@@ -746,10 +746,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
   }
   else
   {
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Computer8Dot",
-      (__int64)L"computerbraille-fi2.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
   }
   std::vector<std::pair<std::wstring,std::wstring>>::push_back((__int64)&v203.m256i_i64[1], (__int64)v208);
   std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
@@ -766,10 +763,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     L"fr-bfu-comp6.utb");
   std::vector<std::pair<std::wstring,std::wstring>>::push_back((__int64)&v203.m256i_i64[1], (__int64)v208);
   std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
-  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-    v208,
-    (__int64)L"SystemSettings_Accessibility_Braille_TableType_Computer8Dot",
-    (__int64)L"computerbraille-fr-bfu-comp8.utb");
+  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
   std::vector<std::pair<std::wstring,std::wstring>>::push_back((__int64)&v203.m256i_i64[1], (__int64)v208);
   std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
   std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
@@ -840,10 +834,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
   std::vector<std::pair<std::wstring,std::wstring>>::operator=(v26, (__int64)&v203.m256i_i64[1]);
   std::wstring::_Tidy_deallocate(v205);
   std::vector<std::pair<std::wstring,std::wstring>>::clear((char **)&v203.m256i_i64[1]);
-  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-    v208,
-    (__int64)L"SystemSettings_Accessibility_Braille_TableType_Grade1",
-    (__int64)L"grc-international-en.utb");
+  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
   std::vector<std::pair<std::wstring,std::wstring>>::push_back((__int64)&v203.m256i_i64[1], (__int64)v208);
   std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
   std::wstring::wstring(v205, L"SystemSettings_Accessibility_Braille_Language_Greek_Koine");
@@ -1281,10 +1272,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
   std::vector<std::pair<std::wstring,std::wstring>>::operator=(v49, (__int64)&v203.m256i_i64[1]);
   std::wstring::_Tidy_deallocate(v205);
   std::vector<std::pair<std::wstring,std::wstring>>::clear((char **)&v203.m256i_i64[1]);
-  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-    v208,
-    (__int64)L"SystemSettings_Accessibility_Braille_TableType_Computer8Dot",
-    (__int64)L"computerbraille-no-no-generic.ctb");
+  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
   std::vector<std::pair<std::wstring,std::wstring>>::push_back((__int64)&v203.m256i_i64[1], (__int64)v208);
   std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
   std::wstring::wstring(v205, L"SystemSettings_Accessibility_Braille_Language_Norwegian_Generic");
@@ -1663,10 +1651,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
   SystemSettings::MultiTasking::MultiTaskingJointResize::GetValue((SystemSettings::MultiTasking::MultiTaskingJointResize *)&`wil::Feature<__WilFeatureTraits_Feature_BL338>::GetImpl'::`2'::impl);
   if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_BL338>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_BL338>::GetImpl'::`2'::impl) )
   {
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Computer8Dot",
-      (__int64)L"computerbraille-zh-chn.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back((__int64)&v203.m256i_i64[1], (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
   }
@@ -1865,10 +1850,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
   std::vector<std::pair<std::wstring,std::wstring>>::operator=(v83, (__int64)&v203.m256i_i64[1]);
   std::wstring::_Tidy_deallocate(v205);
   std::vector<std::pair<std::wstring,std::wstring>>::clear((char **)&v203.m256i_i64[1]);
-  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-    v208,
-    (__int64)L"SystemSettings_Accessibility_Braille_TableType_Grade1",
-    (__int64)L"eo-g1-x-system.ctb");
+  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
   std::vector<std::pair<std::wstring,std::wstring>>::push_back((__int64)&v203.m256i_i64[1], (__int64)v208);
   std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
   std::wstring::wstring(v205, L"SystemSettings_Accessibility_Braille_Language_Esperanto_XSystem");
@@ -2476,10 +2458,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
   std::vector<std::pair<std::wstring,std::wstring>>::operator=(v118, (__int64)&v203.m256i_i64[1]);
   std::wstring::_Tidy_deallocate(v205);
   std::vector<std::pair<std::wstring,std::wstring>>::clear((char **)&v203.m256i_i64[1]);
-  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-    v208,
-    (__int64)L"SystemSettings_Accessibility_Braille_TableType_Grade1",
-    (__int64)L"vi-saigon-g1.ctb");
+  std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
   std::vector<std::pair<std::wstring,std::wstring>>::push_back((__int64)&v203.m256i_i64[1], (__int64)v208);
   std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
   std::wstring::wstring(v205, L"SystemSettings_Accessibility_Braille_Language_Saigon_Vietnamese");
@@ -2555,10 +2534,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v123 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Detailed",
-      (__int64)L"bel-detailed.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v123, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2566,10 +2542,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v124 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_CommonBrailleScheme",
-      (__int64)L"zhcn-cbs.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v124, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2610,10 +2583,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v128 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Math",
-      (__int64)L"en-ueb-math.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v128, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2632,10 +2602,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v130 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Computer8DotExtended",
-      (__int64)L"en-us-comp8-ext.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v130, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2654,10 +2621,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v132 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_UncontractedDetailed",
-      (__int64)L"de-g0-detailed.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v132, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2665,10 +2629,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v133 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_PartiallyContractedDetailed",
-      (__int64)L"de-g1-detailed.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v133, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2676,10 +2637,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v134 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_ContractedDetailed",
-      (__int64)L"de-g2-detailed.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v134, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2687,10 +2645,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v135 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_InternationalEnglish",
-      (__int64)L"grc-international-en-composed.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v135, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2698,10 +2653,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v136 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_InternationalSpanish",
-      (__int64)L"grc-international-es.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v136, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2709,10 +2661,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v137 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Uncontracted8DotFallback",
-      (__int64)L"no-no-8dot-fallback-6dot-g0.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v137, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2720,10 +2669,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v138 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Uncontracted8Dot",
-      (__int64)L"no-no-8dot.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v138, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2764,10 +2710,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v142 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Detailed",
-      (__int64)L"ru-litbrl-detailed.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v142, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2775,10 +2718,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v143 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Literary",
-      (__int64)L"ru-litbrl.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v143, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2786,10 +2726,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v144 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Cyrillic",
-      (__int64)L"sr-Cyrl.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v144, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2819,10 +2756,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v147 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_UncontractedDetailed",
-      (__int64)L"sv-6g0d.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v147, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2830,10 +2764,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v148 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_UncontractedPhonetics",
-      (__int64)L"sv-6g0p.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v148, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2841,10 +2772,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v149 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_PartiallyContractedDetailed",
-      (__int64)L"sv-6g1d.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v149, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2852,10 +2780,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v150 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_ContractedDetailed",
-      (__int64)L"sv-6g2d.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v150, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2863,10 +2788,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v151 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Uncontracted8DotDetailed",
-      (__int64)L"sv-8g0d.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v151, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2874,10 +2796,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v152 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Uncontracted8Dot",
-      (__int64)L"sv-8g0n.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v152, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2885,10 +2804,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v153 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_PartiallyContracted8DotDetailed",
-      (__int64)L"sv-8g1d.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v153, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2907,10 +2823,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v155 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Contracted8DotDetailed",
-      (__int64)L"sv-8g2d.ctb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v155, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2984,10 +2897,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
     v162 = std::map<std::wstring,std::vector<std::pair<std::wstring,std::wstring>>>::operator[](
              v2,
              (unsigned __int16 *)v205);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Computer8Dot",
-      (__int64)L"vi-cb8.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::vector<std::pair<std::wstring,std::wstring>>::push_back(v162, (__int64)v208);
     std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>(v208);
     std::wstring::_Tidy_deallocate(v205);
@@ -2995,10 +2905,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
       v208,
       L"SystemSettings_Accessibility_Braille_TableType_Borger",
       L"akk-borger.utb");
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v209,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_US",
-      (__int64)L"akk.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v209);
     v163 = *(_OWORD *)std::initializer_list<std::pair<std::wstring,std::wstring>>::initializer_list<std::pair<std::wstring,std::wstring>>(
                         v205,
                         (__int64)v208,
@@ -3015,14 +2922,8 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
       64LL,
       2LL,
       (void (__fastcall *)(char *))std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Borger",
-      (__int64)L"ancient-languages-borger.utb");
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v209,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_US",
-      (__int64)L"ancient-languages-us.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v209);
     v165 = *(_OWORD *)std::initializer_list<std::pair<std::wstring,std::wstring>>::initializer_list<std::pair<std::wstring,std::wstring>>(
                         v205,
                         (__int64)v208,
@@ -3039,14 +2940,8 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
       64LL,
       2LL,
       (void (__fastcall *)(char *))std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_TransliteratedCompact",
-      (__int64)L"cuneiform-transliterated-compact.utb");
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v209,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Transliterated",
-      (__int64)L"cuneiform-transliterated.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v209);
     v167 = *(_OWORD *)std::initializer_list<std::pair<std::wstring,std::wstring>>::initializer_list<std::pair<std::wstring,std::wstring>>(
                         v205,
                         (__int64)v208,
@@ -3083,18 +2978,9 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
       64LL,
       1LL,
       (void (__fastcall *)(char *))std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Cantillated",
-      (__int64)L"hbo-cantillated.utb");
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v209,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Slim",
-      (__int64)L"hbo-slim.utb");
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v210,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_IHBC",
-      (__int64)L"hbo.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v209);
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v210);
     v171 = *(_OWORD *)std::initializer_list<std::pair<std::wstring,std::wstring>>::initializer_list<std::pair<std::wstring,std::wstring>>(
                         v205,
                         (__int64)v208,
@@ -3131,18 +3017,12 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
       64LL,
       1LL,
       (void (__fastcall *)(char *))std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_KantenjiUCS2",
-      (__int64)L"ja-kantenji-ucs2.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
       v209,
       L"SystemSettings_Accessibility_Braille_TableType_Kantenji",
       L"ja-kantenji.utb");
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v210,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_RokutenKanji",
-      (__int64)L"ja-rokutenkanji.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v210);
     v175 = *(_OWORD *)std::initializer_list<std::pair<std::wstring,std::wstring>>::initializer_list<std::pair<std::wstring,std::wstring>>(
                         v205,
                         (__int64)v208,
@@ -3387,10 +3267,7 @@ void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::Initializ
       64LL,
       1LL,
       (void (__fastcall *)(char *))std::pair<std::wstring const,std::wstring>::~pair<std::wstring const,std::wstring>);
-    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
-      v208,
-      (__int64)L"SystemSettings_Accessibility_Braille_TableType_Computer8Dot",
-      (__int64)L"th-comp8-backward.utb");
+    std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(v208);
     std::pair<std::wstring,std::wstring>::pair<std::wstring,std::wstring>(
       v209,
       L"SystemSettings_Accessibility_Braille_TableType_UnContracted",

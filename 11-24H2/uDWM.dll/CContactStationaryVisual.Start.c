@@ -68,7 +68,8 @@ __int64 __fastcall CContactStationaryVisual::Start(__int64 a1, unsigned int a2, 
     McTemplateU0q_EtwEventWriteTransfer((__int64)&csadAnimData, &UdwmContactStationaryVisual_Start, a2);
   }
   v11 = *(_DWORD *)(a1 + 268);
-  if ( *(_QWORD *)(a1 + 268) == 0x200000001LL
+  if ( v11 == 1
+    && *(_DWORD *)(a1 + 272) == 2
     && *(_BYTE *)(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 20) + 324LL) )
   {
     *(_DWORD *)(a1 + 272) = 7;
@@ -87,7 +88,7 @@ __int64 __fastcall CContactStationaryVisual::Start(__int64 a1, unsigned int a2, 
   {
     v16 = BitmapsFromAtlasImageStrip;
     v17 = 99;
-LABEL_8:
+LABEL_9:
     MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v16, v17, 0LL);
     CContactStationaryVisual::Stop((CTimelineBase **)a1);
     return (unsigned int)v15;
@@ -122,7 +123,7 @@ LABEL_8:
       *(_QWORD *)(a1 + 312) = v24;
       if ( v24 )
       {
-        goto LABEL_23;
+        goto LABEL_24;
       }
     }
     else
@@ -132,30 +133,30 @@ LABEL_8:
     v16 = -2147024882;
     v17 = 122;
     v15 = -2147024882;
-    goto LABEL_8;
+    goto LABEL_9;
   }
   if ( !v22 )
   {
     *(_QWORD *)(a1 + 320) = 0LL;
-    goto LABEL_39;
+    goto LABEL_40;
   }
   v23 = CTimeline<float>::CTimeline<float>(v22, *(float *)(a1 + 380), 0.0, 1.0, 0);
   *(_QWORD *)(a1 + 320) = v23;
   if ( !v23 )
   {
-LABEL_39:
+LABEL_40:
     v16 = -2147024882;
     v17 = 117;
     v15 = -2147024882;
-    goto LABEL_8;
+    goto LABEL_9;
   }
-LABEL_23:
+LABEL_24:
   v15 = CTouchVisual::RegisterGlobalTimer((CTouchVisual *)a1);
   v16 = v15;
   if ( v15 < 0 )
   {
     v17 = 125;
-    goto LABEL_8;
+    goto LABEL_9;
   }
   v25 = *a3;
   v26 = (CContactManager *)*(unsigned int *)(a1 + 308);
@@ -186,7 +187,7 @@ LABEL_23:
       v15 = -2147024809;
       v17 = 149;
       v16 = -2147024809;
-      goto LABEL_8;
+      goto LABEL_9;
     }
     v27 = a4[3] - a4[1];
     if ( a4[2] - *a4 <= v27 )

@@ -29,11 +29,9 @@ char __fastcall KiPerformExplicitGroupAssignment(_DWORD *a1, int a2)
   _DWORD *v19; // rcx
   __int64 v20; // rdx
   _BYTE *v21; // rcx
-  _WORD v23[8]; // [rsp+20h] [rbp-B8h] BYREF
-  _DWORD v24[32]; // [rsp+30h] [rbp-A8h] BYREF
+  _DWORD v23[32]; // [rsp+30h] [rbp-A8h] BYREF
 
   v2 = a2;
-  v23[0] = 0;
   v3 = a1;
   if ( !a1 || a2 != *a1 )
   {
@@ -56,7 +54,7 @@ char __fastcall KiPerformExplicitGroupAssignment(_DWORD *a1, int a2)
   while ( v2 )
   {
     --v2;
-    if ( (unsigned int)KiQueryProximityNode((unsigned int)v3[1], (__int64)v23) )
+    if ( (unsigned int)KiQueryProximityNode((unsigned int)v3[1]) )
     {
       return 0;
     }
@@ -71,7 +69,7 @@ char __fastcall KiPerformExplicitGroupAssignment(_DWORD *a1, int a2)
       v8 = KiSubNodeConfigBlock + 5;
       do
       {
-        if ( *(_WORD *)(KeNodeBlock[*(unsigned __int16 *)(v8 - 3)] + 2) == v23[0] )
+        if ( !*(_WORD *)(KeNodeBlock[*(unsigned __int16 *)(v8 - 3)] + 2) )
         {
           v9 = *(_WORD *)v3;
           *(_BYTE *)v8 |= 1u;
@@ -89,7 +87,7 @@ char __fastcall KiPerformExplicitGroupAssignment(_DWORD *a1, int a2)
     return 0;
   }
   v11 = KiMaximumGroupSize;
-  v12 = v24;
+  v12 = v23;
   for ( i = 32LL; i; --i )
   {
     *v12++ = v11;
@@ -109,16 +107,16 @@ char __fastcall KiPerformExplicitGroupAssignment(_DWORD *a1, int a2)
     else
     {
       v17 = *(unsigned __int8 *)(v10 + 24LL * j + 4);
-      v18 = v24[v16];
+      v18 = v23[v16];
       if ( v18 < v17 )
       {
         return 0;
       }
-      v24[v16] = v18 - v17;
+      v23[v16] = v18 - v17;
     }
   }
   KiMaximumGroups = 0;
-  v19 = v24;
+  v19 = v23;
   do
   {
     if ( *v19 < (unsigned int)KiMaximumGroupSize )

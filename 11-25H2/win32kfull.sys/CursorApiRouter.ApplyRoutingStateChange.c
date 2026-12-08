@@ -20,46 +20,46 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-void __fastcall CursorApiRouter::ApplyRoutingStateChange(__int64 a1, unsigned int *a2, __int64 a3, __int64 a4)
+void __fastcall CursorApiRouter::ApplyRoutingStateChange(__int64 a1, unsigned int *a2, int a3)
 {
-  int v4; // ebp
-  int v7; // ebx
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  void *v10; // rax
-  __int64 v11; // rdx
-  CursorApiRouter *v12; // rcx
-  __int64 v13; // rdx
-  CursorApiRouter *v14; // rcx
-  unsigned __int8 v15; // di
-  bool v16; // bl
-  __int64 v17; // rdx
-  __int64 v18; // rcx
-  __int64 v19; // r9
-  int v20; // [rsp+68h] [rbp+10h] BYREF
+  int v6; // ebx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  void *v9; // rax
+  __int64 v10; // rdx
+  CursorApiRouter *v11; // rcx
+  __int64 v12; // rdx
+  CursorApiRouter *v13; // rcx
+  unsigned __int8 v14; // di
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  bool v17; // bl
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // r9
+  int v21; // [rsp+68h] [rbp+10h] BYREF
 
-  v4 = a3;
   if ( a2[2] == 1 )
   {
-    InputTraceLogging::Cursor::Api::SetCursorSynchronizationMode(*(_DWORD *)(a1 + 12) >= 1, (__int64)a2, a3, a4);
-    v7 = *(_DWORD *)(a1 + 12);
-    v10 = (void *)ReferenceDwmApiPort(v9, v8);
-    if ( (int)DwmAsyncChangeCursorSynchronization(v10, v7) < 0 )
+    InputTraceLogging::Cursor::Api::SetCursorSynchronizationMode();
+    v6 = *(_DWORD *)(a1 + 12);
+    v9 = (void *)ReferenceDwmApiPort(v8, v7);
+    if ( (int)DwmAsyncChangeCursorSynchronization(v9, v6) < 0 )
     {
-      v20 = 0x20000;
+      v21 = 0x20000;
       MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 701);
     }
   }
   if ( a2[1] != *a2 )
   {
-    EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v20, (__int64)a2);
+    EnterLeaveSharedCritIfNotHeld::EnterLeaveSharedCritIfNotHeld((EnterLeaveSharedCritIfNotHeld *)&v21);
     if ( a2[1] == 1 )
     {
       if ( *a2 == 2 )
       {
-        CursorApiRouter::DestroyGreTrailsTimerIfExists((CursorApiRouter *)(a2[1] - 1), v11);
+        CursorApiRouter::DestroyGreTrailsTimerIfExists((CursorApiRouter *)(a2[1] - 1));
         GreSetPointer(0LL, *(_DWORD *)a1, 0, 0);
-        if ( v4 != 1 )
+        if ( a3 != 1 )
         {
           CursorApiRouter::DwmMovePointer(a1, *(_DWORD *)(a1 + 32), *(_DWORD *)(a1 + 36), 1, 1, 0, 0LL);
         }
@@ -68,22 +68,22 @@ void __fastcall CursorApiRouter::ApplyRoutingStateChange(__int64 a1, unsigned in
     else if ( a2[1] == 2 && *a2 == 1 )
     {
       CursorApiRouter::HideCursorOnDesktop((CursorApiRouter *)a1);
-      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v12) )
+      if ( CursorApiRouter::IsGreTrailsTimerNeeded(v11, v10) )
       {
-        CursorApiRouter::EnsureGreTrailsTimer(v14, v13);
+        CursorApiRouter::EnsureGreTrailsTimer(v13, v12);
       }
-      if ( v4 != 1 )
+      if ( a3 != 1 )
       {
         GreMovePointer(*(_QWORD *)(a1 + 24), *(unsigned int *)(a1 + 32), *(_DWORD *)(a1 + 36), 1);
       }
     }
-    if ( (_BYTE)v20 )
+    if ( (_BYTE)v21 )
     {
       UserSessionSwitchLeaveCrit();
     }
-    v15 = IsInputProcessingActivated();
-    v16 = IsRemoteConnection();
-    LOBYTE(v19) = *(_DWORD *)(W32GetUserSessionState(v18, v17) + 20272) != 0;
-    InputTraceLogging::Cursor::Api::ChangeCursorApiMode(v4 == 0, *a2, a2[1], v19, v16, v15);
+    v14 = IsInputProcessingActivated();
+    v17 = IsRemoteConnection(v16, v15);
+    LOBYTE(v20) = *(_DWORD *)(W32GetUserSessionState(v19, v18) + 20272) != 0;
+    InputTraceLogging::Cursor::Api::ChangeCursorApiMode(a3 == 0, *a2, a2[1], v20, v17, v14);
   }
 }

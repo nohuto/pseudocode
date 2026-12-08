@@ -25,7 +25,7 @@ __int64 __fastcall WdipSemUpdateFrequentScenarioTable(_SLIST_ENTRY *a1)
   CurrentThread = KeGetCurrentThread();
   v3 = 0;
   --CurrentThread->KernelApcDisable;
-  v4 = KeAbPreAcquire((__int64)&qword_140F00368, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&qword_140F00368, 0LL);
   v5 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140F00368, 0LL);
   v6 = v4;
   if ( v5 )

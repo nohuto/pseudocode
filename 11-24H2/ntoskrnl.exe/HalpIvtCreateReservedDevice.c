@@ -67,7 +67,7 @@ LABEL_12:
     v13 = *(_QWORD *)(v8 + 24);
     if ( v13 )
     {
-      IvtDeleteDevice(0LL, v13, 0LL);
+      IvtDeleteDevice(0LL, v13);
     }
     if ( *(_QWORD *)v8 )
     {

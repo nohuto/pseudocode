@@ -6,13 +6,13 @@
  *     _guard_dispatch_icall_no_overrides
  */
 
-__int64 (__fastcall *KeNumaInitialize())(__int64, __int64)
+__int64 (__fastcall *KeNumaInitialize())(__int64 a1)
 {
-  __int64 (__fastcall *result)(__int64, __int64); // rax
+  __int64 (__fastcall *result)(__int64); // rax
   __int64 (__fastcall *v1)(); // [rsp+68h] [rbp-8h]
 
   LOWORD(v1) = 0;
-  result = (__int64 (__fastcall *)(__int64, __int64))guard_dispatch_icall_no_overrides(11LL);
+  result = (__int64 (__fastcall *)(__int64))guard_dispatch_icall_no_overrides(11LL);
   if ( (int)result >= 0 )
   {
     KeNumberNodes = 0;

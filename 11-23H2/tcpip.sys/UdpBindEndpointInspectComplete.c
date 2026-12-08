@@ -32,15 +32,12 @@ void __fastcall UdpBindEndpointInspectComplete(_QWORD *P, int a2)
   __int64 v15; // rdx
   int v16; // ecx
   PERESOURCE *CompartmentContext; // rax
-  __int64 v18; // r8
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // rbx
-  __int64 v22; // rdx
-  __int64 v23; // r8
-  int v24; // [rsp+28h] [rbp-A0h]
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // rbx
+  int v21; // [rsp+28h] [rbp-A0h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+58h] [rbp-70h] BYREF
-  GUID v26; // [rsp+70h] [rbp-58h] BYREF
+  GUID v23; // [rsp+70h] [rbp-58h] BYREF
 
   v2 = P[1];
   v5 = 0;
@@ -87,8 +84,8 @@ void __fastcall UdpBindEndpointInspectComplete(_QWORD *P, int a2)
         ProcessId = (unsigned __int8)PsGetProcessId(*(PEPROCESS *)(v2 + 40));
         v11 = *(_KPROCESS **)(v2 + 40);
         v12 = ProcessId;
-        *(_QWORD *)v26.Data4 = 0LL;
-        *(_QWORD *)&v26.Data1 = v2;
+        *(_QWORD *)v23.Data4 = 0LL;
+        *(_QWORD *)&v23.Data1 = v2;
         ProcessStartKey = PsGetProcessStartKey(v11);
         InetFormatLocalSockAddrAtDispatchLevel(
           *(_QWORD *)(v2 + 32),
@@ -99,10 +96,10 @@ void __fastcall UdpBindEndpointInspectComplete(_QWORD *P, int a2)
         McTemplateK0qbr0qpqx_EtwWriteTransfer(
           MICROSOFT_TCPIP_PROVIDER_Context,
           v15,
-          &v26,
+          &v23,
           v14,
           v15,
-          v24,
+          v21,
           v2,
           v12,
           ProcessStartKey);
@@ -123,27 +120,27 @@ void __fastcall UdpBindEndpointInspectComplete(_QWORD *P, int a2)
     UdpCheckAndDeplumbWakePattern(v2);
   }
   ((void (__fastcall *)(_QWORD, _QWORD, _QWORD))P[2])(P[3], (unsigned int)a2, 0LL);
-  v19 = P[4];
-  if ( v19 )
+  v18 = P[4];
+  if ( v18 )
   {
-    InetDereferenceLocalAddressAf(P[5], v19);
+    InetDereferenceLocalAddressAf(P[5], v18);
   }
-  v20 = P[5];
-  if ( v20 && v20 != *(_QWORD *)(v2 + 32) )
+  v19 = P[5];
+  if ( v19 && v19 != *(_QWORD *)(v2 + 32) )
   {
-    InetDereferenceAf(v20, v19, v18);
+    InetDereferenceAf(v19);
   }
-  v21 = P[1];
-  if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v21 + 16), 0xFFFFFFFF) == 1 )
+  v20 = P[1];
+  if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v20 + 16), 0xFFFFFFFF) == 1 )
   {
     if ( KeGetCurrentIrql() )
     {
-      NetioInsertWorkQueue((__int64)&UdpCleanupEndpointWorkQueue, v21 + 200);
+      NetioInsertWorkQueue((__int64)&UdpCleanupEndpointWorkQueue, v20 + 200);
     }
     else
     {
-      *(_QWORD *)(v21 + 200) = 0LL;
-      UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v21 + 200), v22, v23);
+      *(_QWORD *)(v20 + 200) = 0LL;
+      UdpCleanupEndpointWorkQueueRoutine((_QWORD *)(v20 + 200));
     }
   }
   ExFreePoolWithTag(P, 'WEdU');

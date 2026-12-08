@@ -16,8 +16,6 @@ char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_tr
 {
   unsigned __int16 v4; // bp
   char v5; // al
-  __int64 v6; // rdx
-  __int64 v7; // r8
 
   if ( *(_QWORD *)a1 == *(_QWORD *)(a1 + 16) )
   {
@@ -41,9 +39,6 @@ char __fastcall std::_Parser<unsigned short const *,unsigned short,std::regex_tr
     a1 + 64,
     v4,
     v5);
-  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next(
-    (unsigned __int16 **)a1,
-    v6,
-    v7);
+  std::_Parser<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Next((unsigned __int16 **)a1);
   return 1;
 }

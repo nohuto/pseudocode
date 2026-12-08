@@ -22,7 +22,7 @@ __int64 __fastcall ndisWdmSendOidPmParametersForAoAc(struct _NDIS_MINIPORT_BLOCK
   v3 = result;
   if ( (_DWORD)result )
   {
-    NdisUnexpectedAoAcError(a1, 4LL, (unsigned int)result);
+    NdisUnexpectedAoAcError(a1, 4);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_Lq(

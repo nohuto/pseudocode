@@ -173,7 +173,7 @@ LABEL_39:
       }
       v25 = 0LL;
       UsedPtesHandle = 0LL;
-      v27 = MiSwizzleInvalidPte(32LL * (v24 & 0x1F), v14, v15, v10);
+      v27 = MiSwizzleInvalidPte(32LL * (v24 & 0x1F));
       v28 = MiLockWorkingSetShared(v33);
       v39 = v28;
       while ( 1 )

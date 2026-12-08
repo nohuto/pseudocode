@@ -6,16 +6,13 @@
  *     ??0CBaseGeometryProxy@@QEAA@PEAUIDwmChannel@@IW4Enum@DwmResourceType@@@Z
  */
 
-CRgnGeometryProxy *__fastcall CRgnGeometryProxy::CRgnGeometryProxy(
-        CRgnGeometryProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+CRgnGeometryProxy *__fastcall CRgnGeometryProxy::CRgnGeometryProxy(CRgnGeometryProxy *this, struct IDwmChannel *a2)
 {
-  CRgnGeometryProxy *v3; // rcx
+  CRgnGeometryProxy *v2; // rcx
   CRgnGeometryProxy *result; // rax
 
-  CBaseGeometryProxy::CBaseGeometryProxy(this, (__int64)a2, a3, 16LL);
-  result = v3;
-  *(_QWORD *)v3 = &CTransform3dGroupProxy::`vftable';
+  CBaseGeometryProxy::CBaseGeometryProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CTransform3dGroupProxy::`vftable';
   return result;
 }

@@ -121,7 +121,7 @@ LABEL_16:
     v10 = (volatile signed __int64 *)(ProcessPartition + 2152);
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v12 = KeAbPreAcquire(ProcessPartition + 2152, 0LL, 0LL);
+    v12 = KeAbPreAcquire(ProcessPartition + 2152, 0LL);
     v13 = v12;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(ProcessPartition + 2152), 0LL) )
     {

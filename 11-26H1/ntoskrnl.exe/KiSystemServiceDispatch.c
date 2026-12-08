@@ -19,33 +19,31 @@ void __fastcall KiSystemServiceDispatch(__int64 a1, __int64 a2, __int64 a3, __in
   __int64 v5; // rbx
   __int64 v6; // rbp
   char v7; // al
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  __int64 v12; // rax
-  __int64 v13; // rcx
-  __int64 v14; // rdx
+  __int64 v8; // r8
+  __int64 v9; // r9
+  __int64 v10; // rax
+  __int64 v11; // rcx
+  __int64 v12; // rdx
   struct _KTHREAD *CurrentThread; // r11
-  struct _KTHREAD *v16; // rcx
+  struct _KTHREAD *v14; // rcx
   unsigned __int16 BpbUserSpecCtrl; // ax
-  unsigned __int8 v20; // cf
-  __int64 v23; // rcx
+  unsigned __int8 v18; // cf
+  __int64 v21; // rcx
   __int64 CombinedApcDisable; // r9
   __int64 CurrentIrql; // r8
 
   if ( (*(_BYTE *)(v5 + 3) & 0x24) == 0
     || (_enable(), *(_QWORD *)(v5 + 144) = v6 - 128, v7 = PsSyscallProviderDispatch(v6 - 128), v7 == 1) )
   {
-    v10 = *(_QWORD *)(v6 - 56);
-    v11 = *(_QWORD *)(v6 - 48);
-    v12 = *(_QWORD *)(v6 - 80);
-    v13 = *(_QWORD *)(v6 - 72);
-    v14 = *(_QWORD *)(v6 - 64);
+    v8 = *(_QWORD *)(v6 - 56);
+    v9 = *(_QWORD *)(v6 - 48);
+    v10 = *(_QWORD *)(v6 - 80);
+    v11 = *(_QWORD *)(v6 - 72);
+    v12 = *(_QWORD *)(v6 - 64);
     _enable();
-    *(_QWORD *)(v5 + 136) = v13;
-    *(_DWORD *)(v5 + 128) = v12;
-    ((void (__fastcall *)(__int64, __int64, __int64, __int64))KiSystemServiceStart)(v13, v14, v10, v11);
+    *(_QWORD *)(v5 + 136) = v11;
+    *(_DWORD *)(v5 + 128) = v10;
+    ((void (__fastcall *)(__int64, __int64, __int64, __int64))KiSystemServiceStart)(v11, v12, v8, v9);
   }
   else
   {
@@ -59,17 +57,17 @@ void __fastcall KiSystemServiceDispatch(__int64 a1, __int64 a2, __int64 a3, __in
       CurrentThread = KeGetCurrentThread();
       if ( CurrentThread->WaitBlock[3].SpareLong | (unsigned __int8)(CurrentThread->ApcStateIndex | KeGetCurrentIrql()) )
       {
-        v23 = 74LL;
+        v21 = 74LL;
         CombinedApcDisable = 0LL;
         CurrentIrql = KeGetCurrentIrql();
         if ( !(_DWORD)CurrentIrql )
         {
-          v23 = 1LL;
+          v21 = 1LL;
           CurrentIrql = CurrentThread->ApcStateIndex;
           CombinedApcDisable = CurrentThread->CombinedApcDisable;
         }
         ((void (__fastcall *)(__int64, _QWORD, __int64, __int64))KiSystemCall64End)(
-          v23,
+          v21,
           *(_QWORD *)(v6 + 232),
           CurrentIrql,
           CombinedApcDisable);
@@ -107,16 +105,16 @@ void __fastcall KiSystemServiceDispatch(__int64 a1, __int64 a2, __int64 a3, __in
         }
         if ( (KeGetPcr()->Prcb.PrcbPad12a[2] & 2) != 0 )
         {
-          KiUpdateStibpPairing(0LL, v8);
+          KiUpdateStibpPairing(0LL);
         }
         if ( (KeGetCurrentThread()->Header.LockNV & 0x8000000) != 0 )
         {
           ((void (*)(void))KiRestoreSetContextState)();
         }
-        v16 = KeGetCurrentThread();
-        if ( (v16->Header.Size & 1) != 0 )
+        v14 = KeGetCurrentThread();
+        if ( (v14->Header.Size & 1) != 0 )
         {
-          KiCopyCounters((__int64)v16);
+          KiCopyCounters((__int64)v14);
         }
         if ( *(_WORD *)(v6 + 128) )
         {
@@ -142,13 +140,13 @@ void __fastcall KiSystemServiceDispatch(__int64 a1, __int64 a2, __int64 a3, __in
           __writegsword(0x926u, BpbUserSpecCtrl);
           __writemsr(0x48u, BpbUserSpecCtrl);
         }
-        v20 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
-        if ( v20 )
+        v18 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
+        if ( v18 )
         {
           __writemsr(0x49u, 1uLL);
         }
-        v20 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
-        if ( v20 )
+        v18 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
+        if ( v18 )
         {
           sub_140754F83();
           sub_140754E75();
@@ -179,7 +177,7 @@ void __fastcall KiSystemServiceDispatch(__int64 a1, __int64 a2, __int64 a3, __in
     }
     else
     {
-      KiSystemServiceExit(v9, v8);
+      KiSystemServiceExit();
     }
   }
 }

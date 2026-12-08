@@ -19,31 +19,30 @@ void __fastcall PersonalizeSettingsTelemetry::LockScreenWidgetPickerHandleNotifi
   int *v4; // rdi
   __int64 v5; // rcx
   const struct _tlgProvider_t *v6; // rax
-  __int64 v7; // r8
-  __int64 v8; // r9
-  const WCHAR *v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // rcx
-  const struct _tlgProvider_t *v12; // rax
-  __int64 v13; // rdi
+  __int64 v7; // r9
+  const WCHAR *v8; // rcx
+  __int64 v9; // r8
+  __int64 v10; // rcx
+  const struct _tlgProvider_t *v11; // rax
+  __int64 v12; // rdi
   DWORD CurrentThreadId; // eax
-  __int64 v15; // r8
-  int v16; // [rsp+A0h] [rbp-19h] BYREF
-  int v17; // [rsp+A4h] [rbp-15h] BYREF
-  const WCHAR *v18; // [rsp+A8h] [rbp-11h] BYREF
-  const wchar_t *v19; // [rsp+B0h] [rbp-9h] BYREF
-  const WCHAR *v20; // [rsp+B8h] [rbp-1h] BYREF
-  const wchar_t *v21; // [rsp+C0h] [rbp+7h] BYREF
-  const wchar_t *v22; // [rsp+C8h] [rbp+Fh] BYREF
-  const WCHAR *v23; // [rsp+D0h] [rbp+17h] BYREF
-  const wchar_t *v24; // [rsp+D8h] [rbp+1Fh] BYREF
-  const wchar_t *v25; // [rsp+E0h] [rbp+27h] BYREF
-  __int64 v26; // [rsp+E8h] [rbp+2Fh] BYREF
-  __int64 v27[4]; // [rsp+F0h] [rbp+37h] BYREF
-  DWORD v28; // [rsp+120h] [rbp+67h] BYREF
-  int v29; // [rsp+128h] [rbp+6Fh] BYREF
-  __int64 v30; // [rsp+130h] [rbp+77h] BYREF
-  int v31; // [rsp+138h] [rbp+7Fh] BYREF
+  __int64 v14; // r8
+  int v15; // [rsp+A0h] [rbp-19h] BYREF
+  int v16; // [rsp+A4h] [rbp-15h] BYREF
+  const WCHAR *v17; // [rsp+A8h] [rbp-11h] BYREF
+  const wchar_t *v18; // [rsp+B0h] [rbp-9h] BYREF
+  const WCHAR *v19; // [rsp+B8h] [rbp-1h] BYREF
+  const wchar_t *v20; // [rsp+C0h] [rbp+7h] BYREF
+  const wchar_t *v21; // [rsp+C8h] [rbp+Fh] BYREF
+  const WCHAR *v22; // [rsp+D0h] [rbp+17h] BYREF
+  const wchar_t *v23; // [rsp+D8h] [rbp+1Fh] BYREF
+  const wchar_t *v24; // [rsp+E0h] [rbp+27h] BYREF
+  __int64 v25; // [rsp+E8h] [rbp+2Fh] BYREF
+  __int64 v26[4]; // [rsp+F0h] [rbp+37h] BYREF
+  DWORD v27; // [rsp+120h] [rbp+67h] BYREF
+  int v28; // [rsp+128h] [rbp+6Fh] BYREF
+  __int64 v29; // [rsp+130h] [rbp+77h] BYREF
+  int v30; // [rsp+138h] [rbp+7Fh] BYREF
 
   v1 = *((_QWORD *)this + 34);
   v3 = *(_DWORD *)(v1 + 72);
@@ -51,69 +50,69 @@ void __fastcall PersonalizeSettingsTelemetry::LockScreenWidgetPickerHandleNotifi
   {
     wil::ActivityBase<PersonalizeSettingsLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
     v6 = PersonalizeSettingsLogging::Provider(v5);
-    if ( *(_DWORD *)v6 > 5u && tlgKeywordOn((__int64)v6, 0x400000000000LL, v7, v6) )
+    if ( *(_DWORD *)v6 > 5u && tlgKeywordOn((__int64)v6, 0x400000000000LL) )
     {
-      v9 = (const WCHAR *)*((_QWORD *)v4 + 15);
-      v10 = *((_QWORD *)this + 34);
-      v19 = (const wchar_t *)*((_QWORD *)v4 + 14);
-      v28 = v4[26];
-      v20 = (const WCHAR *)*((_QWORD *)v4 + 12);
-      v21 = (const wchar_t *)*((_QWORD *)v4 + 11);
-      v29 = v4[20];
-      v22 = (const wchar_t *)*((_QWORD *)v4 + 9);
-      LODWORD(v30) = v4[8];
-      v23 = (const WCHAR *)*((_QWORD *)v4 + 3);
-      v31 = *v4;
-      v24 = (const wchar_t *)*((_QWORD *)v4 + 16);
-      v16 = v4[16];
-      v25 = (const wchar_t *)*((_QWORD *)v4 + 7);
-      v17 = v4[2];
-      v26 = 0x1000000LL;
-      v27[0] = 0x1000000LL;
-      v18 = v9;
+      v8 = (const WCHAR *)*((_QWORD *)v4 + 15);
+      v9 = *((_QWORD *)this + 34);
+      v18 = (const wchar_t *)*((_QWORD *)v4 + 14);
+      v27 = v4[26];
+      v19 = (const WCHAR *)*((_QWORD *)v4 + 12);
+      v20 = (const wchar_t *)*((_QWORD *)v4 + 11);
+      v28 = v4[20];
+      v21 = (const wchar_t *)*((_QWORD *)v4 + 9);
+      LODWORD(v29) = v4[8];
+      v22 = (const WCHAR *)*((_QWORD *)v4 + 3);
+      v30 = *v4;
+      v23 = (const wchar_t *)*((_QWORD *)v4 + 16);
+      v15 = v4[16];
+      v24 = (const wchar_t *)*((_QWORD *)v4 + 7);
+      v16 = v4[2];
+      v25 = 0x1000000LL;
+      v26[0] = 0x1000000LL;
+      v17 = v8;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>>(
-        v8,
+        v7,
         byte_18035493A,
-        (const GUID *)(v10 + 8),
-        v8,
-        (__int64)v27,
-        (__int64)&v26,
-        (__int64)&v17,
-        &v25,
+        (const GUID *)(v9 + 8),
+        v7,
+        (__int64)v26,
+        (__int64)&v25,
         (__int64)&v16,
         &v24,
-        (__int64)&v31,
+        (__int64)&v15,
         &v23,
         (__int64)&v30,
         &v22,
         (__int64)&v29,
         &v21,
-        &v20,
         (__int64)&v28,
+        &v20,
         &v19,
-        &v18);
+        (__int64)&v27,
+        &v18,
+        &v17);
     }
   }
   else
   {
     wil::ActivityBase<PersonalizeSettingsLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
-    v12 = PersonalizeSettingsLogging::Provider(v11);
-    v13 = (__int64)v12;
-    if ( *(_DWORD *)v12 > 5u && tlgKeywordOn((__int64)v12, 0x400000000000LL) )
+    v11 = PersonalizeSettingsLogging::Provider(v10);
+    v12 = (__int64)v11;
+    if ( *(_DWORD *)v11 > 5u && tlgKeywordOn((__int64)v11, 0x400000000000LL) )
     {
       CurrentThreadId = GetCurrentThreadId();
-      v15 = *((_QWORD *)this + 34);
-      v28 = CurrentThreadId;
-      v29 = *(_DWORD *)(v15 + 72);
-      v30 = 0x1000000LL;
+      v14 = *((_QWORD *)this + 34);
+      v27 = CurrentThreadId;
+      v28 = *(_DWORD *)(v14 + 72);
+      v29 = 0x1000000LL;
       _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
-        v13,
+        v12,
         byte_180354A7A,
-        (const GUID *)(v15 + 8),
+        (const GUID *)(v14 + 8),
         0LL,
-        (__int64)&v30,
         (__int64)&v29,
-        (__int64)&v28);
+        (__int64)&v28,
+        (__int64)&v27);
     }
   }
   wil::ActivityBase<SystemSettings::RemoteDesktopTelemetry::RemoteDesktopTelemetryProvider,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread((__int64)this);

@@ -19,7 +19,7 @@ void __fastcall InkProcessor::OnPointerMessagePosted(PULONG_PTR PushLock, int a2
   v5 = 0LL;
   if ( a2 == 583 || a2 == 594 )
   {
-    PointerInfoByPointerMsgId = GetPointerInfoByPointerMsgId(a3, (const struct tagPOINTER_INFO **)&v9, a3);
+    PointerInfoByPointerMsgId = GetPointerInfoByPointerMsgId(a3, (const struct tagPOINTER_INFO **)&v9);
     v5 = v9;
     if ( PointerInfoByPointerMsgId < 0 )
     {

@@ -21,14 +21,11 @@ char __fastcall ExTryToConvertFastResourceSharedToExclusive(ULONG_PTR BugCheckPa
   _DWORD *SchedulerAssist; // r9
   __int64 v11; // rdx
   char v12; // di
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  unsigned __int8 v16; // cl
+  unsigned __int8 v13; // cl
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v18; // r8
-  int v19; // eax
-  bool v20; // zf
+  _DWORD *v15; // r8
+  int v16; // eax
+  bool v17; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -89,22 +86,22 @@ char __fastcall ExTryToConvertFastResourceSharedToExclusive(ULONG_PTR BugCheckPa
   }
   KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(BugCheckParameter2 + 96), &LockHandle);
   v12 = ExpTryUpgradeResource(BugCheckParameter2);
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v13, v14, v15);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   if ( v12 )
   {
     *(_BYTE *)(a2 + 17) |= 4u;
   }
   if ( (_DWORD)KiIrqlFlags )
   {
-    v16 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v16 <= 0xFu && v9 <= 0xFu && v16 >= 2u )
+    v13 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v13 <= 0xFu && v9 <= 0xFu && v13 >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v18 = CurrentPrcb->SchedulerAssist;
-      v19 = ~(unsigned __int16)(-1LL << (v9 + 1));
-      v20 = (v19 & v18[5]) == 0;
-      v18[5] &= v19;
-      if ( v20 )
+      v15 = CurrentPrcb->SchedulerAssist;
+      v16 = ~(unsigned __int16)(-1LL << (v9 + 1));
+      v17 = (v16 & v15[5]) == 0;
+      v15[5] &= v16;
+      if ( v17 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

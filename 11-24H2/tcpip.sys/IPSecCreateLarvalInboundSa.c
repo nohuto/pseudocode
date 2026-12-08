@@ -74,7 +74,7 @@ __int64 __fastcall IPSecCreateLarvalInboundSa(__int64 a1, int a2, __int64 a3, co
     goto LABEL_7;
   }
   *(_DWORD *)(v10 + 352) = *(_DWORD *)(a1 + 240);
-  if ( (unsigned int)IPSecIsSaSiteToSiteTunnelMode(v10, v10 + 372) )
+  if ( (unsigned int)IPSecIsSaSiteToSiteTunnelMode(v10) )
   {
     *(_DWORD *)(v10 + 368) = *(_DWORD *)(a1 + 256);
     Sa = IPSecLookupS2STunnelInterfaceTable(*(_DWORD *)(a1 + 256), v14);

@@ -38,36 +38,33 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints(
   char v21; // dl
   __int64 QoSFlowHandle; // rax
   __int64 v23; // rsi
-  __int64 v24; // rdx
-  signed __int64 v25; // rax
-  bool v26; // cc
+  signed __int64 v24; // rax
+  bool v25; // cc
+  signed __int64 v26; // rax
   signed __int64 v27; // rax
-  __int64 v28; // rdx
-  signed __int64 v29; // rax
-  signed __int64 v30; // rax
-  __int64 v31; // rdx
-  __int64 v32; // rbx
-  __int64 v33; // rax
-  __int64 v34; // rcx
+  signed __int64 v28; // rax
+  __int64 v29; // rbx
+  __int64 v30; // rax
+  __int64 v31; // rcx
   __int64 PortPoolInCurrentCompartment; // [rsp+30h] [rbp-B8h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-B0h] BYREF
-  __int128 v37; // [rsp+50h] [rbp-98h] BYREF
-  __int128 v38; // [rsp+60h] [rbp-88h]
+  __int128 v34; // [rsp+50h] [rbp-98h] BYREF
+  __int128 v35; // [rsp+60h] [rbp-88h]
   __int128 SpinLock; // [rsp+70h] [rbp-78h]
-  __int128 v40; // [rsp+80h] [rbp-68h]
-  __int128 v41; // [rsp+90h] [rbp-58h]
-  __int128 v42; // [rsp+A0h] [rbp-48h]
+  __int128 v37; // [rsp+80h] [rbp-68h]
+  __int128 v38; // [rsp+90h] [rbp-58h]
+  __int128 v39; // [rsp+A0h] [rbp-48h]
 
   v7 = a4;
-  v37 = 0LL;
+  v34 = 0LL;
   v9 = a1;
-  v38 = 0LL;
+  v35 = 0LL;
   SpinLock = 0LL;
-  v40 = 0LL;
-  v41 = 0LL;
-  v42 = 0LL;
+  v37 = 0LL;
+  v38 = 0LL;
+  v39 = 0LL;
   PortPoolInCurrentCompartment = UdpGetPortPoolInCurrentCompartment();
-  result = InetBeginEnumeratePortPool(PortPoolInCurrentCompartment, 1, (__int64 *)&v37);
+  result = InetBeginEnumeratePortPool(PortPoolInCurrentCompartment, 1, (__int64 *)&v34);
   v11 = (__int64 *)result;
   if ( result )
   {
@@ -134,7 +131,7 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints(
             if ( QoSFlowHandle )
             {
               *(_DWORD *)(v20 + 28) = (unsigned __int8)NetioQueryFlowTrafficClass(QoSFlowHandle);
-              EQoSDereferenceQoSFlow(v23, v24);
+              EQoSDereferenceQoSFlow(v23);
             }
             else
             {
@@ -147,12 +144,12 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints(
       _InterlockedDecrement((volatile signed __int32 *)v11 - 28);
       KeLowerIrql(v12);
       ++*a7;
-      v25 = _InterlockedExchangeAdd64(v11 - 13, 0xFFFFFFFFFFFFFFFFuLL);
-      v26 = v25 <= 1;
-      v27 = v25 - 1;
-      if ( v26 )
+      v24 = _InterlockedExchangeAdd64(v11 - 13, 0xFFFFFFFFFFFFFFFFuLL);
+      v25 = v24 <= 1;
+      v26 = v24 - 1;
+      if ( v25 )
       {
-        if ( v27 )
+        if ( v26 )
         {
           __fastfail(0xEu);
         }
@@ -163,22 +160,22 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints(
         else
         {
           v11[11] = 0LL;
-          UdpCleanupEndpointWorkQueueRoutine(v11 + 11, v28);
+          UdpCleanupEndpointWorkQueueRoutine(v11 + 11);
         }
       }
-      v11 = InetContinueEnumeratePortPool(PortPoolInCurrentCompartment, (__int64 *)&v37);
+      v11 = InetContinueEnumeratePortPool(PortPoolInCurrentCompartment, (__int64 *)&v34);
       if ( !v11 )
       {
         return v11 != 0LL ? 0x105 : 0;
       }
       v9 = a1;
     }
-    v29 = _InterlockedExchangeAdd64(v11 - 13, 0xFFFFFFFFFFFFFFFFuLL);
-    v26 = v29 <= 1;
-    v30 = v29 - 1;
-    if ( v26 )
+    v27 = _InterlockedExchangeAdd64(v11 - 13, 0xFFFFFFFFFFFFFFFFuLL);
+    v25 = v27 <= 1;
+    v28 = v27 - 1;
+    if ( v25 )
     {
-      if ( v30 )
+      if ( v28 )
       {
         __fastfail(0xEu);
       }
@@ -189,27 +186,27 @@ unsigned __int64 __fastcall UdpEnumerateEndpoints(
       else
       {
         v11[11] = 0LL;
-        UdpCleanupEndpointWorkQueueRoutine(v11 + 11, v31);
+        UdpCleanupEndpointWorkQueueRoutine(v11 + 11);
       }
     }
-    v32 = SpinLock;
+    v29 = SpinLock;
     memset(&LockHandle, 0, sizeof(LockHandle));
     KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)SpinLock, &LockHandle);
-    while ( *(_DWORD *)(v32 + 8) )
+    while ( *(_DWORD *)(v29 + 8) )
     {
       ;
     }
-    v33 = v37;
-    v34 = *((_QWORD *)&v38 + 1);
-    **((_QWORD **)&v38 + 1) = v37;
-    if ( v33 && (v33 & 3) == 0 )
+    v30 = v34;
+    v31 = *((_QWORD *)&v35 + 1);
+    **((_QWORD **)&v35 + 1) = v34;
+    if ( v30 && (v30 & 3) == 0 )
     {
-      *(_QWORD *)((v33 & 0xFFFFFFFFFFFFFFFCuLL) + 24) = v34;
+      *(_QWORD *)((v30 & 0xFFFFFFFFFFFFFFFCuLL) + 24) = v31;
     }
-    if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v32 + 20), 0xFFFFFFFF) == 1 )
+    if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v29 + 20), 0xFFFFFFFF) == 1 )
     {
-      ExFreePoolWithTag(*(PVOID *)(v32 + 24), 0);
-      *(_QWORD *)(v32 + 24) = 0LL;
+      ExFreePoolWithTag(*(PVOID *)(v29 + 24), 0);
+      *(_QWORD *)(v29 + 24) = 0LL;
     }
     KeReleaseInStackQueuedSpinLock(&LockHandle);
     return v11 != 0LL ? 0x105 : 0;

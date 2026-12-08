@@ -51,26 +51,20 @@
  *     xxxPointerCallHook
  */
 
-__int64 __fastcall xxxCallHook(__int64 a1, unsigned __int64 a2, unsigned int *a3, int a4)
+__int64 __fastcall xxxCallHook(int a1, unsigned __int64 a2, unsigned int *a3, int a4)
 {
   __int64 v5; // rsi
-  unsigned int v7; // r15d
   PERESOURCE *v8; // rax
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  PERESOURCE *v12; // rax
-  __int64 v13; // rbx
+  PERESOURCE *v10; // rax
+  __int64 v11; // rbx
   __int64 *ThreadWin32Thread; // rax
-  __int64 v15; // rdx
-  __int64 v16; // rcx
-  PERESOURCE *v17; // rax
+  PERESOURCE *v13; // rax
   __int64 Valid; // rcx
 
   v5 = a4;
-  v7 = a1;
   if ( !gbInDestroyHandleTableObjects )
   {
-    v8 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
+    v8 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
     if ( ExIsResourceAcquiredExclusiveLite(*v8) != 1
       && (!IS_USERCRIT_OWNED_AT_ALL()
        || !tagDomLock::IsLockedExclusive((PERESOURCE *)gDomainHookLock)
@@ -81,23 +75,23 @@ __int64 __fastcall xxxCallHook(__int64 a1, unsigned __int64 a2, unsigned int *a3
   }
   if ( (unsigned int)IsPointerInputHookCall(v5, a3) )
   {
-    return xxxPointerCallHook(v7, a2, (__int64)a3, v5, dword_1C031E6D4[v5]);
+    return xxxPointerCallHook(a1, a2, (__int64)a3, v5, dword_1C031E6D4[v5]);
   }
-  v12 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v10, v9);
-  if ( !ExIsResourceAcquiredSharedLite(*v12) )
+  v10 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  if ( !ExIsResourceAcquiredSharedLite(*v10) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
   }
-  v13 = 0LL;
+  v11 = 0LL;
   ThreadWin32Thread = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
   if ( ThreadWin32Thread )
   {
-    v13 = *ThreadWin32Thread;
+    v11 = *ThreadWin32Thread;
   }
   if ( !gbInDestroyHandleTableObjects )
   {
-    v17 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(v16, v15);
-    if ( ExIsResourceAcquiredExclusiveLite(*v17) != 1
+    v13 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+    if ( ExIsResourceAcquiredExclusiveLite(*v13) != 1
       && (!IS_USERCRIT_OWNED_AT_ALL()
        || !tagDomLock::IsLockedExclusive((PERESOURCE *)gDomainHookLock)
        && !tagDomLock::IsLockedShared((PERESOURCE *)gDomainHookLock)) )
@@ -105,11 +99,11 @@ __int64 __fastcall xxxCallHook(__int64 a1, unsigned __int64 a2, unsigned int *a3
       __int2c();
     }
   }
-  Valid = *(_QWORD *)(v13 + 8 * v5 + 936);
-  if ( (Valid || (Valid = *(_QWORD *)(*(_QWORD *)(v13 + 472) + 8 * v5 + 48)) != 0)
+  Valid = *(_QWORD *)(v11 + 8 * v5 + 936);
+  if ( (Valid || (Valid = *(_QWORD *)(*(_QWORD *)(v11 + 472) + 8 * v5 + 48)) != 0)
     && (*(_DWORD *)(Valid + 64) & 0x80u) != 0 )
   {
-    Valid = PhkNextValid(Valid, v15);
+    Valid = PhkNextValid(Valid);
   }
-  return xxxCallHook2((struct tagHOOK *)Valid, v7, a2, (__int64)a3, 0LL, 0);
+  return xxxCallHook2((struct tagHOOK *)Valid, a1, a2, (__int64)a3, 0LL, 0);
 }

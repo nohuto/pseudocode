@@ -18,8 +18,7 @@ __int64 *__fastcall FallbackFlyoutView::Show(__int64 a1, __int64 *a2, __int64 a3
   _QWORD *v10; // rax
   __int64 v11; // rdi
   _QWORD *v12; // rbx
-  __int64 v13; // rdx
-  _QWORD v15[3]; // [rsp+28h] [rbp-40h] BYREF
+  _QWORD v14[3]; // [rsp+28h] [rbp-40h] BYREF
 
   v10 = operator new(208LL);
   v11 = (__int64)(v10 + 14);
@@ -32,14 +31,12 @@ __int64 *__fastcall FallbackFlyoutView::Show(__int64 a1, __int64 *a2, __int64 a3
   *((_DWORD *)v10 + 30) = 65538;
   v12 = v10;
   memset_0(v10, 0, 0x68uLL);
-  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,FallbackFlyoutView *,winrt::Windows::Foundation::Rect const &,enum winrt::WindowsUdk::UI::Shell::TaskbarLocation const &,__int64,CorrelationVector const &>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,FallbackFlyoutView *,winrt::Windows::Foundation::Rect const &,enum winrt::WindowsUdk::UI::Shell::TaskbarLocation const &,__int64,CorrelationVector const &>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(
-    v11 - 112,
-    v13);
+  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,FallbackFlyoutView *,winrt::Windows::Foundation::Rect const &,enum winrt::WindowsUdk::UI::Shell::TaskbarLocation const &,__int64,CorrelationVector const &>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,FallbackFlyoutView *,winrt::Windows::Foundation::Rect const &,enum winrt::WindowsUdk::UI::Shell::TaskbarLocation const &,__int64,CorrelationVector const &>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(v11 - 112);
   *v12 = &std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp *>::promise_type::`vftable';
   *a2 = (__int64)(v12 + 2);
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);
-  v15[0] = 0LL;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v15);
+  v14[0] = 0LL;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v14);
   *(_BYTE *)(v11 + 48) = 0;
   FallbackFlyoutView::Show__ResumeCoro_1(v11);
   return a2;

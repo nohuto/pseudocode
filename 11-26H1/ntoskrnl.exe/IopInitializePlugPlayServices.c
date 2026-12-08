@@ -109,74 +109,72 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
   __int64 v17; // rcx
   __int64 v18; // rdx
   __int64 v19; // rcx
-  __int64 v20; // rdx
-  __int16 v21; // ax
-  __int16 v22; // cx
-  __int64 v23; // rcx
-  HANDLE v24; // rbx
-  KSPIN_LOCK *v25; // rbx
-  unsigned __int16 *v26; // rax
-  __int64 v27; // r14
+  __int16 v20; // ax
+  __int16 v21; // cx
+  __int64 v22; // rcx
+  HANDLE v23; // rbx
+  KSPIN_LOCK *v24; // rbx
+  unsigned __int16 *v25; // rax
+  __int64 v26; // r14
   int RecordedStackTraceIndex; // eax
-  unsigned __int16 v29; // si
-  KSPIN_LOCK *v30; // rbx
-  unsigned __int16 *v31; // rax
-  __int64 v32; // r14
-  int v33; // eax
-  unsigned __int16 v34; // si
-  KSPIN_LOCK *v35; // rbx
-  unsigned __int16 *v36; // rax
-  __int64 v37; // r14
-  int v38; // eax
-  unsigned __int16 v39; // si
-  struct _DEVICE_OBJECT *v40; // rsi
-  PDEVICE_OBJECT v41; // rcx
-  PDEVICE_OBJECT v42; // rbx
-  int v43; // ebx
-  NTSTATUS v44; // eax
-  __int64 v45; // rcx
-  __int64 v46; // rdx
-  _BYTE v47[8]; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned __int16 v28; // si
+  KSPIN_LOCK *v29; // rbx
+  unsigned __int16 *v30; // rax
+  __int64 v31; // r14
+  int v32; // eax
+  unsigned __int16 v33; // si
+  KSPIN_LOCK *v34; // rbx
+  unsigned __int16 *v35; // rax
+  __int64 v36; // r14
+  int v37; // eax
+  unsigned __int16 v38; // si
+  struct _DEVICE_OBJECT *v39; // rsi
+  PDEVICE_OBJECT v40; // rcx
+  PDEVICE_OBJECT v41; // rbx
+  int v42; // ebx
+  NTSTATUS v43; // eax
+  __int64 v44; // rcx
+  _BYTE v45[8]; // [rsp+40h] [rbp-C0h] BYREF
   HANDLE Handle; // [rsp+48h] [rbp-B8h] BYREF
-  PVOID v49; // [rsp+50h] [rbp-B0h] BYREF
+  PVOID v47; // [rsp+50h] [rbp-B0h] BYREF
   PDEVICE_OBJECT DeviceObject; // [rsp+58h] [rbp-A8h] BYREF
   PVOID P; // [rsp+60h] [rbp-A0h] BYREF
-  UNICODE_STRING v52; // [rsp+68h] [rbp-98h] BYREF
-  int v53; // [rsp+78h] [rbp-88h] BYREF
+  UNICODE_STRING v50; // [rsp+68h] [rbp-98h] BYREF
+  int v51; // [rsp+78h] [rbp-88h] BYREF
   HANDLE KeyHandle; // [rsp+80h] [rbp-80h] BYREF
   UNICODE_STRING GuidString; // [rsp+88h] [rbp-78h] BYREF
   ULONG Disposition; // [rsp+98h] [rbp-68h] BYREF
-  void *v57; // [rsp+A0h] [rbp-60h] BYREF
-  PVOID v58; // [rsp+A8h] [rbp-58h] BYREF
-  PVOID v59; // [rsp+B0h] [rbp-50h] BYREF
-  HANDLE v60; // [rsp+B8h] [rbp-48h] BYREF
-  UNICODE_STRING v61; // [rsp+C0h] [rbp-40h] BYREF
+  void *v55; // [rsp+A0h] [rbp-60h] BYREF
+  PVOID v56; // [rsp+A8h] [rbp-58h] BYREF
+  PVOID v57; // [rsp+B0h] [rbp-50h] BYREF
+  HANDLE v58; // [rsp+B8h] [rbp-48h] BYREF
+  UNICODE_STRING v59; // [rsp+C0h] [rbp-40h] BYREF
   OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+D0h] [rbp-30h] BYREF
-  UNICODE_STRING v63; // [rsp+100h] [rbp+0h] BYREF
+  UNICODE_STRING v61; // [rsp+100h] [rbp+0h] BYREF
   UNICODE_STRING DestinationString; // [rsp+110h] [rbp+10h] BYREF
-  PSID v65[8]; // [rsp+120h] [rbp+20h] BYREF
+  PSID v63[8]; // [rsp+120h] [rbp+20h] BYREF
   struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+160h] [rbp+60h] BYREF
-  __int64 v67; // [rsp+170h] [rbp+70h]
-  __int64 v68; // [rsp+178h] [rbp+78h]
+  __int64 v65; // [rsp+170h] [rbp+70h]
+  __int64 v66; // [rsp+178h] [rbp+78h]
   unsigned __int64 retaddr; // [rsp+1B8h] [rbp+B8h]
 
-  v60 = 0LL;
+  v58 = 0LL;
   Handle = 0LL;
-  v57 = 0LL;
+  v55 = 0LL;
   DeviceObject = 0LL;
   Disposition = 0;
-  v53 = 0;
-  v49 = 0LL;
+  v51 = 0;
+  v47 = 0LL;
   P = 0LL;
-  v58 = 0LL;
-  v59 = 0LL;
+  v56 = 0LL;
+  v57 = 0LL;
   KeyHandle = 0LL;
-  *(_DWORD *)(&v61.MaximumLength + 1) = 0;
+  *(_DWORD *)(&v59.MaximumLength + 1) = 0;
   *(_DWORD *)(&GuidString.MaximumLength + 1) = 0;
-  v47[0] = 0;
-  v52 = 0LL;
+  v45[0] = 0;
+  v50 = 0LL;
   DestinationString = 0LL;
-  v63 = 0LL;
+  v61 = 0LL;
   memset(&ObjectAttributes, 0, 44);
   if ( (_DWORD)a2 )
   {
@@ -184,22 +182,22 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
     {
       return -1073741584;
     }
-    v43 = 0;
-    v44 = McGenEventRegister_EtwRegister(
+    v42 = 0;
+    v43 = McGenEventRegister_EtwRegister(
             (const GUID *)MS_KernelPnP_Provider,
             a2,
             MS_KernelPnP_Provider_Context,
             MS_KernelPnP_Provider_Context);
     PnpEtwHandle = MS_KernelPnP_Provider_Context[0];
-    if ( v44 < 0 )
+    if ( v43 < 0 )
     {
-      v43 = v44;
+      v42 = v43;
     }
     result = EtwRegister(&MS_KernelPnP_Rundown_Provider, PnpDiagRundownRegisterCallback, 0LL, &PnpRundownEtwHandle);
     if ( result >= 0 )
     {
-      result = v43;
-      if ( v43 >= 0 )
+      result = v42;
+      if ( v42 >= 0 )
       {
         TlgRegisterAggregateProvider((__int64)&dword_140E06EA8);
         TlgRegisterAggregateProvider((__int64)&dword_140E06E70);
@@ -210,13 +208,13 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
           result = PiUEventInit(1);
           if ( result >= 0 )
           {
-            v45 = *(_QWORD *)(a1 + 240);
+            v44 = *(_QWORD *)(a1 + 240);
             *(_QWORD *)&UserData.Size = 80LL;
-            v68 = 8LL;
-            UserData.Ptr = v45 + 136;
-            v67 = v45 + 3864;
+            v66 = 8LL;
+            UserData.Ptr = v44 + 136;
+            v65 = v44 + 3864;
             PnpDiagnosticTrace(&KMPnPEvt_OsLoader_Time, 2u, &UserData);
-            result = PiPnpRtlInit(1, v46);
+            result = PiPnpRtlInit(1);
             if ( result >= 0 )
             {
               result = PiCslInitialize();
@@ -273,10 +271,10 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
     *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
     if ( ZwCreateKey(&KeyHandle, KEY_ALL_ACCESS, &ObjectAttributes, 0, 0LL, 0, &Disposition) >= 0 )
     {
-      if ( IopGetRegistryValue(KeyHandle, L"OldSystemBiosDate", 0, &v49) >= 0 )
+      if ( IopGetRegistryValue(KeyHandle, L"OldSystemBiosDate", 0, &v47) >= 0 )
       {
-        v3 = (unsigned int *)v49;
-        if ( v49 )
+        v3 = (unsigned int *)v47;
+        if ( v47 )
         {
           if ( IopGetRegistryValue(KeyHandle, L"SystemBiosDate", 0, &P) >= 0 )
           {
@@ -284,8 +282,8 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
             if ( P )
             {
               RtlInitUnicodeString(&DestinationString, (PCWSTR)((char *)v3 + v3[2]));
-              RtlInitUnicodeString(&v63, (PCWSTR)((char *)v4 + v4[2]));
-              PnpLogEvent((const void **)&DestinationString, (const void **)&v63, 1073741868, 0LL, 0);
+              RtlInitUnicodeString(&v61, (PCWSTR)((char *)v4 + v4[2]));
+              PnpLogEvent((const void **)&DestinationString, (const void **)&v61, 1073741868, 0LL, 0);
               ExFreePoolWithTag(v4, 0);
             }
           }
@@ -370,7 +368,7 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
       {
         return CachedContextBaseKey;
       }
-      CachedContextBaseKey = PiPnpRtlInit(0, v20);
+      CachedContextBaseKey = PiPnpRtlInit(0);
       if ( CachedContextBaseKey < 0 )
       {
         return CachedContextBaseKey;
@@ -381,51 +379,51 @@ int __fastcall IopInitializePlugPlayServices(__int64 a1, __int64 a2)
       {
         return CachedContextBaseKey;
       }
-      CachedContextBaseKey = PnpCtxGetCachedContextBaseKey(*(__int64 *)&PiPnpRtlCtx, 4, &v57);
+      CachedContextBaseKey = PnpCtxGetCachedContextBaseKey(*(__int64 *)&PiPnpRtlCtx, 4, &v55);
       if ( CachedContextBaseKey < 0 )
       {
         return CachedContextBaseKey;
       }
-      v52.Buffer = L"Control\\Pnp";
-      *(_DWORD *)&v52.Length = 1572886;
-      if ( (int)IopCreateRegistryKeyEx(&Handle, v57, &v52, 0xF003Fu, 0, 0LL) < 0 )
+      v50.Buffer = L"Control\\Pnp";
+      *(_DWORD *)&v50.Length = 1572886;
+      if ( (int)IopCreateRegistryKeyEx(&Handle, v55, &v50, 0xF003Fu, 0, 0LL) < 0 )
       {
         goto LABEL_45;
       }
-      if ( IopGetRegistryValue(Handle, L"BootOptions", 0, &v58) >= 0 )
+      if ( IopGetRegistryValue(Handle, L"BootOptions", 0, &v56) >= 0 )
       {
-        if ( *((_DWORD *)v58 + 1) == 4 && *((_DWORD *)v58 + 3) == 4 )
+        if ( *((_DWORD *)v56 + 1) == 4 && *((_DWORD *)v56 + 3) == 4 )
         {
-          PnpBootOptions = *(_DWORD *)((char *)v58 + *((unsigned int *)v58 + 2));
+          PnpBootOptions = *(_DWORD *)((char *)v56 + *((unsigned int *)v56 + 2));
         }
-        ExFreePoolWithTag(v58, 0);
+        ExFreePoolWithTag(v56, 0);
       }
-      if ( IopGetRegistryValue(Handle, L"FindBestConfigurationTimeout", 0, &v59) >= 0 )
+      if ( IopGetRegistryValue(Handle, L"FindBestConfigurationTimeout", 0, &v57) >= 0 )
       {
-        if ( *((_DWORD *)v59 + 1) == 4 && *((_DWORD *)v59 + 3) == 4 )
+        if ( *((_DWORD *)v57 + 1) == 4 && *((_DWORD *)v57 + 3) == 4 )
         {
-          PnpFindBestConfigurationTimeout = *(_DWORD *)((char *)v59 + *((unsigned int *)v59 + 2));
+          PnpFindBestConfigurationTimeout = *(_DWORD *)((char *)v57 + *((unsigned int *)v57 + 2));
         }
-        ExFreePoolWithTag(v59, 0);
+        ExFreePoolWithTag(v57, 0);
       }
-      LODWORD(v49) = 0;
-      if ( (int)PnpGetRegistryDword(Handle, L"DmaGuardTestMode", &v49) >= 0 && (_DWORD)v49 == 1 )
+      LODWORD(v47) = 0;
+      if ( (int)PnpGetRegistryDword(Handle, L"DmaGuardTestMode", &v47) >= 0 && (_DWORD)v47 == 1 )
       {
         PipDmaGuardTestMode = 1;
       }
       PiUEventProcessRegistry(Handle);
-      LODWORD(v49) = 0;
-      if ( (int)PnpGetRegistryDword(Handle, L"KEventNotificationLong", &v49) < 0 )
+      LODWORD(v47) = 0;
+      if ( (int)PnpGetRegistryDword(Handle, L"KEventNotificationLong", &v47) < 0 )
       {
-        v21 = 5000;
+        v20 = 5000;
       }
       else
       {
-        v21 = (__int16)v49;
-        v22 = 100;
-        if ( (unsigned int)v49 < 0x64 || (v22 = -5536, (unsigned int)v49 > 0xEA60) )
+        v20 = (__int16)v47;
+        v21 = 100;
+        if ( (unsigned int)v47 < 0x64 || (v21 = -5536, (unsigned int)v47 > 0xEA60) )
         {
-          PiNotifyLongRunningMs = v22;
+          PiNotifyLongRunningMs = v21;
 LABEL_44:
           qword_140F861D0 = (__int64)PipUpdateAsyncOptionsCallback;
           qword_140F861D8 = (__int64)Handle;
@@ -433,9 +431,9 @@ LABEL_44:
           PipUpdateAsyncOptionsCallback(Handle);
           Handle = 0LL;
 LABEL_45:
-          *(_DWORD *)&v52.Length = 4063292;
-          v52.Buffer = L"\\Registry\\Machine\\System\\Setup";
-          if ( IopOpenRegistryKeyEx(&Handle, 0LL, &v52, 0x20019u) >= 0 )
+          *(_DWORD *)&v50.Length = 4063292;
+          v50.Buffer = L"\\Registry\\Machine\\System\\Setup";
+          if ( IopOpenRegistryKeyEx(&Handle, 0LL, &v50, 0x20019u) >= 0 )
           {
             PipUpdateSetupInProgress(Handle);
             if ( IopGetRegistryValue(Handle, L"Upgrade", 0, &P) >= 0 )
@@ -476,23 +474,23 @@ LABEL_45:
           {
             return CachedContextBaseKey;
           }
-          PipCheckSystemFirmwareUpdated(v47);
+          PipCheckSystemFirmwareUpdated(v45);
           CachedContextBaseKey = PiDcInit(0);
           if ( CachedContextBaseKey < 0 )
           {
             return CachedContextBaseKey;
           }
-          memset_0(v65, 0, sizeof(v65));
-          CachedContextBaseKey = PiAuCreateUserSids(v65);
+          memset_0(v63, 0, sizeof(v63));
+          CachedContextBaseKey = PiAuCreateUserSids(v63);
           if ( CachedContextBaseKey >= 0 )
           {
-            CachedContextBaseKey = PiAuCreateStandardSecurityObject(v65);
+            CachedContextBaseKey = PiAuCreateStandardSecurityObject(v63);
             if ( CachedContextBaseKey >= 0 )
             {
-              CachedContextBaseKey = PiAuCreateLocalSystemSecurityObject(v65);
+              CachedContextBaseKey = PiAuCreateLocalSystemSecurityObject(v63);
             }
           }
-          PiAuFreeUserSids((__int64)v65);
+          PiAuFreeUserSids((__int64)v63);
           if ( CachedContextBaseKey < 0 )
           {
             return CachedContextBaseKey;
@@ -507,25 +505,25 @@ LABEL_45:
           {
             return CachedContextBaseKey;
           }
-          PipResetDevices(v23);
-          CachedContextBaseKey = CmCreateDevice(*(_QWORD **)&PiPnpRtlCtx, L"HTREE\\ROOT\\0", 983103, &v60, 0LL, 0);
+          PipResetDevices(v22);
+          CachedContextBaseKey = CmCreateDevice(*(_QWORD **)&PiPnpRtlCtx, L"HTREE\\ROOT\\0", 983103, &v58, 0LL, 0);
           if ( CachedContextBaseKey < 0 )
           {
             return CachedContextBaseKey;
           }
-          v24 = v60;
+          v23 = v58;
           CmSetDeviceRegProp(
             *(__int64 *)&PiPnpRtlCtx,
             L"HTREE\\ROOT\\0",
-            v60,
+            v58,
             37,
             1u,
             L"{00000000-0000-0000-FFFF-FFFFFFFFFFFF}",
             0x4Eu,
             0);
-          v53 = 0;
-          CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, L"HTREE\\ROOT\\0", v24, 11, 4u, &v53, 4u, 0);
-          ZwClose(v24);
+          v51 = 0;
+          CmSetDeviceRegProp(*(__int64 *)&PiPnpRtlCtx, L"HTREE\\ROOT\\0", v23, 11, 4u, &v51, 4u, 0);
+          ZwClose(v23);
           qword_140F85608 = (__int64)&IopPendingEjects;
           IopPendingEjects = (__int64)&IopPendingEjects;
           qword_140F85618 = (__int64)&IopPendingSurpriseRemovals;
@@ -543,22 +541,22 @@ LABEL_45:
           IopDeviceTreeLock.SpinLock = 0LL;
           if ( (NtGlobalFlag & 0x2000) != 0 )
           {
-            v25 = RtlpStackTraceDatabase;
+            v24 = RtlpStackTraceDatabase;
             if ( RtlpStackTraceDatabase
-              && (v26 = (unsigned __int16 *)RtlStdLogStackTrace(RtlpStackTraceDatabase, 1), (v27 = (__int64)v26) != 0) )
+              && (v25 = (unsigned __int16 *)RtlStdLogStackTrace(RtlpStackTraceDatabase, 1), (v26 = (__int64)v25) != 0) )
             {
-              RecordedStackTraceIndex = RtlpStdGetRecordedStackTraceIndex(v25, v26);
-              v29 = RecordedStackTraceIndex;
+              RecordedStackTraceIndex = RtlpStdGetRecordedStackTraceIndex(v24, v25);
+              v28 = RecordedStackTraceIndex;
               if ( !RecordedStackTraceIndex )
               {
-                RtlStdReleaseStackTrace((__int64)v25, v27);
+                RtlStdReleaseStackTrace((__int64)v24, v26);
               }
             }
             else
             {
-              v29 = 0;
+              v28 = 0;
             }
-            IopDeviceTreeLock.CreatorBackTraceIndex = v29;
+            IopDeviceTreeLock.CreatorBackTraceIndex = v28;
           }
           else
           {
@@ -584,22 +582,22 @@ LABEL_45:
           IopSurpriseRemoveListLock.SpinLock = 0LL;
           if ( (NtGlobalFlag & 0x2000) != 0 )
           {
-            v30 = RtlpStackTraceDatabase;
+            v29 = RtlpStackTraceDatabase;
             if ( RtlpStackTraceDatabase
-              && (v31 = (unsigned __int16 *)RtlStdLogStackTrace(RtlpStackTraceDatabase, 1), (v32 = (__int64)v31) != 0) )
+              && (v30 = (unsigned __int16 *)RtlStdLogStackTrace(RtlpStackTraceDatabase, 1), (v31 = (__int64)v30) != 0) )
             {
-              v33 = RtlpStdGetRecordedStackTraceIndex(v30, v31);
-              v34 = v33;
-              if ( !v33 )
+              v32 = RtlpStdGetRecordedStackTraceIndex(v29, v30);
+              v33 = v32;
+              if ( !v32 )
               {
-                RtlStdReleaseStackTrace((__int64)v30, v32);
+                RtlStdReleaseStackTrace((__int64)v29, v31);
               }
             }
             else
             {
-              v34 = 0;
+              v33 = 0;
             }
-            IopSurpriseRemoveListLock.CreatorBackTraceIndex = v34;
+            IopSurpriseRemoveListLock.CreatorBackTraceIndex = v33;
           }
           else
           {
@@ -625,22 +623,22 @@ LABEL_45:
           PiEngineLock.SpinLock = 0LL;
           if ( (NtGlobalFlag & 0x2000) != 0 )
           {
-            v35 = RtlpStackTraceDatabase;
+            v34 = RtlpStackTraceDatabase;
             if ( RtlpStackTraceDatabase
-              && (v36 = (unsigned __int16 *)RtlStdLogStackTrace(RtlpStackTraceDatabase, 1), (v37 = (__int64)v36) != 0) )
+              && (v35 = (unsigned __int16 *)RtlStdLogStackTrace(RtlpStackTraceDatabase, 1), (v36 = (__int64)v35) != 0) )
             {
-              v38 = RtlpStdGetRecordedStackTraceIndex(v35, v36);
-              v39 = v38;
-              if ( !v38 )
+              v37 = RtlpStdGetRecordedStackTraceIndex(v34, v35);
+              v38 = v37;
+              if ( !v37 )
               {
-                RtlStdReleaseStackTrace((__int64)v35, v37);
+                RtlStdReleaseStackTrace((__int64)v34, v36);
               }
             }
             else
             {
-              v39 = 0;
+              v38 = 0;
             }
-            PiEngineLock.CreatorBackTraceIndex = v39;
+            PiEngineLock.CreatorBackTraceIndex = v38;
           }
           else
           {
@@ -689,7 +687,7 @@ LABEL_45:
           PiProfileChangeSemaphore.Header.WaitListHead.Flink = &PiProfileChangeSemaphore.Header.WaitListHead;
           IopWarmEjectLock.Header.WaitListHead.Blink = &IopWarmEjectLock.Header.WaitListHead;
           IopWarmEjectLock.Header.WaitListHead.Flink = &IopWarmEjectLock.Header.WaitListHead;
-          v52.Buffer = L"\\Driver\\PnpManager";
+          v50.Buffer = L"\\Driver\\PnpManager";
           LOWORD(PnpEnumerationLock.Header.Lock) = 0;
           PnpEnumerationLock.Header.Size = 6;
           PnpEnumerationLock.Header.SignalState = 1;
@@ -708,8 +706,8 @@ LABEL_45:
           LOWORD(IopWarmEjectLock.Header.Lock) = 1;
           IopWarmEjectLock.Header.Size = 6;
           IopWarmEjectLock.Header.SignalState = 1;
-          *(_DWORD *)&v52.Length = 2490404;
-          CachedContextBaseKey = IoCreateDriver(&v52, PipPnPDriverEntry);
+          *(_DWORD *)&v50.Length = 2490404;
+          CachedContextBaseKey = IoCreateDriver(&v50, PipPnPDriverEntry);
           if ( CachedContextBaseKey < 0 )
           {
             return CachedContextBaseKey;
@@ -719,10 +717,10 @@ LABEL_45:
           {
             return CachedContextBaseKey;
           }
+          v39 = DeviceObject;
           v40 = DeviceObject;
-          v41 = DeviceObject;
           DeviceObject->Flags |= 0x1000u;
-          CachedContextBaseKey = PipAllocateDeviceNode((__int64)v41, (__int64)&IopRootDeviceNode);
+          CachedContextBaseKey = PipAllocateDeviceNode((__int64)v40, (__int64)&IopRootDeviceNode);
           if ( IopRootDeviceNode )
           {
             PipSetDevNodeFlags((__int64)IopRootDeviceNode, 0x131u);
@@ -731,9 +729,9 @@ LABEL_45:
             CachedContextBaseKey = PnpAllocateDeviceInstancePath((__int64)IopRootDeviceNode, 0x1Au);
             if ( CachedContextBaseKey >= 0 )
             {
-              v61.Buffer = (wchar_t *)L"HTREE\\ROOT\\0";
-              *(_DWORD *)&v61.Length = 1703960;
-              PnpCopyDeviceInstancePath((__int64)IopRootDeviceNode, &v61);
+              v59.Buffer = (wchar_t *)L"HTREE\\ROOT\\0";
+              *(_DWORD *)&v59.Length = 1703960;
+              PnpCopyDeviceInstancePath((__int64)IopRootDeviceNode, &v59);
               CachedContextBaseKey = PnpMapDeviceObjectToDeviceInstance(
                                        *((_QWORD *)IopRootDeviceNode + 4),
                                        (__int64)IopRootDeviceNode + 40);
@@ -753,25 +751,25 @@ LABEL_116:
                                          0LL);
                 if ( CachedContextBaseKey >= 0 )
                 {
-                  if ( v47[0] )
+                  if ( v45[0] )
                   {
                     PiDcHandleSystemFirmwareUpdate();
                   }
                   DeviceObject = 0LL;
                   if ( (int)PnpOpenCCSPnpRegKey(&DeviceObject) >= 0 )
                   {
-                    v42 = DeviceObject;
-                    LODWORD(v49) = 0;
-                    if ( (int)PnpGetRegistryDword(DeviceObject, L"WatchdogBugcheckEnabled", &v49) < 0 )
+                    v41 = DeviceObject;
+                    LODWORD(v47) = 0;
+                    if ( (int)PnpGetRegistryDword(DeviceObject, L"WatchdogBugcheckEnabled", &v47) < 0 )
                     {
                       PnpWatchdogBugcheckConfig = 2;
                     }
                     else
                     {
-                      PnpWatchdogBugcheckConfig = (_DWORD)v49 != 0;
+                      PnpWatchdogBugcheckConfig = (_DWORD)v47 != 0;
                     }
-                    PnpQueryWatchdogTimeoutConfiguration(v42);
-                    ZwClose(v42);
+                    PnpQueryWatchdogTimeoutConfiguration(v41);
+                    ZwClose(v41);
                   }
                   CachedContextBaseKey = PnpInitializeDeviceEvents();
                   if ( CachedContextBaseKey >= 0 )
@@ -830,7 +828,7 @@ LABEL_116:
           }
           else
           {
-            IoDeleteDevice(v40);
+            IoDeleteDevice(v39);
             IoDeleteDriver((unsigned __int16 *)PnpDriverObject);
             if ( CachedContextBaseKey >= 0 )
             {
@@ -840,7 +838,7 @@ LABEL_116:
           return CachedContextBaseKey;
         }
       }
-      PiNotifyLongRunningMs = v21;
+      PiNotifyLongRunningMs = v20;
       goto LABEL_44;
     }
   }

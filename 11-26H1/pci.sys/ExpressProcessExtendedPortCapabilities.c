@@ -84,7 +84,7 @@ __int64 __fastcall ExpressProcessExtendedPortCapabilities(__int64 a1, RTL_BITMAP
       else
       {
         PciReadDeviceConfig(*(_QWORD *)(a1 + 8), (unsigned __int8 *)(a1 + 270), *(unsigned __int16 *)(a1 + 268) + 4, 2u);
-        PciEtwLogDeviceAcsCapability(v7, (_WORD *)(a1 + 270), 0LL);
+        PciEtwLogDeviceAcsCapability((int *)v7, (_WORD *)(a1 + 270));
       }
     }
     if ( *(_WORD *)(a1 + 274) )

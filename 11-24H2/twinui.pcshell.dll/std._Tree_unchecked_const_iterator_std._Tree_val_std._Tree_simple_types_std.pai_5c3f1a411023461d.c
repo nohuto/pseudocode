@@ -59,10 +59,7 @@ _QWORD *__fastcall std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree
   }
   else
   {
-    i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min(
-          (_QWORD *)v2[2],
-          0LL,
-          v1);
+    i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::shared_ptr<Win32AppInfo>>>>::_Min((_QWORD *)v2[2]);
   }
   *v1 = i;
   return v1;

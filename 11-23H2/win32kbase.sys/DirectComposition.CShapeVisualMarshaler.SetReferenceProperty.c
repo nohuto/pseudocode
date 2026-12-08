@@ -10,15 +10,15 @@
 __int64 __fastcall DirectComposition::CShapeVisualMarshaler::SetReferenceProperty(
         DirectComposition::CShapeVisualMarshaler *this,
         struct DirectComposition::CApplicationChannel *a2,
-        __int64 a3,
+        int a3,
         struct DirectComposition::CResourceMarshaler *a4,
         bool *a5)
 {
-  if ( (_DWORD)a3 == 10 )
+  if ( a3 == 10 )
   {
     return 3221225485LL;
   }
-  if ( (_DWORD)a3 == 53 )
+  if ( a3 == 53 )
   {
     return DirectComposition::CResourceMarshaler::SetReferencePropertyHelper(
              a2,

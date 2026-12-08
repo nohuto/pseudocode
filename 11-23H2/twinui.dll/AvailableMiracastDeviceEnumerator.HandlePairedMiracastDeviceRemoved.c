@@ -45,8 +45,7 @@ void __fastcall AvailableMiracastDeviceEnumerator::HandlePairedMiracastDeviceRem
   {
     AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo::operator=(
       (__int64)&v8,
-      (__int64 *)(*((_QWORD *)this + 17) + 24 * v6),
-      3 * v6);
+      (__int64 *)(*((_QWORD *)this + 17) + 24 * v6));
     CTSimpleArray<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo,4294967294,CTPolicyLocalMem<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo>,CSimpleArrayStandardCompareHelper<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo>,CSimpleArrayStandardMergeHelper<AvailableMiracastDeviceEnumerator::EnumeratedMiracastDeviceInfo>>::RemoveAt(
       (_QWORD *)this + 17,
       v6);

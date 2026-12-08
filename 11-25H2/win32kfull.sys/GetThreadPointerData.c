@@ -6,18 +6,14 @@
  *     ?FindThreadPointerData@@YAPEAUtagTHREADPOINTERDATA@@PEAU_LIST_ENTRY@@G@Z
  */
 
-unsigned __int64 __fastcall GetThreadPointerData(
-        struct _LIST_ENTRY *a1,
-        unsigned __int16 a2,
-        unsigned int *a3,
-        int *a4)
+unsigned __int64 __fastcall GetThreadPointerData(struct _LIST_ENTRY *a1, __int64 a2, unsigned int *a3, int *a4)
 {
   struct tagTHREADPOINTERDATA *Blink; // r10
 
   Blink = (struct tagTHREADPOINTERDATA *)a1[1].Blink;
   if ( Blink )
   {
-    if ( *((_WORD *)Blink + 8) != a2 )
+    if ( *((_WORD *)Blink + 8) != (_WORD)a2 )
     {
       return 0LL;
     }

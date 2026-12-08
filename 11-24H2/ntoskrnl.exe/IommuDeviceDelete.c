@@ -34,7 +34,7 @@ __int64 __fastcall IommuDeviceDelete(__int64 a1)
     return 3221227272LL;
   }
   v3 = (unsigned __int64 *)(a1 + 416);
-  v4 = KeAbPreAcquire(a1 + 416, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a1 + 416, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {
@@ -57,7 +57,7 @@ __int64 __fastcall IommuDeviceDelete(__int64 a1)
   if ( *(_BYTE *)(a1 + 274) )
   {
     IommupDeviceGetPasidDevice(a1, v7, 1, &v15);
-    v8 = KeAbPreAcquire(a1 + 376, 0LL, 0LL);
+    v8 = KeAbPreAcquire(a1 + 376, 0LL);
     v9 = v8;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 376), 0LL) )
     {

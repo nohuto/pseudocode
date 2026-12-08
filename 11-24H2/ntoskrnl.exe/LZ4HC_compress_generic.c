@@ -13,7 +13,7 @@
  *     memset_0
  */
 
-__int64 __fastcall LZ4HC_compress_generic(__int64 a1, __m128i *a2, __int8 *a3, int *a4, int a5, int a6, int a7)
+__int64 __fastcall LZ4HC_compress_generic(__int64 a1, const __m128i *a2, __int8 *a3, int *a4, int a5, int a6, int a7)
 {
   unsigned int v7; // ebp
   int *v8; // r15
@@ -492,7 +492,7 @@ __int64 __fastcall LZ4HC_compress_generic(__int64 a1, __m128i *a2, __int8 *a3, i
     v480 = *(__int64 *)((char *)qword_140036360 + 4 * v15);
     if ( !(_DWORD)v480 )
     {
-      v17 = LZ4MID_compress(v11, (unsigned __int64)a2, v9, a4, a5, a7, 0);
+      v17 = LZ4MID_compress(v11, a2, v9, a4, a5, a7, 0);
 LABEL_708:
       v417 = v17;
       goto LABEL_709;

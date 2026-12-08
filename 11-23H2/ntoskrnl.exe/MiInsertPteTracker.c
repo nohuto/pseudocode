@@ -31,15 +31,13 @@ __int64 __fastcall MiInsertPteTracker(__int64 a1, int a2, char a3, char a4)
   unsigned __int64 v19; // rbp
   _SLIST_ENTRY *v20; // rdx
   __int64 v21; // rbx
-  __int64 v22; // r8
-  __int64 v23; // r9
-  char *v24; // rax
-  __int64 v25; // rdx
-  __int64 v26; // rax
+  char *v22; // rax
+  __int64 v23; // rdx
+  __int64 v24; // rax
   unsigned __int64 OldIrql; // rbx
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  bool v30; // zf
+  bool v28; // zf
   ULONG BackTraceHash; // [rsp+20h] [rbp-38h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+28h] [rbp-30h] BYREF
 
@@ -118,23 +116,23 @@ LABEL_14:
   LODWORD(v8[4].Next) = (4 * (a4 & 3)) | a3 & 1 | (__int64)v8[4].Next & 0xFFFFFFE0 | ((a3 & 2) != 0 ? 0x10 : 0);
   v21 = 40543LL * (unsigned int)((unsigned __int64)v20 >> 12);
   KeAcquireInStackQueuedSpinLock(&qword_140C68450, &LockHandle);
-  v24 = (char *)&unk_140C6A2F0 + 16 * (((unsigned __int8)v21 ^ BYTE4(v21)) & 0xF);
-  v25 = *(_QWORD *)v24;
-  if ( *(char **)(*(_QWORD *)v24 + 8LL) != v24 )
+  v22 = (char *)&unk_140C6A2F0 + 16 * (((unsigned __int8)v21 ^ BYTE4(v21)) & 0xF);
+  v23 = *(_QWORD *)v22;
+  if ( *(char **)(*(_QWORD *)v22 + 8LL) != v22 )
   {
     __fastfail(3u);
   }
-  *((_QWORD *)&v8->Next + 1) = v24;
-  v8->Next = (_SLIST_ENTRY *)v25;
-  *(_QWORD *)(v25 + 8) = v8;
-  *(_QWORD *)v24 = v8;
+  *((_QWORD *)&v8->Next + 1) = v22;
+  v8->Next = (_SLIST_ENTRY *)v23;
+  *(_QWORD *)(v23 + 8) = v8;
+  *(_QWORD *)v22 = v8;
   qword_140C6A3F0 += v19;
-  v26 = ++qword_140C6A3F8;
+  v24 = ++qword_140C6A3F8;
   if ( qword_140C6A3F8 > (unsigned __int64)qword_140C6A400 )
   {
-    qword_140C6A400 = v26;
+    qword_140C6A400 = v24;
   }
-  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v25, v22, v23);
+  result = (__int64)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -147,9 +145,9 @@ LABEL_14:
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
       result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v30 = ((unsigned int)result & SchedulerAssist[5]) == 0;
+      v28 = ((unsigned int)result & SchedulerAssist[5]) == 0;
       SchedulerAssist[5] &= result;
-      if ( v30 )
+      if ( v28 )
       {
         result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

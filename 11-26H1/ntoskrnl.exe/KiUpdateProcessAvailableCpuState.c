@@ -29,10 +29,8 @@ __int64 __fastcall KiUpdateProcessAvailableCpuState(__int64 a1, char a2)
   __int64 v2; // rdi
   unsigned __int8 CurrentIrql; // si
   struct _KAFFINITY_EX *v6; // rdx
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  _WORD *v9; // rcx
-  unsigned __int16 *v10; // rdx
+  _WORD *v7; // rcx
+  unsigned __int16 *v8; // rdx
   unsigned __int16 i; // cx
   __int64 result; // rax
 
@@ -57,18 +55,18 @@ __int64 __fastcall KiUpdateProcessAvailableCpuState(__int64 a1, char a2)
   ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
   RtlAndAffinityEx(*(unsigned __int16 **)(v2 + 24), *(unsigned __int16 **)(a1 + 80), *(_QWORD *)(v2 + 24));
   ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(a1 + 64));
-  if ( KeIsForceParkingEnabled(v8, v7) )
+  if ( KeIsForceParkingEnabled() )
   {
-    v9 = *(_WORD **)(v2 + 24);
+    v7 = *(_WORD **)(v2 + 24);
     *(_QWORD *)(v2 + 16) = KiForceParkingSequence;
-    KiRemoveForceParkedProcessorsFromAffinity(v9);
+    KiRemoveForceParkedProcessorsFromAffinity(v7);
   }
-  v10 = *(unsigned __int16 **)(v2 + 24);
-  for ( i = 0; i < *v10; ++i )
+  v8 = *(unsigned __int16 **)(v2 + 24);
+  for ( i = 0; i < *v8; ++i )
   {
-    if ( *(_QWORD *)&v10[4 * i + 4] )
+    if ( *(_QWORD *)&v8[4 * i + 4] )
     {
-      KiUpdateProcessGlobalIdealNode(a1, (__int64)v10);
+      KiUpdateProcessGlobalIdealNode(a1, (__int64)v8);
       break;
     }
   }
@@ -79,8 +77,8 @@ __int64 __fastcall KiUpdateProcessAvailableCpuState(__int64 a1, char a2)
   }
   if ( KiIrqlFlags )
   {
-    LOBYTE(v10) = CurrentIrql;
-    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v10);
+    LOBYTE(v8) = CurrentIrql;
+    KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v8);
   }
   result = CurrentIrql;
   __writecr8(CurrentIrql);

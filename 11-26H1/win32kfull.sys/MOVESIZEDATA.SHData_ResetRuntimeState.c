@@ -9,30 +9,30 @@
  *     WPP_RECORDER_AND_TRACE_SF_
  */
 
-void __fastcall MOVESIZEDATA::SHData_ResetRuntimeState(MOVESIZEDATA *this, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall MOVESIZEDATA::SHData_ResetRuntimeState(MOVESIZEDATA *this, __int64 a2)
 {
-  char v5; // si
-  char v6; // di
+  char v3; // si
+  char v4; // di
   __int64 UserSessionState; // rax
 
   if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
     || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
-    || (v5 = 1, WPP_GLOBAL_Control->Level < 5u) )
+    || (v3 = 1, WPP_GLOBAL_Control->Level < 5u) )
   {
-    v5 = 0;
+    v3 = 0;
   }
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
-    || (v6 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
+    || (v4 = 1, !WPP_GLOBAL_Control->AutoLogVerboseEnabled) )
   {
-    v6 = 0;
+    v4 = 0;
   }
-  if ( v5 || v6 )
+  if ( v3 || v4 )
   {
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v5,
-      v6,
+      v3,
+      v4,
       *(void **)(UserSessionState + 70528),
       5u,
       1u,

@@ -29,15 +29,15 @@
  *     KeLeaveCriticalRegionThread
  */
 
-__int64 __fastcall PspUnlockProcessExclusive(__int64 a1, __int64 a2)
+__int64 __fastcall PspUnlockProcessExclusive(__int64 a1)
 {
-  ULONG_PTR v3; // rbx
+  ULONG_PTR v1; // rbx
 
-  v3 = a1 + 456;
+  v1 = a1 + 456;
   if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 456), 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
   {
     ExfTryToWakePushLock((volatile signed __int64 *)(a1 + 456));
   }
-  KeAbPostRelease(v3);
-  return KeLeaveCriticalRegionThread(a2);
+  KeAbPostRelease(v1);
+  return KeLeaveCriticalRegionThread();
 }

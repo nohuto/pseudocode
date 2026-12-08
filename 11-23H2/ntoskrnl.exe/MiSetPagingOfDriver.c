@@ -122,7 +122,7 @@ void __fastcall MiSetPagingOfDriver(__int64 a1, unsigned __int64 a2, unsigned __
               *(_QWORD *)a2 = v17;
               if ( v18 )
               {
-                MiWritePteShadow(a2, v17);
+                MiWritePteShadow(a2);
               }
               MiInsertTbFlushEntry((__int64)v29, v7, v19, 0);
               v3 = v28;

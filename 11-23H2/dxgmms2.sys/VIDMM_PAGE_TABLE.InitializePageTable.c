@@ -59,15 +59,7 @@ __int64 __fastcall VIDMM_PAGE_TABLE::InitializePageTable(
     if ( VidMmObjects < 0 )
     {
       WdLogSingleEntry1(1LL, 4737LL);
-      DxgkLogInternalTriageEvent(
-        v19,
-        0x40000LL,
-        v20,
-        (__int64)L"Failed to create VidMm object for page directory",
-        4737LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v19, 0x40000LL, v20);
       return (unsigned int)VidMmObjects;
     }
     else
@@ -79,7 +71,7 @@ __int64 __fastcall VIDMM_PAGE_TABLE::InitializePageTable(
   {
     _InterlockedIncrement(&dword_1C00768CC);
     WdLogSingleEntry1(6LL, 4706LL);
-    DxgkLogInternalTriageEvent(v17, 262145LL, v18, (__int64)L"Failed to allocated m_pPte array", 4706LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v17, 262145LL, v18);
     return 3221225495LL;
   }
 }

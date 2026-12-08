@@ -85,7 +85,7 @@ BOOL NtUserMoveWindow(HWND WindowHandle, LONG X, LONG Y, LONG Width, LONG Height
         Y = v22;
         v16 = v24 - v22;
       }
-      v14 = xxxSetWindowPos(v15, 0LL, (unsigned int)X, (unsigned int)Y, Width, v16, Repaint ? 20 : 28);
+      v14 = xxxSetWindowPos(v15, 0LL, X, Y, Width, v16, Repaint ? 20 : 28);
       Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v18);
     }
   }

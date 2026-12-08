@@ -27,9 +27,9 @@ __int64 __fastcall IopAddLiveDumpPagesToPartialKernelDump(
   __int64 v8; // rcx
   unsigned int v9; // eax
   int v10; // eax
-  int v11; // edi
+  signed int v11; // edi
   unsigned int v12; // eax
-  unsigned int v13; // ebx
+  int v13; // ebx
   __int64 i; // rsi
   unsigned int v15; // eax
   unsigned int v16; // eax
@@ -82,7 +82,7 @@ __int64 __fastcall IopAddLiveDumpPagesToPartialKernelDump(
   {
     v13 = (v10 >> 31) & 1 | 0x1010000;
 LABEL_34:
-    DumpCtlCheckExitStatus(v13, (unsigned int)v11);
+    DumpCtlCheckExitStatus(v13, v11);
     return (unsigned int)v11;
   }
   v12 = MiAddRangeToCrashDump(

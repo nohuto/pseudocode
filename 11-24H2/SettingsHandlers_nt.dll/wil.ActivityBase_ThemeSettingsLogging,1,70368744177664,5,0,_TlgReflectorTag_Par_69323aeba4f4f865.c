@@ -28,7 +28,6 @@ void __fastcall wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,0,_Tlg
   void *v8; // rbx
   HANDLE v9; // rax
   const struct _tlgProvider_t *v10; // rax
-  __int64 v11; // r8
 
   v2 = (wil::details::ThreadFailureCallbackHolder *)(a1 + 288);
   if ( *((_DWORD *)v2 + 6) )
@@ -72,7 +71,7 @@ void __fastcall wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,0,_Tlg
   {
     *(_DWORD *)(a1 + 8) = 2;
     v10 = ThemeSettingsLogging::Provider();
-    _tlgWriteActivityAutoStop<70368744177664,5>(v10, a1 + 16, v11);
+    _tlgWriteActivityAutoStop<70368744177664,5>(v10, a1 + 16);
   }
   *(_DWORD *)(a1 + 8) = 3;
 }

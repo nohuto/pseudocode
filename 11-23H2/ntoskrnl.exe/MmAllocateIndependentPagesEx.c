@@ -46,24 +46,23 @@ __int64 __fastcall MmAllocateIndependentPagesEx(unsigned __int64 a1, int a2, _QW
   __int64 Page; // rbx
   unsigned __int64 v17; // rbx
   int v18; // r15d
-  __int64 v19; // r9
-  unsigned int v21; // edx
-  _QWORD *v22; // rcx
+  unsigned int v20; // edx
+  _QWORD *v21; // rcx
   __int64 SlabPage; // rax
-  int v24; // [rsp+30h] [rbp-98h]
-  __int64 v25; // [rsp+38h] [rbp-90h]
-  __int64 v26; // [rsp+40h] [rbp-88h]
-  __int128 v27; // [rsp+48h] [rbp-80h] BYREF
-  _OWORD v28[2]; // [rsp+58h] [rbp-70h] BYREF
-  __int128 v29; // [rsp+78h] [rbp-50h]
-  __int64 v30; // [rsp+88h] [rbp-40h]
-  BOOL v31; // [rsp+D0h] [rbp+8h]
+  int v23; // [rsp+30h] [rbp-98h]
+  __int64 v24; // [rsp+38h] [rbp-90h]
+  __int64 v25; // [rsp+40h] [rbp-88h]
+  __int128 v26; // [rsp+48h] [rbp-80h] BYREF
+  _OWORD v27[2]; // [rsp+58h] [rbp-70h] BYREF
+  __int128 v28; // [rsp+78h] [rbp-50h]
+  __int64 v29; // [rsp+88h] [rbp-40h]
+  BOOL v30; // [rsp+D0h] [rbp+8h]
 
   v6 = (a1 >> 12) + ((a1 & 0xFFF) != 0);
-  memset(v28, 0, sizeof(v28));
+  memset(v27, 0, sizeof(v27));
+  v28 = 0LL;
   v29 = 0LL;
-  v30 = 0LL;
-  v27 = 0LL;
+  v26 = 0LL;
   v7 = MiReservePtes((__int64)&qword_140C69A00, v6);
   if ( !v7 )
   {
@@ -74,8 +73,8 @@ __int64 __fastcall MmAllocateIndependentPagesEx(unsigned __int64 a1, int a2, _QW
     MiReleasePtes(&qword_140C69A00, v7, (unsigned int)v6);
     return 0LL;
   }
-  v31 = a3 && (dword_140C6B504 & 8) != 0 && ((MiFlags & 0x100000000LL) == 0 || (MiFlags & 0x200000000LL) != 0);
-  v26 = v7 << 25 >> 16;
+  v30 = a3 && (dword_140C6B504 & 8) != 0 && ((MiFlags & 0x100000000LL) == 0 || (MiFlags & 0x200000000LL) != 0);
+  v25 = v7 << 25 >> 16;
   ValidPte = MiMakeValidPte(v7, 0LL, -1610612732);
   v9 = 0;
   v10 = ValidPte;
@@ -83,29 +82,29 @@ __int64 __fastcall MmAllocateIndependentPagesEx(unsigned __int64 a1, int a2, _QW
   {
     v9 = a2 + 1;
   }
-  v24 = v9;
-  MiInitializePageColorBase(0LL, v9, (__int64)&v27);
+  v23 = v9;
+  MiInitializePageColorBase(0LL, v9, (__int64)&v26);
   v11 = 0LL;
-  v25 = 0LL;
+  v24 = 0LL;
   do
   {
     v12 = 0;
-    NextPageColor = MiGetNextPageColor((__int64)&v27);
-    if ( v31 )
+    NextPageColor = MiGetNextPageColor((__int64)&v26);
+    if ( v30 )
     {
       if ( a3 != (_QWORD *)-1LL )
       {
-        v21 = 0;
+        v20 = 0;
         if ( !a4 )
         {
           goto LABEL_9;
         }
-        v22 = a3;
-        while ( v13 != *v22 >> 12 )
+        v21 = a3;
+        while ( v13 != *v21 >> 12 )
         {
+          ++v20;
           ++v21;
-          ++v22;
-          if ( v21 >= a4 )
+          if ( v20 >= a4 )
           {
             goto LABEL_9;
           }
@@ -131,7 +130,7 @@ LABEL_9:
         goto LABEL_11;
       }
       MiWaitForFreePage(&MiSystemPartition);
-      v14 = v24;
+      v14 = v23;
     }
     if ( (unsigned int)MiCheckSlabPfnBitmap(48 * SlabPage - 0x220000000000LL, 1LL, 1) )
     {
@@ -165,18 +164,18 @@ LABEL_12:
     *(_QWORD *)v7 = v17;
     if ( v18 )
     {
-      MiWritePteShadow(v7, v17);
+      MiWritePteShadow(v7);
     }
     v7 += 8LL;
-    ++v25;
+    ++v24;
     --v6;
   }
   while ( v6 );
   if ( v11 )
   {
-    *(_QWORD *)&v29 = v11;
-    *(_QWORD *)&v28[0] = v11;
-    MiReturnPoolCharges((unsigned __int64 *)v28, 1, 0LL, v19);
+    *(_QWORD *)&v28 = v11;
+    *(_QWORD *)&v27[0] = v11;
+    MiReturnPoolCharges((unsigned __int64 *)v27, 1, 0);
   }
-  return v26;
+  return v25;
 }

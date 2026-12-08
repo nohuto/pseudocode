@@ -18,8 +18,6 @@ __int64 __fastcall TcpDereferenceEndpoint(__int64 a1)
 {
   unsigned __int32 v1; // ebx
   _QWORD *v2; // rdi
-  __int64 v3; // rdx
-  volatile signed __int32 *v4; // r8
 
   if ( !*(_DWORD *)(a1 + 8) )
   {
@@ -36,7 +34,7 @@ __int64 __fastcall TcpDereferenceEndpoint(__int64 a1)
     else
     {
       *v2 = 0LL;
-      TcpCleanupEndpointWorkQueueRoutine(v2, v3, v4);
+      TcpCleanupEndpointWorkQueueRoutine(v2);
     }
   }
   return v1;

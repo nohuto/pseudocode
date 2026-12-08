@@ -54,7 +54,7 @@ signed __int64 __fastcall PspLockThreadSecurityShared(__int64 a1, __int64 a2)
     --*(_WORD *)(a2 + 484);
   }
   v4 = (volatile signed __int64 *)(a1 + 1424);
-  v5 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)v4, 0LL);
   result = _InterlockedCompareExchange64(v4, 17LL, 0LL);
   if ( result )
   {

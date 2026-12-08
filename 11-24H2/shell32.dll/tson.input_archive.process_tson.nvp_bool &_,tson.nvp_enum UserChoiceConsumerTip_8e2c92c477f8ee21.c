@@ -36,7 +36,7 @@ char __fastcall tson::input_archive::process<tson::nvp<bool &>,tson::nvp<enum Us
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v9) = 10;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v9, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v9);
     v11 = *(_QWORD *)this;
     v12 = *(char **)(*(_QWORD *)this + 8LL);
     if ( (unsigned __int64)v12 >= *(_QWORD *)(*(_QWORD *)this + 16LL) )
@@ -62,7 +62,7 @@ LABEL_7:
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v17) = 18;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v17, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v17);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v19, 4uLL);
     v10 = v19;
   }

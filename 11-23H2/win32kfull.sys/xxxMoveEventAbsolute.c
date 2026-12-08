@@ -118,13 +118,13 @@ __int64 __fastcall xxxMoveEventAbsolute(
         a3 = (unsigned __int8)a3 | 0xFF515700LL;
       }
       v69 = a3;
-      Valid = (struct tagHOOK *)PhkFirstValid(gptiRit, 14LL);
+      Valid = (struct tagHOOK *)PhkFirstValid(gptiRit, 14);
       if ( Valid )
       {
         v60[4] = PerformanceCounter;
         v23 = *(_QWORD *)(gptiCurrent + 1424LL);
         *(_QWORD *)(gptiCurrent + 1424LL) = v68;
-        v24 = xxxCallHook2(Valid, 0LL, 0x200uLL, (__int64)v68, &v58, 0);
+        v24 = xxxCallHook2(Valid, 0, 0x200uLL, (__int64)v68, &v58, 0);
         *(_QWORD *)(gptiCurrent + 1424LL) = v23;
         v25 = v24 == 0;
         v26 = *(_QWORD *)(gptiCurrent + 456LL);

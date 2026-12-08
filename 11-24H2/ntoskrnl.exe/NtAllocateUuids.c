@@ -77,7 +77,7 @@ LABEL_3:
   }
   v12 = KeGetCurrentThread();
   --v12->KernelApcDisable;
-  v13 = KeAbPreAcquire((__int64)&ExpUuidLock, 0LL, 0LL);
+  v13 = KeAbPreAcquire((__int64)&ExpUuidLock, 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&ExpUuidLock, 0LL) )
   {

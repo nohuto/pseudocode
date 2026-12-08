@@ -26,7 +26,7 @@ void PciKsrRecoveryPrepared()
         {
           for ( k = (_QWORD *)v2[13]; v2 != (_QWORD *)j; k = (_QWORD *)k[13] )
           {
-            PciKsrRecoveryCallback((__int64)v2, 0LL);
+            PciKsrRecoveryCallback((__int64)v2);
             v3 = (_QWORD *)(v2 ? v2[14] : k[15]);
             if ( v3 )
             {
@@ -38,7 +38,7 @@ void PciKsrRecoveryPrepared()
         v2 = v3;
       }
       while ( v3 );
-      PciKsrRecoveryCallback(j, 0LL);
+      PciKsrRecoveryCallback(j);
     }
   }
 }

@@ -28,7 +28,7 @@ void __fastcall CDrawingContext::PopGpuClipRectInternal(CDrawingContext *this, c
   v2 = this;
   if ( a2 )
   {
-    CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop((int *)this + 92, &v4, this);
+    CWatermarkStack<CDrawingContext::StackStateEntry,64,2,10>::Pop((int *)this + 92, &v4);
   }
   v3 = *((_DWORD *)v2 + 796);
   if ( v3 )

@@ -57,72 +57,75 @@ __int64 __fastcall MiQueryProcessActivePatches(
   int v24; // eax
   int v25; // esi
   __int64 v26; // rcx
-  __int64 v27; // rax
+  unsigned int v27; // ecx
   __int64 v28; // rax
-  struct _KLOCK_ENTRIES *v29; // r9
-  unsigned __int64 *v30; // rdx
-  unsigned __int64 *v31; // r12
-  void *v32; // rdx
-  AutoBoost *v33; // rsi
-  __int64 v34; // rax
-  __int64 v35; // rax
-  _DWORD *v36; // rcx
+  unsigned int v29; // ecx
+  __int64 v30; // rax
+  struct _KLOCK_ENTRIES *v31; // r9
+  __int64 *v32; // rdx
+  unsigned __int64 *v33; // r12
+  void *v34; // rdx
+  AutoBoost *v35; // rsi
+  __int64 **v36; // rcx
+  __int64 v37; // rax
+  __int64 v38; // rax
+  _DWORD *v39; // rcx
   int CurrentProcessorColor; // eax
-  __int64 v38; // rdx
+  __int64 v41; // rdx
   _QWORD *PoolMm; // rax
-  __int64 v40; // rsi
-  __int64 v41; // r11
-  __int64 v42; // r9
-  __int64 v43; // rdx
-  __int64 v44; // r8
-  __int64 v45; // r14
-  __int64 v46; // rax
-  __int64 v47; // r14
-  __m128i v48; // xmm6
-  unsigned int v49; // edi
-  struct _MDL *v50; // r12
+  __int64 v43; // rsi
+  __int64 v44; // r11
+  __int64 v45; // r9
+  __int64 v46; // rdx
+  __int64 v47; // r8
+  __int64 v48; // r14
+  __int64 v49; // rax
+  __int64 v50; // r14
+  __m128i v51; // xmm6
+  unsigned int v52; // edi
+  struct _MDL *v53; // r12
   struct _EPROCESS *Process; // rcx
-  __int64 v52; // rdx
+  __int64 v55; // rdx
   const UNICODE_STRING *SourceString; // r8
-  _QWORD *v54; // rax
-  unsigned __int64 v55; // rax
+  _QWORD *v57; // rax
+  unsigned __int64 v58; // rax
   PVOID *k; // rdi
   __int64 BaseLoaderPortion; // rax
-  __int64 v58; // rdx
-  __int64 v59; // r8
-  unsigned __int64 *v60; // r15
-  unsigned __int64 j; // rdi
-  bool v62; // zf
-  _DWORD *v63; // rcx
-  struct _KTHREAD *v64; // r14
-  int v66; // [rsp+58h] [rbp-B0h]
-  __int64 v67; // [rsp+68h] [rbp-A0h] BYREF
-  __int64 v68; // [rsp+70h] [rbp-98h] BYREF
-  unsigned __int64 *ProcessHotPatchContext; // [rsp+78h] [rbp-90h]
+  __int64 v61; // rdx
+  __int64 v62; // r8
+  __int64 *v63; // r15
+  __int64 *j; // rdi
+  bool v65; // zf
+  _DWORD *v66; // rcx
+  struct _KTHREAD *v67; // r14
+  int v69; // [rsp+58h] [rbp-B0h]
+  __int64 v70; // [rsp+68h] [rbp-A0h] BYREF
+  __int64 v71; // [rsp+70h] [rbp-98h] BYREF
+  __int64 *ProcessHotPatchContext; // [rsp+78h] [rbp-90h]
   PVOID Object; // [rsp+80h] [rbp-88h] BYREF
-  struct _MDL *v71; // [rsp+88h] [rbp-80h] BYREF
-  __int64 v72; // [rsp+90h] [rbp-78h] BYREF
-  __int64 v73; // [rsp+98h] [rbp-70h] BYREF
-  __int64 v74; // [rsp+A0h] [rbp-68h] BYREF
+  struct _MDL *v74; // [rsp+88h] [rbp-80h] BYREF
+  __int64 v75; // [rsp+90h] [rbp-78h] BYREF
+  __int64 v76; // [rsp+98h] [rbp-70h] BYREF
+  __int64 v77; // [rsp+A0h] [rbp-68h] BYREF
   struct _KTHREAD *CurrentThread; // [rsp+A8h] [rbp-60h]
-  __int64 *v76; // [rsp+B0h] [rbp-58h]
-  _DWORD *v77; // [rsp+B8h] [rbp-50h]
-  __int64 v78; // [rsp+C0h] [rbp-48h]
-  __int64 v79; // [rsp+C8h] [rbp-40h]
-  _OWORD v80[3]; // [rsp+D0h] [rbp-38h] BYREF
+  __int64 *v79; // [rsp+B0h] [rbp-58h]
+  _DWORD *v80; // [rsp+B8h] [rbp-50h]
+  __int64 v81; // [rsp+C0h] [rbp-48h]
+  __int64 v82; // [rsp+C8h] [rbp-40h]
+  _OWORD v83[3]; // [rsp+D0h] [rbp-38h] BYREF
 
   v7 = 0LL;
-  v76 = a2;
+  v79 = a2;
   v8 = 0LL;
-  v78 = a4;
+  v81 = a4;
   v9 = 0LL;
-  v77 = a3;
+  v80 = a3;
   v10 = 0;
-  v73 = a1;
-  v68 = 0LL;
-  memset(v80, 0, sizeof(v80));
-  Object = 0LL;
+  v76 = a1;
   v71 = 0LL;
+  memset(v83, 0, sizeof(v83));
+  Object = 0LL;
+  v74 = 0LL;
   CurrentThread = KeGetCurrentThread();
   v11 = 40LL;
   if ( a7 != 2 )
@@ -130,9 +133,9 @@ __int64 __fastcall MiQueryProcessActivePatches(
     v11 = 48LL;
   }
   ProcessHotPatchContext = 0LL;
-  v72 = v11;
+  v75 = v11;
   v12 = (unsigned int)v11;
-  LODWORD(v67) = 0;
+  LODWORD(v70) = 0;
   if ( !a1 )
   {
     v13 = 8;
@@ -199,7 +202,7 @@ __int64 __fastcall MiQueryProcessActivePatches(
     }
     goto LABEL_53;
   }
-  active = ObpReferenceObjectByHandleWithTag(a1, 0x1000u, (__int64)PsProcessType, a6, 'pHmM', &Object, 0LL, 0LL);
+  active = ObpReferenceObjectByHandleWithTag(a1, 4096, (__int64)PsProcessType, a6, 'pHmM', &Object, 0LL, 0LL);
   if ( active < 0 )
   {
     goto LABEL_105;
@@ -209,87 +212,85 @@ __int64 __fastcall MiQueryProcessActivePatches(
   v25 = 2 * v24;
   if ( v24 )
   {
-    KiStackAttachProcess((_KPROCESS *)v8, 0, (__int64)v80);
+    KiStackAttachProcess((_KPROCESS *)v8, 0, (__int64)v83);
     v26 = *((_QWORD *)v8 + 46);
     v13 = v25 | 4;
     if ( (v26 & 1) != 0 )
     {
-      active = VslQueryActiveSecurePatches(v26 & 0xFFFFFFFFFFFFFFFCuLL, &v71, (unsigned int *)&v67);
+      active = VslQueryActiveSecurePatches(v26 & 0xFFFFFFFFFFFFFFFCuLL, &v74, (unsigned int *)&v70);
       if ( active < 0 )
       {
         goto LABEL_92;
       }
-      v10 = v67;
+      v10 = v70;
       if ( a7 == 2 )
       {
-        if ( (_DWORD)v67 )
+        if ( (_DWORD)v70 )
         {
-          LODWORD(v15) = 0;
+          v27 = 0;
           do
           {
-            v27 = 2LL * (unsigned int)v15;
-            v15 = (unsigned int)(v15 + 1);
-            v12 += *(unsigned __int16 *)(*(_QWORD *)&v71->Size + 8 * v27) + 24LL;
+            v28 = 2LL * v27++;
+            v12 += *(unsigned __int16 *)(*(_QWORD *)&v74->Size + 8 * v28) + 24LL;
           }
-          while ( (unsigned int)v15 < (unsigned int)v67 );
+          while ( v27 < (unsigned int)v70 );
         }
       }
-      else if ( (_DWORD)v67 )
+      else if ( (_DWORD)v70 )
       {
-        LODWORD(v15) = 0;
+        v29 = 0;
         do
         {
-          v28 = 2LL * (unsigned int)v15;
-          v15 = (unsigned int)(v15 + 1);
-          v12 += *(unsigned __int16 *)(*(_QWORD *)&v71->Size + 8 * v28) + 28LL;
+          v30 = 2LL * v29++;
+          v12 += *(unsigned __int16 *)(*(_QWORD *)&v74->Size + 8 * v30) + 28LL;
         }
-        while ( (unsigned int)v15 < (unsigned int)v67 );
+        while ( v29 < (unsigned int)v70 );
       }
     }
     else
     {
       ProcessHotPatchContext = MiGetProcessHotPatchContext((__int64)v8, 0);
-      v30 = ProcessHotPatchContext;
+      v32 = ProcessHotPatchContext;
       if ( ProcessHotPatchContext )
       {
         v13 = v25 | 5;
         --CurrentThread->SpecialApcDisable;
-        v31 = v30 + 2;
-        v33 = (AutoBoost *)KeAbPreAcquire((__int64)(v30 + 2), 0LL, 0LL, v29);
-        if ( _InterlockedCompareExchange64((volatile signed __int64 *)v31, 17LL, 0LL) )
+        v33 = (unsigned __int64 *)(v32 + 2);
+        v35 = (AutoBoost *)KeAbPreAcquire((__int64)(v32 + 2), 0LL, 0LL, v31);
+        if ( _InterlockedCompareExchange64((volatile signed __int64 *)v33, 17LL, 0LL) )
         {
-          ExfAcquirePushLockSharedEx(v31, 0, v33, (struct _KLOCK_ENTRIES *)v31);
+          ExfAcquirePushLockSharedEx(v33, 0, v35, (struct _KLOCK_ENTRIES *)v33);
         }
-        if ( v33 )
+        if ( v35 )
         {
           if ( (KiAbpGlobalState & 1) != 0 )
           {
-            AutoBoost::KiAbpPostAcquire(v33, v32);
+            AutoBoost::KiAbpPostAcquire(v35, v34);
           }
           else
           {
-            *((_BYTE *)v33 + 10) = 1;
+            *((_BYTE *)v35 + 10) = 1;
           }
         }
-        v15 = *ProcessHotPatchContext;
+        v36 = (__int64 **)*ProcessHotPatchContext;
         if ( a7 == 2 )
         {
-          while ( (unsigned __int64 *)v15 != ProcessHotPatchContext )
+          while ( v36 != (__int64 **)ProcessHotPatchContext )
           {
-            v35 = *(unsigned __int16 *)(v15 + 40);
+            v38 = *((unsigned __int16 *)v36 + 20);
             ++v10;
-            v15 = *(_QWORD *)v15;
-            v12 += v35 + 24;
+            v36 = (__int64 **)*v36;
+            v12 += v38 + 24;
           }
         }
         else
         {
-          while ( (unsigned __int64 *)v15 != ProcessHotPatchContext )
+          while ( v36 != (__int64 **)ProcessHotPatchContext )
           {
-            v34 = *(unsigned __int16 *)(v15 + 40);
+            v37 = *((unsigned __int16 *)v36 + 20);
             ++v10;
-            v15 = *(_QWORD *)v15;
-            v12 += v34 + 28;
+            v36 = (__int64 **)*v36;
+            v12 += v37 + 28;
           }
         }
         v8 = Object;
@@ -298,92 +299,92 @@ __int64 __fastcall MiQueryProcessActivePatches(
 LABEL_53:
     if ( a5 >= v12 )
     {
-      v79 = (unsigned int)v12;
-      CurrentProcessorColor = MmGetCurrentProcessorColor(v15);
-      PoolMm = ExAllocatePoolMm(256LL, v38, 1900571981LL, CurrentProcessorColor | 0x80000000);
-      v40 = (__int64)PoolMm;
+      v82 = (unsigned int)v12;
+      CurrentProcessorColor = MmGetCurrentProcessorColor();
+      PoolMm = ExAllocatePoolMm(256LL, v41, 1900571981LL, CurrentProcessorColor | 0x80000000);
+      v43 = (__int64)PoolMm;
       if ( !PoolMm )
       {
         v9 = (unsigned __int64)ProcessHotPatchContext;
         active = -1073741670;
         goto LABEL_92;
       }
-      v41 = v73;
-      PoolMm[1] = v73;
+      v44 = v76;
+      PoolMm[1] = v76;
       *(_DWORD *)PoolMm = a7;
       if ( v10 )
       {
-        v42 = (__int64)PoolMm + v72;
-        v43 = v10;
-        v44 = (__int64)&PoolMm[2 * v10] + v72;
-        v72 = v42;
-        v73 = v44;
-        PoolMm[3] = v42;
-        PoolMm[4] = v44;
-        v45 = 28LL;
+        v45 = (__int64)PoolMm + v75;
+        v46 = v10;
+        v47 = (__int64)&PoolMm[2 * v10] + v75;
+        v75 = v45;
+        v76 = v47;
+        PoolMm[3] = v45;
+        PoolMm[4] = v47;
+        v48 = 28LL;
         if ( a7 == 2 )
         {
-          v45 = 24LL;
+          v48 = 24LL;
         }
-        v46 = 0LL;
+        v49 = 0LL;
         if ( a7 != 2 )
         {
-          v46 = v42 + 24LL * v10;
+          v49 = v45 + 24LL * v10;
         }
-        v67 = v46;
-        v74 = v42 + v10 * v45;
-        if ( v46 )
+        v70 = v49;
+        v77 = v45 + v10 * v48;
+        if ( v49 )
         {
-          *(_QWORD *)(v40 + 40) = v46;
+          *(_QWORD *)(v43 + 40) = v49;
         }
-        v47 = v40 - v78;
-        v48 = _mm_unpacklo_epi64((__m128i)(unsigned __int64)(v40 - v78), (__m128i)(unsigned __int64)(v40 - v78));
-        if ( v41 )
+        v50 = v43 - v81;
+        v51 = _mm_unpacklo_epi64((__m128i)(unsigned __int64)(v43 - v81), (__m128i)(unsigned __int64)(v43 - v81));
+        if ( v44 )
         {
           if ( (*((_BYTE *)v8 + 368) & 1) != 0 )
           {
-            v49 = 0;
-            v50 = v71;
+            v52 = 0;
+            v53 = v74;
             do
             {
-              Process = v50->Process;
-              v52 = 28LL * v49;
-              SourceString = (const UNICODE_STRING *)(*(_QWORD *)&v50->Size + 16LL * v49);
-              v68 = *(_QWORD *)((char *)&Process->Pcb.Header.Lock + v52);
+              Process = v53->Process;
+              v55 = 28LL * v52;
+              SourceString = (const UNICODE_STRING *)(*(_QWORD *)&v53->Size + 16LL * v52);
+              v71 = *(_QWORD *)((char *)&Process->Pcb.Header.Lock + v55);
               MiFillActivePatchesQueryBuffer(
-                v40,
-                v52,
+                v43,
+                v55,
                 (__int64)SourceString,
-                v47,
-                (_QWORD **)&v73,
-                (UNICODE_STRING **)&v72,
-                (wchar_t **)&v74,
-                (_DWORD **)&v67,
-                &v68,
+                v50,
+                (_QWORD **)&v76,
+                (UNICODE_STRING **)&v75,
+                (wchar_t **)&v77,
+                (_DWORD **)&v70,
+                &v71,
                 SourceString,
-                *(_DWORD *)((char *)&Process->Pcb.ProfileListHead.Flink + v52));
-              ++v49;
+                *(_DWORD *)((char *)&Process->Pcb.ProfileListHead.Flink + v55));
+              ++v52;
             }
-            while ( v49 < v10 );
+            while ( v52 < v10 );
             v8 = Object;
           }
           else
           {
-            v60 = ProcessHotPatchContext;
-            for ( j = *ProcessHotPatchContext; (unsigned __int64 *)j != v60; j = *(_QWORD *)j )
+            v63 = ProcessHotPatchContext;
+            for ( j = (__int64 *)*ProcessHotPatchContext; j != v63; j = (__int64 *)*j )
             {
               MiFillActivePatchesQueryBuffer(
-                v40,
-                j + 32,
-                v44,
+                v43,
+                (__int64)(j + 4),
                 v47,
-                (_QWORD **)&v73,
-                (UNICODE_STRING **)&v72,
-                (wchar_t **)&v74,
-                (_DWORD **)&v67,
-                (_QWORD *)(j + 32),
-                (PCUNICODE_STRING)(j + 40),
-                *(_DWORD *)(j + 64));
+                v50,
+                (_QWORD **)&v76,
+                (UNICODE_STRING **)&v75,
+                (wchar_t **)&v77,
+                (_DWORD **)&v70,
+                j + 4,
+                (PCUNICODE_STRING)(j + 5),
+                *((_DWORD *)j + 16));
             }
           }
         }
@@ -391,24 +392,24 @@ LABEL_53:
         {
           while ( v9 )
           {
-            v68 = *(_QWORD *)(v9 + 24);
+            v71 = *(_QWORD *)(v9 + 24);
             MiFillActivePatchesQueryBuffer(
-              v40,
               v43,
-              v44,
+              v46,
               v47,
-              (_QWORD **)&v73,
-              (UNICODE_STRING **)&v72,
-              (wchar_t **)&v74,
-              (_DWORD **)&v67,
-              &v68,
+              v50,
+              (_QWORD **)&v76,
+              (UNICODE_STRING **)&v75,
+              (wchar_t **)&v77,
+              (_DWORD **)&v70,
+              &v71,
               (PCUNICODE_STRING)(v9 + 48),
               *(_DWORD *)(v9 + 40));
-            v54 = *(_QWORD **)(v9 + 8);
-            if ( v54 )
+            v57 = *(_QWORD **)(v9 + 8);
+            if ( v57 )
             {
               v9 = *(_QWORD *)(v9 + 8);
-              if ( *v54 )
+              if ( *v57 )
               {
                 do
                 {
@@ -421,10 +422,10 @@ LABEL_53:
             {
               do
               {
-                v55 = v9;
+                v58 = v9;
                 v9 = *(_QWORD *)(v9 + 16) & 0xFFFFFFFFFFFFFFFCuLL;
               }
-              while ( v9 && *(_QWORD *)v9 != v55 );
+              while ( v9 && *(_QWORD *)v9 != v58 );
             }
           }
           for ( k = (PVOID *)PsLoadedModuleList; k != &PsLoadedModuleList; k = (PVOID *)*k )
@@ -432,36 +433,36 @@ LABEL_53:
             if ( MiIsActiveSystemHotPatch((__int64)k) )
             {
               BaseLoaderPortion = MiGetBaseLoaderPortion((__int64)k);
-              v58 = *(_QWORD *)(BaseLoaderPortion + 248);
-              v66 = *(_DWORD *)(BaseLoaderPortion + 272);
-              LODWORD(v68) = *(_DWORD *)(v58 + 120);
-              HIDWORD(v68) = *(_DWORD *)(v58 + 156);
+              v61 = *(_QWORD *)(BaseLoaderPortion + 248);
+              v69 = *(_DWORD *)(BaseLoaderPortion + 272);
+              LODWORD(v71) = *(_DWORD *)(v61 + 120);
+              HIDWORD(v71) = *(_DWORD *)(v61 + 156);
               MiFillActivePatchesQueryBuffer(
-                v40,
-                v58,
-                v59,
-                v47,
-                (_QWORD **)&v73,
-                (UNICODE_STRING **)&v72,
-                (wchar_t **)&v74,
-                (_DWORD **)&v67,
-                &v68,
+                v43,
+                v61,
+                v62,
+                v50,
+                (_QWORD **)&v76,
+                (UNICODE_STRING **)&v75,
+                (wchar_t **)&v77,
+                (_DWORD **)&v70,
+                &v71,
                 (PCUNICODE_STRING)(k + 9),
-                v66);
+                v69);
             }
           }
         }
-        v62 = v67 == 0;
-        *(__m128i *)(v40 + 24) = _mm_sub_epi64(_mm_loadu_si128((const __m128i *)(v40 + 24)), v48);
-        if ( !v62 )
+        v65 = v70 == 0;
+        *(__m128i *)(v43 + 24) = _mm_sub_epi64(_mm_loadu_si128((const __m128i *)(v43 + 24)), v51);
+        if ( !v65 )
         {
-          *(_QWORD *)(v40 + 40) -= v47;
+          *(_QWORD *)(v43 + 40) -= v50;
         }
       }
-      v63 = v77;
+      v66 = v80;
       v9 = (unsigned __int64)ProcessHotPatchContext;
-      *v76 = v40;
-      *v63 = v79;
+      *v79 = v43;
+      *v66 = v82;
     }
     else
     {
@@ -471,9 +472,9 @@ LABEL_53:
         active = -1073741675;
         goto LABEL_92;
       }
-      v36 = v77;
-      *v76 = 0LL;
-      *v36 = v12;
+      v39 = v80;
+      *v79 = 0LL;
+      *v39 = v12;
     }
     active = 0;
     goto LABEL_92;
@@ -481,7 +482,7 @@ LABEL_53:
   v13 = 0;
   active = -1073741558;
 LABEL_92:
-  v64 = CurrentThread;
+  v67 = CurrentThread;
   if ( v13 >= 8 )
   {
     MmReleaseLoadLock(CurrentThread);
@@ -493,21 +494,21 @@ LABEL_92:
       ExfReleasePushLockShared((unsigned __int64 *)(v9 + 16));
     }
     KeAbPostRelease(v9 + 16);
-    v62 = v64->SpecialApcDisable++ == -1;
-    if ( v62 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)v64->ApcState.ApcListHead[0].Flink != &v64->152 )
+    v65 = v67->SpecialApcDisable++ == -1;
+    if ( v65 && ($75CFF6FCE1ED24E07DB953F9BF118585 *)v67->ApcState.ApcListHead[0].Flink != &v67->152 )
     {
       KiCheckForKernelApcDelivery();
     }
   }
   if ( (v13 & 4) != 0 )
   {
-    KiUnstackDetachProcess((__int64)v80, 0);
+    KiUnstackDetachProcess((__int64)v83, 0);
   }
   if ( (v13 & 2) != 0 )
   {
     ExReleaseRundownProtection_0((PEX_RUNDOWN_REF)v8 + 61);
   }
-  v7 = v71;
+  v7 = v74;
 LABEL_105:
   if ( Object )
   {

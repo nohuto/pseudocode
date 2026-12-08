@@ -40,5 +40,5 @@ void __fastcall PpmCheckStart(int a1)
     PpmCheckDeadlineBoostActive = v4;
     PpmHeteroHgsCheckContainmentDecision();
   }
-  PpmCheckRun(0LL, 0LL, 0LL, 0LL);
+  PpmCheckRun();
 }

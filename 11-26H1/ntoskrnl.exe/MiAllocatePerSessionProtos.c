@@ -23,20 +23,19 @@ __int64 __fastcall MiAllocatePerSessionProtos(__int64 a1, _QWORD *a2)
   __int64 v4; // rcx
   __int64 ControlAreaPartition; // r14
   __int64 v7; // r9
-  __int64 v8; // rcx
   int CurrentProcessorColor; // eax
   _QWORD *PoolMm; // rax
-  _QWORD *v11; // rbx
-  __int64 v12; // rbp
+  _QWORD *v10; // rbx
+  __int64 v11; // rbp
   __int64 *ProtoPool; // rax
-  __int64 *v14; // rdi
+  __int64 *v13; // rdi
   __int64 SubsectionPte; // r8
-  unsigned int v16; // r9d
+  unsigned int v15; // r9d
   __int64 *i; // r10
-  __int16 v18; // ax
-  __int64 v19; // rdx
-  unsigned int v20; // ebx
-  void *v22; // rcx
+  __int16 v17; // ax
+  __int64 v18; // rdx
+  unsigned int v19; // ebx
+  void *v21; // rcx
 
   v2 = *(unsigned int *)(a1 + 44);
   v4 = *(_QWORD *)a1;
@@ -44,57 +43,57 @@ __int64 __fastcall MiAllocatePerSessionProtos(__int64 a1, _QWORD *a2)
   ControlAreaPartition = MiGetControlAreaPartition(v4);
   if ( (unsigned int)MiChargeCommit(ControlAreaPartition, *(unsigned int *)(a1 + 44), 0LL, v7) )
   {
-    CurrentProcessorColor = MmGetCurrentProcessorColor(v8);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = ExAllocatePoolMm(64LL, 88LL, 1934847309LL, CurrentProcessorColor | 0x80000000);
-    v11 = PoolMm;
+    v10 = PoolMm;
     if ( PoolMm )
     {
-      v12 = 8 * v2;
+      v11 = 8 * v2;
       *((_DWORD *)PoolMm + 20) = 1;
       ProtoPool = (__int64 *)MiAllocateProtoPool(274LL, 8 * v2, 1951624525LL);
-      v14 = ProtoPool;
+      v13 = ProtoPool;
       if ( ProtoPool )
       {
-        v11[9] = ProtoPool;
-        memset_0(ProtoPool, 0, v12);
+        v10[9] = ProtoPool;
+        memset_0(ProtoPool, 0, v11);
         SubsectionPte = MiMakeSubsectionPte(a1);
-        v16 = 0;
-        v11[6] = v11[6] & 0xFFFFFFFFFFFFFFF8uLL | 3;
-        for ( i = *(__int64 **)(a1 + 8); v16 < *(_DWORD *)(a1 + 44); ++v16 )
+        v15 = 0;
+        v10[6] = v10[6] & 0xFFFFFFFFFFFFFFF8uLL | 3;
+        for ( i = *(__int64 **)(a1 + 8); v15 < *(_DWORD *)(a1 + 44); ++v15 )
         {
           if ( !*i )
           {
             break;
           }
           if ( (*i & 1) != 0
-            || (v18 = MiReverseSwizzleInvalidPte(*i), (v18 & 0x400) != 0)
-            || (v18 & 0x800) != 0
-            || (v18 & 8) != 0 )
+            || (v17 = MiReverseSwizzleInvalidPte(*i), (v17 & 0x400) != 0)
+            || (v17 & 0x800) != 0
+            || (v17 & 8) != 0 )
           {
-            *v14 = SubsectionPte;
+            *v13 = SubsectionPte;
           }
           else
           {
-            *v14 = v19;
+            *v13 = v18;
           }
-          ++v14;
+          ++v13;
           ++i;
         }
-        v11[7] = v16;
-        MiUpdateSystemProtoPtesTree(v11 + 3, 1);
-        *a2 = v11;
+        v10[7] = v15;
+        MiUpdateSystemProtoPtesTree(v10 + 3, 1);
+        *a2 = v10;
         return 0;
       }
-      v22 = (void *)v11[9];
-      if ( v22 )
+      v21 = (void *)v10[9];
+      if ( v21 )
       {
-        MiFreeProtoPool(v22, v12);
+        MiFreeProtoPool(v21, v11);
       }
-      ExFreePoolWithTag(v11, 0);
+      ExFreePoolWithTag(v10, 0);
     }
-    v20 = -1073741670;
+    v19 = -1073741670;
     MiReturnCommit(ControlAreaPartition, *(unsigned int *)(a1 + 44), 0);
-    return v20;
+    return v19;
   }
   return 3221225773LL;
 }

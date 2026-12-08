@@ -28,86 +28,85 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmDeviceIoCompletion(__int64 a1, __int
   __int64 m; // rbp
   LARGE_INTEGER v9; // rax
   __int64 v10; // rcx
-  __int64 v11; // rdx
-  int v12; // r11d
-  int v13; // ebp
-  _DWORD *v14; // rax
-  __int64 v15; // r8
-  int v16; // r13d
-  REGHANDLE *v17; // rax
-  char v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // r10
-  int v21; // r11d
+  int v11; // r11d
+  int v12; // ebp
+  _DWORD *v13; // rax
+  __int16 v14; // r8
+  int v15; // r13d
+  REGHANDLE *v16; // rax
+  char v17; // r8
+  __int64 v18; // r9
+  __int64 v19; // r10
+  int v20; // r11d
   unsigned int IsCurrentRegion; // eax
-  unsigned int v23; // eax
-  __int64 v24; // rbp
-  unsigned int v25; // eax
+  unsigned int v22; // eax
+  __int64 v23; // rbp
+  unsigned int v24; // eax
   __int64 i; // rsi
   LARGE_INTEGER PerformanceCounter; // rax
-  __int64 v28; // rcx
-  __int64 v29; // r9
-  _DWORD *v30; // rax
-  LARGE_INTEGER v31; // rax
-  __int64 v32; // r8
+  __int64 v27; // rcx
+  __int64 v28; // r9
+  _DWORD *v29; // rax
+  LARGE_INTEGER v30; // rax
+  __int64 v31; // r8
   __int64 j; // rcx
-  unsigned __int64 v34; // rax
-  __int64 v36; // [rsp+80h] [rbp+8h] BYREF
-  __int64 v37; // [rsp+88h] [rbp+10h]
+  unsigned __int64 v33; // rax
+  __int64 v35; // [rsp+80h] [rbp+8h] BYREF
+  __int64 v36; // [rsp+88h] [rbp+10h]
 
   v2 = a2 + 8;
   v5 = (unsigned int)(*(_DWORD *)(a2 + 24) >> *(_DWORD *)(a1 + 812));
-  LODWORD(v36) = 0;
-  v37 = *(_QWORD *)(a1 + 1032);
+  LODWORD(v35) = 0;
+  v36 = *(_QWORD *)(a1 + 1032);
   if ( *(_QWORD *)(a2 + 16) )
   {
-    v23 = *(_DWORD *)(a2 + 28);
-    if ( (v23 & 8) != 0 )
+    v22 = *(_DWORD *)(a2 + 28);
+    if ( (v22 & 8) != 0 )
     {
-      v24 = *(_QWORD *)(a1 + 1000);
-      v25 = v23 >> 5;
-      for ( i = *(_QWORD *)(v24 + 16); *(_DWORD *)i < v25; i += 32LL )
+      v23 = *(_QWORD *)(a1 + 1000);
+      v24 = v22 >> 5;
+      for ( i = *(_QWORD *)(v23 + 16); *(_DWORD *)i < v24; i += 32LL )
       {
         ;
       }
       if ( v2 == *(_QWORD *)(i + 24) )
       {
         PerformanceCounter = KeQueryPerformanceCounter(0LL);
-        v28 = 7LL * *(_QWORD *)(i + 8);
+        v27 = 7LL * *(_QWORD *)(i + 8);
         *(_QWORD *)(i + 24) |= 1uLL;
-        *(_QWORD *)(i + 8) = (unsigned __int64)(PerformanceCounter.QuadPart + v28 - *(_QWORD *)(i + 16)) >> 3;
+        *(_QWORD *)(i + 8) = (unsigned __int64)(PerformanceCounter.QuadPart + v27 - *(_QWORD *)(i + 16)) >> 3;
       }
-      _InterlockedDecrement((volatile signed __int32 *)(v24 + 8));
+      _InterlockedDecrement((volatile signed __int32 *)(v23 + 8));
     }
-    if ( (unsigned int)ST_STORE<SM_TRAITS>::StDeviceIoIsFailed(v2, &v36) )
+    if ( (unsigned int)ST_STORE<SM_TRAITS>::StDeviceIoIsFailed(v2, &v35) )
     {
-      v13 = v36;
-      ST_STORE<SM_TRAITS>::StDmDeviceError(a1, 1, v36);
+      v12 = v35;
+      ST_STORE<SM_TRAITS>::StDmDeviceError(a1, 1, v35);
     }
     else
     {
-      v13 = ST_STORE<SM_TRAITS>::StDmDeviceIoTransfer(a1, v29, v2);
-      v30 = *(_DWORD **)(a1 + 1816);
-      if ( v30 )
+      v12 = ST_STORE<SM_TRAITS>::StDmDeviceIoTransfer(a1, v28, v2);
+      v29 = *(_DWORD **)(a1 + 1816);
+      if ( v29 )
       {
-        if ( v13 >= 0 )
+        if ( v12 >= 0 )
         {
-          ++*v30;
+          ++*v29;
         }
         if ( (*(_DWORD *)(a2 + 28) & 4) == 0 )
         {
-          v31 = KeQueryPerformanceCounter(0LL);
-          v32 = *(_QWORD *)(a1 + 1816);
-          v36 = *(_QWORD *)(*(_QWORD *)(a2 + 16) + 4LL);
-          j = *(_QWORD *)(v32 + 1328);
-          v34 = v31.QuadPart - v36;
-          if ( *(_QWORD *)j < v34 || j != *(_QWORD *)(v32 + 1344) && *(_QWORD *)(j - 16) >= v34 )
+          v30 = KeQueryPerformanceCounter(0LL);
+          v31 = *(_QWORD *)(a1 + 1816);
+          v35 = *(_QWORD *)(*(_QWORD *)(a2 + 16) + 4LL);
+          j = *(_QWORD *)(v31 + 1328);
+          v33 = v30.QuadPart - v35;
+          if ( *(_QWORD *)j < v33 || j != *(_QWORD *)(v31 + 1344) && *(_QWORD *)(j - 16) >= v33 )
           {
-            for ( j = *(_QWORD *)(v32 + 1344); *(_QWORD *)j < v34; j += 16LL )
+            for ( j = *(_QWORD *)(v31 + 1344); *(_QWORD *)j < v33; j += 16LL )
             {
               ;
             }
-            *(_QWORD *)(v32 + 1328) = j;
+            *(_QWORD *)(v31 + 1328) = j;
           }
           ++*(_DWORD *)(j + 8);
         }
@@ -134,60 +133,59 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmDeviceIoCompletion(__int64 a1, __int
       *(_QWORD *)(m + 8) = (unsigned __int64)(v9.QuadPart + v10 - *(_QWORD *)(m + 16)) >> 3;
     }
     _InterlockedDecrement((volatile signed __int32 *)(v7 + 8));
-    if ( (unsigned int)ST_STORE<SM_TRAITS>::StDeviceIoIsFailed(v2, &v36) )
+    if ( (unsigned int)ST_STORE<SM_TRAITS>::StDeviceIoIsFailed(v2, &v35) )
     {
-      v13 = v36;
-      ST_STORE<SM_TRAITS>::StDmDeviceError(a1, 1, v36);
-      v12 = 0;
+      v12 = v35;
+      ST_STORE<SM_TRAITS>::StDmDeviceError(a1, 1, v35);
+      v11 = 0;
     }
     else
     {
-      v14 = *(_DWORD **)(a1 + 1816);
-      v13 = v12;
-      if ( v14 )
+      v13 = *(_DWORD **)(a1 + 1816);
+      v12 = v11;
+      if ( v13 )
       {
-        ++*v14;
+        ++*v13;
       }
     }
-    v15 = *(unsigned __int16 *)(v37 + 2 * v5);
-    if ( (v15 & 0x8000u) == 0LL )
+    v14 = *(_WORD *)(v36 + 2 * v5);
+    if ( v14 >= 0 )
     {
       if ( (*(_DWORD *)(a2 + 28) & 1) != 0 )
       {
         ++*(_DWORD *)(a1 + 1892);
-        v16 = 1;
+        v15 = 1;
       }
       else
       {
-        v16 = v12;
+        v15 = v11;
       }
       ST_STORE<SM_TRAITS>::StRegionReadDereference(a1, v5);
     }
     else
     {
-      LOWORD(v15) = v15 & 0x7FFF;
-      v16 = 1;
-      *(_WORD *)(v37 + 2 * v5) = v15;
-      v17 = (REGHANDLE *)SmEtwEnabled(0, v11, v15, (unsigned int)v5);
-      if ( v17 )
+      v15 = 1;
+      *(_WORD *)(v36 + 2 * v5) = v14 & 0x7FFF;
+      v16 = (REGHANDLE *)SmEtwEnabled(0);
+      if ( v16 )
       {
-        SmEtwLogRegionOp(v17, 4, a1, v5, v13, v18, *(_BYTE *)(*(_QWORD *)(a1 + 1048) + v5));
-        v20 = v37;
-        v21 = 0;
-        v19 = (unsigned int)v5;
+        SmEtwLogRegionOp(v16, 4, a1, v5, v12, v17, *(_BYTE *)(*(_QWORD *)(a1 + 1048) + v5));
+        v19 = v36;
+        v20 = 0;
+        v18 = (unsigned int)v5;
       }
       if ( (*(_DWORD *)(a2 + 28) & 1) != 0 )
       {
         ++*(_DWORD *)(a1 + 1888);
-        if ( (*(_WORD *)(v20 + 2 * v19) & 0x1FFF) != 0 )
+        if ( (*(_WORD *)(v19 + 2 * v18) & 0x1FFF) != 0 )
         {
-          v16 = v21;
+          v15 = v20;
         }
       }
     }
     *(_OWORD *)v2 = 0LL;
     *(_QWORD *)(v2 + 16) = 0LL;
-    if ( v16 )
+    if ( v15 )
     {
       if ( *(_DWORD *)k != -1 )
       {
@@ -204,5 +202,5 @@ __int64 __fastcall ST_STORE<SM_TRAITS>::StDmDeviceIoCompletion(__int64 a1, __int
       }
     }
   }
-  return (unsigned int)v13;
+  return (unsigned int)v12;
 }

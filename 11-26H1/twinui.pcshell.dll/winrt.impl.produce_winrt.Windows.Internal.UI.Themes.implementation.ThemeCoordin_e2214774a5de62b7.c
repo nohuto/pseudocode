@@ -16,11 +16,9 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::UI::Themes::im
 {
   __int64 v4; // rbx
   unsigned __int64 BackgroundHostForType; // rax
-  __int64 v6; // rdx
-  __int64 v7; // r8
   __int64 result; // rax
-  SharedDesktopBackgroundVisualHost *v9; // [rsp+30h] [rbp+8h] BYREF
-  int v10; // [rsp+38h] [rbp+10h] BYREF
+  SharedDesktopBackgroundVisualHost *v7; // [rsp+30h] [rbp+8h] BYREF
+  int v8; // [rsp+38h] [rbp+10h] BYREF
 
   v4 = (a1 - 24) & ((unsigned __int128)-(__int128)a1 >> 64);
   try
@@ -31,18 +29,15 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::UI::Themes::im
                               1);
     winrt::Windows::Internal::UI::Themes::implementation::ThemeCoordinator::GetBackgroundHostForId(
       v4,
-      (__int64 *)&v9,
+      (__int64 *)&v7,
       BackgroundHostForType);
-    SharedDesktopBackgroundVisualHost::SetParentWallpaperHwnd(v9, a3);
-    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-      (_QWORD **)&v9,
-      v6,
-      v7);
+    SharedDesktopBackgroundVisualHost::SetParentWallpaperHwnd(v7, a3);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)&v7);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v10);
+    return (unsigned int)*winrt::to_hresult(&v8);
   }
   return result;
 }

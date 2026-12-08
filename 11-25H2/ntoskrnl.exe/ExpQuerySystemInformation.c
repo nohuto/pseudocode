@@ -2036,7 +2036,7 @@ LABEL_941:
             Size = 32;
             if ( Length == 32 )
             {
-              SystemPlatformBinary = WheaQuerySystemInformation(a4, 32LL, v14);
+              SystemPlatformBinary = WheaQuerySystemInformation(a4, 32LL);
               v27 = 16;
               goto LABEL_134;
             }
@@ -3552,7 +3552,7 @@ LABEL_258:
     v58 = v57 - 1;
     if ( !v58 )
     {
-      PageFileInformation = ExpQueryNumaAvailableMemory(a4, Length, (__int64)&Size);
+      PageFileInformation = ExpQueryNumaAvailableMemory(a4);
       goto LABEL_949;
     }
     v59 = v58 - 1;

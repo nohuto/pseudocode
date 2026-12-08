@@ -6,7 +6,7 @@
  *     xxxCallNextHookEx
  */
 
-__int64 __fastcall NtUserfnHkOPTINLPEVENTMSG(unsigned int a1, unsigned __int64 a2, struct tagEVENTMSG *a3)
+__int64 __fastcall NtUserfnHkOPTINLPEVENTMSG(int a1, unsigned __int64 a2, struct tagEVENTMSG *a3)
 {
   struct tagEVENTMSG *v5; // rdx
   __int64 result; // rax

@@ -95,7 +95,7 @@ __int64 __fastcall MmFreePoolMemory(unsigned __int64 *a1, ULONG_PTR *a2)
   }
   if ( (v10 & 0x8000) != 0 )
   {
-    MiReturnSystemVa(v3, v2 + v3, (unsigned int)(v8 + 4));
+    MiReturnSystemVa(v3, v2 + v3, v8 + 4);
   }
   return 0LL;
 }

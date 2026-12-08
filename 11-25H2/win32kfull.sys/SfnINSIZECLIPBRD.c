@@ -26,35 +26,34 @@ __int64 __fastcall SfnINSIZECLIPBRD(__int64 *a1, int a2, __int64 a3, __int128 *a
   __int64 v13; // r14
   __int64 CurrentProcessWin32Process; // rax
   __int64 v15; // r8
-  __int64 v16; // rdx
-  __int64 v17; // rax
+  __int64 v16; // rax
+  __int64 v17; // rcx
   __int64 v18; // rcx
-  __int64 v19; // rcx
-  int v20; // edi
-  __int64 v21; // rdx
-  __int64 v22; // rax
-  _DWORD v24[6]; // [rsp+30h] [rbp-E8h] BYREF
+  int v19; // edi
+  __int64 v20; // rdx
+  __int64 v21; // rax
+  _DWORD v23[6]; // [rsp+30h] [rbp-E8h] BYREF
   volatile void *Source; // [rsp+48h] [rbp-D0h] BYREF
   __int64 Destination; // [rsp+50h] [rbp-C8h] BYREF
-  _BYTE v27[8]; // [rsp+60h] [rbp-B8h] BYREF
-  __int64 v28; // [rsp+68h] [rbp-B0h]
-  __int128 v29; // [rsp+70h] [rbp-A8h]
-  __int64 v30; // [rsp+80h] [rbp-98h]
+  _BYTE v26[8]; // [rsp+60h] [rbp-B8h] BYREF
+  __int64 v27; // [rsp+68h] [rbp-B0h]
+  __int128 v28; // [rsp+70h] [rbp-A8h]
+  __int64 v29; // [rsp+80h] [rbp-98h]
   ULONG_PTR BugCheckParameter3[5]; // [rsp+88h] [rbp-90h] BYREF
-  __int64 v32; // [rsp+B0h] [rbp-68h] BYREF
-  int v33; // [rsp+B8h] [rbp-60h]
-  int v34; // [rsp+BCh] [rbp-5Ch]
-  __int64 v35; // [rsp+C0h] [rbp-58h]
-  __int128 v36; // [rsp+C8h] [rbp-50h]
-  __int64 v37; // [rsp+D8h] [rbp-40h]
-  __int64 v38; // [rsp+E0h] [rbp-38h]
+  __int64 v31; // [rsp+B0h] [rbp-68h] BYREF
+  int v32; // [rsp+B8h] [rbp-60h]
+  int v33; // [rsp+BCh] [rbp-5Ch]
+  __int64 v34; // [rsp+C0h] [rbp-58h]
+  __int128 v35; // [rsp+C8h] [rbp-50h]
+  __int64 v36; // [rsp+D8h] [rbp-40h]
+  __int64 v37; // [rsp+E0h] [rbp-38h]
 
   v10 = 0LL;
   Source = 0LL;
-  v24[0] = 0;
+  v23[0] = 0;
+  v27 = 0LL;
   v28 = 0LL;
   v29 = 0LL;
-  v30 = 0LL;
   v11 = PtiCurrent();
   v12 = v11;
   if ( a1 )
@@ -65,8 +64,8 @@ __int64 __fastcall SfnINSIZECLIPBRD(__int64 *a1, int a2, __int64 a3, __int128 *a
   {
     v13 = 0LL;
   }
-  v34 = 0;
-  v36 = 0LL;
+  v33 = 0;
+  v35 = 0LL;
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
   v15 = CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
@@ -75,49 +74,49 @@ __int64 __fastcall SfnINSIZECLIPBRD(__int64 *a1, int a2, __int64 a3, __int128 *a
   }
   if ( RtlAreAllAccessesGranted(*(_DWORD *)(v15 + 680), 4u) )
   {
-    v32 = v13;
-    v33 = a2;
-    v35 = a3;
-    v36 = *a4;
-    v37 = a5;
-    v38 = a6;
+    v31 = v13;
+    v32 = a2;
+    v34 = a3;
+    v35 = *a4;
+    v36 = a5;
+    v37 = a6;
     Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)a1);
-    v17 = *((_QWORD *)v12 + 66);
-    v29 = *(_OWORD *)(v17 + 64);
-    v30 = *(_QWORD *)(v17 + 80);
+    v16 = *((_QWORD *)v12 + 66);
+    v28 = *(_OWORD *)(v16 + 64);
+    v29 = *(_QWORD *)(v16 + 80);
     *(_QWORD *)(*((_QWORD *)v12 + 66) + 72LL) = v13;
-    v18 = 0LL;
+    v17 = 0LL;
     if ( a1 )
     {
-      v18 = *a1;
+      v17 = *a1;
     }
-    *(_QWORD *)(*((_QWORD *)v12 + 66) + 64LL) = v18;
+    *(_QWORD *)(*((_QWORD *)v12 + 66) + 64LL) = v17;
     if ( a1 )
     {
-      v19 = *(_QWORD *)(a1[5] + 224);
+      v18 = *(_QWORD *)(a1[5] + 224);
     }
     else
     {
-      v19 = 0LL;
+      v18 = 0LL;
     }
-    *(_QWORD *)(*((_QWORD *)v12 + 66) + 80LL) = v19;
-    LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v27, v16);
+    *(_QWORD *)(*((_QWORD *)v12 + 66) + 80LL) = v18;
+    LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v26);
     EtwTraceBeginCallback(24LL);
-    v20 = KeUserModeCallback(24LL, (__int64)&v32, 56LL, (__int64)&Source, (__int64)v24);
+    v19 = KeUserModeCallback(24LL, (__int64)&v31, 56LL, (__int64)&Source, (__int64)v23);
     EtwTraceEndCallback(24LL);
-    LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v27);
-    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v21);
-    v22 = *((_QWORD *)v12 + 66);
-    *(_OWORD *)(v22 + 64) = v29;
-    *(_QWORD *)(v22 + 80) = v30;
-    if ( v20 < 0 || v24[0] != 24 )
+    LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)v26);
+    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v20);
+    v21 = *((_QWORD *)v12 + 66);
+    *(_OWORD *)(v21 + 64) = v28;
+    *(_QWORD *)(v21 + 80) = v29;
+    if ( v19 < 0 || v23[0] != 24 )
     {
       return 0LL;
     }
     Destination = 0LL;
     RtlCopyFromUser(&Destination, Source, 8uLL);
     v10 = Destination;
-    v28 = Destination;
+    v27 = Destination;
   }
   return v10;
 }

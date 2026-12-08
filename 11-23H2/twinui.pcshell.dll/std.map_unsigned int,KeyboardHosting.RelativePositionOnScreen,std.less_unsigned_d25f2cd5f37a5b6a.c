@@ -26,17 +26,16 @@ __int64 __fastcall std::map<unsigned int,KeyboardHosting::RelativePositionOnScre
   __int64 v9; // rax
   unsigned int v10; // edx
   _QWORD *v12; // rax
-  __int64 v13; // r8
-  __int64 v14; // rbx
-  _QWORD *v15; // r10
-  __int64 v16; // rax
-  __int64 v17; // r9
-  __int64 v18; // rax
-  __int64 *v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // [rsp+30h] [rbp-28h] BYREF
-  void *v22; // [rsp+38h] [rbp-20h]
-  unsigned int *v23; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v13; // rbx
+  _QWORD *v14; // r10
+  __int64 v15; // rax
+  __int64 v16; // r9
+  __int64 v17; // rax
+  __int64 *v18; // rdx
+  __int64 v19; // rcx
+  __int64 v20; // [rsp+30h] [rbp-28h] BYREF
+  void *v21; // [rsp+38h] [rbp-20h]
+  unsigned int *v22; // [rsp+60h] [rbp+8h] BYREF
 
   v3 = *a1;
   v6 = 0;
@@ -72,105 +71,101 @@ __int64 __fastcall std::map<unsigned int,KeyboardHosting::RelativePositionOnScre
   {
     std::_Throw_tree_length_error();
   }
-  v23 = a3;
+  v22 = a3;
   v12 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<unsigned int const,KeyboardHosting::RelativePositionOnScreen>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<unsigned int const,KeyboardHosting::RelativePositionOnScreen>,void *>>>(
-          &v21,
+          &v20,
           (__int64)a1,
           v3,
           v3,
-          &v23);
-  v14 = v12[1];
+          &v22);
+  v13 = v12[1];
   v12[1] = 0LL;
-  if ( v22 )
+  if ( v21 )
   {
-    std::_Deallocate<16,0>(v22, 0x30uLL);
+    std::_Deallocate<16,0>(v21, 0x30uLL);
   }
   ++a1[1];
-  v15 = (_QWORD *)*a1;
-  *(_QWORD *)(v14 + 8) = v8;
-  if ( (_QWORD *)v8 == v15 )
+  v14 = (_QWORD *)*a1;
+  *(_QWORD *)(v13 + 8) = v8;
+  if ( (_QWORD *)v8 == v14 )
   {
-    *v15 = v14;
-    v15[1] = v14;
-    v15[2] = v14;
-    *(_BYTE *)(v14 + 24) = 1;
+    *v14 = v13;
+    v14[1] = v13;
+    v14[2] = v13;
+    *(_BYTE *)(v13 + 24) = 1;
     goto LABEL_15;
   }
   if ( v6 )
   {
-    *(_QWORD *)v8 = v14;
-    if ( v8 == *v15 )
+    *(_QWORD *)v8 = v13;
+    if ( v8 == *v14 )
     {
-      *v15 = v14;
+      *v14 = v13;
     }
   }
   else
   {
-    *(_QWORD *)(v8 + 16) = v14;
-    if ( v8 == v15[2] )
+    *(_QWORD *)(v8 + 16) = v13;
+    if ( v8 == v14[2] )
     {
-      v15[2] = v14;
+      v14[2] = v13;
     }
   }
-  v16 = *(_QWORD *)(v14 + 8);
-  v17 = v14;
-  while ( !*(_BYTE *)(v16 + 24) )
+  v15 = *(_QWORD *)(v13 + 8);
+  v16 = v13;
+  while ( !*(_BYTE *)(v15 + 24) )
   {
-    v18 = *(_QWORD *)(v17 + 8);
-    v19 = *(__int64 **)(v18 + 8);
-    v20 = *v19;
-    if ( v18 == *v19 )
+    v17 = *(_QWORD *)(v16 + 8);
+    v18 = *(__int64 **)(v17 + 8);
+    v19 = *v18;
+    if ( v17 == *v18 )
     {
-      v20 = v19[2];
-      if ( !*(_BYTE *)(v20 + 24) )
+      v19 = v18[2];
+      if ( !*(_BYTE *)(v19 + 24) )
       {
         goto LABEL_36;
       }
-      if ( v17 == *(_QWORD *)(v18 + 16) )
+      if ( v16 == *(_QWORD *)(v17 + 16) )
       {
         std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IObjectCollection>>>>::_Lrotate(
           (__int64)a1,
-          *(_QWORD *)(v17 + 8),
-          v13,
-          *(_QWORD *)(v17 + 8));
+          *(_QWORD *)(v16 + 8));
       }
-      *(_BYTE *)(*(_QWORD *)(v17 + 8) + 24LL) = 1;
-      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v17 + 8) + 8LL) + 24LL) = 0;
+      *(_BYTE *)(*(_QWORD *)(v16 + 8) + 24LL) = 1;
+      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v16 + 8) + 8LL) + 24LL) = 0;
       std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,std::wstring>>>::_Rrotate(
         (__int64)a1,
-        *(_QWORD **)(*(_QWORD *)(v17 + 8) + 8LL));
+        *(_QWORD **)(*(_QWORD *)(v16 + 8) + 8LL));
     }
     else
     {
-      if ( !*(_BYTE *)(v20 + 24) )
+      if ( !*(_BYTE *)(v19 + 24) )
       {
 LABEL_36:
-        *(_BYTE *)(v18 + 24) = 1;
-        *(_BYTE *)(v20 + 24) = 1;
-        *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v17 + 8) + 8LL) + 24LL) = 0;
-        v17 = *(_QWORD *)(*(_QWORD *)(v17 + 8) + 8LL);
+        *(_BYTE *)(v17 + 24) = 1;
+        *(_BYTE *)(v19 + 24) = 1;
+        *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v16 + 8) + 8LL) + 24LL) = 0;
+        v16 = *(_QWORD *)(*(_QWORD *)(v16 + 8) + 8LL);
         goto LABEL_33;
       }
-      if ( v17 == *(_QWORD *)v18 )
+      if ( v16 == *(_QWORD *)v17 )
       {
         std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,std::wstring>>>::_Rrotate(
           (__int64)a1,
-          *(_QWORD **)(v17 + 8),
-          v13,
-          *(_QWORD *)(v17 + 8));
+          *(_QWORD **)(v16 + 8));
       }
-      *(_BYTE *)(*(_QWORD *)(v17 + 8) + 24LL) = 1;
-      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v17 + 8) + 8LL) + 24LL) = 0;
+      *(_BYTE *)(*(_QWORD *)(v16 + 8) + 24LL) = 1;
+      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v16 + 8) + 8LL) + 24LL) = 0;
       std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned long const,Microsoft::WRL::ComPtr<IObjectCollection>>>>::_Lrotate(
         (__int64)a1,
-        *(_QWORD *)(*(_QWORD *)(v17 + 8) + 8LL));
+        *(_QWORD *)(*(_QWORD *)(v16 + 8) + 8LL));
     }
 LABEL_33:
-    v16 = *(_QWORD *)(v17 + 8);
+    v15 = *(_QWORD *)(v16 + 8);
   }
-  *(_BYTE *)(v15[1] + 24LL) = 1;
+  *(_BYTE *)(v14[1] + 24LL) = 1;
 LABEL_15:
-  *(_QWORD *)a2 = v14;
+  *(_QWORD *)a2 = v13;
   *(_BYTE *)(a2 + 8) = 1;
   return a2;
 }

@@ -9,26 +9,21 @@
 
 __int64 __fastcall SetProcessTimerDelay(__int64 a1, unsigned int a2, unsigned int a3)
 {
-  int v7; // edx
+  __int64 v7; // rdx
   __int64 **v8; // rcx
-  __int64 v9; // r8
-  unsigned int v10; // ebx
-  int v11; // eax
-  __int64 *v12; // rdi
-  __int64 v13; // rax
-  __int64 v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  char v18; // bl
-  int v19; // edx
-  int v20; // ecx
-  __int64 v21; // r8
-  int v22; // edx
-  int v23; // ecx
-  __int64 v24; // r8
-  __int64 ***v25; // rdi
-  __int64 *v26; // rax
+  unsigned int v9; // ebx
+  int v10; // eax
+  __int64 *v11; // rdi
+  __int64 v12; // rax
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  char v15; // bl
+  __int64 v16; // rdx
+  __int64 v17; // rcx
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 ***v20; // rdi
+  __int64 *v21; // rax
 
   if ( a2 > 0x1B7740 )
   {
@@ -43,52 +38,52 @@ __int64 __fastcall SetProcessTimerDelay(__int64 a1, unsigned int a2, unsigned in
   {
     return 3221225659LL;
   }
-  v10 = a2 - *(_DWORD *)(a1 + 1012);
-  v11 = *(_DWORD *)(a1 + 1020);
+  v9 = a2 - *(_DWORD *)(a1 + 1012);
+  v10 = *(_DWORD *)(a1 + 1020);
   *(_DWORD *)(a1 + 1016) = a3;
-  *(_DWORD *)(a1 + 1020) = v10;
-  if ( v11 )
+  *(_DWORD *)(a1 + 1020) = v9;
+  if ( v10 )
   {
-    if ( v10 )
+    if ( v9 )
     {
       goto LABEL_11;
     }
-    v25 = (__int64 ***)(a1 + 1032);
-    v8 = *v25;
-    if ( (*v25)[1] == (__int64 *)v25 )
+    v20 = (__int64 ***)(a1 + 1032);
+    v8 = *v20;
+    if ( (*v20)[1] == (__int64 *)v20 )
     {
-      v26 = (__int64 *)v25[1];
-      if ( (__int64 ***)*v26 == v25 )
+      v21 = (__int64 *)v20[1];
+      if ( (__int64 ***)*v21 == v20 )
       {
-        *v26 = (__int64)v8;
-        v8[1] = v26;
+        *v21 = (__int64)v8;
+        v8[1] = v21;
         goto LABEL_11;
       }
     }
     goto LABEL_19;
   }
-  if ( v10 )
+  if ( v9 )
   {
-    v12 = (__int64 *)(a1 + 1032);
-    v13 = W32GetUserSessionState((_DWORD)v8, v7, v9) + 58688;
-    v8 = *(__int64 ***)(v13 + 8);
-    if ( *v8 == (__int64 *)v13 )
+    v11 = (__int64 *)(a1 + 1032);
+    v12 = W32GetUserSessionState(v8, v7) + 58688;
+    v8 = *(__int64 ***)(v12 + 8);
+    if ( *v8 == (__int64 *)v12 )
     {
-      *v12 = v13;
-      v12[1] = (__int64)v8;
-      *v8 = v12;
-      *(_QWORD *)(v13 + 8) = v12;
+      *v11 = v12;
+      v11[1] = (__int64)v8;
+      *v8 = v11;
+      *(_QWORD *)(v12 + 8) = v11;
       goto LABEL_11;
     }
 LABEL_19:
     __fastfail(3u);
   }
 LABEL_11:
-  if ( !*(_BYTE *)(W32GetUserSessionState((_DWORD)v8, v7, v9) + 63848) )
+  if ( !*(_BYTE *)(W32GetUserSessionState(v8, v7) + 63848) )
   {
-    v18 = CRitTimerScanWakeSystem::SignalRitTimerScanWakeEvent(v15, v14, v16, v17);
-    *(_BYTE *)(W32GetUserSessionState(v20, v19, v21) + 19856) = v18;
-    if ( *(_BYTE *)(W32GetUserSessionState(v23, v22, v24) + 19856) != 1 )
+    v15 = CRitTimerScanWakeSystem::SignalRitTimerScanWakeEvent(v14, v13);
+    *(_BYTE *)(W32GetUserSessionState(v17, v16) + 19856) = v15;
+    if ( *(_BYTE *)(W32GetUserSessionState(v19, v18) + 19856) != 1 )
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2070);
     }

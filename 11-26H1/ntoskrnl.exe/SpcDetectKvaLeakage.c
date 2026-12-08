@@ -13,31 +13,29 @@ char __fastcall SpcDetectKvaLeakage(ULONG_PTR BugCheckParameter2, _BYTE *a2)
 {
   ULONG_PTR v2; // rdi
   ULONG_PTR v5; // rcx
-  __int64 v6; // r8
-  __int64 v15; // rdx
-  char v16; // dl
-  int v18[8]; // [rsp+30h] [rbp-20h] BYREF
-  char v19; // [rsp+80h] [rbp+30h] BYREF
-  unsigned int v20; // [rsp+88h] [rbp+38h] BYREF
+  char v14; // dl
+  int v16[8]; // [rsp+30h] [rbp-20h] BYREF
+  char v17; // [rsp+80h] [rbp+30h] BYREF
+  unsigned int v18; // [rsp+88h] [rbp+38h] BYREF
 
   v2 = (unsigned int)BugCheckParameter2;
-  v19 = 0;
-  v18[0] = 0;
-  v20 = 0;
-  LOBYTE(_RAX) = RtlGetProcessorSignature(&v19, v18, (int *)&v20, 0LL);
-  if ( v19 == 2 )
+  v17 = 0;
+  v16[0] = 0;
+  v18 = 0;
+  LOBYTE(_RAX) = RtlGetProcessorSignature(&v17, v16, (int *)&v18, 0LL);
+  if ( v17 == 2 )
   {
-    if ( v18[0] == 6 && v20 <= 0x36 )
+    if ( v16[0] == 6 && v18 <= 0x36 )
     {
-      LOBYTE(_RAX) = v20;
+      LOBYTE(_RAX) = v18;
       v5 = 0x6000C010000000LL;
-      if ( _bittest64((const __int64 *)&v5, v20) )
+      if ( _bittest64((const __int64 *)&v5, v18) )
       {
         goto LABEL_16;
       }
     }
   }
-  else if ( v19 != 3 || v18[0] == 6 && v20 == 13 )
+  else if ( v17 != 3 || v16[0] == 6 && v18 == 13 )
   {
     goto LABEL_16;
   }
@@ -49,8 +47,7 @@ char __fastcall SpcDetectKvaLeakage(ULONG_PTR BugCheckParameter2, _BYTE *a2)
   }
   _RAX = 7LL;
   __asm { cpuid }
-  if ( (_RDX & 0x20000000) == 0
-    || (_RAX = __readmsr(0x10Au), v15 = (unsigned __int64)HIDWORD(_RAX) << 32, (_RAX & 1) == 0) )
+  if ( (_RDX & 0x20000000) == 0 || (_RAX = __readmsr(0x10Au), (_RAX & 1) == 0) )
   {
 LABEL_36:
     if ( !(_DWORD)v2 )
@@ -77,9 +74,8 @@ LABEL_37:
   }
   else
   {
-    LOBYTE(v15) = (KeFeatureBits2 & 0x28) == 8;
-    LOBYTE(_RAX) = SpcIsFbClearSupported(v5, v15, v6);
-    LOBYTE(_RAX) = v16 | _RAX;
+    LOBYTE(_RAX) = SpcIsFbClearSupported();
+    LOBYTE(_RAX) = v14 | _RAX;
   }
   if ( (_BYTE)_RAX )
   {
@@ -110,7 +106,7 @@ LABEL_16:
     SpcKvaLeakageSimulated = 1;
   }
 LABEL_30:
-  if ( v19 != 2 || (KeFeatureBits2 & 0x10) != 0 )
+  if ( v17 != 2 || (KeFeatureBits2 & 0x10) != 0 )
   {
     if ( !(_DWORD)v2 )
     {

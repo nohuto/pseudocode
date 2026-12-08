@@ -73,6 +73,6 @@ void __stdcall SeExamineGlobalSacl(
       }
     }
     ExReleaseResourceLite(&SepRmGlobalSaclLock);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
 }

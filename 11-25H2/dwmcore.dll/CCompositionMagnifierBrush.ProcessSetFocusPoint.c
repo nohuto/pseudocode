@@ -36,7 +36,7 @@ __int64 __fastcall CCompositionMagnifierBrush::ProcessSetFocusPoint(
         v9 = *((_DWORD *)this + 49),
         v11 = v8,
         v12 = v9,
-        operator!=(&v11, (float *)&v13, (__int64)v5, (__int64)v4)) )
+        operator!=(&v11, (float *)&v13)) )
   {
     *(_QWORD *)v5 = *(_QWORD *)v4;
     if ( v5[8] == v3 )

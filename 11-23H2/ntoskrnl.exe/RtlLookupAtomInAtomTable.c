@@ -14,16 +14,14 @@
 
 NTSTATUS RtlLookupAtomInAtomTable(PVOID AtomTableHandle, PCWSTR AtomName, PRTL_ATOM Atom)
 {
-  __int64 v6; // r8
-  __int64 v7; // r8
-  unsigned __int64 v8; // rdi
-  USHORT v9; // ax
-  NTSTATUS v11; // [rsp+40h] [rbp-38h]
-  unsigned __int64 v12; // [rsp+48h] [rbp-30h] BYREF
-  _QWORD v13[5]; // [rsp+50h] [rbp-28h] BYREF
+  unsigned __int64 v6; // rdi
+  USHORT v7; // ax
+  NTSTATUS v9; // [rsp+40h] [rbp-38h]
+  unsigned __int64 v10; // [rsp+48h] [rbp-30h] BYREF
+  _QWORD v11[5]; // [rsp+50h] [rbp-28h] BYREF
   USHORT IntegerAtom; // [rsp+98h] [rbp+20h] BYREF
 
-  v12 = 0LL;
+  v10 = 0LL;
   IntegerAtom = 0;
   if ( !RtlpLockAtomTable((__int64)AtomTableHandle) )
   {
@@ -31,16 +29,16 @@ NTSTATUS RtlLookupAtomInAtomTable(PVOID AtomTableHandle, PCWSTR AtomName, PRTL_A
   }
   if ( RtlGetIntegerAtom(AtomName, &IntegerAtom) )
   {
-    v9 = IntegerAtom;
+    v7 = IntegerAtom;
     if ( IntegerAtom < 0xC000u )
     {
-      v11 = 0;
+      v9 = 0;
     }
     else
     {
-      v9 = 0;
+      v7 = 0;
       IntegerAtom = 0;
-      v11 = STATUS_INVALID_PARAMETER;
+      v9 = STATUS_INVALID_PARAMETER;
     }
     if ( !Atom )
     {
@@ -50,30 +48,29 @@ NTSTATUS RtlLookupAtomInAtomTable(PVOID AtomTableHandle, PCWSTR AtomName, PRTL_A
   }
   if ( !*AtomName )
   {
-    v11 = STATUS_OBJECT_NAME_INVALID;
+    v9 = STATUS_OBJECT_NAME_INVALID;
     goto LABEL_18;
   }
-  LOBYTE(v6) = 1;
-  v11 = RtlpHashStringToAtom((__int64)AtomTableHandle, (unsigned __int64)AtomName, v6, 0LL, 0LL, v13, &v12);
-  if ( v11 >= 0 )
+  v9 = RtlpHashStringToAtom((__int64)AtomTableHandle, (unsigned __int64)AtomName, 1, 0LL, 0LL, v11, &v10);
+  if ( v9 >= 0 )
   {
-    v8 = v12;
-    if ( !v12 )
+    v6 = v10;
+    if ( !v10 )
     {
-      v11 = STATUS_OBJECT_NAME_NOT_FOUND;
+      v9 = STATUS_OBJECT_NAME_NOT_FOUND;
       goto LABEL_18;
     }
-    if ( !RtlpAtomMapAtomToHandleEntry((__int64)AtomTableHandle, *(unsigned __int16 *)(v12 + 8), v7) )
+    if ( !RtlpAtomMapAtomToHandleEntry((__int64)AtomTableHandle, *(unsigned __int16 *)(v10 + 8)) )
     {
-      v11 = STATUS_INVALID_HANDLE;
+      v9 = STATUS_INVALID_HANDLE;
       goto LABEL_18;
     }
-    v11 = 0;
+    v9 = 0;
     if ( Atom )
     {
-      v9 = *(_WORD *)(v8 + 10);
+      v7 = *(_WORD *)(v6 + 10);
 LABEL_9:
-      *Atom = v9;
+      *Atom = v7;
     }
   }
 LABEL_18:
@@ -83,5 +80,5 @@ LABEL_18:
   }
   KeAbPostRelease((ULONG_PTR)AtomTableHandle + 8);
   KeLeaveCriticalRegion();
-  return v11;
+  return v9;
 }

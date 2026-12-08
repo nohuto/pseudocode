@@ -24,8 +24,8 @@ __int64 __fastcall MiMarkRetpolineBits(__int64 a1, __int64 a2, int a3)
   unsigned int v8; // ebp
   struct _KTHREAD *Lock; // r14
 
-  v5 = MiAddressToRetpolineBit(a1, a2);
-  v7 = MiAddressToRetpolineBit((v4 + 0xFFFF + v6) & 0xFFFFFFFFFFFF0000uLL, v4 + 0xFFFF);
+  v5 = MiAddressToRetpolineBit(a1);
+  v7 = MiAddressToRetpolineBit((v4 + 0xFFFF + v6) & 0xFFFFFFFFFFFF0000uLL);
   v8 = 0;
   Lock = MmAcquireLoadLock();
   if ( a3 || RtlAreBitsClearEx((unsigned __int64 *)&stru_140E2D510.WaitBlock[2].WaitListEntry.Blink, v5, v7 - v5) )

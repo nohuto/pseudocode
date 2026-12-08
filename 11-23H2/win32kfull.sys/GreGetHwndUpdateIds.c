@@ -18,11 +18,9 @@ __int64 __fastcall GreGetHwndUpdateIds(Gre::Base *a1, _QWORD *a2, _QWORD *a3)
   __int64 v10; // rcx
   __int64 v11; // rbx
   SFMLOGICALSURFACE *v12; // rsi
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  char v15; // al
-  __int64 v16; // rcx
-  __int64 v18; // [rsp+68h] [rbp+20h] BYREF
+  char v13; // al
+  __int64 v14; // rcx
+  __int64 v16; // [rsp+68h] [rbp+20h] BYREF
 
   v6 = -1071775733;
   if ( IsDwmActive(a1) )
@@ -32,12 +30,12 @@ __int64 __fastcall GreGetHwndUpdateIds(Gre::Base *a1, _QWORD *a2, _QWORD *a3)
     EtwTraceGreLockAcquireSemaphoreShared((__int64)L"GreBaseGlobals.hsemDwmState", *((_QWORD *)v8 + 9));
     if ( IsDwmActive(v9) )
     {
-      DWMALTSPRITEREF::DWMALTSPRITEREF((DWMALTSPRITEREF *)&v18, (HWND)a1, 0LL);
-      v11 = v18;
-      if ( v18 )
+      DWMALTSPRITEREF::DWMALTSPRITEREF((DWMALTSPRITEREF *)&v16, (HWND)a1, 0LL);
+      v11 = v16;
+      if ( v16 )
       {
-        v12 = *(SFMLOGICALSURFACE **)(v18 + 144);
-        if ( v18 != -88 )
+        v12 = *(SFMLOGICALSURFACE **)(v16 + 144);
+        if ( v16 != -88 )
         {
           KeEnterCriticalRegion();
           GreAcquirePushLockShared(v11 + 88);
@@ -46,13 +44,13 @@ __int64 __fastcall GreGetHwndUpdateIds(Gre::Base *a1, _QWORD *a2, _QWORD *a3)
           && *((_QWORD *)v12 + 23)
           && (unsigned int)SFMLOGICALSURFACE::bDeviceBitmap(v12) )
         {
-          v15 = SFMLOGICALSURFACE::uiDxPresentFlags(v12, v13, v14);
-          v16 = *(unsigned int *)(*((_QWORD *)v12 + 23) + 68LL);
-          if ( (v15 & 2) != 0 )
+          v13 = SFMLOGICALSURFACE::uiDxPresentFlags(v12);
+          v14 = *(unsigned int *)(*((_QWORD *)v12 + 23) + 68LL);
+          if ( (v13 & 2) != 0 )
           {
-            v16 |= 0x8000000000000000uLL;
+            v14 |= 0x8000000000000000uLL;
           }
-          *a2 = v16;
+          *a2 = v14;
           v6 = 0;
           *a3 = *((_QWORD *)v12 + 35);
         }

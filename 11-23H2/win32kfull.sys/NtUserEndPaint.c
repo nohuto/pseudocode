@@ -142,7 +142,7 @@ LABEL_28:
           }
           if ( (v17 & 0x200A0381) != 0 || (v20 & 0xC40000) != 0 )
           {
-            WindowMargins::CheckForChanges((struct tagWND *)v6, 1LL);
+            WindowMargins::CheckForChanges((struct tagWND *)v6, 1);
           }
           goto LABEL_9;
         }
@@ -197,7 +197,7 @@ LABEL_39:
           }
           if ( (v31 & 0xC40000) != 0 || (v28 & 0x200A0381) != 0 )
           {
-            WindowMargins::CheckForChanges((struct tagWND *)v6, 1LL);
+            WindowMargins::CheckForChanges((struct tagWND *)v6, 1);
           }
           goto LABEL_13;
         }

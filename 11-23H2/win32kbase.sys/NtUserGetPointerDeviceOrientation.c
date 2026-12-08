@@ -21,7 +21,7 @@ __int64 __fastcall NtUserGetPointerDeviceOrientation(__int64 a1, _DWORD *a2)
   int v11; // [rsp+70h] [rbp+18h] BYREF
   int v12; // [rsp+78h] [rbp+20h]
 
-  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
+  PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   v4 = 1;
   v12 = 1;
   v5 = 0;

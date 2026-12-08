@@ -36,7 +36,7 @@ _BYTE *__fastcall RtlpHpVaMgrRegionAllocate(__int64 a1)
   v9 = v2;
   if ( v2 )
   {
-    RtlpHpEnvFreeVA(&v9, &v8, 0x8000LL);
+    RtlpHpEnvFreeVA(&v9, &v8, 0x8000);
   }
   return v4;
 }

@@ -14,47 +14,45 @@
 void __fastcall FileExplorerTelemetryCommon::TraceDeferredWithSyncCapture<_lambda_bd25f92f57fa1fc91e904174f91d3684_,_lambda_6b2f0bb6bfa842853de3d2327e2d5be9_>(
         __int64 a1)
 {
-  DWORD CurrentThreadId; // eax
-  __int64 *v2; // rdi
-  unsigned int v3; // r8d
-  FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext *v4; // rbx
+  __int64 *v1; // rdi
+  unsigned int v2; // r8d
+  FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext *v3; // rbx
+  void **v4; // rbx
   void **v5; // rbx
-  void **v6; // rbx
-  __int64 v7; // [rsp+20h] [rbp-38h] BYREF
-  FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext *v8[2]; // [rsp+28h] [rbp-30h] BYREF
-  FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext *v9; // [rsp+38h] [rbp-20h] BYREF
+  __int64 v6; // [rsp+20h] [rbp-38h] BYREF
+  FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext *v7[2]; // [rsp+28h] [rbp-30h] BYREF
+  FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext *v8; // [rsp+38h] [rbp-20h] BYREF
 
-  _lambda_bd25f92f57fa1fc91e904174f91d3684_::operator()(a1, (GUID **)&v9);
-  if ( v9 )
+  _lambda_bd25f92f57fa1fc91e904174f91d3684_::operator()(a1, (GUID **)&v8);
+  if ( v8 )
   {
-    CurrentThreadId = GetCurrentThreadId();
-    v2 = (__int64 *)wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
-                      &v7,
-                      (__int64 *)&v9,
-                      CurrentThreadId);
-    wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(v8, v2);
+    GetCurrentThreadId();
+    v1 = (__int64 *)wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
+                      &v6,
+                      (__int64 *)&v8);
+    wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(v7, v1);
     FileExplorerTelemetryCommon::details::QueueDeferredTraceWork<_lambda_2def4ccacff58dc0da180ad4b5e56bd5_>(
-      (__int64 *)v8,
-      v3);
-    v4 = v8[0];
-    if ( v8[0] )
+      (__int64 *)v7,
+      v2);
+    v3 = v7[0];
+    if ( v7[0] )
     {
-      FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext::~ActionSourceContext((void **)v8[0]);
+      FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext::~ActionSourceContext((void **)v7[0]);
+      operator delete(v3, (const struct std::nothrow_t *)0xF8);
+    }
+    v4 = (void **)*v1;
+    *v1 = 0LL;
+    if ( v4 )
+    {
+      FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext::~ActionSourceContext(v4);
       operator delete(v4, (const struct std::nothrow_t *)0xF8);
     }
-    v5 = (void **)*v2;
-    *v2 = 0LL;
+    v5 = (void **)v8;
+    v8 = 0LL;
     if ( v5 )
     {
       FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext::~ActionSourceContext(v5);
       operator delete(v5, (const struct std::nothrow_t *)0xF8);
-    }
-    v6 = (void **)v9;
-    v9 = 0LL;
-    if ( v6 )
-    {
-      FileExplorerTelemetryCommon::ActionSourceTelemetry::ActionSourceContext::~ActionSourceContext(v6);
-      operator delete(v6, (const struct std::nothrow_t *)0xF8);
     }
   }
 }

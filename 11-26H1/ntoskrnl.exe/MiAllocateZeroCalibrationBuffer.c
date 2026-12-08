@@ -20,8 +20,8 @@ void __fastcall MiAllocateZeroCalibrationBuffer(_QWORD *a1, __int64 a2, int a3, 
   _QWORD *v13; // r14
   __int64 v14; // r13
   _QWORD *PagesForMdl; // rax
-  unsigned __int64 v16; // rax
-  unsigned __int64 v17; // rbx
+  __int64 v16; // rax
+  __int64 v17; // rbx
   _QWORD *v18; // rdi
   _QWORD *i; // r8
   _QWORD *v20; // rbp
@@ -84,6 +84,6 @@ LABEL_14:
       v18 += v21;
     }
     a1[36] = v13;
-    a1[34] = (__int64)(v17 << 25) >> 16;
+    a1[34] = v17 << 25 >> 16;
   }
 }

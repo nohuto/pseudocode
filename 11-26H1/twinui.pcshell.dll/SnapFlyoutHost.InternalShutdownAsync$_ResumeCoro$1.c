@@ -32,18 +32,15 @@ void __fastcall SnapFlyoutHost::InternalShutdownAsync__ResumeCoro_1(char *a1)
   __int64 *v4; // rcx
   _QWORD **v5; // rdi
   __int64 *v6; // rbx
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // rbx
-  __int64 v10; // rcx
-  char *v11; // rdi
-  __int64 v12; // rdx
-  std::_Ref_count_base *v13; // rcx
-  __int64 v14; // rsi
-  __int64 v15; // rdi
-  _QWORD *v16; // rbx
-  __int64 v17; // rcx
-  std::_Ref_count_base *v18; // rcx
+  __int64 v7; // rbx
+  __int64 v8; // rcx
+  char *v9; // rdi
+  std::_Ref_count_base *v10; // rcx
+  __int64 v11; // rsi
+  __int64 v12; // rdi
+  _QWORD *v13; // rbx
+  __int64 v14; // rcx
+  std::_Ref_count_base *v15; // rcx
 
   try
   {
@@ -80,68 +77,66 @@ void __fastcall SnapFlyoutHost::InternalShutdownAsync__ResumeCoro_1(char *a1)
         winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)a1 + 2, (struct IUnknown *)a1 + 7);
         if ( *((_QWORD *)a1 + 7) )
         {
-          v9 = *((_QWORD *)a1 + 15);
-          wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)a1 + 8, (RTL_SRWLOCK *)(v9 + 176));
-          if ( *((_DWORD *)a1 + 3) == *(_DWORD *)(v9 + 48) )
+          v7 = *((_QWORD *)a1 + 15);
+          wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)a1 + 8, (RTL_SRWLOCK *)(v7 + 176));
+          if ( *((_DWORD *)a1 + 3) == *(_DWORD *)(v7 + 48) )
           {
-            if ( *(_QWORD *)(v9 + 152) )
+            if ( *(_QWORD *)(v7 + 152) )
             {
-              WindowDragInputProvider::EndWindowDrag(*(WindowDragInputProvider **)(v9 + 112));
+              WindowDragInputProvider::EndWindowDrag(*(WindowDragInputProvider **)(v7 + 112));
               SnapFlyoutHost::TryGetVisibleFlyoutInstance<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>>(
-                v9,
+                v7,
                 (_QWORD *)a1 + 9);
-              v10 = *((_QWORD *)a1 + 9);
-              if ( v10 )
+              v8 = *((_QWORD *)a1 + 9);
+              if ( v8 )
               {
-                winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::Shutdown(*(winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance **)(v10 + 8));
+                winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::Shutdown(*(winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance **)(v8 + 8));
               }
               else
               {
-                v11 = a1 + 88;
-                *((_QWORD *)a1 + 11) = **(_QWORD **)(v9 + 144);
-                while ( !*(_BYTE *)(*(_QWORD *)v11 + 25LL) )
+                v9 = a1 + 88;
+                *((_QWORD *)a1 + 11) = **(_QWORD **)(v7 + 144);
+                while ( !*(_BYTE *)(*(_QWORD *)v9 + 25LL) )
                 {
-                  _lambda_eb21f5065b31fe54e3e22ffca6c3b9a9_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics *)(*(_QWORD *)v11 + 40LL));
-                  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++(
-                    (_QWORD *)a1 + 11,
-                    v12);
+                  _lambda_eb21f5065b31fe54e3e22ffca6c3b9a9_::_lambda_invoker_cdecl_((const struct winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics *)(*(_QWORD *)v9 + 40LL));
+                  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,winrt::hstring>>>,std::_Iterator_base0>::operator++((_QWORD *)a1 + 11);
                 }
               }
-              v13 = (std::_Ref_count_base *)*((_QWORD *)a1 + 10);
-              if ( v13 )
+              v10 = (std::_Ref_count_base *)*((_QWORD *)a1 + 10);
+              if ( v10 )
               {
-                std::_Ref_count_base::_Decref(v13);
+                std::_Ref_count_base::_Decref(v10);
               }
-              v14 = v9;
-              v15 = v9 + 144;
-              v16 = *(_QWORD **)(v9 + 144);
+              v11 = v7;
+              v12 = v7 + 144;
+              v13 = *(_QWORD **)(v7 + 144);
               std::_Tree_val<std::_Tree_simple_types<std::pair<HMONITOR__ * const,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<HMONITOR__ * const,winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstance>,void *>>>(
-                v15,
-                v15,
-                v16[1]);
-              v16[1] = v16;
-              *v16 = v16;
-              v16[2] = v16;
-              *(_QWORD *)(v15 + 8) = 0LL;
-              *(_DWORD *)(v14 + 120) = 0;
-              *(_QWORD *)(v14 + 128) = 0LL;
+                v12,
+                v12,
+                v13[1]);
+              v13[1] = v13;
+              *v13 = v13;
+              v13[2] = v13;
+              *(_QWORD *)(v12 + 8) = 0LL;
+              *(_DWORD *)(v11 + 120) = 0;
+              *(_QWORD *)(v11 + 128) = 0LL;
             }
             else
             {
-              SnapFlyoutHost::CancelInvokeTimer(v9);
-              SnapFlyoutHost::CancelDismissTimer(v9);
+              SnapFlyoutHost::CancelInvokeTimer(v7);
+              SnapFlyoutHost::CancelDismissTimer(v7);
               SnapFlyoutHost::TryGetVisibleFlyoutInstance<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>>(
-                v9,
+                v7,
                 (_QWORD *)a1 + 12);
-              v17 = *((_QWORD *)a1 + 12);
-              if ( v17 )
+              v14 = *((_QWORD *)a1 + 12);
+              if ( v14 )
               {
-                winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::Shutdown(*(winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance **)(v17 + 8));
+                winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::Shutdown(*(winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance **)(v14 + 8));
               }
-              v18 = (std::_Ref_count_base *)*((_QWORD *)a1 + 13);
-              if ( v18 )
+              v15 = (std::_Ref_count_base *)*((_QWORD *)a1 + 13);
+              if ( v15 )
               {
-                std::_Ref_count_base::_Decref(v18);
+                std::_Ref_count_base::_Decref(v15);
               }
             }
           }
@@ -149,10 +144,7 @@ void __fastcall SnapFlyoutHost::InternalShutdownAsync__ResumeCoro_1(char *a1)
           v5 = (_QWORD **)(a1 + 56);
           v6 = (__int64 *)(a1 + 16);
         }
-        winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-          v5,
-          v7,
-          v8);
+        winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(v5);
         if ( *v6 )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v6);

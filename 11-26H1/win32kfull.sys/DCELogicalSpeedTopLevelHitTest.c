@@ -7,66 +7,65 @@
  *     IsWindowUnderActiveLockScreen
  */
 
-struct tagWND *__fastcall DCELogicalSpeedTopLevelHitTest(struct tagPOINT *a1, unsigned int a2, __int64 a3)
+struct tagWND *__fastcall DCELogicalSpeedTopLevelHitTest(struct tagPOINT *a1, __int64 a2)
 {
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rbx
+  unsigned int v2; // edi
+  __int64 v4; // rbx
   struct tagWND *i; // rbx
-  __int64 v9; // rcx
-  unsigned int v11; // ecx
-  int v12; // eax
-  __int64 v13; // rax
-  struct tagPOINT v14; // rdx
-  __int64 v15; // rcx
-  __int64 v16; // rcx
-  struct tagPOINT v17; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v6; // rcx
+  unsigned int v8; // ecx
+  int v9; // eax
+  __int64 v10; // rax
+  struct tagPOINT v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rcx
+  struct tagPOINT v14; // [rsp+40h] [rbp+18h] BYREF
 
-  v5 = *(_QWORD *)(W32GetUserSessionState((_DWORD)a1, a2, a3) + 20312);
-  v7 = *(_QWORD *)(*(_QWORD *)(v5 + 8) + 24LL);
-  if ( v7 )
+  v2 = a2;
+  v4 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20312) + 8LL) + 24LL);
+  if ( v4 )
   {
-    for ( i = *(struct tagWND **)(v7 + 112); ; i = (struct tagWND *)*((_QWORD *)i + 11) )
+    for ( i = *(struct tagWND **)(v4 + 112); ; i = (struct tagWND *)*((_QWORD *)i + 11) )
     {
       if ( !i )
       {
         return i;
       }
-      v9 = *((_QWORD *)i + 5);
-      v17 = *a1;
-      if ( (*(_BYTE *)(v9 + 31) & 0x10) != 0 )
+      v6 = *((_QWORD *)i + 5);
+      v14 = *a1;
+      if ( (*(_BYTE *)(v6 + 31) & 0x10) != 0 )
       {
-        v11 = *(unsigned __int8 *)(v9 + 233);
-        v12 = (v11 >> 4) & 2 | 1;
-        if ( (v11 & 0x40) == 0 )
+        v8 = *(unsigned __int8 *)(v6 + 233);
+        v9 = (v8 >> 4) & 2 | 1;
+        if ( (v8 & 0x40) == 0 )
         {
-          v12 = (v11 >> 4) & 2;
+          v9 = (v8 >> 4) & 2;
         }
-        if ( !v12 && !(unsigned int)IsWindowUnderActiveLockScreen((__int64)i, (v11 >> 4) & 2, v5, v6) )
+        if ( !v9 && !(unsigned int)IsWindowUnderActiveLockScreen((__int64)i, (v8 >> 4) & 2) )
         {
-          if ( (((unsigned __int16)(a2 >> 8) ^ (unsigned __int16)(*(_DWORD *)(*((_QWORD *)i + 5) + 288LL) >> 8)) & 0x1FF) != 0 )
+          if ( (((unsigned __int16)(v2 >> 8) ^ (unsigned __int16)(*(_DWORD *)(*((_QWORD *)i + 5) + 288LL) >> 8)) & 0x1FF) != 0 )
           {
-            LogicalToPhysicalDPIPoint((__int64)&v17, (__int64)&v17, a2, 0LL);
-            PhysicalToLogicalDPIPoint((__int64)&v17, (__int64)&v17, *(unsigned int *)(*((_QWORD *)i + 5) + 288LL), 0LL);
+            LogicalToPhysicalDPIPoint((__int64)&v14, (__int64)&v14, v2, 0LL);
+            PhysicalToLogicalDPIPoint((__int64)&v14, (__int64)&v14, *(unsigned int *)(*((_QWORD *)i + 5) + 288LL), 0LL);
           }
-          v13 = *((_QWORD *)i + 5);
-          v14 = v17;
-          if ( v17.x >= *(_DWORD *)(v13 + 88)
-            && v17.x < *(_DWORD *)(v13 + 96)
-            && v17.y >= *(_DWORD *)(v13 + 92)
-            && v17.y < *(_DWORD *)(v13 + 100) )
+          v10 = *((_QWORD *)i + 5);
+          v11 = v14;
+          if ( v14.x >= *(_DWORD *)(v10 + 88)
+            && v14.x < *(_DWORD *)(v10 + 96)
+            && v14.y >= *(_DWORD *)(v10 + 92)
+            && v14.y < *(_DWORD *)(v10 + 100) )
           {
-            v15 = *(_QWORD *)(v13 + 168);
-            if ( v15 )
+            v12 = *(_QWORD *)(v10 + 168);
+            if ( v12 )
             {
-              if ( !(unsigned int)GrePtInRegion(v15, *(_QWORD *)&v17, (unsigned int)v17.y) )
+              if ( !(unsigned int)GrePtInRegion(v12, *(_QWORD *)&v14, (unsigned int)v14.y) )
               {
                 continue;
               }
-              v14 = v17;
+              v11 = v14;
             }
-            v16 = *((_QWORD *)i + 5);
-            if ( (*(_BYTE *)(v16 + 26) & 8) == 0 || (*(_DWORD *)(v16 + 232) & 2) != 0 || DCELayerHitTest(i, v14) )
+            v13 = *((_QWORD *)i + 5);
+            if ( (*(_BYTE *)(v13 + 26) & 8) == 0 || (*(_DWORD *)(v13 + 232) & 2) != 0 || DCELayerHitTest(i, v11) )
             {
               return i;
             }

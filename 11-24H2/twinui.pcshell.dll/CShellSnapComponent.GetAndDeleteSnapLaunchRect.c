@@ -26,50 +26,47 @@ __int64 __fastcall CShellSnapComponent::GetAndDeleteSnapLaunchRect(
   int v9; // r10d
   int v10; // eax
   int v11; // r9d
-  __int64 v12; // r9
-  __int64 v13; // rdx
-  volatile signed __int32 *v14; // [rsp+20h] [rbp-38h] BYREF
-  RTL_SRWLOCK *v15; // [rsp+28h] [rbp-30h] BYREF
-  _QWORD v16[5]; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v12; // rdx
+  volatile signed __int32 *v13; // [rsp+20h] [rbp-38h] BYREF
+  RTL_SRWLOCK *v14; // [rsp+28h] [rbp-30h] BYREF
+  _QWORD v15[5]; // [rsp+30h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
-  v15 = a2;
+  v14 = a2;
   try
   {
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_SnapLauncherAPI>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_SnapLauncherAPI>::GetImpl'::`2'::impl);
-    v14 = 0LL;
-    winrt::hstring::operator=(&v14, (__int64 *)&v15);
-    wil::AcquireSRWLockExclusive(&v15, this + 176);
+    v13 = 0LL;
+    winrt::hstring::operator=(&v13, (__int64 *)&v14);
+    wil::AcquireSRWLockExclusive(&v14, this + 176);
     std::_Hash<std::_Umap_traits<winrt::hstring,CShellSnapComponent::SnapLaunchData,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,CShellSnapComponent::SnapLaunchData>>,0>>::find<void>(
       &this[213].Ptr,
-      v16,
-      (__int64 *)&v14);
-    v5 = v16[0];
-    if ( (PVOID)v16[0] == this[214].Ptr )
+      v15,
+      (__int64 *)&v13);
+    v5 = v15[0];
+    if ( (PVOID)v15[0] == this[214].Ptr )
     {
-      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v15);
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v14);
+      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v14);
+      winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
       result = 2147943568LL;
     }
     else
     {
-      v8 = *(_DWORD *)(v16[0] + 24LL);
-      v9 = *(_DWORD *)(v16[0] + 28LL);
-      v10 = *(_DWORD *)(v16[0] + 32LL);
-      v11 = *(_DWORD *)(v16[0] + 36LL);
+      v8 = *(_DWORD *)(v15[0] + 24LL);
+      v9 = *(_DWORD *)(v15[0] + 28LL);
+      v10 = *(_DWORD *)(v15[0] + 32LL);
+      v11 = *(_DWORD *)(v15[0] + 36LL);
       *(float *)a3 = (float)v8;
       *((float *)a3 + 1) = (float)v9;
       *((float *)a3 + 2) = (float)(v10 - v8);
-      v12 = (unsigned int)(v11 - v9);
-      *((float *)a3 + 3) = (float)(int)v12;
+      *((float *)a3 + 3) = (float)(v11 - v9);
       std::_Hash<std::_Umap_traits<winrt::hstring,CShellSnapComponent::SnapLaunchData,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,CShellSnapComponent::SnapLaunchData>>,0>>::erase<std::_List_iterator<std::_List_val<std::_List_simple_types<std::pair<winrt::hstring const,CShellSnapComponent::SnapLaunchData>>>>,0>(
         &this[213].Ptr,
-        v16,
-        v5,
-        v12);
-      CShellSnapComponent::UpdateLaunchSnappedBehavior((__int64)&this[-16], v13);
-      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v15);
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v14);
+        v15,
+        v5);
+      CShellSnapComponent::UpdateLaunchSnappedBehavior((__int64)&this[-16], v12);
+      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v14);
+      winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
       result = 0LL;
     }
   }

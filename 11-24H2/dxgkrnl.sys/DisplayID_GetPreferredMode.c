@@ -35,7 +35,7 @@ __int64 __fastcall DisplayID_GetPreferredMode(const struct DisplayIDObj *a1, str
     return 3223126019LL;
   }
   v18 = 0LL;
-  result = DisplayID_GetFirstType7Desc((unsigned __int64)a1, &v18);
+  result = DisplayID_GetFirstType7Desc(a1, &v18);
   if ( (int)result >= 0 )
   {
     v16 = v18;

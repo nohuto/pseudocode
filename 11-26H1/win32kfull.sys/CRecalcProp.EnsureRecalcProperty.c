@@ -11,81 +11,77 @@
  *     WPP_RECORDER_AND_TRACE_SF_q
  */
 
-struct CRecalcProp *__fastcall CRecalcProp::EnsureRecalcProperty(struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+struct CRecalcProp *__fastcall CRecalcProp::EnsureRecalcProperty(struct tagWND *a1, __int64 a2)
 {
   struct CRecalcProp *result; // rax
-  CWindowProp *v6; // rax
+  CWindowProp *v4; // rax
+  __int64 v5; // rdx
+  CWindowProp *v6; // rsi
   __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  CWindowProp *v10; // rsi
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  char v14; // di
-  char v15; // bp
-  __int64 v16; // rbx
+  char v8; // di
+  char v9; // bp
+  __int64 v10; // rbx
   __int64 UserSessionState; // rax
-  char v18; // di
-  char v19; // si
-  __int64 v20; // rbx
-  __int64 v21; // rax
+  char v12; // di
+  char v13; // si
+  __int64 v14; // rbx
+  __int64 v15; // rax
 
-  result = CRecalcProp::GetRecalcProperty(a1, a2, a3, a4);
+  result = CRecalcProp::GetRecalcProperty(a1, a2);
   if ( !result )
   {
-    v6 = (CWindowProp *)Win32AllocPoolZInit(104LL, 1920168789LL);
-    v10 = v6;
-    if ( v6 )
+    v4 = (CWindowProp *)Win32AllocPoolZInit(104LL, 1920168789LL);
+    v6 = v4;
+    if ( v4 )
     {
-      memset_0(v6, 0, 0x68uLL);
-      *(_QWORD *)v10 = &CRecalcProp::`vftable';
-      if ( (unsigned int)CWindowProp::SetProp(v10, (__int64)a1) )
+      memset_0(v4, 0, 0x68uLL);
+      *(_QWORD *)v6 = &CRecalcProp::`vftable';
+      if ( (unsigned int)CWindowProp::SetProp(v6, (__int64)a1) )
       {
         *((_DWORD *)a1 + 95) |= 0x80u;
-        return v10;
+        return v6;
       }
-      v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
-         && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
-         && WPP_GLOBAL_Control->Level >= 2u;
-      v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v8 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
+        && WPP_GLOBAL_Control->Level >= 2u;
+      v9 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v8 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v16 = *(_QWORD *)a1;
-        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v11, v12, v13);
+        v10 = *(_QWORD *)a1;
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v7);
         WPP_RECORDER_AND_TRACE_SF_q(
           WPP_GLOBAL_Control->Logger,
-          v14,
-          v15,
+          v8,
+          v9,
           *(void **)(UserSessionState + 70528),
           2u,
           7u,
           0x3Du,
           (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-          v16);
+          v10);
       }
-      CRecalcProp::`scalar deleting destructor'(v10);
+      CRecalcProp::`scalar deleting destructor'(v6);
     }
     else
     {
-      v18 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      v12 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
          && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0
          && WPP_GLOBAL_Control->Level >= 2u;
-      v19 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-      if ( v18 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      v13 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v12 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
       {
-        v20 = *(_QWORD *)a1;
-        v21 = W32GetUserSessionState(WPP_GLOBAL_Control, v7, v8, v9);
+        v14 = *(_QWORD *)a1;
+        v15 = W32GetUserSessionState(WPP_GLOBAL_Control, v5);
         WPP_RECORDER_AND_TRACE_SF_q(
           WPP_GLOBAL_Control->Logger,
-          v18,
-          v19,
-          *(void **)(v21 + 70528),
+          v12,
+          v13,
+          *(void **)(v15 + 70528),
           2u,
           7u,
           0x3Cu,
           (GUID *)&WPP_0b3f580b09b630361385af07401e654e_Traceguids,
-          v20);
+          v14);
       }
     }
     return 0LL;

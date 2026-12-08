@@ -12,23 +12,19 @@
 
 _QWORD **__fastcall winrt::com_ptr<winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl>::operator=(
         _QWORD **a1,
-        _QWORD *a2,
-        __int64 a3)
+        _QWORD *a2)
 {
-  _QWORD *v5; // rax
+  _QWORD *v4; // rax
 
   if ( a1 != a2 )
   {
     if ( *a1 )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        a1,
-        (__int64)a2,
-        a3);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(a1);
     }
-    v5 = (_QWORD *)*a2;
+    v4 = (_QWORD *)*a2;
     *a2 = 0LL;
-    *a1 = v5;
+    *a1 = v4;
   }
   return a1;
 }

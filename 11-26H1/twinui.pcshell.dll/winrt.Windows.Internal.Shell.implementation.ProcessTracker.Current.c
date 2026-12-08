@@ -13,29 +13,24 @@
 __int64 *__fastcall winrt::Windows::Internal::Shell::implementation::ProcessTracker::Current(__int64 *a1)
 {
   __int64 *v2; // rdi
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  __int64 *v6; // [rsp+40h] [rbp+8h] BYREF
-  __int64 *v7; // [rsp+48h] [rbp+10h] BYREF
+  __int64 *v4; // [rsp+40h] [rbp+8h] BYREF
+  __int64 *v5; // [rsp+48h] [rbp+10h] BYREF
 
-  v6 = a1;
-  winrt::impl::make_factory<winrt::Windows::Internal::Shell::factory_implementation::ProcessTracker>((__int64 *)&v6);
-  if ( v6 )
+  v4 = a1;
+  winrt::impl::make_factory<winrt::Windows::Internal::Shell::factory_implementation::ProcessTracker>((__int64 *)&v4);
+  if ( v4 )
   {
-    v2 = v6 - 2;
+    v2 = v4 - 2;
   }
   else
   {
     v2 = 0LL;
   }
-  v6 = 0LL;
-  v7 = v2;
-  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
+  v4 = 0LL;
+  v5 = v2;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v4);
   *a1 = v2[4];
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a1);
-  winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-    &v7,
-    v3,
-    v4);
+  winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v5);
   return a1;
 }

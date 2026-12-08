@@ -29,10 +29,7 @@ void __fastcall MiUnlockNestedPageTableWritePte(__int64 a1, unsigned __int64 a2,
   __int64 v14; // rdi
   __int64 v15; // rbx
   int v16; // ecx
-  int v17; // eax
-  int v18; // ecx
-  int v19; // eax
-  __int64 v20; // [rsp+70h] [rbp+8h] BYREF
+  int v17; // ecx
 
   v4 = a2;
   v8 = 0LL;
@@ -69,13 +66,10 @@ void __fastcall MiUnlockNestedPageTableWritePte(__int64 a1, unsigned __int64 a2,
   {
     if ( (a3 & 1) == 0 )
     {
-      v20 = a3;
       v16 = 0;
       if ( v4 >= 0xFFFFF6FB7DBED000uLL && v4 <= 0xFFFFF6FB7DBED7F8uLL )
       {
-        v17 = MiSanitizeShadowPxe(0LL, (__int64)&v20);
-        a3 = v20;
-        v16 = v17;
+        v16 = MiSanitizeShadowPxe();
       }
       *(_QWORD *)v4 = a3;
       if ( v16 )
@@ -120,19 +114,16 @@ void __fastcall MiUnlockNestedPageTableWritePte(__int64 a1, unsigned __int64 a2,
       MiWriteValidPteNewProtection(v4, a3);
       goto LABEL_18;
     }
-    v20 = a3;
-    v18 = 0;
+    v17 = 0;
     if ( v4 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v19 = MiSanitizeShadowPxe(0LL, (__int64)&v20);
-      a3 = v20;
-      v18 = v19;
+      v17 = MiSanitizeShadowPxe();
     }
     *(_QWORD *)v4 = a3;
-    if ( v18 )
+    if ( v17 )
     {
 LABEL_27:
-      MiWritePteShadow(v4, a3);
+      MiWritePteShadow(v4);
     }
   }
 LABEL_18:

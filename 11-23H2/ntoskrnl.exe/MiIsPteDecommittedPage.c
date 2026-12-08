@@ -11,8 +11,8 @@
 __int64 __fastcall MiIsPteDecommittedPage(unsigned __int64 a1)
 {
   unsigned __int64 v1; // rbx
-  __int64 v3; // rdx
   struct _LIST_ENTRY *Flink; // rax
+  __int64 v5; // rdx
   __int64 v6; // rax
   unsigned int v7; // r8d
 
@@ -26,16 +26,16 @@ __int64 __fastcall MiIsPteDecommittedPage(unsigned __int64 a1)
     Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
     if ( Flink )
     {
-      v3 = v1 | 0x20;
+      v5 = v1 | 0x20;
       v6 = *((_QWORD *)&Flink->Flink + ((a1 >> 3) & 0x1FF));
       if ( (v6 & 0x20) == 0 )
       {
-        v3 = v1;
+        v5 = v1;
       }
-      v1 = v3;
+      v1 = v5;
       if ( (v6 & 0x42) != 0 )
       {
-        v1 = v3 | 0x42;
+        v1 = v5 | 0x42;
       }
     }
   }
@@ -47,6 +47,6 @@ __int64 __fastcall MiIsPteDecommittedPage(unsigned __int64 a1)
   {
     return 1LL;
   }
-  LOBYTE(v7) = MiIsPrototypePteVadLookup(v1, v3, 0LL, 1LL);
+  LOBYTE(v7) = MiIsPrototypePteVadLookup(v1);
   return v7;
 }

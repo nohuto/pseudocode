@@ -6,9 +6,8 @@
  *     <none>
  */
 
-void __fastcall _UpdateReportDescriptor(struct tagRECT *a1, int a2, __int64 a3)
+void __fastcall _UpdateReportDescriptor(struct tagRECT *a1, __int64 a2, __int16 a3)
 {
-  __int16 v3; // di
   __int16 v4; // bx
   _BYTE *UserSessionState; // rax
   char v7; // dl
@@ -16,16 +15,15 @@ void __fastcall _UpdateReportDescriptor(struct tagRECT *a1, int a2, __int64 a3)
   int v9; // r8d
   char v10; // r9
 
-  v3 = a3;
   v4 = a2;
-  UserSessionState = (_BYTE *)W32GetUserSessionState((_DWORD)a1, a2, a3);
+  UserSessionState = (_BYTE *)W32GetUserSessionState(a1, a2);
   v7 = LOBYTE(a1->bottom) - LOBYTE(a1->top);
   v8 = a1->bottom - a1->top;
   v9 = (a1->right - a1->left) >> 8;
-  UserSessionState[71431] = HIBYTE(v3);
-  UserSessionState[71545] = HIBYTE(v3);
-  UserSessionState[71659] = HIBYTE(v3);
-  UserSessionState[71773] = HIBYTE(v3);
+  UserSessionState[71431] = HIBYTE(a3);
+  UserSessionState[71545] = HIBYTE(a3);
+  UserSessionState[71659] = HIBYTE(a3);
+  UserSessionState[71773] = HIBYTE(a3);
   v10 = LOBYTE(a1->right) - LOBYTE(a1->left);
   v8 >>= 8;
   UserSessionState[71425] = v4;
@@ -37,13 +35,13 @@ void __fastcall _UpdateReportDescriptor(struct tagRECT *a1, int a2, __int64 a3)
   UserSessionState[71662] = v8;
   UserSessionState[71776] = v8;
   UserSessionState[71426] = HIBYTE(v4);
-  UserSessionState[71430] = v3;
+  UserSessionState[71430] = a3;
   UserSessionState[71540] = HIBYTE(v4);
-  UserSessionState[71544] = v3;
+  UserSessionState[71544] = a3;
   UserSessionState[71654] = HIBYTE(v4);
-  UserSessionState[71658] = v3;
+  UserSessionState[71658] = a3;
   UserSessionState[71768] = HIBYTE(v4);
-  UserSessionState[71772] = v3;
+  UserSessionState[71772] = a3;
   UserSessionState[71412] = v10;
   UserSessionState[71413] = v9;
   UserSessionState[71433] = v7;

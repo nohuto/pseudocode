@@ -58,7 +58,7 @@ __int64 __fastcall CmLockKeyForWrite(__int64 a1)
     }
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v8 = KeAbPreAcquire((__int64)ContextForSiloNoRef, 0LL, 0LL);
+    v8 = KeAbPreAcquire((__int64)ContextForSiloNoRef, 0LL);
     if ( _InterlockedCompareExchange64(ContextForSiloNoRef, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx(ContextForSiloNoRef, 0, v8, (__int64)ContextForSiloNoRef);

@@ -9,8 +9,8 @@
 __int64 __fastcall std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,unsigned __int64>>,0>>::_Insert_nohint<std::pair<HWND__ * const,unsigned __int64> &,std::_Tree_node<std::pair<HWND__ * const,unsigned __int64>,void *> *>(
         __int64 *a1,
         __int64 a2,
-        unsigned __int64 a3,
-        unsigned __int64 *a4,
+        __int64 a3,
+        _QWORD *a4,
         __int64 a5)
 {
   __int64 v7; // rax
@@ -26,24 +26,19 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::l
   v7 = *(_QWORD *)(*a1 + 8);
   v8 = *a1;
   v9 = 1;
-  if ( !*(_BYTE *)(v7 + 25) )
+  while ( !*(_BYTE *)(v7 + 25) )
   {
-    a3 = *a4;
-    do
+    v8 = v7;
+    if ( *a4 >= *(_QWORD *)(v7 + 32) )
     {
-      v8 = v7;
-      if ( a3 >= *(_QWORD *)(v7 + 32) )
-      {
-        v9 = 0;
-        v7 = *(_QWORD *)(v7 + 16);
-      }
-      else
-      {
-        v9 = 1;
-        v7 = *(_QWORD *)v7;
-      }
+      v9 = 0;
+      v7 = *(_QWORD *)(v7 + 16);
     }
-    while ( !*(_BYTE *)(v7 + 25) );
+    else
+    {
+      v9 = 1;
+      v7 = *(_QWORD *)v7;
+    }
   }
   try
   {
@@ -52,11 +47,10 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::l
     {
       if ( v8 == *(_QWORD *)*a1 )
       {
-        LOBYTE(a3) = 1;
         *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,unsigned __int64>>,0>>::_Insert_at<std::pair<HWND__ * const,unsigned __int64> &,std::_Tree_node<std::pair<HWND__ * const,unsigned __int64>,void *> *>(
                            a1,
                            &v15,
-                           a3,
+                           1,
                            (_QWORD *)v8,
                            v14,
                            a5);
@@ -100,11 +94,10 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::l
     }
     else
     {
-      LOBYTE(a3) = v9;
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<HWND__ *,unsigned __int64,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,unsigned __int64>>,0>>::_Insert_at<std::pair<HWND__ * const,unsigned __int64> &,std::_Tree_node<std::pair<HWND__ * const,unsigned __int64>,void *> *>(
                          a1,
                          &v15,
-                         a3,
+                         v9,
                          (_QWORD *)v8,
                          v14,
                          a5);

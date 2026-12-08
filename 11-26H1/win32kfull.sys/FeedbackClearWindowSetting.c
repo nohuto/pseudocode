@@ -7,20 +7,19 @@
  *     InternalSetProp
  */
 
-__int64 __fastcall FeedbackClearWindowSetting(__int64 a1, char a2, __int64 a3)
+__int64 __fastcall FeedbackClearWindowSetting(__int64 a1, char a2)
 {
-  __m128i v4; // xmm6
-  int v5; // ecx
-  __int64 v6; // rbx
-  int v7; // edx
-  __int64 v8; // r8
+  __m128i v3; // xmm6
+  __int64 v4; // rcx
+  __int64 v5; // rbx
+  __int64 v6; // rdx
   __int64 UserSessionState; // rax
-  __int64 v11; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v9; // [rsp+20h] [rbp-28h] BYREF
 
-  v4 = *(__m128i *)anonymous_namespace_::GetStore(&v11, a1, a3);
-  v5 = _mm_cvtsi128_si32(_mm_srli_si128(v4, 8));
-  v6 = v5 & (unsigned int)~(65537 << a2);
-  UserSessionState = W32GetUserSessionState(v5, v7, v8);
-  InternalSetProp(v4.m128i_i64[0], *(unsigned __int16 *)(UserSessionState + 42534), v6, 5LL);
+  v3 = *(__m128i *)anonymous_namespace_::GetStore(&v9, a1);
+  v4 = (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v3, 8));
+  v5 = (unsigned int)v4 & ~(65537 << a2);
+  UserSessionState = W32GetUserSessionState(v4, v6);
+  InternalSetProp(v3.m128i_i64[0], *(unsigned __int16 *)(UserSessionState + 42534), v5, 5u);
   return 1LL;
 }

@@ -23,7 +23,7 @@ PVOID MmAllocateMappingAddressEx(SIZE_T NumberOfBytes, ULONG PoolTag, ULONG Flag
   SIZE_T v6; // rbx
   int CurrentProcessorColor; // eax
   _QWORD *PoolMm; // rbp
-  unsigned __int64 v9; // rax
+  __int64 v9; // rax
   _QWORD *v10; // rcx
   unsigned int v11; // edx
   __int64 v12; // rdi
@@ -48,7 +48,7 @@ PVOID MmAllocateMappingAddressEx(SIZE_T NumberOfBytes, ULONG PoolTag, ULONG Flag
   {
     return 0LL;
   }
-  CurrentProcessorColor = MmGetCurrentProcessorColor(NumberOfBytes);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   PoolMm = ExAllocatePoolMm(64LL, 48LL, 1836214605LL, CurrentProcessorColor | 0x80000000);
   if ( !PoolMm )
   {
@@ -63,7 +63,7 @@ PVOID MmAllocateMappingAddressEx(SIZE_T NumberOfBytes, ULONG PoolTag, ULONG Flag
   }
   v11 = 0;
   PoolMm[4] = v6;
-  v12 = (__int64)(v9 << 25) >> 16;
+  v12 = v9 << 25 >> 16;
   PoolMm[3] = v12;
   *((_DWORD *)PoolMm + 10) = v3;
   for ( *((_DWORD *)PoolMm + 11) = Flags; v11 < v6; ++v10 )
@@ -76,7 +76,7 @@ PVOID MmAllocateMappingAddressEx(SIZE_T NumberOfBytes, ULONG PoolTag, ULONG Flag
     v14[0] = 0LL;
     v14[1] = 0LL;
     v14[5] = 0LL;
-    v14[3] = (__int64)(v9 << 25) >> 16;
+    v14[3] = v9 << 25 >> 16;
     v14[4] = v3;
     v14[2] = v6 << 12;
     v14[6] = 0LL;

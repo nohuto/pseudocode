@@ -6,30 +6,27 @@
  *     <none>
  */
 
-int __fastcall EditionUpdateRemoteLights(int a1, int a2, __int64 a3)
+int __fastcall EditionUpdateRemoteLights(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
+  __int64 v3; // rdx
+  __int64 v4; // rcx
   void *InputBuffer; // rdi
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   _IO_STATUS_BLOCK *IoStatusBlock; // rbx
-  int v12; // edx
-  int v13; // ecx
-  __int64 v14; // r8
-  __int64 v15; // rax
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rax
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
+  UserSessionState = W32GetUserSessionState(a1, a2);
   if ( *(_DWORD *)(UserSessionState + 70132) )
   {
-    InputBuffer = (void *)(W32GetUserSessionState(v5, v4, v6) + 13868);
-    IoStatusBlock = (_IO_STATUS_BLOCK *)(W32GetUserSessionState(v9, v8, v10) + 13888);
-    v15 = W32GetUserSessionState(v13, v12, v14);
+    InputBuffer = (void *)(W32GetUserSessionState(v4, v3) + 13868);
+    IoStatusBlock = (_IO_STATUS_BLOCK *)(W32GetUserSessionState(v7, v6) + 13888);
+    v11 = W32GetUserSessionState(v10, v9);
     LODWORD(UserSessionState) = ZwDeviceIoControlFile(
-                                  *(HANDLE *)(v15 + 70160),
+                                  *(HANDLE *)(v11 + 70160),
                                   0LL,
                                   0LL,
                                   0LL,

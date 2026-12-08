@@ -151,9 +151,7 @@ LABEL_13:
       }
       _InterlockedAnd64((volatile signed __int64 *)v17, 0x7FFFFFFFFFFFFFFFuLL);
     }
-    if ( (unsigned int)MiIsPartitionCachingMemory(
-                         *((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v15 + 40) >> 43) & 0x3FFLL)),
-                         0xFFFFDE0000000018uLL) )
+    if ( (unsigned int)MiIsPartitionCachingMemory(*((_QWORD *)qword_140E2EF88 + ((*(_QWORD *)(v15 + 40) >> 43) & 0x3FFLL))) )
     {
       v22 = i | 2;
       if ( (v27 & 2) == 0 )

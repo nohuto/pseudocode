@@ -18,85 +18,78 @@
 // Hidden C++ exception states: #wind=8
 winrt::Udwm::Transitions::implementation::UserResizeVisual *__fastcall winrt::Udwm::Transitions::implementation::UserResizeVisual::UserResizeVisual(
         winrt::Udwm::Transitions::implementation::UserResizeVisual *this,
-        struct CTopLevelWindow3D *a2,
-        __int64 a3,
-        __int64 a4)
+        struct CTopLevelWindow3D *a2)
 {
-  CMILRefCountBase *v5; // r10
-  char v6; // r9
-  CVisual **v7; // rsi
-  LONG v8; // edi
-  CBaseObject *v9; // rcx
-  int v10; // eax
-  __int64 v11; // rdx
-  LONG v12; // eax
-  int v14; // [rsp+20h] [rbp-48h]
-  struct tagRECT v15; // [rsp+30h] [rbp-38h] BYREF
-  winrt::Udwm::Transitions::implementation::UserResizeVisual *v16; // [rsp+40h] [rbp-28h]
-  struct tagRECT v17; // [rsp+48h] [rbp-20h] BYREF
+  CMILRefCountBase *v3; // r10
+  char v4; // r9
+  CVisual **v5; // rsi
+  LONG v6; // edi
+  CBaseObject *v7; // rcx
+  int v8; // eax
+  __int64 v9; // rdx
+  LONG v10; // eax
+  int v12; // [rsp+20h] [rbp-48h]
+  struct tagRECT v13; // [rsp+30h] [rbp-38h] BYREF
+  winrt::Udwm::Transitions::implementation::UserResizeVisual *v14; // [rsp+40h] [rbp-28h]
+  struct tagRECT v15; // [rsp+48h] [rbp-20h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
 
-  LOBYTE(a4) = a3;
-  v16 = this;
-  winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::UserResizeVisual,std::tuple<winrt::Udwm::Transitions::UserResizeVisual,IUserResizeVisualNative>>::producers_base<winrt::Udwm::Transitions::implementation::UserResizeVisual,std::tuple<winrt::Udwm::Transitions::UserResizeVisual,IUserResizeVisualNative>>(
-    (__int64)this,
-    (__int64)a2,
-    a3,
-    a4);
+  v14 = this;
+  winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::UserResizeVisual,std::tuple<winrt::Udwm::Transitions::UserResizeVisual,IUserResizeVisualNative>>::producers_base<winrt::Udwm::Transitions::implementation::UserResizeVisual,std::tuple<winrt::Udwm::Transitions::UserResizeVisual,IUserResizeVisualNative>>((__int64)this);
   _InterlockedIncrement((volatile signed __int32 *)winrt::to_abi<ITransitionAnimationVisualNative,winrt::Udwm::Transitions::implementation::TopLevelWindow3DWrapper>((__int64)&`winrt::get_module_lock'::`2'::s_lock));
   *((_QWORD *)this + 3) = 1LL;
   *(_QWORD *)this = &winrt::Udwm::Transitions::implementation::UserResizeVisual::`vftable'{for `winrt::impl::producers_base<winrt::Udwm::Transitions::implementation::UserResizeVisual,std::tuple<winrt::Udwm::Transitions::UserResizeVisual,IUserResizeVisualNative>>'};
   *((_QWORD *)this + 2) = &winrt::Udwm::Transitions::implementation::UserResizeVisual::`vftable'{for `winrt::impl::root_implements<winrt::Udwm::Transitions::implementation::UserResizeVisual,winrt::Udwm::Transitions::UserResizeVisual,IUserResizeVisualNative>'};
-  *((_BYTE *)this + 32) = v6;
-  v7 = (CVisual **)((char *)this + 40);
-  v8 = 0;
+  *((_BYTE *)this + 32) = v4;
+  v5 = (CVisual **)((char *)this + 40);
+  v6 = 0;
   *((_QWORD *)this + 5) = 0LL;
   *((_QWORD *)this + 6) = 0LL;
   *((_QWORD *)this + 7) = 0LL;
   *((_QWORD *)this + 8) = 0LL;
-  *((_QWORD *)this + 9) = v5;
-  if ( v5 )
+  *((_QWORD *)this + 9) = v3;
+  if ( v3 )
   {
-    CMILRefCountBase::AddRef(v5);
+    CMILRefCountBase::AddRef(v3);
   }
   *((_QWORD *)this + 10) = 0LL;
   *((_QWORD *)this + 21) = 0LL;
-  v9 = *v7;
-  *v7 = 0LL;
-  if ( v9 )
+  v7 = *v5;
+  *v5 = 0LL;
+  if ( v7 )
   {
-    CBaseObject::Release(v9);
+    CBaseObject::Release(v7);
   }
-  v10 = CAcrylicSheet::Create(
-          *(struct CWindowData **)(*((_QWORD *)this + 9) + 288LL),
-          *((_BYTE *)this + 32),
-          (struct CAcrylicSheet **)this + 5);
-  if ( v10 < 0 )
+  v8 = CAcrylicSheet::Create(
+         *(struct CWindowData **)(*((_QWORD *)this + 9) + 288LL),
+         *((_BYTE *)this + 32),
+         (struct CAcrylicSheet **)this + 5);
+  if ( v8 < 0 )
   {
     wil::details::in1diag3::Throw_Hr(
       retaddr,
       22LL,
       (__int64)"clientcore\\windows\\dwm\\udwm\\transitions.userresizevisual.cpp",
-      (const char *)(unsigned int)v10,
-      v14);
+      (const char *)(unsigned int)v8,
+      v12);
   }
-  v11 = *((_QWORD *)this + 9);
-  *((_DWORD *)this + 22) = *(_DWORD *)(*(_QWORD *)(v11 + 288) + 744LL) & 0xFFF;
-  CTopLevelWindow::GetActualWindowRect(*(CTopLevelWindow **)(*(_QWORD *)(v11 + 288) + 440LL), &v17, 0, 1, 1);
-  v12 = 0;
-  if ( v17.right - v17.left >= 0 )
+  v9 = *((_QWORD *)this + 9);
+  *((_DWORD *)this + 22) = *(_DWORD *)(*(_QWORD *)(v9 + 288) + 744LL) & 0xFFF;
+  CTopLevelWindow::GetActualWindowRect(*(CTopLevelWindow **)(*(_QWORD *)(v9 + 288) + 440LL), &v15, 0, 1, 1);
+  v10 = 0;
+  if ( v15.right - v15.left >= 0 )
   {
-    v12 = v17.right - v17.left;
+    v10 = v15.right - v15.left;
   }
-  if ( v17.bottom - v17.top >= 0 )
+  if ( v15.bottom - v15.top >= 0 )
   {
-    v8 = v17.bottom - v17.top;
+    v6 = v15.bottom - v15.top;
   }
-  *(float *)&v15.left = (float)v17.left;
-  *(float *)&v15.top = (float)v17.top;
-  *(float *)&v15.right = (float)v12;
-  *(float *)&v15.bottom = (float)v8;
-  winrt::Udwm::Transitions::implementation::UserResizeVisual::Rect(this, &v15);
-  CVisual::SetInterpolationMode(*v7, 1);
+  *(float *)&v13.left = (float)v15.left;
+  *(float *)&v13.top = (float)v15.top;
+  *(float *)&v13.right = (float)v10;
+  *(float *)&v13.bottom = (float)v6;
+  winrt::Udwm::Transitions::implementation::UserResizeVisual::Rect(this, &v13);
+  CVisual::SetInterpolationMode(*v5, 1);
   return this;
 }

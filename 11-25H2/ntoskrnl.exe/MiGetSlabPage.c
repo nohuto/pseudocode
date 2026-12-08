@@ -135,7 +135,7 @@ LABEL_24:
   }
   if ( (a4 & 4) != 0 && (HIWORD(*(_DWORD *)(v17 + 32)) & 0xC0) != 0x40 )
   {
-    MiChangePageAttribute(v17, 1, a4 & 0x10 | 8);
+    MiChangePageAttribute(v17, 1);
   }
   return v13;
 }

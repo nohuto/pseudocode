@@ -193,7 +193,7 @@ LABEL_25:
         }
         if ( v14 )
         {
-          AlepFreeCloneAcceptRedirectLayerData(v14, 0LL);
+          AlepFreeCloneAcceptRedirectLayerData(v14);
           FeReleaseCalloutContextList(v38[10]);
         }
       }

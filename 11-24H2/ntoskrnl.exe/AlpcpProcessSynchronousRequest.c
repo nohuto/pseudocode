@@ -257,7 +257,7 @@ LABEL_8:
   }
   v29 = (signed __int64 *)*((_QWORD *)Object + 2);
   v30 = v29 - 2;
-  v31 = KeAbPreAcquire((__int64)(v29 - 2), 0LL, 0LL);
+  v31 = KeAbPreAcquire((__int64)(v29 - 2), 0LL);
   if ( _InterlockedCompareExchange64(v29 - 2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v29 - 2, 0, v31, (__int64)(v29 - 2));

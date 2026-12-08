@@ -14,42 +14,40 @@
 __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CAppInstanceFolder,IUnknown,>(_QWORD *a1)
 {
   void *v2; // rax
-  __int64 v3; // rdx
-  __int64 v4; // r8
-  unsigned int v5; // edi
-  CAppInstanceFolder *v6; // rax
-  _QWORD *v7; // r8
-  __int64 v8; // rbx
-  volatile int *v9; // rdx
-  __int64 v11; // [rsp+30h] [rbp+8h] BYREF
-  void *v12; // [rsp+38h] [rbp+10h] BYREF
+  unsigned int v3; // edi
+  volatile int *v4; // rax
+  _QWORD *v5; // r8
+  __int64 v6; // rbx
+  volatile int *v7; // rdx
+  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+  void *v10; // [rsp+38h] [rbp+10h] BYREF
 
   *a1 = 0LL;
   v2 = operator new(72LL, (const struct std::nothrow_t *)&std::nothrow);
-  v12 = v2;
+  v10 = v2;
   if ( v2 )
   {
-    v6 = CAppInstanceFolder::CAppInstanceFolder((CAppInstanceFolder *)v2, v3, v4);
-    v11 = 0LL;
-    Microsoft::WRL::ComPtr<CAppInstanceFolder>::Attach(&v11, (volatile int *)v6);
-    v7 = a1;
-    v12 = 0LL;
-    v8 = v11;
-    v5 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,Microsoft::WRL::ChainInterfaces<IPersistFolder2,IPersistFolder,IPersist,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::ChainInterfaces<IShellFolder2,IShellFolder,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>>(
-           v11,
+    v4 = (volatile int *)CAppInstanceFolder::CAppInstanceFolder((CAppInstanceFolder *)v2);
+    v9 = 0LL;
+    Microsoft::WRL::ComPtr<CAppInstanceFolder>::Attach(&v9, v4);
+    v5 = a1;
+    v10 = 0LL;
+    v6 = v9;
+    v3 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,Microsoft::WRL::ChainInterfaces<IPersistFolder2,IPersistFolder,IPersist,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::ChainInterfaces<IShellFolder2,IShellFolder,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>>(
+           v9,
            &GUID_00000000_0000_0000_c000_000000000046,
-           v7);
-    if ( v8 )
+           v5);
+    if ( v6 )
     {
       Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ShellExperienceHelpers::Internal::IProxyModalWindow,Microsoft::WRL::FtmBase>::Release(
-        v8,
-        v9);
+        v6,
+        v7);
     }
   }
   else
   {
-    v5 = -2147024882;
+    v3 = -2147024882;
   }
-  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v12);
-  return v5;
+  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v10);
+  return v3;
 }

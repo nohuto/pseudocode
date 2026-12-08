@@ -18,7 +18,7 @@ __int64 __fastcall VIDMM_GLOBAL::LockAllocInCpuHostAperture(
   __int64 *v3; // rbx
   __int64 v6; // rdi
   int v7; // eax
-  __int64 v8; // rsi
+  unsigned int v8; // esi
   PVOID v9; // r14
   int v10; // eax
   __int64 v11; // rcx
@@ -29,7 +29,7 @@ __int64 __fastcall VIDMM_GLOBAL::LockAllocInCpuHostAperture(
   P = 0LL;
   v6 = *v3;
   v7 = VIDMM_GLOBAL::BuildMdlForAllocInCpuHostAperture(this, a2, a3, (struct _MDL **)&P);
-  LODWORD(v8) = v7;
+  v8 = v7;
   if ( v7 >= 0 )
   {
     v9 = P;
@@ -49,18 +49,10 @@ __int64 __fastcall VIDMM_GLOBAL::LockAllocInCpuHostAperture(
     {
       *((_BYTE *)v3 + 32) |= 1u;
       *(_BYTE *)(v6 + 83) = 1;
-      return (unsigned int)v8;
+      return v8;
     }
     WdLogSingleEntry1(1LL, v10);
-    DxgkLogInternalTriageEvent(
-      v11,
-      0x40000LL,
-      v12,
-      (__int64)L"Failed to rotate VAD to CpuHostAperture. Status=%x\n",
-      v8,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v11, 0x40000LL, v12);
     ExFreePoolWithTag(v9, 0);
   }
   else
@@ -75,5 +67,5 @@ __int64 __fastcall VIDMM_GLOBAL::LockAllocInCpuHostAperture(
   {
     VIDMM_CPU_HOST_APERTURE::ReleaseRange(a3, (struct _VIDMM_GLOBAL_ALLOC *)v6);
   }
-  return (unsigned int)v8;
+  return v8;
 }

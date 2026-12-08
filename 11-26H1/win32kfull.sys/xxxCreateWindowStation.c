@@ -27,8 +27,8 @@
 
 __int64 __fastcall xxxCreateWindowStation(
         __int64 a1,
-        int a2,
-        __int64 a3,
+        __int64 a2,
+        ACCESS_MASK a3,
         __int64 a4,
         unsigned int a5,
         int a6,
@@ -45,128 +45,112 @@ __int64 __fastcall xxxCreateWindowStation(
   void *SecurityDescriptor; // r13
   _WORD *v16; // r15
   char v17; // di
-  int v19; // edx
-  int v20; // ecx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  __int64 v23; // r14
-  NTSTATUS v24; // eax
-  int v25; // edx
-  int v26; // ecx
-  __int64 v27; // r8
-  unsigned __int32 v28; // ebx
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  __int64 v21; // r9
+  __int64 v22; // r14
+  NTSTATUS v23; // eax
+  __int64 v24; // rdx
+  __int64 v25; // rcx
+  unsigned __int32 v26; // ebx
   _EX_RUNDOWN_REF *UserSessionState; // rax
-  __int64 *v31; // rbx
+  __int64 *v29; // rbx
   NTSTATUS DesktopNotificationEvent; // edi
-  _QWORD *v33; // rax
+  _QWORD *v31; // rax
   int GlobalAtomTable; // eax
-  NTSTATUS v35; // ecx
-  struct tagTHREADINFO *v36; // rax
-  __int64 v37; // r8
-  __int64 v38; // rcx
+  NTSTATUS v33; // ecx
+  struct tagTHREADINFO *v34; // rax
+  __int64 v35; // rcx
+  __int64 v36; // rdx
+  void *v37; // rbx
+  __int64 v38; // rax
   __int64 v39; // rdx
-  void *v40; // rbx
-  __int64 v41; // rax
-  __int64 v42; // rdx
-  __int64 v43; // r8
-  __int64 v44; // r9
-  __int64 v45; // r9
-  __int64 v46; // r9
   _QWORD *CurrentProcessWin32Process; // rax
-  __int64 v48; // rcx
-  __int64 v49; // rax
-  __int64 v50; // rcx
-  char v51; // di
+  __int64 v41; // rcx
+  __int64 v42; // rax
+  __int64 v43; // rcx
+  char v44; // di
   __int64 Window; // rdi
-  __int64 v53; // rdx
-  void *v54; // r8
-  __int64 v55; // r9
-  void *v56; // r8
-  __int64 v57; // r9
-  ULONG v58; // edi
-  ULONG v59; // ebx
-  int v60; // edx
-  __int64 v61; // r8
+  __int64 v46; // rdx
+  void *v47; // r8
+  void *v48; // r8
+  ULONG v49; // edi
+  ULONG v50; // ebx
+  __int64 v51; // rdx
   NTSTATUS inserted; // eax
-  int v63; // edx
-  int v64; // ecx
-  __int64 v65; // r8
+  __int64 v53; // rdx
+  __int64 v54; // rcx
   _QWORD *i; // rcx
-  PVOID v67; // r15
-  struct tagTHREADINFO *v68; // rax
-  PVOID v69; // rcx
-  int v70; // edx
-  __int64 v71; // r8
-  int v72; // ecx
-  __int64 v73; // rax
-  __int64 v74; // rbx
-  __int64 v75; // rdx
-  __int64 v76; // r8
-  __int64 v77; // r9
+  PVOID v56; // r15
+  struct tagTHREADINFO *v57; // rax
+  PVOID v58; // rcx
+  __int64 v59; // rdx
+  PVOID v60; // rcx
+  __int64 v61; // rax
+  __int64 v62; // rbx
+  __int64 v63; // rdx
   PVOID *NewObject; // [rsp+28h] [rbp-C9h]
   PHANDLE Handle; // [rsp+30h] [rbp-C1h]
-  __int64 v80; // [rsp+38h] [rbp-B9h]
-  __int64 v81; // [rsp+40h] [rbp-B1h]
-  __int64 v82; // [rsp+40h] [rbp-B1h]
-  __int64 v83; // [rsp+48h] [rbp-A9h]
-  int v84; // [rsp+98h] [rbp-59h]
+  __int64 v66; // [rsp+38h] [rbp-B9h]
+  __int64 v67; // [rsp+40h] [rbp-B1h]
+  __int64 v68; // [rsp+40h] [rbp-B1h]
+  __int64 v69; // [rsp+48h] [rbp-A9h]
+  int v70; // [rsp+98h] [rbp-59h]
   PVOID Object; // [rsp+A0h] [rbp-51h] BYREF
-  char v86[8]; // [rsp+A8h] [rbp-49h] BYREF
-  __int64 v87; // [rsp+B0h] [rbp-41h]
-  __int64 v88; // [rsp+B8h] [rbp-39h]
-  HANDLE v89; // [rsp+C0h] [rbp-31h] BYREF
-  __int64 v90; // [rsp+C8h] [rbp-29h] BYREF
-  __int64 v91; // [rsp+D0h] [rbp-21h]
-  __int64 v92; // [rsp+D8h] [rbp-19h]
-  void *v93; // [rsp+E8h] [rbp-9h]
-  __int64 v94; // [rsp+F0h] [rbp-1h]
-  char v95; // [rsp+138h] [rbp+47h]
-  char v96; // [rsp+138h] [rbp+47h]
-  ACCESS_MASK DesiredAccess; // [rsp+148h] [rbp+57h]
+  char v72[8]; // [rsp+A8h] [rbp-49h] BYREF
+  __int64 v73; // [rsp+B0h] [rbp-41h]
+  __int64 v74; // [rsp+B8h] [rbp-39h]
+  HANDLE v75; // [rsp+C0h] [rbp-31h] BYREF
+  __int64 v76; // [rsp+C8h] [rbp-29h] BYREF
+  __int64 v77; // [rsp+D0h] [rbp-21h]
+  __int64 v78; // [rsp+D8h] [rbp-19h]
+  void *v79; // [rsp+E8h] [rbp-9h]
+  __int64 v80; // [rsp+F0h] [rbp-1h]
+  char v81; // [rsp+138h] [rbp+47h]
+  char v82; // [rsp+138h] [rbp+47h]
 
-  DesiredAccess = a3;
   v12 = *(_QWORD *)(a1 + 32);
   Object = 0LL;
   v13 = 0LL;
   v14 = 0LL;
-  v89 = 0LL;
+  v75 = 0LL;
   SecurityDescriptor = 0LL;
-  v84 = 0;
+  v70 = 0;
   v16 = 0LL;
-  v94 = v12;
+  v80 = v12;
   v17 = a2;
-  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 64648) )
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 64648) )
   {
-    v23 = W32GetUserSessionState(v20, v19, v21) + 69896;
-    *(_DWORD *)v23 |= 2u;
+    v22 = W32GetUserSessionState(v20, v19) + 69896;
+    *(_DWORD *)v22 |= 2u;
   }
   else
   {
-    v23 = W32GetUserSessionState(v20, v19, v21) + 69824;
+    v22 = W32GetUserSessionState(v20, v19) + 69824;
   }
-  LOBYTE(v22) = v17;
-  LODWORD(v81) = 0;
-  LODWORD(v80) = 0;
+  LOBYTE(v21) = v17;
+  LODWORD(v67) = 0;
+  LODWORD(v66) = 0;
   LODWORD(Handle) = 232;
-  v24 = ObCreateObject(0LL, ExWindowStationObjectType, a1, v22, 0LL, (__int64)Handle, v80, v81, (__int64)&Object);
-  v28 = v24;
-  if ( v24 < 0 )
+  v23 = ObCreateObject(0LL, ExWindowStationObjectType, a1, v21, 0LL, (__int64)Handle, v66, v67, (__int64)&Object);
+  v26 = v23;
+  if ( v23 < 0 )
   {
-    SetLastNtError(v24);
-    return v28;
+    SetLastNtError(v23);
+    return v26;
   }
-  UserSessionState = (_EX_RUNDOWN_REF *)W32GetUserSessionState(v26, v25, v27);
-  v31 = 0LL;
+  UserSessionState = (_EX_RUNDOWN_REF *)W32GetUserSessionState(v25, v24);
+  v29 = 0LL;
   if ( ExAcquireRundownProtection(UserSessionState + 8082) )
   {
     memset_0(Object, 0, 0xE8uLL);
-    v33 = (char *)Object + 200;
+    v31 = (char *)Object + 200;
     *((_QWORD *)Object + 26) = (char *)Object + 200;
-    *v33 = v33;
+    *v31 = v31;
     *(_DWORD *)Object = W32GetCurrentWin32kSessionId();
     *((_DWORD *)Object + 46) = a11;
-    *((_QWORD *)Object + 3) = v23;
-    if ( (*(_DWORD *)v23 & 2) != 0 )
+    *((_QWORD *)Object + 3) = v22;
+    if ( (*(_DWORD *)v22 & 2) != 0 )
     {
       *((_DWORD *)Object + 8) = 4;
     }
@@ -177,65 +161,65 @@ __int64 __fastcall xxxCreateWindowStation(
     GlobalAtomTable = CreateGlobalAtomTable((__int64)Object + 136);
     DesktopNotificationEvent = GlobalAtomTable;
     if ( GlobalAtomTable < 0
-      || (*(_DWORD *)v23 & 1) == 0
-      && (GlobalAtomTable = xxxInitTerminal((struct tagTERMINAL *)v23),
+      || (*(_DWORD *)v22 & 1) == 0
+      && (GlobalAtomTable = xxxInitTerminal((struct tagTERMINAL *)v22),
           DesktopNotificationEvent = GlobalAtomTable,
           GlobalAtomTable < 0) )
     {
-      v35 = GlobalAtomTable;
+      v33 = GlobalAtomTable;
 LABEL_14:
-      SetLastNtError(v35);
+      SetLastNtError(v33);
       goto LABEL_74;
     }
     if ( (*((_DWORD *)Object + 8) & 4) == 0 && !(unsigned int)xxxInitWindowStation() )
     {
       DesktopNotificationEvent = STATUS_NO_MEMORY;
-      v35 = STATUS_NO_MEMORY;
+      v33 = STATUS_NO_MEMORY;
       goto LABEL_14;
     }
-    if ( !*(_QWORD *)(v23 + 8) )
+    if ( !*(_QWORD *)(v22 + 8) )
     {
-      v36 = PtiCurrent();
-      v38 = *(_QWORD *)(v23 + 16);
-      v13 = (__int64)v36;
-      v14 = (void *)*((_QWORD *)v36 + 61);
-      v39 = *(_QWORD *)(v38 + 456);
-      v40 = (void *)*((_QWORD *)v36 + 78);
-      v88 = *((_QWORD *)v36 + 57);
-      *((_QWORD *)v36 + 57) = v39;
-      v93 = v40;
+      v34 = PtiCurrent();
+      v35 = *(_QWORD *)(v22 + 16);
+      v13 = (__int64)v34;
+      v14 = (void *)*((_QWORD *)v34 + 61);
+      v36 = *(_QWORD *)(v35 + 456);
+      v37 = (void *)*((_QWORD *)v34 + 78);
+      v74 = *((_QWORD *)v34 + 57);
+      *((_QWORD *)v34 + 57) = v36;
+      v79 = v37;
       if ( v14 )
       {
         ObfReferenceObject(v14);
       }
-      else if ( *((struct tagTHREADINFO **)v36 + 96) != (struct tagTHREADINFO *)((char *)v36 + 768) )
+      else if ( *((struct tagTHREADINFO **)v34 + 96) != (struct tagTHREADINFO *)((char *)v34 + 768) )
       {
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 530);
       }
-      v41 = W32GetUserSessionState(v38, v39, v37);
-      v86[0] = 0;
-      v87 = 0LL;
-      ++*(_DWORD *)(v41 + 71872);
-      AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v86, v42, v43, v44);
-      DesktopNotificationEvent = zzzSetDesktop(v13, 0LL, 0LL, v45);
+      v38 = W32GetUserSessionState(v35, v36);
+      v72[0] = 0;
+      v73 = 0LL;
+      ++*(_DWORD *)(v38 + 71872);
+      AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v72, v39);
+      DesktopNotificationEvent = zzzSetDesktop(v13, 0LL, 0LL);
       if ( DesktopNotificationEvent < 0 )
       {
         if ( !*(_QWORD *)(v13 + 488) && v14 )
         {
-          zzzSetDesktop(v13, (__int64)v14, v40, v46);
+          zzzSetDesktop(v13, (__int64)v14, v37);
         }
-        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v86);
+        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v72);
         zzzEndDeferWinEventNotify();
-        *(_QWORD *)(v13 + 456) = v88;
+        *(_QWORD *)(v13 + 456) = v74;
         goto LABEL_30;
       }
       if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v13 + 520), 0, 0) & 0x10000000) != 0 )
       {
-        v95 = 0;
+        v81 = 0;
       }
       else
       {
-        v95 = 1;
+        v81 = 1;
         _InterlockedOr((volatile signed __int32 *)(v13 + 520), 0x10000000u);
       }
       CurrentProcessWin32Process = (_QWORD *)PsGetCurrentProcessWin32Process(0x10000000LL);
@@ -243,75 +227,75 @@ LABEL_14:
       {
         goto LABEL_39;
       }
-      v49 = PsGetCurrentProcessWin32Process(v48);
-      v50 = v49;
-      if ( v49 )
+      v42 = PsGetCurrentProcessWin32Process(v41);
+      v43 = v42;
+      if ( v42 )
       {
-        v50 = ((unsigned __int128)-(__int128)*(unsigned __int64 *)v49 >> 64) & v49;
+        v43 = ((unsigned __int128)-(__int128)*(unsigned __int64 *)v42 >> 64) & v42;
       }
-      v51 = 1;
-      if ( !(unsigned int)IsImmersiveAppRestricted(v50) )
+      v44 = 1;
+      if ( !(unsigned int)IsImmersiveAppRestricted(v43) )
       {
 LABEL_39:
-        v51 = 0;
+        v44 = 0;
       }
-      SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(&v90, 0LL);
+      SmartObjStackRef<tagMENU>::SmartObjStackRef<tagMENU>(&v76, 0LL);
       Window = xxxCreateWindowEx(
                  0,
                  (wchar_t *)0x8001,
                  32769LL,
                  0LL,
                  -2113929216,
-                 0xFFFF8000,
                  -32768,
-                 0xFFFFu,
+                 -32768,
+                 0xFFFF,
                  0xFFFF,
                  0LL,
-                 (__int64 **)&v90,
+                 (__int64 **)&v76,
                  0,
                  hModuleWin,
                  0LL,
                  1,
                  0x30Au,
-                 v51,
+                 v44,
                  0LL);
-      SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(&v90, v53);
+      SmartObjStackRef<tagMENU>::~SmartObjStackRef<tagMENU>(&v76, v46);
       if ( !Window )
       {
         DesktopNotificationEvent = STATUS_NO_MEMORY;
-        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v86);
+        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v72);
         zzzEndDeferWinEventNotify();
-        v54 = v93;
-        *(_QWORD *)(v13 + 456) = v88;
-        zzzSetDesktop(v13, (__int64)v14, v54, v55);
+        v47 = v79;
+        *(_QWORD *)(v13 + 456) = v74;
+        zzzSetDesktop(v13, (__int64)v14, v47);
 LABEL_30:
-        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v86);
-        LODWORD(v31) = 0;
+        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v72);
+        LODWORD(v29) = 0;
         goto LABEL_74;
       }
-      v31 = (__int64 *)(v23 + 8);
-      v91 = Window;
-      v90 = v23 + 8;
-      HMAssignmentLock((__int64)&v90, 0LL);
-      if ( v95 )
+      v29 = (__int64 *)(v22 + 8);
+      v77 = Window;
+      v76 = v22 + 8;
+      HMAssignmentLock((__int64)&v76, 0LL);
+      if ( v81 )
       {
         _InterlockedAnd((volatile signed __int32 *)(v13 + 520), 0xEFFFFFFF);
       }
-      SetVisible(*v31, 1u);
-      HMChangeOwnerThread(*v31, *(_QWORD *)(v23 + 16));
-      LODWORD(v31) = 1;
-      v56 = v93;
-      *(_QWORD *)(v13 + 456) = v88;
-      v84 = 1;
-      DesktopNotificationEvent = zzzSetDesktop(v13, (__int64)v14, v56, v57);
-      AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v86);
+      SetVisible(*v29, 1u);
+      HMChangeOwnerThread(*v29, *(_QWORD *)(v22 + 16));
+      LODWORD(v29) = 1;
+      v48 = v79;
+      *(_QWORD *)(v13 + 456) = v74;
+      v70 = 1;
+      DesktopNotificationEvent = zzzSetDesktop(v13, (__int64)v14, v48);
+      AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v72);
       zzzEndDeferWinEventNotify();
       if ( DesktopNotificationEvent < 0 )
       {
-        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v86);
+        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v72);
         goto LABEL_74;
       }
-      v31 = 0LL;
+      v29 = 0LL;
       if ( v14 )
       {
         ObfDereferenceObject(v14);
@@ -320,20 +304,20 @@ LABEL_30:
     }
     if ( (*((_DWORD *)Object + 8) & 4) == 0 )
     {
-      v58 = RtlLengthSid(SeExports->SeWorldSid);
-      v59 = v58 + 8;
-      v16 = (_WORD *)Win32AllocPoolWithQuotaZInit(v58 + 8, 1702064981LL);
+      v49 = RtlLengthSid(SeExports->SeWorldSid);
+      v50 = v49 + 8;
+      v16 = (_WORD *)Win32AllocPoolWithQuotaZInit(v49 + 8, 1702064981LL);
       if ( !v16 )
       {
         goto LABEL_50;
       }
       *v16 = 0;
-      v16[1] = v59;
+      v16[1] = v50;
       *((_DWORD *)v16 + 1) = 0x100000;
-      RtlCopySid(v58, v16 + 4, SeExports->SeWorldSid);
-      SecurityDescriptor = (void *)CreateSecurityDescriptor((__int64)v16, v59, 0LL);
+      RtlCopySid(v49, v16 + 4, SeExports->SeWorldSid);
+      SecurityDescriptor = (void *)CreateSecurityDescriptor((__int64)v16, v50, 0LL);
       Win32FreePool(v16);
-      v31 = 0LL;
+      v29 = 0LL;
       v16 = 0LL;
       if ( !SecurityDescriptor )
       {
@@ -341,14 +325,14 @@ LABEL_50:
         DesktopNotificationEvent = STATUS_NO_MEMORY;
         goto LABEL_73;
       }
-      DesktopNotificationEvent = CreateDesktopNotificationEvent(SecurityDescriptor, v60, v61);
+      DesktopNotificationEvent = CreateDesktopNotificationEvent(SecurityDescriptor, v51);
       if ( DesktopNotificationEvent < 0 )
       {
         goto LABEL_73;
       }
       Win32FreePool(SecurityDescriptor);
     }
-    inserted = ObInsertObject(Object, 0LL, DesiredAccess, 1u, &Object, &v89);
+    inserted = ObInsertObject(Object, 0LL, a3, 1u, &Object, &v75);
     DesktopNotificationEvent = inserted;
     if ( inserted < 0 )
     {
@@ -362,101 +346,101 @@ LABEL_50:
       {
         goto LABEL_94;
       }
-      DesktopNotificationEvent = ApplySecurityAttributesToWinsta((__int64)Object, v94);
+      DesktopNotificationEvent = ApplySecurityAttributesToWinsta((__int64)Object, v80);
       if ( DesktopNotificationEvent >= 0 )
       {
-        for ( i = (_QWORD *)(W32GetUserSessionState(v64, v63, v65) + 64648); *i; i = (_QWORD *)(*i + 8LL) )
+        for ( i = (_QWORD *)(W32GetUserSessionState(v54, v53) + 64648); *i; i = (_QWORD *)(*i + 8LL) )
         {
           ;
         }
         LockObjectAssignment((__int64)i, (__int64)Object);
-        v67 = Object;
+        v56 = Object;
         if ( (*((_DWORD *)Object + 8) & 4) == 0 )
         {
-          v31 = (__int64 *)a8;
+          v29 = (__int64 *)a8;
           if ( a8 )
           {
-            v68 = PtiCurrent();
-            LODWORD(v83) = -2147483647;
-            v90 = *((_QWORD *)v68 + 47);
-            *((_QWORD *)v68 + 47) = &v90;
-            v92 = UserDereferenceObject;
-            LODWORD(v82) = a9;
+            v57 = PtiCurrent();
+            LODWORD(v69) = -2147483647;
+            v76 = *((_QWORD *)v57 + 47);
+            *((_QWORD *)v57 + 47) = &v76;
+            v78 = UserDereferenceObject;
+            LODWORD(v68) = a9;
             LODWORD(NewObject) = a6;
-            v91 = (__int64)v67;
-            v31 = 0LL;
-            if ( !xxxSafeLoadKeyboardLayoutEx((__int64)Object, a4, 0LL, a5, (__int64)NewObject, a7, a8, v82, v83) )
+            v77 = (__int64)v56;
+            v29 = 0LL;
+            if ( !xxxSafeLoadKeyboardLayoutEx((__int64)Object, a4, 0LL, a5, (__int64)NewObject, a7, a8, v68, v69) )
             {
               DesktopNotificationEvent = STATUS_UNSUCCESSFUL;
             }
-            *((_QWORD *)PtiCurrent() + 47) = v90;
+            *((_QWORD *)PtiCurrent() + 47) = v76;
           }
         }
       }
-      SecurityDescriptor = v31;
-      v16 = v31;
+      SecurityDescriptor = v29;
+      v16 = v29;
       if ( DesktopNotificationEvent >= 0 )
       {
 LABEL_94:
         if ( !IsCurrentSessionServiceSession() && !(unsigned int)IsUtilitySession() )
         {
-          v69 = Object;
+          v58 = Object;
           if ( (*((_DWORD *)Object + 8) & 0x804) != 0 )
           {
 LABEL_71:
-            ObfDereferenceObject(v69);
-            *a12 = v89;
+            ObfDereferenceObject(v58);
+            *a12 = v75;
             return 0LL;
           }
           tagWINDOWSTATION::SetPolicy((__int64)Object, 7LL);
         }
-        v69 = Object;
+        v58 = Object;
         goto LABEL_71;
       }
     }
 LABEL_73:
-    LODWORD(v31) = v84;
+    LODWORD(v29) = v70;
     goto LABEL_74;
   }
   DesktopNotificationEvent = STATUS_ACCESS_DENIED;
 LABEL_74:
   SetLastNtError(DesktopNotificationEvent);
-  v72 = (int)Object;
+  v60 = Object;
   if ( Object )
   {
     ObfDereferenceObject(Object);
   }
-  if ( (_DWORD)v31 )
+  if ( (_DWORD)v29 )
   {
-    v73 = W32GetUserSessionState(v72, v70, v71);
-    ++*(_DWORD *)(v73 + 71872);
+    v61 = W32GetUserSessionState(v60, v59);
+    ++*(_DWORD *)(v61 + 71872);
     if ( (_InterlockedCompareExchange((volatile signed __int32 *)(v13 + 520), 0, 0) & 0x10000000) != 0 )
     {
-      v96 = 0;
+      v82 = 0;
     }
     else
     {
-      v96 = 1;
+      v82 = 1;
       _InterlockedOr((volatile signed __int32 *)(v13 + 520), 0x10000000u);
     }
-    v74 = *(_QWORD *)(v13 + 456);
-    *(_QWORD *)(v13 + 456) = *(_QWORD *)(*(_QWORD *)(v23 + 16) + 456LL);
-    HMChangeOwnerThread(*(_QWORD *)(v23 + 8), v13);
-    v86[0] = 0;
-    v87 = 0LL;
-    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v86, v75, v76, v77);
-    xxxCleanupMotherDesktopWindow((struct tagTERMINAL *)v23);
-    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v86);
-    *(_QWORD *)(v13 + 456) = v74;
-    if ( v96 )
+    v62 = *(_QWORD *)(v13 + 456);
+    *(_QWORD *)(v13 + 456) = *(_QWORD *)(*(_QWORD *)(v22 + 16) + 456LL);
+    HMChangeOwnerThread(*(_QWORD *)(v22 + 8), v13);
+    v72[0] = 0;
+    v73 = 0LL;
+    AtomicExecutionCheck::Arm((AtomicExecutionCheck *)v72, v63);
+    xxxCleanupMotherDesktopWindow((struct tagTERMINAL *)v22);
+    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v72);
+    *(_QWORD *)(v13 + 456) = v62;
+    if ( v82 )
     {
       _InterlockedAnd((volatile signed __int32 *)(v13 + 520), 0xEFFFFFFF);
     }
     zzzEndDeferWinEventNotify();
   }
-  if ( v89 )
+  if ( v75 )
   {
-    ObCloseHandle(v89, 1);
+    ObCloseHandle(v75, 1);
   }
   if ( SecurityDescriptor )
   {

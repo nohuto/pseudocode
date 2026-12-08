@@ -147,7 +147,7 @@ void __fastcall FreeWindow_Phase3(struct tagWND *a1, struct tagTHREADINFO *a2, _
     HMAssignmentUnlock(v10 + 37448);
   }
   v11 = W32GetUserSessionState(v9);
-  MagpDestroyLensContext((_QWORD *)(v11 + 53552), (__int64)a2, (__int64)a1);
+  MagpDestroyLensContext((_QWORD *)(v11 + 53552), (__int64)a2);
   DestroyWindowsTimers((__int64)a1);
   if ( *(_DWORD *)(*((_QWORD *)a1 + 2) + 964LL) )
   {

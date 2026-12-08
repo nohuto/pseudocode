@@ -46,28 +46,26 @@ __int64 __fastcall KeStartThread(__int64 a1, unsigned __int16 *a2, int *a3)
   __int64 result; // rax
   _DWORD *SchedulerAssist; // r9
   __int64 v21; // rax
-  __int64 v22; // r8
-  __int64 v23; // r9
-  _QWORD *v24; // rcx
-  _QWORD *v25; // rax
-  unsigned int v26; // eax
-  unsigned int v27; // r10d
-  unsigned __int8 v28; // al
+  _QWORD *v22; // rcx
+  _QWORD *v23; // rax
+  unsigned int v24; // eax
+  unsigned int v25; // r10d
+  unsigned __int8 v26; // al
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v30; // r8
-  int v31; // eax
-  bool v32; // zf
-  __int64 v33; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v34; // [rsp+28h] [rbp-D8h]
+  _DWORD *v28; // r8
+  int v29; // eax
+  bool v30; // zf
+  __int64 v31; // [rsp+20h] [rbp-E0h] BYREF
+  __int64 v32; // [rsp+28h] [rbp-D8h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-D0h] BYREF
-  _DWORD v36[68]; // [rsp+50h] [rbp-B0h] BYREF
+  _DWORD v34[68]; // [rsp+50h] [rbp-B0h] BYREF
 
-  v36[0] = 2097153;
+  v34[0] = 2097153;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  memset(&v36[1], 0, 0x104uLL);
+  memset(&v34[1], 0, 0x104uLL);
   CurrentThread = (unsigned __int64)KeGetCurrentThread();
   v7 = *(_QWORD *)(a1 + 184);
-  v34 = 0LL;
+  v32 = 0LL;
   *(_DWORD *)(a1 + 120) ^= (*(_DWORD *)(a1 + 120) ^ (4 * *(_DWORD *)(v7 + 632))) & 8;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
@@ -88,8 +86,8 @@ __int64 __fastcall KeStartThread(__int64 a1, unsigned __int16 *a2, int *a3)
   *(_BYTE *)(a1 + 195) = v9;
   if ( !a2 || (unsigned int)KeIsEmptyAffinityEx(a2) )
   {
-    KiCopyAffinityEx((__int64)v36, HIWORD(v36[0]), (unsigned __int16 *)(v7 + 80));
-    a2 = (unsigned __int16 *)v36;
+    KiCopyAffinityEx((__int64)v34, HIWORD(v34[0]), (unsigned __int16 *)(v7 + 80));
+    a2 = (unsigned __int16 *)v34;
     if ( v7 == *(_QWORD *)(CurrentThread + 544) )
     {
       LOWORD(CurrentThread) = *(_WORD *)(CurrentThread + 584);
@@ -99,7 +97,7 @@ __int64 __fastcall KeStartThread(__int64 a1, unsigned __int16 *a2, int *a3)
       LOWORD(CurrentThread) = *(_WORD *)(v7 + 1040);
     }
 LABEL_5:
-    LOWORD(v34) = CurrentThread;
+    LOWORD(v32) = CurrentThread;
     goto LABEL_6;
   }
   if ( !(unsigned int)KeIsSubsetAffinityEx(a2, (unsigned __int16 *)(v7 + 80)) )
@@ -112,9 +110,9 @@ LABEL_5:
     goto LABEL_5;
   }
   ExGenRandom(1);
-  v26 = KiComputeGroupMask(a2);
-  LOWORD(CurrentThread) = KiFindBiasedSetMember(v26, v27);
-  LOWORD(v34) = CurrentThread;
+  v24 = KiComputeGroupMask(a2);
+  LOWORD(CurrentThread) = KiFindBiasedSetMember(v24, v25);
+  LOWORD(v32) = CurrentThread;
 LABEL_6:
   if ( (unsigned __int16)CurrentThread >= *a2 )
   {
@@ -124,7 +122,7 @@ LABEL_6:
   {
     v10 = *(_QWORD *)&a2[4 * (unsigned __int16)CurrentThread + 4];
   }
-  v33 = v10;
+  v31 = v10;
   KiCopyAffinityEx(*(_QWORD *)(a1 + 576), *(_WORD *)(*(_QWORD *)(a1 + 576) + 2LL), a2);
   KiCopyAffinityEx(*(_QWORD *)(a1 + 552), *(_WORD *)(*(_QWORD *)(a1 + 552) + 2LL), a2);
   *(_WORD *)(a1 + 584) = CurrentThread;
@@ -137,7 +135,7 @@ LABEL_6:
   }
   else
   {
-    v11 = (unsigned __int16)KeSelectInitialIdealProcessorForThread(v7, (__int64)&v33);
+    v11 = (unsigned __int16)KeSelectInitialIdealProcessorForThread(v7, (__int64)&v31);
   }
   *(_DWORD *)(a1 + 196) = v11;
   v12 = (_QWORD *)(v7 + 48);
@@ -146,17 +144,17 @@ LABEL_6:
   if ( (_QWORD *)*v12 == v12 && (_UNKNOWN *)v7 != &KiInitialProcess )
   {
     KeAcquireInStackQueuedSpinLockAtDpcLevel(&KiProcessListLock, &LockHandle);
-    v24 = (_QWORD *)qword_140C426D8;
-    v25 = (_QWORD *)(v7 + 848);
+    v22 = (_QWORD *)qword_140C426D8;
+    v23 = (_QWORD *)(v7 + 848);
     if ( *(__int64 **)qword_140C426D8 != &KiProcessListHead )
     {
       goto LABEL_51;
     }
     *(_QWORD *)(v7 + 856) = qword_140C426D8;
-    *v25 = &KiProcessListHead;
-    *v24 = v25;
+    *v23 = &KiProcessListHead;
+    *v22 = v23;
     qword_140C426D8 = v7 + 848;
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, (__int64)&KiProcessListHead, v22, v23);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   }
   *(_DWORD *)(a1 + 120) ^= (*(_DWORD *)(a1 + 120) ^ (*(_DWORD *)(v7 + 632) << 6)) & 0x100;
   v14 = *(unsigned __int8 *)(v7 + 641);
@@ -215,15 +213,15 @@ LABEL_51:
   ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v7 + 64));
   if ( (_DWORD)KiIrqlFlags )
   {
-    v28 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v28 <= 0xFu && CurrentIrql <= 0xFu && v28 >= 2u )
+    v26 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v26 <= 0xFu && CurrentIrql <= 0xFu && v26 >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v30 = CurrentPrcb->SchedulerAssist;
-      v31 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-      v32 = (v31 & v30[5]) == 0;
-      v30[5] &= v31;
-      if ( v32 )
+      v28 = CurrentPrcb->SchedulerAssist;
+      v29 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+      v30 = (v29 & v28[5]) == 0;
+      v28[5] &= v29;
+      if ( v30 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

@@ -29,29 +29,28 @@
 __int64 __fastcall CmpVEExecuteOpenLogic(ULONG_PTR a1, _DWORD *a2, char a3, __m128i *a4, char a5, __int64 *a6)
 {
   int v10; // ebx
-  __int64 v12; // r8
   char PathByName; // bl
-  void *v14; // rcx
-  signed __int64 *v15; // rbx
-  __int64 v16; // rbp
-  ULONG_PTR v17; // rbp
-  ULONG_PTR v18; // rdx
+  void *v13; // rcx
+  signed __int64 *v14; // rbx
+  __int64 v15; // rbp
+  ULONG_PTR v16; // rbp
+  ULONG_PTR v17; // rdx
   unsigned __int64 CellFlat; // rax
-  unsigned __int64 v20; // r14
-  __int64 v21; // rcx
-  unsigned int v22; // [rsp+30h] [rbp-58h] BYREF
-  __int64 v23; // [rsp+38h] [rbp-50h] BYREF
-  volatile signed __int32 *v24; // [rsp+40h] [rbp-48h] BYREF
-  ULONG_PTR v25[2]; // [rsp+48h] [rbp-40h] BYREF
+  unsigned __int64 v19; // r14
+  __int64 v20; // rcx
+  unsigned int v21; // [rsp+30h] [rbp-58h] BYREF
+  __int64 v22; // [rsp+38h] [rbp-50h] BYREF
+  volatile signed __int32 *v23; // [rsp+40h] [rbp-48h] BYREF
+  ULONG_PTR v24[2]; // [rsp+48h] [rbp-40h] BYREF
   __m128i P; // [rsp+58h] [rbp-30h] BYREF
 
-  v22 = 0;
-  v25[0] = 0LL;
+  v21 = 0;
+  v24[0] = 0LL;
+  v22 = 0LL;
   v23 = 0LL;
-  v24 = 0LL;
   P = 0LL;
   RtlInitUnicodeString((PUNICODE_STRING)&P, 0LL);
-  HvpGetCellContextReinitialize((__int64)&v23);
+  HvpGetCellContextReinitialize((__int64)&v22);
   if ( CmpVEEnabled )
   {
     if ( (a2[6] & 0x10) != 0 )
@@ -81,27 +80,27 @@ __int64 __fastcall CmpVEExecuteOpenLogic(ULONG_PTR a1, _DWORD *a2, char a3, __m1
             CmpAttachToRegistryProcess((__int64)(a2 + 42));
             a2[40] |= 1u;
           }
-          v10 = CmVirtualKCBToRealPath(a1, (UNICODE_STRING *)&P, v12);
+          v10 = CmVirtualKCBToRealPath(a1, (UNICODE_STRING *)&P);
           if ( v10 >= 0 )
           {
-            v10 = CmpBlockHiveWrites(0LL, 16, (__int64 *)&v24);
+            v10 = CmpBlockHiveWrites(0LL, 16, (__int64 *)&v23);
             if ( v10 < 0 )
             {
-              if ( v24 )
+              if ( v23 )
               {
-                CmpUnblockHiveWrites(0LL, 16, v24);
+                CmpUnblockHiveWrites(0LL, 16, v23);
               }
             }
             else
             {
-              PathByName = CmpFindPathByNameEx(0LL, &P, 0LL, 16, &v22, v25);
-              CmpUnblockHiveWrites(0LL, 16, v24);
+              PathByName = CmpFindPathByNameEx(0LL, &P, 0LL, 16, &v21, v24);
+              CmpUnblockHiveWrites(0LL, 16, v23);
               if ( PathByName )
               {
-                v14 = (void *)a4->m128i_i64[1];
-                if ( v14 )
+                v13 = (void *)a4->m128i_i64[1];
+                if ( v13 )
                 {
-                  ExFreePoolWithTag(v14, 0);
+                  ExFreePoolWithTag(v13, 0);
                 }
                 *a4 = P;
                 RtlInitUnicodeString((PUNICODE_STRING)&P, 0LL);
@@ -110,58 +109,58 @@ __int64 __fastcall CmpVEExecuteOpenLogic(ULONG_PTR a1, _DWORD *a2, char a3, __m1
               }
               else if ( a3 || (CmpUnlockKcb(a1), CmpLockKcbExclusive(a1), !CmpIsKeyDeleted(a1, 0LL)) )
               {
-                v15 = (signed __int64 *)(*(_QWORD *)(a1 + 32) + 72LL);
-                v16 = KeAbPreAcquire((__int64)v15, 0LL);
-                if ( _InterlockedCompareExchange64(v15, 17LL, 0LL) )
+                v14 = (signed __int64 *)(*(_QWORD *)(a1 + 32) + 72LL);
+                v15 = KeAbPreAcquire((__int64)v14, 0LL);
+                if ( _InterlockedCompareExchange64(v14, 17LL, 0LL) )
                 {
-                  ExfAcquirePushLockSharedEx(v15, 0, (__int64 *)v16, (__int64)v15);
+                  ExfAcquirePushLockSharedEx(v14, 0, (__int64 *)v15, (__int64)v14);
                 }
-                if ( v16 )
+                if ( v15 )
                 {
-                  *(_BYTE *)(v16 + 18) = 1;
+                  *(_BYTE *)(v15 + 18) = 1;
                 }
-                v17 = *(_QWORD *)(a1 + 32);
-                v18 = *(unsigned int *)(a1 + 40);
-                if ( (*(_BYTE *)(v17 + 140) & 1) != 0 )
+                v16 = *(_QWORD *)(a1 + 32);
+                v17 = *(unsigned int *)(a1 + 40);
+                if ( (*(_BYTE *)(v16 + 140) & 1) != 0 )
                 {
-                  CellFlat = HvpGetCellFlat(v17, v18, &v23);
+                  CellFlat = HvpGetCellFlat(v16, v17, &v22);
                 }
                 else
                 {
-                  CellFlat = HvpGetCellPaged(v17, v18, (__int64)&v23);
+                  CellFlat = HvpGetCellPaged(v16, v17, (__int64)&v22);
                 }
-                v20 = CellFlat;
+                v19 = CellFlat;
                 if ( CellFlat )
                 {
                   v10 = HvpMarkCellDirty(*(_QWORD *)(a1 + 32), *(unsigned int *)(a1 + 40), 1, 0);
                   if ( v10 >= 0 )
                   {
-                    *(_WORD *)(v20 + 2) |= 0x100u;
+                    *(_WORD *)(v19 + 2) |= 0x100u;
                     *(_WORD *)(a1 + 186) |= 0x100u;
                     *a2 |= 8u;
                     v10 = 260;
                   }
-                  v21 = *(_QWORD *)(a1 + 32);
-                  if ( (*(_BYTE *)(v21 + 140) & 1) != 0 )
+                  v20 = *(_QWORD *)(a1 + 32);
+                  if ( (*(_BYTE *)(v20 + 140) & 1) != 0 )
                   {
-                    HvpReleaseCellFlat(v21, (__int64)&v23);
+                    HvpReleaseCellFlat(v20, (__int64)&v22);
                   }
                   else
                   {
-                    HvpReleaseCellPaged(v21, (unsigned int *)&v23);
+                    HvpReleaseCellPaged(v20, (unsigned int *)&v22);
                   }
                 }
                 else
                 {
                   v10 = -1073741670;
                 }
-                if ( v17 )
+                if ( v16 )
                 {
-                  if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v17 + 72), 0LL, 17LL) != 17 )
+                  if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v16 + 72), 0LL, 17LL) != 17 )
                   {
-                    ExfReleasePushLockShared((signed __int64 *)(v17 + 72));
+                    ExfReleasePushLockShared((signed __int64 *)(v16 + 72));
                   }
-                  KeAbPostRelease(v17 + 72);
+                  KeAbPostRelease(v16 + 72);
                 }
               }
               else

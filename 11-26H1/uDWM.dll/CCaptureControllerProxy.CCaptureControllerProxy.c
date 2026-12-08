@@ -8,14 +8,13 @@
 
 CCaptureControllerProxy *__fastcall CCaptureControllerProxy::CCaptureControllerProxy(
         CCaptureControllerProxy *this,
-        struct IDwmChannel *a2,
-        __int64 a3)
+        struct IDwmChannel *a2)
 {
-  CCaptureControllerProxy *v3; // rcx
+  CCaptureControllerProxy *v2; // rcx
   CCaptureControllerProxy *result; // rax
 
-  CResourceProxy::CResourceProxy(this, (__int64)a2, a3, 2LL);
-  result = v3;
-  *(_QWORD *)v3 = &CTransform3dGroupProxy::`vftable';
+  CResourceProxy::CResourceProxy(this);
+  result = v2;
+  *(_QWORD *)v2 = &CTransform3dGroupProxy::`vftable';
   return result;
 }

@@ -75,35 +75,34 @@ __int64 __fastcall FindNextIndexEntry2(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
   PVOID *v36; // rax
   unsigned __int64 v37; // rax
   __int64 v38; // rbx
-  __int64 (__fastcall *v39)(__int64, __int64, __int64); // rax
-  __int64 v40; // r8
-  int v41; // eax
-  __int64 (__fastcall *v42)(UNICODE_STRING *, _QWORD); // rax
-  int v43; // eax
-  int v44; // [rsp+20h] [rbp-79h]
-  int v45; // [rsp+50h] [rbp-49h]
+  __int64 (__fastcall *v39)(__int64, __int64); // rax
+  int v40; // eax
+  __int64 (__fastcall *v41)(UNICODE_STRING *, _QWORD); // rax
+  int v42; // eax
+  int v43; // [rsp+20h] [rbp-79h]
+  int v44; // [rsp+50h] [rbp-49h]
   WCHAR *UpcaseTable; // [rsp+58h] [rbp-41h]
-  __int64 *v47; // [rsp+60h] [rbp-39h]
+  __int64 *v46; // [rsp+60h] [rbp-39h]
   UNICODE_STRING Name; // [rsp+68h] [rbp-31h] BYREF
   UNICODE_STRING Expression; // [rsp+78h] [rbp-21h] BYREF
-  __int64 v50; // [rsp+88h] [rbp-11h]
-  char *v51; // [rsp+90h] [rbp-9h]
-  int v52; // [rsp+F0h] [rbp+57h]
+  __int64 v49; // [rsp+88h] [rbp-11h]
+  char *v50; // [rsp+90h] [rbp-9h]
+  int v51; // [rsp+F0h] [rbp+57h]
   unsigned int Blink_high; // [rsp+F8h] [rbp+5Fh]
-  char v55; // [rsp+108h] [rbp+6Fh]
-  BOOLEAN v56[8]; // [rsp+110h] [rbp+77h]
+  char v54; // [rsp+108h] [rbp+6Fh]
+  BOOLEAN v55[8]; // [rsp+110h] [rbp+77h]
 
   Blink = 0LL;
-  v52 = 0;
+  v51 = 0;
   Flink = a1[6].Flink;
   v11 = (__int64)Flink[49].Flink;
   Blink_high = HIDWORD(Flink[48].Blink);
   LOBYTE(Flink) = a5;
   v12 = a5 & 1;
   UpcaseTable = (WCHAR *)v11;
-  v55 = a5 & 1;
-  v45 = a5 & 2;
-  v56[0] = v45 != 0;
+  v54 = a5 & 1;
+  v44 = a5 & 2;
+  v55[0] = v44 != 0;
   v14 = (a5 & 4) != 0;
   if ( ((unsigned __int8)Flink & 8) != 0 && a1[8].Blink == a1 && a1[6].Blink )
   {
@@ -114,7 +113,7 @@ __int64 __fastcall FindNextIndexEntry2(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
   {
     v15 = a6;
   }
-  v47 = v15;
+  v46 = v15;
   *(_BYTE *)v15 = 0;
   if ( *(_DWORD *)(a4 + 312) == *(_DWORD *)(a2 + 676) )
   {
@@ -128,7 +127,7 @@ __int64 __fastcall FindNextIndexEntry2(_LIST_ENTRY *a1, __int64 a2, __int64 a3, 
       FindMoveableIndexRoot((int)a1, a2, (_QWORD *)a4);
       if ( v16[5] != *(PVOID *)(*(_QWORD *)(a4 + 8) + 8LL) )
       {
-        *(_BYTE *)v47 = 1;
+        *(_BYTE *)v46 = 1;
         return 3221226021LL;
       }
       goto LABEL_6;
@@ -153,7 +152,7 @@ LABEL_6:
               v12,
               (_LIST_ENTRY *)0x11E00141735LL,
               0,
-              v44,
+              v43,
               a2,
               a4,
               v16,
@@ -211,7 +210,7 @@ LABEL_6:
             if ( (unsigned __int64)v16 >= *(_QWORD *)(a4 + 96)
                                         + ((unsigned __int64)*(unsigned __int16 *)(a4 + 328) << 6) )
             {
-              NtfsAttachRepairInfo_IndexCycle((__int64)a1, v12, (_LIST_ENTRY *)0x12A00141753LL, v11, v44, a2, a4, v20);
+              NtfsAttachRepairInfo_IndexCycle((__int64)a1, v12, (_LIST_ENTRY *)0x12A00141753LL, v11, v43, a2, a4, v20);
               if ( NtfsStatusDebugFlags )
               {
                 NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x141753u);
@@ -303,7 +302,7 @@ LABEL_6:
               FindMoveableIndexRoot((int)a1, a2, (_QWORD *)a4);
               if ( v16[5] != *(PVOID *)(*(_QWORD *)(a4 + 8) + 8LL) )
               {
-                *(_BYTE *)v47 = 1;
+                *(_BYTE *)v46 = 1;
                 return 3221226021LL;
               }
             }
@@ -343,47 +342,49 @@ LABEL_6:
         if ( (*(_DWORD *)(a2 + 512) & 4) != 0 )
         {
           *(_DWORD *)(&Expression.MaximumLength + 1) = 0;
-          v50 = 0LL;
-          LODWORD(v51) = 0;
+          v49 = 0LL;
+          LODWORD(v50) = 0;
           Expression.Buffer = v17 + 8;
           *(_DWORD *)&Expression.Length = v17[5];
-          if ( v55 )
+          if ( v54 )
           {
-            v51 = (char *)v17 + *v17;
-            LODWORD(v50) = v17[1];
-            v42 = *(__int64 (__fastcall **)(UNICODE_STRING *, _QWORD))(a4 + 336);
+            v50 = (char *)v17 + *v17;
+            LODWORD(v49) = v17[1];
+            v41 = *(__int64 (__fastcall **)(UNICODE_STRING *, _QWORD))(a4 + 336);
+            if ( !v41 )
+            {
+              goto LABEL_44;
+            }
+            v42 = v41(&Expression, *(_QWORD *)(a4 + 344));
             if ( !v42 )
             {
               goto LABEL_44;
             }
-            v43 = v42(&Expression, *(_QWORD *)(a4 + 344));
-            if ( !v43 )
-            {
-              goto LABEL_44;
-            }
-            if ( v43 == -1073741197 )
+            if ( v42 == -1073741197 )
             {
               return 3221226021LL;
             }
             v25 = a3;
             v26 = 1;
-            v52 = 1;
+            v51 = 1;
           }
           else
           {
-            v39 = *(__int64 (__fastcall **)(__int64, __int64, __int64))(a2 + 680);
-            v40 = *(_QWORD *)(a2 + 688);
+            v39 = *(__int64 (__fastcall **)(__int64, __int64))(a2 + 680);
             if ( v39 == NtOfsCollateUlong )
             {
-              v41 = NtOfsCollateUlong(a3, (__int64)&Expression, v40);
+              v40 = NtOfsCollateUlong(a3, (__int64)&Expression);
             }
             else
             {
-              v41 = v39(a3, (__int64)&Expression, v40);
+              v40 = ((__int64 (__fastcall *)(__int64, UNICODE_STRING *, _QWORD))v39)(
+                      a3,
+                      &Expression,
+                      *(_QWORD *)(a2 + 688));
             }
-            v52 = v41;
-            v26 = v41;
-            if ( !v41 )
+            v51 = v40;
+            v26 = v40;
+            if ( !v40 )
             {
               goto LABEL_44;
             }
@@ -392,7 +393,7 @@ LABEL_6:
           goto LABEL_24;
         }
         v21 = *(_QWORD *)(a2 + 688);
-        if ( v55 )
+        if ( v54 )
         {
           break;
         }
@@ -413,9 +414,9 @@ LABEL_6:
         Expression.MaximumLength = v34;
         Expression.Length = v34;
         Expression.Buffer = v17 + 41;
-        if ( v45 )
+        if ( v44 )
         {
-          IsNameInUnUpcasedExpression = FsRtlAreNamesEqual(&Name, &Expression, v56[0], UpcaseTable);
+          IsNameInUnUpcasedExpression = FsRtlAreNamesEqual(&Name, &Expression, v55[0], UpcaseTable);
           goto LABEL_21;
         }
         if ( v35 != v34 )
@@ -435,14 +436,14 @@ LABEL_44:
 LABEL_22:
         v25 = a3;
 LABEL_23:
-        v26 = v52;
+        v26 = v51;
 LABEL_24:
         v12 = 0x140000000uLL;
 LABEL_25:
         v14 = 1;
         if ( (*(_DWORD *)(a2 + 512) & 4) == 0 )
         {
-          v44 = 1;
+          v43 = 1;
           v27 = NtfsCompareValues[*(_QWORD *)(a2 + 688)];
           if ( (char *)v27 == (char *)NtfsFileCompareValues )
           {
@@ -462,7 +463,7 @@ LABEL_25:
           {
             v30 = ((__int64 (__fastcall *)(WCHAR *, _QWORD, __int64, WCHAR *))v27)(UpcaseTable, Blink_high, v25, v17);
           }
-          v52 = v30;
+          v51 = v30;
           v26 = v30;
         }
         if ( v26 != 1 )
@@ -471,10 +472,10 @@ LABEL_25:
           {
             return 3221226021LL;
           }
-          if ( !v45 )
+          if ( !v44 )
           {
             v31 = (__int64 (__fastcall *)(__int64, unsigned int, __int64, __int64, unsigned int, char))NtfsCompareValues[*(_QWORD *)(a2 + 688)];
-            v44 = 1;
+            v43 = 1;
             v32 = v31 == NtfsFileCompareValues
                 ? NtfsFileCompareValues((__int64)UpcaseTable, Blink_high, a3, (__int64)v17, 1u, 0)
                 : ((__int64 (__fastcall *)(WCHAR *, _QWORD, __int64, WCHAR *))v31)(UpcaseTable, Blink_high, a3, v17);
@@ -495,7 +496,7 @@ LABEL_25:
         if ( v23 )
         {
           v25 = a3;
-          v26 = v52;
+          v26 = v51;
           goto LABEL_25;
         }
         Expression.MaximumLength = 2 * *(unsigned __int8 *)(a3 + 64);
@@ -504,12 +505,12 @@ LABEL_25:
         Name.MaximumLength = 2 * *((unsigned __int8 *)v17 + 80);
         Name.Length = Name.MaximumLength;
         Name.Buffer = v17 + 41;
-        IsNameInUnUpcasedExpression = FsRtlIsNameInUnUpcasedExpression(&Expression, &Name, v56[0], UpcaseTable);
+        IsNameInUnUpcasedExpression = FsRtlIsNameInUnUpcasedExpression(&Expression, &Name, v55[0], UpcaseTable);
       }
       else
       {
 LABEL_81:
-        IsNameInUnUpcasedExpression = v22(UpcaseTable, a3, (__int64)v17, v56[0]);
+        IsNameInUnUpcasedExpression = v22(UpcaseTable, a3, (__int64)v17, v55[0]);
       }
 LABEL_21:
       if ( IsNameInUnUpcasedExpression )
@@ -520,6 +521,6 @@ LABEL_21:
     }
   }
 LABEL_73:
-  *(_BYTE *)v47 = 1;
+  *(_BYTE *)v46 = 1;
   return 3221226021LL;
 }

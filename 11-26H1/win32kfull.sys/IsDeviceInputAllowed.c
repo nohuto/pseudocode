@@ -6,39 +6,37 @@
  *     <none>
  */
 
-__int64 __fastcall IsDeviceInputAllowed(__int64 a1, int a2, __int64 a3)
+__int64 __fastcall IsDeviceInputAllowed(__int64 a1, __int64 a2)
 {
-  unsigned int v4; // ebx
-  _DWORD *v5; // rdx
-  int v6; // ecx
-  __int64 v7; // r8
-  _DWORD *v8; // rdx
-  int v9; // ecx
-  __int64 v10; // r8
-  __int64 v12; // rax
+  unsigned int v3; // ebx
+  _DWORD *v4; // rdx
+  __int64 v5; // rcx
+  _DWORD *v6; // rdx
+  __int64 v7; // rcx
+  __int64 v9; // rax
 
-  v4 = 1;
-  v5 = *(_DWORD **)(W32GetUserSessionState(a1, a2, a3) + 21040);
-  if ( (*v5 & 0x2000) != 0 )
+  v3 = 1;
+  v4 = *(_DWORD **)(W32GetUserSessionState(a1, a2) + 21040);
+  if ( (*v4 & 0x2000) != 0 )
   {
     return 0;
   }
-  v8 = *(_DWORD **)(W32GetUserSessionState(v6, (_DWORD)v5, v7) + 21040);
-  if ( (*v8 & 0x4000) != 0 )
+  v6 = *(_DWORD **)(W32GetUserSessionState(v5, v4) + 21040);
+  if ( (*v6 & 0x4000) != 0 )
   {
     if ( (*(_DWORD *)(a1 + 184) & 0x80u) == 0 )
     {
       return 0;
     }
-    v12 = *(_QWORD *)(a1 + 464);
-    if ( *(_WORD *)(v12 + 42) != 13 || *(_WORD *)(v12 + 40) != 5 )
+    v9 = *(_QWORD *)(a1 + 464);
+    if ( *(_WORD *)(v9 + 42) != 13 || *(_WORD *)(v9 + 40) != 5 )
     {
       return 0;
     }
   }
-  if ( (**(_DWORD **)(W32GetUserSessionState(v9, (_DWORD)v8, v10) + 21040) & 0x2000) != 0 )
+  if ( (**(_DWORD **)(W32GetUserSessionState(v7, v6) + 21040) & 0x2000) != 0 )
   {
     return 0;
   }
-  return v4;
+  return v3;
 }

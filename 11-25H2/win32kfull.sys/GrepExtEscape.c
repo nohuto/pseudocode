@@ -42,40 +42,38 @@ __int64 __fastcall GrepExtEscape(
   __int64 v19; // r15
   __int64 v20; // r10
   __int64 (__fastcall *v21)(__int64, _QWORD, _QWORD, char *, unsigned int, char *); // r11
-  __int64 v22; // rdx
-  struct _SURFOBJ *v23; // r11
-  unsigned int v24; // ebx
-  __int64 v25; // rdx
-  unsigned int v27; // eax
-  int v28; // ecx
-  __int64 v29; // rax
-  bool v30; // zf
-  __int64 v31; // rcx
-  __int64 v32; // rax
-  int v33; // edx
-  _QWORD *v34; // rcx
-  __int64 v35; // r10
-  __int64 v36; // rdx
-  __int64 v37; // rdx
-  int v38; // [rsp+48h] [rbp-230h]
-  __int64 v39; // [rsp+50h] [rbp-228h] BYREF
-  __int64 v40; // [rsp+58h] [rbp-220h] BYREF
-  int v41; // [rsp+60h] [rbp-218h]
-  int v42; // [rsp+64h] [rbp-214h]
-  __int64 v43; // [rsp+68h] [rbp-210h] BYREF
-  struct _RECTL v44; // [rsp+70h] [rbp-208h] BYREF
-  _BYTE v45[144]; // [rsp+80h] [rbp-1F8h] BYREF
-  _BYTE v46[32]; // [rsp+110h] [rbp-168h] BYREF
-  __int64 v47; // [rsp+130h] [rbp-148h]
-  __int128 v48; // [rsp+1B0h] [rbp-C8h] BYREF
-  __int128 v49; // [rsp+1C0h] [rbp-B8h]
-  _BYTE v50[96]; // [rsp+1D0h] [rbp-A8h] BYREF
+  struct _SURFOBJ *v22; // r11
+  unsigned int v23; // ebx
+  __int64 v24; // rdx
+  unsigned int v26; // eax
+  int v27; // ecx
+  __int64 v28; // rax
+  bool v29; // zf
+  __int64 v30; // rcx
+  __int64 v31; // rax
+  int v32; // edx
+  _QWORD *v33; // rcx
+  __int64 v34; // r10
+  __int64 v35; // rdx
+  int v36; // [rsp+48h] [rbp-230h]
+  __int64 v37; // [rsp+50h] [rbp-228h] BYREF
+  __int64 v38; // [rsp+58h] [rbp-220h] BYREF
+  int v39; // [rsp+60h] [rbp-218h]
+  int v40; // [rsp+64h] [rbp-214h]
+  __int64 v41; // [rsp+68h] [rbp-210h] BYREF
+  struct _RECTL v42; // [rsp+70h] [rbp-208h] BYREF
+  _BYTE v43[144]; // [rsp+80h] [rbp-1F8h] BYREF
+  _BYTE v44[32]; // [rsp+110h] [rbp-168h] BYREF
+  __int64 v45; // [rsp+130h] [rbp-148h]
+  __int128 v46; // [rsp+1B0h] [rbp-C8h] BYREF
+  __int128 v47; // [rsp+1C0h] [rbp-B8h]
+  _BYTE v48[96]; // [rsp+1D0h] [rbp-A8h] BYREF
 
   v7 = a4;
-  *(_QWORD *)&v44.left = a7;
+  *(_QWORD *)&v42.left = a7;
   v11 = *(_QWORD *)this;
   v12 = *(_QWORD *)(v11 + 48);
-  v39 = v12;
+  v37 = v12;
   v13 = 0;
   if ( !*(_DWORD *)(v12 + 12) && a2 != 4354 )
   {
@@ -83,15 +81,15 @@ __int64 __fastcall GrepExtEscape(
   }
   v14 = *(unsigned int *)(v12 + 2600);
   v15 = 0;
-  v38 = 0;
+  v36 = 0;
   if ( a2 == 8 )
   {
     if ( a3 >= 4 )
     {
-      v38 = *(_DWORD *)a4;
-      v41 = *(_DWORD *)a4;
-      v15 = v41;
-      if ( (unsigned int)(v41 - 4352) > 1 || (v14 & 8) == 0 )
+      v36 = *(_DWORD *)a4;
+      v39 = *(_DWORD *)a4;
+      v15 = v39;
+      if ( (unsigned int)(v39 - 4352) > 1 || (v14 & 8) == 0 )
       {
         goto LABEL_5;
       }
@@ -110,12 +108,12 @@ __int64 __fastcall GrepExtEscape(
     else if ( a2 != 3075 && (a2 != 4124 || (unsigned int)UserUnsafeIsCurrentProcessDwm(v11, 4354LL, v14)) )
     {
 LABEL_5:
-      DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v45);
-      DEVLOCKOBJ::vLockNoDrawing((__int64)v45, (__int64)this);
+      DEVLOCKOBJ::DEVLOCKOBJ((DEVLOCKOBJ *)v43);
+      DEVLOCKOBJ::vLockNoDrawing((__int64)v43, (__int64)this);
       if ( (unsigned int)fBlockExtEscape(this, v16) )
       {
 LABEL_34:
-        DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v45, DeviceHdev);
+        DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v43, DeviceHdev);
         return v13;
       }
       v18 = *(_QWORD *)this;
@@ -127,7 +125,7 @@ LABEL_34:
           {
             goto LABEL_7;
           }
-          v30 = *(_QWORD *)(DeviceHdev + 40) == *(_QWORD *)(v12 + 1784);
+          v29 = *(_QWORD *)(DeviceHdev + 40) == *(_QWORD *)(v12 + 1784);
         }
         else
         {
@@ -135,52 +133,52 @@ LABEL_34:
           {
             goto LABEL_34;
           }
-          v30 = *(_WORD *)(DeviceHdev + 100) == 3;
+          v29 = *(_WORD *)(DeviceHdev + 100) == 3;
         }
-        if ( !v30 )
+        if ( !v29 )
         {
           goto LABEL_34;
         }
       }
 LABEL_7:
-      v48 = 0LL;
-      v49 = 0LL;
-      v40 = 0LL;
+      v46 = 0LL;
+      v47 = 0LL;
+      v38 = 0LL;
       if ( a2 == 25 )
       {
         if ( *(int *)(v12 + 1808) < 0 )
         {
-          DC::QuickInitXform(v18, (__int64)&v43, 516LL);
-          v40 = v43;
+          DC::QuickInitXform(v18, (__int64)&v41, 516LL);
+          v38 = v41;
           if ( a3 != 20 )
           {
             goto LABEL_34;
           }
-          v48 = *(_OWORD *)v7;
-          LODWORD(v49) = *((_DWORD *)v7 + 4);
-          *((_QWORD *)&v49 + 1) = &v40;
-          v7 = (char *)&v48;
+          v46 = *(_OWORD *)v7;
+          LODWORD(v47) = *((_DWORD *)v7 + 4);
+          *((_QWORD *)&v47 + 1) = &v38;
+          v7 = (char *)&v46;
           a3 = 32;
         }
-        v31 = *(_QWORD *)this;
-        v32 = *(_QWORD *)(*(_QWORD *)this + 496LL);
-        if ( v32 && (*(_DWORD *)(v32 + 112) & 0x2000000) != 0 && (a3 == 20 || *(int *)(v12 + 1808) < 0) )
+        v30 = *(_QWORD *)this;
+        v31 = *(_QWORD *)(*(_QWORD *)this + 496LL);
+        if ( v31 && (*(_DWORD *)(v31 + 112) & 0x2000000) != 0 && (a3 == 20 || *(int *)(v12 + 1808) < 0) )
         {
-          v33 = *(_DWORD *)(v31 + 2108);
-          *(_DWORD *)v7 -= *(_DWORD *)(v31 + 2104);
-          *((_DWORD *)v7 + 1) -= v33;
+          v32 = *(_DWORD *)(v30 + 2108);
+          *(_DWORD *)v7 -= *(_DWORD *)(v30 + 2104);
+          *((_DWORD *)v7 + 1) -= v32;
         }
       }
       if ( a2 - 256 <= 0x2FE || a2 == 8 && (unsigned int)(v15 - 256) <= 0x2FE )
       {
-        v27 = DoFontManagement(this, a2, a3, (unsigned __int16 *)v7, a5, a6);
+        v26 = DoFontManagement(this, a2, a3, (unsigned __int16 *)v7, a5, a6);
 LABEL_24:
-        v13 = v27;
+        v13 = v26;
         goto LABEL_34;
       }
       if ( a2 - 4119 <= 1 || a2 == 8 && (unsigned int)(v15 - 4119) <= 1 )
       {
-        v27 = iCheckPassthroughImage(this, (struct PDEVOBJ *)&v39, a2, a3, v7, a5, a6);
+        v26 = iCheckPassthroughImage(this, (struct PDEVOBJ *)&v37, a2, a3, v7, a5, a6);
         goto LABEL_24;
       }
       if ( (unsigned int)XDCOBJ::bValidSurf(this) && !a6 )
@@ -190,20 +188,20 @@ LABEL_24:
       DeviceHdev = *(_QWORD *)this;
       v19 = (*(_QWORD *)(*(_QWORD *)this + 496LL) + 24LL) & -(__int64)(*(_QWORD *)(*(_QWORD *)this + 496LL) != 0LL);
       v20 = v19;
-      if ( (*(_DWORD *)(v12 + 40) & 0x20000) != 0 && a2 == 8 && (v38 == 4353 || v38 == 4352) )
+      if ( (*(_DWORD *)(v12 + 40) & 0x20000) != 0 && a2 == 8 && (v36 == 4353 || v36 == 4352) )
       {
-        v34 = *(_QWORD **)(DeviceHdev + 48);
-        v44 = *(struct _RECTL *)(DeviceHdev + 1032);
-        DeviceHdev = hdevFindDeviceHdev(v34, &v44, 0LL);
+        v33 = *(_QWORD **)(DeviceHdev + 48);
+        v42 = *(struct _RECTL *)(DeviceHdev + 1032);
+        DeviceHdev = hdevFindDeviceHdev(v33, &v42, 0LL);
         v20 = v19;
         if ( DeviceHdev )
         {
           if ( *(_QWORD *)(*(_QWORD *)this + 496LL) == *(_QWORD *)(v12 + 2544) )
           {
-            v35 = *(_QWORD *)(DeviceHdev + 2544);
-            if ( v35 )
+            v34 = *(_QWORD *)(DeviceHdev + 2544);
+            if ( v34 )
             {
-              v20 = v35 + 24;
+              v20 = v34 + 24;
             }
             else
             {
@@ -211,7 +209,7 @@ LABEL_24:
             }
           }
           v12 = DeviceHdev;
-          v39 = DeviceHdev;
+          v37 = DeviceHdev;
         }
       }
       v21 = *(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, char *, unsigned int, char *))(v12 + 2872);
@@ -221,61 +219,61 @@ LABEL_24:
       }
       if ( v20 )
       {
-        v24 = v21(v20, a2, a3, v7, a5, a6);
+        v23 = v21(v20, a2, a3, v7, a5, a6);
       }
       else
       {
-        ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)v50);
+        ThreadRestrictNewHandlesRegion::ThreadRestrictNewHandlesRegion((__int64)v48);
         SURFFAKEOBJ::SURFFAKEOBJ(
-          (SURFFAKEOBJ *)v46,
+          (SURFFAKEOBJ *)v44,
           *(HDEV *)(*(_QWORD *)this + 48LL),
           *(struct DHPDEV__ **)(*(_QWORD *)this + 24LL));
-        if ( !v47 )
+        if ( !v45 )
         {
-          SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v46, v22);
-          ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v50);
+          SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v44);
+          ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v48);
           goto LABEL_34;
         }
-        v23 = (struct _SURFOBJ *)((v47 + 24) & -(__int64)(v47 != 0));
+        v22 = (struct _SURFOBJ *)((v45 + 24) & -(__int64)(v45 != 0));
         if ( a2 == 17 && a3 >= 2 )
         {
           *(_DWORD *)(*(_QWORD *)this + 2092LL) = *(unsigned __int16 *)v7;
-          PDEVOBJ::Escape((PDEVOBJ *)&v39, v23, 0x11u, a3, v7, a5, a6);
-          SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v46, v36);
-          ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v50);
-          DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v45, v37);
+          PDEVOBJ::Escape((PDEVOBJ *)&v37, v22, 0x11u, a3, v7, a5, a6);
+          SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v44);
+          ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v48);
+          DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v43, v35);
           return 1LL;
         }
         if ( a2 == 33 && a3 >= 2 )
         {
-          v28 = *(unsigned __int16 *)v7;
-          v42 = v28;
-          v29 = *(_QWORD *)this;
-          if ( v28 )
+          v27 = *(unsigned __int16 *)v7;
+          v40 = v27;
+          v28 = *(_QWORD *)this;
+          if ( v27 )
           {
-            *(_DWORD *)(v29 + 36) |= 0x400u;
+            *(_DWORD *)(v28 + 36) |= 0x400u;
           }
           else
           {
-            *(_DWORD *)(v29 + 36) &= ~0x400u;
+            *(_DWORD *)(v28 + 36) &= ~0x400u;
           }
-          v24 = 1;
+          v23 = 1;
         }
         else
         {
-          v24 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, char *, unsigned int, char *))(v12 + 2872))(
-                  (v47 + 24) & -(__int64)(v47 != 0),
+          v23 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, char *, unsigned int, char *))(v12 + 2872))(
+                  (v45 + 24) & -(__int64)(v45 != 0),
                   a2,
                   a3,
                   v7,
                   a5,
                   a6);
         }
-        SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v46, v22);
-        ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v50);
+        SURFFAKEOBJ::~SURFFAKEOBJ((SURFFAKEOBJ *)v44);
+        ThreadRestrictNewHandlesRegion::~ThreadRestrictNewHandlesRegion((__int64)v48);
       }
-      DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v45, v25);
-      return v24;
+      DEVLOCKOBJ::~DEVLOCKOBJ((DEVLOCKOBJ *)v43, v24);
+      return v23;
     }
     return 0LL;
   }

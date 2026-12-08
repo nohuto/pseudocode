@@ -11,13 +11,9 @@ __int64 __fastcall GetLangIdMatchLevel(HKL a1, unsigned __int16 a2)
   int v3; // esi
   unsigned int v4; // ebx
   __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // r9
   __int64 ArbitraryUserPointer_low; // rcx
-  __int64 v9; // rdx
-  __int64 v10; // rcx
-  __int64 v11; // r8
-  __int64 v12; // r9
+  __int64 v7; // rdx
+  __int64 v8; // rcx
   __int64 UserSessionState; // rax
 
   v3 = (int)a1;
@@ -39,11 +35,11 @@ __int64 __fastcall GetLangIdMatchLevel(HKL a1, unsigned __int16 a2)
   {
     return 2LL;
   }
-  if ( !*(_DWORD *)(W32GetUserSessionState(ArbitraryUserPointer_low, v5, v6, v7) + 15316) )
+  if ( !*(_DWORD *)(W32GetUserSessionState(ArbitraryUserPointer_low, v5) + 15316) )
   {
-    UserSessionState = W32GetUserSessionState(v10, v9, v11, v12);
+    UserSessionState = W32GetUserSessionState(v8, v7);
     ZwQueryDefaultLocale(0, (PLCID)(UserSessionState + 15316));
   }
-  LOBYTE(v4) = *(_WORD *)(W32GetUserSessionState(v10, v9, v11, v12) + 15316) == a2;
+  LOBYTE(v4) = *(_WORD *)(W32GetUserSessionState(v8, v7) + 15316) == a2;
   return v4;
 }

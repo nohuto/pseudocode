@@ -197,8 +197,7 @@ LABEL_12:
         goto LABEL_11;
       }
       v17 = 0;
-      if ( KiIsThreadConstrainedBySchedulingGroup(*(_QWORD *)(a2 + 16), v10, 0LL, v10->ShareRank)
-        && !KiShouldPreemptionBeDeferred(v23) )
+      if ( KiIsThreadConstrainedBySchedulingGroup(*(_QWORD *)(a2 + 16)) && !KiShouldPreemptionBeDeferred(v23) )
       {
         if ( KiCheckForMaxOverQuotaScb((__int64)v10) )
         {
@@ -412,7 +411,7 @@ LABEL_62:
     if ( v10 )
     {
       v17 = 0;
-      if ( KiIsThreadConstrainedBySchedulingGroup(v6, v10, 0LL, v10->ShareRank) && !KiShouldPreemptionBeDeferred(v64) )
+      if ( KiIsThreadConstrainedBySchedulingGroup(v6) && !KiShouldPreemptionBeDeferred(v64) )
       {
         if ( KiCheckForMaxOverQuotaScb((__int64)v10) )
         {

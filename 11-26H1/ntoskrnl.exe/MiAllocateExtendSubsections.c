@@ -37,7 +37,7 @@ __int64 __fastcall MiAllocateExtendSubsections(
   for ( i = a1; ; i = (__int64 **)v15 )
   {
     v12 = a4 - v5 > a5 ? a5 : (int)a4 - (int)v5;
-    CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+    CurrentProcessorColor = MmGetCurrentProcessorColor();
     PoolMm = (__int64 *)ExAllocatePoolMm(64LL, 160LL, 1683189069LL, CurrentProcessorColor | 0x80000000);
     if ( !PoolMm )
     {

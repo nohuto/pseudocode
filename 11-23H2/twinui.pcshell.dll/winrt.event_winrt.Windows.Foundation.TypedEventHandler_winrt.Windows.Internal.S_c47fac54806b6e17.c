@@ -24,20 +24,19 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
   PVOID *v9; // rdi
   __int64 v10; // rsi
   PVOID v11; // rax
-  __int64 v12; // r8
-  unsigned int *v13; // [rsp+20h] [rbp-28h] BYREF
+  unsigned int *v12; // [rsp+20h] [rbp-28h] BYREF
 
   v6 = 0LL;
-  v13 = 0LL;
+  v12 = 0LL;
   _Platform_AcquireSRWLockExclusive(a1 + 1);
   Ptr = (unsigned int *)a1->Ptr;
   v8 = 0LL;
   if ( a1->Ptr )
   {
-    v13 = (unsigned int *)a1->Ptr;
+    v12 = (unsigned int *)a1->Ptr;
     _InterlockedExchangeAdd((volatile signed __int32 *)Ptr, 1u);
     v8 = Ptr;
-    v6 = v13;
+    v6 = v12;
   }
   ReleaseSRWLockExclusive_0(a1 + 1);
   if ( v8 )
@@ -54,14 +53,13 @@ void __fastcall winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt
         v11 = WINRT_IMPL_EncodePointer(*v9);
         winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::remove(
           (__int64)a1,
-          v11,
-          v12);
+          v11);
       }
       ++v9;
     }
   }
   if ( v6 )
   {
-    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider,winrt::Windows::Foundation::Size>>>::unconditional_release_ref(&v13);
+    winrt::com_ptr<winrt::impl::event_array<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider,winrt::Windows::Foundation::Size>>>::unconditional_release_ref(&v12);
   }
 }

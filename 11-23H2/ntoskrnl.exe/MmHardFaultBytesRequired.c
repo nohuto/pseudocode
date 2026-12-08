@@ -6,53 +6,53 @@
  *     MiGetSystemCacheReverseMap
  */
 
-__int64 __fastcall MmHardFaultBytesRequired(__int64 a1, __int64 a2, __int64 a3)
+__int64 __fastcall MmHardFaultBytesRequired(__int64 a1)
 {
-  unsigned __int64 v3; // rcx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  unsigned __int64 v6; // r11
-  unsigned __int64 v7; // r10
-  unsigned __int64 v8; // rax
+  unsigned __int64 v1; // rcx
+  __int64 v2; // r8
+  __int64 v3; // r9
+  unsigned __int64 v4; // r11
+  unsigned __int64 v5; // r10
+  unsigned __int64 v6; // rax
   unsigned __int64 i; // rcx
-  __int64 v10; // rdx
-  _DWORD *v11; // rax
-  _DWORD *v12; // r8
+  __int64 v8; // rdx
+  _DWORD *v9; // rax
+  _DWORD *v10; // r8
 
-  v3 = *(_QWORD *)(MiGetSystemCacheReverseMap(a1 & 0xFFFFFFFFFFFC0000uLL, a2, a3, a2) + 24);
-  v6 = v3 & 0xFFFFFFFFFFFFFFFEuLL;
-  if ( (v3 & 1) == 0 )
+  v1 = *(_QWORD *)(MiGetSystemCacheReverseMap(a1 & 0xFFFFFFFFFFFC0000uLL) + 24);
+  v4 = v1 & 0xFFFFFFFFFFFFFFFEuLL;
+  if ( (v1 & 1) == 0 )
   {
-    v6 = v3;
+    v4 = v1;
   }
-  v7 = ((unsigned __int64)(v5 & 0xFFF) + v4 + 4095) >> 12;
-  v8 = v5 / 4096 - (*(unsigned int *)(v6 + 36) | ((unsigned __int64)(*(_WORD *)(v6 + 32) & 0xFFC0) << 26));
-  for ( i = *(unsigned int *)(v6 + 44); v8 >= i; i = *(unsigned int *)(v6 + 44) )
+  v5 = ((unsigned __int64)(v3 & 0xFFF) + v2 + 4095) >> 12;
+  v6 = v3 / 4096 - (*(unsigned int *)(v4 + 36) | ((unsigned __int64)(*(_WORD *)(v4 + 32) & 0xFFC0) << 26));
+  for ( i = *(unsigned int *)(v4 + 44); v6 >= i; i = *(unsigned int *)(v4 + 44) )
   {
-    v6 = *(_QWORD *)(v6 + 16);
-    v8 -= i;
+    v4 = *(_QWORD *)(v4 + 16);
+    v6 -= i;
   }
-  v10 = *(_QWORD *)(v6 + 8);
-  v11 = (_DWORD *)(v10 + 8 * v8);
-  v12 = (_DWORD *)(v10 + 8LL * *(unsigned int *)(v6 + 44));
-  if ( !v7 )
+  v8 = *(_QWORD *)(v4 + 8);
+  v9 = (_DWORD *)(v8 + 8 * v6);
+  v10 = (_DWORD *)(v8 + 8LL * *(unsigned int *)(v4 + 44));
+  if ( !v5 )
   {
     return 0LL;
   }
   while ( 1 )
   {
-    if ( v11 >= v12 )
+    if ( v9 >= v10 )
     {
-      v6 = *(_QWORD *)(v6 + 16);
-      v11 = *(_DWORD **)(v6 + 8);
-      v12 = &v11[2 * *(unsigned int *)(v6 + 44)];
+      v4 = *(_QWORD *)(v4 + 16);
+      v9 = *(_DWORD **)(v4 + 8);
+      v10 = &v9[2 * *(unsigned int *)(v4 + 44)];
     }
-    if ( (*v11 & 0x401) == 0x400LL )
+    if ( (*v9 & 0x401) == 0x400LL )
     {
       break;
     }
-    v11 += 2;
-    if ( !--v7 )
+    v9 += 2;
+    if ( !--v5 )
     {
       return 0LL;
     }

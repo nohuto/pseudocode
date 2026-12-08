@@ -45,7 +45,7 @@ __int64 __fastcall MiDeleteEmptyPageTable(_QWORD *a1, unsigned __int64 a2)
       *(_QWORD *)a2 = v9;
       if ( HasShadow )
       {
-        MiWritePteShadow(a2, v9);
+        MiWritePteShadow(a2);
       }
       MiFlushTbListEarly(v8, 0);
       _bittestandset64((signed __int64 *)v2 + 5, (a2 >> 3) & 0x1FF);

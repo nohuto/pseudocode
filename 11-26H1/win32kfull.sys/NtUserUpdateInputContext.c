@@ -12,39 +12,36 @@
 __int64 __fastcall NtUserUpdateInputContext(__int64 a1, int a2, __int64 a3)
 {
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  __int64 v12; // rax
-  __int64 v13; // rdx
-  __int64 v14; // rcx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // rax
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   int updated; // ebx
-  _BYTE v17[8]; // [rsp+20h] [rbp-18h] BYREF
-  __int64 v18; // [rsp+28h] [rbp-10h]
+  _BYTE v14[8]; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v15; // [rsp+28h] [rbp-10h]
 
   EnterCrit(0LL, 0LL);
-  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v17, v6, v7, v8);
-  if ( (**(_DWORD **)(W32GetUserSessionState(v10, v9, v11) + 21040) & 4) == 0 )
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v14, v6);
+  if ( (**(_DWORD **)(W32GetUserSessionState(v8, v7) + 21040) & 4) == 0 )
   {
     UserSetLastError(120);
     goto LABEL_3;
   }
-  v12 = HMValidateHandleWithDescriptor(a1, 0x11u, 0);
-  if ( !v12 )
+  v9 = HMValidateHandleWithDescriptor(a1, 0x11u, 0);
+  if ( !v9 )
   {
 LABEL_3:
     updated = 0;
     goto LABEL_4;
   }
-  updated = UpdateInputContext(v12, a2, a3);
+  updated = UpdateInputContext(v9, a2, a3);
 LABEL_4:
-  if ( v17[0] )
+  if ( v14[0] )
   {
-    v14 = v18;
-    --*(_DWORD *)(v18 + 28);
+    v11 = v15;
+    --*(_DWORD *)(v15 + 28);
   }
-  UserSessionSwitchLeaveCrit(v14, v13);
+  UserSessionSwitchLeaveCrit(v11, v10);
   return updated;
 }

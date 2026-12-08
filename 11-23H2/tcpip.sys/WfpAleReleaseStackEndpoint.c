@@ -6,10 +6,10 @@
  *     InetInspectDereferenceEndpoint
  */
 
-void __fastcall WfpAleReleaseStackEndpoint(__int64 a1, __int64 a2, __int64 a3)
+void __fastcall WfpAleReleaseStackEndpoint(__int64 a1, int a2)
 {
   if ( a1 != -1 )
   {
-    InetInspectDereferenceEndpoint(a1, a2, a3);
+    InetInspectDereferenceEndpoint(a1, a2);
   }
 }

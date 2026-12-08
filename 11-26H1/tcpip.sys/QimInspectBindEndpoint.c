@@ -28,40 +28,35 @@ __int64 __fastcall QimInspectBindEndpoint(PKSPIN_LOCK SpinLock, __int16 a2, __in
   __int64 v14; // r15
   __int64 v15; // r14
   __int64 v16; // rax
-  __int64 v17; // rdx
-  __int64 v18; // rdx
-  __int64 v19; // rdx
-  KSPIN_LOCK v20; // rax
-  __int64 v21; // rdi
-  __int64 v22; // rsi
-  __int64 v23; // rdx
-  __int64 v24; // rdx
-  __int128 v25; // [rsp+28h] [rbp-59h] BYREF
-  __int128 v26; // [rsp+38h] [rbp-49h]
+  KSPIN_LOCK v17; // rax
+  __int64 v18; // rdi
+  __int64 v19; // rsi
+  __int128 v20; // [rsp+28h] [rbp-59h] BYREF
+  __int128 v21; // [rsp+38h] [rbp-49h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-39h] BYREF
-  __int64 v28; // [rsp+68h] [rbp-19h] BYREF
-  __int64 v29; // [rsp+70h] [rbp-11h]
-  int v30; // [rsp+78h] [rbp-9h]
-  __int16 v31; // [rsp+7Ch] [rbp-5h]
-  __int16 v32; // [rsp+7Eh] [rbp-3h]
-  int v33; // [rsp+80h] [rbp-1h]
-  int v34; // [rsp+84h] [rbp+3h]
-  __int128 v35; // [rsp+88h] [rbp+7h]
-  KSPIN_LOCK v36; // [rsp+98h] [rbp+17h]
-  __int64 v37; // [rsp+A0h] [rbp+1Fh]
-  PKSPIN_LOCK v38; // [rsp+A8h] [rbp+27h]
-  KIRQL v39; // [rsp+E8h] [rbp+67h] BYREF
+  __int64 v23; // [rsp+68h] [rbp-19h] BYREF
+  __int64 v24; // [rsp+70h] [rbp-11h]
+  int v25; // [rsp+78h] [rbp-9h]
+  __int16 v26; // [rsp+7Ch] [rbp-5h]
+  __int16 v27; // [rsp+7Eh] [rbp-3h]
+  int v28; // [rsp+80h] [rbp-1h]
+  int v29; // [rsp+84h] [rbp+3h]
+  __int128 v30; // [rsp+88h] [rbp+7h]
+  KSPIN_LOCK v31; // [rsp+98h] [rbp+17h]
+  __int64 v32; // [rsp+A0h] [rbp+1Fh]
+  PKSPIN_LOCK v33; // [rsp+A8h] [rbp+27h]
+  KIRQL v34; // [rsp+E8h] [rbp+67h] BYREF
 
   result = 0LL;
-  v35 = 0LL;
+  v30 = 0LL;
   v6 = *((_DWORD *)SpinLock + 162);
-  v28 = 0LL;
-  v29 = 0LL;
-  v31 = 0;
-  v33 = 0;
+  v23 = 0LL;
+  v24 = 0LL;
+  v26 = 0;
+  v28 = 0;
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v25 = 0LL;
-  v26 = 0LL;
+  v20 = 0LL;
+  v21 = 0LL;
   if ( (v6 & 2) != 0 )
   {
     if ( (v6 & 0x80u) != 0 )
@@ -70,13 +65,13 @@ __int64 __fastcall QimInspectBindEndpoint(PKSPIN_LOCK SpinLock, __int16 a2, __in
       if ( (SpinLock[81] & 8) != 0 )
       {
         RtlAcquireWriteLock((__int64)(SpinLock + 79), &LockHandle);
-        v20 = SpinLock[82];
-        v21 = *(_QWORD *)(v20 + 8);
-        v22 = *(_QWORD *)(v20 + 16);
+        v17 = SpinLock[82];
+        v18 = *(_QWORD *)(v17 + 8);
+        v19 = *(_QWORD *)(v17 + 16);
         QimClearEQoSProfileFromQimContext((__int64)(SpinLock + 79));
         KeReleaseInStackQueuedSpinLock(&LockHandle);
-        EQoSDereferenceQoSProfile(v21, v23);
-        EQoSDereferenceQoSFlow(v22, v24);
+        EQoSDereferenceQoSProfile(v18);
+        EQoSDereferenceQoSFlow(v19);
         _InterlockedAnd((volatile signed __int32 *)SpinLock + 162, 0xFFFFFFF7);
       }
       _InterlockedAnd((volatile signed __int32 *)SpinLock + 162, 0xFFFFFFDF);
@@ -107,26 +102,26 @@ LABEL_7:
     {
       v8 = SpinLock + 83;
     }
-    v29 = 0LL;
-    v30 = 0;
-    LOWORD(v28) = 71;
-    v38 = v8;
+    v24 = 0LL;
+    v25 = 0;
+    LOWORD(v23) = 71;
+    v33 = v8;
     if ( a2 )
     {
-      v31 = a2;
-      LOWORD(v28) = 199;
+      v26 = a2;
+      LOWORD(v23) = 199;
     }
-    v32 = a3;
-    v34 = 17;
-    v36 = v10;
-    v37 = v9;
-    v39 = 0;
+    v27 = a3;
+    v29 = 17;
+    v31 = v10;
+    v32 = v9;
+    v34 = 0;
     if ( !v10 || !v9 )
     {
       v13 = EQoSPolicyEpoch;
-      v15 = v26;
-      v14 = *((_QWORD *)&v25 + 1);
-      v12 = v25;
+      v15 = v21;
+      v14 = *((_QWORD *)&v20 + 1);
+      v12 = v20;
 LABEL_22:
       if ( (v12 & 3) != 0 )
       {
@@ -149,8 +144,8 @@ LABEL_22:
           goto LABEL_24;
         }
         KeReleaseInStackQueuedSpinLock(&LockHandle);
-        EQoSDereferenceQoSProfile(v14, v18);
-        EQoSDereferenceQoSFlow(v15, v19);
+        EQoSDereferenceQoSProfile(v14);
+        EQoSDereferenceQoSFlow(v15);
       }
       result = 16LL;
 LABEL_24:
@@ -158,25 +153,25 @@ LABEL_24:
       *((_DWORD *)SpinLock + 163) = v13;
       goto LABEL_7;
     }
-    RtlAcquireReadLock((volatile signed __int32 *)&EQoSPolicyTableListLock, &v39);
-    EQoSpPolicyUDPPartialMatchByType((__int64)&v28, 1, (__int64)&v25);
-    v12 = v25;
-    if ( (v25 & 3) == 0 )
+    RtlAcquireReadLock((volatile signed __int32 *)&EQoSPolicyTableListLock, &v34);
+    EQoSpPolicyUDPPartialMatchByType((__int64)&v23, 1, (__int64)&v20);
+    v12 = v20;
+    if ( (v20 & 3) == 0 )
     {
-      EQoSpPolicyUDPPartialMatchByType((__int64)&v28, 0, (__int64)&v25);
-      v12 = v25;
+      EQoSpPolicyUDPPartialMatchByType((__int64)&v23, 0, (__int64)&v20);
+      v12 = v20;
     }
     v13 = EQoSPolicyEpoch;
     _InterlockedDecrement(&dword_140233098);
-    v14 = *((_QWORD *)&v25 + 1);
+    v14 = *((_QWORD *)&v20 + 1);
     if ( (v12 & 1) == 0 )
     {
-      v15 = v26;
+      v15 = v21;
 LABEL_21:
-      KeLowerIrql(v39);
+      KeLowerIrql(v34);
       goto LABEL_22;
     }
-    v16 = EQoSGetQoSProfileFlowHandle(*((__int64 *)&v25 + 1), 0LL, v11, 0);
+    v16 = EQoSGetQoSProfileFlowHandle(*((__int64 *)&v20 + 1), 0LL, v11, 0);
     v15 = v16;
     if ( v16 )
     {
@@ -187,7 +182,7 @@ LABEL_21:
       --v13;
     }
     v15 = 0LL;
-    EQoSDereferenceQoSProfile(v14, v17);
+    EQoSDereferenceQoSProfile(v14);
     v14 = 0LL;
     v12 &= 0xFCu;
     goto LABEL_21;

@@ -24,7 +24,7 @@ __int64 VrpIncrementSiloCount()
   CurrentThread = KeGetCurrentThread();
   v1 = 0;
   --CurrentThread->KernelApcDisable;
-  v2 = KeAbPreAcquire((__int64)&VrpActiveSilosLock, 0LL, 0LL);
+  v2 = KeAbPreAcquire((__int64)&VrpActiveSilosLock, 0LL);
   v4 = _interlockedbittestandset64((volatile signed __int32 *)&VrpActiveSilosLock, 0LL);
   v5 = v2;
   if ( v4 )

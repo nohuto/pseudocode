@@ -15,14 +15,12 @@ std::_Ref_count_base **__fastcall std::_Sort_unchecked_std::shared_ptr_GameMruIt
         __int64 *a1,
         std::_Ref_count_base **a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   __int64 v8; // r9
   __int64 ***v10; // [rsp+20h] [rbp-18h] BYREF
   __int64 *v11; // [rsp+28h] [rbp-10h]
 
-  v4 = a4;
   while ( (__int64)(((char *)a2 - (char *)a1) & 0xFFFFFFFFFFFFFFF0uLL) > 512 )
   {
     if ( a3 <= 0 )
@@ -30,20 +28,18 @@ std::_Ref_count_base **__fastcall std::_Sort_unchecked_std::shared_ptr_GameMruIt
       std::_Make_heap_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(
         (__int64)a1,
         (__int64)a2,
-        v4);
+        a4);
       return (std::_Ref_count_base **)std::_Sort_heap_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(
                                         a1,
                                         (__int64)a2,
-                                        v4);
+                                        a4);
     }
-    LOBYTE(a4) = v4;
     std::_Partition_by_median_guess_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(
       &v10,
       (__int64 ***)a1,
-      (unsigned __int64)a2,
-      a4);
+      (unsigned __int64)a2);
     a3 = (a3 >> 2) + (a3 >> 1);
-    LOBYTE(v8) = v4;
+    LOBYTE(v8) = a4;
     if ( (__int64)(((char *)v10 - (char *)a1) & 0xFFFFFFFFFFFFFFF0uLL) >= (__int64)(((char *)a2 - (char *)v11) & 0xFFFFFFFFFFFFFFF0uLL) )
     {
       std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(v11, a2, a3, v8);

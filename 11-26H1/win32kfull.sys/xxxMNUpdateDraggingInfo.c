@@ -31,18 +31,15 @@ __int64 __fastcall xxxMNUpdateDraggingInfo(__int64 a1, __int64 a2, int a3)
   __int64 v17; // rdi
   _QWORD *v18; // rax
   int v19; // ebx
-  __int64 v20; // r8
+  int v20; // r8d
   int v21; // r13d
   __int64 v22; // rdx
-  __int64 v23; // r9
-  __int64 v24; // rcx
-  __int64 v25; // r8
-  __int64 v26; // r9
-  int v27; // ebx
-  int v28; // edi
-  unsigned int v29; // eax
-  bool v30; // zf
-  __int64 v32[2]; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v23; // rcx
+  int v24; // ebx
+  int v25; // edi
+  unsigned int v26; // eax
+  bool v27; // zf
+  __int64 v29[2]; // [rsp+20h] [rbp-48h] BYREF
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-38h] BYREF
 
   v3 = (__int64 *)(a1 + 80);
@@ -60,23 +57,23 @@ __int64 __fastcall xxxMNUpdateDraggingInfo(__int64 a1, __int64 a2, int a3)
     *(_DWORD *)(a1 + 88) = -1;
     return Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v12);
   }
-  SmartObjStackRefBase<tagPOPUPMENU>::Init(v32, v12);
-  v15 = MNGetpItem((__int64)v32, *(_DWORD *)(a1 + 88));
+  SmartObjStackRefBase<tagPOPUPMENU>::Init(v29, v12);
+  v15 = MNGetpItem((__int64)v29, *(_DWORD *)(a1 + 88));
   *(_DWORD *)(a1 + 92) = 0;
   v17 = v15;
   if ( v15 )
   {
     v18 = (_QWORD *)MNGetpItemFromIndex(
-                      *(_QWORD *)(*(_QWORD *)v32[0] + 40LL),
-                      *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v32[0] + 40LL) + 116LL));
+                      *(_QWORD *)(*(_QWORD *)v29[0] + 40LL),
+                      *(_DWORD *)(*(_QWORD *)(*(_QWORD *)v29[0] + 40LL) + 116LL));
     v19 = *(_DWORD *)(*(_QWORD *)v17 + 68LL);
     v21 = v20 + *(_DWORD *)(*v18 + 68LL);
-    v24 = (unsigned int)(v19 + *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(*v18, v22, v20, v23) + 21040) + 2172LL));
-    if ( v21 > (int)v24 )
+    v23 = (unsigned int)(v19 + *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(*v18, v22) + 21040) + 2172LL));
+    if ( v21 > (int)v23 )
     {
-      v27 = *(_DWORD *)(*(_QWORD *)v17 + 68LL);
-      v28 = *(_DWORD *)(*(_QWORD *)v17 + 76LL);
-      if ( v21 >= v27 + v28 - *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v24, v16, v25, v26) + 21040) + 2172LL) )
+      v24 = *(_DWORD *)(*(_QWORD *)v17 + 68LL);
+      v25 = *(_DWORD *)(*(_QWORD *)v17 + 76LL);
+      if ( v21 >= v24 + v25 - *(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v23, v16) + 21040) + 2172LL) )
       {
         *(_DWORD *)(a1 + 92) = 2;
       }
@@ -90,8 +87,8 @@ __int64 __fastcall xxxMNUpdateDraggingInfo(__int64 a1, __int64 a2, int a3)
   {
     goto LABEL_20;
   }
-  v29 = *(_DWORD *)(a1 + 88) - v8;
-  if ( v29 == -1 )
+  v26 = *(_DWORD *)(a1 + 88) - v8;
+  if ( v26 == -1 )
   {
     if ( *(_DWORD *)(a1 + 92) != 2 )
     {
@@ -101,25 +98,25 @@ LABEL_20:
       xxxMNSetGapState((struct tagWND *)*v3, *(_DWORD *)(a1 + 88), *(_DWORD *)(a1 + 92), 1);
       goto LABEL_21;
     }
-    v30 = v9 == 1;
+    v27 = v9 == 1;
   }
   else
   {
-    if ( v29 )
+    if ( v26 )
     {
-      if ( v29 == 1 && *(_DWORD *)(a1 + 92) == 1 && v9 == 2 )
+      if ( v26 == 1 && *(_DWORD *)(a1 + 92) == 1 && v9 == 2 )
       {
         goto LABEL_21;
       }
       goto LABEL_20;
     }
-    v30 = v9 == *(_DWORD *)(a1 + 92);
+    v27 = v9 == *(_DWORD *)(a1 + 92);
   }
-  if ( !v30 )
+  if ( !v27 )
   {
     goto LABEL_20;
   }
 LABEL_21:
-  SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v32, v16);
+  SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>(v29, v16);
   return Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v12);
 }

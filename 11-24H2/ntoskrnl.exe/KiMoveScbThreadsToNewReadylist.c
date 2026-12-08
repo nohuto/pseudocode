@@ -110,8 +110,7 @@ void __fastcall KiMoveScbThreadsToNewReadylist(
         {
           continue;
         }
-        if ( KiIsThreadConstrainedBySchedulingGroup(p_Blink, a1, (unsigned int)v4, (unsigned int)v4)
-          && !KiCheckForMaxOverQuotaScb((__int64)a1) )
+        if ( KiIsThreadConstrainedBySchedulingGroup(p_Blink) && !KiCheckForMaxOverQuotaScb((__int64)a1) )
         {
           do
           {

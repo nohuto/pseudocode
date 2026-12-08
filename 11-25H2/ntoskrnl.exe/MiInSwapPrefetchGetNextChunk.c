@@ -30,7 +30,7 @@ __int64 __fastcall MiInSwapPrefetchGetNextChunk(unsigned __int64 *BugCheckParame
   v5 = 0LL;
   v6 = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v7 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
   {

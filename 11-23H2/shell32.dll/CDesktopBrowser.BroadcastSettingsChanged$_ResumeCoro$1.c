@@ -36,7 +36,7 @@ void __fastcall CDesktopBrowser::BroadcastSettingsChanged__ResumeCoro_1(_QWORD *
           a1 + 3);
         *((_BYTE *)a1 + 32) = 0;
         a1[5] = a1 + 4;
-        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready((__int64)(a1 + 5)) )
+        if ( winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::Collections::IVectorView<winrt::Windows::Security::Credentials::WebAccount>>>::await_ready() )
         {
           goto LABEL_8;
         }
@@ -47,7 +47,7 @@ void __fastcall CDesktopBrowser::BroadcastSettingsChanged__ResumeCoro_1(_QWORD *
         return;
       case 4:
 LABEL_8:
-        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ((__int64)(a1 + 5));
+        _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ();
         (*(void (**)(void))(*(_QWORD *)a1[3] + 24LL))();
         if ( a1[3] )
         {

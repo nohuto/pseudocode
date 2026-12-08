@@ -93,7 +93,7 @@ __int64 __fastcall EtwpCovSampCaptureBufferMapAddressesAndQueue(__int64 a1, __in
                stru_140EFF3C0.Count & 0xFFFFFFFFFFFFFFFEuLL)
     && !ExfAcquireRundownProtection(&stru_140EFF3C0) )
   {
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     goto LABEL_42;
   }
   v6 = qword_140EFF3B8;
@@ -162,7 +162,7 @@ LABEL_58:
 LABEL_59:
     v41 = KeGetCurrentThread();
     --v41->KernelApcDisable;
-    v42 = KeAbPreAcquire(v32, 0LL, 0LL);
+    v42 = KeAbPreAcquire(v32, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)v32, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)v32, 0, v42, v32);
@@ -197,7 +197,7 @@ LABEL_65:
           }
           v49 = KeGetCurrentThread();
           --v49->KernelApcDisable;
-          v50 = KeAbPreAcquire(v34, 0LL, 0LL);
+          v50 = KeAbPreAcquire(v34, 0LL);
           if ( _InterlockedCompareExchange64((volatile signed __int64 *)v34, 17LL, 0LL) )
           {
             ExfAcquirePushLockSharedEx((signed __int64 *)v34, 0, v50, v34);
@@ -212,7 +212,7 @@ LABEL_65:
             ExfReleasePushLockShared(v34);
           }
           KeAbPostRelease(v34);
-          KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+          KeLeaveCriticalRegionThread();
           v43 = v57;
         }
       }
@@ -222,12 +222,12 @@ LABEL_65:
       ExfReleasePushLockShared(v32);
     }
     KeAbPostRelease(v32);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     if ( v43 )
     {
       v44 = KeGetCurrentThread();
       --v44->KernelApcDisable;
-      v45 = KeAbPreAcquire(v34, 0LL, 0LL);
+      v45 = KeAbPreAcquire(v34, 0LL);
       v46 = v45;
       if ( _interlockedbittestandset64((volatile signed __int32 *)v34, 0LL) )
       {
@@ -245,7 +245,7 @@ LABEL_65:
         ExfTryToWakePushLock((volatile signed __int64 *)v34);
       }
       KeAbPostRelease(v34);
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       *(_DWORD *)(v34 + 16) = 0;
       _InterlockedExchange64((volatile __int64 *)(v2 + 1312), v34);
     }
@@ -273,7 +273,7 @@ LABEL_42:
   v11 = 0;
   v12 = KeGetCurrentThread();
   --v12->KernelApcDisable;
-  v13 = KeAbPreAcquire((__int64)&Affinity->8, 0LL, 0LL);
+  v13 = KeAbPreAcquire((__int64)&Affinity->8, 0LL);
   v14 = v13;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&Affinity->8, 0LL) )
   {
@@ -360,7 +360,7 @@ LABEL_27:
       ExfTryToWakePushLock((volatile signed __int64 *)&Affinity->8);
     }
     KeAbPostRelease((ULONG_PTR)Affinity->Bitmap);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     v15 = v53;
   }
   v16 = 1140LL;

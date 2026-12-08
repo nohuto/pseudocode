@@ -8,47 +8,42 @@
  *     PhkFirstValid
  */
 
-void __fastcall CheckWHFBits(PRKPROCESS **a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall CheckWHFBits(PRKPROCESS **a1, __int64 a2)
 {
-  unsigned int v4; // r14d
-  __int64 v6; // rdx
-  __int64 v7; // r9
-  int v8; // r15d
-  BOOL v9; // esi
-  __int64 v10; // r8
-  __int64 v11; // r9
+  unsigned int v2; // r14d
+  __int64 v4; // rdx
+  int v5; // r15d
+  BOOL v6; // esi
   __int64 Valid; // rax
-  __int64 v13; // r8
-  __int64 v14; // r9
   __int64 CurrentProcessWin32Process; // rax
-  PRKPROCESS *v16; // rcx
-  int v17; // edx
-  __int64 v18; // [rsp+70h] [rbp+18h] BYREF
-  int v19; // [rsp+78h] [rbp+20h]
+  PRKPROCESS *v9; // rcx
+  int v10; // edx
+  PERESOURCE v11; // [rsp+70h] [rbp+18h] BYREF
+  int v12; // [rsp+78h] [rbp+20h]
 
-  v4 = a2;
-  v18 = *(_QWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 43480);
-  LockRefactorStagingAssertAny((PERESOURCE *)&v18, v6, v18, v7);
-  v8 = 1;
-  v9 = 1;
-  LODWORD(v18) = 1;
-  Valid = PhkFirstValid((__int64)a1, v4, v10, v11);
+  v2 = a2;
+  v11 = *(PERESOURCE *)(W32GetUserSessionState(a1, a2) + 43480);
+  LockRefactorStagingAssertAny(&v11, v4);
+  v5 = 1;
+  v6 = 1;
+  LODWORD(v11) = 1;
+  Valid = PhkFirstValid((__int64)a1, v2);
   if ( Valid )
   {
     if ( (*(_DWORD *)(Valid + 64) & 1) != 0 )
     {
-      v9 = 0;
+      v6 = 0;
     }
     else
     {
-      v8 = 0;
-      v9 = PhkFirstGlobalValid((__int64)a1, v4, v13, v14) == 0;
+      v5 = 0;
+      v6 = PhkFirstGlobalValid((__int64)a1, v2) == 0;
     }
-    LODWORD(v18) = v9;
+    LODWORD(v11) = v6;
   }
-  if ( v8 )
+  if ( v5 )
   {
-    *((_DWORD *)a1 + 178) &= ~(1 << (v4 + 1));
+    *((_DWORD *)a1 + 178) &= ~(1 << (v2 + 1));
     if ( a1[64] )
     {
       CurrentProcessWin32Process = PsGetCurrentProcessWin32Process();
@@ -56,26 +51,26 @@ void __fastcall CheckWHFBits(PRKPROCESS **a1, __int64 a2, __int64 a3, __int64 a4
       {
         CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
       }
-      v16 = a1[57];
-      if ( v16 == (PRKPROCESS *)CurrentProcessWin32Process )
+      v9 = a1[57];
+      if ( v9 == (PRKPROCESS *)CurrentProcessWin32Process )
       {
-        v17 = 0;
+        v10 = 0;
       }
       else
       {
-        KeAttachProcess(*v16);
-        v17 = 1;
+        KeAttachProcess(*v9);
+        v10 = 1;
       }
-      v19 = v17;
+      v12 = v10;
       *((_DWORD *)a1[64] + 14) = *((_DWORD *)a1 + 178);
-      if ( v17 )
+      if ( v10 )
       {
         KeDetachProcess();
       }
     }
   }
-  if ( v9 )
+  if ( v6 )
   {
-    *((_DWORD *)*a1[62] + 4) &= ~(1 << (v4 + 1));
+    *((_DWORD *)*a1[62] + 4) &= ~(1 << (v2 + 1));
   }
 }

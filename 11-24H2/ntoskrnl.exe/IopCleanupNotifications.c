@@ -31,7 +31,7 @@ void __fastcall IopCleanupNotifications(PVOID a1, PVOID a2)
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire((__int64)&IopSessionNotificationLock, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)&IopSessionNotificationLock, 0LL);
   v6 = _interlockedbittestandset64((volatile signed __int32 *)&IopSessionNotificationLock, 0LL);
   v7 = v5;
   if ( v6 )

@@ -8,42 +8,38 @@
  *     ??$GetProp@VCoreWindowProp@@@CWindowProp@@SAHPEBUtagWND@@PEAPEAVCoreWindowProp@@@Z
  */
 
-struct tagWND *__fastcall CoreWindowProp::GetNextComponentWindow(
-        const struct tagWND *a1,
-        const struct tagWND *a2,
-        __int64 a3,
-        __int64 a4)
+struct tagWND *__fastcall CoreWindowProp::GetNextComponentWindow(const struct tagWND *a1, const struct tagWND *a2)
 {
-  __int64 v5; // rbx
-  const struct tagWND **v6; // rcx
-  __int64 v8; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v3; // rbx
+  const struct tagWND **v4; // rcx
+  __int64 v6; // [rsp+40h] [rbp+18h] BYREF
 
-  v5 = 0LL;
-  v8 = 0LL;
-  if ( !(unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, &v8, a3, a4) )
+  v3 = 0LL;
+  v6 = 0LL;
+  if ( !(unsigned int)CWindowProp::GetProp<CoreWindowProp>((__int64)a1, &v6) )
   {
     return 0LL;
   }
-  v6 = *(const struct tagWND ***)(v8 + 40);
+  v4 = *(const struct tagWND ***)(v6 + 40);
   if ( a2 )
   {
-    while ( v6 )
+    while ( v4 )
     {
-      if ( a2 == v6[1] )
+      if ( a2 == v4[1] )
       {
-        if ( *v6 )
+        if ( *v4 )
         {
-          return (struct tagWND *)*((_QWORD *)*v6 + 1);
+          return (struct tagWND *)*((_QWORD *)*v4 + 1);
         }
-        return (struct tagWND *)v5;
+        return (struct tagWND *)v3;
       }
-      v6 = (const struct tagWND **)*v6;
+      v4 = (const struct tagWND **)*v4;
     }
     return 0LL;
   }
-  if ( v6 )
+  if ( v4 )
   {
-    return v6[1];
+    return v4[1];
   }
-  return (struct tagWND *)v5;
+  return (struct tagWND *)v3;
 }

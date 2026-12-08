@@ -68,5 +68,5 @@ __int64 CmpReleaseShutdownRundown()
   {
     ExfReleaseRundownProtection(&CmpShutdownRundown);
   }
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

@@ -73,7 +73,7 @@ NTSTATUS NtAreMappedFilesTheSame(PVOID File1MappedAsAnImage, PVOID File2MappedAs
       MiUnlockVadShared((__int64)CurrentThread, v8);
       MiLockVadShared((__int64)CurrentThread, v6);
       v10 = (signed __int64 *)(v8 + 40);
-      v19 = KeAbPreAcquire(v8 + 40, 0LL, 0LL);
+      v19 = KeAbPreAcquire(v8 + 40, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v8 + 40), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v8 + 40), 0, v19, v8 + 40);
@@ -85,7 +85,7 @@ NTSTATUS NtAreMappedFilesTheSame(PVOID File1MappedAsAnImage, PVOID File2MappedAs
     }
     else
     {
-      v9 = KeAbPreAcquire(v6 + 40, 0LL, 0LL);
+      v9 = KeAbPreAcquire(v6 + 40, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 40), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v6 + 40), 0, v9, v6 + 40);

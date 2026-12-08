@@ -59,7 +59,7 @@ __int64 __fastcall DxgkOpenResource(ULONG64 a1, __int64 a2, __int64 a3)
   {
     LODWORD(v6) = *(_DWORD *)(a1 + 4);
   }
-  v7 = OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCE>(a1, v6, 0LL, 0LL);
+  v7 = OpenResourceFromGlobalHandleOrNtObject<_D3DKMT_OPENRESOURCE>(a1, v6);
   DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v11);
   if ( v13 )
   {

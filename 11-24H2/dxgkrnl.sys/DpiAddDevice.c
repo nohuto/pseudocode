@@ -1067,7 +1067,7 @@ LABEL_218:
   v107 = 1;
   if ( !v5
     || !*((_DWORD *)v5 + 126)
-    || (v72 = DpiLdaLinkDeviceToChain((__int64)SourceDevice, 1LL), LODWORD(started) = v72, v72 >= 0) )
+    || (v72 = DpiLdaLinkDeviceToChain((__int64)SourceDevice), LODWORD(started) = v72, v72 >= 0) )
   {
     v73 = *(char ***)(v8 + 64);
     if ( *v73 != (char *)(v8 + 56) )

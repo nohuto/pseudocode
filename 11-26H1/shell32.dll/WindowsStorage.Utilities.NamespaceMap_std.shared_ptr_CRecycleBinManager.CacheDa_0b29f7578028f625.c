@@ -32,9 +32,10 @@ __int64 __fastcall WindowsStorage::Utilities::NamespaceMap<std::shared_ptr<CRecy
   _QWORD *v17; // r15
   _QWORD *v18; // rcx
   __int64 *i; // rax
-  bool v21; // zf
+  _QWORD *v20; // rdx
+  bool v22; // zf
   int cchCount1[6]; // [rsp+30h] [rbp-78h] BYREF
-  _QWORD *v23; // [rsp+48h] [rbp-60h]
+  _QWORD *v24; // [rsp+48h] [rbp-60h]
   UINT32 length[6]; // [rsp+50h] [rbp-58h] BYREF
 
   v5 = (__int64 *)a1;
@@ -54,7 +55,7 @@ __int64 __fastcall WindowsStorage::Utilities::NamespaceMap<std::shared_ptr<CRecy
   v9[1] = 0LL;
   v9[2] = 0LL;
   __ExceptionPtrCreate(v9 + 1);
-  v23 = v9 + 4;
+  v24 = v9 + 4;
   *((_BYTE *)v9 + 176) = 0;
   if ( v9 == (_QWORD *)-32LL || (((void (__fastcall *)(_QWORD *, _QWORD))*v10)(v10, 0LL), *((_WORD *)v9 + 20)) )
   {
@@ -125,12 +126,13 @@ LABEL_13:
         std::rethrow_exception(cchCount1);
 LABEL_39:
         *(_BYTE *)(a2 + 16) = 0;
-        v21 = *((_BYTE *)v7 + 56) == 0;
+        v22 = *((_BYTE *)v7 + 56) == 0;
 LABEL_40:
-        if ( !v21 )
+        if ( !v22 )
         {
-          std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)a2, v7 + 5);
+          v20 = v7 + 5;
 LABEL_31:
+          std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)a2, v20);
           *(_BYTE *)(a2 + 16) = 1;
           return a2;
         }
@@ -161,13 +163,13 @@ LABEL_35:
       {
         return a2;
       }
-      std::shared_ptr<CompositionDevice>::shared_ptr<CompositionDevice>((_QWORD *)a2, v8 + 5);
+      v20 = v8 + 5;
       goto LABEL_31;
     }
     if ( v7 != *v6 )
     {
       *(_BYTE *)(a2 + 16) = 0;
-      v21 = *((_BYTE *)v7 + 56) == 0;
+      v22 = *((_BYTE *)v7 + 56) == 0;
       goto LABEL_40;
     }
   }

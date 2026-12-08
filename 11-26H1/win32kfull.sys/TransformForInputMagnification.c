@@ -13,51 +13,48 @@
  *     ReleaseMagInputLock
  */
 
-__int64 __fastcall TransformForInputMagnification(__int64 a1, _QWORD *a2, __int64 *a3, __int64 a4)
+__int64 __fastcall TransformForInputMagnification(__int64 a1, _QWORD *a2, __int64 *a3)
 {
-  int v7; // edx
-  int v8; // ecx
-  __int64 v9; // r8
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int128 *p_left; // r8
-  __int64 v13; // r9
-  int *v14; // r8
-  __int128 v15; // xmm1
-  int *v16; // rdx
-  const RECT *v17; // rax
-  __int128 v18; // xmm3
-  __int128 v20; // [rsp+20h] [rbp-28h] BYREF
-  __int128 v21; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  int *v10; // r8
+  __int128 v11; // xmm1
+  int *v12; // rdx
+  const RECT *v13; // rax
+  __int128 *v14; // r8
+  __int128 v15; // xmm3
+  __int128 v17; // [rsp+20h] [rbp-28h] BYREF
+  __int128 v18; // [rsp+30h] [rbp-18h] BYREF
 
-  AcquireMagInputLock(a1, (__int64)a2, (__int64)a3, a4);
+  AcquireMagInputLock(a1, (__int64)a2);
   if ( (unsigned int)Feature_Magnifier_PerMonitorScale__private_IsEnabledDeviceUsageNoInline() )
   {
     if ( (unsigned int)MagApplyInputTransformsForPoint((POINT *)a3) )
     {
-      v14 = (int *)&v20;
-      v15 = *(_OWORD *)(a1 + 160);
-      v16 = (int *)&v21;
-      v20 = *(_OWORD *)(a1 + 176);
-      v21 = v15;
+      v10 = (int *)&v17;
+      v11 = *(_OWORD *)(a1 + 160);
+      v12 = (int *)&v18;
+      v17 = *(_OWORD *)(a1 + 176);
+      v18 = v11;
 LABEL_7:
-      ConvertPointCoordinates(*a3, v16, v14, a2);
+      ConvertPointCoordinates(*a3, v12, v10, a2);
     }
   }
   else
   {
-    v17 = (const RECT *)MagInputTransform(v8, v7, v9);
-    p_left = (__int128 *)&v17->left;
-    if ( v17 && PtInRect(v17 + 1, *(POINT *)a3) )
+    v13 = (const RECT *)MagInputTransform(v7, v6);
+    if ( v13 && PtInRect(v13 + 1, *(POINT *)a3) )
     {
-      MagnificationTransformPoint(p_left, (int *)a3);
-      v14 = (int *)&v21;
-      v18 = *(_OWORD *)(a1 + 160);
-      v16 = (int *)&v20;
-      v21 = *(_OWORD *)(a1 + 176);
-      v20 = v18;
+      MagnificationTransformPoint(v14, (int *)a3);
+      v10 = (int *)&v18;
+      v15 = *(_OWORD *)(a1 + 160);
+      v12 = (int *)&v17;
+      v18 = *(_OWORD *)(a1 + 176);
+      v17 = v15;
       goto LABEL_7;
     }
   }
-  return ReleaseMagInputLock(v11, v10, (__int64)p_left, v13);
+  return ReleaseMagInputLock(v9, v8);
 }

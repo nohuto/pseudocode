@@ -14,7 +14,7 @@
 void __fastcall LogIcmpPktmonDrop(
         __int64 a1,
         _DWORD *a2,
-        __int64 a3,
+        int a3,
         __int64 a4,
         char a5,
         char a6,
@@ -38,8 +38,8 @@ void __fastcall LogIcmpPktmonDrop(
 
   *(_DWORD *)((char *)&v21 + 2) = 0;
   WORD3(v21) = 0;
-  v13 = ((_DWORD)a3 != 1) + 1;
-  v16 = IcmpToPktMonDropReason(a9, a7, a3, a1);
+  v13 = (a3 != 1) + 1;
+  v16 = IcmpToPktMonDropReason(a9);
   if ( a4 && (v19 = 3, a10 == 3) )
   {
     if ( byte_140231D10 && __CFSHR__(a2[270], 2) )

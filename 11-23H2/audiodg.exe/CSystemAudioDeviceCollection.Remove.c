@@ -12,7 +12,7 @@
 void __fastcall CSystemAudioDeviceCollection::Remove(struct CSystemAudioDeviceBase *a1)
 {
   __int64 v1; // rcx
-  unsigned int Val; // eax
+  int Val; // eax
   __int64 v3; // rcx
   struct CSystemAudioDeviceBase *v4; // [rsp+30h] [rbp+8h] BYREF
   _RTL_CRITICAL_SECTION *v5; // [rsp+38h] [rbp+10h]

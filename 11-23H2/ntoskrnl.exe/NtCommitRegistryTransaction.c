@@ -17,58 +17,55 @@
 
 NTSTATUS NtCommitRegistryTransaction(HANDLE RegistryTransactionHandle, ULONG Flags)
 {
-  __int64 v4; // rdx
-  __int64 v5; // rcx
-  __int64 v6; // r8
-  NTSTATUS v7; // ebx
-  NTSTATUS v8; // eax
-  PVOID v9; // rdi
+  NTSTATUS v4; // ebx
+  NTSTATUS v5; // eax
+  PVOID v6; // rdi
   PVOID Object; // [rsp+30h] [rbp-58h] BYREF
-  __int128 v12; // [rsp+38h] [rbp-50h] BYREF
-  _OWORD v13[3]; // [rsp+48h] [rbp-40h] BYREF
+  __int128 v9; // [rsp+38h] [rbp-50h] BYREF
+  _OWORD v10[3]; // [rsp+48h] [rbp-40h] BYREF
 
-  v12 = 0LL;
-  memset(v13, 0, sizeof(v13));
-  CmpInitializeThreadInfo((__int64)&v12);
-  if ( (unsigned __int8)CmpAcquireShutdownRundown(v5, v4, v6) )
+  v9 = 0LL;
+  memset(v10, 0, sizeof(v10));
+  CmpInitializeThreadInfo((__int64)&v9);
+  if ( CmpAcquireShutdownRundown() )
   {
     if ( Flags )
     {
-      v7 = STATUS_INVALID_PARAMETER;
+      v4 = STATUS_INVALID_PARAMETER;
     }
     else
     {
       Object = 0LL;
-      v8 = ObReferenceObjectByHandle(
+      v5 = ObReferenceObjectByHandle(
              RegistryTransactionHandle,
              8u,
              CmRegistryTransactionType,
              KeGetCurrentThread()->PreviousMode,
              &Object,
              0LL);
-      v9 = Object;
-      v7 = v8;
-      if ( v8 >= 0 )
+      v6 = Object;
+      v4 = v5;
+      if ( v5 >= 0 )
       {
-        CmpAttachToRegistryProcess((__int64)v13);
-        v7 = CmpCommitLightWeightTransaction((__int64)v9);
-        CmpDetachFromRegistryProcess((__int64 *)v13);
-        if ( v7 >= 0 )
+        CmpAttachToRegistryProcess((__int64)v10);
+        v4 = CmpCommitLightWeightTransaction((__int64)v6);
+        CmpDetachFromRegistryProcess((__int64 *)v10);
+        if ( v4 >= 0 )
         {
-          v7 = 0;
+          v4 = 0;
         }
       }
-      if ( v9 )
+      if ( v6 )
       {
-        ObfDereferenceObject(v9);
+        ObfDereferenceObject(v6);
       }
     }
     CmpReleaseShutdownRundown();
   }
   else
   {
-    v7 = STATUS_TOO_LATE;
+    v4 = STATUS_TOO_LATE;
   }
-  CmCleanupThreadInfo((__int64 *)&v12);
-  return v7;
+  CmCleanupThreadInfo((__int64 *)&v9);
+  return v4;
 }

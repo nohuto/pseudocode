@@ -141,7 +141,7 @@ LABEL_44:
       {
         if ( v20 )
         {
-          Menus::AdvanceMenuGeneration(v15);
+          Menus::AdvanceMenuGeneration();
         }
         goto LABEL_52;
       }

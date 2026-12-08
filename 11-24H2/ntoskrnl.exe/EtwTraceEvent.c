@@ -17,12 +17,7 @@
  *     PsGetCurrentServerSiloGlobals
  */
 
-__int64 __fastcall EtwTraceEvent(
-        unsigned __int16 a1,
-        unsigned __int16 *a2,
-        unsigned int a3,
-        int a4,
-        unsigned __int8 a5)
+__int64 __fastcall EtwTraceEvent(unsigned __int16 a1, unsigned __int16 *a2, unsigned int a3, int a4, char a5)
 {
   __int64 v5; // r15
   unsigned __int16 *v6; // r12
@@ -50,7 +45,7 @@ __int64 __fastcall EtwTraceEvent(
   char *v28; // rdx
   __int64 v29; // rcx
   size_t v30; // rsi
-  unsigned __int8 v31; // di
+  char v31; // di
   _OWORD *v32; // rcx
   unsigned __int64 v33; // rcx
   struct _KTHREAD *v34; // rcx
@@ -115,7 +110,7 @@ __int64 __fastcall EtwTraceEvent(
         goto LABEL_10;
       }
     }
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     return (unsigned int)-1073741816;
   }
 LABEL_10:
@@ -270,7 +265,7 @@ LABEL_36:
         }
         if ( *(_QWORD *)(v16 + 1568) )
         {
-          EtwpInvokeEventCallback(v16, (__int64)&v49, (__int64)(v26 + 6), v31);
+          EtwpInvokeEventCallback(v16, (__int64)&v49, (__int64)(v26 + 6));
         }
         v35 = (signed __int64 *)*((_QWORD *)&v49 + 1);
         _m_prefetchw(*((const void **)&v49 + 1));
@@ -309,7 +304,7 @@ LABEL_69:
   if ( v10 )
   {
     ExReleaseRundownProtectionCacheAwareEx(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(v9 + 704) + 8LL * v45), 1u);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
   }
   return v40;
 }

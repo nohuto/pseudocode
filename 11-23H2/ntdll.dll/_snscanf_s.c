@@ -16,6 +16,6 @@ int snscanf_s(const char *const Buffer, const size_t BufferCount, const char *co
   {
     return sinput_s((char *)Buffer, BufferCount, (unsigned __int8 *)Format, (__int64)va);
   }
-  invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+  invalid_parameter();
   return -1;
 }

@@ -61,7 +61,7 @@ void __fastcall SmFpFree(__int64 a1, int a2, __int64 a3, struct _MDL *a4)
     }
     else if ( a2 == 3 )
     {
-      SmAcquireReleaseCharges(*(_QWORD *)(a1 + 32), (unsigned __int64)*(unsigned __int16 *)(a1 + 102) << 12, 1, 1LL);
+      SmAcquireReleaseCharges(*(_QWORD *)(a1 + 32), (unsigned __int64)*(unsigned __int16 *)(a1 + 102) << 12, 1, 1);
     }
     else
     {

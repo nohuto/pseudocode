@@ -6,21 +6,20 @@
  *     _GetProp
  */
 
-__int64 __fastcall WindowHasCompositionTarget(struct tagWND *a1, int a2, __int64 a3)
+__int64 __fastcall WindowHasCompositionTarget(struct tagWND *a1, __int64 a2)
 {
-  __int64 v3; // rsi
+  __int64 v2; // rsi
   __int64 UserSessionState; // rax
-  unsigned int v6; // edi
-  __int64 v7; // r9
+  unsigned int v5; // edi
   __int64 Prop; // rax
 
-  v3 = a2;
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
-  v6 = 1;
-  Prop = GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43414), 1LL, v7);
-  if ( !Prop || !*(_QWORD *)(Prop + 16 * v3 + 24) )
+  v2 = (int)a2;
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v5 = 1;
+  Prop = GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43414), 1u);
+  if ( !Prop || !*(_QWORD *)(Prop + 16 * v2 + 24) )
   {
     return 0;
   }
-  return v6;
+  return v5;
 }

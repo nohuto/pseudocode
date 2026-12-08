@@ -59,17 +59,21 @@ __int64 __fastcall CLinearGradientBrush::GetBrushParameters(
   float v36; // [rsp+80h] [rbp-31h]
   float v37; // [rsp+84h] [rbp-2Dh]
   __int128 v38; // [rsp+88h] [rbp-29h] BYREF
-  _DWORD v39[5]; // [rsp+98h] [rbp-19h] BYREF
-  float v40; // [rsp+ACh] [rbp-5h]
-  float v41; // [rsp+B0h] [rbp-1h] BYREF
-  float v42; // [rsp+B4h] [rbp+3h]
-  float v43; // [rsp+B8h] [rbp+7h]
-  float v44; // [rsp+BCh] [rbp+Bh]
-  float v45; // [rsp+C0h] [rbp+Fh]
-  float v46; // [rsp+C4h] [rbp+13h]
-  int v47; // [rsp+C8h] [rbp+17h]
-  float v48; // [rsp+CCh] [rbp+1Bh]
-  int v49; // [rsp+D0h] [rbp+1Fh]
+  float v39; // [rsp+98h] [rbp-19h]
+  int v40; // [rsp+9Ch] [rbp-15h]
+  float v41; // [rsp+A0h] [rbp-11h]
+  int v42; // [rsp+A4h] [rbp-Dh]
+  int v43; // [rsp+A8h] [rbp-9h]
+  float v44; // [rsp+ACh] [rbp-5h]
+  float v45; // [rsp+B0h] [rbp-1h] BYREF
+  float v46; // [rsp+B4h] [rbp+3h]
+  float v47; // [rsp+B8h] [rbp+7h]
+  float v48; // [rsp+BCh] [rbp+Bh]
+  float v49; // [rsp+C0h] [rbp+Fh]
+  float v50; // [rsp+C4h] [rbp+13h]
+  int v51; // [rsp+C8h] [rbp+17h]
+  float v52; // [rsp+CCh] [rbp+1Bh]
+  int v53; // [rsp+D0h] [rbp+1Fh]
 
   v31 = 0LL;
   v30 = 0LL;
@@ -95,31 +99,31 @@ __int64 __fastcall CLinearGradientBrush::GetBrushParameters(
   v11 = *((float *)this + 60);
   v12 = *((float *)this + 61);
   v13 = *((float *)this + 58);
-  v42 = v10;
-  v43 = v11;
-  v44 = v12;
-  v41 = v13;
+  v46 = v10;
+  v47 = v11;
+  v48 = v12;
+  v45 = v13;
   if ( v8 )
   {
     v14 = *((float *)a2 + 3);
     v10 = v10 * v14;
     v15 = *v9 * v11;
     v13 = *v9 * v13;
-    v41 = v13;
+    v45 = v13;
     v11 = v15;
-    v42 = v10;
-    v43 = v15;
+    v46 = v10;
+    v47 = v15;
     v12 = v14 * v12;
-    v44 = v12;
+    v48 = v12;
   }
   v16 = *((_QWORD *)this + 27);
-  v45 = v13 - (float)(v12 - v10);
-  v46 = (float)(v11 - v13) + v10;
+  v49 = v13 - (float)(v12 - v10);
+  v50 = (float)(v11 - v13) + v10;
   if ( v16 )
   {
     (*(void (__fastcall **)(__int64, float *, CSurfaceDrawListBrush ***))(*(_QWORD *)v16 + 208LL))(v16, v9, &v34);
     v17 = 0;
-    v18 = &v41;
+    v18 = &v45;
     do
     {
       ++v17;
@@ -130,11 +134,7 @@ __int64 __fastcall CLinearGradientBrush::GetBrushParameters(
     }
     while ( v17 < 3 );
   }
-  CurrentSurface = CGradientBrush::InferVisualToTextureTransform(
-                     (__int64)this,
-                     (__int64)&v41,
-                     (__int64)&v38,
-                     (__int64)v39);
+  CurrentSurface = CGradientBrush::InferVisualToTextureTransform((__int64)this, (__int64)&v45, (__int64)&v38);
   v6 = CurrentSurface;
   if ( CurrentSurface < 0 )
   {
@@ -152,25 +152,25 @@ LABEL_21:
   v20 = *((float *)&v38 + 1) + 0.5;
   Size = CDrawListBitmap::GetSize((CDrawListBitmap *)&v32, &v38);
   v35 = 0LL;
-  v42 = 0.0;
-  v22 = *(_DWORD *)(*(_QWORD *)&Size + 4LL);
-  v39[1] = 0;
-  v39[3] = 0;
-  v43 = 0.0;
-  v45 = 0.0;
   v46 = 0.0;
+  v22 = *(_DWORD *)(*(_QWORD *)&Size + 4LL);
+  v40 = 0;
+  v42 = 0;
+  v47 = 0.0;
+  v49 = 0.0;
+  v50 = 0.0;
   v34 = &v31;
   LOBYTE(v36) = 1;
-  v49 = (int)FLOAT_1_0;
-  v41 = *(float *)v39;
-  v44 = *(float *)&v39[2];
-  v40 = v20 / (float)v22;
-  v48 = v40;
-  v47 = v39[4];
+  v53 = (int)FLOAT_1_0;
+  v45 = v39;
+  v48 = v41;
+  v44 = v20 / (float)v22;
+  v52 = v44;
+  v51 = v43;
   LOBYTE(v28) = InterpolationMode::FromD2D1InterpolationMode(1);
   HIBYTE(v28) = *((_BYTE *)this + 152);
   v29 = 1;
-  v6 = CSurfaceDrawListBrush::CreateWithTextureTransform((struct CSurfaceDrawListBrush *)&v32, &v28, &v41, &v35);
+  v6 = CSurfaceDrawListBrush::CreateWithTextureTransform((struct CSurfaceDrawListBrush *)&v32, &v28, &v45, &v35);
   if ( LOBYTE(v36) )
   {
     v23 = *v34;

@@ -27,13 +27,7 @@ void __fastcall CCursorSizes::zzzUpdateGlobalCursorSize(CCursorSizes *this, cons
   __int64 v14; // rcx
   __int64 v15; // rdx
   __int64 v16; // rcx
-  __int64 v17; // r8
-  __int64 v18; // r9
-  __int64 v19; // rdx
-  __int64 v20; // rcx
-  __int64 v21; // r8
-  __int64 v22; // r9
-  _QWORD v23[2]; // [rsp+20h] [rbp-28h] BYREF
+  _QWORD v17[2]; // [rsp+20h] [rbp-28h] BYREF
 
   v4 = (unsigned __int64 *)((char *)this + 64);
   if ( !a3 )
@@ -64,14 +58,14 @@ void __fastcall CCursorSizes::zzzUpdateGlobalCursorSize(CCursorSizes *this, cons
   v8 = 0;
   v9 = 0LL;
   v10 = 0;
-  CLockedInputSpaceRegion::CLockedInputSpaceRegion((__int64)v23);
-  if ( (unsigned __int8)InputConfig::Mouse::RegionFromPoint((__int64)*a2, (__int64)v23, 0LL) )
+  CLockedInputSpaceRegion::CLockedInputSpaceRegion((__int64)v17);
+  if ( (unsigned __int8)InputConfig::Mouse::RegionFromPoint((__int64)*a2, (__int64)v17, 0LL) )
   {
     v8 = 1;
-    v9 = *(_OWORD *)v23[0];
-    v10 = *(unsigned __int16 *)(v23[0] + 20LL);
+    v9 = *(_OWORD *)v17[0];
+    v10 = *(unsigned __int16 *)(v17[0] + 20LL);
   }
-  ExReleaseResourceAndLeaveCriticalRegion(*(PERESOURCE *)v23[1]);
+  ExReleaseResourceAndLeaveCriticalRegion(*(PERESOURCE *)v17[1]);
   if ( v8 )
   {
     KeEnterCriticalRegion();
@@ -92,14 +86,14 @@ void __fastcall CCursorSizes::zzzUpdateGlobalCursorSize(CCursorSizes *this, cons
     CPushLock::ReleaseLock(v4);
     if ( v12 )
     {
-      if ( IS_USERCRIT_OWNED_EXCLUSIVE(v14, v13) )
+      if ( IS_USERCRIT_OWNED_EXCLUSIVE() )
       {
-        zzzUpdateCursorImage(v16, v15, v17, v18);
+        zzzUpdateCursorImage(v14, v13);
       }
       else
       {
         EnterCrit(1LL, 0LL);
-        zzzUpdateCursorImage(v20, v19, v21, v22);
+        zzzUpdateCursorImage(v16, v15);
         UserSessionSwitchLeaveCritWithNonPaged();
       }
     }

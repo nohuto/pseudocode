@@ -34,7 +34,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum winrt::Windows::Inte
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v9) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v9, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v9);
     tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v14, 4uLL);
     v7 = v14;
   }
@@ -48,7 +48,7 @@ char __fastcall tson::input_archive::process<tson::nvp<enum winrt::Windows::Inte
   if ( result )
   {
     LOBYTE(v13) = 18;
-    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v13, 2147944029LL);
+    tson::input_archive::consume_expected_marker((tson::read_buffer **)this, v13);
     result = tson::read_buffer::consume_n(*(tson::read_buffer **)this, &v14, 4uLL);
     v4 = v14;
   }

@@ -21,7 +21,7 @@ void __fastcall SURFFAKEOBJ::~SURFFAKEOBJ(SURFFAKEOBJ *this)
   __int64 v6; // rax
   __int64 v7; // rdx
 
-  if ( (unsigned int)Feature_3796084027__private_IsEnabledDeviceUsageNoInline((__int64)this) )
+  if ( (unsigned int)Feature_3796084027__private_IsEnabledDeviceUsageNoInline() )
   {
     CAutoTGO::vUnguard((SURFFAKEOBJ *)((char *)this + 40));
     SURFFAKEOBJ::Cleanup(this);

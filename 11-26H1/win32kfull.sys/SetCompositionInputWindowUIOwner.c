@@ -9,48 +9,44 @@
  *     _GetTopLevelWindow
  */
 
-char __fastcall SetCompositionInputWindowUIOwner(struct tagWND *a1, struct tagWND *a2, __int64 a3, __int64 a4)
+char __fastcall SetCompositionInputWindowUIOwner(struct tagWND *a1, struct tagWND *a2)
 {
-  char v4; // bl
-  bool v6; // zf
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  CInputQueueProp *v11; // rbp
+  char v2; // bl
+  bool v4; // zf
+  __int64 v6; // rdx
+  CInputQueueProp *v7; // rbp
   const struct tagWND *TopLevelWindow; // rax
-  __int64 v13; // rdx
-  __int64 v14; // r8
-  __int64 v15; // r9
-  struct tagWND *v16; // rdi
-  CInputQueueProp *v18; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v9; // rdx
+  struct tagWND *v10; // rdi
+  CInputQueueProp *v12; // [rsp+30h] [rbp+8h] BYREF
 
-  v4 = 0;
-  v6 = (*((_DWORD *)a1 + 95) & 0x40000000) == 0;
-  v18 = 0LL;
-  if ( !v6 )
+  v2 = 0;
+  v4 = (*((_DWORD *)a1 + 95) & 0x40000000) == 0;
+  v12 = 0LL;
+  if ( !v4 )
   {
-    if ( (unsigned int)CWindowProp::GetProp<CInputQueueProp>((__int64)a1, (__int64 *)&v18, a3, a4) )
+    if ( (unsigned int)CWindowProp::GetProp<CInputQueueProp>((__int64)a1, (__int64 *)&v12) )
     {
-      v11 = v18;
-      if ( *((_DWORD *)v18 + 8) )
+      v7 = v12;
+      if ( *((_DWORD *)v12 + 8) )
       {
-        if ( (unsigned int)CoreWindowProp::IsComponent(a1, v8, v9, v10) )
+        if ( (unsigned int)CoreWindowProp::IsComponent(a1, v6) )
         {
           a2 = a1;
         }
         else
         {
           TopLevelWindow = (const struct tagWND *)GetTopLevelWindow((__int64)a1);
-          v16 = TopLevelWindow;
-          if ( TopLevelWindow && (unsigned int)CoreWindowProp::IsComponent(TopLevelWindow, v13, v14, v15) )
+          v10 = TopLevelWindow;
+          if ( TopLevelWindow && (unsigned int)CoreWindowProp::IsComponent(TopLevelWindow, v9) )
           {
-            a2 = v16;
+            a2 = v10;
           }
         }
-        CInputQueueProp::ReferenceAndStoreUIOwnerPwnd(v11, a2);
+        CInputQueueProp::ReferenceAndStoreUIOwnerPwnd(v7, a2);
         return 1;
       }
     }
   }
-  return v4;
+  return v2;
 }

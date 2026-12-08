@@ -16,13 +16,12 @@ BOOL NtUserGetGUIThreadInfo(ULONG idThread, PGUITHREADINFO pgui)
   __int64 v5; // rdx
   __int64 v6; // rcx
   __int64 CurrentProcessWow64Process; // rax
-  __int64 v8; // r8
-  _OWORD v10[4]; // [rsp+40h] [rbp-58h] BYREF
-  __int64 v11; // [rsp+80h] [rbp-18h]
-  __int64 v13; // [rsp+B0h] [rbp+18h] BYREF
+  _OWORD v9[4]; // [rsp+40h] [rbp-58h] BYREF
+  __int64 v10; // [rsp+80h] [rbp-18h]
+  __int64 v12; // [rsp+B0h] [rbp+18h] BYREF
 
-  memset_0(v10, 0, 0x48uLL);
-  EnterLeaveCritShared::EnterLeaveCritShared(&v13, 1LL);
+  memset_0(v9, 0, 0x48uLL);
+  EnterLeaveCritShared::EnterLeaveCritShared(&v12, 1LL);
   if ( idThread )
   {
     v4 = (_QWORD *)PtiFromThreadId(idThread);
@@ -38,15 +37,15 @@ BOOL NtUserGetGUIThreadInfo(ULONG idThread, PGUITHREADINFO pgui)
   }
   CurrentProcessWow64Process = PsGetCurrentProcessWow64Process();
   ProbeForWrite(pgui, 0x48uLL, CurrentProcessWow64Process != 0 ? 1 : 4);
-  LODWORD(v10[0]) = pgui->cbSize;
-  LODWORD(v4) = GetGUIThreadInfo(v4, (__int64)v10, v8);
+  LODWORD(v9[0]) = pgui->cbSize;
+  LODWORD(v4) = GetGUIThreadInfo(v4, (__int64)v9);
   if ( (_DWORD)v4 )
   {
-    *(_OWORD *)&pgui->cbSize = v10[0];
-    *(_OWORD *)&pgui->hwndFocus = v10[1];
-    *(_OWORD *)&pgui->hwndMenuOwner = v10[2];
-    *(_OWORD *)&pgui->hwndCaret = v10[3];
-    *(_QWORD *)&pgui->rcCaret.right = v11;
+    *(_OWORD *)&pgui->cbSize = v9[0];
+    *(_OWORD *)&pgui->hwndFocus = v9[1];
+    *(_OWORD *)&pgui->hwndMenuOwner = v9[2];
+    *(_OWORD *)&pgui->hwndCaret = v9[3];
+    *(_QWORD *)&pgui->rcCaret.right = v10;
   }
 LABEL_7:
   UserSessionSwitchLeaveCrit(v6, v5);

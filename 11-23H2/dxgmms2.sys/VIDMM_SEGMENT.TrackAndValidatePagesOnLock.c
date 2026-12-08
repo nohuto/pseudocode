@@ -53,14 +53,6 @@ unsigned __int8 __fastcall VIDMM_SEGMENT::TrackAndValidatePagesOnLock(
     }
   }
   WdLogSingleEntry2(1LL, v6, *(_QWORD *)&v7[2 * v6]);
-  DxgkLogInternalTriageEvent(
-    v12,
-    0x40000LL,
-    v13,
-    (__int64)L"PFN index in MDL is out of range for GPU (Pfn[%I64d]=%I64d)",
-    v6,
-    *(_QWORD *)&v7[2 * v6],
-    0LL,
-    0LL);
+  DxgkLogInternalTriageEvent(v12, 0x40000LL, v13);
   return 0;
 }

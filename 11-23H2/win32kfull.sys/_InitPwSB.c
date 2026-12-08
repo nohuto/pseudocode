@@ -21,7 +21,7 @@ __int64 __fastcall InitPwSB(__int64 a1)
   result = *(_QWORD *)(a1 + 152);
   if ( !result )
   {
-    v3 = DesktopAlloc(*(_QWORD *)(a1 + 24), 0x24u, 6LL);
+    v3 = DesktopAlloc(*(_QWORD *)(a1 + 24), 0x24u);
     tagWND::SharedPointerFieldpSBInfo<tagSBINFO>::operator=(v1, (__int64)v3);
     if ( *v1 )
     {

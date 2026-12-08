@@ -14,9 +14,8 @@ signed __int64 __fastcall std::_Sort_unchecked<detail::basic_iterator<CRenderTar
         __int128 **a1,
         __int128 **a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   __int128 *v8; // r11
   __int128 *v9; // r10
   signed __int64 result; // rax
@@ -35,7 +34,6 @@ signed __int64 __fastcall std::_Sort_unchecked<detail::basic_iterator<CRenderTar
   __int128 *v23; // [rsp+60h] [rbp+30h] BYREF
   __int128 *v24; // [rsp+68h] [rbp+38h] BYREF
 
-  v4 = a4;
   while ( 1 )
   {
     v8 = *a2;
@@ -52,22 +50,20 @@ signed __int64 __fastcall std::_Sort_unchecked<detail::basic_iterator<CRenderTar
       std::_Make_heap_unchecked<detail::basic_iterator<CRenderTargetManager::CSortedMonitorTarget>,std::less<void>>(
         (__int64 *)&v24,
         &v23,
-        v4);
+        a4);
       v23 = *a2;
       v24 = *a1;
       return std::_Sort_heap_unchecked<detail::basic_iterator<CRenderTargetManager::CSortedMonitorTarget>,std::less<void>>(
                &v24,
                (__int64 *)&v23,
-               v4);
+               a4);
     }
-    LOBYTE(a4) = v4;
     std::_Partition_by_median_guess_unchecked<detail::basic_iterator<CRenderTargetManager::CSortedMonitorTarget>,std::less<void>>(
       &v21,
       &v24,
-      &v23,
-      a4);
+      &v23);
     v18 = v21;
-    LOBYTE(v19) = v4;
+    LOBYTE(v19) = a4;
     v20 = v22;
     a3 = (a3 >> 2) + (a3 >> 1);
     if ( (__int64)(((char *)v21 - (char *)*a1) & 0xFFFFFFFFFFFFFFF0uLL) >= (__int64)(((char *)*a2 - (char *)v22) & 0xFFFFFFFFFFFFFFF0uLL) )

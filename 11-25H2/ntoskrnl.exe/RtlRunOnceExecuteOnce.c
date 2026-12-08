@@ -92,12 +92,12 @@ LABEL_2:
     if ( v13 < 0 )
     {
 LABEL_10:
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       RtlRaiseStatus(v13);
     }
   }
   v9 = 0;
 LABEL_5:
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return v9;
 }

@@ -16,7 +16,7 @@ void __fastcall CpcReinitializeHandler(__int64 a1)
   v2 = *(_QWORD *)(a1 + 144);
   if ( *(_BYTE *)(a1 + 124) )
   {
-    WriteGenAddrMaybeHiddenEx(*(_QWORD *)a1, (unsigned __int8 *)(v2 + 344), 1LL);
+    WriteGenAddrMaybeHiddenEx(*(_QWORD *)a1, (unsigned __int8 *)(v2 + 344), 1uLL);
   }
   v3 = *(unsigned __int8 **)(v2 + 536);
   if ( v3 )

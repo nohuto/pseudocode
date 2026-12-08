@@ -194,7 +194,7 @@ LABEL_9:
         v15 = *v36;
         if ( ((*(_DWORD *)(gptiCurrent + 688LL) | LODWORD((*v36)->Header.WaitListHead.Blink)) & 0x1000) != 0 )
         {
-          xxxCallHook(0LL, 0LL, 0LL, 11);
+          xxxCallHook(0, 0LL, 0LL, 11);
         }
       }
       CurrentProcessWin32Process = (_QWORD *)PsGetCurrentProcessWin32Process(v15);

@@ -21,22 +21,19 @@ __int64 __fastcall _RegisterWindowArrangementCallout(struct tagWND *a1, int a2)
   __int64 v6; // rcx
   __int64 CurrentProcessWin32Process; // rax
   __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  int v11; // eax
-  ShellWindowManagement *v12; // rcx
-  bool v13; // al
-  int v14; // ecx
-  int v15; // eax
-  struct tagWND *v16; // r8
-  struct tagDESKTOP *v17; // rdx
+  int v9; // eax
+  ShellWindowManagement *v10; // rcx
+  bool v11; // al
+  int v12; // ecx
+  int v13; // eax
+  struct tagWND *v14; // r8
+  struct tagDESKTOP *v15; // rdx
 
   v4 = (__int64 *)PtiCurrent();
   v5 = (ShellWindowManagement *)v4[61];
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v6);
   if ( CurrentProcessWin32Process )
   {
-    v9 = -*(_QWORD *)CurrentProcessWin32Process;
     v8 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
     CurrentProcessWin32Process &= v8;
   }
@@ -44,48 +41,48 @@ __int64 __fastcall _RegisterWindowArrangementCallout(struct tagWND *a1, int a2)
   {
     goto LABEL_21;
   }
-  LOBYTE(v11) = IAMThreadAccessGranted((const struct tagTHREADINFO *)v4, v8, v9, v10);
-  if ( !v11 )
+  LOBYTE(v9) = IAMThreadAccessGranted((const struct tagTHREADINFO *)v4, v8);
+  if ( !v9 )
   {
     goto LABEL_21;
   }
-  v13 = ShellWindowManagement::Registered(v12);
+  v11 = ShellWindowManagement::Registered(v10);
   if ( !a2 )
   {
-    if ( !v13 )
+    if ( !v11 )
     {
       return 1LL;
     }
     if ( *(struct tagWND **)(*((_QWORD *)a1 + 3) + 5480LL) == a1
       && *(__int64 **)(*(_QWORD *)(*((_QWORD *)PtiCurrent() + 61) + 5480LL) + 16LL) == v4 )
     {
-      _UnregisterHotKey(a1, 0xF060u);
-      v17 = 0LL;
+      _UnregisterHotKey(a1, 61536);
+      v15 = 0LL;
 LABEL_19:
-      ShellWindowManagement::SetWindow(v5, v17, v16);
+      ShellWindowManagement::SetWindow(v5, v15, v14);
       return 1LL;
     }
 LABEL_21:
-    v14 = 5;
+    v12 = 5;
     goto LABEL_22;
   }
-  if ( !v13 )
+  if ( !v11 )
   {
     if ( *((__int64 **)a1 + 2) == v4 && (unsigned int)IsShellProcess(v4[57]) && IsIAMThread((__int64)v4) )
     {
-      LOBYTE(v15) = IsMessageOnlyWindow((__int64)a1);
-      if ( !v15 || (*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0xF) != 2 )
+      LOBYTE(v13) = IsMessageOnlyWindow((__int64)a1);
+      if ( !v13 || (*(_DWORD *)(*((_QWORD *)a1 + 5) + 288LL) & 0xF) != 2 )
       {
-        v14 = 87;
+        v12 = 87;
         goto LABEL_22;
       }
-      v17 = a1;
+      v15 = a1;
       goto LABEL_19;
     }
     goto LABEL_21;
   }
-  v14 = 1242;
+  v12 = 1242;
 LABEL_22:
-  UserSetLastError(v14);
+  UserSetLastError(v12);
   return 0LL;
 }

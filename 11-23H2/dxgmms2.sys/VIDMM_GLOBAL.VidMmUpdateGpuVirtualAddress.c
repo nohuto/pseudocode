@@ -211,15 +211,8 @@ LABEL_71:
       if ( v56 < 0 )
       {
         WdLogSingleEntry1(1LL, 27043LL);
-        DxgkLogInternalTriageEvent(
-          v57,
-          0x40000LL,
-          v58,
-          (__int64)L"VidSchWaitForSingleSyncObject failed",
-          27043LL,
-          0LL,
-          0LL,
-          0LL);
+        HIDWORD(Timeout) = 0;
+        DxgkLogInternalTriageEvent(v57, 0x40000LL, v58);
         v21 = 16;
         goto LABEL_113;
       }

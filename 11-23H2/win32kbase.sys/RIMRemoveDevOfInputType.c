@@ -42,7 +42,7 @@ LABEL_2:
         *v6 = *(_QWORD *)(*v6 + 40);
         *(_QWORD *)(v10 + 40) = 0LL;
         rimResetPnpRemovePendingStateBits(v10);
-        rimDoRimDevChange(a1, v10, 3LL);
+        rimDoRimDevChange(a1, v10, 3);
         RIMFreeSpecificDev(a1, v10, v11);
         goto LABEL_2;
       }

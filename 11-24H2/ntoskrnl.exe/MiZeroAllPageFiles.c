@@ -39,7 +39,7 @@ __int64 MiZeroAllPageFiles()
   VfZeroAllPagesRunning = 1;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  v1 = KeAbPreAcquire((__int64)qword_140E391C0, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)qword_140E391C0, 0LL);
   v2 = _interlockedbittestandset64((volatile signed __int32 *)qword_140E391C0, 0LL);
   v3 = v1;
   if ( v2 )

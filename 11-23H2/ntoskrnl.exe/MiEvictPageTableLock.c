@@ -61,7 +61,7 @@ __int64 __fastcall MiEvictPageTableLock(__int64 a1, unsigned __int64 a2, __int64
   else if ( (*(_DWORD *)(MiGetUsedPtesHandle((__int64)(a2 << 25) >> 16 << 25 >> 16) + 16) & 0x3FF0000) == 0 )
   {
 LABEL_3:
-    MiUnlockNestedPageTableWritePte(a1, a2, a3, 0LL);
+    MiUnlockNestedPageTableWritePte(a1, (volatile __int64 *)a2, a3, 0);
     return 1LL;
   }
   MiUnlockPageTableInternal(a1, a2);

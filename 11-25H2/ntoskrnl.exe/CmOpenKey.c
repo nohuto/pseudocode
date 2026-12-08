@@ -24,9 +24,8 @@
  *     PsGetCurrentSilo
  */
 
-__int64 __fastcall CmOpenKey(unsigned __int64 a1, __int64 a2, __int64 a3, int a4, __int64 a5, char a6)
+__int64 __fastcall CmOpenKey(unsigned __int64 a1, int a2, __int64 a3, int a4, __int64 a5, char a6)
 {
-  int v8; // esi
   int v10; // r12d
   unsigned int v11; // esi
   __int64 v12; // rcx
@@ -55,7 +54,6 @@ __int64 __fastcall CmOpenKey(unsigned __int64 a1, __int64 a2, __int64 a3, int a4
   unsigned __int64 v36; // [rsp+B0h] [rbp-68h]
   LARGE_INTEGER v37[4]; // [rsp+B8h] [rbp-60h] BYREF
 
-  v8 = a2;
   v33 = (_QWORD *)a1;
   v36 = a1;
   v32 = (char *)a3;
@@ -69,11 +67,11 @@ __int64 __fastcall CmOpenKey(unsigned __int64 a1, __int64 a2, __int64 a3, int a4
   {
     EtwGetKernelTraceTimestamp(v37, 0x20000u);
   }
-  v10 = v8 & 0x300;
+  v10 = a2 & 0x300;
   v28 = v10;
-  v11 = v8 & 0xFFFFFCFF;
+  v11 = a2 & 0xFFFFFCFF;
   v29 = v11;
-  if ( (unsigned __int8)CmpAcquireShutdownRundown(a1, a2, a3) )
+  if ( CmpAcquireShutdownRundown() )
   {
     if ( (a4 & 0x1C) == a4 )
     {

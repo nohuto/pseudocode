@@ -17,7 +17,7 @@ __int64 __fastcall Match_32(__int64 a1, __int64 a2)
   __int64 v5; // rax
   unsigned int *v6; // rbp
   unsigned int v7; // esi
-  __int64 v8; // r9
+  unsigned int v8; // r9d
   unsigned int v9; // ecx
   __int64 v10; // r10
   __int128 v12; // [rsp+20h] [rbp-38h] BYREF
@@ -41,18 +41,18 @@ __int64 __fastcall Match_32(__int64 a1, __int64 a2)
         goto LABEL_10;
       }
       v3 = DupObjData(gpheapGlobal, (__int64)&v12, (__int64)&v6[8 * v7 + 2 + 2 * v7]);
-      LODWORD(v8) = v3;
+      v8 = v3;
       if ( !v3
         && WORD1(v12) == 1
-        && MatchData_32(v13, *(_DWORD *)(*(_QWORD *)(a2 + 80) + 56LL), *(_DWORD *)(*(_QWORD *)(a2 + 80) + 96LL), v3)
-        && MatchData_32(v9, *(_DWORD *)(v10 + 136), *(_DWORD *)(v10 + 176), v8) )
+        && MatchData_32(v13, *(_DWORD *)(*(_QWORD *)(a2 + 80) + 56LL), *(_DWORD *)(*(_QWORD *)(a2 + 80) + 96LL))
+        && MatchData_32(v9, *(_DWORD *)(v10 + 136), *(_DWORD *)(v10 + 176)) )
       {
         break;
       }
       ++v7;
-      if ( (_DWORD)v8 )
+      if ( v8 )
       {
-        if ( (_DWORD)v8 != -1072431100 )
+        if ( v8 != -1072431100 )
         {
           goto LABEL_11;
         }

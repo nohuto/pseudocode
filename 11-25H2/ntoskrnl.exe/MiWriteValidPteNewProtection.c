@@ -55,42 +55,35 @@
 char __fastcall MiWriteValidPteNewProtection(ULONG_PTR BugCheckParameter2, __int64 a2)
 {
   __int64 v2; // rbx
-  ULONG_PTR v3; // rdi
   __int64 v4; // rax
   int v5; // esi
-  unsigned __int64 v6; // rbx
+  ULONG_PTR v6; // rbx
   int v7; // eax
-  __int64 v8; // r8
-  __int64 v9; // r10
-  unsigned __int64 v11; // [rsp+30h] [rbp+8h] BYREF
+  _KPROCESS *Process; // r8
+  unsigned __int64 KernelWaitTime; // r10
+  __int64 v10; // rcx
 
   v2 = *(_QWORD *)BugCheckParameter2;
-  v3 = BugCheckParameter2;
   if ( BugCheckParameter2 >= 0xFFFFF6FB7DBED000uLL && BugCheckParameter2 <= 0xFFFFF6FB7DBED7F8uLL )
   {
     v4 = *(_QWORD *)BugCheckParameter2;
-    if ( (v2 & 1) != 0 )
+    if ( (v2 & 1) != 0 && ((v2 & 0x42) == 0 || (v2 & 0x20) == 0) && (MiFlags & 0x600000) != 0 )
     {
-      LOBYTE(BugCheckParameter2) = (v2 & 0x20) != 0;
-      if ( (((v2 & 0x42) != 0) & (unsigned __int8)BugCheckParameter2) == 0 && (MiFlags & 0x600000) != 0 )
+      Process = KeGetCurrentThread()->ApcState.Process;
+      if ( Process->AddressPolicy != 1 )
       {
-        BugCheckParameter2 = (ULONG_PTR)KeGetCurrentThread();
-        v8 = *(_QWORD *)(BugCheckParameter2 + 184);
-        if ( *(_BYTE *)(v8 + 352) != 1 )
+        KernelWaitTime = Process[2].KernelWaitTime;
+        if ( KernelWaitTime )
         {
-          v9 = *(_QWORD *)(v8 + 1288);
-          if ( v9 )
+          v10 = *(_QWORD *)(KernelWaitTime + 8 * ((BugCheckParameter2 >> 3) & 0x1FF));
+          if ( (v10 & 0x20) != 0 )
           {
-            BugCheckParameter2 = *(_QWORD *)(v9 + 8 * ((v3 >> 3) & 0x1FF));
-            if ( (BugCheckParameter2 & 0x20) != 0 )
-            {
-              v4 = v2 | 0x20;
-            }
-            v2 = v4 | 0x42;
-            if ( (BugCheckParameter2 & 0x42) == 0 )
-            {
-              v2 = v4;
-            }
+            v4 = v2 | 0x20;
+          }
+          v2 = v4 | 0x42;
+          if ( (v10 & 0x42) == 0 )
+          {
+            v2 = v4;
           }
         }
       }
@@ -98,15 +91,13 @@ char __fastcall MiWriteValidPteNewProtection(ULONG_PTR BugCheckParameter2, __int
   }
   v5 = 0;
   v6 = a2 & 0x80FFFFFFFFFFFFFFuLL | v2 & 0x7F00000000000000LL;
-  v11 = v6;
   LOBYTE(v7) = 0;
-  if ( v3 >= 0xFFFFF6FB7DBED000uLL )
+  if ( BugCheckParameter2 >= 0xFFFFF6FB7DBED000uLL )
   {
     LOBYTE(v7) = -8;
-    if ( v3 <= 0xFFFFF6FB7DBED7F8uLL )
+    if ( BugCheckParameter2 <= 0xFFFFF6FB7DBED7F8uLL )
     {
-      v7 = MiSanitizeShadowPxe(BugCheckParameter2, (__int64)&v11);
-      v6 = v11;
+      v7 = MiSanitizeShadowPxe();
       v5 = v7;
     }
   }
@@ -115,16 +106,16 @@ char __fastcall MiWriteValidPteNewProtection(ULONG_PTR BugCheckParameter2, __int
     if ( (v6 & 0x20) == 0 )
     {
       LOBYTE(v7) = 0;
-      if ( v3 >= 0xFFFFF6C000000000uLL )
+      if ( BugCheckParameter2 >= 0xFFFFF6C000000000uLL )
       {
-        LOBYTE(v7) = MiCheckLinearProtectedPteAccessedBit(v3, v6, 128);
+        LOBYTE(v7) = MiCheckLinearProtectedPteAccessedBit(BugCheckParameter2, v6, 128);
       }
     }
   }
-  *(_QWORD *)v3 = v6;
+  *(_QWORD *)BugCheckParameter2 = v6;
   if ( v5 )
   {
-    LOBYTE(v7) = MiWritePteShadow(v3, v6);
+    LOBYTE(v7) = MiWritePteShadow(BugCheckParameter2);
   }
   return v7;
 }

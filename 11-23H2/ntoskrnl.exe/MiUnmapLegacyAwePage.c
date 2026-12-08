@@ -62,7 +62,7 @@ LABEL_9:
   *(_QWORD *)v6 = v8;
   if ( v9 )
   {
-    MiWritePteShadow(v6, v8);
+    MiWritePteShadow(v6);
   }
   MiUpdateAwePageTable(v7, -1LL, -1);
   MiInsertTbFlushEntry(a3, (__int64)(v6 << 25) >> 16, 1LL, 0);

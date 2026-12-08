@@ -111,7 +111,7 @@ LABEL_15:
           ValidPte |= 0x8000000000000000uLL;
         }
         *(_QWORD *)v17 = ValidPte;
-        MiWritePteShadow(v17, ValidPte);
+        MiWritePteShadow(v17);
 LABEL_17:
         CurrentThread = KeGetCurrentThread();
         if ( (struct _KTHREAD *)v11[1] == CurrentThread )
@@ -180,7 +180,7 @@ LABEL_17:
               v27 = ZeroPte | 0x8000000000000000uLL;
             }
             *(_QWORD *)v17 = v27;
-            MiWritePteShadow(v17, v27);
+            MiWritePteShadow(v17);
             goto LABEL_63;
           }
           if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

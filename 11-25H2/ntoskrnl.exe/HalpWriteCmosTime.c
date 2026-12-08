@@ -17,8 +17,7 @@ __int64 __fastcall HalpWriteCmosTime(unsigned __int8 *a1)
   unsigned int v6; // r8d
   unsigned int v7; // r8d
   unsigned int v8; // ebx
-  __int64 v9; // r8
-  char v10; // r11
+  char v9; // r11
 
   HalpAcquireCmosSpinLockAndWait();
   v2 = a1[10];
@@ -44,10 +43,8 @@ __int64 __fastcall HalpWriteCmosTime(unsigned __int8 *a1)
   {
     v8 = 9999;
   }
-  v9 = (unsigned __int8)(v8 / 0x64) / 0xAu;
-  LOBYTE(v9) = 16 * ((unsigned __int8)(v8 / 0x64) / 0xAu);
-  HalpSetCmosCenturyByte(v9 + (unsigned __int8)(v8 / 0x64) % 0xAu, (unsigned __int8)(v8 / 0x64) / 0xAu, v9);
+  HalpSetCmosCenturyByte(16 * ((unsigned __int8)(v8 / 0x64) / 0xAu) + (unsigned __int8)(v8 / 0x64) % 0xAu);
   __outbyte(0x70u, 9u);
-  __outbyte(0x71u, (unsigned __int8)(v8 - 100 * v10) % 0xAu + 16 * ((unsigned __int8)(v8 - 100 * v10) / 0xAu));
+  __outbyte(0x71u, (unsigned __int8)(v8 - 100 * v9) % 0xAu + 16 * ((unsigned __int8)(v8 - 100 * v9) / 0xAu));
   return HalpReleaseCmosSpinLock();
 }

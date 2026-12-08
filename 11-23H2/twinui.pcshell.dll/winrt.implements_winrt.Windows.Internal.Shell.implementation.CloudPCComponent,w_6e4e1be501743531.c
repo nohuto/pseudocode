@@ -19,7 +19,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::implementa
   _QWORD *v8; // [rsp+30h] [rbp+8h] BYREF
 
   v8 = a2;
-  if ( winrt::operator==(a2, &winrt::impl::guid_v<IInspectable>, a1 - 32) )
+  if ( winrt::operator==(a2, &winrt::impl::guid_v<IInspectable>) )
   {
     v7 = v3 + 88;
     return v7 & -(__int64)(v3 != 0);

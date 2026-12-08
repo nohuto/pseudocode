@@ -23,42 +23,40 @@ void __fastcall ProjectionManagerTelemetry::DoProjectionTaskActivity::StartActiv
   __int64 v10; // rcx
   const struct _tlgProvider_t *v11; // rax
   __int64 v12; // rdi
-  DWORD CurrentThreadId; // eax
-  const GUID *v14; // rax
-  const WCHAR *v15; // [rsp+68h] [rbp+7h] BYREF
-  const WCHAR *v16; // [rsp+70h] [rbp+Fh] BYREF
-  HWND v17; // [rsp+78h] [rbp+17h] BYREF
-  HWND v18; // [rsp+80h] [rbp+1Fh] BYREF
+  const GUID *v13; // rax
+  const WCHAR *v14; // [rsp+68h] [rbp+7h] BYREF
+  const WCHAR *v15; // [rsp+70h] [rbp+Fh] BYREF
+  HWND v16; // [rsp+78h] [rbp+17h] BYREF
+  HWND v17; // [rsp+80h] [rbp+1Fh] BYREF
   const WCHAR *TaskName; // [rsp+88h] [rbp+27h] BYREF
-  __int64 v20; // [rsp+90h] [rbp+2Fh] BYREF
-  DWORD v21; // [rsp+B8h] [rbp+57h] BYREF
+  __int64 v19; // [rsp+90h] [rbp+2Fh] BYREF
+  DWORD CurrentThreadId; // [rsp+B8h] [rbp+57h] BYREF
 
   wil::ActivityBase<ProjectionManagerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStart((__int64)this);
   v11 = ProjectionManagerLogging::Provider(v10);
   v12 = (__int64)v11;
   if ( *(_DWORD *)v11 > 5u && tlgKeywordOn((__int64)v11, 0x200000000000LL) )
   {
-    v15 = a6;
-    v16 = a5;
-    v17 = a4;
-    v18 = a3;
+    v14 = a6;
+    v15 = a5;
+    v16 = a4;
+    v17 = a3;
     TaskName = ProjectionManagerTelemetry::GetTaskName(a2);
+    v19 = 0LL;
     CurrentThreadId = GetCurrentThreadId();
-    v20 = 0LL;
-    v21 = CurrentThreadId;
-    v14 = (const GUID *)wil::ActivityBase<DefaultAssocLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((__int64)this);
+    v13 = (const GUID *)wil::ActivityBase<DefaultAssocLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((__int64)this);
     _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>>(
       v12,
       byte_180473B23,
       (const GUID *)(*((_QWORD *)this + 34) + 8LL),
-      v14,
-      (__int64)&v20,
-      (__int64)&v21,
+      v13,
+      (__int64)&v19,
+      (__int64)&CurrentThreadId,
       &TaskName,
-      (__int64)&v18,
       (__int64)&v17,
-      &v16,
-      &v15);
+      (__int64)&v16,
+      &v15,
+      &v14);
   }
   wil::ActivityBase<MonitorManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::EnsureWatchingCurrentThread((__int64)this);
 }

@@ -15,20 +15,14 @@ __int64 __fastcall winrt::impl::produce_base<winrt::impl::vector_impl<winrt::hst
 {
   volatile signed __int64 *v5; // rbx
   __int64 v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  unsigned int v9; // r9d
+  unsigned int v7; // r9d
 
   v5 = (volatile signed __int64 *)((a1 - 32) & ((unsigned __int128)-(__int128)a1 >> 64));
   v6 = (*(__int64 (__fastcall **)(volatile signed __int64 *))(*v5 + 48))(v5);
   *a3 = v6;
   if ( v6 )
   {
-    winrt::impl::root_implements<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::TextInput_CustomTheme_PreviewControl *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Foundation::IAsyncInfo>::AddRef(
-      (__int64)v5,
-      v7,
-      v8,
-      0LL);
+    winrt::impl::root_implements<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SystemSettings::Personalization::TextInput_CustomTheme_PreviewControl *,std::wstring,Windows::Foundation::Size>::promise_type,winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Foundation::IAsyncInfo>::AddRef((__int64)v5);
   }
   else
   {
@@ -37,5 +31,5 @@ __int64 __fastcall winrt::impl::produce_base<winrt::impl::vector_impl<winrt::hst
                            a2,
                            a3);
   }
-  return v9;
+  return v7;
 }

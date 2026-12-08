@@ -50,11 +50,7 @@ void __fastcall MdlInvariantPostProcessing1(__int64 a1, ULONG_PTR a2, __int64 a3
         {
           if ( *(_BYTE *)a3 == 4 )
           {
-            if ( RtlpComputeCrcInternal(
-                   (unsigned __int64)v10,
-                   *(unsigned int *)(*(_QWORD *)(a2 + 8) + 40LL),
-                   0LL,
-                   (__int64)&Crc64Ctrl) == MdlInfo[1] )
+            if ( RtlpComputeCrcInternal((unsigned __int64)v10, *(unsigned int *)(*(_QWORD *)(a2 + 8) + 40LL), 0LL) == MdlInfo[1] )
             {
               return;
             }
@@ -82,17 +78,9 @@ LABEL_28:
         }
         if ( *(_BYTE *)a3 == 3 && KeGetCurrentIrql() < 2u )
         {
-          v15 = RtlpComputeCrcInternal(
-                  (unsigned __int64)v10,
-                  *(unsigned int *)(*(_QWORD *)(a2 + 8) + 40LL),
-                  0LL,
-                  (__int64)&Crc64Ctrl);
+          v15 = RtlpComputeCrcInternal((unsigned __int64)v10, *(unsigned int *)(*(_QWORD *)(a2 + 8) + 40LL), 0LL);
           KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&IovMdlInvariant10Milliseconds);
-          if ( v15 != RtlpComputeCrcInternal(
-                        (unsigned __int64)v10,
-                        *(unsigned int *)(*(_QWORD *)(a2 + 8) + 40LL),
-                        0LL,
-                        (__int64)&Crc64Ctrl) )
+          if ( v15 != RtlpComputeCrcInternal((unsigned __int64)v10, *(unsigned int *)(*(_QWORD *)(a2 + 8) + 40LL), 0LL) )
           {
             v14 = 4113LL;
             goto LABEL_28;

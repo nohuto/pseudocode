@@ -158,7 +158,7 @@ __int64 __fastcall xxxDWPPrint(struct tagWND *a1, Gre::Base *a2, char a3)
   if ( (v3 & 0x10) != 0 )
   {
     v3 = v3 & 0xF4 | 0xA;
-    v16 = BuildHwndList(*((ShellWindowManagement **)v5 + 14), (const struct tagWND *)2, 0LL, 1);
+    v16 = BuildHwndList(*((ShellWindowManagement **)v5 + 14), 2, 0LL, 1);
     v17 = v16;
     if ( v16 )
     {
@@ -203,7 +203,7 @@ __int64 __fastcall xxxDWPPrint(struct tagWND *a1, Gre::Base *a2, char a3)
     return 1LL;
   }
   DesktopWindow = GetDesktopWindow((__int64)v5);
-  v26 = BuildHwndList(*(ShellWindowManagement **)(DesktopWindow + 112), (const struct tagWND *)2, 0LL, 1);
+  v26 = BuildHwndList(*(ShellWindowManagement **)(DesktopWindow + 112), 2, 0LL, 1);
   v27 = v26;
   if ( !v26 )
   {

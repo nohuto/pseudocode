@@ -16,21 +16,19 @@ void __fastcall IvtFreeScalableModePasidTables(__int64 a1, unsigned __int64 a2)
   unsigned __int8 CurrentIrql; // di
   _DWORD *SchedulerAssist; // r9
   __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  __int64 v9; // rcx
+  __int64 v7; // rcx
+  _QWORD *v8; // rax
+  __int64 v9; // rdx
   _QWORD *v10; // rax
-  __int64 v11; // rdx
-  __int64 *v12; // rax
-  __int64 v13; // rcx
-  unsigned __int8 v14; // al
+  __int64 v11; // rcx
+  unsigned __int8 v12; // al
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v16; // r8
-  int v17; // eax
-  bool v18; // zf
-  void **v19; // rdi
-  __int64 v20; // rsi
-  void *v21; // rdx
+  _DWORD *v14; // r8
+  int v15; // eax
+  bool v16; // zf
+  void **v17; // rdi
+  __int64 v18; // rsi
+  void *v19; // rdx
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -50,35 +48,35 @@ void __fastcall IvtFreeScalableModePasidTables(__int64 a1, unsigned __int64 a2)
     SchedulerAssist[5] |= v6;
   }
   KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)(a1 + 208), &LockHandle);
-  v9 = *(_QWORD *)a2;
-  v10 = *(_QWORD **)(a2 + 8);
+  v7 = *(_QWORD *)a2;
+  v8 = *(_QWORD **)(a2 + 8);
   if ( *(_QWORD *)(*(_QWORD *)a2 + 8LL) != a2
-    || *v10 != a2
-    || (*v10 = v9,
-        *(_QWORD *)(v9 + 8) = v10,
-        v11 = *(_QWORD *)(a2 + 16),
-        v12 = *(__int64 **)(a2 + 24),
-        *(_QWORD *)(v11 + 8) != a2 + 16)
-    || *v12 != a2 + 16 )
+    || *v8 != a2
+    || (*v8 = v7,
+        *(_QWORD *)(v7 + 8) = v8,
+        v9 = *(_QWORD *)(a2 + 16),
+        v10 = *(_QWORD **)(a2 + 24),
+        *(_QWORD *)(v9 + 8) != a2 + 16)
+    || *v10 != a2 + 16 )
   {
     __fastfail(3u);
   }
-  *v12 = v11;
-  *(_QWORD *)(v11 + 8) = v12;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v11, v7, v8);
-  v13 = (unsigned int)KiIrqlFlags;
+  *v10 = v9;
+  *(_QWORD *)(v9 + 8) = v10;
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  v11 = (unsigned int)KiIrqlFlags;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v14 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v14 <= 0xFu && CurrentIrql <= 0xFu && v14 >= 2u )
+    v12 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v12 <= 0xFu && CurrentIrql <= 0xFu && v12 >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v13 = (unsigned int)CurrentIrql + 1;
-      v16 = CurrentPrcb->SchedulerAssist;
-      v17 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-      v18 = (v17 & v16[5]) == 0;
-      v16[5] &= v17;
-      if ( v18 )
+      v11 = (unsigned int)CurrentIrql + 1;
+      v14 = CurrentPrcb->SchedulerAssist;
+      v15 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+      v16 = (v15 & v14[5]) == 0;
+      v14[5] &= v15;
+      if ( v16 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }
@@ -87,27 +85,27 @@ void __fastcall IvtFreeScalableModePasidTables(__int64 a1, unsigned __int64 a2)
   __writecr8(CurrentIrql);
   if ( ((*(_DWORD *)(a2 + 36) >> 6) & 0x3FFF) != 0 )
   {
-    v19 = (void **)(a2 + 56);
-    v20 = (*(_DWORD *)(a2 + 36) >> 6) & 0x3FFF;
+    v17 = (void **)(a2 + 56);
+    v18 = (*(_DWORD *)(a2 + 36) >> 6) & 0x3FFF;
     do
     {
-      if ( *v19 )
+      if ( *v17 )
       {
-        ExtEnvFreePhysicalMemory(v13, *v19, 0x1000u, *(_DWORD *)(a1 + 272));
+        ExtEnvFreePhysicalMemory(v11, *v17, 0x1000u, *(_DWORD *)(a1 + 272));
       }
-      ++v19;
-      --v20;
+      ++v17;
+      --v18;
     }
-    while ( v20 );
+    while ( v18 );
   }
-  v21 = *(void **)(a2 + 48);
-  if ( v21 )
+  v19 = *(void **)(a2 + 48);
+  if ( v19 )
   {
     ExtEnvFreePhysicalMemory(
-      v13,
-      v21,
+      v11,
+      v19,
       (8 * ((*(_DWORD *)(a2 + 36) >> 6) & 0x3FFF) + 4095) & 0xFFFFF000,
       *(_DWORD *)(a1 + 272));
   }
-  ExtEnvFreeMemory(v13, a2);
+  ExtEnvFreeMemory(v11, a2);
 }

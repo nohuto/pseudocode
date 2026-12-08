@@ -12,16 +12,16 @@
  *     Feature_3930301755__private_IsEnabledDeviceUsageNoInline
  */
 
-void __fastcall SURFFAKEOBJ::~SURFFAKEOBJ(SURFFAKEOBJ *this, __int64 a2)
+void __fastcall SURFFAKEOBJ::~SURFFAKEOBJ(SURFFAKEOBJ *this)
 {
-  __int64 v3; // rax
-  __int64 v4; // rcx
-  __int64 v5; // rax
-  __int64 v6; // rcx
-  __int64 v7; // rax
-  __int64 v8; // rcx
+  __int64 v2; // rax
+  __int64 v3; // rcx
+  __int64 v4; // rax
+  __int64 v5; // rcx
+  __int64 v6; // rax
+  __int64 v7; // rcx
 
-  if ( (unsigned int)Feature_3930301755__private_IsEnabledDeviceUsageNoInline((__int64)this, a2) )
+  if ( (unsigned int)Feature_3930301755__private_IsEnabledDeviceUsageNoInline() )
   {
     CAutoTGO::vUnguard((SURFFAKEOBJ *)((char *)this + 40));
     SURFFAKEOBJ::Cleanup(this);
@@ -29,27 +29,27 @@ void __fastcall SURFFAKEOBJ::~SURFFAKEOBJ(SURFFAKEOBJ *this, __int64 a2)
   else if ( *((_QWORD *)this + 4) )
   {
     CAutoTGO::vUnguard((SURFFAKEOBJ *)((char *)this + 40));
-    v3 = *((_QWORD *)this + 4);
-    v4 = v3 + 40;
-    if ( !v3 )
+    v2 = *((_QWORD *)this + 4);
+    v3 = v2 + 40;
+    if ( !v2 )
     {
-      v4 = 16LL;
+      v3 = 16LL;
     }
-    *(_QWORD *)v4 = *((_QWORD *)this + 12);
-    v5 = *((_QWORD *)this + 4);
-    v6 = v5 + 48;
-    if ( !v5 )
+    *(_QWORD *)v3 = *((_QWORD *)this + 12);
+    v4 = *((_QWORD *)this + 4);
+    v5 = v4 + 48;
+    if ( !v4 )
     {
-      v6 = 24LL;
+      v5 = 24LL;
     }
-    *(_QWORD *)v6 = *((_QWORD *)this + 13);
-    v7 = *((_QWORD *)this + 4);
-    v8 = v7 + 100;
-    if ( !v7 )
+    *(_QWORD *)v5 = *((_QWORD *)this + 13);
+    v6 = *((_QWORD *)this + 4);
+    v7 = v6 + 100;
+    if ( !v6 )
     {
-      v8 = 76LL;
+      v7 = 76LL;
     }
-    *(_WORD *)v8 = *((_WORD *)this + 78);
+    *(_WORD *)v7 = *((_WORD *)this + 78);
     SURFREF::vTryDeleteSurface((__int64)this, 76LL);
   }
   CAutoTGO::vUnguard((SURFFAKEOBJ *)((char *)this + 40));

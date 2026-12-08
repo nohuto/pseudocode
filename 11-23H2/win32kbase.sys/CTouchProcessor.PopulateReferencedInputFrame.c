@@ -96,7 +96,7 @@ const struct CPointerInputFrame *__fastcall CTouchProcessor::PopulateReferencedI
     }
     if ( _bittest(v12, 0xCu) )
     {
-      InputTraceLogging::Pointer::DropInput((__int64)a2, (__int64)(v12 + 40), 0LL);
+      InputTraceLogging::Pointer::DropInput((__int64)a2, (__int64)(v12 + 40));
     }
     if ( _bittest(v12, 0xCu)
       || !(unsigned int)CTouchProcessor::PopulatePointerInfoNode(this, a2, (struct CPointerInfoNode *)v12, a3) )

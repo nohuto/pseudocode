@@ -16,8 +16,7 @@ char __fastcall IPSecCheckSaForOffloadProcessing(__int64 a1, __int64 *a2)
   int v2; // r8d
   int v5; // r8d
   int v6; // r8d
-  __int64 v7; // r8
-  int v8; // edx
+  int v7; // edx
 
   v2 = *(_DWORD *)(a1 + 868);
   if ( !v2 )
@@ -32,12 +31,11 @@ char __fastcall IPSecCheckSaForOffloadProcessing(__int64 a1, __int64 *a2)
   v6 = v5 - 1;
   if ( v6 )
   {
-    v7 = (unsigned int)(v6 - 1);
-    if ( (_DWORD)v7 )
+    if ( v6 != 1 )
     {
       return 0;
     }
-    if ( IPsecOffloadIfCapacity(a1, a2, v7) )
+    if ( IPsecOffloadIfCapacity(a1, a2) )
     {
 LABEL_9:
       IPSecAttemptOffload((volatile signed __int32 *)a1, a2);
@@ -48,7 +46,7 @@ LABEL_9:
   {
     return 1;
   }
-  IPsecFindAndDeleteSaFromSaList(a1, v8);
+  IPsecFindAndDeleteSaFromSaList(a1, v7);
   IPSecClearSaOffload(a1, 0);
   return 0;
 }

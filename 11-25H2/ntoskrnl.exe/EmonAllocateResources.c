@@ -16,7 +16,6 @@
 
 __int64 __fastcall EmonAllocateResources(__int64 a1, __int64 a2, __int64 a3, __int64 a4, unsigned int a5, _QWORD *a6)
 {
-  __int64 v9; // r13
   __int32 v10; // esi
   int v11; // edi
   int v12; // eax
@@ -29,7 +28,6 @@ __int64 __fastcall EmonAllocateResources(__int64 a1, __int64 a2, __int64 a3, __i
   __int64 v20; // [rsp+20h] [rbp-48h] BYREF
 
   HIDWORD(v20) = 0;
-  v9 = a1;
   *a6 = -1LL;
   v10 = 1;
   if ( a4 )
@@ -39,15 +37,14 @@ __int64 __fastcall EmonAllocateResources(__int64 a1, __int64 a2, __int64 a3, __i
     {
       return (unsigned int)-1073741670;
     }
-    a1 = *(unsigned int *)(a4 + 8);
     v12 = EmonPebsEntrySize;
-    if ( (_DWORD)a1 )
+    if ( *(_DWORD *)(a4 + 8) )
     {
       v12 = *(_DWORD *)(a4 + 8);
     }
     EmonPebsEntrySizeInUse = v12;
   }
-  v13 = 80 * (unsigned int)HalpQueryMaximumRegisteredProcessorCount(a1, a2, a3, a4) + 112;
+  v13 = 80 * (unsigned int)HalpQueryMaximumRegisteredProcessorCount() + 112;
   v14 = (_QWORD *)HalpMmAllocCtxAlloc(v13, v13);
   v15 = v14;
   if ( !v14 )
@@ -74,7 +71,7 @@ LABEL_16:
           (__int64)v15,
           a5,
           (__int64)v15,
-          v9,
+          a1,
           a4);
   if ( v11 < 0 )
   {

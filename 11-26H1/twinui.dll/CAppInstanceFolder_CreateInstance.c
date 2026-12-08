@@ -18,44 +18,42 @@ __int64 __fastcall CAppInstanceFolder_CreateInstance(struct _GUID *a1, void **a2
   __int64 v2; // rbx
   void *v5; // rax
   CAppInstanceFolder *v6; // rdi
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  CAppInstanceFolder *v9; // rax
-  volatile int *v10; // rdx
-  unsigned int v11; // edi
-  __int64 v13; // [rsp+50h] [rbp+18h] BYREF
-  void *v14; // [rsp+58h] [rbp+20h] BYREF
+  volatile int *v7; // rax
+  volatile int *v8; // rdx
+  unsigned int v9; // edi
+  __int64 v11; // [rsp+50h] [rbp+18h] BYREF
+  void *v12; // [rsp+58h] [rbp+20h] BYREF
 
   v2 = 0LL;
-  v13 = 0LL;
+  v11 = 0LL;
   v5 = operator new(72LL, (const struct std::nothrow_t *)&std::nothrow);
-  v14 = v5;
+  v12 = v5;
   v6 = (CAppInstanceFolder *)v5;
   if ( v5 )
   {
     memset_0(v5, 0, 0x48uLL);
-    v9 = CAppInstanceFolder::CAppInstanceFolder(v6, v7, v8);
-    Microsoft::WRL::ComPtr<CAppInstanceFolder>::Attach(&v13, (volatile int *)v9);
-    v14 = 0LL;
-    v2 = v13;
+    v7 = (volatile int *)CAppInstanceFolder::CAppInstanceFolder(v6);
+    Microsoft::WRL::ComPtr<CAppInstanceFolder>::Attach(&v11, v7);
+    v12 = 0LL;
+    v2 = v11;
   }
-  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v14);
+  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v12);
   if ( v2 )
   {
-    v11 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,Microsoft::WRL::ChainInterfaces<IPersistFolder2,IPersistFolder,IPersist,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::ChainInterfaces<IShellFolder2,IShellFolder,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>>(
-            v2,
-            a1,
-            a2);
+    v9 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,Microsoft::WRL::ChainInterfaces<IPersistFolder2,IPersistFolder,IPersist,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,Microsoft::WRL::ChainInterfaces<IShellFolder2,IShellFolder,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>>(
+           v2,
+           a1,
+           a2);
   }
   else
   {
-    v11 = -2147024882;
+    v9 = -2147024882;
   }
   if ( v2 )
   {
     Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ShellExperienceHelpers::Internal::IProxyModalWindow,Microsoft::WRL::FtmBase>::Release(
       v2,
-      v10);
+      v8);
   }
-  return v11;
+  return v9;
 }

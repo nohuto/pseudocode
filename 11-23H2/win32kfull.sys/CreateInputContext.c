@@ -9,30 +9,30 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-_QWORD *__fastcall CreateInputContext(__int64 a1, __int64 a2)
+_QWORD *__fastcall CreateInputContext(__int64 a1)
 {
-  PERESOURCE *v3; // rax
-  __int64 v4; // rsi
+  PERESOURCE *v2; // rax
+  __int64 v3; // rsi
   __int64 *ThreadWin32Thread; // rax
-  __int64 v6; // r8
-  __int64 v7; // r14
-  __int64 v8; // rdx
-  __int64 v9; // rax
-  _QWORD *v10; // rdi
-  _QWORD v12[5]; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v5; // r8
+  __int64 v6; // r14
+  __int64 v7; // rdx
+  __int64 v8; // rax
+  _QWORD *v9; // rdi
+  _QWORD v11[5]; // [rsp+30h] [rbp-28h] BYREF
 
-  v3 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
-  if ( !ExIsResourceAcquiredSharedLite(*v3) )
+  v2 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  if ( !ExIsResourceAcquiredSharedLite(*v2) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
   }
-  v4 = 0LL;
+  v3 = 0LL;
   ThreadWin32Thread = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
   if ( ThreadWin32Thread )
   {
-    v4 = *ThreadWin32Thread;
+    v3 = *ThreadWin32Thread;
   }
-  if ( (*(_DWORD *)(v4 + 496) & 0x2000000) != 0 )
+  if ( (*(_DWORD *)(v3 + 496) & 0x2000000) != 0 )
   {
     return 0LL;
   }
@@ -40,42 +40,42 @@ _QWORD *__fastcall CreateInputContext(__int64 a1, __int64 a2)
   {
     return 0LL;
   }
-  v7 = v4 + 800;
+  v6 = v3 + 800;
   if ( a1 )
   {
-    if ( !*(_QWORD *)v7 )
+    if ( !*(_QWORD *)v6 )
     {
       return 0LL;
     }
   }
-  v8 = *(_QWORD *)(v4 + 464);
-  if ( !v8 )
+  v7 = *(_QWORD *)(v3 + 464);
+  if ( !v7 )
   {
     return 0LL;
   }
-  LOBYTE(v6) = 17;
-  v9 = HMAllocObject(v4, v8, v6, 72LL);
-  v10 = (_QWORD *)v9;
-  if ( !v9 )
+  LOBYTE(v5) = 17;
+  v8 = HMAllocObject(v3, v7, v5, 72LL);
+  v9 = (_QWORD *)v8;
+  if ( !v8 )
   {
     return 0LL;
   }
   if ( a1 )
   {
     tagIMC::SharedMixedObjectPointerFieldpImcNext<tagIMC>::operator=(
-      (_QWORD *)(v9 + 56),
-      *(_QWORD *)(*(_QWORD *)v7 + 56LL));
-    tagIMC::SharedMixedObjectPointerFieldpImcNext<tagIMC>::operator=((_QWORD *)(*(_QWORD *)v7 + 56LL), (__int64)v10);
+      (_QWORD *)(v8 + 56),
+      *(_QWORD *)(*(_QWORD *)v6 + 56LL));
+    tagIMC::SharedMixedObjectPointerFieldpImcNext<tagIMC>::operator=((_QWORD *)(*(_QWORD *)v6 + 56LL), (__int64)v9);
   }
   else
   {
-    v12[0] = v4 + 800;
-    v12[1] = v9;
-    HMAssignmentLock((__int64)v12, 0LL);
-    *(_QWORD *)(*(_QWORD *)(v4 + 488) + 256LL) = v10[6];
-    *(_QWORD *)(v10[5] + 16LL) = 0LL;
-    v10[7] = 0LL;
+    v11[0] = v3 + 800;
+    v11[1] = v8;
+    HMAssignmentLock((__int64)v11, 0LL);
+    *(_QWORD *)(*(_QWORD *)(v3 + 488) + 256LL) = v9[6];
+    *(_QWORD *)(v9[5] + 16LL) = 0LL;
+    v9[7] = 0LL;
   }
-  *(_QWORD *)(v10[5] + 24LL) = a1;
-  return v10;
+  *(_QWORD *)(v9[5] + 24LL) = a1;
+  return v9;
 }

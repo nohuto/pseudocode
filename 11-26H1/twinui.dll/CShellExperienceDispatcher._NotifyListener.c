@@ -34,50 +34,48 @@ __int64 __fastcall CShellExperienceDispatcher::_NotifyListener(__int64 a1, __int
   int v10; // eax
   unsigned int v11; // ebx
   __int64 v12; // rdi
-  __int64 *v13; // rax
-  _QWORD *v14; // rcx
-  _QWORD *v15; // rax
-  int (__fastcall ****v16)(_QWORD, GUID *, __int64 *); // r8
-  void **v17; // rax
-  _QWORD *v18; // rbx
-  HRESULT v19; // eax
+  _QWORD *v13; // rcx
+  _QWORD *v14; // rax
+  int (__fastcall ****v15)(_QWORD, GUID *, __int64 *); // r8
+  void **v16; // rax
+  _QWORD *v17; // rbx
+  HRESULT v18; // eax
+  _QWORD *v19; // rcx
   __int64 *v20; // rax
-  _QWORD *v21; // rcx
-  __int64 *v22; // rax
-  __int64 v23; // r8
-  void **v24; // rax
-  __int64 v25; // rbx
-  CShellExperienceViewStateChangedEventArgs *v26; // rax
-  CShellExperienceViewStateChangedEventArgs *v27; // rbx
-  __int64 v28; // rcx
-  HSTRING *v29; // rsi
-  HRESULT v30; // eax
-  unsigned int v31; // esi
-  __int64 v32; // rsi
-  __int64 v33; // rcx
-  _QWORD *v34; // rbx
-  __int64 v35; // r15
-  __int64 v36; // r14
-  unsigned int v37; // r12d
-  _QWORD *v38; // rax
-  _QWORD *v39; // rsi
-  int v40; // edi
-  __int64 v41; // rcx
+  __int64 v21; // r8
+  void **v22; // rax
+  __int64 v23; // rbx
+  CShellExperienceViewStateChangedEventArgs *v24; // rax
+  CShellExperienceViewStateChangedEventArgs *v25; // rbx
+  __int64 v26; // rcx
+  HSTRING *v27; // rsi
+  HRESULT v28; // eax
+  unsigned int v29; // esi
+  __int64 v30; // rsi
+  __int64 v31; // rcx
+  _QWORD *v32; // rbx
+  __int64 v33; // r15
+  __int64 v34; // r14
+  unsigned int v35; // r12d
+  _QWORD *v36; // rax
+  _QWORD *v37; // rsi
+  int v38; // edi
+  __int64 v39; // rcx
+  int v41; // eax
+  __int64 v42; // rcx
   int v43; // eax
-  __int64 v44; // rcx
-  int v45; // eax
-  __int64 v46; // [rsp+38h] [rbp-31h] BYREF
+  __int64 v44; // [rsp+38h] [rbp-31h] BYREF
   HSTRING newString; // [rsp+40h] [rbp-29h] BYREF
-  __int64 v48; // [rsp+48h] [rbp-21h] BYREF
+  __int64 v46; // [rsp+48h] [rbp-21h] BYREF
   PCWSTR StringRawBuffer; // [rsp+50h] [rbp-19h] BYREF
   HSTRING string; // [rsp+58h] [rbp-11h] BYREF
-  RTL_SRWLOCK *v51; // [rsp+60h] [rbp-9h] BYREF
-  __int64 v52; // [rsp+68h] [rbp-1h] BYREF
-  __int64 v53; // [rsp+70h] [rbp+7h] BYREF
-  __int64 v54; // [rsp+78h] [rbp+Fh] BYREF
-  HSTRING *v55[2]; // [rsp+88h] [rbp+1Fh] BYREF
+  RTL_SRWLOCK *v49; // [rsp+60h] [rbp-9h] BYREF
+  __int64 v50; // [rsp+68h] [rbp-1h] BYREF
+  __int64 v51; // [rsp+70h] [rbp+7h] BYREF
+  __int64 v52; // [rsp+78h] [rbp+Fh] BYREF
+  HSTRING *v53[2]; // [rsp+88h] [rbp+1Fh] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+C0h] [rbp+57h]
-  _QWORD *v57; // [rsp+D0h] [rbp+67h] BYREF
+  _QWORD *v55; // [rsp+D0h] [rbp+67h] BYREF
 
   string = 0LL;
   v9 = *(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)a2 + 56LL);
@@ -96,26 +94,25 @@ __int64 __fastcall CShellExperienceDispatcher::_NotifyListener(__int64 a1, __int
     goto LABEL_48;
   }
   v12 = 0LL;
-  v48 = 0LL;
+  v46 = 0LL;
   AcquireSRWLockShared((PSRWLOCK)(a1 + 304));
-  v51 = (RTL_SRWLOCK *)(a1 + 304);
-  v13 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-          a1 + 240,
-          &StringRawBuffer);
-  v15 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-          v14,
-          &v46,
-          *v13);
+  v49 = (RTL_SRWLOCK *)(a1 + 304);
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    a1 + 240,
+    &StringRawBuffer);
+  v14 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+          v13,
+          &v44);
   std::find_if<std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ShellExperienceView>>>,ShellExperienceViewFindByView>(
-    &v57,
-    (int (__fastcall ****)(_QWORD, GUID *, __int64 *))*v15,
-    v16,
+    &v55,
+    (int (__fastcall ****)(_QWORD, GUID *, __int64 *))*v14,
+    v15,
     a2);
-  v17 = (void **)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+  v16 = (void **)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
                    a1 + 240,
                    &StringRawBuffer);
-  v18 = v57;
-  if ( v57 == *v17 )
+  v17 = v55;
+  if ( v55 == *v16 )
   {
     v11 = -2147319765;
     wil::details::in1diag3::Return_Hr(
@@ -125,96 +122,95 @@ __int64 __fastcall CShellExperienceDispatcher::_NotifyListener(__int64 a1, __int
                "cedispatcher.cpp",
       (const char *)0x8002802BLL);
 LABEL_62:
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v51);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v48);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v49);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v46);
     goto LABEL_48;
   }
-  if ( !v57[1] )
+  if ( !v55[1] )
   {
-    LODWORD(v57) = 0;
-    v45 = (*(__int64 (__fastcall **)(__int64, _QWORD **))(*(_QWORD *)a2 + 48LL))(a2, &v57);
-    if ( v45 < 0 )
+    LODWORD(v55) = 0;
+    v43 = (*(__int64 (__fastcall **)(__int64, _QWORD **))(*(_QWORD *)a2 + 48LL))(a2, &v55);
+    if ( v43 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         607LL,
         (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellexperi"
                  "encedispatcher.cpp",
-        (const char *)(unsigned int)v45);
+        (const char *)(unsigned int)v43);
     }
     StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-    LODWORD(v46) = a3;
+    LODWORD(v44) = a3;
     ShellExperienceDispatcherTelemetry::NotificationDroppedDueToNoExperienceSet<unsigned int,unsigned int &,unsigned short const *>(
-      (int *)&v46,
-      (int *)&v57,
+      (int *)&v44,
+      (int *)&v55,
       &StringRawBuffer);
-    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v51);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v48);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v49);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v46);
     v11 = 0;
     goto LABEL_48;
   }
   newString = 0LL;
   WindowsDeleteString(0LL);
   newString = 0LL;
-  v19 = WindowsDuplicateString((HSTRING)v18[1], &newString);
-  v11 = v19;
-  if ( v19 < 0 )
+  v18 = WindowsDuplicateString((HSTRING)v17[1], &newString);
+  v11 = v18;
+  if ( v18 < 0 )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
       613LL,
       (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellexperien"
                "cedispatcher.cpp",
-      (const char *)(unsigned int)v19);
+      (const char *)(unsigned int)v18);
     WindowsDeleteString(newString);
     newString = 0LL;
     goto LABEL_62;
   }
-  v20 = std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
-          a1 + 216,
-          &StringRawBuffer);
-  v22 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
-          v21,
-          &v46,
-          *v20);
-  v55[0] = &string;
-  v55[1] = &newString;
+  std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    a1 + 216,
+    &StringRawBuffer);
+  v20 = std::_Tree<std::_Tmap_traits<unsigned long,std::unique_ptr<SmartCookie>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,std::unique_ptr<SmartCookie>>>,0>>::end(
+          v19,
+          &v44);
+  v53[0] = &string;
+  v53[1] = &newString;
   std::find_if_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_ShellExperienceListener_______lambda_753e7ef3057604c3fc660ce988ace198___(
-    &v57,
-    *v22,
-    v23,
-    v55);
-  v24 = (void **)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
+    &v55,
+    *v20,
+    v21,
+    v53);
+  v22 = (void **)std::vector<std::shared_ptr<HostedApplicationExperienceManager::HostedApplicationActivationContext>>::end(
                    a1 + 216,
                    &StringRawBuffer);
-  if ( v57 == *v24 )
+  if ( v55 == *v22 )
   {
-    LODWORD(v57) = 0;
-    v43 = (*(__int64 (__fastcall **)(__int64, _QWORD **))(*(_QWORD *)a2 + 48LL))(a2, &v57);
-    if ( v43 < 0 )
+    LODWORD(v55) = 0;
+    v41 = (*(__int64 (__fastcall **)(__int64, _QWORD **))(*(_QWORD *)a2 + 48LL))(a2, &v55);
+    if ( v41 < 0 )
     {
       wil::details::in1diag3::_Log_Hr(
         retaddr,
         630LL,
         (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellexperi"
                  "encedispatcher.cpp",
-        (const char *)(unsigned int)v43);
+        (const char *)(unsigned int)v41);
     }
     StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
-    LODWORD(v46) = a3;
+    LODWORD(v44) = a3;
     ShellExperienceDispatcherTelemetry::NotificationDroppedBecauseNoListenerFound<unsigned int,unsigned int &,unsigned short const *>(
-      (int *)&v46,
-      (int *)&v57,
+      (int *)&v44,
+      (int *)&v55,
       &StringRawBuffer);
   }
   else
   {
-    v25 = v57[2];
-    if ( v25 )
+    v23 = v55[2];
+    if ( v23 )
     {
-      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v25 + 8LL))(v57[2]);
-      v12 = v25;
-      v48 = v25;
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v23 + 8LL))(v55[2]);
+      v12 = v23;
+      v46 = v23;
     }
   }
   WindowsDeleteString(newString);
@@ -226,143 +222,143 @@ LABEL_62:
   if ( !v12 )
   {
 LABEL_47:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v48);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v46);
     v11 = 0;
     goto LABEL_48;
   }
-  v46 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v46);
-  v46 = 0LL;
-  v26 = (CShellExperienceViewStateChangedEventArgs *)operator new(104LL, (const struct std::nothrow_t *)&std::nothrow);
-  if ( v26 )
+  v44 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v44);
+  v44 = 0LL;
+  v24 = (CShellExperienceViewStateChangedEventArgs *)operator new(104LL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v24 )
   {
-    v27 = CShellExperienceViewStateChangedEventArgs::CShellExperienceViewStateChangedEventArgs(v26);
-    v57 = 0LL;
-    if ( *((_QWORD *)v27 + 9) != a2 )
+    v25 = CShellExperienceViewStateChangedEventArgs::CShellExperienceViewStateChangedEventArgs(v24);
+    v55 = 0LL;
+    if ( *((_QWORD *)v25 + 9) != a2 )
     {
       (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
-      v28 = *((_QWORD *)v27 + 9);
-      *((_QWORD *)v27 + 9) = a2;
-      if ( v28 )
+      v26 = *((_QWORD *)v25 + 9);
+      *((_QWORD *)v25 + 9) = a2;
+      if ( v26 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 16LL))(v28);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v26 + 16LL))(v26);
       }
     }
-    *((_DWORD *)v27 + 24) = a3;
-    v29 = (HSTRING *)((char *)v27 + 88);
-    if ( a4 && a4 == *v29
-      || (WindowsDeleteString(*v29),
-          *v29 = 0LL,
-          v30 = WindowsDuplicateString(a4, (HSTRING *)v27 + 11),
-          v31 = v30,
-          v30 >= 0) )
+    *((_DWORD *)v25 + 24) = a3;
+    v27 = (HSTRING *)((char *)v25 + 88);
+    if ( a4 && a4 == *v27
+      || (WindowsDeleteString(*v27),
+          *v27 = 0LL,
+          v28 = WindowsDuplicateString(a4, (HSTRING *)v25 + 11),
+          v29 = v28,
+          v28 >= 0) )
     {
-      v32 = a5;
-      if ( *((_QWORD *)v27 + 10) != a5 )
+      v30 = a5;
+      if ( *((_QWORD *)v25 + 10) != a5 )
       {
         if ( a5 )
         {
           (*(void (__fastcall **)(__int64))(*(_QWORD *)a5 + 8LL))(a5);
         }
-        v33 = *((_QWORD *)v27 + 10);
-        *((_QWORD *)v27 + 10) = v32;
-        if ( v33 )
+        v31 = *((_QWORD *)v25 + 10);
+        *((_QWORD *)v25 + 10) = v30;
+        if ( v31 )
         {
-          (*(void (__fastcall **)(__int64))(*(_QWORD *)v33 + 16LL))(v33);
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v31 + 16LL))(v31);
         }
       }
-      v46 = (__int64)v27 + 48;
-      (*(void (__fastcall **)(__int64))(*((_QWORD *)v27 + 6) + 8LL))((__int64)v27 + 48);
-      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::FtmBase,Windows::Internal::Shell::Experience::IShellExperienceViewStateChangedEventArgs>::Release((__int64)v27);
-      v34 = (_QWORD *)((a1 + 160) & -(__int64)(a1 != 0));
-      v57 = v34;
-      if ( v34 )
+      v44 = (__int64)v25 + 48;
+      (*(void (__fastcall **)(__int64))(*((_QWORD *)v25 + 6) + 8LL))((__int64)v25 + 48);
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::FtmBase,Windows::Internal::Shell::Experience::IShellExperienceViewStateChangedEventArgs>::Release((__int64)v25);
+      v32 = (_QWORD *)((a1 + 160) & -(__int64)(a1 != 0));
+      v55 = v32;
+      if ( v32 )
       {
-        (*(void (__fastcall **)(__int64))(*v34 + 8LL))((a1 + 160) & -(__int64)(a1 != 0));
+        (*(void (__fastcall **)(__int64))(*v32 + 8LL))((a1 + 160) & -(__int64)(a1 != 0));
       }
-      v35 = v46;
-      v52 = v46;
-      if ( v46 )
+      v33 = v44;
+      v50 = v44;
+      if ( v44 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v46 + 8LL))(v46);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v44 + 8LL))(v44);
       }
-      v53 = v12;
+      v51 = v12;
       (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 8LL))(v12);
-      v36 = (a1 + 160) & -(__int64)(a1 != 0);
-      v54 = v36;
-      if ( v34 )
+      v34 = (a1 + 160) & -(__int64)(a1 != 0);
+      v52 = v34;
+      if ( v32 )
       {
-        (*(void (__fastcall **)(__int64))(*v34 + 8LL))((a1 + 160) & -(__int64)(a1 != 0));
+        (*(void (__fastcall **)(__int64))(*v32 + 8LL))((a1 + 160) & -(__int64)(a1 != 0));
       }
-      v37 = *(_DWORD *)(a1 + 312);
-      v38 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
-      v39 = v38;
-      if ( v38 )
+      v35 = *(_DWORD *)(a1 + 312);
+      v36 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
+      v37 = v36;
+      if ( v36 )
       {
-        Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v38);
-        v39[2] = 0LL;
-        if ( v39 + 2 != &v52 )
+        Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v36);
+        v37[2] = 0LL;
+        if ( v37 + 2 != &v50 )
         {
-          v39[2] = v35;
+          v37[2] = v33;
+          v50 = 0LL;
+        }
+        v37[3] = 0LL;
+        if ( v37 + 3 != &v51 )
+        {
+          v37[3] = v12;
+          v51 = 0LL;
+        }
+        v37[4] = 0LL;
+        if ( v37 + 4 != &v52 )
+        {
+          v37[4] = v32;
+          v34 = 0LL;
           v52 = 0LL;
         }
-        v39[3] = 0LL;
-        if ( v39 + 3 != &v53 )
-        {
-          v39[3] = v12;
-          v53 = 0LL;
-        }
-        v39[4] = 0LL;
-        if ( v39 + 4 != &v54 )
-        {
-          v39[4] = v34;
-          v36 = 0LL;
-          v54 = 0LL;
-        }
-        *v39 = off_1803D1A78;
+        *v37 = off_1803D1A78;
       }
       else
       {
-        v39 = 0LL;
+        v37 = 0LL;
       }
-      v40 = SHTaskPoolQueueTask(3LL, 2LL, v37, 0LL, (__int64)v39, 0LL);
-      if ( v39 )
+      v38 = SHTaskPoolQueueTask(3LL, 2LL, v35, 0LL, (__int64)v37, 0LL);
+      if ( v37 )
       {
-        (*(void (__fastcall **)(_QWORD *))(*v39 + 16LL))(v39);
+        (*(void (__fastcall **)(_QWORD *))(*v37 + 16LL))(v37);
       }
-      if ( v36 )
+      if ( v34 )
       {
-        v54 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v36 + 16LL))(v36);
+        v52 = 0LL;
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v34 + 16LL))(v34);
       }
-      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v53);
-      if ( v52 )
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v51);
+      if ( v50 )
       {
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v52 + 16LL))(v52);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v50 + 16LL))(v50);
       }
-      if ( v40 < 0 )
+      if ( v38 < 0 )
       {
         wil::details::in1diag3::Return_Hr(
           retaddr,
           650LL,
           (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellexpe"
                    "riencedispatcher.cpp",
-          (const char *)(unsigned int)v40);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v57);
+          (const char *)(unsigned int)v38);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v55);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v44);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v46);
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v48);
-        v11 = v40;
+        v11 = v38;
         goto LABEL_48;
       }
-      if ( v34 )
+      if ( v32 )
       {
-        (*(void (__fastcall **)(_QWORD *))(*v34 + 16LL))(v34);
+        (*(void (__fastcall **)(_QWORD *))(*v32 + 16LL))(v32);
       }
-      v41 = v46;
-      if ( v46 )
+      v39 = v44;
+      if ( v44 )
       {
-        v46 = 0LL;
-        (*(void (__fastcall **)(__int64))(*(_QWORD *)v41 + 16LL))(v41);
+        v44 = 0LL;
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v39 + 16LL))(v39);
       }
       goto LABEL_47;
     }
@@ -370,27 +366,27 @@ LABEL_47:
       retaddr,
       27LL,
       (__int64)"onecoreuap\\internal\\shell\\inc\\private\\ShellExperienceViewStateChangedEventArgs.h",
-      (const char *)(unsigned int)v30);
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::FtmBase,Windows::Internal::Shell::Experience::IShellExperienceViewStateChangedEventArgs>::Release((__int64)v27);
-    Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((void **)&v57);
+      (const char *)(unsigned int)v28);
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::FtmBase,Windows::Internal::Shell::Experience::IShellExperienceViewStateChangedEventArgs>::Release((__int64)v25);
+    Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((void **)&v55);
   }
   else
   {
-    v31 = -2147024882;
+    v29 = -2147024882;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
     639LL,
     (__int64)"onecoreuap\\shell\\onecore\\coreexperiencebrokercomponents\\shellexperiencedispatcher\\lib\\shellexperiencedispatcher.cpp",
-    (const char *)v31);
-  v44 = v46;
-  if ( v46 )
+    (const char *)v29);
+  v42 = v44;
+  if ( v44 )
   {
-    v46 = 0LL;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v44 + 16LL))(v44);
+    v44 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v42 + 16LL))(v42);
   }
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v48);
-  v11 = v31;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v46);
+  v11 = v29;
 LABEL_48:
   WindowsDeleteString(string);
   return v11;

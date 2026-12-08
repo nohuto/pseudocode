@@ -11,16 +11,16 @@
  *     VfAvlLookupTreeNode
  */
 
-PVOID __fastcall ViRemLockFindSurrogate(__int64 a1)
+PVOID ViRemLockFindSurrogate()
 {
-  int v1; // edx
-  unsigned __int64 v2; // r8
-  PVOID v3; // rbx
-  __int128 v5; // [rsp+20h] [rbp-18h] BYREF
+  int v0; // edx
+  unsigned __int64 v1; // r8
+  PVOID v2; // rbx
+  __int128 v4; // [rsp+20h] [rbp-18h] BYREF
 
-  v5 = 0LL;
-  VfAvlInitializeLockContext((__int64)&v5, 1, a1);
-  v3 = VfAvlLookupTreeNode(&ViRemLockAvl, (__int64)&v5, v2, (unsigned int)(v1 + 31));
-  VfAvlCleanupLockContext((__int64)&v5);
-  return v3;
+  v4 = 0LL;
+  VfAvlInitializeLockContext((__int64)&v4, 1);
+  v2 = VfAvlLookupTreeNode(&ViRemLockAvl, (__int64)&v4, v1, (unsigned int)(v0 + 31));
+  VfAvlCleanupLockContext((__int64)&v4);
+  return v2;
 }

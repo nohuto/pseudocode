@@ -14,7 +14,7 @@
  */
 
 __int64 __fastcall NtUserGetPointerInfoList(
-        __int64 a1,
+        int a1,
         unsigned int a2,
         int a3,
         int a4,
@@ -23,7 +23,6 @@ __int64 __fastcall NtUserGetPointerInfoList(
         ULONG64 a7,
         struct tagPOINTER_PEN_INFO *Address)
 {
-  int v11; // r15d
   unsigned __int64 v12; // r14
   int v13; // r9d
   int PointerInfoSize; // eax
@@ -68,17 +67,16 @@ __int64 __fastcall NtUserGetPointerInfoList(
 
   v53 = a3;
   v52 = a2;
-  v11 = a1;
   v51 = 0;
   v43[0] = 0;
   LODWORD(v12) = 0;
-  v44 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal(a1);
+  v44 = (struct tagTHREADINFO *)PrivateAPI::_anonymous_namespace_::EnterSharedCritInternal();
   v13 = 0;
-  if ( !v11 )
+  if ( !a1 )
   {
     goto LABEL_45;
   }
-  if ( HIWORD(v11) )
+  if ( HIWORD(a1) )
   {
     goto LABEL_45;
   }
@@ -160,7 +158,7 @@ LABEL_46:
     ProbeForWrite(v19, (unsigned int)v12, CurrentProcessWow64Process != 0 ? 1 : 4);
   }
   v27 = 1;
-  if ( v11 == 1 )
+  if ( a1 == 1 )
   {
     v28 = (_DWORD *)*((_QWORD *)PtiCurrentShared() + 170);
     if ( !v28 || (*v28 & 1) == 0 )
@@ -209,7 +207,7 @@ LABEL_47:
       PointerFrameInfoInternal = CTouchProcessor::GetPointerFrameInfoInternal(
                                    *(CTouchProcessor **)(v37 + 3424),
                                    v44,
-                                   v11,
+                                   a1,
                                    v52,
                                    v53,
                                    v12,
@@ -228,7 +226,7 @@ LABEL_47:
         PointerFrameInfoInternal = CTouchProcessor::GetPointerInfoHistoryInternal(
                                      *(CTouchProcessor **)(v40 + 3424),
                                      v44,
-                                     v11,
+                                     a1,
                                      v52,
                                      v12,
                                      &v51,
@@ -241,7 +239,7 @@ LABEL_47:
         PointerFrameInfoInternal = CTouchProcessor::GetPointerInfoInternal(
                                      *(CTouchProcessor **)(v41 + 3424),
                                      v44,
-                                     v11,
+                                     a1,
                                      v52,
                                      v12,
                                      v19);

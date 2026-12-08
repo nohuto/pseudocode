@@ -92,7 +92,7 @@ unsigned __int64 __fastcall tip2::details::shared_data<1,0,0>::deserialize_data(
   LOBYTE(v6) = 8;
   if ( *v7 == 8 )
   {
-    tson::input_archive::consume_expected_marker(&v20, v6, 2147944029LL);
+    tson::input_archive::consume_expected_marker(&v20, v6);
   }
   else
   {

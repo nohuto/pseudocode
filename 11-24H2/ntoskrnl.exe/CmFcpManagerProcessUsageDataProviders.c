@@ -33,7 +33,7 @@ void __fastcall CmFcpManagerProcessUsageDataProviders(__int64 a1)
   v2 = (signed __int64 *)(a1 + 968);
   v4 = 0;
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire(a1 + 968, 0LL, 0LL);
+  v5 = KeAbPreAcquire(a1 + 968, 0LL);
   if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v2, 0, v5, (__int64)v2);

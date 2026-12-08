@@ -26,7 +26,7 @@ __int64 __fastcall MmCreateSpecialImageSection(
   _KPROCESS *Process; // rcx
   char v12; // di
   unsigned int v13; // ebx
-  unsigned int SessionId; // r12d
+  int SessionId; // r12d
   __int64 result; // rax
   unsigned __int64 v16; // rdi
   struct _FILE_OBJECT *v17; // rbx
@@ -44,9 +44,9 @@ __int64 __fastcall MmCreateSpecialImageSection(
     v12 = a6 & 1;
   }
   SessionId = MmGetSessionIdEx((__int64)Process);
-  for ( result = MiCreateSection(&Object, a2, 0LL, 0x10u, v13, v12, a3, a4, a5, 0LL, 0, SessionId, 0LL);
+  for ( result = MiCreateSection(&Object, a2, 0LL, 16, v13, v12, a3, a4, a5, 0LL, 0, SessionId, 0LL);
         (int)result < 0;
-        result = MiCreateSection(&Object, a2, 0LL, 0x10u, v13, v12, a3, a4, a5, 0LL, 0, SessionId, 0LL) )
+        result = MiCreateSection(&Object, a2, 0LL, 16, v13, v12, a3, a4, a5, 0LL, 0, SessionId, 0LL) )
   {
     if ( (_DWORD)result != -1073741740 )
     {

@@ -87,46 +87,45 @@ __int64 __fastcall CComposition::PostRender(CComposition *this, char a2)
   char v43; // al
   __int64 v44; // rcx
   unsigned __int64 v45; // r8
-  __int64 v46; // rdx
-  _QWORD *v47; // rbx
-  _QWORD *v48; // r10
-  __int64 v49; // rcx
-  _QWORD *v50; // rbx
-  _QWORD *v51; // rdi
-  __int64 v52; // rdx
+  _QWORD *v46; // rbx
+  _QWORD *v47; // r10
+  __int64 v48; // rcx
+  _QWORD *v49; // rbx
+  _QWORD *v50; // rdi
+  __int64 v51; // rdx
+  __int64 v52; // r8
   __int64 v53; // r8
-  __int64 v54; // r8
-  _QWORD *v55; // rbx
-  signed __int32 v56; // edi
+  _QWORD *v54; // rbx
+  signed __int32 v55; // edi
   _QWORD *m; // r15
-  __int64 *v58; // r15
-  __int64 *v59; // rbx
-  signed __int32 v61; // eax
-  int v62; // r12d
+  __int64 *v57; // r15
+  __int64 *v58; // rbx
+  signed __int32 v60; // eax
+  int v61; // r12d
   HANDLE ProcessHeap; // rax
-  ULONG v64; // edx
-  __int64 v65; // r10
-  __int64 *v66; // rax
-  __int64 v67; // rcx
-  __int64 v68; // rdi
-  __int64 v69; // r15
-  CChannelContext *v70; // rbx
-  unsigned int v71; // ebx
-  _QWORD *v72; // rbx
-  _QWORD *v73; // rdi
+  ULONG v63; // edx
+  __int64 *v64; // r10
+  __int64 *v65; // rax
+  __int64 v66; // rcx
+  __int64 v67; // rdi
+  __int64 v68; // r15
+  CChannelContext *v69; // rbx
+  unsigned int v70; // ebx
+  _QWORD *v71; // rbx
+  _QWORD *v72; // rdi
   __int64 k; // rax
-  int (__fastcall **v75)(__int64, GUID *, __int64 *); // rax
+  int (__fastcall **v74)(__int64, GUID *, __int64 *); // rax
   CD3DDevice **j; // rbx
-  CD3DDevice **v77; // rdi
-  __int64 v78; // rax
+  CD3DDevice **v76; // rdi
+  __int64 v77; // rax
   int (__fastcall ***Ptr)(_QWORD, GUID *, __int64 *); // rbx
-  __int64 v80; // r8
-  __int64 v81[2]; // [rsp+30h] [rbp-59h] BYREF
-  __int64 v82; // [rsp+40h] [rbp-49h] BYREF
-  _BYTE v83[72]; // [rsp+48h] [rbp-41h] BYREF
-  _EVENT_DATA_DESCRIPTOR v84; // [rsp+90h] [rbp+7h] BYREF
-  __int64 v85; // [rsp+A0h] [rbp+17h]
-  _EVENT_DATA_DESCRIPTOR v86; // [rsp+A8h] [rbp+1Fh] BYREF
+  __int64 v79; // r8
+  __int64 v80[2]; // [rsp+30h] [rbp-59h] BYREF
+  __int64 v81; // [rsp+40h] [rbp-49h] BYREF
+  _BYTE v82[72]; // [rsp+48h] [rbp-41h] BYREF
+  _EVENT_DATA_DESCRIPTOR v83; // [rsp+90h] [rbp+7h] BYREF
+  __int64 v84; // [rsp+A0h] [rbp+17h]
+  _EVENT_DATA_DESCRIPTOR v85; // [rsp+A8h] [rbp+1Fh] BYREF
 
   (*(void (__fastcall **)(CComposition *))(*(_QWORD *)this + 40LL))(this);
   if ( *((_DWORD *)this + 1623) || (v15 = (_QWORD **)((char *)this + 656), !*(_BYTE *)(*((_QWORD *)this + 82) + 753LL)) )
@@ -191,12 +190,12 @@ LABEL_111:
     }
     if ( v9 )
     {
-      v64 = 2000;
+      v63 = 2000;
       if ( v9 != 4 )
       {
-        v64 = 0;
+        v63 = 0;
       }
-      CComposition::ScheduleCompositionPass((__int64)this, v64, v9);
+      CComposition::ScheduleCompositionPass((__int64)this, v63, v9);
     }
     CComposition::ActiveAnimationsTelemetry(this, v10, (__int64)v11);
     v15 = (_QWORD **)((char *)this + 656);
@@ -208,7 +207,7 @@ LABEL_111:
       &EVTDESC_SCHEDULE_DXGI_STATUS_OCCLUDED,
       v5,
       1u,
-      &v86);
+      &v85);
   }
   v16 = *(void **)(*((_QWORD *)this + 714) + 16LL);
   if ( v16 )
@@ -229,12 +228,12 @@ LABEL_111:
         CompositorClockBoost);
     }
     *((_BYTE *)v17 + 744) = 1;
-    v72 = (_QWORD *)v17[3];
-    v73 = (_QWORD *)v17[4];
-    while ( v72 != v73 )
+    v71 = (_QWORD *)v17[3];
+    v72 = (_QWORD *)v17[4];
+    while ( v71 != v72 )
     {
-      (*(void (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)*v72 + 192LL))(*v72, v20);
-      ++v72;
+      (*(void (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)*v71 + 192LL))(*v71, v20);
+      ++v71;
     }
     CRenderTargetManager::EndTargetEnumeration((CRenderTargetManager *)v17);
     *((_BYTE *)v17 + 749) = 0;
@@ -245,33 +244,33 @@ LABEL_111:
   *((_BYTE *)v17 + 745) = 0;
   if ( *((int *)v21 + 1574) >= 5 && *v17 )
   {
-    v78 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v17 + 224LL))(*v17);
+    v77 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v17 + 224LL))(*v17);
     wil::com_ptr_t<CCachedTexture,wil::err_returncode_policy>::com_ptr_t<CCachedTexture,wil::err_returncode_policy>(
-      &v86,
-      v78);
-    Ptr = (int (__fastcall ***)(_QWORD, GUID *, __int64 *))v86.Ptr;
-    if ( v86.Ptr )
+      &v85,
+      v77);
+    Ptr = (int (__fastcall ***)(_QWORD, GUID *, __int64 *))v85.Ptr;
+    if ( v85.Ptr )
     {
-      v81[0] = 0LL;
-      wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset(v81);
-      if ( (**Ptr)(Ptr, &GUID_d56bd476_4f78_4415_941c_d6dd54681d7c, v81) >= 0 )
+      v80[0] = 0LL;
+      wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset(v80);
+      if ( (**Ptr)(Ptr, &GUID_d56bd476_4f78_4415_941c_d6dd54681d7c, v80) >= 0 )
       {
-        v82 = 5LL;
-        memset_0(v83, 0, 0x40uLL);
-        (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v81[0] + 184LL))(v81[0], &v82);
+        v81 = 5LL;
+        memset_0(v82, 0, 0x40uLL);
+        (*(void (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v80[0] + 184LL))(v80[0], &v81);
         if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x20) != 0 )
         {
           McGenEventWrite_EventWriteTransfer(
             &Microsoft_Windows_Dwm_Core_Provider_Context,
             &EVTDESC_DETECT_DESKTOP_ENDOFUPDATES,
-            v80,
+            v79,
             1u,
-            &v84);
+            &v83);
         }
       }
-      wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(v81);
+      wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(v80);
     }
-    wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v86);
+    wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v85);
   }
   v23 = (int (__fastcall ****)(__int64, GUID *, __int64 *))v17[3];
   v24 = (int (__fastcall ****)(__int64, GUID *, __int64 *))v17[4];
@@ -291,13 +290,13 @@ LABEL_111:
         v28 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v27 + 40LL))(v27);
         if ( *(_QWORD *)(v28 + 1240) != *(_QWORD *)(v28 + 1232) )
         {
-          v75 = *v25;
-          v81[0] = 0LL;
-          if ( (*v75)((__int64)v25, &GUID_8ddf9ce7_e3f9_4bcf_983c_9c1b1b407c97, v81) >= 0 )
+          v74 = *v25;
+          v80[0] = 0LL;
+          if ( (*v74)((__int64)v25, &GUID_8ddf9ce7_e3f9_4bcf_983c_9c1b1b407c97, v80) >= 0 )
           {
-            (*(void (__fastcall **)(__int64))(*(_QWORD *)v81[0] + 312LL))(v81[0]);
+            (*(void (__fastcall **)(__int64))(*(_QWORD *)v80[0] + 312LL))(v80[0]);
           }
-          wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(v81);
+          wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(v80);
         }
       }
     }
@@ -321,17 +320,17 @@ LABEL_111:
   {
     if ( *((_DWORD *)this + 240) )
     {
-      v68 = 0LL;
-      v69 = *((unsigned int *)this + 240);
+      v67 = 0LL;
+      v68 = *((unsigned int *)this + 240);
       do
       {
-        v70 = *(CChannelContext **)(v68 + *((_QWORD *)this + 117));
-        CChannelContext::SignalFinishedFlush(v70);
-        CMILRefCountBaseT<IMILRefCount,CMilObjectDeleter>::Release((volatile signed __int32 *)v70);
-        v68 += 8LL;
-        --v69;
+        v69 = *(CChannelContext **)(v67 + *((_QWORD *)this + 117));
+        CChannelContext::SignalFinishedFlush(v69);
+        CMILRefCountBaseT<IMILRefCount,CMilObjectDeleter>::Release((volatile signed __int32 *)v69);
+        v67 += 8LL;
+        --v68;
       }
-      while ( v69 );
+      while ( v68 );
     }
     v32 = (void *)*((_QWORD *)this + 117);
     *((_DWORD *)this + 240) = 0;
@@ -346,26 +345,26 @@ LABEL_111:
       *((_DWORD *)this + 239) = *((_DWORD *)this + 238);
     }
   }
-  v85 = 0LL;
   v84 = 0LL;
+  v83 = 0LL;
   EnterCriticalSection(&CriticalSection);
   v33 = (ULONGLONG *)qword_1803F9988;
   for ( i = (ULONGLONG *)xmmword_1803F9990; v33 != i; v33 += 2 )
   {
-    v86.Ptr = *v33;
-    if ( *(_DWORD *)(v86.Ptr + 1124) )
+    v85.Ptr = *v33;
+    if ( *(_DWORD *)(v85.Ptr + 1124) )
     {
       std::vector<wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>>::emplace_back<CD3DDevice * &>(
-        (__int64)&v84,
-        (__int64 *)&v86);
+        (__int64)&v83,
+        (__int64 *)&v85);
     }
   }
   LeaveCriticalSection(&CriticalSection);
-  if ( v84.Ptr != *(_QWORD *)&v84.Size )
+  if ( v83.Ptr != *(_QWORD *)&v83.Size )
   {
     CTreeLock::AcquireExclusive((RTL_SRWLOCK *)g_pComposition + 717);
-    v77 = *(CD3DDevice ***)&v84.Size;
-    for ( j = (CD3DDevice **)v84.Ptr; j != v77; ++j )
+    v76 = *(CD3DDevice ***)&v83.Size;
+    for ( j = (CD3DDevice **)v83.Ptr; j != v76; ++j )
     {
       CD3DDevice::ProcessDeviceLost(*j);
       wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>::reset((__int64 *)j);
@@ -373,12 +372,12 @@ LABEL_111:
     CTreeLock::ReleaseExclusive((CComposition *)((char *)g_pComposition + 5736));
   }
   CDeviceManager::DeleteUnusedDevices(v35);
-  if ( v84.Ptr )
+  if ( v83.Ptr )
   {
     std::_Destroy_range<std::allocator<wil::com_ptr_t<CD3DDevice,wil::err_returncode_policy>>>(
-      (CD3DDevice **)v84.Ptr,
-      *(CD3DDevice ***)&v84.Size);
-    std::_Deallocate<16>((void *)v84.Ptr, (v85 - v84.Ptr) & 0xFFFFFFFFFFFFFFF8uLL);
+      (CD3DDevice **)v83.Ptr,
+      *(CD3DDevice ***)&v83.Size);
+    std::_Deallocate<16>((void *)v83.Ptr, (v84 - v83.Ptr) & 0xFFFFFFFFFFFFFFF8uLL);
   }
   if ( (Microsoft_Windows_Dwm_CoreEnableBits & 2) != 0 )
   {
@@ -387,7 +386,7 @@ LABEL_111:
       &EVTDESC_SCHEDULE_PRESENT_Stop,
       v36,
       1u,
-      &v84);
+      &v83);
   }
   v37 = CComposition::ConfirmCompositionFrame(this);
   v39 = v37;
@@ -406,7 +405,7 @@ LABEL_111:
       &EVTDESC_SCHEDULE_PROCESS_FRAME_Stop,
       v38,
       1u,
-      &v84);
+      &v83);
   }
   v40 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 716) + 24LL))(*((_QWORD *)this + 716), 4LL);
   v42 = v40;
@@ -425,108 +424,106 @@ LABEL_111:
       &EVTDESC_SCHEDULE_VBLANK_LOOP_Stop,
       v41,
       1u,
-      &v84);
+      &v83);
   }
   v43 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 44) + 16LL))(*((_QWORD *)this + 44));
   CTelemetryFrames::FrameEnded(v44, v43, v45);
-  v47 = (_QWORD *)*((_QWORD *)this + 88);
+  v46 = (_QWORD *)*((_QWORD *)this + 88);
   *((_QWORD *)this + 116) = *((_QWORD *)this + 115);
-  v48 = *(_QWORD **)*v47;
-  while ( v48 != (_QWORD *)*v47 )
+  v47 = *(_QWORD **)*v46;
+  while ( v47 != (_QWORD *)*v46 )
   {
-    if ( *(_DWORD *)(v48[6] + 8LL) == 1 )
+    if ( *(_DWORD *)(v47[6] + 8LL) == 1 )
     {
-      v86.Ptr = (ULONGLONG)v48;
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(
-        &v86,
-        v46);
-      v66 = std::_Tree_val<std::_Tree_simple_types<std::pair<CMeshCacheManager::RoundedRectangleCacheKey const,wil::com_ptr_t<Mesh::VertexAAOffsetsResource,wil::err_returncode_policy>>>>::_Extract(
-              v47,
-              v65);
+      v85.Ptr = (ULONGLONG)v47;
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CSceneMeshRendererComponent * const,wil::com_ptr_t<ISpectreMaterial,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v85);
+      v65 = std::_Tree_val<std::_Tree_simple_types<std::pair<CMeshCacheManager::RoundedRectangleCacheKey const,wil::com_ptr_t<Mesh::VertexAAOffsetsResource,wil::err_returncode_policy>>>>::_Extract(
+              v46,
+              v64);
       std::_Tree_node<std::pair<CMeshCacheManager::RoundedRectangleCacheKey const,wil::com_ptr_t<Mesh::VertexAAOffsetsResource,wil::err_returncode_policy>>,void *>::_Freenode<std::allocator<std::_Tree_node<std::pair<CMeshCacheManager::RoundedRectangleCacheKey const,wil::com_ptr_t<Mesh::VertexAAOffsetsResource,wil::err_returncode_policy>>,void *>>>(
-        v67,
-        v66);
-      v48 = (_QWORD *)v86.Ptr;
+        v66,
+        v65);
+      v47 = (_QWORD *)v85.Ptr;
     }
     else
     {
-      v49 = v48[2];
-      if ( *(_BYTE *)(v49 + 25) )
+      v48 = v47[2];
+      if ( *(_BYTE *)(v48 + 25) )
       {
-        for ( k = v48[1]; !*(_BYTE *)(k + 25); k = *(_QWORD *)(k + 8) )
+        for ( k = v47[1]; !*(_BYTE *)(k + 25); k = *(_QWORD *)(k + 8) )
         {
-          if ( v48 != *(_QWORD **)(k + 16) )
+          if ( v47 != *(_QWORD **)(k + 16) )
           {
             break;
           }
-          v48 = (_QWORD *)k;
+          v47 = (_QWORD *)k;
         }
-        v48 = (_QWORD *)k;
+        v47 = (_QWORD *)k;
       }
       else
       {
-        v48 = std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>>::_Min((_QWORD *)v49);
+        v47 = std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<CCpuClipAntialiasSink::SinkRoutingInfo>::EdgeData>>>::_Min((_QWORD *)v48);
       }
     }
   }
   if ( *((_DWORD *)this + 1508) )
   {
-    v71 = 0;
+    v70 = 0;
     do
     {
-      UnmapViewOfFile(*(LPCVOID *)(*((_QWORD *)this + 751) + 8LL * v71++));
+      UnmapViewOfFile(*(LPCVOID *)(*((_QWORD *)this + 751) + 8LL * v70++));
     }
-    while ( v71 < *((_DWORD *)this + 1508) );
+    while ( v70 < *((_DWORD *)this + 1508) );
     *((_DWORD *)this + 1508) = 0;
     DynArrayImpl<0>::ShrinkToSize((__int64)this + 6008, 8u);
   }
-  v50 = (_QWORD *)*((_QWORD *)this + 45);
-  v51 = (_QWORD *)*((_QWORD *)this + 46);
-  while ( v50 != v51 )
+  v49 = (_QWORD *)*((_QWORD *)this + 45);
+  v50 = (_QWORD *)*((_QWORD *)this + 46);
+  while ( v49 != v50 )
   {
-    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v50 + 40LL))(*v50);
-    ++v50;
+    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v49 + 40LL))(*v49);
+    ++v49;
   }
-  v52 = *((_QWORD *)this + 45);
-  v53 = (*((_QWORD *)this + 46) - v52) >> 3;
-  if ( v53 )
+  v51 = *((_QWORD *)this + 45);
+  v52 = (*((_QWORD *)this + 46) - v51) >> 3;
+  if ( v52 )
   {
-    stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v84, v52, v53);
-    *((_QWORD *)this + 46) += -8 * v54;
+    stdext::checked_array_iterator<_LUID *>::checked_array_iterator<_LUID *>(&v83, v51, v52);
+    *((_QWORD *)this + 46) += -8 * v53;
   }
-  v55 = (_QWORD *)*((_QWORD *)this + 748);
-  v56 = 0;
-  for ( m = (_QWORD *)*((_QWORD *)this + 749); v55 != m; ++v55 )
+  v54 = (_QWORD *)*((_QWORD *)this + 748);
+  v55 = 0;
+  for ( m = (_QWORD *)*((_QWORD *)this + 749); v54 != m; ++v54 )
   {
-    v61 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v55 + 240LL))(*v55);
-    v62 = v61;
-    if ( v61 < 0 )
+    v60 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v54 + 240LL))(*v54);
+    v61 = v60;
+    if ( v60 < 0 )
     {
-      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v61, 0x331u, 0LL);
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v60, 0x331u, 0LL);
     }
-    if ( !v56 || v56 >= 0 && v62 < 0 )
+    if ( !v55 || v55 >= 0 && v61 < 0 )
     {
-      v56 = v62;
+      v55 = v61;
     }
   }
-  v58 = (__int64 *)*((_QWORD *)this + 749);
-  v59 = (__int64 *)*((_QWORD *)this + 748);
-  if ( v59 != v58 )
+  v57 = (__int64 *)*((_QWORD *)this + 749);
+  v58 = (__int64 *)*((_QWORD *)this + 748);
+  if ( v58 != v57 )
   {
     do
     {
-      wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(v59++);
+      wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>(v58++);
     }
-    while ( v59 != v58 );
+    while ( v58 != v57 );
     *((_QWORD *)this + 749) = *((_QWORD *)this + 748);
   }
-  if ( v56 < 0 )
+  if ( v55 < 0 )
   {
-    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v56, 0xD50u, 0LL);
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v55, 0xD50u, 0LL);
   }
-  if ( !v31 || v31 >= 0 && v56 < 0 )
+  if ( !v31 || v31 >= 0 && v55 < 0 )
   {
-    v31 = v56;
+    v31 = v55;
   }
   if ( *((_BYTE *)this + 6500) )
   {

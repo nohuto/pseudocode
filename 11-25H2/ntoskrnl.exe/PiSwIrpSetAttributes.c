@@ -42,7 +42,7 @@ __int64 __fastcall PiSwIrpSetAttributes(PIRP Irp, __int64 a2, __int64 a3)
   }
   else
   {
-    PiSwLock(Irp, a2);
+    PiSwLock();
     if ( PiSwDeviceOperationsAllowed(FsContext2) )
     {
       v9 = *(unsigned int *)&MasterIrp->Type;

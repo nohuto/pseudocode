@@ -15,11 +15,9 @@ __int64 __fastcall UdpSetAllGlobalParameters(__int64 a1)
   int v3; // edx
   int v4; // edx
   unsigned __int16 v6; // dx
-  __int64 v7; // rdx
-  __int64 v8; // rdi
-  __int64 v9; // r8
-  char *v10; // rdx
-  char v11; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v7; // rdi
+  char *v8; // rdx
+  char v9; // [rsp+30h] [rbp+8h] BYREF
 
   v1 = *(_DWORD *)(a1 + 48);
   if ( v1 )
@@ -47,26 +45,26 @@ __int64 __fastcall UdpSetAllGlobalParameters(__int64 a1)
   {
     return 3221225485LL;
   }
-  v8 = InetFindAndReferenceAf((__int64)&UdpInetTransport, v6);
-  if ( !v8 )
+  v7 = InetFindAndReferenceAf((__int64)&UdpInetTransport, v6);
+  if ( !v7 )
   {
     return 2147483674LL;
   }
   if ( *(_DWORD *)(a1 + 48) == 4 )
   {
     Feature_URO__private_ReportDeviceUsage();
-    v10 = &v11;
-    v11 = 0;
+    v8 = &v9;
+    v9 = 0;
 LABEL_17:
-    UdpUpdateGlobalParameters(v8, v10);
+    UdpUpdateGlobalParameters(v7, v8);
     goto LABEL_18;
   }
   if ( *(_DWORD *)(a1 + 40) )
   {
-    v10 = *(char **)(a1 + 32);
+    v8 = *(char **)(a1 + 32);
     goto LABEL_17;
   }
 LABEL_18:
-  InetDereferenceAf(v8, v7, v9);
+  InetDereferenceAf(v7);
   return 0LL;
 }

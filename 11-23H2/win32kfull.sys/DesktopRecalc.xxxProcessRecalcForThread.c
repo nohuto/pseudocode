@@ -36,7 +36,7 @@ void __fastcall DesktopRecalc::xxxProcessRecalcForThread(DesktopRecalc *this)
   DesktopWindowFromDesktop(*(_QWORD *)(gptiCurrent + 464LL));
   v2 = ShellWindowManagement::BehaviorEnabled(v1, (const struct tagDESKTOP *)0x20);
   v3 = 1;
-  v6 = BuildHwndList(v4, (const struct tagWND *)(32 * (unsigned int)v2 + 2), v5, 1);
+  v6 = BuildHwndList(v4, 32 * v2 + 2, v5, 1);
   v8 = v6;
   if ( v6 )
   {

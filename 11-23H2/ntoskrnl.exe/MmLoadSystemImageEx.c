@@ -73,11 +73,11 @@ __int64 __fastcall MmLoadSystemImageEx(
         const UNICODE_STRING *a2,
         UNICODE_STRING *a3,
         __int64 a4,
-        unsigned int a5,
+        int a5,
         _QWORD *a6,
         PVOID *a7)
 {
-  unsigned int v7; // r14d
+  int v7; // r14d
   int v9; // r13d
   int v11; // ebx
   const UNICODE_STRING *v12; // rdx
@@ -287,7 +287,7 @@ LABEL_12:
       v26 = (PVOID)*((_QWORD *)v21 + 36);
       v67 = v26;
     }
-    Image = MiMapSystemImage((__int64)Object, (unsigned __int64)BaseOfImage, (__int64)v26, v7);
+    Image = MiMapSystemImage((__int64)Object, (unsigned __int64)BaseOfImage, (__int64)v26);
     if ( Image < 0 )
     {
       goto LABEL_122;
@@ -342,7 +342,7 @@ LABEL_32:
         }
         v31 = (__int64)v69;
         v32 = MiReferenceControlAreaFile((__int64)v69);
-        if ( IoIsDeviceEjectable(*(_QWORD *)(v32 + 8), *(_QWORD *)(v32 + 8)) || (*(_DWORD *)(v33 + 52) & 0x11) != 0 )
+        if ( IoIsDeviceEjectable(*(_QWORD *)(v32 + 8)) || (*(_DWORD *)(v33 + 52) & 0x11) != 0 )
         {
           v9 = 0;
         }
@@ -386,7 +386,7 @@ LABEL_123:
         {
           MiMapRetpolineStubs(v56, (unsigned __int64)v21[16] >> 12);
         }
-        Image = MiMarkKernelImageRetpolineBits((__int64)v21, 1u);
+        Image = MiMarkKernelImageRetpolineBits((__int64)v21, 1LL);
         if ( Image >= 0 )
         {
 LABEL_48:
@@ -409,7 +409,7 @@ LABEL_48:
                 LOBYTE(v61) = v61 | 2,
                 Image = KseDriverLoadImage((__int64)v21, &v63),
                 Image >= 0)
-            && (Image = MiApplyImportOptimizationToRuntimeDriver((__int64)v21, (ULONG_PTR)v36, v7), Image >= 0) )
+            && (Image = MiApplyImportOptimizationToRuntimeDriver((__int64)v21, (ULONG_PTR)v36), Image >= 0) )
           {
             if ( (v11 & 2) == 0 || (v7 & 4) == 0 || (Image = MiCompactServiceTable((__int64)v21), Image >= 0) )
             {

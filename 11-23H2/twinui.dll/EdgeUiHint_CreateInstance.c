@@ -15,54 +15,52 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall EdgeUiHint_CreateInstance(int a1, volatile signed __int32 *a2, _QWORD *a3)
 {
-  volatile signed __int32 *v4; // r9
-  __int64 v5; // r8
-  volatile signed __int32 *v6; // r9
-  int v7; // ebx
-  __int64 v9; // rdx
+  __int64 v4; // r8
+  volatile signed __int32 *v5; // r9
+  int v6; // ebx
+  __int64 v8; // rdx
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
-  int v11; // [rsp+30h] [rbp+8h] BYREF
-  volatile signed __int32 *v12; // [rsp+38h] [rbp+10h] BYREF
+  int v10; // [rsp+30h] [rbp+8h] BYREF
+  volatile signed __int32 *v11; // [rsp+38h] [rbp+10h] BYREF
 
-  v12 = a2;
-  v11 = a1;
+  v11 = a2;
+  v10 = a1;
   *a3 = 0LL;
-  Microsoft::WRL::Details::Make<EdgeUiHint,enum EDGEUI_INDEX &>(&v12, &v11);
-  v4 = v12;
-  if ( !v12 )
+  Microsoft::WRL::Details::Make<EdgeUiHint,enum EDGEUI_INDEX &>(&v11, &v10);
+  if ( !v11 )
   {
-    v7 = -2147024882;
-    v9 = 633LL;
+    v6 = -2147024882;
+    v8 = 633LL;
 LABEL_11:
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v9,
+      v8,
       (__int64)"shell\\twinui\\edgeui\\lib\\edgeuihint.cpp",
-      (const char *)(unsigned int)v7);
-    Microsoft::WRL::ComPtr<EdgeUiHint>::~ComPtr<EdgeUiHint>(&v12);
-    return (unsigned int)v7;
+      (const char *)(unsigned int)v6);
+    Microsoft::WRL::ComPtr<EdgeUiHint>::~ComPtr<EdgeUiHint>(&v11);
+    return (unsigned int)v6;
   }
   *a3 = 0LL;
-  if ( InlineIsEqualGUID(&GUID_d974de47_45d3_49fb_aee2_3c70b62a302d, &GUID_d974de47_45d3_49fb_aee2_3c70b62a302d, v4 + 6) )
+  if ( InlineIsEqualGUID(&GUID_d974de47_45d3_49fb_aee2_3c70b62a302d, &GUID_d974de47_45d3_49fb_aee2_3c70b62a302d) )
   {
-    *a3 = v5;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);
-    v7 = 0;
-    v6 = v12;
+    *a3 = v4;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
+    v6 = 0;
+    v5 = v11;
   }
   else
   {
-    v7 = -2147467262;
+    v6 = -2147467262;
   }
-  if ( v7 < 0 )
+  if ( v6 < 0 )
   {
-    v9 = 634LL;
+    v8 = 634LL;
     goto LABEL_11;
   }
-  if ( v6 )
+  if ( v5 )
   {
-    v12 = 0LL;
-    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiHint>::Release(v6);
+    v11 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CWRLObjectWithSite,IEdgeUiHint>::Release(v5);
   }
   return 0LL;
 }

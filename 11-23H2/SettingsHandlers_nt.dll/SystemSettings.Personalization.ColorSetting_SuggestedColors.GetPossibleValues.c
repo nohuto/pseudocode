@@ -23,124 +23,119 @@ __int64 __fastcall SystemSettings::Personalization::ColorSetting_SuggestedColors
         struct IInspectable **a2)
 {
   struct IInspectable *v3; // rax
-  __int64 v4; // rdx
-  __int64 v5; // r8
-  __int64 v6; // rbx
-  int v7; // ebx
-  unsigned __int64 v8; // r9
-  __int64 v9; // rdx
+  __int64 v4; // rbx
+  int v5; // ebx
+  unsigned __int64 v6; // r9
+  __int64 v7; // rdx
   int ColorChoicesSortedForUI; // eax
-  __int64 v11; // r8
-  __int64 v12; // r9
-  int v13; // ebx
-  unsigned int *v14; // rdi
-  int v15; // esi
-  __int64 v16; // rdx
-  struct IInspectable *v18; // [rsp+20h] [rbp-E0h] BYREF
-  __int64 v19; // [rsp+28h] [rbp-D8h] BYREF
-  unsigned int v20[4]; // [rsp+30h] [rbp-D0h] BYREF
-  unsigned int v21[48]; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v9; // r8
+  __int64 v10; // r9
+  int v11; // ebx
+  unsigned int *v12; // rdi
+  int v13; // esi
+  __int64 v14; // rdx
+  struct IInspectable *v16; // [rsp+20h] [rbp-E0h] BYREF
+  __int64 v17; // [rsp+28h] [rbp-D8h] BYREF
+  unsigned int v18[4]; // [rsp+30h] [rbp-D0h] BYREF
+  unsigned int v19[48]; // [rsp+40h] [rbp-C0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+128h] [rbp+28h]
 
-  v19 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v19);
-  v19 = 0LL;
+  v17 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
+  v17 = 0LL;
   v3 = (struct IInspectable *)operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-  v18 = v3;
-  v6 = 0LL;
+  v16 = v3;
+  v4 = 0LL;
   if ( v3 )
   {
-    v6 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-           (__int64)v3,
-           v4,
-           v5);
-    v18 = 0LL;
+    v4 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,SystemSettings::Personalization::PropertyValueUInt32EqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v3);
+    v16 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v18);
-  if ( v6 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v16);
+  if ( v4 )
   {
-    v19 = v6;
-    v7 = 0;
+    v17 = v4;
+    v5 = 0;
   }
   else
   {
-    v7 = -2147024882;
+    v5 = -2147024882;
   }
-  if ( v7 >= 0 )
+  if ( v5 >= 0 )
   {
-    v20[0] = 48;
-    ColorChoicesSortedForUI = AccentColors::GetColorChoicesSortedForUI(v20, v21);
-    v7 = ColorChoicesSortedForUI;
+    v18[0] = 48;
+    ColorChoicesSortedForUI = AccentColors::GetColorChoicesSortedForUI(v18, v19);
+    v5 = ColorChoicesSortedForUI;
     if ( ColorChoicesSortedForUI >= 0 )
     {
-      v13 = 0;
-      v14 = v21;
-      while ( v13 < (int)v20[0] )
+      v11 = 0;
+      v12 = v19;
+      while ( v11 < (int)v18[0] )
       {
-        v18 = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
-        v15 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(*v14, &v18);
-        if ( v15 < 0 )
+        v16 = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+        v13 = SystemSettings::DataModel::PropValueHelper::CreateUInt32(*v12, &v16);
+        if ( v13 < 0 )
         {
-          v16 = 908LL;
+          v14 = 908LL;
           goto LABEL_19;
         }
-        v15 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                v19,
+        v13 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+                v17,
                 0,
-                (__int64)v18,
+                (__int64)v16,
                 1);
-        if ( v15 < 0 )
+        if ( v13 < 0 )
         {
-          v16 = 909LL;
+          v14 = 909LL;
 LABEL_19:
           wil::details::in1diag3::Return_Hr(
             retaddr,
-            v16,
+            v14,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\color.cpp",
-            (const char *)(unsigned int)v15);
-          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
-          v7 = v15;
+            (const char *)(unsigned int)v13);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+          v5 = v13;
           goto LABEL_23;
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
-        ++v13;
-        ++v14;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+        ++v11;
+        ++v12;
       }
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_PersonalizationRecentColors>::ReportUsage(
         (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_PersonalizationRecentColors>::GetImpl'::`2'::impl,
         1u,
-        v11,
-        v12);
+        v9,
+        v10);
       ColorChoicesSortedForUI = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                                  v19,
+                                  v17,
                                   &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                                   a2);
-      v7 = ColorChoicesSortedForUI;
+      v5 = ColorChoicesSortedForUI;
       if ( ColorChoicesSortedForUI >= 0 )
       {
-        v7 = 0;
+        v5 = 0;
         goto LABEL_23;
       }
-      v9 = 963LL;
+      v7 = 963LL;
     }
     else
     {
-      v9 = 902LL;
+      v7 = 902LL;
     }
-    v8 = (unsigned int)ColorChoicesSortedForUI;
+    v6 = (unsigned int)ColorChoicesSortedForUI;
   }
   else
   {
-    v8 = (unsigned int)v7;
-    v9 = 897LL;
+    v6 = (unsigned int)v5;
+    v7 = 897LL;
   }
   wil::details::in1diag3::Return_Hr(
     retaddr,
-    v9,
+    v7,
     (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\color.cpp",
-    (const char *)v8);
+    (const char *)v6);
 LABEL_23:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v19);
-  return (unsigned int)v7;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
+  return (unsigned int)v5;
 }

@@ -15,16 +15,14 @@ struct _FD_KERNINGPAIR *__fastcall ProbeAndReadFD_KERNINGPAIR(
 {
   unsigned int v4; // ebx
   const struct _FD_KERNINGPAIR *v5; // rcx
-  __int64 v6; // r8
-  unsigned int v7; // eax
-  void *v8; // rax
-  void *v9; // rdi
-  __int64 v10; // r8
-  int v12; // [rsp+68h] [rbp+20h] BYREF
-  __int16 v13; // [rsp+6Ch] [rbp+24h]
+  unsigned int v6; // eax
+  void *v7; // rax
+  void *v8; // rdi
+  int v10; // [rsp+68h] [rbp+20h] BYREF
+  __int16 v11; // [rsp+6Ch] [rbp+24h]
 
-  v12 = 0;
-  v13 = 0;
+  v10 = 0;
+  v11 = 0;
   v4 = 0;
   if ( !a2 )
   {
@@ -40,14 +38,13 @@ struct _FD_KERNINGPAIR *__fastcall ProbeAndReadFD_KERNINGPAIR(
   }
   while ( a3 >= 6 )
   {
-    v6 = a3 - 6;
-    v7 = v4 + 1;
+    v6 = v4 + 1;
     if ( v4 + 1 < v4 )
     {
       break;
     }
     ++v4;
-    if ( !operator!=(&Src[v7 - 1].wcFirst, &v12, v6) )
+    if ( !operator!=(&Src[v6 - 1].wcFirst, &v10) )
     {
       goto LABEL_12;
     }
@@ -58,17 +55,17 @@ LABEL_12:
   {
     return 0LL;
   }
-  v8 = (void *)PALLOCMEM(6 * v4, 1886221639LL);
-  v9 = v8;
-  if ( !v8 )
+  v7 = (void *)PALLOCMEM(6 * v4, 1886221639LL);
+  v8 = v7;
+  if ( !v7 )
   {
     return 0LL;
   }
-  memmove(v8, Src, 6LL * v4);
-  if ( operator!=((_WORD *)v9 + 3 * v4 - 3, &v12, v10) )
+  memmove(v7, Src, 6LL * v4);
+  if ( operator!=((_WORD *)v8 + 3 * v4 - 3, &v10) )
   {
-    Win32FreePool(v9);
+    Win32FreePool(v8);
     return 0LL;
   }
-  return (struct _FD_KERNINGPAIR *)v9;
+  return (struct _FD_KERNINGPAIR *)v8;
 }

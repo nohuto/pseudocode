@@ -16,32 +16,29 @@
 _QWORD *__fastcall MiExpandSystemCache(__int16 *a1)
 {
   _QWORD *Pool; // rsi
-  __int64 v3; // r8
-  unsigned __int64 v4; // rax
-  unsigned __int64 v5; // rdi
-  __int16 v6; // bx
-  unsigned __int64 v7; // r14
-  _QWORD *v8; // rcx
-  __int64 v9; // rdx
-  __int64 v10; // r8
-  unsigned __int64 v11; // rax
-  unsigned __int64 v12; // rax
-  __int64 v13; // rax
-  __int64 v14; // r9
-  __int16 **v15; // r10
+  unsigned __int64 v3; // rax
+  unsigned __int64 v4; // rdi
+  __int16 v5; // bx
+  unsigned __int64 v6; // r14
+  _QWORD *v7; // rcx
+  unsigned int i; // edx
+  unsigned __int64 v9; // rax
+  unsigned __int64 v10; // rax
+  __int64 v11; // rax
+  __int16 **v12; // r10
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v21; // eax
-  bool v22; // zf
+  int v18; // eax
+  bool v19; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-29h] BYREF
-  __int128 v24; // [rsp+50h] [rbp-11h]
-  __int128 v25; // [rsp+60h] [rbp-1h]
-  unsigned __int64 v26; // [rsp+70h] [rbp+Fh]
-  __int128 v27; // [rsp+78h] [rbp+17h]
-  __int128 v28; // [rsp+88h] [rbp+27h]
-  __int64 v29; // [rsp+98h] [rbp+37h]
+  __int128 v21; // [rsp+50h] [rbp-11h]
+  __int128 v22; // [rsp+60h] [rbp-1h]
+  unsigned __int64 v23; // [rsp+70h] [rbp+Fh]
+  __int128 v24; // [rsp+78h] [rbp+17h]
+  __int128 v25; // [rsp+88h] [rbp+27h]
+  __int64 v26; // [rsp+98h] [rbp+37h]
 
   memset(&LockHandle, 0, sizeof(LockHandle));
   if ( (unsigned __int64)qword_140C66DC8 <= 0x4000000 )
@@ -53,72 +50,66 @@ _QWORD *__fastcall MiExpandSystemCache(__int16 *a1)
   {
     return 0LL;
   }
-  v4 = MiObtainSystemVa(1u, 8LL, v3);
-  v5 = v4;
-  if ( !v4 )
+  v3 = MiObtainSystemVa(1LL, 8);
+  v4 = v3;
+  if ( !v3 )
   {
 LABEL_15:
     ExFreePoolWithTag(Pool, 0);
     return 0LL;
   }
   if ( !(unsigned int)MiMakeZeroedPageTablesEx(
-                        ((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL,
-                        ((v4 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL + 4088,
+                        ((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL,
+                        ((v3 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL + 4088,
                         0,
                         8,
                         0) )
   {
-    MiReturnSystemVa(v5, v5 + 0x200000, 8, 0LL);
+    MiReturnSystemVa(v4, v4 + 0x200000, 8, 0LL);
     goto LABEL_15;
   }
-  v6 = *a1;
-  v7 = v5;
+  v5 = *a1;
+  v6 = v4;
   KeAcquireInStackQueuedSpinLock(qword_140C67170, &LockHandle);
-  v8 = Pool + 4;
-  LODWORD(v9) = 0;
-  v10 = (unsigned __int64)(v6 & 0x3FF) << 6;
-  do
+  v7 = Pool + 4;
+  for ( i = 0; i < 8; ++i )
   {
-    v11 = *v8 & 0xFFFFFFFFFFFF003FuLL;
-    *(v8 - 2) = v7;
-    v12 = v10 | v11;
-    *v8 = v12;
-    v13 = v12 & 0x3FFFFFFFFFFFFFFFLL;
-    if ( (_DWORD)v9 )
+    v9 = *v7 & 0xFFFFFFFFFFFF003FuLL;
+    *(v7 - 2) = v6;
+    v10 = ((unsigned __int64)(v5 & 0x3FF) << 6) | v9;
+    *v7 = v10;
+    v11 = v10 & 0x3FFFFFFFFFFFFFFFLL;
+    if ( i )
     {
-      v14 = (__int64)(a1 + 988);
-      v29 = v13;
-      v27 = 0LL;
-      v28 = 0LL;
-      *v8 = v13;
-      v15 = (__int16 **)*((_QWORD *)a1 + 248);
-      if ( *v15 != a1 + 988 )
+      v26 = v11;
+      v24 = 0LL;
+      v25 = 0LL;
+      *v7 = v11;
+      v12 = (__int16 **)*((_QWORD *)a1 + 248);
+      if ( *v12 != a1 + 988 )
       {
         __fastfail(3u);
       }
-      *(v8 - 3) = v15;
-      *(v8 - 4) = v14;
-      *v15 = (__int16 *)(v8 - 4);
-      *((_QWORD *)a1 + 248) = v8 - 4;
+      *(v7 - 3) = v12;
+      *(v7 - 4) = a1 + 988;
+      *v12 = (__int16 *)(v7 - 4);
+      *((_QWORD *)a1 + 248) = v7 - 4;
     }
     else
     {
-      v14 = 0x8000000000000000uLL;
-      v26 = v13 | 0x8000000000000000uLL;
-      v24 = 0LL;
-      v25 = 0LL;
-      *v8 = v13 | 0x8000000000000000uLL;
+      v23 = v11 | 0x8000000000000000uLL;
+      v21 = 0LL;
+      v22 = 0LL;
+      *v7 = v11 | 0x8000000000000000uLL;
     }
-    v8 += 5;
-    v7 += 0x40000LL;
-    v9 = (unsigned int)(v9 + 1);
+    v7 += 5;
+    v6 += 0x40000LL;
   }
-  while ( (unsigned int)v9 < 8 );
   *((_QWORD *)a1 + 249) += 7LL;
-  *(_QWORD *)(48 * ((*(_QWORD *)(((v5 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL) >> 12) & 0xFFFFFFFFFFLL)
+  *(_QWORD *)(48 * ((*(_QWORD *)(((v4 >> 18) & 0x3FFFFFF8) - 0x904C0000000LL) >> 12) & 0xFFFFFFFFFFLL)
             - 0x220000000000LL
             + 16) = Pool;
-  KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v9, v10, v14);
+  KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -130,10 +121,10 @@ LABEL_15:
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v21 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v22 = (v21 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v21;
-      if ( v22 )
+      v18 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+      v19 = (v18 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v18;
+      if ( v19 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

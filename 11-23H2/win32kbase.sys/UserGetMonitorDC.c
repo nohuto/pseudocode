@@ -31,11 +31,11 @@ __int64 __fastcall UserGetMonitorDC(__int64 a1)
       DCEx = GetDCEx(*(_QWORD *)(*(_QWORD *)(v3 + 8) + 24LL), 0LL, 0x800003u);
       if ( DCEx )
       {
-        GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+        GreLockVisRgn();
         v5 = LookupDC(DCEx, 1);
         MonitorDC = GetMonitorDC((__int64)v5, v2, 1);
         ReleaseDC(DCEx);
-        GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+        GreUnlockVisRgn();
       }
     }
   }

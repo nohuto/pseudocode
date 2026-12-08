@@ -55,16 +55,20 @@ char __fastcall SetPointerInternal(__int64 a1, __int64 a2)
   CursorApiRouter *v32; // rbx
   __int64 v33; // rdx
   __int64 v34; // rcx
-  unsigned int v35; // r9d
-  __int64 v36; // rdx
-  __int64 v37; // rcx
-  int v38; // ebx
-  __int64 v39; // rax
+  __int64 v35; // rdx
+  __int64 v36; // rcx
+  unsigned int v37; // r9d
+  __int64 v38; // rdx
+  __int64 v39; // rcx
+  __int64 v40; // rdx
+  __int64 v41; // rcx
+  int v42; // ebx
+  __int64 v43; // rax
   int CurrentCursorSize; // eax
-  __int64 v41; // rax
-  struct tagTHREADINFO *v42; // rbx
-  __int64 v43; // rdx
-  __int64 v44; // rcx
+  __int64 v45; // rax
+  struct tagTHREADINFO *v46; // rbx
+  __int64 v47; // rdx
+  __int64 v48; // rcx
 
   v2 = a2;
   if ( !(_BYTE)a1 )
@@ -84,11 +88,11 @@ LABEL_19:
     return (char)CurrentCursorFrame;
   }
   if ( !*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20064)
-    || (v41 = W32GetUserSessionState(v10, v9),
-        v42 = (struct tagTHREADINFO *)PtiMouseFromQ(*(_QWORD *)(v41 + 20064)),
-        v10 = *(_QWORD *)(W32GetUserSessionState(v44, v43) + 20064),
+    || (v45 = W32GetUserSessionState(v10, v9),
+        v46 = (struct tagTHREADINFO *)PtiMouseFromQ(*(_QWORD *)(v45 + 20064)),
+        v10 = *(_QWORD *)(W32GetUserSessionState(v48, v47) + 20064),
         *(int *)(v10 + 496) >= 0)
-    || (LOBYTE(CurrentCursorFrame) = TestRawInputModeCaptureMouse(v42), !(_BYTE)CurrentCursorFrame) )
+    || (LOBYTE(CurrentCursorFrame) = TestRawInputModeCaptureMouse(v46), !(_BYTE)CurrentCursorFrame) )
   {
     v11 = W32GetUserSessionState(v10, v9);
     v8 = *(_QWORD *)(v11 + 20360) == 0LL ? 3 : 0;
@@ -120,33 +124,33 @@ LABEL_19:
                 v31 = v26;
               }
               v32 = *(CursorApiRouter **)(W32GetUserSessionState(v30, v29) + 37496);
-              if ( IsRemoteConnection() )
+              if ( IsRemoteConnection(v34, v33) )
               {
-                v35 = 0;
+                v37 = 0;
               }
               else
               {
-                v35 = *(_DWORD *)(W32GetUserSessionState(v34, v33) + 17320);
+                v37 = *(_DWORD *)(W32GetUserSessionState(v36, v35) + 17320);
               }
-              CursorApiRouter::SetPointerShape(v32, (struct _CURSINFO *)(v25 + 80), v31, v35, 0x32u);
+              CursorApiRouter::SetPointerShape(v32, (struct _CURSINFO *)(v25 + 80), v31, v37, 0x32u);
               v8 = 2;
-              if ( IsRemoteConnection() )
+              if ( IsRemoteConnection(v39, v38) )
               {
-                v38 = 0;
+                v42 = 0;
               }
               else
               {
-                v38 = *(_DWORD *)(W32GetUserSessionState(v37, v36) + 17320);
+                v42 = *(_DWORD *)(W32GetUserSessionState(v41, v40) + 17320);
               }
-              v39 = W32GetUserSessionState(v37, v36);
-              CurrentCursorSize = CCursorSizes::GetCurrentCursorSize(*(CCursorSizes **)(v39 + 37536));
+              v43 = W32GetUserSessionState(v41, v40);
+              CurrentCursorSize = CCursorSizes::GetCurrentCursorSize(*(CCursorSizes **)(v43 + 37536));
               LOBYTE(CurrentCursorFrame) = InputTraceLogging::Cursor::SetCursorImage(
                                              v25,
                                              (struct tagCURSOR *)v22,
                                              CurrentCursorSize,
                                              v2,
                                              v31,
-                                             v38);
+                                             v42);
             }
           }
         }

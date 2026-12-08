@@ -14,13 +14,12 @@
  *     RtlReleaseReadLock
  */
 
-__int64 __fastcall TlRdmaProviderOpenNDKAdapter(__int64 a1, int a2, __int64 a3, int **a4)
+__int64 __fastcall TlRdmaProviderOpenNDKAdapter(__int64 a1, int a2, int a3, int **a4)
 {
   __int64 v4; // rsi
   __int16 v6; // eax^2
   int v7; // edx
   int **v8; // rdi
-  int v9; // r13d
   __int64 v10; // rdx
   __int64 v11; // rcx
   __int64 v12; // r8
@@ -56,12 +55,11 @@ __int64 __fastcall TlRdmaProviderOpenNDKAdapter(__int64 a1, int a2, __int64 a3, 
   v7 = FlRdmapFlConfiguredNdkpiVersion;
   v8 = a4;
   v35[1] = v6;
-  v9 = a3;
   v33 = a4;
   v36 = 0LL;
   *a4 = 0LL;
   v35[0] = a2;
-  if ( !FlRdmapIsVersionSupported(a2, v7, a3, (__int64)a4) )
+  if ( !FlRdmapIsVersionSupported(a2, v7) )
   {
     v13 = -1073676284;
     goto LABEL_30;
@@ -84,7 +82,7 @@ __int64 __fastcall TlRdmaProviderOpenNDKAdapter(__int64 a1, int a2, __int64 a3, 
     {
       goto LABEL_27;
     }
-    if ( *((_DWORD *)i + 270) == v9 )
+    if ( *((_DWORD *)i + 270) == a3 )
     {
       break;
     }
@@ -119,7 +117,7 @@ LABEL_29:
     *v22 = a2;
     if ( (unk_140236830 & 2) != 0 )
     {
-      McTemplateK0hhhhq_EtwWriteTransfer(v20, v19, v21, *((_WORD *)v22 + 16), *((_WORD *)v22 + 17), a2, SBYTE2(v34), v9);
+      McTemplateK0hhhhq_EtwWriteTransfer(v20, v19, v21, *((_WORD *)v22 + 16), *((_WORD *)v22 + 17), a2, SBYTE2(v34), a3);
     }
   }
   v23 = *v22;
@@ -152,7 +150,7 @@ LABEL_29:
       SBYTE2(FlRdmapFlConfiguredNdkpiVersion),
       v23,
       v26,
-      v9);
+      a3);
   }
   *((_QWORD *)v22 + 1) = i - 2;
   *((_QWORD *)v22 + 2) = *((_QWORD *)v22 + 5);
@@ -175,7 +173,7 @@ LABEL_29:
 LABEL_30:
   if ( (unk_140236827 & 0x20) != 0 )
   {
-    McTemplateK0qpq_EtwWriteTransfer(v11, v10, v12, v9, (char)*v8, v13);
+    McTemplateK0qpq_EtwWriteTransfer(v11, v10, v12, a3, (char)*v8, v13);
   }
   return v13;
 }

@@ -49,75 +49,74 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
   __int64 v34; // rcx
   __int64 v35; // r8
   __int64 v36; // r9
-  __int64 v37; // rdx
-  HANDLE v38; // rsi
-  UNICODE_STRING *v39; // rsi
-  __int64 v40; // rdx
-  NTSTATUS v41; // eax
+  HANDLE v37; // rsi
+  UNICODE_STRING *v38; // rsi
+  __int64 v39; // rdx
+  NTSTATUS v40; // eax
   PVOID *Object; // [rsp+20h] [rbp-3B8h]
   PVOID BaseAddress; // [rsp+40h] [rbp-398h] BYREF
   HANDLE SourceHandle; // [rsp+48h] [rbp-390h] BYREF
   HANDLE Handle; // [rsp+50h] [rbp-388h] BYREF
-  unsigned int v46; // [rsp+58h] [rbp-380h]
-  int v47; // [rsp+5Ch] [rbp-37Ch]
+  unsigned int v45; // [rsp+58h] [rbp-380h]
+  int v46; // [rsp+5Ch] [rbp-37Ch]
   UNICODE_STRING Destination; // [rsp+60h] [rbp-378h] BYREF
-  PVOID v49; // [rsp+70h] [rbp-368h] BYREF
-  HANDLE v50; // [rsp+78h] [rbp-360h] BYREF
-  BOOL v51; // [rsp+80h] [rbp-358h]
-  int v52; // [rsp+84h] [rbp-354h]
+  PVOID v48; // [rsp+70h] [rbp-368h] BYREF
+  HANDLE v49; // [rsp+78h] [rbp-360h] BYREF
+  BOOL v50; // [rsp+80h] [rbp-358h]
+  int v51; // [rsp+84h] [rbp-354h]
   ULONG_PTR RegionSize; // [rsp+88h] [rbp-350h] BYREF
-  HANDLE *v54; // [rsp+90h] [rbp-348h]
-  _QWORD *v55; // [rsp+98h] [rbp-340h]
-  __int64 v56; // [rsp+A0h] [rbp-338h]
-  UNICODE_STRING *v57; // [rsp+A8h] [rbp-330h]
-  int v58; // [rsp+B0h] [rbp-328h]
+  HANDLE *v53; // [rsp+90h] [rbp-348h]
+  _QWORD *v54; // [rsp+98h] [rbp-340h]
+  __int64 v55; // [rsp+A0h] [rbp-338h]
+  UNICODE_STRING *v56; // [rsp+A8h] [rbp-330h]
+  int v57; // [rsp+B0h] [rbp-328h]
   HANDLE TargetHandle; // [rsp+B8h] [rbp-320h] BYREF
   HANDLE SourceProcessHandle; // [rsp+C0h] [rbp-318h]
   UNICODE_STRING Source; // [rsp+D0h] [rbp-308h] BYREF
   UNICODE_STRING DestinationString; // [rsp+E0h] [rbp-2F8h] BYREF
-  PVOID v63[4]; // [rsp+F0h] [rbp-2E8h] BYREF
-  _QWORD v64[5]; // [rsp+110h] [rbp-2C8h] BYREF
-  int v65; // [rsp+138h] [rbp-2A0h]
-  int v66; // [rsp+13Ch] [rbp-29Ch]
+  PVOID v62[4]; // [rsp+F0h] [rbp-2E8h] BYREF
+  _QWORD v63[5]; // [rsp+110h] [rbp-2C8h] BYREF
+  int v64; // [rsp+138h] [rbp-2A0h]
+  int v65; // [rsp+13Ch] [rbp-29Ch]
   WCHAR SourceString[32]; // [rsp+150h] [rbp-288h] BYREF
-  char v68; // [rsp+190h] [rbp-248h] BYREF
+  char v67; // [rsp+190h] [rbp-248h] BYREF
 
-  v47 = a4;
-  v54 = a3;
+  v46 = a4;
+  v53 = a3;
   SourceProcessHandle = a1;
-  v63[3] = a1;
-  v63[2] = a3;
-  v55 = a5;
+  v62[3] = a1;
+  v62[2] = a3;
+  v54 = a5;
   v6 = 0;
-  v51 = 0;
+  v50 = 0;
   DestinationString = 0LL;
   Source = 0LL;
   *(_DWORD *)(&Destination.MaximumLength + 1) = 0;
-  v57 = 0LL;
+  v56 = 0LL;
   BaseAddress = 0LL;
   RegionSize = 0LL;
   *a3 = 0LL;
   *a5 = 0LL;
-  v63[0] = 0LL;
-  result = ObReferenceObjectByHandle(a1, 0x400u, (POBJECT_TYPE)PsProcessType, 1, v63, 0LL);
+  v62[0] = 0LL;
+  result = ObReferenceObjectByHandle(a1, 0x400u, (POBJECT_TYPE)PsProcessType, 1, v62, 0LL);
   ProcessLuid = result;
-  v9 = v63[0];
-  v63[1] = v63[0];
+  v9 = v62[0];
+  v62[1] = v62[0];
   if ( result >= 0 )
   {
     TargetHandle = 0LL;
     SourceHandle = 0LL;
     Handle = 0LL;
     *(_DWORD *)&Destination.Length = 34209792;
-    Destination.Buffer = (PWCH)&v68;
-    ProcessWin32Process = PsGetProcessWin32Process((__int64)v63[0]);
+    Destination.Buffer = (PWCH)&v67;
+    ProcessWin32Process = PsGetProcessWin32Process((__int64)v62[0]);
     v15 = ProcessWin32Process;
-    v50 = (HANDLE)ProcessWin32Process;
+    v49 = (HANDLE)ProcessWin32Process;
     if ( ProcessWin32Process )
     {
       v12 = -(__int64)(*(_QWORD *)ProcessWin32Process != 0LL);
       v15 = v12 & ProcessWin32Process;
-      v50 = (HANDLE)(v12 & ProcessWin32Process);
+      v49 = (HANDLE)(v12 & ProcessWin32Process);
     }
     if ( v15 )
     {
@@ -165,7 +164,7 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
           }
         }
         ObfDereferenceObject(v9);
-        *v54 = SourceHandle;
+        *v53 = SourceHandle;
         v16 = Handle;
         if ( Handle )
         {
@@ -175,7 +174,7 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
       }
     }
     UserSessionState = W32GetUserSessionState(v12, v11);
-    v56 = UserSessionState;
+    v55 = UserSessionState;
     if ( a2 && a2->Length )
     {
       v18 = *a2;
@@ -191,12 +190,12 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
         ++i;
       }
       v22 = 0;
-      v46 = 0;
+      v45 = 0;
       if ( !v19 )
       {
         DestinationString = v18;
         v23 = 1;
-        v52 = 1;
+        v51 = 1;
         goto LABEL_29;
       }
       DestinationString.Buffer = i + 1;
@@ -204,7 +203,7 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
       DestinationString.Length = DestinationString.MaximumLength;
       Source.Length = 2 * (i - Buffer);
       v23 = 0;
-      v52 = 0;
+      v51 = 0;
       RtlAppendUnicodeToString(&Destination, (PCWSTR)(UserSessionState + 51120));
       RtlAppendUnicodeToString(&Destination, L"\\");
       RtlAppendUnicodeStringToString(&Destination, &Source);
@@ -219,19 +218,19 @@ NTSTATUS __fastcall xxxResolveDesktop(void *a1, UNICODE_STRING *a2, HANDLE *a3, 
     {
       RtlInitUnicodeString(&DestinationString, L"Default");
       v22 = 1;
-      v46 = 1;
+      v45 = 1;
       v23 = 1;
-      v52 = 1;
+      v51 = 1;
     }
-    UserSessionState = v56;
+    UserSessionState = v55;
 LABEL_29:
     v24 = 0;
     if ( !v22 )
     {
-      v24 = v47;
+      v24 = v46;
     }
-    v47 = v24;
-    v58 = v24;
+    v46 = v24;
+    v57 = v24;
     if ( !*(_QWORD *)(UserSessionState + 51032) )
     {
       goto LABEL_68;
@@ -239,7 +238,7 @@ LABEL_29:
     if ( v23 )
     {
       RtlInitUnicodeString(&Source, L"WinSta0");
-      RtlAppendUnicodeToString(&Destination, (PCWSTR)(v56 + 51120));
+      RtlAppendUnicodeToString(&Destination, (PCWSTR)(v55 + 51120));
       RtlAppendUnicodeToString(&Destination, L"\\");
       RtlAppendUnicodeStringToString(&Destination, &Source);
       if ( *(_DWORD *)(W32GetUserSessionState(v26, v25) + 56180) )
@@ -248,19 +247,19 @@ LABEL_29:
       }
       else
       {
-        LOBYTE(v6) = UserTestForWinStaAccess(&Destination, v47) >= 0;
+        LOBYTE(v6) = UserTestForWinStaAccess(&Destination, v46) >= 0;
       }
-      v51 = v6;
+      v50 = v6;
       if ( !v6 )
       {
-        v49 = 0LL;
-        ProcessLuid = GetProcessLuid(0LL, (__int64)&v49);
+        v48 = 0LL;
+        ProcessLuid = GetProcessLuid(0LL, (__int64)&v48);
         if ( ProcessLuid < 0 )
         {
           goto LABEL_97;
         }
-        LODWORD(Object) = (_DWORD)v49;
-        RtlStringCchPrintfW(SourceString, 29LL, L"Service-0x%x-%x$", HIDWORD(v49), Object);
+        LODWORD(Object) = (_DWORD)v48;
+        RtlStringCchPrintfW(SourceString, 29LL, L"Service-0x%x-%x$", HIDWORD(v48), Object);
         RtlInitUnicodeString(&Source, SourceString);
       }
       if ( (unsigned __int8)ObFindHandleForObject(
@@ -286,7 +285,7 @@ LABEL_52:
           if ( ProcessLuid >= 0 && !SourceHandle )
           {
             Destination.Length = 0;
-            RtlAppendUnicodeToString(&Destination, (PCWSTR)(v56 + 51120));
+            RtlAppendUnicodeToString(&Destination, (PCWSTR)(v55 + 51120));
             RtlAppendUnicodeToString(&Destination, L"\\");
             RtlAppendUnicodeStringToString(&Destination, &Source);
             RegionSize = 586LL;
@@ -297,18 +296,18 @@ LABEL_52:
                             &RegionSize,
                             0x1000u,
                             4u);
-            v57 = (UNICODE_STRING *)((char *)BaseAddress + 48);
-            v49 = (char *)BaseAddress + 48;
+            v56 = (UNICODE_STRING *)((char *)BaseAddress + 48);
+            v48 = (char *)BaseAddress + 48;
             if ( ProcessLuid >= 0 )
             {
               SafeCopyUnicodeString((PUNICODE_STRING)BaseAddress + 3, &Destination);
               *(_DWORD *)BaseAddress = 48;
               *((_QWORD *)BaseAddress + 1) = 0LL;
               *((_DWORD *)BaseAddress + 6) = 64;
-              *((_QWORD *)BaseAddress + 2) = v57;
+              *((_QWORD *)BaseAddress + 2) = v56;
               *((_QWORD *)BaseAddress + 4) = 0LL;
               *((_QWORD *)BaseAddress + 5) = 0LL;
-              if ( v47 )
+              if ( v46 )
               {
                 *((_DWORD *)BaseAddress + 6) |= 2u;
               }
@@ -317,7 +316,7 @@ LABEL_52:
           }
           if ( !*(_DWORD *)(W32GetUserSessionState(v30, i) + 56180) && ProcessLuid >= 0 && !SourceHandle && !v6 && v23 )
           {
-            ProcessLuid = xxxConnectService((__int64)&Destination, &Handle, v54);
+            ProcessLuid = xxxConnectService((__int64)&Destination, &Handle, v53);
             if ( BaseAddress )
             {
               ZwFreeVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, &RegionSize, 0x8000u);
@@ -329,7 +328,7 @@ LABEL_52:
             }
             goto LABEL_100;
           }
-          v22 = v46;
+          v22 = v45;
 LABEL_68:
           if ( !SourceHandle )
           {
@@ -344,11 +343,11 @@ LABEL_97:
               ZwFreeVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, &RegionSize, 0x8000u);
             }
             ObfDereferenceObject(v9);
-            *v54 = SourceHandle;
+            *v53 = SourceHandle;
 LABEL_100:
             v16 = Handle;
 LABEL_101:
-            *v55 = v16;
+            *v54 = v16;
             return ProcessLuid;
           }
           if ( !v22
@@ -375,7 +374,7 @@ LABEL_94:
               RtlCopyUnicodeString(&Destination, &DestinationString);
               if ( BaseAddress )
               {
-                v39 = v57;
+                v38 = v56;
               }
               else
               {
@@ -387,31 +386,31 @@ LABEL_94:
                                 &RegionSize,
                                 0x1000u,
                                 4u);
-                v39 = (UNICODE_STRING *)((char *)BaseAddress + 48);
+                v38 = (UNICODE_STRING *)((char *)BaseAddress + 48);
               }
               if ( ProcessLuid >= 0 )
               {
-                SafeCopyUnicodeString(v39, &Destination);
+                SafeCopyUnicodeString(v38, &Destination);
                 *(_DWORD *)BaseAddress = 48;
                 *((_QWORD *)BaseAddress + 1) = SourceHandle;
-                v40 = v46;
-                *((_DWORD *)BaseAddress + 6) = (v46 << 7) | 0x40;
-                *((_QWORD *)BaseAddress + 2) = v39;
+                v39 = v45;
+                *((_DWORD *)BaseAddress + 6) = (v45 << 7) | 0x40;
+                *((_QWORD *)BaseAddress + 2) = v38;
                 *((_QWORD *)BaseAddress + 4) = 0LL;
                 *((_QWORD *)BaseAddress + 5) = 0LL;
-                if ( v47 )
+                if ( v46 )
                 {
                   *((_DWORD *)BaseAddress + 6) |= 2u;
                 }
-                if ( (_DWORD)v40 )
+                if ( (_DWORD)v39 )
                 {
-                  v41 = xxxCreateDesktopEx((__int64)BaseAddress, 0, 0x2000000, 0, &Handle, 0);
+                  v40 = xxxCreateDesktopEx((__int64)BaseAddress, 0, 0x2000000, 0, &Handle, 0);
                 }
                 else
                 {
-                  v41 = OpenDesktop((struct _OBJECT_ATTRIBUTES *)BaseAddress, v40, 0LL, 0x2000000, &Handle);
+                  v40 = OpenDesktop((struct _OBJECT_ATTRIBUTES *)BaseAddress, v39, 0LL, 0x2000000, &Handle);
                 }
-                ProcessLuid = v41;
+                ProcessLuid = v40;
               }
               goto LABEL_94;
             }
@@ -419,8 +418,8 @@ LABEL_94:
           }
           if ( v9 != (PVOID)PsGetCurrentProcess(v34, v33, v35, v36) )
           {
-            v50 = 0LL;
-            ProcessLuid = ZwDuplicateObject(SourceProcessHandle, Handle, (HANDLE)0xFFFFFFFFFFFFFFFFLL, &v50, 0, 0, 2u);
+            v49 = 0LL;
+            ProcessLuid = ZwDuplicateObject(SourceProcessHandle, Handle, (HANDLE)0xFFFFFFFFFFFFFFFFLL, &v49, 0, 0, 2u);
             if ( ProcessLuid < 0 )
             {
 LABEL_81:
@@ -428,31 +427,31 @@ LABEL_81:
               Handle = 0LL;
               goto LABEL_82;
             }
-            Handle = v50;
+            Handle = v49;
           }
           if ( !Handle || !v15 )
           {
             goto LABEL_82;
           }
-          v50 = 0LL;
-          ProcessLuid = ObReferenceObjectByHandle(Handle, 0, (POBJECT_TYPE)ExDesktopObjectType, 0, &v50, 0LL);
+          v49 = 0LL;
+          ProcessLuid = ObReferenceObjectByHandle(Handle, 0, (POBJECT_TYPE)ExDesktopObjectType, 0, &v49, 0LL);
           if ( ProcessLuid >= 0 )
           {
-            v64[0] = 0LL;
-            v64[1] = 0LL;
-            v64[2] = 1LL;
-            v64[3] = v9;
-            v38 = v50;
-            v64[4] = v50;
-            v65 = 0;
-            v66 = 1;
-            ProcessLuid = MapDesktop((__int64)v64, v37);
+            v63[0] = 0LL;
+            v63[1] = 0LL;
+            v63[2] = 1LL;
+            v63[3] = v9;
+            v37 = v49;
+            v63[4] = v49;
+            v64 = 0;
+            v65 = 1;
+            ProcessLuid = MapDesktop((__int64)v63);
             if ( ProcessLuid < 0 )
             {
               CloseProtectedHandle(Handle, 1);
               Handle = 0LL;
             }
-            ObfDereferenceObject(v38);
+            ObfDereferenceObject(v37);
             goto LABEL_82;
           }
           goto LABEL_81;
@@ -463,17 +462,17 @@ LABEL_81:
     v30 = SourceHandle;
     if ( SourceHandle )
     {
-      v49 = 0LL;
-      ProcessLuid = ObReferenceObjectByHandle(SourceHandle, 0, ExWindowStationObjectType, 0, &v49, 0LL);
+      v48 = 0LL;
+      ProcessLuid = ObReferenceObjectByHandle(SourceHandle, 0, ExWindowStationObjectType, 0, &v48, 0LL);
       if ( ProcessLuid >= 0 )
       {
-        v31 = v49;
-        if ( ((*((_DWORD *)v49 + 16) & 4) == 0) != v6 )
+        v31 = v48;
+        if ( ((*((_DWORD *)v48 + 16) & 4) == 0) != v6 )
         {
           if ( TargetHandle )
           {
             CloseProtectedHandle(SourceHandle, 1);
-            v31 = v49;
+            v31 = v48;
           }
           SourceHandle = 0LL;
         }

@@ -55,7 +55,7 @@ __int64 __fastcall MiCreateMemoryEvent(UNICODE_STRING *a1, int a2, void *a3, voi
   {
     v14 = ObpReferenceObjectByHandleWithTag(
             (ULONG_PTR)EventHandle,
-            2u,
+            2,
             (__int64)ExEventObjectType,
             0,
             'oPmM',

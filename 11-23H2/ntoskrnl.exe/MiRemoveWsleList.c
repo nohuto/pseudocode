@@ -62,42 +62,39 @@ __int64 __fastcall MiRemoveWsleList(__int64 a1, __int64 a2, _BYTE *a3, unsigned 
   unsigned __int64 *v49; // rbx
   unsigned __int64 v50; // rsi
   __int64 v51; // rcx
-  __int64 v53; // rdx
-  __int64 v54; // r8
-  __int64 v55; // r9
   __int64 IsDriverPage; // rax
-  __int64 v57; // rax
-  __int64 **v58; // rcx
-  __int64 v59; // rbp
-  __int64 **v60; // rax
+  __int64 v54; // rax
+  __int64 **v55; // rcx
+  __int64 v56; // rbp
+  __int64 **v57; // rax
   struct _LIST_ENTRY *Flink; // rax
-  __int64 v62; // r8
-  __int64 v63; // rax
-  int v64; // [rsp+20h] [rbp-98h]
-  int v65; // [rsp+28h] [rbp-90h]
-  __int64 v66; // [rsp+30h] [rbp-88h]
-  __int64 v67; // [rsp+38h] [rbp-80h]
-  __int64 v68; // [rsp+40h] [rbp-78h] BYREF
-  __int64 v69; // [rsp+48h] [rbp-70h]
-  int *v70; // [rsp+50h] [rbp-68h]
+  __int64 v59; // r8
+  __int64 v60; // rax
+  int v61; // [rsp+20h] [rbp-98h]
+  int v62; // [rsp+28h] [rbp-90h]
+  __int64 v63; // [rsp+30h] [rbp-88h]
+  __int64 v64; // [rsp+38h] [rbp-80h]
+  __int64 v65; // [rsp+40h] [rbp-78h] BYREF
+  __int64 v66; // [rsp+48h] [rbp-70h]
+  int *v67; // [rsp+50h] [rbp-68h]
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+58h] [rbp-60h] BYREF
-  _BYTE *v75; // [rsp+D0h] [rbp+18h]
-  unsigned __int64 v77; // [rsp+D8h] [rbp+20h]
+  _BYTE *v72; // [rsp+D0h] [rbp+18h]
+  unsigned __int64 v74; // [rsp+D8h] [rbp+20h]
 
   v5 = *(_BYTE *)(a1 + 184) & 7;
   v6 = &dword_140C6A2C0;
   v9 = a1;
-  v69 = 0LL;
+  v66 = 0LL;
   v10 = 0LL;
-  v67 = 0LL;
+  v64 = 0LL;
   if ( v5 != 2 )
   {
     v6 = 0LL;
   }
-  v68 = 0LL;
-  v70 = v6;
+  v65 = 0LL;
+  v67 = v6;
   v11 = 0LL;
-  v64 = 0;
+  v61 = 0;
   v12 = 0LL;
   v13 = 0LL;
   v14 = 0;
@@ -128,10 +125,10 @@ __int64 __fastcall MiRemoveWsleList(__int64 a1, __int64 a2, _BYTE *a3, unsigned 
       }
       if ( (v20 & 2) != 0 )
       {
-        v67 = ++v13;
+        v64 = ++v13;
         if ( v15 == 2 )
         {
-          v68 = ++v11;
+          v65 = ++v11;
         }
       }
       if ( (*(_BYTE *)(v9 + 184) & 7) == 4 )
@@ -140,15 +137,15 @@ __int64 __fastcall MiRemoveWsleList(__int64 a1, __int64 a2, _BYTE *a3, unsigned 
           && (v21 < PsNtosImageEnd && v21 >= (unsigned __int64)PsNtosImageBase
            || v21 < PsHalImageEnd && v21 >= (unsigned __int64)PsHalImageBase) )
         {
-          v64 = ++v14;
+          v61 = ++v14;
         }
         else if ( (unsigned int)MiGetSystemRegionType(v21) == 12 )
         {
           IsDriverPage = MiIsDriverPage(((v21 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL, 1);
           v9 = a1;
-          v11 = v68;
-          v13 = v67;
-          v14 = v64;
+          v11 = v65;
+          v13 = v64;
+          v14 = v61;
           if ( IsDriverPage )
           {
             ++v19;
@@ -157,19 +154,19 @@ __int64 __fastcall MiRemoveWsleList(__int64 a1, __int64 a2, _BYTE *a3, unsigned 
         else
         {
           v9 = a1;
-          v11 = v68;
-          v13 = v67;
-          v14 = v64;
+          v11 = v65;
+          v13 = v64;
+          v14 = v61;
         }
       }
     }
     ++v17;
-    v66 = v10;
+    v63 = v10;
     v22 = v10;
     --v18;
   }
   while ( v18 );
-  v65 = v19;
+  v62 = v19;
   v23 = a4;
   if ( !v15 )
   {
@@ -185,23 +182,23 @@ __int64 __fastcall MiRemoveWsleList(__int64 a1, __int64 a2, _BYTE *a3, unsigned 
     v25 = (LONG *)(a1 + 256);
   }
   ExAcquireSpinLockSharedAtDpcLevel(v25);
-  if ( v67 )
-  {
-    _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 152), -v67);
-    if ( v68 )
-    {
-      _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 136), -v68);
-    }
-  }
   if ( v64 )
   {
-    _InterlockedExchangeAdd((volatile signed __int32 *)&xmmword_140C65A10, -v64);
+    _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 152), -v64);
+    if ( v65 )
+    {
+      _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 136), -v65);
+    }
+  }
+  if ( v61 )
+  {
+    _InterlockedExchangeAdd((volatile signed __int32 *)&xmmword_140C65A10, -v61);
   }
   v26 = -v12;
-  v77 = v26;
-  if ( v65 )
+  v74 = v26;
+  if ( v62 )
   {
-    _InterlockedExchangeAdd((_DWORD *)&xmmword_140C65A10 + 1, -v65);
+    _InterlockedExchangeAdd((_DWORD *)&xmmword_140C65A10 + 1, -v62);
   }
   v27 = 0LL;
   v28 = 0LL;
@@ -220,16 +217,16 @@ __int64 __fastcall MiRemoveWsleList(__int64 a1, __int64 a2, _BYTE *a3, unsigned 
     {
       _InterlockedDecrement64((volatile signed __int64 *)(v24 + 128));
       v33 = v27 + 1;
-      if ( !v70 )
+      if ( !v67 )
       {
         v33 = v27;
       }
-      v69 = v33;
+      v66 = v33;
       if ( (*v31 & 0xF) == 8 )
       {
         goto LABEL_37;
       }
-      v69 = v33;
+      v66 = v33;
 LABEL_26:
       v34 = *v31 & 0xF;
       if ( v32 < 0xFFFFF68000000000uLL || v32 > 0xFFFFF6FFFFFFFFFFuLL )
@@ -242,40 +239,40 @@ LABEL_26:
           || (MiFlags & 0x600000) == 0
           || KeGetCurrentThread()->ApcState.Process->AddressPolicy == 1 )
         {
-          v77 = v26;
-          v66 = v22;
+          v74 = v26;
+          v63 = v22;
         }
         else
         {
-          v66 = v22;
-          v77 = v26;
+          v63 = v22;
+          v74 = v26;
           if ( (v36 & 1) != 0 )
           {
-            v66 = v22;
-            v77 = v26;
-            if ( (v36 & 0x20) == 0 || (v66 = v22, v77 = v26, (v36 & 0x42) == 0) )
+            v63 = v22;
+            v74 = v26;
+            if ( (v36 & 0x20) == 0 || (v63 = v22, v74 = v26, (v36 & 0x42) == 0) )
             {
               Flink = KeGetCurrentThread()->ApcState.Process[1].ProcessListEntry.Flink;
               if ( Flink )
               {
-                v62 = v36 | 0x20;
-                v63 = *((_QWORD *)&Flink->Flink + ((v37 >> 3) & 0x1FF));
-                if ( (v63 & 0x20) == 0 )
+                v59 = v36 | 0x20;
+                v60 = *((_QWORD *)&Flink->Flink + ((v37 >> 3) & 0x1FF));
+                if ( (v60 & 0x20) == 0 )
                 {
-                  v62 = *(_QWORD *)(v35 - 0x904C0000000LL);
+                  v59 = *(_QWORD *)(v35 - 0x904C0000000LL);
                 }
-                v36 = v62;
-                if ( (v63 & 0x42) != 0 )
+                v36 = v59;
+                if ( (v60 & 0x42) != 0 )
                 {
-                  v36 = v62 | 0x42;
+                  v36 = v59 | 0x42;
                 }
               }
             }
           }
         }
-        v68 = v36;
+        v65 = v36;
         v38 = (__int64 *)(48
-                        * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v68) >> 12) & 0xFFFFFFFFFFLL)
+                        * (((unsigned __int64)MI_READ_PTE_LOCK_FREE((unsigned __int64)&v65) >> 12) & 0xFFFFFFFFFFLL)
                         - 0x220000000000LL);
         v39 = *v38;
         v40 = ((unsigned __int64)*v38 >> 14) & 7;
@@ -305,28 +302,28 @@ LABEL_26:
           if ( *v45 && *(__int64 **)(v43 + 16936) != v45 )
           {
             KeAcquireInStackQueuedSpinLockAtDpcLevel(&qword_140C69880, &LockHandle);
-            if ( *(_BYTE *)(v44 + 53) || (v57 = *v45) == 0 )
+            if ( *(_BYTE *)(v44 + 53) || (v54 = *v45) == 0 )
             {
               *(_BYTE *)(v44 + 54) = 1;
-              KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v53, v54, v55);
+              KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
             }
             else
             {
-              if ( *(__int64 **)(v57 + 8) != v45
-                || (v58 = (__int64 **)v45[1], *v58 != v45)
-                || (*v58 = (__int64 *)v57,
-                    v59 = v43 + 16928,
-                    *(_QWORD *)(v57 + 8) = v58,
-                    v60 = *(__int64 ***)(v59 + 8),
-                    *v60 != (__int64 *)v59) )
+              if ( *(__int64 **)(v54 + 8) != v45
+                || (v55 = (__int64 **)v45[1], *v55 != v45)
+                || (*v55 = (__int64 *)v54,
+                    v56 = v43 + 16928,
+                    *(_QWORD *)(v54 + 8) = v55,
+                    v57 = *(__int64 ***)(v56 + 8),
+                    *v57 != (__int64 *)v56) )
               {
                 __fastfail(3u);
               }
-              *v45 = v59;
-              v45[1] = (__int64)v60;
-              *v60 = v45;
-              *(_QWORD *)(v59 + 8) = v45;
-              KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v53, v54, v55);
+              *v45 = v56;
+              v45[1] = (__int64)v57;
+              *v57 = v45;
+              *(_QWORD *)(v56 + 8) = v45;
+              KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
             }
           }
           v24 = a1;
@@ -347,29 +344,29 @@ LABEL_38:
     {
       break;
     }
-    v26 = v77;
+    v26 = v74;
     v30 = a2 - (_QWORD)a3 + 24;
-    v27 = v69;
+    v27 = v66;
   }
-  v46 = v70;
-  if ( v70 )
+  v46 = v67;
+  if ( v67 )
   {
-    _InterlockedExchangeAdd64((volatile signed __int64 *)v70 + 1, v77);
-    if ( v69 )
+    _InterlockedExchangeAdd64((volatile signed __int64 *)v67 + 1, v74);
+    if ( v66 )
     {
-      _InterlockedExchangeAdd64((volatile signed __int64 *)v46 + 2, -v69);
+      _InterlockedExchangeAdd64((volatile signed __int64 *)v46 + 2, -v66);
     }
   }
   if ( (*(_BYTE *)(v24 + 184) & 7) == 2 )
   {
     v47 = &dword_140C6A280;
     v48 = &a3[-a2];
-    v75 = &a3[-a2];
+    v72 = &a3[-a2];
   }
   else
   {
     v47 = (LONG *)(v24 + 256);
-    v75 = v29;
+    v72 = v29;
     v48 = v29;
   }
   ExReleaseSpinLockSharedFromDpcLevel(v47);
@@ -391,11 +388,11 @@ LABEL_38:
       {
         MiLogRemoveWsleEvent(v50, *(_BYTE *)(v24 + 184) & 7);
       }
-      v48 = v75;
+      v48 = v72;
     }
     ++v49;
     --v23;
   }
   while ( v23 );
-  return v66;
+  return v63;
 }

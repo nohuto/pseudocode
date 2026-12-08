@@ -26,17 +26,15 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorMathReadingLanguageSettin
   unsigned __int64 v4; // r15
   wchar_t **v5; // r14
   struct IInspectable *v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  volatile signed __int64 *v9; // rbx
+  volatile signed __int64 *v7; // rbx
   int ResourceStringById; // ebx
-  __int64 v11; // rdi
-  unsigned __int16 **v12; // r8
-  unsigned __int16 *v14; // [rsp+20h] [rbp-20h] BYREF
-  __int64 v15; // [rsp+28h] [rbp-18h]
-  __int64 v16; // [rsp+30h] [rbp-10h]
-  volatile signed __int64 *v17; // [rsp+78h] [rbp+38h] BYREF
-  struct IInspectable *v18; // [rsp+80h] [rbp+40h] BYREF
+  __int64 v9; // rdi
+  unsigned __int16 **v10; // r8
+  unsigned __int16 *v12; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v13; // [rsp+28h] [rbp-18h]
+  __int64 v14; // [rsp+30h] [rbp-10h]
+  volatile signed __int64 *v15; // [rsp+78h] [rbp+38h] BYREF
+  struct IInspectable *v16; // [rsp+80h] [rbp+40h] BYREF
 
   wil::details::FeatureImpl<__WilFeatureTraits_Feature_MathLanguageSupport>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_MathLanguageSupport>::GetImpl'::`2'::impl);
   *a2 = 0LL;
@@ -47,24 +45,21 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorMathReadingLanguageSettin
   {
     v5 = off_18032C8F0;
   }
-  v17 = 0LL;
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
-  v17 = 0LL;
+  v15 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v15);
+  v15 = 0LL;
   v6 = (struct IInspectable *)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-  v18 = v6;
-  v9 = 0LL;
+  v16 = v6;
+  v7 = 0LL;
   if ( v6 )
   {
-    v9 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                      (__int64)v6,
-                                      v7,
-                                      v8);
-    v18 = 0LL;
+    v7 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v6);
+    v16 = 0LL;
   }
-  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v18);
-  if ( v9 )
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v16);
+  if ( v7 )
   {
-    v17 = v9;
+    v15 = v7;
     ResourceStringById = 0;
   }
   else
@@ -73,47 +68,47 @@ __int64 __fastcall SystemSettings::DataModel::CNarratorMathReadingLanguageSettin
   }
   if ( ResourceStringById >= 0 )
   {
-    v11 = 0LL;
-    while ( (unsigned int)v11 < v4 )
+    v9 = 0LL;
+    while ( (unsigned int)v9 < v4 )
     {
+      v12 = 0LL;
+      v13 = 0LL;
       v14 = 0LL;
-      v15 = 0LL;
-      v16 = 0LL;
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
-      v15 = -1LL;
-      v16 = -1LL;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v12);
+      v13 = -1LL;
+      v14 = -1LL;
       ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
-                             (SystemSettings::DataModel *)v5[v11],
-                             (char **)&v14,
-                             v12);
+                             (SystemSettings::DataModel *)v5[v9],
+                             (char **)&v12,
+                             v10);
       if ( ResourceStringById >= 0 )
       {
-        v18 = 0LL;
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
-        ResourceStringById = SystemSettings::DataModel::PropValueHelper::CreateString(v14, &v18);
+        v16 = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+        ResourceStringById = SystemSettings::DataModel::PropValueHelper::CreateString(v12, &v16);
         if ( ResourceStringById >= 0 )
         {
           ResourceStringById = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
-                                 (__int64)v17,
+                                 (__int64)v15,
                                  0,
-                                 (__int64)v18,
+                                 (__int64)v16,
                                  1);
         }
-        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
       }
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
-      v11 = (unsigned int)(v11 + 1);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v12);
+      v9 = (unsigned int)(v9 + 1);
       if ( ResourceStringById < 0 )
       {
         goto LABEL_18;
       }
     }
     ResourceStringById = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-                           (__int64)v17,
+                           (__int64)v15,
                            &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                            a2);
   }
 LABEL_18:
-  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v17);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v15);
   return (unsigned int)ResourceStringById;
 }

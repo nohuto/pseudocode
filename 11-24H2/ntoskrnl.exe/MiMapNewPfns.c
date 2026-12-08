@@ -52,7 +52,7 @@ __int64 __fastcall MiMapNewPfns(__int64 a1)
   v11 = v10;
   if ( (v10 & 2) == 0 && (v10 & 0x400) != 0 )
   {
-    result = MiZeroHotAddMemory(a1, v10);
+    result = MiZeroHotAddMemory(a1);
     if ( (int)result < 0 )
     {
       return result;

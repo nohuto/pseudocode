@@ -23,7 +23,7 @@ __int64 __fastcall EQoSQueryQoSFlowStatistics(__int64 a1, _DWORD *a2, _QWORD *a3
   v14 = 0LL;
   v15 = 0LL;
   v13 = 0LL;
-  if ( RoReferenceEx(&dword_14022FF40, a2, a1) )
+  if ( RoReferenceEx(&dword_14022FF40) )
   {
     v8 = *(_QWORD *)(qword_14022FF38 + 8);
     v12[0] = 0;

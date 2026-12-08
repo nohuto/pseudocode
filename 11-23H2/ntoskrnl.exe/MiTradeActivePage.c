@@ -71,7 +71,7 @@ __int64 __fastcall MiTradeActivePage(ULONG_PTR a1, __int64 a2, unsigned __int64 
     *v11 = v23;
     if ( HasShadow )
     {
-      MiWritePteShadow((__int64)v11, v13 & 0xFFFFFFFFFFFFFBFEuLL | 0x400);
+      MiWritePteShadow((__int64)v11);
     }
     KeFlushSingleTb(a3, a4, a5);
     v10 = 0xAAAAAAAAAAAAAAABuLL * ((__int64)(a1 + 0x220000000000LL) >> 4);
@@ -119,7 +119,7 @@ LABEL_27:
         *v11 = v18;
         if ( v24 )
         {
-          MiWritePteShadow((__int64)v11, v18);
+          MiWritePteShadow((__int64)v11);
         }
         goto LABEL_9;
       }

@@ -26,12 +26,13 @@ signed int __fastcall RaidGetStorageAdapterSerialNumberProperty(__int64 a1, wcha
   size_t pcchLength; // [rsp+20h] [rbp-E0h] BYREF
   UNICODE_STRING DestinationString; // [rsp+28h] [rbp-D8h] BYREF
   STRING SourceString; // [rsp+38h] [rbp-C8h] BYREF
-  _DWORD v17[2]; // [rsp+50h] [rbp-B0h] BYREF
-  char v18; // [rsp+58h] [rbp-A8h] BYREF
+  int v17; // [rsp+50h] [rbp-B0h]
+  int v18; // [rsp+54h] [rbp-ACh]
+  char v19; // [rsp+58h] [rbp-A8h] BYREF
   wchar_t psz[131]; // [rsp+59h] [rbp-A7h] BYREF
   wchar_t pszSrc[128]; // [rsp+160h] [rbp+60h] BYREF
 
-  memset_0(&v18, 0, 0x104uLL);
+  memset_0(&v19, 0, 0x104uLL);
   pcchLength = 0LL;
   DestinationString = 0LL;
   SourceString = 0LL;
@@ -67,12 +68,12 @@ LABEL_28:
   }
   else
   {
-    v17[0] = 1;
-    v17[1] = 268;
-    result = RaCallMiniportAdapterControl(a1 + 336, 17LL, (__int64)v17);
+    v17 = 1;
+    v18 = 268;
+    result = RaCallMiniportAdapterControl(a1 + 336);
     if ( result >= 0 )
     {
-      if ( v18 == 1 )
+      if ( v19 == 1 )
       {
         result = RtlStringCchLengthW(psz, 0x7FFFFFFFuLL, &pcchLength);
         v10 = pcchLength;
@@ -102,7 +103,7 @@ LABEL_28:
         }
         DestinationString.Buffer = pszSrc;
         DestinationString.MaximumLength = 256;
-        if ( v18 == 1 )
+        if ( v19 == 1 )
         {
           result = RtlUnicodeStringCopyString(&DestinationString, psz);
         }

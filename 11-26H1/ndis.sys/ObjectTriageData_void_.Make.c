@@ -54,11 +54,7 @@ __int64 ObjectTriageData<void>::Make(void *a1, __int64 a2, ...)
   }
   v18 = 0LL;
   v19 = 0LL;
-  wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>(
-    (PKTRIAGE_DUMP_DATA_ARRAY *)KtriageDumpDataArraya,
-    a2,
-    KtriageDumpDataArray,
-    a2);
+  wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>((PKTRIAGE_DUMP_DATA_ARRAY *)KtriageDumpDataArraya);
   wistd::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>::unique_ptr<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>,KFreePoolNP<ObjectTriageData<_NDIS_FILTER_DRIVER_BLOCK>>>((TriageData **)va1);
   v3 = v2;
   v4 = 0;
@@ -102,7 +98,7 @@ __int64 ObjectTriageData<void>::Make(void *a1, __int64 a2, ...)
           Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x70uLL, 'rTdN');
           if ( Pool2 )
           {
-            TriageData::TriageData(Pool2, (__int64 *)KtriageDumpDataArraya, (__int64)ObjectTriageData<void>::Callback);
+            TriageData::TriageData(Pool2, (__int64 *)KtriageDumpDataArraya);
             v14 = v18;
             v15->__vftable = (TriageData_vtbl *)&ObjectTriageData<_NDIS_PROTOCOL_BLOCK>::`vftable';
             v15[1].__vftable = v14;

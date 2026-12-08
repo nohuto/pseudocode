@@ -22,13 +22,12 @@ __int64 __fastcall MiDecrementSubsections(ULONG_PTR BugCheckParameter2, __int64 
   __int64 v9; // r8
   ULONG_PTR v10; // r10
   __int64 v11; // r9
-  ULONG *v12; // rdx
-  ULONG *v13; // rax
-  __int64 v14; // rax
+  ULONG *v12; // rax
+  __int64 v13; // rax
   __int64 SubsectionHoldingCrossPartitionReferences; // rax
-  int v16; // r11d
-  __int64 *v17; // rcx
-  int v18; // r11d
+  int v15; // r11d
+  __int64 *v16; // rcx
+  int v17; // r11d
 
   v5 = BugCheckParameter2;
   v6 = 0LL;
@@ -51,41 +50,40 @@ __int64 __fastcall MiDecrementSubsections(ULONG_PTR BugCheckParameter2, __int64 
         && (*(_BYTE *)(v9 + 62) & 0xC) == 0
         && (*(_QWORD *)(v9 + 64) || (*(_DWORD *)(v9 + 92) & 0x10000) == 0) )
       {
-        v12 = (ULONG *)*((_QWORD *)qword_140E30208 + (*(_WORD *)(v9 + 60) & 0x3FF));
         if ( (a3 & 0x10) != 0 )
         {
-          v13 = 0LL;
+          v12 = 0LL;
         }
         else
         {
-          v13 = a3 < 0
+          v12 = a3 < 0
               ? &MiSystemPartition
               : (ULONG *)*((_QWORD *)qword_140E30208
                          + HIWORD(KeGetCurrentThread()->ApcState.Process[2].ProcessListEntry.Blink));
         }
-        if ( v13 != v12 )
+        if ( v12 != *((ULONG **)qword_140E30208 + (*(_WORD *)(v9 + 60) & 0x3FF)) )
         {
-          SubsectionHoldingCrossPartitionReferences = MiGetSubsectionHoldingCrossPartitionReferences(v5, v12, v9, 0LL);
-          v16 = *(_DWORD *)(MiGetSubsectionHoldingCrossPartitionReferences(SubsectionHoldingCrossPartitionReferences)
+          SubsectionHoldingCrossPartitionReferences = MiGetSubsectionHoldingCrossPartitionReferences(v5);
+          v15 = *(_DWORD *)(MiGetSubsectionHoldingCrossPartitionReferences(SubsectionHoldingCrossPartitionReferences)
                           + 48) & 0x3FFFFFFF;
-          if ( v16 != 0x3FFFFFFF )
+          if ( v15 != 0x3FFFFFFF )
           {
-            MiUpdateSubsectionCrossPartitionRefs((_DWORD *)v10, v16 - 1);
-            if ( v18 == 1 )
+            MiUpdateSubsectionCrossPartitionRefs((_DWORD *)v10, v15 - 1);
+            if ( v17 == 1 )
             {
-              v11 = MiComputeCrossPartitionSectionCharges(v17);
+              v11 = MiComputeCrossPartitionSectionCharges(v16);
             }
           }
         }
       }
       if ( *(_QWORD *)(v9 + 64) && (*(_DWORD *)(v9 + 56) & 0x20) == 0 && (*(_DWORD *)(v10 + 32) & 0x10000) == 0 )
       {
-        v14 = *(_QWORD *)(v10 + 80);
-        if ( !v14 )
+        v13 = *(_QWORD *)(v10 + 80);
+        if ( !v13 )
         {
           KeBugCheckEx(0x1Au, 0x42001uLL, v10, 0LL, 0LL);
         }
-        *(_QWORD *)(v10 + 80) = v14 - 1;
+        *(_QWORD *)(v10 + 80) = v13 - 1;
       }
       v6 += v11;
       if ( v7 && !*(_QWORD *)(v5 + 80) && (*(_DWORD *)(v5 + 32) & 0x10000) == 0 )

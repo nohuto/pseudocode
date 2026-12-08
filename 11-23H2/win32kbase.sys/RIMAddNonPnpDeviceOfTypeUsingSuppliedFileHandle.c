@@ -161,7 +161,7 @@ LABEL_68:
               v9 = rimOnPnpArrived((__int64)v10, v43, v3);
               if ( v9 >= 0 )
               {
-                rimDoRimDevChange((__int64)v10, v43, 2LL);
+                rimDoRimDevChange((__int64)v10, v43, 2);
                 v23 = v46;
                 if ( v46 )
                 {

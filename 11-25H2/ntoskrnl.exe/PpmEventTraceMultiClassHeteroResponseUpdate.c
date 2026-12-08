@@ -13,7 +13,7 @@
  *     PpmEventTraceMultiClassHeteroResponseUpdateEx
  */
 
-BOOLEAN __fastcall PpmEventTraceMultiClassHeteroResponseUpdate(__int64 a1, char *a2, __int64 a3)
+BOOLEAN __fastcall PpmEventTraceMultiClassHeteroResponseUpdate(char a1, char *a2, __int64 a3)
 {
   BOOLEAN result; // al
   char v5; // [rsp+40h] [rbp-29h] BYREF
@@ -36,7 +36,7 @@ BOOLEAN __fastcall PpmEventTraceMultiClassHeteroResponseUpdate(__int64 a1, char 
 
   v5 = a1;
   v8 = a3;
-  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline(a1) )
+  if ( (unsigned int)Feature_PpmParkEx__private_IsEnabledDeviceUsageNoInline() )
   {
     return PpmEventTraceMultiClassHeteroResponseUpdateEx(v5, (__int64)a2, v8);
   }

@@ -23,7 +23,7 @@ __int64 __fastcall PiSwIrpGetAttributes(PIRP Irp)
   FsContext2 = (__int64)CurrentStackLocation->FileObject->FsContext2;
   if ( CurrentStackLocation->Parameters.Read.Length >= 4 )
   {
-    PiSwLock(Irp, CurrentStackLocation);
+    PiSwLock();
     if ( PiSwDeviceOperationsAllowed(FsContext2) )
     {
       *(_DWORD *)&MasterIrp->Type = *(_DWORD *)(FsContext2 + 204);

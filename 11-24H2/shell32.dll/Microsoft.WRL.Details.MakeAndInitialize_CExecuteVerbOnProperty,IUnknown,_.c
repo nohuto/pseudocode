@@ -54,8 +54,7 @@ __int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CExecuteVerbOnProp
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLExecuteCommandBase>>::CanCastTo(
                     (__int64)(v3 + 1),
-                    v6,
-                    (__int64)a1);
+                    v6);
       if ( CanCastTo < 0 )
       {
 LABEL_9:

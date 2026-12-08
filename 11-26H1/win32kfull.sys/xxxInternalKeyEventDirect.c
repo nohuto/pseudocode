@@ -12,10 +12,10 @@ char __fastcall xxxInternalKeyEventDirect(unsigned __int8 a1, __int16 a2, char a
 {
   struct tagTHREADINFO *v9; // r13
   __int64 v10; // rdx
-  __int64 v11; // r8
-  int v12; // r14d
-  int v13; // ecx
-  _WORD *v14; // rdx
+  int v11; // r14d
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  __int64 v14; // r8
   __int64 v15; // rbx
   __int64 UserSessionState; // rax
   __int64 v17; // r8
@@ -28,10 +28,10 @@ char __fastcall xxxInternalKeyEventDirect(unsigned __int8 a1, __int16 a2, char a
   v19 = (unsigned __int8)a2;
   if ( (a3 & 8) != 0 )
   {
-    v12 = a3 & 1;
-    LOBYTE(v10) = v12 != 0 ? 0xE0 : 0;
+    v11 = a3 & 1;
+    LOBYTE(v10) = v11 != 0 ? 0xE0 : 0;
     a1 = VKFromVSC((__int64)&v19, v10);
-    v13 = a1;
+    v12 = a1;
     WORD1(v19) = a1;
   }
   else
@@ -48,30 +48,30 @@ char __fastcall xxxInternalKeyEventDirect(unsigned __int8 a1, __int16 a2, char a
         a1 = a3 & 1 | 0xA4;
         break;
     }
-    v13 = a1;
-    LOWORD(v13) = a1 | 0x2000;
-    WORD1(v19) = v13;
-    v12 = a3 & 1;
+    v12 = a1;
+    LOWORD(v12) = a1 | 0x2000;
+    WORD1(v19) = v12;
+    v11 = a3 & 1;
   }
-  LODWORD(v14) = 256;
+  v13 = 256LL;
   if ( a1 == 0xA1 )
   {
-    LOWORD(v13) = v13 | 0x100;
-    WORD1(v19) = v13;
+    LOWORD(v12) = v12 | 0x100;
+    WORD1(v19) = v12;
   }
   if ( (a3 & 2) != 0 )
   {
-    LOWORD(v13) = v13 | 0x8000;
-    WORD1(v19) = v13;
+    LOWORD(v12) = v12 | 0x8000;
+    WORD1(v19) = v12;
   }
   if ( (a3 & 4) != 0 )
   {
-    LOWORD(v13) = v13 | 0x1000;
+    LOWORD(v12) = v12 | 0x1000;
     LOWORD(v19) = a2;
   }
-  else if ( v12 )
+  else if ( v11 )
   {
-    LOWORD(v13) = v13 | 0x100;
+    LOWORD(v12) = v12 | 0x100;
   }
   else
   {
@@ -81,25 +81,25 @@ char __fastcall xxxInternalKeyEventDirect(unsigned __int8 a1, __int16 a2, char a
       {
         goto LABEL_27;
       }
-      v11 = 0LL;
-      v14 = (_WORD *)ausNumPadCvt;
-      while ( a1 != *(_BYTE *)v14 )
+      v14 = 0LL;
+      v13 = ausNumPadCvt;
+      while ( a1 != *(_BYTE *)v13 )
       {
-        ++v11;
-        v14 = (_WORD *)((char *)&ausNumPadCvt + 2 * v11);
-        if ( !*v14 )
+        ++v14;
+        v13 = (__int64)&ausNumPadCvt + 2 * v14;
+        if ( !*(_WORD *)v13 )
         {
           goto LABEL_27;
         }
       }
     }
-    LOWORD(v13) = v13 | 0x800;
+    LOWORD(v12) = v12 | 0x800;
   }
-  WORD1(v19) = v13;
+  WORD1(v19) = v12;
 LABEL_27:
   WORD1(v20) = (unsigned __int8)a2;
   WORD2(v20) = (a3 & 2) != 0;
-  if ( v12 )
+  if ( v11 )
   {
     WORD2(v20) = ((a3 & 2) != 0) | 2;
   }
@@ -107,7 +107,7 @@ LABEL_27:
   DWORD2(v20) = a5;
   WORD3(v20) = 0;
   v15 = *((_QWORD *)v9 + 57);
-  UserSessionState = W32GetUserSessionState(v13, (_DWORD)v14, v11);
+  UserSessionState = W32GetUserSessionState(v12, v13);
   LOBYTE(v17) = 1;
   *(_QWORD *)(UserSessionState + 20008) = v15;
   DWORD1(v19) = a4;

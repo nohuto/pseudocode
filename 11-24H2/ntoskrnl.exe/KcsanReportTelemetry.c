@@ -36,7 +36,7 @@ __int64 KcsanReportTelemetry()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v1 = KeAbPreAcquire((__int64)&KcsaniTelemetryLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&KcsaniTelemetryLock, 0LL);
   v2 = v1;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&KcsaniTelemetryLock, 0LL) )
   {
@@ -92,5 +92,5 @@ __int64 KcsanReportTelemetry()
     ExfTryToWakePushLock((volatile signed __int64 *)&KcsaniTelemetryLock);
   }
   KeAbPostRelease((ULONG_PTR)&KcsaniTelemetryLock);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

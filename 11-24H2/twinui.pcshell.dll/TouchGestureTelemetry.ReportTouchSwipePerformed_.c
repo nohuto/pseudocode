@@ -38,26 +38,25 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
   int v16; // eax
   int v17; // eax
   const struct _tlgProvider_t *v18; // rax
-  __int64 v19; // r8
-  const char *v20; // r9
-  __int64 v21; // r8
-  bool v22; // al
-  int v24; // [rsp+20h] [rbp-98h]
-  int v25; // [rsp+60h] [rbp-58h] BYREF
-  int v26; // [rsp+64h] [rbp-54h] BYREF
-  int v27[2]; // [rsp+68h] [rbp-50h] BYREF
-  int v28; // [rsp+70h] [rbp-48h] BYREF
-  int v29; // [rsp+74h] [rbp-44h] BYREF
-  int v30; // [rsp+78h] [rbp-40h] BYREF
-  int v31; // [rsp+7Ch] [rbp-3Ch] BYREF
-  int v32; // [rsp+80h] [rbp-38h] BYREF
-  __int64 v33; // [rsp+88h] [rbp-30h] BYREF
-  _QWORD v34[2]; // [rsp+90h] [rbp-28h] BYREF
+  const char *v19; // r9
+  __int64 v20; // r8
+  bool v21; // al
+  int v23; // [rsp+20h] [rbp-98h]
+  int v24; // [rsp+60h] [rbp-58h] BYREF
+  int v25; // [rsp+64h] [rbp-54h] BYREF
+  int v26[2]; // [rsp+68h] [rbp-50h] BYREF
+  int v27; // [rsp+70h] [rbp-48h] BYREF
+  int v28; // [rsp+74h] [rbp-44h] BYREF
+  int v29; // [rsp+78h] [rbp-40h] BYREF
+  int v30; // [rsp+7Ch] [rbp-3Ch] BYREF
+  int v31; // [rsp+80h] [rbp-38h] BYREF
+  __int64 v32; // [rsp+88h] [rbp-30h] BYREF
+  _QWORD v33[2]; // [rsp+90h] [rbp-28h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+0h]
-  __int64 v36; // [rsp+C0h] [rbp+8h] BYREF
-  char v37; // [rsp+D8h] [rbp+20h] BYREF
+  __int64 v35; // [rsp+C0h] [rbp+8h] BYREF
+  char v36; // [rsp+D8h] [rbp+20h] BYREF
 
-  v36 = a1;
+  v35 = a1;
   v9 = 0;
   if ( COERCE_FLOAT(LODWORD(a4) & _xmm) < COERCE_FLOAT(LODWORD(a5) & _xmm) )
   {
@@ -72,8 +71,8 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
   {
     IsThreadRTL = Mirror_IsThreadRTL();
     LOBYTE(a5) = 0;
-    v37 = 0;
-    v12 = wil::wnf_query_nothrow<bool>(&WNF_TMCN_ISTABLETPOSTURE, (char *)&a5, &v37, v11);
+    v36 = 0;
+    v12 = wil::wnf_query_nothrow<bool>(&WNF_TMCN_ISTABLETPOSTURE, (char *)&a5, &v36, v11);
     if ( v12 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -81,22 +80,22 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
         34LL,
         (__int64)"pcshell\\twinui\\touchgestures\\lib\\touchgesturetelemetry.h",
         (const char *)(unsigned int)v12,
-        v24);
+        v23);
     }
     v13 = a7;
-    v36 = *a7;
+    v35 = *a7;
     winrt::capture<IImmersiveMonitorManager,long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider *,_GUID const &>(
-      &v33,
+      &v32,
       (__int64 (__fastcall *)(__int64, SID *, void *, __int64 *))IUnknown_QueryService,
-      &v36);
-    CurrentPoint = winrt::Windows::UI::Input::PointerPoint::GetCurrentPoint(&v36, a2);
+      &v35);
+    CurrentPoint = winrt::Windows::UI::Input::PointerPoint::GetCurrentPoint(&v35, a2);
     v15 = (float *)winrt::impl::consume_Windows_UI_Input_IPointerPoint<winrt::Windows::UI::Input::IPointerPoint>::Position(
                      CurrentPoint,
-                     v34);
-    TouchGestureHelper::GetCurrentImmersiveMonitor(v27, v33, v15);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v36);
-    v26 = 0;
-    v16 = (*(__int64 (__fastcall **)(_QWORD, int *))(**(_QWORD **)v27 + 24LL))(*(_QWORD *)v27, &v26);
+                     v33);
+    TouchGestureHelper::GetCurrentImmersiveMonitor(v26, v32, v15);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);
+    v25 = 0;
+    v16 = (*(__int64 (__fastcall **)(_QWORD, int *))(**(_QWORD **)v26 + 24LL))(*(_QWORD *)v26, &v25);
     if ( v16 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -104,10 +103,10 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
         43LL,
         (__int64)"pcshell\\twinui\\touchgestures\\lib\\touchgesturetelemetry.h",
         (const char *)(unsigned int)v16,
-        v24);
+        v23);
     }
-    v25 = 0;
-    v17 = (*(__int64 (__fastcall **)(_QWORD, int *))(**(_QWORD **)v27 + 80LL))(*(_QWORD *)v27, &v25);
+    v24 = 0;
+    v17 = (*(__int64 (__fastcall **)(_QWORD, int *))(**(_QWORD **)v26 + 80LL))(*(_QWORD *)v26, &v24);
     if ( v17 < 0 )
     {
       wil::details::in1diag3::Throw_Hr(
@@ -115,46 +114,46 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
         45LL,
         (__int64)"pcshell\\twinui\\touchgestures\\lib\\touchgesturetelemetry.h",
         (const char *)(unsigned int)v17,
-        v24);
+        v23);
     }
     v18 = TouchGestureLogging::Provider((__int64)retaddr);
-    v20 = (const char *)v18;
+    v19 = (const char *)v18;
     if ( *(_DWORD *)v18 > 5u )
     {
-      LOBYTE(v18) = tlgKeywordOn((__int64)v18, 0x400000000000LL, v19, v18);
+      LOBYTE(v18) = tlgKeywordOn((__int64)v18, 0x400000000000LL);
       if ( (_BYTE)v18 )
       {
-        v34[0] = 0x2000000LL;
+        v33[0] = 0x2000000LL;
+        v27 = v24;
         v28 = v25;
-        v29 = v26;
-        LOBYTE(v36) = a6;
-        v22 = LOBYTE(a5) && v37;
-        LOBYTE(a5) = v22;
-        v30 = IsThreadRTL;
-        v31 = v9;
-        v32 = a3;
+        LOBYTE(v35) = a6;
+        v21 = LOBYTE(a5) && v36;
+        LOBYTE(a5) = v21;
+        v29 = IsThreadRTL;
+        v30 = v9;
+        v31 = a3;
         LOBYTE(v18) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                        (__int64)v20,
+                        (__int64)v19,
                         byte_180881F55,
-                        v21,
-                        (__int64)v20,
-                        (__int64)&v32,
+                        v20,
+                        (__int64)v19,
                         (__int64)&v31,
                         (__int64)&v30,
-                        (__int64)&a5,
-                        (__int64)&v36,
                         (__int64)&v29,
+                        (__int64)&a5,
+                        (__int64)&v35,
                         (__int64)&v28,
-                        (__int64)v34);
+                        (__int64)&v27,
+                        (__int64)v33);
       }
     }
-    if ( *(_QWORD *)v27 )
+    if ( *(_QWORD *)v26 )
     {
-      LOBYTE(v18) = winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v27);
+      LOBYTE(v18) = winrt::com_ptr<ISnapComponent>::unconditional_release_ref((__int64 *)v26);
     }
-    if ( v33 )
+    if ( v32 )
     {
-      LOBYTE(v18) = winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v33);
+      LOBYTE(v18) = winrt::com_ptr<ISnapComponent>::unconditional_release_ref(&v32);
     }
   }
   catch ( ... )
@@ -163,7 +162,7 @@ char __fastcall TouchGestureTelemetry::ReportTouchSwipePerformed_(
                     retaddr,
                     (void *)0x39,
                     (__int64)"pcshell\\twinui\\touchgestures\\lib\\touchgesturetelemetry.h",
-                    v20);
+                    v19);
     v13 = a7;
   }
   if ( *v13 )

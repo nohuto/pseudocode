@@ -37,7 +37,7 @@ void __fastcall SenderDied(struct tagSMS *a1)
     v4 = *((unsigned int *)a1 + 21);
     if ( (v4 & 2) != 0 || (v4 & 9) == 1 )
     {
-      UnlinkSendListSms((__int64)a1, v4, v1, 0LL);
+      UnlinkSendListSms((__int64)a1, v4);
     }
     else
     {
@@ -48,6 +48,6 @@ void __fastcall SenderDied(struct tagSMS *a1)
   {
     *((_DWORD *)a1 + 21) |= 1u;
     *((_QWORD *)a1 + 9) = 0LL;
-    SetWakeBit(v1, 512LL, v1, 0LL);
+    SetWakeBit(v1, 512LL);
   }
 }

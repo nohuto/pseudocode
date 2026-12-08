@@ -45,7 +45,9 @@ void __fastcall VIDMM_RECYCLE_HEAP_MGR::UnlockAllocation(
   if ( this == (VIDMM_RECYCLE_HEAP_MGR *)-1328LL )
   {
     WdLogSingleEntry1(1LL, 592LL);
-    DxgkLogInternalTriageEvent(v18, 262146LL, v19, (__int64)L"m_pMutex != NULL", 592LL, 0LL, 0LL, 0LL);
+    HIDWORD(v22) = 0;
+    HIDWORD(v21) = 0;
+    DxgkLogInternalTriageEvent(v18, 262146LL, v19);
   }
   DXGFASTMUTEX::Acquire(v23);
   v24 = 1;

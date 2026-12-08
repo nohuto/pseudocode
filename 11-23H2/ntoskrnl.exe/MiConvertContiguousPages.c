@@ -11,7 +11,7 @@
  *     MiUpdatePageFileHighInPte
  */
 
-__int64 __fastcall MiConvertContiguousPages(unsigned __int64 *a1, __int64 a2, unsigned int a3)
+__int64 __fastcall MiConvertContiguousPages(unsigned __int64 *a1, __int64 a2, int a3)
 {
   unsigned int v5; // ebp
   unsigned __int64 *v6; // rdi
@@ -75,7 +75,7 @@ __int64 __fastcall MiConvertContiguousPages(unsigned __int64 *a1, __int64 a2, un
     while ( a1 != v8 );
     if ( v6 )
     {
-      MiChangePageAttributeBatch((unsigned __int64)v6, a3, 0xFFFFFFFFFFFFFFFFuLL);
+      MiChangePageAttributeBatch((__int64)v6, a3, -1LL);
       do
       {
         v16 = *v6;

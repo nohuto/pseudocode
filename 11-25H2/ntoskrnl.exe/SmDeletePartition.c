@@ -29,7 +29,7 @@ void __fastcall SmDeletePartition(__int64 a1)
     ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)(v1 + 2112));
     CurrentThread = KeGetCurrentThread();
     --CurrentThread->KernelApcDisable;
-    v4 = KeAbPreAcquire((__int64)&qword_140E28A60, 0LL, 0LL);
+    v4 = KeAbPreAcquire((__int64)&qword_140E28A60, 0LL);
     v5 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E28A60, 0LL);
     v6 = v4;
     if ( v5 )

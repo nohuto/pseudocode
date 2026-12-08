@@ -23,7 +23,7 @@ __int64 __fastcall MiCreateSharedZeroPages(int *a1, unsigned __int64 *a2)
   __int64 v4; // rsi
   unsigned __int64 v6; // r14
   unsigned int v7; // ebx
-  unsigned int v8; // eax
+  int v8; // eax
   __int64 v9; // r10
   __int64 PageChain; // r13
   int v11; // edx
@@ -171,7 +171,7 @@ LABEL_4:
           ValidPte |= 0x8000000000000000uLL;
         }
         *(_QWORD *)v2 = ValidPte;
-        MiWritePteShadow((__int64)v2, ValidPte);
+        MiWritePteShadow((__int64)v2);
         goto LABEL_14;
       }
       if ( (HIDWORD(KeGetCurrentThread()->ApcState.Process[2].Header.WaitListHead.Flink) & 0x1000) != 0

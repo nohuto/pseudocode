@@ -9,25 +9,24 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Microsoft::WRL::FtmBase>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
-  _QWORD *v3; // r8
-  __int64 v4; // r9
-  _DWORD *v5; // r10
+  _QWORD *v2; // r8
+  __int64 v3; // r9
+  _DWORD *v4; // r10
   __int64 result; // rax
 
-  if ( InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046, a3, a1) )
+  if ( InlineIsEqualGUID(a2, &GUID_00000038_0000_0000_c000_000000000046) )
   {
-    *v3 = v4;
+    *v2 = v3;
     return 0LL;
   }
   else
   {
     result = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>::CanCastTo(
-               v4 + 8,
-               v5,
-               v3);
+               v3 + 8,
+               v4,
+               v2);
     if ( (_DWORD)result == -2147467262 )
     {
       return 2147500034LL;

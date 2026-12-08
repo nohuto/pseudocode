@@ -62,12 +62,12 @@ __int64 __fastcall HUBHTX_Get20PortChangeEvent(__int64 a1)
   v10 = 4LL;
   if ( (v3 & 8) != 0 )
   {
-    HUBREG_UpdateSqmHubOvercurrentDetected(*(_QWORD *)v1, 4LL, &WPP_RECORDER_INITIALIZED);
+    HUBREG_UpdateSqmHubOvercurrentDetected(*(_QWORD *)v1);
     goto LABEL_10;
   }
   if ( (v5 & 8) != 0 )
   {
-    HUBREG_UpdateSqmHubOvercurrentDetected(*(_QWORD *)v1, 4LL, &WPP_RECORDER_INITIALIZED);
+    HUBREG_UpdateSqmHubOvercurrentDetected(*(_QWORD *)v1);
     if ( (v4 & 8) != 0 )
     {
 LABEL_11:

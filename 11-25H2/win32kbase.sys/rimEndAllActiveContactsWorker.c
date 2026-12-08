@@ -133,7 +133,7 @@ NTSTATUS __fastcall rimEndAllActiveContactsWorker(struct RawInputManagerObject *
   if ( v9 )
   {
     RIMAbArbitratePointerDeviceFrame(a1, (__int64)v4, v14);
-    result = RIMCompletePointerDeviceFrame(a1, (__int64)v4, 3u);
+    result = RIMCompletePointerDeviceFrame(a1, (__int64)v4, 3);
     goto LABEL_13;
   }
 LABEL_30:

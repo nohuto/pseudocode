@@ -26,7 +26,7 @@ __int64 __fastcall CcChangeBackingFileObject(_QWORD *a1, _QWORD *a2)
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v4 = KeAbPreAcquire((__int64)&CcChangeSharedCacheMapFileLock, 0LL, 0LL);
+  v4 = KeAbPreAcquire((__int64)&CcChangeSharedCacheMapFileLock, 0LL);
   v5 = _interlockedbittestandset64((volatile signed __int32 *)&CcChangeSharedCacheMapFileLock, 0LL);
   v6 = v4;
   if ( v5 )

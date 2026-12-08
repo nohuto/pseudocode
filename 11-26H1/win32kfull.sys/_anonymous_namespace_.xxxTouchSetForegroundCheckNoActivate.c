@@ -17,15 +17,12 @@ char __fastcall anonymous_namespace_::xxxTouchSetForegroundCheckNoActivate(const
 {
   struct tagWND *CompositionInputWindowUIOwner; // rbx
   char v2; // di
-  __int64 v3; // rdx
-  const struct tagWND *v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  __int64 v7; // rdx
-  __int64 v8; // rcx
+  const struct tagWND *v3; // rcx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   __int64 TopLevelWindow; // rax
   int IsEnabledDeviceUsageNoInline; // eax
-  char v11; // bl
+  char v8; // bl
   ULONG_PTR BugCheckParameter3[3]; // [rsp+20h] [rbp-18h] BYREF
 
   CompositionInputWindowUIOwner = a1;
@@ -34,11 +31,11 @@ char __fastcall anonymous_namespace_::xxxTouchSetForegroundCheckNoActivate(const
   v2 = 0;
   if ( (unsigned int)IsIndependentInputWindow(a1) )
   {
-    CompositionInputWindowUIOwner = GetCompositionInputWindowUIOwner(v4, v3, v5, v6);
+    CompositionInputWindowUIOwner = GetCompositionInputWindowUIOwner(v3);
     if ( !CompositionInputWindowUIOwner )
     {
 LABEL_11:
-      v11 = 0;
+      v8 = 0;
       goto LABEL_12;
     }
     v2 = 1;
@@ -51,7 +48,7 @@ LABEL_11:
   {
     goto LABEL_11;
   }
-  TopLevelWindow = GetTopLevelWindow(v8);
+  TopLevelWindow = GetTopLevelWindow(v5);
   if ( !TopLevelWindow || (*(_BYTE *)(*(_QWORD *)(TopLevelWindow + 40) + 27LL) & 8) != 0 )
   {
     goto LABEL_11;
@@ -61,10 +58,10 @@ LABEL_11:
     Win32HMThreadLockBase<tagWND,0,1>::ManualLock<void>(BugCheckParameter3, (__int64)CompositionInputWindowUIOwner);
   }
   IsEnabledDeviceUsageNoInline = Feature_FixAsyncActivationChildWindowGuard__private_IsEnabledDeviceUsageNoInline();
-  v11 = xxxForceForegroundWindowNoRestoreFocus(
-          (__int64)CompositionInputWindowUIOwner,
-          IsEnabledDeviceUsageNoInline != 0 ? 0x400 : 0);
+  v8 = xxxForceForegroundWindowNoRestoreFocus(
+         (__int64)CompositionInputWindowUIOwner,
+         IsEnabledDeviceUsageNoInline != 0 ? 0x400 : 0);
 LABEL_12:
-  Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, v7);
-  return v11;
+  Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(BugCheckParameter3, v4);
+  return v8;
 }

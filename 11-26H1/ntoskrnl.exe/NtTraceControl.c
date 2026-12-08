@@ -99,9 +99,8 @@ NTSTATUS NtTraceControl(
   const void *v34; // r9
   unsigned int v35; // edx
   unsigned int *v36; // rax
-  __int64 v37; // rdx
-  unsigned int *v38; // r8
-  __int64 v39; // rcx
+  unsigned int *v37; // r8
+  __int64 v38; // rcx
   char PreviousMode; // [rsp+30h] [rbp-78h]
   struct _KLOCK_ENTRIES Length; // [rsp+34h] [rbp-74h] BYREF
 
@@ -280,8 +279,8 @@ NTSTATUS NtTraceControl(
             {
               PrivateSessionTraceHandle = 0;
               LODWORD(Length.Thread) = 4;
-              *(_DWORD *)v9 = EtwpQueryUsedProcessorCount((__int64)v36, v37, v36);
-              EtwpReleaseLoggerContext(v38, 0);
+              *(_DWORD *)v9 = EtwpQueryUsedProcessorCount((__int64)v36);
+              EtwpReleaseLoggerContext(v37, 0);
               goto LABEL_217;
             }
           }
@@ -743,7 +742,7 @@ LABEL_219:
   }
   if ( PrivateSessionTraceHandle == STATUS_BUFFER_TOO_SMALL
     && ((unsigned int)(v8 - 15) <= 1 || (unsigned int)(v8 - 21) <= 1)
-    || (unsigned int)v8 <= 0x2E && (v39 = 0x41D700880000LL, _bittest64(&v39, v8)) )
+    || (unsigned int)v8 <= 0x2E && (v38 = 0x41D700880000LL, _bittest64(&v38, v8)) )
   {
     if ( v22 )
     {

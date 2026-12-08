@@ -48,49 +48,49 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseFit::GetValu
   void *v21; // rdi
   HANDLE v22; // rax
   const struct _tlgProvider_t *v23; // rax
-  __int64 v24; // r8
   LPVOID ppv; // [rsp+30h] [rbp-D0h] BYREF
-  int v26; // [rsp+38h] [rbp-C8h] BYREF
+  int v25; // [rsp+38h] [rbp-C8h] BYREF
   HSTRING string; // [rsp+40h] [rbp-C0h] BYREF
   PSRWLOCK SRWLock; // [rsp+48h] [rbp-B8h] BYREF
-  void **v29; // [rsp+50h] [rbp-B0h] BYREF
-  int v30; // [rsp+58h] [rbp-A8h] BYREF
-  char v31; // [rsp+5Ch] [rbp-A4h]
-  _BYTE v32[32]; // [rsp+60h] [rbp-A0h] BYREF
-  int v33; // [rsp+80h] [rbp-80h] BYREF
-  const char *v34; // [rsp+88h] [rbp-78h]
-  LPVOID v35; // [rsp+90h] [rbp-70h]
-  char v36; // [rsp+98h] [rbp-68h]
-  int v37; // [rsp+A0h] [rbp-60h]
-  __int128 v38; // [rsp+A8h] [rbp-58h]
-  __int128 v39; // [rsp+B8h] [rbp-48h]
-  __int128 v40; // [rsp+C8h] [rbp-38h]
-  __int128 v41; // [rsp+D8h] [rbp-28h]
-  __int128 v42; // [rsp+E8h] [rbp-18h]
-  __int128 v43; // [rsp+F8h] [rbp-8h]
-  __int128 v44; // [rsp+108h] [rbp+8h]
-  __int128 v45; // [rsp+118h] [rbp+18h]
-  __int128 v46; // [rsp+128h] [rbp+28h]
-  __int64 v47; // [rsp+138h] [rbp+38h]
+  void **v28; // [rsp+50h] [rbp-B0h] BYREF
+  int v29; // [rsp+58h] [rbp-A8h] BYREF
+  char v30; // [rsp+5Ch] [rbp-A4h]
+  _BYTE v31[32]; // [rsp+60h] [rbp-A0h] BYREF
+  int v32; // [rsp+80h] [rbp-80h] BYREF
+  const char *v33; // [rsp+88h] [rbp-78h]
+  LPVOID v34; // [rsp+90h] [rbp-70h]
+  char v35; // [rsp+98h] [rbp-68h]
+  int v36; // [rsp+A0h] [rbp-60h]
+  __int128 v37; // [rsp+A8h] [rbp-58h]
+  __int128 v38; // [rsp+B8h] [rbp-48h]
+  __int128 v39; // [rsp+C8h] [rbp-38h]
+  __int128 v40; // [rsp+D8h] [rbp-28h]
+  __int128 v41; // [rsp+E8h] [rbp-18h]
+  __int128 v42; // [rsp+F8h] [rbp-8h]
+  __int128 v43; // [rsp+108h] [rbp+8h]
+  __int128 v44; // [rsp+118h] [rbp+18h]
+  __int128 v45; // [rsp+128h] [rbp+28h]
+  __int64 v46; // [rsp+138h] [rbp+38h]
   LPVOID lpMem[2]; // [rsp+140h] [rbp+40h]
-  int v49; // [rsp+150h] [rbp+50h]
-  __int64 v50; // [rsp+158h] [rbp+58h]
-  int *v51; // [rsp+160h] [rbp+60h]
+  int v48; // [rsp+150h] [rbp+50h]
+  __int64 v49; // [rsp+158h] [rbp+58h]
+  int *v50; // [rsp+160h] [rbp+60h]
   void *Block; // [rsp+168h] [rbp+68h] BYREF
-  _QWORD v53[3]; // [rsp+170h] [rbp+70h] BYREF
-  int v54; // [rsp+188h] [rbp+88h]
-  int *v55; // [rsp+190h] [rbp+90h]
-  char v56; // [rsp+198h] [rbp+98h]
+  _QWORD v52[3]; // [rsp+170h] [rbp+70h] BYREF
+  int v53; // [rsp+188h] [rbp+88h]
+  int *v54; // [rsp+190h] [rbp+90h]
+  char v55; // [rsp+198h] [rbp+98h]
   wil::details::in1diag3 *retaddr; // [rsp+1C8h] [rbp+C8h]
 
+  v29 = 0;
   v30 = 0;
-  v31 = 0;
+  v35 = 0;
+  v32 = 0;
+  v33 = "BackgroundChooseFitGetValue";
+  v34 = 0LL;
   v36 = 0;
-  v33 = 0;
-  v34 = "BackgroundChooseFitGetValue";
-  v35 = 0LL;
-  v37 = 0;
   *(_OWORD *)lpMem = 0LL;
+  v37 = 0LL;
   v38 = 0LL;
   v39 = 0LL;
   v40 = 0LL;
@@ -100,19 +100,18 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseFit::GetValu
   v44 = 0LL;
   v45 = 0LL;
   v46 = 0LL;
-  v47 = 0LL;
-  v49 = 1;
-  v50 = 0LL;
-  v51 = &v30;
+  v48 = 1;
+  v49 = 0LL;
+  v50 = &v29;
   Block = 0LL;
-  v53[0] = 0LL;
-  v53[1] = &v29;
-  v53[2] = 0LL;
-  v54 = 0;
-  v55 = &v33;
-  v56 = 0;
-  v29 = &PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::`vftable';
-  PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::StartActivity((PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue *)&v29);
+  v52[0] = 0LL;
+  v52[1] = &v28;
+  v52[2] = 0LL;
+  v53 = 0;
+  v54 = &v32;
+  v55 = 0;
+  v28 = &PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::`vftable';
+  PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::StartActivity((PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue *)&v28);
   *a2 = 0LL;
   ppv = 0LL;
   v3 = CoCreateInstance(&CLSID_DesktopWallpaper, 0LL, 4u, &GUID_b92b56a9_8b55_4e14_9a89_0199bbb6f93b, &ppv);
@@ -126,13 +125,13 @@ __int64 __fastcall SystemSettings::Personalization::BackgroundChooseFit::GetValu
       (const char *)(unsigned int)v3);
 LABEL_3:
     Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
-    PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::~BackgroundChooseFitGetValue((PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue *)&v29);
+    PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::~BackgroundChooseFitGetValue((PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue *)&v28);
     return v4;
   }
-  v26 = 3;
+  v25 = 3;
   v4 = -2147467259;
   if ( !ppv
-    || (v4 = (*(__int64 (__fastcall **)(LPVOID, int *))(*(_QWORD *)ppv + 88LL))(ppv, &v26), (v4 & 0x80000000) != 0) )
+    || (v4 = (*(__int64 (__fastcall **)(LPVOID, int *))(*(_QWORD *)ppv + 88LL))(ppv, &v25), (v4 & 0x80000000) != 0) )
   {
     wil::details::in1diag3::Return_Hr(
       retaddr,
@@ -145,14 +144,14 @@ LABEL_3:
       ppv = 0LL;
       (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v14 + 16LL))(v14);
     }
-    v29 = &PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::`vftable';
+    v28 = &PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::`vftable';
     v15 = 1;
     if ( !Block )
     {
       goto LABEL_25;
     }
     wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
-      (__int64)&v29,
+      (__int64)&v28,
       &SRWLock);
     if ( !Block || *(_DWORD *)Block != 1 )
     {
@@ -166,9 +165,9 @@ LABEL_3:
     if ( v15 )
     {
 LABEL_25:
-      if ( *v51 == 1 )
+      if ( *v50 == 1 )
       {
-        v16 = v51[22];
+        v16 = v50[22];
         LODWORD(string) = v16;
         v17 = -2147024322;
         if ( v16 < 0 )
@@ -176,15 +175,15 @@ LABEL_25:
           v17 = v16;
         }
         wil::ActivityBase<CorpDeviceManagementSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<CorpDeviceManagementSettingsLogging,_TlgReflectorTag_Param0IsProviderType>::SetStopResult(
-          (__int64)v51,
+          (__int64)v50,
           v17,
           (int *)&string);
-        ((void (__fastcall *)(void ***))v29[1])(&v29);
+        ((void (__fastcall *)(void ***))v28[1])(&v28);
       }
     }
-    if ( v54 )
+    if ( v53 )
     {
-      wil::details::ThreadFailureCallbackHolder::StopWatching((wil::details::ThreadFailureCallbackHolder *)v53);
+      wil::details::ThreadFailureCallbackHolder::StopWatching((wil::details::ThreadFailureCallbackHolder *)v52);
     }
     if ( Block )
     {
@@ -209,26 +208,26 @@ LABEL_25:
       }
       *(_OWORD *)lpMem = 0LL;
     }
-    if ( v36 )
+    if ( v35 )
     {
-      v21 = v35;
+      v21 = v34;
       v22 = GetProcessHeap();
       HeapFree(v22, 0, v21);
-      v36 = 0;
+      v35 = 0;
     }
-    v35 = 0LL;
-    if ( v30 == 1 )
+    v34 = 0LL;
+    if ( v29 == 1 )
     {
-      v30 = 2;
+      v29 = 2;
       v23 = PersonalizeSettingsLogging::Provider();
-      _tlgWriteActivityAutoStop<35184372088832,5>(v23, (__int64)v32, v24);
+      _tlgWriteActivityAutoStop<35184372088832,5>(v23, (__int64)v31);
     }
     return v4;
   }
   v5 = 0;
   for ( i = (int *)&unk_18036D718; (__int64)i < (__int64)&dword_18036D730; ++i )
   {
-    if ( v26 == *i )
+    if ( v25 == *i )
     {
       WindowsDeleteString(0LL);
       string = 0LL;
@@ -257,11 +256,11 @@ LABEL_25:
           (const char *)(unsigned int)v11);
         WindowsDeleteString(v10);
         Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
-        PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::~BackgroundChooseFitGetValue((PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue *)&v29);
+        PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::~BackgroundChooseFitGetValue((PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue *)&v28);
         return v12;
       }
       PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::FitTypeEvent<unsigned short const * &>(
-        (__int64)&v29,
+        (__int64)&v28,
         (const WCHAR **)v7);
       WindowsDeleteString(v10);
       break;
@@ -269,9 +268,9 @@ LABEL_25:
     ++v5;
   }
   wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
-    (__int64 *)&v29,
+    (__int64 *)&v28,
     0);
   Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
-  PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::~BackgroundChooseFitGetValue((PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue *)&v29);
+  PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue::~BackgroundChooseFitGetValue((PersonalizeSettingsTelemetry::BackgroundChooseFitGetValue *)&v28);
   return 0LL;
 }

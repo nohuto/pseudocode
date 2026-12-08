@@ -24,7 +24,7 @@ void __fastcall CMouseProcessor::PostMouseMoveToQ(
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 5600);
   }
   v6 = (unsigned int *)&this[442];
-  CMouseProcessor::MouseMoveTimes::EnsureMoveTime(this + 442, (__int64)a2);
+  CMouseProcessor::MouseMoveTimes::EnsureMoveTime(this + 442);
   if ( qword_1C028D490
     && (unsigned int)qword_1C028D490(*((_QWORD *)a2 + 12))
     && (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)a2 + 12) + 432LL) + 856LL) + 100LL) & 2) != 0 )

@@ -13,15 +13,14 @@
 __int64 __fastcall PopDirectedDripsNotifyResiliencyCompletionWorker(__int64 a1)
 {
   unsigned __int64 *v1; // rbx
-  unsigned int v3; // esi
+  int v3; // esi
   __int64 *v4; // rax
   __int64 *v5; // rbp
   __int64 result; // rax
-  __int64 v7; // rcx
 
   v1 = (unsigned __int64 *)(a1 + 160);
   v3 = 0;
-  v4 = KeAbPreAcquire(a1 + 160, 0LL, 0LL);
+  v4 = KeAbPreAcquire(a1 + 160, 0LL);
   v5 = v4;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v1, 0LL) )
   {
@@ -45,7 +44,7 @@ __int64 __fastcall PopDirectedDripsNotifyResiliencyCompletionWorker(__int64 a1)
   result = KeAbPostRelease((ULONG_PTR)v1);
   if ( v3 )
   {
-    return PopPdcCompleteResiliencyCallback(v7, v3);
+    return PopPdcCompleteResiliencyCallback();
   }
   return result;
 }

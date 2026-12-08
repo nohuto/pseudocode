@@ -25,21 +25,19 @@ struct _KPRCB *__fastcall MiCopyMemoryPagefileData(struct _KPRCB *a1, __int64 a2
   __int64 v15; // rdx
   struct _KPRCB *result; // rax
   unsigned __int64 v17; // rsi
-  __int64 v18; // rdx
-  unsigned int v19; // edi
   int ProtectionPfnCompatible; // eax
-  __int64 v21; // r9
-  int v22; // eax
-  __int64 v23; // rbx
-  __int64 v24; // rsi
-  __int64 v25; // rcx
+  __int64 v19; // r9
+  int v20; // eax
+  __int64 v21; // rbx
+  __int64 v22; // rsi
+  __int64 v23; // rcx
   struct _KPRCB *i; // [rsp+20h] [rbp-48h]
-  __int128 v27; // [rsp+28h] [rbp-40h] BYREF
-  _QWORD *v28; // [rsp+38h] [rbp-30h]
+  __int128 v25; // [rsp+28h] [rbp-40h] BYREF
+  _QWORD *v26; // [rsp+38h] [rbp-30h]
 
-  v28 = 0LL;
+  v26 = 0LL;
   v7 = a2;
-  v27 = 0LL;
+  v25 = 0LL;
   if ( a2 && (v9 = MiReservePtes(&qword_140E369E8, (unsigned int)a4), (v10 = v9) != 0) )
   {
     ValidPte = MiMakeValidPte(v9, -1LL, (a5 != 0 ? 1 : 4) | 0xA0000000);
@@ -72,30 +70,26 @@ struct _KPRCB *__fastcall MiCopyMemoryPagefileData(struct _KPRCB *a1, __int64 a2
     result = (struct _KPRCB *)((char *)a1 + 8 * a4);
     for ( i = result; a1 < i; ++a3 )
     {
-      MiGetPteMappingSet(0LL, 2LL, &v27);
-      v17 = (unsigned __int64)v28;
-      v18 = 48LL * *(_QWORD *)&a1->MxCsr - 0x220000000000LL;
-      v19 = 1;
-      if ( (*(_DWORD *)(v18 + 32) & 0xC00000) != 0x400000 )
-      {
-        v19 = -1;
-      }
-      ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(a5 != 0 ? 4 : 1, v18);
-      *(_QWORD *)v17 = MiMakeValidPte(v17, v21, ProtectionPfnCompatible | 0xA0000000);
-      v22 = MiMakeProtectionPfnCompatible(a5 != 0 ? 1 : 4, 48 * a3 - 0x220000000000LL);
-      *(_QWORD *)(v17 + 8) = MiMakeValidPte(v17 + 8, a3, v22 | 0xA0000000);
-      v23 = (__int64)((v17 + 8) << 25) >> 16;
-      v24 = (__int64)(v17 << 25) >> 16;
-      v25 = v24;
+      MiGetPteMappingSet(0LL, 2LL, &v25);
+      v17 = (unsigned __int64)v26;
+      ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(
+                                  a5 != 0 ? 4 : 1,
+                                  48LL * *(_QWORD *)&a1->MxCsr - 0x220000000000LL);
+      *(_QWORD *)v17 = MiMakeValidPte(v17, v19, ProtectionPfnCompatible | 0xA0000000);
+      v20 = MiMakeProtectionPfnCompatible(a5 != 0 ? 1 : 4, 48 * a3 - 0x220000000000LL);
+      *(_QWORD *)(v17 + 8) = MiMakeValidPte(v17 + 8, a3, v20 | 0xA0000000);
+      v21 = (__int64)((v17 + 8) << 25) >> 16;
+      v22 = (__int64)(v17 << 25) >> 16;
+      v23 = v22;
       if ( !a5 )
       {
-        v25 = v23;
-        v23 = v24;
+        v23 = v21;
+        v21 = v22;
       }
-      KeCopyPageNoOverride(v25, v23, v19);
-      *v28 = 0LL;
-      v28[1] = 0LL;
-      result = MiReturnPteMappingSet((__int64)&v27);
+      KeCopyPageNoOverride(v23, v21);
+      *v26 = 0LL;
+      v26[1] = 0LL;
+      result = MiReturnPteMappingSet((__int64)&v25);
       a1 = (struct _KPRCB *)((char *)a1 + 8);
     }
   }

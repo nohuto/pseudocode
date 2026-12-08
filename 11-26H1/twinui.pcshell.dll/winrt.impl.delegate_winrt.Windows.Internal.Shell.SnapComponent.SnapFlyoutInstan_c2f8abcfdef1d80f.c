@@ -15,31 +15,27 @@ __int64 __fastcall winrt::impl::delegate<winrt::Windows::Internal::Shell::SnapCo
         char a3)
 {
   __int64 v4; // rbx
-  __int64 v5; // rdx
-  __int64 v6; // r8
+  __int64 v5; // r8
   __int64 result; // rax
-  struct IUnknown v8; // [rsp+30h] [rbp+8h] BYREF
-  __int64 v9; // [rsp+38h] [rbp+10h] BYREF
+  struct IUnknown v7; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+38h] [rbp+10h] BYREF
 
-  v9 = a2;
+  v8 = a2;
   v4 = a1 + 16;
-  winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)(a1 + 16), &v8);
+  winrt::weak_ref<SnapFlyoutHost>::get((__int64 *)(a1 + 16), &v7);
   try
   {
-    if ( v8.lpVtbl )
+    if ( v7.lpVtbl )
     {
-      LOBYTE(v6) = a3;
-      (*(void (__fastcall **)(char *, __int64 *, __int64))(v4 + 8))((char *)v8.lpVtbl + *(int *)(v4 + 16), &v9, v6);
+      LOBYTE(v5) = a3;
+      (*(void (__fastcall **)(char *, __int64 *, __int64))(v4 + 8))((char *)v7.lpVtbl + *(int *)(v4 + 16), &v8, v5);
     }
-    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-      &v8,
-      v5,
-      v6);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(&v7);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v8);
+    return (unsigned int)*winrt::to_hresult(&v7);
   }
   return result;
 }

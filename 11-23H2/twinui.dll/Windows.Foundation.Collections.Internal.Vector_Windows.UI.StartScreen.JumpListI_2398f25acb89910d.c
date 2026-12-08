@@ -23,20 +23,19 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::U
   __int64 v9; // r9
   __m128i *v10; // rcx
   unsigned int v11; // r9d
-  unsigned int v12; // edx
-  __int64 v13; // r8
-  RTL_SRWLOCK *v14; // rcx
-  __int64 v16; // [rsp+20h] [rbp-20h]
-  __m128i v17; // [rsp+30h] [rbp-10h]
-  int v18; // [rsp+70h] [rbp+30h] BYREF
-  RTL_SRWLOCK *v19; // [rsp+88h] [rbp+48h] BYREF
+  unsigned int v12; // r8d
+  RTL_SRWLOCK *v13; // rcx
+  __int64 v15; // [rsp+20h] [rbp-20h]
+  __m128i v16; // [rsp+30h] [rbp-10h]
+  int v17; // [rsp+70h] [rbp+30h] BYREF
+  RTL_SRWLOCK *v18; // [rsp+88h] [rbp+48h] BYREF
 
-  v18 = 0;
+  v17 = 0;
   v6 = 0LL;
-  v17.m128i_i8[8] = 0;
-  XWinRT::SerializingLockPolicy::Write(&v19, (RTL_SRWLOCK *)(a1 + 104), &v18);
-  v7 = v18;
-  if ( v18 >= 0 )
+  v16.m128i_i8[8] = 0;
+  XWinRT::SerializingLockPolicy::Write(&v18, (RTL_SRWLOCK *)(a1 + 104), &v17);
+  v7 = v17;
+  if ( v17 >= 0 )
   {
     v8 = (unsigned int *)(a1 + 72);
     if ( a3 )
@@ -50,7 +49,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::U
     }
     if ( v7 >= 0 )
     {
-      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v18, *(unsigned __int8 *)(a1 + 125), a1 + 128);
+      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v17, *(unsigned __int8 *)(a1 + 125), a1 + 128);
       v7 = 0;
       v9 = *(_QWORD *)(a1 + 88);
       v10 = (__m128i *)(v9 + 16LL * a2);
@@ -58,7 +57,7 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::U
       {
         --*(_DWORD *)(a1 + 80);
       }
-      v17 = *v10;
+      v16 = *v10;
       if ( a2 < *v8 - 1
         && memmove_s(v10, 16LL * (*v8 - a2 - 1), (const void *const)(v9 + 16LL * (a2 + 1)), 16LL * (*v8 - a2 - 1)) )
       {
@@ -70,37 +69,34 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::U
         ++*(_DWORD *)(a1 + 120);
         --*v8;
         v11 = *(_DWORD *)(a1 + 76);
-        v12 = v11 / 3;
         if ( *v8 < v11 / 3 )
         {
-          v13 = 1LL;
-          if ( v11 - 1 >= v11 - v12 )
+          v12 = 1;
+          if ( v11 - 1 >= v11 - v11 / 3 )
           {
-            v13 = v12;
+            v12 = v11 / 3;
           }
           v7 = Windows::Foundation::Collections::Internal::Vector<Windows::UI::StartScreen::JumpListItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::UI::StartScreen::JumpListItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::UI::StartScreen::JumpListItem *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::UI::StartScreen::JumpListItem *,0,1,0>>::ResizeStorage(
                  a1,
-                 v11 - (unsigned int)v13,
-                 v13,
-                 v11 - (unsigned int)v13);
+                 v11 - v12);
         }
       }
-      v6 = (volatile signed __int32 *)v17.m128i_i64[0];
+      v6 = (volatile signed __int32 *)v16.m128i_i64[0];
     }
   }
-  if ( v19 )
+  if ( v18 )
   {
-    v14 = v19 + 1;
-    if ( LODWORD(v19->Ptr) == 1 )
+    v13 = v18 + 1;
+    if ( LODWORD(v18->Ptr) == 1 )
     {
-      LODWORD(v14->Ptr) += 0x10000000;
+      LODWORD(v13->Ptr) += 0x10000000;
     }
     else
     {
-      ReleaseSRWLockExclusive(v14);
+      ReleaseSRWLockExclusive(v13);
     }
   }
-  if ( v17.m128i_i8[8] )
+  if ( v16.m128i_i8[8] )
   {
     XWinRT::detail::GitStorageType<IInspectable>::ReferencedGitCookie::Release(v6);
   }
@@ -110,13 +106,13 @@ __int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::U
   }
   if ( v7 >= 0 )
   {
-    LODWORD(v16) = a2;
+    LODWORD(v15) = a2;
     return (unsigned int)Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::Feedback::FeedbackItem *,0,1,0>::RaiseEvent(
-                           (unsigned __int8)v18,
+                           (unsigned __int8)v17,
                            *(unsigned __int8 *)(a1 + 124),
                            a1,
                            2LL,
-                           v16);
+                           v15);
   }
   return (unsigned int)v7;
 }

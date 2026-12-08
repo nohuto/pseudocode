@@ -133,6 +133,6 @@ void __fastcall SMKM_STORE<SM_TRAITS>::SmStCleanup(__int64 a1)
   SmFpCleanup(a1 + 6608);
   if ( (*(_BYTE *)(a1 + 6021) & 0x10) != 0 )
   {
-    SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), *(unsigned int *)(a1 + 6208), 1, 1LL);
+    SmAcquireReleaseCharges(*(_QWORD *)(a1 + 6728), *(unsigned int *)(a1 + 6208), 1, 1);
   }
 }

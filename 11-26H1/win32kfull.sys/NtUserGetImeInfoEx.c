@@ -12,88 +12,87 @@
 
 __int64 __fastcall NtUserGetImeInfoEx(volatile void *a1, int a2)
 {
-  int v3; // edx
-  int v4; // ecx
-  __int64 v5; // r8
-  _OWORD *v6; // rax
-  wchar_t *v7; // rcx
-  __int64 v8; // rdi
-  __int64 v9; // rdx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  _OWORD *v5; // rax
+  wchar_t *v6; // rcx
+  __int64 v7; // rdi
+  __int64 v8; // rdx
   __int64 CurrentProcessWin32Process; // rax
-  __int64 v11; // rcx
+  __int64 v10; // rcx
   int ImeInfo; // ebx
-  _OWORD *v13; // rcx
-  wchar_t *v14; // rdx
-  __int64 v17[3]; // [rsp+28h] [rbp-190h] BYREF
-  wchar_t v18[176]; // [rsp+40h] [rbp-178h] BYREF
+  _OWORD *v12; // rcx
+  wchar_t *v13; // rdx
+  __int64 v16[3]; // [rsp+28h] [rbp-190h] BYREF
+  wchar_t v17[176]; // [rsp+40h] [rbp-178h] BYREF
 
-  memset_0(v18, 0, sizeof(v18));
-  EnterLeaveCritShared::EnterLeaveCritShared(v17, 1LL);
-  if ( (**(_DWORD **)(W32GetUserSessionState(v4, v3, v5) + 21040) & 4) != 0 )
+  memset_0(v17, 0, sizeof(v17));
+  EnterLeaveCritShared::EnterLeaveCritShared(v16, 1LL);
+  if ( (**(_DWORD **)(W32GetUserSessionState(v4, v3) + 21040) & 4) != 0 )
   {
     ProbeForWrite(a1, 0x160uLL, 1u);
-    v6 = a1;
-    v7 = v18;
+    v5 = a1;
+    v6 = v17;
+    v7 = 2LL;
     v8 = 2LL;
-    v9 = 2LL;
     do
     {
-      *(_OWORD *)v7 = *v6;
-      *((_OWORD *)v7 + 1) = v6[1];
-      *((_OWORD *)v7 + 2) = v6[2];
-      *((_OWORD *)v7 + 3) = v6[3];
-      *((_OWORD *)v7 + 4) = v6[4];
-      *((_OWORD *)v7 + 5) = v6[5];
-      *((_OWORD *)v7 + 6) = v6[6];
-      v7 += 64;
-      *((_OWORD *)v7 - 1) = v6[7];
-      v6 += 8;
-      --v9;
-    }
-    while ( v9 );
-    *(_OWORD *)v7 = *v6;
-    *((_OWORD *)v7 + 1) = v6[1];
-    *((_OWORD *)v7 + 2) = v6[2];
-    *((_OWORD *)v7 + 3) = v6[3];
-    *((_OWORD *)v7 + 4) = v6[4];
-    *((_OWORD *)v7 + 5) = v6[5];
-    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v7);
-    v11 = CurrentProcessWin32Process;
-    if ( CurrentProcessWin32Process )
-    {
-      v11 = ((unsigned __int128)-(__int128)*(unsigned __int64 *)CurrentProcessWin32Process >> 64) & CurrentProcessWin32Process;
-    }
-    ImeInfo = GetImeInfoEx(*(_QWORD *)(v11 + 672), v18, a2);
-    LODWORD(v17[0]) = ImeInfo;
-    v13 = a1;
-    v14 = v18;
-    do
-    {
-      *v13 = *(_OWORD *)v14;
-      v13[1] = *((_OWORD *)v14 + 1);
-      v13[2] = *((_OWORD *)v14 + 2);
-      v13[3] = *((_OWORD *)v14 + 3);
-      v13[4] = *((_OWORD *)v14 + 4);
-      v13[5] = *((_OWORD *)v14 + 5);
-      v13[6] = *((_OWORD *)v14 + 6);
-      v13 += 8;
-      *(v13 - 1) = *((_OWORD *)v14 + 7);
-      v14 += 64;
+      *(_OWORD *)v6 = *v5;
+      *((_OWORD *)v6 + 1) = v5[1];
+      *((_OWORD *)v6 + 2) = v5[2];
+      *((_OWORD *)v6 + 3) = v5[3];
+      *((_OWORD *)v6 + 4) = v5[4];
+      *((_OWORD *)v6 + 5) = v5[5];
+      *((_OWORD *)v6 + 6) = v5[6];
+      v6 += 64;
+      *((_OWORD *)v6 - 1) = v5[7];
+      v5 += 8;
       --v8;
     }
     while ( v8 );
-    *v13 = *(_OWORD *)v14;
-    v13[1] = *((_OWORD *)v14 + 1);
-    v13[2] = *((_OWORD *)v14 + 2);
-    v13[3] = *((_OWORD *)v14 + 3);
-    v13[4] = *((_OWORD *)v14 + 4);
-    v13[5] = *((_OWORD *)v14 + 5);
+    *(_OWORD *)v6 = *v5;
+    *((_OWORD *)v6 + 1) = v5[1];
+    *((_OWORD *)v6 + 2) = v5[2];
+    *((_OWORD *)v6 + 3) = v5[3];
+    *((_OWORD *)v6 + 4) = v5[4];
+    *((_OWORD *)v6 + 5) = v5[5];
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v6);
+    v10 = CurrentProcessWin32Process;
+    if ( CurrentProcessWin32Process )
+    {
+      v10 = ((unsigned __int128)-(__int128)*(unsigned __int64 *)CurrentProcessWin32Process >> 64) & CurrentProcessWin32Process;
+    }
+    ImeInfo = GetImeInfoEx(*(_QWORD *)(v10 + 672), v17, a2);
+    LODWORD(v16[0]) = ImeInfo;
+    v12 = a1;
+    v13 = v17;
+    do
+    {
+      *v12 = *(_OWORD *)v13;
+      v12[1] = *((_OWORD *)v13 + 1);
+      v12[2] = *((_OWORD *)v13 + 2);
+      v12[3] = *((_OWORD *)v13 + 3);
+      v12[4] = *((_OWORD *)v13 + 4);
+      v12[5] = *((_OWORD *)v13 + 5);
+      v12[6] = *((_OWORD *)v13 + 6);
+      v12 += 8;
+      *(v12 - 1) = *((_OWORD *)v13 + 7);
+      v13 += 64;
+      --v7;
+    }
+    while ( v7 );
+    *v12 = *(_OWORD *)v13;
+    v12[1] = *((_OWORD *)v13 + 1);
+    v12[2] = *((_OWORD *)v13 + 2);
+    v12[3] = *((_OWORD *)v13 + 3);
+    v12[4] = *((_OWORD *)v13 + 4);
+    v12[5] = *((_OWORD *)v13 + 5);
   }
   else
   {
     UserSetLastError(120);
     ImeInfo = 0;
   }
-  UserSessionSwitchLeaveCrit(v13, v14);
+  UserSessionSwitchLeaveCrit(v12, v13);
   return ImeInfo;
 }

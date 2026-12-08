@@ -22,12 +22,10 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::GetDev
 {
   __int64 v5; // rbx
   __int64 v6; // rdi
-  __int64 v7; // rax
-  __int64 v8; // rdx
-  const wchar_t *v9; // rax
-  const wchar_t *v10; // r8
+  const wchar_t *v7; // rax
+  const wchar_t *v8; // r8
   __int64 result; // rax
-  const char *v13; // r9
+  const char *v11; // r9
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
   v6 = *((_QWORD *)&xmmword_1803A2430 + 1);
@@ -38,9 +36,9 @@ __int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::GetDev
   }
   do
   {
-    v7 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
-    v9 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v5, v8, v7);
-    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v9, *(_QWORD *)(v5 + 16), v10, *(_QWORD *)(a2 + 16)) )
+    std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a2);
+    v7 = (const wchar_t *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v5);
+    if ( std::_Traits_equal<std::char_traits<unsigned short>>(v7, *(_QWORD *)(v5 + 16), v8, *(_QWORD *)(a2 + 16)) )
     {
       break;
     }
@@ -73,7 +71,7 @@ LABEL_5:
                              retaddr,
                              (void *)0x67B,
                              (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
-                             v13);
+                             v11);
     }
   }
   return result;

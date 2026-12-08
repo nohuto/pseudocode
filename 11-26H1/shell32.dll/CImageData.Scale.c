@@ -20,60 +20,60 @@
  */
 
 // Hidden C++ exception states: #wind=1
-__int64 __fastcall CImageData::Scale(__int64 a1, unsigned int a2, unsigned int a3, unsigned int a4)
+__int64 __fastcall CImageData::Scale(__int64 a1, unsigned int a2, unsigned int a3)
 {
-  __int64 v8; // rcx
-  int v9; // ebx
-  Gdiplus::Image *v11; // rsi
-  int v12; // ebx
-  int v13; // eax
+  __int64 v6; // rcx
+  int v7; // ebx
+  Gdiplus::Image *v9; // rsi
+  int v10; // ebx
+  int v11; // eax
   int Height; // ebx
   int Width; // eax
-  Gdiplus::Bitmap *v16; // rax
-  Gdiplus::Bitmap *v17; // rax
-  Gdiplus::Bitmap *v18; // r14
-  int v19; // ebx
-  int v20; // eax
-  __int64 v21; // rdx
-  __int64 v22; // r8
-  int v23; // eax
-  CImageData *v24; // rcx
-  struct Image *v25; // rdx
-  __int64 v26; // [rsp+38h] [rbp-90h]
-  __int64 v27; // [rsp+40h] [rbp-88h]
-  Gdiplus::Bitmap *v28; // [rsp+60h] [rbp-68h] BYREF
-  unsigned int v29; // [rsp+68h] [rbp-60h]
-  unsigned int v30; // [rsp+6Ch] [rbp-5Ch]
-  __int64 v31[2]; // [rsp+70h] [rbp-58h] BYREF
+  Gdiplus::Bitmap *v14; // rax
+  Gdiplus::Bitmap *v15; // rax
+  Gdiplus::Bitmap *v16; // r14
+  int v17; // ebx
+  int v18; // eax
+  __int64 v19; // rdx
+  __int64 v20; // r8
+  int v21; // eax
+  CImageData *v22; // rcx
+  struct Image *v23; // rdx
+  __int64 v24; // [rsp+38h] [rbp-90h]
+  __int64 v25; // [rsp+40h] [rbp-88h]
+  Gdiplus::Bitmap *v26; // [rsp+60h] [rbp-68h] BYREF
+  unsigned int v27; // [rsp+68h] [rbp-60h]
+  unsigned int v28; // [rsp+6Ch] [rbp-5Ch]
+  __int64 v29[2]; // [rsp+70h] [rbp-58h] BYREF
 
-  v9 = CImageData::_EnsureImage((CImageData *)a1);
-  if ( v9 < 0 )
+  v7 = CImageData::_EnsureImage((CImageData *)a1);
+  if ( v7 < 0 )
   {
     goto LABEL_28;
   }
-  if ( *(_DWORD *)(v8 + 128) )
+  if ( *(_DWORD *)(v6 + 128) )
   {
     return 2147745793LL;
   }
-  v11 = *(Gdiplus::Image **)(v8 + 112);
-  if ( !v11 )
+  v9 = *(Gdiplus::Image **)(v6 + 112);
+  if ( !v9 )
   {
-    v11 = *(Gdiplus::Image **)(v8 + 104);
+    v9 = *(Gdiplus::Image **)(v6 + 104);
   }
   if ( a3 )
   {
     if ( !a2 )
     {
-      Height = Gdiplus::Image::GetHeight(v11);
-      Width = Gdiplus::Image::GetWidth(v11);
+      Height = Gdiplus::Image::GetHeight(v9);
+      Width = Gdiplus::Image::GetWidth(v9);
       a2 = MulDiv(Width, a3, Height);
     }
   }
   else
   {
-    v12 = Gdiplus::Image::GetWidth(v11);
-    v13 = Gdiplus::Image::GetHeight(v11);
-    a3 = MulDiv(v13, a2, v12);
+    v10 = Gdiplus::Image::GetWidth(v9);
+    v11 = Gdiplus::Image::GetHeight(v9);
+    a3 = MulDiv(v11, a2, v10);
   }
   if ( a2 <= 1 )
   {
@@ -83,63 +83,63 @@ __int64 __fastcall CImageData::Scale(__int64 a1, unsigned int a2, unsigned int a
   {
     a3 = 1;
   }
-  v16 = (Gdiplus::Bitmap *)GdipAlloc(24LL);
-  v28 = v16;
-  if ( !v16 || (v17 = Gdiplus::Bitmap::Bitmap(v16, a2, a3), (v18 = v17) == 0LL) )
+  v14 = (Gdiplus::Bitmap *)GdipAlloc(24LL);
+  v26 = v14;
+  if ( !v14 || (v15 = Gdiplus::Bitmap::Bitmap(v14, a2, a3), (v16 = v15) == 0LL) )
   {
-    v9 = -2147024882;
+    v7 = -2147024882;
     goto LABEL_28;
   }
-  Gdiplus::Graphics::Graphics((Gdiplus::Graphics *)v31, v17);
-  Gdiplus::Graphics::SetInterpolationMode((__int64)v31, a4);
-  v19 = Gdiplus::Image::GetHeight(v11);
-  v28 = 0LL;
-  v29 = a2;
-  v30 = a3;
-  v20 = Gdiplus::Image::GetWidth(v11);
+  Gdiplus::Graphics::Graphics((Gdiplus::Graphics *)v29, v15);
+  Gdiplus::Graphics::SetInterpolationMode((__int64)v29);
+  v17 = Gdiplus::Image::GetHeight(v9);
+  v26 = 0LL;
+  v27 = a2;
+  v28 = a3;
+  v18 = Gdiplus::Image::GetWidth(v9);
   if ( (unsigned int)Gdiplus::Graphics::DrawImage(
-                       (__int64)v31,
-                       (__int64)v11,
-                       (unsigned int *)&v28,
+                       (__int64)v29,
+                       (__int64)v9,
+                       (unsigned int *)&v26,
                        0,
                        0,
-                       v20,
-                       v19,
-                       v26,
-                       v27,
+                       v18,
+                       v17,
+                       v24,
+                       v25,
                        (__int64)CImageData::QueryAbort,
                        a1) )
   {
-    v9 = -2147467259;
+    v7 = -2147467259;
   }
   else
   {
     if ( !(unsigned int)CImageData::QueryAbort((_QWORD *)a1) )
     {
-      v9 = 0;
-      Gdiplus::Image::GetVerticalResolution(v11);
-      Gdiplus::Image::GetHorizontalResolution(v11);
-      v23 = GdipBitmapSetResolution(*((_QWORD *)v18 + 1), v21, v22);
-      if ( v23 )
+      v7 = 0;
+      Gdiplus::Image::GetVerticalResolution(v9);
+      Gdiplus::Image::GetHorizontalResolution(v9);
+      v21 = GdipBitmapSetResolution(*((_QWORD *)v16 + 1), v19, v20);
+      if ( v21 )
       {
-        *((_DWORD *)v18 + 4) = v23;
+        *((_DWORD *)v16 + 4) = v21;
       }
-      v25 = *(struct Image **)(a1 + 112);
-      if ( !v25 )
+      v23 = *(struct Image **)(a1 + 112);
+      if ( !v23 )
       {
-        v25 = *(struct Image **)(a1 + 104);
+        v23 = *(struct Image **)(a1 + 104);
       }
-      CImageData::_CopyImageProperties(v24, v25, v18);
-      CImageData::_SetEditImage((CImageData *)a1, v18);
+      CImageData::_CopyImageProperties(v22, v23, v16);
+      CImageData::_SetEditImage((CImageData *)a1, v16);
       *(_DWORD *)(a1 + 124) = 1;
       goto LABEL_26;
     }
-    v9 = -2147467260;
+    v7 = -2147467260;
   }
-  (**(void (__fastcall ***)(Gdiplus::Bitmap *, __int64))v18)(v18, 1LL);
+  (**(void (__fastcall ***)(Gdiplus::Bitmap *, __int64))v16)(v16, 1LL);
 LABEL_26:
-  GdipDeleteGraphics(v31[0]);
+  GdipDeleteGraphics(v29[0]);
 LABEL_28:
   CImageData::_SuspendStream((CImageData *)a1);
-  return (unsigned int)v9;
+  return (unsigned int)v7;
 }

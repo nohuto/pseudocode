@@ -17,7 +17,7 @@ __int64 __fastcall winrt::implements<winrt::Windows::Internal::Shell::DragDropSi
   _QWORD *v6; // [rsp+30h] [rbp+8h] BYREF
 
   v6 = a2;
-  if ( !winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>, a1 - 32) )
+  if ( !winrt::operator==(a2, &winrt::impl::guid_v<IObjectWithSite>) )
   {
     if ( winrt::operator==(v2, &winrt::impl::guid_v<IServiceProvider>) )
     {

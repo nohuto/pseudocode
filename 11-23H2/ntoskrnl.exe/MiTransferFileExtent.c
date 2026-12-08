@@ -80,7 +80,7 @@ __int64 __fastcall MiTransferFileExtent(
   int v48; // r14d
   unsigned __int64 v49; // rax
   int v50; // r11d
-  __int64 v51; // rdx
+  unsigned __int64 v51; // rdx
   int v52; // r8d
   PVOID v53; // r14
   __int64 v54; // rdi
@@ -217,7 +217,7 @@ LABEL_24:
     *v20 = v23;
     if ( v24 )
     {
-      MiWritePteShadow((__int64)v20, v23);
+      MiWritePteShadow((__int64)v20);
     }
     v25 = v69;
     v26 = 1;
@@ -284,7 +284,7 @@ LABEL_37:
       v20[v26] = v28;
       if ( v29 )
       {
-        MiWritePteShadow((__int64)&v20[v26], v28);
+        MiWritePteShadow((__int64)&v20[v26]);
       }
       v25 = v69;
       if ( ++v26 >= v69 )
@@ -397,7 +397,7 @@ LABEL_76:
       *(_QWORD *)v46 = v47;
       if ( v48 )
       {
-        MiWritePteShadow(v46, v47);
+        MiWritePteShadow(v46);
       }
       v44 = (_QWORD *)v66;
       MappedSystemVa = (__int64)((v46 << 25) - v80) >> 16;
@@ -429,7 +429,7 @@ LABEL_86:
     *v44 = v51;
     if ( v52 )
     {
-      MiWritePteShadow((__int64)v44, v51);
+      MiWritePteShadow((__int64)v44);
     }
     if ( a4 == v50 )
     {
@@ -486,7 +486,7 @@ LABEL_107:
       *v44 = v55;
       if ( v56 )
       {
-        MiWritePteShadow((__int64)v44, v55);
+        MiWritePteShadow((__int64)v44);
       }
       ++v44;
       --v54;

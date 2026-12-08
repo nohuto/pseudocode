@@ -54,20 +54,19 @@ void __fastcall JointResize::TagViewWithLogoAsync__ResumeCoro_1(char *a1)
   __int64 (__fastcall *v9)(__int64, char *); // rbx
   int v10; // eax
   int v11; // eax
-  __int64 v12; // rdx
   _QWORD *LogoAsync; // rax
-  __int64 v14; // rcx
-  __int64 v15; // rbx
+  __int64 v13; // rcx
+  __int64 v14; // rbx
   int ImageWithWIC; // eax
-  struct IWICImagingFactory *v17; // rcx
-  enum WICBitmapDitherType v18; // r9d
+  struct IWICImagingFactory *v16; // rcx
+  enum WICBitmapDitherType v17; // r9d
+  int v18; // eax
   int v19; // eax
   int v20; // eax
-  int v21; // eax
-  struct IWICBitmapSource **v22; // [rsp+20h] [rbp-118h]
+  struct IWICBitmapSource **v21; // [rsp+20h] [rbp-118h]
+  int v22; // [rsp+20h] [rbp-118h]
   int v23; // [rsp+20h] [rbp-118h]
   int v24; // [rsp+20h] [rbp-118h]
-  int v25; // [rsp+20h] [rbp-118h]
   wil::details::in1diag3 *retaddr; // [rsp+138h] [rbp+0h]
 
   try
@@ -101,7 +100,7 @@ void __fastcall JointResize::TagViewWithLogoAsync__ResumeCoro_1(char *a1)
                  (__int64)(a1 + 48),
                  (__int64)v5);
           *((_QWORD *)a1 + 4) = v7;
-          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v7) )
+          if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
           {
             *((_WORD *)a1 + 4) = 4;
             winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::TileCollection>>::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,JointResize *,JointResize::SecondaryViewInfo const &,enum DWMTRANSITION_TARGET>::promise_type>(
@@ -133,7 +132,7 @@ LABEL_10:
                 1274LL,
                 (__int64)"pcshell\\twinui\\jointresize\\lib\\jointresize.cpp",
                 (const char *)(unsigned int)v10,
-                (int)v22);
+                (int)v21);
             }
             v11 = (*(__int64 (__fastcall **)(_QWORD, char *, char *))(**((_QWORD **)a1 + 12) + 112LL))(
                     *((_QWORD *)a1 + 12),
@@ -146,12 +145,10 @@ LABEL_10:
                 1275LL,
                 (__int64)"pcshell\\twinui\\jointresize\\lib\\jointresize.cpp",
                 (const char *)(unsigned int)v11,
-                (int)v22);
+                (int)v21);
             }
             winrt::WindowsUdk::UI::StartScreen::LogoLoadOptions::LogoLoadOptions((winrt::WindowsUdk::UI::StartScreen::LogoLoadOptions *)(a1 + 112));
-            winrt::impl::consume_WindowsUdk_UI_StartScreen_ILogoLoadOptions<winrt::WindowsUdk::UI::StartScreen::ILogoLoadOptions>::RawPixelsPerViewPixel(
-              (_QWORD *)a1 + 14,
-              v12);
+            winrt::impl::consume_WindowsUdk_UI_StartScreen_ILogoLoadOptions<winrt::WindowsUdk::UI::StartScreen::ILogoLoadOptions>::RawPixelsPerViewPixel((_QWORD *)a1 + 14);
             *((_DWORD *)a1 + 30) = 1;
             winrt::impl::consume_WindowsUdk_UI_StartScreen_ILogoLoadOptions<winrt::WindowsUdk::UI::StartScreen::ILogoLoadOptions>::PlateStylePreference(
               (_QWORD *)a1 + 14,
@@ -174,16 +171,16 @@ LABEL_10:
                           (__int64 *)a1 + 11,
                           (_QWORD *)a1 + 19,
                           (_QWORD *)a1 + 14);
-            v15 = std::experimental::coroutine_traits<winrt::fire_and_forget,CStartExperienceManager *>::promise_type::await_transform<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>>(
-                    v14,
+            v14 = std::experimental::coroutine_traits<winrt::fire_and_forget,CStartExperienceManager *>::promise_type::await_transform<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfoCollection>>(
+                    v13,
                     (__int64)(a1 + 160),
                     (__int64)LogoAsync);
-            *((_QWORD *)a1 + 18) = v15;
-            if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready(v15) )
+            *((_QWORD *)a1 + 18) = v14;
+            if ( !winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::await_ready() )
             {
               *((_WORD *)a1 + 4) = 6;
               winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::LogoCandidateWithStream>>::await_suspend<std::experimental::coroutine_traits<winrt::fire_and_forget,JointResize *,JointResize::SecondaryViewInfo const &,enum DWMTRANSITION_TARGET>::promise_type>(
-                v15,
+                v14,
                 (void (__fastcall **)(_QWORD))a1);
               return;
             }
@@ -210,7 +207,7 @@ LABEL_19:
                              *((_QWORD *)a1 + 27),
                              0,
                              (struct IWICBitmapSource **)a1 + 29,
-                             (struct IWICBitmapDecoder *)v22);
+                             (struct IWICBitmapDecoder *)v21);
             if ( ImageWithWIC < 0 )
             {
               wil::details::in1diag3::Throw_Hr(
@@ -218,57 +215,57 @@ LABEL_19:
                 1294LL,
                 (__int64)"pcshell\\twinui\\jointresize\\lib\\jointresize.cpp",
                 (const char *)(unsigned int)ImageWithWIC,
-                v23);
+                v22);
             }
             wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset((__int64 *)a1 + 30);
-            v17 = *(struct IWICImagingFactory **)(*(_QWORD *)(a1 + 289) + 248LL);
+            v16 = *(struct IWICImagingFactory **)(*(_QWORD *)(a1 + 289) + 248LL);
             *((GUID *)a1 + 17) = GUID_WICPixelFormat32bppPBGRA;
-            v19 = ConvertWICBitmapPixelFormat(
-                    v17,
+            v18 = ConvertWICBitmapPixelFormat(
+                    v16,
                     *((struct IWICBitmapSource **)a1 + 29),
                     (struct _GUID *)a1 + 17,
-                    v18,
+                    v17,
                     (struct IWICBitmapSource **)a1 + 30);
-            if ( v19 < 0 )
+            if ( v18 < 0 )
             {
               wil::details::in1diag3::Throw_Hr(
                 retaddr,
                 1295LL,
                 (__int64)"pcshell\\twinui\\jointresize\\lib\\jointresize.cpp",
-                (const char *)(unsigned int)v19,
-                v24);
+                (const char *)(unsigned int)v18,
+                v23);
             }
             wil::details::unique_storage<wil::details::resource_policy<HBITMAP__ *,int (*)(void *),&int DeleteObject(void *),wistd::integral_constant<unsigned __int64,0>,HBITMAP__ *,HBITMAP__ *,0,std::nullptr_t>>::reset(
               (void **)a1 + 28,
               0LL);
-            v20 = Convert32bppWICBitmapSourceToHBITMAP(*((struct IWICBitmapSource **)a1 + 30), (HBITMAP *)a1 + 28);
-            if ( v20 < 0 )
+            v19 = Convert32bppWICBitmapSourceToHBITMAP(*((struct IWICBitmapSource **)a1 + 30), (HBITMAP *)a1 + 28);
+            if ( v19 < 0 )
             {
               wil::details::in1diag3::Throw_Hr(
                 retaddr,
                 1296LL,
                 (__int64)"pcshell\\twinui\\jointresize\\lib\\jointresize.cpp",
-                (const char *)(unsigned int)v20,
-                v24);
+                (const char *)(unsigned int)v19,
+                v23);
             }
             *((_DWORD *)a1 + 62) = 0;
             *((_DWORD *)a1 + 63) = 0;
             *((_DWORD *)a1 + 64) = 1;
             *((_DWORD *)a1 + 65) = 1;
-            v21 = DwmpTransitionBitmap(
+            v20 = DwmpTransitionBitmap(
                     *(_QWORD *)(*(_QWORD *)(a1 + 297) + 16LL),
                     *((_QWORD *)a1 + 28),
                     *(unsigned int *)(a1 + 305),
                     (__int64)(a1 + 248),
                     (__int64)(a1 + 248));
-            if ( v21 < 0 )
+            if ( v20 < 0 )
             {
               wil::details::in1diag3::Throw_Hr(
                 retaddr,
                 1301LL,
                 (__int64)"pcshell\\twinui\\jointresize\\lib\\jointresize.cpp",
-                (const char *)(unsigned int)v21,
-                v25);
+                (const char *)(unsigned int)v20,
+                v24);
             }
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)a1 + 30);
             wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)a1 + 29);

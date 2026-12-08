@@ -31,7 +31,7 @@ char __fastcall DragPreviewTip::_tip_DragThumbnailPreviewTest::serialize<tson::i
   if ( result )
   {
     LOBYTE(v6) = 18;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v6, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)a2, v6);
     result = tson::read_buffer::consume_n(*(tson::read_buffer **)a2, &v10, 4uLL);
     v4 = v10;
   }

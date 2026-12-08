@@ -74,32 +74,30 @@ __int64 __fastcall CHitTestContext::PostSubgraph(CHitTestContext *this, const st
   unsigned int k; // r9d
   _QWORD *v60; // rcx
   CTransform3D *Transform3DEffectNoRef; // rax
-  __int64 v62; // r8
-  __int64 v63; // r9
   CMILMatrix *Matrix; // rax
-  const struct Windows::Foundation::Numerics::float4x4 *v65; // rdx
-  int v66; // eax
-  _BYTE *v67; // rdx
+  const struct Windows::Foundation::Numerics::float4x4 *v63; // rdx
+  int v64; // eax
+  _BYTE *v65; // rdx
   struct CInteraction *InteractionInternal; // rax
-  unsigned __int8 v69; // dl
-  float v70[3]; // [rsp+30h] [rbp-C8h] BYREF
-  float v71; // [rsp+3Ch] [rbp-BCh]
-  float v72; // [rsp+40h] [rbp-B8h]
-  float v73; // [rsp+44h] [rbp-B4h]
-  float v74; // [rsp+4Ch] [rbp-ACh]
-  float v75; // [rsp+60h] [rbp-98h]
-  float v76; // [rsp+64h] [rbp-94h]
-  float v77; // [rsp+6Ch] [rbp-8Ch]
-  bool v78; // [rsp+100h] [rbp+8h] BYREF
-  struct D2D_POINT_2F v79; // [rsp+108h] [rbp+10h] BYREF
-  struct D2D_SIZE_F *v80; // [rsp+110h] [rbp+18h] BYREF
+  unsigned __int8 v67; // dl
+  float v68[3]; // [rsp+30h] [rbp-C8h] BYREF
+  float v69; // [rsp+3Ch] [rbp-BCh]
+  float v70; // [rsp+40h] [rbp-B8h]
+  float v71; // [rsp+44h] [rbp-B4h]
+  float v72; // [rsp+4Ch] [rbp-ACh]
+  float v73; // [rsp+60h] [rbp-98h]
+  float v74; // [rsp+64h] [rbp-94h]
+  float v75; // [rsp+6Ch] [rbp-8Ch]
+  bool v76; // [rsp+100h] [rbp+8h] BYREF
+  struct D2D_POINT_2F v77; // [rsp+108h] [rbp+10h] BYREF
+  struct D2D_SIZE_F *v78; // [rsp+110h] [rbp+18h] BYREF
 
   v3 = (struct D2D_SIZE_F *)*((_QWORD *)this + 2);
   v5 = *(_QWORD *)a2;
   v7 = *((_QWORD *)this + 3);
   *a3 = 1;
   v9 = 0;
-  v80 = v3;
+  v78 = v3;
   v10 = 0LL;
   if ( (*(unsigned __int8 (__fastcall **)(const struct CVisualTree *))(v5 + 184))(a2) )
   {
@@ -232,10 +230,9 @@ LABEL_101:
   }
   if ( *v23 != 1
     || (Transform3DEffectNoRef = CVisual::GetTransform3DEffectNoRef((CVisual *)v3)) == 0LL
-    || (Matrix = CTransform3D::GetMatrix(Transform3DEffectNoRef, v3 + 18, v62, v63),
-        CMILMatrix::IsFacingUser(Matrix, v65)) )
+    || (Matrix = CTransform3D::GetMatrix(Transform3DEffectNoRef, v3 + 18), CMILMatrix::IsFacingUser(Matrix, v63)) )
   {
-    v9 = CVisual::EnsureWorldTransform((CVisual *)v3, a2, (struct CMILMatrix *)v70, 0LL, 0LL);
+    v9 = CVisual::EnsureWorldTransform((CVisual *)v3, a2, (struct CMILMatrix *)v68, 0LL, 0LL);
     if ( (v9 & 0x80000000) != 0 )
     {
       MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v9, 0x10Cu, 0LL);
@@ -243,32 +240,32 @@ LABEL_101:
     }
     v24 = *((float *)this + 20);
     v25 = *((float *)this + 21);
-    v26 = (float)(v71 * v24) - v70[0];
-    v27 = (float)(v74 * v24) - v72;
-    v28 = (float)(v74 * v25) - v73;
-    v29 = (float)(v71 * v25) - v70[1];
+    v26 = (float)(v69 * v24) - v68[0];
+    v27 = (float)(v72 * v24) - v70;
+    v28 = (float)(v72 * v25) - v71;
+    v29 = (float)(v69 * v25) - v68[1];
     if ( (float)(v26 * v28) != (float)(v27 * v29) )
     {
       v30 = (float)(v26 * v28) - (float)(v27 * v29);
       v31 = *((unsigned __int8 *)this + 216);
-      v78 = 0;
+      v76 = 0;
       LOBYTE(v31) = v31 & 1;
-      v32 = (float)(v77 * v24) - v75;
-      v33 = (float)(v77 * v25) - v76;
-      v79.y = (float)((float)(v32 * v29) - (float)(v33 * v26)) / v30;
-      v79.x = (float)((float)(v33 * v27) - (float)(v32 * v28)) / v30;
+      v32 = (float)(v75 * v24) - v73;
+      v33 = (float)(v75 * v25) - v74;
+      v77.y = (float)((float)(v32 * v29) - (float)(v33 * v26)) / v30;
+      v77.x = (float)((float)(v33 * v27) - (float)(v32 * v28)) / v30;
       v34 = *(__int64 (__fastcall **)(struct D2D_SIZE_F *, __int64, struct D2D_POINT_2F *, bool *))(*(_QWORD *)v3 + 312LL);
       if ( (char *)v34 == (char *)CVisual::HitTestContent )
       {
-        v35 = CVisual::HitTestContent((CSurfaceBrush **)v3, v31, &v79, &v78);
+        v35 = CVisual::HitTestContent((CSurfaceBrush **)v3, v31, &v77, &v76);
       }
       else if ( (char *)v34 == (char *)CWindowNode::HitTestContent )
       {
-        v35 = CWindowNode::HitTestContent((CWindowNode *)v3, v31, &v79, &v78);
+        v35 = CWindowNode::HitTestContent((CWindowNode *)v3, v31, &v77, &v76);
       }
       else
       {
-        v35 = v34(v3, v31, &v79, &v78);
+        v35 = v34(v3, v31, &v77, &v76);
       }
       v9 = v35;
       if ( v35 < 0 )
@@ -276,7 +273,7 @@ LABEL_101:
         MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v35, 0x114u, 0LL);
         return v9;
       }
-      if ( v78 )
+      if ( v76 )
       {
         *((_QWORD *)this + 13) = v3;
       }
@@ -293,10 +290,10 @@ LABEL_4:
   }
   if ( BYTE2(v10[1].height) )
   {
-    v66 = *((_DWORD *)this + 50);
-    if ( v66 )
+    v64 = *((_DWORD *)this + 50);
+    if ( v64 )
     {
-      *((_DWORD *)this + 50) = v66 - 1;
+      *((_DWORD *)this + 50) = v64 - 1;
     }
   }
   if ( !*((_QWORD *)this + 14) )
@@ -380,29 +377,29 @@ LABEL_4:
       if ( v3 == *((struct D2D_SIZE_F **)this + 19) )
       {
         InteractionInternal = CVisual::GetInteractionInternal((CVisual *)v3);
-        v69 = 0;
+        v67 = 0;
       }
       else
       {
-        v67 = (_BYTE *)*((_QWORD *)this + 17);
-        if ( v67 == *((_BYTE **)this + 18) )
+        v65 = (_BYTE *)*((_QWORD *)this + 17);
+        if ( v65 == *((_BYTE **)this + 18) )
         {
           std::vector<Microsoft::BamoImpl::BamoPrincipalImpl *>::_Emplace_reallocate<Microsoft::BamoImpl::BamoPrincipalImpl * const &>(
             (const void **)this + 16,
-            v67,
-            &v80);
-          v3 = v80;
+            v65,
+            &v78);
+          v3 = v78;
         }
         else
         {
-          *(_QWORD *)v67 = v3;
+          *(_QWORD *)v65 = v3;
           *((_QWORD *)this + 17) += 8LL;
         }
         *((_QWORD *)this + 19) = v3;
         InteractionInternal = CVisual::GetInteractionInternal((CVisual *)v3);
-        v69 = 1;
+        v67 = 1;
       }
-      InputTraceLogging::DWM::MarkForFurtherEvaluation((unsigned __int64)InteractionInternal, v69);
+      InputTraceLogging::DWM::MarkForFurtherEvaluation((unsigned __int64)InteractionInternal, v67);
       *((_QWORD *)this + 20) = 0LL;
     }
     if ( *((struct D2D_SIZE_F **)this + 19) == v3 )

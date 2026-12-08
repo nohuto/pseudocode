@@ -131,7 +131,7 @@ LABEL_12:
     {
       if ( v15 < *(_DWORD *)(a1 + 248) && *(_DWORD *)(a1 + 228) - (int)v5 <= (unsigned int)(*(_DWORD *)(a1 + 148) - 262) )
       {
-        v18 = longest_match(a1, v5, 2LL);
+        v18 = longest_match(a1, v5);
         *(_DWORD *)(a1 + 216) = v18;
         v16 = v18;
         if ( v18 <= 5

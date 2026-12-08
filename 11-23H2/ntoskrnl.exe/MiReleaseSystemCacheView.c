@@ -24,25 +24,22 @@ void __fastcall MiReleaseSystemCacheView(__int64 a1, unsigned __int64 a2)
   unsigned __int8 CurrentIrql; // dl
   _QWORD *v5; // rdx
   int v6; // esi
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  unsigned __int64 v10; // rdi
+  unsigned __int64 v7; // rdi
   _DWORD *SchedulerAssist; // r9
-  __int64 v12; // r10
-  unsigned __int8 v13; // cl
+  __int64 v9; // r10
+  unsigned __int8 v10; // cl
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v15; // r8
-  int v16; // eax
-  bool v17; // zf
-  signed __int32 v18[8]; // [rsp+0h] [rbp-58h] BYREF
-  _QWORD *v19[2]; // [rsp+20h] [rbp-38h] BYREF
-  __int128 v20; // [rsp+30h] [rbp-28h] BYREF
-  __int64 v21; // [rsp+40h] [rbp-18h]
+  _DWORD *v12; // r8
+  int v13; // eax
+  bool v14; // zf
+  signed __int32 v15[8]; // [rsp+0h] [rbp-58h] BYREF
+  _QWORD *v16[2]; // [rsp+20h] [rbp-38h] BYREF
+  __int128 v17; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v18; // [rsp+40h] [rbp-18h]
 
-  v21 = 0LL;
+  v18 = 0LL;
   v2 = a1;
-  v20 = 0LL;
+  v17 = 0LL;
   if ( a2 )
   {
     SystemCacheReverseMap = MiGetSystemCacheReverseMap(a2);
@@ -56,10 +53,10 @@ void __fastcall MiReleaseSystemCacheView(__int64 a1, unsigned __int64 a2)
     }
     SystemCacheReverseMap = 0LL;
   }
-  v19[1] = v19;
-  *((_QWORD *)&v20 + 1) = qword_140C67170;
-  v19[0] = v19;
-  *(_QWORD *)&v20 = 0LL;
+  v16[1] = v16;
+  *((_QWORD *)&v17 + 1) = qword_140C67170;
+  v16[0] = v16;
+  *(_QWORD *)&v17 = 0LL;
   CurrentIrql = KeGetCurrentIrql();
   __writecr8(2uLL);
   if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
@@ -67,28 +64,28 @@ void __fastcall MiReleaseSystemCacheView(__int64 a1, unsigned __int64 a2)
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
     if ( CurrentIrql == 2 )
     {
-      LODWORD(v12) = 4;
+      LODWORD(v9) = 4;
     }
     else
     {
-      v12 = (-1LL << (CurrentIrql + 1)) & 4;
+      v9 = (-1LL << (CurrentIrql + 1)) & 4;
     }
-    SchedulerAssist[5] |= v12;
+    SchedulerAssist[5] |= v9;
   }
-  LOBYTE(v21) = CurrentIrql;
+  LOBYTE(v18) = CurrentIrql;
   if ( (BYTE6(PerfGlobalGroupMask) & 0x21) != 0 )
   {
-    KiAcquireQueuedSpinLockInstrumented((__int64)&v20, (volatile __int64 *)qword_140C67170);
+    KiAcquireQueuedSpinLockInstrumented((__int64)&v17, (volatile __int64 *)qword_140C67170);
   }
   else
   {
-    v5 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)qword_140C67170, (__int64)&v20);
+    v5 = (_QWORD *)_InterlockedExchange64((volatile __int64 *)qword_140C67170, (__int64)&v17);
     if ( v5 )
     {
-      KxWaitForLockOwnerShip((__int64)&v20, v5);
+      KxWaitForLockOwnerShip((__int64)&v17, v5);
     }
   }
-  _InterlockedOr(v18, 0);
+  _InterlockedOr(v15, 0);
   v6 = KiTbFlushTimeStamp;
   MiRebalanceSystemCacheFreedViews(v2, KiTbFlushTimeStamp, 0);
   if ( SystemCacheReverseMap )
@@ -97,29 +94,29 @@ void __fastcall MiReleaseSystemCacheView(__int64 a1, unsigned __int64 a2)
   }
   else
   {
-    MiGetSystemCacheRegionsToFree(v2, v19);
+    MiGetSystemCacheRegionsToFree(v2, v16);
   }
-  KxReleaseQueuedSpinLock((signed __int64)&v20, v7, v8, v9);
-  v10 = (unsigned __int8)v21;
+  KxReleaseQueuedSpinLock((signed __int64)&v17);
+  v7 = (unsigned __int8)v18;
   if ( (_DWORD)KiIrqlFlags )
   {
-    v13 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v13 <= 0xFu && (unsigned __int8)v21 <= 0xFu && v13 >= 2u )
+    v10 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v10 <= 0xFu && (unsigned __int8)v18 <= 0xFu && v10 >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v15 = CurrentPrcb->SchedulerAssist;
-      v16 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v21 + 1));
-      v17 = (v16 & v15[5]) == 0;
-      v15[5] &= v16;
-      if ( v17 )
+      v12 = CurrentPrcb->SchedulerAssist;
+      v13 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v18 + 1));
+      v14 = (v13 & v12[5]) == 0;
+      v12[5] &= v13;
+      if ( v14 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }
     }
   }
-  __writecr8(v10);
-  if ( v19[0] != v19 )
+  __writecr8(v7);
+  if ( v16[0] != v16 )
   {
-    MiReturnSystemCacheRegionsToKva(v2, v19);
+    MiReturnSystemCacheRegionsToKva(v2, v16);
   }
 }

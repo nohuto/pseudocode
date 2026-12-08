@@ -7,24 +7,23 @@
  *     std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___
  */
 
-std::_Ref_count_base **__fastcall JsonGameMruManager::SortNewestToOldest(__int64 a1, char a2, __int64 a3, __int64 a4)
+std::_Ref_count_base **__fastcall JsonGameMruManager::SortNewestToOldest(__int64 a1, char a2)
 {
-  __int64 *v5; // rcx
-  std::_Ref_count_base **v6; // rdx
-  const char *v7; // r9
+  __int64 *v3; // rcx
+  std::_Ref_count_base **v4; // rdx
+  const char *v5; // r9
   std::_Ref_count_base **result; // rax
   wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
 
-  v5 = *(__int64 **)(a1 + 56);
-  v6 = *(std::_Ref_count_base ***)(a1 + 64);
-  LOBYTE(a4) = a2;
+  v3 = *(__int64 **)(a1 + 56);
+  v4 = *(std::_Ref_count_base ***)(a1 + 64);
   try
   {
     result = std::_Sort_unchecked_std::shared_ptr_GameMruItem_____lambda_0b8527cc3003404473743c68e9f64d72___(
-               v5,
-               v6,
-               ((char *)v6 - (char *)v5) >> 4,
-               a4);
+               v3,
+               v4,
+               ((char *)v4 - (char *)v3) >> 4,
+               a2);
   }
   catch ( ... )
   {
@@ -32,7 +31,7 @@ std::_Ref_count_base **__fastcall JsonGameMruManager::SortNewestToOldest(__int64
                                       retaddr,
                                       (void *)0xDB,
                                       (unsigned int)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\gamemrumanager.cpp",
-                                      v7);
+                                      v5);
   }
   return result;
 }

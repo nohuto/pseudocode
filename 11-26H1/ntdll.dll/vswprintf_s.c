@@ -24,7 +24,7 @@ int __cdecl vswprintf_s(wchar_t *const Buffer, const size_t BufferCount, const w
   if ( result == -2 )
   {
 LABEL_6:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
   }
   return -1;
 }

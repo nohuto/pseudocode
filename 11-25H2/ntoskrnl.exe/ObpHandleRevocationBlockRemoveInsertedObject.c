@@ -31,7 +31,7 @@ void __fastcall ObpHandleRevocationBlockRemoveInsertedObject(__int64 *a1, _EX_RU
       CurrentThread = KeGetCurrentThread();
       p_Count = &a2[2].Count;
       --CurrentThread->KernelApcDisable;
-      v10 = KeAbPreAcquire((__int64)&a2[2], 0LL, 0LL);
+      v10 = KeAbPreAcquire((__int64)&a2[2], 0LL);
       v11 = v10;
       if ( _interlockedbittestandset64((volatile signed __int32 *)p_Count, 0LL) )
       {

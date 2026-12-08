@@ -28,7 +28,7 @@ __int64 __fastcall UpdateMonitorForWindowAndChildren(struct tagWND **a1, __int64
   __int64 v13; // rbx
   __int64 v14; // rcx
 
-  result = (__int64)BuildHwndList((ShellWindowManagement *)a1, (const struct tagWND *)1, 0LL, 1);
+  result = (__int64)BuildHwndList((ShellWindowManagement *)a1, 1, 0LL, 1);
   v9 = (struct tagBWL *)result;
   if ( result )
   {

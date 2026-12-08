@@ -9,39 +9,37 @@
  *     MicrosoftTelemetryAssertTriggeredArgsKM
  */
 
-NTSTATUS __fastcall xxxDrainQueueCompletions(__int64 a1, __int64 a2)
+NTSTATUS __fastcall xxxDrainQueueCompletions(int a1)
 {
-  int v2; // esi
-  PERESOURCE *v3; // rax
-  __int64 v4; // rbx
+  PERESOURCE *v2; // rax
+  __int64 v3; // rbx
   __int64 *ThreadWin32Thread; // rax
-  int v6; // edi
+  int v5; // edi
   NTSTATUS result; // eax
   _FILE_IO_COMPLETION_INFORMATION IoCompletionInformation; // [rsp+40h] [rbp-48h] BYREF
   ULONG NumEntriesRemoved; // [rsp+A0h] [rbp+18h] BYREF
   LARGE_INTEGER Timeout; // [rsp+A8h] [rbp+20h] BYREF
 
-  v2 = a1;
-  v3 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &(a1, a2);
-  if ( !ExIsResourceAcquiredSharedLite(*v3) )
+  v2 = (PERESOURCE *)SGDCRITTYPEgpresUser<_ERESOURCE *>::operator _ERESOURCE * &();
+  if ( !ExIsResourceAcquiredSharedLite(*v2) )
   {
     MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 151);
   }
-  v4 = 0LL;
+  v3 = 0LL;
   ThreadWin32Thread = (__int64 *)PsGetThreadWin32Thread((__int64)KeGetCurrentThread());
   if ( ThreadWin32Thread )
   {
-    v4 = *ThreadWin32Thread;
+    v3 = *ThreadWin32Thread;
   }
   NumEntriesRemoved = 0;
   memset(&IoCompletionInformation, 0, sizeof(IoCompletionInformation));
   Timeout.QuadPart = 0LL;
-  v6 = 0;
-  ZwSetIoCompletionEx(*(HANDLE *)(v4 + 1472), *(HANDLE *)(v4 + 1504), 0LL, (PVOID)2, 0, 0LL);
+  v5 = 0;
+  ZwSetIoCompletionEx(*(HANDLE *)(v3 + 1472), *(HANDLE *)(v3 + 1504), 0LL, (PVOID)2, 0, 0LL);
   while ( 1 )
   {
     result = ZwRemoveIoCompletionEx(
-               *(HANDLE *)(v4 + 1472),
+               *(HANDLE *)(v3 + 1472),
                &IoCompletionInformation,
                1u,
                &NumEntriesRemoved,
@@ -54,23 +52,23 @@ NTSTATUS __fastcall xxxDrainQueueCompletions(__int64 a1, __int64 a2)
     result = (NTSTATUS)IoCompletionInformation.ApcContext;
     if ( LODWORD(IoCompletionInformation.ApcContext) == 1 )
     {
-      v6 = 1;
+      v5 = 1;
     }
     else
     {
-      if ( LODWORD(IoCompletionInformation.ApcContext) || !*(_QWORD *)(v4 + 1512) )
+      if ( LODWORD(IoCompletionInformation.ApcContext) || !*(_QWORD *)(v3 + 1512) )
       {
         break;
       }
-      xxxHandleCoreMessagingQueueCompletion(v4, (ULONG64 *)&IoCompletionInformation, v2);
+      xxxHandleCoreMessagingQueueCompletion(v3, (ULONG64 *)&IoCompletionInformation, a1);
     }
   }
-  if ( v6 )
+  if ( v5 )
   {
     return ZwAssociateWaitCompletionPacket(
-             *(HANDLE *)(v4 + 1496),
-             *(HANDLE *)(v4 + 1472),
-             *(HANDLE *)(v4 + 1488),
+             *(HANDLE *)(v3 + 1496),
+             *(HANDLE *)(v3 + 1472),
+             *(HANDLE *)(v3 + 1488),
              0LL,
              (PVOID)1,
              0,

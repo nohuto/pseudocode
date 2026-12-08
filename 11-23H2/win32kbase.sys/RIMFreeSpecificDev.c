@@ -30,7 +30,7 @@ void __fastcall RIMFreeSpecificDev(__int64 a1, __int64 a2, __int64 a3)
       rimQueueRimDevChangeAsyncWorkItem((_QWORD *)a1, a2, 4);
       return;
     }
-    rimDoRimDevChange(a1, a2, 4LL);
+    rimDoRimDevChange(a1, a2, 4);
   }
   rimFreeSpecificDevFinal((__int64 *)a1, a2, a3);
 }

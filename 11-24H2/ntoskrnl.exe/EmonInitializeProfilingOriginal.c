@@ -69,14 +69,9 @@ __int64 __fastcall EmonInitializeProfilingOriginal()
     if ( (unsigned __int8)_RAX >= 2u )
     {
       v9 = _RDX & 0xF;
-      _RDX = (unsigned int)_RDX >> 5;
-      EmonFixedCounterResolution = (unsigned __int8)_RDX;
+      EmonFixedCounterResolution = (unsigned __int8)((unsigned int)_RDX >> 5);
     }
-    MaximumRegisteredProcessorCount = HalpQueryMaximumRegisteredProcessorCount(
-                                        (unsigned __int8)_RAX,
-                                        _RDX,
-                                        WORD1(_RAX),
-                                        (unsigned int)_RBX);
+    MaximumRegisteredProcessorCount = HalpQueryMaximumRegisteredProcessorCount();
     v12 = 0LL;
     while ( (unsigned int)v12 < MaximumRegisteredProcessorCount )
     {

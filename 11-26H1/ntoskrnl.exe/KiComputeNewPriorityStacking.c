@@ -10,7 +10,7 @@
 __int64 __fastcall KiComputeNewPriorityStacking(struct _KTHREAD *a1, __int64 a2, char a3)
 {
   unsigned int Priority; // ecx
-  __int64 v6; // rdx
+  int v6; // edx
   __int64 result; // rax
   char DecayBoost; // cl
 
@@ -19,13 +19,13 @@ __int64 __fastcall KiComputeNewPriorityStacking(struct _KTHREAD *a1, __int64 a2,
   {
     return Priority;
   }
-  LODWORD(v6) = a3 != 0 ? 2 : 10;
+  v6 = a3 != 0 ? 2 : 10;
   if ( KiSchedulerForegroundBoostDecayPolicy )
   {
     v6 = a3 != 0 ? 3 : 11;
     if ( a3 )
     {
-      KiClearForegroundBoost((__int64)a1, v6);
+      KiClearForegroundBoost((__int64)a1);
     }
   }
   result = KiComputeThreadPriority(a1, v6, 1);

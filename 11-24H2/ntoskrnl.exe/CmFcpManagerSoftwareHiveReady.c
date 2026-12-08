@@ -25,7 +25,7 @@ void __fastcall CmFcpManagerSoftwareHiveReady(__int64 a1)
   }
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v3 = KeAbPreAcquire(a1 + 400, 0LL, 0LL);
+  v3 = KeAbPreAcquire(a1 + 400, 0LL);
   v4 = v3;
   if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 + 400), 0LL) )
   {

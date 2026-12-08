@@ -23,7 +23,7 @@
  *     WPP_RECORDER_AND_TRACE_SF_DDD
  */
 
-__int64 __fastcall RIMCompletePointerDeviceFrame(struct RawInputManagerObject *a1, __int64 a2, unsigned int a3)
+__int64 __fastcall RIMCompletePointerDeviceFrame(struct RawInputManagerObject *a1, __int64 a2, int a3)
 {
   char v6; // dl
   char v7; // r8
@@ -31,7 +31,7 @@ __int64 __fastcall RIMCompletePointerDeviceFrame(struct RawInputManagerObject *a
   unsigned int v9; // r12d
   __int64 v10; // rax
   unsigned int v11; // r13d
-  unsigned int v12; // r14d
+  LONG v12; // r14d
   LARGE_INTEGER *v13; // rdi
   __int64 v14; // rdx
   char v15; // bl
@@ -119,11 +119,11 @@ __int64 __fastcall RIMCompletePointerDeviceFrame(struct RawInputManagerObject *a
         0x37u,
         &WPP_3860bf17919d3cb2acb39c2fdc2a9255_Traceguids);
     }
-    v12 = (unsigned int)v37;
+    v12 = (int)v37;
     goto LABEL_47;
   }
   RIMUpdatePrimaryAndFinalizePointerFlags((__int64)a1, v8);
-  v12 = (unsigned int)v37;
+  v12 = (int)v37;
   if ( !(unsigned int)rimStorePointersInHoldingFrame((__int64)a1, a2, v11, (int)v37) )
   {
     LODWORD(v37) = 0x20000;
@@ -176,7 +176,7 @@ __int64 __fastcall RIMCompletePointerDeviceFrame(struct RawInputManagerObject *a
         &WPP_3860bf17919d3cb2acb39c2fdc2a9255_Traceguids);
     }
 LABEL_47:
-    rimFindAndReclaimHoldingFrame((__int64)a1, a2, v12, a3);
+    rimFindAndReclaimHoldingFrame((__int64)a1, a2);
     goto LABEL_15;
   }
   v13 = v37;

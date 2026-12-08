@@ -8,58 +8,58 @@
  *     ?GetCurrentCursorSize@CCursorSizes@@QEBAIXZ
  */
 
-struct tagCURSOR *__fastcall FixupCursorForMonitor(struct tagCURSOR *a1, __int64 a2, __int64 a3, __int64 a4)
+struct tagCURSOR *__fastcall FixupCursorForMonitor(struct tagCURSOR *a1, __int64 a2)
 {
-  struct tagCURSOR *v4; // rbx
-  __int64 v5; // rdi
-  int v6; // esi
+  struct tagCURSOR *v2; // rbx
+  __int64 v3; // rdi
+  int v4; // esi
   __int64 UserSessionState; // rax
   int CurrentCursorSize; // eax
-  __int64 v9; // r9
-  int v10; // r10d
-  int v11; // r8d
-  int v12; // ecx
-  __int64 v13; // rax
-  int v14; // edx
+  __int64 v7; // r9
+  int v8; // r10d
+  int v9; // r8d
+  int v10; // ecx
+  __int64 v11; // rax
+  int v12; // edx
 
-  v4 = a1;
+  v2 = a1;
   if ( a1 )
   {
-    v5 = 0LL;
-    v6 = 0x7FFFFFFF;
-    UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
+    v3 = 0LL;
+    v4 = 0x7FFFFFFF;
+    UserSessionState = W32GetUserSessionState(a1, a2);
     CurrentCursorSize = CCursorSizes::GetCurrentCursorSize(*(CCursorSizes **)(UserSessionState + 37520));
-    v9 = *((_QWORD *)v4 + 6);
-    v10 = CurrentCursorSize;
-    if ( v9 )
+    v7 = *((_QWORD *)v2 + 6);
+    v8 = CurrentCursorSize;
+    if ( v7 )
     {
       do
       {
-        v11 = v6;
-        v12 = *(_DWORD *)(v9 + 76) - v10;
-        v13 = v9;
-        v9 = *(_QWORD *)(v9 + 40);
-        v14 = -v12;
-        if ( v12 > 0 )
+        v9 = v4;
+        v10 = *(_DWORD *)(v7 + 76) - v8;
+        v11 = v7;
+        v7 = *(_QWORD *)(v7 + 40);
+        v12 = -v10;
+        if ( v10 > 0 )
         {
-          v14 = v12;
+          v12 = v10;
         }
-        if ( v14 < v6 )
+        if ( v12 < v4 )
         {
-          v6 = v14;
+          v4 = v12;
         }
-        if ( v14 >= v11 )
+        if ( v12 >= v9 )
         {
-          v13 = v5;
+          v11 = v3;
         }
-        v5 = v13;
+        v3 = v11;
       }
-      while ( v9 );
-      if ( v13 )
+      while ( v7 );
+      if ( v11 )
       {
-        return (struct tagCURSOR *)v13;
+        return (struct tagCURSOR *)v11;
       }
     }
   }
-  return v4;
+  return v2;
 }

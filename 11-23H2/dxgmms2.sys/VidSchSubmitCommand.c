@@ -83,15 +83,7 @@ __int64 __fastcall VidSchSubmitCommand(struct _VIDSCH_CONTEXT *a1, struct VIDSCH
   if ( !a1 || !a2 )
   {
     WdLogSingleEntry1(1LL, -1073741811LL);
-    DxgkLogInternalTriageEvent(
-      v49,
-      0x40000LL,
-      v50,
-      (__int64)L"NULL pointer in pVidSchContext or pVidSchSubmitCommandData, returning 0x%I64x",
-      -1073741811LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v49, 0x40000LL, v50);
     return 3221225485LL;
   }
   v4 = *((_QWORD *)a1 + 13);

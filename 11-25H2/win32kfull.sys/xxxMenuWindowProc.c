@@ -303,7 +303,7 @@ LABEL_265:
       {
 LABEL_14:
         v16 = PtiCurrent();
-        if ( !GetThreadPointerData((struct _LIST_ENTRY *)((char *)v16 + 1224), v15, 0LL, 0LL) )
+        if ( !GetThreadPointerData((struct _LIST_ENTRY *)((char *)v16 + 1224), (unsigned __int16)v15, 0LL, 0LL) )
         {
           goto LABEL_265;
         }

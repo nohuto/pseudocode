@@ -16,7 +16,7 @@
 
 NDIS_STATUS __stdcall NdisMSetMiniportSecondary(NDIS_HANDLE MiniportHandle, NDIS_HANDLE PrimaryMiniportHandle)
 {
-  unsigned int v4; // edi
+  NDIS_STATUS v4; // edi
   struct _NDIS_MINIPORT_BLOCK *v5; // rdx
   char v7[160]; // [rsp+40h] [rbp-B8h] BYREF
 
@@ -78,6 +78,6 @@ NDIS_STATUS __stdcall NdisMSetMiniportSecondary(NDIS_HANDLE MiniportHandle, NDIS
       MiniportHandle,
       PrimaryMiniportHandle);
   }
-  NdisTraceLoggingRareMiniportPath((__int64)MiniportHandle, 4096LL, v4);
+  NdisTraceLoggingRareMiniportPath((__int64)MiniportHandle, 4096LL);
   return v4;
 }

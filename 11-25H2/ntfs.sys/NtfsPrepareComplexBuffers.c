@@ -617,7 +617,13 @@ LABEL_17:
       v28->UserBuffer = *(PVOID *)(v9 + 32);
     }
     v122 = *(_DWORD *)(v9 + 40);
-    v29 = NtfsPrepareCompressedWriteBuffer((_LIST_ENTRY *)a1, a3, v119, v12, UncompressedBufferSize[0], v9);
+    v29 = NtfsPrepareCompressedWriteBuffer(
+            (_LIST_ENTRY *)a1,
+            a3,
+            (LARGE_INTEGER)v119,
+            v12,
+            UncompressedBufferSize[0],
+            v9);
     *(_DWORD *)(v9 + 76) = v29;
     v30 = (unsigned int)(v29 + *(_DWORD *)(v23 + 480)) >> *(_DWORD *)(v23 + 488);
     if ( *(_BYTE *)(v9 + 105) )

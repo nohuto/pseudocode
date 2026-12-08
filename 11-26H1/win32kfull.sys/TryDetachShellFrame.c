@@ -18,10 +18,8 @@
  *     zzzAttachThreadInput
  */
 
-void __fastcall TryDetachShellFrame(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void __fastcall TryDetachShellFrame(__int64 a1, __int64 a2, int a3, int a4)
 {
-  int v4; // ebp
-  int v5; // ebx
   __int64 v8; // rbx
   struct tagTHREADINFO *v9; // rax
   __int64 v10; // rdx
@@ -33,15 +31,13 @@ void __fastcall TryDetachShellFrame(__int64 a1, __int64 a2, __int64 a3, __int64 
   ULONG_PTR BugCheckParameter3[2]; // [rsp+20h] [rbp-38h] BYREF
   ULONG_PTR BugCheckParameter2[5]; // [rsp+30h] [rbp-28h] BYREF
 
-  v4 = a4;
-  v5 = a3;
   if ( (*(_DWORD *)(a2 + 1360) & 0x100000LL) == 0
-    && !FindShellFrameThreadFromAssociation((struct tagTHREADINFO *)a2, a2, a3, a4)
+    && !FindShellFrameThreadFromAssociation((struct tagTHREADINFO *)a2, a2)
     && !IsDebuggerAttached(*(const struct tagPROCESSINFO **)(a1 + 456))
     && !IsDebuggerAttached(*(const struct tagPROCESSINFO **)(a2 + 456))
-    && (v4
+    && (a4
      || (int)(((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24)
-            - *(_DWORD *)(*(_QWORD *)(a1 + 464) + 588LL)) >= (v5 != 0 ? 5000 : 500))
+            - *(_DWORD *)(*(_QWORD *)(a1 + 464) + 588LL)) >= (a3 != 0 ? 5000 : 500))
     && (unsigned int)AssociateShellFrameAppThreads(a1, a2) )
   {
     v8 = *(_QWORD *)(*(_QWORD *)(a1 + 464) + 136LL);

@@ -461,7 +461,7 @@ LABEL_93:
   v37 = *(_QWORD *)v69;
   if ( v34 < 0 )
   {
-    NtfsUpdateDeleteNotificationVolumeSetting(*(__int64 *)v69, v35, 0LL);
+    NtfsUpdateDeleteNotificationVolumeSetting(*(__int64 *)v69, v35);
   }
   NtfsReleaseVcb(v37, v35);
   if ( (int)(v34 + 0x80000000) >= 0 && v34 != STATUS_VOLUME_DISMOUNTED )

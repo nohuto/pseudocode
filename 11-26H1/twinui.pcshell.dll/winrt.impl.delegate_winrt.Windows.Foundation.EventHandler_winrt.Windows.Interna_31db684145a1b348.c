@@ -17,52 +17,47 @@ __int64 __fastcall winrt::impl::delegate_winrt::Windows::Foundation::EventHandle
         __int64 a2,
         __int64 *a3)
 {
-  __int64 v3; // rdx
-  __int64 v4; // r8
   IUnknownVtbl *lpVtbl; // rbx
   ULONG (__cdecl *Release)(IUnknown *); // rdi
-  void (__fastcall *v7)(ULONG (__cdecl *)(IUnknown *), _QWORD *, _QWORD *); // r14
-  _QWORD *v8; // rsi
-  _QWORD *v9; // rax
+  void (__fastcall *v5)(ULONG (__cdecl *)(IUnknown *), _QWORD *, _QWORD *); // r14
+  _QWORD *v6; // rsi
+  _QWORD *v7; // rax
   __int64 result; // rax
-  volatile signed __int32 *v11[5]; // [rsp+20h] [rbp-28h] BYREF
-  struct IUnknown v12; // [rsp+50h] [rbp+8h] BYREF
-  __int64 *v13; // [rsp+60h] [rbp+18h] BYREF
-  volatile signed __int32 *v14; // [rsp+68h] [rbp+20h] BYREF
+  volatile signed __int32 *v9[5]; // [rsp+20h] [rbp-28h] BYREF
+  struct IUnknown v10; // [rsp+50h] [rbp+8h] BYREF
+  __int64 *v11; // [rsp+60h] [rbp+18h] BYREF
+  volatile signed __int32 *v12; // [rsp+68h] [rbp+20h] BYREF
 
-  v13 = a3;
+  v11 = a3;
   winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager>::get(
     (__int64 *)(a1 + 16),
-    &v12);
+    &v10);
   try
   {
-    lpVtbl = v12.lpVtbl;
-    if ( v12.lpVtbl )
+    lpVtbl = v10.lpVtbl;
+    if ( v10.lpVtbl )
     {
-      Release = v12.lpVtbl[1].Release;
-      v7 = *(void (__fastcall **)(ULONG (__cdecl *)(IUnknown *), _QWORD *, _QWORD *))(*(_QWORD *)Release + 56LL);
-      v8 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
-             &v13,
-             v11);
-      v9 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-             &v13,
-             &v14);
-      v7(Release, v9, v8);
-      winrt::handle_type<winrt::impl::hstring_traits>::close(&v14);
-      winrt::handle_type<winrt::impl::hstring_traits>::close(v11);
+      Release = v10.lpVtbl[1].Release;
+      v5 = *(void (__fastcall **)(ULONG (__cdecl *)(IUnknown *), _QWORD *, _QWORD *))(*(_QWORD *)Release + 56LL);
+      v6 = winrt::impl::consume_WindowsUdk_System_UserProfile_IAppListBackupExtensionStatics7<winrt::WindowsUdk::System::UserProfile::IAppListBackupExtensionStatics7>::BackupDeveloperModeAsync(
+             &v11,
+             v9);
+      v7 = winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
+             &v11,
+             &v12);
+      v5(Release, v7, v6);
+      winrt::handle_type<winrt::impl::hstring_traits>::close(&v12);
+      winrt::handle_type<winrt::impl::hstring_traits>::close(v9);
     }
     if ( lpVtbl )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        &v12,
-        v3,
-        v4);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v10);
     }
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v12);
+    return (unsigned int)*winrt::to_hresult(&v10);
   }
   return result;
 }

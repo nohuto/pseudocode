@@ -19,20 +19,17 @@ void __fastcall KeSetSchedulingGroupWeights(unsigned int a1, __int64 a2, __int64
   int v8; // eax
   _QWORD *v9; // rcx
   __int64 v10; // rax
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v18; // eax
-  bool v19; // zf
-  _KLOCK_QUEUE_HANDLE v20; // [rsp+20h] [rbp-28h] BYREF
+  int v15; // eax
+  bool v16; // zf
+  _KLOCK_QUEUE_HANDLE v17; // [rsp+20h] [rbp-28h] BYREF
 
   v3 = a1;
-  memset(&v20, 0, sizeof(v20));
-  KeAcquireInStackQueuedSpinLock(&KiSchedulingGroupLock, &v20);
+  memset(&v17, 0, sizeof(v17));
+  KeAcquireInStackQueuedSpinLock(&KiSchedulingGroupLock, &v17);
   if ( (_DWORD)v3 )
   {
     v6 = a2;
@@ -58,19 +55,19 @@ void __fastcall KeSetSchedulingGroupWeights(unsigned int a1, __int64 a2, __int64
   }
   KiUpdateMinimumWeight(0, 1, *(_DWORD **)(*(_QWORD *)a2 + 96LL));
   KiAssignSchedulingGroupWeights(0, 1, *(_QWORD *)(*(_QWORD *)a2 + 96LL));
-  KxReleaseQueuedSpinLock((signed __int64)&v20, v11, v12, v13);
-  OldIrql = v20.OldIrql;
+  KxReleaseQueuedSpinLock((signed __int64)&v17);
+  OldIrql = v17.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
     CurrentIrql = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v20.OldIrql <= 0xFu && CurrentIrql >= 2u )
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v17.OldIrql <= 0xFu && CurrentIrql >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v18 = ~(unsigned __int16)(-1LL << (v20.OldIrql + 1));
-      v19 = (v18 & SchedulerAssist[5]) == 0;
-      SchedulerAssist[5] &= v18;
-      if ( v19 )
+      v15 = ~(unsigned __int16)(-1LL << (v17.OldIrql + 1));
+      v16 = (v15 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v15;
+      if ( v16 )
       {
         KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
       }

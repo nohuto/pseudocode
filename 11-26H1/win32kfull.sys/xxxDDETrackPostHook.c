@@ -26,36 +26,34 @@ __int64 __fastcall xxxDDETrackPostHook(unsigned int *a1, struct tagWND *a2, __in
   unsigned int v9; // ebx
   int v10; // ecx
   struct tagWND *v11; // rax
-  __int64 v12; // r8
-  __int64 v13; // r9
-  struct tagTHREADINFO *v14; // rax
-  struct tagFREELIST *v15; // rcx
-  bool v16; // zf
-  bool v17; // zf
-  __int64 v18; // rax
-  unsigned int v19; // eax
-  bool v20; // zf
-  __int64 v21; // rdx
+  struct tagTHREADINFO *v12; // rax
+  struct tagFREELIST *v13; // rcx
+  bool v14; // zf
+  bool v15; // zf
+  __int64 v16; // rax
+  unsigned int v17; // eax
+  bool v18; // zf
+  int v19; // edx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-68h] BYREF
-  _OWORD v24[3]; // [rsp+40h] [rbp-58h] BYREF
-  __int64 v25; // [rsp+70h] [rbp-28h]
+  _OWORD v22[3]; // [rsp+40h] [rbp-58h] BYREF
+  __int64 v23; // [rsp+70h] [rbp-28h]
 
   DdeConv = 0LL;
   v9 = 2;
-  if ( (*(_DWORD *)(W32GetUserSessionState(a1, a2, a3, a4) + 68032) & 0x4000000) != 0 )
+  if ( (*(_DWORD *)(W32GetUserSessionState(a1, a2) + 68032) & 0x4000000) != 0 )
   {
     v10 = *a1;
-    v25 = 0LL;
-    memset(v24, 0, sizeof(v24));
+    v23 = 0LL;
+    memset(v22, 0, sizeof(v22));
     if ( v10 == 994 || v10 == 996 || v10 == 997 || (unsigned int)(v10 - 999) < 2 )
     {
-      xxxClientGetDDEHookData(v10, *a4, (__int64)v24);
+      xxxClientGetDDEHookData(v10, *a4, (__int64)v22);
     }
     else
     {
-      v24[0] = _mm_unpacklo_epi32(_mm_unpacklo_epi16(_mm_cvtsi32_si128(*(_DWORD *)a4), (__m128i)0LL), (__m128i)0LL);
+      v22[0] = _mm_unpacklo_epi32(_mm_unpacklo_epi16(_mm_cvtsi32_si128(*(_DWORD *)a4), (__m128i)0LL), (__m128i)0LL);
     }
-    xxxMessageEvent((__int64 *)a2, *a1, a3, *a4, 0x4000000, (__int64)v24);
+    xxxMessageEvent((__int64 *)a2, *a1, a3, *a4, 0x4000000, (__int64)v22);
   }
   if ( *((_QWORD *)PtiCurrent() + 57) != *(_QWORD *)(*((_QWORD *)a2 + 2) + 456LL) )
   {
@@ -72,16 +70,16 @@ LABEL_41:
       {
         return v9;
       }
-      v21 = 0x8000LL;
+      v19 = 0x8000;
       switch ( (unsigned __int16)*a1 )
       {
         case 0x3E2u:
-          v21 = 33025LL;
+          v19 = 33025;
           break;
         case 0x3E3u:
           break;
         case 0x3E4u:
-          v21 = 32769LL;
+          v19 = 32769;
           break;
         default:
           if ( (unsigned __int16)*a1 != 997 )
@@ -96,21 +94,21 @@ LABEL_41:
               {
                 return v9;
               }
-              v21 = 34816LL;
+              v19 = 34816;
               break;
             }
           }
-          v21 = 32899LL;
+          v19 = 32899;
           break;
       }
       if ( DdeConv )
       {
-        xxxClientFreeDDEHandle(*a4, v21);
+        xxxClientFreeDDEHandle(*a4, v19);
         return 3;
       }
       return v9;
     }
-    DdeConv = FindDdeConv(v11, a2, v12, v13);
+    DdeConv = FindDdeConv(v11, a2);
     if ( !DdeConv )
     {
       v9 = *a1 == 993;
@@ -121,57 +119,57 @@ LABEL_41:
       UserSetLastError(1408);
       return 0;
     }
-    v14 = PtiCurrent();
-    Win32HM_LockIntoThread<0>((__int64)v14, (__int64)DdeConv, BugCheckParameter3);
-    v15 = (struct tagFREELIST *)*((_QWORD *)DdeConv + 9);
+    v12 = PtiCurrent();
+    Win32HM_LockIntoThread<0>((__int64)v12, (__int64)DdeConv, BugCheckParameter3);
+    v13 = (struct tagFREELIST *)*((_QWORD *)DdeConv + 9);
     *((_QWORD *)DdeConv + 9) = 0LL;
-    xxxFreeListFree(v15);
+    xxxFreeListFree(v13);
     if ( (unsigned int)Feature_232514872__private_IsEnabledDeviceUsageNoInline() )
     {
       if ( (unsigned int)Feature_3557270843__private_IsEnabledDeviceUsageNoInline() )
       {
-        v16 = HMValidateHandleNoSecure(*(_QWORD *)DdeConv, 10) == (_QWORD)DdeConv;
+        v14 = HMValidateHandleNoSecure(*(_QWORD *)DdeConv, 10) == (_QWORD)DdeConv;
       }
       else
       {
-        v16 = (*(_BYTE *)(_HMPheFromObject((__int64)DdeConv) + 25) & 1) == 0;
+        v14 = (*(_BYTE *)(_HMPheFromObject((__int64)DdeConv) + 25) & 1) == 0;
       }
-      if ( !v16 )
+      if ( !v14 )
       {
         goto LABEL_39;
       }
       if ( *a1 == 993 )
       {
 LABEL_27:
-        v18 = *((_QWORD *)DdeConv + 7);
-        if ( v18 )
+        v16 = *((_QWORD *)DdeConv + 7);
+        if ( v16 )
         {
-          v19 = (*(__int64 (__fastcall **)(unsigned int *, __int64 *, struct tagDDECONV *))(v18 + 32))(a1, a4, DdeConv);
+          v17 = (*(__int64 (__fastcall **)(unsigned int *, __int64 *, struct tagDDECONV *))(v16 + 32))(a1, a4, DdeConv);
         }
         else if ( (*((_DWORD *)DdeConv + 20) & 1) != 0 )
         {
-          v19 = xxxUnexpectedServerPost(a1, a4, DdeConv);
+          v17 = xxxUnexpectedServerPost(a1, a4, DdeConv);
         }
         else
         {
-          v19 = xxxUnexpectedClientPost(a1, a4, DdeConv);
+          v17 = xxxUnexpectedClientPost(a1, a4, DdeConv);
         }
-        v9 = v19;
+        v9 = v17;
         goto LABEL_40;
       }
-      v17 = (*((_DWORD *)DdeConv + 20) & 0xE) == 0;
+      v15 = (*((_DWORD *)DdeConv + 20) & 0xE) == 0;
     }
     else
     {
       if ( (unsigned int)Feature_3557270843__private_IsEnabledDeviceUsageNoInline() )
       {
-        v20 = HMValidateHandleNoSecure(*(_QWORD *)DdeConv, 10) == (_QWORD)DdeConv;
+        v18 = HMValidateHandleNoSecure(*(_QWORD *)DdeConv, 10) == (_QWORD)DdeConv;
       }
       else
       {
-        v20 = (*(_BYTE *)(_HMPheFromObject((__int64)DdeConv) + 25) & 1) == 0;
+        v18 = (*(_BYTE *)(_HMPheFromObject((__int64)DdeConv) + 25) & 1) == 0;
       }
-      if ( !v20 )
+      if ( !v18 )
       {
         goto LABEL_39;
       }
@@ -179,9 +177,9 @@ LABEL_27:
       {
         goto LABEL_27;
       }
-      v17 = (*((_DWORD *)DdeConv + 20) & 6) == 0;
+      v15 = (*((_DWORD *)DdeConv + 20) & 6) == 0;
     }
-    if ( v17 )
+    if ( v15 )
     {
       goto LABEL_27;
     }

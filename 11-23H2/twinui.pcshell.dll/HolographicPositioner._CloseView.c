@@ -84,8 +84,7 @@ LABEL_19:
   }
   ViewHostItem = (struct Windows::Internal::Shell::Holographic::IViewHostItem **)HolographicPositioner::_FindViewHostItem(
                                                                                    (__int64)this,
-                                                                                   &punk,
-                                                                                   (__int64)a2);
+                                                                                   &punk);
   v6 = *ViewHostItem;
   *ViewHostItem = 0LL;
   v20 = v6;

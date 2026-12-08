@@ -6,30 +6,30 @@
  *     MmReserveViewInSystemCache
  */
 
-unsigned __int64 __fastcall CcBuildUpHighPriorityMappings(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4)
+unsigned __int64 __fastcall CcBuildUpHighPriorityMappings(__int64 a1, __int64 a2)
 {
-  __int64 v4; // r8
+  unsigned int v2; // r8d
   unsigned __int64 result; // rax
-  unsigned __int64 *v8; // r14
-  unsigned int v9; // ebx
+  unsigned __int64 *v6; // r14
+  unsigned int v7; // ebx
   unsigned int i; // edi
 
-  v4 = *(unsigned int *)(a1 + 1248);
+  v2 = *(_DWORD *)(a1 + 1248);
   result = (unsigned int)CcMinimumFreeHighPriorityVacbs;
-  if ( (unsigned int)v4 < CcMinimumFreeHighPriorityVacbs )
+  if ( v2 < CcMinimumFreeHighPriorityVacbs )
   {
-    v8 = (unsigned __int64 *)(a2 + 16);
-    v9 = CcMinimumFreeHighPriorityVacbs - v4;
-    if ( CcMinimumFreeHighPriorityVacbs - (int)v4 <= (unsigned int)CcMinimumFreeHighPriorityVacbs )
+    v6 = (unsigned __int64 *)(a2 + 16);
+    v7 = CcMinimumFreeHighPriorityVacbs - v2;
+    if ( CcMinimumFreeHighPriorityVacbs - v2 <= CcMinimumFreeHighPriorityVacbs )
     {
-      for ( i = 0; i < v9; v8 += 5 )
+      for ( i = 0; i < v7; v6 += 5 )
       {
         if ( i >= 0xCCC )
         {
           break;
         }
-        result = MmReserveViewInSystemCache(*(_BYTE ***)(a1 + 8), a2, v4, a4);
-        *v8 = result;
+        result = MmReserveViewInSystemCache(*(_BYTE ***)(a1 + 8));
+        *v6 = result;
         if ( !result )
         {
           break;

@@ -15,12 +15,5 @@ __int64 __fastcall CallfnHkINLPMSG(
         struct _PFNCLIENT *a6,
         unsigned int a7)
 {
-  return fnHkINLPMSG(
-           (_DWORD *)((a2 << 16) | (unsigned int)a1),
-           a3,
-           a4,
-           (__int64)a5,
-           *((_QWORD *)a6 + 19),
-           (a7 >> 1) & 1,
-           &a7);
+  return fnHkINLPMSG((a2 << 16) | (unsigned int)a1, a3, a4, (__int64)a5, *((_QWORD *)a6 + 19), (a7 >> 1) & 1, &a7);
 }

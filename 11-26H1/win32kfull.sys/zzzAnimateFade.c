@@ -11,84 +11,80 @@
  *     StopFade
  */
 
-__int64 __fastcall zzzAnimateFade(int a1, int a2, __int64 a3)
+__int64 __fastcall zzzAnimateFade(__int64 a1, __int64 a2)
 {
   __int64 UserSessionState; // rbx
-  __int64 v4; // r8
-  __int64 v5; // r9
-  __int64 v6; // rcx
-  __int64 v7; // rdx
-  int v8; // esi
-  unsigned int v9; // eax
-  BYTE v10; // di
-  __int64 v11; // rbp
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  HDC v15; // r8
-  INT v16; // eax
-  bool v17; // zf
+  __int64 v3; // rcx
+  __int64 v4; // rdx
+  int v5; // esi
+  unsigned int v6; // eax
+  BYTE v7; // di
+  __int64 v8; // rbp
+  __int64 v9; // rdx
+  HDC v10; // r8
+  INT v11; // eax
+  bool v12; // zf
   __int64 result; // rax
-  _BYTE v19[40]; // [rsp+30h] [rbp-28h] BYREF
-  struct _BLENDFUNCTION v20; // [rsp+60h] [rbp+8h] BYREF
-  struct tagPOINT v21; // [rsp+68h] [rbp+10h] BYREF
+  _BYTE v14[40]; // [rsp+30h] [rbp-28h] BYREF
+  struct _BLENDFUNCTION v15; // [rsp+60h] [rbp+8h] BYREF
+  struct tagPOINT v16; // [rsp+68h] [rbp+10h] BYREF
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  v6 = *(unsigned int *)(UserSessionState + 44184);
-  v7 = (unsigned int)((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24)
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v3 = *(unsigned int *)(UserSessionState + 44184);
+  v4 = (unsigned int)((SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24)
      - *(_DWORD *)(UserSessionState + 44188);
-  if ( (unsigned int)v7 > (unsigned int)v6 )
+  if ( (unsigned int)v4 > (unsigned int)v3 )
   {
-    return StopFade(v6, v7, v4, v5);
+    return StopFade(v3, v4);
   }
-  v8 = *(_DWORD *)(UserSessionState + 44192) & 1;
-  if ( v8 )
+  v5 = *(_DWORD *)(UserSessionState + 44192) & 1;
+  if ( v5 )
   {
-    v9 = 255 * v7;
+    v6 = 255 * v4;
   }
   else
   {
-    v9 = 255 * (v6 - v7);
+    v6 = 255 * (v3 - v4);
   }
-  *(_WORD *)&v20.BlendOp = 0;
-  v20.AlphaFormat = 0;
-  v10 = v9 / (unsigned int)v6;
-  v20.SourceConstantAlpha = v10;
-  v11 = W32GetUserSessionState(v6, v9 % (unsigned int)v6, v4);
+  *(_WORD *)&v15.BlendOp = 0;
+  v15.AlphaFormat = 0;
+  v7 = v6 / (unsigned int)v3;
+  v15.SourceConstantAlpha = v7;
+  v8 = W32GetUserSessionState(v3, v6 % (unsigned int)v3);
   if ( (*(_DWORD *)(UserSessionState + 44192) & 0x80u) == 0 )
   {
-    zzzUpdateFade(0LL, 0LL, 0LL, 0LL, &v20);
-    v6 = v11 + 17332;
+    zzzUpdateFade(0LL, 0LL, 0LL, 0LL, &v15);
+    v3 = v8 + 17332;
   }
   else
   {
     DrawSonar(*(HDC *)(UserSessionState + 44152));
-    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v19, v12, v13, v14);
-    v15 = *(HDC *)(UserSessionState + 44152);
-    v21 = 0LL;
+    AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v14, v9);
+    v10 = *(HDC *)(UserSessionState + 44152);
+    v16 = 0LL;
     zzzUpdateFade(
       (struct tagPOINT *)(UserSessionState + 44168),
       (struct tagSIZE *)(UserSessionState + 44176),
-      v15,
-      &v21,
+      v10,
+      &v16,
       0LL);
-    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v19);
-    v16 = EngMulDiv(20, *(_DWORD *)(v11 + 17344), 96);
-    v6 = v11 + 17332;
-    *(_DWORD *)(v11 + 17332) -= v16;
+    AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v14);
+    v11 = EngMulDiv(20, *(_DWORD *)(v8 + 17344), 96);
+    v3 = v8 + 17332;
+    *(_DWORD *)(v8 + 17332) -= v11;
   }
-  if ( v8 )
+  if ( v5 )
   {
-    v17 = v10 == 0xFF;
+    v12 = v7 == 0xFF;
   }
   else
   {
-    v17 = v10 == 0;
+    v12 = v7 == 0;
   }
-  if ( v17 || (result = *(unsigned int *)(UserSessionState + 44192), (result & 0x80u) != 0LL) && *(int *)v6 < 0 )
+  if ( v12 || (result = *(unsigned int *)(UserSessionState + 44192), (result & 0x80u) != 0LL) && *(int *)v3 < 0 )
   {
     *(_DWORD *)(UserSessionState + 44192) |= 2u;
-    return StopFade(v6, v7, v4, v5);
+    return StopFade(v3, v4);
   }
   return result;
 }

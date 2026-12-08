@@ -16,7 +16,7 @@ __int64 __fastcall winrt::impl::interface_list<IObjectWithSite,IServiceProvider,
   __int64 v4; // r8
   _QWORD **v5; // r9
 
-  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IObjectWithSite>, a1) )
+  if ( winrt::operator==(*a2, &winrt::impl::guid_v<IObjectWithSite>) )
   {
     return (v3 + 24) & -(__int64)(v3 != 0);
   }

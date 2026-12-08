@@ -14,7 +14,7 @@ __int64 __fastcall MiInitializeForkMaps(__int64 *a1)
   __int64 v1; // rsi
   __int64 v3; // rdi
   __m128i si128; // xmm0
-  unsigned __int64 v5; // rax
+  __int64 v5; // rax
   _OWORD v7[3]; // [rsp+20h] [rbp-38h] BYREF
 
   v1 = *a1;

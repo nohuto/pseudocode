@@ -28,22 +28,20 @@ NTSTATUS __fastcall PopQueueQuerySetIrp(PIRP Irp)
   int v8; // eax
   __int64 v9; // rdi
   PIRP *v10; // rdi
-  __int64 *Flink; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
   struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *p_ListEntry; // rax
-  PIRP v15; // rcx
+  PIRP v12; // rcx
   NTSTATUS result; // eax
-  __int64 v17; // rcx
+  __int64 v14; // rcx
   unsigned __int64 OldIrql; // rdi
-  KIRQL v19; // al
+  KIRQL v16; // al
   struct _DEVICE_OBJECT *AttachedTo; // rdx
-  struct _LIST_ENTRY *v21; // rcx
+  struct _LIST_ENTRY *v18; // rcx
   IRP *i; // rax
-  struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 **Blink; // rcx
+  struct _LIST_ENTRY *Flink; // rdx
+  struct _LIST_ENTRY *Blink; // rcx
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  bool v26; // zf
+  bool v24; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
   CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
@@ -76,7 +74,7 @@ NTSTATUS __fastcall PopQueueQuerySetIrp(PIRP Irp)
   v10 = (PIRP *)(v6 + v9);
   if ( *(_BYTE *)(v4 + 184) == 2 && v8 == 1 && CurrentStackLocation[-1].Parameters.Read.ByteOffset.LowPart == 1 )
   {
-    v19 = KeAcquireQueuedSpinLock(0xAuLL);
+    v16 = KeAcquireQueuedSpinLock(0xAuLL);
     AttachedTo = v7;
     if ( v7 )
     {
@@ -91,7 +89,7 @@ NTSTATUS __fastcall PopQueueQuerySetIrp(PIRP Irp)
       v2 = 1;
     }
 LABEL_24:
-    KeReleaseQueuedSpinLock(0xAuLL, v19);
+    KeReleaseQueuedSpinLock(0xAuLL, v16);
   }
   v3->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink = 0LL;
   KeAcquireInStackQueuedSpinLock(&PopIrpLock, &LockHandle);
@@ -99,27 +97,26 @@ LABEL_24:
   p_ListEntry = (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)&v3->Tail.Overlay.ListEntry;
   if ( v2 )
   {
-    v21 = (struct _LIST_ENTRY *)qword_140C3D618;
-    Flink = &PopInrushIrpList;
+    v18 = (struct _LIST_ENTRY *)qword_140C3D618;
     if ( *(__int64 **)qword_140C3D618 != &PopInrushIrpList )
     {
       goto LABEL_38;
     }
     p_ListEntry->ListEntry.Flink = (struct _LIST_ENTRY *)&PopInrushIrpList;
-    v3->Tail.Overlay.ListEntry.Blink = v21;
-    v21->Flink = &p_ListEntry->ListEntry;
+    v3->Tail.Overlay.ListEntry.Blink = v18;
+    v18->Flink = &p_ListEntry->ListEntry;
     qword_140C3D618 = (__int64)&v3->Tail.Overlay.ListEntry;
   }
-  v15 = v10[1];
-  if ( v15 )
+  v12 = v10[1];
+  if ( v12 )
   {
-    for ( i = (IRP *)v15->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink;
+    for ( i = (IRP *)v12->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink;
           i;
           i = (IRP *)i->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink )
     {
-      v15 = i;
+      v12 = i;
     }
-    v15->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink = (struct _LIST_ENTRY *)v3;
+    v12->Tail.Overlay.DeviceQueueEntry.DeviceListEntry.Flink = (struct _LIST_ENTRY *)v3;
     goto LABEL_33;
   }
   v10[1] = v3;
@@ -133,14 +130,14 @@ LABEL_33:
   {
     if ( !PopInrushIrp )
     {
-      Flink = (__int64 *)p_ListEntry->ListEntry.Flink;
-      Blink = (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 **)v3->Tail.Overlay.ListEntry.Blink;
+      Flink = p_ListEntry->ListEntry.Flink;
+      Blink = v3->Tail.Overlay.ListEntry.Blink;
       PopInrushIrp = (__int64)v3;
-      if ( (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)Flink[1] == p_ListEntry
-        && *Blink == p_ListEntry )
+      if ( (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)Flink->Blink == p_ListEntry
+        && (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)Blink->Flink == p_ListEntry )
       {
-        *Blink = (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)Flink;
-        Flink[1] = (__int64)Blink;
+        Blink->Flink = Flink;
+        Flink->Blink = Blink;
         goto LABEL_16;
       }
 LABEL_38:
@@ -153,8 +150,8 @@ LABEL_16:
   *v10 = v3;
 LABEL_17:
   PopIrpLockThread = 0LL;
-  result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle, (__int64)Flink, v12, v13);
-  v17 = (unsigned int)KiIrqlFlags;
+  result = (unsigned int)KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
+  v14 = (unsigned int)KiIrqlFlags;
   OldIrql = LockHandle.OldIrql;
   if ( (_DWORD)KiIrqlFlags )
   {
@@ -166,11 +163,11 @@ LABEL_17:
     {
       CurrentPrcb = KeGetCurrentPrcb();
       SchedulerAssist = CurrentPrcb->SchedulerAssist;
-      v17 = (unsigned int)LockHandle.OldIrql + 1;
+      v14 = (unsigned int)LockHandle.OldIrql + 1;
       result = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-      v26 = (result & SchedulerAssist[5]) == 0;
+      v24 = (result & SchedulerAssist[5]) == 0;
       SchedulerAssist[5] &= result;
-      if ( v26 )
+      if ( v24 )
       {
         result = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }
@@ -179,7 +176,7 @@ LABEL_17:
   __writecr8(OldIrql);
   if ( v3 )
   {
-    PopDiagTraceIrpStart(v17, (__int64)v3);
+    PopDiagTraceIrpStart(v14, (__int64)v3);
     PopEnableIrpWatchdog((__int64)v3);
     return IofCallDriver(v7, v3);
   }

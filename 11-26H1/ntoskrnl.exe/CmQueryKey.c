@@ -72,46 +72,44 @@ __int64 __fastcall CmQueryKey(__int64 a1, __int64 a2, unsigned int a3, int *a4, 
   __int64 *v34; // rcx
   __int64 v35; // r8
   __int64 v36; // r13
-  __int64 v37; // rdx
-  __int64 v38; // r8
-  const void **v39; // rax
-  unsigned int v40; // ecx
-  __int64 v41; // r13
-  unsigned int v42; // eax
-  __int64 v44; // rbx
-  __int64 v45; // rdx
-  _EX_RUNDOWN_REF *v46; // r9
+  const void **v37; // rax
+  unsigned int v38; // ecx
+  __int64 v39; // r13
+  unsigned int v40; // eax
+  __int64 v42; // rbx
+  __int64 v43; // rdx
+  _EX_RUNDOWN_REF *v44; // r9
   __int64 Count; // r8
-  bool v48; // di
-  __int64 v49; // [rsp+58h] [rbp-120h] BYREF
-  __int64 v50; // [rsp+60h] [rbp-118h] BYREF
-  __int64 v51; // [rsp+68h] [rbp-110h] BYREF
-  __int64 *v52; // [rsp+70h] [rbp-108h] BYREF
-  _QWORD v53[2]; // [rsp+78h] [rbp-100h] BYREF
-  const void **v54; // [rsp+88h] [rbp-F0h]
-  unsigned __int64 *v55; // [rsp+90h] [rbp-E8h]
-  __int64 v56; // [rsp+98h] [rbp-E0h]
-  int *v57; // [rsp+A0h] [rbp-D8h] BYREF
-  __int128 v58; // [rsp+A8h] [rbp-D0h] BYREF
+  bool v46; // di
+  __int64 v47; // [rsp+58h] [rbp-120h] BYREF
+  __int64 v48; // [rsp+60h] [rbp-118h] BYREF
+  __int64 v49; // [rsp+68h] [rbp-110h] BYREF
+  __int64 *v50; // [rsp+70h] [rbp-108h] BYREF
+  _QWORD v51[2]; // [rsp+78h] [rbp-100h] BYREF
+  const void **v52; // [rsp+88h] [rbp-F0h]
+  unsigned __int64 *v53; // [rsp+90h] [rbp-E8h]
+  __int64 v54; // [rsp+98h] [rbp-E0h]
+  int *v55; // [rsp+A0h] [rbp-D8h] BYREF
+  __int128 v56; // [rsp+A8h] [rbp-D0h] BYREF
   PVOID P[2]; // [rsp+B8h] [rbp-C0h] BYREF
-  __int64 v60; // [rsp+C8h] [rbp-B0h] BYREF
+  __int64 v58; // [rsp+C8h] [rbp-B0h] BYREF
   struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+D0h] [rbp-A8h] BYREF
-  __int128 v62; // [rsp+F0h] [rbp-88h]
+  __int128 v60; // [rsp+F0h] [rbp-88h]
   _KAPC_STATE ApcState; // [rsp+100h] [rbp-78h] BYREF
 
   v6 = a4;
-  v53[0] = a4;
-  v56 = a1;
-  v53[1] = a2;
-  v57 = a4;
-  v51 = (__int64)a6;
+  v51[0] = a4;
+  v54 = a1;
+  v51[1] = a2;
+  v55 = a4;
+  v49 = (__int64)a6;
   *(_OWORD *)P = 0LL;
   memset(&ApcState, 0, sizeof(ApcState));
-  v58 = 0LL;
-  CmpInitializeDelayDerefContext(&v58);
+  v56 = 0LL;
+  CmpInitializeDelayDerefContext(&v56);
   CmpAttachToRegistryProcess(&ApcState);
   CmpLockRegistry();
-  v55 = (unsigned __int64 *)(a1 + 8);
+  v53 = (unsigned __int64 *)(a1 + 8);
   v10 = *(_QWORD *)(a1 + 8);
   if ( *(_WORD *)(v10 + 66) )
   {
@@ -123,7 +121,7 @@ __int64 __fastcall CmQueryKey(__int64 a1, __int64 a2, unsigned int a3, int *a4, 
   if ( !*(_QWORD *)(a1 + 56) )
   {
     v11 = 0LL;
-    v50 = 0LL;
+    v48 = 0LL;
     if ( !*(_QWORD *)(a1 + 64) )
     {
       goto LABEL_4;
@@ -134,46 +132,46 @@ __int64 __fastcall CmQueryKey(__int64 a1, __int64 a2, unsigned int a3, int *a4, 
   {
     CmpUnlockKcb((char *)v10);
     v11 = 0LL;
-    v50 = 0LL;
-    v44 = *(_QWORD *)(a1 + 56);
-    if ( !v44 && !*(_QWORD *)(a1 + 64) )
+    v48 = 0LL;
+    v42 = *(_QWORD *)(a1 + 56);
+    if ( !v42 && !*(_QWORD *)(a1 + 64) )
     {
       LayeredKey = -1072103422;
       CmpUnlockRegistry();
       CmpDetachFromRegistryProcess((__int64)&ApcState);
       return LayeredKey;
     }
-    v45 = *v55 ^ 1;
-    if ( (*v55 & 1) == 0 )
+    v43 = *v53 ^ 1;
+    if ( (*v53 & 1) == 0 )
     {
-      v45 = *v55;
+      v43 = *v53;
     }
-    if ( (v44 & 1) != 0 )
+    if ( (v42 & 1) != 0 )
     {
-      LODWORD(v49) = CmpTransReferenceTransaction(*(_QWORD *)(a1 + 56), v45);
-      if ( (int)v49 < 0 )
+      LODWORD(v47) = CmpTransReferenceTransaction(*(_QWORD *)(a1 + 56));
+      if ( (int)v47 < 0 )
       {
-        v44 = 0LL;
+        v42 = 0LL;
       }
-      else if ( *(_QWORD *)((v44 & 0xFFFFFFFFFFFFFFFEuLL) + 16) )
+      else if ( *(_QWORD *)((v42 & 0xFFFFFFFFFFFFFFFEuLL) + 16) )
       {
-        v11 = *(char **)((v44 & 0xFFFFFFFFFFFFFFFEuLL) + 16);
-        LODWORD(v49) = 0;
+        v11 = *(char **)((v42 & 0xFFFFFFFFFFFFFFFEuLL) + 16);
+        LODWORD(v47) = 0;
       }
       else
       {
-        LODWORD(v49) = -1072103422;
+        LODWORD(v47) = -1072103422;
       }
-      if ( v44 )
+      if ( v42 )
       {
-        ObfDereferenceObject((PVOID)(v44 & 0xFFFFFFFFFFFFFFFEuLL));
+        ObfDereferenceObject((PVOID)(v42 & 0xFFFFFFFFFFFFFFFEuLL));
       }
-      LayeredKey = v49;
+      LayeredKey = v47;
     }
     else
     {
-      v46 = *(_EX_RUNDOWN_REF **)(v45 + 32);
-      Count = v46[520].Count;
+      v44 = *(_EX_RUNDOWN_REF **)(v43 + 32);
+      Count = v44[520].Count;
       if ( !Count )
       {
         LayeredKey = -1072103419;
@@ -181,8 +179,8 @@ __int64 __fastcall CmQueryKey(__int64 a1, __int64 a2, unsigned int a3, int *a4, 
         CmpDetachFromRegistryProcess((__int64)&ApcState);
         return LayeredKey;
       }
-      LayeredKey = CmpTransSearchAddTrans(v44, *(void **)(a1 + 64), Count, v46, 0, (char **)&v50);
-      v11 = (char *)v50;
+      LayeredKey = CmpTransSearchAddTrans(v42, *(void **)(a1 + 64), Count, v44, 0, (char **)&v48);
+      v11 = (char *)v48;
     }
     if ( (LayeredKey & 0x80000000) != 0 )
     {
@@ -190,20 +188,20 @@ __int64 __fastcall CmQueryKey(__int64 a1, __int64 a2, unsigned int a3, int *a4, 
       CmpDetachFromRegistryProcess((__int64)&ApcState);
       return LayeredKey;
     }
-    v50 = (__int64)v11;
-    v6 = (int *)v53[0];
+    v48 = (__int64)v11;
+    v6 = (int *)v51[0];
 LABEL_4:
-    v52 = (__int64 *)v55;
-    v49 = (__int64)v55;
-    v54 = 0LL;
+    v50 = (__int64 *)v53;
+    v47 = (__int64)v53;
+    v52 = 0LL;
     if ( a2 )
     {
       v10 = *(_QWORD *)(a2 + 8);
-      CmpLockTwoKcbsShared(v10, *v55);
+      CmpLockTwoKcbsShared(v10, *v53);
     }
     else
     {
-      CmpLockKcbShared(*v55);
+      CmpLockKcbShared(*v53);
     }
     if ( a3 != 3 )
     {
@@ -220,7 +218,7 @@ LABEL_4:
       switch ( a3 )
       {
         case 5u:
-          *(_DWORD *)v51 = 12;
+          *(_DWORD *)v49 = 12;
           if ( a5 < 0xC )
           {
             LayeredKey = -1073741789;
@@ -242,7 +240,7 @@ LABEL_4:
             v6[2] = (*(_DWORD *)(v10 + 184) >> 4) & 0xF;
             LayeredKey = 0;
           }
-          v13 = v53[0];
+          v13 = v51[0];
           break;
         case 6u:
           memset(&SubjectContext, 0, sizeof(SubjectContext));
@@ -250,7 +248,7 @@ LABEL_4:
           CurrentThreadProcess = PsGetCurrentThreadProcess();
           SeCaptureSubjectContextEx(CurrentThread, CurrentThreadProcess, &SubjectContext);
           v23 = 4;
-          *(_DWORD *)v51 = 4;
+          *(_DWORD *)v49 = 4;
           if ( a5 >= 4 )
           {
             if ( CmpVEEnabled
@@ -268,9 +266,9 @@ LABEL_4:
               v25 = 0;
               v26 = 0;
             }
-            v27 = (unsigned int *)v53[0];
-            v28 = v25 | *(_DWORD *)v53[0] & 0xFFFFFFFE;
-            *(_DWORD *)v53[0] = v28;
+            v27 = (unsigned int *)v51[0];
+            v28 = v25 | *(_DWORD *)v51[0] & 0xFFFFFFFE;
+            *(_DWORD *)v51[0] = v28;
             v29 = v28 & 0xFFFFFFFD;
             *v27 = v29;
             if ( v26 && (*(_DWORD *)(v10 + 184) & 0x20) == 0 )
@@ -293,11 +291,11 @@ LABEL_4:
           {
             LayeredKey = -1073741789;
           }
-          v13 = v53[0];
+          v13 = v51[0];
           SeReleaseSubjectContext(&SubjectContext);
           break;
         case 8u:
-          *(_DWORD *)v51 = 4;
+          *(_DWORD *)v49 = 4;
           if ( a5 >= 4 )
           {
             v32 = *v6;
@@ -311,48 +309,48 @@ LABEL_4:
             }
             *v6 = v33;
             LayeredKey = 0;
-            v13 = v53[0];
+            v13 = v51[0];
 LABEL_17:
             if ( a2 )
             {
               if ( ((a3 - 3) & 0xFFFFFFFC) != 0 || a3 == 4 )
               {
                 v35 = *(_QWORD *)(*(_QWORD *)(a2 + 8) + 168LL);
-                v34 = v52;
-                if ( *(_QWORD *)(*v52 + 168) < v35 )
+                v34 = v50;
+                if ( *(_QWORD *)(*v50 + 168) < v35 )
                 {
                   *(_QWORD *)v13 = v35;
                 }
               }
               else
               {
-                v34 = v52;
+                v34 = v50;
               }
               if ( ((a3 - 2) & 0xFFFFFFFD) == 0 )
               {
-                LODWORD(v49) = 0;
-                v57 = 0LL;
-                LODWORD(v53[0]) = 0;
+                LODWORD(v47) = 0;
+                v55 = 0LL;
+                LODWORD(v51[0]) = 0;
                 memset(&SubjectContext, 0, sizeof(SubjectContext));
-                v62 = 0LL;
+                v60 = 0LL;
                 if ( (unsigned int)CmpFindSubKeyByNumberFromMergedView(
                                      *(_QWORD *)(a2 + 8),
                                      *v34,
                                      0xFFFFFFFF,
                                      (__int64)v11,
-                                     (__int64)&v58,
-                                     &v57,
-                                     (unsigned int *)v53,
+                                     (__int64)&v56,
+                                     &v55,
+                                     (unsigned int *)v51,
                                      0LL,
-                                     &v49) == -2147483622 )
+                                     &v47) == -2147483622 )
                 {
                   if ( a3 == 2 )
                   {
-                    *(_DWORD *)(v13 + 20) = v49;
+                    *(_DWORD *)(v13 + 20) = v47;
                   }
                   else
                   {
-                    *(_DWORD *)(v13 + 12) = v49;
+                    *(_DWORD *)(v13 + 12) = v47;
                   }
                 }
                 if ( (unsigned int)CmEnumerateValueKeyFromMergedView(
@@ -364,23 +362,23 @@ LABEL_17:
                                      0LL,
                                      0,
                                      0LL,
-                                     (unsigned int *)&v49) == -2147483622 )
+                                     (unsigned int *)&v47) == -2147483622 )
                 {
                   if ( a3 == 2 )
                   {
-                    *(_DWORD *)(v13 + 32) = v49;
+                    *(_DWORD *)(v13 + 32) = v47;
                   }
                   else
                   {
-                    *(_DWORD *)(v13 + 20) = v49;
+                    *(_DWORD *)(v13 + 20) = v47;
                   }
                 }
                 LayeredKey = CmpQueryKeyData(
-                               *v52,
+                               *v50,
                                a3,
                                (__int64)&SubjectContext,
                                0x30u,
-                               (unsigned int *)v51,
+                               (unsigned int *)v49,
                                (__int64)v11);
                 if ( (int)(LayeredKey + 0x80000000) < 0 || LayeredKey == -2147483643 )
                 {
@@ -390,13 +388,13 @@ LABEL_17:
                     {
                       *(_DWORD *)(v13 + 24) = SubjectContext.ProcessAuditId;
                     }
-                    if ( DWORD1(v62) > *(_DWORD *)(v13 + 36) )
+                    if ( DWORD1(v60) > *(_DWORD *)(v13 + 36) )
                     {
-                      *(_DWORD *)(v13 + 36) = DWORD1(v62);
+                      *(_DWORD *)(v13 + 36) = DWORD1(v60);
                     }
-                    if ( DWORD2(v62) > *(_DWORD *)(v13 + 40) )
+                    if ( DWORD2(v60) > *(_DWORD *)(v13 + 40) )
                     {
-                      *(_DWORD *)(v13 + 40) = DWORD2(v62);
+                      *(_DWORD *)(v13 + 40) = DWORD2(v60);
                     }
                   }
                   else
@@ -419,31 +417,31 @@ LABEL_17:
             }
             else if ( CmpVEEnabled )
             {
-              v14 = *v52;
-              if ( (*(_DWORD *)(*v52 + 184) & 0x1000000) != 0 && ((a3 - 2) & 0xFFFFFFFD) == 0 )
+              v14 = *v50;
+              if ( (*(_DWORD *)(*v50 + 184) & 0x1000000) != 0 && ((a3 - 2) & 0xFFFFFFFD) == 0 )
               {
-                LODWORD(v52) = 0;
-                v60 = 0LL;
-                LODWORD(v51) = 0;
+                LODWORD(v50) = 0;
+                v58 = 0LL;
+                LODWORD(v49) = 0;
                 LayeredKey = CmpFindSubKeyByNumberFromMergedView(
                                v14,
                                0LL,
                                0xFFFFFFFF,
                                (__int64)v11,
-                               (__int64)&v58,
-                               &v60,
-                               (unsigned int *)&v51,
+                               (__int64)&v56,
+                               &v58,
+                               (unsigned int *)&v49,
                                0LL,
-                               &v52);
+                               &v50);
                 if ( LayeredKey == -2147483622 )
                 {
                   if ( a3 == 2 )
                   {
-                    *(_DWORD *)(v13 + 20) = (_DWORD)v52;
+                    *(_DWORD *)(v13 + 20) = (_DWORD)v50;
                   }
                   else
                   {
-                    *(_DWORD *)(v13 + 12) = (_DWORD)v52;
+                    *(_DWORD *)(v13 + 12) = (_DWORD)v50;
                   }
                   LayeredKey = 0;
                 }
@@ -455,29 +453,29 @@ LABEL_17:
 LABEL_120:
           if ( a2 )
           {
-            CmpUnlockTwoKcbs(*(char **)(a2 + 8), (char *)*v55);
+            CmpUnlockTwoKcbs(*(char **)(a2 + 8), (char *)*v53);
           }
           else
           {
-            CmpUnlockKcb((char *)*v55);
+            CmpUnlockKcb((char *)*v53);
           }
-          CmpDrainDelayDerefContext(&v58, 0);
+          CmpDrainDelayDerefContext(&v56, 0);
           CmpUnlockRegistry();
           CmpDetachFromRegistryProcess((__int64)&ApcState);
           if ( P[1] )
           {
             ExFreePool(P[1]);
           }
-          else if ( v54 )
+          else if ( v52 )
           {
-            CmpFreeTransientPoolWithTag(v54, 0x624E4D43u);
+            CmpFreeTransientPoolWithTag(v52, 0x624E4D43u);
           }
           return LayeredKey;
         default:
-          v50 = 0xFFFFFFFFLL;
+          v48 = 0xFFFFFFFFLL;
           if ( a3 == 4 )
           {
-            LayeredKey = CmpQueryKeyDataFromCache(v10, 4, (__int64)v6, a5, (_DWORD *)v51, (__int64)v11);
+            LayeredKey = CmpQueryKeyDataFromCache(v10, 4, (__int64)v6, a5, (_DWORD *)v49, (__int64)v11);
           }
           else
           {
@@ -485,11 +483,11 @@ LABEL_120:
             v16 = *(_QWORD *)(v10 + 32);
             if ( (*(_BYTE *)(v16 + 140) & 1) != 0 )
             {
-              CellFlat = HvpGetCellFlat(v16, v15, (unsigned int *)&v50);
+              CellFlat = HvpGetCellFlat(v16, v15, (unsigned int *)&v48);
             }
             else
             {
-              CellFlat = HvpGetCellPaged(v16, v15, &v50);
+              CellFlat = HvpGetCellPaged(v16, v15, &v48);
             }
             if ( CellFlat )
             {
@@ -499,17 +497,17 @@ LABEL_120:
                              a3,
                              (__int64)v6,
                              a5,
-                             (unsigned int *)v51,
+                             (unsigned int *)v49,
                              v10,
                              (__int64)v11);
               v18 = *(_QWORD *)(v10 + 32);
               if ( (*(_BYTE *)(v18 + 140) & 1) != 0 )
               {
-                HvpReleaseCellFlat(v18, (__int64)&v50);
+                HvpReleaseCellFlat(v18, (__int64)&v48);
               }
               else
               {
-                HvpReleaseCellPaged(v18, (unsigned int *)&v50);
+                HvpReleaseCellPaged(v18, (unsigned int *)&v48);
               }
             }
             else
@@ -517,7 +515,7 @@ LABEL_120:
               LayeredKey = -1073741670;
             }
           }
-          v13 = v53[0];
+          v13 = v51[0];
           break;
       }
 LABEL_16:
@@ -527,7 +525,7 @@ LABEL_16:
       }
       goto LABEL_120;
     }
-    v36 = *v55;
+    v36 = *v53;
     if ( CmpIsKeyDeletedForKeyBody(a1, (__int64)v11) )
     {
       if ( (*(_BYTE *)(a1 + 48) & 1) != 0 )
@@ -549,52 +547,52 @@ LABEL_93:
     }
     if ( CmpVEEnabled && (*(_DWORD *)(v36 + 184) & 0x1000000) != 0 )
     {
-      if ( (int)CmVirtualKCBToRealPath(v36, (UNICODE_STRING *)P, v38) < 0 )
+      if ( (int)CmVirtualKCBToRealPath(v36, (UNICODE_STRING *)P) < 0 )
       {
 LABEL_107:
-        if ( v54 )
+        if ( v52 )
         {
-          v40 = *(unsigned __int16 *)v54;
-          *(_DWORD *)v51 = v40 + 4;
+          v38 = *(unsigned __int16 *)v52;
+          *(_DWORD *)v49 = v38 + 4;
           if ( a5 < 4 )
           {
             LayeredKey = -1073741789;
           }
           else
           {
-            v41 = v53[0];
-            *(_DWORD *)v53[0] = v40;
-            v42 = a5 - 4;
-            if ( a5 - 4 >= v40 )
+            v39 = v51[0];
+            *(_DWORD *)v51[0] = v38;
+            v40 = a5 - 4;
+            if ( a5 - 4 >= v38 )
             {
-              v42 = v40;
+              v40 = v38;
             }
             else
             {
               LayeredKey = -2147483643;
             }
-            memmove((void *)(v41 + 4), v54[1], v42);
+            memmove((void *)(v39 + 4), v52[1], v40);
           }
-          v13 = v53[0];
+          v13 = v51[0];
           goto LABEL_16;
         }
         goto LABEL_93;
       }
-      v39 = (const void **)P;
+      v37 = (const void **)P;
     }
     else
     {
-      v39 = (const void **)CmpConstructName(v36, v37, v38);
+      v37 = (const void **)CmpConstructName(v36);
     }
-    v54 = v39;
+    v52 = v37;
     goto LABEL_107;
   }
-  v48 = (*(_BYTE *)(a1 + 48) & 1) != 0;
+  v46 = (*(_BYTE *)(a1 + 48) & 1) != 0;
   CmpUnlockKcb((char *)v10);
   CmpUnlockRegistry();
   CmpDetachFromRegistryProcess((__int64)&ApcState);
   LayeredKey = -1073740763;
-  if ( !v48 )
+  if ( !v46 )
   {
     return (unsigned int)-1073741444;
   }

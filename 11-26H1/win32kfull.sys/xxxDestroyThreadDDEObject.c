@@ -9,18 +9,16 @@
 
 __int64 __fastcall xxxDestroyThreadDDEObject(__int64 a1, _QWORD *a2)
 {
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
-  int v7; // edx
-  int v8; // ecx
-  __int64 v9; // r8
-  __int64 v10; // rbx
-  _QWORD *v11; // rcx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rbx
+  _QWORD *v9; // rcx
   _QWORD *i; // rax
-  _QWORD *v13; // rcx
+  _QWORD *v11; // rcx
   _QWORD *j; // rax
-  struct tagWND *v15; // rbx
+  struct tagWND *v13; // rbx
 
   if ( *(_BYTE *)(_HMPheFromObject((__int64)a2) + 24) != 9
     || (*(_BYTE *)(_HMPheFromObject((__int64)a2) + 25) & 1) != 0
@@ -28,40 +26,40 @@ __int64 __fastcall xxxDestroyThreadDDEObject(__int64 a1, _QWORD *a2)
   {
     return 0LL;
   }
-  if ( a2 == *(_QWORD **)(W32GetUserSessionState(v5, v4, v6) + 68024) )
+  if ( a2 == *(_QWORD **)(W32GetUserSessionState(v5, v4) + 68024) )
   {
-    v10 = a2[3];
-    *(_QWORD *)(W32GetUserSessionState(v8, v7, v9) + 68024) = v10;
+    v8 = a2[3];
+    *(_QWORD *)(W32GetUserSessionState(v7, v6) + 68024) = v8;
   }
   else
   {
-    v11 = *(_QWORD **)(W32GetUserSessionState(v8, v7, v9) + 68024);
-    for ( i = (_QWORD *)v11[3]; i != a2; i = (_QWORD *)i[3] )
+    v9 = *(_QWORD **)(W32GetUserSessionState(v7, v6) + 68024);
+    for ( i = (_QWORD *)v9[3]; i != a2; i = (_QWORD *)i[3] )
     {
-      v11 = i;
+      v9 = i;
     }
-    v11[3] = a2[3];
+    v9[3] = a2[3];
   }
-  v13 = *(_QWORD **)(a1 + 656);
-  if ( a2 == v13 )
+  v11 = *(_QWORD **)(a1 + 656);
+  if ( a2 == v11 )
   {
     *(_QWORD *)(a1 + 656) = a2[4];
   }
   else
   {
-    for ( j = (_QWORD *)v13[4]; j != a2; j = (_QWORD *)j[4] )
+    for ( j = (_QWORD *)v11[4]; j != a2; j = (_QWORD *)j[4] )
     {
-      v13 = j;
+      v11 = j;
     }
-    v13[4] = a2[4];
+    v11[4] = a2[4];
   }
   if ( (unsigned int)HMMarkObjectDestroy((__int64)a2) )
   {
-    v15 = (struct tagWND *)a2[6];
+    v13 = (struct tagWND *)a2[6];
     if ( HMAssignmentUnlock((__int64)(a2 + 6)) )
     {
       HMFreeObject((__int64)a2);
-      xxxDestroyWindow(v15);
+      xxxDestroyWindow(v13);
     }
     else
     {

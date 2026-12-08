@@ -10,19 +10,18 @@
 // Hidden C++ exception states: #wind=1
 __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IPackageInformation,IPackageInformationPriv>::QueryInterface(
         __int64 a1,
-        int *a2,
+        unsigned int *a2,
         _QWORD *a3)
 {
   __int64 v4; // r11
   unsigned int v5; // ebx
-  int v6; // edx
+  unsigned int v6; // edx
 
   v4 = a1;
   v5 = 0;
   *a3 = 0LL;
   v6 = *a2;
-  if ( !v6
-    && a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+  if ( __PAIR64__(a2[1], v6) == __PAIR64__(*(unsigned int *)&GUID_00000000_0000_0000_c000_000000000046.Data2, 0)
     && a2[2] == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
     && a2[3] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4]
     || v6 == 817393058

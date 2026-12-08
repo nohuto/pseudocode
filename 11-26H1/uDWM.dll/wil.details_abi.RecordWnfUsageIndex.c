@@ -37,22 +37,21 @@ void __fastcall wil::details_abi::RecordWnfUsageIndex(
   struct __WIL__WNF_STATE_NAME *v16; // [rsp+40h] [rbp-C0h] BYREF
   unsigned __int64 v17; // [rsp+48h] [rbp-B8h] BYREF
   __int64 v18; // [rsp+50h] [rbp-B0h] BYREF
-  __int64 v19; // [rsp+58h] [rbp-A8h] BYREF
-  _QWORD v20[4]; // [rsp+60h] [rbp-A0h] BYREF
-  unsigned int v21[12]; // [rsp+80h] [rbp-80h] BYREF
-  void *v22; // [rsp+B0h] [rbp-50h]
-  char v23; // [rsp+B9h] [rbp-47h]
-  _BYTE v24[128]; // [rsp+C0h] [rbp-40h] BYREF
-  _WORD v25[2048]; // [rsp+140h] [rbp+40h] BYREF
+  _QWORD v19[5]; // [rsp+58h] [rbp-A8h] BYREF
+  unsigned int v20[12]; // [rsp+80h] [rbp-80h] BYREF
+  void *v21; // [rsp+B0h] [rbp-50h]
+  char v22; // [rsp+B9h] [rbp-47h]
+  _BYTE v23[128]; // [rsp+C0h] [rbp-40h] BYREF
+  _WORD v24[2048]; // [rsp+140h] [rbp+40h] BYREF
 
   v5 = this;
   v6 = (wil::details_abi *)((char *)this + 8 * (_QWORD)a2);
   v7 = 0LL;
-  v19 = 0LL;
+  v19[0] = 0LL;
   while ( 1 )
   {
     wil::details_abi::RawUsageIndex::RawUsageIndex(
-      (__int64)v21,
+      (__int64)v20,
       *(_WORD *)a3,
       *(_WORD *)(a3 + 2),
       *(_BYTE *)(a3 + 4),
@@ -70,7 +69,7 @@ void __fastcall wil::details_abi::RecordWnfUsageIndex(
              0LL,
              0LL,
              &v16,
-             v25,
+             v24,
              &v17);
     }
     else
@@ -88,35 +87,33 @@ void __fastcall wil::details_abi::RecordWnfUsageIndex(
     {
       v10 = v17;
     }
-    wil::details_abi::RawUsageIndex::SetBuffer((wil::details_abi::RawUsageIndex *)v21, v25, v10, (const char *)0x1000);
-    if ( v23 )
+    wil::details_abi::RawUsageIndex::SetBuffer((wil::details_abi::RawUsageIndex *)v20, v24, v10, (const char *)0x1000);
+    if ( v22 )
     {
       break;
     }
     v18 = 0LL;
-    v20[0] = &v18;
-    v20[1] = &v19;
-    v20[2] = v21;
-    v11 = wistd::function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>::X::Z::Z(
-            (CFadeOut *)v24,
-            (__int64)v20);
+    v19[1] = &v18;
+    v19[2] = v19;
+    v19[3] = v20;
+    v11 = wistd::function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>::X::Z::Z((CFadeOut *)v23);
     v12 = wil::details_abi::RawUsageIndex::Iterate(a3, v11);
     if ( wil::details_abi::WriteWnfUsageBuffer(
            v5,
            (const struct __WIL__WNF_STATE_NAME *)(unsigned int)v16,
-           (__int64)v21,
+           (__int64)v20,
            v13) )
     {
       v5 = (wil::details_abi *)((char *)v5 + 8);
-      v19 = v18;
+      v19[0] = v18;
     }
     else
     {
       ++v7;
       v12 = 0;
     }
-    v14 = v22;
-    v22 = 0LL;
+    v14 = v21;
+    v21 = 0LL;
     if ( v14 )
     {
       MemoryFree(v14);
@@ -126,8 +123,8 @@ void __fastcall wil::details_abi::RecordWnfUsageIndex(
       return;
     }
   }
-  v15 = v22;
-  v22 = 0LL;
+  v15 = v21;
+  v21 = 0LL;
   if ( v15 )
   {
     MemoryFree(v15);

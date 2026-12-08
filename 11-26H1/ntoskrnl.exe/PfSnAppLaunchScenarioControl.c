@@ -30,7 +30,7 @@ __int64 __fastcall PfSnAppLaunchScenarioControl(__int64 a1, char a2)
     {
       v4 = ObpReferenceObjectByHandleWithTag(
              *(_QWORD *)(a1 + 8),
-             8u,
+             8,
              (__int64)PsProcessType,
              a2,
              'sWfP',

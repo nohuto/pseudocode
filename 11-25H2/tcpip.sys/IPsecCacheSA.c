@@ -45,7 +45,7 @@ __int64 __fastcall IPsecCacheSA(__int64 a1, volatile signed __int32 *a2)
   v8 = 0LL;
   v9 = 0LL;
   v10 = v7;
-  if ( v7 && IPSecIsSaZombie(*(_QWORD *)(a1 + 8), 0LL, (__int64)v7, 0LL) )
+  if ( v7 && IPSecIsSaZombie(*(_QWORD *)(a1 + 8)) )
   {
     *(_QWORD *)(a1 + 8) &= (unsigned __int64)v9;
     v14 = v7;

@@ -52,7 +52,7 @@ __int64 __fastcall PWSLayoutPolicyManager::ValidateLayoutModificationXML(
   *(_QWORD *)v9 = v5;
   v10 = v4;
   v11 = v3;
-  v6 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ValidateLayoutFile(v9, a2, v3);
+  v6 = WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::ValidateLayoutFile(v9, a2);
   v7 = v6;
   if ( v6 >= 0 )
   {

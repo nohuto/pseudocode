@@ -16,7 +16,7 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   _QWORD *v3; // r8
   __int64 v4; // r10
   _QWORD *v6; // r8
-  __int64 v7; // r9
+  unsigned int v7; // r9d
   __int64 v8; // r10
   const struct _GUID *v9; // r11
 
@@ -33,12 +33,10 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
     }
     else
     {
-      LODWORD(v7) = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IEndpointCustomFormatHandler>::CanCastTo(
-                      v8 + 8,
-                      v9,
-                      (__int64)v6,
-                      v7);
+      return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IEndpointCustomFormatHandler>::CanCastTo(
+                             v8 + 8,
+                             v9);
     }
-    return (unsigned int)v7;
+    return v7;
   }
 }

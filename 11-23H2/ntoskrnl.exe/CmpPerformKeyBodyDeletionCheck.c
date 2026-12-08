@@ -55,7 +55,7 @@ __int64 __fastcall CmpPerformKeyBodyDeletionCheck(__int64 a1, __int64 a2)
   {
     return 0LL;
   }
-  result = (__int64)CmListGetNextElement((_QWORD **)(v3 + 208), &v8, 32, a2);
+  result = (__int64)CmListGetNextElement((_QWORD **)(v3 + 208), &v8, 32);
   if ( !result )
   {
     return 0LL;

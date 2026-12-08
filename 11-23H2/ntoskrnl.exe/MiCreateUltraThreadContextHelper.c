@@ -19,12 +19,10 @@ __int64 __fastcall MiCreateUltraThreadContextHelper(__int64 a1, unsigned int a2,
   unsigned __int64 v10; // rbx
   __int64 v11; // rdi
   __int64 UltraPage; // rax
-  __int64 v13; // r8
-  __int64 v14; // r9
-  _QWORD *v16; // rsi
+  _QWORD *v14; // rsi
   struct _KPRCB *CurrentPrcb; // r8
   __int64 CachedResidentAvailable; // rdx
-  signed __int32 v19; // eax
+  signed __int32 v17; // eax
 
   v4 = dword_140C685EC;
   if ( dword_140C685EC == dword_140C685E8 )
@@ -56,7 +54,7 @@ __int64 __fastcall MiCreateUltraThreadContextHelper(__int64 a1, unsigned int a2,
   {
     v10 = 2LL;
   }
-  if ( (int)MiAcquireNonPagedResources(&MiSystemPartition, (unsigned int)v10, 0LL, 0LL) < 0 )
+  if ( (int)MiAcquireNonPagedResources(&MiSystemPartition, (unsigned int)v10, 0LL, 0) < 0 )
   {
     _InterlockedDecrement(&dword_140C685EC);
     return 0LL;
@@ -89,16 +87,16 @@ LABEL_12:
   _InterlockedDecrement(&dword_140C685EC);
   if ( (_DWORD)v11 )
   {
-    v16 = (_QWORD *)(a1 + 8 * v11 + 8);
+    v14 = (_QWORD *)(a1 + 8 * v11 + 8);
     do
     {
-      MiReleaseFreshPage(48LL * *--v16 - 0x220000000000LL);
-      *v16 = -1LL;
+      MiReleaseFreshPage(48LL * *--v14 - 0x220000000000LL);
+      *v14 = -1LL;
       LODWORD(v11) = v11 - 1;
     }
     while ( (_DWORD)v11 );
   }
-  MiReturnCommit((__int64)&MiSystemPartition, v10, v13, v14);
+  MiReturnCommit((__int64)&MiSystemPartition, v10);
   CurrentPrcb = KeGetCurrentPrcb();
   CachedResidentAvailable = (int)CurrentPrcb->CachedResidentAvailable;
   if ( (_DWORD)CachedResidentAvailable == -1 )
@@ -109,18 +107,18 @@ LABEL_12:
   {
     do
     {
-      v19 = _InterlockedCompareExchange(
+      v17 = _InterlockedCompareExchange(
               (volatile signed __int32 *)&CurrentPrcb->CachedResidentAvailable,
               CachedResidentAvailable + v10,
               CachedResidentAvailable);
-      v8 = (_DWORD)CachedResidentAvailable == v19;
-      LODWORD(CachedResidentAvailable) = v19;
+      v8 = (_DWORD)CachedResidentAvailable == v17;
+      LODWORD(CachedResidentAvailable) = v17;
       if ( v8 )
       {
         return 0LL;
       }
     }
-    while ( v19 != -1 && v10 + v19 <= 0x100 );
+    while ( v17 != -1 && v10 + v17 <= 0x100 );
   }
   if ( (int)CachedResidentAvailable > 192
     && (_DWORD)CachedResidentAvailable == _InterlockedCompareExchange(

@@ -56,7 +56,7 @@ __int64 __fastcall HalpIommuBlockDevice(__int64 *a1)
   {
     goto LABEL_14;
   }
-  v7 = KeAbPreAcquire((__int64)&HalpDeviceBlockUnblockPushLock, 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)&HalpDeviceBlockUnblockPushLock, 0LL);
   v8 = _interlockedbittestandset64((volatile signed __int32 *)&HalpDeviceBlockUnblockPushLock, 0LL);
   v9 = v7;
   if ( v8 )

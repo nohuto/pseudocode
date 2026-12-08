@@ -13,7 +13,7 @@
 __int64 *__fastcall std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>>,0>>::_Insert_at<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType> &,std::_Tree_node<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>,void *> *>(
         __int64 a1,
         __int64 *a2,
-        __int64 a3,
+        char a3,
         _QWORD *a4,
         int a5,
         __int64 a6)
@@ -51,7 +51,7 @@ LABEL_10:
     *(_QWORD *)(v13 + 16) = a6;
     goto LABEL_6;
   }
-  if ( (_BYTE)a3 )
+  if ( a3 )
   {
     *a4 = a6;
     if ( a4 == *(_QWORD **)Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_name_to_value_HandwritingPanelLineHeightType )
@@ -86,8 +86,6 @@ LABEL_6:
       {
         std::_Tree<std::_Tmap_traits<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType,std::string,std::less<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType>,std::allocator<std::pair<enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelBehaviorType::HandwritingPanelBehaviorType const,std::string>>,0>>::_Lrotate(
           (__int64)&Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_name_to_value_HandwritingPanelLineHeightType,
-          *(_QWORD *)(v9 + 8),
-          a3,
           *(_QWORD *)(v9 + 8));
       }
       *(_BYTE *)(*(_QWORD *)(v9 + 8) + 24LL) = 1;
@@ -111,9 +109,7 @@ LABEL_24:
       {
         std::_Tree<std::_Tmap_traits<std::string,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType,std::less<std::string>,std::allocator<std::pair<std::string const,enum Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::HandwritingPanelLineHeightType>>,0>>::_Rrotate(
           (__int64)&Windows::Data::Input::InkAndPen::_bond_enumerators::HandwritingPanelLineHeightType::_name_to_value_HandwritingPanelLineHeightType,
-          *(_QWORD **)(v9 + 8),
-          a3,
-          *(_QWORD *)(v9 + 8));
+          *(_QWORD **)(v9 + 8));
       }
       *(_BYTE *)(*(_QWORD *)(v9 + 8) + 24LL) = 1;
       *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v9 + 8) + 8LL) + 24LL) = 0;

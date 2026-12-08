@@ -6,24 +6,24 @@
  *     BcdUtilGetBootOption
  */
 
-__int64 __fastcall BcdUtilGetBootOptionInteger(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)
+__int64 __fastcall BcdUtilGetBootOptionInteger(__int64 a1, unsigned int a2)
 {
   __int64 BootOption; // rax
-  _QWORD *v5; // r8
+  _QWORD *v3; // r8
   __int64 result; // rax
-  __int64 v7; // rcx
+  __int64 v5; // rcx
 
   if ( (a2 & 0xF000000) != 0x5000000 )
   {
     return 3221225485LL;
   }
-  BootOption = BcdUtilGetBootOption(a1, a2, a3, a4);
+  BootOption = BcdUtilGetBootOption(a1, a2);
   if ( !BootOption )
   {
     return 3221226021LL;
   }
-  v7 = *(_QWORD *)(*(unsigned int *)(BootOption + 4) + BootOption);
+  v5 = *(_QWORD *)(*(unsigned int *)(BootOption + 4) + BootOption);
   result = 0LL;
-  *v5 = v7;
+  *v3 = v5;
   return result;
 }

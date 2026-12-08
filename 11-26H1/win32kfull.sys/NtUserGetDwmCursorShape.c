@@ -24,41 +24,38 @@ _BOOL8 __fastcall NtUserGetDwmCursorShape(__int64 a1, char *a2, __int64 a3, _DWO
   __int64 v11; // r8
   int v12; // r8d
   BOOL v13; // ebx
-  int v14; // edx
-  int v15; // ecx
-  __int64 v16; // r8
-  __int64 v17; // rax
-  char *v18; // r14
-  unsigned int v19; // edi
-  int v20; // edx
-  int v21; // ecx
-  __int64 v22; // r8
-  CursorApiRouter *v23; // rcx
-  int v24; // edx
-  int v25; // ecx
-  __int64 v26; // r8
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rax
+  char *v17; // r14
+  unsigned int v18; // edi
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  CursorApiRouter *v21; // rcx
+  __int64 v22; // rdx
+  __int64 v23; // rcx
   __int64 UserSessionState; // rax
   int DwmCursorShape; // eax
   _QWORD Source[4]; // [rsp+60h] [rbp-128h] BYREF
-  int v31; // [rsp+80h] [rbp-108h]
-  __int128 v32; // [rsp+84h] [rbp-104h]
-  __int128 v33; // [rsp+94h] [rbp-F4h]
-  __int64 v34; // [rsp+A4h] [rbp-E4h]
-  char v35; // [rsp+ACh] [rbp-DCh]
-  __int16 v36; // [rsp+ADh] [rbp-DBh]
-  char v37; // [rsp+AFh] [rbp-D9h]
-  __int128 v38; // [rsp+B0h] [rbp-D8h]
-  __int128 v39; // [rsp+C0h] [rbp-C8h]
-  __int128 v40; // [rsp+D0h] [rbp-B8h]
-  __int64 v41; // [rsp+E0h] [rbp-A8h]
-  __int128 v42; // [rsp+E8h] [rbp-A0h]
-  __int128 v43; // [rsp+F8h] [rbp-90h]
-  volatile void *v44; // [rsp+108h] [rbp-80h]
+  int v28; // [rsp+80h] [rbp-108h]
+  __int128 v29; // [rsp+84h] [rbp-104h]
+  __int128 v30; // [rsp+94h] [rbp-F4h]
+  __int64 v31; // [rsp+A4h] [rbp-E4h]
+  char v32; // [rsp+ACh] [rbp-DCh]
+  __int16 v33; // [rsp+ADh] [rbp-DBh]
+  char v34; // [rsp+AFh] [rbp-D9h]
+  __int128 v35; // [rsp+B0h] [rbp-D8h]
+  __int128 v36; // [rsp+C0h] [rbp-C8h]
+  __int128 v37; // [rsp+D0h] [rbp-B8h]
+  __int64 v38; // [rsp+E0h] [rbp-A8h]
+  __int128 v39; // [rsp+E8h] [rbp-A0h]
+  __int128 v40; // [rsp+F8h] [rbp-90h]
+  volatile void *v41; // [rsp+108h] [rbp-80h]
   size_t Length; // [rsp+110h] [rbp-78h]
-  __int128 v46; // [rsp+118h] [rbp-70h]
-  __int128 v47; // [rsp+128h] [rbp-60h]
-  volatile void *v48; // [rsp+138h] [rbp-50h]
-  size_t v49; // [rsp+140h] [rbp-48h]
+  __int128 v43; // [rsp+118h] [rbp-70h]
+  __int128 v44; // [rsp+128h] [rbp-60h]
+  volatile void *v45; // [rsp+138h] [rbp-50h]
+  size_t v46; // [rsp+140h] [rbp-48h]
 
   v5 = (unsigned int)a3;
   v7 = a1;
@@ -80,7 +77,7 @@ LABEL_4:
       ProbeForWrite(a2, v5, 1u);
     }
     ProbeForWrite(a4, 4uLL, 1u);
-    UserSessionState = W32GetUserSessionState(v25, v24, v26);
+    UserSessionState = W32GetUserSessionState(v23, v22);
     DwmCursorShape = CursorApiRouter::UserGetDwmCursorShape(*(_QWORD *)(UserSessionState + 37480), v7, a2, v5, a4);
     v13 = DwmCursorShape == 0;
     if ( DwmCursorShape )
@@ -101,63 +98,63 @@ LABEL_4:
       goto LABEL_4;
     }
     memset(Source, 0, sizeof(Source));
-    v31 = 0;
-    v32 = 0LL;
-    v33 = 0LL;
-    v34 = 0LL;
-    v35 = 0;
-    v36 = 0;
-    v37 = 0;
+    v28 = 0;
+    v29 = 0LL;
+    v30 = 0LL;
+    v31 = 0LL;
+    v32 = 0;
+    v33 = 0;
+    v34 = 0;
+    v35 = 0LL;
+    v36 = 0LL;
+    v37 = 0LL;
     v38 = 0LL;
     v39 = 0LL;
     v40 = 0LL;
     v41 = 0LL;
-    v42 = 0LL;
+    Length = 0LL;
     v43 = 0LL;
     v44 = 0LL;
-    Length = 0LL;
+    v45 = 0LL;
     v46 = 0LL;
-    v47 = 0LL;
-    v48 = 0LL;
-    v49 = 0LL;
     ProbeForWrite(a2, v5, 2u);
     if ( (unsigned int)v5 >= 0xE8 )
     {
-      v17 = W32GetUserSessionState(v15, v14, v16);
-      CursorApiRouter::GetTelemetryInfo(*(CursorApiRouter **)(v17 + 37480), (struct CursorTelemetryInfo *)Source);
+      v16 = W32GetUserSessionState(v15, v14);
+      CursorApiRouter::GetTelemetryInfo(*(CursorApiRouter **)(v16 + 37480), (struct CursorTelemetryInfo *)Source);
       RtlCopyVolatileMemory(a2, Source, 0xE8uLL);
-      v18 = a2 + 232;
-      v19 = v5 - 232;
-      if ( v44 )
+      v17 = a2 + 232;
+      v18 = v5 - 232;
+      if ( v41 )
       {
-        if ( v19 < (unsigned int)Length )
+        if ( v18 < (unsigned int)Length )
         {
           *((_QWORD *)a2 + 21) = 0LL;
         }
         else
         {
-          RtlCopyVolatileMemory(a2 + 232, v44, (unsigned int)Length);
-          *((_QWORD *)a2 + 21) = v18;
-          v18 += (unsigned int)Length;
-          v19 -= Length;
+          RtlCopyVolatileMemory(a2 + 232, v41, (unsigned int)Length);
+          *((_QWORD *)a2 + 21) = v17;
+          v17 += (unsigned int)Length;
+          v18 -= Length;
         }
       }
-      if ( v48 )
+      if ( v45 )
       {
-        if ( v19 < (unsigned int)v49 )
+        if ( v18 < (unsigned int)v46 )
         {
           *((_QWORD *)a2 + 27) = 0LL;
         }
         else
         {
-          RtlCopyVolatileMemory(v18, v48, (unsigned int)v49);
-          *((_QWORD *)a2 + 27) = v18;
-          v19 -= v49;
+          RtlCopyVolatileMemory(v17, v45, (unsigned int)v46);
+          *((_QWORD *)a2 + 27) = v17;
+          v18 -= v46;
         }
       }
-      RtlWriteULongToUser(a4, v5 - v19);
-      W32GetUserSessionState(v21, v20, v22);
-      CursorApiRouter::FreeTelemetryInfoBitmaps(v23, (struct CursorTelemetryInfo *)Source);
+      RtlWriteULongToUser(a4, v5 - v18);
+      W32GetUserSessionState(v20, v19);
+      CursorApiRouter::FreeTelemetryInfoBitmaps(v21, (struct CursorTelemetryInfo *)Source);
     }
     return 0;
   }

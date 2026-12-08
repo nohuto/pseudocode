@@ -29,31 +29,27 @@ void xxxCancelTracking()
   struct tagTHREADINFO *v6; // r12
   __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  __int64 v11; // rdx
-  __int64 v12; // r8
-  __int64 v13; // r9
-  _QWORD **v14; // r14
+  __int64 v9; // rdx
+  _QWORD **v10; // r14
   _QWORD *i; // rsi
-  _QWORD *v16; // r15
-  int v17; // ebx
-  __int64 v18; // rbx
-  _QWORD *v19; // rsi
-  void (**v20)(void); // rbx
-  __int64 v21; // rbx
-  struct tagTHREADINFO **v22; // r14
-  _QWORD *v23; // rbp
-  _QWORD *v24; // rsi
-  struct tagTHREADINFO *v25; // rcx
-  _QWORD v26[12]; // [rsp+20h] [rbp-278h] BYREF
-  _QWORD v27[24]; // [rsp+80h] [rbp-218h] BYREF
-  _QWORD v28[36]; // [rsp+140h] [rbp-158h] BYREF
-  __int64 v29; // [rsp+260h] [rbp-38h] BYREF
+  _QWORD *v12; // r15
+  int v13; // ebx
+  __int64 v14; // rbx
+  _QWORD *v15; // rsi
+  void (**v16)(void); // rbx
+  __int64 v17; // rbx
+  struct tagTHREADINFO **v18; // r14
+  _QWORD *v19; // rbp
+  _QWORD *v20; // rsi
+  struct tagTHREADINFO *v21; // rcx
+  _QWORD v22[12]; // [rsp+20h] [rbp-278h] BYREF
+  _QWORD v23[24]; // [rsp+80h] [rbp-218h] BYREF
+  _QWORD v24[36]; // [rsp+140h] [rbp-158h] BYREF
+  __int64 v25; // [rsp+260h] [rbp-38h] BYREF
 
-  memset_0(v26, 0, sizeof(v26));
+  memset_0(v22, 0, sizeof(v22));
   v0 = 12LL;
-  v1 = (tagTLBLOCK::_unnamed_type_list_ *)v28;
+  v1 = (tagTLBLOCK::_unnamed_type_list_ *)v24;
   v2 = 12LL;
   do
   {
@@ -62,7 +58,7 @@ void xxxCancelTracking()
     --v2;
   }
   while ( v2 );
-  v3 = v27;
+  v3 = v23;
   v4 = 12LL;
   do
   {
@@ -73,57 +69,57 @@ void xxxCancelTracking()
   while ( v4 );
   v5 = 0;
   v6 = PtiCurrent();
-  v14 = (_QWORD **)(*(_QWORD *)(W32GetUserSessionState(v8, v7, v9, v10) + 20312) + 176LL);
-  for ( i = *v14; i != v14; i = (_QWORD *)*i )
+  v10 = (_QWORD **)(*(_QWORD *)(W32GetUserSessionState(v8, v7) + 20312) + 176LL);
+  for ( i = *v10; i != v10; i = (_QWORD *)*i )
   {
-    v16 = i - 96;
+    v12 = i - 96;
     if ( *(i - 8) )
     {
       if ( v5 < 0xC )
       {
-        v21 = v5;
-        Win32RawLockedW32Thread::ManualLock(&v28[3 * v5], (ULONG_PTR)(i - 96));
-        Win32HM_LockIntoThread<0>((__int64)v6, *(_QWORD *)(v16[88] + 16LL), &v27[2 * v5++]);
-        v26[v21] = v16;
+        v17 = v5;
+        Win32RawLockedW32Thread::ManualLock(&v24[3 * v5], (ULONG_PTR)(i - 96));
+        Win32HM_LockIntoThread<0>((__int64)v6, *(_QWORD *)(v12[88] + 16LL), &v23[2 * v5++]);
+        v22[v17] = v12;
       }
     }
   }
-  v17 = v5 - 1;
+  v13 = v5 - 1;
   if ( (int)(v5 - 1) >= 0 )
   {
-    v22 = (struct tagTHREADINFO **)&v26[v17];
-    v23 = &v27[2 * v17];
-    v24 = &v28[3 * v17];
+    v18 = (struct tagTHREADINFO **)&v22[v13];
+    v19 = &v23[2 * v13];
+    v20 = &v24[3 * v13];
     do
     {
-      v25 = *v22;
-      if ( (_InterlockedCompareExchange((volatile signed __int32 *)*v22 + 130, 0, 0) & 1) == 0 )
+      v21 = *v18;
+      if ( (_InterlockedCompareExchange((volatile signed __int32 *)*v18 + 130, 0, 0) & 1) == 0 )
       {
-        xxxCancelTrackingForThread(v25, v11, v12, v13);
+        xxxCancelTrackingForThread(v21, v9);
       }
-      Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(v23, v11);
-      Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker((ULONG_PTR)v24, 0LL);
-      v23 -= 2;
-      v24 -= 3;
-      --v22;
-      --v17;
+      Win32HMThreadLockBase<tagMENU,0,1>::ManualUnlock<void>(v19, v9);
+      Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker((ULONG_PTR)v20, 0LL);
+      v19 -= 2;
+      v20 -= 3;
+      --v18;
+      --v13;
     }
-    while ( v17 >= 0 );
+    while ( v13 >= 0 );
   }
-  v18 = 12LL;
-  v19 = v28;
+  v14 = 12LL;
+  v15 = v24;
   do
   {
-    v19 -= 2;
-    Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(v19, v11);
-    --v18;
+    v15 -= 2;
+    Win32HMOptionalThreadLockAlways<tagMENU>::~Win32HMOptionalThreadLockAlways<tagMENU>(v15, v9);
+    --v14;
   }
-  while ( v18 );
-  v20 = (void (**)(void))&v29;
+  while ( v14 );
+  v16 = (void (**)(void))&v25;
   do
   {
-    v20 -= 3;
-    Win32RawLockedW32Thread::~Win32RawLockedW32Thread(v20, v11);
+    v16 -= 3;
+    Win32RawLockedW32Thread::~Win32RawLockedW32Thread(v16, v9);
     --v0;
   }
   while ( v0 );

@@ -49,7 +49,7 @@ __int64 __fastcall EtwpCovSampHashMakeRoomAndAcquireLock(ULONG_PTR BugCheckParam
   CurrentThread = KeGetCurrentThread();
   Table = 0LL;
   --CurrentThread->KernelApcDisable;
-  v8 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+  v8 = KeAbPreAcquire(BugCheckParameter2, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
   {
@@ -119,7 +119,7 @@ LABEL_34:
     }
     v17 = KeGetCurrentThread();
     --v17->KernelApcDisable;
-    v18 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v18 = KeAbPreAcquire(BugCheckParameter2, 0LL);
     v19 = v18;
     if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
     {
@@ -215,7 +215,7 @@ LABEL_8:
   {
     v24 = KeGetCurrentThread();
     --v24->KernelApcDisable;
-    v25 = KeAbPreAcquire(BugCheckParameter2, 0LL, 0LL);
+    v25 = KeAbPreAcquire(BugCheckParameter2, 0LL);
     v26 = v25;
     if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
     {

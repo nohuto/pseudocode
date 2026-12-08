@@ -26,61 +26,56 @@ __int64 __fastcall SystemSettings::DataModel::CDirectAccessSiteOverrideSetting::
   unsigned __int16 **v4; // r14
   unsigned __int64 v5; // rsi
   unsigned __int16 **v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  volatile signed __int64 *v9; // rdi
-  unsigned __int16 **v10; // r8
-  __int64 v11; // rdi
-  unsigned __int16 v13[4]; // [rsp+20h] [rbp-40h] BYREF
-  __int64 v14; // [rsp+28h] [rbp-38h]
-  __int64 v15; // [rsp+30h] [rbp-30h]
-  unsigned __int16 **v16; // [rsp+38h] [rbp-28h] BYREF
-  unsigned __int64 v17; // [rsp+40h] [rbp-20h]
-  __int64 v18; // [rsp+48h] [rbp-18h]
-  unsigned __int64 v19; // [rsp+50h] [rbp-10h]
-  volatile signed __int64 *v20; // [rsp+A0h] [rbp+40h] BYREF
-  unsigned __int16 **v21; // [rsp+A8h] [rbp+48h] BYREF
-  unsigned __int64 v22; // [rsp+B0h] [rbp+50h] BYREF
+  volatile signed __int64 *v7; // rdi
+  unsigned __int16 **v8; // r8
+  __int64 v9; // rdi
+  unsigned __int16 v11[4]; // [rsp+20h] [rbp-40h] BYREF
+  __int64 v12; // [rsp+28h] [rbp-38h]
+  __int64 v13; // [rsp+30h] [rbp-30h]
+  unsigned __int16 **v14; // [rsp+38h] [rbp-28h] BYREF
+  unsigned __int64 v15; // [rsp+40h] [rbp-20h]
+  __int64 v16; // [rsp+48h] [rbp-18h]
+  unsigned __int64 v17; // [rsp+50h] [rbp-10h]
+  volatile signed __int64 *v18; // [rsp+A0h] [rbp+40h] BYREF
+  unsigned __int16 **v19; // [rsp+A8h] [rbp+48h] BYREF
+  unsigned __int64 v20; // [rsp+B0h] [rbp+50h] BYREF
 
   *a2 = 0LL;
   (*(void (__fastcall **)(char *))(*((_QWORD *)this + 26) + 24LL))((char *)this + 208);
-  v22 = 0LL;
-  v21 = 0LL;
+  v20 = 0LL;
+  v19 = 0LL;
   MultisiteData = SystemSettings::DataModel::CDirectAccessListener::GetMultisiteData(
                     (IUnknown *)&SystemSettings::DataModel::CDirectAccessListener::s_directAccessListener,
-                    &v22,
-                    &v21);
+                    &v20,
+                    &v19);
   if ( MultisiteData >= 0 )
   {
+    v14 = 0LL;
+    v15 = 0LL;
     v16 = 0LL;
     v17 = 0LL;
+    CCoSimpleArray<SystemSettings::Personalization::INDEX_PIDL_PAIR *,4294967294,CSimpleArrayStandardCompareHelper<SystemSettings::Personalization::INDEX_PIDL_PAIR *>>::~CCoSimpleArray<SystemSettings::Personalization::INDEX_PIDL_PAIR *,4294967294,CSimpleArrayStandardCompareHelper<SystemSettings::Personalization::INDEX_PIDL_PAIR *>>((__int64)&v14);
+    v4 = v19;
+    v14 = v19;
+    v5 = v20;
+    v15 = v20;
+    v17 = v20;
     v18 = 0LL;
-    v19 = 0LL;
-    CCoSimpleArray<SystemSettings::Personalization::INDEX_PIDL_PAIR *,4294967294,CSimpleArrayStandardCompareHelper<SystemSettings::Personalization::INDEX_PIDL_PAIR *>>::~CCoSimpleArray<SystemSettings::Personalization::INDEX_PIDL_PAIR *,4294967294,CSimpleArrayStandardCompareHelper<SystemSettings::Personalization::INDEX_PIDL_PAIR *>>((__int64)&v16);
-    v4 = v21;
-    v16 = v21;
-    v5 = v22;
-    v17 = v22;
-    v19 = v22;
-    v20 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
-    v20 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
+    v18 = 0LL;
     MultisiteData = 0;
     v6 = (unsigned __int16 **)operator new(184LL, (const struct std::nothrow_t *)&std::nothrow);
-    v21 = v6;
-    v9 = 0LL;
+    v19 = v6;
+    v7 = 0LL;
     if ( v6 )
     {
-      v9 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-                                        (__int64)v6,
-                                        v7,
-                                        v8);
-      v21 = 0LL;
+      v7 = (volatile signed __int64 *)Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v6);
+      v19 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v21);
-    if ( v9 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v19);
+    if ( v7 )
     {
-      v20 = v9;
+      v18 = v7;
     }
     else
     {
@@ -88,35 +83,35 @@ __int64 __fastcall SystemSettings::DataModel::CDirectAccessSiteOverrideSetting::
     }
     if ( MultisiteData >= 0 )
     {
-      v21 = (unsigned __int16 **)&v20;
-      *(_QWORD *)v13 = 0LL;
-      v14 = 0LL;
-      v15 = 0LL;
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v13);
-      v14 = -1LL;
-      v15 = -1LL;
+      v19 = (unsigned __int16 **)&v18;
+      *(_QWORD *)v11 = 0LL;
+      v12 = 0LL;
+      v13 = 0LL;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v11);
+      v12 = -1LL;
+      v13 = -1LL;
       MultisiteData = SystemSettings::DataModel::GetResourceStringById(
                         (SystemSettings::DataModel *)L"SystemSettings_Connections_DirectAccess_SiteOverrideAutoSelect",
-                        (char **)v13,
-                        v10);
+                        (char **)v11,
+                        v8);
       if ( MultisiteData >= 0 )
       {
         MultisiteData = lambda_0e25f3281a6ece7e8ad99ba49a0685c5_::operator()(
-                          (__int64 **)&v21,
-                          *(const unsigned __int16 **)v13);
+                          (__int64 **)&v19,
+                          *(const unsigned __int16 **)v11);
         if ( MultisiteData >= 0 )
         {
-          v11 = 0LL;
+          v9 = 0LL;
           if ( v5 )
           {
             while ( 1 )
             {
-              MultisiteData = lambda_0e25f3281a6ece7e8ad99ba49a0685c5_::operator()((__int64 **)&v21, v4[v11]);
+              MultisiteData = lambda_0e25f3281a6ece7e8ad99ba49a0685c5_::operator()((__int64 **)&v19, v4[v9]);
               if ( MultisiteData < 0 )
               {
                 break;
               }
-              if ( ++v11 >= v5 )
+              if ( ++v9 >= v5 )
               {
                 goto LABEL_13;
               }
@@ -126,16 +121,16 @@ __int64 __fastcall SystemSettings::DataModel::CDirectAccessSiteOverrideSetting::
           {
 LABEL_13:
             MultisiteData = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::CloakedIid<Windows::Foundation::Collections::Internal::IVersionedVector>,Microsoft::WRL::FtmBase>>(
-                              (__int64)v20,
+                              (__int64)v18,
                               &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                               a2);
           }
         }
       }
-      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v13);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v11);
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
-    CSimpleUserDefaultLocaleCaseInsensitiveStringArray::~CSimpleUserDefaultLocaleCaseInsensitiveStringArray((CSimpleUserDefaultLocaleCaseInsensitiveStringArray *)&v16);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
+    CSimpleUserDefaultLocaleCaseInsensitiveStringArray::~CSimpleUserDefaultLocaleCaseInsensitiveStringArray((CSimpleUserDefaultLocaleCaseInsensitiveStringArray *)&v14);
   }
   return (unsigned int)MultisiteData;
 }

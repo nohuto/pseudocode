@@ -16,7 +16,7 @@ char *KiAcquireDpcCorralLock()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->SpecialApcDisable;
-  result = (char *)KeAbPreAcquire((__int64)&KiDpcCorralLock, 0LL, 0LL);
+  result = (char *)KeAbPreAcquire((__int64)&KiDpcCorralLock, 0LL);
   v2 = result;
   if ( _interlockedbittestandset64((volatile signed __int32 *)&KiDpcCorralLock, 0LL) )
   {

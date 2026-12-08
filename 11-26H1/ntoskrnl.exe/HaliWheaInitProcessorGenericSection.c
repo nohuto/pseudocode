@@ -9,9 +9,8 @@
 
 __int64 __fastcall HaliWheaInitProcessorGenericSection(_QWORD *a1)
 {
-  __int64 v7; // r8
   __int64 InitialApicId; // rcx
-  __int64 v20; // rcx
+  __int64 v19; // rcx
 
   memset_0(a1, 0, 0xC0uLL);
   _RAX = 1LL;
@@ -19,7 +18,7 @@ __int64 __fastcall HaliWheaInitProcessorGenericSection(_QWORD *a1)
   *a1 = 67LL;
   __asm { cpuid }
   a1[2] = (unsigned int)_RAX;
-  if ( (unsigned __int8)HalpGetCpuVendor(_RCX, _RDX, v7) == 2 )
+  if ( HalpGetCpuVendor() == 2 )
   {
     _RAX = 0LL;
     __asm { cpuid }
@@ -29,9 +28,9 @@ __int64 __fastcall HaliWheaInitProcessorGenericSection(_QWORD *a1)
       __asm { cpuid }
       if ( (_DWORD)_RAX )
       {
-        v20 = a1[2];
+        v19 = a1[2];
         *a1 |= 0x2000uLL;
-        a1[2] = __PAIR64__(_RAX, v20);
+        a1[2] = __PAIR64__(_RAX, v19);
       }
     }
   }

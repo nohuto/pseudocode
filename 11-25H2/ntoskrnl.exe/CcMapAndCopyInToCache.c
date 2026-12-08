@@ -123,7 +123,7 @@ char __fastcall CcMapAndCopyInToCache(
   int v91; // [rsp+BCh] [rbp-F4h]
   int v92; // [rsp+C0h] [rbp-F0h]
   unsigned int v93; // [rsp+C4h] [rbp-ECh]
-  unsigned int v94; // [rsp+C8h] [rbp-E8h]
+  int v94; // [rsp+C8h] [rbp-E8h]
   NTSTATUS v95; // [rsp+CCh] [rbp-E4h] BYREF
   __int64 v96; // [rsp+D0h] [rbp-E0h] BYREF
   NTSTATUS Status[4]; // [rsp+D8h] [rbp-D8h] BYREF

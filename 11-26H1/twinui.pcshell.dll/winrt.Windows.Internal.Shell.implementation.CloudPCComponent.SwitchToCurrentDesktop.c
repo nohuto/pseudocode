@@ -16,10 +16,8 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponen
         winrt::Windows::Internal::Shell::implementation::CloudPCComponent *this)
 {
   __int64 v2; // r8
-  __int64 v3; // rdx
-  int v4; // edi
-  __int64 v5; // r8
-  _QWORD *v6; // [rsp+38h] [rbp+10h] BYREF
+  int v3; // edi
+  _QWORD *v4; // [rsp+38h] [rbp+10h] BYREF
 
   if ( winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::IsImmersiveRemoteSession() )
   {
@@ -27,16 +25,13 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponen
       `wil::Feature<__WilFeatureTraits_Feature_W365Switch_Engineering_Improvements_SwitchBugFixes>::GetImpl'::`2'::impl,
       1u,
       v2);
-    v4 = *(_DWORD *)(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v6)
+    v3 = *(_DWORD *)(*(_QWORD *)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v4)
                    + 48LL);
-    if ( v6 )
+    if ( v4 )
     {
-      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-        &v6,
-        v3,
-        v5);
+      winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v4);
     }
-    if ( v4 != 1 )
+    if ( v3 != 1 )
     {
       winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager::SwitchToRemoteVirtualDesktopInRemoteSession((winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager *)((*((_QWORD *)this + 13) - 16LL) & -(__int64)(*((_QWORD *)this + 13) != 0LL)));
     }

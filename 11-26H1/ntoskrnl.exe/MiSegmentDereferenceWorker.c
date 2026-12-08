@@ -20,7 +20,7 @@ LONG __fastcall MiSegmentDereferenceWorker(__int64 a1)
 {
   ULONG_PTR *v1; // rdi
   int v3; // edx
-  __int64 v4; // rdx
+  int v4; // edx
   int v6; // edx
   int v7; // edx
   int v8; // edx
@@ -31,12 +31,12 @@ LONG __fastcall MiSegmentDereferenceWorker(__int64 a1)
   v3 = *(_DWORD *)(a1 + 56);
   if ( v3 )
   {
-    v4 = (unsigned int)(v3 - 2);
-    if ( !(_DWORD)v4 )
+    v4 = v3 - 2;
+    if ( !v4 )
     {
       if ( *(_QWORD *)(a1 + 16) == 1LL )
       {
-        MiHandlePageFileSizeChanges((__int64)v1, v4);
+        MiHandlePageFileSizeChanges((__int64)v1);
       }
       goto LABEL_5;
     }

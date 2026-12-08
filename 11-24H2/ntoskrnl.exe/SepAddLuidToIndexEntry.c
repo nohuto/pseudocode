@@ -47,7 +47,7 @@ __int64 __fastcall SepAddLuidToIndexEntry(__int64 *a1, unsigned __int64 *a2, _RT
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v6 = (unsigned __int64 *)SeLuidToIndexMapping;
-  v7 = KeAbPreAcquire(SeLuidToIndexMapping, 0LL, 0LL);
+  v7 = KeAbPreAcquire(SeLuidToIndexMapping, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v6, 0LL) )
   {

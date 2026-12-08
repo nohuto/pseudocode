@@ -78,7 +78,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManage
           (_QWORD *)a1 + 3);
         a1[32] = 0;
         *((_QWORD *)a1 + 5) = a1 + 32;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready((__int64)(a1 + 40)) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
           goto LABEL_6;
         }

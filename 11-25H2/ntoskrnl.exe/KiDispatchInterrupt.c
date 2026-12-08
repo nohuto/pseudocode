@@ -27,18 +27,15 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
   __int64 v5; // rsi
   struct _KPRCB *v6; // rcx
   unsigned __int32 *SchedulerAssist; // r8
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  unsigned int v11; // edi
-  __int64 v12; // rdi
-  __int64 v13; // rdx
-  __int64 v14; // rcx
+  unsigned int v8; // edi
+  __int64 v9; // rdi
+  __int64 v10; // rdx
+  __int64 v11; // rcx
   bool IsUserVaAccessAllowed; // bl
-  unsigned int v16; // r8d
-  unsigned __int32 v17; // eax
-  unsigned __int32 v18; // ett
-  unsigned __int64 v19; // [rsp+38h] [rbp+10h] BYREF
+  unsigned int v13; // r8d
+  unsigned __int32 v14; // eax
+  unsigned __int32 v15; // ett
+  unsigned __int64 v16; // [rsp+38h] [rbp+10h] BYREF
 
   if ( a2 )
   {
@@ -71,16 +68,16 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
   if ( SchedulerAssist )
   {
     _m_prefetchw(SchedulerAssist);
-    v17 = *SchedulerAssist;
+    v14 = *SchedulerAssist;
     do
     {
-      a2 = v17;
-      LODWORD(a2) = v17 & 0xFFDFFFFF;
-      v18 = v17;
-      v17 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v17 & 0xFFDFFFFF, v17);
+      a2 = v14;
+      LODWORD(a2) = v14 & 0xFFDFFFFF;
+      v15 = v14;
+      v14 = _InterlockedCompareExchange((volatile signed __int32 *)SchedulerAssist, v14 & 0xFFDFFFFF, v14);
     }
-    while ( v18 != v17 );
-    if ( (v17 & 0x200000) != 0 )
+    while ( v15 != v14 );
+    if ( (v14 & 0x200000) != 0 )
     {
       KiRemoveSystemWorkPriorityKick((__int64)v6);
     }
@@ -95,19 +92,19 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
          && ((*(_BYTE *)(v5 + 2) & 4) == 0 || !KiDeferGroupSchedulingPreemption(v5, CurrentPrcb)) )
   {
     KiCaptureTotalCyclesCurrentThread((struct _KPRCB *)CurrentPrcb, v5, (__int64)SchedulerAssist);
-    KiRcuCheckQuiescent(CurrentPrcb, v8, v9, v10);
+    KiRcuCheckQuiescent(CurrentPrcb);
     KiAbProcessPreContextSwitch((_QWORD *)v5, 0);
-    v19 = CurrentPrcb & 0xFFFFFFFFFFFFFFFEuLL;
-    v11 = 0;
+    v16 = CurrentPrcb & 0xFFFFFFFFFFFFFFFEuLL;
+    v8 = 0;
     while ( _interlockedbittestandset64((volatile signed __int32 *)(CurrentPrcb + 48), 0LL) )
     {
       do
       {
-        if ( (++v11 & HvlLongSpinCountMask) == 0
+        if ( (++v8 & HvlLongSpinCountMask) == 0
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v11);
+          HvlNotifyLongSpinWait(v8);
         }
         else
         {
@@ -116,29 +113,29 @@ void __fastcall KiDispatchInterrupt(char a1, __int64 a2)
       }
       while ( *(_QWORD *)(CurrentPrcb + 48) );
     }
-    v12 = *(_QWORD *)(CurrentPrcb + 16);
+    v9 = *(_QWORD *)(CurrentPrcb + 16);
     *(_QWORD *)(CurrentPrcb + 16) = 0LL;
-    *(_QWORD *)(CurrentPrcb + 8) = v12;
-    if ( *(_BYTE *)(v12 + 388) == 1 )
+    *(_QWORD *)(CurrentPrcb + 8) = v9;
+    if ( *(_BYTE *)(v9 + 388) == 1 )
     {
-      *(_DWORD *)(v12 + 132) += SharedUserData.TickCount.LowPart - *(_DWORD *)(v12 + 436);
+      *(_DWORD *)(v9 + 132) += SharedUserData.TickCount.LowPart - *(_DWORD *)(v9 + 436);
     }
-    *(_BYTE *)(v12 + 388) = 2;
-    v13 = *(_QWORD *)(CurrentPrcb + 192);
-    v14 = *(_QWORD *)(CurrentPrcb + 200);
-    if ( (*(_QWORD *)(v13 + 400) & v14) != 0 )
+    *(_BYTE *)(v9 + 388) = 2;
+    v10 = *(_QWORD *)(CurrentPrcb + 192);
+    v11 = *(_QWORD *)(CurrentPrcb + 200);
+    if ( (*(_QWORD *)(v10 + 400) & v11) != 0 )
     {
-      _InterlockedAnd64((volatile signed __int64 *)(v13 + 400), ~v14);
+      _InterlockedAnd64((volatile signed __int64 *)(v10 + 400), ~v11);
     }
     *(_BYTE *)(v5 + 643) = 31;
-    KiQueueReadyThread((struct _KPRCB *)CurrentPrcb, (__int64 *)&v19, v5);
+    KiQueueReadyThread((struct _KPRCB *)CurrentPrcb, (__int64 *)&v16, v5);
     IsUserVaAccessAllowed = KeIsUserVaAccessAllowed(0LL);
     if ( KeSmapEnabled )
     {
       __asm { stac }
     }
-    LOBYTE(v16) = 1;
-    KiSwapContext(v5, v12, v16);
+    LOBYTE(v13) = 1;
+    KiSwapContext(v5, v9, v13);
     if ( !IsUserVaAccessAllowed && KeSmapEnabled )
     {
       __asm { clac }

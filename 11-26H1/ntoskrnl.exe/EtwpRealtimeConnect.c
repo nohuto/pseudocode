@@ -160,7 +160,7 @@ LABEL_11:
   *(_DWORD *)&v41[24] = 64;
   *(_QWORD *)&v41[16] = 0LL;
   *(_OWORD *)&v41[32] = 0LL;
-  v15 = ObCreateObjectEx(0, EtwpRealTimeConnectionObjectType, v41, 1u, Object, 160, 0, 0, &v32, 0LL);
+  v15 = ObCreateObjectEx(0, EtwpRealTimeConnectionObjectType, v41, 1, Object, 160, 0, 0, &v32, 0LL);
   if ( v15 < 0 )
   {
     goto LABEL_11;

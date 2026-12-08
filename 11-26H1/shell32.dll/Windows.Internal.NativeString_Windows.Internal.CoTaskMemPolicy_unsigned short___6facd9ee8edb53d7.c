@@ -12,16 +12,8 @@
  *     __security_check_cookie
  */
 
-__int64 Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
-        LPVOID *a1,
-        __int64 a2,
-        ...)
+__int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
+        LPVOID *a1)
 {
-  va_list va; // [rsp+50h] [rbp+18h] BYREF
-
-  va_start(va, a2);
-  return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
-           a1,
-           a2,
-           (__int64)va);
+  return Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(a1);
 }

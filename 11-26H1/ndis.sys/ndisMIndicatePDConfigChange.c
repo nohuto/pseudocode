@@ -29,9 +29,7 @@ char __fastcall ndisMIndicatePDConfigChange(
   __int64 v13; // rdx
   __int64 v14; // r8
   __int64 v15; // rax
-  __int64 v16; // r8
-  bool v17; // zf
-  KIRQL v18; // dl
+  KIRQL v16; // dl
   int MessageGuid; // [rsp+20h] [rbp-28h]
 
   PDBlock = a1->PDBlock;
@@ -77,15 +75,12 @@ char __fastcall ndisMIndicatePDConfigChange(
         if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
         {
 LABEL_18:
-          v16 = *((_QWORD *)PDBlock + 3);
           v6 = 1;
-          v17 = *(_DWORD *)(v16 + 16) == 0;
-          LOBYTE(v16) = *(_BYTE *)(v16 + 8);
-          NdisTraceLoggingPacketDirectConfigChanged(a1, !v17, v16);
+          NdisTraceLoggingPacketDirectConfigChanged(a1);
 LABEL_20:
-          v18 = NewIrql;
+          v16 = NewIrql;
           a1->MiniportThread = 0LL;
-          KeReleaseSpinLock(&a1->Lock, v18);
+          KeReleaseSpinLock(&a1->Lock, v16);
           return v6;
         }
         WPP_RECORDER_SF_q(

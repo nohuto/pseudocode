@@ -59,7 +59,7 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListen
         (__int64 *)(a1 + 16));
       *(_BYTE *)(v1 + 24) = 0;
       *(_QWORD *)(v1 + 32) = v1 + 24;
-      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v1 + 32) )
+      if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
       {
         goto LABEL_5;
       }

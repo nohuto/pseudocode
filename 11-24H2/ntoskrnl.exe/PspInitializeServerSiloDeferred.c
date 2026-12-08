@@ -133,7 +133,7 @@ __int64 __fastcall PspInitializeServerSiloDeferred(_EJOB *Object)
   {
     goto LABEL_25;
   }
-  ApiSets = CmInitServerSiloState((__int64)Object);
+  ApiSets = CmInitServerSiloState();
   if ( ApiSets < 0 )
   {
     goto LABEL_25;

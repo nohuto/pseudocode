@@ -11,62 +11,62 @@
  *     MiZeroVaToActiveEntry
  */
 
-__int64 __fastcall MiTryZeroMemory(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+__int64 __fastcall MiTryZeroMemory(__int64 a1)
 {
   __int64 ZeroingContext; // r13
-  __m128i *v6; // r15
-  __int64 v7; // rdx
-  __int64 v8; // rcx
-  unsigned __int64 v9; // rbx
-  _QWORD *v10; // rcx
-  __int64 *v11; // rsi
+  __m128i *v3; // r15
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  unsigned __int64 v6; // rbx
+  _QWORD *v7; // rcx
+  __int64 *v8; // rsi
   __int64 *HardwareDescriptor; // rax
-  unsigned int v14; // [rsp+A8h] [rbp+10h]
+  unsigned int v11; // [rsp+A8h] [rbp+10h]
 
-  v14 = 0;
+  v11 = 0;
   ZeroingContext = a1;
-  v6 = *(__m128i **)(a1 + 296);
-  v7 = *(unsigned int *)(a1 + 320);
-  v8 = MiPageSizes[v7];
-  if ( v8 != 1 && !(_DWORD)v7 )
+  v3 = *(__m128i **)(a1 + 296);
+  v4 = *(unsigned int *)(a1 + 320);
+  v5 = MiPageSizes[v4];
+  if ( v5 != 1 && !(_DWORD)v4 )
   {
     ZeroingContext = MiGetZeroingContext(a1);
-    v6 = (__m128i *)(*(_QWORD *)(*(_QWORD *)(a1 + 584) + 560LL)
+    v3 = (__m128i *)(*(_QWORD *)(*(_QWORD *)(a1 + 584) + 560LL)
                    + ((unsigned __int64)*(unsigned __int16 *)(a1 + 576) << 21));
-    v8 = 512LL;
+    v5 = 512LL;
   }
-  v9 = (v8 * *(unsigned int *)(ZeroingContext + 280)) << 12;
-  v10 = *(_QWORD **)(a1 + 336);
-  if ( *(_DWORD *)v10 )
+  v6 = (v5 * *(unsigned int *)(ZeroingContext + 280)) << 12;
+  v7 = *(_QWORD **)(a1 + 336);
+  if ( *(_DWORD *)v7 )
   {
-    v11 = 0LL;
+    v8 = 0LL;
   }
   else
   {
-    v11 = *(__int64 **)(a1 + 680);
-    if ( !v11 )
+    v8 = *(__int64 **)(a1 + 680);
+    if ( !v8 )
     {
-      HardwareDescriptor = MiAllocateHardwareDescriptor(v10, v7, a3, a4);
-      v11 = HardwareDescriptor;
+      HardwareDescriptor = MiAllocateHardwareDescriptor(v7);
+      v8 = HardwareDescriptor;
       if ( HardwareDescriptor )
       {
         *(_QWORD *)(a1 + 680) = HardwareDescriptor;
       }
       else
       {
-        v14 = 1;
+        v11 = 1;
       }
     }
   }
-  if ( !v11 )
+  if ( !v8 )
   {
     goto LABEL_7;
   }
-  if ( (int)AccelFillMemory(v11, (__int64)v6, v9, 0LL, 3LL) < 0 )
+  if ( (int)AccelFillMemory(v8, (__int64)v3, v6, 0LL, 3LL) < 0 )
   {
     ++dword_140EF526C;
 LABEL_7:
-    KeZeroPages(v6, v9);
+    KeZeroPages(v3, v6);
   }
-  return v14;
+  return v11;
 }

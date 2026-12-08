@@ -20,7 +20,7 @@ __int64 __fastcall EditionLLMouseButtonHookWithSourceIdentity(__int64 a1, __int6
   __int64 v9; // rcx
   struct tagTHREADINFO *v10; // rax
   __int64 Valid; // r14
-  unsigned int v12; // r12d
+  char v12; // r12
   __int64 v13; // rdx
   __int64 v14; // rcx
   struct tagTHREADINFO *v15; // rax

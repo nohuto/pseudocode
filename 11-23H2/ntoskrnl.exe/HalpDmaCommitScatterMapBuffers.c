@@ -23,15 +23,12 @@ __int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int6
   __int64 v15; // rax
   __int64 v16; // rax
   __int64 v17; // rax
-  __int64 v18; // rdx
-  __int64 v19; // r8
-  __int64 v20; // r9
   unsigned __int64 OldIrql; // rbx
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // r10
   _DWORD *SchedulerAssist; // r9
-  int v25; // eax
-  bool v26; // zf
+  int v22; // eax
+  bool v23; // zf
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
 
   memset(&LockHandle, 0, sizeof(LockHandle));
@@ -86,7 +83,7 @@ __int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int6
     {
       *(_DWORD *)(a1 + 216) += v9;
     }
-    KxReleaseQueuedSpinLock((signed __int64)&LockHandle, v18, v19, v20);
+    KxReleaseQueuedSpinLock((signed __int64)&LockHandle);
     OldIrql = LockHandle.OldIrql;
     if ( (_DWORD)KiIrqlFlags )
     {
@@ -98,10 +95,10 @@ __int64 __fastcall HalpDmaCommitScatterMapBuffers(__int64 a1, __int64 a2, __int6
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v25 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
-        v26 = (v25 & SchedulerAssist[5]) == 0;
-        SchedulerAssist[5] &= v25;
-        if ( v26 )
+        v22 = ~(unsigned __int16)(-1LL << (LockHandle.OldIrql + 1));
+        v23 = (v22 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v22;
+        if ( v23 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

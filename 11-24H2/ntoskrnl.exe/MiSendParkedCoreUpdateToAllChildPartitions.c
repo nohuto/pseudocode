@@ -24,7 +24,7 @@ __int64 MiSendParkedCoreUpdateToAllChildPartitions()
   while ( 1 )
   {
     --CurrentThread->SpecialApcDisable;
-    v1 = KeAbPreAcquire((__int64)&qword_140E300C8, 0LL, 0LL);
+    v1 = KeAbPreAcquire((__int64)&qword_140E300C8, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)&qword_140E300C8, 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)&qword_140E300C8, 0, v1, (__int64)&qword_140E300C8);

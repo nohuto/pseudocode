@@ -48,7 +48,7 @@ void __fastcall KiResetScb(struct _KSCB *a1, struct _KPRCB *a2)
     {
       v8 = a2;
     }
-    KiMoveScbThreadsToNewReadylist(a1, (struct _KSCB *)((unsigned __int64)v5 & -(__int64)(Rank != 0)), v8, 0LL);
+    KiMoveScbThreadsToNewReadylist(a1, (struct _LIST_ENTRY *)((unsigned __int64)v5 & -(__int64)(Rank != 0)), v8, 0LL);
     if ( (*(_BYTE *)&a1->0 & 1) != 0 )
     {
       Root = (unsigned __int64)a1->ChildScbQueue.Root;

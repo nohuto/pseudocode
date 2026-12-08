@@ -13,35 +13,34 @@ char __fastcall ThemeSettingsTelemetry::LockScreenBackgroundImageSetFromPicker<_
 {
   const struct _tlgProvider_t *v4; // rax
   __int64 v5; // r8
-  __int64 v6; // r8
-  __int64 v7; // r9
-  int v8; // ecx
-  __int128 v9; // xmm0
-  int v11; // [rsp+40h] [rbp-38h] BYREF
-  __int64 v12; // [rsp+48h] [rbp-30h] BYREF
-  __int128 *v13; // [rsp+50h] [rbp-28h] BYREF
-  __int128 v14; // [rsp+58h] [rbp-20h] BYREF
+  __int64 v6; // r9
+  int v7; // ecx
+  __int128 v8; // xmm0
+  int v10; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v11; // [rsp+48h] [rbp-30h] BYREF
+  __int128 *v12; // [rsp+50h] [rbp-28h] BYREF
+  __int128 v13; // [rsp+58h] [rbp-20h] BYREF
 
   v4 = ThemeSettingsLogging::Provider();
   if ( *(_DWORD *)v4 > 5u )
   {
-    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL, v5, v4);
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL);
     if ( (_BYTE)v4 )
     {
-      v8 = *a2;
-      v9 = *a1;
-      v13 = &v14;
-      v11 = v8;
-      v12 = 0x1000000LL;
-      v14 = v9;
+      v7 = *a2;
+      v8 = *a1;
+      v12 = &v13;
+      v10 = v7;
+      v11 = 0x1000000LL;
+      v13 = v8;
       LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
-                     v7,
-                     byte_1803A93A9,
                      v6,
-                     v7,
-                     (__int64 *)&v13,
-                     (__int64)&v11,
-                     (__int64)&v12);
+                     byte_1803A93A9,
+                     v5,
+                     v6,
+                     (__int64 *)&v12,
+                     (__int64)&v10,
+                     (__int64)&v11);
     }
   }
   return (char)v4;

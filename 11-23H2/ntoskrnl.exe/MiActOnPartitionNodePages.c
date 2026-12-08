@@ -314,7 +314,7 @@ LABEL_166:
         v37 = (v36 + v11) & 0xFFFFFFFFFFFFFE00uLL;
         if ( v36 < v37 )
         {
-          MiUpdateLargePageBitMap((unsigned __int64)*a4, v36, v37 - v36, 1u, 0);
+          MiUpdateLargePageBitMap((__int64)*a4, v36, v37 - v36, 1, 0);
         }
       }
       goto LABEL_166;
@@ -328,7 +328,7 @@ LABEL_166:
       if ( !v34 )
       {
         MiUpdateLargePageBitMap(
-          (unsigned __int64)*a4,
+          (__int64)*a4,
           v33 & 0xFFFFFFFFFFFFFE00uLL,
           ((v33 + v11 + 511) & 0xFFFFFFFFFFFFFE00uLL) - (v33 & 0xFFFFFFFFFFFFFE00uLL),
           0,
@@ -345,7 +345,7 @@ LABEL_166:
       v38 = (unsigned __int16 *)a4[1];
       if ( v38 != MiSystemPartition )
       {
-        MiUpdateLargePageBitMap((unsigned __int64)v38, v33, v11, 0, 0);
+        MiUpdateLargePageBitMap((__int64)v38, v33, v11, 0, 0);
       }
       v39 = **a4;
       v40 = 48 * v33 - 0x220000000000LL;
@@ -626,7 +626,7 @@ LABEL_130:
     v71 = (v70 + v69) & 0xFFFFFFFFFFFFFE00uLL;
     if ( v70 < v71 )
     {
-      MiUpdateLargePageBitMap((unsigned __int64)MiSystemPartition, v70, v71 - v70, 1u, 0);
+      MiUpdateLargePageBitMap((__int64)MiSystemPartition, v70, v71 - v70, 1, 0);
     }
   }
   if ( v69 == v11 )

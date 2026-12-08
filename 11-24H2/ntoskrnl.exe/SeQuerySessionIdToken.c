@@ -20,6 +20,6 @@ NTSTATUS __stdcall SeQuerySessionIdToken(PACCESS_TOKEN Token, PULONG SessionId)
   ExAcquireResourceSharedLite(*((PERESOURCE *)Token + 6), 1u);
   *SessionId = *((_DWORD *)Token + 30);
   ExReleaseResourceLite(*((PERESOURCE *)Token + 6));
-  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  KeLeaveCriticalRegionThread();
   return 0;
 }

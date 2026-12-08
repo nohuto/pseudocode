@@ -27,7 +27,7 @@ __int64 __fastcall RtlpQueryMemoryUsageHeap(__int64 a1, _QWORD *a2, _QWORD *a3)
   }
   *a2 = 0LL;
   *a3 = 0LL;
-  RtlpGetLowFragHeapMetadataSize(a1, a2, a3, 0LL);
+  RtlpGetLowFragHeapMetadataSize(a1, a2, a3);
   v8 = (_QWORD **)(v7 + 288);
   v9 = (_QWORD **)(v7 + 272);
   while ( 1 )

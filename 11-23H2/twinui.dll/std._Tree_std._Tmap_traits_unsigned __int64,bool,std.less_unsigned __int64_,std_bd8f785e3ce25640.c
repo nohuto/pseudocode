@@ -17,83 +17,83 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<
   __int64 *v7; // r11
   __int64 v8; // rax
   __int64 v9; // r9
-  __int64 v10; // rbx
-  __int64 v11; // rcx
+  char v10; // r8
+  __int64 v11; // rbx
+  __int64 v12; // rcx
   __int64 result; // rax
   __int64 i; // rax
-  int v14; // [rsp+20h] [rbp-18h]
-  __int64 v15; // [rsp+40h] [rbp+8h] BYREF
+  int v15; // [rsp+20h] [rbp-18h]
+  __int64 v16; // [rsp+40h] [rbp+8h] BYREF
 
   v7 = a1;
   v8 = *(_QWORD *)(*a1 + 8);
   v9 = *a1;
-  LOBYTE(a3) = 1;
+  v10 = 1;
   while ( !*(_BYTE *)(v8 + 25) )
   {
     v9 = v8;
     if ( *a4 >= *(_QWORD *)(v8 + 32) )
     {
-      LOBYTE(a3) = 0;
+      v10 = 0;
       v8 = *(_QWORD *)(v8 + 16);
     }
     else
     {
-      LOBYTE(a3) = 1;
+      v10 = 1;
       v8 = *(_QWORD *)v8;
     }
   }
   try
   {
-    v10 = v9;
-    if ( (_BYTE)a3 )
+    v11 = v9;
+    if ( v10 )
     {
       if ( v9 == *(_QWORD *)*a1 )
       {
-        LOBYTE(a3) = 1;
         *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_at<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
                            a1,
-                           &v15,
-                           a3,
+                           &v16,
+                           1,
                            (_QWORD *)v9,
-                           v14,
+                           v15,
                            a5);
         *(_BYTE *)(a2 + 8) = 1;
         return a2;
       }
       if ( *(_BYTE *)(v9 + 25) )
       {
-        v10 = *(_QWORD *)(v9 + 16);
+        v11 = *(_QWORD *)(v9 + 16);
       }
       else if ( *(_BYTE *)(*(_QWORD *)v9 + 25LL) )
       {
-        for ( i = *(_QWORD *)(v9 + 8); !*(_BYTE *)(i + 25) && v10 == *(_QWORD *)i; i = *(_QWORD *)(i + 8) )
+        for ( i = *(_QWORD *)(v9 + 8); !*(_BYTE *)(i + 25) && v11 == *(_QWORD *)i; i = *(_QWORD *)(i + 8) )
         {
-          v10 = i;
+          v11 = i;
         }
-        if ( !*(_BYTE *)(v10 + 25) )
+        if ( !*(_BYTE *)(v11 + 25) )
         {
-          v10 = i;
+          v11 = i;
         }
       }
       else
       {
-        v10 = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,bool>>>::_Max(*(_QWORD *)v9);
+        v11 = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,bool>>>::_Max(*(_QWORD *)v9);
       }
     }
-    if ( *(_QWORD *)(v10 + 32) >= *a4 )
+    if ( *(_QWORD *)(v11 + 32) >= *a4 )
     {
       operator delete(a5);
-      *(_QWORD *)a2 = v10;
+      *(_QWORD *)a2 = v11;
       *(_BYTE *)(a2 + 8) = 0;
     }
     else
     {
       *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const,bool>>,0>>::_Insert_at<std::pair<unsigned __int64 const,bool> &,std::_Tree_node<std::pair<unsigned __int64 const,bool>,void *> *>(
                          v7,
-                         &v15,
-                         a3,
+                         &v16,
+                         v10,
                          (_QWORD *)v9,
-                         v14,
+                         v15,
                          a5);
       *(_BYTE *)(a2 + 8) = 1;
     }
@@ -102,7 +102,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned __int64,bool,std::less<
   catch ( ... )
   {
     std::_Tree_buy<std::pair<std::string const,enum Windows::Data::Notifications::_bond_enumerators::ChangeReason::ChangeReason>>::_Freenode0(
-      v11,
+      v12,
       a5);
     throw;
   }

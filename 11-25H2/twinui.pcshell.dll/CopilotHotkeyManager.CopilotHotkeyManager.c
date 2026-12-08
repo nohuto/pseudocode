@@ -11,19 +11,17 @@
  */
 
 // Hidden C++ exception states: #wind=21
-CopilotHotkeyManager *__fastcall CopilotHotkeyManager::CopilotHotkeyManager(CopilotHotkeyManager *this, __int64 a2)
+CopilotHotkeyManager *__fastcall CopilotHotkeyManager::CopilotHotkeyManager(CopilotHotkeyManager *this)
 {
-  _QWORD *v3; // r11
-  __int64 v4; // r11
+  _QWORD *v2; // r11
+  __int64 v3; // r11
 
-  winrt::impl::producers_base<CopilotHotkeyManager,std::tuple<IImmersiveWindowMessageNotification,IApplicationViewChangeListener>>::producers_base<CopilotHotkeyManager,std::tuple<IImmersiveWindowMessageNotification,IApplicationViewChangeListener>>(
-    this,
-    a2);
+  winrt::impl::producers_base<CopilotHotkeyManager,std::tuple<IImmersiveWindowMessageNotification,IApplicationViewChangeListener>>::producers_base<CopilotHotkeyManager,std::tuple<IImmersiveWindowMessageNotification,IApplicationViewChangeListener>>(this);
   winrt::immersive_shell_component::immersive_shell_component((CopilotHotkeyManager *)((char *)this + 16));
   *((_QWORD *)this + 14) = 0LL;
   *(_QWORD *)this = &wil::details::module_count_wrapper<CopilotHotkeyManager>::`vftable'{for `winrt::impl::producer_convert<CopilotHotkeyManager,IImmersiveWindowMessageNotification,void>'};
   *((_QWORD *)this + 1) = &CopilotHotkeyManager::`vftable'{for `winrt::impl::producer_convert<CopilotHotkeyManager,IApplicationViewChangeListener,void>'};
-  *v3 = &winrt::impl::heap_implements<wil::details::module_count_wrapper<CopilotHotkeyManager>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IObjectWithSite,void>'};
+  *v2 = &winrt::impl::heap_implements<wil::details::module_count_wrapper<CopilotHotkeyManager>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IObjectWithSite,void>'};
   *((_QWORD *)this + 3) = &winrt::impl::heap_implements<TouchGestureComponent>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IServiceProvider,void>'};
   *((_QWORD *)this + 4) = &TouchGestureComponent::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IImmersiveShellComponent,void>'};
   *((_QWORD *)this + 6) = &CopilotHotkeyManager::`vftable'{for `winrt::implements<CopilotHotkeyManager,winrt::immersive_shell_component,IImmersiveWindowMessageNotification,IApplicationViewChangeListener>'};
@@ -97,6 +95,6 @@ CopilotHotkeyManager *__fastcall CopilotHotkeyManager::CopilotHotkeyManager(Copi
   *((_BYTE *)this + 768) = 0;
   *((_QWORD *)this + 97) = 0LL;
   *((_QWORD *)this + 98) = 0LL;
-  winrt::immersive_shell_component::register_service_information<_GUID const>(v4, &xmmword_18083E858);
+  winrt::immersive_shell_component::register_service_information<_GUID const>(v3, &xmmword_18083E858);
   return this;
 }

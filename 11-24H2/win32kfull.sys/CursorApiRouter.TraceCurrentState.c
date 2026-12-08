@@ -15,13 +15,10 @@ void __fastcall CursorApiRouter::TraceCurrentState(CursorApiRouter *this)
   bool v4; // bl
   __int64 v5; // rcx
   __int64 v6; // r9
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // r9
 
   v2 = IsInputProcessingActivated();
   v4 = IsRemoteConnection(v3);
   LOBYTE(v6) = *(_DWORD *)(W32GetUserSessionState(v5) + 20272) != 0;
   InputTraceLogging::Cursor::Api::ChangeCursorApiMode(0, 0LL, *((unsigned int *)this + 10), v6, v4, v2);
-  InputTraceLogging::Cursor::Api::SetCursorSynchronizationMode(*((_DWORD *)this + 3) >= 1, v7, v8, v9);
+  InputTraceLogging::Cursor::Api::SetCursorSynchronizationMode();
 }

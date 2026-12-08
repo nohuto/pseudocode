@@ -130,7 +130,7 @@ __int64 __fastcall PiDmEnumObjectsWithCallback(
       v10 = 0LL;
     }
     ExReleaseResourceLite(ObjectManagerForObjectType);
-    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    KeLeaveCriticalRegionThread();
     PiDmObjectRelease((char *)P);
   }
   return (unsigned int)ObjectListCallback;

@@ -97,7 +97,7 @@ LABEL_5:
     *v8 = v11;
     if ( v9 )
     {
-      MiWritePteShadow((__int64)v8, v11);
+      MiWritePteShadow((__int64)v8);
     }
     v13 = 0;
     if ( v12 )
@@ -128,9 +128,9 @@ LABEL_8:
     *v8 = v10;
     if ( v13 )
     {
-      MiWritePteShadow((__int64)v8, v10);
+      MiWritePteShadow((__int64)v8);
     }
-    MiUnmapPageInHyperSpaceWorker(v28, 0x11u, 0x80000000LL);
+    MiUnmapPageInHyperSpaceWorker(v28, 0x11u);
     if ( !*(_DWORD *)(a1 + 60) )
     {
       Process->DirectoryTableBase = KeMakeKernelDirectoryTableBase(v7 << 12);
@@ -171,7 +171,7 @@ LABEL_36:
     *(_QWORD *)v18 = v19;
     if ( v21 )
     {
-      MiWritePteShadow(v18, v19);
+      MiWritePteShadow(v18);
     }
     KeFlushSingleTb(v18 << 25 >> 16, 0, 2);
     v24 = 0;
@@ -202,7 +202,7 @@ LABEL_46:
     *(_QWORD *)v18 = v25;
     if ( v24 )
     {
-      MiWritePteShadow(v18, v25);
+      MiWritePteShadow(v18);
     }
     Process->UserDirectoryTableBase = KeMakeUserDirectoryTableBase(v7 << 12);
     goto LABEL_12;

@@ -46,61 +46,60 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
   int v9; // r13d
   char XSaveFeatureFlags; // al
   unsigned __int8 v16; // cl
-  unsigned __int64 v22; // r8
+  ULONG_PTR v22; // r8
   __int64 v23; // rdx
-  __int64 v24; // rdx
-  __int64 v25; // rbx
+  __int64 v24; // rbx
   __int64 result; // rax
-  int v27; // eax
+  int v26; // eax
+  unsigned __int64 v27; // rax
   unsigned __int64 v28; // rax
   unsigned __int64 v29; // rax
-  unsigned __int64 v30; // rax
-  int v31; // eax
+  int v30; // eax
+  unsigned __int64 v31; // rax
   unsigned __int64 v32; // rax
-  unsigned __int64 v33; // rax
-  unsigned __int64 v34; // rcx
-  unsigned __int64 v35; // rax
-  unsigned __int64 v36; // rcx
+  unsigned __int64 v33; // rcx
+  unsigned __int64 v34; // rax
+  unsigned __int64 v35; // rcx
+  unsigned __int64 v36; // rax
   unsigned __int64 v37; // rax
-  unsigned __int64 v38; // rax
-  unsigned __int8 v39; // al
-  struct _KPRCB *v40; // rcx
-  _DWORD *v41; // rdx
-  bool v42; // zf
-  __int64 v43; // r9
-  __int64 v44; // rbx
-  unsigned __int64 v45; // r11
+  unsigned __int8 v38; // al
+  struct _KPRCB *v39; // rcx
+  _DWORD *v40; // rdx
+  bool v41; // zf
+  __int64 v42; // r9
+  __int64 v43; // rbx
+  unsigned __int64 v44; // r11
   int TopologyIdForProcessor; // eax
-  __int64 v47; // rcx
-  int v48; // r10d
+  __int64 v46; // rcx
+  int v47; // r10d
   unsigned __int8 CurrentIrql; // al
   struct _KPRCB *CurrentPrcb; // rcx
   _DWORD *SchedulerAssist; // rdx
-  __int64 v52; // [rsp+30h] [rbp-2A8h] BYREF
-  __int64 v53; // [rsp+38h] [rbp-2A0h]
-  __int64 v54; // [rsp+40h] [rbp-298h]
-  __int64 v55; // [rsp+48h] [rbp-290h]
-  __int64 v56; // [rsp+50h] [rbp-288h]
-  struct _KPRCB *v57; // [rsp+58h] [rbp-280h]
-  __int64 v58; // [rsp+60h] [rbp-278h]
-  int v59; // [rsp+68h] [rbp-270h]
-  int v60; // [rsp+6Ch] [rbp-26Ch]
-  int v61; // [rsp+70h] [rbp-268h]
-  int v62; // [rsp+74h] [rbp-264h]
-  __int128 v63; // [rsp+78h] [rbp-260h] BYREF
-  _DWORD v64[128]; // [rsp+90h] [rbp-248h] BYREF
+  __int64 v51; // [rsp+30h] [rbp-2A8h] BYREF
+  __int64 v52; // [rsp+38h] [rbp-2A0h]
+  __int64 v53; // [rsp+40h] [rbp-298h]
+  __int64 v54; // [rsp+48h] [rbp-290h]
+  __int64 v55; // [rsp+50h] [rbp-288h]
+  struct _KPRCB *v56; // [rsp+58h] [rbp-280h]
+  __int64 v57; // [rsp+60h] [rbp-278h]
+  int v58; // [rsp+68h] [rbp-270h]
+  int v59; // [rsp+6Ch] [rbp-26Ch]
+  int v60; // [rsp+70h] [rbp-268h]
+  int v61; // [rsp+74h] [rbp-264h]
+  __int128 v62; // [rsp+78h] [rbp-260h] BYREF
+  _DWORD v63[128]; // [rsp+90h] [rbp-248h] BYREF
 
-  v52 = a3;
-  v53 = a2;
-  v55 = a1;
-  v56 = a2;
-  v57 = a4;
-  v54 = a6;
-  v58 = a6;
-  v63 = 0LL;
+  v51 = a3;
+  v52 = a2;
+  v54 = a1;
+  v55 = a2;
+  v56 = a4;
+  v53 = a6;
+  v57 = a6;
+  v62 = 0LL;
   if ( !a5 )
   {
-    HvlPhase0Initialize(a6, a2);
+    HvlPhase0Initialize(a6);
     if ( KiSystemCallSelector == 1 && (HvlEnlightenments & 0x80000) != 0 )
     {
       *(_DWORD *)(MmWriteableSharedUserData + 776) = 1;
@@ -113,8 +112,8 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
     KiSetHardwareSpeculationControlFeatures((__int64)a4, a4->FeatureBits);
   }
   KiCheckMicrocode((__int64)a4);
-  memset(v64, 0, sizeof(v64));
-  _fxsave(v64);
+  memset(v63, 0, sizeof(v63));
+  _fxsave(v63);
   if ( a5 )
   {
     if ( KiFpuLeakage )
@@ -128,15 +127,15 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
   else
   {
     KiDetectFpuLeakage();
-    KiFpuLeakage = v27;
-    if ( v27 )
+    KiFpuLeakage = v26;
+    if ( v26 )
     {
       FeatureBits |= 0x20000000000uLL;
     }
     if ( KiFlushPcid )
     {
-      v28 = __readcr3();
-      __writecr3(v28);
+      v27 = __readcr3();
+      __writecr3(v27);
       if ( !KeGetCurrentThread()->ApcState.Process->AddressPolicy )
       {
         KiSetUserTbFlushPending();
@@ -144,16 +143,16 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
     }
     else
     {
-      v34 = __readcr4();
-      if ( (v34 & 0x20080) != 0 )
+      v33 = __readcr4();
+      if ( (v33 & 0x20080) != 0 )
       {
-        __writecr4(v34 ^ 0x80);
-        __writecr4(v34);
+        __writecr4(v33 ^ 0x80);
+        __writecr4(v33);
       }
       else
       {
-        v35 = __readcr3();
-        __writecr3(v35);
+        v34 = __readcr3();
+        __writecr3(v34);
       }
     }
     KiSetPageAttributesTable();
@@ -165,12 +164,12 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
     {
       FeatureBits = FeatureBits & 0xFFFFFFFF3FFFFFFFuLL | 0x40000000;
     }
-    v29 = __readcr4();
-    __writecr4(v29 | 0x18);
+    v28 = __readcr4();
+    __writecr4(v28 | 0x18);
     if ( KiFlushPcid )
     {
-      v30 = __readcr3();
-      __writecr3(v30);
+      v29 = __readcr3();
+      __writecr3(v29);
       if ( !KeGetCurrentThread()->ApcState.Process->AddressPolicy )
       {
         KiSetUserTbFlushPending();
@@ -178,28 +177,28 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
     }
     else
     {
-      v36 = __readcr4();
-      if ( (v36 & 0x20080) != 0 )
+      v35 = __readcr4();
+      if ( (v35 & 0x20080) != 0 )
       {
-        __writecr4(v36 ^ 0x80);
-        __writecr4(v36);
+        __writecr4(v35 ^ 0x80);
+        __writecr4(v35);
       }
       else
       {
-        v37 = __readcr3();
-        __writecr3(v37);
+        v36 = __readcr3();
+        __writecr3(v36);
       }
     }
     KiConfigureInitialNodes((__int64)a4);
     KiConfigureProcessorBlock((__int64)a4);
     KiInitializeTopologyStructures((__int64)a4);
     v9 = 65471;
-    v31 = 65471;
-    if ( v64[7] )
+    v30 = 65471;
+    if ( v63[7] )
     {
-      v31 = v64[7];
+      v30 = v63[7];
     }
-    KiMxCsrMask = v31;
+    KiMxCsrMask = v30;
     KeCompactServiceTable((ULONG_PTR)KiServiceTable, (ULONG_PTR)&KiArgumentTable, KiServiceLimit, 0, 0x40000000);
   }
   KiSetCacheInformation();
@@ -221,19 +220,19 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
   }
   _RAX = 0LL;
   __asm { cpuid }
-  v59 = _RAX;
-  v60 = _RBX;
-  v61 = _RCX;
-  v62 = _RDX;
+  v58 = _RAX;
+  v59 = _RBX;
+  v60 = _RCX;
+  v61 = _RDX;
   v16 = a4->CpuVendor;
   if ( (v16 == 2 || v16 == 1) && (unsigned int)_RAX >= 7 )
   {
     _RAX = 7LL;
     __asm { cpuid }
-    v59 = _RAX;
-    v60 = _RBX;
-    v61 = _RCX;
-    v62 = _RDX;
+    v58 = _RAX;
+    v59 = _RBX;
+    v60 = _RCX;
+    v61 = _RDX;
     if ( (_RCX & 0x80u) != 0LL )
     {
       KiCetCapable = 1;
@@ -245,8 +244,8 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
     {
       FeatureBits |= 0x400000000000uLL;
       a4->FeatureBits |= 0x400000000000uLL;
-      v38 = __readcr4();
-      __writecr4(v38 | 0x800000);
+      v37 = __readcr4();
+      __writecr4(v37 | 0x800000);
       KiUserCetAllowed = 1;
       if ( !a4->Number && a4->CpuVendor == 1 && a4->CpuType == 25 )
       {
@@ -256,9 +255,9 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
   }
   if ( a5 )
   {
-    if ( v64[7] )
+    if ( v63[7] )
     {
-      v9 = v64[7];
+      v9 = v63[7];
     }
     v22 = KeFeatureBits & 0xFFFFFFFF37FFFFFFuLL | 0x8000000;
     if ( (FeatureBits & 0x8000000) == 0 )
@@ -267,29 +266,29 @@ __int64 __fastcall KiInitializeKernel(__int64 a1, __int64 a2, __int64 a3, struct
     }
     if ( a4->CpuVendor == 2 && a4->CpuType == 6 && a4->CpuModel == 23 && a4->CpuStepping == 10 )
     {
-      KeGetTopologyIdForProcessor((__int64)a4, 4, v22, (__int64)a4);
-      v44 = 0LL;
+      KeGetTopologyIdForProcessor((__int64)a4, 4);
+      v43 = 0LL;
       if ( (_DWORD)KeNumberProcessors_0 )
       {
-        v45 = 0x140000000uLL;
+        v44 = 0x140000000uLL;
         while ( 1 )
         {
-          TopologyIdForProcessor = KeGetTopologyIdForProcessor(*(_QWORD *)(v45 + 8 * v44 + 13764992), 4, v22, v43);
-          if ( v48 == TopologyIdForProcessor )
+          TopologyIdForProcessor = KeGetTopologyIdForProcessor(*(_QWORD *)(v44 + 8 * v43 + 13764992), 4);
+          if ( v47 == TopologyIdForProcessor )
           {
             break;
           }
-          v44 = (unsigned int)(v44 + 1);
-          if ( (unsigned int)v44 >= (unsigned int)KeNumberProcessors_0 )
+          v43 = (unsigned int)(v43 + 1);
+          if ( (unsigned int)v43 >= (unsigned int)KeNumberProcessors_0 )
           {
             goto LABEL_127;
           }
         }
-        v43 = v47;
+        v42 = v46;
       }
 LABEL_127:
       FeatureBits &= ~0x100000uLL;
-      if ( (*(_DWORD *)(v43 + 35232) & 0x100000) != 0 )
+      if ( (*(_DWORD *)(v42 + 35232) & 0x100000) != 0 )
       {
         FeatureBits |= 0x100000uLL;
       }
@@ -309,9 +308,9 @@ LABEL_127:
       {
         CurrentPrcb = KeGetCurrentPrcb();
         SchedulerAssist = CurrentPrcb->SchedulerAssist;
-        v42 = (SchedulerAssist[5] & 0xFFFF0007) == 0;
+        v41 = (SchedulerAssist[5] & 0xFFFF0007) == 0;
         SchedulerAssist[5] &= 0xFFFF0007;
-        if ( v42 )
+        if ( v41 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }
@@ -328,28 +327,28 @@ LABEL_127:
     KeFeatureBits = FeatureBits;
     if ( (_DWORD)KiIrqlFlags )
     {
-      v39 = KeGetCurrentIrql();
-      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)(v39 - 2) <= 0xDu )
+      v38 = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)(v38 - 2) <= 0xDu )
       {
-        v40 = KeGetCurrentPrcb();
-        v41 = v40->SchedulerAssist;
-        v42 = (v41[5] & 0xFFFF0003) == 0;
-        v41[5] &= 0xFFFF0003;
-        if ( v42 )
+        v39 = KeGetCurrentPrcb();
+        v40 = v39->SchedulerAssist;
+        v41 = (v40[5] & 0xFFFF0003) == 0;
+        v40[5] &= 0xFFFF0003;
+        if ( v41 )
         {
-          KiRemoveSystemWorkPriorityKick((__int64)v40);
+          KiRemoveSystemWorkPriorityKick((__int64)v39);
         }
       }
     }
     __writecr8(1uLL);
     KiFreezeExecutionLock = 0LL;
-    KiInitSystem(v55);
+    KiInitSystem(v54);
+    v31 = __rdtsc();
+    KiWaitNever = __ROR8__(v31 ^ __ROL8__(v31, 43), v31 & 0xF);
     v32 = __rdtsc();
-    KiWaitNever = __ROR8__(v32 ^ __ROL8__(v32, 43), v32 & 0xF);
-    v33 = __rdtsc();
-    KiWaitAlways = __ROL8__(__ROR8__(v33, 47) ^ v33, v33 & 0xF);
-    HviGetHypervisorFeatures(&v63);
-    if ( (WORD6(v63) & 0x1000) != 0 )
+    KiWaitAlways = __ROL8__(__ROR8__(v32, 47) ^ v32, v32 & 0xF);
+    HviGetHypervisorFeatures(&v62);
+    if ( (WORD6(v62) & 0x1000) != 0 )
     {
       KiNPIEPEnabled = 1;
     }
@@ -433,13 +432,13 @@ LABEL_127:
   *(_BYTE *)(v23 + 749) = KiVirtFlags;
   if ( a5 )
   {
-    KiStartIdleThread(v53, a4, v52);
-    v25 = v54;
+    KiStartIdleThread(v52, a4, v51);
+    v24 = v53;
   }
   else
   {
-    v25 = v54;
-    KiInitializeAndStartInitialThread(v53, v52, a4, v54);
+    v24 = v53;
+    KiInitializeAndStartInitialThread(v52, v51, a4, v53);
   }
   if ( a5 )
   {
@@ -451,11 +450,11 @@ LABEL_127:
   }
   else
   {
-    InitBootProcessor(v25, v24);
+    InitBootProcessor(v24);
   }
-  KiCompleteKernelInit((__int64)a4, v53, a5);
-  *(_QWORD *)(v25 + 136) = 0LL;
-  LODWORD(v52) = 0;
+  KiCompleteKernelInit((__int64)a4, v52, a5);
+  *(_QWORD *)(v24 + 136) = 0LL;
+  LODWORD(v51) = 0;
   while ( 1 )
   {
     result = (unsigned int)KiBarrierWait;
@@ -463,7 +462,7 @@ LABEL_127:
     {
       break;
     }
-    KeYieldProcessorEx(&v52);
+    KeYieldProcessorEx(&v51);
   }
   if ( KiClockTimerPerCpuTickScheduling )
   {

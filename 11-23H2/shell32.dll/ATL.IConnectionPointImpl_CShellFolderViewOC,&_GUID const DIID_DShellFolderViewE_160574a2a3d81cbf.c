@@ -22,7 +22,7 @@ __int64 __fastcall ATL::IConnectionPointImpl<CShellFolderViewOC,&_GUID const DII
     return 2147500035LL;
   }
   *a3 = 0LL;
-  if ( !InlineIsEqualGUID(a2, &IID_IConnectionPoint, a3, a1) && !ATL::InlineIsEqualUnknown(v4) )
+  if ( !InlineIsEqualGUID(a2, &IID_IConnectionPoint) && !ATL::InlineIsEqualUnknown(v4) )
   {
     return 2147500034LL;
   }

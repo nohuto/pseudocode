@@ -51,7 +51,7 @@ void __fastcall TcpAbortTcbDelivery(_DWORD *SpinLock, int a2)
   else if ( TcpShutdownTcb((PKSPIN_LOCK)SpinLock, a2, 1, 0x11u) )
   {
     KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)SpinLock);
-    TcpCloseTcb((unsigned __int16 *)SpinLock, 0LL);
+    TcpCloseTcb((unsigned __int64)SpinLock, 0LL);
     KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)SpinLock);
   }
 }

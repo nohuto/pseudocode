@@ -14,7 +14,7 @@
  *     MiSystemVaToDynamicBitmap
  */
 
-unsigned __int64 __fastcall MiInitializeDynamicRegion(int a1)
+__int64 __fastcall MiInitializeDynamicRegion(int a1)
 {
   __int64 *v1; // rax
   __int64 v2; // rdx

@@ -20,7 +20,7 @@ char __fastcall CmpLockHashEntryByIndexExclusive(ULONG_PTR BugCheckParameter2, U
 
   v3 = (unsigned int)BugCheckParameter4;
   v4 = (unsigned __int64 *)(*(_QWORD *)(BugCheckParameter2 + 1648) + 24LL * (unsigned int)BugCheckParameter4);
-  v5 = KeAbPreAcquire((__int64)v4, 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)v4, 0LL);
   v6 = v5;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

@@ -289,9 +289,7 @@ LABEL_79:
       }
       v24 = 0;
       HLSURFCloneWrap = 0LL;
-      UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>::UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>(
-        (__int64)v113,
-        65023LL);
+      UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>::UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>((__int64)v113);
       v114 = 0LL;
       v115 = 0;
       FirstLSurf = SURFACE::GetFirstLSurf(a1);
@@ -464,9 +462,7 @@ LABEL_35:
         }
         if ( v15 )
         {
-          UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>::UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>(
-            (__int64)v119,
-            v74);
+          UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>::UnexpectedThreadTerminationHandler<SFMLOGICALSURFACEREF>((__int64)v119);
           v81 = *(_QWORD *)v15;
           *(_QWORD *)&v119[32] = 0LL;
           *(_DWORD *)&v119[40] = 1;

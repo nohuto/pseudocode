@@ -44,14 +44,12 @@ __int64 __fastcall DirectComposition::CInteractionTrackerMarshaler::SetBufferPro
   PVOID Quota; // rax
   __int64 i; // rbp
   struct DirectComposition::CResourceMarshaler *v28; // rax
-  __int64 v29; // r8
-  __int64 v30; // r9
-  int v31; // edx
-  struct DirectComposition::CResourceMarshaler *v32; // rax
-  __int64 v33; // r8
-  __int64 v34; // r9
+  __int64 v29; // r9
+  int v30; // edx
+  struct DirectComposition::CResourceMarshaler *v31; // rax
+  __int64 v32; // r9
   __int64 Src; // [rsp+20h] [rbp-38h] BYREF
-  int v37; // [rsp+28h] [rbp-30h]
+  int v35; // [rsp+28h] [rbp-30h]
 
   v6 = 0;
   v8 = a2;
@@ -80,27 +78,25 @@ __int64 __fastcall DirectComposition::CInteractionTrackerMarshaler::SetBufferPro
           for ( i = 0LL; (unsigned int)i < (unsigned int)v25; i = (unsigned int)(i + 1) )
           {
             v28 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(a2, a4[2 * i]);
-            if ( !v28
-              || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v28 + 9), 105, v29, v28) )
+            if ( !v28 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v28 + 9), 105) )
             {
               v6 = -1073741811;
               goto LABEL_50;
             }
-            *(_QWORD *)(*((_QWORD *)this + 44) + 16LL * (unsigned int)i) = v30;
+            *(_QWORD *)(*((_QWORD *)this + 44) + 16LL * (unsigned int)i) = v29;
             DirectComposition::CResourceMarshaler::AddRef(*(DirectComposition::CResourceMarshaler **)(*((_QWORD *)this + 44) + 16LL * (unsigned int)i));
             ++*((_DWORD *)this + 90);
-            v31 = a4[2 * i + 1];
-            if ( v31 )
+            v30 = a4[2 * i + 1];
+            if ( v30 )
             {
-              v32 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(a2, v31);
-              if ( !v32
-                || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v32 + 9), 89, v33, v32) )
+              v31 = DirectComposition::CApplicationChannel::LookupResourceMarshaler(a2, v30);
+              if ( !v31 || !DirectComposition::CResourceMarshaler::IsDerivedResourceType(*((_DWORD *)v31 + 9), 89) )
               {
                 v6 = -1073741811;
                 *(_QWORD *)(*((_QWORD *)this + 44) + 16LL * (unsigned int)i + 8) = 0LL;
                 break;
               }
-              *(_QWORD *)(*((_QWORD *)this + 44) + 16LL * (unsigned int)i + 8) = v34;
+              *(_QWORD *)(*((_QWORD *)this + 44) + 16LL * (unsigned int)i + 8) = v32;
               DirectComposition::CResourceMarshaler::AddRef(*(DirectComposition::CResourceMarshaler **)(*((_QWORD *)this + 44) + 16LL * (unsigned int)i + 8));
             }
             else
@@ -222,7 +218,7 @@ LABEL_8:
   v17 = *((_DWORD *)this + 98);
   v18 = a4[2];
   Src = *(_QWORD *)a4;
-  v37 = v18;
+  v35 = v18;
   v6 = DirectComposition::CDCompDynamicArrayBase::Grow(
          (DirectComposition::CInteractionTrackerMarshaler *)((char *)this + 368),
          1LL,

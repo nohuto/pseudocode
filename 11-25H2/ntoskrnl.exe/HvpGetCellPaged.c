@@ -202,8 +202,7 @@ unsigned __int64 __fastcall HvpGetCellPaged(ULONG_PTR BugCheckParameter3, unsign
                    3LL * ((a2 >> 12) & 0x1FF),
                    *(_QWORD *)(*(_QWORD *)(632LL * (a2 >> 31) + BugCheckParameter3 + 288) + 8LL * ((a2 >> 21) & 0x3FF))
                  + 24LL * ((a2 >> 12) & 0x1FF),
-                   (_WORD *)(a3 + 4),
-                   a2);
+                   (_WORD *)(a3 + 4));
   result = BlockAddress + v6 + 4;
   *(_DWORD *)a3 = v7;
   return result;

@@ -18,12 +18,11 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   __int64 v4; // rcx
   _QWORD *v5; // r8
   unsigned int CanCastTo; // r9d
-  __int64 v7; // r8
-  _DWORD *v8; // r11
+  _DWORD *v7; // r11
   BOOL IsEqualGUID; // eax
-  _QWORD *v10; // r8
-  __int64 v11; // r10
-  _DWORD *v12; // r11
+  _QWORD *v9; // r8
+  __int64 v10; // r10
+  _DWORD *v11; // r11
 
   CanCastTo = Microsoft::WRL::FtmBase::CanCastTo(a1, a2, a3);
   if ( CanCastTo == -2147467262 )
@@ -34,18 +33,18 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
                   v5);
     if ( CanCastTo == -2147467262 )
     {
-      IsEqualGUID = InlineIsEqualGUID(v8, &GUID_7ca26eb3_f3a6_4d4e_9885_c7d2b7b34ac8, v7, 2147500034LL);
+      IsEqualGUID = InlineIsEqualGUID(v7, &GUID_7ca26eb3_f3a6_4d4e_9885_c7d2b7b34ac8);
       CanCastTo = 0;
       if ( IsEqualGUID )
       {
-        *v10 = v11;
+        *v9 = v10;
       }
       else
       {
         return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IApplicationFrameEventHandler,IImmersiveWindowMessageNotification,IImmersiveSessionIdleNotification,IImmersiveLayoutChanges,IApplicationStateChangeHandler,IPrivilegedOperationsConsumer>::CanCastTo(
-                               v11 + 8,
-                               v12,
-                               v10);
+                               v10 + 8,
+                               v11,
+                               v9);
       }
     }
   }

@@ -43,7 +43,7 @@ LABEL_6:
     WPP_SF_(v3->Logger, v4, (__int64)&WPP_dc0e079c384a3dd4a6b1f54a748f6ff0_Traceguids);
     return (unsigned int)-1056964602;
   }
-  Adapter = RaidpPortGetAdapter(a1, a2, a3, 0LL);
+  Adapter = RaidpPortGetAdapter(a1);
   if ( Adapter )
   {
     if ( *((_BYTE *)Adapter + 4305) == (_BYTE)v5 )

@@ -124,7 +124,7 @@ __int64 __fastcall InitAcpiCpc(__int64 a1)
       }
       if ( CpcRegisterIsSupportedEx(v8 + 344) )
       {
-        WriteGenAddrMaybeHiddenEx(a1, v15, 1LL);
+        WriteGenAddrMaybeHiddenEx(a1, v15, 1uLL);
       }
       v16 = *(unsigned __int8 **)(v8 + 536);
       if ( v16 )

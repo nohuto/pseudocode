@@ -18,27 +18,27 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
         _DWORD *a2,
         __int64 *a3)
 {
-  unsigned int v5; // ebx
+  unsigned int v4; // ebx
   int CanCastTo; // edi
-  _DWORD *v7; // r11
-  _DWORD *v9; // rcx
+  _DWORD *v6; // r11
+  _DWORD *v8; // rcx
+  __int64 v9; // r8
   __int64 v10; // r8
-  __int64 v11; // r8
-  int v12; // r9d
-  _DWORD *v13; // r11
-  __int64 v14; // rax
+  int v11; // r9d
+  _DWORD *v12; // r11
+  __int64 v13; // rax
 
-  v5 = 0;
+  v4 = 0;
   *a3 = 0LL;
   if ( !*a2
     && a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
     && a2[2] == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
     && a2[3] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
   {
-    v14 = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CImmersiveShellComponentWithGITSite>,IInkWorkspaceHostedAppsManager,Microsoft::WRL::FtmBase>::CastToUnknown(a1);
-    *a3 = v14;
-    (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 8LL))(v14);
-    return v5;
+    v13 = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CImmersiveShellComponentWithGITSite>,IInkWorkspaceHostedAppsManager,Microsoft::WRL::FtmBase>::CastToUnknown(a1);
+    *a3 = v13;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 8LL))(v13);
+    return v4;
   }
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithGITSite>,CImmersiveShellComponent>::CanCastTo(
                 a1,
@@ -46,24 +46,24 @@ __int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::Run
                 a3);
   if ( CanCastTo == -2147467262 )
   {
-    if ( InlineIsEqualGUID(v7, &GUID_ea5fa9d3_11e8_42c8_97c0_fd7a2055a26c, a1 + 104) )
+    if ( InlineIsEqualGUID(v6, &GUID_ea5fa9d3_11e8_42c8_97c0_fd7a2055a26c) )
     {
-      *a3 = v10;
+      *a3 = v9;
       CanCastTo = 0;
       goto LABEL_4;
     }
-    if ( InlineIsEqualGUID(v9, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, v10 + 8)
-      || *v13 == 3
-      && v13[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
-      && v13[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4
-      && v13[3] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4] )
+    if ( InlineIsEqualGUID(v8, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90)
+      || *v12 == 3
+      && v12[1] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data2
+      && v12[2] == *(_DWORD *)GUID_00000003_0000_0000_c000_000000000046.Data4
+      && v12[3] == *(_DWORD *)&GUID_00000003_0000_0000_c000_000000000046.Data4[4] )
     {
-      *a3 = v11;
+      *a3 = v10;
       CanCastTo = 0;
     }
     else
     {
-      CanCastTo = v12;
+      CanCastTo = v11;
     }
   }
   if ( CanCastTo >= 0 )

@@ -15,7 +15,7 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<CProjectedShadowCaster *,wil::co
         __int64 a3)
 {
   __int64 v4; // r10
-  __int64 v6; // r10
+  _QWORD *v6; // r10
   __int64 *v7; // rax
   __int64 v8; // rcx
   __int64 v10; // [rsp+38h] [rbp+10h] BYREF
@@ -30,12 +30,10 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<CProjectedShadowCaster *,wil::co
   {
     while ( v4 != a3 )
     {
-      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CProjectedShadowCaster * const,wil::com_ptr_t<CProjectedShadow,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(
-        &v10,
-        a2);
-      v7 = (__int64 *)std::_Tree_val<std::_Tree_simple_types<std::pair<CProjectedShadowCaster * const,wil::com_ptr_t<CProjectedShadow,wil::err_returncode_policy>>>>::_Extract(
-                        a1,
-                        v6);
+      std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CProjectedShadowCaster * const,wil::com_ptr_t<CProjectedShadow,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v10);
+      v7 = std::_Tree_val<std::_Tree_simple_types<std::pair<CProjectedShadowCaster * const,wil::com_ptr_t<CProjectedShadow,wil::err_returncode_policy>>>>::_Extract(
+             a1,
+             v6);
       std::_Tree_node<std::pair<CProjectedShadowCaster * const,wil::com_ptr_t<CProjectedShadow,wil::err_returncode_policy>>,void *>::_Freenode<std::allocator<std::_Tree_node<std::pair<CProjectedShadowCaster * const,wil::com_ptr_t<CProjectedShadow,wil::err_returncode_policy>>,void *>>>(
         v8,
         v7);

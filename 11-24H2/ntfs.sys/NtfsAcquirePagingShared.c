@@ -45,8 +45,7 @@ __int64 __fastcall NtfsAcquirePagingShared(__int64 a1, __int64 a2, BOOLEAN a3, c
   __int64 v18; // rax
   signed __int32 v19; // eax
   _ERESOURCE *v20; // rcx
-  __int64 v21; // r8
-  _DWORD *v22; // rcx
+  _DWORD *v21; // rcx
 
   v4 = 0;
   v5 = 0;
@@ -78,13 +77,13 @@ __int64 __fastcall NtfsAcquirePagingShared(__int64 a1, __int64 a2, BOOLEAN a3, c
       {
         if ( (*(_DWORD *)(a1 + 12) & 0x80000010) != 0 )
         {
-          v22 = *(_DWORD **)(a1 + 200);
+          v21 = *(_DWORD **)(a1 + 200);
         }
         else
         {
-          v22 = 0LL;
+          v21 = 0LL;
         }
-        NtfsReleasePagingRefCount(v22, *(_QWORD *)(v6 + 104), v21);
+        NtfsReleasePagingRefCount(v21, *(_QWORD *)(v6 + 104));
         v5 = 0;
       }
       else

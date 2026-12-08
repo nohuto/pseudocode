@@ -194,7 +194,7 @@ __int64 __fastcall MiMakeSystemAddressValid(ULONG_PTR BugCheckParameter1, int a2
   {
     if ( v10 )
     {
-      if ( MmIsAddressValidEx(BugCheckParameter4, 1LL) )
+      if ( MmIsAddressValidEx(BugCheckParameter4) )
       {
         return 0LL;
       }

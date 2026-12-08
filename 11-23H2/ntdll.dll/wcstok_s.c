@@ -29,7 +29,7 @@ wchar_t *__cdecl wcstok_s(wchar_t *String, const wchar_t *Delimiter, wchar_t **C
       goto LABEL_6;
     }
 LABEL_25:
-    invalid_parameter(0LL, 0LL, 0LL, 0LL, 0LL);
+    invalid_parameter();
     return 0LL;
   }
 LABEL_6:

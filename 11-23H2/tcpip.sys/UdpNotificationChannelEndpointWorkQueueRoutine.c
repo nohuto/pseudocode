@@ -12,8 +12,6 @@ void __fastcall UdpNotificationChannelEndpointWorkQueueRoutine(PVOID *P)
 {
   PVOID *v2; // rdx
   PVOID v3; // rbx
-  __int64 v4; // rdx
-  __int64 v5; // r8
 
   do
   {
@@ -32,7 +30,7 @@ void __fastcall UdpNotificationChannelEndpointWorkQueueRoutine(PVOID *P)
         else
         {
           *((_QWORD *)v3 + 25) = 0LL;
-          UdpCleanupEndpointWorkQueueRoutine((_QWORD *)v3 + 25, v4, v5);
+          UdpCleanupEndpointWorkQueueRoutine((_QWORD *)v3 + 25);
         }
       }
     }

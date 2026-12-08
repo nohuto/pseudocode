@@ -6,7 +6,7 @@
  *     xxxClientMenuBarActivate
  */
 
-void __fastcall Menus::xxxMenuBarActivate(struct tagWND *a1, __int64 a2, __int64 a3)
+void __fastcall Menus::xxxMenuBarActivate(struct tagWND *a1, int a2, __int64 a3)
 {
   __int64 v4; // rcx
 

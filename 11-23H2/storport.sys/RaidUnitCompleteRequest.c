@@ -996,7 +996,7 @@ LABEL_194:
       *(_QWORD *)(v91 + 144) = 0LL;
       if ( v121 )
       {
-        RaidDmaPutScatterGatherList((__int64 *)(*(_QWORD *)(v91 + 216) + 760LL), v121, 0LL);
+        RaidDmaPutScatterGatherList((__int64 *)(*(_QWORD *)(v91 + 216) + 760LL));
         *(_QWORD *)(v91 + 152) = 0LL;
       }
     }

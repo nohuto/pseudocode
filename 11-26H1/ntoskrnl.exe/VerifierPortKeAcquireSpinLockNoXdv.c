@@ -35,7 +35,7 @@ KIRQL __fastcall VerifierPortKeAcquireSpinLockNoXdv(PKSPIN_LOCK SpinLock, KIRQL 
     {
       v11 = 0LL;
       v12 = 0LL;
-      if ( ViTargetUpdateTreeAllowed((__int64)SpinLock) && !VfDriverIsKernelImageAddress(a3) )
+      if ( ViTargetUpdateTreeAllowed() && !VfDriverIsKernelImageAddress(a3) )
       {
         VfAvlInitializeLockContext((__int64)&v11, 1);
         v7 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v11, a3, 1LL);

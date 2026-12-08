@@ -13,9 +13,7 @@ __int64 __fastcall _lambda_1007c0951c78c2dec58cd0e209134027_::_lambda_1007c0951c
 {
   __int64 result; // rax
 
-  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(
-    a1,
-    a2);
+  std::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>::function<void (wil::cloud_store_notification<Windows::Data::Input::RadialControllerSettings> &)>(a1);
   *(_QWORD *)(a1 + 64) = *a3;
   result = a1;
   *a3 = 0LL;

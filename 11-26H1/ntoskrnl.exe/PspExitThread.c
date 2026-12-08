@@ -75,55 +75,52 @@ __int64 __fastcall PspExitThread(int a1)
   _DWORD *v13; // rdx
   struct _KTHREAD *CurrentThread; // rax
   unsigned int *Teb; // r13
-  __int64 v16; // rdx
-  LARGE_INTEGER *v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // rcx
-  __int64 v21; // rbx
-  _DWORD *v22; // rbx
-  _KPROCESS *v23; // r14
-  _SLIST_HEADER *v24; // rbx
+  LARGE_INTEGER *v16; // rcx
+  __int64 v17; // rcx
+  __int64 v18; // rbx
+  _DWORD *v19; // rbx
+  _KPROCESS *v20; // r14
+  _SLIST_HEADER *v21; // rbx
   struct _KTHREAD *Thread; // rcx
   ULONG_PTR LastXStateSaveDebugInfo; // r9
-  void *v28; // rbx
-  int v29; // eax
-  bool v30; // zf
+  void *v25; // rbx
+  int v26; // eax
+  bool v27; // zf
   void *ULong64FromUser; // rax
-  void *v32; // rax
-  struct _KTHREAD *v33; // rax
+  void *v29; // rax
+  struct _KTHREAD *v30; // rax
   _SLIST_ENTRY *NormalContext; // rdx
-  __int16 v35; // ax
-  char v36; // al
+  __int16 v32; // ax
+  char v33; // al
   _EJOB *ProcessServerSilo; // rax
-  PESILO v38; // rbx
-  __int64 v39; // rdx
-  __int64 v40; // rcx
-  __int64 v41; // r8
-  __int64 v42; // r9
-  int v43; // eax
-  _QWORD *v44; // rbx
+  PESILO v35; // rbx
+  __int64 v36; // rdx
+  __int64 v37; // rcx
+  __int64 v38; // r8
+  __int64 v39; // r9
+  int v40; // eax
+  _QWORD *v41; // rbx
   unsigned int ULongFromUser; // eax
-  PSLIST_ENTRY v46; // rax
-  signed __int32 v47[8]; // [rsp+0h] [rbp-F8h] BYREF
+  PSLIST_ENTRY v43; // rax
+  signed __int32 v44[8]; // [rsp+0h] [rbp-F8h] BYREF
   PVOID BaseAddress[3]; // [rsp+30h] [rbp-C8h] BYREF
-  __int128 v49; // [rsp+48h] [rbp-B0h] BYREF
-  __int128 v50; // [rsp+58h] [rbp-A0h]
-  __int128 v51; // [rsp+68h] [rbp-90h]
-  unsigned int *v52; // [rsp+78h] [rbp-80h]
+  __int128 v46; // [rsp+48h] [rbp-B0h] BYREF
+  __int128 v47; // [rsp+58h] [rbp-A0h]
+  __int128 v48; // [rsp+68h] [rbp-90h]
+  unsigned int *v49; // [rsp+78h] [rbp-80h]
   _KPROCESS **p_Process; // [rsp+80h] [rbp-78h]
-  struct _KTHREAD *v54; // [rsp+88h] [rbp-70h]
-  unsigned __int64 v55; // [rsp+90h] [rbp-68h]
-  __int128 v56[6]; // [rsp+98h] [rbp-60h] BYREF
+  struct _KTHREAD *v51; // [rsp+88h] [rbp-70h]
+  unsigned __int64 v52; // [rsp+90h] [rbp-68h]
+  __int128 v53[6]; // [rsp+98h] [rbp-60h] BYREF
   ULONG_PTR RegionSize; // [rsp+110h] [rbp+18h] BYREF
-  ULONG_PTR v59; // [rsp+118h] [rbp+20h]
+  ULONG_PTR v56; // [rsp+118h] [rbp+20h]
 
-  v49 = 0LL;
-  v50 = 0LL;
-  v51 = 0LL;
-  memset(v56, 0, 28);
+  v46 = 0LL;
+  v47 = 0LL;
+  v48 = 0LL;
+  memset(v53, 0, 28);
   BugCheckParameter4 = KeGetCurrentThread();
-  v54 = BugCheckParameter4;
+  v51 = BugCheckParameter4;
   BaseAddress[1] = BugCheckParameter4;
   p_Process = &BugCheckParameter4->Process;
   Process = (ULONG_PTR)BugCheckParameter4->Process;
@@ -223,16 +220,16 @@ LABEL_26:
   DirectoryTableBase_high = -3LL;
   if ( BugCheckParameter4[1].WaitBlock[3].WaitListEntry.Blink != (struct _LIST_ENTRY *)-3LL )
   {
-    v38 = PsAttachSiloToCurrentThread((PESILO)0xFFFFFFFFFFFFFFFDLL);
-    if ( v38 == (PESILO)HalSystemVectorDispatchEntry(v40, v39, v41, v42)
-      || (POBJECT_TYPE *)ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ LOBYTE(v38[-1].UserWaitTime) ^ ((unsigned __int16)((_WORD)v38 - 48) >> 8))] != PsJobType
-      || (v38->JobFlags2 & 2) == 0 )
+    v35 = PsAttachSiloToCurrentThread((PESILO)0xFFFFFFFFFFFFFFFDLL);
+    if ( v35 == (PESILO)HalSystemVectorDispatchEntry(v37, v36, v38, v39)
+      || (POBJECT_TYPE *)ObTypeIndexTable[(unsigned __int8)(ObHeaderCookie ^ LOBYTE(v35[-1].UserWaitTime) ^ ((unsigned __int16)((_WORD)v35 - 48) >> 8))] != PsJobType
+      || (v35->JobFlags2 & 2) == 0 )
     {
-      KeBugCheckEx(0x1CBu, (ULONG_PTR)BugCheckParameter4, (ULONG_PTR)v38, Process, 1uLL);
+      KeBugCheckEx(0x1CBu, (ULONG_PTR)BugCheckParameter4, (ULONG_PTR)v35, Process, 1uLL);
     }
-    ObfDereferenceObjectWithTag(v38, 'mIsP');
+    ObfDereferenceObjectWithTag(v35, 'mIsP');
   }
-  v59 = Process;
+  v56 = Process;
   if ( *(_QWORD *)(Process + 776) && (BugCheckParameter4->MiscFlags & 0x400) == 0 )
   {
     if ( v6 )
@@ -267,58 +264,58 @@ LABEL_26:
   InitialStack = BugCheckParameter4[1].InitialStack;
   if ( InitialStack )
   {
-    v49 = 0LL;
-    v50 = 0LL;
-    v51 = 0LL;
-    LODWORD(v49) = 3145736;
-    WORD2(v49) = 6;
-    *((_QWORD *)&v51 + 1) = *(_QWORD *)&BugCheckParameter4[1].Header.Lock;
+    v46 = 0LL;
+    v47 = 0LL;
+    v48 = 0LL;
+    LODWORD(v46) = 3145736;
+    WORD2(v46) = 6;
+    *((_QWORD *)&v48 + 1) = *(_QWORD *)&BugCheckParameter4[1].Header.Lock;
     do
     {
       while ( 1 )
       {
-        v43 = LpcRequestPort(InitialStack[1], &v49);
-        if ( v43 != -1073741801 && v43 != -1073741670 )
+        v40 = LpcRequestPort(InitialStack[1], &v46);
+        if ( v40 != -1073741801 && v40 != -1073741670 )
         {
           break;
         }
         KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&PspShortTime);
       }
       ObfDereferenceObject((PVOID)InitialStack[1]);
-      v44 = (_QWORD *)*InitialStack;
+      v41 = (_QWORD *)*InitialStack;
       ExFreePoolWithTag(InitialStack, 'pTsP');
-      InitialStack = v44;
+      InitialStack = v41;
     }
-    while ( v44 );
+    while ( v41 );
   }
   if ( (*(_DWORD *)(&BugCheckParameter4[1].SwapListEntry + 1) & 2) != 0 )
   {
-    v28 = PsCaptureExceptionPort(Process);
-    if ( v28 )
+    v25 = PsCaptureExceptionPort(Process);
+    if ( v25 )
     {
-      v49 = 0LL;
-      v50 = 0LL;
-      v51 = 0LL;
-      LODWORD(v49) = 3145736;
-      WORD2(v49) = 6;
-      *((_QWORD *)&v51 + 1) = *(_QWORD *)&BugCheckParameter4[1].Header.Lock;
+      v46 = 0LL;
+      v47 = 0LL;
+      v48 = 0LL;
+      LODWORD(v46) = 3145736;
+      WORD2(v46) = 6;
+      *((_QWORD *)&v48 + 1) = *(_QWORD *)&BugCheckParameter4[1].Header.Lock;
       while ( 1 )
       {
-        v29 = LpcRequestPort((__int64)v28, &v49);
-        if ( v29 != -1073741801 && v29 != -1073741670 )
+        v26 = LpcRequestPort((__int64)v25, &v46);
+        if ( v26 != -1073741801 && v26 != -1073741670 )
         {
           break;
         }
         KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&PspShortTime);
       }
-      ObfDereferenceObject(v28);
+      ObfDereferenceObject(v25);
     }
   }
   if ( BugCheckParameter4->WaitBlock[2].SparePtr )
   {
-    *(_QWORD *)&v56[1] = BugCheckParameter4;
-    DWORD2(v56[1]) = 1;
-    PsInvokeWin32Callout(1, v56, 0, 0LL);
+    *(_QWORD *)&v53[1] = BugCheckParameter4;
+    DWORD2(v53[1]) = 1;
+    PsInvokeWin32Callout(1, v53, 0, 0LL);
   }
   if ( v6 )
   {
@@ -348,20 +345,20 @@ LABEL_26:
   {
     BugCheckParameter4->Teb = 0LL;
     --BugCheckParameter4->SpecialApcDisable;
-    _InterlockedOr(v47, 0);
+    _InterlockedOr(v44, 0);
     if ( ((__int64)BugCheckParameter4[1].WaitBlockList & 1) != 0 )
     {
       ExfAcquireReleasePushLockExclusive((struct _KTHREAD *)((char *)BugCheckParameter4 + 1424));
     }
-    v30 = BugCheckParameter4->SpecialApcDisable++ == -1;
-    if ( v30
+    v27 = BugCheckParameter4->SpecialApcDisable++ == -1;
+    if ( v27
       && ($75CFF6FCE1ED24E07DB953F9BF118585 *)BugCheckParameter4->ApcState.ApcListHead[0].Flink != &BugCheckParameter4->152 )
     {
       KiCheckForKernelApcDelivery();
     }
     if ( (BugCheckParameter4->MiscFlags & 0x400) == 0 && (*(_DWORD *)(Process + 500) & 0x40000008) == 0 )
     {
-      v52 = Teb;
+      v49 = Teb;
       if ( (*(_DWORD *)(&BugCheckParameter4[1].SwapListEntry + 1) & 2) != 0 )
       {
         RegionSize = 0LL;
@@ -376,17 +373,17 @@ LABEL_26:
         }
         if ( *(_QWORD *)(Process + 784) )
         {
-          v35 = *(_WORD *)(Process + 1772);
-          if ( v35 == 332 || (v30 = v35 == 452, v36 = 0, v30) )
+          v32 = *(_WORD *)(Process + 1772);
+          if ( v32 == 332 || (v27 = v32 == 452, v33 = 0, v27) )
           {
-            v36 = 1;
+            v33 = 1;
           }
-          if ( v36 )
+          if ( v33 )
           {
             BaseAddress[0] = 0LL;
             ULongFromUser = RtlReadULongFromUser(Teb + 2947);
             LODWORD(RegionSize) = ULongFromUser;
-            v55 = ULongFromUser;
+            v52 = ULongFromUser;
             BaseAddress[0] = (PVOID)ULongFromUser;
             if ( ULongFromUser )
             {
@@ -398,12 +395,12 @@ LABEL_26:
         }
       }
       RegionSize = 0LL;
-      v32 = (void *)RtlReadULong64FromUser((__int64)(Teb + 1450));
-      v55 = (unsigned __int64)v32;
-      RegionSize = (ULONG_PTR)v32;
-      if ( v32 )
+      v29 = (void *)RtlReadULong64FromUser((__int64)(Teb + 1450));
+      v52 = (unsigned __int64)v29;
+      RegionSize = (ULONG_PTR)v29;
+      if ( v29 )
       {
-        ObCloseHandle(v32, 1);
+        ObCloseHandle(v29, 1);
       }
       if ( (BugCheckParameter4->MiscFlags & 0x100000) != 0
         && (*(_DWORD *)(&BugCheckParameter4[1].SwapListEntry + 1) & 2) != 0 )
@@ -415,17 +412,17 @@ LABEL_26:
   }
   if ( KeQuerySystemTimeUnsafe() )
   {
-    KeQuerySystemTimePrecise(v17);
+    KeQuerySystemTimePrecise(v16);
   }
   else
   {
-    *v17 = *(LARGE_INTEGER *)&SharedUserData.SystemTime.LowPart;
+    *v16 = *(LARGE_INTEGER *)&SharedUserData.SystemTime.LowPart;
   }
   if ( v6 )
   {
     PspExitLastThread(3, 0, Process, BugCheckParameter4, 0);
   }
-  KeRundownApcQueues((__int64)BugCheckParameter4, v16, v18, v19);
+  KeRundownApcQueues((__int64)BugCheckParameter4);
   if ( BugCheckParameter4->SchedulerApc.SystemArgument2 && PspLegoNotifyRoutine )
   {
     guard_dispatch_icall_no_overrides((__int64)BugCheckParameter4);
@@ -434,23 +431,23 @@ LABEL_26:
   {
     __int2c();
   }
-  v21 = *(_QWORD *)&BugCheckParameter4[1].UserAffinityPrimaryGroup;
+  v18 = *(_QWORD *)&BugCheckParameter4[1].UserAffinityPrimaryGroup;
   *(_DWORD *)&BugCheckParameter4[1].UserAffinityPrimaryGroup |= 2u;
-  v22 = (_DWORD *)(v21 & 0xFFFFFFFFFFFFFFFCuLL);
-  if ( v22 )
+  v19 = (_DWORD *)(v18 & 0xFFFFFFFFFFFFFFFCuLL);
+  if ( v19 )
   {
-    if ( !RtlpFlsSlotDataValidateEmpty(v20, (__int64)v22) )
+    if ( !RtlpFlsSlotDataValidateEmpty(v17, (__int64)v19) )
     {
       __fastfail(0x46u);
     }
-    v33 = KeGetCurrentThread();
-    --v33->SpecialApcDisable;
-    RtlpFlsDataCleanup(-1LL, v22, 2);
+    v30 = KeGetCurrentThread();
+    --v30->SpecialApcDisable;
+    RtlpFlsDataCleanup(-1LL, v19, 2);
     KeLeaveGuardedRegion();
   }
-  v23 = *p_Process;
-  v24 = (_SLIST_HEADER *)(*p_Process)[4].Padding[4];
-  if ( v24 )
+  v20 = *p_Process;
+  v21 = (_SLIST_HEADER *)(*p_Process)[4].Padding[4];
+  if ( v21 )
   {
     NormalContext = (_SLIST_ENTRY *)BugCheckParameter4[1].SchedulerApc.NormalContext;
     if ( NormalContext )
@@ -459,17 +456,17 @@ LABEL_26:
     }
     if ( v6 )
     {
-      v23[4].Padding[4] = 0LL;
+      v20[4].Padding[4] = 0LL;
       while ( 1 )
       {
-        v46 = RtlpInterlockedPopEntrySList(v24);
-        if ( !v46 )
+        v43 = RtlpInterlockedPopEntrySList(v21);
+        if ( !v43 )
         {
           break;
         }
-        ExFreePoolWithTag(v46, 0);
+        ExFreePoolWithTag(v43, 0);
       }
-      ExFreePoolWithTag(v24, 0);
+      ExFreePoolWithTag(v21, 0);
     }
   }
   Thread = BugCheckParameter4[1].WaitBlock[3].Thread;
@@ -484,5 +481,5 @@ LABEL_26:
     KeBugCheckEx(0x1C6u, 0x14uLL, (ULONG_PTR)BugCheckParameter4, LastXStateSaveDebugInfo, 0LL);
   }
   MmExitThread((__int64)BugCheckParameter4, 0);
-  return KeTerminateThread((__int64)BugCheckParameter4);
+  return KeTerminateThread((AutoBoost *)BugCheckParameter4);
 }

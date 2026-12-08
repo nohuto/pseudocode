@@ -21,55 +21,50 @@ __int64 __fastcall SystemSettings::StorageSenseHandlers::CPackageInfo::Create(
   int inserted; // edi
   __int64 *v6; // r15
   void *v7; // rax
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  __int64 v10; // rsi
-  struct SystemSettings::DataModel::IPackageInfo *v11; // rcx
-  __int64 v13; // [rsp+58h] [rbp+10h] BYREF
-  void *v14; // [rsp+60h] [rbp+18h] BYREF
-  SystemSettings::StorageSenseHandlers::CPackageInfo *v15; // [rsp+68h] [rbp+20h] BYREF
+  __int64 v8; // rsi
+  struct SystemSettings::DataModel::IPackageInfo *v9; // rcx
+  __int64 v11; // [rsp+58h] [rbp+10h] BYREF
+  void *v12; // [rsp+60h] [rbp+18h] BYREF
+  SystemSettings::StorageSenseHandlers::CPackageInfo *v13; // [rsp+68h] [rbp+20h] BYREF
 
   *a2 = 0LL;
-  Microsoft::WRL::Details::Make<SystemSettings::StorageSenseHandlers::CPackageInfo,>(&v15);
-  v4 = v15;
-  if ( v15 )
+  Microsoft::WRL::Details::Make<SystemSettings::StorageSenseHandlers::CPackageInfo,>(&v13);
+  v4 = v13;
+  if ( v13 )
   {
-    v6 = (__int64 *)((char *)v15 + 32);
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v15 + 4);
+    v6 = (__int64 *)((char *)v13 + 32);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v13 + 4);
     *v6 = 0LL;
     inserted = 0;
-    v13 = 0LL;
+    v11 = 0LL;
     v7 = operator new(104LL, (const struct std::nothrow_t *)&std::nothrow);
-    v14 = v7;
-    v10 = 0LL;
+    v12 = v7;
+    v8 = 0LL;
     if ( v7 )
     {
-      v10 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::IAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IAppInfo *>>::Vector<SystemSettings::DataModel::IAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IAppInfo *>>(
-              (__int64)v7,
-              v8,
-              v9);
-      v13 = v10;
-      v14 = 0LL;
+      v8 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::IAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IAppInfo *>>::Vector<SystemSettings::DataModel::IAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IAppInfo *>>((__int64)v7);
+      v11 = v8;
+      v12 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v14);
-    if ( v10 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v12);
+    if ( v8 )
     {
-      v13 = 0LL;
-      *v6 = v10;
+      v11 = 0LL;
+      *v6 = v8;
     }
     else
     {
       inserted = -2147024882;
     }
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
     if ( inserted >= 0 )
     {
       inserted = SystemSettings::StorageSenseHandlers::CPackageInfo::InsertApp(v4, a1);
       if ( inserted >= 0 )
       {
-        v11 = v4;
+        v9 = v4;
         v4 = 0LL;
-        *a2 = v11;
+        *a2 = v9;
       }
     }
   }

@@ -15,9 +15,8 @@ void __fastcall std::_Sort_unchecked_RemoteSystemData::RemoteSystem____lambda_e3
         unsigned __int64 a1,
         __int64 *a2,
         __int64 a3,
-        __int64 a4)
+        char a4)
 {
-  char v4; // bl
   unsigned __int64 v5; // rax
   __int64 *v7; // rdi
   unsigned __int64 i; // rsi
@@ -25,7 +24,6 @@ void __fastcall std::_Sort_unchecked_RemoteSystemData::RemoteSystem____lambda_e3
   __int64 *v10; // [rsp+20h] [rbp-18h] BYREF
   unsigned __int64 v11; // [rsp+28h] [rbp-10h]
 
-  v4 = a4;
   v5 = (unsigned __int64)a2 - a1;
   v7 = a2;
   for ( i = a1; ; v5 = (unsigned __int64)v7 - i )
@@ -39,14 +37,12 @@ void __fastcall std::_Sort_unchecked_RemoteSystemData::RemoteSystem____lambda_e3
     {
       break;
     }
-    LOBYTE(a4) = v4;
     std::_Partition_by_median_guess_unchecked_RemoteSystemData::RemoteSystem____lambda_e3fde369f46668a79a17c803abc8f6e1___(
       (unsigned __int64 *)&v10,
       i,
-      (unsigned __int64)v7,
-      a4);
+      (unsigned __int64)v7);
     a3 = (a3 >> 2) + (a3 >> 1);
-    LOBYTE(v9) = v4;
+    LOBYTE(v9) = a4;
     if ( (__int64)(((unsigned __int64)v10 - i) & 0xFFFFFFFFFFFFFFE0uLL) >= (__int64)(((unsigned __int64)v7 - v11) & 0xFFFFFFFFFFFFFFE0uLL) )
     {
       std::_Sort_unchecked_RemoteSystemData::RemoteSystem____lambda_e3fde369f46668a79a17c803abc8f6e1___(v11, v7, a3, v9);
@@ -61,9 +57,9 @@ void __fastcall std::_Sort_unchecked_RemoteSystemData::RemoteSystem____lambda_e3
   std::_Make_heap_unchecked_RemoteSystemData::RemoteSystem____lambda_e3fde369f46668a79a17c803abc8f6e1___(
     i,
     (__int64)v7,
-    v4);
+    a4);
   std::_Sort_heap_unchecked_RemoteSystemData::RemoteSystem____lambda_e3fde369f46668a79a17c803abc8f6e1___(
     i,
     (__int64)v7,
-    v4);
+    a4);
 }

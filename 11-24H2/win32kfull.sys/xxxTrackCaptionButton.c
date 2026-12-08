@@ -44,7 +44,7 @@ __int64 __fastcall xxxTrackCaptionButton(HWND hWnd, __int64 a2)
   _WORD v25[2]; // [rsp+38h] [rbp-39h] BYREF
   int v26; // [rsp+3Ch] [rbp-35h]
   int v27; // [rsp+40h] [rbp-31h] BYREF
-  unsigned int v28; // [rsp+44h] [rbp-2Dh]
+  LONG v28; // [rsp+44h] [rbp-2Dh]
   LONG v29; // [rsp+48h] [rbp-29h]
   int v30; // [rsp+4Ch] [rbp-25h]
   BOOL v31; // [rsp+50h] [rbp-21h]

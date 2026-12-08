@@ -7,20 +7,18 @@
  *     _LXp_addh
  */
 
-long double *__fastcall LXp_addx(long double *a1, int a2, __int64 a3, int a4)
+long double *__fastcall LXp_addx(long double *a1, int a2, double *a3, int a4)
 {
-  int v4; // edi
-  double *i; // rsi
+  int i; // edi
 
-  v4 = 0;
-  for ( i = (double *)a3; v4 < a4; ++i )
+  for ( i = 0; i < a4; ++a3 )
   {
-    if ( *i == 0.0 )
+    if ( *a3 == 0.0 )
     {
       break;
     }
-    LXp_addh(a1, a2, a3);
-    ++v4;
+    LXp_addh(a1, a2, *a3);
+    ++i;
   }
   return a1;
 }

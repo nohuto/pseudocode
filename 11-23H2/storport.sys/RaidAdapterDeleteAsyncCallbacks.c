@@ -12,12 +12,15 @@
 void __fastcall RaidAdapterDeleteAsyncCallbacks(__int64 a1)
 {
   KIRQL v2; // bl
-  void *v3; // rcx
-  unsigned int i; // ebx
+  __int64 v3; // rdx
+  __int64 v4; // r8
   void *v5; // rcx
-  void *v6; // rcx
-  void *v7; // rcx
-  char v8; // al
+  __int64 v6; // rcx
+  unsigned int i; // ebx
+  void *v8; // rcx
+  void *v9; // rcx
+  void *v10; // rcx
+  char v11; // al
 
   KeCancelTimer((PKTIMER)(a1 + 1520));
   if ( *(_DWORD *)(a1 + 5464) )
@@ -43,45 +46,46 @@ void __fastcall RaidAdapterDeleteAsyncCallbacks(__int64 a1)
   {
     RaidAdapterDisConnectNonMSIInterrupt(a1);
   }
-  v3 = *(void **)(a1 + 4904);
-  if ( v3 )
+  v5 = *(void **)(a1 + 4904);
+  if ( v5 )
   {
-    PoUnregisterPowerSettingCallback(v3);
+    PoUnregisterPowerSettingCallback(v5);
     *(_QWORD *)(a1 + 4904) = 0LL;
   }
-  if ( *(_QWORD *)(a1 + 4920) )
+  v6 = *(_QWORD *)(a1 + 4920);
+  if ( v6 )
   {
-    PoUnregisterCoalescingCallback();
+    PoUnregisterCoalescingCallback(v6, v3, v4);
     *(_QWORD *)(a1 + 4920) = 0LL;
   }
   for ( i = 0; i < *(_DWORD *)(a1 + 4736); ++i )
   {
     PoUnregisterPowerSettingCallback(*(PVOID *)(*(_QWORD *)(a1 + 4752) + 8LL * i));
   }
-  v5 = *(void **)(a1 + 4744);
-  if ( v5 )
+  v8 = *(void **)(a1 + 4744);
+  if ( v8 )
   {
-    ExFreePoolWithTag(v5, 'EAaR');
+    ExFreePoolWithTag(v8, 'EAaR');
     *(_DWORD *)(a1 + 4736) = 0;
     *(_QWORD *)(a1 + 4744) = 0LL;
     *(_QWORD *)(a1 + 4752) = 0LL;
   }
-  v6 = *(void **)(a1 + 4928);
-  if ( v6 )
+  v9 = *(void **)(a1 + 4928);
+  if ( v9 )
   {
-    PoUnregisterPowerSettingCallback(v6);
+    PoUnregisterPowerSettingCallback(v9);
     *(_QWORD *)(a1 + 4928) = 0LL;
   }
-  v7 = *(void **)(a1 + 5992);
-  if ( v7 )
+  v10 = *(void **)(a1 + 5992);
+  if ( v10 )
   {
-    PoUnregisterPowerSettingCallback(v7);
+    PoUnregisterPowerSettingCallback(v10);
     *(_QWORD *)(a1 + 5992) = 0LL;
   }
-  v8 = *(_BYTE *)(a1 + 108);
-  if ( (v8 & 0x10) != 0 )
+  v11 = *(_BYTE *)(a1 + 108);
+  if ( (v11 & 0x10) != 0 )
   {
-    *(_BYTE *)(a1 + 108) = v8 & 0xEF;
+    *(_BYTE *)(a1 + 108) = v11 & 0xEF;
     IoSetDeviceInterfaceState((PUNICODE_STRING)(a1 + 4936), 0);
     RtlFreeUnicodeString((PUNICODE_STRING)(a1 + 4936));
   }

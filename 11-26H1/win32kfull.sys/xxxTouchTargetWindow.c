@@ -23,11 +23,10 @@ __int64 __fastcall xxxTouchTargetWindow(
   __int64 v9; // rcx
   int v12; // edi
   __int64 UserSessionState; // rax
-  __int64 v15; // r9
   unsigned int Prop; // eax
-  __int64 v17; // r8
-  unsigned int v18; // r14d
-  const struct _D3DMATRIX *v19; // rcx
+  __int64 v16; // r8
+  unsigned int v17; // r14d
+  const struct _D3DMATRIX *v18; // rcx
 
   v9 = *((_QWORD *)a1 + 5);
   if ( (*(_BYTE *)(v9 + 31) & 0x10) == 0 || (*(_BYTE *)(v9 + 26) & 8) != 0 && (*(_BYTE *)(v9 + 24) & 0x20) != 0 )
@@ -47,23 +46,23 @@ __int64 __fastcall xxxTouchTargetWindow(
       ApplyWindowTransform((const struct _D3DMATRIX *)v9, a3, a2, 1LL);
     }
   }
-  UserSessionState = W32GetUserSessionState(v9, (_DWORD)a2, a3);
-  Prop = GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 42532), 1LL, v15);
-  v17 = (__int64)*a3;
+  UserSessionState = W32GetUserSessionState(v9, a2);
+  Prop = GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 42532), 1u);
+  v16 = (__int64)*a3;
   *a4 = Prop;
-  v18 = BasicTargetingHitTest(a1, a2, v17, a5, a6, a7, 0LL, 4, 1, Prop, 0);
-  if ( !v18 || *a5 )
+  v17 = BasicTargetingHitTest(a1, a2, v16, a5, a6, a7, 0LL, 4, 1, Prop, 0);
+  if ( !v17 || *a5 )
   {
     v12 = 0;
   }
   ClipContact(a1, a2, v12, 0LL);
   if ( a7 )
   {
-    v19 = (const struct _D3DMATRIX *)*((_QWORD *)a1 + 27);
-    if ( v19 )
+    v18 = (const struct _D3DMATRIX *)*((_QWORD *)a1 + 27);
+    if ( v18 )
     {
-      ApplyWindowTransform(v19, 0LL, a2, 0LL);
+      ApplyWindowTransform(v18, 0LL, a2, 0LL);
     }
   }
-  return v18;
+  return v17;
 }

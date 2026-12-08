@@ -12,12 +12,9 @@
  */
 
 // Hidden C++ exception states: #wind=1
-_QWORD *__fastcall std::pair<std::string,std::string>::pair<std::string,std::string>(
-        _QWORD *a1,
-        __int64 a2,
-        __int64 a3)
+_QWORD *__fastcall std::pair<std::string,std::string>::pair<std::string,std::string>(_QWORD *a1)
 {
-  std::string::string(a1, a2);
-  std::string::string(a1 + 4, a3);
+  std::string::string(a1);
+  std::string::string(a1 + 4);
   return a1;
 }

@@ -252,7 +252,7 @@ LABEL_31:
                 v50 = v50 & 0xFFFFFFE6 | v22 & 1 | (8 * v23) | (NextProcess[206] != 0 ? 0x10 : 0);
                 CurrentThread = KeGetCurrentThread();
                 --CurrentThread->KernelApcDisable;
-                v24 = KeAbPreAcquire((__int64)(NextProcess + 57), 0LL, 0LL);
+                v24 = KeAbPreAcquire((__int64)(NextProcess + 57), 0LL);
                 if ( _InterlockedCompareExchange64(NextProcess + 57, 17LL, 0LL) )
                 {
                   ExfAcquirePushLockSharedEx(NextProcess + 57, 0, v24, (__int64)(NextProcess + 57));

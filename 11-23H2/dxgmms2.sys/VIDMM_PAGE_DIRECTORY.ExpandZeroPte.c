@@ -58,15 +58,7 @@ __int64 __fastcall VIDMM_PAGE_DIRECTORY::ExpandZeroPte(
     if ( !*(_QWORD *)(v14 + 8 * v16) )
     {
       WdLogSingleEntry1(1LL, 6087LL);
-      DxgkLogInternalTriageEvent(
-        v17,
-        0x40000LL,
-        v18,
-        (__int64)L"Failed to create page table or page directory",
-        6087LL,
-        0LL,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v17, 0x40000LL, v18);
       return 3221225495LL;
     }
   }

@@ -67,9 +67,9 @@ struct HOBJ__ *__fastcall NtUserGetDC(__int64 a1)
   if ( !v2 )
   {
     RectRgnIndirect = GreCreateRectRgnIndirect((struct _RECTL *)&gZero);
-    GreLockVisRgn(*((_QWORD *)gpDispInfo + 5));
+    GreLockVisRgn();
     GreSelectVisRgn(DC, RectRgnIndirect, 1);
-    GreUnlockVisRgn(*((_QWORD *)gpDispInfo + 5));
+    GreUnlockVisRgn();
   }
 LABEL_16:
   UserSessionSwitchLeaveCrit(v6);

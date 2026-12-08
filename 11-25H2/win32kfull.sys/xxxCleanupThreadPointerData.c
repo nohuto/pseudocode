@@ -10,42 +10,42 @@
  *     ?xxxProcessMousePromotionQueue@@YAXXZ
  */
 
-void __fastcall xxxCleanupThreadPointerData(struct tagTHREADINFO *a1)
+void __fastcall xxxCleanupThreadPointerData(struct tagTHREADINFO *a1, __int64 a2)
 {
-  struct tagTHREADINPUTPOINTERLIST *v1; // rbx
-  __int64 v3; // rcx
-  struct tagTHREADPOINTERDATA *v4; // rdx
-  __int64 v5; // rdx
-  __int64 v6; // rcx
+  struct tagTHREADINPUTPOINTERLIST *v2; // rbx
+  __int64 v4; // rcx
+  struct tagTHREADPOINTERDATA *v5; // rdx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
   __int64 UserSessionState; // rbx
-  __int64 v8; // rdx
-  __int64 v9; // rcx
-  __int64 v10; // rdx
-  __int64 v11; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
 
-  v1 = (struct tagTHREADINFO *)((char *)a1 + 1224);
-  RemoveThreadPointerHookData((struct tagTHREADINFO *)((char *)a1 + 1224));
+  v2 = (struct tagTHREADINFO *)((char *)a1 + 1224);
+  RemoveThreadPointerHookData((struct tagTHREADINFO *)((char *)a1 + 1224), a2);
   while ( 1 )
   {
-    v4 = *(struct tagTHREADPOINTERDATA **)v1;
-    if ( *(struct tagTHREADINPUTPOINTERLIST **)v1 == v1 )
+    v5 = *(struct tagTHREADPOINTERDATA **)v2;
+    if ( *(struct tagTHREADINPUTPOINTERLIST **)v2 == v2 )
     {
       break;
     }
-    UnlinkAndFreeThreadPointerData(v1, v4);
+    UnlinkAndFreeThreadPointerData(v2, v5);
   }
-  UserSessionState = W32GetUserSessionState(v3, v4);
+  UserSessionState = W32GetUserSessionState(v4, v5);
   if ( a1 == *(struct tagTHREADINFO **)(UserSessionState + 17720) )
   {
-    *(_QWORD *)(W32GetUserSessionState(v6, v5) + 17720) = 0LL;
+    *(_QWORD *)(W32GetUserSessionState(v7, v6) + 17720) = 0LL;
     if ( *(_QWORD *)(UserSessionState + 17568) )
     {
       *(_DWORD *)(UserSessionState + 17728) |= 1u;
     }
   }
-  if ( HasPendingPromotion(v6, v5) && a1 == *(struct tagTHREADINFO **)(UserSessionState + 17696) )
+  if ( HasPendingPromotion(v7, v6) && a1 == *(struct tagTHREADINFO **)(UserSessionState + 17696) )
   {
-    ForceCompletePendingPromotion(v9, v8);
-    xxxProcessMousePromotionQueue(v11, v10);
+    ForceCompletePendingPromotion(v10, v9);
+    xxxProcessMousePromotionQueue(v12, v11);
   }
 }

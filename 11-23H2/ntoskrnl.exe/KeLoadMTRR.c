@@ -26,15 +26,14 @@ __int64 __fastcall KeLoadMTRR(__int64 a1)
   unsigned int v10; // r10d
   _QWORD *v11; // r8
   __int64 v12; // r9
-  unsigned __int64 v13; // rbx
   struct _KPRCB *CurrentPrcb; // rcx
-  signed __int32 *v15; // r8
-  signed __int32 v17; // eax
-  signed __int32 v18; // ett
-  unsigned int v19; // edx
-  _QWORD *v20; // rcx
-  _QWORD v21[12]; // [rsp+20h] [rbp-98h] BYREF
-  int v22; // [rsp+B0h] [rbp-8h]
+  signed __int32 *v14; // r8
+  signed __int32 v16; // eax
+  signed __int32 v17; // ett
+  unsigned int v18; // edx
+  _QWORD *v19; // rcx
+  _QWORD v20[12]; // [rsp+20h] [rbp-98h] BYREF
+  int v21; // [rsp+B0h] [rbp-8h]
 
   if ( byte_140C419D0 )
   {
@@ -44,16 +43,16 @@ __int64 __fastcall KeLoadMTRR(__int64 a1)
     }
     if ( qword_140C419E0 )
     {
-      KiReadFixedMtrr(v21);
+      KiReadFixedMtrr(v20);
       if ( !KeGetCurrentPrcb()->Number )
       {
-        v19 = 0;
-        v20 = v21;
-        while ( *(_QWORD *)((char *)v20 + (_BYTE *)qword_140C419E0 - (_BYTE *)v21) == *v20 )
+        v18 = 0;
+        v19 = v20;
+        while ( *(_QWORD *)((char *)v19 + (_BYTE *)qword_140C419E0 - (_BYTE *)v20) == *v19 )
         {
+          ++v18;
           ++v19;
-          ++v20;
-          if ( v19 >= 0xB )
+          if ( v18 >= 0xB )
           {
             goto LABEL_6;
           }
@@ -62,7 +61,7 @@ __int64 __fastcall KeLoadMTRR(__int64 a1)
       }
     }
 LABEL_6:
-    v2 = v22;
+    v2 = v21;
     _disable();
     SchedulerAssist = (volatile signed __int32 *)KeGetCurrentPrcb()->SchedulerAssist;
     if ( SchedulerAssist )
@@ -81,7 +80,7 @@ LABEL_6:
     }
     else
     {
-      ((void (*)(void))KeFlushCurrentTbImmediately)();
+      KeFlushCurrentTbImmediately();
     }
     v7 = KiMtrrInfo & 0xFFFFFFFFFFFFF7FFuLL;
     __writemsr(0x2FFu, KiMtrrInfo & 0xFFFFFFFFFFFFF7FFuLL);
@@ -105,10 +104,9 @@ LABEL_6:
     {
       KiWriteFixedMtrr((unsigned __int64 *)qword_140C419E0);
     }
-    v13 = v7 | 0x800;
-    __writemsr(0x2FFu, v13);
+    __writemsr(0x2FFu, v7 | 0x800);
     __wbinvd();
-    KeFlushCurrentTbImmediately(767LL, HIDWORD(v13));
+    KeFlushCurrentTbImmediately();
     __writecr0(v5);
     if ( (v6 & 0x80) != 0 )
     {
@@ -118,18 +116,18 @@ LABEL_6:
     if ( v4 )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v15 = (signed __int32 *)CurrentPrcb->SchedulerAssist;
-      if ( v15 )
+      v14 = (signed __int32 *)CurrentPrcb->SchedulerAssist;
+      if ( v14 )
       {
-        _m_prefetchw(v15);
-        v17 = *v15;
+        _m_prefetchw(v14);
+        v16 = *v14;
         do
         {
-          v18 = v17;
-          v17 = _InterlockedCompareExchange(v15, v17 & 0xFFDFFFFF, v17);
+          v17 = v16;
+          v16 = _InterlockedCompareExchange(v14, v16 & 0xFFDFFFFF, v16);
         }
-        while ( v18 != v17 );
-        if ( (v17 & 0x200000) != 0 )
+        while ( v17 != v16 );
+        if ( (v16 & 0x200000) != 0 )
         {
           KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
         }

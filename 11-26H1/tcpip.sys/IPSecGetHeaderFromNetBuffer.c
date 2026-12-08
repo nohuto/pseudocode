@@ -23,7 +23,7 @@ PVOID __fastcall IPSecGetHeaderFromNetBuffer(int a1, _NET_BUFFER *a2, void *a3, 
     }
     else
     {
-      result = IPSecGetUdpHeaderFromNetBuffer(a2, a3, (__int64)a3, (__int64)a2);
+      result = IPSecGetUdpHeaderFromNetBuffer(a2, a3);
     }
   }
   else

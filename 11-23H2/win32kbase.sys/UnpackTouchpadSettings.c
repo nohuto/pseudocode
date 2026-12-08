@@ -13,7 +13,6 @@ __int64 (__fastcall *__fastcall UnpackTouchpadSettings(_DWORD *a1))(_QWORD, _QWO
   unsigned int v1; // edx
   __int64 v2; // rax
   __int64 (__fastcall *result)(_QWORD, _QWORD); // rax
-  __int64 v4; // rdx
   _DWORD Source1[6]; // [rsp+20h] [rbp-28h] BYREF
 
   v1 = a1[10];
@@ -28,7 +27,7 @@ __int64 (__fastcall *__fastcall UnpackTouchpadSettings(_DWORD *a1))(_QWORD, _QWO
   if ( result != (__int64 (__fastcall *)(_QWORD, _QWORD))24 )
   {
     SetPrecisionTouchPadConfiguration((__int64)Source1);
-    return EditionxxxBroadcastSPIChange(175LL, v4, 0LL);
+    return EditionxxxBroadcastSPIChange(175LL);
   }
   return result;
 }

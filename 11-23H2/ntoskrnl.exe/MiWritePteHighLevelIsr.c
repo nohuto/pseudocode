@@ -46,7 +46,7 @@ ULONG_PTR __fastcall MiWritePteHighLevelIsr(ULONG_PTR Argument)
   unsigned int v29; // ebx
   signed __int32 v30; // eax
   unsigned int v31; // r14d
-  __int64 *v32; // rbx
+  _QWORD *v32; // rbx
   BOOL v33; // eax
   BOOL HasShadow; // edx
   unsigned __int64 *v35; // rdi
@@ -173,7 +173,7 @@ LABEL_14:
     *(_QWORD *)v19 = ValidPte;
     if ( v21 )
     {
-      MiWritePteShadow(v19, ValidPte);
+      MiWritePteShadow(v19);
     }
     v2 = (v19 << 25 >> 16) + (v2 & 0xFFF);
   }
@@ -203,7 +203,7 @@ LABEL_28:
   *(_QWORD *)v2 = v23;
   if ( v24 )
   {
-    MiWritePteShadow(v2, v23);
+    MiWritePteShadow(v2);
   }
   *(_QWORD *)(Argument + 8) = v2;
   v26 = _InterlockedDecrement(v16);
@@ -227,7 +227,7 @@ LABEL_45:
   if ( (v30 & 0x7FFFFFFF) == 0 )
   {
     *v16 = *(_DWORD *)(Argument + 36) | v31;
-    v32 = *(__int64 **)(Argument + 8);
+    v32 = *(_QWORD **)(Argument + 8);
     v33 = MiPteInShadowRange((unsigned __int64)v32);
     HasShadow = 0;
     if ( (v1 & 1) != 0 )
@@ -258,7 +258,7 @@ LABEL_55:
     *v32 = v1;
     if ( HasShadow )
     {
-      MiWritePteShadow((__int64)v32, v1);
+      MiWritePteShadow((__int64)v32);
     }
     v35 = (unsigned __int64 *)qword_140C685A8;
     if ( !qword_140C685A8 )
@@ -289,7 +289,7 @@ LABEL_63:
     *v35 = v36;
     if ( v37 )
     {
-      MiWritePteShadow((__int64)v35, v36);
+      MiWritePteShadow((__int64)v35);
     }
 LABEL_67:
     v38 = _InterlockedDecrement(v16);

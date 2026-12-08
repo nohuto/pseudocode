@@ -72,10 +72,7 @@ LABEL_3:
   *(float *)&v14.top = (float)v13.top;
   *(float *)&v14.right = (float)v9;
   *(float *)&v14.bottom = (float)(v13.bottom - v13.top);
-  MonitorInformation = CortanaDesktopExperienceView::OnTraySearchItemChanged(
-                         (__int64)this + 16,
-                         (float *)&v14.left,
-                         (__int64)&v15);
+  MonitorInformation = CortanaDesktopExperienceView::OnTraySearchItemChanged((__int64)this + 16, (float *)&v14.left);
   if ( MonitorInformation < 0 )
   {
     v6 = 1724LL;

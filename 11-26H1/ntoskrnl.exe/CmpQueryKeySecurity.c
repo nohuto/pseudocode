@@ -21,7 +21,7 @@
 
 __int64 __fastcall CmpQueryKeySecurity(__int64 a1, ULONG *a2, void *a3, ULONG *a4)
 {
-  char v5; // bl
+  BOOLEAN v5; // bl
   __int64 v6; // rbx
   struct _PRIVILEGE_SET *Pool; // r14
   char v8; // r15
@@ -56,12 +56,12 @@ __int64 __fastcall CmpQueryKeySecurity(__int64 a1, ULONG *a2, void *a3, ULONG *a
   PSECURITY_DESCRIPTOR ObjectsSecurityDescriptor; // [rsp+38h] [rbp-60h] BYREF
   __int128 v39; // [rsp+40h] [rbp-58h]
   __int128 v40; // [rsp+50h] [rbp-48h]
-  char v45; // [rsp+C0h] [rbp+28h]
+  BOOLEAN v45; // [rsp+C0h] [rbp+28h]
 
   v39 = 0LL;
   v40 = 0LL;
   WORD1(v39) = -1;
-  v45 = CmpAcquireShutdownRundown(a1, a2, a3);
+  v45 = CmpAcquireShutdownRundown();
   v5 = v45;
   if ( v45 )
   {
@@ -282,7 +282,7 @@ LABEL_45:
     }
     if ( (v14 & 1) != 0 )
     {
-      v13 = CmpTransReferenceTransaction(v14, v31);
+      v13 = CmpTransReferenceTransaction(v14);
       if ( v13 >= 0 )
       {
         if ( *(_QWORD *)((v14 & 0xFFFFFFFFFFFFFFFEuLL) + 16) )

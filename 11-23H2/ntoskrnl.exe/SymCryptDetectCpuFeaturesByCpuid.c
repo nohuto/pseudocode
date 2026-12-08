@@ -23,7 +23,7 @@ __int64 __fastcall SymCryptDetectCpuFeaturesByCpuid(char a1)
 
   v2 = 0;
   v3 = -4064;
-  SymCryptCpuidExFunc(v10, 0, 0LL);
+  SymCryptCpuidExFunc(v10, 0);
   v4 = v10[0];
   v5 = cpuidBitInfo;
   for ( i = 0; i < 0x13; ++i )
@@ -31,7 +31,7 @@ __int64 __fastcall SymCryptDetectCpuFeaturesByCpuid(char a1)
     if ( *(unsigned __int8 *)v5 != v2 )
     {
       v2 = *(unsigned __int8 *)v5;
-      SymCryptCpuidExFunc(v10, v2, 0LL);
+      SymCryptCpuidExFunc(v10, v2);
     }
     if ( *(unsigned __int8 *)v5 > v4
       || (v7 = v10[*((unsigned __int8 *)v5 + 1)], !_bittest(&v7, *((unsigned __int8 *)v5 + 2))) )
@@ -42,7 +42,7 @@ __int64 __fastcall SymCryptDetectCpuFeaturesByCpuid(char a1)
   }
   if ( (a1 & 1) != 0 )
   {
-    v8 = SymCryptCpuidExFunc(v10, 1u, 0LL);
+    v8 = SymCryptCpuidExFunc(v10, 1u);
     if ( (v11 & 0x8000000) == 0 )
     {
       goto LABEL_11;
@@ -56,17 +56,17 @@ LABEL_11:
   }
   if ( (v3 & 4) == 0 )
   {
-    SymCryptCpuidExFunc(v10, 0, 0LL);
+    SymCryptCpuidExFunc(v10, 0);
     if ( v10[1] == 1752462657 && v11 == 1145913699 && v12 == 1769238117 )
     {
-      SymCryptCpuidExFunc(v10, 1u, 0LL);
+      SymCryptCpuidExFunc(v10, 1u);
       if ( ((v10[0] >> 8) & 0xF) != 0xF || (unsigned int)(unsigned __int8)(v10[0] >> 20) + 15 < 0x15 )
       {
         v3 |= 4u;
       }
     }
   }
-  result = SymCryptCpuidExFunc(g_SymCryptCpuid1, 1u, 0LL);
+  result = SymCryptCpuidExFunc(g_SymCryptCpuid1, 1u);
   g_SymCryptCpuFeaturesNotPresent = v3;
   return result;
 }

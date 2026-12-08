@@ -19,57 +19,56 @@ __int64 __fastcall IsGameManager::GetGlobalStringFromGameConfigStore(__int64 a1,
 {
   unsigned __int16 *v5; // rbx
   int v6; // eax
-  __int64 v7; // r8
   unsigned __int16 **unique; // rax
-  void *v9; // rcx
-  unsigned int v10; // edi
-  int v11; // eax
-  wil::details::in1diag3 *v12; // rcx
-  __int64 v13; // rdx
-  unsigned int v15; // [rsp+30h] [rbp-D0h] BYREF
+  void *v8; // rcx
+  unsigned int v9; // edi
+  int v10; // eax
+  wil::details::in1diag3 *v11; // rcx
+  __int64 v12; // rdx
+  unsigned int v14; // [rsp+30h] [rbp-D0h] BYREF
   void *Block; // [rsp+38h] [rbp-C8h] BYREF
-  unsigned __int16 *v17; // [rsp+40h] [rbp-C0h]
-  unsigned __int16 v18[128]; // [rsp+50h] [rbp-B0h] BYREF
+  unsigned __int16 *v16; // [rsp+40h] [rbp-C0h]
+  unsigned __int16 v17[128]; // [rsp+50h] [rbp-B0h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+178h] [rbp+78h]
 
-  memset_0(v18, 0, sizeof(v18));
-  v15 = 256;
+  memset_0(v17, 0, sizeof(v17));
+  v14 = 256;
   v5 = 0LL;
-  v17 = 0LL;
+  v16 = 0LL;
   Windows::Internal::String::Release(a3);
   v6 = (*(__int64 (__fastcall **)(_QWORD, __int64, unsigned __int16 *, unsigned int *))(**(_QWORD **)(a1 + 16) + 80LL))(
          *(_QWORD *)(a1 + 16),
          5LL,
-         v18,
-         &v15);
+         v17,
+         &v14);
   if ( v6 != -2147024774 )
   {
     if ( v6 < 0 )
     {
       goto LABEL_13;
     }
-    v11 = Windows::Internal::String::Initialize(a3, v18, v15);
-    v12 = retaddr;
-    if ( v11 >= 0 )
+    v10 = Windows::Internal::String::Initialize(a3, v17, v14);
+    v11 = retaddr;
+    if ( v10 >= 0 )
     {
       goto LABEL_13;
     }
-    v13 = 1446LL;
+    v12 = 1446LL;
     goto LABEL_12;
   }
-  unique = (unsigned __int16 **)wil::make_unique_nothrow<unsigned short [0]>(&Block, (unsigned __int64)v15 >> 1, v7);
+  unique = (unsigned __int16 **)wil::make_unique_nothrow<unsigned short [0]>(&Block, (unsigned __int64)v14 >> 1);
   v5 = *unique;
   *unique = 0LL;
-  v17 = v5;
-  v9 = Block;
+  v16 = v5;
+  v8 = Block;
   Block = 0LL;
-  if ( v9 )
+  if ( v8 )
   {
-    operator delete[](v9);
+    operator delete[](v8);
   }
   if ( !v5 )
   {
-    v10 = -2147024882;
+    v9 = -2147024882;
     wil::details::in1diag3::Return_Hr(
       retaddr,
       1437LL,
@@ -81,27 +80,27 @@ __int64 __fastcall IsGameManager::GetGlobalStringFromGameConfigStore(__int64 a1,
          *(_QWORD *)(a1 + 16),
          5LL,
          v5,
-         &v15) >= 0 )
+         &v14) >= 0 )
   {
-    v11 = Windows::Internal::String::Initialize(a3, v5, v15);
-    v12 = retaddr;
-    if ( v11 < 0 )
+    v10 = Windows::Internal::String::Initialize(a3, v5, v14);
+    v11 = retaddr;
+    if ( v10 < 0 )
     {
-      v13 = 1441LL;
+      v12 = 1441LL;
 LABEL_12:
       wil::details::in1diag3::_Log_Hr(
+        v11,
         v12,
-        v13,
         (__int64)"pcshell\\twinui\\broadcastdvrcomponent\\lib\\isgamemanager.cpp",
-        (const char *)(unsigned int)v11);
+        (const char *)(unsigned int)v10);
     }
   }
 LABEL_13:
-  v10 = 0;
+  v9 = 0;
 LABEL_14:
   if ( v5 )
   {
     operator delete[](v5);
   }
-  return v10;
+  return v9;
 }

@@ -120,8 +120,7 @@ void __fastcall RequestNotificationPinConsentAsync__ResumeCoro_1(__int64 a1)
         (int *)(a1 + 192));
       v6 = (_QWORD *)lambda_d81cebd908bc953c0c32f92e43af8435_::_lambda_d81cebd908bc953c0c32f92e43af8435_(
                        (_QWORD *)(a1 + 208),
-                       (_QWORD *)(a1 + 160),
-                       a1 + 176);
+                       (_QWORD *)(a1 + 160));
       winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Notifications::ToastNotification_winrt::Windows::Foundation::IInspectable_::TypedEventHandler_winrt::Windows::UI::Notifications::ToastNotification_winrt::Windows::Foundation::IInspectable___lambda_d81cebd908bc953c0c32f92e43af8435___(
         (_QWORD *)(a1 + 200),
         v6);
@@ -133,8 +132,7 @@ void __fastcall RequestNotificationPinConsentAsync__ResumeCoro_1(__int64 a1)
       winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 200));
       v8 = (_QWORD *)lambda_d81cebd908bc953c0c32f92e43af8435_::_lambda_d81cebd908bc953c0c32f92e43af8435_(
                        (_QWORD *)(a1 + 264),
-                       (_QWORD *)(a1 + 160),
-                       a1 + 176);
+                       (_QWORD *)(a1 + 160));
       winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Notifications::ToastNotification_winrt::Windows::UI::Notifications::ToastDismissedEventArgs_::TypedEventHandler_winrt::Windows::UI::Notifications::ToastNotification_winrt::Windows::UI::Notifications::ToastDismissedEventArgs___lambda_6807652e6b1c0efb3e562aabb82d8bec___(
         (_QWORD *)(a1 + 256),
         v8);
@@ -146,8 +144,7 @@ void __fastcall RequestNotificationPinConsentAsync__ResumeCoro_1(__int64 a1)
       winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>::~AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::TileCollection>((winrt::Windows::Foundation::IUnknown *)(a1 + 256));
       v10 = (_QWORD *)lambda_d81cebd908bc953c0c32f92e43af8435_::_lambda_d81cebd908bc953c0c32f92e43af8435_(
                         (_QWORD *)(a1 + 320),
-                        (_QWORD *)(a1 + 160),
-                        a1 + 176);
+                        (_QWORD *)(a1 + 160));
       winrt::Windows::Foundation::TypedEventHandler_winrt::Windows::UI::Notifications::ToastNotification_winrt::Windows::UI::Notifications::ToastFailedEventArgs_::TypedEventHandler_winrt::Windows::UI::Notifications::ToastNotification_winrt::Windows::UI::Notifications::ToastFailedEventArgs___lambda_71950cc72dd496f648a731e978b853d5___(
         (_QWORD *)(a1 + 312),
         v10);

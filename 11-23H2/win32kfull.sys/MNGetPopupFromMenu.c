@@ -89,7 +89,7 @@ __int64 __fastcall MNGetPopupFromMenu(__int64 a1, __int64 *a2)
     {
       goto LABEL_4;
     }
-    MNAnimate(v8, 0LL);
+    MNAnimate(v8, 0);
     v14 = *v15;
     SmartObjStackRefBase<tagPOPUPMENU>::~SmartObjStackRefBase<tagPOPUPMENU>((__int64 *)&v15);
     return v14;

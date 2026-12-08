@@ -16,10 +16,9 @@ tagWND *__fastcall RealChildWindowFromPoint(tagWND *this, POINT a2)
   __int64 v4; // rcx
   tagWND *v6; // rsi
   tagWND *v7; // rbx
-  int v8; // edx
-  int v9; // ecx
-  __int64 v10; // r8
-  POINT v11; // [rsp+40h] [rbp+20h] BYREF
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  POINT v10; // [rsp+40h] [rbp+20h] BYREF
   POINT pt; // [rsp+48h] [rbp+28h] BYREF
 
   pt = a2;
@@ -41,18 +40,18 @@ tagWND *__fastcall RealChildWindowFromPoint(tagWND *this, POINT a2)
   }
   v6 = 0LL;
   v7 = (tagWND *)*((_QWORD *)v2 + 14);
-  v11 = pt;
+  v10 = pt;
   while ( v7 )
   {
     if ( (*(_BYTE *)(*((_QWORD *)v7 + 5) + 31LL) & 0x10) != 0
       && (!(unsigned int)IsWindowDesktopComposed((__int64)v7) || !IsWindowCloaked(v7)) )
     {
-      TransformPointBetweenCoordinateSpaces((__int64)&pt, (__int64)&v11, (__int64)v7, (__int64)v2);
+      TransformPointBetweenCoordinateSpaces((__int64)&pt, (__int64)&v10, (__int64)v7, (__int64)v2);
       if ( PtInRect((const RECT *)(*((_QWORD *)v7 + 5) + 88LL), pt) )
       {
         if ( !tagWND::PtOutsideClipRgnOrMaxClip(v7, &pt) )
         {
-          if ( *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v9, v8, v10) + 21040) + 868LL) != *(_WORD *)(*(_QWORD *)(*((_QWORD *)v7 + 17) + 8LL) + 2LL)
+          if ( *(_WORD *)(*(_QWORD *)(W32GetUserSessionState(v9, v8) + 21040) + 868LL) != *(_WORD *)(*(_QWORD *)(*((_QWORD *)v7 + 17) + 8LL) + 2LL)
             || (*(_BYTE *)(*((_QWORD *)v7 + 5) + 28LL) & 0xF) != 7 )
           {
             return v7;

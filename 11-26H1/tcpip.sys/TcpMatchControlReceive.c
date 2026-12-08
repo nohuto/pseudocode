@@ -21,16 +21,15 @@ void __fastcall TcpMatchControlReceive(__int64 a1, __int64 a2, __int16 a3, __int
   PRTL_DYNAMIC_HASH_TABLE_ENTRY v13; // rbx
   const void **p_Flink; // rdx
   __int16 Blink; // ax
-  __int64 v16; // rdx
-  __int16 v18; // [rsp+28h] [rbp-80h]
+  __int16 v17; // [rsp+28h] [rbp-80h]
   _RTL_DYNAMIC_HASH_TABLE_CONTEXT Context; // [rsp+40h] [rbp-68h] BYREF
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+58h] [rbp-50h] BYREF
 
-  LOBYTE(v18) = 1;
+  LOBYTE(v17) = 1;
   v5 = *(_QWORD *)(a2 + 24);
   v7 = *(_QWORD *)(a2 + 32);
   memset(&LockHandle, 0, sizeof(LockHandle));
-  v10 = TcpComputeHashKey(a1, v7, v5, a4, a3, v18);
+  v10 = TcpComputeHashKey(a1, v7, v5, a4, a3, v17);
   memset(&Context, 0, sizeof(Context));
   v11 = TcpGetAndWriteLockPartitionAtDpcLevel(v10, &LockHandle);
   for ( i = RtlLookupEntryHashTable((PRTL_DYNAMIC_HASH_TABLE)v11[1], v10, &Context);
@@ -82,6 +81,6 @@ void __fastcall TcpMatchControlReceive(__int64 a1, __int64 a2, __int16 a3, __int
   else
   {
     KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)&v13[-2]);
-    TcpDereferenceTcb((__int64)&v13[-2], v16);
+    TcpDereferenceTcb((__int64)&v13[-2]);
   }
 }

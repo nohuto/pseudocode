@@ -32,35 +32,26 @@ void __fastcall WindowActions::xxxInterceptMinimizeOnMigrate(
   __int64 v10; // rbx
   __int64 UserSessionState; // rax
   __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // r9
-  __int64 v15; // rdx
-  __int64 v16; // r8
-  __int64 v17; // r9
-  WPP_TRACE_CONTROL_BLOCK *v18; // rcx
-  char v19; // di
-  char v20; // bl
-  __int64 v21; // rax
-  const struct tagMONITOR *v22; // rdi
-  __int64 v23; // rdx
-  __int64 v24; // r8
-  __int64 v25; // r9
-  __int64 v26; // rdx
-  __int64 v27; // r8
-  __int64 v28; // r9
-  struct tagTHREADINFO *v29; // rax
-  unsigned __int16 v30; // bx
-  struct tagRECT v31; // xmm6
-  __int64 *v32; // rax
+  WPP_TRACE_CONTROL_BLOCK *v13; // rcx
+  char v14; // di
+  char v15; // bl
+  __int64 v16; // rax
+  const struct tagMONITOR *v17; // rdi
+  __int64 v18; // rdx
+  __int64 v19; // rdx
+  struct tagTHREADINFO *v20; // rax
+  unsigned __int16 v21; // bx
+  struct tagRECT v22; // xmm6
+  __int64 *v23; // rax
   WINDOW_ACTION_KINDS kinds; // eax
-  RECT v34; // xmm0
-  char v35; // r14
-  __int64 v36; // rax
-  __int64 v37; // [rsp+48h] [rbp-C0h]
+  RECT v25; // xmm0
+  char v26; // r14
+  __int64 v27; // rax
+  __int64 v28; // [rsp+48h] [rbp-C0h]
   ULONG_PTR BugCheckParameter3[2]; // [rsp+78h] [rbp-90h] BYREF
-  struct tagRECT v39; // [rsp+88h] [rbp-80h] BYREF
-  struct _WINDOW_ACTION v40; // [rsp+98h] [rbp-70h] BYREF
-  struct tagRECT v41; // [rsp+F8h] [rbp-10h] BYREF
+  struct tagRECT v30; // [rsp+88h] [rbp-80h] BYREF
+  struct _WINDOW_ACTION v31; // [rsp+98h] [rbp-70h] BYREF
+  struct tagRECT v32; // [rsp+F8h] [rbp-10h] BYREF
 
   v7 = 1;
   v8 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
@@ -71,7 +62,7 @@ void __fastcall WindowActions::xxxInterceptMinimizeOnMigrate(
   if ( v8 || v9 )
   {
     v10 = *(_QWORD *)this;
-    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2, a3, a4);
+    UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, a2);
     WPP_RECORDER_AND_TRACE_SF_q(
       WPP_GLOBAL_Control->Logger,
       v8,
@@ -83,65 +74,65 @@ void __fastcall WindowActions::xxxInterceptMinimizeOnMigrate(
       (GUID *)&WPP_473e9ae1ddf83ea7c667c0d7270740cf_Traceguids,
       v10);
   }
-  memset_0(&v40, 0, sizeof(v40));
-  SetDisplayChange(&v40, v12, v13, v14);
-  v40.kinds |= 0x20u;
-  v40.placementState = WPS_MINIMIZED;
-  v18 = WPP_GLOBAL_Control;
-  v19 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  memset_0(&v31, 0, sizeof(v31));
+  SetDisplayChange(&v31);
+  v31.kinds |= 0x20u;
+  v31.placementState = WPS_MINIMIZED;
+  v13 = WPP_GLOBAL_Control;
+  v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
      && WPP_GLOBAL_Control->Level >= 5u;
-  v20 = *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED
+  v15 = *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED
      && WPP_GLOBAL_Control->AutoLogVerboseEnabled;
-  if ( v19 || v20 )
+  if ( v14 || v15 )
   {
-    v21 = W32GetUserSessionState(WPP_GLOBAL_Control, v15, v16, v17);
+    v16 = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
     WPP_RECORDER_AND_TRACE_SF_(
       WPP_GLOBAL_Control->Logger,
-      v19,
-      v20,
-      *(void **)(v21 + 70528),
+      v14,
+      v15,
+      *(void **)(v16 + 70528),
       5u,
       4u,
       0x57u,
       (GUID *)&WPP_473e9ae1ddf83ea7c667c0d7270740cf_Traceguids);
   }
-  v22 = *(const struct tagMONITOR **)(GetDispInfo(v18, v15) + 96);
-  if ( anonymous_namespace_::TestFeature(1LL, v23, v24, v25) && IsArranged(this) )
+  v17 = *(const struct tagMONITOR **)(GetDispInfo(v13, v12) + 96);
+  if ( anonymous_namespace_::TestFeature(1LL, v18) && IsArranged(this) )
   {
-    v29 = PtiCurrent();
-    Win32HM_LockIntoThread<0>((__int64)v29, (__int64)v22, BugCheckParameter3);
-    v30 = *((_WORD *)a2 + 20);
-    v31 = *(struct tagRECT *)(*((_QWORD *)this + 5) + 88LL);
-    v32 = (__int64 *)CMonitorTopology::MonitorData::LogicalWorkArea(a2, &v41, this);
-    v39 = v31;
+    v20 = PtiCurrent();
+    Win32HM_LockIntoThread<0>((__int64)v20, (__int64)v17, BugCheckParameter3);
+    v21 = *((_WORD *)a2 + 20);
+    v22 = *(struct tagRECT *)(*((_QWORD *)this + 5) + 88LL);
+    v23 = (__int64 *)CMonitorTopology::MonitorData::LogicalWorkArea(a2, &v32, this);
+    v30 = v22;
     if ( !xxxUpdateActionForArrangeMigrate(
             (struct tagRECT *)this,
-            (__int64)v22,
-            v32,
+            (__int64)v17,
+            v23,
             (__int64 *)a2 + 3,
-            v30,
+            v21,
             2,
-            &v39,
+            &v30,
             (int *)a3,
-            (int *)&v40) )
+            (int *)&v31) )
     {
       Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3);
       return;
     }
     Win32HMThreadLockBase<tagKL,0,0>::~Win32HMThreadLockBase<tagKL,0,0>(BugCheckParameter3);
   }
-  kinds = v40.kinds;
-  if ( (v40.kinds & 6) == 0 )
+  kinds = v31.kinds;
+  if ( (v31.kinds & 6) == 0 )
   {
-    SetMonitorMovePoint(&v40, v22, v27, v28);
-    kinds = v40.kinds;
+    SetMonitorMovePoint(&v31, v17);
+    kinds = v31.kinds;
   }
-  v34 = *(RECT *)((char *)a2 + 24);
-  v40.modifiers |= 0x100u;
-  v40.kinds = kinds | 0x100;
-  v40.workArea = v34;
-  v35 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+  v25 = *(RECT *)((char *)a2 + 24);
+  v31.modifiers |= 0x100u;
+  v31.kinds = kinds | 0x100;
+  v31.workArea = v25;
+  v26 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
      && (WPP_GLOBAL_Control->Flags[0] & 8) != 0
      && WPP_GLOBAL_Control->Level >= 5u;
   if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
@@ -149,25 +140,25 @@ void __fastcall WindowActions::xxxInterceptMinimizeOnMigrate(
   {
     v7 = 0;
   }
-  if ( v35 || v7 )
+  if ( v26 || v7 )
   {
-    v36 = W32GetUserSessionState(WPP_GLOBAL_Control, v26, v27, v28);
-    LODWORD(v37) = v40.workArea.left;
+    v27 = W32GetUserSessionState(WPP_GLOBAL_Control, v19);
+    LODWORD(v28) = v31.workArea.left;
     WPP_RECORDER_AND_TRACE_SF_dddddd(
       WPP_GLOBAL_Control->Logger,
-      v35,
+      v26,
       v7,
-      *(void **)(v36 + 70528),
+      *(void **)(v27 + 70528),
       5u,
       4u,
       0x58u,
       (GUID *)&WPP_473e9ae1ddf83ea7c667c0d7270740cf_Traceguids,
-      v37,
-      v40.workArea.top,
-      v40.workArea.right,
-      v40.workArea.bottom,
-      v40.workArea.right - v40.workArea.left,
-      v40.workArea.bottom - v40.workArea.top);
+      v28,
+      v31.workArea.top,
+      v31.workArea.right,
+      v31.workArea.bottom,
+      v31.workArea.right - v31.workArea.left,
+      v31.workArea.bottom - v31.workArea.top);
   }
-  xxxSendMessage(this, 838LL, 0LL, &v40);
+  xxxSendMessage(this, 838LL, 0LL, &v31);
 }

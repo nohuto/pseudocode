@@ -6,24 +6,24 @@
  *     ??0ReEnterLeaveCrit@@QEAA@XZ
  */
 
-__int64 __fastcall EditionIsUsermodeRIMAccessAllowed(__int64 a1, __int64 a2)
+__int64 EditionIsUsermodeRIMAccessAllowed()
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
+  __int64 v0; // rdx
+  __int64 v1; // rcx
   __int64 CurrentProcess; // rax
-  __int64 v5; // rdx
-  __int64 v6; // rcx
-  unsigned int v7; // ebx
-  __int64 v8; // r8
-  __int64 v9; // r9
-  char v11; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  unsigned int v5; // ebx
+  __int64 v6; // r8
+  __int64 v7; // r9
+  char v9; // [rsp+30h] [rbp+8h] BYREF
 
-  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v11, a2);
-  CurrentProcess = PsGetCurrentProcess(v3, v2);
-  v7 = IsProcessDwm(CurrentProcess);
-  if ( !v11 )
+  ReEnterLeaveCrit::ReEnterLeaveCrit((ReEnterLeaveCrit *)&v9);
+  CurrentProcess = PsGetCurrentProcess(v1, v0);
+  v5 = IsProcessDwm(CurrentProcess);
+  if ( !v9 )
   {
-    UserSessionSwitchLeaveCrit(v6, v5, v8, v9);
+    UserSessionSwitchLeaveCrit(v4, v3, v6, v7);
   }
-  return v7;
+  return v5;
 }

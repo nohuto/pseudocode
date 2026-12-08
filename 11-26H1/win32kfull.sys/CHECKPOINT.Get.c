@@ -14,11 +14,10 @@
  *     _GetProp
  */
 
-struct CHECKPOINT *__fastcall CHECKPOINT::Get(const struct tagWND *a1, __int64 a2, __int64 a3, __int64 a4)
+struct CHECKPOINT *__fastcall CHECKPOINT::Get(const struct tagWND *a1, __int64 a2)
 {
   __int64 UserSessionState; // rax
-  __int64 v6; // r9
 
-  UserSessionState = W32GetUserSessionState(a1, a2, a3, a4);
-  return (struct CHECKPOINT *)GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 42518), 1LL, v6);
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  return (struct CHECKPOINT *)GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 42518), 1u);
 }

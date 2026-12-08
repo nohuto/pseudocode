@@ -18,12 +18,11 @@
 void __fastcall CWindowProp::RemoveAndDeleteProp(CWindowProp *this)
 {
   unsigned __int16 v2; // ax
-  __int64 v3; // r9
-  void (__fastcall **v4)(CWindowProp *); // rax
+  void (__fastcall **v3)(CWindowProp *); // rax
 
   v2 = (*(__int64 (__fastcall **)(CWindowProp *))(*(_QWORD *)this + 8LL))(this);
-  InternalRemoveProp(*((_QWORD *)this + 2), v2, 1LL, v3);
-  v4 = *(void (__fastcall ***)(CWindowProp *))this;
+  InternalRemoveProp(*((_QWORD *)this + 2), v2, 1u);
+  v3 = *(void (__fastcall ***)(CWindowProp *))this;
   *((_QWORD *)this + 2) = 0LL;
-  (*v4)(this);
+  (*v3)(this);
 }

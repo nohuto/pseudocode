@@ -65,7 +65,7 @@ __int64 __fastcall KsepGetShimsForDriver(__int64 a1, __int64 a2, __int64 a3, uns
         Paged[2] = a3;
         CurrentThread = KeGetCurrentThread();
         --CurrentThread->KernelApcDisable;
-        v19 = KeAbPreAcquire((__int64)&qword_140E66DF0, 0LL, 0LL);
+        v19 = KeAbPreAcquire((__int64)&qword_140E66DF0, 0LL);
         v20 = v19;
         if ( _interlockedbittestandset64((volatile signed __int32 *)&qword_140E66DF0, 0LL) )
         {

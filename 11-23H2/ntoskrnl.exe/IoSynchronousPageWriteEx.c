@@ -31,27 +31,24 @@ NTSTATUS __fastcall IoSynchronousPageWriteEx(
 {
   PSECTION_OBJECT_POINTERS SectionObjectPointer; // rax
   PDEVICE_OBJECT RelatedDeviceObject; // rbp
-  __int64 v13; // rdx
   IRP *Irp; // rbx
-  __int64 v15; // r8
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // r9
-  __int64 v17; // r9
+  __int64 v14; // r9
   int IoPriorityThread; // r10d
-  unsigned int v19; // eax
+  unsigned int v16; // eax
   PETHREAD Thread; // r14
   LIST_ENTRY *p_ThreadListEntry; // rdi
   struct _LIST_ENTRY *p_SystemCallNumber; // rsi
   unsigned __int8 CurrentIrql; // r15
   struct _LIST_ENTRY *Flink; // rax
   _DWORD *SchedulerAssist; // r8
-  __int64 v27; // r9
+  __int64 v24; // r9
   struct _KTHREAD *CurrentThread; // rax
-  LARGE_INTEGER v29; // rcx
-  unsigned __int8 v30; // cl
+  LARGE_INTEGER v26; // rcx
+  unsigned __int8 v27; // cl
   struct _KPRCB *CurrentPrcb; // r9
-  _DWORD *v32; // r8
-  int v33; // eax
-  bool v34; // zf
+  _DWORD *v29; // r8
+  int v30; // eax
+  bool v31; // zf
 
   SectionObjectPointer = a1->SectionObjectPointer;
   if ( SectionObjectPointer && SectionObjectPointer->SharedCacheMap )
@@ -68,7 +65,7 @@ NTSTATUS __fastcall IoSynchronousPageWriteEx(
   if ( (unsigned int)MmIsFileObjectAPagingFile((unsigned __int64)a1) )
   {
     _InterlockedIncrement(&IoSynchronousPageWriteIrpAllocationFailure);
-    Irp = IopAllocateReserveIrp(v29, RelatedDeviceObject->StackSize, 1);
+    Irp = IopAllocateReserveIrp(v26, RelatedDeviceObject->StackSize, 1);
     if ( Irp )
     {
       goto LABEL_5;
@@ -83,10 +80,9 @@ NTSTATUS __fastcall IoSynchronousPageWriteEx(
   }
 LABEL_5:
   Irp->AllocationFlags |= 0x20u;
-  CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
   Irp->MdlAddress = a2;
   Irp->Flags = 67;
-  IoPriorityThread = PsGetIoPriorityThread((__int64)KeGetCurrentThread(), v13, v15, CurrentStackLocation);
+  IoPriorityThread = PsGetIoPriorityThread((__int64)KeGetCurrentThread());
   if ( IoPriorityThread < 2 )
   {
     CurrentThread = KeGetCurrentThread();
@@ -103,19 +99,19 @@ LABEL_5:
       IoPriorityThread = 2;
     }
   }
-  v19 = Irp->Flags & 0xFFF1FFFF;
+  v16 = Irp->Flags & 0xFFF1FFFF;
   Irp->RequestorMode = 0;
   Irp->UserEvent = a4;
   Irp->UserIosb = a7;
-  Irp->Flags = v19 | ((IoPriorityThread + 1) << 17);
+  Irp->Flags = v16 | ((IoPriorityThread + 1) << 17);
   Irp->UserBuffer = (char *)a2->StartVa + a2->ByteOffset;
   Irp->Tail.Overlay.OriginalFileObject = a1;
   Irp->Tail.Overlay.Thread = KeGetCurrentThread();
-  *(_BYTE *)(v17 - 72) = 4;
-  *(_DWORD *)(v17 - 64) = a2->ByteCount;
-  *(_QWORD *)(v17 - 48) = *a3;
-  *(_BYTE *)(v17 - 70) |= a5;
-  *(_QWORD *)(v17 - 24) = a1;
+  *(_BYTE *)(v14 - 72) = 4;
+  *(_DWORD *)(v14 - 64) = a2->ByteCount;
+  *(_QWORD *)(v14 - 48) = *a3;
+  *(_BYTE *)(v14 - 70) |= a5;
+  *(_QWORD *)(v14 - 24) = a1;
   if ( a6 )
   {
     IopSetDiskIoAttributionExtension((__int64)Irp, *(_QWORD *)(a6 + 24), (__int64)Irp->Tail.Overlay.Thread, 0);
@@ -134,13 +130,13 @@ LABEL_5:
     SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
     if ( CurrentIrql == 2 )
     {
-      LODWORD(v27) = 4;
+      LODWORD(v24) = 4;
     }
     else
     {
-      v27 = (-1LL << (CurrentIrql + 1)) & 4;
+      v24 = (-1LL << (CurrentIrql + 1)) & 4;
     }
-    SchedulerAssist[5] |= v27;
+    SchedulerAssist[5] |= v24;
   }
   KxAcquireSpinLock((PKSPIN_LOCK)&Thread[1].WaitBlock[0].Thread);
   Flink = p_SystemCallNumber->Flink;
@@ -155,15 +151,15 @@ LABEL_5:
   KxReleaseSpinLock((volatile signed __int64 *)&Thread[1].WaitBlock[0].Thread);
   if ( (_DWORD)KiIrqlFlags )
   {
-    v30 = KeGetCurrentIrql();
-    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v30 <= 0xFu && CurrentIrql <= 0xFu && v30 >= 2u )
+    v27 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v27 <= 0xFu && CurrentIrql <= 0xFu && v27 >= 2u )
     {
       CurrentPrcb = KeGetCurrentPrcb();
-      v32 = CurrentPrcb->SchedulerAssist;
-      v33 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
-      v34 = (v33 & v32[5]) == 0;
-      v32[5] &= v33;
-      if ( v34 )
+      v29 = CurrentPrcb->SchedulerAssist;
+      v30 = ~(unsigned __int16)(-1LL << (CurrentIrql + 1));
+      v31 = (v30 & v29[5]) == 0;
+      v29[5] &= v30;
+      if ( v31 )
       {
         KiRemoveSystemWorkPriorityKick(CurrentPrcb);
       }

@@ -46,9 +46,7 @@ __int64 __fastcall winrt::impl::interface_list<winrt::Windows::ApplicationModel:
       {
         if ( winrt::operator==(
                v3,
-               winrt::impl::guid_v<winrt::Windows::ApplicationModel::Activation::ILaunchActivatedEventArgs2>,
-               0LL,
-               v2) )
+               winrt::impl::guid_v<winrt::Windows::ApplicationModel::Activation::ILaunchActivatedEventArgs2>) )
         {
           v12 = v2 + 56;
         }

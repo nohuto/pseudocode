@@ -30,7 +30,7 @@ bool __fastcall RtlFindDynamicEnforcedAddressInRanges(_QWORD **a1, __int64 a2)
   v9 = 0LL;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v5 = KeAbPreAcquire((__int64)(a1 + 1), 0LL, 0LL);
+  v5 = KeAbPreAcquire((__int64)(a1 + 1), 0LL);
   if ( _InterlockedCompareExchange64(v2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v2, 0, v5, (__int64)v2);

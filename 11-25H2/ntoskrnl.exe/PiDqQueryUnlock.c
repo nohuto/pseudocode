@@ -34,5 +34,5 @@ __int64 __fastcall PiDqQueryUnlock(__int64 a1)
     ExfReleasePushLock(v1);
   }
   KeAbPostRelease((ULONG_PTR)v1);
-  return KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  return KeLeaveCriticalRegionThread();
 }

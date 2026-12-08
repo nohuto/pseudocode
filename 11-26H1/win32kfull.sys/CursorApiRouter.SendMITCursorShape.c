@@ -180,11 +180,7 @@ LABEL_14:
   if ( v24 )
   {
     *(_BYTE *)(v5 + 83) = 1;
-    CursorColorPixels = CursorApiRouter::GetCursorColorPixels(
-                          (__int64)v24,
-                          &v69,
-                          (unsigned int)v19,
-                          (unsigned int *)(v9 + 32));
+    CursorColorPixels = CursorApiRouter::GetCursorColorPixels((__int64)v24, &v69, v19, (unsigned int *)(v9 + 32));
     v23 = 0;
     if ( !CursorColorPixels )
     {

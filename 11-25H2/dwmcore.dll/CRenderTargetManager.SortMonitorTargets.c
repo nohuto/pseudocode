@@ -343,7 +343,7 @@ LABEL_23:
                (__int128 **)&v67,
                (__int128 **)&QuadPart,
                (__int64)(QuadPart - v37) >> 4,
-               0LL);
+               0);
     }
   }
   return result;

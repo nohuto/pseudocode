@@ -72,7 +72,7 @@ LABEL_10:
   v14[0] = 1;
   v15 = &v17;
   v14[1] = 152;
-  v7 = RaCallMiniportUnitControl(v10 + 336, 13LL, (__int64)v14);
+  v7 = RaCallMiniportUnitControl(v10 + 336);
   if ( v7 < 0 )
   {
     goto LABEL_3;

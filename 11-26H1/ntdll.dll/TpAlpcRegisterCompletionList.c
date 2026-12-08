@@ -9,9 +9,8 @@
 
 void TpAlpcRegisterCompletionList(PTP_ALPC Alpc)
 {
-  __int64 v1; // rdx
   volatile int Flags; // eax
-  $8F713735DA0BF92E98F820BE07873479 *v4; // rdi
+  $8F713735DA0BF92E98F820BE07873479 *v3; // rdi
 
   if ( !Alpc
     || (Flags = Alpc->CleanupGroupMember.Flags, (Flags & 0x10000) != 0)
@@ -20,11 +19,11 @@ void TpAlpcRegisterCompletionList(PTP_ALPC Alpc)
     || NtCurrentPeb()->Ldr->ShutdownInProgress )
   {
     TppRaiseInvalidParameter();
-    v4 = &Alpc->288;
+    v3 = &Alpc->288;
   }
   else
   {
-    v4 = &Alpc->288;
+    v3 = &Alpc->288;
     if ( (Alpc->Flags & 1) != 0 )
     {
       goto LABEL_8;
@@ -33,6 +32,6 @@ void TpAlpcRegisterCompletionList(PTP_ALPC Alpc)
   TppRaiseInvalidParameter();
 LABEL_8:
   _InterlockedExchange(&Alpc->LastConcurrencyCount, 0);
-  v4->Flags |= 2u;
-  TppFastAlpcAdjustConcurrencyCount((__int64)Alpc, v1);
+  v3->Flags |= 2u;
+  TppFastAlpcAdjustConcurrencyCount((__int64)Alpc);
 }

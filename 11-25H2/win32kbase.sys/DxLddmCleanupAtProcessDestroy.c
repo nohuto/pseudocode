@@ -64,7 +64,7 @@ void __fastcall DxLddmCleanupAtProcessDestroy(int a1, __int64 a2, __int64 a3, __
       && (v12 & 1) != 0
       && (unsigned int)PDEVOBJ::bRenderLddmDriver((PDEVOBJ *)&v30, v8, v10, v11) )
     {
-      GreLockVisRgn((__int64)v9);
+      GreLockVisRgn();
       GreLockSprite((__int64)v9, v13, v14, v15);
       GreAcquireSemaphore<8,PDEVOBJ>((__int64)v9, v16, v17);
       DxLddmPrimaryLockProcessDestroy((__int64 *)v9, a1, &v29);
@@ -102,7 +102,7 @@ LABEL_12:
         *((_QWORD *)v9 + 6),
         v20);
       GreUnlockSprite((__int64)v9, v26, v27, v28);
-      GreUnlockVisRgn((__int64)v9);
+      GreUnlockVisRgn();
     }
     v9 = (HDEV)hdevEnumerate<1>(v9, v8, v10, v11);
   }

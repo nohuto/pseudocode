@@ -28,11 +28,10 @@ __int64 *__fastcall SnapFlyoutHost::CreateSnapFlyoutInstanceAsync(
   _QWORD *v13; // rax
   volatile signed __int32 **v14; // rdi
   volatile signed __int32 *v15; // rax
-  __int64 v16; // rdx
-  __int64 v18; // [rsp+60h] [rbp+8h]
+  __int64 v17; // [rsp+60h] [rbp+8h]
 
   v13 = operator new(1168LL);
-  v18 = (__int64)(v13 + 14);
+  v17 = (__int64)(v13 + 14);
   v13[139] = a1;
   v13[140] = a3;
   *((_DWORD *)v13 + 282) = a4;
@@ -42,21 +41,19 @@ __int64 *__fastcall SnapFlyoutHost::CreateSnapFlyoutInstanceAsync(
   v14 = a8;
   v15 = *a8;
   *a8 = 0LL;
-  *(_QWORD *)(v18 + 1040) = v15;
-  *(_DWORD *)(v18 + 1048) = a9;
-  *(_QWORD *)v18 = SnapFlyoutHost::CreateSnapFlyoutInstanceAsync__ResumeCoro_1;
-  *(_DWORD *)(v18 + 8) = 65538;
-  memset_0((void *)(v18 - 112), 0, 0x68uLL);
-  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SnapFlyoutHost *,HWND__ *,enum winrt::Windows::Internal::Shell::SnapComponent::SnapControlType,unsigned int,enum winrt::WindowsUdk::UI::Shell::InputDeviceKind,HMONITOR__ *,tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>,enum SnapFlyoutHost::ShowFlags>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SnapFlyoutHost *,HWND__ *,enum winrt::Windows::Internal::Shell::SnapComponent::SnapControlType,unsigned int,enum winrt::WindowsUdk::UI::Shell::InputDeviceKind,HMONITOR__ *,tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>,enum SnapFlyoutHost::ShowFlags>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(
-    v18 - 112,
-    v16);
-  *(_QWORD *)(v18 - 112) = &std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp *>::promise_type::`vftable';
-  *a2 = v18 - 112 + 16;
+  *(_QWORD *)(v17 + 1040) = v15;
+  *(_DWORD *)(v17 + 1048) = a9;
+  *(_QWORD *)v17 = SnapFlyoutHost::CreateSnapFlyoutInstanceAsync__ResumeCoro_1;
+  *(_DWORD *)(v17 + 8) = 65538;
+  memset_0((void *)(v17 - 112), 0, 0x68uLL);
+  winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SnapFlyoutHost *,HWND__ *,enum winrt::Windows::Internal::Shell::SnapComponent::SnapControlType,unsigned int,enum winrt::WindowsUdk::UI::Shell::InputDeviceKind,HMONITOR__ *,tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>,enum SnapFlyoutHost::ShowFlags>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,SnapFlyoutHost *,HWND__ *,enum winrt::Windows::Internal::Shell::SnapComponent::SnapControlType,unsigned int,enum winrt::WindowsUdk::UI::Shell::InputDeviceKind,HMONITOR__ *,tip2::tip_test<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>>,enum SnapFlyoutHost::ShowFlags>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(v17 - 112);
+  *(_QWORD *)(v17 - 112) = &std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::MeetAndChatFallbackProp *>::promise_type::`vftable';
+  *a2 = v17 - 112 + 16;
   Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(a2);
   a7 = 0LL;
   winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&a7);
-  *(_BYTE *)(v18 + 992) = 0;
-  SnapFlyoutHost::CreateSnapFlyoutInstanceAsync__ResumeCoro_1(v18);
+  *(_BYTE *)(v17 + 992) = 0;
+  SnapFlyoutHost::CreateSnapFlyoutInstanceAsync__ResumeCoro_1(v17);
   wil::com_ptr_t<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_SnapFlyoutShowTest,_tip_SnapFlyoutShowTest>,wil::err_returncode_policy>(v14);
   return a2;
 }

@@ -28,15 +28,12 @@ void __fastcall MiSegmentDelete(__int64 a1)
   BOOL v4; // r12d
   int v5; // ebx
   __int64 *v6; // r14
-  __int64 v7; // r8
-  __int64 v8; // rdx
-  __int64 v9; // r8
-  unsigned __int64 v10; // r14
-  __int64 v11; // rcx
-  volatile signed __int64 *v12; // rsi
-  int v13; // ecx
-  unsigned int v14; // ebx
-  unsigned __int64 v15; // rbx
+  unsigned __int64 v7; // r14
+  __int64 v8; // rcx
+  volatile signed __int64 *v9; // rsi
+  int v10; // ecx
+  unsigned int v11; // ebx
+  unsigned __int64 v12; // rbx
   __int64 ControlAreaPartition; // rax
 
   v1 = *(_DWORD *)(a1 + 56);
@@ -60,20 +57,20 @@ void __fastcall MiSegmentDelete(__int64 a1)
     MiLogSectionCreate((__int64 *)a1, 0);
   }
   MiDeleteSegmentPages(a1);
-  v10 = MiReleaseControlAreaCharges(a1, 0LL, v7);
+  v7 = MiReleaseControlAreaCharges(a1, 0LL);
   if ( (v1 & 0x80) != 0 )
   {
-    v11 = _InterlockedExchange64((volatile __int64 *)(a1 + 64), 0LL);
-    v12 = (volatile signed __int64 *)(v11 & 0xFFFFFFFFFFFFFFF0uLL);
-    if ( (v11 & 0xFFFFFFFFFFFFFFF0uLL) != 0 )
+    v8 = _InterlockedExchange64((volatile __int64 *)(a1 + 64), 0LL);
+    v9 = (volatile signed __int64 *)(v8 & 0xFFFFFFFFFFFFFFF0uLL);
+    if ( (v8 & 0xFFFFFFFFFFFFFFF0uLL) != 0 )
     {
-      v13 = v11 & 0xF;
-      if ( v13 )
+      v10 = v8 & 0xF;
+      if ( v10 )
       {
-        _InterlockedAdd64(v12 - 6, -v13);
+        _InterlockedAdd64(v9 - 6, -v10);
       }
     }
-    v14 = v1 >> 5;
+    v11 = v1 >> 5;
     if ( (v1 & 0x20) != 0 )
     {
       MiUpdateSystemProtoPtesTree((_QWORD *)(*(_QWORD *)(a1 + 96) & 0xFFFFFFFFFFFFFFF8uLL), 0);
@@ -83,30 +80,30 @@ void __fastcall MiSegmentDelete(__int64 a1)
   }
   else
   {
-    v14 = v1 >> 5;
-    MiDeletePageFileSectionNodes(a1, v8, v9);
-    v12 = 0LL;
+    v11 = v1 >> 5;
+    MiDeletePageFileSectionNodes(a1);
+    v9 = 0LL;
   }
-  if ( v10 )
+  if ( v7 )
   {
     ControlAreaPartition = MiGetControlAreaPartition(a1);
-    MiReturnCrossPartitionSectionCharges(ControlAreaPartition, v4, v10);
+    MiReturnCrossPartitionSectionCharges(ControlAreaPartition, v4, v7);
   }
-  if ( (v14 & 1) == 0 && (v1 & 0x80u) != 0 )
+  if ( (v11 & 1) == 0 && (v1 & 0x80u) != 0 )
   {
-    v15 = *(_QWORD *)(a1 + 120) & 0xFFFFFFFFFFFFFFF8uLL;
+    v12 = *(_QWORD *)(a1 + 120) & 0xFFFFFFFFFFFFFFF8uLL;
   }
   else
   {
-    v15 = 0LL;
+    v12 = 0LL;
   }
   MiDereferenceControlAreaProbe(a1, 0);
+  if ( v9 )
+  {
+    ObfDereferenceObjectWithTag((PVOID)v9, 'CSmM');
+  }
   if ( v12 )
   {
-    ObfDereferenceObjectWithTag((PVOID)v12, 'CSmM');
-  }
-  if ( v15 )
-  {
-    IoDiskIoAttributionDereference(v15);
+    IoDiskIoAttributionDereference(v12);
   }
 }

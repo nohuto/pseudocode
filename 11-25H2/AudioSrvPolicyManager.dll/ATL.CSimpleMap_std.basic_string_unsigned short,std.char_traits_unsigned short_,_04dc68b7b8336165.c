@@ -9,68 +9,56 @@
 
 __int64 __fastcall ATL::CSimpleMap<std::wstring,unsigned int *,ATL::CSimpleMapEqualHelper<std::wstring,unsigned int *>>::Lookup(
         __int64 a1,
-        __int64 *a2,
-        __int64 a3)
+        __int64 a2)
 {
-  __int64 v3; // rbp
-  int v4; // edi
-  __int64 v5; // r10
-  __int64 i; // r11
-  __int64 v9; // rdx
-  __int64 v10; // r9
-  char *v11; // rdx
-  char *v12; // r9
-  __int64 v13; // r10
-  __int64 v14; // r11
-  signed __int64 v15; // r9
+  __int64 v2; // rbp
+  int v3; // edi
+  __int64 i; // r10
+  __int64 v7; // r9
+  char *v8; // rdx
+  __int64 v9; // r8
+  char *v10; // r9
+  __int64 v11; // r10
+  signed __int64 v12; // r9
 
-  v3 = *(int *)(a1 + 16);
-  v4 = 0;
-  v5 = 0LL;
-  for ( i = 0LL; ; i = v14 + 32 )
+  v2 = *(int *)(a1 + 16);
+  v3 = 0;
+  for ( i = 0LL; ; i = v11 + 1 )
   {
-    if ( v5 >= v3 )
+    if ( i >= v2 )
     {
       return 0LL;
     }
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(
-           (__int64)a2,
-           a2,
-           a3,
-           i + *(_QWORD *)a1) )
+    std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(a2);
+    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v7) )
     {
-      v9 = *a2;
+      v10 = *(char **)v10;
     }
-    if ( std::_String_val<std::_Simple_types<unsigned short>>::_Large_mode_engaged(v10, v9, *(_QWORD *)(v10 + 16)) )
-    {
-      v12 = *(char **)v12;
-    }
-    if ( a3 == a2[2] )
+    if ( v9 == *(_QWORD *)(a2 + 16) )
     {
       break;
     }
-LABEL_12:
-    ++v4;
-    v5 = v13 + 1;
+LABEL_10:
+    ++v3;
   }
-  v15 = v12 - v11;
-  while ( a3 )
+  v12 = v10 - v8;
+  while ( v9 )
   {
-    if ( *(_WORD *)&v11[v15] != *(_WORD *)v11 )
+    if ( *(_WORD *)&v8[v12] != *(_WORD *)v8 )
     {
-      goto LABEL_12;
+      goto LABEL_10;
     }
-    --a3;
-    v11 += 2;
+    --v9;
+    v8 += 2;
   }
-  if ( v4 == -1 )
+  if ( v3 == -1 )
   {
     return 0LL;
   }
-  if ( v4 < 0 || v4 >= (int)v3 )
+  if ( v3 < 0 || v3 >= (int)v2 )
   {
     ATL::_AtlRaiseException();
     __debugbreak();
   }
-  return *(_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL * v4);
+  return *(_QWORD *)(*(_QWORD *)(a1 + 8) + 8LL * v3);
 }

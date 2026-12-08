@@ -162,7 +162,7 @@ LABEL_13:
     LODWORD(v58[0]) = 16;
     *(_QWORD *)((char *)&v58[1] + 4) = *((_QWORD *)v15 + 13);
     HIDWORD(v58[1]) = 2048;
-    inited = ObpAllocateObject(v58, 0LL, (__int64)v15, &DestinationString, 216, Size, 0LL);
+    inited = ObpAllocateObject(v58, 0, (__int64)v15, &DestinationString, 216, Size, 0LL);
     if ( inited < 0 )
     {
       if ( v50.m256i_i64[1] )

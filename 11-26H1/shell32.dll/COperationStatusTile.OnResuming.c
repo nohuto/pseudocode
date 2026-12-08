@@ -13,30 +13,30 @@
  *     McTemplateU0qq_EtwEventWriteTransfer
  */
 
-void __fastcall COperationStatusTile::OnResuming(COperationStatusTile *this, __int64 a2)
+void __fastcall COperationStatusTile::OnResuming(COperationStatusTile *this)
 {
-  COperationStatusTile *v3; // rbx
-  __int64 v4; // rcx
-  char *v5; // [rsp+30h] [rbp+8h] BYREF
+  COperationStatusTile *v2; // rbx
+  __int64 v3; // rcx
+  char *v4; // [rsp+30h] [rbp+8h] BYREF
 
-  v3 = (COperationStatusTile *)((char *)this - 56);
-  v5 = (char *)this - 56;
+  v2 = (COperationStatusTile *)((char *)this - 56);
+  v4 = (char *)this - 56;
   _InterlockedIncrement((volatile signed __int32 *)this + 2);
-  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v5, a2, 6LL) )
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v4) )
   {
     if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
     {
       McTemplateU0qq_EtwEventWriteTransfer(
-        v4,
+        v3,
         &OperationManager_Resuming_Info,
         *((unsigned int *)this + 41),
         *((_DWORD *)this + 40));
     }
-    COperationStatusTile::_SetIndeterminateMode(v3, 0);
-    COperationStatusTile::_SetPauseButtonEnabled(v3, 0);
-    COperationStatusTile::_SetPauseButtonPausedOrResuming(v3);
-    COperationStatusTile::_SetCancelButtonEnabled(v3, 1);
-    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v3);
+    COperationStatusTile::_SetIndeterminateMode(v2, 0);
+    COperationStatusTile::_SetPauseButtonEnabled(v2, 0);
+    COperationStatusTile::_SetPauseButtonPausedOrResuming(v2);
+    COperationStatusTile::_SetCancelButtonEnabled(v2, 1);
+    COperationStatusTile::_UpdateSummaryFromCache((OperationTileElement **)v2);
   }
-  COperationStatusTile::Release(v3);
+  COperationStatusTile::Release(v2);
 }

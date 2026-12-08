@@ -122,7 +122,7 @@ char __fastcall EtwpRegisterPartitionPages(__int64 a1, __int64 a2, __int64 a3)
       dword_140C31C84 = (32 * v10) | v14 & 0x1F;
       if ( v20 )
       {
-        EtwpMdlHashTableDeallocator(v20, 0LL);
+        EtwpMdlHashTableDeallocator(v20);
       }
     }
     else if ( (dword_140C31C84 & 0xFFFFFFE0) == 0 )

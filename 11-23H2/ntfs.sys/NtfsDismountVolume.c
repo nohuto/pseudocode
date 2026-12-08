@@ -450,7 +450,7 @@ LABEL_89:
   v37 = *(_QWORD *)v68;
   if ( v34 < 0 )
   {
-    NtfsUpdateDeleteNotificationVolumeSetting(*(__int64 *)v68, (__int64)v35, 0LL);
+    NtfsUpdateDeleteNotificationVolumeSetting(*(__int64 *)v68, (__int64)v35);
   }
   NtfsReleaseVcb(v37, (__int64)v35);
   if ( (int)(v34 + 0x80000000) >= 0 && v34 != -1073741202 )

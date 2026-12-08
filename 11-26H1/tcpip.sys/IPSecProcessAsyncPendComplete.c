@@ -20,7 +20,7 @@
  *     WfpNamedPoolFree
  */
 
-__int64 __fastcall IPSecProcessAsyncPendComplete(unsigned int SessionInformation, __int64 a2)
+__int64 __fastcall IPSecProcessAsyncPendComplete(int SessionInformation, __int64 a2)
 {
   int v4; // r12d
   unsigned int v5; // r15d
@@ -82,7 +82,7 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(unsigned int SessionInformation
       }
       else
       {
-        IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)SecurityContext, (__int64)&v33);
+        IPSecGetTransportFilterIdFromOutboundContext((_DWORD *)SecurityContext);
       }
       v5 = v10[20];
       if ( byte_140231540 != v16 && __CFSHR__(dword_1402329D8, 2) )
@@ -99,8 +99,8 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(unsigned int SessionInformation
           BYTE8(v31[3]),
           v17,
           v17,
-          &v29,
-          &v27,
+          (__int64)&v29,
+          (__int64)&v27,
           v17,
           v17,
           v17,
@@ -137,7 +137,18 @@ __int64 __fastcall IPSecProcessAsyncPendComplete(unsigned int SessionInformation
         v29 = 0LL;
         IPSecGetSrcIPsecIPAddrFromFilter((unsigned int *)v31, &v27);
         IPSecGetDstIPsecIPAddrFromFilter((unsigned int *)v31, &v29);
-        IpsecReportPacketDropToPktMon(v6, SessionInformation, BYTE8(v31[3]), 0, 0, &v27, &v29, 0, 0, 0, -536838129);
+        IpsecReportPacketDropToPktMon(
+          v6,
+          SessionInformation,
+          BYTE8(v31[3]),
+          0,
+          0,
+          (__int64)&v27,
+          (__int64)&v29,
+          0,
+          0,
+          0,
+          -536838129);
       }
     }
     else

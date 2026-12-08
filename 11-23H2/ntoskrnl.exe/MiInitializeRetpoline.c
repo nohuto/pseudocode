@@ -43,17 +43,11 @@ __int64 MiInitializeRetpoline()
         if ( RetpolineStubsFunctionTable >= 0 )
         {
           MmAcquireLoadLock();
-          RetpolineStubsFunctionTable = MiMarkRetpolineBits(
-                                          (__int64)PsNtosImageBase,
-                                          PsNtosImageEnd - (_QWORD)PsNtosImageBase,
-                                          1LL);
+          RetpolineStubsFunctionTable = MiMarkRetpolineBits((__int64)PsNtosImageBase);
           if ( RetpolineStubsFunctionTable >= 0 )
           {
             if ( (unsigned int)RtlIsImageFullyRetpolined(PsHalImageBase)
-              && (RetpolineStubsFunctionTable = MiMarkRetpolineBits(
-                                                  (__int64)PsHalImageBase,
-                                                  PsHalImageEnd - (_QWORD)PsHalImageBase,
-                                                  1LL),
+              && (RetpolineStubsFunctionTable = MiMarkRetpolineBits((__int64)PsHalImageBase),
                   RetpolineStubsFunctionTable < 0) )
             {
               BugCheckParameter4 = 166LL;

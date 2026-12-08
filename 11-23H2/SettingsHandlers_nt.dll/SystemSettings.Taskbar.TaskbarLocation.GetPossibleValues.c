@@ -22,42 +22,37 @@ __int64 __fastcall SystemSettings::Taskbar::TaskbarLocation::GetPossibleValues(
   int v4; // eax
   unsigned int v5; // ebx
   void *v6; // rax
-  __int64 v7; // rdx
-  __int64 v8; // r8
-  __int64 v9; // rbx
-  unsigned __int64 v10; // r9
-  __int64 v11; // rdx
+  __int64 v7; // rbx
+  unsigned __int64 v8; // r9
+  __int64 v9; // rdx
   unsigned int i; // ebx
   int appended; // eax
-  unsigned int v14; // esi
-  int v15; // eax
+  unsigned int v12; // esi
+  int v13; // eax
   wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
-  __int64 v18; // [rsp+48h] [rbp+10h] BYREF
-  void *v19; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v16; // [rsp+48h] [rbp+10h] BYREF
+  void *v17; // [rsp+50h] [rbp+18h] BYREF
 
   *a2 = 0LL;
   v4 = SystemSettings::Taskbar::TaskbarLocation::EnsureInitialized((SystemSettings::Taskbar::TaskbarLocation *)this);
   v5 = v4;
   if ( v4 >= 0 )
   {
-    v18 = 0LL;
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
-    v18 = 0LL;
+    v16 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v16);
+    v16 = 0LL;
     v6 = operator new(176LL, (const struct std::nothrow_t *)&std::nothrow);
-    v19 = v6;
-    v9 = 0LL;
+    v17 = v6;
+    v7 = 0LL;
     if ( v6 )
     {
-      v9 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(
-             (__int64)v6,
-             v7,
-             v8);
-      v19 = 0LL;
+      v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v6);
+      v17 = 0LL;
     }
-    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v19);
-    if ( v9 )
+    Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>(&v17);
+    if ( v7 )
     {
-      v18 = v9;
+      v16 = v7;
       v5 = 0;
     }
     else
@@ -68,8 +63,8 @@ __int64 __fastcall SystemSettings::Taskbar::TaskbarLocation::GetPossibleValues(
     {
       for ( i = 0; i <= 3; ++i )
       {
-        appended = SystemSettings::DataModel::AppendStringToVector(this[3 * i + 30], v18);
-        v14 = appended;
+        appended = SystemSettings::DataModel::AppendStringToVector(this[3 * i + 30], v16);
+        v12 = appended;
         if ( appended < 0 )
         {
           wil::details::in1diag3::Return_Hr(
@@ -77,43 +72,43 @@ __int64 __fastcall SystemSettings::Taskbar::TaskbarLocation::GetPossibleValues(
             878LL,
             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\taskbar\\lib\\settings.cpp",
             (const char *)(unsigned int)appended);
-          v5 = v14;
+          v5 = v12;
           goto LABEL_23;
         }
       }
       if ( (unsigned int)SystemSettings::Taskbar::TaskbarLocation::GetValue((SystemSettings::Taskbar::TaskbarLocation *)this) == 4
-        && (v15 = SystemSettings::DataModel::AppendStringToVector(this[42], v18), v5 = v15, v15 < 0) )
+        && (v13 = SystemSettings::DataModel::AppendStringToVector(this[42], v16), v5 = v13, v13 < 0) )
       {
-        v11 = 884LL;
+        v9 = 884LL;
       }
       else
       {
-        v15 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
-                v18,
+        v13 = Microsoft::WRL::Details::RuntimeClassBaseT<1>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>>(
+                v16,
                 &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
                 a2);
-        v5 = v15;
-        if ( v15 >= 0 )
+        v5 = v13;
+        if ( v13 >= 0 )
         {
           v5 = 0;
           goto LABEL_23;
         }
-        v11 = 887LL;
+        v9 = 887LL;
       }
-      v10 = (unsigned int)v15;
+      v8 = (unsigned int)v13;
     }
     else
     {
-      v10 = v5;
-      v11 = 873LL;
+      v8 = v5;
+      v9 = 873LL;
     }
     wil::details::in1diag3::Return_Hr(
       retaddr,
-      v11,
+      v9,
       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\taskbar\\lib\\settings.cpp",
-      (const char *)v10);
+      (const char *)v8);
 LABEL_23:
-    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v18);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v16);
     return v5;
   }
   wil::details::in1diag3::Return_Hr(

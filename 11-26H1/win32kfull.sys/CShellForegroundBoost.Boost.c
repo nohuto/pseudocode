@@ -23,12 +23,11 @@ void __fastcall CShellForegroundBoost::Boost(CShellForegroundBoost *this, struct
   __int64 v9; // r9
   char v10; // bp
   char v11; // r15
-  int v12; // edx
-  __int64 v13; // r8
-  char v14; // bl
-  char v15; // di
+  __int64 v12; // rdx
+  char v13; // bl
+  char v14; // di
   __int64 UserSessionState; // rax
-  __int64 v17; // rax
+  __int64 v16; // rax
 
   if ( !(unsigned int)IsShellProcess((__int64)a2) )
   {
@@ -41,17 +40,17 @@ void __fastcall CShellForegroundBoost::Boost(CShellForegroundBoost *this, struct
     {
       MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 115);
     }
-    v14 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    v13 = WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
        && (WPP_GLOBAL_Control->Flags[0] & 2) != 0
        && WPP_GLOBAL_Control->Level >= 4u;
-    v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
-    if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+    v14 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+    if ( v13 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v12, v13);
+      UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v12);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
+        v13,
         v14,
-        v15,
         *(void **)(UserSessionState + 70528),
         4u,
         2u,
@@ -73,12 +72,12 @@ void __fastcall CShellForegroundBoost::Boost(CShellForegroundBoost *this, struct
     v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
     if ( v10 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
     {
-      v17 = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, v7, v8);
+      v16 = W32GetUserSessionState(WPP_GLOBAL_Control, v7);
       WPP_RECORDER_AND_TRACE_SF_(
         WPP_GLOBAL_Control->Logger,
         v10,
         v11,
-        *(void **)(v17 + 70528),
+        *(void **)(v16 + 70528),
         4u,
         2u,
         0xBu,

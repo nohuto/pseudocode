@@ -484,7 +484,7 @@ LABEL_22:
       ExAcquireResourceSharedLite(*(PERESOURCE *)(v87 + 48), 1u);
       SepCopyTokenIntegrity(v87, (__int64)Sid1);
       ExReleaseResourceLite(*(PERESOURCE *)(v87 + 48));
-      KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+      KeLeaveCriticalRegionThread();
       if ( (v83 & 8) != 0 )
       {
         if ( RtlSidDominates(SeMediumMandatorySid, SeExports->SeMediumMandatorySid, Dominates) < 0 )

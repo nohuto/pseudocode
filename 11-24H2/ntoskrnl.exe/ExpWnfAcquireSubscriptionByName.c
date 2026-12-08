@@ -19,7 +19,7 @@ __int64 __fastcall ExpWnfAcquireSubscriptionByName(__int64 a1, __int64 a2, _EX_R
   __int64 result; // rax
 
   v3 = (signed __int64 *)(a2 + 80);
-  v7 = KeAbPreAcquire(a2 + 80, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a2 + 80, 0LL);
   if ( _InterlockedCompareExchange64(v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3, 0, v7, (__int64)v3);

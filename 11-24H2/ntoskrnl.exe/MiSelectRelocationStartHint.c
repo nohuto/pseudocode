@@ -35,7 +35,7 @@ unsigned __int64 __fastcall MiSelectRelocationStartHint(__int64 a1, unsigned __i
   if ( !a4 )
   {
     --CurrentThread->SpecialApcDisable;
-    v10 = KeAbPreAcquire((__int64)&qword_140E2D7A8, 0LL, 0LL);
+    v10 = KeAbPreAcquire((__int64)&qword_140E2D7A8, 0LL);
     v11 = _interlockedbittestandset64((volatile signed __int32 *)&qword_140E2D7A8, 0LL);
     v12 = v10;
     if ( v11 )

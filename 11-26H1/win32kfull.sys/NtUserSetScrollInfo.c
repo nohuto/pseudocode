@@ -11,7 +11,7 @@
  *     xxxSetScrollBar
  */
 
-__int64 __fastcall NtUserSetScrollInfo(__int64 a1, unsigned int a2, struct tagSCROLLINFO *a3, int a4)
+__int64 __fastcall NtUserSetScrollInfo(__int64 a1, unsigned int a2, ULONG64 a3, int a4)
 {
   __int64 v8; // rbx
   __int64 v9; // rax
@@ -21,9 +21,13 @@ __int64 __fastcall NtUserSetScrollInfo(__int64 a1, unsigned int a2, struct tagSC
   unsigned int v13; // edi
   __int64 v14; // rdx
   ULONG_PTR BugCheckParameter3[2]; // [rsp+30h] [rbp-78h] BYREF
-  struct tagSCROLLINFO v17; // [rsp+40h] [rbp-68h] BYREF
+  __int128 v17; // [rsp+40h] [rbp-68h] BYREF
+  __int64 v18; // [rsp+50h] [rbp-58h]
+  int v19; // [rsp+58h] [rbp-50h]
 
-  memset(&v17, 0, sizeof(v17));
+  v17 = 0LL;
+  v18 = 0LL;
+  v19 = 0;
   v8 = EnterCrit(0LL, 0LL);
   v9 = ValidateHwnd(a1);
   v12 = (struct tagWND *)v9;
@@ -41,12 +45,14 @@ __int64 __fastcall NtUserSetScrollInfo(__int64 a1, unsigned int a2, struct tagSC
       }
       else
       {
-        if ( (unsigned __int64)a3 >= MmUserProbeAddress )
+        if ( a3 >= MmUserProbeAddress )
         {
-          a3 = (struct tagSCROLLINFO *)MmUserProbeAddress;
+          a3 = MmUserProbeAddress;
         }
-        v17 = *a3;
-        v13 = xxxSetScrollBar(v12, a2, &v17, a4);
+        v17 = *(_OWORD *)a3;
+        v18 = *(_QWORD *)(a3 + 16);
+        v19 = *(_DWORD *)(a3 + 24);
+        v13 = xxxSetScrollBar(v12, a2, (unsigned __int64)&v17, a4);
       }
       Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
     }

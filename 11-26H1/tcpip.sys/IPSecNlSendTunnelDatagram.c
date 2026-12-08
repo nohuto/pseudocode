@@ -50,7 +50,7 @@ __int64 __fastcall IPSecNlSendTunnelDatagram(
   __int128 v25; // xmm1
   __int128 v26; // xmm0
   __int128 v27; // xmm1
-  unsigned int v28; // eax
+  int v28; // eax
   int v29; // eax
   PVOID Parameter; // [rsp+60h] [rbp-51h] BYREF
   void *v32; // [rsp+68h] [rbp-49h] BYREF
@@ -151,7 +151,7 @@ LABEL_11:
   if ( byte_140231540 && __CFSHR__(dword_1402329D8, 2) )
   {
     v28 = WfpErrorToNtStatus(v15);
-    IpsecReportPacketDropToPktMon(a2, v28, 0LL, 0, 0, 0LL, 0LL, 0, 0, 0, -536838130);
+    IpsecReportPacketDropToPktMon(a2, v28, 0, 0, 0, 0LL, 0LL, 0, 0, 0, -536838130);
   }
   v29 = WfpErrorToNtStatus(v15);
   IPSecFireDiagEvent((int *)v33, 0LL, 0LL, 0, *(_DWORD *)(a3 + 216), v29, a2);

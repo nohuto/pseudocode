@@ -74,7 +74,7 @@ LABEL_6:
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
       goto LABEL_7;
     }
-    if ( InlineIsEqualGUID(a2, &GUID_22ba7cc0_8e75_484f_844e_0b6d74105413, v17 + 2) )
+    if ( InlineIsEqualGUID(a2, &GUID_22ba7cc0_8e75_484f_844e_0b6d74105413) )
     {
       *a3 = (void *)v14;
       goto LABEL_5;

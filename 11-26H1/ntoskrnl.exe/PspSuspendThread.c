@@ -28,14 +28,13 @@ __int64 __fastcall PspSuspendThread(__int64 a1, int a2, __int64 a3, _DWORD *a4)
   _EX_RUNDOWN_REF *v10; // r12
   int v11; // eax
   unsigned int v12; // ebx
-  __int64 v14; // rcx
-  BOOLEAN v15; // cl
-  char v16; // [rsp+30h] [rbp-38h] BYREF
-  int v17; // [rsp+78h] [rbp+10h] BYREF
+  BOOLEAN v14; // cl
+  char v15; // [rsp+30h] [rbp-38h] BYREF
+  int v16; // [rsp+78h] [rbp+10h] BYREF
 
   v4 = 0;
-  v17 = 0;
   v16 = 0;
+  v15 = 0;
   if ( (a2 & 0xFFFFFFFE) != 0 )
   {
     return 3221225485LL;
@@ -60,9 +59,9 @@ __int64 __fastcall PspSuspendThread(__int64 a1, int a2, __int64 a3, _DWORD *a4)
     }
     else
     {
-      v9 = (_BYTE *)((unsigned __int64)&v16 & -(__int64)(v7 != 0));
-      v11 = KeSuspendThread((struct _KTHREAD *)a1, v9, &v17);
-      v4 = v17;
+      v9 = (_BYTE *)((unsigned __int64)&v15 & -(__int64)(v7 != 0));
+      v11 = KeSuspendThread((struct _KTHREAD *)a1, v9, &v16);
+      v4 = v16;
       v12 = v11;
       if ( v11 < 0 )
       {
@@ -86,9 +85,9 @@ __int64 __fastcall PspSuspendThread(__int64 a1, int a2, __int64 a3, _DWORD *a4)
   KeLeaveCriticalRegionThread((__int64)CurrentThread);
   if ( v9 )
   {
-    LOBYTE(v14) = KeSetKernelStackSwapEnable(0);
-    v12 = KeWaitForSynchronousSuspend(v14);
-    KeSetKernelStackSwapEnable(v15);
+    KeSetKernelStackSwapEnable(0);
+    v12 = KeWaitForSynchronousSuspend();
+    KeSetKernelStackSwapEnable(v14);
   }
   return v12;
 }

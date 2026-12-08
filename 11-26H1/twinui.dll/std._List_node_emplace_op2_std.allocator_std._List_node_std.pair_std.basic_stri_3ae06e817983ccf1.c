@@ -15,16 +15,16 @@ _QWORD *__fastcall std::_List_node_emplace_op2<std::allocator<std::_List_node<st
         __int64 a3,
         _QWORD *a4)
 {
-  _QWORD *v7; // rax
-  char *v8; // rbx
+  _QWORD *v6; // rax
+  char *v7; // rbx
 
   *a1 = a2;
   a1[1] = 0LL;
-  v7 = operator new(56LL);
-  a1[1] = v7;
-  v8 = (char *)(v7 + 2);
-  std::wstring::wstring(v7 + 2, a3);
-  *((_QWORD *)v8 + 4) = *a4;
-  Microsoft::WRL::ComPtr<INotesManagerCallback>::InternalAddRef((__int64 *)v8 + 4);
+  v6 = operator new(56LL);
+  a1[1] = v6;
+  v7 = (char *)(v6 + 2);
+  std::wstring::wstring(v6 + 2);
+  *((_QWORD *)v7 + 4) = *a4;
+  Microsoft::WRL::ComPtr<INotesManagerCallback>::InternalAddRef((__int64 *)v7 + 4);
   return a1;
 }

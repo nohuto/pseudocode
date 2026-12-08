@@ -116,7 +116,7 @@ void xxxDestroyThreadInfo()
   int v28; // eax
   _QWORD *ProcessWindowStation; // rbx
   int v30; // eax
-  __int64 v31; // rbx
+  __int64 *v31; // rbx
   __int64 v32; // r15
   struct tagTHREADINFO *v33; // rcx
   int v34; // eax
@@ -206,7 +206,7 @@ void xxxDestroyThreadInfo()
   unsigned int *v118; // [rsp+20h] [rbp-188h]
   int v119; // [rsp+60h] [rbp-148h]
   _BYTE v120[4]; // [rsp+64h] [rbp-144h] BYREF
-  __int64 v121; // [rsp+68h] [rbp-140h] BYREF
+  __int64 *v121; // [rsp+68h] [rbp-140h] BYREF
   _QWORD v122[2]; // [rsp+70h] [rbp-138h] BYREF
   __int64 *v123; // [rsp+80h] [rbp-128h]
   unsigned int v124; // [rsp+88h] [rbp-120h] BYREF
@@ -260,7 +260,7 @@ void xxxDestroyThreadInfo()
   v6 = *((_QWORD *)v0 + 58);
   if ( v6 && *(struct tagTHREADINFO **)(v6 + 288) == v1 && (int)IsCleanupIAMAccessSupported() >= 0 )
   {
-    CleanupIAMAccess(*v5);
+    CleanupIAMAccess();
   }
   if ( (struct tagTHREADINFO *)gptiBlockInput == v0 )
   {
@@ -447,7 +447,7 @@ void xxxDestroyThreadInfo()
     {
       ProcessWindowStation[11] = 0LL;
     }
-    PopAndFreeW32ThreadLock((__int64)&v135);
+    PopAndFreeW32ThreadLock();
   }
   if ( !*((_QWORD *)v0 + 77) )
   {
@@ -456,9 +456,9 @@ void xxxDestroyThreadInfo()
   while ( 1 )
   {
     SmartObjStackRef<tagPOPUPMENU>::SmartObjStackRef<tagPOPUPMENU>(v122);
-    v31 = *((_QWORD *)v0 + 77);
-    v32 = *(_QWORD *)v31;
-    if ( *(_QWORD *)v31 != *(_QWORD *)v122[0] )
+    v31 = (__int64 *)*((_QWORD *)v0 + 77);
+    v32 = *v31;
+    if ( *v31 != *(_QWORD *)v122[0] )
     {
       SmartObjStackRefBase<tagPOPUPMENU>::DecrementCountAndTryFree((NSInstrumentation::CLeakTrackingAllocator *)v122);
       if ( v32 )
@@ -472,10 +472,10 @@ void xxxDestroyThreadInfo()
       }
     }
     v121 = v31;
-    v33 = *(struct tagTHREADINFO **)(v31 + 32);
+    v33 = (struct tagTHREADINFO *)v31[4];
     if ( gptiCurrent == v33 )
     {
-      ++*(_DWORD *)(v31 + 40);
+      ++*((_DWORD *)v31 + 10);
     }
     else
     {
@@ -485,7 +485,7 @@ void xxxDestroyThreadInfo()
     {
       break;
     }
-    v34 = *(_DWORD *)(v31 + 8);
+    v34 = *((_DWORD *)v31 + 2);
     if ( (v34 & 0x100) != 0 )
     {
       if ( qword_1C028D690 )
@@ -503,7 +503,7 @@ void xxxDestroyThreadInfo()
     }
     else
     {
-      *(_DWORD *)(v31 + 8) = v34 & 0xFFFFFFFB;
+      *((_DWORD *)v31 + 2) = v34 & 0xFFFFFFFB;
       *(_DWORD *)(*((_QWORD *)v0 + 55) + 396LL) &= ~0x100000u;
       if ( qword_1C028D6C0 )
       {
@@ -524,7 +524,7 @@ void xxxDestroyThreadInfo()
         {
           if ( v121 )
           {
-            *(_DWORD *)(v121 + 40) = 0;
+            *((_DWORD *)v121 + 10) = 0;
             v121 = 0LL;
           }
           if ( qword_1C028D6D0 )
@@ -574,14 +574,14 @@ void xxxDestroyThreadInfo()
             {
               NSInstrumentation::CTypeIsolation<24576,96>::Free(v42, v41);
             }
-            if ( *(_QWORD *)v122[0] != *(_QWORD *)v31 )
+            if ( *(_QWORD *)v122[0] != *v31 )
             {
               v119 = 0x20000;
               MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2582);
             }
-            if ( *(_QWORD *)v122[0] == *(_QWORD *)v31 )
+            if ( *(_QWORD *)v122[0] == *v31 )
             {
-              *(_QWORD *)v31 = 0LL;
+              *v31 = 0LL;
             }
           }
           if ( qword_1C028D6B0 )
@@ -602,12 +602,12 @@ void xxxDestroyThreadInfo()
     }
     if ( v121 )
     {
-      *(_DWORD *)(v121 + 40) = 0;
+      *((_DWORD *)v121 + 10) = 0;
       v121 = 0LL;
     }
     if ( (int)IsxxxMNEndMenuStateSupported() >= 0 )
     {
-      xxxMNEndMenuState(v31);
+      xxxMNEndMenuState();
     }
 LABEL_124:
     MenuStateOwnerLockxxxUnlock::~MenuStateOwnerLockxxxUnlock((MenuStateOwnerLockxxxUnlock *)&v121);
@@ -869,7 +869,7 @@ LABEL_166:
         v70 = qword_1C028D760 ? qword_1C028D760() : -1073741637;
         if ( v70 >= 0 )
         {
-          FreeHwndList((__int64)v68);
+          FreeHwndList();
         }
       }
       v68 = v69;
@@ -1062,9 +1062,9 @@ LABEL_320:
     if ( v99 >= 0 )
     {
       LODWORD(v118) = 4;
-      xxxWindowEvent(32773LL, 0LL, 4294967292LL, 0LL, (__int64)v118);
+      xxxWindowEvent(32773LL);
       LODWORD(v118) = 4;
-      xxxWindowEvent(3LL, 0LL, 0LL, 0LL, (__int64)v118);
+      xxxWindowEvent(3LL);
     }
     v100 = v129;
     if ( *((_QWORD *)v129[1] + 25) && (int)Is_PostMessageSupported() >= 0 )
@@ -1114,7 +1114,7 @@ LABEL_320:
   {
     if ( (int)IsDestroyThreadsMessagesSupported() >= 0 )
     {
-      DestroyThreadsMessages(*((_QWORD *)v0 + 55), (__int64)v0);
+      DestroyThreadsMessages();
     }
     ++*(_DWORD *)(*((_QWORD *)v0 + 55) + 400LL);
     zzzDestroyQueue(*((tagQ **)v0 + 55), v0);
@@ -1137,7 +1137,7 @@ LABEL_320:
     *((_QWORD *)v0 + 95) = (char *)v0 + 752;
     *v104 = v104;
   }
-  FreeMessageList((__int64)v0 + 816);
+  FreeMessageList();
   v107 = &gpai;
   for ( j = (void **)gpai; j; j = (void **)*v107 )
   {

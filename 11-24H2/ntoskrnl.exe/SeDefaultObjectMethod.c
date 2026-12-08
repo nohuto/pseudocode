@@ -151,7 +151,7 @@ __int64 __fastcall SeDefaultObjectMethod(
     v47 = (unsigned __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v14 + 4));
     --CurrentThread->KernelApcDisable;
     v48 = (_QWORD **)(v47 + 1);
-    v49 = KeAbPreAcquire((__int64)v47, 0LL, 0LL);
+    v49 = KeAbPreAcquire((__int64)v47, 0LL);
     v50 = v49;
     if ( _interlockedbittestandset64((volatile signed __int32 *)v47, 0LL) )
     {
@@ -169,7 +169,7 @@ __int64 __fastcall SeDefaultObjectMethod(
         ExfTryToWakePushLock((volatile signed __int64 *)v47);
       }
       KeAbPostRelease((ULONG_PTR)v47);
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
     }
     else
     {
@@ -187,7 +187,7 @@ __int64 __fastcall SeDefaultObjectMethod(
         ExfTryToWakePushLock((volatile signed __int64 *)v47);
       }
       KeAbPostRelease((ULONG_PTR)v47);
-      KeLeaveCriticalRegionThread((__int64)CurrentThread);
+      KeLeaveCriticalRegionThread();
       ExFreePoolWithTag(v14, 'cSbO');
     }
     return 0LL;
@@ -198,7 +198,7 @@ __int64 __fastcall SeDefaultObjectMethod(
     v93 = 0LL;
     v54 = 0;
     --v53->KernelApcDisable;
-    v55 = KeAbPreAcquire(a1 - 32, 0LL, 0LL);
+    v55 = KeAbPreAcquire(a1 - 32, 0LL);
     v56 = v55;
     if ( _interlockedbittestandset64((volatile signed __int32 *)(a1 - 32), 0LL) )
     {
@@ -341,7 +341,7 @@ LABEL_109:
           ExfReleasePushLock((_QWORD *)(a1 - 32));
         }
         KeAbPostRelease(a1 - 32);
-        KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+        KeLeaveCriticalRegionThread();
         if ( v93 )
         {
           ObDereferenceSecurityDescriptor(v93, 0x10u);
@@ -368,7 +368,7 @@ LABEL_109:
           v84 = (unsigned __int64 *)((char *)&ObsSecurityDescriptorCache + 16 * (unsigned __int8)*((_DWORD *)v76 + 4));
           --v83->KernelApcDisable;
           v85 = (char **)(v84 + 1);
-          v86 = KeAbPreAcquire((__int64)v84, 0LL, 0LL);
+          v86 = KeAbPreAcquire((__int64)v84, 0LL);
           v87 = v86;
           if ( _interlockedbittestandset64((volatile signed __int32 *)v84, 0LL) )
           {
@@ -386,7 +386,7 @@ LABEL_109:
               ExfTryToWakePushLock((volatile signed __int64 *)v84);
             }
             KeAbPostRelease((ULONG_PTR)v84);
-            KeLeaveCriticalRegionThread((__int64)v83);
+            KeLeaveCriticalRegionThread();
           }
           else
           {
@@ -404,7 +404,7 @@ LABEL_109:
               ExfTryToWakePushLock((volatile signed __int64 *)v84);
             }
             KeAbPostRelease((ULONG_PTR)v84);
-            KeLeaveCriticalRegionThread((__int64)v83);
+            KeLeaveCriticalRegionThread();
             ExFreePoolWithTag(v76, 'cSbO');
           }
         }
@@ -560,7 +560,7 @@ LABEL_32:
   P = 0LL;
   BugCheckParameter2 = (ULONG_PTR)v35;
   v36 = v35 + 1;
-  v37 = KeAbPreAcquire((__int64)v35, 0LL, 0LL);
+  v37 = KeAbPreAcquire((__int64)v35, 0LL);
   if ( _InterlockedCompareExchange64(v35, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v35, 0, v37, (__int64)v35);
@@ -589,7 +589,7 @@ LABEL_41:
           ExfReleasePushLockShared(BugCheckParameter2);
         }
         KeAbPostRelease(BugCheckParameter2);
-        KeLeaveCriticalRegionThread((__int64)v91);
+        KeLeaveCriticalRegionThread();
         v43 = (char *)P + 32;
         goto LABEL_60;
       }
@@ -602,7 +602,7 @@ LABEL_41:
         ExfReleasePushLockShared(BugCheckParameter2);
       }
       KeAbPostRelease(BugCheckParameter2);
-      KeLeaveCriticalRegionThread((__int64)v91);
+      KeLeaveCriticalRegionThread();
       if ( v22 + 40 < v22 )
       {
         return (unsigned int)-1073741670;
@@ -619,7 +619,7 @@ LABEL_41:
       memmove(Pool2 + 32, (const void *)a4, v22);
       v36 = v40 + 1;
       --v91->KernelApcDisable;
-      v42 = KeAbPreAcquire((__int64)v40, 0LL, 0LL);
+      v42 = KeAbPreAcquire((__int64)v40, 0LL);
       v96 = v42;
       if ( _InterlockedCompareExchange64(v40, 17LL, 0LL) )
       {
@@ -667,7 +667,7 @@ LABEL_51:
     ExfReleasePushLockShared(BugCheckParameter2);
   }
   KeAbPostRelease(BugCheckParameter2);
-  KeLeaveCriticalRegionThread((__int64)v91);
+  KeLeaveCriticalRegionThread();
   if ( P )
   {
     ExFreePoolWithTag(P, 'cSbO');

@@ -281,7 +281,7 @@ LABEL_40:
           if ( v27 != 260 )
           {
 LABEL_45:
-            KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+            KeLeaveCriticalRegionThread();
             goto LABEL_46;
           }
           *(_DWORD *)(v16 + 96) = v20;

@@ -10,12 +10,12 @@
 __int64 __fastcall DirectComposition::CSuperWetInkVisualMarshaler::SetReferenceProperty(
         DirectComposition::CSuperWetInkVisualMarshaler *this,
         struct DirectComposition::CApplicationChannel *a2,
-        __int64 a3,
+        int a3,
         struct DirectComposition::CResourceMarshaler *a4,
         bool *a5)
 {
   *a5 = 0;
-  if ( (_DWORD)a3 )
+  if ( a3 )
   {
     return DirectComposition::CVisualMarshaler::SetReferenceProperty(this, a2, a3, a4, a5);
   }

@@ -191,7 +191,7 @@ HDC __fastcall CreateFadeInternal(struct tagWND *a1, struct tagRECT *a2, int a3,
   v25 = *(_QWORD *)&gfade[4];
   if ( !v25 )
   {
-    DeleteFadeSprite(*(__int64 *)gfade);
+    DeleteFadeSprite();
     return 0LL;
   }
   GreSelectBitmap(*(_QWORD *)&gfade[2], v25);

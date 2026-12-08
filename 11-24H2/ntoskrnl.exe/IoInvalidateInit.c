@@ -6,9 +6,9 @@
  *     <none>
  */
 
-void (*IoInvalidateInit())(__int64)
+void (*IoInvalidateInit())()
 {
-  void (*result)(__int64); // rax
+  void (*result)(); // rax
 
   IoInvalidateBusRelationsMutex.Count = 1;
   IoInvalidateBusRelationsLock = 0LL;

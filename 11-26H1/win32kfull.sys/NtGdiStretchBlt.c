@@ -17,7 +17,7 @@
 __int64 __fastcall NtGdiStretchBlt(
         Gre::Base *a1,
         int a2,
-        unsigned int a3,
+        int a3,
         int a4,
         LONG a5,
         __int64 a6,

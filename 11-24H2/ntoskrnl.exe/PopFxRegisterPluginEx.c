@@ -88,7 +88,7 @@ __int64 __fastcall PopFxRegisterPluginEx(unsigned __int16 *a1, __int64 a2, unsig
       }
       CurrentThread = KeGetCurrentThread();
       --CurrentThread->KernelApcDisable;
-      v14 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL, 0LL);
+      v14 = KeAbPreAcquire((__int64)&PopFxPluginLock, 0LL);
       v15 = v14;
       if ( _interlockedbittestandset64((volatile signed __int32 *)&PopFxPluginLock, 0LL) )
       {

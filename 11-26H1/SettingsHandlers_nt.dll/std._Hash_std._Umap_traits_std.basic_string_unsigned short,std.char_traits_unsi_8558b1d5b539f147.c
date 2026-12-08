@@ -24,10 +24,7 @@ _QWORD *__fastcall std::_Hash<std::_Umap_traits<std::wstring,std::wstring,std::_
   __int64 v13; // rax
   __int64 v14; // rbx
 
-  v5 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(
-                                  a3 + 16,
-                                  a2,
-                                  2LL * *(_QWORD *)(a3 + 32));
+  v5 = (const unsigned __int8 *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3 + 16);
   appended = std::_Fnv1a_append_bytes(v6, v5, v7);
   v11 = a1[3];
   v12 = 2 * (a1[6] & appended);

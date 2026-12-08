@@ -11,7 +11,7 @@
  *     McTemplateK0jqxd_EtwWriteTransfer
  */
 
-void __fastcall ndisSignalD0RequestComplete(struct _NDIS_MINIPORT_BLOCK *a1, unsigned int a2)
+void __fastcall ndisSignalD0RequestComplete(struct _NDIS_MINIPORT_BLOCK *a1, int a2)
 {
   KIRQL v4; // al
   int LastD0Reason; // esi

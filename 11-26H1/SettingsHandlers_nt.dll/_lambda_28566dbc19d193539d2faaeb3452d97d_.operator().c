@@ -11,12 +11,11 @@
 
 bool __fastcall lambda_28566dbc19d193539d2faaeb3452d97d_::operator()(__int64 a1, __int64 a2, __int64 a3)
 {
-  __int64 v3; // rax
-  __int64 v4; // rdx
-  const WCHAR *v5; // rax
+  __int64 v3; // rdx
+  const WCHAR *v4; // rax
   PCNZWCH lpString2; // r8
 
-  v3 = std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3 + 96);
-  v5 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v4 + 96, v4, v3);
-  return CompareStringW(0x7Fu, 1u, v5, -1, lpString2, -1) == 1;
+  std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(a3 + 96);
+  v4 = (const WCHAR *)std::_String_val<std::_Simple_types<wchar_t>>::_Myptr(v3 + 96);
+  return CompareStringW(0x7Fu, 1u, v4, -1, lpString2, -1) == 1;
 }

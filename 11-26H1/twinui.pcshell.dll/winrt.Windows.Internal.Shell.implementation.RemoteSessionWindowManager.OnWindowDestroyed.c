@@ -68,44 +68,42 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
   volatile signed __int32 **v7; // rax
   volatile signed __int32 *v8; // rdx
   winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **FactoryImplObj; // rax
-  __int64 v10; // rdx
+  char v10; // r14
   __int64 v11; // r8
-  char v12; // r14
-  __int64 v13; // r8
-  __int64 *v14; // rax
-  __int64 *v15; // rax
-  int v16; // esi
-  __int64 v17; // r8
-  _QWORD *v18; // rax
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **v19; // rax
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v20; // rdx
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v21; // rdx
+  __int64 *v12; // rax
+  __int64 *v13; // rax
+  int v14; // esi
+  __int64 v15; // r8
+  _QWORD *v16; // rax
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **v17; // rax
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v18; // rdx
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v19; // rdx
   PVOID Ptr; // rsi
-  __int64 (__fastcall *v23)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, volatile signed __int32 **); // r14
-  const unsigned __int16 *v24; // r8
-  const unsigned __int16 *v25; // r8
-  _QWORD *v26; // rax
-  PVOID v27; // r14
-  void (__fastcall *v28)(PVOID, __int64); // r15
-  __int64 v29; // rax
-  unsigned __int8 *v30; // rax
-  __int64 v31; // rcx
-  __int64 *v32; // rax
-  __int64 *v33; // rax
-  char v34[8]; // [rsp+30h] [rbp-2F8h] BYREF
-  __int64 *v35; // [rsp+38h] [rbp-2F0h] BYREF
-  RTL_SRWLOCK *v36; // [rsp+40h] [rbp-2E8h] BYREF
-  volatile signed __int32 *v37; // [rsp+48h] [rbp-2E0h] BYREF
-  volatile signed __int32 *v38; // [rsp+50h] [rbp-2D8h] BYREF
+  __int64 (__fastcall *v21)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, volatile signed __int32 **); // r14
+  const unsigned __int16 *v22; // r8
+  const unsigned __int16 *v23; // r8
+  _QWORD *v24; // rax
+  PVOID v25; // r14
+  void (__fastcall *v26)(PVOID, __int64); // r15
+  __int64 v27; // rax
+  unsigned __int8 *v28; // rax
+  __int64 v29; // rcx
+  __int64 *v30; // rax
+  __int64 *v31; // rax
+  char v32[8]; // [rsp+30h] [rbp-2F8h] BYREF
+  __int64 *v33; // [rsp+38h] [rbp-2F0h] BYREF
+  RTL_SRWLOCK *v34; // [rsp+40h] [rbp-2E8h] BYREF
+  volatile signed __int32 *v35; // [rsp+48h] [rbp-2E0h] BYREF
+  volatile signed __int32 *v36; // [rsp+50h] [rbp-2D8h] BYREF
   int NetworkConnectivityLevel; // [rsp+58h] [rbp-2D0h] BYREF
-  volatile signed __int32 *v40; // [rsp+60h] [rbp-2C8h] BYREF
-  RTL_SRWLOCK *v41; // [rsp+68h] [rbp-2C0h] BYREF
-  volatile signed __int32 *v42; // [rsp+70h] [rbp-2B8h] BYREF
+  volatile signed __int32 *v38; // [rsp+60h] [rbp-2C8h] BYREF
+  RTL_SRWLOCK *v39; // [rsp+68h] [rbp-2C0h] BYREF
+  volatile signed __int32 *v40; // [rsp+70h] [rbp-2B8h] BYREF
   int BootToCloudModeType; // [rsp+78h] [rbp-2B0h] BYREF
-  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v44[2]; // [rsp+80h] [rbp-2A8h] BYREF
-  _BYTE v45[64]; // [rsp+90h] [rbp-298h] BYREF
-  RTL_SRWLOCK *v46; // [rsp+D0h] [rbp-258h] BYREF
-  std::_Ref_count_base *v47; // [rsp+D8h] [rbp-250h]
+  winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation *v42[2]; // [rsp+80h] [rbp-2A8h] BYREF
+  _BYTE v43[64]; // [rsp+90h] [rbp-298h] BYREF
+  RTL_SRWLOCK *v44; // [rsp+D0h] [rbp-258h] BYREF
+  std::_Ref_count_base *v45; // [rsp+D8h] [rbp-250h]
   WCHAR pvData[264]; // [rsp+F0h] [rbp-238h] BYREF
 
   if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode() == 1
@@ -116,143 +114,140 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::RemoteSessionWi
       1u,
       v4);
     CorrelationId = winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCorrelationId(
-                      (winrt::hstring *)&v35,
+                      (winrt::hstring *)&v33,
                       (__int64 *)&c_bootSystemId);
-    v36 = (RTL_SRWLOCK *)winrt::hstring::c_str(CorrelationId);
-    CloudPCTelemetry::B2CSystemShuttingDown<unsigned short const *>((const WCHAR **)&v36);
-    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v35);
+    v34 = (RTL_SRWLOCK *)winrt::hstring::c_str(CorrelationId);
+    CloudPCTelemetry::B2CSystemShuttingDown<unsigned short const *>((const WCHAR **)&v34);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v33);
     return;
   }
-  v40 = 0LL;
-  v36 = 0LL;
+  v38 = 0LL;
+  v34 = 0LL;
   v6 = tip2::details::tip_make_shared_nothrow<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,_GUID * &>(
-         (__int64 *)&v35,
-         (__int64 *)&v36);
+         (__int64 *)&v33,
+         (__int64 *)&v34);
   wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::operator=(
-    &v40,
+    &v38,
     (volatile signed __int32 **)v6);
-  wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v35);
+  wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v33);
   tip2::tip_test<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::watch_errors(
-    &v40,
-    (__int64)v45);
-  *(_OWORD *)v44 = 0LL;
-  winrt::hstring::hstring((winrt::hstring *)&v42, &::pvData);
-  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v36, this + 7);
-  winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetSystemId(&v38, a2);
+    &v38,
+    (__int64)v43);
+  *(_OWORD *)v42 = 0LL;
+  winrt::hstring::hstring((winrt::hstring *)&v40, &::pvData);
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v34, this + 7);
+  winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetSystemId(&v36, a2);
   if ( !(unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode() )
   {
     v7 = (volatile signed __int32 **)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCorrelationId(
-                                       (winrt::hstring *)&v35,
-                                       (__int64 *)&v38);
-    if ( &v42 != v7 )
+                                       (winrt::hstring *)&v33,
+                                       (__int64 *)&v36);
+    if ( &v40 != v7 )
     {
       v8 = *v7;
       *v7 = 0LL;
-      winrt::handle_type<winrt::impl::hstring_traits>::attach(&v42, v8);
+      winrt::handle_type<winrt::impl::hstring_traits>::attach(&v40, v8);
     }
-    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v35);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v33);
   }
-  FactoryImplObj = (winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v35);
-  v12 = winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::RemoveWindow(
+  FactoryImplObj = (winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v33);
+  v10 = winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::RemoveWindow(
           *FactoryImplObj,
           a2);
-  if ( v35 )
+  if ( v33 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v35,
-      v10,
-      v11);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v33);
   }
-  if ( v12 )
+  if ( v10 )
   {
-    winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetRemoteSystem(&v35, &v38);
+    winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetRemoteSystem(&v33, &v36);
     wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_RetryAndReconnect>::ReportUsage(
       `wil::Feature<__WilFeatureTraits_Feature_W365Boot_RetryAndReconnect>::GetImpl'::`2'::impl,
       1u,
-      v13);
-    v14 = winrt::impl::consume_Windows_Internal_Shell_IRemoteSystem<winrt::Windows::Internal::Shell::IRemoteSystem>::ProviderWindows(
-            &v35,
-            &v37);
-    NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v14);
+      v11);
+    v12 = winrt::impl::consume_Windows_Internal_Shell_IRemoteSystem<winrt::Windows::Internal::Shell::IRemoteSystem>::ProviderWindows(
+            &v33,
+            &v35);
+    NetworkConnectivityLevel = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v12);
     CloudPCTelemetry::ProviderWindowRemoved<unsigned __int64 const &,unsigned int>(a2, &NetworkConnectivityLevel);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v37);
-    v15 = winrt::impl::consume_Windows_Internal_Shell_IRemoteSystem<winrt::Windows::Internal::Shell::IRemoteSystem>::ProviderWindows(
-            &v35,
-            &v37);
-    v16 = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v15);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v37);
-    if ( !v16 )
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);
+    v13 = winrt::impl::consume_Windows_Internal_Shell_IRemoteSystem<winrt::Windows::Internal::Shell::IRemoteSystem>::ProviderWindows(
+            &v33,
+            &v35);
+    v14 = winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel(v13);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);
+    if ( !v14 )
     {
       wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_BlackScreen_Bugfixes>::ReportUsage(
         `wil::Feature<__WilFeatureTraits_Feature_W365Boot_BlackScreen_Bugfixes>::GetImpl'::`2'::impl,
         1u,
-        v17);
+        v15);
       if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode() == 1 )
       {
         BYTE1(this[31].Ptr) = 1;
       }
       std::_Hash<std::_Umap_traits<winrt::hstring,winrt::com_ptr<IVirtualDesktop>,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,winrt::com_ptr<IVirtualDesktop>>>,0>>::find(
         &this[9].Ptr,
-        &v37,
-        (__int64 *)&v38);
-      if ( v37 == this[10].Ptr )
+        &v35,
+        (__int64 *)&v36);
+      if ( v35 == this[10].Ptr )
       {
-        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);
-        winrt::handle_type<winrt::impl::hstring_traits>::close(&v38);
-        wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v36);
-        winrt::handle_type<winrt::impl::hstring_traits>::close(&v42);
-        if ( v44[1] )
+        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v33);
+        winrt::handle_type<winrt::impl::hstring_traits>::close(&v36);
+        wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v34);
+        winrt::handle_type<winrt::impl::hstring_traits>::close(&v40);
+        if ( v42[1] )
         {
-          std::_Ref_count_base::_Decref(v44[1]);
+          std::_Ref_count_base::_Decref(v42[1]);
         }
 LABEL_17:
-        tip2::test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((__int64)v45);
-        wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>(&v40);
+        tip2::test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((__int64)v43);
+        wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>(&v38);
         return;
       }
-      if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v35) == 3 )
+      if ( (unsigned int)winrt::impl::consume_Windows_Networking_Connectivity_IConnectionProfile<winrt::Windows::Networking::Connectivity::IConnectionProfile>::GetNetworkConnectivityLevel((__int64 *)&v33) == 3 )
       {
-        v18 = (_QWORD *)std::unordered_map<winrt::hstring,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>::at(
+        v16 = (_QWORD *)std::unordered_map<winrt::hstring,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>::at(
                           &this[9].Ptr,
-                          (__int64 *)&v38);
-        v19 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **)std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
-                                                                                              &v46,
-                                                                                              v18);
-        v20 = *v19;
-        *v19 = v44[0];
-        v44[0] = v20;
-        v21 = v19[1];
-        v19[1] = v44[1];
-        v44[1] = v21;
-        if ( v47 )
+                          (__int64 *)&v36);
+        v17 = (winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **)std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
+                                                                                              &v44,
+                                                                                              v16);
+        v18 = *v17;
+        *v17 = v42[0];
+        v42[0] = v18;
+        v19 = v17[1];
+        v17[1] = v42[1];
+        v42[1] = v19;
+        if ( v45 )
         {
-          std::_Ref_count_base::_Decref(v47);
+          std::_Ref_count_base::_Decref(v45);
         }
-        v34[0] = 1;
+        v32[0] = 1;
         if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode() == 1 )
         {
           Ptr = this[5].Ptr;
-          v23 = *(__int64 (__fastcall **)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, volatile signed __int32 **))(*(_QWORD *)Ptr + 32LL);
-          winrt::hstring::hstring((winrt::hstring *)&v37, &::pvData);
-          v34[0] = v23(Ptr, v44, &v37);
-          winrt::handle_type<winrt::impl::hstring_traits>::close(&v37);
+          v21 = *(__int64 (__fastcall **)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, volatile signed __int32 **))(*(_QWORD *)Ptr + 32LL);
+          winrt::hstring::hstring((winrt::hstring *)&v35, &::pvData);
+          v32[0] = v21(Ptr, v42, &v35);
+          winrt::handle_type<winrt::impl::hstring_traits>::close(&v35);
         }
         if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode() == 1 )
         {
-          CloudPCHelpers::GetCorrelationId(pvData, (wchar_t *)L"SystemId_boot", v24);
+          CloudPCHelpers::GetCorrelationId(pvData, (wchar_t *)L"SystemId_boot", v22);
           wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_DedicatedCloudOnly>::ReportUsage(
             `wil::Feature<__WilFeatureTraits_Feature_W365Boot_DedicatedCloudOnly>::GetImpl'::`2'::impl,
             1u);
           NetworkConnectivityLevel = 0;
-          v41 = (RTL_SRWLOCK *)winrt::hstring::c_str((winrt::hstring *)&v38);
+          v39 = (RTL_SRWLOCK *)winrt::hstring::c_str((winrt::hstring *)&v36);
           BootToCloudModeType = CloudPCHelpers::GetBootToCloudModeType();
-          LODWORD(v37) = 1;
+          LODWORD(v35) = 1;
           CloudPCTelemetryCore::CPCProviderAppClose<unsigned int,unsigned int,unsigned short (&)[260],unsigned short const *,bool &,enum CloudPCTelemetryCore::SourceOfDisconnect>(
-            (int *)&v37,
+            (int *)&v35,
             &BootToCloudModeType,
             pvData,
-            (const WCHAR **)&v41,
-            v34,
+            (const WCHAR **)&v39,
+            v32,
             &NetworkConnectivityLevel);
         }
       }
@@ -262,136 +257,136 @@ LABEL_17:
         {
           if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_EPDA>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_EPDA>::GetImpl'::`2'::impl) )
           {
-            v26 = (_QWORD *)std::unordered_map<winrt::hstring,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>::at(
+            v24 = (_QWORD *)std::unordered_map<winrt::hstring,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>::at(
                               &this[9].Ptr,
-                              (__int64 *)&v38);
-            std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(&v46, v26);
-            if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::State(v46) == 98 )
+                              (__int64 *)&v36);
+            std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(&v44, v24);
+            if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::State(v44) == 98 )
             {
               *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::operator->(
-                            &v40,
-                            (__int64 *)&v41)
+                            &v38,
+                            (__int64 *)&v39)
                        + 309) = 1;
-              tip2::test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((volatile signed __int32 **)&v41);
-              tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)&v40);
-              if ( v47 )
+              tip2::test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((volatile signed __int32 **)&v39);
+              tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)&v38);
+              if ( v45 )
               {
-                std::_Ref_count_base::_Decref(v47);
+                std::_Ref_count_base::_Decref(v45);
               }
-              winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);
-              winrt::handle_type<winrt::impl::hstring_traits>::close(&v38);
-              wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v36);
-              winrt::handle_type<winrt::impl::hstring_traits>::close(&v42);
-              if ( v44[1] )
+              winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v33);
+              winrt::handle_type<winrt::impl::hstring_traits>::close(&v36);
+              wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v34);
+              winrt::handle_type<winrt::impl::hstring_traits>::close(&v40);
+              if ( v42[1] )
               {
-                std::_Ref_count_base::_Decref(v44[1]);
+                std::_Ref_count_base::_Decref(v42[1]);
               }
               goto LABEL_17;
             }
-            if ( v47 )
+            if ( v45 )
             {
-              std::_Ref_count_base::_Decref(v47);
+              std::_Ref_count_base::_Decref(v45);
             }
           }
-          CloudPCHelpers::GetCorrelationId(pvData, (wchar_t *)L"SystemId_boot", v25);
+          CloudPCHelpers::GetCorrelationId(pvData, (wchar_t *)L"SystemId_boot", v23);
           CloudPCTelemetryCore::W365Crash<unsigned short (&)[260]>(pvData);
         }
         else
         {
-          LODWORD(v37) = 2;
-          v34[0] = 0;
-          v41 = (RTL_SRWLOCK *)winrt::hstring::c_str((winrt::hstring *)&v38);
-          v46 = (RTL_SRWLOCK *)winrt::hstring::c_str((winrt::hstring *)&v42);
+          LODWORD(v35) = 2;
+          v32[0] = 0;
+          v39 = (RTL_SRWLOCK *)winrt::hstring::c_str((winrt::hstring *)&v36);
+          v44 = (RTL_SRWLOCK *)winrt::hstring::c_str((winrt::hstring *)&v40);
           BootToCloudModeType = 0;
           NetworkConnectivityLevel = winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode();
           CloudPCTelemetryCore::CPCProviderAppClose<unsigned int,int,unsigned short const *,unsigned short const *,bool,enum CloudPCTelemetryCore::SourceOfDisconnect>(
             &NetworkConnectivityLevel,
             &BootToCloudModeType,
-            (const WCHAR **)&v46,
-            (const WCHAR **)&v41,
-            v34,
-            (int *)&v37);
+            (const WCHAR **)&v44,
+            (const WCHAR **)&v39,
+            v32,
+            (int *)&v35);
         }
-        v27 = this[5].Ptr;
-        v28 = *(void (__fastcall **)(PVOID, __int64))(*(_QWORD *)v27 + 40LL);
-        v29 = std::unordered_map<winrt::hstring,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>::at(
+        v25 = this[5].Ptr;
+        v26 = *(void (__fastcall **)(PVOID, __int64))(*(_QWORD *)v25 + 40LL);
+        v27 = std::unordered_map<winrt::hstring,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>::at(
                 &this[9].Ptr,
-                (__int64 *)&v38);
-        v28(v27, v29);
+                (__int64 *)&v36);
+        v26(v25, v27);
       }
-      v30 = (unsigned __int8 *)std::wstring::wstring((__int64)&v46, (__int64 *)&v38);
+      v28 = (unsigned __int8 *)std::wstring::wstring((__int64)&v44, (__int64 *)&v36);
       std::_Hash<std::_Umap_traits<std::wstring,std::unordered_map<enum winrt::Windows::Internal::Shell::CloudPCState,unsigned int>,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,std::unordered_map<enum winrt::Windows::Internal::Shell::CloudPCState,unsigned int>>>,0>>::_Erase<std::wstring>(
-        v31,
-        v30);
-      std::wstring::_Tidy_deallocate((__int64)&v46);
+        v29,
+        v28);
+      std::wstring::_Tidy_deallocate((__int64)&v44);
     }
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v35);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v33);
   }
   else
   {
     *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::operator->(
-                  &v40,
-                  (__int64 *)&v46)
+                  &v38,
+                  (__int64 *)&v44)
              + 308) = 1;
-    tip2::test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((volatile signed __int32 **)&v46);
+    tip2::test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_data_control<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((volatile signed __int32 **)&v44);
   }
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v38);
-  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v36);
-  if ( !v44[0] )
+  winrt::handle_type<winrt::impl::hstring_traits>::close(&v36);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v34);
+  if ( !v42[0] )
   {
     goto LABEL_50;
   }
   if ( (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSystemDataModel::GetCloudPCMode() )
   {
-    wil::AcquireSRWLockExclusive(&v41, this + 7);
-    v33 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-            (__int64 *)v44[0],
-            (__int64 *)&v46);
+    wil::AcquireSRWLockExclusive(&v39, this + 7);
+    v31 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
+            (__int64 *)v42[0],
+            (__int64 *)&v44);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-      (__int64 **)v33,
-      &v36);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v46);
+      (__int64 **)v31,
+      &v34);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v44);
     std::_Hash<std::_Umap_traits<winrt::hstring,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>>,0>>::_Erase<winrt::hstring>(
       &this[9].Ptr,
-      (__int64 *)&v36);
-    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v36);
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v41);
+      (__int64 *)&v34);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v34);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v39);
 LABEL_50:
-    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)&v40);
-    winrt::handle_type<winrt::impl::hstring_traits>::close(&v42);
-    if ( v44[1] )
+    tip2::tip_test<tip2::details::merged_data<_tip_GamingPostureControllerStateChangeTest,_tip_GamingPostureControllerStateChangeTest>>::complete((__int64 *)&v38);
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v40);
+    if ( v42[1] )
     {
-      std::_Ref_count_base::_Decref(v44[1]);
+      std::_Ref_count_base::_Decref(v42[1]);
     }
     goto LABEL_52;
   }
-  if ( !winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::IsTransitionScreenShown((RTL_SRWLOCK *)v44[0])
-    || (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenType((RTL_SRWLOCK *)v44[0]) != 3 )
+  if ( !winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::IsTransitionScreenShown((RTL_SRWLOCK *)v42[0])
+    || (unsigned int)winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::TransitionScreenType((RTL_SRWLOCK *)v42[0]) != 3 )
   {
-    wil::AcquireSRWLockExclusive(&v41, this + 7);
-    v32 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
-            (__int64 *)v44[0],
-            (__int64 *)&v46);
+    wil::AcquireSRWLockExclusive(&v39, this + 7);
+    v30 = winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation::RemoteDesktopProviderInfo(
+            (__int64 *)v42[0],
+            (__int64 *)&v44);
     winrt::impl::consume_Windows_Internal_Shell_TaskGroups_ITaskGroupDataSourceAdapterStatics<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupDataSourceAdapterStatics>::CreateInstanceAsync(
-      (__int64 **)v32,
-      &v36);
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v46);
+      (__int64 **)v30,
+      &v34);
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v44);
     std::_Hash<std::_Umap_traits<winrt::hstring,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>,std::_Uhash_compare<winrt::hstring,std::hash<winrt::hstring>,std::equal_to<winrt::hstring>>,std::allocator<std::pair<winrt::hstring const,std::shared_ptr<winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation>>>,0>>::_Erase<winrt::hstring>(
       &this[9].Ptr,
-      (__int64 *)&v36);
-    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v36);
-    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v41);
+      (__int64 *)&v34);
+    winrt::handle_type<winrt::impl::hstring_traits>::close((volatile signed __int32 **)&v34);
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v39);
   }
   (*(void (__fastcall **)(PVOID, winrt::Windows::Internal::Shell::implementation::RemoteSessionInformation **, volatile signed __int32 **))(*(_QWORD *)this[5].Ptr + 32LL))(
     this[5].Ptr,
-    v44,
-    &v42);
-  winrt::handle_type<winrt::impl::hstring_traits>::close(&v42);
-  if ( v44[1] )
+    v42,
+    &v40);
+  winrt::handle_type<winrt::impl::hstring_traits>::close(&v40);
+  if ( v42[1] )
   {
-    std::_Ref_count_base::_Decref(v44[1]);
+    std::_Ref_count_base::_Decref(v42[1]);
   }
 LABEL_52:
-  tip2::test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((__int64)v45);
-  wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>(&v40);
+  tip2::test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>::~test_watcher<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>>((__int64)v43);
+  wil::com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_DeactivateRemoteDesktopTipTest,_tip_DeactivateRemoteDesktopTipTest>,wil::err_returncode_policy>(&v38);
 }

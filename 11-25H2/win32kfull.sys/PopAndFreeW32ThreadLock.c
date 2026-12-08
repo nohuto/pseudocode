@@ -84,7 +84,7 @@ void __fastcall PopAndFreeW32ThreadLock(_QWORD *a1, __int64 a2)
     }
     else if ( (char *)v6 == (char *)FreeQEntry )
     {
-      FreeQEntry(v5);
+      FreeQEntry(v5, (__int64)FreeQEntry);
     }
     else if ( (char *)v6 == (char *)DereferenceKernelStack )
     {

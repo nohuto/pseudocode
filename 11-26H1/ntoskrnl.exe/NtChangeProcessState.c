@@ -27,7 +27,7 @@ NTSTATUS NtChangeProcessState(
   char PreviousMode; // bp
   int v10; // eax
   unsigned __int64 *v11; // rdi
-  unsigned int v12; // edx
+  int v12; // edx
   int v13; // eax
   struct _KLOCK_ENTRIES *v14; // r9
   _DWORD *v15; // r14
@@ -55,7 +55,7 @@ NTSTATUS NtChangeProcessState(
   PreviousMode = KeGetCurrentThread()->PreviousMode;
   v10 = ObpReferenceObjectByHandleWithTag(
           (ULONG_PTR)ProcessStateChangeHandle,
-          1u,
+          1,
           PspProcessStateChangeType,
           PreviousMode,
           'cPsP',

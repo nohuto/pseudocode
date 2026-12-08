@@ -69,7 +69,7 @@ char __fastcall COverlayContext::HasOverlappingCornerRects(__int64 a1, __int64 *
         {
           v22 = 0LL;
           CMILMatrix::Transform2DBoundsHelper<0>((__int64)MonitorTransform + 152, v13, (float *)&v22);
-          if ( CCornerRects::DoesIntersect((const struct D2D_RECT_F *)(a1 + 160), (__int64)&v22) )
+          if ( CCornerRects::DoesIntersect((const struct D2D_RECT_F *)(a1 + 160)) )
           {
 LABEL_32:
             if ( (Microsoft_Windows_Dwm_CoreEnableBits & 0x200) != 0 )
@@ -105,7 +105,7 @@ LABEL_32:
         && v20[2] > *(float *)(a1 + 144)
         && *(float *)(a1 + 156) > v20[1]
         && v20[3] > *(float *)(a1 + 148)
-        && CCornerRects::DoesIntersect((const struct D2D_RECT_F *)(v17 + 160), (__int64)&v22) )
+        && CCornerRects::DoesIntersect((const struct D2D_RECT_F *)(v17 + 160)) )
       {
         goto LABEL_32;
       }

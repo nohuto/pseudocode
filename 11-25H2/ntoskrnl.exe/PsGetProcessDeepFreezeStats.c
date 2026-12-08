@@ -20,7 +20,7 @@ unsigned __int64 __fastcall PsGetProcessDeepFreezeStats(__int64 a1, _QWORD *a2)
   CurrentThread = KeGetCurrentThread();
   v3 = (signed __int64 *)(a1 + 456);
   --CurrentThread->KernelApcDisable;
-  v6 = KeAbPreAcquire(a1 + 456, 0LL, 0LL);
+  v6 = KeAbPreAcquire(a1 + 456, 0LL);
   if ( _InterlockedCompareExchange64(v3, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v3, 0, v6, (__int64)v3);

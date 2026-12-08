@@ -63,16 +63,7 @@ LABEL_17:
     if ( v8 < v13 + *((_QWORD *)v9 + 8) - v14 && v7 != (*((_QWORD *)v9 + 5) & 0x7FFFFFFFFFFFFFFFLL) )
     {
       WdLogSingleEntry4(1LL, v14, *((_QWORD *)v9 + 8), *((_QWORD *)v9 + 5), v7);
-      DxgkLogInternalTriageEvent(
-        v15,
-        0x40000LL,
-        v16,
-        (__int64)L"Attempt to map a different protection to a range with unique driver protection. Start: 0x%I64x End: 0x%"
-                  "I64x Protection: 0x%I64x New protection: 0x%I64x",
-        *((_QWORD *)v9 + 7),
-        *((_QWORD *)v9 + 8),
-        *((_QWORD *)v9 + 5),
-        v7);
+      DxgkLogInternalTriageEvent(v15, 0x40000LL, v16);
       v11 = -1073741811;
       goto LABEL_4;
     }

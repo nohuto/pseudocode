@@ -18,28 +18,25 @@ void __fastcall InteractionSourceManager::ReconfigureAllManipulations(Interactio
   _QWORD *i; // rbx
   int v4; // edi
   CChainingHelper *v5; // rbp
-  __int64 v6; // rdx
-  __int64 v7; // r8
-  __int64 v8; // r9
-  _QWORD v9[7]; // [rsp+20h] [rbp-38h] BYREF
-  __int64 v10; // [rsp+60h] [rbp+8h] BYREF
-  __int64 v11; // [rsp+68h] [rbp+10h] BYREF
+  _QWORD v6[7]; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v7; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+68h] [rbp+10h] BYREF
 
   v1 = (_QWORD *)*((_QWORD *)this + 2);
   for ( i = (_QWORD *)*v1; i != v1; i = (_QWORD *)*i )
   {
     v4 = 0;
     v5 = (CChainingHelper *)i[3];
-    v11 = i[2];
-    v10 = *(_QWORD *)this;
-    v9[0] = &v10;
-    v9[2] = &v11;
-    v9[1] = v5;
+    v8 = i[2];
+    v7 = *(_QWORD *)this;
+    v6[0] = &v7;
+    v6[2] = &v8;
+    v6[1] = v5;
     do
     {
-      lambda_f87cc9cbc192fb07b4c8cbee31a42eb9_::operator()((__int64)v9, v4++);
+      lambda_f87cc9cbc192fb07b4c8cbee31a42eb9_::operator()((__int64)v6, v4++);
     }
     while ( v4 < 3 );
-    CChainingHelper::UpdateConfigurationIfDirty(v5, v6, v7, v8);
+    CChainingHelper::UpdateConfigurationIfDirty(v5);
   }
 }

@@ -19,7 +19,7 @@ __int64 NtUserWaitMessage()
   EnterCrit(0LL, 0LL);
   if ( *(int *)(*(_QWORD *)(gptiCurrent + 456LL) + 28LL) > 0 )
   {
-    v0 = ClientWaitMessageExMPH(15615, 0LL);
+    v0 = ClientWaitMessageExMPH(15615, 0);
   }
   else
   {

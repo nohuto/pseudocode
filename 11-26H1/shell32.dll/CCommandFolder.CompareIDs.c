@@ -15,55 +15,53 @@ __int64 __fastcall CCommandFolder::CompareIDs(
         const struct _ITEMIDLIST_RELATIVE *a4)
 {
   unsigned int v4; // r8d
-  __int64 v5; // rdx
-  __int64 v6; // r8
+  unsigned __int16 *v5; // r10
+  __int64 v6; // r9
   unsigned __int16 *v7; // r10
-  __int64 v8; // r9
-  unsigned __int16 *v9; // r10
-  __int64 v10; // rdx
-  __int64 v11; // rcx
-  __int64 v12; // r9
-  __int64 v13; // r10
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // r9
+  __int64 v11; // r10
+  __int64 v12; // rax
+  unsigned int v13; // ecx
   __int64 v14; // rax
-  unsigned int v15; // ecx
-  __int64 v16; // rax
 
   if ( a2 == 0x10000000 )
   {
-    CItemIDFactory<COMMANDITEM,117842473>::_IsValid((unsigned __int16 *)a3, 0x10000000LL, 2147942487LL);
-    v9 = CItemIDFactory<COMMANDITEM,117842473>::_IsValid(v7, v5, v6);
-    if ( (-(__int64)(v8 != 0) & (v8 + 14)) != 0 && ((unsigned __int64)(v9 + 7) & -(__int64)(v9 != 0LL)) != 0 )
+    CItemIDFactory<COMMANDITEM,117842473>::_IsValid((unsigned __int16 *)a3);
+    v7 = CItemIDFactory<COMMANDITEM,117842473>::_IsValid(v5);
+    if ( (-(__int64)(v6 != 0) & (v6 + 14)) != 0 && ((unsigned __int64)(v7 + 7) & -(__int64)(v7 != 0LL)) != 0 )
     {
-      v10 = (__int64)(v9 + 9);
-      v11 = v8 + 18;
-      if ( !v9 )
+      v8 = (__int64)(v7 + 9);
+      v9 = v6 + 18;
+      if ( !v7 )
       {
-        v10 = 4LL;
+        v8 = 4LL;
       }
-      if ( !v8 )
+      if ( !v6 )
       {
-        v11 = 4LL;
+        v9 = 4LL;
       }
-      if ( _((_QWORD *)v11, (_QWORD *)v10) )
+      if ( _((_QWORD *)v9, (_QWORD *)v8) )
       {
         return 0;
       }
       else
       {
-        v14 = v13 + 34;
-        if ( !v13 )
+        v12 = v11 + 34;
+        if ( !v11 )
+        {
+          v12 = 20LL;
+        }
+        v13 = *(_DWORD *)v12;
+        v14 = v10 + 34;
+        if ( !v10 )
         {
           v14 = 20LL;
         }
-        v15 = *(_DWORD *)v14;
-        v16 = v12 + 34;
-        if ( !v12 )
+        if ( v13 != *(_DWORD *)v14 )
         {
-          v16 = 20LL;
-        }
-        if ( v15 != *(_DWORD *)v16 )
-        {
-          return v15 < *(_DWORD *)v16 ? 1 : -1;
+          return v13 < *(_DWORD *)v14 ? 1 : -1;
         }
       }
     }

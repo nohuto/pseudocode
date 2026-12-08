@@ -40,9 +40,7 @@ __int64 __fastcall WheapInitErrorReportDeviceDriver(unsigned int a1, _QWORD *a2)
   {
     v6 = (__int64)(ErrorSource + 31);
   }
-  if ( !WheapErrDescIsDeviceDriver(
-          (unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL),
-          (__int64)(ErrorSource + 12))
+  if ( !WheapErrDescIsDeviceDriver((unsigned __int64)(ErrorSource + 12) & -(__int64)(ErrorSource != 0LL))
     || (v8 = *(_DWORD *)v6, *(_DWORD *)v6 == -1) )
   {
     Entry.Header.Id = WheaEventLogEntryIdDrvErrSrcInvalid;

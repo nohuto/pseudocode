@@ -26,7 +26,7 @@ __int64 __fastcall IPSecTaskOffloadDeleteSa(
   __int64 v8; // r13
   __int64 v9; // r15
   __int64 v10; // rbp
-  __int64 v11; // rdx
+  int v11; // edx
   __int64 RefedProviderContext; // rax
   __int64 v13; // rdi
   __int64 v14; // rbx
@@ -87,7 +87,7 @@ __int64 __fastcall IPSecTaskOffloadDeleteSa(
     }
     goto LABEL_34;
   }
-  v11 = 0LL;
+  v11 = 0;
 LABEL_14:
   RefedProviderContext = IPSecGetRefedProviderContext((__int64)a1, v11);
   v13 = RefedProviderContext;

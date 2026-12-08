@@ -37,7 +37,7 @@ struct D2DVector3 *__fastcall D3DXVec3TransformCoord(
                + *((float *)a3 + 12);
   *((float *)a1 + 1) = v3;
   *((float *)a1 + 2) = v4;
-  if ( !WithinEpsilon_0(v5, 1.0, (__int64)a3) )
+  if ( !WithinEpsilon_0(v5, 1.0) )
   {
     *v6 = v7 * (float)(1.0 / v5);
     v6[1] = v8 * (float)(1.0 / v5);

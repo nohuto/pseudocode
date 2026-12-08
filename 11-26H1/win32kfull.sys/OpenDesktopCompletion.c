@@ -14,36 +14,33 @@ __int64 __fastcall OpenDesktopCompletion(__int64 a1, __int64 a2, char a3)
   __int64 CurrentProcessWin32Process; // rax
   __int64 v7; // rdx
   __int64 v8; // rcx
-  __int64 v9; // r8
-  __int64 v10; // r9
-  PEPROCESS *v11; // rdi
-  __int64 v12; // rsi
-  HANDLE v14; // rbx
+  PEPROCESS *v9; // rdi
+  __int64 v10; // rsi
+  HANDLE v12; // rbx
   int ProcessLuid; // ebx
-  __int64 v16; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v14; // [rsp+40h] [rbp+8h] BYREF
 
   CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(a1);
-  v11 = (PEPROCESS *)CurrentProcessWin32Process;
+  v9 = (PEPROCESS *)CurrentProcessWin32Process;
   if ( CurrentProcessWin32Process )
   {
-    v10 = -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
-    v11 = (PEPROCESS *)(v10 & CurrentProcessWin32Process);
+    v9 = (PEPROCESS *)(-(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL) & CurrentProcessWin32Process);
   }
-  v12 = *(_QWORD *)(a1 + 40);
-  if ( (*(_DWORD *)(v12 + 32) & 2) == 0 )
+  v10 = *(_QWORD *)(a1 + 40);
+  if ( (*(_DWORD *)(v10 + 32) & 2) == 0 )
   {
     return (unsigned int)SetHandleFlag(a2, 0LL, a3 & 1) != 0 ? 0x40000000 : -1073741801;
   }
-  v14 = *(HANDLE *)(W32GetUserSessionState(v8, v7, v9, v10) + 64672);
-  if ( PsGetProcessId(*v11) == v14 )
+  v12 = *(HANDLE *)(W32GetUserSessionState(v8, v7) + 64672);
+  if ( PsGetProcessId(*v9) == v12 )
   {
     return (unsigned int)SetHandleFlag(a2, 0LL, a3 & 1) != 0 ? 0x40000000 : -1073741801;
   }
-  v16 = 0LL;
-  ProcessLuid = GetProcessLuid(0LL, (__int64)&v16);
+  v14 = 0LL;
+  ProcessLuid = GetProcessLuid(0LL, (__int64)&v14);
   if ( ProcessLuid >= 0 )
   {
-    if ( v16 == *(_QWORD *)(v12 + 144) )
+    if ( v14 == *(_QWORD *)(v10 + 144) )
     {
       ProcessLuid = -1073741205;
       goto LABEL_9;

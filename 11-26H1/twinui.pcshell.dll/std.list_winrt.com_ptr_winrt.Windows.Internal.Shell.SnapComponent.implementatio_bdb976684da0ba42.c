@@ -9,29 +9,26 @@
  */
 
 void __fastcall std::list<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>>::~list<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>>(
-        void **a1,
-        __int64 a2,
-        __int64 a3)
+        void **a1)
 {
-  _QWORD ***v3; // rdx
-  _QWORD **v5; // rdx
-  _QWORD *v6; // rbx
+  _QWORD ***v1; // rdx
+  _QWORD **v3; // rdx
+  _QWORD *v4; // rbx
 
-  v3 = (_QWORD ***)*a1;
+  v1 = (_QWORD ***)*a1;
   **((_QWORD **)*a1 + 1) = 0LL;
-  v5 = *v3;
-  if ( v5 )
+  v3 = *v1;
+  if ( v3 )
   {
     do
     {
-      v6 = *v5;
+      v4 = *v3;
       std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>::_Freenode<std::allocator<std::_List_node<winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>,void *>>>(
         (__int64)a1,
-        v5,
-        a3);
-      v5 = (_QWORD **)v6;
+        v3);
+      v3 = (_QWORD **)v4;
     }
-    while ( v6 );
+    while ( v4 );
   }
   std::_Deallocate<16>(*a1, (struct std::nothrow_t *)0x18);
 }

@@ -18,13 +18,12 @@ __int64 __fastcall KeyboardHosting::TextUIController::PositionNewTypeHostWindow(
   HWND v3; // rcx
   unsigned int v6; // ebx
   __int64 v7; // rdx
-  __int64 v9; // rdx
-  const char *v10; // r9
-  unsigned int v11; // eax
+  const char *v9; // r9
+  unsigned int v10; // eax
   float top; // xmm1_4
-  __m128i v13; // xmm0
-  LONG v14; // eax
-  __int128 v15; // [rsp+40h] [rbp-18h] BYREF
+  __m128i v12; // xmm0
+  LONG v13; // eax
+  __int128 v14; // [rsp+40h] [rbp-18h] BYREF
   wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
 
   v3 = (HWND)*((_QWORD *)a2 + 10);
@@ -52,16 +51,16 @@ LABEL_3:
              retaddr,
              (void *)0x377,
              (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\textuicontroller.cpp",
-             v10);
+             v9);
   }
-  v11 = a3->right - a3->left;
+  v10 = a3->right - a3->left;
   top = (float)a3->top;
-  *(float *)&v15 = (float)a3->left;
-  v13 = _mm_cvtsi32_si128(v11);
-  v14 = a3->bottom - a3->top;
-  *((float *)&v15 + 1) = top;
-  DWORD2(v15) = _mm_cvtepi32_ps(v13).m128_u32[0];
-  *((float *)&v15 + 3) = (float)v14;
-  TouchKeyboardExperienceTelemetryLogger::HostedPosSet<Windows::Foundation::Rect>(&v15, v9);
+  *(float *)&v14 = (float)a3->left;
+  v12 = _mm_cvtsi32_si128(v10);
+  v13 = a3->bottom - a3->top;
+  *((float *)&v14 + 1) = top;
+  DWORD2(v14) = _mm_cvtepi32_ps(v12).m128_u32[0];
+  *((float *)&v14 + 3) = (float)v13;
+  TouchKeyboardExperienceTelemetryLogger::HostedPosSet<Windows::Foundation::Rect>(&v14);
   return 0LL;
 }

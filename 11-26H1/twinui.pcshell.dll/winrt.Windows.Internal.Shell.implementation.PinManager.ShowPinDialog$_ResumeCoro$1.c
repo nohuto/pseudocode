@@ -34,19 +34,18 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Sho
   __int64 v3; // rsi
   WCHAR *v4; // rax
   _QWORD *v5; // rax
-  __int64 v6; // r8
-  _QWORD *v7; // rax
-  __int64 v8; // r10
-  __int64 *v9; // rax
-  const struct winrt::impl::slim_source_location *v10; // rax
-  __int64 *v11; // r14
-  std::_Ref_count_base *v12; // rcx
-  WCHAR *v13; // rax
-  __int64 v14; // rdx
-  std::_Ref_count_base *v15; // rcx
+  _QWORD *v6; // rax
+  __int64 v7; // r10
+  __int64 *v8; // rax
+  const struct winrt::impl::slim_source_location *v9; // rax
+  __int64 *v10; // r14
+  std::_Ref_count_base *v11; // rcx
+  WCHAR *v12; // rax
+  __int64 v13; // rdx
+  std::_Ref_count_base *v14; // rcx
   _BYTE pExceptionObject[24]; // [rsp+48h] [rbp-80h] BYREF
-  __int64 v17; // [rsp+60h] [rbp-68h]
-  __int64 v18; // [rsp+68h] [rbp-60h]
+  __int64 v16; // [rsp+60h] [rbp-68h]
+  __int64 v17; // [rsp+68h] [rbp-60h]
 
   v2 = a1 + 8;
   switch ( *(_WORD *)(a1 + 8) )
@@ -65,23 +64,22 @@ void __fastcall winrt::Windows::Internal::Shell::implementation::PinManager::Sho
       v5 = std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
              (_QWORD *)(a1 + 32),
              (_QWORD *)(a1 + 336));
-      LOBYTE(v6) = (_BYTE)v6 == 0;
-      anonymous_namespace_::GetPinRequestPromptContent(a1 + 48, (_QWORD **)v5, v6);
+      anonymous_namespace_::GetPinRequestPromptContent(a1 + 48, (_QWORD **)v5);
       winrt::impl::root_implements<SharedDesktopBackgroundVisualHost,winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider>::get_weak<SharedDesktopBackgroundVisualHost>(
         (volatile signed __int64 *)(v3 + 48),
         (_QWORD *)(a1 + 160));
-      v7 = std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
+      v6 = std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
              (_QWORD *)(a1 + 168),
              (_QWORD *)(a1 + 336));
-      v9 = anonymous_namespace_::PinConsentPromptManager::RequestPinConsent(v8, (__int64 *)(a1 + 184), v7, a1 + 48);
+      v8 = anonymous_namespace_::PinConsentPromptManager::RequestPinConsent(v7, (__int64 *)(a1 + 184), v6, a1 + 48);
       if ( *(_DWORD *)(a1 - 16) == 2 )
       {
-        v10 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 280);
-        winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)pExceptionObject, v10);
+        v9 = (const struct winrt::impl::slim_source_location *)winrt::impl::slim_source_location::current(a1 + 280);
+        winrt::hresult_canceled::hresult_canceled((winrt::hresult_canceled *)pExceptionObject, v9);
         throw (winrt::hresult_canceled *)pExceptionObject;
       }
       *(_QWORD *)(a1 + 192) = 0LL;
-      *(_QWORD *)(a1 + 200) = v9;
+      *(_QWORD *)(a1 + 200) = v8;
       *(_QWORD *)(a1 + 208) = 0LL;
       *(_BYTE *)(a1 + 216) = 1;
       *(_WORD *)v2 = 4;
@@ -99,7 +97,7 @@ LABEL_9:
         (winrt *)(a1 + 224));
       winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 192));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 184));
-      v11 = (__int64 *)(a1 + 160);
+      v10 = (__int64 *)(a1 + 160);
       winrt::weak_ref<winrt::Windows::Internal::Shell::implementation::PinManager>::get(
         (__int64 *)(a1 + 160),
         (struct IUnknown *)(a1 + 232));
@@ -107,32 +105,32 @@ LABEL_9:
       {
         goto LABEL_18;
       }
-      v18 = *(_QWORD *)(a1 + 224);
-      if ( v18
+      v17 = *(_QWORD *)(a1 + 224);
+      if ( v17
         && winrt::impl::consume_WindowsUdk_UI_Shell_IWebSearchProvider<winrt::WindowsUdk::UI::Shell::IWebSearchProvider>::IsSystemProvided((__int64 *)(a1 + 224)) )
       {
-        v12 = (std::_Ref_count_base *)std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
+        v11 = (std::_Ref_count_base *)std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
                                         (_QWORD *)(a1 + 240),
                                         (_QWORD *)(a1 + 336))[1];
-        if ( v12 )
+        if ( v11 )
         {
-          std::_Ref_count_base::_Decref(v12);
+          std::_Ref_count_base::_Decref(v11);
         }
         *(_BYTE *)(a1 - 8) = 1;
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)(a1 + 232));
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 224));
-        v17 = *v11;
-        if ( v17 )
+        v16 = *v10;
+        if ( v16 )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)(a1 + 160));
         }
       }
       else
       {
-        v13 = (WCHAR *)std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
+        v12 = (WCHAR *)std::shared_ptr<KeyboardHosting::TextUIViewInfo>::shared_ptr<KeyboardHosting::TextUIViewInfo>(
                          (_QWORD *)(a1 + 256),
                          (_QWORD *)(*(_QWORD *)(a1 + 304) + 320LL));
-        PinHistory::HandlePinRejected(*(_QWORD *)(v2 + 320) + 128LL, v13);
+        PinHistory::HandlePinRejected(*(_QWORD *)(v2 + 320) + 128LL, v12);
 LABEL_18:
         if ( *(_QWORD *)(a1 + 232) )
         {
@@ -140,8 +138,8 @@ LABEL_18:
         }
         *(_BYTE *)(a1 - 8) = 0;
         winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 224));
-        v17 = *v11;
-        if ( v17 )
+        v16 = *v10;
+        if ( v16 )
         {
           winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)(a1 + 160));
         }
@@ -151,14 +149,14 @@ LABEL_18:
       *(_WORD *)v2 = 0;
       if ( !winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,winrt::Windows::Internal::Shell::DragDropSimulator::implementation::DragDropSimulatorComponent *,winrt::Windows::Foundation::IInspectable const &,enum winrt::Windows::Internal::Shell::DragDropSimulator::DragDropSimulatorDropPoint,bool>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::final_suspend_awaiter::await_suspend(
               (__int64 *)(a1 + 272),
-              v14) )
+              v13) )
       {
 LABEL_23:
         winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::WindowsTracker *,winrt::Windows::UI::WindowId>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>::~promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,winrt::Windows::Internal::Shell::implementation::WindowsTracker *,winrt::Windows::UI::WindowId>::promise_type,winrt::Windows::Foundation::IAsyncAction,void>(a1 - 112);
-        v15 = *(std::_Ref_count_base **)(a1 + 344);
-        if ( v15 )
+        v14 = *(std::_Ref_count_base **)(a1 + 344);
+        if ( v14 )
         {
-          std::_Ref_count_base::_Decref(v15);
+          std::_Ref_count_base::_Decref(v14);
         }
         if ( *(_WORD *)(a1 + 10) )
         {
@@ -169,8 +167,8 @@ LABEL_23:
     case 5:
       winrt::cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>::~cancellable_awaiter<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<unsigned int>,1>>((winrt::cancellable_promise **)(a1 + 192));
       winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a1 + 184));
-      v17 = *(_QWORD *)(a1 + 160);
-      if ( v17 )
+      v16 = *(_QWORD *)(a1 + 160);
+      if ( v16 )
       {
         winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref((__int64 *)(a1 + 160));
       }

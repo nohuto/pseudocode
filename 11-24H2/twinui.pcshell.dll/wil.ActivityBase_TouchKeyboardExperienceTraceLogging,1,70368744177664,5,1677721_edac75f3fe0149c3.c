@@ -19,7 +19,6 @@ void __fastcall wil::ActivityBase<TouchKeyboardExperienceTraceLogging,1,70368744
         __int64 a1)
 {
   const struct _tlgProvider_t *v2; // rax
-  __int64 v3; // r8
 
   wil::details::shared_buffer::reset((volatile signed __int32 **)(a1 + 232));
   wil::details::StoredCallContextInfo::ClearMessage((wil::details::StoredCallContextInfo *)(a1 + 40));
@@ -27,7 +26,7 @@ void __fastcall wil::ActivityBase<TouchKeyboardExperienceTraceLogging,1,70368744
   {
     *(_DWORD *)a1 = 2;
     v2 = TouchKeyboardExperienceTraceLogging::Provider();
-    _tlgWriteActivityAutoStop<70368744177664,5>(v2, a1 + 8, v3);
+    _tlgWriteActivityAutoStop<70368744177664,5>(v2, a1 + 8);
   }
   *(_DWORD *)a1 = 3;
 }

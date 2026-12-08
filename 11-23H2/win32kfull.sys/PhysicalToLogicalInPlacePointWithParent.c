@@ -36,9 +36,9 @@ __int64 __fastcall PhysicalToLogicalInPlacePointWithParent(const struct tagWND *
         v9 = 1.0 / v7[5];
         if ( a3 )
         {
-          v10 = FixedPointSubPixel(*a3, (__int64)v7);
+          v10 = FixedPointSubPixel(*a3);
           *a2 = (int)(float)((float)((float)(v10 + (float)*a2) - *(float *)(v11 + 48)) * v8);
-          v12 = FixedPointSubPixel(a3[1], v11);
+          v12 = FixedPointSubPixel(a3[1]);
           result = (unsigned int)(int)(float)((float)((float)(v12 + (float)a2[1]) - *(float *)(v13 + 52)) * v9);
         }
         else

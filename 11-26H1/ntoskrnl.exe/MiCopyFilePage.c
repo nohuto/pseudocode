@@ -23,7 +23,7 @@ struct _KPRCB *__fastcall MiCopyFilePage(__int64 a1, __int64 a2, int a3)
   MiGetPteMappingSet(0LL, 2LL, &v9);
   PteFromCopyList = MiGetPteFromCopyList((unsigned int *)&v9, a1, a2);
   v7 = (__int64)(PteFromCopyList << 25) >> 16;
-  KeCopyPageNoOverride(v7, v7 + 4096, 1LL);
+  KeCopyPageNoOverride(v7, v7 + 4096);
   if ( a3 )
   {
     MiPersistVa((void *)v7);

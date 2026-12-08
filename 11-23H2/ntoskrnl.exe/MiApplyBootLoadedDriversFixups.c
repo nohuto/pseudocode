@@ -82,7 +82,7 @@ __int64 __fastcall MiApplyBootLoadedDriversFixups(__int64 a1)
       }
       if ( (unsigned int)RtlIsImageFullyRetpolined(*(void **)(i + 48)) )
       {
-        MiMarkRetpolineBits(*(_QWORD *)(i + 48), *(unsigned int *)(i + 64), 1LL);
+        MiMarkRetpolineBits(*(_QWORD *)(i + 48));
       }
     }
   }
@@ -90,7 +90,7 @@ __int64 __fastcall MiApplyBootLoadedDriversFixups(__int64 a1)
   {
     if ( ((_DWORD)j[13] & 0x1000000) == 0 && !(unsigned int)RtlIsImageFullyRetpolined(j[6]) )
     {
-      MiMarkRetpolineBits((__int64)j[6], *((unsigned int *)j + 16), 0LL);
+      MiMarkRetpolineBits((__int64)j[6]);
     }
   }
 LABEL_2:

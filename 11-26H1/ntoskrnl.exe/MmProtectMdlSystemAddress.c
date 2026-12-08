@@ -32,7 +32,7 @@ NTSTATUS __stdcall MmProtectMdlSystemAddress(PMDL MemoryDescriptorList, ULONG Ne
   int v12; // eax
   BOOL v13; // ecx
   BOOL HasIoTracker; // r13d
-  __int64 v15; // r8
+  int v15; // r8d
   unsigned __int64 v16; // r12
   ULONG_PTR v17; // rax
   unsigned __int64 v18; // rbx
@@ -165,7 +165,7 @@ NTSTATUS __stdcall MmProtectMdlSystemAddress(PMDL MemoryDescriptorList, ULONG Ne
     {
       if ( v18 <= qword_140E2DB60 && ((unsigned __int16)v7 & (*(_QWORD *)(48 * v18 - 0x21FFFFFFFFD8LL) >> 54)) != 0 )
       {
-        ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(v6, 48 * v18 - 0x220000000000LL, v15);
+        ProtectionPfnCompatible = MiMakeProtectionPfnCompatible(v6, 48 * v18 - 0x220000000000LL);
       }
       else
       {

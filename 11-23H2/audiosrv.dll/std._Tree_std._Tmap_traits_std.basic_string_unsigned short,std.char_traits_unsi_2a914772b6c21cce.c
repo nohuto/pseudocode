@@ -16,38 +16,37 @@ __int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_S
         char *a3)
 {
   __int64 v4; // rax
-  __int64 v5; // rcx
-  __int128 v6; // xmm6
-  _QWORD *v7; // rax
-  __int64 v8; // rbx
-  _QWORD v10[4]; // [rsp+20h] [rbp-58h] BYREF
-  __int128 v11; // [rsp+40h] [rbp-38h] BYREF
-  __int64 v12; // [rsp+50h] [rbp-28h]
+  __int128 v5; // xmm6
+  _QWORD *v6; // rax
+  __int64 v7; // rbx
+  _QWORD v9[4]; // [rsp+20h] [rbp-58h] BYREF
+  __int128 v10; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v11; // [rsp+50h] [rbp-28h]
 
   v4 = std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_SELECTION_MODE,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>>,0>>::_Find_hint<std::wstring>(
          a1,
-         (__int64)v10,
+         (__int64)v9,
          a2,
          a3);
-  v6 = *(_OWORD *)v4;
-  v12 = *(_QWORD *)(v4 + 16);
-  v11 = v6;
-  if ( (_BYTE)v12 )
+  v5 = *(_OWORD *)v4;
+  v11 = *(_QWORD *)(v4 + 16);
+  v10 = v5;
+  if ( (_BYTE)v11 )
   {
-    return v11;
+    return v10;
   }
-  std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_SELECTION_MODE,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>>,0>>::_Check_grow_by_1(v5);
-  v7 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>(
-         v10,
+  std::_Tree<std::_Tmap_traits<std::wstring,enum AEC_LOOPBACK_SELECTION_MODE,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>>,0>>::_Check_grow_by_1();
+  v6 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>(
+         v9,
          (__int64)&qword_1801D0098,
          qword_1801D0098,
          (__int64)a3);
-  v8 = v7[1];
-  v7[1] = 0LL;
-  std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>((__int64)v10);
-  v11 = v6;
+  v7 = v6[1];
+  v6[1] = 0LL;
+  std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>,void *>>>((__int64)v9);
+  v10 = v5;
   return std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,enum AEC_LOOPBACK_SELECTION_MODE>>>::_Insert_node(
-           (__int64 **)&qword_1801D0098,
-           (__int64)&v11,
-           v8);
+           &qword_1801D0098,
+           (__int64)&v10,
+           v7);
 }

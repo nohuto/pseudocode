@@ -23,7 +23,6 @@ __int64 MiInitializeSystemPtes()
   unsigned int v4; // ebp
   __int64 v5; // rsi
   __int64 *v6; // rax
-  __int64 v7; // r8
 
   v0 = qword_140C6A5D8;
   AnyMultiplexedVm = MiGetAnyMultiplexedVm(3);
@@ -64,7 +63,7 @@ __int64 MiInitializeSystemPtes()
   {
     return 0LL;
   }
-  MiObtainSystemVa(v4, 13LL, v7);
+  MiObtainSystemVa(v4, 13);
   LODWORD(MiFlags) = MiFlags | 0x40000000;
   qword_140C68588 = 0LL;
   qword_140C685A8 = MiReservePtes((__int64)&qword_140C69A00, 1u);

@@ -74,7 +74,7 @@ __int64 HalpMiscInitializeAmdSfs()
       }
       *(_QWORD *)&v12 = *(_QWORD *)(v1 + 36);
       *((_QWORD *)&v12 + 1) = ContiguousNodeMemory;
-      v2 = PrExtControlOperations(12, (__int64)&v12, 16LL);
+      v2 = PrExtControlOperations(12, (__int64)&v12, 16);
       if ( v2 >= 0 )
       {
         qword_140E00D10 = (__int64)HalpLoadSfsUpdate;

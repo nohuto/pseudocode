@@ -13,9 +13,9 @@
 __int64 __fastcall InetSetAllPortExclusionGrantingParameters(__int64 a1)
 {
   __int64 v2; // rsi
-  unsigned __int16 *v4; // rax
+  __int16 *v4; // rax
   __int16 *v5; // rdi
-  unsigned __int16 v6; // bp
+  __int16 v6; // bp
   int v7; // eax
   __int16 v8; // ax
   unsigned __int16 v9; // r8
@@ -29,7 +29,7 @@ __int64 __fastcall InetSetAllPortExclusionGrantingParameters(__int64 a1)
   {
     return 3221225990LL;
   }
-  v4 = *(unsigned __int16 **)(a1 + 32);
+  v4 = *(__int16 **)(a1 + 32);
   v5 = *(__int16 **)(a1 + 16);
   if ( !v4 )
   {
@@ -66,7 +66,7 @@ __int64 __fastcall InetSetAllPortExclusionGrantingParameters(__int64 a1)
   }
   KeEnterCriticalRegion();
   ExAcquireResourceSharedLite((PERESOURCE)v2, 1u);
-  v11 = InetVerifyExclusionFlags(*(__int64 **)(v2 + 136), v13, v6);
+  v11 = InetVerifyExclusionFlags(*(__int64 **)(v2 + 136), v13);
   ExReleaseResourceLite((PERESOURCE)v2);
   KeLeaveCriticalRegion();
   if ( v11 )

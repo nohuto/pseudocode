@@ -25,21 +25,16 @@ winrt::hstring *__fastcall winrt::Windows::Internal::Shell::implementation::Remo
         __int64 *a2)
 {
   RTL_SRWLOCK **FactoryImplObj; // rax
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  _QWORD *v8; // [rsp+30h] [rbp+8h] BYREF
+  _QWORD *v6; // [rsp+30h] [rbp+8h] BYREF
 
-  FactoryImplObj = (RTL_SRWLOCK **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v8);
+  FactoryImplObj = (RTL_SRWLOCK **)winrt::Windows::Internal::Shell::implementation::GetFactoryImplObj((winrt::Windows::Internal::Shell::implementation *)&v6);
   winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::GetCorrelationId(
     *FactoryImplObj,
     a1,
     a2);
-  if ( v8 )
+  if ( v6 )
   {
-    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(
-      &v8,
-      v5,
-      v6);
+    winrt::com_ptr<winrt::impl::map_impl<unsigned __int64,winrt::hstring,std::map<unsigned __int64,winrt::hstring>,winrt::impl::single_threaded_collection_base>>::unconditional_release_ref(&v6);
   }
   return a1;
 }

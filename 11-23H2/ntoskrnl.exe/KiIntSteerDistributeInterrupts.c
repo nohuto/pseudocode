@@ -51,7 +51,7 @@ __int64 __fastcall KiIntSteerDistributeInterrupts(__int64 a1, __int64 a2, __int6
       v7 = (_QWORD *)(i + 176);
       if ( *(_QWORD *)(i + 176) != *(_QWORD *)(i + 160) )
       {
-        KiIntSteerSetDestination(i, i + 176, a3);
+        KiIntSteerSetDestination(i, i + 176);
         WORD4(v12) = *(_WORD *)(i + 184);
         if ( *(_WORD *)(i + 168) == WORD4(v12) )
         {

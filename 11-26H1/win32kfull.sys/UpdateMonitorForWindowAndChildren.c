@@ -22,27 +22,25 @@ __int64 __fastcall UpdateMonitorForWindowAndChildren(struct tagWND **a1, struct 
   _QWORD *v9; // rdi
   __int64 v10; // rdx
   struct tagWLDBI *v11; // rsi
-  __int64 v12; // r8
-  __int64 v13; // r9
   _QWORD *i; // r14
-  __int64 v15; // rbx
-  __int64 v16; // rcx
+  __int64 v13; // rbx
+  __int64 v14; // rcx
 
-  result = (__int64)BuildHwndList((struct tagWND *)a1, 1LL, 0LL, 1LL);
+  result = (__int64)BuildHwndList((struct tagWND *)a1, 1LL, 0LL, 1);
   v9 = (_QWORD *)result;
   if ( result )
   {
     v11 = BuildWindowListWithDpiBoundaryInfo((struct tagWND *)a1, a1[13], (struct tagBWL *)result, 0LL);
     for ( i = v9 + 4; *i != 1LL; ++i )
     {
-      v15 = HMValidateCatHandleNoSecure(*i);
-      UpdateWindowMonitor((struct tagWND *)v15, a2);
+      v13 = HMValidateCatHandleNoSecure(*i);
+      UpdateWindowMonitor((struct tagWND *)v13, a2);
       if ( a4 )
       {
-        if ( !IsTopLevelWindow(v15)
-          || (v16 = *(_QWORD *)(v15 + 40), (*(_DWORD *)(v16 + 232) & 0x400) != 0) && (*(_BYTE *)(v16 + 16) & 0xF) != 0 )
+        if ( !IsTopLevelWindow(v13)
+          || (v14 = *(_QWORD *)(v13 + 40), (*(_DWORD *)(v14 + 232) & 0x400) != 0) && (*(_BYTE *)(v14 + 16) & 0xF) != 0 )
         {
-          *(_DWORD *)(v15 + 380) |= 0x40000u;
+          *(_DWORD *)(v13 + 380) |= 0x40000u;
         }
       }
     }
@@ -57,7 +55,7 @@ __int64 __fastcall UpdateMonitorForWindowAndChildren(struct tagWND **a1, struct 
     }
     else
     {
-      FreeHwndList(v9, v10, v12, v13);
+      FreeHwndList(v9, v10);
     }
     return 1LL;
   }

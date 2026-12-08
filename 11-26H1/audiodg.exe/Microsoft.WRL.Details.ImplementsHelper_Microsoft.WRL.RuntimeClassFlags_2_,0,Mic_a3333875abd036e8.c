@@ -13,10 +13,9 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
         struct _GUID *a2)
 {
   unsigned int CanCastTo; // eax
-  __int64 v5; // r8
-  int v6; // r11d
-  _QWORD *v7; // r8
-  unsigned int v8; // r11d
+  int v5; // r11d
+  _QWORD *v6; // r8
+  unsigned int v7; // r11d
 
   CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IAudioPumpDspObject>::CanCastTo(
                 a1,
@@ -24,19 +23,18 @@ __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::Run
   if ( CanCastTo == -2147467262
     && (CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::ChainInterfaces<IDspCrossProcessAudioEndpoint,IAudioPumpDspObject,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>,ICrossProcessMemoryManager>::CanCastTo(
                       a1 + 48,
-                      a2,
-                      v5),
-        CanCastTo == v6) )
+                      a2),
+        CanCastTo == v5) )
   {
     if ( InlineIsEqualGUID(a2, &GUID_b307a9fd_ddc2_45d8_87e5_48eb6002d4a3) )
     {
-      v8 = 0;
-      *v7 = a1 + 112;
+      v7 = 0;
+      *v6 = a1 + 112;
     }
   }
   else
   {
     return CanCastTo;
   }
-  return v8;
+  return v7;
 }

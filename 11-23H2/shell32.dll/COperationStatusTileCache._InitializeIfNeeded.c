@@ -15,7 +15,7 @@ __int64 __fastcall COperationStatusTileCache::_InitializeIfNeeded(__int64 a1, in
   v2 = 0;
   if ( (a2 & *(_DWORD *)(a1 + 84)) != a2 )
   {
-    return (unsigned int)COperationStatusTileCache::_RefreshCachedValues((_QWORD *)a1, a2, 0LL);
+    return (unsigned int)COperationStatusTileCache::_RefreshCachedValues((_QWORD *)a1, a2);
   }
   return v2;
 }

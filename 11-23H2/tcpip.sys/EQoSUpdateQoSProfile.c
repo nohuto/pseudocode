@@ -26,10 +26,8 @@ char __fastcall EQoSUpdateQoSProfile(__int64 a1, _OWORD *a2, _DWORD *a3)
   WPP_TRACE_CONTROL_BLOCK *v15; // rcx
   unsigned __int16 v16; // dx
   __int64 v17; // rcx
-  __int64 v18; // rdx
-  _QWORD *v19; // rsi
-  volatile signed __int32 *v20; // rax
-  __int64 v21; // rdx
+  _QWORD *v18; // rsi
+  volatile signed __int32 *v19; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
   PVOID Entry; // [rsp+80h] [rbp+30h] BYREF
 
@@ -107,25 +105,25 @@ LABEL_23:
           {
             ;
           }
-          v19 = Entry;
+          v18 = Entry;
           if ( (*((_DWORD *)Entry + 5) & 1) != 0 )
           {
-            v20 = EQoSpLookupQoSProfileFlow(a1, *((_QWORD *)Entry + 3), (volatile signed __int32 **)&Entry);
-            v13 = v20;
-            if ( v20 )
+            v19 = EQoSpLookupQoSProfileFlow(a1, *((_QWORD *)Entry + 3), (volatile signed __int32 **)&Entry);
+            v13 = v19;
+            if ( v19 )
             {
-              Entry = (PVOID)v20;
-              EQoSpDereferenceFlowUnit((PVOID)v20, v21);
+              Entry = (PVOID)v19;
+              EQoSpDereferenceFlowUnit((PVOID)v19);
             }
             else
             {
               v13 = (volatile signed __int32 *)Entry;
             }
-            EQoSpDereferenceFlowUnit(v19, v21);
+            EQoSpDereferenceFlowUnit(v18);
             goto LABEL_38;
           }
-          EQoSpDereferenceFlowUnit(Entry, v18);
-          v13 = (volatile signed __int32 *)*v19;
+          EQoSpDereferenceFlowUnit(Entry);
+          v13 = (volatile signed __int32 *)*v18;
 LABEL_37:
           Entry = (PVOID)v13;
 LABEL_38:

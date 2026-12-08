@@ -30,7 +30,7 @@ bool __fastcall EtwpTrackDecodeGuidForSession(__int64 a1, __int64 a2)
   v3 = (unsigned __int64 *)(a1 + 688);
   v4 = *(_QWORD *)(a2 + 32);
   v6 = 0;
-  v7 = KeAbPreAcquire(a1 + 688, 0LL, 0LL);
+  v7 = KeAbPreAcquire(a1 + 688, 0LL);
   v8 = v7;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

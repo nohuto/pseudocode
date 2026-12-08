@@ -14,46 +14,45 @@ char IopLiveDumpTraceDumpDisabledOnBoot()
 {
   char result; // al
   char v1; // [rsp+30h] [rbp-19h] BYREF
-  __int64 v2; // [rsp+38h] [rbp-11h] BYREF
-  char *v3; // [rsp+40h] [rbp-9h] BYREF
-  int v4; // [rsp+48h] [rbp-1h]
-  int v5; // [rsp+4Ch] [rbp+3h]
-  struct _EVENT_DATA_DESCRIPTOR v6; // [rsp+50h] [rbp+7h] BYREF
-  __int64 *v7; // [rsp+70h] [rbp+27h]
-  int v8; // [rsp+78h] [rbp+2Fh]
-  int v9; // [rsp+7Ch] [rbp+33h]
-  char *v10; // [rsp+80h] [rbp+37h]
-  int v11; // [rsp+88h] [rbp+3Fh]
-  int v12; // [rsp+8Ch] [rbp+43h]
+  _QWORD v2[2]; // [rsp+38h] [rbp-11h] BYREF
+  int v3; // [rsp+48h] [rbp-1h]
+  int v4; // [rsp+4Ch] [rbp+3h]
+  struct _EVENT_DATA_DESCRIPTOR v5; // [rsp+50h] [rbp+7h] BYREF
+  _QWORD *v6; // [rsp+70h] [rbp+27h]
+  int v7; // [rsp+78h] [rbp+2Fh]
+  int v8; // [rsp+7Ch] [rbp+33h]
+  char *v9; // [rsp+80h] [rbp+37h]
+  int v10; // [rsp+88h] [rbp+3Fh]
+  int v11; // [rsp+8Ch] [rbp+43h]
 
   result = IopLiveDumpIsTracingEnabled();
   if ( result )
   {
-    v5 = 0;
-    v3 = &AllowLiveDump;
-    v4 = 4;
-    result = IopLiveDumpTrace((__int64)LIVEDUMP_EVENT_LIVEDUMP_DISABLED_ON_BOOT_BY_POLICY, 1LL, (__int64)&v3);
+    v4 = 0;
+    v2[1] = &AllowLiveDump;
+    v3 = 4;
+    result = IopLiveDumpTrace();
   }
   if ( (unsigned int)dword_140E06EA0 > 5 )
   {
     result = tlgKeywordOn((__int64)&dword_140E06EA0, 0x400000000000LL);
     if ( result )
     {
-      v9 = 0;
-      v12 = 0;
-      v7 = &v2;
+      v8 = 0;
+      v11 = 0;
+      v6 = v2;
       v1 = AllowLiveDump;
-      v2 = 0x1000000LL;
-      v10 = &v1;
-      v8 = 8;
-      v11 = 1;
+      v2[0] = 0x1000000LL;
+      v9 = &v1;
+      v7 = 8;
+      v10 = 1;
       return tlgWriteTransfer_EtwWriteTransfer(
                (__int64)&dword_140E06EA0,
                (unsigned __int8 *)byte_140045E41,
                0LL,
                0LL,
                4u,
-               &v6);
+               &v5);
     }
   }
   return result;

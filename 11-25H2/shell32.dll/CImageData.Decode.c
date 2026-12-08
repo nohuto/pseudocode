@@ -44,9 +44,8 @@ __int64 __fastcall CImageData::Decode(CImageData *this, int a2, int a3, int a4)
   unsigned int v25; // eax
   Gdiplus::Image *v26; // rcx
   unsigned int PropertyItemSize; // eax
-  unsigned int v28; // r14d
-  HLOCAL v29; // rax
-  bool v30; // zf
+  HLOCAL v28; // rax
+  bool v29; // zf
   VARIANTARG pvarg; // [rsp+38h] [rbp-40h] BYREF
 
   v4 = 0;
@@ -124,18 +123,13 @@ __int64 __fastcall CImageData::Decode(CImageData *this, int a2, int a3, int a4)
                 v26 = (Gdiplus::Image *)*((_QWORD *)this + 13);
                 *((_DWORD *)this + 32) = 1;
                 PropertyItemSize = Gdiplus::Image::GetPropertyItemSize(v26, 20736LL);
-                v28 = PropertyItemSize;
                 if ( PropertyItemSize )
                 {
-                  v29 = LocalAlloc(0x40u, PropertyItemSize);
-                  *((_QWORD *)this + 21) = v29;
-                  if ( v29 )
+                  v28 = LocalAlloc(0x40u, PropertyItemSize);
+                  *((_QWORD *)this + 21) = v28;
+                  if ( v28 )
                   {
-                    if ( (unsigned int)Gdiplus::Image::GetPropertyItem(
-                                         *((_QWORD *)this + 13),
-                                         20736LL,
-                                         v28,
-                                         (__int64)v29) )
+                    if ( (unsigned int)Gdiplus::Image::GetPropertyItem(*((_QWORD *)this + 13)) )
                     {
                       LocalFree(*((HLOCAL *)this + 21));
                       *((_QWORD *)this + 21) = 0LL;
@@ -154,9 +148,9 @@ __int64 __fastcall CImageData::Decode(CImageData *this, int a2, int a3, int a4)
               memset(&pvarg, 0, sizeof(pvarg));
               if ( (int)CImageData::_GetProperty((Gdiplus::Image **)this, 20737LL, &pvarg, 0x13u) >= 0 )
               {
-                v30 = pvarg.lVal == 0;
+                v29 = pvarg.lVal == 0;
                 *((_DWORD *)this + 34) = pvarg.lVal;
-                *((_DWORD *)this + 33) = v30;
+                *((_DWORD *)this + 33) = v29;
                 VariantClear(&pvarg);
               }
             }

@@ -28,7 +28,7 @@ void __fastcall InputTraceLogging::Delivery::RemoveMessage(const struct tagQMSG 
 
   v2 = *((_DWORD *)a1 + 6);
   v3 = a1;
-  if ( v2 - 577 > 3 && !IsPointerInputClientMessage(v2, a2) && v2 - 512 > 0xE && v2 - 160 > 0xD )
+  if ( v2 - 577 > 3 && !IsPointerInputClientMessage(v2) && v2 - 512 > 0xE && v2 - 160 > 0xD )
   {
     if ( v2 >= 0x100 )
     {

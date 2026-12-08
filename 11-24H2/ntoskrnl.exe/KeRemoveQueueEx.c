@@ -42,126 +42,124 @@ ULONG __stdcall KeRemoveQueueEx(
         PLIST_ENTRY *EntryArray,
         ULONG Count)
 {
-  __int64 v8; // r9
-  BOOLEAN v9; // r13
-  KPROCESSOR_MODE v10; // bp
+  BOOLEAN v8; // r13
+  KPROCESSOR_MODE v9; // bp
   struct _KTHREAD *CurrentThread; // rdi
-  unsigned int v12; // ebx
+  unsigned int v11; // ebx
   unsigned __int8 CurrentIrql; // si
   struct _KPRCB *CurrentPrcb; // rsi
   __int64 GraceSequenceQuiescent; // rdx
-  ULONG v16; // r12d
-  unsigned __int64 v17; // rbp
-  unsigned int v18; // esi
-  ULONG v19; // r13d
-  __int64 v20; // rsi
+  ULONG v15; // r12d
+  unsigned __int64 v16; // rbp
+  unsigned int v17; // esi
+  ULONG v18; // r13d
+  __int64 v19; // rsi
+  int v20; // eax
   int v21; // eax
-  int v22; // eax
-  _KQUEUE *v23; // rdx
+  _KQUEUE *v22; // rdx
   struct _LIST_ENTRY *p_QueueListEntry; // rsi
-  struct _LIST_ENTRY *v25; // rcx
-  unsigned int v26; // esi
-  struct _LIST_ENTRY *v27; // rdx
+  struct _LIST_ENTRY *v24; // rcx
+  unsigned int v25; // esi
+  struct _LIST_ENTRY *v26; // rdx
   LIST_ENTRY *p_EntryListHead; // rcx
-  ULONG v29; // esi
-  struct _LIST_ENTRY *v30; // rax
-  unsigned int v31; // esi
-  __int64 v32; // rax
-  PLIST_ENTRY *v33; // r15
+  ULONG v28; // esi
+  struct _LIST_ENTRY *v29; // rax
+  unsigned int v30; // esi
+  __int64 v31; // rax
+  PLIST_ENTRY *v32; // r15
   unsigned __int64 WaitIrql; // rbx
-  unsigned __int64 *v36; // rcx
-  struct _LIST_ENTRY *v37; // r8
-  __int64 v38; // rax
-  unsigned __int64 v39; // rbx
-  unsigned int v40; // ebp
-  ULONG_PTR v41; // rcx
-  unsigned __int8 v42; // al
-  unsigned __int8 v43; // cl
-  unsigned int v44; // esi
+  unsigned __int64 *v35; // rcx
+  struct _LIST_ENTRY *v36; // r8
+  __int64 v37; // rax
+  unsigned __int64 v38; // rbx
+  unsigned int v39; // ebp
+  ULONG_PTR v40; // rcx
+  unsigned __int8 v41; // al
+  unsigned __int8 v42; // cl
+  unsigned int v43; // esi
   ULONG_PTR WobPriority; // r9
-  unsigned __int8 v46; // al
-  __int64 *v47; // r10
-  unsigned int v48; // esi
-  __int64 v49; // r8
-  int v50; // edx
-  unsigned __int64 v51; // rax
-  unsigned __int64 v52; // rcx
+  unsigned __int8 v45; // al
+  __int64 *v46; // r10
+  unsigned int v47; // esi
+  __int64 v48; // r8
+  int v49; // edx
+  unsigned __int64 v50; // rax
+  unsigned __int64 v51; // rcx
   LIST_ENTRY *p_WaitListHead; // rax
-  struct _LIST_ENTRY *v54; // rcx
-  _LIST_ENTRY *v55; // rax
-  unsigned __int8 v56; // bl
+  struct _LIST_ENTRY *v53; // rcx
+  _LIST_ENTRY *v54; // rax
+  unsigned __int8 v55; // bl
   __int64 ThreadTimerDelay; // rdx
-  struct _LIST_ENTRY *v58; // rdx
-  LIST_ENTRY *v59; // rcx
-  ULONG v60; // ebp
-  struct _LIST_ENTRY *v61; // rax
-  unsigned __int8 v62; // si
-  struct _LIST_ENTRY *v63; // r8
-  __int64 v64; // rax
-  struct _KPRCB *v65; // rsi
-  unsigned __int8 v66; // al
-  unsigned int v67; // eax
-  int v68; // r8d
-  unsigned int v69; // edx
-  int v70; // r8d
-  char v71; // al
-  signed int v72; // eax
-  unsigned __int8 v73; // al
-  unsigned int v74; // edx
+  struct _LIST_ENTRY *v57; // rdx
+  LIST_ENTRY *v58; // rcx
+  ULONG v59; // ebp
+  struct _LIST_ENTRY *v60; // rax
+  unsigned __int8 v61; // si
+  struct _LIST_ENTRY *v62; // r8
+  __int64 v63; // rax
+  struct _KPRCB *v64; // rsi
+  unsigned __int8 v65; // al
+  unsigned int v66; // eax
+  int v67; // r8d
+  unsigned int v68; // edx
+  int v69; // r8d
+  char v70; // al
+  signed int v71; // eax
+  unsigned __int8 v72; // al
+  unsigned int v73; // edx
   int BasePriority; // r8d
   unsigned int PriorityDecrement; // edx
-  int v77; // r8d
+  int v76; // r8d
   char DecayBoost; // al
   signed int PriorityFloorSummary; // eax
-  bool v80; // al
+  bool v79; // al
+  _LIST_ENTRY *v80; // r9
   _LIST_ENTRY *AwaitingCompletion; // rbp
   bool v82; // r8
   _LIST_ENTRY *Flink; // rax
   struct _LIST_ENTRY *v84; // rcx
   struct _LIST_ENTRY *Blink; // rax
   struct _LIST_ENTRY *v86; // rax
-  __int64 v87; // r8
-  bool v88; // r8
-  _LIST_ENTRY *v89; // rcx
-  struct _LIST_ENTRY *v90; // rax
-  struct _LIST_ENTRY *v91; // rdx
-  struct _LIST_ENTRY *v92; // rcx
-  struct _KPRCB *v93; // rcx
+  bool v87; // r8
+  _LIST_ENTRY *v88; // rcx
+  struct _LIST_ENTRY *v89; // rax
+  struct _LIST_ENTRY *v90; // rdx
+  struct _LIST_ENTRY *v91; // rcx
+  struct _KPRCB *v92; // rcx
   signed __int32 *SchedulerAssist; // r8
-  bool v95; // al
-  struct _KPRCB *v96; // rcx
-  signed __int32 *v97; // r8
-  signed __int32 v98; // eax
-  signed __int32 v99; // ett
-  struct _KPRCB *v100; // rcx
-  signed __int32 *v101; // r8
-  signed __int32 v102; // eax
-  signed __int32 v103; // ett
-  signed __int32 v104; // eax
-  signed __int32 v105; // ett
-  struct _KPRCB *v106; // rcx
-  signed __int32 *v107; // r8
-  signed __int32 v108; // eax
-  signed __int32 v109; // ett
-  signed __int32 v110[8]; // [rsp+0h] [rbp-98h] BYREF
-  _QWORD *v111; // [rsp+28h] [rbp-70h]
-  int v112; // [rsp+30h] [rbp-68h]
-  signed int v113; // [rsp+34h] [rbp-64h]
-  signed int v114; // [rsp+38h] [rbp-60h]
-  struct _SINGLE_LIST_ENTRY v115; // [rsp+48h] [rbp-50h] BYREF
-  struct _SINGLE_LIST_ENTRY v116; // [rsp+50h] [rbp-48h] BYREF
+  bool v94; // al
+  struct _KPRCB *v95; // rcx
+  signed __int32 *v96; // r8
+  signed __int32 v97; // eax
+  signed __int32 v98; // ett
+  struct _KPRCB *v99; // rcx
+  signed __int32 *v100; // r8
+  signed __int32 v101; // eax
+  signed __int32 v102; // ett
+  signed __int32 v103; // eax
+  signed __int32 v104; // ett
+  struct _KPRCB *v105; // rcx
+  signed __int32 *v106; // r8
+  signed __int32 v107; // eax
+  signed __int32 v108; // ett
+  signed __int32 v109[8]; // [rsp+0h] [rbp-98h] BYREF
+  _QWORD *v110; // [rsp+28h] [rbp-70h]
+  int v111; // [rsp+30h] [rbp-68h]
+  signed int v112; // [rsp+34h] [rbp-64h]
+  signed int v113; // [rsp+38h] [rbp-60h]
+  struct _SINGLE_LIST_ENTRY v114; // [rsp+48h] [rbp-50h] BYREF
+  struct _SINGLE_LIST_ENTRY v115; // [rsp+50h] [rbp-48h] BYREF
   LONGLONG QuadPart; // [rsp+58h] [rbp-40h]
 
-  v8 = 0LL;
-  v9 = Alertable;
-  v115.Next = 0LL;
-  v10 = WaitMode;
+  v8 = Alertable;
+  v114.Next = 0LL;
+  v9 = WaitMode;
   CurrentThread = KeGetCurrentThread();
-  v12 = 0;
+  v11 = 0;
   QuadPart = 0LL;
   if ( _bittestandreset((signed __int32 *)&CurrentThread->116, 2u) )
   {
-    v12 = (2 * _bittestandreset((signed __int32 *)&CurrentThread->116, 0x10u)) | 1;
+    v11 = (2 * _bittestandreset((signed __int32 *)&CurrentThread->116, 0x10u)) | 1;
   }
   else
   {
@@ -170,7 +168,6 @@ ULONG __stdcall KeRemoveQueueEx(
     if ( KiIrqlFlags )
     {
       KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
-      v8 = 0LL;
     }
     CurrentThread->WaitIrql = CurrentIrql;
   }
@@ -179,9 +176,9 @@ ULONG __stdcall KeRemoveQueueEx(
   {
     if ( CurrentPrcb->RcuData.AwaitingCompletion )
     {
-      v80 = KeDisableInterrupts();
+      v79 = KeDisableInterrupts();
       AwaitingCompletion = CurrentPrcb->RcuData.AwaitingCompletion;
-      v82 = v80;
+      v82 = v79;
       if ( AwaitingCompletion )
       {
         Flink = AwaitingCompletion->Flink;
@@ -196,7 +193,7 @@ ULONG __stdcall KeRemoveQueueEx(
         {
           if ( Flink == AwaitingCompletion )
           {
-            CurrentPrcb->RcuData.AwaitingCompletion = (_LIST_ENTRY *)v8;
+            CurrentPrcb->RcuData.AwaitingCompletion = v80;
           }
           else
           {
@@ -211,50 +208,49 @@ ULONG __stdcall KeRemoveQueueEx(
             v84->Blink = Blink;
           }
           v86 = AwaitingCompletion[3].Flink;
-          AwaitingCompletion->Flink = (struct _LIST_ENTRY *)v8;
+          AwaitingCompletion->Flink = v80;
           AwaitingCompletion[1].Flink = v86[3].Blink;
         }
         if ( v82 )
         {
-          v93 = KeGetCurrentPrcb();
-          SchedulerAssist = (signed __int32 *)v93->SchedulerAssist;
+          v92 = KeGetCurrentPrcb();
+          SchedulerAssist = (signed __int32 *)v92->SchedulerAssist;
           if ( SchedulerAssist )
           {
             _m_prefetchw(SchedulerAssist);
-            v98 = *SchedulerAssist;
+            v97 = *SchedulerAssist;
             do
             {
-              v99 = v98;
-              v98 = _InterlockedCompareExchange(SchedulerAssist, v98 & 0xFFDFFFFF, v98);
+              v98 = v97;
+              v97 = _InterlockedCompareExchange(SchedulerAssist, v97 & 0xFFDFFFFF, v97);
             }
-            while ( v99 != v98 );
-            if ( (v98 & 0x200000) != 0 )
+            while ( v98 != v97 );
+            if ( (v97 & 0x200000) != 0 )
             {
-              KiRemoveSystemWorkPriorityKick((__int64)v93);
+              KiRemoveSystemWorkPriorityKick((__int64)v92);
             }
           }
           _enable();
         }
-        v87 = (__int64)AwaitingCompletion[1].Flink;
-        if ( (struct _LIST_ENTRY *)v87 != AwaitingCompletion[1].Blink )
+        if ( AwaitingCompletion[1].Flink != AwaitingCompletion[1].Blink )
         {
           if ( ((__int64)AwaitingCompletion[2].Blink->Flink & (__int64)AwaitingCompletion[2].Flink[2].Blink) != 0 )
           {
-            v88 = KeDisableInterrupts();
+            v87 = KeDisableInterrupts();
             if ( !AwaitingCompletion->Flink )
             {
-              v89 = CurrentPrcb->RcuData.AwaitingCompletion;
-              if ( v89 )
+              v88 = CurrentPrcb->RcuData.AwaitingCompletion;
+              if ( v88 )
               {
-                v90 = v89->Blink;
-                if ( v90->Flink != v89 )
+                v89 = v88->Blink;
+                if ( v89->Flink != v88 )
                 {
                   goto LABEL_44;
                 }
-                AwaitingCompletion->Flink = v89;
-                AwaitingCompletion->Blink = v90;
-                v90->Flink = AwaitingCompletion;
-                v89->Blink = AwaitingCompletion;
+                AwaitingCompletion->Flink = v88;
+                AwaitingCompletion->Blink = v89;
+                v89->Flink = AwaitingCompletion;
+                v88->Blink = AwaitingCompletion;
               }
               else
               {
@@ -263,92 +259,90 @@ ULONG __stdcall KeRemoveQueueEx(
                 CurrentPrcb->RcuData.AwaitingCompletion = AwaitingCompletion;
               }
             }
-            if ( v88 )
+            if ( v87 )
             {
-              v100 = KeGetCurrentPrcb();
-              v101 = (signed __int32 *)v100->SchedulerAssist;
-              if ( v101 )
+              v99 = KeGetCurrentPrcb();
+              v100 = (signed __int32 *)v99->SchedulerAssist;
+              if ( v100 )
               {
-                _m_prefetchw(v101);
-                v102 = *v101;
+                _m_prefetchw(v100);
+                v101 = *v100;
                 do
                 {
-                  v103 = v102;
-                  v102 = _InterlockedCompareExchange(v101, v102 & 0xFFDFFFFF, v102);
+                  v102 = v101;
+                  v101 = _InterlockedCompareExchange(v100, v101 & 0xFFDFFFFF, v101);
                 }
-                while ( v103 != v102 );
-                if ( (v102 & 0x200000) != 0 )
+                while ( v102 != v101 );
+                if ( (v101 & 0x200000) != 0 )
                 {
-                  KiRemoveSystemWorkPriorityKick((__int64)v100);
+                  KiRemoveSystemWorkPriorityKick((__int64)v99);
                 }
               }
               _enable();
-              v9 = Alertable;
-              v10 = WaitMode;
+              v8 = Alertable;
+              v9 = WaitMode;
               goto LABEL_7;
             }
           }
           else if ( (unsigned int)KiSrcuReportQuiescent(
                                     (__int64)&AwaitingCompletion[-1].Blink,
-                                    (__int64)AwaitingCompletion[1].Flink,
-                                    v87,
-                                    v8) )
+                                    (__int64)AwaitingCompletion[1].Flink) )
           {
             KiSrcuFlushCompleted((__int64)AwaitingCompletion[3].Flink);
           }
         }
-        v9 = Alertable;
+        v8 = Alertable;
       }
-      else if ( v80 )
+      else if ( v79 )
       {
-        v106 = KeGetCurrentPrcb();
-        v107 = (signed __int32 *)v106->SchedulerAssist;
-        if ( v107 )
+        v105 = KeGetCurrentPrcb();
+        v106 = (signed __int32 *)v105->SchedulerAssist;
+        if ( v106 )
         {
-          _m_prefetchw(v107);
-          v108 = *v107;
+          _m_prefetchw(v106);
+          v107 = *v106;
           do
           {
-            v109 = v108;
-            v108 = _InterlockedCompareExchange(v107, v108 & 0xFFDFFFFF, v108);
+            v108 = v107;
+            v107 = _InterlockedCompareExchange(v106, v107 & 0xFFDFFFFF, v107);
           }
-          while ( v109 != v108 );
-          if ( (v108 & 0x200000) != 0 )
+          while ( v108 != v107 );
+          if ( (v107 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick((__int64)v106);
+            KiRemoveSystemWorkPriorityKick((__int64)v105);
           }
         }
         _enable();
       }
-      v10 = WaitMode;
+      v9 = WaitMode;
     }
 LABEL_7:
     if ( CurrentPrcb->RcuData.GracePeriodNeeded && !CurrentPrcb->RcuData.NestingLevel )
     {
-      v95 = KeDisableInterrupts();
+      v94 = KeDisableInterrupts();
       if ( CurrentPrcb->RcuData.GracePeriodNeeded && !CurrentPrcb->RcuData.NestingLevel )
       {
         CurrentPrcb->RcuData.GracePeriodNeeded = 0;
-        _InterlockedOr(v110, 0);
+        _InterlockedOr(v109, 0);
         CurrentPrcb->RcuData.GraceSequenceQuiescent = qword_140F21E08;
       }
-      if ( v95 )
+      if ( v94 )
       {
-        v96 = KeGetCurrentPrcb();
-        v97 = (signed __int32 *)v96->SchedulerAssist;
-        if ( v97 )
+        v95 = KeGetCurrentPrcb();
+        v96 = (signed __int32 *)v95->SchedulerAssist;
+        if ( v96 )
         {
-          _m_prefetchw(v97);
-          v104 = *v97;
+          _m_prefetchw(v96);
+          v103 = *v96;
           do
           {
-            v105 = v104;
-            v104 = _InterlockedCompareExchange(v97, v104 & 0xFFDFFFFF, v104);
+            v104 = v103;
+            v103 = _InterlockedCompareExchange(v96, v103 & 0xFFDFFFFF, v103);
           }
-          while ( v105 != v104 );
-          if ( (v104 & 0x200000) != 0 )
+          while ( v104 != v103 );
+          if ( (v103 & 0x200000) != 0 )
           {
-            KiRemoveSystemWorkPriorityKick((__int64)v96);
+            KiRemoveSystemWorkPriorityKick((__int64)v95);
           }
         }
         _enable();
@@ -357,22 +351,22 @@ LABEL_7:
     GraceSequenceQuiescent = CurrentPrcb->RcuData.GraceSequenceQuiescent;
     if ( GraceSequenceQuiescent != CurrentPrcb->RcuData.GraceSequenceReported )
     {
-      v36 = (unsigned __int64 *)((char *)&KiRcuData + 32 * CurrentPrcb->Number);
-      if ( (*v36 & *(_QWORD *)(v36[1] + 56)) == 0 )
+      v35 = (unsigned __int64 *)((char *)&KiRcuData + 32 * CurrentPrcb->Number);
+      if ( (*v35 & *(_QWORD *)(v35[1] + 56)) == 0 )
       {
-        if ( (unsigned int)KiRcuReportQuiescentState(v36, GraceSequenceQuiescent, *v36, v8) )
+        if ( (unsigned int)KiRcuReportQuiescentState(v35, GraceSequenceQuiescent) )
         {
           KiRcuFlushCompleted(CurrentPrcb->RcuData.ExpediteReporting);
         }
       }
     }
   }
-  v16 = 1;
+  v15 = 1;
   if ( Timeout )
   {
     if ( Timeout->HighPart < 0 )
     {
-      v112 = 2;
+      v111 = 2;
       QuadPart = *(_QWORD *)&SharedUserData.InterruptTime.LowPart
                - SharedUserData.InterruptTimeBias
                - (Timeout->QuadPart
@@ -381,12 +375,12 @@ LABEL_7:
     else
     {
       QuadPart = Timeout->QuadPart;
-      v112 = 1;
+      v111 = 1;
     }
   }
   else
   {
-    v112 = 0;
+    v111 = 0;
   }
   if ( (PKQUEUE)CurrentThread->Queue != Queue )
   {
@@ -400,23 +394,23 @@ LABEL_7:
     }
     if ( (Queue->Header.Signalling & 1) != 0 )
     {
-      v33 = EntryArray;
+      v32 = EntryArray;
       *EntryArray = (PLIST_ENTRY)128;
     }
     else
     {
-      if ( v9 )
+      if ( v8 )
       {
-        v31 = 0;
+        v30 = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
         {
           do
           {
-            if ( (++v31 & HvlLongSpinCountMask) == 0
+            if ( (++v30 & HvlLongSpinCountMask) == 0
               && (HvlEnlightenments & 0x40) != 0
               && KiCheckVpBackingLongSpinWaitHypercall() )
             {
-              HvlNotifyLongSpinWait(v31);
+              HvlNotifyLongSpinWait(v30);
             }
             else
             {
@@ -425,32 +419,32 @@ LABEL_7:
           }
           while ( CurrentThread->ThreadLock );
         }
-        if ( CurrentThread->Alerted[v10] )
+        if ( CurrentThread->Alerted[v9] )
         {
-          CurrentThread->Alerted[v10] = 0;
-          v32 = 257LL;
+          CurrentThread->Alerted[v9] = 0;
+          v31 = 257LL;
         }
-        else if ( v10
+        else if ( v9
                && (unsigned __int8 *)CurrentThread->ApcState.ApcListHead[1].Flink != &CurrentThread->ApcStateFill[16] )
         {
           CurrentThread->ApcState.UserApcPendingAll |= 2u;
-          v32 = 192LL;
+          v31 = 192LL;
         }
         else if ( CurrentThread->Alerted[0] )
         {
           CurrentThread->Alerted[0] = 0;
-          v32 = 257LL;
+          v31 = 257LL;
         }
         else
         {
-          v32 = 0LL;
+          v31 = 0LL;
         }
-        if ( v32 )
+        if ( v31 )
         {
 LABEL_69:
-          v33 = EntryArray;
-          *EntryArray = (PLIST_ENTRY)v32;
-          if ( v9 )
+          v32 = EntryArray;
+          *EntryArray = (PLIST_ENTRY)v31;
+          if ( v8 )
           {
             CurrentThread->ThreadLock = 0LL;
           }
@@ -458,29 +452,29 @@ LABEL_69:
         }
 LABEL_68:
         QuadPart = 258LL;
-        v32 = 258LL;
+        v31 = 258LL;
         goto LABEL_69;
       }
-      if ( (CurrentThread->ApcState.UserApcPendingAll & 2) == 0 || !v10 )
+      if ( (CurrentThread->ApcState.UserApcPendingAll & 2) == 0 || !v9 )
       {
         goto LABEL_68;
       }
-      v33 = EntryArray;
+      v32 = EntryArray;
       *EntryArray = (PLIST_ENTRY)192;
     }
 LABEL_71:
-    if ( v12 >= 2 )
+    if ( v11 >= 2 )
     {
-      v44 = 0;
+      v43 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
       {
         do
         {
-          if ( (++v44 & HvlLongSpinCountMask) == 0
+          if ( (++v43 & HvlLongSpinCountMask) == 0
             && (HvlEnlightenments & 0x40) != 0
             && KiCheckVpBackingLongSpinWaitHypercall() )
           {
-            HvlNotifyLongSpinWait(v44);
+            HvlNotifyLongSpinWait(v43);
           }
           else
           {
@@ -490,35 +484,35 @@ LABEL_71:
         while ( CurrentThread->ThreadLock );
       }
       WobPriority = CurrentThread->WobPriority;
-      v46 = CurrentThread->PriorityFloorCounts[WobPriority];
-      if ( !v46 )
+      v45 = CurrentThread->PriorityFloorCounts[WobPriority];
+      if ( !v45 )
       {
         KeBugCheckEx(0x157u, (ULONG_PTR)CurrentThread, WobPriority, 2uLL, 0LL);
       }
-      v73 = v46 - 1;
-      CurrentThread->PriorityFloorCounts[WobPriority] = v73;
-      if ( !v73 )
+      v72 = v45 - 1;
+      CurrentThread->PriorityFloorCounts[WobPriority] = v72;
+      if ( !v72 )
       {
-        v74 = CurrentThread->PriorityFloorSummary ^ (1 << WobPriority);
-        CurrentThread->PriorityFloorSummary = v74;
-        if ( v74 < 1 << WobPriority && CurrentThread->Priority <= 31 )
+        v73 = CurrentThread->PriorityFloorSummary ^ (1 << WobPriority);
+        CurrentThread->PriorityFloorSummary = v73;
+        if ( v73 < 1 << WobPriority && CurrentThread->Priority <= 31 )
         {
           if ( (unsigned int)Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline() )
           {
             BasePriority = CurrentThread->BasePriority;
             if ( BasePriority < 16 )
             {
-              v77 = BasePriority + (CurrentThread->PriorityDecrement & 0xF);
-              if ( v77 <= CurrentThread->BasePriority )
+              v76 = BasePriority + (CurrentThread->PriorityDecrement & 0xF);
+              if ( v76 <= CurrentThread->BasePriority )
               {
-                v77 = CurrentThread->BasePriority;
+                v76 = CurrentThread->BasePriority;
               }
               DecayBoost = 0;
               if ( CurrentThread->DecayBoost > 0 )
               {
                 DecayBoost = CurrentThread->DecayBoost;
               }
-              BasePriority = DecayBoost + v77;
+              BasePriority = DecayBoost + v76;
               if ( BasePriority >= 16 )
               {
                 BasePriority = 15;
@@ -533,7 +527,7 @@ LABEL_71:
             if ( PriorityFloorSummary )
             {
               _BitScanReverse((unsigned int *)&PriorityFloorSummary, PriorityFloorSummary);
-              v114 = PriorityFloorSummary;
+              v113 = PriorityFloorSummary;
               if ( BasePriority < PriorityFloorSummary )
               {
                 BasePriority = PriorityFloorSummary;
@@ -546,16 +540,16 @@ LABEL_71:
           }
           if ( BasePriority < CurrentThread->Priority )
           {
-            KiSetPriorityThread((__int64)CurrentThread, (__int64 *)&v115, BasePriority);
+            KiSetPriorityThread((__int64)CurrentThread, (__int64 *)&v114, BasePriority);
           }
         }
       }
       CurrentThread->WobPriority = 32;
       CurrentThread->ThreadLock = 0LL;
     }
-    if ( (v12 & 1) != 0 )
+    if ( (v11 & 1) != 0 )
     {
-      KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v115, CurrentThread->WaitIrql);
+      KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v114, CurrentThread->WaitIrql);
     }
     else
     {
@@ -568,16 +562,16 @@ LABEL_71:
     }
     goto LABEL_76;
   }
-  v26 = 0;
+  v25 = 0;
   if ( _interlockedbittestandset(&Queue->Header.Lock, 7u) )
   {
     do
     {
-      if ( (++v26 & HvlLongSpinCountMask) == 0
+      if ( (++v25 & HvlLongSpinCountMask) == 0
         && (HvlEnlightenments & 0x40) != 0
         && KiCheckVpBackingLongSpinWaitHypercall() )
       {
-        HvlNotifyLongSpinWait(v26);
+        HvlNotifyLongSpinWait(v25);
       }
       else
       {
@@ -588,45 +582,45 @@ LABEL_71:
   }
   if ( Queue->Header.SignalState && Queue->CurrentCount <= Queue->MaximumCount )
   {
-    v27 = Queue->EntryListHead.Flink;
+    v26 = Queue->EntryListHead.Flink;
     p_EntryListHead = &Queue->EntryListHead;
-    v29 = 0;
+    v28 = 0;
     do
     {
       --Queue->Header.SignalState;
-      v30 = v27->Flink;
-      if ( !v27->Flink )
+      v29 = v26->Flink;
+      if ( !v26->Flink )
       {
-        KeBugCheckEx(0x96u, (ULONG_PTR)v27, (ULONG_PTR)Queue, ExWorkerQueue, (ULONG_PTR)v27[1].Flink);
+        KeBugCheckEx(0x96u, (ULONG_PTR)v26, (ULONG_PTR)Queue, ExWorkerQueue, (ULONG_PTR)v26[1].Flink);
       }
-      v37 = v27->Blink;
-      if ( v30->Blink != v27 || v37->Flink != v27 )
+      v36 = v26->Blink;
+      if ( v29->Blink != v26 || v36->Flink != v26 )
       {
         goto LABEL_44;
       }
-      v37->Flink = v30;
-      v30->Blink = v37;
-      v38 = v29++;
-      v27->Flink = 0LL;
-      EntryArray[v38] = v27;
-      v27 = p_EntryListHead->Flink;
+      v36->Flink = v29;
+      v29->Blink = v36;
+      v37 = v28++;
+      v26->Flink = 0LL;
+      EntryArray[v37] = v26;
+      v26 = p_EntryListHead->Flink;
     }
-    while ( p_EntryListHead->Flink != p_EntryListHead && v29 < Count );
-    if ( v29 )
+    while ( p_EntryListHead->Flink != p_EntryListHead && v28 < Count );
+    if ( v28 )
     {
       _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
-      if ( v12 >= 2 )
+      if ( v11 >= 2 )
       {
-        v40 = 0;
+        v39 = 0;
         while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
         {
           do
           {
-            if ( (++v40 & HvlLongSpinCountMask) == 0
+            if ( (++v39 & HvlLongSpinCountMask) == 0
               && (HvlEnlightenments & 0x40) != 0
               && KiCheckVpBackingLongSpinWaitHypercall() )
             {
-              HvlNotifyLongSpinWait(v40);
+              HvlNotifyLongSpinWait(v39);
             }
             else
             {
@@ -635,96 +629,96 @@ LABEL_71:
           }
           while ( CurrentThread->ThreadLock );
         }
-        v41 = CurrentThread->WobPriority;
-        v42 = CurrentThread->PriorityFloorCounts[v41];
-        if ( !v42 )
+        v40 = CurrentThread->WobPriority;
+        v41 = CurrentThread->PriorityFloorCounts[v40];
+        if ( !v41 )
         {
-          KeBugCheckEx(0x157u, (ULONG_PTR)CurrentThread, v41, 2uLL, 0LL);
+          KeBugCheckEx(0x157u, (ULONG_PTR)CurrentThread, v40, 2uLL, 0LL);
         }
-        v66 = v42 - 1;
-        CurrentThread->PriorityFloorCounts[v41] = v66;
-        if ( !v66 )
+        v65 = v41 - 1;
+        CurrentThread->PriorityFloorCounts[v40] = v65;
+        if ( !v65 )
         {
-          v67 = CurrentThread->PriorityFloorSummary ^ (1 << v41);
-          CurrentThread->PriorityFloorSummary = v67;
-          if ( v67 < 1 << v41 && CurrentThread->Priority <= 31 )
+          v66 = CurrentThread->PriorityFloorSummary ^ (1 << v40);
+          CurrentThread->PriorityFloorSummary = v66;
+          if ( v66 < 1 << v40 && CurrentThread->Priority <= 31 )
           {
             if ( (unsigned int)Feature_StackingDecayBoosts__private_IsEnabledNoReportingNoInline() )
             {
-              v68 = CurrentThread->BasePriority;
-              if ( v68 < 16 )
+              v67 = CurrentThread->BasePriority;
+              if ( v67 < 16 )
               {
-                v70 = v68 + (CurrentThread->PriorityDecrement & 0xF);
-                if ( v70 <= CurrentThread->BasePriority )
+                v69 = v67 + (CurrentThread->PriorityDecrement & 0xF);
+                if ( v69 <= CurrentThread->BasePriority )
                 {
-                  v70 = CurrentThread->BasePriority;
+                  v69 = CurrentThread->BasePriority;
                 }
-                v71 = 0;
+                v70 = 0;
                 if ( CurrentThread->DecayBoost > 0 )
                 {
-                  v71 = CurrentThread->DecayBoost;
+                  v70 = CurrentThread->DecayBoost;
                 }
-                v68 = v71 + v70;
-                if ( v68 >= 16 )
+                v67 = v70 + v69;
+                if ( v67 >= 16 )
                 {
-                  v68 = 15;
+                  v67 = 15;
                 }
-                v69 = (unsigned __int16)CurrentThread->PriorityDecrement;
-                if ( (unsigned __int8)(v69 >> 4) > v68 )
+                v68 = (unsigned __int16)CurrentThread->PriorityDecrement;
+                if ( (unsigned __int8)(v68 >> 4) > v67 )
                 {
-                  v68 = (unsigned __int8)(v69 >> 4);
+                  v67 = (unsigned __int8)(v68 >> 4);
                 }
               }
-              v72 = CurrentThread->PriorityFloorSummary;
-              if ( v72 )
+              v71 = CurrentThread->PriorityFloorSummary;
+              if ( v71 )
               {
-                _BitScanReverse((unsigned int *)&v72, v72);
-                v113 = v72;
-                if ( v68 < v72 )
+                _BitScanReverse((unsigned int *)&v71, v71);
+                v112 = v71;
+                if ( v67 < v71 )
                 {
-                  v68 = v72;
+                  v67 = v71;
                 }
               }
             }
             else
             {
-              v68 = KiComputeThreadPriorityNonStacking(CurrentThread, 0);
+              v67 = KiComputeThreadPriorityNonStacking(CurrentThread, 0);
             }
-            if ( v68 < CurrentThread->Priority )
+            if ( v67 < CurrentThread->Priority )
             {
-              KiSetPriorityThread((__int64)CurrentThread, (__int64 *)&v115, v68);
+              KiSetPriorityThread((__int64)CurrentThread, (__int64 *)&v114, v67);
             }
           }
         }
         CurrentThread->WobPriority = 32;
         CurrentThread->ThreadLock = 0LL;
       }
-      if ( (v12 & 1) != 0 )
+      if ( (v11 & 1) != 0 )
       {
-        KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v115, CurrentThread->WaitIrql);
+        KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v114, CurrentThread->WaitIrql);
       }
       else
       {
-        v39 = CurrentThread->WaitIrql;
+        v38 = CurrentThread->WaitIrql;
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v39);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v38);
         }
-        __writecr8(v39);
+        __writecr8(v38);
       }
       if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
       {
-        EtwTraceDequeueWork((__int64)CurrentThread, (__int64)EntryArray, v29);
+        EtwTraceDequeueWork((__int64)CurrentThread, (__int64)EntryArray, v28);
       }
-      return v29;
+      return v28;
     }
   }
   _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
   while ( 1 )
   {
 LABEL_16:
-    v17 = CurrentThread->WaitIrql;
-    v116.Next = 0LL;
+    v16 = CurrentThread->WaitIrql;
+    v115.Next = 0LL;
     while ( 1 )
     {
       CurrentThread->MiscFlags &= ~0x10u;
@@ -734,16 +728,16 @@ LABEL_16:
       {
         CurrentThread->MiscFlags |= 0x10u;
       }
-      v18 = 0;
+      v17 = 0;
       while ( _interlockedbittestandset64((volatile signed __int32 *)&CurrentThread->ThreadLock, 0LL) )
       {
         do
         {
-          if ( (++v18 & HvlLongSpinCountMask) == 0
+          if ( (++v17 & HvlLongSpinCountMask) == 0
             && (HvlEnlightenments & 0x40) != 0
             && KiCheckVpBackingLongSpinWaitHypercall() )
           {
-            HvlNotifyLongSpinWait(v18);
+            HvlNotifyLongSpinWait(v17);
           }
           else
           {
@@ -752,7 +746,7 @@ LABEL_16:
         }
         while ( CurrentThread->ThreadLock );
       }
-      if ( !CurrentThread->ApcState.KernelApcPending || CurrentThread->SpecialApcDisable || (_BYTE)v17 )
+      if ( !CurrentThread->ApcState.KernelApcPending || CurrentThread->SpecialApcDisable || (_BYTE)v16 )
       {
         break;
       }
@@ -763,22 +757,22 @@ LABEL_16:
       }
       __writecr8(1uLL);
       KiDeliverApc(0, 0LL, 0LL);
-      v43 = KeGetCurrentIrql();
+      v42 = KeGetCurrentIrql();
       __writecr8(2uLL);
       if ( KiIrqlFlags )
       {
-        KiRaiseIrqlProcessIrqlFlags(v43, 2);
+        KiRaiseIrqlProcessIrqlFlags(v42, 2);
       }
       CurrentThread->WaitIrql = 0;
     }
-    v19 = Count;
+    v18 = Count;
     if ( Alertable )
     {
       if ( CurrentThread->Alerted[WaitMode] )
       {
         CurrentThread->Alerted[WaitMode] = 0;
-        v22 = 257;
-        v20 = 257LL;
+        v21 = 257;
+        v19 = 257LL;
       }
       else if ( !WaitMode
              || (unsigned __int8 *)CurrentThread->ApcState.ApcListHead[1].Flink == &CurrentThread->ApcStateFill[16] )
@@ -786,27 +780,27 @@ LABEL_16:
         if ( CurrentThread->Alerted[0] )
         {
           CurrentThread->Alerted[0] = 0;
-          v22 = 257;
-          v20 = 257LL;
+          v21 = 257;
+          v19 = 257LL;
         }
         else
         {
-          v22 = 0;
-          v20 = 0LL;
+          v21 = 0;
+          v19 = 0LL;
         }
       }
       else
       {
         CurrentThread->ApcState.UserApcPendingAll |= 2u;
-        v22 = 192;
-        v20 = 192LL;
+        v21 = 192;
+        v19 = 192LL;
       }
-      if ( !v22 )
+      if ( !v21 )
       {
 LABEL_39:
         CurrentThread->WaitBlockFill6[68] = 5;
         CurrentThread->WaitReason = 15;
-        v19 = Count;
+        v18 = Count;
         CurrentThread->WaitBlock[2].SpareLong = SharedUserData.TickCount.LowPart;
         CurrentThread->ThreadLock = 0LL;
         goto LABEL_40;
@@ -818,62 +812,62 @@ LABEL_39:
       {
         goto LABEL_39;
       }
-      v20 = 192LL;
+      v19 = 192LL;
     }
-    v116.Next = 0LL;
-    v21 = KiPerformWaitDeferredWork(CurrentThread, v12, 1, (__int64 *)&v116);
+    v115.Next = 0LL;
+    v20 = KiPerformWaitDeferredWork(CurrentThread, v11, 1, (__int64 *)&v115);
     CurrentThread->ThreadLock = 0LL;
-    if ( v21 )
+    if ( v20 )
     {
-      KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v116, v17);
+      KiProcessDeferredReadyList(KeGetCurrentPrcb(), &v115, v16);
     }
     else
     {
       if ( KiIrqlFlags )
       {
-        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v17);
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v16);
       }
-      __writecr8(v17);
+      __writecr8(v16);
     }
-    if ( v20 )
+    if ( v19 )
     {
-      v33 = EntryArray;
-      *EntryArray = (PLIST_ENTRY)v20;
+      v32 = EntryArray;
+      *EntryArray = (PLIST_ENTRY)v19;
 LABEL_76:
       if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
       {
-        EtwTraceDequeueWork((__int64)CurrentThread, (__int64)v33, v16);
+        EtwTraceDequeueWork((__int64)CurrentThread, (__int64)v32, v15);
       }
-      return v16;
+      return v15;
     }
 LABEL_40:
-    v23 = (_KQUEUE *)CurrentThread->Queue;
-    if ( Queue != v23 )
+    v22 = (_KQUEUE *)CurrentThread->Queue;
+    if ( Queue != v22 )
     {
       p_QueueListEntry = &CurrentThread->QueueListEntry;
-      if ( v23 )
+      if ( v22 )
       {
         KiActivateWaiterQueueWithNoLocks(
           (__int64)CurrentThread,
-          (unsigned __int64)v23,
+          (unsigned __int64)v22,
           &CurrentThread->QueueListEntry.Flink);
       }
       CurrentThread->Queue = &Queue->Header;
       _InterlockedIncrement((volatile signed __int32 *)&Queue->CurrentCount);
       KiAcquireKobjectLockSafe(&Queue->Header.Lock);
-      v25 = Queue->ThreadListHead.Blink;
-      if ( v25->Flink != &Queue->ThreadListHead )
+      v24 = Queue->ThreadListHead.Blink;
+      if ( v24->Flink != &Queue->ThreadListHead )
       {
         goto LABEL_44;
       }
       p_QueueListEntry->Flink = &Queue->ThreadListHead;
-      CurrentThread->QueueListEntry.Blink = v25;
-      v25->Flink = p_QueueListEntry;
+      CurrentThread->QueueListEntry.Blink = v24;
+      v24->Flink = p_QueueListEntry;
       Queue->ThreadListHead.Blink = p_QueueListEntry;
       _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
     }
-    v47 = (__int64 *)&CurrentThread->320;
-    v48 = 0;
+    v46 = (__int64 *)&CurrentThread->320;
+    v47 = 0;
     CurrentThread->WaitBlock[0].WaitType = 3;
     CurrentThread->WaitBlockFill4[17] = 4;
     CurrentThread->WaitBlock[0].WaitKey = 128;
@@ -882,11 +876,11 @@ LABEL_40:
     {
       do
       {
-        if ( (++v48 & HvlLongSpinCountMask) == 0
+        if ( (++v47 & HvlLongSpinCountMask) == 0
           && (HvlEnlightenments & 0x40) != 0
           && KiCheckVpBackingLongSpinWaitHypercall() )
         {
-          HvlNotifyLongSpinWait(v48);
+          HvlNotifyLongSpinWait(v47);
         }
         else
         {
@@ -894,36 +888,36 @@ LABEL_40:
         }
       }
       while ( (Queue->Header.LockNV & 0x80u) != 0 || _interlockedbittestandset(&Queue->Header.Lock, 7u) );
-      v47 = (__int64 *)&CurrentThread->320;
+      v46 = (__int64 *)&CurrentThread->320;
     }
-    v33 = EntryArray;
+    v32 = EntryArray;
     if ( Queue->Header.SignalState && Queue->CurrentCount <= Queue->MaximumCount )
     {
-      v58 = Queue->EntryListHead.Flink;
-      v59 = &Queue->EntryListHead;
-      v60 = 0;
+      v57 = Queue->EntryListHead.Flink;
+      v58 = &Queue->EntryListHead;
+      v59 = 0;
       do
       {
         --Queue->Header.SignalState;
-        v61 = v58->Flink;
-        if ( !v58->Flink )
+        v60 = v57->Flink;
+        if ( !v57->Flink )
         {
-          KeBugCheckEx(0x96u, (ULONG_PTR)v58, (ULONG_PTR)Queue, ExWorkerQueue, (ULONG_PTR)v58[1].Flink);
+          KeBugCheckEx(0x96u, (ULONG_PTR)v57, (ULONG_PTR)Queue, ExWorkerQueue, (ULONG_PTR)v57[1].Flink);
         }
-        v63 = v58->Blink;
-        if ( v61->Blink != v58 || v63->Flink != v58 )
+        v62 = v57->Blink;
+        if ( v60->Blink != v57 || v62->Flink != v57 )
         {
           goto LABEL_44;
         }
-        v63->Flink = v61;
-        v61->Blink = v63;
-        v64 = v60++;
-        v58->Flink = 0LL;
-        EntryArray[v64] = v58;
-        v58 = v59->Flink;
+        v62->Flink = v60;
+        v60->Blink = v62;
+        v63 = v59++;
+        v57->Flink = 0LL;
+        EntryArray[v63] = v57;
+        v57 = v58->Flink;
       }
-      while ( v59->Flink != v59 && v60 < v19 );
-      if ( v60 )
+      while ( v58->Flink != v58 && v59 < v18 );
+      if ( v59 )
       {
         _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
         goto LABEL_189;
@@ -933,29 +927,29 @@ LABEL_40:
     {
       break;
     }
-    v49 = QuadPart;
-    v50 = v112;
-    v51 = QuadPart;
-    if ( v112 == 2 )
+    v48 = QuadPart;
+    v49 = v111;
+    v50 = QuadPart;
+    if ( v111 == 2 )
     {
       ThreadTimerDelay = CurrentThread->ThreadTimerDelay;
-      v52 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart
+      v51 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart
           - CurrentThread->RelativeTimerBias
           - SharedUserData.InterruptTimeBias;
-      v51 = QuadPart;
+      v50 = QuadPart;
       if ( CurrentThread->WaitMode
         && !CurrentThread->WaitBlock[3].SpareLong
         && !CurrentThread->WaitIrql
         && !CurrentThread->ApcState.InProgressFlags
         && (_DWORD)ThreadTimerDelay )
       {
-        v51 = QuadPart + ThreadTimerDelay;
+        v50 = QuadPart + ThreadTimerDelay;
       }
-      v50 = v112;
+      v49 = v111;
     }
     else
     {
-      if ( !v112 )
+      if ( !v111 )
       {
         goto LABEL_149;
       }
@@ -963,9 +957,9 @@ LABEL_40:
       {
         goto LABEL_194;
       }
-      v52 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+      v51 = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
     }
-    if ( v52 > v51 )
+    if ( v51 > v50 )
     {
 LABEL_194:
       _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
@@ -975,88 +969,88 @@ LABEL_194:
 LABEL_149:
     _InterlockedDecrement((volatile signed __int32 *)&Queue->CurrentCount);
     p_WaitListHead = &Queue->Header.WaitListHead;
-    v54 = Queue->Header.WaitListHead.Flink;
-    if ( v54->Blink != &Queue->Header.WaitListHead )
+    v53 = Queue->Header.WaitListHead.Flink;
+    if ( v53->Blink != &Queue->Header.WaitListHead )
     {
       goto LABEL_44;
     }
-    *v47 = (__int64)v54;
-    v47[1] = (__int64)p_WaitListHead;
-    v54->Blink = (struct _LIST_ENTRY *)v47;
-    p_WaitListHead->Flink = (struct _LIST_ENTRY *)v47;
+    *v46 = (__int64)v53;
+    v46[1] = (__int64)p_WaitListHead;
+    v53->Blink = (struct _LIST_ENTRY *)v46;
+    p_WaitListHead->Flink = (struct _LIST_ENTRY *)v46;
     _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
-    v111 = 0LL;
+    v110 = 0LL;
     CurrentThread->WaitBlockCount = 1;
-    v55 = (_LIST_ENTRY *)KiCommitThreadWait((ULONG_PTR)CurrentThread, v47, v50, v49, v12, v111);
-    LOBYTE(v12) = 0;
+    v54 = (_LIST_ENTRY *)KiCommitThreadWait((ULONG_PTR)CurrentThread, v46, v49, v48, v11, v110);
+    LOBYTE(v11) = 0;
     CurrentThread->WaitReason = 0;
-    if ( v55 != (_LIST_ENTRY *)256 )
+    if ( v54 != (_LIST_ENTRY *)256 )
     {
-      *EntryArray = v55;
-      if ( v19 > 1
-        && v55 != (_LIST_ENTRY *)128
-        && v55 != (_LIST_ENTRY *)192
-        && (unsigned __int64)&v55[-17].Blink + 7 > 1
+      *EntryArray = v54;
+      if ( v18 > 1
+        && v54 != (_LIST_ENTRY *)128
+        && v54 != (_LIST_ENTRY *)192
+        && (unsigned __int64)&v54[-17].Blink + 7 > 1
         && Queue->Header.SignalState )
       {
-        v56 = KeGetCurrentIrql();
+        v55 = KeGetCurrentIrql();
         __writecr8(2uLL);
         if ( KiIrqlFlags )
         {
-          KiRaiseIrqlProcessIrqlFlags(v56, 2);
+          KiRaiseIrqlProcessIrqlFlags(v55, 2);
         }
         KiAcquireKobjectLockSafe(&Queue->Header.Lock);
         if ( Queue->Header.SignalState )
         {
-          v16 = KiAttemptFastRemoveQueue((ULONG_PTR)Queue, (__int64)(EntryArray + 1), v19 - 1) + 1;
+          v15 = KiAttemptFastRemoveQueue((ULONG_PTR)Queue, (__int64)(EntryArray + 1), v18 - 1) + 1;
         }
         _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
         if ( KiIrqlFlags )
         {
-          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v56);
+          KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), v55);
         }
-        __writecr8(v56);
+        __writecr8(v55);
       }
       goto LABEL_76;
     }
-    v62 = KeGetCurrentIrql();
+    v61 = KeGetCurrentIrql();
     __writecr8(2uLL);
     if ( KiIrqlFlags )
     {
-      KiRaiseIrqlProcessIrqlFlags(v62, 2);
+      KiRaiseIrqlProcessIrqlFlags(v61, 2);
     }
-    CurrentThread->WaitIrql = v62;
+    CurrentThread->WaitIrql = v61;
   }
   if ( !CurrentThread->Queue )
   {
     goto LABEL_278;
   }
-  v91 = CurrentThread->QueueListEntry.Flink;
-  v92 = CurrentThread->QueueListEntry.Blink;
-  if ( v91->Blink != &CurrentThread->QueueListEntry || v92->Flink != &CurrentThread->QueueListEntry )
+  v90 = CurrentThread->QueueListEntry.Flink;
+  v91 = CurrentThread->QueueListEntry.Blink;
+  if ( v90->Blink != &CurrentThread->QueueListEntry || v91->Flink != &CurrentThread->QueueListEntry )
   {
 LABEL_44:
     __fastfail(3u);
   }
-  v92->Flink = v91;
-  v91->Blink = v92;
+  v91->Flink = v90;
+  v90->Blink = v91;
   CurrentThread->Queue = 0LL;
 LABEL_278:
   _InterlockedAnd(&Queue->Header.Lock, 0xFFFFFF7F);
   *EntryArray = (PLIST_ENTRY)128;
 LABEL_195:
-  v60 = 1;
+  v59 = 1;
 LABEL_189:
   CurrentThread->WaitReason = 0;
-  v65 = KeGetCurrentPrcb();
-  if ( v65->DeferredReadyListHead.Next )
+  v64 = KeGetCurrentPrcb();
+  if ( v64->DeferredReadyListHead.Next )
   {
-    KiProcessThreadWaitList(v65, 1, 0, 2);
+    KiProcessThreadWaitList(v64, 1, 0, 2);
   }
-  KiFastExitThreadWait(v65, CurrentThread, v12);
+  KiFastExitThreadWait(v64, CurrentThread, v11);
   if ( (DWORD1(PerfGlobalGroupMask[0]) & 0x1000000) != 0 )
   {
-    EtwTraceDequeueWork((__int64)CurrentThread, (__int64)EntryArray, v60);
+    EtwTraceDequeueWork((__int64)CurrentThread, (__int64)EntryArray, v59);
   }
-  return v60;
+  return v59;
 }

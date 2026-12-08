@@ -10,6 +10,6 @@
 void __fastcall winrt::impl::implements_delegate<winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::System::LaunchUriResult>,_lambda_47165361db58358e4b915b09b8be8c40_>::~implements_delegate<winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::System::LaunchUriResult>,_lambda_47165361db58358e4b915b09b8be8c40_>(
         __int64 a1)
 {
-  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>(a1 + 88);
+  winrt::impl::module_lock_updater<1>::~module_lock_updater<1>();
   _lambda_47165361db58358e4b915b09b8be8c40_::~_lambda_47165361db58358e4b915b09b8be8c40_((HWND *)(a1 + 16));
 }

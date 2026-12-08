@@ -235,7 +235,7 @@ LABEL_45:
       {
         goto LABEL_97;
       }
-      v20 = PopMapInternalActionToIrpAction(*v25, *((_DWORD *)v4 + 1), 0, 0LL);
+      v20 = PopMapInternalActionToIrpAction(*v25, *((_DWORD *)v4 + 1), 0);
       if ( v20 == 7 )
       {
         v21 = (_QWORD *)**((_QWORD **)v4 + 7);
@@ -330,7 +330,7 @@ LABEL_14:
           *(_BYTE *)(*(_QWORD *)(BugCheckParameter4 + 216) + 1260LL),
           *(_BYTE *)(*(_QWORD *)(BugCheckParameter4 + 216) + 1261LL),
           *(_DWORD *)(*(_QWORD *)(BugCheckParameter4 + 216) + 1256LL),
-          *(_QWORD *)(*(_QWORD *)(BugCheckParameter4 + 216) + 1248LL));
+          *(PHYSICAL_ADDRESS *)(*(_QWORD *)(BugCheckParameter4 + 216) + 1248LL));
       }
       if ( dword_140F0C374 == 5 )
       {

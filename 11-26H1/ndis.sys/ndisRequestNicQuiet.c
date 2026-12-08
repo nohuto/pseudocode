@@ -22,11 +22,9 @@ __int64 __fastcall ndisRequestNicQuiet(struct _NDIS_MINIPORT_BLOCK *a1, char a2)
   _DEVICE_POWER_STATE v5; // edi
   __int64 DeviceWake; // rdx
   int v7; // ecx
-  unsigned int v8; // eax
-  unsigned int v9; // edi
-  unsigned int v11; // eax
-  int v12; // r14d
-  char v13[8]; // [rsp+28h] [rbp-30h]
+  unsigned int v8; // edi
+  int v10; // r14d
+  char v11[8]; // [rsp+28h] [rbp-30h]
 
   AoAc = a1->AoAc;
   v5 = PowerDeviceD3;
@@ -59,11 +57,10 @@ LABEL_4:
   v5 = a1->DeviceCaps.DeviceWake;
   ndisMInvokeDevicePowerNotify(a1, DeviceWake);
   ndisWdmSendOidPmParametersForAoAc(a1);
-  v11 = ndisRequestWaitWake(a1, ndisNicQuietWaitWakeCallback);
-  v12 = v11;
-  if ( v11 != 259 )
+  v10 = ndisRequestWaitWake(a1, ndisNicQuietWaitWakeCallback);
+  if ( v10 != 259 )
   {
-    NdisUnexpectedAoAcError(a1, 5LL, v11);
+    NdisUnexpectedAoAcError(a1, 5);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
       WPP_RECORDER_SF_Lq(
@@ -72,7 +69,7 @@ LABEL_4:
         0xEu,
         0x20u,
         (LPGUID)&WPP_64b491f4d22c35747c5821aad1f382d9_Traceguids,
-        v12,
+        v10,
         a1);
     }
   }
@@ -84,7 +81,6 @@ LABEL_6:
          (PREQUEST_POWER_COMPLETE)ndisNicQuietRequestComplete,
          a1,
          NdisMEventDx_NicQuiet);
-  v9 = v8;
   if ( v8 == 259 )
   {
     if ( a2 )
@@ -95,19 +91,19 @@ LABEL_6:
   }
   else
   {
-    NdisUnexpectedAoAcError(a1, 6LL, v8);
+    NdisUnexpectedAoAcError(a1, 6);
     if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
     {
-      *(_DWORD *)v13 = v9;
+      *(_DWORD *)v11 = v8;
       WPP_RECORDER_SF_Lq(
         WPP_GLOBAL_Control->AutoLogContext,
         2u,
         0xEu,
         0x22u,
         (LPGUID)&WPP_64b491f4d22c35747c5821aad1f382d9_Traceguids,
-        *(_QWORD *)v13,
+        *(_QWORD *)v11,
         a1);
     }
-    return v9;
+    return v8;
   }
 }

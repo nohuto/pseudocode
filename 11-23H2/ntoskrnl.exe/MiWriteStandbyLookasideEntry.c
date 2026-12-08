@@ -13,19 +13,19 @@
 
 void __fastcall MiWriteStandbyLookasideEntry(ULONG_PTR *a1, __int64 a2, ULONG_PTR a3)
 {
-  __int64 v4; // r9
-  ULONG_PTR v5; // r8
-  __int64 v6; // rcx
+  ULONG_PTR v4; // r8
+  __int64 v5; // r8
+  int v6; // r9d
+  __int64 v7; // rcx
 
-  v4 = (unsigned int)a2;
-  v5 = *a1;
+  v4 = *a1;
   *a1 = a3;
-  if ( v5 != -1LL && !MiIsDecayPfn(v5) )
+  if ( v4 != -1LL && !MiIsDecayPfn(v4) )
   {
-    MiPurgingPageFromLookaside(v4, v5);
+    MiPurgingPageFromLookaside(v6, v5);
   }
-  if ( a3 != -1LL && !MiIsDecayPfn(a3, a2, v5, v4) )
+  if ( a3 != -1LL && !MiIsDecayPfn(a3) )
   {
-    MiSetStandbyLookasideState(v6, 1);
+    MiSetStandbyLookasideState(v7, 1);
   }
 }

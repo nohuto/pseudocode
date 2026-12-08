@@ -30,8 +30,8 @@ __int64 __fastcall MiClearPteAccessed(__int64 a1, __int64 a2, unsigned __int64 a
   __int64 v10; // r15
   unsigned __int64 v11; // rdi
   int v12; // ebx
-  __int64 v13; // rbx
-  __int64 v14; // rcx
+  volatile __int64 v13; // rbx
+  volatile __int64 v14; // rcx
   unsigned __int64 v15; // rbx
   int v16; // ebp
   unsigned __int64 v17; // r13
@@ -162,7 +162,7 @@ LABEL_28:
     if ( v8 )
     {
       v34 = MI_READ_PTE_LOCK_FREE(a3);
-      MiUnlockNestedPageTableWritePte(v10, a3, v34 & 0xCFFFFFFFFFFFFFDFuLL, 0LL);
+      MiUnlockNestedPageTableWritePte(v10, (volatile __int64 *)a3, v34 & 0xCFFFFFFFFFFFFFDFuLL, 0);
       goto LABEL_11;
     }
     v13 = *(_QWORD *)a3;
@@ -219,7 +219,7 @@ LABEL_28:
           v15 |= 0x8000000000000000uLL;
         }
         *(_QWORD *)a3 = v15;
-        MiWritePteShadow(a3, v15);
+        MiWritePteShadow(a3);
 LABEL_11:
         v16 = 1;
         v17 = v11;

@@ -38,7 +38,7 @@ NTSTATUS NtCreateJobObject(PHANDLE JobHandle, ACCESS_MASK DesiredAccess, PCOBJEC
   PRKEVENT Event; // [rsp+58h] [rbp-50h] BYREF
   __int64 v20; // [rsp+60h] [rbp-48h] BYREF
   LARGE_INTEGER Interval; // [rsp+68h] [rbp-40h] BYREF
-  unsigned int Lock; // [rsp+C8h] [rbp+20h]
+  volatile unsigned int Lock; // [rsp+C8h] [rbp+20h]
 
   Event = 0LL;
   v20 = 0LL;

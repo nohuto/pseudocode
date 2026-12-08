@@ -33,8 +33,7 @@ __int64 __fastcall WeakReference::CWeakReference<CPPIAllUpViewHost>::Get(__int64
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CMultitaskingViewHostBase<IPPIAllUpViewHost>>,IExternalDragHost>::CanCastTo(
                   v5,
-                  v6,
-                  (__int64)v4);
+                  v6);
     if ( CanCastTo >= 0 )
     {
       (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v8 + 8LL))(*v8);

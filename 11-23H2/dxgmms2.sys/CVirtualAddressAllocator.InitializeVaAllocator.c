@@ -109,7 +109,7 @@ LABEL_12:
   if ( !Vad )
   {
     WdLogSingleEntry1(1LL, 2800LL);
-    DxgkLogInternalTriageEvent(v29, 0x40000LL, v30, (__int64)L"Failed to allocated initiali VAD", 2800LL, 0LL, 0LL, 0LL);
+    DxgkLogInternalTriageEvent(v29, 0x40000LL, v30);
     return 3221225495LL;
   }
   CVirtualAddressAllocator::InsertVadToFreeList(this, Vad);

@@ -14,17 +14,15 @@ __int64 __fastcall fnHkINLPCWPRETEXSTRUCT(__int64 *a1, int a2, __int64 a3, __int
   __int64 v8; // rdi
   struct tagTHREADINFO *v9; // rax
   __int64 v10; // rdx
-  __int64 v11; // r8
-  __int64 v12; // r9
   __int64 Valid; // rax
-  __int64 v15[3]; // [rsp+30h] [rbp-48h] BYREF
-  int v16; // [rsp+48h] [rbp-30h]
-  int v17; // [rsp+4Ch] [rbp-2Ch]
-  __int64 v18; // [rsp+50h] [rbp-28h]
-  __int64 v19; // [rsp+58h] [rbp-20h]
+  __int64 v13[3]; // [rsp+30h] [rbp-48h] BYREF
+  int v14; // [rsp+48h] [rbp-30h]
+  int v15; // [rsp+4Ch] [rbp-2Ch]
+  __int64 v16; // [rsp+50h] [rbp-28h]
+  __int64 v17; // [rsp+58h] [rbp-20h]
 
-  v15[0] = 0LL;
-  v17 = 0;
+  v13[0] = 0LL;
+  v15 = 0;
   v8 = *((_QWORD *)PtiCurrent() + 64);
   if ( a1 && (struct tagTHREADINFO *)a1[2] != PtiCurrent() )
   {
@@ -33,7 +31,7 @@ __int64 __fastcall fnHkINLPCWPRETEXSTRUCT(__int64 *a1, int a2, __int64 a3, __int
   if ( *((_QWORD *)PtiCurrent() + 90) )
   {
     v9 = PtiCurrent();
-    Valid = PhkNextValid(*((_QWORD *)v9 + 90), v10, v11, v12);
+    Valid = PhkNextValid(*((_QWORD *)v9 + 90), v10);
     if ( Valid )
     {
       if ( *(_DWORD *)(Valid + 48) != 12 )
@@ -44,16 +42,16 @@ __int64 __fastcall fnHkINLPCWPRETEXSTRUCT(__int64 *a1, int a2, __int64 a3, __int
   }
   if ( a1 )
   {
-    v18 = *a1;
+    v16 = *a1;
   }
   else
   {
-    v18 = 0LL;
+    v16 = 0LL;
   }
-  v16 = a2;
-  v15[2] = a3;
-  v15[1] = a4;
-  v19 = 0LL;
-  v15[0] = *(_QWORD *)(v8 + 104);
-  return xxxCallNextHookEx(0LL, (*(_DWORD *)v8 >> 4) & 1, (__int64)v15);
+  v14 = a2;
+  v13[2] = a3;
+  v13[1] = a4;
+  v17 = 0LL;
+  v13[0] = *(_QWORD *)(v8 + 104);
+  return xxxCallNextHookEx(0LL, (*(_DWORD *)v8 >> 4) & 1, (__int64)v13);
 }

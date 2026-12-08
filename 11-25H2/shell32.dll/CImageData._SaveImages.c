@@ -27,31 +27,30 @@ __int64 __fastcall CImageData::_SaveImages(CImageData *this, struct IStream *a2,
   unsigned int v10; // r15d
   __int64 v11; // r12
   unsigned int v12; // esi
-  const struct _GUID *v13; // rdx
-  __int64 v14; // rdi
-  unsigned int *v15; // r11
+  __int64 v13; // rdi
+  unsigned int *v14; // r11
   int Property; // eax
-  unsigned int v17; // r8d
-  int v18; // r9d
-  INT v19; // r10d
-  __int128 v20; // xmm0
+  unsigned int v16; // r8d
+  int v17; // r9d
+  INT v18; // r10d
+  __int128 v19; // xmm0
   INT *p_value; // rcx
-  int v22; // eax
-  unsigned int *v23; // r9
-  int v24; // eax
-  int v25; // ecx
-  unsigned int v26; // ecx
-  unsigned int *v27; // r8
-  int v28; // eax
-  int v31; // [rsp+38h] [rbp-C8h] BYREF
-  int v32; // [rsp+3Ch] [rbp-C4h] BYREF
+  int v21; // eax
+  unsigned int *v22; // r9
+  int v23; // eax
+  int v24; // ecx
+  unsigned int v25; // ecx
+  unsigned int *v26; // r8
+  int v27; // eax
+  int v30; // [rsp+38h] [rbp-C8h] BYREF
+  int v31; // [rsp+3Ch] [rbp-C4h] BYREF
   INT value; // [rsp+40h] [rbp-C0h] BYREF
-  int v34; // [rsp+44h] [rbp-BCh] BYREF
+  int v33; // [rsp+44h] [rbp-BCh] BYREF
   GUID pguid; // [rsp+48h] [rbp-B8h] BYREF
   VARIANT varIn; // [rsp+58h] [rbp-A8h] BYREF
-  struct _GUID v37; // [rsp+70h] [rbp-90h] BYREF
-  unsigned int v38; // [rsp+80h] [rbp-80h] BYREF
-  _OWORD v39[7]; // [rsp+88h] [rbp-78h] BYREF
+  struct _GUID v36; // [rsp+70h] [rbp-90h] BYREF
+  unsigned int v37; // [rsp+80h] [rbp-80h] BYREF
+  _OWORD v38[7]; // [rsp+88h] [rbp-78h] BYREF
 
   v3 = *a3;
   value = 0;
@@ -84,8 +83,8 @@ __int64 __fastcall CImageData::_SaveImages(CImageData *this, struct IStream *a2,
       }
     }
   }
-  v37 = 0LL;
-  EncoderFromFormat = CEncoderInfo::_GetEncoderFromFormat((CImageData *)((char *)this + 32), &pguid, &v37);
+  v36 = 0LL;
+  EncoderFromFormat = CEncoderInfo::_GetEncoderFromFormat((CImageData *)((char *)this + 32), &pguid, &v36);
   if ( EncoderFromFormat >= 0 )
   {
     v8 = *((_DWORD *)this + 40);
@@ -105,195 +104,190 @@ __int64 __fastcall CImageData::_SaveImages(CImageData *this, struct IStream *a2,
       {
         if ( v12 >= v8 )
         {
-          goto LABEL_75;
+          goto LABEL_73;
         }
-        v38 = 0;
-        memset_0(v39, 0, sizeof(v39));
-        v32 = 0;
-        v13 = &FrameDimensionTime;
-        if ( !*((_DWORD *)this + 32) )
+        v37 = 0;
+        memset_0(v38, 0, sizeof(v38));
+        v31 = 0;
+        Gdiplus::Image::SelectActiveFrame(*((_QWORD *)this + 13));
+        v13 = *((_QWORD *)this + 14);
+        if ( !v13 || v12 != *((_DWORD *)this + 41) )
         {
-          v13 = &FrameDimensionPage;
-        }
-        Gdiplus::Image::SelectActiveFrame(*((_QWORD *)this + 13), (__int64)v13, v12);
-        v14 = *((_QWORD *)this + 14);
-        if ( !v14 || v12 != *((_DWORD *)this + 41) )
-        {
-          v14 = *((_QWORD *)this + 13);
+          v13 = *((_QWORD *)this + 13);
         }
         if ( !_(&pguid, &ImageFormatTIFF) )
         {
-          goto LABEL_35;
+          goto LABEL_33;
         }
         memset(&varIn, 0, sizeof(varIn));
         Property = CImageData::_GetProperty((Gdiplus::Image **)this, 259LL, &varIn, 0x12u);
-        v15 = 0LL;
+        v14 = 0LL;
         if ( Property < 0 )
         {
-          goto LABEL_35;
+          goto LABEL_33;
         }
         switch ( varIn.uiVal )
         {
           case 1u:
-            v32 = 6;
+            v31 = 6;
             break;
           case 2u:
           case 3u:
-            v32 = 3;
+            v31 = 3;
             break;
           case 4u:
-            v32 = 4;
+            v31 = 4;
             break;
           case 5u:
-            v32 = 2;
+            v31 = 2;
             break;
           case 0x8005u:
-            v32 = 5;
+            v31 = 5;
             break;
         }
         VariantClear(&varIn);
-        v15 = 0LL;
-        if ( v32 )
+        v14 = 0LL;
+        if ( v31 )
         {
-          v39[2 * v38] = EncoderCompression;
-          DWORD1(v39[2 * v38 + 1]) = 4;
-          LODWORD(v39[2 * v38 + 1]) = 1;
-          *((_QWORD *)&v39[2 * v38 + 1] + 1) = &v32;
-          v17 = ++v38;
+          v38[2 * v37] = EncoderCompression;
+          DWORD1(v38[2 * v37 + 1]) = 4;
+          LODWORD(v38[2 * v37 + 1]) = 1;
+          *((_QWORD *)&v38[2 * v37 + 1] + 1) = &v31;
+          v16 = ++v37;
         }
         else
         {
-LABEL_35:
-          v17 = v38;
+LABEL_33:
+          v16 = v37;
         }
         if ( v12 == v10 )
         {
           break;
         }
-        v31 = 23;
-        v34 = 19;
-        v39[2 * v17] = EncoderSaveFlag;
-        DWORD1(v39[2 * v38 + 1]) = 4;
-        LODWORD(v39[2 * v38 + 1]) = 1;
-        *((_QWORD *)&v39[2 * v38 + 1] + 1) = &v31;
-        v26 = ++v38;
+        v30 = 23;
+        v33 = 19;
+        v38[2 * v16] = EncoderSaveFlag;
+        DWORD1(v38[2 * v37 + 1]) = 4;
+        LODWORD(v38[2 * v37 + 1]) = 1;
+        *((_QWORD *)&v38[2 * v37 + 1] + 1) = &v30;
+        v25 = ++v37;
         if ( v12 == v8 - 1 )
         {
-          v39[2 * v26] = EncoderSaveFlag;
-          DWORD1(v39[2 * v38 + 1]) = 4;
-          LODWORD(v39[2 * v38 + 1]) = 1;
-          *((_QWORD *)&v39[2 * v38 + 1] + 1) = &v34;
-          v26 = ++v38;
+          v38[2 * v25] = EncoderSaveFlag;
+          DWORD1(v38[2 * v37 + 1]) = 4;
+          LODWORD(v38[2 * v37 + 1]) = 1;
+          *((_QWORD *)&v38[2 * v37 + 1] + 1) = &v33;
+          v25 = ++v37;
         }
-        v27 = &v38;
-        if ( !v26 )
+        v26 = &v37;
+        if ( !v25 )
         {
-          v27 = v15;
+          v26 = v14;
         }
-        if ( !v14 )
+        if ( !v13 )
         {
-          v28 = 2;
-LABEL_74:
-          *(_DWORD *)(v9 + 16) = v28;
+          v27 = 2;
+LABEL_72:
+          *(_DWORD *)(v9 + 16) = v27;
           EncoderFromFormat = -2147467259;
-          goto LABEL_75;
+          goto LABEL_73;
         }
-        v28 = GdipSaveAddImage(*(_QWORD *)(v9 + 8), *(_QWORD *)(v14 + 8), (__int64)v27);
-        if ( v28 )
+        v27 = GdipSaveAddImage(*(_QWORD *)(v9 + 8), *(_QWORD *)(v13 + 8), (__int64)v26);
+        if ( v27 )
         {
-          goto LABEL_74;
+          goto LABEL_72;
         }
         EncoderFromFormat = 0;
         ++v12;
       }
-      v18 = (int)v15;
-      v19 = value;
-      v31 = (int)v15;
-      if ( *((_DWORD *)this + 31) == (_DWORD)v15
+      v17 = (int)v14;
+      v18 = value;
+      v30 = (int)v14;
+      if ( *((_DWORD *)this + 31) == (_DWORD)v14
         && IsEqualGUID((_QWORD *)this + 18, ImageFormatJPEG)
         && IsEqualGUID(&pguid, ImageFormatJPEG)
-        && !v19 )
+        && !v18 )
       {
         break;
       }
       if ( *((_DWORD *)this + 40) > 1u && !v11 )
       {
-        v18 = 18;
-        v31 = 18;
-        v9 = v14;
-        v39[2 * v17] = EncoderSaveFlag;
-        DWORD1(v39[2 * v38 + 1]) = 4;
-        LODWORD(v39[2 * v38 + 1]) = 1;
-        *((_QWORD *)&v39[2 * v38 + 1] + 1) = &v31;
-        v17 = ++v38;
+        v17 = 18;
+        v30 = 18;
+        v9 = v13;
+        v38[2 * v16] = EncoderSaveFlag;
+        DWORD1(v38[2 * v37 + 1]) = 4;
+        LODWORD(v38[2 * v37 + 1]) = 1;
+        *((_QWORD *)&v38[2 * v37 + 1] + 1) = &v30;
+        v16 = ++v37;
       }
-      if ( v19 <= 0 )
+      if ( v18 <= 0 )
       {
-        goto LABEL_55;
+        goto LABEL_53;
       }
-      v20 = EncoderQuality;
+      v19 = EncoderQuality;
       p_value = &value;
-LABEL_54:
-      v39[2 * v17] = v20;
-      DWORD1(v39[2 * v38 + 1]) = 4;
-      LODWORD(v39[2 * v38 + 1]) = 1;
-      *((_QWORD *)&v39[2 * v38 + 1] + 1) = p_value;
-      v17 = ++v38;
-LABEL_55:
-      if ( v18 )
+LABEL_52:
+      v38[2 * v16] = v19;
+      DWORD1(v38[2 * v37 + 1]) = 4;
+      LODWORD(v38[2 * v37 + 1]) = 1;
+      *((_QWORD *)&v38[2 * v37 + 1] + 1) = p_value;
+      v16 = ++v37;
+LABEL_53:
+      if ( v17 )
       {
-        v22 = GdipRemovePropertyItem(*(_QWORD *)(v14 + 8), 274LL);
-        v15 = 0LL;
-        if ( v22 )
+        v21 = GdipRemovePropertyItem(*(_QWORD *)(v13 + 8), 274LL);
+        v14 = 0LL;
+        if ( v21 )
         {
-          *(_DWORD *)(v14 + 16) = v22;
+          *(_DWORD *)(v13 + 16) = v21;
         }
-        v17 = v38;
+        v16 = v37;
       }
-      v23 = &v38;
-      if ( !v17 )
+      v22 = &v37;
+      if ( !v16 )
       {
-        v23 = v15;
+        v22 = v14;
       }
-      v24 = GdipSaveImageToStream(*(_QWORD *)(v14 + 8), (__int64)a2, (__int64)&v37, (__int64)v23);
-      v25 = v24;
-      if ( v24 )
+      v23 = GdipSaveImageToStream(*(_QWORD *)(v13 + 8), (__int64)a2, (__int64)&v36, (__int64)v22);
+      v24 = v23;
+      if ( v23 )
       {
-        *(_DWORD *)(v14 + 16) = v24;
+        *(_DWORD *)(v13 + 16) = v23;
       }
       else
       {
-        v25 = 0;
+        v24 = 0;
       }
       ++v12;
-      EncoderFromFormat = v25 != 0 ? 0x80004005 : 0;
-      if ( v25 )
+      EncoderFromFormat = v24 != 0 ? 0x80004005 : 0;
+      if ( v24 )
       {
-        goto LABEL_75;
+        goto LABEL_73;
       }
     }
-    v14 = *((_QWORD *)this + 13);
+    v13 = *((_QWORD *)this + 13);
     switch ( *((_DWORD *)this + 30) )
     {
       case 0x5A:
-        v18 = 13;
+        v17 = 13;
         break;
       case 0xB4:
-        v18 = 14;
+        v17 = 14;
         break;
       case 0x10E:
-        v18 = 15;
+        v17 = 15;
         break;
       default:
-LABEL_48:
-        v20 = EncoderTransformation;
-        p_value = &v31;
-        goto LABEL_54;
+LABEL_46:
+        v19 = EncoderTransformation;
+        p_value = &v30;
+        goto LABEL_52;
     }
-    v31 = v18;
-    goto LABEL_48;
+    v30 = v17;
+    goto LABEL_46;
   }
-LABEL_75:
+LABEL_73:
   CImageData::_SuspendStream(this);
   return (unsigned int)EncoderFromFormat;
 }

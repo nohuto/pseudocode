@@ -58,7 +58,7 @@ unsigned __int64 __fastcall RtlpHpReallocMove(__int64 a1, unsigned __int64 a2, _
   __int64 v33; // rcx
   volatile signed __int64 *v34; // r8
   signed __int64 v35; // r9
-  __int64 v36; // rax
+  signed __int64 v36; // rax
   int v40; // edx
   __int64 v41; // r10
   signed __int64 v42; // rcx
@@ -334,7 +334,7 @@ LABEL_23:
       }
       RtlpHpLfhSubsegmentPrefetch(a1 + 960, i & 0xFFFFFFFFFFFFF000uLL, v44, (unsigned __int16)v120);
     }
-    else if ( (int)RtlpHpLfhSubsegmentCommitBlock(a1 + 960, i & 0xFFFFFFFFFFFFF000uLL, v44, v36) < 0 )
+    else if ( (int)RtlpHpLfhSubsegmentCommitBlock(a1 + 960, i & 0xFFFFFFFFFFFFF000uLL, v44) < 0 )
     {
       Slow = 0LL;
       if ( v118 != -1 )

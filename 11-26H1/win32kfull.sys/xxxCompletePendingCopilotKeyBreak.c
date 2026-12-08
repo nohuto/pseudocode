@@ -26,7 +26,7 @@ char __fastcall xxxCompletePendingCopilotKeyBreak(char a1)
   *(_WORD *)(IOWinsta + 226) = v3 & 0xFFF8;
   if ( (a1 & 1) != 0 )
   {
-    xxxSendSyntheticKeyEvent(*(unsigned __int16 *)(IOWinsta + 224), 1LL, 1LL, 0LL);
+    xxxSendSyntheticKeyEvent(*(unsigned __int16 *)(IOWinsta + 224), 1LL, 1, 0LL);
   }
   return 1;
 }

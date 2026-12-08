@@ -14,89 +14,91 @@
 
 char __fastcall CheckFeatureOSSupport(__int64 a1, __int64 a2, unsigned int a3)
 {
-  unsigned int v3; // r8d
+  char v3; // cl
   unsigned int v4; // r8d
   unsigned int v5; // r8d
   unsigned int v6; // r8d
   unsigned int v7; // r8d
+  unsigned int v8; // r8d
   int IsEnabledDeviceUsageNoInline; // eax
-  unsigned int v9; // r8d
   unsigned int v10; // r8d
   unsigned int v11; // r8d
   unsigned int v12; // r8d
   unsigned int v13; // r8d
+  unsigned int v14; // r8d
 
-  LOBYTE(a1) = *(_BYTE *)(a2 + 4) & 1;
+  v3 = *(_BYTE *)(a2 + 4) & 1;
   if ( a3 > 0x2F )
   {
-    v9 = a3 - 49;
-    if ( !v9 )
+    v10 = a3 - 49;
+    if ( !v10 )
     {
       IsEnabledDeviceUsageNoInline = Feature_TargetProperties__private_IsEnabledDeviceUsageNoInline();
-      goto LABEL_24;
+      return IsEnabledDeviceUsageNoInline != 0;
     }
-    v10 = v9 - 268435410;
-    if ( v10 )
+    v11 = v10 - 268435410;
+    if ( v11 )
     {
-      v11 = v10 - 1;
-      if ( v11 )
+      v12 = v11 - 1;
+      if ( v12 )
       {
-        v12 = v11 - 2;
-        if ( !v12 )
-        {
-          IsEnabledDeviceUsageNoInline = Feature_Servicing_GraphicsKernel_ReadOnlyExistingSysMem__private_IsEnabledDeviceUsageNoInline();
-          goto LABEL_24;
-        }
-        v13 = v12 - 3;
+        v13 = v12 - 2;
         if ( !v13 )
         {
-          IsEnabledDeviceUsageNoInline = Feature_ExclusiveEngineAccess__private_IsEnabledDeviceUsageNoInline();
-          goto LABEL_24;
+          IsEnabledDeviceUsageNoInline = Feature_Servicing_GraphicsKernel_ReadOnlyExistingSysMem__private_IsEnabledDeviceUsageNoInline();
+          return IsEnabledDeviceUsageNoInline != 0;
         }
-        if ( v13 == 268435448 )
+        v14 = v13 - 3;
+        if ( !v14 )
+        {
+          IsEnabledDeviceUsageNoInline = Feature_ExclusiveEngineAccess__private_IsEnabledDeviceUsageNoInline();
+          return IsEnabledDeviceUsageNoInline != 0;
+        }
+        if ( v14 == 268435448 )
         {
           IsEnabledDeviceUsageNoInline = Feature_Servicing_GraphicsKernel_CpuHostApertureFixes__private_IsEnabledDeviceUsageNoInline();
-          goto LABEL_24;
+          return IsEnabledDeviceUsageNoInline != 0;
         }
-        return a1;
+        return v3;
       }
     }
-LABEL_22:
-    LOBYTE(a1) = 1;
-    return a1;
+    return 1;
   }
   if ( a3 == 47 )
   {
     IsEnabledDeviceUsageNoInline = Feature_EnginePpmSettings__private_IsEnabledDeviceUsageNoInline();
-    goto LABEL_24;
+    return IsEnabledDeviceUsageNoInline != 0;
   }
-  v3 = a3 - 32;
-  if ( !v3 || (v4 = v3 - 5) == 0 )
+  v4 = a3 - 32;
+  if ( !v4 )
   {
-    LOBYTE(a1) = 0;
-    return a1;
+    return 0;
   }
-  v5 = v4 - 4;
+  v5 = v4 - 5;
   if ( !v5 )
   {
-    goto LABEL_22;
+    return 0;
   }
-  v6 = v5 - 1;
+  v6 = v5 - 4;
   if ( !v6 )
   {
-    IsEnabledDeviceUsageNoInline = Feature_GKUSM__private_IsEnabledDeviceUsageNoInline();
-    goto LABEL_24;
+    return 1;
   }
-  v7 = v6 - 3;
+  v7 = v6 - 1;
   if ( !v7 )
   {
-    goto LABEL_22;
+    IsEnabledDeviceUsageNoInline = Feature_GKUSM__private_IsEnabledDeviceUsageNoInline();
+    return IsEnabledDeviceUsageNoInline != 0;
   }
-  if ( v7 == 1 )
+  v8 = v7 - 3;
+  if ( !v8 )
   {
-    IsEnabledDeviceUsageNoInline = Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline(a1);
-LABEL_24:
-    LOBYTE(a1) = IsEnabledDeviceUsageNoInline != 0;
+    return 1;
   }
-  return a1;
+  if ( v8 == 1 )
+  {
+    IsEnabledDeviceUsageNoInline = Feature_PanelBufferControl__private_IsEnabledDeviceUsageNoInline();
+    return IsEnabledDeviceUsageNoInline != 0;
+  }
+  return v3;
 }

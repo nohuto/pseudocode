@@ -18,7 +18,7 @@ __int64 __fastcall HalpDmaInitSystem(int a1, __int64 a2, __int64 a3)
   int v6; // ecx
   int v7; // ecx
   int v8; // ecx
-  __int64 v9; // rcx
+  int v9; // ecx
 
   v3 = 0;
   v4 = a1 - 4;
@@ -55,15 +55,15 @@ __int64 __fastcall HalpDmaInitSystem(int a1, __int64 a2, __int64 a3)
       {
         return (unsigned int)HalpDmaInit();
       }
-      v9 = (unsigned int)(v8 - 2);
-      if ( !(_DWORD)v9 )
+      v9 = v8 - 2;
+      if ( !v9 )
       {
         HalpDmaFinalizeDoubleBufferingDisposition();
         return (unsigned int)HalpDmaInitEarly();
       }
-      if ( (_DWORD)v9 == 2 )
+      if ( v9 == 2 )
       {
-        return (unsigned int)HalpDmaInitPowerManagement(v9, 0LL);
+        return (unsigned int)HalpDmaInitPowerManagement();
       }
     }
   }

@@ -63,7 +63,7 @@ void __fastcall SnapFlyoutHost::InternalShutdownAsync__ResumeCoro_1(unsigned __i
         *(_DWORD *)(a1 + 40) = 0;
         *(_BYTE *)(a1 + 44) = 0;
         *(_QWORD *)(a1 + 48) = a1 + 32;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 48)
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready()
           || (*(_WORD *)(a1 + 8) = 4,
               !___await_suspend_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__PEAVSnapFlyoutHost__AEBV__unique_any_t_V__unique_storage_U__resource_policy_PEAU_RTL_SRWLOCK__P6AXPEAU1__Z_1_ReleaseSRWLockExclusive__YAX0_ZU__integral_constant__K_00_wistd__PEAU1_PEAU1__0A___T_details_wil___details_wil___wil___experimental_std_____notify_awaiter_Uawaitable__1__resume_foreground_winrt__YA_AEBUDispatcherQueue_System_Windows_3_W4DispatcherQueuePriority_563__Z__impl_winrt__QEAA_A_PU__coroutine_handle_Upromise_type___coroutine_traits_Ufire_and_forget_winrt__PEAVSnapFlyoutHost__AEBV__unique_any_t_V__unique_storage_U__resource_policy_PEAU_RTL_SRWLOCK__P6AXPEAU1__Z_1_ReleaseSRWLockExclusive__YAX0_ZU__integral_constant__K_00_wistd__PEAU1_PEAU1__0A___T_details_wil___details_wil___wil___experimental_std___experimental_std___Z(
                  (unsigned __int64 *)(a1 + 48),

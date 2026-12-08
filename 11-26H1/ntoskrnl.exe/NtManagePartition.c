@@ -43,7 +43,7 @@ NTSTATUS NtManagePartition(
   __int64 v10; // r13
   char v11; // cl
   char PreviousMode; // r14
-  unsigned int v13; // esi
+  int v13; // esi
   NTSTATUS v14; // edi
   struct _KLOCK_ENTRIES *v15; // r9
   int PageFileInformation; // eax

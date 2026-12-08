@@ -9,48 +9,48 @@
  *     IsRemoteConnection
  */
 
-__int64 __fastcall CRotationMgr::QueryAutoRotationState(CRotationMgr *this)
+__int64 __fastcall CRotationMgr::QueryAutoRotationState(CRotationMgr *this, __int64 a2)
 {
-  int v2; // ecx
-  int v3; // edx
-  int v4; // ecx
-  int v5; // edx
-  unsigned int v6; // r8d
+  int v3; // ecx
+  int v4; // edx
+  int v5; // ecx
+  int v6; // edx
+  unsigned int v7; // r8d
   __int64 result; // rax
 
   if ( *((_DWORD *)this + 7) )
   {
     (*(void (__fastcall **)(CRotationMgr *))(*(_QWORD *)this + 24LL))(this);
   }
-  v2 = IsRemoteConnection() ? 4 : 0;
-  v3 = v2 | 1;
+  v3 = IsRemoteConnection((__int64)this, a2) ? 4 : 0;
+  v4 = v3 | 1;
   if ( *((_DWORD *)this + 2) )
-  {
-    v3 = v2;
-  }
-  if ( *((_DWORD *)this + 9) || *((_DWORD *)this + 8) )
-  {
-    v3 |= 8u;
-  }
-  v4 = v3 | 0x10;
-  if ( *((_DWORD *)this + 4) )
   {
     v4 = v3;
   }
-  v5 = v4 | 0x40;
-  if ( !*((_DWORD *)this + 5) )
+  if ( *((_DWORD *)this + 9) || *((_DWORD *)this + 8) )
+  {
+    v4 |= 8u;
+  }
+  v5 = v4 | 0x10;
+  if ( *((_DWORD *)this + 4) )
   {
     v5 = v4;
   }
-  v6 = v5 | 0x80;
-  if ( !*((_DWORD *)this + 6) )
+  v6 = v5 | 0x40;
+  if ( !*((_DWORD *)this + 5) )
   {
     v6 = v5;
   }
-  result = v6 | 0x20;
+  v7 = v6 | 0x80;
+  if ( !*((_DWORD *)this + 6) )
+  {
+    v7 = v6;
+  }
+  result = v7 | 0x20;
   if ( !*((_DWORD *)this + 7) )
   {
-    return v6;
+    return v7;
   }
   return result;
 }

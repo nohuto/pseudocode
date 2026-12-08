@@ -583,7 +583,7 @@ LABEL_57:
     }
     *(_QWORD *)(v30 + 96) = 0LL;
     *v36 = 0;
-    IppDiscardSendPackets(*(_QWORD *)(*(_QWORD *)v35 + 40LL), (__int64)v49, 260LL, 0, 0, 0, 3, -536854214);
+    IppDiscardSendPackets(*(_QWORD *)(*(_QWORD *)v35 + 40LL), (__int64)v49, 260, 0, 0, 0, 3, -536854214);
     *(_DWORD *)(v49[1] + 140LL) = 0;
     *v49 = *(_QWORD *)(v35 + 328);
     *(_QWORD *)(v35 + 328) = v49;
@@ -1003,7 +1003,7 @@ LABEL_28:
     v75 = v14;
     do
     {
-      IppDiscardSendPackets((__int64)v74, (__int64)v75, 261LL, 0, 0, 0, 3, -536854213);
+      IppDiscardSendPackets((__int64)v74, (__int64)v75, 261, 0, 0, 0, 3, -536854213);
       v75 = (_QWORD *)*v75;
     }
     while ( v75 );

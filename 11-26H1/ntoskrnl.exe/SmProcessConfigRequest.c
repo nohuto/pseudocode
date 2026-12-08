@@ -164,7 +164,7 @@ LABEL_41:
     }
     goto LABEL_45;
   }
-  Partition = PsReferencePartitionByHandle(*((ULONG_PTR *)&Destination + 1), 2u, a3, 'RCmS', &v22);
+  Partition = PsReferencePartitionByHandle(*((ULONG_PTR *)&Destination + 1), 2, a3, 'RCmS', &v22);
   if ( Partition >= 0 )
   {
     v15 = v22;

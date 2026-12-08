@@ -25,7 +25,7 @@ __int64 __fastcall CmpParseKey(
         __int64 a1,
         __int64 a2,
         struct _ACCESS_STATE *a3,
-        unsigned __int8 a4,
+        KPROCESSOR_MODE a4,
         int a5,
         __int64 a6,
         __m128i *a7,
@@ -97,7 +97,7 @@ __int64 __fastcall CmpParseKey(
   char v73; // [rsp+1F0h] [rbp+F0h]
   int v74; // [rsp+1F8h] [rbp+F8h] BYREF
   struct _ACCESS_STATE *v75; // [rsp+200h] [rbp+100h]
-  unsigned __int8 v76; // [rsp+208h] [rbp+108h]
+  KPROCESSOR_MODE v76; // [rsp+208h] [rbp+108h]
 
   v76 = a4;
   v75 = a3;
@@ -224,7 +224,7 @@ LABEL_9:
     CurrentThread = KeGetCurrentThread();
     v23 = a6;
     --CurrentThread->KernelApcDisable;
-    if ( CmpCallBackCount && !(unsigned int)CmpIsRegistryLockAcquired() )
+    if ( CmpCallBackCount && !CmpIsRegistryLockAcquired() )
     {
       *((_QWORD *)&v68 + 1) = 1LL;
       DWORD2(v69) = v14[1].Privilege[0].Luid.LowPart;
@@ -353,7 +353,7 @@ LABEL_35:
           }
           goto LABEL_40;
         }
-        if ( (unsigned int)CmpIsRegistryLockAcquired() || (_QWORD *)v47[0] == v47 )
+        if ( CmpIsRegistryLockAcquired() || (_QWORD *)v47[0] == v47 )
         {
 LABEL_34:
           PreviouslyGrantedAccess = HIDWORD(v65);
@@ -373,7 +373,7 @@ LABEL_34:
         {
           goto LABEL_35;
         }
-        if ( (unsigned int)CmpIsRegistryLockAcquired() || (_QWORD *)v47[0] == v47 )
+        if ( CmpIsRegistryLockAcquired() || (_QWORD *)v47[0] == v47 )
         {
           goto LABEL_34;
         }

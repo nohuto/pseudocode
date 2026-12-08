@@ -39,7 +39,7 @@ __int64 __fastcall PsGetProcessEnclaveModuleInfo(__int64 a1, char **a2, unsigned
   v7 = 0;
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v10 = KeAbPreAcquire(a1 + 1624, 0LL, 0LL);
+  v10 = KeAbPreAcquire(a1 + 1624, 0LL);
   v11 = v10;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v3, 0LL) )
   {

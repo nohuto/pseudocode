@@ -43,7 +43,7 @@ __int64 __fastcall HolographicPositioner::_TransitionViewFromHolographic(
   {
     goto LABEL_23;
   }
-  ViewHostItem = (char *)HolographicPositioner::_FindViewHostItem((__int64)this, &v19, (__int64)a2);
+  ViewHostItem = (char *)HolographicPositioner::_FindViewHostItem((__int64)this, &v19);
   Microsoft::WRL::ComPtr<Windows::Internal::Shell::Holographic::IViewHostItem>::operator=((__int64 *)&v18, ViewHostItem);
   v7 = v19;
   if ( v19 )

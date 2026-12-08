@@ -42,7 +42,7 @@ void __fastcall lambda_0e377e64aae41d271781dea56205f73a___ResumeCoro_1::operator
         *(_BYTE *)(*(_QWORD *)v2 + 176LL) = v1;
         *(_BYTE *)(a1 + 16) = 0;
         *(_QWORD *)(a1 + 24) = a1 + 16;
-        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(a1 + 24) )
+        if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
         {
 LABEL_6:
           _await_resume___notify_awaiter_Uawaitable__1__resume_background_winrt__YA_XZ__impl_winrt__QEAA_XZ(a1 + 24);
@@ -51,7 +51,7 @@ LABEL_6:
                  a1 + 40,
                  (__int64 *)(**(_QWORD **)(a1 + 66) + 496LL));
           *(_QWORD *)(a1 + 32) = v5;
-          if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready(v5) )
+          if ( winrt::impl::notify_awaiter<winrt::apartment_context &>::await_ready() )
           {
 LABEL_9:
             winrt::impl::notify_awaiter<winrt::apartment_context &>::await_resume(*(_QWORD *)(a1 + 32));

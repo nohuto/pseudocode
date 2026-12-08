@@ -119,11 +119,7 @@ _BYTE *__fastcall KiUpdateThreadPriority(__int64 a1, __int64 a2, __int64 a3, cha
   v10 = *(_QWORD *)(a3 + 1616);
   if ( v10 )
   {
-    if ( !KiWobQosResponseRequired(
-            *(unsigned __int8 *)(v10 + 516),
-            *(unsigned __int8 *)(a3 + 516),
-            a3,
-            *(unsigned __int8 *)(v10 + 516)) )
+    if ( !KiWobQosResponseRequired(*(unsigned __int8 *)(v10 + 516), *(unsigned __int8 *)(a3 + 516)) )
     {
       v11 = v33;
     }

@@ -55,11 +55,11 @@ void __fastcall VfDeadlockAcquireResource(LONG *a1, int a2, unsigned __int64 a3,
   unsigned __int16 v20; // ax
   int v21; // edx
   __int64 v22; // r15
-  __int64 *v23; // r9
-  __int64 *v24; // rdi
+  __int64 v23; // r9
+  char *v24; // rdi
   int v25; // eax
   int v26; // r11d
-  __int64 v27; // r9
+  _QWORD *v27; // r9
   _QWORD *v28; // r10
   _QWORD *v29; // rdx
   __int64 v30; // rax
@@ -215,11 +215,11 @@ LABEL_36:
         }
         v21 = a4;
         v22 = v18 + 8;
-        v23 = *(__int64 **)(v18 + 8);
-        while ( v23 != (__int64 *)v22 )
+        v23 = *(_QWORD *)(v18 + 8);
+        while ( v23 != v22 )
         {
-          v24 = v23 - 3;
-          if ( ViDeadlockSimilarNode((__int64)a1, v21, (__int64)(v23 - 3), *v23) )
+          v24 = (char *)(v23 - 24);
+          if ( ViDeadlockSimilarNode((__int64)a1, v21, v23 - 24) )
           {
             ViDeadlockCheckDuplicatesAmongChildren(v18, (__int64)v24, (__int64 *)&Entry);
             goto LABEL_58;
@@ -238,20 +238,20 @@ LABEL_36:
           }
         }
         LOBYTE(v26) = a4;
-        v27 = (__int64)(v16 + 3);
+        v27 = v16 + 3;
       }
       else
       {
         v26 = a4;
-        v27 = (__int64)(v16 + 3);
+        v27 = v16 + 3;
         v28 = (_QWORD *)v16[3];
-        while ( v28 != (_QWORD *)v27 )
+        while ( v28 != v27 )
         {
-          v24 = v28 - 5;
+          v24 = (char *)(v28 - 5);
           v28 = (_QWORD *)*v28;
-          if ( !*v24 && ViDeadlockSimilarNode((__int64)a1, v26, (__int64)v24, v27) )
+          if ( !*(_QWORD *)v24 && ViDeadlockSimilarNode((__int64)a1, v26, (__int64)v24) )
           {
-            ViDeadlockCheckDuplicatesAmongRoots((__int64)v24, (__int64 *)&Entry, 0LL);
+            ViDeadlockCheckDuplicatesAmongRoots((__int64)v24, (__int64 *)&Entry);
 LABEL_58:
             v13 = 1;
             if ( !v24 )
@@ -264,7 +264,7 @@ LABEL_59:
 LABEL_68:
             v33 = v47;
             *((_DWORD *)v24 + 18) |= v13;
-            v24[8] = (__int64)v9;
+            *((_QWORD *)v24 + 8) = v9;
             if ( v33 - 5 <= v13 )
             {
               v9[1] = v24;
@@ -274,15 +274,15 @@ LABEL_68:
               v9[2] = v24;
             }
             *((_DWORD *)v9 + 10) += v13;
-            v34 = (_OWORD *)*v24;
-            if ( *v24 )
+            v34 = *(_OWORD **)v24;
+            if ( *(_QWORD *)v24 )
             {
               *((_OWORD *)v24 + 9) = v34[5];
               *((_OWORD *)v24 + 10) = v34[6];
               *((_OWORD *)v24 + 11) = v34[7];
               *((_OWORD *)v24 + 12) = v34[8];
             }
-            v35 = v24[7];
+            v35 = *((_QWORD *)v24 + 7);
             *((_OWORD *)v24 + 5) = *(_OWORD *)BackTrace;
             *((_OWORD *)v24 + 6) = v52;
             *((_OWORD *)v24 + 7) = v53;
@@ -301,20 +301,20 @@ LABEL_21:
         v22 = 8LL;
         v44 = 1;
       }
-      v24 = (__int64 *)v45;
+      v24 = (char *)v45;
       v45 = 0LL;
-      v24[10] = 0LL;
-      v24[18] = 0LL;
-      v29 = v24 + 3;
-      v24[9] = 0LL;
-      v24[8] = 0LL;
-      *v24 = v18;
-      v24[7] = (__int64)v16;
+      *((_QWORD *)v24 + 10) = 0LL;
+      *((_QWORD *)v24 + 18) = 0LL;
+      v29 = v24 + 24;
+      *((_QWORD *)v24 + 9) = 0LL;
+      *((_QWORD *)v24 + 8) = 0LL;
+      *(_QWORD *)v24 = v18;
+      *((_QWORD *)v24 + 7) = v16;
       *((_DWORD *)v24 + 18) = 8 * *((_DWORD *)ViDeadlockGlobals + 8201);
-      v24[2] = (__int64)(v24 + 1);
-      v24[1] = (__int64)(v24 + 1);
-      v24[4] = (__int64)(v24 + 3);
-      v24[3] = (__int64)(v24 + 3);
+      *((_QWORD *)v24 + 2) = v24 + 8;
+      *((_QWORD *)v24 + 1) = v24 + 8;
+      *((_QWORD *)v24 + 4) = v24 + 24;
+      *((_QWORD *)v24 + 3) = v24 + 24;
       *((_DWORD *)v24 + 18) ^= ((unsigned __int8)*((_DWORD *)v24 + 18) ^ (unsigned __int8)(2 * v26)) & 2;
       if ( !v44 )
       {
@@ -324,19 +324,19 @@ LABEL_21:
           goto LABEL_65;
         }
         *v29 = v30;
-        v24[4] = v22;
+        *((_QWORD *)v24 + 4) = v22;
         *(_QWORD *)(v30 + 8) = v29;
         *(_QWORD *)v22 = v29;
         ViDeadlockUpdateChildrenCount((__int64 **)v18, v13);
       }
-      v31 = *(_QWORD *)v27;
-      v32 = v24 + 5;
-      if ( *(_QWORD *)(*(_QWORD *)v27 + 8LL) == v27 )
+      v31 = *v27;
+      v32 = v24 + 40;
+      if ( *(_QWORD **)(*v27 + 8LL) == v27 )
       {
         *v32 = v31;
-        v24[6] = v27;
+        *((_QWORD *)v24 + 6) = v27;
         *(_QWORD *)(v31 + 8) = v32;
-        *(_QWORD *)v27 = v32;
+        *v27 = v32;
         *((_WORD *)v16 + 2) += v13;
         if ( (unsigned __int16)*((_DWORD *)v16 + 1) > 0xFFF0u )
         {

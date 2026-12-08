@@ -37,13 +37,9 @@ __int64 __fastcall BlackScreenDiagnostics::GetVidPnOwnership(_DWORD *a1)
       *a1 = 4;
       return (unsigned int)DisplayConfigBufferSizes;
     }
-    std::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>(
-      pathArray,
-      numPathArrayElements);
+    std::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>(pathArray);
     std::vector<DISPLAYCONFIG_PATH_INFO>::_Construct_n<>((void **)pathArray, v3);
-    std::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>(
-      modeInfoArray,
-      numModeInfoArrayElements);
+    std::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>::_Compressed_pair<std::allocator<unsigned char>,std::_Vector_val<std::_Simple_types<unsigned char>>,1>(modeInfoArray);
     std::vector<DISPLAYCONFIG_MODE_INFO>::_Construct_n<>((void **)modeInfoArray, v4);
     DisplayConfigBufferSizes = QueryDisplayConfig(
                                  2u,

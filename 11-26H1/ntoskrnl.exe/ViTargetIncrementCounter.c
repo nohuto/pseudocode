@@ -10,7 +10,7 @@
  *     ViTargetUpdateTreeAllowed
  */
 
-__int64 __fastcall ViTargetIncrementCounter(__int64 a1, __int64 a2)
+__int64 __fastcall ViTargetIncrementCounter(__int64 a1, unsigned int a2)
 {
   __int64 v2; // rbx
   __int64 result; // rax
@@ -23,10 +23,10 @@ __int64 __fastcall ViTargetIncrementCounter(__int64 a1, __int64 a2)
   __int128 v10; // [rsp+20h] [rbp-28h] BYREF
   __int64 v11; // [rsp+30h] [rbp-18h]
 
-  v2 = (unsigned int)a2;
+  v2 = a2;
   v11 = 0LL;
   v10 = 0LL;
-  result = ViTargetUpdateTreeAllowed(a1, a2, a1);
+  result = ViTargetUpdateTreeAllowed();
   if ( (_DWORD)result )
   {
     result = VfDriverIsKernelImageAddress(v4);

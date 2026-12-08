@@ -7,12 +7,12 @@
  *     MmGetCurrentProcessorColor
  */
 
-_DWORD *__fastcall MiAllocateTempLoaderEntry(__int64 a1)
+_DWORD *MiAllocateTempLoaderEntry()
 {
   int CurrentProcessorColor; // eax
   _DWORD *result; // rax
 
-  CurrentProcessorColor = MmGetCurrentProcessorColor(a1);
+  CurrentProcessorColor = MmGetCurrentProcessorColor();
   result = ExAllocatePoolMm(64LL, 304LL, 1682730317LL, CurrentProcessorColor | 0x80000000);
   if ( result )
   {

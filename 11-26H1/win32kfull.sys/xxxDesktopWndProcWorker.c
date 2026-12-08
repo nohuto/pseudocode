@@ -32,65 +32,49 @@ __int64 __fastcall xxxDesktopWndProcWorker(struct tagWND *a1, unsigned int a2, _
 {
   __int64 v8; // rdx
   __int64 v9; // rcx
-  __int64 v10; // r8
-  __int64 v11; // r9
-  int v13; // r8d
+  int v11; // r8d
   struct tagWND *i; // rbx
-  __int64 v15; // rax
-  __int64 v16; // rdx
-  __int64 v17; // rcx
-  __int64 v18; // r8
-  __int64 v19; // r9
-  __int64 v20; // rax
-  __int64 v21; // rdx
-  __int64 v22; // rcx
-  __int64 v23; // r8
-  __int64 v24; // r9
-  __int64 v25; // rax
-  __int64 v26; // rdx
-  __int64 v27; // rcx
-  __int64 v28; // r8
-  __int64 v29; // r9
-  __int64 v30; // rax
+  __int64 v13; // rax
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rax
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  __int64 v19; // rax
+  __int64 v20; // rdx
+  __int64 v21; // rcx
+  __int64 v22; // rax
   __int64 ProfileUserName; // rax
-  __int64 v32; // rdx
+  __int64 v24; // rdx
   unsigned int CurrentProcessId; // eax
   unsigned int CurrentThreadId; // eax
+  __int64 v27; // rdx
+  __int64 v28; // rcx
+  __int64 v29; // rdx
+  __int64 v30; // rcx
+  __int64 v31; // rdx
+  __int64 v32; // rcx
+  __int64 UserSessionState; // rax
+  __int64 v34; // rbx
   __int64 v35; // rdx
   __int64 v36; // rcx
-  __int64 v37; // r8
-  __int64 v38; // r9
-  __int64 v39; // rdx
-  __int64 v40; // rcx
-  __int64 v41; // r8
-  __int64 v42; // r9
-  __int64 v43; // rdx
-  __int64 v44; // rcx
-  __int64 v45; // r8
-  __int64 v46; // r9
-  __int64 UserSessionState; // rax
-  __int64 v48; // rbx
-  __int64 v49; // rdx
-  __int64 v50; // rcx
-  __int64 v51; // r8
-  __int64 v52; // r9
-  __int64 v53[2]; // [rsp+40h] [rbp-69h] BYREF
-  __int64 v54; // [rsp+50h] [rbp-59h]
-  __int64 v55[10]; // [rsp+70h] [rbp-39h] BYREF
+  __int64 v37[2]; // [rsp+40h] [rbp-69h] BYREF
+  __int64 v38; // [rsp+50h] [rbp-59h]
+  __int64 v39[10]; // [rsp+70h] [rbp-39h] BYREF
 
-  memset_0(v55, 0, 0x48uLL);
-  v53[0] = 0LL;
-  if ( !(unsigned int)xxxValidateClassAndSize((__int64)a1, a2, a3, a4, 669, 1, v53) )
+  memset_0(v39, 0, 0x48uLL);
+  v37[0] = 0LL;
+  if ( !(unsigned int)xxxValidateClassAndSize((__int64)a1, a2, a3, a4, 669, 1, v37) )
   {
-    return v53[0];
+    return v37[0];
   }
   if ( !*((_QWORD *)a1 + 13) )
   {
     if ( a2 != 128 )
     {
 LABEL_5:
-      v13 = a3;
-      return xxxDefWindowProc((int)a1, a2, v13, a4);
+      v11 = a3;
+      return xxxDefWindowProc((int)a1, a2, v11, a4);
     }
     return 0LL;
   }
@@ -101,14 +85,14 @@ LABEL_5:
       switch ( a2 )
       {
         case 0x112u:
-          v13 = 61760;
+          v11 = 61760;
           if ( a3 == 61760 )
           {
-            return xxxDefWindowProc((int)a1, a2, v13, a4);
+            return xxxDefWindowProc((int)a1, a2, v11, a4);
           }
           break;
         case 0x128u:
-          return xxxDWP_UpdateUIState((struct tagWND **)a1, a3, a4, v11);
+          return xxxDWP_UpdateUIState((struct tagWND **)a1, a3, a4);
         case 0x203u:
           a2 = 274;
           LODWORD(a3) = 61744;
@@ -123,13 +107,13 @@ LABEL_48:
           }
           break;
         case 0x401u:
-          if ( !IsRemoteConnection(v9, v8, v10, v11)
-            && *(_DWORD *)(W32GetUserSessionState(v36, v35, v37, v38) + 17304)
-            && !*(_QWORD *)(W32GetUserSessionState(v40, v39, v41, v42) + 17312) )
+          if ( !IsRemoteConnection(v9, v8)
+            && *(_DWORD *)(W32GetUserSessionState(v28, v27) + 17304)
+            && !*(_QWORD *)(W32GetUserSessionState(v30, v29) + 17312) )
           {
-            UserSessionState = W32GetUserSessionState(v44, v43, v45, v46);
-            v48 = SetRITTimer(*(_QWORD *)(UserSessionState + 17312), 0x14u, (__int64)HideMouseTrails, 0);
-            *(_QWORD *)(W32GetUserSessionState(v50, v49, v51, v52) + 17312) = v48;
+            UserSessionState = W32GetUserSessionState(v32, v31);
+            v34 = SetRITTimer(*(_QWORD *)(UserSessionState + 17312), 0x14u, (__int64)HideMouseTrails, 0);
+            *(_QWORD *)(W32GetUserSessionState(v36, v35) + 17312) = v34;
           }
           return 0LL;
         default:
@@ -143,13 +127,13 @@ LABEL_48:
     case 0x80u:
       return 0LL;
     case 1u:
-      v54 = -1LL;
-      *(_OWORD *)v53 = 0LL;
-      ProfileUserName = CreateProfileUserName((__int64)v53);
+      v38 = -1LL;
+      *(_OWORD *)v37 = 0LL;
+      ProfileUserName = CreateProfileUserName((__int64)v37);
       SetDesktopPattern(ProfileUserName, 0LL);
-      if ( v54 != -1 )
+      if ( v38 != -1 )
       {
-        PopAndFreeAlwaysW32ThreadLock((__int64)v53, v32);
+        PopAndFreeAlwaysW32ThreadLock((__int64)v37, v24);
       }
       xxxSendNotifyMessage(a1, 0x15u, 0LL, 0LL, 1);
       xxxRealizeDesktop((HWND)a1);
@@ -159,8 +143,8 @@ LABEL_48:
       xxxSetWindowLong(a1, 4, CurrentThreadId, 0, 0);
       return 0LL;
     case 0xFu:
-      xxxBeginPaint((unsigned int **)a1, (__int64)v55, v10, v11);
-      xxxEndPaint(a1, v55);
+      xxxBeginPaint((unsigned int **)a1, (__int64)v39);
+      xxxEndPaint(a1, v39);
       return 0LL;
     case 0x10u:
       return 0LL;
@@ -173,35 +157,35 @@ LABEL_48:
         xxxRedrawWindow(a1, 0LL, 0LL, 133LL);
         break;
       case 0x3Au:
-        LODWORD(v53[0]) = 0x20000;
+        LODWORD(v37[0]) = 0x20000;
         MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1458);
         break;
       case 0x46u:
         if ( (*(_DWORD *)(a4 + 32) & 4) == 0 && !*(_QWORD *)(a4 + 8) )
         {
-          v15 = W32GetUserSessionState(v9, v8, v10, v11);
-          xxxSetThreadDesktop(0LL, *(_QWORD *)(v15 + 20312));
-          v20 = W32GetUserSessionState(v17, v16, v18, v19);
-          if ( (unsigned int)GreGetSystemPaletteUse(*(_QWORD *)(*(_QWORD *)(v20 + 58104) + 56LL)) != 1 )
+          v13 = W32GetUserSessionState(v9, v8);
+          xxxSetThreadDesktop(0LL, *(_QWORD *)(v13 + 20312));
+          v16 = W32GetUserSessionState(v15, v14);
+          if ( (unsigned int)GreGetSystemPaletteUse(*(_QWORD *)(*(_QWORD *)(v16 + 58104) + 56LL)) != 1 )
           {
-            v25 = W32GetUserSessionState(v22, v21, v23, v24);
-            GreRealizeDefaultPalette(*(Gre::Base **)(*(_QWORD *)(v25 + 58104) + 56LL));
+            v19 = W32GetUserSessionState(v18, v17);
+            GreRealizeDefaultPalette(*(Gre::Base **)(*(_QWORD *)(v19 + 58104) + 56LL));
           }
-          if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v22, v21, v23, v24) + 20312) + 48LL) & 1) != 0 )
+          if ( (*(_DWORD *)(*(_QWORD *)(W32GetUserSessionState(v18, v17) + 20312) + 48LL) & 1) != 0 )
           {
             xxxSendNotifyMessage((struct tagWND *)0xFFFFFFFFFFFFFFFFLL, 0x311u, *(_QWORD *)a1, 0LL, 1);
-            v30 = W32GetUserSessionState(v27, v26, v28, v29);
-            *(_DWORD *)(*(_QWORD *)(v30 + 20312) + 48LL) &= ~1u;
+            v22 = W32GetUserSessionState(v21, v20);
+            *(_DWORD *)(*(_QWORD *)(v22 + 20312) + 48LL) &= ~1u;
           }
         }
         break;
       case 0x51u:
-        AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v53, v8, v10, v11);
+        AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v37, v8);
         for ( i = (struct tagWND *)*((_QWORD *)a1 + 14); i; i = (struct tagWND *)*((_QWORD *)i + 11) )
         {
           SendNotifyMessageAlways(i, 81LL, a3, a4, 1u);
         }
-        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v53);
+        AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v37);
         break;
       default:
         goto LABEL_5;

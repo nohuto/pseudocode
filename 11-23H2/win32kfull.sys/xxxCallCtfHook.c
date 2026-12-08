@@ -18,7 +18,7 @@ __int64 __fastcall xxxCallCtfHook(int a1, int a2, __int64 a3, __int128 *a4)
 {
   unsigned int v4; // ebx
   unsigned __int64 v5; // rdi
-  unsigned int v9; // ebp
+  int v9; // ebp
   __int16 v10; // r12
   int v11; // edi
   int v12; // edi
@@ -51,7 +51,7 @@ __int64 __fastcall xxxCallCtfHook(int a1, int a2, __int64 a3, __int128 *a4)
                 v21 = a2,
                 v20[2] = a3,
                 v20[1] = (__int64)a4,
-                !(unsigned int)xxxCallHook(0LL, v5, (unsigned int *)v20, 9)) )
+                !(unsigned int)xxxCallHook(0, v5, (unsigned int *)v20, 9)) )
           {
             v11 = v5 - 2;
             if ( v11 )

@@ -17,7 +17,7 @@ signed __int64 PspAcquirePushLockShared()
 
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
-  v1 = KeAbPreAcquire((__int64)&PspSiloMonitorLock, 0LL, 0LL);
+  v1 = KeAbPreAcquire((__int64)&PspSiloMonitorLock, 0LL);
   result = _InterlockedCompareExchange64((volatile signed __int64 *)&PspSiloMonitorLock, 17LL, 0LL);
   if ( result )
   {

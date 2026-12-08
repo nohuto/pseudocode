@@ -30,12 +30,11 @@ __int64 __fastcall ExRegisterHost(_QWORD *a1, __int64 a2, __int64 a3)
   struct _KLOCK_ENTRIES *v8; // r9
   AutoBoost *v9; // rax
   void *v10; // rdx
-  __int64 v11; // r8
-  signed __int8 v12; // cf
-  AutoBoost *v13; // rsi
+  signed __int8 v11; // cf
+  AutoBoost *v12; // rsi
   volatile signed __int64 *Host; // rbp
-  _QWORD *v15; // rax
-  unsigned int v16; // esi
+  _QWORD *v14; // rax
+  unsigned int v15; // esi
 
   PoolWithTag = (char *)ExAllocatePoolWithTag(
                           (POOL_TYPE)(*(_DWORD *)(a3 + 16) | 0x400),
@@ -58,41 +57,41 @@ __int64 __fastcall ExRegisterHost(_QWORD *a1, __int64 a2, __int64 a3)
   CurrentThread = KeGetCurrentThread();
   --CurrentThread->KernelApcDisable;
   v9 = (AutoBoost *)KeAbPreAcquire((__int64)&ExpHostListLock, 0LL, 0LL, v8);
-  v12 = _interlockedbittestandset64((volatile signed __int32 *)&ExpHostListLock, 0LL);
-  v13 = v9;
-  if ( v12 )
+  v11 = _interlockedbittestandset64((volatile signed __int32 *)&ExpHostListLock, 0LL);
+  v12 = v9;
+  if ( v11 )
   {
     ExfAcquirePushLockExclusiveEx(&ExpHostListLock, v9, (struct _KTHREAD *)&ExpHostListLock);
   }
-  if ( v13 )
+  if ( v12 )
   {
     if ( (KiAbpGlobalState & 1) != 0 )
     {
-      AutoBoost::KiAbpPostAcquire(v13, v10);
+      AutoBoost::KiAbpPostAcquire(v12, v10);
     }
     else
     {
-      *((_BYTE *)v13 + 10) = 1;
+      *((_BYTE *)v12 + 10) = 1;
     }
   }
-  Host = (volatile signed __int64 *)ExpFindHost(*(_WORD *)a3, (__int64)v10, v11);
+  Host = (volatile signed __int64 *)ExpFindHost(*(_WORD *)a3);
   if ( Host )
   {
-    v16 = -1073741771;
+    v15 = -1073741771;
     ExpDereferenceHost((volatile signed __int64 *)PoolWithTag);
     ExpDereferenceHost(Host);
   }
   else
   {
-    v15 = (_QWORD *)qword_140FD9070;
+    v14 = (_QWORD *)qword_140FD9070;
     if ( *(__int64 **)qword_140FD9070 != &ExpHostList )
     {
       __fastfail(3u);
     }
     *(_QWORD *)PoolWithTag = &ExpHostList;
-    v16 = 0;
-    *((_QWORD *)PoolWithTag + 1) = v15;
-    *v15 = PoolWithTag;
+    v15 = 0;
+    *((_QWORD *)PoolWithTag + 1) = v14;
+    *v14 = PoolWithTag;
     qword_140FD9070 = (__int64)PoolWithTag;
     *a1 = PoolWithTag;
   }
@@ -102,5 +101,5 @@ __int64 __fastcall ExRegisterHost(_QWORD *a1, __int64 a2, __int64 a3)
   }
   KeAbPostRelease((ULONG_PTR)&ExpHostListLock);
   KeLeaveCriticalRegion();
-  return v16;
+  return v15;
 }

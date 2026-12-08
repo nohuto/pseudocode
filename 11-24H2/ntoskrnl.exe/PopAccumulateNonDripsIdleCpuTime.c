@@ -32,7 +32,7 @@ unsigned __int64 __fastcall PopAccumulateNonDripsIdleCpuTime(char a1, _QWORD *a2
     v11 = 0LL;
     v17 = 0LL;
     v12 = KeAcquireSpinLockRaiseToDpc(&PpmParkStateLock);
-    ParkNode = PpmParkGetParkNode(0LL, 0);
+    ParkNode = PpmParkGetParkNode(0, 0);
     if ( ParkNode )
     {
       v14 = *(KSPIN_LOCK **)(ParkNode + 1104);

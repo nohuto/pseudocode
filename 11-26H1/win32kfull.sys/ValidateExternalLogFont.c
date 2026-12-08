@@ -9,59 +9,59 @@
  *     GreSelectFont
  */
 
-_BOOL8 __fastcall ValidateExternalLogFont(__int64 a1, int a2, __int64 a3)
+_BOOL8 __fastcall ValidateExternalLogFont(__int64 a1, __int64 a2)
 {
-  BOOL v3; // edi
+  BOOL v2; // edi
   __int64 UserSessionState; // rax
-  __int128 v6; // xmm0
-  __int128 v7; // xmm1
-  __int64 v8; // rdx
-  __int128 v9; // xmm0
-  Gre::Base *v10; // rsi
-  __int128 v11; // xmm1
-  __int128 v12; // xmm0
+  __int128 v5; // xmm0
+  __int128 v6; // xmm1
+  __int64 v7; // rdx
+  __int128 v8; // xmm0
+  Gre::Base *v9; // rsi
+  __int128 v10; // xmm1
+  __int128 v11; // xmm0
   __int64 FontIndirectW; // rax
-  __int64 v14; // rbx
-  __int64 v15; // r14
+  __int64 v13; // rbx
+  __int64 v14; // r14
   int CharDimensions; // eax
-  __int128 v18[5]; // [rsp+20h] [rbp-60h] BYREF
-  __int64 v19; // [rsp+70h] [rbp-10h]
-  int v20; // [rsp+78h] [rbp-8h]
-  __int16 v21; // [rsp+7Ch] [rbp-4h]
-  int v22; // [rsp+A0h] [rbp+20h] BYREF
+  __int128 v17[5]; // [rsp+20h] [rbp-60h] BYREF
+  __int64 v18; // [rsp+70h] [rbp-10h]
+  int v19; // [rsp+78h] [rbp-8h]
+  __int16 v20; // [rsp+7Ch] [rbp-4h]
+  int v21; // [rsp+A0h] [rbp+20h] BYREF
 
-  v3 = 0;
-  v22 = 0;
-  UserSessionState = W32GetUserSessionState(a1, a2, a3);
-  v6 = *(_OWORD *)a1;
+  v2 = 0;
   v21 = 0;
-  v7 = *(_OWORD *)(a1 + 16);
-  v8 = *(_QWORD *)(UserSessionState + 58104);
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v5 = *(_OWORD *)a1;
+  v20 = 0;
+  v6 = *(_OWORD *)(a1 + 16);
+  v7 = *(_QWORD *)(UserSessionState + 58104);
   LODWORD(UserSessionState) = *(_DWORD *)(a1 + 88);
-  v18[0] = v6;
-  v9 = *(_OWORD *)(a1 + 32);
-  v10 = *(Gre::Base **)(v8 + 64);
-  v18[1] = v7;
-  v11 = *(_OWORD *)(a1 + 48);
-  v20 = UserSessionState;
-  v18[2] = v9;
-  v12 = *(_OWORD *)(a1 + 64);
-  v18[3] = v11;
-  *(_QWORD *)&v11 = *(_QWORD *)(a1 + 80);
-  v18[4] = v12;
-  v19 = v11;
-  FontIndirectW = GreCreateFontIndirectW(v18);
-  v14 = FontIndirectW;
+  v17[0] = v5;
+  v8 = *(_OWORD *)(a1 + 32);
+  v9 = *(Gre::Base **)(v7 + 64);
+  v17[1] = v6;
+  v10 = *(_OWORD *)(a1 + 48);
+  v19 = UserSessionState;
+  v17[2] = v8;
+  v11 = *(_OWORD *)(a1 + 64);
+  v17[3] = v10;
+  *(_QWORD *)&v10 = *(_QWORD *)(a1 + 80);
+  v17[4] = v11;
+  v18 = v10;
+  FontIndirectW = GreCreateFontIndirectW(v17);
+  v13 = FontIndirectW;
   if ( FontIndirectW )
   {
-    v15 = GreSelectFont(v10, FontIndirectW);
-    CharDimensions = GetCharDimensions((__int64)v10, 0LL, &v22);
-    if ( v22 > 0 && CharDimensions > 0 && v22 < 0x7FFF )
+    v14 = GreSelectFont(v9, FontIndirectW);
+    CharDimensions = GetCharDimensions((__int64)v9, 0LL, &v21);
+    if ( v21 > 0 && CharDimensions > 0 && v21 < 0x7FFF )
     {
-      v3 = CharDimensions < 0x7FFF;
+      v2 = CharDimensions < 0x7FFF;
     }
-    GreSelectFont(v10, v15);
-    GreDeleteObject(v14);
+    GreSelectFont(v9, v14);
+    GreDeleteObject(v13);
   }
-  return v3;
+  return v2;
 }

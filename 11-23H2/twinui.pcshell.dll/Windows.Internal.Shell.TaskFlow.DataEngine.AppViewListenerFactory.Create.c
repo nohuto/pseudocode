@@ -51,8 +51,7 @@ __int64 __fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewListen
     {
       CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,0,Windows::Internal::Shell::TaskFlow::DataEngine::ITaskDataListener,IWeakReferenceSource,IApplicationViewChangeListener,Windows::Internal::Shell::TaskFlow::DataEngine::IAppViewListener,IWindowSnappingEvents,Microsoft::WRL::FtmBase>::CanCastTo(
                     (__int64)v14,
-                    v9,
-                    (__int64)a3);
+                    v9);
       if ( CanCastTo >= 0 )
       {
         (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);

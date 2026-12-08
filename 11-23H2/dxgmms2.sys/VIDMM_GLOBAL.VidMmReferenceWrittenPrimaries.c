@@ -52,15 +52,7 @@ __int64 __fastcall VIDMM_GLOBAL::VidMmReferenceWrittenPrimaries(
   if ( Current != (struct DXGPROCESS *)-248LL && *((struct _KTHREAD **)Current + 32) == KeGetCurrentThread() )
   {
     WdLogSingleEntry1(1LL, 1453LL);
-    DxgkLogInternalTriageEvent(
-      v29,
-      262146LL,
-      v30,
-      (__int64)L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
-      1453LL,
-      0LL,
-      0LL,
-      0LL);
+    DxgkLogInternalTriageEvent(v29, 262146LL, v30);
   }
   KeEnterCriticalRegion();
   if ( !ExTryAcquirePushLockSharedEx((PULONG_PTR)v12, 0) )
@@ -106,7 +98,7 @@ __int64 __fastcall VIDMM_GLOBAL::VidMmReferenceWrittenPrimaries(
     if ( v18 != 5 )
     {
       WdLogSingleEntry1(2LL, 316LL);
-      DxgkLogInternalTriageEvent(v27, 0x40000LL, v28, (__int64)L"Handle type mismatch", 316LL, 0LL, 0LL, 0LL);
+      DxgkLogInternalTriageEvent(v27, 0x40000LL, v28);
 LABEL_22:
       WdLogSingleEntry1(2LL, 23343LL);
 LABEL_23:
@@ -121,15 +113,7 @@ LABEL_23:
     if ( *(struct DXGDEVICE **)(v19 + 8) != a2 )
     {
       WdLogSingleEntry2(1LL, *(_QWORD *)(v19 + 8), (__int64)a2);
-      DxgkLogInternalTriageEvent(
-        v32,
-        0x40000LL,
-        v33,
-        (__int64)L"Written primary device 0x%p does not match context device 0x%p.\n",
-        *(_QWORD *)(v19 + 8),
-        (__int64)a2,
-        0LL,
-        0LL);
+      DxgkLogInternalTriageEvent(v32, 0x40000LL, v33);
       goto LABEL_23;
     }
     v20 = *(volatile signed __int32 **)(v19 + 24);

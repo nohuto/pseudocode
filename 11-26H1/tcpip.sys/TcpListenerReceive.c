@@ -49,32 +49,30 @@ __int64 __fastcall TcpListenerReceive(
   unsigned __int64 v24; // rax
   __int64 v25; // rdx
   __int64 v26; // rcx
-  __int64 v27; // rdx
-  __int64 v28; // rcx
+  __int64 v27; // rcx
   KSPIN_LOCK *SynTcb; // rax
-  __int64 v30; // rdx
-  __int64 v31; // rdx
-  int v32; // eax
-  __int64 v33; // r9
-  __int64 v34; // [rsp+20h] [rbp-91h]
-  __int64 v35; // [rsp+20h] [rbp-91h]
-  __int64 v36; // [rsp+38h] [rbp-79h]
-  __int64 v37; // [rsp+38h] [rbp-79h]
-  int v39; // [rsp+68h] [rbp-49h] BYREF
-  unsigned __int16 v40; // [rsp+6Ch] [rbp-45h] BYREF
-  unsigned int *v41; // [rsp+70h] [rbp-41h]
-  __int64 v42; // [rsp+78h] [rbp-39h]
-  unsigned __int64 v43; // [rsp+80h] [rbp-31h]
+  __int64 v29; // rdx
+  int v30; // eax
+  __int64 v31; // r9
+  __int64 v32; // [rsp+20h] [rbp-91h]
+  __int64 v33; // [rsp+20h] [rbp-91h]
+  __int64 v34; // [rsp+38h] [rbp-79h]
+  __int64 v35; // [rsp+38h] [rbp-79h]
+  int v37; // [rsp+68h] [rbp-49h] BYREF
+  unsigned __int16 v38; // [rsp+6Ch] [rbp-45h] BYREF
+  unsigned int *v39; // [rsp+70h] [rbp-41h]
+  __int64 v40; // [rsp+78h] [rbp-39h]
+  unsigned __int64 v41; // [rsp+80h] [rbp-31h]
   PKSPIN_LOCK SpinLock; // [rsp+88h] [rbp-29h]
   PEX_RUNDOWN_REF RunRef[2]; // [rsp+90h] [rbp-21h] BYREF
-  GUID v46; // [rsp+A0h] [rbp-11h] BYREF
+  GUID v44; // [rsp+A0h] [rbp-11h] BYREF
 
   v7 = (volatile signed __int32 *)(a2 + 8);
   v8 = a5;
-  v43 = a6;
-  v42 = a7;
+  v41 = a6;
+  v40 = a7;
   v12 = a1;
-  v41 = a5;
+  v39 = a5;
   while ( 1 )
   {
     result = *a3;
@@ -82,10 +80,10 @@ __int64 __fastcall TcpListenerReceive(
     {
       return result;
     }
-    v39 = 5;
+    v37 = 5;
     v14 = *(_QWORD *)(result + 80);
     RunRef[0] = 0LL;
-    *(_QWORD *)&v46.Data1 = 0LL;
+    *(_QWORD *)&v44.Data1 = 0LL;
     if ( (*(_BYTE *)(v14 + 13) & 0x17) != 2 )
     {
       _InterlockedDecrement((volatile signed __int32 *)(a2 + 16));
@@ -100,7 +98,7 @@ __int64 __fastcall TcpListenerReceive(
                            *a3,
                            4 * (*(unsigned __int8 *)(v14 + 12) >> 4)) == 1 )
       {
-        LODWORD(v37) = 1;
+        LODWORD(v35) = 1;
         TcpResetSend(
           0LL,
           v14,
@@ -109,7 +107,7 @@ __int64 __fastcall TcpListenerReceive(
           *(IN6_ADDR **)(*a3 + 24),
           *(_DWORD *)(*a3 + 20),
           *(_BYTE *)(*a3 + 16) & 1,
-          v37);
+          v35);
       }
       TcpLogPacketDiscard(v12, (__int64 *)*a3, 23, -536853247);
       result = *a3;
@@ -121,9 +119,9 @@ __int64 __fastcall TcpListenerReceive(
     {
       if ( v8[2] )
       {
-        v40 = 0;
-        SystemPrng((__int64)&v40, 2LL);
-        if ( v8[2] > v40 )
+        v38 = 0;
+        SystemPrng((__int64)&v38, 2LL);
+        if ( v8[2] > v38 )
         {
           _InterlockedDecrement((volatile signed __int32 *)(a2 + 16));
           TcpLogPacketDiscard(v12, (__int64 *)*a3, 31, -536853247);
@@ -137,7 +135,7 @@ __int64 __fastcall TcpListenerReceive(
     _InterlockedDecrement((volatile signed __int32 *)(a2 + 16));
     v15 = 0LL;
     v16 = 0LL;
-    v17 = TcpInspectListenerRedirect(a2, *(_QWORD *)(a2 + 88), (USHORT *)v14, v12, a3, RunRef, (__int64)&v46);
+    v17 = TcpInspectListenerRedirect(a2, *(_QWORD *)(a2 + 88), (USHORT *)v14, v12, a3, RunRef, (__int64)&v44);
     v18 = RunRef[0];
     if ( v17 )
     {
@@ -150,19 +148,19 @@ __int64 __fastcall TcpListenerReceive(
       v20 = BYTE2(v19[34].Ptr);
       if ( (v20 & 0x20) != 0 )
       {
-        ++*(_QWORD *)(*(_QWORD *)(a1 + 128) + 192LL * *v41 + 128);
+        ++*(_QWORD *)(*(_QWORD *)(a1 + 128) + 192LL * *v39 + 128);
         TcpLogPacketDiscard(a1, (__int64 *)*a3, 30, -536853247);
         if ( (unsigned int)InetInspectRespondDatagram(
                              a2,
                              *(_QWORD *)(a2 + 88),
                              *(_WORD *)(a1 + 24),
-                             v33,
+                             v31,
                              *(_WORD *)(v14 + 2),
                              *(_WORD *)v14,
                              *a3,
                              4 * (*(unsigned __int8 *)(v14 + 12) >> 4)) == 1 )
         {
-          LODWORD(v36) = 2;
+          LODWORD(v34) = 2;
 LABEL_46:
           TcpResetSend(
             0LL,
@@ -172,7 +170,7 @@ LABEL_46:
             *(IN6_ADDR **)(*a3 + 24),
             *(_DWORD *)(*a3 + 20),
             *(_BYTE *)(*a3 + 16) & 1,
-            v36);
+            v34);
           v23 = a1;
           goto LABEL_15;
         }
@@ -180,21 +178,21 @@ LABEL_46:
       }
       if ( SynAttackInProgress )
       {
-        v28 = *a3;
+        v27 = *a3;
         SpinLock = 0LL;
         SynTcb = (KSPIN_LOCK *)TcpCreateSynTcb(
                                  (__int64)v19,
                                  a1,
-                                 v43,
-                                 v42,
+                                 v41,
+                                 v40,
                                  *(_WORD *)(v14 + 2),
                                  *(_WORD *)v14,
-                                 *(_QWORD *)(v28 + 32),
-                                 *(_QWORD *)(v28 + 24),
-                                 *(_DWORD *)(v28 + 20),
+                                 *(_QWORD *)(v27 + 32),
+                                 *(_QWORD *)(v27 + 24),
+                                 *(_DWORD *)(v27 + 20),
                                  v14,
-                                 *(__int64 *)&v46.Data1,
-                                 *v41);
+                                 *(__int64 *)&v44.Data1,
+                                 *v39);
       }
       else
       {
@@ -205,8 +203,8 @@ LABEL_46:
                   v14,
                   a1,
                   (SCOPE_ID **)a3,
-                  (__int64)&v39,
-                  *(volatile signed __int32 **)&v46.Data1);
+                  (__int64)&v37,
+                  *(volatile signed __int32 **)&v44.Data1);
           if ( v21 )
           {
             v22 = (__int16 *)v14;
@@ -217,20 +215,20 @@ LABEL_46:
                     0LL,
                     v22,
                     *a3,
-                    v41,
+                    v39,
                     v21,
                     *(_QWORD *)(*a3 + 32),
                     *(UCHAR **)(*a3 + 24),
                     *(_DWORD *)(*a3 + 20),
-                    v43,
-                    v42);
+                    v41,
+                    v40);
             v16 = v24;
             if ( v24 )
             {
-              v25 = (unsigned int)(v39 << 8 >> 8);
+              v25 = (unsigned int)(v37 << 8 >> 8);
               if ( (_DWORD)v25 != 5 )
               {
-                *(_DWORD *)(v24 + 756) = v39;
+                *(_DWORD *)(v24 + 756) = v37;
                 if ( dword_14022C424 )
                 {
                   if ( !TcpipTraceFiltersExist || *(char *)(v24 + 804) < 0 )
@@ -238,14 +236,14 @@ LABEL_46:
                     *(_OWORD *)RunRef = 0LL;
                     if ( (unk_140236827 & 1) != 0 )
                     {
-                      LODWORD(v34) = v39 << 8 >> 8;
+                      LODWORD(v32) = v37 << 8 >> 8;
                       RunRef[0] = (PEX_RUNDOWN_REF)v24;
                       McTemplateK0pqz_EtwWriteTransfer(
                         MICROSOFT_TCPIP_PROVIDER_Context,
                         v25,
                         (const GUID *)RunRef,
                         v24,
-                        v34,
+                        v32,
                         L"Updating Template Accept TCB.");
                     }
                   }
@@ -261,8 +259,8 @@ LABEL_46:
                      v14,
                      a1,
                      (SCOPE_ID **)a3,
-                     (__int64)&v39,
-                     *(volatile signed __int32 **)&v46.Data1);
+                     (__int64)&v37,
+                     *(volatile signed __int32 **)&v44.Data1);
         if ( !SpinLock )
         {
           goto LABEL_33;
@@ -270,8 +268,8 @@ LABEL_46:
         SynTcb = (KSPIN_LOCK *)TcpCreateSynTcb(
                                  (__int64)RunRef[0],
                                  a1,
-                                 v43,
-                                 v42,
+                                 v41,
+                                 v40,
                                  *(_WORD *)(v14 + 2),
                                  *(_WORD *)v14,
                                  *(_QWORD *)(*a3 + 32),
@@ -279,14 +277,14 @@ LABEL_46:
                                  *(_DWORD *)(*a3 + 20),
                                  v14,
                                  0LL,
-                                 *v41);
+                                 *v39);
       }
       v15 = (__int64)SynTcb;
       if ( !SynTcb )
       {
         if ( SpinLock )
         {
-          InetInspectCleanupEndpoint(SpinLock, v30);
+          InetInspectCleanupEndpoint(SpinLock);
         }
 LABEL_33:
         v23 = a1;
@@ -297,24 +295,24 @@ LABEL_33:
       {
         __fastfail(0xEu);
       }
-      if ( v39 << 8 >> 8 != 5 )
+      if ( v37 << 8 >> 8 != 5 )
       {
-        *(_DWORD *)(v15 + 176) = v39;
+        *(_DWORD *)(v15 + 176) = v37;
         if ( dword_14022C424 )
         {
           if ( !TcpipTraceFiltersExist || (*(_BYTE *)(v15 + 139) & 4) != 0 )
           {
-            v46 = 0LL;
+            v44 = 0LL;
             if ( (unk_140236827 & 1) != 0 )
             {
-              LODWORD(v35) = v39 << 8 >> 8;
-              *(_QWORD *)&v46.Data1 = v15;
+              LODWORD(v33) = v37 << 8 >> 8;
+              *(_QWORD *)&v44.Data1 = v15;
               McTemplateK0pqz_EtwWriteTransfer(
                 MICROSOFT_TCPIP_PROVIDER_Context,
-                v31,
-                &v46,
+                v29,
+                &v44,
                 v15,
-                v35,
+                v33,
                 L"Updating SYN_TCB Template.");
             }
           }
@@ -322,12 +320,12 @@ LABEL_33:
       }
       *(_QWORD *)(v15 + 96) = SpinLock;
       if ( (BYTE2(RunRef[0][34].Ptr) & 0x10) != 0
-        && (v32 = TcpInspectConnectionOnListener((__int64)RunRef[0], v15), v32 != 1) )
+        && (v30 = TcpInspectConnectionOnListener((__int64)RunRef[0], v15), v30 != 1) )
       {
-        if ( v32 == 2 )
+        if ( v30 == 2 )
         {
           TcpCloseSynTcb(v15, 0, 2u);
-          LODWORD(v36) = 3;
+          LODWORD(v34) = 3;
           goto LABEL_46;
         }
         KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v15);
@@ -361,14 +359,14 @@ LABEL_15:
     {
       if ( (*(_DWORD *)(v16 + 120) & 2) != 0 && v26 != a4 )
       {
-        return (__int64)TcpTcbReceive(v23, v16, a3, a4, v41, 0LL);
+        return (__int64)TcpTcbReceive(v23, v16, a3, a4, v39, 0LL);
       }
       KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v16);
-      return (__int64)TcpDereferenceTcb(v16, v27);
+      return (__int64)TcpDereferenceTcb(v16);
     }
     v12 = a1;
     v7 = (volatile signed __int32 *)(a2 + 8);
-    v8 = v41;
+    v8 = v39;
 LABEL_37:
     if ( v26 == a4 )
     {

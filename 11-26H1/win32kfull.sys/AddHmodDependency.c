@@ -13,33 +13,31 @@
 void __fastcall AddHmodDependency(int a1)
 {
   __int64 v1; // rbx
-  int v2; // edx
-  int v3; // ecx
-  __int64 v4; // r8
-  int v5; // edx
-  int v6; // ecx
-  __int64 v7; // r8
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
   __int64 UserSessionState; // rax
-  tagDomLock *v9; // [rsp+20h] [rbp-48h] BYREF
-  char v10; // [rsp+28h] [rbp-40h]
-  char v11; // [rsp+48h] [rbp-20h]
+  tagDomLock *v7; // [rsp+20h] [rbp-48h] BYREF
+  char v8; // [rsp+28h] [rbp-40h]
+  char v9; // [rsp+48h] [rbp-20h]
 
   v1 = a1;
-  DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>::ObjectLock<>((__int64)&v9);
-  if ( (int)v1 < *(_DWORD *)(W32GetUserSessionState(v3, v2, v4) + 42576) )
+  DomainShared<>::DomainExclusive<DLT_CLIENTLIB>::ObjectLock<>::ObjectLock<>((__int64)&v7);
+  if ( (int)v1 < *(_DWORD *)(W32GetUserSessionState(v3, v2) + 42576) )
   {
-    UserSessionState = W32GetUserSessionState(v6, v5, v7);
+    UserSessionState = W32GetUserSessionState(v5, v4);
     ++*(_DWORD *)(UserSessionState + 4 * v1 + 42772);
   }
-  if ( v11 && v9 )
+  if ( v9 && v7 )
   {
-    if ( v10 )
+    if ( v8 )
     {
-      tagDomLock::UnLockExclusive(v9);
+      tagDomLock::UnLockExclusive(v7);
     }
     else
     {
-      tagDomLock::UnLockShared(v9);
+      tagDomLock::UnLockShared(v7);
     }
   }
 }

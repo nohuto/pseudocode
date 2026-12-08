@@ -8,10 +8,9 @@
  *     HotKeyToWindow
  */
 
-__int64 __fastcall DWP_SetHotKey(struct tagWND *a1, __int64 a2)
+__int64 __fastcall DWP_SetHotKey(struct tagWND *a1, unsigned int a2)
 {
   int v2; // esi
-  int v3; // ebx
   __int64 v5; // rcx
   struct tagWND ***v6; // r14
   __int64 v7; // rdi
@@ -25,16 +24,15 @@ __int64 __fastcall DWP_SetHotKey(struct tagWND *a1, __int64 a2)
   _QWORD v16[5]; // [rsp+20h] [rbp-28h] BYREF
 
   v2 = 0;
-  v3 = a2;
-  if ( (unsigned __int8)a2 > 0x20u || (v5 = 0x108000200LL, !_bittest64(&v5, (unsigned int)a2)) )
+  if ( (unsigned __int8)a2 > 0x20u || (v5 = 0x108000200LL, !_bittest64(&v5, a2)) )
   {
     if ( (_BYTE)a2 != 0xE7 )
     {
       if ( (*(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL) & 0x40) == 0 )
       {
-        if ( (_DWORD)a2 )
+        if ( a2 )
         {
-          v9 = (struct tagWND *)HotKeyToWindow((unsigned int)a2, a2);
+          v9 = (struct tagWND *)HotKeyToWindow(a2);
           if ( v9 )
           {
             if ( v9 != a1 )
@@ -47,9 +45,9 @@ __int64 __fastcall DWP_SetHotKey(struct tagWND *a1, __int64 a2)
         v7 = (__int64)*v6;
         if ( *v6 )
         {
-          if ( v3 )
+          if ( a2 )
           {
-            *(_DWORD *)(v7 + 8) = v3;
+            *(_DWORD *)(v7 + 8) = a2;
           }
           else
           {
@@ -61,7 +59,7 @@ __int64 __fastcall DWP_SetHotKey(struct tagWND *a1, __int64 a2)
           }
           return (unsigned int)(v2 + 1);
         }
-        if ( !v3 )
+        if ( !a2 )
         {
           return 1LL;
         }
@@ -71,7 +69,7 @@ __int64 __fastcall DWP_SetHotKey(struct tagWND *a1, __int64 a2)
         {
           *(_QWORD *)(v10 + 16) = 0LL;
           *(_QWORD *)v10 = 0LL;
-          *(_DWORD *)(v10 + 8) = v3;
+          *(_DWORD *)(v10 + 8) = a2;
           v16[0] = v10;
           v16[1] = a1;
           HMAssignmentLock((__int64)v16, 0LL);

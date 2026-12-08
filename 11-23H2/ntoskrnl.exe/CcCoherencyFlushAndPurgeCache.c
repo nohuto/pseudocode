@@ -40,7 +40,7 @@ LABEL_3:
   v12 = 0;
 LABEL_4:
   IoStatus->Status = v12;
-  CcFlushCachePriv(SectionObjectPointer, (__int64)FileOffset, (unsigned int)v6, 0LL, 0, (__int128 *)&IoStatus->0, 0LL);
+  CcFlushCachePriv(SectionObjectPointer, (__int64)FileOffset, v6, 0LL, 0, (__int128 *)&IoStatus->0, 0LL);
   if ( IoStatus->Status >= 0 )
   {
     if ( (Flags & 1) == 0 )

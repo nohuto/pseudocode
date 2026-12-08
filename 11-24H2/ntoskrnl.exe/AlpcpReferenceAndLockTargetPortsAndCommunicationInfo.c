@@ -25,7 +25,7 @@ __int64 __fastcall AlpcpReferenceAndLockTargetPortsAndCommunicationInfo(__int64 
 
   v4 = *(__int64 **)(a1 + 16);
   v6 = (*(_DWORD *)(a1 + 416) >> 1) & 3;
-  v7 = KeAbPreAcquire((__int64)(v4 - 2), 0LL, 0LL);
+  v7 = KeAbPreAcquire((__int64)(v4 - 2), 0LL);
   if ( _InterlockedCompareExchange64(v4 - 2, 17LL, 0LL) )
   {
     ExfAcquirePushLockSharedEx(v4 - 2, 0, v7, (__int64)(v4 - 2));
@@ -59,7 +59,7 @@ __int64 __fastcall AlpcpReferenceAndLockTargetPortsAndCommunicationInfo(__int64 
   }
   if ( v8 && v9 )
   {
-    v10 = KeAbPreAcquire(v8 + 352, 0LL, 0LL);
+    v10 = KeAbPreAcquire(v8 + 352, 0LL);
     if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v8 + 352), 17LL, 0LL) )
     {
       ExfAcquirePushLockSharedEx((signed __int64 *)(v8 + 352), 0, v10, v8 + 352);
@@ -70,7 +70,7 @@ __int64 __fastcall AlpcpReferenceAndLockTargetPortsAndCommunicationInfo(__int64 
     }
     if ( v9 != v8 )
     {
-      v11 = KeAbPreAcquire(v9 + 352, 0LL, 0LL);
+      v11 = KeAbPreAcquire(v9 + 352, 0LL);
       if ( _InterlockedCompareExchange64((volatile signed __int64 *)(v9 + 352), 17LL, 0LL) )
       {
         ExfAcquirePushLockSharedEx((signed __int64 *)(v9 + 352), 0, v11, v9 + 352);

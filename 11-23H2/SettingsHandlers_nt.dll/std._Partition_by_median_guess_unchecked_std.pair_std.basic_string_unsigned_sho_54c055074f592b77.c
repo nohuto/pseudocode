@@ -11,258 +11,256 @@
 __int128 **__fastcall std::_Partition_by_median_guess_unchecked_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache_____lambda_2f47a8503fc3fc182d2a5372fd29eb35___(
         __int128 **a1,
         __int128 *a2,
-        __int128 *a3,
-        __int64 a4)
+        __int128 *a3)
 {
-  __int128 *v6; // rbx
-  __int64 v7; // rcx
-  __int128 *v8; // rdi
-  __int128 *v9; // rbp
-  __int128 *v10; // r13
-  __int128 *v11; // rsi
-  __int128 *v12; // r12
-  _OWORD *v13; // r15
-  __int128 *v14; // rbp
-  unsigned __int64 v15; // rax
-  _OWORD *v16; // r8
-  __int128 v17; // xmm2
-  __int128 v18; // xmm3
-  __int128 v19; // xmm2
-  __int128 v20; // xmm3
-  __int128 v21; // xmm2
-  __int128 v22; // xmm3
-  __int128 v23; // xmm2
-  __int128 v24; // xmm3
-  __int128 *v25; // r15
-  __int128 v26; // xmm2
-  __int128 v27; // xmm3
-  __int128 v28; // xmm2
-  __int128 v29; // xmm3
-  __int128 v30; // xmm2
-  __int128 v31; // xmm3
-  __int128 v32; // xmm2
-  __int128 v33; // xmm3
-  __int128 *v34; // r8
-  __int128 *v35; // rcx
-  __int64 v36; // r9
+  __int128 *v5; // rbx
+  __int64 v6; // rcx
+  __int128 *v7; // rdi
+  __int128 *v8; // rbp
+  __int128 *v9; // r13
+  __int128 *v10; // rsi
+  __int128 *v11; // r12
+  _OWORD *v12; // r15
+  __int128 *v13; // rbp
+  unsigned __int64 v14; // rax
+  _OWORD *v15; // r8
+  __int128 v16; // xmm2
+  __int128 v17; // xmm3
+  __int128 v18; // xmm2
+  __int128 v19; // xmm3
+  __int128 v20; // xmm2
+  __int128 v21; // xmm3
+  __int128 v22; // xmm2
+  __int128 v23; // xmm3
+  __int128 *v24; // r15
+  __int128 v25; // xmm2
+  __int128 v26; // xmm3
+  __int128 v27; // xmm2
+  __int128 v28; // xmm3
+  __int128 v29; // xmm2
+  __int128 v30; // xmm3
+  __int128 v31; // xmm2
+  __int128 v32; // xmm3
+  __int128 *v33; // r8
+  __int128 *v34; // rcx
+  __int64 v35; // r9
   __int128 **result; // rax
-  __int128 *v38; // [rsp+20h] [rbp-58h]
-  __int128 *v39; // [rsp+28h] [rbp-50h]
-  _OWORD *v40; // [rsp+30h] [rbp-48h]
-  _OWORD *v42; // [rsp+88h] [rbp+10h]
+  __int128 *v37; // [rsp+20h] [rbp-58h]
+  __int128 *v38; // [rsp+28h] [rbp-50h]
+  _OWORD *v39; // [rsp+30h] [rbp-48h]
+  _OWORD *v41; // [rsp+88h] [rbp+10h]
 
-  v6 = &a2[8 * (((char *)a3 - (char *)a2) >> 8)];
+  v5 = &a2[8 * (((char *)a3 - (char *)a2) >> 8)];
   std::_Guess_median_unchecked_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache_____lambda_2f47a8503fc3fc182d2a5372fd29eb35___(
     a2,
-    v6,
-    a3 - 8,
-    a4);
-  v8 = v6 + 8;
-  if ( a2 < v6 )
+    v5,
+    a3 - 8);
+  v7 = v5 + 8;
+  if ( a2 < v5 )
   {
     do
     {
-      v9 = v6 - 8;
+      v8 = v5 - 8;
       if ( lambda_2f47a8503fc3fc182d2a5372fd29eb35_::operator()_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache__std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache___(
-             v7,
-             (__int64)(v6 - 8),
-             (__int64)v6) )
+             v6,
+             (__int64)(v5 - 8),
+             (__int64)v5) )
       {
         break;
       }
       if ( lambda_2f47a8503fc3fc182d2a5372fd29eb35_::operator()_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache__std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache___(
-             v7,
-             (__int64)v6,
-             (__int64)(v6 - 8)) )
+             v6,
+             (__int64)v5,
+             (__int64)(v5 - 8)) )
       {
         break;
       }
-      v6 -= 8;
+      v5 -= 8;
     }
-    while ( a2 < v9 );
+    while ( a2 < v8 );
   }
-  while ( v8 < a3
+  while ( v7 < a3
        && !lambda_2f47a8503fc3fc182d2a5372fd29eb35_::operator()_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache__std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache___(
-             v7,
-             (__int64)v8,
-             (__int64)v6)
+             v6,
+             (__int64)v7,
+             (__int64)v5)
        && !lambda_2f47a8503fc3fc182d2a5372fd29eb35_::operator()_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache__std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache___(
-             v7,
-             (__int64)v6,
-             (__int64)v8) )
+             v6,
+             (__int64)v5,
+             (__int64)v7) )
   {
-    v8 += 8;
+    v7 += 8;
   }
-  v10 = v8 + 2;
-  v11 = v8;
-  v12 = v8 + 6;
-  v42 = v8 + 2;
-  v13 = v8 + 4;
-  v39 = v8 + 6;
-  v38 = v8 + 4;
-  v14 = v6;
+  v9 = v7 + 2;
+  v10 = v7;
+  v11 = v7 + 6;
+  v41 = v7 + 2;
+  v12 = v7 + 4;
+  v38 = v7 + 6;
+  v37 = v7 + 4;
+  v13 = v5;
 LABEL_11:
-  v15 = (unsigned __int64)a3;
-  v40 = v13;
+  v14 = (unsigned __int64)a3;
+  v39 = v12;
   while ( 1 )
   {
-    if ( (unsigned __int64)v11 < v15 )
+    if ( (unsigned __int64)v10 < v14 )
     {
       if ( lambda_2f47a8503fc3fc182d2a5372fd29eb35_::operator()_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache__std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache___(
-             v7,
-             (__int64)v6,
-             (__int64)v11) )
+             v6,
+             (__int64)v5,
+             (__int64)v10) )
       {
-        v16 = v42;
+        v15 = v41;
 LABEL_19:
-        v11 += 8;
-        v13 += 8;
-        v42 = v16 + 8;
+        v10 += 8;
         v12 += 8;
+        v41 = v15 + 8;
+        v11 += 8;
         goto LABEL_11;
       }
       if ( !lambda_2f47a8503fc3fc182d2a5372fd29eb35_::operator()_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache__std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache___(
-              v7,
-              (__int64)v11,
-              (__int64)v6) )
+              v6,
+              (__int64)v10,
+              (__int64)v5) )
       {
-        v7 = (__int64)v39;
-        v16 = v42;
-        if ( v8 != v11 )
+        v6 = (__int64)v38;
+        v15 = v41;
+        if ( v7 != v10 )
         {
-          v17 = *v8;
-          v18 = v8[1];
-          *v8 = *v11;
-          v8[1] = v11[1];
-          *v11 = v17;
-          v11[1] = v18;
-          v19 = *v10;
-          v20 = v10[1];
-          *v10 = *v42;
-          v10[1] = v42[1];
-          *v42 = v19;
-          v42[1] = v20;
-          v21 = *v38;
-          v22 = v38[1];
-          *v38 = *v13;
-          v38[1] = v13[1];
-          *v13 = v21;
-          v13[1] = v22;
-          v23 = *v39;
-          v24 = v39[1];
-          *v39 = *v12;
-          v39[1] = v12[1];
-          *v12 = v23;
-          v12[1] = v24;
+          v16 = *v7;
+          v17 = v7[1];
+          *v7 = *v10;
+          v7[1] = v10[1];
+          *v10 = v16;
+          v10[1] = v17;
+          v18 = *v9;
+          v19 = v9[1];
+          *v9 = *v41;
+          v9[1] = v41[1];
+          *v41 = v18;
+          v41[1] = v19;
+          v20 = *v37;
+          v21 = v37[1];
+          *v37 = *v12;
+          v37[1] = v12[1];
+          *v12 = v20;
+          v12[1] = v21;
+          v22 = *v38;
+          v23 = v38[1];
+          *v38 = *v11;
+          v38[1] = v11[1];
+          *v11 = v22;
+          v11[1] = v23;
         }
-        v8 += 8;
+        v7 += 8;
+        v37 += 8;
+        v9 += 8;
         v38 += 8;
-        v10 += 8;
-        v39 += 8;
         goto LABEL_19;
       }
     }
-    if ( a2 < v14 )
+    if ( a2 < v13 )
     {
-      v25 = v14 - 8;
+      v24 = v13 - 8;
       do
       {
         if ( !lambda_2f47a8503fc3fc182d2a5372fd29eb35_::operator()_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache__std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache___(
-                v7,
-                (__int64)v25,
-                (__int64)v6) )
+                v6,
+                (__int64)v24,
+                (__int64)v5) )
         {
           if ( lambda_2f47a8503fc3fc182d2a5372fd29eb35_::operator()_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache__std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____Windows::Data::Input::RadialControllerActionsCache___(
-                 v7,
-                 (__int64)v6,
-                 (__int64)v25) )
+                 v6,
+                 (__int64)v5,
+                 (__int64)v24) )
           {
             break;
           }
-          v6 -= 8;
-          if ( v6 != v25 )
+          v5 -= 8;
+          if ( v5 != v24 )
           {
-            v26 = *v6;
-            v27 = v6[1];
-            *v6 = *v25;
-            v6[1] = v25[1];
-            *v25 = v26;
-            v25[1] = v27;
-            v28 = v6[2];
-            v29 = v6[3];
-            v6[2] = v25[2];
-            v6[3] = v25[3];
-            v25[2] = v28;
-            v25[3] = v29;
-            v30 = v6[4];
-            v31 = v6[5];
-            v6[4] = v25[4];
-            v6[5] = v25[5];
-            v25[4] = v30;
-            v25[5] = v31;
-            v32 = v6[6];
-            v33 = v6[7];
-            v6[6] = v25[6];
-            v6[7] = v25[7];
-            v25[6] = v32;
-            v25[7] = v33;
+            v25 = *v5;
+            v26 = v5[1];
+            *v5 = *v24;
+            v5[1] = v24[1];
+            *v24 = v25;
+            v24[1] = v26;
+            v27 = v5[2];
+            v28 = v5[3];
+            v5[2] = v24[2];
+            v5[3] = v24[3];
+            v24[2] = v27;
+            v24[3] = v28;
+            v29 = v5[4];
+            v30 = v5[5];
+            v5[4] = v24[4];
+            v5[5] = v24[5];
+            v24[4] = v29;
+            v24[5] = v30;
+            v31 = v5[6];
+            v32 = v5[7];
+            v5[6] = v24[6];
+            v5[7] = v24[7];
+            v24[6] = v31;
+            v24[7] = v32;
           }
         }
-        v14 -= 8;
-        v25 -= 8;
+        v13 -= 8;
+        v24 -= 8;
       }
-      while ( a2 < v14 );
-      v13 = v40;
+      while ( a2 < v13 );
+      v12 = v39;
     }
-    v34 = v6;
-    if ( v14 == a2 )
+    v33 = v5;
+    if ( v13 == a2 )
     {
       break;
     }
-    v14 -= 8;
-    v36 = 128LL;
-    if ( v11 != a3 )
+    v13 -= 8;
+    v35 = 128LL;
+    if ( v10 != a3 )
     {
-      v34 = v11;
-      v35 = v14;
+      v33 = v10;
+      v34 = v13;
 LABEL_38:
-      v42 += 8;
-      v13 += 8;
-      v11 += 8;
-      v40 = v13;
+      v41 += 8;
       v12 += 8;
+      v10 += 8;
+      v39 = v12;
+      v11 += 8;
       goto LABEL_39;
     }
-    v6 -= 8;
-    if ( v14 != v6 )
+    v5 -= 8;
+    if ( v13 != v5 )
     {
-      std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>::swap(v14, v6);
+      std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>::swap(v13, v5);
     }
-    v38 = (__int128 *)((char *)v38 - v36);
-    v8 = (__int128 *)((char *)v8 - v36);
-    v10 = (__int128 *)((char *)v10 - v36);
-    v35 = v8;
-    v39 = (__int128 *)((char *)v39 - v36);
-    v34 = v6;
+    v37 = (__int128 *)((char *)v37 - v35);
+    v7 = (__int128 *)((char *)v7 - v35);
+    v9 = (__int128 *)((char *)v9 - v35);
+    v34 = v7;
+    v38 = (__int128 *)((char *)v38 - v35);
+    v33 = v5;
 LABEL_39:
-    std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>::swap(v34, v35);
+    std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>::swap(v33, v34);
   }
-  if ( v11 != a3 )
+  if ( v10 != a3 )
   {
-    if ( v8 != v11 )
+    if ( v7 != v10 )
     {
-      std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>::swap(v6, v8);
+      std::pair<std::wstring,Windows::Data::Input::RadialControllerActionsCache>::swap(v5, v7);
     }
-    v35 = v11;
+    v34 = v10;
+    v37 += 8;
+    v7 += 8;
     v38 += 8;
-    v8 += 8;
-    v39 += 8;
-    v10 += 8;
-    v6 += 8;
+    v9 += 8;
+    v5 += 8;
     goto LABEL_38;
   }
   result = a1;
-  *a1 = v6;
-  a1[1] = v8;
+  *a1 = v5;
+  a1[1] = v7;
   return result;
 }

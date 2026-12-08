@@ -21,9 +21,7 @@ _QWORD *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::pair<unsigned 
   __int64 v9; // [rsp+30h] [rbp+8h] BYREF
 
   v9 = a3;
-  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(
-    &v9,
-    (__int64)a2);
+  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<Microsoft::WRL::ComPtr<IApplicationView> const,std::shared_ptr<BroadcastDVRActiveAppInfo>>>>,std::_Iterator_base0>::operator++(&v9);
   v6 = (void *)std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,CDesktopPositioner::WindowCloakInfo>>>::_Extract(
                  v5,
                  v4);

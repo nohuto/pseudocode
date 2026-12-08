@@ -28,7 +28,7 @@ __int64 __fastcall DXGVIRTUALMACHINE::SetSharedPage(DXGVIRTUALMACHINE *this, uns
   {
     goto LABEL_15;
   }
-  v6 = MapGpadl(*((_QWORD *)this + 7), a2, 0x808uLL, (__int64)this + 312);
+  v6 = MapGpadl(*((_QWORD *)this + 7), a2, 0x808uLL);
   v4 = v6;
   if ( v6 >= 0 )
   {

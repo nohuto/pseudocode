@@ -453,7 +453,7 @@ LABEL_106:
             BYTE1(v76) = (*(_DWORD *)(v38 + 200) & 8) != 0;
             WORD1(v76) = *(_WORD *)(v38 + 460);
           }
-          NtfsUpdateScbFromMemory((_LIST_ENTRY *)a1, *(_QWORD *)(a8 + 104), (__int64)&v74);
+          NtfsUpdateScbFromMemory(a1, *(_QWORD *)(a8 + 104), (__int64)&v74);
           LODWORD(v38) = 0;
           *(_DWORD *)(*(_QWORD *)(a8 + 104) + 256LL) = 0;
           *(_DWORD *)(*(_QWORD *)(a8 + 104) + 512LL) |= 0x200000u;

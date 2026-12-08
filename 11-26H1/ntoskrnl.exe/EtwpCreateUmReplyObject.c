@@ -47,7 +47,7 @@ __int64 __fastcall EtwpCreateUmReplyObject(ULONG_PTR BugCheckParameter2, __int64
   if ( Pool2 )
   {
     KeInitializeQueue(Pool2, 0);
-    inserted = ObCreateObjectEx(0, EtwpRegistrationObjectType, v18, 1u, v16, 120, 0, 0, &Object, 0LL);
+    inserted = ObCreateObjectEx(0, EtwpRegistrationObjectType, v18, 1, v16, 120, 0, 0, &Object, 0LL);
     if ( inserted < 0 )
     {
       ExFreePoolWithTag(v7, 0);

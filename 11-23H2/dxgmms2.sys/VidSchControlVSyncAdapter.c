@@ -29,8 +29,6 @@ __int64 __fastcall VidSchControlVSyncAdapter(struct _VIDSCH_GLOBAL *a1, unsigned
   unsigned int v18; // r9d
   __int64 v19; // rcx
   __int64 v20; // r8
-  __int64 v21; // rcx
-  __int64 v22; // r8
 
   v4 = 0;
   v5 = a4;
@@ -38,16 +36,7 @@ __int64 __fastcall VidSchControlVSyncAdapter(struct _VIDSCH_GLOBAL *a1, unsigned
   if ( !a1 )
   {
     WdLogSingleEntry0(1LL);
-    DxgkLogInternalTriageEvent(
-      v21,
-      0x40000LL,
-      v22,
-      (__int64)L"NULL pointer in pVidSchGlobal, returning FALSE",
-      10092LL,
-      0LL,
-      0LL,
-      0LL);
-    return 0LL;
+    goto LABEL_16;
   }
   v10 = *((unsigned int *)a1 + 10);
   if ( a4 == -3 )
@@ -57,15 +46,8 @@ __int64 __fastcall VidSchControlVSyncAdapter(struct _VIDSCH_GLOBAL *a1, unsigned
   if ( a4 >= (unsigned int)v10 )
   {
     WdLogSingleEntry2(1LL, a4, v10);
-    DxgkLogInternalTriageEvent(
-      v19,
-      0x40000LL,
-      v20,
-      (__int64)L"Invalid VidPnSourceId:0x%I64x, NumVidPnSources:0x%I64x. Returning FALSE",
-      v5,
-      *((unsigned int *)a1 + 10),
-      0LL,
-      0LL);
+LABEL_16:
+    DxgkLogInternalTriageEvent(v19, 0x40000LL, v20);
     return 0LL;
   }
   if ( !*((_BYTE *)a1 + 2212) )

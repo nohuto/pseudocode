@@ -33,12 +33,12 @@ void __fastcall CRectanglesShape::Reset(CRectanglesShape *this)
       wil::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>::com_ptr_t<CCompositionSurfaceInfo,wil::err_returncode_policy>(
         (__int64 *)&v6,
         v4[2]);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v6, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v6) )
       {
         EnterCriticalSection((LPCRITICAL_SECTION)((char *)v6 + 16));
       }
       CMILRefCountBaseT<IUnknownWeakRefSource,CResourceDeleter>::InternalRelease((__int64)v4);
-      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v6, 0LL) )
+      if ( wil::operator!=<CDesktopTree,wil::err_returncode_policy>(&v6) )
       {
         LeaveCriticalSection((LPCRITICAL_SECTION)((char *)v6 + 16));
       }

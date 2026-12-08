@@ -66,7 +66,7 @@ __int64 __fastcall MiPrepareDataViewSubsections(__int64 *a1)
     {
       v8 = ((v5 + v17) >> 12) - v10;
     }
-    v11 = MiAddViewsForSection(SubsectionNode, v8, 4u);
+    v11 = MiAddViewsForSection(SubsectionNode, v8, 4);
     if ( v11 < 0 )
     {
       MiDereferenceControlArea(v1);

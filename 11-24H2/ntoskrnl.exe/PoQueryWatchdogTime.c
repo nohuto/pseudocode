@@ -22,13 +22,11 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   __int64 v8; // rdx
   __int64 v9; // rdx
   __int64 v11; // rsi
-  __int64 v12; // rdx
-  __int64 v13; // r8
-  __int64 v14; // rax
-  __int64 v15; // rdi
-  __int64 v16; // rdx
-  __int64 v17; // r8
-  unsigned __int64 v18; // rax
+  KIRQL v12; // r8
+  __int64 v13; // rax
+  __int64 v14; // rdi
+  KIRQL v15; // r8
+  unsigned __int64 v16; // rax
   _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
 
   v2 = -1LL;
@@ -68,31 +66,31 @@ BOOLEAN __stdcall PoQueryWatchdogTime(PDEVICE_OBJECT Pdo, PULONG SecondsRemainin
   if ( v8 )
   {
     v11 = *(_QWORD *)(v8 + 72LL * *(char *)(v8 + 66) + 200);
-    LOBYTE(v13) = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v11 + 288));
+    v12 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v11 + 288));
     if ( *(_DWORD *)(v11 + 296) == 1 )
     {
-      v14 = *(_QWORD *)(v11 + 48) + 10000000LL * (unsigned int)PopComputeWatchdogTimeout(v11, v12, v13);
-      if ( v14 != -1 )
+      v13 = *(_QWORD *)(v11 + 48) + 10000000LL * (unsigned int)PopComputeWatchdogTimeout(v11);
+      if ( v13 != -1 )
       {
-        v2 = v14;
+        v2 = v13;
       }
     }
-    KeReleaseSpinLock((PKSPIN_LOCK)(v11 + 288), v13);
+    KeReleaseSpinLock((PKSPIN_LOCK)(v11 + 288), v12);
   }
   v9 = DeviceNode[35];
   if ( v9 )
   {
-    v15 = *(_QWORD *)(v9 + 72LL * *(char *)(v9 + 66) + 200);
-    LOBYTE(v17) = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v15 + 288));
-    if ( *(_DWORD *)(v15 + 296) == 1 )
+    v14 = *(_QWORD *)(v9 + 72LL * *(char *)(v9 + 66) + 200);
+    v15 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v14 + 288));
+    if ( *(_DWORD *)(v14 + 296) == 1 )
     {
-      v18 = *(_QWORD *)(v15 + 48) + 10000000LL * (unsigned int)PopComputeWatchdogTimeout(v15, v16, v17);
-      if ( v18 < v2 )
+      v16 = *(_QWORD *)(v14 + 48) + 10000000LL * (unsigned int)PopComputeWatchdogTimeout(v14);
+      if ( v16 < v2 )
       {
-        v2 = v18;
+        v2 = v16;
       }
     }
-    KeReleaseSpinLock((PKSPIN_LOCK)(v15 + 288), v17);
+    KeReleaseSpinLock((PKSPIN_LOCK)(v14 + 288), v15);
   }
   PopIrpLockThread = 0LL;
   KeReleaseInStackQueuedSpinLock(&LockHandle);

@@ -11,22 +11,20 @@ HWND NtUserGhostWindowFromHungWindow(HWND WindowHandle)
   const struct tagWND *v2; // rax
   __int64 v3; // rdx
   __int64 v4; // rcx
-  __int64 v5; // r8
-  __int64 v6; // r9
-  HWND v7; // rbx
-  struct tagWND *v8; // rax
+  HWND v5; // rbx
+  HWND *v6; // rax
 
   EnterSharedCrit(0LL, 1LL);
   v2 = (const struct tagWND *)ValidateHwnd((__int64)WindowHandle);
-  v7 = 0LL;
+  v5 = 0LL;
   if ( v2 )
   {
-    v8 = _GhostWindowFromHungWindow(v2, v3, v5, v6);
-    if ( v8 )
+    v6 = (HWND *)_GhostWindowFromHungWindow(v2);
+    if ( v6 )
     {
-      v7 = *(HWND *)v8;
+      v5 = *v6;
     }
   }
   UserSessionSwitchLeaveCrit(v4, v3);
-  return v7;
+  return v5;
 }

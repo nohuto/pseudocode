@@ -9,39 +9,36 @@
 
 void __fastcall UnselectRedirectionBitmapsInDCEs(struct tagWND *const a1, __int64 a2, __int64 a3)
 {
-  int v4; // edx
-  int v5; // ecx
-  __int64 v6; // r8
-  __int64 v7; // rdx
-  struct tagWND *v8; // rbx
-  int v9; // ecx
-  __int64 v10; // r8
-  __int64 v11; // rdx
-  __int64 v12; // rcx
-  __int64 v13; // r8
-  int v14; // ecx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  struct tagWND *v7; // rbx
+  __int64 v8; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rcx
 
   GreLockVisRgn(a1, a2, a3);
-  v7 = *(_QWORD *)(W32GetUserSessionState(v5, v4, v6) + 58104);
-  v8 = *(struct tagWND **)(v7 + 24);
-  v11 = *(_QWORD *)(W32GetUserSessionState(v9, v7, v10) + 58104) + 24LL;
-  if ( v8 != (struct tagWND *)v11 )
+  v6 = *(_QWORD *)(W32GetUserSessionState(v5, v4) + 58104);
+  v7 = *(struct tagWND **)(v6 + 24);
+  v9 = *(_QWORD *)(W32GetUserSessionState(v8, v6) + 58104) + 24LL;
+  if ( v7 != (struct tagWND *)v9 )
   {
     do
     {
-      v14 = *((_DWORD *)v8 + 12);
-      if ( (v14 & 0x4404800) == 0x4000
-        && *((_QWORD *)v8 + 10)
-        && (v14 & 0x1000) != 0
-        && (unsigned int)WindowMatchesDCE(a1, (struct tagWND *const *)v8)
-        && !(unsigned int)GreSelectRedirectionBitmap(*((Gre::Base **)v8 + 2), 0LL) )
+      v11 = *((unsigned int *)v7 + 12);
+      if ( (*((_DWORD *)v7 + 12) & 0x4404800) == 0x4000
+        && *((_QWORD *)v7 + 10)
+        && (v11 & 0x1000) != 0
+        && (unsigned int)WindowMatchesDCE(a1, (struct tagWND *const *)v7)
+        && !(unsigned int)GreSelectRedirectionBitmap(*((Gre::Base **)v7 + 2), 0LL) )
       {
-        GreSelectVisRgn(*((_QWORD *)v8 + 2), 0LL, 1LL);
+        GreSelectVisRgn(*((_QWORD *)v7 + 2), 0LL, 1LL);
       }
-      v8 = *(struct tagWND **)v8;
-      v12 = *(_QWORD *)(W32GetUserSessionState(v14, v11, v13) + 58104) + 24LL;
+      v7 = *(struct tagWND **)v7;
+      v10 = *(_QWORD *)(W32GetUserSessionState(v11, v9) + 58104) + 24LL;
     }
-    while ( v8 != (struct tagWND *)v12 );
+    while ( v7 != (struct tagWND *)v10 );
   }
-  GreUnlockVisRgn(v12);
+  GreUnlockVisRgn(v10);
 }

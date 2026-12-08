@@ -47,7 +47,7 @@ void __fastcall ObpRegisterObject(__int64 a1)
     CurrentThread = KeGetCurrentThread();
     Pool2 = 0LL;
     --CurrentThread->SpecialApcDisable;
-    v3 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL, 0LL);
+    v3 = KeAbPreAcquire((__int64)&ObpStackTraceLock, 0LL);
     v4 = _interlockedbittestandset64((volatile signed __int32 *)&ObpStackTraceLock, 0LL);
     v5 = v3;
     if ( v4 )

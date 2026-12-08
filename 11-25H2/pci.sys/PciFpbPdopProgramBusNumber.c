@@ -7,7 +7,7 @@
  *     PciFpbPdoWriteCapabilityByOffset
  */
 
-__int64 __fastcall PciFpbPdopProgramBusNumber(__int64 *a1, __int64 a2)
+__int64 __fastcall PciFpbPdopProgramBusNumber(__int64 *a1, int *a2)
 {
   int v5; // [rsp+30h] [rbp+8h] BYREF
 

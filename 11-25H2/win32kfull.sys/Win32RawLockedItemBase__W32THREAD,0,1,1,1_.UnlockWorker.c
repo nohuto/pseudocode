@@ -27,7 +27,7 @@ void __fastcall Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(_QWORD 
   __int64 *CurrentThreadWin32Thread; // rax
   __int64 v4; // rcx
   struct tagQMSG *v5; // rcx
-  void (__fastcall *v6)(struct tagQMSG *); // rax
+  void (__fastcall *v6)(struct tagQMSG *, __int64); // rax
   struct tagTHREADINFO *BugCheckParameter4; // rax
 
   if ( BugCheckParameter2[2] == -1LL )
@@ -53,8 +53,8 @@ void __fastcall Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(_QWORD 
     v5 = (struct tagQMSG *)BugCheckParameter2[1];
     if ( v5 )
     {
-      v6 = (void (__fastcall *)(struct tagQMSG *))BugCheckParameter2[2];
-      if ( v6 == Win32RawLockedW32Thread::Deref )
+      v6 = (void (__fastcall *)(struct tagQMSG *, __int64))BugCheckParameter2[2];
+      if ( (char *)v6 == (char *)Win32RawLockedW32Thread::Deref )
       {
         DereferenceW32Thread();
       }
@@ -62,7 +62,7 @@ void __fastcall Win32RawLockedItemBase<_W32THREAD,0,1,1,1>::UnlockWorker(_QWORD 
       {
         if ( v6 == FreeQEntry )
         {
-          FreeQEntry(v5);
+          FreeQEntry(v5, (__int64)FreeQEntry);
           BugCheckParameter2[2] = -1LL;
           return;
         }

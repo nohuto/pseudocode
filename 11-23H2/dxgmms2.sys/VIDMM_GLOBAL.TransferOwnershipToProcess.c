@@ -50,15 +50,7 @@ struct _VIDMM_LOCAL_ALLOC *__fastcall VIDMM_GLOBAL::TransferOwnershipToProcess(
   {
     _InterlockedIncrement(&dword_1C0076794);
     WdLogSingleEntry3(6LL, (__int64)a2, *((_QWORD *)a2 + 1), v11);
-    DxgkLogInternalTriageEvent(
-      v14,
-      262145LL,
-      v15,
-      (__int64)L"Failed to probe and lock a new owner transfer, GlobalAllocation=0x%p, Size=%d, Status=0x%p",
-      (__int64)a2,
-      *((_QWORD *)a2 + 1),
-      v11,
-      0LL);
+    DxgkLogInternalTriageEvent(v14, 262145LL, v15);
     v16 = (struct _VIDMM_GLOBAL_ALLOC *)*((_QWORD *)a2 + 34);
     if ( v16 != (struct _VIDMM_GLOBAL_ALLOC *)((char *)a2 + 272) )
     {

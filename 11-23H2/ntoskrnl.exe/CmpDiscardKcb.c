@@ -25,7 +25,7 @@ void __fastcall CmpDiscardKcb(ULONG_PTR BugCheckParameter4)
   __int64 v3; // rcx
   __int64 v4; // r8
   __int64 v5; // rcx
-  __int64 v6; // rdx
+  unsigned __int64 v6; // rdx
   __int64 v7; // rcx
   __int64 v8; // rdx
   __int64 v9; // r8
@@ -74,5 +74,5 @@ void __fastcall CmpDiscardKcb(ULONG_PTR BugCheckParameter4)
                                                    * ((unsigned int)(*(_DWORD *)(v4 + 1672) - 1) & ((unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) ^ ((unsigned __int64)(unsigned int)(101027 * (*(_DWORD *)(BugCheckParameter4 + 16) ^ (*(_DWORD *)(BugCheckParameter4 + 16) >> 9))) >> 9)))
                                                    + 16);
   *(_QWORD *)(v5 + 8 * v6 + 16) = BugCheckParameter4 + 16;
-  CmpUnlockDeletedHashEntryByKcb(BugCheckParameter4, v6, v4);
+  CmpUnlockDeletedHashEntryByKcb(BugCheckParameter4);
 }

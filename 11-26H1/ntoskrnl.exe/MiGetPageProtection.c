@@ -124,7 +124,7 @@ ULONG_PTR __fastcall MiGetPageProtection(ULONG_PTR BugCheckParameter2, unsigned 
   }
   if ( (v5 & 0x400) == 0 )
   {
-    if ( (v5 & 0x800) != 0 && (v21 = MiLockTransitionLeafPageEx(a2, 0LL, 2LL)) != 0 )
+    if ( (v5 & 0x800) != 0 && (v21 = MiLockTransitionLeafPageEx(a2, 0LL, 2)) != 0 )
     {
       if ( (unsigned int)MiIsPartitionCachingMemory(*((_QWORD *)qword_140E2EF88
                                                     + ((*(_QWORD *)(v21 + 40) >> 43) & 0x3FFLL))) )
@@ -200,5 +200,5 @@ LABEL_36:
     KeBugCheckEx(0x1Au, 0x41202uLL, a2, v5, BugCheckParameter2);
   }
   *a4 = **((_WORD **)qword_140E2EF88 + (*(_DWORD *)(**(_QWORD **)(BugCheckParameter2 + 80) + 60LL) & 0x3FF));
-  return MiGetImageProtoProtection(BugCheckParameter2, (unsigned __int64)PrototypePteDirect, 1023LL);
+  return MiGetImageProtoProtection(BugCheckParameter2, (unsigned __int64)PrototypePteDirect);
 }

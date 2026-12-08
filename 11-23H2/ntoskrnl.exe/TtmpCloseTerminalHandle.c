@@ -13,13 +13,13 @@
 
 void __fastcall TtmpCloseTerminalHandle(PEPROCESS Process, __int64 a2, __int64 a3, __int64 a4)
 {
-  unsigned int v5; // r14d
-  int v8; // ebp
+  unsigned int v4; // r14d
+  int v7; // ebp
   struct _KTHREAD *CurrentThread; // rax
   HANDLE ProcessId; // rax
 
-  v5 = *(_DWORD *)(a2 + 28);
-  v8 = **(_DWORD **)(a2 + 16);
+  v4 = *(_DWORD *)(a2 + 28);
+  v7 = **(_DWORD **)(a2 + 16);
   if ( a4 == 1 )
   {
     CurrentThread = KeGetCurrentThread();
@@ -30,5 +30,5 @@ void __fastcall TtmpCloseTerminalHandle(PEPROCESS Process, __int64 a2, __int64 a
     KeLeaveCriticalRegion();
   }
   ProcessId = PsGetProcessId(Process);
-  TtmiLogTerminalHandleClosed(v8, v5, (__int64)ProcessId, a4);
+  TtmiLogTerminalHandleClosed(v7, v4, (__int64)ProcessId);
 }

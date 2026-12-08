@@ -31,7 +31,7 @@ __int64 __fastcall sub_1409B5B10(__int64 a1, __int64 a2, _QWORD *a3)
   v14 = 0;
   v15 = 0LL;
   --CurrentThread->SpecialApcDisable;
-  v8 = KeAbPreAcquire(a1 + 48, 0LL, 0LL);
+  v8 = KeAbPreAcquire(a1 + 48, 0LL);
   v9 = v8;
   if ( _interlockedbittestandset64((volatile signed __int32 *)v4, 0LL) )
   {

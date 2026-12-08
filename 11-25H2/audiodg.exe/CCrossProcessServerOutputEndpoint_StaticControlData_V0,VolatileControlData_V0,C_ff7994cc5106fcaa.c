@@ -87,9 +87,7 @@ __int64 __fastcall CCrossProcessServerOutputEndpoint<StaticControlData_V0,Volati
 LABEL_42:
     AudCPTraceLoggingErrorHelper(
       "CCrossProcessServerOutputEndpoint<struct StaticControlData_V0,struct VolatileControlData_V0,struct ControlData_V0>"
-      "::AddTimestampMessage",
-      641LL,
-      v8);
+      "::AddTimestampMessage");
     return v8;
   }
   if ( a7 != 1 )

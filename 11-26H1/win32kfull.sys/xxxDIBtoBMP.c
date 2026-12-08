@@ -19,20 +19,19 @@ __int64 __fastcall xxxDIBtoBMP(struct tagBITMAPINFO *a1, __int64 a2, unsigned in
   unsigned int BitmapSizeInternal; // eax
   __int64 v9; // r12
   unsigned int BitmapBitsSize; // eax
-  int v11; // edx
-  __int64 v12; // r8
-  unsigned int v13; // ecx
+  __int64 v11; // rdx
+  __int64 v12; // rcx
   unsigned int biWidth_low; // r14d
   unsigned int biWidth_high; // ebp
   WORD biHeight_high; // ax
-  unsigned int v17; // r15d
-  __int64 v18; // rsi
+  int v16; // r15d
+  __int64 v17; // rsi
   __int64 UserSessionState; // rax
   Gre::Base *CompatibleDC; // rdi
   __int64 ScreenBitmap; // rax
-  __int64 v22; // r14
-  __int64 v23; // r8
-  __int64 v24; // r15
+  __int64 v21; // r14
+  __int64 v22; // r8
+  __int64 v23; // r15
 
   if ( (unsigned int)Feature_3078072632__private_IsEnabledDeviceUsageNoInline() )
   {
@@ -62,8 +61,8 @@ __int64 __fastcall xxxDIBtoBMP(struct tagBITMAPINFO *a1, __int64 a2, unsigned in
   {
     return 0LL;
   }
-  v13 = BitmapBitsSize + v9;
-  if ( BitmapBitsSize + (unsigned int)v9 < BitmapBitsSize || a3 < v13 )
+  v12 = BitmapBitsSize + (unsigned int)v9;
+  if ( (unsigned int)v12 < BitmapBitsSize || a3 < (unsigned int)v12 )
   {
     return 0LL;
   }
@@ -82,32 +81,32 @@ __int64 __fastcall xxxDIBtoBMP(struct tagBITMAPINFO *a1, __int64 a2, unsigned in
   biWidth_high = a1->bmiHeader.biHeight;
   biHeight_high = a1->bmiHeader.biBitCount;
 LABEL_14:
-  v17 = biHeight_high;
-  v18 = 0LL;
-  UserSessionState = W32GetUserSessionState(v13, v11, v12);
+  v16 = biHeight_high;
+  v17 = 0LL;
+  UserSessionState = W32GetUserSessionState(v12, v11);
   CompatibleDC = (Gre::Base *)GreCreateCompatibleDC(*(_QWORD *)(*(_QWORD *)(UserSessionState + 58104) + 56LL));
   if ( CompatibleDC )
   {
-    ScreenBitmap = CreateScreenBitmap(biWidth_low, biWidth_high, v17);
-    v18 = ScreenBitmap;
+    ScreenBitmap = CreateScreenBitmap(biWidth_low, biWidth_high, v16);
+    v17 = ScreenBitmap;
     if ( ScreenBitmap )
     {
-      v22 = 0LL;
-      v24 = GreSelectBitmap((__int64)CompatibleDC, ScreenBitmap);
+      v21 = 0LL;
+      v23 = GreSelectBitmap((__int64)CompatibleDC, ScreenBitmap);
       if ( a2 )
       {
-        v22 = SelectPalette((__int64)CompatibleDC, a2, 0LL);
+        v21 = SelectPalette((__int64)CompatibleDC, a2, 0);
         xxxRealizePalette(CompatibleDC);
       }
-      GreSetDIBits((HDC)CompatibleDC, v18, v23, biWidth_high, (__int64)a1 + v9, a1);
-      if ( v22 )
+      GreSetDIBits((HDC)CompatibleDC, v17, v22, biWidth_high, (__int64)a1 + v9, a1);
+      if ( v21 )
       {
-        SelectPalette((__int64)CompatibleDC, v22, 0LL);
+        SelectPalette((__int64)CompatibleDC, v21, 0);
         xxxRealizePalette(CompatibleDC);
       }
-      GreSelectBitmap((__int64)CompatibleDC, v24);
+      GreSelectBitmap((__int64)CompatibleDC, v23);
     }
     GreDeleteDC((__int64)CompatibleDC);
   }
-  return v18;
+  return v17;
 }

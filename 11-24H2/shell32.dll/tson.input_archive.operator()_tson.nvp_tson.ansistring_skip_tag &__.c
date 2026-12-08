@@ -27,7 +27,7 @@ tson::input_archive *__fastcall tson::input_archive::operator()<tson::nvp<tson::
   if ( tson::input_archive::search(this) )
   {
     LOBYTE(v4) = 23;
-    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v4, 2147944029LL);
+    tson::input_archive::consume_expected_marker((fc_tson::read_buffer **)this, v4);
     v5 = *(_QWORD *)this;
     v10 = 0;
     fc_tson::read_buffer::consume<unsigned char>(v5, &v10);

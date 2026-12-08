@@ -22,7 +22,7 @@ __int64 __fastcall xxxClientBroadcastThemeChange(__int64 a1, __int64 a2)
   v6 = 0;
   v8[0] = a1;
   v8[1] = a2;
-  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v5, a2);
+  LeaveEnterCritProperDisposition::LeaveEnterCritProperDisposition((LeaveEnterCritProperDisposition *)v5);
   EtwTraceBeginCallback(121LL);
   v2 = KeUserModeCallback(121LL, (__int64)v8, 16LL, (__int64)v7, (__int64)&v6);
   EtwTraceEndCallback(121LL);

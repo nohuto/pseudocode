@@ -22,7 +22,7 @@ char __fastcall PopIdleCancelAoAcDozeS4Timer(int a1)
   v3 = KeAcquireSpinLockRaiseToDpc(&PopIdleAoAcDozeS4Lock);
   if ( byte_140F0C474 )
   {
-    KeCancelTimer2((__int64)&PopIdleAoAcDozeS4Timer, 0LL);
+    KeCancelTimer2((__int64)&PopIdleAoAcDozeS4Timer);
     byte_140F0C474 = 0;
     v2 = 1;
   }

@@ -7,78 +7,76 @@
  *     ?RemoveCapabilityFromDescriptor@@YA_NPEAXK0@Z
  */
 
-char __fastcall UserSetWindowMessageCapability(HWND a1, int a2, void *a3, char a4)
+char __fastcall UserSetWindowMessageCapability(HWND a1, __int64 a2, void *a3, char a4)
 {
   __int64 v5; // rdi
   char v7; // si
   __int64 UserSessionState; // rbx
-  int v9; // edx
-  int v10; // ecx
-  __int64 v11; // r8
-  __int64 v12; // rax
-  __int64 v13; // r13
-  __int64 v14; // r12
-  int v15; // edx
-  int v16; // ecx
-  __int64 v17; // r8
-  __int64 v18; // rax
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // rax
+  __int64 v12; // r13
+  __int64 v13; // r12
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rax
+  __int64 v17; // rdx
+  __int64 v18; // rbx
   __int64 v19; // rdx
-  __int64 v20; // rbx
-  __int64 v21; // rdx
-  RTL_AVL_TABLE *v23; // rbx
-  PVOID v24; // rax
+  RTL_AVL_TABLE *v21; // rbx
+  PVOID v22; // rax
   BOOLEAN DaclDefaulted[8]; // [rsp+20h] [rbp-50h] BYREF
   PACL Dacl; // [rsp+28h] [rbp-48h] BYREF
   PACL Sacl; // [rsp+30h] [rbp-40h] BYREF
   _OWORD Buffer[2]; // [rsp+38h] [rbp-38h] BYREF
-  __int128 v30; // [rsp+58h] [rbp-18h]
+  __int128 v28; // [rsp+58h] [rbp-18h]
   BOOLEAN DaclPresent; // [rsp+B0h] [rbp+40h] BYREF
-  int v32; // [rsp+B8h] [rbp+48h]
+  int v30; // [rsp+B8h] [rbp+48h]
 
-  v32 = a2;
+  v30 = a2;
   v5 = (unsigned __int16)a1;
   v7 = 0;
-  UserSessionState = W32GetUserSessionState((_DWORD)a1, a2, a3);
-  v12 = W32GetUserSessionState(v10, v9, v11);
-  v13 = *(_QWORD *)(UserSessionState + 21056);
-  v14 = (unsigned int)(*(_DWORD *)(v12 + 21064) * v5);
-  v18 = *(_QWORD *)(W32GetUserSessionState(v16, v15, v17) + 21000);
+  UserSessionState = W32GetUserSessionState(a1, a2);
+  v11 = W32GetUserSessionState(v10, v9);
+  v12 = *(_QWORD *)(UserSessionState + 21056);
+  v13 = (unsigned int)(*(_DWORD *)(v11 + 21064) * v5);
+  v16 = *(_QWORD *)(W32GetUserSessionState(v15, v14) + 21000);
   memset(Buffer, 0, sizeof(Buffer));
-  v20 = v18 + 40 * v5;
-  v30 = 0LL;
-  if ( !*(_QWORD *)(v20 + 24) )
+  v18 = v16 + 40 * v5;
+  v28 = 0LL;
+  if ( !*(_QWORD *)(v18 + 24) )
   {
     if ( a4 )
     {
       return 0;
     }
-    LOBYTE(v19) = *(_BYTE *)(v14 + v13 + 24);
-    if ( !(unsigned int)HMAllocateObjectSecurity(v18 + 40 * v5, v19) )
+    LOBYTE(v17) = *(_BYTE *)(v13 + v12 + 24);
+    if ( !(unsigned int)HMAllocateObjectSecurity(v16 + 40 * v5, v17) )
     {
       return 0;
     }
-    LOBYTE(v21) = *(_BYTE *)(v14 + v13 + 24);
-    if ( !(unsigned int)HMInitializeObjectSecurity(v20, v21) )
+    LOBYTE(v19) = *(_BYTE *)(v13 + v12 + 24);
+    if ( !(unsigned int)HMInitializeObjectSecurity(v18, v19) )
     {
-      Win32FreePool(*(void **)(v20 + 24));
-      *(_QWORD *)(v20 + 24) = 0LL;
+      Win32FreePool(*(void **)(v18 + 24));
+      *(_QWORD *)(v18 + 24) = 0LL;
       return 0;
     }
   }
-  v23 = (RTL_AVL_TABLE *)(*(_QWORD *)(v20 + 24) + 40LL);
-  DWORD2(v30) = v32;
-  v24 = RtlLookupElementGenericTableAvl(v23, Buffer);
+  v21 = (RTL_AVL_TABLE *)(*(_QWORD *)(v18 + 24) + 40LL);
+  DWORD2(v28) = v30;
+  v22 = RtlLookupElementGenericTableAvl(v21, Buffer);
   if ( a4 )
   {
-    if ( !v24 )
+    if ( !v22 )
     {
       return v7;
     }
-    return RemoveCapabilityFromDescriptor(v24, 65537, a3);
+    return RemoveCapabilityFromDescriptor(v22, 65537, a3);
   }
-  if ( v24 )
+  if ( v22 )
   {
-    return AddCapabilityToDescriptor(v24, 0x10001u, a3);
+    return AddCapabilityToDescriptor(v22, 0x10001u, a3);
   }
   if ( !(unsigned int)HMInitializeSecurityDescriptor((__int64)Buffer, (__int64)&GenericMapping) )
   {
@@ -89,7 +87,7 @@ char __fastcall UserSetWindowMessageCapability(HWND a1, int a2, void *a3, char a
   {
     goto LABEL_13;
   }
-  if ( !RtlInsertElementGenericTableAvl(v23, Buffer, 0x30u, 0LL) )
+  if ( !RtlInsertElementGenericTableAvl(v21, Buffer, 0x30u, 0LL) )
   {
     v7 = 0;
 LABEL_13:

@@ -54,34 +54,33 @@ __int64 __fastcall CAnimatedTransitionVisual::_UpdateAnimated3DResources(CAnimat
   float v39; // xmm1_4
   float v40; // xmm3_4
   const struct D2DMatrix *v41; // rdx
-  __int64 v42; // r9
-  float v43; // xmm0_4
-  const struct _D3DMATRIX *v44; // rdx
-  int v45; // eax
-  __int64 v46; // r8
-  unsigned int v47; // edi
-  float v48; // xmm0_4
-  int v49; // eax
-  int v51; // [rsp+38h] [rbp-D0h] BYREF
-  int v52; // [rsp+3Ch] [rbp-CCh]
-  int v53; // [rsp+40h] [rbp-C8h]
-  int v54; // [rsp+44h] [rbp-C4h]
-  int v55; // [rsp+48h] [rbp-C0h]
-  float v56; // [rsp+4Ch] [rbp-BCh]
-  int v57; // [rsp+50h] [rbp-B8h]
-  int v58; // [rsp+54h] [rbp-B4h]
-  int v59; // [rsp+58h] [rbp-B0h]
-  int v60; // [rsp+5Ch] [rbp-ACh]
-  int v61; // [rsp+60h] [rbp-A8h]
-  int v62; // [rsp+64h] [rbp-A4h]
-  float v63; // [rsp+68h] [rbp-A0h]
-  float v64; // [rsp+6Ch] [rbp-9Ch]
-  int v65; // [rsp+70h] [rbp-98h]
-  int v66; // [rsp+74h] [rbp-94h]
-  int v67; // [rsp+78h] [rbp-90h] BYREF
-  float v68; // [rsp+80h] [rbp-88h]
-  _DWORD v69[4]; // [rsp+88h] [rbp-80h] BYREF
-  _BYTE v70[160]; // [rsp+98h] [rbp-70h] BYREF
+  float v42; // xmm0_4
+  const struct _D3DMATRIX *v43; // rdx
+  int v44; // eax
+  __int64 v45; // r8
+  unsigned int v46; // edi
+  float v47; // xmm0_4
+  int v48; // eax
+  int v50; // [rsp+38h] [rbp-D0h] BYREF
+  int v51; // [rsp+3Ch] [rbp-CCh]
+  int v52; // [rsp+40h] [rbp-C8h]
+  int v53; // [rsp+44h] [rbp-C4h]
+  int v54; // [rsp+48h] [rbp-C0h]
+  float v55; // [rsp+4Ch] [rbp-BCh]
+  int v56; // [rsp+50h] [rbp-B8h]
+  int v57; // [rsp+54h] [rbp-B4h]
+  int v58; // [rsp+58h] [rbp-B0h]
+  int v59; // [rsp+5Ch] [rbp-ACh]
+  int v60; // [rsp+60h] [rbp-A8h]
+  int v61; // [rsp+64h] [rbp-A4h]
+  float v62; // [rsp+68h] [rbp-A0h]
+  float v63; // [rsp+6Ch] [rbp-9Ch]
+  int v64; // [rsp+70h] [rbp-98h]
+  int v65; // [rsp+74h] [rbp-94h]
+  int v66; // [rsp+78h] [rbp-90h] BYREF
+  float v67; // [rsp+80h] [rbp-88h]
+  _DWORD v68[4]; // [rsp+88h] [rbp-80h] BYREF
+  _BYTE v69[160]; // [rsp+98h] [rbp-70h] BYREF
 
   v1 = *((_DWORD *)this + 214);
   v3 = (char *)this + 516;
@@ -103,20 +102,20 @@ __int64 __fastcall CAnimatedTransitionVisual::_UpdateAnimated3DResources(CAnimat
   {
     v13 = v11;
   }
-  v65 = 0;
-  v64 = 0.0;
+  v64 = 0;
   v63 = 0.0;
-  v62 = 0;
-  v60 = 0;
+  v62 = 0.0;
+  v61 = 0;
   v59 = 0;
   v58 = 0;
   v57 = 0;
-  v55 = 0;
+  v56 = 0;
   v54 = 0;
   v53 = 0;
   v52 = 0;
+  v51 = 0;
   v14 = _mm_cvtepi32_ps(v12).m128_f32[0];
-  v68 = 0.0;
+  v67 = 0.0;
   v15 = v5 * v14;
   v16 = v14 * *((float *)this + 191);
   *((_QWORD *)v3 + 4) = 0LL;
@@ -131,14 +130,14 @@ __int64 __fastcall CAnimatedTransitionVisual::_UpdateAnimated3DResources(CAnimat
   *((_DWORD *)v3 + 12) = v6;
   *((_DWORD *)v3 + 13) = LODWORD(v10) ^ _xmm;
   v19 = *((_DWORD *)this + 193);
-  v51 = LODWORD(v16);
-  v56 = v17;
-  v61 = v19;
+  v50 = LODWORD(v16);
+  v55 = v17;
+  v60 = v19;
   v20 = (float)((float)(v10 * (float)v13) + (float)v9) + *((float *)this + 189);
   *(_DWORD *)v3 = 1065353216;
   *((_DWORD *)v3 + 14) = 0;
-  v66 = 1065353216;
-  D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)&v51);
+  v65 = 1065353216;
+  D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)&v50);
   v22 = *((_DWORD *)this + 255);
   v23 = 0.0;
   v24 = 0.0;
@@ -196,82 +195,82 @@ LABEL_19:
 LABEL_20:
   v38 = *((float *)this + 194) - v23;
   v39 = *((float *)this + 195) - v24;
-  v61 = 1065353216;
-  v56 = 1.0;
-  v51 = 1065353216;
-  v63 = v38;
-  v64 = v39;
-  D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)&v51);
+  v60 = 1065353216;
+  v55 = 1.0;
+  v50 = 1065353216;
+  v62 = v38;
+  v63 = v39;
+  D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)&v50);
   v40 = *((float *)this + 235);
   if ( v40 != 0.0 )
   {
-    D3DXQuaternionRotationYawPitchRoll((struct D2DQuaternion *)&v67, 0.0, 0.0, v40 * 0.017453292);
-    D2DMatrixRotationQuaternion((struct D2DMatrix *)&v51, (const struct D2DQuaternion *)&v67);
-    D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)&v51);
+    D3DXQuaternionRotationYawPitchRoll((struct D2DQuaternion *)&v66, 0.0, 0.0, v40 * 0.017453292);
+    D2DMatrixRotationQuaternion((struct D2DMatrix *)&v50, (const struct D2DQuaternion *)&v66);
+    D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)&v50);
   }
   D3DXQuaternionRotationYawPitchRoll(
-    (struct D2DQuaternion *)&v67,
+    (struct D2DQuaternion *)&v66,
     *((float *)this + 198) * 0.017453292,
     *((float *)this + 197) * 0.017453292,
     *((float *)this + 199) * 0.017453292);
-  D2DMatrixRotationQuaternion((struct D2DMatrix *)v70, (const struct D2DQuaternion *)&v67);
-  D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)v70);
-  v62 = 0;
-  v60 = 0;
+  D2DMatrixRotationQuaternion((struct D2DMatrix *)v69, (const struct D2DQuaternion *)&v66);
+  D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)v69);
+  v61 = 0;
   v59 = 0;
   v58 = 0;
   v57 = 0;
-  v55 = 0;
+  v56 = 0;
   v54 = 0;
   v53 = 0;
   v52 = 0;
-  v65 = 0;
-  v63 = v23 + v18;
-  v64 = v24 + v20;
-  v66 = 1065353216;
-  v61 = 1065353216;
-  v56 = 1.0;
-  v51 = 1065353216;
-  D2DMatrixMultiply((struct D2DMatrix *)v3, v41, (const struct D2DMatrix *)&v51);
-  v69[2] = 0;
-  v69[0] = 1056964608;
-  v69[1] = 1056964608;
-  D3DXVec3TransformCoord((struct D2DVector3 *)&v67, (const struct D2DVector3 *)v69, (const struct D2DMatrix *)v3, v42);
+  v51 = 0;
+  v64 = 0;
+  v62 = v23 + v18;
+  v63 = v24 + v20;
+  v65 = 1065353216;
+  v60 = 1065353216;
+  v55 = 1.0;
+  v50 = 1065353216;
+  D2DMatrixMultiply((struct D2DMatrix *)v3, v41, (const struct D2DMatrix *)&v50);
+  v68[2] = 0;
+  v68[0] = 1056964608;
+  v68[1] = 1056964608;
+  D3DXVec3TransformCoord((struct D2DVector3 *)&v66, (const struct D2DVector3 *)v68, (const struct D2DMatrix *)v3);
   if ( *((_BYTE *)this + 1036) )
   {
-    v4 = v68;
+    v4 = v67;
   }
-  v43 = *((float *)this + 230) + *((float *)this + 190);
+  v42 = *((float *)this + 230) + *((float *)this + 190);
+  v62 = 0.0;
   v63 = 0.0;
-  v64 = 0.0;
-  v65 = COERCE_UNSIGNED_INT(v43 + v4) ^ _xmm;
-  D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)&v51);
-  v45 = CMatrixTransform3dProxy::Update(*((CMatrixTransform3dProxy **)this + 37), v44);
-  v47 = v45;
-  if ( v45 >= 0 )
+  v64 = COERCE_UNSIGNED_INT(v42 + v4) ^ _xmm;
+  D2DMatrixMultiply((struct D2DMatrix *)v3, (const struct D2DMatrix *)v3, (const struct D2DMatrix *)&v50);
+  v44 = CMatrixTransform3dProxy::Update(*((CMatrixTransform3dProxy **)this + 37), v43);
+  v46 = v44;
+  if ( v44 >= 0 )
   {
-    v48 = *((float *)this + 186);
-    if ( v48 != *((float *)this + 187) )
+    v47 = *((float *)this + 186);
+    if ( v47 != *((float *)this + 187) )
     {
-      v49 = CEffectGroupProxy::Update(
+      v48 = CEffectGroupProxy::Update(
               *((CEffectGroupProxy **)this + 40),
-              v48,
-              v46,
+              v47,
+              v45,
               *((const struct CTransform3dGroupProxy **)this + 39));
-      v47 = v49;
-      if ( v49 >= 0 )
+      v46 = v48;
+      if ( v48 >= 0 )
       {
         *((_DWORD *)this + 187) = *((_DWORD *)this + 186);
       }
       else
       {
-        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v49, 0x6CDu);
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v48, 0x6CDu);
       }
     }
   }
   else
   {
-    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v45, 0x6C8u);
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v44, 0x6C8u);
   }
-  return v47;
+  return v46;
 }

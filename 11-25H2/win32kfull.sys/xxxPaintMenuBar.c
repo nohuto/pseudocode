@@ -20,7 +20,7 @@
  *     xxxSendUAHMenuMessage
  */
 
-__int64 __fastcall xxxPaintMenuBar(__int64 a1, Gre::Base *a2, int a3, int a4, unsigned int a5, char a6)
+__int64 __fastcall xxxPaintMenuBar(__int64 a1, Gre::Base *a2, int a3, int a4, int a5, char a6)
 {
   __int64 v10; // rdx
   unsigned int v11; // ebx

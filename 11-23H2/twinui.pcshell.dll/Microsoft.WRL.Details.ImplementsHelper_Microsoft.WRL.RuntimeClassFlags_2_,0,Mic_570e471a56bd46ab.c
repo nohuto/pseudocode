@@ -12,37 +12,34 @@
 
 __int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CMultitaskingViewHostBase<IPPIAllUpViewHost>>,IExternalDragHost>::CanCastTo(
         __int64 a1,
-        _DWORD *a2,
-        __int64 a3)
+        _DWORD *a2)
 {
   BOOL IsEqualGUID; // eax
-  _DWORD *v4; // rcx
-  _QWORD *v5; // r8
-  __int64 v6; // r9
+  _DWORD *v3; // rcx
+  _QWORD *v4; // r8
+  __int64 v5; // r9
   unsigned int CanCastTo; // r10d
-  _DWORD *v8; // r11
-  _DWORD *v9; // rdx
-  __int64 v10; // r8
-  __int64 v11; // r9
+  _DWORD *v7; // r11
+  _DWORD *v8; // rdx
+  __int64 v9; // r9
 
-  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_0cbeff0b_7751_4b77_8907_debf5cc3df7a, a3, a1);
+  IsEqualGUID = InlineIsEqualGUID(a2, &GUID_0cbeff0b_7751_4b77_8907_debf5cc3df7a);
   CanCastTo = 0;
-  if ( IsEqualGUID || InlineIsEqualGUID(v4, &GUID_49484dfc_13ca_4d28_aa1b_981c61ed37c9) )
+  if ( IsEqualGUID || InlineIsEqualGUID(v3, &GUID_49484dfc_13ca_4d28_aa1b_981c61ed37c9) )
   {
-    *v5 = v6;
+    *v4 = v5;
   }
   else
   {
     CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveMonitorNotification>::CanCastTo(
-                  v6 + 8,
-                  v8,
-                  v5);
+                  v5 + 8,
+                  v7,
+                  v4);
     if ( CanCastTo == -2147467262 )
     {
       return (unsigned int)Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IExternalDragHost>::CanCastTo(
-                             v11 + 120,
-                             v9,
-                             v10);
+                             v9 + 120,
+                             v8);
     }
   }
   return CanCastTo;

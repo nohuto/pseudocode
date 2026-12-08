@@ -7,14 +7,13 @@
  *     HalpTimerUpdateApiConsumers
  */
 
-char __fastcall HalpSaveAndDisableEnlightenment(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+char HalpSaveAndDisableEnlightenment()
 {
-  int v4; // eax
-  char v5; // dl
+  int v0; // eax
+  char v1; // dl
 
-  LOBYTE(a2) = a1;
-  v4 = HalpInterruptModel(a1, a2, a3, a4);
-  if ( v4 == 1 )
+  v0 = HalpInterruptModel();
+  if ( v0 == 1 )
   {
     dword_140FBC53C = dword_140FBC29C;
     qword_140FBC540 = qword_140FBC2A0;
@@ -93,7 +92,7 @@ char __fastcall HalpSaveAndDisableEnlightenment(__int64 a1, __int64 a2, __int64 
     qword_140FBC3B8 = 0LL;
     qword_140FBC390 = 0LL;
     qword_140FBC398 = 0LL;
-    if ( !v5 )
+    if ( !v1 )
     {
       qword_140FBC368 = 0LL;
     }
@@ -116,7 +115,7 @@ char __fastcall HalpSaveAndDisableEnlightenment(__int64 a1, __int64 a2, __int64 
     qword_140FBC3F0 = 0LL;
     qword_140FBC3F8 = 0LL;
     qword_140FBC400 = 0LL;
-    LOBYTE(v4) = HalpTimerUpdateApiConsumers();
+    LOBYTE(v0) = HalpTimerUpdateApiConsumers();
   }
-  return v4;
+  return v0;
 }

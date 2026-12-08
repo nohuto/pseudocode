@@ -338,7 +338,7 @@ LABEL_49:
       }
       else if ( a4 )
       {
-        KiClearForegroundBoost((__int64)(v16 - 95), 31LL);
+        KiClearForegroundBoost((__int64)(v16 - 95));
       }
       v37 = v32->Saturation;
       if ( v37 )

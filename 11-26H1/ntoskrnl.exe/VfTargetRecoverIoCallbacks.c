@@ -22,7 +22,7 @@ __int64 __fastcall VfTargetRecoverIoCallbacks(__int64 a1, __int64 a2)
   v8 = 0LL;
   if ( !VfSafeMode )
   {
-    VfAvlInitializeLockContext((__int64)&v7, 1, a1);
+    VfAvlInitializeLockContext((__int64)&v7, 1);
     v4 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v7, v2, v3);
     v5 = v4;
     if ( v4 )

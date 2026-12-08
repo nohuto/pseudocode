@@ -58,7 +58,7 @@ LABEL_4:
 LABEL_5:
   if ( (PerfGlobalGroupMask[0] & 0x80000) != 0 )
   {
-    EtwTraceJobAssignProcess((__int64)v8, (__int64)v6, (unsigned int)v5);
+    EtwTraceJobAssignProcess((__int64)v8, (__int64)v6);
   }
   if ( v6 )
   {

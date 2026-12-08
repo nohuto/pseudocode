@@ -12,22 +12,20 @@
 
 void __fastcall PopThermalCsEntry(char a1)
 {
-  __int64 v2; // rdx
-  __int64 v3; // rcx
-  __int64 v4; // r8
+  __int64 v2; // rcx
 
   PopAcquireRwLockExclusive((struct _KTHREAD *)&PopSystemThermalInfo);
   LOBYTE(word_140F10E30) = 0;
   if ( a1 )
   {
     byte_140F10E3D = 1;
-    LOBYTE(v3) = byte_140F10E3C;
+    LOBYTE(v2) = byte_140F10E3C;
     qword_140F10E40 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
-    PopTraceThermalStandbyInitiated(v3);
+    PopTraceThermalStandbyInitiated(v2);
   }
   if ( !dword_140F10E34 )
   {
-    PopThermalStandbyEndTracking(0LL, v2, v4);
+    PopThermalStandbyEndTracking(0LL);
   }
   PopReleaseRwLock((signed __int64 *)&PopSystemThermalInfo);
   if ( _InterlockedIncrement(&dword_140F10F08) == 1 )

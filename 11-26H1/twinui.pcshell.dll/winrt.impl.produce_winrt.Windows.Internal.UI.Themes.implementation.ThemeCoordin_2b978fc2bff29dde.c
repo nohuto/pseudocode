@@ -16,12 +16,10 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::UI::Themes::im
         _QWORD *a3)
 {
   __int64 v4; // rcx
-  __int64 v5; // rdx
-  __int64 v6; // r8
-  __int64 v7; // rax
+  __int64 v5; // rax
   __int64 result; // rax
-  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
-  volatile signed __int64 *v10; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  volatile signed __int64 *v8; // [rsp+40h] [rbp+18h] BYREF
 
   *a3 = 0LL;
   v4 = (a1 - 24) & -(__int64)(a1 != 0);
@@ -29,24 +27,21 @@ __int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::UI::Themes::im
   {
     winrt::Windows::Internal::UI::Themes::implementation::ThemeCoordinator::GetBackgroundHostForId(
       v4,
-      (__int64 *)&v10,
+      (__int64 *)&v8,
       a2);
     winrt::impl::as<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisual,SharedDesktopBackgroundVisualHost,0>(
-      &v9,
-      v10);
-    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>(
-      (_QWORD **)&v10,
-      v5,
-      v6);
-    v7 = v9;
-    v9 = 0LL;
-    *a3 = v7;
-    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v9);
+      &v7,
+      v8);
+    winrt::com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>::~com_ptr<winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance>((_QWORD **)&v8);
+    v5 = v7;
+    v7 = 0LL;
+    *a3 = v5;
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
     result = 0LL;
   }
   catch ( ... )
   {
-    return (unsigned int)*winrt::to_hresult(&v9);
+    return (unsigned int)*winrt::to_hresult(&v7);
   }
   return result;
 }
